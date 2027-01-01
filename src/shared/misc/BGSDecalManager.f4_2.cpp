@@ -149,18 +149,18 @@ public:
 
 // src: PC_PDB_2019 0x140182000
 void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer *apSaveGameBuffer) {
-  unsigned int position = apSaveGameBuffer->StartVariableSizedValue();
-  unsigned int decalCount = 0;
-  for (NiPointer<BSTempEffect> spEffect : kDecalA) {
-    BSTempEffectScreenSpaceDecal *pDecal = static_cast<BSTempEffectScreenSpaceDecal *>(spEffect.object);
+  unsigned int uidecalCountPosition = apSaveGameBuffer->StartVariableSizedValue();
+  unsigned int uinumSavedDecals = 0;
+  for (NiPointer<BSTempEffect> spdecalNode : kDecalA) {
+    BSTempEffectScreenSpaceDecal *pDecal = static_cast<BSTempEffectScreenSpaceDecal *>(spdecalNode.object);
     if (pDecal->info) {
       pDecal->SaveGame(apSaveGameBuffer);
-      ++decalCount;
+      ++uinumSavedDecals;
     }
   }
-  apSaveGameBuffer->SaveVariableSizedValue(decalCount, position);
-  unsigned int nodePosition = apSaveGameBuffer->StartVariableSizedValue();
-  unsigned int nodes = 0;
+  apSaveGameBuffer->SaveVariableSizedValue(uinumSavedDecals, uidecalCountPosition);
+  unsigned int uidecalNodeCountPosition = apSaveGameBuffer->StartVariableSizedValue();
+  unsigned int uinumSavedDecalNodes = 0;
   for (NiPointer<BGSDecalNode> &spNode : DecalNodeA) {
     NiAVObject *pParent = spNode.object->m_pkParent;
     bool skinned = spNode.object->bSkinned;
@@ -174,8 +174,8 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer *apSaveGameBuffer) {
         ++nodeCount;
     }
     apSaveGameBuffer->SaveData(&nodeCount, 4);
-    ++nodes;
+    ++uinumSavedDecalNodes;
   }
-  apSaveGameBuffer->SaveVariableSizedValue(nodes, nodePosition);
+  apSaveGameBuffer->SaveVariableSizedValue(uinumSavedDecalNodes, uidecalNodeCountPosition);
 }
 }   // namespace ns_BGSDecalManager_SaveAllDecals

@@ -52,15 +52,15 @@ void NiFloatKey_LoadBinary(TCBFloatKey* key, NiStream* stream);
 // src: reasoned as loading an array of interpolation keys
 TCBFloatKey* NiTCBFloatKey_CreateFromStream(NiStream& stream, uint32_t uiNumKeys)
 {
-    TCBFloatKey* keys = new TCBFloatKey[uiNumKeys];
+    TCBFloatKey* pkTCBFloatKeys = new TCBFloatKey[uiNumKeys];
     for (uint32_t index = 0; index < uiNumKeys; ++index) {
-        TCBFloatKey& key = keys[index];
+        TCBFloatKey& key = pkTCBFloatKeys[index];
         NiFloatKey_LoadBinary(&key, &stream);
         stream.ReadFloat(key.tension);
         stream.ReadFloat(key.continuity);
         stream.ReadFloat(key.bias);
     }
-    return keys;
+    return pkTCBFloatKeys;
 }
 }   // namespace ns_NiTCBFloatKey_CreateFromStream
 

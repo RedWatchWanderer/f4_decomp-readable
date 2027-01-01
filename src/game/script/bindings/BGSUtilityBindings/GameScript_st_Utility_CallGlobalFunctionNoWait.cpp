@@ -299,14 +299,14 @@ public:
 // src: PC_PDB_2019 0x141451a80
 void GameScript_st_Utility_CallGlobalFunctionNoWait(IVirtualMachine& apVM, unsigned int auiStackID, void*, const BSFixedString& arg1, const BSFixedString& arg2, BSScript::Variable aArgs)
 {
-	bool bResult;
+	bool success;
 	{
 		ArgsClosure kArgs = { &aArgs, &apVM };
 		BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 		BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-		bResult = apVM.DispatchStaticCall(arg1, arg2, kFunc, spCallback);
+		success = apVM.DispatchStaticCall(arg1, arg2, kFunc, spCallback);
 	}
-	if (!bResult)
+	if (!success)
 	{
 		ErrorText kText = { &arg1, &arg2 };
 		ErrorMessage kError(kText);

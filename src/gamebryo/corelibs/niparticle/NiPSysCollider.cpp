@@ -149,12 +149,12 @@ void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 {
 	NiObject_LoadBinary(self, &stream);
 	StreamRead(&stream, &self->m_fBounce, 4);
-	char spawn;
-	StreamRead(&stream, &spawn, 1);
-	self->m_bSpawnOnCollide = spawn != 0;
-	char die;
-	StreamRead(&stream, &die, 1);
-	self->m_bDieOnCollide = die != 0;
+	char bSpawnOnCollide;
+	StreamRead(&stream, &bSpawnOnCollide, 1);
+	self->m_bSpawnOnCollide = bSpawnOnCollide != 0;
+	char bDieOnCollide;
+	StreamRead(&stream, &bDieOnCollide, 1);
+	self->m_bDieOnCollide = bDieOnCollide != 0;
 	NiStream_ReadLinkID(&stream);
 	NiStream_ReadLinkID(&stream);
 	NiStream_ReadLinkID(&stream);
@@ -611,18 +611,18 @@ public:
 // src: PC_PDB_2019 0x141c81110
 void NiPSysCollider::ProcessClone(NiCloningProcess &kCloning) {
   NiObject_ProcessClone(this, kCloning);
-  NiObject *clone = 0;
-  kCloning.Lookup(this, clone);
-  NiPSysCollider *dest = static_cast<NiPSysCollider *>(clone);
+  NiObject *pkClone = 0;
+  kCloning.Lookup(this, pkClone);
+  NiPSysCollider *dest = static_cast<NiPSysCollider *>(pkClone);
   if (m_pkSpawnModifier) {
-    if (kCloning.Lookup(m_pkSpawnModifier, clone))
-      dest->m_pkSpawnModifier = static_cast<NiPSysSpawnModifier *>(clone);
+    if (kCloning.Lookup(m_pkSpawnModifier, pkClone))
+      dest->m_pkSpawnModifier = static_cast<NiPSysSpawnModifier *>(pkClone);
     else
       dest->m_pkSpawnModifier = m_pkSpawnModifier;
   }
   if (m_pkManager) {
-    if (kCloning.Lookup(m_pkManager, clone))
-      dest->m_pkManager = static_cast<NiPSysColliderManager *>(clone);
+    if (kCloning.Lookup(m_pkManager, pkClone))
+      dest->m_pkManager = static_cast<NiPSysColliderManager *>(pkClone);
     else
       dest->m_pkManager = m_pkManager;
   }

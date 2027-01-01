@@ -274,7 +274,7 @@ struct BGSIdleCollection {
 unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
     TESObjectREFR* apTargetRef, BSScrapArray_TESIdleForm_ptr* apOutIdleArray)
 {
-    unsigned int count = 0;
+    unsigned int iidlecount = 0;
     while (true) {
         if (!apActor)
             break;
@@ -299,11 +299,11 @@ unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
                         *slot = pidle;
                 }
             }
-            ++count;
+            ++iidlecount;
         }
         break;
     }
-    return count;
+    return iidlecount;
 }
 }   // namespace ns_BGSIdleCollection_GetIdlesForActor
 
@@ -347,12 +347,12 @@ void LoadBGSIdleCollectionHelper::LoadIdleArray(TESFile* apFile, unsigned char a
     if (!arpIdleArray)
         return;
     MemoryManager::AutoScrapBuffer buf((size_t)acIdleCountC * 4, 8);
-    uint32_t* ids = (uint32_t*)buf.GetBuffer();
+    uint32_t* pidArrayA = (uint32_t*)buf.GetBuffer();
     if (apFile->m_actualChunkSize == (uint32_t)acIdleCountC * 4)
     {
-        apFile->GetChunkData(ids, (uint32_t)acIdleCountC * 4);
+        apFile->GetChunkData(pidArrayA, (uint32_t)acIdleCountC * 4);
         for (uint32_t i = 0; i < acIdleCountC; ++i)
-            arpIdleArray[i] = (TESIdleForm*)(uint64_t)ids[i];
+            arpIdleArray[i] = (TESIdleForm*)(uint64_t)pidArrayA[i];
     }
 }
 }   // namespace ns_LoadBGSIdleCollectionHelper_LoadIdleArray
@@ -509,12 +509,12 @@ uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection(ScrapP
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection
 

@@ -248,8 +248,8 @@ public:
 void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
   BSTSingletonSDMBase_pinstanceS_ProcessLists->SuspendReferenceTempEffects(apRef);
   BipedPointer pbiped(ReferenceMethods::For(apRef).GetBiped(apRef));
-  NiAVObject *root = TESObjectREFR_Get3D(apRef);
-  Actor *actor = apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
+  NiAVObject *pobj = TESObjectREFR_Get3D(apRef);
+  Actor *pactor = apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
   int remaining = 1;
   if (apRef == pPlayer_2)
     remaining = 2;
@@ -258,7 +258,7 @@ void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
     ReferenceView player(pPlayer_2);
     if (apRef == player.ref && remaining == 1) {
       pbiped = player.GetBipedForView();
-      root = ReferenceView(pPlayer_2).Get3D(true);
+      pobj = ReferenceView(pPlayer_2).Get3D(true);
       firstPerson = true;
     }
     BSModelDB::ModelHandle hpart[12];
@@ -272,17 +272,17 @@ void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
         hpart[static_cast<unsigned>(slot)].Clear();
       }
     }
-    bool force = false;
-    if (actor && actor->pCurrentProcess)
-      force = AIProcess_Get3DUpdateFlag(actor->pCurrentProcess, RESET_INIT_DEFAULT);
-    InitParts(apRef, pbiped, force);
+    bool binitDefault = false;
+    if (pactor && pactor->pCurrentProcess)
+      binitDefault = AIProcess_Get3DUpdateFlag(pactor->pCurrentProcess, RESET_INIT_DEFAULT);
+    InitParts(apRef, pbiped, binitDefault);
     pbiped.pPtr->LoadBipedParts();
-    if (root) {
-      if (apRef->eModelState != MODEL_STATE_QUEUED && actor)
-        Actor_RestoreDismembermentData(actor);
-      root->methods->UpdateWorldBound(root);
+    if (pobj) {
+      if (apRef->eModelState != MODEL_STATE_QUEUED && pactor)
+        Actor_RestoreDismembermentData(pactor);
+      pobj->methods->UpdateWorldBound(pobj);
       NiUpdateData UpdateData;
-      root->Update(UpdateData);
+      pobj->Update(UpdateData);
     }
     --remaining;
   } while (remaining);

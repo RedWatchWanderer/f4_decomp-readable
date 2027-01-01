@@ -686,9 +686,9 @@ void BipedAnim::RemoveBipedWeapon(BIPED_OBJECT aeBipedObject, bool abQueue3DTask
 
     if (pactor)
     {
-        NiAVObject* pbackpack = BSUtilities::GetObjectByName(pRoot, FixedStrings::QBackpack(), true, true);
-        if (pbackpack)
-            pbackpack->GetParent()->DetachChild(pbackpack);
+        NiAVObject* pbackpackObj = BSUtilities::GetObjectByName(pRoot, FixedStrings::QBackpack(), true, true);
+        if (pbackpackObj)
+            pbackpackObj->GetParent()->DetachChild(pbackpackObj);
         static_cast<BSFadeNode*>(pactor->Get3D())->AtomicUpdateGeomArray(false);
     }
 }

@@ -1818,25 +1818,25 @@ struct BSTArray_MenuLight_ptr
 
 bool BSTArray_MenuLight_ptr::BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool resized = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear();
     }
     else if (aiNewSize == iSize)
     {
-        resized = aiNewSize == iSize;
+        bres = aiNewSize == iSize;
     }
     else if (aiNewSize > storage.iAllocSize)
     {
-        resized = storage.iAllocSize == 0
+        bres = storage.iAllocSize == 0
             ? BSTArrayHeapAllocator_Allocate(&storage, aiNewSize, sizeof(void*))
             : BSTArrayHeapAllocator_Reallocate(&storage, aiNewSize, iSize, 0, 0, sizeof(void*));
     }
 
-    if (resized)
+    if (bres)
         iSize = aiNewSize;
-    return resized;
+    return bres;
 }
 }   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize
 

@@ -190,11 +190,11 @@ bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::CopyTo<BSPathingAvoidN
         const uint32_t uiCapacity = arDestArray.capacity;
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSPathingAvoidNode)))
         {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);

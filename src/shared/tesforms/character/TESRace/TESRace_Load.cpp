@@ -506,9 +506,9 @@ bool TESRace::Load(TESFile* apFile)
 {
     LoadedSubGraphData CurrentAnimationSubGraphData;
     BGSCharacterMorph::Group* pgroup = nullptr;
-    BGSCharacterMorph::Slider* pslider = nullptr;
+    BGSCharacterMorph::Slider* pcurrentSlider = nullptr;
     unsigned ipreset = 0xffffffff;
-    BGSCharacterMorph::FacialBoneRegion* pregion = nullptr;
+    BGSCharacterMorph::FacialBoneRegion* pcurrentFacialBoneRegion = nullptr;
     CurrentAnimationSubGraphData.Clear();
     SEX esex = SEX_MALE;
     unsigned ipart = 0;
@@ -532,11 +532,11 @@ bool TESRace::Load(TESFile* apFile)
             apFile->GetChunkData(&uiBipedObjectSlots, sizeof(uiBipedObjectSlots));
             break;
         case '1MSM':
-            if (pslider) {
+            if (pcurrentSlider) {
                 char cmsm[0x104];
                 memset(cmsm, 0, sizeof(cmsm));
                 apFile->GetChunkData(cmsm, sizeof(cmsm));
-                pslider->cmorphs[1] = cmsm;
+                pcurrentSlider->cmorphs[1] = cmsm;
             }
             break;
         case '1MAN':
@@ -544,11 +544,11 @@ bool TESRace::Load(TESFile* apFile)
             bbodyData = true;
             break;
         case '0MSM':
-            if (pslider) {
+            if (pcurrentSlider) {
                 char cmsm[0x104];
                 memset(cmsm, 0, sizeof(cmsm));
                 apFile->GetChunkData(cmsm, sizeof(cmsm));
-                pslider->cmorphs[0] = cmsm;
+                pcurrentSlider->cmorphs[0] = cmsm;
             }
             break;
         case '0MAN':
@@ -606,8 +606,8 @@ bool TESRace::Load(TESFile* apFile)
                 FormIndex iconditionIndexes[32];
                 apFile->GetChunkData(iconditionIndexes, sizeof(iconditionIndexes));
                 for (unsigned i = 0; i < 32; ++i) {
-                    const ActorValueInfo* const info = ActorValue::RemapActorValueIndex(iconditionIndexes[i].uiID);
-                    pBipedObjectConditionA[i] = info ? AsPointer<ActorValueInfo>(reinterpret_cast<const TESForm*>(info)->iFormID) : nullptr;
+                    const ActorValueInfo* const pinfo = ActorValue::RemapActorValueIndex(iconditionIndexes[i].uiID);
+                    pBipedObjectConditionA[i] = pinfo ? AsPointer<ActorValueInfo>(reinterpret_cast<const TESForm*>(pinfo)->iFormID) : nullptr;
                 }
             } else {
                 FormIndex uiConditionIDs[32];
@@ -659,7 +659,7 @@ bool TESRace::Load(TESFile* apFile)
         case 'DISM': {
             unsigned uiid = 0;
             apFile->GetChunkData(&uiid, sizeof(uiid));
-            pslider = &CreateMorphSlider(uiid);
+            pcurrentSlider = &CreateMorphSlider(uiid);
             break;
         }
         case 'EMAN': {
@@ -706,13 +706,13 @@ bool TESRace::Load(TESFile* apFile)
             unsigned uiroleAndFlags;
             apFile->GetChunkData(&uiroleAndFlags, sizeof(uiroleAndFlags));
             const BGSAnimationSubGraphDataSingleton::Role erole = static_cast<BGSAnimationSubGraphDataSingleton::Role>(static_cast<uint16_t>(uiroleAndFlags));
-            const bool bfirstPerson = (uiroleAndFlags & 0x10000) > 0;
+            const bool bfirst = (uiroleAndFlags & 0x10000) > 0;
             BSScrapArray<const BGSKeyword*> actorKeywordA(CurrentAnimationSubGraphData.ActorKeywordA.QSize());
             BSScrapArray<const BGSKeyword*> targetKeywordA(CurrentAnimationSubGraphData.TargetKeywordsA.QSize());
             const KeywordInitFunc keywordInitFunc(this);
             keywordInitFunc.TESRace_lambda_25fa3dc7_operator_call(CurrentAnimationSubGraphData.ActorKeywordA, actorKeywordA);
             keywordInitFunc.TESRace_lambda_25fa3dc7_operator_call(CurrentAnimationSubGraphData.TargetKeywordsA, targetKeywordA);
-            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->AddSubGraphData(uigraphRace, iFormID, erole, actorKeywordA, targetKeywordA, bfirstPerson, CurrentAnimationSubGraphData.cGraphName, CurrentAnimationSubGraphData.AnimationPathsA);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->AddSubGraphData(uigraphRace, iFormID, erole, actorKeywordA, targetKeywordA, bfirst, CurrentAnimationSubGraphData.cGraphName, CurrentAnimationSubGraphData.AnimationPathsA);
             CurrentAnimationSubGraphData.Clear();
             break;
         }
@@ -727,9 +727,9 @@ bool TESRace::Load(TESFile* apFile)
         case 'IRMF': {
             unsigned uiid = 0;
             apFile->GetChunkData(&uiid, sizeof(uiid));
-            pregion = GetFacialBoneRegion(uiid);
-            if (!pregion)
-                pregion = CreateFacialBoneRegion(esex, uiid);
+            pcurrentFacialBoneRegion = GetFacialBoneRegion(uiid);
+            if (!pcurrentFacialBoneRegion)
+                pcurrentFacialBoneRegion = CreateFacialBoneRegion(esex, uiid);
             break;
         }
         case 'IPPM':
@@ -782,12 +782,12 @@ bool TESRace::Load(TESFile* apFile)
             break;
         case 'MANA': {
             MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
-            char* const ppath = static_cast<char*>(buffer.pPtr);
-            apFile->GetChunkData(ppath);
-            pSkeletonModel[esex].SetModel(ppath);
-            if (Data.UsesSeparateChargenSkeleton() && strlen(ppath) > 4) {
+            char* const pmodel = static_cast<char*>(buffer.pPtr);
+            apFile->GetChunkData(pmodel);
+            pSkeletonModel[esex].SetModel(pmodel);
+            if (Data.UsesSeparateChargenSkeleton() && strlen(pmodel) > 4) {
                 char cchargenBuf[0x104];
-                TESNPC::GetChargenModelName(cchargenBuf, sizeof(cchargenBuf), ppath, esex == SEX_FEMALE);
+                TESNPC::GetChargenModelName(cchargenBuf, sizeof(cchargenBuf), pmodel, esex == SEX_FEMALE);
                 pSkeletonChargenModel[esex].SetModel(cchargenBuf);
             }
             break;
@@ -914,11 +914,11 @@ bool TESRace::Load(TESFile* apFile)
         }
         case 'MPPM':
             if (pgroup && ipreset < 0xffffffff) {
-                char cpreset[0x104];
-                memset(cpreset, 0, sizeof(cpreset));
-                apFile->GetChunkData(cpreset, sizeof(cpreset));
-                const BSFixedString kpreset(cpreset);
-                pgroup->PresetsA[ipreset].cmorph = cpreset;
+                char pname[0x104];
+                memset(pname, 0, sizeof(pname));
+                apFile->GetChunkData(pname, sizeof(pname));
+                const BSFixedString kpreset(pname);
+                pgroup->PresetsA[ipreset].cmorph = pname;
             }
             break;
         case 'MNGS': {
@@ -928,10 +928,10 @@ bool TESRace::Load(TESFile* apFile)
             break;
         }
         case 'NGPM': {
-            char cgroup[0x104];
-            memset(cgroup, 0, sizeof(cgroup));
-            apFile->GetChunkData(cgroup, sizeof(cgroup));
-            const BSFixedString name(cgroup);
+            char pname[0x104];
+            memset(pname, 0, sizeof(pname));
+            apFile->GetChunkData(pname, sizeof(pname));
+            const BSFixedString name(pname);
             pgroup = GetMorphGroup(esex, name, true);
             break;
         }
@@ -946,7 +946,7 @@ bool TESRace::Load(TESFile* apFile)
             LoadPreviewTransform(apFile);
             break;
         case 'NRMF':
-            pregion->Name.LoadChunk(*apFile);
+            pcurrentFacialBoneRegion->Name.LoadChunk(*apFile);
             break;
         case 'NPPM':
             if (pgroup && ipreset < 0xffffffff)
@@ -975,10 +975,10 @@ bool TESRace::Load(TESFile* apFile)
             TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case 'PAMW': {
-            char cpath[0x104];
-            memset(cpath, 0, sizeof(cpath));
-            apFile->GetChunkData(cpath, sizeof(cpath));
-            SetWrinkleMapPath(esex, cpath);
+            char ppath[0x104];
+            memset(ppath, 0, sizeof(ppath));
+            apFile->GetChunkData(ppath, sizeof(ppath));
+            SetWrinkleMapPath(esex, ppath);
             break;
         }
         case 'POTN': {
@@ -1050,11 +1050,11 @@ bool TESRace::Load(TESFile* apFile)
                 const unsigned uisize = apFile->m_actualChunkSize;
                 const unsigned arraySize = uisize / sizeof(unsigned);
                 MemoryManager::AutoScrapBuffer kbuf(uisize, 8);
-                unsigned* const ptemp = static_cast<unsigned*>(kbuf.pPtr);
-                apFile->GetChunkData(ptemp, arraySize * sizeof(unsigned));
+                unsigned* const pbuf = static_cast<unsigned*>(kbuf.pPtr);
+                apFile->GetChunkData(pbuf, arraySize * sizeof(unsigned));
                 pgroup->SlidersA.SetAllocSize(arraySize);
                 for (unsigned i = 0; i < arraySize; ++i)
-                    pgroup->SlidersA.Add(ptemp[i]);
+                    pgroup->SlidersA.Add(pbuf[i]);
             }
             break;
         case 'TPPM':

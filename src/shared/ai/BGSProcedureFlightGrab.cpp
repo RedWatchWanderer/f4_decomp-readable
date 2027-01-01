@@ -444,10 +444,10 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
         apArg3->bAllowMovingToSafePos = 0;
         return;
     }
-    Object3* value = arContext->rExecState;
+    Object3* rexecState = arContext->rExecState;
     BGSProcedureFlightGrab_UpdateExecState(apArg1, arContext, apArg3);
     tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&value->m8, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&rexecState->m8, &tmp);
     unsigned __int64 value23 = (unsigned __int64)arContext;
     void* value24 = tmp;
     if (tmp != 0)
@@ -467,10 +467,10 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
         Actor_StartFlight(ractor, FLY_STATE_CRUISING);
         TESObjectREFR_MoveRefToNewSpace(ractor, pintcell, pworld);
         union { TESObjectREFR* value19; unsigned char pad_1[4]; }; value19 = value8;
-        if (value->m10 != 0)
+        if (rexecState->m10 != 0)
         {
-            PathingRequest* value17 = value->m10;
-            value->m10 = 0;
+            PathingRequest* value17 = rexecState->m10;
+            rexecState->m10 = 0;
             if (_InterlockedDecrement((long*)&value17->uiRefCount) == 0)
             {
                 value17->vf0(-1 + 2);
@@ -1183,12 +1183,12 @@ struct PathingRequest
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
-	PathingRequest* pOld = *apThis;
+	PathingRequest* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly
@@ -1204,12 +1204,12 @@ struct PathingRequest
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyAction(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
-	PathingRequest* pOld = *apThis;
+	PathingRequest* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyAction

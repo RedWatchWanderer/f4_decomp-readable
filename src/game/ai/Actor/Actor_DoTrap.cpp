@@ -266,9 +266,9 @@ void Actor_DoTrap(Actor* apThis, TrapEntry* apTrap, TargetEntry* apTarget)
     if ((apThis != TESObjectREFR_pPlayerRefr || trapRef == nullptr || trapRef != grabRef)
         && (apTarget->uiFlags & 1) == 0)
     {
-        bhkCharacterController* charController = nullptr;
+        bhkCharacterController* pcon = nullptr;
         if (apThis->pCurrentProcess)
-            charController = AIProcess_GetCharController(apThis->pCurrentProcess);
+            pcon = AIProcess_GetCharController(apThis->pCurrentProcess);
 
         if (apThis->pParentCell)
         {
@@ -336,8 +336,8 @@ void Actor_DoTrap(Actor* apThis, TrapEntry* apTrap, TargetEntry* apTarget)
                     }
                     if (!bTrigger)
                     {
-                        if (charController)
-                            ((CharacterControllerVtbl*)charController->m_vtbl)->GetVelocity(charController, &contact.targetVel);
+                        if (pcon)
+                            ((CharacterControllerVtbl*)pcon->m_vtbl)->GetVelocity(pcon, &contact.targetVel);
                     }
                     else
                     {
@@ -352,10 +352,10 @@ void Actor_DoTrap(Actor* apThis, TrapEntry* apTrap, TargetEntry* apTarget)
                         if (resist >= 1.0f)
                             resist = 1.0f;
                         float fMult = 0.0f;
-                        float damage = (1.0f - resist) * fMult;
-                        if (damage > 0.0f)
+                        float fdamage = (1.0f - resist) * fMult;
+                        if (fdamage > 0.0f)
                         {
-                            Actor_DoDamage(apThis, damage, nullptr);
+                            Actor_DoDamage(apThis, fdamage, nullptr);
                             Actor_GetHeight(apThis);
                             (*(ActorVtbl**)apThis)->Get3D(apThis);
                             hkVector4f gamePos;

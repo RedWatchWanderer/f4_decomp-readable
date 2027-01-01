@@ -66,9 +66,9 @@ void BGSInstanceNamingRulesForm_InitComponent(BGSInstanceNamingRulesForm* link, 
 {
     if (link->unresolvedForm && apForm)
     {
-        uint32_t formId = link->formId;
-        TESForm_AddCompileIndex(&formId, TESForm_GetFile(apForm, -1));
-        BGSInstanceNamingRules* form = TESForm_GetFormByNumericID(formId);
+        uint32_t uitempint = link->formId;
+        TESForm_AddCompileIndex(&uitempint, TESForm_GetFile(apForm, -1));
+        BGSInstanceNamingRules* form = TESForm_GetFormByNumericID(uitempint);
         if (form && form->cFormType == INNR_ID)
             link->pInstanceNamingRules = form;
         else

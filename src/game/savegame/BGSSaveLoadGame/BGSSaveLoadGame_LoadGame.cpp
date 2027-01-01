@@ -481,7 +481,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		SaveGameFormInfo formInfo;
 		memset(&formInfo, 0, sizeof(formInfo));
 		apFile->Read(&formInfo, sizeof(formInfo));
-		unsigned int uiFilePosition = apFile->GetFilePosition();
+		unsigned int ibeforeFormIDMapSeekPos = apFile->GetFilePosition();
 		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiFormIDMapOffset);
 
 		BGSSaveLoadFormIDMap oldFormIDMap;
@@ -495,7 +495,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		History.AddHistory(&tempHistory);
 		tempHistory.Clear(true);
 
-		BGSSaveLoadFile_SeekSet(apFile, uiFilePosition);
+		BGSSaveLoadFile_SeekSet(apFile, ibeforeFormIDMapSeekPos);
 
 		pOldChangesMap = pChangesMap;
 		BGSSaveLoadChangesMap* pchangesMap = static_cast<BGSSaveLoadChangesMap*>(MemoryManager::Instance().Allocate(sizeof(BGSSaveLoadChangesMap), 0, false));
@@ -521,7 +521,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 			BGSLoadFormData* pformData = static_cast<BGSLoadFormData*>(MemoryManager::Instance().Allocate(sizeof(BGSLoadFormData), 0, false));
 			pformData = pformData ? new (pformData) BGSLoadFormData : 0;
 			pformData->LoadHeader(apFile);
-			ENUM_FORM_ID eFormType = pformData->FormInfo.GetFormType();
+			ENUM_FORM_ID eformType = pformData->FormInfo.GetFormType();
 			unsigned int uiFormID = pformData->iFormID;
 			bool bSkip;   // Q14: set on both paths, tested after the change removal
 			if (uiFormID)
@@ -543,7 +543,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 				bSkip = false;
 				if (pform)
 				{
-					if (pform->cFormType != eFormType)
+					if (pform->cFormType != eformType)
 					{
 						if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(uiFormID))
 						{
@@ -555,7 +555,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 						else
 						{
 							const char* pcurrentTypeName = formEnumString[pform->cFormType].pName;
-							const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : "";
+							const char* psavedTypeName = eformType < 0x9f ? formEnumString[eformType].pName : "";
 							SaveGameWarning("Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.", pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
 							bSkip = true;
 							pformData->usFlags |= 1;
@@ -566,7 +566,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 						static_cast<BGSLoadFormData&>(lfb) = *pformData;
 						lfb.iBufferPosition = 0;
 						pform->Revert(&lfb);
-						BGSChangeFlags iunrevertibleChanges = BGSChangeFlags::GetUnrevertibleChanges(ioldChangeFlags, ichangeFlags, eFormType, true);
+						BGSChangeFlags iunrevertibleChanges = BGSChangeFlags::GetUnrevertibleChanges(ioldChangeFlags, ichangeFlags, eformType, true);
 						if (iunrevertibleChanges.iFlags && !HandleUnrevertibleChanges(pform, iunrevertibleChanges, false))
 						{
 							ReconstructForms.AddForm(pform, 0);
@@ -611,11 +611,11 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 			if (pform)
 			{
 				pformData->LoadHeader(apFile);
-				ENUM_FORM_ID eFormType = pformData->FormInfo.GetFormType();
-				if (pform->cFormType != eFormType)
+				ENUM_FORM_ID eformType = pformData->FormInfo.GetFormType();
+				if (pform->cFormType != eformType)
 				{
 					const char* pcurrentTypeName = formEnumString[pform->cFormType].pName;
-					const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : "";
+					const char* psavedTypeName = eformType < 0x9f ? formEnumString[eformType].pName : "";
 					SaveGameWarning("Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.", pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
 					pChangesMap->RemoveChanges(pformData->iFormID);
 					pformData->SkipData(apFile, 0);

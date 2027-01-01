@@ -505,8 +505,8 @@ bool BGSAudioEffectChain::Load(TESFile* apFile)
     BSIAudioEffectParameters* pCurrent = nullptr;
     LoadForm(apFile);
     SetInitialized(false);
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        switch (eChunk) {
+    for (CHUNK_ID echunkID = apFile->GetTESChunk(); echunkID; echunkID = apFile->GetTESChunk()) {
+        switch (echunkID) {
         case CHUNK_OBND:
             LoadObjectBound(apFile);
             break;
@@ -544,9 +544,9 @@ bool BGSAudioEffectChain::Load(TESFile* apFile)
             break;
         case CHUNK_DNAM:
             if (pCurrent) {
-                uint32_t uiSize = apFile->m_actualChunkSize;
-                BSMemStorageAllocated<BSMemStorageScrapAllocator> buf(uiSize);
-                apFile->GetChunkData(buf.pBuffer, uiSize);
+                uint32_t uisize = apFile->m_actualChunkSize;
+                BSMemStorageAllocated<BSMemStorageScrapAllocator> buf(uisize);
+                apFile->GetChunkData(buf.pBuffer, uisize);
                 if (pCurrent->Load(buf)) {
                     EffectA.Add(pCurrent);
                 } else {

@@ -82,17 +82,17 @@ NPCAutoCalc::AVWeightPairPool* NPCAutoCalc::GetAVWeightPairPool()
     {
         MemoryContext context;
         AVWeightPairPoolNode * pNode = new AVWeightPairPoolNode;
-        AVWeightPairPoolNode * pHead =(AVWeightPairPoolNode *) *(void * *)(vBS2HkScaleSC_m128_f32_2_TESIdleManager + 0x10);
+        AVWeightPairPoolNode * pwitness =(AVWeightPairPoolNode *) *(void * *)(vBS2HkScaleSC_m128_f32_2_TESIdleManager + 0x10);
         pthreadLocal = pNode;
         AVWeightPairPoolNode * pPrevious;
         do
         {
-            pPrevious = pHead;
+            pPrevious = pwitness;
             pNode = pthreadLocal;
             pNode->pNext = pPrevious;
-            pHead =(AVWeightPairPoolNode *) _InterlockedCompareExchange64((__int64 *)(vBS2HkScaleSC_m128_f32_2_TESIdleManager + 0x10),(__int64) pthreadLocal,(__int64) pPrevious);
+            pwitness =(AVWeightPairPoolNode *) _InterlockedCompareExchange64((__int64 *)(vBS2HkScaleSC_m128_f32_2_TESIdleManager + 0x10),(__int64) pthreadLocal,(__int64) pPrevious);
         }
-        while (pHead != pPrevious);
+        while (pwitness != pPrevious);
     }
     AVWeightPairPoolNode * pNode =pthreadLocal;
     if (pNode)

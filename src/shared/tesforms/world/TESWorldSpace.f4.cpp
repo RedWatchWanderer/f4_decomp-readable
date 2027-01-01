@@ -257,11 +257,11 @@ TESForm* TESWorldSpace::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TE
     }
     if (pPersistentCell)
     {
-        TESObjectCELL* pNewCell = dynamic_cast<TESObjectCELL*>(pPersistentCell->CreateDuplicateForm(false, apCopyMap));
-        if (pNewCell)
+        TESObjectCELL* pdupcell = dynamic_cast<TESObjectCELL*>(pPersistentCell->CreateDuplicateForm(false, apCopyMap));
+        if (pdupcell)
         {
-            pdupworld->pPersistentCell = pNewCell;
-            pNewCell->SetAltered(true);
+            pdupworld->pPersistentCell = pdupcell;
+            pdupcell->SetAltered(true);
         }
     }
     if (pdupworld->pPersistentCell)
@@ -466,9 +466,9 @@ void TESWorldSpace::InitItemImpl()
         tempint = static_cast<unsigned>(reinterpret_cast<size_t>(pLightingTemplate));
         if (tempint)
         {
-            TESForm* f = Resolve(tempint);
-            if (f && f->cFormType == LGTM_ID)
-                pLightingTemplate = static_cast<BGSLightingTemplate*>(f);
+            TESForm* pform = Resolve(tempint);
+            if (pform && pform->cFormType == LGTM_ID)
+                pLightingTemplate = static_cast<BGSLightingTemplate*>(pform);
             else
                 pLightingTemplate = 0;
         }
@@ -476,9 +476,9 @@ void TESWorldSpace::InitItemImpl()
         tempint = static_cast<unsigned>(reinterpret_cast<size_t>(pLocation));
         if (tempint)
         {
-            TESForm* f = Resolve(tempint);
-            if (f && f->cFormType == LCTN_ID)
-                pLocation = static_cast<BGSLocation*>(f);
+            TESForm* pform = Resolve(tempint);
+            if (pform && pform->cFormType == LCTN_ID)
+                pLocation = static_cast<BGSLocation*>(pform);
             else
             {
                 GetFormEditorIDLength();
@@ -491,11 +491,11 @@ void TESWorldSpace::InitItemImpl()
         tempint = static_cast<unsigned>(reinterpret_cast<size_t>(pParentWorld));
         if (tempint)
         {
-            TESWorldSpace* parent = dynamic_cast<TESWorldSpace*>(Resolve(tempint));
-            if (!parent)
+            TESWorldSpace* pworld = dynamic_cast<TESWorldSpace*>(Resolve(tempint));
+            if (!pworld)
                 GetFormEditorIDLength();
-            pParentWorld = parent;
-            if (!parent)
+            pParentWorld = pworld;
+            if (!pworld)
                 sParentUseFlags = 0;
         }
         TESForm_SetInitialized(this, true);
@@ -507,13 +507,13 @@ void TESWorldSpace::InitItemImpl()
     for (; it.current != end; it.advance())
         if (it.current && it.current->Value)
             TESForm_InitItem(it.current->Value);
-    TESObjectCELL* cell = pPersistentCell;
-    if (cell)
+    TESObjectCELL* pcell = pPersistentCell;
+    if (pcell)
     {
-        if (!static_cast<bool>((cell->iFormFlags >> 3) & 1))
-            TESForm_InitItem(cell);
+        if (!static_cast<bool>((pcell->iFormFlags >> 3) & 1))
+            TESForm_InitItem(pcell);
         DoorArena doors;
-        cell->BuildTeleportDoorList(doors);
+        pcell->BuildTeleportDoorList(doors);
         Clear(TeleportDoorCache);
         Reserve(TeleportDoorCache, doors.Size);
         DoorArena::Iterator door = doors.begin();
@@ -607,7 +607,7 @@ struct File{void* field0;void* pThreadSafeParent;void* field10;void* field18;voi
 struct TESWorldSpace_OFFSET_DATA{unsigned* pCellFileOffsets;void* pCellFileSizes;float OffsetMinCoords_x,OffsetMinCoords_y,OffsetMaxCoords_x,OffsetMaxCoords_y;unsigned iFileOffset;};struct TESFileArray{void* pElements;unsigned uiNumElements;};
 inline int Coordinate(float value){float integer=(float)(int)value;if(!(value-integer>=0.f))integer-=1.f;return (int)integer>>12;}
 struct TESWorldSpace{void* field0;TESFileArray* SourceFiles;File* TESForm_GetFile(unsigned);TESWorldSpace_OFFSET_DATA* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
-bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=SourceFiles?SourceFiles->uiNumElements:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);TESWorldSpace_OFFSET_DATA* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->OffsetMinCoords_x);int startY=Coordinate(grid->OffsetMinCoords_y);int endX=Coordinate(grid->OffsetMaxCoords_x);int endY=Coordinate(grid->OffsetMaxCoords_y);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned ioffset=grid->pCellFileOffsets[(unsigned)index];if(!ioffset)continue;file->TESFile_SetOffset(ioffset+grid->iFileOffset);if(file->TESFile_GetTESForm()!=CELL_ID)continue;if(file->TESFile_GetTESChunk()!=EDID_ID)continue;int bytes=file->m_actualChunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
+bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned ifilecount=SourceFiles?SourceFiles->uiNumElements:0;for(unsigned i=0;i<ifilecount;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);TESWorldSpace_OFFSET_DATA* pdata=TESWorldSpace_GetOffsetData(file);if(!pdata)continue;int x=Coordinate(pdata->OffsetMinCoords_x);int startY=Coordinate(pdata->OffsetMinCoords_y);int imaxx=Coordinate(pdata->OffsetMaxCoords_x);int imaxy=Coordinate(pdata->OffsetMaxCoords_y);for(;x<=imaxx;++x){for(int iy=startY;iy<=imaxy;++iy){int index=TESWorldSpace_GetIndexForCellCoord(file,x,iy);if(index==-1)continue;unsigned ioffset=pdata->pCellFileOffsets[(unsigned)index];if(!ioffset)continue;file->TESFile_SetOffset(ioffset+pdata->iFileOffset);if(file->TESFile_GetTESForm()!=CELL_ID)continue;if(file->TESFile_GetTESChunk()!=EDID_ID)continue;int bytes=file->m_actualChunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=iy;Free(buffer);return true;}}}return false;}
 }   // namespace ns_TESWorldSpace_GetExtCellDataFromFileByEditorID
 
 // @f4 0x140493070  shared/tesforms/world/TESWorldSpace.cpp:2352
@@ -1351,13 +1351,13 @@ void TESWorldSpace::ClearPortalGraph()
         const auto end = pMultiboundRefMap->end();
         while (iter != end) {
             RefHandle href;
-            NiPointer<BSMultiBoundNode> spNode;
-            iter.Get(href, spNode);
+            NiPointer<BSMultiBoundNode> spnode;
+            iter.Get(href, spnode);
             MultiboundEntryAdvance(iter.pCurrent, limit)();
 
             NiPointer<TESObjectREFR> spref;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
-            if (spref && spNode && spNode->pMultiBound->GetRefCount() == 2)
+            if (spref && spnode && spnode->pMultiBound->GetRefCount() == 2)
                 spref->FreeMultiBound();
         }
     }
@@ -2645,10 +2645,10 @@ TESObjectCELL* TESWorldSpace::GetSkyCell()
     TESObjectCELL* pResult = pSkyCell;
     if (!pResult)
     {
-        TESWorldSpace* pParent = GetParentWorld(PARENT_USE_SKY_CELL);
-        if (pParent)
+        TESWorldSpace* pparent = GetParentWorld(PARENT_USE_SKY_CELL);
+        if (pparent)
         {
-            pResult = pParent->GetSkyCell();
+            pResult = pparent->GetSkyCell();
         }
         else
         {
@@ -2767,16 +2767,16 @@ void TESWorldSpace::LoadLowResMaxHeightData()
             paused = false;
         }
 
-        TESFile* file = GetFile(-1);
-        if (file && file->FindForm(this)) {
-            for (CHUNK_ID chunk = file->GetTESChunk(); chunk != kNoChunk; chunk = file->GetTESChunk()) {
+        TESFile* pfile = GetFile(-1);
+        if (pfile && pfile->FindForm(this)) {
+            for (CHUNK_ID chunk = pfile->GetTESChunk(); chunk != kNoChunk; chunk = pfile->GetTESChunk()) {
                 if (chunk == kMaxHeightData) {
-                    const uint32_t size = file->GetChunkSize();
-                    pMaxHeightData = MemoryManager::GetSingleton().Allocate(size, 0, false);
-                    file->GetChunkData(pMaxHeightData, size);
+                    const uint32_t uitotalsize = pfile->GetChunkSize();
+                    pMaxHeightData = MemoryManager::GetSingleton().Allocate(uitotalsize, 0, false);
+                    pfile->GetChunkData(pMaxHeightData, uitotalsize);
                     break;
                 }
-                if (!file->NextChunk())
+                if (!pfile->NextChunk())
                     break;
             }
         }
@@ -2866,19 +2866,19 @@ public:
 };
 
 OffsetData* TESWorldSpace::CreateOffsetData(TESFile* apFile) {
-    TESFile* root = apFile;
+    TESFile* pmainfile = apFile;
     MemoryContextScope scope(0x68);
-    while (root && TESFile_GetThreadSafeParent(root))
-        root = TESFile_GetThreadSafeParent(root);
+    while (pmainfile && TESFile_GetThreadSafeParent(pmainfile))
+        pmainfile = TESFile_GetThreadSafeParent(pmainfile);
     OffsetDataMap& offsetMap = *reinterpret_cast<OffsetDataMap*>(reinterpret_cast<uint8_t*>(this) + 0x1e8);
     OffsetData* result = 0;
-    if (offsetMap.GetAt(root, result) && result)
+    if (offsetMap.GetAt(pmainfile, result) && result)
         return result;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(OffsetData), 0, false);
     result = memory ? new (memory) OffsetData() : 0;
-    offsetMap.NiTMapBase_SetAt_TESWorldSpace(root, result);
+    offsetMap.NiTMapBase_SetAt_TESWorldSpace(pmainfile, result);
     return result;
 }
 }   // namespace ns_TESWorldSpace_CreateOffsetData
@@ -2915,13 +2915,13 @@ struct ScatterTable {
 int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_int_TESObjectCELL_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue, uint64_t* arPreviousValueHandler) {
     int result = 0;
     if (entries) {
-        BSTScatterTableEntry_int_TESObjectCELL_ptr* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_int_TESObjectCELL_ptr* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
             --freeCount;
             result = 1;
         } else {
-            BSTScatterTableEntry_int_TESObjectCELL_ptr* cur = entry;
+            BSTScatterTableEntry_int_TESObjectCELL_ptr* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     *arPreviousValueHandler = cur->Value;
@@ -2934,18 +2934,18 @@ int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_int_TESObjectCELL_ptr* 
                 BSTScatterTableEntry_int_TESObjectCELL_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_int_TESObjectCELL_ptr* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_int_TESObjectCELL_ptr* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr), entry, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr), phead, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
                     }
                     result = 1;
                 }
@@ -3058,8 +3058,8 @@ BSContainer::ForEachResult CallFunctorForEachDragonMarkerInRefPtrArray<Functor>:
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     if (refs) {
-        uint32_t count = refs->size;
-        for (uint32_t i = 0; i < count; ++i) {
+        uint32_t uicount = refs->size;
+        for (uint32_t i = 0; i < uicount; ++i) {
             TESObjectREFR* refr = (*refs)[i];
             if (refr) {
                 NiPointer<TESObjectREFR> ref(refr);

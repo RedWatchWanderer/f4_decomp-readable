@@ -740,11 +740,11 @@ void BSBNetAccountManager::OnListLegalDocuments(uint64_t aOperationId,
   BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
   if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
-    if (pTypedRequest) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSLegalDocument, BSTArrayHeapAllocator> documentList;
-      if (aspResult.get() && result == BNETRESULT_OK) {
+      if (aspResult.get() && eresult == BNETRESULT_OK) {
         for (bnet::LegalDocument* it = aspResult.get()->begin(); it != aspResult.get()->end(); ++it)
           documentList.push_back(BSLegalDocument(*it));
         DocumentLess compare = DocumentLess();
@@ -760,8 +760,8 @@ void BSBNetAccountManager::OnListLegalDocuments(uint64_t aOperationId,
           }
         }
       }
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, documentList);
+      if (prequest->callback)
+        prequest->callback(eresult, aOperationId, documentList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -981,16 +981,16 @@ void BSBNetAccountManager::OnListEntitlements(uint64_t aOperationId,
   BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
   if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSEntitlement, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
-    if (pTypedRequest) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSEntitlement, BSTArrayHeapAllocator> entitlementsList;
-      if (aspResult.get() && result == BNETRESULT_OK) {
+      if (aspResult.get() && eresult == BNETRESULT_OK) {
         for (bnet::Entitlements::Item* it = aspResult.get()->begin(); it != aspResult.get()->end(); ++it)
           entitlementsList.push_back(BSEntitlement(*it));
       }
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, entitlementsList);
+      if (prequest->callback)
+        prequest->callback(eresult, aOperationId, entitlementsList);
     }
     pParent->DeleteRequest(aOperationId);
   }

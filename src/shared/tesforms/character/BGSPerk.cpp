@@ -444,9 +444,9 @@ public:
 
 bool BGSQuestPerkEntry::Load(TESFile* apFile)
 {
-    uint32_t type = apFile->GetTESChunk();
-    while (type) {
-        switch (type) {
+    uint32_t chunkid = apFile->GetTESChunk();
+    while (chunkid) {
+        switch (chunkid) {
         case 'ATAD': {
             ChunkBuffer buffer;
             buffer.count = apFile->m_actualChunkSize;
@@ -468,7 +468,7 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile)
         }
         if (!apFile->NextChunk())
             break;
-        type = apFile->GetTESChunk();
+        chunkid = apFile->GetTESChunk();
     }
     return true;
 }
@@ -3172,16 +3172,16 @@ unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntri
     if (count == 0) {
         match = lower;
     } else {
-        int upper = count - 1;
-        while (lower <= upper && match == -1) {
-            int middle = lower + ((upper - lower) >> 1);
-            int comparison = arFunctor(arValue, arArray[middle]);
-            if (comparison > 0) {
-                lower = middle + 1;
-            } else if (comparison < 0) {
-                upper = middle - 1;
+        int iback = count - 1;
+        while (lower <= iback && match == -1) {
+            int imid = lower + ((iback - lower) >> 1);
+            int icompareResult = arFunctor(arValue, arArray[imid]);
+            if (icompareResult > 0) {
+                lower = imid + 1;
+            } else if (icompareResult < 0) {
+                iback = imid - 1;
             } else {
-                match = middle;
+                match = imid;
                 arbFoundExact = true;
             }
         }
@@ -3744,14 +3744,14 @@ struct TESFile {
 bool TESFile::TESFile_GetChunkDataStructStream_QuestPerkEntryData(QuestPerkEntryData* aStruct)
 {
     BSStreamer_ScrapStreamer buffer(m_actualChunkSize, m_currentform_sFormVersion);
-    bool read = TESFile_GetChunkData_uint(buffer.data, buffer.size);
-    if (read) {
+    bool bres = TESFile_GetChunkData_uint(buffer.data, buffer.size);
+    if (bres) {
         uint32_t formID = 0;
         buffer.Read(formID);
         buffer.Read(aStruct->uiQuestStage);
         aStruct->pQuest = reinterpret_cast<void*>(static_cast<uintptr_t>(formID));
     }
-    return read;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_QuestPerkEntryData
 
@@ -4771,15 +4771,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add
 
@@ -4794,15 +4794,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_PerkEntryUpdatedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_PerkEntryUpdatedEvent
 
@@ -4979,12 +4979,12 @@ struct ExtraInstanceDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void ExtraInstanceDataArrayScrap::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ExtraInstanceData* item = &static_cast<ExtraInstanceData*>(data)[aiStartIndex];
+    ExtraInstanceData* ploc = &static_cast<ExtraInstanceData*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->ExtraInstanceData_ctor_ExtraDataObjects();
+        if (ploc) {
+            ploc->ExtraInstanceData_ctor_ExtraDataObjects();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ConstructDefaultItems
@@ -5341,14 +5341,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (grown) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
+    if (bres) {
         void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
             *element = *aValue;
         }
     }
-    return grown;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert
 

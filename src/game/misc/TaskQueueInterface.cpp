@@ -156,9 +156,9 @@ public:
 
 // src: PC_PDB_2019 0x140d57fa0
 bool TaskQueueInterface::ProcessQueues(float afBudgetMS, unsigned int auiMaxIterations) {
-  unsigned int uiEmptyQueues = 0;
+  unsigned int uiemptyCount = 0;
   __int64 iStartTime = BSPrecisionTimer::GetTimer();
-  unsigned int uiIterations = 0;
+  unsigned int uiloop = 0;
   __int64 iBudget = (__int64)(BSPrecisionTimer_fFrequencyMS * afBudgetMS);
   do {
     unsigned thread = GetCurrentThreadId();
@@ -174,26 +174,26 @@ bool TaskQueueInterface::ProcessQueues(float afBudgetMS, unsigned int auiMaxIter
       _mm_mfence();
     }
     TaskQueueInterface_ThreadID = GetCurrentThreadId();
-    BSPackedTaskQueue *pqueue = pActiveQueue;
-    pActiveQueue = pqueue == pQueue ? pSecondaryQueue : pQueue;
+    BSPackedTaskQueue *pprocessing = pActiveQueue;
+    pActiveQueue = pprocessing == pQueue ? pSecondaryQueue : pQueue;
     ActiveQueueLock.Unlock();
-    if (!pqueue->Queue_pHead) {
-      ++uiEmptyQueues;
+    if (!pprocessing->Queue_pHead) {
+      ++uiemptyCount;
     } else {
       BSPackedTask task;
       memset(&task, 0, sizeof(task));
       bool bmore;
       do {
-        bmore = pqueue->TryPop(task);
+        bmore = pprocessing->TryPop(task);
         if (bmore)
-          pqueue->pUnpackFunc(task);
+          pprocessing->pUnpackFunc(task);
       } while (bmore);
-      uiEmptyQueues = 1;
+      uiemptyCount = 1;
     }
-  } while (uiEmptyQueues < 2 && ++uiIterations < auiMaxIterations &&
+  } while (uiemptyCount < 2 && ++uiloop < auiMaxIterations &&
            BSPrecisionTimer::GetTimer() - iStartTime <= iBudget);
   TaskQueueInterface_ThreadID = 0;
-  return uiEmptyQueues >= 2;
+  return uiemptyCount >= 2;
 }
 }   // namespace ns_TaskQueueInterface_ProcessQueues
 
@@ -6925,9 +6925,9 @@ void BSAnimationGraphManager::BSAnimationGraphManager_ForEachAnimationGraph_SetP
     MemoryContextScope scope(0x73);
     Locker locker(&slUpdateLock);
     uint32_t result = 1;
-    for (uint32_t i = 0; i < spGraphA.iSize && result == 1; ++i)
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize && result == 1; ++uigraph)
     {
-        result = RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(arFunctor, &spGraphA.Data()[i]);
+        result = RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(arFunctor, &spGraphA.Data()[uigraph]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor
@@ -7194,14 +7194,14 @@ void MemoryManager_Deallocate(void* cbuffer, void* block, bool zero); // MemoryM
 // src: PC_PDB_2019 0x140d64660
 void BSTScatterTableBase_KillTable_NiNodeSetHashPolicy(NiNodeSetTable* aTable, void (&aFunctor)(const NiPointer&, const NiPointer&), bool abFreeMemory)
 {
-	BSTScatterTableEntry* entry = aTable->pTable;
-	if (entry != nullptr) {
-		for (uint32_t uisize = aTable->uiSize; uisize != 0; ++entry) {
+	BSTScatterTableEntry* pentry = aTable->pTable;
+	if (pentry != nullptr) {
+		for (uint32_t uisize = aTable->uiSize; uisize != 0; ++pentry) {
 			--uisize;
-			if (entry->pNext != nullptr) {
-				aFunctor(entry->Item, entry->Item);
-				NiNode* object = entry->Item.m_pObject;
-				entry->pNext = nullptr;
+			if (pentry->pNext != nullptr) {
+				aFunctor(pentry->Item, pentry->Item);
+				NiNode* object = pentry->Item.m_pObject;
+				pentry->pNext = nullptr;
 				if (object != nullptr) {
 					uint32_t newRefCount = _InterlockedDecrement(&object->refCount);
 					if (newRefCount == 0)
@@ -7269,13 +7269,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& k
     (void)functor;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(capacity - 1) & hash];
-        if (!slot->pNext) {
-            new (slot) ScatterEntry(key, pTerminator);
+        ScatterEntry* phead = &entries[(capacity - 1) & hash];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(key, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            ScatterEntry* cur = phead;
             RefObj* k = key.m_pObject;
             bool found = false;
             do {
@@ -7290,19 +7290,19 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& k
             } else {
                 ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(this, entries));
                 if (spare) {
-                    uint32_t homeHash = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(slot->key.m_pObject) >> 4);
+                    uint32_t homeHash = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(phead->key.m_pObject) >> 4);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) ScatterEntry(key, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        new (spare) ScatterEntry(key, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
+                        memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->pNext = spare;
-                        new (slot) ScatterEntry(key, pTerminator);
+                        new (phead) ScatterEntry(key, pTerminator);
                     }
                     inserted = true;
                 }

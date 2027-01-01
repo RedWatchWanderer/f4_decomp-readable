@@ -672,14 +672,14 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
     else if (stepDistance < fCombatChargingStepDistanceMin.Float())
         stepDistance = fCombatChargingStepDistanceMin.Float();
     const unsigned int direction = static_cast<unsigned int>(apNode->iKey) & 0xF;
-    const bool clockwise = (direction & 1) > 0;
+    const bool bleft = (direction & 1) > 0;
     const unsigned int directionIndex = direction >> 1;
     const int directionSign = (directionIndex & 1) ? -1 : 1;
     const int directionOffset = (static_cast<int>(directionIndex + 1) / 2) * directionSign;
     const float directionScale = static_cast<float>(directionOffset);
-    const float goalAngle =
+    const float fgoalAngle =
         (fCombatChargingDirectionGoalAngleOffset.Float() * directionScale + spSearchData->fGoalAngle) * DEG_1_CombatBehaviorChargingMovement;
-    const bool atStart = apNode->pParentAStarNode == 0;
+    const bool bstartNode = apNode->pParentAStarNode == 0;
     unsigned int connectionCount = 1;
 
     float fsideswipePosAngleRange = fCombatChargingSideswipePosAngleSpread.Float();
@@ -687,7 +687,7 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
         fsideswipePosAngleRange = 90.0f;
     else if (fsideswipePosAngleRange < 0.0f)
         fsideswipePosAngleRange = 0.0f;
-    const float cosSpread = cosf((90.0f - fsideswipePosAngleRange) * DEG_1_CombatBehaviorChargingMovement);
+    const float forthogonalDotProductMax = cosf((90.0f - fsideswipePosAngleRange) * DEG_1_CombatBehaviorChargingMovement);
 
     const bool considerDirectPath = spSearchData->bConsiderDirectPath;
     // Q14: Construct the current displacement component by component and use point subtraction for the original.
@@ -701,7 +701,7 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
     else
         fangle = originalVector.GetZAngleFromVector();
     float relativeAngle;
-    if (clockwise)
+    if (bleft)
         relativeAngle = spSearchData->fStartAngle - fangle;
     else
         relativeAngle = fangle - spSearchData->fStartAngle;
@@ -725,7 +725,7 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
 
     NodeMapValue nodeData;
     bool reached = NodeMap.GetAt(MakeLocationKey(node.Location, direction), nodeData) ? nodeData.Second : false;
-    if (angleTravelled > goalAngle)
+    if (angleTravelled > fgoalAngle)
         reached = true;
 
     const float scaledDistance = fCombatChargingGoalCheckDistanceMult.Float() * spSearchData->fChargeDistance;
@@ -740,12 +740,12 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
     if (reached && currentDistanceSq < goalCheckDistance * goalCheckDistance)
     {
         // Q14: local of ours for the in-range-or-facing test (the in-range part is kept as a bool before the angle test)
-        bool approachable = spSearchData->fRange * spSearchData->fRange > currentDistanceSq;
-        if (!approachable &&
+        bool binRange = spSearchData->fRange * spSearchData->fRange > currentDistanceSq;
+        if (!binRange &&
             fabsf(GetAngleDelta(tangent, currentVector.GetZAngleFromVector() + DEG_180_CombatBehaviorChargingMovement)) <
                 fCombatChargingMaxTurnAngleGoal.Float() * DEG_1_CombatBehaviorChargingMovement)
-            approachable = true;
-        if (approachable)
+            binRange = true;
+        if (binRange)
         {
             if (spTargetLocationSearch && spTargetLocationSearch->GoalLocationArray.GetSize())
             {
@@ -779,7 +779,7 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
 
                     if (!considerDirectPath)
                     {
-                        if (candidateDot >= cosSpread)
+                        if (candidateDot >= forthogonalDotProductMax)
                             continue;
                         if (spSearchData->bIsSideChosen && (tangentDot > 0.0f) != spSearchData->bSidePreference)
                             continue;
@@ -821,14 +821,14 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
 
                 for (unsigned int i = 0; i < LocationIndexDistanceArray.GetSize(); ++i)
                 {
-                    const unsigned int goalIndex = LocationIndexDistanceArray[i].Second.First;
-                    BSPathingLocation newPathingLocation(spTargetLocationSearch->GoalLocationArray[goalIndex].Location,
+                    const unsigned int uigoalIndex = LocationIndexDistanceArray[i].Second.First;
+                    BSPathingLocation newPathingLocation(spTargetLocationSearch->GoalLocationArray[uigoalIndex].Location,
                                                          currentPathingLocation);
                     FindTriangleForLocationTraversableFilter filter(pSearch->spRequest->ActorAttributes.ucTraversalFlags, 0.0f,
                                                                     64.0f);
                     if (newPathingLocation.ResolveNavMeshInfo(filter) && newPathingLocation.HasNavMeshData() &&
                         pSearch->GetBuilder()->CheckStraightPath(currentPathingLocation, newPathingLocation, false) &&
-                        spTargetLocationSearch->ReserveGoalLocation(goalIndex))
+                        spTargetLocationSearch->ReserveGoalLocation(uigoalIndex))
                     {
                         if (considerDirectPath)
                         {
@@ -841,8 +841,8 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
                                 // Q14: Cache the array base before the heading call and index it afterward.
                                 const CombatTargetLocationData* goalLocations = &spTargetLocationSearch->GoalLocationArray[0];
                                 const float heading = dir.GetUnclampedZAngleFromVector();
-                                if (fabsf(GetAngleDelta(goalLocations[goalIndex].Angle.fAngle, heading)) <
-                                    goalLocations[goalIndex].Angle.fWidth * 0.5f)
+                                if (fabsf(GetAngleDelta(goalLocations[uigoalIndex].Angle.fAngle, heading)) <
+                                    goalLocations[uigoalIndex].Angle.fWidth * 0.5f)
                                 {
                                     UnitizeLoadedA(dir);
                                     // Q14: Compute the chosen point in parallel and store only its three position components.
@@ -890,14 +890,14 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
         if (!reached)
         {
             const float distanceBeyondRange = LengthA(originalVector) - spSearchData->fRange;
-            float rangeFraction = distanceBeyondRange /
+            float fdistancePercent = distanceBeyondRange /
                                   ((fCombatChargingDirectionDistanceMult.Float() * directionScale + 1.0f) *
                                    (chargeDistance - range));
-            if (!(rangeFraction > 0.0f))
-                rangeFraction = 0.0f;
+            if (!(fdistancePercent > 0.0f))
+                fdistancePercent = 0.0f;
 
-            dir = SteeringDirection(originalVector, clockwise, searchData, directionScale,
-                                     rangeFraction, angleTravelled, goalAngle);
+            dir = SteeringDirection(originalVector, bleft, searchData, directionScale,
+                                     fdistancePercent, angleTravelled, fgoalAngle);
         }
         UnitizeLoadedA(dir);
 
@@ -929,7 +929,7 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
             LimitTurn(dir, tangent, delta, turnSign);
         }
 
-        if (!atStart)
+        if (!bstartNode)
             connectionCount = (reached ? iCombatChargingAngleOffsetGoalCount.uValue.u
                                        : iCombatChargingAngleOffsetCount.uValue.u) + 1;
         for (unsigned int index = 0; index < connectionCount; ++index)
@@ -945,7 +945,7 @@ bool CombatPathingSearchPolicyCharge::GetNodeConnections(
                     offset = maximumOffset;
                 else if (offset < minimumOffset)
                     offset = minimumOffset;
-                BSUtilities::RotateVector(rotatedDir, offset * (clockwise ? -DEG_1_CombatBehaviorChargingMovement : DEG_1_CombatBehaviorChargingMovement), 2);
+                BSUtilities::RotateVector(rotatedDir, offset * (bleft ? -DEG_1_CombatBehaviorChargingMovement : DEG_1_CombatBehaviorChargingMovement), 2);
             }
 
             AlignedPoint3A newLocation;

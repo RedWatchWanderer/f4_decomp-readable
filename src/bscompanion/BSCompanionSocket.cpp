@@ -543,11 +543,11 @@ struct BSTEventSinkOnCompanionDisconnected_EventPtrArray : BSTArrayHeapAllocator
 uint32_t BSTEventSinkOnCompanionDisconnected_EventPtrArray::Add(BSTEventSinkOnCompanionDisconnected_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkOnCompanionDisconnected_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(data)[index]) BSTEventSinkOnCompanionDisconnected_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkOnCompanionDisconnected_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkOnCompanionDisconnected_Event**>(data)[iindex]) BSTEventSinkOnCompanionDisconnected_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_OnCompanionDisconnected
 

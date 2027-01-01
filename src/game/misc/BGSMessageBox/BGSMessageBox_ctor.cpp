@@ -41,7 +41,7 @@ namespace BGSMessageBox {
 
 int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const char* apCaption, ...)
 {
-    int iResult = 1;
+    int ibutton = 1;
     va_list varArgs;
     va_start(varArgs, apCaption);
     appTimer.Disable();
@@ -62,13 +62,13 @@ int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const 
         if (cType != 0 && cType != 2) {
             BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", apText, 0, WARNING_NONE, pButton1, pButton2, pButton3, 0, false);
         } else if (!BSGraphics_bFullScreen_uValue_str) {
-            iResult = MessageBoxA(0, apText, apCaption, uiType);
+            ibutton = MessageBoxA(0, apText, apCaption, uiType);
         }
         bonlyOnce_BGSMessageBox = true;
     } else if (!BSGraphics_bFullScreen_uValue_str) {
-        iResult = MessageBoxA(0, apText, apCaption, uiType);
+        ibutton = MessageBoxA(0, apText, apCaption, uiType);
     }
     appTimer.Enable();
     va_end(varArgs);
-    return iResult;
+    return ibutton;
 }

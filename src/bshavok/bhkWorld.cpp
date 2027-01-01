@@ -139,11 +139,11 @@ void hclBSWorld::RemoveClothInstances(const ObjectList& arClothInstanceA)
     PhysicsObject* const* end = arClothInstanceA.End();
     for (; cursor.current != end; ++cursor.current)
     {
-        PhysicsObject* object = *cursor.current;
+        PhysicsObject* pcloth = *cursor.current;
         int32_t index = -1;
         for (int32_t scan = 0; scan < m_clothInstances.m_size; ++scan)
         {
-            if (m_clothInstances.m_data[scan] == object)
+            if (m_clothInstances.m_data[scan] == pcloth)
             {
                 index = scan;
                 break;
@@ -151,7 +151,7 @@ void hclBSWorld::RemoveClothInstances(const ObjectList& arClothInstanceA)
         }
         if (index != -1)
         {
-            hclWorld_removeClothInstance(this, object);
+            hclWorld_removeClothInstance(this, pcloth);
         }
     }
 
@@ -3142,9 +3142,9 @@ unsigned char bhkWorld::SaveSnapshot(unsigned __int64 apFileName)
 	{
 	hknpWorldSnapshot_ctor_hknpWorld(&snapShot, u602);
 	hkResult* r1 = hknpWorldSnapshot_save_char(&snapShot, &kLocal8, apFileName);
-	unsigned char v1 = !r1->m_enum;
+	unsigned char bret = !r1->m_enum;
 	hknpWorldSnapshot_dtor(&snapShot);
-	return (unsigned char)v1;
+	return (unsigned char)bret;
 	}
 	return 0;
 }
@@ -3702,8 +3702,8 @@ private:
 // src: PC_PDB_2019 0x141d72a30
 void bhkWorld::ScaleSolverInfo()
 {
-    hknpBSWorld* world = spWorldNP.val();
-    ScopedPhysicsWorldLock lock(world, ScopedPhysicsWorldLock::Write);
+    hknpBSWorld* pnpWorld = spWorldNP.val();
+    ScopedPhysicsWorldLock lock(pnpWorld, ScopedPhysicsWorldLock::Write);
 
     const float baseStep = 0.016666668f;
     const float targetTime = 4.0f;
@@ -3715,7 +3715,7 @@ void bhkWorld::ScaleSolverInfo()
     if (numSteps < minSteps)
         numSteps = minSteps;
 
-    hknpSolverInfo& solverInfo = world->m_solverInfo;
+    hknpSolverInfo& solverInfo = pnpWorld->m_solverInfo;
     const float simulatedTime = static_cast<float>(numSteps) * stepTime;
     const float tau = 0.6f / (simulatedTime * 0.25f);
     solverInfo.setTauAndDamping(tau, damping);
@@ -5614,16 +5614,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_bhkCharProxyController(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -5654,16 +5654,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_bhkCharRigidBodyController(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -5707,17 +5707,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_hknpBSWorld(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -5762,13 +5762,13 @@ struct ScatterTable {
 int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
     int result = 0;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = 1;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Item == *aKey) {
                     result = -1;
@@ -5780,18 +5780,18 @@ int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t auiH
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBSWorld(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = 1;
                 }
@@ -6472,7 +6472,7 @@ struct NiNode : NiAVObject
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject != NULL)
     {
         apAVObject->ClearAttached();
@@ -6481,14 +6481,14 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(NiAVObject* apAVObject, 
         if (pnode != NULL)
         {
             unsigned int icount = pnode->m_kChildren_m_usSize;
-            for (unsigned int i = 0; i < icount && result != 1; ++i)
+            for (unsigned int i = 0; i < icount && econtrol != 1; ++i)
             {
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9
 
@@ -8444,13 +8444,13 @@ bhkTaskSchedule::bhkTaskSchedule(hkTaskGraph& arGraph)
     InitialRunnable = 0;
     for (unsigned int i = 0; i < TotalTasks; ++i)
     {
-        const int iruns = arGraph.m_tasks[i].m_multiplicity;
+        const int multiplicity = arGraph.m_tasks[i].m_multiplicity;
         pTaskA[i].pTask = arGraph.m_tasks[i].m_task;
-        pTaskA[i].RemainingRuns = iruns;
+        pTaskA[i].RemainingRuns = multiplicity;
         pTaskA[i].RemainingParents = 0;
-        pTaskA[i].TotalRuns = iruns;
+        pTaskA[i].TotalRuns = multiplicity;
         pTaskA[i].ChildLink = 0xffff;
-        TotalRuns += iruns;
+        TotalRuns += multiplicity;
     }
     InitialRunnable = TotalRuns;
     const unsigned int iDependencies = arGraph.m_dependencies.getSize();
@@ -8460,10 +8460,10 @@ bhkTaskSchedule::bhkTaskSchedule(hkTaskGraph& arGraph)
         const hkTaskGraph::Dependency& rdep = arGraph.m_dependencies[i];
         const unsigned short usThis = usLink++;
         ChildLink& rlink = pLinksA[usThis];
-        TaskDesc& rparent = pTaskA[rdep.m_parentId.m_value];
+        TaskDesc& rtask = pTaskA[rdep.m_parentId.m_value];
         rlink.Task = rdep.m_childId.m_value;
-        rlink.Next = rparent.ChildLink;
-        rparent.ChildLink = usThis;
+        rlink.Next = rtask.ChildLink;
+        rtask.ChildLink = usThis;
         if (_InterlockedIncrement(&pTaskA[rdep.m_childId.m_value].RemainingParents.Value) == 1)
             InitialRunnable -= pTaskA[rdep.m_childId.m_value].TotalRuns;
     }
@@ -11694,9 +11694,9 @@ uint32_t BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add(KeywordPointer
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(amValue);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add
 
@@ -11720,8 +11720,8 @@ extern "C" void BSTArray_Add_DeferredPhysicsWorld(BSTArray* self, const __m128* 
     } functor;
     functor.vtable = &BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     functor.allocator = self;
-    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), self->iAllocSize, 0x20);
-    __m128* dest = reinterpret_cast<__m128*>(reinterpret_cast<uint8_t*>(self->pBuffer) + (static_cast<uint64_t>(index) << 5));
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->base, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), self->iAllocSize, 0x20);
+    __m128* dest = reinterpret_cast<__m128*>(reinterpret_cast<uint8_t*>(self->pBuffer) + (static_cast<uint64_t>(iindex) << 5));
     if (dest != nullptr) {
         __m128 a = amValue[0];
         dest[0] = a;
@@ -11782,14 +11782,14 @@ struct MyArray : Alloc, BSTArrayBase {
 uint32_t MyArray::Add(Cmd&& amValue)
 {
     Functor functor(this);
-    uint32_t index = this->BSTArrayBase::AddUninitialized(functor, capacity, sizeof(Cmd));
-    Cmd* ploc = (Cmd*)data + index;
+    uint32_t iindex = this->BSTArrayBase::AddUninitialized(functor, capacity, sizeof(Cmd));
+    Cmd* ploc = (Cmd*)data + iindex;
     if (ploc) {
         memcpy(&ploc->NPCommand.m0, &amValue.NPCommand.m0, 16);
         ploc->NPCommand.m4 = amValue.NPCommand.m4;
         ploc->pPhysicsWorld = amValue.pPhysicsWorld;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_hknpSetBodyPositionCommand
 
@@ -11824,10 +11824,10 @@ template<class T,class Allocator> class BSTArray : public Allocator, public BSTA
 // src: PC_PDB_2019 0x141d7a440
 template<> unsigned int BSTArray<DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>,BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>&& amValue) {
     BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor allocator(this);
-    const unsigned int index=AddUninitialized(allocator,capacity,sizeof(DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>));
-    new (static_cast<DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>*>(data)+index)
+    const unsigned int iindex=AddUninitialized(allocator,capacity,sizeof(DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>));
+    new (static_cast<DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>*>(data)+iindex)
         DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>(static_cast<DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>&&>(amValue));
-    return index;
+    return iindex;
 }
 
 
@@ -11896,8 +11896,8 @@ uint32_t BSTArray<T, A>::Add(T&& amValue)
 {
     typename BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor functor(this);
     uint32_t index = base.AddUninitialized(functor, this->capacity, sizeof(T));
-    T* p = &static_cast<T*>(this->data)[index];
-    new (p) T(amValue);
+    T* ploc = &static_cast<T*>(this->data)[index];
+    new (ploc) T(amValue);
     return index;
 }
 
@@ -12762,10 +12762,10 @@ struct BSTArray_DeferredPhysicsWorld_ThreadLocalCommands
 // Constructs count entries in place, starting at index.
 void BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(BSTArray_DeferredPhysicsWorld_ThreadLocalCommands* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    DeferredPhysicsWorld_ThreadLocalCommands* entry = &array->pBuffer[aiStartIndex];
+    DeferredPhysicsWorld_ThreadLocalCommands* ploc = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i) {
-        new (entry) DeferredPhysicsWorld_ThreadLocalCommands;
-        ++entry;
+        new (ploc) DeferredPhysicsWorld_ThreadLocalCommands;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_DeferredPhysicsWorld
@@ -13665,15 +13665,15 @@ public:
 // src: PC_PDB_2019 0x141d7bda0
 void bhkTaskSchedule::OnTaskFinish(const TaskDesc& arTask)
 {
-    uint32_t released = 0;
+    uint32_t tasksAdded = 0;
     for (uint16_t us = arTask.firstLink; us != 0xffff; us = links[us].next)
     {
         Node& node = nodes[links[us].node];
         if (_InterlockedDecrement((long*)&node.pendingCount) == 0)
-            released += node.readyCount;
+            tasksAdded += node.readyCount;
     }
-    if (workerCount != 0 && released != 0)
-        ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, released, 0);
+    if (workerCount != 0 && tasksAdded != 0)
+        ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, tasksAdded, 0);
 }
 
 }
@@ -13722,17 +13722,17 @@ struct bhkTaskSchedule
 // Runs ready nodes until every node has finished or nothing is pending.
 void bhkTaskSchedule::bhkTaskSchedule_Process()
 {
-    uint32_t done = 0;
+    uint32_t minFetch = 0;
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x33;
-    while (done < TotalTasks)
+    while (minFetch < TotalTasks)
     {
         if (RemainingTasks == 0)
             break;
         WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0xFFFFFFFF);
-        for (uint32_t i = done; i < TotalTasks && RemainingTasks != 0; ++i)
+        for (uint32_t curr = minFetch; curr < TotalTasks && RemainingTasks != 0; ++curr)
         {
-            TaskDesc* node = &pTaskA[i];
+            TaskDesc* node = &pTaskA[curr];
             if (node->RemainingRuns > 0)
             {
                 if (node->RemainingParents == 0)
@@ -13747,24 +13747,24 @@ void bhkTaskSchedule::bhkTaskSchedule_Process()
                             if (_InterlockedDecrement(&RemainingTasks) != 0)
                             {
                                 bhkTaskSchedule_OnTaskFinish(node);
-                                if (i == done)
-                                    ++done;
+                                if (curr == minFetch)
+                                    ++minFetch;
                             }
                             else
                             {
-                                done = TotalTasks;
+                                minFetch = TotalTasks;
                                 if (ThreadCount)
                                     ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, ThreadCount - 1, 0);
                             }
                         }
-                        i = TotalTasks;
+                        curr = TotalTasks;
                     }
-                    else if (i == done)
-                        ++done;
+                    else if (curr == minFetch)
+                        ++minFetch;
                 }
             }
-            else if (i == done)
-                ++done;
+            else if (curr == minFetch)
+                ++minFetch;
         }
     }
     etMemContextS = saved.value;
@@ -13808,19 +13808,19 @@ void BSTScatterTableBase_Rehash_hknpBSWorld(Table_BSTScatterTableBase_Rehash_hkn
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -14004,7 +14004,7 @@ void BSTArray_DestructItems_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_Def
 
 bool BSTArray_SetSize_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredPhysicsWorld* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Owner* e = static_cast<Owner*>(array->allocator.data);
         if (e) {
@@ -14022,15 +14022,15 @@ bool BSTArray_SetSize_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredP
     } else {
         uint32_t size = array->count.size;
         if (aiNewSize == size) {
-            ok = true;
+            bres = true;
         } else {
             uint32_t capacity = array->allocator.capacity;
             if (aiNewSize > capacity) {
                 if (capacity == 0)
-                    ok = BSTArrayHeapAllocator_Allocate(array, aiNewSize, 0xa8);
+                    bres = BSTArrayHeapAllocator_Allocate(array, aiNewSize, 0xa8);
                 else
-                    ok = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, 0xa8);
-                if (ok)
+                    bres = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, 0xa8);
+                if (bres)
                     BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(array, array->count.size, aiNewSize - array->count.size);
             } else if (aiNewSize < size) {
                 BSTArray_DestructItems_DeferredPhysicsWorld(array, aiNewSize, size - aiNewSize);
@@ -14039,9 +14039,9 @@ bool BSTArray_SetSize_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredP
             }
         }
     }
-    if (ok)
+    if (bres)
         array->count.size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_DeferredPhysicsWorld
 
@@ -14056,18 +14056,18 @@ struct BSTArray {
     bool BSTArray_SetSize_bhkNPCollisionObject(unsigned int newSize);
 };
 bool BSTArray::BSTArray_SetSize_bhkNPCollisionObject(unsigned int aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (pBuffer) {
             BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(aiNewSize, iSize);
             iSize = aiNewSize;
         }
     } else if (aiNewSize == iSize) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > iAllocSize) {
-        if (iAllocSize == 0) ok = BSTArrayHeapAllocator_Allocate(aiNewSize, 0x18);
-        else ok = BSTArrayHeapAllocator_Reallocate(aiNewSize, iSize, 0, 0, 0x18);
-        if (!ok) goto done;
+        if (iAllocSize == 0) bres = BSTArrayHeapAllocator_Allocate(aiNewSize, 0x18);
+        else bres = BSTArrayHeapAllocator_Reallocate(aiNewSize, iSize, 0, 0, 0x18);
+        if (!bres) goto done;
         BSTArray_ConstructDefaultItems_bhkNPCollisionObject(iSize, aiNewSize - iSize);
     } else if (aiNewSize < iSize) {
         BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(aiNewSize, iSize - aiNewSize);
@@ -14076,7 +14076,7 @@ bool BSTArray::BSTArray_SetSize_bhkNPCollisionObject(unsigned int aiNewSize) {
     }
     iSize = aiNewSize;
 done:
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_bhkNPCollisionObject
 
@@ -14242,26 +14242,26 @@ public:
 template <>
 bool PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>::TryAdd(hkBlockStreamBase::Block* apElement)
 {
-    unsigned int uiTail = uiQueueAlloced;
-    unsigned int uiNext = uiTail + 1;
+    unsigned int i = uiQueueAlloced;
+    unsigned int uiNext = i + 1;
     while (((uiQueueFetched ^ uiNext) & 0xfff) != 0)
     {
-        if ((unsigned int)_InterlockedCompareExchange(&uiQueueAlloced, uiNext, uiTail) == uiTail)
+        if ((unsigned int)_InterlockedCompareExchange(&uiQueueAlloced, uiNext, i) == i)
         {
-            QueueA[uiTail & 0xfff] = apElement;
-            unsigned int uiCommit = uiQueueEnd;
-            while (QueueA[uiCommit & 0xfff])
+            QueueA[i & 0xfff] = apElement;
+            unsigned int j = uiQueueEnd;
+            while (QueueA[j & 0xfff])
             {
                 if (uiQueueEnd == uiQueueAlloced)
                     break;
-                if ((unsigned int)_InterlockedCompareExchange(&uiQueueEnd, uiCommit + 1, uiCommit) != uiCommit)
+                if ((unsigned int)_InterlockedCompareExchange(&uiQueueEnd, j + 1, j) != j)
                     break;
-                uiCommit = uiQueueEnd;
+                j = uiQueueEnd;
             }
             return true;
         }
-        uiTail = uiQueueAlloced;
-        uiNext = uiTail + 1;
+        i = uiQueueAlloced;
+        uiNext = i + 1;
     }
     return false;
 }

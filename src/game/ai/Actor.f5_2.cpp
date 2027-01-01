@@ -335,20 +335,20 @@ void Actor::Jump(float afRequestedJumpHeightC) {
     bool canJump =
         actionData.DoIt() || pcon->GetState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0 || IsInActiveCombat();
     if (!bForceJumpingFromGraph_uValue_str && canJump && spactor.m_pObject == this) {
-      float height = afRequestedJumpHeightC;
-      if (height <= 0.0f) {
+      float fjumpHeight = afRequestedJumpHeightC;
+      if (fjumpHeight <= 0.0f) {
         float baseHeight = fJumpHeightMin_uValue_str;
-        height = GetScale() * baseHeight;
+        fjumpHeight = GetScale() * baseHeight;
         if (pcon->GetState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0)
-          height *= fJumpSwimmingMult_uValue_str;
+          fjumpHeight *= fJumpSwimmingMult_uValue_str;
         ActorValueInfo *pjumpHeightModAV = GetJumpHeightModifier();
         if (pjumpHeightModAV) {
-          float modifier = actorValues.GetActorValue(*pjumpHeightModAV);
-          if (modifier != 0.0f)
-            height *= modifier;
+          float fjumpHeightModifier = actorValues.GetActorValue(*pjumpHeightModAV);
+          if (fjumpHeightModifier != 0.0f)
+            fjumpHeight *= fjumpHeightModifier;
         }
       }
-      pcon->Jump(height);
+      pcon->Jump(fjumpHeight);
       if (this == TESObjectREFR_pPlayerRefr && PowerArmor::QActorInPowerArmor(*this))
         PowerArmor::DrainPlayerBattery(fPowerArmorPowerDrainPerJump_uValue_str);
     }
@@ -1287,12 +1287,12 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                     {
                         if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) <= fbreakdistance * fbreakdistance)
                         {
-                            bool bWeaponDrawn = pPlayer_2->IsWeaponDrawn();   // Q14: the drawn test kept as a value for both restart-timer tests
-                            if (bWeaponDrawn && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus == FLT_MAX)
+                            bool bweaponout = pPlayer_2->IsWeaponDrawn();   // Q14: the drawn test kept as a value for both restart-timer tests
+                            if (bweaponout && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus == FLT_MAX)
                             {
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus = fAIDelayShowDialogueMenuonFocus.Float();
                             }
-                            else if (bWeaponDrawn && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus > 0.0f)
+                            else if (bweaponout && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus > 0.0f)
                             {
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus -= appTimer_fDelta;
                             }
@@ -1834,13 +1834,13 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
             pitem = ExtraDataList_GetExtraSayToTopicDialogueItem(GetExtraList(this));
             if (pitem && DialogueItem_GetCurrentResponse(pitem)) {
                 ExtraSayToTopicInfo* psay = ExtraDataList_GetSayToExtra(GetExtraList(this));
-                const BGSSoundOutput* poutput = 0;
-                const BGSSoundCategory* pcategory = 0;
+                const BGSSoundOutput* pvoiceOutputModel = 0;
+                const BGSSoundCategory* pvoiceCategory = 0;
                 if (psay) {
-                    poutput = psay->pSoundOutput;
-                    pcategory = psay->pCategory;
+                    pvoiceOutputModel = psay->pSoundOutput;
+                    pvoiceCategory = psay->pCategory;
                 }
-                TESObjectREFR_VoiceSoundFunction(this, handle, 0, this, poutput, pcategory);
+                TESObjectREFR_VoiceSoundFunction(this, handle, 0, this, pvoiceOutputModel, pvoiceCategory);
                 AIProcess_SetSoundHandle(pCurrentProcess, kVoice, handle);
                 cSoundCallBackSet = 3;
             }
@@ -1967,37 +1967,37 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
             if (fVoiceLengthTotal > 0.0f)
                 fVoiceTimer = fVoiceLengthTotal + fVoiceTimer;
         }
-        DialogueItem* pgreet = AIProcess_GetGreetingInfo(pCurrentProcess);
-        if (pgreet && pgreet->pInfo)
-            TESTopicInfo_RunResult(pgreet->pInfo, TOPIC_INFO_RESULT_SCRIPT(0), GetSpeakerHandle(this), false);
+        DialogueItem* pitem = AIProcess_GetGreetingInfo(pCurrentProcess);
+        if (pitem && pitem->pInfo)
+            TESTopicInfo_RunResult(pitem->pInfo, TOPIC_INFO_RESULT_SCRIPT(0), GetSpeakerHandle(this), false);
         if (!BSSoundHandle_GetDuration(&handle)) {
-            unsigned __int64 ulength = 20;
-            if (pgreet && DialogueItem_GetCurrentResponse(pgreet) && BSFixedStringCS_QLength(&DialogueItem_GetCurrentResponse(pgreet)->cText) > 20)
-                ulength = BSFixedStringCS_QLength(&DialogueItem_GetCurrentResponse(pgreet)->cText);
-            fVoiceTimer = (float)ulength * fAIDefaultSpeechMult_uValue_str;
+            unsigned __int64 ilength = 20;
+            if (pitem && DialogueItem_GetCurrentResponse(pitem) && BSFixedStringCS_QLength(&DialogueItem_GetCurrentResponse(pitem)->cText) > 20)
+                ilength = BSFixedStringCS_QLength(&DialogueItem_GetCurrentResponse(pitem)->cText);
+            fVoiceTimer = (float)ilength * fAIDefaultSpeechMult_uValue_str;
         }
         cSoundCallBackSet = 4;
         fVoiceLengthTotal = fVoiceTimer;
         if (AIProcess_GetGreetingFlag(pCurrentProcess)) {
             if (!BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->bFlag)
                 AIProcess_ResetFaceData(pCurrentProcess, *this, 0.0f);
-            if (!AIProcess_IsPlayingPCap(pCurrentProcess) && pgreet) {
-                DialogueResponse* presponse = DialogueItem_GetCurrentResponse(pgreet);
+            if (!AIProcess_IsPlayingPCap(pCurrentProcess) && pitem) {
+                DialogueResponse* presponse = DialogueItem_GetCurrentResponse(pitem);
                 if (presponse)
                     Actor_PlayTalkIdle(this, presponse->pSpeakerIdle, BSFixedString_QString(&presponse->strVoice));
             }
-            if (pgreet && DialogueItem_GetCurrentResponse(pgreet)) {
-                unsigned __int64 ulength = BSFixedStringCS_QLength(&DialogueItem_GetCurrentResponse(pgreet)->cText);
+            if (pitem && DialogueItem_GetCurrentResponse(pitem)) {
+                unsigned __int64 ilength = BSFixedStringCS_QLength(&DialogueItem_GetCurrentResponse(pitem)->cText);
                 if (this != TESObjectREFR_pPlayerRefr || !(fVoiceLengthTotal > fDialoguePaddedAudioLengthMin_uValue_str) ||
-                    (float)ulength * fAIDefaultSpeechMult_uValue_str * fDialoguePaddedAudioLengthMin_uValue_str > fVoiceLengthTotal) {
-                    TESTopic* ptopic = pgreet->pTopic;
-                    TESTopicInfo* pinfo = pgreet->pInfo;
-                    unsigned int usubtype = ptopic ? ptopic->m_Data_iSubtype : 0x7d;
-                    if (pinfo && !(usubtype >= 0x71 && usubtype <= 0x74)) {
+                    (float)ilength * fAIDefaultSpeechMult_uValue_str * fDialoguePaddedAudioLengthMin_uValue_str > fVoiceLengthTotal) {
+                    TESTopic* ptopic = pitem->pTopic;
+                    TESTopicInfo* pinfo = pitem->pInfo;
+                    unsigned int etype = ptopic ? ptopic->m_Data_iSubtype : 0x7d;
+                    if (pinfo && !(etype >= 0x71 && etype <= 0x74)) {
                         SubtitleManager* psubtitles = BSTSingletonSDMBase_pinstanceS_SubtitleManager;
                         psubtitles->ShowSubtitle(this, AIProcess_GetSubtitleItem(pCurrentProcess), pinfo, pinfo->ucSubtitlePriority == SP_FORCE);
                     }
-                    pgreet->bSubtitle = true;
+                    pitem->bSubtitle = true;
                 }
             }
         }
@@ -2768,14 +2768,14 @@ bool Actor::MovetoHigh() {
     if (!IsDead(false))
       GetProcessLists()->InsertAliveActor(GetActorHandle());
     bool bWeaponDrawn = false;
-    int eOldLevel = 3;
+    int aeCurrentList = 3;
     if (pCurrentProcess) {
-      eOldLevel = pCurrentProcess->ucProcessLevel;
-      ActorPackage *pPackage = pCurrentProcess->GetCurrentPackage();
-      if (pPackage)
-        bWeaponDrawn = pPackage->GetFlag(23);
+      aeCurrentList = pCurrentProcess->ucProcessLevel;
+      ActorPackage *pactorPack = pCurrentProcess->GetCurrentPackage();
+      if (pactorPack)
+        bWeaponDrawn = pactorPack->GetFlag(23);
       GetProcessLists()->RemoveReference(GetActorHandle(),
-                                     (PROCESS_TYPE)eOldLevel);
+                                     (PROCESS_TYPE)aeCurrentList);
     }
     bool bMove = false;
     bool bForce = false;
@@ -2790,7 +2790,7 @@ bool Actor::MovetoHigh() {
       } else if (NiPoint3::ZERO == Location) {
         bMove = true;
       } else if (!pSaveLoadGame->GetFlag(1)) {
-        if (eOldLevel == 2 || eOldLevel == 3)
+        if (aeCurrentList == 2 || aeCurrentList == 3)
           bMove = true;
       }
     }
@@ -2816,8 +2816,8 @@ bool Actor::MovetoHigh() {
       DrawWeaponMagicHands(true);
     pCurrentProcess->SetLastSeenLocationFromTarget();
     UnlockLockDoorsProcedure();
-    HandleCombatProcessLevelChange((PROCESS_TYPE)eOldLevel, (PROCESS_TYPE)PROCESS_TYPE_HIGH);
-    NiAVObject *p3D = TESObjectREFR_Get3D(this);
+    HandleCombatProcessLevelChange((PROCESS_TYPE)aeCurrentList, (PROCESS_TYPE)PROCESS_TYPE_HIGH);
+    NiAVObject *p3dObj = TESObjectREFR_Get3D(this);
     if (IsDead(true) && !pExtraList->GetRagDollData() &&
         !pExtraList->GetSavedHavokData().pBuffer)
       m_uFlags |= 0x800;
@@ -2825,7 +2825,7 @@ bool Actor::MovetoHigh() {
     PotentiallyFixRagdollState();
     if (lifeState == 7 || lifeState == 8)
       uiFlags |= 0x40;
-    if (p3D)
+    if (p3dObj)
       UpdateAlpha();
     AIProcess *pproc = pCurrentProcess ? pCurrentProcess->ResetProcRetThis() : 0;
     if (pproc && pproc->IsAFollower()) {
@@ -2846,7 +2846,7 @@ bool Actor::MovetoHigh() {
       spMovementController->SetMotionDriven();
     }
     TESObjectCELL *pCell = pParentCell;
-    if (eOldLevel > 1 && pCell && pCell->GetFlag(13))
+    if (aeCurrentList > 1 && pCell && pCell->GetFlag(13))
       Repath(true);
     if (HasAnimationGraphManager())
       AddChange(0x10000000);
@@ -2881,9 +2881,9 @@ bool Actor::MovetoHigh() {
     }
     pCurrentProcess->FadeIn(this, false);
     if (!IsDead(false) && !GetFlag(11)) {
-      ActorPackage *pPackage = pCurrentProcess->GetCurrentPackage();
+      ActorPackage *pactorPack = pCurrentProcess->GetCurrentPackage();
       if (pCurrentProcess->AIProcess_GetAlert() ||
-          (pPackage && pPackage->GetFlag(23)))
+          (pactorPack && pactorPack->GetFlag(23)))
         DrawWeaponMagicHands(true);
     }
   }
@@ -4042,13 +4042,13 @@ BSContainer::ForEachResult Actor::OnActorCollision(const MovementMessageActorCol
             NiPoint3 deltaVec = spotherActor->data.Location - data.Location;
             if (deltaVec.x != 0.0f || deltaVec.y != 0.0f)
             {
-                float bumpDirection = deltaVec.GetZAngleFromVector() - GetHeading();
+                float frelativeAngle = deltaVec.GetZAngleFromVector() - GetHeading();
                 if (pCurrentProcess)
                 {
-                    TESPackage* runOncePackage = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess);
+                    TESPackage* prunonce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess);
                     if (pCurrentProcess->GetBumped() == BUMP_TYPE_NONE)
                         pCurrentProcess->SetBumped(BUMP_TYPE_SMALL);
-                    pCurrentProcess->SetLastBumpDirection(bumpDirection);
+                    pCurrentProcess->SetLastBumpDirection(frelativeAngle);
                     pCurrentProcess->SetPlayerActionReactionType(PLAYER_ACTION_ACTOR_COLLISION);
 
                     NiPointer<Actor> spplayerMount;
@@ -4064,7 +4064,7 @@ BSContainer::ForEachResult Actor::OnActorCollision(const MovementMessageActorCol
                             pCurrentProcess->SetBumped(BUMP_TYPE_LARGE);
                             InitiateBumpReactionPackage(spotherActor, true, false);
                         }
-                        else if (!runOncePackage || runOncePackage->GetPackType() != PTYPE_BUMP_REACTION)
+                        else if (!prunonce || prunonce->GetPackType() != PTYPE_BUMP_REACTION)
                         {
                             pCurrentProcess->RespondToSmallBump(this, spotherActor);
                         }
@@ -4200,7 +4200,7 @@ inline float InvScale(float af)
 // src: PC_PDB_2019 0x140db2480
 unsigned int Actor::SetPathfindingGoalWithEvent(TESObjectREFR& arReference, float afSpeedPercent)
 {
-    unsigned int uiResult = 0xFFFFFFFF;
+    unsigned int iret = 0xFFFFFFFF;
     BSTSmartPointer<PathingRequest> spRequest(new PathingRequest);
     {
         BSTSmartPointer<BSPathingRequest> spBase(spRequest);
@@ -4213,9 +4213,9 @@ unsigned int Actor::SetPathfindingGoalWithEvent(TESObjectREFR& arReference, floa
             Inv1a4(pRace), Inv1a8(pRace), Inv1d0(pRace)));
         spRequest->SetMovementParameters(spParams);
         if (Actor_SetPathfindingGoal_BSTSmartPointer(this, spRequest))
-            uiResult = BSPathEventManager_AddRequest(BSTSingletonSDMBase_pinstanceS_BSPathEventManager, spRequest.pPtr);
+            iret = BSPathEventManager_AddRequest(BSTSingletonSDMBase_pinstanceS_BSPathEventManager, spRequest.pPtr);
     }
-    return uiResult;
+    return iret;
 }
 }   // namespace ns_Actor_SetPathfindingGoalWithEvent
 
@@ -4427,8 +4427,8 @@ void Actor::DoApplyCriticalStage() {
         ExtraDismemberedLimbs* dismembered =
             reinterpret_cast<ExtraDismemberedLimbs*>(GetDismemberedLimbsExtraData(spExtraList));
         if (dismembered && pCurrentProcess) {
-            uint32_t count = dismembered->limbs.size;
-            for (uint32_t i = 0; i < count; ++i) {
+            uint32_t uidismemberedLimbCount = dismembered->limbs.size;
+            for (uint32_t i = 0; i < uidismemberedLimbCount; ++i) {
                 if (damageNode) {
                     break;
                 }
@@ -4724,53 +4724,53 @@ void lambda_7773402c7f93eb5397003fdf64fd34f3::operator()(BGSBodyPart *apBodyPart
                                                         bool abNoBodyStump, bool abBloodyMess) const {
     if (!abDismember && !abExplode)
         return;
-    NiAVObject *stump = BSUtilities_GetObjectByName(*pactorRoot, FixedStrings_strLimbNodeName, true, true);
-    NiNode *parent = stump ? stump->IsNode() : 0;
-    unsigned count = parent ? parent->m_kChildren.m_usSize : 0;
-    bool alreadyCut = false;
-    for (unsigned i = 0; i < count && !alreadyCut; ++i) {
+    NiAVObject *pseveredRoot = BSUtilities_GetObjectByName(*pactorRoot, FixedStrings_strLimbNodeName, true, true);
+    NiNode *parent = pseveredRoot ? pseveredRoot->IsNode() : 0;
+    unsigned ichildcount = parent ? parent->m_kChildren.m_usSize : 0;
+    bool balreadyDismembered = false;
+    for (unsigned i = 0; i < ichildcount && !balreadyDismembered; ++i) {
         NiPointer<NiAVObject> child(parent->m_kChildren.m_usSize > i
             ? static_cast<NiAVObject *>(parent->m_kChildren.m_pBase[i]) : 0);
         if (child) {
             NiIntegerExtraData *limb = static_cast<NiIntegerExtraData *>(NiObjectNET_GetExtraData(child, BSDismembermentLimbExtraData_sTag));
             if (limb && limb->m_iValue == apBodyPart->Data.cType)
-                alreadyCut = true;
+                balreadyDismembered = true;
         }
     }
-    if ((alreadyCut && !apBodyPart->Data.cType) || abNoBodyStump) {
+    if ((balreadyDismembered && !apBodyPart->Data.cType) || abNoBodyStump) {
         ActorHandle handle;
         GetHandle(handle, __this);
         BGSDismembermentManager *manager = BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
         BGSDismembermentManager_RemoveStumpAndMeatCuff(manager, handle, Get3D(__this), BGSBodyPartDefs::LIMB_NONE);
     }
 
-    NiAVObject *hit = arData->spColObj ? arData->spColObj->GetSceneObject() : 0;
-    NiPointer<NiNode> bone(hit ? hit->IsNode() : 0);
+    NiAVObject *pav = arData->spColObj ? arData->spColObj->GetSceneObject() : 0;
+    NiPointer<NiNode> bone(pav ? pav->IsNode() : 0);
     if (abExplode || abBloodyMess || (apBodyPart->Data.cFlags & 0x10) || !bone) {
-        NiNode *damageNode = AIProcess_GetDamageNode(__this->pCurrentProcess, apBodyPart->Data.cType);
-        if ((!bone || bone->IsModelRoot()) && damageNode)
-            bone = damageNode;
+        NiNode *pdamagenode = AIProcess_GetDamageNode(__this->pCurrentProcess, apBodyPart->Data.cType);
+        if ((!bone || bone->IsModelRoot()) && pdamagenode)
+            bone = pdamagenode;
         if (__this->pCurrentProcess->ucProcessLevel == 3 && (!bone || bone->IsModelRoot())) {
             NiAVObject *pavboneobj = BSUtilities_GetObjectByName(*pactorRoot, apBodyPart->NodeName, true, true);
             bone = pavboneobj ? pavboneobj->IsNode() : 0;
-            if (alreadyCut)
+            if (balreadyDismembered)
                 bone->SetAppCulled(false);
         }
-        if (hit) {
-            NiAVObject *ancestor = hit;
+        if (pav) {
+            NiAVObject *ancestor = pav;
             while (ancestor && ancestor != bone && ancestor != *pactorRoot)
                 ancestor = ancestor->m_pkParent;
             if (bone == ancestor)
-                bone = hit->IsNode();
+                bone = pav->IsNode();
         }
     }
     if (!bone || bone->IsModelRoot())
         return;
 
     float offset = 0;
-    if (hit) {
+    if (pav) {
         NiTransform invTrans;
-        InvertTransform(hit->m_kWorld, invTrans);
+        InvertTransform(pav->m_kWorld, invTrans);
         __m128 location;
         _mm_store_ps(location.m128_f32, _mm_load_ps(&arData->kLocation.x));
         __m128 local;

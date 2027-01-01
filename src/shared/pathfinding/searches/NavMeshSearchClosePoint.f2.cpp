@@ -71,9 +71,9 @@ void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BS
     apNode->kLocation.pNavMesh = arTriLocation.pNavMesh;
     apNode->kLocation.usTriangle = arTriLocation.usTriangle;
     apNode->kLocation.Location = arTriLocation.Location;
-    const bool bMarked = ((apTriangle->ucTraversalFlags >> 1) & 1) != 0;
-    const bool bPreferHere = spCurrentRequest->bPreferredTrisOnly && bMarked;
-    const bool bPreferOther = spCurrentRequest->NonPreferredTrisOnly && !bMarked;
+    const bool preferredTri = ((apTriangle->ucTraversalFlags >> 1) & 1) != 0;
+    const bool bPreferHere = spCurrentRequest->bPreferredTrisOnly && preferredTri;
+    const bool bPreferOther = spCurrentRequest->NonPreferredTrisOnly && !preferredTri;
     const float fScale = (bPreferHere || bPreferOther) ? fPreferredTriangleMultiplierSC_uValue_str : 1.0f;
     NiPoint3 avoidVector = arTriLocation.Location;
     avoidVector -= AvoidNodeCenter;
@@ -233,10 +233,10 @@ bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
           BSNavmeshMath::RandomPointOnTriangle(a, b, c, goalPt);
           if (!(request.Start_Location.Location.distanceSquared2D(goalPt) <= maxDist))
             continue;
-          bool valid = true;
+          bool bminOkay = true;
           if (!request.ignoresMinimum())
-            valid = request.MinDistLoc_Location.distanceSquared2D(goalPt) >= minDist;
-          if (valid) {
+            bminOkay = request.MinDistLoc_Location.distanceSquared2D(goalPt) >= minDist;
+          if (bminOkay) {
             BSPathingLocation TempLoc(goalPt,
                                       apNode->NodeData.mesh->QNavmeshInfo());
             if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->CheckSphere(TempLoc, spCurrentRequest->ActorAttributes_fRadius,

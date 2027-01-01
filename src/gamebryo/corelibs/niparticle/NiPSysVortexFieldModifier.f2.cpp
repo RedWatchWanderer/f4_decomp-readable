@@ -183,17 +183,17 @@ bool NiPSysVortexFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3
     kDirection = kVortexToPSys.m_Rotate * m_kDirection;
     kDirection.Unitize();
 
-    unsigned short i = 0;
-    if (i < pkData->m_usActive) {
+    unsigned short us = 0;
+    if (us < pkData->m_usActive) {
         // Only the origin's Z coordinate stays in a register across the attenuation call.
         const NiPoint3 &origin = kVortexToPSys.m_Translate;
         const float fOriginZ = origin.z;
         do {
-            NiPSysData::Particle &kParticle = pkData->m_pkParticleInfo[i];
-            float fDelta = fTime - kParticle.m_fLastUpdate;
+            NiPSysData::Particle &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+            float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
             if (fDelta < 0.0f || fDelta == 0.0f)
                 continue;
-            NiPoint3 kVec = apVerts[i] - NiPoint3(origin.x, origin.y, fOriginZ);
+            NiPoint3 kVec = apVerts[us] - NiPoint3(origin.x, origin.y, fOriginZ);
             float fDist = kVec.Length();
             if (fDist == 0.0f || (m_bUseMaxDistance && fDist > m_fMaxDistance))
                 continue;
@@ -204,8 +204,8 @@ bool NiPSysVortexFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3
             float fForce = fDelta * m_fMagnitude;
             if (m_fAttenuation != 0.0f)
                 fForce /= powf(fDist, m_fAttenuation);
-            kParticle.m_kVelocity += Impulse(kVec, fForce);
-        } while (++i < pkData->m_usActive);
+            pkCurrentParticle.m_kVelocity += Impulse(kVec, fForce);
+        } while (++us < pkData->m_usActive);
     }
     return true;
 }
@@ -405,14 +405,14 @@ void NiPSysVortexFieldModifier::UpdateNoAttenuation(float fTime, NiPSysData *pkD
                             axis.z * rotation.m_pEntry[2].cells[2]);
     kDirection.Unitize();
 
-    const float fMaxDistSqr = m_fMaxDistance * m_fMaxDistance;
-    for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
-        NiParticleInfo &particle = pkData->m_pkParticleInfo[i];
-        float fDelta = fTime - particle.m_fLastUpdate;
+    const float fMaxDistanceSqr = m_fMaxDistance * m_fMaxDistance;
+    for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
+        NiParticleInfo &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (fDelta >= 0.0f && fDelta != 0.0f) {
-            NiPoint3 kOffset = apVerts[i] - kVortexToPSys.translation;
+            NiPoint3 kOffset = apVerts[us] - kVortexToPSys.translation;
             const float fDist = kOffset.Length();
-            if (fDist != 0.0f && fDist <= fMaxDistSqr) {
+            if (fDist != 0.0f && fDist <= fMaxDistanceSqr) {
                 const float fAlong = kDirection.Dot(kOffset);
                 NiPoint3 kProjection;
                 kProjection.x = kDirection.x * fAlong;
@@ -422,7 +422,7 @@ void NiPSysVortexFieldModifier::UpdateNoAttenuation(float fTime, NiPSysData *pkD
                 if (kOffset != NiPoint3::ZERO)
                     kOffset = kDirection.UnitCross(kOffset);
                 fDelta *= m_fMagnitude;
-                particle.m_kVelocity += fDelta * kOffset;
+                pkCurrentParticle.m_kVelocity += fDelta * kOffset;
             }
         }
     }
@@ -616,13 +616,13 @@ void NiPSysVortexFieldModifier::UpdateNoAttenuationNoDist(float fTime, NiPSysDat
                             axis.z * rotation.m_pEntry[2].cells[2]);
     kDirection.Unitize();
 
-    for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
-        NiParticleInfo &particle = pkData->m_pkParticleInfo[i];
-        float fDelta = fTime - particle.m_fLastUpdate;
+    for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
+        NiParticleInfo &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (fDelta < 0.0f)
             fDelta = 0.0f;
         if (fDelta != 0.0f) {
-            NiPoint3 kOffset = apVerts[i] - kVortexToPSys.translation;
+            NiPoint3 kOffset = apVerts[us] - kVortexToPSys.translation;
             const float fAlong = kDirection.x * kOffset.x + kDirection.y * kOffset.y + kDirection.z * kOffset.z;
             NiPoint3 kProjection;
             kProjection.x = kDirection.x * fAlong;
@@ -636,7 +636,7 @@ void NiPSysVortexFieldModifier::UpdateNoAttenuationNoDist(float fTime, NiPSysDat
             if (kRadial != NiPoint3::ZERO)
                 kRadial = kDirection.UnitCross(kRadial);
             fDelta *= magnitude;
-            particle.m_kVelocity += fDelta * kRadial;
+            pkCurrentParticle.m_kVelocity += fDelta * kRadial;
         }
     }
 }

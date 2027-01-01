@@ -498,14 +498,14 @@ public:
 // src: PC_PDB_2019 0x14161be00
 hkbVariableValue* BShkbAnimationGraph::GetVariableSlot(const BSFixedString& arVarName) const
 {
-    hkbVariableValue* slot = nullptr;
+    hkbVariableValue* pvariableValue = nullptr;
     hkbVariableValueSet* pvalueSet = BShkbUtils::GetCurrentVariableSetFromGraph(sphkbBehaviorGraph.val());
     int ivarID;
     if (pvalueSet && pProjectDBData->variableIndices.GetAt(arVarName, ivarID) &&
         ivarID >= 0 && ivarID < pvalueSet->m_wordVariableValues.getSize()) {
-        slot = &pvalueSet->m_wordVariableValues[ivarID];
+        pvariableValue = &pvalueSet->m_wordVariableValues[ivarID];
     }
-    return slot;
+    return pvariableValue;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableSlot
 
@@ -725,21 +725,21 @@ void BShkbAnimationGraph::PopiState(int aiiStateToSet, int aiPriority, hkbStateM
         if (found != 0xffffffff)
             BSTArray_Remove_PushediStateInfo(queue, found, 1);
 
-        bool notify = false;
+        bool bchanged = false;
         if (iStateQueueA.iSize > 0)
         {
             if (oldState == ((queue->flags >> 31) ? (StateQueueEntry*)queue->inlineBuffer : (StateQueueEntry*)queue->data_)[0].second.iStateToSet)
                 return;
             BShkbAnimationGraph_SetWordVariableImplHelper_int(this, StateIDVariableNameSC, ((queue->flags >> 31) ? (StateQueueEntry*)queue->inlineBuffer : (StateQueueEntry*)queue->data_)[0].second.iStateToSet);
-            notify = true;
+            bchanged = true;
         }
         else
         {
             BShkbAnimationGraph_SetWordVariableImplHelper_int(this, StateIDVariableNameSC, 0);
-            notify = oldState != 0;
+            bchanged = oldState != 0;
         }
 
-        if (notify && !bIsInLoad)
+        if (bchanged && !bIsInLoad)
         {
             BSMovementDataChangedEvent event;
             BSTEventSource_BSMovementDataChangedEvent_Notify((uint8_t*)this + 0xc0, event);
@@ -830,15 +830,15 @@ struct BShkbAnimationGraph
 
 bool BShkbAnimationGraph::GetCurrentSpeedContourData(void* arIdentifier, void* arContourName)
 {
-    bool active = SpeedContourQueueA_iSize != 0;
-    if (active)
+    bool breturnVal = SpeedContourQueueA_iSize != 0;
+    if (breturnVal)
     {
         void* source = (flags & 0x80000000) != 0 ? &SpeedContourQueueA_ExtendedBuffer_Core_Buffer : SpeedContourQueueA_ExtendedBuffer_Core_Buffer;
         *static_cast<void**>(arIdentifier) = *static_cast<void**>(source);
         void* next = static_cast<uint8_t*>(source) + 8;
         BSFixedString_operator_assign(arContourName, next);
     }
-    return active;
+    return breturnVal;
 }
 }   // namespace ns_BShkbAnimationGraph_GetCurrentSpeedContourData
 
@@ -1303,20 +1303,20 @@ unsigned short BShkbAnimationGraph::GetBoneLOD(const NiPoint3* apOptionalEyePosi
             delta.x = spSkeletonRoot->m_kWorld_m_Translate.x - apOptionalEyePosition->x;
             delta.y = spSkeletonRoot->m_kWorld_m_Translate.y - apOptionalEyePosition->y;
             delta.z = spSkeletonRoot->m_kWorld_m_Translate.z - apOptionalEyePosition->z;
-            float distance = invScaleSquared * (delta.y * delta.y + delta.x * delta.x);
-            for (unsigned i = 0; i < BoneLODA.size; ++i) {
-                const BSBoneLODSetting& setting = BoneLODA[i];
-                if (!(distance > setting.distanceSquared)) break;
+            float fdistSquared = invScaleSquared * (delta.y * delta.y + delta.x * delta.x);
+            for (unsigned ui = 0; ui < BoneLODA.size; ++ui) {
+                const BSBoneLODSetting& setting = BoneLODA[ui];
+                if (!(fdistSquared > setting.distanceSquared)) break;
                 count = setting.bones > minimum ? setting.bones : minimum;
                 abFootIKEnabled = setting.footIK;
             }
         }
     } else if (!count && root && BoneMappingA.size > 0 && BoneMappingA[0].object) {
-        NiPoint3 delta = BoneMappingA[0].GetWorldTransform().translate;
-        delta.x -= root->m_kWorldBound_m_kCenter.x;
-        delta.y -= root->m_kWorldBound_m_kCenter.y;
-        delta.z -= root->m_kWorldBound_m_kCenter.z;
-        if (delta.y * delta.y + delta.x * delta.x + delta.z * delta.z > root->boundRadius * root->boundRadius) count = 1;
+        NiPoint3 rootposition = BoneMappingA[0].GetWorldTransform().translate;
+        rootposition.x -= root->m_kWorldBound_m_kCenter.x;
+        rootposition.y -= root->m_kWorldBound_m_kCenter.y;
+        rootposition.z -= root->m_kWorldBound_m_kCenter.z;
+        if (rootposition.y * rootposition.y + rootposition.x * rootposition.x + rootposition.z * rootposition.z > root->boundRadius * root->boundRadius) count = 1;
     }
     return count;
 }
@@ -1455,8 +1455,8 @@ private:
 
 void BShkbAnimationGraph::BroadcastQueuedEventsImpl(const BSScrapArray<BSTTuple<BSFixedString, BSFixedString> >& arEvents) throw()
 {
-    for (unsigned int i = 0; i < arEvents.iSize; ++i) {
-        const BSTTuple<BSFixedString, BSFixedString>& tuple = arEvents.pBuffer[i];
+    for (unsigned int ui = 0; ui < arEvents.iSize; ++ui) {
+        const BSTTuple<BSFixedString, BSFixedString>& tuple = arEvents.pBuffer[ui];
         BSAnimationGraphEvent animEvent = { uiHolderID, tuple.First, tuple.Second };
         eventSource.Notify(animEvent);
     }
@@ -1747,10 +1747,10 @@ void BShkbAnimationGraph::ReceiveChannelsImpl(const BSTArray<NiPointer<BSAnimati
     if (!pGraph || !pGraph->m_isActive || !pGraph->m_variableValueSet)
         return;
 
-    for (unsigned int i = 0; i < arChannelA.size; ++i)
+    for (unsigned int ui = 0; ui < arChannelA.size; ++ui)
     {
         int iIndex;
-        unsigned int uiIdx = i;
+        unsigned int uiIdx = ui;
         if (pProjectDBData->GetVariableIndex(arChannelA[uiIdx]->kName, iIndex))
         {
             sphkbBehaviorGraph.val()->m_variableValueSet->words[iIndex] = arChannelA[uiIdx]->iValue;
@@ -2288,18 +2288,18 @@ bool BShkbAnimationGraph::ClearCachedEventImpl(const BSFixedString& arEvent)
     if (sphkbBehaviorGraph && sphkbBehaviorGraph->m_isActive)
     {
         BShkbHkxDB::ProjectDBData* pData = pProjectDBData;
-        int iEventID;
-        if (pData->phkbProjectData && pData->mNameToEventID.GetValue(arEvent, iEventID))
+        int ivarID;
+        if (pData->phkbProjectData && pData->mNameToEventID.GetValue(arEvent, ivarID))
         {
             hkQueue<hkbEvent>* pQueue = CharacterInstance.m_eventQueue;
             if (pQueue)
             {
-                unsigned int uiCount = pQueue->getSize();
-                for (unsigned int i = 0; i < uiCount; ++i)
+                unsigned int uiqueueSize = pQueue->getSize();
+                for (unsigned int i = 0; i < uiqueueSize; ++i)
                 {
                     hkbEvent evtTest;
                     pQueue->dequeue(evtTest);
-                    if (evtTest.m_id != iEventID)
+                    if (evtTest.m_id != ivarID)
                         pQueue->enqueue(hkbEvent(evtTest));
                     else
                         breturnVal = true;
@@ -2659,10 +2659,10 @@ bool BShkbAnimationGraph::BShkbAnimationGraph_GetStateImpl(BSFixedString& arStat
             index = found->Value;
         if (ok && index >= 0 && index < indexData->m_wordVariableValues_m_size)
         {
-            int nameIndex = indexData->m_wordVariableValues_m_data[index];
-            if (nameIndex >= 0 && (uint32_t)nameIndex < pProjectDBData->PossibleStatesA_iSize)
+            int istateID = indexData->m_wordVariableValues_m_data[index];
+            if (istateID >= 0 && (uint32_t)istateID < pProjectDBData->PossibleStatesA_iSize)
             {
-                BSFixedString_operator_assign(&arState, &pProjectDBData->PossibleStatesA_pBuffer[(uint32_t)nameIndex]);
+                BSFixedString_operator_assign(&arState, &pProjectDBData->PossibleStatesA_pBuffer[(uint32_t)istateID]);
                 return true;
             }
         }
@@ -3162,15 +3162,15 @@ struct BShkbAnimationGraph
 
 void BShkbAnimationGraph::BShkbAnimationGraph_SetRagdollTargetSyncImpl(bool abGraphSync)
 {
-    PhysicsCollection* collection = BSRagdollUtils_GetNPRagdollInterface(GetCollection());
-    if (collection && collection->bodies)
+    PhysicsCollection* pinterface = BSRagdollUtils_GetNPRagdollInterface(GetCollection());
+    if (pinterface && pinterface->bodies)
     {
-        BodyList* bodies = collection->bodies;
+        BodyList* bodies = pinterface->bodies;
         hknpBodyId* body = bodies->Begin();
         hknpBodyId* end = body + bodies->count;
         for (; body != end; ++body)
         {
-            bhkNPCollisionObject* entry = ResolveBody(collection, *body);
+            bhkNPCollisionObject* entry = ResolveBody(pinterface, *body);
             if (entry)
             {
                 if (!abGraphSync)
@@ -3359,10 +3359,10 @@ struct BShkbAnimationGraph
 
 void BShkbAnimationGraph_GetRagdollPoseAABBImpl(const BShkbAnimationGraph* self, hkAabb& arPoseAABBOut)
 {
-    void* iface = BSRagdollUtils_GetNPRagdollInterface(self->CharacterInstance_m_ragdollInterface);
-    if (!iface)
+    void* pinterface = BSRagdollUtils_GetNPRagdollInterface(self->CharacterInstance_m_ragdollInterface);
+    if (!pinterface)
         return;
-    RagdollData* data = ((Interface*)iface)->data;
+    RagdollData* data = ((Interface*)pinterface)->data;
     if (!data)
         return;
     uint32_t* begin = data->bodyIds;
@@ -3516,13 +3516,13 @@ private:
 // src: PC_PDB_2019 0x141627c20
 void BShkbAnimationGraph::ReleaseRagdollImpl()
 {
-    hkbnpRagdollInterface* iface = BSRagdollUtils_GetNPRagdollInterface(m_character.m_ragdollInterface);
-    if (!iface || !iface->m_physicsInterface)
+    hkbnpRagdollInterface* pragdollInterfaceOld = BSRagdollUtils_GetNPRagdollInterface(m_character.m_ragdollInterface);
+    if (!pragdollInterfaceOld || !pragdollInterfaceOld->m_physicsInterface)
         return;
 
-    hknpRagdollData* pragdollData = hkbnpRagdollInterface_getRagdollData(iface);
+    hknpRagdollData* pragdollData = hkbnpRagdollInterface_getRagdollData(pragdollInterfaceOld);
 
-    void* worldForLock = iface->m_physicsInterface->m_world;
+    void* worldForLock = pragdollInterfaceOld->m_physicsInterface->m_world;
     int mode = 1;
 
     if (!bhkAutoWorldMark_UseEmptyMarks)
@@ -3539,13 +3539,13 @@ void BShkbAnimationGraph::ReleaseRagdollImpl()
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator& allocator = router->heap();
     void* mem = 0;
-    void* newIface = 0;
+    void* pserializedInterface = 0;
     if ((mem = allocator.blockAlloc(0x18)) != 0)
-        newIface = hkbnpSerializedRagdollInterface_ctor(mem, pragdollData);
+        pserializedInterface = hkbnpSerializedRagdollInterface_ctor(mem, pragdollData);
 
-    hkbCharacter_setRagdollInterface(&m_character, (hkbRagdollInterface*)newIface);
+    hkbCharacter_setRagdollInterface(&m_character, (hkbRagdollInterface*)pserializedInterface);
 
-    hkbnpSerializedRagdollInterface* ser = (hkbnpSerializedRagdollInterface*)newIface;
+    hkbnpSerializedRagdollInterface* ser = (hkbnpSerializedRagdollInterface*)pserializedInterface;
     if (ser->getMemorySizeAndFlags() != 0)
         ser->removeReference();
 
@@ -3798,8 +3798,8 @@ struct hkbCharacter
 
 void hkbCharacter::SetRagdollInterfaceOnCharacter(void* apInterface)
 {
-    hkbnpRagdollInterface* cell = BSRagdollUtils_GetNPRagdollInterface(m_ragdollInterface);
-    WorldLock lock(cell);
+    hkbnpRagdollInterface* pragdollInterfaceOld = BSRagdollUtils_GetNPRagdollInterface(m_ragdollInterface);
+    WorldLock lock(pragdollInterfaceOld);
     ScopedMemoryContext context(0x73);
     hkbCharacter_setRagdollInterface(apInterface);
 }
@@ -4698,9 +4698,9 @@ bool Unknown::BSTArray_CopyTo_BShkbUtils(Unknown& arDestArray) const
         }
     }
     uint32_t i = 0;
-    uint32_t count = arDestArray.size;
+    uint32_t originalSize = arDestArray.size;
     for (auto& item : *this) {
-        if (i < count) {
+        if (i < originalSize) {
             arDestArray.Data()[i++] = item;
         } else {
             arDestArray.Add(item);
@@ -4923,9 +4923,9 @@ struct SearchValue
 
 int Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    while (aiStartIndex < count)
+    while (aiStartIndex < isize)
     {
         if (result != -1)
             break;
@@ -5150,14 +5150,14 @@ unsigned int FindFirstGreaterEqualSorted_BSTTuple_int_BShkbAnimationGraph_BShkbA
     } else {
         int iHigh = static_cast<int>(arArray.iSize) - 1;
         while (iLow <= iHigh && iFound == -1) {
-            const int iMid = iLow + ((iHigh - iLow) >> 1);
-            const int iCmp = arFunctor(arValue, arArray[iMid]);
+            const int imid = iLow + ((iHigh - iLow) >> 1);
+            const int iCmp = arFunctor(arValue, arArray[imid]);
             if (iCmp < 0)
-                iHigh = iMid - 1;
+                iHigh = imid - 1;
             else if (iCmp > 0)
-                iLow = iMid + 1;
+                iLow = imid + 1;
             else {
-                iFound = iMid;
+                iFound = imid;
                 arbFoundExact = true;
             }
         }
@@ -7452,13 +7452,13 @@ struct ScatterTable {
 bool ScatterTable::BSTScatterTableKernel_SetAt_short_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableEntry_short_short* entries, uint32_t auiHashValue, const uint16_t* aKey, const uint16_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_short_short* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            entry->Set(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_short_short* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_short_short* cur = entry;
+            BSTScatterTableEntry_short_short* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -7472,18 +7472,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_short_BSTScatterTableScrapAllocat
                 BSTScatterTableEntry_short_short* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_short(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_short_short* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_short_short* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), entry, sizeof(BSTScatterTableEntry_short_short));
-                        home->pNext = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), phead, sizeof(BSTScatterTableEntry_short_short));
+                        pcoll->pNext = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -7592,18 +7592,18 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
+                        if (pEntry == pcoll)
                         {
                             ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
                             pEntry->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
+                            while (pcoll->pNext != pEntry)
+                                pcoll = pcoll->pNext;
                             memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
+                            pcoll->pNext = pFree;
                             ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
@@ -7670,13 +7670,13 @@ struct ScatterTable {
 bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph(BSTScatterTableEntry_BSFixedString_float* entries, uint32_t auiHashValue, const FixedStr* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_BSFixedString_float* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_BSFixedString_float(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_BSFixedString_float* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_BSFixedString_float(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_BSFixedString_float* cur = entry;
+            BSTScatterTableEntry_BSFixedString_float* cur = phead;
             do {
                 if (cur->Key.pData == aKey->pData) {
                     cur->Value = *aValue;
@@ -7689,18 +7689,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
                 BSTScatterTableEntry_BSFixedString_float* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_float_BSTScatterTableScrapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_float* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
+                    BSTScatterTableEntry_BSFixedString_float* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_float), entry, sizeof(BSTScatterTableEntry_BSFixedString_float));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_float), phead, sizeof(BSTScatterTableEntry_BSFixedString_float));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -7861,13 +7861,13 @@ struct BSTScatterTableKernel {
 bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString& aKey, const ClipGeneratorSaveData& aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
-        if (!slot->pNext) {
-            new (slot) BSTScatterTableEntry(aKey, aValue, pTerminator);
+        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(aKey, aValue, pTerminator);
             --uiFree;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = slot;
+            BSTScatterTableEntry* cur = phead;
             const char* k = aKey.pData;
             bool found = false;
             do {
@@ -7884,19 +7884,19 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
                 BSTScatterTableEntry* spare = reinterpret_cast<BSTScatterTableEntry*>(BSTScatterTableKernel_GetNewEntry_ClipGeneratorSaveData(this, entries));
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->Key.pData), 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(phead->Key.pData), 0);
                     BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(spare, slot->pNext, &aKey, &aValue);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(spare, phead->pNext, &aKey, &aValue);
+                        phead->pNext = spare;
                     } else {
                         BSTScatterTableEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         prev->pNext = spare;
-                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(slot, pTerminator, &aKey, &aValue);
+                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(phead, pTerminator, &aKey, &aValue);
                     }
                     result = true;
                 }
@@ -7997,16 +7997,16 @@ public:
         bool bResult = false;
         if (apTable)
         {
-            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-            if (!pEntry->pNext)
+            Entry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!phead->pNext)
             {
-                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                 --uiFree;
                 bResult = true;
             }
             else
             {
-                Entry* pCurrent = pEntry;
+                Entry* pCurrent = phead;
                 do
                 {
                     if (pCurrent->key == aKey)
@@ -8023,19 +8023,19 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(phead->key) & (uiCapacity - 1)];
+                        if (phead == pcoll)
                         {
-                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
-                            pEntry->pNext = pFree;
+                            ConstructEntry(pFree, phead->pNext, aKey, aValue);
+                            phead->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
-                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
-                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                            while (pcoll->pNext != phead)
+                                pcoll = pcoll->pNext;
+                            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+                            pcoll->pNext = pFree;
+                            ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
                     }
@@ -8220,14 +8220,14 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
 {
     bool bResult = false;
     if (apTable) {
-        BSTScatterTableEntry* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (!pEntry->pNext) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext) {
             BSTScatterTableEntry* pSent = pTerminator;
-            pEntry->BSTScatterTableEntry_ctor_SavedLookAtModifierData(pTerminator, aKey, aValue);
+            phead->BSTScatterTableEntry_ctor_SavedLookAtModifierData(pTerminator, aKey, aValue);
             --uiFree;
             bResult = true;
         } else {
-            BSTScatterTableEntry* pIter = pEntry;
+            BSTScatterTableEntry* pIter = phead;
             bool bFound = false;
             do {
                 if (pIter->Key == aKey) {
@@ -8243,18 +8243,18 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
                 BSTScatterTableEntry* pFree = BSTScatterTableKernel_GetNewEntry_SavedLookAtModifierData(apTable);
                 if (pFree) {
                     unsigned int uiHash;
-                    BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&pEntry->Key), 0);
+                    BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&phead->Key), 0);
                     BSTScatterTableEntry* pHome = &apTable[uiHash & (uiSize - 1)];
-                    if (pEntry == pHome) {
-                        pFree->BSTScatterTableEntry_ctor_SavedLookAtModifierData(pEntry->pNext, aKey, aValue);
-                        pEntry->pNext = pFree;
+                    if (phead == pHome) {
+                        pFree->BSTScatterTableEntry_ctor_SavedLookAtModifierData(phead->pNext, aKey, aValue);
+                        phead->pNext = pFree;
                     } else {
                         BSTScatterTableEntry* pPrev = pHome;
-                        while (pPrev->pNext != pEntry)
+                        while (pPrev->pNext != phead)
                             pPrev = pPrev->pNext;
-                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), pEntry, sizeof(BSTScatterTableEntry));
+                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         pPrev->pNext = pFree;
-                        pEntry->BSTScatterTableEntry_ctor_SavedLookAtModifierData(pTerminator, aKey, aValue);
+                        phead->BSTScatterTableEntry_ctor_SavedLookAtModifierData(pTerminator, aKey, aValue);
                     }
                     bResult = true;
                 }
@@ -8315,14 +8315,14 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
 {
     bool bResult = false;
     if (apTable) {
-        BSTScatterTableEntry* __restrict pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (!pEntry->pNext) {
+        BSTScatterTableEntry* __restrict phead = &apTable[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext) {
             BSTScatterTableEntry* pSent = pTerminator;
-            BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData(pEntry, pTerminator, aKey, aValue);
+            BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData(phead, pTerminator, aKey, aValue);
             --uiFree;
             bResult = true;
         } else {
-            BSTScatterTableEntry* pIter = pEntry;
+            BSTScatterTableEntry* pIter = phead;
             bool bFound = false;
             do {
                 if (pIter->Key == aKey) {
@@ -8338,18 +8338,18 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
                 BSTScatterTableEntry* pFree = BSTScatterTableKernel_GetNewEntry_SavedManualSelectorGeneratorData(apTable);
                 if (pFree) {
                     unsigned int uiHash;
-                    BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&pEntry->Key), 0);
+                    BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&phead->Key), 0);
                     BSTScatterTableEntry* pHome = &apTable[uiHash & (uiSize - 1)];
-                    if (pEntry == pHome) {
-                        BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData(pFree, pEntry->pNext, aKey, aValue);
-                        pEntry->pNext = pFree;
+                    if (phead == pHome) {
+                        BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData(pFree, phead->pNext, aKey, aValue);
+                        phead->pNext = pFree;
                     } else {
                         BSTScatterTableEntry* pPrev = pHome;
-                        while (pPrev->pNext != pEntry)
+                        while (pPrev->pNext != phead)
                             pPrev = pPrev->pNext;
-                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), pEntry, sizeof(BSTScatterTableEntry));
+                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         pPrev->pNext = pFree;
-                        BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData(pEntry, pTerminator, aKey, aValue);
+                        BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData(phead, pTerminator, aKey, aValue);
                     }
                     bResult = true;
                 }
@@ -8445,16 +8445,16 @@ public:
         bool bResult = false;
         if (apTable)
         {
-            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-            if (!pEntry->pNext)
+            Entry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!phead->pNext)
             {
-                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                 --uiFree;
                 bResult = true;
             }
             else
             {
-                Entry* pCurrent = pEntry;
+                Entry* pCurrent = phead;
                 do
                 {
                     if (pCurrent->key == aKey)
@@ -8471,19 +8471,19 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(phead->key) & (uiCapacity - 1)];
+                        if (phead == pcoll)
                         {
-                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
-                            pEntry->pNext = pFree;
+                            ConstructEntry(pFree, phead->pNext, aKey, aValue);
+                            phead->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
-                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
-                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                            while (pcoll->pNext != phead)
+                                pcoll = pcoll->pNext;
+                            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+                            pcoll->pNext = pFree;
+                            ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
                     }
@@ -8564,14 +8564,14 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
 {
     bool bResult = false;
     if (apTable) {
-        BSTScatterTableEntry* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (!pEntry->pNext) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext) {
             BSTScatterTableEntry* pSent = pTerminator;
-            pEntry->BSTScatterTableEntry_ctor_SavedStateMachineData(pTerminator, aKey, aValue);
+            phead->BSTScatterTableEntry_ctor_SavedStateMachineData(pTerminator, aKey, aValue);
             --uiFree;
             bResult = true;
         } else {
-            BSTScatterTableEntry* pIter = pEntry;
+            BSTScatterTableEntry* pIter = phead;
             bool bFound = false;
             do {
                 if (pIter->Key == aKey) {
@@ -8587,18 +8587,18 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
                 BSTScatterTableEntry* pFree = BSTScatterTableKernel_GetNewEntry_SavedStateMachineData(apTable);
                 if (pFree) {
                     unsigned int uiHash;
-                    BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&pEntry->Key), 0);
+                    BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&phead->Key), 0);
                     BSTScatterTableEntry* pHome = &apTable[uiHash & (uiSize - 1)];
-                    if (pEntry == pHome) {
-                        pFree->BSTScatterTableEntry_ctor_SavedStateMachineData(pEntry->pNext, aKey, aValue);
-                        pEntry->pNext = pFree;
+                    if (phead == pHome) {
+                        pFree->BSTScatterTableEntry_ctor_SavedStateMachineData(phead->pNext, aKey, aValue);
+                        phead->pNext = pFree;
                     } else {
                         BSTScatterTableEntry* pPrev = pHome;
-                        while (pPrev->pNext != pEntry)
+                        while (pPrev->pNext != phead)
                             pPrev = pPrev->pNext;
-                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), pEntry, sizeof(BSTScatterTableEntry));
+                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         pPrev->pNext = pFree;
-                        pEntry->BSTScatterTableEntry_ctor_SavedStateMachineData(pTerminator, aKey, aValue);
+                        phead->BSTScatterTableEntry_ctor_SavedStateMachineData(pTerminator, aKey, aValue);
                     }
                     bResult = true;
                 }
@@ -8699,16 +8699,16 @@ public:
         bool bResult = false;
         if (apTable)
         {
-            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-            if (!pEntry->pNext)
+            Entry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!phead->pNext)
             {
-                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                 --uiFree;
                 bResult = true;
             }
             else
             {
-                Entry* pCurrent = pEntry;
+                Entry* pCurrent = phead;
                 do
                 {
                     if (pCurrent->key == aKey)
@@ -8725,19 +8725,19 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(phead->key) & (uiCapacity - 1)];
+                        if (phead == pcoll)
                         {
-                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
-                            pEntry->pNext = pFree;
+                            ConstructEntry(pFree, phead->pNext, aKey, aValue);
+                            phead->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
-                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
-                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                            while (pcoll->pNext != phead)
+                                pcoll = pcoll->pNext;
+                            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+                            pcoll->pNext = pFree;
+                            ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
                     }
@@ -8864,16 +8864,16 @@ public:
         bool bResult = false;
         if (apTable)
         {
-            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-            if (!pEntry->pNext)
+            Entry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!phead->pNext)
             {
-                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                 --uiFree;
                 bResult = true;
             }
             else
             {
-                Entry* pCurrent = pEntry;
+                Entry* pCurrent = phead;
                 do
                 {
                     if (pCurrent->key == aKey)
@@ -8890,19 +8890,19 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(phead->key) & (uiCapacity - 1)];
+                        if (phead == pcoll)
                         {
-                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
-                            pEntry->pNext = pFree;
+                            ConstructEntry(pFree, phead->pNext, aKey, aValue);
+                            phead->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
-                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
-                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                            while (pcoll->pNext != phead)
+                                pcoll = pcoll->pNext;
+                            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+                            pcoll->pNext = pFree;
+                            ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
                     }
@@ -8966,13 +8966,13 @@ struct ScatterTable {
 bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph(BSTScatterTableEntry_BSFixedString_bool* entries, uint32_t auiHashValue, const BSFixedString* aKey, const uint8_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_BSFixedString_bool* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_BSFixedString_bool(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_BSFixedString_bool* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_BSFixedString_bool(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_BSFixedString_bool* cur = entry;
+            BSTScatterTableEntry_BSFixedString_bool* cur = phead;
             do {
                 if (cur->Key.pData == aKey->pData) {
                     cur->Value = *aValue;
@@ -8985,18 +8985,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
                 BSTScatterTableEntry_BSFixedString_bool* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_bool_BSTScatterTableScrapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_bool* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
+                    BSTScatterTableEntry_BSFixedString_bool* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_bool), entry, sizeof(BSTScatterTableEntry_BSFixedString_bool));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_bool), phead, sizeof(BSTScatterTableEntry_BSFixedString_bool));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_bool_BSTScatterTableScrapAllocator(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -9407,13 +9407,13 @@ struct BShkbAnimationGraph {
 
 // Writes value into the vector slot registered for key; false when the key or storage is missing.
 bool BShkbAnimationGraph::BShkbAnimationGraph_SetQuadVariableImplHelper_hkQuaternionf(const uint64_t* arVarName, const __m128* arVal) {
-    hkbVariableValueSet* storage = BShkbUtils_GetCurrentVariableSetFromGraph(GetSource());
-    if (!storage)
+    hkbVariableValueSet* pvalueSet = BShkbUtils_GetCurrentVariableSetFromGraph(GetSource());
+    if (!pvalueSet)
         return false;
     IndexScatterTable& table = GetOwner()->GetTable();
     IndexEntry* entry;
     if (table.Find(*arVarName, entry)) {
-        storage->m_quadVariableValues_m_data[storage->m_wordVariableValues_m_data[entry->index]] = *arVal;
+        pvalueSet->m_quadVariableValues_m_data[pvalueSet->m_wordVariableValues_m_data[entry->index]] = *arVal;
         return true;
     }
     return false;
@@ -9501,8 +9501,8 @@ namespace BShkbUtils
 template <class T>
 bool BShkbAnimationGraph::SetQuadVariableImplHelper(BSFixedString const& arVarName, T const& arVal)
 {
-    hkbVariableValueSet* pValues = BShkbUtils::GetCurrentVariableSetFromGraph(sphkbBehaviorGraph);
-    if (!pValues)
+    hkbVariableValueSet* pvalueSet = BShkbUtils::GetCurrentVariableSetFromGraph(sphkbBehaviorGraph);
+    if (!pvalueSet)
         return false;
 
     // The project database holds the table the graph's variable names live in.
@@ -9535,8 +9535,8 @@ bool BShkbAnimationGraph::SetQuadVariableImplHelper(BSFixedString const& arVarNa
     if (bFound)
     {
         int iVariable = pFound->iVariable;
-        int iQuad = pValues->m_wordValues[iVariable];
-        pValues->m_quadValues[iQuad].m_quad = arVal.m_quad;
+        int iQuad = pvalueSet->m_wordValues[iVariable];
+        pvalueSet->m_quadValues[iQuad].m_quad = arVal.m_quad;
         return true;
     }
     return bFound;

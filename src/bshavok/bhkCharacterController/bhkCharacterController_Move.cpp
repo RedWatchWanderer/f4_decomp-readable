@@ -1095,16 +1095,16 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
                     Context.getState() == hknpCharacterState::HK_CHARACTER_JUMPING ||
                     eWantState == hknpCharacterState::HK_CHARACTER_JUMPING;
     fSpeedPct = arData.fCurrMoveSpeed / bhkCharacterController_fGravFrictionDampSpeed;
-    const float fTime = arData.fTime;
-    bhkWorld* pWorld = GetWorldImpl();
-    if (arData.fTime <= 0.0001f || !pWorld)
+    const float ftotalTime = arData.fTime;
+    bhkWorld* pw = GetWorldImpl();
+    if (arData.fTime <= 0.0001f || !pw)
         return MOVE_RESULT_NOT_MOVED;
 
     AlignedPoint3A zero;
     zero = NiPoint3::ZERO;
-    const bool bNoDisplacement =
+    const bool bzeroDisplacementC =
         DirectX::XMVector3NearEqual(arData.Displacement, zero, _mm_set1_ps(0.05f));
-    if (!bNoDisplacement)
+    if (!bzeroDisplacementC)
     {
         if (iPushCount != 0)
         {
@@ -1115,7 +1115,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         fRotModTime = 0.0f;
     }
     bool bStopped;
-    if (bNoDisplacement && EqualXYZ(VelocityMod, hkVector4f::getConstant<HK_QUADREAL_0>()))
+    if (bzeroDisplacementC && EqualXYZ(VelocityMod, hkVector4f::getConstant<HK_QUADREAL_0>()))
     {
         iFlags &= ~8u;
         bStopped = true;
@@ -1149,12 +1149,12 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         AlignedPoint3A displacement;
         displacement = DirectX::XMVector3TransformNormal(arData.Displacement, characterRotation);
         AlignedPoint3A newVelocity;
-        float fVelocityDivisor;
+        float timeStep;
         if ((bRBController || arData.bDeferMove) && bhkWorld_fDeltaTimeS > 0.0f)
-            fVelocityDivisor = bhkWorld_fDeltaTimeS;
+            timeStep = bhkWorld_fDeltaTimeS;
         else
-            fVelocityDivisor = arData.fTime;
-        newVelocity = Velocity(displacement.x, displacement.y, displacement.z, fVelocityDivisor);
+            timeStep = arData.fTime;
+        newVelocity = Velocity(displacement.x, displacement.y, displacement.z, timeStep);
         NiMatrix3 characterRotationInverse;
         characterRotationInverse.MakeZRotation(-arData.Angle.z);
         newVelocity = characterRotationInverse * newVelocity;
@@ -1217,8 +1217,8 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
 
     if (!BumpedBodyIdExpirationM.table.empty())
     {
-        bhkWorldWriteScope kWriteScope(pWorld->spWorldNP);
-        hknpBSWorld* pWorldNP = pWorld->spWorldNP;
+        bhkWorldWriteScope kWriteScope(pw->spWorldNP);
+        hknpBSWorld* pphysicsWorld = pw->spWorldNP;
         BodyTable::Iterator bumpedBodyMapIter = BumpedBodyIdExpirationM.table.begin();
         while (bumpedBodyMapIter != BumpedBodyIdExpirationM.table.end())
         {
@@ -1234,21 +1234,21 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
             }
             else
             {
-                expirationTime -= fTime;
+                expirationTime -= ftotalTime;
                 if (expirationTime <= 0.0f)
                 {
                     bumpedBodyMapIter = BumpedBodyIdExpirationM.RemoveAt(bumpedBodyMapIter);
-                    if (pWorldNP->isBodyAdded(bodyId))
+                    if (pphysicsWorld->isBodyAdded(bodyId))
                     {
-                        pWorldNP->disableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::KEEP_COLLISION_CACHES);
+                        pphysicsWorld->disableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::KEEP_COLLISION_CACHES);
                     }
                     continue;
                 }
             }
             bumpedBodyMapIter.SetValue(expirationTime);
-            if (pWorldNP->isBodyAdded(bodyId))
+            if (pphysicsWorld->isBodyAdded(bodyId))
             {
-                pWorldNP->enableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::KEEP_COLLISION_CACHES);
+                pphysicsWorld->enableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::KEEP_COLLISION_CACHES);
             }
             bumpedBodyMapIter.Advance();
         }
@@ -1256,12 +1256,12 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
 
     if (StepHeightModTimer > 0.0f)
     {
-        StepHeightModTimer -= fTime;
+        StepHeightModTimer -= ftotalTime;
         if (!(StepHeightModTimer > 0.0f))
             StepHeightMod = 0.0f;
     }
     if (fCalculatePitchTimer > 0.0f)
-        fCalculatePitchTimer -= fTime;
+        fCalculatePitchTimer -= ftotalTime;
     iFlags &= ~0x1000u;
     FinishMoveImpl(arData);
     RecordTimer("Et");

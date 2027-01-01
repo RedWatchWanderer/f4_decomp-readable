@@ -180,16 +180,16 @@ hknpShape* ScaleShape(const hknpShape& arOldShape, const hkVector4f& aScale);
 // src: PC_PDB_2019 0x141d8eca0
 hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVector4f& aScale)
 {
-    int type = arOldShape.getType();
+    int eshapeType = arOldShape.getType();
     hknpShape* newShape = 0;
-    if (type == 11) {
+    if (eshapeType == 11) {
         const hknpScaledConvexShape& scaled = static_cast<const hknpScaledConvexShape&>(arOldShape);
         hkVector4f newScale;
         newScale.setMul(scaled.m_scale, aScale);
         void* mem = HeapAlloc(0x70);
         newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, scaled.m_coreShape->asConvexShape(), newScale, ::hknpShape::SCALE_SURFACE) : 0;
     } else if (arOldShape.m_flags & ::hknpShape::IS_CONVEX_SHAPE) {
-        if (type == 2) {
+        if (eshapeType == 2) {
             const hknpConvexShape& convex = static_cast<const hknpConvexShape&>(arOldShape);
             const hkVector4f* vertices = convex.m_vertices.begin();
             float radius = GetScaleComponent(aScale) * convex.m_convexRadius;
@@ -201,12 +201,12 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
     } else if (arOldShape.m_flags & ::hknpShape::IS_CONVEX_POLYTOPE_SHAPE) {
         void* mem = HeapAlloc(0x70);
         newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, arOldShape.asConvexPolytopeShape(), aScale, ::hknpShape::SCALE_SURFACE) : 0;
-    } else if (type == 12) {
+    } else if (eshapeType == 12) {
         const hknpMaskedShape& masked = static_cast<const hknpMaskedShape&>(arOldShape);
         newShape = ScaleShape(*masked.m_childShape, aScale);
         void* mem = HeapAlloc(0x70);
         newShape = mem ? hknpMaskedShape_ctor_hknpShape(mem, newShape) : 0;
-    } else if (type == 5) {
+    } else if (eshapeType == 5) {
         hknpShapeInstance instance;
         hknpShapeInstance_setShape(&instance, &arOldShape);
         hknpShapeInstance_setTransform(&instance, g_vectorfConstants_29_m128_f32_0);
@@ -215,8 +215,8 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
         hknpCompoundShapeCinfo_ctor_hknpShapeInstance(&csCinfo, &instance, 1, 0);
         void* mem = HeapAlloc(0xd0);
         newShape = mem ? hknpStaticCompoundShape_ctor_hknpCompoundShapeCinfo(mem, csCinfo) : 0;
-    } else if (type == 7 || type == 8) {
-        bool isDynamic = type == 8;
+    } else if (eshapeType == 7 || eshapeType == 8) {
+        bool isDynamic = eshapeType == 8;
         hkLocalArray<hknpShapeInstance> scaledInstanceA(10);
         const hknpCompoundShape& compound = static_cast<const hknpCompoundShape&>(arOldShape);
         for (InstanceIterator it(compound); it.isValid(); it.next()) {

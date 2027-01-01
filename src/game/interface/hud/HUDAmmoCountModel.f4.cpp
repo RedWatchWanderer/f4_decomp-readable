@@ -179,13 +179,13 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
                   : player->GetInventoryObjectCount(pammo);
     }
     PlayerAmmoCounts nextAmmoCount;
-    bool infinite = currentWeapon.IsFlagSet(20);
-    if (infinite) {
+    bool showMaxAmmoAlways = currentWeapon.IsFlagSet(20);
+    if (showMaxAmmoAlways) {
       total = ~0u;
       nextAmmoCount.ClipAmmo = total;
     } else
       nextAmmoCount.ClipAmmo = clip;
-    if (!infinite && (!pammo || !(pammo->uiHealth > 0)))
+    if (!showMaxAmmoAlways && (!pammo || !(pammo->uiHealth > 0)))
       total -= clip;
     nextAmmoCount.ReserveAmmo = total;
     NextAmmoCount.SetValueIfDifferent(nextAmmoCount);
@@ -206,9 +206,9 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
     } else
       result = 1;
   }
-  bool found = result == 0;
-  if ((!found && ExplosiveCount > 0) ||
-      (found && (data.Type != ExplosiveType || data.Count != ExplosiveCount))) {
+  bool bhasThrownWeapon = result == 0;
+  if ((!bhasThrownWeapon && ExplosiveCount > 0) ||
+      (bhasThrownWeapon && (data.Type != ExplosiveType || data.Count != ExplosiveCount))) {
     if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData)
       BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData =
           new (BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData) ExplosiveEventSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killer);
@@ -485,7 +485,7 @@ public:
 template <>
 void BSTValueEventSource<PlayerAmmoCountEvent>::BroadcastEvent()
 {
-    BSAutoLock<BSSpinLock> guard(DataLock);
+    BSAutoLock<BSSpinLock> locker(DataLock);
     if (hasValue) {
         GetEventSource()->Notify(PlayerAmmoCountEvent(OptionalValue_AlignedBuffer));
     } else {
@@ -538,7 +538,7 @@ public:
 template <>
 bool BSTValueEventSource<PlayerAmmoCountEvent>::SetValueIfDifferent(const PlayerAmmoCounts& arValue)
 {
-    BSAutoLock<BSSpinLock> guard(DataLock);
+    BSAutoLock<BSSpinLock> locker(DataLock);
     const bool changed = !(OptionalValue == arValue);
     if (changed & changed) {
         OptionalValue = arValue;

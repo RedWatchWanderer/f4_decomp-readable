@@ -322,14 +322,14 @@ void ExtraDataList::SetPatrolRefData(PatrolRefData* apPatrolRefData)
 {
     ScopedMemoryContext context(94);
     if (apPatrolRefData) {
-        ExtraPatrolRefData* pExtra = static_cast<ExtraPatrolRefData*>(ExtraDataList_GetExtraData(this, kExtraData_PatrolRefData));
-        if (pExtra) {
-            pExtra->Clear();
+        ExtraPatrolRefData* pextra = static_cast<ExtraPatrolRefData*>(ExtraDataList_GetExtraData(this, kExtraData_PatrolRefData));
+        if (pextra) {
+            pextra->Clear();
         } else {
-            pExtra = new ExtraPatrolRefData();
-            AddExtra(pExtra);
+            pextra = new ExtraPatrolRefData();
+            AddExtra(pextra);
         }
-        pExtra->pPatrolRefData = apPatrolRefData;
+        pextra->pPatrolRefData = apPatrolRefData;
     } else {
         RemoveExtra(kExtraData_PatrolRefData);
     }

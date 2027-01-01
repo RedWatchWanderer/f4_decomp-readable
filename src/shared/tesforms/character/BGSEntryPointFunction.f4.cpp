@@ -541,9 +541,9 @@ bool BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBoo
 {
     MemoryContextScope scope(0x62);
     MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
-    char* pBuffer = static_cast<char*>(buffer.pPtr);
-    TESFile_GetChunkData_char(apFile, pBuffer);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(this + 0x18, pBuffer, 0);
+    char* pmessage = static_cast<char*>(buffer.pPtr);
+    TESFile_GetChunkData_char(apFile, pmessage);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(this + 0x18, pmessage, 0);
     return true;
 }
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_LoadImpl

@@ -230,19 +230,19 @@ static __forceinline void AddBoneWeight(BSScrapArray<BSDismember::SortedBoneData
 
 // src: PC_PDB_2019 0x14029a810
 float BSDismember::EdgePlaneIntersect(const NiPlane &arPlane, const VertexData &arEdgeStart, const VertexData &arEdgeEnd, VertexData &arIntersection) {
-  float total;
+  float fnormalize;
   float boneWeightsEnd[4];
-  total = 0.0f;
+  fnormalize = 0.0f;
   float result = 3.402823466e38F;
   const NiPoint3 normal = arPlane.m_kNormal;
-  NiPoint3 planePoint = normal * arPlane.m_fConstant;
+  NiPoint3 k = normal * arPlane.m_fConstant;
   NiPoint3A dir = arEdgeEnd.Position - arEdgeStart.Position;
-  float denom = dir.Dot(normal);
+  float D = dir.Dot(normal);
   float t;
-  if (fabsf(denom) <= 0.000001f) {
+  if (fabsf(D) <= 0.000001f) {
     t = 0.5f;
   } else {
-    t = (planePoint - arEdgeStart.Position).Dot(normal) / denom;
+    t = (k - arEdgeStart.Position).Dot(normal) / D;
     result = t;
     if (t < 0.0f || t > 1.0f) {
       t = 0.5f;
@@ -284,33 +284,33 @@ float BSDismember::EdgePlaneIntersect(const NiPlane &arPlane, const VertexData &
     case 0:
       arIntersection.uiBoneIndex[0] = bonedataA[0].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.BoneWeights[0] = 1.0f - total;
+        arIntersection.BoneWeights[0] = 1.0f - fnormalize;
       else
         arIntersection.BoneWeights[0] = bonedataA[0].weight;
       break;
     case 1:
       arIntersection.uiBoneIndex[1] = bonedataA[1].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.BoneWeights[1] = 1.0f - total;
+        arIntersection.BoneWeights[1] = 1.0f - fnormalize;
       else
         arIntersection.BoneWeights[1] = bonedataA[1].weight;
       break;
     case 2:
       arIntersection.uiBoneIndex[2] = bonedataA[2].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.BoneWeights[2] = 1.0f - total;
+        arIntersection.BoneWeights[2] = 1.0f - fnormalize;
       else
         arIntersection.BoneWeights[2] = bonedataA[2].weight;
       break;
     case 3:
       arIntersection.uiBoneIndex[3] = bonedataA[3].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.BoneWeights[3] = 1.0f - total;
+        arIntersection.BoneWeights[3] = 1.0f - fnormalize;
       else
         arIntersection.BoneWeights[3] = bonedataA[3].weight;
       break;
     }
-    total += bonedataA[i].weight;
+    fnormalize += bonedataA[i].weight;
   }
   return result;
 }

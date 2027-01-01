@@ -243,7 +243,7 @@ BSMultiBound *MultiBoundMarkerData::CreateMultiBoundForRef(RefHandle ahRef) {
   AutoMemContext context(0x68);
   NiPointer<TESObjectREFR> spref;
   RefManager::GetSmartPointer(ahRef, spref);
-  BSMultiBound *bound = 0;
+  BSMultiBound *pbound = 0;
   if (spref.m_pObject) {
     BSMultiBoundShape *shape;
     const NiPoint3 &angle = spref.m_pObject->data.Angle;
@@ -262,10 +262,10 @@ BSMultiBound *MultiBoundMarkerData::CreateMultiBoundForRef(RefHandle ahRef) {
       obb->MoveToWorld(ktransf);
       shape = obb;
     }
-    bound = new BSMultiBound;
-    bound->spShape = *shape;
+    pbound = new BSMultiBound;
+    pbound->spShape = *shape;
   }
-  return bound;
+  return pbound;
 }
 }   // namespace ns_MultiBoundMarkerData_CreateMultiBoundForRef
 
@@ -360,22 +360,22 @@ bool MultiBoundMarkerData::MultiBoundIntersectsCell(RefHandle ahRef, int aiCellX
     cellrect.bottom = aiCellY * 4096;
     cellrect.right = cellrect.left + 4096;
     cellrect.top = cellrect.bottom + 4096;
-    const NiPoint3 extent = TESObjectREFR_GetMultiBoundHalfExtent(spref);
-    const NiPoint3 center = spref->data.Location;
+    const NiPoint3 ext = TESObjectREFR_GetMultiBoundHalfExtent(spref);
+    const NiPoint3 pos = spref->data.Location;
     NiMatrix3 rot;
     TESObjectREFR_GetOrientation(spref,rot);
-    const NiPoint3 x = axis(rot.m_pEntry[0],extent.x);
-    const NiPoint3 y = axis(rot.m_pEntry[1],extent.y);
-    const NiPoint3 z = axis(rot.m_pEntry[2],extent.z);
+    const NiPoint3 x = axis(rot.m_pEntry[0],ext.x);
+    const NiPoint3 y = axis(rot.m_pEntry[1],ext.y);
+    const NiPoint3 z = axis(rot.m_pEntry[2],ext.z);
     NiPoint3 boundverts[8];
-    boundverts[0] = center+x+y+z;
-    boundverts[1] = center+x+y-z;
-    boundverts[2] = center+x-y+z;
-    boundverts[3] = center+x-y-z;
-    boundverts[4] = center-x+y+z;
-    boundverts[5] = center-x+y-z;
-    boundverts[6] = center-x-y+z;
-    boundverts[7] = center-x-y-z;
+    boundverts[0] = pos+x+y+z;
+    boundverts[1] = pos+x+y-z;
+    boundverts[2] = pos+x-y+z;
+    boundverts[3] = pos+x-y-z;
+    boundverts[4] = pos-x+y+z;
+    boundverts[5] = pos-x+y-z;
+    boundverts[6] = pos-x-y+z;
+    boundverts[7] = pos-x-y-z;
 
     char vertconn[8][4] = {
         {0,1,2,4}, {3,1,2,7}, {5,1,4,7}, {6,2,4,7}

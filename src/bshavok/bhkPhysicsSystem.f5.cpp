@@ -182,9 +182,9 @@ void bhkRagdollSystem::CopyMembers(bhkRagdollSystem* apDest, NiCloningProcess& a
         pNewData->m_skeleton.setAndDontIncrementRefCount(new hkaSkeleton(*((hknpRagdollData*)spSystemData.val())->m_skeleton.val()));
         pNewData->m_boneToBodyMap = ((hknpRagdollData*)spSystemData.val())->m_boneToBodyMap;
         // Scale each reference-pose translation by the cloning scale.
-        for (int index = 0; index < pNewData->m_skeleton.val()->m_referencePose.getSize(); ++index)
+        for (int i = 0; i < pNewData->m_skeleton.val()->m_referencePose.getSize(); ++i)
         {
-            hkQsTransformf& pose = const_cast<hkaSkeleton*>(pNewData->m_skeleton.val())->m_referencePose[index];
+            hkQsTransformf& pose = const_cast<hkaSkeleton*>(pNewData->m_skeleton.val())->m_referencePose[i];
             pose.m_translation.m_quad = _mm_mul_ps(pose.m_translation.m_quad, fsimdScale.m_real);
         }
     }

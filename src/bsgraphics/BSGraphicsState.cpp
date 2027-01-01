@@ -507,12 +507,12 @@ void State::BSGraphics_State_SetCameraViewPort(
     rkState.CameraData_kViewDepthRange_x = afNearDepth;
     rkState.CameraData_kViewDepthRange_y = afFarDepth;
 
-    RendererShadowState& rkUpdateState = GetShadowState();
+    RendererShadowState& shadowState = GetShadowState();
     BSGraphics_Renderer_UpdateViewPort(
         &BSGraphics_gRenderer,
-        rkUpdateState,
-        static_cast<uint32_t>(rkUpdateState.ViewPort_Width / (rkState.kViewPort.m_right - rkState.kViewPort.m_left)),
-        static_cast<uint32_t>(rkUpdateState.ViewPort_Height / (rkState.kViewPort.m_top - rkState.kViewPort.m_bottom)),
+        shadowState,
+        static_cast<uint32_t>(shadowState.ViewPort_Width / (rkState.kViewPort.m_right - rkState.kViewPort.m_left)),
+        static_cast<uint32_t>(shadowState.ViewPort_Height / (rkState.kViewPort.m_top - rkState.kViewPort.m_bottom)),
         true);
 }
 }   // namespace ns_BSGraphics_State_SetCameraViewPort

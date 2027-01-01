@@ -234,36 +234,36 @@ void BGSInventoryList::AddItem_PostLock(
     uint32_t uiItemIdx = 0;
     for (; !bfound && uiItemIdx < DataA.size; ++uiItemIdx) {
         if (apObj == DataA[uiItemIdx].pObject) {
-            BGSInventoryItem::Stack* pStack = 0;
+            BGSInventoryItem::Stack* pstack = 0;
             uint32_t uiStackID = 0;
             do {
-                pStack = pStack ? static_cast<BGSInventoryItem::Stack*>(pStack->spNextStack)
+                pstack = pstack ? static_cast<BGSInventoryItem::Stack*>(pstack->spNextStack)
                                 : static_cast<BGSInventoryItem::Stack*>(DataA[uiItemIdx].spStackData);
 
-                if (BGSInventoryItem_Stack_operator_eq(pStack, &arStack)) {
+                if (BGSInventoryItem_Stack_operator_eq(pstack, &arStack)) {
                     if (apuiOldCount) {
-                        *apuiOldCount = pStack->uiCount;
+                        *apuiOldCount = pstack->uiCount;
                     }
                     BGSInventoryItem::ModCountFunctor modCount(arStack.uiCount);
-                    modCount.WriteData(*apObj, *pStack);
+                    modCount.WriteData(*apObj, *pstack);
                     if (apuiNewCount) {
-                        *apuiNewCount = pStack->uiCount;
+                        *apuiNewCount = pstack->uiCount;
                     }
                     bfound = true;
-                    Notify(BGSInventoryListEvent::Event(1, GetOwner(), apObj, pStack->uiCount, uiStackID));
+                    Notify(BGSInventoryListEvent::Event(1, GetOwner(), apObj, pstack->uiCount, uiStackID));
                 } else if (cQuickkey == -2) {
-                    if (!pStack->spExtra->CompareListForUI(*arStack.spExtra)) {
-                        cQuickkey = pStack->spExtra->GetQuickkeyIndex();
+                    if (!pstack->spExtra->CompareListForUI(*arStack.spExtra)) {
+                        cQuickkey = pstack->spExtra->GetQuickkeyIndex();
                     }
                 }
                 ++uiStackID;
-            } while (!bfound && pStack->spNextStack);
+            } while (!bfound && pstack->spNextStack);
 
             if (!bfound) {
                 EnterCriticalSection(&BGSInventoryItem_InventoryCS);
-                pStack->spNextStack = new BGSInventoryItem::Stack(arStack);
-                if (pStack->spNextStack && cQuickkey != -2) {
-                    pStack->spNextStack->spExtra->SetFavorite(cQuickkey);
+                pstack->spNextStack = new BGSInventoryItem::Stack(arStack);
+                if (pstack->spNextStack && cQuickkey != -2) {
+                    pstack->spNextStack->spExtra->SetFavorite(cQuickkey);
                 }
                 if (apuiNewCount) {
                     *apuiNewCount = arStack.uiCount;

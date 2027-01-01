@@ -76,13 +76,13 @@ private:
 // src: PC_PDB_2019 0x1409e8740
 ModTreeNode* ModTreeNode::AddChild(const BGSKeyword& arKeyword, unsigned char aIndex, bool aAddEmptyAvailableEntry)
 {
-    ModTreeNode* pNew = nullptr;
+    ModTreeNode* pchild = nullptr;
     if (!QHasChild(arKeyword, aIndex)) {
         void* pMemory = MemoryManager::Instance().Allocate(sizeof(ModTreeNode), 0, false);
         if (pMemory)
-            pNew = new (pMemory) ModTreeNode(*this, arKeyword, aIndex, aAddEmptyAvailableEntry);
-        ChildrenA.Add(pNew);
+            pchild = new (pMemory) ModTreeNode(*this, arKeyword, aIndex, aAddEmptyAvailableEntry);
+        ChildrenA.Add(pchild);
     }
-    return pNew;
+    return pchild;
 }
 }

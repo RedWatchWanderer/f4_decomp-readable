@@ -436,13 +436,13 @@ void PlayerCharacter::RefreshQuestTargets()
         QuestTargetArray* ptargetArray;
         if (QuestTargets.GetAt(pcurrQuest, ptargetArray))
         {
-            bool bForce = bRefreshQuestTargets;
-            if (!bForce && !bRepathed && ptargetArray->CheckRepath())
+            bool bforceRepath = bRefreshQuestTargets;
+            if (!bforceRepath && !bRepathed && ptargetArray->CheckRepath())
             {
                 bRepathed = true;
-                bForce = bRepathed;
+                bforceRepath = bRepathed;
             }
-            TESQuest_UpdateCurrentTargets_QuestTargetArray(pcurrQuest, ptargetArray, listObjectives, bForce);
+            TESQuest_UpdateCurrentTargets_QuestTargetArray(pcurrQuest, ptargetArray, listObjectives, bforceRepath);
             if (ptargetArray->QSize() == 0)
             {
                 QuestTargets.RemoveAt(pcurrQuest);

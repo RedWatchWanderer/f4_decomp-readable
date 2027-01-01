@@ -124,13 +124,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSSaveLoadBaseObjectStats* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* cur = entry;
+            BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -143,18 +143,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectS
                 BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats), entry, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats), phead, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

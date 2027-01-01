@@ -63,8 +63,8 @@ namespace Workshop
             auiColumn = 0;
             pNode = Workshop_RootNode.ChildA[0];
         }
-        unsigned int uiRow = 0;
-        while (uiRow < auiRow)
+        unsigned int uicount = 0;
+        while (uicount < auiRow)
         {
             auiColumn = 0;
             if (!pNode || pNode->ChildA.size <= 0)
@@ -81,7 +81,7 @@ namespace Workshop
             }
             if (pSelectedChild)
             {
-                ++uiRow;
+                ++uicount;
                 pNode = pSelectedChild;
             }
             else
@@ -91,7 +91,7 @@ namespace Workshop
                 pNode = pNode->ChildA[0];
             }
         }
-        return uiRow == auiRow ? pNode : 0;
+        return uicount == auiRow ? pNode : 0;
     }
 }
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

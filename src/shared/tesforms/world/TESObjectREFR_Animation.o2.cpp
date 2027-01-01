@@ -194,11 +194,11 @@ struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator,
 uint32_t BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::BSTArray_Add_BSActiveGraphIfInactiveEvent(BSTEventSinkBSActiveGraphIfInactiveEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSActiveGraphIfInactiveEvent**>(data)[index]) BSTEventSinkBSActiveGraphIfInactiveEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSActiveGraphIfInactiveEvent**>(data)[iindex]) BSTEventSinkBSActiveGraphIfInactiveEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent
 

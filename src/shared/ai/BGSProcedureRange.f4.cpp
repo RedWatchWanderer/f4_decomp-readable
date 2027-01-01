@@ -491,10 +491,10 @@ void RangeLeaderInfo::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     // Q14: the count is read behind a test of the array's address; reading FollowersA.GetSize() directly compiles
     // to different code (no test, a shorter function).
     const BSTArray<BSPointerHandle<Actor> >* pFollowers = &FollowersA;
-    uint32_t uiCount = pFollowers ? FollowersA.GetSize() : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
+    uint32_t saveGameArrayCount = pFollowers ? FollowersA.GetSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
     // Save each follower as the form ID of the actor its handle refers to; the reference is dropped after each one.
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         // Q14: the element is bound to a reference first; handing the indexed element straight to the lookup
         // compiles to different code (the handle is read before the pointer is cleared, not after).
         const BSPointerHandle<Actor>& rFollower = (*pFollowers)[i];
@@ -964,13 +964,13 @@ RangeFollowerInfo* BGSRangeFormationsSingleton::BGSRangeFormationsSingleton_QFol
 {
     BSAutoReadLock_14001a300 guard(&MapsLock);
     uint32_t crc;
-    RangeFollowerInfo* result = nullptr;
+    RangeFollowerInfo* pinfo = nullptr;
     BSCRC32_GenerateCRC_2(crc, ahFollower.iBits, 0);
     BSTScatterTableEntry* entry = FollowerInfoMap.Find(crc, ahFollower.iBits);
     if (entry) {
-        result = entry->Value;
+        pinfo = entry->Value;
     }
-    return result;
+    return pinfo;
 }
 }   // namespace ns_BGSRangeFormationsSingleton_QFollowerInfo
 
@@ -1165,7 +1165,7 @@ private:
 void BGSRangeFormationsSingleton::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahFollower)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x6d), false, 0, 0);
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(MapsLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autolock(MapsLock);
     BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, RangeFollowerInfo*>::type& kMap = FollowerInfoMap.kTable;
     BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, RangeFollowerInfo*, BSTScatterTableDefaultKVStorage>* pEntry =
         kMap.Find(kMap(ahFollower), ahFollower);
@@ -2028,16 +2028,16 @@ bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, BSTBTreePolicy_Nod
                    const Value &arValue, BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
   unsigned count = apNode->uiUsedEntries;
-  unsigned first = 0, last = count;
+  unsigned uileft = 0, last = count;
   if (count) {
     do {
-      unsigned mid = (first + last) / 2;
+      unsigned mid = (uileft + last) / 2;
       const char *incoming = arKey.QString();
       if (incoming <= apNode->Entries[mid].K.QString())
         last = mid;
       else
-        first = mid + 1;
-    } while (first < last);
+        uileft = mid + 1;
+    } while (uileft < last);
     if (last < count && apNode->Entries[last].K.pData == arKey.pData) {
       arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
@@ -2047,18 +2047,18 @@ bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, BSTBTreePolicy_Nod
       return false;
     }
   }
-  BSTBTreePolicy_Node *child = apNode->pNodes[last];
+  BSTBTreePolicy_Node *pnextNode = apNode->pNodes[last];
   BSTBTreePolicy_EntryAccum accum;
-  bool success;
-  if (child) {
-    success =
-        BSTBTreePolicy_InsertEntry_BGSProcedureRange(tree, child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+  bool bresult;
+  if (pnextNode) {
+    bresult =
+        BSTBTreePolicy_InsertEntry_BGSProcedureRange(tree, pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
   } else {
     Value incoming = arValue;
     accum.Entry.K = arKey;
     accum.Entry.pV = incoming;
     aruiHeightModified = 1;
-    success = true;
+    bresult = true;
   }
   if (aruiHeightModified) {
     if (count < 4) {
@@ -2101,9 +2101,9 @@ bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, BSTBTreePolicy_Nod
       right->pNodes[0] = arAccum.pNode;
       arAccum.pNode = right;
     }
-    success = true;
+    bresult = true;
   }
-  return success;
+  return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSProcedureRange
 
@@ -2179,20 +2179,20 @@ bool SettingTree::InsertEntry(Node *&arpNode, const BSFixedString &arKey, Settin
                           NoOpFunctor &arPreviousValue, bool abRequireUnique)
 {
     EntryAccum accum;
-    Node *oldRoot = arpNode;
+    Node *pnode = arpNode;
     unsigned uiheightModified = 0;
     PreviousValueInvokedDetect<NoOpFunctor> pvhid(arPreviousValue);
-    bool inserted = BSTBTreePolicy_InsertEntry_BGSProcedureRange(this, oldRoot, uiheightModified, &accum,
+    bool bresult = BSTBTreePolicy_InsertEntry_BGSProcedureRange(this, pnode, uiheightModified, &accum,
                                   arKey, arValue, &pvhid, abRequireUnique);
     if (uiheightModified) {
         Node* root = NewNode();
         ++root->size;
-        root->children[0] = oldRoot;
+        root->children[0] = pnode;
         root->SetFromAccum(0, accum);
         arpNode = root;
     }
     uiActiveEntry += pvhid.countAdded;
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor
 
@@ -2270,7 +2270,7 @@ public:
 // src: PC_PDB_2019 0x140023f30
 bool ExtraDataList::HasExtra(uint8_t acType) const
 {
-    BSAutoReadLock lock(ExtraRWLock);
+    BSAutoReadLock l(ExtraRWLock);
     return ExtraData.HasExtra(acType);
 }
 #pragma pop_macro("ENGINE_LOCKS_H")
@@ -2392,12 +2392,12 @@ bool SettingCollectionList_Setting::SettingCollectionList_Setting_ReadSettings()
     bool bres = pHandle != 0;
     if (bres)
     {
-        BSSimpleList_Setting_ptr* node = &SettingsA;
-        while (node)
+        BSSimpleList_Setting_ptr* pcur = &SettingsA;
+        while (pcur)
         {
-            if (node->m_item)
-                bres &= Validate(node->m_item);
-            node = node->m_pkNext;
+            if (pcur->m_item)
+                bres &= Validate(pcur->m_item);
+            pcur = pcur->m_pkNext;
         }
     }
     return bres;

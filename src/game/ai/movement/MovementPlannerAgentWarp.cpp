@@ -772,8 +772,8 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(BSTSmartPointer<BSPathingRequ
     }
     aspOutRequest = pRequest;
 
-    const bool bResult = aspOutRequest.get() != 0;
-    if (bResult)
+    const bool bres = aspOutRequest.get() != 0;
+    if (bres)
     {
         arPreviousRequest.CopyTo(aspOutRequest.get());
         BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>*& rpAvoidNodes = aspOutRequest->Restrictions.pAvoidNodes;
@@ -786,7 +786,7 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(BSTSmartPointer<BSPathingRequ
         aspOutRequest->ActorAttributes.fUnk00 = fWarpRequestActorRadiusSC_uValue_str;
         aspOutRequest->ActorAttributes.cUnk1C = 11;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_MovementPlannerAgentWarp_BuildForwardRequest
 
@@ -990,9 +990,9 @@ template<> template<>
 void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<const NiPoint3&, float, float, BSPathingAvoidNode::AVOID_NODE_TYPE>(
     unsigned aiStartIndex, unsigned aiCount, const NiPoint3& aP0, float aP1, float aP2, BSPathingAvoidNode::AVOID_NODE_TYPE aP3)
 {
-    BSPathingAvoidNode* next = static_cast<BSPathingAvoidNode*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSPathingAvoidNode(aP0, aP1, aP2, aP3);
+    BSPathingAvoidNode* ploc = static_cast<BSPathingAvoidNode*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSPathingAvoidNode(aP0, aP1, aP2, aP3);
 }
 }   // namespace ns_BSTArray_ConstructItems_AVOID_NODE_TYPE
 

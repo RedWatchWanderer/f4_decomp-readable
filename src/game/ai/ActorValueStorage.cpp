@@ -982,9 +982,9 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
         }
     }
     uint32_t i = 0;
-    uint32_t count = arDestArray.base.size;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : *this) {
-        if (i < count) {
+        if (i < originalSize) {
             arDestArray.Data()[i++] = item;
         } else {
             arDestArray.Push(item);
@@ -1077,10 +1077,10 @@ bool BSTArray<ModifierTuple, BSTArrayHeapAllocator>::CopyTo<ModifierTuple, BSTAr
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(ModifierTuple)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -1531,24 +1531,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize
 
@@ -1582,7 +1582,7 @@ typedef BSTTuple<uint32_t, Modifiers> Entry;
 template <>
 bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -1590,17 +1590,17 @@ bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
     }
     else if (aiNewSize == size)
     {
-        ok = true;
+        bres = true;
     }
     else
     {
         if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Entry));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Entry));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(Entry));
-            if (ok)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(Entry));
+            if (bres)
             {
                 uint32_t count = aiNewSize - size;
                 Entry* item = static_cast<Entry*>(data) + size;
@@ -1630,9 +1630,9 @@ bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
                 }
         }
     }
-    if (ok)
+    if (bres)
         size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_SetSize
 

@@ -559,7 +559,7 @@ bool PathBuilderFlight::FindNavMeshLandingLocation(
 	const BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount>& arspRequest, const RefPointer& arspRef,
 	float aActorRadius, BSPathingLocation& arLandingLoc)
 {
-	bool bFound = false;
+	bool foundLandingPos = false;
 	BSPathingAvoidNodeArray avoidNodeA;
 	const float fSphereRadius = arspRequest->fSphereRadius;
 
@@ -573,17 +573,17 @@ bool PathBuilderFlight::FindNavMeshLandingLocation(
 
 	for (unsigned short i = 0; i < arspRequest->usMaxSearchAttempts; ++i)
 	{
-		if (bFound)
+		if (foundLandingPos)
 			break;
 		const unsigned short usAttempts = arspRequest->usMaxSearchAttempts;
 		NavMeshSearchFitSphere searchFitSphere;
-		bFound = searchFitSphere.FindClosestLocationForSphere(
+		foundLandingPos = searchFitSphere.FindClosestLocationForSphere(
 			arspRequest->Goal.Location, arspRequest->fSearchRadius,
 			(1.0f - (float)i / (float)(usAttempts - 1)) * fSphereRadius, arLandingLoc, &avoidNodeA,
 			true, false);
 	}
 
-	if (bFound)
+	if (foundLandingPos)
 	{
 		PathingRequestFlyLand* pRequest = arspRequest.pPtr;
 		if (pRequest->bSearchOverrideGoalAngle)
@@ -597,7 +597,7 @@ bool PathBuilderFlight::FindNavMeshLandingLocation(
 			pRequest->Goal.fTargetAngleTolerance = 0.0f;
 		}
 	}
-	return bFound;
+	return foundLandingPos;
 }
 }   // namespace ns_PathBuilderFlight_FindNavMeshLandingLocation
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -655,19 +655,19 @@ bool PathBuilderFlight_BuildFlightPath(CountedRef* target, BSTSmartPointer_BSPat
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestFly_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightPath(&copy, &aspRetSolution);
+        bret = PathBuilderFlight_BuildFlightPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 
@@ -726,19 +726,19 @@ bool PathBuilderFlight_BuildFlightActionPath(CountedRef* target, BSTSmartPointer
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyAction_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightActionPath(&copy, &aspRetSolution);
+        bret = PathBuilderFlight_BuildFlightActionPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 
@@ -797,19 +797,19 @@ bool PathBuilderFlight_BuildFlightHoverPath(CountedRef* target, BSTSmartPointer_
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyHover_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightHoverPath(&copy, &aspRetSolution);
+        bret = PathBuilderFlight_BuildFlightHoverPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 
@@ -868,19 +868,19 @@ bool PathBuilderFlight_BuildFlightLandPath(CountedRef* target, BSTSmartPointer_B
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyLand_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightLandPath(&copy, &aspRetSolution);
+        bret = PathBuilderFlight_BuildFlightLandPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 
@@ -939,19 +939,19 @@ bool PathBuilderFlight_BuildFlightOrbitPath(CountedRef* target, BSTSmartPointer_
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyOrbit_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightOrbitPath(&copy, &aspRetSolution);
+        bret = PathBuilderFlight_BuildFlightOrbitPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 
@@ -1010,19 +1010,19 @@ bool PathBuilderFlight_BuildFlightTakeOffPath(CountedRef* target, BSTSmartPointe
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderFlight_BuildFlightTakeOffPath(&copy, &aspRetSolution);
+        bret = PathBuilderFlight_BuildFlightTakeOffPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 

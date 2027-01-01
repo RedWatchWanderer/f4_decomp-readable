@@ -301,8 +301,8 @@ void DebrisInstanceManager::AddDebrisInstance(NiAVObject* node)
         BSTArrayIterator<NiPointer<BSGeometry> > end = geometry.end();
         for (; itArray[0] != end; ++itArray[0])
         {
-            NiPointer<BSGeometry> spGeometry = *itArray[0];
-            NiPointer<DebrisInstanceNode> instance = DebrisInstanceNode::Interpose(spGeometry);
+            NiPointer<BSGeometry> geom = *itArray[0];
+            NiPointer<DebrisInstanceNode> instance = DebrisInstanceNode::Interpose(geom);
             if (instance)
             {
                 NiPointer<DebrisInstanceGroup> instanceGroup;
@@ -310,7 +310,7 @@ void DebrisInstanceManager::AddDebrisInstance(NiAVObject* node)
                 if (!groups.GetAt(instance->groupKey, instanceGroup))
                 {
                     void* storage = MemoryManager::Instance().Allocate(sizeof(DebrisInstanceGroup), 0x10, true);
-                    instanceGroup = storage ? new (storage) DebrisInstanceGroup(spGeometry) : 0;
+                    instanceGroup = storage ? new (storage) DebrisInstanceGroup(geom) : 0;
                     instanceGroup->m_uFlags |= 0x800;
                     NiNode* pDebrisNode = m_debrisNode;
                     instanceGroup->m_fWorldBoundRadius = 1.0f;

@@ -482,10 +482,10 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
             apowner);
     }
 
-    TESFaction* pCrimeFaction = 0;
+    TESFaction* pcrimefac = 0;
     if (pTargetActor)
-        pCrimeFaction = pTargetActor->GetCrimeTrackingFaction();
-    pCrime->pCrimeFaction = pCrimeFaction;
+        pcrimefac = pTargetActor->GetCrimeTrackingFaction();
+    pCrime->pCrimeFaction = pcrimefac;
 
     BSTSingletonSDMBase_pinstanceS_ProcessLists->AddtoGlobalCrimeList(pCrime);
 
@@ -643,13 +643,13 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(&CrimeVisitor);
             NiPointer<TESObjectREFR> spcrimeRef = pCrime->GetTargetHandle().get();
 
-            if (this == TESObjectREFR::pPlayerRefr && pCrimeFaction)
+            if (this == TESObjectREFR::pPlayerRefr && pcrimefac)
             {
-                pPlayer->ModStolenItemValueCrime(pCrimeFaction, uiValue);
+                pPlayer->ModStolenItemValueCrime(pcrimefac, uiValue);
             }
 
             bool bFoundGuardFaction = false;
-            TESFaction* pBackupFaction = 0;
+            TESFaction* pwitness = 0;
 
             for (uint32_t i = 0; i < actorarray.QSize(); ++i)
             {
@@ -658,26 +658,26 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
                 if (spactor && spactor != apRef)
                 {
                     TESFaction* pcrimfaction = spactor->GetCrimeTrackingFaction();
-                    if (!pBackupFaction && pcrimfaction && pCrimeFaction != pcrimfaction &&
+                    if (!pwitness && pcrimfaction && pcrimefac != pcrimfaction &&
                         !(0.0f >= pcrimfaction->fCrimeGoldMultiplier) &&
-                        spactor->HasFactionThatCaresAboutCrime(pCrimeFaction) &&
+                        spactor->HasFactionThatCaresAboutCrime(pcrimefac) &&
                         spactor->RequestDetectionLevel(pPlayer, kDetectionPriority3) > 0)
                     {
                         if (spactor->IsGuard())
                         {
-                            pCrimeFaction = spactor->GetCrimeTrackingFaction();
-                            pCrime->pCrimeFaction = pCrimeFaction;
+                            pcrimefac = spactor->GetCrimeTrackingFaction();
+                            pCrime->pCrimeFaction = pcrimefac;
                             bFoundGuardFaction = true;
                         }
                         else
                         {
-                            pBackupFaction = spactor->GetCrimeTrackingFaction();
+                            pwitness = spactor->GetCrimeTrackingFaction();
                         }
                     }
 
                     if (!bDetected &&
                         spactor->RequestDetectionLevel(this, kDetectionPriority3) > 0 &&
-                        spactor->HasFactionThatCaresAboutCrime(pCrimeFaction))
+                        spactor->HasFactionThatCaresAboutCrime(pcrimefac))
                     {
                         bDetected = true;
                     }
@@ -687,19 +687,19 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
                 }
             }
 
-            if (pBackupFaction && !bFoundGuardFaction)
+            if (pwitness && !bFoundGuardFaction)
             {
-                pCrimeFaction = pBackupFaction;
-                pCrime->pCrimeFaction = pBackupFaction;
+                pcrimefac = pwitness;
+                pCrime->pCrimeFaction = pwitness;
             }
         }
 
         if (bDetected)
         {
-            if (pCrimeFaction)
+            if (pcrimefac)
             {
-                pCrime->pCrimeFaction = pCrimeFaction;
-                pCrimeFaction->SetPCAnEnemy(true, true);
+                pCrime->pCrimeFaction = pcrimefac;
+                pcrimefac->SetPCAnEnemy(true, true);
             }
             pVictim->AddCrimeTrackingFactionCrimeGold(pCrime);
             if (pCrime->pCrimeFaction)

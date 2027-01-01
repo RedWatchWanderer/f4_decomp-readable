@@ -1571,17 +1571,17 @@ CombatProjectileAimController::CombatProjectileAimController(CombatController* a
         fProjectileSpeed = CombatUtilities::CalculateProjectileSpeed(spattacker, apProjectile, arItem);
         fProjectileRadius = apProjectile->pExplosionType ? apProjectile->pExplosionType->Data_fOuterRadius : 0.0f;
 
-        MagicItem* pMagicItem = 0;
+        MagicItem* pmagic = 0;
         if (arItem.pObject->IsMagicItem())
-            pMagicItem = static_cast<MagicItem*>(arItem.pObject);
+            pmagic = static_cast<MagicItem*>(arItem.pObject);
         else if (arItem.pObject->cFormType == WEAP_ID)
-            pMagicItem = static_cast<TESObjectWEAP*>(arItem.pObject)->pFormEnchanting;
+            pmagic = static_cast<TESObjectWEAP*>(arItem.pObject)->pFormEnchanting;
 
         float& rfRadius = fProjectileRadius;
-        if (pMagicItem)
+        if (pmagic)
         {
             const float fUnitsPerFoot = fMagicUnitsPerFoot.uValue.f;
-            const float fArea = static_cast<float>(pMagicItem->GetLargestArea()) * fUnitsPerFoot;
+            const float fArea = static_cast<float>(pmagic->GetLargestArea()) * fUnitsPerFoot;
             rfRadius = rfRadius > fArea ? rfRadius : fArea;
         }
     }
@@ -1693,11 +1693,11 @@ void CombatProjectileAimController::Update() {
   CombatTargetPtr sptarget(GetTarget());
   if (sptarget.pObject && (!Flags.test(6) || Flags.test(10))) {
     Flags.set(0, false);
-    bool bLOS = HasTargetLOS(Flags.test(12) ? 0.0f : fCombatAimProjectileLOSCheckTime_uValue_str);
-    if (!Flags.test(13) && (bLOS || !Flags.test(12))) {
+    bool bhasTargetLOS = HasTargetLOS(Flags.test(12) ? 0.0f : fCombatAimProjectileLOSCheckTime_uValue_str);
+    if (!Flags.test(13) && (bhasTargetLOS || !Flags.test(12))) {
       CalculateAimLocation();
       eCurrentPriority =
-          (bLOS || (IsTargetSuspected(0.0f) && !IsTargetObstructed()))
+          (bhasTargetLOS || (IsTargetSuspected(0.0f) && !IsTargetObstructed()))
               ? ePriority
               : ::CombatAimController::NONE;
     } else

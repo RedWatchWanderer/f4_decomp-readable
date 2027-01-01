@@ -1048,10 +1048,10 @@ bool Cmd_IsActionRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
 {
     result = 0;
-    TESObjectREFR* ref = 0;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ref))
+    TESObjectREFR* pTargRef = 0;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pTargRef))
         return false;
-    if (apRefObject && ref && ref == apRefObject->GetActionRef())
+    if (apRefObject && pTargRef && pTargRef == apRefObject->GetActionRef())
         result = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsActionRef >> %0.2f", result);
@@ -2348,12 +2348,12 @@ bool Cmd_KillActor_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         if (pbodyPartData) {
             EffectSetting* effect = pbodyPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(BGSBodyPartDefs::LIMB_TORSO);
             if (effect && (effect->m_flags & 8) && (effect->m_flags & 0x40) && !pActor->IsDeferredKill()) {
-                ActorValueInfo* value = effect->m_primaryValue;
+                ActorValueInfo* plimbCondition = effect->m_primaryValue;
                 BGSObjectInstance source;
                 source.BGSObjectInstance_ctor_TESForm(0, 0);
                 HitData hitData;
                 hitData.HitData_ctor();
-                pActor->m_actorValueOwner.ModActorValue(2, value, pActor->m_actorValueOwner.GetActorValue(value));
+                pActor->m_actorValueOwner.ModActorValue(2, plimbCondition, pActor->m_actorValueOwner.GetActorValue(plimbCondition));
                 hitData.uiFlags |= 0x80;
                 hitData.eDamageLimb = 0;
                 pActor->DismemberLimbs(hitData, source, BGSBodyPartDefs::CAUSE_OF_DEATH_EXPLOSION, false, false, false);
@@ -2780,25 +2780,25 @@ bool Cmd_ResetReference_Execute(const SCRIPT_PARAMETER* apParameters, const char
     if (thisObj) {
         if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, thisObj, apContainer, apScript, apScriptLocals, &ptargRef))
             return false;
-        Actor* actor = thisObj->AsActor();
-        if (actor) {
-            if (ptargRef && actor->IsDead(false) && actor->m_currentProcess) {
-                if (actor->vf460()) {
-                    actor->SetLifeState(5);
-                    actor->FadeOut();
-                    actor->SetCurrentTarget(ptargRef);
+        Actor* pactor = thisObj->AsActor();
+        if (pactor) {
+            if (ptargRef && pactor->IsDead(false) && pactor->m_currentProcess) {
+                if (pactor->vf460()) {
+                    pactor->SetLifeState(5);
+                    pactor->FadeOut();
+                    pactor->SetCurrentTarget(ptargRef);
                     return true;
                 }
-                actor->SetPosition(&ptargRef->m_position, true);
+                pactor->SetPosition(&ptargRef->m_position, true);
                 TESObjectCELL* cell = ptargRef->pParentCell;
-                actor->MoveRefToNewSpace(cell, ptargRef->GetWorldSpace());
-                actor->Resurrect(true, true);
+                pactor->MoveRefToNewSpace(cell, ptargRef->GetWorldSpace());
+                pactor->Resurrect(true, true);
                 return true;
             }
-            actor->RecalcLeveledActor(-1);
-            if (actor->vf460())
-                actor->Set3D(false, true);
-            actor->Resurrect(false, false);
+            pactor->RecalcLeveledActor(-1);
+            if (pactor->vf460())
+                pactor->Set3D(false, true);
+            pactor->Resurrect(false, false);
         }
         thisObj->ResetInventory(false);
         if (ptargRef)
@@ -3602,8 +3602,8 @@ bool Script::SetAtStartFunction(const SCRIPT_PARAMETER *apParameters,
                                 unsigned &auiOffset) {
   if (apRefObject) {
     ReferenceScene *ref = reinterpret_cast<ReferenceScene *>(apRefObject);
-    NiAVObject *object = ref->Get3D();
-    if (object) {
+    NiAVObject *obj3D = ref->Get3D();
+    if (obj3D) {
       NiMatrix3 rotMatrix;
       rotMatrix = NiMatrix3_IDENTITY;
       ref->SetStartingPosition(NiPoint3::ZERO);
@@ -3611,8 +3611,8 @@ bool Script::SetAtStartFunction(const SCRIPT_PARAMETER *apParameters,
       rotMatrix = multiply(RotationMatrix::X(-ref->GetStartingAngle().x), rotMatrix);
       rotMatrix = multiply(RotationMatrix::Y(-ref->GetStartingAngle().y), rotMatrix);
       rotMatrix = multiply(RotationMatrix::Z(-ref->GetStartingAngle().z), rotMatrix);
-      object->m_kLocal.m_Translate = ref->GetStartingLocation();
-      object->m_kLocal.m_Rotate = rotMatrix;
+      obj3D->m_kLocal.m_Translate = ref->GetStartingLocation();
+      obj3D->m_kLocal.m_Rotate = rotMatrix;
     }
   }
   return true;
@@ -3855,16 +3855,16 @@ void Script_SetPosBase(TESObjectREFR* apRefObject, char acAxis, float afValue)
             }
         }
 
-        NiAVObject* node = apRefObject->Get3D();
-        if (node) {
-            node->m_kLocal_m_Translate = pos;
-            bhkNPCollisionObject_ResetSim(node, true);
+        NiAVObject* obj3D = apRefObject->Get3D();
+        if (obj3D) {
+            obj3D->m_kLocal_m_Translate = pos;
+            bhkNPCollisionObject_ResetSim(obj3D, true);
             NiUpdateData UpdateData;
             UpdateData.fTime = 0.0f;
             UpdateData.pCamera = 0;
             UpdateData.unk10 = 0;
             UpdateData.FadeNodeDepth = 0;
-            NiAVObject_Update(node, &UpdateData);
+            NiAVObject_Update(obj3D, &UpdateData);
         }
     }
 }
@@ -4167,10 +4167,10 @@ bool Script::PlayGroupFunction(const SCRIPT_PARAMETER *apParameters,
           NiControllerSequence *pseq =
               NiControllerManager_GetSequenceByName(pmanager, BSFixedString(animGroupInfo[eAnimGroup]));
           if (pseq) {
-            for (unsigned int i = 0; i < pmanager->m_kSequenceArray_m_usSize; ++i) {
-              NiControllerSequence *pOther = pmanager->m_kSequenceArray_m_pBase[i];
-              if (_stricmp(pOther->m_kName.QString(), animGroupInfo[0]))
-                pOther->Deactivate(0.0f, false);
+            for (unsigned int n = 0; n < pmanager->m_kSequenceArray_m_usSize; ++n) {
+              NiControllerSequence *pdisableSeq = pmanager->m_kSequenceArray_m_pBase[n];
+              if (_stricmp(pdisableSeq->m_kName.QString(), animGroupInfo[0]))
+                pdisableSeq->Deactivate(0.0f, false);
             }
             if (iFlags)
               pseq->Activate(0, true, 1.0f, iFlags * 0.1f, 0, false);
@@ -4540,9 +4540,9 @@ bool Cmd_StartCombat_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
                     pAttacker->pCombatController->SetDefaultTargetSelector(package);
                 }
                 if (pAttacker->pCurrentProcess->GetCurrentPackageSpell()) {
-                    ActorPackageHandler* handler = pAttacker->GetMagicCaster(4);
-                    if (handler)
-                        handler->MagicCaster_CastSpell(pAttacker->pCurrentProcess->GetCurrentPackageSpell(), pAttacker, 0);
+                    ActorPackageHandler* pcaster = pAttacker->GetMagicCaster(4);
+                    if (pcaster)
+                        pcaster->MagicCaster_CastSpell(pAttacker->pCurrentProcess->GetCurrentPackageSpell(), pAttacker, 0);
                 }
             }
         }
@@ -5586,8 +5586,8 @@ bool Cmd_Cast_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
                 pcasterActor->SetSelectedSpell(icastingSource, pspell);
                 MagicCaster* pcaster = pcasterActor->GetMagicCaster(icastingSource);
                 if (pcaster) {
-                    TESObjectCELL* cell = apRefObject->pParentCell;
-                    if (cell && tes_2->TES_IsCellLoaded(cell, true) && tes_2->TES_IsCellLoaded(cell, false)) {
+                    TESObjectCELL* pparentCell = apRefObject->pParentCell;
+                    if (pparentCell && tes_2->TES_IsCellLoaded(pparentCell, true) && tes_2->TES_IsCellLoaded(pparentCell, false)) {
                         pcaster->MagicCaster_InterruptCast(false);
                         pcaster->CastSpellImmediate(pspell, false, ptarget, 1.0f, false, 0.0f, 0);
                     }
@@ -6381,12 +6381,12 @@ inline Actor* LookupActor(const ActorHandle& handle)
 bool Cmd_DisableAllActors_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    Actor* self = dynamic_cast<Actor*>(apRefObject);
+    Actor* pkeepActor = dynamic_cast<Actor*>(apRefObject);
     for (uint32_t level = 0; level < 4; ++level) {
-        for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->m_allActorHandles[level].size; ++i) {
-            Actor* actor = LookupActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->m_allActorHandles[level][i]);
+        for (uint32_t j = 0; j < BSTSingletonSDMBase_pinstanceS_ProcessLists->m_allActorHandles[level].size; ++j) {
+            Actor* actor = LookupActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->m_allActorHandles[level][j]);
             if (actor) {
-                if (actor != self && !actor->IsDisabled()) {
+                if (actor != pkeepActor && !actor->IsDisabled()) {
                     Script_AddPendingDisabledReference(actor, false);
                     apScriptLocals->m_cFlags |= 1;
                 }
@@ -9266,15 +9266,15 @@ bool Cmd_GetFactionReaction_Execute(const SCRIPT_PARAMETER* apParameters, const 
 {
     result = 0;
     TESFaction* pfaction = 0;
-    TESFaction* other = 0;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction, &other))
+    TESFaction* pfactionTarget = 0;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction, &pfactionTarget))
         return false;
-    if (pfaction && other) {
-        const float reaction = (float)pfaction->GetFactionReaction(other);
+    if (pfaction && pfactionTarget) {
+        const float reaction = (float)pfaction->GetFactionReaction(pfactionTarget);
         result = reaction;
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%.20s reaction to %.20s is %.1f", pfaction->GetFullName(), other->GetFullName(), reaction);
+            log->PrintLine("%.20s reaction to %.20s is %.1f", pfaction->GetFullName(), pfactionTarget->GetFullName(), reaction);
         }
     }
     return true;
@@ -10765,8 +10765,8 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
                      apContainer, apScript, apScriptLocals, &ptopic, &isubtitle,
                      &pNpc, &iPCHead, &iAlwaysPlay))
     return false;
-  bool subtitle = isubtitle != 0;
-  BGSSoundOutput *output = iPCHead ? BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().playerVoice : 0;
+  bool bforcesub = isubtitle != 0;
+  BGSSoundOutput *poutput = iPCHead ? BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().playerVoice : 0;
   bool alwaysPlay = iAlwaysPlay != 0;
   Actor *pactor = dynamic_cast<Actor *>(apRefObject);
   if (ptopic) {
@@ -10785,7 +10785,7 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
           AIProcess_ClearGreetingInfoData(pactor->pCurrentProcess);
         } else if (iPCHead) {
           BSSoundHandle aSoundHand;
-          Actor_VoiceSoundFunctionEx(pactor, aSoundHand, ptopic, pactor, output, alwaysPlay,
+          Actor_VoiceSoundFunctionEx(pactor, aSoundHand, ptopic, pactor, poutput, alwaysPlay,
                         false, true);
           Actor_SayToCallBack((void *)(size_t)pactor->formID, true);
           pactor->UpdateSoundCallBack(true);
@@ -10794,7 +10794,7 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
         if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && !Actor_GetProcessLevel(pactor) &&
             !(Actor_GetEssential(pactor, true) &&
               ((pactor->actorState >> 17) & 15) == 7)) {
-          AIProcess_ProcessGreet_TESTopic(pactor->pCurrentProcess, pactor, ptopic, 0, subtitle,
+          AIProcess_ProcessGreet_TESTopic(pactor->pCurrentProcess, pactor, ptopic, 0, bforcesub,
                         false, true, true);
         } else {
           DialogueItem voice;
@@ -10807,7 +10807,7 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
       } else if (pactor->pCurrentProcess)
         AIProcess_SetDoingSayTo(pactor->pCurrentProcess, false);
     } else if (apRefObject && pNpc) {
-      BGSSoundOutput *selected = output;
+      BGSSoundOutput *selected = poutput;
       ObjectHandle htempactor = TESObjectREFR::CreateReference(0x41, false);
       NiPointer<TESObjectREFR> sptempactor;
       RefrHandles::GetSmartPointer(htempactor, sptempactor);
@@ -10816,12 +10816,12 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
       temp->SetBaseObject(pNpc);
       TESObjectREFR_SetLocationOnReference(temp, apRefObject->location);
       TESObjectREFR_SetSayToTopic(apRefObject, ptopic);
-      DialogueItem *item = TESTopic_CreateDialogueItem(ptopic, temp, 0, 0, 0, 0);
-      if (item) {
+      DialogueItem *pVoice = TESTopic_CreateDialogueItem(ptopic, temp, 0, 0, 0, 0);
+      if (pVoice) {
         TESTopicInfo *info;
-        if (!selected && (info = item->pInfo) && TESTopicInfo_QHasCustomOutputModel(info))
+        if (!selected && (info = pVoice->pInfo) && TESTopicInfo_QHasCustomOutputModel(info))
           selected = TESTopicInfo_GetSoundOutputModel(info);
-        TESObjectREFR_SetSayToTopicInfo(apRefObject, item, selected, 0);
+        TESObjectREFR_SetSayToTopicInfo(apRefObject, pVoice, selected, 0);
       }
       BSSoundHandle aSoundHand;
       TESObjectREFR_VoiceSoundFunction(temp, aSoundHand, ptopic, temp, selected, 0);
@@ -10829,15 +10829,15 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
       BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(&h);
     } else if (apRefObject->Get3D()) {
       TESObjectREFR_SetSayToTopic(apRefObject, ptopic);
-      DialogueItem *item = TESTopic_CreateDialogueItem(ptopic, apRefObject, 0, 0, 0, 0);
-      if (item) {
-        TESTopicInfo *info = item->pInfo;
+      DialogueItem *pVoice = TESTopic_CreateDialogueItem(ptopic, apRefObject, 0, 0, 0, 0);
+      if (pVoice) {
+        TESTopicInfo *info = pVoice->pInfo;
         if (info && TESTopicInfo_QHasCustomOutputModel(info))
-          output = TESTopicInfo_GetSoundOutputModel(info);
-        TESObjectREFR_SetSayToTopicInfo(apRefObject, item, output, 0);
+          poutput = TESTopicInfo_GetSoundOutputModel(info);
+        TESObjectREFR_SetSayToTopicInfo(apRefObject, pVoice, poutput, 0);
       }
       BSSoundHandle aSoundHand;
-      TESObjectREFR_VoiceSoundFunction(apRefObject, aSoundHand, ptopic, 0, output, 0);
+      TESObjectREFR_VoiceSoundFunction(apRefObject, aSoundHand, ptopic, 0, poutput, 0);
     }
   }
   return true;
@@ -10997,15 +10997,15 @@ bool Script_SendAssaultAlarmFunction(const ScriptParam* apParameters,
         return true;
     }
 
-    Actor* selfActor = Actor::FromRef(thisObj);
-    if (!selfActor) {
+    Actor* psender = Actor::FromRef(thisObj);
+    if (!psender) {
         return true;
     }
 
     if (!pactor && !pfaction) {
-        Actor_AttackAlarm(selfActor, pPlayer_2, false);
-        if (!selfActor->IsFlag30Set()) {
-            AIProcess_EnterCombat(selfActor->currentProcess, selfActor, pPlayer_2, nullptr);
+        Actor_AttackAlarm(psender, pPlayer_2, false);
+        if (!psender->IsFlag30Set()) {
+            AIProcess_EnterCombat(psender->currentProcess, psender, pPlayer_2, nullptr);
         }
         return true;
     }
@@ -11982,35 +11982,35 @@ bool Cmd_EnablePlayerControls_Execute(const SCRIPT_PARAMETER* apParameters, cons
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &imovement,
             &ifighting, &ipov, &ilooking, &isneaking, &imenu, &iactivate, &ijournal, &ivats, &ifavorites))
         return false;
-    uint32_t userEvents = 0;
-    uint32_t otherEvents = 0;
+    uint32_t uiuserFlags = 0;
+    uint32_t uiotherFlags = 0;
     if (imovement)
-        userEvents |= 0x401;
+        uiuserFlags |= 0x401;
     if (ifighting)
-        userEvents |= 0x40;
+        uiuserFlags |= 0x40;
     if (ilooking)
-        userEvents |= 2;
+        uiuserFlags |= 2;
     if (isneaking)
-        userEvents |= 0x80;
+        uiuserFlags |= 0x80;
     if (imenu)
-        userEvents |= 0x100;
+        uiuserFlags |= 0x100;
     if (ipov)
-        otherEvents |= 8;
+        uiotherFlags |= 8;
     if (ijournal)
-        otherEvents |= 1;
+        uiotherFlags |= 1;
     if (iactivate)
-        otherEvents |= 2;
+        uiotherFlags |= 2;
     if (ivats)
-        otherEvents |= 0x10;
+        uiotherFlags |= 0x10;
     if (ifavorites)
-        otherEvents |= 0x20;
+        uiotherFlags |= 0x20;
     if (!ScriptUtil_pEnableLayer)
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_AllocateNewLayer(&ScriptUtil_pEnableLayer, "Console/old script system");
     if (ScriptUtil_pEnableLayer) {
-        if (userEvents)
-            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableUserEvent(ScriptUtil_pEnableLayer->m_layerID, userEvents, true, UserEvents::SENDER_SCRIPT);
-        if (otherEvents)
-            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableOtherEvent(ScriptUtil_pEnableLayer->m_layerID, otherEvents, true, UserEvents::SENDER_SCRIPT);
+        if (uiuserFlags)
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableUserEvent(ScriptUtil_pEnableLayer->m_layerID, uiuserFlags, true, UserEvents::SENDER_SCRIPT);
+        if (uiotherFlags)
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableOtherEvent(ScriptUtil_pEnableLayer->m_layerID, uiotherFlags, true, UserEvents::SENDER_SCRIPT);
     }
     return true;
 }
@@ -12052,35 +12052,35 @@ bool Script_DisablePlayerControlsFunction(void* apParameters, void* apCompiledPa
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &imovement, &ifighting, &ipov,
                        &ilooking, &isneaking, &imenu, &iactivate, &ijournal, &ivats, &ifavorites))
         return false;
-    uint32_t first = 0;
+    uint32_t uiuserFlags = 0;
     if (imovement)
-        first = 0x401;
+        uiuserFlags = 0x401;
     if (ifighting)
-        first |= 0x40;
+        uiuserFlags |= 0x40;
     if (ilooking)
-        first |= 2;
+        uiuserFlags |= 2;
     if (isneaking)
-        first |= 0x80;
+        uiuserFlags |= 0x80;
     if (imenu)
-        first |= 0x100;
-    uint32_t second = 0;
+        uiuserFlags |= 0x100;
+    uint32_t uiotherFlags = 0;
     if (ipov)
-        second = 8;
+        uiotherFlags = 8;
     if (ijournal)
-        second |= 1;
+        uiotherFlags |= 1;
     if (iactivate)
-        second |= 2;
+        uiotherFlags |= 2;
     if (ivats)
-        second |= 0x10;
+        uiotherFlags |= 0x10;
     if (ifavorites)
-        second |= 0x20;
+        uiotherFlags |= 0x20;
     if (!ScriptUtil_pEnableLayer)
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &ScriptUtil_pEnableLayer, "Console/old script system");
     if (ScriptUtil_pEnableLayer) {
-        if (first)
-            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, first, 0, UserEvents::SENDER_SCRIPT);
-        if (second)
-            BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, second, 0, UserEvents::SENDER_SCRIPT);
+        if (uiuserFlags)
+            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, uiuserFlags, 0, UserEvents::SENDER_SCRIPT);
+        if (uiotherFlags)
+            BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, uiotherFlags, 0, UserEvents::SENDER_SCRIPT);
     }
     return true;
 }
@@ -12255,17 +12255,17 @@ bool AIProcess_SetupSpecialIdle(IdleManager* manager, Actor* actor, uint32_t typ
 bool Script_PlayIdleFunction(void* apParameters, void* apCompiledParams, Actor* target, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
                    void* auiOffset)
 {
-    Actor* actor = nullptr;
+    Actor* pactor = nullptr;
     if (target && target->cFormType == 0x41)
-        actor = target;
+        pactor = target;
     void* pOptRef = nullptr;
-    if (actor && actor->idleManager) {
+    if (pactor && pactor->idleManager) {
         char pidleFormName[0x200];
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, pidleFormName, &pOptRef)) {
             TESIdleForm* pidle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByEditorID_char(pidleFormName));
             if (pidle) {
-                IdleManager* manager = actor->idleManager;
-                return AIProcess_SetupSpecialIdle(manager, actor, DO_ACTION_IDLE, pidle, true, pOptRef);
+                IdleManager* manager = pactor->idleManager;
+                return AIProcess_SetupSpecialIdle(manager, pactor, DO_ACTION_IDLE, pidle, true, pOptRef);
             }
         }
     }
@@ -12659,9 +12659,9 @@ bool Cmd_Lock_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
 {
     if (!thisObj)
         return false;
-    int32_t level = 0;
+    int32_t iCount = 0;
     int32_t iLockAsOwner = 0;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, thisObj, apContainer, apScript, apScriptLocals, &level,
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, thisObj, apContainer, apScript, apScriptLocals, &iCount,
             &iLockAsOwner))
         return false;
     if (thisObj->GetAction(OBJECT_ACTION_OPEN))
@@ -12670,8 +12670,8 @@ bool Cmd_Lock_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
     if (!pLock)
         pLock = thisObj->AddLock();
     if (pLock) {
-        if (level)
-            pLock->cBaseLevel = (int8_t)level;
+        if (iCount)
+            pLock->cBaseLevel = (int8_t)iCount;
         pLock->SetLocked(true);
         thisObj->AddLockChange();
         if (iLockAsOwner > 0) {
@@ -12683,7 +12683,7 @@ bool Cmd_Lock_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
     }
     if (Script_m_bSystemOutput) {
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        log->PrintLine("Locked %s with lock level %d", thisObj->GetBaseFullName(), level);
+        log->PrintLine("Locked %s with lock level %d", thisObj->GetBaseFullName(), iCount);
     }
     return true;
 }
@@ -14151,13 +14151,13 @@ bool Cmd_GetActionRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
 {
     result = 0;
-    uint32_t formID = 0;
+    uint32_t iid = 0;
     if (apRefObject && apRefObject->GetActionRef()) {
-        formID = apRefObject->GetActionRef()->iFormID;
-        Script_PutNumericIDInFloat(formID, result);
+        iid = apRefObject->GetActionRef()->iFormID;
+        Script_PutNumericIDInFloat(iid, result);
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetActionRef >> (%08x)", formID);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetActionRef >> (%08x)", iid);
     return true;
 }
 }   // namespace ns_Script_GetActionRefFunction
@@ -14205,15 +14205,15 @@ bool Script_GetSelfFunction(const ScriptParameters* apParameters, ScriptBytecode
                    unsigned int& auiOffset)
 {
     *result = 0;
-    uint32_t formId = 0;
+    uint32_t iid = 0;
     if (apRefObject && (TESObjectREFR_GetRefPersists(apRefObject) || !TESContainer_ContainerCanHoldType(apRefObject->BaseForm()->cFormType)))
     {
-        formId = apRefObject->form.iFormID;
-        Script_PutNumericIDInFloat(&formId, result);
+        iid = apRefObject->form.iFormID;
+        Script_PutNumericIDInFloat(&iid, result);
     }
 
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetSelf >> (%08x)", formId);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetSelf >> (%08x)", iid);
     return true;
 }
 }   // namespace ns_Script_GetSelfFunction
@@ -14304,18 +14304,18 @@ bool Cmd_GetCombatTarget_Execute(const SCRIPT_PARAMETER* apParameters, const cha
 {
     result = 0;
     Actor* pActor = dynamic_cast<Actor*>(apRefObject);
-    uint32_t formID = 0;
+    uint32_t iid = 0;
     if (pActor) {
         ActorHandle handle = pActor->m_combatTarget;
         Actor* target = LookupActor(handle);
         if (target) {
-            formID = target->iFormID;
-            Script_PutNumericIDInFloat(formID, result);
+            iid = target->iFormID;
+            Script_PutNumericIDInFloat(iid, result);
             target->m_handleRefObject.DecRefHandle();
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetCombatTarget >> (%08x)", formID);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetCombatTarget >> (%08x)", iid);
     return true;
 }
 }   // namespace ns_Script_GetCombatTargetFunction
@@ -14353,7 +14353,7 @@ bool Script_GetPackageTargetFunction(void* apParameters, void* apCompiledParams,
 {
     *result = 0;
     Actor* pActor = dynamic_cast<Actor*>(apRefObject);
-    uint32_t formID = 0;
+    uint32_t iid = 0;
     if (pActor) {
         uint32_t handle;
         void* targetHandle = Actor_GetCurrentPackageTarget(pActor, &handle);
@@ -14361,15 +14361,15 @@ bool Script_GetPackageTargetFunction(void* apParameters, void* apCompiledParams,
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(targetHandle, &sptarget);
         TESObjectREFR* target = sptarget;
         if (target) {
-            formID = target->iFormID;
-            Script_PutNumericIDInFloat(&formID, result);
+            iid = target->iFormID;
+            Script_PutNumericIDInFloat(&iid, result);
             TESObjectREFR::HandleRef* handleRef = &target->handleRef;
             if ((_InterlockedDecrement(&handleRef->m_uiRefCount) & 0x3ff) == 0)
                 handleRef->DeleteThis();
         }
     }
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPackageTarget >> (%08x)", formID);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPackageTarget >> (%08x)", iid);
     return true;
 }
 }   // namespace ns_Script_GetPackageTargetFunction
@@ -14500,16 +14500,16 @@ bool Cmd_GetLinkedRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     BGSKeyword* pKeyword = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pKeyword))
         return false;
-    uint32_t formID = 0;
+    uint32_t uiid = 0;
     if (apRefObject) {
         TESObjectREFR* plinked = apRefObject->GetLinkedRef(pKeyword);
         if (plinked) {
-            formID = plinked->iFormID;
-            Script_PutNumericIDInFloat(formID, result);
+            uiid = plinked->iFormID;
+            Script_PutNumericIDInFloat(uiid, result);
         }
     }
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLinkedRef >> (%08x)", formID);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLinkedRef >> (%08x)", uiid);
     return true;
 }
 }   // namespace ns_Script_GetLinkedRefFunction
@@ -15171,15 +15171,15 @@ bool Script_ShowBarterMenu(const ParameterInfo* apParameters, const void* apComp
     Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, subject, apContainer, apScript, apScriptLocals, &argument);
     if (subject && subject != pPlayer_2)
     {
-        Actor* actor = subject->cFormType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
-        if (!actor)
+        Actor* pactor = subject->cFormType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
+        if (!pactor)
         {
             BGSTalkingActivator* ptalkActi = dynamic_cast<BGSTalkingActivator*>(subject->data_pObjectReference);
             if (ptalkActi)
-                actor = BGSTalkingActivator_GetTempRef(ptalkActi);
+                pactor = BGSTalkingActivator_GetTempRef(ptalkActi);
         }
-        if (actor)
-            BarterMenu_OpenBarterMenu(actor);
+        if (pactor)
+            BarterMenu_OpenBarterMenu(pactor);
     }
     return true;
 }
@@ -15604,7 +15604,7 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     if (apRefObject) {
         TESForm* const object = pItem;
         Actor* pactor = AsActor(apRefObject);
-        const bool preventEquip = iFlag > 0;
+        const bool abforce = iFlag > 0;
         if (object && pactor) {
             uint32_t uiequippedStackIdx = 0;
             if (TESObjectREFR_WearingObject(apRefObject, object, &uiequippedStackIdx)) {
@@ -15613,7 +15613,7 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
                 BSStringT_char_1 msg;
                 BGSObjectInstance instance;
                 instance.BGSObjectInstance_ctor_TESForm(object, NULL);
-                ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pactor, &instance, 1, pslot, 0xFFFFFFFF, true, preventEquip, true, false, NULL);
+                ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pactor, &instance, 1, pslot, 0xFFFFFFFF, true, abforce, true, false, NULL);
                 UnequipItemRelease(instance.spInstanceData);
                 if (pactor == TESObjectREFR_pPlayerRefr && !iHideMessageFlag) {
                     msg.pString = NULL;
@@ -16937,9 +16937,9 @@ bool Cmd_UpdateLevel_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 {
     const uint16_t usoldLevel = pPlayer_2->Actor_GetLevel();
     pPlayer_2->UpdateLevel();
-    const uint16_t newLevel = pPlayer_2->Actor_GetLevel();
-    if (newLevel > usoldLevel && Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player Level advanced from %u to %u", usoldLevel, newLevel);
+    const uint16_t uslevel = pPlayer_2->Actor_GetLevel();
+    if (uslevel > usoldLevel && Script_m_bSystemOutput)
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Player Level advanced from %u to %u", usoldLevel, uslevel);
     return true;
 }
 }   // namespace ns_Script_UpdateLevelFunction
@@ -17038,16 +17038,16 @@ void Script_GetOwnershipConditionFunction(ConditionCheckParams* context, TESForm
 bool Script_GetOwnershipFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float& result, uint32_t* auiOffset)
 {
     result = 0.0f;
-    TESForm* form = NULL;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &form)) {
+    TESForm* powner = NULL;
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &powner)) {
         return false;
     }
-    if (!form) {
-        form = pPlayer_2->defaultTarget;
+    if (!powner) {
+        powner = pPlayer_2->defaultTarget;
     }
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_GetOwnershipConditionFunction(&kdata, form, 0, &result);
+    Script_GetOwnershipConditionFunction(&kdata, powner, 0, &result);
     return true;
 }
 }   // namespace ns_Script_GetOwnershipFunction
@@ -17075,16 +17075,16 @@ struct TargetObject {
 extern "C" bool Script_SetOwnershipFunction(void* apParameters, void* apCompiledParams, TargetObject* apRefObject, void* apContainer,
                               void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
-    void* result = nullptr;
+    void* powner = nullptr;
 
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &result))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &powner))
         return false;
 
-    if (!result)
-        result = ((GlobalDefaults*)pPlayer_2)->fallback;
+    if (!powner)
+        powner = ((GlobalDefaults*)pPlayer_2)->fallback;
 
     if (apRefObject) {
-        ExtraDataList_SetOwnership(apRefObject->spExtraList, result, nullptr);
+        ExtraDataList_SetOwnership(apRefObject->spExtraList, powner, nullptr);
         void (__fastcall* fn)(TargetObject*, uint32_t) =
             (void (__fastcall*)(TargetObject*, uint32_t))apRefObject->vtable[13];
         fn(apRefObject, 0x40);
@@ -17409,17 +17409,17 @@ bool Script_GetCellOwnershipFunction(const ScriptParameter* apParameters, const 
 {
     *result = 0.0f;
     ObjectReference* pcell = 0;
-    OwnerForm* owner = 0;
+    OwnerForm* powner = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
-                       &pcell, &owner))
+                       &pcell, &powner))
         return false;
 
-    if (!owner)
-        owner = pPlayer_2->defaultOwner;
+    if (!powner)
+        powner = pPlayer_2->defaultOwner;
 
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_GetCellOwnershipConditionFunction(&kdata, pcell, owner, result);
+    Script_GetCellOwnershipConditionFunction(&kdata, pcell, powner, result);
     return true;
 }
 }   // namespace ns_Script_GetCellOwnershipFunction
@@ -18071,10 +18071,10 @@ bool Cmd_StopMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* apParameters, co
     }
     if (peffect) {
         void* visuals = PointerAt(peffect, 0x138);
-        void* effectShader = visuals ? PointerAt(visuals, 0x20) : PointerAt(peffect, 0x108);
+        void* part = visuals ? PointerAt(visuals, 0x20) : PointerAt(peffect, 0x108);
         void* pshader = visuals ? PointerAt(visuals, 0x28) : PointerAt(peffect, 0xA8);
-        if (effectShader) {
-            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apRefObject, effectShader);
+        if (part) {
+            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apRefObject, part);
         }
         if (pshader) {
             ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apRefObject, pshader);
@@ -18666,20 +18666,20 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     afReturnValue = 0.0f;
     if (apRefObject) {
         NiAVObject* pav = reinterpret_cast<TESObjectREFRVirtuals140*>(apRefObject)->Get3D();
-        NiControllerManager* manager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->AsNode() : NULL);
-        if (manager) {
+        NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->AsNode() : NULL);
+        if (pmanager) {
             if (eAnimGroup == ANIM_GROUP_NONE) {
-                for (uint32_t i = 0; i < manager->m_kSequenceArray_m_usSize; ++i) {
-                    NiControllerSequence* sequence = manager->m_kSequenceArray_m_pBase[i];
-                    if (sequence && sequence->m_eState != 0) {
+                for (uint32_t n = 0; n < pmanager->m_kSequenceArray_m_usSize; ++n) {
+                    NiControllerSequence* pseq = pmanager->m_kSequenceArray_m_pBase[n];
+                    if (pseq && pseq->m_eState != 0) {
                         afReturnValue = 1.0f;
                     }
                 }
             } else {
                 void* name;
-                NiControllerSequence* sequence = NiControllerManager_GetSequenceByName(manager, BSFixedString_ctor_char(&name, animGroupInfo[eAnimGroup]));
+                NiControllerSequence* pseq = NiControllerManager_GetSequenceByName(pmanager, BSFixedString_ctor_char(&name, animGroupInfo[eAnimGroup]));
                 BSFixedString_dtor(&name);
-                if (sequence && sequence->m_eState != 0) {
+                if (pseq && pseq->m_eState != 0) {
                     afReturnValue = 1.0f;
                 }
             }
@@ -18789,12 +18789,12 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_ToggleActorsAI_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    Actor* actor = dynamic_cast<Actor*>(apRefObject);
-    if (actor) {
-        actor->SetProcessMe(!actor->IsAIProcessing(), false);
+    Actor* pActor = dynamic_cast<Actor*>(apRefObject);
+    if (pActor) {
+        pActor->SetProcessMe(!pActor->IsAIProcessing(), false);
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s processing is  %s", actor->TESObjectREFR_GetBaseFullName(), actor->IsAIProcessing() ? "On" : "Off");
+            log->ConsoleLog_PrintLine("%s processing is  %s", pActor->TESObjectREFR_GetBaseFullName(), pActor->IsAIProcessing() ? "On" : "Off");
         }
     }
     return true;

@@ -135,7 +135,7 @@ extern bool BSTArray_Insert_AttractionObjectLOSUtils(void *self, unsigned aiInde
 
 // src: PC_PDB_2019 0x1408350f0
 bool AttractionObjectLOSManager::CalculateAttractionObjectLOS(Actor *apActor, TESObjectREFR *apTarget, float afFOV) {
-  bool result = false;
+  bool bresult = false;
   if (apTarget && (*reinterpret_cast<ReferenceMethods **>(apTarget))->Get3D(apTarget)) {
     NiPoint3 targetLoc = apTarget->data.Location;
     if ((!(afFOV >= 0.0f && afFOV < DEG_360_AttractionObjectLOS) ||
@@ -170,7 +170,7 @@ bool AttractionObjectLOSManager::CalculateAttractionObjectLOS(Actor *apActor, TE
       AttractMapLock.Unlock();
       CacheEntry *entry = spcachedAttractionObjectLOS;
       if (entry->fTime - AITimer_fTimer > 0.0f) {
-        result = entry->bResult;
+        bresult = entry->bResult;
       } else if (!entry->bQueued) {
         AttractionObjectLOSQueueLock.Lock();
         BSTArray_Insert_AttractionObjectLOSUtils(&QueuedCachedAttractionObjectLOSArray, 0, spcachedAttractionObjectLOS);
@@ -183,5 +183,5 @@ bool AttractionObjectLOSManager::CalculateAttractionObjectLOS(Actor *apActor, TE
         spcachedAttractionObjectLOS->DeleteThis();
     }
   }
-  return result;
+  return bresult;
 }

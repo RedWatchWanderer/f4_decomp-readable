@@ -1787,15 +1787,15 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24::BSTArray_ConstructIte
     else
         pItems = this->ExtendedBuffer.Core.Buffer.pExternal;
 
-    BSFixedString* pDest = pItems + aiStartIndex;
+    BSFixedString* ploc = pItems + aiStartIndex;
     if (aiCount != 0)
     {
         __int64 i = aiCount;
         do
         {
-            if (pDest != nullptr)
-                BSFixedString_ctor_2(pDest, aP0);
-            ++pDest;
+            if (ploc != nullptr)
+                BSFixedString_ctor_2(ploc, aP0);
+            ++ploc;
             --i;
         } while (i != 0);
     }
@@ -2939,9 +2939,9 @@ struct BSPathingStreamWrite {
 
 bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* arStream, BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arVal)
 {
-    uint32_t count = arVal->iSize;
-    arStream->unk20(count);
-    for (uint32_t i = 0; i < count; i++)
+    uint32_t isize = arVal->iSize;
+    arStream->unk20(isize);
+    for (uint32_t i = 0; i < isize; i++)
     {
         Object* buffer = (Object*)arVal;
         uint8_t* data = (buffer->flags & 0x80000000) ? buffer->inlineData : buffer->heapData;
@@ -2978,9 +2978,9 @@ public:
 // Writes the item count, then every item.
 bool BSPathingStream_Trait_Write_BSFixedString_16(SaveStream* stream, ItemArray* items)
 {
-    uint32_t count = items->iSize;
-    stream->WriteCount(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize = items->iSize;
+    stream->WriteCount(isize);
+    for (uint32_t i = 0; i < isize; ++i)
     {
         uint64_t* data = (items->capacity & 0x80000000) ? items->local : items->heap;
         stream->WriteItem(&data[i]);
@@ -3030,9 +3030,9 @@ struct BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator
 // src: PC_PDB_2019 0x140f379c0
 bool BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24> > >::Write(BSPathingStreamWrite& arStream, const BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24> >& arVal)
 {
-    uint32_t count = arVal.size;
-    arStream.WriteCount(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize = arVal.size;
+    arStream.WriteCount(isize);
+    for (uint32_t i = 0; i < isize; ++i)
     {
         const BSFixedString* data = (arVal.capacity & 0x80000000) ? (const BSFixedString*)&arVal.heap : (const BSFixedString*)arVal.heap;
         arStream.WriteElement(&data[i]);
@@ -3071,9 +3071,9 @@ public:
 
 bool BSPathingStream_Trait_Write_BSFixedString_32(BSPathingStreamWrite& arStream, const BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32& arVal)
 {
-    unsigned int uiCount = arVal.iSize;
-    arStream.WriteCount(uiCount);
-    for (unsigned int i = 0; i < uiCount; ++i)
+    unsigned int isize = arVal.iSize;
+    arStream.WriteCount(isize);
+    for (unsigned int i = 0; i < isize; ++i)
     {
         BSFixedString* pData = (arVal.uiCapacity & 0x80000000) ? (BSFixedString*)arVal.local : arVal.pHeap;
         arStream.Write(pData[i]);
@@ -3111,9 +3111,9 @@ struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40
 
 bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* arStream, BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40* arVal)
 {
-    uint32_t count = arVal->iSize;
-    arStream->Begin(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize = arVal->iSize;
+    arStream->Begin(isize);
+    for (uint32_t i = 0; i < isize; ++i)
     {
         uint64_t* data = (arVal->flags & 0x80000000) ? (uint64_t*)&arVal->heapData : arVal->heapData;
         arStream->Visit(&data[i]);

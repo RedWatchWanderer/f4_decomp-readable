@@ -298,15 +298,15 @@ BSEventNotifyControl
 CombatEventHandler::ProcessEvent(const TESHitEvent &arEvt,
                                  BSTEventSource<TESHitEvent> *__formal) throw() {
   MemoryContextScope scope(0x12);
-  TESObjectREFR *target = arEvt.GetTarget();
+  TESObjectREFR *rtarget = arEvt.GetTarget();
   TESObjectREFR *pcause = arEvt.GetCause();
   TESForm *psource = 0;
   unsigned uisourceFormID = arEvt.GetSourceFormID();
   if (uisourceFormID) {
     psource = TESForm_GetFormByNumericID(uisourceFormID);
     if (psource) {
-      unsigned type = psource->cFormType;
-      if (!(type == 24 || type == 25 || type == 33 || type == 43 || type == 48 || type == 90))
+      unsigned etype = psource->cFormType;
+      if (!(etype == 24 || etype == 25 || etype == 33 || etype == 43 || etype == 48 || etype == 90))
         psource = 0;
     }
   }
@@ -324,15 +324,15 @@ CombatEventHandler::ProcessEvent(const TESHitEvent &arEvt,
   bool bbashHit = arEvt.bUsesHitData && (arEvt.HitData.uiFlags & 0x18000);
   bool bhitBlocked = arEvt.bUsesHitData && (arEvt.HitData.uiFlags & 3);
   IObjectHandlePolicy &policy = pVM->GetObjectHandlePolicy();
-  uint64_t htargetHandle = policy.GetHandleForObject(target->cFormType, target);
-  DispatchFunctor dispatchFunctor = {this,      target,    pcause,   psource,     pprojectile,
+  uint64_t htargetHandle = policy.GetHandleForObject(rtarget->cFormType, rtarget);
+  DispatchFunctor dispatchFunctor = {this,      rtarget,    pcause,   psource,     pprojectile,
                                      bpowerHit, bsneakHit, bbashHit, bhitBlocked, arEvt};
   BSAutoLock<BSSpinLock> lock(HitLock);
   GameScript_GetFromMapCallAndClear_lambda_7afa60fa(HitEvents, htargetHandle, dispatchFunctor);
-  if (TESObjectREFR_HasAlias(target)) {
+  if (TESObjectREFR_HasAlias(rtarget)) {
     DispatchAndClean<Internal::HitRegistrationList> aliasFunctor(policy, HitEvents,
                                                                  dispatchFunctor);
-    TESObjectREFR_ForEachAlias(target, &aliasFunctor);
+    TESObjectREFR_ForEachAlias(rtarget, &aliasFunctor);
   }
   return kContinue;
 }

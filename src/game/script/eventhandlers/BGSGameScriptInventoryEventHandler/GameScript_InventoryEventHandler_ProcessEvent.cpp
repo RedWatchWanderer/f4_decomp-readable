@@ -192,16 +192,16 @@ InventoryEventHandler::ProcessEvent(const HolotapeChatterEvent &arEvt,
                                     BSTEventSource<HolotapeChatterEvent> *) {
   ScriptContext context;
   {
-    VMHandle handle = rHandlePolicy.GetHandle(arEvt.spRef->cFormType,
+    VMHandle hobjHandle = rHandlePolicy.GetHandle(arEvt.spRef->cFormType,
                                               arEvt.spRef);
     ScrapFunction filter;
     Closure c = {&arEvt, this};
     ScrapFunction args(std::allocator_arg, BSTThreadScrapSTLAllocator<void>(), c);
-    GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sOnHolotapeChatterEventC, args, filter, Callback());
+    GameVM_SendEventToObjectAndRelated(&rGameVM, hobjHandle, sOnHolotapeChatterEventC, args, filter, Callback());
   }
   if (arEvt.usTapeUniqueID || arEvt.spTapeRef) {
-    bool hasEffect = arEvt.usTapeUniqueID != 0;
-    if (hasEffect) {
+    bool bhasValidUniqueID = arEvt.usTapeUniqueID != 0;
+    if (bhasValidUniqueID) {
       VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usTapeUniqueID, arEvt.uiTapeBaseID);
       ScrapFunction filter;
       Closure c = {&arEvt, this};
@@ -211,7 +211,7 @@ InventoryEventHandler::ProcessEvent(const HolotapeChatterEvent &arEvt,
     if (arEvt.spTapeRef) {
       VMHandle handle =
           rHandlePolicy.GetHandle(arEvt.spTapeRef->cFormType, arEvt.spTapeRef);
-      if (hasEffect) {
+      if (bhasValidUniqueID) {
         ScrapFunction filter;
         Closure c = {&arEvt, this};
         ScrapFunction args(std::allocator_arg, BSTThreadScrapSTLAllocator<void>(), c);

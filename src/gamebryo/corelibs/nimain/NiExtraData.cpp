@@ -560,10 +560,10 @@ public:
 bool NiExtraDataContainer::NiExtraDataContainer_Remove(uint32_t auiIndex)
 {
     BSAutoWriteLock_141b96980 guard(&Lock);
-    bool result = auiIndex < ExtraA_iSize;
-    if (result)
+    bool bres = auiIndex < ExtraA_iSize;
+    if (bres)
         BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(auiIndex, 1);
-    return result;
+    return bres;
 }
 }   // namespace ns_NiExtraDataContainer_Remove
 
@@ -606,10 +606,10 @@ bool NiExtraDataContainer::Remove(LockedItem* arKey)
 {
     BSAutoWriteLock guard(&Lock);
     int iindex = NiExtraDataContainer_FindIndex(arKey);
-    bool found = iindex >= 0;
-    if (found)
+    bool bres = iindex >= 0;
+    if (bres)
         BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(iindex, 1);
-    return found;
+    return bres;
 }
 }   // namespace ns_NiExtraDataContainer_RemoveExtra
 
@@ -787,11 +787,11 @@ uint32_t NiExtraDataNiPtrArray::Add(const NiPointer<NiExtraData>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiExtraData>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiExtraData>*>(data)[index]) NiPointer<NiExtraData>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiExtraData>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<NiExtraData>*>(data)[iindex]) NiPointer<NiExtraData>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add
 
@@ -838,11 +838,11 @@ struct PointerArray_141b971e0 : public BSTArrayHeapAllocator, public BSTArrayBas
 void PointerArray_141b971e0::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast

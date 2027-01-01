@@ -194,20 +194,20 @@ GUN_STATE CombatBehaviorContextGun::GetDesiredGunState() const
     float flookAtHeading = Actor_GetLookAtHeading(pAttacker);
     if (flookAtHeading < FLT_MAX)
     {
-        float fAngle;
+        float fdelta;
         if (pAttacker->nGunState - 1 <= 2)
         {
             float fAimAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetAimHeading(pAttacker), flookAtHeading));
             float fActualAimAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetActualAimHeading(pAttacker), flookAtHeading));
-            fAngle = fActualAimAngle + (fabsf(flookAtHeading) - fabsf(flookAtHeading)) < fAimAngle ? fActualAimAngle : fAimAngle;
+            fdelta = fActualAimAngle + (fabsf(flookAtHeading) - fabsf(flookAtHeading)) < fAimAngle ? fActualAimAngle : fAimAngle;
         }
         else
         {
-            fAngle = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetAimHeading(pAttacker), flookAtHeading));
+            fdelta = fabsf(GetAngleDelta_BGSProcedureActivate(Actor_GetAimHeading(pAttacker), flookAtHeading));
         }
 
         float fMaxAngle = (pAttacker->nGunState - 1 <= 2 ? fCombatRangedGunReadyHeadingAngleMin_uValue_str : fCombatRangedGunReadyHeadingAngleMax_uValue_str) * DEG_1_CombatBehaviorRangedGun;
-        if (!(fAngle > fMaxAngle))
+        if (!(fdelta > fMaxAngle))
         {
             eState = GUN_STATE_5;
             pController = *reinterpret_cast<char* const*>(*reinterpret_cast<char* const*>(

@@ -54,15 +54,15 @@ bool TESRegionPointList::LoadPoints(TESFile *apFile) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 8, 0, false);
-    TESRegionPoint *pPoint;
+    TESRegionPoint *pPt;
     if (mem)
-      pPoint = TESRegionPoint_ctor_NiPoint2(mem, &pPoints[i]);
+      pPt = TESRegionPoint_ctor_NiPoint2(mem, &pPoints[i]);
     else
-      pPoint = 0;
-    if (!(pPoint->x >= Minimums.x)) Minimums.x = pPoint->x;
-    if (!(pPoint->y >= Minimums.y)) Minimums.y = pPoint->y;
-    if (pPoint->x > Maximums.x) Maximums.x = pPoint->x;
-    if (pPoint->y > Maximums.y) Maximums.y = pPoint->y;
+      pPt = 0;
+    if (!(pPt->x >= Minimums.x)) Minimums.x = pPt->x;
+    if (!(pPt->y >= Minimums.y)) Minimums.y = pPt->y;
+    if (pPt->x > Maximums.x) Maximums.x = pPt->x;
+    if (pPt->y > Maximums.y) Maximums.y = pPt->y;
     if (m_item) {
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -79,7 +79,7 @@ bool TESRegionPointList::LoadPoints(TESFile *apFile) {
       m_pkNext = n;
     }
     ++iCount;
-    m_item = pPoint;
+    m_item = pPt;
   }
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

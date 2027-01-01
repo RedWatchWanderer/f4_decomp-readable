@@ -1257,11 +1257,11 @@ void CombatBehaviorSearchLocation::Update()
                                          (pathDestination.Location.x - SearchLocation.WorldLoc.Point.x) * (pathDestination.Location.x - SearchLocation.WorldLoc.Point.x);
                 if (pathDestination.Location == SearchPathingLocation.Location && fDistanceSquared < SearchLocation.fRadius * SearchLocation.fRadius)
                 {
-                    float fGoalDistance = Max(SearchLocation.fRadius - sqrtf(fDistanceSquared), pRequest->ActorAttributes_fRadius);
-                    if (fGoalDistance <= 0.0f)
-                        fGoalDistance = fMaxTimeStamp; // Q14: the upper bound read from the namespace constant
+                    float fradius = Max(SearchLocation.fRadius - sqrtf(fDistanceSquared), pRequest->ActorAttributes_fRadius);
+                    if (fradius <= 0.0f)
+                        fradius = fMaxTimeStamp; // Q14: the upper bound read from the namespace constant
                     float& rfGoal = pRequest->Goal_fGoalRadius; // Q14: the goal slot named for readability
-                    rfGoal = fGoalDistance;
+                    rfGoal = fradius;
                     pRequest->bUseGoalDistance = false;
                     pRequest->bGoalDistanceSet = true;
                 }
@@ -1288,8 +1288,8 @@ void CombatBehaviorSearchLocation::Update()
                 CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
                 FindTriangleForLocationTraversableFilter filter(spattacker->GetTraversalFlags(), 0.0f, 64.0f);
                 BSPathingLocation searchPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(newSearchLocation.WorldLoc);
-                CombatPathDestinationLocation* pathDestination = spPath->GetPathDestination<CombatPathDestinationLocation>();
-                if (pathDestination && SearchPathingLocation.ResolveToClosestNavmeshAndTriangle(filter))
+                CombatPathDestinationLocation* pinvestigateLocation = spPath->GetPathDestination<CombatPathDestinationLocation>();
+                if (pinvestigateLocation && SearchPathingLocation.ResolveToClosestNavmeshAndTriangle(filter))
                 {
                     if (spCoverLocation)
                     {
@@ -1314,19 +1314,19 @@ void CombatBehaviorSearchLocation::Update()
                         SearchPathingLocation = searchPathingLocation;
 
                         // Q14: the attacker distance is a named local, read by both range bounds and the request data
-                        float fDistance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker, SearchLocation.WorldLoc));
+                        float fdistance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker, SearchLocation.WorldLoc));
                         NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2(spCoverSearch, new CombatCoverSearch(CombatCoverSearchData(CombatBehaviorController_pCurrentThread->GetCombatController(), 0x201,
-                            CombatRange(0.0f, SearchLocation.GetRadius() + Min(fDistance * 0.5f, fCombatSearchLocationCoverDistanceMin.Float())),
-                            CombatRange(0.0f, SearchLocation.GetRadius() + Min(fDistance * 0.75f, fCombatSearchLocationCoverDistanceMax.Float())))));
+                            CombatRange(0.0f, SearchLocation.GetRadius() + Min(fdistance * 0.5f, fCombatSearchLocationCoverDistanceMin.Float())),
+                            CombatRange(0.0f, SearchLocation.GetRadius() + Min(fdistance * 0.75f, fCombatSearchLocationCoverDistanceMax.Float())))));
                         spCoverSearch->SetSearchLocation(SearchLocation.WorldLoc.Point);
                         NiPointer_CombatCoverSearchResult_operator_assign(spCoverSearchResult, new CombatCoverSearchResult(spCoverSearch));
 
                         CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>* pPathRequest =
                             spPath->GetPathRequest<CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard> >();
-                        pPathRequest->GoalPolicy.SetData(spCoverSearch, SearchLocation.GetRadius() + Min(fDistance * 0.5f, fCombatSearchLocationLOSDistance.Float()));
-                        pPathRequest->pRequest->GoalPolicy.SetData(spCoverSearch, SearchLocation.GetRadius() + Min(fDistance * 0.5f, fCombatSearchLocationLOSDistance.Float()));
+                        pPathRequest->GoalPolicy.SetData(spCoverSearch, SearchLocation.GetRadius() + Min(fdistance * 0.5f, fCombatSearchLocationLOSDistance.Float()));
+                        pPathRequest->pRequest->GoalPolicy.SetData(spCoverSearch, SearchLocation.GetRadius() + Min(fdistance * 0.5f, fCombatSearchLocationLOSDistance.Float()));
 
-                        pathDestination->Location = BGSWorldLocation(SearchPathingLocation.Location, SearchLocation.WorldLoc.pSpace);
+                        pinvestigateLocation->Location = BGSWorldLocation(SearchPathingLocation.Location, SearchLocation.WorldLoc.pSpace);
                         spPath->Flags.Flags |= 1;
                     }
                 }

@@ -58,19 +58,19 @@ __forceinline BSTScatterTableEntry_TESQuest_ptr_float* KeyedValueFind(BGSStoryMa
 // The value filed under the key; when there is none (or it is zero), the value filed under no key, else zero.
 float BGSStoryManagerQuestNode::GetQuestHoursUntilReset(const void* apQuest)
 {
-    float value = 0.0f;
+    float ftime = 0.0f;
     BSTScatterTableEntry_TESQuest_ptr_float* entry = KeyedValueFind(this, apQuest);
     if (entry) {
-        value = entry->Value;
-        if (value != 0.0f) {
-            return value;
+        ftime = entry->Value;
+        if (ftime != 0.0f) {
+            return ftime;
         }
     }
     entry = KeyedValueFind(this, NULL);
     if (entry) {
         return entry->Value;
     }
-    return value;
+    return ftime;
 }
 }   // namespace ns_BGSStoryManagerQuestNode_GetQuestHoursUntilReset
 
@@ -456,17 +456,17 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t auiQueryID, uint32_t auiIn
 
     if (BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry) * 0.041666668f > 0.0f)
     {
-        float startTime = ChildrenLastRunA_pBuffer[auiIndex];
-        if (startTime != 0.0f)
+        float flastRun = ChildrenLastRunA_pBuffer[auiIndex];
+        if (flastRun != 0.0f)
         {
             UnkTimer* timer = BSTSingletonSDMBase_pinstanceS_Calendar;
             float limit = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry) * 0.041666668f;
-            if (Calendar_GetDaysPassedExact(timer) - startTime < limit)
+            if (Calendar_GetDaysPassedExact(timer) - flastRun < limit)
             {
                 UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;
                 UnkEventQueue* queue = BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
                 float duration = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry);
-                BGSStoryManager_AddLogEntry(queue, BGSStoryManager::LOG_ENTRY_WAITINGTORESETQUEST, 0, entry, this, false, Calendar_GetDaysPassedExact(clock) - startTime, duration);
+                BGSStoryManager_AddLogEntry(queue, BGSStoryManager::LOG_ENTRY_WAITINGTORESETQUEST, 0, entry, this, false, Calendar_GetDaysPassedExact(clock) - flastRun, duration);
                 return false;
             }
         }

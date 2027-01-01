@@ -631,16 +631,16 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
         found = 0;
     } else {
         int low = 0;
-        int high = arArray.size - 1;
-        while (low <= high && found == 0xffffffffu) {
-            int mid = low + ((high - low) >> 1);
-            int comparison = arFunctor(arValue, arArray[mid]);
+        int iback = arArray.size - 1;
+        while (low <= iback && found == 0xffffffffu) {
+            int imid = low + ((iback - low) >> 1);
+            int comparison = arFunctor(arValue, arArray[imid]);
             if (comparison > 0)
-                low = mid + 1;
+                low = imid + 1;
             else if (comparison < 0)
-                high = mid - 1;
+                iback = imid - 1;
             else {
-                found = mid;
+                found = imid;
                 arbFoundExact = true;
             }
         }
@@ -1235,14 +1235,14 @@ bool ElementArray::BSTArray_Insert_AimModelPlayerComponent(uint32_t aiIndex, con
     uint32_t capacity = GetCapacity();
     void* data = GetData();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60> > functor(this);
-    bool ok = BSTArrayBase_InsertUninitialized(&base, &functor, data, capacity, aiIndex, sizeof(ActorTarget));
-    if (ok)
+    bool bres = BSTArrayBase_InsertUninitialized(&base, &functor, data, capacity, aiIndex, sizeof(ActorTarget));
+    if (bres)
     {
         ActorTarget* slot = &((ActorTarget*)GetData())[aiIndex];
         if (slot)
             new (slot) ActorTarget(*aValue);
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_AimModelPlayerComponent
 

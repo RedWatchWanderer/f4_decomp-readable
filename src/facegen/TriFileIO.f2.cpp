@@ -35,69 +35,69 @@ static inline bool IsBlockMoving(BSScrapArray<ShortVert>& arDataA, unsigned int 
 void RunLengthEncode(BSScrapArray<ShortVert>& arDataA, unsigned int auiElements, BSScrapArray<char>& arCodeA, unsigned int& arVertCount, unsigned int& arByteCount, float afMult)
 {
     const unsigned int uiBlockEnd = auiElements & ~3u;   // src: reasoned
-    int iRun = 0;   // src: reasoned
-    unsigned int uiByteCount = 0, uiVertCount = 0;   // src: reasoned
+    int icount = 0;   // src: reasoned
+    unsigned int uirunCount = 0, uivertCount = 0;   // src: reasoned
     bool bMoving = true;   // src: reasoned
     int iStep = 1;   // src: reasoned
     unsigned int i;   // src: reasoned (vertex index)
     for (i = 0; i < uiBlockEnd; i += 4) {
         const bool bBlockMoving = IsBlockMoving(arDataA, i, afMult);   // src: reasoned
         if (bBlockMoving != bMoving) {
-            if (iRun > 0) {
+            if (icount > 0) {
                 char cCode = 127;   // src: reasoned (the run byte, at most 127)
-                while (iRun > 0) {
-                    if (iRun < cCode) {
-                        cCode = static_cast<char>(iRun);
+                while (icount > 0) {
+                    if (icount < cCode) {
+                        cCode = static_cast<char>(icount);
                     }
-                    arCodeA[uiByteCount++] = cCode;
-                    iRun -= cCode;
+                    arCodeA[uirunCount++] = cCode;
+                    icount -= cCode;
                 }
-            } else if (iRun < 0) {
+            } else if (icount < 0) {
                 char cCode = -127;   // src: reasoned (the run byte, at least -127)
-                while (iRun < 0) {
-                    if (iRun > cCode) {
-                        cCode = static_cast<char>(iRun);
+                while (icount < 0) {
+                    if (icount > cCode) {
+                        cCode = static_cast<char>(icount);
                     }
-                    arCodeA[uiByteCount++] = cCode;
-                    iRun -= cCode;
+                    arCodeA[uirunCount++] = cCode;
+                    icount -= cCode;
                 }
             }
             iStep = bBlockMoving ? 1 : -1;
             bMoving = bBlockMoving;
         }
-        iRun += iStep;
-        if (iRun > 0) {
-            memmove_s(&arDataA[uiVertCount], 4 * sizeof(ShortVert), &arDataA[i], 4 * sizeof(ShortVert));
-            uiVertCount += 4;
+        icount += iStep;
+        if (icount > 0) {
+            memmove_s(&arDataA[uivertCount], 4 * sizeof(ShortVert), &arDataA[i], 4 * sizeof(ShortVert));
+            uivertCount += 4;
         }
     }
-    if (iRun) {
-        if (iRun > 0) {
+    if (icount) {
+        if (icount > 0) {
             char cCode = 127;   // src: reasoned (the run byte, at most 127)
-            while (iRun > 0) {
-                if (iRun < cCode) {
-                    cCode = static_cast<char>(iRun);
+            while (icount > 0) {
+                if (icount < cCode) {
+                    cCode = static_cast<char>(icount);
                 }
-                arCodeA[uiByteCount++] = cCode;
-                iRun -= cCode;
+                arCodeA[uirunCount++] = cCode;
+                icount -= cCode;
             }
-        } else if (iRun < 0) {
+        } else if (icount < 0) {
             char cCode = -127;   // src: reasoned (the run byte, at least -127)
-            while (iRun < 0) {
-                if (iRun > cCode) {
-                    cCode = static_cast<char>(iRun);
+            while (icount < 0) {
+                if (icount > cCode) {
+                    cCode = static_cast<char>(icount);
                 }
-                arCodeA[uiByteCount++] = cCode;
-                iRun -= cCode;
+                arCodeA[uirunCount++] = cCode;
+                icount -= cCode;
             }
         }
     }
     if (i < auiElements) {
-        const unsigned int uiRest = auiElements - i;   // src: reasoned
-        const unsigned int uiRestBytes = uiRest * sizeof(ShortVert);   // src: reasoned
-        memmove_s(&arDataA[uiVertCount], uiRestBytes, &arDataA[i], uiRestBytes);
-        uiVertCount += uiRest;
+        const unsigned int uiremain = auiElements - i;   // src: reasoned
+        const unsigned int uiRestBytes = uiremain * sizeof(ShortVert);   // src: reasoned
+        memmove_s(&arDataA[uivertCount], uiRestBytes, &arDataA[i], uiRestBytes);
+        uivertCount += uiremain;
     }
-    arByteCount = uiByteCount;
-    arVertCount = uiVertCount;
+    arByteCount = uirunCount;
+    arVertCount = uivertCount;
 }

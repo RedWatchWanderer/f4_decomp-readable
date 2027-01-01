@@ -428,8 +428,8 @@ void LoadedInventoryModel::Update()
     {
         LocationRotationInterp.GetCurrent(currPos);
     }
-    NiUpdateData data(pRenderCamera);
-    spModel->Update(data);
+    NiUpdateData update(pRenderCamera);
+    spModel->Update(update);
 }
 }   // namespace ns_LoadedInventoryModel_Update
 
@@ -2405,16 +2405,16 @@ class Inventory3DManager {
 };
 
 TESBoundObject* Inventory3DManager::GetBoundObj(TESForm* apItemBase) const {
-  unsigned type = apItemBase->cFormType;
-  if (type == 0x19 || type == 0x7b || type == 0x15) {
+  unsigned etype = apItemBase->cFormType;
+  if (etype == 0x19 || etype == 0x7b || etype == 0x15) {
     BGSMenuDisplayObject* pdispObj = BGSMenuDisplayObject::GetFormAsMenuDisplayObject(apItemBase);
     if (pdispObj)
       return pdispObj->GetBoundObject();
     return 0;
   }
-  if (type == 0x2b)
+  if (etype == 0x2b)
     return (TESBoundObject*)apItemBase;
-  if (type == 0x1e) {
+  if (etype == 0x1e) {
     TESFormWithDescription* item = (TESFormWithDescription*)apItemBase;
     TESBoundObject* result = (TESBoundObject*)apItemBase;
     BSStringT_char_1 text = {0, 0, 0};
@@ -3499,22 +3499,22 @@ int QueueFirstPersonModel::Inventory3DManager_lambda_69226b11_operator_call(TESF
     TESModel_ctor(&firstPersonModModel);
     char cmodelName[0x106];
     BSsprintf_char_uint64(cmodelName, sizeof(cmodelName), "%s", arMod->model.vtable->GetModel(&arMod->model));
-    char* extension = BSstristr_TESDataHandler(cmodelName, ".nif");
-    if (extension) {
-        *extension = 0;
+    char* pext = BSstristr_TESDataHandler(cmodelName, ".nif");
+    if (pext) {
+        *pext = 0;
         strcat_s(cmodelName, sizeof(cmodelName), "_1.nif");
     }
     TESModel_SetModel(&firstPersonModModel, cmodelName);
     args->flags &= ~4;
-    int error = TESModelDB_Request(&firstPersonModModel, *handle, file, *args);
-    if (error != 0 && error != 6) {
+    int ec = TESModelDB_Request(&firstPersonModModel, *handle, file, *args);
+    if (ec != 0 && ec != 6) {
         args->flags |= 4;
-        error = TESModelDB_Request(&arMod->model, *handle, file, *args);
+        ec = TESModelDB_Request(&arMod->model, *handle, file, *args);
     }
-    if (error == 0 || error == 6) {
+    if (ec == 0 || ec == 6) {
         ModelHandle& queuedHandle = *handle;
         BSFixedString emptyName;
-        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(file, queuedHandle, error == 6, *BSFixedString_ctor(&emptyName));
+        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(file, queuedHandle, ec == 6, *BSFixedString_ctor(&emptyName));
         BSFixedString_dtor(&emptyName);
     }
     TESModel_dtor(&firstPersonModModel);
@@ -3959,28 +3959,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Item == *arKey) {
+                if (pentry->Item == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -4018,30 +4018,30 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Item == *arKey) {
+                if (pentry->Item == *arKey) {
                     bresult = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        entry->Item.~BSFixedString();
+                        pentry->pNext = 0;
+                        pentry->Item.~BSFixedString();
                     } else {
-                        entry->pNext = 0;
-                        entry->Item.~BSFixedString();
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        pentry->Item.~BSFixedString();
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -4080,12 +4080,12 @@ void LoadedInventoryModel_ctor(LoadedInventoryModel* elem, void* a, void* b, NiP
 
 void BSTArray_ConstructItems_LoadedInventoryModel(BSTArray_LoadedInventoryModel* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, NiPointer_NiAVObject* aP2, float aP3, void* aP4, void* aP5)
 {
-    LoadedInventoryModel* elem = &self->pBuffer[aiStartIndex];
+    LoadedInventoryModel* ploc = &self->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (elem)
-            LoadedInventoryModel_ctor(elem, aP0, aP1, aP2, aP3, aP4, aP5);
-        ++elem;
+        if (ploc)
+            LoadedInventoryModel_ctor(ploc, aP0, aP1, aP2, aP3, aP4, aP5);
+        ++ploc;
     }
     NiAVObject* p = aP2->m_pObject;
     if (p)
@@ -4147,8 +4147,8 @@ unsigned Find<LoadedInventoryModel, ModelSearchFunctor, BSTArrayHeapAllocator, T
     const BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>& arArray, TESBoundObject* const& arValue,
     unsigned aiStartIndex, const ModelSearchFunctor& arFunctor) {
     unsigned found = -1;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == -1; ++i) {
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == -1; ++i) {
         if (arFunctor(static_cast<const LoadedInventoryModel*>(arArray.data)[i], arValue))
             found = i;
     }
@@ -5092,17 +5092,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -5301,24 +5301,24 @@ public:
 // src: PC_PDB_2019 0x141291c10
 uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor& aFunctor) {
     uint32_t* pCur = &BusyList;
-    uint32_t idx = *pCur;
-    while (idx != 0xFFFFFFFFu) {
-        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
+    uint32_t curr = *pCur;
+    while (curr != 0xFFFFFFFFu) {
+        BSResource_Entry* pEntry = HandlesA.Data()[curr].pEntry;
         if (pEntry) {
             uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[curr].pEntry;
                 if (pResched) {
                     BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, pResched, aFunctor.uiPriority);
                 }
-                pCur = &HandlesA.Data()[idx].uiNext;
-                idx = *pCur;
+                pCur = &HandlesA.Data()[curr].uiNext;
+                curr = *pCur;
                 continue;
             }
         }
-        *pCur = HandlesA.Data()[idx].uiNext;
+        *pCur = HandlesA.Data()[curr].uiNext;
         --uiBusyCount;
-        idx = *pCur;
+        curr = *pCur;
     }
     return uiBusyCount;
 }
@@ -5377,24 +5377,24 @@ public:
 // src: PC_PDB_2019 0x141291d30
 uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor& aFunctor) {
     uint32_t* pCur = &BusyList;
-    uint32_t idx = *pCur;
-    while (idx != 0xFFFFFFFFu) {
-        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
+    uint32_t curr = *pCur;
+    while (curr != 0xFFFFFFFFu) {
+        BSResource_Entry* pEntry = HandlesA.Data()[curr].pEntry;
         if (pEntry) {
             uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[curr].pEntry;
                 if (pResched) {
                     BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, pResched, aFunctor.aeNewPriority);
                 }
-                pCur = &HandlesA.Data()[idx].uiNext;
-                idx = *pCur;
+                pCur = &HandlesA.Data()[curr].uiNext;
+                curr = *pCur;
                 continue;
             }
         }
-        *pCur = HandlesA.Data()[idx].uiNext;
+        *pCur = HandlesA.Data()[curr].uiNext;
         --uiBusyCount;
-        idx = *pCur;
+        curr = *pCur;
     }
     return uiBusyCount;
 }
@@ -5679,24 +5679,24 @@ public:
 // src: PC_PDB_2019 0x1412921e0
 uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor& aFunctor) {
     uint32_t* pCur = &BusyList;
-    uint32_t idx = *pCur;
-    while (idx != 0xFFFFFFFFu) {
-        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
+    uint32_t curr = *pCur;
+    while (curr != 0xFFFFFFFFu) {
+        BSResource_Entry* pEntry = HandlesA.Data()[curr].pEntry;
         if (pEntry) {
             uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[curr].pEntry;
                 if (pResched) {
                     BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, pResched, aFunctor.aeNewPriority);
                 }
-                pCur = &HandlesA.Data()[idx].uiNext;
-                idx = *pCur;
+                pCur = &HandlesA.Data()[curr].uiNext;
+                curr = *pCur;
                 continue;
             }
         }
-        *pCur = HandlesA.Data()[idx].uiNext;
+        *pCur = HandlesA.Data()[curr].uiNext;
         --uiBusyCount;
-        idx = *pCur;
+        curr = *pCur;
     }
     return uiBusyCount;
 }
@@ -5730,13 +5730,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Item == *aKey) {
                     result = true;
@@ -5749,18 +5749,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Inventory3DManager(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -5812,13 +5812,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entries, uint32_t auiHashValue, const NiPointer_NiAVObject* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* cur = entry;
+            BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* cur = phead;
             do {
                 if (cur->Key.m_pObject == aKey->m_pObject) {
                     cur->Value = *aValue;
@@ -5831,18 +5831,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* e
                 BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.m_pObject, 0);
-                    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.m_pObject, 0);
+                    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), entry, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), phead, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -5904,11 +5904,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, Tra
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(child, visitor);
                 }
             }
@@ -5933,11 +5933,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(child, visitor);
                 }
             }
@@ -5979,21 +5979,21 @@ int Inventory3DManager_lambda_cf545824_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = Inventory3DManager_lambda_cf545824_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = Inventory3DManager_lambda_cf545824_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_cf545824(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_cf545824(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_cf545824
 
@@ -7594,10 +7594,10 @@ uint32_t Unknown_Array::BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocat
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_Tuple));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_Tuple));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<Unknown_Tuple*>(data) + index) Unknown_Tuple(static_cast<Unknown_Tuple&&>(amValue));
-    return index;
+    new (static_cast<Unknown_Tuple*>(data) + iindex) Unknown_Tuple(static_cast<Unknown_Tuple&&>(amValue));
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_Add
 
@@ -7646,7 +7646,7 @@ uint32_t BSTArray_Add_BSMaterialDB_24(BSTArray* aArray, HandleEntry* amValue)
 {
     uint32_t core = aArray->ExtendedBuffer.Core;
     SmallArray24Functor functor(aArray);
-    uint32_t index = aArray->Base.AddUninitialized(
+    uint32_t iindex = aArray->Base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         core & 0x7FFFFFFF, 24);
     functor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -7657,15 +7657,15 @@ uint32_t BSTArray_Add_BSMaterialDB_24(BSTArray* aArray, HandleEntry* amValue)
     else
         buffer = aArray->ExtendedBuffer.Buffer.pExternal;
 
-    HandleEntry* slot = buffer + index;
-    if (slot != nullptr) {
-        slot->pEntry = amValue->pEntry;
+    HandleEntry* ploc = buffer + iindex;
+    if (ploc != nullptr) {
+        ploc->pEntry = amValue->pEntry;
         amValue->pEntry = nullptr;
-        BSFixedString_ctor_3(&slot->Name, &amValue->Name);
-        slot->NextBusy = amValue->NextBusy;
+        BSFixedString_ctor_3(&ploc->Name, &amValue->Name);
+        ploc->NextBusy = amValue->NextBusy;
         amValue->NextBusy = 0xFFFFFFFF;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSMaterialDB_24
 
@@ -8885,19 +8885,19 @@ void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Reh
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -8957,33 +8957,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_NiNode()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* data = (BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* data = (BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiNode

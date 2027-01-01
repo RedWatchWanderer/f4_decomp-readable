@@ -234,27 +234,27 @@ public:
 // src: PC_PDB_2019 0x1406ff250
 void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitProceduresInitActorLocation &arVisitor) const {
     BGSPackageDataList &rData = *arContext.rParams->PackageData;
-    Actor *pActor = arContext.rParams->pActor;
+    Actor *ractor = arContext.rParams->pActor;
     IPackageData *pData = Parameters.GetParam(0, rData);
     if (!pData)
         return;
     IAITarget *pTarget = static_cast<BGSPackageDataTarget *>(pData);
     if (!pTarget)
         return;
-    AITargetContext targContext(pActor, arContext.rParams->pPackage);
-    BSPointerHandleSmartPointer<RefManager> spoccupiedFurniture(pActor->pCurrentProcess->GetOccupiedFurniture());
+    AITargetContext targContext(ractor, arContext.rParams->pPackage);
+    BSPointerHandleSmartPointer<RefManager> spoccupiedFurniture(ractor->pCurrentProcess->GetOccupiedFurniture());
     bool bAtFurniture = spoccupiedFurniture && pTarget->IsAtTarget(targContext, spoccupiedFurniture);
-    if (pActor->GetCurrent3D() && bAtFurniture)
+    if (ractor->GetCurrent3D() && bAtFurniture)
         return;
     BGSVisitProceduresInitActorLocation_SetInitialTarget(&arVisitor, pTarget);
-    if (Actor_DoesFly(pActor)) {
-        BSPointerHandleSmartPointer<RefManager> spcurrentFurniture(pActor->pCurrentProcess->GetCurrentFurniture());
+    if (Actor_DoesFly(ractor)) {
+        BSPointerHandleSmartPointer<RefManager> spcurrentFurniture(ractor->pCurrentProcess->GetCurrentFurniture());
         if (!(spcurrentFurniture && pTarget->IsAtTarget(targContext, spcurrentFurniture))) {
             ObjectHandle hfurniture = pTarget->GetTargetHandle(targContext);
             NiPointer<TESObjectREFR> spfurniture;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hfurniture, spfurniture);
             if (spfurniture && TESObjectREFR_IsPerch(spfurniture))
-                Actor_SetFlyState(pActor, FLY_STATE_PERCHING);
+                Actor_SetFlyState(ractor, FLY_STATE_PERCHING);
         }
     }
 }
@@ -462,8 +462,8 @@ extern void Actor_InitiateMovementBlockedPackage(Actor *self);
 extern void BGSProcedureTreeExecStateFactory_DestroySafe(class IProcedureTreeExecState *apExecState);
 // src: PC_PDB_2019 0x1407003d0
 void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
-  Actor *actor = arContext.rParams->actor;
-  AIProcess *pproc = actor->pCurrentProcess;
+  Actor *ractor = arContext.rParams->actor;
+  AIProcess *pproc = ractor->pCurrentProcess;
   if (!pproc) {
     BGSProcessContext_SetNodeFailed(&arContext);
     return;
@@ -475,17 +475,17 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
   NiPointer<TESObjectREFR> spcurrentFurniture(pproc->GetCurrentFurniture());
   NiPointer<TESObjectREFR> spoccupiedFurniture(pproc->GetOccupiedFurniture());
   TESPackage *package = arContext.rParams->package;
-  AITargetContext targContext = {actor, package};
+  AITargetContext targContext = {ractor, package};
   unsigned desired = bSleep ? 7 : 3;
   unsigned other = bSleep ? 3 : 7;
-  unsigned state = actor->state.methods->GetSitSleepState(&actor->state);
+  unsigned esitSleepState = ractor->state.methods->GetSitSleepState(&ractor->state);
   bool atTarget = spoccupiedFurniture &&
                   pFurniture->methods->IsAtTarget(pFurniture, targContext,
                                                   spoccupiedFurniture);
-  if ((state == desired || state == other) && atTarget) {
+  if ((esitSleepState == desired || esitSleepState == other) && atTarget) {
     AIProcess_SetCurrentActionComplete(pproc, true);
     if (bSleep)
-      AIProcess_CloseEyes(pproc, *actor);
+      AIProcess_CloseEyes(pproc, *ractor);
     BGSProcessContext_SetNodeSucceeded(&arContext);
     return;
   }
@@ -497,10 +497,10 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
   while (!finished) {
     if (spgoalFurnitureRef &&
         (spgoalFurnitureRef == spcurrentFurniture ||
-         TESObjectREFR_GetFirstFreeMarkerIndex(spgoalFurnitureRef, actor, bIgnoreReservations) !=
+         TESObjectREFR_GetFirstFreeMarkerIndex(spgoalFurnitureRef, ractor, bIgnoreReservations) !=
              ~0u) &&
         TESObjectREFR_IsFurniture(spgoalFurnitureRef) &&
-        TESObjectREFR_IsAnOwner(spgoalFurnitureRef, actor, true, false) &&
+        TESObjectREFR_IsAnOwner(spgoalFurnitureRef, ractor, true, false) &&
         !spgoalFurnitureRef.m_pObject->HasFormFlag(11))
       finished = true;
     else {
@@ -516,27 +516,27 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
     }
   }
   if (spgoalFurnitureRef) {
-    pproc->SetTarget(actor, hgoalFurnitureRef);
-    if ((state == desired || state == other) && spoccupiedFurniture &&
+    pproc->SetTarget(ractor, hgoalFurnitureRef);
+    if ((esitSleepState == desired || esitSleepState == other) && spoccupiedFurniture &&
         pFurniture->methods->IsAtTarget(pFurniture, targContext,
                                         spoccupiedFurniture))
       BGSProcessContext_SetNodeSucceeded(&arContext);
     else {
       BGSProcedureSitSleepExecState_ProcessActivate(this, arContext);
-      pproc->SetTarget(actor, hgoalFurnitureRef);
+      pproc->SetTarget(ractor, hgoalFurnitureRef);
     }
     RefrHandles::GetSmartPointer(
         pproc->GetCurrentFurniture(),
         spcurrentFurniture);
     if (spcurrentFurniture) {
-      if (Actor_DidPathingFail(actor)) {
+      if (Actor_DidPathingFail(ractor)) {
         BSTSmartPointer_BSPathingRequest spactorRequest, spactivateRequest;
-        Actor_GetCurrentPathingRequest(actor, &spactorRequest);
+        Actor_GetCurrentPathingRequest(ractor, &spactorRequest);
         if (pActivateExecState) {
           BGSProcedureActivateExecState_GetPathingRequest(pActivateExecState, &spactivateRequest);
           if (spactorRequest.pPtr == spactivateRequest.pPtr) {
-            Actor_ClearPath(actor);
-            Actor_InitiateMovementBlockedPackage(actor);
+            Actor_ClearPath(ractor);
+            Actor_InitiateMovementBlockedPackage(ractor);
           }
         }
       }
@@ -546,7 +546,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
     bIgnoreReservations = true;
   BGSProcedureTreeExecStateFactory_DestroySafe(pActivateExecState);
   pActivateExecState = 0;
-  Actor_InitiateMovementBlockedPackage(actor);
+  Actor_InitiateMovementBlockedPackage(ractor);
   BGSProcessContext_SetNodeFailed(&arContext);
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_ProcessHigh
@@ -771,8 +771,8 @@ struct ScopedMemoryTag {
 
 // src: PC_PDB_2019 0x140700c00
 void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext) {
-  Actor *actor = arContext.pData->actor;
-  AIProcess *pproc = actor->pCurrentProcess;
+  Actor *ractor = arContext.pData->actor;
+  AIProcess *pproc = ractor->pCurrentProcess;
   if (!pproc)
     return;
   if (pActivateExecState) {
@@ -780,10 +780,10 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
     BGSProcedureActivateExecState_Process(pActivateExecState, activateContext);
     return;
   }
-  unsigned interaction = (actor->action >> 18) & 3;
-  if (interaction != 0 && interaction != 2)
+  unsigned estate = (ractor->action >> 18) & 3;
+  if (estate != 0 && estate != 2)
     return;
-  BGSProcessParams targContext(actor, arContext.pData->package);
+  BGSProcessParams targContext(ractor, arContext.pData->package);
   ObjectHandle hfurniture = pFurniture->GetTarget(targContext);
   NiPointer<TESObjectREFR> spfurniture;
   RefHandles::GetSmartPointer(hfurniture, spfurniture);
@@ -793,13 +793,13 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   bool exact = true;
   if (spcurrentFurniture.pObject != spfurniture.pObject || AIProcess_GetFurnitureIndex(pproc) == ~0u) {
     if (spcurrentFurniture.pObject)
-      AIProcess_ClearFurniture(pproc, *actor, SIT_SLEEP_COUNT);
-    AIProcess_SetFurniture(pproc, *actor, hfurniture);
-    exact = !pproc->ucProcessLevel && AIProcess_CalculateFurnitureEntryPointandAnimation(pproc, *actor, false);
+      AIProcess_ClearFurniture(pproc, *ractor, SIT_SLEEP_COUNT);
+    AIProcess_SetFurniture(pproc, *ractor, hfurniture);
+    exact = !pproc->ucProcessLevel && AIProcess_CalculateFurnitureEntryPointandAnimation(pproc, *ractor, false);
   }
   ScopedMemoryTag tag;
   float orientation = exact ? AIProcess_GetFurnitureEntryAngle(pproc) : 0.0f;
-  unsigned fly = (actor->movement >> 14) & 7;
+  unsigned fly = (ractor->movement >> 14) & 7;
   float radius = fly && fly != 5 ? fAIMarkerDestinationRadius_uValue_str * 10.0f : fAIMarkerDestinationRadius_uValue_str;
   const NiPoint3 &position = exact ? AIProcess_GetFurnitureEntryPosition(pproc) : spfurniture.pObject->Location;
   TESObjectCELL *cell = spfurniture.pObject->pParentCell;
@@ -815,7 +815,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   BGSProcessContext activateContext(arContext.pData, pActivateExecState);
   BGSProcedureActivateExecState_Process(pActivateExecState, activateContext);
   if (exact)
-    TESObjectREFR_SetMarkerReserved(spfurniture.pObject, AIProcess_GetFurnitureIndex(pproc), actor, true, false);
+    TESObjectREFR_SetMarkerReserved(spfurniture.pObject, AIProcess_GetFurnitureIndex(pproc), ractor, true, false);
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_ProcessActivate
 

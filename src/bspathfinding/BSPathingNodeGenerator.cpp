@@ -541,23 +541,23 @@ bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(const P
                    const NiPoint3 &arUnitDelta, float afMaxDistFromSlope, float afDefaultTangentLength) {
   bool valid = arEdgeLocations.steps.size > 2;
   if (valid) {
-    unsigned start = 0, end = 2;
-    while (end < arEdgeLocations.steps.size) {
+    unsigned start = 0, inextIndex = 2;
+    while (inextIndex < arEdgeLocations.steps.size) {
       bool split = false;
       const NavLocation &a = arEdgeLocations.steps[start];
-      const NavLocation &b = arEdgeLocations.steps[end];
-      for (unsigned i = start + 1; i < end && !split; ++i) {
+      const NavLocation &b = arEdgeLocations.steps[inextIndex];
+      for (unsigned i = start + 1; i < inextIndex && !split; ++i) {
         split = BSNavmeshMath_DistanceFromLine(arEdgeLocations.steps[i].position, a.position, b.position) >= afMaxDistFromSlope;
       }
       if (split) {
         PathingLocation location;
         NiPoint3 offset = arUnitDelta * afDefaultTangentLength;
-        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(arOutNodes, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, arEdgeLocations.steps[end - 1]),
+        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(arOutNodes, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, arEdgeLocations.steps[inextIndex - 1]),
                       offset);
-        start = end - 1;
-        end = start + 2;
+        start = inextIndex - 1;
+        inextIndex = start + 2;
       } else {
-        ++end;
+        ++inextIndex;
       }
     }
   }
@@ -615,17 +615,17 @@ extern void BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_N
 
 bool GenerateFloatingLocationsAndTangents(const PathSequence &arEdgeLocations, Waypoints *arOutNodes,
                    const NiPoint3 &arUnitDelta, float afMaxDistFromSlope, float afDefaultTangentLength) {
-  bool valid = arEdgeLocations.steps.size > 2;
-  if (valid) {
-    unsigned start = 0, end = 2;
-    while (end < arEdgeLocations.steps.size) {
+  bool bret = arEdgeLocations.steps.size > 2;
+  if (bret) {
+    unsigned start = 0, inextIndex = 2;
+    while (inextIndex < arEdgeLocations.steps.size) {
       bool split = false;
-      const NavLocation &a = arEdgeLocations.steps[start], &b = arEdgeLocations.steps[end];
+      const NavLocation &a = arEdgeLocations.steps[start], &b = arEdgeLocations.steps[inextIndex];
       const BSNavmeshTriangle *first = a.face(), *last = b.face();
       float startHeight = first ? first->height : FLT_MAX;
       float endHeight = last ? last->height : FLT_MAX;
       float height = startHeight > endHeight ? startHeight : endHeight;
-      for (unsigned i = start + 1; i < end && !split; ++i) {
+      for (unsigned i = start + 1; i < inextIndex && !split; ++i) {
         const NavLocation &mid = arEdgeLocations.steps[i];
         const BSNavmeshTriangle *face = mid.face();
         split =
@@ -635,16 +635,16 @@ bool GenerateFloatingLocationsAndTangents(const PathSequence &arEdgeLocations, W
       if (split) {
         PathingLocation location;
         NiPoint3 offset = arUnitDelta * afDefaultTangentLength;
-        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(arOutNodes, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, arEdgeLocations.steps[end - 1]),
+        BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(arOutNodes, BSPathingLocation_ctor_BSFastNavmeshEdgeLocation(&location, arEdgeLocations.steps[inextIndex - 1]),
                       offset);
-        start = end - 1;
-        end = start + 2;
+        start = inextIndex - 1;
+        inextIndex = start + 2;
       } else {
-        ++end;
+        ++inextIndex;
       }
     }
   }
-  return valid;
+  return bret;
 }
 }   // namespace ns_GenerateFloatingLocationsAndTangents
 
@@ -787,15 +787,15 @@ struct BSTArray_BSPathingNode_BSScrapArrayAllocator
 
 void BSTArray_BSPathingNode_BSScrapArrayAllocator::BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(uint32_t aiStartIndex, uint32_t aiCount, Source* aP0, Extra* aP1)
 {
-    Elem* p = &pBuffer[aiStartIndex];
+    Elem* ploc = &pBuffer[aiStartIndex];
     if (aiCount != 0)
     {
         uint64_t i = aiCount;
         do
         {
-            if (p)
-                BSPathingNode_ctor_BSPathingLocation_NiPoint3(p, aP0, aP1);
-            ++p;
+            if (ploc)
+                BSPathingNode_ctor_BSPathingLocation_NiPoint3(ploc, aP0, aP1);
+            ++ploc;
             --i;
         } while (i != 0);
     }
@@ -1188,7 +1188,7 @@ bool IterateOverArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(
     const AngleSinCosArc& arArc, const BSFastNavmeshEdgeLocation& arEntryLocation,
     const BSFastNavmeshEdgeLocation& arExitLocation, float afStepAngle)
 {
-    bool bResult = true;
+    bool bret = true;
     arFunctor(arArc.Start, arArc.Dir, arPOV, arEntryLocation);
 
     float fangleDelta = arArc.GetAngleLength();
@@ -1210,11 +1210,11 @@ bool IterateOverArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(
         AngleSinCos startAngle(arArc.Start);
         AngleSinCosArc currentArc(startAngle, startAngle + stepAngle, arArc.Dir);
 
-        for (uint32_t i = 0; i < uiSteps && bResult; ++i) {
+        for (uint32_t i = 0; i < uiSteps && bret; ++i) {
             BSFastNavmeshEdgeLocation newNodeLocation;
-            bResult = BSPathSmootherRayCast::SimpleCheckArcAgainstNavMesh(currentLocation, arPOV.SphereData,
+            bret = BSPathSmootherRayCast::SimpleCheckArcAgainstNavMesh(currentLocation, arPOV.SphereData,
                                                                          currentArc, newNodeLocation);
-            if (bResult) {
+            if (bret) {
                 arFunctor(currentArc.End, arArc.Dir, arPOV, newNodeLocation);
                 currentArc.Start += stepAngle;
                 currentLocation = newNodeLocation;
@@ -1223,9 +1223,9 @@ bool IterateOverArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(
         }
     }
 
-    if (bResult)
+    if (bret)
         arFunctor(arArc.End, arArc.Dir, arPOV, arExitLocation);
-    return bResult;
+    return bret;
 }
 
 }
@@ -1656,8 +1656,8 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(BSTArray_BSF
     void* value2 = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    unsigned char result = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, value2, value, aiIndex, 0x28);
-    if (result != 0 && ((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8) != 0)
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, value2, value, aiIndex, 0x28);
+    if (bres != 0 && ((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8);
         sub->m0 = aValue->pNavMesh;
@@ -1667,7 +1667,7 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(BSTArray_BSF
         sub->m1c = aValue->Location_y;
         sub->m20 = aValue->Location_z;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert
 

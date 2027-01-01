@@ -402,12 +402,12 @@ public:
 // src: PC_PDB_2019 0x1403b3600
 void TESObjectCELL::ReAddCombinedObjectRefs()
 {
-    ExtraCombinedRefs* pExtra = static_cast<ExtraCombinedRefs*>(spExtraList.pPtr->GetByType(0xc5));
-    if (pExtra)
+    ExtraCombinedRefs* pcombined = static_cast<ExtraCombinedRefs*>(spExtraList.pPtr->GetByType(0xc5));
+    if (pcombined)
     {
-        BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> localset(pExtra->kCombinedMap.QSize());
-        localset = &pExtra->kCombinedMap;
-        BSTSet<TESObjectREFR*, BSTScatterTableDefaultHashPolicy>& rSet = pExtra->kRefSet;
+        BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> localset(pcombined->kCombinedMap.QSize());
+        localset = &pcombined->kCombinedMap;
+        BSTSet<TESObjectREFR*, BSTScatterTableDefaultHashPolicy>& rSet = pcombined->kRefSet;
         for (BSTSet<TESObjectREFR*, BSTScatterTableDefaultHashPolicy>::iterator it = rSet.begin(), e = rSet.end();
              it != e; ++it)
         {
@@ -416,6 +416,6 @@ void TESObjectCELL::ReAddCombinedObjectRefs()
                 pRef->pParentCell->AddReference(pRef, false);
         }
         rSet.Clear();
-        pExtra->kCombinedMap.MoveFrom(&localset);
+        pcombined->kCombinedMap.MoveFrom(&localset);
     }
 }

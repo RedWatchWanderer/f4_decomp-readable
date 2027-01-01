@@ -372,8 +372,8 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
       ActorTargetCollector::Target &target = TargetCollector.Actors[i];
       if (target.hRaycast.ullData != ~0ULL) {
         bhkCollisionQueryResult result;
-        bhkCollisionQuery::ResultsState state = bhkCollisionQuery::GetResults(target.hRaycast, result, 0);
-        if (state == bhkCollisionQuery::RESULTS_READY) {
+        bhkCollisionQuery::ResultsState eresultState = bhkCollisionQuery::GetResults(target.hRaycast, result, 0);
+        if (eresultState == bhkCollisionQuery::RESULTS_READY) {
           target.bRaycastDone = true;
           bool bblocked = false;
           if (result.HasHit() && pworld && pworld->spWorldNP) {
@@ -384,7 +384,7 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
             bblocked = target.spActor != phitRef;
           }
           target.bBlocked = bblocked;
-        } else if (state == bhkCollisionQuery::RESULTS_FAILED) {
+        } else if (eresultState == bhkCollisionQuery::RESULTS_FAILED) {
           target.bRaycastDone = true;
           target.bBlocked = false;
         }
@@ -405,8 +405,8 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
     fSnapTimer += afDeltaSec;
     __declspec(align(16)) NiPoint3A targetAimVec;
     hkAabb aabb;
-    AIProcess *pprocess = spSnapTarget->pCurrentProcess;
-    bhkNPCollisionObject *pposeBound = pprocess ? AIProcess_GetPoseBound(pprocess) : 0;
+    AIProcess *paiProcess = spSnapTarget->pCurrentProcess;
+    bhkNPCollisionObject *pposeBound = paiProcess ? AIProcess_GetPoseBound(paiProcess) : 0;
     if (pposeBound && pposeBound->GetAabb(aabb)) {
       hkVector4f halfExtents;
       halfExtents.setSub(aabb.m_max, aabb.m_min);
@@ -441,14 +441,14 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
     SnapAimAdjustRad.y = -SnapAimAdjustRad.y;
     const NiPoint2 &adjust = SnapAimAdjustRad;
     float degToRad = DEG_TO_RAD_AimModelPlayerComponent;
-    float maxSnap = fAimModelPlayerSnapSpeedDeg.uValue.f * degToRad * afDeltaSec;
+    float fsnapMax = fAimModelPlayerSnapSpeedDeg.uValue.f * degToRad * afDeltaSec;
     float length = sqrtf(adjust.SqrLength());
-    if (length > maxSnap) {
-      float scale = maxSnap / length;
+    if (length > fsnapMax) {
+      float scale = fsnapMax / length;
       SnapAimAdjustRad.x = scale * adjust.x;
       SnapAimAdjustRad.y = scale * adjust.y;
     }
-    if (length <= maxSnap || fSnapTimer >= fAimModelPlayerSnapTimeSec.uValue.f) {
+    if (length <= fsnapMax || fSnapTimer >= fAimModelPlayerSnapTimeSec.uValue.f) {
       spSnapTarget = 0;
       fSnapTimer = 0.0f;
     }

@@ -404,10 +404,10 @@ void BGSWaterAudio::SetUnderWater(bool abUnderwater)
     MemoryContextScope kScope(0x2f);
     if (abUnderwater)
     {
-        BGSSoundDescriptorForm* pLoop = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pUnderwaterLoop;
-        if (pLoop && !hUnderwaterSound.IsValid())
+        BGSSoundDescriptorForm* puwsound = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pUnderwaterLoop;
+        if (puwsound && !hUnderwaterSound.IsValid())
         {
-            BSAudioManager::QInstance()->GetSoundHandle(hUnderwaterSound, *pLoop, 0.0f, 0x10, 0);
+            BSAudioManager::QInstance()->GetSoundHandle(hUnderwaterSound, *puwsound, 0.0f, 0x10, 0);
             hUnderwaterSound.Play();
         }
         TESAudio::SetReverbOverride(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pUnderwaterReverb);

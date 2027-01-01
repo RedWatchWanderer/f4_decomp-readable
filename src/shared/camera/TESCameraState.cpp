@@ -124,15 +124,15 @@ struct RefCounted {
 extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounted** self, RefCounted** aRhs)
 {
     RefCounted* incoming = *aRhs;
-    RefCounted* current = *self;
-    if (incoming != current) {
+    RefCounted* ptmp = *self;
+    if (incoming != ptmp) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->uiRefCount);
         }
         *self = incoming;
-        if (current != nullptr) {
-            if (_InterlockedDecrement(&current->uiRefCount) == 0) {
-                delete current;
+        if (ptmp != nullptr) {
+            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+                delete ptmp;
             }
         }
     }

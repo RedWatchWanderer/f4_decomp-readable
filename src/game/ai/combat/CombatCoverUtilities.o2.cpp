@@ -2554,11 +2554,11 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** arpVal)
 {
-    uint32_t value = 0;
-    uint8_t bret = object->unknown060(&value);
-    if (value != 0)
+    uint32_t infoID = 0;
+    uint8_t bret = object->unknown060(&infoID);
+    if (infoID != 0)
     {
-        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(value);
+        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(infoID);
     }
     else
     {
@@ -3479,21 +3479,21 @@ bool BSTArrayHeapAllocator_Reallocate(CountedArray* self, uint32_t count, uint32
                    uint32_t frontCount, uint32_t backCount, uint32_t itemSize);
 bool CountedArray::BSTArray_SetSize_EdgeData(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (this->data != nullptr)
             this->size = aiNewSize;
     } else if (aiNewSize == this->size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0)
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x24);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x24);
         else
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, this->size, 0, 0, 0x24);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, this->size, 0, 0, 0x24);
     }
-    if (ok)
+    if (bres)
         this->size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_EdgeData
 
@@ -3781,8 +3781,8 @@ struct CombatNavmeshSearchT
 //@@BODY
 bool CombatNavmeshSearchT::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel()
 {
-    bool result = pLastSearchedNode != 0;
-    if (!result && spRequest->StartSearch(this))
+    bool bresult = pLastSearchedNode != 0;
+    if (!bresult && spRequest->StartSearch(this))
     {
         CombatCoverSearchResult* s = spCoverSearch->pCoverSearchResult;
         if (s)
@@ -3795,9 +3795,9 @@ bool CombatNavmeshSearchT::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPol
                     p->DeleteThis();
             }
         }
-        result = true;
+        bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
@@ -3857,8 +3857,8 @@ struct CombatNavmeshSearchT
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::StartSearch in the 2019 PC symbols; placeholder name kept (template: CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::StartSearch)
 bool CombatNavmeshSearchT::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard()
 {
-    bool result = pLastSearchedNode != 0;
-    if (!result && spRequest->StartSearch(this))
+    bool bresult = pLastSearchedNode != 0;
+    if (!bresult && spRequest->StartSearch(this))
     {
         CombatCoverSearchResult* s = spCoverSearch->pCoverSearchResult;
         if (s)
@@ -3871,9 +3871,9 @@ bool CombatNavmeshSearchT::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPol
                     p->DeleteThis();
             }
         }
-        result = true;
+        bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 

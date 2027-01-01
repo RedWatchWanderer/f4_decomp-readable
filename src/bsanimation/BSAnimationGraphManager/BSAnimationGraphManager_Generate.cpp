@@ -194,7 +194,7 @@ void BSAnimationGraphManager::Generate() {
         uiGenerateDepth = 1;
         if (spGraph.p) {
             bool bHasEvents = true;
-            for (unsigned i = 0; i < 5 && bHasEvents; ++i) {
+            for (unsigned ui = 0; ui < 5 && bHasEvents; ++ui) {
                 spGraph.p->BroadcastQueuedEventsImpl(eventQueueA);
                 eventQueueA.Clear();
                 BSAutoLock<BSSpinLock> lock(slUpdateLock);

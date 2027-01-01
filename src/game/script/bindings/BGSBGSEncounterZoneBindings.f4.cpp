@@ -707,7 +707,7 @@ BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_
 // src: PC_PDB_2019 0x1413a6e70
 BSContainer::ForEachResult ZoneActorVisitor::BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahRef) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (spref)
@@ -715,15 +715,15 @@ BSContainer::ForEachResult ZoneActorVisitor::BGSBGSEncounterZoneBindings_lambda_
         TESObjectREFR* pRef = spref;
         if (!pRef->IsDisabled() && !pRef->IsDeleted())
         {
-            Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
-            if (pActor && pActor->GetEncounterZone() == arZone && !pActor->IsDead(false) && (!*apRequired || pRef->GetLinkedRef(*apRequired))
+            Actor* pactor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
+            if (pactor && pactor->GetEncounterZone() == arZone && !pactor->IsDead(false) && (!*apRequired || pRef->GetLinkedRef(*apRequired))
                 && (!*apExcluded || !pRef->GetLinkedRef(*apExcluded)))
             {
-                eResult = BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(functor, pActor);
+                result = BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(functor, pactor);
             }
         }
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call
 
@@ -1121,8 +1121,8 @@ BSContainer::ForEachResult CountZoneActorsFunctor::BGSBGSEncounterZoneBindings_l
         TESObjectREFR* pRef = spref;
         if (!pRef->IsDisabled() && !pRef->IsDeleted())
         {
-            Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
-            if (pActor && pActor->GetEncounterZone() == arZone && !pActor->IsDead(false) && (!*apRequired || pRef->GetLinkedRef(*apRequired))
+            Actor* pactor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
+            if (pactor && pactor->GetEncounterZone() == arZone && !pactor->IsDead(false) && (!*apRequired || pRef->GetLinkedRef(*apRequired))
                 && (!*apExcluded || !pRef->GetLinkedRef(*apExcluded)))
             {
                 ++**functor;

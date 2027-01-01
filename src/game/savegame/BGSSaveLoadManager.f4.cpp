@@ -578,7 +578,7 @@ void BGSSaveLoadManager::BuildSaveGameList(PlayerIDType aPlayerID) {
     FindClose(files);
   }
 
-  bool allAutosaves = false;
+  bool foundAllAutosaves = false;
   SaveMap<unsigned>::Kernel &kernel = AutosaveFileNames.kernel;
   {
     SaveMap<unsigned>::Kernel::Entry *p = kernel.entries;
@@ -602,34 +602,34 @@ void BGSSaveLoadManager::BuildSaveGameList(PlayerIDType aPlayerID) {
 
   SaveFiles saves = {SaveGameListA};
   for (ReverseIterator it = saves.begin(); it != saves.end(); ++it) {
-    BGSSaveLoadFileEntry *entry = *it;
-    bool autosave = BGSSaveLoadFileEntry_IsAutosave(entry);
-    bool quicksave = BGSSaveLoadFileEntry_IsQuicksave(entry);
-    bool exitsave = BGSSaveLoadFileEntry_IsExitsave(entry);
-    const char *name = entry->pFileName;
+    BGSSaveLoadFileEntry *plastSave = *it;
+    bool isAutosaveC = BGSSaveLoadFileEntry_IsAutosave(plastSave);
+    bool quicksave = BGSSaveLoadFileEntry_IsQuicksave(plastSave);
+    bool isExitsaveC = BGSSaveLoadFileEntry_IsExitsave(plastSave);
+    const char *name = plastSave->pFileName;
     SavefileMetadata saveParser;
     saveParser.FillDataFromFileName(name);
     if (saveParser.GetPlayerID() == aPlayerID) {
-      if (autosave) {
+      if (isAutosaveC) {
         unsigned saveNumber = saveParser.GetSaveNumber();
         if (!uiCurrentAutoSaveNumber)
           uiCurrentAutoSaveNumber = saveNumber;
-        if (!allAutosaves) {
+        if (!foundAllAutosaves) {
           kernel.Insert(saveNumber, BSFixedString(name));
-          allAutosaves = kernel.capacity - kernel.freeCount == iAutoSaveCount_uValue_str;
+          foundAllAutosaves = kernel.capacity - kernel.freeCount == iAutoSaveCount_uValue_str;
         }
       } else if (quicksave && !QuicksaveFileName.QLength()) {
         QuicksaveFileName = BSFixedString(name);
-      } else if (exitsave && !ExitsaveFileName.QLength()) {
+      } else if (isExitsaveC && !ExitsaveFileName.QLength()) {
         ExitsaveFileName = BSFixedString(name);
       }
-      if (iCurrentSaveGameNumber <= 1 && !quicksave && !autosave && !exitsave) {
-        if (entry->uiSaveGameNumber == ~0u)
-          BGSSaveLoadFileEntry_LoadData(entry);
-        iCurrentSaveGameNumber = entry->uiSaveGameNumber + 1;
+      if (iCurrentSaveGameNumber <= 1 && !quicksave && !isAutosaveC && !isExitsaveC) {
+        if (plastSave->uiSaveGameNumber == ~0u)
+          BGSSaveLoadFileEntry_LoadData(plastSave);
+        iCurrentSaveGameNumber = plastSave->uiSaveGameNumber + 1;
       }
     }
-    if (iCurrentSaveGameNumber > 1 && uiCurrentAutoSaveNumber && allAutosaves &&
+    if (iCurrentSaveGameNumber > 1 && uiCurrentAutoSaveNumber && foundAllAutosaves &&
         QuicksaveFileName.QLength() && ExitsaveFileName.QLength())
       break;
   }
@@ -828,12 +828,12 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
     if (!abAutoLoad)
         BSSystemUtility::QInstance().SetLostFocus(true);
 
-    BGSSaveLoadFile* pFile = new BGSSaveLoadFile("SaveData", false, 0);
-    pFile->SetSaveFileName("SaveData");
-    pSaveLoadFile = pFile;
+    BGSSaveLoadFile* psaveFile = new BGSSaveLoadFile("SaveData", false, 0);
+    psaveFile->SetSaveFileName("SaveData");
+    pSaveLoadFile = psaveFile;
 
-    BSSaveDataSystemUtilityFile* psysUtilFile = pFile->pSysUtilFile;
-    bool bResult = true;
+    BSSaveDataSystemUtilityFile* psysUtilFile = psaveFile->pSysUtilFile;
+    bool bsuccess = true;
     psysUtilFile->pCompleteCallback = &BGSSaveLoadManager::SysUtilLoadCompleteCallback;
     bReturnedFromSysUtil = false;
 
@@ -854,20 +854,20 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
         {
             strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), entry.cName);
             psysUtilFile->bAutoLoad = true;
-            BSSystemUtility::QInstance().GetSaveDataSystemUtility().AutoLoadData(pFile->pSysUtilFile);
+            BSSystemUtility::QInstance().GetSaveDataSystemUtility().AutoLoadData(psaveFile->pSysUtilFile);
         }
         else
         {
-            bResult = false;
+            bsuccess = false;
         }
     }
     else
     {
         strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), "-SAVE-");
-        BSSystemUtility::QInstance().GetSaveDataSystemUtility().LoadData(pFile->pSysUtilFile);
+        BSSystemUtility::QInstance().GetSaveDataSystemUtility().LoadData(psaveFile->pSysUtilFile);
     }
 
-    if (bResult)
+    if (bsuccess)
     {
         if (abBlock)
         {
@@ -876,16 +876,16 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
                 BSSystemUtility_Update(&BSSystemUtility::QInstance());
                 Sleep(30);
             }
-            bResult = (BSSystemUtility::QInstance().GetSaveDataSystemUtility().eLastResult == BSSaveDataSystemUtility::RESULT_OK);
+            bsuccess = (BSSystemUtility::QInstance().GetSaveDataSystemUtility().eLastResult == BSSaveDataSystemUtility::RESULT_OK);
         }
         else if (bReturnedFromSysUtil)
         {
-            bResult = (BSSystemUtility::QInstance().GetSaveDataSystemUtility().eLastResult == BSSaveDataSystemUtility::RESULT_OK);
+            bsuccess = (BSSystemUtility::QInstance().GetSaveDataSystemUtility().eLastResult == BSSaveDataSystemUtility::RESULT_OK);
         }
     }
 
     MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), false);
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_BGSSaveLoadManager_ExecuteSystemUtilityLoad
 
@@ -1185,9 +1185,9 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                     unsigned __int64 uifileSize = 0;
                     systemFile.GetSize(uifileSize);
                     BGSSaveLoadFile* psaveFile = new BGSSaveLoadFile("SaveData", false, (unsigned int)uifileSize);
-                    BSSaveDataSystemUtilityFile* pFile = psaveFile->pFile;
+                    BSSaveDataSystemUtilityFile* psaveDataFile = psaveFile->pFile;
                     unsigned __int64 uibytesRead = 0;
-                    systemFile.Read(pFile->GetBuffer(), uifileSize, uibytesRead);
+                    systemFile.Read(psaveDataFile->GetBuffer(), uifileSize, uibytesRead);
                     if (systemFile.IsValid())
                     {
                         char cmessage[0x104];
@@ -1198,8 +1198,8 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         BGSSaveLoadFileEntry entry(cfileName, 0);
                         BGSSaveLoadHeader::LoadHeaderData(psaveFile, entry);
                         entry.bLoaded = true;
-                        strcpy_s(pFile->cTitle, 0x100, "-SAVE-PLAYER-");
-                        strcpy_s(pFile->cSubTitle, 0x80,
+                        strcpy_s(psaveDataFile->cTitle, 0x100, "-SAVE-PLAYER-");
+                        strcpy_s(psaveDataFile->cSubTitle, 0x80,
                                  (entry.GetLocation() && strlen(entry.GetLocation())) ? entry.GetLocation() : "Location");
                         const char* pPlayTime = entry.GetPlayTime() ? entry.GetPlayTime() : sPlayTime_uValue_str;
                         const char* pRaceName = entry.GetPlayerRaceName() ? entry.GetPlayerRaceName() : "-";
@@ -1208,12 +1208,12 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         const char* pLevelText = sLevelAbbrev_uValue_str;
                         FormatTextBuffer(cstring, 0x100, "%s\n%s %u: %s\n%s: %s", pPlayerName, pLevelText, entry.GetPlayerLevel(),
                                          pRaceName, sPlayTime_uValue_str, pPlayTime);
-                        strcpy_s(pFile->cDetail, 0x400, cstring);
-                        pFile->IconImage = SaveDataIconEncodedImage;
-                        pFile->BackgroundImage = SaveDataBackgroundImage;
-                        pFile->pSaveCompleteCallback = SysUtilSaveCompleteCallback;
+                        strcpy_s(psaveDataFile->cDetail, 0x400, cstring);
+                        psaveDataFile->IconImage = SaveDataIconEncodedImage;
+                        psaveDataFile->BackgroundImage = SaveDataBackgroundImage;
+                        psaveDataFile->pSaveCompleteCallback = SysUtilSaveCompleteCallback;
                         this->pSaveLoadFile = psaveFile;
-                        BSSystemUtility::QInstance().GetSaveData().AutoSaveData(pFile);
+                        BSSystemUtility::QInstance().GetSaveData().AutoSaveData(psaveDataFile);
                         while (BSSystemUtility::QInstance().GetSaveData().eState == 1)
                             Sleep(10);
                     }
@@ -1453,11 +1453,11 @@ BGSSaveLoadFileEntry* BGSSaveLoadManager::AddSaveGame(const SavefileMetadata& ar
     MemoryContextScope scope(0x58);
     char pfileName[260];
     strcpy_s(pfileName, sizeof(pfileName), arSaveMetaData.FileNameA);
-    const size_t length = strlen(pfileName);
-    if (length > 4) {
-        const char* extension = pfileName + length - 4;
+    const size_t ilength = strlen(pfileName);
+    if (ilength > 4) {
+        const char* extension = pfileName + ilength - 4;
         if (_stricmp(extension, ".fos") == 0) {
-            pfileName[length - 4] = '\0';
+            pfileName[ilength - 4] = '\0';
             entry = new BGSSaveLoadFileEntry(pfileName, aiDeviceID);
             entry->CalculateFileTime();
             SaveGameListA.InsertSorted(entry);
@@ -2037,16 +2037,16 @@ void Split<BSString, BSScrapArrayAllocator>(const char* apString, const char* ap
 {
     uint32_t uiLen = (uint32_t)strlen(apString) + 1;   // src: reasoned (buffer length, null included)
     MemoryManager::AutoScrapBuffer buff(uiLen, 8);
-    char* pBuffer = static_cast<char*>(buff.pPtr);   // src: reasoned (the scrap copy that strtok_s cuts up)
-    strcpy_s(pBuffer, uiLen, apString);
+    char* pctempSplitStringAS = static_cast<char*>(buff.pPtr);   // src: reasoned (the scrap copy that strtok_s cuts up)
+    strcpy_s(pctempSplitStringAS, uiLen, apString);
     arSplitStrings.Clear(true);
 
     if (abAllowEmptyFields && uiLen > 1 && apSplitOn && *apString == *apSplitOn)
         arSplitStrings.Add(BSString(""));
 
     char* ptokContext = 0;
-    for (char* pToken = strtok_s(pBuffer, apSplitOn, &ptokContext); pToken; pToken = strtok_s(0, apSplitOn, &ptokContext)) {   // src: reasoned (the current token)
-        arSplitStrings.Add(BSString(pToken));
+    for (char* pcharSplitOn = strtok_s(pctempSplitStringAS, apSplitOn, &ptokContext); pcharSplitOn; pcharSplitOn = strtok_s(0, apSplitOn, &ptokContext)) {   // src: reasoned (the current token)
+        arSplitStrings.Add(BSString(pcharSplitOn));
         if (abAllowEmptyFields) {
             for (; *ptokContext && strchr(apSplitOn, *ptokContext); ++ptokContext) {
                 *ptokContext = 0;

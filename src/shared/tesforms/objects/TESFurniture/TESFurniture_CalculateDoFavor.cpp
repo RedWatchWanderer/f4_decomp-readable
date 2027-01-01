@@ -258,7 +258,7 @@ extern TESObjectREFR* pPlayer_2;
 COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apItemActivated, float) const
 {
     COMMAND_REFUSAL_TYPE eResult = kRefusal_None;
-    bool bRefused = true;
+    bool brefuse = true;
 
     if (abOwned && (iFurnFlags & 0x80000000u) > 0)
     {
@@ -267,13 +267,13 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     }
     else if (TESObjectACTI::GetCanInteract(*apActor, *apItemActivated) && apItemActivated->HasFreeMarker(true))
     {
-        TESRace* pRace = apActor->GetRace();
-        if (pRace)
+        TESRace* pactorRace = apActor->GetRace();
+        if (pactorRace)
         {
             EVENT_COLLECT_FILTER filter;
             BSScrapArray<InteractionUtils::InteractionData> interactionTempA(9);
             if (InteractionUtils::CollectInteractionData(
-                    *pRace,
+                    *pactorRace,
                     apActor->GetAnimationSex(),
                     false,
                     BGSAnimationSubGraphDataSingleton::kRole_Furniture,
@@ -283,12 +283,12 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
                     &filter,
                     interactionTempA))
             {
-                bRefused = false;
+                brefuse = false;
             }
         }
     }
 
-    if (bRefused)
+    if (brefuse)
     {
         apActor->pCurrentProcess->ProcessGreet(
             apActor, DT_FAVORS, kSubtype_Refuse, pPlayer_2, 0, false, false, true, false);

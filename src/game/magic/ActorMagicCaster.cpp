@@ -1096,9 +1096,9 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
                 if (IsDualCasting()) {
                     fcost = MagicFormulas::CalcDualCastCost(pCasterActor, fcost);
                 }
-                const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(apSpell, eCastingSource);
-                if (resource && fcost > 0.0f) {
-                    pCasterActor->ModActorValue(2, *resource, -fcost);
+                const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apSpell, eCastingSource);
+                if (presource && fcost > 0.0f) {
+                    pCasterActor->ModActorValue(2, *presource, -fcost);
                 }
             }
             EffectArchetypes::ArchetypeID exception = EffectArchetypes::kInvisibility;
@@ -1107,9 +1107,9 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
             }
             pCasterActor->DispelAlteredStates(exception);
             if (pCasterActor == TESObjectREFR_pPlayerRefr) {
-                EffectSetting* effect = apSpell->GetAVEffect();
-                if (effect && effect->data_pImageSpaceMod) {
-                    ImageSpaceModifierInstanceForm::TriggerIfNotActive(effect->data_pImageSpaceMod, 1.0f, 0);
+                EffectSetting* pdominantEffect = apSpell->GetAVEffect();
+                if (pdominantEffect && pdominantEffect->data_pImageSpaceMod) {
+                    ImageSpaceModifierInstanceForm::TriggerIfNotActive(pdominantEffect->data_pImageSpaceMod, 1.0f, 0);
                 }
             }
             if (type == 13) {
@@ -1712,10 +1712,10 @@ void ActorMagicCaster::AttachEnchantmentVisuals()
     if (!pselectedSpell->table->IsEnchantment(pselectedSpell))
         return;
 
-    const ActorValueInfo* resource = MagicUtilities_GetAssociatedResource(pselectedSpell, eCastingSource);
-    if (resource)
+    const ActorValueInfo* presource = MagicUtilities_GetAssociatedResource(pselectedSpell, eCastingSource);
+    if (presource)
     {
-        if (!(pCasterActor->GetActorValue(resource) >= MagicItem_GetCost(pselectedSpell, pCasterActor)))
+        if (!(pCasterActor->GetActorValue(presource) >= MagicItem_GetCost(pselectedSpell, pCasterActor)))
             return;
     }
 
@@ -1732,20 +1732,20 @@ void ActorMagicCaster::AttachEnchantmentVisuals()
         TESEffectShader* shaderAgain = record ? record->tData_pEffectShader : peffect->pEnchantEffect;
         if (shaderAgain->flags & 1)
         {
-            void* equipObject = pCasterActor->GetBiped(pCasterActor == (Actor*)TESObjectREFR_pPlayerRefr && !pCasterActor->Is3rdPersonVisible());
-            void* bone;
+            void* spbipedAnim = pCasterActor->GetBiped(pCasterActor == (Actor*)TESObjectREFR_pPlayerRefr && !pCasterActor->Is3rdPersonVisible());
+            void* pweaponBone;
             if (eCastingSource == MagicSystem::RIGHT_HAND)
             {
                 void* process = pCasterActor->pCurrentProcess;
-                bone = AIProcess_GetWeaponBone(process, pCasterActor, equipObject, BGSEquipIndex_DEFAULT);
+                pweaponBone = AIProcess_GetWeaponBone(process, pCasterActor, spbipedAnim, BGSEquipIndex_DEFAULT);
             }
             else
             {
                 void* process = pCasterActor->process;
-                bone = AIProcess_GetTorchBone(process, equipObject);
+                pweaponBone = AIProcess_GetTorchBone(process, spbipedAnim);
             }
-            BSShaderUtil_EnableBloodDecalGeometry(bone, true);
-            BSShaderUtil_SetWeaponBloodAmount(bone, 0.0f);
+            BSShaderUtil_EnableBloodDecalGeometry(pweaponBone, true);
+            BSShaderUtil_SetWeaponBloodAmount(pweaponBone, 0.0f);
         }
     }
 
@@ -2134,10 +2134,10 @@ extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void);
 // the object's array that the id selects.  src: reasoned name
 void* GetIndexedValue(TableHolder* self)
 {
-    int32_t id = gSourceActionMap_0_eReleaseAction[self->eCastingSource].id;
+    int32_t eaction = gSourceActionMap_0_eReleaseAction[self->eCastingSource].id;
 
-    if (id != 0x18a)
-        return *(void**)((char*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() + 0x20 + id * 8);
+    if (eaction != 0x18a)
+        return *(void**)((char*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() + 0x20 + eaction * 8);
 
     return NULL;
 }
@@ -2395,9 +2395,9 @@ void ActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         const uint8_t ucversion = apSaveGameBuffer->GetVersion();
         apSaveGameBuffer->Write(ucversion);
         const uint32_t isizePosition = apSaveGameBuffer->StartVariableSizedValue();
-        const uint32_t uiposition = apSaveGameBuffer->m_size;
+        const uint32_t iposition1 = apSaveGameBuffer->m_size;
         SaveAnimationGraphManager(*saveStream, pSaveLoadGame->GetSaveAnimationGraphs());
-        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, isizePosition);
+        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - iposition1, isizePosition);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
 }
@@ -3719,12 +3719,12 @@ extern void ActorMagicCaster_InterruptCastingAnimation(ActorMagicCaster *self) t
 void ActorMagicCaster::CheckAttachCastingArt() {
   if (uiFlags.Test(3) || !pWaitingForCastingArt)
     return;
-  MagicItem *spell = pCasterActor->pSelectedSpell[eCastingSource];
-  if (spell) {
-    if (!MagicItem_IsLoaded(spell))
+  MagicItem *pspell = pCasterActor->pSelectedSpell[eCastingSource];
+  if (pspell) {
+    if (!MagicItem_IsLoaded(pspell))
       return;
-    NiNode *root = GetMagicNode();
-    if (!root)
+    NiNode *pmagicNode = GetMagicNode();
+    if (!pmagicNode)
       return;
     if (uiFlags.Test(2)) {
       SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(&graph);
@@ -3757,13 +3757,13 @@ void ActorMagicCaster::CheckAttachCastingArt() {
         break;
       }
       NiObjectNET_SetName(clone, static_cast<BSFixedString &&>(name));
-      bool attach = true;
+      bool bfinishAttaching = true;
       if (clone)
-        attach = !SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graph, *clone, IO_TASK_PRIORITY_CRITICAL);
+        bfinishAttaching = !SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graph, *clone, IO_TASK_PRIORITY_CRITICAL);
       BSFixedString_dtor(&name);
       if (clone)
         clone->DecRefCount();
-      if (!attach)
+      if (!bfinishAttaching)
         return;
     } else {
       if (!SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(&graph))
@@ -3779,7 +3779,7 @@ void ActorMagicCaster::CheckAttachCastingArt() {
     if (clone)
       clone->IncRefCount();
     BSAttachTechniques_AttachTechniqueInput_SetAttaching(&CastingArtData, clone);
-    BSAttachTechniques_AttachTechniqueInput_SetRoot(&CastingArtData, root);
+    BSAttachTechniques_AttachTechniqueInput_SetRoot(&CastingArtData, pmagicNode);
     CastingArtData.pHavokWorld = pCasterActor->pParentCell
                                      ? TESObjectCELL_GetbhkWorld(pCasterActor->pParentCell)
                                      : 0;
@@ -3948,11 +3948,11 @@ bool SourceActionMap::DoAction(TESObjectREFR* apCaster, DEFAULT_OBJECT aeAction)
 {
     bool success = false;
     const BGSDefaultObjectManager& manager = BGSDefaultObjectManager::QInstance();
-    BGSAction* action = static_cast<BGSAction*>(manager.GetObject(aeAction));
-    if (action)
+    BGSAction* paction = static_cast<BGSAction*>(manager.GetObject(aeAction));
+    if (paction)
     {
         ActionInput::Data data = {0.0f};
-        TESActionData actionData(ActionInput::kRequired, apCaster, action, 0, data);
+        TESActionData actionData(ActionInput::kRequired, apCaster, paction, 0, data);
         success = actionData.DoIt() && actionData.GetResult() == 0;
     }
     return success;
@@ -4207,11 +4207,11 @@ struct ObjectPointerArray {
 uint32_t BSTArray_Add_ActorWardHealthChannel(ObjectPointerArray* array, ReferencedObject* aP0)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.uiAllocSize,
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.uiAllocSize,
                                                   sizeof(BSTSmartPointer_BSAnimationGraphChannel));
-    if (index != uint32_t(-1))
-        new (array->allocator.pBuffer + index) BSTSmartPointer_BSAnimationGraphChannel(aP0);
-    return index;
+    if (iindex != uint32_t(-1))
+        new (array->allocator.pBuffer + iindex) BSTSmartPointer_BSAnimationGraphChannel(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ActorWardHealthChannel
 
@@ -4232,9 +4232,9 @@ struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4
 
 int Find_MagicSystem_CastingSource_ArrayEqualFunctor(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -5052,12 +5052,12 @@ struct SmallArray140c561c0 {
 uint32_t SmallArray140c561c0::BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add
 
@@ -5322,9 +5322,9 @@ void ReticuleController_LoadGame(void* pThis, BGSLoadGameBuffer* apLoadGameBuffe
 
     for (uint32_t i = 0; i < count; ++i) {
         uint32_t* arr = (*(uint32_t*)self & 0x80000000) ? (uint32_t*)(self + 8) : *(uint32_t**)(self + 8);
-        uint32_t val;
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &val, 4, 4);
-        arr[i] = val;
+        uint32_t uidata;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uidata, 4, 4);
+        arr[i] = uidata;
     }
 }
 }   // namespace ns_ReticuleController_LoadGame
@@ -5485,9 +5485,9 @@ namespace
     // src: PC_PDB_2019 0x140c56810
     void ReticuleController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     {
-        const unsigned int uiCount = QSize();
-        apSaveGameBuffer->SaveVariableSizedValue(uiCount);
-        for (unsigned int i = 0; i < uiCount; ++i)
+        const unsigned int saveGameArrayCount = QSize();
+        apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+        for (unsigned int i = 0; i < saveGameArrayCount; ++i)
         {
             const unsigned int* pIds = (uiCapacityAndFlags & 0x80000000) ? reinterpret_cast<const unsigned int*>(&pHeapData) : pHeapData;
             const unsigned int uiFormID = pIds[i];
@@ -5569,27 +5569,27 @@ struct MagicSystem_CastingSourceArraySmall4 : BSTSmallArrayHeapAllocator<4>, BST
 // the block could not grow.
 bool MagicSystem_CastingSourceArraySmall4::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, 4  /* sizeof(MagicSystem::CastingSource) */);
+                bres = Allocate(aiNewSize, 4  /* sizeof(MagicSystem::CastingSource) */);
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(MagicSystem::CastingSource) */);
+                bres = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(MagicSystem::CastingSource) */);
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_SetSize
 

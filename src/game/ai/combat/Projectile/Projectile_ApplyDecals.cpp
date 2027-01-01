@@ -546,15 +546,15 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
             return;
     }
 
-    BGSTextureSet *pDecalTexSet = apImpactData->pDecalTextureSet;
+    BGSTextureSet *pset = apImpactData->pDecalTextureSet;
     bhkWorld *pworld = pParentCell ? pParentCell->GetHavokWorld() : 0;
-    if (!pDecalTexSet || !pworld)
+    if (!pset || !pworld)
         return;
 
     hknpAllHitsCollector collector;
-    float fDecalSize;
+    float fdecalSize;
     if (apImpactInstance) {
-        fDecalSize = apImpactInstance->fDecalSize;
+        fdecalSize = apImpactInstance->fDecalSize;
         if (apImpactInstance->hImpactDecalQuery.ullData != ~0ui64) {
             bhkCollisionQueryResult decalResults;
             bhkCollisionQuery::ResultsState estate =
@@ -567,14 +567,14 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
             }
         } else {
             float fScale = fBS2HkScaleSC_Projectile;
-            // Q14: Reloading apImpactInstance->fDecalSize keeps fDecalSize as left OPMUL operand so fScale takes xmm3.
+            // Q14: Reloading apImpactInstance->fDecalSize keeps fdecalSize as left OPMUL operand so fScale takes xmm3.
             float fScaledRad = apImpactInstance->fDecalSize * fScale;
             bhkCollisionQueryRequest req(ToHavokScaled(arContactPoint, fScale), fScaledRad, 0x60000, cImpactDecalMaxResults_uValue_str);
             req.CustomCollideLayers = 0x20026636ui64;
             apImpactInstance->hImpactDecalQuery = bhkCollisionQuery::RequestQuery(req);
         }
     } else {
-        fDecalSize = BSRandom::Float(apImpactData->DData.Data.fDecalMinWidth, apImpactData->DData.Data.fDecalMaxWidth);
+        fdecalSize = BSRandom::Float(apImpactData->DData.Data.fDecalMinWidth, apImpactData->DData.Data.fDecalMaxWidth);
         unsigned __int64 ullLayers;
         // Explicit guard for function-local static decal collision layers (L0639).
         if (!(S23_Projectile & 1)) {
@@ -585,7 +585,7 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
             ullLayers = customDecalCollision_Projectile;
         }
         NiPoint3A hkpos(arContactPoint);
-        DecalCaster::GetPenetrations(pworld, hkpos, fDecalSize, collector, ullLayers);
+        DecalCaster::GetPenetrations(pworld, hkpos, fdecalSize, collector, ullLayers);
     }
 
     if (collector.m_hits.getSize() > 0) {
@@ -624,14 +624,14 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
             DECAL_CREATION_DATA data;
             data.bPermanent = abPermanent;
             data.pParentCell = tes->GetCellForPoint(arContactPoint);
-            data.fDecalWidth = fDecalSize;
+            data.fDecalWidth = fdecalSize;
             data.pOrigin = arContactPoint;
             data.pDirection = -arContactNormal;
-            data.pTexSet = pDecalTexSet;
+            data.pTexSet = pset;
             data.pTexSet2 = apImpactData->pDecalTextureSet2;
             data.cSubTex = (apImpactData->DData.Data.cFlags & 8) ? 0xff : cSubTex;
             data.fDecalDepth = apImpactData->DData.Data.fDepth;
-            data.fDecalHeight = fDecalSize;
+            data.fDecalHeight = fdecalSize;
             data.fDecalEpsilon = apImpactData->Data.fAngleThreshold;
             data.kProjection = rot;
             data.bAlphaBlending = ((apImpactData->DData.Data.cFlags >> 1) & 1) != 0;
@@ -662,8 +662,8 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
                     bool avObjectHasGeometry = false;
                     if (pcol) {
                         avObjectHasGeometry = NodeHasGeometry(pavobj);
-                        bool bDyn = !pcol->IsBodyStatic() || battachRef;
-                        if (avObjectHasGeometry && bDyn) {
+                        bool dynamic = !pcol->IsBodyStatic() || battachRef;
+                        if (avObjectHasGeometry && dynamic) {
                             data.spAVObj = pavobj;
                             data.bDynamic = true;
                             BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, abForceAdd, apDecalGroup);
@@ -684,8 +684,8 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
                         data.bDynamic = true;
                     } else {
                         BSTriShape *ptri = pavobj ? pavobj->IsTriShape() : 0;
-                        bool bSkinned = ptri && ptri->spSkinInstance;
-                        data.spAVObj = bSkinned ? pavobj : 0;
+                        bool bskinned = ptri && ptri->spSkinInstance;
+                        data.spAVObj = bskinned ? pavobj : 0;
                         data.bDynamic = false;
                     }
                     BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, abForceAdd, apDecalGroup);

@@ -719,14 +719,14 @@ void BSTerrainEffect::SetFollowNode(NiAVObject* apFollowNode)
     spFollowNode = apFollowNode;
 
     if (sptarget.get() && sptarget->As<Actor>() && spFollowNode.get()) {
-        Actor* actor = sptarget->As<Actor>();
-        if (actor->GetCurrentProcessType() == kHighProcess) {
-            BSTSmartPointer<MovementControllerNPC> spController(actor->QMovementControllerNPC());
+        Actor* pactor = sptarget->As<Actor>();
+        if (pactor->GetCurrentProcessType() == kHighProcess) {
+            BSTSmartPointer<MovementControllerNPC> spController(pactor->QMovementControllerNPC());
             if (spController.get()) {
                 spController->SetNodeFollowing();
-                ITweenerNodeFollowerSetup* following = spController->GetInterface(ITweenerNodeFollowerSetup_TypeString);
-                if (following)
-                    following->SetFollowNode(spFollowNode);
+                ITweenerNodeFollowerSetup* pnodeFollower = spController->GetInterface(ITweenerNodeFollowerSetup_TypeString);
+                if (pnodeFollower)
+                    pnodeFollower->SetFollowNode(spFollowNode);
             }
         }
     }

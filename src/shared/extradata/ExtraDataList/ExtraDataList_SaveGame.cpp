@@ -1708,7 +1708,7 @@ void ExtraDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
         case EXTRA_SAY_ONCE_A_DAY_TOPIC_INFO:
         {
             unsigned int uiinfoCount = 0;
-            unsigned int uiinfoPosition = apSaveGameBuffer->StartVariableSizedValue();
+            unsigned int isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
             for (BSSimpleList<SayOnceTopicInfos*>* pnode =
                      static_cast<ExtraSayTopicInfoOnceADay*>(pextra)->pListofSaidOnceTopicInfos;
                  pnode; pnode = pnode->m_pkNext)
@@ -1722,7 +1722,7 @@ void ExtraDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
                     ++uiinfoCount;
                 }
             }
-            apSaveGameBuffer->SaveVariableSizedValue(uiinfoCount, uiinfoPosition);
+            apSaveGameBuffer->SaveVariableSizedValue(uiinfoCount, isaveGameBufferPos);
             break;
         }
         case EXTRA_FOLLOWER:
@@ -1959,11 +1959,11 @@ void ExtraDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
             apSaveGameBuffer->SaveDataEndian(&pcrumbs->eLeaderState, sizeof(pcrumbs->eLeaderState),
                                              sizeof(pcrumbs->eLeaderState), 0);
             unsigned int uicrumbCount = 0;
-            unsigned int uicrumbPosition = apSaveGameBuffer->StartVariableSizedValue();
-            for (BSSimpleList<ExtraFollowerSwimBreadcrumb*>* pnode = &pcrumbs->CrumbList; pnode;
-                 pnode = pnode->m_pkNext)
+            unsigned int isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
+            for (BSSimpleList<ExtraFollowerSwimBreadcrumb*>* plist = &pcrumbs->CrumbList; plist;
+                 plist = plist->m_pkNext)
             {
-                ExtraFollowerSwimBreadcrumb* pcrumb = pnode->m_item;
+                ExtraFollowerSwimBreadcrumb* pcrumb = plist->m_item;
                 if (pcrumb)
                 {
                     apSaveGameBuffer->SaveData(&pcrumb->StartLocation, sizeof(pcrumb->StartLocation), 0);
@@ -1974,7 +1974,7 @@ void ExtraDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
                     ++uicrumbCount;
                 }
             }
-            apSaveGameBuffer->SaveVariableSizedValue(uicrumbCount, uicrumbPosition);
+            apSaveGameBuffer->SaveVariableSizedValue(uicrumbCount, isaveGameBufferPos);
             break;
         }
         case EXTRA_ALIAS_INSTANCE_ARRAY:

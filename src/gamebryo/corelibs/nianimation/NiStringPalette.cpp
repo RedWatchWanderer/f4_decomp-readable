@@ -221,9 +221,9 @@ public:
 NiStringPalette* NiStringPalette_CreateObject()
 {
     ContextSave context(0x74);
-    NiStringPalette* result = new NiStringPalette();
+    NiStringPalette* pkObject = new NiStringPalette();
     context.Restore();
-    return result;
+    return pkObject;
 }
 }   // namespace ns_NiStringPalette_CreateObject
 

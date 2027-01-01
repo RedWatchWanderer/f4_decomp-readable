@@ -208,12 +208,12 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
             bReachesGoal = true;
           }
           unsigned int uiNodeIndex = iprevNodeIndex;
-          float fNodeParameter = fparameter - (float)iprevNodeIndex;
-          float fRemaining = 1.0f - fNodeParameter;
+          float fsegmentPercent = fparameter - (float)iprevNodeIndex;
+          float fsegmentPercentRemaining = 1.0f - fsegmentPercent;
           while (fDistance > 0.0f && uiNodeIndex < spPath->GetVirtualNodeCount() - 1) {
             unsigned int uiNextIndex = uiNodeIndex + 1;
             float fLength = spPath->ComputeVirtualPathLength(uiNodeIndex, uiNextIndex);
-            if (fLength * fRemaining <= fDistance) {
+            if (fLength * fsegmentPercentRemaining <= fDistance) {
               uiNodeIndex = uiNextIndex;
               if (pRegisterInterface) {
                 IMovementMessageInterface *pInterface = pRegisterInterface->QueryInterface<IMovementMessageInterface>();
@@ -236,28 +236,28 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
                     pInterface->PostMessage(spactionAtNode);
                 }
               }
-              fNodeParameter = 0.0f;
+              fsegmentPercent = 0.0f;
               fDistance -= fLength;
             } else {
               float fInvLength = 1.0f / fLength;
-              fNodeParameter += fInvLength * fDistance;
+              fsegmentPercent += fInvLength * fDistance;
               ScopedPathingLocation warpLoc;
               float fNode = (float)uiNodeIndex;
-              bool bValid = spPath->ComputeApproxLocationForParameter(fNode + fNodeParameter, warpLoc);
+              bool bcouldComputeLocation = spPath->ComputeApproxLocationForParameter(fNode + fsegmentPercent, warpLoc);
               if (bReachesGoal && !((spRequest->Goal.Location.uiFlags & 2u) > 0)) {
                 float fStep = fInvLength * real_41200000;
                 bool bAtNodeEnd = false;
-                while (!bAtNodeEnd && bValid &&
+                while (!bAtNodeEnd && bcouldComputeLocation &&
                        !BSPathingLocation_IsCloseTo(&warpLoc, spRequest->Goal.Location, spRequest->Goal.fGoalRadius)) {
-                  fNodeParameter += fStep;
-                  if (fNodeParameter >= 1.0f) {
-                    fNodeParameter = 1.0f;
+                  fsegmentPercent += fStep;
+                  if (fsegmentPercent >= 1.0f) {
+                    fsegmentPercent = 1.0f;
                     bAtNodeEnd = true;
                   }
-                  bValid = spPath->ComputeApproxLocationForParameter(fNode + fNodeParameter, warpLoc);
+                  bcouldComputeLocation = spPath->ComputeApproxLocationForParameter(fNode + fsegmentPercent, warpLoc);
                 }
               }
-              if (bValid) {
+              if (bcouldComputeLocation) {
                 NiPoint3 eulerAngles;
                 if (bReachesGoal && (spRequest->Goal.Location.uiClientData & 0xc) == 4) {
                   eulerAngles = NiPoint3::ZERO;
@@ -272,14 +272,14 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
                 if (spRequest && (spRequest->ActorAttributes.ucTraversalFlags & 8))
                   warpLoc.Location.z += spRequest->ActorAttributes.fFloatHeight;
                 if (pRegisterInterface) {
-                  IMovementMessageInterface *pInterface = pRegisterInterface->QueryInterface<IMovementMessageInterface>();
-                  if (pInterface)
-                    pInterface->WarpToLocation(warpLoc, eulerAngles);
+                  IMovementMessageInterface *pmessageInterface = pRegisterInterface->QueryInterface<IMovementMessageInterface>();
+                  if (pmessageInterface)
+                    pmessageInterface->WarpToLocation(warpLoc, eulerAngles);
                 }
               }
               fDistance = 0.0f;
             }
-            fRemaining = 1.0f - fNodeParameter;
+            fsegmentPercentRemaining = 1.0f - fsegmentPercent;
             uiNodeIndex = uiNextIndex;
           }
         }

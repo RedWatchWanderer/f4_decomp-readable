@@ -1110,13 +1110,13 @@ void BSResource_EntryBucketQueue_Process_lambda_592d2cd0(void* target, char** so
 
 void BSTextureDB_CacheClear(bool abForceRelease)
 {
-    uint8_t saved = BSTextureDB_bForceRelease;
+    uint8_t bprev = BSTextureDB_bForceRelease;
     BSTextureDB_bForceRelease = abForceRelease;
     char* arg = BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100;
     void* target = arg + 0x22600;
     for (int i = 0; i < 0x40; ++i)
         BSResource_EntryBucketQueue_Process_lambda_592d2cd0(target, &arg);
-    BSTextureDB_bForceRelease = saved;
+    BSTextureDB_bForceRelease = bprev;
 }
 }   // namespace ns_BSTextureDB_CacheClear
 
@@ -1813,15 +1813,15 @@ int BSTextureDB_StreamerRequest_char(void* arHandle, const char* apName, bool ab
     BSFixedString_ctor(&locals.fixedString);
     uint16_t format = 0x18;
     locals.desc.format = format;
-    int result = (int)format - 0x17;
+    int ec = (int)format - 0x17;
     void* id = BSResource_ID_ctor_char_BSResourceID(&locals.id, apName);
     if (BSTextureStreamer_GetDesc(id, &locals.desc) != 0)
-        result = BSTextureDB_StreamerRequestHelper(arHandle, &locals.desc, (void *)(apName), abForceSRGB, auiMinLOD, auiPriority, aAllowDegrade);
+        ec = BSTextureDB_StreamerRequestHelper(arHandle, &locals.desc, (void *)(apName), abForceSRGB, auiMinLOD, auiPriority, aAllowDegrade);
     BSFixedString_dtor(&locals.fixedString);
     uint8_t* tail = (uint8_t*)&locals.fixedString;
     do { tail -= 0x18; BSTextureStreamer_ChunkDesc_dtor(tail); --count; } while (count >= 0);
     BSTextureStreamer_TextureDescHeader_dtor(&locals.desc);
-    return result;
+    return ec;
 }
 }   // namespace ns_BSTextureDB_StreamerRequest_char
 
@@ -2122,8 +2122,8 @@ ResourceEntry *Cache::Acquire<lambda_e172693833dabca52a34d69e587c0514>(
       ResourceEntry **slots = static_cast<ResourceEntry **>(
           BSResource_DAP_Allocate(count * unsigned(sizeof(ResourceEntry *))));
       memset(slots, 0, size_t(count) * sizeof(*slots));
-      for (unsigned i = 0; i < TableSize; ++i) {
-        ResourceEntry *const &old = ppTable[i];
+      for (unsigned ui = 0; ui < TableSize; ++ui) {
+        ResourceEntry *const &old = ppTable[ui];
         if (old && old != &BSResource_REntryCache_deadbeef_NiTexture)
           insert(slots, count, old);
       }
@@ -2557,34 +2557,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(Group* self, lambda_29a6501f* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -3807,10 +3807,10 @@ uint32_t Unknown::BSTArray_Add_BSTextureDB(Unknown_Item& amValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
     functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, 24);
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, 24);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (Data() + index) Unknown_Item(static_cast<Unknown_Item&&>(amValue));
-    return index;
+    new (Data() + iindex) Unknown_Item(static_cast<Unknown_Item&&>(amValue));
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTextureDB_48
 
@@ -3869,11 +3869,11 @@ bool ObjectOwner::BSResource_EntryDB_BSTextureDB_DBTraits_CachedGetAt(const void
 {
     ObjectLookup* lookup = reinterpret_cast<ObjectLookup*>(reinterpret_cast<uint8_t*>(this) + 0x180);
     NiObject* object = abAllowFoundIfBusy ? lookup->BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture(arNameID) : lookup->BSResource_REntryCache_AcquireIfAvail_NiTexture(arNameID);
-    bool found = object != 0;
+    bool bresult = object != 0;
     if (arResult.object == object)
         arResult.BSResource_RHandleType_operator_assign_TESDataHandler(0);
     arResult.BSResource_RHandleType_operator_assign_TESDataHandler(object);
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_CachedGetAt
 
@@ -4283,7 +4283,7 @@ int BSResource_EntryDBBase_DemandEntry_BSTextureDB(void* first, const char* apNa
 {
     RefCountedObject* pcurr = nullptr;
     int eaction = 0;
-    int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
+    int eresult = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_TESDataHandler(arResult, apEntry);
     if (eaction == 1) {
         BSFixedString streamName;
@@ -4311,7 +4311,7 @@ int BSResource_EntryDBBase_DemandEntry_BSTextureDB(void* first, const char* apNa
             delete owned;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BSTextureDB
 
@@ -4593,17 +4593,17 @@ extern "C" void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* handle);
 
 extern "C" uint32_t BSResource_EntryDBBase_PollState(void* self, void* arNameID)
 {
-    uint32_t result = BSResource_REntryCache_PollState(reinterpret_cast<uint8_t*>(self) + 0x80);
-    if (result == 0x60000000U) {
+    uint32_t eresult = BSResource_REntryCache_PollState(reinterpret_cast<uint8_t*>(self) + 0x80);
+    if (eresult == 0x60000000U) {
         void* handle;
         void* objPtr = BSResource_SDirectory2_GetReader(&handle);
         bool ok = BSResource_SDirectory2_Exists(*reinterpret_cast<void**>(objPtr), arNameID);
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle);
         if (ok) {
-            result = 0;
+            eresult = 0;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDBBase_PollState
 
@@ -4851,10 +4851,10 @@ void* BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(Pool* pool, uint32_
             } while (_InterlockedCompareExchange(lock, 1, 0) != 0);
         }
         _mm_mfence();
-        PoolNode* node = BSResource_Streamer_PruneHeadProcessed_NiTexture(pool, &freeList);
-        if (node && (uint32_t)(node->key >> 32) <= aPriority) {
-            result = node->value;
-            uint32_t index = (uint32_t)(node - pool->nodes);
+        PoolNode* preq = BSResource_Streamer_PruneHeadProcessed_NiTexture(pool, &freeList);
+        if (preq && (uint32_t)(preq->key >> 32) <= aPriority) {
+            result = preq->value;
+            uint32_t index = (uint32_t)(preq - pool->nodes);
             PoolEntry* entry = &pool->entries[index];
             arArgsResult->id = entry->id;
             arArgsResult->b4 = entry->b4;
@@ -4863,17 +4863,17 @@ void* BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(Pool* pool, uint32_
             arArgsResult->b7 = entry->b7;
             arArgsResult->b8 = entry->b8;
             BSFixedString_operator_assign(&arArgsResult->name, &entry->name);
-            node->value = 0;
-            if (node == pool->cursor) {
-                PoolNode* child = node;
+            preq->value = 0;
+            if (preq == pool->cursor) {
+                PoolNode* child = preq;
                 PoolNode* prev = 0;
-                PoolNode* n = node->left;
+                PoolNode* n = preq->left;
                 if (n) {
                     prev = n;
                     for (PoolNode* r = n->right; r; r = r->right)
                         prev = r;
                 } else {
-                    for (PoolNode* p = (PoolNode*)(node->parentAndColor & ~(uintptr_t)1); p && !prev; ) {
+                    for (PoolNode* p = (PoolNode*)(preq->parentAndColor & ~(uintptr_t)1); p && !prev; ) {
                         if (p->right == child) {
                             prev = p;
                         } else {
@@ -4884,13 +4884,13 @@ void* BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(Pool* pool, uint32_
                 }
                 pool->cursor = prev;
             }
-            BSTIntrusiveRBTree_Remove_NiTexture(node);
-            *node->owner = pool->ownerReset[0];
+            BSTIntrusiveRBTree_Remove_NiTexture(preq);
+            *preq->owner = pool->ownerReset[0];
             PoolNode* old = freeList;
-            node->owner = 0;
+            preq->owner = 0;
             --pool->count;
-            freeList = node;
-            node->left = old;
+            freeList = preq;
+            preq->left = old;
         }
         if (lock) {
             _mm_mfence();
@@ -5035,18 +5035,18 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
     BSFixedString_ctor_2(&cargs.str, pTmp);
     BSFixedString_dtor(&tmp);
 
-    uint32_t minPrio = aPriority ? (aPriority - 1) : 0;
-    uint32_t res = 6;
+    uint32_t popPriority = aPriority ? (aPriority - 1) : 0;
+    uint32_t eresult = 6;
     while (!BSResource_Streamer_Request_NiTexture(kStreamer, apEntry, aPriority, &cargs)) {
-        if (!BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(this, minPrio, true)) {
+        if (!BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(this, popPriority, true)) {
             BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(this, apEntry, &cargs, 0);
-            res = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;
+            eresult = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;
             break;
         }
     }
 
     BSFixedString_dtor(&cargs.str);
-    return res;
+    return eresult;
 }
 
 } // namespace BSResource
@@ -5643,16 +5643,16 @@ static inline bool KeyLess(const TreeNode* a, const TreeNode* b) {
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x22488)
 void SpliceListToTree(Owner* owner, TreeNode** apHead) {
-    TreeNode* node = *apHead;
-    while (node != 0) {
-        TreeNode* next = node->next;
+    TreeNode* preq = *apHead;
+    while (preq != 0) {
+        TreeNode* next = preq->next;
         NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_NiTexture);
-        if (KeyLess(node, curMin.p)) {
-            owner->minNode = node;
+        if (KeyLess(preq, curMin.p)) {
+            owner->minNode = preq;
         }
         TreeNode* inserted;
-        BSTIntrusiveRBTree_Insert_NiTexture(&owner->treeRoot, node, &inserted);
-        node = next;
+        BSTIntrusiveRBTree_Insert_NiTexture(&owner->treeRoot, preq, &inserted);
+        preq = next;
     }
     *apHead = 0;
 }

@@ -618,17 +618,17 @@ struct BSTSmartPointer_IValidateGoalFunctor {
 BSTSmartPointer_IValidateGoalFunctor* BSTSmartPointer_IValidateGoalFunctor::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const BSTSmartPointer_IValidateGoalFunctor& aRhs)
 {
     IValidateGoalFunctor* newObject = aRhs.pPtr;
-    IValidateGoalFunctor* oldObject = pPtr;
-    if (newObject != oldObject)
+    IValidateGoalFunctor* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -646,13 +646,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }

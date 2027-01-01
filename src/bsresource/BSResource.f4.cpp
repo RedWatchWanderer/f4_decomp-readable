@@ -344,10 +344,10 @@ ErrorCode ReplicateAt(const BSFixedString& aSourceNameText, const ID& aTargetNam
 {
     ID id(aSourceNameText.QString());
     SDirectory2::Writer hw = SDirectory2::GetWriter();
-    ErrorCode result = kNotFound;
+    ErrorCode eresult = kNotFound;
     if (SDirectory2::Exists(*hw, id)) {
         SDirectory2::ReplicateTo(hw, aTargetNameID);
-        result = kNone;
+        eresult = kNone;
     } else if (abRescanIfMissing) {
         Info scratch;
         LocationTree locs(apOptionalStart);
@@ -362,9 +362,9 @@ ErrorCode ReplicateAt(const BSFixedString& aSourceNameText, const ID& aTargetNam
             const ID& target;
             SDirectory2::Writer writer;
         } functor(id, aTargetNameID, hw);
-        result = locs.GetInfo(aSourceNameText.QString(), scratch, &functor);
+        eresult = locs.GetInfo(aSourceNameText.QString(), scratch, &functor);
     }
-    return result;
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_ReplicateAt
@@ -514,10 +514,10 @@ template <>
 ErrorCode GlobalLocations::Traverse<TCreateStreamFunctor<BSTSmartPointer<Stream> > >(const char* apPath, TCreateStreamFunctor<BSTSmartPointer<Stream> >& arFunctor)
 {
     BSAutoLock<BSSpinLock> kAutoLock(kLock);
-    ErrorCode eResult = kErrorNotExist;
-    for (Node* pcurr = pHead; pcurr && eResult != kErrorNone; pcurr = pcurr->pNext)
-        eResult = arFunctor(pcurr->pLocation, apPath);
-    return eResult;
+    ErrorCode eresult = kErrorNotExist;
+    for (Node* pcurr = pHead; pcurr && eresult != kErrorNone; pcurr = pcurr->pNext)
+        eresult = arFunctor(pcurr->pLocation, apPath);
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_Stream
@@ -626,8 +626,8 @@ struct GlobalLocations {
 uint32_t GlobalLocations::Traverse(void* apPath, void** arFunctor) {
     LockGuard guard(&Lock);
     uint32_t ok = 1;
-    for (Entry* n = pHead; n && ok; n = n->pNext) {
-        ok = n->pLocation->DoTraversePrefix(apPath, *arFunctor);
+    for (Entry* pcurr = pHead; pcurr && ok; pcurr = pcurr->pNext) {
+        ok = pcurr->pLocation->DoTraversePrefix(apPath, *arFunctor);
     }
     return ok;
 }
@@ -1388,22 +1388,22 @@ struct GlobalLocations
 
 int GlobalLocations::BSResource_GlobalLocations_DoMount()
 {
-	LocationNode** link = &pHead;
+	LocationNode** ppcurr = &pHead;
 	int result = 3;
 	BSAutoLock<BSSpinLock> guard(Lock);
-	for (LocationNode* node = pHead; node; node = *link) {
-		Location* item = node->pLocation;
+	for (LocationNode* pcurr = pHead; pcurr; pcurr = *ppcurr) {
+		Location* item = pcurr->pLocation;
 		if (!item->bMounted) {
 			if (item->Mount() == 0) {
 				item->bMounted = true;
 			} else {
-				*link = node->pNext;
-				node->pNext = pFree;
-				pFree = node;
+				*ppcurr = pcurr->pNext;
+				pcurr->pNext = pFree;
+				pFree = pcurr;
 				continue;
 			}
 		}
-		link = &node->pNext;
+		ppcurr = &pcurr->pNext;
 	}
 	if (pHead)
 		result = 0;
@@ -1609,30 +1609,30 @@ extern "C" Entry* MemoryManager_Allocate(void* a, uint32_t sz, uint32_t align, u
 
 void GlobalLocations::Insert(Location* apLocation, uint32_t auiPriority) {
     BSAutoLock<BSSpinLock> g(Lock);
-    Entry** prev = &pHead;
+    Entry** ppcurr = &pHead;
     Entry* found = 0;
     Entry* cur = pHead;
     while (cur && cur->uiPriority < auiPriority) {
         if (cur->pLocation == apLocation) {
             found = cur;
-            *prev = cur->pNext;
+            *ppcurr = cur->pNext;
         } else {
-            prev = &cur->pNext;
+            ppcurr = &cur->pNext;
         }
-        cur = *prev;
+        cur = *ppcurr;
     }
-    Entry** insertPos = prev;
+    Entry** ppinsertpos = ppcurr;
     if (!found) {
         while (!found) {
-            cur = *prev;
+            cur = *ppcurr;
             if (!cur) {
                 break;
             }
             if (cur->pLocation == apLocation) {
                 found = cur;
-                *prev = cur->pNext;
+                *ppcurr = cur->pNext;
             } else {
-                prev = &cur->pNext;
+                ppcurr = &cur->pNext;
             }
         }
         if (!found) {
@@ -1655,13 +1655,13 @@ void GlobalLocations::Insert(Location* apLocation, uint32_t auiPriority) {
         if (!apLocation->V8()) {
             apLocation->bMounted = 1;
         } else {
-            insertPos = &pPendingMount;
+            ppinsertpos = &pPendingMount;
         }
     }
     found->pLocation = apLocation;
     found->uiPriority = auiPriority;
-    found->pNext = *insertPos;
-    *insertPos = found;
+    found->pNext = *ppinsertpos;
+    *ppinsertpos = found;
 }
 }   // namespace ns_BSResource_GlobalLocations_Insert
 
@@ -1709,7 +1709,7 @@ public:
 // src: PC_PDB_2019 0x141b83860
 void GlobalLocations::Unregister(Location* apLocation)
 {
-    BSAutoLock<BSSpinLock> kAutoLock(kLock);
+    BSAutoLock<BSSpinLock> lock(kLock);
     // Q14: the done flag is tested first in the loop condition (keeps the game's top-tested walk)
     bool bDone = false;
     Entry** ppLink = &pEntries;

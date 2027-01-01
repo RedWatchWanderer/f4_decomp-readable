@@ -270,7 +270,7 @@ bool ModelReferenceEffect::CheckArtReady()
     if (bArtReady)
         return true;
 
-    bool bReady = !spCloneTask && spArtObject3D;
+    bool bresult = !spCloneTask && spArtObject3D;
     if (spCloneTask && spCloneTask->PollAvailableState())
     {
         if (!HasAnimationLoadingTask())
@@ -282,9 +282,9 @@ bool ModelReferenceEffect::CheckArtReady()
             {
                 if (pController)
                 {
-                    float fScale = pController->GetScale();
-                    if (fScale != 1.0f)
-                        spArtObject3D->fScale = fabsf(fScale);
+                    float fscale = pController->GetScale();
+                    if (fscale != 1.0f)
+                        spArtObject3D->fScale = fabsf(fscale);
                 }
                 if (!CreateBackgroundSimpleManager(*spArtObject3D, IO_TASK_PRIORITY_CRITICAL))
                 {
@@ -312,7 +312,7 @@ bool ModelReferenceEffect::CheckArtReady()
                         }
                     }
                     spCloneTask = 0;
-                    bReady = true;
+                    bresult = true;
                 }
             }
         }
@@ -321,16 +321,16 @@ bool ModelReferenceEffect::CheckArtReady()
             if (spArtObject3D)
             {
                 IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(*spArtObject3D, true);
-                bReady = true;
+                bresult = true;
             }
             spCloneTask = 0;
         }
     }
 
-    if (bReady && (!pController || pController->IsReadyForAttach()))
+    if (bresult && (!pController || pController->IsReadyForAttach()))
         FinishArtReady();
     else
-        bReady = false;
-    return bReady;
+        bresult = false;
+    return bresult;
 }
 }   // namespace ns_ModelReferenceEffect_CheckArtReady

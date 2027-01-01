@@ -97,7 +97,7 @@ public:
 // data first if the list has none; returns the count before this one.
 unsigned int ExtraDataList::IncTransCellCount()
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> listLock(ExtraRWLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
     ExtraTransitionCellCount* pCount =
         static_cast<ExtraTransitionCellCount*>(ExtraData.GetExtraData(EXTRA_CELL_TRANSCOUNT));
     if (!pCount)

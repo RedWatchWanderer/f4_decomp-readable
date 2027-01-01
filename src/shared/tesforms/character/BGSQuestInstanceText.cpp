@@ -1022,13 +1022,13 @@ void ReplaceTagsWithText<InstanceDataParserFunc>(BSString& aInOutText, InstanceD
     if (!strchr(aInOutText.QString(), '<'))
         return;
 
-    unsigned int uiBufferSize = static_cast<unsigned int>(aInOutText.QByteLengthWithNull());
-    char* pBuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiBufferSize, 8));
-    strcpy_s(pBuffer, uiBufferSize, aInOutText.QString());
+    unsigned int uibuffsize = static_cast<unsigned int>(aInOutText.QByteLengthWithNull());
+    char* pbuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibuffsize, 8));
+    strcpy_s(pbuffer, uibuffsize, aInOutText.QString());
     aInOutText.Set("", 0);
 
-    char* pText = pBuffer;
-    char* pTagStart = strchr(pBuffer, '<');
+    char* ptext = pbuffer;
+    char* pTagStart = strchr(pbuffer, '<');
     while (pTagStart)
     {
         bool bReplaced = false;
@@ -1036,62 +1036,62 @@ void ReplaceTagsWithText<InstanceDataParserFunc>(BSString& aInOutText, InstanceD
         if (pTagEnd)
         {
             *pTagEnd = 0;
-            char* pMember = strchr(pTagStart, '.');
-            if (pMember && pMember > pTagEnd)
-                pMember = NULL;
-            char* pLabel = strchr(pTagStart, '=');
-            if (pLabel && pLabel > pTagEnd)
-                pLabel = NULL;
-            if (pMember)
-                *pMember++ = 0;
-            if (pLabel)
-                *pLabel++ = 0;
+            char* psubtag = strchr(pTagStart, '.');
+            if (psubtag && psubtag > pTagEnd)
+                psubtag = NULL;
+            char* plabel = strchr(pTagStart, '=');
+            if (plabel && plabel > pTagEnd)
+                plabel = NULL;
+            if (psubtag)
+                *psubtag++ = 0;
+            if (plabel)
+                *plabel++ = 0;
 
-            bool bCapitalize = false;
-            if (pMember)
+            bool bforcecap = false;
+            if (psubtag)
             {
-                char* pCap = strstr(pMember, "Cap");
-                if (pCap)
+                char* pcap = strstr(psubtag, "Cap");
+                if (pcap)
                 {
-                    bCapitalize = true;
-                    *pCap = 0;
+                    bforcecap = true;
+                    *pcap = 0;
                 }
             }
 
-            const char* pswaptext = arReplaceFunc(pTagStart + 1, pMember, pLabel);
+            const char* pswaptext = arReplaceFunc(pTagStart + 1, psubtag, plabel);
             if (pswaptext)
             {
                 *pTagStart = 0;
-                aInOutText += pText;
+                aInOutText += ptext;
                 unsigned int uiStart = 0;
-                if (bCapitalize)
+                if (bforcecap)
                     uiStart = static_cast<unsigned int>(aInOutText.QLength());
                 aInOutText += pswaptext;
-                if (bCapitalize && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                if (bforcecap && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
                     aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
-                pText = pTagEnd + 1;
+                ptext = pTagEnd + 1;
                 bReplaced = true;
             }
             else
             {
                 *pTagEnd = '>';
-                if (pMember)
-                    pMember[-1] = '.';
-                if (pLabel)
-                    pLabel[-1] = '=';
+                if (psubtag)
+                    psubtag[-1] = '.';
+                if (plabel)
+                    plabel[-1] = '=';
             }
         }
         if (!bReplaced)
         {
             *pTagStart = 0;
-            aInOutText += pText;
+            aInOutText += ptext;
             aInOutText += "<";
-            pText = pTagStart + 1;
+            ptext = pTagStart + 1;
         }
-        pTagStart = strchr(pText, '<');
+        pTagStart = strchr(ptext, '<');
     }
-    aInOutText += pText;
-    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
+    aInOutText += ptext;
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
 }
 }   // namespace ns_ReplaceTagsWithText_InstanceDataParserFunc
 
@@ -1250,9 +1250,9 @@ void* InstanceDataParserFunc_operator_call(void* context, const char* name, void
 {
     void* result = 0;
     if (name != 0 && apLabel != 0) {
-        BSFixedString identifier;
-        BSFixedString_ctor_char(&identifier, name);
-        void* key = identifier.pData;
+        BSFixedString tag;
+        BSFixedString_ctor_char(&tag, name);
+        void* key = tag.pData;
         void* prettext;
         bool found = true;
         if (key == AliasTag)
@@ -1265,7 +1265,7 @@ void* InstanceDataParserFunc_operator_call(void* context, const char* name, void
             found = false;
         if (found)
             result = prettext == 0 ? sInvalidTagString_uValue_str : prettext;
-        BSFixedString_dtor(&identifier);
+        BSFixedString_dtor(&tag);
     }
     return result;
 }
@@ -1327,15 +1327,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140576630  bscore/BSTArray.inl:731
@@ -1563,21 +1563,21 @@ typedef BSTArray<BGSLocation::KEYWORD_DATA, BSTArrayHeapAllocator> KeywordDataAr
 template <>
 bool KeywordDataArray::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		if (data) {
 			DestructItems(0, size);
 			size = 0;
 		}
 	} else if (aiNewSize == size) {
-		bResult = true;
+		bres = true;
 	} else if (aiNewSize > capacity) {
 		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BGSLocation::KEYWORD_DATA));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BGSLocation::KEYWORD_DATA));
 		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BGSLocation::KEYWORD_DATA));
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BGSLocation::KEYWORD_DATA));
 		}
-		if (bResult) {
+		if (bres) {
 			ConstructDefaultItems(size, aiNewSize - size);
 		}
 	} else if (aiNewSize < size) {
@@ -1585,10 +1585,10 @@ bool KeywordDataArray::SetSize(uint32_t aiNewSize)
 	} else {
 		ConstructDefaultItems(size, aiNewSize - size);
 	}
-	if (bResult) {
+	if (bres) {
 		size = aiNewSize;
 	}
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BGSQuestInstanceText
 
@@ -1621,27 +1621,27 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
 }
 
 bool __fastcall Array::Resize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
         }
-        if (ok) {
+        if (bres) {
             ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_SetSize
 

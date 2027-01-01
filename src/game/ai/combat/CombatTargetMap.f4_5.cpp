@@ -83,17 +83,17 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* apTargetLocation,
     float fullTurn = DEG_360_CombatTargetMap;
     CombatTargetArc& arc = ArcArray[auiArc];
     const float minimumGap = 0.01f;
-    const float oldStart = arc.Angle.fStart;
-    const float oldEnd = arc.Angle.fEnd;
+    const float foldStart = arc.Angle.fStart;
+    const float foldEnd = arc.Angle.fEnd;
     const CombatTargetArc reservation = {apTargetLocation->Angle, apTargetLocation};
     arc = reservation;
 
     const float fnewStart = arc.Angle.fStart;
-    const float reservedEnd = arc.Angle.fEnd;
-    float leadingWidth = std::fmod(fnewStart - oldStart, fullTurn);
+    const float fnewEnd = arc.Angle.fEnd;
+    float leadingWidth = std::fmod(fnewStart - foldStart, fullTurn);
     if (!(leadingWidth >= 0.0f))
         leadingWidth += fullTurn;
-    float trailingWidth = std::fmod(oldEnd - reservedEnd, fullTurn);
+    float trailingWidth = std::fmod(foldEnd - fnewEnd, fullTurn);
     if (!(trailingWidth >= 0.0f))
         trailingWidth += fullTurn;
 
@@ -105,7 +105,7 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* apTargetLocation,
     else if (trailingWidth > minimumGap)
     {
         const float halfWidth = trailingWidth * 0.5f;
-        float center = std::fmod(reservedEnd + halfWidth, fullTurn);
+        float center = std::fmod(fnewEnd + halfWidth, fullTurn);
         if (!(center >= 0.0f))
             center += fullTurn;
         CombatTargetArc trailingArc;

@@ -280,12 +280,12 @@ static inline bool NearlyOne(float afScale)
 NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
 {
     ScopedMemoryContext context(100);
-    char const* pFilename = GetModelFileName(apRef);
+    char const* pworldFilename = GetModelFileName(apRef);
     NiAVObject* pResult = 0;
     ModelHandle modelHandle;
     if (!bLoadMarkers_uValue_str && apRef && TESObjectREFR_IsMarker(apRef) && apRef->data.pObjectReference->cFormType != LIGH_ID)
     {
-        if (BSModelDB_GetCached(pFilename, &modelHandle))
+        if (BSModelDB_GetCached(pworldFilename, &modelHandle))
         {
             pResult = new BSFadeNode;
             pResult->SetAppCulled(!bShowMarkersGame_uValue_str);
@@ -297,7 +297,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
         bool bsinglepass = false;
         float fThreshold = 0.0f;
         bool bHasMaterial = false;
-        BSMaterialObject* pMaterial = 0;
+        BSMaterialObject* pmaterial = 0;
         TESForm* pBase = apRef ? apRef->data.pObjectReference : 0;
         NiNode* pCached = nullptr;
         if (pBase && pBase->cFormType == STAT_ID)
@@ -305,9 +305,9 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             TESObjectSTAT* pBaseMaterial = static_cast<TESObjectSTAT*>(pBase);
             BGSMaterialObject* pHolder = pBaseMaterial->pMaterialHolder;
             bHasMaterial = pHolder != 0;
-            pMaterial = pHolder ? &pHolder->material : nullptr;
+            pmaterial = pHolder ? &pHolder->material : nullptr;
             fThreshold = pBaseMaterial->fThreshold;
-            if (bHasMaterial && pMaterial && pMaterial->DirectionalData_biSinglePass != 0)
+            if (bHasMaterial && pmaterial && pmaterial->DirectionalData_biSinglePass != 0)
                 bsinglepass = true;
         }
         if (apRef)
@@ -346,7 +346,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
                 NiTransform objtrans;
                 objtrans.m_fScale = 1.0f;
                 TESObjectREFR_GetTransform(apRef, objtrans);
-                BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(pCached, objtrans, pMaterial, fThreshold);
+                BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(pCached, objtrans, pmaterial, fThreshold);
             }
         }
         if (pCached)
@@ -354,7 +354,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             // Release the temporary base handle before returning the cached node.
             {
                 ModelHandle baseModelHandle;
-                if (BSModelDB_GetCached(pFilename, &baseModelHandle))
+                if (BSModelDB_GetCached(pworldFilename, &baseModelHandle))
                 {
                     if (baseModelHandle != ModelHandle() && apRef->pLoadedData)
                         apRef->pLoadedData->HandleList.Add(baseModelHandle);
@@ -373,7 +373,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             args.bUseErrorMarker = true;
             args.bPerformProcess = true;
             args.bLoadTextures = true;
-            if (BSModelDB_Demand_BSResource(pFilename, &modelHandle, &args) == BSResource::EC_NONE)
+            if (BSModelDB_Demand_BSResource(pworldFilename, &modelHandle, &args) == BSResource::EC_NONE)
             {
                 pResult = modelHandle.pEntry ? modelHandle.pEntry->pValue : pCached;
             }
@@ -387,13 +387,13 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
         apRef->pLoadedData->HandleList.Add(modelHandle);
     if (pResult)
     {
-        BSFadeNode* pNode = pResult->IsFadeNode();
-        if (pNode)
+        BSFadeNode* pfn = pResult->IsFadeNode();
+        if (pfn)
         {
             if (TESForm_GetHiResFirstPerson(this))
-                pNode->m_uFlags |= 0x4000000000000ull;
+                pfn->m_uFlags |= 0x4000000000000ull;
             else
-                pNode->m_uFlags &= ~0x4000000000000ull;
+                pfn->m_uFlags &= ~0x4000000000000ull;
         }
     }
     return pResult;

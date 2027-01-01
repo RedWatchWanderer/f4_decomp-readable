@@ -263,11 +263,11 @@ inline void AddHeight(float &top, const NiPoint3 &low, const NiPoint3 &high) {
 void GatherPotentialConnectionsAroundRadiator(
     TESObjectREFR &arRadiator,
     BSTScrapSet<TESObjectREFR *> &arPotentialPoweredSet) {
-  bhkWorld *physics =
+  bhkWorld *pphysicsWorld =
       arRadiator.pParentCell ? TESObjectCELL_GetbhkWorld(arRadiator.pParentCell) : 0;
-  hknpBSWorld *world = physics ? physics->spWorldNP.val() : 0;
+  hknpBSWorld *phkworld = pphysicsWorld ? pphysicsWorld->spWorldNP.val() : 0;
   hknpUniqueBodyIdHitCollector collector;
-  if (world) {
+  if (phkworld) {
     hkVector4f ktop;
     ktop.m_quad = hkVector4f::getZero().m_quad;
     struct {
@@ -281,7 +281,7 @@ void GatherPotentialConnectionsAroundRadiator(
     hknpCapsuleShape *shape =
         new (shapeBuffer) hknpCapsuleShape(hkVector4f::getZero(), ktop, radius);
     shape->setMemorySizeAndFlags(0);
-    bhkWorldReadGuard lock(physics);
+    bhkWorldReadGuard lock(pphysicsWorld);
     hknpClosestPointsQuery query(shape);
     hknpBSCustomCollisionFilter customFilter;
     customFilter.CollideAgainstLayers = 6;
@@ -294,11 +294,11 @@ void GatherPotentialConnectionsAroundRadiator(
     worldTransf.getTranslation().m_quad =
         _mm_and_ps(_mm_mul_ps(arRadiator.data.Location, vBS2HkScaleSC_Workshop),
                    DirectX::g_XMMask3);
-    hknpWorld_getClosestPoints(world, query, worldTransf, &collector);
+    hknpWorld_getClosestPoints(phkworld, query, worldTransf, &collector);
     const hkArray<hknpCollisionResult> &hits = collector.m_hits;
     for (int i = 0; i < hits.getSize(); ++i) {
       const hknpBodyId body = hits[i].m_hitBodyInfo.m_bodyId;
-      TESObjectREFR *pref = TESHavokUtilities_FindBodyIdRef(*world, body);
+      TESObjectREFR *pref = TESHavokUtilities_FindBodyIdRef(*phkworld, body);
       if (pref && PowerUtils_ItemIsPowerReceiver(*pref))
         BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&arPotentialPoweredSet, pref, pref);
     }

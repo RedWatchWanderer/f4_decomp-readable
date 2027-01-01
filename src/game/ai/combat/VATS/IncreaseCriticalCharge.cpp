@@ -203,12 +203,12 @@ namespace
     void IncreaseCriticalCharge()
     {
         BGSObjectInstanceT<TESObjectWEAP> weapon(GetPlayerWeapon().pObject ? GetPlayerWeapon() : pPlayer_2->GetUnarmedWeapon());
-        float freward = GamePlayFormulas::CalculateVATSCriticalChargeReward(*pPlayer_2, weapon);
+        float fcritAdjust = GamePlayFormulas::CalculateVATSCriticalChargeReward(*pPlayer_2, weapon);
         float ffillCrit = 0.0f;
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModVATSCriticalFillChance, pPlayer_2, &weapon, &pPlayer_2, &ffillCrit);
         float foldCharge = pPlayer_2->fVATSCriticalCharge;
         uint32_t uiOldCount = pPlayer_2->uiVATSCriticalCount;
-        IncreaseCriticalCharge_float(freward, ffillCrit > 0.0f);
+        IncreaseCriticalCharge_float(fcritAdjust, ffillCrit > 0.0f);
         if (ffillCrit > 0.0f && (pPlayer_2->fVATSCriticalCharge > foldCharge || pPlayer_2->uiVATSCriticalCount > uiOldCount))
             SendHUDMessage::ShowVATSCritBarFilledAnimation();
     }

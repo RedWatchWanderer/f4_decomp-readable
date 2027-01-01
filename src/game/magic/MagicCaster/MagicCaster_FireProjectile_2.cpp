@@ -281,9 +281,9 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
         apPickData->npResult.m_normal.getComponent(2).getReal();
   }
   if (IsDualCasting()) {
-    EffectSetting *effect = MagicItem_GetAVEffect(data.pSpell);
-    if (effect && !EffectSetting_IsProjectileScaleOverridden(effect))
-      data.fScale = effect->fDualCastScale;
+    EffectSetting *pavEffect = MagicItem_GetAVEffect(data.pSpell);
+    if (pavEffect && !EffectSetting_IsProjectileScaleOverridden(pavEffect))
+      data.fScale = pavEffect->fDualCastScale;
   }
   Actor *pcaster = GetCasterActor();
   if (IsDualCasting() && pCurrentSpell && pcaster)

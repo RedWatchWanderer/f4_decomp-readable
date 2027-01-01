@@ -169,10 +169,10 @@ void PreloadCellsOnPath(Walker* apQueryPathFollowing, RegionSet** aspSolution, S
     } else if ((*aspRequest)->GetType() == PathingRequestFlyLand_GetClassType()) {
         PreloadCellAtLocation(&(*aspRequest)->thirdPoint, &spdummy.cells);
     }
-    for (uint32_t index = 0; index < spdummy.cells.base.size; ++index) {
+    for (uint32_t i = 0; i < spdummy.cells.base.size; ++i) {
         spdummy.file = 0;
         const CellKey* keys = static_cast<const CellKey*>(spdummy.cells.allocator.data);
-        BGSCombinedCellGeometryDB_RequestPreload(apWorldSpace->iFormID, keys[index].cellX, keys[index].cellY, apWorldSpace, &spdummy.file, 5);
+        BGSCombinedCellGeometryDB_RequestPreload(apWorldSpace->iFormID, keys[i].cellX, keys[i].cellY, apWorldSpace, &spdummy.file, 5);
         if (spdummy.file) {
             spdummy.file->DecRef();
         }

@@ -200,7 +200,7 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* apBuffer) {
     }
 
     if (apBuffer->HasChangeFlag(29)) {
-        uint32_t uiStart = apBuffer->StartVariableSizedValue();
+        uint32_t uipos = apBuffer->StartVariableSizedValue();
         uint32_t uiCount = 0;
         for (ObjectiveConstIterator kIt = m_listObjectives.begin(), kEnd = m_listObjectives.end(); kIt != kEnd; ++kIt) {
             BGSQuestObjective* pObj = *kIt;
@@ -212,7 +212,7 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* apBuffer) {
                 ++uiCount;
             }
         }
-        apBuffer->SaveVariableSizedValue(uiCount, uiStart);
+        apBuffer->SaveVariableSizedValue(uiCount, uipos);
     }
 
     if (apBuffer->HasChangeFlag(28)) {

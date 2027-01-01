@@ -571,9 +571,9 @@ template<> template<>
 void BSTArray<EquippedItem,BSScrapArrayAllocator>::ConstructItems<const EquippedItem&>(
     unsigned aiStartIndex, unsigned aiCount, const EquippedItem& aP0)
 {
-    EquippedItem* next = static_cast<EquippedItem*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) EquippedItem(aP0);
+    EquippedItem* ploc = static_cast<EquippedItem*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) EquippedItem(aP0);
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructItems_EquippedItem
 
@@ -603,9 +603,9 @@ template<> template<>
 void BSTArray<EquippedWeapon,BSScrapArrayAllocator>::ConstructItems<const EquippedWeapon&>(
     unsigned aiStartIndex, unsigned aiCount, const EquippedWeapon& aP0)
 {
-    EquippedWeapon* next = static_cast<EquippedWeapon*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) EquippedWeapon(aP0);
+    EquippedWeapon* ploc = static_cast<EquippedWeapon*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) EquippedWeapon(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_EquippedWeapon
 
@@ -3643,9 +3643,9 @@ namespace BSCRC32
 template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
-    unsigned int oldCapacity = m_uiCapacity;
+    unsigned int uioldsize = m_uiCapacity;
     entry_type* pOldTable = pTable;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 256;
+    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 256;
     entry_type* pNewTable = Buffer;
     m_uiCapacity = newCapacity;
     m_uiUnk08 = newCapacity;
@@ -3659,11 +3659,11 @@ void BSTScatterTableBase<Traits>::Rehash()
             (pEntry++)->next = nullptr;
     }
 
-    if (pOldTable != nullptr && oldCapacity != 0)
+    if (pOldTable != nullptr && uioldsize != 0)
     {
         do
         {
-            --oldCapacity;
+            --uioldsize;
             if (pOldTable->next != nullptr)
             {
                 unsigned int hash;
@@ -3671,7 +3671,7 @@ void BSTScatterTableBase<Traits>::Rehash()
                 this->SetAt(pTable, hash, pOldTable);
             }
             ++pOldTable;
-        } while (oldCapacity != 0);
+        } while (uioldsize != 0);
     }
 }
 

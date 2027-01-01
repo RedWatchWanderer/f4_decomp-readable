@@ -583,9 +583,9 @@ bool BGSSoundKeywordMapping::Load(TESFile* apFile)
         case 'LMBO':
         case 'TLBO':
             {
-                void* objectTemplate = GetObjectTemplate();
-                if (objectTemplate)
-                    BGSMod_Template_Items_Load(objectTemplate, apFile);
+                void* ptemplate = GetObjectTemplate();
+                if (ptemplate)
+                    BGSMod_Template_Items_Load(ptemplate, apFile);
             }
             break;
         case 'DAMV':
@@ -1486,13 +1486,13 @@ bool TESFile::GetChunkDataStructStream(T& aStruct)
     BSStreamer_ScrapAllocator_Allocate(&buffer);
     buffer.pLoc = static_cast<uint8_t*>(buffer.BufferA);
     buffer.usVersion = m_currentform_sFormVersion;
-    bool ok = GetChunkData(buffer.BufferA, buffer.uiSize);
-    if (ok) {
+    bool bres = GetChunkData(buffer.BufferA, buffer.uiSize);
+    if (bres) {
         buffer.Read(&aStruct.uiReverbClass);
         buffer.Read(&aStruct.uiDescriptorFormID);
     }
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return ok;
+    return bres;
 }
 
 template bool TESFile::GetChunkDataStructStream<BGSSoundKeywordMapping::ReverbMapTESFileHelper>(BGSSoundKeywordMapping::ReverbMapTESFileHelper&);
@@ -1566,17 +1566,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_BGSSoundKeywordMapping(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1679,16 +1679,16 @@ bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1728,13 +1728,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Item == *aKey) {
                     result = true;
@@ -1746,18 +1746,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundKeywordMapping(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -2692,24 +2692,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping_2(BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* result = NULL;
+    BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping_2
 
@@ -3162,24 +3162,24 @@ void BSTScatterTableBase_Rehash_uint_BGSSoundDescriptorForm(unsigned char* table
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -3233,19 +3233,19 @@ void BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(Table_BSTScatterTableBase
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

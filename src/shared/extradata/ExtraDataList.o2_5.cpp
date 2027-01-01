@@ -67,7 +67,7 @@ TESNPC* ExtraDataList::GetOwnerAsNPC() const
     TESNPC* pNPC = nullptr;
     const ExtraOwnership* pExtra = static_cast<const ExtraOwnership*>(ExtraDataList_GetExtraData(this, kExtraData_Ownership));
     if (pExtra) {
-        TESForm* pOwner = pExtra->pOwner;
+        TESForm* pownerForm = pExtra->pOwner;
         Actor* pActor = nullptr;
         if (pExtra->uiOwnerActorID) {
             pActor = FormCast<Actor, kFormType_ACHR>(TESForm::GetFormByNumericID(pExtra->uiOwnerActorID));
@@ -75,7 +75,7 @@ TESNPC* ExtraDataList::GetOwnerAsNPC() const
         if (pActor) {
             pNPC = pActor->GetNPC();
         } else {
-            pNPC = FormCast<TESNPC, kFormType_NPC>(pOwner);
+            pNPC = FormCast<TESNPC, kFormType_NPC>(pownerForm);
         }
     }
     return pNPC;

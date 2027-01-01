@@ -190,7 +190,7 @@ public:
 // src: PC_PDB_2019 0x1409b6040
 float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor& arTarget, TESObjectREFR& arAlternateTarget, const CombatRange& arRange)
 {
-    float fResult = -FLT_MAX;
+    float fresult = -FLT_MAX;
     Actor* pAlternateActor = arAlternateTarget.cFormType == ACHR_ID ? reinterpret_cast<Actor*>(&arAlternateTarget) : 0; // kFormType // Q14: the alternate target viewed as an actor, kept for the bytes (the PDB lists no such local)
     if (pAlternateActor != 0)
         goto Done;
@@ -210,8 +210,8 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
         BGSDestructibleObjectForm* pDestructionForm = BGSDestructibleObjectForm::GetDestructionForm(arAlternateTarget.data.pObjectReference);
         if (pDestructionForm->pData != 0 && (pDestructionForm->pData->cFlags & 0x80) > 0)
         {
-            float fTargetDistanceSquared = CombatUtilities::CalculateDistanceSquared(&arTarget, arAlternateTarget.data.Location);
-            if (fTargetDistanceSquared < fCombatAlternateTargetSearchDistance.Float() * fCombatAlternateTargetSearchDistance.Float())
+            float ftargetDistanceSquared = CombatUtilities::CalculateDistanceSquared(&arTarget, arAlternateTarget.data.Location);
+            if (ftargetDistanceSquared < fCombatAlternateTargetSearchDistance.Float() * fCombatAlternateTargetSearchDistance.Float())
             {
                 if (arActor.CanAimAtPoint(arAlternateTarget.data.Location, DEG_45_CombatTacticalUtilities))
                 {
@@ -223,26 +223,26 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
                         float fDPS = arActor.GetDamagePerSecond(0);
                         if (BGSDestructibleObjectForm::CalculateDangerousExplosionResults(arAlternateTarget, fDPS, fCombatAlternateTargetAttackTime.Float(), explosionArray))
                         {
-                            float fDistance = sqrtf(fTargetDistanceSquared);
+                            float fDistance = sqrtf(ftargetDistanceSquared);
                             float fExplosionDamage = 0.0f;
                             float fTargetDPS = arActor.GetDamagePerSecond(&arTarget);
                             for (auto& arTuple : explosionArray)
                             {
                                 BGSExplosion* pExplosion = arTuple.First;
                                 float fBaseDamage = pExplosion->Data.fDamage; // Q14: the explosion base damage, kept for the bytes (the PDB lists no such local)
-                                float fDamage = CombatFormulas::CalcExplosionPower(pExplosion->Data.fInnerRadius, pExplosion->Data.fOuterRadius, fDistance) * fBaseDamage;
+                                float fdamage = CombatFormulas::CalcExplosionPower(pExplosion->Data.fInnerRadius, pExplosion->Data.fOuterRadius, fDistance) * fBaseDamage;
                                 float fResistedDamage;
-                                if (fDamage > 0.0f)
+                                if (fdamage > 0.0f)
                                 {
                                     ActorValueInfo* pDamageResistance = ActorValue::QInstance().pDAMAGE_RESISTANCE; // Q14: the damage resistance info, kept for the bytes (the PDB lists no such local)
-                                    fResistedDamage = CombatFormulas::CalcResistedPercentage(*pDamageResistance, fDamage, arTarget.GetArmorRating()) * fDamage;
+                                    fResistedDamage = CombatFormulas::CalcResistedPercentage(*pDamageResistance, fdamage, arTarget.GetArmorRating()) * fdamage;
                                 }
                                 else
                                     fResistedDamage = 0.0f;
                                 fExplosionDamage += fResistedDamage;
                                 float fCandidate = fExplosionDamage / arTuple.Second - fCombatAlternateTargetDPSMult.Float() * fTargetDPS;
-                                if (fResult <= fCandidate)
-                                    fResult = fCandidate;
+                                if (fresult <= fCandidate)
+                                    fresult = fCandidate;
                             }
                         }
                     }
@@ -250,7 +250,7 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
             }
         }
     }
-    if (fResult > 0.0f)
+    if (fresult > 0.0f)
         goto Done;
 
     bool bActorInGameFlag = ((arActor.sInGameFormFlags >> 5) & 1) != 0; // Q14: the actor in-game flag bit, kept for the bytes (the PDB lists no such local)
@@ -268,11 +268,11 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
         {
             BGSAttractionRule* pattractionRule = BGSKeyword::GetAttractionRuleForKeyword(pattractionKeyword);
             if (pattractionRule != 0 && pattractionRule->Data_bCombatTarget != 0 && arAlternateTarget.IsAnOwner(&arTarget, true, true))
-                fResult = 1.0f - factorDistanceSquared / (fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float());
+                fresult = 1.0f - factorDistanceSquared / (fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float());
         }
     }
 Done:
-    return fResult;
+    return fresult;
 }
 }   // namespace ns_CombatTacticalUtilities_CalculateAlternateTargetDPS
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -541,11 +541,11 @@ public:
 
 BSContainer::ForEachResult lambda_be87cff8af2b271e3c28f2b28210baab::operator()(Actor* apMember) const
 {
-    CombatController* pCombatController = apMember->pCombatController;  // Q14: taken before the distance, kept for the bytes (the PDB lists no such local); 492 B with it (exact), 492 B without it, 23 bytes differ
+    CombatController* pmemberCombatController = apMember->pCombatController;  // Q14: taken before the distance, kept for the bytes (the PDB lists no such local); 492 B with it (exact), 492 B without it, 23 bytes differ
     float fdistanceSquared = CombatUtilities::CalculateDistanceSquared(&arActor, apMember);
-    if (pCombatController && fdistanceSquared < fmaxDistanceSquared)
+    if (pmemberCombatController && fdistanceSquared < fmaxDistanceSquared)
     {
-        BSAutoLock<BSSpinLock> guard(pCombatController->Lock);
+        BSAutoLock<BSSpinLock> guard(pmemberCombatController->Lock);
         if (CombatTacticalUtilities::CheckPartner(arActor, *apMember, aFlags))
         {
             float fScore = fmaxDistanceSquared / fdistanceSquared;

@@ -757,9 +757,9 @@ void CombatSharedPathT<CombatCoveredPath>::SaveGame(BGSSaveGameBuffer* apSaveGam
     CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath.m_pObject);
     CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest.m_pObject);
     const BSTArray<ActorHandle>* partners = &PartnerArray;
-    const uint32_t count = partners ? PartnerArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i)
+    const uint32_t saveGameArrayCount = partners ? PartnerArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         SaveActor(apSaveGameBuffer, (*partners)[i]);
     apSaveGameBuffer->SaveDataEndian(&eInternalState, 4, 4, 0);
     InternalFlags.SaveGame(apSaveGameBuffer);
@@ -1054,9 +1054,9 @@ void CombatSharedPathT<CombatPath>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
     CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath.m_pObject);
     CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest.m_pObject);
     const BSTArray<ActorHandle>* partners = &PartnerArray;
-    const uint32_t count = partners ? PartnerArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i)
+    const uint32_t saveGameArrayCount = partners ? PartnerArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         SaveActor(apSaveGameBuffer, (*partners)[i]);
     apSaveGameBuffer->SaveDataEndian(&eInternalState, 4, 4, 0);
     InternalFlags.SaveGame(apSaveGameBuffer);

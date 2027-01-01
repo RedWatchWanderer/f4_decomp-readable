@@ -1066,10 +1066,10 @@ private:
 // the number of segments set up.
 unsigned int VatsEffectControl::SetupVatsFlags(VatsEffectTarget& arTarget, bool bVatsEnabled)
 {
-    unsigned int uiSegments = 0;
+    unsigned int uidrawCount = 0;
 
-    for (uint32_t uiIndex = 0; uiIndex < arTarget.Objects.GetSize(); ++uiIndex) {
-        NiAVObject*& spObject = arTarget.Objects[uiIndex];
+    for (uint32_t i = 0; i < arTarget.Objects.GetSize(); ++i) {
+        NiAVObject*& spObject = arTarget.Objects[i];
         if (!spObject)
             continue;
 
@@ -1080,12 +1080,12 @@ unsigned int VatsEffectControl::SetupVatsFlags(VatsEffectTarget& arTarget, bool 
         BSShaderUtil_ClearRenderPasses(spObject);
 
         if (bVatsEnabled)
-            uiSegments += VatsEffectControl_EnableVatsSegments(arTarget, *spObject);
+            uidrawCount += VatsEffectControl_EnableVatsSegments(arTarget, *spObject);
         else
-            uiSegments += VatsEffectControl_RestoreOriginalSegments(arTarget);
+            uidrawCount += VatsEffectControl_RestoreOriginalSegments(arTarget);
     }
 
-    return uiSegments;
+    return uidrawCount;
 }
 }   // namespace ns_VatsEffectControl_SetupVatsFlags
 
@@ -1305,19 +1305,19 @@ void RegisterRecurse(NiAVObject* apObj, bool aAllowEffectShaderHighlight) {
 
     if (pnode && pnode->GetRTTI() != &BGSDecalNode_ms_RTTI && !(pnode->m_kName == strLimbNodeName)) {
         for (unsigned int i = 0; i < pnode->m_kChildren.m_usESize; ++i) {
-            NiAVObject* pChild = pnode->m_kChildren.m_pBase[i];
-            if (pChild) {
-                RegisterRecurse(pChild, bAllow);
+            NiAVObject* pchild = pnode->m_kChildren.m_pBase[i];
+            if (pchild) {
+                RegisterRecurse(pchild, bAllow);
             }
         }
         return;
     }
 
     if (pgeom) {
-        bool bPrev = BSShaderManager_St_bEffectShaderVATSHighlight;
+        bool savedfxhighlightstate = BSShaderManager_St_bEffectShaderVATSHighlight;
         BSShaderManager_St_bEffectShaderVATSHighlight = bAllow;
         spAccumulator->RegisterObject(pgeom);
-        BSShaderManager_St_bEffectShaderVATSHighlight = bPrev;
+        BSShaderManager_St_bEffectShaderVATSHighlight = savedfxhighlightstate;
     }
 }
 }
@@ -1760,13 +1760,13 @@ uint32_t GetMaxSegmentCount_VatsEffectTarget(VatsEffectTarget* collection)
             void** array = (collection->flags & 0x80000000u)
                 ? &collection->items
                 : static_cast<void**>(collection->items);
-            void* element = array[i];
+            void* pobject = array[i];
 
             uint32_t value = 0;
-            if (element != 0)
+            if (pobject != 0)
             {
                 uint32_t* valueSlot = &value;
-                BSVisit_TraverseScenegraphGeometries_lambda_a800e53e(element, &valueSlot);
+                BSVisit_TraverseScenegraphGeometries_lambda_a800e53e(pobject, &valueSlot);
             }
 
             uint32_t candidate = value;
@@ -2458,11 +2458,11 @@ struct ObjectPointerArray {
 uint32_t BSTArray_Add_BSGeometrySegmentData(ObjectPointerArray* array, BSGeometrySegmentData* aP0)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.uiAllocSize,
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.uiAllocSize,
                                                   sizeof(NiPointer_BSGeometrySegmentData));
-    if (index != uint32_t(-1))
-        new (array->allocator.pBuffer + index) NiPointer_BSGeometrySegmentData(aP0);
-    return index;
+    if (iindex != uint32_t(-1))
+        new (array->allocator.pBuffer + iindex) NiPointer_BSGeometrySegmentData(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSGeometrySegmentData
 
@@ -3143,15 +3143,15 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<VatsLambda>(NiAVOb
         }
         else
         {
-            NiNode* pNode = apAVObject->IsNode();
-            if (pNode)
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode)
             {
-                unsigned int icount = pNode->usChildCount;
+                unsigned int icount = pnode->usChildCount;
                 for (unsigned int i = 0; i < icount; ++i)
                 {
                     if (econtrol == BSVisit::STOP)
                         break;
-                    NiAVObject* pChild = pNode->ppChildren[i];
+                    NiAVObject* pChild = pnode->ppChildren[i];
                     econtrol = TraverseScenegraphGeometries(pChild, visitor);
                 }
             }
@@ -3275,23 +3275,23 @@ struct SegmentCollectorVisitor {
 
 BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(NiAVObject* apAVObject, const SegmentCollectorVisitor& visitor)
 {
-    BSVisitControl result = BSVisitControl_Continue;
+    BSVisitControl econtrol = BSVisitControl_Continue;
     if (apAVObject) {
-        BSGeometry* geometry = apAVObject->IsGeometry();
-        if (geometry) {
-            result = visitor(geometry);
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom) {
+            econtrol = visitor(pgeom);
         } else {
-            NiNode* node = apAVObject->IsNode();
-            if (node) {
-                uint32_t icount = node->childCount;
-                for (uint32_t i = 0; i < icount && result != BSVisitControl_Stop; ++i) {
-                    NiAVObject* child = node->GetAt(i);
-                    result = BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(child, visitor);
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode) {
+                uint32_t icount = pnode->childCount;
+                for (uint32_t i = 0; i < icount && econtrol != BSVisitControl_Stop; ++i) {
+                    NiAVObject* child = pnode->GetAt(i);
+                    econtrol = BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33
 
@@ -3327,21 +3327,21 @@ int VatsEffectControl_lambda_ae99e279_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = VatsEffectControl_lambda_ae99e279_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = VatsEffectControl_lambda_ae99e279_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_ae99e279
 
@@ -3377,21 +3377,21 @@ int VatsEffectControl_lambda_9371c7c0_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = VatsEffectControl_lambda_9371c7c0_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = VatsEffectControl_lambda_9371c7c0_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0
 
@@ -4276,11 +4276,11 @@ uint32_t VatsEffectTargetPtrArray::Add(const VatsEffectTargetPtr& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(VatsEffectTargetPtr));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<VatsEffectTargetPtr*>(data)[index]) VatsEffectTargetPtr(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(VatsEffectTargetPtr));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<VatsEffectTargetPtr*>(data)[iindex]) VatsEffectTargetPtr(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_VatsEffectTarget
 
@@ -4345,14 +4345,14 @@ template <class T, class Allocator>
 unsigned int BSTArray<T, Allocator>::Add(const T& aValue)
 {
     BSTArrayAllocatorFunctor<Allocator> functor(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(functor, GetCount(), sizeof(T));
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = BSTArrayBase::AddUninitialized(functor, GetCount(), sizeof(T));
+    if (iindex != 0xFFFFFFFF)
     {
-        T* pItem = &static_cast<T*>(GetData())[index];
+        T* pItem = &static_cast<T*>(GetData())[iindex];
         if (pItem)
             *pItem = aValue;
     }
-    return index;
+    return iindex;
 }
 
 template class BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32> >;

@@ -456,12 +456,12 @@ void BSTempEffectGeometryDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
     apSaveGameBuffer->SaveData(&dir, sizeof(dir));
     apSaveGameBuffer->SaveData(&file, sizeof(file));
     apSaveGameBuffer->SaveData(&ext, sizeof(ext));
-    NiTexture *texture = hBaseTexture->Data;
+    NiTexture *ptexture = hBaseTexture->Data;
     unsigned loadLevel = NiTexture::QLoadLevel();
     apSaveGameBuffer->SaveData(&loadLevel, sizeof(loadLevel));
-    bool isSRGB = texture->m_bIsSRGB != 0;
+    bool isSRGB = ptexture->m_bIsSRGB != 0;
     apSaveGameBuffer->SaveData(&isSRGB, sizeof(isSRGB));
-    bool isCubeMap = BSGraphics_gRenderer.IsTextureCubeMap(texture);
+    bool isCubeMap = BSGraphics_gRenderer.IsTextureCubeMap(ptexture);
     apSaveGameBuffer->SaveData(&isCubeMap, sizeof(isCubeMap));
   }
   BSSaveGameAVObject(apSaveGameBuffer, spGeometry, true, true, 0);

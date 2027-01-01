@@ -541,16 +541,16 @@ void TESQuest::FinishedLoadingQuestReferences()
                             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hcreateat, spcreateat);
                             RefHandle hnewref = BSUntypedPointerHandle_21_5_hNull;
                             if (spcreateat && !IsTemporary(spcreateat)) {
-                                TESBoundObject* pobject = BGSRefAlias_QCreateObject(prefalias);
-                                if (pobject->cFormType == LVLI_ID ||
-                                    pobject->cFormType == LVLN_ID)
-                                    pobject = spref->data.pObjectReference;
-                                if (pobject) {
+                                TESBoundObject* pcreateobj = BGSRefAlias_QCreateObject(prefalias);
+                                if (pcreateobj->cFormType == LVLI_ID ||
+                                    pcreateobj->cFormType == LVLN_ID)
+                                    pcreateobj = spref->data.pObjectReference;
+                                if (pcreateobj) {
                                     BSExtraData* pmodextra = GetExtraList(spref)->UnlinkExtra(0x35);
                                     bool bdisabled = palias->IsInitiallyDisabled();
                                     TESObjectCELL* pcell = spcreateat->pParentCell;
                                     TESWorldSpace* pworld = TESObjectREFR_GetWorldSpace(spcreateat);
-                                    NEW_REFR_DATA refData(spcreateat->data.Location, spcreateat->data.Angle, pobject, pcell, pworld);
+                                    NEW_REFR_DATA refData(spcreateat->data.Location, spcreateat->data.Angle, pcreateobj, pcell, pworld);
                                     refData.bClearStillLoadingFlag = false;
                                     refData.bInitiallyDisabled = bdisabled;
                                     refData.pModExtra = static_cast<BGSObjectInstanceExtra*>(pmodextra);
@@ -575,14 +575,14 @@ void TESQuest::FinishedLoadingQuestReferences()
                                         ModelLoader_QueueReference(GetModelLoader(), spnewref,
                                                       TES_GetCellPriority(tes_2, spnewref->pParentCell, 0), false);
                                 }
-                                ExtraTextDisplayData* ptextdata = ExtraDataList_UnlinkTextData(GetExtraList(spref));
-                                if (ptextdata) {
+                                ExtraTextDisplayData* ptextextra = ExtraDataList_UnlinkTextData(GetExtraList(spref));
+                                if (ptextextra) {
                                     ExtraTextDisplayData* pnewtextextra = ExtraDataList_GetTextData(GetExtraList(spnewref));
                                     if (!pnewtextextra) {
-                                        GetExtraList(spnewref)->AddExtra(ptextdata);
+                                        GetExtraList(spnewref)->AddExtra(ptextextra);
                                     } else {
-                                        ExtraTextDisplayData_SetCustomName_ExtraDataObjects(pnewtextextra, *ptextdata);
-                                        delete ptextdata;
+                                        ExtraTextDisplayData_SetCustomName_ExtraDataObjects(pnewtextextra, *ptextextra);
+                                        delete ptextextra;
                                     }
                                 }
                                 BGSRefAlias_ApplyToRef(prefalias, hnewref, true);

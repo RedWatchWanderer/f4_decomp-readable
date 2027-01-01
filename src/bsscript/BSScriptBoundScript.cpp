@@ -702,30 +702,30 @@ public:
 bool BoundScript::operator==(const BoundScript& arOther) const
 {
     bool skipValues = false;
-    bool equal = sType.pData == arOther.sType.pData && uiPropertyCount == arOther.uiPropertyCount;
-    if (equal && eDiffType != arOther.eDiffType) {
-        equal = eDiffType != TypeOnly && arOther.eDiffType != TypeOnly;
-    } else if (equal && eDiffType == TypeOnly) {
+    bool bretVal = sType.pData == arOther.sType.pData && uiPropertyCount == arOther.uiPropertyCount;
+    if (bretVal && eDiffType != arOther.eDiffType) {
+        bretVal = eDiffType != TypeOnly && arOther.eDiffType != TypeOnly;
+    } else if (bretVal && eDiffType == TypeOnly) {
         skipValues = true;
     }
 
     if (!skipValues) {
         const unsigned uicount = uiPropertyCount;
-        for (unsigned i = 0; equal && i < uicount; ++i) {
-            bool found = false;
-            const PropertySetting& property = properties()[i];
-            for (unsigned j = 0; !found && j < uicount; ++j) {
+        for (unsigned ui = 0; bretVal && ui < uicount; ++ui) {
+            bool bfound = false;
+            const PropertySetting& property = properties()[ui];
+            for (unsigned j = 0; !bfound && j < uicount; ++j) {
                 const PropertySetting& other = arOther.properties()[j];
                 if (property.name.pData == other.name.pData) {
-                    found = true;
-                    equal = property.value == other.value;
+                    bfound = true;
+                    bretVal = property.value == other.value;
                 }
             }
-            if (!found)
-                equal = false;
+            if (!bfound)
+                bretVal = false;
         }
     }
-    return equal;
+    return bretVal;
 }
 }
 }   // namespace ns_BSScript_BoundScript_operator_eq
@@ -837,21 +837,21 @@ unsigned char BoundScript::ReplaceProperty(unsigned int auiPropToReplaceIndex, v
     bool value10 = ((unsigned int)auiPropToReplaceIndex < ((unsigned int)((unsigned int)m10 >> 3)));
     if (value10 != 0)
     {
-        Object2* sub = (Object2*)((uint8_t*)this + (((unsigned __int64)(unsigned int)auiPropToReplaceIndex) << 5));
-        BSFixedString_operator_assign(&sub->m18, asNewPropName, asNewPropName, aNewPropValue);
-        int value3 = sub->m20;
-        sub->m20 = aNewPropValue->m0;
+        Object2* rproperty = (Object2*)((uint8_t*)this + (((unsigned __int64)(unsigned int)auiPropToReplaceIndex) << 5));
+        BSFixedString_operator_assign(&rproperty->m18, asNewPropName, asNewPropName, aNewPropValue);
+        int value3 = rproperty->m20;
+        rproperty->m20 = aNewPropValue->m0;
         int value4 = aNewPropValue->m2;
         aNewPropValue->m0 = value3;
-        int value5 = sub->m22;
-        sub->m22 = value4;
+        int value5 = rproperty->m22;
+        rproperty->m22 = value4;
         aNewPropValue->m2 = value5;
         void* value6 = (&aNewPropValue->m8)[0];
-        aNewPropValue->m8 = sub->m28;
-        sub->m28 = value6;
+        aNewPropValue->m8 = rproperty->m28;
+        rproperty->m28 = value6;
         void* value8 = aNewPropValue->m10;
-        aNewPropValue->m10 = (&sub->m30)[0];
-        sub->m30 = value8;
+        aNewPropValue->m10 = (&rproperty->m30)[0];
+        rproperty->m30 = value8;
     }
     BSScript_BoundScript_SimpleValue_DestructValue(aNewPropValue);
     return value10;
@@ -901,8 +901,8 @@ struct NamedEntryList
 
 void NamedEntryList::Clear()
 {
-    uint32_t n = count;
-    for (uint32_t i = 0; i < n; ++i)
+    uint32_t uicount = count;
+    for (uint32_t i = 0; i < uicount; ++i)
         entries[i].~NamedEntry();
     count = 0;
 }
@@ -1014,13 +1014,13 @@ void BSScript_BoundScript_GetProperties(Source* source, Target* arOutput, bool c
         arOutput->array.unk0c = arOutput->array.count;
     }
 
-    uint32_t count = source->count >> 3;
-    if (count != 0)
+    uint32_t uicount = source->count >> 3;
+    if (uicount != 0)
     {
         TargetArray* array = &arOutput->array;
         NoOpFunctor functor;
         KeyLocal key;
-        for (uint32_t i = 0; i < count; ++i)
+        for (uint32_t i = 0; i < uicount; ++i)
         {
             SourceElement* element = &source->elements[i];
             BSCRC32_GenerateCRC_uint64(&key.hash, element->text, 0);
@@ -1067,16 +1067,16 @@ EntryList* BSScript_BoundScript_ctor(EntryList* self, const void* source, uint32
     self->count = count;
 
     if (copyFrom) {
-        for (uint32_t i = 0; i < self->count; ++i) {
-            Record* record = &self->records[i];
+        for (uint32_t uiprop = 0; uiprop < self->count; ++uiprop) {
+            Record* record = &self->records[uiprop];
             if (record) {
-                BSFixedString_ctor_2(record, &copyFrom[i]);
-                BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(&record->kind, &copyFrom[i].kind);
+                BSFixedString_ctor_2(record, &copyFrom[uiprop]);
+                BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(&record->kind, &copyFrom[uiprop].kind);
             }
         }
     } else {
-        for (uint32_t i = 0; i < self->count; ++i) {
-            Record* record = &self->records[i];
+        for (uint32_t uiprop = 0; uiprop < self->count; ++uiprop) {
+            Record* record = &self->records[uiprop];
             if (record) {
                 BSFixedString_ctor(record);
                 record->kind = 0x10000;
@@ -1252,8 +1252,8 @@ uint32_t CountScriptEntryMatches(const BSScript_MergedBoundScript* tables)
     }
 
     if (tables->pkParentScript) {
-        for (uint32_t index = 0; index < (tables->pkParentScript->unitCount >> 3); ++index) {
-            const ScriptTableEntry* entry = &tables->pkParentScript->entries[index];
+        for (uint32_t uicurProp = 0; uicurProp < (tables->pkParentScript->unitCount >> 3); ++uicurProp) {
+            const ScriptTableEntry* entry = &tables->pkParentScript->entries[uicurProp];
             if (!kpropertyNames.Map_pRoot) {
                 BSTBTreePolicy_Node* node = kpropertyNames.Map_pAvailNodes;
                 if (node) {
@@ -1600,11 +1600,11 @@ struct BSTArray
 
 void BSTArray_ConstructItems_BoundScript(BSTArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PropertySetting* aP0)
 {
-    PropertySetting* dest = array->pBuffer + aiStartIndex;
+    PropertySetting* ploc = array->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (dest) PropertySetting(*aP0);
-        ++dest;
+        new (ploc) PropertySetting(*aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BoundScript

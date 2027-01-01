@@ -292,9 +292,9 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
 {
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 0x43534544:
             BGSLocalizedString_LoadChunk(keywords, apFile);
             break;
@@ -402,7 +402,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }

@@ -533,7 +533,7 @@ void CombatBehaviorContextChargingMovement::Update()
 
     float fRelentDistance = CombatAIFormulas::CalcRelentDistance(spattacker.pObject, sptarget.pObject);
     float fGoCloseDistance = CombatAIFormulas::CalcGoCloseIfNotHittingDistance(spattacker.pObject, sptarget.pObject);
-    float fGoCloseDistanceSq = fGoCloseDistance * fGoCloseDistance;
+    float fgoCloseIfNotHittingDistanceSq = fGoCloseDistance * fGoCloseDistance;
     float fdistSqFromTarget = spattacker.pObject->GetDistanceSqFromReference(sptarget.pObject, false, false, true);
 
     if (fdistSqFromTarget <= fRelentDistance * fRelentDistance)
@@ -547,7 +547,7 @@ void CombatBehaviorContextChargingMovement::Update()
         fTimeInCloseProximityToTarget = fTime >= 0.0f ? fTime : 0.0f;
     }
 
-    if (fdistSqFromTarget <= fGoCloseDistanceSq)
+    if (fdistSqFromTarget <= fgoCloseIfNotHittingDistanceSq)
     {
         float fTime = appTimer_fDelta + fTimeNearTargetWithoutHitting;
         fTimeNearTargetWithoutHitting = fCombatChargingGoCloseIfNotHittingTime_uValue_str < fTime ? fCombatChargingGoCloseIfNotHittingTime_uValue_str : fTime;
@@ -1117,8 +1117,8 @@ float CombatBehaviorContextChargingMovement::CalcAOEAttackChance() const
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
     if (sptarget.pObject && !(AllowAOEAttack.fTimeStamp - AITimer_fTimer > 0.0f))
     {
-        float fDistance = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetCombatState()->GetUnreachableTargetDistance(sptarget.pObject);
-        if (fDistance > 0.0f && !(fDistance > fCombatChargingAOEAttackRange_uValue_str))
+        float fdist = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetCombatState()->GetUnreachableTargetDistance(sptarget.pObject);
+        if (fdist > 0.0f && !(fdist > fCombatChargingAOEAttackRange_uValue_str))
         {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
             const NiPoint3& targetLoc = sptarget.pObject->GetLocationOnActor();
@@ -1755,11 +1755,11 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
         float fDistance = Actor_GetWidth(spattacker.pObject) * 1.41421354f + ftargetWidth;
         kDirection.Unitize();
         kDirection *= fDistance;
-        NiPoint3 kSide(kDirection.y, -kDirection.x, 0.0f);
+        NiPoint3 attackerOrthogonalToTarget(kDirection.y, -kDirection.x, 0.0f);
 
         NiPoint3 escapePointA = attackerLoc + kDirection;
-        NiPoint3 escapePointB1 = attackerLoc + kSide;
-        NiPoint3 escapePointB2 = attackerLoc - kSide;
+        NiPoint3 escapePointB1 = attackerLoc + attackerOrthogonalToTarget;
+        NiPoint3 escapePointB2 = attackerLoc - attackerOrthogonalToTarget;
 
         BSPathingLocation pathingPointA = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointA, sptarget.pObject);
         BSPathingLocation pathingPointB1 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escapePointB1, sptarget.pObject);
@@ -2483,10 +2483,10 @@ void CombatBehaviorSideswipe::Update()
             const unsigned int eAttackState = spattacker.pObject->eAttackState;
             if (eAttackState != 0 && eAttackState != 4)
             {
-                const NiPointer<BGSAttackData>& spAttackData =
+                const NiPointer<BGSAttackData>& spattackData =
                     spattacker.pObject->GetCurrentAttackData();
-                bPowerAttack = spAttackData.m_pObject != 0 &&
-                               spAttackData.m_pObject->QSideswipeAttack();
+                bPowerAttack = spattackData.m_pObject != 0 &&
+                               spattackData.m_pObject->QSideswipeAttack();
             }
         }
 

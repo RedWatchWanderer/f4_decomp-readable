@@ -94,7 +94,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
     if (iCurrentMiddleLowActor >= iSize || LowListIndex_bSleeping)
         iCurrentMiddleLowActor = 0;
 
-    unsigned int v5 = 0;
+    unsigned int I = 0;
     if (iSize != 0) {
         Actor* m_pObject;
         do {
@@ -109,14 +109,14 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
                             m_pObject->actorStateFlags |= 0x400;
                             ProcessLists_AddActorToTempChangeList(this, m_pObject);
                         } else {
-                            float fHourLastProcessed = m_pObject->pCurrentProcess->fHourLastProcessed;
-                            if (fHourLastProcessed == -1.0f) {
+                            float flastprocesstime = m_pObject->pCurrentProcess->fHourLastProcessed;
+                            if (flastprocesstime == -1.0f) {
                                 Actor_InitLastTimeProcessed(m_pObject);
                             } else {
                                 float delta = LowListIndex_Delta;
                                 if ((LowListIndex_Delta != 0.0f
-                                     || LowListIndex_Hour - fHourLastProcessed >= 0.15f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar)
-                                     || fHourLastProcessed > LowListIndex_Hour)
+                                     || LowListIndex_Hour - flastprocesstime >= 0.15f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar)
+                                     || flastprocesstime > LowListIndex_Hour)
                                     && AIProcess_CheckCombatDelayTimer(m_pObject->pCurrentProcess)) {
                                     Actor_Process(m_pObject, delta);
                                 }
@@ -139,8 +139,8 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
             }
             if (timedOut)
                 break;
-            ++v5;
-        } while (v5 < MiddleLowActorHandleArray.iSize);
+            ++I;
+        } while (I < MiddleLowActorHandleArray.iSize);
 
         if (m_pObject != nullptr) {
             BSHandleRefObject* ref = &m_pObject->handleRefObject;
@@ -301,14 +301,14 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
         Actor::flagged(actor->m_uFlags, 1) && actor->pCurrentProcess) {
       if (!Actor::flagged(actor->iFormFlags, 11) &&
           !Actor::flagged(actor->iFormFlags, 5) && Actor_GetCurrentProcessType(actor) == PROCESS_TYPE_MIDDLE_HIGH) {
-        float last = actor->pCurrentProcess->fHourLastProcessed;
-        if (last == -1.0f)
+        float flastprocesstime = actor->pCurrentProcess->fHourLastProcessed;
+        if (flastprocesstime == -1.0f)
           Actor_InitLastTimeProcessed(actor);
         else {
           float delta = LowListIndex_Delta;
           if ((delta != 0.0f ||
-               LowListIndex_Hour - last >= 0.05f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) ||
-               last > LowListIndex_Hour) &&
+               LowListIndex_Hour - flastprocesstime >= 0.05f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) ||
+               flastprocesstime > LowListIndex_Hour) &&
               AIProcess_CheckCombatDelayTimer(actor->pCurrentProcess))
             Actor_Process(actor, delta);
         }
@@ -589,8 +589,8 @@ void ProcessLists::DoUpdateLowList(bool abCheckTime)
                 if ((uiBit21 & 1) == 0) {
                     uint8_t uiBit1 = static_cast<uint8_t>(niFlags >> 1);
                     if ((uiBit1 & 1) != 0) {
-                        AIProcess* process = actor->pCurrentProcess;
-                        if (process != nullptr) {
+                        AIProcess* pproc = actor->pCurrentProcess;
+                        if (pproc != nullptr) {
                             if (((static_cast<uint8_t>(formFlags >> 11) & 1) != 0)
                                 || ((static_cast<uint8_t>(formFlags >> 5) & 1) != 0)
                                 || Actor_GetProcessLevel(actor) != PROCESS_TYPE_LOW) {
@@ -598,14 +598,14 @@ void ProcessLists::DoUpdateLowList(bool abCheckTime)
                                 AddActorToTempChangeList(actor);
                             } else {
                                 float delta = LowListIndex_Delta;
-                                float hourLastProcessed;
-                                float elapsed;
+                                float lastprocesstime;
+                                float hour;
                                 if (delta != 0.0f
-                                    || (hourLastProcessed = process->fHourLastProcessed,
-                                        (elapsed = LowListIndex_Hour - hourLastProcessed) >= fMinElapsed / BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale())
-                                    || elapsed < 0.0f
-                                    || hourLastProcessed < 0.0f) {
-                                    if (process->CheckCombatDelayTimer()) {
+                                    || (lastprocesstime = pproc->fHourLastProcessed,
+                                        (hour = LowListIndex_Hour - lastprocesstime) >= fMinElapsed / BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale())
+                                    || hour < 0.0f
+                                    || lastprocesstime < 0.0f) {
+                                    if (pproc->CheckCombatDelayTimer()) {
                                         actor->Process(delta);
                                     }
                                 }

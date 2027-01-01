@@ -150,10 +150,10 @@ void NiPosKey_CoordinateFrame(float fTime, NiPosKey* pKey0, NiPosKey* pKey1,
   firstDerivative(fTime, pKey0, pKey1, d1);
   d2Func(fTime, pKey0, pKey1, d2);
   float fLengthSqr = d1.dot(d1);
-  float inverseSpeed = 1.0f / sqrtf(fLengthSqr);
-  tangent = d1 * inverseSpeed;
+  float fInvLength = 1.0f / sqrtf(fLengthSqr);
+  tangent = d1 * fInvLength;
   curvature =
-      d1.cross(d2).length() * inverseSpeed * inverseSpeed;
+      d1.cross(d2).length() * fInvLength * fInvLength;
   if (fabsf(curvature) > 1e-6f) {
     normal =
         fLengthSqr * d2 - d1.dot(d2) * d1;

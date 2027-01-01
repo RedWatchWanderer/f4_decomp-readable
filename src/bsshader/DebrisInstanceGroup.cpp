@@ -586,13 +586,13 @@ void DebrisInstanceGroup_lambda_0f372fe2_operator_call(Uploader* uploader, BSTAr
     uint32_t startInstance = 0;
     uint32_t left = instances->iSize;
     while (left) {
-        uint32_t count = 0x1c7;
-        if (left < count)
-            count = left;
-        BSGraphics_Renderer_SetInstanceTransformConstants(BSGraphics_gRenderer, &instances->pBuffer[startInstance], count * sizeof(Element));
-        (*uploader->batch)(count);
-        BSBatchRenderer_RenderPassInstanceGroup(uploader->__this->m_renderPass, count);
-        startInstance += count;
+        uint32_t batchInstances = 0x1c7;
+        if (left < batchInstances)
+            batchInstances = left;
+        BSGraphics_Renderer_SetInstanceTransformConstants(BSGraphics_gRenderer, &instances->pBuffer[startInstance], batchInstances * sizeof(Element));
+        (*uploader->batch)(batchInstances);
+        BSBatchRenderer_RenderPassInstanceGroup(uploader->__this->m_renderPass, batchInstances);
+        startInstance += batchInstances;
         left = instances->iSize - startInstance;
     }
 }
@@ -858,11 +858,11 @@ struct RefArray {
 unsigned int BSTArray_Add_DebrisInstanceNode(RefArray* array, DebrisInstanceNode* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_DebrisInstanceNode
 
@@ -2387,11 +2387,11 @@ uint32_t InsertAlignedArrayValueOfSize90(uint8_t* fields, const void* aValue) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 8);
     const void* callback[] = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, fields};
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x90);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_DebrisData(fields, index, 1, aValue);
+    uint32_t iindex = entries->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x90);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_DebrisData(fields, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisData_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
@@ -2546,11 +2546,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_RemoveFast_NVFlex(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_NVFlex

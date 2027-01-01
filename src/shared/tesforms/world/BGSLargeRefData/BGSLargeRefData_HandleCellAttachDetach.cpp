@@ -362,12 +362,12 @@ void BGSLargeRefData::HandleCellAttachDetach(TESObjectCELL* apCell, bool abAttac
                                 if (!bCull) {
                                     NiAVObject* p3D = spRef->Get3D();
                                     if (p3D->GetFadeFlag()) {
-                                        BSFadeNode* pFadeNode = p3D->IsFadeNode();
-                                        if (pFadeNode) {
-                                            pFadeNode->fPreviousMaxA = 1.0f;
-                                            pFadeNode->fCurrentFade = 0.0f;
-                                            pFadeNode->fCurrentDecalFade = 0.0f;
-                                            pFadeNode->m_uFlags.ClearBit(0x2000000000ull);
+                                        BSFadeNode* pfn = p3D->IsFadeNode();
+                                        if (pfn) {
+                                            pfn->fPreviousMaxA = 1.0f;
+                                            pfn->fCurrentFade = 0.0f;
+                                            pfn->fCurrentDecalFade = 0.0f;
+                                            pfn->m_uFlags.ClearBit(0x2000000000ull);
                                         }
                                     }
                                 }

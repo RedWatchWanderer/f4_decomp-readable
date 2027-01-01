@@ -1333,20 +1333,20 @@ void PipboyManager::LowerPipboy(int aeReason)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
                 void* result6 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
-                Object2* pParams;
+                Object2* pparams;
                 if (result6 != 0)
                 {
-                    pParams = WorkbenchMenuBase_InitParams_ctor(result6);
+                    pparams = WorkbenchMenuBase_InitParams_ctor(result6);
                 }
                 else
                 {
-                    pParams = 0;
+                    pparams = 0;
                 }
-                InventoryInterface_Handle_operator_assign(&pParams->m8, &hInspectRequestItem);
+                InventoryInterface_Handle_operator_assign(&pparams->m8, &hInspectRequestItem);
                 unsigned int inspectRequestStack = InspectRequestStack;
-                pParams->m1c = 1;
-                pParams->m18 = inspectRequestStack;
-                BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QExamineMenu(), UIMT_SHOW, pParams);
+                pparams->m1c = 1;
+                pparams->m18 = inspectRequestStack;
+                BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QExamineMenu(), UIMT_SHOW, pparams);
             }
             else
             {
@@ -3560,21 +3560,21 @@ int PipboyManager_lambda_500049ae_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_500049ae(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = PipboyManager_lambda_500049ae_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = PipboyManager_lambda_500049ae_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_500049ae(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_500049ae(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_500049ae
 

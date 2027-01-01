@@ -574,11 +574,11 @@ void ReceiverData::UpdateStaticHandle(float afStaticLevel)
     {
         if (!hStatic.IsValid())
         {
-            const BGSSoundDescriptorForm* pDescriptor = BGSAudio::QRadioStaticSound();
-            if (pDescriptor)
+            const BGSSoundDescriptorForm* pstaticSnd = BGSAudio::QRadioStaticSound();
+            if (pstaticSnd)
             {
                 BGSSoundCategory* pradioCat = this == pPipboyReceiver ? BGSAudio::QPipboyRadioSoundCategory() : BGSAudio::QWorldRadioSoundCategory();
-                BSAudioManager::QInstance().GetSoundHandle(hStatic, (*pDescriptor), 0.0f, 0x10, 0);
+                BSAudioManager::QInstance().GetSoundHandle(hStatic, (*pstaticSnd), 0.0f, 0x10, 0);
                 if (this != pPipboyReceiver)
                     SetSoundPositionFromReceiver(hStatic, hRcvrRef);
                 hStatic.SetSoundCategory(pradioCat ? pradioCat : 0, 0);
@@ -846,9 +846,9 @@ struct FrequencyCaptures
 BSContainer::ForEachResult RadioManager_lambda_a8793249_operator_call(const FrequencyCaptures* self, const BSPointerHandle_TESObjectREFR& ahTransRef, TransmitterData* apTransData)
 {
     if (fabsf(apTransData->fFreq - *self->afTestFreq) <= 0.01f) {
-        TransmitterInfo* pInfo;
-        if (pPipboyReceiver->Transmitters.GetAt(ahTransRef, pInfo))
-            *self->binRange = pInfo->bInRange;
+        TransmitterInfo* prangeInfo;
+        if (pPipboyReceiver->Transmitters.GetAt(ahTransRef, prangeInfo))
+            *self->binRange = prangeInfo->bInRange;
     }
     return *self->binRange ? BSContainer::kStop : BSContainer::kContinue;
 }
@@ -1225,29 +1225,29 @@ template <class Functor>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, unsigned int auiHashValue, const key_type& arKey, Functor& arFunctor) {
     bool bRemoved = false;
     if (apTable) {
-        entry_type* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->pNext) {
-            entry_type* pPrev = 0;
+        entry_type* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
+            entry_type* pprev = 0;
             do {
-                if (pEntry->key == arKey && arFunctor(*pEntry)) {
+                if (pentry->key == arKey && arFunctor(*pentry)) {
                     bRemoved = true;
-                    entry_type* pNext = pEntry->pNext;
-                    if (pNext == pTerminator) {
-                        if (pPrev) {
-                            pPrev->pNext = pTerminator;
+                    entry_type* pfree = pentry->pNext;
+                    if (pfree == pTerminator) {
+                        if (pprev) {
+                            pprev->pNext = pTerminator;
                         }
-                        pEntry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        pEntry->pNext = 0;
-                        memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-                        pNext->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(entry_type), pfree, sizeof(entry_type));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bRemoved && pEntry != pTerminator);
+            } while (!bRemoved && pentry != pTerminator);
         }
     }
     return bRemoved;
@@ -1445,16 +1445,16 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_float_BSTSetKeyValu
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->keyBits, 0);
-                    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* home = &entries[existingHash & (uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pcoll = &entries[existingHash & (uiSize - 1)];
+                    if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, phead->pNext);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy), phead, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         new (phead) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
                     }
                     result = true;
@@ -1498,13 +1498,13 @@ struct BSTScatterTableKernel {
 int32_t BSTScatterTableKernel::SetAtIfNotPresent(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries, uint32_t auiHashValue, const float* aKey, const float* aValue) {
     int32_t result = 0;
     if (entries) {
-        BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entry = &entries[auiHashValue & (uiSize - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
+        BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* phead = &entries[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
             --uiFree;
             result = 1;
         } else {
-            BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* cur = entry;
+            BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     result = -1;
@@ -1516,18 +1516,18 @@ int32_t BSTScatterTableKernel::SetAtIfNotPresent(BSTScatterTableEntry_float_floa
                 BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->keyBits, 0);
-                    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* home = &entries[existingHash & (uiSize - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->keyBits, 0);
+                    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pcoll = &entries[existingHash & (uiSize - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy), entry, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy), phead, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
                     }
                     result = 1;
                 }

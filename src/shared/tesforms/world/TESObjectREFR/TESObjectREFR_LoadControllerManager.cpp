@@ -392,14 +392,14 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
     if (afTime == -1.0f)
         afTime = fCellAppTime;
 
-    unsigned int uiCount = apLoadGameBuffer->LoadVariableSizedValue();
+    unsigned int icount = apLoadGameBuffer->LoadVariableSizedValue();
 
     if (apManager)
     {
         for (unsigned int uiIndex = 0; uiIndex < apManager->m_kActiveSequences.m_uiUsed; ++uiIndex)
             apManager->m_kActiveSequences.m_pBase[uiIndex]->Deactivate(0.0f, false);
 
-        if (uiCount != 0)
+        if (icount != 0)
             apManager->m_uFlags = static_cast<unsigned short>(apManager->m_uFlags | 8);
     }
 
@@ -408,7 +408,7 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
     NiAVObject* p3D = pref ? pref->TESObjectREFR::Get3D() : 0;
     bool bOpenClose = pref ? BGSOpenCloseForm::IsOpenCloseForm(pref->data.pObjectReference) : false;
 
-    for (unsigned int uiLoop = 0; uiLoop < uiCount; ++uiLoop)
+    for (unsigned int uiLoop = 0; uiLoop < icount; ++uiLoop)
     {
         BSFixedString seqname;
         apLoadGameBuffer->LoadStringA(seqname);
@@ -416,12 +416,12 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
         NiControllerSequence* pSequence = 0;
         if (apManager)
         {
-            for (unsigned int ui = 0; ui < apManager->m_kSequenceArray.GetSize(); ++ui)
+            for (unsigned int n = 0; n < apManager->m_kSequenceArray.GetSize(); ++n)
             {
-                NiControllerSequence* pCandidate = apManager->m_kSequenceArray.GetAt(ui);
-                if (pCandidate && pCandidate->m_kName.pData == seqname.pData)
+                NiControllerSequence* pseq = apManager->m_kSequenceArray.GetAt(n);
+                if (pseq && pseq->m_kName.pData == seqname.pData)
                 {
-                    pSequence = pCandidate;
+                    pSequence = pseq;
                     break;
                 }
             }
@@ -470,15 +470,15 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
                 float fTime = afTime - fsequenceTime;
                 if (fTime < 0.0f)
                     fTime = 0.0f;
-                float fStep = fsequenceTime * 0.05f;
-                if (fStep < 0.0166666f)
-                    fStep = 0.0166666f;
+                float fframeTime = fsequenceTime * 0.05f;
+                if (fframeTime < 0.0166666f)
+                    fframeTime = 0.0166666f;
 
                 while (fTime < afTime)
                 {
                     NiUpdateData UpdateData(fTime, 0);
                     p3D->UpdateSelected(UpdateData);
-                    fTime += fStep;
+                    fTime += fframeTime;
                 }
             }
 

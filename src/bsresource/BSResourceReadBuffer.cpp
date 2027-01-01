@@ -214,8 +214,8 @@ extern Block* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 // src: reasoned; true when the address lies inside the global block. Name unknown.
 bool BSResource_ReadBuffer_Contains(const char* apPtr)
 {
-    Block* block = BSTSingletonSDMBase_pinstanceS_BufferDesc;
-    return apPtr >= block->begin && apPtr < block->end;
+    Block* desc = BSTSingletonSDMBase_pinstanceS_BufferDesc;
+    return apPtr >= desc->begin && apPtr < desc->end;
 }
 }   // namespace ns_BSResource_ReadBuffer_Contains
 

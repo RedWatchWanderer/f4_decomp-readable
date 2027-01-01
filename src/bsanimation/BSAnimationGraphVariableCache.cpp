@@ -473,15 +473,15 @@ unsigned int Find_AnimVariableCacheInfo(
     bool (&arFunctor)(const AnimVariableCacheInfo&, const char*))
 {
     unsigned int isize = arArray.size;
-    unsigned int found = 0xFFFFFFFF;
+    unsigned int iretIndex = 0xFFFFFFFF;
     for (unsigned int i = aiStartIndex; i < isize; ++i)
     {
-        if (found != 0xFFFFFFFF)
+        if (iretIndex != 0xFFFFFFFF)
             break;
         if (arFunctor(arArray[i], arValue))
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_AnimVariableCacheInfo
 
@@ -926,7 +926,7 @@ private:
 template <>
 bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-    bool success = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -936,17 +936,17 @@ bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewS
     {
         const uint32_t oldSize = size;
         if (aiNewSize == oldSize)
-            success = true;
+            bres = true;
         else if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                success = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(hkbVariableValue*));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(hkbVariableValue*));
             else
-                success = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(hkbVariableValue*));
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(hkbVariableValue*));
         }
     }
 
-    return CommitSize(aiNewSize, success);
+    return CommitSize(aiNewSize, bres);
 }
 }   // namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_SetSize
 

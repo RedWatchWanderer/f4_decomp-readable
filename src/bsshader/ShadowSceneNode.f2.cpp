@@ -396,13 +396,13 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
   if (apFadeNode) {
     BSShaderPropertyLightData_FenceAllLights(&apFadeNode->kLightData);
     NiPoint3A boundCenter(apFadeNode->m_kWorldBound_m_kCenter);
-    float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
+    float boundRadius = apFadeNode->m_kWorldBound_m_fRadius;
     NiPoint3A lightingOffset(apSceneNode->kLightingOffset.x, apSceneNode->kLightingOffset.y, apSceneNode->kLightingOffset.z);
     if (apRoom) {
       for (BSLight *entry : apRoom->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
-          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+          if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_1(entry, apFadeNode);
         }
       }
@@ -410,7 +410,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
       for (BSLight *entry : apPortal->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
-          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+          if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_1(entry, apFadeNode);
         }
       }
@@ -420,7 +420,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
           entry->retain();
           if (!entry->disabled()) {
             NiLight *light = entry->spLight;
-            if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+            if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
               AddFadeNodeHelper_1(entry, apFadeNode);
           }
           entry->drop();
@@ -552,13 +552,13 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
   if (apFadeNode) {
     BSShaderPropertyLightData_FenceAllLights(&apFadeNode->kLightData);
     NiPoint3A boundCenter(apFadeNode->m_kWorldBound_m_kCenter);
-    float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
+    float boundRadius = apFadeNode->m_kWorldBound_m_fRadius;
     NiPoint3A lightingOffset(apSceneNode->kLightingOffset.x, apSceneNode->kLightingOffset.y, apSceneNode->kLightingOffset.z);
     if (apRoom) {
       for (BSLight *entry : apRoom->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
-          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+          if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_0(entry, apFadeNode);
         }
       }
@@ -566,7 +566,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
       for (BSLight *entry : apPortal->kLights) {
         if (entry && !entry->disabled()) {
           NiLight *light = entry->spLight;
-          if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+          if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
             AddFadeNodeHelper_0(entry, apFadeNode);
         }
       }
@@ -576,7 +576,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
           entry->retain();
           if (!entry->disabled()) {
             NiLight *light = entry->spLight;
-            if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
+            if (inLightRange(light, boundCenter, lightingOffset, boundRadius))
               AddFadeNodeHelper_0(entry, apFadeNode);
           }
           entry->drop();

@@ -72,21 +72,21 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
     bool bincombat = false;
     if (self->pHigh)
     {
-        TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
+        TESPackage* prunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
         ACTOR_ASSISTANCE assistance = Actor_GetActorAggression(apActor);
-        FIGHT_REACTION reaction = Actor_GetFactionFightReaction(apActor, apTarget);
+        FIGHT_REACTION efactionFight = Actor_GetFactionFightReaction(apActor, apTarget);
         bool balreadyInCombat = (*reinterpret_cast<ActorVTable**>(apActor))->IsInCombat(apActor);
         if (!(apTarget && TestFlag(apTarget->uiFlags, 15)) && apTarget == pPlayer_2 &&
             TestFlag(*reinterpret_cast<const unsigned*>(apActor->m_uFlags), 30) && Actor_IsAlarmed(apActor) &&
             !(pPlayer_2 == apTarget && (Actor_IsPlayerResistingArrest(apActor) || pPlayer_2->bEscaping)) &&
-            !(assistance >= 1 && reaction == 1))
+            !(assistance >= 1 && efactionFight == 1))
         {
             if (!Actor_IsAlarmed(apActor) && pPlayer_2->pResistArrestCrime)
                 Actor_InitiateAlarm(apActor, pPlayer_2->pResistArrestCrime, 0, true, 0);
         }
         else
         {
-            bincombat = package && package->PackData.cPackType == PTYPE_USEWEAPON
+            bincombat = prunOnce && prunOnce->PackData.cPackType == PTYPE_USEWEAPON
                           ? false
                           : AIProcess_EnterCombat_MiddleHigh(self, apActor, apTarget, apAlly);
             if (self->pHigh->bUnequippedArmorToSwim)
@@ -97,24 +97,24 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
             }
             if (bincombat)
             {
-                bool againstPlayer = false;
+                bool bplayertarget = false;
                 if (apTarget)
-                    againstPlayer = apTarget == TESObjectREFR_pPlayerRefr;
+                    bplayertarget = apTarget == TESObjectREFR_pPlayerRefr;
                 else if (apAlly)
-                    againstPlayer = Actor_IsInCombatWithActor(apAlly, pPlayer_2);
-                if (againstPlayer && Actor_GetActorBase(apActor)->ai.HasAnAggroRadius())
+                    bplayertarget = Actor_IsInCombatWithActor(apAlly, pPlayer_2);
+                if (bplayertarget && Actor_GetActorBase(apActor)->ai.HasAnAggroRadius())
                     Actor_SetAngryAtPlayer(apActor, true);
                 if (!balreadyInCombat)
                     AIProcess_StopCurrentIdle(self, *apActor, false, true);
                 BSFixedString sCombatAnger("CombatAnger");
-                bool changed = false;
+                bool bresult = false;
                 if (Actor_GetSex(apActor) == SEX_FEMALE)
                 {
                     char buffer[256];
                     BSsprintf_char_uint64(buffer, sizeof(buffer), "%s%s", sexName_1, sCombatAnger.QString());
-                    changed = AIProcess_TransitionToExpression(self, *apActor, BSFixedString(buffer));
+                    bresult = AIProcess_TransitionToExpression(self, *apActor, BSFixedString(buffer));
                 }
-                if (!changed)
+                if (!bresult)
                     AIProcess_TransitionToExpression(self, *apActor, sCombatAnger);
             }
         }

@@ -250,14 +250,14 @@ bool PickNewIdleHandler::executeHandler(Actor& arActor, const BSFixedString& __f
                 arActor.pCurrentProcess->GetCurrentFurniture());
             TESObjectREFR* pFurnRef = spfurnRef.getPtr();
             // Q14: the furniture is a select through the inline accessor (the game materializes it: null path zero, then tests it)
-            TESFurniture* pFurniture = pFurnRef ? static_cast<TESFurniture*>(pFurnRef->GetObjectReference()) : 0;
-            if (pFurniture && pFurniture->QPlayAnimWhenFull() && !pFurnRef->HasFreeMarker(true))
+            TESFurniture* pfurn = pFurnRef ? static_cast<TESFurniture*>(pFurnRef->GetObjectReference()) : 0;
+            if (pfurn && pfurn->QPlayAnimWhenFull() && !pFurnRef->HasFreeMarker(true))
             {
-                BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hMarkerUser = BSUntypedPointerHandle_21_5_hNull;
+                BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hfirstUser = BSUntypedPointerHandle_21_5_hNull;
                 for (unsigned int uiMarkerIndex = 0;
-                     uiMarkerIndex < pFurniture->QNumMarkers() && hMarkerUser.iBits == BSUntypedPointerHandle_21_5_hNull.iBits; ++uiMarkerIndex)
-                    hMarkerUser = pFurnRef->GetMarkerUser(uiMarkerIndex, true);
-                bPickNewIdle = arActor.GetActorHandle().iBits == hMarkerUser.iBits;
+                     uiMarkerIndex < pfurn->QNumMarkers() && hfirstUser.iBits == BSUntypedPointerHandle_21_5_hNull.iBits; ++uiMarkerIndex)
+                    hfirstUser = pFurnRef->GetMarkerUser(uiMarkerIndex, true);
+                bPickNewIdle = arActor.GetActorHandle().iBits == hfirstUser.iBits;
             }
         }
 

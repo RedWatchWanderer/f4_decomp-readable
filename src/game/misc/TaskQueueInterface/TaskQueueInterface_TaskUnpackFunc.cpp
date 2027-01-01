@@ -640,11 +640,11 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 5: {
 		Obj child = arTask.pTaskDataA[1].pData;
-		Obj scene = BSShaderManager_St[arTask.pTaskDataA[2].iData];
+		Obj pssn = BSShaderManager_St[arTask.pTaskDataA[2].iData];
 		NiObjectGarbage_Add(static_cast<NiRefObject*>(child));
-		if (scene) {
+		if (pssn) {
 			if (Obj fade = fadeNode(child))
-				ShadowSceneNode_RemoveObject(scene, fade, true, true);
+				ShadowSceneNode_RemoveObject(pssn, fade, true, true);
 		}
 		decNi(child);
 		break;
@@ -689,11 +689,11 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		ActorPtr spact(hact);
 		if (spact) {
 			float amount = arTask.pTaskDataA[2].fData;
-			float force = arTask.pTaskDataA[4].fData;
-			if (force != 1.0f) {
+			float fdeathForce = arTask.pTaskDataA[4].fData;
+			if (fdeathForce != 1.0f) {
 				NiPoint3 direction = {arTask.pTaskDataA[5].fData, arTask.pTaskDataA[6].fData, arTask.pTaskDataA[7].fData};
 				if (Obj process = field<Obj>(spact, 0x300)) {
-					AIProcess_SetDeathForce(process, force);
+					AIProcess_SetDeathForce(process, fdeathForce);
 					AIProcess_SetDeathForceDirection(field<Obj>(spact, 0x300), direction);
 				}
 			}
@@ -865,29 +865,29 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 134: {
-		Obj ref = arTask.pTaskDataA[1].pData, root = vcall<0x460, Obj>(ref);
-		if (root) {
-			Obj node = vcall<0x20, Obj>(root);
+		Obj ref = arTask.pTaskDataA[1].pData, p3d = vcall<0x460, Obj>(ref);
+		if (p3d) {
+			Obj node = vcall<0x20, Obj>(p3d);
 			if (node && field<U16>(node,0x132)>0u) {
 				Obj child = *field<Obj*>(node,0x128);
 				if (IsExactKindOf(child, NiSwitchNode_ms_RTTI) && arTask.pTaskDataA[2].uiData!=field<U32>(child,0x144)) {
-					Obj scene = BSShaderManager_St[0];
+					Obj pssn = BSShaderManager_St[0];
 					Obj before = NiSwitchNode_GetActiveChild(child);
-					if (scene && before) {
+					if (pssn && before) {
 						SceneVisitor visitor = {};
 						BSVisit_TraverseScenegraphAVObjects_lambda_49578dbc(before,visitor);
 					}
 					NiSwitchNode_SetIndex(child,arTask.pTaskDataA[2].uiData);
 					Obj after = NiSwitchNode_GetActiveChild(child);
-					if (scene && after) {
+					if (pssn && after) {
 						SceneVisitor visitor = {};
 						BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(after,visitor);
 					}
 				}
 			}
 			QueuedUpdateData data = {0,0,0,0,0};
-			NiAVObject_Update(root,&data);
-			vcall<0x1a8, void>(root,&data);
+			NiAVObject_Update(p3d,&data);
+			vcall<0x1a8, void>(p3d,&data);
 		}
 		decRef(ref);
 		break;
@@ -1352,7 +1352,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	case 97: {
 		ActorPtr spactor(ActorHandle(arTask.pTaskDataA[1].uiData));
 		ActorPtr sptarget(ActorHandle(arTask.pTaskDataA[2].uiData));
-		bool preferred = arTask.pTaskDataA[3].bData;
+		bool bpreferredTarget = arTask.pTaskDataA[3].bData;
 		if (spactor && sptarget) {
 			if (sptarget==TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
 				PlayerCharacter_InterruptSleep(pPlayer_2);
@@ -1374,7 +1374,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 				if (current) CombatController_SetInactive(current,false);
 			}
 			if (combat) {
-				if (preferred) {
+				if (bpreferredTarget) {
 					Obj memory = operator_new(0x38);
 					Obj selector = memory ? CombatTargetSelectorPreferred_ctor(memory,combat,sptarget,CombatTargetSelector_PRIORITY::LOW) : 0;
 					CombatController_SetDefaultTargetSelector(combat,selector);
@@ -1445,15 +1445,15 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 90: {
-		Obj node = arTask.pTaskDataA[1].pData, set = arTask.pTaskDataA[2].pData, prop = field<Obj>(node,0x138);
-		if (prop && (IsExactKindOf(prop,BSLightingShaderProperty_ms_RTTI) || IsExactKindOf(prop,BSGrassShaderProperty_ms_RTTI))) {
-			Obj replacement = BGSTextureSet_CreateShaderTextureSet(set);
-			BSShaderProperty_MakeUnique(prop);
-			Obj material = field<Obj>(prop,0x58);
-			NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(part(material,0x78),replacement);
-			vcall<0x50, void>(material);
-			BSLightingShaderProperty_LoadTextureSet(prop,0);
-			BSLightingShaderProperty_MakeValidForRendering(prop,node);
+		Obj node = arTask.pTaskDataA[1].pData, set = arTask.pTaskDataA[2].pData, pprop = field<Obj>(node,0x138);
+		if (pprop && (IsExactKindOf(pprop,BSLightingShaderProperty_ms_RTTI) || IsExactKindOf(pprop,BSGrassShaderProperty_ms_RTTI))) {
+			Obj pnewset = BGSTextureSet_CreateShaderTextureSet(set);
+			BSShaderProperty_MakeUnique(pprop);
+			Obj pmat = field<Obj>(pprop,0x58);
+			NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(part(pmat,0x78),pnewset);
+			vcall<0x50, void>(pmat);
+			BSLightingShaderProperty_LoadTextureSet(pprop,0);
+			BSLightingShaderProperty_MakeValidForRendering(pprop,node);
 		}
 		releaseNi(node);
 		break;
@@ -1480,8 +1480,8 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 91:
 		if (pPlayer_2) {
-			Obj model = vcall<0x458, Obj>(pPlayer_2,arTask.pTaskDataA[1].bData);
-			if (model) vcall<0x168, void>(model,arTask.pTaskDataA[2].bData);
+			Obj pplayerGeom = vcall<0x458, Obj>(pPlayer_2,arTask.pTaskDataA[1].bData);
+			if (pplayerGeom) vcall<0x168, void>(pplayerGeom,arTask.pTaskDataA[2].bData);
 		}
 		break;
 	case 92: {

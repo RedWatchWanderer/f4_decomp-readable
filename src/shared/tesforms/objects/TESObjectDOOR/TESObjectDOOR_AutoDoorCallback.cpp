@@ -147,11 +147,11 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
                AIProcess_GetFadeState(pPlayer_2->pCurrentProcess) != AIProcess::FADE_TELEPORT_OUT &&
                (BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2) ||
                 !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x40))) {
-      bool showRollover = false;
+      bool bshowDoorName = false;
       DoorTeleportData *ptele = TESObjectREFR_GetTeleport(door);
       if (!auiThreshold) {
         if (abThresholdEntered)
-          showRollover = !(door->pObjectReference->cFlags & 0x40);
+          bshowDoorName = !(door->pObjectReference->cFlags & 0x40);
       } else if (abThresholdEntered && auiThreshold == 1) {
         ObjectRefHandle href;
         TESObjectREFR_GetHandle(door, &href);
@@ -171,7 +171,7 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
         }
       }
       BGSLocalizedString teleName;
-      if (showRollover) {
+      if (bshowDoorName) {
         if (ptele) {
           teleName = ExtraDataList_GetTeleportName(door->spExtraList);
           if (!BGSLocalizedString_QLength(&teleName))

@@ -136,18 +136,18 @@ void CombatAIFormulas::CalcEffectiveDistance(Actor* apActor, Actor* apTarget, fl
         CombatUtilities::CalculateAnticipatedLocation(apActor, fCombatEffectiveDistanceAnticipateTime.uValue.f, actorAnticpatedLocation);
         CombatUtilities::CalculateAnticipatedLocation(apTarget, fCombatEffectiveDistanceAnticipateTime.uValue.f, targetAnticipatedLocation);
 
-        float fCurrentDistSq = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
-        float fToTargetFutureSq = CombatUtilities::CalculateDistanceSquared(apActor, targetAnticipatedLocation);
+        float feffectiveDistanceSquared1 = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
+        float feffectiveDistanceSquared2 = CombatUtilities::CalculateDistanceSquared(apActor, targetAnticipatedLocation);
         float fDX = actorAnticpatedLocation.x - targetAnticipatedLocation.x;
         float fDY = actorAnticpatedLocation.y - targetAnticipatedLocation.y;
         float fDZ = actorAnticpatedLocation.z - targetAnticipatedLocation.z;
-        float fBothFutureSq = fDX * fDX + fDY * fDY + fDZ * fDZ;
+        float feffectiveDistanceSquared3 = fDX * fDX + fDY * fDY + fDZ * fDZ;
 
-        float feffectiveDistanceMinSquared = Min(fCurrentDistSq, Min(fToTargetFutureSq, fBothFutureSq));
-        float fMaxSq = Max(fCurrentDistSq, Max(fToTargetFutureSq, fBothFutureSq));
+        float feffectiveDistanceMinSquared = Min(feffectiveDistanceSquared1, Min(feffectiveDistanceSquared2, feffectiveDistanceSquared3));
+        float feffectiveDistanceMaxSquared = Max(feffectiveDistanceSquared1, Max(feffectiveDistanceSquared2, feffectiveDistanceSquared3));
 
         arfEffectiveDistanceMin = sqrtf(feffectiveDistanceMinSquared);
-        arfEffectiveDistanceMax = sqrtf(fMaxSq);
+        arfEffectiveDistanceMax = sqrtf(feffectiveDistanceMaxSquared);
     }
 }
 }   // namespace ns_CombatAIFormulas_CalcEffectiveDistance
@@ -253,17 +253,17 @@ void CombatAIFormulas::CalcAcquireObjectRanges(Actor *apActor, Actor *apTarget, 
   } else if (IsTargetUnreachable(apActor) || IsUsingRangedWeapon(apActor)) {
     arAcquireRange.Set(fCombatAcquireObjectRangedDistanceMin.uValue.f, fCombatAcquireObjectRangedDistanceMax.uValue.f);
   } else {
-    bool bUnarmed = CombatUtilities::IsActorUsingUnarmed(apActor);
-    arAcquireRange.Set(bUnarmed ? fCombatAcquireObjectUnarmedDistanceMin.uValue.f : fCombatAcquireObjectCloseDistanceMin.uValue.f,
-                       bUnarmed ? fCombatAcquireObjectUnarmedDistanceMax.uValue.f : fCombatAcquireObjectCloseDistanceMax.uValue.f);
+    bool bunarmed = CombatUtilities::IsActorUsingUnarmed(apActor);
+    arAcquireRange.Set(bunarmed ? fCombatAcquireObjectUnarmedDistanceMin.uValue.f : fCombatAcquireObjectCloseDistanceMin.uValue.f,
+                       bunarmed ? fCombatAcquireObjectUnarmedDistanceMax.uValue.f : fCombatAcquireObjectCloseDistanceMax.uValue.f);
   }
   float fWeaponRange = 0.0f;
   if (apActor->pCombatController)
     fWeaponRange = apActor->pCombatController->pCombatInventory->fOptimalMinRange;
   fWeaponRange += fCombatAcquireObjectOptimalRangeOffset.uValue.f;
-  float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
-  if (fDistanceSquared > arAcquireRange.fMaxRange * arAcquireRange.fMaxRange && fDistanceSquared > fWeaponRange * fWeaponRange) {
-    float fDistance = sqrtf(fDistanceSquared) - fWeaponRange;
+  float ftargetDistanceSquared = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
+  if (ftargetDistanceSquared > arAcquireRange.fMaxRange * arAcquireRange.fMaxRange && ftargetDistanceSquared > fWeaponRange * fWeaponRange) {
+    float fDistance = sqrtf(ftargetDistanceSquared) - fWeaponRange;
     float fMaximum = fCombatAcquireObjectMaximumDistance.uValue.f;
     fDistance = fDistance < fMaximum ? fDistance : fMaximum;
     arAcquireRange.fMaxRange = arAcquireRange.fMaxRange > fDistance ? arAcquireRange.fMaxRange : fDistance;

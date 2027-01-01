@@ -384,22 +384,22 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                 for (unsigned int i = 0; i < pProcessLists->highActorHandles.size && bContinue; ++i)
                     bContinue = addAvoidNodes(pProcessLists->highActorHandles[i]);
 
-                float fSubjectWidth = aWarpSubject.MovementState.DoGetMovementRadius();
+                float subjectRadius = aWarpSubject.MovementState.DoGetMovementRadius();
                 if (aWarpToTarget.pParentCell)
                 {
-                    float fTargetWidth = aWarpToTarget.MovementState.DoGetMovementRadius();
+                    float targetRadius = aWarpToTarget.MovementState.DoGetMovementRadius();
                     if (aWarpToTarget.IsOnMount())
                     {
                         NiPointer<Actor> spmount;
                         if (aWarpToTarget.GetMount(spmount) && spmount)
-                            fTargetWidth = spmount->MovementState.DoGetMovementRadius();
+                            targetRadius = spmount->MovementState.DoGetMovementRadius();
                     }
-                    avoidNodeArray.Add<const NiPoint3&, float, float>(aWarpToTarget.data.Location, fTargetWidth + fSubjectWidth, fTargetWidth);
+                    avoidNodeArray.Add<const NiPoint3&, float, float>(aWarpToTarget.data.Location, targetRadius + subjectRadius, targetRadius);
                 }
 
                 BSPathingLocation testLocation(goalPosition, targetLocation);
                 NavMeshSearchFitSphere fitSphere;
-                haveResults = fitSphere.FindClosestLocationForSphere(testLocation, 200.0f, fSubjectWidth, goalLocation,
+                haveResults = fitSphere.FindClosestLocationForSphere(testLocation, 200.0f, subjectRadius, goalLocation,
                     &avoidNodeArray, aWarpToTarget.GetTraversalFlags(), true);
             }
 

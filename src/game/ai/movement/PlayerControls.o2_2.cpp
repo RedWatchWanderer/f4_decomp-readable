@@ -285,9 +285,9 @@ void PlayerControls::PerformInputProcessing(const InputEvent* apQueueHead)
 
     if (ShouldProcessPlayerInput())
     {
-        for (const InputEvent* pEvent = apQueueHead; pEvent; pEvent = pEvent->pNext)
+        for (const InputEvent* pcurrEvent = apQueueHead; pcurrEvent; pcurrEvent = pcurrEvent->pNext)
         {
-            NotifyHandlers(pEvent);
+            NotifyHandlers(pcurrEvent);
         }
 
         nsPlayerControls_HandlerArrayLock.LockForRead();
@@ -344,9 +344,9 @@ void PlayerControls::PerformInputProcessing(const InputEvent* apQueueHead)
         BSInputEventQueue::QInstance()->RestartTimeCount(*PlayerCamera::QInstance());
     }
 
-    for (const InputEvent* pEvent = apQueueHead; pEvent; pEvent = pEvent->pNext)
+    for (const InputEvent* pcurrEvent = apQueueHead; pcurrEvent; pcurrEvent = pcurrEvent->pNext)
     {
-        if (pEvent->eEventType == IET_DEVICE_CONNECT)
+        if (pcurrEvent->eEventType == IET_DEVICE_CONNECT)
         {
             Data.bAutoMove = false;
         }

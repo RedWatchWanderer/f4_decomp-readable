@@ -457,9 +457,9 @@ public:
 void NiPSysMeshUpdateModifier::SetMeshAt(unsigned uiIndex, NiAVObject *pkMesh,
                                          NiPointer<NiAVObject> &aspAVObject) {
   if (uiIndex < m_kMeshes.m_usSize) {
-    NiPointer<NiAVObject> old = m_kMeshes.m_pBase[uiIndex].m_pObject;
+    NiPointer<NiAVObject> spFormerMesh = m_kMeshes.m_pBase[uiIndex].m_pObject;
     NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&m_kMeshes, uiIndex, pkMesh);
-    aspAVObject = old;
+    aspAVObject = spFormerMesh;
   } else {
     SetAtGrow(m_kMeshes, uiIndex, pkMesh);
     aspAVObject = 0;

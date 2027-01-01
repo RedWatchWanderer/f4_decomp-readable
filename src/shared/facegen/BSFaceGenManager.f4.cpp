@@ -248,11 +248,11 @@ public:
 void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
 {
     BSDynamicTriShape* pdynamicGeom = apGeom->IsDynamicTriShape();
-    const BSFaceGenBaseMorphExtraData* morph =
+    const BSFaceGenBaseMorphExtraData* pmorphBase =
         static_cast<const BSFaceGenBaseMorphExtraData*>(apGeom->GetExtraData(BSFaceGenBaseMorphExtraData_sTag));
-    if (pdynamicGeom && morph) {
+    if (pdynamicGeom && pmorphBase) {
         CompactingStore::Accessor bvaccess;
-        NiPoint3* psrc = morph->AccessBaseVerts(bvaccess);
+        NiPoint3* psrc = pmorphBase->AccessBaseVerts(bvaccess);
         const uint64_t eyeDataFlags = 0x4010000000000000ULL;
         if (pdynamicGeom->GetVertexDesc() & eyeDataFlags) {
             const unsigned int vertexCount = apGeom->VertexCount;
@@ -695,8 +695,8 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
       aePriority, apParent);
   BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles> queuedTRI(
       aePriority, apParent);
-  unsigned loadLevel = ModelLoader_uiTextureLoadLevel;
-  bool queueMeshes = !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str || !BSFaceGenManager_CheckNPCUsesPreCalcFace(apNPC);
+  unsigned uiloadLevel = ModelLoader_uiTextureLoadLevel;
+  bool bqueue = !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str || !BSFaceGenManager_CheckNPCUsesPreCalcFace(apNPC);
   if (apNPC->pHeadRelatedData && apNPC->pHeadRelatedData->pFaceDetails)
     BGSTextureSet_QueueTextureSet(apNPC->pHeadRelatedData->pFaceDetails, aePriority, apParent,
                   true);
@@ -706,8 +706,8 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
     BGSHeadPart *part = headparts[i];
     if (!part || !part->model.cModel.QLength())
       continue;
-    TESModel_QueueTextures(&part->model, queuedTextures, loadLevel);
-    if (queueMeshes)
+    TESModel_QueueTextures(&part->model, queuedTextures, uiloadLevel);
+    if (bqueue)
       TESModelDB_TESQueuedHandles_AddRequest(BSAutoQueuedResourceCollection_operator_arrow_TESModelDB(&queuedModels), &part->model, HeadModelArgs);
     BGSTextureSet *set = part->pTextureSet;
     if (part->TestFlag(5))
@@ -745,14 +745,14 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
     }
     BSFaceGenDB_TRI_QueuedHandles_AddRequest(BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB(&queuedTRI), &part->MorphsA[1], md);
   }
-  if (!queueMeshes) {
-    TESNPC *faceNPC = apNPC;
-    for (TESNPC *next = faceNPC->pFaceNPC; next; next = next->pFaceNPC)
-      faceNPC = next;
+  if (!bqueue) {
+    TESNPC *pfaceNPC = apNPC;
+    for (TESNPC *pnext = pfaceNPC->pFaceNPC; pnext; pnext = pnext->pFaceNPC)
+      pfaceNPC = pnext;
     for (unsigned i = 0; i < 3; ++i) {
       char path[260];
       BSsprintf_char_uint64(path, sizeof(path), "%s\\%08X%s", pprefix,
-                    faceNPC->iFormID, psuffixes[i]);
+                    pfaceNPC->iFormID, psuffixes[i]);
       unsigned level = ModelLoader_uiTextureLoadLevel;
       BSTextureDB_QueuedHandles_AddRequest_char(queuedTextures.operator->(), path, false, false, level,
                     false, i == 0, true);
@@ -1300,16 +1300,16 @@ template<class T,class Manager> inline bool BSPointerHandleManagerInterface<T,Ma
 void BSFaceGenPendingHeadData::Attach(TESObjectREFR *apRef)
 {
     if (!pNPC || !spFaceNode) return;
-    Actor *actor=apRef->cFormType==ACHR_ID ? static_cast<Actor *>(apRef) : 0;
-    if (!actor->TestMoreFlag(5) && (bForceBake || !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str) &&
+    Actor *pactor=apRef->cFormType==ACHR_ID ? static_cast<Actor *>(apRef) : 0;
+    if (!pactor->TestMoreFlag(5) && (bForceBake || !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str) &&
         pNPC->pFormRace && pNPC->pFormRace->Data.TestFlag2(18))
     {
-        Actor *temp=new Actor(false);
-        temp->SetObjectReference(const_cast<TESNPC *>(TESNPC_GetRootFaceNPC(pNPC)));
-        temp->SetHasChargenSkeleton(true,true);
-        temp->pCurrentProcess->ClearAll3DUpdateFlags();
-        temp->SetTemporary();
-        temp->Load3D(false);
+        Actor *pnewActor=new Actor(false);
+        pnewActor->SetObjectReference(const_cast<TESNPC *>(TESNPC_GetRootFaceNPC(pNPC)));
+        pnewActor->SetHasChargenSkeleton(true,true);
+        pnewActor->pCurrentProcess->ClearAll3DUpdateFlags();
+        pnewActor->SetTemporary();
+        pnewActor->Load3D(false);
         NiPointer<BSFaceGenNiNode> spfaceNode;
         FaceGeomHandle hgeom;
         CreateHeadHelper(pNPC,spfaceNode,hgeom,true,false,0);
@@ -1323,22 +1323,22 @@ void BSFaceGenPendingHeadData::Attach(TESObjectREFR *apRef)
                 child->m_kWorldBound.m_fRadius=0.1f;
             }
         }
-        BSFaceGenUtils::AttachHeadHelper(pNPC,spfaceNode,temp,temp);
+        BSFaceGenUtils::AttachHeadHelper(pNPC,spfaceNode,pnewActor,pnewActor);
         if (spfaceNode->m_pkParent)
         {
-            pNPC->ScaleFaceBones(temp->Get3D(),true);
+            pNPC->ScaleFaceBones(pnewActor->Get3D(),true);
             NiUpdateData kupdate;
-            temp->Get3D()->Update(kupdate);
+            pnewActor->Get3D()->Update(kupdate);
             pNPC->BakeChargenMorphs(spFaceNode,spfaceNode,0);
         }
-        temp->Set3D(0,true);
-        BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::Destroy(temp->GetHandle());
+        pnewActor->Set3D(0,true);
+        BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::Destroy(pnewActor->GetHandle());
     }
-    BSFaceGenUtils::AttachHeadHelper(pNPC,spFaceNode,apRef,actor);
+    BSFaceGenUtils::AttachHeadHelper(pNPC,spFaceNode,apRef,pactor);
     BSVisit_TraverseScenegraphAVObjects_lambda_b137e7bb(apRef->Get3D(),EmptyAttachVisitor());
     pNPC->ScaleSkinBones(apRef->GetHandle(),apRef->TESObjectREFR::Get3D(),0);
-    if (actor->TestMoreFlag(5)) pNPC->ScaleFaceBones(apRef->Get3D(false),true);
-    if (!pNPC->TestActorBaseFlag(5)) actor->SetFaceGenGeomHandle(hFaceGenGeom);
+    if (pactor->TestMoreFlag(5)) pNPC->ScaleFaceBones(apRef->Get3D(false),true);
+    if (!pNPC->TestActorBaseFlag(5)) pactor->SetFaceGenGeomHandle(hFaceGenGeom);
     apRef->OnHeadInitialized();
     if (bUpdateBodyTint)
     {
@@ -2144,12 +2144,12 @@ template <>
 void BSTArray<FaceGenTRIHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     FaceGenTRIHandleEntry* items = static_cast<FaceGenTRIHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    FaceGenTRIHandleEntry* item = items + aiStartIndex;
+    FaceGenTRIHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~FaceGenTRIHandleEntry();
-            ++item;
+            ploc->~FaceGenTRIHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }

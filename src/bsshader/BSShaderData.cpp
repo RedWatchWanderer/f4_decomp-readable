@@ -1527,20 +1527,20 @@ extern char* (*imp_strrchr)(const char*, int);
 
 bool BSShaderData_LoadFromJSONStream(BSShaderData* self, const char* apJSONStream, uint32_t aeShaderType)
 {
-    bool result = false;
+    bool bret = false;
     TempA root;
     Json_Value_ctor_ValueType(&root, 0);
     TempB reader;
     Json_Reader_ctor(&reader);
     const char* pend = imp_strrchr(apJSONStream, 0x7d);
     if (pend) {
-        if (Json_Reader_parse_jsoncpp(&reader, apJSONStream, pend + 1, &root, result)) {
-            result = BSShaderData_LoadFromJSON(self, &root, aeShaderType);
+        if (Json_Reader_parse_jsoncpp(&reader, apJSONStream, pend + 1, &root, bret)) {
+            bret = BSShaderData_LoadFromJSON(self, &root, aeShaderType);
         }
     }
     Json_Reader_dtor(&reader);
     Json_Value_dtor(&root);
-    return result;
+    return bret;
 }
 }   // namespace ns_BSShaderData_LoadFromJSONStream
 
@@ -3731,12 +3731,12 @@ static inline void FormatColor(char* text, float red, float green, float blue)
 void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderData& material) {
     Value value;
     char color[8];
-    if (MaterialTextureSet* textures = material.spTextureSet) {
-        BSShader_Util_SetJSONTextureName(arRoot, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_DIFFUSE);
-        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_NORMAL);
-        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_GLOW);
-        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_HEIGHT);
-        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_ENV);
+    if (MaterialTextureSet* rset = material.spTextureSet) {
+        BSShader_Util_SetJSONTextureName(arRoot, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_DIFFUSE);
+        BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_NORMAL);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_GLOW);
+        BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_HEIGHT);
+        BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_ENV);
     } else {
         Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
         Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
@@ -4108,22 +4108,22 @@ void LoadJSONTexture(
     const Json::Value& arRoot,
     BSShaderTextureSet* aspTextureSet) {
     if (arRoot.isMember(apFieldName)) {
-        const char* pPath = arRoot[apFieldName].asCString();
-        if (pPath && *pPath != '\0') {
-            if (*pPath == '\\' || *pPath == '/') {
-                ++pPath;
+        const char* ptexFile = arRoot[apFieldName].asCString();
+        if (ptexFile && *ptexFile != '\0') {
+            if (*ptexFile == '\\' || *ptexFile == '/') {
+                ++ptexFile;
             }
             char tempPath[260];
-            char* pDst = tempPath;
-            while (*pPath != '\0') {
-                if (*pPath == '\\' && pPath[1] == '\\') {
-                    *pDst++ = '\\';
-                    pPath += 2;
+            char* pcurr = tempPath;
+            while (*ptexFile != '\0') {
+                if (*ptexFile == '\\' && ptexFile[1] == '\\') {
+                    *pcurr++ = '\\';
+                    ptexFile += 2;
                 } else {
-                    *pDst++ = *pPath++;
+                    *pcurr++ = *ptexFile++;
                 }
             }
-            *pDst = '\0';
+            *pcurr = '\0';
             aspTextureSet->SetTextureFilename(aeType, tempPath);
         } else {
             aspTextureSet->SetTextureFilename(aeType, "");

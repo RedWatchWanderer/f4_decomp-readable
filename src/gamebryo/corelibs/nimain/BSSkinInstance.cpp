@@ -1106,20 +1106,20 @@ void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
     saver.SaveLinkID(node->pRootParent);
     saver.SaveLinkID(node->spBoneData);
 
-    uint32_t count = node->BoneTransA_iSize;
+    uint32_t uibones = node->BoneTransA_iSize;
     NiBinaryStream* stream = saver.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&count, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&uibones, 4);
 
     for (SaveObject* object : node->BoneA)
         saver.SaveLinkID(object);
 
-    Entry* list = node->pScaleA;
-    uint32_t written = list ? count : 0;
+    Entry* pscales = node->pScaleA;
+    uint32_t uiscales = pscales ? uibones : 0;
     stream = saver.m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&written, 4);
-    if (written) {
-        for (uint32_t i = 0; i < written; ++i)
-            NiPoint3_SaveBinary(&list[i], &saver);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&uiscales, 4);
+    if (uiscales) {
+        for (uint32_t i = 0; i < uiscales; ++i)
+            NiPoint3_SaveBinary(&pscales[i], &saver);
     }
 }
 }   // namespace ns_BSSkin_Instance_SaveBinary
@@ -1786,10 +1786,10 @@ void RemapClonedSkinBones(BSSkin_Instance *source, BSSkin_Instance *apDest,
                           NiCloningProcess &arProcess) {
   const CloneMap &map = arProcess.m_kCloneMap;
   NiAVObject *root = 0;
-  BSFlattenedBoneTree *oldTree = 0;
-  BSFlattenedBoneTree *newTree = 0;
+  BSFlattenedBoneTree *pboneTreeSource = 0;
+  BSFlattenedBoneTree *pboneTreeDest = 0;
   bool found = map.lookup(source->pRootParent, root);
-  bool treesLoaded = false;
+  bool btreeLookup = false;
   apDest->pRootParent = found ? root : source->pRootParent;
   for (unsigned i = 0; i < source->transforms.size; ++i) {
     NiAVObject *cloned = 0;
@@ -1800,23 +1800,23 @@ void RemapClonedSkinBones(BSSkin_Instance *source, BSSkin_Instance *apDest,
     } else {
       apDest->nodes[i] = 0;
       apDest->transforms[i] = 0;
-      if (!treesLoaded) {
-        oldTree = BSFlattenedBoneTree_Find(source->pRootParent, 1);
-        newTree = BSFlattenedBoneTree_Find(apDest->pRootParent, 1);
-        treesLoaded = true;
+      if (!btreeLookup) {
+        pboneTreeSource = BSFlattenedBoneTree_Find(source->pRootParent, 1);
+        pboneTreeDest = BSFlattenedBoneTree_Find(apDest->pRootParent, 1);
+        btreeLookup = true;
       }
-      if (!oldTree)
+      if (!pboneTreeSource)
         continue;
       NiTransform *originalTransform = source->transforms[i];
-      int index = oldTree->indexOf(originalTransform);
+      int index = pboneTreeSource->indexOf(originalTransform);
       if (index < 0)
         continue;
-      NiAVObject *node = BSFlattenedBoneTree_GetBoneNode_int(oldTree, index);
+      NiAVObject *node = BSFlattenedBoneTree_GetBoneNode_int(pboneTreeSource, index);
       if (node) {
         apDest->nodes[i] = map.lookup(node, cloned) ? cloned : node;
         apDest->transforms[i] = &apDest->nodes[i]->world;
-      } else if (newTree) {
-        FlattenedBone &bone = newTree->pBoneA[index];
+      } else if (pboneTreeDest) {
+        FlattenedBone &bone = pboneTreeDest->pBoneA[index];
         apDest->transforms[i] = bone.spGBNode ? &bone.spGBNode->world : &bone.world;
       }
     }
@@ -3297,12 +3297,12 @@ struct AnchoredTransformArray
 bool AnchoredTransformArray::BSTArray_InitialSetup_BSSkin(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     base.size = 0;
-    bool result = SetAllocSize(aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize);
-    if (result && aiInitialSize != 0) {
+    bool bres = SetAllocSize(aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize);
+    if (bres && aiInitialSize != 0) {
         ConstructItems(0, aiInitialSize);
         base.size = aiInitialSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_BSSkin
 
@@ -3331,24 +3331,24 @@ struct PointerArray_141bb5110 {
 // Sets the element count, growing the block when needed.
 bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(PointerArray_141bb5110* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance
 
@@ -3366,24 +3366,24 @@ struct PointerArray_141bb51a0 {
 // Sets the element count, growing the block when needed.
 bool BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(PointerArray_141bb51a0* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize
 

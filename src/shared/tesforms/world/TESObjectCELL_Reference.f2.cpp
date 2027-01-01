@@ -208,13 +208,13 @@ public:
 
 // src: PC_PDB_2019 0x1403e2d30
 BSMultiBoundNode* TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* apRef) {
-    BSMultiBoundNode* parent = 0;
+    BSMultiBoundNode* pretbound = 0;
     if (pLoadedData) {
         TESObjectREFR* pboundref = apRef->GetMultiBoundRef();
         if (pboundref) {
-            parent = GetMultiBoundNode(pboundref->GetHandle());
+            pretbound = GetMultiBoundNode(pboundref->GetHandle());
         }
-        if (!parent) {
+        if (!pretbound) {
             NiBound refbound = apRef->Get3D()->m_kWorldBound;
             MultiBoundMap* map = GetMultiboundRefMap();
             MultiBoundMap::Entry* current = 0;
@@ -235,17 +235,17 @@ BSMultiBoundNode* TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* apRef) 
                 }
                 iter.advance();
                 if (node) {
-                    BSMultiBound* bound = node->spMultiBound;
-                    float volume = bound->spShape ? bound->spShape->GetVolume() : 0.0f;
-                    if (volume < smallest && bound->spShape->CheckBound(refbound) == 2) {
+                    BSMultiBound* pbound = node->spMultiBound;
+                    float volume = pbound->spShape ? pbound->spShape->GetVolume() : 0.0f;
+                    if (volume < smallest && pbound->spShape->CheckBound(refbound) == 2) {
                         smallest = volume;
-                        parent = node;
+                        pretbound = node;
                     }
                     node->DecRefCount();
                 }
             }
         }
     }
-    return parent;
+    return pretbound;
 }
 }   // namespace ns_TESObjectCELL_FindParentMultiBoundNode

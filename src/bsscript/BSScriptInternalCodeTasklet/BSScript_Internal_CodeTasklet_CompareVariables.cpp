@@ -211,14 +211,14 @@ int CodeTasklet::CompareVariables(const Variable &akVar1,
       } else {
         // Both null checks follow the identity test, so unequal structs return -1.
         if (!a.pPtr && !b.pPtr) {
-          BSTSmartPointer<StructTypeInfo> typeA;
-          BSTSmartPointer<StructTypeInfo> typeB;
-          typeA = a->pType;
-          typeB = b->pType;
-          if (typeA == typeB) {
+          BSTSmartPointer<StructTypeInfo> ptype1;
+          BSTSmartPointer<StructTypeInfo> ptype2;
+          ptype1 = a->pType;
+          ptype2 = b->pType;
+          if (ptype1 == ptype2) {
             StructAutoLock lockA(a.pPtr);
             StructAutoLock lockB(b.pPtr);
-            for (unsigned i = 0; i < typeA->VariablesA.size && result == 0; ++i)
+            for (unsigned i = 0; i < ptype1->VariablesA.size && result == 0; ++i)
               result = CompareVariables(a->variables[i], b->variables[i]);
           } else {
             result = -1;
@@ -239,15 +239,15 @@ int CodeTasklet::CompareVariables(const Variable &akVar1,
       result = akVar1.GetInt() - akVar2.GetInt();
       break;
     case kFloat: {
-      float f1 = int(BSScript_TypeInfo_GetRawType(&akVar1.VarType)) == kFloat
+      float fval1 = int(BSScript_TypeInfo_GetRawType(&akVar1.VarType)) == kFloat
                      ? akVar1.fValue
                      : 0.0f;
-      float f2 = int(BSScript_TypeInfo_GetRawType(&akVar2.VarType)) == kFloat
+      float fval2 = int(BSScript_TypeInfo_GetRawType(&akVar2.VarType)) == kFloat
                      ? akVar2.fValue
                      : 0.0f;
-      float diff = f1 - f2;
-      if (fabsf(diff) > 0.0001f)
-        result = diff < 0.0f ? -1 : 1;
+      float fretVal = fval1 - fval2;
+      if (fabsf(fretVal) > 0.0001f)
+        result = fretVal < 0.0f ? -1 : 1;
       break;
     }
     case kBool: {

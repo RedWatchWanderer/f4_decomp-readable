@@ -195,11 +195,11 @@ bool BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
         const uint32_t uiCapacity = arDestArray.capacity;
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BGSProcedureRangeExecState::WaypointRecord)))
         {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -373,15 +373,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_MovementMessageUpdateRequestImmediate(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140021ca0  bscore/BSTArray.inl:584

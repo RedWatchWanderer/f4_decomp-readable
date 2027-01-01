@@ -504,15 +504,15 @@ ErrorCode ReaderStream::DoCreateAsync(AsyncPtr& arspResult) const
 {
     if (!CompressedSize && UncompressedSize > 0) {
         AsyncPtr spasyncRoot;
-        AsyncPtr source;
+        AsyncPtr spasyncBase;
         SDirectory2::Cursor* cursor = BSTSingletonSDMBase_pinstanceS_SDirectory2->GetCursor();
         cursor->pIndex->Lock.LockForRead();
         unsigned index = static_cast<unsigned char>(Flags);
         if (index < cursor->pIndex->DataFileCount)
-            source = cursor->pIndex->AsyncDataFileA[index];
+            spasyncBase = cursor->pIndex->AsyncDataFileA[index];
         cursor->Clear();
         cursor->pIndex->Lock.UnlockRead();
-        source.pPtr->DoClone(spasyncRoot);
+        spasyncBase.pPtr->DoClone(spasyncRoot);
         if (spasyncRoot.pPtr)
             arspResult = new AsyncReaderStream(spasyncRoot, StartOffset, UncompressedSize, Name);
         else

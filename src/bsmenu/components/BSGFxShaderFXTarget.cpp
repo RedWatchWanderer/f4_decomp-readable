@@ -1324,11 +1324,11 @@ struct BSTEventSinkApplyColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::Add(BSTEventSinkApplyColorUpdateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkApplyColorUpdateEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkApplyColorUpdateEvent**>(data)[index]) BSTEventSinkApplyColorUpdateEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkApplyColorUpdateEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkApplyColorUpdateEvent**>(data)[iindex]) BSTEventSinkApplyColorUpdateEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Add
 
@@ -1483,9 +1483,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
     if (abFreeMemory) {
         while (pAvail != nullptr) {
-            Page* nextFree = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = nextFree;
+            pAvail = pnext;
         }
     }
 }
@@ -1989,10 +1989,10 @@ void* BSTObjectArena_Reserve_BSGFxShaderFXTarget(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x14;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSGFxShaderFXTarget
 

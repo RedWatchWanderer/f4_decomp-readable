@@ -219,17 +219,17 @@ uint64_t BSModsManager::UploadBinaryDataAsync(const char* apContentId, std::uniq
   uint64_t uirequestId = static_cast<uint64_t>(-1);
   if (pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true) && apContentId &&
       *apContentId && aupSource.get() && aupSource->GetSize()) {
-    uint64_t uiSize = aupSource->GetSize();
+    uint64_t uitotalSize = aupSource->GetSize();
     uint64_t uichunkSize = uiUploadBufferSize;
-    uint64_t uichunkCount = (uichunkSize - 1 + uiSize) / uichunkSize;
+    uint64_t uichunkCount = (uichunkSize - 1 + uitotalSize) / uichunkSize;
     if (uichunkCount == 1)
-      uichunkSize = uiSize;
+      uichunkSize = uitotalSize;
 
     std::unique_ptr<uint8_t[]> upbuffer(new uint8_t[uichunkSize]);
     aupSource->Read(uichunkSize, upbuffer.get());
 
     AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Ugc_UploadContentByChunks(
-        pAccountManager->GetAccount(), apContentId, "Mod.ckm", uichunkCount, upbuffer.get(), uichunkSize, uiSize,
+        pAccountManager->GetAccount(), apContentId, "Mod.ckm", uichunkCount, upbuffer.get(), uichunkSize, uitotalSize,
         bnet::CallbackBind<bnet::Callback<ResultPtr, bnet::HttpResponseInfo>, BSModsManager>(
             this, &BSModsManager::OnUploadBinaryData));
     uirequestId = asyncProxy.m_operationId;
@@ -237,7 +237,7 @@ uint64_t BSModsManager::UploadBinaryDataAsync(const char* apContentId, std::uniq
       std::unique_ptr<BSPlatform_BSUploadRequest_ctor_bnet_> upuploadRequest(
           new BSPlatform_BSUploadRequest_ctor_bnet_(asyncProxy, aCallback));
       upuploadRequest->upSource = std::move(aupSource);
-      upuploadRequest->uiSize = uiSize;
+      upuploadRequest->uiSize = uitotalSize;
       upuploadRequest->upBuffer = std::move(upbuffer);
       upuploadRequest->uiChunkSize = uichunkSize;
       upuploadRequest->uiChunkCount = uichunkCount;

@@ -158,9 +158,9 @@ void TESObjectCELL::DetermineCOCPlacement(NiPoint3& aOutPos, NiPoint3& aOutRot) 
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(teleport->GetLinkedDoor(), spdoor);
                 DoorTeleportData* linked = spdoor ? TESObjectREFR_GetTeleport(spdoor) : nullptr;
                 if (linked) {
-                    NiPoint3 position = linked->GetTeleportPosition();
-                    if (ContainsTeleportPosition(position)) {
-                        aOutPos = position;
+                    NiPoint3 telpos = linked->GetTeleportPosition();
+                    if (ContainsTeleportPosition(telpos)) {
+                        aOutPos = telpos;
                         foundDoor = true;
                     }
                 }

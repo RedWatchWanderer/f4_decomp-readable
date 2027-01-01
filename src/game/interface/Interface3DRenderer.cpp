@@ -153,22 +153,22 @@ extern Renderer* Interface3D_Renderer_ctor(void* mem, void* arg1, float fArg3, u
 // src: PC_PDB_2019 0x140ae59b0
 Renderer* LocalFn(void* astrName, uint32_t aeDepth, float aFOV, uint8_t aAlwaysRenderWhenEnabled) {
     BSReadWriteLock_LockForWrite(&Interface3D_RenderersRWLock);
-    Renderer* res = Interface3D_Renderer_GetByName(astrName);
-    if (!res) {
+    Renderer* pr = Interface3D_Renderer_GetByName(astrName);
+    if (!pr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x248, 0, 0);
-        res = mem ? Interface3D_Renderer_ctor(mem, astrName, aFOV, aAlwaysRenderWhenEnabled) : 0;
+        pr = mem ? Interface3D_Renderer_ctor(mem, astrName, aFOV, aAlwaysRenderWhenEnabled) : 0;
         MsgAe59b0 msg(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &Interface3D_Renderers);
         int32_t idx = BSTArrayBase_AddUninitialized(&Interface3D_Renderers.count, &msg, Interface3D_Renderers.cap, 8);
         if (idx != -1 && &Interface3D_Renderers.data[(uint32_t)idx]) {
-            Interface3D_Renderers.data[(uint32_t)idx] = res;
+            Interface3D_Renderers.data[(uint32_t)idx] = pr;
         }
     }
-    res->eDepth = aeDepth;
+    pr->eDepth = aeDepth;
     BSReadWriteLock_UnlockWrite(&Interface3D_RenderersRWLock);
-    return res;
+    return pr;
 }
 }   // namespace ns_Interface3D_Renderer_Create
 
@@ -362,7 +362,7 @@ extern "C" uint8_t Interface3D_Renderer_GetHasWorldAttached()
     BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
     uint32_t r8d = Interface3D_Renderer_Create_data;
     uint8_t bl = 0;
-    uint32_t edx = 0;
+    uint32_t i = 0;
     if (r8d != 0) {
         Cls** rcx = static_cast<Cls**>(Interface3D_Renderers);
         do {
@@ -375,9 +375,9 @@ extern "C" uint8_t Interface3D_Renderer_GetHasWorldAttached()
             } else {
                 bl = 0;
             }
-            ++edx;
+            ++i;
             ++rcx;
-        } while (edx < r8d);
+        } while (i < r8d);
     }
     BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
     return bl;
@@ -419,16 +419,16 @@ bool Interface3D_Renderer_GetHasOffscreen3D()
 
     uint32_t count = Interface3D_Renderer_Create_data;
     bool found = false;
-    uint32_t index = 0;
+    uint32_t i = 0;
 
-    while (index < count) {
+    while (i < count) {
         if (found)
             break;
 
-        ScanElement* element = reinterpret_cast<ScanElement**>(Interface3D_Renderers)[index];
+        ScanElement* element = reinterpret_cast<ScanElement**>(Interface3D_Renderers)[i];
         found = element->tagA != 0 && element->tagB != 0
                 && (element->first != NULL || (element->second != NULL && element->flag != 0));
-        ++index;
+        ++i;
     }
 
     BSReadWriteLock_UnlockRead(lock);
@@ -612,34 +612,34 @@ void Interface3D::Renderer::MainScreen_AddPointLight(
 {
     LightParams params;
     void* memory = MemoryManager::Instance().Allocate(0x190, 0x10, true);
-    Object2* light;
+    Object2* plight;
     if (memory)
-        light = NiPointLight_ctor(memory);
+        plight = NiPointLight_ctor(memory);
     else
-        light = 0;
+        plight = 0;
 
     __m128 x = _mm_load_ss(&aTranslation.x);
     __m128 y = _mm_load_ss(&aTranslation.y);
     __m128 z = _mm_load_ss(&aTranslation.z);
     params.spLookAtObject = 0;
     params.Type = 2;
-    _mm_store_ss(&light->x, x);
-    _mm_store_ss(&light->y, y);
-    _mm_store_ss(&light->z, z);
+    _mm_store_ss(&plight->x, x);
+    _mm_store_ss(&plight->y, y);
+    _mm_store_ss(&plight->z, z);
 
     uint32_t red = aDiffuse.r;
     __m128 zero = _mm_setzero_ps();
-    light->red = red;
-    light->green = aDiffuse.g;
+    plight->red = red;
+    plight->green = aDiffuse.g;
     uint32_t blue = aDiffuse.b;
-    light->radius = aRadius;
-    _mm_store_ss(&light->linearAttenuation, zero);
-    _mm_store_ss(&light->quadraticAttenuation, zero);
-    light->blue = blue;
-    _mm_store_ss(&light->dimmer, _mm_load_ss(&afDimmerVal));
+    plight->radius = aRadius;
+    _mm_store_ss(&plight->linearAttenuation, zero);
+    _mm_store_ss(&plight->quadraticAttenuation, zero);
+    plight->blue = blue;
+    _mm_store_ss(&plight->dimmer, _mm_load_ss(&afDimmerVal));
 
-    _InterlockedIncrement(&light->refs);
-    params.spLight = reinterpret_cast<NiRefObject*>(light);
+    _InterlockedIncrement(&plight->refs);
+    params.spLight = reinterpret_cast<NiRefObject*>(plight);
     LightArray* lights = reinterpret_cast<LightArray*>((uint8_t*)this + 0x1c8);
     BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(lights, params);
     bool& NeedsLightSetup = *reinterpret_cast<bool*>((uint8_t*)this + 0x59);
@@ -1694,18 +1694,18 @@ bool Renderer::Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* arOutUV, cons
     if (!apHitOnly)
         apHitOnly = spScreenAttachedElementRoot;
     arPick.m_spRoot = apHitOnly;
-    NiCamera* cam;
+    NiCamera* pcam;
     int menuMode = Interface3D_Renderer_InitialOffscreenTarget();
     if (menuMode == 0x3c || menuMode == 0x3d)
-        cam = spCamera_PipboyAspect;
+        pcam = spCamera_PipboyAspect;
     else
-        cam = *(UseLongRangeCamera ? &spCamera_NativeAspect_LongRange : &spCamera_NativeAspect);
+        pcam = *(UseLongRangeCamera ? &spCamera_NativeAspect_LongRange : &spCamera_NativeAspect);
     float size[2];
     size[0] = (float)(!omsize ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth);
     size[1] = (float)(!omsize ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
     Vector3 korig;
     Vector3 kdir;
-    NiCamera_WindowPointToRay(cam, (int)arScreenPoint->x, (int)arScreenPoint->y, &korig, &kdir, size[0], size[1]);
+    NiCamera_WindowPointToRay(pcam, (int)arScreenPoint->x, (int)arScreenPoint->y, &korig, &kdir, size[0], size[1]);
     NiPick_PickObjects(&arPick, &korig, &kdir, false);
     if (arPick.m_pickResults_m_uiValidResults)
     {
@@ -3162,10 +3162,10 @@ void Renderer::DisableDisplays()
     while (i < spDisplayGeometryA_iSize)
     {
         Object2* sub = (Object2*)((void**)spDisplayGeometryA_pBuffer)[i];
-        void* value3 = sub->m138;
+        void* psp = sub->m138;
         BSShaderProperty_SetFlag(sub->m138, 0 + 0x3c, 0);
-        BSShaderProperty_SetFlag(value3, 0 + 0x37, 0);
-        BSShaderProperty_ClearRenderPasses(value3);
+        BSShaderProperty_SetFlag(psp, 0 + 0x37, 0);
+        BSShaderProperty_ClearRenderPasses(psp);
         i = i + 1;
     }
     Object3* sub2 = (Object3*)&spDisplayGeometryA_pBuffer;
@@ -4082,16 +4082,16 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
 
     uint32_t count = Interface3D_Renderer_Create_data;
     uint32_t matched = 0;
-    for (uint32_t index = 0; index < count; ++index)
+    for (uint32_t i = 0; i < count; ++i)
     {
         if (abEnabledOnly)
         {
-            Renderer* entry = Interface3D_Renderers[index];
+            Renderer* entry = Interface3D_Renderers[i];
             if (entry->bEnabled == 0)
                 continue;
         }
 
-        Renderer* entry = Interface3D_Renderers[index];
+        Renderer* entry = Interface3D_Renderers[i];
         if (entry->strName == arFn->astrName)
         {
             *arFn->pr = entry;
@@ -4427,17 +4427,17 @@ namespace BSVisit
     {
         BSVisitControl econtrol = kContinue;
         if (apAVObject) {
-            BSGeometry* geometry = apAVObject->IsGeometry();
-            if (geometry) {
-                econtrol = visitor(geometry);
+            BSGeometry* pgeom = apAVObject->IsGeometry();
+            if (pgeom) {
+                econtrol = visitor(pgeom);
             } else {
-                NiNode* node = apAVObject->IsNode();
-                if (node) {
-                    uint32_t icount = node->childrenSize;
+                NiNode* pnode = apAVObject->IsNode();
+                if (pnode) {
+                    uint32_t icount = pnode->childrenSize;
                     for (uint32_t i = 0; i < icount; ++i) {
                         if (econtrol == kStop)
                             break;
-                        NiAVObject* child = node->children[i];
+                        NiAVObject* child = pnode->children[i];
                         econtrol = TraverseScenegraphGeometries(child, visitor);
                     }
                 }
@@ -4618,14 +4618,14 @@ namespace BSVisit
     {
         BSVisitControl control = Continue;
         if (ap3D) {
-            NiNode* node = ap3D->IsNode();
-            if (node) {
-                visitor(node);
-                const unsigned int count = node->m_kChildren.m_usSize;
-                for (unsigned int i = 0; i < count && control != Stop; ++i) {
-                    NiAVObject* child = node->m_kChildren.m_pBase[i].m_pObject;
-                    if (child)
-                        control = TraverseScenegraphNodes(child, visitor);
+            NiNode* pnode = ap3D->IsNode();
+            if (pnode) {
+                visitor(pnode);
+                const unsigned int icount = pnode->m_kChildren.m_usSize;
+                for (unsigned int i = 0; i < icount && control != Stop; ++i) {
+                    NiAVObject* pthing = pnode->m_kChildren.m_pBase[i].m_pObject;
+                    if (pthing)
+                        control = TraverseScenegraphNodes(pthing, visitor);
                 }
             }
         }
@@ -4997,15 +4997,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add
 
@@ -5063,9 +5063,9 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -5154,11 +5154,11 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocat
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiAVObject>*>(data)[index]) NiPointer<NiAVObject>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<NiAVObject>*>(data)[iindex]) NiPointer<NiAVObject>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add
 
@@ -5491,18 +5491,18 @@ struct Renderer {
 // Binds a texture to a pixel-shader slot, marking the slot dirty when the resource or address mode changes.
 void Renderer::SetTexture(uint32_t auiStage, Texture* apTexture)
 {
-    void* resource = apTexture ? apTexture->resource : nullptr;
+    void* psrview = apTexture ? apTexture->resource : nullptr;
     RendererContext* context = BSGraphics_pCurContext;
-    RendererState* state = context ? &context->state : &BSGraphics_pDefaultContext->state;
-    if (state->textures[auiStage] != resource) {
-        state->textures[auiStage] = resource;
+    RendererState* rshadowState = context ? &context->state : &BSGraphics_pDefaultContext->state;
+    if (rshadowState->textures[auiStage] != psrview) {
+        rshadowState->textures[auiStage] = psrview;
         uint32_t bit = 1 << auiStage;
-        state->dirtyTextures |= bit;
+        rshadowState->dirtyTextures |= bit;
         if (apTexture) {
             uint32_t mode = apTexture->addressMode;
-            if (state->addressModes[auiStage] != mode) {
-                state->addressModes[auiStage] = mode;
-                state->dirtyAddressModes |= bit;
+            if (rshadowState->addressModes[auiStage] != mode) {
+                rshadowState->addressModes[auiStage] = mode;
+                rshadowState->dirtyAddressModes |= bit;
             }
         }
     }

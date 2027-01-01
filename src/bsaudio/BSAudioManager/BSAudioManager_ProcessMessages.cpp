@@ -123,7 +123,7 @@ public:
 // src: PC_PDB_2019 0x141acdf00
 void BSAudioManager::ProcessMessages() {
   AutoMemContext context(MC_AUDIO);
-  bool stop = false;
+  bool breturnFromThreadSuspension = false;
   BSSoundMessage *pmsg = 0;
   SoundMessageList *messages = pMessages[iMessageProcessingListIndex];
   if (DeferredMessages.pHead || DeferredMessages.pTail) {
@@ -136,14 +136,14 @@ void BSAudioManager::ProcessMessages() {
     }
   }
   if (messages) {
-    while (!messages->IsEmpty() && !stop) {
+    while (!messages->IsEmpty() && !breturnFromThreadSuspension) {
       pmsg = messages->RemoveHead();
-      PROCESS_AUDIO_MESSAGE_RESULT result = ProcessMessage(pmsg);
-      stop = result == StopProcessing;
-      if (result == PAMR_PROCESSED)
+      PROCESS_AUDIO_MESSAGE_RESULT eresult = ProcessMessage(pmsg);
+      breturnFromThreadSuspension = eresult == StopProcessing;
+      if (eresult == PAMR_PROCESSED)
         pGarbageMessages->Push(pmsg);
     }
-    if (!stop) {
+    if (!breturnFromThreadSuspension) {
       unsigned thread = GetCurrentThreadId();
       if (MessageSpinLock.owningThread == thread) {
         _InterlockedIncrement((long *)&MessageSpinLock.lockCount);
@@ -166,9 +166,9 @@ void BSAudioManager::ProcessMessages() {
     S11_BSAudioManager |= 1;
     uilastUpdateTime = GetTickCount64();
   }
-  uint64_t now = GetTickCount64();
-  uint64_t uideltaMS = now - uilastUpdateTime;
-  uilastUpdateTime = now;
+  uint64_t uicurTime = GetTickCount64();
+  uint64_t uideltaMS = uicurTime - uilastUpdateTime;
+  uilastUpdateTime = uicurTime;
   UpdateFade fade = {this, &uideltaMS};
   BSTScatterTableBase_ConditionalRemoveImpl_VolumeFadeDesc(&VolumeFadeMap_at_8, fade);
   SoundSet soundsToTouch;

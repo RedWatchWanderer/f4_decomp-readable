@@ -133,7 +133,7 @@ struct lambda_461d7bad8322c7c51e9bcb07ab552659
 // src: PC_PDB_2019 0x140f135f0
 int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAwaitingPaths& i, bool& abRemove) const
 {
-    AIProcess* pProcess = 0;
+    AIProcess* pproc = 0;
     NiPointer<Actor> spActor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(i.hActor, spActor);
     Actor* pActor = spActor;
@@ -142,8 +142,8 @@ int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAw
         if (i.spMessageQueue.pPtr->TryPop(*msg))
         {
             BSPathingRequest* pRequest = i.spRequest.pPtr;
-            const BSPathingLocation& rLoc = pRequest->Goal.Location;
-            if (static_cast<unsigned char>(rLoc.uiFlags & 2) <= 0)
+            const BSPathingLocation& arlocation = pRequest->Goal.Location;
+            if (static_cast<unsigned char>(arlocation.uiFlags & 2) <= 0)
             {
                 float heading;
                 if ((pRequest->Goal.Location.uiClientData & 0xc) == 4)
@@ -151,15 +151,15 @@ int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAw
                 else
                     heading = (*reinterpret_cast<ActorVTable**>(pActor))->GetHeading(pActor);
 
-                BSPathingCell* pPathingCell = BSPathingLocation_GetCell(&rLoc).pPtr;
+                BSPathingCell* pPathingCell = BSPathingLocation_GetCell(&arlocation).pPtr;
                 TESObjectCELL* pCell = 0;
-                TESWorldSpace* pWorldSpace = 0;
+                TESWorldSpace* pworldspace = 0;
                 if (pPathingCell)
                 {
                     pCell = reinterpret_cast<PathingCell*>(pPathingCell)->GetCell();
-                    pWorldSpace = reinterpret_cast<PathingCell*>(pPathingCell)->GetWorldSpace();
+                    pworldspace = reinterpret_cast<PathingCell*>(pPathingCell)->GetWorldSpace();
                 }
-                Actor_FinalizeInitPackageLocationsFromPathing(pActor, rLoc.Location, heading, pCell, pWorldSpace);
+                Actor_FinalizeInitPackageLocationsFromPathing(pActor, arlocation.Location, heading, pCell, pworldspace);
             }
             abRemove = true;
         }
@@ -183,9 +183,9 @@ int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAw
     {
         NiPointer<Actor> spRemoveActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(i.hActor, spRemoveActor);
-        pProcess = spRemoveActor ? GetProcess(spRemoveActor) : 0;
-        if (pProcess)
-            pProcess->InitializingPosition = false;
+        pproc = spRemoveActor ? GetProcess(spRemoveActor) : 0;
+        if (pproc)
+            pproc->InitializingPosition = false;
     }
     return 1;
 }

@@ -347,10 +347,10 @@ void BGSScene::ClearData()
     if (bClearItems)
         SetQuestStages(TESQuestStage_usInvalidStageIndexC, TESQuestStage_usInvalidStageIndexC);
 
-    BGSKeywordForm* pValue = 0;
-    if (BGSScene_AllKeywordDataMap.GetAtImpl(this, pValue))
+    BGSKeywordForm* pkeyworddata = 0;
+    if (BGSScene_AllKeywordDataMap.GetAtImpl(this, pkeyworddata))
     {
-        delete pValue;
+        delete pkeyworddata;
         BGSScene_AllKeywordDataMap.RemoveImpl(this);
     }
     pTemplateScene = 0;

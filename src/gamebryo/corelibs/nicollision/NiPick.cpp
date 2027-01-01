@@ -514,11 +514,11 @@ void NiPick_Results_dtor(Results* self)
     int64_t *v1;
     int64_t *v2;
     int64_t *v3;
-    uint32_t v4;
+    uint32_t ui;
 
     *(uint8_t ***)self = (uint8_t **)(&NiPick_Results_vftable);
-    for (v4 = 0; v4 < self->m_usSize; v4 = v4 + 1) {
-        v2 = *(int64_t **)((uint64_t)v4 * 8 + reinterpret_cast<int64_t>(self->m_pBase));
+    for (ui = 0; ui < self->m_usSize; ui = ui + 1) {
+        v2 = *(int64_t **)((uint64_t)ui * 8 + reinterpret_cast<int64_t>(self->m_pBase));
         v3 = (int64_t *)v2[6];
         if (v3 != (int64_t *)0x0) {
             v1 = v3 + 1;
@@ -531,7 +531,7 @@ void NiPick_Results_dtor(Results* self)
                 (*(void (**)(int64_t *))(*v2 + 8))(v2);
             }
         }
-        NiBSScrapAdapter::DeallocateFromScrap((void *)(*(uint8_t **)((uint64_t)v4 * 8 + reinterpret_cast<int64_t>(self->m_pBase))));
+        NiBSScrapAdapter::DeallocateFromScrap((void *)(*(uint8_t **)((uint64_t)ui * 8 + reinterpret_cast<int64_t>(self->m_pBase))));
     }
     *(uint8_t ***)self = (uint8_t **)(&NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable);
     NiBSScrapAdapter::DeallocateFromScrap((void *)(self->m_pBase));

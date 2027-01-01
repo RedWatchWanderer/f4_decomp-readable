@@ -768,10 +768,10 @@ void CombatBehaviorCrouch::Enter()
                 CombatHandlePtr<Actor> sptarget(pController->GetTarget());
                 const float fMinDistance = fCombatCrouchMinTargetDistance.uValue.f;
                 if (CheckDist(spattacker, sptarget) > fMinDistance) {
-                    CombatAimController* pAimController = pController->pActiveAimController;
-                    if (pAimController && pAimController->QFlag(7) && !pAimController->QFlag(5)) {
+                    CombatAimController* pactiveAimController = pController->pActiveAimController;
+                    if (pactiveAimController && pactiveAimController->QFlag(7) && !pactiveAimController->QFlag(5)) {
                         ActorStance crouchStance(1, spattacker->GetFullStance());
-                        if (pAimController->CheckAim(crouchStance, spattacker->GetPosition())) {
+                        if (pactiveAimController->CheckAim(crouchStance, spattacker->GetPosition())) {
                             CombatController_ChangeStance(pController, COMBAT_STANCE_CROUCH);
                             CrouchTimer.Start(CombatAIFormulas::CalcCrouchTime(spattacker));
                         }
@@ -1353,12 +1353,12 @@ void CombatBehaviorMaintainOptimalRange::Update()
     }
     else if (CheckPathTimer.Elapsed())
     {
-        CombatController* const pCombatController = CombatBehaviorAccessors::GetCombatController();
+        CombatController* const pcombatController = CombatBehaviorAccessors::GetCombatController();
         BSPathingLocation destination;
         NiPoint3 targetLocation;
 
         if (spPath->GetPathDestination(destination) &&
-            pCombatController->pCombatState->GetTargetLastSuspectedLocation(targetLocation))
+            pcombatController->pCombatState->GetTargetLastSuspectedLocation(targetLocation))
         {
             CombatHandlePtr_Actor spattacker;
             Actor* pResolvedAttacker;
@@ -1369,13 +1369,13 @@ void CombatBehaviorMaintainOptimalRange::Update()
                 *reinterpret_cast<const NiPoint2*>(&pattacker->Position),
                 *reinterpret_cast<const NiPoint2*>(&destination.Location),
                 *reinterpret_cast<const NiPoint2*>(&targetLocation));
-            const bool bForward = DEG_90_CombatBehaviorRangedMovement >= fmovementAngle;
+            const bool bforward = DEG_90_CombatBehaviorRangedMovement >= fmovementAngle;
 
             CombatRange optimalRange;
             CombatAIFormulas::CalcOptimalRanges(pattacker, targetLocation, optimalRange);
 
             float fMaxAngle;
-            if (bForward)
+            if (bforward)
             {
                 const float fStop = (optimalRange.fMaxRange - optimalRange.fMinRange) *
                                         fCombatMaintainOptimalRangeStopMultForward.uValue.f +
@@ -1403,10 +1403,10 @@ void CombatBehaviorMaintainOptimalRange::Update()
             fMaxAngle *= DEG_1_CombatBehaviorRangedMovement;
             if (!CombatUtilities::CheckMovementAngle(fmovementAngle, fMaxAngle))
             {
-                if (!bForward || !CreatePath())
+                if (!bforward || !CreatePath())
                     spPath->Stop();
             }
-            else if (bForward)
+            else if (bforward)
             {
                 const float fDeltaX = TargetLocation.x - targetLocation.x;
                 const float fDeltaY = TargetLocation.y - targetLocation.y;

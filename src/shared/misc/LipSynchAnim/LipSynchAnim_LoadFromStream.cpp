@@ -137,15 +137,15 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
     LipSynchAnim* result=0;
     LipContainerHeader lvHead;
     arStream.Read(&lvHead,sizeof(lvHead));
-    unsigned int streamBytes=arStream.GetSize();
+    unsigned int uisize=arStream.GetSize();
     unsigned int lipStart=0;
     if(lvHead.uiMagic==0x455a5546 || lvHead.uiMagic==0x46555a45)
     {
-        streamBytes=lvHead.uiLipSize;
+        uisize=lvHead.uiLipSize;
         lipStart=sizeof(lvHead);
     }
     else arStream.Seek(0,static_cast<BSResource::SeekMode>(0));
-    if(streamBytes)
+    if(uisize)
     {
         LipDataHeader LHead;
         arStream.Read(&LHead,sizeof(LHead));
@@ -155,22 +155,22 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
             if(!(LHead.iFlags&8)) LHead.iFlags|=4;
             if(version!=1)
             {
-                --streamBytes;
+                --uisize;
                 arStream.Seek(lipStart+1,static_cast<BSResource::SeekMode>(0));
-                MemoryManager::AutoScrapBuffer buffer(streamBytes);
-                char* raw=static_cast<char*>(buffer.pPtr);
-                if(!raw) raw=new char[streamBytes];
-                arStream.Read(raw,streamBytes);
+                MemoryManager::AutoScrapBuffer buffer(uisize);
+                char* pbuffer=static_cast<char*>(buffer.pPtr);
+                if(!pbuffer) pbuffer=new char[uisize];
+                arStream.Read(pbuffer,uisize);
                 unsigned int ibufferSize=0,nIndex=0;
-                const char* pEnd=raw+streamBytes;
-                while(raw+nIndex<pEnd)
+                const char* pEnd=pbuffer+uisize;
+                while(pbuffer+nIndex<pEnd)
                 {
-                    if(raw[nIndex]) { ++ibufferSize;++nIndex; }
+                    if(pbuffer[nIndex]) { ++ibufferSize;++nIndex; }
                     else
                     {
                         ++nIndex;
                         unsigned short run;
-                        memcpy(&run,raw+nIndex,2);
+                        memcpy(&run,pbuffer+nIndex,2);
                         ibufferSize+=run;
                         nIndex+=2;
                     }
@@ -180,21 +180,21 @@ LipSynchAnim* LipSynchAnim::LoadFromStream(BSIStream& arStream)
                 const bool flag4=(LHead.iFlags&4)!=0;
                 LHead.iFlags=1|(static_cast<unsigned int>(flag4)<<2);
                 arStream.Seek(lipStart,static_cast<BSResource::SeekMode>(0));
-                if(!buffer.pPtr) delete[] raw;
+                if(!buffer.pPtr) delete[] pbuffer;
             }
-            else streamBytes-=sizeof(LHead);
-            char* data=new char[LHead.iSize+16];
+            else uisize-=sizeof(LHead);
+            char* pdata=new char[LHead.iSize+16];
             bool decoded=true;
             if(LHead.iFlags&1)
             {
-                decoded=Decompress(arStream,data,streamBytes,LHead.iSize);
-                if(!decoded) delete[] data;
+                decoded=Decompress(arStream,pdata,uisize,LHead.iSize);
+                if(!decoded) delete[] pdata;
             }
-            else arStream.Read(data,LHead.iSize);
-            if(decoded && data)
+            else arStream.Read(pdata,LHead.iSize);
+            if(decoded && pdata)
             {
-                result=Scatter(data,LHead.iSize,(LHead.iFlags&4)!=0,(LHead.iFlags&8)!=0);
-                delete[] data;
+                result=Scatter(pdata,LHead.iSize,(LHead.iFlags&4)!=0,(LHead.iFlags&8)!=0);
+                delete[] pdata;
             }
         }
         else

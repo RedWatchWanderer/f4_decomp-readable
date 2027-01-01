@@ -31,23 +31,23 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     uint32_t uicount;
     uint8_t *v2;
     int v3;
-    uint32_t index;
+    uint32_t i;
 
     if (((a1 == (uint8_t *)0x0) || (a2 == (uint8_t *)0x0)) || (*(int64_t *)(a1 + 0x38) != 0)) {
         return (::BGSAction const *)((uint8_t *)0x0);
     }
     uicount = *(uint32_t *)(a2 + 0x14);
     v3 = 0xffffffff;
-    index = 0;
+    i = 0;
     if (uicount != 0) {
         do {
             if (v3 != 0xffffffff) goto LAB;
-            v2 = ((uint8_t *)(((::NiFormArray *)(a2))->GetFormAt(index)));
+            v2 = ((uint8_t *)(((::NiFormArray *)(a2))->GetFormAt(i)));
             if (v2 == a1) {
-                v3 = index;
+                v3 = i;
             }
-            index = index + 1;
-        } while (index < uicount);
+            i = i + 1;
+        } while (i < uicount);
         if (v3 != 0xffffffff) {
 LAB:
             v2 = ((uint8_t *)(((::TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetFormOfTypeAtIndex('\x06', v3)));

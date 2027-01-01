@@ -419,11 +419,11 @@ namespace BSTreeNodeUtils
     template<class Container, class Functor>
     void Iterate(const Container& arContainer, Functor& arFunc)
     {
-        for (unsigned int i = 0; i < arContainer.size; ++i)   // src: reasoned (element index)
+        for (unsigned int I = 0; I < arContainer.size; ++I)   // src: reasoned (element index)
         {
-            if ((i & 3) == 0 && BSPrecisionTimer::GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer > BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime)
+            if ((I & 3) == 0 && BSPrecisionTimer::GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer > BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime)
                 break;
-            arFunc(static_cast<BSTreeNode* const*>(arContainer.data)[i]);
+            arFunc(static_cast<BSTreeNode* const*>(arContainer.data)[I]);
         }
     }
 

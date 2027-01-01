@@ -1419,12 +1419,12 @@ struct BSTArray
 
 void BSTArray_ConstructItems_AnimationSystemUtils(BSTArray* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Entry* entry = &owner->pBuffer[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != 0)
-            AnimationSystemUtils_UtilsClipData_ctor(entry, aP0);
-        ++entry;
+        if (ploc != 0)
+            AnimationSystemUtils_UtilsClipData_ctor(ploc, aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationSystemUtils
@@ -1556,7 +1556,7 @@ protected:
 // CombatAnimation_FindAnimation_lambda_a537aee3 is CombatAnimation::FindAnimation over a lambda type, whose name cannot be spelled.
 bool CombatAnimation::CombatAnimation_FindAnimation_lambda_a537aee3(const Finder& arFunctor) throw()
 {
-    bool bFound = false;
+    bool bresult = false;
     BSScrapArray<const TESIdleForm*> idleArray;
     if (BSTSingletonSDMBase_pinstanceS_TESIdleManager->CollectIdles(ActionData, idleArray))
     {
@@ -1572,15 +1572,15 @@ bool CombatAnimation::CombatAnimation_FindAnimation_lambda_a537aee3(const Finder
                 rB = tmp;
             }
         }
-        for (uint32_t i = 0; i < idleArray.base.size && !bFound; i++)
+        for (uint32_t i = 0; i < idleArray.base.size && !bresult; i++)
         {
             ActionData.AnimEvent = idleArray[i]->name;
             ClipData.clear();
             eState = 0;
-            bFound = CheckAnimation(*arFunctor.afMinDistance, *arFunctor.afMaxDistance, *arFunctor.afDirection, *arFunctor.afDirectionThreshold);
+            bresult = CheckAnimation(*arFunctor.afMinDistance, *arFunctor.afMaxDistance, *arFunctor.afDirection, *arFunctor.afDirectionThreshold);
         }
     }
-    return bFound;
+    return bresult;
 }
 }   // namespace ns_CombatAnimation_FindAnimation_lambda_a537aee3
 

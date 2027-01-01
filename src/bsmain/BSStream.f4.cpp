@@ -173,22 +173,22 @@ public:
 bool BSStream::RegisterSaveObject(NiObject* apObject)
 {
     if (pObjectRefMap) {
-        NiObject* pSaveObject = apObject;
+        NiObject* obj2 = apObject;
         unsigned int uiLinkID;
         if (m_kRegisterMap.GetAt(apObject, uiLinkID))
             return false;
 
         NiPointer<BSReference> spReference;
-        NiObjectNET* pObjectNET = apObject ? (apObject->IsKindOf(NiObjectNET_ms_RTTI) ? static_cast<NiObjectNET*>(apObject) : 0) : 0;
-        if (pObjectNET && GetObjectReference(pObjectNET->m_kName.QString())) {
-            spReference = new BSReference(pObjectNET->m_kName.QString());
-            pSaveObject = spReference;
+        NiObjectNET* pn = apObject ? (apObject->IsKindOf(NiObjectNET_ms_RTTI) ? static_cast<NiObjectNET*>(apObject) : 0) : 0;
+        if (pn && GetObjectReference(pn->m_kName.QString())) {
+            spReference = new BSReference(pn->m_kName.QString());
+            obj2 = spReference;
         }
         else {
             spNodeReferences->AddParentRef(*this, apObject);
         }
         m_kRegisterMap.SetAt(apObject, m_kObjects.GetSize());
-        m_kObjects.Add(NiPointer<NiObject>(pSaveObject));
+        m_kObjects.Add(NiPointer<NiObject>(obj2));
         return true;
     }
     return NiStream::RegisterSaveObject(apObject);
@@ -349,11 +349,11 @@ bool BSStream::SaveStream()
         InsertObject(spNodeReferences);
     }
 
-    bool bResult = NiStream::SaveStream();
+    bool bres = NiStream::SaveStream();
     if (spNodeReferences)
     {
         spNodeReferences = 0;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSStream_SaveStream

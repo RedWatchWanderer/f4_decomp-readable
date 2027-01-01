@@ -153,9 +153,9 @@ void BGSWaterCollisionManager_SetWaterGravityFactor(hknpBSWorld* apPhysicsWorld,
         if (motionProperties.m_gravityFactor != aGravityFactor) {
             WorldLock lock(apPhysicsWorld);
             apPhysicsWorld->activateBody(aBodyId);
-            hknpMotion& accessed = apPhysicsWorld->accessMotion(body.m_motionId);
+            hknpMotion& rwmotion = apPhysicsWorld->accessMotion(body.m_motionId);
             motionProperties.m_gravityFactor = aGravityFactor;
-            accessed.m_motionPropertiesId = apPhysicsWorld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
+            rwmotion.m_motionPropertiesId = apPhysicsWorld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
         }
     }
 }

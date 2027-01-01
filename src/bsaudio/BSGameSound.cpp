@@ -238,13 +238,13 @@ __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, _
 
 int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj)
 {
-    unsigned int value5;
+    unsigned int uiprevCue;
     unsigned int value6;
     unsigned int value7;
     unsigned int result;
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
-    value5 = value3;
+    uiprevCue = value3;
     value6 = *(int*)(obj + 0x10);
     value7 = value;
     result = value4;
@@ -256,10 +256,10 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
             if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
             value9 = (unsigned int)bSTArrayHeapAllocator + -1;
         }
-        value5 = *(int*)((char*)*(__int64*)obj + value9 * 4);
+        uiprevCue = *(int*)((char*)*(__int64*)obj + value9 * 4);
         done:
-        if (value7 > value5) {
-            result = value7 - value5 + value4;
+        if (value7 > uiprevCue) {
+            result = value7 - uiprevCue + value4;
         }
         result = result > (unsigned int)value2 ? value4 : result;
     }
@@ -1497,13 +1497,13 @@ unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>& arArray, c
         unsigned int uiLow = 0;
         unsigned int uiHigh = arArray.size - 1;
         while (uiLow != uiHigh) {
-            unsigned int uiMid = uiLow + ((uiHigh - uiLow) >> 1);
-            if (arFunctor(arValue, arArray[uiMid]) || !arFunctor(arArray[uiMid], arValue)) {
-                uiLow = uiMid + 1;
+            unsigned int uimid = uiLow + ((uiHigh - uiLow) >> 1);
+            if (arFunctor(arValue, arArray[uimid]) || !arFunctor(arArray[uimid], arValue)) {
+                uiLow = uimid + 1;
             } else {
-                if (uiMid <= uiLow)
+                if (uimid <= uiLow)
                     break;
-                uiHigh = uiMid - 1;
+                uiHigh = uimid - 1;
             }
         }
         if (!arFunctor(arValue, arArray[uiLow]) && arFunctor(arArray[uiLow], arValue))
@@ -1582,13 +1582,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }

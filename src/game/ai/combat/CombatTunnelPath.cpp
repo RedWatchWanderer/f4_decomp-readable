@@ -1283,17 +1283,17 @@ template <>
 void CombatBlackboard::Set<AITimer>(const CombatBlackboardKey<AITimer>& arKey, const AITimer& arData)
 {
     BSAutoWriteLock lock(&Lock);
-    uint32_t uiOffset;
-    const bool bfound = Map.m_table.GetAt(&arKey, uiOffset);
-    if (!bfound || (uiOffset & 0xf0000000)) {
-        if (bfound && uiOffset != 0xffffffff)
-            uiOffset &= 0x0fffffff;
+    uint32_t uioffset;
+    const bool bfound = Map.m_table.GetAt(&arKey, uioffset);
+    if (!bfound || (uioffset & 0xf0000000)) {
+        if (bfound && uioffset != 0xffffffff)
+            uioffset &= 0x0fffffff;
         else
-            uiOffset = Stack.Allocate(arKey.GetSize());
-        arKey.Construct(Stack.GetData(uiOffset));
-        Map.m_table.SetAt(&arKey, uiOffset);
+            uioffset = Stack.Allocate(arKey.GetSize());
+        arKey.Construct(Stack.GetData(uioffset));
+        Map.m_table.SetAt(&arKey, uioffset);
     }
-    *(AITimer*)Stack.GetData(uiOffset) = arData;
+    *(AITimer*)Stack.GetData(uioffset) = arData;
     lock.Release();
 }
 }   // namespace ns_CombatBlackboard_Set_AITimer

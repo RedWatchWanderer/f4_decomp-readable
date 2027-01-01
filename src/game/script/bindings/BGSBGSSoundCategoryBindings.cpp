@@ -37,9 +37,9 @@ struct SourceOwner : SourceOwnerBase, EventSource {
 
 // Opens a scope on owner's event source and fires it with no arguments.
 void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, SourceOwner* owner) {
-    BSSoundCategoryHandle scope;
-    BSSoundCategoryHandle_ctor(&scope, owner);
-    BSSoundCategoryHandle_Pause(&scope, 0, 0);
+    BSSoundCategoryHandle catHandle;
+    BSSoundCategoryHandle_ctor(&catHandle, owner);
+    BSSoundCategoryHandle_Pause(&catHandle, 0, 0);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_Pause
 
@@ -350,9 +350,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument);
+    void* self = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -432,9 +432,9 @@ typedef void (*VisitFunc)(void* context, int mode, void* hit, float value);
 extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(void* arSelf, VisitFunc apStub, float p1, void* apVM, int auiStackID,
                               Variable* arRetValue) {
     bool ok = true;
-    void* hit = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM, p1);
-    if (hit)
-        apStub(apVM, auiStackID, hit, p1);
+    void* self = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM, p1);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         ok = false;
 

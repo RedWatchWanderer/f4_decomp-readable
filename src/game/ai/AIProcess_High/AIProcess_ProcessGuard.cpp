@@ -530,34 +530,34 @@ void AIProcess::ProcessGuard(Actor* apActor)
         ForEachActorKnowledge(functor);
         if (functor.pActorToWarn) pdata->SetWarnedActor(functor.pActorToWarn->GetActorHandle());
 
-        bool bWithinRadius = true; // whether the actor is within the guard radius
-        float fRadius = 0.0f; // the guard radius
+        bool atLoc = true; // whether the actor is within the guard radius
+        float ftargRadius = 0.0f; // the guard radius
         if (!apActor->IsImmobile())
         {
             if (pdata->pWarnFromLoc)
             {
-                bWithinRadius = pdata->pWarnFromLoc->IsRefAt(apActor);
-                fRadius = pdata->pWarnFromLoc->GetRadius();
+                atLoc = pdata->pWarnFromLoc->IsRefAt(apActor);
+                ftargRadius = pdata->pWarnFromLoc->GetRadius();
             }
             else if (pCurrentPackage->pPackLoc)
             {
-                bWithinRadius = pCurrentPackage->IsActorAtLocation(apActor, false, -1.0f, false);
-                fRadius = static_cast<float>(pCurrentPackage->GetLocationRadius(apActor));
+                atLoc = pCurrentPackage->IsActorAtLocation(apActor, false, -1.0f, false);
+                ftargRadius = static_cast<float>(pCurrentPackage->GetLocationRadius(apActor));
             }
             else if (pTarget)
             {
-                fRadius = pCurrentPackage->pPackTarg ? static_cast<float>(pCurrentPackage->pPackTarg->GetTargValue()) : 30.0f;
-                bWithinRadius = apActor->GetDistanceSqFromReference(pTarget, false, false, true) < fRadius * fRadius;
+                ftargRadius = pCurrentPackage->pPackTarg ? static_cast<float>(pCurrentPackage->pPackTarg->GetTargValue()) : 30.0f;
+                atLoc = apActor->GetDistanceSqFromReference(pTarget, false, false, true) < ftargRadius * ftargRadius;
             }
 
             if (pHigh)
             {
                 if (pdata->eState != GuardActorPackageData::GUARD_STATE_INIT &&
-                    ((apActor->IsPathingComplete() && !bWithinRadius) || apActor->DidPathingFail()))
+                    ((apActor->IsPathingComplete() && !atLoc) || apActor->DidPathingFail()))
                     ProcessGuardStartTravelToLocation(apActor, pdata);
-                SetActorsAnimation(apActor, CalculateMoveMode(apActor, 0.0f, fRadius, fRadius * 2.0f, false, false), true);
+                SetActorsAnimation(apActor, CalculateMoveMode(apActor, 0.0f, ftargRadius, ftargRadius * 2.0f, false, false), true);
             }
-            else if ((apActor->IsPathingComplete() && !bWithinRadius) || apActor->DidPathingFail())
+            else if ((apActor->IsPathingComplete() && !atLoc) || apActor->DidPathingFail())
             {
                 ProcessGuardStartTravelToLocation(apActor, pdata);
             }

@@ -45,18 +45,18 @@ struct CloneNodesVisitor
 // src: reasoned from the code (a visitor of BSDismember::CloneBoneFunctor)
 BSContainer::ForEachResult CloneNodesVisitor::BSDismember_lambda_cca81bb2_operator_call(NiAVObject* apChild)
 {
-    NiNode* pNode = apChild->IsNode();
-    if (pNode)
+    NiNode* pnode = apChild->IsNode();
+    if (pnode)
     {
-        NiNode* pClone = __this->DoClone(pNode, *bcloneNeeded | *abParentNeedsClone, *bcollisionNeeded);
-        if (pClone)
+        NiNode* pchildclone = __this->DoClone(pnode, *bcloneNeeded | *abParentNeedsClone, *bcollisionNeeded);
+        if (pchildclone)
         {
             BSTArray<NiNode*, BSScrapArrayAllocator>& rClones = *childCloneA;
             const uint32_t uiCapacity = rClones.capacity;
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kAllocFunctor(&rClones);
             const uint32_t uiIndex = rClones.AddUninitialized(kAllocFunctor, uiCapacity, sizeof(NiNode*));
             if (uiIndex != (uint32_t)-1)
-                new (&static_cast<NiNode**>(rClones.data)[uiIndex]) NiNode*(pClone);
+                new (&static_cast<NiNode**>(rClones.data)[uiIndex]) NiNode*(pchildclone);
         }
     }
     return BSContainer::Continue;

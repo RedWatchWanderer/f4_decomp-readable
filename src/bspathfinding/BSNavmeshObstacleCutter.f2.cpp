@@ -205,24 +205,24 @@ bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh &arNavmesh, unsigned short 
     obb.MaxLocalPos = PointFromVector(_mm_add_ps(AsVector(spObstacle->BoxMax), AsVector(Margin(0.1f))));
 
     const BSNavmeshTriangle &tri = arNavmesh.Triangles[ausTriIndex];
-    unsigned short first = tri.Vertices[0], second = tri.Vertices[1], third = tri.Vertices[2];
-    NiPoint3 vertPos[3] = {arNavmesh.Vertices[first], arNavmesh.Vertices[second], arNavmesh.Vertices[third]};
+    unsigned short iv0 = tri.Vertices[0], iv1 = tri.Vertices[1], iv2 = tri.Vertices[2];
+    NiPoint3 vertPos[3] = {arNavmesh.Vertices[iv0], arNavmesh.Vertices[iv1], arNavmesh.Vertices[iv2]};
     Segment edges[3] = {Segment(vertPos[0], vertPos[1]), Segment(vertPos[1], vertPos[2]),
                         Segment(vertPos[2], vertPos[0])};
 
     bool bisVertOnPlane[3];
-    int behind = 0, on = 0;
+    int ivertsPastPlane = 0, ivertsOnPlane = 0;
     for (int i = 0; i < 3; ++i) {
         float d = arPlane.Distance(vertPos[i]);
         bisVertOnPlane[i] = d >= -7.5f && d <= 0.1f;
         if (d < 0.1f)
-            ++behind;
+            ++ivertsPastPlane;
         if (bisVertOnPlane[i])
-            ++on;
+            ++ivertsOnPlane;
     }
 
-    if (behind != 3 && on != 2) {
-        if (on == 3) {
+    if (ivertsPastPlane != 3 && ivertsOnPlane != 2) {
+        if (ivertsOnPlane == 3) {
             btriangleWasClipped = true;
         } else {
             for (int i = 0; i < 3 && !btriangleWasClipped; ++i) {
@@ -236,7 +236,7 @@ bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh &arNavmesh, unsigned short 
                     (vertPos[i] - intersection).SqrXYLength() > 56.25f &&
                     (vertPos[next] - intersection).SqrXYLength() > 56.25f) {
                     unsigned short index = arNavmesh.AddVertex(BSNavmeshVertex(intersection));
-                    if (index != first && index != second && index != third) {
+                    if (index != iv0 && index != iv1 && index != iv2) {
                         SplitEdge(arNavmesh, ausTriIndex, i, index);
                         btriangleWasClipped = true;
                     }

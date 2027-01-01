@@ -63,9 +63,9 @@ void TESTopic::InsertTopicInfosAt(unsigned int auiIndex, BSScrapArray<TESTopicIn
       delete[] pTopicInfosA;
       pTopicInfosA = pNewA;
     } else {
-      unsigned int uiDest = uiNumTopicInfos + arInsertA.GetSize() - 1;
+      unsigned int j = uiNumTopicInfos + arInsertA.GetSize() - 1;
       for (unsigned int i = uiNumTopicInfos; i > auiIndex; --i)
-        pTopicInfosA[uiDest--] = pTopicInfosA[i - 1];
+        pTopicInfosA[j--] = pTopicInfosA[i - 1];
       for (unsigned int i = 0; i < arInsertA.GetSize(); ++i)
         pTopicInfosA[auiIndex + i] = arInsertA[i];
     }

@@ -1072,9 +1072,9 @@ private:
 // src: PC_PDB_2019 0x14116d8f0
 void CombatBehaviorCheckUnreachableTarget::Enter()
 {
-    const CombatState* state = CombatBehaviorController_pCurrentThread->behaviorController->combatController->state;
-    for (unsigned int i = 0; i < state->unreachableTargets.GetSize(); ++i) {
-        const ActorHandle handle = state->unreachableTargets[i].GetHandle();
+    const CombatState* pcombatState = CombatBehaviorController_pCurrentThread->behaviorController->combatController->state;
+    for (unsigned int i = 0; i < pcombatState->unreachableTargets.GetSize(); ++i) {
+        const ActorHandle handle = pcombatState->unreachableTargets[i].GetHandle();
         const AITimeStamp stamp(AITimer_fTimer);
         UnreachableTargetMap.SetAt(handle, stamp);
     }
@@ -3364,18 +3364,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatBehaviorMisc(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorMisc(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorMisc_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorMisc_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -3383,16 +3383,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindVali
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorMisc_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorMisc_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x78);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindValidLocation
 
@@ -3460,18 +3460,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyReturnToCombatArea(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyReturnToCombatArea aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x150);
-			made = memory ? CombatPathT_ctor_CombatBehaviorMisc_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorMisc_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xF8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorMisc_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorMisc_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -3479,16 +3479,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyReturnTo
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x118);
-			made = memory ? CombatPathT_ctor_CombatBehaviorMisc_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorMisc_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorMisc_13(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorMisc_13(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyReturnToCombatArea
 
@@ -4860,20 +4860,20 @@ void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 // Releases every node of the table with the given callback and optionally frees its bucket array.
 void BSTScatterTableBase_KillTable_Actor_AITimeStamp(HashTable* table, ReleaseEntryFn aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->buckets;
-    if (entry != 0)
+    BSTScatterTableEntry* pentry = table->buckets;
+    if (pentry != 0)
     {
         uint32_t uisize = table->count;
         while (uisize != 0)
         {
             --uisize;
-            if (entry->pNext != 0)
+            if (pentry->pNext != 0)
             {
-                uint32_t key = entry->Key;
-                aFunctor(&key, &entry->Value);
-                entry->pNext = 0;
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -9803,11 +9803,11 @@ extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;  // th
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent
 
@@ -9847,11 +9847,11 @@ extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;  // th
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent
 

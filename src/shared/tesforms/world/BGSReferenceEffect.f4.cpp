@@ -139,8 +139,8 @@ bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_own
     ScrapBuffer buffer(a_owner->m_actualChunkSize);
     buffer.pLoc = static_cast<const uint8_t*>(buffer.BufferA);
     buffer.usVersion = a_owner->m_currentform_sFormVersion;
-    const bool result = a_owner->TESFile_GetChunkData_uint(buffer.BufferA, buffer.uiSize);
-    if (result) {
+    const bool bres = a_owner->TESFile_GetChunkData_uint(buffer.BufferA, buffer.uiSize);
+    if (bres) {
         uint32_t first = 0;
         uint32_t second = 0;
         buffer.Read(first);
@@ -149,7 +149,7 @@ bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_own
         a_out->pArtObject = first;
         a_out->pEffectShader = second;
     }
-    return result;
+    return bres;
 }
 
 

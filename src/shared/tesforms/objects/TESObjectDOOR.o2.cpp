@@ -147,18 +147,18 @@ bool TESObjectDOOR::CanActorIgnoreLock(DoorLock* apDoorLock, Actor* apActor, TES
     if (!apActor || !apDoorLock)
         return false;
 
-    DoorTeleportData* pTeleport = apDoorRef->GetTeleport();
-    if (pTeleport) {
+    DoorTeleportData* pdata = apDoorRef->GetTeleport();
+    if (pdata) {
         if (apActor->IsFollowing(pPlayer_2))
             return true;
 
         if ((uint8_t)(apActor->uiFlags >> 12) & 1) {
-            TESObjectCELL* pcell = pTeleport->GetTeleportCell();
+            TESObjectCELL* pcell = pdata->GetTeleportCell();
             if (pcell) {
                 if (!pcell->IsActorTrespassing(apActor))
                     return true;
             } else {
-                TESWorldSpace* pworld = pTeleport->GetTeleportWorldSpace();
+                TESWorldSpace* pworld = pdata->GetTeleportWorldSpace();
                 if (!pworld)
                     return true;
                 WorldSpaceOwnerData* pzone = (WorldSpaceOwnerData*)ResolveCachedOrCreatedData(pworld);
@@ -168,7 +168,7 @@ bool TESObjectDOOR::CanActorIgnoreLock(DoorLock* apDoorLock, Actor* apActor, TES
                 if (!pOwner || TESObjectCELL::CheckOwnership(apActor->GetActorBase(), pOwner, -1))
                     return true;
             }
-        } else if (apActor == TESObjectREFR_pPlayerRefr && pTeleport->GetTeleportWorldSpace()) {
+        } else if (apActor == TESObjectREFR_pPlayerRefr && pdata->GetTeleportWorldSpace()) {
             TESObjectCELL* pParent = apDoorRef->pParentCell;
             if (pParent && (pParent->sCellFlags & 1)) {
                 if (TESObjectCELL::CheckOwnership(apActor->GetActorBase(), pParent->GetOwner(), -1))

@@ -55,17 +55,17 @@ void BGSIdleCollection::BGSIdleCollection_RemoveIdleAtIndex(uint32_t aiIndex)
             pIdleArray = nullptr;
         } else {
             --cIdleCount;
-            Unknown_Item** items = new (MemoryManager_Instance_cbuffer) Unknown_Item*[cIdleCount];
+            Unknown_Item** parray = new (MemoryManager_Instance_cbuffer) Unknown_Item*[cIdleCount];
             int32_t before = aiIndex;
             if (before > 0) {
-                memcpy(items, pIdleArray, before * sizeof(Unknown_Item*));
+                memcpy(parray, pIdleArray, before * sizeof(Unknown_Item*));
             }
-            int32_t after = cIdleCount - aiIndex;
-            if (after > 0) {
-                memcpy(&items[aiIndex], &pIdleArray[aiIndex + 1], after * sizeof(Unknown_Item*));
+            int32_t icopycount = cIdleCount - aiIndex;
+            if (icopycount > 0) {
+                memcpy(&parray[aiIndex], &pIdleArray[aiIndex + 1], icopycount * sizeof(Unknown_Item*));
             }
             operator delete[](pIdleArray, MemoryManager_Instance_cbuffer);
-            pIdleArray = items;
+            pIdleArray = parray;
         }
     }
 }

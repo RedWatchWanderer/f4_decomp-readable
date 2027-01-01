@@ -314,8 +314,8 @@ CombatCoverSearchData::CombatCoverSearchData(CombatController *apCombatControlle
   Actor_GetRangedWeaponEquipIndex(spattacker.pObject, equipIndex);
   fActorHighAttackOffset = bcanEnterCover ? GetHorizontalAttackOffset(spattacker.pObject, equipIndex, 5) : FLT_MAX;
   fActorLowAttackOffset = bcanEnterCover ? GetHorizontalAttackOffset(spattacker.pObject, equipIndex, 4) : real_7f7fffff;
-  float fmidHeight = bcanEnterCover ? GetVerticalAttackOffset(spattacker.pObject, equipIndex, 3) : real_7f7fffff;
-  float fveryLowHeight = GetVerticalAttackOffset(spattacker.pObject, equipIndex, 1);
+  float flowCoverFiringHeight = bcanEnterCover ? GetVerticalAttackOffset(spattacker.pObject, equipIndex, 3) : real_7f7fffff;
+  float fveryLowCoverFiringHeight = GetVerticalAttackOffset(spattacker.pObject, equipIndex, 1);
   BSTSmallArray<float, 6> heightArray;
   Actor_GetStanceHeights(spattacker.pObject, heightArray);
   if ((*reinterpret_cast<ActorMethods *const *>(spattacker.pObject))->IsFlying(spattacker.pObject)) {
@@ -329,14 +329,14 @@ CombatCoverSearchData::CombatCoverSearchData(CombatController *apCombatControlle
   ucActorStandCoverHeight = BSNavmeshCoverEdge::GetCoverHeight(heightArray[0], true, false);
   ucActorCrouchCoverHeight = BSNavmeshCoverEdge::GetCoverHeight(heightArray[1], true, false);
   ucActorMinCoverHeight = BSNavmeshCoverEdge::GetCoverHeight(fCombatCoverMinHeightMult_uValue_str * heightArray[1], true, false);
-  ucActorVeryLowCoverHeight = BSNavmeshCoverEdge::GetCoverHeight(fveryLowHeight, false, false);
+  ucActorVeryLowCoverHeight = BSNavmeshCoverEdge::GetCoverHeight(fveryLowCoverFiringHeight, false, false);
   ucActorLowCoverHeight =
       buseCover ? BSNavmeshCoverEdge::GetCoverHeight(heightArray[3], true, false) : ucActorCrouchCoverHeight;
   ucActorLowNarrowCoverHeight = buseCover
                                     ? BSNavmeshCoverEdge::GetCoverHeight(fCombatCoverLowNarrowCoverHeightMult_uValue_str * heightArray[3], true, false)
                                     : ucActorCrouchCoverHeight;
   unsigned char ucminMidHeight = ucActorLowCoverHeight + BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY;
-  unsigned char ucmidHeight = BSNavmeshCoverEdge::GetCoverHeight(fmidHeight, false, false);
+  unsigned char ucmidHeight = BSNavmeshCoverEdge::GetCoverHeight(flowCoverFiringHeight, false, false);
   ucActorMidCoverHeight = ucmidHeight > ucminMidHeight ? ucmidHeight : ucminMidHeight;
   ucActorHighCoverHeight =
       buseCover ? BSNavmeshCoverEdge::GetCoverHeight(heightArray[5], true, false) : ucActorStandCoverHeight;
@@ -616,27 +616,27 @@ CombatCoverLocation* CombatCoverUtilities::CheckCoverLocation(const CombatCoverE
     float fattackOffset = CalculateCoverLocations(arCoverEdge, arCoverEdgeSegment, data, afCoverOffset, coverLocation,
                                             attackLocation);
 
-    bool bUseAttack = (data.ucFlags & 1) && fattackOffset != -FLT_MAX && GetOffsetAttackFlag(afCoverOffset);
-    NiPoint3& rChosen = bUseAttack ? attackLocation : coverLocation;
-    bool bCheckAttack = fattackOffset != -FLT_MAX && !bUseAttack;
+    bool buseAttackLocation = (data.ucFlags & 1) && fattackOffset != -FLT_MAX && GetOffsetAttackFlag(afCoverOffset);
+    NiPoint3& currentCoverLocation = buseAttackLocation ? attackLocation : coverLocation;
+    bool bCheckAttack = fattackOffset != -FLT_MAX && !buseAttackLocation;
 
-    if (apCoverSearch->CheckSearchArea(rChosen)) {
+    if (apCoverSearch->CheckSearchArea(currentCoverLocation)) {
         unsigned int uidirection = GetOffsetOrient(afCoverOffset);
 
         int iFlags = arCoverEdgeSegment.Flags;
         bool bOffsetCover = (bool)(((unsigned)iFlags >> 2) & 1) &&
             !(!uidirection ? (bool)(((unsigned)iFlags >> 4) & 1) : (bool)(((unsigned)iFlags >> 3) & 1));
-        NiPoint3 kCheckLoc = bOffsetCover ? (rChosen + MulScalarLeft((arCoverEdgeSegment.eCoverType == 6) ? data.fActorHighAttackOffset : data.fActorLowAttackOffset, !uidirection ? -arCoverEdge.EdgeVector : arCoverEdge.EdgeVector) * 0.5f) : rChosen;
+        NiPoint3 kCheckLoc = bOffsetCover ? (currentCoverLocation + MulScalarLeft((arCoverEdgeSegment.eCoverType == 6) ? data.fActorHighAttackOffset : data.fActorLowAttackOffset, !uidirection ? -arCoverEdge.EdgeVector : arCoverEdge.EdgeVector) * 0.5f) : currentCoverLocation;
 
         if (fattackOffset != FLT_MAX && CheckCover(arCoverEdge, arCoverEdgeSegment, kCheckLoc, uidirection, data.ThreatLocation)) {
             if (CheckCoverAngle(arCoverEdge, attackLocation, data.ThreatLocation, GetCoverOffsetEdge(afCoverOffset), uidirection,
                                 DEG_1_CombatCoverUtilities * fCombatCoverSearchCheckAngleOffset_uValue_str) &&
-                data.CheckRange(rChosen, 0.0f)) {
+                data.CheckRange(currentCoverLocation, 0.0f)) {
                 if (!bCheckAttack || CheckAttackRangeSq(attackLocation, data.ThreatLocation, data)) {
-                    if (data.CheckSecondaryThreatDistance(rChosen, fCombatCoverSecondaryThreatMinDistance_uValue_str)) {
-                        BSPathingLocation coverPathingLocation(rChosen, arCoverEdge.hEdge->spCell);
+                    if (data.CheckSecondaryThreatDistance(currentCoverLocation, fCombatCoverSecondaryThreatMinDistance_uValue_str)) {
+                        BSPathingLocation coverPathingLocation(currentCoverLocation, arCoverEdge.hEdge->spCell);
                         if (CombatUtilities::CheckNavmeshLocation(coverPathingLocation, data.fActorRadius, apCoverSearch->GetNavmeshFlags()) &&
-                            BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CheckPosition(data.hActor, data.fActorRadius, rChosen)) {
+                            BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CheckPosition(data.hActor, data.fActorRadius, currentCoverLocation)) {
                             bool bAttackFail = bCheckAttack &&
                                 (!CombatUtilities::CheckNavmeshLocation(BSPathingLocation(attackLocation, coverPathingLocation), data.GetNavmeshRadius(), apCoverSearch->GetNavmeshFlags()) ||
                                  !BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CheckPosition(data.hActor, data.fActorRadius, attackLocation));
@@ -769,9 +769,9 @@ bool CombatCoverUtilities::CheckCoverEdge(const CombatCoverEdge& arCoverEdge)
     BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spnavmesh;
     if (arCoverEdge.hEdge.pNavmeshInfo && arCoverEdge.hEdge.pNavmeshInfo->GetNavMesh(spnavmesh))
     {
-        uint16_t usEdgeCover = spnavmesh->GetCoverIndexForEdge(arCoverEdge.hEdge.usTriangle, arCoverEdge.hEdge.iEdge);
+        uint16_t uscoverIndex = spnavmesh->GetCoverIndexForEdge(arCoverEdge.hEdge.usTriangle, arCoverEdge.hEdge.iEdge);
         uint16_t usExpected = arCoverEdge.usCoverEdgeIndexArray[0];
-        if (usEdgeCover == usExpected)
+        if (uscoverIndex == usExpected)
         {
             NiPoint3 vertexArray[2];
             BSNavmeshCoverUtilities::GetCoverEdgeVertices(
@@ -920,14 +920,14 @@ void CombatCoverUtilities::ClipCoverSegment(const CombatCoverEdge& arCoverEdge, 
         }
         for (unsigned short usIndex = usStartIndex; usIndex != 0xffff; --usIndex)
         {
-            const BSNavmeshCoverEdge& rCoverEdge = spnavmesh->QCoverEdge(usIndex);
-            if ((static_cast<unsigned char>(rCoverEdge.uiData) & BSNavmeshCoverEdgeBase_HEIGHT_MASK) < aucMinHeight)
+            const BSNavmeshCoverEdge& coverEdge = spnavmesh->QCoverEdge(usIndex);
+            if ((static_cast<unsigned char>(coverEdge.uiData) & BSNavmeshCoverEdgeBase_HEIGHT_MASK) < aucMinHeight)
             {
-                float fVertexPosition = BSNavmeshCoverUtilities::GetVertexPosition(rCoverEdge, 1) * arCoverEdge.QLength(); // Q14: the scaled vertex position, kept for the bytes (the PDB lists no such local); 422 B with it (exact), 476 B without it with 368 bytes differing
+                float fVertexPosition = BSNavmeshCoverUtilities::GetVertexPosition(coverEdge, 1) * arCoverEdge.QLength(); // Q14: the scaled vertex position, kept for the bytes (the PDB lists no such local); 422 B with it (exact), 476 B without it with 368 bytes differing
                 arSegment.fStart = fVertexPosition > arSegment.fStart ? fVertexPosition : arSegment.fStart;
                 break;
             }
-            if ((rCoverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) == 0)
+            if ((coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) == 0)
             {
                 break;
             }
@@ -1560,9 +1560,9 @@ bool CombatCoverUtilities::FindCoverEdgeSegments(
         if (arCoverEdge.fLength >= arSearchData.fActorRadius)
         {
             CoverHeightArray heightArray;
-            for (unsigned short usIdx = usCoverEdgeIndex; usIdx <= usEndIndex; ++usIdx)
+            for (unsigned short i = usCoverEdgeIndex; i <= usEndIndex; ++i)
             {
-                const BSNavmeshCoverEdge& rEdge = pNavMesh->QCoverEdge(usIdx);
+                const BSNavmeshCoverEdge& rEdge = pNavMesh->QCoverEdge(i);
                 unsigned char ucHeight = rEdge.QHeight();
                 float fEdgeLength = arCoverEdge.fLength;
                 float fPos1 = BSNavmeshCoverUtilities::GetVertexPosition(rEdge, 1);
@@ -1629,16 +1629,16 @@ bool CombatCoverUtilities::FindCoverEdgeSegments(
 
     for (BSTSmallArray<CoverSegment, 32>::const_iterator pSeg = segmentArray.begin(), pEnd = segmentArray.end(); pSeg != pEnd; ++pSeg)
     {
-        const BSNavmeshCoverEdge& rFirst = pNavMesh->QCoverEdge(pSeg->usStartIndex);
+        const BSNavmeshCoverEdge& startCoverEdge = pNavMesh->QCoverEdge(pSeg->usStartIndex);
         const BSNavmeshCoverEdge& rLast = pNavMesh->QCoverEdge(pSeg->usEndIndex);
 
-        float fStartFrac = rFirst.QContinuous(0) ? rFirst.QVertexPosition(0) : 0.0f;
+        float fstartPosition = startCoverEdge.QContinuous(0) ? startCoverEdge.QVertexPosition(0) : 0.0f;
         float fEndFrac = rLast.QContinuous(1) ? rLast.QVertexPosition(1) : 1.0f;
 
         float fEdgeLen = arCoverEdge.fLength;
-        float fStart = fEdgeLen * fStartFrac;
-        float fEnd = fEdgeLen * fEndFrac;
-        float fSegLen = fEnd - fStart;
+        float fStart = fEdgeLen * fstartPosition;
+        float foffsetRight = fEdgeLen * fEndFrac;
+        float fSegLen = foffsetRight - fStart;
         if (fSegLen < arSearchData.fActorRadius)
             continue;
 
@@ -1647,18 +1647,18 @@ bool CombatCoverUtilities::FindCoverEdgeSegments(
         for (unsigned int uiEnd = 0; uiEnd < 2; ++uiEnd)
         {
             if (uiEnd == 0)
-                sFlags |= rFirst.QExtendEdge(0) ? 8 : 0;
+                sFlags |= startCoverEdge.QExtendEdge(0) ? 8 : 0;
             else
                 sFlags |= rLast.QExtendEdge(1) ? 0x10 : 0;
         }
 
-        float fRightLOS = rLast.QHasLOS(1) ? (fEnd + static_cast<float>(rLast.QLOSDistance(1))) : real_7f7fffff;
-        float fLeftLOS = rFirst.QHasLOS(0) ? (fStart - static_cast<float>(rFirst.QLOSDistance(0))) : real_7f7fffff;
+        float fRightLOS = rLast.QHasLOS(1) ? (foffsetRight + static_cast<float>(rLast.QLOSDistance(1))) : real_7f7fffff;
+        float fLeftLOS = startCoverEdge.QHasLOS(0) ? (fStart - static_cast<float>(startCoverEdge.QLOSDistance(0))) : real_7f7fffff;
 
         CombatCoverData kCoverData = *pSeg;
         kCoverData.Flags.Flags = sFlags;
 
-        CombatCoverEdgeSegment coverEdgeSegment(kCoverData, fStart, fEnd, fLeftLOS, fRightLOS);
+        CombatCoverEdgeSegment coverEdgeSegment(kCoverData, fStart, foffsetRight, fLeftLOS, fRightLOS);
 
         if (arSearchData.CheckUseEdges(coverEdgeSegment))
         {
@@ -1887,13 +1887,13 @@ void CombatMantlePathController::Start(CombatPath *apPath) {
   setup.actor = spactor;
   if (setup.actor && spCoverLocation && (setup.actor->nVisFlags & 7) == 7) {
 
-    float forward = spCoverLocation->isLow() ? fCombatCoverMantleCollisionQueryForwardOffsetCover_uValue_str : fCombatCoverMantleCollisionQueryForwardOffsetCrouch_uValue_str;
-    float side = spCoverLocation->isLow() ? fCombatCoverMantleCollisionQueryHorizontalOffsetCover_uValue_str : fCombatCoverMantleCollisionQueryHorizontalOffsetCrouch_uValue_str;
+    float fforwardOffset = spCoverLocation->isLow() ? fCombatCoverMantleCollisionQueryForwardOffsetCover_uValue_str : fCombatCoverMantleCollisionQueryForwardOffsetCrouch_uValue_str;
+    float fhorizontalOffset = spCoverLocation->isLow() ? fCombatCoverMantleCollisionQueryHorizontalOffsetCover_uValue_str : fCombatCoverMantleCollisionQueryHorizontalOffsetCrouch_uValue_str;
     __declspec(align(16)) NiPoint3A height(NiPoint3(0, 0, fCombatCoverMantleCollisionQueryHeight_uValue_str));
     if (Actor_IsMirrored(setup.actor))
-      side = -side;
-    __declspec(align(16)) NiPoint3A lateral = spCoverLocation->CoverEdge.EdgeVector * side;
-    __declspec(align(16)) NiPoint3A offset = spCoverLocation->CoverEdge.Normal * forward;
+      fhorizontalOffset = -fhorizontalOffset;
+    __declspec(align(16)) NiPoint3A lateral = spCoverLocation->CoverEdge.EdgeVector * fhorizontalOffset;
+    __declspec(align(16)) NiPoint3A offset = spCoverLocation->CoverEdge.Normal * fforwardOffset;
     __declspec(align(16)) NiPoint3A adjusted = Sub(setup.actor->data.Location, offset);
     __declspec(align(16)) NiPoint3A shifted =
         ToPoint(_mm_add_ps(_mm_load_ps(&lateral.x), adjusted));
@@ -1902,18 +1902,18 @@ void CombatMantlePathController::Start(CombatPath *apPath) {
     queries.reserve(queries.size + iCombatCoverMantleCollisionQueryCount_uValue_str);
     for (unsigned i = 0; i < iCombatCoverMantleCollisionQueryCount_uValue_str; ++i) {
       float step = i * fCombatCoverMantleCollisionQueryTestOffset_uValue_str;
-      NiPoint3 start =
+      NiPoint3 testLocation =
           static_cast<const NiPoint3 &>(origin) - step * spCoverLocation->CoverEdge.Normal;
-      NiPoint3 end = start - NiPoint3(0.f, 0.f, fCombatCoverMantleCollisionQueryDistance_uValue_str);
+      NiPoint3 end = testLocation - NiPoint3(0.f, 0.f, fCombatCoverMantleCollisionQueryDistance_uValue_str);
       hkVector4f to = ToHavok(end);
-      hkVector4f from;
-      from.m_quad.m128_f32[0] = start.x * fBS2HkScaleSC_CombatCoverUtilities;
-      from.m_quad.m128_f32[1] = start.y * fBS2HkScaleSC_CombatCoverUtilities;
+      hkVector4f start;
+      start.m_quad.m128_f32[0] = testLocation.x * fBS2HkScaleSC_CombatCoverUtilities;
+      start.m_quad.m128_f32[1] = testLocation.y * fBS2HkScaleSC_CombatCoverUtilities;
       hknpRayCastQuery rayQuery;
-      from.m_quad.m128_f32[2] = start.z * fBS2HkScaleSC_CombatCoverUtilities;
-      from.m_quad.m128_f32[3] = 0.f;
+      start.m_quad.m128_f32[2] = testLocation.z * fBS2HkScaleSC_CombatCoverUtilities;
+      start.m_quad.m128_f32[3] = 0.f;
       rayQuery.m_filterData.m_collisionFilterInfo = 0x60000;
-      setEndPoints(rayQuery.m_ray, from, to);
+      setEndPoints(rayQuery.m_ray, start, to);
       bhkCollisionQueryRequest request(rayQuery, 1);
       request.CustomCollideLayers = CombatUtilities::GetMovementCollisionLayers();
       queries.append(bhkCollisionQuery::RequestQuery(request));

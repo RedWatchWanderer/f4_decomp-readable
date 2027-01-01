@@ -437,7 +437,7 @@ void MissileProjectile::UpdateImpl(float afDelta)
         }
     } else if (ImpactsA.size == 0 || GetFlag(38) || eImpactResult == 3) {
         ObjectRefSmartPointer spshooter(GetShooter());
-        Actor* pShooterActor = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spshooter)) : 0) : 0;
+        Actor* pshooterActor = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spshooter)) : 0) : 0;
         NiPoint3 aimAtLocation = NiPoint3_INFINITY_POINT3;
         bool bFirstUpdate = fAge <= 0.0f;
         ObjectRefHandle hdesiredTarget = GetFlag(34) ? GetNullObjectRefHandle() : GetDesiredTarget();
@@ -447,12 +447,12 @@ void MissileProjectile::UpdateImpl(float afDelta)
                 aimAtLocation = spTargetLimbObj->m_kWorld.m_Translate;
             } else {
                 Actor* pTargetActor = spdesiredTarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0;
-                AIProcess* pProcess = pTargetActor ? GetCurrentProcess(pTargetActor) : 0;
-                NiAVObject* pTorso;
-                if (pProcess && (pTorso = AIProcess_GetTorsoNode(pProcess)) != 0)
-                    aimAtLocation = pTorso->m_kWorld.m_Translate;
+                AIProcess* ptargetAIProcess = pTargetActor ? GetCurrentProcess(pTargetActor) : 0;
+                NiAVObject* ptargetTorso;
+                if (ptargetAIProcess && (ptargetTorso = AIProcess_GetTorsoNode(ptargetAIProcess)) != 0)
+                    aimAtLocation = ptargetTorso->m_kWorld.m_Translate;
                 else
-                    GetDesiredTargetWorldLoc(pShooterActor, aimAtLocation);
+                    GetDesiredTargetWorldLoc(pshooterActor, aimAtLocation);
             }
             if (FindImpact(hdesiredTarget) == 0xffffffffu) {
                 if (GetGravity() == 0.0f) {
@@ -498,10 +498,10 @@ void MissileProjectile::UpdateImpl(float afDelta)
             }
         }
         if (bFirstUpdate) {
-            if (pShooterActor) {
-                const ActorState& rState = *pShooterActor;
+            if (pshooterActor) {
+                const ActorState& rState = *pshooterActor;
                 if (!(GetSitSleepState(rState) != 0 || rState.nFlyState == 5 || (rState.nStance >= 2 && rState.nStance <= 5)) ||
-                    Actor_IsOnMount(pShooterActor)) {
+                    Actor_IsOnMount(pshooterActor)) {
                     NiPoint3 ptfrom = spshooter->data.Location;
                     if (ptfrom.z < data.Location.z)
                         ptfrom.z = data.Location.z;
@@ -515,8 +515,8 @@ void MissileProjectile::UpdateImpl(float afDelta)
                 if (pVATS->eMode == 1 && (this == pVATS->spFirstProjectile || this == pVATS->spLastProjectile)) {
                     BGSCameraShot* pcamera = pVATS->GetCurrentCamera();
                     if (!GetFlag(31)) {
-                        float fMinTime = pcamera ? GetMinTime(pcamera) : 0.0f;
-                        if (fMinTime > 0.0f && toTarget.Length() < fMinTime)
+                        float fnearTargetDistance = pcamera ? GetMinTime(pcamera) : 0.0f;
+                        if (fnearTargetDistance > 0.0f && toTarget.Length() < fnearTargetDistance)
                             uiFlags |= 0x80000000ull;
                     }
                 }

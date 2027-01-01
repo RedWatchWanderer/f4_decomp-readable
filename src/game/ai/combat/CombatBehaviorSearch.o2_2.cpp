@@ -1077,15 +1077,15 @@ void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint3
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
-    for (uint32_t index = 0; index < list->base.size; ++index) {
-        Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+    EntryList* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(owner);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, memberArray->base.size);
+    for (uint32_t i = 0; i < memberArray->base.size; ++i) {
+        Entry* pmember = memberArray->begin()[i];
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-        uint32_t start = apSaveGameBuffer->iBufferPosition;
-        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
+        uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
+        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch
@@ -3020,11 +3020,11 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearch(Comba
         if (pgoalPolicy != NULL)
             CombatPathingGoalPolicySearch_operator_assign(pgoalPolicy, &self->handle168);
 
-        layout::CombatPathingSearchPolicyStandard* target = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
-        if (target != NULL) {
-            target->pSearch = reinterpret_cast<CombatNavmeshSearch*>(self->SearchData_pSearch);
-            target->pRequest = reinterpret_cast<CombatPathingRequest*>(self->SearchData_pRequest);
-            reinterpret_cast<void**>(target)[2] = self->value1c8;
+        layout::CombatPathingSearchPolicyStandard* psearchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        if (psearchPolicy != NULL) {
+            psearchPolicy->pSearch = reinterpret_cast<CombatNavmeshSearch*>(self->SearchData_pSearch);
+            psearchPolicy->pRequest = reinterpret_cast<CombatPathingRequest*>(self->SearchData_pRequest);
+            reinterpret_cast<void**>(psearchPolicy)[2] = self->value1c8;
         }
     }
     return bresult;
@@ -3053,9 +3053,9 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearchWander
         void* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearchWander(apSearch);
         if (pgoalPolicy)
             CombatPathingGoalPolicySearchWander_operator_assign(pgoalPolicy, owner->unk168);
-        CombatPathingSearchPolicyStandard* destination = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
-        if (destination)
-            *destination = owner->SearchData;
+        CombatPathingSearchPolicyStandard* psearchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        if (psearchPolicy)
+            *psearchPolicy = owner->SearchData;
     }
     return bresult;
 }
@@ -3234,12 +3234,12 @@ inline bool HasAttached(CombatNavmeshSearchT* owner)
 // checker accepts the owner, tells the listener and returns true.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* owner)
 {
-    bool has = HasAttached(owner);
-    if (!has && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
+    bool bresult = HasAttached(owner);
+    if (!bresult && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
         CombatCoverSearch_StartedSearch(owner->spCoverSearch);
-        has = true;
+        bresult = true;
     }
-    return has;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel
 
@@ -3277,13 +3277,13 @@ void CombatCoverSearch_StartedSearch(void* target);
 
 bool CombatNavmeshSearchT::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyStandard()
 {
-    bool result = pLastSearchedNode != 0;
-    if (!result && spRequest->StartSearch(this))
+    bool bresult = pLastSearchedNode != 0;
+    if (!bresult && spRequest->StartSearch(this))
     {
         CombatCoverSearch_StartedSearch(spCoverSearch);
-        result = true;
+        bresult = true;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyStandard
 

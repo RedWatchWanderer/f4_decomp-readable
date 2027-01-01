@@ -390,25 +390,25 @@ void BGSProcedureForceGreet::InitExecState(BGSProcessContext& arContext) const
 {
     if (arContext.rParams.actor->currentProcess)
     {
-        BGSProcedureDialogueActivateExecState& state =
+        BGSProcedureDialogueActivateExecState& rexecState =
             static_cast<BGSProcedureDialogueActivateExecState&>(arContext.rExecState);
 
         Actor* sptarget = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(state.targetHandle, sptarget);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(rexecState.targetHandle, sptarget);
         NiPointerHolder<Actor> target = { sptarget };
         if (target.ptr)
         {
-            state.Process(arContext);
+            rexecState.Process(arContext);
             target.Release();
         }
         else
         {
-            state.targetHandle = hPlayer_2;
-            AllocateLocation(arContext, 1, state.loc1);
-            AllocateLocation(arContext, 2, state.loc2);
-            state.active = true;
+            rexecState.targetHandle = hPlayer_2;
+            AllocateLocation(arContext, 1, rexecState.loc1);
+            AllocateLocation(arContext, 2, rexecState.loc2);
+            rexecState.active = true;
             TopicParam* param = BGSProcedureBase_ParameterArray_GetParam_2(&paramArray, 0, arContext.GetPackage());
-            state.topic = param->topic;
+            rexecState.topic = param->topic;
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->forceGreet = true;
         }
     }

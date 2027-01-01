@@ -284,10 +284,10 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
     case CheckPaths: {
         BSActorPathingMessage backwardMsg;
         BSActorPathingMessage forwardMsg;
-        bool bbackward = BSActorPathingMessageQueue_TryPop(spBackwardPathQueue, backwardMsg);
-        bool bforward = BSActorPathingMessageQueue_TryPop(spForwardPathQueue, forwardMsg);
-        if (bbackward) {
-            if (bforward) {
+        bool bhasBackwardPath = BSActorPathingMessageQueue_TryPop(spBackwardPathQueue, backwardMsg);
+        bool bhasForwardPath = BSActorPathingMessageQueue_TryPop(spForwardPathQueue, forwardMsg);
+        if (bhasBackwardPath) {
+            if (bhasForwardPath) {
                 eState = Idle;
                 PathLoc actorLoc;
                 StateQueries(*pActor).GetPathingLocation(&actorLoc);
@@ -353,9 +353,9 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
                     if (bvalid) {
                         RefPtr<BSNavmesh> spmesh;
                         if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(warpLoc, filter) && BSPathingLocation_HasNavMeshData(warpLoc) && BSNavmeshInfo_GetNavMesh_BSTSmartPointer(BSPathingLocation_GetBestNavMeshInfo(warpLoc), spmesh)) {
-                            __declspec(align(16)) NiPoint3A point(warpLoc->Location);
-                            BSNavmesh_ComputeTriangleZForLocation(spmesh.ptr, WarpLocation.usTriangle, point, point.z);
-                            warpLoc->Location = point;
+                            __declspec(align(16)) NiPoint3A warpPoint(warpLoc->Location);
+                            BSNavmesh_ComputeTriangleZForLocation(spmesh.ptr, WarpLocation.usTriangle, warpPoint, warpPoint.z);
+                            warpLoc->Location = warpPoint;
                         }
                         fWarpTimer = fWarpMaxTimeSC_uValue_str;
                         eState = WaitForWarp;
@@ -364,7 +364,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
             } else {
                 BSActorPathingMessageQueue_Push(spBackwardPathQueue, backwardMsg);
             }
-        } else if (bforward) {
+        } else if (bhasForwardPath) {
             BSActorPathingMessageQueue_Push(spForwardPathQueue, forwardMsg);
         }
         break;
@@ -385,10 +385,10 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
             NiPoint3 actorEuler;
             StateQueries(*pActor).GetAngle(&actorEuler);
             if (pRegisterInterface) {
-                IMovementMessageInterface* target = pRegisterInterface->GetInterface(&IMovementMessageInterface_TypeString);
-                if (target) {
+                IMovementMessageInterface* pmessageInterface = pRegisterInterface->GetInterface(&IMovementMessageInterface_TypeString);
+                if (pmessageInterface) {
                     ForceWarpBehavior = false;
-                    target->Warp(WarpLocation, actorEuler);
+                    pmessageInterface->Warp(WarpLocation, actorEuler);
                 }
             }
             eState = Idle;

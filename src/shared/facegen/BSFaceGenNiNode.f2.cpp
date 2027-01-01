@@ -292,16 +292,16 @@ extern float BSFaceGenManager_fLodDistance_uValue_str;
 void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool abChanged)
 {
     FaceGenUpdateData objdata;
-    bool bForceMorphUpdates = GetForceMorphUpdates();
-    unsigned int uiCount = GetChildCount();
-    for (unsigned int uiIndex = 0; uiIndex < uiCount; ++uiIndex)
+    bool bforceMorphUpdates = GetForceMorphUpdates();
+    unsigned int iobjCount = GetChildCount();
+    for (unsigned int uiIndex = 0; uiIndex < iobjCount; ++uiIndex)
     {
-        NiAVObject* pkChild = GetAt(uiIndex);
+        NiAVObject* pobj = GetAt(uiIndex);
         bool bBaseApplied = false;
         objdata.bbaseApplied = bBaseApplied;
-        if (!pkChild)
+        if (!pobj)
             continue;
-        BSTriShape* pkTriShape = pkChild->IsTriShape();
+        BSTriShape* pkTriShape = pobj->IsTriShape();
         objdata.ptri = pkTriShape;
         if (!pkTriShape)
             continue;
@@ -319,12 +319,12 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool abChanged)
             objdata.bbaseApplied = bBaseApplied;
         }
         float fDistance = (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->GetCameraPosition() - GetWorldTranslate()).Length();
-        if (bForceMorphUpdates && !bBaseApplied)
+        if (bforceMorphUpdates && !bBaseApplied)
         {
             BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->RefreshMeshFromBaseMorphExtraData(pkTriShape);
             objdata.bbaseApplied = true;
         }
-        if (!GetDisableMorphUpdates() || bForceMorphUpdates)
+        if (!GetDisableMorphUpdates() || bforceMorphUpdates)
         {
             ApplyFacialMorphs(objdata);
         }
@@ -333,7 +333,7 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool abChanged)
             if (bBaseApplied) spAnimationData->ResetCurrentMorphs(0.0f); else spAnimationData->ResetCurrentMorphs(0.0f);
         }
     }
-    if (bForceMorphUpdates)
+    if (bforceMorphUpdates)
         SetFlag(FNF_FORCE_MORPH_UPDATES, false);
 }
 }   // namespace ns_BSFaceGenNiNode_UpdateAllChildrenMorphData

@@ -397,24 +397,24 @@ namespace
     {
         PreloadPowerArmor::NotifyOfPreloadPowerArmor();
         UnloadPowerArmorPreloadData(arWearer);
-        TESRace* apRace = PowerArmor::GetPowerArmorRace();
-        if (apRace) {
-            ExtraPowerArmorPreload* pPreload = new ExtraPowerArmorPreload;
+        TESRace* ppowerArmorRace = PowerArmor::GetPowerArmorRace();
+        if (ppowerArmorRace) {
+            ExtraPowerArmorPreload* pmodelExtra = new ExtraPowerArmorPreload;
             ExtraAnimGraphPreload* pAnimPreload = 0;
-            pPreload->spPreloadedPowerArmorData = new QueuedFile(IO_TASK_PRIORITY_CRITICAL, 0, true);
+            pmodelExtra->spPreloadedPowerArmorData = new QueuedFile(IO_TASK_PRIORITY_CRITICAL, 0, true);
 
-            BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queuedModel(pPreload->spPreloadedPowerArmorData, IO_TASK_PRIORITY_CRITICAL);
+            BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queuedModel(pmodelExtra->spPreloadedPowerArmorData, IO_TASK_PRIORITY_CRITICAL);
             QueueAddonsFunctor queueAddonsFunctor(queuedModel, Actor_GetSex(&arWearer), &arWearer == TESObjectREFR_pPlayerRefr);
             const IKeywordFormBase* pFurnitureKeywords = &arArmorFurniture;
-            arWearer.spExtraList.pPtr->CreateFurnitureEntryData(*pFurnitureKeywords, *pPreload->spPreloadedPowerArmorData);
+            arWearer.spExtraList.pPtr->CreateFurnitureEntryData(*pFurnitureKeywords, *pmodelExtra->spPreloadedPowerArmorData);
 
-            if (apRace->pFormSkin)
-                QueueAddons(&apRace->pFormSkin->ModelArray, queueAddonsFunctor);
+            if (ppowerArmorRace->pFormSkin)
+                QueueAddons(&ppowerArmorRace->pFormSkin->ModelArray, queueAddonsFunctor);
             if (arWearer.pRace->pFormSkin)
                 QueueAddons(&arWearer.pRace->pFormSkin->ModelArray, queueAddonsFunctor);
             QueueAddons(&arArmorToPreload.ModelArray, queueAddonsFunctor);
 
-            unsigned int uiOldLoadLevel = ModelLoader_uiTextureLoadLevel;
+            unsigned int uioriginalLoadLevel = ModelLoader_uiTextureLoadLevel;
             unsigned int uiLoadLevel = GetDesiredDegradeLevel(arArmorFurniture.data.Location, 0.0f);
             BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiLoadLevel);
             ModelLoader::BoundObjectInfo info(arArmorFurniture.data.pObjectReference, &arArmorFurniture, false);
@@ -445,11 +445,11 @@ namespace
                 BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc(&collectUnwearablesFunc.FoundDataA, functor);
             }
 
-            BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiOldLoadLevel);
+            BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uioriginalLoadLevel);
 
-            pAnimPreload = new ExtraAnimGraphPreload(apRace);
+            pAnimPreload = new ExtraAnimGraphPreload(ppowerArmorRace);
             pAnimPreload->LoadAnimGraphs(arWearer, 0);
-            arWearer.spExtraList.pPtr->AddExtra(pPreload);
+            arWearer.spExtraList.pPtr->AddExtra(pmodelExtra);
             arWearer.spExtraList.pPtr->AddExtra(pAnimPreload);
         }
     }

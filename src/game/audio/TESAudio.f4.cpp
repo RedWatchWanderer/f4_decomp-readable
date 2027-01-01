@@ -718,9 +718,9 @@ void TESAudio::UpdateRegionSounds() {
     BSSoundHandle *phndle = 0;
     RegionSoundArray<TESRegionSound *> *plookup = 0;
     BSAutoLock<BSSpinLock> lock(SpaceLock);
-    TESRegion *region = GetCurrentRegion();
-    if (region) {
-      TESRegionData *data = TESRegionDataList_Find(region->dataList, kRegionSound);
+    TESRegion *pregion = GetCurrentRegion();
+    if (pregion) {
+      TESRegionData *data = TESRegionDataList_Find(pregion->dataList, kRegionSound);
       if (data)
         plookup = &reinterpret_cast<RegionSoundData *>(data)->sounds;
     }
@@ -734,21 +734,21 @@ void TESAudio::UpdateRegionSounds() {
       int count = uRegionSoundsAllowedPerUpdate_uValue_str;
       NiPoint3 loc(NiPoint3::ZERO);
       BSSoundHandle hndle;
-      Sky *sky = tes_2->sky;
+      Sky *psky = tes_2->sky;
       TESRegionSound **last = plookup->end();
       for (SoundIter it = plookup->begin(); it.p != last; ++it.p) {
-        TESRegionSound *regionSound = *it.p;
-        if (regionSound && regionSound->pSound) {
-          BGSSoundDescriptorForm *sound = regionSound->pSound;
+        TESRegionSound *prgnSound = *it.p;
+        if (prgnSound && prgnSound->pSound) {
+          BGSSoundDescriptorForm *sound = prgnSound->pSound;
           bool bcanPlay = sound->descriptor.DoAudibilityTest(fRegionSoundPlacementBase_uValue_str);
-          bool looping = !(regionSound->fChance < 1.0f);
-          if (bcanPlay && sky && sky->currentWeather) {
-            unsigned weather = sky->currentWeather->flags;
-            if (!(weather & TESRegionSound_QWeatherFlags(regionSound)))
-              bcanPlay = weather ? false : bcanPlay;
+          bool bisPersistent = !(prgnSound->fChance < 1.0f);
+          if (bcanPlay && psky && psky->currentWeather) {
+            unsigned icurrentConditions = psky->currentWeather->flags;
+            if (!(icurrentConditions & TESRegionSound_QWeatherFlags(prgnSound)))
+              bcanPlay = icurrentConditions ? false : bcanPlay;
           }
           bool found = CurrentRegionSounds_at_8.GetAt(sound->GetFormID(), phndle);
-          if (looping && !found && bcanPlay) {
+          if (bisPersistent && !found && bcanPlay) {
             if (count) {
               BSSoundHandle *pnew = new BSSoundHandle;
               BSSoundHandle *created = pnew;
@@ -760,18 +760,18 @@ void TESAudio::UpdateRegionSounds() {
               BSSoundHandle_FadeInPlay(created, BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeInTime_uValue_str));
               --count;
             }
-          } else if (looping && found && !bcanPlay && BSSoundHandle_IsPlaying(phndle)) {
+          } else if (bisPersistent && found && !bcanPlay && BSSoundHandle_IsPlaying(phndle)) {
             BSSoundHandle_FadeOutAndRelease(phndle, BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeOutTime_uValue_str));
             CurrentRegionSounds_at_8.RemoveAt(sound->GetFormID());
             operator_delete_BGSAIWorldLocation(phndle);
-          } else if (count && !looping && bcanPlay) {
-            float chance = fRegionUpdateTimeSecC * regionSound->fChance;
+          } else if (count && !bisPersistent && bcanPlay) {
+            float chance = fRegionUpdateTimeSecC * prgnSound->fChance;
             if (!(BSRandom_Float0To1() > chance)) {
               loc = BSAudioManager_GetListenerPosition(&BSAudioManager_QInstance());
               RandomizeXZPosition(loc, fRegionSoundPlacementBase_uValue_str, fRegionSoundPlacementRandomOffset_uValue_str);
               loc.z += fRegionSoundPlacementZOffset_uValue_str;
-              float distance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), loc);
-              BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hndle, sound->descriptor, distance, 0x90, 0);
+              float fdist = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), loc);
+              BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hndle, sound->descriptor, fdist, 0x90, 0);
               BSSoundHandle_SetPriority(&hndle, 0xc0);
               BSSoundHandle_SetPosition(&hndle, loc);
               BSSoundHandle_Play(&hndle);

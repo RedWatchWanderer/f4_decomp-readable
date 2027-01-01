@@ -1284,21 +1284,21 @@ struct BSTScatterTableBase
 // Destroys every used slot (after handing it to the visitor) and optionally releases the slot storage.
 void BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(BSTScatterTableBase* table, HashEntryVisitor aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         while (uisize) {
             --uisize;
-            if (entry->pNext) {
-                aFunctor(entry, &entry->Value);
-                RefCountedObject* object = entry->Value.pPtr;
-                entry->pNext = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                RefCountedObject* object = pentry->Value.pPtr;
+                pentry->pNext = 0;
                 if (object && _InterlockedDecrement(&object->refCount) == 0) {
                     delete object;
                 }
-                entry->Key.~BSFixedString();
+                pentry->Key.~BSFixedString();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -1625,13 +1625,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_AnimationSpeedContour* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key.pData == aKey->pData) {
                     cur->Value.Assign(*aValue);
@@ -1644,18 +1644,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_AnimationSpeedContour(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_AnimationSpeedContour(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_AnimationSpeedContour(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_AnimationSpeedContour(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -2020,17 +2020,17 @@ struct BSTSmartPointer_AnimationSpeedContour {
 BSTSmartPointer_AnimationSpeedContour* BSTSmartPointer_AnimationSpeedContour::BSTSmartPointer_operator_assign_AnimationSpeedInformation(const BSTSmartPointer_AnimationSpeedContour& aRhs)
 {
     AnimationSpeedContour* newObject = aRhs.pPtr;
-    AnimationSpeedContour* oldObject = pPtr;
-    if (newObject != oldObject)
+    AnimationSpeedContour* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2048,13 +2048,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_AnimationSpeedInformation_2(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -2604,21 +2604,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation_2
 
@@ -2634,21 +2634,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2
 
@@ -2975,19 +2975,19 @@ void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRe
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

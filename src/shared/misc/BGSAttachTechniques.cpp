@@ -295,17 +295,17 @@ bool BGSAttachTechniques_DetachItem(RefAttachTechniqueInput& arData)
     if (arData.spRoot && arData.spAttaching && arData.spAttaching->m_pkParent)
         Call1e8((IObj*)arData.spRoot, arData.spAttaching);
 
-    void* fade = (arData.spAttaching && Beam(arData.spAttaching)) ? Call30((IObj*)arData.spAttaching) : 0;
+    void* pfadenode = (arData.spAttaching && Beam(arData.spAttaching)) ? Call30((IObj*)arData.spAttaching) : 0;
 
     void* scene = BSShaderManager_St;
-    if (scene && fade)
-        ShadowSceneNode_RemoveObject(scene, fade, true, true);
+    if (scene && pfadenode)
+        ShadowSceneNode_RemoveObject(scene, pfadenode, true, true);
 
     if (arData.spRoot && Beam(arData.spRoot))
     {
-        void* node = Call30((IObj*)arData.spRoot);
-        if (node)
-            BSFadeNode_AtomicUpdateGeomArray(node, false);
+        void* prootFadeNode = Call30((IObj*)arData.spRoot);
+        if (prootFadeNode)
+            BSFadeNode_AtomicUpdateGeomArray(prootFadeNode, false);
     }
     return true;
 }
@@ -1040,37 +1040,37 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject
 {
     bool bRemoved = false;
     if (apTable) {
-        BSTScatterTableEntry* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* pPrev = 0;
             do {
-                if (pEntry->Key.m_pObject == arKey.m_pObject) {
+                if (pentry->Key.m_pObject == arKey.m_pObject) {
                     bRemoved = arFunctor();
                     if (bRemoved) {
-                        BSTScatterTableEntry* pNext = pEntry->pNext;
-                        if (pNext == pTerminator) {
+                        BSTScatterTableEntry* pfree = pentry->pNext;
+                        if (pfree == pTerminator) {
                             if (pPrev)
                                 pPrev->pNext = pTerminator;
-                            NiAVObject* pKeyObject = pEntry->Key.m_pObject;
-                            pEntry->pNext = 0;
+                            NiAVObject* pKeyObject = pentry->Key.m_pObject;
+                            pentry->pNext = 0;
                             if (pKeyObject) {
                                 long count = _InterlockedDecrement(&pKeyObject->m_uiRefCount);
                                 if (count == 0)
                                     pKeyObject->DeleteThis();
                             }
                         } else {
-                            pEntry->pNext = 0;
-                            pEntry->Key.~NiPointer();
-                            memcpy_s(pEntry, sizeof(*pEntry), pNext, sizeof(*pNext));
-                            pNext->pNext = 0;
+                            pentry->pNext = 0;
+                            pentry->Key.~NiPointer();
+                            memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pfree));
+                            pfree->pNext = 0;
                         }
                         ++uiFree;
                     }
                 } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->pNext;
+                    pPrev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bRemoved && pEntry != pTerminator);
+            } while (!bRemoved && pentry != pTerminator);
         }
     }
     return bRemoved;
@@ -1259,19 +1259,19 @@ public:
 // KillTable
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_NiAVObject_BSTArray(void (*aFunctor)(const NiPointer<NiAVObject>&, BSTArrayNiAVObject* const&), bool abFreeMemory)
 {
-    BSTScatterTableEntry* pEntry = pTable;
-    if (pEntry) {
+    BSTScatterTableEntry* pentry = pTable;
+    if (pentry) {
         uint32_t uiCount = uiSize;
         while (uiCount) {
             --uiCount;
-            if (pEntry->pNext) {
-                aFunctor(pEntry->Key, pEntry->Value);
-                NiAVObject* pObject = pEntry->Key.m_pObject;
-                pEntry->pNext = nullptr;
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                NiAVObject* pObject = pentry->Key.m_pObject;
+                pentry->pNext = nullptr;
                 if (pObject)
                     pObject->DecRefCount();
             }
-            ++pEntry;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* pOld = pTable;
@@ -1404,13 +1404,13 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
-        if (!slot->pNext) {
-            new (slot) BSTScatterTableEntry(aKey, aValue, pTerminator);
+        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(aKey, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* cur = slot;
+            BSTScatterTableEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->Key.m_pObject == aKey.m_pObject) {
@@ -1426,19 +1426,19 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
                 BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTArray(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->Key.m_pObject), 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(phead->Key.m_pObject), 0);
                     BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) BSTScatterTableEntry(aKey, aValue, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        new (spare) BSTScatterTableEntry(aKey, aValue, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         BSTScatterTableEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         prev->pNext = spare;
-                        new (slot) BSTScatterTableEntry(aKey, aValue, pTerminator);
+                        new (phead) BSTScatterTableEntry(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }
@@ -1499,11 +1499,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(child, visitor);
                 }
             }
@@ -1529,11 +1529,11 @@ int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObj
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(child, visitor);
                 }
             }
@@ -1558,11 +1558,11 @@ int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, Trav
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(child, visitor);
                 }
             }
@@ -2771,15 +2771,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Add
 
@@ -2797,11 +2797,11 @@ uint32_t NiAVObjectNiPtrArray::Add(const NiPointer<NiAVObject>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiAVObject>*>(data)[index]) NiPointer<NiAVObject>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<NiAVObject>*>(data)[iindex]) NiPointer<NiAVObject>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add
 
@@ -2837,16 +2837,16 @@ uint32_t ElementArray_Append(ElementArray* self, void* amValue)
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = &self->allocator;
 
-    uint32_t index = self->base.AddUninitialized(
+    uint32_t iindex = self->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
         capacity, sizeof(void*));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    void** element = (void**)((char*)self->allocator.data + (uint64_t)index * sizeof(void*));
+    void** element = (void**)((char*)self->allocator.data + (uint64_t)iindex * sizeof(void*));
     if (element != NULL)
         BSFixedString_ctor_3(element, amValue);
 
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques
 
@@ -3517,10 +3517,10 @@ bool BGSMultiTechniqueAttach::IsValidMultiAttach(RefAttachTechniqueInput& arData
             bValid = false;
         for (uint32_t i = 0; bValid && i < pattachNode->m_kChildren_m_usSize; ++i)
         {
-            NiAVObject* pChild = pattachNode->m_kChildren_m_pBase[i];
-            if (pChild)
+            NiAVObject* pchild = pattachNode->m_kChildren_m_pBase[i];
+            if (pchild)
             {
-                if (!pChild->GetExtraData(attachTag))
+                if (!pchild->GetExtraData(attachTag))
                     bValid = false;
             }
         }
@@ -3696,9 +3696,9 @@ namespace AttachPolicy {
             NiAVObject* found = BSUtilities_GetObjectByName(arData.spRoot, &arData.TechniqueSuffix, true, true);
             NiAVObject* targetNode = found ? found->IsNode() : arData.spRoot;
             if (targetNode) {
-                NiAVObject* child = arData.spAttaching;
-                targetNode->AttachChild(child, true);
-                BSShaderUtil_InvalidateRenderPasses(child);
+                NiAVObject* pattachObj = arData.spAttaching;
+                targetNode->AttachChild(pattachObj, true);
+                BSShaderUtil_InvalidateRenderPasses(pattachObj);
                 return true;
             }
         }
@@ -3951,24 +3951,24 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSTArray(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

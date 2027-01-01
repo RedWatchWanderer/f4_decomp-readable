@@ -406,24 +406,24 @@ float GetAngleDelta(float afAngle1, float afAngle2);
 // src: PC_PDB_2019 0x1411fbe80
 void CombatPathingTweener::Update()
 {
-    float fNewTime = fCurrentTime + appTimer_fDelta;
-    if (fNewTime >= fStartTime && fCurrentTime < fEndTime)
+    float fnewTime = fCurrentTime + appTimer_fDelta;
+    if (fnewTime >= fStartTime && fCurrentTime < fEndTime)
     {
-        float fRatio = appTimer_fDelta / (fEndTime - fCurrentTime);
-        if (fRatio >= 1.0f)
-            fRatio = 1.0f;
+        float fmult = appTimer_fDelta / (fEndTime - fCurrentTime);
+        if (fmult >= 1.0f)
+            fmult = 1.0f;
 
         CombatHandlePtr<Actor> spactor(hActor);
         if (spactor)
         {
             NiPoint3 Delta = TargetLocation - spactor->data.Location;
             float fAngleDelta = GetAngleDelta(spactor->data.Angle.z, fTargetAngle);
-            NiPoint3 Step = Delta * fRatio;
+            NiPoint3 Step = Delta * fmult;
             const NiPoint3A Offset(Step.x, Step.y, Step.z);
             const NiPoint3A NewLocation(DirectX::XMVectorAdd(spactor->data.Location, Offset));
             spactor->SetPosition(NewLocation, true);
-            spactor->SetAngleOnReferenceZ(spactor->GetHeading() + fAngleDelta * fRatio);
+            spactor->SetAngleOnReferenceZ(spactor->GetHeading() + fAngleDelta * fmult);
         }
     }
-    fCurrentTime = fNewTime;
+    fCurrentTime = fnewTime;
 }

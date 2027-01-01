@@ -466,8 +466,8 @@ void AIProcess::UpdateKnockState(Actor& arActor)
     if (!pMiddleHigh)
         return;
 
-    const uint32_t knockState = (arActor.actorStateFlags >> 21) & 0xf;
-    if (!knockState)
+    const uint32_t uistate = (arActor.actorStateFlags >> 21) & 0xf;
+    if (!uistate)
         return;
 
     bool hasRagdollFunc = false;
@@ -477,12 +477,12 @@ void AIProcess::UpdateKnockState(Actor& arActor)
     if (graph)
         graph->Release();
 
-    switch (knockState)
+    switch (uistate)
     {
     case 5:
         if (!hasRagdollFunc)
         {
-            void* root = TESObjectREFR_Get3D(&arActor);
+            void* pav = TESObjectREFR_Get3D(&arActor);
             const uint32_t parentIndex = 0x12;
             SceneObject* parent = ActorUtils_GetBodyPart3D_Actor(&arActor, &parentIndex, false, 0);
             if (parent)
@@ -503,8 +503,8 @@ void AIProcess::UpdateKnockState(Actor& arActor)
                     if (!(runtime->flags & 1))
                     {
                         const char* name = BSFixedString_QString(&FixedStrings_strBip01Spine);
-                        CollisionObject* collision = TESObjectREFR_GetActorBone(&arActor, root, name);
-                        if (collision && bhkUtilFunctions_GetFaceUp(collision, 0))
+                        CollisionObject* p180Test = TESObjectREFR_GetActorBone(&arActor, pav, name);
+                        if (p180Test && bhkUtilFunctions_GetFaceUp(p180Test, 0))
                         {
                             movedir.x *= -1.0f;
                             movedir.y *= -1.0f;
@@ -558,11 +558,11 @@ void AIProcess::UpdateKnockState(Actor& arActor)
             AnimationData* pbodyData = Actor_GetBodyPartData(&arActor);
             if (pbodyData)
             {
-                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyData, BGSBodyPartDefs::LIMB_TORSO);
-                if (name && BSFixedString_QString(name))
+                const FixedString* ptorso = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyData, BGSBodyPartDefs::LIMB_TORSO);
+                if (ptorso && BSFixedString_QString(ptorso))
                 {
                     void* root = arActor.operations->getAnimationRoot(&arActor);
-                    if (BSUtilities_GetObjectByName(root, name, true, true))
+                    if (BSUtilities_GetObjectByName(root, ptorso, true, true))
                         break;
                 }
             }
@@ -570,7 +570,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 
         arActor.operations->resetAnimation(&arActor, 0);
         pMiddleHigh->fBleedoutTimer = fExplosionKnockStateExplodeDownTime_uValue_str;
-        arActor.SetKnockState(knockState == 4 ? 3 : 1);
+        arActor.SetKnockState(uistate == 4 ? 3 : 1);
 
         BSFaceGenAnimationData* event = AIProcess_GetFaceAnimationData(this, &arActor);
         if (event && !event->bDead)
@@ -742,7 +742,7 @@ static bool HasMoved(float now, float start)
 
 void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
 {
-    bool refresh = true;
+    bool bexecute = true;
     if (Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) > 0.0f)
     {
         Parent* parent = node->pMiddleHigh;
@@ -755,9 +755,9 @@ void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
         else
             start = node->timing.fPackageStartTime;
         float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-        refresh = fabsf(now - start) >= fMovementBlockedTimer_uValue_str;
+        bexecute = fabsf(now - start) >= fMovementBlockedTimer_uValue_str;
     }
-    if (refresh)
+    if (bexecute)
     {
         AIProcess_AddToProcedureIndexRunning(node, arg, 1);
         if (node->timing.pPackage)

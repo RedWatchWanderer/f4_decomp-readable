@@ -172,10 +172,10 @@ bool BGSSceneActionStartScene::Load(TESFile *apFile) {
     case CHUNK_LCEP: {
       unsigned int iid = 0;
       bResult = apFile->GetChunkData(&iid, 4);
-      BGSScene *pScene = reinterpret_cast<BGSScene *>(static_cast<size_t>(iid));
-      if (pScene) {
+      BGSScene *pscene = reinterpret_cast<BGSScene *>(static_cast<size_t>(iid));
+      if (pscene) {
         pdata = new STARTSCENEACTIONDATA;
-        pdata->pScene = pScene;
+        pdata->pScene = pscene;
         ScenesA.Add(pdata);
       }
       break;
@@ -309,9 +309,9 @@ void BGSSceneActionStartScene::Copy(BGSSceneAction* apCopy)
     BGSSceneActionStartScene* pCopy = static_cast<BGSSceneActionStartScene*>(apCopy);
     ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(ScenesA, true);
     for (uint32_t i = 0; i < pCopy->ScenesA.size; ++i) {
-        STARTSCENEACTIONDATA* pData = new (Unknown_Allocate(MemoryManager_Instance_cbuffer, sizeof(STARTSCENEACTIONDATA))) STARTSCENEACTIONDATA;
-        pData->Copy(*pCopy->ScenesA[i]);
-        ScenesA.Add(pData);
+        STARTSCENEACTIONDATA* pinfo = new (Unknown_Allocate(MemoryManager_Instance_cbuffer, sizeof(STARTSCENEACTIONDATA))) STARTSCENEACTIONDATA;
+        pinfo->Copy(*pCopy->ScenesA[i]);
+        ScenesA.Add(pinfo);
     }
     bEndSceneSayGreeting = pCopy->bEndSceneSayGreeting;
 }
@@ -471,17 +471,17 @@ void BGSSceneActionStartScene::FindScene()
 {
     // Walk the candidate scenes until one is chosen.
     for (unsigned int i = 0; !pScene && i < ScenesA.GetSize(); ++i) {
-        STARTSCENEACTIONDATA* pData = ScenesA[i];
+        STARTSCENEACTIONDATA* pinfo = ScenesA[i];
         // Look up the reference that fills this action's alias in the candidate's quest.
         // Q14: the lookup goes through LookupRefByHandle into a second holder; one holder handed straight to
         // GetSmartPointer saves other registers and builds a shorter function.
-        BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pData->pQuest->GetAliasedRef(iActorID)));
+        BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pinfo->pQuest->GetAliasedRef(iActorID)));
         // Run the candidate's conditions on that reference; the quest is passed only when a scene is set.
-        ConditionCheckParams conditionParams(spref, 0, pData->pScene ? pData->pQuest : 0);
-        if (pData->Conditions.IsTrue(conditionParams)) {
+        ConditionCheckParams conditionParams(spref, 0, pinfo->pScene ? pinfo->pQuest : 0);
+        if (pinfo->Conditions.IsTrue(conditionParams)) {
             // The conditions hold: this scene starts, at its own phase.
-            pScene = pData->pScene;
-            usSceneStartPhase = pData->usPhase;
+            pScene = pinfo->pScene;
+            usSceneStartPhase = pinfo->usPhase;
         }
     }
 }
@@ -753,28 +753,28 @@ void BGSSceneActionStartScene::StartAction(BGSScene* apParentScene)
         RefSmartPointer spref(apParentScene->pParentQuest->GetAliasedRef(actorID));
         if (spref)
         {
-            Actor* actor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
-            if (actor)
+            Actor* pactor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+            if (pactor)
             {
-                actor->StopCurrentDialogue(true);
-                actor->StartGreetingPlayer(0, true);
+                pactor->StopCurrentDialogue(true);
+                pactor->StartGreetingPlayer(0, true);
             }
         }
     }
     else
     {
         FindScene();
-        const unsigned int startPhase = usSceneStartPhase;
+        const unsigned int istartphase = usSceneStartPhase;
         if (pScene)
         {
-            const unsigned int actorCount = apParentScene->GetActorCount();
-            const float maxDistance = apParentScene->GetMaxDialogueDistance();
+            const unsigned int numRefsInScene = apParentScene->GetActorCount();
+            const float fdist = apParentScene->GetMaxDialogueDistance();
             BGSScene* const scene = pScene;
-            const float distanceLimit = (static_cast<float>(actorCount) + 1.0f) * maxDistance;
+            const float fbreakdistance = (static_cast<float>(numRefsInScene) + 1.0f) * fdist;
             if (scene->IsPlayerDialogue() && !scene->IgnoresDialogueDistance())
             {
                 const TESObjectREFR* player = pPlayer_2;
-                if (player->GetDistanceFromPoint(scene->FindSceneCenterPoint(true)) > distanceLimit)
+                if (player->GetDistanceFromPoint(scene->FindSceneCenterPoint(true)) > fbreakdistance)
                     return;
             }
 
@@ -786,7 +786,7 @@ void BGSSceneActionStartScene::StartAction(BGSScene* apParentScene)
             pScene = nextScene;
             nextScene->m_uFlags.ClearBit(4u);
             pScene->SetSceneActive(true);
-            pScene->iStartPhase = startPhase;
+            pScene->iStartPhase = istartphase;
         }
     }
 }

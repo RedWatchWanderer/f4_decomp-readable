@@ -289,9 +289,9 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
     NiNode* root = static_cast<NiNode*>(apObj3D);
     NiNode* result = 0;
     NiPointer<NiNode> source;
-    BIPOBJECT* part =
+    BIPOBJECT* pbipobj =
         apBiped.pPtr ? (aeAttachmentType != -1 ? &apBiped.pPtr->object[aeAttachmentType] : 0) : 0;
-    BGSObjectInstance instance(part ? BGSObjectInstance(part->Parent) : BGSObjectInstance(0, 0));
+    BGSObjectInstance instance(pbipobj ? BGSObjectInstance(pbipobj->Parent) : BGSObjectInstance(0, 0));
     ModelArgs argstype(3, 0, true, false, true, true, instance.pObject && instance.pObject->cFormType == WEAP_ID,
                        true);
     ModelHandle handle;
@@ -299,8 +299,8 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
     {
         NiCloningProcess cloneData;
         source = handle.pEntry->node;
-        if (part)
-            BSModelDB_HandleListHead_Add(&part->HandleList, handle);
+        if (pbipobj)
+            BSModelDB_HandleListHead_Add(&pbipobj->HandleList, handle);
         NiPointer<NiNode> clone;
         if (!BSUtilities_HasMorpherController(source))
             clone = NiObject_Clone_NiCloningProcess(source, cloneData);
@@ -313,12 +313,12 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
             Actor* actor = ref && ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
             const BGSObjectInstanceExtra* pmodextra =
                 AttachModsForBipedObject(aeAttachmentType, *actor, clone, argstype,
-                              PlayerCharacter_Is1stPersonBiped(pPlayer_2, apBiped), instance, part ? &part->HandleList : 0);
-            if (part)
-                BIPOBJECT_SetModExtra(part, pmodextra);
+                              PlayerCharacter_Is1stPersonBiped(pPlayer_2, apBiped), instance, pbipobj ? &pbipobj->HandleList : 0);
+            if (pbipobj)
+                BIPOBJECT_SetModExtra(pbipobj, pmodextra);
         }
-        const BGSModelMaterialSwap* swap = apModel->GetMaterialSwap();
-        BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(clone, swap, 0, part ? part->Parent.spInstanceData : 0, 0);
+        const BGSModelMaterialSwap* pmodelswap = apModel->GetMaterialSwap();
+        BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(clone, pmodelswap, 0, pbipobj ? pbipobj->Parent.spInstanceData : 0, 0);
         BipedAnim_AddAddonNodes(source, clone, aeAttachmentType, apRequester, apBiped);
         TESObjectREFR_AddMasterParticleAddonNodes(clone, false);
         if (clone)

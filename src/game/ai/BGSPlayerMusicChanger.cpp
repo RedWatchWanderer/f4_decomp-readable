@@ -354,8 +354,8 @@ struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
+    uint32_t isize = arr->count;
+    for (uint32_t i = start; i < isize && result == -1; ++i) {
         if (((void**)arr->data)[i] == *(void**)key)
             result = i;
     }
@@ -442,15 +442,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_Add
 

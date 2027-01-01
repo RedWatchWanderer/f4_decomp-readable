@@ -1050,13 +1050,13 @@ public:
 
 // src: PC_PDB_2019 0x14104e050
 float CombatInventoryItemMelee::CalculateScore(CombatController *apCombatController) const throw() {
-  float fScore = CalculateScore(apCombatController, BGSObjectInstanceT<TESObjectWEAP>(Item));
+  float fscore = CalculateScore(apCombatController, BGSObjectInstanceT<TESObjectWEAP>(Item));
   const BGSEquipSlot *pSlot = pEquipSlot;
-  fScore -= (pSlot->ParentSlotA.size == 0 &&
+  fscore -= (pSlot->ParentSlotA.size == 0 &&
              pSlot != ActorRef(apCombatController->Attacker()).actor->GetEquipSlot(BGSEquipIndex_DEFAULT))
                 ? fCombatInventoryDualWieldScorePenalty_uValue_str
                 : 0.0f;
-  return fScore;
+  return fscore;
 }
 }   // namespace ns_CombatInventoryItemMelee_CalculateScore
 
@@ -4331,7 +4331,7 @@ public:
 
 void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint32_t outputValue1;
+    uint32_t uieffectIndex;
     CombatObjectT_LoadGame_CombatFormObject();
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(self + 0x10, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
@@ -4341,11 +4341,11 @@ void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x40, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x44, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    outputValue1 = 0;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4);
+    uieffectIndex = 0;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&uieffectIndex), 4, 4);
     const uint64_t callResult11 = reinterpret_cast<CombatInventoryItemMagic*>(self)->GetMagic();
     if (!(callResult11 == 0)) {
-        const uint32_t value14 = outputValue1;
+        const uint32_t value14 = uieffectIndex;
         const uint32_t value15 = *reinterpret_cast<const uint32_t*>(callResult11 + 0xa8);
         if (!(value15 <= value14)) {
             const uint64_t value16 = *reinterpret_cast<const uint64_t*>(callResult11 + 0x98);

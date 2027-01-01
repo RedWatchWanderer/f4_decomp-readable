@@ -175,11 +175,11 @@ bool Workshop::IsActiveExplosive(TESObjectREFR& arRef)
     }
     if (!isExploding)
     {
-        BGSDestructibleObjectForm* pDestructible = BGSDestructibleObjectForm::GetDestructionForm(arRef.QBaseObject());
-        if (pDestructible && pDestructible->pData)
+        BGSDestructibleObjectForm* pdof = BGSDestructibleObjectForm::GetDestructionForm(arRef.QBaseObject());
+        if (pdof && pdof->pData)
         {
             const float fHealth = arRef.QExtraList()->GetObjectHealth();
-            if (pDestructible->CalculateDangerousExplosionTerminalTime((unsigned char)(int)(fHealth / pDestructible->GetMaxHealth(&arRef) * 100.0f), 0.0f, 0.0f, 0, 0) > 0.0f)
+            if (pdof->CalculateDangerousExplosionTerminalTime((unsigned char)(int)(fHealth / pdof->GetMaxHealth(&arRef) * 100.0f), 0.0f, 0.0f, 0, 0) > 0.0f)
                 isExploding = true;
         }
     }

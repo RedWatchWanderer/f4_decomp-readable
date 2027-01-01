@@ -573,22 +573,22 @@ public:
 // src: PC_PDB_2019 0x140fbf8f0
 STAGGER_MAGNITUDE HitData::CalculateStagger(Actor *apAggressor,
                                             Actor *apTarget) {
-  STAGGER_MAGNITUDE stagger = kNone;
+  STAGGER_MAGNITUDE eresult = kNone;
   if (apAggressor && apTarget && !HasFlag(14)) {
     BGSObjectInstanceT<TESObjectARMO> attackShield(
         apAggressor->IsBashing() ? apAggressor->GetCurrentShield()
                                  : BGSObjectInstanceT<TESObjectARMO>());
-    stagger = CombatFormulas::CalcAttackStagger(
+    eresult = CombatFormulas::CalcAttackStagger(
         apAggressor, apTarget,
         attackShield.object
             ? attackShield
             : static_cast<const BGSObjectInstance &>(Weapon));
-    if (stagger > kNone && apTarget->GetBlocking() &&
+    if (eresult > kNone && apTarget->GetBlocking() &&
         !apTarget->IgnoreBlock()) {
-      int resistance;
+      int eblockMagnitude;
       auto shield = apTarget->GetCurrentShield();
       if (shield.object)
-        resistance =
+        eblockMagnitude =
             shield.instanceData
                 ? static_cast<ArmorInstanceData *>(shield.instanceData)->stagger
                 : shield.object->stagger;
@@ -598,22 +598,22 @@ STAGGER_MAGNITUDE HitData::CalculateStagger(Actor *apAggressor,
         BGSObjectInstanceT<TESObjectWEAP> weapon(
             current.object ? current : apTarget->GetUnarmedWeapon());
         if (weapon.object)
-          resistance =
+          eblockMagnitude =
               weapon.instanceData
                   ? static_cast<WeaponInstanceData *>(weapon.instanceData)
                         ->stagger
                   : weapon.object->stagger;
         else
-          resistance = 0;
+          eblockMagnitude = 0;
       }
-      if (resistance + iStaggerBlockOffset_uValue_str >= stagger)
-        stagger = kNone;
+      if (eblockMagnitude + iStaggerBlockOffset_uValue_str >= eresult)
+        eresult = kNone;
     }
-    if (stagger == kNone && apAggressor == TESObjectREFR_pPlayerRefr &&
+    if (eresult == kNone && apAggressor == TESObjectREFR_pPlayerRefr &&
         apTarget->GetBlocking() && apTarget == BSTSingletonSDMBase_pinstanceS_VATS->target)
-      stagger = kSmall;
+      eresult = kSmall;
   }
-  return stagger;
+  return eresult;
 }
 }   // namespace ns_HitData_CalculateStagger
 
@@ -1141,8 +1141,8 @@ void HitData::AdjustAttackDamage() {
     fdamageMult *= owner.Value(*BSTSingletonImplicit_ActorValue_QInstance().attackDamageMult);
   }
   if (TestFlag(18) && aggressor && aggressor->pRace->HasFlag(19)) {
-    unsigned count = CombatFormulas_GetNumCrippledAttackConditions(*aggressor);
-    fdamageMult *= count > 1 ? fCombatDamageMeleeCrippledMultipleMult_uValue_str : count ? fCombatDamageMeleeCrippledSingleMult_uValue_str : 1.0f;
+    unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(*aggressor);
+    fdamageMult *= uicrippledAttackCount > 1 ? fCombatDamageMeleeCrippledMultipleMult_uValue_str : uicrippledAttackCount ? fCombatDamageMeleeCrippledSingleMult_uValue_str : 1.0f;
   }
   if (spVATSCommand)
     fdamageMult *= spVATSCommand->fDamageMult;
@@ -1337,7 +1337,7 @@ void HitData::DetermineOutcome()
 
     bool absolute = false;
     bool alwaysExplode = false;
-    int chance = 0;
+    int iexplodeChance = 0;
 
     if (eDamageLimb != BGSBodyPartDefs::kNone) {
         BGSBodyPartData* pbodyPartData = Actor_GetBodyPartData_(sptarget);
@@ -1346,14 +1346,14 @@ void HitData::DetermineOutcome()
             if (pbodyPart) {
                 const unsigned char flags = pbodyPart->Flags();
                 if (flags & BGSBodyPart::kExplodable) {
-                    chance = pbodyPart->ExplosionChance();
+                    iexplodeChance = pbodyPart->ExplosionChance();
                     absolute = (flags & BGSBodyPart::kChanceIsAbsolute) != 0;
-                    alwaysExplode = absolute && chance >= 100;
+                    alwaysExplode = absolute && iexplodeChance >= 100;
                 }
                 ActorValueInfo* pinfo = pbodyPart->Condition();
                 if (pinfo && GetValueType(pinfo) == static_cast<ActorValue::AVType>(5)) {
-                    const float value = sptarget->GetActorValue(*pinfo);
-                    if (value > 0.0f && !(value - fTargetedLimbDamage > 0.0f))
+                    const float flimbCondition = sptarget->GetActorValue(*pinfo);
+                    if (flimbCondition > 0.0f && !(flimbCondition - fTargetedLimbDamage > 0.0f))
                         uiFlags |= kCripple;
                 }
             }
@@ -1361,17 +1361,17 @@ void HitData::DetermineOutcome()
     }
 
     const ActorValueInfo& healthInfo = *ActorValue::QInstance().pHEALTH;
-    const float health = sptarget->GetActorValue(healthInfo);
+    const float fcurrentHealth = sptarget->GetActorValue(healthInfo);
     NiPointer<Actor> spaggressor;
     ActorHandleManager::GetSmartPointer(hAggressor, spaggressor);
 
-    const float damage =
+    const float ftotalDamage =
         sptarget == TESObjectREFR_pPlayerRefr_ || (spaggressor && spaggressor == TESObjectREFR_pPlayerRefr_)
             ? Actor_DifficultyLevelAdjustHealthModifier_(sptarget, fHealthDamage)
             : fHealthDamage;
 
     // A positive remainder still requires an explicit death check.
-    if (!(health - damage > 0.0f) || IsDead(sptarget)) {
+    if (!(fcurrentHealth - ftotalDamage > 0.0f) || IsDead(sptarget)) {
         uiFlags |= kFatal;
         // Torso hits need Bloody Mess unless the explosion is guaranteed.
         if (eDamageLimb != BGSBodyPartDefs::kNone &&
@@ -1381,7 +1381,7 @@ void HitData::DetermineOutcome()
             bool bexplode = alwaysExplode;
             if (!alwaysExplode)
                 CombatFormulas::CheckDismemberOrExplode(
-                    sptarget, Weapon, chance, 0, 0, absolute, 1.0f, bdismember, bexplode);
+                    sptarget, Weapon, iexplodeChance, 0, 0, absolute, 1.0f, bdismember, bexplode);
             if (bdismember)
                 uiFlags |= kDismember;
             if (bexplode)
@@ -1502,12 +1502,12 @@ int lambda_86cde3556b99907f66e79f12c3ac3a61::operator()(TESForm *apForm,
       float one = 1.0f;
       float damage = static_cast<float>(auiValue) * fMult;
       float ftypedDamage = damage;
-      ActorValueInfo *resist = damageType->pResistance;
-      if (resist) {
+      ActorValueInfo *pinfo = damageType->pResistance;
+      if (pinfo) {
         float percent =
-            apTarget ? CombatFormulas_CalcResistedPercentage(*resist, ftypedDamage,
+            apTarget ? CombatFormulas_CalcResistedPercentage(*pinfo, ftypedDamage,
                                      apTarget->avOwner.methods->GetActorValue(
-                                         &apTarget->avOwner, *resist))
+                                         &apTarget->avOwner, *pinfo))
                      : one;
         ftypedDamage *= percent;
         pHitData->fResistedTypedDamage += damage - ftypedDamage;
@@ -1540,7 +1540,7 @@ int lambda_86cde3556b99907f66e79f12c3ac3a61::operator()(TESForm *apForm,
                       &ftypedDamage);
       if (ftypedDamage > 0.0f) {
         pHitData->fHealthDamage += ftypedDamage;
-        if (resist == BSTSingletonImplicit_ActorValue_QInstance().damageResist)
+        if (pinfo == BSTSingletonImplicit_ActorValue_QInstance().damageResist)
           pHitData->fPhysicalDamage += ftypedDamage;
         if (damageType->pSpell && !pHitData->TestFlag(13) &&
             !pHitData->TestFlag(14)) {

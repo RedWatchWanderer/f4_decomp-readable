@@ -833,28 +833,28 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
     for (unsigned int index = 0; index < linkedWorkshopLocs.GetSize(); ++index)
     {
         unsigned int locUnlinked;
-        unsigned int locLinked;
+        unsigned int linkedID;
         if (linkedWorkshopLocs[index].first >= arMarkerArray.GetArraySize() &&
             linkedWorkshopLocs[index].second < arMarkerArray.GetArraySize())
         {
             locUnlinked = linkedWorkshopLocs[index].first;
-            locLinked = unmolestedLinkedWorkshopLocs[index].second;
+            linkedID = unmolestedLinkedWorkshopLocs[index].second;
         }
         else if (linkedWorkshopLocs[index].second >= arMarkerArray.GetArraySize() &&
                  linkedWorkshopLocs[index].first < arMarkerArray.GetArraySize())
         {
             locUnlinked = linkedWorkshopLocs[index].second;
-            locLinked = unmolestedLinkedWorkshopLocs[index].first;
+            linkedID = unmolestedLinkedWorkshopLocs[index].first;
         }
         else
         {
             locUnlinked = 0;
-            locLinked = 0;
+            linkedID = 0;
         }
 
-        if (locUnlinked && locLinked)
+        if (locUnlinked && linkedID)
         {
-            BGSLocation* pLinked = static_cast<BGSLocation*>(TESForm_GetFormByNumericID(locLinked));
+            BGSLocation* pLinked = static_cast<BGSLocation*>(TESForm_GetFormByNumericID(linkedID));
             BGSLocation* pUnlinked = static_cast<BGSLocation*>(TESForm_GetFormByNumericID(locUnlinked));
             BSPointerHandle_TESObjectREFR linkedHandle(pLinked->worldLocMarker);
             TESObjectREFRPtr spLinkedMarker;
@@ -879,11 +879,11 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                 bool bFound = false;
                 bool matchingParents = false;
                 int door = 0x7fffffff;
-                for (int i = (int)retPath.Spaces.GetSize() - 1; !bFound && i >= 0; --i)
+                for (int ispaceCt = (int)retPath.Spaces.GetSize() - 1; !bFound && ispaceCt >= 0; --ispaceCt)
                 {
-                    if (retPath.Spaces[i].bValid && (unsigned int)i < retPath.Doors.GetSize())
+                    if (retPath.Spaces[ispaceCt].bValid && (unsigned int)ispaceCt < retPath.Doors.GetSize())
                     {
-                        BSPointerHandle_TESObjectREFR doorHandle(retPath.Doors[i].pDoor);
+                        BSPointerHandle_TESObjectREFR doorHandle(retPath.Doors[ispaceCt].pDoor);
                         TESObjectREFRPtr sptrackingRef;
                         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(doorHandle, sptrackingRef);
                         TESWorldSpace* pWorld = spLinkedMarker->GetWorldspace();
@@ -894,7 +894,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                         }
                         if (matchingParents)
                         {
-                            door = i;
+                            door = ispaceCt;
                             bFound = true;
                         }
                     }
@@ -2439,9 +2439,9 @@ int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, P
         PrimitiveValue<uint32_t>* pwsPopulation = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_WorkshopPopulationSC);
         if (pwsPopulation)
             ctx->sfTravelLocationMarker->SetMember("workshopPopulation", pwsPopulation->value);
-        PrimitiveValue<float>* happy = PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(object, &PipboyMapData_WorkshopHappinessPctSC);
-        if (happy)
-            ctx->sfTravelLocationMarker->SetMember("workshopHappyPct", (double)happy->value);
+        PrimitiveValue<float>* pwsHappiness = PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(object, &PipboyMapData_WorkshopHappinessPctSC);
+        if (pwsHappiness)
+            ctx->sfTravelLocationMarker->SetMember("workshopHappyPct", (double)pwsHappiness->value);
         if (PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_LocationFormIdKeySC)) {
             uint32_t id = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(object, &PipboyMapData_LocationFormIdKeySC)->value;
             if (id != 0xffffffff) {
@@ -2644,8 +2644,8 @@ BSContainer::ForEachResult lambda_f1f1bb7acb73fefcb8df7877b23d295a::operator()(u
 {
     const auto* formProperty = apTravelLocationMarker->GetPrimitiveMember<uint32_t>(PipboyMapData_LocationMarkerFormIdKeySC);
     TESForm* markerForm = TESForm_GetFormByNumericID(formProperty->value);
-    BGSLocation* location = retPath.entries[door].reference->GetCurrentLocation();
-    const BSPointerHandleSmartPointer spmarkerRef(ResolveMarkerReference(location->hWorldLocMarker));
+    BGSLocation* ploc = retPath.entries[door].reference->GetCurrentLocation();
+    const BSPointerHandleSmartPointer spmarkerRef(ResolveMarkerReference(ploc->hWorldLocMarker));
     if (spmarkerRef.m_pObject == markerForm) {
         const MarkerIndices& indices = linkedWorkshopLocs[index];
         uint32_t arraySize = arMarkerArray.GetArraySize();

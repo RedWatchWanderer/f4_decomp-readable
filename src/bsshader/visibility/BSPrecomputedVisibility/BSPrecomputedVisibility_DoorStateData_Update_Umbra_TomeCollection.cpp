@@ -37,38 +37,38 @@ void BSPrecomputedVisibility_DoorStateData_Update_Umbra_TomeCollection(uint8_t *
     bool v1;
     uint32_t v2;
     uint32_t gateUserID;
-    uint64_t _Var4;
+    uint64_t uidoorsize;
     uint8_t *v5;
     uint8_t *v6;
-    char v7;
+    char brecalc;
 
-    v7 = BSPrecomputedVisibility_DoorStateData_bDoorStateChanged;
+    brecalc = BSPrecomputedVisibility_DoorStateData_bDoorStateChanged;
     v2 = Umbra_TomeCollection_getGateCount();
     if (v2 != BSPrecomputedVisibility_DoorStateData_uiDoorCount) {
         ::BSPrecomputedVisibility::DoorStateData::ClearData();
         BSPrecomputedVisibility_DoorStateData_uiDoorCount = v2;
-        v7 = '\x01';
+        brecalc = '\x01';
     }
     if (BSPrecomputedVisibility_DoorStateData_uiDoorCount != 0) {
         v2 = 0;
         if (BSPrecomputedVisibility_DoorStateData_pDoors == (uint8_t *)0x0) {
-            _Var4 = Umbra_TomeCollection_getGateStateSize(apUmbraObject);
+            uidoorsize = Umbra_TomeCollection_getGateStateSize(apUmbraObject);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
-            v5 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(_Var4, 0x20, true)));
+            v5 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(uidoorsize, 0x20, true)));
             if (MemoryManager_Instance_uiinitFence != 2) {
                 ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
             v6 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
             if (v6 != (uint8_t *)0x0) {
-                BSPrecomputedVisibility_DoorStateData_pDoors = (uint8_t *)Umbra_GateStateVector_ctor(v6,v5,_Var4,0);
+                BSPrecomputedVisibility_DoorStateData_pDoors = (uint8_t *)Umbra_GateStateVector_ctor(v6,v5,uidoorsize,0);
             }
             else {
                 BSPrecomputedVisibility_DoorStateData_pDoors = (uint8_t *)0x0;
             }
         }
-        if (v7 != '\0') {
+        if (brecalc != '\0') {
             if (BSPrecomputedVisibility_DoorStateData_uiDoorCount != 0) {
                 do {
                     gateUserID = Umbra_TomeCollection_getGateUserID(apUmbraObject,v2);

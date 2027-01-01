@@ -271,35 +271,35 @@ bool NiPSysAirFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *a
     if (m_bEnableSpread)
         fCosSpread = s_fCosTableA[(int)(NI_HALF_PI_NiPSysAirFieldModifier * m_fSpread * (512.0f / NI_TWO_PI_NiPSysAirFieldModifier)) & 0x1ff];
 
-    for (unsigned short i = 0; i < pkData->m_usActive; i++) {
-        NiParticleInfo &kParticle = pkData->m_pkParticleInfo[i];
-        float fDelta = fTime - kParticle.m_fLastUpdate;
+    for (unsigned short us = 0; us < pkData->m_usActive; us++) {
+        NiParticleInfo &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (fDelta < 0.0f)
             fDelta = 0.0f;
         if (fDelta != 0.0f) {
-            NiPoint3 kPoint = apVerts[i];
-            NiPoint3 kVec = kPoint - kAirToPSys.translation;
-            float fDistanceSqr = kVec.Dot(kVec);
+            NiPoint3 kParticlePosition = apVerts[us];
+            NiPoint3 kParticleOffset = kParticlePosition - kAirToPSys.translation;
+            float fDistanceSqr = kParticleOffset.Dot(kParticleOffset);
             if (m_bUseMaxDistance && fDistanceSqr > m_fMaxDistanceSqr)
                 continue;
             NiPoint3 kDir = kAirVelocity;
             if (m_bEnableSpread) {
-                NiPoint3 kUnit = kVec;
+                NiPoint3 kUnit = kParticleOffset;
                 kUnit.Unitize();
                 float fDot = kUnit.Dot(kAirDirection);
                 if (fDot < fCosSpread)
                     continue;
                 kDir = kUnit * fAirSpeed;
             }
-            NiPoint3 kVelocity = kParticle.m_kVelocity;
-            float fAlong = kDir.Dot(kVelocity - kDir);
+            NiPoint3 kPartVel = pkCurrentParticle.m_kVelocity;
+            float fAlong = kDir.Dot(kPartVel - kDir);
             if (fAlong < 0.0f) {
                 float fScale = fDelta;
                 if (m_bUseMaxDistance && m_fAttenuation != 0.0f)
                     fScale *= powf(1.0f - sqrtf(fDistanceSqr) / m_fMaxDistance, m_fAttenuation);
                 fScale *= m_fAirFriction;
-                kVelocity += kDir * fScale;
-                kParticle.m_kVelocity = kVelocity;
+                kPartVel += kDir * fScale;
+                pkCurrentParticle.m_kVelocity = kPartVel;
             }
         }
     }
@@ -630,18 +630,18 @@ void NiPSysAirFieldModifier::UpdateNoAttenuationNoInheritNoSpread(float fTime, N
         kDir = m_kUnitDirection;
     }
     kDir *= m_fMagnitude;
-    for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
-        NiPSysData::Particle &kParticle = pkData->m_pkParticleInfo[i];
-        float fDelta = fTime - kParticle.m_fLastUpdate;
+    for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
+        NiPSysData::Particle &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (fDelta >= 0.0f && fDelta != 0.0f) {
-            float fDx = apVerts[i].x - fPosX;
-            float fDy = apVerts[i].y - fPosY;
-            float fDz = apVerts[i].z - fPosZ;
+            float fDx = apVerts[us].x - fPosX;
+            float fDy = apVerts[us].y - fPosY;
+            float fDz = apVerts[us].z - fPosZ;
             if (fDx * fDx + fDy * fDy + fDz * fDz <= m_fMaxDistanceSqr) {
-                const NiPoint3 &kVelocity = kParticle.m_kVelocity;
+                const NiPoint3 &kVelocity = pkCurrentParticle.m_kVelocity;
                 if ((kVelocity - kDir).Dot(kDir) < 0.0f) {
                     float fScale = fDelta * m_fAirFriction;
-                    kParticle.m_kVelocity = kVelocity + kDir * fScale;
+                    pkCurrentParticle.m_kVelocity = kVelocity + kDir * fScale;
                 }
             }
         }
@@ -847,17 +847,17 @@ void NiPSysAirFieldModifier::UpdateNoAttenuationNoInheritNoSpreadNoMaxDistance(f
     else
         kDir = m_kUnitDirection;
     kDir *= m_fMagnitude;
-    for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
-        NiParticleInfo &particle = pkData->m_pkParticleInfo[i];
-        float delta = fTime - particle.m_fLastUpdate;
+    for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
+        NiParticleInfo &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        float delta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
-        const NiPoint3 &velocity = particle.m_kVelocity;
+        const NiPoint3 &velocity = pkCurrentParticle.m_kVelocity;
         NiPoint3 difference = velocity - kDir;
         if (delta != 0.0f &&
             difference.x * kDir.x + difference.y * kDir.y + difference.z * kDir.z < 0.0f) {
             delta *= m_fAirFriction;
-            particle.m_kVelocity = velocity + kDir * delta;
+            pkCurrentParticle.m_kVelocity = velocity + kDir * delta;
         }
     }
 }

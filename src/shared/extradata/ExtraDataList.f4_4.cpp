@@ -88,14 +88,14 @@ void ExtraDataList::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* 
 {
     ScopedMemoryContext context(94);
     if (apData) {
-        ExtraOcclusionPlaneRefData* pExtra = static_cast<ExtraOcclusionPlaneRefData*>(ExtraDataList_GetExtraData(this, kExtraData_OcclusionPlaneRefData));
-        if (pExtra) {
-            pExtra->Clear();
+        ExtraOcclusionPlaneRefData* pextra = static_cast<ExtraOcclusionPlaneRefData*>(ExtraDataList_GetExtraData(this, kExtraData_OcclusionPlaneRefData));
+        if (pextra) {
+            pextra->Clear();
         } else {
-            pExtra = new ExtraOcclusionPlaneRefData();
-            AddExtra(pExtra);
+            pextra = new ExtraOcclusionPlaneRefData();
+            AddExtra(pextra);
         }
-        pExtra->pData = apData;
+        pextra->pData = apData;
     } else {
         RemoveExtra(kExtraData_OcclusionPlaneRefData);
     }
@@ -234,9 +234,9 @@ void ExtraDataList::RemoveRoomLinkedRoomRef(BSPointerHandle_TESObjectREFR ahRef)
     ScopedMemoryContext context(94);
     ExtraRoomRefData* pExtra = static_cast<ExtraRoomRefData*>(ExtraDataList_GetExtraData(this, kExtraData_RoomRefData));
     if (pExtra) {
-        RoomRefData* pData = pExtra->pData;
-        if (pData) {
-            RefHandleList& kRooms = pData->RoomList;
+        RoomRefData* pdata = pExtra->pData;
+        if (pdata) {
+            RefHandleList& kRooms = pdata->RoomList;
             BSSimpleList_Remove(&kRooms, ahRef, nullptr, nullptr);
             if (!kRooms.m_pkNext && !kRooms.m_item.uiHandle) {
                 BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(ExtraRWLock);
@@ -346,13 +346,13 @@ void ExtraDataList::SetRoomImageSpace(TESImageSpace* apImageSpace)
 {
     ScopedMemoryContext context(94);
     if (apImageSpace) {
-        ExtraRoomRefData* pExtra = static_cast<ExtraRoomRefData*>(ExtraDataList_GetExtraData(this, kExtraData_RoomRefData));
-        if (!pExtra) {
-            pExtra = new ExtraRoomRefData();
-            pExtra->pData = new RoomRefData();
-            AddExtra(pExtra);
+        ExtraRoomRefData* pextra = static_cast<ExtraRoomRefData*>(ExtraDataList_GetExtraData(this, kExtraData_RoomRefData));
+        if (!pextra) {
+            pextra = new ExtraRoomRefData();
+            pextra->pData = new RoomRefData();
+            AddExtra(pextra);
         }
-        pExtra->pData->pImageSpace = apImageSpace;
+        pextra->pData->pImageSpace = apImageSpace;
     }
 }
 }   // namespace ns_ExtraDataList_SetRoomImageSpace
@@ -435,14 +435,14 @@ void ExtraDataList::SetRoomLinkedRefData(RoomRefData* apData)
 {
     ScopedMemoryContext context(94);
     if (apData) {
-        ExtraRoomRefData* pExtra = static_cast<ExtraRoomRefData*>(ExtraDataList_GetExtraData(this, kExtraData_RoomRefData));
-        if (pExtra) {
-            pExtra->Clear();
+        ExtraRoomRefData* pextra = static_cast<ExtraRoomRefData*>(ExtraDataList_GetExtraData(this, kExtraData_RoomRefData));
+        if (pextra) {
+            pextra->Clear();
         } else {
-            pExtra = new ExtraRoomRefData();
-            AddExtra(pExtra);
+            pextra = new ExtraRoomRefData();
+            AddExtra(pextra);
         }
-        pExtra->pData = apData;
+        pextra->pData = apData;
     } else {
         RemoveExtra(kExtraData_RoomRefData);
     }

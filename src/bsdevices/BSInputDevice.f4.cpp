@@ -197,19 +197,19 @@ void BSInputDevice::ParseFileLine(const char* apLineA, unsigned int auiFileLine)
     strncpy_s(tempString, sizeof(tempString), apLineA, sizeof(tempString) - 1);
     tempString[sizeof(tempString) - 1] = '\0';
 
-    char* pToken = strtok_s(tempString, "\t\r", &pcontext);
-    if (pToken) {
-        pButton->strName = BSFixedStringCS(pToken);
+    char* pcurrTokenA = strtok_s(tempString, "\t\r", &pcontext);
+    if (pcurrTokenA) {
+        pButton->strName = BSFixedStringCS(pcurrTokenA);
     }
 
-    pToken = strtok_s(NULL, "\t\r", &pcontext);
-    if (pToken) {
-        sscanf_s(pToken, "%x", &uihardwareVal);
+    pcurrTokenA = strtok_s(NULL, "\t\r", &pcontext);
+    if (pcurrTokenA) {
+        sscanf_s(pcurrTokenA, "%x", &uihardwareVal);
     }
 
-    pToken = strtok_s(NULL, "\t\r", &pcontext);
-    if (pToken) {
-        sscanf_s(pToken, "%u", &pButton->uiKeyCode);
+    pcurrTokenA = strtok_s(NULL, "\t\r", &pcontext);
+    if (pcurrTokenA) {
+        sscanf_s(pcurrTokenA, "%u", &pButton->uiKeyCode);
     }
 
     DeviceButtons.SetAt(uihardwareVal, pnewButton);

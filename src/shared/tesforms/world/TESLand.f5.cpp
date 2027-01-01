@@ -208,7 +208,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
     if (Data.iFlags & 8)
         return true;
     TESFile* pfindfile = 0;
-    int iquadrant = -1;
+    int ilastblock = -1;
     int ilayer = -1;
     unsigned int ifindoffset = 0;
     if (!TestDataFlag(10)) {
@@ -239,9 +239,9 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
                 for (int q = 0; q < 4; ++q) {
                     // Q14: declare v before ioffset so v gets a lower symbol key than ioffset (same add order as TESObjectLAND::Load).
                     int v = 0;
-                    int ioffset = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
+                    int orig = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
                     for (; v < 289; ++v) {
-                        int i = ioffset + v / 17 * 33 + v % 17;
+                        int i = orig + v / 17 * 33 + v % 17;
                         pLoadedData->pColors[q][v].r = clrarray[i].r;
                         pLoadedData->pColors[q][v].g = clrarray[i].g;
                         pLoadedData->pColors[q][v].b = clrarray[i].b;
@@ -316,11 +316,11 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
                 pfile->GetChunkData(&texdata, sizeof(texdata));
                 TESForm_AddCompileIndex(texdata.iFormID, pfile);
                 pLoadedData->pDefQuadTexture[texdata.cQuadrant] = dynamic_cast<TESLandTexture*>(TESForm_GetFormByNumericID(texdata.iFormID));
-                TESLandTexture* ptexture = pLoadedData->pDefQuadTexture[texdata.cQuadrant];
-                if (!ptexture) {
+                TESLandTexture* ptex = pLoadedData->pDefQuadTexture[texdata.cQuadrant];
+                if (!ptex) {
                     bfix = true;
-                } else if (ptexture->TestFormFlag(3)) {
-                    QueueLandTexture(ptexture);
+                } else if (ptex->TestFormFlag(3)) {
+                    QueueLandTexture(ptex);
                 }
             }
             break;
@@ -333,38 +333,38 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
                     tempdata.sLayer = 11;
                     bfix = true;
                 }
-                TESLandTexture* ptexture;
+                TESLandTexture* ptex;
                 if (tempdata.iFormID) {
                     TESForm_AddCompileIndex(tempdata.iFormID, pfile);
-                    ptexture = dynamic_cast<TESLandTexture*>(TESForm_GetFormByNumericID(tempdata.iFormID));
-                    if (!ptexture)
+                    ptex = dynamic_cast<TESLandTexture*>(TESForm_GetFormByNumericID(tempdata.iFormID));
+                    if (!ptex)
                         bfix = true;
                 } else {
-                    ptexture = pDefText;
+                    ptex = pDefText;
                 }
-                pLoadedData->pQuadTextureArray[tempdata.cQuadrant][tempdata.sLayer] = ptexture;
-                if (ptexture && ptexture->TestFormFlag(3)) {
-                    QueueLandTexture(ptexture);
+                pLoadedData->pQuadTextureArray[tempdata.cQuadrant][tempdata.sLayer] = ptex;
+                if (ptex && ptex->TestFormFlag(3)) {
+                    QueueLandTexture(ptex);
                 }
-                iquadrant = tempdata.cQuadrant;
+                ilastblock = tempdata.cQuadrant;
                 ilayer = tempdata.sLayer;
             }
             break;
         case CHUNK_VTXT:
             if (Data.iFlags & 4) {
-                if (iquadrant >= 0 && ilayer >= 0) {
+                if (ilastblock >= 0 && ilayer >= 0) {
                     unsigned int ivertcount = pfile->GetActualChunkSize();
                     if (!(ivertcount & 7)) {
                         VERTEX_TEXTURE* pdata = (VERTEX_TEXTURE*)ourMalloc(ivertcount);
                         pfile->GetChunkData(pdata, ivertcount);
                         for (unsigned int i = 0; i < ivertcount / 8; ++i)
-                            SetTexturePercent((unsigned char)iquadrant, pdata[i].sPosition, (unsigned short)ilayer, pdata[i].fOpacity);
+                            SetTexturePercent((unsigned char)ilastblock, pdata[i].sPosition, (unsigned short)ilayer, pdata[i].fOpacity);
                         ourFree(pdata);
                     } else {
                         bfix = true;
                     }
                 }
-                iquadrant = -1;
+                ilastblock = -1;
                 ilayer = -1;
             }
             break;
@@ -683,8 +683,8 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
     if (!pRendererIndexBuffer)
         pRendererIndexBuffer = BSGraphics_gRenderer.CreateIndexBuffer(uiTriangleCount * 3, pDefTriListBLOCK);
     MemoryManager::AutoScrapBuffer buf(0xa714, 8);
-    LandVertex* const pvertices = static_cast<LandVertex*>(buf.pPtr);
-    NiPoint3* const ppositions = reinterpret_cast<NiPoint3*>(pvertices + uiVertexCount);
+    LandVertex* const verts = static_cast<LandVertex*>(buf.pPtr);
+    NiPoint3* const ppositions = reinterpret_cast<NiPoint3*>(verts + uiVertexCount);
     NiPoint3* const pnormals = ppositions + uiVertexCount;
     NiPoint3* const psums = pnormals + uiVertexCount;
     NiPoint3* const pbinormals = psums + uiVertexCount;
@@ -694,11 +694,11 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
     NiColorA* const pcolors = pweights1 + uiVertexCount;
     NiPoint2* const ptexCoords = reinterpret_cast<NiPoint2*>(pcolors + uiVertexCount);
     unsigned char ptexweight[14][uiVertexCount];
-    const float fcornerX = pXOffsetBLOCK[auiBlock];
-    const float fcornerY = pYOffsetBLOCK[auiBlock];
+    const float fxoffset = pXOffsetBLOCK[auiBlock];
+    const float fyoffset = pYOffsetBLOCK[auiBlock];
     for (unsigned i = 0; i < uiVertexCount; ++i) {
-        ppositions[i].x = static_cast<float>((i % 17) * 128) + fcornerX;
-        ppositions[i].y = static_cast<float>((i / 17) * 128) + fcornerY;
+        ppositions[i].x = static_cast<float>((i % 17) * 128) + fxoffset;
+        ppositions[i].y = static_cast<float>((i / 17) * 128) + fyoffset;
         ppositions[i].z = apLoadedData->pfHeights[auiBlock * uiVertexCount + i];
         ptexCoords[i].x = pDefTextureBLOCK[i].x;
         ptexCoords[i].y = pDefTextureBLOCK[i].y;
@@ -714,18 +714,18 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         pcolors[i].g = apLoadedData->pColors[auiBlock][i * 3 + 1] * (1.0f / 255.0f);
         pcolors[i].b = apLoadedData->pColors[auiBlock][i * 3 + 2] * (1.0f / 255.0f);
         pcolors[i].a = 1.0f;
-        pvertices[i].usPosition[0] = ConvertFloatToHalf(ppositions[i].x);
-        pvertices[i].usPosition[1] = ConvertFloatToHalf(ppositions[i].y);
-        pvertices[i].usPosition[2] = ConvertFloatToHalf(ppositions[i].z);
-        pvertices[i].usTexCoord[0] = ConvertFloatToHalf(pDefTextureBLOCK[i].x);
-        pvertices[i].usTexCoord[1] = ConvertFloatToHalf(pDefTextureBLOCK[i].y);
-        pvertices[i].ucNormal[0] = apLoadedData->pNormals[auiBlock][i * 3] + 128;
-        pvertices[i].ucNormal[1] = apLoadedData->pNormals[auiBlock][i * 3 + 1] + 128;
-        pvertices[i].ucNormal[2] = apLoadedData->pNormals[auiBlock][i * 3 + 2] + 128;
-        pvertices[i].ucColor[0] = apLoadedData->pColors[auiBlock][i * 3];
-        pvertices[i].ucColor[1] = apLoadedData->pColors[auiBlock][i * 3 + 1];
-        pvertices[i].ucColor[2] = apLoadedData->pColors[auiBlock][i * 3 + 2];
-        pvertices[i].ucColor[3] = 255;
+        verts[i].usPosition[0] = ConvertFloatToHalf(ppositions[i].x);
+        verts[i].usPosition[1] = ConvertFloatToHalf(ppositions[i].y);
+        verts[i].usPosition[2] = ConvertFloatToHalf(ppositions[i].z);
+        verts[i].usTexCoord[0] = ConvertFloatToHalf(pDefTextureBLOCK[i].x);
+        verts[i].usTexCoord[1] = ConvertFloatToHalf(pDefTextureBLOCK[i].y);
+        verts[i].ucNormal[0] = apLoadedData->pNormals[auiBlock][i * 3] + 128;
+        verts[i].ucNormal[1] = apLoadedData->pNormals[auiBlock][i * 3 + 1] + 128;
+        verts[i].ucNormal[2] = apLoadedData->pNormals[auiBlock][i * 3 + 2] + 128;
+        verts[i].ucColor[0] = apLoadedData->pColors[auiBlock][i * 3];
+        verts[i].ucColor[1] = apLoadedData->pColors[auiBlock][i * 3 + 1];
+        verts[i].ucColor[2] = apLoadedData->pColors[auiBlock][i * 3 + 2];
+        verts[i].ucColor[3] = 255;
     }
     unsigned short uslayers = 12;
     for (unsigned short i = 0; i < uslayers; ++i) {
@@ -742,14 +742,14 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
     memset(psums, 0, uiVertexCount * sizeof(NiPoint3));
     for (unsigned i = 0; i < uiTriangleCount; ++i) {
         const unsigned ui0 = pDefTriListBLOCK[i * 3];
-        const unsigned ui1 = pDefTriListBLOCK[i * 3 + 1];
+        const unsigned i2 = pDefTriListBLOCK[i * 3 + 1];
         const unsigned ui2 = pDefTriListBLOCK[i * 3 + 2];
-        if (ui0 != ui1 && ui1 != ui2 && ui0 != ui2) {
+        if (ui0 != i2 && i2 != ui2 && ui0 != ui2) {
             const NiPoint3& rp0 = ppositions[ui0];
-            const NiPoint3& rp1 = ppositions[ui1];
+            const NiPoint3& rp1 = ppositions[i2];
             const NiPoint3& rp2 = ppositions[ui2];
             const NiPoint2& rt0 = ptexCoords[ui0];
-            const NiPoint2& rt1 = ptexCoords[ui1];
+            const NiPoint2& rt1 = ptexCoords[i2];
             const NiPoint2& rt2 = ptexCoords[ui2];
             const float fx1 = rp1.x - rp0.x;
             const float fx2 = rp2.x - rp0.x;
@@ -764,7 +764,7 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
             const float fr = 1.0f / (fs1 * ft2 - fs2 * ft1);
             const NiPoint3 sum((ft2 * fx1 - ft1 * fx2) * fr, (ft2 * fy1 - ft1 * fy2) * fr, (ft2 * fz1 - ft1 * fz2) * fr);
             psums[ui0] += sum;
-            psums[ui1] += sum;
+            psums[i2] += sum;
             psums[ui2] += sum;
         }
     }
@@ -780,18 +780,18 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         pbinormals[i].x = binormal.x;
         pbinormals[i].y = binormal.y;
         pbinormals[i].z = binormal.z;
-        pvertices[i].usTangentX = ConvertFloatToHalf(PackUnit(tangent.x));
-        pvertices[i].ucNormal[3] = PackByte(tangent.y);
-        pvertices[i].ucWeight[1] = ptexweight[1][i];
-        pvertices[i].ucWeight[2] = ptexweight[2][i];
-        pvertices[i].ucWeight[3] = ptexweight[3][i];
-        pvertices[i].ucWeight[4] = ptexweight[4][i];
-        pvertices[i].ucWeight[5] = ptexweight[5][i];
-        pvertices[i].ucBinormal[3] = PackByte(tangent.z);
-        pvertices[i].ucBinormal[0] = PackByte(binormal.x);
-        pvertices[i].ucBinormal[1] = PackByte(binormal.y);
-        pvertices[i].ucBinormal[2] = PackByte(binormal.z);
-        pvertices[i].ucWeight[0] = ptexweight[0][i];
+        verts[i].usTangentX = ConvertFloatToHalf(PackUnit(tangent.x));
+        verts[i].ucNormal[3] = PackByte(tangent.y);
+        verts[i].ucWeight[1] = ptexweight[1][i];
+        verts[i].ucWeight[2] = ptexweight[2][i];
+        verts[i].ucWeight[3] = ptexweight[3][i];
+        verts[i].ucWeight[4] = ptexweight[4][i];
+        verts[i].ucWeight[5] = ptexweight[5][i];
+        verts[i].ucBinormal[3] = PackByte(tangent.z);
+        verts[i].ucBinormal[0] = PackByte(binormal.x);
+        verts[i].ucBinormal[1] = PackByte(binormal.y);
+        verts[i].ucBinormal[2] = PackByte(binormal.z);
+        verts[i].ucWeight[0] = ptexweight[0][i];
         pweights0[i].r = ptexweight[0][i] * (1.0f / 255.0f);
         pweights0[i].g = ptexweight[1][i] * (1.0f / 255.0f);
         pweights0[i].b = ptexweight[2][i] * (1.0f / 255.0f);
@@ -802,7 +802,7 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         pweights1[i].a = 0.0f;
     }
     unsigned uitotalVertSize = uiVertexCount * sizeof(LandVertex);
-    BSGraphics::TriShape* const prendererData = BSGraphics_gRenderer.CreateTriShape(uitotalVertSize, pvertices, ulLandVertexDescription, pRendererIndexBuffer);
+    BSGraphics::TriShape* const prendererData = BSGraphics_gRenderer.CreateTriShape(uitotalVertSize, verts, ulLandVertexDescription, pRendererIndexBuffer);
     BSTriShape* pgeom;
     if (!apLoadedData->spGeom[auiBlock]) {
         pgeom = new BSTriShape(prendererData, ulLandVertexDescription, uiVertexCount, uiTriangleCount);
@@ -831,10 +831,10 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         }
         NiTexture::SetLoadLevel(uiprevLoadLevel);
     }
-    const bool bnormals = tes_2->GetWorldSpace() && tes_2->GetWorldSpace()->GetTerrainManager(false) ? tes_2->GetWorldSpace()->GetTerrainManager(false)->QHasNormals() : false;
+    const bool blodblend = tes_2->GetWorldSpace() && tes_2->GetWorldSpace()->GetTerrainManager(false) ? tes_2->GetWorldSpace()->GetTerrainManager(false)->QHasNormals() : false;
     pproperty->SetFlag(14, true);
     pproperty->SetFlag(9, false);
-    pproperty->SetFlag(46, bnormals);
+    pproperty->SetFlag(46, blodblend);
     pproperty->SetFlag(0, true);
     if (pproperty)
         pproperty->SetupGeometry(reinterpret_cast<BSGeometry*>(pgeom));

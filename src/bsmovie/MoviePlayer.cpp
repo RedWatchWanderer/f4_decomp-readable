@@ -928,11 +928,11 @@ unsigned long MoviePlayer::MovieLoadingThread(void* apFileName)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    Movie* movie = (Movie*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
-    if (movie)
-        movie->Movie::Movie();
+    Movie* pmovie = (Movie*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    if (pmovie)
+        pmovie->Movie::Movie();
     else
-        movie = nullptr;
+        pmovie = nullptr;
 
     PlaybackSettings settings;
     SettingValue values[4];
@@ -944,12 +944,12 @@ unsigned long MoviePlayer::MovieLoadingThread(void* apFileName)
     settings.pFilename = (const char*)apFileName;
     settings.pSuffix = nullptr;
     settings.optionsAndPad = optionValue;
-    Movie_OpenBink(movie, &settings);
+    Movie_OpenBink(pmovie, &settings);
 
     MoviePlayer* player = (MoviePlayer*)pMoviePlayer;
-    player->pThreadLoadedMovie = movie;
+    player->pThreadLoadedMovie = pmovie;
     player->hMovieLoadingThreadHandle = nullptr;
-    player->bUseThreadLoadedMovie = (movie != nullptr);
+    player->bUseThreadLoadedMovie = (pmovie != nullptr);
     player->fpThreadLoadCallback();
     player->fpThreadLoadCallback = nullptr;
     return 0;

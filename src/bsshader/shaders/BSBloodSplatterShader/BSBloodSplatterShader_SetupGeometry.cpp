@@ -223,22 +223,22 @@ void BSBloodSplatterShader::SetupGeometry(BSRenderPass *apCurrentPass) {
   kobjmat.r[3] = _mm_shuffle_ps(pos, pos, 0x27);
   __m128 z = _mm_load_ps(world.m_Rotate.m_pEntry[2].m_pt);
   kobjmat.r[2] = _mm_mul_ps(z, scale);
-  DirectX::XMMATRIX *transform =
+  DirectX::XMMATRIX *mat =
       reinterpret_cast<DirectX::XMMATRIX *>(vertexConstant(vertex, 0));
-  *transform = DirectX::XMMatrixMultiplyTranspose(
+  *mat = DirectX::XMMatrixMultiplyTranspose(
       kobjmat, currentState().viewProjection);
-  ShaderVector *color =
+  ShaderVector *plightLoc =
       reinterpret_cast<ShaderVector *>(vertexConstant(vertex, 1));
   unsigned char offset = BSShader_pCurrentPixelShader->constantOffsets[0];
   float *alpha = offset != 255 ? pixel.data + offset : &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
-  BSBloodSplatterShaderProperty *property = apCurrentPass->pShaderProperty;
-  float fade = *property->pfFadeAlpha * property->fAlpha * BSBloodSplatterShader_fGlobalAlpha;
+  BSBloodSplatterShaderProperty *pprop = apCurrentPass->pShaderProperty;
+  float fade = *pprop->pfFadeAlpha * pprop->fAlpha * BSBloodSplatterShader_fGlobalAlpha;
   if (uitechniqueID == 1) {
     fade *= BSBloodSplatterShader_fAlpha * BSBloodSplatterShader_fFlareMult;
     *vertexConstant(vertex, 2) = BSBloodSplatterShader_fFlareOffsetScale;
   }
   *alpha = fade;
-  *color = BSBloodSplatterShader_LightLoc;
+  *plightLoc = BSBloodSplatterShader_LightLoc;
   CheckCurrentThread();
   if (vertex.buffer)
     BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, vertex.buffer, 0);
@@ -257,12 +257,12 @@ void BSBloodSplatterShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     bindings.pixelConstants = pixel.buffer;
   }
   if (uitechniqueID == 1) {
-    bindTexture(2, property->spTexture[2].m_pObject);
+    bindTexture(2, pprop->spTexture[2].m_pObject);
     setTextureMode(2);
   } else {
-    bindTexture(0, property->spTexture[0].m_pObject);
+    bindTexture(0, pprop->spTexture[0].m_pObject);
     setTextureMode(0);
-    bindTexture(1, property->spTexture[1].m_pObject);
+    bindTexture(1, pprop->spTexture[1].m_pObject);
     setTextureMode(1);
   }
 }

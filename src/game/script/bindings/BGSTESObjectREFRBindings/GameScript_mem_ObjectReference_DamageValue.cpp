@@ -923,38 +923,38 @@ namespace GameScript
                     if (!arg1->IsFlagSet(ActorValue::DAMAGE_IS_POSITIVE))
                         fValue = -fValue;
 
-                    Actor* pActor = apSelf->cFormType == ACHR_ID ? static_cast<Actor*>(apSelf) : 0;  // 0x41 is ACHR_ID
-                    if (pActor && arg1 == BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH && pActor->IsChild())
+                    Actor* pactor = apSelf->cFormType == ACHR_ID ? static_cast<Actor*>(apSelf) : 0;  // 0x41 is ACHR_ID
+                    if (pactor && arg1 == BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH && pactor->IsChild())
                     {
-                        pActor->HandleHealthDamage(0, fValue);
+                        pactor->HandleHealthDamage(0, fValue);
                         return;
                     }
 
-                    float fCurrentValue = apSelf->GetActorValue(*arg1);
+                    float fprevValue = apSelf->GetActorValue(*arg1);
                     apSelf->ModActorValue(AVM_DAMAGE, *arg1, fValue);  // AVM_DAMAGE
 
-                    if (arg1->QType() == ActorValue::CONDITION && fCurrentValue > 0.0f && apSelf->GetActorValue(*arg1) <= 0.0f && pActor)
+                    if (arg1->QType() == ActorValue::CONDITION && fprevValue > 0.0f && apSelf->GetActorValue(*arg1) <= 0.0f && pactor)
                     {
                         const ActorValueInfo* pIgnoreCrippledLimbs = BSTSingletonImplicit<ActorValue>::QInstance().pIGNORE_CRIPPLED_LIMBS;  // Q14: the ignore-crippled-limbs value, kept for the bytes (the PDB lists no such local); 764 B with it (exact), 773 B without it with 677 bytes differing
-                        if (pActor->GetActorValue(*pIgnoreCrippledLimbs) == 0.0f)
+                        if (pactor->GetActorValue(*pIgnoreCrippledLimbs) == 0.0f)
                         {
-                            if (pActor->IsKnockedDown())
+                            if (pactor->IsKnockedDown())
                             {
                                 TESActionData action(ActionInput::AP_TRY, apSelf, static_cast<BGSAction*>(ActionLegsCritical.pForm), 0, ActionInput::Data(0.0f));
                                 action.DoIt();
                             }
-                            else if (pActor->CanMove())
+                            else if (pactor->CanMove())
                             {
-                                pActor->Stagger(STAGGER_EXTRA_LARGE,
+                                pactor->Stagger(STAGGER_EXTRA_LARGE,
                                                 static_cast<BGSAction*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_AOE_ATTACK)), 0);
                             }
 
-                            BGSBodyPartData* pBodyPartData = pActor->GetBodyPartData();
+                            BGSBodyPartData* pbodyPartData = pactor->GetBodyPartData();
                             for (unsigned int uiPart = 0; uiPart < 26; ++uiPart)
                             {
-                                BGSBodyPart* pBodyPart = pBodyPartData->pPartArray[uiPart];
+                                BGSBodyPart* pBodyPart = pbodyPartData->pPartArray[uiPart];
                                 if (pBodyPart && pBodyPart->QActorValue() == arg1 && pBodyPart->IsOnCripplePart())
-                                    pActor->OnCrippleLimb(pBodyPart);
+                                    pactor->OnCrippleLimb(pBodyPart);
                             }
                         }
                     }

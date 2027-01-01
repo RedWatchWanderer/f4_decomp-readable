@@ -260,7 +260,7 @@ ErrorCode Reload(const char *apNameText) {
     HandleType handle(0);
     ErrorCode result = Success;
     if (AcquireIfAvail(id, handle) && handle.pEntry->Data.m_pObject) {
-        NiTexture *texture = handle.pEntry->Data.m_pObject;
+        NiTexture *porginialTexture = handle.pEntry->Data.m_pObject;
         StreamPtr spstream;
         Location *proot = 0;
         GetLocationRoot(proot, false);
@@ -270,27 +270,27 @@ ErrorCode Reload(const char *apNameText) {
                 result = NotExist;
             else {
                 bool environment = strstr(ctx.pName, "_e.dd") != 0;
-                bool srgb = texture->m_bIsSRGB;
+                bool bisSRGB = porginialTexture->m_bIsSRGB;
                 BSFixedString streamName;
                 if (!*apNameText && spstream.pPtr->DoGetName(streamName))
                     streamName.QString();
                 TextureOwner spnewTexture;
                 DBTraits::ArgsType Args = {
-                    0, environment, false, texture->m_bIsDDX, srgb, (texture->uiFlags & 64) != 0};
+                    0, environment, false, porginialTexture->m_bIsDDX, bisSRGB, (porginialTexture->uiFlags & 64) != 0};
                 BSTextureDB_DBTraits_Create(spstream, ctx.pName, Args, spnewTexture);
                 NiTexture *replacement = spnewTexture.m_pObject;
                 if (replacement->pRendererTexture) {
-                    if (texture->pRendererTexture)
-                        IRendererResourceManager_pInstance->DecRef(texture->pRendererTexture);
-                    texture->pRendererTexture = replacement->pRendererTexture;
+                    if (porginialTexture->pRendererTexture)
+                        IRendererResourceManager_pInstance->DecRef(porginialTexture->pRendererTexture);
+                    porginialTexture->pRendererTexture = replacement->pRendererTexture;
                     IRendererResourceManager_pInstance->IncRef(replacement->pRendererTexture);
                     if (replacement->TestFlag(6))
-                        texture->uiFlags |= 64;
+                        porginialTexture->uiFlags |= 64;
                     else
-                        texture->uiFlags &= ~64u;
+                        porginialTexture->uiFlags &= ~64u;
                     NiTexture::SetLoadLevel(NiTexture::QLoadLevel());
-                    texture->filterMode = replacement->filterMode;
-                    texture->DesiredDegradeLevel = replacement->DesiredDegradeLevel;
+                    porginialTexture->filterMode = replacement->filterMode;
+                    porginialTexture->DesiredDegradeLevel = replacement->DesiredDegradeLevel;
                 } else
                     result = FileError;
             }

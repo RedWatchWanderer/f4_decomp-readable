@@ -568,12 +568,12 @@ struct MovementPlannerArbiter {
 };
 
 bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, MovementAgent** aspAgent) {
-    bool ok = false;
+    bool bret = false;
     MovementAgent* p = *aspAgent;
     if (p) {
         void* key = p->GetPipelineStageInterface(obj->GetPipelineStage());
-        ok = (key != 0);
-        if (ok) {
+        bret = (key != 0);
+        if (bret) {
             uint32_t size = obj->base.size;
             int32_t idx = -1;
             for (uint32_t i = 0; i < size && idx == -1; ++i) {
@@ -589,7 +589,7 @@ bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, MovementAge
             obj->base.size--;
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_MovementPlannerArbiter_RemoveAgent
 
@@ -1012,13 +1012,13 @@ void ComputeAccelerationDeceleration(IMovementState const& arState, IMovementPar
     RotationData rotationData;
 
     arState.DoGetCurrentMaxSpeeds(maxSpeeds);
-    float currentRotationSpeed = arState.DoGetMovementSpeed();
+    float fcurrentSpeed = arState.DoGetMovementSpeed();
 
     float result;
-    if (currentRotationSpeed > maxSpeeds.Speeds[10])
+    if (fcurrentSpeed > maxSpeeds.Speeds[10])
     {
-        arfOutAcceleration = arParameters.GetAcceleration() * currentRotationSpeed;
-        result = arParameters.GetDeceleration() * currentRotationSpeed;
+        arfOutAcceleration = arParameters.GetAcceleration() * fcurrentSpeed;
+        result = arParameters.GetDeceleration() * fcurrentSpeed;
     }
     else
     {
@@ -1029,12 +1029,12 @@ void ComputeAccelerationDeceleration(IMovementState const& arState, IMovementPar
 
     MovementUtils::GetMaxRotationSpeedFromSpeed(arDesiredMovementVector.fSpeed, maxSpeeds, rotationData.eulerAngles);
 
-    float maxRotationSpeed = rotationData.eulerAngles.z;
+    float fcurrentMaxRotationSpeedC = rotationData.eulerAngles.z;
     arState.DoGetRotationSpeed(rotationData);
 
     float magnitude = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&rotationData.fMagnitude), xmm_7fffffff7fffffff7fffffff7fffffff));
     float angleScale = arParameters.GetAngleAcceleration();
-    arfOutAngleAcceleration = (magnitude > maxRotationSpeed) ? angleScale * magnitude : angleScale * maxRotationSpeed;
+    arfOutAngleAcceleration = (magnitude > fcurrentMaxRotationSpeedC) ? angleScale * magnitude : angleScale * fcurrentMaxRotationSpeedC;
 }
 }
 }   // namespace ns_ComputeAccelerationDeceleration
@@ -1301,16 +1301,16 @@ public:
     unsigned int Add(A aP0, B aP1, C aP2)
     {
         BSTArrayAllocatorFunctor<Allocator> functor(&ExtendedBuffer);
-        uint32_t index = base.AddUninitialized(functor, ExtendedBuffer.GetCapacity(), sizeof(T));
-        if (index != uint32_t(-1))
+        uint32_t iindex = base.AddUninitialized(functor, ExtendedBuffer.GetCapacity(), sizeof(T));
+        if (iindex != uint32_t(-1))
         {
-            T* pEntry = static_cast<T*>(ExtendedBuffer.GetData()) + index;
+            T* pEntry = static_cast<T*>(ExtendedBuffer.GetData()) + iindex;
             if (pEntry)
             {
                 new (pEntry) T(aP0, aP1, aP2);
             }
         }
-        return index;
+        return iindex;
     }
 
     Allocator ExtendedBuffer;    // 0x00
@@ -1814,17 +1814,17 @@ struct BSTSmartPointer {
 BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters(const BSTSmartPointer& aRhs)
 {
     MovementArbitrationScheme* newObject = aRhs.pPtr;
-    MovementArbitrationScheme* oldObject = pPtr;
-    if (newObject != oldObject)
+    MovementArbitrationScheme* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -1850,17 +1850,17 @@ struct BSTSmartPointer_MovementArbitrationScheme_MovementVector {
 BSTSmartPointer_MovementArbitrationScheme_MovementVector* BSTSmartPointer_MovementArbitrationScheme_MovementVector::BSTSmartPointer_operator_assign_MovementVector(const BSTSmartPointer_MovementArbitrationScheme_MovementVector& aRhs)
 {
     MovementArbitrationScheme_MovementVector* newObject = aRhs.pPtr;
-    MovementArbitrationScheme_MovementVector* oldObject = pPtr;
-    if (newObject != oldObject)
+    MovementArbitrationScheme_MovementVector* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -1886,17 +1886,17 @@ struct BSTSmartPointer_MovementArbitrationScheme_NiPoint3 {
 BSTSmartPointer_MovementArbitrationScheme_NiPoint3* BSTSmartPointer_MovementArbitrationScheme_NiPoint3::BSTSmartPointer_operator_assign_NiPoint3(const BSTSmartPointer_MovementArbitrationScheme_NiPoint3& aRhs)
 {
     MovementArbitrationScheme_NiPoint3* newObject = aRhs.pPtr;
-    MovementArbitrationScheme_NiPoint3* oldObject = pPtr;
-    if (newObject != oldObject)
+    MovementArbitrationScheme_NiPoint3* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2480,14 +2480,14 @@ uint32_t BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add(EntryArray* ar
 {
     const uint32_t available = array->capacity;
     HeapAllocatorFunctor allocator(array);
-    uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != UINT32_MAX)
+    uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != UINT32_MAX)
     {
-        void** slot = static_cast<void**>(array->data) + index;
+        void** slot = static_cast<void**>(array->data) + iindex;
         if (slot)
             *slot = aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add
 
@@ -2843,9 +2843,9 @@ template<>
 // src: PC_PDB_2019 0x14253e9d0
 void BSTArray<Delta, BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    Delta* first = static_cast<Delta*>(data) + aiStartIndex;
+    Delta* ploc = static_cast<Delta*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
-        first[i].~Delta();
+        ploc[i].~Delta();
 }
 }   // namespace ns_BSTArray_DestructItems_MovementPlannerAgentReturnDataSmallDelta
 
@@ -2944,8 +2944,8 @@ struct W4Self
 
 bool VisitReturnData_GetFirst_MovementVector(W4Self* self, W4Mod* out) {
     W4Inner* inner = self->rData;
-    bool empty = (inner->iSize == 0);
-    if (!empty) {
+    bool bempty = (inner->iSize == 0);
+    if (!bempty) {
         int64_t idx = self->index;
         self->iIndex = 0;
         const W4Mod* src = (const W4Mod*)(inner->pBuffer + idx);
@@ -2953,7 +2953,7 @@ bool VisitReturnData_GetFirst_MovementVector(W4Self* self, W4Mod* out) {
         out->v10 = src->v10;
         out->f20 = src->f20;
     }
-    return !empty;
+    return !bempty;
 }
 
 // @f4 0x14253eb50  bspathfinding/MovementPlannerArbiter.cpp:299
@@ -2985,8 +2985,8 @@ struct VisitReturnData
 bool VisitReturnData_GetFirst_NiPoint3(VisitReturnData* object, Values* arRetModifier)
 {
     BSTArray* source = object->rData;
-    bool empty = (source->iSize == 0);
-    if (!empty)
+    bool bempty = (source->iSize == 0);
+    if (!bempty)
     {
         int32_t index = object->index;
         object->iIndex = 0;
@@ -2996,7 +2996,7 @@ bool VisitReturnData_GetFirst_NiPoint3(VisitReturnData* object, Values* arRetMod
         arRetModifier->unknown008 = values->unknown008;
         arRetModifier->unknown00c = values->unknown00c;
     }
-    return !empty;
+    return !bempty;
 }
 }   // namespace ns_VisitReturnData_GetFirst_NiPoint3
 

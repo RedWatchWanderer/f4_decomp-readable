@@ -352,11 +352,11 @@ void PathingLockData::PathingLockData_Read(BSPathingStreamRead& arStream)
         TESForm* pactorForm = TESForm_GetFormByNumericID(uiactorID);
         if (pactorForm != 0)
         {
-            Object* actor = (pactorForm->cFormType == ACHR_ID) ? (Object*)pactorForm : 0;
-            if (actor != 0)
+            Object* pactor = (pactorForm->cFormType == ACHR_ID) ? (Object*)pactorForm : 0;
+            if (pactor != 0)
             {
                 BSPointerHandle_Actor handle;
-                hActor = Actor_GetActorHandle(actor, &handle)->iBits;
+                hActor = Actor_GetActorHandle(pactor, &handle)->iBits;
 
                 ActorLockData lockData;
                 ActorLockData* lockDataPtr = ActorLockData_ctor_DoorLock(&lockData);
@@ -553,16 +553,16 @@ bool BSTScatterTableKernel_SetAt_PathingLockData(BSTScatterTableKernel* table, B
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1258,10 +1258,10 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSPathingLockData()
     }
     if (oldEntries && oldCapacity)
     {
-        uint32_t remaining = oldCapacity;
+        uint32_t uioldsize = oldCapacity;
         do
         {
-            --remaining;
+            --uioldsize;
             if (oldEntries->pNext)
             {
                 uint32_t hash;
@@ -1269,7 +1269,7 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSPathingLockData()
                 BSTScatterTableKernel_SetAt_PathingLockData_2(this, pTable, hash, oldEntries);
             }
             ++oldEntries;
-        } while (remaining);
+        } while (uioldsize);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPathingLockData

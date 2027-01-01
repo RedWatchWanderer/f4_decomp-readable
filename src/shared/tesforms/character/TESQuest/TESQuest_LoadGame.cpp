@@ -590,9 +590,9 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 			bool bdone = false;
 			apLoadGameBuffer->LoadData(usindex);
 			apLoadGameBuffer->LoadData(bdone);
-			TESQuestStage* pStage = GetStage(usindex);
-			if (pStage)
-				pStage->SetDone(bdone);
+			TESQuestStage* pstage = GetStage(usindex);
+			if (pstage)
+				pstage->SetDone(bdone);
 			else
 				SaveGameWarning("Could not find stage %u in quest %s during load.", usindex, GetFormEditorID());
 		}

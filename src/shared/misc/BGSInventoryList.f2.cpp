@@ -89,18 +89,18 @@ protected:
 unsigned int BGSInventoryList::RemoveFromItem(TESBoundObject* apTargetObj, unsigned int auiStackID,
                                               unsigned int auiNumberToRemove, bool abManualMerge)
 {
-    unsigned int uiRemoved = 0;
+    unsigned int uinumRemoved = 0;
     for (unsigned int i = 0; i < DataA.iSize; ++i)
     {
         if (DataA[i].pObject == apTargetObj)
         {
-            uiRemoved += DataA[i].RemoveFromStack(auiStackID, auiNumberToRemove, abManualMerge, hOwner);
+            uinumRemoved += DataA[i].RemoveFromStack(auiStackID, auiNumberToRemove, abManualMerge, hOwner);
             ResetWeight();
             if (DataA[i].IsEmpty())
                 RemoveItem(i);
         }
     }
-    return uiRemoved;
+    return uinumRemoved;
 }
 }   // namespace ns_BGSInventoryList_RemoveFromItem
 

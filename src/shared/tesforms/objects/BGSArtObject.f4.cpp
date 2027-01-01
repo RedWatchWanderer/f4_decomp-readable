@@ -132,8 +132,8 @@ struct Form {
 
 bool __fastcall Form::Load(File* file) {
     TESForm_LoadForm(this, file);
-    for (int32_t tag = TESFile_GetTESChunk(file); tag != 0; tag = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
-        switch (tag) {
+    for (int32_t chunkid = TESFile_GetTESChunk(file); chunkid != 0; chunkid = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
+        switch (chunkid) {
         case 0x44444f4d:
         case 0x44534f4d:
         case 0x4c444f4d:
@@ -144,10 +144,10 @@ bool __fastcall Form::Load(File* file) {
             TESForm_LoadVMData(this, file);
             break;
         case 0x43444f4d: {
-            float v = 0.0f;
-            TESFile_GetChunkData_uint(file, &v, 4);
+            float fval = 0.0f;
+            TESFile_GetChunkData_uint(file, &fval, 4);
             Model* m = this ? &modl : 0;
-            m->fColorRemappingIndex = v;
+            m->fColorRemappingIndex = fval;
             break;
         }
         case 0x44494445: {
@@ -164,8 +164,8 @@ bool __fastcall Form::Load(File* file) {
         case 0x4554424f:
         case 0x4c4d424f:
         case 0x544c424f: {
-            void* o = Call220();
-            if (o) BGSMod_Template_Items_Load(o, file);
+            void* ptemplate = Call220();
+            if (ptemplate) BGSMod_Template_Items_Load(ptemplate, file);
             break;
         }
         case 0x4e525450:
@@ -175,10 +175,10 @@ bool __fastcall Form::Load(File* file) {
             TESForm_LoadSoundTagComponent(this, file);
             break;
         case 0x53444f4d: {
-            uint32_t v = 0;
-            TESFile_GetChunkData_uint(file, &v, 4);
+            uint32_t uiid = 0;
+            TESFile_GetChunkData_uint(file, &uiid, 4);
             Model* m = this ? &modl : 0;
-            m->pSwapForm = v;
+            m->pSwapForm = uiid;
             break;
         }
         case 0x4d414e44:
@@ -730,15 +730,15 @@ public:
 template <>
 uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::Add(
     BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry&& amValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), GetCapacity(), sizeof(BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), GetCapacity(), sizeof(BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry));
     }
-    ::new (static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry*>(GetData()) + idx)
+    ::new (static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry*>(GetData()) + iindex)
         BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry(
             static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry&&>(amValue));
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSModelDB_24
 
@@ -928,12 +928,12 @@ template <>
 void BSTArray<ModelHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     ModelHandleEntry* items = static_cast<ModelHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    ModelHandleEntry* item = items + aiStartIndex;
+    ModelHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~ModelHandleEntry();
-            ++item;
+            ploc->~ModelHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }

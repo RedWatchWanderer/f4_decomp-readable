@@ -122,31 +122,31 @@ static inline PlacementTable *GetPlacementTable() { return &SyncAnimData_at_8; }
 bool GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(const BSFixedString &arGraphIdentifier, const SceneEventData &arSceneData,
                    BSFixedString &arFoundEvent) {
   SceneEventData eventData;
-  PlacementList *placements;
-  SceneEventData *best = 0;
+  PlacementList *psyncData;
+  SceneEventData *foundSceneData = 0;
   PlacementTable *table = GetPlacementTable();
-  if (table && table->findList(arGraphIdentifier, placements)) {
-    PlacementList &list = *placements;
+  if (table && table->findList(arGraphIdentifier, psyncData)) {
+    PlacementList &list = *psyncData;
     for (PlacementIterator it = list.begin();
          it.position != list.end().position; ++it) {
       NamedPlacement &pair = *it.position;
       if (pair.value.uiLinkCRC == arSceneData.uiLinkCRC && &pair.value != &arSceneData) {
-        if (!best) {
-          best = &pair.value;
+        if (!foundSceneData) {
+          foundSceneData = &pair.value;
           arFoundEvent = pair.key;
         } else {
           float previousDistance =
-              best->Offset.m_Translate.distance(arSceneData.Offset.m_Translate);
+              foundSceneData->Offset.m_Translate.distance(arSceneData.Offset.m_Translate);
           float candidateDistance = pair.value.Offset.m_Translate.distance(
               arSceneData.Offset.m_Translate);
           if (candidateDistance > previousDistance) {
-            best = &pair.value;
+            foundSceneData = &pair.value;
             arFoundEvent = pair.key;
           }
         }
       }
     }
   }
-  return best != 0;
+  return foundSceneData != 0;
 }
 }   // namespace ns_GetMatchingSyncEvent_BGSSynchronizedAnimationManager

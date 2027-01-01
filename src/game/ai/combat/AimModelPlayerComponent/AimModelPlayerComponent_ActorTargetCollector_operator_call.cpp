@@ -141,17 +141,17 @@ bool AimModelPlayerComponent::ActorTargetCollector::operator()(const ActorHandle
         NiPoint2 closestSegment = closestPointProj;
         closestSegment -= actorPosProj;
         float height = actor.m_pObject->GetHeight();
-        float along = closestSegment.x * ZProjUnit.x + closestSegment.y * ZProjUnit.y;
+        float fclosestSegmentDot = closestSegment.x * ZProjUnit.x + closestSegment.y * ZProjUnit.y;
         float fsegmentLen = height * fZScale;
-        float radius = fZScale * fAimModelPlayerSnapCapsuleRadius.uValue.f;
+        float fcapsuleRadius = fZScale * fAimModelPlayerSnapCapsuleRadius.uValue.f;
 
         bool inside = false;
-        if (along >= -radius) {
-            if (along < 0.0f) {
-                inside = actorPosProj.SqrLength() <= radius * radius;
-            } else if (along <= fsegmentLen) {
+        if (fclosestSegmentDot >= -fcapsuleRadius) {
+            if (fclosestSegmentDot < 0.0f) {
+                inside = actorPosProj.SqrLength() <= fcapsuleRadius * fcapsuleRadius;
+            } else if (fclosestSegmentDot <= fsegmentLen) {
                 inside = true;
-            } else if (along > fsegmentLen && along <= fsegmentLen + radius) {
+            } else if (fclosestSegmentDot > fsegmentLen && fclosestSegmentDot <= fsegmentLen + fcapsuleRadius) {
                 // Q14: Keep both bounds on the upper cap.
                 NiPoint2 shift = ZProjUnit;
                 shift.x *= fsegmentLen;
@@ -159,7 +159,7 @@ bool AimModelPlayerComponent::ActorTargetCollector::operator()(const ActorHandle
                 NiPoint2 actorHeightPosProj = actorPosProj;
                 actorHeightPosProj.x += shift.x;
                 actorHeightPosProj.y += shift.y;
-                inside = actorHeightPosProj.SqrLength() <= radius * radius;
+                inside = actorHeightPosProj.SqrLength() <= fcapsuleRadius * fcapsuleRadius;
             }
         }
         if (!inside)

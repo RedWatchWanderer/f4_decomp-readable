@@ -567,10 +567,10 @@ void PipboyInventoryData::PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, Pipbo
     case WEAP_ID:  // WEAP_ID (the shared header's enumeration declares no enumerators)
     {
         uiHandle = apItemObj->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
-        const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(uiHandle);
+        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(uiHandle);
         bool bIsWeaponType =
-            pItem && (static_cast<TESObjectWEAP*>(pItem->pObject)->WeaponData.eType == WEAPON_GRENADE ||
-                      static_cast<TESObjectWEAP*>(pItem->pObject)->WeaponData.eType == WEAPON_MINE);
+            pitem && (static_cast<TESObjectWEAP*>(pitem->pObject)->WeaponData.eType == WEAPON_GRENADE ||
+                      static_cast<TESObjectWEAP*>(pitem->pObject)->WeaponData.eType == WEAPON_MINE);
         for (StackEntry*& pEntry : aComparisonItems)
         {
             TESBoundObject* pObject = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(pEntry->InventoryHandle);
@@ -608,10 +608,10 @@ void PipboyInventoryData::PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, Pipbo
     {
         InitResistComparisonDifference(apItemObj);
         uiArmorHandle = apItemObj->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
-        const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(uiArmorHandle);
-        if (pItem && pItem->pObject && pItem->pObject->cFormType == ARMO_ID)
+        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(uiArmorHandle);
+        if (pitem && pitem->pObject && pitem->pObject->cFormType == ARMO_ID)
         {
-            TESBoundObject* pObject = pItem->pObject;
+            TESBoundObject* pObject = pitem->pObject;
             for (unsigned int uiIndex = 0; uiIndex < aComparisonItems.QSize(); ++uiIndex)
             {
                 TESBoundObject* pComparisonObject =
@@ -936,14 +936,14 @@ void SetResistComparisonDifference(PipboyObject *apItemObj, PipboyObject *apComp
   for (unsigned i = 0; i < InventoryUserUIUtils_GetNumDamagePositions(); ++i) {
     PipboyObject *a = GetItemCardDamageEntry(apItemObj, i + 1);
     if (a) {
-      float value = a->get<float>(PipboyInventoryData_ValueKeySC)->value;
+      float itemVal = a->get<float>(PipboyInventoryData_ValueKeySC)->value;
       PipboyObject *b = GetItemCardDamageEntry(apCompareObj, i + 1);
       float previous = b ? b->get<float>(PipboyInventoryData_ValueKeySC)->value : 0.0f;
       PipboyPrimitive<float> *difference = a->get<float>(PipboyInventoryData_DifferenceKeySC);
       PipboyPrimitive<int> *rating = a->get<int>(PipboyInventoryData_DiffRatingKeySC);
       if (difference && rating) {
         difference->set(difference->value - previous);
-        rating->set(PipboyInventoryUtils_GetComparisonDiff(value, value - difference->value));
+        rating->set(PipboyInventoryUtils_GetComparisonDiff(itemVal, itemVal - difference->value));
       }
     }
   }

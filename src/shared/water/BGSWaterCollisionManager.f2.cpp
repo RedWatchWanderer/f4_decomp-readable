@@ -276,12 +276,12 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
             }
 
             float fbuoyancy = TESHavokUtilities::GetTotalBuoyancy(body);
-            bool bConstrained;
+            bool constrained;
             if (pcol)
-                bConstrained = pcol->IsBodyConstrained();
+                constrained = pcol->IsBodyConstrained();
             else
-                bConstrained = false;
-            bool bFree = !bConstrained;
+                constrained = false;
+            bool bFree = !constrained;
 
             hkVector4f centerOfMass = apPhysicsWorld->getMotion(body.m_motionId).m_centerOfMassAndMassFactor;
             float fSubmerged = (afWaterHeight - centerOfMass(2)) / (aabb.m_max(2) - centerOfMass(2));
@@ -304,8 +304,8 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
                 offset.set(0.0f, 0.0f, 0.0f, 0.0f);
                 const float &fMin = dimensions(iMin);
                 float fMax = dimensions(iMax);
-                float fTolerance = fFloatingObjectFlattenedPrecisionMod.uValue.f * fMin;
-                if (fMax > fMin + fTolerance || fMax < fMin - fTolerance) {
+                float appliedFlattenedMod = fFloatingObjectFlattenedPrecisionMod.uValue.f * fMin;
+                if (fMax > fMin + appliedFlattenedMod || fMax < fMin - appliedFlattenedMod) {
                     offset(iMin) = fFloatingObjectClampOffsetForceDistanceFromCenter.uValue.f * fMin * fMax * (fbuoyancy == 0.0f ? 0.0f : 1.0f);
                     hkVector4f_setRotatedDir_hkMatrix3f(&forceLocation, body.m_transform.getRotation(), offset);
                     forceLocation.add(centerOfMass);

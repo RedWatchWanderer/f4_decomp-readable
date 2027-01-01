@@ -353,10 +353,10 @@ static __forceinline bool SameEdge(unsigned short u, unsigned short v, unsigned 
 
 // src: PC_PDB_2019 0x1424ade10
 void BSNavmesh::CollapseTriangle(unsigned short aTriIndex) {
-    BSNavmeshTriangle *tri = &Triangles[aTriIndex];
-    if (!tri || tri->Deleted())
+    BSNavmeshTriangle *ptri = &Triangles[aTriIndex];
+    if (!ptri || ptri->Deleted())
         return;
-    unsigned short vertIndices[3] = {tri->Vertices[0], tri->Vertices[1], tri->Vertices[2]};
+    unsigned short vertIndices[3] = {ptri->Vertices[0], ptri->Vertices[1], ptri->Vertices[2]};
     const NiPoint3 &first = Vertices[vertIndices[0]].Location;
     const NiPoint3 &second = Vertices[vertIndices[1]].Location;
     const NiPoint3 &third = Vertices[vertIndices[2]].Location;
@@ -380,7 +380,7 @@ void BSNavmesh::CollapseTriangle(unsigned short aTriIndex) {
     unsigned short start = vertIndices[longest];
     unsigned short end = vertIndices[(longest + 1) % 3];
     unsigned short cut = vertIndices[(longest + 2) % 3];
-    unsigned short opposite = static_cast<unsigned short>(tri->GetTriangle(longest));
+    unsigned short opposite = static_cast<unsigned short>(ptri->GetTriangle(longest));
     unsigned short firstSplit = InvalidTriangle, secondSplit = InvalidTriangle;
     int splitEdge = -1;
 
@@ -397,7 +397,7 @@ void BSNavmesh::CollapseTriangle(unsigned short aTriIndex) {
                 unsigned short other1 = static_cast<unsigned short>(adjacent->GetTriangle((splitEdge + 1) % 3));
                 ReplaceConnection(other1, opposite, secondSplit);
                 BreakTriangleOnEdge(opposite, splitEdge, cut);
-                tri = &Triangles[aTriIndex];
+                ptri = &Triangles[aTriIndex];
                 break;
             }
         }
@@ -407,18 +407,18 @@ void BSNavmesh::CollapseTriangle(unsigned short aTriIndex) {
     int firstSide = longest + 1;
     for (int side = 0; side < 2; ++side) {
         int edge = (side + firstSide) % 3;
-        unsigned short next = static_cast<unsigned short>(tri->GetTriangle(edge));
+        unsigned short next = static_cast<unsigned short>(ptri->GetTriangle(edge));
         BSNavmeshTriangle *neighbor = FindTriangle(next);
         if (neighbor) {
             for (int incoming = 0; incoming < 3; ++incoming) {
                 if (!neighbor->IsPortal(incoming) && neighbor->Triangles[incoming] == aTriIndex) {
-                    unsigned short u = neighbor->Vertices[static_cast<unsigned>(incoming)];
+                    unsigned short otherEdgeVert0 = neighbor->Vertices[static_cast<unsigned>(incoming)];
                     unsigned short v = neighbor->Vertices[static_cast<unsigned>((incoming + 1) % 3)];
-                    if (SameEdge(u, v, start, cut)) {
+                    if (SameEdge(otherEdgeVert0, v, start, cut)) {
                         neighbor->SetTriangle(incoming, secondSplit);
                         if (secondSplit != InvalidTriangle)
                             Triangles[secondSplit].SetTriangle(splitEdge, next);
-                    } else if (SameEdge(u, v, end, cut)) {
+                    } else if (SameEdge(otherEdgeVert0, v, end, cut)) {
                         neighbor->SetTriangle(incoming, firstSplit);
                         if (firstSplit != InvalidTriangle)
                             Triangles[firstSplit].SetTriangle(splitEdge, next);
@@ -428,7 +428,7 @@ void BSNavmesh::CollapseTriangle(unsigned short aTriIndex) {
             }
         }
     }
-    tri->TriangleFlags |= 1u << 5;
+    ptri->TriangleFlags |= 1u << 5;
 }
 }   // namespace ns_BSNavmesh_CollapseTriangle
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -461,18 +461,18 @@ public:
 
 void BSNavmesh::ClearDisabledTriangleLinks() {
     const int count = static_cast<uint16_t>(triangleBase.size);
-    for (uint16_t i = 0; i < count; ++i) {
+    for (uint16_t ustriAIndex = 0; ustriAIndex < count; ++ustriAIndex) {
         BSNavmeshTriangle* triangles = static_cast<BSNavmeshTriangle*>(triangleAlloc.data);
-        BSNavmeshTriangle& tri = triangles[i];
-        if (!tri.IsDisabled()) {
+        BSNavmeshTriangle& ptriA = triangles[ustriAIndex];
+        if (!ptriA.IsDisabled()) {
             for (int edge = 0; edge < 3; ++edge) {
-                if ((tri.flags & (1 << edge)) == 0) {
-                    const uint16_t adj = tri.adjacent[edge];
+                if ((ptriA.flags & (1 << edge)) == 0) {
+                    const uint16_t adj = ptriA.adjacent[edge];
                     if (adj != 0xFFFF) {
                         BSNavmeshTriangle* tris = static_cast<BSNavmeshTriangle*>(triangleAlloc.data);
                         if (tris[adj].IsDisabled()) {
-                            tri.flags &= ~(1 << edge);
-                            tri.adjacent[edge] = 0xFFFF;
+                            ptriA.flags &= ~(1 << edge);
+                            ptriA.adjacent[edge] = 0xFFFF;
                         }
                     }
                 }
@@ -515,27 +515,27 @@ struct BSNavmesh {
 void LinkMissingTriangleNeighbors(BSNavmesh* mesh) {
     const unsigned short count = static_cast<unsigned short>(mesh->Triangles.size);
     for (unsigned short ustriAIndex = 0; ustriAIndex < count; ++ustriAIndex) {
-        BSNavmeshTriangle& triangle = mesh->Triangles[ustriAIndex];
-        if (triangle.disabled())
+        BSNavmeshTriangle& ptriA = mesh->Triangles[ustriAIndex];
+        if (ptriA.disabled())
             continue;
         for (unsigned edge = 0; edge < 3; ++edge) {
-            if (triangle.hasExternalEdge(edge) || triangle.triangles[edge] != 0xffff)
+            if (ptriA.hasExternalEdge(edge) || ptriA.triangles[edge] != 0xffff)
                 continue;
-            unsigned short start = triangle.vertices[edge];
-            unsigned short usedgeAVert1 = triangle.vertices[(edge + 1) % 3];
+            unsigned short usedgeAVert0 = ptriA.vertices[edge];
+            unsigned short usedgeAVert1 = ptriA.vertices[(edge + 1) % 3];
             bool found = false;
-            for (unsigned short neighbor = ustriAIndex + 1; neighbor < count && !found; ++neighbor) {
-                BSNavmeshTriangle& other = mesh->Triangles[neighbor];
+            for (unsigned short ustriBIndex = ustriAIndex + 1; ustriBIndex < count && !found; ++ustriBIndex) {
+                BSNavmeshTriangle& other = mesh->Triangles[ustriBIndex];
                 if (other.disabled())
                     continue;
                 for (unsigned side = 0; side < 3 && !found; ++side) {
                     if (other.hasExternalEdge(side) ||
                         (other.triangles[side] != 0xffff && other.triangles[side] != ustriAIndex))
                         continue;
-                    unsigned short first = other.vertices[side];
-                    unsigned short second = other.vertices[(side + 1) % 3];
-                    if ((start == first && usedgeAVert1 == second) || (usedgeAVert1 == first && start == second)) {
-                        triangle.setNeighbor(edge, neighbor);
+                    unsigned short usedgeBVert0 = other.vertices[side];
+                    unsigned short usedgeBVert1 = other.vertices[(side + 1) % 3];
+                    if ((usedgeAVert0 == usedgeBVert0 && usedgeAVert1 == usedgeBVert1) || (usedgeAVert1 == usedgeBVert0 && usedgeAVert0 == usedgeBVert1)) {
+                        ptriA.setNeighbor(edge, ustriBIndex);
                         other.setNeighbor(side, ustriAIndex);
                         found = true;
                     }
@@ -709,10 +709,10 @@ private:
 // src: PC_PDB_2019 0x1424ae840
 void BSNavmesh::RemoveCoverFromEdge(unsigned short triangleIndex, int aiEdgeIndex)
 {
-    BSNavmeshTriangle& triangle = Triangles[triangleIndex];
+    BSNavmeshTriangle& ptriangle = Triangles[triangleIndex];
     const unsigned int mask = NAVMESH_COVER_EDGE_HAS_COVER_MASK_BSNavmesh[aiEdgeIndex];
-    if (triangle.edgeFlags & mask) {
-        triangle.edgeFlags &= ~mask;
+    if (ptriangle.edgeFlags & mask) {
+        ptriangle.edgeFlags &= ~mask;
         const unsigned short key = static_cast<unsigned short>((triangleIndex << 2) | aiEdgeIndex);
         typedef BSTHashMap<unsigned short, unsigned short, BSTDefaultScatterTable>::Entry Entry;
         unsigned int hash;
@@ -1234,10 +1234,10 @@ struct BSNavmesh
 // Returns the three corner vertices of a triangle.
 void BSNavmesh::BSNavmesh_GetTriangleVertices(uint16_t ausTriIndex, BSNavmeshVertex** apV0, BSNavmeshVertex** apV1, BSNavmeshVertex** apV2)
 {
-    Triangle* tri = &Triangles_pBuffer[ausTriIndex];
-    *apV0 = &Vertices_pBuffer[tri->Vertices[0]];
-    *apV1 = &Vertices_pBuffer[tri->Vertices[1]];
-    *apV2 = &Vertices_pBuffer[tri->Vertices[2]];
+    Triangle* ptri = &Triangles_pBuffer[ausTriIndex];
+    *apV0 = &Vertices_pBuffer[ptri->Vertices[0]];
+    *apV1 = &Vertices_pBuffer[ptri->Vertices[1]];
+    *apV2 = &Vertices_pBuffer[ptri->Vertices[2]];
 }
 }   // namespace ns_BSNavmesh_GetTriangleVertices
 
@@ -1548,9 +1548,9 @@ bool BSNavmesh::GetMatchingEdge(unsigned short ausTriangleIndex, int aiEdgeIndex
             arOtherTriangleIndex = pTriangle->Triangles[(unsigned int)aiEdgeIndex];
             if (arOtherTriangleIndex < Triangles.size) {
                 BSNavmeshTriangle& rOther = Triangles[arOtherTriangleIndex];
-                for (int i = 0; i < 3 && !bfoundEdge; ++i) {
-                    if (!rOther.IsEdgePortal(i) && rOther.Triangles[i] == ausTriangleIndex) {
-                        arOtherEdgeIndex = i;
+                for (int otherEdgeIndex = 0; otherEdgeIndex < 3 && !bfoundEdge; ++otherEdgeIndex) {
+                    if (!rOther.IsEdgePortal(otherEdgeIndex) && rOther.Triangles[otherEdgeIndex] == ausTriangleIndex) {
+                        arOtherEdgeIndex = otherEdgeIndex;
                         bfoundEdge = true;
                     }
                 }
@@ -1691,13 +1691,13 @@ bool BSNavmesh_GetConnectingEdge(const BSFastNavmeshTriHandle &arTriangle1, cons
                    unsigned &ariConnectingEdge) {
   ariConnectingEdge = ~0u;
   for (int edge = 0; edge < 3; ++edge) {
-    BSNavmesh *mesh;
-    unsigned short neighbor;
+    BSNavmesh *pcurrentTargetNavmesh;
+    unsigned short currentTargetTriIndex;
     unsigned outEdge;
-    if (!NavTraversal::neighborAcross(arTriangle1.pNavMesh, arTriangle1.usTriangle, edge, mesh,
-                                      neighbor, outEdge))
+    if (!NavTraversal::neighborAcross(arTriangle1.pNavMesh, arTriangle1.usTriangle, edge, pcurrentTargetNavmesh,
+                                      currentTargetTriIndex, outEdge))
       continue;
-    if (mesh == arTriangle2.pNavMesh && neighbor == arTriangle2.usTriangle) {
+    if (pcurrentTargetNavmesh == arTriangle2.pNavMesh && currentTargetTriIndex == arTriangle2.usTriangle) {
       ariConnectingEdge = edge;
       break;
     }
@@ -1735,11 +1735,11 @@ struct BSFastNavmeshEdgeHandle
 int32_t BSNavmesh_GetEdgeType(const BSFastNavmeshEdgeHandle& arEdge)
 {
     uint16_t count = arEdge.usTriangle;
-    BSNavmeshTriangle* entry = &arEdge.pNavMesh->Triangles_pBuffer[count];
+    BSNavmeshTriangle* ptriangle = &arEdge.pNavMesh->Triangles_pBuffer[count];
     int32_t index = arEdge.iEdgeIndex;
-    if (entry->TriangleFlags & (1u << index))
+    if (ptriangle->TriangleFlags & (1u << index))
     {
-        uint16_t value = entry->indices[index];
+        uint16_t value = ptriangle->indices[index];
         return arEdge.pNavMesh->ExtraEdgeInfo_pBuffer[value * 3];
     }
     return EIT_INVALID;
@@ -1760,21 +1760,21 @@ struct BSNavmesh
 
 BSNavmeshTriangleDoorPortal* BSNavmesh::GetDoorPortalForTriangle(uint16_t aiTriangleIndex)
 {
-    uint32_t count = DoorPortals_iSize;
-    BSNavmeshTriangleDoorPortal* result = 0;
-    uint32_t index = 0;
-    if (count != 0)
+    uint32_t isize = DoorPortals_iSize;
+    BSNavmeshTriangleDoorPortal* pret = 0;
+    uint32_t i = 0;
+    if (isize != 0)
     {
         do
         {
-            if (result != 0)
+            if (pret != 0)
                 break;
-            if (DoorPortals_pBuffer[index].iOwningTriangleIndex == aiTriangleIndex)
-                result = DoorPortals_pBuffer + index;
-            ++index;
-        } while (index < count);
+            if (DoorPortals_pBuffer[i].iOwningTriangleIndex == aiTriangleIndex)
+                pret = DoorPortals_pBuffer + i;
+            ++i;
+        } while (i < isize);
     }
-    return result;
+    return pret;
 }
 }   // namespace ns_BSNavmesh_GetDoorPortalForTriangle
 
@@ -1822,21 +1822,21 @@ struct BSNavmesh
 
 BSNavmeshTriangleDoorPortal* BSNavmesh::GetDoorPortalForTriangle(uint16_t aiTriangleIndex)
 {
-    uint32_t count = DoorPortals_iSize;
-    BSNavmeshTriangleDoorPortal* result = 0;
-    uint32_t index = 0;
-    if (count != 0)
+    uint32_t isize = DoorPortals_iSize;
+    BSNavmeshTriangleDoorPortal* pret = 0;
+    uint32_t i = 0;
+    if (isize != 0)
     {
         do
         {
-            if (result != 0)
+            if (pret != 0)
                 break;
-            if (DoorPortals_pBuffer[index].iOwningTriangleIndex == aiTriangleIndex)
-                result = DoorPortals_pBuffer + index;
-            ++index;
-        } while (index < count);
+            if (DoorPortals_pBuffer[i].iOwningTriangleIndex == aiTriangleIndex)
+                pret = DoorPortals_pBuffer + i;
+            ++i;
+        } while (i < isize);
     }
-    return result;
+    return pret;
 }
 }   // namespace ns_BSNavmesh_GetDoorPortalForTriangle_2
 
@@ -1885,7 +1885,7 @@ struct BSNavmesh
 int32_t BSNavmesh::GetDoorPortalArrayIndex(uint16_t aiTriangleIndex)
 {
     int64_t count = DoorPortals_iSize;
-    uint32_t index = 0;
+    uint32_t i = 0;
     int64_t position = 0;
     if (count > 0)
     {
@@ -1893,9 +1893,9 @@ int32_t BSNavmesh::GetDoorPortalArrayIndex(uint16_t aiTriangleIndex)
         do
         {
             if (item->iOwningTriangleIndex == aiTriangleIndex)
-                return index;
+                return i;
             ++position;
-            ++index;
+            ++i;
             ++item;
         } while (position < count);
     }
@@ -2170,14 +2170,14 @@ bool BSNavmesh::HasPortalTriangles(BSNavmeshInfo const& arTargetNavmeshInfo)
     };
 
     const int triangleCount = static_cast<uint16_t>(Triangles.size);
-    const uint32_t targetNavMeshID = arTargetNavmeshInfo.NavMeshID;
-    bool found = false;
+    const uint32_t targetNavmeshID = arTargetNavmeshInfo.NavMeshID;
+    bool bresult = false;
     BSFastNavmeshEdgeHandle handle;
     handle.pNavMesh = this;
-    for (uint16_t triangleIndex = 0; triangleIndex < triangleCount && !found; ++triangleIndex)
+    for (uint16_t triangleIndex = 0; triangleIndex < triangleCount && !bresult; ++triangleIndex)
     {
         handle.usTriangle = triangleIndex;
-        for (int edge = 0; edge < 3 && !found; ++edge)
+        for (int edge = 0; edge < 3 && !bresult; ++edge)
         {
             handle.iEdgeIndex = edge;
             if (GetEdgeType(handle) != EIT_INVALID)
@@ -2186,11 +2186,11 @@ bool BSNavmesh::HasPortalTriangles(BSNavmeshInfo const& arTargetNavmeshInfo)
                 const BSNavmeshTriangle& triangle = triangles[triangleIndex];
                 const BSNavmeshEdgeExtraInfo* extraEdge = LookupEdge(triangleIndex, edge, triangle);
                 // A portal edge with extra data is expected to reference a valid record.
-                found = extraEdge->Portal.OtherMeshID == targetNavMeshID;
+                bresult = extraEdge->Portal.OtherMeshID == targetNavmeshID;
             }
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSNavmesh_HasPortalTriangles
 
@@ -2346,10 +2346,10 @@ public:
 void BSNavmesh::GetExtraEdgeInfoForTriangles(const BSScrapArray<uint16_t>& arTrianglesList, BSScrapArray<uint16_t>& arReturnInfoArray)
 {
     for (uint32_t i = 0; i < arTrianglesList.size; ++i) {
-        BSNavmeshTriangle& triangle = Triangles[arTrianglesList[i]];
+        BSNavmeshTriangle& ptri = Triangles[arTrianglesList[i]];
         for (uint32_t edge = 0; edge < 3; ++edge) {
-            if (triangle.TriangleFlags & (1 << edge)) {
-                uint16_t edgeInfo = triangle.Triangles[edge];
+            if (ptri.TriangleFlags & (1 << edge)) {
+                uint16_t edgeInfo = ptri.Triangles[edge];
                 arReturnInfoArray.Add(edgeInfo);
             }
         }
@@ -2446,9 +2446,9 @@ void BSNavmesh::FlipTriangle(unsigned short aiTriIndex) {
         uscoverEdgeIndexArray[1] = GetCoverIndexForEdge(aiTriIndex, 1);
         uscoverEdgeIndexArray[2] = GetCoverIndexForEdge(aiTriIndex, 2);
         RemoveCoverFromTriangle(aiTriIndex);
-        for (unsigned edge = 0; edge < 3; ++edge) {
-            if (uscoverEdgeIndexArray[edge] != 0xffff)
-                AddCoverToEdge(aiTriIndex, edge < 2 ? !edge : edge, uscoverEdgeIndexArray[edge]);
+        for (unsigned i = 0; i < 3; ++i) {
+            if (uscoverEdgeIndexArray[i] != 0xffff)
+                AddCoverToEdge(aiTriIndex, i < 2 ? !i : i, uscoverEdgeIndexArray[i]);
         }
     }
 }
@@ -2654,20 +2654,20 @@ NiPoint3 BSNavmesh::GetCircumCenter(uint16_t apTriangle) const
     const NiPoint3 a = Vertices[triangle.vertices[0]];
     const NiPoint3 b = Vertices[triangle.vertices[1]];
     const NiPoint3 c = Vertices[triangle.vertices[2]];
-    const float bx = b.x - a.x;
-    const float by = b.y - a.y;
-    const float cx = c.x - a.x;
-    const float cy = c.y - a.y;
-    const float bLength = by * by + bx * bx;
-    const float cLength = cy * cy + cx * cx;
-    const float reciprocal = 0.5f / (cy * bx - cx * by);
+    const float xdo = b.x - a.x;
+    const float ydo = b.y - a.y;
+    const float xao = c.x - a.x;
+    const float yao = c.y - a.y;
+    const float a2 = ydo * ydo + xdo * xdo;
+    const float b2 = yao * yao + xao * xao;
+    const float reciprocal = 0.5f / (yao * xdo - xao * ydo);
     float z = c.z;
     if (a.z >= b.z && a.z >= c.z)
         z = a.z;
     else if (b.z >= c.z)
         z = b.z;
-    return NiPoint3(a.x - (cLength * by - bLength * cy) * reciprocal,
-        (cLength * bx - bLength * cx) * reciprocal + a.y, z);
+    return NiPoint3(a.x - (b2 * ydo - a2 * yao) * reciprocal,
+        (b2 * xdo - a2 * xao) * reciprocal + a.y, z);
 }
 }   // namespace ns_BSNavmesh_GetCircumCenter
 
@@ -2712,21 +2712,21 @@ private:
 void BSNavmesh::GetCircumCenter2D(unsigned short apTriangle, NiPoint3& aOut) const {
     const BSNavmeshTriangle& triangle = Triangles[apTriangle];
     const NiPoint3 first = Vertices[triangle.vertexIndices[0]].location;
-    const NiPoint3 second = Vertices[triangle.vertexIndices[1]].location;
-    const NiPoint3 third = Vertices[triangle.vertexIndices[2]].location;
+    const NiPoint3 p1 = Vertices[triangle.vertexIndices[1]].location;
+    const NiPoint3 p2 = Vertices[triangle.vertexIndices[2]].location;
 
-    const float dx1 = second.x - first.x;
-    const float dy1 = second.y - first.y;
-    const float dx2 = third.x - first.x;
-    const float dy2 = third.y - first.y;
-    const float length1Squared = dy1 * dy1 + dx1 * dx1;
-    const float length2Squared = dy2 * dy2 + dx2 * dx2;
+    const float dx1 = p1.x - first.x;
+    const float dy1 = p1.y - first.y;
+    const float xao = p2.x - first.x;
+    const float yao = p2.y - first.y;
+    const float a2 = dy1 * dy1 + dx1 * dx1;
+    const float length2Squared = yao * yao + xao * xao;
 
     aOut.z = 0.0f;
-    const float determinant = dy2 * dx1 - dx2 * dy1;
+    const float determinant = yao * dx1 - xao * dy1;
     const float scale = 0.5f / determinant;
-    const float xNumerator = length2Squared * dy1 - length1Squared * dy2;
-    const float yNumerator = length2Squared * dx1 - length1Squared * dx2;
+    const float xNumerator = length2Squared * dy1 - a2 * yao;
+    const float yNumerator = length2Squared * dx1 - a2 * xao;
     aOut.x = first.x - xNumerator * scale;
     aOut.y = yNumerator * scale + first.y;
 }
@@ -2884,13 +2884,13 @@ bool BSNavmesh::IsPointInsideTriangle(unsigned short asTriangleIndex, const NiPo
 {
 	const BSNavmeshTriangle& kTriangle = Triangles.data[asTriangleIndex];
 	unsigned short usV0 = kTriangle.Vertex0;
-	unsigned short usV1 = kTriangle.Vertex1;
+	unsigned short usvertIndex1 = kTriangle.Vertex1;
 	unsigned short usV2 = kTriangle.Vertex2;
 	NiPoint3 V0 = Vertices.data[usV0];
-	NiPoint3 V1 = Vertices.data[usV1];
+	NiPoint3 V1 = Vertices.data[usvertIndex1];
 	NiPoint3 V2 = Vertices.data[usV2];
 	float fdistanceFromTriBase = FLT_MAX;
-	bool bResult = false;
+	bool bret = false;
 	if (BSNavmeshMath::IsPointInsideTriangle(V0, V1, V2, arLocation, fdistanceFromTriBase, FLT_MAX, FLT_MAX)) {
 		float fRetZDiff;
 		if (fdistanceFromTriBase > kTriangle.fHeight) {
@@ -2906,9 +2906,9 @@ bool BSNavmesh::IsPointInsideTriangle(unsigned short asTriangleIndex, const NiPo
 		pointOnTri.x = arLocation.x;
 		pointOnTri.y = arLocation.y;
 		pointOnTri.z = arLocation.z - fdistanceFromTriBase;
-		bResult = arFilter.IsValidTri(arLocation, *this, asTriangleIndex, pointOnTri);
+		bret = arFilter.IsValidTri(arLocation, *this, asTriangleIndex, pointOnTri);
 	}
-	return bResult;
+	return bret;
 }
 }   // namespace ns_BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter
 
@@ -2982,15 +2982,15 @@ bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3* corner0, const NiPoint3
 
 bool BSNavmesh_ComputeNavMeshZForLocation_FindTriangleForLocationFilter(BSNavmesh* mesh, const NiPoint3* arLocation, FindTriangleForLocationFilter* arFilter, float* arfRetZCoord)
 {
-    bool hit = false;
+    bool bret = false;
     TriangleIndexArray* ptriArray = 0;
     BSNavmeshGrid_GetTriangleData(&mesh->MeshGrid, arLocation, &ptriArray);
     if (ptriArray) {
         float fdelta = 0.0f;
-        uint32_t count = ptriArray->base.size;
-        for (uint32_t i = 0; i < count && !hit; ++i) {
-            uint16_t index = static_cast<uint16_t*>(ptriArray->allocator.data)[i];
-            const BSNavmeshTriangle& triangle = mesh->Triangles_pBuffer[index];
+        uint32_t inum = ptriArray->base.size;
+        for (uint32_t i = 0; i < inum && !bret; ++i) {
+            uint16_t ustriIndex = static_cast<uint16_t*>(ptriArray->allocator.data)[i];
+            const BSNavmeshTriangle& triangle = mesh->Triangles_pBuffer[ustriIndex];
             const NiPoint3& vertex0 = mesh->Vertices_pBuffer[triangle.Vertices[0]];
             NiPoint3 V0;
             V0.x = vertex0.x;
@@ -3006,19 +3006,19 @@ bool BSNavmesh_ComputeNavMeshZForLocation_FindTriangleForLocationFilter(BSNavmes
             V2.x = vertex2.x;
             V2.y = vertex2.y;
             V2.z = vertex2.z;
-            hit = BSNavmeshMath_IsPointInsideTriangle(&V0, &V1, &V2, arLocation, &fdelta, FLT_MAX, FLT_MAX);
-            if (hit) {
+            bret = BSNavmeshMath_IsPointInsideTriangle(&V0, &V1, &V2, arLocation, &fdelta, FLT_MAX, FLT_MAX);
+            if (bret) {
                 NiPoint3 pointOnTri;
                 pointOnTri.x = arLocation->x;
                 pointOnTri.y = arLocation->y;
                 pointOnTri.z = arLocation->z - fdelta;
-                hit = arFilter->IsValidTri(arLocation, mesh, index, &pointOnTri);
-                if (hit)
+                bret = arFilter->IsValidTri(arLocation, mesh, ustriIndex, &pointOnTri);
+                if (bret)
                     *arfRetZCoord = pointOnTri.z;
             }
         }
     }
-    return hit;
+    return bret;
 }
 }   // namespace ns_BSNavmesh_ComputeNavMeshZForLocation_FindTriangleForLocationFilter
 
@@ -3459,18 +3459,18 @@ void BSNavmesh_FindSphereIntersectingEdge(const BSNavmesh &mesh, FSIEResult &arR
   for (int i = 0; i < 3; ++i)
     edgeVerts[i] = mesh.Vertices[mesh.Triangles[ausTri].vertices[i]];
   SphereEdgeIntersection intersections[6];
-  unsigned count = 0;
+  unsigned iintersectionCount = 0;
   for (int edge = 0; edge < 3; ++edge) {
     Segment segment(edgeVerts[edge], edgeVerts[(edge + 1) % 3]);
     BSNavmeshMath_CSIResults results;
     BSNavmeshMath_CircleSegmentIntersection(aCircle, segment, results);
     switch (results.eType) {
     case TwoCrossings:
-      intersections[count++].assign(edge, results.Results[1].CircleParam, arIgnoreAngle, aDirection);
+      intersections[iintersectionCount++].assign(edge, results.Results[1].CircleParam, arIgnoreAngle, aDirection);
       // Fall through to record the first contact as well.
     case SecondOnly:
     case FirstOnly:
-      intersections[count++].assign(edge, results.Results[0].CircleParam, arIgnoreAngle, aDirection);
+      intersections[iintersectionCount++].assign(edge, results.Results[0].CircleParam, arIgnoreAngle, aDirection);
       break;
     case Tangent:
       aCircle.fRadius += BSRandom_Float(-0.1f, 0.1f);
@@ -3478,9 +3478,9 @@ void BSNavmesh_FindSphereIntersectingEdge(const BSNavmesh &mesh, FSIEResult &arR
       break;
     }
   }
-  if (count) {
-    qsort(intersections, count, sizeof(SphereEdgeIntersection), IntersectionCompareFunction);
-    const SphereEdgeIntersection &intersection = aDirection ? intersections[count - 1] : intersections[0];
+  if (iintersectionCount) {
+    qsort(intersections, iintersectionCount, sizeof(SphereEdgeIntersection), IntersectionCompareFunction);
+    const SphereEdgeIntersection &intersection = aDirection ? intersections[iintersectionCount - 1] : intersections[0];
     arResult.eType = 1;
     arResult.Angle = intersection.Angle;
     arResult.iEdge = intersection.iEdgeIndex;
@@ -3591,10 +3591,10 @@ bool BSNavmesh_AddObstacle(BSNavmesh* a, void* apObstacle)
     ContextSlot context(0x48);
     BSNavmeshObstacleCutter cutter;
     BSNavmeshObstacleCutter_ctor(&cutter);
-    bool ok = BSNavmeshObstacleCutter_CutNavmesh(&cutter, a, apObstacle, true, true);
+    bool bret = BSNavmeshObstacleCutter_CutNavmesh(&cutter, a, apObstacle, true, true);
     BSNavmeshObstacleCutter_dtor(&cutter);
     context.Restore();
-    return ok;
+    return bret;
 }
 }   // namespace ns_BSNavmesh_AddObstacle
 
@@ -3678,7 +3678,7 @@ struct BSNavmesh
 int BSNavmesh::GetUndoDataIndexForObstacle(SearchValue* aBox)
 {
     uint32_t count = Obstacles_iSize;
-    uint32_t index = 0;
+    uint32_t i = 0;
     if (count != 0)
     {
         void* wanted = aBox->value;
@@ -3687,10 +3687,10 @@ int BSNavmesh::GetUndoDataIndexForObstacle(SearchValue* aBox)
         {
             Entry* entry = *entries;
             if (entry->value == wanted)
-                return (int)index;
-            ++index;
+                return (int)i;
+            ++i;
             ++entries;
-        } while (index < count);
+        } while (i < count);
     }
     return -1;
 }
@@ -4020,17 +4020,17 @@ void BSNavmesh_ClipByPlane(BSNavmesh* mesh, const NiPoint3& arPlaneNormal, float
         unsigned short b = triangle.Vertices[1];
         unsigned short c = triangle.Vertices[2];
         NiPoint3 vertPos[] = {mesh->Vertices_pBuffer[a], mesh->Vertices_pBuffer[b], mesh->Vertices_pBuffer[c]};
-        for (unsigned edge = 0; edge < 3; ++edge) {
+        for (unsigned uiedgeIndex = 0; uiedgeIndex < 3; ++uiedgeIndex) {
 #ifdef __clang__
             AlignedPoint intersectionPos;
 #else
             NiPoint3 intersectionPos;
 #endif
-            if (BSNavmeshMath_GetIntersectionOfPlaneAndSegment(arPlaneNormal, afPlaneDistance, vertPos[edge], vertPos[(edge + 1) % 3],
+            if (BSNavmeshMath_GetIntersectionOfPlaneAndSegment(arPlaneNormal, afPlaneDistance, vertPos[uiedgeIndex], vertPos[(uiedgeIndex + 1) % 3],
                               intersectionPos)) {
                 unsigned short usnewVertIndex = BSNavmesh_GetOrCreateVertexAt(mesh, intersectionPos, afVertWeldDistance);
                 if (usnewVertIndex != a && usnewVertIndex != b && usnewVertIndex != c) {
-                    BSNavmesh_BreakTriangleOnEdge(mesh, ustriIndex, edge, usnewVertIndex);
+                    BSNavmesh_BreakTriangleOnEdge(mesh, ustriIndex, uiedgeIndex, usnewVertIndex);
                     break;
                 }
             }
@@ -5188,9 +5188,9 @@ public:
 void BSNavmesh::ReenablePortal(unsigned short aTriangleIndex, int aEdgeIndex)
 {
     unsigned key = (aEdgeIndex % 3) | (aTriangleIndex << 2);
-    unsigned value;
-    if (PortalSwapsA.Get(key, value)) {
-        if (static_cast<unsigned short>(value >> 2) == 0xffff)
+    unsigned targetHashID;
+    if (PortalSwapsA.Get(key, targetHashID)) {
+        if (static_cast<unsigned short>(targetHashID >> 2) == 0xffff)
             PortalSwapsA.Erase(key);
     }
 }
@@ -5294,23 +5294,23 @@ bool BSNavmesh::Validate()
         const BSNavmeshTriangle* tri = &element(Triangles, i);
         if (!tri || tri->deleted())
             continue;
-        const unsigned short a = tri->vertex[0], b = tri->vertex[1], c = tri->vertex[2];
-        if (a == b || a == c || b == c)
+        const unsigned short a = tri->vertex[0], usv1 = tri->vertex[1], usv2 = tri->vertex[2];
+        if (a == usv1 || a == usv2 || usv1 == usv2)
             bnavmeshIsValid = false;
-        const NiPoint3 ab = element(Vertices, b).location - element(Vertices, a).location;
-        const NiPoint3 ca = element(Vertices, a).location - element(Vertices, c).location;
+        const NiPoint3 ab = element(Vertices, usv1).location - element(Vertices, a).location;
+        const NiPoint3 ca = element(Vertices, a).location - element(Vertices, usv2).location;
         float area = ab.Cross(-ca).z;
         if (!(area > 0.001f))
             bnavmeshIsValid = false;
 
-        for (unsigned short j = i + 1; j < count; ++j) {
-            const BSNavmeshTriangle* other = &element(Triangles, j);
+        for (unsigned short usotherTriIndex = i + 1; usotherTriIndex < count; ++usotherTriIndex) {
+            const BSNavmeshTriangle* other = &element(Triangles, usotherTriIndex);
             if (!other || other->deleted())
                 continue;
             const unsigned short x = other->vertex[0], y = other->vertex[1], z = other->vertex[2];
-            if ((x == a && ((y == b && z == c) || (y == c && z == b))) ||
-                (x == b && ((y == c && z == a) || (y == a && z == c))) ||
-                (x == c && ((y == a && z == b) || (y == b && z == a))))
+            if ((x == a && ((y == usv1 && z == usv2) || (y == usv2 && z == usv1))) ||
+                (x == usv1 && ((y == usv2 && z == a) || (y == a && z == usv2))) ||
+                (x == usv2 && ((y == a && z == usv1) || (y == usv1 && z == a))))
                 bnavmeshIsValid = false;
         }
 
@@ -5885,14 +5885,14 @@ public:
 // Drops each triangle in the range from the list; a precut whose last triangle is in it is collected.
 Unknown_Result Unknown::BSNavmesh_lambda_ea94318d_operator_call(uint32_t aPrecutID, Unknown_Tris* apTrisA) const
 {
-    for (uint32_t i = 0; i < apTrisA->size; ++i) {
-        uint16_t tri = (*apTrisA)[i];
-        if (tri >= *aStartingTriIndex && tri <= *aEndingTriIndex) {
+    for (uint32_t triNumber = 0; triNumber < apTrisA->size; ++triNumber) {
+        uint16_t triIndex = (*apTrisA)[triNumber];
+        if (triIndex >= *aStartingTriIndex && triIndex <= *aEndingTriIndex) {
             if (apTrisA->size == 1) {
                 removeIDsA->Add(aPrecutID);
             } else {
-                apTrisA->RemoveFast(i);
-                --i;
+                apTrisA->RemoveFast(triNumber);
+                --triNumber;
             }
         }
     }
@@ -5920,16 +5920,16 @@ unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_short(Object* apThi
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = (unsigned short)((unsigned short)aP0);
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_int_BSScrapArrayAllocator_Add_unsigned_short
 
@@ -5955,11 +5955,11 @@ struct RefArray {
 unsigned int BSTArray_Add_BSNavmeshObstacleUndoData(RefArray* array, BSNavmeshObstacleUndoData* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSNavmeshObstacleUndoData
 
@@ -6131,28 +6131,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_shor
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_short_unsigned_short* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_short_unsigned_short* previous = 0;
+        BSTScatterTableEntry_unsigned_short_unsigned_short* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_short_unsigned_short* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_short_unsigned_short* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_short_unsigned_short* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -6181,28 +6181,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Item == *arKey) {
+                if (pentry->Item == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -6232,28 +6232,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -6436,16 +6436,16 @@ struct TypedKeyArray : BSTArrayHeapAllocator, BSTArrayBase
 // Returns the index of the first entry at or after start whose object type and id equal the key's, or -1.
 int TypedKeyArray::Find_BSNavmeshClosedDoorInfo_ArrayEqualFunctor(const BSNavmeshClosedDoorInfo& arValue, uint32_t aiStartIndex)
 {
-    int found = -1;
-    uint32_t count = size;
-    for (uint32_t i = aiStartIndex; i < count && found == -1; ++i)
+    int iretIndex = -1;
+    uint32_t isize = size;
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == -1; ++i)
     {
         BSNavmeshClosedDoorInfo* entries = static_cast<BSNavmeshClosedDoorInfo*>(data);
         BSPathingDoor* object = entries[i].spDoor;
         if (arValue.spDoor->GetType() == object->GetType() && arValue.iTriangleIndex == entries[i].iTriangleIndex)
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_BSNavmeshClosedDoorInfo_ArrayEqualFunctor
 
@@ -7590,16 +7590,16 @@ struct ScrapTree {
 bool ScrapTree::BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(BSTBTreePolicy_Node *apNode, unsigned &aruiHeightModified,
                               BSTBTreePolicy_EntryAccum &arAccum, const Entry &arKey, void *arValue,
                               BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
-  unsigned size = apNode->uiUsedEntries;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    unsigned mid = (lo + hi) >> 1;
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    unsigned mid = (uileft + hi) >> 1;
     if (arKey.key <= apNode->Entries[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->Entries[hi] == arKey) {
+  if (hi < uiused && apNode->Entries[hi] == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.uiUniqueKey = 0;
       return true;
@@ -7609,21 +7609,21 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(BST
   }
   BSTBTreePolicy_EntryAccum accum;
   accum.pNode = 0;
-  BSTBTreePolicy_Node *child = apNode->pNodes[hi];
-  if (child) {
+  BSTBTreePolicy_Node *pnextNode = apNode->pNodes[hi];
+  if (pnextNode) {
     bool ok =
-        BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+        BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < 10) {
-    apNode->BSTBTreePolicy_ShiftRight_ushort_BSTScrapSet(hi, size);
+  if (uiused < 10) {
+    apNode->BSTBTreePolicy_ShiftRight_ushort_BSTScrapSet(hi, uiused);
     new (apNode->Entries + hi) Entry(accum.key);
     apNode->pNodes[hi + 1] = accum.pNode;
-    apNode->uiUsedEntries = size + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -7714,11 +7714,11 @@ template <>
 bool UShortTree::InsertEntry(Node *&arpNode, const unsigned short &arKey, const unsigned short &arValue,
                           NoOpFunctor &arPreviousValue, bool abRequireUnique)
 {
-    Node *oldRoot = arpNode;
+    Node *pnode = arpNode;
     EntryAccum accum;
     unsigned uiheightModified = 0;
     PreviousValueInvokedDetect<NoOpFunctor> pvhid(arPreviousValue);
-    bool inserted = BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(this, oldRoot, uiheightModified, &accum,
+    bool bresult = BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(this, pnode, uiheightModified, &accum,
                                   arKey, arValue, &pvhid, abRequireUnique);
     if (uiheightModified) {
         Node *root = pAvailNodes;
@@ -7729,13 +7729,13 @@ bool UShortTree::InsertEntry(Node *&arpNode, const unsigned short &arKey, const 
             uiAllocatedSize += 10;
         }
         root->size = 1;
-        root->children[0] = oldRoot;
+        root->children[0] = pnode;
         root->keys[0] = accum.entry;
         root->children[1] = accum.right;
         arpNode = root;
     }
     uiActiveEntry += pvhid.countAdded;
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_ushort_BSTScrapSet
 
@@ -7871,17 +7871,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_ushort_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -8145,21 +8145,21 @@ bool BSTBTreePolicy_ush::BSTBTreePolicy_Search_ushort(const Node *apNode, const 
 	{
 		uint32_t uiLow = 0;							// 973
 		const uint32_t uiCount = apNode->uiUsedEntries;	// 972
-		uint32_t uiHigh = uiCount;					// 974
+		uint32_t uiright = uiCount;					// 974
 		while (apNode->uiUsedEntries)						// 976
 		{
-			const uint32_t uiMid = (uiHigh + uiLow) >> 1;	// 978
-			if (arKey <= apNode->mKeys[uiMid])				// 979
-				uiHigh = uiMid;								// 981
+			const uint32_t uiindex = (uiright + uiLow) >> 1;	// 978
+			if (arKey <= apNode->mKeys[uiindex])				// 979
+				uiright = uiindex;								// 981
 			else
-				uiLow = uiMid + 1;							// 985
-			if (uiLow >= uiHigh)							// 976
+				uiLow = uiindex + 1;							// 985
+			if (uiLow >= uiright)							// 976
 				break;
 		}
 		const unsigned short usKey = arKey;
-		if ((uiHigh < uiCount) && (apNode->mKeys[uiHigh] == usKey))	// 988
+		if ((uiright < uiCount) && (apNode->mKeys[uiright] == usKey))	// 988
 			return true;
-		apNode = apNode->mChildren[uiHigh];					// 995
+		apNode = apNode->mChildren[uiright];					// 995
 		if (apNode == nullptr)								// 997
 			return false;									// 998
 	}
@@ -8191,13 +8191,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint16_t* aKey) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Item == *aKey) {
                     result = true;
@@ -8209,18 +8209,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ushort_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Item, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Item, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -8263,13 +8263,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_short_unsigned_int* entries, uint32_t auiHashValue, const uint16_t* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_unsigned_short_unsigned_int* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            entry->Set(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_short_unsigned_int* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned_short_unsigned_int* cur = entry;
+            BSTScatterTableEntry_unsigned_short_unsigned_int* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -8283,18 +8283,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_short_unsigned_int*
                 BSTScatterTableEntry_unsigned_short_unsigned_int* freeEntry = BSTScatterTableKernel_GetNewEntry_ushort_uint_BSTScatterTableScrapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_short_unsigned_int* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_short_unsigned_int* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_int), entry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_int));
-                        home->pNext = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_int), phead, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_int));
+                        pcoll->pNext = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -10267,9 +10267,9 @@ uint32_t UshortArray::Add(uint16_t&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint16_t));
-    new (&static_cast<uint16_t*>(data)[index]) uint16_t(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint16_t));
+    new (&static_cast<uint16_t*>(data)[iindex]) uint16_t(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Add_BSNavmesh
 
@@ -10286,14 +10286,14 @@ uint32_t IndexArray::BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_Add(const uint
 {
     const uint32_t capacity = storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&storage);
-    const uint32_t index = count.AddUninitialized(functor, capacity, sizeof(uint32_t));
-    if (index != uint32_t(-1)) {
-        uint32_t* slot = static_cast<uint32_t*>(storage.data) + index;
+    const uint32_t iindex = count.AddUninitialized(functor, capacity, sizeof(uint32_t));
+    if (iindex != uint32_t(-1)) {
+        uint32_t* slot = static_cast<uint32_t*>(storage.data) + iindex;
         if (slot) {
             *slot = value;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1424befa0  bscore/BSTArray.inl:616
@@ -10505,9 +10505,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -10685,24 +10685,24 @@ const BSTScatterTableEntry* BSTScatterTableKernel::GetAt(const BSTScatterTableEn
                                                                    unsigned int aHashValue,
                                                                    const unsigned short& aKey) const
 {
-    const BSTScatterTableEntry* pResult = 0;
+    const BSTScatterTableEntry* presult = 0;
     if (apTable)
     {
-        const BSTScatterTableEntry* pEntry = &apTable[aHashValue & (uiSize - 1)];
-        if (pEntry && pEntry->pNext)
+        const BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext)
         {
             do
             {
-                if (pEntry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    pResult = pEntry;
+                    presult = pentry;
                     break;
                 }
-                pEntry = pEntry->pNext;
-            } while (pEntry && pEntry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_NiPointer_BSNavmesh_2
 
@@ -10728,24 +10728,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_ushort_BSNavmesh_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_ushort_BSNavmesh_2
 
@@ -12129,19 +12129,19 @@ void BSTScatterTableBase_Rehash_ushort_BSTSetKeyValuePolicy(Table_BSTScatterTabl
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -12200,35 +12200,35 @@ void BSTScatterTableKernel_SetAt_BSNavmesh_2(BSTScatterTableBase* table, BSTScat
 void GrowShortKeyScrapScatterTable(BSTScatterTableBase* table)
 {
     const uint32_t oldCapacity = table->uiSize;
-    BSTScatterTableEntry_unsigned_short_unsigned_int* oldBuckets = table->pTable;
-    const uint32_t capacity = oldCapacity != 0 ? 2 * oldCapacity : 8;
+    BSTScatterTableEntry_unsigned_short_unsigned_int* poldTable = table->pTable;
+    const uint32_t uinewsize = oldCapacity != 0 ? 2 * oldCapacity : 8;
 
     BSTScatterTableEntry_unsigned_short_unsigned_int* buckets = static_cast<BSTScatterTableEntry_unsigned_short_unsigned_int*>(
-        ScrapHeap_Allocate(table->pThreadScrapHeap, size_t(capacity) * sizeof(BSTScatterTableEntry_unsigned_short_unsigned_int), 16));
-    table->uiSize = capacity;
-    table->uiFree = capacity;
+        ScrapHeap_Allocate(table->pThreadScrapHeap, size_t(uinewsize) * sizeof(BSTScatterTableEntry_unsigned_short_unsigned_int), 16));
+    table->uiSize = uinewsize;
+    table->uiFree = uinewsize;
     table->pTable = buckets;
-    table->uiLastFree = capacity;
+    table->uiLastFree = uinewsize;
 
     if (buckets) {
-        for (uint32_t remaining = capacity; remaining != 0; --remaining, ++buckets) {
+        for (uint32_t remaining = uinewsize; remaining != 0; --remaining, ++buckets) {
             buckets->pNext = nullptr;
         }
     }
 
-    if (oldBuckets) {
-        BSTScatterTableEntry_unsigned_short_unsigned_int* entry = oldBuckets;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_unsigned_short_unsigned_int* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSNavmesh_2(table, table->pTable, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSNavmesh_2(table, table->pTable, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(table->pThreadScrapHeap, oldBuckets);
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ushort_uint_BSTScatterTableScrapAllocator
@@ -12468,7 +12468,7 @@ void BSTArrayBase_MoveItems(uint32_t* size, ResourceEntry* entries,
 void BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast(ResourceArray* array, uint32_t index, uint32_t count)
 {
     const uint32_t trailing = array->iSize - index - count;
-    const uint32_t moveCount = trailing < count ? trailing : count;
+    const uint32_t iitemsToMove = trailing < count ? trailing : count;
     ResourceEntry* entry = array->pBuffer + index;
     if (count)
     {
@@ -12482,7 +12482,7 @@ void BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast(ResourceA
     }
 
     BSTArrayBase_MoveItems(&array->iSize, array->pBuffer, index,
-        array->iSize - moveCount, moveCount, sizeof(ResourceEntry));
+        array->iSize - iitemsToMove, iitemsToMove, sizeof(ResourceEntry));
     array->iSize -= count;
 }
 
@@ -12528,11 +12528,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_RemoveFast_BSNavmeshObstacleUndoData(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSNavmeshObstacleUndoData
@@ -13069,24 +13069,24 @@ struct IntArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool IntArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(int) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(int) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_int_BSScrapArrayAllocator_SetSize
 
@@ -13378,10 +13378,10 @@ struct BSPathingStreamWrite
 
 bool BSPathingStream_Trait_Write_BSNavmeshWaypoint(BSPathingStreamWrite* arStream, BSTArray_BSNavmeshWaypoint* arVal)
 {
-    uint32_t count = arVal->iSize;
-    arStream->unk20(count);
+    uint32_t isize = arVal->iSize;
+    arStream->unk20(isize);
 
-    for (uint32_t i = 0; i < count; i++)
+    for (uint32_t i = 0; i < isize; i++)
     {
         BSNavmeshWaypoint* vertex = &arVal->pBuffer[i];
         arStream->unk08(vertex->x);

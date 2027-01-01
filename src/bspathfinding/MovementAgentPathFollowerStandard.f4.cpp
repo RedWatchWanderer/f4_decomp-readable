@@ -347,14 +347,14 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(const MovementPlannerUp
         bool running = true;
         do {
             if (pCurrentState) {
-                int result = pCurrentState->Update(stateUpdateData, arRetData, TweenerOutput);
-                if (result == 0) {
+                int currentUpdateRes = pCurrentState->Update(stateUpdateData, arRetData, TweenerOutput);
+                if (currentUpdateRes == 0) {
                     if ((eState == kState4 || eState == kState13) && ShortcutState.UpdateCanShortcut(stateUpdateData)) {
                         StartShortcutState();
                     }
                     break;
                 }
-                if (result != 1) {
+                if (currentUpdateRes != 1) {
                     break;
                 }
             }
@@ -1118,7 +1118,7 @@ public:
 
 // src: PC_PDB_2019 0x142505e40
 bool MovementAgentPathFollowerStandard::HasCurrentGoalAngle() const {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
 
     bool bHasGoalAngle = false;
     if (HasCurrentPath()) {
@@ -1500,7 +1500,7 @@ bool MovementAgentPathFollowerStandard::FindClosestPointOnPath(const NiPoint3A& 
                                                                float& arfRetPointOnPathParameter,
                                                                NiPoint3A& arRetPointOnPath,
                                                                NiPoint3A& arRetTangent) const {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pathLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(pathLock);
     const bool followsPath =
         pathState == StartingPath || pathState == PlayingStartIdle ||
         pathState == RotatingTowardsPath || pathState == MovingTowardsHalfwayPoint ||
@@ -1513,8 +1513,8 @@ bool MovementAgentPathFollowerStandard::FindClosestPointOnPath(const NiPoint3A& 
     }
 
     arfRetPointOnPathParameter = currentPathParameter;
-    const bool groundBased = movementState->IsCharacterStateGroundBased();
-    if (groundBased) {
+    const bool bonGround = movementState->IsCharacterStateGroundBased();
+    if (bonGround) {
         pathSolution->FindClosestPointOnPathXY(arLocation, currentPathParameter, arfRetPointOnPathParameter, arRetPointOnPath);
     } else {
         pathSolution->FindClosestPointOnPath(arLocation, currentPathParameter, arfRetPointOnPathParameter, arRetPointOnPath);
@@ -1522,7 +1522,7 @@ bool MovementAgentPathFollowerStandard::FindClosestPointOnPath(const NiPoint3A& 
 
     NiPoint3A deltaToPath;
     _mm_store_ps(&deltaToPath.x, _mm_sub_ps(_mm_load_ps(&arRetPointOnPath.x), _mm_load_ps(&arLocation.x)));
-    if (groundBased) {
+    if (bonGround) {
         deltaToPath.z = 0.0f;
     }
     const float pathRadius = pathRequest->pathRadius;

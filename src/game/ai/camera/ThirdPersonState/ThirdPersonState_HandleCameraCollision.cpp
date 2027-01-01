@@ -241,34 +241,34 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     bool inPowerArmor = PowerArmor::QActorInPowerArmor(*pActor);
 
     float fYaw = sptarget.m_pObject->data.Angle.z;
-    NiPoint3 targetPos = sptarget.m_pObject->data.Location;
-    bhkWorld* pWorld = 0;
+    NiPoint3 actorOrigin = sptarget.m_pObject->data.Location;
+    bhkWorld* pworld = 0;
     sideOffset = NiPoint3_ZERO;
     casterhalfPoint = sideOffset;
     inverseActorRot.FromEulerAnglesZXY(-fYaw, 0.0f, 0.0f);
     actorRot.FromEulerAnglesZXY(fYaw, 0.0f, 0.0f);
 
-    casterEndPos = targetPos;
+    casterEndPos = actorOrigin;
     float fEyeAdj = Actor_GetEyeLevel(sptarget.m_pObject) - fCameraHeightAdjust;
     pActor = sptarget.m_pObject;
     casterEndPos.z += fEyeAdj;
     if (inPowerArmor)
         casterEndPos.z += f3rdPersonPowerArmorCameraAdjust_uValue_str;
 
-    float startingDistance;
+    float defaultDistance;
     float lenTmp = VecLength((Translation - casterEndPos));
     __m128 lenv = _mm_set1_ps(lenTmp);
     _mm_store_ss(&closestDistance, lenv);
-    _mm_store_ss(&startingDistance, lenv);
+    _mm_store_ss(&defaultDistance, lenv);
 
     Actor* pChecked;
     pChecked = (sptarget.m_pObject != 0) ? sptarget.m_pObject : pActor;
     TESObjectCELL* pCell2 = 0;
-    if (pChecked && (pCell2 = pChecked->pParentCell)) pWorld = pCell2->GetHavokWorld(); else pWorld = 0;
+    if (pChecked && (pCell2 = pChecked->pParentCell)) pworld = pCell2->GetHavokWorld(); else pworld = 0;
 
     if (apTargetBone) {
-        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.m_Translate, pWorld, inPowerArmor, Actor_UseScreenSpaceMovement(sptarget.m_pObject));
-        SearchForClosestCollisionPoint(casterEndPos, sptarget.m_pObject->data.Angle, pWorld, closestDistance, casterOrigin);
+        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.m_Translate, pworld, inPowerArmor, Actor_UseScreenSpaceMovement(sptarget.m_pObject));
+        SearchForClosestCollisionPoint(casterEndPos, sptarget.m_pObject->data.Angle, pworld, closestDistance, casterOrigin);
         CopyPoint(sideOffset, casterhalfPoint);
     }
 
@@ -282,7 +282,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     }
     float blendDistance = (BlendPos - casterEndPos).Length();
 
-    NiPoint3 finalPos = targetPos;
+    NiPoint3 finalPos = actorOrigin;
     NiPoint3 dir = apTargetBone ? (apTargetBone->m_kWorld.m_Translate - Translation) : (casterEndPos - Translation);
     VecUnitize(dir);
 
@@ -299,33 +299,33 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     rayCastEnd = collisionCastOrigin + scaledBack;
 
     pcollidedActor = 0;
-    bool bHit;
+    bool collision;
     if (blendDistance > real_41f00000)
-        bHit = pCamera->ApplyCameraCaster(casterEndPos, rayCastEnd, pcollidedActor, &collisionCastOrigin);
+        collision = pCamera->ApplyCameraCaster(casterEndPos, rayCastEnd, pcollidedActor, &collisionCastOrigin);
     else
-        bHit = pCamera->ApplyCameraCaster(casterEndPos, rayCastEnd, pcollidedActor, 0);
+        collision = pCamera->ApplyCameraCaster(casterEndPos, rayCastEnd, pcollidedActor, 0);
 
     float fallbackRate;
-    int hitCap = bHit;
-    if (bHit) {
-        NiPoint3 castDir = rayCastEnd - casterEndPos;
-        float castLen = castDir.UnitizeGetLength();
+    int hitCap = collision;
+    if (collision) {
+        NiPoint3 lookDir = rayCastEnd - casterEndPos;
+        float castLen = lookDir.UnitizeGetLength();
 
         float threshold = inPowerArmor ? 60.0f : 40.0f;
-        float measured = fabsf(VecDot(castDir, NiPoint3_UNIT_Z)) * threshold + castLen;
+        float measured = fabsf(VecDot(lookDir, NiPoint3_UNIT_Z)) * threshold + castLen;
         if (!Actor_UseScreenSpaceMovement(sptarget.m_pObject) && measured < threshold) {
             float remaining = threshold - measured;
             NiPoint3 planarDir(casterEndPos.x - Translation.x, casterEndPos.y - Translation.y, 0.0f);
             VecUnitize(planarDir);
 
-            NiPoint3 rayOrigin = targetPos;
+            NiPoint3 rayOrigin = actorOrigin;
             rayOrigin.z += 30.0f;
             NiPoint3 rayEnd = rayOrigin + planarDir * (remaining + 15.0f);
-            if (!CameraCaster::CastRay(pWorld, rayOrigin, rayEnd)) {
+            if (!CameraCaster::CastRay(pworld, rayOrigin, rayEnd)) {
                 rayOrigin.z += 30.0f;
                 rayEnd.z += 30.0f;
-                if (!CameraCaster::CastRay(pWorld, rayOrigin, rayEnd)) {
-                    finalPos = targetPos + planarDir * remaining;
+                if (!CameraCaster::CastRay(pworld, rayOrigin, rayEnd)) {
+                    finalPos = actorOrigin + planarDir * remaining;
                 }
             }
         }
@@ -337,8 +337,8 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
         finalPos += SideOffsetCollisionBlend;
     } else {
         fallbackRate = 0.1f;
-        float sV = _mm_cvtss_f32(_mm_set_ss(startingDistance));
-        float sUse = _mm_cvtss_f32(_mm_set_ss(startingDistance));
+        float sV = _mm_cvtss_f32(_mm_set_ss(defaultDistance));
+        float sUse = _mm_cvtss_f32(_mm_set_ss(defaultDistance));
         if (!hitCap) sUse = sV;
         float ratio = (sUse - closestDistance) / sUse;
         if (ratio > 0.0f) {
@@ -350,7 +350,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
         }
     }
 
-    NiPoint3 rotated = VecMulMatrix(finalPos - targetPos, inverseActorRot);
+    NiPoint3 rotated = VecMulMatrix(finalPos - actorOrigin, inverseActorRot);
 
     if (fSavedCollisionPercent > 0.99f)
         rotated = NiPoint3_ZERO;
@@ -358,7 +358,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     float blend = 1.0f - fSavedCollisionPercent;
     if (rotated.Length() == 0.0f || fSavedCollisionPercent > 0.95f)
         blend = 0.2f;
-    if (!bHit && fSavedCollisionPercent < 0.4f)
+    if (!collision && fSavedCollisionPercent < 0.4f)
         blend = fallbackRate;
 
     RootOffset += (rotated - RootOffset) * blend;

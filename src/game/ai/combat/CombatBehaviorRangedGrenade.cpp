@@ -376,18 +376,18 @@ bool CombatBehaviorContextGrenade::CheckShouldThrow() const
     const CombatState* combatState = controller->state;
     const auto getUnreachableTargetDistance = &CombatState::GetUnreachableTargetDistance;
     float unreachableDistance = (combatState->*getUnreachableTargetDistance)(nullptr);
-    float throwDelay = unreachableDistance > 0.0f ? fCombatRangedGrenadeThrowUnreachableDelay.uValue.f
+    float fthrowDelay = unreachableDistance > 0.0f ? fCombatRangedGrenadeThrowUnreachableDelay.uValue.f
                                                   : fCombatRangedGrenadeThrowDelay.uValue.f;
 
     AITimeStamp lastThrowTime = fLastThrowTimeStamp;
-    if (lastThrowTime.GetElapsedTime() >= throwDelay)
+    if (lastThrowTime.GetElapsedTime() >= fthrowDelay)
     {
         float groupDelay = fCombatRangedGrenadeThrowGroupDelay.uValue.f;
-        if (throwDelay >= groupDelay)
-            throwDelay = groupDelay;
+        if (fthrowDelay >= groupDelay)
+            fthrowDelay = groupDelay;
 
         const CombatBlackboard* blackboard = CombatBehaviorController_pCurrentThread->behaviorController->combatController->group->blackboard;
-        if (blackboard->GetValue(LastGrenadeThrowTimeStampKey).GetElapsedTime() >= throwDelay)
+        if (blackboard->GetValue(LastGrenadeThrowTimeStampKey).GetElapsedTime() >= fthrowDelay)
             bresult = true;
     }
     return bresult;
@@ -503,12 +503,12 @@ float CombatBehaviorContextGrenade::CalcThrowChance() const {
   Actor *retained = spattacker.spObject;
   Actor *attacker = spattacker.pObject;
   float fBaseChance = CombatAIFormulas_CalcRangedGrenadeThrowChance(attacker);
-  float fElapsed =
+  float ftime =
       fLastThrowTimeStamp.IsValid()
           ? fLastThrowTimeStamp.GetElapsedTime()
           : CombatBehaviorController_pCurrentThread->pController->pCombatController->UpdateTimer_fStartTime
                 .GetElapsedTime();
-  float fChance = CombatAIFormulas_Interpolate_2(fElapsed,
+  float fChance = CombatAIFormulas_Interpolate_2(ftime,
                     fCombatRangedGrenadeThrowChanceMultTimeMin.uValue.f,
                     fCombatRangedGrenadeThrowChanceMultTimeMax.uValue.f,
                     fLastThrowTimeStamp.IsValid()
@@ -2034,9 +2034,9 @@ template<> template<>
 void BSTArray<ActorPoint, BSScrapArrayAllocator>::ConstructItems<Actor*, NiPoint3>(
     unsigned aiStartIndex, unsigned aiCount, Actor* aP0, NiPoint3 aP1)
 {
-    ActorPoint* next = static_cast<ActorPoint*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ActorPoint(aP0, aP1);
+    ActorPoint* ploc = static_cast<ActorPoint*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ActorPoint(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_NiPointer_Actor
 
@@ -2890,16 +2890,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_CombatBlackboardFlag(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -2945,18 +2945,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_CombatBlackboardMemberBase(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -3243,17 +3243,17 @@ template <>
 void CombatBlackboard::Set<AITimeStamp>(const CombatBlackboardKey<AITimeStamp>& arKey, const AITimeStamp& arData)
 {
     BSAutoWriteLock lock(&Lock);
-    uint32_t uiOffset;
-    const bool bfound = Map.m_table.GetAt(&arKey, uiOffset);
-    if (!bfound || (uiOffset & 0xf0000000)) {
-        if (bfound && uiOffset != 0xffffffff)
-            uiOffset &= 0x0fffffff;
+    uint32_t uioffset;
+    const bool bfound = Map.m_table.GetAt(&arKey, uioffset);
+    if (!bfound || (uioffset & 0xf0000000)) {
+        if (bfound && uioffset != 0xffffffff)
+            uioffset &= 0x0fffffff;
         else
-            uiOffset = Stack.Allocate(arKey.GetSize());
-        arKey.Construct(Stack.GetData(uiOffset));
-        Map.m_table.SetAt(&arKey, uiOffset);
+            uioffset = Stack.Allocate(arKey.GetSize());
+        arKey.Construct(Stack.GetData(uioffset));
+        Map.m_table.SetAt(&arKey, uioffset);
     }
-    *(AITimeStamp*)Stack.GetData(uiOffset) = arData;
+    *(AITimeStamp*)Stack.GetData(uioffset) = arData;
     lock.Release();
 }
 }   // namespace ns_CombatBlackboard_Set_AITimeStamp
@@ -3330,16 +3330,16 @@ bool BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_NoOpPreviousValueFun
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -4046,11 +4046,11 @@ extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorContextGrenade(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorContextGrenade
 
@@ -4111,9 +4111,9 @@ void FieldOwner::CombatStaticBlackboard_dtor_CombatBehaviorContextGrenade()
     FieldArray* fields = BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(this);
     if (fields->count)
     {
-        for (uint32_t index = 0; index < fields->count; ++index)
+        for (uint32_t i = 0; i < fields->count; ++i)
         {
-            CombatStaticBlackboardMemberBase* pmember = fields->entries[index];
+            CombatStaticBlackboardMemberBase* pmember = fields->entries[i];
             pmember->dispatch->visit(pmember, this + pmember->uiOffset);
         }
     }
@@ -5104,14 +5104,14 @@ struct ReferenceArray
 
 void BSTArray_DestructItems_Actor_NiPoint3(ReferenceArray* array, uint32_t first, uint32_t count)
 {
-    ReferenceEntry* entry = array->pBuffer + first;
+    ReferenceEntry* ploc = array->pBuffer + first;
     if (count != 0)
     {
         size_t remaining = count;
         do
         {
-            entry->~ReferenceEntry();
-            ++entry;
+            ploc->~ReferenceEntry();
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -5723,10 +5723,10 @@ void CombatBehaviorContextGrenade_ProcessEvent(ObjectData* object, LoadParameter
 
 void CombatPtr::CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(LoadParameters* arEvent)
 {
-    AutoSetCurrentCombatBehaviorThread context;
-    AutoSetCurrentCombatBehaviorThread_ctor(&context, pPointer);
+    AutoSetCurrentCombatBehaviorThread setCurrentThread;
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, pPointer);
     CombatBehaviorContextGrenade_ProcessEvent(CombatPtr_GetObjectA(this), arEvent);
-    AutoSetCurrentCombatBehaviorThread_dtor(&context);
+    AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade
 
@@ -5800,10 +5800,10 @@ public:
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGrenade>::Exit(CombatBehaviorThread* apThread) const
 {
-    CombatBehaviorThread::ObjectPtr contextPtr;
-    apThread->Stack.Pop(contextPtr);
+    CombatBehaviorThread::ObjectPtr ppreviousContextPtr;
+    apThread->Stack.Pop(ppreviousContextPtr);
     apThread->Stack.Deallocate<CombatBehaviorContextGrenade>();
-    apThread->ContextPtr = contextPtr;
+    apThread->ContextPtr = ppreviousContextPtr;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGrenade_Exit
 
@@ -6117,21 +6117,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_CombatBehaviorRangedGrenade_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorRangedGrenade_2
 
@@ -6699,7 +6699,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade(void*
 {
     void* arg1 = this;
     uint64_t memberName;
-    ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(arg1);
+    ShapeList* memberArray = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(arg1);
     uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
@@ -6708,27 +6708,27 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade(void*
         BSFixedString_ctor(&memberName);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
-        uint32_t n = list->count;
+        uint32_t n = memberArray->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
+            if (cmpslot(memberArray->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
-        void* item;
+        void* pmember;
         if (index != 0xffffffff)
-            item = *(void**)((char*)list->data + (uint64_t)index*8);
+            pmember = *(void**)((char*)memberArray->data + (uint64_t)index*8);
         else
-            item = nullptr;
+            pmember = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
-        if (item) {
-            void** vt = *(void***)item;
-            uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
+        uint32_t uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t uisaveGameBufferPosition = ((ShapeOwner*)apLoadGameBuffer)->value;
+        if (pmember) {
+            void** vt = *(void***)pmember;
+            uintptr_t off = *(uint32_t*)((char*)pmember + 0x10) + (uintptr_t)arg1;
+            ((void(*)(void*, void*, uintptr_t))vt[7])(pmember, apLoadGameBuffer, off);
         }
-        uint32_t total = oldVal + newVal;
+        uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
         if (((ShapeOwner*)apLoadGameBuffer)->value < total)
             ((ShapeOwner*)apLoadGameBuffer)->value = total;
 
@@ -7223,22 +7223,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -7338,15 +7338,15 @@ void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint3
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextGrenade(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
-    for (uint32_t index = 0; index < list->base.size; ++index) {
-        Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+    EntryList* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(owner);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, memberArray->base.size);
+    for (uint32_t i = 0; i < memberArray->base.size; ++i) {
+        Entry* pmember = memberArray->begin()[i];
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-        uint32_t start = apSaveGameBuffer->iBufferPosition;
-        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
+        uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
+        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextGrenade

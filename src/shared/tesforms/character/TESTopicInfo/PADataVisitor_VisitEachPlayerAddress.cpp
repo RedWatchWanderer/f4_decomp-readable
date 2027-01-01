@@ -337,11 +337,11 @@ namespace
 						}
 					}
 
-					for (unsigned int uiLine = 0; uiLine < linesA.size && eResult == BSContainer::Continue; ++uiLine)
+					for (unsigned int i = 0; i < linesA.size && eResult == BSContainer::Continue; ++i)
 					{
 						BSScrapArray<BSFixedStringCS> linedataA;
 						linedataA.InitialReserve(3);
-						BSStringUtilities::Split(linesA[uiLine].QString(), "\t", linedataA, true);
+						BSStringUtilities::Split(linesA[i].QString(), "\t", linedataA, true);
 						if (linedataA.size == 3)
 							eResult = VisitStringsImpl(BSFixedString(linedataA[0]), linedataA[1], BSFixedString(linedataA[2]));
 					}

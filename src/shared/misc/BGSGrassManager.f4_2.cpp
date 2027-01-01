@@ -120,14 +120,14 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL &arCell) {
     return false;
   int icellx = 0, icelly = 0;
   arCell.GetDataXandY(icellx, icelly);
-  int grassX = icellx / 12, grassY = icelly / 12;
-  BSTArray<CellGrassData *> *records =
+  int igrassx = icellx / 12, igrassy = icelly / 12;
+  BSTArray<CellGrassData *> *cellDataA =
       arCell.spExtraList->GetGrassHandleArray(true);
   GrassBuffer buffer = {pbuffer, pbuffer + uibuffersize};
   unsigned uinumdata = 0;
   buffer.Read(&uinumdata, 4);
-  records->reserve(records->size + uinumdata);
-  for (unsigned i = 0; i < uinumdata; ++i) {
+  cellDataA->reserve(cellDataA->size + uinumdata);
+  for (unsigned j = 0; j < uinumdata; ++j) {
     char modelfilename[260];
     unsigned uimodelfilenamelen = 0;
     buffer.Read(&uimodelfilenamelen, 4);
@@ -144,7 +144,7 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL &arCell) {
     GrassModelKeyString grassName;
     uint64_t uitypekey;
     BSInstanceTriShape *shape =
-        LoadGrassType(&gp, grassX, grassY, uitypekey, grassName);
+        LoadGrassType(&gp, igrassx, igrassy, uitypekey, grassName);
     if (shape) {
       CellGrassData *record = arCell.GetGrassData(shape);
       if (!record) {
@@ -153,24 +153,24 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL &arCell) {
         record->pTriShape = shape;
         record->uiGrassTypeKey = uitypekey;
         BSFixedString_operator_assign(&record->GrassModelKey, grassName);
-        records->push_back(record);
+        cellDataA->push_back(record);
       }
-      for (unsigned group = 0; group < uinumgroups; ++group) {
+      for (unsigned i = 0; i < uinumgroups; ++i) {
         BSMultiStreamInstanceTriShape::GroupHeader gh;
         buffer.Read(&gh, sizeof(gh));
-        unsigned short *instances =
+        unsigned short *pfinstancedata =
             reinterpret_cast<unsigned short *>(buffer.cursor);
         buffer.cursor +=
             gh.uiInstanceCount * gh.uiFloatsPerInstance * sizeof(unsigned short);
         BSMultiStreamInstanceTriShape *multi =
             static_cast<BSMultiStreamInstanceTriShape *>(shape);
         if (BSMultiStreamInstanceTriShape_bQueuedGroupAttach)
-          multi->AddGroupQueued(gh, instances, record->HandleA);
+          multi->AddGroupQueued(gh, pfinstancedata, record->HandleA);
         else
-          record->HandleA.append(multi->AddGroup(gh, instances));
+          record->HandleA.append(multi->AddGroup(gh, pfinstancedata));
       }
     } else
-      i = uinumdata;
+      j = uinumdata;
   }
   arCell.spExtraList->FreeGIDBuffer();
   return true;

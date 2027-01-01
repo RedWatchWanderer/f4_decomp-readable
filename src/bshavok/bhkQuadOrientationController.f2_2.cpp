@@ -39,32 +39,32 @@ public:
 void bhkQuadOrientationController::AddToClosestSupportImpl(const hkVector4f& arPosC)
 {
     hkSimdFloat32 closestLenSqr;
-    hkUint32 closest = 0;
+    hkUint32 closestSupportIdx = 0;
 
-    for (hkUint32 i = 0; i < 4; ++i)
+    for (hkUint32 ui = 0; ui < 4; ++ui)
     {
         hkVector4f delta;
-        delta.setSub(arPosC, SupportQueryPosA_WS[i]);
+        delta.setSub(arPosC, SupportQueryPosA_WS[ui]);
 
-        const hkSimdFloat32 lenSqr = delta.dot<2>(delta);
-        if ( i == 0 )
+        const hkSimdFloat32 diffLenSqr = delta.dot<2>(delta);
+        if ( ui == 0 )
         {
-            closestLenSqr = lenSqr;
+            closestLenSqr = diffLenSqr;
         }
-        else if ( closestLenSqr.isGreater(lenSqr) )
+        else if ( closestLenSqr.isGreater(diffLenSqr) )
         {
-            closest = i;
-            closestLenSqr = lenSqr;
+            closestSupportIdx = ui;
+            closestLenSqr = diffLenSqr;
         }
     }
 
     // A support height that still holds the reset value has not been
     // accumulated yet.
-    if ( SupportHeight[closest].getComponent(2).getReal() == 1.17549435e-38f )
-        SupportHeight[closest] = arPosC;
+    if ( SupportHeight[closestSupportIdx].getComponent(2).getReal() == 1.17549435e-38f )
+        SupportHeight[closestSupportIdx] = arPosC;
     else
-        SupportHeight[closest].add(arPosC);
+        SupportHeight[closestSupportIdx].add(arPosC);
 
-    ++SupportHeightCount[closest];
+    ++SupportHeightCount[closestSupportIdx];
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

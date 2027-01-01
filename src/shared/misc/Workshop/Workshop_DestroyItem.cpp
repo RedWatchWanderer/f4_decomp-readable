@@ -124,8 +124,8 @@ namespace Workshop
 
         RefrSmartPointer spworkshop;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
-        bool bSpline = TESObjectREFR_IsSpline(arspRefr);
-        if (aPreExisting && !bStoreInWorkshop && !bSpline && spworkshop)
+        bool bspline = TESObjectREFR_IsSpline(arspRefr);
+        if (aPreExisting && !bStoreInWorkshop && !bspline && spworkshop)
         {
             ExtraData* pextra = (ExtraData*)TESObjectREFR_GetExtraData(spworkshop, 0xbf);
             if (pextra)

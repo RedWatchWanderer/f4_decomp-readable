@@ -1107,9 +1107,9 @@ struct SearchArray
 
 int Find_lambda_97a20c06(SearchArray* object, const uint8_t* key, uint32_t startIndex)
 {
-    uint32_t count = object->count;
+    uint32_t isize = object->count;
     int result = -1;
-    for (uint64_t index = startIndex; startIndex < count; ++startIndex, ++index)
+    for (uint64_t index = startIndex; startIndex < isize; ++startIndex, ++index)
     {
         if (result != -1)
             break;
@@ -1629,15 +1629,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Add
 

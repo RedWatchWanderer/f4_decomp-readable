@@ -1601,9 +1601,9 @@ bool CombatState::CheckShouldFlee()
     int value7;
     unsigned char result2;
     float result3;
-    float value10;
-    float result4;
-    bool fThreatRatio2;
+    float fconfidence;
+    float fconfidenceLevel;
+    bool bresult;
     NiRefObject* sub2;
     long result5;
     void* result6;
@@ -1635,18 +1635,18 @@ bool CombatState::CheckShouldFlee()
                 result3 = CombatInventory_CalculateMaximumDPS(t1, 0);
                 if (result3 > 0.0f)
                 {
-                    value10 = (float)cCurrentConfidence;
+                    fconfidence = (float)cCurrentConfidence;
                     if ((cCurrentConfidence & 0xfb) != 0)
                     {
-                        value10 = value10 + fConfidenceModifier;
+                        fconfidence = fconfidence + fConfidenceModifier;
                     }
-                    result4 = TESAIForm_GetConfidenceLevel_float(value10);
-                    fThreatRatio2 = (result4 > fThreatRatio);
+                    fconfidenceLevel = TESAIForm_GetConfidenceLevel_float(fconfidence);
+                    bresult = (fconfidenceLevel > fThreatRatio);
                     goto L_cc;
                 }
             }
         }
-        fThreatRatio2 = 1;
+        bresult = 1;
         L_cc:
         if (value5 != 0)
         {
@@ -1657,7 +1657,7 @@ bool CombatState::CheckShouldFlee()
                 result6 = sub2->DeleteThis();
             }
         }
-        return fThreatRatio2;
+        return bresult;
     }
     return 0;
 }
@@ -1864,11 +1864,11 @@ public:
 // src: PC_PDB_2019 0x14108e890
 const CombatUnreachableTarget* CombatState::GetUnreachableTarget(Actor* apTarget) const
 {
-    const BSPointerHandle<Actor> hTarget = apTarget ? apTarget->GetActorHandle() : pCombatController->hTarget;
+    const BSPointerHandle<Actor> htarget = apTarget ? apTarget->GetActorHandle() : pCombatController->hTarget;
     unsigned int uiIndex = (unsigned int)-1;
     for (unsigned int i = 0; i < UnreachableTargetArray.GetSize() && uiIndex == (unsigned int)-1; ++i)
     {
-        if (UnreachableTargetArray[i].hTarget == hTarget)
+        if (UnreachableTargetArray[i].hTarget == htarget)
             uiIndex = i;
     }
     return uiIndex < (unsigned int)-1 ? &UnreachableTargetArray[uiIndex] : 0;
@@ -2225,13 +2225,13 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   unsigned targets = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_SetSize(&UnreachableTargetArray, targets);
   for (unsigned i = 0; i < targets; ++i) {
-    CombatUnreachableTarget &target = UnreachableTargetArray[i];
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, target.hTarget);
+    CombatUnreachableTarget &unreachableTarget = UnreachableTargetArray[i];
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, unreachableTarget.hTarget);
     if (apLoadGameBuffer->GetVersion() >= 8)
-      target.TargetLocation.LoadGame(apLoadGameBuffer);
-    apLoadGameBuffer->Read(target.fDistance);
+      unreachableTarget.TargetLocation.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->Read(unreachableTarget.fDistance);
     if (apLoadGameBuffer->GetVersion() >= 8)
-      target.fTimeStamp.LoadGame(apLoadGameBuffer);
+      unreachableTarget.fTimeStamp.LoadGame(apLoadGameBuffer);
   }
   unsigned locations = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_UnreachableLocation_BSTArrayHeapAllocator_SetSize(&UnreachableLocations, locations);
@@ -2248,11 +2248,11 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadFormID(ithreatID);
     threat = BSTSingletonSDMBase_pinstanceS_CombatThreatMap->GetThreat(ithreatID);
   }
-  for (unsigned i = 0, count = AnticipatedThreatArray.size; i < count; ++i) {
+  for (unsigned i = 0, isaveGameCount = AnticipatedThreatArray.size; i < isaveGameCount; ++i) {
     if (!AnticipatedThreatArray[i].object) {
       AnticipatedThreatArray.RemoveAt(i);
       --i;
-      --count;
+      --isaveGameCount;
     }
   }
   apLoadGameBuffer->Read(bInitializing);
@@ -2818,9 +2818,9 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_CombatThreat(Unknown_Array& arDestArray
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 arDestArray[index++] = item;
             } else {
                 Unknown_Functor functor;
@@ -2878,18 +2878,18 @@ struct SearchContainer
 int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
 {
     uint32_t isize = container->count;
-    int found = -1;
+    int iretIndex = -1;
     uint32_t i = startIndex;
 
     while (i < isize) {
-        if (found != -1)
+        if (iretIndex != -1)
             break;
         uint32_t key = target->key;
         if (container->items[i]->unk10() == key)
-            found = (int)i;
+            iretIndex = (int)i;
         ++i;
     }
-    return found;
+    return iretIndex;
 }
 
 // @f4 0x1410900d0  bscore/bstarrayalg.h:197
@@ -2914,9 +2914,9 @@ struct BSPointerHandle_Actor
 
 int Find_lambda_8579c4c0(BSTArray_CombatUnreachableTarget* arArray, BSPointerHandle_Actor* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -2949,9 +2949,9 @@ struct BSPointerHandle_Actor
 
 int Find_lambda_f9c15db3(BSTArray_CombatUnreachableTarget* arArray, BSPointerHandle_Actor* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -3364,11 +3364,11 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAlloc
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiAVObject>*>(data)[index]) NiPointer<NiAVObject>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<NiAVObject>*>(data)[iindex]) NiPointer<NiAVObject>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Add
 
@@ -3793,11 +3793,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast

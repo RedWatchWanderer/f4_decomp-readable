@@ -1428,16 +1428,16 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BS
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -2485,11 +2485,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_EffectIDData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_Add
 
@@ -2799,16 +2799,16 @@ void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(layout::BSTScatterTable
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSIAudioEffect_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffectParameters

@@ -549,21 +549,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &table[hash & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = key;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 
 // @f4 0x14080bb60  bscore/BSTScatterTable.h:1133

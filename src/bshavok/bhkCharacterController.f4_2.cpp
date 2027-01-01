@@ -266,7 +266,7 @@ public:
 bool bhkCharacterController::CheckInsideOfObject() {
   ScrapBodyArray colA(20);
   GetCurrentCollisionsImpl(colA);
-  float heightAdjustment = 0.25f * fActorHeight;
+  float fhghtAdjC = 0.25f * fActorHeight;
   hkTransformf charTransf;
   GetTransformImpl(charTransf);
   float radius = fRadius;
@@ -317,8 +317,8 @@ bool bhkCharacterController::CheckInsideOfObject() {
     bool hit = false;
     for (unsigned j = 0; j < 3 && !hit; ++j) {
       collector.reset();
-      from(2) += heightAdjustment;
-      to(2) += heightAdjustment;
+      from(2) += fhghtAdjC;
+      to(2) += fhghtAdjC;
       query.setEndPoints(from, to);
       {
         const hknpBody *body = colA[i];
@@ -350,8 +350,8 @@ bool bhkCharacterController::CheckInsideOfObject() {
     if (!hit) {
       for (unsigned j = 0; j < 3 && !inside; ++j) {
         collector.reset();
-        from(2) += heightAdjustment;
-        to(2) += heightAdjustment;
+        from(2) += fhghtAdjC;
+        to(2) += fhghtAdjC;
         query.setEndPoints(from, to);
         {
           const hknpBody *body = colA[i];

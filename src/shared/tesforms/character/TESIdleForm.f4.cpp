@@ -59,13 +59,13 @@ bool TESIdleForm::InitParents(bool abForcePrevOnNext)
     TESIdleForm* parent = pParentIdle;
     TESIdleForm* previous = pPrevIdle;
     if (data.cFlags & 1) {
-        NiFormArray* loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
-        if (!loose) {
+        NiFormArray* parray = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
+        if (!parray) {
             TESIdleManager_AddIdleAnimRoot_TESIdleForm(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
-            loose = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
+            parray = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, this);
         }
-        if (loose)
-            NiFormArray_InsertFormAt(loose, loose->m_uiSize, this);
+        if (parray)
+            NiFormArray_InsertFormAt(parray, parray->m_uiSize, this);
         else
             success = false;
         return success;
@@ -85,9 +85,9 @@ bool TESIdleForm::InitParents(bool abForcePrevOnNext)
             NiFormArray_InsertFormAt(parray, index, this);
             TESIdleForm_FixNextIdles(this, parray);
             if (abForcePrevOnNext) {
-                TESIdleForm* next = static_cast<TESIdleForm*>(NiFormArray_GetFormAt(parray, index + 1));
-                if (next)
-                    next->pPrevIdle = this;
+                TESIdleForm* pnextidle = static_cast<TESIdleForm*>(NiFormArray_GetFormAt(parray, index + 1));
+                if (pnextidle)
+                    pnextidle->pPrevIdle = this;
             }
         }
     }

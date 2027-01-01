@@ -495,15 +495,15 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
     NiMatrix3 rotation;
     float scale = 1.0f;
     NiPointer<NiAVObject> sp3D = Loaded3D();
-    NiNode* pParent = sp3D ? sp3D->m_pkParent : 0;
+    NiNode* pparentNode = sp3D ? sp3D->m_pkParent : 0;
     if (sp3D) {
-        bool bQueueTasks = abQueue3DTasks && (pParent || (pParentCell && pParentCell->cCellState == 8));
-        if (pParent) {
+        bool bQueueTasks = abQueue3DTasks && (pparentNode || (pParentCell && pParentCell->cCellState == 8));
+        if (pparentNode) {
             if (!QFormFlag(14) ||!data.pObjectReference || data.pObjectReference->cFormType != TREE_ID) {
                 if (bQueueTasks)
                     TaskQueueInterface_pInstance->QueueNodeDetach(sp3D);
                 else
-                    pParent->DetachChild(sp3D);
+                    pparentNode->DetachChild(sp3D);
             }
             if (apObject) {
                 translation = sp3D->m_kLocal.m_Translate;
@@ -561,10 +561,10 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
                     AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent> kFunctor(pcurFromGraphSourceA);
                     spgraphManager->ForEachAnimationGraph(kFunctor);
                     if (kFunctor.bFound) {
-                        for (BSTEventSource<BSAnimationGraphEvent>* pSource : pcurFromGraphSourceA) {
-                            if (pSource) {
+                        for (BSTEventSource<BSAnimationGraphEvent>* peventSource : pcurFromGraphSourceA) {
+                            if (peventSource) {
                                 BSAnimationGraphEvent deletingEvent(this, FixedStrings_strGraphDeleting);
-                                pSource->Notify(deletingEvent);
+                                peventSource->Notify(deletingEvent);
                             }
                         }
                     }
@@ -603,14 +603,14 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
         }
         if (QInGameFormFlag(2))
             DetachAllChildRef3D();
-        bool bKeepClone = pLoadedData ? pLoadedData->bKeepClone : false;
+        bool bprimitive = pLoadedData ? pLoadedData->bKeepClone : false;
         if (sp3D->IsNode())
             BSConnectPoint::ChildOrigin::ClearAllOriginData(*sp3D->IsNode());
         sp3D = 0;
         Set3DSimple(0, abQueue3DTasks);
         if (!apObject && data.pObjectReference) {
             if (!(iFormFlags & 0x80000)) {
-                if (!bKeepClone)
+                if (!bprimitive)
                     data.pObjectReference->UnClone3D(this);
             } else {
                 BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
@@ -629,11 +629,11 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
         Set3DSimple(apObject, abQueue3DTasks);
     if (!apObject)
         AttachSound(false);
-    if (apObject && pParent) {
+    if (apObject && pparentNode) {
         apObject->m_kLocal.m_Translate = translation;
         apObject->m_kLocal.m_Rotate = rotation;
         apObject->m_kLocal.m_fScale = fabsf(scale);
-        pParent->AttachChild(apObject, true);
+        pparentNode->AttachChild(apObject, true);
         bhkNPCollisionObject::ResetSim(apObject, true);
         NiUpdateData UpdateData;
         apObject->Update(UpdateData);

@@ -177,28 +177,28 @@ void TelekinesisEffect::Update(float afSecondsElapsed) {
     TESObjectCELL *cell = spgrab.pObject ? spgrab.pObject->pParentCell : 0;
     TESObjectCELL *pplayerCell = pPlayer_2->pParentCell;
     bhkWorld *world = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
-    bhkWorld *playerWorld = pplayerCell ? TESObjectCELL_GetbhkWorld(pplayerCell) : 0;
+    bhkWorld *pcasterWorld = pplayerCell ? TESObjectCELL_GetbhkWorld(pplayerCell) : 0;
     valid = spref.pObject == spgrab.pObject && pPlayer_2->eGrabType == 2 &&
-            playerWorld && playerWorld == world;
+            pcasterWorld && pcasterWorld == world;
   }
   if (!valid) {
     Dispel(false);
     return;
   }
   AdjustMoveVelocity(afSecondsElapsed);
-  float distance =
+  float fholdDistance =
       pPlayer_2->fGrabDistance - afSecondsElapsed * fMoveVelocity;
-  if (!(distance >= fMagicTelekinesisDistanceMin_uValue_str)) {
-    distance = fMagicTelekinesisDistanceMin_uValue_str;
+  if (!(fholdDistance >= fMagicTelekinesisDistanceMin_uValue_str)) {
+    fholdDistance = fMagicTelekinesisDistanceMin_uValue_str;
     if (!eState) {
       eState = ::TelekinesisEffect::HOLD;
       fThrowVelocity = 0;
     }
   }
   float maxDistance = fMagicTelekinesiDistanceMult_uValue_str * pPlayer_2->fTelekinesisDistance;
-  if (distance > maxDistance)
-    distance = maxDistance;
-  pPlayer_2->fGrabDistance = distance;
+  if (fholdDistance > maxDistance)
+    fholdDistance = maxDistance;
+  pPlayer_2->fGrabDistance = fholdDistance;
   if (!bFirstUpdate)
     pPlayer_2->UpdateMouseSprings();
   bFirstUpdate = false;

@@ -199,14 +199,14 @@ void HUDActiveEffectsDisplay::UpdateDisplayObject()
     BSScrapArray<ActiveEffectIcon> effectIconsA;
     if (bhasIcons)
       sinkCopy.OptionalValue->GetIconArray(effectIconsA);
-    for (unsigned int i = 0; i < ActiveEffectClipsA.size; ++i) {
-      BSGFxShaderFXTarget* pclip = ActiveEffectClipsA[i].get();
-      if (i < effectIconsA.size) {
-        ActiveEffectIcon& icon = effectIconsA[effectIconsA.size - i - 1];
-        pclip->SetMemberUInt("IconFrame", icon.eIcon);
-        SetIconColor(*pclip, (EffectIconColor)icon.eColor);
+    for (unsigned int clipIndex = 0; clipIndex < ActiveEffectClipsA.size; ++clipIndex) {
+      BSGFxShaderFXTarget* rClip = ActiveEffectClipsA[clipIndex].get();
+      if (clipIndex < effectIconsA.size) {
+        ActiveEffectIcon& icon = effectIconsA[effectIconsA.size - clipIndex - 1];
+        rClip->SetMemberUInt("IconFrame", icon.eIcon);
+        SetIconColor(*rClip, (EffectIconColor)icon.eColor);
       } else {
-        pclip->SetMemberUInt("IconFrame", 1);
+        rClip->SetMemberUInt("IconFrame", 1);
       }
     }
   }
@@ -402,10 +402,10 @@ uint32_t BSTArray_Add_unique_ptr_BSGFxShaderFXTarget(PointerArray* array, void* 
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_BSGFxShaderFXTarget
 
@@ -1912,15 +1912,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_PlayerActiveEffectIconsEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_PlayerActiveEffectIconsEvent
 
@@ -1935,15 +1935,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 

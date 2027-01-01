@@ -684,11 +684,11 @@ struct RefArray {
 unsigned int BSTArray_Add_ActorKnowledge(RefArray* array, ActorKnowledge* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ActorKnowledge
 
@@ -724,16 +724,16 @@ unsigned int BSTArray_Add_DetectionListener(BSTArray_NiPointer_DetectionListener
     DetectionListenerAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
-    unsigned int index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (index != 0xFFFFFFFFu) {
-        DetectionListener** slot = &array->pBuffer[index];
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
+    if (iindex != 0xFFFFFFFFu) {
+        DetectionListener** slot = &array->pBuffer[iindex];
         if (slot != nullptr) {
             *slot = aP0;
             if (aP0 != nullptr)
                 _InterlockedIncrement(&aP0->m_uiRefCount);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_DetectionListener
 
@@ -744,8 +744,8 @@ struct BSTArray_NiPointer_ActorKnowledge { void* pBuffer; uint8_t unknown8[8]; u
 int Find_ActorKnowledge(BSTArray_NiPointer_ActorKnowledge* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -760,8 +760,8 @@ struct BSTArray_NiPointer_DetectionListener { void* pBuffer; uint8_t unknown8[8]
 int Find_DetectionListener(BSTArray_NiPointer_DetectionListener* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -1538,11 +1538,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint

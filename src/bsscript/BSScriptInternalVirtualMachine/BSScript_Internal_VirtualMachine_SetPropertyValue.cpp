@@ -467,21 +467,21 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
         else
         {
             TypeInfo kpropType(kpropInfo.kType);
-            bool bOK = akNewValue.VarType.data.complexType == kpropInfo.kType.data.complexType;
+            bool btypeMatches = akNewValue.VarType.data.complexType == kpropInfo.kType.data.complexType;
             Variable ksetVar(akNewValue);
-            if (!bOK)
+            if (!btypeMatches)
             {
                 if (kpropType.GetRawType() == TypeInfo::kObject && akNewValue.VarType.GetRawType() == TypeInfo::kObject)
                 {
                     const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& kobj = akNewValue.AsObjectReference();
                     BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> kdestObj;
                     BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spdestTypeInfo(kpropType.GetObjectTypeInfo(), 0);
-                    bOK = CastObject(kobj, spdestTypeInfo, kdestObj);
-                    if (bOK)
+                    btypeMatches = CastObject(kobj, spdestTypeInfo, kdestObj);
+                    if (btypeMatches)
                         ksetVar.FromObject(kdestObj, spdestTypeInfo);
                 }
             }
-            if (bOK)
+            if (btypeMatches)
             {
                 result = DispatchPropCallImpl(false, apSelf, BSFixedString(asPropName), SetVarFunction(ksetVar), aspCallback);
             }

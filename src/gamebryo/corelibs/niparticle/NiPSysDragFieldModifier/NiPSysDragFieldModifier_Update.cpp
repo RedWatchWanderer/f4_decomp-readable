@@ -194,13 +194,13 @@ bool NiPSysDragFieldModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* 
 
     // Q14: Keep the center height available throughout the distance checks.
     const float centerZ = kDragToPSys.m_Translate.z;
-    for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
-        NiParticleInfo& particle = pkData->m_pkParticleInfo[i];
-        const float deltaTime = fTime - particle.m_fLastUpdate;
+    for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
+        NiParticleInfo& pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        const float deltaTime = fTime - pkCurrentParticle.m_fLastUpdate;
         if (deltaTime < 0.0f || deltaTime == 0.0f)
             continue;
 
-        const NiPoint3 pos = apVerts[i];
+        const NiPoint3 pos = apVerts[us];
         NiPoint3 offset;
         offset.x = pos.x - kDragToPSys.m_Translate.x;
         offset.y = pos.y - kDragToPSys.m_Translate.y;
@@ -209,25 +209,25 @@ bool NiPSysDragFieldModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* 
         if (m_bUseMaxDistance && distance > m_fMaxDistance)
             continue;
 
-        float alignment = 1.0f;
+        float fProj = 1.0f;
         if (m_bUseDirection) {
-            NiPoint3 velocity = particle.m_kVelocity;
+            NiPoint3 velocity = pkCurrentParticle.m_kVelocity;
             const float speed = velocity.Length();
             if (speed > 1.0e-6f)
                 velocity = velocity / speed;
             else
                 velocity = NiPoint3(0.0f, 0.0f, 0.0f);
-            alignment = kDragAxis.Dot(velocity);
+            fProj = kDragAxis.Dot(velocity);
         }
 
-        const float drag = deltaTime * m_fMagnitude * alignment / (1.0f + distance * m_fAttenuation);
+        const float drag = deltaTime * m_fMagnitude * fProj / (1.0f + distance * m_fAttenuation);
         if (drag < 1.0f) {
             // Q14: Compute the signed change before applying it to the velocity.
             const float amount = -drag;
-            const NiPoint3 change = particle.m_kVelocity * amount;
-            particle.m_kVelocity = particle.m_kVelocity + change;
+            const NiPoint3 change = pkCurrentParticle.m_kVelocity * amount;
+            pkCurrentParticle.m_kVelocity = pkCurrentParticle.m_kVelocity + change;
         } else {
-            particle.m_kVelocity = NiPoint3::ZERO;
+            pkCurrentParticle.m_kVelocity = NiPoint3::ZERO;
         }
     }
     return true;

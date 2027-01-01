@@ -306,13 +306,13 @@ unsigned int TESObjectCELL::CalcCollectedObjectKeyForRef(
     BSMultiBoundAABB kaabb;
     kaabb.HalfExtents = NiPoint3(fsizexy * 2048.0f, fsizexy * 2048.0f, fsizez * 2048.0f);
     for (unsigned int uiqx = 0; uiqx < uilevelsxy; ++uiqx) {
-      for (unsigned int j = 0; j < uilevelsxy; ++j) {
+      for (unsigned int uiqy = 0; uiqy < uilevelsxy; ++uiqy) {
         for (unsigned int k = 0; k < uilevelsz; ++k) {
-          NiPoint3 center((fsizexy * 2.0f * uiqx + fsizexy) * 2048.0f, (fsizexy * 2.0f * j + fsizexy) * 2048.0f,
+          NiPoint3 center((fsizexy * 2.0f * uiqx + fsizexy) * 2048.0f, (fsizexy * 2.0f * uiqy + fsizexy) * 2048.0f,
                           (fsizez * 2.0f * k + fsizez) * 2048.0f);
           kaabb.SetCenter(center);
           if (kaabb.CheckBound(kbound))
-            ktempquad[k] |= 1 << (uiqx * (uilevelsxy + 1) + j);
+            ktempquad[k] |= 1 << (uiqx * (uilevelsxy + 1) + uiqy);
         }
       }
     }
@@ -333,15 +333,15 @@ unsigned int TESObjectCELL::CalcCollectedObjectKeyForRef(
           uikey = pparentref->iFormID;
       }
     }
-    bool bnoparent = uikey == 0xffffffff;
-    if (bnoparent || !uikey) {
+    bool balwaysrender = uikey == 0xffffffff;
+    if (balwaysrender || !uikey) {
       NiPoint3 pos = arRef.Get3D()->m_kWorldBound.m_kCenter;
       pos.x = static_cast<float>(static_cast<int>(floorf(pos.x)) & 0xfffffe00);
       pos.y = static_cast<float>(static_cast<int>(floorf(pos.y)) & 0xfffffe00);
       pos.z = static_cast<float>(static_cast<int>(floorf(pos.z)) & 0xfffffe00);
       BSCRC32::GenerateCRC(uikey, &pos, sizeof(pos), 0);
       uikey >>= 2;
-      if (bnoparent)
+      if (balwaysrender)
         uikey |= 0x40000000;
     }
   }

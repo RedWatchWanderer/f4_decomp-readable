@@ -160,7 +160,7 @@ bool BGSAnimationSubGraphDataSingleton::AddSubGraphData(unsigned int aOwningRace
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(115), false, 0, 0);
     bool bAdded = false;
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(DataLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoLock(DataLock);
 
     uint32_t uiIndex = GetOrCreateSubGraphIndex(aOwningRaceFormIDC, true);
     if (uiIndex < RaceSubGraphDataA.size) {
@@ -999,12 +999,12 @@ bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t auiRaceFor
 {
     bool found = false;
     BSAutoReadLock lock(&DataLock);
-    const SubGraphData* data = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(auiRaceFormID, arIdentifier);
-    if (data)
+    const SubGraphData* pgraphData = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(auiRaceFormID, arIdentifier);
+    if (pgraphData)
     {
         found = true;
-        arGraphName.BSFixedString_operator_assign(data->GraphName);
-        data->AnimationPathA.BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8(arAnimationPathA);
+        arGraphName.BSFixedString_operator_assign(pgraphData->GraphName);
+        pgraphData->AnimationPathA.BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8(arAnimationPathA);
     }
     return found;
 }

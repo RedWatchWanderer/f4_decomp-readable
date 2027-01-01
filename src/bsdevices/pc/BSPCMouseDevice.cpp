@@ -61,10 +61,10 @@ void BSPCMouseDevice::Poll(float afPollDelta) {
     }
     unsigned int mask = 1;
     for (int ibuttonCt = 0; ibuttonCt < 5; ++ibuttonCt) {
-        bool down = (byPrevButtonFlags & mask) != 0;
-        bool cur = (byCurrButtonFlags & mask) != 0;
-        if (down || cur) {
-            CreateButtonEvent(ibuttonCt, afPollDelta, down, cur);
+        bool bwasPressed = (byPrevButtonFlags & mask) != 0;
+        bool bisPressed = (byCurrButtonFlags & mask) != 0;
+        if (bwasPressed || bisPressed) {
+            CreateButtonEvent(ibuttonCt, afPollDelta, bwasPressed, bisPressed);
         }
         mask = (mask << 1) | (mask >> 31);
     }

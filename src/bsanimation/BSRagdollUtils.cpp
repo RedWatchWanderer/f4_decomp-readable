@@ -514,11 +514,11 @@ typedef void (__cdecl *Functor)(short const&, short const&);
 
 void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* self, Functor aFunctor, bool abFreeMemory)
 {
-    Entry* entries = self->pTable;
+    Entry* pentry = self->pTable;
     unsigned int z = 0;
     Functor f = aFunctor;
     Table* s = self;
-    if (entries)
+    if (pentry)
     {
         unsigned int uisize = s->count;
         if (uisize)
@@ -526,12 +526,12 @@ void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* sel
             do
             {
                 --uisize;
-                if (entries->next != (void*)z)
+                if (pentry->next != (void*)z)
                 {
-                    f(entries->key, entries->value);
-                    entries->next = (void*)z;
+                    f(pentry->key, pentry->value);
+                    pentry->next = (void*)z;
                 }
-                ++entries;
+                ++pentry;
             } while (uisize);
         }
         if (abFreeMemory)
@@ -1252,14 +1252,14 @@ void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
     Entry* poldTable = allocator.entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
-    Entry* newEntries = allocator.Allocate(newCapacity);
-    this->capacity = newCapacity;
-    this->free = newCapacity;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
+    Entry* newEntries = allocator.Allocate(uinewsize);
+    this->capacity = uinewsize;
+    this->free = uinewsize;
     allocator.entries = newEntries;
-    this->lastFree = newCapacity;
+    this->lastFree = uinewsize;
     if (newEntries) {
-        for (uint32_t i = newCapacity; i; --i) {
+        for (uint32_t i = uinewsize; i; --i) {
             newEntries->next = 0;
             ++newEntries;
         }

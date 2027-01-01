@@ -3350,15 +3350,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Add
 
@@ -3373,15 +3373,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_QuestStatus_Event_BSTArrayHeapAllocator_Add
 
@@ -3396,15 +3396,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_TESQuestEvent_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestEvent_Event_BSTArrayHeapAllocator_Add
 
@@ -3419,15 +3419,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add
 
@@ -3454,12 +3454,12 @@ uint32_t BSTArray_BGSLocation_BSScrapArrayAllocator_Add_TESQuest(ScrapPointerArr
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_Add_TESQuest
 
@@ -3496,14 +3496,14 @@ uint32_t BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Add(BSTArray_BGSQue
     HeapAllocatorFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
-    uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (index != 0xFFFFFFFFu)
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
+    if (iindex != 0xFFFFFFFFu)
     {
-        BGSQuestInstanceText** dest = &array->pBuffer[index];
+        BGSQuestInstanceText** dest = &array->pBuffer[iindex];
         if (dest != nullptr)
             *dest = *aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_Add
 
@@ -3518,15 +3518,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSScene_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_Add
 
@@ -3546,9 +3546,9 @@ uint32_t BSTArray_TESGlobal_BSTArrayHeapAllocator_Add(KeywordPointerArray* array
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x1405f1710  bscore/BSTArray.inl:584
@@ -3562,11 +3562,11 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase {
 uint32_t ScrapPointerArray::BSTArray_TESQuest_BSScrapArrayAllocator_Add(void* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(void*));
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<void**>(data)[index]) void*(aValue);
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(void*));
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<void**>(data)[iindex]) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_Add
 
@@ -3581,15 +3581,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESQuestStage_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_Add
 
@@ -3604,15 +3604,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESTopic_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_Add
 
@@ -3627,19 +3627,19 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t)
 
 uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(BSTArray_BGSLocationReferenceIDArray* self, BGSLocationReferenceIDArray* aValue)
 {
-    uint32_t addUninitialized;
+    uint32_t iindex;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     m_s18.f1 = reinterpret_cast<uint8_t*>(self);
-    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x10),(uint8_t *)&m_s18.f0, self->iAllocSize,0x20);
+    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x10),(uint8_t *)&m_s18.f0, self->iAllocSize,0x20);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-    if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)addUninitialized * 0x20 + reinterpret_cast<int64_t>(self->pBuffer)), v2 != (uint64_t *)0x0)) {
+    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x20 + reinterpret_cast<int64_t>(self->pBuffer)), v2 != (uint64_t *)0x0)) {
         *v2 = reinterpret_cast<uint64_t>(aValue->pLocation);
         BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB((uint8_t *)(v2 + 1),(uint8_t *)(&aValue->ReferenceIDArray));
     }
-    return addUninitialized;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add
 
@@ -3699,12 +3699,12 @@ struct SmallArray {
 uint32_t SmallArray::BSTArray_Add_BSPointerHandle_4(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandle_4
 
@@ -4404,8 +4404,8 @@ private:
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(arContainer, auiIndex) & uiMask;
-    uint32_t& home = pTableA[hash];
+    uint32_t uihead = Access::GetHash(arContainer, auiIndex) & uiMask;
+    uint32_t& home = pTableA[uihead];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
@@ -4424,19 +4424,19 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const 
 
         uint32_t occupant = home;
         uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & uiMask;
-        if (occupantHash == hash)
+        if (occupantHash == uihead)
         {
             pTableA[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            pTableA[hash] = (pTableA[hash] & 0xFFFF0000) | slot;
+            pTableA[uihead] = (pTableA[uihead] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t next = static_cast<uint16_t>(pTableA[prev]); next != hash; next = static_cast<uint16_t>(pTableA[prev]))
-                prev = next;
+            for (uint32_t uinext = static_cast<uint16_t>(pTableA[prev]); uinext != uihead; uinext = static_cast<uint16_t>(pTableA[prev]))
+                prev = uinext;
             pTableA[slot] = occupant;
             pTableA[prev] = (pTableA[prev] & 0xFFFF0000) | slot;
-            pTableA[hash] = (auiIndex << 16) | kEndOfChain;
+            pTableA[uihead] = (auiIndex << 16) | kEndOfChain;
         }
         --uiAvail;
         return true;
@@ -4506,8 +4506,8 @@ private:
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(arContainer, auiIndex) & mask;
-    uint32_t& home = table[hash];
+    uint32_t uihead = Access::GetHash(arContainer, auiIndex) & mask;
+    uint32_t& home = table[uihead];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
@@ -4526,19 +4526,19 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const 
 
         uint32_t occupant = home;
         uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
-        if (occupantHash == hash)
+        if (occupantHash == uihead)
         {
             table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            table[hash] = (table[hash] & 0xFFFF0000) | slot;
+            table[uihead] = (table[uihead] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t next = static_cast<uint16_t>(table[prev]); next != hash; next = static_cast<uint16_t>(table[prev]))
-                prev = next;
+            for (uint32_t uinext = static_cast<uint16_t>(table[prev]); uinext != uihead; uinext = static_cast<uint16_t>(table[prev]))
+                prev = uinext;
             table[slot] = occupant;
             table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[hash] = (auiIndex << 16) | kEndOfChain;
+            table[uihead] = (auiIndex << 16) | kEndOfChain;
         }
         --freeCount;
         return true;
@@ -4616,8 +4616,8 @@ private:
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(arContainer, auiIndex) & mask;
-    uint32_t& home = table[hash];
+    uint32_t uihead = Access::GetHash(arContainer, auiIndex) & mask;
+    uint32_t& home = table[uihead];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
@@ -4636,19 +4636,19 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const 
 
         uint32_t occupant = home;
         uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
-        if (occupantHash == hash)
+        if (occupantHash == uihead)
         {
             table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            table[hash] = (table[hash] & 0xFFFF0000) | slot;
+            table[uihead] = (table[uihead] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t next = static_cast<uint16_t>(table[prev]); next != hash; next = static_cast<uint16_t>(table[prev]))
-                prev = next;
+            for (uint32_t uinext = static_cast<uint16_t>(table[prev]); uinext != uihead; uinext = static_cast<uint16_t>(table[prev]))
+                prev = uinext;
             table[slot] = occupant;
             table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[hash] = (auiIndex << 16) | kEndOfChain;
+            table[uihead] = (auiIndex << 16) | kEndOfChain;
         }
         --freeCount;
         return true;
@@ -5209,9 +5209,9 @@ void BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_Clear(BSTObjectAren
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_BGSRefAlias_ptr_BSTObjectArenaScrapAlloc_128_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_BGSRefAlias_ptr_BSTObjectArenaScrapAlloc_128_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -5681,9 +5681,9 @@ template <> class BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntype
 void BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     typedef BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1> Item;
-    Item* item = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++item)
-        new (item) Item;
+    Item* ploc = static_cast<Item*>(data) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Item;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSTSmallArray_1
 
@@ -5870,34 +5870,34 @@ void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQues
     BSReadWriteLock_LockForWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.lock);
 
     uint32_t id = aHandle->iBits;
-    uint32_t index = id & 0x1FFFFF;
-    HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.entries[index];
+    uint32_t iindex = id & 0x1FFFFF;
+    HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.entries[iindex];
 
-    if ((entry->packed & 0x04000000) != 0 && ((entry->packed ^ id) & 0x03E00000) == 0)
+    if ((arrayEntry->packed & 0x04000000) != 0 && ((arrayEntry->packed ^ id) & 0x03E00000) == 0)
     {
-        ((NiRefObject*)entry->object)->m_uiRefCount &= 0x3FF;
+        ((NiRefObject*)arrayEntry->object)->m_uiRefCount &= 0x3FF;
 
-        NiRefObject* object = (NiRefObject*)entry->object;
+        NiRefObject* object = (NiRefObject*)arrayEntry->object;
         if (object != 0)
         {
-            entry->object = 0;
+            arrayEntry->object = 0;
             if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3FF) == 0)
                 object->DeleteThis();
         }
 
         uint32_t head = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.freeListHead;
-        entry->allocated = 0;
+        arrayEntry->allocated = 0;
         if (head == 0xFFFFFFFF)
         {
-            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.lastFreed = index;
+            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.lastFreed = iindex;
         }
         else
         {
-            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.entries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.freeListHead].index = index;
+            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.entries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.freeListHead].index = iindex;
         }
 
-        entry->index = index;
-        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.freeListHead = index;
+        arrayEntry->index = iindex;
+        BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.freeListHead = iindex;
     }
 
     aHandle->iBits = 0;
@@ -6018,9 +6018,9 @@ struct BGSLocationReferenceIDArray {
 template <>
 // src: PC_PDB_2019 0x1405f3730
 void BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
-    BGSLocationReferenceIDArray* next = static_cast<BGSLocationReferenceIDArray*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~BGSLocationReferenceIDArray();
+    BGSLocationReferenceIDArray* ploc = static_cast<BGSLocationReferenceIDArray*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~BGSLocationReferenceIDArray();
 }
 }   // namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_DestructItems
 
@@ -6045,22 +6045,22 @@ struct BSTArray
 
 void BSTArray_DestructItems_BSTSmallArray_1(BSTArray* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ArrayItem* item = &owner->pBuffer[aiStartIndex];
+    ArrayItem* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         void* data;
-        if (item->flags & 0x80000000)
-            data = &item->data;
+        if (ploc->flags & 0x80000000)
+            data = &ploc->data;
         else
-            data = item->data;
+            data = ploc->data;
 
         if (data != 0)
         {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(item);
-            item->size = 0;
+            BSTSmallArrayHeapAllocatorCore_Deallocate(ploc);
+            ploc->size = 0;
         }
-        BSTArrayBase_dtor(&item->size);
-        ++item;
+        BSTArrayBase_dtor(&ploc->size);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_BSTSmallArray_1
@@ -6151,20 +6151,20 @@ inline BSTScatterTableEntry* SlotFor(const BSTScatterTableKernel* table, BSTScat
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest_2
 
@@ -6195,20 +6195,20 @@ inline BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* SlotFor(const BSTScat
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* BSTScatterTableKernel_GetAt_TESQuest_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* result = NULL;
+    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESQuest_2
 
@@ -6239,20 +6239,20 @@ inline BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* SlotFor(const BSTScatterTa
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_2(BSTScatterTableKernel* table, BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* result = NULL;
+    BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_2
 
@@ -6843,13 +6843,13 @@ void BSTSmallIndexScatterTable<AliasTableTraits>::InitFrom(const AliasArray& arC
         freeCount = capacity;
         mask = capacity - 1;
         freeIndex = mask;
-        for (uint32_t i = 0; i < ausContainerSize; ++i) {
+        for (uint32_t ui = 0; ui < ausContainerSize; ++ui) {
             const BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>& aliases = arContainer;
             const uint32_t bucketMask = mask;
-            uint32_t hash = aliases[i]->aliasID & bucketMask;
+            uint32_t hash = aliases[ui]->aliasID & bucketMask;
             uint32_t* slot = &entries[hash];
             if (entries[hash] == 0xFFFFFFFF) {
-                *slot = (i << 16) | 0xFFFF;
+                *slot = (ui << 16) | 0xFFFF;
                 --freeCount;
             } else if (freeCount) {
                 do {
@@ -6859,7 +6859,7 @@ void BSTSmallIndexScatterTable<AliasTableTraits>::InitFrom(const AliasArray& arC
                 uint32_t other = *slot;
                 uint32_t otherHash = aliases[other >> 16]->aliasID & bucketMask;
                 if (otherHash == hash) {
-                    entries[freeIdx] = (i << 16) | (other & 0xFFFF);
+                    entries[freeIdx] = (ui << 16) | (other & 0xFFFF);
                     entries[hash] = (entries[hash] & 0xFFFF0000) | freeIdx;
                 } else {
                     uint32_t prev = otherHash;
@@ -6870,7 +6870,7 @@ void BSTSmallIndexScatterTable<AliasTableTraits>::InitFrom(const AliasArray& arC
                     }
                     entries[freeIdx] = other;
                     entries[prev] = (entries[prev] & 0xFFFF0000) | freeIdx;
-                    entries[hash] = (i << 16) | 0xFFFF;
+                    entries[hash] = (ui << 16) | 0xFFFF;
                 }
                 --freeCount;
             }
@@ -6917,10 +6917,10 @@ void BSTSmallIndexScatterTable::BSTSmallIndexScatterTable_InitFrom_BGSQuestObjec
         uiMask = uinewSize - 1;
         uiLastFree = uinewSize - 1;
 
-        for (uint32_t i = 0; i < ausContainerSize; ++i) {
-            uint32_t bucket = arContainer.pBuffer[i]->usIndex & uiMask;
+        for (uint32_t ui = 0; ui < ausContainerSize; ++ui) {
+            uint32_t bucket = arContainer.pBuffer[ui]->usIndex & uiMask;
             if (pTableA[bucket] == 0xffffffff) {
-                pTableA[bucket] = (i << 16) | 0xffff;
+                pTableA[bucket] = (ui << 16) | 0xffff;
                 --uiAvail;
             } else if (uiAvail != 0) {
                 do {
@@ -6931,7 +6931,7 @@ void BSTSmallIndexScatterTable::BSTSmallIndexScatterTable_InitFrom_BGSQuestObjec
                 uint32_t existing = pTableA[bucket];
                 uint32_t existingBucket = arContainer.pBuffer[existing >> 16]->usIndex & uiMask;
                 if (existingBucket == bucket) {
-                    pTableA[freeIdx] = (existing & 0xffff) | (i << 16);
+                    pTableA[freeIdx] = (existing & 0xffff) | (ui << 16);
                     pTableA[bucket] = (pTableA[bucket] & 0xffff0000) | freeIdx;
                 } else {
                     uint32_t cur = existingBucket;
@@ -6942,7 +6942,7 @@ void BSTSmallIndexScatterTable::BSTSmallIndexScatterTable_InitFrom_BGSQuestObjec
                     }
                     pTableA[freeIdx] = existing;
                     pTableA[cur] = (pTableA[cur] & 0xffff0000) | freeIdx;
-                    pTableA[bucket] = (i << 16) | 0xffff;
+                    pTableA[bucket] = (ui << 16) | 0xffff;
                 }
                 --uiAvail;
             }
@@ -7079,8 +7079,8 @@ void BSTSmallIndexScatterTable<Traits>::InitFrom(const ContainerType& arContaine
         uiFree = uiSize;
         uiMask = uiSize - 1;
         uiLastFree = uiSize - 1;
-        for (unsigned int i = 0; i < ausContainerSize; ++i)
-            BaseInsert(i, arContainer);
+        for (unsigned int ui = 0; ui < ausContainerSize; ++ui)
+            BaseInsert(ui, arContainer);
     } else if (pTable != BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         BSTSmallIndexScatterTableUtil::InitializeToUnoccupied(pTable, uiSize);
     }
@@ -7114,14 +7114,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (grown) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
+    if (bres) {
         void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
             *element = *aValue;
         }
     }
-    return grown;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Insert
 
@@ -8738,22 +8738,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSDialogueBranch() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -8830,22 +8830,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSBaseAlias_BSTArray() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -10520,24 +10520,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_SetSize
 

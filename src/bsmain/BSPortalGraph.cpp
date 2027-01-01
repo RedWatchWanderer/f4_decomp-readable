@@ -1355,16 +1355,16 @@ public:
 
 NiAVObject* BSPortalGraph::GetAlwaysRenderObjectByName(BSFixedString const& aName)
 {
-    NiAVObject* pObject = 0;
+    NiAVObject* pret = 0;
     uint32_t i = 0;
     while (i < m_kAlwaysRenderChildren.size) {
-        pObject = BSUtilities::GetObjectByName(m_kAlwaysRenderChildren[i], aName, true, true);
+        pret = BSUtilities::GetObjectByName(m_kAlwaysRenderChildren[i], aName, true, true);
         i++;
-        if (!pObject)
+        if (!pret)
             continue;
-        return pObject;
+        return pret;
     }
-    return pObject;
+    return pret;
 }
 }   // namespace ns_BSPortalGraph_GetAlwaysRenderObjectByName
 
@@ -1693,9 +1693,9 @@ void BSPortalGraph::AttachSafeQAlwaysRenderChild(NiAVObject* pkChild)
         return;
 
     bool alreadyAttached = false;
-    for (uint32_t index = 0; index < m_kAlwaysRenderChildren.GetSize(); ++index) {
-        const NiPointer<NiAVObject> child = m_kAlwaysRenderChildren[index];
-        if (child.Get() && child.Get() == pkChild)
+    for (uint32_t i = 0; i < m_kAlwaysRenderChildren.GetSize(); ++i) {
+        const NiPointer<NiAVObject> spChild = m_kAlwaysRenderChildren[i];
+        if (spChild.Get() && spChild.Get() == pkChild)
             alreadyAttached = true;
     }
 
@@ -1730,11 +1730,11 @@ struct RefArray {
 unsigned int BSTArray_Add_BSMultiBoundRoom(RefArray* array, BSMultiBoundRoom* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NiPointer_BSMultiBoundRoom
 
@@ -1789,29 +1789,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTabl
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->next) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (pentry->key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->value;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->next = table->pTerminator;
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    previous = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -2091,16 +2091,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BSCompoundFrustum_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -2148,14 +2148,14 @@ void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* sel
     if (self->pTable != NULL) {
         int uisize = self->uiSize;
         if (uisize != 0) {
-            BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* cursor = self->pTable;
+            BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* pentry = self->pTable;
             do {
                 --uisize;
-                if (cursor->pNext != NULL) {
-                    BSCompoundFrustum_Free(cursor->Value);
-                    cursor->pNext = NULL;
+                if (pentry->pNext != NULL) {
+                    BSCompoundFrustum_Free(pentry->Value);
+                    pentry->pNext = NULL;
                 }
-                ++cursor;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2204,13 +2204,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSCompoundFrustum_NoOpPrevious
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -2224,22 +2224,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSCompoundFrustum_NoOpPrevious
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSCompoundFrustum(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2506,9 +2506,9 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t PointerArray::BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Add(const NiPointer& amValue) {
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, cap, sizeof(NiPointer));
-    new (&static_cast<NiPointer*>(data)[index]) NiPointer(amValue);
-    return index;
+    uint32_t iindex = AddUninitialized(functor, cap, sizeof(NiPointer));
+    new (&static_cast<NiPointer*>(data)[iindex]) NiPointer(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Add
 
@@ -2642,21 +2642,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSPortalGraph_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPortalGraph_2
 
@@ -2913,19 +2913,19 @@ void BSTScatterTableBase_Rehash_BSCompoundFrustum(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries = static_cast<BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -3063,11 +3063,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_RemoveFast
@@ -3099,11 +3099,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_RemoveFast

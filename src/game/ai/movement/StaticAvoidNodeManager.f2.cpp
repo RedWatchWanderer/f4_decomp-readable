@@ -17,8 +17,8 @@ struct AvoidPointList {
 
 int Find_StaticAvoidNode(const AvoidPointList& arArray, const StaticAvoidNode& arValue, unsigned aiStartIndex, const float& arFunctor) {
     int found = -1;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == -1; ++i) {
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == -1; ++i) {
         const StaticAvoidNode& point = arArray.data[i];
         if (point.uiFlags == arValue.uiFlags) {
             float dx = arValue.x - point.x;

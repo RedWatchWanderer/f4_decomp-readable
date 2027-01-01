@@ -250,17 +250,17 @@ void BGSTerrainNode_StartFadeRecurse(uint8_t*, int32_t);
 
 void BGSTerrainNode_StartFadeRecurse(uint8_t* self, int32_t aeFadeState)
 {
-    uint32_t v0;
+    uint32_t i;
     BGSTerrainNode_StartFade(self, aeFadeState);
-    v0 = 0;
+    i = 0;
     do {
         if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
-            if ((((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
-                BGSTerrainNode_StartFadeRecurse((uint8_t*)((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeFadeState);
+            if ((((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+                BGSTerrainNode_StartFadeRecurse((uint8_t*)((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeFadeState);
             }
         }
-        v0 = (v0 + 1);
-    } while (((int32_t)v0 < 4));
+        i = (i + 1);
+    } while (((int32_t)i < 4));
 }
 
 // @f4 0x1407c5c20  shared/distantterrain/BGSTerrainNode.cpp:694
@@ -400,7 +400,7 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t*, int32_t);
 
 void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
 {
-    uint32_t v0;
+    uint32_t i;
     if (((uint8_t)(*(uint8_t*)(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0)) {
         BGSTerrainNode_UnloadData(self, aeDataToUnload);
     }
@@ -412,15 +412,15 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffff3ffu);
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x200);
     }
-    v0 = 0;
+    i = 0;
     do {
         if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
-            if ((((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
-                BGSTerrainNode_UnloadDataRecurse((uint8_t*)((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeDataToUnload);
+            if ((((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+                BGSTerrainNode_UnloadDataRecurse((uint8_t*)((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeDataToUnload);
             }
         }
-        v0 = (v0 + 1);
-    } while (((int32_t)v0 < 4));
+        i = (i + 1);
+    } while (((int32_t)i < 4));
 }
 
 // @f4 0x1407c5fa0  shared/distantterrain/BGSTerrainNode.cpp:997
@@ -470,10 +470,10 @@ void BGSTerrainNode::CheckIntersectsLoadedRange()
     int32_t istartingCellY = tes->iCurrentGridY;
     uint32_t flags = uiNodeState;
     int32_t margin = BGSTerrainNode_Settings_uGridsToLoad >> 1;
-    int32_t span = (flags >> 0x15) & 0x3fc;
+    int32_t uilevel = (flags >> 0x15) & 0x3fc;
     istartingCellX -= margin;
     istartingCellY -= margin;
-    if (uGridsToLoad_uValue_str + istartingCellX < sBaseCellX || istartingCellX > sBaseCellX + span || uGridsToLoad_uValue_str + istartingCellY < sBaseCellY || istartingCellY > sBaseCellY + span)
+    if (uGridsToLoad_uValue_str + istartingCellX < sBaseCellX || istartingCellX > sBaseCellX + uilevel || uGridsToLoad_uValue_str + istartingCellY < sBaseCellY || istartingCellY > sBaseCellY + uilevel)
         flags &= ~0x4000u;
     else
         flags |= 0x4000;
@@ -576,9 +576,9 @@ BGSTerrainChunk* BGSTerrainNode::GetChunkForPoint(const NiPoint3& aPoint, bool a
         }
         if (pChildren) {
             for (int i = 0; i < 4; ++i) {
-                BGSTerrainChunk* pChunk = GetChild(i)->GetChunkForPoint(aPoint, abMapChunk);
-                if (pChunk) {
-                    return pChunk;
+                BGSTerrainChunk* pchunk = GetChild(i)->GetChunkForPoint(aPoint, abMapChunk);
+                if (pchunk) {
+                    return pchunk;
                 }
             }
         }
@@ -678,14 +678,14 @@ BGSDistantTreeBlock* BGSTerrainNode::GetTreeBlockForPoint(const NiPoint3& aPoint
             return TreeHandle.Get();
         }
         if (GetLevel() > pManager->iTreeLevel && pChildren) {
-            BGSDistantTreeBlock* pBlock = nullptr;
+            BGSDistantTreeBlock* ptrees = nullptr;
             for (int i = 0; i < 4; ++i) {
-                pBlock = GetChild(i)->GetTreeBlockForPoint(aPoint);
-                if (pBlock) {
+                ptrees = GetChild(i)->GetTreeBlockForPoint(aPoint);
+                if (ptrees) {
                     break;
                 }
             }
-            return pBlock;
+            return ptrees;
         }
     }
     return nullptr;
@@ -1038,8 +1038,8 @@ void BGSTerrainNode::LeaveMapMode()
     }
 
     if (GetNodeSize() > manager->iMinLevel) {
-        for (unsigned int index = 0; index < 4; ++index) {
-            BGSTerrainNode* child = GetChild(index);
+        for (unsigned int i = 0; i < 4; ++i) {
+            BGSTerrainNode* child = GetChild(i);
             if (child) {
                 child->LeaveMapMode();
             }
@@ -1525,26 +1525,26 @@ void BGSTerrainNode_CreateChildren(Grid* self, uint32_t size)
 {
     uint16_t low = self->sBaseCellX;
     uint16_t high = self->sBaseCellY;
-    uint32_t half = size >> 1;
-    uint16_t lowEnd = low + (uint16_t)half;
-    uint16_t highEnd = high + (uint16_t)half;
+    uint32_t inewLevel = size >> 1;
+    uint16_t lowEnd = low + (uint16_t)inewLevel;
+    uint16_t highEnd = high + (uint16_t)inewLevel;
 
     Cell* cell = BGSTerrainManager_AllotChildNodes(self->pManager);
     if (!cell)
         return;
 
-    self->pChildren = BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, self->sBaseCellY, half);
+    self->pChildren = BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, self->sBaseCellY, inewLevel);
 
     cell = cell + 1;
     if (cell)
-        BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, highEnd, half);
+        BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, highEnd, inewLevel);
 
     cell = cell + 1;
     if (cell)
-        BGSTerrainNode_ctor(cell, self->pManager, self, lowEnd, self->sBaseCellY, half);
+        BGSTerrainNode_ctor(cell, self->pManager, self, lowEnd, self->sBaseCellY, inewLevel);
 
     if (cell + 1)
-        BGSTerrainNode_ctor(cell + 1, self->pManager, self, lowEnd, highEnd, half);
+        BGSTerrainNode_ctor(cell + 1, self->pManager, self, lowEnd, highEnd, inewLevel);
 }
 
 // @f4 0x1407c72f0  shared/distantterrain/BGSTerrainNode.cpp:790
@@ -1630,7 +1630,7 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
     if (QIntersectsLoadedRange())
         return true;
 
-    float rangeSq = BGSTerrainNode_GetRangeSq(this, aViewPosition);
+    float frange = BGSTerrainNode_GetRangeSq(this, aViewPosition);
 
     float distanceSq;
     switch (uilevel) {
@@ -1646,7 +1646,7 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
     default:
         return false;
     }
-    return (distanceSq * fmult > rangeSq) ? 1 : 0;
+    return (distanceSq * fmult > frange) ? 1 : 0;
 }
 }   // namespace ns_BGSTerrainNode_ShouldSplitObjects
 
@@ -1928,11 +1928,11 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* slot = &ring->Buckets[index];
+    QueueSlot* bucket = &ring->Buckets[index];
     QueueNode* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1941,12 +1941,12 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }

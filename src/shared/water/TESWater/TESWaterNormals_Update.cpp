@@ -157,13 +157,13 @@ void TESWaterNormals::Update() {
   SetTex(hNormalMap03, 2);
   float windDirection0 = ptype->Data.NoiseWindDirectionA[0];
   float ftime = BSShaderManager_St_fTimerValues_1;
-  float windDirection1 = ptype->Data.NoiseWindDirectionA[1];
-  float windDirection2 = ptype->Data.NoiseWindDirectionA[2];
+  float dir1 = ptype->Data.NoiseWindDirectionA[1];
+  float dir2 = ptype->Data.NoiseWindDirectionA[2];
   float radians = windDirection0 * degreesToRadians;
   float firstOffset = ptype->fTexScroll0.r += sinf(radians) * (ftime * ptype->Data.NoiseWindSpeedA[0]);
   ptype->fTexScroll0.g += cosf(radians) * (ftime * ptype->Data.NoiseWindSpeedA[0]);
-  Scroll(ptype->fTexScroll1.r, ptype->fTexScroll1.g, windDirection1, ptype->Data.NoiseWindSpeedA[1], ftime);
-  Scroll(ptype->fTexScroll2.r, ptype->fTexScroll2.g, windDirection2, ptype->Data.NoiseWindSpeedA[2], ftime);
+  Scroll(ptype->fTexScroll1.r, ptype->fTexScroll1.g, dir1, ptype->Data.NoiseWindSpeedA[1], ftime);
+  Scroll(ptype->fTexScroll2.r, ptype->fTexScroll2.g, dir2, ptype->Data.NoiseWindSpeedA[2], ftime);
 
   if (firstOffset > 1.0f) ptype->fTexScroll0.r = fmodf(firstOffset, 1.0f);
   else if (firstOffset < 0.0f) ptype->fTexScroll0.r = fmodf(firstOffset, 1.0f) + 1.0f;

@@ -213,20 +213,20 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
       static_cast<BGSProcedureRangeExecState &>(arContext.rExecState);
   bool guided = false;
   TESObjectREFR *ref = state.spLeaderRef;
-  Actor *leader =
+  Actor *pleader =
       ref ? (ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0) : 0;
-  if (leader) {
+  if (pleader) {
     Actor *ractor = &arContext.rParams.rProcessingActor;
     if (BGSProcedureRangeExecState_ShouldIdle(&state) &&
-        (leader != pPlayer_2 || !IsPlayerInDialogue())) {
+        (pleader != pPlayer_2 || !IsPlayerInDialogue())) {
       guided = false;
     } else {
       NiPoint3 actorPos = ractor->data.Location;
-      NiPoint3 leaderPos = leader->data.Location;
+      NiPoint3 leaderPos = pleader->data.Location;
       NiPoint3 leaderVel;
-      const ReferenceMethods *methods = *reinterpret_cast<const ReferenceMethods *const *>(leader);
-      methods->GetLinearVelocity(leader, leaderVel);
-      float speedSquared = LengthSquared(leaderVel);
+      const ReferenceMethods *methods = *reinterpret_cast<const ReferenceMethods *const *>(pleader);
+      methods->GetLinearVelocity(pleader, leaderVel);
+      float fleaderSpeed2 = LengthSquared(leaderVel);
 
       leaderPos += leaderVel * (appTimer_fDelta * fAIRangeWaypointVelocityFactor_uValue_str);
       leaderPos -= actorPos;
@@ -243,7 +243,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
           BGSProcedureRangeExecState_AddInvalidWaypoint(&state, state.CurrentWaypoint, currentTime);
         if (state.CurrentWaypoint.usTriangleIndex != 0xffff &&
             state.spRequest.pObject &&
-            !(speedSquared > 0.01f &&
+            !(fleaderSpeed2 > 0.01f &&
               currentTime - state.fLastWaypointEvalTime > fRangingRetainCurrentWaypointTimeoutSC_uValue_str) &&
             currentTime - state.fLastWaypointEvalTime < 3.f) {
           guided = true;

@@ -559,16 +559,16 @@ namespace ActiveTriggers {
 // src: PC_PDB_2019 0x140640db0
 unsigned int GetNumRefsInTrigger(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrigger)
 {
-    unsigned int count = 0;
+    unsigned int uicount = 0;
     ActiveTriggers_TrapTriggerInfo temp(ahTrigger);
     TrapInfoArray::iterator pIter = ActiveTriggers_ActiveTriggersA.begin();
     TrapInfoArray::iterator pEnd = ActiveTriggers_ActiveTriggersA.end();
     for (; pIter != pEnd; ++pIter) {
         ActiveTriggers_TrapTriggerInfo curInfo = *pIter;
         if (curInfo.hTriggerRef == temp.hTriggerRef)
-            ++count;
+            ++uicount;
     }
-    return count;
+    return uicount;
 }
 
 }
@@ -983,10 +983,10 @@ extern BSSpinLock ActiveTriggers_TriggerDataLock;
 void TESTrapListener::Update(float)
 {
     bool bshouldDelete = false;
-    for (ZoneEntry* zone = zones; zone; ) {
-        ZoneEntry* next = static_cast<ZoneEntry*>(zone->next);
-        zone->UnknownVirtual10(world, bshouldDelete);
-        zone = next;
+    for (ZoneEntry* ptrap = zones; ptrap; ) {
+        ZoneEntry* next = static_cast<ZoneEntry*>(ptrap->next);
+        ptrap->UnknownVirtual10(world, bshouldDelete);
+        ptrap = next;
     }
     bForceUpdateAll = false;
 
@@ -1199,9 +1199,9 @@ bool TESTrapListener::contactPointRemovedCallback(const hknpCollisionResult& arC
     bool bres = false;
 
     // The trap owns the hit body; the target is the body that touched it.
-    const hknpBSWorld& rWorld = *m_pWorld->spWorldNP;
-    TESObjectREFR* ptrapRef = TESHavokUtilities::FindBodyIdRef(rWorld, arCollision.m_hitBodyInfo.m_bodyId);
-    TESObjectREFR* pTarget = TESHavokUtilities::FindBodyIdRef(rWorld, arCollision.m_queryBodyInfo.m_bodyId);
+    const hknpBSWorld& pphysicsWorldNP = *m_pWorld->spWorldNP;
+    TESObjectREFR* ptrapRef = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_hitBodyInfo.m_bodyId);
+    TESObjectREFR* pTarget = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_queryBodyInfo.m_bodyId);
     if (ptrapRef && pTarget && pTarget->AsActor()) {
         // The actor is no longer in the trap's zone.
         bres = RemoveTargetFromZone(arCollision.m_hitBodyInfo.m_bodyId, pTarget->GetHandle()) != 0;
@@ -1592,9 +1592,9 @@ namespace ActiveTriggers
 void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspTriggerRef)
 {
     TESObjectREFR* exitRef = 0;
-    bhkNPCollisionObject* collisionObject = bhkNPCollisionObject::Getbhk(arExitBody);
-    if (collisionObject)
-        exitRef = TESObjectREFR::FindReferenceFor3D(collisionObject->m_pkSceneObject);
+    bhkNPCollisionObject* pexitColObj = bhkNPCollisionObject::Getbhk(arExitBody);
+    if (pexitColObj)
+        exitRef = TESObjectREFR::FindReferenceFor3D(pexitColObj->m_pkSceneObject);
 
     if (exitRef)
     {
@@ -1639,7 +1639,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
     {
         TESHandle htrigger = arspTriggerRef->GetHandle();
         ActiveTriggers_TriggerDataLock.Lock(0);
-        TESObjectREFR* tlsRef = ActiveTriggers_pIgnoreTriggerExitRefr;
+        TESObjectREFR* pignoreTriggersRemove = ActiveTriggers_pIgnoreTriggerExitRefr;
         BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::iterator it(0);
         (&it)[0] = ActiveTriggers_ActiveTriggersA.begin();
         while (it != ActiveTriggers_ActiveTriggersA.end())
@@ -1650,7 +1650,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
                 if (bodyIndex != static_cast<uint32_t>(-1))
                 {
                     it->HitBodiesA.RemoveFast(bodyIndex, 1);
-                    if (it->HitBodiesA.size == 0 && (!tlsRef || tlsRef->GetHandle() != it->hHitRef))
+                    if (it->HitBodiesA.size == 0 && (!pignoreTriggersRemove || pignoreTriggersRemove->GetHandle() != it->hHitRef))
                     {
                         const uint32_t trapIndex = static_cast<uint32_t>(it.current - static_cast<TrapTriggerInfo*>(ActiveTriggers_ActiveTriggersA.QBuffer()));
                         ActiveTriggers_ActiveTriggersA.Remove(trapIndex, 1);

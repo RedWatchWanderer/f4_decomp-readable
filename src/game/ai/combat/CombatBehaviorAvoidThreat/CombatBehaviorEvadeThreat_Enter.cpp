@@ -368,17 +368,17 @@ static inline NiPoint3 MovementDelta(const NiPoint3 &goal, const NiPoint3 &start
 void CombatBehaviorEvadeThreat::Enter() {
   CombatBehaviorContextAvoidThreat *context = CombatBehaviorController_pCurrentThread->GetContext();
   if (context->spThreat) {
-    float fThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatScore;
+    float fcurrentThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatScore;
     CombatController *state = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     ActorRef spattacker(ActorSource(state->spCachedAttacker, ActorHandleCopy(state->hAttacker)));
     Actor *attacker = spattacker.pObject;
     if (Actor_IsPathing(attacker)) {
       SmartPtr<BSPathingSolution> spcurrentPath;
       Actor_GetCurrentPathingRequest(attacker, &spcurrentPath);
-      IMovementQueryPathFollowing *query =
+      IMovementQueryPathFollowing *pqueryPathFollowing =
           Actor_QMovementControllerNPC(attacker).pPtr->GetInterface(IMovementQueryPathFollowing_TypeString);
-      if (query) {
-        const NiPoint3 *target = query->GetTarget();
+      if (pqueryPathFollowing) {
+        const NiPoint3 *target = pqueryPathFollowing->GetTarget();
         if (target) {
           float fDistance = fCombatEvadeMinPathDistance_uValue_str;
           if (CombatUtilities::CalculateDistanceSquared(attacker, spcurrentPath->destination) >
@@ -395,9 +395,9 @@ void CombatBehaviorEvadeThreat::Enter() {
               movementVector.y = 0.0f;
               movementVector.z = 0.0f;
             }
-            float fDot = threatHeading.Dot(movementVector);
-            if (fabsf(fDot) > cosf(fCombatEvadeThreatAngle.Float() * DEG_1_CombatBehaviorAvoidThreat)) {
-              bool bTowards = fDot > 0.0f;
+            float fdot = threatHeading.Dot(movementVector);
+            if (fabsf(fdot) > cosf(fCombatEvadeThreatAngle.Float() * DEG_1_CombatBehaviorAvoidThreat)) {
+              bool bevadeBackward = fdot > 0.0f;
               CombatThreat *threat = context->spThreat;
               if ((threat->flags & 1) || threat->fStartTime - AITimer_fTimer > fCombatEvadeReactionTime_uValue_str ||
                   threat->fEndTime - AITimer_fTimer < 0.0f ||
@@ -421,7 +421,7 @@ void CombatBehaviorEvadeThreat::Enter() {
                 for (unsigned i = 0; i < 2; ++i) {
                   int iIndex = !i ? iSide : eEvadeAlternateSideArray[iSide];
                   float fevadeAnimationTime = 0.0f;
-                  if (!bTowards && !bCrippled) {
+                  if (!bevadeBackward && !bCrippled) {
                     CombatAnimation &anim = evadeAnimationArray[iIndex];
                     if (anim.FindAnimation() &&
                         anim.GetLocationForDistance(fCombatEvadeAnimationDistanceOffset_uValue_str, fevadeAnimationTime, evadeLocationArray[iIndex]))
@@ -433,22 +433,22 @@ void CombatBehaviorEvadeThreat::Enter() {
                           evadeLocationArray[iIndex], fMinDistance, -1.0f, 0) &&
                       !context->spThreat->CheckCollision(attacker, evadeLocationArray[iIndex], 0.0f, fCombatEvadeAnticipateThreatTime_uValue_str)) {
                     NiPoint3 vec = evadeLocationArray[iIndex] - attacker->data.Location;
-                    float fTime;
+                    float ftime;
                     if (fMinDistance < 0.0f)
-                      fTime = fevadeAnimationTime;
+                      ftime = fevadeAnimationTime;
                     else
-                      fTime = vec.Length() /
+                      ftime = vec.Length() /
                               CombatPath::CalculateSpeed(attacker, CombatPath::SPEED_5,
                                                          iIndex == 1 ? CombatPath::LEFT : CombatPath::RIGHT);
                     CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> movingActorCapsule;
                     CombatMathUtilities::CreateMovingCapsule(attacker, vec, movingActorCapsule);
-                    float fScore = BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CalculateThreatScore(
-                        attacker, movingActorCapsule, 0.0f, fTime,
+                    float fscore = BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CalculateThreatScore(
+                        attacker, movingActorCapsule, 0.0f, ftime,
                         (context->spThreat->flags & 1) ? context->spThreat : NiPointer<CombatThreat>(0));
-                    if (fScore < fBestScore && fScore <= fCombatEvadeAcceptableThreatScoreMult_uValue_str * fThreatScore) {
-                      fBestScore = fScore;
+                    if (fscore < fBestScore && fscore <= fCombatEvadeAcceptableThreatScoreMult_uValue_str * fcurrentThreatScore) {
+                      fBestScore = fscore;
                       iBest = iIndex;
-                      if (fScore <= 0.0f)
+                      if (fscore <= 0.0f)
                         break;
                     }
                   }

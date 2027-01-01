@@ -622,9 +622,9 @@ void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32::Clear(bool ab
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail) {
-            Page* nxt = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
-            pAvail = nxt;
+            pAvail = pnext;
         }
     }
 }

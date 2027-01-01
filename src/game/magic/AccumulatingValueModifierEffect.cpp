@@ -489,9 +489,9 @@ void AccumulatingValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed)
     float fmaxMagnitude = fMaximumMagnitude;
     if (pWhichActorValue == BSTSingletonImplicit_ActorValue_QInstance()->pWARD_POWER && ptargetActor->GetMaxWardPower() > 0.0f)
         fmaxMagnitude = ptargetActor->GetMaxWardPower();
-    float current = ptargetActor->valueOwner.GetActorValue(*pWhichActorValue);
-    if (current + fdelta > fmaxMagnitude)
-        fdelta = fmaxMagnitude - current;
+    float fcurrentValue = ptargetActor->valueOwner.GetActorValue(*pWhichActorValue);
+    if (fcurrentValue + fdelta > fmaxMagnitude)
+        fdelta = fmaxMagnitude - fcurrentValue;
     ModifyActorValue(ptargetActor, fdelta, 0);
     fAccumulatedMagnitude += fdelta;
 }

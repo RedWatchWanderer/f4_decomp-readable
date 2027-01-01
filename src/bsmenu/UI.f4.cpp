@@ -937,7 +937,7 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
         BSAutoWriteLock lock(MenuStackRWLock);
         BubbleSortMenus(MenuStack);
     }
-    BSAutoLock<BSSpinLock> processLock(ProcessMessagesLock);
+    BSAutoLock<BSSpinLock> processMessageLock(ProcessMessagesLock);
     {
         BSAutoReadLock lock(MenuMapRWLock);
         for (BSTDefaultScatterTable_BSFixedString_UIMenuEntry::iterator it = MenuMap.begin(), last = MenuMap.end(); it != last; ++it) {
@@ -1384,12 +1384,12 @@ void UI::AdvanceMenus()
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x42), false, 0, 0);
     UITimer.Update((unsigned int)((UITimer.GetHighPrecisionTime() - UITimer.iHighPrecisionInitTime) * 1000 / BSTimer_uiFrequency));
-    bool bPauseMenuShowing = GetMenuOpen(InterfaceStrings::QPauseMenu());
+    bool bpauseMenuShowing = GetMenuOpen(InterfaceStrings::QPauseMenu());
 
     BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator> menuStack(MenuStack);
     BSTArray<Scaleform::Ptr<IMenu>, BSScrapArrayAllocator>::iterator iter(0), iterEnd(0);
     for (iter = menuStack.begin(), iterEnd = menuStack.end(); iter != iterEnd; ++iter) {
-        if (((*iter)->uiMenuFlags & kAdvancesMovie) > 0 && (*iter)->CanAdvanceMovie(bPauseMenuShowing)) {
+        if (((*iter)->uiMenuFlags & kAdvancesMovie) > 0 && (*iter)->CanAdvanceMovie(bpauseMenuShowing)) {
             BeginMenuStateChange();
             (*iter)->AdvanceMovie(UITimer.fRealTimeDelta, UITimer.uiLastTime);
             GFxStateChangeLock.Unlock();
@@ -1848,15 +1848,15 @@ public:
 // src: PC_PDB_2019 0x1420447e0
 void UI::OnMenuStackChanged()
 {
-    Scaleform::Ptr<IMenu> spCursorMenu;
+    Scaleform::Ptr<IMenu> sptopmostRenderedMenu;
     {
         BSAutoReadLock kLock(&MenuStackRWLock);
         bool bTopFound = false;
         for (BSTArrayReverseIterator<Scaleform::Ptr<IMenu> > it = MenuStack.rbegin(); it != MenuStack.rend(); ++it)
         {
             IMenu* pMenu = (*it).GetPtr();
-            if (!spCursorMenu.GetPtr() && (pMenu->uiMenuFlags & IMenu::kUsesCursor) > 0)
-                spCursorMenu = *it;
+            if (!sptopmostRenderedMenu.GetPtr() && (pMenu->uiMenuFlags & IMenu::kUsesCursor) > 0)
+                sptopmostRenderedMenu = *it;
             if ((pMenu->uiMenuFlags & IMenu::kTopmostRenderedMenu) > 0 && pMenu->ucDepthPriority < 16)
             {
                 if (!bTopFound)
@@ -1869,8 +1869,8 @@ void UI::OnMenuStackChanged()
             }
         }
     }
-    bool bPassed = !spCursorMenu.GetPtr();
-    const BSFixedString& sTopMenuName = spCursorMenu.GetPtr() ? spCursorMenu->sMenuName : QEmptyString();
+    bool bPassed = !sptopmostRenderedMenu.GetPtr();
+    const BSFixedString& sTopMenuName = sptopmostRenderedMenu.GetPtr() ? sptopmostRenderedMenu->sMenuName : QEmptyString();
     {
         BSAutoReadLock kLock(&MenuStackRWLock);
         for (BSTArray<Scaleform::Ptr<IMenu> >::const_iterator it = MenuStack.begin(), itEnd = MenuStack.end(); it != itEnd; ++it)
@@ -2393,16 +2393,16 @@ public:
 bool UI::GetMenuOpen(IMenu* apMenu, BSTArrayIterator<Scaleform::Ptr<IMenu> >& arIter)
 {
     BSAutoReadLock kLock(&MenuStackRWLock);
-    bool bFound = false;
-    for (BSTArrayIterator<Scaleform::Ptr<IMenu> > iter = MenuStack.begin(); !bFound && !MenuStack.empty() && iter != MenuStack.end(); ++iter)
+    bool bmenuOpen = false;
+    for (BSTArrayIterator<Scaleform::Ptr<IMenu> > iter = MenuStack.begin(); !bmenuOpen && !MenuStack.empty() && iter != MenuStack.end(); ++iter)
     {
         if (*iter == apMenu)
         {
             arIter = iter;
-            bFound = true;
+            bmenuOpen = true;
         }
     }
-    return bFound;
+    return bmenuOpen;
 }
 }   // namespace ns_UI_GetMenuOpen_BSTArrayIterator
 
@@ -2743,10 +2743,10 @@ template <class T, class Allocator>
 template <class A0>
 void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
 {
-	T* item = static_cast<T*>(this->data) + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i, ++item)
+	T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
 	{
-		new (item) T(aP0);
+		new (ploc) T(aP0);
 	}
 }
 
@@ -3068,13 +3068,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const UIMenuEntry* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_BSFixedString_UIMenuEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_BSFixedString_UIMenuEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_BSFixedString_UIMenuEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_BSFixedString_UIMenuEntry* cur = entry;
+            BSTScatterTableEntry_BSFixedString_UIMenuEntry* cur = phead;
             do {
                 if (cur->Key.pData == aKey->pData) {
                     cur->Value.Assign(*aValue);
@@ -3087,18 +3087,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries
                 BSTScatterTableEntry_BSFixedString_UIMenuEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_UIMenuEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
+                    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry), entry, sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry), phead, sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_UIMenuEntry(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }

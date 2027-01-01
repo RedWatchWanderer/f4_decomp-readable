@@ -105,9 +105,9 @@ struct Voice{void** dispatch;unsigned long long SourceFiles,unk10,unk18;VoiceDat
 unsigned TESFile_GetTESForm(PluginFile*);void TESForm_LoadForm(Voice*,PluginFile*);void TESForm_SetInitialized(Voice*,bool);int TESFile_GetTESChunk(PluginFile*);bool TESFile_NextChunk(PluginFile*);bool TESFile_GetChunkData_uint(PluginFile*,void*,unsigned);void TESForm_LoadVMData(Voice*,PluginFile*);void TESForm_LoadSoundTagComponent(Voice*,PluginFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(PluginFile*,VoiceData*);void BGSMod_Template_Items_Load(void*,PluginFile*);
 // src: PC_PDB_2019 0x1405a1330
 bool Voice::BGSVoiceType_Load(PluginFile* file){
- if(TESFile_GetTESForm(file)!=0x65)return false;TESForm_LoadForm(this,file);int chunk=TESFile_GetTESChunk(file);
+ if(TESFile_GetTESForm(file)!=0x65)return false;TESForm_LoadForm(this,file);int chunkid=TESFile_GetTESChunk(file);
  typedef void(*Read)(Voice*,PluginFile*);typedef void(*Name)(Voice*,const char*);typedef void*(*Template)(Voice*);
- while(chunk){switch(chunk){
+ while(chunkid){switch(chunkid){
  case 0x44414d56:TESForm_LoadVMData(this,file);break;
  case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,file);break;
  case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_uint64(&text,file->m_actualChunkSize,8);char* name=(char*)text.pPtr;TESFile_GetChunkData_uint(file,name,file->m_actualChunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
@@ -115,7 +115,7 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
  case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* ptemplate=reinterpret_cast<Template>(dispatch[68])(this);if(ptemplate)BGSMod_Template_Items_Load(ptemplate,file);break;}
  case 0x50435453:TESForm_LoadSoundTagComponent(this,file);break;
  case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,file);break;
- }if(!TESFile_NextChunk(file))break;chunk=TESFile_GetTESChunk(file);}TESForm_SetInitialized(this,true);return true;
+ }if(!TESFile_NextChunk(file))break;chunkid=TESFile_GetTESChunk(file);}TESForm_SetInitialized(this,true);return true;
 }
 
 // @f4 0x1405a1540  shared/tesforms/character/BGSVoiceType.cpp:37

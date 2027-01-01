@@ -535,10 +535,10 @@ void TESActorBaseData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
     if (apLoadGameBuffer->GetChanged(6))
     {
-        uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
+        uint32_t isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
         FactionsA.clear();
-        FactionsA.SetAllocSize(uiCount);
-        for (uint32_t i = 0; i < uiCount; ++i)
+        FactionsA.SetAllocSize(isaveGameCount);
+        for (uint32_t i = 0; i < isaveGameCount; ++i)
         {
             FACTION_RANK factionRank;
             factionRank.pFaction = 0;

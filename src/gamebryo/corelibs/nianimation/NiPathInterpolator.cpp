@@ -268,10 +268,10 @@ void NiPathInterpolator::CopyMembers(NiPathInterpolator* pkDest, NiCloningProces
 
     if (m_pfPartialLength)
     {
-        unsigned int count = m_spPathData ? m_spPathData->keyCount : 0;
-        size_t bytes = sizeof(float) * count;
+        unsigned int uiNumPathKeys = m_spPathData ? m_spPathData->keyCount : 0;
+        size_t bytes = sizeof(float) * uiNumPathKeys;
         pkDest->m_pfPartialLength = static_cast<float*>(NiMalloc(bytes));
-        memcpy_s(pkDest->m_pfPartialLength, count * static_cast<unsigned int>(sizeof(float)), m_pfPartialLength, bytes);
+        memcpy_s(pkDest->m_pfPartialLength, uiNumPathKeys * static_cast<unsigned int>(sizeof(float)), m_pfPartialLength, bytes);
     }
     pkDest->m_fTotalLength = m_fTotalLength;
 }
@@ -433,12 +433,12 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
     SharedObject_141c214a0* valueObject = object->m_spPathData;
     if (valueObject != 0)
     {
-        int32_t arg = valueObject->unk10;
+        int32_t uiNumPathKeys = valueObject->unk10;
         void* context = valueObject->unk18;
-        if (arg != 0)
+        if (uiNumPathKeys != 0)
         {
-            ValueFn_141c214a0 resolver = reinterpret_cast<ValueFn_141c214a0*>(&NiAnimationKey_ms_curves_6)[valueObject->unk20];
-            object->m_fMaxCurvature = resolver(context, arg);
+            ValueFn_141c214a0 pfnCF = reinterpret_cast<ValueFn_141c214a0*>(&NiAnimationKey_ms_curves_6)[valueObject->unk20];
+            object->m_fMaxCurvature = pfnCF(context, uiNumPathKeys);
         }
     }
 }

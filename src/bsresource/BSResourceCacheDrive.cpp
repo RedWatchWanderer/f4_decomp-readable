@@ -392,8 +392,8 @@ void* BSResource_CacheDrive_Op_ctor(Op* apArg1, void* arPath, Location* arSource
     tmp = 0;
     if (result2 != 0)
     {
-        int result3 = arSource->DoCreateAsyncStream(result2, &apArg1->spAsyncSource, &tmp, 0, 0);
-        if (result3 == 0)
+        int errorcode = arSource->DoCreateAsyncStream(result2, &apArg1->spAsyncSource, &tmp, 0, 0);
+        if (errorcode == 0)
         {
             return apArg1;
         }
@@ -716,11 +716,11 @@ bool CacheDrive::Task::ValidateSpace(ValidateContext &arCtx) {
       arCtx.uiPartitionFreeSpace[iBest] -= uiSize;
       if (pDest) {
         VMessage(">>>>>>>- VALIDATE: ReadyToCache: '%s'\r\n", (*it)->Path.QString());
-        Location *pSource = (*it)->pSourceLocation;
-        if (pSource->GetMinimumAsyncPacketSize() > uiMaximumPacketAlign)
-          uiMaximumPacketAlign = pSource->GetMinimumAsyncPacketSize();
-        if (pSource->QBufferHint() > uiMaximumBufferSize)
-          uiMaximumBufferSize = pSource->QBufferHint();
+        Location *plocation = (*it)->pSourceLocation;
+        if (plocation->GetMinimumAsyncPacketSize() > uiMaximumPacketAlign)
+          uiMaximumPacketAlign = plocation->GetMinimumAsyncPacketSize();
+        if (plocation->QBufferHint() > uiMaximumBufferSize)
+          uiMaximumBufferSize = plocation->QBufferHint();
         (*it)->pDestLocation = pDest;
         ++it;
         continue;
@@ -1040,16 +1040,16 @@ void BSResource_CacheDrive_Task_OnValid(BSTSmartPointer_BSResource_CacheDrive_Op
 {
     Op* owner = holder->pPtr;
     Stream* first = 0;
-    int32_t result;
+    int32_t eerror;
 
     if (owner->pDestLocation != 0) {
         void* data = BSFixedString_QString(&owner->state);
-        result = TestCandidate(holder->pPtr->pDestLocation, data, &first);
+        eerror = TestCandidate(holder->pPtr->pDestLocation, data, &first);
     } else {
-        result = FindCandidate(owner, arCacheDrive, &first);
+        eerror = FindCandidate(owner, arCacheDrive, &first);
     }
 
-    if (result == 0) {
+    if (eerror == 0) {
         BSResource_RegisterStreamAt(BSFixedString_QString(&holder->pPtr->state), holder->pPtr->pDestLocation);
     }
 
@@ -1370,15 +1370,15 @@ int BSTSmartPointer_BSResource_Stream::BSResource_CacheDrive_Task_SetDestStreamS
         old = s->uiFlags;
         desired = old | 8;
     } while (_InterlockedCompareExchange(&s->uiFlags, desired, old) != old);
-    int result = s->DoOpen();
-    if (result == 0) {
-    result = pPtr->DoSeek(auiSize, 0, &out);
-    if (result == 0) {
-        result = pPtr->DoSetEndOfStream();
-        if (result == 0)
-            result = pPtr->DoSeek(0, 0, &out);
+    int eresult = s->DoOpen();
+    if (eresult == 0) {
+    eresult = pPtr->DoSeek(auiSize, 0, &out);
+    if (eresult == 0) {
+        eresult = pPtr->DoSetEndOfStream();
+        if (eresult == 0)
+            eresult = pPtr->DoSeek(0, 0, &out);
     }
-    if (result != 0) {
+    if (eresult != 0) {
         s = pPtr;
         do {
             old = s->uiFlags;
@@ -1387,7 +1387,7 @@ int BSTSmartPointer_BSResource_Stream::BSResource_CacheDrive_Task_SetDestStreamS
         s->DoClose();
     }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_CacheDrive_Task_SetDestStreamSize
 
@@ -2372,18 +2372,18 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
     BSResource::ErrorCode errorcode = arFunctor.Open(); // holds the copy result across the loop (the PDB lists no such local)
     if (errorcode == BSResource::EC_NONE)
     {
-        unsigned __int64 uiRemaining = arFunctor.QSize(); // bytes still to copy, decremented per packet (the PDB lists no such local)
+        unsigned __int64 uicopy = arFunctor.QSize(); // bytes still to copy, decremented per packet (the PDB lists no such local)
         unsigned int uiBufferSize = arCtx.uiBufferSize; // Q14: the buffer size read once before the loop, kept for the bytes (644 B with it, 644 B without but 32 instruction rows differ; the PDB lists no such local)
         unsigned __int64 uiread = 0;
         unsigned __int64 uiwrite = 0;
         arspOp->OnInit(arCtx.rCacheDrive);
-        while (uiRemaining != 0 && errorcode == BSResource::EC_NONE && !bCancel)
+        while (uicopy != 0 && errorcode == BSResource::EC_NONE && !bCancel)
         {
             if (arFunctor.Read(arCtx.pBuffer, uiBufferSize, uiread) == BSResource::EC_NONE
                 && arspDest->Write(arCtx.pBuffer, uiread, uiwrite) == BSResource::EC_NONE && uiwrite == uiread)
             {
                 arspOp->OnPacketWrite(arCtx.rCacheDrive, uiread);
-                uiRemaining -= uiread;
+                uicopy -= uiread;
                 if (!bInitialCachingCompleted) OnUpdateTotalProcessed(uiread);
             }
             else
@@ -2391,7 +2391,7 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
                 BSResource::CacheDrive::VMessage(">>>>>>>- Copy error: '%s'\r\n", arspOp->Path.QString());
                 arspOp->OnError(arCtx.rCacheDrive);
                 errorcode = BSResource::EC_FILE_ERROR;
-                if (!bInitialCachingCompleted) OnUpdateTotalProcessed(uiRemaining);
+                if (!bInitialCachingCompleted) OnUpdateTotalProcessed(uicopy);
             }
             arCtx.TestProgress();
         }
@@ -2530,23 +2530,23 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
     const StandardFunctor &arFunctor, const BSTSmartPointer<Op> &arspOp) {
   ErrorCode errorcode = arFunctor.spSource->Open();
   if (errorcode == Success) {
-    ByteCount remaining = arFunctor.uiStreamSize;
+    ByteCount uicopy = arFunctor.uiStreamSize;
     ByteCount bufferSize = arCtx.uiBufferSize;
     ByteCount uiread = 0, uiwrite = 0;
     arspOp->OnStart(arCtx.rCacheDrive);
-    while (remaining && errorcode == Success && !bCancel) {
+    while (uicopy && errorcode == Success && !bCancel) {
       if (!(arFunctor.spSource->flags & 1) &&
           arFunctor.spSource->DoRead(arCtx.pBuffer, bufferSize, uiread) == Success &&
           (arspDest->flags & 1) &&
           arspDest->DoWrite(arCtx.pBuffer, uiread, uiwrite) == Success && uiwrite == uiread) {
         arspOp->OnProgress(arCtx.rCacheDrive, uiread);
-        remaining -= uiread;
+        uicopy -= uiread;
         if (!bInitialCachingCompleted) ReportProgress(uiread);
       } else {
         VMessage(">>>>>>>- Copy error: '%s'\r\n", BSFixedString_QString(&arspOp->Path));
         arspOp->OnError(arCtx.rCacheDrive);
         errorcode = CopyFailed;
-        if (!bInitialCachingCompleted) ReportProgress(remaining);
+        if (!bInitialCachingCompleted) ReportProgress(uicopy);
       }
       arCtx.TestProgress();
     }
@@ -3221,13 +3221,13 @@ struct BSTSmartPointer_BSResource_CacheDrive_Impl {
 // Takes a reference to the new object and releases the old one.
 BSTSmartPointer_BSResource_CacheDrive_Impl* BSTSmartPointer_BSResource_CacheDrive_Impl::BSTSmartPointer_operator_assign_BSResource_CacheDrive(Impl* apRhs)
 {
-    Impl* old = pPtr;
-    if (apRhs != old) {
+    Impl* ptmp = pPtr;
+    if (apRhs != ptmp) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->uiRefCount);
         pPtr = apRhs;
-        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -3245,13 +3245,13 @@ struct BSTSmartPointer_BSResource_CacheDrive_Op {
 // Takes a reference to the new object and releases the old one.
 BSTSmartPointer_BSResource_CacheDrive_Op* BSTSmartPointer_BSResource_CacheDrive_Op::BSTSmartPointer_operator_assign_CacheDrive_Op(RefObject* apRhs)
 {
-    RefObject* old = pPtr;
-    if (apRhs != old) {
+    RefObject* ptmp = pPtr;
+    if (apRhs != ptmp) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
         pPtr = apRhs;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -3476,9 +3476,9 @@ struct CountedArray {
 
 uint32_t BSTArray_Add_CacheDrive(CountedArray* array, Counted** value) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        Counted** slot = &static_cast<Counted**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *value;
             if (*value) {
@@ -3486,7 +3486,7 @@ uint32_t BSTArray_Add_CacheDrive(CountedArray* array, Counted** value) {
             }
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x141b8bed0  bscore/BSTArray.inl:731
@@ -4558,12 +4558,12 @@ struct StreamCursor
 // src: reasoned name (advances the cursor by the amount read, or reports zero on failure)
 int StreamCursor::Read(uint64_t* auiRead)
 {
-    int result = source->Read(auiRead);
-    if (result == 0)
+    int errorcode = source->Read(auiRead);
+    if (errorcode == 0)
         position += *auiRead;
     else
         *auiRead = 0;
-    return result;
+    return errorcode;
 }
 }   // namespace ns_BSResource_AsyncFunctor_Wait
 

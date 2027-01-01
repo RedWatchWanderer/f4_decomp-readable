@@ -798,8 +798,8 @@ BSContainer::ForEachResult lambda_a8e809a9ecab1717c29c694da8329b76::operator()(
         }
         // The receiver must be in range of the transmitter; then it becomes the closest one.
         if (bHasData) {
-            RangeInfo* pInfo = pReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hRepeaterSource, 0);
-            if (pInfo->BestInOuterRadius) {
+            RangeInfo* rrangeInfo = pReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hRepeaterSource, 0);
+            if (rrangeInfo->BestInOuterRadius) {
                 fBestDelta = fDelta;
                 fBestFrequency = apTransData->fFreq;
             }
@@ -1439,13 +1439,13 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_int* entries, uint3
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        BSTScatterTableEntry_float_int* slot = &entries[(uiSize - 1) & auiHashValue];
-        if (!slot->pNext) {
-            new (slot) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
+        BSTScatterTableEntry_float_int* phead = &entries[(uiSize - 1) & auiHashValue];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry_float_int* cur = slot;
+            BSTScatterTableEntry_float_int* cur = phead;
             float k = aKey;
             bool found = false;
             do {
@@ -1462,19 +1462,19 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_int* entries, uint3
                 BSTScatterTableEntry_float_int* spare = BSTScatterTableKernel_GetNewEntry_float_int(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, *reinterpret_cast<const uint32_t*>(&slot->Key), 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, *reinterpret_cast<const uint32_t*>(&phead->Key), 0);
                     BSTScatterTableEntry_float_int* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) BSTScatterTableEntry_float_int(aKey, aValue, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        new (spare) BSTScatterTableEntry_float_int(aKey, aValue, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         BSTScatterTableEntry_float_int* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry_float_int), slot, sizeof(BSTScatterTableEntry_float_int));
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry_float_int), phead, sizeof(BSTScatterTableEntry_float_int));
                         prev->pNext = spare;
-                        new (slot) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
+                        new (phead) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }

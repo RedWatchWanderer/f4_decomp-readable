@@ -142,8 +142,8 @@ void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra& arNodeExtra, NiAVObject
     }
 
     if (!bFound && maxDist > 0.0f) {
-        float listenerDistanceSq = BSAudioManager::QInstance().GetListenerDistanceSq(arRoot.m_kWorld.m_Translate);
-        bool withinRange = maxDistSq >= listenerDistanceSq;
+        float refDistSq = BSAudioManager::QInstance().GetListenerDistanceSq(arRoot.m_kWorld.m_Translate);
+        bool inRange = maxDistSq >= refDistSq;
 
         if (arSound.GetIsLoop()) {
             AddonLoopingSoundEntry* pAlloc = (AddonLoopingSoundEntry*)MemoryManager::Instance().Allocate(0x28, 0, false);
@@ -159,7 +159,7 @@ void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra& arNodeExtra, NiAVObject
                 pAlloc->MaxDistSq = maxDistSq;
                 pAlloc->pOwningExtra = pExtra;
                 pAlloc->pSound = &arSound;
-                pAlloc->Active = withinRange;
+                pAlloc->Active = inRange;
             } else {
                 pNew = 0;
             }
@@ -186,8 +186,8 @@ void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra& arNodeExtra, NiAVObject
                 pExtra = &arNodeExtra;
         }
 
-        if (withinRange)
-            PlayAddonLoopingSound(pExtra->SoundHandle, arSound, sqrtf(listenerDistanceSq), arRoot);
+        if (inRange)
+            PlayAddonLoopingSound(pExtra->SoundHandle, arSound, sqrtf(refDistSq), arRoot);
     }
 
     AddonLoopLock.Unlock();

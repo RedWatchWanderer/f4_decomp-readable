@@ -1339,21 +1339,21 @@ void ShaderReferenceEffect::ClearTarget() {
   if (BSSoundHandle_IsValid(&hSoundHandle))
     BSSoundHandle_Stop(&hSoundHandle);
   if (hTarget.uiHandle == hPlayer_2) {
-    NiAVObject *p = pPlayer_2->Get3D(true);
-    if (p)
-      pEffectData->StopEffectShader(p, pEffectShaderData);
-    p = pPlayer_2->Get3D(false);
-    if (p)
-      pEffectData->StopEffectShader(p, pEffectShaderData);
+    NiAVObject *pav = pPlayer_2->Get3D(true);
+    if (pav)
+      pEffectData->StopEffectShader(pav, pEffectShaderData);
+    pav = pPlayer_2->Get3D(false);
+    if (pav)
+      pEffectData->StopEffectShader(pav, pEffectShaderData);
   } else {
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     if (sptarget) {
-      NiAVObject *root = sptarget->Get3D();
-      if (!root)
-        root = GetAttachRoot();
-      if (root)
-        pEffectData->StopEffectShader(root, pEffectShaderData);
+      NiAVObject *pav = sptarget->Get3D();
+      if (!pav)
+        pav = GetAttachRoot();
+      if (pav)
+        pEffectData->StopEffectShader(pav, pEffectShaderData);
     }
   }
   unsigned uiCount = _InterlockedDecrement(&pEffectShaderData->uiRefCount);
@@ -2145,13 +2145,13 @@ void ShaderReferenceEffect::ClearEffectShaderData(BSPointerHandle<TESObjectREFR>
     if (apData) {
         if (apShader) {
             if (ahTarget == g_playerHandle_hPlayer_2 && g_playerCharacter_pPlayer_2) {
-                NiAVObject* root = g_playerCharacter_pPlayer_2->Get3D(true);
-                if (root)
-                    apShader->StopEffectShader(root, apData);
+                NiAVObject* pav = g_playerCharacter_pPlayer_2->Get3D(true);
+                if (pav)
+                    apShader->StopEffectShader(pav, apData);
 
-                root = g_playerCharacter_pPlayer_2->Get3D(false);
-                if (root)
-                    apShader->StopEffectShader(root, apData);
+                pav = g_playerCharacter_pPlayer_2->Get3D(false);
+                if (pav)
+                    apShader->StopEffectShader(pav, apData);
             } else if (ahTarget != g_invalidHandle_BSUntypedPointerHandle_21_5_hNull) {
                 NiPointer<TESObjectREFR> sptarget;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahTarget, sptarget);

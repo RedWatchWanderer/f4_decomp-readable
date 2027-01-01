@@ -507,10 +507,10 @@ uint32_t BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Add_BSMultiBoundRoom(Po
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Add_BSMultiBoundRoom
 
@@ -1715,12 +1715,12 @@ void BSLight_RemoveLightFromRoomAndPortals(BSLight* owner, SceneFilter* apPortal
     while (kportaliter) {
         BSPortal*& value = kportaliter->m_element;
         kportaliter = kportaliter->m_pkNext;
-        BSPortal* member = value;
-        if (member && (!apPortalGraphEntry || !BSPortalGraphEntry_GetVisibilityFromMap(apPortalGraphEntry, member->spSharedGeometry))) {
-            int objectOwnerIndex = member->spSharedGeometry->kLights.find(owner);
+        BSPortal* pportal = value;
+        if (pportal && (!apPortalGraphEntry || !BSPortalGraphEntry_GetVisibilityFromMap(apPortalGraphEntry, pportal->spSharedGeometry))) {
+            int objectOwnerIndex = pportal->spSharedGeometry->kLights.find(owner);
             if (objectOwnerIndex != -1)
-                member->spSharedGeometry->kLights.removeAt(objectOwnerIndex);
-            int memberIndex = owner->kPortals.find(member);
+                pportal->spSharedGeometry->kLights.removeAt(objectOwnerIndex);
+            int memberIndex = owner->kPortals.find(pportal);
             if (memberIndex != -1)
                 owner->kPortals.removeAt(memberIndex);
         }
@@ -1755,8 +1755,8 @@ void BSLight_AddObject(BSLight* self, NiAVObject* apAVObject, BSCullingProcess* 
         return;
     if (!apAVObject)
         return;
-    NiGeometry_x* geom = apAVObject->IsNode();
-    if (!geom)
+    NiGeometry_x* pnode = apAVObject->IsNode();
+    if (!pnode)
         return;
     if (abActiveOnly) {
         unsigned __int64 f = apAVObject->m_uFlags;
@@ -1769,9 +1769,9 @@ void BSLight_AddObject(BSLight* self, NiAVObject* apAVObject, BSCullingProcess* 
     }
     if (apAVObject->m_uFlags & 1)
         return;
-    if (geom->vertexCount == 0)
+    if (pnode->vertexCount == 0)
         return;
-    self->ParseObjectAddRadius((NiAVObject*)geom, apCullingProcess, abActiveOnly);
+    self->ParseObjectAddRadius((NiAVObject*)pnode, apCullingProcess, abActiveOnly);
 }
 }   // namespace ns_BSLight_AddObject
 
@@ -2527,12 +2527,12 @@ void BSLight::ComputeProjection(DirectX::XMFLOAT4X4A &aOutProj, const NiCamera *
     BSGraphics_gState.CalculateCameraViewProj(kview, kproj, kviewproj, forward, up, right, kfrustum);
     if (kfrustum.m_bOrtho && !abParabolic) {
         // Map clip-space X and Y into texture coordinates.
-        XMMATRIX bias;
-        bias.rows[0] = xmm_0000000000000000000000003f000000;
-        bias.rows[1] = xmm_00000000000000003f00000000000000;
-        bias.rows[2] = DirectX_g_XMIdentityR2;
-        bias.rows[3] = xmm_3f800000000000003f0000003f000000;
-        kproj = kproj * bias;
+        XMMATRIX kshift;
+        kshift.rows[0] = xmm_0000000000000000000000003f000000;
+        kshift.rows[1] = xmm_00000000000000003f00000000000000;
+        kshift.rows[2] = DirectX_g_XMIdentityR2;
+        kshift.rows[3] = xmm_3f800000000000003f0000003f000000;
+        kproj = kproj * kshift;
     }
 
     // The view axes are right, up and forward.

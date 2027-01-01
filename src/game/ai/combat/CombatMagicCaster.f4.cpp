@@ -376,11 +376,11 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController, co
     {
         CombatHandlePtr_Actor spattacker(apCombatController->GetAttackerRef());
         const MagicSystem::CastingSource eSource = Actor_GetMagicCastingSource_BGSEquipSlot(spattacker, apMagicItem->pEquipSlot);
-        const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(apMagicItem->GetMagicItem(), eSource);
-        if (pResource)
+        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apMagicItem->GetMagicItem(), eSource);
+        if (presource)
         {
             const float fCost = apMagicItem->fCost;
-            bResult = spattacker->kActorValueOwner.GetActorValue(*pResource) > fCost;
+            bResult = spattacker->kActorValueOwner.GetActorValue(*presource) > fCost;
         }
     }
     return bResult;
@@ -3235,23 +3235,23 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(const CombatController* apComb
                                                   const EffectSetting& arMagicEffect, const ActorValueInfo* apActorValue,
                                                   bool abStop)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (apTarget)
     {
         if ((ActorValue::QInstance().pHEALTH == apActorValue && (apTarget->uiStateFlags & kLifeStateMask) == kLifeStateBleedout) ||
             (arMagicEffect.data.eArchetype == EffectSetting::kStimpak && apTarget->IsCrippled()))
         {
-            bResult = true;
+            bresult = true;
         }
         else if (apActorValue)
         {
             CombatHandlePtr<Actor> spattacker(apCombatController->GetAttacker());
             float fCurrent = apTarget->GetActorValuePercentage(*apActorValue);
             float fRestore = CombatAIFormulas::CalcRestorePercentage(spattacker.pObject, apActorValue);
-            bResult = (abStop ? fCombatRestoreStopCastThreshold.uValue.f : 0.0f) + fRestore > fCurrent;
+            bresult = (abStop ? fCombatRestoreStopCastThreshold.uValue.f : 0.0f) + fRestore > fCurrent;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckRestoreTarget
 
@@ -3454,8 +3454,8 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(const CombatController *apCom
     ActorValue &rActorValue = BSTSingletonImplicit<ActorValue>::QInstance();
     if (rActorValue.health != pActorValue || pTarget->lifeState != 8) {
       float fPercent = CombatAIFormulas::CalcRestorePercentage(spattacker.pObject, pActorValue) + fCombatRestoreStopCastThreshold_uValue_str;
-      float fMaxMagnitude = pActorValue ? pTarget->avOwner.GetBaseActorValueNoThrow(pActorValue) * fPercent : 0.0f;
-      if (afAdditionalMagnitude + fTotalMagnitude > fMaxMagnitude) {
+      float frestore = pActorValue ? pTarget->avOwner.GetBaseActorValueNoThrow(pActorValue) * fPercent : 0.0f;
+      if (afAdditionalMagnitude + fTotalMagnitude > frestore) {
         AITimer restrictTimer;
         restrictTimer.Start(CombatAIFormulas::CalcRestoreRestrictTime(pActorValue));
         apCombatController->pCombatBlackboard->Set(MagicRestoreRestrictionTimerKey, restrictTimer);

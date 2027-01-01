@@ -282,19 +282,19 @@ public:
 // src: PC_PDB_2019 0x141cd8040
 unsigned int BSMergeInstancedTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const
 {
-    unsigned int uiTotal = 0;
+    unsigned int activePrimCount = 0;
     if ((auiLODMode & 0x80) > 0)
     {
-        uiTotal = NumberOfPrimitivesInLodLevelA[auiLODMode & ~0x80u];
+        activePrimCount = NumberOfPrimitivesInLodLevelA[auiLODMode & ~0x80u];
     }
     else
     {
         for (unsigned int i = 0; i < auiLODMode; ++i)
         {
-            uiTotal += NumberOfPrimitivesInLodLevelA[i];
+            activePrimCount += NumberOfPrimitivesInLodLevelA[i];
         }
     }
-    return uiTotal;
+    return activePrimCount;
 }
 }   // namespace ns_BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode
 
@@ -404,9 +404,9 @@ public:
 void BSMergeInstancedTriShape::BSMergeInstancedTriShape_OnVisible(void* kCuller)
 {
     ContextGuard guard(0x3f);
-    Settings* s = inner->settings;
-    uint32_t value = s->value;
-    bool other = s->mode != 2;
+    Settings* pfadenode = inner->settings;
+    uint32_t value = pfadenode->value;
+    bool other = pfadenode->mode != 2;
     bool first = BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode(this, value) != 0;
     if (other) {
         other = BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode(this, value | 0x80) != 0;

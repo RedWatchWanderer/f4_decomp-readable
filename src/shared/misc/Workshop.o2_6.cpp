@@ -32,7 +32,7 @@ extern uint16_t Workshop_uiCurrentRow;
 bool Workshop_GetSelectedItemHasVariants()
 {
     uint32_t uicolumn;
-    bool result;
+    bool bretVal;
     const uint16_t value41 = Workshop_uiCurrentRow;
     uicolumn = 0;
     layout::Workshop_WorkshopMenuNode* callResult241 = Workshop_GetSelectedWorkshopMenuNode(static_cast<uint32_t>(value41), reinterpret_cast<uintptr_t>(&uicolumn));
@@ -43,17 +43,17 @@ bool Workshop_GetSelectedItemHasVariants()
             const uint8_t value471 = value431->cFormType;
             if (!(value471 != 0x5e)) {
                 const uint64_t callResult531 = BGSListForm_QSizeOfArray(reinterpret_cast<uint64_t>(value431));
-                result = static_cast<uint32_t>(callResult531) != 0;
+                bretVal = static_cast<uint32_t>(callResult531) != 0;
             } else {
-                result = static_cast<bool>(0);
+                bretVal = static_cast<bool>(0);
             }
         } else {
-            result = static_cast<bool>(0);
+            bretVal = static_cast<bool>(0);
         }
     } else {
-        result = static_cast<bool>(0);
+        bretVal = static_cast<bool>(0);
     }
-    return result;
+    return bretVal;
 }
 
 // @f4 0x1401f9060  shared/misc/Workshop.cpp:17541

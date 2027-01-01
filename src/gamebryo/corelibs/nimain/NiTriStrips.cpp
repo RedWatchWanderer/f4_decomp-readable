@@ -82,9 +82,9 @@ public:
 NiTriStrips* NiTriStrips::CreateClone(void* kCloning)
 {
     ScopedContext scope(0x3b);
-    NiTriStrips* clone = new NiTriStrips();
-    NiTriBasedGeom_CopyMembers(this, clone, kCloning);
-    return clone;
+    NiTriStrips* pkObject = new NiTriStrips();
+    NiTriBasedGeom_CopyMembers(this, pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiTriStrips_CreateClone
 

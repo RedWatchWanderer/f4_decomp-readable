@@ -984,7 +984,7 @@ extern bool CombatCoverActorUtilities_CheckCoverLocation(class Actor const *apAc
 // src: PC_PDB_2019 0x1411ba740
 bool CombatBehaviorContextCover::CheckCoverLocation(
     const CombatCoverLocation *apCoverLocation) const {
-  bool result = true;
+  bool bresult = true;
   if (apCoverLocation) {
     CombatController *c = CurrentController();
     CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
@@ -992,9 +992,9 @@ bool CombatBehaviorContextCover::CheckCoverLocation(
     CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, c->hTarget));
     CombatRange coverRange = {0, 0};
     CombatAIFormulas_CalcActiveCoverRanges(spattacker.pObject, sptarget.pObject->location, coverRange);
-    result = CombatCoverActorUtilities_CheckCoverLocation(spattacker.pObject, apCoverLocation, coverRange);
+    bresult = CombatCoverActorUtilities_CheckCoverLocation(spattacker.pObject, apCoverLocation, coverRange);
   }
-  return result;
+  return bresult;
 }
 }   // namespace ns_CombatBehaviorContextCover_CheckCoverLocation
 
@@ -1302,24 +1302,24 @@ public:
 // src: PC_PDB_2019 0x1411babd0
 float CombatBehaviorContextCover::CalcChangePositionChance() const
 {
-    float fChance = 0.0f;
+    float fchance = 0.0f;
     if (spCoverLocation) {
-        fChance = CombatAIFormulas_CalcCoverChangePositionChance();
-        if (fChance > 0.0f) {
+        fchance = CombatAIFormulas_CalcCoverChangePositionChance();
+        if (fchance > 0.0f) {
             if (bAttackLocationInvalid || ucAttackFromCoverFailedCount > 0) {
-                fChance = CombatAIFormulas::Approach(fChance, 1.0f, fCombatCoverChangePositionInvalidAttackFailedBonus.uValue.f);
+                fchance = CombatAIFormulas::Approach(fchance, 1.0f, fCombatCoverChangePositionInvalidAttackFailedBonus.uValue.f);
             } else if (bAttackLocationThreatened) {
-                fChance = CombatAIFormulas::Approach(fChance, 1.0f, fCombatCoverChangePositionThreatenedBonus.uValue.f);
+                fchance = CombatAIFormulas::Approach(fchance, 1.0f, fCombatCoverChangePositionThreatenedBonus.uValue.f);
             } else if (spCoverLocation->QLocationFlag10() && spCoverLocation->Edge.QEdgeFlag2()) {
                 Actor* pAttacker = CombatBehaviorController::GetCurrentCombatController()->GetAttacker();
                 if ((pAttacker->IsMirrored() ? -1.0f : 1.0f) *
                         spCoverLocation->GetHeadingDelta(CombatBehaviorController::GetCurrentCombatController()->GetCombatState()->GetTargetLocation()) >
                     fCombatCoverChangeDirectionAngle.uValue.f * DEG_1_CombatBehaviorUseCover) {
-                    fChance = CombatAIFormulas::Approach(fChance, 1.0f, fCombatCoverChangePositionThreatDirectionBonus.uValue.f);
+                    fchance = CombatAIFormulas::Approach(fchance, 1.0f, fCombatCoverChangePositionThreatDirectionBonus.uValue.f);
                 }
             }
         }
     }
-    return fChance;
+    return fchance;
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcChangePositionChance

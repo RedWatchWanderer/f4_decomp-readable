@@ -278,13 +278,13 @@ namespace PipboyInventoryUtils {
 void FillDamageTypeInfo(const BGSInventoryItem &arItem,
                         const BGSInventoryItem::Stack *apStack,
                         DamageValues &aDamageValuesPerType) {
-  TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(arItem.pObject); // the item's weapon form
-  if (!weapon || weapon->cFormType != WEAP_ID)
+  TESObjectWEAP *pweap = static_cast<TESObjectWEAP *>(arItem.pObject); // the item's weapon form
+  if (!pweap || pweap->cFormType != WEAP_ID)
     return;
   TESObjectWEAP::InstanceData *data = apStack ? ExtraDataList_GetInstanceData(apStack->spExtra) : 0; // the stack instance data
   if (!data)
-    data = const_cast<TESObjectWEAP::InstanceData *>(weapon->GetBaseInstanceData());
-  BGSObjectInstance weapInstance(weapon, data);
+    data = const_cast<TESObjectWEAP::InstanceData *>(pweap->GetBaseInstanceData());
+  BGSObjectInstance weapInstance(pweap, data);
   TESAmmo *ammo = // Q14: the ammo to display damage for, kept for the bytes (the PDB lists no such local); 1113 B with it (exact), 1113 B without it with 533 bytes differing
       weapInstance.spInstanceData
           ? static_cast<TESObjectWEAP::InstanceData *>(weapInstance.spInstanceData)->pAmmo
@@ -368,7 +368,7 @@ void FillDamageTypeInfo(const BGSInventoryItem &arItem,
       enchantment = ExtraDataList_GetEnchantment(extra);
     PipboyInventoryData_lambda_ecc0a0cc_operator_call(forEachEnchantment, enchantment);
   }
-  const BGSProjectile *projectile = weapon->GetOverrideProjectile(data); // the override projectile
+  const BGSProjectile *projectile = pweap->GetOverrideProjectile(data); // the override projectile
   TESForm *explosion = projectile ? projectile->GetExplosion() : 0; // the projectile explosion type
   if (explosion) {
     form = dynamic_cast<TESEnchantableForm *>(explosion);
@@ -547,9 +547,9 @@ void FillResistTypeInfo(const BGSInventoryItem &arItem, const BGSInventoryItem::
   float farmorRating = -1;
   Actor *player = pPlayer_2;
   ActorValueInfo *perks = BSTSingletonImplicit_ActorValue_QInstance().pARMOR_PERKS;
-  float multiplier = player->values.GetActorValue(perks);
-  if (multiplier == 0)
-    multiplier = 1;
+  float fArmorPerks = player->values.GetActorValue(perks);
+  if (fArmorPerks == 0)
+    fArmorPerks = 1;
   if (!aResistValuesPerType.base.size && InventoryUserUIUtils_GetNumDamagePositions()) {
     unsigned key = 1;
     do {
@@ -559,8 +559,8 @@ void FillResistTypeInfo(const BGSInventoryItem &arItem, const BGSInventoryItem::
   }
   ExtraDataList *extra = arItem.spStackData->spExtra;
   float health = ExtraDataList_GetHealthPerc(extra);
-  float bonus = GamePlayFormulas_CalculateItemHealthArmorBonus(health > 1 ? health : 1, armor, ExtraDataList_GetInstanceData(extra));
-  float raw = ((data ? data->usRating : armor->usRating) + bonus) * multiplier;
+  float fconditionArmorBonus = GamePlayFormulas_CalculateItemHealthArmorBonus(health > 1 ? health : 1, armor, ExtraDataList_GetInstanceData(extra));
+  float raw = ((data ? data->usRating : armor->usRating) + fconditionArmorBonus) * fArmorPerks;
   float rounded = static_cast<float>(static_cast<int>(raw));
   farmorRating = rounded - raw >= 0 ? rounded : rounded + 1;
   BGSEntryPoint_HandleEntryPoint(0x55, pPlayer_2, &instance, &farmorRating);

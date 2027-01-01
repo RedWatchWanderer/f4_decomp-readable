@@ -511,14 +511,14 @@ struct BSTHeapPointerArray {
 uint32_t AppendBSTHeapPointer(BSTHeapPointerArray* array, void* const& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
-    const uint32_t index = array->elements.AddUninitialized(allocator, array->allocator.capacity, sizeof(value));
-    if (index != UINT32_MAX) {
-        void** slot = static_cast<void**>(array->allocator.data) + index;
+    const uint32_t iindex = array->elements.AddUninitialized(allocator, array->allocator.capacity, sizeof(value));
+    if (iindex != UINT32_MAX) {
+        void** slot = static_cast<void**>(array->allocator.data) + iindex;
         if (slot) {
             *slot = value;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x141b16470  bscore/BSTArray.inl:731

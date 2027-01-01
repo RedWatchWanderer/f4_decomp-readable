@@ -1286,15 +1286,15 @@ bool Projectile::ProcessImpacts()
                         {
                             fHealthPercent = 0.0f;
                         }
-                        float fChance = (fmaxChance - fminChance) * (1.0f - fHealthPercent) + fminChance;
-                        if (!(BSRandom::Float0To1() > fChance))
+                        float fcurrentChance = (fmaxChance - fminChance) * (1.0f - fHealthPercent) + fminChance;
+                        if (!(BSRandom::Float0To1() > fcurrentChance))
                         {
-                            BGSSoundDescriptorForm* pRicochetSound =
+                            BGSSoundDescriptorForm* psound =
                                 static_cast<BGSProjectile*>(data.pObjectReference)->GetRicochetSound();
-                            if (pRicochetSound)
+                            if (psound)
                             {
                                 BSSoundHandle hsound;
-                                BSAudioManager_QInstance()->GetSoundHandle(hsound, *pRicochetSound, 0.0f, 0x10, 0);
+                                BSAudioManager_QInstance()->GetSoundHandle(hsound, *psound, 0.0f, 0x10, 0);
                                 hsound.SetPosition(impact.kLocation);
                                 hsound.Play();
                             }
@@ -1305,10 +1305,10 @@ bool Projectile::ProcessImpacts()
                             impact.hCollidee = spshooter->GetHandle();
                             NiPoint3 newLocation;
                             spshooter->GetObjectCenter(newLocation);
-                            Actor* pShooterActor = spshooter->GetAsActor();
-                            BGSBodyPartData* pBodyPartData = pShooterActor ? pShooterActor->GetBodyPartData() : 0;
-                            NiPointer<NiAVObject> sp3D = spshooter->GetCurrent3D();
-                            if (pShooterActor && pBodyPartData && sp3D)
+                            Actor* pnewtarget = spshooter->GetAsActor();
+                            BGSBodyPartData* pBodyPartData = pnewtarget ? pnewtarget->GetBodyPartData() : 0;
+                            NiPointer<NiAVObject> spnewTarget3D = spshooter->GetCurrent3D();
+                            if (pnewtarget && pBodyPartData && spnewTarget3D)
                             {
                                 BGSBodyPart* ptargetPart = pBodyPartData->GetBodyPart(impact.eDamageLimb);
                                 if (!ptargetPart)
@@ -1317,7 +1317,7 @@ bool Projectile::ProcessImpacts()
                                 }
                                 if (ptargetPart)
                                 {
-                                    spTargetLimbObj = BSUtilities::GetObjectByName(sp3D, ptargetPart->TargetName, true, true);
+                                    spTargetLimbObj = BSUtilities::GetObjectByName(spnewTarget3D, ptargetPart->TargetName, true, true);
                                     if (spTargetLimbObj)
                                     {
                                         newLocation = spTargetLimbObj->kWorld.m_Translate;
@@ -1417,23 +1417,23 @@ bool Projectile::ProcessImpacts()
                                 if (!pShooterActor || pShooterActor->CanDamageDestructible(spcollidee))
                                 {
                                     float fDistanceMult = GetDistanceDamageMult(spcollidee);
-                                    float fBaseDamage = fDistanceMult * fPower;
-                                    float fTotalDamage = fBaseDamage * fDamage;
+                                    float fdamageMult = fDistanceMult * fPower;
+                                    float fbaseDamage = fdamageMult * fDamage;
                                     if (pSpell)
                                     {
                                         HealthDamageFunctor functor(spshooter, spcollidee);
                                         pSpell->Traverse(functor);
-                                        if (!(fTotalDamage > functor.result.fValue))
+                                        if (!(fbaseDamage > functor.result.fValue))
                                         {
-                                            fTotalDamage = functor.result.fValue;
+                                            fbaseDamage = functor.result.fValue;
                                         }
                                         pSpell->Traverse(functor);
                                     }
                                     {
                                         HitData hitData;
                                         hitData.InitializeHitData(pShooterActor, 0, WeaponSource, EquipIndex, true);
-                                        hitData.ApplyTypedDamageToDestructibleRef(spcollidee, fBaseDamage);
-                                        TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(spcollidee, fTotalDamage, 0, false);
+                                        hitData.ApplyTypedDamageToDestructibleRef(spcollidee, fdamageMult);
+                                        TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(spcollidee, fbaseDamage, 0, false);
                                     }
                                     if (pBreakable)
                                     {

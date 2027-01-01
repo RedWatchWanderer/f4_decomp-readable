@@ -1812,18 +1812,18 @@ struct Renderer {
 // Binds a texture to a slot, marking the slot dirty when the resource or address mode changes.
 void Renderer::BSGraphics_Renderer_SetVSTexture(uint32_t auiStage, Texture* apTexture)
 {
-    void* resource = apTexture ? apTexture->resource : nullptr;
+    void* psrview = apTexture ? apTexture->resource : nullptr;
     RendererContext* context = BSGraphics_pCurContext;
-    RendererState* state = context ? &context->state : &BSGraphics_pDefaultContext->state;
-    if (state->textures[auiStage] != resource) {
-        state->textures[auiStage] = resource;
+    RendererState* rshadowState = context ? &context->state : &BSGraphics_pDefaultContext->state;
+    if (rshadowState->textures[auiStage] != psrview) {
+        rshadowState->textures[auiStage] = psrview;
         uint32_t bit = 1 << auiStage;
-        state->dirtyTextures |= bit;
+        rshadowState->dirtyTextures |= bit;
         if (apTexture) {
             uint32_t mode = apTexture->addressMode;
-            if (state->addressModes[auiStage] != mode) {
-                state->addressModes[auiStage] = mode;
-                state->dirtyAddressModes |= bit;
+            if (rshadowState->addressModes[auiStage] != mode) {
+                rshadowState->addressModes[auiStage] = mode;
+                rshadowState->dirtyAddressModes |= bit;
             }
         }
     }
@@ -1912,14 +1912,14 @@ struct Renderer {
 // Sets a sampler slot's two modes, marking the slot dirty when either changes.
 void Renderer::BSGraphics_Renderer_SetVSTextureMode(uint32_t auiStage, uint32_t aeAddrMode, uint32_t aeFilterMode)
 {
-    ShaderState* state = GetShaderState();
-    if (state->addressMode[auiStage] != aeAddrMode) {
-        state->addressMode[auiStage] = aeAddrMode;
-        state->dirtyFlags |= 1 << auiStage;
+    ShaderState* rshadowState = GetShaderState();
+    if (rshadowState->addressMode[auiStage] != aeAddrMode) {
+        rshadowState->addressMode[auiStage] = aeAddrMode;
+        rshadowState->dirtyFlags |= 1 << auiStage;
     }
-    if (state->filterMode[auiStage] != aeFilterMode) {
-        state->filterMode[auiStage] = aeFilterMode;
-        state->dirtyFlags |= 1 << auiStage;
+    if (rshadowState->filterMode[auiStage] != aeFilterMode) {
+        rshadowState->filterMode[auiStage] = aeFilterMode;
+        rshadowState->dirtyFlags |= 1 << auiStage;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_SetVSTextureMode

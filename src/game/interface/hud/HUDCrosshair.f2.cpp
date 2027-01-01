@@ -323,15 +323,15 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
         fmaxRadius = fmaxRadius * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
         fminRadius = fminRadius * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
 
-        float fRadius = paimModel->GetFireConeRadius() * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
+        float fradius = paimModel->GetFireConeRadius() * (RAD_TO_DEG_HUDCrosshair * fDegreesPerPixel);
 
-        if (fRadius != this->fOldRadius)
+        if (fradius != this->fOldRadius)
         {
             float width = this->BottomRight.x - this->TopLeft.x;
             float k = 1.0f / this->fScreenWidth;
             this->fMinRadius = Lerp(this->TopLeft.x, width, k * fminRadius);
             this->fMaxRadius = Lerp(this->TopLeft.x, width, k * fmaxRadius);
-            float fRequestedRadius = Lerp(this->TopLeft.x, width, k * fRadius);
+            float fRequestedRadius = Lerp(this->TopLeft.x, width, k * fradius);
 
             if (fRequestedRadius > this->fMaxRadius)
                 fRequestedRadius = this->fMaxRadius;
@@ -340,7 +340,7 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
 
             this->CrosshairBase_mc.SetMemberFloat("requestedRadius", fRequestedRadius);
 
-            this->fOldRadius = fRadius;
+            this->fOldRadius = fradius;
         }
     }
 }

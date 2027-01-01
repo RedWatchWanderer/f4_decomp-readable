@@ -216,8 +216,8 @@ void CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChec
     quickAcctInfo.bCoppaCompliant = aCoppaChecked;
     quickAcctInfo.bNewsOptIn = aNewsChecked;
 
-    for (uint32_t index = 0; index < LoginFunctions_LegalDocsA.size; ++index)
-        quickAcctInfo.AcceptLegalDocument(LoginFunctions_LegalDocsA[index].documentId);
+    for (uint32_t i = 0; i < LoginFunctions_LegalDocsA.size; ++i)
+        quickAcctInfo.AcceptLegalDocument(LoginFunctions_LegalDocsA[i].documentId);
 
     uint64_t requestId;
     {

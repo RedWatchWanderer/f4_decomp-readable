@@ -109,15 +109,15 @@ bool ArchiveManager::OpenMasterArchives()
     if (ArchiveManager_bUseArchives) {
         LoadInvalidationFile(ArchiveManager_sArchiveInvalidationFile);
         for (uint32_t i = 0; i < 28; ++i) {
-            uint32_t best = i;
+            uint32_t icurrent = i;
             for (uint32_t j = i + 1; j < 29; ++j) {
-                if (_stricmp(ArchiveManager_ArchiveTypeExtensionsMap[j].text, ArchiveManager_ArchiveTypeExtensionsMap[best].text) < 0)
-                    best = j;
+                if (_stricmp(ArchiveManager_ArchiveTypeExtensionsMap[j].text, ArchiveManager_ArchiveTypeExtensionsMap[icurrent].text) < 0)
+                    icurrent = j;
             }
-            if (i != best) {
+            if (i != icurrent) {
                 ArchiveName name = ArchiveManager_ArchiveTypeExtensionsMap[i];
-                ArchiveManager_ArchiveTypeExtensionsMap[i] = ArchiveManager_ArchiveTypeExtensionsMap[best];
-                ArchiveManager_ArchiveTypeExtensionsMap[best] = name;
+                ArchiveManager_ArchiveTypeExtensionsMap[i] = ArchiveManager_ArchiveTypeExtensionsMap[icurrent];
+                ArchiveManager_ArchiveTypeExtensionsMap[icurrent] = name;
             }
         }
         GetTickCount64();
@@ -155,13 +155,13 @@ bool ArchiveManager::OpenMasterArchives()
                 }
             } while (!feof(pPlugins));
         }
-        char* start = list;
-        char* pstring = list;
+        char* pstringAlloc = list;
+        char* pfilename = list;
         strtok_s(list, ",", &list);
-        while (*pstring) {
-            while (*pstring == ' ' || (uint8_t)(*pstring - 9) <= 1)
-                ++pstring;
-            NiPointer<Archive> sparchive = OpenArchive(pstring, 0, false);
+        while (*pfilename) {
+            while (*pfilename == ' ' || (uint8_t)(*pfilename - 9) <= 1)
+                ++pfilename;
+            NiPointer<Archive> sparchive = OpenArchive(pfilename, 0, false);
             if (sparchive) {
                 for (uint32_t i = 0; i < 9; ++i) {
                     if (sparchive->slotFlags & (uint16_t)(1 << i)) {
@@ -174,12 +174,12 @@ bool ArchiveManager::OpenMasterArchives()
             } else {
                 bResult = false;
             }
-            pstring = list;
+            pfilename = list;
             strtok_s(list, ",", &list);
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(start, false);
+        MemoryManager_Instance_cbuffer.Deallocate(pstringAlloc, false);
         GetTickCount64();
     }
     return bResult;
@@ -244,10 +244,10 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
     {
         for (BSTArray<NiPointer<Archive> >::iterator it = ArchiveManager_pArchiveList->begin(), itEnd = ArchiveManager_pArchiveList->end(); it != itEnd; ++it)
         {
-            NiPointer<Archive> spArchive = *it;
-            if (spArchive && !_stricmp(spArchive->cFileName, apArchiveName))
+            NiPointer<Archive> curr = *it;
+            if (curr && !_stricmp(curr->cFileName, apArchiveName))
             {
-                pResult = spArchive;
+                pResult = curr;
                 break;
             }
         }
@@ -789,17 +789,17 @@ bool ArchiveManager::GetRandomFileNameForDirectory(
     aeArchiveType = GetArchiveTypeFromFileExtension(apDirectory + strlen(apDirectory) - 3);
 
   BSHash directoryHash(apDirectory, BSHash::DIRECTORY);
-  ArchivePtr found;
+  ArchivePtr spfoundArchive;
   Archive *cached = ArchiveManager_spLastArchive;
   if (cached)
     cached->IncRefCount();
   if (cached && (cached->usArchiveType & static_cast<unsigned short>(aeArchiveType)) &&
       cached->FindDirectory(directoryHash, uidirectoryIndex, 0)) {
-    found = cached;
-    directory = &found->pDirectories[uidirectoryIndex];
+    spfoundArchive = cached;
+    directory = &spfoundArchive->pDirectories[uidirectoryIndex];
   }
 
-  if (!found) {
+  if (!spfoundArchive) {
     for (const ArchivePtr &entry : *ArchiveManager_pArchiveList) {
       Archive *archive = entry;
       if (!archive)
@@ -809,8 +809,8 @@ bool ArchiveManager::GetRandomFileNameForDirectory(
           (archive->usArchiveType & static_cast<unsigned short>(aeArchiveType)) &&
           archive->FindDirectory(directoryHash, uidirectoryIndex, 0)) {
         ArchiveManager_spLastArchive = archive;
-        found = archive;
-        directory = &found->pDirectories[uidirectoryIndex];
+        spfoundArchive = archive;
+        directory = &spfoundArchive->pDirectories[uidirectoryIndex];
         if (directory) {
           archive->DecRefCount();
           break;
@@ -820,21 +820,21 @@ bool ArchiveManager::GetRandomFileNameForDirectory(
     }
   }
 
-  if (found && directory && directory->uiFiles) {
+  if (spfoundArchive && directory && directory->uiFiles) {
     bool useCriticalSection = true;
-    if (found->cArchiveFlags & 0x20)
+    if (spfoundArchive->cArchiveFlags & 0x20)
       useCriticalSection = false;
     if (useCriticalSection)
-      EnterCriticalSection(&found->ArchiveCriticalSection);
+      EnterCriticalSection(&spfoundArchive->ArchiveCriticalSection);
     unsigned index = BSRandom::UnsignedInt(directory->uiFiles);
-    const char *name = found->GetFileString(uidirectoryIndex, index);
+    const char *name = spfoundArchive->GetFileString(uidirectoryIndex, index);
     strcpy_s(apFileName, 260, apDirectory);
     char *pslash = strrchr(apFileName, '\\');
     // The missing separator path skips both the copy and the unlock.
     if (pslash) {
       strcpy_s(pslash + 1, 259 - (pslash - apFileName), name);
       if (useCriticalSection)
-        LeaveCriticalSection(&found->ArchiveCriticalSection);
+        LeaveCriticalSection(&spfoundArchive->ArchiveCriticalSection);
       result = true;
     }
   }
@@ -963,42 +963,42 @@ bool ArchiveManager::GetFileNameForSmallestFileInDirectory(const char* apDirecto
         aeArchiveType = GetArchiveTypeFromFileExtension(pDirectoryName + strlen(pDirectoryName) - 3);
 
     BSHash directoryHash(pDirectoryName, static_cast<BSHash::HASHPROCESS>(1));
-    BSDirectoryEntry* pDirectory = 0;   // Q14: declared before spArchive (the game zeroes it first; the other order swaps the two stores)
-    NiPointer<Archive> spArchive;
-    NiPointer<Archive> spLastArchive = ArchiveManager_spLastArchive;
-    if (spLastArchive && (spLastArchive->usArchiveType & static_cast<unsigned short>(aeArchiveType)) && spLastArchive->FindDirectory(directoryHash, uidirectoryIndex, 0))
+    BSDirectoryEntry* pdirectory = 0;   // Q14: declared before spfoundArchive (the game zeroes it first; the other order swaps the two stores)
+    NiPointer<Archive> spfoundArchive;
+    NiPointer<Archive> sptempLastArchive = ArchiveManager_spLastArchive;
+    if (sptempLastArchive && (sptempLastArchive->usArchiveType & static_cast<unsigned short>(aeArchiveType)) && sptempLastArchive->FindDirectory(directoryHash, uidirectoryIndex, 0))
     {
-        spArchive = spLastArchive;
-        pDirectory = &spArchive->pDirectories[uidirectoryIndex];
+        spfoundArchive = sptempLastArchive;
+        pdirectory = &spfoundArchive->pDirectories[uidirectoryIndex];
     }
-    if (!spArchive)
+    if (!spfoundArchive)
     {
         for (NiPointer<Archive> spCurrent : *ArchiveManager_pArchiveList)
         {
-            if (spCurrent && spCurrent != spLastArchive && (spCurrent->usArchiveType & static_cast<unsigned short>(aeArchiveType)) && spCurrent->FindDirectory(directoryHash, uidirectoryIndex, 0))
+            if (spCurrent && spCurrent != sptempLastArchive && (spCurrent->usArchiveType & static_cast<unsigned short>(aeArchiveType)) && spCurrent->FindDirectory(directoryHash, uidirectoryIndex, 0))
             {
                 ArchiveManager_spLastArchive = spCurrent;
-                spArchive = spCurrent;
-                pDirectory = &spArchive->pDirectories[uidirectoryIndex];
-                if (pDirectory)
+                spfoundArchive = spCurrent;
+                pdirectory = &spfoundArchive->pDirectories[uidirectoryIndex];
+                if (pdirectory)
                     break;
             }
         }
     }
 
-    if (spArchive && pDirectory && pDirectory->uiFiles)
+    if (spfoundArchive && pdirectory && pdirectory->uiFiles)
     {
         bool bLocked = true;
-        if (spArchive->cArchiveFlags & 0x20)
+        if (spfoundArchive->cArchiveFlags & 0x20)
             bLocked = false;
         else
-            EnterCriticalSection(&spArchive->ArchiveCriticalSection.CriticalSection);
+            EnterCriticalSection(&spfoundArchive->ArchiveCriticalSection.CriticalSection);
 
         unsigned int uiSmallestSize = 0xffffffff;
         unsigned int uiSmallestIndex = 0;
-        for (unsigned int i = 0; i < pDirectory->uiFiles; ++i)
+        for (unsigned int i = 0; i < pdirectory->uiFiles; ++i)
         {
-            unsigned int uiSize = pDirectory->pFiles[i].iSize & 0x3fffffff;
+            unsigned int uiSize = pdirectory->pFiles[i].iSize & 0x3fffffff;
             if (uiSize < uiSmallestSize)
             {
                 uiSmallestSize = uiSize;
@@ -1006,14 +1006,14 @@ bool ArchiveManager::GetFileNameForSmallestFileInDirectory(const char* apDirecto
             }
         }
 
-        char* pFileString = spArchive->GetFileString(uidirectoryIndex, uiSmallestIndex);
+        char* pFileString = spfoundArchive->GetFileString(uidirectoryIndex, uiSmallestIndex);
         strcpy_s(apFileName, 260, pDirectoryName);
         char* pslash = strrchr(apFileName, '\\');
         if (pslash)
         {
             strcpy_s(pslash + 1, 260 - (pslash + 1 - apFileName), pFileString);
             if (bLocked)
-                LeaveCriticalSection(&spArchive->ArchiveCriticalSection.CriticalSection);
+                LeaveCriticalSection(&spfoundArchive->ArchiveCriticalSection.CriticalSection);
             bResult = true;
         }
     }
@@ -1325,16 +1325,16 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 {
 	if (!apFileName)
 		return;
-	BSFile* pFile = static_cast<BSFile*>(FileFinder::GetFile(apFileName, static_cast<NiFile::OpenMode>(::NiFile::READ_ONLY), 0x2800));
-	if (!pFile)
+	BSFile* pfile = static_cast<BSFile*>(FileFinder::GetFile(apFileName, static_cast<NiFile::OpenMode>(::NiFile::READ_ONLY), 0x2800));
+	if (!pfile)
 		return;
 	char pstring[260];
-	if (pFile->Open(false, false))
+	if (pfile->Open(false, false))
 	{
-		while (pFile->GetLine(pstring, 260, '\r'))
+		while (pfile->GetLine(pstring, 260, '\r'))
 		{
 			char c;
-			pFile->Read(&c, 1);
+			pfile->Read(&c, 1);
 			if (strstr(pstring, "\\"))
 			{
 				if (!ArchiveManager_pInvalidateDirectoryHashes)
@@ -1352,12 +1352,12 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 			}
 		}
 		// Q14: the file is deleted in each branch; one delete after the if gives an rsi/rdi rotation and moves the
-		// final mov rcx, pFile.
-		delete pFile;
+		// final mov rcx, pfile.
+		delete pfile;
 	}
 	else
 	{
-		delete pFile;
+		delete pfile;
 	}
 }
 }   // namespace ns_ArchiveManager_LoadInvalidationFile
@@ -1684,14 +1684,14 @@ CompressedArchiveFile::CompressedArchiveFile(const char* apFileName, Archive* ap
     uiUncompressedBufferPos(0), uiUncompressedBufferReadSize(0)
 {
     Read(&uiUncompressedFileSize, 8);
-    ArchiveInflateStream* pBlock = new ArchiveInflateStream;
-    pZStream = &pBlock->kStream;
+    ArchiveInflateStream* pbuf = new ArchiveInflateStream;
+    pZStream = &pbuf->kStream;
     static_cast<z_stream_s*>(pZStream)->zalloc = 0;
     static_cast<z_stream_s*>(pZStream)->zfree = 0;
     static_cast<z_stream_s*>(pZStream)->opaque = 0;
     static_cast<z_stream_s*>(pZStream)->avail_in = 0;
     static_cast<z_stream_s*>(pZStream)->next_in = 0;
-    static_cast<z_stream_s*>(pZStream)->state = reinterpret_cast<internal_state*>(pBlock->kState);
+    static_cast<z_stream_s*>(pZStream)->state = reinterpret_cast<internal_state*>(pbuf->kState);
     if (inflateInit_2(static_cast<z_stream_s*>(pZStream), "1.2.7", sizeof(z_stream_s)) != 0) {
         inflateEnd_2(static_cast<z_stream_s*>(pZStream));
         delete static_cast<ArchiveInflateStream*>(pZStream);

@@ -31,7 +31,7 @@ DestructibleObjectStage**BGSDestructibleObjectForm::AllocateStages(unsigned __in
     if (acStagesCount == 0)
         return nullptr;
 
-    DestructibleObjectStage** stages = new DestructibleObjectStage*[acStagesCount];
+    DestructibleObjectStage** pstages = new DestructibleObjectStage*[acStagesCount];
 
     for (unsigned int i = 0; i < acStagesCount; ++i)
     {
@@ -55,8 +55,8 @@ DestructibleObjectStage**BGSDestructibleObjectForm::AllocateStages(unsigned __in
         {
             stage = nullptr;
         }
-        stages[i] = stage;
+        pstages[i] = stage;
     }
 
-    return stages;
+    return pstages;
 }

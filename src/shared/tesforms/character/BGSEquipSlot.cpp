@@ -295,22 +295,22 @@ public:
 // src: PC_PDB_2019 0x1405640f0
 bool BGSEquipSlot::CheckForSlotConflict(const BGSEquipSlot* apCheckSlot) const
 {
-    bool bConflict = false;
+    bool bretval = false;
     if (apCheckSlot)
     {
         if (apCheckSlot->UsesSlot(this, false))
-            bConflict = true;
+            bretval = true;
         else
         {
-            const unsigned int uiCount = ParentSlotA.GetSize();
-            for (unsigned int i = 0; !bConflict && i < uiCount; ++i)
+            const unsigned int uicount = ParentSlotA.GetSize();
+            for (unsigned int i = 0; !bretval && i < uicount; ++i)
             {
                 const unsigned __int64 uiSlot = i;   // Q14: the index goes through a 64-bit copy, which gives the game's register choice
-                bConflict = ParentSlotA.GetData()[uiSlot]->CheckForSlotConflict(apCheckSlot);
+                bretval = ParentSlotA.GetData()[uiSlot]->CheckForSlotConflict(apCheckSlot);
             }
         }
     }
-    return bConflict;
+    return bretval;
 }
 }   // namespace ns_BGSEquipSlot_CheckForSlotConflict
 
@@ -336,17 +336,17 @@ public:
 // src: PC_PDB_2019 0x1405641b0
 bool BGSEquipSlot::UsesSlot(const BGSEquipSlot* apCheckSlot, bool abIgnoreOptional) const
 {
-    bool found = false;
+    bool bretval = false;
     if (apCheckSlot && !(abIgnoreOptional && ParentsOptional())) {
         if (this == apCheckSlot) {
-            found = true;
+            bretval = true;
         } else {
-            const uint32_t count = ParentSlotA.size;
-            for (uint32_t i = 0; !found && i < count; ++i)
-                found = ParentSlotA[i]->UsesSlot(apCheckSlot, abIgnoreOptional);
+            const uint32_t uicount = ParentSlotA.size;
+            for (uint32_t i = 0; !bretval && i < uicount; ++i)
+                bretval = ParentSlotA[i]->UsesSlot(apCheckSlot, abIgnoreOptional);
         }
     }
-    return found;
+    return bretval;
 }
 }   // namespace ns_BGSEquipSlot_UsesSlot
 
@@ -2143,24 +2143,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
 {
-    bool ok = true;
+    bool bres = true;
     if (count == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (count == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (count > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = count;
     }
-    return ok;
+    return bres;
 }
 
 // @f4 0x1429d3aa0  bsresource/bsresourcestreamer.h:162

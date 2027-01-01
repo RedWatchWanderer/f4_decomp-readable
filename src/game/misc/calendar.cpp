@@ -179,7 +179,7 @@ struct D1DA10Owner {
 int Calendar_GetSeason(D1DA10Owner* self)
 {
     D1DA10Value* p = self->pGameMonth;
-    int result = 0;
+    int eretval = 0;
     int selector;
     if (p)
         selector = static_cast<uint16_t>(static_cast<int64_t>(p->fValue));
@@ -190,20 +190,20 @@ int Calendar_GetSeason(D1DA10Owner* self)
     case 1:
     case 2:
     case 12:
-        result = 3;
+        eretval = 3;
         break;
     case 6:
     case 7:
     case 8:
-        result = 1;
+        eretval = 1;
         break;
     case 9:
     case 10:
     case 11:
-        result = 2;
+        eretval = 2;
         break;
     }
-    return result;
+    return eretval;
 }
 
 // @f4 0x140d1daa0  game/misc/Calendar.cpp:275
@@ -1251,15 +1251,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add
 
@@ -1274,15 +1274,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add
 

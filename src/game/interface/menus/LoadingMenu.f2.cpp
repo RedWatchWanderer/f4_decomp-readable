@@ -369,11 +369,11 @@ void LoadingMenu_AdjustZoom(LoadingMenu *view, float aDelta) throw() {
   static_assert(offsetof(LoadingSceneNode, m_uiRefCount) == 8, "references");
   static_assert(offsetof(LoadingSceneNode, local) == 0x30, "local");
   static_assert(offsetof(LoadingSceneNode, bound) == 0xb0, "bound");
-  float next =
+  float newZoom =
       ClampZoom(view->CurrentZoom + aDelta, view->MinZoom, view->MaxZoom);
-  float change = next - view->CurrentZoom;
-  if (fabsf(change) > 0.0f) {
-    view->CurrentZoom = next;
+  float realDelta = newZoom - view->CurrentZoom;
+  if (fabsf(realDelta) > 0.0f) {
+    view->CurrentZoom = newZoom;
     NiPointer_NiNode model = view->hForegroundModel && view->hForegroundModel->ready()
                                ? NiPointer_NiNode(view->hForegroundModel->Data)
                                : NiPointer_NiNode();
@@ -384,7 +384,7 @@ void LoadingMenu_AdjustZoom(LoadingMenu *view, float aDelta) throw() {
         direction = view->pZoomTarget->world.m_Translate;
         direction.normalize();
       }
-      float distance = change * model.m_pObject->bound.radius;
+      float distance = realDelta * model.m_pObject->bound.radius;
       direction.x *= distance;
       direction.y *= distance;
       direction.z *= distance;
@@ -546,9 +546,9 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
     ktrans.setVector(apGeom->m_kWorld.vector());
     unsigned int vertCount = tri->usVertexCount;
 
-    NiPoint3 *verts = static_cast<NiPoint3 *>(
+    NiPoint3 *pverts = static_cast<NiPoint3 *>(
         GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
-    NiPoint3 *world = static_cast<NiPoint3 *>(
+    NiPoint3 *pworldVerts = static_cast<NiPoint3 *>(
         GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
 
     BSGraphics::TriShapeDataAccess *paccess =
@@ -558,25 +558,25 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
     uint64_t desc = tri->BSGeometry_GetVertexDesc();
     uint64_t flags = desc & 0x40100000000000ULL;
     int r = (flags == 0x40100000000000ULL || flags == 0) ? 1 : 0;
-    bool full = r == 1;
+    bool positionsAre32Bit = r == 1;
     for (unsigned int i = 0; i < vertCount; ++i) {
-      if (full)
-        verts[i] = *reinterpret_cast<const NiPoint3 *>(pvertices + i * stride);
+      if (positionsAre32Bit)
+        pverts[i] = *reinterpret_cast<const NiPoint3 *>(pvertices + i * stride);
       else
-        StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
+        StoreFloat3(&pverts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
     }
-    NiMatrix3::TransformVertices(ktrans.m_Rotate, ktrans.translate, vertCount, verts, world);
+    NiMatrix3::TransformVertices(ktrans.m_Rotate, ktrans.translate, vertCount, pverts, pworldVerts);
     for (; j < vertCount; ++j) {
-      if (world[j].x > maxX)
-        maxX = world[j].x;
-      if (world[j].y > maxY)
-        maxY = world[j].y;
-      minZ = Min(world[j].z, minZ);
-      maxZ = Max(world[j].z, maxZ);
+      if (pworldVerts[j].x > maxX)
+        maxX = pworldVerts[j].x;
+      if (pworldVerts[j].y > maxY)
+        maxY = pworldVerts[j].y;
+      minZ = Min(pworldVerts[j].z, minZ);
+      maxZ = Max(pworldVerts[j].z, maxZ);
     }
     BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(verts);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(world);
+    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pverts);
+    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pworldVerts);
   }
   return BSVisit::Continue;
 }

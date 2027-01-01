@@ -108,7 +108,7 @@ bool ValidateSignatureAndFixupNones(
         &apFunction,
     BSScrapArray<Variable> &arguments, char *apErrors, unsigned auiStringSize) {
   MemoryContext context(18);
-  bool valid = true;
+  bool bsigValid = true;
   // Only a caller-supplied buffer is cleared before appending diagnostics.
   char perrors[256];
   char serrorText[1024];
@@ -143,7 +143,7 @@ bool ValidateSignatureAndFixupNones(
           FormatTextBuffer(serrorText, sizeof(serrorText),
                            "Type mismatch for argument %u. ", argumentNumber);
           strcat_s(apErrors, auiStringSize, serrorText);
-          valid = false;
+          bsigValid = false;
         }
       }
     }
@@ -153,10 +153,10 @@ bool ValidateSignatureAndFixupNones(
         "Incorrect number of arguments passed. Expected %u, got %u. ", count,
         arguments.size);
     strcat_s(apErrors, auiStringSize, serrorText);
-    valid = false;
+    bsigValid = false;
   }
   context.restore();
-  return valid;
+  return bsigValid;
 }
 } // namespace
 } // namespace Internal

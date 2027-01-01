@@ -113,12 +113,12 @@ bool CreateUniquePhysicsSystem(NiAVObject& ar3d)
     bhkNPCollisionObject* pFound = FindFirstCollision(ar3d);
 
     if (pFound && pFound->pPhysicsSystem) {
-        bhkPhysicsSystem* pSystem = pFound->pPhysicsSystem;
+        bhkPhysicsSystem* poldSystem = pFound->pPhysicsSystem;
         BSScrapArray<uint32_t> bodyIdxA(32);
         BSVisit_TraverseScenegraphNPCollision_lambda_55b07c92(ar3d, CollectBodiesVisitor(&bodyIdxA));
 
         if (bodyIdxA.base.size != 0) {
-            bhkPhysicsSystem* pUniqueSystem = pSystem->CreateUniqueCopy(bodyIdxA);
+            bhkPhysicsSystem* pUniqueSystem = poldSystem->CreateUniqueCopy(bodyIdxA);
             if (pUniqueSystem) {
                 uint32_t uicurrentBodyIdx = 0;
                 BSVisit_TraverseScenegraphNPCollision_lambda_78fd6051(ar3d, AssignBodiesVisitor(&uicurrentBodyIdx, pUniqueSystem));

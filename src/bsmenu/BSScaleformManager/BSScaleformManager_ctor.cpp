@@ -842,16 +842,16 @@ BSScaleformManager::BSScaleformManager()
     pRenderer = new BSScaleformRenderer;
     pRenderer->RegisterSink(this);
 
-    Scaleform::Ptr<Scaleform::GFx::ASSupport> spAS3Support = *new Scaleform::GFx::AS3Support;
-    pLoader->SetAS3Support(spAS3Support);
+    Scaleform::Ptr<Scaleform::GFx::ASSupport> pAS3Support = *new Scaleform::GFx::AS3Support;
+    pLoader->SetAS3Support(pAS3Support);
 
     Scaleform::Ptr<LoggingDisabler> spLog = *new LoggingDisabler;
     pLoader->SetLog(spLog);
 
-    Scaleform::Ptr<Scaleform::GFx::FontLib> spFontLib = *new Scaleform::GFx::FontLib;
-    Scaleform::Ptr<Scaleform::GFx::FontMap> spFontMap = *new Scaleform::GFx::FontMap;
-    pLoader->SetFontLib(spFontLib);
-    pLoader->SetFontMap(spFontMap);
+    Scaleform::Ptr<Scaleform::GFx::FontLib> spfontLib = *new Scaleform::GFx::FontLib;
+    Scaleform::Ptr<Scaleform::GFx::FontMap> spfontMap = *new Scaleform::GFx::FontMap;
+    pLoader->SetFontLib(spfontLib);
+    pLoader->SetFontMap(spfontMap);
     ParseFontConfig();
 
     Scaleform::Ptr<BSScaleformTranslator> spTranslator = *new BSScaleformTranslator;

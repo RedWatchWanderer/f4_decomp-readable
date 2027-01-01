@@ -235,11 +235,11 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
 {
     bool bExported = false;
     const bool bWorkshop = IsWorkshop(arRefr);
-    const uint8_t invalidName = !apFileName || !*apFileName;
-    bool bNoItems = true;
+    const uint8_t emptyFile = !apFileName || !*apFileName;
+    bool noExportItems = true;
     bool bFileError = true;
     if (bWorkshop) {
-        if (invalidName <= 0) {
+        if (emptyFile <= 0) {
             ExtraData *pExtra = static_cast<ExtraData *>(arRefr.spExtraList.pPtr->GetByType(0xBF));
             if (pExtra) {
                 uint32_t powerGridCount = 0;
@@ -260,8 +260,8 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
                     GatherOffGridItems gather = { &gridReferencesA, &offGridReferencesA };
                     ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(arRefr.spExtraList.pPtr, gather, Workshop_WorkshopItemKeyword_pForm);
                 }
-                bNoItems = !(gridReferencesA.size || offGridReferencesA.size || wiresA.size);
-                if (!bNoItems) {
+                noExportItems = !(gridReferencesA.size || offGridReferencesA.size || wiresA.size);
+                if (!noExportItems) {
                     char buffer[512];
                     BSsprintf(buffer, sizeof(buffer), "%s.wpg", apFileName);
                     BSFile exportFile(buffer, NiFile::WRITE_ONLY, 0x2800, false);
@@ -271,20 +271,20 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
                         exportFile << gridReferencesA.GetSize();
                         for (RefArena::Iterator it = gridReferencesA.begin(), end = gridReferencesA.end();
                              it.value != end.value; it.advance()) {
-                            TESObjectREFR *pRef = *it.value;
-                            WriteReference(exportFile, *pRef);
-                            uint32_t formID = pRef->GetFormID();
+                            TESObjectREFR *pref = *it.value;
+                            WriteReference(exportFile, *pref);
+                            uint32_t formID = pref->GetFormID();
                             ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                            pLog->PrintLine("Exported Reference: %s(%08x)", pRef->GetFormEditorID(), formID);
+                            pLog->PrintLine("Exported Reference: %s(%08x)", pref->GetFormEditorID(), formID);
                         }
                         exportFile << offGridReferencesA.GetSize();
                         for (RefArena::Iterator it = offGridReferencesA.begin(), end = offGridReferencesA.end();
                              it.value != end.value; it.advance()) {
-                            TESObjectREFR *pRef = *it.value;
-                            WriteReference(exportFile, *pRef);
-                            uint32_t formID = pRef->GetFormID();
+                            TESObjectREFR *pref = *it.value;
+                            WriteReference(exportFile, *pref);
+                            uint32_t formID = pref->GetFormID();
                             ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                            pLog->PrintLine("Exported Reference: %s(%08x)", pRef->GetFormEditorID(), formID);
+                            pLog->PrintLine("Exported Reference: %s(%08x)", pref->GetFormEditorID(), formID);
                         }
                         exportFile << wiresA.GetSize();
                         for (RefArena::Iterator it = wiresA.begin(), end = wiresA.end();
@@ -329,9 +329,9 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
             }
         }
         if (!bExported) {
-            if (invalidName)
+            if (emptyFile)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid filename provided.");
-            else if (bNoItems)
+            else if (noExportItems)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The Workshop has no power grid items to export.");
             else if (bFileError)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not create the file '%s'", apFileName);

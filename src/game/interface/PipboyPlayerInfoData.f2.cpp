@@ -278,18 +278,18 @@ static inline int MinuteOfHour(float hour) {
 BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const HourPassed::Event&, BSTEventSource<HourPassed::Event>*)
 {
     PipboyDataGroup_LockDataGroup(this);
-    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+    float fcurrentTime = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     float fpreviousRecordedTime = rPlayerInfoObject.FindHour(PipboyPlayerInfoData_TimeHourKeySC)->value;
-    int minute = MinuteOfHour(hour);
+    int uicurrentMinute = MinuteOfHour(fcurrentTime);
     int previousMinute = MinuteOfHour(fpreviousRecordedTime);
-    if (minute != previousMinute) {
+    if (uicurrentMinute != previousMinute) {
         unsigned month = BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth();
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<unsigned> >(PipboyPlayerInfoData_DateMonthKeySC)->Set(month);
         char day = Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar);
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<char> >(PipboyPlayerInfoData_DateDayKeySC)->Set(day);
         unsigned year = BSTSingletonSDMBase_pinstanceS_Calendar->GetYear();
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<unsigned> >(PipboyPlayerInfoData_DateYearKeySC)->Set(year);
-        rPlayerInfoObject.GetMember<PipboyPrimitiveValue<float> >(PipboyPlayerInfoData_TimeHourKeySC)->Set(hour);
+        rPlayerInfoObject.GetMember<PipboyPrimitiveValue<float> >(PipboyPlayerInfoData_TimeHourKeySC)->Set(fcurrentTime);
     }
     PipboyDataGroup_UnlockDataGroup(this);
     return kContinue;
@@ -410,7 +410,7 @@ static_assert(sizeof(PipboyPlayerInfoData) == 264, "Pipboy player info size");
 // src: PC_PDB_2019 0x140c3d520
 bool PipboyPlayerInfoData::UpdateHPGain()
 {
-    const float gain = UIUtils::GetPlayerHPGain();
+    const float hpGain = UIUtils::GetPlayerHPGain();
     // Q14: Read the hash key before taking the object reference.
     const uint64_t keyForHash = reinterpret_cast<uint64_t>(PipboyPlayerInfoData_CurrentHPGainKeySC);
     PipboyObject& playerInfo = rPlayerInfoObject;
@@ -440,13 +440,13 @@ bool PipboyPlayerInfoData::UpdateHPGain()
         gainMember = static_cast<PipboyPrimitiveValue<float>*>(found->value);
 
     const float oldGain = gainMember->value;
-    if (gain == oldGain || gain != gain || oldGain != oldGain)
-        return (gain >= 0.0f ? gain : -gain) > 0.0001f;
+    if (hpGain == oldGain || hpGain != hpGain || oldGain != oldGain)
+        return (hpGain >= 0.0f ? hpGain : -hpGain) > 0.0001f;
 
-    gainMember->value = gain;
+    gainMember->value = hpGain;
     gainMember->OnValueChanged();
 
-    return (gain >= 0.0f ? gain : -gain) > 0.0001f;
+    return (hpGain >= 0.0f ? hpGain : -hpGain) > 0.0001f;
 }
 }   // namespace ns_PipboyPlayerInfoData_UpdateHPGain
 
@@ -501,12 +501,12 @@ struct lambda_bb1b755a867d9392595fdaf7942e5cdd {
 BSContainer::ForEachResult lambda_bb1b755a867d9392595fdaf7942e5cdd::operator()(const ActorValueInfo& arInfo) const {
     const float value = pPlayer->GetActorValue(arInfo);
     if (value != 0.0f) {
-        const unsigned int type = InventoryUserUIUtils::GetDamageTypePosition(arInfo);
+        const unsigned int resistIdx = InventoryUserUIUtils::GetDamageTypePosition(arInfo);
         DamageValues* const totals = ResistanceValuesPerType;
         const unsigned int count = totals->size;
         unsigned int existing = UINT32_MAX;
         for (unsigned int index = 0; index < count && existing == UINT32_MAX; ++index) {
-            if (type == static_cast<const DamageValue*>(totals->data)[index].first) {
+            if (resistIdx == static_cast<const DamageValue*>(totals->data)[index].first) {
                 existing = index;
             }
         }
@@ -522,8 +522,8 @@ BSContainer::ForEachResult lambda_bb1b755a867d9392595fdaf7942e5cdd::operator()(c
                 while (lower <= upper && insertion == -1) {
                     const unsigned int middle = static_cast<unsigned int>(lower + ((upper - lower) >> 1));
                     const unsigned int middlePosition = static_cast<const DamageValue*>(totals->data)[middle].first;
-                    if (type <= middlePosition) {
-                        if (middlePosition > type) {
+                    if (resistIdx <= middlePosition) {
+                        if (middlePosition > resistIdx) {
                             upper = middle - 1;
                         } else {
                             insertion = middle;
@@ -540,7 +540,7 @@ BSContainer::ForEachResult lambda_bb1b755a867d9392595fdaf7942e5cdd::operator()(c
             if (insertion != -1 &&
                 totals->InsertUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(totals), totals->data,
                                             totals->capacity, static_cast<unsigned int>(insertion), sizeof(DamageValue))) {
-                new (static_cast<DamageValue*>(totals->data) + static_cast<unsigned int>(insertion)) DamageValue(type, value);
+                new (static_cast<DamageValue*>(totals->data) + static_cast<unsigned int>(insertion)) DamageValue(resistIdx, value);
             }
         } else {
             static_cast<DamageValue*>(totals->data)[existing].second += value;

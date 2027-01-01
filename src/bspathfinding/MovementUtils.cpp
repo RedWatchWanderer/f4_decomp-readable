@@ -145,16 +145,16 @@ float ComputeCurrentSpeedForNormalizedDirection(
         float inverseLength = real_3f800000 / length;
         float x = arSpeedVector.x * inverseLength;
         float y = arSpeedVector.y * inverseLength;
-        float walkWeight, runWeight;
+        float fwalkRatio, runWeight;
         if (length >= 2.0f) {
-            walkWeight = 0.0f;
+            fwalkRatio = 0.0f;
             runWeight = real_3f800000;
         } else if (!(length > real_3f800000)) {
-            walkWeight = length;
+            fwalkRatio = length;
             runWeight = 0.0f;
         } else {
             runWeight = length - real_3f800000;
-            walkWeight = real_3f800000 - runWeight;
+            fwalkRatio = real_3f800000 - runWeight;
         }
         int xDirection = (x >= 0.0f) ? 1 : 0;
         int yDirectionOffset = (y >= 0.0f) ? 0 : 1;
@@ -162,9 +162,9 @@ float ComputeCurrentSpeedForNormalizedDirection(
         float yWeight = DirectionMagnitude(y);
         int yDirection = 2 + yDirectionOffset;
         float inverseWeight = real_3f800000 / (yWeight + xWeight);
-        result = ((arCurrentMaxSpeeds.Speeds[xDirection][1] * walkWeight +
+        result = ((arCurrentMaxSpeeds.Speeds[xDirection][1] * fwalkRatio +
                    runWeight * arCurrentMaxSpeeds.Speeds[xDirection][2]) * xWeight +
-                  (arCurrentMaxSpeeds.Speeds[yDirection][1] * walkWeight +
+                  (arCurrentMaxSpeeds.Speeds[yDirection][1] * fwalkRatio +
                    runWeight * arCurrentMaxSpeeds.Speeds[yDirection][2]) * yWeight) * inverseWeight;
         arRetMinSpeed = (arCurrentMaxSpeeds.Speeds[xDirection][1] * xWeight +
                          arCurrentMaxSpeeds.Speeds[yDirection][1] * yWeight) * inverseWeight;
@@ -987,7 +987,7 @@ void DampenMovementVector(const MovementVector &arCurrentVel, const MovementVect
   NiPoint3 currentVel = velocity(arCurrentVel);
   float currentSpeed = arCurrentVel.fSpeed;
   NiPoint3 targetVel = velocity(arTargetVel);
-  float maximumSpeed = currentSpeed + afAcceleration * afTimeDelta;
+  float fmaxSpeed = currentSpeed + afAcceleration * afTimeDelta;
   float fminSpeed = currentSpeed - afDeceleration * afTimeDelta;
   if (fminSpeed < 0)
     fminSpeed = 0;
@@ -1001,7 +1001,7 @@ void DampenMovementVector(const MovementVector &arCurrentVel, const MovementVect
       acceptHit(speedFraction, fintersectionAccelTemp1);
       acceptHit(speedFraction, fintersectionAccelTemp2);
     }
-    VelocityObstacle_Utilities_RaySphereIntersection(currentVel, targetVel, NiPoint3::ZERO, maximumSpeed, fintersectionAccelTemp1,
+    VelocityObstacle_Utilities_RaySphereIntersection(currentVel, targetVel, NiPoint3::ZERO, fmaxSpeed, fintersectionAccelTemp1,
                   fintersectionAccelTemp2);
     acceptHit(speedFraction, fintersectionAccelTemp1);
     acceptHit(speedFraction, fintersectionAccelTemp2);
@@ -1022,8 +1022,8 @@ void DampenMovementVector(const MovementVector &arCurrentVel, const MovementVect
     float turn = afTimeDelta * arMaxRotationSpeed.z;
     NiPoint3 leftAxis = direction(yaw - turn);
     NiPoint3 rightAxis = direction(yaw + turn);
-    NiPoint3A leftMax(NiPoint3(leftAxis.x * maximumSpeed, leftAxis.y * maximumSpeed, 0));
-    NiPoint3A rightMax(NiPoint3(rightAxis.x * maximumSpeed, rightAxis.y * maximumSpeed, 0));
+    NiPoint3A leftMax(NiPoint3(leftAxis.x * fmaxSpeed, leftAxis.y * fmaxSpeed, 0));
+    NiPoint3A rightMax(NiPoint3(rightAxis.x * fmaxSpeed, rightAxis.y * fmaxSpeed, 0));
     BSNavmeshMath_LineSegmentToLine2DIntersection(currentVelXY, targetVelXY, NiPoint3::ZERO, leftMax, fintersectionYawTemp);
     acceptHit(headingFraction, fintersectionYawTemp);
     BSNavmeshMath_LineSegmentToLine2DIntersection(currentVelXY, targetVelXY, NiPoint3::ZERO, rightMax, fintersectionYawTemp);

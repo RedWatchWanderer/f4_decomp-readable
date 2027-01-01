@@ -1562,8 +1562,8 @@ void CombatBehaviorThread::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     Flags.SaveGame(apSaveGameBuffer);
     CombatBehaviorThread* savedThread = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_pCurrentThread = this;
-    const uint32_t savedPosition = uiStackPosition;
-    const CombatBehaviorTreeNode* savedNode = pCurrentNode;
+    const uint32_t uipreviouStackPosition = uiStackPosition;
+    const CombatBehaviorTreeNode* ppreviousCurrentNode = pCurrentNode;
     apSaveGameBuffer->SaveVariableSizedValue(StackFrameArray.iSize);
     for (uint32_t i = 0; i < StackFrameArray.iSize; ++i) {
         pCurrentNode = StackFrameArray[i].first;
@@ -1571,8 +1571,8 @@ void CombatBehaviorThread::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         uiStackPosition = StackFrameArray[i].second;
         pCurrentNode->SaveGame(this, apSaveGameBuffer);
     }
-    pCurrentNode = savedNode;
-    uiStackPosition = savedPosition;
+    pCurrentNode = ppreviousCurrentNode;
+    uiStackPosition = uipreviouStackPosition;
     CombatBehaviorController_pCurrentThread = savedThread;
     if (eState == 2)
         apSaveGameBuffer->SaveString(pCurrentNode->Name.QString(), 0);
@@ -1751,12 +1751,12 @@ void CombatBehaviorThread::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         BSFixedString nodeID;
         nodeID.BSFixedString_ctor();
         apLoadGameBuffer->LoadStringA(nodeID);
-        const CombatBehaviorTreeNode* node = 0;
+        const CombatBehaviorTreeNode* pnode = 0;
         if (pPreviousNode)
-            node = pPreviousNode->FindChild(nodeID);
-        if (!node)
-            node = BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance().FindRootNode(nodeID);
-        if (!node) {
+            pnode = pPreviousNode->FindChild(nodeID);
+        if (!pnode)
+            pnode = BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance().FindRootNode(nodeID);
+        if (!pnode) {
             pCurrentNode = i ? pPreviousNode : 0;
             SaveGameWarning("Could not find child node '%s' of node '%s'", nodeID.QString(),
                             pPreviousNode ? pPreviousNode->Name.QString() : "Unknown");
@@ -1764,8 +1764,8 @@ void CombatBehaviorThread::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         uiStackPosition = Stack.uiSize;
-        pCurrentNode = node;
-        StackFrameArray.Add(node, uiStackPosition);
+        pCurrentNode = pnode;
+        StackFrameArray.Add(pnode, uiStackPosition);
         pCurrentNode->LoadGame(this, apLoadGameBuffer);
         nodeID.BSFixedString_dtor();
     }
@@ -1941,26 +1941,26 @@ struct EntryArray : public BSTSmallArrayHeapAllocator<0x100>
 uint32_t BSTArray_Add_CombatBehaviorTreeNode(EntryArray* array, void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x100> > functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, array->GetCapacity(), sizeof(Entry));
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = array->base.AddUninitialized(functor, array->GetCapacity(), sizeof(Entry));
+    if (iindex != 0xFFFFFFFF)
     {
-        Entry* entry = &((Entry*)array->GetData())[index];
+        Entry* entry = &((Entry*)array->GetData())[iindex];
         if (entry)
         {
             entry->object = aP0;
             entry->value = aP1;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatBehaviorTreeNode
 
 // @f4 0x1410c8a80  bscore/bstarrayalg.h:197
 uint32_t Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_32(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 40);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 40);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -2333,13 +2333,13 @@ uint32_t BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add(SmallPo
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add
 

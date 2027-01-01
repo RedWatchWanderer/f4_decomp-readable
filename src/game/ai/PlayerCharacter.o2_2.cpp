@@ -3273,21 +3273,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator(BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* res = 0;
+    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator
 
@@ -3315,20 +3315,20 @@ struct BSTScatterTableKernel
 // Looks up the entry whose key equals *key in the bucket chain selected by hash.
 BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter_2(BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* result = nullptr;
+    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* presult = nullptr;
     if (apTable) {
-        BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter_2
 
@@ -3344,21 +3344,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_PlayerCharacter_3(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter_3
 
@@ -3374,21 +3374,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_PlayerCharacter_4(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter_4
 
@@ -3411,21 +3411,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSPointerHandle_VatsEffectTarget(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPointerHandle_VatsEffectTarget
 
@@ -4250,15 +4250,15 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, void* const& aValue)
 {
     ScrapArrayAllocatorFunctor allocator(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
                                   array->capacity, aiIndex, sizeof(void*));
-    if (inserted)
+    if (bres)
     {
         void** slot = static_cast<void**>(array->items) + aiIndex;
         if (slot)
             *slot = aValue;
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert
 

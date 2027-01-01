@@ -205,12 +205,12 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
     pLeftPOV->SphereData.fRadius = fRadius;
     StartEdgeHelperPOVs.Add(pLeftPOV);
 
-    BSPathSmootherPOV *pRightPOV = new BSPathSmootherPOV;
-    pRightPOV->eType = BSPathSmootherPOV::StartSide;
+    BSPathSmootherPOV *ppov2 = new BSPathSmootherPOV;
+    ppov2->eType = BSPathSmootherPOV::StartSide;
     NiPoint3 rightBias = toStart * 0.01f;
-    pRightPOV->SphereData.Center = closestEdgeToStart.Location - offset + rightBias;
-    pRightPOV->SphereData.fRadius = fRadius;
-    StartEdgeHelperPOVs.Add(pRightPOV);
+    ppov2->SphereData.Center = closestEdgeToStart.Location - offset + rightBias;
+    ppov2->SphereData.fRadius = fRadius;
+    StartEdgeHelperPOVs.Add(ppov2);
   }
 
   BSFastNavmeshTriLocation goalTriLoc(GoalTriLocation);
@@ -247,10 +247,10 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
     pLeftPOV->SphereData.fRadius = fRadius;
     GoalEdgeHelperPOVs.Add(pLeftPOV);
 
-    BSPathSmootherPOV *pRightPOV = new BSPathSmootherPOV;
-    pRightPOV->eType = BSPathSmootherPOV::GoalSide;
-    pRightPOV->SphereData.Center = edgePoint - offset + toGoal * 0.01f;
-    pRightPOV->SphereData.fRadius = fRadius;
-    GoalEdgeHelperPOVs.Add(pRightPOV);
+    BSPathSmootherPOV *ppov2 = new BSPathSmootherPOV;
+    ppov2->eType = BSPathSmootherPOV::GoalSide;
+    ppov2->SphereData.Center = edgePoint - offset + toGoal * 0.01f;
+    ppov2->SphereData.fRadius = fRadius;
+    GoalEdgeHelperPOVs.Add(ppov2);
   }
 }

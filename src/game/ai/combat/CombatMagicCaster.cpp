@@ -424,11 +424,11 @@ float CombatMagicItemData::CombatMagicItemData_CalculateCost() {
     AttackTarget spattacker;
     spattacker.Resolve(*pCombatController);
     Actor* retained = spattacker.retained;
-    float damage = MagicItem_GetCost(pMagic, spattacker.selected);
+    float fcost = MagicItem_GetCost(pMagic, spattacker.selected);
     if (MagicUtilities_UsesResourceWhileCasting(pMagic, MagicSystem::LEFT_HAND))
-        damage *= pBestEffectData->pMinimumCastTime->multiplier;
+        fcost *= pBestEffectData->pMinimumCastTime->multiplier;
     spattacker.Release(retained);
-    return damage;
+    return fcost;
 }
 }   // namespace ns_CombatMagicItemData_CalculateCost
 
@@ -858,9 +858,9 @@ public:
 // src: PC_PDB_2019 0x141054240
 CombatMagicEffectDataManager::CombatMagicEffectDataManager()
 {
-    for (unsigned int uiIndex = 0; uiIndex < uiCombatMagicEffectDataCount; ++uiIndex)  // index of the registered entry being recorded
+    for (unsigned int i = 0; i < uiCombatMagicEffectDataCount; ++i)  // index of the registered entry being recorded
     {
-        CombatMagicEffectData* pEffectData = &CombatMagicEffectDataArray[uiIndex];  // the entry being recorded, used at every registration below
+        CombatMagicEffectData* pEffectData = &CombatMagicEffectDataArray[i];  // the entry being recorded, used at every registration below
         AddEffectData(CombatMagicItemData::CalculateEffectKey(pEffectData->eArchetype, pEffectData->ActorValueID, pEffectData->bHostile, pEffectData->bSelf), pEffectData);
         if (pEffectData->eArchetype == EffectArchetypes::VALUE_MODIFIER)
         {
@@ -949,10 +949,10 @@ struct CombatMagicItemSkillChecker : MagicItemTraversalFunctor {
 
 BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* apEffect) {
     EffectSetting* psetting = apEffect->pEffectSetting;
-    void* f80 = psetting->data_pAssociatedSkill;
-    if (f80 != 0) {
+    void* pinfo = psetting->data_pAssociatedSkill;
+    if (pinfo != 0) {
         int level = psetting->data_iMinimumSkill;
-        float value = pCaster->source.GetActorValue(f80);
+        float value = pCaster->source.GetActorValue(pinfo);
         bValid = value >= (float)level;
     }
     return static_cast<BSContainer::ForEachResult>(bValid != false);
@@ -2204,7 +2204,7 @@ extern float fCombatMagicWardMagickaEquipLimit_uValue_str, fCombatMagicWardAttac
 bool CombatMagicCasterWard::CheckShouldEquip(
     const CombatController *apCombatController,
     const CombatInventoryItemMagic *apMagicItem) throw() {
-  bool equip = false;
+  bool bresult = false;
   CombatHandlePtr_Actor spattacker(apCombatController->Attacker());
   ActorValue &values = BSTSingletonImplicit<ActorValue>::QInstance();
   float minimum = fCombatMagicWardMagickaEquipLimit_uValue_str;
@@ -2216,15 +2216,15 @@ bool CombatMagicCasterWard::CheckShouldEquip(
     if (CombatUtilities::IsInAttackRange(sptarget.pObject, spattacker.pObject,
                                          fCombatMagicWardAttackRangeDistance_uValue_str)) {
       if (apMagicItem->fDuration > fCombatMagicDefaultLongDuration_uValue_str)
-        equip = apCombatController->GetState()->bTargetDetected;
+        bresult = apCombatController->GetState()->bTargetDetected;
       else if (apMagicItem->fDuration > fCombatMagicDefaultShortDuration_uValue_str)
-        equip = apCombatController->GetState()->CheckTargetEngaged();
+        bresult = apCombatController->GetState()->CheckTargetEngaged();
       else
-        equip = sptarget.pObject->IsPointInAimCone(spattacker.pObject->location,
+        bresult = sptarget.pObject->IsPointInAimCone(spattacker.pObject->location,
                                                  DEG_120_CombatMagicCaster);
     }
   }
-  return equip;
+  return bresult;
 }
 }   // namespace ns_CombatMagicCasterWard_CheckShouldEquip
 
@@ -3566,8 +3566,8 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(
       CombatHandlePtr_Actor spattacker(apCombatController->Attacker());
       if (CheckCost(apCombatController, apMagicItem) &&
           CheckTargetValid(apCombatController, sptarget.pObject, apMagicItem)) {
-        float range = CombatUtilities_CalculateItemAttackRange(sptarget.pObject, spattacker.pObject);
-        if (range + fCombatMagicDisarmDistance_uValue_str >
+        float fitemAttackRange = CombatUtilities_CalculateItemAttackRange(sptarget.pObject, spattacker.pObject);
+        if (fitemAttackRange + fCombatMagicDisarmDistance_uValue_str >
             apCombatController->pCombatInventory->fEffectiveDistanceMin)
           result = true;
       }
@@ -4393,16 +4393,16 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(
         Actor* attacker = spattacker.get();
         if (!CheckAlreadyCast(attacker, apMagicItem->GetMagic())
             && CheckTargetValid(apCombatController, attacker, apMagicItem)) {
-            TESForm* form = apMagicItem->pEffect->effectSetting->data_pAssociatedForm;
-            if (form) {
-                const CombatInventory* inventory = apCombatController->pCombatInventory;
+            TESForm* pitem = apMagicItem->pEffect->effectSetting->data_pAssociatedForm;
+            if (pitem) {
+                const CombatInventory* pinventory = apCombatController->pCombatInventory;
                 TESForm* ammo = nullptr;
-                if (form->cFormType == TESForm::Weapon)
-                    ammo = reinterpret_cast<TESForm*>(static_cast<TESObjectWEAP*>(form)->ammo);
+                if (pitem->cFormType == TESForm::Weapon)
+                    ammo = reinterpret_cast<TESForm*>(static_cast<TESObjectWEAP*>(pitem)->ammo);
 
                 float score;
                 {
-                    BGSObjectInstance instance(form);
+                    BGSObjectInstance instance(pitem);
                     score = apCombatController->pCombatInventory->CalculateItemScore(instance, ammo);
                     if (instance.spInstanceData) {
                         instance.Release();
@@ -4412,11 +4412,11 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(
                 if (score - fCombatBoundWeaponDPSBonus_uValue_str > apCombatController->pCombatInventory->GetMaximumScore(CombatInventoryItem::Weapon)) {
                     float fmaxRange;
                     {
-                        BGSObjectInstance instance(form);
+                        BGSObjectInstance instance(pitem);
                         fmaxRange = CombatUtilities::CalculateItemMaxRange(attacker, instance, ammo);
                         instance.Release();
                     }
-                    if (fCombatMagicBoundItemDistance_uValue_str + fmaxRange > inventory->fEffectiveDistanceMin
+                    if (fCombatMagicBoundItemDistance_uValue_str + fmaxRange > pinventory->fEffectiveDistanceMin
                         && apCombatController->IsTargetReachable(fmaxRange))
                         bresult = true;
                 }
@@ -4632,11 +4632,11 @@ bool CombatMagicCasterArmor::CheckShouldEquip(
     if (CheckCost(apCombatController, apMagicItem) &&
         !CheckAlreadyCast(spattacker.pObject, apMagicItem->GetMagicItem())) {
       CombatHandlePtr_Actor sptarget(apCombatController->Target());
-      float fRange = CombatUtilities_CalculatePhysicalAttackRange(sptarget.pObject, spattacker.pObject);
-      if (fRange > 0.0f) {
+      float fphysicalAttackRange = CombatUtilities_CalculatePhysicalAttackRange(sptarget.pObject, spattacker.pObject);
+      if (fphysicalAttackRange > 0.0f) {
         if (!(fCombatMagicTacticalDuration_uValue_str > apMagicItem->fDuration))
           result = true;
-        else if (fRange + fCombatMagicArmorDistanceMin_uValue_str >
+        else if (fphysicalAttackRange + fCombatMagicArmorDistanceMin_uValue_str >
                  apCombatController->pCombatInventory->fEffectiveDistanceMin)
           result = true;
       }

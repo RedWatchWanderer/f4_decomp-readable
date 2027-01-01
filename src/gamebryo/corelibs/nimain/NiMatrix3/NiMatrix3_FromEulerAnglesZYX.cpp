@@ -79,10 +79,10 @@ static inline XMMATRIX RotZ(float Angle)
 void NiMatrix3::FromEulerAnglesZYX(float fZAngle, float fYAngle, float fXAngle)
 {
     XMMATRIX kX = RotX(-fXAngle);
-    XMMATRIX kY = RotY(-fYAngle);
-    XMMATRIX kZ = RotZ(-fZAngle);
-    XMMATRIX kM = kX * kY;
-    kM = kM * kZ;
+    XMMATRIX Y = RotY(-fYAngle);
+    XMMATRIX Z = RotZ(-fZAngle);
+    XMMATRIX kM = kX * Y;
+    kM = kM * Z;
     m_pEntry[0] = kM.r[0];
     m_pEntry[1] = kM.r[1];
     m_pEntry[2] = kM.r[2];

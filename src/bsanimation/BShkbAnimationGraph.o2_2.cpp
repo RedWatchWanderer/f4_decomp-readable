@@ -62,33 +62,33 @@ struct BSTScatterTableBase
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_ClipGeneratorSaveData()
 {
     unsigned int uioldsize = uiSize;
-    BSTScatterTableEntry* oldEntries = pTable;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    BSTScatterTableEntry* poldTable = pTable;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* newEntries = (BSTScatterTableEntry*)ScrapHeap_Allocate(pThreadScrapHeap, (unsigned long long)newCapacity * sizeof(BSTScatterTableEntry), 16);
-    uiSize = newCapacity;
-    uiFree = newCapacity;
+    BSTScatterTableEntry* newEntries = (BSTScatterTableEntry*)ScrapHeap_Allocate(pThreadScrapHeap, (unsigned long long)uinewsize * sizeof(BSTScatterTableEntry), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCapacity;
+    uiLastFree = uinewsize;
     if (newEntries) {
-        for (unsigned int i = newCapacity; i; --i) {
+        for (unsigned int i = uinewsize; i; --i) {
             newEntries->pNext = 0;
             ++newEntries;
         }
     }
 
-    if (oldEntries) {
-        BSTScatterTableEntry* entry = oldEntries;
+    if (poldTable) {
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize) {
             --uioldsize;
-            if (entry->pNext) {
+            if (pentry->pNext) {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9(pTable, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9(pTable, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData
@@ -203,30 +203,30 @@ template <class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
-    Entry* oldEntries = allocator.entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
-    Entry* newEntries = static_cast<Entry*>(allocator.heap->Allocate(newCapacity * sizeof(Entry), 16));
-    this->capacity = newCapacity;
-    this->free = newCapacity;
-    this->lastFree = newCapacity;
+    Entry* poldTable = allocator.entries;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
+    Entry* newEntries = static_cast<Entry*>(allocator.heap->Allocate(uinewsize * sizeof(Entry), 16));
+    this->capacity = uinewsize;
+    this->free = uinewsize;
+    this->lastFree = uinewsize;
     allocator.entries = newEntries;
     if (newEntries) {
-        for (uint32_t i = newCapacity; i; --i) {
+        for (uint32_t i = uinewsize; i; --i) {
             newEntries->next = 0;
             ++newEntries;
         }
     }
-    if (oldEntries) {
-        Entry* entry = oldEntries;
+    if (poldTable) {
+        Entry* pentry = poldTable;
         uint32_t uioldsize = oldCapacity;
         while (uioldsize) {
             --uioldsize;
-            if (entry->next) {
-                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+            if (pentry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(pentry->key), pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        allocator.heap->Deallocate(oldEntries);
+        allocator.heap->Deallocate(poldTable);
     }
 }
 
@@ -271,33 +271,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_SavedLayerGeneratorData()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry* data = (BSTScatterTableEntry*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry* data = (BSTScatterTableEntry*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_10(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_10(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedLayerGeneratorData
@@ -335,34 +335,34 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry* oldEntries = pTable;
-    uint32_t newCap = uioldsize ? uioldsize * 2 : 8;
-    BSTScatterTableEntry* newEntries = AllocEntries(pThreadScrapHeap, newCap);
-    uiSize = newCap;
-    uiFree = newCap;
+    BSTScatterTableEntry* poldTable = pTable;
+    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
+    BSTScatterTableEntry* newEntries = AllocEntries(pThreadScrapHeap, uinewsize);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCap;
-    if (newEntries != NULL && newCap != 0) {
+    uiLastFree = uinewsize;
+    if (newEntries != NULL && uinewsize != 0) {
         BSTScatterTableEntry* p = newEntries;
-        uint32_t n = newCap;
+        uint32_t n = uinewsize;
         do {
             p->pNext = NULL;
             ++p;
             --n;
         } while (n != 0);
     }
-    if (oldEntries != NULL) {
-        BSTScatterTableEntry* cur = oldEntries;
+    if (poldTable != NULL) {
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize != 0) {
             --uioldsize;
-            if (cur->pNext != NULL) {
+            if (pentry->pNext != NULL) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_uint64(&h, cur->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_11(this, pTable, h, cur);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_11(this, pTable, h, pentry);
             }
-            ++cur;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedLookAtModifierData
@@ -397,33 +397,33 @@ struct BSTScatterTableBase
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_SavedManualSelectorGeneratorData()
 {
     unsigned int uioldsize = uiSize;
-    BSTScatterTableEntry* oldEntries = pTable;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    BSTScatterTableEntry* poldTable = pTable;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* newEntries = (BSTScatterTableEntry*)ScrapHeap_Allocate(pThreadScrapHeap, (unsigned long long)newCapacity * sizeof(BSTScatterTableEntry), 16);
-    uiSize = newCapacity;
-    uiFree = newCapacity;
+    BSTScatterTableEntry* newEntries = (BSTScatterTableEntry*)ScrapHeap_Allocate(pThreadScrapHeap, (unsigned long long)uinewsize * sizeof(BSTScatterTableEntry), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCapacity;
+    uiLastFree = uinewsize;
     if (newEntries) {
-        for (unsigned int i = newCapacity; i; --i) {
+        for (unsigned int i = uinewsize; i; --i) {
             newEntries->pNext = 0;
             ++newEntries;
         }
     }
 
-    if (oldEntries) {
-        BSTScatterTableEntry* entry = oldEntries;
+    if (poldTable) {
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize) {
             --uioldsize;
-            if (entry->pNext) {
+            if (pentry->pNext) {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_12(pTable, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_12(pTable, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedManualSelectorGeneratorData
@@ -461,34 +461,34 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry* oldEntries = pTable;
-    uint32_t newCap = uioldsize ? uioldsize * 2 : 8;
-    BSTScatterTableEntry* newEntries = AllocEntries(pThreadScrapHeap, newCap);
-    uiSize = newCap;
-    uiFree = newCap;
+    BSTScatterTableEntry* poldTable = pTable;
+    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
+    BSTScatterTableEntry* newEntries = AllocEntries(pThreadScrapHeap, uinewsize);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCap;
-    if (newEntries != NULL && newCap != 0) {
+    uiLastFree = uinewsize;
+    if (newEntries != NULL && uinewsize != 0) {
         BSTScatterTableEntry* p = newEntries;
-        uint32_t n = newCap;
+        uint32_t n = uinewsize;
         do {
             p->pNext = NULL;
             ++p;
             --n;
         } while (n != 0);
     }
-    if (oldEntries != NULL) {
-        BSTScatterTableEntry* cur = oldEntries;
+    if (poldTable != NULL) {
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize != 0) {
             --uioldsize;
-            if (cur->pNext != NULL) {
+            if (pentry->pNext != NULL) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_uint64(&h, cur->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_13(this, pTable, h, cur);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_13(this, pTable, h, pentry);
             }
-            ++cur;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedPoseMatchingGenData
@@ -526,34 +526,34 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry* oldEntries = pTable;
-    uint32_t newCap = uioldsize ? uioldsize * 2 : 8;
-    BSTScatterTableEntry* newEntries = AllocEntries(pThreadScrapHeap, newCap);
-    uiSize = newCap;
-    uiFree = newCap;
+    BSTScatterTableEntry* poldTable = pTable;
+    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
+    BSTScatterTableEntry* newEntries = AllocEntries(pThreadScrapHeap, uinewsize);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCap;
-    if (newEntries != NULL && newCap != 0) {
+    uiLastFree = uinewsize;
+    if (newEntries != NULL && uinewsize != 0) {
         BSTScatterTableEntry* p = newEntries;
-        uint32_t n = newCap;
+        uint32_t n = uinewsize;
         do {
             p->pNext = NULL;
             ++p;
             --n;
         } while (n != 0);
     }
-    if (oldEntries != NULL) {
-        BSTScatterTableEntry* cur = oldEntries;
+    if (poldTable != NULL) {
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize != 0) {
             --uioldsize;
-            if (cur->pNext != NULL) {
+            if (pentry->pNext != NULL) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_uint64(&h, cur->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_14(this, pTable, h, cur);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_14(this, pTable, h, pentry);
             }
-            ++cur;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedStateMachineData
@@ -589,35 +589,35 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_
 void BSTScatterTableBase_Rehash_SavedSyncClipGenData(BSTScatterTableBase* table)
 {
     uint32_t oldCapacity = table->uiSize;
-    BSTScatterTableEntry* oldEntries = table->pTable;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
-    BSTScatterTableEntry* newEntries = (BSTScatterTableEntry*)ScrapHeap_Allocate(table->pThreadScrapHeap, (uint64_t)newCapacity * sizeof(BSTScatterTableEntry), 16);
-    table->uiSize = newCapacity;
-    table->uiFree = newCapacity;
-    table->uiLastFree = newCapacity;
+    BSTScatterTableEntry* poldTable = table->pTable;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
+    BSTScatterTableEntry* newEntries = (BSTScatterTableEntry*)ScrapHeap_Allocate(table->pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry), 16);
+    table->uiSize = uinewsize;
+    table->uiFree = uinewsize;
+    table->uiLastFree = uinewsize;
     table->pTable = newEntries;
     if (newEntries)
     {
         BSTScatterTableEntry* p = newEntries;
-        for (uint32_t n = newCapacity; n != 0; n--, p++)
+        for (uint32_t n = uinewsize; n != 0; n--, p++)
             p->pNext = 0;
     }
-    if (oldEntries)
+    if (poldTable)
     {
-        BSTScatterTableEntry* it = oldEntries;
+        BSTScatterTableEntry* pentry = poldTable;
         uint32_t uioldsize = oldCapacity;
         while (uioldsize != 0)
         {
             uioldsize--;
-            if (it->pNext)
+            if (pentry->pNext)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)it->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_15(table, table->pTable, hash, it);
+                BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_15(table, table->pTable, hash, pentry);
             }
-            it++;
+            pentry++;
         }
-        ScrapHeap_Deallocate(table->pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedSyncClipGenData
@@ -657,29 +657,29 @@ struct BSTScatterTableBase
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_SavedTweenerModifierData()
 {
 	uint32_t oldCapacity = uiSize;
-	BSTScatterTableEntry* oldEntries = pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
-	BSTScatterTableEntry* fresh = static_cast<BSTScatterTableEntry*>(pThreadScrapHeap->ScrapHeap_Allocate(static_cast<uint64_t>(newCapacity) * sizeof(BSTScatterTableEntry), 0x10));
-	uiSize = newCapacity;
-	uiFree = newCapacity;
-	uiLastFree = newCapacity;
+	BSTScatterTableEntry* poldTable = pTable;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
+	BSTScatterTableEntry* fresh = static_cast<BSTScatterTableEntry*>(pThreadScrapHeap->ScrapHeap_Allocate(static_cast<uint64_t>(uinewsize) * sizeof(BSTScatterTableEntry), 0x10));
+	uiSize = uinewsize;
+	uiFree = uinewsize;
+	uiLastFree = uinewsize;
 	pTable = fresh;
 	if (fresh) {
 		BSTScatterTableEntry* entry = fresh;
-		for (uint32_t n = newCapacity; n; --n, ++entry)
+		for (uint32_t n = uinewsize; n; --n, ++entry)
 			entry->pNext = 0;
 	}
-	if (oldEntries) {
-		BSTScatterTableEntry* entry = oldEntries;
-		for (uint32_t n = oldCapacity; n; ++entry) {
-			--n;
+	if (poldTable) {
+		BSTScatterTableEntry* entry = poldTable;
+		for (uint32_t uioldsize = oldCapacity; uioldsize; ++entry) {
+			--uioldsize;
 			if (entry->pNext) {
 				uint32_t hash;
 				BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
 				BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_16(pTable, hash, entry);
 			}
 		}
-		pThreadScrapHeap->ScrapHeap_Deallocate(oldEntries);
+		pThreadScrapHeap->ScrapHeap_Deallocate(poldTable);
 	}
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedTweenerModifierData
@@ -716,33 +716,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllocator()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_BSFixedString_bool* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_BSFixedString_bool* data = (BSTScatterTableEntry_BSFixedString_bool*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BSFixedString_bool), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_BSFixedString_bool* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_BSFixedString_bool* data = (BSTScatterTableEntry_BSFixedString_bool*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_bool), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_BSFixedString_bool* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_BSFixedString_bool* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_BSFixedString_bool* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllocator
@@ -1073,7 +1073,7 @@ void BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
 {
     typedef BShkbAnimationGraph::PushedSpeedContourInfo Element;
     const unsigned int remaining = size - aiIndex - aiHowMany;
-    const unsigned int moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned int iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     Element* item = static_cast<Element*>(buffer()) + aiIndex;
     if (aiHowMany) {
         size_t count = aiHowMany;
@@ -1082,8 +1082,8 @@ void BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
             ++item;
         } while (--count);
     }
-    const unsigned int source = size - moved;
-    MoveItems(buffer(), aiIndex, source, moved, sizeof(Element));
+    const unsigned int source = size - iitemsToMove;
+    MoveItems(buffer(), aiIndex, source, iitemsToMove, sizeof(Element));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourInfo_BSTSmallArrayHeapAllocator_24_uint
@@ -1950,10 +1950,10 @@ char* Queue::BSTObjectArena_Reserve_BSTTuple_BSFixedString()
         if (!pCurrHeadPos)
             pCurrHeadPos = chunk;
     }
-    char* item = pCurrAddPos;
+    char* presult = pCurrAddPos;
     ++Size;
-    pCurrAddPos = item + 0x10;
-    return item;
+    pCurrAddPos = presult + 0x10;
+    return presult;
 }
 
 // @f4 0x1416453a0  bsanimation/BShkbAnimationGraph.cpp:3451

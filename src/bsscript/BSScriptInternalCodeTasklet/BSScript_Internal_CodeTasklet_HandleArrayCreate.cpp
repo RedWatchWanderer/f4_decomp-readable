@@ -346,11 +346,11 @@ void BSScript::Internal::CodeTasklet::HandleArrayCreate(BSBitReader& arArgStream
     ScrapTop top;
     ScrapBot bot;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(top.args.destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(top.args.arraySizeArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(top.args.destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(top.args.arraySizeArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
 
     top.arraySizeVar.InitZero();
-    if (!bRead || !ConvertArgument(top.args.arraySizeArg, top.arraySizeVar))
+    if (!bargsValid || !ConvertArgument(top.args.arraySizeArg, top.arraySizeVar))
         return;
 
     bot.intType.Init(TypeInfo::kInt);
@@ -359,7 +359,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayCreate(BSBitReader& arArgStream
         return;
     }
 
-    uint32_t uiArraySize;
+    uint32_t iarrayLength;
     if (top.arraySizeVar.VarType.GetRawType() == TypeInfo::kInt) {
         int iSize = static_cast<int>(top.arraySizeVar.uiValue);
         if (iSize < 0) {
@@ -370,36 +370,36 @@ void BSScript::Internal::CodeTasklet::HandleArrayCreate(BSBitReader& arArgStream
             POST_ERR_SIZE_142773E80(bot.kMsg3, bot.kCap3, BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_vftable, iSize);
             return;
         }
-        uiArraySize = static_cast<uint32_t>(iSize);
+        iarrayLength = static_cast<uint32_t>(iSize);
     } else {
-        uiArraySize = 0;
+        iarrayLength = 0;
     }
 
     bot.ptargetVar = 0;
     bool bisSelf;
     bool bisState;
     TypeInfo arrayType;
-    bool bSet = GetVarForArgument(top.args.destArg, bisSelf, bisState, bot.ptargetVar);
+    bool bsuccess = GetVarForArgument(top.args.destArg, bisSelf, bisState, bot.ptargetVar);
     top.newArrayVar.InitZero();
-    if (bSet) {
+    if (bsuccess) {
         if (bot.ptargetVar != 0) {
             arrayType = bot.ptargetVar->VarType;
             uint32_t uiRaw = arrayType.rawType32;
             if ((uiRaw - 0xb) <= 6 || (uiRaw >= 0x12 && (uiRaw & 1))) {
                 ::BSTSmartPointer<Array> pnewArray;
-                if (rkVM->CreateArray(arrayType, uiArraySize, pnewArray) && pnewArray.pPtr != 0) {
-                    bSet = true;
+                if (rkVM->CreateArray(arrayType, iarrayLength, pnewArray) && pnewArray.pPtr != 0) {
+                    bsuccess = true;
                     top.newArrayVar.AssignTypeAndClear(arrayType, bot.kTemp);
                     top.newArrayVar.FromArray(pnewArray);
                 } else {
-                    bSet = false;
+                    bsuccess = false;
                 }
             } else {
                 POST_ERR_THIS_142773E80(bot.kMsg4, bot.pCap4, BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_vftable);
-                bSet = false;
+                bsuccess = false;
             }
         }
-        if (bSet) {
+        if (bsuccess) {
             bot.sf3.Init();
             bot.sf2.Init();
             bot.sf1.Init();

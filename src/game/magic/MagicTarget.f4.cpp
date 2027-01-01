@@ -343,8 +343,8 @@ private:
 // src: PC_PDB_2019 0x140c6c7d0
 void MagicTarget::UpdateTarget(float afSecondsElapsed) {
     if (IsActorNoThrow()) {
-        Actor* actor = (Actor*)((char*)this - 0x110);
-        if (!actor || !actor->pCurrentProcess)
+        Actor* pactor = (Actor*)((char*)this - 0x110);
+        if (!pactor || !pactor->pCurrentProcess)
             return;
     }
     ucFlags |= ::MagicTarget::MTF_UPDATING;
@@ -1711,11 +1711,11 @@ namespace {
 bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
 {
     bool bResult = false;
-    float fMagnitude;
+    float fresistance;
     if (arData.pSpell->ShouldAdjustEffects())
-        fMagnitude = CheckResistance(arData.pSpell, arData.pEffectItem, arData.pSource);
+        fresistance = CheckResistance(arData.pSpell, arData.pEffectItem, arData.pSource);
     else
-        fMagnitude = 1.0f;
+        fresistance = 1.0f;
 
     ActiveEffectFactory::CheckTargetArgs args;
     args.pTarget = this;
@@ -1726,7 +1726,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     args.fMagnitude = arData.fMagnitude;
     args.bDualCast = arData.bDualCast;
 
-    if (!arData.CheckAddEffect(args, fMagnitude))
+    if (!arData.CheckAddEffect(args, fresistance))
         goto fail;
 
     EffectItem* pUsageEffect = arData.pSpell->GetUsageMonitorEffect();
@@ -1771,7 +1771,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     if (!bWorn && (arData.pSpell->GetCastingType() == ::MagicSystem::CONCENTRATION || (arData.pSpell->GetSpellType() == ::MagicSystem::ENCHANTMENT && (arData.pSpell->GetData()->unknown004 & 4)))) {
         ResetElapsedTimeMatchingEffects visitor;
         visitor.pData = &arData;
-        visitor.fMagnitude = fMagnitude;
+        visitor.fMagnitude = fresistance;
         visitor.bFound = false;
         ActiveEffectList* pList = GetActiveEffectList();
         if (pList) {
@@ -1805,7 +1805,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     if (arData.pCallback)
         arData.pCallback->ModifyActiveEffect(pEffect);
     pEffect->pTarget = pTarget;
-    pEffect->Adjust(fMagnitude, false);
+    pEffect->Adjust(fresistance, false);
     pEffect->AdjustForPerks(arData.pCaster, this);
 
     EffectSetting* pEffectSetting = pEffect->QEffectSetting();

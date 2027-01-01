@@ -803,11 +803,11 @@ BSPointerHandle<Actor> CombatTargetSelectorStandard::FindBestTarget() const
             CombatTargetSelectorData data(spattacker, pCombatController);
             for (uint32_t i = 0; i < uiCount; ++i)
             {
-                const CombatTarget* pTarget = &pGroup->TargetArray[i];
-                float fScore = CalculateTargetScore(spattacker, pTarget, data);
+                const CombatTarget* pcombatTarget = &pGroup->TargetArray[i];
+                float fScore = CalculateTargetScore(spattacker, pcombatTarget, data);
                 if (fScore > fBestScore)
                 {
-                    hBestTarget = pTarget->hTarget;
+                    hBestTarget = pcombatTarget->hTarget;
                     fBestScore = fScore;
                 }
             }
@@ -1108,13 +1108,13 @@ ActorHandle CombatTargetSelectorRandom::PickRandomTarget() const {
   CombatHandlePtr_Actor spattacker(ActorSource(pCombatController->spCachedAttacker,
                                   pCombatController->hAttacker));
   ActorHandle target(hTarget);
-  CombatGroup *pgroup = pCombatController->pCombatGroup;
-  unsigned count = pgroup->TargetArray.iSize;
+  CombatGroup *pcombatGroup = pCombatController->pCombatGroup;
+  unsigned count = pcombatGroup->TargetArray.iSize;
   unsigned tries = count > 4 ? 4 : count;
   for (unsigned i = 0; i < tries; ++i) {
-    CombatTarget *ptarget = &pgroup->TargetArray[BSRandom::Int(0, count)];
-    if (IsValidTarget(spattacker.pObject, CombatHandlePtr<Actor>(ptarget->hTarget))) {
-      target = ptarget->hTarget;
+    CombatTarget *pcombatTarget = &pcombatGroup->TargetArray[BSRandom::Int(0, count)];
+    if (IsValidTarget(spattacker.pObject, CombatHandlePtr<Actor>(pcombatTarget->hTarget))) {
+      target = pcombatTarget->hTarget;
       break;
     }
   }

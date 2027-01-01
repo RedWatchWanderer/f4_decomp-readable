@@ -69,13 +69,13 @@ bool ViewCaster::IsCameraLookingAtTeammate(const Actor* apTeammate) const {
             bResult = TargetPositionIsWithinCommandCone(cameraPos, pheadNode->m_kWorld_m_Translate);
         }
 
-        NiAVObject* p2 = AIProcess_GetTorsoNode(apTeammate->pCurrentProcess);
-        bool tryTorsoNode = p2 &&
+        NiAVObject* ptorsoNode = AIProcess_GetTorsoNode(apTeammate->pCurrentProcess);
+        bool tryTorsoNode = ptorsoNode &&
             ActorUtils::IsRobot(*apTeammate) &&
             (!pheadNode || pPlayer->CloseEnoughForPlayerToActivate(apTeammate));
 
         if (!bResult && tryTorsoNode) {
-            bResult = TargetPositionIsWithinCommandCone(cameraPos, p2->m_kWorld_m_Translate);
+            bResult = TargetPositionIsWithinCommandCone(cameraPos, ptorsoNode->m_kWorld_m_Translate);
         }
 
         if (!pheadNode && !tryTorsoNode) {

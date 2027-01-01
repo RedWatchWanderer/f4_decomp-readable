@@ -470,29 +470,29 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 void GameScript_mem_Quest_SetObjectiveDisplayed(IVirtualMachine* apVM, uint32_t auiStackID, TESQuest* apSelf, uint32_t arg1, bool arg2, bool arg3)
 {
-    BGSQuestObjective* objective = TESQuest_GetObjective(apSelf, arg1);
-    if (objective) {
+    BGSQuestObjective* pobjective = TESQuest_GetObjective(apSelf, arg1);
+    if (pobjective) {
         uint8_t f = (uint8_t)(apSelf->flagsF4 >> (uint8_t)1);
         if ((uint8_t)(f & (uint8_t)1)) return;
         if (arg2) {
-            uint8_t type = objective->cState;
+            uint8_t type = pobjective->cState;
             uint32_t adj = type - 1;
             if ((adj & 0xf9) != 0 || type == 7 || arg3)
-                BGSQuestObjective_SetState(objective, QOS_DISPLAYED);
+                BGSQuestObjective_SetState(pobjective, QOS_DISPLAYED);
 
         } else {
-            BGSQuestObjective_SetState(objective, QOS_DORMANT);
+            BGSQuestObjective_SetState(pobjective, QOS_DORMANT);
         }
         uint32_t expected = apSelf->iFormID;
         if (GameScript_GetQuestFormIDToTrack(apVM) != expected)
             return;
-        char buffer[0x400];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), "Objective %u %s", arg1, arg2 ? "displayed" : "not displayed");
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
+        char sbuffer[0x400];
+        BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "Objective %u %s", arg1, arg2 ? "displayed" : "not displayed");
+        GameScript_LogFormError_TESForm(apSelf, sbuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
     } else {
-        char buffer[0x104];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), "unknown quest objective %u", arg1);
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        char serrorBuffer[0x104];
+        BSsprintf_char_uint64(serrorBuffer, sizeof(serrorBuffer), "unknown quest objective %u", arg1);
+        GameScript_LogFormError_TESForm(apSelf, serrorBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_Quest_SetObjectiveDisplayed
@@ -520,31 +520,31 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t auiStackID, TESQuest* apSelf, uint32_t arg1, bool arg2)
 {
-    BGSQuestObjective* objective = TESQuest_GetObjective(apSelf, arg1);
-    if (objective) {
+    BGSQuestObjective* pobjective = TESQuest_GetObjective(apSelf, arg1);
+    if (pobjective) {
         uint8_t f = (uint8_t)(apSelf->flagsF4 >> (uint8_t)1);
         if ((uint8_t)(f & (uint8_t)1)) return;
         if (arg2) {
-            uint8_t state = objective->cState;
+            uint8_t state = pobjective->cState;
             if (!((uint8_t)(state - 2) <= 3)) {
             bool one = (1 == state);
             if (one == false) one = (bool)(0);
-            BGSQuestObjective_SetState(objective, one ? QOS_FAILED_DISPLAYED : QOS_FAILED);
+            BGSQuestObjective_SetState(pobjective, one ? QOS_FAILED_DISPLAYED : QOS_FAILED);
 
             }
         } else {
-            BGSQuestObjective_SetState(objective, QOS_DORMANT);
+            BGSQuestObjective_SetState(pobjective, QOS_DORMANT);
         }
         uint32_t expected = apSelf->iFormID;
         if (GameScript_GetQuestFormIDToTrack(apVM) != expected)
             return;
-        char buffer[0x400];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), "Objective %u %s", arg1, arg2 ? "failed" : "not failed");
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
+        char sbuffer[0x400];
+        BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "Objective %u %s", arg1, arg2 ? "failed" : "not failed");
+        GameScript_LogFormError_TESForm(apSelf, sbuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
     } else {
-        char buffer[0x104];
-        BSsprintf_char_uint64(buffer, sizeof(buffer), "unknown quest objective %u", arg1);
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        char serrorBuffer[0x104];
+        BSsprintf_char_uint64(serrorBuffer, sizeof(serrorBuffer), "unknown quest objective %u", arg1);
+        GameScript_LogFormError_TESForm(apSelf, serrorBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_Quest_SetObjectiveFailed
@@ -1591,9 +1591,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSBaseAlias(const void* form, IVi
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         BSTSmartPointer_BSScript_Object pnewObj;
         pnewObj.pPtr = NULL;
-        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa0, form);
+        uint64_t hobjHandle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa0, form);
         const char* className = BSFixedString_QString(&typeInfo->sName);
-        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+        if (!arVM->FindBoundObject(hobjHandle, className, false, pnewObj, false)
             && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_BGSBaseAlias(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
@@ -1714,16 +1714,16 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 void BSScript_Internal_BindCObject_BGSBaseAlias(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
-    int id = 0;
+    int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0xa0, akCObj);
-        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
@@ -2657,9 +2657,9 @@ Item* BSScript_TypeTraits_TESQuest_ExtractFromVariable(ItemSource* source, void*
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings_2(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item);
+    Item* self = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -2684,9 +2684,9 @@ typedef void (*NativeFunction14144c0b0)(void* vm, uint32_t stackID, void* object
 bool CallNativeFunction_14144c0b0(void* arSelf, NativeFunction14144c0b0 apStub, uint32_t p1, bool p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2);
+    void* self = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -2725,9 +2725,9 @@ typedef void (*NativeFunction14144c1b0)(void* vm, uint32_t stackID, void* object
 bool CallNativeFunction_14144c1b0(void* arSelf, NativeFunction14144c1b0 apStub, uint32_t p1, bool p2, bool p3, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2, p3);
+    void* self = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -2827,9 +2827,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBi
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_TESQuest_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());

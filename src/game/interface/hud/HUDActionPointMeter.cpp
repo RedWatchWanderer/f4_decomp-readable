@@ -324,8 +324,8 @@ extern void HUDMeter_SetPercent(ActionPointMeter*, bool);
 
 void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
 {
-    bool visible = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= 100.0f);
-    HUDMeter_SetPercent(meter, visible);
+    bool shouldShowMeter = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= 100.0f);
+    HUDMeter_SetPercent(meter, shouldShowMeter);
 }
 
 // @f4 0x140a03a70  game/interface/hud/HUDActionPointMeter.cpp:87
@@ -1855,15 +1855,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_MeleeAttackJustReleasedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_MeleeAttackJustReleasedEvent
 
@@ -1878,15 +1878,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_ShowingWideSubtitleEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ShowingWideSubtitleEvent
 
@@ -1923,15 +1923,15 @@ uint32_t BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Ad
     arFunctor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     arFunctor.allocator = this_;
     uint32_t uiAllocSize = this_->capacity;
-    uint32_t index = this_->AddUninitialized(
+    uint32_t iindex = this_->AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(arFunctor), uiAllocSize, 8);
-    if (index != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         BSTEventSink<ShowingWideSubtitleEvent>** slot =
-            reinterpret_cast<BSTEventSink<ShowingWideSubtitleEvent>**>(this_->data) + index;
+            reinterpret_cast<BSTEventSink<ShowingWideSubtitleEvent>**>(this_->data) + iindex;
         if (slot != nullptr)
             *slot = *aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Add
 
@@ -1951,9 +1951,9 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add(KeywordPointerAr
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x140a05700  bscore/BSTArray.inl:731

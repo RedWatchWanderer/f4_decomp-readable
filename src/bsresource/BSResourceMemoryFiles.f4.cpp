@@ -209,7 +209,7 @@ bool MemoryFileLocation::Install(
     const ID& arID,
     const BSFixedString& arName,
     const BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arspSource) {
-    bool bRet = false;
+    bool bresult = false;
     uint64_t uiTotalSize = arspSource->uiTotalSize;
     if (uiTotalSize) {
         MemoryFileBuffer* pBuffer = MkBuffer(uiTotalSize, arName);
@@ -221,14 +221,14 @@ bool MemoryFileLocation::Install(
         if (arspSource->DoSeek(0, 0, uiread) == 0 && (arspSource->uiFlags & 1) == 0 &&
             arspSource->DoRead(pBuffer->GetData(), uiTotalSize, uiread) == 0) {
             BSAutoWriteLock kLockGuard(MapProtect);
-            bRet = kTable.SetAt(arID, spbuffer);
+            bresult = kTable.SetAt(arID, spbuffer);
         }
         if (pBuffer && pBuffer->DecRef() == 0) {
             pBuffer->~MemoryFileBuffer();
             MemoryManager::Instance().Deallocate(pBuffer, false);
         }
     }
-    return bRet;
+    return bresult;
 }
 
 } // namespace BSResource
@@ -592,16 +592,16 @@ BSResource::ErrorCode BSResource::MemoryFileLocation::CreateStream(
     const BSResource::ID& arID,
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspStream)
 {
-    BSTSmartPointer<MemoryFileBuffer, BSTSmartPointerIntrusiveRefCount> spBuffer;
+    BSTSmartPointer<MemoryFileBuffer, BSTSmartPointerIntrusiveRefCount> spbuffer;
     ErrorCode eResult = E_NOT_EXIST;
     bool bFound;
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(MapProtect);
-        bFound = BufferMap.GetAt(arID, spBuffer);
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(MapProtect);
+        bFound = BufferMap.GetAt(arID, spbuffer);
     }
     if (bFound)
     {
-        arspStream = new MemoryFileStream(spBuffer.pPtr);
+        arspStream = new MemoryFileStream(spbuffer.pPtr);
         eResult = E_NONE;
     }
     return eResult;

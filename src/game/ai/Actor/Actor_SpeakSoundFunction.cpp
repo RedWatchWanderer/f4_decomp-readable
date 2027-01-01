@@ -263,9 +263,9 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
     }
 
     MemoryContext context;
-    float time = 0.f, lipDuration = 0.f;
+    float fdelay = 0.f, fSoundDuration = 0.f;
     actor->uiMoreFlags &= ~2u;
-    bool player = actor == TESObjectREFR_pPlayerRefr;
+    bool bisPlayer = actor == TESObjectREFR_pPlayerRefr;
     bool forceVoice = (actor->uiMoreFlags >> 3) & 1;
     actor->fVoiceTimer = -1.f;
     actor->fVoiceLengthTotal = -1.f;
@@ -292,7 +292,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
     {
         apOutputModel = AIProcess_GetSoundOutPutModel(actor->pCurrentProcess);
         if (!apOutputModel)
-            apOutputModel = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().voiceModel[player ? 1 : 0];
+            apOutputModel = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().voiceModel[bisPlayer ? 1 : 0];
     }
     BGSScene *scene = reinterpret_cast<BGSScene *(*)(TESObjectREFR *)>(virtualTable(actor)[92])(actor);
     if (!BSAudioManager_QInstance().hasFlag(5) && (!scene || scene->hasFlag(4)))
@@ -302,7 +302,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
             bfailed = true;
             actor->fVoiceTimer = 1.f;
             reinterpret_cast<void (*)(TESObjectREFR *, bool)>(virtualTable(actor)[97])(actor, false);
-            time = -1.f;
+            fdelay = -1.f;
         }
         else
             bfailed = false;
@@ -336,26 +336,26 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
                 AIProcess_ClearLipAnim(actor->pCurrentProcess, actor);
             }
             else if (pending)
-                return time;
+                return fdelay;
         }
 
         unsigned useLip = 1;
         if (anim)
-            lipDuration = anim->iNumFrames * (1.f / 30.f);
+            fSoundDuration = anim->iNumFrames * (1.f / 30.f);
         unsigned priority = 0x80;
-        if (player)
+        if (bisPlayer)
             priority = 0x40;
         ResourceEntry *entry = *static_cast<ResourceEntry **>(AIProcess_GetLipAnimHandle(actor->pCurrentProcess));
         if (!entry || entry->NameID_uiExt != LipSynchAnimDB_LipVoiceID_uiExt)
             useLip = 0;
         SoundPath path(apSoundFile);
         BSResource::ID fileID(path.name);
-        unsigned usage = 0x10 | (static_cast<unsigned char>(useLip) ? 0x4000 : 0) | (player ? 0 : 0x80);
+        unsigned usage = 0x10 | (static_cast<unsigned char>(useLip) ? 0x4000 : 0) | (bisPlayer ? 0 : 0x80);
         BSAudioManager_GetSoundHandleByFile(&BSAudioManager_QInstance(), aSoundHand, &fileID, usage, static_cast<unsigned char>(priority),
                       apSoundFile);
         BSSoundHandle_SetOutputModel(&aSoundHand, apOutputModel ? apOutputModel->getModel() : 0);
         TESAudio_CategorizeVoice(*actor, aSoundHand, scene, greeting ? greeting->pTopic : 0, apOutputModel);
-        NiAVObject *node = player                   ? PlayerCharacter_GetVoiceFollowNode(pPlayer_2)
+        NiAVObject *node = bisPlayer                   ? PlayerCharacter_GetVoiceFollowNode(pPlayer_2)
                            : actor->pCurrentProcess ? AIProcess_GetHeadNode(actor->pCurrentProcess)
                                                     : 0;
         BSSoundHandle_SetObjectToFollow(&aSoundHand, node ? node : get3D(actor));
@@ -364,14 +364,14 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
         if (anim)
         {
             BSSoundHandle_Play(&aSoundHand);
-            time = BSFaceGenAnimationData_GetSpeechDelay();
-            actor->fVoiceLengthTotal = time;
-            if (lipDuration > 0.f)
-                time += lipDuration;
+            fdelay = BSFaceGenAnimationData_GetSpeechDelay();
+            actor->fVoiceLengthTotal = fdelay;
+            if (fSoundDuration > 0.f)
+                fdelay += fSoundDuration;
             else if (BSSoundHandle_GetDuration(&aSoundHand))
-                time += float(BSSoundHandle_GetDuration(&aSoundHand)) * .001f;
+                fdelay += float(BSSoundHandle_GetDuration(&aSoundHand)) * .001f;
             else
-                time += float(aiStringLength) * fAIDefaultSpeechMult_uValue_str;
+                fdelay += float(aiStringLength) * fAIDefaultSpeechMult_uValue_str;
             ResourceEntry **handle = static_cast<ResourceEntry **>(AIProcess_GetLipAnimHandle(actor->pCurrentProcess));
             if (*handle)
             {
@@ -386,7 +386,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
         else
         {
             BSSoundHandle_PlayAfter(&aSoundHand, 1);
-            time = float(aiStringLength) * fAIDefaultSpeechMult_uValue_str;
+            fdelay = float(aiStringLength) * fAIDefaultSpeechMult_uValue_str;
         }
 
         if (isTalkingToPlayer(*actor))
@@ -411,7 +411,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
             }
         }
         if (failedInMenu)
-            time = -1.f;
+            fdelay = -1.f;
     }
-    return time;
+    return fdelay;
 }

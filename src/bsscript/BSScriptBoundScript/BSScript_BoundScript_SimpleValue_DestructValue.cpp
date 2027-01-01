@@ -72,10 +72,10 @@ void BSScript::BoundScript::SimpleValue::DestructValue()
     else if (eType == 7)
     {
         unsigned int uiCount = static_cast<unsigned int>(data[0]);
-        StructMember* pMembers = reinterpret_cast<StructMember*>(data[1]);
+        StructMember* pelements = reinterpret_cast<StructMember*>(data[1]);
         for (unsigned int i = 0; i < uiCount; ++i)
-            pMembers[i].~StructMember();
-        delete[] pMembers;
+            pelements[i].~StructMember();
+        delete[] pelements;
     }
     else if (eType >= 11 && eType <= 17)
     {

@@ -178,8 +178,8 @@ void NiPSysRadialFieldModifier::UpdateNoAttenuationNoDirNoDist(float fTime, NiPS
     const float fMagnitude = m_fMagnitude;
     for (unsigned short us = 0; us < pkData->m_usActive; us++)
     {
-        NiParticleInfo& kInfo = pkData->m_pkParticleInfo[us];
-        const float fDelta = fTime - kInfo.m_fLastUpdate;
+        NiParticleInfo& pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        const float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (fDelta >= 0.0f && fDelta != 0.0f)
         {
             XMFLOAT3 kPush(apVerts->x - kRadialToPSys.m_Translate.x, apVerts->y - kRadialToPSys.m_Translate.y,
@@ -188,9 +188,9 @@ void NiPSysRadialFieldModifier::UpdateNoAttenuationNoDirNoDist(float fTime, NiPS
             kPush.x *= fStrength;
             kPush.y *= fStrength;
             kPush.z *= fStrength;
-            kInfo.m_kVelocity.x += kPush.x;
-            kInfo.m_kVelocity.y += kPush.y;
-            kInfo.m_kVelocity.z += kPush.z;
+            pkCurrentParticle.m_kVelocity.x += kPush.x;
+            pkCurrentParticle.m_kVelocity.y += kPush.y;
+            pkCurrentParticle.m_kVelocity.z += kPush.z;
             ++apVerts;
         }
     }

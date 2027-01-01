@@ -337,12 +337,12 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
     }
     case ProjectileTypeIs: {
       unsigned type = 0;
-      TESObjectWEAP *weapon = spvatsCommand->hitData.Weapon.GetObject();
-      if (spvatsCommand->eAction == 4 && weapon &&
-          weapon->WeaponData.eType >= 7 && weapon->WeaponData.eType <= 9) {
+      TESObjectWEAP *pweapon = spvatsCommand->hitData.Weapon.GetObject();
+      if (spvatsCommand->eAction == 4 && pweapon &&
+          pweapon->WeaponData.eType >= 7 && pweapon->WeaponData.eType <= 9) {
         TESAmmo *ammo = Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
         if (ammo) {
-          BGSProjectile *projectile = weapon->GetProjectile(
+          BGSProjectile *projectile = pweapon->GetProjectile(
               ammo, spvatsCommand->hitData.Weapon.GetInstanceData());
           if (projectile) {
             if (projectile->Data.pVATSProjectile)

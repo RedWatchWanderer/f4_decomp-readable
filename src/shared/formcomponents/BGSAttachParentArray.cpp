@@ -751,29 +751,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1065,13 +1065,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttachParentArray(
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -1085,22 +1085,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttachParentArray(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1424,14 +1424,14 @@ struct ScrapArray {
 uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSAttachParentArray(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSAttachParentArray
 
@@ -1591,26 +1591,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BGSAttachParentArray_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray_2
 
@@ -1820,15 +1820,15 @@ uint16_t BGSKeyword_GetIndexForTypedKeyword(const BGSKeyword* keyword, int32_t c
 
 void BGSTypedKeywordValue_2_Load_uint(BGSTypedKeywordValue* keywordIndex, uint32_t formId, SaveReader* apOwner)
 {
-    BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(formId));
-    uint32_t adjustedFormId = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(keyword));
+    BGSKeyword* pkeyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(formId));
+    uint32_t adjustedFormId = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pkeyword));
     if (formId && apOwner)
     {
         TESForm_AddCompileIndex(&adjustedFormId, TESForm_GetFile(apOwner, -1));
-        keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(adjustedFormId));
+        pkeyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(adjustedFormId));
     }
-    if (keyword)
-        keywordIndex->KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::AttachPoint);
+    if (pkeyword)
+        keywordIndex->KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(pkeyword, BGSKeyword::AttachPoint);
 }
 }   // namespace ns_BGSTypedKeywordValue_2_Load_uint
 
@@ -2056,24 +2056,24 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* t
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

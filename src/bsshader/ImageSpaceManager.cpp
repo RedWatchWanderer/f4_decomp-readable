@@ -537,7 +537,7 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTa
                                      ImageSpaceEffectParam* apParam) {
     TlsGuard guard;
 
-    ImageSpaceEffect* pEffect = pEffectList.m_pBase[(unsigned int)aiEffect];
+    ImageSpaceEffect* peffect = pEffectList.m_pBase[(unsigned int)aiEffect];
 
     __declspec(align(8)) unsigned char destStorage[0x28];
     ImageSpaceTexture& dest = reinterpret_cast<ImageSpaceTexture&>(destStorage);
@@ -550,17 +550,17 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTa
     dest.AcquiredTarget = false;
     ImageSpaceTexture_SetTextureRenderTarget(&dest, aiDestTarget);
 
-    if (pEffect) {
-        pEffect->SetTexture(0, &dest, (BSGraphics::TextureFilterMode)::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    if (peffect) {
+        peffect->SetTexture(0, &dest, (BSGraphics::TextureFilterMode)::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
 
         BSTriShape** shape = bEnablePartialRender
             ? &spPartialScreenTriShape
-            : ((pEffect->bUseDynamicResolution && BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)
+            : ((peffect->bUseDynamicResolution && BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)
                 ? &spDynamicScreenTriShape
                 : &spScreenTriShape);
 
-        pEffect->Render(*shape, apParam);
-        pEffect->SetTexture(0, nullptr, (BSGraphics::TextureFilterMode)::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        peffect->Render(*shape, apParam);
+        peffect->SetTexture(0, nullptr, (BSGraphics::TextureFilterMode)::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
 
     dest.~ImageSpaceTexture();
@@ -1878,12 +1878,12 @@ void ImageSpaceManager::InitGeometry()
                                                   nullptr, nullptr, nullptr, nullptr, nullptr);
 
     BSDynamicTriShape* pDynamicTriShape = this->spDynamicScreenTriShape->IsDynamicTriShape();
-    DynamicScreenVertex* pVertex = pDynamicTriShape->LockDynamicData();
-    pVertex->uiColor = 0;
-    pVertex->usPosZ = 0;
-    pVertex->usHalfU = DirectX_PackedVector_XMConvertFloatToHalf(BSGraphics_gRenderTargetManager_fDynamicHeightRatio * 2.0f);
-    pVertex->usHalfV = DirectX_PackedVector_XMConvertFloatToHalf(BSGraphics_gRenderTargetManager_fDynamicWidthRatio * 2.0f);
-    pVertex->usPad0A = 0;
+    DynamicScreenVertex* pdata = pDynamicTriShape->LockDynamicData();
+    pdata->uiColor = 0;
+    pdata->usPosZ = 0;
+    pdata->usHalfU = DirectX_PackedVector_XMConvertFloatToHalf(BSGraphics_gRenderTargetManager_fDynamicHeightRatio * 2.0f);
+    pdata->usHalfV = DirectX_PackedVector_XMConvertFloatToHalf(BSGraphics_gRenderTargetManager_fDynamicWidthRatio * 2.0f);
+    pdata->usPad0A = 0;
     pDynamicTriShape->UnlockDynamicData();
 
     etMemContextS = kTagScope.iSaved;
@@ -2194,11 +2194,11 @@ void ImageSpaceManager::UpdateLUTData(ImageSpaceLUTData& arDest, const ImageSpac
     {
         if (arDest.spTextureA[i])
         {
-            bool bFound = false;
-            for (unsigned int j = 0; j < 4 && !bFound; ++j)
+            bool bfound = false;
+            for (unsigned int j = 0; j < 4 && !bfound; ++j)
             {
-                bFound = arDest.pFilenameA[i] == arSource.pFilenameA[j];
-                if (bFound)
+                bfound = arDest.pFilenameA[i] == arSource.pFilenameA[j];
+                if (bfound)
                     pnitextures[j] = arDest.spTextureA[i];
             }
         }
@@ -2570,8 +2570,8 @@ ResourceEntry *Cache::Acquire<lambda_04bfb6497d934563e66aecccfb714ecd>(
       ResourceEntry **slots = static_cast<ResourceEntry **>(
           BSResource_DAP_Allocate(count * unsigned(sizeof(ResourceEntry *))));
       memset(slots, 0, size_t(count) * sizeof(*slots));
-      for (unsigned i = 0; i < TableSize; ++i) {
-        ResourceEntry *const &old = ppTable[i];
+      for (unsigned ui = 0; ui < TableSize; ++ui) {
+        ResourceEntry *const &old = ppTable[ui];
         if (old && old != &BSResource_REntryCache_deadbeef_NiTexture)
           insert(slots, count, old);
       }
@@ -18098,11 +18098,11 @@ struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t CharPtrArray::Add(char* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(char*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<char**>(data)[index]) char*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(char*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<char**>(data)[iindex]) char*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_ImageSpaceManager
 

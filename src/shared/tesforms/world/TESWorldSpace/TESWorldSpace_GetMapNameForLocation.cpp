@@ -133,25 +133,25 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
             else
                 lastMapName = pcell->strFullName;
         } else {
-            BSSimpleList<TESRegion*>* pNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionList;
+            BSSimpleList<TESRegion*>* pcurrent = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionList;
             TESRegionPoint regpt;
             CopyDword0To0And4To4(reinterpret_cast<unsigned int*>(&regpt), reinterpret_cast<const unsigned int*>(&arWorldLoc));
             int iPriority = -1;
             bool bFoundOverride = false;
-            while (pNode && pNode->m_item) {
-                TESRegion* pRegion = pNode->m_item;
-                if (pRegion->IsDeleted() || pRegion->pWorldSpace != this)
-                    { pNode = pNode->m_pkNext; continue; }
-                BSSimpleList<TESRegionPointList*>* pPoints = pRegion->pPointLists;
+            while (pcurrent && pcurrent->m_item) {
+                TESRegion* pregion = pcurrent->m_item;
+                if (pregion->IsDeleted() || pregion->pWorldSpace != this)
+                    { pcurrent = pcurrent->m_pkNext; continue; }
+                BSSimpleList<TESRegionPointList*>* pPoints = pregion->pPointLists;
                 if (!pPoints || (!pPoints->m_pkNext && !pPoints->m_item))
-                    { pNode = pNode->m_pkNext; continue; }
+                    { pcurrent = pcurrent->m_pkNext; continue; }
                 TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionDataManager;
-                TESRegionDataList* pDataList = pRegion->pDataList;
+                TESRegionDataList* pDataList = pregion->pDataList;
                 TESRegionDataMap* pMap = pManager->GetAsMap(pDataList->Find(RDT_MAP));
                 if (!pMap)
-                    { pNode = pNode->m_pkNext; continue; }
-                for (BSSimpleList<TESRegionPointList*>* pIter = pRegion->pPointLists; pIter && pIter->m_item; pIter = pIter->m_pkNext) {
-                    if (pIter->m_item->IsInsideRegion(&regpt)) {
+                    { pcurrent = pcurrent->m_pkNext; continue; }
+                for (BSSimpleList<TESRegionPointList*>* pcurrentRPL = pregion->pPointLists; pcurrentRPL && pcurrentRPL->m_item; pcurrentRPL = pcurrentRPL->m_pkNext) {
+                    if (pcurrentRPL->m_item->IsInsideRegion(&regpt)) {
                         bool bOverride = pMap->bOverride;
                         if ((bOverride && (!bFoundOverride || pMap->cPriority > iPriority)) || (!bOverride && !bFoundOverride && pMap->cPriority > iPriority)) {
                             iPriority = pMap->cPriority;
@@ -161,7 +161,7 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
                         break;
                     }
                 }
-                pNode = pNode->m_pkNext;
+                pcurrent = pcurrent->m_pkNext;
             }
         }
 

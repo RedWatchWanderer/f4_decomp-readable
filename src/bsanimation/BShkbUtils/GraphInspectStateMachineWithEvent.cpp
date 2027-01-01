@@ -237,8 +237,8 @@ namespace
     bool GraphInspectStateMachineWithEvent(const hkbContext& arContext, hkbStateMachine& arStateMachine, int aiCurrentStateID, int aiEventID, BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>& arActivatedA)
     {
         bool found = false;
-        const hkbBehaviorGraph* rootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
-        if (rootBehavior != nullptr)
+        const hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
+        if (prootBehavior != nullptr)
         {
             hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo> ptiTempA(5);
 
@@ -262,10 +262,10 @@ namespace
 
             if (arStateMachine.getStateIndex(aiCurrentStateID) >= 0)
             {
-                hkbSymbolIdMap* eventIdMap = rootBehavior->m_eventIdMap;
+                hkbSymbolIdMap* eventIdMap = prootBehavior->m_eventIdMap;
                 hkbSymbolIdMap* behaviorEventIdMap = arContext.m_behavior->m_eventIdMap;
                 int eventId = behaviorEventIdMap ? behaviorEventIdMap->getInternal(aiEventID) : aiEventID;
-                arStateMachine.findBestTransitions(*rootBehavior, eventId, aiCurrentStateID, 0, false, true, eventIdMap, arContext, ptiTempA);
+                arStateMachine.findBestTransitions(*prootBehavior, eventId, aiCurrentStateID, 0, false, true, eventIdMap, arContext, ptiTempA);
             }
 
             for (int i = 0; i < ptiTempA.getSize(); ++i)
@@ -282,7 +282,7 @@ namespace
                     }
                     else
                     {
-                        owner = reinterpret_cast<const hkbStateMachine*>(rootBehavior->m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(static_cast<unsigned short>(info.m_transitionInfoReference.m_stateMachineId), 0));
+                        owner = reinterpret_cast<const hkbStateMachine*>(prootBehavior->m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(static_cast<unsigned short>(info.m_transitionInfoReference.m_stateMachineId), 0));
                     }
                     transition = &owner->m_wildcardTransitions->m_transitions[info.m_transitionInfoReference.m_transitionIndex];
                 }
@@ -291,7 +291,7 @@ namespace
                     transition = &arStateMachine.m_states[info.m_transitionInfoReference.m_fromStateIndex]->m_transitions->m_transitions[info.m_transitionInfoReference.m_transitionIndex];
                 }
 
-                if (transition != nullptr && GetInformationFromTransitionInfoHelper(arStateMachine, *rootBehavior, arContext.m_behavior, transition, transitionData))
+                if (transition != nullptr && GetInformationFromTransitionInfoHelper(arStateMachine, *prootBehavior, arContext.m_behavior, transition, transitionData))
                 {
                     new (arActivatedA.Reserve()) BShkbUtils::StateMachineActivated(transitionData);
                     found = true;

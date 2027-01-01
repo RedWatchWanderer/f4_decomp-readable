@@ -265,14 +265,14 @@ NiAVObject *CombatUtilities::CalculateProjectileLOS(Actor *apActor, BGSProjectil
         hknpSphereShape *shape =
             new (shapeBuffer) hknpSphereShape(hkVector4f::getZero(), fBS2HkScaleSC_CombatUtilities * radius);
         shape->setMemorySizeAndFlags(0);
-        bhkWorld *world = apActor->pParentCell->GetHavokWorld();
+        bhkWorld *pworld = apActor->pParentCell->GetHavokWorld();
         hknpShapeCastQuery query(shape, arPickData.npCastQuery.m_ray.m_origin,
                                  getEndPoint(arPickData.npCastQuery.m_ray));
         query.m_filterData.m_collisionFilterInfo =
             arPickData.npCastQuery.m_filterData.m_collisionFilterInfo.val();
         hknpBSCustomCollisionFilter customFilter;
         if (!arPickData.CustomCollideLayers)
-            query.m_filter = world->spWorldNP->getCollisionFilter();
+            query.m_filter = pworld->spWorldNP->getCollisionFilter();
         else {
             customFilter =
                 hknpBSCustomCollisionFilter(arPickData.CustomCollideLayers,
@@ -283,8 +283,8 @@ NiAVObject *CombatUtilities::CalculateProjectileLOS(Actor *apActor, BGSProjectil
 
         hkRotationf rot;
         rot.setIdentity();
-        bhkWorldReadGuard read(world);
-        world->spWorldNP->castShape(query, rot, arPickData.pnpCollector, 0);
+        bhkWorldReadGuard read(pworld);
+        pworld->spWorldNP->castShape(query, rot, arPickData.pnpCollector, 0);
 
         if (arPickData.pnpCollector->hasHit()) {
             const hknpCollisionResult &hit = arPickData.pnpCollector->getHit();
@@ -295,7 +295,7 @@ NiAVObject *CombatUtilities::CalculateProjectileLOS(Actor *apActor, BGSProjectil
             fraction.setDiv<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(distance, length);
             arPickData.SetHitFraction(fraction.getReal());
             hitObject =
-                bhkUtilFunctions::GetAVObjectFromBodyID(*world->spWorldNP.val(), hit.m_hitBodyInfo.m_bodyId);
+                bhkUtilFunctions::GetAVObjectFromBodyID(*pworld->spWorldNP.val(), hit.m_hitBodyInfo.m_bodyId);
             if (!hitObject)
                 hitObject = apActor->pParentCell->Get3D();
         }

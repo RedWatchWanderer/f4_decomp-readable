@@ -216,9 +216,9 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
   else if (arData.spPath->CurrentPathingNodes.iSize > 0) {
     PathVector movementDirection;
     if (ComputeCurrentMovementDirection(arData, bActorVectorToPathContributing, movementDirection)) {
-      float fsyncSpeedSpeedC = arData.spRequest->spDefaultParameters.pPtr->speed();
+      float fnormalizedMaxSpeed = arData.spRequest->spDefaultParameters.pPtr->speed();
       MovementVector desired;
-      desired.speed = fsyncSpeedSpeedC;
+      desired.speed = fnormalizedMaxSpeed;
       desired.EulerAngles.x = -atan2f(movementDirection.z, sqrtf(movementDirection.x * movementDirection.x +
                                                             movementDirection.y * movementDirection.y));
       desired.EulerAngles.y = 0;
@@ -260,12 +260,12 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
         arReturnPlannerData.fRequestedSpeedAtAction =
             bNextNodeSpeedNormalized ? IMovementState_DenormalizeSpeed(arData.rMovementState, fNextNodeSpeed) : fNextNodeSpeed;
       }
-      float heading = IMovementState_GetMovementHeading(arData.rMovementState);
+      float flastFrameMovementYaw = IMovementState_GetMovementHeading(arData.rMovementState);
       float fdeltaRequestToLastFrameYaw;
       if (movementDirection.x == 0 && movementDirection.y == 0)
         fdeltaRequestToLastFrameYaw = 3.1415927f;
       else {
-        fdeltaRequestToLastFrameYaw = movementDirection.GetZAngleFromVector() - heading;
+        fdeltaRequestToLastFrameYaw = movementDirection.GetZAngleFromVector() - flastFrameMovementYaw;
         if (fdeltaRequestToLastFrameYaw > 3.1415927f)
           fdeltaRequestToLastFrameYaw = fmodf(fdeltaRequestToLastFrameYaw - -3.1415927f, 6.2831855f) - 3.1415927f;
         else if (fdeltaRequestToLastFrameYaw < -3.1415927f)
@@ -309,7 +309,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       if (spAnimationAtEndParameter && arData.pRegisterInterface) {
         IMovementSelectIdle *query = arData.pRegisterInterface->GetInterface(IMovementSelectIdle_TypeString);
         if (query) {
-          float speed = IMovementState_DenormalizeSpeed(arData.rMovementState, fsyncSpeedSpeedC);
+          float speed = IMovementState_DenormalizeSpeed(arData.rMovementState, fnormalizedMaxSpeed);
           union {
             float result;
             unsigned bits;

@@ -370,12 +370,12 @@ extern QuestStageMap AllQuestStageDataMap;
 // The quest stage this timer action sets, or the no-stage value.  src: modding community (Buffout 4 PDB)
 uint16_t BGSSceneActionTimer::GetQuestStage() const
 {
-    uint16_t result = TESQuestStage_usInvalidStageIndexC;
+    uint16_t usretVal = TESQuestStage_usInvalidStageIndexC;
     QuestStageEntry* entry = AllQuestStageDataMap.Find(this);
     if (entry) {
-        result = entry->value;
+        usretVal = entry->value;
     }
-    return result;
+    return usretVal;
 }
 
 // @f4 0x14059d080  shared/tesforms/character/BGSSceneActionTimer.cpp:180
@@ -932,7 +932,7 @@ void BGSSceneActionTimer_ScriptCallback(void* auiSceneId, uint32_t auiActionID)
         return;
 
     uint32_t count = owner->entryCount;
-    uint32_t index = 0;
+    uint32_t i = 0;
     if (count == 0)
         return;
 
@@ -942,14 +942,14 @@ void BGSSceneActionTimer_ScriptCallback(void* auiSceneId, uint32_t auiActionID)
         TypedEntry_59d570* entry = *cursor;
         if ((entry->typeId & 0x3fffffff) == auiActionID)
         {
-            TypedEntry_59d570* match = owner->entries[index];
-            if (match != 0)
-                match->marked = 1;
+            TypedEntry_59d570* paction = owner->entries[i];
+            if (paction != 0)
+                paction->marked = 1;
             return;
         }
-        ++index;
+        ++i;
         ++cursor;
-    } while (index < count);
+    } while (i < count);
 }
 }   // namespace ns_BGSSceneActionTimer_ScriptCallback
 
@@ -1157,29 +1157,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1347,13 +1347,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoO
     const uint16_t*    aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            entry->Set(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* cur = entry;
+            BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -1367,22 +1367,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoO
                 BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short),
-                            entry,
+                            phead,
                             sizeof(BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short));
-                        home->pNext = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->pNext = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1842,20 +1842,20 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
-        if (entry && entry->pNext) {
+        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *key) {
-                    result = entry;
+                if (pentry->Key == *key) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x14059e430  bscore/BSTScatterTable.h:1133
@@ -2233,22 +2233,22 @@ template <>
 void BSTScatterTable<uint64_t, uint64_t, ActorEffectCacheMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
     Entry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(Entry),
+            static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         Entry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->pNext = nullptr;
             ++cur;
         }

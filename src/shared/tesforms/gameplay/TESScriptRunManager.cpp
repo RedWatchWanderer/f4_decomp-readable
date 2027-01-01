@@ -162,7 +162,7 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
     CExpression ce;
 
     // src: Reasoned names for the bytecode cursor, line metadata and command context.
-    unsigned int offset = 0;
+    unsigned int uiDataOffset = 0;
     if (apOwnerObject)
         m_currentObject = reinterpret_cast<TESObject*>(apOwnerObject->data.pObjectReference);
     else
@@ -171,19 +171,19 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
     TESObjectREFR* target = nullptr;
     int linesToSkip = 0;
 
-    while (offset < apScript->m_header.dataSize)
+    while (uiDataOffset < apScript->m_header.dataSize)
     {
         m_global = nullptr;
         const char* data = apScript->data;
         const bool skipping = linesToSkip != 0;
-        SCRIPT_OUTPUT opcode = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(data + offset));
-        offset += sizeof(short);
+        SCRIPT_OUTPUT opcode = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(data + uiDataOffset));
+        uiDataOffset += sizeof(short);
 
         if (opcode == kReference)
         {
-            const int referenceIndex = *reinterpret_cast<const short*>(data + offset);
+            const int referenceIndex = *reinterpret_cast<const short*>(data + uiDataOffset);
             bool localReference = false;
-            offset += sizeof(short);
+            uiDataOffset += sizeof(short);
             if (!skipping)
             {
                 SCRIPT_REFERENCED_OBJECT* reference = apScript->GetReferencedObject(referenceIndex, m_currentVars);
@@ -197,8 +197,8 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
             }
 
             data = apScript->data;
-            opcode = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(data + offset));
-            offset += sizeof(short);
+            opcode = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(data + uiDataOffset));
+            uiDataOffset += sizeof(short);
             if (!skipping && !target && !localReference)
             {
                 SCRIPT_FUNCTION* function = ScriptCompiler::GetFunctionDef(opcode);
@@ -215,15 +215,15 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
             target = nullptr;
         }
 
-        int lineLength = *reinterpret_cast<const short*>(data + offset);
-        offset += sizeof(short);
+        int lineLength = *reinterpret_cast<const short*>(data + uiDataOffset);
+        uiDataOffset += sizeof(short);
         if (linesToSkip)
         {
             --linesToSkip;
         }
         else
         {
-            unsigned int argumentOffset = offset;
+            unsigned int argumentOffset = uiDataOffset;
             TESObjectREFR* executionTarget = target;
             if (!executionTarget)
                 executionTarget = apOwnerObject;
@@ -255,7 +255,7 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
                     break;
             }
         }
-        offset += lineLength;
+        uiDataOffset += lineLength;
     }
 
     m_scriptRunning = nullptr;
@@ -374,13 +374,13 @@ bool ScriptRunner::GetNextLine(
 	if (aeNextExp == SCRIPT_OUTPUT_FLOW_REFERENCE_FUNCTION)
 	{
 		bool bIsRefVar = false;
-		int iRefIndex = *reinterpret_cast<short*>(apScript->m_data + auiDataOffset);
+		int uiRefIndex = *reinterpret_cast<short*>(apScript->m_data + auiDataOffset);
 		auiDataOffset += 2;
 
 		if (!abSkip)
 		{
 			SCRIPT_REFERENCED_OBJECT* pScriptRefObj =
-				apScript->GetReferencedObject(static_cast<unsigned int>(iRefIndex), m_currentVars);
+				apScript->GetReferencedObject(static_cast<unsigned int>(uiRefIndex), m_currentVars);
 			if (pScriptRefObj)
 			{
 				unsigned int uiFormID = pScriptRefObj->uiVariableID;
@@ -533,10 +533,10 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     auiDataOffset += 2;
 
     if (aeNextExp == SCRIPT_OUTPUT_REF) {
-        int32_t id = *(const int16_t*)(apScript->m_data + auiDataOffset);
+        int32_t uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
         SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
-        pScriptRefObj = Script_GetReferencedObject(apScript, id, m_currentVars);
+        pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
         if (pScriptRefObj != 0)
             if (pScriptRefObj->pForm != 0)
                 *appRefObject = dynamic_cast<TESObjectREFR*>(pScriptRefObj->pForm);

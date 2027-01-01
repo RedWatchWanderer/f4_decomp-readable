@@ -623,11 +623,11 @@ void BSScript::Internal::VirtualMachine::MoveBoundObjects(unsigned __int64 auiSo
         BSTSmallSharedArray<AttachedScript> ksrcAttached;
         if (kAttachedScripts.ConditionalRemoveAt(auiSourceHandle, ksrcAttached))
         {
-            for (unsigned int uiIndex = 0; uiIndex < ksrcAttached.QSize(); ++uiIndex)
+            for (unsigned int uicurScript = 0; uicurScript < ksrcAttached.QSize(); ++uicurScript)
             {
-                Object* pObj = ksrcAttached[uiIndex].QPtr();
-                if (pObj)
-                    pObj->SetHandle(auiDestHandle);
+                Object* pobj = ksrcAttached[uicurScript].QPtr();
+                if (pobj)
+                    pobj->SetHandle(auiDestHandle);
             }
 
             BSTSmallSharedArray<AttachedScript> kdstAttached;

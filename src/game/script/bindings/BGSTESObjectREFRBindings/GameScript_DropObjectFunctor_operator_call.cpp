@@ -190,7 +190,7 @@ BSScript::Variable DropObjectFunctor::operator()() throw() {
   NiPointer<TESObjectREFR> holder;
   RefResolver::GetSmartPointer(hkDropper, holder);
 
-  TESObjectREFR *dropped = 0;
+  TESObjectREFR *pretVal = 0;
   if (!holder.ptr)
     pVM->PostError("Cannot drop from a None object", uiStackID);
   else {
@@ -203,14 +203,14 @@ BSScript::Variable DropObjectFunctor::operator()() throw() {
       const RefHandle &handle = *RefActions::of(holder.ptr).RemoveItem(holder.ptr, &removed, data);
       NiPointer<TESObjectREFR> result;
       RefResolver::GetSmartPointer(handle, result);
-      dropped = result.ptr;
-      if (bIninitiallyDisabled && dropped)
-        RefActions::of(dropped).Disable(dropped);
+      pretVal = result.ptr;
+      if (bIninitiallyDisabled && pretVal)
+        RefActions::of(pretVal).Disable(pretVal);
     } else
       GameScript_LogFormError_TESForm(pitemToDrop, "cannot be dropped, it has no 3d", pVM, uiStackID, 2);
   }
   BSScript::Variable value;
-  BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBindings(&value, dropped, pVM);
+  BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBindings(&value, pretVal, pVM);
   return value;
 }
 }

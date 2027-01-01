@@ -214,14 +214,14 @@ void ForEachScrapRewardItem<ScrapReward>(const TESObjectREFR& arRef, bool aIgnor
     Component* end = fullCountsA.size ? static_cast<Component*>(fullCountsA.data) + fullCountsA.size : 0;
     for (; item != end; ++item) {
         if (!item->first) continue;
-        unsigned count = AdjustScrapComponentCount(pbase, *item->first, item->second);
-        count *= arRef.spExtraList.pPtr->GetCount();
+        unsigned uiadjusted = AdjustScrapComponentCount(pbase, *item->first, item->second);
+        uiadjusted *= arRef.spExtraList.pPtr->GetCount();
         TESBoundObject* reward = item->first->IsBoundObject() ? static_cast<TESBoundObject*>(item->first) : 0;
         if (item->first->cFormType == 8) {
             TESBoundObject* scrap = static_cast<BGSComponent*>(item->first)->scrapItem;
             if (scrap) reward = scrap;
         }
-        if (reward && count) AggregateItemAndCount(arFunc.rewards, reward, count);
+        if (reward && uiadjusted) AggregateItemAndCount(arFunc.rewards, reward, uiadjusted);
     }
 }
 }

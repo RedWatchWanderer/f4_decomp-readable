@@ -355,10 +355,10 @@ void hknpShapeQueryInterface::getClosestPoints(hknpCollisionQueryContext* queryC
 	hkMonitorStream* monitorStream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
 	if (monitorStream->pUnknown08 < monitorStream->pUnknown18)
 	{
-		hkMonitorStream::TimerCommand* command = monitorStream->pUnknown08;
-		command->pUnknown00 = "TtGetClosestPoints";
-		command->uiUnknown08 = static_cast<unsigned int>(__rdtsc());
-		monitorStream->pUnknown08 = command + 1;
+		hkMonitorStream::TimerCommand* h = monitorStream->pUnknown08;
+		h->pUnknown00 = "TtGetClosestPoints";
+		h->uiUnknown08 = static_cast<unsigned int>(__rdtsc());
+		monitorStream->pUnknown08 = h + 1;
 	}
 
 	hknpShapeQueryInfo queryShapeInfo;

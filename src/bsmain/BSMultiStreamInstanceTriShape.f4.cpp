@@ -829,11 +829,11 @@ extern "C" BSTArray<BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeap
 // src: PC_PDB_2019 0x141cc3d80
 void BSMultiStreamInstanceTriShape::AddGroupQueued(const GroupHeader& arGroupHeader, unsigned short* apfInstanceData, BSTArray<unsigned int, BSTArrayHeapAllocator>& arHandles)
 {
-    InstanceGroup* group = new InstanceGroup(arGroupHeader.BoundCenter, arGroupHeader.BoundExtent, true,
+    InstanceGroup* pgroup = new InstanceGroup(arGroupHeader.BoundCenter, arGroupHeader.BoundExtent, true,
         uiNumTrianglesPerInstance * arGroupHeader.uiInstanceCount, arGroupHeader.uiInstanceCount,
         apfInstanceData, arGroupHeader.uiFloatsPerInstance);
     BSMultiStreamInstanceTriShape_AddGroupLock.Lock();
-    BSMultiStreamInstanceTriShape_GroupAttachQueue.Add(this, group, &arHandles);
+    BSMultiStreamInstanceTriShape_GroupAttachQueue.Add(this, pgroup, &arHandles);
     flags |= 0x800;
     worldBound.radius = 1.0f;
     BSMultiStreamInstanceTriShape_AddGroupLock.Unlock();
@@ -1033,16 +1033,16 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount
     NiPoint3 kMin(FLT_MAX, FLT_MAX, FLT_MAX);
     NiPoint3 kMax(-FLT_MAX, -FLT_MAX, -FLT_MAX);
 
-    unsigned short* pfData = apfInstanceData;
+    unsigned short* pfinstancedata = apfInstanceData;
     for (unsigned int i = 0; i < auiInstanceCount; ++i)
     {
-        kMin.x = NiMin(kMin.x, BSUtilities_ConvertHalfToFloat(*pfData) + m_kLocal_m_Translate.x);
-        kMax.x = NiMax(kMax.x, BSUtilities_ConvertHalfToFloat(*pfData++) + m_kLocal_m_Translate.x);
-        kMin.y = NiMin(kMin.y, BSUtilities_ConvertHalfToFloat(*pfData) + m_kLocal_m_Translate.y);
-        kMax.y = NiMax(kMax.y, BSUtilities_ConvertHalfToFloat(*pfData++) + m_kLocal_m_Translate.y);
-        kMin.z = NiMin(kMin.z, BSUtilities_ConvertHalfToFloat(*pfData));
-        kMax.z = NiMax(kMax.z, BSUtilities_ConvertHalfToFloat(*pfData++));
-        pfData += auiFloatsPerInstance - 3;
+        kMin.x = NiMin(kMin.x, BSUtilities_ConvertHalfToFloat(*pfinstancedata) + m_kLocal_m_Translate.x);
+        kMax.x = NiMax(kMax.x, BSUtilities_ConvertHalfToFloat(*pfinstancedata++) + m_kLocal_m_Translate.x);
+        kMin.y = NiMin(kMin.y, BSUtilities_ConvertHalfToFloat(*pfinstancedata) + m_kLocal_m_Translate.y);
+        kMax.y = NiMax(kMax.y, BSUtilities_ConvertHalfToFloat(*pfinstancedata++) + m_kLocal_m_Translate.y);
+        kMin.z = NiMin(kMin.z, BSUtilities_ConvertHalfToFloat(*pfinstancedata));
+        kMax.z = NiMax(kMax.z, BSUtilities_ConvertHalfToFloat(*pfinstancedata++));
+        pfinstancedata += auiFloatsPerInstance - 3;
     }
 
     kMin.x -= afBoundRadius;
@@ -1051,11 +1051,11 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount
     kMax.y += afBoundRadius;
 
     NiPoint3 kCenter = (kMax - kMin) * 0.5f + kMin;
-    InstanceGroup* pGroup = new InstanceGroup(kCenter, kMax - kCenter, true, uiNumTrianglesPerInstance * auiInstanceCount,
+    InstanceGroup* pgroup = new InstanceGroup(kCenter, kMax - kCenter, true, uiNumTrianglesPerInstance * auiInstanceCount,
         auiInstanceCount, apfInstanceData, auiFloatsPerInstance);
 
     BSMultiStreamInstanceTriShape_AddGroupLock.Lock();
-    BSMultiStreamInstanceTriShape_GroupAttachQueue.Add(this, pGroup, &arHandles);
+    BSMultiStreamInstanceTriShape_GroupAttachQueue.Add(this, pgroup, &arHandles);
     m_uFlags |= 0x800;
     fWorldBoundRadius = 1.0f;
     BSMultiStreamInstanceTriShape_AddGroupLock.Unlock();
@@ -1207,10 +1207,10 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(BSIStream* apIStream, BSTArra
 {
     GroupHeader gh;
     apIStream->traits.Read(&gh, sizeof(gh));
-    InstanceGroup* group = new InstanceGroup(gh.BoundCenter, gh.BoundExtent, true, gh.uiTriangleCount,
+    InstanceGroup* pgroup = new InstanceGroup(gh.BoundCenter, gh.BoundExtent, true, gh.uiTriangleCount,
         gh.uiInstanceCount, apIStream, gh.uiFloatsPerInstance);
     BSMultiStreamInstanceTriShape_AddGroupLock.Lock();
-    BSMultiStreamInstanceTriShape_GroupAttachQueue.Add(this, group, &arHandles);
+    BSMultiStreamInstanceTriShape_GroupAttachQueue.Add(this, pgroup, &arHandles);
     flags |= 0x800;
     worldBound.radius = 1.0f;
     BSMultiStreamInstanceTriShape_AddGroupLock.Unlock();

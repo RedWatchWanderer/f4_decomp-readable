@@ -210,12 +210,12 @@ void InitializeGlobalTransitionDataForSwapStates(hkbBehaviorGraph::GlobalTransit
         int stateIndex = 1;
         for (; it != indexLookupA.end(); ++it)
         {
-            BehaviorGraphSwapData const& data = static_cast<BehaviorGraphSwapData const*>(arStateA.data)[*it];
-            if (data.pAnimationGraph && data.pAnimationGraph->pBehaviorGraph)
+            BehaviorGraphSwapData const& rswapData = static_cast<BehaviorGraphSwapData const*>(arStateA.data)[*it];
+            if (rswapData.pAnimationGraph && rswapData.pAnimationGraph->pBehaviorGraph)
             {
-                int childIndex = CopyCachedGlobalTransitionDataIntoCurrent(data.pAnimationGraph->spGlobalTransitionData, arGlobalTransitionData, data.pAnimationGraph->pBehaviorGraph,
-                    data.EntriesA.size ? BSTSmartPointer<SubGraphEventSymbolMap, BSTSmartPointerHavokRefCount>(static_cast<SubGraphEventEntry const*>(data.EntriesA.QBuffer())->spSymbolMap) : BSTSmartPointer<SubGraphEventSymbolMap, BSTSmartPointerHavokRefCount>(),
-                    !data.bSwapClone);
+                int childIndex = CopyCachedGlobalTransitionDataIntoCurrent(rswapData.pAnimationGraph->spGlobalTransitionData, arGlobalTransitionData, rswapData.pAnimationGraph->pBehaviorGraph,
+                    rswapData.EntriesA.size ? BSTSmartPointer<SubGraphEventSymbolMap, BSTSmartPointerHavokRefCount>(static_cast<SubGraphEventEntry const*>(rswapData.EntriesA.QBuffer())->spSymbolMap) : BSTSmartPointer<SubGraphEventSymbolMap, BSTSmartPointerHavokRefCount>(),
+                    !rswapData.bSwapClone);
                 (*arGlobalTransitionData.m_stateMachineInfos[templateIndex].m_stateIndexToChildInfoIndex)[stateIndex] = childIndex;
                 arGlobalTransitionData.m_stateMachineInfos[childIndex].m_parentInfoIndex = templateIndex;
                 arGlobalTransitionData.m_stateMachineInfos[childIndex].m_parentStateIndex = stateIndex;

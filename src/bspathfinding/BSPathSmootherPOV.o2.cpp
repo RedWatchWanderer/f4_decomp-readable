@@ -638,12 +638,12 @@ uint32_t BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add(ScrapPointerArray*
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add
 
@@ -679,13 +679,13 @@ uint32_t BSTArray_Add_BSPathSmootherPOVNode(SmallPointerArray* array, void* cons
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPathSmootherPOVNode
 
@@ -699,14 +699,14 @@ struct ScrapArray {
 uint32_t BSTArray_BSNavmesh_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *element;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1424d4670  bscore/BSTArray.inl:584
@@ -717,11 +717,11 @@ uint32_t BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add(uint64_t self,
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x60));
-    if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_BSPathSmootherPOVLink(self, callResult571, 1, aValue);
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x60));
+    if (!(iindex == 0xffffffffu)) {
+        BSTArray_ConstructItems_BSPathSmootherPOVLink(self, iindex, 1, aValue);
     }
-    return callResult571;
+    return iindex;
 }
 
 // @f4 0x1424d46e0  bscore/BSTArray.inl:584

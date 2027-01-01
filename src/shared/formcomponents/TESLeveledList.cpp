@@ -434,9 +434,9 @@ struct LEVELED_OBJECT {
 // src: PC_PDB_2019 0x14015b560
 void LEVELED_OBJECT::Swap(LEVELED_OBJECT& arObj)
 {
-    LEVELED_OBJECT temp(*this);
+    LEVELED_OBJECT tmpObj(*this);
     *this = arObj;
-    arObj = temp;
+    arObj = tmpObj;
     uint32_t context = etMemContextS;
     etMemContextS = context;
 }
@@ -1411,10 +1411,10 @@ void RunEpicAdjustment(unsigned short aPlayerLevel, int& arTargetLevel, INSTANCE
     float targetLevel = static_cast<float>(arTargetLevel);
 
     float fminlev = fSpecialLootMinPCLevelMult_uValue_str * playerLevel + fSpecialLootMinPCLevelBase_uValue_str + fSpecialLootMinZoneLevelBase_uValue_str + fSpecialLootMinZoneLevelMult_uValue_str * targetLevel;
-    float maxLevel = fSpecialLootMaxPCLevelMult_uValue_str * playerLevel + fSpecialLootMaxPCLevelBase_uValue_str + fSpecialLootMaxZoneLevelBase_uValue_str + fSpecialLootMaxZoneLevelMult_uValue_str * targetLevel;
+    float fmaxlev = fSpecialLootMaxPCLevelMult_uValue_str * playerLevel + fSpecialLootMaxPCLevelBase_uValue_str + fSpecialLootMaxZoneLevelBase_uValue_str + fSpecialLootMaxZoneLevelMult_uValue_str * targetLevel;
     float curve = fSpecialLootWeighting_uValue_str;
     float roll = powf(BSRandom::Float0To1(), curve);
-    arTargetLevel = static_cast<int>(fminlev + roll * (maxLevel - fminlev));
+    arTargetLevel = static_cast<int>(fminlev + roll * (fmaxlev - fminlev));
 
     if (EpicLootEpicKeyword_pForm && static_cast<int>(BSRandom::UnsignedInt(100)) < iSpecialLootEpicKeywordChance_uValue_str) {
         BGSKeyword* keyword = EpicLootEpicKeyword_pForm;
@@ -1679,29 +1679,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1812,9 +1812,9 @@ bool Unknown_Array::BSTArray_CopyTo_BGSKeyword_uint(Unknown_Array& arDestArray)
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.base.size;
+        uint32_t originalSize = arDestArray.base.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 arDestArray[index++] = item;
             } else {
                 Unknown_Functor functor;
@@ -1844,15 +1844,15 @@ struct BSTArray_unsigned_char_BSScrapArrayAllocator
 
 int Find_uchar_BSScrapArrayAllocator(BSTArray_unsigned_char_BSScrapArrayAllocator* arArray, uint8_t* arValue, unsigned int aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    unsigned int index = aiStartIndex;
-    for (; index < count; ++index)
+    unsigned int i = aiStartIndex;
+    for (; i < isize; ++i)
     {
         if (result != -1)
             break;
-        if (arArray->pBuffer[index] == *arValue)
-            result = (int)index;
+        if (arArray->pBuffer[i] == *arValue)
+            result = (int)i;
     }
     return result;
 }
@@ -2087,13 +2087,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpP
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -2107,22 +2107,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpP
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLeveledList(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2712,10 +2712,10 @@ struct ScrapElementArray
 uint32_t ScrapElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Add(const ArrayElement58& a_value)
 {
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-	uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(ArrayElement58));
-	if (index != (uint32_t)-1)
-		BSTArray_ConstructItems_CALCED_OBJECT(index, 1, a_value);
-	return index;
+	uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(ArrayElement58));
+	if (iindex != (uint32_t)-1)
+		BSTArray_ConstructItems_CALCED_OBJECT(iindex, 1, a_value);
+	return iindex;
 }
 
 // @f4 0x14015f200  bscore/BSTArray.inl:731
@@ -2880,21 +2880,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGlobal_TESLeveledList_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGlobal_TESLeveledList_2
 
@@ -3219,22 +3219,22 @@ template <>
 void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
     Entry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(Entry),
+            static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         Entry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->pNext = nullptr;
             ++cur;
         }
@@ -3473,24 +3473,24 @@ struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSTTupleBGSKeywordUintArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_SetSize
 

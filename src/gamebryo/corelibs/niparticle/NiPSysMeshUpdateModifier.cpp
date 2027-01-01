@@ -368,12 +368,12 @@ void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint6
     const uint64_t callResult211 = NiPSysModifier_ProcessClone();
     const uint16_t value281 = self->m_kMeshes.m_usSize;
     uint64_t loopValue1 = callResult211;
-    uint32_t loopValue2 = 0;
+    uint32_t ui = 0;
     if (!(static_cast<uint16_t>(0) >= value281)) {
         for (;;) {
             layout::NiPointer_NiAVObject* value341 = self->m_kMeshes.m_pBase;
             loopValue1 = reinterpret_cast<uint64_t>(value341);
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + (static_cast<uint64_t>(loopValue2) * 8));
+            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + (static_cast<uint64_t>(ui) * 8));
             if (!(value381 == 0)) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
                 loopValue1 = value471;
@@ -382,8 +382,8 @@ void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint6
             }
             const uint16_t value591 = self->m_kMeshes.m_usSize;
             loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(value591));
-            loopValue2 = (loopValue2 + 1);
-            if (!(loopValue2 < static_cast<uint32_t>(loopValue1))) {
+            ui = (ui + 1);
+            if (!(ui < static_cast<uint32_t>(loopValue1))) {
                 break;
             }
         }
@@ -678,11 +678,11 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
         Object2* value8 = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
         if ((((void**)m_kPools_m_pBase)[(unsigned int)apArg2]) != 0)
         {
-            Object2* sub = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
+            Object2* pkPool = (Object2*)(((void**)m_kPools_m_pBase)[(unsigned int)apArg2]);
             int value7 = 0;
-            if (0 < sub->m_usMaxSize)
+            if (0 < pkPool->m_usMaxSize)
             {
-                int cur = 0;
+                int uiLoop = 0;
                 NiRefObject* result;
                 do
                 {
@@ -692,7 +692,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
                     {
                         _InterlockedIncrement((long*)&result->m_uiRefCount);
                     }
-                    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(sub, cur, &tmp);
+                    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(pkPool, uiLoop, &tmp);
                     if (result != 0)
                     {
                         long count0 = _InterlockedDecrement((long*)&result->m_uiRefCount);
@@ -701,11 +701,11 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
                             result->DeleteThis();
                         }
                     }
-                    cur = cur + 1;
-                } while (((unsigned int)(cur)) < (unsigned int)sub->m_usMaxSize);
-                value7 = cur;
+                    uiLoop = uiLoop + 1;
+                } while (((unsigned int)(uiLoop)) < (unsigned int)pkPool->m_usMaxSize);
+                value7 = uiLoop;
             }
-            value8 = sub;
+            value8 = pkPool;
         }
     }
 }

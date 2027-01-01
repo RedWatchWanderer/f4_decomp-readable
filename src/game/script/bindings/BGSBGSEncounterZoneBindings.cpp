@@ -1114,9 +1114,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSEncounterZone_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument);
+    void* self = BSScript_TypeTraits_BGSEncounterZone_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {

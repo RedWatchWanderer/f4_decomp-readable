@@ -202,7 +202,7 @@ void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
     if (!pTarget)
         return;
     Actor *pActor = arContext.rParams->pActor;
-    AIProcess *pProcess = pActor->pCurrentProcess;
+    AIProcess *pproc = pActor->pCurrentProcess;
     TESPackage *pPackage = arContext.rParams->pPackage;
     AITargetContext targContext = { pActor, pPackage };
     ObjectRefHandle hfurniture;
@@ -215,22 +215,22 @@ void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
         if (pFurniture && TESObjectREFR_IsFurniture(pFurniture) && !IsDisabled(pFurniture) &&
             TESObjectREFR_Util_ExistInSameSpace(pFurniture, pActor, false) && TESObjectREFR_IsAnOwner(pFurniture, pActor, true, false)) {
             TESObjectCELL *pfurnCell = pFurniture->pParentCell;
-            unsigned iMarker = (unsigned)-1;
+            unsigned iindex = (unsigned)-1;
             bool bOccupied = false;
             if (TESObjectREFR_IsPerch(pFurniture) || (*reinterpret_cast<ReferenceMethods **>(pFurniture))->Get3D(pFurniture) || (pfurnCell && pfurnCell->cCellState >= 2)) {
                 bOccupied = true;
                 ObjectRefHandle hCurrent;
                 ActorHandle actorHandle, user;
-                if (*AIProcess_GetCurrentFurniture(pProcess, &hCurrent) == hfurniture &&
-                    *TESObjectREFR_GetMarkerUser(pFurniture, &user, AIProcess_GetFurnitureMarkerID(pProcess), false) == *Actor_GetActorHandle(pActor, &actorHandle)) {
-                    iMarker = AIProcess_GetFurnitureMarkerID(pProcess);
-                    if (iMarker != (unsigned)-1)
+                if (*AIProcess_GetCurrentFurniture(pproc, &hCurrent) == hfurniture &&
+                    *TESObjectREFR_GetMarkerUser(pFurniture, &user, AIProcess_GetFurnitureMarkerID(pproc), false) == *Actor_GetActorHandle(pActor, &actorHandle)) {
+                    iindex = AIProcess_GetFurnitureMarkerID(pproc);
+                    if (iindex != (unsigned)-1)
                         goto found; // An occupied marker skips the reservation search.
                 }
             }
             if (TESObjectREFR_IsPerch(pFurniture) == true) {
                 Actor &actor = *arContext.rParams->pActor;
-                iMarker = TESObjectREFR_SetFirstFreeMarkerUsed(pFurniture, actor, true);
+                iindex = TESObjectREFR_SetFirstFreeMarkerUsed(pFurniture, actor, true);
             } else {
                 BSScrapArray<InteractionUtils::MarkerData> markerDataA;
                 TESRace *pRace = (*reinterpret_cast<ActorMethods **>(pActor))->GetRace(pActor);
@@ -239,22 +239,22 @@ void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
                         false, *pFurniture, markerDataA)) {
                     for (InteractionUtils::MarkerData &markerData : markerDataA) {
                         if (TESObjectREFR_SetMarkerReserved(pFurniture, markerData.uiIndex, pActor, true, false)) {
-                            iMarker = markerData.uiIndex;
+                            iindex = markerData.uiIndex;
                             break;
                         }
                     }
                 }
             }
-            if (iMarker != (unsigned)-1) {
+            if (iindex != (unsigned)-1) {
             found:
                 if (bOccupied)
                     (*reinterpret_cast<StateMethods **>(static_cast<ActorState *>(pActor)))->SetSitSleepState(pActor, 0);
                 ObjectRefHandle furniture = hfurniture;
-                AIProcess_SetFurniture(pProcess, *pActor, &furniture);
+                AIProcess_SetFurniture(pproc, *pActor, &furniture);
                 ObjectRefHandle target = hfurniture;
-                AIProcess_SetTarget(pProcess, pActor, &target);
+                AIProcess_SetTarget(pproc, pActor, &target);
                 if (bOccupied)
-                    (*reinterpret_cast<ActorMethods **>(pActor))->UseFurniture(pActor, pFurniture, iMarker);
+                    (*reinterpret_cast<ActorMethods **>(pActor))->UseFurniture(pActor, pFurniture, iindex);
                 else
                     AIProcess_SetSitSleepState(pActor->pCurrentProcess, pActor, rexecState->bSleep ? SS_SLEEPING : SS_SITTING);
                 return;

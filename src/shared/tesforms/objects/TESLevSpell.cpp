@@ -185,12 +185,12 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
 
     if (GetUseAll())
     {
-        LEVELED_OBJECT* pLeveledList = pLeveledListA;
-        if (pLeveledList != nullptr)
+        LEVELED_OBJECT* pobjects = pLeveledListA;
+        if (pobjects != nullptr)
         {
             for (unsigned char uc = 0; uc < ucBaseListCount; ++uc)
             {
-                    LEVELED_OBJECT* obj = &pLeveledList[uc];
+                    LEVELED_OBJECT* obj = &pobjects[uc];
                     SpellItem* pSpell = nullptr;
                     TESLevSpell* plevSpell;
                     TESForm* pCurrentForm;
@@ -620,9 +620,9 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
   unsigned uifirstvalid = -1;
   unsigned short level = 0;
   unsigned char ucvalidcount = 1;
-  LEVELED_OBJECT *objects = entries;
+  LEVELED_OBJECT *plist = entries;
   for (unsigned ui = 0; ui < entryCount; ++ui) {
-    LEVELED_OBJECT &obj = objects[ui];
+    LEVELED_OBJECT &obj = plist[ui];
     MagicItem *pmagicItem = dynamic_cast<MagicItem *>(obj.pForm);
     unsigned short usthislevel = obj.sLevel;
     if (usthislevel > asLevel ||
@@ -638,9 +638,9 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
   }
   if (uifirstvalid > 255)
     return;
-  LEVELED_OBJECT &choice = objects[uifirstvalid + BSRandom_UnsignedInt_uint(-1) % ucvalidcount];
+  LEVELED_OBJECT &choice = plist[uifirstvalid + BSRandom_UnsignedInt_uint(-1) % ucvalidcount];
   TESForm *poutform = choice.pForm;
-  unsigned short count = choice.sCount;
+  unsigned short usoutcount = choice.sCount;
   TESLevSpell *plevlist = dynamic_cast<TESLevSpell *>(poutform);
   if (plevlist && abRecurse) {
     TESForm *psubform = 0;
@@ -648,10 +648,10 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
     plevlist->CalculateCurrentForm(aeSchool, asLevel, psubform, ussubcount,
                                  abRecurse);
     poutform = psubform;
-    count *= ussubcount;
+    usoutcount *= ussubcount;
   }
   apOutForm = poutform;
-  asOutCount = count;
+  asOutCount = usoutcount;
 }
 }   // namespace ns_TESLevSpell_CalculateCurrentForm
 

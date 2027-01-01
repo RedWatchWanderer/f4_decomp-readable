@@ -292,13 +292,13 @@ bool TESObjectCELL::Load(TESFile* apFile)
             break;
         case 'TDHM':
             {
-                uint32_t size = apFile->m_actualChunkSize;
-                TESObjectCELL_GetExteriorData(this)->pMaxHeightData = operator_new_array(size);
+                uint32_t uitotalsize = apFile->m_actualChunkSize;
+                TESObjectCELL_GetExteriorData(this)->pMaxHeightData = operator_new_array(uitotalsize);
                 uint8_t* heights = TESObjectCELL_GetExteriorData(this)->pMaxHeightData;
-                TESFile_GetChunkData_uint(apFile, heights, size);
+                TESFile_GetChunkData_uint(apFile, heights, uitotalsize);
                 if (heights) {
                     uint32_t highest = 0;
-                    for (uint32_t i = 4; i < size; ++i) {
+                    for (uint32_t i = 4; i < uitotalsize; ++i) {
                         uint32_t uidelta = (uint32_t)heights[i] << 7;
                         if (uidelta > highest)
                             highest = uidelta;
@@ -427,17 +427,17 @@ void TESObjectCELL_GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint
     float dx = hi.x - lo.x, dy = hi.y - lo.y;
     short radius = static_cast<short>(
         static_cast<int>(ceilf(sqrtf(dy * dy + dx * dx) / 4096.f)));
-    for (short x = cx - radius; x <= cx + radius; ++x) {
+    for (short cellX = cx - radius; cellX <= cx + radius; ++cellX) {
       for (short cellY = cy - radius; cellY <= cy + radius; ++cellY) {
         TESWorldSpace *world = TESObjectCELL_GetWorldSpace(current);
-        TESObjectCELL *cell =
-            TESWorldSpace_GetCellFromKey(world, (static_cast<unsigned>(x) << 16) |
+        TESObjectCELL *pgridCell =
+            TESWorldSpace_GetCellFromKey(world, (static_cast<unsigned>(cellX) << 16) |
                                      static_cast<unsigned short>(cellY));
-        if (cell && cell->cCellState == 8) {
+        if (pgridCell && pgridCell->cCellState == 8) {
           CellBounds bounds = {{0, 0, 0}, {0, 0, 0}};
-          cellBounds(bounds, x, cellY);
+          cellBounds(bounds, cellX, cellY);
           if (query.intersects(bounds))
-            append(arOUTOverlappingCellsA, cell);
+            append(arOUTOverlappingCellsA, pgridCell);
         }
       }
     }
@@ -558,14 +558,14 @@ public:
 void TESObjectCELL::FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3& arPointC, float afRadiusMinC,
                                                               float afRadiusMaxC, float afHeightMaxC,
                                                               BSScrapArray<NiPoint3>& arLocationsA) const {
-    const uint8_t* pHeights = GetMaxHeights();
-    if (pHeights) {
-        const float fOffset = GetMaxHeightOffset();
+    const uint8_t* pmaxheightdeltasC = GetMaxHeights();
+    if (pmaxheightdeltasC) {
+        const float fbaseheightC = GetMaxHeightOffset();
         for (uint32_t i = 0; i < 32; ++i) {
             const float fX = (float)(GetDataX() << 12) + 64.0f + (float)(i * 128);
-            for (uint32_t j = 0; j < 32; ++j) {
-                const float fY = (float)(GetDataY() << 12) + 64.0f + (float)(j * 128);
-                const float fZ = (float)(uint32_t)(pHeights[i * 32 + j] << 7) + fOffset;
+            for (uint32_t y = 0; y < 32; ++y) {
+                const float fY = (float)(GetDataY() << 12) + 64.0f + (float)(y * 128);
+                const float fZ = (float)(uint32_t)(pmaxheightdeltasC[i * 32 + y] << 7) + fbaseheightC;
                 if (fZ <= afHeightMaxC) {
                     const float fDX = fX - arPointC.x;
                     const float fDY = fY - arPointC.y;
@@ -1191,7 +1191,7 @@ __int64 BSPortalGraph_DetachAlwaysRenderChild(__int64, __int64);
 __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, NiAVObject* apChild)
 {
     layout::LOADED_CELL_DATA* v1004;
-    layout::NiNode* v1005;
+    layout::NiNode* poldParentNode;
     NiAVObject* v1006;
     __int64 v1007;
     TESObjectREFR* v1008;
@@ -1211,7 +1211,7 @@ __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, N
     unsigned char t9;
     unsigned char t23;
     v1004 = reinterpret_cast<layout::LOADED_CELL_DATA*>(apCell->pLoadedData);
-    v1005 = reinterpret_cast<layout::NiNode*>(apChild->m_pkParent);
+    poldParentNode = reinterpret_cast<layout::NiNode*>(apChild->m_pkParent);
     v1006 = apChild;
     v1007 = (unsigned int)((unsigned int)0);
     v1008 = apRef;
@@ -1258,11 +1258,11 @@ __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, N
     LCopy:;
     v1013 = (__int64)(v1007);
     LType:;
-    if (reinterpret_cast<__int64>(v1005) != v1013) {
+    if (reinterpret_cast<__int64>(poldParentNode) != v1013) {
         v1018 = v1008;
         v1015 = (__int64)TESObjectCELL_QueueAttachChild((__int64)(v1018), (__int64)(v1013), (int)((int)(v1007)));
     }
-    if (v1005 == (__int64)0) {
+    if (poldParentNode == (__int64)0) {
         v1015 = (__int64)(reinterpret_cast<layout::LOADED_CELL_DATA*>(v1009->pLoadedData));
         if (v1015 != (__int64)0) {
             v1015 = (__int64)(*(__int64*)((char*)(v1015) + 440));
@@ -1393,7 +1393,7 @@ namespace
     // src: PC_PDB_2019 0x1403d6950
     BSContainer::ForEachResult BuildTeleportDoorsA::operator()(NiPointer<TESObjectREFR>& aspRef) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult fer = BSContainer::Continue;
         TESObjectREFR* pRef = aspRef.m_pObject;
         if (pRef)
         {
@@ -1419,7 +1419,7 @@ namespace
             {
                 if (pFilter(pRef, pFilterData))
                 {
-                    eResult = BSContainer::Stop;
+                    fer = BSContainer::Stop;
                     const_cast<BuildTeleportDoorsA*>(this)->bFound = true;
                 }
                 else
@@ -1431,34 +1431,34 @@ namespace
                         if (ptel)
                         {
                             TESWorldSpace* ptelworld = ptel->GetTeleportWorldSpace();
-                            TESObjectCELL* pCell = ptel->GetTeleportCell();
-                            if (pCell && !(pCell->cCellFlags & 1))
-                                pCell = 0;
+                            TESObjectCELL* ptelint = ptel->GetTeleportCell();
+                            if (ptelint && !(ptelint->cCellFlags & 1))
+                                ptelint = 0;
                             if (ptelworld)
                             {
-                                float fScore = FLT_MAX;
+                                float fmindoordist = FLT_MAX;
                                 if (fRadius1 != FLT_MAX)
                                 {
-                                    float fDiff = fRadius1 - TESObjectREFR_GetDistanceFromPoint(aspRef.m_pObject, *pPoint1);
-                                    if (fDiff < FLT_MAX)
-                                        fScore = fDiff;
+                                    float fdoordist = fRadius1 - TESObjectREFR_GetDistanceFromPoint(aspRef.m_pObject, *pPoint1);
+                                    if (fdoordist < FLT_MAX)
+                                        fmindoordist = fdoordist;
                                 }
                                 if (fRadius2 != FLT_MAX && fRadius2 != fRadius1)
                                 {
-                                    float fDiff = fRadius2 - TESObjectREFR_GetDistanceFromPoint(aspRef.m_pObject, *pPoint2);
-                                    if (fDiff < fScore)
-                                        fScore = fDiff;
+                                    float fdoordist = fRadius2 - TESObjectREFR_GetDistanceFromPoint(aspRef.m_pObject, *pPoint2);
+                                    if (fdoordist < fmindoordist)
+                                        fmindoordist = fdoordist;
                                 }
-                                if (!pBestWorldSpace || fScore > *pBestDistance)
+                                if (!pBestWorldSpace || fmindoordist > *pBestDistance)
                                 {
-                                    *pBestDistance = fScore;
+                                    *pBestDistance = fmindoordist;
                                     *pBestPosition = ptel->GetTeleportPosition();
                                     const_cast<BuildTeleportDoorsA*>(this)->pBestWorldSpace = ptelworld;
                                 }
                             }
-                            else if (pCell)
+                            else if (ptelint)
                             {
-                                if (!pCells->FindPos(pCell))
+                                if (!pCells->FindPos(ptelint))
                                     BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR(pDoors, aspRef);
                             }
                         }
@@ -1466,7 +1466,7 @@ namespace
                 }
             }
         }
-        return eResult;
+        return fer;
     }
 }
 }   // namespace ns_BuildTeleportDoorsA_operator_call
@@ -1740,23 +1740,23 @@ namespace {
 // src: PC_PDB_2019 0x1403de740
 bool ShouldUpdateAnimatedRef(const TESObjectREFR& arRef, BSFadeNode& arFadeNode)
 {
-    bool bResult = false;
+    bool bupdateNode = false;
 
     if (arFadeNode.GetFlag(28) || arFadeNode.GetFlag(25))
     {
-        bResult = true;
+        bupdateNode = true;
     }
     else
     {
         if (arFadeNode.GetFlag(42))
         {
-            bResult = arFadeNode.fCurrentFade > 0.0f;
+            bupdateNode = arFadeNode.fCurrentFade > 0.0f;
         }
         else if (arFadeNode.GetNotFlag(40))
         {
             if (arFadeNode.uiUnkBC == 0)
             {
-                bResult = true;
+                bupdateNode = true;
             }
             else
             {
@@ -1770,15 +1770,15 @@ bool ShouldUpdateAnimatedRef(const TESObjectREFR& arRef, BSFadeNode& arFadeNode)
                     kData.fFadeAdjust = pCam->m_fLODAdjust;
                     arFadeNode.UpdateFadeAmount(arFadeNode.fFadeAmount, kData);
                 }
-                bResult = arFadeNode.fCurrentFade > 0.0f;
+                bupdateNode = arFadeNode.fCurrentFade > 0.0f;
             }
         }
         else if (arFadeNode.uiUnkBC == 0)
         {
-            bResult = true;
+            bupdateNode = true;
         }
 
-        if (!bResult)
+        if (!bupdateNode)
         {
             TESObjectCELL* pCell = arRef.pParentCell;
             if ((pCell ? pCell->GetFlag(13) : false) && bUseAttachRefController_uValue_str)
@@ -1788,13 +1788,13 @@ bool ShouldUpdateAnimatedRef(const TESObjectREFR& arRef, BSFadeNode& arFadeNode)
                 {
                     BSFadeNode* pParent3D = pCtrl->pRef->Get3D();
                     if (pParent3D)
-                        bResult = ShouldUpdateAnimatedRef(*pCtrl->pRef, *pParent3D);
+                        bupdateNode = ShouldUpdateAnimatedRef(*pCtrl->pRef, *pParent3D);
                 }
             }
         }
     }
 
-    return bResult;
+    return bupdateNode;
 }
 }
 }   // namespace ns_ShouldUpdateAnimatedRef

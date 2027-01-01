@@ -289,15 +289,15 @@ namespace GameScript
         bool latentMem_ObjectReference_AddItem(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf,
                                                FormOrInventoryObj arg1, unsigned int arg2, bool arg3) throw()
         {
-            bool bResult = true;
+            bool bretVal = true;
             bool bReturnNone = true; // Q14: Keeps the error paths on a shared exit.
             TESForm* pform = arg1.GetForm();
-            TESObjectREFR* pContainer = arg1.GetContainer();
-            if (!pform && !pContainer)
+            TESObjectREFR* pcontainer = arg1.GetContainer();
+            if (!pform && !pcontainer)
             {
                 apVM->PostErrorToLogger("Cannot add None to a container", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
-            else if (pform && !pContainer && !TESContainer::ContainerCanHoldForm(pform))
+            else if (pform && !pcontainer && !TESContainer::ContainerCanHoldForm(pform))
             {
                 LogFormError(pform, "cannot be put in a container", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
@@ -305,16 +305,16 @@ namespace GameScript
             {
                 BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> spFunctor(
                     new AddItemFunctor(apSelf->GetHandle(),
-                        pform ? pform->GetFormID() : pContainer->GetFormID(),
+                        pform ? pform->GetFormID() : pcontainer->GetFormID(),
                         arg1.GetUniqueID(), arg2, arg3, apVM, auiStackID));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                bretVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
                 bReturnNone = false;
             }
             if (bReturnNone)
             {
                 apVM->ReturnFromLatent(auiStackID, BSScript::Variable::QNoneValue());
             }
-            return bResult;
+            return bretVal;
         }
     }
 }

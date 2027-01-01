@@ -1572,25 +1572,25 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     bool bpreexistingLoadingExtra[0xD6];
     memset(bpreexistingLoadingExtra, 0, sizeof(bpreexistingLoadingExtra));
-    for (BSExtraData* pextra = ExtraData.pHead; pextra; pextra = pextra->pNext) {
-        const unsigned ichangeFlag = iExtraChangeFlags[pextra->cEtype];
+    for (BSExtraData* pextraF = ExtraData.pHead; pextraF; pextraF = pextraF->pNext) {
+        const unsigned ichangeFlag = iExtraChangeFlags[pextraF->cEtype];
         if (ichangeFlag && apLoadGameBuffer->CheckChangeFlags(ichangeFlag))
-            bpreexistingLoadingExtra[pextra->cEtype] = true;
+            bpreexistingLoadingExtra[pextraF->cEtype] = true;
     }
 
-    const unsigned uiextraCount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (unsigned uiextra = 0; uiextra < uiextraCount; ++uiextra) {
+    const unsigned iextraCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (unsigned uiextra = 0; uiextra < iextraCount; ++uiextra) {
         unsigned char cextraType = 0;
         apLoadGameBuffer->LoadData(&cextraType);
         switch (cextraType) {
         case EXTRA_ATTACH_REF:
             if (pref) {
-                if (TESObjectREFR* const pattachRef = apLoadGameBuffer->LoadForm<TESObjectREFR>()) {
-                    ExtraAttachRef* const pattach = GetLoadingExtra<ExtraAttachRef>(bpreexistingLoadingExtra, cextraType);
-                    pattach->hAttachRef = pattachRef->GetHandle();
-                    ExtraDataList* const pattachList = pattachRef->pExtraList;
+                if (TESObjectREFR* const pattachref = apLoadGameBuffer->LoadForm<TESObjectREFR>()) {
+                    ExtraAttachRef* const pextraattach = GetLoadingExtra<ExtraAttachRef>(bpreexistingLoadingExtra, cextraType);
+                    pextraattach->hAttachRef = pattachref->GetHandle();
+                    ExtraDataList* const pattachList = pattachref->pExtraList;
                     pattachList->AddAttachRefChild(pref->GetHandle());
-                    pattachRef->SetObjectChanged(0, true);
+                    pattachref->SetObjectChanged(0, true);
                     pref->SetObjectChanged(0, true);
                 }
             }
@@ -1609,17 +1609,17 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_COUNT: {
-            ExtraCount* const pcount = GetLoadingExtra<ExtraCount>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadData(&pcount->iCount);
+            ExtraCount* const pextraCount = GetLoadingExtra<ExtraCount>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadData(&pextraCount->iCount);
             break;
         }
         case EXTRA_OBJECTINSTANCE: {
-            BGSObjectInstanceExtra* const pinstance = GetLoadingExtra<BGSObjectInstanceExtra>(bpreexistingLoadingExtra, cextraType);
-            BGSObjectInstanceExtra* const poldInstance = pref ? BGSObjectInstanceExtra::MakeCopy(*pinstance) : nullptr;
-            pinstance->LoadGame(apLoadGameBuffer);
+            BGSObjectInstanceExtra* const pid = GetLoadingExtra<BGSObjectInstanceExtra>(bpreexistingLoadingExtra, cextraType);
+            BGSObjectInstanceExtra* const poldInstance = pref ? BGSObjectInstanceExtra::MakeCopy(*pid) : nullptr;
+            pid->LoadGame(apLoadGameBuffer);
             Held<TESForm*> base(nullptr);
             if (pref) {
-                if (!poldInstance || pinstance->IsNotEqual(poldInstance))
+                if (!poldInstance || pid->IsNotEqual(poldInstance))
                     pref->SetObjectChanged(0, true);
                 base.value = pref->pObjectReference;
             } else {
@@ -1668,9 +1668,9 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_UNIQUE_ID: {
-            ExtraUniqueID* const puniqueID = GetLoadingExtra<ExtraUniqueID>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadData(&puniqueID->usUniqueID);
-            apLoadGameBuffer->LoadFormID(puniqueID->uiBaseID);
+            ExtraUniqueID* const pextraID = GetLoadingExtra<ExtraUniqueID>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadData(&pextraID->usUniqueID);
+            apLoadGameBuffer->LoadFormID(pextraID->uiBaseID);
             break;
         }
         case EXTRA_GLOBAL: {
@@ -1684,16 +1684,16 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_LOCATIONREFTYPE:
-            if (BGSLocationRefType* const prefType = apLoadGameBuffer->LoadForm<BGSLocationRefType>()) {
+            if (BGSLocationRefType* const plrt = apLoadGameBuffer->LoadForm<BGSLocationRefType>()) {
                 BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>& types = GetLoadingExtra<ExtraLocationRefType>(bpreexistingLoadingExtra, cextraType)->LocRefTypeA;
                 types.Clear();
-                types.Add(prefType);
+                types.Add(plrt);
             }
             break;
         case EXTRA_REFERENCE_HANDLE: {
-            ExtraReferenceHandles* const phandles = GetLoadingExtra<ExtraReferenceHandles>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(phandles->hOriginalRef);
-            apLoadGameBuffer->LoadFormID(phandles->hContainerRef);
+            ExtraReferenceHandles* const pextraReferenceHandle = GetLoadingExtra<ExtraReferenceHandles>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraReferenceHandle->hOriginalRef);
+            apLoadGameBuffer->LoadFormID(pextraReferenceHandle->hContainerRef);
             break;
         }
         case EXTRA_STARTINGWORLDORCELL: {
@@ -1702,20 +1702,20 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_OBJECT_HEALTH: {
-            ExtraObjectHealth* const pobjectHealth = GetLoadingExtra<ExtraObjectHealth>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadData(&pobjectHealth->fHealth);
-            if (const unsigned iselfDamage = BGSDestructibleObjectForm::GetSelfDamage(pref, pobjectHealth->fHealth))
+            ExtraObjectHealth* const pextraObjectHealth = GetLoadingExtra<ExtraObjectHealth>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadData(&pextraObjectHealth->fHealth);
+            if (const unsigned iselfDamage = BGSDestructibleObjectForm::GetSelfDamage(pref, pextraObjectHealth->fHealth))
                 BGSDestructibleObjectForm::SetSelfDamage(pref, iselfDamage);
             break;
         }
         case EXTRA_MODEL_SWAP: {
-            ExtraModelSwap* const pmodelSwap = GetLoadingExtra<ExtraModelSwap>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(pmodelSwap->pModelSwapForm);
+            ExtraModelSwap* const pextraModelSwap = GetLoadingExtra<ExtraModelSwap>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraModelSwap->pModelSwapForm);
             int iindex = -1;
             apLoadGameBuffer->LoadData(&iindex);
-            if (pmodelSwap->pModelSwapForm)
-                pmodelSwap->pModelSwap = BGSDestructibleObjectForm::GetModelSwap(pmodelSwap->pModelSwapForm, iindex);
-            if (pmodelSwap->pModelSwapForm && pmodelSwap->pModelSwap) {
+            if (pextraModelSwap->pModelSwapForm)
+                pextraModelSwap->pModelSwap = BGSDestructibleObjectForm::GetModelSwap(pextraModelSwap->pModelSwapForm, iindex);
+            if (pextraModelSwap->pModelSwapForm && pextraModelSwap->pModelSwap) {
                 if (pref) {
                     pref->SetObjectChanged(0, true);
                     RemoveExtra(EXTRA_SAVED_HAVOK_DATA);
@@ -1729,25 +1729,25 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             GetLoadingExtra<ExtraInitActions>(bpreexistingLoadingExtra, cextraType)->LoadGame(apLoadGameBuffer);
             break;
         case EXTRA_PACKAGESTARTLOC: {
-            ExtraPackageStartLocation* const pstartLocation = GetLoadingExtra<ExtraPackageStartLocation>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(pstartLocation->pLocationForm);
-            apLoadGameBuffer->LoadPoint(&pstartLocation->locPt);
-            apLoadGameBuffer->LoadData(&pstartLocation->fZRot);
+            ExtraPackageStartLocation* const pextraPackageStartLoc = GetLoadingExtra<ExtraPackageStartLocation>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraPackageStartLoc->pLocationForm);
+            apLoadGameBuffer->LoadPoint(&pextraPackageStartLoc->locPt);
+            apLoadGameBuffer->LoadData(&pextraPackageStartLoc->fZRot);
             break;
         }
         case EXTRA_PACKAGE: {
-            ExtraPackage* const ppackage = GetLoadingExtra<ExtraPackage>(bpreexistingLoadingExtra, cextraType);
-            Held<TESPackage**> hpack(&ppackage->pPack);
+            ExtraPackage* const pextraPackage = GetLoadingExtra<ExtraPackage>(bpreexistingLoadingExtra, cextraType);
+            Held<TESPackage**> hpack(&pextraPackage->pPack);
             apLoadGameBuffer->LoadFormID(*hpack.Get());
-            apLoadGameBuffer->LoadFormID(ppackage->hTarget);
-            apLoadGameBuffer->LoadData(&ppackage->iindex);
-            apLoadGameBuffer->LoadData(&ppackage->bActionComplete);
-            apLoadGameBuffer->LoadData(&ppackage->bActivated);
-            apLoadGameBuffer->LoadData(&ppackage->bDoneOnce);
+            apLoadGameBuffer->LoadFormID(pextraPackage->hTarget);
+            apLoadGameBuffer->LoadData(&pextraPackage->iindex);
+            apLoadGameBuffer->LoadData(&pextraPackage->bActionComplete);
+            apLoadGameBuffer->LoadData(&pextraPackage->bActivated);
+            apLoadGameBuffer->LoadData(&pextraPackage->bDoneOnce);
             if (*hpack.Get()) {
                 if ((*hpack.Get())->iProcedureType == -1) {
                     NiPointer<TESObjectREFR> spref;
-                    ReferenceHandleManager::GetSmartPointer(ppackage->hTarget, spref);
+                    ReferenceHandleManager::GetSmartPointer(pextraPackage->hTarget, spref);
                     (*hpack.Get())->CalculateProcedureType(spref);
                 }
             } else {
@@ -1756,63 +1756,63 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_RUN_ONCE_PACKAGES: {
-            ExtraRunOncePacks* const prunOncePacks = GetLoadingExtra<ExtraRunOncePacks>(bpreexistingLoadingExtra, cextraType);
-            const unsigned uicount = apLoadGameBuffer->LoadVariableSizedValue();
-            for (unsigned i = 0; i < uicount; ++i) {
+            ExtraRunOncePacks* const pextraRunOncePackages = GetLoadingExtra<ExtraRunOncePacks>(bpreexistingLoadingExtra, cextraType);
+            const unsigned isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+            for (unsigned i = 0; i < isaveGameCount; ++i) {
                 RunOncePackage* const prunOnce = new RunOncePackage;
                 apLoadGameBuffer->LoadFormID(prunOnce->pPackage);
                 apLoadGameBuffer->LoadData(&prunOnce->cday);
-                prunOncePacks->pPackageList->AddHead(prunOnce);
+                pextraRunOncePackages->pPackageList->AddHead(prunOnce);
             }
             break;
         }
         case EXTRA_OPENCLOSEACTIVATE_REF: {
-            ExtraOpenCloseActivateRef* const popenClose = GetLoadingExtra<ExtraOpenCloseActivateRef>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(popenClose->hActivateRef);
-            if (!ReferenceHandleManager::IsValid(popenClose->hActivateRef))
+            ExtraOpenCloseActivateRef* const pextraActivateRef = GetLoadingExtra<ExtraOpenCloseActivateRef>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraActivateRef->hActivateRef);
+            if (!ReferenceHandleManager::IsValid(pextraActivateRef->hActivateRef))
                 RemoveExtra(EXTRA_OPENCLOSEACTIVATE_REF);
             break;
         }
         case EXTRA_SAY_ONCE_A_DAY_TOPIC_INFO: {
-            ExtraSayTopicInfoOnceADay* const psayOnce = GetLoadingExtra<ExtraSayTopicInfoOnceADay>(bpreexistingLoadingExtra, cextraType);
-            const unsigned uicount = apLoadGameBuffer->LoadVariableSizedValue();
-            for (unsigned i = 0; i < uicount; ++i) {
-                SayOnceTopicInfos* const psaidOnce = new SayOnceTopicInfos();
-                apLoadGameBuffer->LoadFormID(psaidOnce->pInfo);
-                apLoadGameBuffer->LoadData(&psaidOnce->iDateStamp);
-                apLoadGameBuffer->LoadData(&psaidOnce->fHourStamp);
-                psayOnce->pListofSaidOnceTopicInfos->AddHead(psaidOnce);
+            ExtraSayTopicInfoOnceADay* const pextraTopicInfo = GetLoadingExtra<ExtraSayTopicInfoOnceADay>(bpreexistingLoadingExtra, cextraType);
+            const unsigned isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+            for (unsigned i = 0; i < isaveGameCount; ++i) {
+                SayOnceTopicInfos* const psayOnceTopicInfo = new SayOnceTopicInfos();
+                apLoadGameBuffer->LoadFormID(psayOnceTopicInfo->pInfo);
+                apLoadGameBuffer->LoadData(&psayOnceTopicInfo->iDateStamp);
+                apLoadGameBuffer->LoadData(&psayOnceTopicInfo->fHourStamp);
+                pextraTopicInfo->pListofSaidOnceTopicInfos->AddHead(psayOnceTopicInfo);
             }
             break;
         }
         case EXTRA_SAY_TO_TOPIC_INFO: {
-            ExtraSayToTopicInfo* const psayTo = GetLoadingExtra<ExtraSayToTopicInfo>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(psayTo->pTopic);
-            apLoadGameBuffer->LoadData(&psayTo->bVoiceDone);
-            apLoadGameBuffer->LoadData(&psayTo->fVoiceTimer);
-            apLoadGameBuffer->LoadFormID(psayTo->pExclusiveBranch);
-            apLoadGameBuffer->LoadData(&psayTo->fVoiceLengthTotal);
-            psayTo->pItem = new DialogueItem();
-            psayTo->pItem->LoadGame(apLoadGameBuffer);
-            apLoadGameBuffer->LoadFormID(psayTo->pSoundOutput);
-            apLoadGameBuffer->LoadFormID(psayTo->pCategory);
-            apLoadGameBuffer->LoadData(&psayTo->SoundID);
+            ExtraSayToTopicInfo* const pextraSayToTopicInfo = GetLoadingExtra<ExtraSayToTopicInfo>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraSayToTopicInfo->pTopic);
+            apLoadGameBuffer->LoadData(&pextraSayToTopicInfo->bVoiceDone);
+            apLoadGameBuffer->LoadData(&pextraSayToTopicInfo->fVoiceTimer);
+            apLoadGameBuffer->LoadFormID(pextraSayToTopicInfo->pExclusiveBranch);
+            apLoadGameBuffer->LoadData(&pextraSayToTopicInfo->fVoiceLengthTotal);
+            pextraSayToTopicInfo->pItem = new DialogueItem();
+            pextraSayToTopicInfo->pItem->LoadGame(apLoadGameBuffer);
+            apLoadGameBuffer->LoadFormID(pextraSayToTopicInfo->pSoundOutput);
+            apLoadGameBuffer->LoadFormID(pextraSayToTopicInfo->pCategory);
+            apLoadGameBuffer->LoadData(&pextraSayToTopicInfo->SoundID);
             break;
         }
         case EXTRA_PLAYERCRIMELIST: {
-            ExtraPlayerCrimeList* const pcrimeList = GetLoadingExtra<ExtraPlayerCrimeList>(bpreexistingLoadingExtra, cextraType);
-            const unsigned uicount = apLoadGameBuffer->LoadVariableSizedValue();
-            for (unsigned i = 0; i < uicount; ++i) {
+            ExtraPlayerCrimeList* const pextraPlayerCrimeList = GetLoadingExtra<ExtraPlayerCrimeList>(bpreexistingLoadingExtra, cextraType);
+            const unsigned isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+            for (unsigned i = 0; i < isaveGameCount; ++i) {
                 unsigned icrimeNumber = 0;
                 PackageNS::CRIME_TYPE ecrimeType = static_cast<PackageNS::CRIME_TYPE>(-1);
                 apLoadGameBuffer->LoadData(&icrimeNumber);
                 apLoadGameBuffer->LoadData(&ecrimeType);
                 if (Crime* const pcrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeinGlobalCrimeList(ecrimeType, icrimeNumber))
-                    pcrimeList->pCrime->AddHead(pcrime);
+                    pextraPlayerCrimeList->pCrime->AddHead(pcrime);
                 else
                     SaveGameWarning("Could not find crime %u with crime type %i in the global crime list for ref %s (%08X)", icrimeNumber, ecrimeType, pref ? pref->GetFormEditorID() : "UNKNOWN", pref ? pref->iFormID : 0);
             }
-            if (pcrimeList->pCrime->IsEmpty())
+            if (pextraPlayerCrimeList->pCrime->IsEmpty())
                 RemoveExtra(EXTRA_PLAYERCRIMELIST);
             break;
         }
@@ -1902,13 +1902,13 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_TRESPASS_PACKAGE: {
-            ExtraTresPassPackage* const ptrespass = GetLoadingExtra<ExtraTresPassPackage>(bpreexistingLoadingExtra, cextraType);
+            ExtraTresPassPackage* const pextraTrespassPackage = GetLoadingExtra<ExtraTresPassPackage>(bpreexistingLoadingExtra, cextraType);
             unsigned itrespassPackID = 0;
             apLoadGameBuffer->LoadFormID(itrespassPackID);
             if (itrespassPackID) {
-                ptrespass->pPack = TESPackage::CreatePackage(static_cast<PTYPE>(PTYPE_TRESPASS));
-                pSaveLoadGame->AddChangedFormID(itrespassPackID, ptrespass->pPack->iFormID);
-                ptrespass->pPack->LoadGame(apLoadGameBuffer);
+                pextraTrespassPackage->pPack = TESPackage::CreatePackage(static_cast<PTYPE>(PTYPE_TRESPASS));
+                pSaveLoadGame->AddChangedFormID(itrespassPackID, pextraTrespassPackage->pPack->iFormID);
+                pextraTrespassPackage->pPack->LoadGame(apLoadGameBuffer);
             }
             break;
         }
@@ -1928,11 +1928,11 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_LOCK: {
-            ExtraLock* const plock = GetLoadingExtra<ExtraLock>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadData(&plock->pLock->cBaseLevel);
-            apLoadGameBuffer->LoadData(&plock->pLock->cFlags);
-            apLoadGameBuffer->LoadFormID(plock->pLock->pKey);
-            apLoadGameBuffer->LoadData(&plock->pLock->uiNumTries);
+            ExtraLock* const pextraLock = GetLoadingExtra<ExtraLock>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadData(&pextraLock->pLock->cBaseLevel);
+            apLoadGameBuffer->LoadData(&pextraLock->pLock->cFlags);
+            apLoadGameBuffer->LoadFormID(pextraLock->pLock->pKey);
+            apLoadGameBuffer->LoadData(&pextraLock->pLock->uiNumTries);
             if (apLoadGameBuffer->GetVersion() < 0x36) {
                 unsigned uitimesUnlockedThrowAway = 0;
                 apLoadGameBuffer->LoadData(&uitimesUnlockedThrowAway);
@@ -1948,9 +1948,9 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             GetLoadingExtra<NonActorMagicCaster>(bpreexistingLoadingExtra, cextraType)->LoadGame(apLoadGameBuffer);
             break;
         case EXTRA_MAGICTARGET: {
-            NonActorMagicTarget* const pmagicTarget = GetLoadingExtra<NonActorMagicTarget>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(pmagicTarget->pTargetObject);
-            pmagicTarget->lActiveEffectList.Load(apLoadGameBuffer);
+            NonActorMagicTarget* const pextraNonActorMagicTarget = GetLoadingExtra<NonActorMagicTarget>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraNonActorMagicTarget->pTargetObject);
+            pextraNonActorMagicTarget->lActiveEffectList.Load(apLoadGameBuffer);
             break;
         }
         case EXTRA_ITEMDROPPER: {
@@ -1959,15 +1959,15 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_POISON: {
-            ExtraPoison* const ppoison = GetLoadingExtra<ExtraPoison>(bpreexistingLoadingExtra, cextraType);
-            ppoison->SetPoison(apLoadGameBuffer->LoadForm<AlchemyItem>());
-            apLoadGameBuffer->LoadData(&ppoison->uiCount);
+            ExtraPoison* const pextraPoison = GetLoadingExtra<ExtraPoison>(bpreexistingLoadingExtra, cextraType);
+            pextraPoison->SetPoison(apLoadGameBuffer->LoadForm<AlchemyItem>());
+            apLoadGameBuffer->LoadData(&pextraPoison->uiCount);
             break;
         }
         case EXTRA_ENCHANTMENT: {
-            ExtraEnchantment* const penchantment = GetLoadingExtra<ExtraEnchantment>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(penchantment->pEnchantment);
-            apLoadGameBuffer->LoadData(&penchantment->usCharge);
+            ExtraEnchantment* const pextraEnchantment = GetLoadingExtra<ExtraEnchantment>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraEnchantment->pEnchantment);
+            apLoadGameBuffer->LoadData(&pextraEnchantment->usCharge);
             break;
         }
         case EXTRA_HEAD_TRACK_TARGET: {
@@ -1989,16 +1989,16 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 if (pactor->QProcess())
                     pactor->ClearDismemberedLimbs();
             }
-            ExtraDismemberedLimbs* const plimbs = new ExtraDismemberedLimbs();
-            apLoadGameBuffer->LoadData(&plimbs->sLimbs);
-            apLoadGameBuffer->LoadData(&plimbs->eCauseofDeath);
-            apLoadGameBuffer->LoadData(&plimbs->eLastHitLimb);
-            apLoadGameBuffer->LoadData(&plimbs->bEaten);
-            apLoadGameBuffer->LoadFormID(plimbs->pDeathObject);
+            ExtraDismemberedLimbs* const pextraDismemberedLimbs = new ExtraDismemberedLimbs();
+            apLoadGameBuffer->LoadData(&pextraDismemberedLimbs->sLimbs);
+            apLoadGameBuffer->LoadData(&pextraDismemberedLimbs->eCauseofDeath);
+            apLoadGameBuffer->LoadData(&pextraDismemberedLimbs->eLastHitLimb);
+            apLoadGameBuffer->LoadData(&pextraDismemberedLimbs->bEaten);
+            apLoadGameBuffer->LoadFormID(pextraDismemberedLimbs->pDeathObject);
             const unsigned uilimbCount = apLoadGameBuffer->LoadVariableSizedValue();
-            plimbs->DismemberedLimbs.SetSize(uilimbCount);
+            pextraDismemberedLimbs->DismemberedLimbs.SetSize(uilimbCount);
             for (unsigned i = 0; i < uilimbCount; ++i) {
-                DismemberedLimb*& plimb = plimbs->DismemberedLimbs[i];
+                DismemberedLimb*& plimb = pextraDismemberedLimbs->DismemberedLimbs[i];
                 plimb = new DismemberedLimb();
                 if (apLoadGameBuffer->GetVersion() >= 0x17)
                     apLoadGameBuffer->LoadData(&plimb->fOffset);
@@ -2015,7 +2015,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                     plimb->ObjectArray[j].LoadGame(apLoadGameBuffer);
             }
             delete poldLimbs;
-            AddExtra(plimbs);
+            AddExtra(pextraDismemberedLimbs);
             break;
         }
         case EXTRA_TALK_TO_PLAYER: {
@@ -2024,26 +2024,26 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_ACTOR_CAUSE: {
-            ExtraActorCause* const pextraCause = GetLoadingExtra<ExtraActorCause>(bpreexistingLoadingExtra, cextraType);
+            ExtraActorCause* const pextraActorCause = GetLoadingExtra<ExtraActorCause>(bpreexistingLoadingExtra, cextraType);
             int iactorCauseID = -1;
             apLoadGameBuffer->LoadData(&iactorCauseID);
-            pextraCause->spActorCause = ActorCause::GetActorCauseByID(iactorCauseID);
-            if (!pextraCause->spActorCause)
+            pextraActorCause->spActorCause = ActorCause::GetActorCauseByID(iactorCauseID);
+            if (!pextraActorCause->spActorCause)
                 RemoveExtra(EXTRA_ACTOR_CAUSE);
             break;
         }
         case EXTRA_COMBAT_STYLE: {
-            ExtraCombatStyle* const pcombatStyle = GetLoadingExtra<ExtraCombatStyle>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(pcombatStyle->pCombatStyle);
-            if (!pcombatStyle->pCombatStyle)
+            ExtraCombatStyle* const pextraCombatStyle = GetLoadingExtra<ExtraCombatStyle>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraCombatStyle->pCombatStyle);
+            if (!pextraCombatStyle->pCombatStyle)
                 RemoveExtra(EXTRA_COMBAT_STYLE);
             break;
         }
         case EXTRA_TELEPORT: {
-            ExtraTeleport* const pteleport = GetLoadingExtra<ExtraTeleport>(bpreexistingLoadingExtra, cextraType);
-            if (!pteleport->pTeleportData)
-                pteleport->pTeleportData = new DoorTeleportData();
-            pteleport->pTeleportData->LoadGame(apLoadGameBuffer);
+            ExtraTeleport* const pextraTeleport = GetLoadingExtra<ExtraTeleport>(bpreexistingLoadingExtra, cextraType);
+            if (!pextraTeleport->pTeleportData)
+                pextraTeleport->pTeleportData = new DoorTeleportData();
+            pextraTeleport->pTeleportData->LoadGame(apLoadGameBuffer);
             break;
         }
         case EXTRA_LEVELEDCREATURE: {
@@ -2119,9 +2119,9 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_ACTIVATE_REF_CHILDREN: {
-            ExtraActivateRefChildren* const pchildren = bpreexistingLoadingExtra[cextraType] ? static_cast<ExtraActivateRefChildren*>(GetExtraData(cextraType)) : nullptr;
-            if (pchildren) {
-                apLoadGameBuffer->LoadData(&pchildren->fActivateChildrenTimer);
+            ExtraActivateRefChildren* const pextraActivateRefChildren = bpreexistingLoadingExtra[cextraType] ? static_cast<ExtraActivateRefChildren*>(GetExtraData(cextraType)) : nullptr;
+            if (pextraActivateRefChildren) {
+                apLoadGameBuffer->LoadData(&pextraActivateRefChildren->fActivateChildrenTimer);
             } else {
                 float funused;
                 apLoadGameBuffer->LoadData(&funused);
@@ -2139,32 +2139,32 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             GetLoadingExtra<ExtraLinkedRef>(bpreexistingLoadingExtra, cextraType)->LoadGame(apLoadGameBuffer);
             break;
         case EXTRA_ASHPILE_REF: {
-            ExtraAshPileRef* const pashPile = GetLoadingExtra<ExtraAshPileRef>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(pashPile->hAshPileRef);
+            ExtraAshPileRef* const pextraAshPileRef = GetLoadingExtra<ExtraAshPileRef>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraAshPileRef->hAshPileRef);
             NiPointer<TESObjectREFR> spref;
-            ReferenceHandleManager::GetSmartPointer(pashPile->hAshPileRef, spref);
+            ReferenceHandleManager::GetSmartPointer(pextraAshPileRef->hAshPileRef, spref);
             if (pref && spref && (TESObjectREFR::IsAshPile(pref) || TESObjectREFR::IsAshPile(spref)))
             {
                 ExtraDataList* const ppileList = spref->pExtraList;
                 ppileList->SetAshPileRef(pref->GetHandle());
             } else
-                RemoveExtra(pashPile, true);
+                RemoveExtra(pextraAshPileRef, true);
             break;
         }
         case EXTRA_FOLLOWER_SWIM_BREADCRUMBS: {
-            ExtraFollowerSwimBreadcrumbs* const pcrumbs = GetLoadingExtra<ExtraFollowerSwimBreadcrumbs>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadPoint(&pcrumbs->LeaderLocation);
-            apLoadGameBuffer->LoadFormID(pcrumbs->LeaderNavMeshID);
-            apLoadGameBuffer->LoadData(&pcrumbs->eLeaderState);
-            const unsigned uicount = apLoadGameBuffer->LoadVariableSizedValue();
-            for (unsigned i = 0; i < uicount; ++i) {
+            ExtraFollowerSwimBreadcrumbs* const pextraCrumbs = GetLoadingExtra<ExtraFollowerSwimBreadcrumbs>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadPoint(&pextraCrumbs->LeaderLocation);
+            apLoadGameBuffer->LoadFormID(pextraCrumbs->LeaderNavMeshID);
+            apLoadGameBuffer->LoadData(&pextraCrumbs->eLeaderState);
+            const unsigned isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+            for (unsigned i = 0; i < isaveGameCount; ++i) {
                 ExtraFollowerSwimBreadcrumb* const pcrumb = new ExtraFollowerSwimBreadcrumb();
                 apLoadGameBuffer->LoadPoint(&pcrumb->StartLocation);
                 apLoadGameBuffer->LoadFormID(pcrumb->StartNavMeshID);
                 apLoadGameBuffer->LoadPoint(&pcrumb->EndLocation);
                 apLoadGameBuffer->LoadFormID(pcrumb->EndNavMeshID);
                 apLoadGameBuffer->LoadData(&pcrumb->bEnteringWater);
-                pcrumbs->CrumbList.AddHead(pcrumb);
+                pextraCrumbs->CrumbList.AddHead(pcrumb);
             }
             break;
         }
@@ -2194,10 +2194,10 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 TESObjectCELL::QueueMovingRefOperation(pref, true);
             break;
         case EXTRA_SCENE: {
-            ExtraSceneData* const psceneData = GetLoadingExtra<ExtraSceneData>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(psceneData->pScene);
-            if (!psceneData->pScene)
-                RemoveExtra(psceneData, true);
+            ExtraSceneData* const pextraScene = GetLoadingExtra<ExtraSceneData>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(pextraScene->pScene);
+            if (!pextraScene->pScene)
+                RemoveExtra(pextraScene, true);
             break;
         }
         case EXTRA_FORCED_LANDING_MARKER: {
@@ -2217,9 +2217,9 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             break;
         }
         case EXTRA_FROMALIAS: {
-            ExtraFromAlias* const pfromAlias = GetLoadingExtra<ExtraFromAlias>(bpreexistingLoadingExtra, cextraType);
-            apLoadGameBuffer->LoadFormID(pfromAlias->pQuest);
-            apLoadGameBuffer->LoadData(&pfromAlias->uiAliasID);
+            ExtraFromAlias* const ploadextra = GetLoadingExtra<ExtraFromAlias>(bpreexistingLoadingExtra, cextraType);
+            apLoadGameBuffer->LoadFormID(ploadextra->pQuest);
+            apLoadGameBuffer->LoadData(&ploadextra->uiAliasID);
             break;
         }
         case EXTRA_ACTOR_INTERACTION:
@@ -2271,12 +2271,12 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             GetLoadingExtra<ExtraRadioRepeater>(bpreexistingLoadingExtra, cextraType)->LoadGame(apLoadGameBuffer);
             break;
         case EXTRA_CREATURE_AWAKE_SOUND: {
-            ExtraCreatureAwakeSound* const pawakeSound = GetLoadingExtra<ExtraCreatureAwakeSound>(bpreexistingLoadingExtra, cextraType);
-            if (!pawakeSound) {
+            ExtraCreatureAwakeSound* const psound = GetLoadingExtra<ExtraCreatureAwakeSound>(bpreexistingLoadingExtra, cextraType);
+            if (!psound) {
                 ExtraCreatureAwakeSound temp;
                 temp.LoadGame(apLoadGameBuffer);
             } else {
-                pawakeSound->LoadGame(apLoadGameBuffer);
+                psound->LoadGame(apLoadGameBuffer);
             }
             break;
         }

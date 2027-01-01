@@ -182,7 +182,7 @@ void BSMeshCombiner::AddTriShape(BSTriShape* apShape, bool abPreserveMarkers, un
     if (apShape->m_uFlags & 1)
         return;
 
-    const uint64_t vertexDesc = BSGeometry_GetVertexDesc(apShape);
+    const uint64_t uldesc = BSGeometry_GetVertexDesc(apShape);
     const char* markerName = BSFixedString_QString(&MarkerName);
     const bool isMarker = BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apShape->m_kName), markerName) != 0;
     bool addVertices = true;
@@ -205,8 +205,8 @@ void BSMeshCombiner::AddTriShape(BSTriShape* apShape, bool abPreserveMarkers, un
                 !(fabsf(apRootLeafAnim->fLeafFrequency - entry.fExtraLeafAnimData[1]) > real_38d1b717) &&
                 !(fabsf(apRootLeafAnim->fLeafAmplitudeRefr - entry.fExtraLeafAnimData[0]) > real_38d1b717);
 
-            for (unsigned int lod = 0; lod < 3; ++lod) {
-                const BSTArray<ShapeEntry>& shapes = entry.shapes[lod];
+            for (unsigned int l = 0; l < 3; ++l) {
+                const BSTArray<ShapeEntry>& shapes = entry.shapes[l];
                 if (shapes.size <= 0)
                     continue;
                 BSTriShape* first = shapes.Data()[0].spShape.m_pObject;
@@ -236,7 +236,7 @@ void BSMeshCombiner::AddTriShape(BSTriShape* apShape, bool abPreserveMarkers, un
         ShapeEntry shape = {apShape, ausOffset, auiPrimCount};
         const unsigned int newIndex = BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_Add(&entries);
         DescEntry& entry = entries.Data()[newIndex];
-        entry.uldesc = vertexDesc;
+        entry.uldesc = uldesc;
         entry.uiNumVerts = apShape->VertexCount;
         entry.shapes[auiLOD].Add(shape);
         if (apRootLeafAnim) {

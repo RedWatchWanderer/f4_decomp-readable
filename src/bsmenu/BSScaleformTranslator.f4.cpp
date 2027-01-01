@@ -79,29 +79,29 @@ void BSScaleformTranslator::Translate(TranslateInfo* ptranslateInfo)
     BSFixedStringWCS kbuff;
     const size_t uiLength = wcslen(pkey);
     const wchar_t* pTail = 0;
-    const bool bLeadingPair = pkey[1] == L'$';
+    const bool bkeyEndsWithFirstWhitespace = pkey[1] == L'$';
     bool bHasTail = false;
 
-    if (pkey[uiLength - 1] == L'\r' || bLeadingPair)
+    if (pkey[uiLength - 1] == L'\r' || bkeyEndsWithFirstWhitespace)
     {
-        const size_t uiBufferLength = uiLength + 1;
-        MemoryManager::AutoScrapBuffer translateBuffA(uiBufferLength * sizeof(wchar_t), 8);
-        wchar_t* pbuffer = static_cast<wchar_t*>(translateBuffA.pPtr);
-        if (bLeadingPair)
+        const size_t buffLen = uiLength + 1;
+        MemoryManager::AutoScrapBuffer translateBuffA(buffLen * sizeof(wchar_t), 8);
+        wchar_t* pscrapKey = static_cast<wchar_t*>(translateBuffA.pPtr);
+        if (bkeyEndsWithFirstWhitespace)
         {
             pTail = pkey + 1;
             while (*pTail && !isspace(*pTail))
                 ++pTail;
-            wcscpy_s(pbuffer, uiBufferLength, pkey + 1);
-            pbuffer[pTail - (pkey + 1)] = 0;
+            wcscpy_s(pscrapKey, buffLen, pkey + 1);
+            pscrapKey[pTail - (pkey + 1)] = 0;
             bHasTail = uiLength - kbuff.QLength() > 1;
         }
         else if (pkey[uiLength - 1] == L'\r')
         {
-            wcscpy_s(pbuffer, uiBufferLength, pkey);
-            pbuffer[uiLength - 1] = 0;
+            wcscpy_s(pscrapKey, buffLen, pkey);
+            pscrapKey[uiLength - 1] = 0;
         }
-        if (bLeadingPair) kbuff << pbuffer; else kbuff << pbuffer;
+        if (bkeyEndsWithFirstWhitespace) kbuff << pscrapKey; else kbuff << pscrapKey;
     }
     else
     {
@@ -113,13 +113,13 @@ void BSScaleformTranslator::Translate(TranslateInfo* ptranslateInfo)
     {
         if (bHasTail)
         {
-            const size_t uiTailLength = uiLength - kbuff.QLength();
-            const size_t uiSize = (size_t)translation.QLength() + 1 + uiTailLength;
+            const size_t suffixLen = uiLength - kbuff.QLength();
+            const size_t uiSize = (size_t)translation.QLength() + 1 + suffixLen;
             MemoryManager::AutoScrapBuffer translateBuffB(uiSize * sizeof(wchar_t), 8);
-            wchar_t* pbuffer = static_cast<wchar_t*>(translateBuffB.pPtr);
-            wcscpy_s(pbuffer, uiSize, translation.QString());
-            wcscat_s(pbuffer, uiSize, pTail);
-            ptranslateInfo->SetResult(pbuffer);
+            wchar_t* ptranslation = static_cast<wchar_t*>(translateBuffB.pPtr);
+            wcscpy_s(ptranslation, uiSize, translation.QString());
+            wcscat_s(ptranslation, uiSize, pTail);
+            ptranslateInfo->SetResult(ptranslation);
         }
         else
         {

@@ -49,8 +49,8 @@ namespace
     // The bound of a face model: the centre of its box, and the distance from there to its farthest vertex.
     void ComputeModelBound(NiBound& arBound, NiGeometryDataIteratorNiPoint3& arIterator, unsigned short auiVertices)   // src: PC_PDB_2019 0x14067b640
     {
-        float fMaxRadiusSqr = 0.0f;
-        NiGeometryDataIteratorNiPoint3 kBoundsIterator(arIterator);
+        float fRadiusSqr = 0.0f;
+        NiGeometryDataIteratorNiPoint3 iter1(arIterator);
         const NiPoint3* pkFirst = &*arIterator;
 
         // Box around the vertices (the first one is looked at twice, the last one never).
@@ -58,7 +58,7 @@ namespace
         float fMaxX = fMinX, fMaxY = fMinY, fMaxZ = fMinZ;
         for (unsigned short i = 1; i < auiVertices; i++)
         {
-            NiPoint3 kVertex = *kBoundsIterator;
+            NiPoint3 kVertex = *iter1;
             float fX = kVertex.x, fY = kVertex.y, fZ = kVertex.z;
             if (fMinX > fX)
                 fMinX = fX;
@@ -72,7 +72,7 @@ namespace
                 fMinZ = fZ;
             else if (fMaxZ < fZ)
                 fMaxZ = fZ;
-            kBoundsIterator++;
+            iter1++;
         }
 
         NiPoint3 kCenter;
@@ -81,21 +81,21 @@ namespace
         kCenter.z = (fMaxZ + fMinZ) * 0.5f;
 
         // Farthest vertex from the centre.
-        NiGeometryDataIteratorNiPoint3 kRadiusIterator(arIterator);
+        NiGeometryDataIteratorNiPoint3 iter2(arIterator);
         for (unsigned short i = 0; i < auiVertices; i++)
         {
-            NiPoint3 kPoint = *kRadiusIterator;
+            NiPoint3 kPoint = *iter2;
             kPoint -= kCenter;
             float fSqrDist = kPoint.Dot(kPoint);
-            if (fSqrDist > fMaxRadiusSqr)
-                fMaxRadiusSqr = fSqrDist;
-            kRadiusIterator++;
+            if (fSqrDist > fRadiusSqr)
+                fRadiusSqr = fSqrDist;
+            iter2++;
         }
 
         arBound.m_kCenter.x = kCenter.x;
         arBound.m_kCenter.y = kCenter.y;
         arBound.m_kCenter.z = kCenter.z;
-        arBound.m_fRadius = sqrtf(fMaxRadiusSqr);
+        arBound.m_fRadius = sqrtf(fRadiusSqr);
     }
 }
 

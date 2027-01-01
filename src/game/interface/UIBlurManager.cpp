@@ -583,10 +583,10 @@ struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add(PtrArray* array, void* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<void**>(array->data) + index) void*(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<void**>(array->data) + iindex) void*(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add
 

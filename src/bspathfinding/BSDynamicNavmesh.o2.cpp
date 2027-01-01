@@ -196,9 +196,9 @@ bool Unknown_Array::BSTArray_CopyTo_DynamicNavmesh(Unknown_Array& arDestArray)
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 Unknown_Record& dest = arDestArray[index++];
                 DynamicNavmesh_OperationRecord_operator_assign(&dest, item);
             } else {
@@ -357,9 +357,9 @@ bool Unknown_Array::BSTArray_CopyTo_BSNavmeshObstacleData(Unknown_Array& arDestA
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 arDestArray[index++] = item;
             } else {
                 Unknown_Functor functor;
@@ -380,10 +380,10 @@ bool Unknown_Array::BSTArray_CopyTo_BSNavmeshObstacleData(Unknown_Array& arDestA
 // @f4 0x1424e26b0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator {
 int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = aiStartIndex; i < size && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(arArray) + 8);
         if (data[i] == *arValue) {
@@ -699,13 +699,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_short_unsigned_short* entries, uint32_t auiHashValue, const uint16_t* aKey, const uint16_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_unsigned_short_unsigned_short* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            entry->Set(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_short_unsigned_short* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned_short_unsigned_short* cur = entry;
+            BSTScatterTableEntry_unsigned_short_unsigned_short* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -719,18 +719,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_short_unsigned_shor
                 BSTScatterTableEntry_unsigned_short_unsigned_short* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_ushort(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_short_unsigned_short* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_short_unsigned_short* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short), entry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short));
-                        home->pNext = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short), phead, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short));
+                        pcoll->pNext = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2160,16 +2160,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 BSTSmartPointer_DynamicNavmesh_BuildTask* BSTSmartPointer_operator_assign_DynamicNavmesh(BSTSmartPointer_DynamicNavmesh_BuildTask* handle, BSTSmartPointer_DynamicNavmesh_BuildTask* aRhs)
 {
     DynamicNavmesh_BuildTask* incoming = aRhs->pPtr;
-    DynamicNavmesh_BuildTask* previous = handle->pPtr;
-    if (incoming != previous) {
+    DynamicNavmesh_BuildTask* ptmp = handle->pPtr;
+    if (incoming != ptmp) {
         if (incoming)
             _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
         handle->pPtr = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
-            DynamicNavmesh_BuildTask_dtor(previous);
+        if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
+            DynamicNavmesh_BuildTask_dtor(ptmp);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
         }
     }
     return handle;

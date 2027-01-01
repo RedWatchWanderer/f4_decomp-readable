@@ -1100,15 +1100,15 @@ private:
 float HUDRadiationModel::CalculateIngestionDamage()
 {
     BSAutoLock<BSSpinLock> locker(RadiationDamageArrayLock);
-    float total = 0.0f;
+    float instantDamage = 0.0f;
     RadiationDamageArray::const_iterator it = IngestionDamageA.begin();
     const RadiationDamageArray::const_iterator& current = it;
     RadiationDamageArray::const_iterator last = IngestionDamageA.end();
     for (; current != last; ++it)
     {
-        total += (*current).GetDamageAmount();
+        instantDamage += (*current).GetDamageAmount();
     }
-    return total;
+    return instantDamage;
 }
 }   // namespace ns_HUDRadiationModel_CalculateIngestionDamage
 
@@ -1816,22 +1816,22 @@ public:
     template <class F>
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }
@@ -2110,7 +2110,7 @@ public:
 template <>
 void BSTValueEventSource<CurrentRadsDisplayMagnitude>::BroadcastEvent()
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> locker(lock);
     if (hasValue) {
         GetEventSource()->Notify(CurrentRadsDisplayMagnitude(value));
     } else {

@@ -88,21 +88,21 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* apCell) {
     TESObjectLAND* pland = apCell->GetLand();
     float fwaterHeight = apCell->GetExteriorWaterHeight();
     if (pland && fwaterHeight > -FLT_MAX) {
-        bool loaded = pland->pLoadedData != 0;
-        if (!loaded) pland->LoadVertices(false,true);
+        bool bloaded = pland->pLoadedData != 0;
+        if (!bloaded) pland->LoadVertices(false,true);
         NiPoint2 heightExtents = pland->GetMinMaxLandHeight();
         if (heightExtents.y < fwaterHeight) {
             NiPoint3 cellBlockZeroOffset = pland->GetWorldOffsetForBlock(0);
-            NiPoint3 center(cellBlockZeroOffset.x,cellBlockZeroOffset.y,fwaterHeight);
+            NiPoint3 worldtranslate(cellBlockZeroOffset.x,cellBlockZeroOffset.y,fwaterHeight);
             NiPoint3 halfExtents(2048,2048,0);
-            MultiBoundsA.Add(new BSMultiBoundAABB(center,halfExtents));
+            MultiBoundsA.Add(new BSMultiBoundAABB(worldtranslate,halfExtents));
         } else {
             NiPoint3 landPt(NiPoint3_ZERO.x,NiPoint3_ZERO.y,NiPoint3_ZERO.z);
             BoundBuilder builder;
-            for (unsigned block = 0; block < 4; ++block) {
-                NiPoint3 blockOffset = pland->GetWorldOffsetForBlock(block);
+            for (unsigned uiblock = 0; uiblock < 4; ++uiblock) {
+                NiPoint3 blockOffset = pland->GetWorldOffsetForBlock(uiblock);
                 for (unsigned vertex = 0; vertex < 289; ++vertex) {
-                    pland->GetVertex(block,vertex,landPt);
+                    pland->GetVertex(uiblock,vertex,landPt);
                     if (landPt.z < fwaterHeight) {
                         landPt.x += blockOffset.x;
                         landPt.y += blockOffset.y;
@@ -113,7 +113,7 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* apCell) {
             }
             BoundBuilder_GetMultiBounds(&builder,MultiBoundsA,fwaterHeight);
         }
-        if (!loaded) pland->UnLoadVertices();
+        if (!bloaded) pland->UnLoadVertices();
     }
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

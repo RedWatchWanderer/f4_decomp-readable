@@ -471,10 +471,10 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
 {
     bool result = false;
     bhkWorld* havokWorld = pCell->GetHavokWorld();
-    NiNode* cellRoot = pCell->Get3D();
+    NiNode* pcellRoot = pCell->Get3D();
     aspPickedRef = 0;
 
-    if (spShape && havokWorld && cellRoot)
+    if (spShape && havokWorld && pcellRoot)
     {
         hknpShapeCastQuery query;
         hknpAllHitsCollector hitCollector;
@@ -526,18 +526,18 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                     if (!result)
                     {
                         hknpWorld* world = havokWorld->spWorldNP;
-                        bhkCollisionObject* collisionObject = world->getBody(hit.hitBody.m_bodyId).m_userData;
-                        if (!collisionObject)
+                        bhkCollisionObject* pcol = world->getBody(hit.hitBody.m_bodyId).m_userData;
+                        if (!pcol)
                             continue;
 
-                        NiAVObject* sceneObject = collisionObject->sceneObject;
+                        NiAVObject* sceneObject = pcol->sceneObject;
                         if (pSkyCell)
                         {
                             NiNode* skyRoot = pSkyCell->Get3D();
                             bool bInCell = false;
                             for (NiAVObject* ancestor = sceneObject; ancestor; ancestor = ancestor->parent)
                             {
-                                if (ancestor == cellRoot || ancestor == skyRoot)
+                                if (ancestor == pcellRoot || ancestor == skyRoot)
                                 {
                                     bInCell = true;
                                     break;
@@ -555,18 +555,18 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                         TESWorldSpace* worldSpace = ptestRef->GetWorldspace();
                         if (worldSpace)
                         {
-                            const float extent = ptestRef->GetObjectReference()->GetBoundSize() * ptestRef->GetScale();
+                            const float frad = ptestRef->GetObjectReference()->GetBoundSize() * ptestRef->GetScale();
                             const float fX = ptestRef->data.Location.x;
-                            const int firstX = WorldToCellCoord(fX - extent);
+                            const int firstX = WorldToCellCoord(fX - frad);
                             const float fY = ptestRef->data.Location.y;
-                            const int firstY = WorldToCellCoord(fY - extent);
-                            const int lastX = WorldToCellCoord(fX + extent);
-                            const int lastY = WorldToCellCoord(fY + extent);
-                            if (lastX - firstX < 2 || lastY - firstY < 2)
+                            const int firstY = WorldToCellCoord(fY - frad);
+                            const int icellmaxx = WorldToCellCoord(fX + frad);
+                            const int icellmaxy = WorldToCellCoord(fY + frad);
+                            if (icellmaxx - firstX < 2 || icellmaxy - firstY < 2)
                             {
-                                for (int x = firstX; usable && x <= lastX; ++x)
+                                for (int x = firstX; usable && x <= icellmaxx; ++x)
                                 {
-                                    for (int y = firstY; usable && y <= lastY; ++y)
+                                    for (int y = firstY; usable && y <= icellmaxy; ++y)
                                     {
                                         const unsigned int key =
                                             (static_cast<unsigned int>(static_cast<short>(x)) << 16) |
@@ -575,10 +575,10 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                                         TESObjectCELL* cell = worldSpace->GetCellFromKey(key);
                                         if (cell)
                                         {
-                                            TESObjectLAND* land = cell->GetLand();
-                                            if (land)
+                                            TESObjectLAND* pland = cell->GetLand();
+                                            if (pland)
                                             {
-                                                usable = land->IsLandMarkedHiRes();
+                                                usable = pland->IsLandMarkedHiRes();
                                                 if (!WarnedRef.tree.Contains(ptestRef) && !usable)
                                                 {
                                                     WarnedRef.tree.SetAtImpl(ptestRef, ptestRef);

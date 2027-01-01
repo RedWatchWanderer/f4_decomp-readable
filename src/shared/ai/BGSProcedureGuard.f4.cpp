@@ -307,9 +307,9 @@ extern Actor* pPlayer_2;
 // src: PC_PDB_2019 0x1406e2450.
 void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
 {
-    Actor* guard = &arContext.rParams.rActor;
-    AIProcess* pproc = guard->currentProcess;
-    if (!pproc || Actor_GetProcessLevel(guard) != PROCESS_TYPE_HIGH || !pWarnAndAttackArea->IsInSameSpaceAs(guard))
+    Actor* ractor = &arContext.rParams.rActor;
+    AIProcess* pproc = ractor->currentProcess;
+    if (!pproc || Actor_GetProcessLevel(ractor) != PROCESS_TYPE_HIGH || !pWarnAndAttackArea->IsInSameSpaceAs(ractor))
         return;
 
     PackageTarget* pmodifiedSuspicion = pSuspiciousOf;
@@ -331,15 +331,15 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
             GetRefSmartPointer(spguardedRef->extraList->GetContainerReferenceHandle());
         if (spholder) {
             spguardedRef = spholder;
-            pproc->SetTarget(guard,
+            pproc->SetTarget(ractor,
                 BSPointerHandleManagerInterface<TESObjectREFR>::GetHandle(spguardedRef));
         }
-        spguardedRef->extraList->AddGuard(guard, appTimer_uiLastTime, false);
+        spguardedRef->extraList->AddGuard(ractor, appTimer_uiLastTime, false);
         spguardedRef->AddChange(INT32_MIN);
     }
 
     GuardUtils::FindActorToWarn functor;
-    GuardUtils_FindActorToWarn_ctor(&functor, *guard, arContext.rParams.quest, spguardedRef,
+    GuardUtils_FindActorToWarn_ctor(&functor, *ractor, arContext.rParams.quest, spguardedRef,
         pmodifiedSuspicion, nullptr, pWarnOnlyArea, pWarnAndAttackArea, pAttackImmediatelyArea);
     pproc->ForEachActorKnowledge(functor);
     if (!AIProcess_GetHostileGuard(pproc) && functor.CheckSuspicions(pPlayer_2))
@@ -348,7 +348,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
     if (functor.pActorToWarn) {
         BSPointerHandle<Actor> hwarnedActor =
             BSPointerHandleManagerInterface<Actor>::GetHandle(functor.pActorToWarn);
-        guard->InitiateImmediateWarningGuardPackage(hwarnedActor, pWarnAndAttackArea, hguardedRef,
+        ractor->InitiateImmediateWarningGuardPackage(hwarnedActor, pWarnAndAttackArea, hguardedRef,
             pmodifiedSuspicion, pWarnFromLoc, pWarnOnlyArea, pAttackImmediatelyArea);
     }
 }

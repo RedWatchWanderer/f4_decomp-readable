@@ -161,18 +161,18 @@ bool NiPSysMeshUpdateModifier::Update(float, NiPSysData* pkData, NiPoint3* apVer
     float* pfRotationAngles = pkData->m_pfRotationAngles;
     NiPoint3* pkRotationAxes = pkData->m_pkRotationAxes;
     for (unsigned short us = 0; us < pkData->GetNumParticles(); us++) {
-        NiAVObject* pkMesh = pkMeshData->m_spParticleMeshes->GetAt(us);
-        NiParticleInfo* pkInfo = &pkData->m_pkParticleInfo[us];
-        pkMesh->SetTranslate(apVerts[us]);
+        NiAVObject* pkParticleMesh = pkMeshData->m_spParticleMeshes->GetAt(us);
+        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[us];
+        pkParticleMesh->SetTranslate(apVerts[us]);
         if (pfRotationAngles && pkRotationAxes) {
             NiMatrix3 kRotate;
             const NiPoint3 kAxis = pkRotationAxes[us];
             kRotate.MakeRotation(pfRotationAngles[us], kAxis);
-            pkMesh->SetRotate(kRotate);
+            pkParticleMesh->SetRotate(kRotate);
         }
-        pkMesh->SetScale(fabsf(pkData->m_pfRadii[us] * pkData->m_pfSizes[us]));
-        NiUpdateData UpdateData(pkInfo->m_fAge);
-        pkMesh->UpdateDownwardPass(UpdateData, 0);
+        pkParticleMesh->SetScale(fabsf(pkData->m_pfRadii[us] * pkData->m_pfSizes[us]));
+        NiUpdateData UpdateData(pkCurrentParticle->m_fAge);
+        pkParticleMesh->UpdateDownwardPass(UpdateData, 0);
     }
     return true;
 }

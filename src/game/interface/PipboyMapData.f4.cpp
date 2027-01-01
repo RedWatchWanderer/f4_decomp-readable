@@ -925,15 +925,15 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TravelMarkerStateChange::
     TravelLocationsMarkers.GetValue(evt.pData, pMarker);
     if (pMarker)
     {
-        PipboyPrimitiveValue<bool>* pTravel = pMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_LocationDiscoveredFlagKeySC);
+        PipboyPrimitiveValue<bool>* pdiscoveredFlag = pMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_LocationDiscoveredFlagKeySC);
         const bool bTravel = evt.pData->GetTravelLoc();
-        SetPipboyValue(*pTravel, bTravel);
+        SetPipboyValue(*pdiscoveredFlag, bTravel);
 
         NiPointer<TESObjectREFR> spmarkerRef(evt.hMarkerRef);
-        PipboyPrimitiveValue<bool>* pVisible = pMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC);
+        PipboyPrimitiveValue<bool>* pvisibleFlag = pMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC);
         const bool bVisible = evt.pData->GetVisible() && !evt.pData->GetHidden()
                               && spmarkerRef.m_pObject && !(bool)((spmarkerRef.m_pObject->iFormFlags >> 11) & 1);
-        SetPipboyValue(*pVisible, bVisible);
+        SetPipboyValue(*pvisibleFlag, bVisible);
 
         PipboyPrimitiveValue<unsigned int>* pmarkerType = pMarker->GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyMapData_MarkerIconTypeKeySC);
         if (BGSLocation* pmarkerLoc = spmarkerRef.m_pObject->GetEditorLocation())
@@ -952,10 +952,10 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TravelMarkerStateChange::
                     NiPointer<TESObjectREFR> spcurrentSelectedMapMarker(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetTravelLocationRefr(evt.SelectedMarkerIndex));
                     if (spcurrentSelectedMapMarker.m_pObject)
                     {
-                        if (BGSLocation* pCurrentLocation = spcurrentSelectedMapMarker.m_pObject->GetEditorLocation())
+                        if (BGSLocation* pcurrentSelectedLoc = spcurrentSelectedMapMarker.m_pObject->GetEditorLocation())
                         {
                             const WorkshopKeywordFunctor findKeywordFunctor(raider, bcurrentMarkerIsWorkshop);
-                            BGSLocation_ForEachSpecialRef_lambda_f6114e88(pCurrentLocation, findKeywordFunctor);
+                            BGSLocation_ForEachSpecialRef_lambda_f6114e88(pcurrentSelectedLoc, findKeywordFunctor);
                         }
                         if (bcurrentMarkerIsWorkshop && bmarkerToUpdateIsWorkshop
                             && spmarkerRef.m_pObject != spcurrentSelectedMapMarker.m_pObject)
@@ -1280,20 +1280,20 @@ BSContainer::ForEachResult PipboyMapData::AddTravelLocationFunctor::operator()(O
             rlocationObj.AddMember(PipboyMapData_LocationMarkerFormIdKeySC, new PipboyPrimitiveValue<unsigned int>(markerFormID, &rlocationObj));
             PipboyMapData_UpdateMarkerPositionFromRef(rlocationObj, ObjectRefHandle(arMarker), MapMarker::MS_WORLD, FLT_MAX);
 
-            BGSLocation* location = (*reinterpret_cast<TESObjectREFR_vtbl**>(markerRef))->GetEditorLocation(markerRef);
-            if (location)
+            BGSLocation* pmarkerLoc = (*reinterpret_cast<TESObjectREFR_vtbl**>(markerRef))->GetEditorLocation(markerRef);
+            if (pmarkerLoc)
             {
-                unsigned int locationFormID = location->iFormID;
+                unsigned int locationFormID = pmarkerLoc->iFormID;
                 rlocationObj.AddMember(PipboyMapData_LocationFormIdKeySC, new PipboyPrimitiveValue<unsigned int>(locationFormID, &rlocationObj));
-                const BGSKeyword* clearableKeyword = reinterpret_cast<const BGSKeyword*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[255]);
-                if (clearableKeyword && (*reinterpret_cast<IKeywordFormBase_vtbl* const*>(&location->keywords))->HasKeyword(&location->keywords, clearableKeyword, nullptr))
+                const BGSKeyword* pclearableKeyword = reinterpret_cast<const BGSKeyword*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[255]);
+                if (pclearableKeyword && (*reinterpret_cast<IKeywordFormBase_vtbl* const*>(&pmarkerLoc->keywords))->HasKeyword(&pmarkerLoc->keywords, pclearableKeyword, nullptr))
                 {
-                    bool cleared = location->bCleared;
+                    bool cleared = pmarkerLoc->bCleared;
                     rlocationObj.CreateMember<bool>(PipboyMapData_DungeonClearedStatusSC, cleared);
                 }
                 AddWorkshopDataFunc addWorkshopDataFunc;
                 addWorkshopDataFunc.rlocationObj = &rlocationObj;
-                BGSLocation_ForEachSpecialRef_lambda_dce3c2e4(location, addWorkshopDataFunc);
+                BGSLocation_ForEachSpecialRef_lambda_dce3c2e4(pmarkerLoc, addWorkshopDataFunc);
             }
 
             pTravelLocationMap->table.SetAt(pmarkerData, plocationObj);
@@ -3560,7 +3560,7 @@ void PipboyMapData::UpdateCustomMarker()
     // The PDB lists spmarkerRefrHandle as a local whose smart-pointer lifetime spans the updates below.
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spmarkerRefrHandle(markerRefrHandle);
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > localMarker =
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > localMarkerRefrHandle =
         (pPlayer_2->QPlayerMapMarker() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
@@ -3569,7 +3569,7 @@ void PipboyMapData::UpdateCustomMarker()
                   MapMarker::MS_LOCAL,
                   false);
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > worldMarker =
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > worldMarkerRefrHandle =
         (pPlayer_2->QPlayerMapMarker() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
@@ -3580,19 +3580,19 @@ void PipboyMapData::UpdateCustomMarker()
 
     {
         BSAutoLock<BSCriticalSection> lock(PipboyDataMutex);
-        *pLocalCustomMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (localMarker != BSUntypedPointerHandle_21_5_hNull);
-        *pWorldCustomMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (worldMarker != BSUntypedPointerHandle_21_5_hNull);
+        *pLocalCustomMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (localMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull);
+        *pWorldCustomMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (worldMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull);
 
-        if (localMarker != BSUntypedPointerHandle_21_5_hNull)
+        if (localMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull)
         {
             BSAutoLock<BSCriticalSection> lock(PipboyDataMutex);
-            UpdateMarkerPositionFromRef(*pLocalCustomMarker, localMarker, MapMarker::MS_LOCAL, FLT_MAX);
+            UpdateMarkerPositionFromRef(*pLocalCustomMarker, localMarkerRefrHandle, MapMarker::MS_LOCAL, FLT_MAX);
         }
 
-        if (worldMarker != BSUntypedPointerHandle_21_5_hNull)
+        if (worldMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull)
         {
             BSAutoLock<BSCriticalSection> lock(PipboyDataMutex);
-            UpdateMarkerPositionFromRef(*pWorldCustomMarker, worldMarker, MapMarker::MS_WORLD, FLT_MAX);
+            UpdateMarkerPositionFromRef(*pWorldCustomMarker, worldMarkerRefrHandle, MapMarker::MS_WORLD, FLT_MAX);
         }
     }
 }
@@ -4035,7 +4035,7 @@ void PipboyMapData::UpdatePowerArmorMarker()
     // The PDB lists spmarkerRefrHandle as a local whose smart-pointer lifetime spans the updates below.
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spmarkerRefrHandle(markerRefrHandle);
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > localMarker =
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > localMarkerRefrHandle =
         (pPlayer_2->QLastUsedPowerArmor() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
@@ -4044,7 +4044,7 @@ void PipboyMapData::UpdatePowerArmorMarker()
                   MapMarker::MS_LOCAL,
                   false);
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > worldMarker =
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > worldMarkerRefrHandle =
         (pPlayer_2->QLastUsedPowerArmor() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
@@ -4055,20 +4055,20 @@ void PipboyMapData::UpdatePowerArmorMarker()
 
     {
         BSAutoLock<BSCriticalSection> lock(PipboyDataMutex);
-        *pLocalPowerArmorMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (localMarker != BSUntypedPointerHandle_21_5_hNull);
-        *pWorldPowerArmorMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (worldMarker != BSUntypedPointerHandle_21_5_hNull);
+        *pLocalPowerArmorMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (localMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull);
+        *pWorldPowerArmorMarker->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC) = (worldMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull);
     }
 
-    if (localMarker != BSUntypedPointerHandle_21_5_hNull)
+    if (localMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull)
     {
         BSAutoLock<BSCriticalSection> lock(PipboyDataMutex);
-        UpdateMarkerPositionFromRef(*pLocalPowerArmorMarker, localMarker, MapMarker::MS_LOCAL, PlayerLastLocalPosition.z);
+        UpdateMarkerPositionFromRef(*pLocalPowerArmorMarker, localMarkerRefrHandle, MapMarker::MS_LOCAL, PlayerLastLocalPosition.z);
     }
 
-    if (worldMarker != BSUntypedPointerHandle_21_5_hNull)
+    if (worldMarkerRefrHandle != BSUntypedPointerHandle_21_5_hNull)
     {
         BSAutoLock<BSCriticalSection> lock(PipboyDataMutex);
-        UpdateMarkerPositionFromRef(*pWorldPowerArmorMarker, worldMarker, MapMarker::MS_WORLD, PlayerLastWorldPosition.z);
+        UpdateMarkerPositionFromRef(*pWorldPowerArmorMarker, worldMarkerRefrHandle, MapMarker::MS_WORLD, PlayerLastWorldPosition.z);
     }
 }
 }   // namespace ns_PipboyMapData_UpdatePowerArmorMarker

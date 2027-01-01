@@ -199,17 +199,17 @@ bool ShaderReferenceEffect::Update(float afTimeDelta) throw() {
         running = false;
       else {
         Methods()->UpdatePosition(this);
-        float alpha = 1.0f;
+        float falpha = 1.0f;
         if (Actor *actor = target->cFormType == 65 ? static_cast<Actor *>(target) : 0) {
           NiAVObject *root = actor->Get3D();
           const NiRTTI *type = root ? root->GetRTTI() : 0;
           for (;;) {
             if (!type) {
-              alpha = actor->Methods()->GetAlpha(actor);
+              falpha = actor->Methods()->GetAlpha(actor);
               break;
             }
             if (type == &BSFadeNode_ms_RTTI) {
-              alpha = static_cast<BSFadeNode *>(root)->fCurrentFade;
+              falpha = static_cast<BSFadeNode *>(root)->fCurrentFade;
               break;
             }
             type = type->base;
@@ -218,22 +218,22 @@ bool ShaderReferenceEffect::Update(float afTimeDelta) throw() {
           if (fmult > 1.9f)
             fmult -= 2.0f;
           if (fmult > 0.0f)
-            alpha /= fmult;
-          if (alpha > 1.0f)
-            alpha = 1.0f;
-          else if (alpha < 0.0f)
-            alpha = 0.0f;
+            falpha /= fmult;
+          if (falpha > 1.0f)
+            falpha = 1.0f;
+          else if (falpha < 0.0f)
+            falpha = 0.0f;
         }
-        bool fullTime = fAge >= pEffectData->GetFullEffectTime();
-        bool done = finished && fullTime;
+        bool bminimumTimeElapsed = fAge >= pEffectData->GetFullEffectTime();
+        bool done = finished && bminimumTimeElapsed;
         if (pEffectShaderData && !uiPushCount) {
           bool fade = bFinished && fEffectShaderAge >= pEffectData->GetFadeInTime();
           pEffectData->AnimateEffectShader(pEffectShaderData, afTimeDelta, fAlphaTimer, fEffectShaderAge,
                                            fade);
-          pEffectShaderData->FillColor.a *= alpha;
-          pEffectShaderData->RimColor.a *= alpha;
+          pEffectShaderData->FillColor.a *= falpha;
+          pEffectShaderData->RimColor.a *= falpha;
           if (!(pEffectShaderData->fBaseRimAlpha <= 0 && pEffectShaderData->fBaseFillAlpha <= 0 &&
-                fullTime))
+                bminimumTimeElapsed))
             done = false;
           if (fade && Particles.bHasData)
             Particles.Stop();

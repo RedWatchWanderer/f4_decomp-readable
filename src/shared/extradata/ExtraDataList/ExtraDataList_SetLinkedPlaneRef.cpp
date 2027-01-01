@@ -121,12 +121,12 @@ public:
 void ExtraDataList::SetLinkedPlaneRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, int aiEdge)
 {
     AutoMemContext memContext(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
-    ExtraOcclusionPlaneRefData* pPlaneData =
+    ExtraOcclusionPlaneRefData* pextra =
         static_cast<ExtraOcclusionPlaneRefData*>(GetExtraData(EXTRA_OCCLUSION_PLANE_REF_DATA));
-    if (!pPlaneData && !ahRef.IsBitwiseNull())
+    if (!pextra && !ahRef.IsBitwiseNull())
     {
-        pPlaneData = new ExtraOcclusionPlaneRefData;
-        pPlaneData->pData = new OcclusionPlaneLinkedRefData;
-        AddExtra(pPlaneData);
+        pextra = new ExtraOcclusionPlaneRefData;
+        pextra->pData = new OcclusionPlaneLinkedRefData;
+        AddExtra(pextra);
     }
 }

@@ -116,11 +116,11 @@ public:
 
 // src: PC_PDB_2019 0x1416a6b70
 bool AnimationFileManagerSingleton::LoadSavedIdle(const BSFixedString& arAnimationFilename, uint64_t auiAnimationGraph) const {
-    bool bResult = false;
+    bool bret = false;
     HkxHandle tempHandle;
     if (LoadIdle(arAnimationFilename, tempHandle))
-        bResult = AddLoadedIdle(arAnimationFilename, tempHandle, auiAnimationGraph) != (uint32_t)-1;
-    return bResult;
+        bret = AddLoadedIdle(arAnimationFilename, tempHandle, auiAnimationGraph) != (uint32_t)-1;
+    return bret;
 }
 }   // namespace ns_AnimationFileManagerSingleton_LoadSavedIdle
 
@@ -473,12 +473,12 @@ unsigned int AddLoadedIdle(const BSFixedString& arAnimationName, const BSResourc
     BSAutoWriteLock kLock(LoadedIdleLock);
 
     uint32_t uiFound = 0xffffffff;
-    for (uint32_t i = 0; uiFound == 0xffffffff; ++i) {
-        if (i >= LoadedHandleAndBindingA.size)
+    for (uint32_t ui = 0; uiFound == 0xffffffff; ++ui) {
+        if (ui >= LoadedHandleAndBindingA.size)
             break;
         LoadedIdle* pData = LoadedHandleAndBindingA.GetData();
-        if (pData[i].kHandle.pEntry == arIdleHandle.pEntry && auiAnimGraph == pData[i].uiAnimGraph)
-            uiFound = i;
+        if (pData[ui].kHandle.pEntry == arIdleHandle.pEntry && auiAnimGraph == pData[ui].uiAnimGraph)
+            uiFound = ui;
     }
 
     uint32_t uiIndex;
@@ -635,11 +635,11 @@ const BSResource::RHandleTypeDummy& GetHandleAndNameAtIndex(unsigned int auiInde
     }
 
     BSAutoReadLock lock(LoadedIdleLock);
-    bool valid = auiIndex < LoadedHandleAndBindingA.size;
-    if (valid) {
+    bool bindexValid = auiIndex < LoadedHandleAndBindingA.size;
+    if (bindexValid) {
         arAnimationFilename = LoadedHandleAndBindingA[auiIndex].filename;
     }
-    if (valid) return LoadedHandleAndBindingA[auiIndex].handle;
+    if (bindexValid) return LoadedHandleAndBindingA[auiIndex].handle;
     return nullHandle;
 }
 
@@ -978,21 +978,21 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<T> it = begin();
+    BSTArrayIterator<T> curr = begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 
@@ -1117,21 +1117,21 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<T> it = begin();
+    BSTArrayIterator<T> curr = begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 
@@ -1239,21 +1239,21 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<T> it = begin();
+    BSTArrayIterator<T> curr = begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bshouldDelete = false;
-        eResult = aFunctor(*it, bshouldDelete);
+        eResult = aFunctor(*curr, bshouldDelete);
         if (bshouldDelete)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 
@@ -1365,21 +1365,21 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<T> it = begin();
+    BSTArrayIterator<T> curr = begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 
@@ -1443,9 +1443,9 @@ struct BSTArray_LoadingIdleAnimData {
 };
 // src: PC_PDB_2019 0x1416a9390
 void BSTArray_LoadingIdleAnimData::BSTArray_ConstructItems_LoadingIdleAnimData(unsigned aiStartIndex, unsigned aiCount, const LoadingIdleAnimData& aP0) {
-    LoadingIdleAnimData* current = pBuffer + aiStartIndex;
-    for(unsigned i = 0; i < aiCount; ++i, ++current)
-        new(current) LoadingIdleAnimData(aP0);
+    LoadingIdleAnimData* ploc = pBuffer + aiStartIndex;
+    for(unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new(ploc) LoadingIdleAnimData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadingIdleAnimData
 
@@ -1857,7 +1857,7 @@ static_assert(sizeof(BSAnimationGraphManager) == 0xe0, "manager size");
 template<> void BSAnimationGraphManager::ForEachAnimationGraph<lambda_1638893e1e4f2f9c8b80aa8bb41e5b6b>(const lambda_1638893e1e4f2f9c8b80aa8bb41e5b6b& arFunctorC) const
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x73), false, 0, 0);
-    BSAutoLock<BSSpinLock> kLock(slUpdateLock);
+    BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
     BSContainer::ForEachResult result = BSContainer::Continue;
     uint32_t i = 0;
     while (i < spGraphA.size && result == BSContainer::Continue)

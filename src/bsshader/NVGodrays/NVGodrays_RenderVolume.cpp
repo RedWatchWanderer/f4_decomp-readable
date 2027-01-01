@@ -489,7 +489,7 @@ namespace NVGodrays
 {
     void RenderVolume(BSShadowLight* apShadowLight, int iDepthSourceOverride)
     {
-        ID3D11DeviceContext* pContext = BSGraphics_pContext;
+        ID3D11DeviceContext* renderCtx = BSGraphics_pContext;
         int depth_source = iDepthSourceOverride;
         if (depth_source < 0)
             depth_source = apShadowLight->lShadowMapData[0].iShadowMap;
@@ -563,10 +563,10 @@ namespace NVGodrays
         }
 
         GFSDK_GodraysLib_LightDesc lightDesc;
-        NiLight* pLight = apShadowLight->spLight;
-        float fDimmer = pLight->m_fDimmer;
+        NiLight* light_source = apShadowLight->spLight;
+        float fDimmer = light_source->m_fDimmer;
         float fGodray = apShadowLight->QGodrayIntensity();
-        NiColor light_intensity = pLight->m_kDiff;
+        NiColor light_intensity = light_source->m_kDiff;
         float fScale = fGodray * fDimmer;
         lightDesc.vIntensity.x = light_intensity.r * fScale;
         lightDesc.vIntensity.y = light_intensity.g * fScale;
@@ -616,7 +616,7 @@ namespace NVGodrays
 
                 BSShadowFrustumLight* pFrustum = static_cast<BSShadowFrustumLight*>(apShadowLight);
                 float fNear = pFrustum->fNearClip;
-                float fFar = pFrustum->fFarClip;
+                float light_far = pFrustum->fFarClip;
 
                 gfsdk_float3 light_pos = { light_camera.m_kWorld.m_Translate.x, light_camera.m_kWorld.m_Translate.y, light_camera.m_kWorld.m_Translate.z };
                 NiPoint3 light_dir = light_camera.GetWorldDirection();
@@ -627,15 +627,15 @@ namespace NVGodrays
                 lightDesc.Spotlight.fAttenuationFactors[0] = 0.0f;
                 lightDesc.Spotlight.fAttenuationFactors[1] = 1.0f;
                 lightDesc.Spotlight.fAttenuationFactors[2] = 2.0f;
-                lightDesc.Spotlight.fAttenuationFactors[3] = fFar;
+                lightDesc.Spotlight.fAttenuationFactors[3] = light_far;
 
-                float fFOV = 2.0f * NiACos(lightDesc.Spotlight.fFalloff_CosTheta);
+                float fov = 2.0f * NiACos(lightDesc.Spotlight.fFalloff_CosTheta);
                 if (BSShadowLight_QGodrayNearClipDistance(apShadowLight) >= 0.0f)
                     fNear = BSShadowLight_QGodrayNearClipDistance(apShadowLight);
                 if (NVGodrays_override_near_distance >= 0.0f)
                     fNear = NVGodrays_override_near_distance;
 
-                apShadowLight->SetFrustumFOV(fFOV, fFOV, &light_camera, fNear, fFar);
+                apShadowLight->SetFrustumFOV(fov, fov, &light_camera, fNear, light_far);
                 NiUpdateData updatedata;
                 light_camera.Update(updatedata);
             }
@@ -673,35 +673,35 @@ namespace NVGodrays
         unsigned int uiDSIdx = BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth_source);
         ID3D11ShaderResourceView* pDepthSRV = BSGraphics::gRenderer.Data.pDepthStencilTargetsA[uiDSIdx].pSRViewDepth;
 
-        unsigned int uiGridRes = NVGodrays_override_grid_resolution > 0 ? static_cast<unsigned int>(NVGodrays_override_grid_resolution) : BSShadowLight_QGodrayGridResolution(apShadowLight);
-        uiGridRes /= NVGodrays_grid_scale;
+        unsigned int volume_grid_resolution = NVGodrays_override_grid_resolution > 0 ? static_cast<unsigned int>(NVGodrays_override_grid_resolution) : BSShadowLight_QGodrayGridResolution(apShadowLight);
+        volume_grid_resolution /= NVGodrays_grid_scale;
 
         ID3D11RenderTargetView* old_rtv = 0;
         ID3D11DepthStencilView* old_dsv = 0;
         if ((NVGodrays_debug_mode & 1) != 0)
         {
-            pContext->OMGetRenderTargets(1, &old_rtv, &old_dsv);
-            unsigned int uiRTIdx = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, 26);
+            renderCtx->OMGetRenderTargets(1, &old_rtv, &old_dsv);
+            unsigned int albedoSpec = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, 26);
             unsigned int uiDS1Idx = BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1);
-            ID3D11RenderTargetView* rtv = BSGraphics::gRenderer.Data.pRenderTargetsA[uiRTIdx].pRTView;
+            ID3D11RenderTargetView* rtv = BSGraphics::gRenderer.Data.pRenderTargetsA[albedoSpec].pRTView;
             ID3D11DepthStencilView* dsv = BSGraphics::gRenderer.Data.pDepthStencilTargetsA[uiDS1Idx].pDSView[0];
-            pContext->OMSetRenderTargets(1, &rtv, dsv);
+            renderCtx->OMSetRenderTargets(1, &rtv, dsv);
         }
 
         GFSDK_GodraysLib_RenderVolume(
             NVGodrays_godrays_ctx,
-            pContext,
+            renderCtx,
             &shadowmapDesc,
             pDepthSRV,
             &lightDesc,
             1.0f,
             NVGodrays_quality_settings->tessellation_target,
-            uiGridRes,
+            volume_grid_resolution,
             NVGodrays_DEPTH_BIAS);
 
         if ((NVGodrays_debug_mode & 1) != 0)
         {
-            pContext->OMSetRenderTargets(1, &old_rtv, old_dsv);
+            renderCtx->OMSetRenderTargets(1, &old_rtv, old_dsv);
             if (old_rtv)
                 old_rtv->Release();
             if (old_dsv)

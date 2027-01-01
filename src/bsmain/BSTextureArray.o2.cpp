@@ -283,12 +283,12 @@ uint32_t BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add(ScrapPo
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add
 
@@ -307,11 +307,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add
 
@@ -353,17 +353,17 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, Arg1* apArg1)
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	unsigned int v2 = (unsigned int)r0;
-	if (v1)
+	if (ploc)
 	{
-	v1->u0 = apArg1->ID_uiFile;
-	v1->u4 = apArg1->ID_uiExt;
-	v1->u8 = apArg1->ID_uiDir;
-	v1->uc = apArg1->uiRefCount;
-	v1->u10 = apArg1->pEntry;
-	v1->u18 = apArg1->uiPriority;
-	v1->u1c = apArg1->uiLastPrefetchFrame;
+	ploc->u0 = apArg1->ID_uiFile;
+	ploc->u4 = apArg1->ID_uiExt;
+	ploc->u8 = apArg1->ID_uiDir;
+	ploc->uc = apArg1->uiRefCount;
+	ploc->u10 = apArg1->pEntry;
+	ploc->u18 = apArg1->uiPriority;
+	ploc->u1c = apArg1->uiLastPrefetchFrame;
 	}
 	return v2;
 }
@@ -452,9 +452,9 @@ public:
     // constructor in T it copy-constructs.
     uint32_t Add(T&& aValue)
     {
-        uint32_t index = AddUninitialized();
-        new (&static_cast<T*>(this->data)[index]) T(aValue);
-        return index;
+        uint32_t iindex = AddUninitialized();
+        new (&static_cast<T*>(this->data)[iindex]) T(aValue);
+        return iindex;
     }
 
     // Destroys the items, frees the block only when asked; the size drops to 0 either way (if there is a block).

@@ -153,13 +153,13 @@ void BSXAudio2GameSound::SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket& arPa
     unsigned int EndSampleIndex = QSrc()->GetSampleIndexForDataOffset(arPacket.uiPlaybackBufferUtilization + uiDataOffset);
 
     XAUDIO2_BUFFER_WMA wmaBuffer = { 0 };
-    XAUDIO2_BUFFER_WMA* p_wmaBuffer = 0;
+    XAUDIO2_BUFFER_WMA* pwmaBuffer = 0;
 
     if (353 == *QSrc()->pFormatTag)
     {
         wmaBuffer.PacketCount = submissionBuffer.AudioBytes / QSrc()->usBlockAlign;
         unsigned int uipacketIndex = arPacket.uiDataOffset / QSrc()->usBlockAlign;
-        p_wmaBuffer = &wmaBuffer;
+        pwmaBuffer = &wmaBuffer;
         if (uipacketIndex != 0)
         {
             unsigned int* pdpdsArray = QSrc()->pCumulativeBytes; // Q14: the cumulative packet byte array, kept for the bytes (the PDB lists no such local); 832 B with it, 845 B without
@@ -200,25 +200,25 @@ void BSXAudio2GameSound::SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket& arPa
         submissionBuffer.PlayLength = uiloopEnd - submissionBuffer.PlayBegin - uipacketStart;
     }
 
-    bool bSucceeded;
+    bool bsuccess;
     if (iSeekSampleOffset != -1)
     {
         if (((unsigned char)(uiStateFlags >> 7) & 1) == 0 && ((unsigned char)(uiStateFlags >> 9) & 1) == 0 ||
             pSourceVoice->Stop(0, 0) >= 0 &&
             pSourceVoice->FlushSourceBuffers() >= 0)
         {
-            pSourceVoice->SubmitSourceBuffer(&submissionBuffer, p_wmaBuffer);
+            pSourceVoice->SubmitSourceBuffer(&submissionBuffer, pwmaBuffer);
         }
-        bSucceeded = StartXAudio2Voice(iSeekSampleOffset) >= 0;
+        bsuccess = StartXAudio2Voice(iSeekSampleOffset) >= 0;
         iSeekSampleOffset = -1;
         BSAudioManager_QInstance().SignalSeekComplete(uiSoundID);
     }
     else
     {
-        bSucceeded = pSourceVoice->SubmitSourceBuffer(&submissionBuffer, p_wmaBuffer) >= 0;
+        bsuccess = pSourceVoice->SubmitSourceBuffer(&submissionBuffer, pwmaBuffer) >= 0;
     }
 
-    if (bSucceeded)
+    if (bsuccess)
     {
         ++usPacketsInQueue;
         ++uiPacketsSubmitted;

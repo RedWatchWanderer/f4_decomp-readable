@@ -558,11 +558,11 @@ struct CombatBehaviorTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t CombatBehaviorTreeNodePtrArray::Add(CombatBehaviorTreeNode* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(CombatBehaviorTreeNode*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<CombatBehaviorTreeNode**>(data)[index]) CombatBehaviorTreeNode*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(CombatBehaviorTreeNode*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<CombatBehaviorTreeNode**>(data)[iindex]) CombatBehaviorTreeNode*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_Add
 

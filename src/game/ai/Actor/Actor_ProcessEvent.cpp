@@ -272,7 +272,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
     }
   }
   IMovementMotionDrivenControl *pmotionControl = AsActor()->spMovementController.pPtr->GetInterface(IMovementMotionDrivenControl_TypeString);
-  const bool bgraphDrivenRotation = Actor_GetTransformFromGraph(AsActor());
+  const bool buseGraphTransformC = Actor_GetTransformFromGraph(AsActor());
   AnimationGraphManagerPtr spanimGraphMgr;
   RagdollSystemUtils::HasRagdollFunctor hasRagdollFunc;
   ForEachAnimationGraph(hasRagdollFunc);
@@ -296,7 +296,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
     }
     TESObjectREFR_SetAngleOnReferenceZ(AsActor(), newRotEuler.z);
     TESObjectREFR_SetLocationOnReference(AsActor(), newTransf.m_Translate);
-  } else if (bgraphDrivenRotation && pmotionControl) {
+  } else if (buseGraphTransformC && pmotionControl) {
     if (nKnockState == 6 && pcon) {
       NiPoint3 pos;
       bhkCharacterController_GetPosition_NiPoint3(pcon, pos);
@@ -320,7 +320,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
     ActorMovementData moveData;
     if (AsActor()->pCurrentProcess)
       AIProcess_GetMovementOutputData(AsActor()->pCurrentProcess, moveData);
-    const bool ballowRotation = pmotionControl->IsAllowingRotation();
+    const bool bgraphMotionAdditive = pmotionControl->IsAllowingRotation();
     NiPoint3 handlerDelta;
     MovementUtils_ComputeDirectionFromEulerAngles(moveData.HandlerData.MovementRotation, handlerDelta);
     handlerDelta *= moveData.HandlerData.fMovementSpeed * ftimeDelta;
@@ -332,7 +332,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
       niprotation.x = rotationDelta.x;
       niprotation.y = rotationDelta.y;
       niprotation.z = rotationDelta.z;
-    } else if (ballowRotation) {
+    } else if (bgraphMotionAdditive) {
       niprotation += rotationDelta;
     } else if (AsActor() == TESObjectREFR_pPlayerRefr) {
       niprotation.x += rotationDelta.x;

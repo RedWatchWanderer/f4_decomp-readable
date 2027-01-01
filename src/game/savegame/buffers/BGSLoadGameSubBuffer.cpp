@@ -324,8 +324,8 @@ extern void* pSaveLoadManager;
 
 void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 {
-    Target* target = apForm->IsReference();
-    if (target)
+    Target* pref = apForm->IsReference();
+    if (pref)
     {
         char saveFormBuffer[0x30];
         BGSSaveGameBuffer* buffer = (BGSSaveGameBuffer*)saveFormBuffer;
@@ -335,7 +335,7 @@ void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
         bool extra = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
         BGSSaveFormBuffer_SetHeader(buffer, id, 0x10000000, flag, extra);
         buffer->pForm = apForm;
-        TESObjectREFR_SaveAnimation(target, buffer);
+        TESObjectREFR_SaveAnimation(pref, buffer);
         BGSLoadGameSubBuffer_CopyBuffer(this, buffer);
         buffer->BGSSaveGameBuffer::~BGSSaveGameBuffer();
     }
@@ -989,29 +989,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTabl
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->next) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (pentry->key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->value;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->next = table->pTerminator;
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    previous = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -1030,16 +1030,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TESForm_BGSLoadGameSubBuffer(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1279,13 +1279,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_N
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -1299,22 +1299,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_N
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1472,9 +1472,9 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
     if (pref == nullptr)
         goto loadBuffer;
 
-    bool has3D = TESObjectREFR_Get3D(pref) != nullptr;
+    bool bhas3D = TESObjectREFR_Get3D(pref) != nullptr;
     void* form65 = (pref->cFormType == 65) ? pref : nullptr;
-    if (has3D)
+    if (bhas3D)
         goto loadBuffer;
 
     switch (eType)
@@ -1730,22 +1730,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

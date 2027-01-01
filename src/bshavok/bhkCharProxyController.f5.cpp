@@ -878,7 +878,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
     bool bStilts = false;
     hkVector4f quadStiltSphereTop1;
     hkVector4f quadStiltSphereTop2;
-    float fStiltRadiusSq = 0.0f;
+    float fcheckradSqr = 0.0f;
     int iExtraConstraints = 0;
     int iStoppedCount = 0;
     // Q14: Name the world before reading its physics world to preserve the plane dot product operand order.
@@ -899,9 +899,9 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
                     const hknpConvexShape* pCapsule =
                         GetStiltSphereTop(pCompound, instancesOut[1], apProxy->m_transform, quadStiltSphereTop2);
                     if (pCapsule) {
-                        fStiltRadiusSq = pCapsule->m_convexRadius * 0.333f;
+                        fcheckradSqr = pCapsule->m_convexRadius * 0.333f;
                         bStilts = true;
-                        fStiltRadiusSq *= fStiltRadiusSq;
+                        fcheckradSqr *= fcheckradSqr;
                     }
                 }
             }
@@ -923,7 +923,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
         // Q14: Extract the signed layer before copying the plane. Read the up component by index.
         const int iLayer = body.m_collisionFilterInfo & 0x7f;
         hkVector4f tempSupportNormal = surface.m_plane;
-        float fUp = contact.m_normal.getComponent(2).getReal();
+        float fsurfaceVerticalComponent = contact.m_normal.getComponent(2).getReal();
         bHitAnimStatic |= iLayer == 2;
         // Q14: Compute the side constraint decision before initializing the support flag.
         bool bAddSideConstraint = !HasFlag(11);
@@ -932,7 +932,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
         switch (iLayer) {
         case 2:
             if (body.m_flags.anyIsSet(5)) {
-                if (fUp > 0.0f)
+                if (fsurfaceVerticalComponent > 0.0f)
                     surface.m_extraDownStaticFriction = 0.577f;
             }
             break;
@@ -945,7 +945,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
                     bUseInputVelocity = true;
                     if (!HasFlag(16)) {
                         tempSupportNormal = xmm_000000003f8000000000000000000000;
-                        fUp = 1.0f;
+                        fsurfaceVerticalComponent = 1.0f;
                     }
                     bAddSideConstraint = false;
                 }
@@ -961,7 +961,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
                         bUseInputVelocity = true;
                     } else {
                         surface.m_plane(2) = 0.0f;
-                        fUp = 0.0f;
+                        fsurfaceVerticalComponent = 0.0f;
                         surface.m_plane.normalizeIfNotZero<3>();
 
                         hkContactPoint tempContact;
@@ -1023,7 +1023,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
             if (!body.m_flags.anyIsSet(5)) {
                 if (!HasFlag(16)) {
                     tempSupportNormal = xmm_000000003f8000000000000000000000;
-                    fUp = real_3f800000;
+                    fsurfaceVerticalComponent = real_3f800000;
                     surface.m_dynamicFriction = 0.0f;
                     surface.m_velocity.setZero();
                 }
@@ -1034,9 +1034,9 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
         default:
             if (bStilts && !HasFlag(5)) {
                 // Q14: Set the flag in each arm so the second distance test stays on the first miss.
-                if (contact.m_position.distanceToSquared(quadStiltSphereTop1).getReal() < fStiltRadiusSq)
+                if (contact.m_position.distanceToSquared(quadStiltSphereTop1).getReal() < fcheckradSqr)
                     SetFlags(0x20);
-                else if (contact.m_position.distanceToSquared(quadStiltSphereTop2).getReal() < fStiltRadiusSq)
+                else if (contact.m_position.distanceToSquared(quadStiltSphereTop2).getReal() < fcheckradSqr)
                     SetFlags(0x20);
             }
             break;
@@ -1048,7 +1048,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
 
         if (bUseInputVelocity) {
             surface.m_velocity = arInput.m_velocity;
-        } else if (bCanSupport && fUp >= real_bb449ba6) {
+        } else if (bCanSupport && fsurfaceVerticalComponent >= real_bb449ba6) {
             if (bNoSupportShape) {
                 if (surface.m_plane.dot<3>(g_vectorfConstants_43_m128_f32_0).notEqualZero().anyIsSet()) {
                     surface.m_plane(2) = 0.0f;
@@ -1058,10 +1058,10 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
                 }
             } else {
                 bSupport = true;
-                if (fUp < fMaxSlope) {
+                if (fsurfaceVerticalComponent < fMaxSlope) {
                     if (iLayer != 31) {
                         if (!IsStep(contact)) {
-                            bSupport = !((bAddSideConstraint || HasFlag(11)) && fUp < 0.2f);
+                            bSupport = !((bAddSideConstraint || HasFlag(11)) && fsurfaceVerticalComponent < 0.2f);
                             if (iExtraConstraints < 4 && bAddSideConstraint) {
                                 hkSurfaceConstraintInfo& extra = arInput.m_constraints[arInput.m_numConstraints];
                                 // Q14: Count the copy after assignment. Replace just its vertical component with a broadcast zero.

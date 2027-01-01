@@ -111,16 +111,16 @@ public:
 int NiExtraDataContainer::FindIndex(const BSFixedString& arKey) const
 {
     BSAutoReadLock kLock(&Lock);
-    const char* key = arKey.QString();
+    const char* pkey = arKey.QString();
     int index = -1;
     for (uint32_t i = 0; i < ExtraA_iSize; ++i)
     {
-        NiExtraData* data;
+        NiExtraData* pextra;
         {
             BSAutoReadLock kArrayLock(&Lock);
-            data = ExtraA_pBuffer[i];
+            pextra = ExtraA_pBuffer[i];
         }
-        if (data && data->m_kName.QString() == key)
+        if (pextra && pextra->m_kName.QString() == pkey)
         {
             index = static_cast<int>(i);
             break;

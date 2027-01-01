@@ -421,7 +421,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
     }
 
     if (shape->getType() == 5) {
-        int numConvex = 0;
+        int nconv = 0;
         int numCapsule = 0;
         int numPolytope = 0;
         int numScaled = 0;
@@ -433,12 +433,12 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
              numKeys = shape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
             hknpShapeCollectorWithInplaceTriangle collector;
             collector.reset(trans, 10);
-            int numShapes = shape->getLeafShapes(&shapeKey, 1, &collector);
-            for (int i = 0; i < numShapes; ++i) {
+            int numLeavesFetched = shape->getLeafShapes(&shapeKey, 1, &collector);
+            for (int i = 0; i < numLeavesFetched; ++i) {
                 collector.prepareShape(i);
                 switch (collector.m_shapeOut->getType()) {
                 case 0:
-                    ++numConvex;
+                    ++nconv;
                     break;
                 case 3:
                     ++numCapsule;
@@ -460,7 +460,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
                 }
             }
         }
-        printf("#tri %d, #conv %d, #caps %d, #poly %d, #scal %d, #sphe %d, #othe %d, ", static_cast<const hknpCompressedMeshShape*>(shape)->m_numTriangles, numConvex, numCapsule,
+        printf("#tri %d, #conv %d, #caps %d, #poly %d, #scal %d, #sphe %d, #othe %d, ", static_cast<const hknpCompressedMeshShape*>(shape)->m_numTriangles, nconv, numCapsule,
                numPolytope, numScaled, nsphe, numOther);
     }
 
@@ -480,9 +480,9 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
                 Actor* actor = prefr->cFormType == ACHR_ID ? static_cast<Actor*>(prefr) : 0;
                 if (actor) {
                     printf("Actor, ");
-                    ExtraDismemberedLimbs* limbs = ExtraDataList_GetDismembermentExtra(actor->spExtraList);
-                    if (limbs) {
-                        printf("dislimbs %u, ", limbs->DismemberedLimbs_iSize);
+                    ExtraDismemberedLimbs* pdismemExtra = ExtraDataList_GetDismembermentExtra(actor->spExtraList);
+                    if (pdismemExtra) {
+                        printf("dislimbs %u, ", pdismemExtra->DismemberedLimbs_iSize);
                     }
                 }
             }

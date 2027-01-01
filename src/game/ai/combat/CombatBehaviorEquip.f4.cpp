@@ -316,8 +316,8 @@ void CombatBehaviorEquipObject::Enter()
 	CombatBehaviorEquipContext* pContext = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorEquipContext>();
 	if (!spattacker.pObject->IsAttacking(BGSEquipIndex_INVALID))
 	{
-		const BGSEquipSlot* pSlot = pContext->spItem->pEquipSlot;
-		BGSObjectInstance currentItem = spattacker.pObject->pCurrentProcess->GetEquippedItem(pSlot);
+		const BGSEquipSlot* pslot = pContext->spItem->pEquipSlot;
+		BGSObjectInstance currentItem = spattacker.pObject->pCurrentProcess->GetEquippedItem(pslot);
 		BGSObjectInstance newItem(pContext->spItem->Item);
 		if (newItem.pObject->cFormType == 0x2b && spattacker.pObject->GetUnarmedWeapon() == newItem)
 		{
@@ -330,17 +330,17 @@ void CombatBehaviorEquipObject::Enter()
 		}
 		else if (newItem.pObject)
 		{
-			CombatInventory* pInventory = CombatBehaviorController_pCurrentThread->pTree->pController->pCombatInventory;
-			if (!pInventory->IsItemEquipped(newItem) || pInventory->kItemMap.GetCount(newItem) > 1)
+			CombatInventory* pinventory = CombatBehaviorController_pCurrentThread->pTree->pController->pCombatInventory;
+			if (!pinventory->IsItemEquipped(newItem) || pinventory->kItemMap.GetCount(newItem) > 1)
 			{
 				unsigned int uistackID = spattacker.pObject->GetInventoryItemStack(newItem);
 				BGSObjectInstance kInstance(newItem.pObject, 0);
-				bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(spattacker.pObject, kInstance, uistackID, 1, pSlot, true, false, true, false, false);
+				bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(spattacker.pObject, kInstance, uistackID, 1, pslot, true, false, true, false, false);
 			}
 		}
 		else
 		{
-			bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(spattacker.pObject, pSlot, true, false);
+			bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(spattacker.pObject, pslot, true, false);
 		}
 	}
 	if (bresult)
@@ -1185,10 +1185,10 @@ public:
 void CombatBehaviorEquipSpell::Enter() {
   CombatHandlePtr_Actor spattacker(CurrentController()->Attacker());
   CombatBehaviorEquipContext *context = CombatBehaviorEquipContext::GetContext();
-  TESForm *pEquipped = spattacker.pObject->pCurrentProcess->GetEquippedItem(context->GetItem()->GetEquipSlot()).pObject;
-  TESForm *pSpell = context->GetItem()->GetInstance().pObject;
-  if (pEquipped != pSpell)
-    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(spattacker.pObject, (SpellItem *)pSpell,
+  TESForm *pcurrentItem = spattacker.pObject->pCurrentProcess->GetEquippedItem(context->GetItem()->GetEquipSlot()).pObject;
+  TESForm *pnewItem = context->GetItem()->GetInstance().pObject;
+  if (pcurrentItem != pnewItem)
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(spattacker.pObject, (SpellItem *)pnewItem,
                               Actor_GetMagicCastingSource_BGSEquipSlot(spattacker.pObject, context->GetItem()->GetEquipSlot()));
   CurrentController()->pCombatInventory->Equip(context->uiSlot, context->GetItem());
   context->bEquipped = true;

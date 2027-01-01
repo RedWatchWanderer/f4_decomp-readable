@@ -125,62 +125,62 @@ extern float fAIDistanceRadiusMinLocation_uValue_str;
 bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackageowner,
                                           bool bignoredistance,float afOtherRadius,bool bInfurniture) {
     if (!apMobileObject) return false;
-    Actor *actor = apMobileObject->cFormType == 65 ? apMobileObject : 0;
+    Actor *apActor = apMobileObject->cFormType == 65 ? apMobileObject : 0;
     PackageLocation *loc = TESPackage_GetPackageSecondLocation(this);
     if (!loc) return true;
     if (PackageLocation_GetLocType(loc)==PLT_EDITORLOC && !Actor_HasEditorLocation(apPackageowner)) return true;
-    TESWorldSpace *world = TESPackage_GetSecondLocationWorld(this,apPackageowner);
-    TESObjectCELL *cell = TESPackage_GetSecondLocationCell(this,apPackageowner);
-    if (cell && !(cell->flags & 1)) cell=0;
+    TESWorldSpace *plocworld = TESPackage_GetSecondLocationWorld(this,apPackageowner);
+    TESObjectCELL *plocintcell = TESPackage_GetSecondLocationCell(this,apPackageowner);
+    if (plocintcell && !(plocintcell->flags & 1)) plocintcell=0;
     TESWorldSpace *actorWorld=TESObjectREFR_GetWorldSpace(apMobileObject);
     TESObjectCELL *actorCell=apMobileObject->pParentCell;
     if (actorCell && !(actorCell->flags & 1)) actorCell=0;
     if (actorCell) {
-        if (actorCell != cell) return false;
+        if (actorCell != plocintcell) return false;
         if (PackageLocation_GetAsInteriorCell(loc,*apMobileObject)) return true;
-    } else if (cell || actorWorld != world) return false;
+    } else if (plocintcell || actorWorld != plocworld) return false;
     bool btriggered=false;
     if (PackageLocation_IsRefAtLocationTrigger(loc,apPackageowner,apMobileObject,btriggered)) return btriggered;
     PackageLocation *radiusLocation=TESPackage_GetPackageSecondLocation(this);
-    int radius=radiusLocation ? PackageLocation_GetRadius(radiusLocation) : 0;
-    bool checkFurniture = radius>0 ? false : bInfurniture;
-    if (bignoredistance) radius=0;
-    else if (afOtherRadius != -1.0f) radius=static_cast<int>(afOtherRadius);
+    int iradius=radiusLocation ? PackageLocation_GetRadius(radiusLocation) : 0;
+    bool checkFurniture = iradius>0 ? false : bInfurniture;
+    if (bignoredistance) iradius=0;
+    else if (afOtherRadius != -1.0f) iradius=static_cast<int>(afOtherRadius);
     bool fixedRadius=false;
     NiPoint3 loccoord=GetSecondLocationCoord(apPackageowner);
-    TESObjectREFR *ref=TESPackage_GetSecondLocationReference(this,apPackageowner);
-    if (!radius) {
-        if (ref) {
-            if (TESObjectREFR_IsFurniture(ref) && apMobileObject->currentProcess) {
+    TESObjectREFR *pRef=TESPackage_GetSecondLocationReference(this,apPackageowner);
+    if (!iradius) {
+        if (pRef) {
+            if (TESObjectREFR_IsFurniture(pRef) && apMobileObject->currentProcess) {
                 if (!Actor_GetProcessLevel(apPackageowner)) loccoord=AIProcess_GetFurnitureEntryPosition(apPackageowner->currentProcess);
-                radius=20;
+                iradius=20;
                 fixedRadius=true;
-            } else if (ref->data_pObjectReference->vtable->IsHeadingMarker(ref->data_pObjectReference) || ref->data_pObjectReference == pXMarker) {
-                radius=20;
+            } else if (pRef->data_pObjectReference->vtable->IsHeadingMarker(pRef->data_pObjectReference) || pRef->data_pObjectReference == pXMarker) {
+                iradius=20;
                 fixedRadius=true;
-            } else if (Actor *target=ref->cFormType==65 ? static_cast<Actor *>(ref) : 0) {
+            } else if (Actor *target=pRef->cFormType==65 ? static_cast<Actor *>(pRef) : 0) {
                 if (target->state.GetSitSleepState()==SIT_SLEEP_IS_SLEEPING) {
-                    radius=90;
+                    iradius=90;
                     fixedRadius=true;
-                } else radius=static_cast<int>(TESObjectREFR_GetModelBoundSize(ref))+20;
+                } else iradius=static_cast<int>(TESObjectREFR_GetModelBoundSize(pRef))+20;
             } else {
-                radius=static_cast<int>(TESObjectREFR_GetModelBoundSize(ref));
-                int type = ref->data_pObjectReference->cFormType;
+                iradius=static_cast<int>(TESObjectREFR_GetModelBoundSize(pRef));
+                int type = pRef->data_pObjectReference->cFormType;
                 switch (type) {
                 case 27: case 31: case 36: case 37: break;
-                default: radius+=20;
+                default: iradius+=20;
                 }
-                if (radius<0) radius=0;
+                if (iradius<0) iradius=0;
             }
-        } else if (PackageLocation_GetLocType(loc)==PLT_EDITORLOC) { radius=10; fixedRadius=true; }
+        } else if (PackageLocation_GetLocType(loc)==PLT_EDITORLOC) { iradius=10; fixedRadius=true; }
     }
-    float distance=radius ? static_cast<float>(radius) : fAIDistanceRadiusMinLocation_uValue_str;
+    float distance=iradius ? static_cast<float>(iradius) : fAIDistanceRadiusMinLocation_uValue_str;
     bool result=false;
     if (PackData_cPackType==5 && actorCell && fabsf(apMobileObject->location.z - GetSecondLocationCoord(apPackageowner).z)>100.0f) return false;
-    if (checkFurniture && ref && TESObjectREFR_IsFurniture(ref) && apMobileObject->currentProcess) {
-        if (actor) {
-            int state=actor->state.GetSitSleepState();
-            if ((state==3 || state==7) && actor->currentProcess->GetOccupiedFurniture().get().m_pObject==ref) result=true;
+    if (checkFurniture && pRef && TESObjectREFR_IsFurniture(pRef) && apMobileObject->currentProcess) {
+        if (apActor) {
+            int esitSleepState=apActor->state.GetSitSleepState();
+            if ((esitSleepState==3 || esitSleepState==7) && apActor->currentProcess->GetOccupiedFurniture().get().m_pObject==pRef) result=true;
         }
     } else if (apMobileObject->vtable->IsAtPoint(apMobileObject,loccoord,distance,!fixedRadius,true)) result=true;
     return result;
@@ -540,12 +540,12 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
         ptargintcell = 0;
 
     // The actor must be in the target's interior cell or, outdoors, in the target's worldspace.
-    TESWorldSpace* pActorWorld = apMobileObject->GetWorldSpace();
-    TESObjectCELL* pActorCell = apMobileObject->parentCell;
-    if (pActorCell && pActorCell->IsInterior()) {
-        if (pActorCell != ptargintcell)
+    TESWorldSpace* pactorworld = apMobileObject->GetWorldSpace();
+    TESObjectCELL* pactorintcell = apMobileObject->parentCell;
+    if (pactorintcell && pactorintcell->IsInterior()) {
+        if (pactorintcell != ptargintcell)
             return false;
-    } else if (ptargintcell || pActorWorld != pTargetWorld) {
+    } else if (ptargintcell || pactorworld != pTargetWorld) {
         return false;
     }
 
@@ -554,7 +554,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
     // Q14: the answer goes through a local flag that is declared at this point; declared earlier or later, or
     // set straight from the result of IsAtPoint, it compiles to different code.
     bool bAtTarget = false;
-    Actor* pTargetActor = sptargref->GetAsActor();
+    Actor* pact = sptargref->GetAsActor();
     SIT_SLEEP_STATE esitSleepState = pActor->GetSitSleepState();
     if (sptargref->IsFurniture() && apMobileObject->pCurrentProcess) {
         // Furniture is reached within 10 units; at process level 0 the point is the furniture's entry position.
@@ -566,10 +566,10 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
         // An idle marker is reached within 10 units.
         iRadius = 10;
         bExactRadius = true;
-    } else if (iRadius <= 20 && pTargetActor && sptargref != pPlayer_2) {
+    } else if (iRadius <= 20 && pact && sptargref != pPlayer_2) {
         // Another actor than the player, with a small package radius: 90 units when the target sleeps, 200 when
         // this actor sits, otherwise the target's XY bound size and 20 more.
-        if (pTargetActor->GetSitSleepState() == SIT_SLEEP_STATE_IS_SLEEPING) {
+        if (pact->GetSitSleepState() == SIT_SLEEP_STATE_IS_SLEEPING) {
             iRadius = 90;
             bExactRadius = true;
         } else if (esitSleepState == SIT_SLEEP_STATE_IS_SITTING) {

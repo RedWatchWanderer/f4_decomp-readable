@@ -470,28 +470,28 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
     bool bDone = false;
     bool bFindNewTarget = false;
     bool bFailed = false;
-    Actor* pActor = arContext.rParams.pActor;
-    AIProcess* pProcess = pActor->currentProcess;
+    Actor* ractor = arContext.rParams.pActor;
+    AIProcess* pProcess = ractor->currentProcess;
     if (iNumToActivate > 0) {
         if (pProcess) {
-            TargetContext targContext(pActor, arContext.rParams.pPackage);
+            TargetContext targContext(ractor, arContext.rParams.pPackage);
             ObjectRefHandle htarget = pActivateItem ? ObjectRefHandle(pActivateItem->GetTargetRef(targContext)) : ObjectRefHandle();
             NiPointer<TESObjectREFR> sptarget;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htarget, sptarget);
             if (sptarget) {
-                if (ShouldExitPowerArmor(*pActor, htarget)) {
-                    PowerArmor::SwitchFromPowerArmorStart(*pActor);
+                if (ShouldExitPowerArmor(*ractor, htarget)) {
+                    PowerArmor::SwitchFromPowerArmorStart(*ractor);
                     iNumToActivate = 0;
-                } else if (pLocation->IsRefAt(pActor)) {
-                    bool bInventory = sptarget->pObjectReference != pActivateObject;
-                    int iCount = bInventory ? sptarget->GetInventoryObjectCount(pActivateObject) : 1;
+                } else if (pLocation->IsRefAt(ractor)) {
+                    bool bcontainer = sptarget->pObjectReference != pActivateObject;
+                    int iCount = bcontainer ? sptarget->GetInventoryObjectCount(pActivateObject) : 1;
                     int iNum = iNumToActivate;
                     if (iCount < iNum)
                         iNum = iCount;
-                    bool bCanActivate = sptarget->unk600(false);
+                    bool blootingCorpse = sptarget->unk600(false);
                     Actor* pTargetActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
                     if (pTargetActor) {
-                        if (pActor == pTargetActor && pActivateItem->GetAcquireType() == 0) {
+                        if (ractor == pTargetActor && pActivateItem->GetAcquireType() == 0) {
                             int iLeft = iNumToActivate - iNum;
                             iNumToActivate = iLeft < 0 ? 0 : iLeft;
                             pProcess->SetTargetActivated(true);
@@ -501,9 +501,9 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                                 bDone = true;
                         } else if (sptarget == pPlayer_2 && pPlayer_2->IsSleepingorResting() && !(pPlayer_2->cSleepFlags & 8)) {
                             pPlayer_2->InterruptSleep();
-                        } else if (bInventory) {
-                            if (bCanActivate) {
-                                sptarget->ActivateRef(pActor, pActivateObject, iNum, false, false, false);
+                        } else if (bcontainer) {
+                            if (blootingCorpse) {
+                                sptarget->ActivateRef(ractor, pActivateObject, iNum, false, false, false);
                                 iNumToActivate -= iNum;
                             }
                         } else if (sptarget != pPlayer_2) {
@@ -511,30 +511,30 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                         }
                     } else {
                         if (sptarget->IsFurniture()) {
-                            if (pActor->GetProcessLevel() <= 1) {
-                                unsigned int iindex = sptarget->SetFirstFreeMarkerUsed(*pActor, true);
+                            if (ractor->GetProcessLevel() <= 1) {
+                                unsigned int iindex = sptarget->SetFirstFreeMarkerUsed(*ractor, true);
                                 if (iindex != 0xffffffff)
-                                    pActor->unk668(sptarget, iindex);
-                            } else if (!PowerArmor::QActorInPowerArmor(*pActor) && !sptarget->IsDisabled()) {
+                                    ractor->unk668(sptarget, iindex);
+                            } else if (!PowerArmor::QActorInPowerArmor(*ractor) && !sptarget->IsDisabled()) {
                                 BGSKeyword* pKeyword = PowerArmor_GetFurnitureKeyword();
                                 if ((sptarget)->HasKeyword(pKeyword, 0))
-                                    PowerArmor::SwitchToPowerArmor(*pActor, sptarget, false);
+                                    PowerArmor::SwitchToPowerArmor(*ractor, sptarget, false);
                             }
                         } else {
-                            sptarget->ActivateRef(pActor, pActivateObject, iNum, false, false, false);
+                            sptarget->ActivateRef(ractor, pActivateObject, iNum, false, false, false);
                         }
                         iNumToActivate -= iNum;
-                        if (pActor->currentProcess)
-                            pActor->currentProcess->SetTargetActivated(true);
+                        if (ractor->currentProcess)
+                            ractor->currentProcess->SetTargetActivated(true);
                         if (iNumToActivate > 0)
                             bFindNewTarget = true;
                         else
                             bDone = true;
                     }
-                } else if (pActor->IsPathingComplete()) {
-                    if (!pActor->SetPathfindingGoal(sptarget, -1.0f, 0))
+                } else if (ractor->IsPathingComplete()) {
+                    if (!ractor->SetPathfindingGoal(sptarget, -1.0f, 0))
                         bFindNewTarget = true;
-                    pActor->GetCurrentPathingRequest(spRequest);
+                    ractor->GetCurrentPathingRequest(spRequest);
                 }
             } else {
                 bFailed = true;
@@ -544,7 +544,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
         }
         if (!bDone && bFindNewTarget) {
             if (pActivateItem && pActivateItem->GetHasFurtherTargets()) {
-                TargetContext targContext2(pActor, arContext.rParams.pPackage);
+                TargetContext targContext2(ractor, arContext.rParams.pPackage);
                 pActivateItem->AdvanceToNextTarget();
                 pActivateObject = pActivateItem->GetObjectA(targContext2);
                 SetLocationFromTarget(arContext);
@@ -715,9 +715,9 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
     RefrHandles::GetSmartPointer(htarget, sptarget);
   }
   if (sptarget) {
-    float fRadius = sptarget->GetRadius();
-    float fLocRadius = fAIActivateReach_uValue_str + fRadius;
-    float fLocHeight = fAIActivateHeight_uValue_str + fRadius;
+    float frefRadius = sptarget->GetRadius();
+    float fLocRadius = fAIActivateReach_uValue_str + frefRadius;
+    float fLocHeight = fAIActivateHeight_uValue_str + frefRadius;
     const IAIWorldLocation *pOld = pLocation;
     if (pOld) {
       const IBSTCreator<IAIWorldLocation> *pFactory =
@@ -855,19 +855,19 @@ void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BG
 {
     ScopedMemoryContext memoryContext(0x70);
     const bool bneedFurtherTargets = iNumToActivate > 0;
-    Actor& actor = arContext.rParams.rActor;
-    AIProcess* process = actor.GetCurrentProcess();
+    Actor& ractor = arContext.rParams.rActor;
+    AIProcess* pproc = ractor.GetCurrentProcess();
     if (bneedFurtherTargets && pActivateItem->GetHasFurtherTargets()) {
         TESQuest* quest = arContext.rParams.pQuest;
-        AITargetContext targContext = { actor, quest };
+        AITargetContext targContext = { ractor, quest };
         pActivateItem->AdvanceToNextTarget();
         pActivateObject = pActivateItem->GetObjectA(targContext);
-        process->SetTarget(&actor, pActivateItem->GetRef(targContext));
+        pproc->SetTarget(&ractor, pActivateItem->GetRef(targContext));
         SetLocationFromTarget(arContext);
     } else {
         bActivateAnim = false;
-        process->ClearActionHeadTrackTarget(&actor, true);
-        process->SetTarget(&actor, BSUntypedPointerHandle_21_5_hNull);
+        pproc->ClearActionHeadTrackTarget(&ractor, true);
+        pproc->SetTarget(&ractor, BSUntypedPointerHandle_21_5_hNull);
         if (bneedFurtherTargets)
             arContext.SetNodeFailed();
         else
@@ -1052,16 +1052,16 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const AttachRef
       RefHandleManager::GetSmartPointer(pCompletionInfo->hTarget, spref);
       if (spref) {
         Actor *pActor = static_cast<Actor *>(spactor.m_pObject);
-        AIProcess *pProcess = pActor->currentProcess;
-        NiAVObject *p3D = spref->GetCurrent3D();
+        AIProcess *pproc = pActor->currentProcess;
+        NiAVObject *pobj = spref->GetCurrent3D();
         int iCount = spref->baseObject == pActivateObject ? 1 : spref->GetInventoryObjectCount(pActivateObject);
         int iNum = iCount < iNumToActivate ? iCount : iNumToActivate;
-        if (p3D)
-          pActor->QueueAttachDogObject((ENUM_FORM_ID)spref->baseObject->formType, p3D, spref->baseObject);
+        if (pobj)
+          pActor->QueueAttachDogObject((ENUM_FORM_ID)spref->baseObject->formType, pobj, spref->baseObject);
         spref->ActivateRef(pActor, 0, 1, false, false, false);
         iNumToActivate -= iNum;
-        if (pProcess)
-          pProcess->SetTargetActivated(true);
+        if (pproc)
+          pproc->SetTargetActivated(true);
         ScopedMemoryContext scope(0x70);
         delete pCompletionInfo;
         pCompletionInfo = 0;

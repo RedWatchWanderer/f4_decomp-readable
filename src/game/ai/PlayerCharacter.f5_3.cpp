@@ -413,27 +413,27 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     ProcessLists_RemoveDetectionEventsOnActors(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 
     bool bfromInterior = !pParentCell || pParentCell->IsInterior();
-    bool bIsInterior = apCell->IsInterior();
+    bool btoInterior = apCell->IsInterior();
     if (apCell != pParentCell)
         DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    if (bIsInterior ^ bfromInterior) {
+    if (btoInterior ^ bfromInterior) {
         Sky_GetInstance()->uiFlags |= 0x1000000;
-        if (!bfromInterior && bIsInterior) {
+        if (!bfromInterior && btoInterior) {
             ExteriorPosition = kLocation;
-            TESWorldSpace* pWorldSpace = TESObjectREFR_GetWorldSpace(this);
-            if (pWorldSpace)
-                TESWorldSpace_AdjustMapMarkerCoord(pWorldSpace, ExteriorPosition, false);
+            TESWorldSpace* pworldSpace = TESObjectREFR_GetWorldSpace(this);
+            if (pworldSpace)
+                TESWorldSpace_AdjustMapMarkerCoord(pworldSpace, ExteriorPosition, false);
         }
     }
     SetZoneAttachDetachTimes(TESObjectCELL_GetEncounterZone(apCell));
-    bool bMoviePlaying = MoviePlayer_GetPlayingSequence(pMoviePlayer);
+    bool bmovieSequencePlaying = MoviePlayer_GetPlayingSequence(pMoviePlayer);
     if (pParentCell)
         TESObjectCELL_RemoveReference(pParentCell, this);
     SetPosition(realPos, true);
     Actor_SetRotation(this, aAngle);
-    float fHeading = GetHeading();
+    float fheading = GetHeading();
     BSAudioManager_PositionListener(&BSAudioManager_QInstance(), NiPoint3(fEyeHeight * NiPoint3_UNIT_Z.x + realPos.x, fEyeHeight * NiPoint3_UNIT_Z.y + realPos.y, fEyeHeight * NiPoint3_UNIT_Z.z + realPos.z));
-    BSAudioManager_OrientListener(&BSAudioManager_QInstance(), NiPoint3(sinf(fHeading), cosf(fHeading), 0.0f), NiPoint3_UNIT_Z);
+    BSAudioManager_OrientListener(&BSAudioManager_QInstance(), NiPoint3(sinf(fheading), cosf(fheading), 0.0f), NiPoint3_UNIT_Z);
     Main_ResetTextureUpdate();
     Main_DoBeforeNewOrLoad();
     AIProcess_ClearCachedPathingLocation(pCurrentProcess);
@@ -538,7 +538,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
         PlayerCharacter_ReAddLights(pPlayer_2);
     ImageSpaceManager_SetBaseData(ImageSpaceManager_pInstance, &TESObjectCELL_GetImageSpaceBaseData(apCell));
     PlayerCamera_UpdateCameraRigidBodyPos(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-    if (bMoviePlaying)
+    if (bmovieSequencePlaying)
         MoviePlayer_WaitForSequenceToEnd(pMoviePlayer);
     TES_SetupTemporaryParticleCache(tes_2);
     if (apCell->QAllowsFollowers() && !TESObjectCELL_PlayerFollowersCantWarpHere(apCell)) {

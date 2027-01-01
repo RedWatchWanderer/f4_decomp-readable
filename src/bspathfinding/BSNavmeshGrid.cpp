@@ -263,27 +263,27 @@ struct SortFunctor {
 // src: PC_PDB_2019 0x14250cfd0
 void ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator(BSTArray_unsigned_short_BSScrapArrayAllocator* arArray, uint32_t auiStart, uint32_t auiEnd, SortFunctor arFunctor)
 {
-    uint32_t root = auiStart;
+    uint32_t uiparentIndex = auiStart;
     uint32_t index = auiStart;
-    uint32_t child = index * 2 + 1;
-    uint16_t start = arArray->pBuffer[root];
-    while (child < auiEnd)
+    uint32_t uichildIndex = index * 2 + 1;
+    uint16_t start = arArray->pBuffer[uiparentIndex];
+    while (uichildIndex < auiEnd)
     {
-        uint32_t rightChild = child + 1;
-        if (rightChild < auiEnd && arFunctor(arArray->pBuffer[child], arArray->pBuffer[rightChild]))
-            child = rightChild;
-        if (!arFunctor(arArray->pBuffer[child], start))
+        uint32_t rightChild = uichildIndex + 1;
+        if (rightChild < auiEnd && arFunctor(arArray->pBuffer[uichildIndex], arArray->pBuffer[rightChild]))
+            uichildIndex = rightChild;
+        if (!arFunctor(arArray->pBuffer[uichildIndex], start))
         {
-            arArray->pBuffer[root] = arArray->pBuffer[child];
-            root = child;
-            child = child * 2 + 1;
+            arArray->pBuffer[uiparentIndex] = arArray->pBuffer[uichildIndex];
+            uiparentIndex = uichildIndex;
+            uichildIndex = uichildIndex * 2 + 1;
         }
         else
         {
             break;
         }
     }
-    arArray->pBuffer[root] = start;
+    arArray->pBuffer[uiparentIndex] = start;
 }
 }   // namespace ns_ArrayBuildHeap_ushort_ArrayQuickSortFunctor_BSScrapArrayAllocator
 
@@ -313,20 +313,20 @@ struct ArrayQuickSortFunctor
 template <class T, class Functor, class Allocator>
 void ArrayBuildHeap(BSTArray<T, Allocator>& arArray, unsigned int auiStart, unsigned int auiEnd, const Functor& arFunctor)
 {
-    unsigned int uiRoot = auiStart;
-    unsigned int uiChild = auiStart * 2 + 1;
+    unsigned int uiparentIndex = auiStart;
+    unsigned int uichildIndex = auiStart * 2 + 1;
     T start = arArray[auiStart];
-    while (uiChild < auiEnd)
+    while (uichildIndex < auiEnd)
     {
-        if (uiChild + 1 < auiEnd && arFunctor(arArray[uiChild], arArray[uiChild + 1]) < 0)
-            ++uiChild;
-        if (arFunctor(arArray[uiChild], start) < 0)
+        if (uichildIndex + 1 < auiEnd && arFunctor(arArray[uichildIndex], arArray[uichildIndex + 1]) < 0)
+            ++uichildIndex;
+        if (arFunctor(arArray[uichildIndex], start) < 0)
             break;
-        arArray[uiRoot] = arArray[uiChild];
-        uiRoot = uiChild;
-        uiChild = uiChild * 2 + 1;
+        arArray[uiparentIndex] = arArray[uichildIndex];
+        uiparentIndex = uichildIndex;
+        uichildIndex = uichildIndex * 2 + 1;
     }
-    arArray[uiRoot] = start;
+    arArray[uiparentIndex] = start;
 }
 
 template void ArrayBuildHeap<unsigned short, ArrayQuickSortFunctor<unsigned short>, BSTArrayHeapAllocator>(BSTArray<unsigned short, BSTArrayHeapAllocator>&, unsigned int, unsigned int, const ArrayQuickSortFunctor<unsigned short>&);
@@ -694,9 +694,9 @@ uint32_t BSTArray_Add_ushort(KeywordPointerArray* array, Keyword* const& keyword
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x14250e070  bspathfinding/BSNavmeshGrid.cpp:191

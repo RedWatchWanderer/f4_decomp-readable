@@ -74,13 +74,13 @@ public:
 // src: PC_PDB_2019 0x141c4b6d0
 NiAnimationKey* NiBezPosKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiBezPosKey* pkBezKeys = new NiBezPosKey[uiNumKeys];
+    NiBezPosKey* pkBezPosKeys = new NiBezPosKey[uiNumKeys];
     for (unsigned int ui = 0; ui < uiNumKeys; ui++) {
-        pkBezKeys[ui].LoadBinary(stream);
-        pkBezKeys[ui].m_InTan.LoadBinary(stream);
-        pkBezKeys[ui].m_OutTan.LoadBinary(stream);
+        pkBezPosKeys[ui].LoadBinary(stream);
+        pkBezPosKeys[ui].m_InTan.LoadBinary(stream);
+        pkBezPosKeys[ui].m_OutTan.LoadBinary(stream);
     }
-    return pkBezKeys;
+    return pkBezPosKeys;
 }
 }   // namespace ns_NiBezPosKey_CreateFromStream
 

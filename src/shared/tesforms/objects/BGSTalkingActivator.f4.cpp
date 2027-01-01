@@ -102,11 +102,11 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spactor);
         int subtype = 0x58;
-        TESTopicInfo* playerInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, apItemActivated, 0, 0, 0);
-        if (playerInfo) {
+        TESTopicInfo* pgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, apItemActivated, 0, 0, 0);
+        if (pgreetinfo) {
             subtype = 0x76;
             TESTopicInfo* pnpcgreetinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, apItemActivated, pPlayer_2, 0, 0, 0);
-            if (pnpcgreetinfo && pnpcgreetinfo->pParentTopic->pOwnerQuest->data_ucPriority > playerInfo->pParentTopic->pOwnerQuest->data_ucPriority)
+            if (pnpcgreetinfo && pnpcgreetinfo->pParentTopic->pOwnerQuest->data_ucPriority > pgreetinfo->pParentTopic->pOwnerQuest->data_ucPriority)
                 subtype = 0x58;
         }
         AIProcess* process = pPlayer_2->GetCurrentProcess();

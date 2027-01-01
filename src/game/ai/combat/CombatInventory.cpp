@@ -263,13 +263,13 @@ bool CombatEquipment::AddItem(CombatInventoryItem* apItem)
         ItemArray.Add(apItem);
         if (!item.Flags.HasAny(0xF) && !(apItem->fScore <= fEquipmentScore * fCombatInventoryEquipmentMinScoreMult_uValue_str))
         {
-            float fMaxRange = item.GetMaxRange();
-            if (fMaxRange >= fEquipmentMinimumRange)
+            float fmaxRange = item.GetMaxRange();
+            if (fmaxRange >= fEquipmentMinimumRange)
             {
                     fEquipmentScore += item.fScore;
-                if (fMaxRange > 0.0f)
+                if (fmaxRange > 0.0f)
                 {
-                    fEquipmentMaxRange = !(fEquipmentMaxRange >= fMaxRange) ? fEquipmentMaxRange : fMaxRange;
+                    fEquipmentMaxRange = !(fEquipmentMaxRange >= fmaxRange) ? fEquipmentMaxRange : fmaxRange;
                     float fOptimalRange = item.GetOptimalRange();
                     fEquipmentOptimalRange =
                         !(fEquipmentOptimalRange >= fOptimalRange) ? fEquipmentOptimalRange : fOptimalRange;
@@ -1031,8 +1031,8 @@ public:
 // src: PC_PDB_2019 0x14103de50
 void CombatInventoryItemDataMap::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    const uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < uicount; ++i) {
+    const uint32_t saveGameMapCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < saveGameMapCount; ++i) {
         BGSObjectInstance objectInstance(0, 0);
         objectInstance.LoadGame(apLoadGameBuffer);
         uint32_t value;
@@ -1928,18 +1928,18 @@ public:
 
 bool CombatInventory::CheckSlot(const BGSEquipSlot* apSlot) const
 {
-    bool bResult = false;
+    bool bresult = false;
     if (apSlot)
     {
         if (apSlot->ParentSlotA.GetSize())
         {
             bool bRequireAll = (apSlot->uiFlags & BGSEquipSlot::kRequireAllParents) != 0;
-            bResult = bRequireAll;
+            bresult = bRequireAll;
             for (uint32_t i = 0; i < apSlot->ParentSlotA.GetSize(); ++i)
             {
                 if (CheckSlot(apSlot->ParentSlotA[i]) != bRequireAll)
                 {
-                    bResult = !bRequireAll;
+                    bresult = !bRequireAll;
                     break;
                 }
             }
@@ -1953,10 +1953,10 @@ bool CombatInventory::CheckSlot(const BGSEquipSlot* apSlot) const
                 if (kSlots[i].pSlot == apSlot)
                     uiIndex = i;
             }
-            bResult = uiIndex != (uint32_t)-1;
+            bresult = uiIndex != (uint32_t)-1;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatInventory_CheckSlot
 
@@ -2395,8 +2395,8 @@ void CombatInventory::UpdateItemScores()
     for (BSTArray<NiPointer<CombatInventoryItem> >& rArray : InventoryArray) {
         for (NiPointer<CombatInventoryItem>& rspItem : rArray)
         {
-            const float fScore = rspItem->CalculateScore(pCombatController);
-            rspItem->fScore = fScore;
+            const float fscore = rspItem->CalculateScore(pCombatController);
+            rspItem->fScore = fscore;
         }
         int (*pCompare)(const NiPointer<CombatInventoryItem>&, const NiPointer<CombatInventoryItem>&) = CompareInventoryItems;
         ArrayQuickSort(rArray, pCompare);
@@ -4626,11 +4626,11 @@ struct RefArray {
 unsigned int BSTArray_Add_NiPointer_CombatInventoryItem(RefArray* array, CombatInventoryItem* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NiPointer_CombatInventoryItem
 
@@ -4952,8 +4952,8 @@ unsigned int Find(const BSTArray<Item, Allocator>& arArray, const Value& arValue
                   unsigned int aiStartIndex, const Predicate& arFunctor)
 {
     unsigned int found = ~0u;
-    const unsigned int size = arArray.size;
-    for (unsigned int i = aiStartIndex; i < size && found == ~0u; ++i) {
+    const unsigned int isize = arArray.size;
+    for (unsigned int i = aiStartIndex; i < isize && found == ~0u; ++i) {
         if (arFunctor(arArray[i], arValue))
             found = i;
     }
@@ -5043,9 +5043,9 @@ struct BSTArray_CombatEquippedItem
 
 int Find_FindEquippedItemFunctor(BSTArray_CombatEquippedItem* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -6265,10 +6265,10 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_259552b6(RegistryE
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_259552b6(local->Entries(), arFunctor);
         holder.Leave();
     } else if (!abSkipIfOriginalContainer) {
-        FallbackRegistry* fallback = TESObjectREFR_HasContainer(this);
-        if (fallback) {
+        FallbackRegistry* pcontainer = TESObjectREFR_HasContainer(this);
+        if (pcontainer) {
             const RegistryRequest request = { BGSInventoryItem_GetScratchItem(), arFunctor };
-            TESContainer_ForEachContainerObject_lambda_cd692fed(fallback, &request);
+            TESContainer_ForEachContainerObject_lambda_cd692fed(pcontainer, &request);
         }
     }
 }
@@ -6762,18 +6762,18 @@ public:
 // backing store.
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSObjectInstance_BSTSetKeyValuePolicy(void (*aFunctor)(BSTScatterTableEntry*, uint64_t*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = this->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = this->pTable;
+    if (pentry) {
         uint32_t uisize = this->uiSize;
         while (uisize--) {
-            if (entry->pNext) {
-                aFunctor(entry, &entry->key);
-                entry->pNext = 0;
-                if (entry->Item_spInstanceData) {
-                    entry->Item_spInstanceData->Release();
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->key);
+                pentry->pNext = 0;
+                if (pentry->Item_spInstanceData) {
+                    pentry->Item_spInstanceData->Release();
                 }
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = this->pTable;
@@ -6976,16 +6976,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BGSObjectInstance_unsigned_int* en
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, &entry->Key, 16, 0);
-                    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BGSObjectInstance_uint(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BGSObjectInstance_unsigned_int), entry, sizeof(BSTScatterTableEntry_BGSObjectInstance_unsigned_int));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BGSObjectInstance_uint(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -7052,16 +7052,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, &entry->Item, 16, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(entry->pNext, *aKey);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         new (entry) BSTScatterTableEntry(sentinel, *aKey);
                     }
                     result = true;
@@ -7197,9 +7197,9 @@ void SortEquipmentItems<CalculateCurrentEquipmentScoreFunctor>(const BSTArray<Ni
     for (uint32_t i = 0; i < arItemArray.size; ++i)
     {
         NiPointer<CombatInventoryItem>* items = arItemArray.data_();
-        float score = arFunctor.pInventory->CalculateCurrentEquipmentScore(items[i]);
-        if (score > 0.0f)
-            arSortedArray.InsertItem(items[i], i, score);
+        float fscore = arFunctor.pInventory->CalculateCurrentEquipmentScore(items[i]);
+        if (fscore > 0.0f)
+            arSortedArray.InsertItem(items[i], i, fscore);
     }
 }
 }   // namespace ns_SortEquipmentItems_CalculateCurrentEquipmentScoreFunctor
@@ -7260,9 +7260,9 @@ void SortEquipmentItems<CalculateDesiredEquipmentScoreFunctor>(const BSTArray<Ni
     for (uint32_t i = 0; i < arItemArray.size; ++i)
     {
         NiPointer<CombatInventoryItem>* items = arItemArray.data_();
-        float score = arFunctor.pInventory->CalculateDesiredEquipmentScore(items[i]);
-        if (score > 0.0f)
-            arSortedArray.InsertItem(items[i], i, score);
+        float fscore = arFunctor.pInventory->CalculateDesiredEquipmentScore(items[i]);
+        if (fscore > 0.0f)
+            arSortedArray.InsertItem(items[i], i, fscore);
     }
 }
 }   // namespace ns_SortEquipmentItems_CalculateDesiredEquipmentScoreFunctor
@@ -8912,12 +8912,12 @@ uint32_t BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Add(ScrapPointerArra
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Add
 
@@ -9624,22 +9624,22 @@ struct BSTScatterTableKernel {
 
 BSTScatterTableEntry* BSTScatterTableKernel_GetAt_CombatInventory_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t aHashValue, BGSObjectInstance* aKey)
 {
-    BSTScatterTableEntry* found = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable != 0) {
-        BSTScatterTableEntry* entry = &apTable[(table->uiSize - 1) & aHashValue];
-        if (entry != 0 && entry->pNext != 0) {
+        BSTScatterTableEntry* pentry = &apTable[(table->uiSize - 1) & aHashValue];
+        if (pentry != 0 && pentry->pNext != 0) {
             do {
-                if (aKey->pObject == entry->Item_pObject) {
-                    if (aKey->spInstanceData == entry->Item_spInstanceData) {
-                        found = entry;
+                if (aKey->pObject == pentry->Item_pObject) {
+                    if (aKey->spInstanceData == pentry->Item_spInstanceData) {
+                        presult = pentry;
                         break;
                     }
                 }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != 0 && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatInventory_2
 
@@ -10054,9 +10054,9 @@ bool BSTArray_Insert_CombatInventoryItem(BSTSmallArray<BSTTuple_float_CombatInve
 
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048> > functor(&array->allocator);
 
-    bool stored = BSTArrayBase_InsertUninitialized(&array->base, functor, items, capacity, aiIndex, sizeof(BSTTuple_float_CombatInventoryItem_ptr));
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, items, capacity, aiIndex, sizeof(BSTTuple_float_CombatInventoryItem_ptr));
 
-    if (stored) {
+    if (bres) {
         // The elements may have moved while the array was made room for this one.
         void* storage = (array->allocator.capacity & BSTSmallArrayHeapAllocator<2048>::kInlineStorage) != 0
             ? array->allocator.storage.inlineStorage
@@ -10069,7 +10069,7 @@ bool BSTArray_Insert_CombatInventoryItem(BSTSmallArray<BSTTuple_float_CombatInve
         }
     }
 
-    return stored;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_CombatInventoryItem
 
@@ -10112,8 +10112,8 @@ bool BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_Insert(Co
     ScrapArrayAllocatorFunctor functor;
     functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &pArray->allocator;
-    bool result = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, aiIndex, 0x10u);
-    if (result)
+    bool bres = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, aiIndex, 0x10u);
+    if (bres)
     {
         BSTTuple_float_CombatInventoryItem_ptr* pDest = &((BSTTuple_float_CombatInventoryItem_ptr*)pArray->allocator.data)[aiIndex];
         if (pDest != nullptr)
@@ -10122,7 +10122,7 @@ bool BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_Insert(Co
             pDest->Second = aValue->Second;
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_Insert
 
@@ -10159,10 +10159,10 @@ struct RefPointerArray : BSTArrayHeapAllocator, RefPointerArrayBase
 bool RefPointerArray::BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Insert(uint32_t aiIndex, const NiPointer_CombatInventoryItem& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    bool inserted = BSTArrayBase_InsertUninitialized(functor, data, capacity, aiIndex, sizeof(NiPointer_CombatInventoryItem));
-    if (inserted)
+    bool bres = BSTArrayBase_InsertUninitialized(functor, data, capacity, aiIndex, sizeof(NiPointer_CombatInventoryItem));
+    if (bres)
         new (static_cast<NiPointer_CombatInventoryItem*>(data) + aiIndex) NiPointer_CombatInventoryItem(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Insert
 
@@ -10659,19 +10659,19 @@ void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(Table_BSTScatterTableBase
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_BGSObjectInstance_unsigned_int* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entries = (BSTScatterTableEntry_BGSObjectInstance_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_BGSObjectInstance_unsigned_int), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entries = (BSTScatterTableEntry_BGSObjectInstance_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_BGSObjectInstance_unsigned_int), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -10736,19 +10736,19 @@ void BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy(Table_BST
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -11123,11 +11123,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_RemoveFast_uint

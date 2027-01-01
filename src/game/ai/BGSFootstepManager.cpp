@@ -177,9 +177,9 @@ struct TESDataHandler {
 void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t aeType) {
     FormArray& forms = groups[aeType];
     for (FormArray::iterator it = forms.begin(), last = forms.end(); it != last; ++it) {
-        TESForm* form = *it;
-        if (form && !form->IsDeleted()) {
-            ExtraList* extra = reinterpret_cast<ExtraList*>(form->extra);
+        TESForm* pform = *it;
+        if (pform && !pform->IsDeleted()) {
+            ExtraList* extra = reinterpret_cast<ExtraList*>(pform->extra);
             if (BSFixedString_QLength(extra)) {
                 BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(&ValidFootstepTags_at_8, extra, extra);
             }

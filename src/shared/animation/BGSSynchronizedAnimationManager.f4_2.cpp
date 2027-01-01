@@ -608,10 +608,10 @@ bool BGSSynchronizedAnimationManager::IsSynchronizedEvent(TESObjectREFR* apRef, 
         BSScrapArray<BGSBehaviorRootData> behaviorRootA;
         behaviorRootA.InitialReserve(5);
         apRef->GetBehaviorRootData(false, behaviorRootA);
-        for (unsigned int i = 0; i < behaviorRootA.GetSize() && !synchronized; ++i) {
+        for (unsigned int ui = 0; ui < behaviorRootA.GetSize() && !synchronized; ++ui) {
             const BGSBehaviorRootData* data = behaviorRootA.GetData();
             const SubgraphIdentifier BGSBehaviorRootData::* member = &BGSBehaviorRootData::identifier;
-            synchronized = IsSyncEvent(data[i].*member, arEventName);
+            synchronized = IsSyncEvent(data[ui].*member, arEventName);
         }
     }
     return synchronized;

@@ -80,12 +80,12 @@ public:
 TESIdleForm* TESResponse::GetSpeakerIdle() const
 {
     BSAutoReadLock locker(SpeakIdleMapLock);
-    TESIdleForm* result = 0;
+    TESIdleForm* pretidle = 0;
     SpeakerIdleEntry* entry = AllSpeakIdleMap.Find(this);
     if (entry) {
-        result = entry->value;
+        pretidle = entry->value;
     }
-    return result;
+    return pretidle;
 }
 }   // namespace ns_TESResponse_GetSpeakerIdle
 
@@ -166,12 +166,12 @@ public:
 TESIdleForm* TESResponse::GetListenerIdle() const
 {
     BSAutoReadLock locker(ListenIdleMapLock);
-    TESIdleForm* result = 0;
+    TESIdleForm* pretidle = 0;
     ListenerIdleEntry* entry = AllListenIdleMap.Find(this);
     if (entry) {
-        result = entry->value;
+        pretidle = entry->value;
     }
-    return result;
+    return pretidle;
 }
 }   // namespace ns_TESResponse_GetListenerIdle
 
@@ -252,12 +252,12 @@ public:
 BGSSoundDescriptorForm* TESResponse::GetVoiceSound() const
 {
     BSAutoReadLock locker(VoiceSoundMapLock);
-    BGSSoundDescriptorForm* result = 0;
+    BGSSoundDescriptorForm* pretsound = 0;
     VoiceSoundEntry* entry = AllVoiceSoundMap.Find(this);
     if (entry) {
-        result = entry->value;
+        pretsound = entry->value;
     }
-    return result;
+    return pretsound;
 }
 }   // namespace ns_TESResponse_GetVoiceSound
 
@@ -338,12 +338,12 @@ public:
 BGSCameraPath* TESResponse::GetCameraPath() const
 {
     BSAutoReadLock locker(CameraPathMapLock);
-    BGSCameraPath* result = 0;
+    BGSCameraPath* ppath = 0;
     CameraPathEntry* entry = AllCameraPathMap.Find(this);
     if (entry) {
-        result = entry->value;
+        ppath = entry->value;
     }
-    return result;
+    return ppath;
 }
 }   // namespace ns_TESResponse_GetCameraPath
 
@@ -422,12 +422,12 @@ public:
 uint32_t TESResponse::GetCameraTargetAlias() const
 {
     BSAutoReadLock locker(CamTargetMapLock);
-    uint32_t result = 0xFFFFFFFF;
+    uint32_t retval = 0xFFFFFFFF;
     CameraTargetAliasEntry* entry = AllCamTargetMap.Find(this);
     if (entry) {
-        result = entry->value;
+        retval = entry->value;
     }
-    return result;
+    return retval;
 }
 }   // namespace ns_TESResponse_GetCameraTargetAlias
 
@@ -506,12 +506,12 @@ public:
 uint32_t TESResponse::GetCameraLocationAlias() const
 {
     BSAutoReadLock locker(CamLocMapLock);
-    uint32_t result = 0xFFFFFFFF;
+    uint32_t retval = 0xFFFFFFFF;
     CameraLocationAliasEntry* entry = AllCamLocMap.Find(this);
     if (entry) {
-        result = entry->value;
+        retval = entry->value;
     }
-    return result;
+    return retval;
 }
 }   // namespace ns_TESResponse_GetCameraLocationAlias
 
@@ -590,12 +590,12 @@ public:
 bool TESResponse::GetStopOnSceneEnd() const
 {
     BSAutoReadLock locker(StopOnSceneEndMapLock);
-    bool result = false;
+    bool bflag = false;
     StopOnSceneEndEntry* entry = AllStopOnSceneEndMap.Find(this);
     if (entry) {
-        result = entry->value;
+        bflag = entry->value;
     }
-    return result;
+    return bflag;
 }
 }   // namespace ns_TESResponse_GetStopOnSceneEnd
 

@@ -191,29 +191,29 @@ template <class T> inline T Min(T a, T b) { return a < b ? a : b; }
 bool BSXAudio2DataSrc::DoFinishAsyncOpen()
 {
     AutoMemContext context(static_cast<MEM_CONTEXT>(48), false, 0, 0);
-    bool result = RiffData.bValid;
-    if (result)
+    bool bresult = RiffData.bValid;
+    if (bresult)
     {
-        uint8_t* pData = AsyncBuffer.pData;
+        uint8_t* pbytebuff = AsyncBuffer.pData;
         if (0x161 == XA2Format.usFormatTag)
         {
             uint32_t count = RiffData.uiDPDSPackets;
             if (count && XA2Format.usBlockAlign && RiffData.uiDataSize / XA2Format.usBlockAlign == count)
             {
-                result = true;
+                bresult = true;
                 pDPDSArray = new unsigned int[count];
-                memcpy_s(pDPDSArray, RiffData.uiDPDSPackets * sizeof(unsigned int), pData + RiffData.uiDPDSIndex,
+                memcpy_s(pDPDSArray, RiffData.uiDPDSPackets * sizeof(unsigned int), pbytebuff + RiffData.uiDPDSIndex,
                          RiffData.uiDPDSPackets * sizeof(unsigned int));
             }
             else
             {
-                result = false;
+                bresult = false;
             }
         }
-        if (result)
+        if (bresult)
         {
             uint32_t uiusableSize = Min(RiffData.uiDataSize, AsyncBuffer.uiDataSize - RiffData.uiDataIndex);
-            memmove_s(AsyncBuffer.pBuffer, AsyncBuffer.uiBufferSize, pData + RiffData.uiDataIndex, uiusableSize);
+            memmove_s(AsyncBuffer.pBuffer, AsyncBuffer.uiBufferSize, pbytebuff + RiffData.uiDataIndex, uiusableSize);
             LeadBuff.uiSize = uiusableSize;
             bool bAlign = bAlignToBlock;
             if (bAlign)
@@ -226,5 +226,5 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen()
         spStream->Close();
         spStream = 0;
     }
-    return result;
+    return bresult;
 }

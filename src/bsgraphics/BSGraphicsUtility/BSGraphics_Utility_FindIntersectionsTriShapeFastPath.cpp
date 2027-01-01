@@ -326,10 +326,10 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
             positionSource = 1;
         else
             positionSource = 0;
-        bool full = positionSource == 1;
-        unsigned componentSize = full ? 4 : 2;
-        const Half *halves = 0;
-        const float *floats = 0;
+        bool b32bitPositions = positionSource == 1;
+        unsigned uivsize = b32bitPositions ? 4 : 2;
+        const Half *phalfPos = 0;
+        const float *pfloatPos = 0;
         // Q14: Read the stored descriptor once here and keep the static stride apart from the normal stride.
         const VertexDesc attributes = apTriShape->uiVertexDesc;
         unsigned normalOff = unsigned(attributes >> 14) & 60;
@@ -338,49 +338,49 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
         unsigned uvStream = vertexStream(uidesc, 0x200000000000ULL);
         unsigned normalStride = unsigned(attributes << 2) & 60;
         unsigned uitexcoordStep = normalStride;
-        const Byte *normals;
+        const Byte *pnormals;
         const Byte *ptexcoords = 0;
-        const Half *indices = 0;
-        unsigned stride;
+        const Half *pindices = 0;
+        unsigned uiposStep;
         TriShapeDataAccess *pda;
-        BSDynamicTriShape *dynamic = 0;
+        BSDynamicTriShape *pbsdynamicTriShape = 0;
         if (apTriShape->ucType == 4) {
-            dynamic = static_cast<BSDynamicTriShape *>(apTriShape);
-            DynamicTriShape *renderer = static_cast<DynamicTriShape *>(dynamic->pRendererData);
-            size_t bytes = dynamic->uiDynamicDataSize;
+            pbsdynamicTriShape = static_cast<BSDynamicTriShape *>(apTriShape);
+            DynamicTriShape *pdynamictrishape = static_cast<DynamicTriShape *>(pbsdynamicTriShape->pRendererData);
+            size_t bytes = pbsdynamicTriShape->uiDynamicDataSize;
             Byte *copy = static_cast<Byte *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(bytes, 8));
-            if (full) {
-                floats = reinterpret_cast<const float *>(copy);
-                memcpy_s(copy, bytes, dynamic->LockDynamicDataForRead(), bytes);
+            if (b32bitPositions) {
+                pfloatPos = reinterpret_cast<const float *>(copy);
+                memcpy_s(copy, bytes, pbsdynamicTriShape->LockDynamicDataForRead(), bytes);
             } else {
-                halves = reinterpret_cast<const Half *>(copy);
-                memcpy_s(copy, bytes, dynamic->LockDynamicDataForRead(), bytes);
+                phalfPos = reinterpret_cast<const Half *>(copy);
+                memcpy_s(copy, bytes, pbsdynamicTriShape->LockDynamicDataForRead(), bytes);
             }
-            dynamic->UnlockDynamicData();
-            stride = (unsigned(apTriShape->uiVertexDesc >> 2) & 60) / componentSize;
-            pda = gRenderer.GetDynamicTriShapeStaticDataAccess(renderer, true);
+            pbsdynamicTriShape->UnlockDynamicData();
+            uiposStep = (unsigned(apTriShape->uiVertexDesc >> 2) & 60) / uivsize;
+            pda = gRenderer.GetDynamicTriShapeStaticDataAccess(pdynamictrishape, true);
             if (normalStream == 0)
-                normals = pda->pData + normalOff;
+                pnormals = pda->pData + normalOff;
             else if (normalStream == 1) {
-                normals = copy + normalOff;
+                pnormals = copy + normalOff;
                 normalStride = unsigned(apTriShape->uiVertexDesc >> 2) & 60;
             } else
-                normals = 0;
-            indices = pda->indexData();
+                pnormals = 0;
+            pindices = pda->indexData();
         } else {
             pda = gRenderer.GetTriShapeDataAccess(apTriShape->pRendererData, true);
             // Q14: Name the static vertex base before selecting streams.
-            const Byte *vertices = pda->pData;
-            if (full)
-                floats = reinterpret_cast<const float *>(vertices);
+            const Byte *ppos = pda->pData;
+            if (b32bitPositions)
+                pfloatPos = reinterpret_cast<const float *>(ppos);
             else
-                halves = reinterpret_cast<const Half *>(vertices);
-            normals = normalStream != ~0u ? vertices + normalOff : 0;
-            indices = pda->indexData();
-            ptexcoords = uvStream != ~0u ? vertices + uvOff : 0;
-            stride = (unsigned(apTriShape->uiVertexDesc << 2) & 60) / componentSize;
+                phalfPos = reinterpret_cast<const Half *>(ppos);
+            pnormals = normalStream != ~0u ? ppos + normalOff : 0;
+            pindices = pda->indexData();
+            ptexcoords = uvStream != ~0u ? ppos + uvOff : 0;
+            uiposStep = (unsigned(apTriShape->uiVertexDesc << 2) & 60) / uivsize;
         }
-        if ((halves || floats) && indices) {
+        if ((phalfPos || pfloatPos) && pindices) {
             const NiTransform &world = apTriShape->m_kWorld;
             // Q14: Copy the origin, subtract by component, then compute the reciprocal and scale in place.
             const NiMatrix3 &rotation = world.m_Rotate;
@@ -388,107 +388,107 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
             delta.x -= world.m_Translate.x;
             delta.y -= world.m_Translate.y;
             delta.z -= world.m_Translate.z;
-            float inverseScale = 1.f / world.m_fScale;
+            float fInvWorldScale = 1.f / world.m_fScale;
             NiPoint3 kModelOrigin = inverseRotate(rotation, delta);
-            kModelOrigin *= inverseScale;
+            kModelOrigin *= fInvWorldScale;
             NiPoint3 kModelDir = inverseRotate(rotation, aDir);
-            kModelDir *= inverseScale;
-            Vector start = loadPoint(kModelOrigin);
-            Vector ray = loadPoint(kModelDir);
+            kModelDir *= fInvWorldScale;
+            Vector vModelOrigin = loadPoint(kModelOrigin);
+            Vector vModelDir = loadPoint(kModelDir);
             unsigned count = apTriShape->TriangleCount;
-            for (unsigned tri = 0; tri < count; ++tri) {
-                unsigned ia = indices[3 * tri], ib = indices[3 * tri + 1],
-                         ic = indices[3 * tri + 2];
+            for (unsigned i = 0; i < count; ++i) {
+                unsigned i0 = pindices[3 * i], i1 = pindices[3 * i + 1],
+                         i2 = pindices[3 * i + 2];
                 // Q14: Bind all three vertex references before the precision branch.
                 TriangleFace face;
                 Vector &a = face.a;
                 Vector &b = face.b;
                 Vector &c = face.c;
-                if (full) {
-                    a = _mm_loadu_ps(floats + ia * stride);
-                    b = _mm_loadu_ps(floats + ib * stride);
-                    c = _mm_loadu_ps(floats + ic * stride);
+                if (b32bitPositions) {
+                    a = _mm_loadu_ps(pfloatPos + i0 * uiposStep);
+                    b = _mm_loadu_ps(pfloatPos + i1 * uiposStep);
+                    c = _mm_loadu_ps(pfloatPos + i2 * uiposStep);
                 } else {
-                    a = loadHalf4(halves + ia * stride);
-                    b = loadHalf4(halves + ib * stride);
-                    c = loadHalf4(halves + ic * stride);
+                    a = loadHalf4(phalfPos + i0 * uiposStep);
+                    b = loadHalf4(phalfPos + i1 * uiposStep);
+                    c = loadHalf4(phalfPos + i2 * uiposStep);
                 }
                 // Q14: Name the property before the downcast.
                 NiProperty *property = apTriShape->spProperties[1];
                 BSShaderProperty *shader = static_cast<BSShaderProperty *>(property);
                 bool cull = (!shader || !shader->doubleSided()) && aPick.m_bFrontOnly;
-                Vector hit;
+                Vector vIntersect;
                 float distance, weightB, weightC;
-                if (!intersectTriangle(start, ray, a, b, c, cull, hit, distance, weightB, weightC))
+                if (!intersectTriangle(vModelOrigin, vModelDir, a, b, c, cull, vIntersect, distance, weightB, weightC))
                     continue;
                 found = true;
-                NiPick::Record *record = aPick.m_pickResults.AddNew(apTriShape);
+                NiPick::Record *pkRecord = aPick.m_pickResults.AddNew(apTriShape);
                 NiPoint3 kIntersect;
-                storePoint(kIntersect, hit);
+                storePoint(kIntersect, vIntersect);
                 if (aPick.m_eCoordinateType == 1) {
                     // Q14: Scale the rotation result in place before adding translation.
                     NiPoint3 rotated = rotatePoint(rotation, kIntersect);
                     rotated *= world.m_fScale;
                     kIntersect = rotated + world.m_Translate;
                 }
-                storePoint(record->m_intersect, kIntersect);
-                record->m_usTriangleIndex = static_cast<Half>(tri);
-                record->m_fDistance = distance;
+                storePoint(pkRecord->m_intersect, kIntersect);
+                pkRecord->m_usTriangleIndex = static_cast<Half>(i);
+                pkRecord->m_fDistance = distance;
                 if (aPick.m_bReturnNormal) {
                     NiPoint3 kNormal;
-                    if (aPick.m_bReturnSmoothNormal && normals) {
-                        Vector n = smoothNormal(normals, normalStride, ia, ib, ic, weightB, weightC);
+                    if (aPick.m_bReturnSmoothNormal && pnormals) {
+                        Vector n = smoothNormal(pnormals, normalStride, i0, i1, i2, weightB, weightC);
                         storePoint(kNormal, n);
                     } else
                         storePoint(kNormal, face.normal());
                     if (aPick.m_eCoordinateType == 1) {
                         kNormal = rotatePoint(rotation, kNormal);
                     }
-                    storePoint(record->m_normal, kNormal);
+                    storePoint(pkRecord->m_normal, kNormal);
                 } else {
-                    record->m_normal.x = NiPoint3::ZERO.x;
-                    record->m_normal.y = NiPoint3::ZERO.y;
-                    record->m_normal.z = NiPoint3::ZERO.z;
+                    pkRecord->m_normal.x = NiPoint3::ZERO.x;
+                    pkRecord->m_normal.y = NiPoint3::ZERO.y;
+                    pkRecord->m_normal.z = NiPoint3::ZERO.z;
                 }
                 if (aPick.m_bReturnTexture && ptexcoords) {
                     Vector fromB = DirectX::XMVectorSubtract(a, b), fromC = DirectX::XMVectorSubtract(a, c);
-                    Vector f0 = DirectX::XMVectorSubtract(a, hit), f1 = DirectX::XMVectorSubtract(b, hit),
-                           cp = DirectX::XMVectorSubtract(c, hit);
-                    Vector total = cross3(fromB, fromC);
-                    Vector va0 = cross3(f1, cp), va1 = cross3(cp, f0), va2 = cross3(f0, f1);
-                    Vector invArea = DirectX::XMVectorDivide(DirectX_g_XMOne, length3(total));
+                    Vector f0 = DirectX::XMVectorSubtract(a, vIntersect), f1 = DirectX::XMVectorSubtract(b, vIntersect),
+                           f2 = DirectX::XMVectorSubtract(c, vIntersect);
+                    Vector va = cross3(fromB, fromC);
+                    Vector va0 = cross3(f1, f2), va1 = cross3(f2, f0), va2 = cross3(f0, f1);
+                    Vector invArea = DirectX::XMVectorDivide(DirectX_g_XMOne, length3(va));
                     // Q14: Evaluate lengths and signs in Y, X, Z order and pack both in X, Y, Z order.
                     Vector areaY = length3(va1);
                     Vector areaX = length3(va0);
                     Vector areaZ = length3(va2);
-                    Vector areas = packXYZ(areaX, areaY, areaZ);
-                    Vector signY = dot3(va1, total);
-                    Vector signX = dot3(va0, total);
-                    Vector signZ = dot3(va2, total);
-                    Vector signedArea = packXYZ(signX, signY, signZ);
-                    Vector orientation = DirectX::XMVectorDivide(
-                        signedArea, DirectX::XMVectorMax(
-                            DirectX::XMVectorSubtract(_mm_setzero_ps(), signedArea), signedArea));
+                    Vector vareas = packXYZ(areaX, areaY, areaZ);
+                    Vector signY = dot3(va1, va);
+                    Vector signX = dot3(va0, va);
+                    Vector signZ = dot3(va2, va);
+                    Vector vdots = packXYZ(signX, signY, signZ);
+                    Vector vsigns = DirectX::XMVectorDivide(
+                        vdots, DirectX::XMVectorMax(
+                            DirectX::XMVectorSubtract(_mm_setzero_ps(), vdots), vdots));
                     // Q14: Use SSE for the weights and the nested texture sum after the vector division.
-                    Vector weights = _mm_mul_ps(_mm_mul_ps(areas, invArea), orientation);
+                    Vector vfactors = _mm_mul_ps(_mm_mul_ps(vareas, invArea), vsigns);
                     Vector
-                        ta = reinterpret_cast<const HalfTexCoord *>(ptexcoords + ia * uitexcoordStep)->load(),
-                        tb = reinterpret_cast<const HalfTexCoord *>(ptexcoords + ib * uitexcoordStep)->load(),
-                        tc = reinterpret_cast<const HalfTexCoord *>(ptexcoords + ic * uitexcoordStep)->load();
-                    Vector tex = _mm_add_ps(
-                        _mm_add_ps(_mm_mul_ps(ta, _mm_shuffle_ps(weights, weights, 0)),
-                                   _mm_mul_ps(tb, _mm_shuffle_ps(weights, weights, 0x55))),
-                        _mm_mul_ps(tc, _mm_shuffle_ps(weights, weights, 0xaa)));
+                        ta = reinterpret_cast<const HalfTexCoord *>(ptexcoords + i0 * uitexcoordStep)->load(),
+                        tb = reinterpret_cast<const HalfTexCoord *>(ptexcoords + i1 * uitexcoordStep)->load(),
+                        tc = reinterpret_cast<const HalfTexCoord *>(ptexcoords + i2 * uitexcoordStep)->load();
+                    Vector uvs = _mm_add_ps(
+                        _mm_add_ps(_mm_mul_ps(ta, _mm_shuffle_ps(vfactors, vfactors, 0)),
+                                   _mm_mul_ps(tb, _mm_shuffle_ps(vfactors, vfactors, 0x55))),
+                        _mm_mul_ps(tc, _mm_shuffle_ps(vfactors, vfactors, 0xaa)));
                     // Q14: Use two scalar stores via a const vector reference, then construct the texture point.
                     DirectX::XMFLOAT2 fuv;
-                    storePoint(fuv, tex);
+                    storePoint(fuv, uvs);
                     NiPoint2 kuv(fuv.x, fuv.y);
-                    record->m_texture = kuv;
+                    pkRecord->m_texture = kuv;
                 } else
-                    record->m_texture = NiPoint2_ZERO;
+                    pkRecord->m_texture = NiPoint2_ZERO;
                 if (aPick.m_ePickType == 1 && aPick.m_eSortType == 1) {
-                    if (dynamic)
-                        dynamic->UnlockDynamicData();
+                    if (pbsdynamicTriShape)
+                        pbsdynamicTriShape->UnlockDynamicData();
                     gRenderer.ReleaseTriShapeDataAccess(pda);
                     return true;
                 }
@@ -496,10 +496,10 @@ bool FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &
         }
         gRenderer.ReleaseTriShapeDataAccess(pda);
         if (apTriShape->ucType == 4) {
-            if (halves)
-                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(const_cast<Half *>(halves));
-            else if (floats)
-                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(const_cast<float *>(floats));
+            if (phalfPos)
+                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(const_cast<Half *>(phalfPos));
+            else if (pfloatPos)
+                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(const_cast<float *>(pfloatPos));
         }
     }
     return found;

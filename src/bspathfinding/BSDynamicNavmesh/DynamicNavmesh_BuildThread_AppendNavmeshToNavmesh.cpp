@@ -626,9 +626,9 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
         if (triA.IsDeleted())
             continue;
 
-        int edgeIndexA = edgeA.iEdgeIndex;
-        unsigned short vA0 = triA.GetVertex(edgeIndexA);
-        unsigned short vA1 = triA.GetVertex((edgeIndexA + 1) % 3);
+        int edgeAIndex = edgeA.iEdgeIndex;
+        unsigned short vA0 = triA.GetVertex(edgeAIndex);
+        unsigned short vA1 = triA.GetVertex((edgeAIndex + 1) % 3);
 
         for (const BSFastNavmeshEdgeHandle& edgeB : openEdgesB)
         {
@@ -640,14 +640,14 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
             if (triB.IsDeleted())
                 continue;
 
-            int edgeIndexB = edgeB.iEdgeIndex;
-            unsigned short vB0 = triB.GetVertex(edgeIndexB);
-            unsigned short vB1 = triB.GetVertex((edgeIndexB + 1) % 3);
+            int edgeBIndex = edgeB.iEdgeIndex;
+            unsigned short vB0 = triB.GetVertex(edgeBIndex);
+            unsigned short vB1 = triB.GetVertex((edgeBIndex + 1) % 3);
 
             if ((vA0 == vB0 && vA1 == vB1) || (vA1 == vB0 && vA0 == vB1))
             {
-                triA.SetAdjacentTriangle(edgeIndexA, triIndexB);
-                triB.SetAdjacentTriangle(edgeIndexB, triIndexA);
+                triA.SetAdjacentTriangle(edgeAIndex, triIndexB);
+                triB.SetAdjacentTriangle(edgeBIndex, triIndexA);
             }
         }
     }

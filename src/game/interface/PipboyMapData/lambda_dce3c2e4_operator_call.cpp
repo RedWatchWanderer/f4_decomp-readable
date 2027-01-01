@@ -170,12 +170,12 @@ BSContainer::ForEachResult lambda_dce3c2e47ac3a8c08604a10971c43ac9::operator()(c
         {
             // Q14: explicit locals keep the raider/vassal default-object loads ahead of GetMember
             BGSKeyword* pRaiderKeyword = static_cast<BGSKeyword*>(MapMarkerRaider_DO.QForm());
-            BGSKeyword* pVassalKeyword = static_cast<BGSKeyword*>(MapMarkerVassal_DO.QForm());
-            PipboyPrimitiveValue<unsigned int>* pIconType = rlocationObj.GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyMapData_MarkerIconTypeKeySC);
+            BGSKeyword* vassal = static_cast<BGSKeyword*>(MapMarkerVassal_DO.QForm());
+            PipboyPrimitiveValue<unsigned int>* pmarkerType = rlocationObj.GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyMapData_MarkerIconTypeKeySC);
             if (pRefr->HasKeyword(pRaiderKeyword, 0))
-                *pIconType = 0x42;
-            else if (pRefr->HasKeyword(pVassalKeyword, 0))
-                *pIconType = 0x43;
+                *pmarkerType = 0x42;
+            else if (pRefr->HasKeyword(vassal, 0))
+                *pmarkerType = 0x43;
 
             // Q14: evaluate QInstance before the virtual call so ActorValueOwner's vptr loads after QInstance
             const ActorValueInfo* pPlayerOwned = ActorValue::QInstance().pWORKSHOP_PLAYER_OWNED;

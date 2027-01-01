@@ -30,18 +30,18 @@ void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchSamples *, size_t, unsigne
 void MemoryManager_AutoScrapBuffer_dtor(ScratchSamples *);
 
 void BSXAudio2GameSound_SetupDefaultOutputMatrices() {
-  unsigned count = BSXAudio2GameSound_pAudioImplementation->uiOutputChannels;
-  pDefaultMonoOutputMatrix = new (sampleHeap) Sample[count];
-  pDefaultStereoOutputMatrix = new (sampleHeap) Sample[count * 2];
+  unsigned uichannels = BSXAudio2GameSound_pAudioImplementation->uiOutputChannels;
+  pDefaultMonoOutputMatrix = new (sampleHeap) Sample[uichannels];
+  pDefaultStereoOutputMatrix = new (sampleHeap) Sample[uichannels * 2];
   MixToSpeakerConfig(&DefaultMonoOutputC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), pDefaultMonoOutputMatrix);
   ScratchSamples buffer;
-  MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, sizeof(Sample) * count, 8);
-  Sample *values = buffer.pPtr;
+  MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, sizeof(Sample) * uichannels, 8);
+  Sample *pfloats = buffer.pPtr;
   MixToSpeakerConfig(&DefaultStereoOutputLeftC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), buffer.pPtr);
-  for (unsigned i = 0; i < count; ++i)
-    pDefaultStereoOutputMatrix[2 * i] = values[i];
-  MixToSpeakerConfig(&DefaultStereoOutputRightC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), values);
-  for (unsigned i = 0; i < count; ++i)
-    pDefaultStereoOutputMatrix[2 * i + 1] = values[i];
+  for (unsigned i = 0; i < uichannels; ++i)
+    pDefaultStereoOutputMatrix[2 * i] = pfloats[i];
+  MixToSpeakerConfig(&DefaultStereoOutputRightC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), pfloats);
+  for (unsigned i = 0; i < uichannels; ++i)
+    pDefaultStereoOutputMatrix[2 * i + 1] = pfloats[i];
   MemoryManager_AutoScrapBuffer_dtor(&buffer);
 }

@@ -72,10 +72,10 @@ void TESReactionForm::SetFightReaction(TESForm* apForm, int aiFightReaction)
     if (!apForm)
         return;
 
-    BSSimpleList<GROUP_REACTION*>* pNode = &m_reactionList;
-    while (pNode)
+    BSSimpleList<GROUP_REACTION*>* pList = &m_reactionList;
+    while (pList)
     {
-        GROUP_REACTION* pReaction = pNode->m_item;
+        GROUP_REACTION* pReaction = pList->m_item;
         if (!pReaction)
             break;
         if (pReaction->pForm == apForm)
@@ -83,7 +83,7 @@ void TESReactionForm::SetFightReaction(TESForm* apForm, int aiFightReaction)
             pReaction->iFightReaction = aiFightReaction;
             return;
         }
-        pNode = pNode->m_pkNext;
+        pList = pList->m_pkNext;
     }
 
     if (!aiFightReaction)

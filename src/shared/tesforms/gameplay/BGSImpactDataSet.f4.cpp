@@ -490,7 +490,7 @@ void BGSImpactDataSet::QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationS
     ScrapHeapContextScope scope(0x5C);
     BSTScrapSet<BGSImpactData*>::Tree addeddata;
     BSTScrapSet<BGSTextureSet*>::Tree addedtexsets;
-    uint32_t loadFlags = ModelLoader_uiTextureLoadLevel;
+    uint32_t uitexloadlevel = ModelLoader_uiTextureLoadLevel;
     BSTHashMap<BGSMaterialType*, BGSImpactData*>::iterator iter = impactMap.begin();
     BSTHashMap<BGSMaterialType*, BGSImpactData*>::iterator end = impactMap.end();
     while (iter != end) {
@@ -501,7 +501,7 @@ void BGSImpactDataSet::QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationS
         ++iter;
         if (pdata) {
             if (pdata->strModel.QLength() != 0 && addeddata.SetAtIfNotPresentImpl(pdata, pdata)) {
-                pdata->QueueChildData(apParent, loadFlags);
+                pdata->QueueChildData(apParent, uitexloadlevel);
                 arQueued->AddRequest(pdata, BSModelDB::DBTraits::ArgsType());
             }
             BGSTextureSet* ptexset = pdata->pDecalTextureSet;

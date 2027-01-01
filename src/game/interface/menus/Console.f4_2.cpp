@@ -263,15 +263,15 @@ void Console::CalculateConsolePickRefs() {
   BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov, false, 0, false);
   unsigned height = BSGraphics_gState_uiBackBufferHeight, width = BSGraphics_gState_uiBackBufferWidth;
   NiPoint3 origin, dir;
-  long x, y;
+  long icursorX, y;
   if (open) {
-    x = BSTSingletonSDMBase_pinstanceS_MenuCursor->x;
+    icursorX = BSTSingletonSDMBase_pinstanceS_MenuCursor->x;
     y = BSTSingletonSDMBase_pinstanceS_MenuCursor->y;
   } else {
-    x = width / 2;
+    icursorX = width / 2;
     y = height / 2;
   }
-  NiCamera_WindowPointToRay(Main_spWorldRoot->spCamera, x, y, origin, dir, (float)width,
+  NiCamera_WindowPointToRay(Main_spWorldRoot->spCamera, icursorX, y, origin, dir, (float)width,
                 (float)height);
   Console_ConsolePickRefs.Clear();
   Console_iCurrentPickIndex = 0;
@@ -279,10 +279,10 @@ void Console::CalculateConsolePickRefs() {
   HandleArray addedPicks;
   NiPick_PickObjects(&activatePick, origin, dir, false);
   if (BSShaderManager_St->graph) {
-    NiAVObject *old = activatePick.m_spRoot.m_pObject;
-    unsigned count = BSPortalGraph_GetAlwaysRenderArrayCount(BSShaderManager_St->graph);
+    NiAVObject *poldtarget = activatePick.m_spRoot.m_pObject;
+    unsigned uialwaysrendercnt = BSPortalGraph_GetAlwaysRenderArrayCount(BSShaderManager_St->graph);
     World *world = BSShaderManager_St;
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < uialwaysrendercnt; ++i) {
       activatePick.m_spRoot = BSPortalGraph_GetAlwaysRenderAt(world->graph, i);
       NiPick_PickObjects(&activatePick, origin, dir, true);
     }
@@ -295,7 +295,7 @@ void Console::CalculateConsolePickRefs() {
         NiPick_PickObjects(&activatePick, origin, dir, true);
       }
     }
-    activatePick.m_spRoot = old;
+    activatePick.m_spRoot = poldtarget;
   }
   if (activatePick.m_pickResults.m_uiValidResults) {
     for (unsigned i = 0; i < activatePick.m_pickResults.m_uiValidResults; ++i) {

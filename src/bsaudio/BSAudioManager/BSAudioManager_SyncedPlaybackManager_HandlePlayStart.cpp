@@ -668,11 +668,11 @@ BSGameSound* BSAudioManager::SyncedPlaybackManager::GetSoundForID(unsigned int a
 // src: PC_PDB_2019 0x141ac9120
 bool BSAudioManager::SyncedPlaybackManager::HandlePlayStart(BSGameSound& arSound)
 {
-    const unsigned int uiSoundID = arSound.uiSoundID;
-    BSTSmallArray<unsigned int, 2>* pfamily = GetSyncFamily(uiSoundID);
+    const unsigned int uisoundID = arSound.uiSoundID;
+    BSTSmallArray<unsigned int, 2>* pfamily = GetSyncFamily(uisoundID);
     if (pfamily)
     {
-    int iBossIndex = FindSoundIndex(*pfamily, uiSoundID);
+    int iBossIndex = FindSoundIndex(*pfamily, uisoundID);
     if (iBossIndex == 0) return false;
     unsigned int uibossID = (*pfamily)[0];
     BSGameSound* pNewBoss = GetSoundForID(uibossID);
@@ -685,7 +685,7 @@ bool BSAudioManager::SyncedPlaybackManager::HandlePlayStart(BSGameSound& arSound
                 SyncedSeeksM.SetAt(uibossID, info);
             }
             arSound.WaitForSyncedSeek();
-            info->WaitingSoundsA.Add(uiSoundID);
+            info->WaitingSoundsA.Add(uisoundID);
         return false;
     }
     if (!pNewBoss->IsPlaying() && !pNewBoss->IsPaused())

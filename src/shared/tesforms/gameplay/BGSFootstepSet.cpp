@@ -659,11 +659,11 @@ struct BGSFootstepPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add(BGSFootstep* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BGSFootstep*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BGSFootstep**>(data)[index]) BGSFootstep*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSFootstep*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BGSFootstep**>(data)[iindex]) BGSFootstep*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add
 

@@ -81,8 +81,8 @@ inline const VDescEntry_& NativeFunctionBase::VDescTable_::GetEntry(unsigned int
 // src: PC_PDB_2019 0x14270d440
 bool NativeFunctionBase::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arsVariableName) const
 {
-    const bool bValid = auiIndex < kDescTable.usTotalEntries;
-    if (bValid)
+    const bool bretVal = auiIndex < kDescTable.usTotalEntries;
+    if (bretVal)
     {
         arsVariableName = kDescTable.GetEntry(auiIndex).First;
     }
@@ -96,7 +96,7 @@ bool NativeFunctionBase::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
         }
         arsVariableName = BSFixedString_QEmptyString_empty;
     }
-    return bValid;
+    return bretVal;
 }
 
 } }

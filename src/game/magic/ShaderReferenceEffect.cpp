@@ -718,17 +718,17 @@ void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
     if (!self->pEffectData || !self->pEffectShaderData)
         return;
 
-    SREBD0_AVObject* root = self->GetAttachRoot();
+    SREBD0_AVObject* pattachRoot = self->GetAttachRoot();
     SREBD0_SmartRef sptarget = { 0 };
     uint32_t handle = self->hTarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, sptarget);
     SREBD0_Refr* ref = sptarget.ptr;
     if (ref && !ref->IsDisabled() && !ref->IsDeleted())
-        TESEffectShader_StartEffectShader(self->pEffectData, root, self->pEffectShaderData, false);
+        TESEffectShader_StartEffectShader(self->pEffectData, pattachRoot, self->pEffectShaderData, false);
 
-    if (self->Particles.active && root) {
+    if (self->Particles.active && pattachRoot) {
         uint32_t shaderFlags = self->pEffectData->flagsByte;
-        BSMagicShaderParticles_Apply_NiNode(&self->Particles, root->IsNode(), shaderFlags);
+        BSMagicShaderParticles_Apply_NiNode(&self->Particles, pattachRoot->IsNode(), shaderFlags);
         if (ref && ref->parentCell)
             TESObjectCELL_AttachReference3D(ref->parentCell, ref, false, true);
     }
@@ -2465,15 +2465,15 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, Functor* f, uint32_t 
 uint32_t Add(BSTArray* self, BSTTuple* amValue) {
     void** pb = &amValue->Second;
     Functor f; f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable; f.allocator = self;
-    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, &f, self->iAllocSize, 16);
-    BSTTuple* ploc = (BSTTuple*)((char*)self->pBuffer + (uint64_t)index * 16);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->base, &f, self->iAllocSize, 16);
+    BSTTuple* ploc = (BSTTuple*)((char*)self->pBuffer + (uint64_t)iindex * 16);
     if (ploc) {
         uint64_t ha = amValue->First.pEntry;
         ploc->First.pEntry = ha;
         amValue->First.pEntry = 0;
         ploc->Second = *pb;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NiTexture
 

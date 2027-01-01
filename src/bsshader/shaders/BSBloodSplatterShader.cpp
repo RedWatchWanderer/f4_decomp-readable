@@ -386,17 +386,17 @@ inline ShaderState* GetState()
 // src: PC_PDB_2019 0x142833970
 DirectX::XMMATRIX BSShaderUtil::GetXMFromNi(const NiTransform& kNi)
 {
-	__m128 trans = kNi.m_Translate;
+	__m128 vts = kNi.m_Translate;
 	ShaderState* s = GetState();
-	__m128 scale = _mm_shuffle_ps(trans, trans, 0xff);
+	__m128 vscl = _mm_shuffle_ps(vts, vts, 0xff);
 	DirectX::XMMATRIX m;
-	__m128 t = _mm_sub_ps(trans, s->cameraPos);
+	__m128 t = _mm_sub_ps(vts, s->cameraPos);
 	t = _mm_shuffle_ps(t, t, 0x27);
 	t = _mm_move_ss(t, DirectX_g_XMOne);
-	m.r[1] = _mm_mul_ps(kNi.m_Rotate[1], scale);
-	m.r[0] = _mm_mul_ps(kNi.m_Rotate[0], scale);
+	m.r[1] = _mm_mul_ps(kNi.m_Rotate[1], vscl);
+	m.r[0] = _mm_mul_ps(kNi.m_Rotate[0], vscl);
 	m.r[3] = _mm_shuffle_ps(t, t, 0x27);
-	m.r[2] = _mm_mul_ps(kNi.m_Rotate[2], scale);
+	m.r[2] = _mm_mul_ps(kNi.m_Rotate[2], vscl);
 	return m;
 }
 }   // namespace ns_BSShaderUtil_GetXMFromNi

@@ -55,12 +55,12 @@ bool BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::CopyTo<BSTArrayH
     }
     if (!arDestArray.Reserve(size))
         return false;
-    uint32_t uiDestSize = arDestArray.size;   // src: reasoned
+    uint32_t originalSize = arDestArray.size;   // src: reasoned
     uint32_t uiIndex = 0;   // src: reasoned
     const NiPointer<TESObjectREFR>* pIter = begin();   // src: reasoned
     const NiPointer<TESObjectREFR>* pEnd = end();   // src: reasoned
     for (; pIter != pEnd; ++pIter) {
-        if (uiIndex < uiDestSize)
+        if (uiIndex < originalSize)
             arDestArray[uiIndex++] = *pIter;
         else
             arDestArray.Add(*pIter);

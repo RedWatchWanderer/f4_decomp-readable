@@ -810,10 +810,10 @@ template <>
 const char* Bridge<TESObjectWEAP::InstanceData>::GetPropertyDisplayName(unsigned int auiIndex) const
 {
     const PropertyEntry& property = BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA[auiIndex];
-    const char* text = property.displayName ? property.displayName->uValue.str : nullptr;
-    const char* result = text;
-    if (text) {
-        if (!text[0])
+    const char* pdisplayname = property.displayName ? property.displayName->uValue.str : nullptr;
+    const char* result = pdisplayname;
+    if (pdisplayname) {
+        if (!pdisplayname[0])
             result = nullptr;
     }
     return result;
@@ -1187,14 +1187,14 @@ struct SmartPtr {
 bool __fastcall ResolveHandle(const layout::BSPointerHandle_Projectile* handle, SmartPtr& out) {
     uint32_t id = handle->iBits;
     if (id != 0) {
-        uint32_t index = id & 0x1FFFFF;
+        uint32_t iindex = id & 0x1FFFFF;
         uint32_t age = id & 0x3E00000;
-        HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        RefBase* r = entry->objRef;
+        HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
+        RefBase* r = arrayEntry->objRef;
         TargetObj* target = r ? reinterpret_cast<TargetObj*>(reinterpret_cast<uintptr_t>(r) - 0x20) : NULL;
         out.Assign(target);
-        uint32_t flags = entry->flags;
-        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(out.ptr->ref.m_uiRefCount) >> 11) != index) {
+        uint32_t flags = arrayEntry->flags;
+        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(out.ptr->ref.m_uiRefCount) >> 11) != iindex) {
             out.Assign(NULL);
         }
     } else {
@@ -1688,24 +1688,24 @@ void BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -2040,24 +2040,24 @@ struct NiPoint2ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool NiPoint2ArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 8  /* sizeof(NiPoint2) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 8  /* sizeof(NiPoint2) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(NiPoint2) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(NiPoint2) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize
 

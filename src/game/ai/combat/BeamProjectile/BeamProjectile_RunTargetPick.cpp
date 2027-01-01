@@ -149,8 +149,8 @@ bool BeamProjectile::RunTargetPick()
 {
     TESObjectCELL* pCell = pParentCell;
     if (pCell) {
-        bhkWorld* pWorld = pCell->GetHavokWorld();
-        if (pWorld && hCastResult.ullData == (unsigned __int64)-1) {
+        bhkWorld* pw = pCell->GetHavokWorld();
+        if (pw && hCastResult.ullData == (unsigned __int64)-1) {
 
             if (GetProjectileBase()->GetFollowsShooter()) {
                 fRange = GetProjectileBase()->data.fConeSpread;
@@ -181,21 +181,21 @@ bool BeamProjectile::RunTargetPick()
             CFilter filter;
             __declspec(align(16)) NiPoint3A origin;
             __declspec(align(16)) NiPoint3A castLength;
-            ComputeCastInfo(*pWorld, origin, castLength, filter);
+            ComputeCastInfo(*pw, origin, castLength, filter);
 
             hknpRayCastQuery rayQuery;
             rayQuery.m_filterData.m_collisionFilterInfo = filter.uiFilter;
-            hkVector4f kStart = ToHavok(origin);
+            hkVector4f start = ToHavok(origin);
             rayQuery.m_end.m_quad = _mm_add_ps(_mm_load_ps(&castLength.x), _mm_load_ps(&origin.x));
-            hkVector4f kEnd = ToHavok(reinterpret_cast<NiPoint3A&>(rayQuery.m_end));
+            hkVector4f end = ToHavok(reinterpret_cast<NiPoint3A&>(rayQuery.m_end));
             hkVector4f kDir;
-            kDir.setSub(kEnd, kStart);
+            kDir.setSub(end, start);
             hkVector4f kD;
             kD.setXYZ_W(kDir, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
             kD.zeroIfTrue(kD.equalZero());
             hkVector4f kInv;
             kInv.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(kD);
-            rayQuery.m_ray.m_origin = kStart;
+            rayQuery.m_ray.m_origin = start;
             kInv.setInt24W(kD.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
             rayQuery.m_ray.m_direction = kD;
             rayQuery.m_ray.m_invDirection = kInv;

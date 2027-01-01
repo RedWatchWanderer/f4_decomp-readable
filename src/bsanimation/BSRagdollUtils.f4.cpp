@@ -337,13 +337,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_short_short* entries, uint32_t auiHashValue, const int16_t* aKey, const int16_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_short_short* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_short_short* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_short_short* cur = entry;
+            BSTScatterTableEntry_short_short* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -356,18 +356,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_short_short* entries, uint32_t aui
                 BSTScatterTableEntry_short_short* freeEntry = BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)entry->Key, 0);
-                    BSTScatterTableEntry_short_short* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_short_short(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)phead->Key, 0);
+                    BSTScatterTableEntry_short_short* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_short_short(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), entry, sizeof(BSTScatterTableEntry_short_short));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), phead, sizeof(BSTScatterTableEntry_short_short));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

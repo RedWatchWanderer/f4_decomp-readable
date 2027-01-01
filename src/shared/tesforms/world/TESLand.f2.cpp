@@ -121,10 +121,10 @@ void TESObjectLAND::AdjustTextureArrays() {
         const size_t bytes = textureSlots * sizeof(float);
         float* ptotaluse = static_cast<float*>(memory->GetThreadScrapHeap()->Allocate(bytes, 8));
         memset(ptotaluse, 0, bytes);
-        for (unsigned short vertex = 0; vertex < verticesPerBlock; ++vertex) {
+        for (unsigned short ivert = 0; ivert < verticesPerBlock; ++ivert) {
             float fnondefault = 0.0f;
             for (unsigned short itex = 0; itex < itexcount; ++itex) {
-                float percent = GetTexturePercent(iblock, vertex, itex);
+                float percent = GetTexturePercent(iblock, ivert, itex);
                 ptotaluse[itex] += percent;
                 fnondefault += percent;
             }
@@ -697,13 +697,13 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
                 pLoadedData->ppMesh[quad]->VFunc208(false, pquadstrips[quad]);
 
                 if (abCreateHavokData) {
-                    for (uint16_t vert = 0; vert < 289; ++vert) {
-                        void* ptex = TESObjectLAND_GetMainTexture_uchar(this, quad, vert);
-                        uint32_t matId = 0;
+                    for (uint16_t i = 0; i < 289; ++i) {
+                        void* ptex = TESObjectLAND_GetMainTexture_uchar(this, quad, i);
+                        uint32_t uimatCRC = 0;
                         if (ptex) {
-                            matId = TESLandTexture_GetHavokMaterialType(ptex);
+                            uimatCRC = TESLandTexture_GetHavokMaterialType(ptex);
                         }
-                        tagA[quad][vert] = bhkUtilFunctions_AddTagForMaterial(materialProperties, matId);
+                        tagA[quad][i] = bhkUtilFunctions_AddTagForMaterial(materialProperties, uimatCRC);
                     }
                 }
 
@@ -849,7 +849,7 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
 {
     int iy;
     int ix;
-    int iBest = 0;
+    int nearest = 0;
     NiPoint3 point;
 
     GetCellXY(ix, iy);
@@ -875,10 +875,10 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
     if (auiFlags & 8)
         return true;
 
-    float fBlockX = (float)(cdata->Block.x * 2048) + xorig;
-    float fBlockY = (float)(cdata->Block.y * 2048) + yorig;
-    cdata->Blockpoint.x = coord.x - fBlockX;
-    cdata->Blockpoint.y = coord.y - fBlockY;
+    float blockxorig = (float)(cdata->Block.x * 2048) + xorig;
+    float blockyorig = (float)(cdata->Block.y * 2048) + yorig;
+    cdata->Blockpoint.x = coord.x - blockxorig;
+    cdata->Blockpoint.y = coord.y - blockyorig;
 
     NiPoint3 kOrigin(GetWorldCellX() + 2048.0f, GetWorldCellY() + 2048.0f, 0.0f);
 
@@ -889,8 +889,8 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
     if (!((int)cdata->Blockpoint.y % 128) && (int)cdata->Blockpoint.y)
         cdata->Tile.y--;
 
-    cdata->Tilepoint.x = coord.x - ((float)(cdata->Tile.x * 128) + fBlockX);
-    cdata->Tilepoint.y = coord.y - ((float)(cdata->Tile.y * 128) + fBlockY);
+    cdata->Tilepoint.x = coord.x - ((float)(cdata->Tile.x * 128) + blockxorig);
+    cdata->Tilepoint.y = coord.y - ((float)(cdata->Tile.y * 128) + blockyorig);
     cdata->iShape = cdata->iBlock;
 
     if (!((cdata->Tile.x + cdata->Tile.y) % 2))
@@ -944,10 +944,10 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
                 if (distance < fBest)
                 {
                     fBest = distance;
-                    iBest = i;
+                    nearest = i;
                 }
             }
-            cdata->iVertidx = cdata->iTrivertidx[iBest];
+            cdata->iVertidx = cdata->iTrivertidx[nearest];
         }
     }
     else
@@ -1348,24 +1348,24 @@ void TESObjectLAND::GetLandData(const COORD_DATA& arData, float& arHeight, NiPoi
     else
     {
         float fpx = fmodf(kWorld.x, 128.0f) / 128.0f;
-        float fWeightY = fmodf(kWorld.y, 128.0f) / 128.0f;
+        float fpy = fmodf(kWorld.y, 128.0f) / 128.0f;
         NiPoint3 n = NiPoint3::UNIT_Z;
 
         NiPoint3 n0;
-        NiPoint3 normal1;
+        NiPoint3 n1;
         NiPoint3 n2;
         GetNormal(arData.iBlock, arData.iTrivertidx[0], n0);
-        GetNormal(arData.iBlock, arData.iTrivertidx[1], normal1);
+        GetNormal(arData.iBlock, arData.iTrivertidx[1], n1);
         GetNormal(arData.iBlock, arData.iTrivertidx[2], n2);
 
         if (!arData.bTriright && !arData.bTriupper)
-            n = ((1.0f - fpx) * normal1 + n0 * fpx) * (1.0f - fWeightY) + n2 * fWeightY;
+            n = ((1.0f - fpx) * n1 + n0 * fpx) * (1.0f - fpy) + n2 * fpy;
         if (!arData.bTriright && arData.bTriupper)
-            n = ((1.0f - fpx) * n0 + n2 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
+            n = ((1.0f - fpx) * n0 + n2 * fpx) * fpy + (1.0f - fpy) * n1;
         if (arData.bTriright && !arData.bTriupper)
-            n = (1.0f - fWeightY) * ((1.0f - fpx) * n0 + normal1 * fpx) + n2 * fWeightY;
+            n = (1.0f - fpy) * ((1.0f - fpx) * n0 + n1 * fpx) + n2 * fpy;
         if (arData.bTriright && arData.bTriupper)
-            n = (n2 * (1.0f - fpx) + n0 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
+            n = (n2 * (1.0f - fpx) + n0 * fpx) * fpy + (1.0f - fpy) * n1;
         arLandNormal = n;
         arLandNormal.Unitize();
 
@@ -1503,32 +1503,32 @@ bool TESObjectLAND::GetLandNormal(const COORD_DATA& cdata, NiPoint3& aNormal, Ni
     }
 
     float fpx = fmodf(kPos.x, 128.0f) / 128.0f;
-    float fWeightY = fmodf(kPos.y, 128.0f) / 128.0f;
+    float fpy = fmodf(kPos.y, 128.0f) / 128.0f;
     NiPoint3 n = NiPoint3::UNIT_Z;
 
     NiPoint3 n0;
-    NiPoint3 normal1;
-    NiPoint3 normal2;
+    NiPoint3 n1;
+    NiPoint3 n2;
     GetNormal(cdata.iBlock, cdata.iTrivertidx[0], n0);
-    GetNormal(cdata.iBlock, cdata.iTrivertidx[1], normal1);
-    GetNormal(cdata.iBlock, cdata.iTrivertidx[2], normal2);
+    GetNormal(cdata.iBlock, cdata.iTrivertidx[1], n1);
+    GetNormal(cdata.iBlock, cdata.iTrivertidx[2], n2);
 
     if (!cdata.bTriright && !cdata.bTriupper)
     {
-        n = normal2 * fWeightY;
-        n = n + (normal1 * (1.0f - fpx) + n0 * fpx) * (1.0f - fWeightY);
+        n = n2 * fpy;
+        n = n + (n1 * (1.0f - fpx) + n0 * fpx) * (1.0f - fpy);
     }
     if (!cdata.bTriright && cdata.bTriupper)
     {
-        n = (n0 * (1.0f - fpx) + normal2 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
+        n = (n0 * (1.0f - fpx) + n2 * fpx) * fpy + (1.0f - fpy) * n1;
     }
     if (cdata.bTriright && !cdata.bTriupper)
     {
-        n = (n0 * (1.0f - fpx) + normal1 * fpx) * (1.0f - fWeightY) + fWeightY * normal2;
+        n = (n0 * (1.0f - fpx) + n1 * fpx) * (1.0f - fpy) + fpy * n2;
     }
     if (cdata.bTriright && cdata.bTriupper)
     {
-        n = (normal2 * (1.0f - fpx) + n0 * fpx) * fWeightY + (1.0f - fWeightY) * normal1;
+        n = (n2 * (1.0f - fpx) + n0 * fpx) * fpy + (1.0f - fpy) * n1;
     }
     aNormal = n;
     aNormal.Unitize();

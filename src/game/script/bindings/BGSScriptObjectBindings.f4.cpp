@@ -625,12 +625,12 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_57(IVirtualMachine* vm, con
 
 bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, TESObjectREFR* arg1, const BSFixedString& arg2)
 {
-    bool result = false;
+    bool retVal = false;
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
         if (arg1) {
             BSTSmartPointer_BSScript_Object ref(apSelf);
-            result = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(arg1->iFormID, arg2), ref);
+            retVal = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(arg1->iFormID, arg2), ref);
         } else {
             BSScript_IVirtualMachine_PostErrorToLogger_char_57(apVM, "Cannot register for an animation event on an None object", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
@@ -638,7 +638,7 @@ bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM
         CachedErrorMessageString message("Cannot register unbound script to receive animation events");
         apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
-    return result;
+    return retVal;
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForAnimationEvent
 
@@ -2253,10 +2253,10 @@ void mem_ScriptObject_RegisterForHitEvent(BSScript::IVirtualMachine* apVM, unsig
     if (apSelf->GetHandle() != BSScript_Object_pHandlePolicy->EmptyHandle())
     {
         unsigned __int64 uiEmpty = apVM->GetObjectHandlePolicy().EmptyHandle();
-        unsigned __int64 uiTarget = arg1 ? arg1->GetHandle() : uiEmpty;
+        unsigned __int64 target = arg1 ? arg1->GetHandle() : uiEmpty;
         unsigned __int64 uiCause = arg2 ? arg2->GetHandle() : uiEmpty;
         CombatEventHandler* pHandler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-        if (pHandler->ValidHitTarget(uiTarget))
+        if (pHandler->ValidHitTarget(target))
         {
             if (pHandler->ValidHitCauseFilter(uiCause))
             {
@@ -2264,7 +2264,7 @@ void mem_ScriptObject_RegisterForHitEvent(BSScript::IVirtualMachine* apVM, unsig
                 {
                     if (pHandler->ValidHitProjectileFilter(arg4))
                     {
-                        pHandler->RegisterForHitEvent(BSTSmartPointer<BSScript::Object>(apSelf), uiTarget, uiCause, arg3, arg4, CombatEventHandler::ToBoolFilter(arg5),
+                        pHandler->RegisterForHitEvent(BSTSmartPointer<BSScript::Object>(apSelf), target, uiCause, arg3, arg4, CombatEventHandler::ToBoolFilter(arg5),
                                                       CombatEventHandler::ToBoolFilter(arg6), CombatEventHandler::ToBoolFilter(arg7),
                                                       CombatEventHandler::ToBoolFilter(arg8), arg9);
                     }
@@ -2285,7 +2285,7 @@ void mem_ScriptObject_RegisterForHitEvent(BSScript::IVirtualMachine* apVM, unsig
         }
         else
         {
-            LogHandleError(uiTarget, "is not a valid OnHit target", apVM, auiStackID, BSScript::ErrorLogger::kError);
+            LogHandleError(target, "is not a valid OnHit target", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
     }
     else
@@ -9337,9 +9337,9 @@ inline BSScript::Variable MakeObjectVariable(const BSTSmartPointer_BSScript_Obje
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer(Unknown_Self* arSelf, Unknown_Function apStub, Unknown_Arg* p1, VirtualMachine* apVM, uint32_t auiStackID, BSScript::Variable* arRetValue)
 {
-    Unknown_Object* object = *BSScript_Variable_AsObjectReference(arSelf);
-    if (object) {
-        MakeObjectVariable(apStub(apVM, auiStackID, object, p1), apVM).Swap(*arRetValue);
+    Unknown_Object* self = *BSScript_Variable_AsObjectReference(arSelf);
+    if (self) {
+        MakeObjectVariable(apStub(apVM, auiStackID, self, p1), apVM).Swap(*arRetValue);
         return true;
     }
     return false;

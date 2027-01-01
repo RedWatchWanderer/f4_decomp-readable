@@ -233,39 +233,39 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         return;
     }
     float fSunsetBegin = apSky->GetSunsetBegin();
-    float fEndSunsetColors = apSky->GetEndSunsetColors();
+    float fSunsetEnd = apSky->GetEndSunsetColors();
     float fSunriseEnd = apSky->GetSunriseEnd();
     float fBeginSunriseColors = apSky->GetBeginSunriseColors();
-    float fSunsetStart = fEndSunsetColors - (fEndSunsetColors - fSunsetBegin) * 0.5f;
-    float fSunriseStop = fSunriseEnd - (fSunriseEnd - fBeginSunriseColors) * 0.5f;
-    if (fBeginSunriseColors < fhour && fhour < fSunriseStop)
-        fAlpha = (fSunriseStop - fhour) / (fSunriseStop - fBeginSunriseColors);
-    else if (fSunriseStop <= fhour && fhour <= fSunsetStart)
+    float fBeginFadeIn = fSunsetEnd - (fSunsetEnd - fSunsetBegin) * 0.5f;
+    float fEndFadeOut = fSunriseEnd - (fSunriseEnd - fBeginSunriseColors) * 0.5f;
+    if (fBeginSunriseColors < fhour && fhour < fEndFadeOut)
+        fAlpha = (fEndFadeOut - fhour) / (fEndFadeOut - fBeginSunriseColors);
+    else if (fEndFadeOut <= fhour && fhour <= fBeginFadeIn)
         fAlpha = 0.0f;
-    else if (fSunsetStart < fhour && fhour < fEndSunsetColors)
-        fAlpha = (fhour - fSunsetStart) / (fEndSunsetColors - fSunsetStart);
+    else if (fBeginFadeIn < fhour && fhour < fSunsetEnd)
+        fAlpha = (fhour - fBeginFadeIn) / (fSunsetEnd - fBeginFadeIn);
     else
         fAlpha = 1.0f;
     if (fAlpha > 0.0f && !(NiColor_BLACK.r == apSky->kColor.r && NiColor_BLACK.g == apSky->kColor.g && NiColor_BLACK.b == apSky->kColor.b)) {
         pRoot->SetAppCulled(false);
-        unsigned count = spStars.m_pObject ? spStars.m_pObject->m_kChildren_m_usSize : 0;
-        for (unsigned i = 0; i < count; i++) {
+        unsigned uicount = spStars.m_pObject ? spStars.m_pObject->m_kChildren_m_usSize : 0;
+        for (unsigned i = 0; i < uicount; i++) {
             NiAVObject *pchild = spStars.m_pObject->m_kChildren_m_pBase[i];
             if (pchild) {
                 BSGeometry *pGeom = pchild->GetAsGeometry();
                 if (pGeom && pGeom->spShaderProperty && pGeom->spShaderProperty->GetRTTI() == &BSSkyShaderProperty_ms_RTTI && pGeom->spShaderProperty) {
-                    BSSkyShaderProperty *pProp = (BSSkyShaderProperty *)pGeom->spShaderProperty;
-                    pProp->r = apSky->kColor.r;
-                    pProp->g = apSky->kColor.g;
-                    pProp->b = apSky->kColor.b;
-                    pProp->a = fAlpha;
+                    BSSkyShaderProperty *pStarsProp = (BSSkyShaderProperty *)pGeom->spShaderProperty;
+                    pStarsProp->r = apSky->kColor.r;
+                    pStarsProp->g = apSky->kColor.g;
+                    pStarsProp->b = apSky->kColor.b;
+                    pStarsProp->a = fAlpha;
                 }
             }
         }
         float fCurrentHour = apSky->fCurrentGameHour;
-        float fTime = fCurrentHour * 0.0416666679f + (float)BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
+        float felapsed = fCurrentHour * 0.0416666679f + (float)BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
         float fRotateDays = fStarsRotateDays.uValue.f;
-        float fAngle = fmodf(fTime, fRotateDays) * 6.2831855f / fRotateDays;
+        float fAngle = fmodf(felapsed, fRotateDays) * 6.2831855f / fRotateDays;
         NiPoint3 kAxis(fStarsRotateXAxis.uValue.f, fStarsRotateYAxis.uValue.f, fStarsRotateZAxis.uValue.f);
         kAxis.Unitize();
         if (spStars.m_pObject)

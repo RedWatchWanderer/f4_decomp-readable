@@ -68,32 +68,32 @@ public:
 TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const REGION_GRASS_OBJECT_FILE_DATA* apObjectData)
 {
     this->TESRegionGrassObject::TESRegionGrassObject(); // installs the vtable
-    Form* grassForm;
-    Form* modelForm;
+    Form* pform;
+    Form* pformParent;
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile())
     {
-        SourceFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile();
+        SourceFile* pregion = BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile();
         uint32_t itemp = apObjectData->iFormID;
-        void* fileInfo = TESForm_GetFile(file, -1);
+        void* fileInfo = TESForm_GetFile(pregion, -1);
         TESForm_AddCompileIndex(&itemp, fileInfo);
-        grassForm = TESForm_GetFormByNumericID(itemp);
+        pform = TESForm_GetFormByNumericID(itemp);
         itemp = apObjectData->iParentFormID;
         TESForm_AddCompileIndex(&itemp, fileInfo);
-        modelForm = TESForm_GetFormByNumericID(itemp);
+        pformParent = TESForm_GetFormByNumericID(itemp);
     }
     else
     {
-        grassForm = TESForm_GetFormByNumericID(apObjectData->iFormID);
-        modelForm = TESForm_GetFormByNumericID(apObjectData->iParentFormID);
+        pform = TESForm_GetFormByNumericID(apObjectData->iFormID);
+        pformParent = TESForm_GetFormByNumericID(apObjectData->iParentFormID);
     }
     pObject = 0;
-    if (grassForm && grassForm->formType == 0x27)
-        pObject = grassForm;
+    if (pform && pform->formType == 0x27)
+        pObject = pform;
     else
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile(); // only the file lookup of the warning remains
     pParent = 0;
-    if (pObject && modelForm && modelForm->formType == 0x17)
-        pParent = modelForm;
+    if (pObject && pformParent && pformParent->formType == 0x17)
+        pParent = pformParent;
     return this;
 }
 }   // namespace ns_TESRegionGrassObject_ctor

@@ -97,7 +97,7 @@ void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct,
     if (!apFile || !apDestruct) return;
     int chunk = apFile->GetTESChunk();
     apDestruct->CreateData();
-    DestructibleObjectData* data = apDestruct->pData;
+    DestructibleObjectData* pdata = apDestruct->pData;
     switch (chunk) {
     case DEST: {
         SAVE_DESTRUCTIBLE_OBJECT_DATA saveData;
@@ -106,55 +106,55 @@ void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct,
             break;
         }
         apFile->GetChunkData(&saveData, sizeof(saveData));
-        data->iHealth = saveData.iHealth;
-        data->cNumStages = saveData.cNumStages;
-        data->cFlags = saveData.cFlags;
-        if (data->cNumStages)
-            data->pStagesArray = apDestruct->AllocateStages(data->cNumStages);
-        BGSTypedFormValuePair_Clear(data->pDamageTypesA);
+        pdata->iHealth = saveData.iHealth;
+        pdata->cNumStages = saveData.cNumStages;
+        pdata->cFlags = saveData.cFlags;
+        if (pdata->cNumStages)
+            pdata->pStagesArray = apDestruct->AllocateStages(pdata->cNumStages);
+        BGSTypedFormValuePair_Clear(pdata->pDamageTypesA);
         break;
     }
     case DAMC:
-        BGSTypedFormValuePair_Load(data->pDamageTypesA, apFile);
+        BGSTypedFormValuePair_Load(pdata->pDamageTypesA, apFile);
         break;
     case DSTD: {
         SAVE_DESTRUCTIBLE_OBJECT_STAGE stageSaveData = {};
         apFile->GetChunkData(&stageSaveData, sizeof(stageSaveData));
         unsigned char index = stageSaveData.cStageNum;
-        if (index >= data->cNumStages) break;
-        data->pStagesArray[index]->cModelDamageStage = stageSaveData.cModelDamageStage;
-        data->pStagesArray[index]->cHealthPercentage = stageSaveData.cHealthPercentage;
-        data->pStagesArray[index]->cFlags = stageSaveData.cFlags;
-        data->pStagesArray[index]->iSelfDamagePerSecond = stageSaveData.iSelfDamagePerSecond;
-        data->pStagesArray[index]->pExplosion = reinterpret_cast<BGSExplosion*>(static_cast<uintptr_t>(stageSaveData.iExplosionID));
-        data->pStagesArray[index]->pDebris = reinterpret_cast<BGSDebris*>(static_cast<uintptr_t>(stageSaveData.iDebrisID));
-        data->pStagesArray[index]->iDebrisCount = stageSaveData.iDebrisCount;
+        if (index >= pdata->cNumStages) break;
+        pdata->pStagesArray[index]->cModelDamageStage = stageSaveData.cModelDamageStage;
+        pdata->pStagesArray[index]->cHealthPercentage = stageSaveData.cHealthPercentage;
+        pdata->pStagesArray[index]->cFlags = stageSaveData.cFlags;
+        pdata->pStagesArray[index]->iSelfDamagePerSecond = stageSaveData.iSelfDamagePerSecond;
+        pdata->pStagesArray[index]->pExplosion = reinterpret_cast<BGSExplosion*>(static_cast<uintptr_t>(stageSaveData.iExplosionID));
+        pdata->pStagesArray[index]->pDebris = reinterpret_cast<BGSDebris*>(static_cast<uintptr_t>(stageSaveData.iDebrisID));
+        pdata->pStagesArray[index]->iDebrisCount = stageSaveData.iDebrisCount;
         while ((chunk = apFile->GetTESChunk()) != 0) {
             switch (chunk) {
             case DMDL: {
-                data->pStagesArray[index]->CreateReplacementModel();
+                pdata->pStagesArray[index]->CreateReplacementModel();
                 MemoryManager::AutoScrapBuffer messageBuffer(apFile->m_actualChunkSize, 8);
-                char* model = static_cast<char*>(messageBuffer.pPtr);
-                apFile->GetChunkData(model);
-                data->pStagesArray[index]->pReplacementModel->SetModel(model);
+                char* pmessage = static_cast<char*>(messageBuffer.pPtr);
+                apFile->GetChunkData(pmessage);
+                pdata->pStagesArray[index]->pReplacementModel->SetModel(pmessage);
                 break;
             }
             case DMDT:
-                data->pStagesArray[index]->CreateReplacementModel();
-                TESModel::LoadModelChildDataChunk(data->pStagesArray[index]->pReplacementModel, apFile);
+                pdata->pStagesArray[index]->CreateReplacementModel();
+                TESModel::LoadModelChildDataChunk(pdata->pStagesArray[index]->pReplacementModel, apFile);
                 break;
             case DMDS:
-                data->pStagesArray[index]->CreateReplacementModel();
-                BGSModelMaterialSwap::LoadModelMaterialSwapChunk(data->pStagesArray[index]->pReplacementModel, apFile);
+                pdata->pStagesArray[index]->CreateReplacementModel();
+                BGSModelMaterialSwap::LoadModelMaterialSwapChunk(pdata->pStagesArray[index]->pReplacementModel, apFile);
                 break;
             case DMDC:
-                data->pStagesArray[index]->CreateReplacementModel();
-                BGSModelMaterialSwap::LoadColorRemappingIndexChunk(data->pStagesArray[index]->pReplacementModel, apFile);
+                pdata->pStagesArray[index]->CreateReplacementModel();
+                BGSModelMaterialSwap::LoadColorRemappingIndexChunk(pdata->pStagesArray[index]->pReplacementModel, apFile);
                 break;
             case DSTA: {
                 char csequence[260];
                 apFile->GetChunkData(csequence, sizeof(csequence));
-                BSFixedString_operator_shl(&data->pStagesArray[index]->cSequenceName, csequence);
+                BSFixedString_operator_shl(&pdata->pStagesArray[index]->cSequenceName, csequence);
                 break;
             }
             case DSTF:
@@ -299,17 +299,17 @@ public:
 
 // src: PC_PDB_2019 0x14013c3d0
 void BGSDestructibleObjectForm::UpdateDestructibleObjects() {
-  float seconds = appTimer_fDelta;
+  float fsecondsPassed = appTimer_fDelta;
   MapItem *it = static_cast<DestructibleMap *>(Destructible_QDestructibleObjects())->GetFirstPos();
   while (it) {
     RefHandle href;
-    unsigned rate;
-    static_cast<DestructibleMap *>(Destructible_QDestructibleObjects())->GetNext(it, href, rate);
+    unsigned uidamagePerSecond;
+    static_cast<DestructibleMap *>(Destructible_QDestructibleObjects())->GetNext(it, href, uidamagePerSecond);
     NiPointer<TESObjectREFR> spref;
     RefManager::GetSmartPointer(href, spref);
     TESObjectREFR *ref = spref.m_pObject;
     if (ref && !ref->HasFlag(11) && !ref->HasFlag(5)) {
-      TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface_pInstance, ref, rate * seconds, 0, true);
+      TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface_pInstance, ref, uidamagePerSecond * fsecondsPassed, 0, true);
     } else {
       NiTMapBase_RemoveAt_DFALL(static_cast<DestructibleMap *>(Destructible_QDestructibleObjects()), href);
     }

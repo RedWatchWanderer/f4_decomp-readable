@@ -113,8 +113,8 @@ bool BSShapeConstructor::CreateWireData(BSScrapArray<NiPoint3>& arVertexArray, B
     BSScrapArray<NiColorA> colorArray;
     BSScrapArray<unsigned short> indicesArray;
 
-    bool bResult = CreateTriangleData(vertexArray, colorArray, indicesArray);
-    if (bResult)
+    bool bresult = CreateTriangleData(vertexArray, colorArray, indicesArray);
+    if (bresult)
     {
         uint32_t uiTriangles = indicesArray.size / 3;
         arVertexArray.SetAllocSize(uiTriangles * 4);
@@ -146,5 +146,5 @@ bool BSShapeConstructor::CreateWireData(BSScrapArray<NiPoint3>& arVertexArray, B
         }
     }
 
-    return bResult;
+    return bresult;
 }

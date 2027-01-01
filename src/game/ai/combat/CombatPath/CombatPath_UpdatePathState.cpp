@@ -201,28 +201,28 @@ void CombatPath::UpdatePathState()
 {
     CombatHandlePtr<Actor> spactor(hActor);
     typedef IMovementQueryPathingState Query;
-    const Query* pQuery;
+    const Query* ppathingStateQuery;
     // Q14: one conditional expression (the nested if form with a result local is 140 rows)
-    const int eResult = spactor &&
-        (pQuery = static_cast<const Query*>(Actor_QMovementControllerNPC(spactor).pPtr->GetInterface(IMovementQueryPathingState_TypeString)))
-        ? pQuery->UnknownVirtual40(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(UnknownVirtual90()))
+    const int erequestState = spactor &&
+        (ppathingStateQuery = static_cast<const Query*>(Actor_QMovementControllerNPC(spactor).pPtr->GetInterface(IMovementQueryPathingState_TypeString)))
+        ? ppathingStateQuery->UnknownVirtual40(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(UnknownVirtual90()))
         : Query::RESULT_0;
-    if (eResult == Query::RESULT_0)
+    if (erequestState == Query::RESULT_0)
         RetryPath();
-    else if (eResult == Query::RESULT_MINUS_1)
+    else if (erequestState == Query::RESULT_MINUS_1)
         RestartInterruptedPath();
-    else if (eResult == Query::RESULT_3)
+    else if (erequestState == Query::RESULT_3)
     {
         // Q14: the flag read as a shifted byte gives the game's shr/test al,1 (a mask test is 22 rows)
         const unsigned char ucFlags = static_cast<unsigned char>(static_cast<unsigned int>(Flags.Flags) >> 3);
         SetState((ucFlags & 1) != 0 ? FOLLOWING : COMPLETED);
     }
-    else if (eResult == Query::RESULT_1)
+    else if (erequestState == Query::RESULT_1)
     {
         STATE eOldState = eState;
         if (eOldState != BUILDING)
         {
-            eState = static_cast<STATE>(eResult);
+            eState = static_cast<STATE>(erequestState);
             CombatHandlePtr<Actor> spActor(hActor);
             if (spActor)
             {

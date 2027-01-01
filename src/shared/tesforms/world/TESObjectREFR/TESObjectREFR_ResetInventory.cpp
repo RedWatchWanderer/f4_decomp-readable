@@ -255,11 +255,11 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
   }
   unsigned investedGoldAmount = spExtraList->GetExtraInvestedGold();
   if (investedGoldAmount) {
-    TESForm *form = TESForm_GetFormByNumericID(15);
-    if (form && IsBoundForm(form) && MakeInventoryChanges()) {
+    TESForm *pgoldForm = TESForm_GetFormByNumericID(15);
+    if (pgoldForm && IsBoundForm(pgoldForm) && MakeInventoryChanges()) {
       void *memory = operator_new(sizeof(ExtraDataList));
       ExtraDataList *pnewItemExtra = memory ? new (memory) ExtraDataList : 0;
-      pInventoryList->AddItem(static_cast<TESBoundObject *>(form), investedGoldAmount, pnewItemExtra,
+      pInventoryList->AddItem(static_cast<TESBoundObject *>(pgoldForm), investedGoldAmount, pnewItemExtra,
                               0);
     }
   }

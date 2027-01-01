@@ -133,10 +133,10 @@ extern bool RagDollData_UpdateRagDollDataFromNode(RagDollData *self, NiNode *apN
 // src: PC_PDB_2019 0x1401e3420
 bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
     unsigned ibone = 0;
-    bool success = true;
+    bool bsuccess = true;
     if (apRef && apRef->Get3D()) {
-        NiAVObject *object = apRef->Get3D();
-        NiNode *pnode = object ? object->methods->AsNode(object) : 0;
+        NiAVObject *pav = apRef->Get3D();
+        NiNode *pnode = pav ? pav->methods->AsNode(pav) : 0;
         if (apRef->AsActor()) {
             NiAVObject *root = apRef->Get3D();
             NiNode *actorNode = root ? root->methods->AsNode(root) : 0;
@@ -148,11 +148,11 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
         if (!iBoneCount)
             RagDollData_CreateRagDollBoneArray(this, apRef);
         if (iBoneCount)
-            success = RagDollData_UpdateRagDollDataFromNode(this, pnode, ibone, false);
-        if (!success)
+            bsuccess = RagDollData_UpdateRagDollDataFromNode(this, pnode, ibone, false);
+        if (!bsuccess)
             RagDollData_CreateRagDollBoneArray(this, apRef);
     }
-    return ibone == iBoneCount && success;
+    return ibone == iBoneCount && bsuccess;
 }
 }   // namespace ns_RagDollData_UpdateDataFromReference
 
@@ -313,15 +313,15 @@ bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
                                             bool abInit) {
   bool bsuccess = true;
   if (apNode && aiBoneIndex < iBoneCount) {
-    bhkNPCollisionObject *pCollision =
+    bhkNPCollisionObject *pcolObj =
         bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
-    if (!pCollision || !apNode->GetFlag(14) || !apNode->IsFadeNode()) {
-      if (pCollision) {
+    if (!pcolObj || !apNode->GetFlag(14) || !apNode->IsFadeNode()) {
+      if (pcolObj) {
         if (abInit)
           pBoneArray[aiBoneIndex].iBoneID =
-              pCollision->GetCollisionFilterInfo().GetLayer();
+              pcolObj->GetCollisionFilterInfo().GetLayer();
         else if (pBoneArray[aiBoneIndex].iBoneID !=
-                 pCollision->GetCollisionFilterInfo().GetLayer())
+                 pcolObj->GetCollisionFilterInfo().GetLayer())
           return false;
         pBoneArray[aiBoneIndex].BonePos = apNode->m_kLocal.m_Translate;
         apNode->m_kLocal.m_Rotate.ToEulerAnglesXYZ(
@@ -330,8 +330,8 @@ bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
             pBoneArray[aiBoneIndex].BoneRot.z);
         ++aiBoneIndex;
       }
-      unsigned int count = apNode->m_kChildren.GetSize();
-      for (unsigned int i = 0; i < count; ++i) {
+      unsigned int icount = apNode->m_kChildren.GetSize();
+      for (unsigned int i = 0; i < icount; ++i) {
         NiAVObject *pav = apNode->m_kChildren.GetAt(i);
         if (pav) {
           NiNode *pnode = pav->IsNode();
@@ -538,7 +538,7 @@ bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBone
     if (apNode && aiBoneIndex < iBoneCount)
     {
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
-        bool bWasFlagged = pcolObj ? (pcolObj->m_uFlags & 0x80) != 0 : true;
+        bool bprevSyncC = pcolObj ? (pcolObj->m_uFlags & 0x80) != 0 : true;
         bool bSelectiveUpdate = (apNode->m_uFlags >> 14) & 1;
         if (!pcolObj || !bSelectiveUpdate || !apNode->IsFadeNode())
         {
@@ -561,13 +561,13 @@ bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBone
             }
             if (pcolObj)
             {
-                if (bWasFlagged)
+                if (bprevSyncC)
                     pcolObj->m_uFlags |= 0x80;
                 else
                     pcolObj->m_uFlags &= ~0x80;
             }
-            unsigned int uiCount = apNode->m_kChildren.GetSize();
-            for (unsigned int i = 0; i < uiCount; ++i)
+            unsigned int icount = apNode->m_kChildren.GetSize();
+            for (unsigned int i = 0; i < icount; ++i)
             {
                 NiAVObject* pav = apNode->m_kChildren.GetAt(i);
                 if (pav)
@@ -1166,12 +1166,12 @@ VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* ap
         if (pcolObj && pcolObj->dispatch->GetPhysicsObject(pcolObj))
             bhkNPCollisionObject_ForceNoSync(pcolObj);
 
-        NiNode* node = apAVObject->IsNode();
-        if (node)
+        NiNode* pnode = apAVObject->IsNode();
+        if (pnode)
         {
-            const uint32_t icount = node->m_kChildren.m_usSize;
+            const uint32_t icount = pnode->m_kChildren.m_usSize;
             for (; i < icount && result != StopVisit; ++i)
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.m_pBase[i].Get(), visitor);
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(pnode->m_kChildren.m_pBase[i].Get(), visitor);
         }
     }
     return result;

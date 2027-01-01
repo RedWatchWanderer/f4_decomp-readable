@@ -1195,14 +1195,14 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     AlignedPoint3A cameraPos;
     cameraPos = Main_WorldRootCamera()->m_kWorld_m_Translate;
     AlignedPoint3A bloodvector = damageLocation - cameraPos;
-    unsigned int uiLevel = (CalcRestrictions(appTimer_fDelta) >> 2) + 1;
-    float fMaxDistance = fGunParticleCameraDistance.uValue.f / static_cast<float>(uiLevel);
-    if (uiLevel)
+    unsigned int irestrict = (CalcRestrictions(appTimer_fDelta) >> 2) + 1;
+    float fcamDistance = fGunParticleCameraDistance.uValue.f / static_cast<float>(irestrict);
+    if (irestrict)
     {
-        if ((uiLevel & 0xc) && !UnnamedSlot142())
-            fMaxDistance = 0.0f;
-        else if (uiLevel & 8)
-            fMaxDistance *= 0.5f;
+        if ((irestrict & 0xc) && !UnnamedSlot142())
+            fcamDistance = 0.0f;
+        else if (irestrict & 8)
+            fcamDistance *= 0.5f;
     }
 
     if (Main_iSceneIsComplex)
@@ -1210,7 +1210,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
         if (BSTSingletonSDMBase_pinstanceS_CombatManager->uiCount <= iMaxHiPerfCombatCount_uValue_str || this == GetPlayerRefr() || !spattacker || spattacker == GetPlayerRefr())
         {
             float distance = bloodvector.Length();
-            if (distance > fMaxDistance)
+            if (distance > fcamDistance)
             {
                 if (PointInFrustum(damageLocation, Main_WorldRootCamera(), 32.0f))
                     return;
@@ -1222,7 +1222,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     TESRace* pBloodRace = pRace;
     if (PowerArmor::IsLimbCoveredByPowerArmor(*this, static_cast<BGSBodyPartDefs::LIMB_ENUM>(arHitData.eDamageLimb)))
         pBloodRace = GetVisualsRace();
-    BGSMaterialType* pMaterial = GetBloodImpactMaterial(static_cast<BGSBodyPartDefs::LIMB_ENUM>(arHitData.eDamageLimb));
+    BGSMaterialType* pimpactmat = GetBloodImpactMaterial(static_cast<BGSBodyPartDefs::LIMB_ENUM>(arHitData.eDamageLimb));
 
     NiPointer<Actor> spaggressor = GetHandleSmartPtr(arHitData.hAggressor);
     BGSObjectInstance weapon(arHitData.Weapon.pObject ? arHitData.Weapon : (spaggressor ? spaggressor->GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(0, 0)));
@@ -1233,8 +1233,8 @@ void Actor::CreateBlood(float, const HitData& arHitData)
         TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(weapon.pObject);
         if ((pWeapon->weaponData.cType == 7 || pWeapon->weaponData.cType == 9) && !arHitData.pAmmo)
         {
-            const BGSBlockBashData* pBash = BGSBlockBashData::GetBlockBashDataForForm(weapon.pObject, weapon.spInstanceData);
-            BGSImpactDataSet* pBashSet = pBash ? pBash->pBlockBashImpactDataSet : 0;
+            const BGSBlockBashData* pblockbashdata = BGSBlockBashData::GetBlockBashDataForForm(weapon.pObject, weapon.spInstanceData);
+            BGSImpactDataSet* pBashSet = pblockbashdata ? pblockbashdata->pBlockBashImpactDataSet : 0;
             pImpactDataSet = pBashSet;
         }
         else
@@ -1242,7 +1242,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
             pImpactDataSet = weapon.spInstanceData ? static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr)->pImpactDataSet : pWeapon->weaponData.pImpactDataSet;
         }
     }
-    BGSImpactData* pImpactData = pImpactDataSet ? pImpactDataSet->GetImpactData(pMaterial) : 0;
+    BGSImpactData* pImpactData = pImpactDataSet ? pImpactDataSet->GetImpactData(pimpactmat) : 0;
     BGSTextureSet* pTexSet = pImpactData ? pImpactData->pDecalTextureSet : 0;
 
     NiAVObject* p3D = Get3D();
@@ -1256,7 +1256,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     if (!pImpactData && !pTexSet)
     {
         BGSMaterialType* psuppliedMaterial = arHitData.uiMaterial ? BGSMaterialType::GetMaterialFromID(arHitData.uiMaterial) : 0;
-        pImpactData = BGSImpactDataSet_pDefaultImpactDataSet->GetImpactData(psuppliedMaterial ? psuppliedMaterial : pMaterial);
+        pImpactData = BGSImpactDataSet_pDefaultImpactDataSet->GetImpactData(psuppliedMaterial ? psuppliedMaterial : pimpactmat);
         pTexSet = pImpactData ? pImpactData->pDecalTextureSet : 0;
     }
 
@@ -1313,8 +1313,8 @@ void Actor::CreateBlood(float, const HitData& arHitData)
                     }
                     if (spRef && spRef == this)
                     {
-                        int iLimb = GetDamageLocation(static_cast<NiNode*>(pHit3D));
-                        data.iBodyParts |= 1 << (iLimb + 1);
+                        int elimb = GetDamageLocation(static_cast<NiNode*>(pHit3D));
+                        data.iBodyParts |= 1 << (elimb + 1);
                     }
                 }
                 data.iBodyParts &= ~1;
@@ -1334,12 +1334,12 @@ void Actor::CreateBlood(float, const HitData& arHitData)
         bool bFlag = false;
         if (pProjectile)
         {
-            Projectile::ImpactData* pProjectileImpact = pProjectile->GetImpactData(this);
-            if (pProjectileImpact && pProjectileImpact->spColObj)
+            Projectile::ImpactData* pimpact = pProjectile->GetImpactData(this);
+            if (pimpact && pimpact->spColObj)
             {
-                pTarget = pProjectileImpact->spColObj->m_pkSceneObject;
-                kNormal = pProjectileImpact->kNormal;
-                bFlag = pProjectileImpact->bBackface;
+                pTarget = pimpact->spColObj->m_pkSceneObject;
+                kNormal = pimpact->kNormal;
+                bFlag = pimpact->bBackface;
             }
         }
         AlignedPoint3A sprayVec;
@@ -1354,7 +1354,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
 
     BGSBodyPartData* pBodyPartData = GetBodyPartData();
     BGSImpactDataSet* pSet = pBloodRace ? pBloodRace->GetDismemberImpactDataSet(pBodyPartData ? pBodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(arHitData.eDamageLimb)) : 0) : 0;
-    pImpactData = pSet ? pSet->GetImpactData(pMaterial) : 0;
+    pImpactData = pSet ? pSet->GetImpactData(pimpactmat) : 0;
     pTexSet = pImpactData ? pImpactData->pDecalTextureSet : 0;
     BGSImpactData* pSprayImpact = pImpactData;
     BGSTextureSet* pSprayTexSet = pTexSet;
@@ -1396,11 +1396,11 @@ void Actor::CreateBlood(float, const HitData& arHitData)
         AlignedPoint3A contactNormal(rHit.m_normal.m_quad);
         NiAVObject* pHit3D = pNpWorld ? bhkUtilFunctions::GetAVObjectFromBodyID(*pNpWorld, rHit.m_hitBodyInfo.m_bodyId) : 0;
         NiNode* pNode = pHit3D ? pHit3D->IsNode() : 0;
-        bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::GetbhkNPCollisionObject(pHit3D);
-        bool bDynamic = pCollisionObject && !pCollisionObject->IsBodyStatic();
+        bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(pHit3D);
+        bool bDynamic = pcol && !pcol->IsBodyStatic();
         bool bAttach = pNode && pNode->pUnk140;
-        CFilter kHitFilter(rHit.m_hitBodyInfo.m_shapeCollisionFilterInfo);
-        bool bAlwaysDecal = kHitFilter.uiSystemGroup == 1 || kHitFilter.uiSystemGroup == 7;
+        CFilter filter2(rHit.m_hitBodyInfo.m_shapeCollisionFilterInfo);
+        bool bAlwaysDecal = filter2.uiSystemGroup == 1 || filter2.uiSystemGroup == 7;
         NiPointer<TESObjectREFR> spRef = TESObjectREFR::FindReferenceFor3D(pHit3D);
         if (!bAlwaysDecal && (!spRef || !BGSDecalManager::IsValidDecalImpact(spRef)))
             continue;

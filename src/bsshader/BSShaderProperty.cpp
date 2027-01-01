@@ -480,9 +480,9 @@ struct RenderPassData
 
 BSRenderPass* BSShaderProperty_RenderPassArray_Replace(BSShaderProperty::RenderPassArray* array, BSRenderPass* apPass, BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, unsigned int auiPassEnum)
 {
-    BSRenderPass* result;
+    BSRenderPass* pret;
     if (apPass == NULL)
-        result = array->Add(apShader, apShaderProperty, apGeometry, auiPassEnum, 0, NULL, NULL, NULL, NULL);
+        pret = array->Add(apShader, apShaderProperty, apGeometry, auiPassEnum, 0, NULL, NULL, NULL, NULL);
     else
     {
         RenderPassData* data = (RenderPassData*)apPass;
@@ -491,9 +491,9 @@ BSRenderPass* BSShaderProperty_RenderPassArray_Replace(BSShaderProperty::RenderP
         data->geometry = apGeometry;
         data->flags = auiPassEnum;
         data->unknown04c = 0x30000;
-        result = apPass;
+        pret = apPass;
     }
-    return result;
+    return pret;
 }
 }   // namespace ns_BSShaderProperty_RenderPassArray_Replace
 
@@ -954,10 +954,10 @@ struct BSShaderProperty {
 
 extern "C" void BSShaderProperty_SetPreRegisteredMaterial(BSShaderProperty* self, RefCounted* apMaterial)
 {
-    void* old = self->pMaterial;
+    void* poldMaterial = self->pMaterial;
     _InterlockedIncrement(&apMaterial->refCount);
-    if (old != nullptr) {
-        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, old);
+    if (poldMaterial != nullptr) {
+        BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, poldMaterial);
     }
     self->pMaterial = apMaterial;
 }
@@ -1039,15 +1039,15 @@ void BSShaderProperty::SetMotionBlurRecurse(NiAVObject* apObject, bool abMotionB
     {
         if (!apObject->IsGeometry())
         {
-            NiNode* node = apObject->IsNode();
-            if (node)
+            NiNode* pnode = apObject->IsNode();
+            if (pnode)
             {
-                unsigned int ucount = node->m_usSize;
+                unsigned int ucount = pnode->m_usSize;
                 for (unsigned int i = 0; i < ucount; ++i)
                 {
-                    NiAVObject* child = node->m_kChildren[i];
-                    if (child)
-                        SetMotionBlurRecurse(child, abMotionBlur);
+                    NiAVObject* pchild = pnode->m_kChildren[i];
+                    if (pchild)
+                        SetMotionBlurRecurse(pchild, abMotionBlur);
                 }
             }
         }
@@ -1171,11 +1171,11 @@ bool BSShaderProperty::SetFlagRecurse(NiAVObject* apObject, EShaderPropertyFlag 
                     bret = true;
                 }
             }
-        } else if (NiNode* node = apObject->AsNode()) {
-            const unsigned int ucount = node->GetArrayCount();
+        } else if (NiNode* pnode = apObject->AsNode()) {
+            const unsigned int ucount = pnode->GetArrayCount();
             for (unsigned int index = 0; index < ucount; ++index) {
-                if (NiAVObject* child = node->GetAt(index))
-                    bret |= SetFlagRecurse(child, aeFlag, abEnable, abLightingShaderOnly, aDontSetFlag);
+                if (NiAVObject* pchild = pnode->GetAt(index))
+                    bret |= SetFlagRecurse(pchild, aeFlag, abEnable, abLightingShaderOnly, aDontSetFlag);
             }
         }
     }

@@ -368,9 +368,9 @@ struct BSTriShape {
 };
 
 void BSTriShape::GetSkinnedVertex(unsigned auiIndex, NiPoint3A &aVertex, NiPoint3A &aNormal) {
-  BSSkin_Instance *instance = spSkinInstance;
+  BSSkin_Instance *pkSkin = spSkinInstance;
   GeometryData *data = NiObjectNET_GetExtraData(&BSPositionData_TagS);
-  if (data && instance) {
+  if (data && pkSkin) {
     unsigned short *ppositions = data->vectors;
     unsigned short *pnormals = ppositions + 3u * VertexCount;
     unsigned offset = auiIndex * 3;
@@ -399,10 +399,10 @@ void BSTriShape::GetSkinnedVertex(unsigned auiIndex, NiPoint3A &aVertex, NiPoint
       if (weight == 0)
         break;
       unsigned index = indices[i];
-      Transform *bone = instance->BoneTransA_pBuffer[index];
-      if (bone) {
+      Transform *ptrans = pkSkin->BoneTransA_pBuffer[index];
+      if (ptrans) {
         Transform boneMatrix =
-            bone->NiTransform_operator_mul_BGSInteractionUtils(instance->spBoneData->DataA_pBuffer[index].transform);
+            ptrans->NiTransform_operator_mul_BGSInteractionUtils(pkSkin->spBoneData->DataA_pBuffer[index].transform);
         __m128 weighted =
             _mm_mul_ps(boneMatrix.apply(aVertex.vector()), _mm_set1_ps(weight));
         outvert += weighted;

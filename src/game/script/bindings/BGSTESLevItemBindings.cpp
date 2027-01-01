@@ -208,9 +208,9 @@ Item* BSScript_TypeTraits_TESLevItem_ExtractFromVariable(ItemSource* source, voi
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevItem(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESLevItem_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item);
+    Item* self = BSScript_TypeTraits_TESLevItem_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -255,9 +255,9 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem(void* arSelf, Foun
                    uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    void* entry = BSScript_TypeTraits_TESLevItem_ExtractFromVariable(arSelf, apVM);
-    if (entry) {
-        apStub(apVM, auiStackID, entry, p1, p2, p3);
+    void* self = BSScript_TypeTraits_TESLevItem_ExtractFromVariable(arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2, p3);
     } else {
         found = false;
     }

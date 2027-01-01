@@ -529,9 +529,9 @@ void TESCustomPackageData::InitKeepAnEyeOnPackageData(Actor* apActorToPursue, co
     typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> PackageDataFactory;
     typedef BSTCreateFactoryManager<BSFixedString, IPackageData, 256> PackageDataCreator;
 
-    BGSPackageDataRef* pTargetRefData =
+    BGSPackageDataRef* pdataActorToPursue =
         static_cast<BGSPackageDataRef*>(PackageDataCreator::Create(kPackageDataRef2TypeName_2));
-    PackageTarget* ppackTarg = pTargetRefData->QData();
+    PackageTarget* ppackTarg = pdataActorToPursue->QData();
     ppackTarg->SetTargType(PTT_REFERENCE);
     ppackTarg->SetTargReference(apActorToPursue->GetHandle());
 
@@ -553,7 +553,7 @@ void TESCustomPackageData::InitKeepAnEyeOnPackageData(Actor* apActorToPursue, co
     pBoolData->SetData(false);
 
     Data.DeleteData();
-    Data.Add(pTargetRefData, 0);
+    Data.Add(pdataActorToPursue, 0);
     Data.Add(pWhileWithinLocData, 1);
     Data.Add(pUntilWithinLocData, 2);
     Data.Add(pBoolData, 3);

@@ -642,9 +642,9 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
           continue;
         BGSWorldLocation memberWorldLoc;
         TESObjectREFR_GetWorldLocation(member, &memberWorldLoc);
-        float dist = BGSWorldLocation_GetDistanceSquared(&attackerWorldLoc, memberWorldLoc);
-        if (dist < fCombatFindAllyAttackLocationDistanceMin_uValue_str * fCombatFindAllyAttackLocationDistanceMin_uValue_str ||
-            dist > fCombatFindAllyAttackLocationDistanceMax_uValue_str * fCombatFindAllyAttackLocationDistanceMax_uValue_str ||
+        float fsquaredDistance = BGSWorldLocation_GetDistanceSquared(&attackerWorldLoc, memberWorldLoc);
+        if (fsquaredDistance < fCombatFindAllyAttackLocationDistanceMin_uValue_str * fCombatFindAllyAttackLocationDistanceMin_uValue_str ||
+            fsquaredDistance > fCombatFindAllyAttackLocationDistanceMax_uValue_str * fCombatFindAllyAttackLocationDistanceMax_uValue_str ||
             CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(memberWorldLoc, targetWorldLoc) > maxRange * maxRange)
           continue;
         if (!(member->pCombatController &&
@@ -655,7 +655,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
           continue;
         if (CombatThreatMap_CheckLocationForThreats(BSTSingletonSDMBase_pinstanceS_CombatThreatMap,
                           ActorHandle(GetController()->hAttacker),
-                          memberWorldLoc.Point, fattackerRadius, sqrtf(dist) / speed))
+                          memberWorldLoc.Point, fattackerRadius, sqrtf(fsquaredDistance) / speed))
           continue;
         float extraRadius = fCombatFindAllyAttackLocationAllyRadius_uValue_str;
         BSTArray_Add_BSTTuple_BGSWorldLocation(&allyLocationArray, memberWorldLoc,

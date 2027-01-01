@@ -740,11 +740,11 @@ void BSScript::Internal::VirtualMachine::UnbindObject(const BSTSmartPointer<Obje
     bool bShouldUnbind = true;
     {
         BSAutoLock<BSSpinLock> kLock(kQueuedUnbindLock);
-        bool bFound = false;
-        for (unsigned int i = 0; i < kQueuedUnbinds.size() && !bFound; ++i)
+        bool bfound = false;
+        for (unsigned int i = 0; i < kQueuedUnbinds.size() && !bfound; ++i)
         {
-            bFound = (kQueuedUnbinds[i].spObject == arspObject);
-            if (bFound)
+            bfound = (kQueuedUnbinds[i].spObject == arspObject);
+            if (bfound)
             {
                 bShouldUnbind = (--kQueuedUnbinds[i].uiRefCount == 0);
                 if (bShouldUnbind)

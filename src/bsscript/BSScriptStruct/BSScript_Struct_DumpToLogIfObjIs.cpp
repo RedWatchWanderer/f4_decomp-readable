@@ -119,8 +119,8 @@ void BSScript::Struct::DumpToLogIfObjIs(ErrorLogger &arLogger,
     unsigned int curVar = 0;
     FieldDescription describe = {this, curVar, aNameGenerator};
     BSAutoLock<BSSpinLock> lock(StructLock);
-    unsigned int count = pType->VariablesA.size;
-    for (; curVar < count; ++curVar) {
+    unsigned int varCount = pType->VariablesA.size;
+    for (; curVar < varCount; ++curVar) {
         reinterpret_cast<const Variable *>(this + 1)[curVar].DumpToLogIfObjIs(
             arLogger, aPredicate, describe);
     }

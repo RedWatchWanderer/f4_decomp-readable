@@ -823,9 +823,9 @@ void CombatMeleeDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->Write(TargetLocation);
     SaveActor(apSaveGameBuffer, hTarget);
     const BSTArray<AttackData>* results = &ResultArray;
-    const uint32_t count = results ? ResultArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    const uint32_t saveGameArrayCount = results ? ResultArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         const AttackData& data = (*results)[i];
         apSaveGameBuffer->SaveString(data.sAttack.BSFixedString_QString(), 0);
         apSaveGameBuffer->SaveDataEndian(&data.Limits, sizeof(data.Limits), sizeof(float), 0);
@@ -841,7 +841,7 @@ namespace ns_CombatMeleeDebugData_LoadGame {
 // src: checked FO4 Buffer serialization reference; nested 56-byte record stride and all read widths independently reconstructed.
 struct Point{float x,y,z;};struct Bounds{Point minimum,maximum;};struct String{const char* pData;};struct Handle{unsigned iBits;};struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(Handle*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();void BGSLoadGameBuffer_LoadStringA_BSFixedString(String*);};struct CombatMeleeDebugData_AttackData{String AttackName;Bounds LocationArray;Point Rotation;unsigned fDistance,eResult,field34;};struct Array{CombatMeleeDebugData_AttackData* data;unsigned count,capacity;void BSTArray_CombatMeleeDebugData_AttackData_BSTArrayHeapAllocator_SetSize(unsigned);};
 struct CombatMeleeDebugData{void* unk0;void* unk8;Point AttackerLocation,AttackerRotation,TargetLocation;Handle field34;Array records;void CombatObjectT_LoadGame_CombatObject(BGSLoadGameBuffer*);void CombatMeleeDebugData_LoadGame(BGSLoadGameBuffer*);};
-void CombatMeleeDebugData::CombatMeleeDebugData_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatObjectT_LoadGame_CombatObject(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AttackerLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AttackerRotation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(&field34);unsigned count=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();records.BSTArray_CombatMeleeDebugData_AttackData_BSTArrayHeapAllocator_SetSize(count);for(unsigned i=0;i<count;++i){CombatMeleeDebugData_AttackData& r=records.data[i];apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&r.AttackName);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&r.LocationArray,24,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&r.Rotation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&r.fDistance,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&r.eResult,4,4);}}
+void CombatMeleeDebugData::CombatMeleeDebugData_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatObjectT_LoadGame_CombatObject(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AttackerLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AttackerRotation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(&field34);unsigned saveGameArrayCount=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();records.BSTArray_CombatMeleeDebugData_AttackData_BSTArrayHeapAllocator_SetSize(saveGameArrayCount);for(unsigned i=0;i<saveGameArrayCount;++i){CombatMeleeDebugData_AttackData& attackData=records.data[i];apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&attackData.AttackName);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&attackData.LocationArray,24,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&attackData.Rotation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&attackData.fDistance,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&attackData.eResult,4,4);}}
 }   // namespace ns_CombatMeleeDebugData_LoadGame
 
 // @f4 0x1411680f0  game/ai/combat/CombatBehaviorMelee.cpp:148
@@ -1130,26 +1130,26 @@ bool Actor_IsCrippled(Evaluator* self, void* leaf);
 
 bool Evaluator::CheckEquipSlotCrippled(Node* node)
 {
-    bool result = false;
+    bool bresult = false;
     if (node->ParentSlotA_iSize != 0)
     {
         if (node->flags & 1)
         {
-            for (uint32_t i = 0; i < node->ParentSlotA_iSize && !result; ++i)
-                result = CheckEquipSlotCrippled(node->At(i));
+            for (uint32_t i = 0; i < node->ParentSlotA_iSize && !bresult; ++i)
+                bresult = CheckEquipSlotCrippled(node->At(i));
         }
         else
         {
-            result = true;
-            for (uint32_t i = 0; i < node->ParentSlotA_iSize && result; ++i)
-                result = CheckEquipSlotCrippled(node->At(i));
+            bresult = true;
+            for (uint32_t i = 0; i < node->ParentSlotA_iSize && bresult; ++i)
+                bresult = CheckEquipSlotCrippled(node->At(i));
         }
     }
     else if (node->pConditionActorValue)
     {
         return Actor_IsCrippled(this, node->pConditionActorValue);
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x141168a70  game/ai/combat/CombatBehaviorMelee.cpp:583
@@ -1576,10 +1576,10 @@ uint32_t BSTArray_Add_CombatBehaviorContextMelee(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatBehaviorContextMelee
 
@@ -1665,9 +1665,9 @@ struct Elem2_0
 
 void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(CombatStaticBlackboardMemberArray* apThis, CombatStaticBlackboardMember* apMember, unsigned int auiOffset)
 {
-	unsigned int v0 = apThis->uiMemberSize + (unsigned int)auiOffset;
+	unsigned int uioffset = apThis->uiMemberSize + (unsigned int)auiOffset;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	apMember->uiOffset = (v0 + 3) & 0xfffffffc;
+	apMember->uiOffset = (uioffset + 3) & 0xfffffffc;
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, apThis->k0.capacity, 8);
 	Elem2_0* v3;
 	v3 = (Elem2_0*)r0;
@@ -1681,7 +1681,7 @@ void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(Comb
 	}
 	v3 = data2;
 	}
-	apThis->uiMemberSize = apThis->uiMemberSize + ((((v0 + 3) & 0xfffffffc) - v0) + 8);
+	apThis->uiMemberSize = apThis->uiMemberSize + ((((uioffset + 3) & 0xfffffffc) - uioffset) + 8);
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee
 
@@ -2114,10 +2114,10 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextMelee(layout
     void* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(self);
     uint32_t size = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(info) + 0x18);
     uint32_t aligned = (size + 3) & 0xFFFFFFFC;
-    uint32_t total = aligned + 0x70;
-    uint32_t offset = p->uiSize - total;
+    uint32_t uiobjectSize = aligned + 0x70;
+    uint32_t offset = p->uiSize - uiobjectSize;
     CombatBehaviorContextMelee_dtor(reinterpret_cast<uint8_t*>(p->pBuffer) + offset);
-    p->uiSize -= (total + 3) & 0xFFFFFFFC;
+    p->uiSize -= (uiobjectSize + 3) & 0xFFFFFFFC;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMelee
 
@@ -2161,17 +2161,17 @@ struct BSTArray
 uint32_t Find_InteractionUtils_InteractionCombatData(BSTArray* arArray, void* arValue, uint32_t aiStartIndex, bool (*arFunctor)(Entry*, void*))
 {
     uint32_t isize = arArray->iSize;
-    uint32_t result = -1;
+    uint32_t iretIndex = -1;
     if (aiStartIndex < isize)
     {
-        for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i)
+        for (uint32_t i = aiStartIndex; i < isize && iretIndex == -1; ++i)
         {
             Entry* entries = arArray->pBuffer;
             if (arFunctor(&entries[i], arValue))
-                result = i;
+                iretIndex = i;
         }
     }
-    return result;
+    return iretIndex;
 }
 }   // namespace ns_Find_InteractionUtils_InteractionCombatData
 
@@ -2192,9 +2192,9 @@ struct BSTArray_CombatAttackData
 
 int Find_BGSAttackData(BSTArray_CombatAttackData* arArray, uint64_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -2219,11 +2219,11 @@ struct CombatAttackDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t Find_lambda_5f3b6869(const CombatAttackDataArray* arArray, const BSFixedString* arValue,
                        uint32_t aiStartIndex, const void*)
 {
-    uint32_t iSize = arArray->size;
+    uint32_t isize = arArray->size;
     uint32_t result = -1;
     unsigned int i = aiStartIndex;
 
-    while (i < iSize) {
+    while (i < isize) {
         if (result != -1)
             break;
 
@@ -3483,10 +3483,10 @@ void CombatEventSource_Unregister(void* dispatcher, uint32_t eventID, const Comb
 // Registers the sink's waiter for the event with the thread's combat dispatcher.
 void CombatBehaviorEventSink_dtor_CombatBehaviorAttack(EventSink* sink)
 {
-    BehaviorContext* context = CombatBehaviorController_pCurrentThread;
+    BehaviorContext* pthread = CombatBehaviorController_pCurrentThread;
     EventWaiter* waiter = static_cast<EventWaiter*>(sink);
-    void* dispatcher = context->state->dispatcher;
-    CombatEventSource_Unregister(dispatcher, CombatEventT_CombatMotionStateChangeEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(context, waiter));
+    void* dispatcher = pthread->state->dispatcher;
+    CombatEventSource_Unregister(dispatcher, CombatEventT_CombatMotionStateChangeEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(pthread, waiter));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorAttack
 
@@ -3524,8 +3524,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(void* ob
 void CombatStaticBlackboard_dtor_CombatBehaviorContextMelee(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
@@ -4781,12 +4781,12 @@ struct CombatMeleeDebugData_AttackDataArray : BSTArrayHeapAllocator, BSTArrayBas
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void CombatMeleeDebugData_AttackDataArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    CombatMeleeDebugData_AttackData* item = &static_cast<CombatMeleeDebugData_AttackData*>(data)[aiStartIndex];
+    CombatMeleeDebugData_AttackData* ploc = &static_cast<CombatMeleeDebugData_AttackData*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->BSFixedString_ctor();
+        if (ploc) {
+            ploc->BSFixedString_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatMeleeDebugData
@@ -5198,10 +5198,10 @@ struct CombatPtr {
 // call on the owner's object with the argument, then releases the guard.
 void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack(CombatPtr* owner, void* arEvent)
 {
-    AutoSetCurrentCombatBehaviorThread guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
+    AutoSetCurrentCombatBehaviorThread setCurrentThread;
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, owner->pPointer);
     CombatBehaviorAttack_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
-    AutoSetCurrentCombatBehaviorThread_dtor(&guard);
+    AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack
 
@@ -5702,7 +5702,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee(void* a
 {
     void* arg1 = this;
     uint64_t memberName;
-    ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(arg1);
+    ShapeList* memberArray = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(arg1);
     uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
@@ -5711,27 +5711,27 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee(void* a
         BSFixedString_ctor(&memberName);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
-        uint32_t n = list->count;
+        uint32_t n = memberArray->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
+            if (cmpslot(memberArray->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
-        void* item;
+        void* pmember;
         if (index != 0xffffffff)
-            item = *(void**)((char*)list->data + (uint64_t)index*8);
+            pmember = *(void**)((char*)memberArray->data + (uint64_t)index*8);
         else
-            item = nullptr;
+            pmember = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
-        if (item) {
-            void** vt = *(void***)item;
-            uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
+        uint32_t uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t uisaveGameBufferPosition = ((ShapeOwner*)apLoadGameBuffer)->value;
+        if (pmember) {
+            void** vt = *(void***)pmember;
+            uintptr_t off = *(uint32_t*)((char*)pmember + 0x10) + (uintptr_t)arg1;
+            ((void(*)(void*, void*, uintptr_t))vt[7])(pmember, apLoadGameBuffer, off);
         }
-        uint32_t total = oldVal + newVal;
+        uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
         if (((ShapeOwner*)apLoadGameBuffer)->value < total)
             ((ShapeOwner*)apLoadGameBuffer)->value = total;
 
@@ -5878,15 +5878,15 @@ void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint3
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMelee(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
-    for (uint32_t index = 0; index < list->base.size; ++index) {
-        Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+    EntryList* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(owner);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, memberArray->base.size);
+    for (uint32_t i = 0; i < memberArray->base.size; ++i) {
+        Entry* pmember = memberArray->begin()[i];
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-        uint32_t start = apSaveGameBuffer->iBufferPosition;
-        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
+        uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
+        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMelee

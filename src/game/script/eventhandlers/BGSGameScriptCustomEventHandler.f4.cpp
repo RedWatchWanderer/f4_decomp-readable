@@ -403,16 +403,16 @@ bool CustomEventHandler::CanReceiveCustomEvent(const BSTSmartPointer<BSScript::O
     sbuffer.SPrintF("::remote_%s", asEventName.QString());
     sfunctionName = sbuffer;
 
-    BSTSmartPointer<BSScript::ObjectTypeInfo> ptypeInfo;
-    ptypeInfo = apObject->spTypeInfo;
-    bool bfound = false;
+    BSTSmartPointer<BSScript::ObjectTypeInfo> pcurType;
+    pcurType = apObject->spTypeInfo;
+    bool bhandles = false;
     BSTSmartPointer<BSScript::IFunction> pfunction;
-    while (ptypeInfo && !bfound)
+    while (pcurType && !bhandles)
     {
-        bfound = ptypeInfo->GetStateFunction(sEmptyStateNameC_BGSGameScriptCustomEventHandler, sfunctionName, pfunction, true) && pfunction;
-        ptypeInfo = ptypeInfo->spParentTypeInfo;
+        bhandles = pcurType->GetStateFunction(sEmptyStateNameC_BGSGameScriptCustomEventHandler, sfunctionName, pfunction, true) && pfunction;
+        pcurType = pcurType->spParentTypeInfo;
     }
-    return bfound;
+    return bhandles;
 }
 
 }
@@ -1610,7 +1610,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
     uint32_t count = 0;
     bool ok = ReadValue(aStorage, count);
     TypeMap eventsMap(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t uicurEvent = 0; uicurEvent < count; ++uicurEvent) {
         if (!ok)
             break;
         CachedString_BSFixedString_ctor seventName;

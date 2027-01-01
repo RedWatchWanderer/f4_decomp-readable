@@ -520,30 +520,30 @@ void BSShaderUtil_AccumulateSceneArray(SceneGroup *apCamera, SceneBatch *arScene
                    BSCullingProcess& aCuller, bool abCheckAppCull) {
   if (!apCamera)
     return;
-  unsigned count = arSceneA->size;
-  if (count) {
+  unsigned uisize = arSceneA->size;
+  if (uisize) {
     if (aCuller.bRecurseToGeometry) {
       if (abCheckAppCull) {
         if (!arSceneA->items[0]->hidden())
           aCuller.methods->begin(&aCuller, apCamera, arSceneA->items[0], 0);
-        unsigned last = count - 1;
+        unsigned last = uisize - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = arSceneA->items[i];
           if (!object->hidden())
             aCuller.methods->add(&aCuller, object);
         }
-        if (count > 1) {
+        if (uisize > 1) {
           if (!arSceneA->items[last]->hidden())
             aCuller.methods->add(&aCuller, arSceneA->items[last]);
         }
       } else {
         aCuller.methods->begin(&aCuller, apCamera, arSceneA->items[0], 0);
-        unsigned last = count - 1;
+        unsigned last = uisize - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = arSceneA->items[i];
           aCuller.methods->add(&aCuller, object);
         }
-        if (count > 1) {
+        if (uisize > 1) {
           aCuller.methods->add(&aCuller, arSceneA->items[last]);
         }
       }
@@ -551,24 +551,24 @@ void BSShaderUtil_AccumulateSceneArray(SceneGroup *apCamera, SceneBatch *arScene
       if (abCheckAppCull) {
         if (!arSceneA->items[0]->hidden())
           aCuller.BSCullingProcess_ProcessNonRecurse_NiCamera(apCamera, arSceneA->items[0]);
-        unsigned last = count - 1;
+        unsigned last = uisize - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = arSceneA->items[i];
           if (!object->hidden())
             aCuller.BSCullingProcess_ProcessNonRecurse(object);
         }
-        if (count > 1) {
+        if (uisize > 1) {
           if (!arSceneA->items[last]->hidden())
             aCuller.BSCullingProcess_ProcessNonRecurse(arSceneA->items[last]);
         }
       } else {
         aCuller.BSCullingProcess_ProcessNonRecurse_NiCamera(apCamera, arSceneA->items[0]);
-        unsigned last = count - 1;
+        unsigned last = uisize - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = arSceneA->items[i];
           aCuller.BSCullingProcess_ProcessNonRecurse(object);
         }
-        if (count > 1) {
+        if (uisize > 1) {
           aCuller.BSCullingProcess_ProcessNonRecurse(arSceneA->items[last]);
         }
       }
@@ -1180,24 +1180,24 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     const float latitudeStep = 0.174532935f;
     const float longitudeStep = 0.34906587f;
     unsigned short* ptrilist = static_cast<unsigned short*>(MemoryManager_Allocate(meshHeap(), 1782 * sizeof(unsigned short), 0, false));
-    NiPoint3* vertices = new (MemoryManager_Allocate(meshHeap(), vertexCapacity * sizeof(NiPoint3), 0, false)) NiPoint3[vertexCapacity];
-    NiColorA* colors = new (MemoryManager_Allocate(meshHeap(), vertexCapacity * sizeof(NiColorA), 0, false)) NiColorA[vertexCapacity];
+    NiPoint3* pVertex = new (MemoryManager_Allocate(meshHeap(), vertexCapacity * sizeof(NiPoint3), 0, false)) NiPoint3[vertexCapacity];
+    NiColorA* pColor = new (MemoryManager_Allocate(meshHeap(), vertexCapacity * sizeof(NiColorA), 0, false)) NiColorA[vertexCapacity];
 
     float ringX = cosf_2(latitudeStep);
-    float ringRadius = sinf_2(latitudeStep);
+    float r1 = sinf_2(latitudeStep);
     afRadius *= 1.0f / cosf_2(latitudeStep);
     int triangle = 0;
     // Fan from the pole to the first ring.
     for (int j = slices; j > 0; --j, ++triangle) {
-        NiPoint3* v = vertices + triangle * 3;
+        NiPoint3* v = pVertex + triangle * 3;
         v[0] = NiPoint3(afRadius, 0, 0);
-        float y2 = cosf_2(j * longitudeStep) * ringRadius * afRadius;
-        float z2 = sinf_2(j * longitudeStep) * ringRadius * afRadius;
+        float y2 = cosf_2(j * longitudeStep) * r1 * afRadius;
+        float z2 = sinf_2(j * longitudeStep) * r1 * afRadius;
         v[2] = NiPoint3(ringX * afRadius, y2, z2);
-        float y1 = cosf_2((j - 1) * longitudeStep) * ringRadius * afRadius;
-        float z1 = sinf_2((j - 1) * longitudeStep) * ringRadius * afRadius;
+        float y1 = cosf_2((j - 1) * longitudeStep) * r1 * afRadius;
+        float z1 = sinf_2((j - 1) * longitudeStep) * r1 * afRadius;
         v[1] = NiPoint3(ringX * afRadius, y1, z1);
-        NiColorA* c = colors + triangle * 3;
+        NiColorA* c = pColor + triangle * 3;
         c[2] = akSphereColor;
         c[1] = akSphereColor;
         c[0] = akSphereColor;
@@ -1207,18 +1207,18 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     for (int ring = 1; ring < 9; ++ring) {
         float oldX = ringX;
         ringX = cosf_2((ring + 1) * latitudeStep);
-        float oldRadius = ringRadius;
-        ringRadius = sinf_2((ring + 1) * latitudeStep);
+        float oldRadius = r1;
+        r1 = sinf_2((ring + 1) * latitudeStep);
         float previousHeight = oldX * afRadius;
         for (int j = 0; j < slices; ++j) {
-            NiPoint3* v = vertices + triangle * 3;
+            NiPoint3* v = pVertex + triangle * 3;
             float angle = j * longitudeStep;
             float angleCos = cosf_2(angle);
             NiPoint3 lowerLeft;
             lowerLeft.x = ringX * afRadius;
-            lowerLeft.y = angleCos * ringRadius * afRadius;
+            lowerLeft.y = angleCos * r1 * afRadius;
             float angleSin = sinf_2(angle);
-            lowerLeft.z = angleSin * ringRadius * afRadius;
+            lowerLeft.z = angleSin * r1 * afRadius;
             v[0] = lowerLeft;
             NiPoint3 upperLeft;
             upperLeft.x = previousHeight;
@@ -1229,11 +1229,11 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
             float nextAngleCos = cosf_2(nextAngle);
             NiPoint3 lowerRight;
             lowerRight.x = ringX * afRadius;
-            lowerRight.y = nextAngleCos * ringRadius * afRadius;
+            lowerRight.y = nextAngleCos * r1 * afRadius;
             float nextAngleSin = sinf_2(nextAngle);
-            lowerRight.z = nextAngleSin * ringRadius * afRadius;
+            lowerRight.z = nextAngleSin * r1 * afRadius;
             v[1] = lowerRight;
-            NiColorA* c = colors + triangle * 3;
+            NiColorA* c = pColor + triangle * 3;
             c[2] = akSphereColor;
             c[1] = akSphereColor;
             c[0] = akSphereColor;
@@ -1242,8 +1242,8 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
             upperRight.y = nextAngleCos * oldRadius * afRadius;
             upperRight.z = nextAngleSin * oldRadius * afRadius;
             ++triangle;
-            v = vertices + triangle * 3;
-            c = colors + triangle * 3;
+            v = pVertex + triangle * 3;
+            c = pColor + triangle * 3;
             v[0] = upperRight;
             v[2] = lowerRight;
             v[1] = upperLeft;
@@ -1256,23 +1256,23 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
 
     // Close the equator with a fan about the origin.
     for (int j = 0; j < slices; ++j, ++triangle) {
-        NiPoint3* v = vertices + triangle * 3;
+        NiPoint3* v = pVertex + triangle * 3;
         v[0] = NiPoint3(0, 0, 0);
-        float y2 = cosf_2((j - 1) * longitudeStep) * ringRadius * afRadius;
-        float z2 = sinf_2((j - 1) * longitudeStep) * ringRadius * afRadius;
+        float y2 = cosf_2((j - 1) * longitudeStep) * r1 * afRadius;
+        float z2 = sinf_2((j - 1) * longitudeStep) * r1 * afRadius;
         v[2] = NiPoint3(ringX * afRadius, y2, z2);
-        float y1 = cosf_2(j * longitudeStep) * ringRadius * afRadius;
-        float z1 = sinf_2(j * longitudeStep) * ringRadius * afRadius;
+        float y1 = cosf_2(j * longitudeStep) * r1 * afRadius;
+        float z1 = sinf_2(j * longitudeStep) * r1 * afRadius;
         v[1] = NiPoint3(ringX * afRadius, y1, z1);
-        NiColorA* c = colors + triangle * 3;
+        NiColorA* c = pColor + triangle * 3;
         c[2] = akSphereColor;
         c[1] = akSphereColor;
         c[0] = akSphereColor;
     }
     for (int i = 0; i < vertexCount; ++i) ptrilist[i] = static_cast<unsigned short>(i);
-    BSTriShape* ptrishape = BSGraphics_Utility_CreateTriShape(faceCount, ptrilist, vertexCount, vertices, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
-    MemoryManager_Deallocate(meshHeap(), vertices, false);
-    MemoryManager_Deallocate(meshHeap(), colors, false);
+    BSTriShape* ptrishape = BSGraphics_Utility_CreateTriShape(faceCount, ptrilist, vertexCount, pVertex, 0, 0, 0, 0, 0, pColor, 0, 0, 0, 0, 0, false);
+    MemoryManager_Deallocate(meshHeap(), pVertex, false);
+    MemoryManager_Deallocate(meshHeap(), pColor, false);
     MemoryManager_Deallocate(meshHeap(), ptrilist, false);
     NiAlphaProperty* alpha = static_cast<NiAlphaProperty*>(MemoryManager_Allocate(meshHeap(), sizeof(NiAlphaProperty), 0, false));
     if (alpha) {
@@ -1400,19 +1400,19 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     };
     NiColorA pcolors[] = {akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor};
     BSTriShape* ptrishape = BSGraphics_Utility_CreateTriShape(12, ptrilist, 8, pverts, 0, 0, 0, 0, 0, pcolors, 0, 0, 0, 0, 0, false);
-    NiAlphaProperty* alpha = static_cast<NiAlphaProperty*>(MemoryManager_Allocate(meshHeap(), sizeof(NiAlphaProperty), 0, false));
-    if (alpha) {
-        NiObjectNET_ctor(alpha);
-        alpha->methods = &NiAlphaProperty_vftable;
-        alpha->flags = NiTFlags<unsigned short, NiProperty>(0xec);
-        alpha->threshold = 0;
+    NiAlphaProperty* palph = static_cast<NiAlphaProperty*>(MemoryManager_Allocate(meshHeap(), sizeof(NiAlphaProperty), 0, false));
+    if (palph) {
+        NiObjectNET_ctor(palph);
+        palph->methods = &NiAlphaProperty_vftable;
+        palph->flags = NiTFlags<unsigned short, NiProperty>(0xec);
+        palph->threshold = 0;
     } else {
-        alpha = 0;
+        palph = 0;
     }
-    alpha->flags.flags |= 1;
-    alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
-    alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, alpha);
+    palph->flags.flags |= 1;
+    palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
+    palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
+    ptrishape->methods->attach(ptrishape, palph);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
@@ -1522,20 +1522,20 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   };
   BSTriShape *ptrishape = BSGraphics_Utility_CreateTriShape(12, ktriconn, 8, kpoints, 0, 0, 0, 0, 0, 0,
                                    0, 0, 0, 0, 0, false);
-  NiAlphaProperty *alpha = static_cast<NiAlphaProperty *>(
+  NiAlphaProperty *palph = static_cast<NiAlphaProperty *>(
       MemoryManager_Allocate(meshHeap(), sizeof(NiAlphaProperty), 0, false));
-  if (alpha) {
-    NiObjectNET_ctor(alpha);
-    alpha->methods = &NiAlphaProperty_vftable;
-    alpha->flags = NiTFlags<unsigned short, NiProperty>(0xec);
-    alpha->threshold = 0;
+  if (palph) {
+    NiObjectNET_ctor(palph);
+    palph->methods = &NiAlphaProperty_vftable;
+    palph->flags = NiTFlags<unsigned short, NiProperty>(0xec);
+    palph->threshold = 0;
   } else {
-    alpha = 0;
+    palph = 0;
   }
-  alpha->flags.flags |= 1;
-  alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
-  alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-  ptrishape->methods->attach(ptrishape, alpha);
+  palph->flags.flags |= 1;
+  palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
+  palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
+  ptrishape->methods->attach(ptrishape, palph);
   void *storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
   BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
   BSShaderProperty_SetFlag(property, 3, true);
@@ -1829,7 +1829,7 @@ void BSShaderUtil::SetCameraFOV(NiCamera* apCamera, float afFOV, float afFar, fl
         NiCamera* __restrict camera = apCamera;
         camera->m_fLODAdjust = afFOV / fDefaultFOV_uValue_str;
     }
-    float halfFov = DEG_TO_RAD_BSShaderUtil * afFOV * 0.5f;
+    float theta = DEG_TO_RAD_BSShaderUtil * afFOV * 0.5f;
 
     NiFrustum fr;
     fr.m_fNear = afNear;
@@ -1850,7 +1850,7 @@ void BSShaderUtil::SetCameraFOV(NiCamera* apCamera, float afFOV, float afFar, fl
     float pixels[2] = {span[1] * resolution[0], span[0] * resolution[1]};
     float aspect = pixels[1] / pixels[0];
     float scale = 0.5625f / aspect;
-    float t = tanf(halfFov);
+    float t = tanf(theta);
     fr.m_fLeft = -(t * scale);
     fr.m_fRight = t * scale;
     fr.m_fBottom = -(t * aspect * scale);
@@ -2334,23 +2334,23 @@ void BSShaderUtil_CombineObjects(GeometryBatcher *apParent, BSScrapArray_BSTriSh
   ScratchQueue<GeometryGroup> buckets;
   new (buckets.allocate()) GeometryGroup;
   for (unsigned i = start; i < auiCount; ++i) {
-    Geometry *geometry = apGeoms->pBuffer[i];
-    if (geometry &&
-        geometry->property->methods->getType(geometry->property) == 8) {
+    Geometry *pgeom = apGeoms->pBuffer[i];
+    if (pgeom &&
+        pgeom->property->methods->getType(pgeom->property) == 8) {
       MaterialKey key;
-      BSGraphics_FillCanMergeStruct(&key, geometry);
+      BSGraphics_FillCanMergeStruct(&key, pgeom);
       unsigned hash;
       BSCRC32_GenerateCRC(&hash, &key, sizeof(key), 0);
-      GroupCollector collector = {geometry, hash, false};
+      GroupCollector collector = {pgeom, hash, false};
       buckets.visit(collector);
       if (!collector.found) {
         GeometryGroup *group = new (buckets.allocate()) GeometryGroup;
-        group->objects[0] = geometry;
+        group->objects[0] = pgeom;
         group->hash = hash;
         group->count = 1;
       }
     } else {
-      buckets.begin().element->append(geometry);
+      buckets.begin().element->append(pgeom);
     }
   }
   GroupDispatcher dispatch = {apParent, aDetachGeometries};
@@ -3475,10 +3475,10 @@ template <class Functor>
 BSContainer::ForEachResult BSTObjectArena::ForEach(Functor const& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    Page* pPage = pHead;
+    Page* pcurr = pHead;
     unsigned int uinumObj = Size;
-    BSTObjectArenaBucket* pCurr = reinterpret_cast<BSTObjectArenaBucket*>(pCurrHeadPos);
-    BSTObjectArenaBucket* pEnd = pPage->cBuffer + 32;
+    BSTObjectArenaBucket* pobj = reinterpret_cast<BSTObjectArenaBucket*>(pCurrHeadPos);
+    BSTObjectArenaBucket* pend = pcurr->cBuffer + 32;
 
     while (uinumObj != 0)
     {
@@ -3486,16 +3486,16 @@ BSContainer::ForEachResult BSTObjectArena::ForEach(Functor const& aFunctor) cons
         if (eResult != BSContainer::kContinue)
             break;
 
-        eResult = aFunctor(*pCurr);
+        eResult = aFunctor(*pobj);
 
-        ++pCurr;
-        if (pCurr >= pEnd)
+        ++pobj;
+        if (pobj >= pend)
         {
-            pPage = pPage->pNext;
-            if (pPage)
+            pcurr = pcurr->pNext;
+            if (pcurr)
             {
-                pCurr = pPage->cBuffer;
-                pEnd = pCurr + 32;
+                pobj = pcurr->cBuffer;
+                pend = pobj + 32;
             }
         }
     }
@@ -3541,21 +3541,21 @@ struct UnkCombineContext
 
 uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkCombineContext* a_context)
 {
-    UnkShapeBlock* block = a_list->pHead;
+    UnkShapeBlock* pcurr = a_list->pHead;
     uint32_t uinumObj = a_list->Size;
-    UnkShapeBucket* it = a_list->pCurrHeadPos;
-    UnkShapeBucket* end = block->cBuffer + 0x20;
+    UnkShapeBucket* pobj = a_list->pCurrHeadPos;
+    UnkShapeBucket* pend = pcurr->cBuffer + 0x20;
     while (uinumObj) {
         --uinumObj;
-        if (it->count) {
-            BSShaderUtil::CombineSortedObjects(*a_context->apParent, it->shapes, it->count, *a_context->aDetachGeometries);
+        if (pobj->count) {
+            BSShaderUtil::CombineSortedObjects(*a_context->apParent, pobj->shapes, pobj->count, *a_context->aDetachGeometries);
         }
-        ++it;
-        if (it >= end) {
-            block = block->pNext;
-            if (block) {
-                it = block->cBuffer;
-                end = block->cBuffer + 0x20;
+        ++pobj;
+        if (pobj >= pend) {
+            pcurr = pcurr->pNext;
+            if (pcurr) {
+                pobj = pcurr->cBuffer;
+                pend = pcurr->cBuffer + 0x20;
             }
         }
     }
@@ -5078,9 +5078,9 @@ BSVisit::BSVisitControl DoEnableWeaponBlood::operator()(NiAVObject* apAVObject)
         {
             pgeom->SetAppCulled(!bEnabled);
             pprop->SetFlag(0x31, true);
-            BSGeometryRendererData* pRendererData = pgeom->pRendererData;
-            if (pRendererData && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
-                pRendererData->usFlags &= 0xfe01;
+            BSGeometryRendererData* palpha = pgeom->pRendererData;
+            if (palpha && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+                palpha->usFlags &= 0xfe01;
             pgeom->pShaderProperty->iLastRenderPassState = 0x7fffffff;
         }
     }
@@ -5562,9 +5562,9 @@ void ChunkQueue::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -6280,10 +6280,10 @@ void* PoolAlloc(Pool* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x1008;
-    return result;
+    pool->pCurrAddPos = presult + 0x1008;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSShaderUtil
 

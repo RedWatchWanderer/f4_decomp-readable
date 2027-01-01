@@ -30,9 +30,9 @@ namespace WildCard
 		size_t patternLength = strlen(apPattern) + 1;
 		AutoScrapBuffer buffer;
 		MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, patternLength, 8);
-		char* accumulated = buffer.pPtr;
-		*accumulated = 0;
-		unsigned int accumulatedLength = 0;
+		char* pworkString = buffer.pPtr;
+		*pworkString = 0;
+		unsigned int i = 0;
 
 		while (apPattern != nullptr)
 		{
@@ -43,34 +43,34 @@ namespace WildCard
 			if (ch == '|')
 			{
 				size_t stringLength = strlen(apString) + 1;
-				size_t bufferLength = strlen(accumulated) + 1;
+				size_t bufferLength = strlen(pworkString) + 1;
 				AutoScrapBuffer combined;
 				MemoryManager_AutoScrapBuffer_ctor_uint64(&combined, stringLength + bufferLength, 8);
 				char* first = combined.pPtr;
 				char* second = first + stringLength;
 				WildCard_MakeString(first, apString, stringLength, aFlags);
-				WildCard_MakeString(second, accumulated, bufferLength, aFlags);
+				WildCard_MakeString(second, pworkString, bufferLength, aFlags);
 				matched = WildCard_RecMatch(first, second, aFlags) == 1;
 				MemoryManager_AutoScrapBuffer_dtor(&combined);
-				*accumulated = 0;
-				accumulatedLength = 0;
+				*pworkString = 0;
+				i = 0;
 				++apPattern;
 			}
 			else
 			{
-				accumulated[accumulatedLength++] = ch;
+				pworkString[i++] = ch;
 				++apPattern;
-				accumulated[accumulatedLength] = 0;
+				pworkString[i] = 0;
 				if (*apPattern == 0)
 				{
 					size_t stringLength = strlen(apString) + 1;
-					size_t bufferLength = strlen(accumulated) + 1;
+					size_t bufferLength = strlen(pworkString) + 1;
 					AutoScrapBuffer combined;
 					MemoryManager_AutoScrapBuffer_ctor_uint64(&combined, stringLength + bufferLength, 8);
 					char* first = combined.pPtr;
 					char* second = first + stringLength;
 					WildCard_MakeString(first, apString, stringLength, aFlags);
-					WildCard_MakeString(second, accumulated, bufferLength, aFlags);
+					WildCard_MakeString(second, pworkString, bufferLength, aFlags);
 					matched = WildCard_RecMatch(first, second, aFlags) == 1;
 					MemoryManager_AutoScrapBuffer_dtor(&combined);
 				}

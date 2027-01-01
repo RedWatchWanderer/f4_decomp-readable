@@ -354,11 +354,11 @@ struct RefArray {
 unsigned int BSTArray_Add_BSMultiBoundAABB(RefArray* array, BSMultiBoundAABB* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSMultiBoundAABB
 
@@ -580,9 +580,9 @@ uint32_t BSTArray_SubBound_BSTArrayHeapAllocator_Add(Item16Array* array, const S
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(SubBound));
-    SubBound* slot = &static_cast<SubBound*>(array->data)[index];
-    if (slot)
-        *slot = *amValue;
+    SubBound* ploc = &static_cast<SubBound*>(array->data)[index];
+    if (ploc)
+        *ploc = *amValue;
     return index;
 }
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add
@@ -961,8 +961,8 @@ bool BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(SubBoundArray* pArray,
     pArray->size = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(pArray);
     uint32_t uiCapacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool bReserved = BSTArrayBase_InitialReserve(pArray, &allocator, uiCapacity, sizeof(SubBound));
-    if (bReserved)
+    bool bres = BSTArrayBase_InitialReserve(pArray, &allocator, uiCapacity, sizeof(SubBound));
+    if (bres)
     {
         if (aiInitialSize)
         {
@@ -982,7 +982,7 @@ bool BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(SubBoundArray* pArray,
             pArray->size = aiInitialSize;
         }
     }
-    return bReserved;
+    return bres;
 }
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup
 

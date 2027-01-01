@@ -180,9 +180,9 @@ bool NiColorData::NiColorData_IsEqual(NiColorData* pkObject)
         return false;
     }
     KeyEqual_141c1e6b0 equal = NiAnimationKey_ms_equals_18[m_eType];
-    for (uint32_t i = 0; i < m_uiNumKeys; ++i)
+    for (uint32_t uiI = 0; uiI < m_uiNumKeys; ++uiI)
     {
-        if (!equal(m_pkKeys + m_ucKeySize * i, pkObject->m_pkKeys + m_ucKeySize * i))
+        if (!equal(m_pkKeys + m_ucKeySize * uiI, pkObject->m_pkKeys + m_ucKeySize * uiI))
         {
             return false;
         }

@@ -860,7 +860,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
 
     TESRace* pPARace = PowerArmor::GetPowerArmorRace();
     arWearer.spExtraList->SetPowerArmorRace(pPARace);
-    int32_t iProcessLevel = Actor_GetProcessLevel(&arWearer);
+    int32_t currentProcessLevel = Actor_GetProcessLevel(&arWearer);
 
     if (apArmorFurniture) {
         TESForm* pownership = apArmorFurniture->GetOwner();
@@ -926,7 +926,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             }
         }
 
-        if (iProcessLevel <= 1) {
+        if (currentProcessLevel <= 1) {
             arWearer.spExtraList->CreateFurnitureEntryData(*apArmorFurniture, IO_TASK_PRIORITY_0);
         }
     } else if (pFurnitureBase) {
@@ -941,7 +941,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             } baseLambda = { &arWearer, &uibatteryCount, &apArmorFurniture, &spnewArmorExtra };
             TESContainer_ForEachContainerObject_lambda_ccdf1139(pCont, &baseLambda);
         }
-        if (iProcessLevel <= 1) {
+        if (currentProcessLevel <= 1) {
             arWearer.spExtraList->CreateFurnitureEntryData(*pFurnitureBase, IO_TASK_PRIORITY_0);
         }
     }
@@ -975,7 +975,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             }
         }
 
-        if (arWearer.pCurrentProcess && iProcessLevel <= 1) {
+        if (arWearer.pCurrentProcess && currentProcessLevel <= 1) {
             ExtraAnimGraphPreload* panimPreload = reinterpret_cast<ExtraAnimGraphPreload*>(arWearer.spExtraList->GetByType(0xce));
             if (panimPreload) {
                 if (panimPreload->IsFinishedLoading()) {
@@ -1005,13 +1005,13 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             arWearer.spExtraList->SetPowerArmorState(2);
 
             if (&arWearer == TESObjectREFR_pPlayerRefr) {
-                NiAVObject* pCamNode = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraNode();
-                if (pCamNode) {
-                    pCamNode->m_kLocal = cameraTransform;
+                NiAVObject* pcameraNode = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraNode();
+                if (pcameraNode) {
+                    pcameraNode->m_kLocal = cameraTransform;
                     static BSFixedString camTarget("CamTarget");
-                    NiAVObject* pTarget = BSUtilities::GetObjectByName(pPlayer_2->Get3D_460(), camTarget, true, true);
-                    if (pTarget) {
-                        pTarget->m_kLocal = cameraTargetTransform;
+                    NiAVObject* ptargetBone = BSUtilities::GetObjectByName(pPlayer_2->Get3D_460(), camTarget, true, true);
+                    if (ptargetBone) {
+                        ptargetBone->m_kLocal = cameraTargetTransform;
                     }
                 }
                 TaskQueueInterface::GetSingleton()->QueueStopInteractingQuick(arWearer.GetActorHandle(), true, false);

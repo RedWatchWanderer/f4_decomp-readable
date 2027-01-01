@@ -1606,23 +1606,23 @@ public:
 // src: PC_PDB_2019 0x1408881d0
 void CombatBehaviorGrenadeThrowAtGroup::Enter() {
   bool bstarted = false;
-  CombatGroup *pgroup = CurrentController()->pCombatGroup;
+  CombatGroup *pcombatGroup = CurrentController()->pCombatGroup;
   CombatBehaviorContextGrenade *pcontext = CombatBehaviorContextGrenade::GetContext();
-  if (pgroup->TargetArray_iSize >= iCombatRangedGrenadeThrowAtGroupTargetCountMin_uValue_str && !(fCombatRangedGrenadeThrowAtGroupMinExplosionRadius_uValue_str >= pcontext->fExplosionRadius)) {
+  if (pcombatGroup->TargetArray_iSize >= iCombatRangedGrenadeThrowAtGroupTargetCountMin_uValue_str && !(fCombatRangedGrenadeThrowAtGroupMinExplosionRadius_uValue_str >= pcontext->fExplosionRadius)) {
     CombatHandlePtr_Actor spattacker(CurrentController()->Attacker());
     CombatHandlePtr_Actor sptarget(CurrentController()->Target());
-    unsigned uirequiredTargetCount =
+    unsigned uitargetCount =
         sptarget.pObject == TESObjectREFR_pPlayerRefr || IsBeyondRange(sptarget.pObject, spattacker.pObject, fCombatRangedGrenadeThrowMinimumRange_uValue_str) ? iCombatRangedGrenadeThrowAtGroupTargetCountMax_uValue_str : iCombatRangedGrenadeThrowAtGroupTargetCountMin_uValue_str;
-    if (pgroup->TargetArray_iSize >= uirequiredTargetCount && !spattacker.pObject->IsStartingAttack(BGSEquipIndex_INVALID) &&
+    if (pcombatGroup->TargetArray_iSize >= uitargetCount && !spattacker.pObject->IsStartingAttack(BGSEquipIndex_INVALID) &&
         spattacker.pObject->CanThrow(pcontext->EquipIndex) && pcontext->spAimController && pcontext->CheckShouldThrow() &&
         CurrentController()->pCombatState->bTargetKnown &&
         (!pcontext->spAimController || pcontext->spAimController->CheckRange())) {
       const NiPoint3 &ktargetPoint = pcontext->spAimController->TargetLocation;
       float fattackTime = pcontext->spAimController->fImpactTime;
-      BSTArray<TargetLocation, BSScrapArrayAllocator> targetLocationArray(pgroup->TargetArray_iSize);
+      BSTArray<TargetLocation, BSScrapArrayAllocator> targetLocationArray(pcombatGroup->TargetArray_iSize);
       CollectTargets collect = {fattackTime, ktargetPoint, pcontext, targetLocationArray};
-      CombatGroup_ForEachTargetT_lambda_e926cdb3(pgroup, collect, sptarget.pObject);
-      const unsigned uiothersRequired = uirequiredTargetCount - 1;
+      CombatGroup_ForEachTargetT_lambda_e926cdb3(pcombatGroup, collect, sptarget.pObject);
+      const unsigned uiothersRequired = uitargetCount - 1;
       if (targetLocationArray.size >= uiothersRequired) {
         unsigned uivalidTargetCount = 0;
         CountVisibleTargets count = {ktargetPoint, uivalidTargetCount, uiothersRequired};

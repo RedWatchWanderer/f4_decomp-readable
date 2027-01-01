@@ -47,15 +47,15 @@ void BGSIdleCollection::InsertIdleAtIndex(TESIdleForm *apIdle, unsigned aiIndex)
       ++cIdleCount;
       if (aiIndex > static_cast<unsigned>(cIdleCount - 1))
         aiIndex = cIdleCount - 1;
-      TESIdleForm **newArray = new TESIdleForm *[cIdleCount];
+      TESIdleForm **parray = new TESIdleForm *[cIdleCount];
       if (aiIndex)
-        memcpy(newArray, pIdleArray, aiIndex * sizeof(TESIdleForm *));
-      newArray[aiIndex] = apIdle;
+        memcpy(parray, pIdleArray, aiIndex * sizeof(TESIdleForm *));
+      parray[aiIndex] = apIdle;
       unsigned remaining = cIdleCount - aiIndex - 1;
       if (remaining)
-        memcpy(&newArray[aiIndex + 1], &pIdleArray[aiIndex], remaining * sizeof(TESIdleForm *));
+        memcpy(&parray[aiIndex + 1], &pIdleArray[aiIndex], remaining * sizeof(TESIdleForm *));
       delete[] pIdleArray;
-      pIdleArray = newArray;
+      pIdleArray = parray;
     }
   }
 }

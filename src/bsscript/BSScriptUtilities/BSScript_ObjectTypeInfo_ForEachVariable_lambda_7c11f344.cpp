@@ -107,11 +107,11 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachVariable<lambda_7c11
 
         const VariableInfo* pStart = reinterpret_cast<const VariableInfo*>(
             reinterpret_cast<const UserFlagInfo*>(pData) + uiUserFlagCount);
-        const VariableInfo* pEnd = pStart + uiVariableCount;
+        const VariableInfo* pend = pStart + uiVariableCount;
         size_t uiFlagBitOffset = 0;
-        const uint64_t* pFlagBits = reinterpret_cast<const uint64_t*>(pEnd);
+        const uint64_t* pFlagBits = reinterpret_cast<const uint64_t*>(pend);
 
-        for (const VariableInfo* pCur = pStart; pCur != pEnd && eResult == BSContainer::BS_CONTINUE; ++pCur)
+        for (const VariableInfo* pCur = pStart; pCur != pend && eResult == BSContainer::BS_CONTINUE; ++pCur)
         {
             uint64_t uUserFlags = 0;
             if (uiVariableUserFlagCount > 0)

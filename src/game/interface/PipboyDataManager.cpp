@@ -1305,16 +1305,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_PipboyInventoryData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1345,16 +1345,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_uint_PipboyObject(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1385,16 +1385,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_MagicItem_PipboyObject(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1425,16 +1425,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BGSComponent(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1465,16 +1465,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_MapMarkerData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1562,18 +1562,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
 void BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    uint32_t key = entry->Key;
-                    aFunctor(&key, &entry->Value);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    uint32_t key = pentry->Key;
+                    aFunctor(&key, &pentry->Value);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1644,13 +1644,13 @@ struct BSTScatterTableBase
 // src: PC_PDB_2019 0x140c070f0
 void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTableBase* table, void (*aFunctor)(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const&, PipboyObject* const&), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
+    BSTScatterTableEntry* pentry = table->pTable;
     uint64_t zero = 0;
     bool freeMemory = abFreeMemory;
     void (*functor)(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const&, PipboyObject* const&) = aFunctor;
     BSTScatterTableBase* self = table;
 
-    if (entry != 0)
+    if (pentry != 0)
     {
         uint32_t uisize = table->uiSize;
         if (uisize != 0)
@@ -1658,11 +1658,11 @@ void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTableBase* table, void
             do
             {
                 --uisize;
-                if (entry->pNext != (BSTScatterTableEntry*)zero)
+                if (pentry->pNext != (BSTScatterTableEntry*)zero)
                 {
-                    functor(entry->Key, entry->Value);
-                    entry->pNext = (BSTScatterTableEntry*)zero;
-                    RefCounted* ref = (RefCounted*)entry->Key.pPtr;
+                    functor(pentry->Key, pentry->Value);
+                    pentry->pNext = (BSTScatterTableEntry*)zero;
+                    RefCounted* ref = (RefCounted*)pentry->Key.pPtr;
                     if (ref != 0)
                     {
                         if (_InterlockedDecrement(&ref->refCount) == 0)
@@ -1671,7 +1671,7 @@ void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTableBase* table, void
                         }
                     }
                 }
-                entry = (BSTScatterTableEntry*)((uint8_t*)entry + 0x18);
+                pentry = (BSTScatterTableEntry*)((uint8_t*)pentry + 0x18);
             } while (uisize != 0);
         }
 
@@ -1720,18 +1720,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_PipboyObject(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1777,18 +1777,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedStringCS_int(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedStringCS_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedStringCS_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1834,18 +1834,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedStringCS_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedStringCS_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1889,17 +1889,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {

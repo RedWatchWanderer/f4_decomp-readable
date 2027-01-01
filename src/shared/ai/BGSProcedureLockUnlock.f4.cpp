@@ -199,18 +199,18 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
             bool bDoLock = bLock;
             bDone = true;
             Actor* ractor = arContext.rParams.pActor;
-            int iCount = arContext.rParams.iCount;
-            AIProcess* pProcess = ractor->pCurrentProcess;
-            const NiPoint3& rLocation = pLocation->GetLocation();
+            int eprocLevel = arContext.rParams.iCount;
+            AIProcess* pproc = ractor->pCurrentProcess;
+            const NiPoint3& rloc = pLocation->GetLocation();
             Actor* pActorToWarn = 0;
             if (bLock)
             {
                 if (pcell->GetFlag9())
                     goto done;
-                if (!pcell->GetFlag5() && bWarnBeforeLocking && !iCount)
+                if (!pcell->GetFlag5() && bWarnBeforeLocking && !eprocLevel)
                 {
                     LockUtils::FindActorToWarn functor(ractor);
-                    pProcess->ForEachActorKnowledge(functor);
+                    pproc->ForEachActorKnowledge(functor);
                     if (functor.pActorToWarn)
                     {
                         bDoLock = false;
@@ -224,7 +224,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
                     }
                 }
             }
-            pcell->EnumReferencesCloseToPoint(rLocation, FLT_MAX, rLocation, FLT_MAX, bDoLock ? AIProcessUtils::LockDoorsatLocation : AIProcessUtils::UnLockDoorsatLocation, (__int64)ractor);
+            pcell->EnumReferencesCloseToPoint(rloc, FLT_MAX, rloc, FLT_MAX, bDoLock ? AIProcessUtils::LockDoorsatLocation : AIProcessUtils::UnLockDoorsatLocation, (__int64)ractor);
             if (pActorToWarn)
             {
                 BGSPackageDataLocation whileWithinCell;

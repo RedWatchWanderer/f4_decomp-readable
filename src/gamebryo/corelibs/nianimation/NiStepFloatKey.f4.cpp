@@ -56,10 +56,10 @@ protected:
 // src: PC_PDB_2019 0x141c50dc0
 NiAnimationKey* NiStepFloatKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiStepFloatKey* pkKeys = new NiStepFloatKey[uiNumKeys];
+    NiStepFloatKey* pkStepFloatKeys = new NiStepFloatKey[uiNumKeys];
     for (unsigned int ui = 0; ui < uiNumKeys; ui++)
-        pkKeys[ui].LoadBinary(stream);
-    return pkKeys;
+        pkStepFloatKeys[ui].LoadBinary(stream);
+    return pkStepFloatKeys;
 }
 }   // namespace ns_NiStepFloatKey_CreateFromStream
 
@@ -169,24 +169,24 @@ protected:
 bool NiStepFloatKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
     unsigned int uiInsertAt = 0;
-    NiStepFloatKey* pkOldKeys = (NiStepFloatKey*)pkKeys;
-    if (OkayToInsert(fTime, pkOldKeys, uiNumKeys, uiInsertAt, sizeof(NiStepFloatKey)))
+    NiStepFloatKey* pkStepFloatKeys = (NiStepFloatKey*)pkKeys;
+    if (OkayToInsert(fTime, pkStepFloatKeys, uiNumKeys, uiInsertAt, sizeof(NiStepFloatKey)))
     {
         NiStepFloatKey* pkNewKeys = new NiStepFloatKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiStepFloatKey);
-        memcpy_s(pkNewKeys, uiDestSize, pkOldKeys, uiInsertAt * sizeof(NiStepFloatKey));
+        memcpy_s(pkNewKeys, uiDestSize, pkStepFloatKeys, uiInsertAt * sizeof(NiStepFloatKey));
         if (uiNumKeys > uiInsertAt)
         {
             unsigned int uiSize = (uiNumKeys - uiInsertAt) * sizeof(NiStepFloatKey);
-            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiSize, &pkOldKeys[uiInsertAt], uiSize);
+            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiSize, &pkStepFloatKeys[uiInsertAt], uiSize);
         }
 
-        float fValue = GenInterpDefault(fTime, pkOldKeys, STEPKEY, uiNumKeys, sizeof(NiStepFloatKey));
+        float f = GenInterpDefault(fTime, pkStepFloatKeys, STEPKEY, uiNumKeys, sizeof(NiStepFloatKey));
         NiStepFloatKey* pkNewKey = &pkNewKeys[uiInsertAt];
         pkNewKey->m_fTime = fTime;
-        pkNewKey->m_fValue = fValue;
+        pkNewKey->m_fValue = f;
         uiNumKeys++;
-        delete[] pkOldKeys;
+        delete[] pkStepFloatKeys;
         pkKeys = pkNewKeys;
         return true;
     }

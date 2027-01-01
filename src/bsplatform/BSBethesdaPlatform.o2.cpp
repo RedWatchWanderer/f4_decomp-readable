@@ -292,12 +292,12 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
         bnet_BNetOption_SetJobThreadCount(&bnetOptions, uBdkJobThreadCount);
 
 
-        int bnetResult = bnet_BNet_Initialize_BNetOption(&bnetProduct,
+        int errorCode = bnet_BNet_Initialize_BNetOption(&bnetProduct,
                                        bnet_LanguageStringToEnum(this->sLanguageCode.c_str()),
                                        &bnetServers,
                                        this->pTerminatedCallback, bnet::_bnet_MakeCallback_BNetErrorResult(OnBDKError), &bnetOptions);
 
-        if (bnetResult == 0)
+        if (errorCode == 0)
         {
             this->bInitialized = true;
 

@@ -133,9 +133,9 @@ NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
     }
     float nearestDistanceSq = FLT_MAX;
     for (unsigned i = 0; i < numLights; ++i) {
-      BSLight *light = pplights[i];
-      if (light->methods->isPointLight(light)) {
-        NiLight *source = light->light;
+      BSLight *currentLight = pplights[i];
+      if (currentLight->methods->isPointLight(currentLight)) {
+        NiLight *source = currentLight->light;
         NiPoint3 diffVect;
         diffVect = position;
         diffVect -= source->position;

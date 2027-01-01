@@ -648,10 +648,10 @@ public:
 MergedBoundScript ObjectBindPolicy::GetSingleBoundInfo(unsigned __int64 auiCObjHandle, const BSFixedString& asObjName) const
 {
     MemoryContextGuard kContext(0x16);
-    const unsigned __int64 uiEmptyHandle = pVM->GetObjectHandlePolicy().EmptyHandle();
+    const unsigned __int64 hemptyHandle = pVM->GetObjectHandlePolicy().EmptyHandle();
     BSTSmartPointer<BoundScript> spChild;
     BSTSmartPointer<BoundScript> spParent;
-    if (auiCObjHandle != uiEmptyHandle) {
+    if (auiCObjHandle != hemptyHandle) {
         {
             BSAutoLock<BSSpinLock> kLock(kAttachedScriptsLock);
             BSTSmallSharedArray<BSTSmartPointer<BoundScript> > boundArray;
@@ -664,7 +664,7 @@ MergedBoundScript ObjectBindPolicy::GetSingleBoundInfo(unsigned __int64 auiCObjH
             }
             if (!spChild || (spChild->uiFlags & 7) == 1) {
                 const unsigned __int64 uiParent = pVM->GetObjectHandlePolicy().GetParentHandle(auiCObjHandle);
-                if (uiParent != uiEmptyHandle && kAttachedScripts.GetAt(uiParent, boundArray)) {
+                if (uiParent != hemptyHandle && kAttachedScripts.GetAt(uiParent, boundArray)) {
                     for (uint32_t i = 0; i < boundArray.size() && !spParent; ++i) {
                         if (boundArray[i]->kObjName == asObjName) {
                             spParent = boundArray[i].get();
@@ -2999,9 +2999,9 @@ public:
 bool ObjectBindPolicy::FindBoundObject(
     Handle auiCObjHandle, const IFindBoundObjectFunctor &akFunctor) const {
   bool result = false;
-  HandlePolicy *handles = pVM->methods->getPolicy(pVM);
-  if (auiCObjHandle != handles->methods->empty(handles)) {
-    Handle parent = handles->methods->parent(handles, auiCObjHandle);
+  HandlePolicy *rhandlePolicy = pVM->methods->getPolicy(pVM);
+  if (auiCObjHandle != rhandlePolicy->methods->empty(rhandlePolicy)) {
+    Handle parent = rhandlePolicy->methods->parent(rhandlePolicy, auiCObjHandle);
     LockGuard guard(&kAttachedScriptsLock);
     Scripts childScripts;
     {
@@ -3012,7 +3012,7 @@ bool ObjectBindPolicy::FindBoundObject(
       }
     }
     Scripts parentScripts;
-    if (parent != handles->methods->empty(handles)) {
+    if (parent != rhandlePolicy->methods->empty(rhandlePolicy)) {
       const ScriptMap::Entry *entry =
           kAttachedScripts.Find(parent, ScriptMap::Hash(parent));
       if (entry) {
@@ -3333,7 +3333,7 @@ bool ObjectBindPolicy::ReadBoundInfo(const BSStorage& aStorage, const IHandleRea
         BSFixedString spropName;
         BoundScript::SimpleValue propValue;
         BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> properties;
-        for (uint32_t i = 0; bretVal && i < usCount; ++i) {
+        for (uint32_t uicurProperty = 0; bretVal && uicurProperty < usCount; ++uicurProperty) {
             bretVal = ReadPropertyValue(aStorage, aHandleReaderWriter, ausHandleVersion, spropName, propValue);
             properties.Insert(spropName, propValue);
         }
@@ -3452,8 +3452,8 @@ bool BSScript::ObjectBindPolicy::ReadPropertyValue(const BSStorage& aStorage,
                                                    unsigned short ausHandleVersion,
                                                    BSFixedString& arsName,
                                                    BSScript::BoundScript::SimpleValue& arValue) {
-    uint8_t ucType = 0;
-    bool bSuccess = ReadString(aStorage, arsName) && aStorage.Read(ucType);
+    uint8_t uctype = 0;
+    bool bSuccess = ReadString(aStorage, arsName) && aStorage.Read(uctype);
 
     uint8_t ucDiffType = 0;
     bSuccess = bSuccess && aStorage.Read(ucDiffType);
@@ -3461,26 +3461,26 @@ bool BSScript::ObjectBindPolicy::ReadPropertyValue(const BSStorage& aStorage,
 
     bool bRet = false;
     if (bSuccess) {
-        if ((ucType >= 8 && ucType <= 10) || ucType >= 18) {
+        if ((uctype >= 8 && uctype <= 10) || uctype >= 18) {
             bRet = false;
         } else {
-            uint32_t uiType = ucType;
-            if (uiType >= 11 && uiType <= 17) {
-                TypeInfo::RawType eElemType = static_cast<TypeInfo::RawType>(uiType - 10);
+            uint32_t evalueType = uctype;
+            if (evalueType >= 11 && evalueType <= 17) {
+                TypeInfo::RawType eElemType = static_cast<TypeInfo::RawType>(evalueType - 10);
                 uint32_t uiCount = 0;
                 bRet = aStorage.Read(uiCount);
 
                 BSScrapArray<BoundScript::SimpleValue> arrayValue;
                 arrayValue.SetSize(uiCount);
 
-                for (uint32_t i = 0; bRet && i < uiCount; ++i) {
+                for (uint32_t uicurElement = 0; bRet && uicurElement < uiCount; ++uicurElement) {
                     bRet = ReadSingleValue(eElemType,
-                                           aHandleReaderWriter, ausHandleVersion, aStorage, arrayValue[i]);
+                                           aHandleReaderWriter, ausHandleVersion, aStorage, arrayValue[uicurElement]);
                 }
 
                 arValue.FromArray(arrayValue);
             } else {
-                bRet = bSuccess && ReadSingleValue(static_cast<TypeInfo::RawType>(uiType),
+                bRet = bSuccess && ReadSingleValue(static_cast<TypeInfo::RawType>(evalueType),
                                                    aHandleReaderWriter, ausHandleVersion, aStorage, arValue);
             }
         }
@@ -3757,7 +3757,7 @@ namespace BSScript {
                     BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> elements(uiCount);
                     BSFixedString selementName;
                     BoundScript::SimpleValue elementValue;
-                    for (uint32_t i = 0; bSuccess && i < uiCount; ++i) {
+                    for (uint32_t uicurElement = 0; bSuccess && uicurElement < uiCount; ++uicurElement) {
                         bSuccess = ReadPropertyValue(aStorage, aHandleReaderWriter, ausHandleVersion, selementName, elementValue);
                         elements.SetAt(selementName, elementValue);
                     }
@@ -4047,8 +4047,8 @@ unsigned int CalculatePropertySizeFunctor::CalculatePropertySize(const BSFixedSt
         case 12:
         case 17:
             // string (12) and struct (17) arrays: each element has its own size
-            for (uint32_t i = 0; i < translatedArray.size; ++i) {
-                uiPropertySize += CalculateSingleValueSize(translatedArray[i]);
+            for (uint32_t uicurElement = 0; uicurElement < translatedArray.size; ++uicurElement) {
+                uiPropertySize += CalculateSingleValueSize(translatedArray[uicurElement]);
             }
             break;
         default: {
@@ -4496,14 +4496,14 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
     uint8_t *this_00;
     uint8_t *v4;
     int64_t *v6;
-    unsigned int v8;
+    unsigned int uisize;
 
     v6 = *(int64_t **)(self + 0x20);
     if (v6 != (int64_t *)0x0) {
-        v8 = *(int *)(self + 4);
+        uisize = *(int *)(self + 4);
         {
-            while (v8 != 0) {
-                v8 = v8 + -1;
+            while (uisize != 0) {
+                uisize = uisize + -1;
                 if (v6[3] != 0) {
                     v3 = *v6;
                     if (v3 != *(int64_t *)(aFunctor + 8)) {
@@ -4586,13 +4586,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* entries, uint32_t auiHashValue, const FixedStr* aKey, const MergedBoundScript* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* cur = entry;
+            BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* cur = phead;
             do {
                 if (cur->Key.pData == aKey->pData) {
                     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->Value.pkChildScript, &aValue->pkChildScript); BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->Value.pkParentScript, &aValue->pkParentScript);
@@ -4605,18 +4605,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSScript_MergedBound
                 BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* freeEntry = BSTScatterTableKernel_GetNewEntry_MergedBoundScript(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
+                    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript), entry, sizeof(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript), phead, sizeof(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_MergedBoundScript(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }

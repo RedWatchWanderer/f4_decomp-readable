@@ -268,10 +268,10 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
     BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> type;
     if (oldObject.pPtr)
         type.RetainInitialType(oldObject.pPtr->pType.pPtr);
-    StackFrame *parent = abPopFrame && ptop ? ptop->pPreviousFrame : apStack->pTop;
+    StackFrame *pprevFrame = abPopFrame && ptop ? ptop->pPreviousFrame : apStack->pTop;
     Variable kprevSelf;
-    if (parent)
-        kprevSelf.Assign(parent->kSelf);
+    if (pprevFrame)
+        kprevSelf.Assign(pprevFrame->kSelf);
     const ObjectPtr &parentObject = kprevSelf.AsObjectReference();
     if (parentObject.pPtr && !parentObject.pPtr->IsInitialized() &&
         apStack->eStackType != Stack::PropertyInit && apStack->eStackType != Stack::Init) {

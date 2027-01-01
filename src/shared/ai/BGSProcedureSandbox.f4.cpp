@@ -1645,16 +1645,16 @@ protected:
 
 // src: PC_PDB_2019 0x1406f5ad0
 void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
-  Actor &actor = arContext.rParams.rProcessingActor;
+  Actor &ractor = arContext.rParams.rProcessingActor;
   if (spPathRequest) {
     BSTSmartPointer<BSPathingRequest> spcurrentRequest;
-    Actor_GetCurrentPathingRequest(&actor, spcurrentRequest);
-    if ((spPathRequest != spcurrentRequest || !Actor_IsPathing(&actor)) && !Actor_IsWaitingOnPath(&actor))
+    Actor_GetCurrentPathingRequest(&ractor, spcurrentRequest);
+    if ((spPathRequest != spcurrentRequest || !Actor_IsPathing(&ractor)) && !Actor_IsWaitingOnPath(&ractor))
       spPathRequest.Reset();
   }
   switch (eState) {
     case BGSSandbox::STATE_MOVING_TO_SANDBOX_AREA:
-      if (!Actor_IsPathing(&actor)) eState = BGSSandbox::STATE_GETTING_UP;
+      if (!Actor_IsPathing(&ractor)) eState = BGSSandbox::STATE_GETTING_UP;
       break;
     case BGSSandbox::STATE_GETTING_UP:
     case BGSSandbox::STATE_MOVING:
@@ -1662,24 +1662,24 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
     case BGSSandbox::STATE_DOINGSTUFF:
       if (pLocation && !spPathRequest) {
         float fradius = NiMax(pLocation->GetOuterBoundRadius(), BSPathingRequest_fDefaultActorRadiusC);
-        if (!UpdateIsActorAtLocation(actor)) {
-          if (actor.GetSitSleepState())
-            actor.StopInteractingQuick(true, true, true);
+        if (!UpdateIsActorAtLocation(ractor)) {
+          if (ractor.GetSitSleepState())
+            ractor.StopInteractingQuick(true, true, true);
           ReleaseReservations();
-          MoveToNextLocation(actor);
-          TESObjectCELL *poldCell = actor.parentCell;
-          TESObjectCELL *cell = pLocation->GetParentCell();
-          if (poldCell && poldCell == cell && !tes_2->IsCellLoaded(poldCell, false)) {
-            float heading = pLocation->GetPathingShouldOrientAtEnd() ? pLocation->GetOrientation() : actor.GetHeading();
-            actor.WarpTo(pLocation->GetLocationCoord(), heading, 0.0f, cell, pLocation->GetWorldSpace(), false, false, false);
+          MoveToNextLocation(ractor);
+          TESObjectCELL *poldCell = ractor.parentCell;
+          TESObjectCELL *pnewCell = pLocation->GetParentCell();
+          if (poldCell && poldCell == pnewCell && !tes_2->IsCellLoaded(poldCell, false)) {
+            float heading = pLocation->GetPathingShouldOrientAtEnd() ? pLocation->GetOrientation() : ractor.GetHeading();
+            ractor.WarpTo(pLocation->GetLocationCoord(), heading, 0.0f, pnewCell, pLocation->GetWorldSpace(), false, false, false);
           } else {
             MemoryContextScope context(0x4a);
             spPathRequest = new PathingRequest;
-            Actor_BuildRequest_TESObjectCELL(&actor, spPathRequest, pLocation->GetLocationCoord(), pLocation->GetParentCell(), pLocation->GetWorldSpace(), fradius, 0, false);
+            Actor_BuildRequest_TESObjectCELL(&ractor, spPathRequest, pLocation->GetLocationCoord(), pLocation->GetParentCell(), pLocation->GetWorldSpace(), fradius, 0, false);
             BSPathingLocation &goal = spPathRequest->Goal.Location;
             goal.uiClientData &= ~1;
             goal.uiClientData |= 2;
-            Actor_SetPathfindingGoal_BSTSmartPointer(&actor, spPathRequest);
+            Actor_SetPathfindingGoal_BSTSmartPointer(&ractor, spPathRequest);
           }
         }
       }
@@ -2749,13 +2749,13 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
 {
     Actor* pactor = apLoadGameBuffer->GetActor();
     int32_t count = PotentialTargets.size;
-    int32_t index = 0;
+    int32_t i = 0;
     void* queueMemory = AllocateMemory(sizeof(BSActorPathingMessageQueue));
     spPathToFurnitureQueue = new (queueMemory) BSActorPathingMessageQueue;
     iNumPendingPathRequests = 0;
     bool targetLost = false;
-    while (index < count) {
-        SandBoxTarget& target = PotentialTargets[index];
+    while (i < count) {
+        SandBoxTarget& target = PotentialTargets[i];
         bool keep = true;
         if (target.hTarget == 0) {
             switch (target.eProcedure) {
@@ -2768,11 +2768,11 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
             }
         }
         if (!keep) {
-            PotentialTargets.RemoveFast(index);
+            PotentialTargets.RemoveFast(i);
             --count;
             targetLost = true;
         } else {
-            ++index;
+            ++i;
         }
     }
 
@@ -2785,11 +2785,11 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         ResolveHandle(&userHandle.handle, spuser);
         if (spuser) {
             if (spuser != pactor) {
-                const uint32_t marker = spcurrentTargetObject->SetFirstFreeMarkerReserved(pactor, false);
-                if (marker == 0xffffffff)
+                const uint32_t uifreeMarker = spcurrentTargetObject->SetFirstFreeMarkerReserved(pactor, false);
+                if (uifreeMarker == 0xffffffff)
                     targetLost = true;
                 else
-                    cCurrentTargetMarker = static_cast<uint8_t>(marker);
+                    cCurrentTargetMarker = static_cast<uint8_t>(uifreeMarker);
             }
         } else {
             spcurrentTargetObject->SetMarkerReserved(cCurrentTargetMarker, pactor, true, false);
@@ -3356,20 +3356,20 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
   bBed = false;
   if (eState == BGSSandbox::STATE_TESTING_FURNITURE_PATHS)
     eState = BGSSandbox::STATE_GETTING_UP;
-  TESObjectCELL *cell = pLocation->GetParentCell();
+  TESObjectCELL *pcell = pLocation->GetParentCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
   NiPoint3 packageLoc = pLocation->GetLocation();
   float fsearchDist = pLocation->GetOuterBoundRadius();
   if (!(fsearchDist > 0))
     fsearchDist = fSandBoxSearchRadius_uValue_str;
-  if (!cell || !cell->IsInterior())
-    cell = 0;
+  if (!pcell || !pcell->IsInterior())
+    pcell = 0;
   BSPathingLocation *path = 0;
   BSPathingLocation center;
   if (abInitializingProcedure) {
     path = &center;
-    if (cell)
-      center = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(packageLoc, cell);
+    if (pcell)
+      center = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(packageLoc, pcell);
     else
       center = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(packageLoc, world);
   }

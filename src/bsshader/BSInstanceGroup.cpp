@@ -442,17 +442,17 @@ public:
 // src: PC_PDB_2019 0x1428a1d50
 void BSInstanceGroup::RemoveAll()
 {
-    uint32_t index = 0;
-    if (index < kGeomArray.count)
+    uint32_t uii = 0;
+    if (uii < kGeomArray.count)
     {
         const uint64_t mask = 0xfffffff7ffffffffULL;
         do
         {
-            BSGeometry* geom = (BSGeometry*)kGeomArray.data[index];
+            BSGeometry* geom = (BSGeometry*)kGeomArray.data[uii];
             if (geom)
                 geom->flags &= mask;
-            ++index;
-        } while (index < kGeomArray.count);
+            ++uii;
+        } while (uii < kGeomArray.count);
     }
     BSInstanceGeomArray* array = &kGeomArray;
     if (array->data)
@@ -550,18 +550,18 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
       while (!kGeomArray_pBuffer[0] || !kGeomArray_pBuffer[0]->m_pkParent)
         kGeomArray_pBuffer[1] = kGeomArray_pBuffer[i++];
     }
-    BSGeometry *selected = kGeomArray_pBuffer[0];
+    BSGeometry *geom = kGeomArray_pBuffer[0];
     if (auiRenderMode >= 13 && auiRenderMode <= 17)
-      result = property->methods->special(property, selected,
+      result = property->methods->special(property, geom,
                                                  auiRenderMode, apAccumulator);
     else
-      result = property->methods->normal(property, selected,
+      result = property->methods->normal(property, geom,
                                                 auiRenderMode, apAccumulator);
     if (result) {
-      for (BSRenderPass *p = result->pPassList; p; p = p->pNext) {
-        int type = p->pShader->iShaderType;
+      for (BSRenderPass *ppass = result->pPassList; ppass; ppass = ppass->pNext) {
+        int ishader = ppass->pShader->iShaderType;
         unsigned flags = 0;
-        switch (type) {
+        switch (ishader) {
         case 1:
           flags = 0x800000;
           break;
@@ -569,16 +569,16 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
           flags = 0x8000000;
           break;
         }
-        p->uiPassEnum |= flags;
-        p->pGeometry = kGeomArray_pBuffer[0];
-        if (!p->pInstanceGroupPass) {
-          p->pInstanceGroupPass = new BSInstanceGroupPass(this, type);
-          p->pInstanceGroupPass->pRenderPass = p;
+        ppass->uiPassEnum |= flags;
+        ppass->pGeometry = kGeomArray_pBuffer[0];
+        if (!ppass->pInstanceGroupPass) {
+          ppass->pInstanceGroupPass = new BSInstanceGroupPass(this, ishader);
+          ppass->pInstanceGroupPass->pRenderPass = ppass;
         }
-        p->pInstanceGroupPass->uiVisibleCount = uiVisibleCount;
-        p->pShaderProperty = kGeomArray_pBuffer[0]->renderData;
-        p->pCommandBuffer = 0;
-        memcpy_s(p->pInstanceGroupPass->kInstanceDataArray, sizeof(p->pInstanceGroupPass->kInstanceDataArray),
+        ppass->pInstanceGroupPass->uiVisibleCount = uiVisibleCount;
+        ppass->pShaderProperty = kGeomArray_pBuffer[0]->renderData;
+        ppass->pCommandBuffer = 0;
+        memcpy_s(ppass->pInstanceGroupPass->kInstanceDataArray, sizeof(ppass->pInstanceGroupPass->kInstanceDataArray),
                  kInstanceDataArray, sizeof(float) * (uiVisibleCount * 36));
       }
     }

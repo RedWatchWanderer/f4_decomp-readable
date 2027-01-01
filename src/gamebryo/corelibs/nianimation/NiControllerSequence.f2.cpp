@@ -364,7 +364,7 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
     default:
         break;
     }
-    float fOldScaledTime = m_fLastScaledTime;
+    float flastUpdateTime = m_fLastScaledTime;
     if (bUpdateInterpolators) {
         float fUpdateTime;
         if (m_fDestFrame != -NI_INFINITY) {
@@ -379,7 +379,7 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
         }
         SetInterpsWeightAndTime(m_fSeqWeight * fTransSpinner, fEaseSpinner, ComputeScaledTime(fUpdateTime, true));
         if (spAnimNotesA) {
-            if (fOldScaledTime > m_fLastScaledTime)
+            if (flastUpdateTime > m_fLastScaledTime)
                 ssCurAnimNIdx = -1;
             for (short sIndex = ssCurAnimNIdx + 1; sIndex < usNumNotes; sIndex++) {
                 if (fUpdateTime > spAnimNotesA[sIndex]->fTime) {
@@ -540,72 +540,72 @@ extern unsigned NiControllerSequence_uiMorphTagLen;
 float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequence *source, float time) {
   float fScaledSourceTime = NiControllerSequence_ComputeScaledTime(source, time, false);
   unsigned uiNumKeys = source->m_spTextKeys->m_uiNumKeys;
-  TextKey *keys = source->m_spTextKeys->m_pKeys;
-  TextKey *first = 0, *before = 0, *after = 0, *last = 0;
+  TextKey *pkKeys = source->m_spTextKeys->m_pKeys;
+  TextKey *pkFirstKey = 0, *pkPrevKey = 0, *pkNextKey = 0, *last = 0;
   for (unsigned i = 0; i < uiNumKeys; ++i) {
-    TextKey *key = &keys[i];
+    TextKey *key = &pkKeys[i];
     const char *pcKeyText = key->name();
     if (pcKeyText && !_strnicmp(pcKeyText, NiControllerSequence_pMorphTag, NiControllerSequence_uiMorphTagLen)) {
-      if (!first)
-        first = key;
+      if (!pkFirstKey)
+        pkFirstKey = key;
       last = key;
-      if (fScaledSourceTime > keys[i].m_fTime)
-        before = key;
-      else if (!after)
-        after = key;
+      if (fScaledSourceTime > pkKeys[i].m_fTime)
+        pkPrevKey = key;
+      else if (!pkNextKey)
+        pkNextKey = key;
     }
   }
   float phase = 0.0f;
   bool wrapped = false;
-  if (after) {
-    if (before) {
-      float low = before->m_fTime;
-      float high = after->m_fTime;
+  if (pkNextKey) {
+    if (pkPrevKey) {
+      float low = pkPrevKey->m_fTime;
+      float high = pkNextKey->m_fTime;
       phase = (fScaledSourceTime - low) / (high - low);
     } else {
-      before = last;
+      pkPrevKey = last;
       float low = (source->m_fBeginKeyTime - source->m_fEndKeyTime) + last->m_fTime;
-      float high = after->m_fTime;
+      float high = pkNextKey->m_fTime;
       phase = (fScaledSourceTime - low) / (high - low);
     }
-  } else if (before) {
-    float low = before->m_fTime;
-    float high = (source->m_fEndKeyTime - source->m_fBeginKeyTime) + first->m_fTime;
+  } else if (pkPrevKey) {
+    float low = pkPrevKey->m_fTime;
+    float high = (source->m_fEndKeyTime - source->m_fBeginKeyTime) + pkFirstKey->m_fTime;
     phase = (fScaledSourceTime - low) / (high - low);
-    after = first;
+    pkNextKey = pkFirstKey;
     wrapped = true;
   }
-  TextKey *loKey = 0;
-  TextKey *hiKey = 0;
+  TextKey *pkTargetPrevKey = 0;
+  TextKey *pkTargetNextKey = 0;
   uiNumKeys = target->m_spTextKeys->m_uiNumKeys;
-  keys = target->m_spTextKeys->m_pKeys;
-  bool foundLo = before == 0;
-  bool bNextFound = after == 0;
+  pkKeys = target->m_spTextKeys->m_pKeys;
+  bool foundLo = pkPrevKey == 0;
+  bool bNextFound = pkNextKey == 0;
   for (unsigned i = 0; i < uiNumKeys; ++i) {
     if (foundLo && bNextFound)
       break;
-    if (!foundLo && !_stricmp(keys[i].name(), before->name())) {
-      loKey = &keys[i];
+    if (!foundLo && !_stricmp(pkKeys[i].name(), pkPrevKey->name())) {
+      pkTargetPrevKey = &pkKeys[i];
       foundLo = true;
     }
-    if (!bNextFound && !_stricmp(keys[i].name(), after->name())) {
-      hiKey = &keys[i];
+    if (!bNextFound && !_stricmp(pkKeys[i].name(), pkNextKey->name())) {
+      pkTargetNextKey = &pkKeys[i];
       bNextFound = true;
     }
   }
   float fTargetHi = 0, fTargetLo = 0;
-  if (loKey == hiKey) {
-    fTargetLo = loKey->m_fTime;
-    fTargetHi = hiKey->m_fTime;
+  if (pkTargetPrevKey == pkTargetNextKey) {
+    fTargetLo = pkTargetPrevKey->m_fTime;
+    fTargetHi = pkTargetNextKey->m_fTime;
     if (wrapped)
       fTargetHi += target->m_fEndKeyTime - target->m_fBeginKeyTime;
     else
       fTargetLo -= target->m_fEndKeyTime - target->m_fBeginKeyTime;
   } else {
-    if (hiKey)
-      fTargetHi = hiKey->m_fTime;
-    if (loKey)
-      fTargetLo = loKey->m_fTime;
+    if (pkTargetNextKey)
+      fTargetHi = pkTargetNextKey->m_fTime;
+    if (pkTargetPrevKey)
+      fTargetLo = pkTargetPrevKey->m_fTime;
     if (fTargetLo > fTargetHi)
       fTargetHi += target->m_fEndKeyTime - target->m_fBeginKeyTime;
   }

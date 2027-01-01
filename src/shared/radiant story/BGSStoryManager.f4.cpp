@@ -151,7 +151,7 @@ void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *ap
   cbuf[0] = 0;
   char cparentDashes[260];
   unsigned uiNumParents = 0;
-  for (BGSStoryManagerNodeBase *parent = apParentForm; parent; parent = parent->pParent)
+  for (BGSStoryManagerNodeBase *pparent = apParentForm; pparent; pparent = pparent->pParent)
     ++uiNumParents;
   for (unsigned i = 0; i < uiNumParents; ++i)
     cparentDashes[i] = '-';

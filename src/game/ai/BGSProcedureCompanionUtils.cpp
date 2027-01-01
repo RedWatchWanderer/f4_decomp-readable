@@ -259,10 +259,10 @@ float CompanionWarpUtil::CalculatePathToStraightLineRatio(const Actor& aActor, c
     const float distance = pathDistance;
     if (apDistanceToGoal) *apDistanceToGoal = distance;
     NiPoint3A subjectLocation(aActor.GetLocationOnActor());
-    float directDistance = subjectLocation.Distance(aGoalPoint);
-    if (!(directDistance > 10.0f)) directDistance = 10.0f;
-    if (apDirectDistanceToGoal) *apDirectDistanceToGoal = directDistance;
-    return distance > 0.0f ? distance / directDistance : 0.0f;
+    float straightLineDistToGoal = subjectLocation.Distance(aGoalPoint);
+    if (!(straightLineDistToGoal > 10.0f)) straightLineDistToGoal = 10.0f;
+    if (apDirectDistanceToGoal) *apDirectDistanceToGoal = straightLineDistToGoal;
+    return distance > 0.0f ? distance / straightLineDistToGoal : 0.0f;
 }
 }   // namespace ns_CompanionWarpUtil_CalculatePathToStraightLineRatio
 

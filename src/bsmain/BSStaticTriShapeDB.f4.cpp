@@ -117,15 +117,15 @@ void BSStaticTriShapeDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BS
 {
     MemoryContextScope context(43);
     {
-        unsigned int vertexBytes = GetVertexSize(aArgs.VertexDesc) * aArgs.VertexCount;
+        unsigned int vertexDataSize = GetVertexSize(aArgs.VertexDesc) * aArgs.VertexCount;
         unsigned int indexBytes = aArgs.IndexCount * 2;
-        unsigned int totalBytes = vertexBytes + indexBytes;
+        unsigned int totalBytes = vertexDataSize + indexBytes;
         MemoryManager::AutoScrapBuffer b(totalBytes, 8);
         uint64_t read = 0;
         if (aStream.pPtr->ReadAt(b.pData, totalBytes, aArgs.Offset, read) == ::BSResource::EC_NONE) {
-            CpuBuffer* buffer = CreateCpuBuffer(aArgs.VertexDesc, vertexBytes, indexBytes);
-            memcpy_s(buffer->pVertexData, vertexBytes, b.pData, vertexBytes);
-            memcpy_s(buffer->pIndexData, indexBytes, static_cast<unsigned char*>(b.pData) + vertexBytes, indexBytes);
+            CpuBuffer* buffer = CreateCpuBuffer(aArgs.VertexDesc, vertexDataSize, indexBytes);
+            memcpy_s(buffer->pVertexData, vertexDataSize, b.pData, vertexDataSize);
+            memcpy_s(buffer->pIndexData, indexBytes, static_cast<unsigned char*>(b.pData) + vertexDataSize, indexBytes);
             aOutStorage = buffer;
         } else {
             aOutStorage = nullptr;
@@ -1870,14 +1870,14 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
     }
 
     DataListElem* phead = 0;
-    DataListElem** ppListTail = &phead;
+    DataListElem** pptail = &phead;
 
-    uint32_t uiBatchMax = (kHeader.uiCount > 0x4000u) ? 0x4000u : kHeader.uiCount;
+    uint32_t batchReadCount = (kHeader.uiCount > 0x4000u) ? 0x4000u : kHeader.uiCount;
 
-    MemoryManager::AutoScrapBuffer b(static_cast<uint64_t>(uiBatchMax) * sizeof(FileRecord), 8);
-    uint32_t uiRem = kHeader.uiCount;
-    uint32_t uiBatch = (uiRem < uiBatchMax) ? uiRem : uiBatchMax;
-    while (uiRem != 0) {
+    MemoryManager::AutoScrapBuffer b(static_cast<uint64_t>(batchReadCount) * sizeof(FileRecord), 8);
+    uint32_t remain = kHeader.uiCount;
+    uint32_t uiBatch = (remain < batchReadCount) ? remain : batchReadCount;
+    while (remain != 0) {
         if (!amSourceFile.IsGood()) {
             break;
         }
@@ -1891,12 +1891,12 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
                 pElem->Psg = pRecs[i];
                 pElem->FileOffset = pRecs[0].Offset;
                 pElem->DataSize = uiDataSize;
-                *ppListTail = pElem;
-                ppListTail = &pElem->pNext;
+                *pptail = pElem;
+                pptail = &pElem->pNext;
             }
         }
-        uiRem -= uiBatch;
-        uiBatch = (uiRem < uiBatchMax) ? uiRem : uiBatchMax;
+        remain -= uiBatch;
+        uiBatch = (remain < batchReadCount) ? remain : batchReadCount;
     }
 
     if (amSourceFile.IsGood()) {
@@ -2025,25 +2025,25 @@ bool BSStaticTriShapeDB::Builder::AddShape(BSGraphics::TriShape* apShape, unsign
 {
     unsigned int vertexDataSize = BSGraphics::VertexDesc::GetSize(apShape->uiVertexDesc) * aTotalVertexes;
     unsigned int indexBufferSize = aTotalIndexes * 2;
-    unsigned int uiTotalBytes = vertexDataSize + indexBufferSize;
-    MemoryManager::AutoScrapBuffer buff(uiTotalBytes, 8);
-    char* pData = static_cast<char*>(buff.pPtr);
+    unsigned int dataSize = vertexDataSize + indexBufferSize;
+    MemoryManager::AutoScrapBuffer buff(dataSize, 8);
+    char* psrc = static_cast<char*>(buff.pPtr);
 
     if (apShape->pVB && apShape->pVB->pData && apShape->pVB->uiDataSize == vertexDataSize
         && apShape->pIB && apShape->pIB->pData && apShape->pIB->uiDataSize == indexBufferSize)
     {
-        memcpy_s(pData, vertexDataSize, apShape->pVB->pData, vertexDataSize);
-        memcpy_s(pData + vertexDataSize, indexBufferSize, apShape->pIB->pData, indexBufferSize);
+        memcpy_s(psrc, vertexDataSize, apShape->pVB->pData, vertexDataSize);
+        memcpy_s(psrc + vertexDataSize, indexBufferSize, apShape->pIB->pData, indexBufferSize);
     }
     else
     {
         BSGraphics::TriShapeDataAccess* paccess = BSGraphics_gRenderer.GetTriShapeDataAccess(apShape, true);
-        memcpy_s(pData, vertexDataSize, paccess->pVertexData, vertexDataSize);
-        memcpy_s(pData + vertexDataSize, indexBufferSize, paccess->GetIndexData(), indexBufferSize);
+        memcpy_s(psrc, vertexDataSize, paccess->pVertexData, vertexDataSize);
+        memcpy_s(psrc + vertexDataSize, indexBufferSize, paccess->GetIndexData(), indexBufferSize);
         BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
     }
 
-    return AddShape(apShape->uiVertexDesc, pData, uiTotalBytes, aTotalVertexes, aTotalIndexes, aOutID);
+    return AddShape(apShape->uiVertexDesc, psrc, dataSize, aTotalVertexes, aTotalIndexes, aOutID);
 }
 }   // namespace ns_BSStaticTriShapeDB_Builder_AddShape_BSGraphics
 
@@ -2468,13 +2468,13 @@ void lambda_d4be7055fa439260259132f8bd5d18e8::operator()(unsigned int aEntryCoun
 
     unsigned int uiBatch = aEntryCount > 0x4000 ? 0x4000 : aEntryCount;
     MemoryManager::AutoScrapBuffer b(static_cast<uint64_t>(uiBatch) * sizeof(PsgEntry), 8);
-    unsigned int uiRemaining = aEntryCount;
-    unsigned int uiCount = uiRemaining < uiBatch ? uiRemaining : uiBatch;
+    unsigned int remain = aEntryCount;
+    unsigned int readCount = remain < uiBatch ? remain : uiBatch;
 
-    while (uiRemaining != 0) {
-        if (aStream->ReadAt(b.pPtr, static_cast<uint64_t>(uiCount) * sizeof(PsgEntry), pos, read) == BSResource::kNone) {
+    while (remain != 0) {
+        if (aStream->ReadAt(b.pPtr, static_cast<uint64_t>(readCount) * sizeof(PsgEntry), pos, read) == BSResource::kNone) {
             const PsgEntry* precord = static_cast<const PsgEntry*>(b.pPtr);
-            for (unsigned int i = 0; i < uiCount; ++i, ++precord) {
+            for (unsigned int i = 0; i < readCount; ++i, ++precord) {
                 uint64_t uiVertexDesc = (static_cast<uint64_t>(precord->uiVertexDescHigh) << 32) | precord->uiVertexDescLow;
                 Index::Entry entry(BSResource::ID(aID.uiFile, precord->uiNameHash, BSStaticTriShapeDB_ExtC_uiExt), aBaseOffset, aSource,
                                    uiVertexDesc, precord->uiVertexCount, precord->uiIndexCount);
@@ -2483,8 +2483,8 @@ void lambda_d4be7055fa439260259132f8bd5d18e8::operator()(unsigned int aEntryCoun
             }
         }
         pos += read;
-        uiRemaining -= uiCount;
-        uiCount = uiRemaining < uiBatch ? uiRemaining : uiBatch;
+        remain -= readCount;
+        readCount = remain < uiBatch ? remain : uiBatch;
     }
 
     Manager* pmanager = BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager;
@@ -3123,14 +3123,14 @@ bool PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::BalancedIn
     const BSStaticTriShapeDB::Index::Entry& arEntry, unsigned int auiPos,
     PageBasics<BSResource::ID, 4096>::InteriorNode* __restrict apParent,
     unsigned int auiParentPos, unsigned int& aruiDirtyFlags) {
-    unsigned int uiLeftCount = apLeft ? QActiveCount(apLeft) : eMaxEntries;
-    unsigned int uiRightCount = apRight ? QActiveCount(apRight) : eMaxEntries;
+    unsigned int uileftActive = apLeft ? QActiveCount(apLeft) : eMaxEntries;
+    unsigned int uirightActive = apRight ? QActiveCount(apRight) : eMaxEntries;
     bool bResult = false;
 
-    if (uiRightCount < eMaxEntries) {
-        const unsigned int uiNewCount = (uiRightCount + eMaxEntries) / 2;
+    if (uirightActive < eMaxEntries) {
+        const unsigned int uiNewCount = (uirightActive + eMaxEntries) / 2;
         const unsigned int uiMove = eMaxEntries - uiNewCount;
-        MoveRight(apRight, 0, uiMove, uiRightCount);
+        MoveRight(apRight, 0, uiMove, uirightActive);
         if (auiPos <= uiNewCount) {
             MoveToNode(apRight, 0, apNode, uiNewCount, uiMove);
             ShiftRight(apNode, auiPos, uiNewCount);
@@ -3142,32 +3142,32 @@ bool PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::BalancedIn
             MoveToNode(apRight, uiRightPos, apNode, auiPos, eMaxEntries - auiPos);
         }
         SetActiveCount(apNode, uiNewCount + 1);
-        SetActiveCount(apRight, uiRightCount + uiMove);
+        SetActiveCount(apRight, uirightActive + uiMove);
         apParent->KeyA[auiParentPos] = apNode->EntryA[uiNewCount].NameID;
         aruiDirtyFlags = 2;
         bResult = true;
-    } else if (uiLeftCount < uiRightCount) {
-        const unsigned int uiNewCount = (uiLeftCount + eMaxEntries) / 2;
-        const unsigned int uiMove = eMaxEntries - uiNewCount;
+    } else if (uileftActive < uirightActive) {
+        const unsigned int uikeep = (uileftActive + eMaxEntries) / 2;
+        const unsigned int uiMove = eMaxEntries - uikeep;
         if (uiMove <= auiPos) {
-            MoveToNode(apLeft, uiLeftCount, apNode, 0, uiMove);
+            MoveToNode(apLeft, uileftActive, apNode, 0, uiMove);
             const unsigned int uiLeftKeep = auiPos - uiMove;
             MoveLeft(apNode, 0, uiMove, uiLeftKeep);
             new (apNode->EntryA + auiPos - uiMove) BSStaticTriShapeDB::Index::Entry(arEntry);
             MoveLeft(apNode, uiLeftKeep + 1, auiPos, eMaxEntries - auiPos);
         } else {
-            MoveToNode(apLeft, uiLeftCount, apNode, 0, auiPos);
-            unsigned int uiInsertPos = uiLeftCount + auiPos;
+            MoveToNode(apLeft, uileftActive, apNode, 0, auiPos);
+            unsigned int uiInsertPos = uileftActive + auiPos;
             unsigned int uiRem = uiMove - auiPos;
             new (&apLeft->EntryA[uiInsertPos]) BSStaticTriShapeDB::Index::Entry(arEntry);
             ++uiInsertPos;
             --uiRem;
             MoveToNode(apLeft, uiInsertPos, apNode, auiPos, uiRem);
-            MoveLeft(apNode, 0, uiRem + auiPos, uiNewCount + 1);
+            MoveLeft(apNode, 0, uiRem + auiPos, uikeep + 1);
         }
-        SetActiveCount(apNode, uiNewCount + 1);
-        SetActiveCount(apLeft, uiLeftCount + uiMove);
-        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uiLeftCount + uiMove - 1].NameID;
+        SetActiveCount(apNode, uikeep + 1);
+        SetActiveCount(apLeft, uileftActive + uiMove);
+        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uileftActive + uiMove - 1].NameID;
         aruiDirtyFlags = 1;
         bResult = true;
     } else {
@@ -3354,12 +3354,12 @@ template <>
 void BSTArray<StaticTriShapeHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     StaticTriShapeHandleEntry* items = static_cast<StaticTriShapeHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    StaticTriShapeHandleEntry* item = items + aiStartIndex;
+    StaticTriShapeHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~StaticTriShapeHandleEntry();
-            ++item;
+            ploc->~StaticTriShapeHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -3633,21 +3633,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x141c8b5d0
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSStaticTriShapeDB(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSStaticTriShapeDB(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -3667,20 +3667,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                UnlinkRBNode(reinterpret_cast<Node*>(pReq));
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                UnlinkRBNode(reinterpret_cast<Node*>(preq));
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -3789,21 +3789,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x141c8b880
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSStaticTriShapeDB(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSStaticTriShapeDB(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -3823,20 +3823,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                UnlinkRBNode(reinterpret_cast<Node*>(pReq));
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                UnlinkRBNode(reinterpret_cast<Node*>(preq));
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource

@@ -479,23 +479,23 @@ public:
 bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, __int64 aiFilterData)
 {
     const FindEvalContext* pContext = reinterpret_cast<const FindEvalContext*>(aiFilterData);
-    BGSPackageDataObjectList* pObjectList = pContext->pObjectList; // Q14: the object list from the filter record, kept for the bytes (the PDB lists no such local)
-    PackageTarget* pPackTarget = pContext->pPackTarget; // Q14: the package target from the filter record, kept for the bytes (the PDB lists no such local)
-    Actor* pActor = pContext->pActor; // Q14: the actor from the filter record, kept for the bytes (the PDB lists no such local)
+    BGSPackageDataObjectList* robjectList = pContext->pObjectList; // Q14: the object list from the filter record, kept for the bytes (the PDB lists no such local)
+    PackageTarget* rpackTarget = pContext->pPackTarget; // Q14: the package target from the filter record, kept for the bytes (the PDB lists no such local)
+    Actor* ractor = pContext->pActor; // Q14: the actor from the filter record, kept for the bytes (the PDB lists no such local)
     bool bValidateInventory = pContext->bValidateInventory; // Q14: whether to validate inventory, kept for the bytes (the PDB lists no such local)
     IAIWorldLocation* pLocation = pContext->pLocation; // Q14: the location from the filter record, kept for the bytes (the PDB lists no such local); declared with the other fields above (measured: fewer differing instructions than declared at its first use)
-    if (!apCandidateRef || apCandidateRef == pActor) return false;
+    if (!apCandidateRef || apCandidateRef == ractor) return false;
     if (((uint8_t)(apCandidateRef->iFormFlags >> 5) & 1) != 0) return false;
     if (((uint8_t)(apCandidateRef->iFormFlags >> 14) & 1) != 0) return false;
     if (((uint8_t)(apCandidateRef->iFormFlags >> 11) & 1) != 0) return false;
-    if (pContext->bCheckOwner && !apCandidateRef->IsAnOwner(pActor, true, true)) return false;
-    if (pActor->IsChild() && !pActor->CanChildUseObject(apCandidateRef)) return false;
+    if (pContext->bCheckOwner && !apCandidateRef->IsAnOwner(ractor, true, true)) return false;
+    if (ractor->IsChild() && !ractor->CanChildUseObject(apCandidateRef)) return false;
 
     bool bMatched = false;
     TESObjectREFR* pCandidateActor = (apCandidateRef->cFormType == ACHR_ID) ? apCandidateRef : 0;
     TESBoundObject* pcandidateRefBound = apCandidateRef->data.pObjectReference;
     unsigned int uiBaseType = pcandidateRefBound->cFormType; // Q14: the base form type, kept for the bytes (the PDB lists no such local)
-    switch (pPackTarget->GetTargType())
+    switch (rpackTarget->GetTargType())
     {
     case 0:
     case 3:
@@ -505,7 +505,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
         break;
     case 1:
         {
-            TESForm* pTargObject = PackageTarget_GetTargObject(pPackTarget);
+            TESForm* pTargObject = PackageTarget_GetTargObject(rpackTarget);
             if (pTargObject->cFormType == FACT_ID)
             {
                 if (pCandidateActor && static_cast<Actor*>(pCandidateActor)->IsInFaction(static_cast<TESFaction*>(pTargObject)))
@@ -517,7 +517,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
         break;
     case 2:
         {
-            PACKAGE_OBJECT_TYPE etargetObjType = pPackTarget->GetTargObjectType();
+            PACKAGE_OBJECT_TYPE etargetObjType = rpackTarget->GetTargObjectType();
             if (etargetObjType == 0)
                 bMatched = true;
             else if (TESPackage::FormMatchesPackageObjectType(pcandidateRefBound, etargetObjType))
@@ -526,7 +526,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
         break;
     case 7:
         {
-            BGSKeyword* pkeyword = PackageTarget_GetTargKeyword(pPackTarget);
+            BGSKeyword* pkeyword = PackageTarget_GetTargKeyword(rpackTarget);
             if (pkeyword && apCandidateRef->HasKeyword(pkeyword, 0))
                 bMatched = true;
             else
@@ -549,7 +549,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
     case 0x37:
         if (!TESObjectACTI::GetCanInteract(*pContext->pActor, *apCandidateRef))
             bMatched = false;
-        else if (apCandidateRef->GetFirstFreeMarkerIndex(pActor, true) == 0xffffffffu)
+        else if (apCandidateRef->GetFirstFreeMarkerIndex(ractor, true) == 0xffffffffu)
             bMatched = false;
         break;
     default:
@@ -559,15 +559,15 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
     if (bMatched)
     {
         if (!pLocation->IsSpherical() && !pLocation->IsRefAt(apCandidateRef)) goto done;
-        bool bNotOwner = !apCandidateRef->IsAnOwner(pActor, true, false);
+        bool bsteal = !apCandidateRef->IsAnOwner(ractor, true, false);
         {
             ObjectListItem tempItem;
             tempItem.hRef = GetRefHandle(apCandidateRef);
             tempItem.pObject = 0;
             tempItem.iAmount = apCandidateRef->spExtraList->GetCount();
-            tempItem.uiAcquireType = bNotOwner ? 3 : 1;
-            tempItem.fSortDist = pActor->GetDistanceFromReference(apCandidateRef, false, false);
-            pObjectList->SortedInsert(tempItem);
+            tempItem.uiAcquireType = bsteal ? 3 : 1;
+            tempItem.fSortDist = ractor->GetDistanceFromReference(apCandidateRef, false, false);
+            robjectList->SortedInsert(tempItem);
         }
     }
 
@@ -578,7 +578,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
             if (uiBaseType != 0x1f) goto done;
         }
         BGSInventoryList* pInventoryList = apCandidateRef->pInventoryList;
-        ValidateAndAddToObjectListFunctor validateAndAddObjectToList(*pActor, apCandidateRef, *pPackTarget, *pObjectList);
+        ValidateAndAddToObjectListFunctor validateAndAddObjectToList(*ractor, apCandidateRef, *rpackTarget, *robjectList);
         if (pInventoryList)
         {
             AutoReadLock lock(pInventoryList->RWLock);

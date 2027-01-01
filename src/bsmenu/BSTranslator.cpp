@@ -160,16 +160,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS*
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS), entry, sizeof(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -289,22 +289,22 @@ struct EntryTable
 Entry* BSTScatterTableKernel_GetAt_BSTranslator_2(const EntryTable* table, Entry* entries,
     uint32_t hash, const void* const* key)
 {
-    Entry* result = 0;
-    Entry* entry = table->FindBucket(entries, hash);
-    if (entry && entry->pNext)
+    Entry* presult = 0;
+    Entry* pentry = table->FindBucket(entries, hash);
+    if (pentry && pentry->pNext)
     {
         do
         {
-            if (entry->Key == *key)
+            if (pentry->Key == *key)
             {
-                result = entry;
+                presult = pentry;
                 break;
             }
-            entry = entry->pNext;
+            pentry = pentry->pNext;
         }
-        while (entry && entry != table->chainEnd);
+        while (pentry && pentry != table->chainEnd);
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x142419210  bscore/BSTScatterTable.h:1133
@@ -428,19 +428,19 @@ void BSTScatterTableBase_Rehash_BSFixedStringWCS(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* entries = static_cast<BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

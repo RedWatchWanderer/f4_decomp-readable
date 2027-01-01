@@ -123,10 +123,10 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 // src: PC_PDB_2019 0x1410c36b0
 void CombatBehaviorSequence::Update()
 {
-    CombatBehaviorTreeNode* node = CombatBehaviorController_pCurrentThread->pCurrentNode;
+    CombatBehaviorTreeNode* pnode = CombatBehaviorController_pCurrentThread->pCurrentNode;
     ++uiCurrentChild;
     CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    if (thread->eStatus != 1 && uiCurrentChild < node->uiChildCount) {
+    if (thread->eStatus != 1 && uiCurrentChild < pnode->uiChildCount) {
         CombatBehaviorThread_Descend_uint(thread, uiCurrentChild);
     } else {
         thread->Ascend();
@@ -886,11 +886,11 @@ public:
 void CombatBehaviorParallel::Update() {
   for (CombatBehaviorThread **it = ChildThreadArray.begin();
        it != ChildThreadArray.end();) {
-    CombatBehaviorThread *pThread = *it;
-    if (!pThread->pCurrentNode) {
-      if (pThread->eStatus == 1)
+    CombatBehaviorThread *pthread = *it;
+    if (!pthread->pCurrentNode) {
+      if (pthread->eStatus == 1)
         CombatBehaviorController_pCurrentThread->SetFailed(true);
-      delete pThread;
+      delete pthread;
       it = ChildThreadArray.erase(it);
     } else {
       ++it;
@@ -977,9 +977,9 @@ public:
 void CombatBehaviorParallel::Abort() {
   for (CombatBehaviorThread **it = ChildThreadArray.begin();
        it != ChildThreadArray.end();) {
-    CombatBehaviorThread *pThread = *it;
-    if (!pThread->pCurrentNode) {
-      delete pThread;
+    CombatBehaviorThread *pthread = *it;
+    if (!pthread->pCurrentNode) {
+      delete pthread;
       it = ChildThreadArray.erase(it);
     } else {
       ++it;
@@ -1153,14 +1153,14 @@ void CombatBehaviorSpawnParallel::Enter()
     int64_t v3;
     uint32_t addUninitialized;
     uint8_t *v5;
-    uint32_t v6;
-    uint32_t v8;
+    uint32_t i;
+    uint32_t j;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
     v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
-    for (v8 = 0; v8 < *(uint32_t *)(self + 0x20); v8 = v8 + 1) {
-        for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); v6 = v6 + 1) {
-            v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
+    for (j = 0; j < *(uint32_t *)(self + 0x20); j = j + 1) {
+        for (i = 0; i < *(uint32_t *)(v3 + 0x20); i = i + 1) {
+            v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(i, false)));
             m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
             m_s38.f1 = self;
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_0((uint8_t *)(self)),8);
@@ -1874,17 +1874,17 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm28, capacity2, 8);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm28, capacity2, 8);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->f4 = afArg2;
 	v1->u0 = (unsigned int)auiArg1;
 	}
 	}
-	return r0;
+	return iindex;
 }
 
 // @f4 0x1410c5400  bscore/BSScrapArray.inl:35

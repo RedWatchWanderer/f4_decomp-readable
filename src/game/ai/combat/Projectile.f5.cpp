@@ -296,13 +296,13 @@ extern ObjectRefHandle *AIProcess_GetTarget(AIProcess *self,
 bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
   bool result = false;
   if (arLaunchData.pShooter) {
-    BGSProjectile *base = arLaunchData.pProjectileBase;
-    Actor *actor = arLaunchData.pShooter->cFormType == ACHR_ID
+    BGSProjectile *pprojectileBase = arLaunchData.pProjectileBase;
+    Actor *pactor = arLaunchData.pShooter->cFormType == ACHR_ID
                        ? static_cast<Actor *>(arLaunchData.pShooter)
                        : 0;
     result = true;
-    if (actor) {
-      if (actor == TESObjectREFR_pPlayerRefr) {
+    if (pactor) {
+      if (pactor == TESObjectREFR_pPlayerRefr) {
         // Q14: Separate fireObj = 0 in player and non-player branches keeps 0 in r14 and base in r15
         NiAVObject *fireObj = 0;
         bool usedWeaponBone = false;
@@ -370,7 +370,7 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
             if (fireObj) {
               PointA fireObjToAimPos(pPlayer->bulletAutoAim -
                                      arLaunchData.Origin);
-              if (base && (base->Data_iFlags & 0x7f0000) == 0x40000) {
+              if (pprojectileBase && (pprojectileBase->Data_iFlags & 0x7f0000) == 0x40000) {
                 PointA projForward(fireObj->rotate.forward);
                 PointA fireObjToPlayer(pPlayer->location -
                                        PointA(arLaunchData.Origin));
@@ -403,30 +403,30 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
         }
       } else {
         NiAVObject *fireObj = 0;
-        AIProcess *process = actor->pCurrentProcess;
+        AIProcess *paiProcess = pactor->pCurrentProcess;
         if (arLaunchData.FromWeapon_pObject)
-          fireObj = Actor_GetFireNode(actor, arLaunchData.EquipIndex);
-        else if (process)
-          fireObj = AIProcess_GetWeaponBone(process, *actor,
-                                  actor->Virtuals()->getCurrentBiped(actor),
+          fireObj = Actor_GetFireNode(pactor, arLaunchData.EquipIndex);
+        else if (paiProcess)
+          fireObj = AIProcess_GetWeaponBone(paiProcess, *pactor,
+                                  pactor->Virtuals()->getCurrentBiped(pactor),
                                   arLaunchData.EquipIndex);
         if (fireObj)
           arLaunchData.Origin = fireObj->translate;
-        else if (!Actor_GetCurrentFireLocation(actor, arLaunchData.EquipIndex,
+        else if (!Actor_GetCurrentFireLocation(pactor, arLaunchData.EquipIndex,
                                 arLaunchData.Origin))
-          arLaunchData.Origin = actor->location;
-        if (Actor_IsInActiveCombat(actor)) {
-          if (!Actor_IsFleeing(actor)) {
+          arLaunchData.Origin = pactor->location;
+        if (Actor_IsInActiveCombat(pactor)) {
+          if (!Actor_IsFleeing(pactor)) {
             NiPoint3 targetedPoint;
             // Q14: Declaring id before eq sorts eq | id and loads equipIndex into edx before weapon test
             unsigned id = 0;
             unsigned eq = arLaunchData.EquipIndex.uiIndex;
             if (arLaunchData.FromWeapon_pObject)
               id = arLaunchData.FromWeapon_pObject->iFormID << 8;
-            if (!CombatController_GetAimLocation(actor->pCombatController, eq | id, targetedPoint))
+            if (!CombatController_GetAimLocation(pactor->pCombatController, eq | id, targetedPoint))
               result = false;
-            else if (base &&
-                     (static_cast<unsigned char>(base->Data_iFlags >> 10) & 1)) {
+            else if (pprojectileBase &&
+                     (static_cast<unsigned char>(pprojectileBase->Data_iFlags >> 10) & 1)) {
               if (fireObj) {
                 float funused = 0;
                 NiMatrix3_ToEulerAnglesZXY(&fireObj->rotate, arLaunchData.fZAngle,
@@ -434,27 +434,27 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
               }
             } else {
               // Q14: Named NiPoint3 local gives 8-byte stack alignment matching [rbp-0x70] and 0x170 frame
-              NiPoint3 aimVec(targetedPoint - arLaunchData.Origin);
-              CombatUtilities_GetAimAnglesFromVector(aimVec, arLaunchData.fZAngle, arLaunchData.fXAngle);
+              NiPoint3 targetVector(targetedPoint - arLaunchData.Origin);
+              CombatUtilities_GetAimAnglesFromVector(targetVector, arLaunchData.fZAngle, arLaunchData.fXAngle);
             }
           } else if (fireObj) {
             float funused = 0;
             NiMatrix3_ToEulerAnglesZXY(&fireObj->rotate, arLaunchData.fZAngle,
                           arLaunchData.fXAngle, funused);
           }
-        } else if (process) {
+        } else if (paiProcess) {
           ObjectRefHandle hTarget;
           BSPointerHandleSmartPointer<
               BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >
-              spattackTarget(*AIProcess_GetTarget(process, &hTarget));
+              spattackTarget(*AIProcess_GetTarget(paiProcess, &hTarget));
           if (spattackTarget) {
             NiPoint3 targetVector = SubPoint(
-                base
+                pprojectileBase
                     ? CombatUtilities_GetProjectedPointForTarget_TESObjectREFR(
-                          arLaunchData.Origin, spattackTarget, base->Data_fSpeed,
-                          (static_cast<unsigned char>(base->Data_iFlags >> 17) & 1)
+                          arLaunchData.Origin, spattackTarget, pprojectileBase->Data_fSpeed,
+                          (static_cast<unsigned char>(pprojectileBase->Data_iFlags >> 17) & 1)
                               ? 1.f
-                              : base->Data_fGravity,
+                              : pprojectileBase->Data_fGravity,
                           ACTOR_LOS_LOCATION_TORSO, false)
                     : CombatUtilities_GetTargetAttackLocation(spattackTarget, ACTOR_LOS_LOCATION_TORSO),
                 arLaunchData.Origin);
@@ -462,24 +462,24 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
             arLaunchData.fXAngle =
                 -NiASin(targetVector.z / targetVector.Length());
           } else {
-            arLaunchData.fZAngle = Actor_GetAimHeading(actor);
-            arLaunchData.fXAngle = Actor_GetAimLooking(actor);
+            arLaunchData.fZAngle = Actor_GetAimHeading(pactor);
+            arLaunchData.fXAngle = Actor_GetAimLooking(pactor);
           }
         }
       }
     } else {
       TESObjectWEAP *weapon = arLaunchData.FromWeapon_pObject;
-      NiAVObject *node =
+      NiAVObject *pfireObject =
           weapon ? TESObjectWEAP_GetFireNode(weapon,
                                  arLaunchData.pShooter->Virtuals()->getCurrent3D(
                                      arLaunchData.pShooter),
                                  0, false)
                  : 0;
-      if (node) {
+      if (pfireObject) {
         float unused;
-        NiMatrix3_ToEulerAnglesZXY(&node->rotate, arLaunchData.fZAngle, arLaunchData.fXAngle,
+        NiMatrix3_ToEulerAnglesZXY(&pfireObject->rotate, arLaunchData.fZAngle, arLaunchData.fXAngle,
                       unused);
-        arLaunchData.Origin = node->translate;
+        arLaunchData.Origin = pfireObject->translate;
       } else {
         arLaunchData.fXAngle = arLaunchData.pShooter->data_Angle.x;
         arLaunchData.fZAngle = arLaunchData.pShooter->data_Angle.z;
@@ -1246,15 +1246,15 @@ void Projectile::UpdateInInventory()
         if (sptarget)
         {
             // 0x41 is the form type of an actor reference.
-            Actor* pActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(sptarget.m_pObject) : 0;
-            if (pActor)
+            Actor* pactorTarget = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(sptarget.m_pObject) : 0;
+            if (pactorTarget)
             {
-                AIProcess* pproc = pActor->pCurrentProcess;
+                AIProcess* pproc = pactorTarget->pCurrentProcess;
                 if (pproc)
                 {
                     pproc->SetPlantedExplosive(true);
-                    pproc->ProcessGreet(pActor, (DIALOGUE_TYPE)DT_COMBAT, (DIALOGUE_SUBTYPE)DST_COMBAT_AVOID_THREAT, pActor, 0, false, false, false, false);
-                    pproc->SetupSpecialIdle(*pActor, (DEFAULT_OBJECT)DO_ACTION_ACTIVATE, 0, true, 0);
+                    pproc->ProcessGreet(pactorTarget, (DIALOGUE_TYPE)DT_COMBAT, (DIALOGUE_SUBTYPE)DST_COMBAT_AVOID_THREAT, pactorTarget, 0, false, false, false, false);
+                    pproc->SetupSpecialIdle(*pactorTarget, (DEFAULT_OBJECT)DO_ACTION_ACTIVATE, 0, true, 0);
                 }
             }
         }
@@ -1423,16 +1423,16 @@ float Projectile::GetDistanceDamageMult(TESObjectREFR *apTarget) const {
   if (WeaponSource.pObject) {
     NiPointer<TESObjectREFR> spshooter;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hShooter, spshooter);
-    Actor *shooter = 0;
+    Actor *pshooterActor = 0;
     if (spshooter && spshooter->cFormType == ACHR_ID)
-      shooter = static_cast<Actor *>(spshooter.m_pObject);
+      pshooterActor = static_cast<Actor *>(spshooter.m_pObject);
     float distance = fDistanceMoved;
     if (apTarget && GetCheckImpactDistance()) {
       float ffullDamage = 0;
-      if (shooter)
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kEntryPoint_ProjectileDistanceDamage, shooter, &WeaponSource, &ffullDamage);
-      if (!shooter || ffullDamage != 1.0f) {
-        float targetDistance = FLT_MAX, nearest = FLT_MAX;
+      if (pshooterActor)
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kEntryPoint_ProjectileDistanceDamage, pshooterActor, &WeaponSource, &ffullDamage);
+      if (!pshooterActor || ffullDamage != 1.0f) {
+        float ftargetImpact = FLT_MAX, nearest = FLT_MAX;
         for (const ImpactData &impact : ImpactsA) {
           NiPointer<TESObjectREFR> spimpactRef;
           BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(impact.hCollidee, spimpactRef);
@@ -1441,16 +1441,16 @@ float Projectile::GetDistanceDamageMult(TESObjectREFR *apTarget) const {
           delta.y = impact.kLocation.y - data.Location.y;
           delta.z = impact.kLocation.z - data.Location.z;
           float length = delta.Length();
-          if (spimpactRef == apTarget && length < targetDistance)
-            targetDistance = length;
+          if (spimpactRef == apTarget && length < ftargetImpact)
+            ftargetImpact = length;
           if (length < nearest)
             nearest = length;
         }
-        if (targetDistance < FLT_MAX && nearest < targetDistance)
+        if (ftargetImpact < FLT_MAX && nearest < ftargetImpact)
           distance = FLT_MAX;
       }
     }
-    result = CombatFormulas::CalcWeaponRangeDamageMult(shooter, WeaponSource, distance);
+    result = CombatFormulas::CalcWeaponRangeDamageMult(pshooterActor, WeaponSource, distance);
   }
   return result;
 }
@@ -1681,17 +1681,17 @@ void Projectile::GetDesiredTargetWorldLoc(Actor* apCaster, NiPoint3& arLocation)
     arLocation = NiPoint3_ZERO;
     if (spref && apCaster)
     {
-        Actor* pTarget = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : 0;
-        if (pTarget)
+        Actor* pactor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : 0;
+        if (pactor)
         {
-            ACTOR_LOS_LOCATION eLocation = apCaster->RequestLOSLocation(pTarget, DETECTION_PRIORITY_HIGH);
-            arLocation = pTarget->CalculateLOSLocation(eLocation);
+            ACTOR_LOS_LOCATION elosLoc = apCaster->RequestLOSLocation(pactor, DETECTION_PRIORITY_HIGH);
+            arLocation = pactor->CalculateLOSLocation(elosLoc);
         }
     }
     if (arLocation == NiPoint3_ZERO && spref)
     {
-        NiAVObject* p3D = spref->Get3D();
-        arLocation = p3D ? p3D->m_kWorldBound.m_kCenter : spref->data.Location;
+        NiAVObject* p3d = spref->Get3D();
+        arLocation = p3d ? p3d->m_kWorldBound.m_kCenter : spref->data.Location;
     }
 }
 }   // namespace ns_Projectile_GetDesiredTargetWorldLoc
@@ -1906,9 +1906,9 @@ protected:
 
 // src: PC_PDB_2019 0x140fd64d0
 Explosion *Projectile::CheckExplosion(float afDelta) {
-    Explosion *pResult = 0;
-    TESObjectCELL *pCell = pParentCell;
-    if (pCell && pExplosion && !Flag(9)) {
+    Explosion *pspawnedExplosion = 0;
+    TESObjectCELL *pcell = pParentCell;
+    if (pcell && pExplosion && !Flag(9)) {
         bool bExplode = true;
         if (!Flag(30)) {
             BGSProjectile *base = reinterpret_cast<BGSProjectile*>(data.pObjectReference);
@@ -1942,7 +1942,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
         }
         if (bExplode) {
             NiPoint3 location = this->data.Location;
-            NiMatrix3 &rot = Get3D() ? reinterpret_cast<NiAVObject *>(Get3D())->m_kWorld_m_Rotate : NiMatrix3_IDENTITY;
+            NiMatrix3 &rotation = Get3D() ? reinterpret_cast<NiAVObject *>(Get3D())->m_kWorld_m_Rotate : NiMatrix3_IDENTITY;
             Projectile_FindBlastNodes(this, reinterpret_cast<NiAVObject *>(Get3D()), location);
             NiPointer<TESObjectREFR> spshooter;
             ObjectHandle shooter = hShooter;
@@ -1965,7 +1965,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
             data.pCaster = 0;
             data.fScale = 1.0f;
             data.pExplodedRef = target;
-            data.pCell = pCell;
+            data.pCell = pcell;
             if (Flag(13) && ImpactsA.iSize) {
                 data.Origin = ImpactsA.pBuffer[0].kLocation;
                 data.Origin.x += ImpactsA.pBuffer[0].kNormal.x;
@@ -1974,9 +1974,9 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
             } else {
                 data.Origin = location;
             }
-            CopyRow(data.Rotation.m_pEntry[0], rot.m_pEntry[0]);
-            CopyRow(data.Rotation.m_pEntry[1], rot.m_pEntry[1]);
-            CopyRow(data.Rotation.m_pEntry[2], rot.m_pEntry[2]);
+            CopyRow(data.Rotation.m_pEntry[0], rotation.m_pEntry[0]);
+            CopyRow(data.Rotation.m_pEntry[1], rotation.m_pEntry[1]);
+            CopyRow(data.Rotation.m_pEntry[2], rotation.m_pEntry[2]);
             data.pSpell = pSpell;
             data.fScale = scale;
             data.pEffect = pSpell ? MagicItem_GetCostliestEffect(pSpell, MagicSystem::DELIVERY_COUNT, true) : 0;
@@ -1991,8 +1991,8 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                     data.pOwnerRef = static_cast<Actor *>(spshooter.p);
                 }
             }
-            pResult = Explosion_SpawnExplosion(data);
-            if (pResult) {
+            pspawnedExplosion = Explosion_SpawnExplosion(data);
+            if (pspawnedExplosion) {
                 TESObjectREFR *resolved = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hDesiredTarget, resolved);
                 NiPointer<TESObjectREFR> sptarget(resolved);
@@ -2003,10 +2003,10 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                     n.x = ImpactsA.pBuffer[0].kNormal.x;
                     n.y = ImpactsA.pBuffer[0].kNormal.y;
                     n.z = ImpactsA.pBuffer[0].kNormal.z;
-                    pResult->ClosestPointNormal = n;
+                    pspawnedExplosion->ClosestPointNormal = n;
                 }
                 if (WeaponSource.pObject)
-                    BGSObjectInstance_operator_assign(&pResult->weaponSource, WeaponSource);
+                    BGSObjectInstance_operator_assign(&pspawnedExplosion->weaponSource, WeaponSource);
             }
             if (Flag(15)) {
                 if (BSTSingletonSDMBase_pinstanceS_VATS->mode == 1)
@@ -2050,7 +2050,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
             }
         }
     }
-    return pResult;
+    return pspawnedExplosion;
 }
 }   // namespace ns_Projectile_CheckExplosion
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

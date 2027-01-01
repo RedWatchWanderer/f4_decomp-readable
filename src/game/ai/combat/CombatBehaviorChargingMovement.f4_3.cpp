@@ -418,8 +418,8 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
 {
     if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavMesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
     {
-        CombatPathingRequest* pRequest = this->pSearch->spRequest;
-        if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))
+        CombatPathingRequest* prequest = this->pSearch->spRequest;
+        if (!(prequest->IsGoalRadiusLimited() && (prequest->ucGoalLocationFlags & 2) > 0))
         {
             NavmeshArena navmeshArray;
             BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(navmeshArray);
@@ -434,7 +434,7 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
                         continue;
                     if (pNavmesh == apNode->NodeData.pNavMesh && i == apNode->NodeData.usTriangle)
                         continue;
-                    if (!CheckTraversal(*pRequest, rTriangle.ucTraversalFlags))
+                    if (!CheckTraversal(*prequest, rTriangle.ucTraversalFlags))
                         continue;
                     // Q14: the vertex array read through the smart pointer, the triangle through the raw pointer (decides the index register)
                     const BSNavmeshVertex* pVertices = &sp->Vertices[0];
@@ -448,13 +448,13 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
                     kCenter += pVertices[rCenterTriangle.Vertices[2]].Location;
                     kCenter *= 0.333333f;
                     triangleLocation.Location = kCenter;
-                    if (pRequest->IsGoalRadiusLimited())
+                    if (prequest->IsGoalRadiusLimited())
                     {
-                        const NiPoint3 kDelta = kCenter - pRequest->GoalLocation;
+                        const NiPoint3 kDelta = kCenter - prequest->GoalLocation;
                         if (kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z >= fCombatPathingTunnelHavokSearchDistance_uValue_str * fCombatPathingTunnelHavokSearchDistance_uValue_str)
                             continue;
                     }
-                    if (pRequest->pSearchArea && !pRequest->pSearchArea->CheckLocation(kCenter, pRequest->fActorRadius))
+                    if (prequest->pSearchArea && !prequest->pSearchArea->CheckLocation(kCenter, prequest->fActorRadius))
                         continue;
                     // Q14: the flags set through an inline setter on the temporary (store order of the node fields)
                     arConnectionArray.Add(CombatNavmeshSearchNode(pNavmesh, i, kCenter).SetFlags(this->pSearch->spRequest->IsPreferredLocation(triangleLocation.Location)), BSFastNavmeshEdgeHandle());
@@ -872,8 +872,8 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
 {
     if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavMesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
     {
-        CombatPathingRequest* pRequest = this->pSearch->spRequest;
-        if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))
+        CombatPathingRequest* prequest = this->pSearch->spRequest;
+        if (!(prequest->IsGoalRadiusLimited() && (prequest->ucGoalLocationFlags & 2) > 0))
         {
             NavmeshArena navmeshArray;
             BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(navmeshArray);
@@ -890,7 +890,7 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
                         continue;
                     if (pNavmesh == apNode->NodeData.pNavMesh && idx.v == apNode->NodeData.usTriangle)
                         continue;
-                    if (!CheckTraversal(*pRequest, rTriangle.ucTraversalFlags))
+                    if (!CheckTraversal(*prequest, rTriangle.ucTraversalFlags))
                         continue;
                     const BSNavmeshVertex* pVertices = &pNavmesh->Vertices[0];
                     const BSNavmeshTriangle& rCenterTriangle = pNavmesh->Triangles[idx.v];
@@ -902,13 +902,13 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
                     kCenter += pVertices[rCenterTriangle.Vertices[2]].Location;
                     kCenter *= 0.333333f;
                     triangleLocation.Location = kCenter;
-                    if (pRequest->IsGoalRadiusLimited())
+                    if (prequest->IsGoalRadiusLimited())
                     {
-                        const NiPoint3 kDelta = kCenter - pRequest->GoalLocation;
+                        const NiPoint3 kDelta = kCenter - prequest->GoalLocation;
                         if (kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z >= fCombatPathingTunnelHavokSearchDistance_uValue_str * fCombatPathingTunnelHavokSearchDistance_uValue_str)
                             continue;
                     }
-                    if (pRequest->pSearchArea && !pRequest->pSearchArea->CheckLocation(kCenter, pRequest->fActorRadius))
+                    if (prequest->pSearchArea && !prequest->pSearchArea->CheckLocation(kCenter, prequest->fActorRadius))
                         continue;
                     arConnectionArray.Add(CombatNavmeshSearchNode(pNavmesh, idx.v, kCenter).SetFlags(this->pSearch->spRequest->IsPreferredLocation(triangleLocation.Location)), BSFastNavmeshEdgeHandle());
                 }

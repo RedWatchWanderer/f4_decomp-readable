@@ -552,10 +552,10 @@ void SPECIALMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         break;
     case 1:
         if (params.ArgCount == 2 && params.pArgs[0].IsInt() && params.pArgs[1].IsInt()) {
-            const ActorValueInfo& info = UIUtils::GetSPECIALActorValueInfo(params.pArgs[0].GetInt() - 1);
+            const ActorValueInfo& rinfo = UIUtils::GetSPECIALActorValueInfo(params.pArgs[0].GetInt() - 1);
             ActorValueOwner& owner = pPlayer_2->actorValues;
             int change = params.pArgs[1].GetInt();
-            owner.SetBaseActorValue(info, owner.GetBaseActorValue(info) + static_cast<float>(change));
+            owner.SetBaseActorValue(rinfo, owner.GetBaseActorValue(rinfo) + static_cast<float>(change));
         }
         UpdateMenu();
         break;
@@ -1497,15 +1497,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_SPECIALMenuEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_SPECIALMenuEvent
 

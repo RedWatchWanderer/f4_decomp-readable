@@ -1210,8 +1210,8 @@ namespace
         BSFaceGenAnimationData* pFaceData = AIProcess_GetFaceAnimationData(arActor.pCurrentProcess, arActor);
         if (pFaceData && pFaceData->bDead)
             pFaceData->SetDead(false, false);
-        bhkCharacterController* pController = Actor_GetCharController(&arActor);
-        if (pController && arActor.m_uFlags.GetBit(18))
+        bhkCharacterController* pcon = Actor_GetCharController(&arActor);
+        if (pcon && arActor.m_uFlags.GetBit(18))
         {
             TESObjectCELL* pcell = arActor.pParentCell;
             bhkWorld* pphysicsWorld = pcell ? pcell->GetbhkWorld() : 0;
@@ -1223,7 +1223,7 @@ namespace
             castFrom.z += Actor_GetHeight(&arActor) * 0.5f;
             if (Actor_IsPointSubmergedMoreThan(&arActor, castTo, pcell, 0.875f))
                 iGetUpType = 2;
-            else if (pphysicsWorld && pphysicsWorld->spWorldNP && pController->GetShape())
+            else if (pphysicsWorld && pphysicsWorld->spWorldNP && pcon->GetShape())
             {
                 hknpAllHitsCollector collector;
                 hkVector4f start;
@@ -1231,9 +1231,9 @@ namespace
                 hkVector4f end;
                 SetHavokPoint(end, castTo);
                 hknpShapeCastQuery query;
-                query.m_shape = pController->GetShape();
+                query.m_shape = pcon->GetShape();
                 query.m_ray.setEndPoints(start, end, hkSimdFloat32(1.0f));
-                query.m_filterData.m_collisionFilterInfo = pController->GetCollisionFilterInfo().uiFilter;
+                query.m_filterData.m_collisionFilterInfo = pcon->GetCollisionFilterInfo().uiFilter;
                 query.m_filter = pphysicsWorld->spWorldNP->getCollisionFilter();
                 {
                     bhkWorldLock worldLock(pphysicsWorld, bhkWorldLock::kRead);
@@ -1241,35 +1241,35 @@ namespace
                     pphysicsWorld->spWorldNP->castShape(query, rot, &collector, 0);
                 }
                 NiPoint3 groundPos;
-                bool bFoundGoodPos = false;
+                bool bcanStand = false;
                 // Q14: the hit walk nested under the hit test
                 if (collector.m_hits.getSize() != 0)
                 {
                     collector.sortHits();
-                    for (int iHit = 0; iHit < collector.m_hits.getSize();  ++iHit )
+                    for (int i = 0; i < collector.m_hits.getSize();  ++i )
                     {
-                        if (bFoundGoodPos)
+                        if (bcanStand)
                             break;
-                        COL_LAYER eLayer = static_cast<COL_LAYER>(collector.m_hits[iHit].m_hitBodyInfo.m_shapeCollisionFilterInfo & 0x7f);
+                        COL_LAYER eLayer = static_cast<COL_LAYER>(collector.m_hits[i].m_hitBodyInfo.m_shapeCollisionFilterInfo & 0x7f);
                         bhkCharacterController::CheckGoodType checkGoodType;
-                        bFoundGoodPos = bhkCharacterController::CheckLayerForGoodPos(eLayer, checkGoodType);
-                        if (bFoundGoodPos)
+                        bcanStand = bhkCharacterController::CheckLayerForGoodPos(eLayer, checkGoodType);
+                        if (bcanStand)
                         {
-                            float fx = collector.m_hits[iHit].m_position.getComponent(0).getReal();
+                            float fx = collector.m_hits[i].m_position.getComponent(0).getReal();
                             groundPos.x = fx * fHk2BSScaleSC_AIProcess_MiddleHigh;
-                            float fy = collector.m_hits[iHit].m_position.getComponent(1).getReal();
+                            float fy = collector.m_hits[i].m_position.getComponent(1).getReal();
                             groundPos.y = fy * fHk2BSScaleSC_AIProcess_MiddleHigh;
-                            float fz = collector.m_hits[iHit].m_position.getComponent(2).getReal();
+                            float fz = collector.m_hits[i].m_position.getComponent(2).getReal();
                             groundPos.z = fz * fHk2BSScaleSC_AIProcess_MiddleHigh;
                         }
                     }
                 }
-                if (!bFoundGoodPos || Actor_IsPointSubmergedMoreThan(&arActor, groundPos, pcell, 0.875f))
+                if (!bcanStand || Actor_IsPointSubmergedMoreThan(&arActor, groundPos, pcell, 0.875f))
                     iGetUpType = 2;
             }
         }
-        if (pController)
-            pController->fFallStartHeight = 0.0f;
+        if (pcon)
+            pcon->fFallStartHeight = 0.0f;
         if (abUsingGraphRagdoll)
         {
             arActor.IAnimationGraphManagerHolder_SetGraphVariable_int(FixedStrings_strGetUpType, iGetUpType);

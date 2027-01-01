@@ -24,11 +24,11 @@ void BSOverdrive_XAPO::Process(unsigned auiInputParamCount, const XAPO_PROCESS_B
                                int abIsEnabled) {
   if (!abIsEnabled || !auiInputParamCount || !apInputParams || apInputParams->BufferFlags != XAPO_BUFFER_VALID)
     return;
-  float *sample = apInputParams->pBuffer;
-  unsigned count = apInputParams->ValidFrameCount * uiChannelCount;
-  for (unsigned i = 0; i < count; ++i, ++sample) {
-    float &current = *sample;
-    float x = *sample; x *= fInputGain;
+  float *pdata = apInputParams->pBuffer;
+  unsigned uisampleCount = apInputParams->ValidFrameCount * uiChannelCount;
+  for (unsigned ui = 0; ui < uisampleCount; ++ui, ++pdata) {
+    float &current = *pdata;
+    float x = *pdata; x *= fInputGain;
     float magnitude = fabsf(x);
     float y;
     if (magnitude < fLowThreshold) {

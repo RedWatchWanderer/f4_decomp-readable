@@ -481,7 +481,7 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
                 IsDialogueTimerFinished(CombatBlackboard_GetValue_AITimer(
                     &BSTSingletonSDMBase_pinstanceS_CombatManager->GetBlackboard(), timerBuffer, *topicData->pTimerKey)))
             {
-                const float distanceMult = topicData && topicData->pDistanceMultSetting ? topicData->pDistanceMultSetting->uValue.f : 1.0f;
+                const float fdistanceMult = topicData && topicData->pDistanceMultSetting ? topicData->pDistanceMultSetting->uValue.f : 1.0f;
                 const BGSSoundOutput* poutputModel = static_cast<BGSSoundOutput*>(
                     BGSDefaultObjectManager::QInstance().defaultObjects[BGSDefaultObjectManager::kDialogueSoundOutput]);
                 const float baseDistance = poutputModel && poutputModel->pAttenuation
@@ -489,7 +489,7 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
                     : FLT_MAX;
                 const float distanceSquared = CombatUtilities::CalculateDistanceSquared(speaker, BSAudioManager_GetListenerPosition(BSAudioManager_QInstance()));
                 BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-                const float maxDistance = baseDistance * distanceMult;
+                const float maxDistance = baseDistance * fdistanceMult;
 
                 result = distanceSquared > maxDistance * maxDistance
                     ? nullptr

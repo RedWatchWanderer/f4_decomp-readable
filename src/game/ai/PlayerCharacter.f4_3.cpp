@@ -894,14 +894,14 @@ void PlayerCharacter::SwitchBehaviorGraph()
         BSTEventSource_BSMovementDataChangedEvent_RegisterSink(pMoveSrc, &kMoveSink);
     }
 
-    bool bSync = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->PlayerSwitchedBehaviorGraphs(*this);
-    if (!bSync) {
+    bool inSynchronizedAnim = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->PlayerSwitchedBehaviorGraphs(*this);
+    if (!inSynchronizedAnim) {
         if (GetActiveGraphEventSource(pDeltaSrc)) {
             BSTEventSource_BSTransformDeltaEvent_RegisterSink(pDeltaSrc, &kDeltaSink);
         }
     }
 
-    if ((!pSaveLoadGame || !pSaveLoadGame->IsX()) && !bSync) {
+    if ((!pSaveLoadGame || !pSaveLoadGame->IsX()) && !inSynchronizedAnim) {
         BGSAnimationSystemUtils::InitializeActorInstant(*this, true);
     }
 

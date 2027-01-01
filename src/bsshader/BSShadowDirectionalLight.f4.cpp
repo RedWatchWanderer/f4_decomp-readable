@@ -414,24 +414,24 @@ void BSShadowDirectionalLight::BSShadowDirectionalLight_AccumulateFromLists(BSCu
         if (CullingJob_QBatchEnabled()) {
             CullingJob_BeginBatch();
             aFullCuller->CullingJob_AddGroupToBatch(true, false, 0, 0, 0);
-            for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
-                BSShaderAccumulator_ClearDebugStats(lShadowMapData_pBuffer[i].spAccumulator);
-                BSGeometryListCullingProcess* data = lShadowMapData_pBuffer[i].pCullingProcess;
-                aFullCuller->CullingJob_AddGroupToBatch(false, true, lShadowMapData_pBuffer[i].spAccumulator, lShadowMapData_pBuffer[i].spCamera, data->bCustomCullPlanes ? data->kCustomCullPlanes : 0);
+            for (uint32_t isplit = 0; isplit < uiShadowMapCount; ++isplit) {
+                BSShaderAccumulator_ClearDebugStats(lShadowMapData_pBuffer[isplit].spAccumulator);
+                BSGeometryListCullingProcess* data = lShadowMapData_pBuffer[isplit].pCullingProcess;
+                aFullCuller->CullingJob_AddGroupToBatch(false, true, lShadowMapData_pBuffer[isplit].spAccumulator, lShadowMapData_pBuffer[isplit].spCamera, data->bCustomCullPlanes ? data->kCustomCullPlanes : 0);
             }
             CullingJob_EndBatch();
         } else {
             aFullCuller->BSCullingGroup_Process(true);
             aFullCuller->bUseExistingVis = true;
-            for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
-                BSShaderAccumulator_ClearDebugStats(lShadowMapData_pBuffer[i].spAccumulator);
-                aFullCuller->BSCullingGroup_SetCamera(lShadowMapData_pBuffer[i].spCamera);
-                lShadowMapData_pBuffer[i].spAccumulator->m_pkCamera = lShadowMapData_pBuffer[i].spCamera;
-                BSGeometryListCullingProcess* data = lShadowMapData_pBuffer[i].pCullingProcess;
+            for (uint32_t isplit = 0; isplit < uiShadowMapCount; ++isplit) {
+                BSShaderAccumulator_ClearDebugStats(lShadowMapData_pBuffer[isplit].spAccumulator);
+                aFullCuller->BSCullingGroup_SetCamera(lShadowMapData_pBuffer[isplit].spCamera);
+                lShadowMapData_pBuffer[isplit].spAccumulator->m_pkCamera = lShadowMapData_pBuffer[isplit].spCamera;
+                BSGeometryListCullingProcess* data = lShadowMapData_pBuffer[isplit].pCullingProcess;
                 if (data->bCustomCullPlanes)
                     aFullCuller->BSCullingGroup_SetClipPlanes(data->kCustomCullPlanes);
                 aFullCuller->BSCullingGroup_Process(false);
-                aFullCuller->BSCullingGroup_AccumulatePasses(lShadowMapData_pBuffer[i].spAccumulator);
+                aFullCuller->BSCullingGroup_AccumulatePasses(lShadowMapData_pBuffer[isplit].spAccumulator);
             }
             aFullCuller->bUseExistingVis = false;
         }

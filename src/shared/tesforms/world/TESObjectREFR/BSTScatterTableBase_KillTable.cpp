@@ -382,18 +382,18 @@ public:
 template <class TTraits>
 void BSTScatterTableBase<TTraits>::KillTable(lambda_d477fbafef1d7201ec510220a167b427& aFunctor, bool abFreeMemory)
 {
-    EntryType* pEntry = pTable;
-    if (pEntry)
+    EntryType* pentry = pTable;
+    if (pentry)
     {
         unsigned int uisize = this->uiSize;
         while (uisize--)
         {
-            if (pEntry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(pEntry->QKey(), pEntry->QValue());
-                pEntry->~EntryType();
+                aFunctor(pentry->QKey(), pentry->QValue());
+                pentry->~EntryType();
             }
-            ++pEntry;
+            ++pentry;
         }
         if (abFreeMemory)
         {

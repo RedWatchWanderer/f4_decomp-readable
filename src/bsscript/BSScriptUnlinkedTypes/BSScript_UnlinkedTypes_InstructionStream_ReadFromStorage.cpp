@@ -378,9 +378,9 @@ namespace BSScript
                 }
 
                 ByteCode::Opcode eOpcode = static_cast<ByteCode::Opcode>(ucopcode);
-                const ByteCode::OpcodeInfo& rInfo = BSScript_ByteCode_kInstructionDefsC[ucopcode];
-                if (ucByteCodeMajorVersion < rInfo.ucMajorVersion ||
-                    (ucByteCodeMajorVersion == rInfo.ucMajorVersion && ucByteCodeMinorVersion < rInfo.ucMinorVersion))
+                const ByteCode::OpcodeInfo& kdefinition = BSScript_ByteCode_kInstructionDefsC[ucopcode];
+                if (ucByteCodeMajorVersion < kdefinition.ucMajorVersion ||
+                    (ucByteCodeMajorVersion == kdefinition.ucMajorVersion && ucByteCodeMinorVersion < kdefinition.ucMinorVersion))
                 {
                     Internal::PostLambdaError(arErrorLogger, BSScript_Internal_CachedErrorMessageImpl_lambda_3f09d96f_vftable, OpcodeLambda(ucopcode), asFilename, ErrorLogger::ERR_ERROR);
                     bSuccess = false;
@@ -389,15 +389,15 @@ namespace BSScript
                 {
                     unsigned int uicurArg = 0;
                     unsigned int uivarArgsLeft = 0;
-                    size_t uiArgLen = strlen(rInfo.sArgTypes);
+                    size_t uiargsLength = strlen(kdefinition.sArgTypes);
                     InstructionBuilder instruction(this, eOpcode);
 
-                    while (bSuccess && uicurArg < uiArgLen)
+                    while (bSuccess && uicurArg < uiargsLength)
                     {
                         __declspec(align(8)) ByteCode::Argument newArg(BSScript_ByteCode_Argument_NoneArgument);
                         if (!newArg.ReadFromStorage(aStringTable, aInput))
                         {
-                            Internal::PostLambdaError(arErrorLogger, BSScript_Internal_CachedErrorMessageImpl_lambda_3e02586c_vftable, ReadArgErrorLambda(uicurArg, uicurInst, rInfo), asFilename, ErrorLogger::ERR_ERROR);
+                            Internal::PostLambdaError(arErrorLogger, BSScript_Internal_CachedErrorMessageImpl_lambda_3e02586c_vftable, ReadArgErrorLambda(uicurArg, uicurInst, kdefinition), asFilename, ErrorLogger::ERR_ERROR);
                             instruction.Invalidate();
                             bSuccess = false;
                         }
@@ -407,7 +407,7 @@ namespace BSScript
                             bool bTypeError = false;
                             bool bAddArg = true;
 
-                            switch (rInfo.sArgTypes[uicurArg])
+                            switch (kdefinition.sArgTypes[uicurArg])
                             {
                             case 'S':
                                 if (newArg.kType != ByteCode::Argument::kType_Identifier)
@@ -518,7 +518,7 @@ namespace BSScript
 
                             if (bTypeError)
                             {
-                                Internal::PostLambdaError(arErrorLogger, BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_vftable, ExpectedTypeLambda(uicurArg, rInfo, stypeStr), asFilename, ErrorLogger::ERR_ERROR);
+                                Internal::PostLambdaError(arErrorLogger, BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_vftable, ExpectedTypeLambda(uicurArg, kdefinition, stypeStr), asFilename, ErrorLogger::ERR_ERROR);
                                 instruction.Invalidate();
                                 bSuccess = false;
                             }

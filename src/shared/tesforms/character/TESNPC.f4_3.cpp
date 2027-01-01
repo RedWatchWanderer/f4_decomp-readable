@@ -436,19 +436,19 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     if (target && activator && At<void*>(activator, 0x300) && (Actor_IsSneaking(activator) || Actor_CanBeActivated(target)) &&
         !Bit(At<uint32_t>(target, 0x440), 3)) {
 
-    AIProcess* process = At<AIProcess*>(target, 0x300);
-    if (!process) return false;
-    if (process->GetCommandingActor().iBits != 0 && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) return false;
-    if (At<uint32_t>(target, 0x378) == 0 && AIProcess_GetFadeState(process) != ::AIProcess::FADE_NORMAL) return false;
+    AIProcess* pprocess = At<AIProcess*>(target, 0x300);
+    if (!pprocess) return false;
+    if (pprocess->GetCommandingActor().iBits != 0 && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) return false;
+    if (At<uint32_t>(target, 0x378) == 0 && AIProcess_GetFadeState(pprocess) != ::AIProcess::FADE_NORMAL) return false;
     TESPackage* activatorPackage = AIProcess_GetPackageThatIsRunning_2(At<void*>(activator, 0x300));
-    TESPackage* potherpackage = AIProcess_GetPackageThatIsRunning_2(process);
+    TESPackage* potherpackage = AIProcess_GetPackageThatIsRunning_2(pprocess);
     if (activator == TESObjectREFR::pPlayerRefr && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) {
         AIProcess_SetDefaultHeadTrackTarget(At<void*>(activator, 0x300), activator, target);
-        AIProcess_SetPlayerActivated(process, true);
+        AIProcess_SetPlayerActivated(pprocess, true);
     }
     if (target == pPlayer && (At<uint8_t>(pPlayer, 0xdfc) & 8)) {
         if (Bit(At<uint32_t>(target, 0x2d0), 30) && Actor_IsAlarmed(target)) {
-            AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
+            AIProcess_SetLastTimeProcessed(pprocess, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
         }
         return false;
     }
@@ -456,33 +456,33 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         if (LifeState(target) == 3) return false;
         if (Bit(At<uint32_t>(target, 0x2d0), 31)) return false;
         if (Actor_IsFleeing(target) && !Bit(At<uint32_t>(target, 0x43c), 1)) {
-            void* owner = At<void*>(target, 0x328);
-            if (!owner) return false;
-            if (!CombatController_IsActoraCombatTarget(owner, pPlayer)) return false;
+            void* pcombat = At<void*>(target, 0x328);
+            if (!pcombat) return false;
+            if (!CombatController_IsActoraCombatTarget(pcombat, pPlayer)) return false;
         }
     }
 
-    void* furniture = ExtraDataList_GetPackageExtra(At<void*>(activator, 0x100));
-    if (activator != pPlayer && furniture && At<uint8_t>(furniture, 0x24) == 0xf) {
+    void* peditorpack = ExtraDataList_GetPackageExtra(At<void*>(activator, 0x100));
+    if (activator != pPlayer && peditorpack && At<uint8_t>(peditorpack, 0x24) == 0xf) {
         void* actExtra = At<void*>(activator, 0x100);
         uint32_t slot;
-        ExtraDataList_SetPackageExtra(actExtra, furniture, 4, ExtraDataList_GetPackageExtraTarget(At<void*>(target, 0x100), &slot), true,
+        ExtraDataList_SetPackageExtra(actExtra, peditorpack, 4, ExtraDataList_GetPackageExtraTarget(At<void*>(target, 0x100), &slot), true,
                       true, false);
-        if (TESPackage_GetOncePerDay(furniture)) Actor_SetRunOnceExtraPackage(activator, furniture, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
-        AIProcess_PackageDone(At<void*>(target, 0x300), activator, furniture);
+        if (TESPackage_GetOncePerDay(peditorpack)) Actor_SetRunOnceExtraPackage(activator, peditorpack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
+        AIProcess_PackageDone(At<void*>(target, 0x300), activator, peditorpack);
         VFn<void (*)(Actor*, uint32_t)>(target, 0xd)(target, 0x80000000);
     }
     if (activator != pPlayer && At<void*>(activator, 0x300)) AIProcess_SetTargetActivated(At<void*>(activator, 0x300), true);
 
     if ((VFn<bool (*)(Actor*)>(target, 0xfe)(target) && LifeState(target) != 7 && !Actor_IsKnockedOut(target)) ||
         (LifeState(target) == 7 && !Bit(At<uint32_t>(target, 0x43c), 9))) {
-        if (activator == TESObjectREFR::pPlayerRefr) AIProcess_SetPlayerActivated(process, false);
+        if (activator == TESObjectREFR::pPlayerRefr) AIProcess_SetPlayerActivated(pprocess, false);
         return true;
     }
 
     void* sub = &At<uint8_t>(target, 0x128);
-    uint32_t mood = VFn<uint32_t (*)(void*)>(sub, 0x24)(sub);
-    if (activator == pPlayer && !(mood == 0 || mood == 3 || mood == 7)) return true;
+    uint32_t esitSleepState = VFn<uint32_t (*)(void*)>(sub, 0x24)(sub);
+    if (activator == pPlayer && !(esitSleepState == 0 || esitSleepState == 3 || esitSleepState == 7)) return true;
     if (LifeState(target) == 4) return false;
 
     if (VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0) &&
@@ -500,7 +500,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         return true;
     }
 
-    void* base = Actor_GetCurrentPackage(activator);
+    void* pactionActorPackage = Actor_GetCurrentPackage(activator);
     if (At<ActorStateFlags>(target, 0x130).nLifeState != 6 &&
         At<ActorStateFlags>(target, 0x130).nLifeState != 7 &&
         !Bit(At<uint32_t>(target, 0x2d0), 31)) {
@@ -513,8 +513,8 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     }
 
     if (activator != TESObjectREFR::pPlayerRefr &&
-        !(target == TESObjectREFR::pPlayerRefr && base &&
-          (TESPackage_IsInterruptPackage(base) || At<uint8_t>(base, 0x24) == 0 || At<uint8_t>(base, 0x24) == 9))) {
+        !(target == TESObjectREFR::pPlayerRefr && pactionActorPackage &&
+          (TESPackage_IsInterruptPackage(pactionActorPackage) || At<uint8_t>(pactionActorPackage, 0x24) == 0 || At<uint8_t>(pactionActorPackage, 0x24) == 9))) {
         if (apObjecttoGet && !dynamic_cast<TESNPC*>(apObjecttoGet)) {
             RemoveItemData data(apObjecttoGet, aicount, 1, activator);
             data.PushZero();
@@ -522,7 +522,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             BGSObjectInstance objInstance;
             BGSObjectInstance_ctor_TESForm(&objInstance, apObjecttoGet, 0);
             Actor_PickpocketAlarm(activator, target, &objInstance, aicount);
-        } else if (base && At<uint8_t>(base, 0x24) == 2) {
+        } else if (pactionActorPackage && At<uint8_t>(pactionActorPackage, 0x24) == 2) {
             AIProcess_AddToProcedureIndexRunning(At<void*>(activator, 0x300), activator, 2);
         }
         return true;
@@ -547,12 +547,12 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     if (PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) == target) return true;
     if (!Actor_CanTalk(target)) return true;
 
-    void* toPlayer;
-    void* fromPlayer;
-    int topic = SelectGreetingTopic(apItemActivated, toPlayer, fromPlayer);
+    void* pgreetInfo;
+    void* pnpcgreetinfo;
+    int topic = SelectGreetingTopic(apItemActivated, pgreetInfo, pnpcgreetinfo);
 
     bool bGreeted = false;
-    if (!toPlayer) {
+    if (!pgreetInfo) {
         if (apActionRef == TESObjectREFR::pPlayerRefr &&
             (!VFn<bool (*)(Actor*)>(target, 0x4e)(target) || VFn<void* (*)(Actor*)>(target, 0x5c)(target))) {
             if (!(ActorGetTimer(pPlayer) > 0.0f) || IsPlayerTarget(target)) {
@@ -572,19 +572,19 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         if (activator == pPlayer) {
             AIProcess_SetTalkingtoPC(At<void*>(target, 0x300), true);
             if (!(AIProcess_GetAwarePlayerTimer(At<void*>(target, 0x300)) > 0.0f)) {
-                toPlayer = TESObjectREFR_GetTopicInfoForPlayerGreeting(target);
-                if (toPlayer && VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer) &&
+                pgreetInfo = TESObjectREFR_GetTopicInfoForPlayerGreeting(target);
+                if (pgreetInfo && VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer) &&
                     UsesFurniture(VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer)) &&
-                    TESTopicInfo_GetScene(toPlayer) &&
-                    TESTopicInfo_GetScene(toPlayer) != VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer))
+                    TESTopicInfo_GetScene(pgreetInfo) &&
+                    TESTopicInfo_GetScene(pgreetInfo) != VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer))
                     BGSScene_SetPlayerWalkAway(VFn<void* (*)(Actor*)>(pPlayer, 0x5c)(pPlayer), true);
             }
             DialogueItem greetDialogue;
-            bool started = false;
-            if (toPlayer && activator == pPlayer)
-                started = TESTopic_InitDialogueItem(At<void*>(toPlayer, 0x20), &greetDialogue, target, pPlayer, toPlayer, 0, 0);
+            bool bhasGreetDialogue = false;
+            if (pgreetInfo && activator == pPlayer)
+                bhasGreetDialogue = TESTopic_InitDialogueItem(At<void*>(pgreetInfo, 0x20), &greetDialogue, target, pPlayer, pgreetInfo, 0, 0);
             AIProcess_SetTalkingtoPC(At<void*>(target, 0x300), false);
-            if (started && greetDialogue.FirstResponse() && DialogueItem_NextResponse(&greetDialogue)) {
+            if (bhasGreetDialogue && greetDialogue.FirstResponse() && DialogueItem_NextResponse(&greetDialogue)) {
                 if (target == pPlayer) {
                     Actor_StartGreetingPlayer(activator, greetDialogue.pInfo, true);
                 } else {
@@ -598,9 +598,9 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                     NiPointer<TESObjectREFR> sptarget = ResolveHandle(At<AIProcess*>(target, 0x300)->GetTarget());
                     if (sptarget == pPlayer && potherpackage && potherpackage->PackData_cPackType == 0) {
                         if (potherpackage->GetIdles() && potherpackage->GetIdles()->size == 0)
-                            AIProcess_AddToProcedureIndexRunning(process, activator, 2);
+                            AIProcess_AddToProcedureIndexRunning(pprocess, activator, 2);
                         else
-                            AIProcess_AddToProcedureIndexRunning(process, target, 1);
+                            AIProcess_AddToProcedureIndexRunning(pprocess, target, 1);
                     }
                     Actor_InterruptCast(target, 0);
                     Actor_StartGreetingPlayer(target, 0, true);
@@ -619,7 +619,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     } else {
         if (topic != 0x76 && IsPlayerTarget(target) && ActorGetTimer(pPlayer) > 0.0f) {
             Actor_ForceDetect(target, pPlayer, 0, -1.0f);
-            Actor_StartGreetingPlayer(target, fromPlayer, true);
+            Actor_StartGreetingPlayer(target, pnpcgreetinfo, true);
         } else {
             VFn<void (*)(Actor*, int)>(target, 0x61)(target, 0);
             VFn<void (*)(Actor*, int)>(pPlayer, 0x61)(pPlayer, 0);
@@ -627,7 +627,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             AIProcess* proc = At<AIProcess*>(p, 0x300);
             if (!proc->ProcessGreet(p, DT_MISCELLANEOUS, topic, apItemActivated, 0, false, false, false, false)) {
                 Actor_ForceDetect(target, pPlayer, 0, -1.0f);
-                Actor_StartGreetingPlayer(target, fromPlayer, true);
+                Actor_StartGreetingPlayer(target, pnpcgreetinfo, true);
             } else {
                 At<uint8_t>(pPlayer, 0xe00) |= 0x40;
                 At<uint32_t>(pPlayer, 0xd78) = target->Actor_GetActorHandle().iBits;

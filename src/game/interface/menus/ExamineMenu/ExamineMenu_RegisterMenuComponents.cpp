@@ -729,10 +729,10 @@ void ExamineMenu::RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::
             TESObjectMISC* pMiscItem = pobj->cFormType == MISC_ID ? static_cast<TESObjectMISC*>(pobj) : 0;  // 35: the miscellaneous item form type
 
             UIUtils::PlayMenuSound(pMiscItem && pMiscItem->HasKeyword(static_cast<BGSKeyword*>(UltraLegendaryObject_DO.QForm()), 0) ? "UILegendaryUltraItem" : "UILegendaryItem");
-            BGSMessage* pMessage = BGSFeaturedItemMessage::GetFeaturedItemMessage(pobj);
-            if (pMessage && pMessage->SWFFile.QLength())
+            BGSMessage* pmessage = BGSFeaturedItemMessage::GetFeaturedItemMessage(pobj);
+            if (pmessage && pmessage->SWFFile.QLength())
             {
-                static_cast<FXExamineMenu*>(pFilterHolder.get())->ShowFeaturedItemVaultBoy(pMessage->SWFFile);
+                static_cast<FXExamineMenu*>(pFilterHolder.get())->ShowFeaturedItemVaultBoy(pmessage->SWFFile);
             }
         }
 

@@ -231,12 +231,12 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
     m_kWorldBound.m_kCenter = NiPoint3_ZERO;
     m_kWorldBound.m_iRadiusAsInt = 0;
 
-    void* pkVertex = pkData->pPositions;
+    void* ppos = pkData->pPositions;
     void* pkColor = pkData->pColors;
     while (kIter && bContinue) {
         NiPSysModifier* const& pkModifier = kIter->m_element;
         kIter = kIter->m_pkNext;
-        bContinue = pkModifier->m_bActive ? pkModifier->Update(fTime, pkData, pkVertex, 0, pkColor) : true;
+        bContinue = pkModifier->m_bActive ? pkModifier->Update(fTime, pkData, ppos, 0, pkColor) : true;
     }
 
     int iradiusasint = m_kWorldBound.m_iRadiusAsInt;

@@ -443,7 +443,7 @@ void HUDSubtitleText::UpdateDisplayObject() {
             SubtitleText_tf.SetText(subtitleEvent.OptionalValue.Get().subtitle.QString());
 
             BSGFxObject& text = SubtitleText_tf.object;
-            int maxScroll = text.GetMemberInt("maxScrollV");
+            int maxScrollV = text.GetMemberInt("maxScrollV");
             BSGFxObject textFormat(GetTextFormat(text));
             textFormat.SetMemberUInt("size", OriginalFontSize);
             text.InvokeT<Scaleform::GFx::Value>("setTextFormat", textFormat);
@@ -451,44 +451,44 @@ void HUDSubtitleText::UpdateDisplayObject() {
             text.SetMemberFloat("height", OriginalSubtitleHeight);
             text.SetMemberFloat("x", OriginalSubtitleX);
 
-            unsigned int size = OriginalFontSize;
-            float width = OriginalSubtitleWidth;
-            float x = OriginalSubtitleX;
-            while (maxScroll > 1 && size > uMidSubtitleFontSize.uValue.u) {
-                --size;
-                textFormat.SetMemberUInt("size", size);
+            unsigned int currentSize = OriginalFontSize;
+            float currentWidth = OriginalSubtitleWidth;
+            float currentX = OriginalSubtitleX;
+            while (maxScrollV > 1 && currentSize > uMidSubtitleFontSize.uValue.u) {
+                --currentSize;
+                textFormat.SetMemberUInt("size", currentSize);
                 text.InvokeT<Scaleform::GFx::Value>("setTextFormat", textFormat);
-                maxScroll = text.GetMemberInt("maxScrollV");
+                maxScrollV = text.GetMemberInt("maxScrollV");
             }
-            if (maxScroll > 1) {
+            if (maxScrollV > 1) {
                 const float centerShiftPerUnit = 0.5f;
                 do {
                     const float maxWidth = fMaxSubtitleWidth.uValue.f;
-                    if (width >= maxWidth) {
+                    if (currentWidth >= maxWidth) {
                         break;
                     }
-                    const float availableWidth = maxWidth - width;
+                    const float availableWidth = maxWidth - currentWidth;
                     float addedWidth = real_42c80000;
                     if (!(availableWidth > addedWidth)) {
                         addedWidth = availableWidth;
                     }
-                    width += addedWidth;
-                    x -= addedWidth * centerShiftPerUnit;
-                    text.SetMemberFloat("width", width);
-                    text.SetMemberFloat("x", x);
-                    maxScroll = text.GetMemberInt("maxScrollV");
-                } while (maxScroll > 1);
+                    currentWidth += addedWidth;
+                    currentX -= addedWidth * centerShiftPerUnit;
+                    text.SetMemberFloat("width", currentWidth);
+                    text.SetMemberFloat("x", currentX);
+                    maxScrollV = text.GetMemberInt("maxScrollV");
+                } while (maxScrollV > 1);
 
-                while (maxScroll > 1 && size > uMinSubtitleFontSize.uValue.u) {
-                    --size;
-                    textFormat.SetMemberUInt("size", size);
+                while (maxScrollV > 1 && currentSize > uMinSubtitleFontSize.uValue.u) {
+                    --currentSize;
+                    textFormat.SetMemberUInt("size", currentSize);
                     text.InvokeT<Scaleform::GFx::Value>("setTextFormat", textFormat);
-                    maxScroll = text.GetMemberInt("maxScrollV");
+                    maxScrollV = text.GetMemberInt("maxScrollV");
                 }
             }
 
             LongSubtitle = text.GetMemberInt("numLines") > 2;
-            WideSubtitle = width > OriginalSubtitleWidth;
+            WideSubtitle = currentWidth > OriginalSubtitleWidth;
             object.SetMemberString("VerticalAutoSize", "top");
         }
     }

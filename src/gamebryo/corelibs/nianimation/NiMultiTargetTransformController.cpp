@@ -626,19 +626,19 @@ struct NiQuatTransform
 
 void* NiMultiTargetTransformController_CreatePoseInterpolator(NiMultiTargetTransformController* aController, unsigned __int16 usIndex)
 {
-    NiAVObject* target = aController->m_ppkTargets[usIndex];
+    NiAVObject* pkTarget = aController->m_ppkTargets[usIndex];
 
     NiQuaternion kRotate;
-    NiQuaternion_FromRotation(&kRotate, &target->m_kLocal.m_Rotate);
+    NiQuaternion_FromRotation(&kRotate, &pkTarget->m_kLocal.m_Rotate);
 
-    float x = target->m_kLocal.m_Translate.x;
-    float y = target->m_kLocal.m_Translate.y;
-    float z = target->m_kLocal.m_Translate.z;
+    float x = pkTarget->m_kLocal.m_Translate.x;
+    float y = pkTarget->m_kLocal.m_Translate.y;
+    float z = pkTarget->m_kLocal.m_Translate.z;
     float w = kRotate.m_fW;
     float rx = kRotate.m_fX;
     float ry = kRotate.m_fY;
     float rz = kRotate.m_fZ;
-    float scale = target->m_kLocal.m_fScale;
+    float scale = pkTarget->m_kLocal.m_fScale;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1004,7 +1004,7 @@ void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_
     uint16_t oldSize = capacity;
     if (oldSize < newSize)
     {
-        void** oldData = m_ppkTargets;
+        void** poldTargets = m_ppkTargets;
         if (m_pkBlendInterps)
         {
             uint32_t count = ((uint32_t*)m_pkBlendInterps)[-2];
@@ -1016,8 +1016,8 @@ void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_
         m_pkBlendInterps = 0;
         m_ppkTargets = 0;
         NiMultiTargetTransformController_AllocateStorage(newSize);
-        memcpy(m_ppkTargets, oldData, (size_t)oldSize << 3);
-        NiFree(oldData);
+        memcpy(m_ppkTargets, poldTargets, (size_t)oldSize << 3);
+        NiFree(poldTargets);
     }
 }
 

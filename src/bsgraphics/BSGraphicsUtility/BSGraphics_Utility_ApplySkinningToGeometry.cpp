@@ -344,9 +344,9 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
   BSDynamicTriShape *pdtrishape =
       apTriShape->IsDynamicTriShape();
   unsigned vertexStride = (unsigned)(apTriShape->GetVertexDesc() << 2) & 60;
-  unsigned positionStride = vertexStride;
+  unsigned uiposstride = vertexStride;
   if (pdtrishape)
-    positionStride =
+    uiposstride =
         static_cast<unsigned>((apTriShape->vertexDesc & 0xf0) >> 2);
   TriShapeDataAccess *acquired =
       apTriShapeDataAccess ? apTriShapeDataAccess
@@ -362,26 +362,26 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
   const unsigned char *pnormals = ppositions + normalOffset;
   CalculateBoneMatrices(*apTriShape);
   const float *pfBoneMatrices = pskin->pvBoneMatrices;
-  unsigned numBones = pskin->BoneTransA_iSize;
+  unsigned uinumbones = pskin->BoneTransA_iSize;
   ScrapHeap *pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
-  XMMATRIX *boneTransforms = static_cast<XMMATRIX *>(
-      pscrapheap->Allocate(sizeof(XMMATRIX) * numBones, 8));
-  for (unsigned i = 0; i < numBones; ++i) {
-    XMMATRIX kbonetransf;
-    kbonetransf.r[0] = _mm_load_ps(pfBoneMatrices + i * 12);
-    kbonetransf.r[1] = _mm_load_ps(pfBoneMatrices + i * 12 + 4);
-    kbonetransf.r[2] = _mm_load_ps(pfBoneMatrices + i * 12 + 8);
-    kbonetransf.r[3] = x0y0z0w1C_BSGraphicsUtility;
-    kbonetransf = XMMatrixTranspose(kbonetransf);
+  XMMATRIX *xmbonexforms = static_cast<XMMATRIX *>(
+      pscrapheap->Allocate(sizeof(XMMATRIX) * uinumbones, 8));
+  for (unsigned i = 0; i < uinumbones; ++i) {
+    XMMATRIX xmBoneXformTransposed;
+    xmBoneXformTransposed.r[0] = _mm_load_ps(pfBoneMatrices + i * 12);
+    xmBoneXformTransposed.r[1] = _mm_load_ps(pfBoneMatrices + i * 12 + 4);
+    xmBoneXformTransposed.r[2] = _mm_load_ps(pfBoneMatrices + i * 12 + 8);
+    xmBoneXformTransposed.r[3] = x0y0z0w1C_BSGraphicsUtility;
+    xmBoneXformTransposed = XMMatrixTranspose(xmBoneXformTransposed);
     XMVECTOR xmposadj = XMLoadFloat3(&apTriShape->worldTranslate);
-    XMMATRIX offset =
+    XMMATRIX xmmatadj =
         XMMatrixTranslationFromVector(_mm_sub_ps(_mm_setzero_ps(), xmposadj));
-    boneTransforms[i] = XMMatrixMultiplyTranspose(kbonetransf, offset);
+    xmbonexforms[i] = XMMatrixMultiplyTranspose(xmBoneXformTransposed, xmmatadj);
   }
-  unsigned numVertices = apTriShape->VertexCount;
-  for (unsigned v = 0; v < numVertices; ++v) {
+  unsigned uivertcount = apTriShape->VertexCount;
+  for (unsigned v = 0; v < uivertcount; ++v) {
     // The vertex buffers are walked by the byte strides from the vertex descriptor.
-    unsigned positionOffset = v * positionStride;
+    unsigned positionOffset = v * uiposstride;
     unsigned vertexOffset = v * vertexStride;
     XMMATRIX skinMatrix;
     skinMatrix.r[0] = _mm_setzero_ps();
@@ -396,7 +396,7 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
     const unsigned char *pboneindices = pbones + (v * vertexStride) + 8;
     float ftotalweight = 0.0f;
     for (unsigned j = 0; j < 4; ++j) {
-      int bone = pboneindices[j];
+      int uiboneindex = pboneindices[j];
       float fweight;
       if (j != 3) {
         fweight = vboneWeights.m128_f32[j];
@@ -407,11 +407,11 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
       XMVECTOR vweight = _mm_set_ps1(fweight);
       if (fweight > 0.0f) {
         skinMatrix.r[0] = _mm_add_ps(
-            skinMatrix.r[0], _mm_mul_ps(vweight, boneTransforms[bone].r[0]));
+            skinMatrix.r[0], _mm_mul_ps(vweight, xmbonexforms[uiboneindex].r[0]));
         skinMatrix.r[1] = _mm_add_ps(
-            skinMatrix.r[1], _mm_mul_ps(vweight, boneTransforms[bone].r[1]));
+            skinMatrix.r[1], _mm_mul_ps(vweight, xmbonexforms[uiboneindex].r[1]));
         skinMatrix.r[2] = _mm_add_ps(
-            skinMatrix.r[2], _mm_mul_ps(vweight, boneTransforms[bone].r[2]));
+            skinMatrix.r[2], _mm_mul_ps(vweight, xmbonexforms[uiboneindex].r[2]));
       }
     }
     XMVECTOR vResult = XMVector4Dot(xmpos, skinMatrix.r[0]);
@@ -436,7 +436,7 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
   }
   if (pdtrishape)
     pdtrishape->UnlockDynamicData();
-  pscrapheap->Deallocate(boneTransforms);
+  pscrapheap->Deallocate(xmbonexforms);
   if (!apTriShapeDataAccess)
     gRenderer.ReleaseTriShapeDataAccess(access);
 }

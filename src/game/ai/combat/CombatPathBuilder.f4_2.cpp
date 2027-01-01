@@ -55,11 +55,11 @@ bool CombatPathBuilder_FindCloseLocation_BSScrapArray(void* owner, void* source,
 
 bool CombatPathBuilder_FindCloseLocation(void* owner, void* arLocation, float afRadius, void* arStartLocation, void* arCloseLocation)
 {
-    bool found = false;
+    bool bresult = false;
     ScrapArray edgeArray;
     if (CombatPathBuilder_FindCloseEdges(owner, arLocation, afRadius, &edgeArray))
-        found = CombatPathBuilder_FindCloseLocation_BSScrapArray(owner, arLocation, afRadius, arStartLocation, &edgeArray, arCloseLocation);
-    return found;
+        bresult = CombatPathBuilder_FindCloseLocation_BSScrapArray(owner, arLocation, afRadius, arStartLocation, &edgeArray, arCloseLocation);
+    return bresult;
 }
 }   // namespace ns_CombatPathBuilder_FindCloseLocation
 
@@ -536,9 +536,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];

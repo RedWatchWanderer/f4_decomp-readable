@@ -828,25 +828,25 @@ void BookMenu::SetBookText()
 {
     MemoryContextScope context(0x44);
     size_t length;
-    char* text;
+    char* pcBookTextA;
     if (BookMenu_pTextExtra) {
         BookMenu_pTextExtra->ReplaceTagsInString(BookMenu_strBookText);
         length = BookMenu_strBookText.GetLength();
-        text = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
-        strcpy_s(text, length + 1, BookMenu_strBookText.c_str());
+        pcBookTextA = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
+        strcpy_s(pcBookTextA, length + 1, BookMenu_strBookText.c_str());
     } else {
         length = BookMenu_strBookText.GetLength();
-        text = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
-        strcpy_s(text, length + 1, BookMenu_strBookText.c_str());
+        pcBookTextA = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
+        strcpy_s(pcBookTextA, length + 1, BookMenu_strBookText.c_str());
     }
-    text[length] = 0;
-    PrepareBookText(text, length);
+    pcBookTextA[length] = 0;
+    PrepareBookText(pcBookTextA, length);
     if (uiMovie) {
-        Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(text), Scaleform::GFx::Value(bNote) };
+        Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(pcBookTextA), Scaleform::GFx::Value(bNote) };
         menuObj.Invoke("SetBookText", 0, params, 2);
         bBookInitialized = true;
     }
-    MemoryManager::GetSingleton().Deallocate(text, false);
+    MemoryManager::GetSingleton().Deallocate(pcBookTextA, false);
 }
 }   // namespace ns_BookMenu_SetBookText
 #pragma pop_macro("SF_INLINE")

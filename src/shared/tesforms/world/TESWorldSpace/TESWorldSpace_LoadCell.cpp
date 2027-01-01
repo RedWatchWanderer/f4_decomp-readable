@@ -186,18 +186,18 @@ TESObjectCELL* TESWorldSpace::LoadCell(int aiInX, int aiInY) {
 
     int32_t iX = static_cast<int16_t>(aiInX);
     uint32_t uiKey = (static_cast<uint32_t>(iX) << 16) | static_cast<uint16_t>(aiInY);
-    TESObjectCELL* pCell = GetCellFromKey(uiKey);
+    TESObjectCELL* pretcell = GetCellFromKey(uiKey);
     pLastLoadedWorld = this;
 
-    if (pCell != NULL && pCell->GetHasTempData()) {
-        return pCell;
+    if (pretcell != NULL && pretcell->GetHasTempData()) {
+        return pretcell;
     }
 
     bool bClearPreCalc;
-    if (pCell != NULL &&
-        TESForm_GetFile(pCell, -1) != NULL &&
-        !TESForm_GetFile(pCell, -1)->GetMaster() &&
-        pCell->usPreCombineDate == 0) {
+    if (pretcell != NULL &&
+        TESForm_GetFile(pretcell, -1) != NULL &&
+        !TESForm_GetFile(pretcell, -1)->GetMaster() &&
+        pretcell->usPreCombineDate == 0) {
         bClearPreCalc = true;
     } else {
         bClearPreCalc = false;
@@ -212,57 +212,57 @@ TESObjectCELL* TESWorldSpace::LoadCell(int aiInX, int aiInY) {
         bPausedIO = false;
     }
 
-    uint32_t uiFileCount = (SourceFiles.pArray != NULL) ? SourceFiles.pArray->uiSize : 0;
-    for (uint32_t i = 0; i < uiFileCount; ++i) {
-        TESFile* pFile = TESForm_GetFile(this, static_cast<int>(i))->GetThreadSafeFile(0x4000);
-        if (pFile != NULL) {
-            if (FindCellInFile(pFile, iX, static_cast<int16_t>(aiInY))) {
-                if (pCell == NULL) {
-                    pCell = new TESObjectCELL();
-                    pCell->SetInterior(false);
-                    pCell->CreateCellData();
-                    pCell->SetDataCoord(iX, static_cast<int16_t>(aiInY));
-                    AddCell(pCell);
-                    TESDataHandler::LoadForm(pCell, pFile);
-                } else if ((pFile->m_currentform.flags & 0x4000) == 0) {
-                    TESForm_ClearDataAllComponents(pCell);
-                    pCell->ClearData();
-                    TESForm_InitializeDataAllComponents(pCell);
-                    pCell->InitializeData();
-                    TESDataHandler::LoadForm(pCell, pFile);
+    uint32_t ifilecount = (SourceFiles.pArray != NULL) ? SourceFiles.pArray->uiSize : 0;
+    for (uint32_t i = 0; i < ifilecount; ++i) {
+        TESFile* pfile = TESForm_GetFile(this, static_cast<int>(i))->GetThreadSafeFile(0x4000);
+        if (pfile != NULL) {
+            if (FindCellInFile(pfile, iX, static_cast<int16_t>(aiInY))) {
+                if (pretcell == NULL) {
+                    pretcell = new TESObjectCELL();
+                    pretcell->SetInterior(false);
+                    pretcell->CreateCellData();
+                    pretcell->SetDataCoord(iX, static_cast<int16_t>(aiInY));
+                    AddCell(pretcell);
+                    TESDataHandler::LoadForm(pretcell, pfile);
+                } else if ((pfile->m_currentform.flags & 0x4000) == 0) {
+                    TESForm_ClearDataAllComponents(pretcell);
+                    pretcell->ClearData();
+                    TESForm_InitializeDataAllComponents(pretcell);
+                    pretcell->InitializeData();
+                    TESDataHandler::LoadForm(pretcell, pfile);
                 }
-                pCell->LoadTempDataFromFile(pFile);
+                pretcell->LoadTempDataFromFile(pfile);
             }
         }
     }
 
-    if (pCell != NULL) {
-        pCell->SetHasTempData(true);
-        TESForm_InitItem(pCell);
-        AssignPersistentRefsToCell(pCell);
-        pCell->HandleExpiredReferences();
+    if (pretcell != NULL) {
+        pretcell->SetHasTempData(true);
+        TESForm_InitItem(pretcell);
+        AssignPersistentRefsToCell(pretcell);
+        pretcell->HandleExpiredReferences();
     }
 
     if (bPausedIO) {
         pIOManager_2->Resume();
     }
 
-    if (pCell != NULL) {
+    if (pretcell != NULL) {
         if (bClearPreCalc) {
-            pCell->ClearPreCalcedData();
+            pretcell->ClearPreCalcedData();
         }
-        BGSLocation* plocation = pCell->GetLocation();
+        BGSLocation* plocation = pretcell->GetLocation();
         if (plocation != NULL) {
             plocation->LoadLocation();
         }
-        TESObjectCELL* pSkyCell = GetSkyCell();
-        if (pSkyCell != NULL) {
-            TESWorldSpace* pSkyWorld = ((pSkyCell->cCellFlags & 1) != 0) ? NULL : pSkyCell->pWorldSpace;
+        TESObjectCELL* pskycell = GetSkyCell();
+        if (pskycell != NULL) {
+            TESWorldSpace* pSkyWorld = ((pskycell->cCellFlags & 1) != 0) ? NULL : pskycell->pWorldSpace;
             if (pSkyWorld == this) {
-                LargeRefData.PromoteLargeRefsForCell(pCell);
+                LargeRefData.PromoteLargeRefsForCell(pretcell);
             }
         }
     }
 
-    return pCell;
+    return pretcell;
 }

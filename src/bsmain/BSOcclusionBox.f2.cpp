@@ -168,24 +168,24 @@ static __forceinline NiPoint3A leftSlope(const NiPoint3A& axis, float right) {
 
 bool BSOcclusionBox::WithinFrustum(const NiCamera& aCamera, const NiFrustumPlanes& aPlanes)
 {
-    bool visible = true;
+    bool bvisible = true;
     UpdateVertices();
     // A volume containing the camera cannot act as an occluder.
     if (pMBShape->GetPointWithin(aCamera.m_kWorld.m_Translate))
         return false;
 
     // An active plane rejects the box only if all eight vertices are outside it.
-    unsigned mask = 1;
-    for (unsigned i = 0; i < 6 && visible; ++i, mask <<= 1) {
-        if (aPlanes.m_uiActivePlanes & mask) {
-            bool outside = true;
-            for (unsigned j = 0; j < 8 && outside; ++j)
-                outside = aPlanes.m_akCullingPlanes[i].WhichSide(kCachedVertices[j]) == 2;
-            visible = !outside;
+    unsigned ishift = 1;
+    for (unsigned i = 0; i < 6 && bvisible; ++i, ishift <<= 1) {
+        if (aPlanes.m_uiActivePlanes & ishift) {
+            bool ballneg = true;
+            for (unsigned j = 0; j < 8 && ballneg; ++j)
+                ballneg = aPlanes.m_akCullingPlanes[i].WhichSide(kCachedVertices[j]) == 2;
+            bvisible = !ballneg;
         }
     }
 
-    if (visible) {
+    if (bvisible) {
         const NiTransform& cameraWorld = aCamera.m_kWorld;
         NiPoint3 P = NiPoint3A(_mm_sub_ps(AlignedPoint(cameraWorld.m_Translate), kCenter));
         __declspec(align(16)) NiPoint3A V(NiPoint3::ZERO);
@@ -280,7 +280,7 @@ bool BSOcclusionBox::WithinFrustum(const NiCamera& aCamera, const NiFrustumPlane
             kmin.z > kHalfExtents.z || kmax.z < -kHalfExtents.z)
             return false;
     }
-    return visible;
+    return bvisible;
 }
 }   // namespace ns_BSOcclusionBox_WithinFrustum
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -416,7 +416,7 @@ bool BSOcclusionBox::UpdateForViewPlanes(const NiPoint3 &aViewPos) {
   // Each bit marks a view plane that excludes the hull vertex.
   int ivertNegativeFlag[12];
   memset(static_cast<void *>(ivertNegativeFlag), 0, sizeof(ivertNegativeFlag));
-  unsigned planeBit;
+  unsigned uitshift;
   bool culled = false;
   for (unsigned i = 0; i < 6; i++) {
     if (BSOcclusionShape_kAdjustedViewPlanes.IsPlaneActive(i)) {
@@ -427,8 +427,8 @@ bool BSOcclusionBox::UpdateForViewPlanes(const NiPoint3 &aViewPos) {
         if (plane.Distance(kadjBoxVertices[uiHullIndex[j]]) >= 0.0f)
           allOutside = false;
         else {
-          planeBit = 1u << i;
-          negative |= planeBit;
+          uitshift = 1u << i;
+          negative |= uitshift;
         }
       }
       if (allOutside) {
@@ -441,12 +441,12 @@ bool BSOcclusionBox::UpdateForViewPlanes(const NiPoint3 &aViewPos) {
   if (!culled) {
     for (unsigned i = 0; i < uiHullLength; i++) {
       int iflag = ivertNegativeFlag[i];
-      unsigned uiPlane = i % 6;
-      unsigned uiSet = i / 6;
+      unsigned iplaneindex = i % 6;
+      unsigned iplaneset = i / 6;
       unsigned inext = (i + 1) % uiHullLength;
       int inextFlag = ivertNegativeFlag[inext];
       if (iflag & inextFlag) {
-        kCachedPlanes[uiSet].DisablePlane(uiPlane);
+        kCachedPlanes[iplaneset].DisablePlane(iplaneindex);
         continue;
       }
       int idiff = iflag ^ inextFlag;
@@ -455,11 +455,11 @@ bool BSOcclusionBox::UpdateForViewPlanes(const NiPoint3 &aViewPos) {
         const NiPoint3A &kstart = kadjBoxVertices[uiHullIndex[i]];
         NiPoint3A kdir = kadjBoxVertices[uiHullIndex[inext]] - kstart;
         bool intersectionVisible = false;
-        unsigned edgePlaneBit = 1;
+        unsigned ishift = 1;
         for (unsigned p = 0; p < 6 && !intersectionVisible;
-             p++, edgePlaneBit <<= 1) {
-          if ((edgePlaneBit & BSOcclusionShape_kAdjustedViewPlanes.m_uiActivePlanes) &&
-              (idiff & edgePlaneBit)) {
+             p++, ishift <<= 1) {
+          if ((ishift & BSOcclusionShape_kAdjustedViewPlanes.m_uiActivePlanes) &&
+              (idiff & ishift)) {
             const NiPlane &kplane = BSOcclusionShape_kAdjustedViewPlanes.m_akCullingPlanes[p];
             __declspec(align(16)) NiPoint3A kpnorm(kplane.m_kNormal);
             __declspec(align(16)) NiPoint3A kpoint;
@@ -480,11 +480,11 @@ bool BSOcclusionBox::UpdateForViewPlanes(const NiPoint3 &aViewPos) {
                 _mm_store_ps(
                     &kinters.x,
                     _mm_add_ps(_mm_mul_ps(_mm_load_ps1(&ft), kdir), kstart));
-                planeBit = 1;
+                uitshift = 1;
                 intersectionVisible = true;
                 for (unsigned uitplane = 0; uitplane < 6 && intersectionVisible;
-                     uitplane++, planeBit <<= 1) {
-                  if ((planeBit & BSOcclusionShape_kAdjustedViewPlanes.m_uiActivePlanes) && uitplane != p) {
+                     uitplane++, uitshift <<= 1) {
+                  if ((uitshift & BSOcclusionShape_kAdjustedViewPlanes.m_uiActivePlanes) && uitplane != p) {
                     if (BSOcclusionShape_kAdjustedViewPlanes.m_akCullingPlanes[uitplane].Distance(kinters) <
                         0.0f)
                       intersectionVisible = false;
@@ -495,11 +495,11 @@ bool BSOcclusionBox::UpdateForViewPlanes(const NiPoint3 &aViewPos) {
           }
         }
         if (!intersectionVisible) {
-          kCachedPlanes[uiSet].DisablePlane(uiPlane);
+          kCachedPlanes[iplaneset].DisablePlane(iplaneindex);
           continue;
         }
       }
-      kCachedPlanes[uiSet].EnablePlane(uiPlane);
+      kCachedPlanes[iplaneset].EnablePlane(iplaneindex);
     }
   }
 

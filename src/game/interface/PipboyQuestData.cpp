@@ -310,34 +310,34 @@ BSEventNotifyControl PipboyQuestData::ProcessEvent(
   case Event::Added:
     if (QuestMenuUtils::IsValidForJournal(*arEvent.pQuestObjective)) {
       QuestKey key = GetKey(arEvent.pQuestObjective);
-      PipboyObject *quest = GetQuest(key);
-      if (!quest) {
+      PipboyObject *questData = GetQuest(key);
+      if (!questData) {
         if (arEvent.pQuestObjective->IsMisc())
           GenerateMiscQuest();
         else
           GenerateStandardQuest(arEvent.pQuestObjective);
       } else
         AddObjectiveToQuest(*arEvent.pQuestObjective,
-                            PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(quest, PipboyQuestData_ObjectiveArrayKeySC));
+                            PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(questData, PipboyQuestData_ObjectiveArrayKeySC));
     }
     break;
   case Event::Updated: {
     QuestKey key = GetKey(arEvent.pQuestObjective);
-    PipboyObject *quest = GetQuest(key);
+    PipboyObject *questData = GetQuest(key);
     if (QuestMenuUtils::IsValidForJournal(*arEvent.pQuestObjective)) {
-      if (quest) {
-        PipboyObject *objectiveData = GetObjective(arEvent.pQuestObjective, quest);
+      if (questData) {
+        PipboyObject *objectiveData = GetObjective(arEvent.pQuestObjective, questData);
         if (!objectiveData)
           AddObjectiveToQuest(*arEvent.pQuestObjective,
-                              PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(quest, PipboyQuestData_ObjectiveArrayKeySC));
+                              PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(questData, PipboyQuestData_ObjectiveArrayKeySC));
         else
           UpdateObjective(*arEvent.pQuestObjective, *objectiveData);
       } else if (arEvent.pQuestObjective->IsMisc())
         GenerateMiscQuest();
       else
         GenerateStandardQuest(arEvent.pQuestObjective);
-    } else if (quest)
-      RemoveQuestObjective(arEvent.pQuestObjective, quest);
+    } else if (questData)
+      RemoveQuestObjective(arEvent.pQuestObjective, questData);
     break;
   }
   case Event::Removed:
@@ -532,13 +532,13 @@ class PipboyQuestData {
 
 // src: PC_PDB_2019 0x140c36590
 PipboyObject* PipboyQuestData::GetQuest(const QuestKey& arQuestKey) {
-    const unsigned int formID = arQuestKey == PipboyQuestData_MiscQuestKeySC ? 0 : arQuestKey.first->GetFormID();
-    for (unsigned int index = 0; index < rQuestArray->GetSize(); ++index) {
-        const PipboyObject* entry = static_cast<PipboyObject*>((*rQuestArray)[index]);
-        const unsigned int entryFormID = entry->GetMember<PipboyUInt>(PipboyQuestData_FormIDKeySC)->GetValue();
+    const unsigned int uicurrentQuestFormId = arQuestKey == PipboyQuestData_MiscQuestKeySC ? 0 : arQuestKey.first->GetFormID();
+    for (unsigned int i = 0; i < rQuestArray->GetSize(); ++i) {
+        const PipboyObject* entry = static_cast<PipboyObject*>((*rQuestArray)[i]);
+        const unsigned int uiquestId = entry->GetMember<PipboyUInt>(PipboyQuestData_FormIDKeySC)->GetValue();
         const PipboyUInt* entryInstance = entry->GetMember<PipboyUInt>(PipboyQuestData_InstanceKeySC);
-        if (formID == entryFormID && arQuestKey.second == entryInstance->GetValue())
-            return static_cast<PipboyObject*>((*rQuestArray)[index]);
+        if (uicurrentQuestFormId == uiquestId && arQuestKey.second == entryInstance->GetValue())
+            return static_cast<PipboyObject*>((*rQuestArray)[i]);
     }
     return nullptr;
 }
@@ -675,14 +675,14 @@ class PipboyQuestData {
 // src: PC_PDB_2019 0x140c36730
 PipboyObject* PipboyQuestData::GetObjective(const BGSInstancedQuestObjective* apQuestObjective, PipboyObject* apQuestStructure) {
     const QuestInstanceKey key = GetQuestInstanceKey(apQuestObjective);
-    BGSInstancedQuestObjectiveArray* instances = nullptr;
-    ObjectivesByQuest.GetAt(key, instances);
-    if (instances) {
-        for (uint32_t index = 0; index < instances->size; ++index) {
-            if (*apQuestObjective == (*instances)[index]) {
+    BGSInstancedQuestObjectiveArray* pobjectiveArray = nullptr;
+    ObjectivesByQuest.GetAt(key, pobjectiveArray);
+    if (pobjectiveArray) {
+        for (uint32_t i = 0; i < pobjectiveArray->size; ++i) {
+            if (*apQuestObjective == (*pobjectiveArray)[i]) {
                 PipboyArray* children = nullptr;
                 apQuestStructure->MemberMap.GetAt(PipboyQuestData_ObjectiveArrayKeySC, children);
-                return children->values[index];
+                return children->values[i];
             }
         }
     }
@@ -860,8 +860,8 @@ void PipboyQuestData_UpdateQuestTarget(PipboyQuestData* self, BGSInstancedQuestO
     if (!questData)
         return;
     PipboyArray* objectiveArray = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(questData, &PipboyQuestData_ObjectiveArrayKeySC);
-    int32_t count;
-    bool hasCount = GetCount(entry, count);
+    int32_t bNewTarget;
+    bool hasCount = GetCount(entry, bNewTarget);
     for (uint32_t i = 0; i < PipboyArray_GetSize(objectiveArray); ++i)
     {
         void* child = objectiveArray->Elements_pBuffer[i];
@@ -872,7 +872,7 @@ void PipboyQuestData_UpdateQuestTarget(PipboyQuestData* self, BGSInstancedQuestO
             {
                 PipboyValue_ctor(value, child);
                 value->vtable = &PipboyPrimitiveValue_int_vftable;
-                value->value = count;
+                value->value = bNewTarget;
             }
             else
             {
@@ -1367,39 +1367,39 @@ uint32_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(Lo
     bool removed = false;
     if (apTable)
     {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext)
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext)
         {
             const void* owner = arKey.First;
             BSTScatterTableEntry* previous = 0;
             do
             {
-                if (entry->Key.First == owner && entry->Key.Second == arKey.Second)
+                if (pentry->Key.First == owner && pentry->Key.Second == arKey.Second)
                 {
                     removed = true;
-                    *arFunctor = entry->Value;
-                    BSTScatterTableEntry* next = entry->pNext;
+                    *arFunctor = pentry->Value;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
                     BSTScatterTableEntry* chainEnd = table->chainEnd;
-                    if (next == chainEnd)
+                    if (pfree == chainEnd)
                     {
                         if (previous)
                             previous->pNext = chainEnd;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     }
                     else
                     {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 }
                 else
                 {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->chainEnd);
+            } while (!removed && pentry != table->chainEnd);
         }
     }
     return removed;
@@ -1513,9 +1513,9 @@ struct SearchValue
 
 int Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
-    uint32_t count = object->count;
+    uint32_t isize = object->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; startIndex < isize; ++startIndex)
     {
         if (result != -1)
             break;
@@ -2403,9 +2403,9 @@ void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectAren
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* next = list->pAvail->pNext;
+            BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -2684,13 +2684,13 @@ bool BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert(ElementArr
     void* data = array->allocator.data;
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(BGSInstancedQuestObjective));
-    if (inserted) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(BGSInstancedQuestObjective));
+    if (bres) {
         BGSInstancedQuestObjective* slot = static_cast<BGSInstancedQuestObjective*>(array->allocator.data) + aiIndex;
         if (slot)
             *slot = aValue;
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert
 
@@ -2863,19 +2863,19 @@ void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(Table_BSTScatterTable
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

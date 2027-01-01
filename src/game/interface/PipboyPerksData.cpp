@@ -740,8 +740,8 @@ int PipboyPerksData_lambda_81c2fc9a_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && PipboyPerksData_lambda_81c2fc9a_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && PipboyPerksData_lambda_81c2fc9a_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -804,16 +804,16 @@ bool BGSPerkScrapTree::InsertEntry(
     Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
     const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
-  const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  const unsigned uiused = apNode->size;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->keys[hi].key == arKey) {
+  if (hi < uiused && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.countAdded = 0;
       return true;
@@ -823,20 +823,20 @@ bool BGSPerkScrapTree::InsertEntry(
   }
   EntryAccum accum;
   accum.right = 0;
-  Node *child = apNode->children[hi];
-  if (child) {
-    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+  Node *pnextNode = apNode->children[hi];
+  if (pnextNode) {
+    bool ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.entry.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < Capacity) {
-    apNode->BSTBTreePolicy_ShiftRight_BGSPerk(hi, size);
+  if (uiused < Capacity) {
+    apNode->BSTBTreePolicy_ShiftRight_BGSPerk(hi, uiused);
     new (apNode->keys + hi) Entry(accum.entry);
     apNode->children[hi + 1] = accum.right;
-    apNode->size = size + 1;
+    apNode->size = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -916,15 +916,15 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
 bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *arpNode;
+    Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int status = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (status != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         Node* n = self->pAvailNodes;
         if (n != 0) {
             self->pAvailNodes = n->f30;
@@ -933,13 +933,13 @@ bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(BSTBTreePolicy* self, Node**
             self->uiAllocatedSize += 6;
         }
         n->uiUsedEntries = 1;
-        n->f30 = cur;
+        n->f30 = pnode;
         n->f00 = accum.Entry;
         n->f38 = accum.pNode;
         *arpNode = n;
     }
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet
 
@@ -1002,32 +1002,32 @@ struct BTreeSearchNode
 // searching each level; true if a key compares equal, false at a null child.
 bool BSTBTreePolicy_Search_BGSPerk(BTreeSearchNode const * apNode, TESObjectREFR * const & arKey, NoOpSearchFunctor & arFunctor)
 {
-    BTreeSearchNode const * pNode = apNode;
+    BTreeSearchNode const * pnode = apNode;
     bool bResult = false;
     for (;;)
     {
-        unsigned int uiCount = pNode->uiUsedEntries;
+        unsigned int uiCount = pnode->uiUsedEntries;
         unsigned int uiLow = 0;
-        unsigned int uiHigh = uiCount;
+        unsigned int uiright = uiCount;
         if (uiCount)
         {
             TESObjectREFR * pKey = arKey;
-            while (uiLow < uiHigh)
+            while (uiLow < uiright)
             {
-                unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (pKey <= pNode->Entries[uiMid])
-                    uiHigh = uiMid;
+                unsigned int uiindex = (uiLow + uiright) >> 1;
+                if (pKey <= pnode->Entries[uiindex])
+                    uiright = uiindex;
                 else
-                    uiLow = uiMid + 1;
+                    uiLow = uiindex + 1;
             }
-            if (uiHigh < uiCount && pNode->Entries[uiHigh] == pKey)
+            if (uiright < uiCount && pnode->Entries[uiright] == pKey)
             {
                 bResult = true;
                 break;
             }
         }
-        pNode = pNode->pNodes[uiHigh];
-        if (!pNode)
+        pnode = pnode->pNodes[uiright];
+        if (!pnode)
             break;
     }
     return bResult;
@@ -1265,15 +1265,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData
 

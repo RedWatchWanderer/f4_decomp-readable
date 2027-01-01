@@ -157,11 +157,11 @@ struct Node {
 
 // Saves the node and its children.
 void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
-    int32_t type = header.BSScript_TypeInfo_GetRawType();
+    int32_t eelementRawType = header.BSScript_TypeInfo_GetRawType();
     Item* item = 0;
-    if (type == 1) {
+    if (eelementRawType == 1) {
         item = header.BSScript_TypeInfo_GetObjectTypeInfo();
-    } else if (type == 7) {
+    } else if (eelementRawType == 7) {
         item = header.BSScript_TypeInfo_GetStructTypeInfo();
     }
     if (item) {
@@ -460,7 +460,7 @@ private:
 
 unsigned int BSScript::Array::CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64>& arCountedObjects, unsigned int auiRecursionLeft) const
 {
-    unsigned int result = 0;
+    unsigned int uiretVal = 0;
     if (auiRecursionLeft) {
     BSAutoLock<BSSpinLock> lock(ElementsLock);
     Variable* begin = 0;
@@ -469,9 +469,9 @@ unsigned int BSScript::Array::CountRefsToRef(unsigned __int64 auiRef, BSTScrapSe
     if (count) { begin = static_cast<Variable*>(ElementsA_pBuffer); end = begin + count; }
     struct ItRef { Variable* p; } it = { begin };
     for (; it.p != end; ++it.p)
-        result += BSScript_Variable_CountRefsToRef(it.p, auiRef, arCountedObjects, auiRecursionLeft - 1);
+        uiretVal += BSScript_Variable_CountRefsToRef(it.p, auiRef, arCountedObjects, auiRecursionLeft - 1);
     }
-    return result;
+    return uiretVal;
 }
 }   // namespace ns_BSScript_Array_CountRefsToRef
 

@@ -1020,11 +1020,11 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_
 
 void BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call(SceneAction** data, BSFixedString* aSourceName)
 {
-    TESForm* form = TESForm_GetFormByNumericID((*data)->uiSceneFormID);
+    TESForm* pscene = TESForm_GetFormByNumericID((*data)->uiSceneFormID);
     BSStaticStringT_1024 buffer;
     buffer.pString = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) action %u", !form ? "<null>" : form->GetFormEditorID(), (*data)->uiSceneFormID, (*data)->uiActionID);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) action %u", !pscene ? "<null>" : pscene->GetFormEditorID(), (*data)->uiSceneFormID, (*data)->uiActionID);
     *aSourceName = buffer.pString ? buffer.pString : "";
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call
@@ -1669,9 +1669,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVir
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         BSTSmartPointer_BSScript_Object pnewObj;
         pnewObj.pPtr = NULL;
-        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa1, form);
+        uint64_t hobjHandle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa1, form);
         const char* className = BSFixedString_QString(&typeInfo->sName);
-        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+        if (!arVM->FindBoundObject(hobjHandle, className, false, pnewObj, false)
             && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_BGSRefAlias(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
@@ -2214,16 +2214,16 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 void BSScript_Internal_BindCObject_BGSRefAlias(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
-    int id = 0;
+    int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0xa1, akCObj);
-        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }

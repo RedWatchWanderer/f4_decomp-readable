@@ -86,13 +86,13 @@ void HackingGame::MoveSelection(DIRECTION_VAL aeDirection)
             iDelta = 1;
             if (HackingGame_uiCurWordIndex < HackingGame_GameWordMap.size)
             {
-                unsigned int uiRemaining = 11 - uiCurIndex % 12; // Q14: the cells left in the row, kept for the bytes (the PDB lists no such local); 485 B with it, 516 B spelling the expression inline
+                unsigned int uimaxDelta = 11 - uiCurIndex % 12; // Q14: the cells left in the row, kept for the bytes (the PDB lists no such local); 485 B with it, 516 B spelling the expression inline
                 iDelta = static_cast<int>(HackingGame_GameWordMap[HackingGame_uiCurWordIndex].uiPosition - uiCurIndex + HackingGame_uiWordSize);
-                if (HackingGame_GameWordMap[HackingGame_uiCurWordIndex].uiPosition - uiCurIndex + HackingGame_uiWordSize > uiRemaining)
+                if (HackingGame_GameWordMap[HackingGame_uiCurWordIndex].uiPosition - uiCurIndex + HackingGame_uiWordSize > uimaxDelta)
                 {
                     if (GetColNum(uiCurIndex) >= 1)
                         return;
-                    iDelta = static_cast<int>(uiRemaining) + 181;
+                    iDelta = static_cast<int>(uimaxDelta) + 181;
                 }
             }
         }

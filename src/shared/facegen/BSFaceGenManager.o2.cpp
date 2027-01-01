@@ -179,7 +179,7 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
         if (CurrentPendingCustomization.actor && CurrentPendingCustomization.unk08) {
             if (CurrentPendingCustomization.merged) {
                 uint32_t extra = PendingCustomizationOverflowA_Size;
-                for (uint32_t n = BSTCommonStaticMessageQueue_QCount(unk0080) + extra; n; --n) {
+                for (uint32_t uimaxProc = BSTCommonStaticMessageQueue_QCount(unk0080) + extra; uimaxProc; --uimaxProc) {
                     if (!BSFaceGenManager_lambda_dbaf74d6_operator_call(&popItem, &NextPendingCustomization))
                         break;
                     if (NextPendingCustomization.actor != CurrentPendingCustomization.actor)

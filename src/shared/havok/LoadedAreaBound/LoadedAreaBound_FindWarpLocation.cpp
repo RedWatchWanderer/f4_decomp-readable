@@ -66,11 +66,11 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
                                       NiPoint3& arWarpLoc, const hkAabb& arBodyAabb)
 {
     TESForm* plocForm = 0;
-    TESObjectCELL* parent = apRef ? apRef->pParentCell : 0;
-    if (!parent || ((unsigned char)(parent->iFormFlags >> 13) & 1))
-        parent = TES_GetCellForPoint(tes_2, arCurLoc);
-    if (!parent)
-        parent = pCurrentCell;
+    TESObjectCELL* pcell = apRef ? apRef->pParentCell : 0;
+    if (!pcell || ((unsigned char)(pcell->iFormFlags >> 13) & 1))
+        pcell = TES_GetCellForPoint(tes_2, arCurLoc);
+    if (!pcell)
+        pcell = pCurrentCell;
 
     Actor* actor = apRef ? AsActor(apRef) : 0;
     NiPoint3 tmpLoc(arCurLoc);
@@ -81,7 +81,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
         filterToUse.vtable = &FindTriangleForLocationFilterCheckDeltaZ_vftable;
         filterToUse.fMaxDistAbove = FLT_MAX;
         filterToUse.fMaxDistBelow = FLT_MAX;
-        BSPathingLocation pathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(tmpLoc, parent);
+        BSPathingLocation pathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(tmpLoc, pcell);
         if (BSPathingLocation_ResolveNavMeshLocation_FindTriangleForLocationFilter(&pathingLoc, filterToUse) && pathingLoc.usTriangle != 0xffff) {
             tmpLoc = pathingLoc.Location;
             arWarpLoc = tmpLoc;
@@ -93,8 +93,8 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
             }
         } else if ((*reinterpret_cast<ReferenceLocationTable**>(apRef))->GetEditorLocation(
                        apRef, tmpLoc, rot, plocForm, 0)) {
-            TESObjectCELL* editorCell = TES_GetCellForPoint(tes_2, tmpLoc);
-            if (editorCell && editorCell->cCellState == TESObjectCELL::CS_ATTACHED) {
+            TESObjectCELL* ptmpLocCell = TES_GetCellForPoint(tes_2, tmpLoc);
+            if (ptmpLocCell && ptmpLocCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 arWarpLoc = tmpLoc;
                 found = true;
             }
@@ -111,13 +111,13 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
     }
     // Clamp the body to the loaded bounds when the preferred location is outside.
     if (!found) {
-        hkVector4 low, high, offset;
-        low.setSub(LoadedBounds.m_min, arBodyAabb.m_min);
+        hkVector4 minus, high, offset;
+        minus.setSub(LoadedBounds.m_min, arBodyAabb.m_min);
         high.setSub(LoadedBounds.m_max, arBodyAabb.m_max);
         hkVector4 zero;
         zero.setZero();
-        hkVector4Comparison below = low.greater(zero);
-        offset.setSelect(below, low, zero);
+        hkVector4Comparison below = minus.greater(zero);
+        offset.setSelect(below, minus, zero);
         offset.setSelect(high.less(zero), high, offset);
         NiPoint3 delta;
         delta.x = offset.getComponent(0).getReal() * fHk2BSScaleSC_LoadedAreaBound;
@@ -127,11 +127,11 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
         if (below.anyIsSet<hkVector4ComparisonMask::MASK_Z>()) {
             tmpLoc = arWarpLoc;
             float fheightNavMesh;
-            if (apRef && Pathing_GetNavMeshZForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, arWarpLoc, parent,
-                                      (parent->sCellFlags & 1) ? 0 : parent->pWorldSpace, fheightNavMesh))
+            if (apRef && Pathing_GetNavMeshZForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, arWarpLoc, pcell,
+                                      (pcell->sCellFlags & 1) ? 0 : pcell->pWorldSpace, fheightNavMesh))
                 arWarpLoc.z = fheightNavMesh + 0.1f;
-            else if (parent)
-                TESObjectCELL_GetCOCPlacementInfo(parent, arWarpLoc, rot, false);
+            else if (pcell)
+                TESObjectCELL_GetCOCPlacementInfo(pcell, arWarpLoc, rot, false);
         }
     }
 }

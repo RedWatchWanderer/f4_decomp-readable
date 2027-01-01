@@ -1853,37 +1853,37 @@ public:
 } // namespace GameScript
 // src: PC_PDB_2019 0x14134a450
 bool GameScript::QuestCallbackMgr::SaveGame(BSStorage &arkStorage) const {
-  bool success = true;
+  bool bretVal = true;
   {
     LockGuard guard(kWaitingOnQuestStartLock);
     int err = arkStorage.writeValue(kWaitingOnQuestStart.table.size());
-    success = !err;
-    if (success) {
+    bretVal = !err;
+    if (bretVal) {
       WriteIntMapFunctor kfunctor(arkStorage);
       BSTScatterTableBase_ForEachImpl_WaitingOnQuestStartScripts(kWaitingOnQuestStart.table, kfunctor);
-      success = kfunctor.success;
+      bretVal = kfunctor.success;
     }
   }
   {
     LockGuard guard(kWaitingOnQuestStageLock);
-    if (success && !arkStorage.writeValue(kWaitingOnQuestStage.table.size())) {
+    if (bretVal && !arkStorage.writeValue(kWaitingOnQuestStage.table.size())) {
       WriteIntMapFunctor kfunctor(arkStorage);
       BSTScatterTableBase_ForEachImpl_WaitingOnQuestStageScripts(kWaitingOnQuestStage.table, kfunctor);
-      success = kfunctor.success;
+      bretVal = kfunctor.success;
     } else
-      success = false;
+      bretVal = false;
   }
   {
     LockGuard guard(kWaitingOnProcessEventLock);
-    if (success &&
+    if (bretVal &&
         !arkStorage.writeValue(kWaitingOnProcessEvent.table.size())) {
       WriteIntMapFunctor kfunctor(arkStorage);
       BSTScatterTableBase_ForEachImpl_WaitingOnProcessEventScripts(kWaitingOnProcessEvent.table, kfunctor);
-      success = kfunctor.success;
+      bretVal = kfunctor.success;
     } else
-      success = false;
+      bretVal = false;
   }
-  return success;
+  return bretVal;
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_SaveGame
 
@@ -1948,7 +1948,7 @@ public:
 void QuestCallbackMgr::DropAllRunningData() {
   MemoryContextScope context(18);
   {
-    BSAutoLock<BSSpinLock> lock(kWaitingOnQuestStartLock);
+    BSAutoLock<BSSpinLock> klock(kWaitingOnQuestStartLock);
     WaitingEntry *entry = kWaitingOnQuestStart.table.entries;
     if (entry) {
       for (unsigned left = kWaitingOnQuestStart.table.capacity; left != 0;
@@ -1974,11 +1974,11 @@ void QuestCallbackMgr::DropAllRunningData() {
         kWaitingOnQuestStart.table.capacity;
   }
   {
-    BSAutoLock<BSSpinLock> lock(kWaitingOnQuestStageLock);
+    BSAutoLock<BSSpinLock> klock(kWaitingOnQuestStageLock);
     BSTScatterTableBase_KillTable_WaitingOnQuestStageScripts(&kWaitingOnQuestStage.table, BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts, false);
   }
   {
-    BSAutoLock<BSSpinLock> lock(kWaitingOnProcessEventLock);
+    BSAutoLock<BSSpinLock> klock(kWaitingOnProcessEventLock);
     WaitingEntry *entry = kWaitingOnProcessEvent.table.entries;
     if (entry) {
       for (unsigned left = kWaitingOnProcessEvent.table.capacity; left != 0;
@@ -3099,7 +3099,7 @@ bool WaitingOnQuestStartScripts::Load(const BSStorage& storage) {
     }
     bool ok = (err == 0);
 
-    for (uint32_t i = 0; i < count && ok; ++i) {
+    for (uint32_t uicurItem = 0; uicurItem < count && ok; ++uicurItem) {
         ScriptWithStage kitem;
         kitem.bSetStageOnStart = 0;
         kitem.uiStageToSet = 0;
@@ -3703,21 +3703,21 @@ namespace GameScript {
 namespace QuestMgrInternal {
 // src: PC_PDB_2019 0x14134c8e0
 bool WaitingOnQuestStageScripts::Load(const BSStorage &akStorage) {
-    unsigned count = 0;
-    bool success = akStorage.ReadValue(count) == 0;
+    unsigned uicount = 0;
+    bool bretVal = akStorage.ReadValue(uicount) == 0;
     ItemPointer pitem;
     unsigned uistageID = 0;
-    for (unsigned i = 0; i < count && success; ++i) {
-        success = akStorage.ReadValue(uistageID) == 0;
-        if (success) {
+    for (unsigned uicurItem = 0; uicurItem < uicount && bretVal; ++uicurItem) {
+        bretVal = akStorage.ReadValue(uistageID) == 0;
+        if (bretVal) {
             pitem = new WaitingOnQuestStageItemScripts;
-            success = GameScript_WaitingOnQuestStageItemScripts_Load(pitem.pPtr, akStorage);
-            if (success) {
+            bretVal = GameScript_WaitingOnQuestStageItemScripts_Load(pitem.pPtr, akStorage);
+            if (bretVal) {
                 kStages.entries.SetAtAndGrow(uistageID, pitem);
             }
         }
     }
-    return success;
+    return bretVal;
 }
 } // namespace QuestMgrInternal
 } // namespace GameScript
@@ -3914,9 +3914,9 @@ public:
 // src: PC_PDB_2019 0x14134cba0
 void WaitingOnProcessEventScripts::ResumeAllScripts(bool abQuestStarted)
 {
-    for (uint32_t i = 0; i < kScripts.GetSize(); ++i)
+    for (uint32_t uicurScript = 0; uicurScript < kScripts.GetSize(); ++uicurScript)
     {
-        ScriptWithStage& kScript = kScripts[i];
+        ScriptWithStage& kScript = kScripts[uicurScript];
         kScript.spVM->ReturnFromLatent(kScript.uiStackID, BSScript::Variable(abQuestStarted));
     }
     kScripts.Clear();
@@ -4004,7 +4004,7 @@ bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
     }
     bool ok = (err == 0);
 
-    for (uint32_t i = 0; i < count && ok; ++i) {
+    for (uint32_t uicurItem = 0; uicurItem < count && ok; ++uicurItem) {
         ScriptWithStage kitem;
         kitem.bSetStageOnStart = 0;
         kitem.uiStageToSet = 0;

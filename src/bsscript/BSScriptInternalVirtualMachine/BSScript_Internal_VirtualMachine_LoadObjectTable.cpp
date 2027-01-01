@@ -1322,21 +1322,21 @@ bool VirtualMachine::LoadObjectTable(
 
     AutoMemContext memContext(MC_VM_OBJECT);
 
-    bool bSuccess = (aStorage.Read(aruiObjCount) == BSStorageDefs::NONE);
+    bool bloadSucceeded = (aStorage.Read(aruiObjCount) == BSStorageDefs::NONE);
 
     BSTScrapSet<BSTSmartPointer<Object> > objectsToHaveStacksReset;
 
-    for (uint32_t i = 0; i < aruiObjCount && bSuccess; ++i) {
+    for (uint32_t i = 0; i < aruiObjCount && bloadSucceeded; ++i) {
         uint64_t uiscriptHandle = 0;
-        bSuccess = bSuccess && (aStorage.Read(uiscriptHandle) == BSStorageDefs::NONE);
+        bloadSucceeded = bloadSucceeded && (aStorage.Read(uiscriptHandle) == BSStorageDefs::NONE);
 
         BSFixedString sobjTypeName;
-        bSuccess = bSuccess && kReadableStringTable.ReadString(aStorage, sobjTypeName);
+        bloadSucceeded = bloadSucceeded && kReadableStringTable.ReadString(aStorage, sobjTypeName);
 
         uint64_t hcobjHandle = rkHandlePolicy.EmptyHandle();
         uint8_t bHasBaseData = 0;
-        bSuccess = bSuccess && aHandleReaderWriter.ReadHandleNoRemap(aStorage, hcobjHandle) && (aStorage.Read(bHasBaseData) == BSStorageDefs::NONE);
-        if (bSuccess) {
+        bloadSucceeded = bloadSucceeded && aHandleReaderWriter.ReadHandleNoRemap(aStorage, hcobjHandle) && (aStorage.Read(bHasBaseData) == BSStorageDefs::NONE);
+        if (bloadSucceeded) {
             uint64_t hnewObjHandle = rkHandlePolicy.GetSaveRemappedHandle(hcobjHandle);
             bool bhandleRemapped = (hnewObjHandle != rkHandlePolicy.EmptyHandle());
             BSTSmartPointer<Object> pnewObj;
@@ -1372,8 +1372,8 @@ bool VirtualMachine::LoadObjectTable(
             } else {
                 {
                     BSAutoLock<BSSpinLock> autoLock(LoadTableLock);
-                    uint64_t existingHandle = rkHandlePolicy.EmptyHandle();
-                    if (!LoadHandlesTable.GetAt(uiscriptHandle, existingHandle) || existingHandle == rkHandlePolicy.EmptyHandle()) {
+                    uint64_t tempHandle = rkHandlePolicy.EmptyHandle();
+                    if (!LoadHandlesTable.GetAt(uiscriptHandle, tempHandle) || tempHandle == rkHandlePolicy.EmptyHandle()) {
                         const uint64_t cobjForOriginalObj = bhandleRemapped ? hnewObjHandle : hcobjHandle;
                         LoadHandlesTable.SetAt(uiscriptHandle, cobjForOriginalObj);
                         uint32_t nativeTypeID = 0;
@@ -1401,18 +1401,18 @@ bool VirtualMachine::LoadObjectTable(
         }
     }
 
-    if (bSuccess) {
+    if (bloadSucceeded) {
         uint32_t uiDetachedCount = 0;
-        bSuccess = (aStorage.Read(uiDetachedCount) == BSStorageDefs::NONE);
+        bloadSucceeded = (aStorage.Read(uiDetachedCount) == BSStorageDefs::NONE);
         aruiObjCount += uiDetachedCount;
 
-        for (uint32_t i = 0; i < uiDetachedCount && bSuccess; ++i) {
+        for (uint32_t i = 0; i < uiDetachedCount && bloadSucceeded; ++i) {
             uint64_t uiscriptHandle = 0;
-            bSuccess = bSuccess && (aStorage.Read(uiscriptHandle) == BSStorageDefs::NONE);
+            bloadSucceeded = bloadSucceeded && (aStorage.Read(uiscriptHandle) == BSStorageDefs::NONE);
 
             BSFixedString sobjTypeName;
-            bSuccess = bSuccess && kReadableStringTable.ReadString(aStorage, sobjTypeName);
-            if (bSuccess) {
+            bloadSucceeded = bloadSucceeded && kReadableStringTable.ReadString(aStorage, sobjTypeName);
+            if (bloadSucceeded) {
                 BSTSmartPointer<Object> pnewObj;
                 if (CreateDetachedObject(sobjTypeName, pnewObj) && pnewObj != 0) {
                     BSAutoLock<BSSpinLock> autoLock(LoadTableLock);
@@ -1502,7 +1502,7 @@ bool VirtualMachine::LoadObjectTable(
         }
     }
 
-    return bSuccess;
+    return bloadSucceeded;
 }
 
 } // namespace Internal

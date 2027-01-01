@@ -445,10 +445,10 @@ void AccumulatingValueModifierEffect::Finish()
             }
             if (!bFoundOther)
             {
-                float fDamage = ptargetActor->GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue);
-                if (fDamage > 0.0f)
+                float fdamage = ptargetActor->GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue);
+                if (fdamage > 0.0f)
                 {
-                    ptargetActor->RestoreActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue, -(fDamage + 1.0f));
+                    ptargetActor->RestoreActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue, -(fdamage + 1.0f));
                 }
             }
 

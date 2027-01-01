@@ -138,13 +138,13 @@ public:
 
 // src: PC_PDB_2019 0x140e21c20
 void ActorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
-    Actor* actor = apSaveGameBuffer->GetActor();
+    Actor* pactor = apSaveGameBuffer->GetActor();
     apSaveGameBuffer->SaveFormID(pPackage, 0);
     if (!pPackage)
         return;
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(pPackage->iFormID)) {
         char cpackType = pPackage->PackData.cPackType;
-        if (!pPackage->IsPackageOwner(actor))
+        if (!pPackage->IsPackageOwner(pactor))
             cpackType = -1;
         apSaveGameBuffer->SaveData(&cpackType, sizeof(cpackType));
         if (cpackType != -1)
@@ -153,10 +153,10 @@ void ActorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     char cpackDataType = pData ? static_cast<char>(pData->GetPackageType()) : -1;
     apSaveGameBuffer->SaveData(&cpackDataType, sizeof(cpackDataType));
     if (cpackDataType != -1) {
-        TESForm* form = apSaveGameBuffer->GetForm();
+        TESForm* poriginalForm = apSaveGameBuffer->GetForm();
         apSaveGameBuffer->pForm = pPackage;
         pData->SaveGame(apSaveGameBuffer);
-        apSaveGameBuffer->pForm = form;
+        apSaveGameBuffer->pForm = poriginalForm;
     }
     apSaveGameBuffer->SaveData(&iCurrentProcedureIndex, sizeof(iCurrentProcedureIndex));
     apSaveGameBuffer->SaveData(&fPackageStartTime, sizeof(fPackageStartTime));

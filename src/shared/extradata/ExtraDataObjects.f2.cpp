@@ -220,19 +220,19 @@ struct ExtraAttachedArrows3D {
 };
 
 void ExtraAttachedArrows3D::Update(bool abFade) {
-  unsigned short index = usOldestStorage;
-  const unsigned short start = index;
-  while (expired(index)) {
-    if (!abFade || DataArray_pBuffer[index].complete()) {
-      ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&DataArray_pBuffer[index]);
+  unsigned short usnextToCheck = usOldestStorage;
+  const unsigned short start = usnextToCheck;
+  while (expired(usnextToCheck)) {
+    if (!abFade || DataArray_pBuffer[usnextToCheck].complete()) {
+      ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&DataArray_pBuffer[usnextToCheck]);
       if (++usOldestStorage == DataArray_iSize)
         usOldestStorage = 0;
-    } else if (!DataArray_pBuffer[index].transitioning()) {
-      DataArray_pBuffer[index].beginFade();
+    } else if (!DataArray_pBuffer[usnextToCheck].transitioning()) {
+      DataArray_pBuffer[usnextToCheck].beginFade();
     }
-    if (++index == DataArray_iSize)
-      index = 0;
-    if (index == start)
+    if (++usnextToCheck == DataArray_iSize)
+      usnextToCheck = 0;
+    if (usnextToCheck == start)
       break;
   }
 }

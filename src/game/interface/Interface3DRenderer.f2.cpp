@@ -186,8 +186,8 @@ void Interface3D::Renderer::UpdateLights(BSTArray<LightParams, BSTArrayHeapAlloc
         NiLight *light = params.spLight;
         if (light)
             light->IncRefCount();
-        NiUpdateData upd;
-        light->Update(upd);
+        NiUpdateData up1;
+        light->Update(up1);
         apSSN->AttachChild(light, true);
         ShadowSceneNode::LIGHT_CREATE_PARAMS create;
         if (params.Type == 2 && arNeedsSetup) {
@@ -199,14 +199,14 @@ void Interface3D::Renderer::UpdateLights(BSTArray<LightParams, BSTArrayHeapAlloc
                 params.spLookAtObject ? params.spLookAtObject->m_kWorldBound.m_kCenter : NiPoint3::ZERO;
             const NiPoint3 position = light->m_kWorld.m_Translate;
             const NiPoint3 up = NiPoint3_UNIT_Y;
-            NiPoint3 forward = position - target;
-            forward.Unitize();
-            NiPoint3 up1 = up.UnitCross(forward);
-            NiPoint3 side = forward.UnitCross(up1);
+            NiPoint3 dir = position - target;
+            dir.Unitize();
+            NiPoint3 right = up.UnitCross(dir);
+            NiPoint3 side = dir.UnitCross(right);
             NiMatrix3 rot;
-            SetRow(rot.m_pEntry[0], -forward);
+            SetRow(rot.m_pEntry[0], -dir);
             SetRow(rot.m_pEntry[1], side);
-            SetRow(rot.m_pEntry[2], up1);
+            SetRow(rot.m_pEntry[2], right);
             light->SetRotate(rot);
             if (arNeedsSetup) {
                 create.fFOV = params.fSpotFOV * DEG_TO_RAD_Interface3DRenderer;

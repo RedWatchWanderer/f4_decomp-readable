@@ -250,9 +250,9 @@ MissileProjectile::~MissileProjectile() throw()
         if (TESObjectREFR_Get3D(this))
         {
             bool one = true;
-            NiAVObject* item = BSUtilities_GetObjectByName(TESObjectREFR_Get3D(this), FixedStrings_strPinnedLimb, one, one);
-            if (item)
-                item->m_pkParent->DetachChild(item);
+            NiAVObject* ppinned3D = BSUtilities_GetObjectByName(TESObjectREFR_Get3D(this), FixedStrings_strPinnedLimb, one, one);
+            if (ppinned3D)
+                ppinned3D->m_pkParent->DetachChild(ppinned3D);
         }
     }
     TESObjectREFR_Predestroy(this);
@@ -1409,26 +1409,26 @@ int MissileProjectile_lambda_818033a2_operator_call(Context* context, Node* node
 int BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = MissileProjectile_lambda_818033a2_operator_call(visitor, pcolObj);
+            econtrol = MissileProjectile_lambda_818033a2_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_818033a2
 

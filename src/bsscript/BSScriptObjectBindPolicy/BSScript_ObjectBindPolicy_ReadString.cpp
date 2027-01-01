@@ -71,11 +71,11 @@ public:
 bool ObjectBindPolicy::ReadString(const BSStorage& akStorage, BSFixedString& arsStr)
 {
     unsigned short usLength = 0;
-    bool bResult = akStorage.ReadData(usLength) == BSStorageDefs::kErrorCode_None;
-    if (bResult && usLength) {
+    bool bretVal = akStorage.ReadData(usLength) == BSStorageDefs::kErrorCode_None;
+    if (bretVal && usLength) {
         MemoryContextScope kScope(0x16);
         char* pBuffer = (char*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(usLength + 1, 8);
-        bResult = akStorage.Read(usLength, pBuffer) == BSStorageDefs::kErrorCode_None;
+        bretVal = akStorage.Read(usLength, pBuffer) == BSStorageDefs::kErrorCode_None;
         pBuffer[usLength] = 0;
         arsStr = pBuffer;
         MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
@@ -87,6 +87,6 @@ bool ObjectBindPolicy::ReadString(const BSStorage& akStorage, BSFixedString& ars
         }
         arsStr = BSFixedString_QEmptyString_empty;
     }
-    return bResult;
+    return bretVal;
 }
 }

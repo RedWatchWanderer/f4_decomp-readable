@@ -1713,16 +1713,16 @@ void BSTScatterTableBase_Rehash_MovementAgent(void* self)
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_MovementAgent

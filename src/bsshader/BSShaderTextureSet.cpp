@@ -304,13 +304,13 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
     PrefetchArgs const* args = apArgsA;
     size_t remaining = auiArgCount;
     do {
-        const int textureType = args->eTextureType;
+        const int itype = args->eTextureType;
         const bool bSRGB = args->bSRGB;
-        const char* name = ((::BSTextureSet *)this)->GetTextureFilename(textureType);
-        if (name != nullptr) {
-            BSTextureDB::NameContext ctx(name);
+        const char* pname = ((::BSTextureSet *)this)->GetTextureFilename(itype);
+        if (pname != nullptr) {
+            BSTextureDB::NameContext ctx(pname);
             const char* resolved = ctx.pName;
-            BSTextureDB::RequestStreamerPrefetch(resolved, apOutHandles[textureType], textureType == 4,
+            BSTextureDB::RequestStreamerPrefetch(resolved, apOutHandles[itype], itype == 4,
                                                  NiTexture::QLoadLevel(), auiPriority, bSRGB, bAllowDegrade);
         }
         ++args;
@@ -338,11 +338,11 @@ extern "C" bool BSTextureSet_GetTextureFileID(BSTextureSet* self, void* aiType, 
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     typedef void* (*Fn_148)(BSTextureSet*, void*);
-    void* rax = reinterpret_cast<Fn_148>(vtbl[0x148 / 8])(self, aiType);
-    bool bresult = rax != nullptr;
+    void* pname = reinterpret_cast<Fn_148>(vtbl[0x148 / 8])(self, aiType);
+    bool bresult = pname != nullptr;
     if (bresult) {
         uint8_t buf[0x120];
-        BSTextureDB_NameContext_ctor(buf + 0x10, rax);
+        BSTextureDB_NameContext_ctor(buf + 0x10, pname);
         void* rdx = *reinterpret_cast<void**>(buf + 0x118);
         void* rax2 = BSResource_ID_ctor_char_BSResourceID(buf, rdx);
         uint8_t* p = static_cast<uint8_t*>(rax2);

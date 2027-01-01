@@ -56,19 +56,19 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(CountedRef* target,
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestSafeStraightLine_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(&copy, &aspRetSolution);
+        bret = PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 

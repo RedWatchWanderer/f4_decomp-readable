@@ -156,11 +156,11 @@ void NavMeshObstacleManager::GatherObstaclesFor3DRecursive(NiAVObject* ap3D, boo
         }
     }
 
-    NiNode* pNode = ap3D->IsNode();
-    if (pNode)
+    NiNode* pnode = ap3D->IsNode();
+    if (pnode)
     {
         GatherChildFunctor<Allocator> kFunctor = { abForceObstacleCreation, arOUTspObstaclesA };
-        pNode->ForEachChild(kFunctor);
+        pnode->ForEachChild(kFunctor);
     }
 }
 

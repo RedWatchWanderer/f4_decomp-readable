@@ -327,10 +327,10 @@ protected:
 // src: PC_PDB_2019 0x140ebb0d0
 void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
 {
-    NiAVObject* pFirstPerson3D = (*reinterpret_cast<PlayerCharacterVTable**>(this))->Get3D(this, true);
+    NiAVObject* p1st3D = (*reinterpret_cast<PlayerCharacterVTable**>(this))->Get3D(this, true);
     NiAVObject* pThirdPerson3D = (*reinterpret_cast<PlayerCharacterVTable**>(this))->Get3D(this, false);
 
-    if (pFirstPerson3D == nullptr || pThirdPerson3D == nullptr)
+    if (p1st3D == nullptr || pThirdPerson3D == nullptr)
         return;
 
     if (abFirstPerson && Actor_ShouldBeRagdolled(this))
@@ -339,7 +339,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     bool bchanging = bIs3rdPersonModelShown == abFirstPerson;
     bIs3rdPersonModelShown = !abFirstPerson;
 
-    bool bFirstPersonCulled = (pFirstPerson3D->m_uFlags & 1) != 0;
+    bool bFirstPersonCulled = (p1st3D->m_uFlags & 1) != 0;
     bool bThirdPersonCulled = (pThirdPerson3D->m_uFlags & 1) != 0;
     if (bThirdPersonCulled != bFirstPersonCulled)
     {
@@ -356,17 +356,17 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
 
     bSwitchingPerspectives = true;
     (*reinterpret_cast<NiAVObjectVTable**>(pThirdPerson3D))->SetAppCulled(pThirdPerson3D, abFirstPerson);
-    (*reinterpret_cast<NiAVObjectVTable**>(pFirstPerson3D))->SetAppCulled(pFirstPerson3D, !abFirstPerson);
+    (*reinterpret_cast<NiAVObjectVTable**>(p1st3D))->SetAppCulled(p1st3D, !abFirstPerson);
 
     NiMatrix3 rot;
     MakeZRotation(rot, (*reinterpret_cast<PlayerCharacterVTable**>(this))->GetHeading(this));
 
-    CopyRotation(pFirstPerson3D->m_kLocal.m_Rotate, rot);
+    CopyRotation(p1st3D->m_kLocal.m_Rotate, rot);
     pThirdPerson3D->m_kLocal.m_Translate = data.Location;
     CopyRotation(pThirdPerson3D->m_kLocal.m_Rotate, rot);
 
-    NiAVObject* pFollowTo = abFirstPerson ? pThirdPerson3D : pFirstPerson3D;
-    NiAVObject* pFollowFrom = abFirstPerson ? pFirstPerson3D : pThirdPerson3D;
+    NiAVObject* pFollowTo = abFirstPerson ? pThirdPerson3D : p1st3D;
+    NiAVObject* pFollowFrom = abFirstPerson ? p1st3D : pThirdPerson3D;
     SwapPlayerFollowObjects(pFollowTo, pFollowFrom);
 
     // src: reasoned. The voice and both directional events belong to one switch.
@@ -385,9 +385,9 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     kItemFunctor.arFunctor = &kResult.kFlag.bFound;
     AIProcess_ForEachEquippedItem_lambda_dce27d52(pCurrentProcess, 0x2b, &kItemFunctor);
 
-    CachedValues* pCachedValues = pCurrentProcess->pCachedValues;
-    if (pCachedValues != nullptr)
-        pCachedValues->iFlags &= ~CachedValues::CVF_EYE_LEVEL;
+    CachedValues* pcachedValues = pCurrentProcess->pCachedValues;
+    if (pcachedValues != nullptr)
+        pcachedValues->iFlags &= ~CachedValues::CVF_EYE_LEVEL;
 
     for (unsigned int i = 0; i < 4; ++i)
     {
@@ -395,22 +395,22 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
             ActorMagicCaster_SwitchCastingNode(pMagicCastersA[i]);
     }
 
-    NiAVObject* pCurrent3D = (*reinterpret_cast<PlayerCharacterVTable**>(this))->GetCurrent3D(this);
+    NiAVObject* pobj = (*reinterpret_cast<PlayerCharacterVTable**>(this))->GetCurrent3D(this);
     NiNode* pAddonNode;
     if (abFirstPerson)
     {
         TESObjectREFR_RemoveMasterParticleAddonNodes((*reinterpret_cast<NiAVObjectVTable**>(pThirdPerson3D))->GetAsNode(pThirdPerson3D));
-        pAddonNode = (*reinterpret_cast<NiAVObjectVTable**>(pFirstPerson3D))->GetAsNode(pFirstPerson3D);
+        pAddonNode = (*reinterpret_cast<NiAVObjectVTable**>(p1st3D))->GetAsNode(p1st3D);
     }
     else
     {
-        TESObjectREFR_RemoveMasterParticleAddonNodes((*reinterpret_cast<NiAVObjectVTable**>(pFirstPerson3D))->GetAsNode(pFirstPerson3D));
+        TESObjectREFR_RemoveMasterParticleAddonNodes((*reinterpret_cast<NiAVObjectVTable**>(p1st3D))->GetAsNode(p1st3D));
         pAddonNode = (*reinterpret_cast<NiAVObjectVTable**>(pThirdPerson3D))->GetAsNode(pThirdPerson3D);
     }
     TESObjectREFR_AddMasterParticleAddonNodes(pAddonNode, false);
 
     PlayerCharacter_EnableTorchLight(this);
-    Actor_InitLightingPropertyPtr(this, pCurrent3D);
+    Actor_InitLightingPropertyPtr(this, pobj);
 
     if (bchanging)
     {
@@ -457,9 +457,9 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     {
         if (abFirstPerson)
         {
-            NiNode* pParent = spNiPipboyLight.m_pObject->m_pkParent;
-            if (pParent != nullptr)
-                (*reinterpret_cast<NiAVObjectVTable**>(pParent))->DetachChild(pParent, spNiPipboyLight.m_pObject);
+            NiNode* pparent = spNiPipboyLight.m_pObject->m_pkParent;
+            if (pparent != nullptr)
+                (*reinterpret_cast<NiAVObjectVTable**>(pparent))->DetachChild(pparent, spNiPipboyLight.m_pObject);
         }
         else
         {

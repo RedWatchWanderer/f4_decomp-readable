@@ -399,12 +399,12 @@ ChainExplosion::ChainExplosion(SpawnExplosionData& arData) : Explosion(arData), 
     fEffectiveness(1.0f), fProjectilePower(1.0f), bWaiting(false)
 {
     NextProjectileOrigin = arData.Origin;
-    Projectile* pProjectile;
-    if (arData.pSpawnRef && (pProjectile = arData.pSpawnRef->IsProjectile()) != 0) {
-        SourceWeapon = pProjectile->WeaponSource;
-        eCastingSource = pProjectile->eCastingSource;
-        fProjectilePower = pProjectile->fPower;
-        pOriginalProjectileBase = pProjectile->GetProjectileBase();
+    Projectile* pprojectile;
+    if (arData.pSpawnRef && (pprojectile = arData.pSpawnRef->IsProjectile()) != 0) {
+        SourceWeapon = pprojectile->WeaponSource;
+        eCastingSource = pprojectile->eCastingSource;
+        fProjectilePower = pprojectile->fPower;
+        pOriginalProjectileBase = pprojectile->GetProjectileBase();
     } else {
         MagicSystem::CastingSource eSource = MagicSystem::kCastingSourceCount;
         if (arData.pCaster) {

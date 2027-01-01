@@ -75,24 +75,24 @@ void Struct::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObj
         *asBuffer = '\0';
 
         MemoryManager::AutoScrapBuffer valueBufferMemory(auiBufferSize, 8);
-        char* pValueBuf = static_cast<char*>(valueBufferMemory.pPtr);
+        char* svalueBuffer = static_cast<char*>(valueBufferMemory.pPtr);
 
-        unsigned int uiNumVars = pType->VariablesA_iSize;
-        bool bTruncated = false;
+        unsigned int uivarCount = pType->VariablesA_iSize;
+        bool bdone = false;
 
-        for (unsigned int i = 0; i < uiNumVars && !bTruncated; ++i) {
-            m_vars[i].CastToString(pValueBuf, auiBufferSize, true, abObjectHandleOnly);
-            size_t uiValLen = strlen(pValueBuf);
+        for (unsigned int i = 0; i < uivarCount && !bdone; ++i) {
+            m_vars[i].CastToString(svalueBuffer, auiBufferSize, true, abObjectHandleOnly);
+            size_t uivalueLen = strlen(svalueBuffer);
 
             BSFixedString svarName;
             pType->GetNameForVariable(svarName, i);
-            unsigned int uiNameLen = svarName.QLength();
+            unsigned int uinameLen = svarName.QLength();
 
-            size_t uiNeeded = ((i != 0) ? uiSeparatorLenC : 0) + uiNameLen + uiVarSeparatorLenC + uiValLen;
+            size_t uiNeeded = ((i != 0) ? uiSeparatorLenC : 0) + uinameLen + uiVarSeparatorLenC + uivalueLen;
 
-            size_t uiAvail = (i == uiNumVars - 1) ? (uiSpaceLeft - 2) : (uiSpaceLeft - uiSeparatorLenC - uiTerminatorLenC);
+            size_t uiAvail = (i == uivarCount - 1) ? (uiSpaceLeft - 2) : (uiSpaceLeft - uiSeparatorLenC - uiTerminatorLenC);
 
-            bTruncated = (uiNeeded >= uiAvail);
+            bdone = (uiNeeded >= uiAvail);
 
             if (i != 0) {
                 strcpy_s(asBuffer, uiSpaceLeft, ", ");
@@ -100,18 +100,18 @@ void Struct::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObj
                 asBuffer += uiSeparatorLenC;
             }
 
-            if (!bTruncated) {
+            if (!bdone) {
                 strcpy_s(asBuffer, uiSpaceLeft, svarName.QString());
-                uiSpaceLeft -= uiNameLen;
-                asBuffer += uiNameLen;
+                uiSpaceLeft -= uinameLen;
+                asBuffer += uinameLen;
 
                 strcpy_s(asBuffer, uiSpaceLeft, " = ");
                 uiSpaceLeft -= uiVarSeparatorLenC;
                 asBuffer += uiVarSeparatorLenC;
 
-                strcpy_s(asBuffer, uiSpaceLeft, pValueBuf);
-                uiSpaceLeft -= uiValLen;
-                asBuffer += uiValLen;
+                strcpy_s(asBuffer, uiSpaceLeft, svalueBuffer);
+                uiSpaceLeft -= uivalueLen;
+                asBuffer += uivalueLen;
             } else {
                 strcpy_s(asBuffer, uiSpaceLeft, "...");
                 uiSpaceLeft -= uiEllipsisLenC;
@@ -344,13 +344,13 @@ bool Struct::SaveStruct(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveL
     if (valid) {
         flags |= 2;
     }
-    bool success = arStorage.Write(flags) == ::BSStorageDefs::NONE;
+    bool bretVal = arStorage.Write(flags) == ::BSStorageDefs::NONE;
     if (constructed) {
         uint32_t uivarCount = type->variablesSize;
-        success = success && arStorage.Write(uivarCount) == ::BSStorageDefs::NONE;
-        for (uint32_t uicurVar = 0; success && uicurVar < uivarCount; ++uicurVar) {
-            success = success && variables[uicurVar].WriteVariable(arStorage, aSaveLoadInterface);
-            if (!success) {
+        bretVal = bretVal && arStorage.Write(uivarCount) == ::BSStorageDefs::NONE;
+        for (uint32_t uicurVar = 0; bretVal && uicurVar < uivarCount; ++uicurVar) {
+            bretVal = bretVal && variables[uicurVar].WriteVariable(arStorage, aSaveLoadInterface);
+            if (!bretVal) {
                 BSFixedString svarName("<unknown variable>");
                 type->GetNameForVariable(svarName, uicurVar);
                 char serrorText[1024];
@@ -360,9 +360,9 @@ bool Struct::SaveStruct(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveL
             }
         }
     } else {
-        success = success && arStorage.Write(0) == ::BSStorageDefs::NONE;
+        bretVal = bretVal && arStorage.Write(0) == ::BSStorageDefs::NONE;
     }
-    return success;
+    return bretVal;
 }
 
 }  // namespace BSScript
@@ -408,15 +408,15 @@ public:
 
 uint32_t Node::BSScript_Struct_CountRefsToRef(void* auiRef, void* arCountedRefs, uint32_t auiRecursionLeft)
 {
-    uint32_t total = 0;
+    uint32_t uirefsToRef = 0;
     if (auiRecursionLeft != 0)
     {
         BSAutoLock guard(&lock);
         uint32_t n = header->VariablesA_iSize;
         for (uint32_t i = 0; i < n; ++i)
-            total += BSScript_Variable_CountRefsToRef(&children[i], auiRef, arCountedRefs, auiRecursionLeft - 1);
+            uirefsToRef += BSScript_Variable_CountRefsToRef(&children[i], auiRef, arCountedRefs, auiRecursionLeft - 1);
     }
-    return total;
+    return uirefsToRef;
 }
 }   // namespace ns_BSScript_Struct_CountRefsToRef
 

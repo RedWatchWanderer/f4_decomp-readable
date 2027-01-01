@@ -179,15 +179,15 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
             }
         }
     } else if (strlen(sStartingCellX_uValue_str) && strlen(sStartingCellY_uValue_str)) {
-        int ix = atoi(sStartingCellX_uValue_str);
-        int iy = atoi(sStartingCellY_uValue_str);
+        int icellx = atoi(sStartingCellX_uValue_str);
+        int icelly = atoi(sStartingCellY_uValue_str);
         TESWorldSpace* world = static_cast<TESWorldSpace*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetFormOfTypeAtIndex(0x4a, 0));
         FindStartingWorld func = {world, sStartingWorld_uValue_str};
         TESDataHandler_ForEachFormOfType_FindStartingWorld(BSTSingletonSDMBase_pinstanceS_TESDataHandler, WRLD_ID, func);
         if (world) {
-            apOutStartCell = world->LoadCell(ix, iy);
+            apOutStartCell = world->LoadCell(icellx, icelly);
             if (!apOutStartCell) {
-                apOutStartCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(ix, iy, world, true);
+                apOutStartCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(icellx, icelly, world, true);
             }
         }
     }

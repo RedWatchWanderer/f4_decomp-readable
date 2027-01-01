@@ -631,9 +631,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument);
+    void* self = BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -705,9 +705,9 @@ static inline void swapVariables(Variable* a, Variable* b)
 bool BSScript_NativeFunction1_StubHandler_CallStub_IngredientItem(Variable* arSelf, StubProc apStub, unsigned int p1, VirtualMachine* apVM, unsigned int auiStackID, Variable* arRetValue)
 {
     bool bStubCalled = true;
-    IngredientItem* pItem = BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arSelf, apVM);
-    if (pItem != nullptr)
-        apStub(apVM, auiStackID, pItem, p1);
+    IngredientItem* self = BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arSelf, apVM);
+    if (self != nullptr)
+        apStub(apVM, auiStackID, self, p1);
     else
         bStubCalled = false;
 

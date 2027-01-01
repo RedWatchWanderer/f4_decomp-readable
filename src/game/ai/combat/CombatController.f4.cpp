@@ -1635,11 +1635,11 @@ public:
 bool CombatController::CheckValidTarget(TESObjectREFR& arRef) const
 {
     bool bValid = false;
-    Actor* pActor = arRef.cFormType == ACHR_ID ? static_cast<Actor*>(&arRef) : 0;
-    if (pActor)
+    Actor* pactor = arRef.cFormType == ACHR_ID ? static_cast<Actor*>(&arRef) : 0;
+    if (pactor)
     {
         if (pCombatGroup)
-            bValid = pCombatGroup->IsTarget(pActor);
+            bValid = pCombatGroup->IsTarget(pactor);
     }
     else
     {
@@ -2654,8 +2654,8 @@ void CombatController::UpdatePackageData(TESPackage* apCurrentPackage)
 	if (bInactive)
 	{
 		ActorSmartPtr<Actor> spattacker(GetAttacker());
-		ActorPackage* pPackage = static_cast<Actor*>(spattacker)->pCurrentProcess->GetRunningPackage();
-		if (!pPackage || pPackage->IsNotFlag27Set())
+		ActorPackage* peditorPackage = static_cast<Actor*>(spattacker)->pCurrentProcess->GetRunningPackage();
+		if (!peditorPackage || peditorPackage->IsNotFlag27Set())
 			SetInactive(false);
 	}
 }
@@ -2921,12 +2921,12 @@ public:
 // src: PC_PDB_2019 0x14089ed70
 bool CombatController::UpdateStance()
 {
-    bool updated = true;
+    bool bresult = true;
     if (!bUpdatingStance)
     {
         ActorHandle attackerHandle = hAttacker;
         CombatHandlePtrProxy<Actor> proxy(spCachedAttacker.pointer, attackerHandle);
-        bUpdatingStance = updated;
+        bUpdatingStance = bresult;
         CombatHandlePtr<Actor> spattacker(proxy);
         Actor* attacker = spattacker.get();
 
@@ -2937,7 +2937,7 @@ bool CombatController::UpdateStance()
             if (eCurrentStance == kLeftLeanStance || eCurrentStance == kRightLeanStance)
             {
                 const ActionInput::Data& d1 = ActionInput::Data(); // Q14: keep ActionInput::Data temporaries in separate stack slots
-                updated = CombatAnimation::Execute(
+                bresult = CombatAnimation::Execute(
                     attacker, CombatAnimation::kStopLeaning, d1);
             }
 
@@ -2952,18 +2952,18 @@ bool CombatController::UpdateStance()
                 (eCurrentStance == kCrouchedStance && attacker->GetSitSleepState() == ActorState::kSitting))
             {
                 const ActionInput::Data& d2 = ActionInput::Data(); // Q14: keep ActionInput::Data temporaries in separate stack slots
-                updated = CombatAnimation::Execute(
+                bresult = CombatAnimation::Execute(
                     attacker, CombatAnimation::kChangeSneak, d2);
             }
 
-            if (updated)
+            if (bresult)
                 eCurrentStance = eDesiredStance;
         }
 
         bUpdatingStance = false;
     }
 
-    return updated;
+    return bresult;
 }
 }   // namespace ns_CombatController_UpdateStance
 
@@ -3544,8 +3544,8 @@ void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   for (unsigned i = 0; i < uiobjCount; ++i)
     CombatObjectArray[i] = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 
-  unsigned uiTreeCount = apLoadGameBuffer->LoadVariableSizedValue();
-  for (unsigned i = 0; i < uiTreeCount; ++i) {
+  unsigned uisaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+  for (unsigned i = 0; i < uisaveGameCount; ++i) {
     BSFixedStringCS treeName;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, treeName);
     BSFixedStringCS overrideTreeName;
@@ -5445,7 +5445,7 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     if (kAvoidNodes.size())
     {
-        BSAutoLock<BSSpinLock> kLocker(Lock);
+        BSAutoLock<BSSpinLock> theLock(Lock);
         MapVisitor<F> kVisitor = { &eresult, &aFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_882714d8(kVisitor);
     }

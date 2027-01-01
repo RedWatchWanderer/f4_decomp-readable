@@ -511,12 +511,12 @@ bool GetFurnitureExitTranslation(const TESObjectREFR& arInteractingRef, const TE
     bool result = false;
     BSScrapArray<InteractionData> exitData(9);
     EVENT_COLLECT_FILTER filter;
-    bool usePlayerKeyword = false;
+    bool bfirstPerson = false;
     if (abForPlayer) {
         BGSDefaultObjectManager& manager = BGSDefaultObjectManager::QInstance();
-        usePlayerKeyword = arFurniture.HasKeyword(static_cast<BGSKeyword*>(manager.pObjectArray[222]), 0);
+        bfirstPerson = arFurniture.HasKeyword(static_cast<BGSKeyword*>(manager.pObjectArray[222]), 0);
     }
-    CollectInteractionData(arInteractingRace, aInteractingSex, usePlayerKeyword,
+    CollectInteractionData(arInteractingRace, aInteractingSex, bfirstPerson,
                            static_cast<BGSAnimationSubGraphDataSingleton::Role>(::BGSAnimationSubGraphDataSingleton::SGR_FURNITURE), 0x8b,
                            &arInteractingRef, &arFurniture, &filter, exitData);
     if (exitData.size) {
@@ -817,8 +817,8 @@ namespace {
 bool CollectQualifyingIdlesForBehaviors(const BSScrapArray<BGSBehaviorRootData>& arRootA, const unsigned int& arRaceIDC, DEFAULT_OBJECT eAction, const TESObjectREFR* apActionRef, const TESObjectREFR* apActivatedRef, const EVENT_COLLECT_FILTER* apFilter, bool abIgnoreConditionsC, BSScrapArray<CollectQualifyingIdlesHelperData>& arIdleA)
 {
     BSScrapArray<BSTTuple<IDLE_ANIM_ROOT*, unsigned int> > idleRootA(arRootA.size);
-    for (unsigned int i = 0; i < arRootA.size; ++i)
-        idleRootA.Add(BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleAnimRoot(arRootA[i].IdleManagerRootToUse.QString()), i);
+    for (unsigned int ui = 0; ui < arRootA.size; ++ui)
+        idleRootA.Add(BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleAnimRoot(arRootA[ui].IdleManagerRootToUse.QString()), ui);
 
     bool bResult = idleRootA.size != 0;
     if (idleRootA.size) {
@@ -1164,9 +1164,9 @@ void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::C
     unsigned aiStartIndex, unsigned aiCount, const AnimationClipDataSingleton::AnimationClipData& aP0,
     const SubgraphIdentifier& aP1, const BSFixedString& aP2, bool aP3)
 {
-    InteractionUtils::InteractionCombatData* next = static_cast<InteractionUtils::InteractionCombatData*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) InteractionUtils::InteractionCombatData(aP0, aP1, aP2, aP3);
+    InteractionUtils::InteractionCombatData* ploc = static_cast<InteractionUtils::InteractionCombatData*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) InteractionUtils::InteractionCombatData(aP0, aP1, aP2, aP3);
 }
 }   // namespace ns_BSTArray_ConstructItems_InteractionCombatData
 
@@ -1205,9 +1205,9 @@ void BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>::Construc
     unsigned aiStartIndex, unsigned aiCount, const TESIdleForm& aP0,
     const BSFixedString& aP1, const BSFixedString& aP2, const SubgraphIdentifier& aP3)
 {
-    CollectQualifyingIdlesHelperData* next = static_cast<CollectQualifyingIdlesHelperData*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) CollectQualifyingIdlesHelperData(aP0, aP1, aP2, aP3);
+    CollectQualifyingIdlesHelperData* ploc = static_cast<CollectQualifyingIdlesHelperData*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CollectQualifyingIdlesHelperData(aP0, aP1, aP2, aP3);
 }
 }   // namespace ns_BSTArray_ConstructItems_CollectQualifyingIdlesHelperData
 

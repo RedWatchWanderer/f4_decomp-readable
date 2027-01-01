@@ -239,9 +239,9 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
     if (splistener && spspeaker != TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen) {
         Actor *pactor = spspeaker->cFormType == ACHR_ID ? static_cast<Actor *>(spspeaker.m_pObject) : 0;
         if (pactor && pactor->pCurrentProcess) {
-            BSFaceGenAnimationData *pfaceData = AIProcess_GetFaceAnimationData(pactor->pCurrentProcess, *pactor);
-            if (pfaceData) {
-                if (pfaceData->ucLipSynchState != BSFaceGenAnimationData::LIP_SYNC_STATE_PLAYING)
+            BSFaceGenAnimationData *pfaceAnim = AIProcess_GetFaceAnimationData(pactor->pCurrentProcess, *pactor);
+            if (pfaceAnim) {
+                if (pfaceAnim->ucLipSynchState != BSFaceGenAnimationData::LIP_SYNC_STATE_PLAYING)
                     bwait = true;
             } else if (pactor->fVoiceTimer == -1.0f) {
                 bwait = true;

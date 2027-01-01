@@ -154,17 +154,17 @@ extern BSMTAManager::RegisterObjectTask* BSMTAManager_RegisterObjectTasksA;
 void BSMTAManager::RegisterObjects(BSMTAManager::JobData& arJobData)
 {
     ScopedMemoryContext scope(0x1e);
-    uint32_t idx = _InterlockedExchangeAdd(&BSMTAManager_RegisterObjectIndex, 1);
-    while (idx < BSMTAManager_RegisterObjectTasksA_iSize)
+    uint32_t i = _InterlockedExchangeAdd(&BSMTAManager_RegisterObjectIndex, 1);
+    while (i < BSMTAManager_RegisterObjectTasksA_iSize)
     {
-        RegisterObjectTask& rtask = BSMTAManager_RegisterObjectTasksA[idx];
+        RegisterObjectTask& rtask = BSMTAManager_RegisterObjectTasksA[i];
         rtask.pOwner = &arJobData;
         rtask.RegisterBatchRendererPassIndex = arJobData.RegisterBatchRendererPassA_iSize;
         rtask.RegisterGeometryGroupPassIndex = arJobData.RegisterGeometryGroupPassA_iSize;
         rtask.Execute();
         rtask.RegisterBatchRendererPassCount = arJobData.RegisterBatchRendererPassA_iSize - rtask.RegisterBatchRendererPassIndex;
         rtask.RegisterGeometryGroupPassCount = arJobData.RegisterGeometryGroupPassA_iSize - rtask.RegisterGeometryGroupPassIndex;
-        idx = _InterlockedExchangeAdd(&BSMTAManager_RegisterObjectIndex, 1);
+        i = _InterlockedExchangeAdd(&BSMTAManager_RegisterObjectIndex, 1);
     }
 }
 }   // namespace ns_BSMTAManager_RegisterObjects

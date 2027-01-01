@@ -323,7 +323,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
     TESObjectREFR *pClosestDoor = 0;
     float fMaxDistance = fCombatFleeDoorDistanceMax_uValue_str;
     float fClosestDistanceSq = fMaxDistance * fMaxDistance;
-    TESObjectREFR *pLastDoor =
+    TESObjectREFR *plastFleeDoor =
         fCombatFleeLastDoorRestrictTime_uValue_str > AITimer_fTimer - lastFleeDoorData.Second ? lastFleeDoorData.First : 0;
     BGSWorldLocation closestDoorTeleportWorldLoc(NiPoint3::ZERO);
     DoorArena<TESObjectREFR *> doorArray;
@@ -333,12 +333,12 @@ void CombatBehaviorFleeThroughDoor::Enter() {
     for (TESObjectREFR *const &rpDoor : doorArray) {
       TESObjectREFR *pDoor = rpDoor;
       if (pDoor && !IsFlagSet(pDoor->iFormFlags, 11) && !IsFlagSet(pDoor->iFormFlags, 5) &&
-          pDoor != pLastDoor) {
+          pDoor != plastFleeDoor) {
         DoorTeleportData *pTeleport = TESObjectREFR_GetTeleport(pDoor);
         NiPointer<TESObjectREFR> splinkedDoor;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pTeleport->GetLinkedDoor(), splinkedDoor);
         TESObjectREFR *pLinked = splinkedDoor.ptr;
-        if (!pLinked || pLinked == pLastDoor || IsFlagSet(pLinked->iFormFlags, 11) ||
+        if (!pLinked || pLinked == plastFleeDoor || IsFlagSet(pLinked->iFormFlags, 11) ||
             IsFlagSet(pLinked->iFormFlags, 5))
           continue;
         if (bEncounterZoneTargetRestrict_uValue_str && !CombatUtilities_CheckEncounterZoneBoundary(spattacker.pObject, TESObjectREFR_GetEncounterZone(pLinked)))

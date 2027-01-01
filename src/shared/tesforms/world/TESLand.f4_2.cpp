@@ -378,15 +378,15 @@ void TESObjectLAND::PreloadGrassData(QueuedFile* apParent)
         for (uint32_t i = 0; i < 4; ++i) {
             TESLandTexture* pTexture = pLoadedData->pDefQuadTexture[i];
             if (pTexture) {
-                BSSimpleList<TESGrass*>* pNode = pTexture->GetGrassList();
-                while (pNode) {
-                    if (!pNode->m_pkNext && !pNode->m_item) {
+                BSSimpleList<TESGrass*>* plist = pTexture->GetGrassList();
+                while (plist) {
+                    if (!plist->m_pkNext && !plist->m_item) {
                         break;
                     }
-                    if (addedgrassA.GetItemIndex(pNode->m_item) == 0xffffffff) {
-                        addedgrassA.Add(pNode->m_item);
+                    if (addedgrassA.GetItemIndex(plist->m_item) == 0xffffffff) {
+                        addedgrassA.Add(plist->m_item);
                     }
-                    pNode = pNode->m_pkNext;
+                    plist = plist->m_pkNext;
                 }
             }
         }
@@ -394,26 +394,26 @@ void TESObjectLAND::PreloadGrassData(QueuedFile* apParent)
             for (uint32_t j = 0; j < 12; ++j) {
                 TESLandTexture* pTexture = pLoadedData->pQuadTextureArray[i][j];
                 if (pTexture) {
-                    BSSimpleList<TESGrass*>* pNode = pTexture->GetGrassList();
-                    while (pNode) {
-                        if (!pNode->m_pkNext && !pNode->m_item) {
+                    BSSimpleList<TESGrass*>* plist = pTexture->GetGrassList();
+                    while (plist) {
+                        if (!plist->m_pkNext && !plist->m_item) {
                             break;
                         }
-                        if (addedgrassA.GetItemIndex(pNode->m_item) == 0xffffffff) {
-                            addedgrassA.Add(pNode->m_item);
+                        if (addedgrassA.GetItemIndex(plist->m_item) == 0xffffffff) {
+                            addedgrassA.Add(plist->m_item);
                         }
-                        pNode = pNode->m_pkNext;
+                        plist = plist->m_pkNext;
                     }
                 }
             }
         }
         if (addedgrassA.size != 0) {
             BSModelDB::DBTraits::ArgsType args;
-            const uint32_t uiLoadLevel = args.uiLoadLevel;
+            const uint32_t uiloadlevel = args.uiLoadLevel;
             void* pMemory = MemoryManager::GlobalAllocate(sizeof(BGSQueuedGrassModelHandles));
             NiPointer<BGSQueuedGrassModelHandles> spHandles(pMemory ? BGSQueuedGrassModelHandles_ctor(pMemory, apParent ? apParent->GetPriority() : IO_TASK_PRIORITY_CRITICAL, apParent) : nullptr);
             for (uint32_t i = 0; i < addedgrassA.size; ++i) {
-                addedgrassA.GetData()[i]->QueueChildData(apParent, uiLoadLevel);
+                addedgrassA.GetData()[i]->QueueChildData(apParent, uiloadlevel);
                 spHandles->AddRequest(addedgrassA.GetData()[i], args);
             }
             spHandles->QueueMe();

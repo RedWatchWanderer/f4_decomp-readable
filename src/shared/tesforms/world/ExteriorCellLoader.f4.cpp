@@ -1226,7 +1226,7 @@ unsigned int ExteriorCellLoader::TryCancelTasks()
     BSTHashMap<unsigned int, NiPointer<CellLoaderTask>, BSTDefaultScatterTable>::Iterator iter = QueuedCellMap.begin();
     BSTHashMap<unsigned int, NiPointer<CellLoaderTask>, BSTDefaultScatterTable>::EntryType*& pIterCurr = iter.pCurr;
     BSTHashMap<unsigned int, NiPointer<CellLoaderTask>, BSTDefaultScatterTable>::Iterator iterEnd = QueuedCellMap.end();
-    unsigned int uiRemainingCount = 0;
+    unsigned int uinumUncancelledTasks = 0;
     NiPointer<CellLoaderTask> spTask;
     bExteriorCellIteration = true;
     for (; pIterCurr != iterEnd.pCurr;)
@@ -1241,11 +1241,11 @@ unsigned int ExteriorCellLoader::TryCancelTasks()
         else
         {
             ++iter;
-            ++uiRemainingCount;
+            ++uinumUncancelledTasks;
         }
     }
     bExteriorCellIteration = false;
-    return uiRemainingCount;
+    return uinumUncancelledTasks;
 }
 }   // namespace ns_ExteriorCellLoader_TryCancelTasks
 
@@ -1571,9 +1571,9 @@ void ExteriorCellLoader::WaitForTasks() {
   for (TaskArena::const_iterator it = delayedremoveA.begin(),
                                  last = delayedremoveA.end();
        it != last; ++it) {
-    TaskPtr task(*it);
-    task.ptr->Finalize();
-    QueuedCellMap.Remove(task.ptr->Key());
+    TaskPtr sptask(*it);
+    sptask.ptr->Finalize();
+    QueuedCellMap.Remove(sptask.ptr->Key());
   }
   bExteriorCellIteration = false;
 }

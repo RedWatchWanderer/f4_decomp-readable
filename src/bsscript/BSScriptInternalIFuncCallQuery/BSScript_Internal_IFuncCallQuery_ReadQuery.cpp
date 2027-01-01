@@ -284,21 +284,21 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
     BSScript::Variable kself;
     bool readArg = readObjType && kself.ReadVariable(akStorage, akSaveLoadInterface, arkVM, arbDataValid);
 
-    uint32_t argCount = 0;
+    uint32_t uinumArgs = 0;
     uint32_t serialized;
     bool hasData;
     if (readArg && akStorage.Read(4, &serialized) == 0) {
-        argCount = serialized;
+        uinumArgs = serialized;
         hasData = true;
     } else {
         hasData = false;
     }
 
     BSScrapArray<BSScript::Variable> kargs;
-    kargs.Reserve(argCount);
+    kargs.Reserve(uinumArgs);
 
     BSScript::Variable kcurArg;
-    for (uint32_t i = 0; i < argCount; ++i) {
+    for (uint32_t uicurArg = 0; uicurArg < uinumArgs; ++uicurArg) {
         if (!hasData)
             break;
         hasData = kcurArg.ReadVariable(akStorage, akSaveLoadInterface, arkVM, arbDataValid);

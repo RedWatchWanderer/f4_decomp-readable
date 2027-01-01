@@ -179,36 +179,36 @@ extern void Actor_StealAlarm(Actor* self, TESObjectREFR* apRef, BGSObjectInstanc
 // src: PC_PDB_2019 0x140339850
 bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef,
                              TESBoundObject* apObjecttoGet, int aicount) {
-    Actor* actor = apActionRef
+    Actor* pActionActor = apActionRef
         ? (apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0)
         : 0;
     PACKAGE_OBJECT_TYPE eUseItem = POTYPE_NONE;
-    if (actor) {
-        bool owner = false;
+    if (pActionActor) {
+        bool bignorelock = false;
         if (apActionRef != TESObjectREFR_pPlayerRefr) {
-            owner = TESObjectREFR_IsAnOwner(apItemActivated, actor, true, false);
+            bignorelock = TESObjectREFR_IsAnOwner(apItemActivated, pActionActor, true, false);
         } else {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(actor->pCurrentProcess, actor, DIALOGUE_TYPE(7), DIALOGUE_SUBTYPE(0x77),
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(pActionActor->pCurrentProcess, pActionActor, DIALOGUE_TYPE(7), DIALOGUE_SUBTYPE(0x77),
                           apItemActivated, 0, false, false, false, false);
         }
 
-        REFR_LOCK* lock = TESObjectREFR_GetLock(apItemActivated);
+        REFR_LOCK* pLock = TESObjectREFR_GetLock(apItemActivated);
         ExtraLock* pextralock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
-        if (lock && (lock->cFlags & 1) && !owner) {
-            if (lock->pKey && Actor_HasObjects(actor, lock->pKey, POTYPE_NONE, 1, 0, eUseItem)) {
-                if (actor == TESObjectREFR_pPlayerRefr) {
+        if (pLock && (pLock->cFlags & 1) && !bignorelock) {
+            if (pLock->pKey && Actor_HasObjects(pActionActor, pLock->pKey, POTYPE_NONE, 1, 0, eUseItem)) {
+                if (pActionActor == TESObjectREFR_pPlayerRefr) {
                     if (pextralock) {
                         REFR_LOCK_SetLocked(pextralock->pLock, false);
                         TESObjectREFR_AddLockChange(apItemActivated);
                     }
                     const char* fmt = sOpenWithKey_uValue_str;
                     char pkeymessage[0xff];
-                    BSsprintf_char_uint64(pkeymessage, sizeof(pkeymessage), fmt, lock->pKey->GetFullName());
+                    BSsprintf_char_uint64(pkeymessage, sizeof(pkeymessage), fmt, pLock->pKey->GetFullName());
                     SendHUDMessage_ShowHUDMessage(pkeymessage, "UILockpickingUnlock", true, true);
-                    TESObjectREFR_ActivateRef(apItemActivated, actor, 0, 1, false, false, false);
+                    TESObjectREFR_ActivateRef(apItemActivated, pActionActor, 0, 1, false, false, false);
                     return true;
                 }
-            } else if (actor == TESObjectREFR_pPlayerRefr) {
+            } else if (pActionActor == TESObjectREFR_pPlayerRefr) {
                 if (!PlayerCharacter_TryUnlockObject(pPlayer_2, apItemActivated, false))
                     return false;
             } else if (pextralock) {
@@ -217,13 +217,13 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             }
         }
 
-        if (actor == TESObjectREFR_pPlayerRefr) {
-            bool opened = BGSOpenCloseForm_GetOpenState(apItemActivated) == BGSOpenCloseForm::kOpen;
-            ContainerMenu_OpenContainerMenu(*apItemActivated, ContainerMenuMode(0), !opened);
-            if (opened)
-                HandleOpenFinish(apItemActivated, actor);
+        if (pActionActor == TESObjectREFR_pPlayerRefr) {
+            bool containerIsOpen = BGSOpenCloseForm_GetOpenState(apItemActivated) == BGSOpenCloseForm::kOpen;
+            ContainerMenu_OpenContainerMenu(*apItemActivated, ContainerMenuMode(0), !containerIsOpen);
+            if (containerIsOpen)
+                HandleOpenFinish(apItemActivated, pActionActor);
             else
-                BGSOpenCloseForm_HandleActivate(apItemActivated, actor);
+                BGSOpenCloseForm_HandleActivate(apItemActivated, pActionActor);
             return true;
         }
 
@@ -234,7 +234,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         ExtraDataList_SetOpenCloseActivateRef(extra, active);
 
         if (apObjecttoGet) {
-            RemoveItemData data(apObjecttoGet, aicount, ITEM_REMOVE_REASON(4), actor);
+            RemoveItemData data(apObjecttoGet, aicount, ITEM_REMOVE_REASON(4), pActionActor);
             data.StackDataA.Push(0);
             ReferenceHandle dropped;
             const ReferenceMethods* methods = *reinterpret_cast<const ReferenceMethods* const*>(apItemActivated);
@@ -242,9 +242,9 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         }
 
         BGSObjectInstance objInstance(apObjecttoGet, 0);
-        if (!TESObjectREFR_IsAnOwner(apItemActivated, actor, true, false) &&
+        if (!TESObjectREFR_IsAnOwner(apItemActivated, pActionActor, true, false) &&
             !ExtraDataList_GetOwnedNoCrime(apItemActivated->spExtraList.pPtr)) {
-            Actor_StealAlarm(actor, apItemActivated, &objInstance, aicount, 1, 0, true);
+            Actor_StealAlarm(pActionActor, apItemActivated, &objInstance, aicount, 1, 0, true);
         }
         return true;
     }

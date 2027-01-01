@@ -53,9 +53,9 @@ public:
 
 // src: PC_PDB_2019 0x140140330
 void BGSIdleCollection::Load(TESFile *apFile) {
-  int chunk = TESFile_GetTESChunk(apFile);
-  if (IsIdleChunk(chunk)) {
-    switch (chunk) {
+  int chunkid = TESFile_GetTESChunk(apFile);
+  if (IsIdleChunk(chunkid)) {
+    switch (chunkid) {
     case IDLF:
       TESFile_GetChunkData_uint(apFile, &cIdleFlags, sizeof(cIdleFlags));
       break;

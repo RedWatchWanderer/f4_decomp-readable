@@ -303,8 +303,8 @@ public:
 // src: PC_PDB_2019 0x1412e2030
 bool HandlePolicy::GetHandleType(uint64_t auiHandle, uint32_t& aruiType) const
 {
-    bool bValid = (auiHandle != EmptyHandle());
-    if (bValid) {
+    bool bretVal = (auiHandle != EmptyHandle());
+    if (bretVal) {
         uint16_t usUpper = static_cast<uint16_t>(auiHandle >> 48);
         if (usUpper == 0) {
             uint16_t usAlias = static_cast<uint16_t>(auiHandle >> 32);
@@ -321,18 +321,18 @@ bool HandlePolicy::GetHandleType(uint64_t auiHandle, uint32_t& aruiType) const
                         } else if (BGSRefAlias::IsRefAlias(pAlias)) {
                             aruiType = 0xa1;
                         } else {
-                            bValid = false;
+                            bretVal = false;
                         }
                     } else {
-                        bValid = false;
+                        bretVal = false;
                     }
                 } else {
-                    bValid = false;
+                    bretVal = false;
                 }
             } else {
                 ENUM_FORM_ID eFormType = TESForm::GetFormTypeByNumericID(uiFormID);
                 aruiType = eFormType;
-                bValid = (eFormType != 0);
+                bretVal = (eFormType != 0);
             }
         } else if (usUpper == 1) {
             aruiType = 0x40;
@@ -341,10 +341,10 @@ bool HandlePolicy::GetHandleType(uint64_t auiHandle, uint32_t& aruiType) const
         } else if (usUpper == 3) {
             aruiType = 0xa4;
         } else {
-            bValid = false;
+            bretVal = false;
         }
     }
-    return bValid;
+    return bretVal;
 }
 
 } // namespace GameScript
@@ -408,8 +408,8 @@ namespace GameScript
 // src: PC_PDB_2019 0x1412e2150
 bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
 {
-    bool bLoaded = (auiHandle == EmptyHandle());
-    if (!bLoaded)
+    bool bretVal = (auiHandle == EmptyHandle());
+    if (!bretVal)
     {
         unsigned short usType = static_cast<unsigned short>(auiHandle >> 48);
         if (usType == 0)
@@ -419,7 +419,7 @@ bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
             if (usAliasID == 0xFFFF)
             {
                 TESForm* pForm = TESForm_GetFormByNumericID(uiFormID);
-                bLoaded = pForm && !IsFormStillLoading(pForm);
+                bretVal = pForm && !IsFormStillLoading(pForm);
             }
             else
             {
@@ -429,7 +429,7 @@ bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
                 {
                     pAlias = static_cast<TESQuest*>(pForm)->GetAlias(usAliasID);
                 }
-                bLoaded = pAlias && !IsFormStillLoading(pAlias->pOwningQuest);
+                bretVal = pAlias && !IsFormStillLoading(pAlias->pOwningQuest);
             }
         }
         else if (usType == 1)
@@ -437,19 +437,19 @@ bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
             TESObjectREFR* pRefr = GetInventoryObjectRefr(
                 static_cast<unsigned short>(auiHandle >> 32),
                 static_cast<unsigned int>(auiHandle));
-            bLoaded = pRefr && !IsFormStillLoading(pRefr);
+            bretVal = pRefr && !IsFormStillLoading(pRefr);
         }
         else if (usType == 2)
         {
             TESForm* pForm = TESForm_GetFormByNumericID(static_cast<unsigned int>(auiHandle));
-            bLoaded = pForm && !IsFormStillLoading(pForm);
+            bretVal = pForm && !IsFormStillLoading(pForm);
         }
         else if (usType == 3)
         {
-            bLoaded = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->IsLayerInUse(static_cast<unsigned int>(auiHandle));
+            bretVal = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->IsLayerInUse(static_cast<unsigned int>(auiHandle));
         }
     }
-    return bLoaded;
+    return bretVal;
 }
 }   // namespace ns_GameScript_HandlePolicy_IsHandleLoaded
 
@@ -922,19 +922,19 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
         uint16_t usType = (uint16_t)(auiHandle >> 48);
         if (usType == 0) {
             if (HandleIsType(0, auiHandle)) {
-                TESForm* pForm = (TESForm*)GetObjectForHandle(0, auiHandle);
-                if (pForm) {
-                    if (pForm->cFormType == 0x4f) {
-                        pQuest = ((TopicInfo*)pForm)->GetQuest();
+                TESForm* pform = (TESForm*)GetObjectForHandle(0, auiHandle);
+                if (pform) {
+                    if (pform->cFormType == 0x4f) {
+                        pQuest = ((TopicInfo*)pform)->GetQuest();
                         if (pQuest) {
                             CopyName(snameBuffer, pQuest->GetEditorName());
-                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on quest %s (%08X)", pForm->iFormID, snameBuffer, pQuest->iFormID);
+                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on quest %s (%08X)", pform->iFormID, snameBuffer, pQuest->iFormID);
                         } else {
-                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on <nullptr quest>", pForm->iFormID);
+                            FormatTextBuffer(sbuffer, 0x104, "topic info %08X on <nullptr quest>", pform->iFormID);
                         }
                     } else {
-                        CopyName(snameBuffer, pForm->GetEditorName());
-                        FormatTextBuffer(sbuffer, 0x104, "%s (%08X)", snameBuffer, pForm->iFormID);
+                        CopyName(snameBuffer, pform->GetEditorName());
+                        FormatTextBuffer(sbuffer, 0x104, "%s (%08X)", snameBuffer, pform->iFormID);
                     }
                     goto done;
                 }
@@ -1146,7 +1146,7 @@ private:
 
 // src: PC_PDB_2019 0x1412e4290
 unsigned int HandlePolicy::GetSaveRemappedFormID(unsigned int aSavedFormID) const {
-    BSAutoLock<BSSpinLock> lock(RemapLock);
+    BSAutoLock<BSSpinLock> autoLock(RemapLock);
     ChangedFormIDs.GetAt(aSavedFormID, aSavedFormID);
     return aSavedFormID;
 }
@@ -1859,9 +1859,9 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void* GameScript_GetInventoryObjectBase(uint16_t ausInventoryID, uint32_t auiContainerID)
 {
     void* ret = 0;
-    void* object = TESForm_GetFormByNumericID(auiContainerID);
-    if (object != 0) {
-        TESObjectREFR* prefr = reinterpret_cast<TESObjectREFR*>(((TESForm *)object)->IsReference());
+    void* pform = TESForm_GetFormByNumericID(auiContainerID);
+    if (pform != 0) {
+        TESObjectREFR* prefr = reinterpret_cast<TESObjectREFR*>(((TESForm *)pform)->IsReference());
         if (prefr != 0) {
             ResultPair kvisitor;
             kvisitor.pFoundObj = ret;
@@ -2138,14 +2138,14 @@ struct VisitEntryClosure {
 };
 
 int VisitEntryClosure::BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(ContainerObject* apContObj) const {
-    int result = 1;
+    int eresult = 1;
     if (apContObj) {
         ritem->Set(apContObj->pObj, apContObj->i_count);
         VisitState* visit = arFunctor;
         BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(ritem, visit);
-        result = visit->eResult;
+        eresult = visit->eResult;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call
 
@@ -2172,29 +2172,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_unsigned_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned___int64_unsigned_int* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned___int64_unsigned_int* prev = 0;
+        BSTScatterTableEntry_unsigned___int64_unsigned_int* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned___int64_unsigned_int* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
-                    BSTScatterTableEntry_unsigned___int64_unsigned_int* next = entry->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_unsigned___int64_unsigned_int* pfree = pentry->pNext;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->pNext = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->pNext = table->sentinel;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int), next, sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int), pfree, sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2224,29 +2224,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_unsigned_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned___int64_bool* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned___int64_bool* prev = 0;
+        BSTScatterTableEntry_unsigned___int64_bool* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned___int64_bool* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
-                    BSTScatterTableEntry_unsigned___int64_bool* next = entry->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_unsigned___int64_bool* pfree = pentry->pNext;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->pNext = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->pNext = table->sentinel;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned___int64_bool), next, sizeof(BSTScatterTableEntry_unsigned___int64_bool));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned___int64_bool), pfree, sizeof(BSTScatterTableEntry_unsigned___int64_bool));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2298,8 +2298,8 @@ void IterScatterTable::PurgeMatchingEntries() {
     }
     IterEntry* end2 = entries ? entries + capacity : 0;
     while (cur != end2) {
-        bool remove = cur->flag ? GameScript_PersistObject(cur->key) : GameScript_ReleaseObject(cur->key);
-        if (remove) {
+        bool bshouldDelete = cur->flag ? GameScript_PersistObject(cur->key) : GameScript_ReleaseObject(cur->key);
+        if (bshouldDelete) {
             IterEntry* next = cur->next;
             if (next) {
                 IterEntry* toFree;
@@ -2355,11 +2355,11 @@ struct BSTArray {
 extern "C" uint32_t Find_BSInputEnableLayer(BSTArray* arArray, uint32_t* arValue, uint32_t aiStartIndex, bool (*arFunctor)(void*, uint32_t))
 {
     uint32_t isize = arArray->iSize;
-    uint32_t idx = 0xFFFFFFFF;
+    uint32_t iretIndex = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
     if (i < isize) {
         do {
-            if (idx != 0xFFFFFFFF) {
+            if (iretIndex != 0xFFFFFFFF) {
                 break;
             }
             void* base = arArray->pBuffer;
@@ -2367,12 +2367,12 @@ extern "C" uint32_t Find_BSInputEnableLayer(BSTArray* arArray, uint32_t* arValue
             uint32_t off = i;
             void* elem = static_cast<uint8_t*>(base) + static_cast<uint64_t>(off) * 8;
             if (arFunctor(elem, *arValue)) {
-                idx = i;
+                iretIndex = i;
             }
             ++i;
         } while (i < isize);
     }
-    return idx;
+    return iretIndex;
 }
 }   // namespace ns_Find_BSInputEnableLayer
 
@@ -2885,13 +2885,13 @@ static int ApplyItem(Context* ctx, ContainerObject* item)
 
 int TESContainer::TESContainer_ForEachContainerObject_lambda_3c69f32d(Context* arFunc)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
-        result = ApplyItem(arFunc, pContainerObjectsA[i]);
-        if (result != 1)
+        eresult = ApplyItem(arFunc, pContainerObjectsA[i]);
+        if (eresult != 1)
             i = uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_3c69f32d
 
@@ -2998,13 +2998,13 @@ struct FindBaseObjVisitor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = spStackData;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(stack->spExtra);
-        stack = stack->spNextStack;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    Stack* pstack = spStackData;
+    while (eresult == BSContainer::kContinue && pstack) {
+        eresult = functor(pstack->spExtra);
+        pstack = pstack->spNextStack;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor
 
@@ -3053,13 +3053,13 @@ public:
 // src: PC_PDB_2019 0x1412e6080
 BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem const* this_, FindRefrObjVisitor& arFunctor)
 {
-    Stack* stack = this_->spStackData;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    Stack* pstack = this_->spStackData;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
     int zero = 0;
 
-    while (stack)
+    while (pstack)
     {
-        ExtraDataList* extra = stack->spExtra;
+        ExtraDataList* extra = pstack->spExtra;
         unsigned short id = (unsigned short)zero;
         unsigned int unique = (unsigned int)zero;
         extra->GetUniqueID(id, unique);
@@ -3080,13 +3080,13 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefr
                     ((void (*)(BSHandleRefObject*))rc->m_vtable[1])(rc);
             }
         }
-        result = (BSContainer::ForEachResult)arFunctor.eResult;
-        stack = stack->spNextStack;
-        if (result == BSContainer::kContinue)
+        eresult = (BSContainer::ForEachResult)arFunctor.eResult;
+        pstack = pstack->spNextStack;
+        if (eresult == BSContainer::kContinue)
             continue;
         break;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor
 
@@ -3183,16 +3183,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_uint64_uint(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                release(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                release(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (freeEntries) {
             PoolEntry* block = owner->entries;
@@ -3404,16 +3404,16 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(BSTScatterTableKernel
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned___int64_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned___int64_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -3485,16 +3485,16 @@ bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(BSTScatter
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned___int64_bool* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned___int64_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -4217,10 +4217,10 @@ struct CountedPointerArray {
 uint32_t CountedPointerArray::BSTArray_Add_BSInputEnableLayer(const BSTSmartPointer_BSInputEnableLayer& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(BSTSmartPointer_BSInputEnableLayer));
-    if (index != 0xFFFFFFFF)
-        new (static_cast<BSTSmartPointer_BSInputEnableLayer*>(allocator.data) + index) BSTSmartPointer_BSInputEnableLayer(aValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(BSTSmartPointer_BSInputEnableLayer));
+    if (iindex != 0xFFFFFFFF)
+        new (static_cast<BSTSmartPointer_BSInputEnableLayer*>(allocator.data) + iindex) BSTSmartPointer_BSInputEnableLayer(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSInputEnableLayer
 
@@ -4330,21 +4330,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2
 
@@ -4360,21 +4360,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2
 
@@ -4769,19 +4769,19 @@ void BSTScatterTableBase_Rehash_uint64_uint(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_unsigned___int64_unsigned_int* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_unsigned___int64_unsigned_int* entries = static_cast<BSTScatterTableEntry_unsigned___int64_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_unsigned_int), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_unsigned___int64_unsigned_int* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -4842,19 +4842,19 @@ void BSTScatterTableBase_Rehash_uint64_bool(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_unsigned___int64_bool* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_unsigned___int64_bool* entries = static_cast<BSTScatterTableEntry_unsigned___int64_bool*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_unsigned___int64_bool), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_bool), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_unsigned___int64_bool* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -5071,10 +5071,10 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
     if (pCurr == nullptr)
         goto label15;
 
-    BSTScatterTableEntry_unsigned___int64_bool* pNext = pCurr->pNext;
-    if (pNext != nullptr)
+    BSTScatterTableEntry_unsigned___int64_bool* pfree = pCurr->pNext;
+    if (pfree != nullptr)
     {
-        if (pNext == table->pTerminator)
+        if (pfree == table->pTerminator)
         {
             unsigned int aiCRC;
             BSCRC32_GenerateCRC_uint64(&aiCRC, pCurr->Key, 0);
@@ -5094,21 +5094,21 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
                 }
                 pprev->pNext = table->pTerminator;
             }
-            pNext = pCurr;
+            pfree = pCurr;
             goto advance;
         }
         else
         {
-            pCurr->Key = pNext->Key;
-            pCurr->Value = pNext->Value;
-            pCurr->pNext = pNext->pNext;
-            if (pNext >= pCurr)
+            pCurr->Key = pfree->Key;
+            pCurr->Value = pfree->Value;
+            pCurr->pNext = pfree->pNext;
+            if (pfree >= pCurr)
                 goto label11;
         }
     advance:
         ++pCurr;
     label11:
-        pNext->pNext = nullptr;
+        pfree->pNext = nullptr;
         ++table->uiFree;
     }
     while (IsEmpty(pCurr, aWhere->pEnd))

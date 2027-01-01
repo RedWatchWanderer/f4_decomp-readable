@@ -224,24 +224,24 @@ bool MissileProjectile::ProcessBounce()
             return true;
         }
 
-        NiAVObject* p3D = __vftable->Get3D(this);
+        NiAVObject* p3d = __vftable->Get3D(this);
         bhkWorld* pworld = pParentCell ? pParentCell->GetbhkWorld() : nullptr;
-        if (p3D != nullptr && pworld != nullptr && spModelCollision.m_pObject != nullptr)
+        if (p3d != nullptr && pworld != nullptr && spModelCollision.m_pObject != nullptr)
         {
             __vftable->DetachHavok(this, nullptr);
-            p3D->SetCollisionObject(spModelCollision.m_pObject);
+            p3d->SetCollisionObject(spModelCollision.m_pObject);
             spModelCollision.m_pObject->m_uFlags |= 0xc;
             spCollisionObject = spModelCollision;
 
             ImpactData* pImpact = static_cast<ImpactData*>(ImpactsA.data);
-            p3D->m_kLocal.m_Translate = pImpact->location;
+            p3d->m_kLocal.m_Translate = pImpact->location;
             NiUpdateData UpdateData;
             UpdateData.fTime = 0.0f;
             UpdateData.pCamera = nullptr;
             UpdateData.Flags = 0;
             UpdateData.RenderObjects = 0;
             UpdateData.FadeNodeDepth = 0;
-            p3D->Update(UpdateData);
+            p3d->Update(UpdateData);
 
             // Reflect the incoming direction off the impact normal and scale it to the bounce speed.
             NiPoint3& normal = pImpact->normal;
@@ -285,7 +285,7 @@ bool MissileProjectile::ProcessBounce()
                 force.y = 0.0f;
                 NiPoint3_UnitizeVector(force);
 
-                const NiMatrix3& rot = p3D->m_kWorld.m_Rotate;
+                const NiMatrix3& rot = p3d->m_kWorld.m_Rotate;
                 NiPoint3 axis(-force.z, 0.0f, -force.x);
                 angularVelocity = NiPoint3(axis.x * rot.m_pEntry[0].x + axis.y * rot.m_pEntry[1].x + axis.z * rot.m_pEntry[2].x,
                                            axis.x * rot.m_pEntry[0].y + axis.y * rot.m_pEntry[1].y + axis.z * rot.m_pEntry[2].y,
@@ -308,15 +308,15 @@ bool MissileProjectile::ProcessBounce()
                 lockMode = 2;
             }
 
-            bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::DYNAMIC, true, false, true);
-            pworld->AddObjects(p3D, true, true, 0, false, nullptr);
+            bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::DYNAMIC, true, false, true);
+            pworld->AddObjects(p3d, true, true, 0, false, nullptr);
             CFilter filter = spModelCollision.m_pObject->GetCollisionFilterInfo();
             filter.uiFilter = (filter.uiFilter & 0xffffff80) | 4;
             bhkNPCollisionObject* pModelCollision = spModelCollision.m_pObject;
             reinterpret_cast<bhkNPCollisionObject_vtbl*>(pModelCollision->__vftable)->SetCollisionFilterInfo(pModelCollision, filter);
-            bhkWorld::EnableCollision(p3D, true, true, false);
-            bhkUtilFunctions::AddVelocity(p3D, reflectedVelocity, true);
-            bhkUtilFunctions::AddAngularVelocity(p3D, angularVelocity, true);
+            bhkWorld::EnableCollision(p3d, true, true, false);
+            bhkUtilFunctions::AddVelocity(p3d, reflectedVelocity, true);
+            bhkUtilFunctions::AddAngularVelocity(p3d, angularVelocity, true);
 
             if (pLockedWorld != nullptr)
             {

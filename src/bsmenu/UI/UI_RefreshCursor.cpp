@@ -297,9 +297,9 @@ void UI::RefreshCursor()
     AutoMemContext memContext(static_cast<MEM_CONTEXT>(66), false, 0, 0);
 
     Scaleform::Ptr<IMenu> spTopMenu;
-    UIMenuEntry cursorEntry;
+    UIMenuEntry pcursorMenuEntry;
     MenuMapRWLock.LockForRead();
-    MenuMap.GetAt(InterfaceStrings::QCursorMenu(), cursorEntry);
+    MenuMap.GetAt(InterfaceStrings::QCursorMenu(), pcursorMenuEntry);
     MenuMapRWLock.UnlockRead();
 
     MenuStackRWLock.LockForRead();
@@ -312,7 +312,7 @@ void UI::RefreshCursor()
     MenuStackRWLock.UnlockRead();
 
     IMenu* pTopMenu = spTopMenu.pObject;
-    IMenu* pCursorMenu = cursorEntry.spUnknown00.pObject;
+    IMenu* pCursorMenu = pcursorMenuEntry.spUnknown00.pObject;
     if (pTopMenu && (pTopMenu->uiMenuFlags & 4u) > 0
         && (!pCursorMenu || !((pCursorMenu->uiMenuFlags & 0x40u) > 0))) {
         BSUIMessageData::SendUIStringUIntMessage(InterfaceStrings::QCursorMenu(), UIMT_SHOW,

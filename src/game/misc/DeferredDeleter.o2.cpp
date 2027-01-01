@@ -2681,10 +2681,10 @@ void* BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve(BSTObjec
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve
 
@@ -2724,10 +2724,10 @@ void* BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve(BSTObjectAr
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve
 
@@ -2768,10 +2768,10 @@ void* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(BSTObject
             pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = pool->pCurrAddPos;
+    void* presult = pool->pCurrAddPos;
     ++(pool->Size);
-    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 16);
-    return res;
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(presult) + 16);
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve
 
@@ -2811,10 +2811,10 @@ void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandl
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x4;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc
 
@@ -2854,10 +2854,10 @@ void* BSTObjectArena_Reserve_BSAnimationGraphManager(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSAnimationGraphManager
 
@@ -2897,10 +2897,10 @@ void* BSTObjectArena_Reserve_BipedAnim(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BipedAnim
 
@@ -2940,10 +2940,10 @@ void* BSTObjectArena_Reserve_BSCloneReserver(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSCloneReserver
 
@@ -2983,10 +2983,10 @@ void* BSTObjectArena_Reserve_BSTempEffect(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSTempEffect
 
@@ -3026,10 +3026,10 @@ void* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve(BS
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve
 
@@ -3069,10 +3069,10 @@ void* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve(BS
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve
 

@@ -1151,12 +1151,12 @@ public:
 // src: PC_PDB_2019 0x141dca720
 void bhkCharRigidBodyController::RemoveFromWorld()
 {
-    bhkWorld* world = GetWorld();
+    bhkWorld* pbhkworld = GetWorld();
     int lockMode = 1;
     hknpBSWorld* lockedWorld;
     if (!bhkAutoWorldMark_UseEmptyMarks) {
-        if (world) {
-            lockedWorld = world->worldLock;
+        if (pbhkworld) {
+            lockedWorld = pbhkworld->worldLock;
             if (lockedWorld)
                 hknpBSWorld_markForWrite(lockedWorld);
         } else {
@@ -2020,8 +2020,8 @@ void bhkCharRigidBodyController::SetPositionImpl(const hkVector4f &arPos,
   if (!hkp.allEqual<3>(GetBody()->m_transform.getTranslation(),
                        xmm_358637bd358637bd358637bd358637bd)) {
     float fstepTime = bhkWorld_fPhysicsUpdateTimeS;
-    bhkWorld *world = GetWorldImpl();
-    if (!abForceWarp && fstepTime > 0.0f && world && !IsWarping()) {
+    bhkWorld *pworld = GetWorldImpl();
+    if (!abForceWarp && fstepTime > 0.0f && pworld && !IsWarping()) {
       hkVector4f newCenterOfMassPosition = GetBody()->getCenterOfMassLocal();
       newCenterOfMassPosition.setRotatedDir(
           GetBody()->m_transform.getRotation(), newCenterOfMassPosition);
@@ -2773,7 +2773,7 @@ bool bhkCharacterController_CheckLayerPenetration(uint32_t layer);
 // src: PC_PDB_2019 0x141dcba60
 bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController* controller)
 {
-    bool found = false;
+    bool bpenetrating = false;
     LocalArray colA;
     colA.allocator.pScrapHeap = 0;
     colA.allocator.pBuffer = 0;
@@ -2784,12 +2784,12 @@ bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController*
     functor.allocator = &colA.allocator;
     BSTArrayBase_InitialReserve(&colA.base, *(const BSTArrayBase::IAllocatorFunctor*)&functor, 20, 8);
     controller->GetCurrentCollisionsImpl(&colA);
-    for (uint32_t index = 0; index < colA.base.size; ++index)
+    for (uint32_t ui = 0; ui < colA.base.size; ++ui)
     {
-        if (found)
+        if (bpenetrating)
             break;
-        hknpBody* object = colA.allocator.pBuffer[index];
-        found = bhkCharacterController_CheckLayerPenetration(object->m_collisionFilterInfo & 0x7f);
+        hknpBody* object = colA.allocator.pBuffer[ui];
+        bpenetrating = bhkCharacterController_CheckLayerPenetration(object->m_collisionFilterInfo & 0x7f);
     }
     if (colA.allocator.pBuffer)
     {
@@ -2797,7 +2797,7 @@ bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController*
         colA.base.size = 0;
     }
     BSTArrayBase_dtor(&colA.base);
-    return found;
+    return bpenetrating;
 }
 }   // namespace ns_bhkCharRigidBodyController_CheckPenetrationImpl
 
@@ -3301,10 +3301,10 @@ void bhkCharRigidBodyController::CheckStickyCollisions()
 
 // @f4 0x141dccd30  bscore/bstarrayalg.h:197
 int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {

@@ -2151,10 +2151,10 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       }
     }
     SoundUtils_DisableAcousticSpaceForRef(spref);
-    NiAVObject *p3D = workshopGet3D(spref);
+    NiAVObject *pworkshopItem3d = workshopGet3D(spref);
     bhkWorld_RemoveObjects(workshopGet3D(spref), true, 0);
     if (!PowerUtils_ItemIsPowerReceiver(spref)) {
-      p3D->m_uFlags.Flags &= ~8ULL;
+      pworkshopItem3d->m_uFlags.Flags &= ~8ULL;
     }
     NiPoint3 grabPtWS;
     CalcPreferredGrabPtWS(spref, &grabPtWS);
@@ -2231,7 +2231,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     BGSLocation *pLocation;
     BGSNavmeshableObject *pNavmeshable;
     NavMeshHashEntry *pHashEntry;
-    TESObjectREFR *pChildRef;
+    TESObjectREFR *pchild;
     hknpBSWorld *pWorld;
     uint32_t uHashCRC;
     uint64_t *spnavmesh;
@@ -2270,13 +2270,13 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       WorkshopDeleteArena deleteItemsA;
       DeleteArenaCapture inner(deleteItemsA);
       ForEachStackedItem3(spref, inner);
-      for (TESObjectREFR *pChildRef : deleteItemsA) {
-        if (pChildRef != (TESObjectREFR *)0x0) {
+      for (TESObjectREFR *pchild : deleteItemsA) {
+        if (pchild != (TESObjectREFR *)0x0) {
           if (WorkshopStackedItemParentObject_pForm != (BGSKeyword *)0x0) {
-            TESObjectREFR_SetLinkedRef(pChildRef, 0, WorkshopStackedItemParentObject_pForm);
+            TESObjectREFR_SetLinkedRef(pchild, 0, WorkshopStackedItemParentObject_pForm);
           }
-          TESObjectREFR *const actorRef = pChildRef->cFormType == ACHR_ID ? pChildRef : nullptr;
-          pBaseObj = actorRef ? TESObjectREFR_GetOriginalObjectReference(pChildRef) : pChildRef->data.pObjectReference;
+          TESObjectREFR *const actorRef = pchild->cFormType == ACHR_ID ? pchild : nullptr;
+          pBaseObj = actorRef ? TESObjectREFR_GetOriginalObjectReference(pchild) : pchild->data.pObjectReference;
           uBaseFormID = pBaseObj->iFormID;
           BSCRC32_GenerateCRC_2(&uHashCRC, uBaseFormID, 0);
           bool bInSet = false;
@@ -2293,12 +2293,12 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
             } while ((pHashEntry != 0) && (pHashEntry != (NavMeshHashEntry *)Workshop_ScrappableItemsMap_pTerminator));
           }
           if (bInSet) {
-            pTmpPtr = (void *)TESObjectREFR_GetHandle((uint64_t)(pChildRef), (uint64_t)(&handleBuf));
+            pTmpPtr = (void *)TESObjectREFR_GetHandle((uint64_t)(pchild), (uint64_t)(&handleBuf));
             NiPointer<TESObjectREFR> spchild;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pTmpPtr, (void*)(&spchild));
             Workshop_ScrapReference(arContext, (void*)(&spchild), 0);
           } else {
-            Workshop_DeleteWorkshopItem(pChildRef);
+            Workshop_DeleteWorkshopItem(pchild);
           }
         }
       }
@@ -2327,11 +2327,11 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
         }
         else {
           pRef = spref;
-          pChildRef = spworkshop;
-          TESObjectREFR_SetLinkedRef(pRef, pChildRef, Workshop_WorkshopItemKeyword_pForm);
+          pchild = spworkshop;
+          TESObjectREFR_SetLinkedRef(pRef, pchild, Workshop_WorkshopItemKeyword_pForm);
           apLRT = TESObjectREFR_GetBaseLocationRefType(pRef);
           if (apLRT != (BGSLocationRefType *)0x0) {
-            pLocation = TESObjectREFR_GetCurrentLocation(pChildRef);
+            pLocation = TESObjectREFR_GetCurrentLocation(pchild);
             BGSLocation_AddNewSpecialRef(pLocation, pRef, apLRT);
           }
           LocalNiTransform parentXF2;

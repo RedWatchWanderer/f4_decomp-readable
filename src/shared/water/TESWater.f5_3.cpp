@@ -882,20 +882,20 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
         {
             bool bUseCubeMap = TESWaterSystem_bUseCubeMapReflections_uValue_str;
             bool bCubeMapExists = false;
-            TESWorldSpace* pWorldSpace = pCustomWorldSpace;
-            if (!pWorldSpace)
-                pWorldSpace = tes->GetWorldSpace();
-            TESObjectCELL* pInterior = pCustomWorldSpace ? 0 : tes->pInteriorCell;
-            const char* pCubeMapName = "Data\\Textures\\Cubemaps\\QuickSky_e.dds";
+            TESWorldSpace* pworld = pCustomWorldSpace;
+            if (!pworld)
+                pworld = tes->GetWorldSpace();
+            TESObjectCELL* pinterior = pCustomWorldSpace ? 0 : tes->pInteriorCell;
+            const char* penvmapName = "Data\\Textures\\Cubemaps\\QuickSky_e.dds";
             if (bUseCubeMap)
             {
-                if (pInterior)
-                    pCubeMapName = pInterior->spExtraList->GetWaterEnvMapName();
-                else if (pWorldSpace)
-                    pCubeMapName = pWorldSpace->WaterEnvMap.QString();
-                if (pCubeMapName)
+                if (pinterior)
+                    penvmapName = pinterior->spExtraList->GetWaterEnvMapName();
+                else if (pworld)
+                    penvmapName = pworld->WaterEnvMap.QString();
+                if (penvmapName)
                 {
-                    if (BSTextureDB::ExistsIn(pCubeMapName))
+                    if (BSTextureDB::ExistsIn(penvmapName))
                         bCubeMapExists = true;
                 }
             }
@@ -920,7 +920,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
             else
             {
                 unsigned short usFlags = 0;
-                if (pInterior)
+                if (pinterior)
                 {
                     usFlags |= 8;
                     if (TESWaterSystem_bForceHighDetailReflections_uValue_str)
@@ -949,7 +949,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
                         usFlags |= 0x520;
                 }
 
-                NiPointer<TESWaterReflections> spNewReflections = new TESWaterReflections(rkPlane, pmat, usFlags, pCubeMapName);
+                NiPointer<TESWaterReflections> spNewReflections = new TESWaterReflections(rkPlane, pmat, usFlags, penvmapName);
                 if (!bUnderWater && !bCubeMapExists)
                     spNewReflections->usFlags |= 1;
                 if ((pProperty->GetWaterFlag(0x400) || pProperty->GetWaterFlag(2)) && TESWaterSystem_bAutoWaterSilhouetteReflections_uValue_str)
@@ -1014,13 +1014,13 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
         kcullproc.SetFrustum(Main_WorldRootCamera()->m_kViewFrustum);
         NiCamera* pCamera = Main_WorldRootCamera();
         NiPoint3 kviewPoint = pCamera->m_kWorld.m_Translate;
-        BSMultiBoundNode* pMultiBoundNode = static_cast<BSMultiBoundNode*>(pWaterObj->spWaterObject->m_pkParent);
-        BSMultiBoundShape* pShape = pMultiBoundNode->spMultiBound->spShape;
-        pShape->uiCullResult = 0;
-        BSShaderManager_St->UpdateMultiboundVisibility(pMultiBoundNode, kviewPoint, kcullproc);
-        if (IsKindOfRTTI(&BSMultiBoundAABB_ms_RTTI, pShape))
+        BSMultiBoundNode* pmbnode = static_cast<BSMultiBoundNode*>(pWaterObj->spWaterObject->m_pkParent);
+        BSMultiBoundShape* pmbshape = pmbnode->spMultiBound->spShape;
+        pmbshape->uiCullResult = 0;
+        BSShaderManager_St->UpdateMultiboundVisibility(pmbnode, kviewPoint, kcullproc);
+        if (IsKindOfRTTI(&BSMultiBoundAABB_ms_RTTI, pmbshape))
         {
-            NiPointer<BSMultiBoundAABB> spAABB = static_cast<BSMultiBoundAABB*>(pShape);
+            NiPointer<BSMultiBoundAABB> spAABB = static_cast<BSMultiBoundAABB*>(pmbshape);
             ArrayAdd(pWaterObj->MultiBoundShapeA, spAABB);
         }
     }

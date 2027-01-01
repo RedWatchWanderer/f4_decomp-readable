@@ -218,15 +218,15 @@ void MagicItem::LoadEffectItemList(TESFile *apFile, const char *apSpellName) {
     EffectSetting *pEffectSetting =
         dynamic_cast<EffectSetting *>(TESForm::GetFormByNumericID(ieffectID));
     if (pEffectSetting) {
-      EffectItem *pEffect = new EffectItem(pEffectSetting, 0.0f, 0, 0);
+      EffectItem *peffect = new EffectItem(pEffectSetting, 0.0f, 0, 0);
       apFile->NextChunk();
-      if (pEffect->Load(apFile, apSpellName)) {
-        AddEffect(pEffect);
+      if (peffect->Load(apFile, apSpellName)) {
+        AddEffect(peffect);
       } else {
-        delete pEffect;
-        pEffect = 0;
+        delete peffect;
+        peffect = 0;
       }
-      plasteffect = pEffect;
+      plasteffect = peffect;
     }
     break;
   }
@@ -1041,12 +1041,12 @@ template <>
 void BSTArray<ModelHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     ModelHandleEntry* items = static_cast<ModelHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    ModelHandleEntry* item = items + aiStartIndex;
+    ModelHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~ModelHandleEntry();
-            ++item;
+            ploc->~ModelHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }

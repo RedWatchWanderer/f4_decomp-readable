@@ -587,10 +587,10 @@ void TESObjectLIGH_StopParticlesRecursive(NiNode* pNode)
             }
             else if (pObj->IsGeometry())
             {
-                ShaderProperty* property = static_cast<Geometry*>(pObj)->shaderProperty;
-                if (property && property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
+                ShaderProperty* pprop = static_cast<Geometry*>(pObj)->shaderProperty;
+                if (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
                 {
-                    *property->color = NiColor_BLACK;
+                    *pprop->color = NiColor_BLACK;
                 }
             }
         }
@@ -765,22 +765,22 @@ enum COMPONENT_ID
 BaseFormComponent* GetComponentsLIGH(TESForm* apForm, unsigned int auiType)
 {
     TESObjectLIGH* const item = static_cast<TESObjectLIGH*>(apForm);
-    BaseFormComponent* component = 0;
+    BaseFormComponent* pcomp = 0;
     if (auiType == COMPONENT_ID_CMMS)
-        component = static_cast<BGSModelMaterialSwap*>(item);
+        pcomp = static_cast<BGSModelMaterialSwap*>(item);
     else if (auiType == COMPONENT_ID_CDOF)
-        component = static_cast<BGSDestructibleObjectForm*>(item);
+        pcomp = static_cast<BGSDestructibleObjectForm*>(item);
     else if (auiType == COMPONENT_ID_CKWD)
-        component = static_cast<BGSKeywordForm*>(item);
+        pcomp = static_cast<BGSKeywordForm*>(item);
     else if (auiType == COMPONENT_ID_CPRS)
-        component = static_cast<BGSPropertySheet*>(item);
+        pcomp = static_cast<BGSPropertySheet*>(item);
     else if (auiType == COMPONENT_ID_CWGT)
-        component = static_cast<TESWeightForm*>(item);
+        pcomp = static_cast<TESWeightForm*>(item);
     else if (auiType == COMPONENT_ID_CVAL)
-        component = static_cast<TESValueForm*>(item);
+        pcomp = static_cast<TESValueForm*>(item);
     else if (auiType == COMPONENT_ID_CEQT)
-        component = static_cast<BGSEquipType*>(item);
-    return component;
+        pcomp = static_cast<BGSEquipType*>(item);
+    return pcomp;
 }
 }   // namespace ns_GetComponentsTESObjectLIGH
 

@@ -582,22 +582,22 @@ void BGSLargeRefData_AddOverlapDataForRef(BGSLargeRefData* occupancyMap, TESObje
         if (count)
         {
             uint32_t uirefID = reference->iFormID;
-            uint32_t homeCell;
+            uint32_t uiparentkey;
             int16_t cellX;
             int16_t icellY;
             if (reference->pParentCell)
             {
                 reference->pParentCell->GetDataXandY(&cellX, &icellY);
-                homeCell = PackCellCoordinates(cellX, icellY);
+                uiparentkey = PackCellCoordinates(cellX, icellY);
             }
             else
             {
-                homeCell = TESWorldSpace_GetKeyForWorldCoord(&reference->data_Location);
+                uiparentkey = TESWorldSpace_GetKeyForWorldCoord(&reference->data_Location);
             }
             for (uint32_t index = 0; index < count; ++index)
             {
                 static_cast<TESObjectCELL**>(overlaparray.allocator.data)[index]->GetDataXandY(&cellX, &icellY);
-                BGSLargeRefData_AddOverlapData(occupancyMap, uirefID, homeCell, PackCellCoordinates(cellX, icellY));
+                BGSLargeRefData_AddOverlapData(occupancyMap, uirefID, uiparentkey, PackCellCoordinates(cellX, icellY));
             }
         }
         overlaparray.Destroy();
@@ -1072,29 +1072,29 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry* prev = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (cur->Key == *arKey) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
+                    if (pfree == sentinel) {
+                        if (pprev) {
+                            pprev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry();
+                        pentry->~BSTScatterTableEntry();
                     } else {
-                        cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -1613,17 +1613,17 @@ void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 // Invokes the callback on each active node, optionally returns the list to the cache, and syncs the counts.
 void BSTScatterTableBase_KillTable_uint_BSTArray_BGSLargeRefData_REF_CELL_DATA(BSTScatterTableBase* cont, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* node = cont->pTable;
-    if (node) {
+    BSTScatterTableEntry* pentry = cont->pTable;
+    if (pentry) {
         int uisize = cont->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (node->pNext) {
-                    aFunctor(node, &node->Value);
-                    node->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, &pentry->Value);
+                    pentry->pNext = 0;
                 }
-                ++node;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1681,8 +1681,8 @@ struct BSTScatterTableBase
 
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_QueuedPromoteLargeReferencesTask(void (*aFunctor)(BSTScatterTableEntry*, QueuedPromoteLargeReferencesTask**), bool abFreeMemory)
 {
-	BSTScatterTableEntry* entry = pTable;
-	if (entry)
+	BSTScatterTableEntry* pentry = pTable;
+	if (pentry)
 	{
 		uint32_t uisize = uiSize;
 		if (uisize)
@@ -1690,15 +1690,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_QueuedPromoteLargeRefere
 			do
 			{
 				--uisize;
-				if (entry->pNext)
+				if (pentry->pNext)
 				{
-					aFunctor(entry, &entry->Value);
-					QueuedPromoteLargeReferencesTask* v = entry->Value;
-					entry->pNext = 0;
+					aFunctor(pentry, &pentry->Value);
+					QueuedPromoteLargeReferencesTask* v = pentry->Value;
+					pentry->pNext = 0;
 					if (v && AtomicDecrement(&v->iRefCount) == 0)
 						delete v;
 				}
-				++entry;
+				++pentry;
 			} while (uisize);
 		}
 		if (abFreeMemory)
@@ -1853,16 +1853,16 @@ bool BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_NoOpPrev
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1952,16 +1952,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
@@ -2467,8 +2467,8 @@ struct KeyedArray {
 int OverlapRefDataRemoverFunc_operator_call(const OverlapRefDataRemoverFunc* key, KeyedArray* apSearchArray)
 {
     if (apSearchArray) {
-        uint32_t n = apSearchArray->count.size;
-        for (uint32_t i = 0; i < n; ++i) {
+        uint32_t uicount = apSearchArray->count.size;
+        for (uint32_t i = 0; i < uicount; ++i) {
             KeyedItem* items = (KeyedItem*)apSearchArray->alloc.data;
             if (items[i].key == key->uiRemoveRefID) {
                 uint32_t remaining = apSearchArray->count.size - i - 1;
@@ -2476,7 +2476,7 @@ int OverlapRefDataRemoverFunc_operator_call(const OverlapRefDataRemoverFunc* key
                 apSearchArray->count.MoveItems(items, i, apSearchArray->count.size - moved, moved, 8);
                 --apSearchArray->count.size;
                 --i;
-                --n;
+                --uicount;
             }
         }
     }
@@ -2698,15 +2698,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add
 
@@ -2936,24 +2936,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSLargeRefData_BGSLargeRefData_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSLargeRefData_BGSLargeRefData_2
 
@@ -2976,21 +2976,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSLargeRefData_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLargeRefData_2
 
@@ -3607,24 +3607,24 @@ void BSTScatterTableBase_Rehash_BGSLargeRefData(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -3668,24 +3668,24 @@ void BSTScatterTableBase_Rehash_QueuedPromoteLargeReferencesTask(unsigned char* 
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -3968,24 +3968,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize
 

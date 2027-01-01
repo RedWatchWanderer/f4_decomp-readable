@@ -343,10 +343,10 @@ public:
 // src: PC_PDB_2019 0x1400f6fc0
 void TES::ClearTransitionCells()
 {
-    for (TESObjectCELL* pCell : TransitionCellA)
+    for (TESObjectCELL* pcell : TransitionCellA)
     {
-        pCell->spExtraList->RemoveExtra(EXTRA_CELL_TRANSCOUNT);
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pCell);
+        pcell->spExtraList->RemoveExtra(EXTRA_CELL_TRANSCOUNT);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pcell);
     }
     TransitionCellA.Clear();
 }
@@ -647,15 +647,15 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
 {
     QueuedCellAttachDetachGuard QueuedGuard(pGridCellA);
     BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pData->bEnabled = false;
-    TESObjectCELL* poldcell = pInteriorCell;
-    if (poldcell == apNewInterior) {
+    TESObjectCELL* pint = pInteriorCell;
+    if (pint == apNewInterior) {
         UpdateCurrentGridCell(*apPos, false, 0);
         return;
     }
     bool bLoading = pSaveLoadGame->GetLoading();
     if (bPreemptivelyUnloadCells.uValue.b) {
         uint32_t ufreed;
-        if (poldcell) {
+        if (pint) {
             DetachGridCells();
             ufreed = FreeExteriorBuffer(true, 0);
         } else
@@ -670,16 +670,16 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
     BSShaderManager_St->SetPortalGraph(0);
     BSShaderManager_St->ProcessQueuedLights(0);
     bool bwasInterior = false;
-    if (poldcell) {
+    if (pint) {
         bwasInterior = true;
-        poldcell->Detach(bwasInterior, false);
+        pint->Detach(bwasInterior, false);
         BSShaderManager::ClearAllShaderPassStages();
     }
     if (!IsInteriorBuffered(apNewInterior)) {
         JobListManager::Reset();
-        TESObjectCELL* plast = pInteriorBuffer[iInteriorBufferSize.uValue.u - 1];
-        if (plast)
-            RemoveCellFromInteriorBuffer(plast);
+        TESObjectCELL* poldint = pInteriorBuffer[iInteriorBufferSize.uValue.u - 1];
+        if (poldint)
+            RemoveCellFromInteriorBuffer(poldint);
     }
     pInteriorCell = apNewInterior;
     BSShaderManager::SetInterior(true);
@@ -1661,13 +1661,13 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
     UI::GetSingleton()->ProcessMessages();
     BSSystemUtility::QInstance().Update();
     BSSystemUtility& rSystemUtilityC = BSSystemUtility::QInstance();
-    bool bLostFocus = rSystemUtilityC.bLostFocus;
-    bool bNoUser = rSystemUtilityC.UserEngaged && !rSystemUtilityC.GetUserSignedIn();
-    if ((bPauseOnAltTab.uValue.b && bLostFocus) || (bNoUser && !bLostFocus))
+    bool focusLostC = rSystemUtilityC.bLostFocus;
+    bool userDisengagedC = rSystemUtilityC.UserEngaged && !rSystemUtilityC.GetUserSignedIn();
+    if ((bPauseOnAltTab.uValue.b && focusLostC) || (userDisengagedC && !focusLostC))
     {
         if (!UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QPauseMenu()))
             BSTSingletonSDMBase_pinstanceS_MenuControls->ForcePauseGame();
-        if (bNoUser && !bLostFocus)
+        if (userDisengagedC && !focusLostC)
             BSSaveDataSystemUtility::QInstance().ValidateUser();
     }
     BSTSingletonSDMBase_pinstanceS_MessageMenuManager->ShowMessages();
@@ -2115,13 +2115,13 @@ void TES::PreloadAddonNodes()
         MemoryContextScope scope(0x5c);
         void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(QueuedFile), 0, false);
         spPreloadedAddonNodes = pMemory ? new (pMemory) QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true) : 0;
-        uint32_t uiFlags = ModelLoader_uiTextureLoadLevel;
+        uint32_t uiloadlevel = ModelLoader_uiTextureLoadLevel;
         BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queued(IO_TASK_PRIORITY_LOW, spPreloadedAddonNodes);
-        const uint32_t uiCount = BSTSingletonSDMBase_pinstanceS_TESDataHandler->arrayAddonNodes_m_usSize;
-        for (uint32_t i = 0; i < uiCount; ++i) {
+        const uint32_t iaddonNodeCount = BSTSingletonSDMBase_pinstanceS_TESDataHandler->arrayAddonNodes_m_usSize;
+        for (uint32_t i = 0; i < iaddonNodeCount; ++i) {
             BGSAddonNode* pNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(i);
             if (pNode && (pNode->Data_cFlags & 2)) {
-                pNode->Model.QueueChildData(spPreloadedAddonNodes, uiFlags);
+                pNode->Model.QueueChildData(spPreloadedAddonNodes, uiloadlevel);
                 queued->AddRequest(&pNode->Model, BSModelDB::DBTraits::ArgsType());
             }
         }
@@ -2993,20 +2993,20 @@ private:
 void TES::GridArrayLoad()
 {
     ScopedMemoryContext context(0x67);
-    bool previousSetting = BSGraphics_gState_CommitTexturesOnCreation;
-    BSGraphics_gState_CommitTexturesOnCreation = TES_bLoadingMenuOpen ? bCommitTexturesOnMenuLoad_uValue_str : previousSetting;
-    short startX = short(iCurrentGridX - (uGridsToLoad_uValue_str >> 1));
+    bool commitTexturesOnCreationRestore = BSGraphics_gState_CommitTexturesOnCreation;
+    BSGraphics_gState_CommitTexturesOnCreation = TES_bLoadingMenuOpen ? bCommitTexturesOnMenuLoad_uValue_str : commitTexturesOnCreationRestore;
+    short icellX = short(iCurrentGridX - (uGridsToLoad_uValue_str >> 1));
     short startY = short(iCurrentGridY - (uGridsToLoad_uValue_str >> 1));
     bool combined = false;
     if (TES_bLoadingMenuOpen) combined = true;
     pSaveLoadGame->iGlobalFlags |= 0x10;
     if (TES_bLoadingMenuOpen && bUseMenuLoadCellPreload_uValue_str)
-        BGSCombinedCellGeometryDB_PreloadGrid(pWorldSpace->iFormID, startX, startY, pWorldSpace, 0);
+        BGSCombinedCellGeometryDB_PreloadGrid(pWorldSpace->iFormID, icellX, startY, pWorldSpace, 0);
     short gridSize = short(uGridsToLoad_uValue_str);
     for (short x = 0; x < gridSize; ++x) {
         for (short y = 0; y < gridSize; ++y) {
-            TES_LoadGridCell_int(this, x, y, startX + x, startY + y);
-            TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, startX + x, startY + y, pWorldSpace, false);
+            TES_LoadGridCell_int(this, x, y, icellX + x, startY + y);
+            TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, icellX + x, startY + y, pWorldSpace, false);
             if (cell) {
                 bool interior = (cell->sCellFlags & 1) != 0;
                 if (interior ? TES_IsInteriorBuffered(tes_2, cell) : IsExteriorBuffered(cell)) {
@@ -3033,25 +3033,25 @@ void TES::GridArrayLoad()
     for (short x = 0; x < gridSize; ++x) {
         for (short y = 0; y < gridSize; ++y) {
             if (pWorldSpace) {
-                TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, startX + x, startY + y, pWorldSpace, false);
-                if (cell) {
-                    if (cell->cCellState == 7) {
-                        TESObjectCELL_AttachModels(cell, !combined);
-                        TESObjectCELL_AttachCombinedObjectArt(cell);
-                        NiNode* pRoot = TESObjectCELL_Load3D(cell);
+                TESObjectCELL* pcell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, icellX + x, startY + y, pWorldSpace, false);
+                if (pcell) {
+                    if (pcell->cCellState == 7) {
+                        TESObjectCELL_AttachModels(pcell, !combined);
+                        TESObjectCELL_AttachCombinedObjectArt(pcell);
+                        NiNode* pRoot = TESObjectCELL_Load3D(pcell);
                         if (!pRoot->m_kChildren_m_usESize) {
                             NiUpdateData UpdateData;
                             NiAVObject_Update(pRoot, UpdateData);
                         }
                     }
-                    if (cell->sCellFlags & 1) TES_AddToInteriorBuffer(this, cell);
-                    else TES_AddToExteriorBuffer(this, cell);
+                    if (pcell->sCellFlags & 1) TES_AddToInteriorBuffer(this, pcell);
+                    else TES_AddToExteriorBuffer(this, pcell);
                 }
             }
         }
     }
     if (pWorldSpace) TESWorldSpace_AttachMultiBoundNodes(pWorldSpace);
-    BSGraphics_gState_CommitTexturesOnCreation = TES_bLoadingMenuOpen ? previousSetting : BSGraphics_gState_CommitTexturesOnCreation;
+    BSGraphics_gState_CommitTexturesOnCreation = TES_bLoadingMenuOpen ? commitTexturesOnCreationRestore : BSGraphics_gState_CommitTexturesOnCreation;
 
 }
 }   // namespace ns_TES_GridArrayLoad

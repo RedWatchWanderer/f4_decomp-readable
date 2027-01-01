@@ -76,18 +76,18 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
 {
     char pcgraphPointsA[512];
     float finputVal;
-    int graph = PlayerControls::ThirdPersonMovement;
+    int egraphID = PlayerControls::ThirdPersonMovement;
     const char commandPrefix = apScript->m_text[0];
     if (commandPrefix != '3')
     {
         // Q14: The first-person and looking graph indices are consecutive.
-        graph = PlayerControls::FirstPersonMovement + (commandPrefix != '1');
+        egraphID = PlayerControls::FirstPersonMovement + (commandPrefix != '1');
     }
 
-    bool success = ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject,
+    bool bsuccess = ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject,
                                    apContainer, apScript, apScriptLocals, pcgraphPointsA);
 
-    if (success)
+    if (bsuccess)
     {
         std::stringstream parser;
         unsigned int pair = 1;
@@ -115,53 +115,53 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
             if (finputVal == unparsedValue ? fgraphVal != unparsedValue : fgraphVal == unparsedValue)
             {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Expected two values for pair %u", pair);
-                success = false;
+                bsuccess = false;
             }
             else if (!(finputVal >= 0.0f && finputVal <= upperBound && fgraphVal >= 0.0f && fgraphVal <= upperBound))
             {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid value in pair %u.  Values must be between 0 and 1.", pair);
-                success = false;
+                bsuccess = false;
             }
             else
             {
                 if (pair == 1)
                 {
-                    BSTSingletonSDMBase_pinstanceS_PlayerControls->ClearLerpGraph(static_cast<PlayerControls::LERP_GRAPH>(graph));
+                    BSTSingletonSDMBase_pinstanceS_PlayerControls->ClearLerpGraph(static_cast<PlayerControls::LERP_GRAPH>(egraphID));
                 }
-                if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->AddLerpGraphPoint(static_cast<PlayerControls::LERP_GRAPH>(graph), finputVal, fgraphVal))
+                if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->AddLerpGraphPoint(static_cast<PlayerControls::LERP_GRAPH>(egraphID), finputVal, fgraphVal))
                 {
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Too many pairs!");
-                    success = false;
+                    bsuccess = false;
                 }
             }
             ++pair;
-            if (!success)
+            if (!bsuccess)
             {
                 break;
             }
         }
     }
 
-    if (success)
+    if (bsuccess)
     {
         const char* message;
-        if (graph == PlayerControls::ThirdPersonMovement)
+        if (egraphID == PlayerControls::ThirdPersonMovement)
         {
             message = "3rd person Left Stick movement graph updated.";
         }
-        else if (graph == PlayerControls::FirstPersonMovement)
+        else if (egraphID == PlayerControls::FirstPersonMovement)
         {
             message = "1st person Left Stick movement graph updated.";
         }
-        else if (graph == PlayerControls::Looking)
+        else if (egraphID == PlayerControls::Looking)
         {
             message = "Right Stick looking graph updated.";
         }
         else
         {
-            return success;
+            return bsuccess;
         }
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(message);
     }
-    return success;
+    return bsuccess;
 }

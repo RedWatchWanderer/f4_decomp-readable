@@ -453,13 +453,13 @@ float AiFormulas_CalcBleedoutHealth(ActorValueOwner* apActor, TESActorBase* apAc
     if (apActorBase != 0 && (uint8_t)(apActorBase->actorData_iActorBaseFlags >> 0x12) & 1)
         return (float)apActorBase->actorData_sBleedoutOverride;
 
-    float scale = fBleedoutDefault_uValue_str;
+    float fmultiplier = fBleedoutDefault_uValue_str;
     if (apClass != 0 && apClass->data_fBleedoutDefault != 0.0f)
-        scale = apClass->data_fBleedoutDefault;
+        fmultiplier = apClass->data_fBleedoutDefault;
 
     void* data = BSTSingletonImplicit_ActorValue_QInstance(apActor);
     float value = apActor->GetPermanentActorValue(*(void**)((uint8_t*)data + 0xd8));
-    return value * scale;
+    return value * fmultiplier;
 }
 }   // namespace ns_AiFormulas_CalcBleedoutHealth
 
@@ -557,7 +557,7 @@ extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
 {
     void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
     void** vtbl = *reinterpret_cast<void***>(self);
-    float v7 = reinterpret_cast<float(*)(void*, void*)>(vtbl[2])(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0xd8));
+    float fbaseMaxHealth = reinterpret_cast<float(*)(void*, void*)>(vtbl[2])(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0xd8));
 
     mgr = BSTSingletonImplicit_ActorValue_QInstance();
     vtbl = *reinterpret_cast<void***>(self);
@@ -568,9 +568,9 @@ extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
 
     float hundred = fLethalRads_uValue_str;
     float t = (hundred - local) / hundred;
-    float scaled = fRadiationHealthMin_uValue_str * v7;
+    float scaled = fRadiationHealthMin_uValue_str * fbaseMaxHealth;
     float p = powf_2(t, fRadiationHealthCurve_uValue_str);
-    float result = p * (v7 - scaled) + scaled;
+    float result = p * (fbaseMaxHealth - scaled) + scaled;
     if (result < 0.0f) {
         result = 0.0f;
     }
@@ -743,15 +743,15 @@ void ActorValue_ForEachActorValue_lambda_785c366e(GetMaxFunctor* arFunctor, int 
     if (aeType == 5)
     {
         AVStore* av = (AVStore*)BSTSingletonImplicit_ActorValue_QInstance();
-        for (ActorValueInfo* info : *av)
+        for (ActorValueInfo* pinfo : *av)
         {
-            if (info != 0)
+            if (pinfo != 0)
             {
-                float value = Actor_GetActorValuePercentage(arFunctor->arTarget, info);
+                float value = Actor_GetActorValuePercentage(arFunctor->arTarget, pinfo);
                 if (value < *arFunctor->flowpct)
                 {
                     *arFunctor->flowpct = value;
-                    *arFunctor->presult = info;
+                    *arFunctor->presult = pinfo;
                 }
             }
         }

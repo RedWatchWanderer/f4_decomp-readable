@@ -138,8 +138,8 @@ bool TESObjectREFR::CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest)
 {
     bool bRet = false;   // Q14: single return local allocates rdx for the early-break DeleteThis vtable load
     bool bwarn = false;
-    const uint32_t size = arNodeToTest.m_kChildren.m_usSize;
-    for (uint32_t ichild = 0; ichild < size; ++ichild)
+    const uint32_t ichildcount = arNodeToTest.m_kChildren.m_usSize;
+    for (uint32_t ichild = 0; ichild < ichildcount; ++ichild)
     {
         NiPointer<NiAVObject> child = arNodeToTest.m_kChildren.m_pBase[ichild];
         if (!child)
@@ -160,10 +160,10 @@ bool TESObjectREFR::CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest)
             NiNode* node = child->IsNode();
             if (node->m_kChildren.m_usSize > 0)
             {
-                NiAVObject* first = node->m_kChildren.m_pBase[0];
-                if (first && first->IsGeometry())
+                NiAVObject* pchchild = node->m_kChildren.m_pBase[0];
+                if (pchchild && pchchild->IsGeometry())
                 {
-                    BSSkin::Instance* skin = first->IsGeometry()->spSkinInstance;
+                    BSSkin::Instance* skin = pchchild->IsGeometry()->spSkinInstance;
                     if (skin)
                     {
                         NiAVObject** it = ListBegin(skin->m_kBones);
@@ -262,13 +262,13 @@ void TESObjectREFR::EventSuccessfullyProcessed() {
     if (!GetLoadedDataFlag(LOADED_REF_DATA::ProcessAnimationEvents))
         return;
 
-    ExtraAnimGraphManager* extra = static_cast<ExtraAnimGraphManager*>(
+    ExtraAnimGraphManager* pextraAnim = static_cast<ExtraAnimGraphManager*>(
         spExtraList->GetExtraData(ExtraAnimGraphManager::Type));
-    if (!extra)
+    if (!pextraAnim)
         return;
 
-    extra->updateRate = 1.0f;
-    extra->inactive = false;
+    pextraAnim->updateRate = 1.0f;
+    pextraAnim->inactive = false;
     if (GetLoadedDataFlag(LOADED_REF_DATA::QueuedAnimation)) {
         TESObjectCELL::QueueAnimatedRefOperation(this, true);
         ClearLoadedDataFlag(LOADED_REF_DATA::QueuedAnimation);
@@ -757,7 +757,7 @@ public:
 void BSAnimationGraphManager::ForEachAnimationGraph(const ReleaseGraphFunctor& arFunctorC) const
 {
     MemoryContextScope Context(0x73);
-    BSAutoLock<BSSpinLock> Lock(slUpdateLock);
+    BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
     for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
         const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& spGraph = spGraphA.QData()[i];
         if (spGraph.pPtr) {

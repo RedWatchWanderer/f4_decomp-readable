@@ -134,9 +134,9 @@ bool TESObjectLIGH::Load(TESFile* apFile)
     TESForm_SetInitialized(this, 0);
     data158 = 0;
     data_fAttenExponent = -1.0f;
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 0x43444f4d:
             {
                 float fval = 0;
@@ -247,7 +247,7 @@ bool TESObjectLIGH::Load(TESFile* apFile)
             BGSDestructibleObjectForm_LoadChunk(destructible, apFile);
             break;
         }
-        if (chunk == 0x41544144) {
+        if (chunkid == 0x41544144) {
             if (fov == 0.0f)
                 fov = 90.0f;
             if (data_fFallOffExponent == 0.0f)
@@ -264,7 +264,7 @@ bool TESObjectLIGH::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -420,38 +420,38 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
     NiPointLight* ppointLight = static_cast<NiPointLight*>(aspLight.m_pObject);
     if (data.flags & 8)
     {
-        float fAnimOffset0 = 1.0f;
-        float fAnimOffset1 = 0.0f;
-        float fAnimOffset2 = 0.0f;
-        float fDeltaTime = afDeltaTime * data.fFlickerPeriodRecip;
+        float foffset0 = 1.0f;
+        float foffset1 = 0.0f;
+        float foffset2 = 0.0f;
+        float speedScale = afDeltaTime * data.fFlickerPeriodRecip;
         if (ppointLight)
-            ppointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+            ppointLight->GetAnimOffsets(foffset0, foffset1, foffset2);
 
-        fAnimOffset0 += BSRandom::Float(1.1f, 13.1f) * fDeltaTime;
-        fAnimOffset1 += BSRandom::Float(1.2f, 13.2f) * fDeltaTime;
-        fAnimOffset2 += BSRandom::Float(1.3f, 19.3f) * fDeltaTime;
+        foffset0 += BSRandom::Float(1.1f, 13.1f) * speedScale;
+        foffset1 += BSRandom::Float(1.2f, 13.2f) * speedScale;
+        foffset2 += BSRandom::Float(1.3f, 19.3f) * speedScale;
 
-        if (fAnimOffset0 > TWOPI_TESLight)
-            fAnimOffset0 -= TWOPI_TESLight;
-        if (fAnimOffset1 > TWOPI_TESLight)
-            fAnimOffset1 -= TWOPI_TESLight;
-        if (fAnimOffset2 > TWOPI_TESLight)
-            fAnimOffset2 -= TWOPI_TESLight;
+        if (foffset0 > TWOPI_TESLight)
+            foffset0 -= TWOPI_TESLight;
+        if (foffset1 > TWOPI_TESLight)
+            foffset1 -= TWOPI_TESLight;
+        if (foffset2 > TWOPI_TESLight)
+            foffset2 -= TWOPI_TESLight;
 
         if (ppointLight)
-            ppointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+            ppointLight->SetAnimOffsets(foffset0, foffset1, foffset2);
 
-        float fSin0 = NiSinQ(fAnimOffset0 + 1.7f);
-        float fSin1 = NiSinQ(fAnimOffset1 + 0.5f);
-        float fSin2 = NiSinQ(fAnimOffset2 + 0.3f);
+        float fsin1 = NiSinQ(foffset0 + 1.7f);
+        float fSin1 = NiSinQ(foffset1 + 0.5f);
+        float fSin2 = NiSinQ(foffset2 + 0.3f);
 
         float fMovementAmplitude = data.fFlickerMovementAmplitude;
-        float fMovement = fMovementAmplitude * fSin0 * fSin1 * 0.5f;
+        float fMovement = fMovementAmplitude * fsin1 * fSin1 * 0.5f;
         if (!(fMovement + fMovementAmplitude > 0.0f))
             fMovement = 0.0f;
 
         NiLight* pLight = aspLight.m_pObject;
-        NiPoint3 kTranslate(fMovement * fSin0, fMovement * fSin1, fMovement * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
+        NiPoint3 kTranslate(fMovement * fsin1, fMovement * fSin1, fMovement * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
         pLight->m_kLocal.m_Translate.x = kTranslate.x;
         pLight->m_kLocal.m_Translate.y = kTranslate.y;
         pLight->m_kLocal.m_Translate.z = kTranslate.z;
@@ -459,49 +459,49 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
         NiUpdateData UpdateData(0.0f, 0x200);
         pLight->Update(UpdateData);
 
-        float fIntensity = (NiSinQ((fAnimOffset1 + 0.5f) * 1.3f) + 1.0f) * 0.5f * (NiSinQ((fAnimOffset0 + 1.7f) * 1.1f) + 1.0f) * 0.5f * 0.3333333f +
-            NiSinQ((fAnimOffset2 + 0.3f) * 3.0f) * 0.2f;
+        float fIntensity = (NiSinQ((foffset1 + 0.5f) * 1.3f) + 1.0f) * 0.5f * (NiSinQ((foffset0 + 1.7f) * 1.1f) + 1.0f) * 0.5f * 0.3333333f +
+            NiSinQ((foffset2 + 0.3f) * 3.0f) * 0.2f;
         if (fIntensity > 1.0f)
             fIntensity = 1.0f;
         float fClampedIntensity = fIntensity < -1.0f ? -1.0f : fIntensity;
 
-        float fAmplitude = data.fFlickerIntensityAmplitude * 0.5f;
+        float dimmerDelta = data.fFlickerIntensityAmplitude * 0.5f;
         float fFadeValue = fFade;
         if (apRequester)
             fFadeValue = apRequester->GetFade(fFadeValue);
 
-        aspLight->m_fDimmer = (fAmplitude * fClampedIntensity + (1.0f - fAmplitude)) * fFadeValue;
+        aspLight->m_fDimmer = (dimmerDelta * fClampedIntensity + (1.0f - dimmerDelta)) * fFadeValue;
     }
     else if (data.flags & 0x180)
     {
-        float fAmplitude = data.fFlickerIntensityAmplitude * 0.5f;
+        float dimmerDelta = data.fFlickerIntensityAmplitude * 0.5f;
         afDeltaTime *= data.fFlickerPeriodRecip;
-        float fAnimOffset0 = 1.0f;
-        float fAnimOffset1 = 0.0f;
-        float fAnimOffset2 = 0.0f;
+        float foffset0 = 1.0f;
+        float foffset1 = 0.0f;
+        float foffset2 = 0.0f;
         if (ppointLight)
-            ppointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+            ppointLight->GetAnimOffsets(foffset0, foffset1, foffset2);
 
-        fAnimOffset0 += afDeltaTime;
-        if (fAnimOffset0 > TWOPI_TESLight)
-            fAnimOffset0 -= TWOPI_TESLight;
+        foffset0 += afDeltaTime;
+        if (foffset0 > TWOPI_TESLight)
+            foffset0 -= TWOPI_TESLight;
 
         if (ppointLight)
-            ppointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+            ppointLight->SetAnimOffsets(foffset0, foffset1, foffset2);
 
         float fFadeValue = fFade;
         if (apRequester)
             fFadeValue = apRequester->GetFade(fFadeValue);
 
-        float fSin;
-        float fCos;
-        NiSinCosQ(fAnimOffset0, fSin, fCos);
+        float fsindim;
+        float fcosdim;
+        NiSinCosQ(foffset0, fsindim, fcosdim);
 
         NiLight* pLight = aspLight.m_pObject;
-        pLight->m_fDimmer = (fCos * fAmplitude + (1.0f - fAmplitude)) * fFadeValue;
+        pLight->m_fDimmer = (fcosdim * dimmerDelta + (1.0f - dimmerDelta)) * fFadeValue;
 
         float fMovementAmplitude = data.fFlickerMovementAmplitude;
-        pLight->m_kLocal.m_Translate = NiPoint3(fMovementAmplitude * fCos, fMovementAmplitude * fSin, fSin * fCos * fMovementAmplitude);
+        pLight->m_kLocal.m_Translate = NiPoint3(fMovementAmplitude * fcosdim, fMovementAmplitude * fsindim, fsindim * fcosdim * fMovementAmplitude);
 
         NiUpdateData UpdateData(0.0f, 0);
         pLight->Update(UpdateData);
@@ -551,17 +551,17 @@ bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLight
   bool bcollide = false;
   if (!pObject)
     return false;
-  NiNode *pNode = pObject->IsNode();
-  if (pNode) {
-    float dx = rLightPoint.x - pNode->m_kWorldBound_m_kCenter.x;
-    float dy = rLightPoint.y - pNode->m_kWorldBound_m_kCenter.y;
-    float dz = rLightPoint.z - pNode->m_kWorldBound_m_kCenter.z;
-    float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pNode->worldBoundRadius;
-    if (!(fDistance > rfRadius)) {
-      unsigned I = pNode->childrenSize;
+  NiNode *pnode = pObject->IsNode();
+  if (pnode) {
+    float dx = rLightPoint.x - pnode->m_kWorldBound_m_kCenter.x;
+    float dy = rLightPoint.y - pnode->m_kWorldBound_m_kCenter.y;
+    float dz = rLightPoint.z - pnode->m_kWorldBound_m_kCenter.z;
+    float fdist = sqrtf(dx * dx + dy * dy + dz * dz) - pnode->worldBoundRadius;
+    if (!(fdist > rfRadius)) {
+      unsigned I = pnode->childrenSize;
       while (I) {
         --I;
-        NiAVObject *pChild = pNode->childrenData[I];
+        NiAVObject *pChild = pnode->childrenData[I];
         bcollide |= GetLightDistance(pChild, rLightPoint, rfRadius);
       }
     }
@@ -571,9 +571,9 @@ bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLight
       float dx = rLightPoint.x - pgeom->m_kWorldBound_m_kCenter.x;
       float dy = rLightPoint.y - pgeom->m_kWorldBound_m_kCenter.y;
       float dz = rLightPoint.z - pgeom->m_kWorldBound_m_kCenter.z;
-      float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pgeom->worldBoundRadius;
-      if (fDistance < rfRadius) {
-        rfRadius = fDistance;
+      float fdist = sqrtf(dx * dx + dy * dy + dz * dz) - pgeom->worldBoundRadius;
+      if (fdist < rfRadius) {
+        rfRadius = fdist;
         bcollide = true;
       }
     }

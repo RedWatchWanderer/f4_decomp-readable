@@ -461,19 +461,19 @@ void BShkbAnimationGraph::MoveCharacter(const hkQsTransformf &arWorldFromModel)
 void BShkbAnimationGraph::InterpPose(unsigned short auiNumBones, DeferredMove *apDeferredMove)
 {
     hkQsTransformf interpTransf;
-    bool bIsPhysicsDriven = IsPhysicsDrivenImpl(); // Q14: whether the graph is physics driven
+    bool bphysicsInfluence = IsPhysicsDrivenImpl(); // Q14: whether the graph is physics driven
     interpTransf.setIdentity();
     bool bInterpTransfUpdated = false; // Q14: whether the blended pose already supplied the root transform
     unsigned int iCurrent = fInterpolationTimeOffsetA[0] < fInterpolationTimeOffsetA[1];
-    unsigned int iOther = iCurrent ^ 1;
+    unsigned int uiolderInterpPose = iCurrent ^ 1;
     float fCurrentWeight =
-        fInterpolationTimeOffsetA[iCurrent] / (fInterpolationTimeOffsetA[iCurrent] - fInterpolationTimeOffsetA[iOther]);
+        fInterpolationTimeOffsetA[iCurrent] / (fInterpolationTimeOffsetA[iCurrent] - fInterpolationTimeOffsetA[uiolderInterpPose]);
 
     if (auiNumBones != 0)
     {
         hkbContext footIKContext(&CharacterInstance, pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface : 0, 0);
         if (pOutput->HasTracks() && pLastOutput->HasTracks() && fInterpolationTimeOffsetA[iCurrent] >= 0.0f &&
-            fInterpolationTimeOffsetA[iOther] < 0.0f)
+            fInterpolationTimeOffsetA[uiolderInterpPose] < 0.0f)
         {
             if (CharacterInstance.getGeneratorOutput()->NumBones() > 0)
             {
@@ -485,7 +485,7 @@ void BShkbAnimationGraph::InterpPose(unsigned short auiNumBones, DeferredMove *a
 
             fPreviousOutputWeight = fCurrentOutputWeight;
             fCurrentOutputWeight = 1.0f - fCurrentWeight;
-            if (!bIsPhysicsDriven)
+            if (!bphysicsInfluence)
             {
                 BShkbAutoScrapTracks tracks(CharacterInstance, *sphkbBehaviorGraph, 0);
                 hkbGeneratorOutput::Tracks *const buffer = tracks.pScrapTracks;
@@ -557,7 +557,7 @@ void BShkbAnimationGraph::InterpPose(unsigned short auiNumBones, DeferredMove *a
                                      static_cast<unsigned short>(temp.NumBones()) *
                                          48); // Q14: bone count narrowed as a bone index
             }
-            if (!bIsPhysicsDriven && !bIkUpdated)
+            if (!bphysicsInfluence && !bIkUpdated)
                 hkString::memCpy(CharacterInstance.getGeneratorOutput()->AccessPoseLocal(), pOutput->AccessPoseLocal(),
                                  static_cast<unsigned short>(pOutput->NumBones()) *
                                      48); // Q14: bone count narrowed as a bone index
@@ -571,12 +571,12 @@ void BShkbAnimationGraph::InterpPose(unsigned short auiNumBones, DeferredMove *a
             CharacterInstance.getHandIkDriver()->reset();
     }
 
-    if (!bIsPhysicsDriven)
+    if (!bphysicsInfluence)
     {
         if (!bInterpTransfUpdated)
         {
-            if (fInterpolationTimeOffsetA[iCurrent] == -FLT_MAX || fInterpolationTimeOffsetA[iOther] == -FLT_MAX ||
-                fInterpolationTimeOffsetA[iCurrent] < 0.0f || fInterpolationTimeOffsetA[iOther] >= 0.0f)
+            if (fInterpolationTimeOffsetA[iCurrent] == -FLT_MAX || fInterpolationTimeOffsetA[uiolderInterpPose] == -FLT_MAX ||
+                fInterpolationTimeOffsetA[iCurrent] < 0.0f || fInterpolationTimeOffsetA[uiolderInterpPose] >= 0.0f)
                 interpTransf = pOutput->GetWorldFromModel();
             else
             {

@@ -345,110 +345,110 @@ hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData& arNewSystemData, const
         {
             hkpSetLocalTranslationsConstraintAtom* translations = 0;
             hkpSetLocalTransformsConstraintAtom* transforms = 0;
-            hkpConstraintData* data = clonedData;
+            hkpConstraintData* pcurData = clonedData;
             hkBool done = false;
-            while (done == false && data)
+            while (done == false && pcurData)
             {
-                switch (data->getType())
+                switch (pcurData->getType())
                 {
                 case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE:
                 case hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE:
-                    data = static_cast<hkpWrappedConstraintData*>(data)->accessWrappedConstraintData();
+                    pcurData = static_cast<hkpWrappedConstraintData*>(pcurData)->accessWrappedConstraintData();
                     break;
                 case hkpConstraintData::CONSTRAINT_TYPE_BALLANDSOCKET:
                     {
-                        hkpBallAndSocketConstraintData* ballAndSocket = static_cast<hkpBallAndSocketConstraintData*>(data);
+                        hkpBallAndSocketConstraintData* ballAndSocket = static_cast<hkpBallAndSocketConstraintData*>(pcurData);
                         translations = &ballAndSocket->m_atoms.m_pivots;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_STIFFSPRING:
                     {
-                        hkpStiffSpringConstraintData* stiffSpring = static_cast<hkpStiffSpringConstraintData*>(data);
+                        hkpStiffSpringConstraintData* stiffSpring = static_cast<hkpStiffSpringConstraintData*>(pcurData);
                         translations = &stiffSpring->m_atoms.m_pivots;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_PULLEY:
                     {
-                        hkpPulleyConstraintData* pulley = static_cast<hkpPulleyConstraintData*>(data);
+                        hkpPulleyConstraintData* pulley = static_cast<hkpPulleyConstraintData*>(pcurData);
                         translations = &pulley->m_atoms.m_translations;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_HINGE:
                     {
-                        hkpHingeConstraintData* hinge = static_cast<hkpHingeConstraintData*>(data);
+                        hkpHingeConstraintData* hinge = static_cast<hkpHingeConstraintData*>(pcurData);
                         transforms = &hinge->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE:
                     {
-                        hkpLimitedHingeConstraintData* limitedHinge = static_cast<hkpLimitedHingeConstraintData*>(data);
+                        hkpLimitedHingeConstraintData* limitedHinge = static_cast<hkpLimitedHingeConstraintData*>(pcurData);
                         transforms = &limitedHinge->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
                     {
-                        hkpPrismaticConstraintData* prismatic = static_cast<hkpPrismaticConstraintData*>(data);
+                        hkpPrismaticConstraintData* prismatic = static_cast<hkpPrismaticConstraintData*>(pcurData);
                         transforms = &prismatic->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
                     {
-                        hkpRagdollConstraintData* ragdoll = static_cast<hkpRagdollConstraintData*>(data);
+                        hkpRagdollConstraintData* ragdoll = static_cast<hkpRagdollConstraintData*>(pcurData);
                         transforms = &ragdoll->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_WHEEL:
                     {
-                        hkpWheelConstraintData* wheel = static_cast<hkpWheelConstraintData*>(data);
+                        hkpWheelConstraintData* wheel = static_cast<hkpWheelConstraintData*>(pcurData);
                         transforms = &wheel->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_POINTTOPLANE:
                     {
-                        hkpPointToPlaneConstraintData* pointToPlane = static_cast<hkpPointToPlaneConstraintData*>(data);
+                        hkpPointToPlaneConstraintData* pointToPlane = static_cast<hkpPointToPlaneConstraintData*>(pcurData);
                         transforms = &pointToPlane->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_RACK_AND_PINION:
                     {
-                        hkpRackAndPinionConstraintData* rackAndPinion = static_cast<hkpRackAndPinionConstraintData*>(data);
+                        hkpRackAndPinionConstraintData* rackAndPinion = static_cast<hkpRackAndPinionConstraintData*>(pcurData);
                         transforms = &rackAndPinion->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_COG_WHEEL:
                     {
-                        hkpCogWheelConstraintData* cogWheel = static_cast<hkpCogWheelConstraintData*>(data);
+                        hkpCogWheelConstraintData* cogWheel = static_cast<hkpCogWheelConstraintData*>(pcurData);
                         transforms = &cogWheel->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_FIXED:
                     {
-                        hkpFixedConstraintData* fixed = static_cast<hkpFixedConstraintData*>(data);
+                        hkpFixedConstraintData* fixed = static_cast<hkpFixedConstraintData*>(pcurData);
                         transforms = &fixed->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_DEFORMABLE_FIXED:
                     {
-                        hkpDeformableFixedConstraintData* deformableFixed = static_cast<hkpDeformableFixedConstraintData*>(data);
+                        hkpDeformableFixedConstraintData* deformableFixed = static_cast<hkpDeformableFixedConstraintData*>(pcurData);
                         transforms = &deformableFixed->m_atoms.m_transforms;
                         done = true;
                         break;
                     }
                 case hkpConstraintData::CONSTRAINT_TYPE_LINEAR_SLACK:
                     {
-                        hkpLinearSlackConstraintData* linearSlack = static_cast<hkpLinearSlackConstraintData*>(data);
+                        hkpLinearSlackConstraintData* linearSlack = static_cast<hkpLinearSlackConstraintData*>(pcurData);
                         transforms = &linearSlack->m_atoms.m_transforms;
                         done = true;
                         break;
@@ -516,10 +516,10 @@ hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData& arNewSystemData, const
     {
         if (arNewSystemData.m_bodyCinfos[i].m_flags.noneIsSet(5) && arNewSystemData.m_bodyCinfos[i].m_motionId.isValid())
         {
-            hknpMotionCinfo& motionCinfo = arNewSystemData.m_motionCinfos[arNewSystemData.m_bodyCinfos[i].m_motionId.value()];
-            motionCinfo.m_inverseMass *= s_3.getReal();
-            motionCinfo.m_inverseInertiaLocal.mul(s_5);
-            motionCinfo.m_centerOfMassWorld.mul(afScale);
+            hknpMotionCinfo& motion = arNewSystemData.m_motionCinfos[arNewSystemData.m_bodyCinfos[i].m_motionId.value()];
+            motion.m_inverseMass *= s_3.getReal();
+            motion.m_inverseInertiaLocal.mul(s_5);
+            motion.m_centerOfMassWorld.mul(afScale);
         }
         hknpBodyCinfo& bodyCinfo = arNewSystemData.m_bodyCinfos[i];
         bodyCinfo.m_position.mul(afScale);

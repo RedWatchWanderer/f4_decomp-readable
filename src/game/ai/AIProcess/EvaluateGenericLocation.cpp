@@ -107,7 +107,7 @@ bool EvaluateGenericLocation(TESObjectREFR *apRef, int64_t aiFilterData) throw()
     if (!pActor->pCurrentProcess)
       return true;
     TESBoundObject *base = apRef->data.pObjectReference;
-    unsigned type = base->cFormType;
+    unsigned erefid = base->cFormType;
     if (filter->ePackageObjectType && TESPackage_FormMatchesPackageObjectType(base, filter->ePackageObjectType)) {
       if (!ReferenceQueries::of(apRef).IsDead(apRef, false)) {
         TESObjectREFR_SetTargeted(apRef, true);
@@ -123,7 +123,7 @@ bool EvaluateGenericLocation(TESObjectREFR *apRef, int64_t aiFilterData) throw()
       filter->resultsA.Add(apRef);
     }
     Actor *refActor = apRef->cFormType == 65 ? static_cast<Actor *>(apRef) : 0;
-    if ((refActor && apRef != TESObjectREFR_pPlayerRefr) || type == 31) {
+    if ((refActor && apRef != TESObjectREFR_pPlayerRefr) || erefid == 31) {
       InventoryFilter evaluateInv = {filter, false};
       if (BGSInventoryList *list = apRef->pInventoryList) {
         ReadGuard guard(list->lock);

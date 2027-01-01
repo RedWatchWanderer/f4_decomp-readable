@@ -34,29 +34,29 @@ const char* BSResource_PrepareName(char* apBuffer, uint32_t auiBufferSize,
                         const char* apName, const char* apPrefix)
 {
     const char* relative = 0;
-    const char* cursor = apName;
-    const size_t prefixLength = strlen(apPrefix);
+    const char* pstart = apName;
+    const size_t uipreflen = strlen(apPrefix);
 
     if (tolower(apName[0]) == towlower(apPrefix[0]))
     {
-        if (_strnicmp(apName, apPrefix, prefixLength) == 0)
+        if (_strnicmp(apName, apPrefix, uipreflen) == 0)
             relative = apName;
     }
     else
     {
-        int c = *cursor;
+        int c = *pstart;
         while (c)
         {
-            ++cursor;
+            ++pstart;
             if (relative)
                 return relative;
-            if ((c == '/' || c == '\\') && prefixLength
-                && _strnicmp(cursor, apPrefix, prefixLength - 1) == 0
-                && IsPathSeparator(cursor[prefixLength - 1]))
+            if ((c == '/' || c == '\\') && uipreflen
+                && _strnicmp(pstart, apPrefix, uipreflen - 1) == 0
+                && IsPathSeparator(pstart[uipreflen - 1]))
             {
-                relative = cursor;
+                relative = pstart;
             }
-            c = *cursor;
+            c = *pstart;
         }
     }
 
@@ -1175,29 +1175,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsi
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->Value;
-                    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* next = entry->pNext;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->Value;
+                    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->pNext = table->pTerminator;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -1562,13 +1562,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            SetEntry(entry, aKey, aValue, sentinel);
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* phead = &apTable[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            SetEntry(phead, aKey, aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* cur = entry;
+            BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -1580,18 +1580,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_int_BSResource_IEnt
             if (!result) {
                 BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_IEntryDB(this, apTable);
                 if (freeEntry) {
-                    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* home = &apTable[entry->Key & (capacity - 1)];
-                    if (entry == home) {
-                        SetEntry(freeEntry, aKey, aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* home = &apTable[phead->Key & (capacity - 1)];
+                    if (phead == home) {
+                        SetEntry(freeEntry, aKey, aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
                         BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* prev = home;
-                        while (prev->pNext != entry) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr));
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr), phead, sizeof(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr));
                         prev->pNext = freeEntry;
-                        SetEntry(entry, aKey, aValue, sentinel);
+                        SetEntry(phead, aKey, aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1627,8 +1627,8 @@ struct BSTScatterTableBase
 // Inserts key/value, growing the table and retrying until the insert succeeds.
 void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& aKey, const uint64_t& aValue, void* arPreviousValue)
 {
-    uint32_t hash = aKey;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(pTable, hash, aKey, aValue, arPreviousValue))
+    uint32_t uihash = aKey;
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(pTable, uihash, aKey, aValue, arPreviousValue))
     {
         // Doubles the capacity (128 when empty), clears the new slots and re-inserts the old entries.
         uint32_t oldCapacity = uiSize;
@@ -2165,17 +2165,17 @@ namespace BSResource
         template <class Functor>
         ErrorCode GlobalPaths::Traverse(const char* apPath, Functor& arFunctor)
         {
-            ErrorCode eResult = kNotExist;
-            for (uint32_t i = 0; i < Paths.size && eResult != kNone; i++)
+            ErrorCode eresult = kNotExist;
+            for (uint32_t i = 0; i < Paths.size && eresult != kNone; i++)
             {
                 char cbuffer[260];
                 strcpy_s(cbuffer, sizeof(cbuffer), Paths.GetData()[i].QString());
                 strcat_s(cbuffer, apPath);
-                eResult = arFunctor(pLocation, cbuffer);
+                eresult = arFunctor(pLocation, cbuffer);
             }
-            if (eResult != kNone)
-                eResult = arFunctor(pLocation, apPath);
-            return eResult;
+            if (eresult != kNone)
+                eresult = arFunctor(pLocation, apPath);
+            return eresult;
         }
 
         template ErrorCode GlobalPaths::Traverse<TCreateStreamFunctor<BSTSmartPointer<AsyncStream> > >(
@@ -2300,20 +2300,20 @@ struct GlobalPaths : public Location
 uint32_t GlobalPaths::Traverse(const char* apPath, Functor& arFunctor)
 {
     char cbuffer[260];
-    uint32_t result = 1;
-    for (uint32_t i = 0; i < NamesA.size && result != 0; ++i)
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < NamesA.size && eresult != 0; ++i)
     {
         BSFixedString* arr = (BSFixedString*)NamesA.data;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&arr[i]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = pRootLocation->CreateStream(cbuffer, arFunctor.rspResult, arFunctor.rpLocation, arFunctor.bWriteable, arFunctor.pTraverser);
+        eresult = pRootLocation->CreateStream(cbuffer, arFunctor.rspResult, arFunctor.rpLocation, arFunctor.bWriteable, arFunctor.pTraverser);
     }
-    if (result != 0)
+    if (eresult != 0)
     {
         Location* loc = (&pRootLocation)[0];
-        result = loc->CreateStream(apPath, arFunctor.rspResult, arFunctor.rpLocation, arFunctor.bWriteable, arFunctor.pTraverser);
+        eresult = loc->CreateStream(apPath, arFunctor.rspResult, arFunctor.rpLocation, arFunctor.bWriteable, arFunctor.pTraverser);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_Stream
 
@@ -2445,8 +2445,8 @@ int32_t GlobalLocations::Traverse(void* apPath)
     BSSpinLock_Lock(guard.lock, 0);
 
     int32_t result = 1;
-    for (Entry* node = pHead; node != NULL && result != 0; node = node->pNext)
-        result = node->pLocation->DoDelete(apPath);
+    for (Entry* pcurr = pHead; pcurr != NULL && result != 0; pcurr = pcurr->pNext)
+        result = pcurr->pLocation->DoDelete(apPath);
 
     if (guard.lock != NULL)
         Unlock(guard.lock);
@@ -2599,17 +2599,17 @@ extern "C" const char* BSFixedString_QString(BSFixedString* element);
 
 void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(GlobalPaths* source, const char* apPath, GetInfoFunctor* arFunctor)
 {
-    int result = 1;
-    for (uint32_t index = 0; index < source->NamesA_iSize; ++index) {
-        if (!result)
+    int eresult = 1;
+    for (uint32_t i = 0; i < source->NamesA_iSize; ++i) {
+        if (!eresult)
             return;
         char cbuffer[0x104];
         BSFixedString* arr = source->NamesA_pBuffer;
-        strcpy_s(cbuffer, 0x104, BSFixedString_QString(&arr[index]));
+        strcpy_s(cbuffer, 0x104, BSFixedString_QString(&arr[i]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = source->pRootLocation->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->pTraverser);
+        eresult = source->pRootLocation->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->pTraverser);
     }
-    if (result)
+    if (eresult)
         source->pRootLocation->DoGetInfo(apPath, arFunctor->rResult, arFunctor->pTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor
@@ -2744,15 +2744,15 @@ uint32_t GlobalLocations::BSResource_GlobalLocations_Traverse_BSResource_GetInfo
     VisitorLockScope scope;
     scope.Enter(&Lock);
     Entry* pcurr = pHead;
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     for (; pcurr; pcurr = pcurr->pNext)
     {
-        if (!result)
+        if (!eresult)
             break;
-        result = pcurr->pLocation->DoGetInfo(apPath, arFunctor.rResult, arFunctor.rpLocation);
+        eresult = pcurr->pLocation->DoGetInfo(apPath, arFunctor.rResult, arFunctor.rpLocation);
     }
     scope.Leave();
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor
 
@@ -2797,19 +2797,19 @@ const char* BSFixedString_QString(Str* s);
 
 int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(GlobalPaths* self, const char* apPath, GetInfoLocationFunctor* arFunctor)
 {
-	int result = 1;
+	int eresult = 1;
 	uint32_t i = 0;
-	while (i < self->NamesA_iSize && result) {
+	while (i < self->NamesA_iSize && eresult) {
 		char cbuffer[0x104];
 		Str* root = self->NamesA_pBuffer;
 		strcpy_s(cbuffer, sizeof(cbuffer), BSFixedString_QString(&root[i]));
 		strcat_s(cbuffer, sizeof(cbuffer), apPath);
-		result = self->pRootLocation->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->rpLocation);
+		eresult = self->pRootLocation->DoGetInfo(cbuffer, arFunctor->rResult, arFunctor->rpLocation);
 		++i;
 	}
-	if (result)
-		result = self->pRootLocation->DoGetInfo(apPath, arFunctor->rResult, arFunctor->rpLocation);
-	return result;
+	if (eresult)
+		eresult = self->pRootLocation->DoGetInfo(apPath, arFunctor->rResult, arFunctor->rpLocation);
+	return eresult;
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor
 
@@ -2889,14 +2889,14 @@ struct GlobalPaths
 void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* apPath, TraversePrefixFunctor* arFunctor)
 {
     char cbuffer[0x104];
-    int result = 1;
-    for (uint32_t i = 0; i < NamesA_iSize && result; ++i) {
+    int eresult = 1;
+    for (uint32_t i = 0; i < NamesA_iSize && eresult; ++i) {
         uint64_t* base = (uint64_t*)NamesA_pBuffer;
         strcpy_s(cbuffer, 0x104, BSFixedString_QString(&base[i]));
         strcat_s(cbuffer, 0x104, apPath);
-        result = pRootLocation->DoTraversePrefix(cbuffer, arFunctor->rTraverser);
+        eresult = pRootLocation->DoTraversePrefix(cbuffer, arFunctor->rTraverser);
     }
-    if (result)
+    if (eresult)
         pRootLocation->DoTraversePrefix(apPath, arFunctor->rTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor
@@ -4089,11 +4089,11 @@ struct BSTEventSinkBSResource_NameFoundEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkBSResource_NameFoundEventPtrArray::Add(BSTEventSinkBSResource_NameFoundEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_NameFoundEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_NameFoundEvent**>(data)[index]) BSTEventSinkBSResource_NameFoundEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_NameFoundEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSResource_NameFoundEvent**>(data)[iindex]) BSTEventSinkBSResource_NameFoundEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NameFoundEvent
 
@@ -4794,21 +4794,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2
 
@@ -6065,9 +6065,9 @@ public:
 
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_IEntryDB()
 {
-    uint32_t oldCount = uiSize;
+    uint32_t uioldsize = uiSize;
     BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* old = pTable;
-    uint32_t newCount = oldCount ? oldCount * 2 : 0x80;
+    uint32_t newCount = uioldsize ? uioldsize * 2 : 0x80;
     BSTScatterTableEntry_unsigned_int_BSResource_IEntryDB_ptr* fresh = Buffer;
     uiSize = newCount;
     uiFree = newCount;
@@ -6080,13 +6080,13 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_IEntryDB()
             ++e;
         }
     }
-    if (old && oldCount) {
+    if (old && uioldsize) {
         do {
-            --oldCount;
+            --uioldsize;
             if (old->pNext)
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(pTable, old->Key, old);
             ++old;
-        } while (oldCount);
+        } while (uioldsize);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IEntryDB

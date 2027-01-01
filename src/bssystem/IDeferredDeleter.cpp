@@ -20507,9 +20507,9 @@ uint32_t BSTArray_IGCQueue_BSTArrayHeapAllocator_Add(KeywordPointerArray* array,
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x141b66fe0  bscore/BSTArray.inl:731

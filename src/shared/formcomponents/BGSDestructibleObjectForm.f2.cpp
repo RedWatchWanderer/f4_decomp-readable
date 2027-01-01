@@ -693,16 +693,16 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                                                                          bool* apOutIsObjectBeingDestroyed)
 {
     float fterminalTime = 0.0f;
-    uint32_t uiDamagePerSecond = 0;
+    uint32_t uilastStageSelfDPS = 0;
     float fcurrentHealth = (float)pData->iHealth * (float)acCurrentHealthPercentage * 0.01f;
     for (uint32_t i = 0; i < pData->cNumStages; ++i) {
         DestructibleObjectStage* pstage = pData->pStagesArray[i];
         if (pstage->cHealthPercentage < acCurrentHealthPercentage) {
-            if (!uiDamagePerSecond) {
+            if (!uilastStageSelfDPS) {
                 break;
             }
             float fnewHealth = (float)pData->iHealth * (float)pstage->cHealthPercentage * 0.01f;
-            fterminalTime += (fcurrentHealth - fnewHealth) / (float)uiDamagePerSecond;
+            fterminalTime += (fcurrentHealth - fnewHealth) / (float)uilastStageSelfDPS;
             fcurrentHealth = fnewHealth;
             if (apOutIsObjectBeingDestroyed && !*apOutIsObjectBeingDestroyed) {
                 *apOutIsObjectBeingDestroyed = (pstage->cFlags >> 2) & 1;
@@ -716,7 +716,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                 return fterminalTime;
             }
         }
-        uiDamagePerSecond = pstage->iSelfDamagePerSecond;
+        uilastStageSelfDPS = pstage->iSelfDamagePerSecond;
     }
     return -1.0f;
 }
@@ -1140,7 +1140,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
 {
     if (!( TestBit32(apRef->iFormFlags, 24) ))
         return;
-    BGSDestructibleObjectForm* pForm = GetDestructionForm(apRef->pObjectReference);
+    BGSDestructibleObjectForm* pdestruct = GetDestructionForm(apRef->pObjectReference);
     if (apRef->spExtraList->GetObjectHealth() != -1.0f)
     {
         RemoveObjectHealthExtraData(apRef->spExtraList);
@@ -1200,7 +1200,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
         BSPointerHandle<TESObjectREFR> href = GetHandleFor(apRef);
         Destructible::QDestructibleObjects().RemoveAt(href);
         BSTSingletonSDMBase_pinstanceS_CombatThreatMap->RemoveThreat(apRef);
-        int cStage = pForm->pData ? pForm->pData->cNumStages : 0;
+        int cStage = pdestruct->pData ? pdestruct->pData->cNumStages : 0;
 
         const unsigned int* pHandle = HandleBits(apRef->GetHandle());
         NiPointer<TESObjectREFR> spRef;

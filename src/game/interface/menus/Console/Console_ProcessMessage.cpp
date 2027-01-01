@@ -372,9 +372,9 @@ class Console {
 
 // src: PC_PDB_2019 0x14125a810
 UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
-    UI_MESSAGE_RESULTS returnVal = bMinimized ? UI_MESSAGE_PASS : UI_MESSAGE_HANDLED;
+    UI_MESSAGE_RESULTS eresult = bMinimized ? UI_MESSAGE_PASS : UI_MESSAGE_HANDLED;
     if (!pUIMovie)
-        return returnVal;
+        return eresult;
 
     switch (arMessage.eType) {
     case 0: {
@@ -408,7 +408,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                 MenuObj.Invoke("ClearHistory");
                 break;
             }
-            returnVal = UI_MESSAGE_HANDLED;
+            eresult = UI_MESSAGE_HANDLED;
         }
         break;
     }
@@ -430,7 +430,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         BSTSingletonSDMBase_pinstanceS_MenuCursor->bConsoleOpen = true;
         pRumbleLock = new Rumble::AutoRumblePause();
         ProcessConsoleLog();
-        returnVal = UI_MESSAGE_HANDLED;
+        eresult = UI_MESSAGE_HANDLED;
         break;
     }
     case 3: {
@@ -440,12 +440,12 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
             !IsSameString(static_cast<BSUIMessageData *>(arMessage.QData())->fixedString, InterfaceStrings_QClosingAllMenus())) {
             if (!bMinimized && MenuObj.GetMember("shown", &value) && value.GetBool()) {
                 MenuObj.Invoke("Hide");
-                returnVal = UI_MESSAGE_IGNORE;
+                eresult = UI_MESSAGE_IGNORE;
             } else if (MenuObj.GetMember("hiding", &value) && value.GetBool()) {
-                returnVal = UI_MESSAGE_IGNORE;
+                eresult = UI_MESSAGE_IGNORE;
             }
         }
-        if (returnVal != UI_MESSAGE_IGNORE) {
+        if (eresult != UI_MESSAGE_IGNORE) {
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, false);
             if (pPlayer_2)
                 pPlayer_2->ResetPlayingTimeStart();
@@ -465,11 +465,11 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                     if (OpenClipboard(GetMain()->QWindow())) {
                         if (IsClipboardFormatAvailable(1) || IsClipboardFormatAvailable(7)) {
                             void *hData = GetClipboardData(1);
-                            const char *pText = static_cast<const char *>(GlobalLock(hData));
-                            if (pText) {
-                                const size_t uiLength = strlen(pText);
+                            const char *pclipBoardStr = static_cast<const char *>(GlobalLock(hData));
+                            if (pclipBoardStr) {
+                                const size_t uiLength = strlen(pclipBoardStr);
                                 for (size_t i = 0; i < uiLength; ++i) {
-                                    Scaleform::GFx::CharEvent virtualChar(pText[i], pCharEvent->KeyboardIndex);
+                                    Scaleform::GFx::CharEvent virtualChar(pclipBoardStr[i], pCharEvent->KeyboardIndex);
                                     pUIMovie->HandleEvent(virtualChar);
                                 }
                             }
@@ -493,9 +493,9 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                             unsigned short length = pickName.sLen;
                             void *hData = GlobalAlloc(
                                 0x2000, (size_t)(length == 0xffff ? (unsigned)strlen(text) : length) + 1);
-                            char *pBuffer = static_cast<char *>(GlobalLock(hData));
+                            char *pclipBoardStr = static_cast<char *>(GlobalLock(hData));
                             const unsigned int uiLength = (length == 0xffff ? (unsigned)strlen(text) : length);
-                            strncpy_s(pBuffer, (size_t)uiLength + 1, text ? text : "", uiLength);
+                            strncpy_s(pclipBoardStr, (size_t)uiLength + 1, text ? text : "", uiLength);
                             GlobalUnlock(hData);
                             SetClipboardData(1, hData);
                             CloseClipboard();
@@ -525,8 +525,8 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         }
         break;
     case 7:
-        returnVal = UI_MESSAGE_PASS;
+        eresult = UI_MESSAGE_PASS;
         break;
     }
-    return returnVal;
+    return eresult;
 }

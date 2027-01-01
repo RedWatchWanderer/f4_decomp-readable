@@ -300,8 +300,8 @@ BSContainer::ForEachResult lambda_95f940ff4680e8a1e5c3d56585f46a6c::operator()(c
             ptext = TESFullName::GetFullName(&arObj);
 
         bok = false;
-        for (const char* pcCurr = ptext; !bok && pcCurr && *pcCurr; ++pcCurr)
-            bok = *pcCurr != ' ' && *pcCurr != '-';
+        for (const char* pchar = ptext; !bok && pchar && *pchar; ++pchar)
+            bok = *pchar != ' ' && *pchar != '-';
 
         if (bok)
         {

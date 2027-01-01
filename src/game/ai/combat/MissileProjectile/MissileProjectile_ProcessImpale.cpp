@@ -423,7 +423,7 @@ void MissileProjectile::ProcessImpale()
     if (ImpactsA.empty() || !Get3D())
         return;
 
-    NiNode* pprojNode = Get3D()->IsNode();
+    NiNode* pprojectile3D = Get3D()->IsNode();
     ImpactData& rimpact = ImpactsA[0];
     NiPointer<TESObjectREFR> spcollidee;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rimpact.hCollidee, spcollidee);
@@ -433,7 +433,7 @@ void MissileProjectile::ProcessImpale()
         pactor = (spcollidee->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spcollidee)) : pactor;
 
     DismemberedLimbsExtraData* pextra;
-    if (pactor && pprojNode && (pextra = static_cast<DismemberedLimbsExtraData*>(ExtraDataList_GetDismembermentExtra(pactor->spExtraList.pPtr))) != 0
+    if (pactor && pprojectile3D && (pextra = static_cast<DismemberedLimbsExtraData*>(ExtraDataList_GetDismembermentExtra(pactor->spExtraList.pPtr))) != 0
         && TESObjectREFR_GetDismembered(pactor, rimpact.eDamageLimb))
     {
         for (DismemberedLimb* plimb : pextra->LimbsA)
@@ -451,12 +451,12 @@ void MissileProjectile::ProcessImpale()
                         splimbNode->VSlot045(false);
                         NiUpdateData updateData;
                         NiAVObject_Update(splimbNode, updateData);
-                        bhkWorld* pworld = TESObjectCELL_GetbhkWorld(pParentCell);
-                        if (pworld)
-                            pworld->AddObjects(splimbNode, true, false, 0, true, 0);
+                        bhkWorld* phw = TESObjectCELL_GetbhkWorld(pParentCell);
+                        if (phw)
+                            phw->AddObjects(splimbNode, true, false, 0, true, 0);
                         if (!bWaitingToInitialize3D)
                         {
-                            NiMatrix3 projInverseRot = pprojNode->m_kWorld.m_Rotate.Transpose();
+                            NiMatrix3 projInverseRot = pprojectile3D->m_kWorld.m_Rotate.Transpose();
                             DismemberedLimbRotation = projInverseRot * splimbNode->m_kWorld.m_Rotate;
                             float fOff = fCombatMissileImpaleDepth_uValue_str;
                             DismemberedLimbOffset.x = 0.0f;
@@ -470,15 +470,15 @@ void MissileProjectile::ProcessImpale()
                         }
                         splimbNode->SetLocalRotate(DismemberedLimbRotation);
                         splimbNode->m_kLocal.m_Translate = DismemberedLimbOffset;
-                        TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, splimbNode, pprojNode, true, false);
+                        TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, splimbNode, pprojectile3D, true, false);
                         NiObjectNET_SetName(splimbNode, FixedStrings_strPinnedLimb);
                         {
-                            WorldWriteLocker kLocker(pworld);
+                            WorldWriteLocker kLocker(phw);
                             bhkWorld::SetCollisionGroup(splimbNode, GetCollisionLayer(), true, true);
                             bhkWorld::UpdatePosition(splimbNode, true, true);
                             bhkWorld::SetMotion(splimbNode, hknpMotionPropertiesId::PRESET_KEYFRAMED, true, true, true);
                             NiUpdateData UpdateData;
-                            NiAVObject_Update(pprojNode, UpdateData);
+                            NiAVObject_Update(pprojectile3D, UpdateData);
                             rimpact.bProcessed = true;
                         }
                     }

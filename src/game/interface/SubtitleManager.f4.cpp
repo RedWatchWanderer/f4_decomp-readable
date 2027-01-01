@@ -780,9 +780,9 @@ void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::ConditionalRemove(
     Iterator curr = begin();
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (result == BSContainer::kContinue && curr != end()) {
-        bool remove = false;
-        result = aFunctor(*curr, remove);
-        if (remove) {
+        bool bshouldDelete = false;
+        result = aFunctor(*curr, bshouldDelete);
+        if (bshouldDelete) {
             if (abRemoveFast)
                 curr = RemoveFast(curr);
             else
@@ -902,20 +902,20 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    BSTArrayIterator<T> curr = begin();
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 
@@ -961,11 +961,11 @@ struct BSTArray_SubtitleInfo
 // Copy-constructs count entries from value, starting at index.
 void BSTArray_SubtitleInfo::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t aiStartIndex, uint32_t aiCount, const SubtitleInfo& aP0)
 {
-    SubtitleInfo* entry = pBuffer + aiStartIndex;
+    SubtitleInfo* ploc = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (entry) SubtitleInfo(aP0);
-        ++entry;
+        new (ploc) SubtitleInfo(aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo

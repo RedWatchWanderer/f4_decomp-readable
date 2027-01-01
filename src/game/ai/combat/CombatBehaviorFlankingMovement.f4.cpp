@@ -1426,22 +1426,22 @@ void CombatBehaviorStalk::Update() {
   CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                   ActorHandle(controller->hAttacker)));
   Actor *attacker = spattacker.actor;
-  unsigned weaponState = (attacker->stateFlags >> 25) & 7;
+  unsigned eattackState = (attacker->stateFlags >> 25) & 7;
   if (CheckTargetChanged() ||
       StalkTimer.Elapsed(AITimer_fTimer) >
           fCombatFlankingStalkTimeMax.uValue.f ||
-      (StalkTimer.Expired() && (weaponState == 0 || weaponState - 4u <= 1u) &&
+      (StalkTimer.Expired() && (eattackState == 0 || eattackState - 4u <= 1u) &&
        !attacker->IsMovementAnimationDriven())) {
     CombatBehaviorController_pCurrentThread->Ascend();
     return;
   }
   controller = CurrentController();
-  CombatInventory *inventory = controller->pCombatInventory;
-  float foptimalRange = inventory->fOptimalMinRange;
+  CombatInventory *pinventory = controller->pCombatInventory;
+  float foptimalRange = pinventory->fOptimalMinRange;
   if (spPath) {
     spPath->Update();
     if (spPath->IsMoving() && (CombatPath_GetPathController_CombatApproachTargetPathController(spPath)->Flags & 1) &&
-        CombatBehaviorContextChild_GetContext_CombatBehaviorContextFlankingMovement(this)->CheckShouldStop(inventory->fOptimalMinRange)) {
+        CombatBehaviorContextChild_GetContext_CombatBehaviorContextFlankingMovement(this)->CheckShouldStop(pinventory->fOptimalMinRange)) {
       spPath = 0;
     } else if (!spPath->IsMoving())
       spPath = 0;
@@ -1449,7 +1449,7 @@ void CombatBehaviorStalk::Update() {
     CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget,
                                   ActorHandle(controller->hTarget)));
     Actor *target = sptarget.actor;
-    float range = inventory->fMaxRange;
+    float range = pinventory->fMaxRange;
     if (CombatUtilities::CalculateMeleeDistanceSquared(attacker, target) >
             range * range &&
         controller->CheckTargetReachable(foptimalRange)) {
@@ -2864,15 +2864,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract
 
@@ -2951,15 +2951,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank
 
@@ -3038,15 +3038,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistant(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistant
 
@@ -3635,8 +3635,8 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract>::GetNode
     BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray)
 {
     if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavMesh->Triangles[apNode->NodeData.usTriangle].IsTunnel()) {
-        CombatPathingRequest* pRequest = pSearch->pRequest;
-        if (!pRequest->IsTunnelRestricted() || !((pRequest->Goal_Location.uiFlags & 2u) > 0u)) {
+        CombatPathingRequest* prequest = pSearch->pRequest;
+        if (!prequest->IsTunnelRestricted() || !((prequest->Goal_Location.uiFlags & 2u) > 0u)) {
             BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> navmeshArray;
             Pathing::QInstance()->GetAllLoadedNavmeshes(navmeshArray);
 
@@ -3656,7 +3656,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract>::GetNode
                         continue;
                     }
 
-                    if (!CheckTraversal(*pRequest, rTriangle.ucFlags14)) {
+                    if (!CheckTraversal(*prequest, rTriangle.ucFlags14)) {
                         continue;
                     }
 
@@ -3672,17 +3672,17 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract>::GetNode
                     kCenter *= 0.333333f;
                     triangleLocation.Location = kCenter;
 
-                    if (pRequest->IsTunnelRestricted()) {
-                        float dx = kCenter.x - pRequest->Goal_Location.Location.x;
-                        float dy = kCenter.y - pRequest->Goal_Location.Location.y;
-                        float dz = kCenter.z - pRequest->Goal_Location.Location.z;
+                    if (prequest->IsTunnelRestricted()) {
+                        float dx = kCenter.x - prequest->Goal_Location.Location.x;
+                        float dy = kCenter.y - prequest->Goal_Location.Location.y;
+                        float dz = kCenter.z - prequest->Goal_Location.Location.z;
                         float fDistSq = dy * dy + dx * dx + dz * dz;
                         if (fDistSq >= fCombatPathingTunnelHavokSearchDistance.Float() * fCombatPathingTunnelHavokSearchDistance.Float()) {
                             continue;
                         }
                     }
 
-                    if (pRequest->spSearchArea && !pRequest->spSearchArea->CheckLocation(kCenter.x, kCenter.y, kCenter.z, pRequest->ActorAttributes_fRadius)) {
+                    if (prequest->spSearchArea && !prequest->spSearchArea->CheckLocation(kCenter.x, kCenter.y, kCenter.z, prequest->ActorAttributes_fRadius)) {
                         continue;
                     }
 
@@ -4097,8 +4097,8 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
         BSNavmesh* pNodeNavmesh = apNode->NodeData.pNavMesh;
         if (pNodeNavmesh->Triangles[apNode->NodeData.usTriangle].IsFound())
         {
-            CombatPathingRequest* pRequest = GetRequest();
-            if (!(pRequest->QUseRadius() && pRequest->QExcludeTunnels()))
+            CombatPathingRequest* prequest = GetRequest();
+            if (!(prequest->QUseRadius() && prequest->QExcludeTunnels()))
             {
                 NavmeshArena navmeshArray;
                 BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(navmeshArray);
@@ -4115,7 +4115,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
                         if (pNavmesh == apNode->NodeData.pNavMesh && idx.v == apNode->NodeData.usTriangle)
                             continue;
 
-                        if (!CheckTraversal(*pRequest, rTriangle.ucTraversalFlags))
+                        if (!CheckTraversal(*prequest, rTriangle.ucTraversalFlags))
                             continue;
 
                         const BSNavmeshTriangle& rCenterTriangle = pNavmesh->Triangles[idx.v];
@@ -4130,14 +4130,14 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
                         kCenter *= 0.333333f;
                         triangleLocation.Location = kCenter;
 
-                        if (pRequest->QUseRadius())
+                        if (prequest->QUseRadius())
                         {
-                            NiPoint3 kDelta = kCenter - pRequest->Location;
+                            NiPoint3 kDelta = kCenter - prequest->Location;
                             if (kDelta * kDelta >= fCombatPathingTunnelHavokSearchDistance_uValue_str * fCombatPathingTunnelHavokSearchDistance_uValue_str)
                                 continue;
                         }
 
-                        if (pRequest->spSearchArea && !pRequest->spSearchArea->CheckLocation(kCenter, pRequest->fRadius))
+                        if (prequest->spSearchArea && !prequest->spSearchArea->CheckLocation(kCenter, prequest->fRadius))
                             continue;
 
                         arConnectionArray.Add(

@@ -119,7 +119,7 @@ void NiSkinPartition::LoadBinary(NiStream& kStream)
     {
         m_pkPartitions = new Partition[m_uiPartitions];
         bool keepPositions = false;
-        void* geometry = 0;
+        void* pvb = 0;
         if (kStream.m_BSStreamHeader.version >= 101)
         {
             unsigned int uivertexDataSize, uivertexStride;
@@ -130,7 +130,7 @@ void NiSkinPartition::LoadBinary(NiStream& kStream)
             uiVertexCount = uivertexDataSize / uivertexStride;
             void* buffer = MemoryManager::GetSingleton()->GetThreadScrapHeap()->Allocate(2 * uivertexDataSize, 8);
             kStream.m_pkIstr->ReadBytes(buffer, uivertexDataSize);
-            geometry = IRendererResourceManager_pInstance->table->Acquire(IRendererResourceManager_pInstance, uivertexDataSize, buffer, uivertexStride, uivertexDesc);
+            pvb = IRendererResourceManager_pInstance->table->Acquire(IRendererResourceManager_pInstance, uivertexDataSize, buffer, uivertexStride, uivertexDesc);
             if (uivertexDataSize)
             {
                 keepPositions = true;
@@ -142,9 +142,9 @@ void NiSkinPartition::LoadBinary(NiStream& kStream)
             }
         }
         for (unsigned int i = 0; i < m_uiPartitions; ++i)
-            m_pkPartitions[i].LoadBinary(kStream, geometry, keepPositions);
-        if (geometry)
-            IRendererResourceManager_pInstance->table->Release(IRendererResourceManager_pInstance, geometry);
+            m_pkPartitions[i].LoadBinary(kStream, pvb, keepPositions);
+        if (pvb)
+            IRendererResourceManager_pInstance->table->Release(IRendererResourceManager_pInstance, pvb);
     }
 }
 }   // namespace ns_NiSkinPartition_LoadBinary

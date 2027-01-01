@@ -103,32 +103,32 @@ protected:
 // and the keys' derived values are computed again.
 bool NiTCBPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiTCBPosKey* oldKeys = static_cast<NiTCBPosKey*>(pkKeys);
+    NiTCBPosKey* pkTCBPosKeys = static_cast<NiTCBPosKey*>(pkKeys);
 
     unsigned int uiInsertAt;
-    if (OkayToInsert(fTime, oldKeys, uiNumKeys, uiInsertAt, sizeof(NiTCBPosKey)))
+    if (OkayToInsert(fTime, pkTCBPosKeys, uiNumKeys, uiInsertAt, sizeof(NiTCBPosKey)))
     {
-        NiTCBPosKey* newKeys = new NiTCBPosKey[uiNumKeys + 1];
+        NiTCBPosKey* pkNewKeys = new NiTCBPosKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiTCBPosKey);
-        memcpy_s(newKeys, uiDestSize, oldKeys, uiInsertAt * sizeof(NiTCBPosKey));
+        memcpy_s(pkNewKeys, uiDestSize, pkTCBPosKeys, uiInsertAt * sizeof(NiTCBPosKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiTCBPosKey);
-            memcpy_s(&newKeys[uiInsertAt + 1], uiDestSize, &oldKeys[uiInsertAt], uiDestSize);
+            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkTCBPosKeys[uiInsertAt], uiDestSize);
         }
 
-        NiPoint3 kPt = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, sizeof(NiTCBPosKey));
+        NiPoint3 kPt = GenInterpDefault(fTime, pkTCBPosKeys, TCBKEY, uiNumKeys, sizeof(NiTCBPosKey));
 
-        NiTCBPosKey* newKey = &newKeys[uiInsertAt];
-        newKey->m_fTime = fTime;
-        newKey->m_Pos = kPt;
-        newKey->m_fTension = 0.0f;
-        newKey->m_fContinuity = 0.0f;
-        newKey->m_fBias = 0.0f;
+        NiTCBPosKey* pkNewKey = &pkNewKeys[uiInsertAt];
+        pkNewKey->m_fTime = fTime;
+        pkNewKey->m_Pos = kPt;
+        pkNewKey->m_fTension = 0.0f;
+        pkNewKey->m_fContinuity = 0.0f;
+        pkNewKey->m_fBias = 0.0f;
 
         uiNumKeys++;
-        delete[] oldKeys;
-        pkKeys = newKeys;
+        delete[] pkTCBPosKeys;
+        pkKeys = pkNewKeys;
         FillDerivedVals(pkKeys, uiNumKeys, sizeof(NiTCBPosKey));
         return true;
     }

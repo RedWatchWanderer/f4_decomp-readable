@@ -103,12 +103,12 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
         Knot key2(GoalPos, GoalTangent);
         spline.SetKeys(key1.Location, key1.Tangent, key2.Location, key2.Tangent, true);
     }
-    float distance = fSpeed * afTime;
-    if (distance < 0.05f)
-        distance = 0.05f;
+    float fdist = fSpeed * afTime;
+    if (fdist < 0.05f)
+        fdist = 0.05f;
     float fnewParameter = fCurrentParameter;
-    bool bsplineEndReached = !spline.FindPointOnSpline(fCurrentParameter, distance, true, fnewParameter, arOutPosition,
-                                           distance * 0.1f);
+    bool bsplineEndReached = !spline.FindPointOnSpline(fCurrentParameter, fdist, true, fnewParameter, arOutPosition,
+                                           fdist * 0.1f);
     arbOutSendAlmostDoneEvent = fCurrentParameter < 0.9f && fnewParameter >= 0.9f;
     fCurrentParameter = fnewParameter;
     NiPoint3 thisFrameEuler;
@@ -148,7 +148,7 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
         }
         }
     }
-    float step = afTime * fMaxRotSpeed;
+    float fmaxAngleDeltaThisFrame = afTime * fMaxRotSpeed;
     WrapAngle(thisFrameEuler.x);
     WrapAngle(thisFrameEuler.y);
     WrapAngle(thisFrameEuler.z);
@@ -156,23 +156,23 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
     WrapAngle(delta.x);
     WrapAngle(delta.y);
     WrapAngle(delta.z);
-    bool bmatched = fabsf(delta.x) < step && fabsf(delta.y) < step && fabsf(delta.z) < step;
+    bool bmatched = fabsf(delta.x) < fmaxAngleDeltaThisFrame && fabsf(delta.y) < fmaxAngleDeltaThisFrame && fabsf(delta.z) < fmaxAngleDeltaThisFrame;
     if (fabsf(delta.x) >= DEG_180_ExtraDataObjects || fabsf(delta.z) >= DEG_180_ExtraDataObjects)
         bmatched = true;
     if (bmatched) {
         arOutEuler = thisFrameEuler;
     } else {
-        const float low = -step;
-        if (delta.x > step)
-            delta.x = step;
+        const float low = -fmaxAngleDeltaThisFrame;
+        if (delta.x > fmaxAngleDeltaThisFrame)
+            delta.x = fmaxAngleDeltaThisFrame;
         else if (delta.x < low)
             delta.x = low;
-        if (delta.y > step)
-            delta.y = step;
+        if (delta.y > fmaxAngleDeltaThisFrame)
+            delta.y = fmaxAngleDeltaThisFrame;
         else if (delta.y < low)
             delta.y = low;
-        if (delta.z > step)
-            delta.z = step;
+        if (delta.z > fmaxAngleDeltaThisFrame)
+            delta.z = fmaxAngleDeltaThisFrame;
         else if (delta.z < low)
             delta.z = low;
         arOutEuler = arCurEuler;

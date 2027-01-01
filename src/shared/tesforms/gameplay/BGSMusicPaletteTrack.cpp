@@ -239,13 +239,13 @@ void BGSMusicPaletteTrack_DoPlay(BGSMusicPaletteTrack* sequence)
     }
     else
     {
-        int32_t selected = -1;
+        int32_t uichosenTrackIndex = -1;
         for (uint32_t index = 0; index < 3; ++index)
         {
             const bool multiple = sequence->tracks[index].count > 1;
             int32_t& activeIndex = sequence->activeIndices[index];
-            activeIndex = BGSMusicUtil_PickRandomTrack(&selected, &sequence->tracks[index], multiple, activeIndex)
-                ? selected : -1;
+            activeIndex = BGSMusicUtil_PickRandomTrack(&uichosenTrackIndex, &sequence->tracks[index], multiple, activeIndex)
+                ? uichosenTrackIndex : -1;
         }
         sequence->uiPlayTime = uicurrentTime;
     }
@@ -769,16 +769,16 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1359,9 +1359,9 @@ uint32_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Add(KeywordPointerArray* a
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x1404b7ed0  bscore/BSTArray.inl:731
@@ -1897,16 +1897,16 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(void* self)
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(self, *reinterpret_cast<void**>(base + 0xd8), hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSIMusicTrack

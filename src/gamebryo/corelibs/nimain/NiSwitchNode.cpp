@@ -998,12 +998,12 @@ void NiSwitchNode::NiSwitchNode_UpdateDownwardPass(NiUpdateData& UpdateData, uin
         int32_t selected = m_iIndex;
         if (selected >= 0)
         {
-            NiAVObject* child = m_kChildren.m_pBase[static_cast<uint32_t>(selected)];
-            if (child)
+            NiAVObject* pkChild = m_kChildren.m_pBase[static_cast<uint32_t>(selected)];
+            if (pkChild)
             {
-                child->UpdateDownwardPass(UpdateData, uFlags);
+                pkChild->UpdateDownwardPass(UpdateData, uFlags);
                 childRevisions.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(m_iIndex, &m_uiRevID);
-                m_kWorldBound.SetCenterAndRadius(child->m_kWorldBound.m_kCenter, child->m_kWorldBound.radius);
+                m_kWorldBound.SetCenterAndRadius(pkChild->m_kWorldBound.m_kCenter, pkChild->m_kWorldBound.radius);
             }
         }
     }
@@ -1144,7 +1144,7 @@ void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateD
     if (m_uFlags & 1)
     {
         ++m_uiRevID;
-        bool selective = (UpdateData.Flags & 1) != 0;
+        bool boldUpdateValue = (UpdateData.Flags & 1) != 0;
         if (TestFlag(3))
             UpdateData.Flags |= 1;
         else
@@ -1154,7 +1154,7 @@ void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateD
             for (NiTimeController* controller = m_spControllers; controller; controller = controller->m_spNext)
                 controller->Update(UpdateData);
         }
-        if (selective)
+        if (boldUpdateValue)
             UpdateData.Flags |= 1;
         else
             UpdateData.Flags &= ~1;
@@ -1163,18 +1163,18 @@ void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateD
         int32_t selected = m_iIndex;
         if (selected >= 0)
         {
-            NiAVObject* child = m_kChildren.m_pBase[static_cast<uint32_t>(selected)];
-            if (child)
+            NiAVObject* pkChild = m_kChildren.m_pBase[static_cast<uint32_t>(selected)];
+            if (pkChild)
             {
-                if (child->TestFlag(1))
+                if (pkChild->TestFlag(1))
                 {
-                    if (child->TestFlag(4))
-                        child->UpdateRigidDownwardPass(UpdateData, uFlags);
+                    if (pkChild->TestFlag(4))
+                        pkChild->UpdateRigidDownwardPass(UpdateData, uFlags);
                     else
-                        child->UpdateSelectedDownwardPass(UpdateData, uFlags);
+                        pkChild->UpdateSelectedDownwardPass(UpdateData, uFlags);
                 }
                 childRevisions.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(m_iIndex, &m_uiRevID);
-                m_kWorldBound.SetCenterAndRadius(child->m_kWorldBound.m_kCenter, child->m_kWorldBound.radius);
+                m_kWorldBound.SetCenterAndRadius(pkChild->m_kWorldBound.m_kCenter, pkChild->m_kWorldBound.radius);
             }
         }
     }
@@ -1312,7 +1312,7 @@ void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& UpdateData
     if (m_uFlags & 1)
     {
         ++m_uiRevID;
-        bool selective = (UpdateData.Flags & 1) != 0;
+        bool boldUpdateValue = (UpdateData.Flags & 1) != 0;
         if (TestFlag(3))
             UpdateData.Flags |= 1;
         else
@@ -1322,7 +1322,7 @@ void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& UpdateData
             for (NiTimeController* controller = m_spControllers; controller; controller = controller->m_spNext)
                 controller->Update(UpdateData);
         }
-        if (selective)
+        if (boldUpdateValue)
             UpdateData.Flags |= 1;
         else
             UpdateData.Flags &= ~1;
@@ -1330,13 +1330,13 @@ void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& UpdateData
         int32_t selected = m_iIndex;
         if (selected >= 0)
         {
-            NiAVObject* child = m_kChildren.m_pBase[static_cast<uint32_t>(selected)];
-            if (child)
+            NiAVObject* pkChild = m_kChildren.m_pBase[static_cast<uint32_t>(selected)];
+            if (pkChild)
             {
-                if (child->TestFlag(1))
-                    child->UpdateRigidDownwardPass(UpdateData, uFlags);
+                if (pkChild->TestFlag(1))
+                    pkChild->UpdateRigidDownwardPass(UpdateData, uFlags);
                 childRevisions.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(m_iIndex, &m_uiRevID);
-                m_kWorldBound.SetCenterAndRadius(child->m_kWorldBound.m_kCenter, child->m_kWorldBound.radius);
+                m_kWorldBound.SetCenterAndRadius(pkChild->m_kWorldBound.m_kCenter, pkChild->m_kWorldBound.radius);
             }
         }
     }

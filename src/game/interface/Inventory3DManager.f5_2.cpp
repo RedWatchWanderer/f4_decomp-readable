@@ -182,10 +182,10 @@ void Inventory3DManager::HandleEvent(const ThumbstickEvent* apEvent)
         PreviousInput = stick;
 
         // The stick turns the model around the axis it is deflected from, the faster the farther it is pushed.
-        const float fSpeed = fInventory3DItemRotSpeed.uValue.f * appTimer_fRealTimeDelta;
-        const bool bX = fabs(apEvent->fXValue) > fabs(apEvent->fYValue);
-        const float fRotateX = bX ? -(apEvent->fXValue * fSpeed) : 0.0f;
-        const float fRotateY = bX ? 0.0f : -(apEvent->fYValue * fSpeed);
+        const float frotationMultiplier = fInventory3DItemRotSpeed.uValue.f * appTimer_fRealTimeDelta;
+        const bool bmostlyLeftRight = fabs(apEvent->fXValue) > fabs(apEvent->fYValue);
+        const float fRotateX = bmostlyLeftRight ? -(apEvent->fXValue * frotationMultiplier) : 0.0f;
+        const float fRotateY = bmostlyLeftRight ? 0.0f : -(apEvent->fYValue * frotationMultiplier);
         RotateModel(NiPoint2(fRotateX, fRotateY));
         const_cast<ThumbstickEvent*>(apEvent)->eHandled = ::InputEvent::HR_HANDLED_STOP;
     }
@@ -366,21 +366,21 @@ void Inventory3DManager::FinishItemLoadTask() {
     TESForm* pitemBase = spLoadTask->pFormToLoad;
     TESBoundObject* pboundObj = spLoadTask->pBound;
     if (pboundObj) {
-        unsigned type = pitemBase->cFormType;
-        if (type == Spell || type == Shout || type == MagicEffect) {
+        unsigned etype = pitemBase->cFormType;
+        if (etype == Spell || etype == Shout || etype == MagicEffect) {
             pboundObj->methods->Clone3D(pboundObj, 0, spnewModel);
-        } else if (type == Book) {
+        } else if (etype == Book) {
             if (spLoadTask->HandlesA.size)
                 spnewModel = static_cast<NiAVObject*>(spLoadTask->HandlesA.buffer()->handle->model->Clone());
         } else if (pTempRef) {
             bool wasSet = false;
             TESObjectLIGH *light = static_cast<TESObjectLIGH*>(pboundObj);
-            if (type == Light) {
+            if (etype == Light) {
                 wasSet = ((light->data.flags >> 5) & 1) != 0;
                 light->data.flags |= 0x20;
             }
             spnewModel = pTempRef->methods->Load3D(pTempRef, false);
-            if (type == Light) {
+            if (etype == Light) {
                 if (wasSet) light->data.flags |= 0x20;
                 else light->data.flags &= ~0x20u;
             }
@@ -388,10 +388,10 @@ void Inventory3DManager::FinishItemLoadTask() {
         TESModel *pmodel = pTempRef ? pTempRef->methods->GetTESModel(pTempRef) : 0;
         if (spnewModel) {
             if (pmodel) {
-                BGSModelMaterialSwap *swap = pmodel->methods->GetAsModelMaterialSwap(pmodel);
-                if (swap && (swap->pSwapForm || swap->fColorRemappingIndex != FLT_MAX)) {
+                BGSModelMaterialSwap *pswap = pmodel->methods->GetAsModelMaterialSwap(pmodel);
+                if (pswap && (pswap->pSwapForm || pswap->fColorRemappingIndex != FLT_MAX)) {
                     spnewModel->SetAppCulled(true);
-                    TaskQueueInterface_pInstance->QueueApplyMaterialSwap(spnewModel, swap->pSwapForm, swap->fColorRemappingIndex, true, true);
+                    TaskQueueInterface_pInstance->QueueApplyMaterialSwap(spnewModel, pswap->pSwapForm, pswap->fColorRemappingIndex, true, true);
                 }
             }
             const unsigned __int64& itemHash = spLoadTask->ItemHash;

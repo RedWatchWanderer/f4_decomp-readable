@@ -91,13 +91,13 @@ public:
 
 // src: PC_PDB_2019 0x140fb70c0
 void FlameProjectile::Process3D() {
-    NiAVObject *node = methods->Get3D(this);
-    if (node) {
+    NiAVObject *pav = methods->Get3D(this);
+    if (pav) {
         if (GetFireNode()) {
             NiMatrix3 rotate;
             GetRotation(rotate, 0);
             NiUpdateData UpdateData;
-            node->methods->UpdateWorldData(node, &UpdateData);
+            pav->methods->UpdateWorldData(pav, &UpdateData);
             NiMatrix3 relative;
             rotate.Transpose(relative);
             NiMatrix3 world = methods->Get3D(this)->m_kWorld.m_Rotate;
@@ -105,7 +105,7 @@ void FlameProjectile::Process3D() {
             for (int i = 0; i < 3; ++i)
                 kFollowOffset.m_Rotate.m_pEntry[i] = product.m_pEntry[i];
         }
-        fConeAngle = FindFlameConeAngle(node) * 0.9f;
+        fConeAngle = FindFlameConeAngle(pav) * 0.9f;
         if (fConeAngle == 0.f)
             fConeAngle = 0.05f;
     }

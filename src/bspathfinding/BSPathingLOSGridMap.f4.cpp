@@ -1040,8 +1040,8 @@ bool BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingL
 
     enum { kUnseen = 0, kSeen = 3, kUnknown = 0x7f };
     if (SeenTriangleList.size) {
-        const unsigned int count = SeenTriangleList.size < triangles->size ? SeenTriangleList.size : triangles->size;
-        for (unsigned int index = 0; index < count; ++index)
+        const unsigned int iminSize = SeenTriangleList.size < triangles->size ? SeenTriangleList.size : triangles->size;
+        for (unsigned int index = 0; index < iminSize; ++index)
             pdestArray[(*triangles)[index]] = SeenTriangleList[index];
     } else if (bAllSeen) {
         for (unsigned int index = 0; index < triangles->size; ++index)
@@ -1153,8 +1153,8 @@ public:
 bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap)
 {
     uint32_t navmeshID = pNavMeshInfo->NavMeshID;
-    char* losValues = aspLOSMap->GetArrayForNavMesh(navmeshID);
-    if (!losValues) {
+    char* psrcArray = aspLOSMap->GetArrayForNavMesh(navmeshID);
+    if (!psrcArray) {
         return false;
     }
 
@@ -1166,7 +1166,7 @@ bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingL
         SeenTriangleList.SetSize(triangles->GetSize());
         bAllSeen = true;
         for (uint32_t i = 0; i < triangles->GetSize(); ++i) {
-            SeenTriangleList.GetData()[i] = losValues[triangles->GetData()[i]];
+            SeenTriangleList.GetData()[i] = psrcArray[triangles->GetData()[i]];
             if (static_cast<uint8_t>(SeenTriangleList.GetData()[i] - 1) > 125) {
                 bAllSeen = false;
             }
@@ -1250,27 +1250,27 @@ bool BSPathingLOSGridCell::BSPathingLOSGridCell_SetLocationSeen(BSPathingLocatio
     BSTSmartPointer_BSNavmesh spmesh;
     if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pNavMeshInfo, &spmesh))
         return false;
-    IdArray* ids = BSNavmesh_GetTrianglesForGridCell(spmesh.pPtr, iNavMeshGridCellIndex);
+    IdArray* ptriangles = BSNavmesh_GetTrianglesForGridCell(spmesh.pPtr, iNavMeshGridCellIndex);
     if (bAllSeen)
     {
         if (abSeen)
             return true;
         bAllSeen = false;
-        BSTArray_char_BSTArrayHeapAllocator_SetSize(&SeenTriangleList, ids->base.size);
-        for (uint32_t i = 0; i < ids->base.size; ++i)
+        BSTArray_char_BSTArrayHeapAllocator_SetSize(&SeenTriangleList, ptriangles->base.size);
+        for (uint32_t i = 0; i < ptriangles->base.size; ++i)
         {
-            if (((uint16_t*)ids->allocator.data)[i] == arLocation->usTriangle)
+            if (((uint16_t*)ptriangles->allocator.data)[i] == arLocation->usTriangle)
                 ((int8_t*)SeenTriangleList.allocator.data)[i] = -1;
             else
                 ((int8_t*)SeenTriangleList.allocator.data)[i] = 1;
         }
         return true;
     }
-    if (ids->base.size != SeenTriangleList.base.size)
+    if (ptriangles->base.size != SeenTriangleList.base.size)
         return false;
-    for (uint32_t i = 0; i < ids->base.size; ++i)
+    for (uint32_t i = 0; i < ptriangles->base.size; ++i)
     {
-        if (((uint16_t*)ids->allocator.data)[i] == arLocation->usTriangle)
+        if (((uint16_t*)ptriangles->allocator.data)[i] == arLocation->usTriangle)
         {
             ((int8_t*)SeenTriangleList.allocator.data)[i] = abSeen ? 1 : -1;
             return true;

@@ -184,9 +184,9 @@ void BSFaceGenNiNode::FixSkinInstances(NiNode* apRoot, bool abWarnOnFail)
         for (unsigned int i = 0; i < m_kChildren_m_usSize; ++i) {
             NiAVObject* pobjTemp = m_kChildren_m_pBase[i];
             if (pobjTemp) {
-                BSTriShape* shape = pobjTemp->IsBSTriShape();
-                if (shape)
-                    FixSkinInstances(apRoot, shape, boneMap, abWarnOnFail);
+                BSTriShape* ptri = pobjTemp->IsBSTriShape();
+                if (ptri)
+                    FixSkinInstances(apRoot, ptri, boneMap, abWarnOnFail);
             }
         }
     }
@@ -431,45 +431,45 @@ void BSFaceGenNiNode::UpdateMorphing(NiUpdateData& UpdateData)
     if (!UpdateData.GetFlag(1) && !spAnimationData->GetMustUpdate())
         return;
     fLastTime = UpdateData.fTime;
-    bool bChanged;
+    bool bchanged;
     if (GetAnimationUpdate())
     {
         spAnimationData->SetMustUpdate(false);
         spAnimationData->SetSex(GetSex());
-        bChanged = spAnimationData->Update(appTimer.QDeltaSeconds(), true);
+        bchanged = spAnimationData->Update(appTimer.QDeltaSeconds(), true);
     }
     else
     {
-        bChanged = spAnimationData->GetChangedLastUpdate();
+        bchanged = spAnimationData->GetChangedLastUpdate();
     }
-    bool bForceMorphUpdates = GetForceMorphUpdates();
-    if (!bChanged && !bForceMorphUpdates)
+    bool bforceMorphUpdate = GetForceMorphUpdates();
+    if (!bchanged && !bforceMorphUpdate)
         return;
-    BSFadeNode* pFadeNode = 0;
+    BSFadeNode* pfadenode = 0;
     unsigned short usChildCount = GetChildCount();
     if (usChildCount != 0)
     {
         NiAVObject* pkChild = 0;
-        unsigned int uiIndex = 0;
-        while (!pkChild && uiIndex < usChildCount)
-            pkChild = GetAt(uiIndex++);
+        unsigned int uichild = 0;
+        while (!pkChild && uichild < usChildCount)
+            pkChild = GetAt(uichild++);
 
         // Q14: A single conditional keeps all three missing links on the same null path.
         BSGeometry* pfirstChild;
-        BSShaderProperty* pkShaderProperty;
-        pFadeNode = pkChild && (pfirstChild = pkChild->IsGeometry()) &&
-                    (pkShaderProperty = pfirstChild->QShaderProperty())
-            ? pkShaderProperty->QFadeNode() : nullptr;
+        BSShaderProperty* pprop;
+        pfadenode = pkChild && (pfirstChild = pkChild->IsGeometry()) &&
+                    (pprop = pfirstChild->QShaderProperty())
+            ? pprop->QFadeNode() : nullptr;
     }
-    if (pFadeNode && pFadeNode->IsVisible() && GetSelectiveUpdate())
+    if (pfadenode && pfadenode->IsVisible() && GetSelectiveUpdate())
     {
-        if (bForceMorphUpdates || spAnimationData->GetDead() ||
+        if (bforceMorphUpdate || spAnimationData->GetDead() ||
             (usFlags & (FNF_PLAYER_CHARACTER | FNF_ACTOR_IS_IN_RANGE | FNF_IN_DIALOGUE_WITH_PLAYER)))
-            UpdateAllChildrenMorphData(bChanged);
+            UpdateAllChildrenMorphData(bchanged);
     }
-    else if (bForceMorphUpdates)
+    else if (bforceMorphUpdate)
     {
-        UpdateAllChildrenMorphData(bChanged);
+        UpdateAllChildrenMorphData(bchanged);
     }
 }
 }   // namespace ns_BSFaceGenNiNode_UpdateMorphing

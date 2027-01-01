@@ -1448,9 +1448,9 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         const uint8_t ucversion = apSaveGameBuffer->GetVersion();
         apSaveGameBuffer->Write(ucversion);
         const uint32_t isizePosition = apSaveGameBuffer->StartVariableSizedValue();
-        const uint32_t uiposition = apSaveGameBuffer->iBufferPosition;
+        const uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
         SaveAnimationGraphManager(*saveStream, pSaveLoadGame->GetSaveAnimationGraphs());
-        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->iBufferPosition - uiposition, isizePosition);
+        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
 }
@@ -1731,10 +1731,10 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
                 artObject3D->m_kLocal_m_Translate_x = apThis->FixedLocation_x;
                 artObject3D->m_kLocal_m_Translate_y = apThis->FixedLocation_y;
                 artObject3D->m_kLocal_m_Translate_z = apThis->FixedLocation_z;
-                void* controllerManager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
-                if (controllerManager != 0)
+                void* pmanager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
+                if (pmanager != 0)
                 {
-                    TESObjectREFR_LoadControllerManager(controllerManager, &lfb, -1.0f);
+                    TESObjectREFR_LoadControllerManager(pmanager, &lfb, -1.0f);
                 }
             }
         }
@@ -2515,12 +2515,12 @@ struct Array24 {
 uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEffect(Array24* array, Data24* element)
 {
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-	uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 0x24);
-	Data24* dest = (Data24*)array->allocator.data + index;
-	if (dest) {
-		*dest = *element;
+	uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 0x24);
+	Data24* ploc = (Data24*)array->allocator.data + iindex;
+	if (ploc) {
+		*ploc = *element;
 	}
-	return index;
+	return iindex;
 }
 
 // @f4 0x140c87cb0  shared/tempeffects/BSTempEffect.h:104

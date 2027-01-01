@@ -67,34 +67,34 @@ namespace BSScript
 // src: PC_PDB_2019 0x1426fe0a0
 bool BSScript::BoundScript::SimpleValue::operator==(const SimpleValue& arOther) const
 {
-    bool bResult = eType == arOther.eType;
-    if (bResult)
+    bool bretVal = eType == arOther.eType;
+    if (bretVal)
     {
         if (eDiffType != arOther.eDiffType)
         {
             if (eDiffType == kDiff_Removed || arOther.eDiffType == kDiff_Removed)
-                bResult = false;
+                bretVal = false;
             else
-                bResult = true;
+                bretVal = true;
         }
         else if (eDiffType == kDiff_Removed)
         {
-             return bResult;
+             return bretVal;
         }
-        if (bResult)
+        if (bretVal)
         {
         if (eType >= 0xb && eType <= 0x11)
         {
             uint32_t uiSize = GetArraySize();
-            bResult = uiSize == arOther.GetArraySize();
-            for (uint32_t i = 0; bResult && i < uiSize; ++i)
+            bretVal = uiSize == arOther.GetArraySize();
+            for (uint32_t i = 0; bretVal && i < uiSize; ++i)
             {
                 if (eType == 0xb)
-                    bResult = data.Array.pValues[i] == arOther.data.Array.pValues[i];
+                    bretVal = data.Array.pValues[i] == arOther.data.Array.pValues[i];
                 else if (eType == 0x11)
-                    bResult = data.ArrayOfStruct.pValues[i] == arOther.data.ArrayOfStruct.pValues[i];
+                    bretVal = data.ArrayOfStruct.pValues[i] == arOther.data.ArrayOfStruct.pValues[i];
                 else
-                    bResult = data.Array.pValues[i] == arOther.data.Array.pValues[i];
+                    bretVal = data.Array.pValues[i] == arOther.data.Array.pValues[i];
             }
         }
         else
@@ -103,26 +103,26 @@ bool BSScript::BoundScript::SimpleValue::operator==(const SimpleValue& arOther) 
             {
             case 1:
             case 2:
-                bResult = data.uiValue == arOther.data.uiValue;
+                bretVal = data.uiValue == arOther.data.uiValue;
                 break;
             case 3:
-                bResult = data.iValue == arOther.data.iValue;
+                bretVal = data.iValue == arOther.data.iValue;
                 break;
             case 4:
-                bResult = data.fValue == arOther.data.fValue;
+                bretVal = data.fValue == arOther.data.fValue;
                 break;
             case 5:
-                bResult = data.bValue == arOther.data.bValue;
+                bretVal = data.bValue == arOther.data.bValue;
                 break;
             case 7:
             {
                 uint32_t uiSize = GetStructSize();
-                bResult = uiSize == arOther.GetStructSize();
-                for ( uint32_t  i = 0; bResult && i < uiSize; ++i)
+                bretVal = uiSize == arOther.GetStructSize();
+                for ( uint32_t  i = 0; bretVal && i < uiSize; ++i)
                 {
                      const StructEntry& a = data.Struct.pEntries[i];
                     const StructEntry& b = arOther.data.Struct.pEntries[i];
-                    bResult = a.key == b.key && a.value == b.value;
+                    bretVal = a.key == b.key && a.value == b.value;
 
                 }
                 break;
@@ -131,5 +131,5 @@ bool BSScript::BoundScript::SimpleValue::operator==(const SimpleValue& arOther) 
         }
         }
     }
-    return bResult;
+    return bretVal;
 }

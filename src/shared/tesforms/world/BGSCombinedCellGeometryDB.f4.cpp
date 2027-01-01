@@ -473,19 +473,19 @@ BSResource::ErrorCode RequestPreload(unsigned aFormID, int aCellX, int aCellY, T
     }
     result = status;
     if (status == BSResource::kNotExist) {
-      NiPointer<LoadTask> task(new LoadTask(static_cast<CellHandle &&>(h), aFormID, aePriority));
+      NiPointer<LoadTask> sptask(new LoadTask(static_cast<CellHandle &&>(h), aFormID, aePriority));
       const unsigned thread = GetCurrentThreadId();
       if (pIOManager_2->GetThreadID() != thread) {
         if (!BGSCombinedCellGeometryDB_spPreloadTaskInstance) {
           BGSCombinedCellGeometryDB_spPreloadTaskInstance = new PreloadTask;
           pIOManager_2->InstallSystemTask(BGSCombinedCellGeometryDB_spPreloadTaskInstance);
         }
-        BGSCombinedCellGeometryDB_spPreloadTaskInstance->AddRequest(cellKey, task);
+        BGSCombinedCellGeometryDB_spPreloadTaskInstance->AddRequest(cellKey, sptask);
       } else {
-        BSTSingletonSDMBase_pinstanceS_CDX->BatchRequest(cellKey, aePriority, task);
-        task->QueueMe();
+        BSTSingletonSDMBase_pinstanceS_CDX->BatchRequest(cellKey, aePriority, sptask);
+        sptask->QueueMe();
       }
-      aTask = task;
+      aTask = sptask;
     }
   }
   return result;
@@ -2304,11 +2304,11 @@ BGSCombinedCellGeometryDB::Data* BGSCombinedCellGeometryDB::LoadTask::CreateData
     QueuedHandle* handles = (handleCapacityAndLocal & 0x80000000u) ? handleBuffer.local : handleBuffer.heap;
     result->PhysicsNode = handles[PhysicsHandleIndex].entry->node.Get();
 
-    for (unsigned int index = 0; index < KeyA.GetSize(); ++index)
+    for (unsigned int i = 0; i < KeyA.GetSize(); ++i)
     {
         handles = (handleCapacityAndLocal & 0x80000000u) ? handleBuffer.local : handleBuffer.heap;
-        ModelEntry* entry = handles[index].entry;
-        result->KeyToRootNodeMap.SetAt(KeyA[index], entry);
+        ModelEntry* entry = handles[i].entry;
+        result->KeyToRootNodeMap.SetAt(KeyA[i], entry);
     }
 
     DoClearHandles();
@@ -3155,21 +3155,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x14036c280
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = aArgs[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = aArgs[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -3189,20 +3189,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_Data(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_Data(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_Data(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -3316,21 +3316,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x14036c420
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -3350,20 +3350,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_ModelDB(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_ModelDB(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_ModelDB(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -3515,15 +3515,15 @@ bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool
 {
     CArgs cargs;
     Entry_t* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = pentry != 0;
-    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+    bool bresult = pentry != 0;
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
         while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
             if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
                 break;
             }
         }
     }
-    return popped;
+    return bresult;
 }
 
 template bool BSResource::EntryDBBase<
@@ -3672,14 +3672,14 @@ private:
 bool EntryDBBase<CCGEntryTraits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipIfBusy) {
     CCGEntryTraits::CArgs cargs;
     CCGEntry* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool bResult = pentry != 0;
-    if (bResult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+    bool bresult = pentry != 0;
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
         while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
             if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
                 break;
         }
     }
-    return bResult;
+    return bresult;
 }
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ModelDB
@@ -3782,21 +3782,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x14036c7e0
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = aArgs[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = aArgs[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -3816,20 +3816,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_Data(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_Data(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_Data(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_Data(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -3943,21 +3943,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x14036c9b0
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -3977,20 +3977,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_ModelDB(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_ModelDB(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_ModelDB(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -4265,7 +4265,7 @@ void CDX::QueueMaterials(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey, IO_T
     CDXInfoKey workingKey;
     BSResource::ID workingID;
     BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles> task(apParent, aePriority);
-    const bool previous = BSResource::EnableSignalOnPrefetch(false);
+    const bool brestore = BSResource::EnableSignalOnPrefetch(false);
     enum MaterialType { FirstMaterial = 1, LastMaterial = 2 };
     for (MaterialType type = FirstMaterial; unsigned(type) <= LastMaterial; type = MaterialType(type + 1)) {
         const CDXInfoKey startKey(aCellKey, type);
@@ -4275,7 +4275,7 @@ void CDX::QueueMaterials(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey, IO_T
             task->AddRequest(workingID, false);
         }
     }
-    BSResource::EnableSignalOnPrefetch(previous);
+    BSResource::EnableSignalOnPrefetch(brestore);
 }
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_QueueMaterials
@@ -4463,33 +4463,33 @@ void CDX::Register(const char* apNameText, unsigned __int64 aTESFileIndex)
         Tree::Cursor cursor = Tree::Cursor();
         unsigned __int64 read = 0;
         if (spstream->Read(&hdr, sizeof(hdr), 0, read) == BSResource::RC_NONE && hdr.Magic == 'xdcb') {
-            unsigned int uiMax = hdr.Count > 0x10000 ? 0x10000 : hdr.Count;
-            MemoryManager::AutoScrapBuffer scratch(uiMax * sizeof(CDXInfoKey), 8);
-            CDXInfoKey* buff = static_cast<CDXInfoKey*>(scratch.pPtr);
+            unsigned int batchReadCount = hdr.Count > 0x10000 ? 0x10000 : hdr.Count;
+            MemoryManager::AutoScrapBuffer buff(batchReadCount * sizeof(CDXInfoKey), 8);
+            CDXInfoKey* pkeys = static_cast<CDXInfoKey*>(buff.pPtr);
             BSAutoWriteLock kLock(&RWLock);
             unsigned __int64 uiOffset = read;
             unsigned __int64 uiFileBits = aTESFileIndex << 56;
-            unsigned int uiLeft = hdr.Count;
-            unsigned int uiCount = uiLeft < uiMax ? uiLeft : uiMax;
-            while (uiLeft) {
-                if (spstream->Read(buff, uiCount * sizeof(CDXInfoKey), uiOffset, read) == BSResource::RC_NONE) {
-                    for (unsigned int i = 0; i < uiCount; ++i) {
-                        if (buff[i].uiKey & 0xff00000000000000ull) {
-                            buff[i].ucFile = 0;
-                            buff[i].uiKey |= uiFileBits;
+            unsigned int remain = hdr.Count;
+            unsigned int readCount = remain < batchReadCount ? remain : batchReadCount;
+            while (remain) {
+                if (spstream->Read(pkeys, readCount * sizeof(CDXInfoKey), uiOffset, read) == BSResource::RC_NONE) {
+                    for (unsigned int i = 0; i < readCount; ++i) {
+                        if (pkeys[i].uiKey & 0xff00000000000000ull) {
+                            pkeys[i].ucFile = 0;
+                            pkeys[i].uiKey |= uiFileBits;
                         }
                     }
-                    CDXInfoKey kValue;
-                    for (unsigned int i = 0; i < uiCount; ++i) {
-                        bool bFound = Tr.CursorGoto(cursor, buff[i]);
-                        Tr.CursorInsertAt(cursor, buff[i], kValue, bFound);
+                    CDXInfoKey scratch;
+                    for (unsigned int i = 0; i < readCount; ++i) {
+                        bool bFound = Tr.CursorGoto(cursor, pkeys[i]);
+                        Tr.CursorInsertAt(cursor, pkeys[i], scratch, bFound);
                     }
                     uiOffset += read;
                 } else {
-                    uiLeft = uiCount;
+                    remain = readCount;
                 }
-                uiLeft -= uiCount;
-                uiCount = uiLeft < uiMax ? uiLeft : uiMax;
+                remain -= readCount;
+                readCount = remain < batchReadCount ? remain : batchReadCount;
             }
             cursor.Clear();
         }

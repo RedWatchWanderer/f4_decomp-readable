@@ -319,13 +319,13 @@ void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStream
     if (Buffering) {
         arStream.DoWrite(Frames_iSize);
         uint16_t first = ErrorFrameCurrentIndex;
-        uint16_t index = first;
+        uint16_t currentIndex = first;
         do {
-            MovementErrorFrame_Write(&Frames_pBuffer[index], &arStream);
-            if (++index >= ErrorBufferSize) {
-                index = 0;
+            MovementErrorFrame_Write(&Frames_pBuffer[currentIndex], &arStream);
+            if (++currentIndex >= ErrorBufferSize) {
+                currentIndex = 0;
             }
-        } while (index != first);
+        } while (currentIndex != first);
     } else {
         uint32_t total = Frames_iSize;
         arStream.DoWrite(total);
@@ -574,11 +574,11 @@ uint32_t InsertHeapArrayValueOfSize34(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x34);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_MovementErrorFrame(fields, index, 1, value);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x34);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_MovementErrorFrame(fields, iindex, 1, value);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x14256b7d0  bscore/BSTArray.inl:731

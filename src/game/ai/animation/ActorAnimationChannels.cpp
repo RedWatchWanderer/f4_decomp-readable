@@ -1456,10 +1456,10 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
     arActorC.GetGraphVariableImpl(15, abacceptInput);
     if (abacceptInput)
     {
-        const float fDelta = BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookInputY * 180.0f;
-        if (NiAbs(fDelta) > 1.0f)
+        const float fcontrollerYSpeed = BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookInputY * 180.0f;
+        if (NiAbs(fcontrollerYSpeed) > 1.0f)
         {
-            fResult = fDelta + this->kValue;
+            fResult = fcontrollerYSpeed + this->kValue;
             if (fResult > 180.0f)
                 fResult = 180.0f;
             else if (!(fResult >= -180.0f))

@@ -379,7 +379,7 @@ struct InitFunctor
 void GameScript::ObjectBindPolicy::ResolveScriptProperties()
 {
     MemoryContextScope kContext(0x14);
-    BSAutoLock<BSSpinLock> kLock(kQueueLock);
+    BSAutoLock<BSSpinLock> kautoLock(kQueueLock);
     bResolveCalled = true;
     bInitialLoadDone = true;
 
@@ -811,10 +811,10 @@ void ObjectBindPolicy::ClearBoundInfoImpl(unsigned __int64 auiCObjHandle)
 {
     const unsigned __int64 uiHandle = auiCObjHandle;
     MemoryContextGuard kContext(0x16);
-    BSScript::IObjectHandlePolicy& kHandlePolicy = pVM->GetObjectHandlePolicy();
+    BSScript::IObjectHandlePolicy& robjHandlePolicy = pVM->GetObjectHandlePolicy();
     {
         BSAutoLock<BSSpinLock> kLock(kQueueLock);
-        if (uiHandle != kHandlePolicy.EmptyHandle() && !kHandlePolicy.HasParent(uiHandle)) {
+        if (uiHandle != robjHandlePolicy.EmptyHandle() && !robjHandlePolicy.HasParent(uiHandle)) {
             BSTSmallSharedArray<QueuedObject> queuedArray;
             if (kQueuedObjects.RemoveAndExtract(auiCObjHandle, queuedArray)) {
                 queuedArray.Clear();
@@ -1135,9 +1135,9 @@ void GameScript::ObjectBindPolicy::ClearDiskLoadedBoundInfoImpl(unsigned __int64
     const unsigned __int64 uiHandle = auiCObjHandle;
     BSScript::IObjectHandlePolicy* pPolicy = pVM->GetObjectHandlePolicy();
     if (pPolicy->HandleIsType(0, uiHandle)) {
-        TESForm* pForm = static_cast<TESForm*>(pPolicy->GetObjectForHandle(0, uiHandle));
-        if (pForm)
-            BSTSingletonSDMBase_pinstanceS_GameVM->kFragments.ClearFragments(pForm->iFormID);
+        TESForm* pform = static_cast<TESForm*>(pPolicy->GetObjectForHandle(0, uiHandle));
+        if (pform)
+            BSTSingletonSDMBase_pinstanceS_GameVM->kFragments.ClearFragments(pform->iFormID);
     }
     if (pPolicy->HandleIsType(0x50, uiHandle)) {
         TESQuest* pQuest = static_cast<TESQuest*>(pPolicy->GetObjectForHandle(0x50, uiHandle));
@@ -1513,7 +1513,7 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
         rfragmentSystem.SetFragmentBoundInfo(auiFormID, pfragmentScript);
     }
     unsigned int uiStage = 0;
-    unsigned int uiLogEntry = 0;
+    unsigned int uiitemID = 0;
     BSFixedString sobjectName;
     BSFixedString sfunctionName;
     for (unsigned short i = 0; i < usCount; ++i)
@@ -1524,7 +1524,7 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
         // __declspec(align(8)): the game gives the log-entry temporary its own 8-byte frame slot
         __declspec(align(8)) unsigned int uiLogTmp;
         if (akStorage.Read(4, (unsigned char*)&uiLogTmp) == 0)
-            uiLogEntry = uiLogTmp;
+            uiitemID = uiLogTmp;
         {
             AutoMemContext kReadContext(0x16);
             unsigned char ucUnused;
@@ -1532,7 +1532,7 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
             ReadString(akStorage, sobjectName);
             ReadString(akStorage, sfunctionName);
         }
-        rfragmentSystem.SetQuestFragment(auiFormID, uiStage, uiLogEntry, sobjectName, sfunctionName);
+        rfragmentSystem.SetQuestFragment(auiFormID, uiStage, uiitemID, sobjectName, sfunctionName);
     }
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadQuestFragmentExtraInfo
@@ -3722,23 +3722,23 @@ namespace GameScript
         // src: PC_PDB_2019 0x141326740
         void RemoveUniqueIDAndRefrFunctor::WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack& arStack)
         {
-            ExtraDataList* pExtra = arStack.pExtra;
+            ExtraDataList* rextra = arStack.pExtra;
             {
-                BSAutoWriteLock kLock(&pExtra->ExtraRWLock);
-                pExtra->ExtraData.RemoveExtra(EXTRA_UNIQUE_ID);   // the unique ID
+                BSAutoWriteLock kLock(&rextra->ExtraRWLock);
+                rextra->ExtraData.RemoveExtra(EXTRA_UNIQUE_ID);   // the unique ID
             }
             bool bHasOriginal;
             {
-                BSAutoReadLock kLock(&pExtra->ExtraRWLock);
-                bHasOriginal = pExtra->ExtraData.HasExtra(EXTRA_REFERENCE_HANDLE);   // the original reference
+                BSAutoReadLock kLock(&rextra->ExtraRWLock);
+                bHasOriginal = rextra->ExtraData.HasExtra(EXTRA_REFERENCE_HANDLE);   // the original reference
             }
             if (bHasOriginal)
             {
-                NiPointer<TESObjectREFR> sprefr = GetSmartPointer(pExtra->GetOriginalReferenceHandle());
+                NiPointer<TESObjectREFR> sprefr = GetSmartPointer(rextra->GetOriginalReferenceHandle());
                 if (ShouldRemoveOriginal(sprefr))
                 {
-                    BSAutoWriteLock kLock(&pExtra->ExtraRWLock);
-                    pExtra->ExtraData.RemoveExtra(EXTRA_REFERENCE_HANDLE);
+                    BSAutoWriteLock kLock(&rextra->ExtraRWLock);
+                    rextra->ExtraData.RemoveExtra(EXTRA_REFERENCE_HANDLE);
                 }
             }
         }

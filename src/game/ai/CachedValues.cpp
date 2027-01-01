@@ -621,17 +621,17 @@ void LoadCachedActorValues(BGSLoadFormBuffer* apLoadGameBuffer, BSTArray<CachedV
     for (uint32_t i = 0; i < uisavedCacheSize; ++i) {
         uint32_t formId = 0;
         apLoadGameBuffer->LoadFormID(formId);
-        ActorValueInfo* actorValue = dynamic_cast<ActorValueInfo*>(TESForm::GetFormByNumericID(formId));
+        ActorValueInfo* pinfo = dynamic_cast<ActorValueInfo*>(TESForm::GetFormByNumericID(formId));
         CachedValueData data;
         data.value = 0.0f;
         data.flag = true;
         apLoadGameBuffer->LoadDataEndian(&data.value, 4, 4);
         apLoadGameBuffer->LoadDataEndian(&data.flag, 1, 1);
-        if (actorValue) {
-            uint32_t index = abFull ? *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(actorValue) + 0x17c)
-                                    : *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(actorValue) + 0x180);
-            if (static_cast<int>(index) >= 0) {
-                CachedValueData* slot = &static_cast<CachedValueData*>(arArray.data)[index];
+        if (pinfo) {
+            uint32_t iindex = abFull ? *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(pinfo) + 0x17c)
+                                    : *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(pinfo) + 0x180);
+            if (static_cast<int>(iindex) >= 0) {
+                CachedValueData* slot = &static_cast<CachedValueData*>(arArray.data)[iindex];
                 slot->flag = data.flag;
                 slot->value = data.value;
             }
@@ -873,29 +873,29 @@ private:
 
 template <>
 bool BSTArray<CachedValueData, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize) {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             DestructItems(0, size);
             size = 0;
         }
     } else if (aiNewSize == size) {
-        bResult = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0)
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(CachedValueData));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(CachedValueData));
         else
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(CachedValueData));
-        if (bResult)
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(CachedValueData));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     } else if (aiNewSize < size) {
         DestructItems(aiNewSize, size - aiNewSize);
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (bResult)
+    if (bres)
         size = aiNewSize;
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize
 

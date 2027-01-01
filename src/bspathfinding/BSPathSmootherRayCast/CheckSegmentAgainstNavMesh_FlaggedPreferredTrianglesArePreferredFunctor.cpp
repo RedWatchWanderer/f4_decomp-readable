@@ -219,11 +219,11 @@ bool CheckSegmentAgainstNavMesh(const BSFastNavmeshEdgeLocation& arStartLocation
     PathSmootherCountPreferredPercentFunctor<TRAVERSAL_FUNCTOR, EdgeFilterFunctor> traverseEdgeFunctor(edgeFunctor,
         arTraversalFunctor, rayCast.StartTriLocation, arParams.fPreferredCostMultiplier);
 
-    const bool bFound = rayCast.Cast(findMatchingEdgeFunctor, traverseEdgeFunctor, arReturnLocation);
-    if (bFound)
+    const bool bret = rayCast.Cast(findMatchingEdgeFunctor, traverseEdgeFunctor, arReturnLocation);
+    if (bret)
         traverseEdgeFunctor.AddFinalSegment(BSFastNavmeshTriLocation(arReturnLocation));
-    arfRetCost = bFound ? traverseEdgeFunctor.fTotalCost : 0.0f;
-    return bFound;
+    arfRetCost = bret ? traverseEdgeFunctor.fTotalCost : 0.0f;
+    return bret;
 }
 
 template bool CheckSegmentAgainstNavMesh<FlaggedPreferredTrianglesArePreferredFunctor>(const BSFastNavmeshEdgeLocation&,

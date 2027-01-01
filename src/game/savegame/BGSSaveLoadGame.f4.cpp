@@ -218,10 +218,10 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
   for (unsigned i = 0; i < FormDataArray.size; ++i) {
     BGSLoadFormData *data = FormDataArray[i];
     if (data) {
-      TESForm *form = BGSLoadFormData_GetForm(data);
-      if (form) {
+      TESForm *pform = BGSLoadFormData_GetForm(data);
+      if (pform) {
         lfb.SetData(*data);
-        form->methods->InitLoadGame(form, &lfb);
+        pform->methods->InitLoadGame(pform, &lfb);
       }
     }
   }
@@ -234,12 +234,12 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
   BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(&QueuedSubBuffersMap);
   if (!Main_CheckForExit()) {
     for (unsigned i = 0; i < FormDataArray.size; ++i) {
-      BGSLoadFormData *data = FormDataArray[i];
-      if (!data)
+      BGSLoadFormData *ploadFormData = FormDataArray[i];
+      if (!ploadFormData)
         continue;
-      TESForm *form = BGSLoadFormData_GetForm(data);
+      TESForm *form = BGSLoadFormData_GetForm(ploadFormData);
       if (form) {
-        lfb.SetData(*data);
+        lfb.SetData(*ploadFormData);
         form->methods->FinishLoadGame(form, &lfb);
         if (lfb.HasFlag(4)) {
           TESObjectREFR *ref = BGSLoadFormData_GetReference(&lfb);
@@ -265,7 +265,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
       }
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), data,
+      MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), ploadFormData,
                     false);
     }
     BGSSaveLoadGame_PerformQueuedMoveToEditorLocations(this);
@@ -625,10 +625,10 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
     }
     else
     {
-        Actor* pActor = (apForm->cFormType == kFormType_Actor) ? static_cast<Actor*>(apForm) : 0;
-        if (pActor && pActor->pCurrentProcess)
+        Actor* pactor = (apForm->cFormType == kFormType_Actor) ? static_cast<Actor*>(apForm) : 0;
+        if (pactor && pactor->pCurrentProcess)
         {
-            pActor->MovetoLow(true);
+            pactor->MovetoLow(true);
         }
 
         BGSSaveFormBuffer saveFormBuffer;
@@ -646,31 +646,31 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
             return;
         }
 
-        BGSChangeFlags kRemovedFlags = changes.iChangeFlags & ~saveFormBuffer.Header.iChangeFlags;
-        if (kRemovedFlags.QHasFlags())
+        BGSChangeFlags iremovedFlags = changes.iChangeFlags & ~saveFormBuffer.Header.iChangeFlags;
+        if (iremovedFlags.QHasFlags())
         {
-            changes.iChangeFlags &= ~kRemovedFlags;
-            if (pChangesMap->RemoveChangeFlags(iformID, kRemovedFlags))
+            changes.iChangeFlags &= ~iremovedFlags;
+            if (pChangesMap->RemoveChangeFlags(iformID, iremovedFlags))
             {
                 return;
             }
         }
 
-        INITIAL_DATA_TYPE eInitialDataType =
+        INITIAL_DATA_TYPE einitialDataType =
             BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, apForm, changes.iChangeFlags);
         apForm->SaveGame(&saveFormBuffer);
         changes.Buffer.Initialize(&saveFormBuffer);
         pChangesMap->SetChanges(iformID, changes);
 
-        if (eInitialDataType == kInitialData_Created || eInitialDataType == kInitialData_Moved)
+        if (einitialDataType == kInitialData_Created || einitialDataType == kInitialData_Moved)
         {
             TESObjectREFR* pRef = static_cast<TESObjectREFR*>(apForm);
-            TESObjectCELL* pCell = pRef->pParentCell;
+            TESObjectCELL* pcell = pRef->pParentCell;
             TESWorldSpace* pWorldSpace = pRef->GetWorldspace();
 
-            if (pCell && (pCell->IsInterior() || pCell->IsPermanent()))
+            if (pcell && (pcell->IsInterior() || pcell->IsPermanent()))
             {
-                ReferencesMap.AddReference(pCell->iFormID, iformID);
+                ReferencesMap.AddReference(pcell->iFormID, iformID);
             }
             else if (pWorldSpace)
             {
@@ -684,7 +684,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
                     iformID);
             }
 
-            if (eInitialDataType == kInitialData_Moved)
+            if (einitialDataType == kInitialData_Moved)
             {
                 ReferencesMap.AddMovedReference(iformID);
             }
@@ -1122,8 +1122,8 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
     char pfileName[260];
     for (unsigned char i=0;i<ccount;++i) {
         loadBuffer.LoadStringA(pfileName);
-        TESFile *file=BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfileName);
-        if (file && file->IsCompiledFile()) SavedFiles.FileA.Add(file);
+        TESFile *pfile=BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfileName);
+        if (pfile && pfile->IsCompiledFile()) SavedFiles.FileA.Add(pfile);
         else {
             success=false;
             SavedFiles.FileA.Add(0);
@@ -1136,8 +1136,8 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
         loadBuffer.LoadDataEndian(&scount,sizeof(scount),sizeof(scount));
         for (unsigned short i=0;i<scount;++i) {
             loadBuffer.LoadStringA(pfileName);
-            TESFile *file=BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfileName);
-            if (file && file->IsCompiledFile()) SavedFiles.SmallFileA.Add(file);
+            TESFile *pfile=BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfileName);
+            if (pfile && pfile->IsCompiledFile()) SavedFiles.SmallFileA.Add(pfile);
             else {
                 success=false;
                 SavedFiles.SmallFileA.Add(0);
@@ -1392,9 +1392,9 @@ template<> template<>
 void BSTArray<SaveForm, BSScrapArrayAllocator>::ConstructItems<unsigned, BGSFormChanges>(
     unsigned aiStartIndex, unsigned aiCount, unsigned aP0, BGSFormChanges aP1)
 {
-    SaveForm* item = static_cast<SaveForm*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        new (item) SaveForm(aP0, aP1);
+    SaveForm* ploc = static_cast<SaveForm*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) SaveForm(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_SaveForm
 
@@ -1643,16 +1643,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;

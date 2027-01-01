@@ -404,7 +404,7 @@ public:
 // src: PC_PDB_2019 0x140646710
 void Clouds::SetBaseTexturesFromWeather(const TESWeather& arWeather) {
     for (int i = 0; i < usNumLayers; ++i) {
-        BSSkyShaderProperty* pproperty = static_cast<BSSkyShaderProperty*>(spClouds[i].m_pObject->spProperties[1].m_pObject);
+        BSSkyShaderProperty* pskyprop = static_cast<BSSkyShaderProperty*>(spClouds[i].m_pObject->spProperties[1].m_pObject);
         if (!(arWeather.uiCloudLayerDisabledBits & (1 << i))) {
             BSStringT<char, 260, FixedLengthMemoryManagementPol> strfilename;
             const TESTexture* ptexture = &arWeather.cloudTexture[i];
@@ -414,14 +414,14 @@ void Clouds::SetBaseTexturesFromWeather(const TESWeather& arWeather) {
                 NiPointer<NiTexture> spTex;
                 BSShaderManager::GetTexture(strfilename.QString(), true, spTex, false, true, false);
                 if (spTex) {
-                    pproperty->spTexture[0] = spTex.m_pObject;
-                    pproperty->TextureFilename = BSFixedString(strfilename.QString());
-                    pproperty->fBlendValue = 0.0f;
+                    pskyprop->spTexture[0] = spTex.m_pObject;
+                    pskyprop->TextureFilename = BSFixedString(strfilename.QString());
+                    pskyprop->fBlendValue = 0.0f;
                 }
             }
             spClouds[i].m_pObject->SetAppCulled(false);
         } else {
-            pproperty->spTexture[0] = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
+            pskyprop->spTexture[0] = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
             spClouds[i].m_pObject->SetAppCulled(true);
         }
     }

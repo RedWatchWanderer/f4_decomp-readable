@@ -585,8 +585,8 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
     } else {
         switch (VarType.GetRawType()) {
         case TypeInfo::kObject: {
-            ObjectTypeInfo* pInfo = VarType.GetObjectTypeInfo();
-            bResult = pInfo && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pInfo->GetName());
+            ObjectTypeInfo* pobjType = VarType.GetObjectTypeInfo();
+            bResult = pobjType && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pobjType->GetName());
             Object* pObject = GetObject().get();
             if (pObject) {
                 pObject->IncRef();
@@ -607,8 +607,8 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
             bResult = bResult && AsVar().WriteVariable(arStorage, aSaveLoadInterface);
             break;
         case TypeInfo::kStruct: {
-            StructTypeInfo* pInfo = VarType.GetStructTypeInfo();
-            bResult = pInfo && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pInfo->GetName());
+            StructTypeInfo* pstructType = VarType.GetStructTypeInfo();
+            bResult = pstructType && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pstructType->GetName());
             Struct* pStruct = GetStruct().get();
             if (pStruct) {
                 pStruct->IncRef();
@@ -872,12 +872,12 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
     MemoryContextScope scope(0x12);
     Cleanup();
 
-    bool bthisVariableIsValid;
+    bool btypeIsValid;
     unsigned char uctype = 0;
     bool bsuccess = ReadValue(aStorage, uctype)
         && (uctype <= TypeInfo::kStruct || (uctype >= TypeInfo::kArrayStart && uctype < TypeInfo::kArrayEnd));
-    bool bdataValid = true;
-    bthisVariableIsValid = true;
+    bool bthisVariableIsValid = true;
+    btypeIsValid = true;
     if (bsuccess)
         VarType = TypeInfo(static_cast<TypeInfo::RawType>(uctype));
     else
@@ -890,7 +890,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
         if (arVM.GetScriptObjectType(stypeName, pobjType) && pobjType) {
             VarType = TypeInfo(pobjType, uctype == TypeInfo::kObjectArray);
         } else {
-            bthisVariableIsValid = false;
+            btypeIsValid = false;
             const BSFixedString* const pname = &stypeName;
             Internal::LambdaErrorMessage msg(&BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable, &pname);
             arVM.PostCachedErrorToLogger(msg, ErrorLogger::kError);
@@ -902,7 +902,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
         if (arVM.GetScriptStructType(stypeName, pstructType) && pstructType) {
             VarType = TypeInfo(pstructType, uctype == TypeInfo::kStructArray);
         } else {
-            bthisVariableIsValid = false;
+            btypeIsValid = false;
             const BSFixedString* const pname = &stypeName;
             Internal::LambdaErrorMessage msg(&BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_vftable, &pname);
             arVM.PostCachedErrorToLogger(msg, ErrorLogger::kError);
@@ -920,7 +920,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
                 if (aSaveLoadInterface.GetArrayBySaveHandle(uiobjHandle, parray) && parray) {
                     FromArray(parray);
                 } else {
-                    bdataValid = false;
+                    bthisVariableIsValid = false;
                     const uint64_t* const phandle = &uiobjHandle;
                     Internal::LambdaErrorMessage msg(&BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_vftable, &phandle);
                     arVM.PostCachedErrorToLogger(msg, ErrorLogger::kError);
@@ -940,7 +940,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
                     if (aSaveLoadInterface.GetObjectBySaveHandle(uiobjHandle, VarType, pobj) && pobj) {
                         FromObject(pobj);
                     } else {
-                        bdataValid = false;
+                        bthisVariableIsValid = false;
                         const uint64_t* const phandle = &uiobjHandle;
                         Internal::LambdaErrorMessage msg(&BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_vftable, &phandle);
                         arVM.PostCachedErrorToLogger(msg, ErrorLogger::kError);
@@ -958,7 +958,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
         }
         case TypeInfo::kVar: {
             Variable internalVar;
-            bsuccess = bsuccess && internalVar.ReadVariable(aStorage, aSaveLoadInterface, arVM, bdataValid);
+            bsuccess = bsuccess && internalVar.ReadVariable(aStorage, aSaveLoadInterface, arVM, bthisVariableIsValid);
             if (bsuccess)
                 FromVar(internalVar);
             break;
@@ -974,7 +974,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
                     if (aSaveLoadInterface.GetStructBySaveHandle(uistructHandle, pstruct) && pstruct) {
                         FromStruct(pstruct);
                     } else {
-                        bdataValid = false;
+                        bthisVariableIsValid = false;
                         const uint64_t* const phandle = &uistructHandle;
                         Internal::LambdaErrorMessage msg(&BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_vftable, &phandle);
                         arVM.PostCachedErrorToLogger(msg, ErrorLogger::kError);
@@ -992,11 +992,11 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
         }
     }
 
-    if (!bthisVariableIsValid)
+    if (!btypeIsValid)
         VarType = TypeInfo();
-    if (!bsuccess || !bdataValid || !bthisVariableIsValid)
+    if (!bsuccess || !bthisVariableIsValid || !btypeIsValid)
         SetToNone();
-    arbDataValid = arbDataValid && bdataValid && bthisVariableIsValid;
+    arbDataValid = arbDataValid && bthisVariableIsValid && btypeIsValid;
     scope.Restore();
     return bsuccess;
 }
@@ -1124,9 +1124,9 @@ void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQ
     unsigned int uiLength = auiBufferSize - 1;   // the usable buffer length; recomputing it at each use measures 860 bytes
     if (asBuffer) {
         if (VarType.QIsArrayType()) {
-            const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>& spArray = AsArrayReference();
-            if (spArray.GetPtr()) {
-                spArray->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
+            const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>& parray = AsArrayReference();
+            if (parray.GetPtr()) {
+                parray->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
             } else {
                 strncpy_s(asBuffer, (rsize_t)uiLength + 1, "[]", uiLength);
             }

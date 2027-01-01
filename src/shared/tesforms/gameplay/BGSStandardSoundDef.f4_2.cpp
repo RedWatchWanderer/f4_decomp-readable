@@ -110,9 +110,9 @@ public:
 // src: PC_PDB_2019 0x1404c1c10
 void BGSStandardSoundDef::Load(TESFile* apFile)
 {
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); static_cast<int>(eChunk) != 0; eChunk = apFile->GetTESChunk())
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); static_cast<int>(chunkid) != 0; chunkid = apFile->GetTESChunk())
     {
-        switch (static_cast<int>(eChunk))
+        switch (static_cast<int>(chunkid))
         {
         case 0x41445443: // CTDA
             if (!pConditions)

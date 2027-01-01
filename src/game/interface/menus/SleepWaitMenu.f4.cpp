@@ -328,9 +328,9 @@ SleepWaitMenu::SleepWaitMenu(const UIMessage&)
     shaderFXObjects.push_back(filterHolder.get());
     SetUpButtonBar(menu, "ButtonHintBar_mc", kNoColorMultiplier);
     BSGFxObject::make_unique_ptr(pBGRect_mc, MenuObj, "BGRect_mc");
-    BSGFxShaderFXTarget& background = *pBGRect_mc;
-    background.EnableShadedBackground(kBackgroundColor_HUD, 1.0f);
-    shaderFXObjects.push_back(&background);
+    BSGFxShaderFXTarget& rBGRect = *pBGRect_mc;
+    rBGRect.EnableShadedBackground(kBackgroundColor_HUD, 1.0f);
+    shaderFXObjects.push_back(&rBGRect);
     uiMenuFlags |= 0x8418989;
     BSInputDeviceManager* devices = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
     if (!devices->QUsingGamepad()) {
@@ -794,9 +794,9 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
     case kShow:
         if (message.QData()) {
             const BSUIMessageData* data = static_cast<const BSUIMessageData*>(message.QData());
-            const SleepWaitMenuData* sleepWaitData = static_cast<const SleepWaitMenuData*>(data->payload);
-            hFurnitureRef = sleepWaitData->bed;
-            bSleeping = sleepWaitData->sleeping;
+            const SleepWaitMenuData* pparams = static_cast<const SleepWaitMenuData*>(data->payload);
+            hFurnitureRef = pparams->bed;
+            bSleeping = pparams->sleeping;
         }
         menuObject.SetMember("hours", Scaleform::GFx::Value(iDefaultWaitHours_uValue_str));
         {

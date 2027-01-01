@@ -444,8 +444,8 @@ void BarrierProjectile::InitHavok()
         NiTransform trn;
         GetOrientation(trn.m_Rotate);
         trn.m_fScale = 1.0f;
-        HavokExtraData* extra = NiObjectNET_GetOrCreateExtraData_lambda_5aabf553(Get3D(), BSXFlags_TagS, InitHavokTagCreator());
-        extra->flags |= 2;
+        HavokExtraData* pflags = NiObjectNET_GetOrCreateExtraData_lambda_5aabf553(Get3D(), BSXFlags_TagS, InitHavokTagCreator());
+        pflags->flags |= 2;
     }
 
     if (pLoadedData != 0)

@@ -167,13 +167,13 @@ void BGSLargeRefData::DemoteLargeRefsForCell(TESObjectCELL *apCell) {
             RemoveTask(CellPromoteTaskMap.kernel, uicellkey);
             pIOManager_2->CancelTask(task.ptr, apCell);
         }
-        OverlapArray *refs = 0;
-        if (CellOverlappingRefMap.GetAt(lookupKey, refs) && refs) {
+        OverlapArray *pdataarray = 0;
+        if (CellOverlappingRefMap.GetAt(lookupKey, pdataarray) && pdataarray) {
             RefPromoteAutoLock promoteautolock;
-            const unsigned count = refs->size;
+            const unsigned count = pdataarray->size;
             for (unsigned i = 0; i < count; ++i) {
-                TESForm *form = TESForm_GetFormByNumericID(static_cast<REF_CELL_DATA *>(refs->data)[i].uiRefID);
-                RefPtr ref = form ? form->IsReference() : 0;
+                TESForm *pform = TESForm_GetFormByNumericID(static_cast<REF_CELL_DATA *>(pdataarray->data)[i].uiRefID);
+                RefPtr ref = pform ? pform->IsReference() : 0;
                 if (!ref)
                     continue;
 

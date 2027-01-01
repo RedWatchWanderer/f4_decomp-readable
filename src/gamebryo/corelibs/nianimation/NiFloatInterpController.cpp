@@ -145,15 +145,15 @@ extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*);
 
 NiInterpolator* NiFloatInterpController_CreatePoseInterpolator(NiFloatInterpController* controller)
 {
-    float intensity;
-    controller->GetTargetFloatValue(&intensity);
+    float fValue;
+    controller->GetTargetFloatValue(&fValue);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(NiInterpolator), 0, false);
     if (memory)
-        return new (memory) NiInterpolator(intensity);
+        return new (memory) NiInterpolator(fValue);
 
     return NULL;
 }

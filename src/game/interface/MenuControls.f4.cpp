@@ -936,9 +936,9 @@ void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL aeDir, bool abPress
         break;
     }
 
-    Scaleform::GFx::KeyEvent* event = BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent(type, code, 0, 0, 0);
-    if (event) {
-        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), (Scaleform::GFx::Event*)event);
+    Scaleform::GFx::KeyEvent* pevent = BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent(type, code, 0, 0, 0);
+    if (pevent) {
+        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), (Scaleform::GFx::Event*)pevent);
     }
 }
 }   // namespace ns_GFxConvertHandler_HandleDirectionalEvent

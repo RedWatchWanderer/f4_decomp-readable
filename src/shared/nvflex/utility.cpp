@@ -1324,9 +1324,9 @@ uint32_t IntArray::Add(int&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
-    new (&static_cast<int*>(data)[index]) int(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
+    new (&static_cast<int*>(data)[iindex]) int(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility
 
@@ -1458,15 +1458,15 @@ extern "C" uint32_t BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add(BSTArray_
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, functor, self->iAllocSize, 0xc);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->base, functor, self->iAllocSize, 0xc);
     Triangle* ploc = reinterpret_cast<Triangle*>(
-        reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(index) * 0xc);
+        reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(iindex) * 0xc);
     if (ploc != nullptr) {
         ploc->a = amValue->a;
         ploc->b = amValue->b;
         ploc->c = amValue->c;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add
 
@@ -1496,11 +1496,11 @@ uint32_t NiPoint3Array::Add(const NiPoint3& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPoint3*>(data)[index]) NiPoint3(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPoint3*>(data)[iindex]) NiPoint3(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_utility
 
@@ -1876,19 +1876,19 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_NiPoint3_unsigned_int* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

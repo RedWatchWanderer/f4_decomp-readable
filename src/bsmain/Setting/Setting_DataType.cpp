@@ -15,20 +15,20 @@ enum Setting::SETTING_TYPE : int {
 };
 
 Setting::SETTING_TYPE Setting::DataType(const char* apKey) {
-    SETTING_TYPE type = ST_NONE;
+    SETTING_TYPE etype = ST_NONE;
     if (apKey) {
         switch (apKey[0]) {
-        case 'b': type = ST_BINARY; break;
-        case 'c': type = ST_CHAR; break;
-        case 'f': type = ST_FLOAT; break;
-        case 'h': type = ST_UCHAR; break;
-        case 'i': type = ST_INT; break;
-        case 'u': type = ST_UINT; break;
+        case 'b': etype = ST_BINARY; break;
+        case 'c': etype = ST_CHAR; break;
+        case 'f': etype = ST_FLOAT; break;
+        case 'h': etype = ST_UCHAR; break;
+        case 'i': etype = ST_INT; break;
+        case 'u': etype = ST_UINT; break;
         case 'S':
-        case 's': type = ST_STRING; break;
-        case 'r': type = ST_RGB; break;
-        case 'a': type = ST_RGBA; break;
+        case 's': etype = ST_STRING; break;
+        case 'r': etype = ST_RGB; break;
+        case 'a': etype = ST_RGBA; break;
         }
     }
-    return type;
+    return etype;
 }

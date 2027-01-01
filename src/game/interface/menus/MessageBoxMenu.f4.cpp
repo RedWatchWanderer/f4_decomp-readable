@@ -586,24 +586,24 @@ void MessageMenuManager::Create_VariableButtons(const char *apHeaderText, const 
 
     BSString strHeaderText(apHeaderText);
     BSString strBodyText(apBodyText);
-    size_t length = strBodyText.Length();
-    if (length) {
-        bool trimming = BSStringUtilities::IsWhitespace(strBodyText.c_str()[length - 1]);
+    size_t uibodyLenCt = strBodyText.Length();
+    if (uibodyLenCt) {
+        bool btrailingWS = BSStringUtilities::IsWhitespace(strBodyText.c_str()[uibodyLenCt - 1]);
         do {
-            --length;
-            if (trimming && !BSStringUtilities::IsWhitespace(strBodyText.c_str()[length])) {
-                strBodyText.truncate(length + 1);
-                trimming = false;
+            --uibodyLenCt;
+            if (btrailingWS && !BSStringUtilities::IsWhitespace(strBodyText.c_str()[uibodyLenCt])) {
+                strBodyText.truncate(uibodyLenCt + 1);
+                btrailingWS = false;
             }
-            if (strBodyText.c_str()[length] == '\r')
-                strBodyText.replace(length, ' ');
-        } while (length);
+            if (strBodyText.c_str()[uibodyLenCt] == '\r')
+                strBodyText.replace(uibodyLenCt, ' ');
+        } while (uibodyLenCt);
     }
     {
         ScopedMessageLock<true> lock(&MessageRWLock);
-        MessageBoxData *item = new MessageBoxData(strHeaderText, strBodyText, apCallback, aWarningContext,
+        MessageBoxData *pnewData = new MessageBoxData(strHeaderText, strBodyText, apCallback, aWarningContext,
                                                   arButtonNamesA, abModal, aEnsureUnique);
-        MessagesA.insert(item);
+        MessagesA.insert(pnewData);
     }
     ShowMessages();
 }

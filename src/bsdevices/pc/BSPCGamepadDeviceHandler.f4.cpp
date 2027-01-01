@@ -148,18 +148,18 @@ void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
     deviceID = -1;
     connected = false;
 
-    uint32_t i = 0;
-    while (!connected && bGamepadEnable_G.uValue.b && i < 4) {
+    uint32_t iportCt = 0;
+    while (!connected && bGamepadEnable_G.uValue.b && iportCt < 4) {
         if (debugGamepadID != -1) {
-            i = debugGamepadID;
+            iportCt = debugGamepadID;
         }
 
         XINPUT_CAPABILITIES caps;
-        if (XInputGetCapabilities(i, 1, &caps) == 0) {
-            deviceID = i;
+        if (XInputGetCapabilities(iportCt, 1, &caps) == 0) {
+            deviceID = iportCt;
             pnewDeviceDelegate = new BSPCGamepadDevice();
         } else if (deviceID < 0) {
-            deviceID = scePadOpen(i + 1, 0, 0, nullptr);
+            deviceID = scePadOpen(iportCt + 1, 0, 0, nullptr);
             if (deviceID > 0) {
                 ScePadData testState;
                 if (scePadReadState(deviceID, &testState) == 0) {
@@ -194,7 +194,7 @@ void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
         if (debugGamepadID != -1) {
             break;
         }
-        ++i;
+        ++iportCt;
     }
 
     if (!connected) {

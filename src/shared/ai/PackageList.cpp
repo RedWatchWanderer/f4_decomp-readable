@@ -395,18 +395,18 @@ public:
 void PackageList::InitItem(TESForm* apOwner)
 {
     PackageNode* pPrev = 0;
-    TESFile* pFile = apOwner ? apOwner->GetFile(-1) : 0;
+    TESFile* pownerFile = apOwner ? apOwner->GetFile(-1) : 0;
     PackageNode* pNode = &listPackages;
     while (pNode && !(!pNode->m_pkNext && !pNode->m_item)) {
         uint32_t tempint = (uint32_t)(uintptr_t)pNode->m_item;
-        if (apOwner) TESForm::AddCompileIndex(tempint, pFile);
-        TESPackage* pPackage = dynamic_cast<TESPackage*>(TESForm::GetFormByNumericID(tempint));
+        if (apOwner) TESForm::AddCompileIndex(tempint, pownerFile);
+        TESPackage* ppack = dynamic_cast<TESPackage*>(TESForm::GetFormByNumericID(tempint));
         bool bValid = false;
         char* pWarn = 0;
         BSStringT<char, -1, DynamicMemoryManagementPol> cwarnBuf;
-        if (pPackage) { bValid = GetIsValidPackage(pPackage, cwarnBuf, apOwner); pWarn = cwarnBuf.pString; }
+        if (ppack) { bValid = GetIsValidPackage(ppack, cwarnBuf, apOwner); pWarn = cwarnBuf.pString; }
         if (bValid) {
-            pNode->m_item = pPackage;
+            pNode->m_item = ppack;
             pPrev = pNode;
             pNode = pNode->m_pkNext;
         } else if (pPrev) {

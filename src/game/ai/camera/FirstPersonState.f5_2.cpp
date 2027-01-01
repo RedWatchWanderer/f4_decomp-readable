@@ -361,15 +361,15 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     const NiPoint3 kDelta = LastPosition - kPlayerPos;
     const bool doReset = sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) > f1stDampeningResetValue;
     const bool bControlsDriven = pPlayer_2->QMovementControllerNPC() && pPlayer_2->QMovementControllerNPC()->GetControlsDriven();
-    const float fDelta = appTimer_fDelta;
+    const float fdeltaSeconds = appTimer_fDelta;
 
     float fWeight;
     if (!pPlayer_2->IsOnMovingObject(false) && !pPlayer_2->IsOnMount() && LastFrameSpringVelocity.Length() <= fMaxMovementVelocityToDampen && !bCameraOverride && bControlsDriven) {
-        fWeight = DampeningWeight + fDampeningRampSpeed * fDelta;
+        fWeight = DampeningWeight + fDampeningRampSpeed * fdeltaSeconds;
         if (fWeight >= 1.0f)
             fWeight = 1.0f;
     } else {
-        fWeight = DampeningWeight - fDampeningRampSpeed * fDelta;
+        fWeight = DampeningWeight - fDampeningRampSpeed * fdeltaSeconds;
         if (fWeight <= 0.0f)
             fWeight = 0.0f;
     }
@@ -379,14 +379,14 @@ void FirstPersonState::Update(BSTSmartPointer<TESCameraState>&)
     if (doReset) {
         kOffset = NiPoint3_ZERO;
     } else {
-        fHorzSpring = powf(f1stHorzDampeningSpringConstant_G.uValue.f, fDelta);
-        kOffset = (kDelta * fHorzSpring + LastFrameSpringVelocity * (f1stHorzDampeningVelocityDampening_G.uValue.f * fDelta)) * fWeight;
-        kOffset.z = (kDelta.z * powf(f1stVertDampeningSpringConstant_G.uValue.f, fDelta) + f1stVertDampeningVelocityDampening_G.uValue.f * fDelta * LastFrameSpringVelocity.z) * fWeight;
+        fHorzSpring = powf(f1stHorzDampeningSpringConstant_G.uValue.f, fdeltaSeconds);
+        kOffset = (kDelta * fHorzSpring + LastFrameSpringVelocity * (f1stHorzDampeningVelocityDampening_G.uValue.f * fdeltaSeconds)) * fWeight;
+        kOffset.z = (kDelta.z * powf(f1stVertDampeningSpringConstant_G.uValue.f, fdeltaSeconds) + f1stVertDampeningVelocityDampening_G.uValue.f * fdeltaSeconds * LastFrameSpringVelocity.z) * fWeight;
     }
     newPosition += kOffset;
     DampeningOffset = kOffset;
     LastPosition = NiPoint3(kPlayerPos.x + kOffset.x, kPlayerPos.y + kOffset.y, kPlayerPos.z + kOffset.z);
-    LastFrameSpringVelocity = (!doReset && fDelta != 0.0f) ? NiPoint3((kOffset.x - kDelta.x) / fDelta, (kOffset.y - kDelta.y) / fDelta, (kOffset.z - kDelta.z) / fDelta) : NiPoint3_ZERO;
+    LastFrameSpringVelocity = (!doReset && fdeltaSeconds != 0.0f) ? NiPoint3((kOffset.x - kDelta.x) / fdeltaSeconds, (kOffset.y - kDelta.y) / fdeltaSeconds, (kOffset.z - kDelta.z) / fdeltaSeconds) : NiPoint3_ZERO;
 
     pPlayer_2->Update1stPersonLights(DampeningOffset);
     newRotation = static_cast<PlayerCamera*>(camera)->ApplyCameraShake(newRotation);

@@ -170,9 +170,9 @@ extern void Actor_EquipBestWeapon(Actor *);
 // src: PC_PDB_2019 0x140e54780
 bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
   const ActorPackage *oldPackage = GetPackageData();
-  bool wasFlagged = false;
+  bool bEquipWeapon = false;
   if (oldPackage)
-    wasFlagged = oldPackage->HasFlag(21);
+    bEquipWeapon = oldPackage->HasFlag(21);
   bool bnewPackage = false;
   if ((!pHigh || !pHigh->eCommandType) && apActor) {
     switch (apActor->state.methods->DoGetSitSleepState(&apActor->state)) {
@@ -190,10 +190,10 @@ bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
       if (type != 26 && type != 39)
         AIProcess_ClearRunOncePackage(this, *apActor);
     }
-    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+    float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     if (abFlag || !CurrentPackage.pPackage ||
         pHigh->fPackageEvalTimer <= 0.0f ||
-        pMiddleLow->iHourPackageEvaluated != static_cast<int>(hour)) {
+        pMiddleLow->iHourPackageEvaluated != static_cast<int>(fhour)) {
       if (apActor->methods->IsInCombat(apActor) && !Actor_IsIgnoringCombat(apActor)) {
         const ObjectRefHandle handle(apActor->hMyKiller);
         NiPointer<TESObjectREFR> spref;
@@ -205,7 +205,7 @@ bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
           AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh(this, *apActor, *package, spref.m_pObject);
       }
       bnewPackage = AIProcess_CheckforNewPackage_Priv(this, apActor, abFlag);
-      pMiddleLow->iHourPackageEvaluated = static_cast<int>(hour);
+      pMiddleLow->iHourPackageEvaluated = static_cast<int>(fhour);
       pHigh->fPackageEvalTimer = fEvaluatePackageTimer_uValue_str;
     }
     pHigh->fPackageEvalTimer -= appTimer_fDelta;
@@ -218,7 +218,7 @@ bool AIProcess::CheckforNewPackage_High(Actor *apActor, bool abFlag) throw() {
       Actor_RememberPackageStartLocation(apActor);
       pHigh->pSandBoxLocation = 0;
       const ActorPackage *package = GetPackageData();
-      if (wasFlagged && package && !package->HasFlag(21))
+      if (bEquipWeapon && package && !package->HasFlag(21))
         Actor_EquipBestWeapon(apActor);
     }
   }

@@ -50,7 +50,7 @@ struct BSSkyShaderProperty {
 RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *apGeom,
                                                       unsigned auiRenderMode,
                                                       BSShaderAccumulator *) {
-  RenderPassArray *result = 0;
+  RenderPassArray *ppasses = 0;
   if (lastRenderPassState == 0x7fffffff) {
     renderPasses.Clear();
     BSRenderPass *pass;
@@ -90,6 +90,6 @@ RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *apGeom,
     lastRenderPassState = 1;
   }
   if (auiRenderMode < 13 || auiRenderMode > 17)
-    result = &renderPasses;
-  return result;
+    ppasses = &renderPasses;
+  return ppasses;
 }

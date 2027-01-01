@@ -181,8 +181,8 @@ template<class T, class Allocator> class BSTArray : public Allocator, public BST
 template<>
 // src: PC_PDB_2019 0x140794ac0
 void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
-    BSPathingGoal* next = static_cast<BSPathingGoal*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSPathingGoal;
+    BSPathingGoal* ploc = static_cast<BSPathingGoal*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSPathingGoal;
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ConstructDefaultItems

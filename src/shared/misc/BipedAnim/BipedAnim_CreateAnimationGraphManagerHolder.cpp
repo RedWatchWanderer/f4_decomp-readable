@@ -447,10 +447,10 @@ bool BipedAnim::CreateAnimationGraphManagerHolder(const BIPED_OBJECT aeSlotC, TE
         if (rObject.spObjectGraphManager)
         {
             BSBehaviorGraphExtraData* pGraphData = static_cast<BSBehaviorGraphExtraData*>(rObject.spPartClone->GetExtraData(BSBehaviorGraphExtraData::QTag()));
-            NiAVObject* pTarget = (pGraphData && pGraphData->QControlsBaseSkel()) ? NiPointer<NiAVObject>(pRoot) : rObject.spPartClone;
-            if (pTarget)
+            NiAVObject* pnodeToAttachTo = (pGraphData && pGraphData->QControlsBaseSkel()) ? NiPointer<NiAVObject>(pRoot) : rObject.spPartClone;
+            if (pnodeToAttachTo)
             {
-                bResult = rObject.spObjectGraphManager->TargetWeaponManager(*pTarget);
+                bResult = rObject.spObjectGraphManager->TargetWeaponManager(*pnodeToAttachTo);
             }
             else
             {

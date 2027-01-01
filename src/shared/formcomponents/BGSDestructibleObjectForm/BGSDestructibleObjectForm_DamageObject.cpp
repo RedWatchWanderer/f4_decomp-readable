@@ -865,18 +865,18 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
     if (apRef->IsDisabled() || apRef->IsDeleted()) return;
     if (!apRef->Get3D()) return;
 
-    unsigned int uiMaxHealth = GetMaxHealth(apRef);
-    float fHealth = apRef->spExtraList->GetObjectHealth();
-    if (fHealth == -1.0f) fHealth = static_cast<float>(uiMaxHealth);
-    if (fHealth == 0.0f) return;
-    float fPercentFactor = 1.0f / static_cast<float>(uiMaxHealth);
-    unsigned char uiOldStagePercent = static_cast<unsigned char>(FloatCeil(fHealth * 100.0f * fPercentFactor));
+    unsigned int uimaxhealth = GetMaxHealth(apRef);
+    float fcurrentHealth = apRef->spExtraList->GetObjectHealth();
+    if (fcurrentHealth == -1.0f) fcurrentHealth = static_cast<float>(uimaxhealth);
+    if (fcurrentHealth == 0.0f) return;
+    float fPercentFactor = 1.0f / static_cast<float>(uimaxhealth);
+    unsigned char uiOldStagePercent = static_cast<unsigned char>(FloatCeil(fcurrentHealth * 100.0f * fPercentFactor));
     TESObjectREFR* pActorRef = (apRef->cFormType == ACHR_ID) ? apRef : 0;
-    float fRemainingHealth = fHealth - afDamage;
-    if (pActorRef) { ActorValueInfo* pHealthAV = ActorValue::QInstance().pHEALTH; fRemainingHealth = pActorRef->GetActorValue(*pHealthAV); }
-    if (!(fRemainingHealth > 0.0f)) fRemainingHealth = 0.0f;
-    unsigned char uiNewStagePercent = static_cast<unsigned char>(FloatCeil(fRemainingHealth * 100.0f * fPercentFactor));
-    if (uiNewStagePercent == 0 && fRemainingHealth > 0.0f) uiNewStagePercent = 1;
+    float fnewHealth = fcurrentHealth - afDamage;
+    if (pActorRef) { ActorValueInfo* pHealthAV = ActorValue::QInstance().pHEALTH; fnewHealth = pActorRef->GetActorValue(*pHealthAV); }
+    if (!(fnewHealth > 0.0f)) fnewHealth = 0.0f;
+    unsigned char uiNewStagePercent = static_cast<unsigned char>(FloatCeil(fnewHealth * 100.0f * fPercentFactor));
+    if (uiNewStagePercent == 0 && fnewHealth > 0.0f) uiNewStagePercent = 1;
 
     NiPointer<NiAVObject> spPrevious3D(apRef->Get3D());
     TESModel* preplacementModel = 0;
@@ -900,7 +900,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
             DestructibleObjectStage* pNextStage = GetStage(uiStage + 1);
             if ((pStage->cFlags & 1) != 0 || (!abSelfDamage && pNextStage && (pNextStage->cFlags & 8) != 0))
             {
-                fRemainingHealth = static_cast<float>(pStage->cHealthPercentage * uiMaxHealth) * 0.01f;
+                fnewHealth = static_cast<float>(pStage->cHealthPercentage * uimaxhealth) * 0.01f;
                 uiNewStagePercent = pStage->cHealthPercentage;
                 break;
             }
@@ -917,13 +917,13 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
         if (!abSelfDamage && pOldStage && (pOldStage->cFlags & 8) != 0)
         {
             uiNewStage = uiOldStage;
-            fRemainingHealth = fHealth;
+            fnewHealth = fcurrentHealth;
             uiNewStagePercent = uiOldStagePercent;
         }
     }
 
-    if (!(fRemainingHealth > 0.0f)) apRef->SetDestroyed(true);
-    apRef->spExtraList->SetObjectHealth(fRemainingHealth);
+    if (!(fnewHealth > 0.0f)) apRef->SetDestroyed(true);
+    apRef->spExtraList->SetObjectHealth(fnewHealth);
     apRef->AddChange(0x80000000);
     if (uiNewStage > uiOldStage)
     {
@@ -932,7 +932,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
             UpdateDamageStageNodes(apRef->TESObjectREFR::Get3D(), uiNewStageIndex);
             apRef->UpdateAddonNodeSounds(false);
         }
-        if (uiNewStageData != 0 && fRemainingHealth > 0.0f)
+        if (uiNewStageData != 0 && fnewHealth > 0.0f)
         {
             Destructible::QDestructibleObjects().SetAt(apRef->GetHandle(), uiNewStageData);
             uiOldStageData = uiNewStageData;
@@ -988,10 +988,10 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                     {
                         if (pNiNode->GetFlag(14))
                         {
-                            BSFadeNode* pFadeNode = pNiNode->IsFadeNode();
-                            if (pFadeNode)
+                            BSFadeNode* pfade = pNiNode->IsFadeNode();
+                            if (pfade)
                             {
-                                pFadeNode->ResetFade();
+                                pfade->ResetFade();
                             }
                         }
                     }
@@ -1038,8 +1038,8 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
 
         if ((pStage->cFlags & 2) != 0)
         {
-            Projectile* pProjectile = apRef->IsProjectile();
-            if (pProjectile) pProjectile->Kill();
+            Projectile* pprojectile = apRef->IsProjectile();
+            if (pprojectile) pprojectile->Kill();
             else
             {
                 Script::AddPendingDisabledReference(apRef, false);
@@ -1050,8 +1050,8 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
 
         if (pStage->pDebris && pStage->iDebrisCount != 0)
         {
-            unsigned int uiSpawned = SpawnDebrisAtDebrisNodes(spPrevious3D, pStage->pDebris, uiOldStageIndex, apRef, pStage->iDebrisCount);
-            if (uiSpawned == 0)
+            unsigned int uinumDebris = SpawnDebrisAtDebrisNodes(spPrevious3D, pStage->pDebris, uiOldStageIndex, apRef, pStage->iDebrisCount);
+            if (uinumDebris == 0)
             {
                 NiPoint3 loc(apRef->data.Location.x, apRef->data.Location.y, apRef->data.Location.z);
                 // the cell is read before GetScale is called (it is held in a saved register across that call); a named local gives that order
@@ -1133,20 +1133,20 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
         }
     }
 
-    if (fRemainingHealth == 0.0f) UnloadReplacementModels();
+    if (fnewHealth == 0.0f) UnloadReplacementModels();
     BGSExplosion* pexplosion = 0;
-    float fDangerous = -1.0f;
+    float fthreatTime = -1.0f;
     if (uiOldStageData != 0)
     {
-        fDangerous = CalculateDangerousExplosionTerminalTime(uiNewStagePercent, fDangerousObjectExplosionRadius_uValue_str, fDangerousObjectExplosionDamage_uValue_str, &pexplosion, 0);
-        if (fDangerous > fCombatThreatTimedExplosionLength_uValue_str) fDangerous = -1.0f;
+        fthreatTime = CalculateDangerousExplosionTerminalTime(uiNewStagePercent, fDangerousObjectExplosionRadius_uValue_str, fDangerousObjectExplosionDamage_uValue_str, &pexplosion, 0);
+        if (fthreatTime > fCombatThreatTimedExplosionLength_uValue_str) fthreatTime = -1.0f;
     }
-    if (fDangerous == -1.0f)
+    if (fthreatTime == -1.0f)
     {
-        float fExplosionDamage = CalculateDangerousExplosionDamage(uiNewStagePercent, fDangerousObjectExplosionRadius_uValue_str, fDangerousObjectExplosionDamage_uValue_str, &pexplosion);
-        if (fExplosionDamage < fCombatThreatDangerousObjectHealth_uValue_str) fDangerous = fCombatThreatExplosiveObjectThreatTime_uValue_str;
+        float fdangerousExplosionDamage = CalculateDangerousExplosionDamage(uiNewStagePercent, fDangerousObjectExplosionRadius_uValue_str, fDangerousObjectExplosionDamage_uValue_str, &pexplosion);
+        if (fdangerousExplosionDamage < fCombatThreatDangerousObjectHealth_uValue_str) fthreatTime = fCombatThreatExplosiveObjectThreatTime_uValue_str;
     }
-    if (fDangerous != -1.0f) BSTSingletonSDMBase_pinstanceS_CombatThreatMap->AddThreat(apRef, pexplosion, fDangerous);
+    if (fthreatTime != -1.0f) BSTSingletonSDMBase_pinstanceS_CombatThreatMap->AddThreat(apRef, pexplosion, fthreatTime);
     else BSTSingletonSDMBase_pinstanceS_CombatThreatMap->RemoveThreat(apRef);
 
     if (uiNewStage > uiOldStage)

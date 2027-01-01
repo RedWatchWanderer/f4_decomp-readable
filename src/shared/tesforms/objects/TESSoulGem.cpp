@@ -531,9 +531,9 @@ void HandleSoundChunk(ChunkTarget* self, Record* record, uint32_t chunkType)
     switch (chunkType) {
     case 0x304d414e:  // 'NAM0'
         if (record->m_actualChunkSize == 8) {
-            uint32_t value;
-            TESFile_GetChunkData_uint(record, &value, 4);
-            self->pLinkedSoulGem = value;
+            uint32_t uitempint;
+            TESFile_GetChunkData_uint(record, &uitempint, 4);
+            self->pLinkedSoulGem = uitempint;
         }
         break;
     case 0x4c554f53:  // 'SOUL'

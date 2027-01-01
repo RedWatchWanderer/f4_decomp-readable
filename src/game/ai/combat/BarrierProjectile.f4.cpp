@@ -348,9 +348,9 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int aiArrayIndex) {
             for (unsigned int i = 0; i < pSpell->listOfEffects.size; ++i) {
                 EffectItem* pEffect = pSpell->listOfEffects[i];
                 if ((unsigned char)(pEffect->pEffectSetting->iFlags >> 25) & 1) {
-                    ActiveEffect* pActive = pTarget->FindEffect(pSpell, pEffect);
-                    if (pActive)
-                        pActive->uiFlags |= ActiveEffect::EFFECT_DEAD;
+                    ActiveEffect* pactiveEffect = pTarget->FindEffect(pSpell, pEffect);
+                    if (pactiveEffect)
+                        pactiveEffect->uiFlags |= ActiveEffect::EFFECT_DEAD;
                 }
             }
         }

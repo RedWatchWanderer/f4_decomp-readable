@@ -138,26 +138,26 @@ bool BSTScatterTableKernel<T>::ConditionalRemoveAt(EntryType* apTable, unsigned 
     if (apTable) {
         EntryType* pEntry = &apTable[auiHashValue & (uiSize - 1)];
         if (pEntry->pNext) {
-            EntryType* pPrev = 0;
+            EntryType* pprev = 0;
             do {
                 if (pEntry->Key.pData == arKey.pData) {   // src: reasoned (string handles compare by pointer; the shared header has no operator==)
                     bRemoved = arFunctor(pEntry->Key, pEntry->Value);
                     if (bRemoved) {
-                        EntryType* pNext = pEntry->pNext;
-                        if (pNext == pTerminator) {
-                            if (pPrev) {
-                                pPrev->pNext = pTerminator;
+                        EntryType* pfree = pEntry->pNext;
+                        if (pfree == pTerminator) {
+                            if (pprev) {
+                                pprev->pNext = pTerminator;
                             }
                             DestructEntry(pEntry);
                         } else {
                             DestructEntry(pEntry);
-                            memcpy_s(pEntry, sizeof(EntryType), pNext, sizeof(EntryType));
-                            pNext->pNext = 0;
+                            memcpy_s(pEntry, sizeof(EntryType), pfree, sizeof(EntryType));
+                            pfree->pNext = 0;
                         }
                         ++uiFree;
                     }
                 } else {
-                    pPrev = pEntry;
+                    pprev = pEntry;
                     pEntry = pEntry->pNext;
                 }
             } while (!bRemoved && pEntry != pTerminator);

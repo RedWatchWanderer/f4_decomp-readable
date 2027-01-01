@@ -60,9 +60,9 @@ struct MovementMessageDoor {
 extern "C" void MovementMessageDoor_Write(const MovementMessageDoor* self, void* arStream)
 {
     void** vtbl = *reinterpret_cast<void***>(arStream);
-    bool flag = self->spDoor != nullptr;
-    reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x50 / 8])(arStream, static_cast<uint8_t>(flag));
-    if (flag) {
+    bool bhasDoor = self->spDoor != nullptr;
+    reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x50 / 8])(arStream, static_cast<uint8_t>(bhasDoor));
+    if (bhasDoor) {
         void* p = self->spDoor;
         if (p != nullptr) {
             int r = (int)reinterpret_cast< ::BSPathingDoor*>(p)->GetType();
@@ -553,8 +553,8 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
             IMovementControllerRegisterInterface* finder = arUpdateData.pRegisterInterface;
             if (finder)
             {
-                IMovementMessageInterface* found = finder->GetInterface(&IMovementMessageInterface_TypeString);
-                if (found)
+                IMovementMessageInterface* pmessageInterface = finder->GetInterface(&IMovementMessageInterface_TypeString);
+                if (pmessageInterface)
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -571,7 +571,7 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
                     MovementMessageApproachingDoor* local = task;
                     if (local)
                         _InterlockedIncrement(&local->uiRefCount);
-                    found->PostMessageA(&local);
+                    pmessageInterface->PostMessageA(&local);
                     if (local)
                     {
                         MovementMessageApproachingDoor* dying = local;
@@ -588,8 +588,8 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
             arOutPrepareData->fSpeedAtNode = 0.0f;
             return true;
         }
-        float value = arUpdateData.spRequest->spDefaultParameters->GetMaxSpeed();
-        arOutPrepareData->fSpeedAtNode = IMovementState_DenormalizeSpeed(arUpdateData.rMovementState, value);
+        float fmaxSpeed = arUpdateData.spRequest->spDefaultParameters->GetMaxSpeed();
+        arOutPrepareData->fSpeedAtNode = IMovementState_DenormalizeSpeed(arUpdateData.rMovementState, fmaxSpeed);
         return true;
     }
     arOutPrepareData->fSpeedAtNode = 0.0f;

@@ -133,12 +133,12 @@ void ApplyStatisticalMorphToGeometry(
     NiPoint3* apMorphVerts)
 {
     CompactingStore::Accessor whichMeshAccess;
-    const unsigned int* pIdxList = apMorph->vtxIdxList.Data();
+    const unsigned int* pwhichMeshVerts = apMorph->vtxIdxList.Data();
     unsigned int uiFirst = apMorph->firstVtxOffset;
-    for (unsigned int i = 0; i < apMorph->vtxIdxList.iSize; ++i)
+    for (unsigned int ivert = 0; ivert < apMorph->vtxIdxList.iSize; ++ivert)
     {
-        unsigned int uiIdx = pIdxList[i];
-        apVerts[uiIdx] += (apMorphVerts[i + uiFirst] - apMorphVerts[uiIdx]) * afModifierValue;
+        unsigned int uiIdx = pwhichMeshVerts[ivert];
+        apVerts[uiIdx] += (apMorphVerts[ivert + uiFirst] - apMorphVerts[uiIdx]) * afModifierValue;
     }
 }
 }
@@ -182,11 +182,11 @@ void ApplyStatisticalMorphToBase(const HeadMorph *morph, float weight, MorphPoin
   if (weight >= -1.0f && !(weight > 1.0f)) {
     MorphAccess access;
     CompactingStore_Accessor_ctor(&access);
-    const unsigned *indices = morph->indices.begin();
-    unsigned first = morph->first;
+    const unsigned *pwhichMeshVerts = morph->indices.begin();
+    unsigned uifirstIndex = morph->first;
     for (unsigned i = 0; i < count; ++i) {
-      MorphPoint &point = points[indices[i]];
-      const MorphPoint &source = points[first + i];
+      MorphPoint &point = points[pwhichMeshVerts[i]];
+      const MorphPoint &source = points[uifirstIndex + i];
       MorphPoint delta = source - point;
       delta = delta * weight;
       point += delta;
@@ -205,26 +205,26 @@ namespace
 void ApplyWrinkleWeightsToGeometry(const WrinkleWeightData* apWrinkleData, float afModifierValue, float* apWeights, unsigned int auiNumVerts)
 {
     unsigned int uistart = apWrinkleData->uiStartVertex;
-    unsigned int uiEnd = uistart + apWrinkleData->uiNumVerts;
+    unsigned int uiend = uistart + apWrinkleData->uiNumVerts;
     DirectX::XMVECTOR vOne = DirectX::g_XMOne;
     float* pfDst = apWeights + uistart;
     const float* pfSrc = apWrinkleData->pfData;
-    DirectX::XMVECTOR vMod = DirectX::XMVectorReplicate(afModifierValue);
+    DirectX::XMVECTOR afModifierValueVector = DirectX::XMVectorReplicate(afModifierValue);
 
-    unsigned int uiSimdCount = (uiEnd - uistart) >> 2;
-    for (unsigned int i = 0; i < uiSimdCount; ++i)
+    unsigned int numberDivBy4 = (uiend - uistart) >> 2;
+    for (unsigned int i = 0; i < numberDivBy4; ++i)
     {
-        DirectX::XMVECTOR vSrc = _mm_loadu_ps(pfSrc + i * 4);
-        DirectX::XMVECTOR vDst = _mm_loadu_ps(pfDst + i * 4);
-        DirectX::XMVECTOR vScaled = DirectX::XMVectorMultiply(vSrc, vMod);
-        DirectX::XMVECTOR vMax = DirectX::XMVectorMax(vDst, vScaled);
+        DirectX::XMVECTOR vec2 = _mm_loadu_ps(pfSrc + i * 4);
+        DirectX::XMVECTOR vec1 = _mm_loadu_ps(pfDst + i * 4);
+        DirectX::XMVECTOR vScaled = DirectX::XMVectorMultiply(vec2, afModifierValueVector);
+        DirectX::XMVECTOR vMax = DirectX::XMVectorMax(vec1, vScaled);
         DirectX::XMVECTOR vClamped = DirectX::XMVectorMin(vMax, vOne);
         _mm_storeu_ps(pfDst + i * 4, vClamped);
     }
 
-    unsigned int uiSrcIndex = uiSimdCount << 2;
+    unsigned int uiSrcIndex = numberDivBy4 << 2;
     unsigned int uiVertIndex = uistart + uiSrcIndex;
-    for (; uiVertIndex < uiEnd; ++uiVertIndex, ++uiSrcIndex)
+    for (; uiVertIndex < uiend; ++uiVertIndex, ++uiSrcIndex)
     {
         // Q14: the clamp as max then min of the stored weight (read again for the max, as an inline max/min expands):
         // a separate weight local swaps the xmm1/xmm2 roles in the unrolled tail (19 rows)

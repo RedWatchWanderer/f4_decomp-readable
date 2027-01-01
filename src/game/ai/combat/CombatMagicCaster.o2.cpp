@@ -836,8 +836,8 @@ float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t a
                 const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
                 const uint64_t value611 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x10);
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>((value571 + 0x110));
-                const float callResult811 = reinterpret_cast<Actor*>((value571 + 0x110))->ClearData(value611, apEffect, 0);
-                return (callResult811 * afMagnitude);
+                const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->ClearData(value611, apEffect, 0);
+                return (fresistance * afMagnitude);
             } else {
                 return afMagnitude;
             }
@@ -3063,7 +3063,7 @@ float CombatUtilities_GetProjectileMaximumRange(void*, float);
 
 void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
 {
-    unsigned char cur;
+    unsigned char bcontinue;
     int i;
     Object2* cur3;
     void* value9;
@@ -3072,12 +3072,12 @@ void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
     int result;
     EffectSetting* result2;
     float result3;
-    cur = 1;
+    bcontinue = 1;
     i = 0;
     cur3 = (Object2*)pMagicCastersA;
     do
     {
-        if (cur == 0)
+        if (bcontinue == 0)
         {
             return;
         }
@@ -3113,7 +3113,7 @@ void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
             value9 = value8;
         }
         L_99: ;
-        cur = (visitor->bHostileCaster == 0);
+        bcontinue = (visitor->bHostileCaster == 0);
         i = i + 1;
         cur3 = (Object2*)((uint8_t*)cur3 + 0x8);
     } while (((unsigned int)(i)) < 4);
@@ -3173,16 +3173,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_CombatMagicEffectData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -3254,13 +3254,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_N
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -3274,22 +3274,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_N
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

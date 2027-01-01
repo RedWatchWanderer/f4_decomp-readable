@@ -423,7 +423,7 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
     __m128 row1 = _mm_load_ps((const float*)&view->m_kWorld_m_Rotate.m_pEntry[1]);
     __m128 row2 = _mm_load_ps((const float*)&view->m_kWorld_m_Rotate.m_pEntry[2]);
     __m128 row3 = DirectX_g_XMIdentityR3;
-    float viewHeight = view->m_kWorld_m_Translate.z;
+    float fbaseHeight = view->m_kWorld_m_Translate.z;
     NiMatrix3 worldToSkin;
     NiMatrix3 rotation2 = {
         _mm_shuffle_ps(_mm_shuffle_ps(row0, row1, 0x44), _mm_shuffle_ps(row2, row3, 0x44), 0x88),
@@ -440,7 +440,7 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
         BoneAdjustment* adjustment = p;
         float height;
         static_cast<TES*>(tes_2)->GetLandHeight(adjustment->pBone->m_kWorld_m_Translate, height);
-        adjustment->fZOffset = height - viewHeight;
+        adjustment->fZOffset = height - fbaseHeight;
         adjustment->SampleOrientation(worldToSkin);
     }
 }
@@ -768,9 +768,9 @@ BSResource_Entry* BSResource_REntryCache::GetOrInsert(const CacheKey& arID, cons
             observed = Ctrl.CompareExchange(desired, expected);
         }
 
-        BSResource_Entry** slot = BSResource_REntryCache_Search_NiNode(this, arID, deletedEntry);
-        if (slot) {
-            BSResource_Entry* current = *slot;
+        BSResource_Entry** ppresult = BSResource_REntryCache_Search_NiNode(this, arID, deletedEntry);
+        if (ppresult) {
+            BSResource_Entry* current = *ppresult;
             unsigned int replacingDeleted = current == deletedEntry;
             if (!replacingDeleted && current) {
                 _InterlockedIncrement(&current->key.refCount);
@@ -808,7 +808,7 @@ BSResource_Entry* BSResource_REntryCache::GetOrInsert(const CacheKey& arID, cons
                     ++Active;
                     ++Misses;
                 } else {
-                    *slot = entry;
+                    *ppresult = entry;
                     TombstoneCount -= replacingDeleted;
                     ++Active;
                     ++Misses;
@@ -829,9 +829,9 @@ BSResource_Entry* BSResource_REntryCache::GetOrInsert(const CacheKey& arID, cons
         uint32_t newCapacity = TableSize << 1;
         BSResource_Entry** newSlots = static_cast<BSResource_Entry**>(BSResource_DAP_Allocate(newCapacity * 8));
         memset(newSlots, 0, newCapacity * sizeof(*newSlots));
-        for (uint32_t i = 0; i < TableSize; ++i) {
+        for (uint32_t ui = 0; ui < TableSize; ++ui) {
             BSResource_Entry** currentSlots = ppTable;
-            BSResource_Entry* current = currentSlots[i];
+            BSResource_Entry* current = currentSlots[ui];
             if (current && current != &BSResource_REntryCache_deadbeef_NiNode) {
                 uint32_t mask = newCapacity - 1;
                 uint32_t index = mask & current->key.hash;
@@ -1151,21 +1151,21 @@ int EffectBoneFunctor_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = EffectBoneFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = EffectBoneFunctor_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor
 
@@ -1201,21 +1201,21 @@ int InstallPhysHandlerFunctor_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = InstallPhysHandlerFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = InstallPhysHandlerFunctor_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor
 
@@ -1429,9 +1429,9 @@ BSVisit::BSVisitControl EffectBoneFunctor::operator()(BSGeometry* apGeometry)
             BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(pskin->BoneA, kClosure);
             return BSVisit::BSVISIT_CONTINUE;
         } else if (uiBoneCount == 1) {
-            NiNode* pNode = pskin->BoneA.GetData()[0]->pParent;
-            if (pNode) {
-                BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode(rDynamicAdjustmentsA, pNode);
+            NiNode* pp = pskin->BoneA.GetData()[0]->pParent;
+            if (pp) {
+                BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode(rDynamicAdjustmentsA, pp);
             }
         }
     }
@@ -1761,15 +1761,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add
 

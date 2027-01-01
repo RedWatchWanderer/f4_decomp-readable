@@ -415,8 +415,8 @@ public:
 
 void Actor::RestoreStamina(float afSecondsElapsed)
 {
-    bool delayed = UpdateRegenDelay(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
-    if (pCurrentProcess && pCurrentProcess->GetRegenStamina() && !delayed) {
+    bool bdelay = UpdateRegenDelay(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
+    if (pCurrentProcess && pCurrentProcess->GetRegenStamina() && !bdelay) {
         if (!actorState.DoGetSprinting() || IsOnMount()) {
             if (this != TESObjectREFR_pPlayerRefr || !BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1a5) {
                 HandleRestoreActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
@@ -486,8 +486,8 @@ void Actor::RestoreActionPoints(float afSecondsElapsed)
 {
     // Q14: the delay check takes the value through a named reference (keeps the process pointer in rcx)
     const ActorValueInfo& delayInfo = *BSTSingletonImplicit<ActorValue>::QInstance().actionPoints;
-    bool delayed = UpdateRegenDelay(delayInfo, afSecondsElapsed);
-    if (pCurrentProcess && pCurrentProcess->GetRegenAP() && !delayed) {
+    bool bdelay = UpdateRegenDelay(delayInfo, afSecondsElapsed);
+    if (pCurrentProcess && pCurrentProcess->GetRegenAP() && !bdelay) {
         const ActorValueInfo& info = *BSTSingletonImplicit<ActorValue>::QInstance().actionPoints;
         float rate = GetRestoreActorValueRate(info);
         if (rate > 0.0f) {
@@ -557,8 +557,8 @@ void Actor::RestoreRads(float afSecondsElapsed)
 {
     // Q14: the delay check takes the value through a named reference (keeps the process pointer in rcx)
     const ActorValueInfo& delayInfo = *BSTSingletonImplicit<ActorValue>::QInstance().rads;
-    bool delayed = UpdateRegenDelay(delayInfo, afSecondsElapsed);
-    if (pCurrentProcess && pCurrentProcess->GetRegenRads() && !delayed) {
+    bool bdelay = UpdateRegenDelay(delayInfo, afSecondsElapsed);
+    if (pCurrentProcess && pCurrentProcess->GetRegenRads() && !bdelay) {
         const ActorValueInfo& info = *BSTSingletonImplicit<ActorValue>::QInstance().rads;
         float rate = GetRestoreActorValueRate(info);
         if (rate > 0.0f) {
@@ -857,15 +857,15 @@ extern "C" Actor* TESObjectREFR_pPlayerRefr;
 float Actor::GetBaseActorValue(const ActorValueInfo& info) const
 {
     float fresult = 0.0f;
-    float initialValue = 0.0f;
+    float factorBaseClassRaceValue = 0.0f;
     if (!AVStorage.GetBaseValueAt(info, fresult)) {
         if (GetActorBase())
-            initialValue = GetActorBase()->GetActorValue(info);
+            factorBaseClassRaceValue = GetActorBase()->GetActorValue(info);
         float fbaseValue = 0.0f;
         if (!info.HasImplicitBaseValue(fbaseValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
             EvaluateOptionalQueryCallback(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
         }
-        fresult = fbaseValue + initialValue;
+        fresult = fbaseValue + factorBaseClassRaceValue;
         if (!pSaveLoadGame->IsLoading())
             AVStorage.SetBaseActorValue(info, fresult);
     }
@@ -1160,13 +1160,13 @@ private:
 bool Actor::IsCrippled() const
 {
     bool bresult = false;
-    const BGSBodyPartData* bodyPartData = GetBodyPartData();
-    if (bodyPartData) {
+    const BGSBodyPartData* pbodyPartData = GetBodyPartData();
+    if (pbodyPartData) {
         const ActorValueInfo& ignoreConditions = *ActorValue::QInstance().ignoreCrippledLimbs;
         const ActorValueOwner& values = actorValues;
         if (!(values.GetActorValue(ignoreConditions) > 0.0f)) {
             const CrippledLimbVisitor visitor(values, bresult);
-            bodyPartData->ForEachBodyPart(visitor);
+            pbodyPartData->ForEachBodyPart(visitor);
         }
     }
     return bresult;
@@ -1289,11 +1289,11 @@ void Actor::HealthModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo,
         AIProcess_SetEssentialDownTimer(apActor->pCurrentProcess, fEssentialCompanionDeathTime_uValue_str);
     }
 
-    const float thresholdRatio = apActor->pRace->Data_fInjuredHealthPercent;
+    const float finjuredHealthPercent = apActor->pRace->Data_fInjuredHealthPercent;
     const ActorValueInfo& health = *ActorValue::QInstance().health;
     const float fpermanentHealth = apActor->GetPermanentActorValue(health);
-    if (thresholdRatio > 0.0f) {
-        const float finjuredHealth = fpermanentHealth * thresholdRatio;
+    if (finjuredHealthPercent > 0.0f) {
+        const float finjuredHealth = fpermanentHealth * finjuredHealthPercent;
         if (finjuredHealth >= afOriginalValue && !(finjuredHealth >= afOriginalValue + afDelta))
             apActor->SetInjured(false);
         else if (!(afOriginalValue <= finjuredHealth) && finjuredHealth >= afOriginalValue + afDelta)
@@ -1422,13 +1422,13 @@ void Actor::ItemChargeModifiedCallback(Actor* apActor, ActorValueInfo const& arI
     {
         if (afOriginalValue > 0.0f && !(afOriginalValue + afDelta > 0.0f))
         {
-            MagicCaster* pCaster = 0;
+            MagicCaster* pcaster = 0;
             if (&arInfo == BSTSingletonImplicit<ActorValue>::QInstance().pRightItemCharge)
-                pCaster = apActor->GetMagicCaster(0);
+                pcaster = apActor->GetMagicCaster(0);
             else if (&arInfo == BSTSingletonImplicit<ActorValue>::QInstance().pLeftItemCharge)
-                pCaster = apActor->GetMagicCaster(1);
-            if (pCaster && pCaster->pCurrentSpell && pCaster->pCurrentSpell->GetCastingType() == 2)
-                pCaster->InterruptCast(false);
+                pcaster = apActor->GetMagicCaster(1);
+            if (pcaster && pcaster->pCurrentSpell && pcaster->pCurrentSpell->GetCastingType() == 2)
+                pcaster->InterruptCast(false);
         }
     }
 }
@@ -2123,11 +2123,11 @@ protected:
 // src: PC_PDB_2019 0x140df8f90
 float Actor::GetActorValueUncached(const ActorValueInfo& arInfo) const
 {
-    float fBase = AsActorValueOwner()->GetBaseActorValue(arInfo);
+    float fbaseValue = AsActorValueOwner()->GetBaseActorValue(arInfo);
     const Modifiers* pModifiers = GetLocalModifiers(arInfo);
     if (!pModifiers)
         pModifiers = GetAVStorage().GetModifiers(arInfo);
-    return fBase + (pModifiers ? pModifiers->GetSum() : 0.0f);
+    return fbaseValue + (pModifiers ? pModifiers->GetSum() : 0.0f);
 }
 }   // namespace ns_Actor_GetActorValueUncached
 
@@ -2362,13 +2362,13 @@ private:
 extern Modifiers* Actor_GetLocalModifiers(const Actor* pActor, const ActorValueInfo& arInfo);
 
 float Actor::GetUncachedPermanentActorValue(const ActorValueInfo& arInfo) const {
-    float fCacheValue = GetCacheValue(arInfo);
+    float fbaseValue = GetCacheValue(arInfo);
     const Modifiers* pModifiers = Actor_GetLocalModifiers(this, arInfo);
     if (pModifiers == NULL) {
         pModifiers = AVStorage.GetModifiers(arInfo);
     }
     float fModifier = (pModifiers != NULL) ? pModifiers->fValue : 0.0f;
-    return fModifier + fCacheValue;
+    return fModifier + fbaseValue;
 }
 }   // namespace ns_Actor_GetUncachedPermanentActorValue
 
@@ -2977,21 +2977,21 @@ void AttackConditionModified(Actor* apActor, Unknown_Value* arInfo, bool abCripp
             }
             ActorUtils_UnequipItems(apActor, arInfo);
         }
-        UnknownCopy* sound = nullptr;
+        UnknownCopy* pkeywordToChange = nullptr;
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pRIGHT_ATTACK_CONDITION) {
-            sound = AttackInjuredRight_pForm;
+            pkeywordToChange = AttackInjuredRight_pForm;
         } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pLEFT_ATTACK_CONDITION) {
-            sound = AttackInjuredLeft_pForm;
+            pkeywordToChange = AttackInjuredLeft_pForm;
         } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT1) {
-            sound = AttackInjuredAlt1_pForm;
+            pkeywordToChange = AttackInjuredAlt1_pForm;
         } else if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->pATTACK_CONDITION_ALT2) {
-            sound = AttackInjuredAlt2_pForm;
+            pkeywordToChange = AttackInjuredAlt2_pForm;
         }
-        if (sound) {
+        if (pkeywordToChange) {
             if (bcrippled) {
-                TESObjectREFR_AddKeyword(apActor, sound);
+                TESObjectREFR_AddKeyword(apActor, pkeywordToChange);
             } else {
-                TESObjectREFR_RemoveKeyword(apActor, sound);
+                TESObjectREFR_RemoveKeyword(apActor, pkeywordToChange);
             }
         }
         Actor_HandleDefaultAnimationsSwitch(apActor);
@@ -3141,47 +3141,47 @@ void MobilityConditionModified(Actor* apActor, const ActorValueInfo* arInfo, boo
     injuredKeywords[0] = MobilityInjuredRight_pForm;
     injuredKeywords[1] = MobilityInjuredLeft_pForm;
 
-    unsigned int injuredCount = 0;
+    unsigned int uiprevNumInjured = 0;
     const BGSKeyword** ppKeyword = injuredKeywords;
     for (unsigned __int64 remaining = 2; remaining != 0; --remaining)
     {
         if (apActor->pKeywordFormVtbl->HasKeyword(&apActor->pKeywordFormVtbl, *ppKeyword, nullptr))
-            ++injuredCount;
+            ++uiprevNumInjured;
         ++ppKeyword;
     }
 
-    const BGSKeyword* pMobilityKeyword = injuredKeywords[0];
+    const BGSKeyword* pkeywordToChange = injuredKeywords[0];
     ActorValue* pValues = BSTSingletonImplicit_ActorValue_QInstance();
     if (arInfo != pValues->pRIGHT_MOBILITY_CONDITION)
     {
         pValues = BSTSingletonImplicit_ActorValue_QInstance();
         if (arInfo != pValues->pLEFT_MOBILITY_CONDITION)
             goto SetMovementState;
-        pMobilityKeyword = injuredKeywords[1];
+        pkeywordToChange = injuredKeywords[1];
     }
 
     float fMobilityValue = 0.0f;
-    if (pMobilityKeyword != nullptr)
+    if (pkeywordToChange != nullptr)
     {
         if (!(apActor->pValueOwnerVtbl->GetActorValue(&apActor->pValueOwnerVtbl, arInfo) > fMobilityValue))
-            TESObjectREFR_AddKeyword(apActor, pMobilityKeyword);
+            TESObjectREFR_AddKeyword(apActor, pkeywordToChange);
         else
-            TESObjectREFR_RemoveKeyword(apActor, pMobilityKeyword);
+            TESObjectREFR_RemoveKeyword(apActor, pkeywordToChange);
     }
 
 SetMovementState:
-    unsigned int healedCount = 0;
+    unsigned int uicurrentNumInjured = 0;
     ppKeyword = injuredKeywords;
     for (unsigned __int64 remaining = 2; remaining != 0; --remaining)
     {
         if (apActor->pKeywordFormVtbl->HasKeyword(&apActor->pKeywordFormVtbl, *ppKeyword, nullptr))
-            ++healedCount;
+            ++uicurrentNumInjured;
         ++ppKeyword;
     }
 
-    if (injuredCount < 2)
+    if (uiprevNumInjured < 2)
     {
-        if (healedCount == 2)
+        if (uicurrentNumInjured == 2)
         {
             if (apActor != TESObjectREFR_pPlayerRefr
                 && !Actor_IsKnockedOut(apActor)
@@ -3197,7 +3197,7 @@ SetMovementState:
         }
     }
 
-    if (injuredCount == 2 && healedCount < 2)
+    if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
     {
         if (apActor != TESObjectREFR_pPlayerRefr && Actor_IsKnockedDown(apActor))
             apActor->State.nKnockState = 0;
@@ -4811,8 +4811,8 @@ int Actor_ActorValueOwner_lambda_2a9eff19_operator_call(void* context, void* ite
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && Actor_ActorValueOwner_lambda_2a9eff19_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && Actor_ActorValueOwner_lambda_2a9eff19_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -4837,8 +4837,8 @@ int Actor_ActorValueOwner_lambda_3523f550_operator_call(void* context, void* ite
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && Actor_ActorValueOwner_lambda_3523f550_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && Actor_ActorValueOwner_lambda_3523f550_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -4950,12 +4950,12 @@ struct CrippledVisitor
 // BGSBodyPartData::ForEachPart<Actor::IsCrippled::lambda>  src: PDB 1.10.155
 void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVisitor* visitor)
 {
-    bool keepGoing = true;
+    bool bcontinue = true;
     unsigned int i = 0;
     BodyPart** part = self->pPartArray;
     do
     {
-        if (!keepGoing)
+        if (!bcontinue)
             break;
         if (*part != nullptr)
         {
@@ -4964,7 +4964,7 @@ void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVis
                 !(((float (*)(ValueOwner*, void*))visitor->__this->valueOwner.vtable[1])(
                     &visitor->__this->valueOwner, actorValue) > 0.0f);
             *visitor->bresult = static_cast<uint8_t>(crippled);
-            keepGoing = !*visitor->bresult;
+            bcontinue = !*visitor->bresult;
         }
         ++i;
         ++part;
@@ -5441,10 +5441,10 @@ struct SetBaseActorValueFunctor {
 
 extern "C" float SetBaseActorValueFunctor_operator_call(SetBaseActorValueFunctor* self)
 {
-    float local = 0.0f;
-    ActorValueStorage_GetBaseValueAt(reinterpret_cast<uint8_t*>(self->pOwner) + 0x338, self->pInfo, &local);
+    float foldValue = 0.0f;
+    ActorValueStorage_GetBaseValueAt(reinterpret_cast<uint8_t*>(self->pOwner) + 0x338, self->pInfo, &foldValue);
     ActorValueStorage_SetBaseActorValue(reinterpret_cast<uint8_t*>(self->pOwner) + 0x338, self->pInfo, self->fNewValue);
-    return self->fNewValue - local;
+    return self->fNewValue - foldValue;
 }
 }   // namespace ns_SetBaseActorValueFunctor_operator_call
 
@@ -5459,15 +5459,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_DragonSoulGained_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_DragonSoulGained_Event_BSTArrayHeapAllocator_Add
 

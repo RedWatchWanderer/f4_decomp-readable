@@ -182,13 +182,13 @@ void VirtualMachine::Update(float afUpdateBudget) {
     if (!(S4_BSScriptInternalVirtualMachine & 32)) { S4_BSScriptInternalVirtualMachine |= 32; fUnneededObjectCleanupProcessingWeightC = 0.06f; }
     if (!(S4_BSScriptInternalVirtualMachine & 64)) { S4_BSScriptInternalVirtualMachine |= 64; fResumeProcessingWeightC = 0.4f; }
 
-    float messageBudget = fMessageProcessingWeightC * afUpdateBudget;
-    float resetBudget = fResetProcessingWeightC * afUpdateBudget;
-    float arrayBudget = fArrayCleanupProcessingWeightC * afUpdateBudget;
-    float structBudget = fStructCleanupProcessingWeightC * afUpdateBudget;
+    float fMessageProcessingMaxC = fMessageProcessingWeightC * afUpdateBudget;
+    float fResetProcessingMaxC = fResetProcessingWeightC * afUpdateBudget;
+    float fArrayCleanupProcessingMaxC = fArrayCleanupProcessingWeightC * afUpdateBudget;
+    float fStructCleanupProcessingMaxC = fStructCleanupProcessingWeightC * afUpdateBudget;
     float objectBudget = fObjectCleanupProcessingWeightC * afUpdateBudget;
     float unneededBudget = fUnneededObjectCleanupProcessingWeightC * afUpdateBudget;
-    float resumeBudget = fResumeProcessingWeightC * afUpdateBudget;
+    float fResumeProcessingMaxC = fResumeProcessingWeightC * afUpdateBudget;
 
     unsigned uirunningStacksCount = 0;
     unsigned uiwaitingFunctionMessagesCount = 0;
@@ -222,11 +222,11 @@ void VirtualMachine::Update(float afUpdateBudget) {
                         stack->eFreezeState = BSScript::Stack_FreezeState::FREEZE_UNFROZEN;
                 eFreezeState = Running;
             }
-            ProcessResetQueue(resetBudget);
-            ProcessMessageQueue(messageBudget, uirunningStacksCount, uiwaitingFunctionMessagesCount);
-            ProcessResumeQueue(resumeBudget, uisuspendedStacksCount);
-            ProcessArrayCleanup(arrayBudget);
-            ProcessStructCleanup(structBudget);
+            ProcessResetQueue(fResetProcessingMaxC);
+            ProcessMessageQueue(fMessageProcessingMaxC, uirunningStacksCount, uiwaitingFunctionMessagesCount);
+            ProcessResumeQueue(fResumeProcessingMaxC, uisuspendedStacksCount);
+            ProcessArrayCleanup(fArrayCleanupProcessingMaxC);
+            ProcessStructCleanup(fStructCleanupProcessingMaxC);
             ProcessUnneededObjectCleanup(unneededBudget);
             ProcessObjectCleanup(objectBudget, uidetachedObjectsCount);
             {

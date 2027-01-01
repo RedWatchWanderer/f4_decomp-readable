@@ -7117,10 +7117,10 @@ bool BSTArray_Insert_BSTTuple3(Array* array, uint32_t aiIndex, const BSTTuple3_u
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t capacity = array->capacity;
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, capacity, aiIndex, sizeof(BSTTuple3_unsigned_int_float_NiPoint3));
-    if (inserted)
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, capacity, aiIndex, sizeof(BSTTuple3_unsigned_int_float_NiPoint3));
+    if (bres)
         new (&((BSTTuple3_unsigned_int_float_NiPoint3*)array->data)[aiIndex]) BSTTuple3_unsigned_int_float_NiPoint3(*aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_BSTTuple3
 
@@ -7161,10 +7161,10 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* count, ScrapAllocatorFunctor
 bool BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, const Entry& aValue)
 {
     ScrapAllocatorFunctor allocator(array);
-    const bool inserted = BSTArrayBase_InsertUninitialized(&array->count, &allocator, array->entries, array->capacity, aiIndex, sizeof(Entry));
-    if (inserted)
+    const bool bres = BSTArrayBase_InsertUninitialized(&array->count, &allocator, array->entries, array->capacity, aiIndex, sizeof(Entry));
+    if (bres)
         new (array->entries + aiIndex) Entry(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert
 

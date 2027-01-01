@@ -298,8 +298,8 @@ namespace
         }
         else
         {
-            const NiAVObject* p3D = arRef.Get3D();
-            arOutGrabPt = p3D ? p3D->m_kWorldBound.m_kCenter : arRef.Location;
+            const NiAVObject* p3d = arRef.Get3D();
+            arOutGrabPt = p3d ? p3d->m_kWorldBound.m_kCenter : arRef.Location;
         }
     }
 }

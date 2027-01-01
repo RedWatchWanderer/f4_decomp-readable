@@ -549,20 +549,20 @@ bool BGSDebris::Load(TESFile* apFile)
             LoadVMData(apFile);
             break;
         case CHUNK_DATA: {
-            const uint32_t size = apFile->m_actualChunkSize;
+            const uint32_t isize = apFile->m_actualChunkSize;
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(size, 8);
-            char* data = buffer.m_data;
-            apFile->GetChunkData(data, size);
-            const char* pdataEnd = data + size;
-            if (data < pdataEnd) {
-                const char percentage = *data++;
-                const char* modelName = data;
-                data += strlen(data) + 1;
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(isize, 8);
+            char* pdata = buffer.m_data;
+            apFile->GetChunkData(pdata, isize);
+            const char* pdataEnd = pdata + isize;
+            if (pdata < pdataEnd) {
+                const char cpercentage = *pdata++;
+                const char* pfilename = pdata;
+                pdata += strlen(pdata) + 1;
                 char flags = 0;
-                if (data < pdataEnd)
-                    flags = *data;
-                plastDebrisData = AddDebrisData(percentage, modelName, flags);
+                if (pdata < pdataEnd)
+                    flags = *pdata;
+                plastDebrisData = AddDebrisData(cpercentage, pfilename, flags);
             }
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
@@ -683,9 +683,9 @@ void BGSDebris::QueueModelsImpl(
     const BSSimpleList<BGSDebrisData*>* plist = &DataList;
 
     while (plist) {
-        const BGSDebrisData* pData = plist->m_item;
+        const BGSDebrisData* pdebrisData = plist->m_item;
 
-        if (pData) {
+        if (pdebrisData) {
             BSModelDB::DBTraits::ArgsType arArgs;
             arArgs.eLODFadeMult = BSModelDB::DBTraits::LOD_MULT_OBJECTS;
             arArgs.uiLoadLevel = 0;
@@ -695,7 +695,7 @@ void BGSDebris::QueueModelsImpl(
             arArgs.bPerformProcess = true;
             arArgs.bCreateFadeNode = true;
             arArgs.bLoadTextures = true;
-            arQueued->AddRequest(pData->pFileName, arArgs);
+            arQueued->AddRequest(pdebrisData->pFileName, arArgs);
         }
 
         plist = plist->m_pkNext;
@@ -1037,26 +1037,26 @@ int BGSDebris_lambda_1ce18dab_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = BGSDebris_lambda_1ce18dab_operator_call(visitor, pcolObj);
+            econtrol = BGSDebris_lambda_1ce18dab_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab
 

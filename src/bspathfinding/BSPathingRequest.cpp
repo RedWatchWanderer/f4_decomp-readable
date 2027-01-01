@@ -1186,9 +1186,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x1424c2db0
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<BSPathingStart, BSTArrayHeapAllocator>::ConstructItems<const BSPathingStart&>(
@@ -1264,10 +1264,10 @@ bool BSTArray<BSPathingStart, BSTArrayHeapAllocator>::CopyTo<BSPathingStart, BST
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSPathingStart)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -1590,17 +1590,17 @@ struct BSTSmartPointer_BSPathingLockData {
 BSTSmartPointer_BSPathingLockData* BSTSmartPointer_BSPathingLockData::BSTSmartPointer_operator_assign_BSPathingRequest(const BSTSmartPointer_BSPathingLockData& aRhs)
 {
     BSPathingLockData* newObject = aRhs.pPtr;
-    BSPathingLockData* oldObject = pPtr;
-    if (newObject != oldObject)
+    BSPathingLockData* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2072,16 +2072,16 @@ struct BSTArray_BSPathingStart {
 };
 
 void BSTArray_BSPathingStart_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArray_BSPathingStart* array, unsigned int aiStartIndex, unsigned int aiCount) {
-    BSPathingStartStub* item = array->pBuffer + aiStartIndex;
+    BSPathingStartStub* ploc = array->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        if (item) {
-            BSPathingLocation_ctor(item);
-            float* distance = &item->distance;
-            unsigned char* flags = &item->flags;
+        if (ploc) {
+            BSPathingLocation_ctor(ploc);
+            float* distance = &ploc->distance;
+            unsigned char* flags = &ploc->flags;
             *distance = FLT_MAX;
             *flags = static_cast<unsigned char>(*flags & 0xfc);
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_ConstructDefaultItems
@@ -2182,21 +2182,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSPathingRequest_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest_2
 

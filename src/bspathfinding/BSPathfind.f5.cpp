@@ -110,12 +110,12 @@ float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(BSPathingLocation&
     MemoryContext context;
     NiPoint3 previous = arStartLoc.Location;
     float distance = 0;
-    unsigned meshCount = arInfoPath.Infos.size;
-    unsigned doorCount = arInfoPath.Doors.size;
-    if (doorCount) {
+    unsigned inumNodes = arInfoPath.Infos.size;
+    unsigned inumDoors = arInfoPath.Doors.size;
+    if (inumDoors) {
         unsigned i = arInfoPath.Doors[0].ptr ? 0 : 1;
-        for (; i < meshCount; ++i) {
-            if (i < doorCount && arInfoPath.Doors[i].ptr) {
+        for (; i < inumNodes; ++i) {
+            if (i < inumDoors && arInfoPath.Doors[i].ptr) {
                 BSPathingLocation thisSideDoorLoc, otherSideDoorLoc;
                 if (arInfoPath.Doors[i]->GetThisSideDoorLoc(thisSideDoorLoc) &&
                     arInfoPath.Doors[i]->GetOtherSideDoorLoc(otherSideDoorLoc)) {
@@ -457,11 +457,11 @@ bool BSPathing::ComputeApproximatePathingDistance(BSPathingLocation& aStartLocat
                                                   BSPathingAvoidNodeArray* apAvoidNodeArray, float* apReturnDistance,
                                                   BSScrapArray<BSFastNavmeshTriLocation>* apReturnNodes) {
   BSMemoryContextScope context(0x47);
-  bool bResult = false;
+  bool bret = false;
   if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle(&aStartLocation)) {
     if (apReturnDistance)
       *apReturnDistance = (aGoalLocation.Location - aStartLocation.Location).Length();
-    bResult = !BSPathingLocation_ResolveToClosestNavmeshAndTriangle(&aGoalLocation);
+    bret = !BSPathingLocation_ResolveToClosestNavmeshAndTriangle(&aGoalLocation);
   } else if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle(&aGoalLocation)) {
     if (apReturnDistance)
       *apReturnDistance = (aGoalLocation.Location - aStartLocation.Location).Length();
@@ -564,12 +564,12 @@ bool BSPathing::ComputeApproximatePathingDistance(BSPathingLocation& aStartLocat
               }
             }
           }
-          bResult = true;
+          bret = true;
         }
       }
     }
   }
-  return bResult;
+  return bret;
 }
 }   // namespace ns_BSPathing_ComputeApproximatePathingDistance
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -797,9 +797,9 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
     aspRetMap->ClearUnseenTriangles();
 
   NiPoint2 goal(aLocation.Location.x, aLocation.Location.y);
-  NiPoint3 center = aspRetMap->Center;
+  NiPoint3 searchCenter = aspRetMap->Center;
   float fradius = aspRetMap->fRadius;
-  float fradiusSqr = fradius * fradius;
+  float fsearchRadiusSquared = fradius * fradius;
   NiPoint3 heading = NiPoint3_ZERO;
   if (afHeading >= 0.0f) {
     heading.x = sinf(afHeading);
@@ -833,13 +833,13 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
       const BSNavmeshTriangle &triangle = pMesh->Triangles[(unsigned short)itriangle];
       NiPoint3 triangleCenter = pMesh->GetTriangleCenter((unsigned short)itriangle);
       if (fradius != 0.0f) {
-        float dx = triangleCenter.x - center.x;
-        float dy = triangleCenter.y - center.y;
-        float dz = triangleCenter.z - center.z;
+        float dx = triangleCenter.x - searchCenter.x;
+        float dy = triangleCenter.y - searchCenter.y;
+        float dz = triangleCenter.z - searchCenter.z;
         float excessHeight = fabsf(dz) - 256.0f;
         float weightedHeight = excessHeight > 0.0f ? excessHeight : 0.0f;
         weightedHeight *= real_40400000;
-        if (dx * dx + dy * dy + weightedHeight * weightedHeight > fradiusSqr) {
+        if (dx * dx + dy * dy + weightedHeight * weightedHeight > fsearchRadiusSquared) {
           ++itriangle;
           continue;
         }
@@ -862,7 +862,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
       NiPoint2 start(triangleCenter.x, triangleCenter.y);
       NiPoint2 end(goal.x, goal.y);
       NiPoint2 intersection;
-      unsigned short uscurrentTri = (unsigned short)itriangle;
+      unsigned short currentTriangle = (unsigned short)itriangle;
       BSNavmesh *pcurrentMesh = pMesh;
       unsigned int icurrentOffset = itriangleOffset;
       bool breached = false;
@@ -879,10 +879,10 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
           BSNavmesh *potherMesh;
           int iotherEdge;
           unsigned short usotherTri;
-          if (!pcurrentMesh->GetMatchingEdge(uscurrentTri, currentEdgeIndex, potherMesh, usotherTri, iotherEdge))
+          if (!pcurrentMesh->GetMatchingEdge(currentTriangle, currentEdgeIndex, potherMesh, usotherTri, iotherEdge))
             break;
           const BSNavmeshTriangle *potherTriangle = potherMesh->GetTriangle(usotherTri);
-          if (BSNavmesh::GetEdgeType(BSFastNavmeshEdgeHandle(pcurrentMesh, uscurrentTri, currentEdgeIndex)) == kBlockedEdge)
+          if (BSNavmesh::GetEdgeType(BSFastNavmeshEdgeHandle(pcurrentMesh, currentTriangle, currentEdgeIndex)) == kBlockedEdge)
             break;
           if (!potherTriangle || (potherTriangle->cFlags & 0x10) || (potherTriangle->cFlags & 8))
             break;
@@ -894,7 +894,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
             NiPoint2 otherEdgeVert2(otherEdgeVerts.pVertex2->x, otherEdgeVerts.pVertex2->y);
             BSNavmeshMath::ClosestPointOnSegmentToLine(otherEdgeVert1, otherEdgeVert2, intersection, end, intersection);
           }
-          uscurrentTri = usotherTri;
+          currentTriangle = usotherTri;
           pcurrentMesh = potherMesh;
           unsigned int iindex = icurrentOffset + usotherTri;
           bool bcrossed = false;
@@ -911,7 +911,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
           NiPoint2 newIntersection;
           currentEdgeIndex = potherMesh->FindInterectingEdge(usotherTri, iotherEdge, intersection, end, &newIntersection);
           intersection = newIntersection;
-          if (uscurrentTri == goalTriangle && spGoalMesh == pcurrentMesh) {
+          if (currentTriangle == goalTriangle && spGoalMesh == pcurrentMesh) {
             breached = true;
             break;
           }
@@ -1479,12 +1479,12 @@ bool BSPathing::ComputePathTangents(BSPathingSolution &arPath, bool abLockStartT
         GatherTangentSmoothingData(arPath, abLockStartTangent, abLockGoalTangent, segmentsA, tangentsA);
 
         int first = abLockStartTangent ? 1 : 0;
-        int end = abLockGoalTangent ? count - 1 : count;
-        if (end > first)
+        int iendNodeIndex = abLockGoalTangent ? count - 1 : count;
+        if (iendNodeIndex > first)
         {
             for (int pass = 0; pass < 8; ++pass)
             {
-                for (int i = first; i < end; ++i)
+                for (int i = first; i < iendNodeIndex; ++i)
                 {
                     SegmentData &segment = segmentsA[i];
                     TangentData &tangent = tangentsA[i];
@@ -1551,18 +1551,18 @@ bool BSPathing::ComputePathTangents(BSPathingSolution &arPath, bool abLockStartT
 
         MeshArray keepMeshesAroundA;
         FindMatchingEdgeFunctorKeepSmartPointers keepSmartPtrMatchingEdgeFunctor(keepMeshesAroundA);
-        for (int i = first; i < end; ++i)
+        for (int i = first; i < iendNodeIndex; ++i)
         {
             BSPathingNode *nodes = static_cast<BSPathingNode *>(arPath.CurrentPathingNodes.data);
             TangentData &current = tangentsA[i];
-            if (i < end - 1)
+            if (i < iendNodeIndex - 1)
             {
                 TangentData &next = tangentsA[i + 1];
                 BSFastNavmeshTriLocation currentLoc, nextLoc;
                 // Q14: Widen the first success flag across the second lookup and test its low byte.
                 const unsigned currentOk = BSPathingLocation_GetFastNavMeshTriLocation(&nodes[unsigned(i)].Location, currentLoc);
-                bool nextOk = BSPathingLocation_GetFastNavMeshTriLocation(&nodes[unsigned(i + 1)].Location, nextLoc);
-                if (!static_cast<unsigned char>(currentOk) || !nextOk)
+                bool bloc1Valid = BSPathingLocation_GetFastNavMeshTriLocation(&nodes[unsigned(i + 1)].Location, nextLoc);
+                if (!static_cast<unsigned char>(currentOk) || !bloc1Valid)
                     return false;
                 CheckTangents(1.0f, keepSmartPtrMatchingEdgeFunctor, currentLoc, current.UnitTangent,
                               current.fTangentLength, nextLoc,
@@ -1570,7 +1570,7 @@ bool BSPathing::ComputePathTangents(BSPathingSolution &arPath, bool abLockStartT
                               current.fTangentLength, next.fTangentLength);
             }
         }
-        for (int i = first; i < end; ++i)
+        for (int i = first; i < iendNodeIndex; ++i)
         {
             TangentData &t = tangentsA[i];
             arPath.node(i).Tangent = xyz(scaled(t.UnitTangent, t.fTangentLength));
@@ -1733,36 +1733,36 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(const BSFastNavmeshEdgeHan
                                                       BSFastNavmeshTriLocation &arOutLocation) {
     NiPoint3 vert2Loc;
     NiPoint3 vert1Loc;
-    bool bResult = arEdge.GetEdgeVertices(&vert1Loc, &vert2Loc);
-    if (bResult) {
-        NiPoint3 edge = vert2Loc - vert1Loc;
-        NiPoint3 edgeDirection = edge;
+    bool bret = arEdge.GetEdgeVertices(&vert1Loc, &vert2Loc);
+    if (bret) {
+        NiPoint3 delta = vert2Loc - vert1Loc;
+        NiPoint3 edgeDirection = delta;
         float fEdgeLength = edgeDirection.UnitizeGetLength();
-        bResult = fEdgeLength > 0.1f;
-        if (bResult) {
+        bret = fEdgeLength > 0.1f;
+        if (bret) {
             const NiPoint3 &triNormal = arEdge.GetNormal();
             NiPoint3 triCenter = arEdge.GetTriangleCenter();
             NiPoint3 edgeNormal = triNormal.Cross(edgeDirection);
-            NiPoint3 preferredPoint = edge;
+            NiPoint3 preferredPoint = delta;
             preferredPoint *= afPreferredEdgeParameter;
             preferredPoint += vert1Loc;
 
             BSScrapArray<NiPoint3> LeftPoints(32);
             float fStep = afActorRadius / fEdgeLength;
             for (float fParameter = afPreferredEdgeParameter - fStep; fParameter >= 0.0f; fParameter -= fStep) {
-                NiPoint3 point = edge;
-                point *= fParameter;
-                point += vert1Loc;
-                LeftPoints.Add(point);
+                NiPoint3 loc = delta;
+                loc *= fParameter;
+                loc += vert1Loc;
+                LeftPoints.Add(loc);
             }
 
             TripleCheckRayData rayData;
             BSScrapArray<NiPoint3> RightPoints(32);
             for (float fParameter = fStep + afPreferredEdgeParameter; fParameter <= 1.0f; fParameter += fStep) {
-                NiPoint3 point = edge;
-                point *= fParameter;
-                point += vert1Loc;
-                RightPoints.Add(point);
+                NiPoint3 loc = delta;
+                loc *= fParameter;
+                loc += vert1Loc;
+                RightPoints.Add(loc);
             }
 
             BSScrapArray<BSFastNavmeshEdgeLocation> CheckPoints(32);
@@ -1781,17 +1781,17 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(const BSFastNavmeshEdgeHan
                 CheckPoints.Add(arEdge, (triCenter - RightPoints[i]) * real_3a83126f + RightPoints[i]);
 
             rayData.Set(edgeDirection, edgeNormal, afActorRadius);
-            bResult = false;
-            for (unsigned int uiCheck = 0; uiCheck < CheckPoints.QSize() && !bResult; ++uiCheck) {
+            bret = false;
+            for (unsigned int uiCheck = 0; uiCheck < CheckPoints.QSize() && !bret; ++uiCheck) {
                 rayData.StartLocation = CheckPoints[uiCheck];
                 BSFastNavmeshEdgeLocation outLocation;
-                bResult = TripleCheckRayFromEdge(rayData, outLocation);
-                if (bResult)
+                bret = TripleCheckRayFromEdge(rayData, outLocation);
+                if (bret)
                     arOutLocation = BSFastNavmeshTriLocation(outLocation, outLocation.Location);
             }
         }
     }
-    return bResult;
+    return bret;
 }
 }   // namespace ns_BSPathing_FindBestActorLocationFromTriangleEdge
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -1994,13 +1994,13 @@ bool FindClosestEdgesInternal<BSScrapArray<BSTSmartPointer<BSNavmesh> > >(
             pMesh->IncRefCount();
         for (unsigned int i = 0; i < pMesh->Triangles.size; ++i) {
             const unsigned short usTriangle = static_cast<unsigned short>(i);
-            const BSNavmeshTriangle& rTriangle = pMesh->Triangles[usTriangle];
-            if (rTriangle.HasFlag(5))
+            const BSNavmeshTriangle& ptri = pMesh->Triangles[usTriangle];
+            if (ptri.HasFlag(5))
                 continue;
-            if (!rTriangle.IsTraversable(aucActorTraversalFlags))
+            if (!ptri.IsTraversable(aucActorTraversalFlags))
                 continue;
             for (int iEdge = 0; iEdge < 3; ++iEdge) {
-                bool bOpen = rTriangle.Triangles[iEdge] == 0xffff;
+                bool bOpen = ptri.Triangles[iEdge] == 0xffff;
                 if (!bOpen) {
                     bOpen = true;
                     BSTSmartPointer<BSNavmesh> spotherMesh;
@@ -2015,14 +2015,14 @@ bool FindClosestEdgesInternal<BSScrapArray<BSTSmartPointer<BSNavmesh> > >(
                     continue;
 
                 NiPoint3 closestPoint = NiPoint3_INFINITY_POINT3;
-                BSNavmeshMath::ProjectPointOntoSegment(aLocation.Location, pMesh->Vertices[rTriangle.Vertices[iEdge]].Location,
-                                                       pMesh->Vertices[rTriangle.Vertices[static_cast<unsigned int>((iEdge + 1) % 3)]].Location, closestPoint);
+                BSNavmeshMath::ProjectPointOntoSegment(aLocation.Location, pMesh->Vertices[ptri.Vertices[iEdge]].Location,
+                                                       pMesh->Vertices[ptri.Vertices[static_cast<unsigned int>((iEdge + 1) % 3)]].Location, closestPoint);
                 const NiPoint3 delta = aLocation.Location - closestPoint;
-                const float fEdgeDistanceSqr = delta.x * delta.x + delta.y * delta.y;
-                if (fEdgeDistanceSqr < fDistanceSqr) {
+                const float fsqrDist = delta.x * delta.x + delta.y * delta.y;
+                if (fsqrDist < fDistanceSqr) {
                     FoundEdges.Add(FoundEdge(pMesh, usTriangle, iEdge,
                                              closestPoint + (pMesh->GetTriangleCenter(usTriangle) - closestPoint) * 0.1f,
-                                             fEdgeDistanceSqr, delta.z));
+                                             fsqrDist, delta.z));
                 }
             }
         }
@@ -2296,7 +2296,7 @@ public:
 template <class T>
 bool FindClosestEdgesInternal(BSPathingLocation& aLocation, unsigned char aucActorTraversalFlags, unsigned int aiMaxCount, const T& arMeshesArray, float afDistance, BSScrapArray<BSNavmeshEdgeLocation>& aRetEdges)
 {
-    const float fMaxDistSqr = afDistance * afDistance;
+    const float fsqrDistance = afDistance * afDistance;
     BSScrapArray<FastNavMeshEdgeLocationProxy> FoundEdges;
 
     for (const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& rspMesh : arMeshesArray) {
@@ -2325,9 +2325,9 @@ bool FindClosestEdgesInternal(BSPathingLocation& aLocation, unsigned char aucAct
 
                 NiPoint3 closestPoint = NiPoint3_INFINITY_POINT3;
                 BSNavmeshMath::ProjectPointOntoSegment(aLocation.Location, pMesh->Vertices[tri.GetVertex(iEdge)], pMesh->Vertices[tri.GetVertex((iEdge + 1) % 3)], closestPoint);
-                const NiPoint3 kDelta = aLocation.Location - closestPoint;
-                const float fDistSqr = kDelta.x * kDelta.x + kDelta.y * kDelta.y;
-                if (fDistSqr < fMaxDistSqr) {
+                const NiPoint3 delta = aLocation.Location - closestPoint;
+                const float fsqrDist = delta.x * delta.x + delta.y * delta.y;
+                if (fsqrDist < fsqrDistance) {
                     NiPoint3 kCenter;
                     pMesh->GetTriangleCenter(usTri, kCenter);
 
@@ -2336,8 +2336,8 @@ bool FindClosestEdgesInternal(BSPathingLocation& aLocation, unsigned char aucAct
                     kProxy.usTriangle = usTri;
                     kProxy.iEdge = iEdge;
                     kProxy.Location = closestPoint + (kCenter - closestPoint) * 0.1f;
-                    kProxy.fDistSqr = fDistSqr;
-                    kProxy.fZDelta = kDelta.z;
+                    kProxy.fDistSqr = fsqrDist;
+                    kProxy.fZDelta = delta.z;
                     FoundEdges.Add(kProxy);
                 }
             }

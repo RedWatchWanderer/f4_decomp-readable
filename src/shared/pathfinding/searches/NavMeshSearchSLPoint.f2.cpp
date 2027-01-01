@@ -104,33 +104,33 @@ public:
 };
 // src: PC_PDB_2019 0x14078e040
 bool NavMeshSearchSLPoint::IsGoalNode(const Node *apNode) {
-  BSNavmesh *mesh = apNode->NodeData.mesh;
+  BSNavmesh *pmesh = apNode->NodeData.mesh;
   unsigned short itriIndex = apNode->NodeData.triangle;
   const NiPoint3 target = rCurrentRequest.goalPosition;
   NiPoint3 targetLoc = target;
   NiPoint3 circumCenter;
-  mesh->GetCircumCenter2D(itriIndex, circumCenter);
-  float distanceSquared = target.DistanceSquared2D(circumCenter);
+  pmesh->GetCircumCenter2D(itriIndex, circumCenter);
+  float fdistanceSqr = target.DistanceSquared2D(circumCenter);
   const NiPoint3 &v =
-      mesh->Vertices[mesh->Triangles[itriIndex].Vertices[0]].location;
-  NiPoint3 delta = v;
-  delta.x -= circumCenter.x;
-  delta.y -= circumCenter.y;
-  delta.z -= circumCenter.z;
-  float radius = delta.Length();
+      pmesh->Vertices[pmesh->Triangles[itriIndex].Vertices[0]].location;
+  NiPoint3 circumCenterToVert0Vec = v;
+  circumCenterToVert0Vec.x -= circumCenter.x;
+  circumCenterToVert0Vec.y -= circumCenter.y;
+  circumCenterToVert0Vec.z -= circumCenter.z;
+  float radius = circumCenterToVert0Vec.Length();
   float outer = radius + fMaxValidRadius;
-  if (distanceSquared <= outer * outer) {
+  if (fdistanceSqr <= outer * outer) {
     float inner = fMinValidRadius - radius;
-    if (!(inner > 0.0f && distanceSquared < inner * inner)) {
+    if (!(inner > 0.0f && fdistanceSqr < inner * inner)) {
       NiPoint3 validPoint;
-      if (CheckPointOnGoalCircle(apNode->NodeData.Location, targetLoc, mesh,
+      if (CheckPointOnGoalCircle(apNode->NodeData.Location, targetLoc, pmesh,
                                  validPoint)) {
         GoalLocation = validPoint;
         return true;
       }
       if (radius > rCurrentRequest.fRadius) {
         const BSNavmeshVertex *pverts[3];
-        mesh->GetTriangleVertices(itriIndex, pverts[0], pverts[1], pverts[2]);
+        pmesh->GetTriangleVertices(itriIndex, pverts[0], pverts[1], pverts[2]);
         float maxProjection = RightUnitVector.Dot(pverts[0]->location - target);
         float minProjection = maxProjection;
         for (int i = 1; i < 3; ++i) {
@@ -143,15 +143,15 @@ bool NavMeshSearchSLPoint::IsGoalNode(const Node *apNode) {
         if (minProjection < 0.0f && maxProjection > 0.0f) {
           NiPoint3 start = TestStartPoint + RightUnitVector * minProjection;
           NiPoint3 end = TestStartPoint + RightUnitVector * maxProjection;
-          NiPoint3 direction = end - start;
-          float length = direction.Unitize();
+          NiPoint3 translatedTestVec = end - start;
+          float length = translatedTestVec.Unitize();
           float numSteps = ceilf(length / rCurrentRequest.fRadius);
           float step = length / numSteps;
-          float offset = step * 0.5f;
+          float fsamplePoint = step * 0.5f;
           NiPoint3 testPoint;
-          for (int i = 0; i < (int)numSteps; ++i, offset += step) {
-            testPoint = start + direction * offset;
-            if (CheckPointOnGoalCircle(testPoint, targetLoc, mesh,
+          for (int i = 0; i < (int)numSteps; ++i, fsamplePoint += step) {
+            testPoint = start + translatedTestVec * fsamplePoint;
+            if (CheckPointOnGoalCircle(testPoint, targetLoc, pmesh,
                                        validPoint)) {
               GoalLocation = validPoint;
               return true;

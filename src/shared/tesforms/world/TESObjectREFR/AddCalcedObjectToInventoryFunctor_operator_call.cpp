@@ -181,13 +181,13 @@ extern int BSTArray_ForEach_CALCED_OBJECT(BSScrapArray<CALCED_OBJECT> *,
 // src: PC_PDB_2019 0x1404279d0
 BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
     const CALCED_OBJECT &arObject) throw() {
-  unsigned remaining = arObject.iCount;
+  unsigned uitoadd = arObject.iCount;
   PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(
       bSilent, false);
-  if (remaining) {
+  if (uitoadd) {
     rRef.MarkInventoryChanged();
     do {
-      unsigned count = remaining;
+      unsigned uiadded = uitoadd;
       BSTSmartPointer<ExtraDataList> extra;
       extra = new ExtraDataList;
       if (pLevItemSource)
@@ -199,7 +199,7 @@ BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
           BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(
               *arObject.pObject, *extra.pPtr, &arObject.InstanceFilter,
               false)) {
-        count = 1;
+        uiadded = 1;
         instanced = true;
       }
       if (arObject.pOverrideName)
@@ -209,10 +209,10 @@ BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
               ? static_cast<TESObjectMISC *>(arObject.pObject)
               : 0;
       if (misc && misc->IsMod()) {
-        BGSMod::Attachment::Mod *mod = misc->GetDefaultMod();
-        if (mod)
+        BGSMod::Attachment::Mod *pmod = misc->GetDefaultMod();
+        if (pmod)
           extra.pPtr->SetModRank(BGSMod::Attachment::Mod::CalculateModRank(
-              0, *mod, arObject.InstanceFilter, false));
+              0, *pmod, arObject.InstanceFilter, false));
       }
       if (instanced) {
         Actor *actor = AsActor(&rRef);
@@ -233,9 +233,9 @@ BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
           }
         }
       }
-      rRef.AddInventoryItem(arObject.pObject, extra, count, 0, 0, 0);
-      remaining -= count;
-    } while (remaining);
+      rRef.AddInventoryItem(arObject.pObject, extra, uiadded, 0, 0, 0);
+      uitoadd -= uiadded;
+    } while (uitoadd);
   }
   return BSContainer::Continue;
 }

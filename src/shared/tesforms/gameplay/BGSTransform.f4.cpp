@@ -15,7 +15,7 @@ void TESForm_LoadForm(TESForm*,TESFile*);void TESForm_SetInitialized(TESForm*,bo
 extern __declspec(thread) int etMemContextS;class AllocationContext{public:int previous;AllocationContext():previous(etMemContextS){etMemContextS=98;}~AllocationContext(){etMemContextS=previous;}};
 class MemoryManager{public:class AutoScrapBuffer{public:void*pPtr;AutoScrapBuffer(size_t,size_t);~AutoScrapBuffer();};};
 class BGSTransform:public TESForm{public:struct TransformData{float Position[3],Rotation[3],scale[3];}Data;virtual bool Load(TESFile*);};
-bool BGSTransform::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=TRNS_ID)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
+bool BGSTransform::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=TRNS_ID)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);int chunkid=TESFile_GetTESChunk(apFile);while(chunkid){switch(chunkid){
 case 0x44494445:{AllocationContext context;MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*name=(char*)buffer.pPtr;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);SetEditorID(name);break;}
 case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
 case 0x444e424f:ReadBounds(apFile);break;
@@ -23,7 +23,7 @@ case 0x41544144:TESFile_GetChunkData_uint(apFile,&Data,0x24);break;
 case 0x4e525450:ReadPattern(apFile);break;
 case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void*ptemplate=GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
 case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
-}if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}return true;}
+}if(!TESFile_NextChunk(apFile))break;chunkid=TESFile_GetTESChunk(apFile);}return true;}
 }   // namespace ns_BGSTransform_Load
 
 // @f4 0x1402e0ed0  shared/formcomponents/TESForm.h:231

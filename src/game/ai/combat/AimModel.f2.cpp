@@ -180,27 +180,27 @@ void AimModel::Update(float afDeltaSec)
         fFireConeSize = fNewCone;
     }
 
-    float fMovementCone;
+    float fnormalizedSpeed;
     if (rActor.GetSprinting())
     {
-        fMovementCone = 1.0f;
+        fnormalizedSpeed = 1.0f;
     }
     else
     {
-        fMovementCone = rActor.NormalizeSpeed(rActor.GetMovementSpeed()) * 0.5f;
-        if (fMovementCone > 1.0f)
-            fMovementCone = 1.0f;
-        else if (fMovementCone < 0.0f)
-            fMovementCone = 0.0f;
+        fnormalizedSpeed = rActor.NormalizeSpeed(rActor.GetMovementSpeed()) * 0.5f;
+        if (fnormalizedSpeed > 1.0f)
+            fnormalizedSpeed = 1.0f;
+        else if (fnormalizedSpeed < 0.0f)
+            fnormalizedSpeed = 0.0f;
     }
 
     if (&rActor == TESObjectREFR_pPlayerRefr)
     {
         if (rActor.GetGunState() == GUN_STATE_SIGHTED || rActor.GetGunState() == GUN_STATE_FIRE_SIGHTED)
-            fMovementCone *= fAimModelPlayerMovementIronSightsConeMult.uValue.f;
+            fnormalizedSpeed *= fAimModelPlayerMovementIronSightsConeMult.uValue.f;
     }
 
-    fFireConeSize = fMovementCone > fFireConeSize ? fMovementCone : fFireConeSize;
+    fFireConeSize = fnormalizedSpeed > fFireConeSize ? fnormalizedSpeed : fFireConeSize;
 
     if (fLastShotDeltaMs > static_cast<float>(uAimModelContinuousShotBreakMs.uValue.u))
         uiContinuousShots = 0;

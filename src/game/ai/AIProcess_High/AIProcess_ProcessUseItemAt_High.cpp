@@ -928,7 +928,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
     TESObjectREFR* pLocRef = 0;
     PackageLocation* pPackLoc = ppack->pPackLoc;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spgeneric(hGenericLocation);
-    PackageTarget* pPackTarg = ppack->pPackTarg;
+    PackageTarget* ptarg = ppack->pPackTarg;
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > originalTarget = hTarget;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(hTarget);
     SIT_SLEEP_STATE eSitSleepState = apActor->GetSitSleepState();
@@ -973,7 +973,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
         apActor->SetHeading(pLocRef->data.Angle.z);
     }
 
-    if (pPackTarg)
+    if (ptarg)
     {
         if (pPackLoc && pPackLoc->GetLocReference())
             pLocRef = pPackLoc->GetLocReference();
@@ -983,19 +983,19 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
         {
             SetTarget(apActor, hGenericLocation);
         }
-        if (sptarget && (pPackTarg->GetTargType() == PTT_REFERENCE || pPackTarg->GetTargType() == PTT_LINKEDREF))
+        if (sptarget && (ptarg->GetTargType() == PTT_REFERENCE || ptarg->GetTargType() == PTT_LINKEDREF))
         {
             pTargetForm = sptarget->data.pObjectReference;
             pMiddleHigh->eUseItem = TESPackage::GetObjectTypeFromForm(pTargetForm);
         }
-        else if (pPackTarg->GetTargType() == PTT_OBJECT)
+        else if (ptarg->GetTargType() == PTT_OBJECT)
         {
-            pTargetForm = pPackTarg->GetTargObject();
+            pTargetForm = ptarg->GetTargObject();
             pMiddleHigh->eUseItem = TESPackage::GetObjectTypeFromForm(pTargetForm);
         }
-        else if (pPackTarg->GetTargType() == PTT_TYPE)
+        else if (ptarg->GetTargType() == PTT_TYPE)
         {
-            pMiddleHigh->eUseItem = pPackTarg->GetTargObjectType();
+            pMiddleHigh->eUseItem = ptarg->GetTargObjectType();
         }
 
         if (sptarget && pMiddleHigh->eUseItem == POTYPE_NONE)

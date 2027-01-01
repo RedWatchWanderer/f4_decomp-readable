@@ -228,12 +228,12 @@ bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
 
     // The base looks the name up; a phoneme target has to be a BSFaceGenNiNode to stay attached.
 
-    bool bResult = BShkNonTransformController::FindTarget(apName, apRoot);
-    if (bResult)
+    bool bres = BShkNonTransformController::FindTarget(apName, apRoot);
+    if (bres)
     {
         iTargetState = -1;
-        bResult = NiObject::IsKindOf(&BSFaceGenNiNode_ms_RTTI, spTarget.m_pObject);
-        if (!bResult)
+        bres = NiObject::IsKindOf(&BSFaceGenNiNode_ms_RTTI, spTarget.m_pObject);
+        if (!bres)
             spTarget = 0;
     }
     else
@@ -251,7 +251,7 @@ bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
             iTargetState = 0;
         }
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BGShkPhonemeController_FindTarget
 
@@ -1303,16 +1303,16 @@ void BSTScatterTableBase_Rehash_BShkNonTransformController(void* self)
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(self, *reinterpret_cast<void**>(base + 0x318), hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 

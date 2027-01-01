@@ -1184,10 +1184,10 @@ struct BSTArray_FOCollisionListener_ObjectDamageImpactData
 
 void BSTArray_FOCollisionListener_ObjectDamageImpactData::BSTArray_DestructItems_FOCollisionListener(uint32_t aiStartIndex, uint32_t aiCount)
 {
-	FOCollisionListener_ObjectDamageImpactData* element = &pBuffer[aiStartIndex];
+	FOCollisionListener_ObjectDamageImpactData* ploc = &pBuffer[aiStartIndex];
 	for (uint32_t i = 0; i < aiCount; ++i) {
-		element->Destroy();
-		++element;
+		ploc->Destroy();
+		++ploc;
 	}
 }
 }   // namespace ns_BSTArray_DestructItems_FOCollisionListener

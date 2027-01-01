@@ -192,12 +192,12 @@ bool CustomEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoa
 {
     MemoryContextScope kContext(0x12);
     BSAutoLock<BSSpinLock> kLock(CustomEventLock);
-    unsigned count = 0;
-    bool retVal = !aStorage.ReadValue(count);
-    BSTScatterTableBase_ReserveImpl_CustomEventRelay(&CustomEventRelays.kernel, count);
+    unsigned relayCount = 0;
+    bool retVal = !aStorage.ReadValue(relayCount);
+    BSTScatterTableBase_ReserveImpl_CustomEventRelay(&CustomEventRelays.kernel, relayCount);
     unsigned long long objectID = 0;
     BSScript::ObjectPtr spobject;
-    for (unsigned i = 0; retVal && i < count; ++i) {
+    for (unsigned i = 0; retVal && i < relayCount; ++i) {
         retVal = !aStorage.ReadValue(objectID);
         if (retVal) {
             RelayPtr spnewRelay;

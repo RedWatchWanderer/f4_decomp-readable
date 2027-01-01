@@ -1148,13 +1148,13 @@ void Explosion::ApplyImpactDecals()
         uiFlags |= Explosion_Flags::DECALS_PLACED;
         bhkWorld* pworld = pParentCell->GetHavokWorld();
         StartTimeBudget(fDebrisDecalTimer.Float());
-        hknpBSWorld* pNpWorld = pworld->spWorldNP;
+        hknpBSWorld* pphysicsWorld = pworld->spWorldNP;
         for (int i = 0; !TimeBudgetExpired() && !bDone && i < Collector.getNumHits(); ++i)
         {
             const hknpCollisionResult& rResult = Collector.getHits()[i];
-            NiAVObject* pObject = bhkUtilFunctions::GetAVObjectFromBodyID(*pNpWorld, rResult.m_hitBodyInfo.m_bodyId);
+            NiAVObject* pObject = bhkUtilFunctions::GetAVObjectFromBodyID(*pphysicsWorld, rResult.m_hitBodyInfo.m_bodyId);
             NiPointer<TESObjectREFR> spRef = TESObjectREFR::FindReferenceFor3D(pObject);
-            bool bFilterGroup7 = static_cast<unsigned short>(pNpWorld->getBody(rResult.m_hitBodyInfo.m_bodyId).m_collisionFilterInfo >> 16) == 7;
+            bool bFilterGroup7 = static_cast<unsigned short>(pphysicsWorld->getBody(rResult.m_hitBodyInfo.m_bodyId).m_collisionFilterInfo >> 16) == 7;
             float fSize;
             if (spRef)
                 fSize = TESObjectREFR_GetModelBoundSize(spRef);
@@ -1184,7 +1184,7 @@ void Explosion::ApplyImpactDecals()
                     pd.pnpCollector = &pickCollector;
                     pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
                     NiPoint3 pickNormal = NiPoint3::ZERO;
-                    unsigned int uiMaterial = 0;
+                    unsigned int emat = 0;
                     bool bFound = false;
                     if (pParentCell->GetHavokWorld() && pParentCell->GetHavokWorld()->PickObject(pd))
                     {
@@ -1207,7 +1207,7 @@ void Explosion::ApplyImpactDecals()
                                     pickNormal.z *= -1.0f;
                                 }
                                 const hknpBody& rBody = pParentCell->GetHavokWorld()->spWorldNP->getBody(rHit.m_hitBodyInfo.m_bodyId);
-                                uiMaterial = bhkUtilFunctions::GetMaterialForShape(rBody.m_shape, rHit.m_hitBodyInfo.m_shapeKey);
+                                emat = bhkUtilFunctions::GetMaterialForShape(rBody.m_shape, rHit.m_hitBodyInfo.m_shapeKey);
                             }
                             else if (!spHitRef || !AsActor(spHitRef))
                             {
@@ -1227,7 +1227,7 @@ void Explosion::ApplyImpactDecals()
                                 ClosestPointNormal = contactNormal;
                         }
                         bDone = true;
-                        BGSMaterialType* pMaterial = BGSMaterialType::GetMaterialFromID(uiMaterial);
+                        BGSMaterialType* pMaterial = BGSMaterialType::GetMaterialFromID(emat);
                         BGSExplosion* pExplosion = reinterpret_cast<BGSExplosion*>(data.pObjectReference);
                         if (pExplosion->pImpactDataSet && pMaterial)
                         {
@@ -1259,14 +1259,14 @@ void Explosion::ApplyImpactDecals()
                                         const hknpCollisionResult& rDecalHit = collector.m_hits[k];
                                         const hknpBody& rDecalBody = pworld->spWorldNP->getBody(rDecalHit.m_hitBodyInfo.m_bodyId);
                                         bool bFilterGroup1 = CFilter(rDecalBody.m_collisionFilterInfo).GetGroup() == 1;
-                                        if (bhkUtilFunctions::GetMaterialForShape(rDecalBody.m_shape, rDecalHit.m_hitBodyInfo.m_shapeKey) == uiMaterial || bFilterGroup7)
+                                        if (bhkUtilFunctions::GetMaterialForShape(rDecalBody.m_shape, rDecalHit.m_hitBodyInfo.m_shapeKey) == emat || bFilterGroup7)
                                         {
-                                            bhkNPCollisionObject* pCollisionObject = reinterpret_cast<bhkNPCollisionObject*>(rDecalBody.m_userData);
-                                            NiAVObject* pDecalObject = pCollisionObject ? pCollisionObject->m_pkSceneObject : 0;
+                                            bhkNPCollisionObject* pcol = reinterpret_cast<bhkNPCollisionObject*>(rDecalBody.m_userData);
+                                            NiAVObject* pDecalObject = pcol ? pcol->m_pkSceneObject : 0;
                                             NiPointer<TESObjectREFR> spDecalRef = TESObjectREFR::FindReferenceFor3D(pDecalObject);
                                             if (!bFilterGroup1 && CFilter(rDecalBody.m_collisionFilterInfo).GetGroup() != 7 && (!spDecalRef || !BGSDecalManager::IsValidDecalImpact(spDecalRef)))
                                                 continue;
-                                            bool bDynamic = (pCollisionObject && !pCollisionObject->IsBodyStatic()) ||
+                                            bool bDynamic = (pcol && !pcol->IsBodyStatic()) ||
                                                 (spDecalRef && spDecalRef->GetLoadedFlag(13));
                                             TESObjectCELL* pcell = tes->GetCellForPoint(contactPoint);
                                             DECAL_CREATION_DATA data;

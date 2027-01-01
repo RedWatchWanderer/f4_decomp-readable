@@ -195,10 +195,10 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
     BGSTerrainManager_bCameraAboveMaxHeight = 0;
     if (!tes_2->pInteriorCell) {
         if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3)) {
-            TESObjectCELL* pcell = pPlayer_2->parentCell;
-            if (pcell) {
+            TESObjectCELL* pcurCell = pPlayer_2->parentCell;
+            if (pcurCell) {
                 fmaxHeight = 1.17549435e-38f;
-                if (pcell->GetMaxHeightAtPoint(aViewPos, fmaxHeight)) {
+                if (pcurCell->GetMaxHeightAtPoint(aViewPos, fmaxHeight)) {
                     BGSTerrainManager_bCameraAboveMaxHeight = (fCameraAboveMaxHeightThreshold_uValue_str + fmaxHeight < aViewPos.z) ? 1 : BGSTerrainManager_bCameraAboveMaxHeight;
                 }
             }
@@ -234,8 +234,8 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
         }
     }
 
-    bool isType2 = aeUpdateType == FULL;
-    bool isType3 = aeUpdateType == CELL_GRID_SHIFT;
+    bool bfullupdate = aeUpdateType == FULL;
+    bool bcellgridupdate = aeUpdateType == CELL_GRID_SHIFT;
     UpdateNodeFade();
     if (BGSTerrainManager_bEnabled && bUseNewTerrainSystem_uValue_str) {
         BGSTerrainManager* poldManager = BGSTerrainManager_pActiveManager;
@@ -249,7 +249,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
             BGSDistantTreeBlock_AllocateStaticData(pWorld);
             bStaticDataLoaded = true;
         }
-        if (isType2)
+        if (bfullupdate)
             LoadedRectUpdateDelay = 0;
         if (LoadedRectUpdateDelay == 0) {
             tagRECT kloadedrect;
@@ -260,7 +260,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
         }
         if (pRootNode) {
             TESObjectCELL* playerCell = pPlayer_2->parentCell;
-            if (isType2 || !bInitialUpdateDone) {
+            if (bfullupdate || !bInitialUpdateDone) {
                 BGSTerrainManager_Show();
                 BGSTerrainNode* root = pRootNode;
                 root->Update(viewPos, playerCell, 0xa7);
@@ -271,7 +271,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
                 root->uiNodeState &= 0xffffefff;
                 if (!bInitialUpdateDone)
                     bInitialUpdateDone = true;
-            } else if (isType3) {
+            } else if (bcellgridupdate) {
                 if (!BGSTerrainManager_bLoadScreen) {
                     pRootNode->Update(viewPos, playerCell, 0xe2);
                     tes_2->InitDistantTextureBlending();
@@ -303,7 +303,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
             }
         }
     }
-    if (!isType3)
+    if (!bcellgridupdate)
         BGSTerrainManager_pUpdateManager->ProcessUpdates();
     cameraTerrainLock.Unlock();
 }

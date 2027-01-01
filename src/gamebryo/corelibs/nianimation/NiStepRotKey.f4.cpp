@@ -93,27 +93,27 @@ protected:
 // src: PC_PDB_2019 0x141c51e60
 bool NiStepRotKey::Insert(float fTime, NiAnimationKey *&pkKeys,
                           unsigned &uiNumKeys) {
-  NiStepRotKey *keys = static_cast<NiStepRotKey *>(pkKeys);
+  NiStepRotKey *pkStepRotKeys = static_cast<NiStepRotKey *>(pkKeys);
   unsigned uiInsertAt;
-  if (NiAnimationKey_OkayToInsert(fTime, keys, uiNumKeys, uiInsertAt, sizeof(NiStepRotKey))) {
-    NiStepRotKey *newKeys = new NiStepRotKey[uiNumKeys + 1];
-    memcpy_s(newKeys, (uiNumKeys + 1) * unsigned(sizeof(NiStepRotKey)), keys,
+  if (NiAnimationKey_OkayToInsert(fTime, pkStepRotKeys, uiNumKeys, uiInsertAt, sizeof(NiStepRotKey))) {
+    NiStepRotKey *pkNewKeys = new NiStepRotKey[uiNumKeys + 1];
+    memcpy_s(pkNewKeys, (uiNumKeys + 1) * unsigned(sizeof(NiStepRotKey)), pkStepRotKeys,
              uiInsertAt * sizeof(NiStepRotKey));
     if (uiNumKeys > uiInsertAt) {
       unsigned tailSize =
           (uiNumKeys - uiInsertAt) * unsigned(sizeof(NiStepRotKey));
-      memcpy_s(newKeys + (uiInsertAt + 1), tailSize, keys + uiInsertAt,
+      memcpy_s(pkNewKeys + (uiInsertAt + 1), tailSize, pkStepRotKeys + uiInsertAt,
                tailSize);
     }
     NiQuaternion kQ =
-        NiRotKey_GenInterpDefault(fTime, keys, ::NiAnimationKey::STEPKEY, uiNumKeys, sizeof(NiStepRotKey));
-    auto &key = newKeys[uiInsertAt];
+        NiRotKey_GenInterpDefault(fTime, pkStepRotKeys, ::NiAnimationKey::STEPKEY, uiNumKeys, sizeof(NiStepRotKey));
+    auto &key = pkNewKeys[uiInsertAt];
     key.m_fTime = fTime;
     key.m_kQuat = kQ;
     ++uiNumKeys;
-    delete[] keys;
-    pkKeys = newKeys;
-    NiRotKey_FillDerivedVals(newKeys, uiNumKeys, sizeof(NiStepRotKey));
+    delete[] pkStepRotKeys;
+    pkKeys = pkNewKeys;
+    NiRotKey_FillDerivedVals(pkNewKeys, uiNumKeys, sizeof(NiStepRotKey));
     return true;
   }
   return false;

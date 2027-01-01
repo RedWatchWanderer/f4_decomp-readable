@@ -80,14 +80,14 @@ bool BSTSmallArrayHeapAllocatorCore::Reallocate(unsigned int auiMinNewSizeInItem
     if (!uiAllocSize)
         return Allocate(auiMinNewSizeInItems, auiElemSize, auiActualInternalBufferSize);
 
-    char* pOldBuffer = reinterpret_cast<char*>(&Buffer);
+    char* poldBuffer = reinterpret_cast<char*>(&Buffer);
     if (!uiUsingInternalBuffer)
-        pOldBuffer = static_cast<char*>(Buffer.pExternal);
+        poldBuffer = static_cast<char*>(Buffer.pExternal);
 
-    char* pNewBuffer;
+    char* pnewBuffer;
     if (auiMinNewSizeInItems * auiElemSize <= auiActualInternalBufferSize)
     {
-        pNewBuffer = reinterpret_cast<char*>(&Buffer);
+        pnewBuffer = reinterpret_cast<char*>(&Buffer);
         uiAllocSize = auiActualInternalBufferSize / auiElemSize;
         uiUsingInternalBuffer = 1;
     }
@@ -96,40 +96,40 @@ bool BSTSmallArrayHeapAllocatorCore::Reallocate(unsigned int auiMinNewSizeInItem
         unsigned int uiNewSize = (auiElemSize + 15) / auiElemSize;
         unsigned int uiMinSize = auiMinNewSizeInItems > uiNewSize ? auiMinNewSizeInItems : uiNewSize;
         uiNewSize = uiMinSize > uiAllocSize * 2 ? uiMinSize : uiAllocSize * 2;
-        pNewBuffer = static_cast<char*>(MemoryManager::Instance().Allocate(uiNewSize * auiElemSize, 0, false));
-        if (!pNewBuffer)
+        pnewBuffer = static_cast<char*>(MemoryManager::Instance().Allocate(uiNewSize * auiElemSize, 0, false));
+        if (!pnewBuffer)
             return false;
         uiAllocSize = uiNewSize;
         uiUsingInternalBuffer = 0;
     }
 
-    if (auiFrontCopyCount && pOldBuffer != pNewBuffer)
+    if (auiFrontCopyCount && poldBuffer != pnewBuffer)
     {
         unsigned int uiFrontBytes = auiElemSize * auiFrontCopyCount;
-        memmove_s(pNewBuffer, uiFrontBytes, pOldBuffer, uiFrontBytes);
+        memmove_s(pnewBuffer, uiFrontBytes, poldBuffer, uiFrontBytes);
     }
-    if (auiBackCopyCount && (pOldBuffer != pNewBuffer || auiShiftCount))
+    if (auiBackCopyCount && (poldBuffer != pnewBuffer || auiShiftCount))
     {
         unsigned int uiBackBytes = auiElemSize * auiBackCopyCount;
-        memmove_s(pNewBuffer + auiElemSize * (auiFrontCopyCount + auiShiftCount), uiBackBytes,
-                  pOldBuffer + auiElemSize * auiFrontCopyCount, uiBackBytes);
+        memmove_s(pnewBuffer + auiElemSize * (auiFrontCopyCount + auiShiftCount), uiBackBytes,
+                  poldBuffer + auiElemSize * auiFrontCopyCount, uiBackBytes);
     }
 
     // Q14: split the external-pointer update across both free/no-free paths with explicit returns
     char* pInternalBuffer = reinterpret_cast<char*>(&Buffer);
-    if (pOldBuffer != pInternalBuffer)
+    if (poldBuffer != pInternalBuffer)
     {
-        ourFree(pOldBuffer);
-        if (pNewBuffer != pInternalBuffer)
+        ourFree(poldBuffer);
+        if (pnewBuffer != pInternalBuffer)
         {
-            Buffer.pExternal = pNewBuffer;
+            Buffer.pExternal = pnewBuffer;
             return true;
         }
         return true;
     }
-    else if (pNewBuffer != pInternalBuffer)
+    else if (pnewBuffer != pInternalBuffer)
     {
-        Buffer.pExternal = pNewBuffer;
+        Buffer.pExternal = pnewBuffer;
         return true;
     }
     return true;
@@ -397,13 +397,13 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_ConstructItems_float(BSTSmallA
 // or -1 if the block could not grow.
 uint32_t BSTSmallArrayU32::Append(const uint32_t* aValue, uint32_t aiHowMany)
 {
-    uint32_t index = size;
+    uint32_t ipreviousSize = size;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> > functor(this);
-    if (!BSTArrayBase_SetAllocSize(this, functor, capacity & 0x7FFFFFFF, index + aiHowMany, sizeof(uint32_t)))
+    if (!BSTArrayBase_SetAllocSize(this, functor, capacity & 0x7FFFFFFF, ipreviousSize + aiHowMany, sizeof(uint32_t)))
         return (uint32_t)-1;
     BSTArray_float_BSTSmallArrayHeapAllocator_12_ConstructItems_float(this, size, aiHowMany, aValue);
     size += aiHowMany;
-    return index;
+    return ipreviousSize;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddN
 

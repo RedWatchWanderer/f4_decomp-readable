@@ -17,10 +17,10 @@ struct Texture
 
 void Texture::BSTextureArray_Texture_SetLODLevel(uint32_t auiIndex, uint32_t auiLODLevel)
 {
-    float f = (float)auiLODLevel;
-    if (f != pfLODLevel[auiIndex])
+    float flodLevel = (float)auiLODLevel;
+    if (flodLevel != pfLODLevel[auiIndex])
     {
-        pfLODLevel[auiIndex] = f;
+        pfLODLevel[auiIndex] = flodLevel;
         bDirty = true;
     }
 }

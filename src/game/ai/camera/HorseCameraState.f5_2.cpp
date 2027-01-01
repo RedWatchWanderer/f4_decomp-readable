@@ -138,9 +138,9 @@ void HorseCameraState::UpdateRotation()
         return;
     if (!BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hMount, spmount))
         return;
-    float fHeading = GetHeading(spmount);
+    float fmountHeading = GetHeading(spmount);
     if (Actor_GetDesiredSpeed(spmount) != 0.0f && Actor_QSupportsMountDirectControl(spmount)) {
-        float fdeltaHeading = fLastHorseHeading - fHeading;
+        float fdeltaHeading = fLastHorseHeading - fmountHeading;
         if (fdeltaHeading > kPi)
             fdeltaHeading = fmodf(fdeltaHeading - -kPi, kTwoPi) - kPi;
         else if (fdeltaHeading < -kPi)
@@ -153,7 +153,7 @@ void HorseCameraState::UpdateRotation()
             else if (fHeadingOffset < fMinAngle)
                 fHeadingOffset = fMinAngle;
         }
-        rotation.FromEulerAnglesXYZ(-fLookingAngle, 0.0f, fHeading + fHeadingOffset);
+        rotation.FromEulerAnglesXYZ(-fLookingAngle, 0.0f, fmountHeading + fHeadingOffset);
         if (fabsf(fHeadingOffset) > fHorseMaxAngleRadsC) {
             const float fMinAngle = -fHorseMaxAngleRadsC;
             if (fHeadingOffset > fHorseMaxAngleRadsC)
@@ -164,9 +164,9 @@ void HorseCameraState::UpdateRotation()
         } else {
             bAtMaxHorseAngle = false;
         }
-        fLastHorseHeading = fHeading;
+        fLastHorseHeading = fmountHeading;
     } else {
         BSWrap(fHeadingOffset, -kPi, kPi);
-        rotation.FromEulerAnglesXYZ(-fLookingAngle, 0.0f, fHeading + fHeadingOffset);
+        rotation.FromEulerAnglesXYZ(-fLookingAngle, 0.0f, fmountHeading + fHeadingOffset);
     }
 }

@@ -111,10 +111,10 @@ void BSBezierCurve::GetPositionAtDistance(float afDistance, NiPoint3& arPosition
     }
     else
     {
-        float fScaled = fNormalized * (float)(SamplesA.size - 1);
-        unsigned int uiSample = (unsigned int)fScaled;
+        float fparameter = fNormalized * (float)(SamplesA.size - 1);
+        unsigned int uiSample = (unsigned int)fparameter;
         arPosition = SamplesA[uiSample].Position +
-                     (fScaled - (float)uiSample) * (SamplesA[uiSample + 1].Position - SamplesA[uiSample].Position);
+                     (fparameter - (float)uiSample) * (SamplesA[uiSample + 1].Position - SamplesA[uiSample].Position);
     }
 }
 }   // namespace ns_BSBezierCurve_GetPositionAtDistance

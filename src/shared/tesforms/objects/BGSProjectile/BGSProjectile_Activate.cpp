@@ -236,17 +236,17 @@ extern Actor *TESObjectREFR_pPlayerRefr;
 bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
                              TESObjectREFR *apActionRef,
                              TESBoundObject *apObjecttoGet, int aiCount) {
-  Actor *actor =
+  Actor *pActionActor =
       apActionRef->cFormType == ACHR_ID ? static_cast<Actor *>(apActionRef) : 0;
   Projectile *pactivatedProjectile =
       apItemActivated->Methods().IsProjectile(apItemActivated);
-  bool handled = false;
-  if (actor && pactivatedProjectile) {
+  bool bresult = false;
+  if (pActionActor && pactivatedProjectile) {
     if (pactivatedProjectile->GetProjectileBase()->Data.IsSet(5) &&
         !pactivatedProjectile->IsSet(9)) {
-      if (pactivatedProjectile->Methods().TurnOff(pactivatedProjectile, actor, false)) {
-        handled = true;
-        if (actor == TESObjectREFR_pPlayerRefr) {
+      if (pactivatedProjectile->Methods().TurnOff(pactivatedProjectile, pActionActor, false)) {
+        bresult = true;
+        if (pActionActor == TESObjectREFR_pPlayerRefr) {
           PickRefStateChangedEvent event = {true, true};
           if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent =
@@ -268,12 +268,12 @@ bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
       NiPointer<TESObjectREFR> spobject =
           BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData).get();
       if (spobject) {
-        spobject->SetOwner(actor->pObjectReference);
-        handled = spobject->ActivateRef(apActionRef, apObjecttoGet, aiCount,
+        spobject->SetOwner(pActionActor->pObjectReference);
+        bresult = spobject->ActivateRef(apActionRef, apObjecttoGet, aiCount,
                                         false, false, false);
       }
       pactivatedProjectile->Kill();
     }
   }
-  return handled;
+  return bresult;
 }

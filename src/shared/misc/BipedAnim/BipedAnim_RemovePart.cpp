@@ -384,7 +384,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
                 bretarget3D = true;
             }
 
-            bool bHasCloth = apObj->spPartClone->GetExtraData(BSClothExtraData_ExtraDataStr) != 0;
+            bool refreshClothCache = apObj->spPartClone->GetExtraData(BSClothExtraData_ExtraDataStr) != 0;
             Actor* pActor = spactorRef.m_pObject
                 ? (spactorRef.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(spactorRef.m_pObject) : 0)
                 : 0;
@@ -431,13 +431,13 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
                         pParent = pFound->IsNode();
                         for (uint32_t i = 0; i < pParent->m_kChildren.m_usESize; ++i)
                         {
-                            NiAVObject* pChild = pParent->m_kChildren.m_pBase[i].m_pObject;
-                            if (pChild)
+                            NiAVObject* pchild = pParent->m_kChildren.m_pBase[i].m_pObject;
+                            if (pchild)
                             {
                                 if (!abQueue3DTasks)
-                                    RunBiped3DDetach(hActorRef, pChild, bretarget3D);
+                                    RunBiped3DDetach(hActorRef, pchild, bretarget3D);
                                 else
-                                    TaskQueueInterface_pInstance->QueueBiped3DDetach(hActorRef, pChild, bretarget3D);
+                                    TaskQueueInterface_pInstance->QueueBiped3DDetach(hActorRef, pchild, bretarget3D);
                             }
                         }
                     }
@@ -486,7 +486,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
             apObj->spPartClone.Clear();
             apObj->spObjectGraphManager.Clear();
 
-            if (bHasCloth && pActor && pActor->pCurrentProcess && pRoot)
+            if (refreshClothCache && pActor && pActor->pCurrentProcess && pRoot)
                 AIProcess_RefreshClothExtraDataCache(pActor->pCurrentProcess, *pActor);
         }
 

@@ -131,10 +131,10 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   if (apLoadGameBuffer->HasChange(7)) {
     unsigned formID = 0;
     apLoadGameBuffer->LoadFormID(formID);
-    TESBoundObject *object = dynamic_cast<TESBoundObject *>(TESForm_GetFormByNumericID(formID));
-    if (object != data.pObjectReference && object) {
+    TESBoundObject *pbaseobj = dynamic_cast<TESBoundObject *>(TESForm_GetFormByNumericID(formID));
+    if (pbaseobj != data.pObjectReference && pbaseobj) {
       Dispatch()->Set3D(this, 0, true);
-      Dispatch()->SetObjectReference(this, object);
+      Dispatch()->SetObjectReference(this, pbaseobj);
     }
   }
   bool bactor = AsActor() != 0;
@@ -148,10 +148,10 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(&frefScale, sizeof(frefScale), sizeof(frefScale));
     SetScale(frefScale);
   }
-  unsigned mask = bactor ? 0xa6061b40 : 0xa6021f40;
+  unsigned iextraFlags = bactor ? 0xa6061b40 : 0xa6021f40;
   if (apLoadGameBuffer->GetVersion() < 20)
-    mask &= ~0x100u;
-  if (apLoadGameBuffer->iChangeFlags & mask) {
+    iextraFlags &= ~0x100u;
+  if (apLoadGameBuffer->iChangeFlags & iextraFlags) {
     spExtraList->LoadGame(apLoadGameBuffer);
     ExtraReferenceHandles *handles = spExtraList->GetReferenceHandles();
     if (handles) {

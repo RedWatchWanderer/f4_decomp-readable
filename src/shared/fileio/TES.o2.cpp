@@ -770,22 +770,22 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead);
     {
         AutoLightLock guard(SchedProtect);
-        StreamRequest* pReq = BSResource_Streamer_TableFind_BSShaderData(this, apEntry);
-        if (pReq) {
-            pResult = pReq->pEntry;
-            arArgsResult = CArgsA[static_cast<uint32_t>(pReq - aRequests)];
-            pReq->pEntry = 0;
-            if (pReq == pLowest) {
-                pLowest = BSTIntrusiveRBTree_Iterate_BSShaderData(pReq);
+        StreamRequest* preq = BSResource_Streamer_TableFind_BSShaderData(this, apEntry);
+        if (preq) {
+            pResult = preq->pEntry;
+            arArgsResult = CArgsA[static_cast<uint32_t>(preq - aRequests)];
+            preq->pEntry = 0;
+            if (preq == pLowest) {
+                pLowest = BSTIntrusiveRBTree_Iterate_BSShaderData(preq);
             }
-            BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
-            StreamRequest** ppSlot = pReq->ppTableSlot;
+            BSTIntrusiveRBTree_Remove_BSShaderData(preq);
+            StreamRequest** ppSlot = preq->ppTableSlot;
             *ppSlot = pTombstone;
             StreamRequest* pOld = pdead;
-            pReq->ppTableSlot = 0;
+            preq->ppTableSlot = 0;
             --TableActive;
-            pdead = pReq;
-            pReq->pRight = pOld;
+            pdead = preq;
+            preq->pRight = pOld;
         }
     }
     BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pdead);
@@ -1811,15 +1811,15 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     TaggedRBNode* cx;
     TaggedRBNode* cp;
 
-    TaggedRBNode* left = node->pLeft;
+    TaggedRBNode* pleftChild = node->pLeft;
     TaggedRBNode* right = 0;
-    if (left == 0) {
+    if (pleftChild == 0) {
         cx = node->pRight;
         x = cx;
     } else {
         right = node->pRight;
         if (right == 0) {
-            cx = left;
+            cx = pleftChild;
             x = cx;
         } else {
             y = right;
@@ -1847,8 +1847,8 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             *rootPtr = cx;
         }
     } else {
-        left->SetParent(y);
-        y->pLeft = left;
+        pleftChild->SetParent(y);
+        y->pLeft = pleftChild;
         if (right == y) {
             cp = y;
             xParent = cp;
@@ -1873,9 +1873,9 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             *rootPtr = y;
         }
         y->SetParent(nodeParent);
-        bool yBlack = y->IsBlack();
+        bool boldsuccessorBlack = y->IsBlack();
         y->SetBlack(isBlack);
-        isBlack = yBlack;
+        isBlack = boldsuccessorBlack;
     }
 
     if (isBlack) {
@@ -1937,7 +1937,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(ModList* apNode);   
 void BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll(ModList* apList, void (*apDeallocateFn)(ModList*, void*), void* apArg)
 {
     while (apList->m_pkNext) {
-        ModList* pNext = apList->m_pkNext->m_pkNext;
+        ModList* pkSave = apList->m_pkNext->m_pkNext;
         apList->m_pkNext->m_pkNext = 0;
         if (apDeallocateFn) {
             apDeallocateFn(apList->m_pkNext, apArg);
@@ -1948,7 +1948,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll(ModList* apList
                 Free(pNode);
             }
         }
-        apList->m_pkNext = pNext;
+        apList->m_pkNext = pkSave;
     }
     ImageSpaceModifierInstance* p = apList->m_item.m_pObject;
     if (p) {
@@ -2687,24 +2687,24 @@ struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSTTupleTESActorBaseUshortArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_TESActorBase
 
@@ -2716,12 +2716,12 @@ extern "C" __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 bool BGSSaveLoadGame::SetThreadAllowChanges(bool enable)
 {
     uint8_t v = (uint8_t)BGSSaveLoadGame_iThreadSpecificFlags;
-    bool wasClear = (v & 1) == 0;
+    bool bret = (v & 1) == 0;
     if (!enable)
         BGSSaveLoadGame_iThreadSpecificFlags |= 1u;
     else
         BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
-    return wasClear;
+    return bret;
 }
 
 
@@ -2854,10 +2854,10 @@ void BSResource_Streamer::BSResource_Streamer_TableInsert_BSShaderData(BSResourc
 {
     uint32_t index = static_cast<uint32_t>((apReq->pEntry >> 4) & 0x3fff);
     uint32_t found = 0x4000;
-    uint32_t tries = 0x4000;
+    uint32_t count = 0x4000;
     do
     {
-        if (tries == 0)
+        if (count == 0)
         {
             break;
         }
@@ -2867,7 +2867,7 @@ void BSResource_Streamer::BSResource_Streamer_TableInsert_BSShaderData(BSResourc
             found = index;
         }
         index = (index * 5 + 1) & 0x3fff;
-        --tries;
+        --count;
     } while (found == 0x4000);
     BSResource_StreamerTraits_StreamRequest** slot = &pTableA[found];
     apReq->ppTableSlot = slot;

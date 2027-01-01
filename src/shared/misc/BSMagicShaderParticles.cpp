@@ -503,7 +503,7 @@ void BSMagicShaderParticles::Remove()
         NodeBase* value9 = (NodeBase *)(spParticlesRoot_m_pObject->m_pkParent);
         if (spParticlesRoot_m_pObject->m_pkParent != 0)
         {
-            NiNode* value3 = spParticlesRoot_m_pObject->m_pkParent;
+            NiNode* pparent = spParticlesRoot_m_pObject->m_pkParent;
             BSXFlags* result2 = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
             result2->m_iValue &= -0x401;
             BSFadeNode* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
@@ -511,7 +511,7 @@ void BSMagicShaderParticles::Remove()
             {
                 _InterlockedIncrement((long*)&result3->m_uiRefCount);
             }
-            value3->DetachChild(spParticlesRoot_m_pObject);
+            pparent->DetachChild(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 result3->m_uFlags &= -0x40000001;
@@ -522,7 +522,7 @@ void BSMagicShaderParticles::Remove()
                     result3->DeleteThis();
                 }
             }
-            value9 = (NodeBase *)(value3);
+            value9 = (NodeBase *)(pparent);
         }
     }
     if (spParticlesRoot_m_pObject != 0)
@@ -639,12 +639,12 @@ struct TriShape
 BuiltGeometry* TriShape::CreatePositionData()
 {
     uint32_t uinumverts = VertexCount;
-    uint32_t indexCount = TriangleCount * 3;
+    uint32_t uinumindices = TriangleCount * 3;
     if (pRendererData)
     {
         TriShapeDataAccess* pdata = BSGraphics_Utility_GetTriShapeDataAccess(true);
-        char* vertexData = pdata->pData;
-        char* indexData = pdata->pQuery ? vertexData + pdata->uiVBSize : pdata->pIndices;
+        char* pvdata = pdata->pData;
+        char* indexData = pdata->pQuery ? pvdata + pdata->uiVBSize : pdata->pIndices;
         VertexDescInfo vertexDescInfo;
         vertexDescInfo.VertexSize = (uint32_t)((vertexDesc << 2) & 0x3C);
         vertexDescInfo.PositionOffset = (uint32_t)((vertexDesc >> 2) & 0x3C);
@@ -654,9 +654,9 @@ BuiltGeometry* TriShape::CreatePositionData()
         {
             vertexDescInfo.SkinDataOffset = (uint32_t)((vertexDesc >> 26) & 0x3C);
         }
-        BuiltGeometry* geometry = BSPositionData_CreateFromVertexIndexData(vertexData, indexData, uinumverts, indexCount, &vertexDescInfo, hasSkinData);
+        BuiltGeometry* ppd = BSPositionData_CreateFromVertexIndexData(pvdata, indexData, uinumverts, uinumindices, &vertexDescInfo, hasSkinData);
         BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, pdata);
-        return geometry;
+        return ppd;
     }
     return 0;
 }
@@ -837,8 +837,8 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
 
         for (auto it = apEmitters.begin(), end = apEmitters.end(); it != end; ++it)
         {
-            NiPSysMeshEmitter* emitter = *it;
-            emitter->AddGeometryEmitter(apObject->IsTriShape());
+            NiPSysMeshEmitter* pemitter = *it;
+            pemitter->AddGeometryEmitter(apObject->IsTriShape());
         }
     }
     else if (apObject->IsNode() && apObject->m_kName.pData != MSParticleRootName.pData)
@@ -846,9 +846,9 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
         NiNode* node = static_cast<NiNode*>(apObject);
         for (unsigned int i = 0; i < node->m_kChildren.m_usSize; ++i)
         {
-            NiAVObject* child = node->m_kChildren.m_pBase[i].m_pObject;
-            if (child)
-                SetupMSTarget(child, apEmitters, apFilter);
+            NiAVObject* pchild = node->m_kChildren.m_pBase[i].m_pObject;
+            if (pchild)
+                SetupMSTarget(pchild, apEmitters, apFilter);
         }
     }
 }
@@ -1529,11 +1529,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(RefArray* array, NiExtraData* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData
 
@@ -1694,26 +1694,26 @@ public:
 // Resets the counter on every object under object; stops once a call returns 1.
 int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* apAVObject, VisitContext* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject)
     {
         if (apAVObject->IsParticleSystem())
             apAVObject->IsParticleSystem()->counter = 0;
 
-        NiNode* node = apAVObject->IsNode();
-        if (node)
+        NiNode* pnode = apAVObject->IsNode();
+        if (pnode)
         {
-            unsigned int icount = node->children.firstFree;
+            unsigned int icount = pnode->children.firstFree;
             for (unsigned int i = 0; i < icount; ++i)
             {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children.entries[i];
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(child, visitor);
+                NiAVObject* child = pnode->children.entries[i];
+                econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229
 
@@ -1733,11 +1733,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
                 }
             }
@@ -1951,15 +1951,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1401cddf0  bscore/BSTArray.inl:731

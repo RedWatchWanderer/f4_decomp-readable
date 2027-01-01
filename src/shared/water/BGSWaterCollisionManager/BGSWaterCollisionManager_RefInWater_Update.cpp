@@ -224,17 +224,17 @@ bool RefInWater::Update(float afDeltaTime, float afWaterHeight,
         ref->pLoadedData->fRelevantWaterHeight = height;
       if (ref->pLoadedData)
         ref->pLoadedData->pCurrentWaterType = apWaterType;
-      if (Actor *actor = ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0) {
-        bhkCharacterController *controller = actor->GetCharController();
+      if (Actor *pactor = ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0) {
+        bhkCharacterController *controller = pactor->GetCharController();
         if (controller && hknpCharacterContext_getState(&controller->Context) == hknpCharacterState::HK_CHARACTER_USER_STATE_0)
           controller->SetWaterHeight(ref->GetRelevantWaterHeight());
       }
     }
     bhkWorld *physics =
         ref->pParentCell ? ref->pParentCell->GetHavokWorld() : 0;
-    hknpBSWorld *world = physics ? physics->spWorldNP : 0;
+    hknpBSWorld *pphysicsWorld = physics ? physics->spWorldNP : 0;
     for (unsigned i = 0; i < BodyIdA.iSize; ++i) {
-      if (world && !world->isBodyValid(BodyIdA[i])) {
+      if (pphysicsWorld && !pphysicsWorld->isBodyValid(BodyIdA[i])) {
         const hknpBodyId &id = BodyIdA[i];
         BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(arBodyToRemoveSet.kernel, id, id);
       } else if (ref->ProcessInWater(BodyIdA[i], afWaterHeight, afDeltaTime)) {

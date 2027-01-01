@@ -337,11 +337,11 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
     uint32_t kind = (technique >> 8) & 0x3f;
     uint32_t uivsid = BSLightingShaderMacros_GetVertexShaderID(technique);
     uint32_t uipsid = BSLightingShaderMacros_GetPixelShaderID(technique);
-    bool ready = BSShader_BeginTechnique(pass, uivsid, 0, 0, uipsid);
-    if (ready) {
+    bool bok = BSShader_BeginTechnique(pass, uivsid, 0, 0, uipsid);
+    if (bok) {
         pass->uiCurrentTechniqueID = technique;
         ConstantGroup* pperTechniqueVS = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
-        ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+        ConstantGroup* pperTechniquePS = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
         WITH_STATE(SetFilterMode(0, 3))
         WITH_STATE(SetFilterMode(1, 3))
         WITH_STATE(SetFilterMode(2, 3))
@@ -389,27 +389,27 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
         if ((technique & 0xa0) && kind != 12) {
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 12, BSShaderManager_St_uiPipboyScreenTarget, 0);
             uint8_t slot = BSShader_pCurrentPixelShader->extraSlot;
-            float* target = slot != 0xff ? pixelGroup->pData + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
-            memcpy_s(target, 16, BSShaderManager_St_MenuScreenBlendParams_r, 16);
+            float* pfblend = slot != 0xff ? pperTechniquePS->pData + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+            memcpy_s(pfblend, 16, BSShaderManager_St_MenuScreenBlendParams_r, 16);
         }
         BSGraphics_CheckCurrentThread();
         if (pperTechniqueVS->pBuffer)
             BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pperTechniqueVS->pBuffer, 0);
-        if (pixelGroup->pBuffer)
-            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pixelGroup->pBuffer, 0);
+        if (pperTechniquePS->pBuffer)
+            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pperTechniquePS->pBuffer, 0);
         BSGraphics_CheckCurrentThread();
         RenderState& state = *(BSGraphics_pCurContext ? &BSGraphics_pCurContext->state : &BSGraphics_pDefaultContext->state);
         if (pperTechniqueVS->pBuffer != state.vertexBuffers[0]) {
             BSGraphics_pContext->ops->vertexBuffer(BSGraphics_pContext, 0, 1, pperTechniqueVS);
             state.vertexBuffers[0] = pperTechniqueVS->pBuffer;
         }
-        if (pixelGroup->pBuffer != state.pixelBuffers[0]) {
-            BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, pixelGroup);
-            state.pixelBuffers[0] = pixelGroup->pBuffer;
+        if (pperTechniquePS->pBuffer != state.pixelBuffers[0]) {
+            BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, pperTechniquePS);
+            state.pixelBuffers[0] = pperTechniquePS->pBuffer;
         }
     }
     WITH_STATE(SetRasterMode(2))
-    return ready;
+    return bok;
 }
 }   // namespace ns_BSLightingShader_SetupTechnique
 #pragma pop_macro("WITH_STATE")
@@ -1452,11 +1452,11 @@ void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *apPerGeome
     const int limit = aiNumPointLights < 6 ? aiNumPointLights : 6;
     ppointlightcolor[0].w = float(aiNumPointLights);
     for (int i = 0; i < limit; ++i) {
-        const BSLight *light = apPass->ppSceneLights[i + 1];
-        const NiLight *shape = light->spLight;
+        const BSLight *pbslight = apPass->ppSceneLights[i + 1];
+        const NiLight *shape = pbslight->spLight;
         LightVector linear = {powf(shape->m_kDiff.x, 2.2f), powf(shape->m_kDiff.y, 2.2f),
                               powf(shape->m_kDiff.z, 2.2f)};
-        const float intensity = shape->m_fDimmer * light->fLODDimmer;
+        const float intensity = shape->m_fDimmer * pbslight->fLODDimmer;
         linear.x *= intensity;
         linear.y *= intensity;
         linear.z *= intensity;
@@ -1614,7 +1614,7 @@ void BSLightingShader::GeometrySetupConstantEmit(
 {
     const unsigned int emitColorConstant = 7; // src: reasoned, emissive color constant index
     const uint8_t offset = BSShader_pCurrentPixelShader->constantOffsets[emitColorConstant];
-    NiColor* destination = offset != UINT8_MAX
+    NiColor* emit = offset != UINT8_MAX
         ? reinterpret_cast<NiColor*>(apPerGeometryPS->pData + offset)
         : &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 
@@ -1628,7 +1628,7 @@ void BSLightingShader::GeometrySetupConstantEmit(
     color.r = powf(color.r, 2.2f);
     color.g = powf(color.g, 2.2f);
     color.b = powf(source.b * scale, 2.2f);
-    *destination = color;
+    *emit = color;
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantEmit
 

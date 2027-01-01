@@ -338,9 +338,9 @@ bool TESObjectREFR_Util::ExistInSameSpace(const TESObjectREFR* apRef1, const TES
 {
     TESObjectCELL* pCell1 = apRef1->GetParentCell();
     TESObjectCELL* pc2 = apRef2->GetParentCell();
-    bool bResult;
+    bool bresult;
     if ((pCell1 && pCell1->IsInterior()) || (pc2 && pc2->IsInterior()))
-        bResult = pCell1 == pc2;
+        bresult = pCell1 == pc2;
     else
     {
         TESWorldSpace* pws1 = pCell1 ? pCell1->GetWorldSpace() : apRef1->GetWorldspace();
@@ -356,15 +356,15 @@ bool TESObjectREFR_Util::ExistInSameSpace(const TESObjectREFR* apRef1, const TES
                 premap = pws2->GetParentWorld(TESWorldSpace::PU_LAND);
                 if (premap)
                     pws2 = premap;
-                bResult = pws1 == pws2;
+                bresult = pws1 == pws2;
             }
             else
-                bResult = false;
+                bresult = false;
         }
         else
-            bResult = true;
+            bresult = true;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_TESObjectREFR_Util_ExistInSameSpace
 #pragma pop_macro("F4_V")
@@ -993,41 +993,41 @@ void     TESWorldSpace_RemovePersistentRef(void* owner, TESObjectREFR* ref);
 
 TESObjectREFR* TESObjectREFR::CreateDuplicateForm(void* unused, void* apCopyMap)
 {
-    ExtraTeleport* teleport = dynamic_cast<ExtraTeleport*>(spExtraList->GetByType(0x2b));
-    if (teleport)
-        spExtraList->Remove(teleport);
-    ExtraEnableStateParent* enableParent = dynamic_cast<ExtraEnableStateParent*>(spExtraList->GetByType(0x36));
-    if (enableParent)
-        spExtraList->Remove(enableParent);
-    ExtraRandomTeleportMarker* randomTeleport = dynamic_cast<ExtraRandomTeleportMarker*>(spExtraList->GetByType(0x3a));
-    if (randomTeleport)
-        spExtraList->Remove(randomTeleport);
-    ExtraLinkedRef* linkedRef = dynamic_cast<ExtraLinkedRef*>(spExtraList->GetByType(0x50));
-    if (linkedRef)
-        spExtraList->Remove(linkedRef);
-    ExtraActivateRef* activateRef = dynamic_cast<ExtraActivateRef*>(spExtraList->GetByType(0x50));
-    if (activateRef)
-        spExtraList->Remove(activateRef);
-    ExtraMultiBoundRef* multiBound = dynamic_cast<ExtraMultiBoundRef*>(spExtraList->GetByType(0x60));
-    if (multiBound)
-        spExtraList->Remove(multiBound);
+    ExtraTeleport* ptelextra = dynamic_cast<ExtraTeleport*>(spExtraList->GetByType(0x2b));
+    if (ptelextra)
+        spExtraList->Remove(ptelextra);
+    ExtraEnableStateParent* penableextra = dynamic_cast<ExtraEnableStateParent*>(spExtraList->GetByType(0x36));
+    if (penableextra)
+        spExtraList->Remove(penableextra);
+    ExtraRandomTeleportMarker* ptelmarkerextra = dynamic_cast<ExtraRandomTeleportMarker*>(spExtraList->GetByType(0x3a));
+    if (ptelmarkerextra)
+        spExtraList->Remove(ptelmarkerextra);
+    ExtraLinkedRef* plinkedrefextra = dynamic_cast<ExtraLinkedRef*>(spExtraList->GetByType(0x50));
+    if (plinkedrefextra)
+        spExtraList->Remove(plinkedrefextra);
+    ExtraActivateRef* pactivaterefextra = dynamic_cast<ExtraActivateRef*>(spExtraList->GetByType(0x50));
+    if (pactivaterefextra)
+        spExtraList->Remove(pactivaterefextra);
+    ExtraMultiBoundRef* pmultiboundrefrextra = dynamic_cast<ExtraMultiBoundRef*>(spExtraList->GetByType(0x60));
+    if (pmultiboundrefrextra)
+        spExtraList->Remove(pmultiboundrefrextra);
 
     TESForm* object = pParentCell;
     SetObjectReference(0);
     TESObjectREFR* pdupref = dynamic_cast<TESObjectREFR*>(TESForm_CreateDuplicateForm(this, 0, apCopyMap));
 
-    if (teleport)
-        spExtraList->Add(teleport);
-    if (enableParent)
-        spExtraList->Add(enableParent);
-    if (randomTeleport)
-        spExtraList->Add(randomTeleport);
-    if (linkedRef)
-        spExtraList->Add(linkedRef);
-    if (activateRef)
-        spExtraList->Add(activateRef);
-    if (multiBound)
-        spExtraList->Add(multiBound);
+    if (ptelextra)
+        spExtraList->Add(ptelextra);
+    if (penableextra)
+        spExtraList->Add(penableextra);
+    if (ptelmarkerextra)
+        spExtraList->Add(ptelmarkerextra);
+    if (plinkedrefextra)
+        spExtraList->Add(plinkedrefextra);
+    if (pactivaterefextra)
+        spExtraList->Add(pactivaterefextra);
+    if (pmultiboundrefrextra)
+        spExtraList->Add(pmultiboundrefrextra);
 
     SetObjectReference(object);
     pdupref->Unk136(0, true);
@@ -1606,9 +1606,9 @@ struct TESObjectREFR { uint8_t unk00[0x100]; ExtraDataList* spExtraList; };
 bool TESObjectREFR_IsTalking(const TESObjectREFR* self)
 {
     Info* psayextra = (Info*)GetSayToTopicInfoExtraData(self->spExtraList);
-    bool r = false;
-    if (psayextra) r = !psayextra->bVoiceDone;
-    return r;
+    bool bdone = false;
+    if (psayextra) bdone = !psayextra->bVoiceDone;
+    return bdone;
 }
 }   // namespace ns_TESObjectREFR_IsTalking
 
@@ -2175,25 +2175,25 @@ extern PlayerCharacter* pPlayer_2;   // the player
 // src: PC_PDB_2019 0x1403ee9f0
 TESTopicInfo* TESObjectREFR::GetTopicInfoForPlayerGreeting()
 {
-    TESTopicInfo* pInfo = 0;
+    TESTopicInfo* aptopicinfo = 0;
     GreetingOverride* pbranch = GetGreetingOverride();
     if (!pbranch)
     {
         TESTopicInfo* pgreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_GREETING, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
         TESTopicInfo* pplayergreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_GREETING, reinterpret_cast<TESObjectREFR*>(pPlayer_2), this, 0, 0, 0);
         if (pgreetinfo && (!pplayergreetinfo || pplayergreetinfo->pParentTopic->pOwnerQuest->ucPriority <= pgreetinfo->pParentTopic->pOwnerQuest->ucPriority))
-            pInfo = pgreetinfo;
+            aptopicinfo = pgreetinfo;
         else
-            pInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_HELLO, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
+            aptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_HELLO, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
     }
     else
     {
-        TESTopic* pTopic = pbranch->pStartingTopic;
+        TESTopic* ptopic = pbranch->pStartingTopic;
         bool bDispositionFailure = false;
-        if (pTopic)
-            pInfo = pTopic->GetMatchingInfo(bDispositionFailure, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), false, 0, 0, 0);
+        if (ptopic)
+            aptopicinfo = ptopic->GetMatchingInfo(bDispositionFailure, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), false, 0, 0, 0);
     }
-    return pInfo;
+    return aptopicinfo;
 }
 }   // namespace ns_TESObjectREFR_GetTopicInfoForPlayerGreeting
 
@@ -2220,11 +2220,11 @@ extern "C" void TESObjectREFR_SayToCallBack(void* apRef, bool abSucceeded)
     if (pref == nullptr) {
         return;
     }
-    void* c = ExtraDataList_GetSayToExtra(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pref) + 0x100));
-    if (c == nullptr) {
+    void* psayextra = ExtraDataList_GetSayToExtra(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pref) + 0x100));
+    if (psayextra == nullptr) {
         return;
     }
-    Cls* p = static_cast<Cls*>(c);
+    Cls* p = static_cast<Cls*>(psayextra);
     if (abSucceeded != 0) {
         p->b51 = 1;
     } else {
@@ -2546,7 +2546,7 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGree
         {
             DialogueItem voice;
             DialogueItem_ctor(&voice);
-            bool queued = TESTopic_InitDialogueItem(topic, voice, actor, pPlayer_2, 0, 0, 0);
+            bool bhasVoice = TESTopic_InitDialogueItem(topic, voice, actor, pPlayer_2, 0, 0, 0);
             actor->m_uFlags |= 0x80;
             actor->hDialogueItemTarget = hPlayer_2;
             if (actor->subobject.unk120() == 0 && AIProcess_GetGreetingFlag(actor->pCurrentProcess))
@@ -2554,7 +2554,7 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGree
                 Actor_EndInterruptPackage(actor, false);
                 AIProcess_CreateFollownoEscort(actor->pCurrentProcess, actor, true, false);
             }
-            if (queued)
+            if (bhasVoice)
             {
                 AIProcess_ProcessGreet_TESTopic(actor->pCurrentProcess, actor, topic, voice.pInfo, apGreetTopic, true, true, false);
                 DialogueItem_FirstResponse(&voice);
@@ -3076,26 +3076,26 @@ void TESObjectREFR::ResetAnimation() throw() {
     replaced = true;
   }
   object.Set(Get3D());
-  NiControllerManager *manager = NiControllerManager_GetNiControllerManager(object.m_pObject);
-  if (manager) {
-    for (unsigned i = 0; i < manager->m_kSequenceArray_m_usSize; ++i) {
-      NiControllerSequence *sequence = manager->m_kSequenceArray_m_pBase[i];
-      if (sequence && sequence->m_eState)
-        BGSOpenCloseForm_HandleAnimEndHavok(this, sequence);
+  NiControllerManager *pmanager = NiControllerManager_GetNiControllerManager(object.m_pObject);
+  if (pmanager) {
+    for (unsigned i = 0; i < pmanager->m_kSequenceArray_m_usSize; ++i) {
+      NiControllerSequence *pseq = pmanager->m_kSequenceArray_m_pBase[i];
+      if (pseq && pseq->m_eState)
+        BGSOpenCloseForm_HandleAnimEndHavok(this, pseq);
     }
-    manager->DeactivateAll();
-    manager->m_uFlags |= 8;
-    NiControllerSequence *pfirstSeq = manager->m_kSequenceArray_m_pBase[0];
+    pmanager->DeactivateAll();
+    pmanager->m_uFlags |= 8;
+    NiControllerSequence *pfirstSeq = pmanager->m_kSequenceArray_m_pBase[0];
     if (pfirstSeq)
       pfirstSeq->Reset(object.m_pObject, false);
-    manager->DeactivateAll();
-    manager->m_uFlags &= ~8;
+    pmanager->DeactivateAll();
+    pmanager->m_uFlags &= ~8;
     NiControllerSequence *idle =
-        NiControllerManager_GetSequenceByName(manager, BSFixedString(animGroupInfo));
+        NiControllerManager_GetSequenceByName(pmanager, BSFixedString(animGroupInfo));
     NiControllerSequence *specialIdle =
-        NiControllerManager_GetSequenceByName(manager, BSFixedString(animGroupInfo_2_pName));
+        NiControllerManager_GetSequenceByName(pmanager, BSFixedString(animGroupInfo_2_pName));
     if (idle || specialIdle) {
-      manager->m_uFlags |= 8;
+      pmanager->m_uFlags |= 8;
       if (idle)
         idle->Reset(object.m_pObject, true);
       if (specialIdle)
@@ -3434,29 +3434,29 @@ inline int GetProjectileFlags(const TESForm* form)
 // category code; anything else (or no form) gives kCategory_None.
 int GetProjectileSourceCategory(const TESForm* apObject)
 {
-    int category = kCategory_None;
+    int etype = kCategory_None;
     if (apObject) {
         switch (apObject->cFormType) {
         case kFormType_NPC:
-            category = kCategory_Actor;
+            etype = kCategory_Actor;
             break;
         case kFormType_PROJ:
             switch (GetProjectileFlags(apObject) & kProjectileType_Mask) {
-            case kProjectileType_Missile: category = kCategory_Missile; break;
-            case kProjectileType_Lobber: category = kCategory_Lobber; break;
-            case kProjectileType_Beam: category = kCategory_Beam; break;
-            case kProjectileType_Flame: category = kCategory_Flame; break;
-            case kProjectileType_Cone: category = kCategory_Cone; break;
-            case kProjectileType_Barrier: category = kCategory_Barrier; break;
-            case kProjectileType_Arrow: category = kCategory_Arrow; break;
+            case kProjectileType_Missile: etype = kCategory_Missile; break;
+            case kProjectileType_Lobber: etype = kCategory_Lobber; break;
+            case kProjectileType_Beam: etype = kCategory_Beam; break;
+            case kProjectileType_Flame: etype = kCategory_Flame; break;
+            case kProjectileType_Cone: etype = kCategory_Cone; break;
+            case kProjectileType_Barrier: etype = kCategory_Barrier; break;
+            case kProjectileType_Arrow: etype = kCategory_Arrow; break;
             }
             break;
         case kFormType_HAZD:
-            category = kCategory_Hazard;
+            etype = kCategory_Hazard;
             break;
         }
     }
-    return category;
+    return etype;
 }
 }   // namespace ns_TESObjectREFR_GetRefSavedFormTypeForBaseObject
 
@@ -5301,18 +5301,18 @@ public:
 
 bool TESObjectREFR::GetCanHaveOwner() const
 {
-    bool result = true;
+    bool bret = true;
     TESBoundObject* base = GetObjectReference();
     switch (base->GetFormType()) {
     case TESForm1403f4bb0::kTXST:
     case TESForm1403f4bb0::kTREE:
-        result = false;
+        bret = false;
         break;
     case TESForm1403f4bb0::kDOOR:
-        result = !static_cast<TESObjectDOOR*>(base)->IsRandomDoor();
+        bret = !static_cast<TESObjectDOOR*>(base)->IsRandomDoor();
         break;
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_TESObjectREFR_GetCanHaveOwner
 
@@ -5699,18 +5699,18 @@ void TESWorldSpace_RemovePersistentRef(TESWorldSpace* world, TESObjectREFR* refe
 
 void TESObjectREFR::SetRefPersists(bool abVal)
 {
-    const TESObjectCELL* cell = GetSaveParentCell();
+    const TESObjectCELL* pcell = GetSaveParentCell();
     TESForm_SetPersistentFlag(this, abVal);
     if (abVal)
     {
-        if (cell && !cell->IsInterior() && !TESObjectCELL_GetPersistentCell(cell))
+        if (pcell && !pcell->IsInterior() && !TESObjectCELL_GetPersistentCell(pcell))
         {
-            return TESWorldSpace_AddPersistentRef(cell->GetWorldSpace(), this);
+            return TESWorldSpace_AddPersistentRef(pcell->GetWorldSpace(), this);
         }
     }
-    else if (cell && TESObjectCELL_GetPersistentCell(cell))
+    else if (pcell && TESObjectCELL_GetPersistentCell(pcell))
     {
-        TESWorldSpace_RemovePersistentRef(cell->GetWorldSpace(), this);
+        TESWorldSpace_RemovePersistentRef(pcell->GetWorldSpace(), this);
         SetAltered(true);
     }
 }
@@ -7105,24 +7105,24 @@ bool CheckTimeControllers(NiTimeController* apCont, bool abExcludeManagerControl
 // src: PC_PDB_2019 0x1403f59c0
 bool TESObjectREFR::HasTimeControllers(NiAVObject* ap3D, bool abExcludeManagerControlled)
 {
-    bool bResult = false;   // src: reasoned (result flag, disasm 0x1403f59c0)
+    bool bretval = false;   // src: reasoned (result flag, disasm 0x1403f59c0)
     if (ap3D)
     {
         if (CheckTimeControllers(ap3D->GetControllers(), abExcludeManagerControlled))
-            bResult = true;
+            bretval = true;
         else if (NiObject::IsExactKindOf(&NiBillboardNode_ms_RTTI, ap3D))   // Q14: if / else-if form gives the game's cmove
-            bResult = true;
-        BSGeometry* pGeom = ap3D->IsGeometry();   // src: reasoned (IsGeometry result, disasm 0x1403f59c0)
-        if (!bResult)
+            bretval = true;
+        BSGeometry* pgeom = ap3D->IsGeometry();   // src: reasoned (IsGeometry result, disasm 0x1403f59c0)
+        if (!bretval)
         {
-            if (pGeom)
+            if (pgeom)
             {
-                if (pGeom->spProperties[1])
-                    bResult = CheckTimeControllers(pGeom->spProperties[1]->GetControllers(), abExcludeManagerControlled);
-                if (!bResult && pGeom->spProperties[0])
-                    bResult = CheckTimeControllers(pGeom->spProperties[0]->GetControllers(), abExcludeManagerControlled);
+                if (pgeom->spProperties[1])
+                    bretval = CheckTimeControllers(pgeom->spProperties[1]->GetControllers(), abExcludeManagerControlled);
+                if (!bretval && pgeom->spProperties[0])
+                    bretval = CheckTimeControllers(pgeom->spProperties[0]->GetControllers(), abExcludeManagerControlled);
             }
-            if (!bResult)
+            if (!bretval)
             {
                 NiNode* pnode = ap3D->IsNode();   // src: reasoned (IsNode result, disasm 0x1403f59c0)
                 if (pnode)
@@ -7132,7 +7132,7 @@ bool TESObjectREFR::HasTimeControllers(NiAVObject* ap3D, bool abExcludeManagerCo
                     {
                         if (HasTimeControllers(pnode->m_kChildren.GetAt(i), false))
                         {
-                            bResult = true;   // Q14: set-and-break (not return true) gives the game's register for bResult
+                            bretval = true;   // Q14: set-and-break (not return true) gives the game's register for bretval
                             break;
                         }
                     }
@@ -7140,7 +7140,7 @@ bool TESObjectREFR::HasTimeControllers(NiAVObject* ap3D, bool abExcludeManagerCo
             }
         }
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_TESObjectREFR_HasTimeControllers
 
@@ -7221,13 +7221,13 @@ bool TESObjectREFR::IsHavokStillActive(NiAVObject* ap3D)
         }
         else
         {
-            NiNode* pNode = ap3D->IsNode2();
-            if (pNode)
+            NiNode* pnode = ap3D->IsNode2();
+            if (pnode)
             {
-                unsigned int icount = pNode->m_kChildren.m_usSize;
+                unsigned int icount = pnode->m_kChildren.m_usSize;
                 for (unsigned int i = 0; i < icount; ++i)
                 {
-                    if (IsHavokStillActive(pNode->m_kChildren.m_pBase[i].m_pObject))
+                    if (IsHavokStillActive(pnode->m_kChildren.m_pBase[i].m_pObject))
                     {
                         bActive = true;
                         break;
@@ -7503,16 +7503,16 @@ void TESObjectREFR_HavokActivateCallback(const uint32_t* ap3D)
         TESObjectREFR* actor = reference->cFormType == ACHR_ID ? reference : 0;
         if (!actor && reference->pParentCell)
         {
-            ReferenceTarget* target = reference->Get3D();
+            ReferenceTarget* p3D = reference->Get3D();
             NiNode* attachments = TESObjectCELL_Get3D(reference->pParentCell);
             AttachedController* controller = 0;
             if (attachments && 4 < attachments->m_kChildren_m_usSize)
             {
                 controller = attachments->m_kChildren_m_pBase[4];
             }
-            if (target && controller)
+            if (p3D && controller)
             {
-                controller->SetTarget(target, true);
+                controller->SetTarget(p3D, true);
             }
         }
         reference->handle.DecrementReference();
@@ -8044,9 +8044,9 @@ bool TESObjectREFR_RemoveMasterParticleAddonNodes(Node* apNode)
         NiObject* child = apNode->m_kChildren_m_pBase[n];
         if (child)
         {
-            Node* sub = child->IsNode();
-            if (sub)
-                baddonAdded |= TESObjectREFR_RemoveMasterParticleAddonNodes(sub);
+            Node* pnode = child->IsNode();
+            if (pnode)
+                baddonAdded |= TESObjectREFR_RemoveMasterParticleAddonNodes(pnode);
         }
     }
     return baddonAdded;
@@ -8160,15 +8160,15 @@ bool TESObjectREFR::RemoveAddonNodes(NiNode* apNode)
     if (IsKindOf(apNode->GetRTTI(), &BSValueNode_ms_RTTI))
     {
         bhkWorld::RemoveObjects(apNode, true, true);
-        BGSAddonNode* pAddon = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(static_cast<BSValueNode*>(apNode)->uiValue);
-        if (pAddon)
+        BGSAddonNode* paddonNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(static_cast<BSValueNode*>(apNode)->uiValue);
+        if (paddonNode)
         {
-            if (pAddon->pSound)
+            if (paddonNode->pSound)
             {
                 StopAddonSoundVisitor kVisitor = {};
                 BSVisit_TraverseScenegraphAVObjects_lambda_6ff0289a(apNode, kVisitor);
             }
-            if (pAddon->strModel.QLength() && apNode->m_kChildren_m_usESize != 0)
+            if (paddonNode->strModel.QLength() && apNode->m_kChildren_m_usESize != 0)
             {
                 TaskQueueInterface_pInstance->QueueNodeRemoveAllChildren(apNode);
                 bRemoved = true;
@@ -8584,13 +8584,13 @@ void TESObjectREFR::ShowDefaultOffAddonLights(NiNode *apNode, bool abShow, bool 
   if (apNode->IsKindOf(&BSValueNode_ms_RTTI)) {
     BGSAddonNode *paddonNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(static_cast<BSValueNode *>(apNode)->iValue);
     if (paddonNode) {
-      TESObjectLIGH *pLight = paddonNode->pLight;
-      if (pLight && pLight->IsOffByDefault() && !pLight->cModel.QLength()) {
+      TESObjectLIGH *plightForm = paddonNode->pLight;
+      if (plightForm && plightForm->IsOffByDefault() && !plightForm->cModel.QLength()) {
         NiLight *ptestLight = 0;
         if (abShow) {
           BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(apNode, FindLightFunctor(&ptestLight));
           if (!ptestLight) {
-            pLight->GenDynamic(0, apNode, true, true, false, 0, 0.0f, abForceShadowsOff);
+            plightForm->GenDynamic(0, apNode, true, true, false, 0, 0.0f, abForceShadowsOff);
             BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(apNode, EnableLightFunctor());
           }
         } else {
@@ -8720,9 +8720,9 @@ extern "C" void TESObjectREFR_HasKeyword(TESObjectREFR* self, void* apKeyword)
 {
     VTable* vtable = *reinterpret_cast<VTable**>(reinterpret_cast<uint8_t*>(self) - 0x50);
     TESObjectREFR* base = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<uint8_t*>(self) - 0x50);
-    bool result = vtable->func628(base);
+    bool bretval = vtable->func628(base);
     if (apKeyword != nullptr) {
-        ExtraDataList_ApplyKeywordOverrides_bool(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xB0), apKeyword, static_cast<uint8_t>(result));
+        ExtraDataList_ApplyKeywordOverrides_bool(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xB0), apKeyword, static_cast<uint8_t>(bretval));
     }
 }
 }   // namespace ns_TESObjectREFR_HasKeyword
@@ -8995,8 +8995,8 @@ void TESObjectREFR::RemoveKeyword(const Keyword* kw)
             ExtraDataList_AddKeywordOverride(spExtraList, *kw, false);
             MarkChanged(0x80000000);
         } else {
-            bool v = false;
-            if (!ExtraDataList_GetKeywordOverride(spExtraList, *kw, v) || !v)
+            bool keywordAdded = false;
+            if (!ExtraDataList_GetKeywordOverride(spExtraList, *kw, keywordAdded) || !keywordAdded)
                 return;
             ExtraDataList_RemoveKeywordOverride(spExtraList, *kw);
         }
@@ -9104,9 +9104,9 @@ void TESObjectREFR::PostKeywordsModified()
     if (IsFurniture() || (pactor && (pactor->QFlag1() || binPowerArmor)))
     {
         spExtraList->RemoveExtra(EXTRA_REF_FURNITURE_ENTRY_DATA);
-        const IKeywordFormBase* pKeywords = binPowerArmor ? PowerArmor::GetDefaultFrameFurniture() : static_cast<const IKeywordFormBase*>(this);
-        if (pKeywords)
-            spExtraList->CreateFurnitureEntryData(*pKeywords, IO_TASK_PRIORITY_DEFAULT);
+        const IKeywordFormBase* pkeywordForm = binPowerArmor ? PowerArmor::GetDefaultFrameFurniture() : static_cast<const IKeywordFormBase*>(this);
+        if (pkeywordForm)
+            spExtraList->CreateFurnitureEntryData(*pkeywordForm, IO_TASK_PRIORITY_DEFAULT);
     }
     AddChange((int)0x80000000);
 }
@@ -9910,11 +9910,11 @@ ExtraSayToTopicInfo* ExtraDataList_GetSayToExtra(ExtraDataList*);
 void TESObjectREFR_SetExclusiveBranch(layout::TESObjectREFR* self, uint64_t apExclusiveBranch)
 {
     ExtraDataList* value1 = self->spExtraList.pPtr;
-    ExtraSayToTopicInfo* callResult1 = ExtraDataList_GetSayToExtra(value1);
-    if (callResult1 == 0) {
+    ExtraSayToTopicInfo* psayextra = ExtraDataList_GetSayToExtra(value1);
+    if (psayextra == 0) {
         return;
     }
-    callResult1->pExclusiveBranch = reinterpret_cast<BGSDialogueBranch*>(apExclusiveBranch);
+    psayextra->pExclusiveBranch = reinterpret_cast<BGSDialogueBranch*>(apExclusiveBranch);
     return;
 }
 
@@ -10026,10 +10026,10 @@ void TESObjectREFR::StopCurrentDialogue(bool aForce)
             psayextra->pItem->RunStartSceneOnEndResult();
             ((SubtitleManager*)BSTSingletonSDMBase_pinstanceS_SubtitleManager)->HideSubtitle(this);
         }
-        DialogueItem* item = spExtraList->GetExtraSayToTopicDialogueItem();
-        if (item)
+        DialogueItem* pitem = spExtraList->GetExtraSayToTopicDialogueItem();
+        if (pitem)
         {
-            TESQuest* topic = item->pQuest;
+            TESQuest* topic = pitem->pQuest;
             if (topic)
             {
                 if ((topic->flagsF4 & 1) != 0)
@@ -10037,8 +10037,8 @@ void TESObjectREFR::StopCurrentDialogue(bool aForce)
                     unsigned char hi = topic->vflagsF4 >> 7;
                     if (((hi & 1) == 0) && topic->spPromoteTask == 0)
                 {
-                    item->RunResult(TIR_YES, false);
-                    NestedInfo* nested = (NestedInfo*)item->pInfo;
+                    pitem->RunResult(TIR_YES, false);
+                    NestedInfo* nested = (NestedInfo*)pitem->pInfo;
                     if (nested)
                     {
                         unsigned char n = nested->vflags44 >> 6;
@@ -10046,7 +10046,7 @@ void TESObjectREFR::StopCurrentDialogue(bool aForce)
                         {
                             if ((((REFRVTable*)*(void**)this)->GetDialogueTarget)(this))
                             {
-                                void* other = item->pTopic;
+                                void* other = pitem->pTopic;
                                 TESForm* form = (((REFRVTable*)*(void**)this)->GetDialogueTarget)(this);
                                 if (form == TESTopic_GetSceneforTopic(other))
                                     (((REFRVTable*)*(void**)this)->GetDialogueTarget)(this)->flags28 |= 0x100000;
@@ -10769,21 +10769,21 @@ inline const Actor* TESObjectREFR::AsActor() const
 
 bool TESObjectREFR::IsDynamic() const
 {
-    bool dynamic = false;
+    bool bresult = false;
     NiAVObject* pav = Get3D();
     if (pav) {
         if (data_pObjectReference->cFormType == 0x20) {
-            dynamic = !GetTeleport() && !(data_pObjectReference->cFormType == 0x20 && (iFormFlags & 0x100));
+            bresult = !GetTeleport() && !(data_pObjectReference->cFormType == 0x20 && (iFormFlags & 0x100));
         } else if (AsActor() || spExtraList->GetPrimitive()) {
-            dynamic = true;
+            bresult = true;
         } else {
             bhkNPCollisionObject* pcol = bhkUtilFunctions::FindFirstCollisionObject(pav);
             if (pcol && pcol->GetBodyId().m_value != 0x7FFFFFFF) {
-                dynamic = (pcol->GetBody()->m_flags & 5) == 0;
+                bresult = (pcol->GetBody()->m_flags & 5) == 0;
             }
         }
     }
-    return dynamic;
+    return bresult;
 }
 }   // namespace ns_TESObjectREFR_IsDynamic
 
@@ -10908,22 +10908,22 @@ void ExtraDataList_SetLight(ExtraDataList*, REFR_LIGHT*);
 
 void TESObjectREFR::SetLight(NiLight* pLight, BSLight* pBSLight) throw()
 {
-    REFR_LIGHT l;
+    REFR_LIGHT light;
 
     if (pLight) {
         addRef(pLight);
-        l.spLight.m_pObject = pLight;
+        light.spLight.m_pObject = pLight;
     }
 
-    BSLight* old = l.spBSLight.m_pObject;
+    BSLight* old = light.spBSLight.m_pObject;
     if (old != pBSLight) {
         if (pBSLight) addRef(pBSLight);
-        l.spBSLight.m_pObject = pBSLight;
+        light.spBSLight.m_pObject = pBSLight;
         if (old) releaseRef(old);
     }
 
-    l.fWantDimmer = 1.0f;
-    ExtraDataList_SetLight(spExtraList, &l);
+    light.fWantDimmer = 1.0f;
+    ExtraDataList_SetLight(spExtraList, &light);
 }
 }   // namespace ns_TESObjectREFR_SetLight
 
@@ -11478,10 +11478,10 @@ void TESObjectREFR::AddLight()
         if (flags != nullptr) { fv = flags->m_iValue; fv &= 0x800; }
         if (fv != 0 || bsearchForLights)
         {
-            void* visitor0 = BSShaderManager_St;
-            if (visitor0 != nullptr)
+            void* pssn = BSShaderManager_St;
+            if (pssn != nullptr)
             {
-                void* visitor1 = &visitor0;
+                void* visitor1 = &pssn;
                 NiAVObject* traverseNode = self->vtbl->getNode(self);
                 BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(traverseNode, &visitor1);
             }
@@ -11607,9 +11607,9 @@ public:
 void TESObjectREFR::RemoveLight(bool abMagic) throw()
 {
     REFR_LIGHT lightData;
-    bool ok = abMagic ? spExtraList->GetSpellEffectLight(lightData)
+    bool bvalidLightData = abMagic ? spExtraList->GetSpellEffectLight(lightData)
                       : spExtraList->GetLight(lightData);
-    if (ok && lightData.spLight) {
+    if (bvalidLightData && lightData.spLight) {
         BSPreCulledObjects::RemoveVisibilityCallBackForObj((NiAVObject*)(NiLight*)lightData.spLight);
         BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject((NiAVObject*)(NiLight*)lightData.spLight);
         BSShaderManager_St->RemoveLight(lightData.spLight);
@@ -12029,13 +12029,13 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
     if (apObject == pPlayer_2->pCommandTarget)
         PlayerCharacter_SetCurrentCommandTarget(pPlayer_2, false);
 
-    int32_t extraCount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
-    if (extraCount)
+    int32_t iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
+    if (iammocount)
     {
         ExtraDataList_SetAmmoCount(apObject->spExtraList, 0);
         apObject->AddChange(0x800);
     }
-    extraCount *= aiNumber;
+    iammocount *= aiNumber;
     AddChange(0x20);
 
     BSTSmartPointer_ExtraDataList extra;
@@ -12078,9 +12078,9 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
     }
 
     TESObjectREFR_AddInventoryItem(apObject->data_pObjectReference, extra, aiNumber, 0, 0, apObject);
-    if (extraCount && npc)
+    if (iammocount && npc)
     {
-        TESObjectREFR_AddInventoryItem(npc->GetItem(extra.pPtr), BSTSmartPointer_ExtraDataList(), extraCount, 0, 0, 0);
+        TESObjectREFR_AddInventoryItem(npc->GetItem(extra.pPtr), BSTSmartPointer_ExtraDataList(), iammocount, 0, 0, 0);
     }
     extra.Release();
 }
@@ -12300,13 +12300,13 @@ void TESObjectREFR_UniqueIDUpdate(Handler* handler, TESObjectREFR* entry, int ai
 
     const uint32_t uibaseObjFormID = entry->data_pObjectReference->iFormID;
     const uint32_t uireferenceFormID = entry->iFormID;
-    uint16_t id = 0;
+    uint16_t uioldID = 0;
     uint32_t uioldbaseID = 0;
-    ExtraDataList_GetUniqueID(entry->spExtraList, &id, &uioldbaseID);
-    if (id != 0) {
+    ExtraDataList_GetUniqueID(entry->spExtraList, &uioldID, &uioldbaseID);
+    if (uioldID != 0) {
         ExtraDataList_SetUniqueID(entry->spExtraList, 0, 0);
         TESForm_SetFormRetainsID(entry, true);
-        TESObjectREFR_Events_SendUniqueIDChange(id, uioldbaseID, 0, uireferenceFormID, uibaseObjFormID);
+        TESObjectREFR_Events_SendUniqueIDChange(uioldID, uioldbaseID, 0, uireferenceFormID, uibaseObjFormID);
     }
     handler->Apply(handler, false, entry->data_pObjectReference, aiNumberDropped, uireferenceFormID, 0);
 }
@@ -13248,7 +13248,7 @@ struct BigVTable {
 void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* extra, void* apOldContainer, void* apNewContainer,
                    void* apBaseObject, int aiCount)
 {
-    uint16_t uniqueId = 0;
+    uint16_t usuniqueID = 0;
     uint32_t extraCount;
     uint32_t handleOut;
     BSPointerHandleSmartPointer poriginalRef;
@@ -13256,7 +13256,7 @@ void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* ext
 
     if (extra) {
         extraCount = 0;
-        ExtraDataList_GetUniqueID(extra, &uniqueId, &extraCount);
+        ExtraDataList_GetUniqueID(extra, &usuniqueID, &extraCount);
         uint64_t handle = ExtraDataList_GetOriginalReferenceHandle(extra, &handleOut);
         poriginalRef.m_pObject = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &poriginalRef);
@@ -13274,7 +13274,7 @@ void TESObjectREFR_SendContainerChangedEvent_ExtraDataList(void* self, void* ext
     }
 
     BigVTable* vt = *(BigVTable**)self;
-    vt->Send(self, apOldContainer, apNewContainer, apBaseObject, aiCount, formId, uniqueId);
+    vt->Send(self, apOldContainer, apNewContainer, apBaseObject, aiCount, formId, usuniqueID);
 }
 }   // namespace ns_TESObjectREFR_SendContainerChangedEvent_ExtraDataList
 
@@ -14247,10 +14247,10 @@ template<class T> inline T QLoad(const T& v) { return v;
 
 void TESObjectREFR::GetCalcLevel(void* apArg1)
 {
-    Object2* value = (((&cFormType)[0] == 0x41 ? this : 0) != 0) ? ((Object2*)QLoad(data_pObjectReference)) : 0;
-    if (value != 0)
+    Object2* pnpc = (((&cFormType)[0] == 0x41 ? this : 0) != 0) ? ((Object2*)QLoad(data_pObjectReference)) : 0;
+    if (pnpc != 0)
     {
-        TESActorBaseData_GetLevel(&value->m68, apArg1, this);
+        TESActorBaseData_GetLevel(&pnpc->m68, apArg1, this);
         return;
     }
     TESObjectREFR_GetCalcLevel_bool(this, 1);
@@ -14390,24 +14390,24 @@ public:
 
 // src: PC_PDB_2019 0x1403fdc80
 void TESObjectREFR::InitFromContainerExtra() throw() {
-    unsigned count = 0;
+    unsigned uinumcontainerObjects = 0;
     TESContainer* container = pObjectReference ? static_cast<TESContainer*>(TESForm_GetFormComponent_2(pObjectReference, 0x544e4343)) : 0;
-    ContainerObject** entries;
+    ContainerObject** pcontainerObjectsA;
     if (container) {
-        count = container->uiNumContainerObjects;
-        entries = container->pContainerObjectsA;
+        uinumcontainerObjects = container->uiNumContainerObjects;
+        pcontainerObjectsA = container->pContainerObjectsA;
     } else {
-        entries = 0;
+        pcontainerObjectsA = 0;
     }
-    for (unsigned i = 0; i < count; ++i) {
-        ContainerObject* entry = entries[i];
-        if (entry->pObj && entry->pObj->cFormType != 0x38 && entry->pItemExtra && !entry->pItemExtra->IsDefault()) {
-            RemoveItemData data(entry->pObj, entry->i_count);
+    for (unsigned i = 0; i < uinumcontainerObjects; ++i) {
+        ContainerObject* pcont = pcontainerObjectsA[i];
+        if (pcont->pObj && pcont->pObj->cFormType != 0x38 && pcont->pItemExtra && !pcont->pItemExtra->IsDefault()) {
+            RemoveItemData data(pcont->pObj, pcont->i_count);
             RemoveItem(data);
-            BSTSmartPointer<ExtraDataList> extra;
-            extra = new ExtraDataList;
-            entry->pItemExtra->AddToExtraDataList(extra, entry->pObj);
-            AddInventoryItem(entry->pObj, extra, entry->i_count, 0, 0, 0);
+            BSTSmartPointer<ExtraDataList> spnewExtra;
+            spnewExtra = new ExtraDataList;
+            pcont->pItemExtra->AddToExtraDataList(spnewExtra, pcont->pObj);
+            AddInventoryItem(pcont->pObj, spnewExtra, pcont->i_count, 0, 0, 0);
         }
     }
 }
@@ -15053,10 +15053,10 @@ struct TESObjectREFR
 
 void* TESObjectREFR::TESObjectREFR_GetEquipSlot(BGSEquipIndex aEquipIndex)
 {
-    Data* data = GetData();
-    if (data && aEquipIndex.uiIndex < data->count)
+    Data* prace = GetData();
+    if (prace && aEquipIndex.uiIndex < prace->count)
     {
-        return data->entries[aEquipIndex.uiIndex].object;
+        return prace->entries[aEquipIndex.uiIndex].object;
     }
     return NULL;
 }
@@ -15552,7 +15552,7 @@ struct BSAutoReadLock
 
 float TESObjectREFR_GetActorValue(const TESObjectREFR* owner, const void* arInfo)
 {
-    float value = owner->GetBaseActorValue(arInfo);
+    float fresult = owner->GetBaseActorValue(arInfo);
     ExtraDataList* extraList = owner->extraList;
     ExtraData* extra;
     {
@@ -15564,14 +15564,14 @@ float TESObjectREFR_GetActorValue(const TESObjectREFR* owner, const void* arInfo
     }
     if (extra)
     {
-        void* storage = &extra->storage;
-        if (storage)
+        void* pstorage = &extra->storage;
+        if (pstorage)
         {
-            const float* modifiers = ActorValueStorage_GetModifiers(storage, arInfo);
-            value += modifiers ? Modifiers_GetSum(modifiers) : 0.0f;
+            const float* modifiers = ActorValueStorage_GetModifiers(pstorage, arInfo);
+            fresult += modifiers ? Modifiers_GetSum(modifiers) : 0.0f;
         }
     }
-    return value;
+    return fresult;
 }
 }   // namespace ns_TESObjectREFR_GetActorValue
 
@@ -15761,10 +15761,10 @@ void TESObjectREFR::RestoreActorValue(const ActorValueInfo& arInfo, float afAmou
         holder.pLock->UnlockRead();
     if (!pExtra)
         return;
-    ActorValueStorage* pStorage = &static_cast<ExtraActorValueStorage*>(pExtra)->storage;
-    if (!pStorage)
+    ActorValueStorage* pstorage = &static_cast<ExtraActorValueStorage*>(pExtra)->storage;
+    if (!pstorage)
         return;
-    const Modifiers* pmodifiers = pStorage->GetModifiers(arInfo);
+    const Modifiers* pmodifiers = pstorage->GetModifiers(arInfo);
     if (!pmodifiers)
         return;
     if (afAmount > 0.0f && pmodifiers->unk08 < 0.0f)
@@ -16909,9 +16909,9 @@ public:
 bool TESObjectREFR::DetachHavok(NiAVObject* ap3d)
 {
     NiAVObject* pCurrent3D = Get3D();
-    const bool bOther3D = ap3d && pCurrent3D && pCurrent3D != ap3d;
+    const bool detachOld = ap3d && pCurrent3D && pCurrent3D != ap3d;
     NiAVObject* pdetach3d = ap3d ? ap3d : pCurrent3D;
-    if (!bOther3D)
+    if (!detachOld)
     {
         GeneratePhysicsSaveExtra();
         if (pObjectReference && pObjectReference->cFormType == FORM_TYPE_ACOUSTIC_SPACE)
@@ -16927,10 +16927,10 @@ bool TESObjectREFR::DetachHavok(NiAVObject* ap3d)
                 pParentCell->RemoveWaterObject(*pwater);
             spExtraList->SetWater(0);
         }
-        ExtraHavokDetachListeners* pListeners = GetHavokDetachListeners();
-        if (pListeners)
+        ExtraHavokDetachListeners* pactionExtra = GetHavokDetachListeners();
+        if (pactionExtra)
         {
-            for (InitActionI* pListener = pListeners->pListeners; pListener; pListener = pListener->upNext)
+            for (InitActionI* pListener = pactionExtra->pListeners; pListener; pListener = pListener->upNext)
                 pListener->OnDetachHavok(this);
         }
         if (pLoadedData)
@@ -17497,7 +17497,7 @@ void TESObjectREFR::AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
         {
             Object4* sub = (Object4*)&apWeapon->mf0;
             void* result2 = sub->vf7(0);
-            void* result3 = BGSBodyPartData_GetBodyPart_BGSEquipSlot(ppartdata, result2);
+            void* ppart = BGSBodyPartData_GetBodyPart_BGSEquipSlot(ppartdata, result2);
             void* value15 = 0;
             void* value16 = apRef3D;
             void* value17 = apWeapon;
@@ -17510,10 +17510,10 @@ void TESObjectREFR::AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
                 {
                     void* value9 = 0;
                     void* rmod = apWeapon->pEmbeddedWeaponMod;
-                    if (0 != result3)
+                    if (0 != ppart)
                     {
                         void* __restrict value6 = apWeapon->pEmbeddedWeaponMod;
-                        void* result5 = BSFixedString_QString(result3);
+                        void* result5 = BSFixedString_QString(ppart);
                         void* result6 = GetNodeSuffix(result5);
                         value9 = result6;
                         rmod = value6;
@@ -17533,7 +17533,7 @@ void TESObjectREFR::AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
             value18 = value15;
             value19 = value16;
             value20 = value17;
-            value21 = result3;
+            value21 = ppart;
         }
         value22 = value18;
         value23 = value19;
@@ -17980,18 +17980,18 @@ void TESObjectREFR::Release3DRelatedData()
         return;
     if (pObjectReference == pRoomMarker) {
         if (!(unsigned char)((iFormFlags >> 14) & 1)) {
-            BSMultiBoundRoom* pRoom = ExtraDataList_GetRoom(spExtraList);
-            if (pRoom)
-                BSPortalGraph_RemoveRoom(pgraph, pRoom);
+            BSMultiBoundRoom* proom = ExtraDataList_GetRoom(spExtraList);
+            if (proom)
+                BSPortalGraph_RemoveRoom(pgraph, proom);
         }
     } else if (pObjectReference == pPlaneMarker) {
         BSOcclusionShape* pshape = ExtraDataList_GetOcclusionShape(spExtraList);
         if (pshape) {
             if (ExtraDataList_GetMultiBoundRef(spExtraList)) {
                 TESObjectREFR* pBound = ExtraDataList_GetMultiBoundRef(spExtraList);
-                BSMultiBoundRoom* pRoom = ExtraDataList_GetRoom(pBound->spExtraList);
-                if (pRoom)
-                    BSMultiBoundRoom_RemoveOccluder(pRoom, pshape);
+                BSMultiBoundRoom* proom = ExtraDataList_GetRoom(pBound->spExtraList);
+                if (proom)
+                    BSMultiBoundRoom_RemoveOccluder(proom, pshape);
                 else
                     BSPortalGraph_RemoveOccluder(pgraph, pshape);
             } else {
@@ -17999,23 +17999,23 @@ void TESObjectREFR::Release3DRelatedData()
             }
         }
     } else if (pObjectReference == pPortalMarker) {
-        BSPortal* pPortal = ExtraDataList_GetPortal(spExtraList);
-        if (pPortal) {
+        BSPortal* pportal = ExtraDataList_GetPortal(spExtraList);
+        if (pportal) {
             for (int i = 0; i < 2; i++) {
                 PortalLinkedRefData* pdata = ExtraDataList_GetPortalLinkedRefData(spExtraList);
                 if (pdata && pdata->hLinkedRefs[i]) {
                     if (TESObjectREFR_GetMultiBoundRoom(RefHandle(pdata->hLinkedRefs[i]))) {
                         BSMultiBoundRoomView* pRoom = TESObjectREFR_GetMultiBoundRoom(RefHandle(pdata->hLinkedRefs[i]));
-                        void* pPos = FindPortalNode(pRoom->kPortalList_m_pkHead, pPortal);
+                        void* pPos = FindPortalNode(pRoom->kPortalList_m_pkHead, pportal);
                         if (pPos)
                             NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemovePos(&pRoom->kPortalList_m_pkHead, pPos);
                         if (i == 0)
-                            ((BSPortalView*)pPortal)->pLink0 = 0;
+                            ((BSPortalView*)pportal)->pLink0 = 0;
                         else
-                            ((BSPortalView*)pPortal)->pLink1 = 0;
+                            ((BSPortalView*)pportal)->pLink1 = 0;
                     }
                 } else {
-                    BSPortalGraph_RemovePortal(pgraph, pPortal);
+                    BSPortalGraph_RemovePortal(pgraph, pportal);
                 }
             }
         }
@@ -18527,14 +18527,14 @@ void TESObjectREFR::UpdateReference3DStencilRef()
             owner = pLoadedData->m_spData3D;
     }
     if (owner) {
-        Handle* target = owner->IsNode();
-        if (target) {
+        Handle* pnode = owner->IsNode();
+        if (pnode) {
             BSXFlags* info = BSXFlags_Find(owner);
             uint32_t bit = info ? (info->m_iValue & 2) : 0;
             if (bit) {
                 uint8_t bdynamic = 0;
                 uint8_t* flagPtr = &bdynamic;
-                BSVisit_TraverseScenegraphNodes_lambda_6afb665b(target, &flagPtr);
+                BSVisit_TraverseScenegraphNodes_lambda_6afb665b(pnode, &flagPtr);
             }
         }
     }
@@ -18984,8 +18984,8 @@ struct TESObjectREFR {
 
 void* TESObjectREFR::GetModel() {
     void* r = 0;
-    TESModel* p = getB();
-    if (p) r = p->GetModel();
+    TESModel* pmodel = getB();
+    if (pmodel) r = pmodel->GetModel();
     return r;
 }
 }   // namespace ns_TESObjectREFR_GetModel
@@ -19160,7 +19160,7 @@ TESModel* TESObjectREFR::GetTESModel() const
         return model;
 
     TESBoundObject* base = data_pObjectReference;
-    SEX sex = kMale;
+    SEX esex = kMale;
     if (base) {
         if (base->GetFormType() != TESForm::kNPC) {
             model = dynamic_cast<TESModel*>(base);
@@ -19179,8 +19179,8 @@ TESModel* TESObjectREFR::GetTESModel() const
     if (pbipedModel) {
         TESForm* powner = GetOwner();
         if (powner && powner->GetFormType() == TESForm::kNPC)
-            sex = static_cast<TESNPC*>(powner)->GetSex();
-        return pbipedModel->GetWorldTESModel(sex);
+            esex = static_cast<TESNPC*>(powner)->GetSex();
+        return pbipedModel->GetWorldTESModel(esex);
     }
     return model;
 }
@@ -19385,32 +19385,32 @@ public:
 
 // Finds the owner of the node's branch (the outermost one of type 0x2c).
 OwnerData* TESObjectREFR_FindReferenceFor3D(SceneNode* apAVObjectIn) {
-    OwnerData* result = 0;
+    OwnerData* pretref = 0;
     TESObjectREFR* player = 0;
     if (pPlayer_2) {
         player = pPlayer_2->GetPlayer(true);
     }
-    for (; apAVObjectIn && !result; apAVObjectIn = apAVObjectIn->m_pkParent) {
+    for (; apAVObjectIn && !pretref; apAVObjectIn = apAVObjectIn->m_pkParent) {
         if (reinterpret_cast<TESObjectREFR*>(apAVObjectIn) == player) {
             return reinterpret_cast<OwnerData*>(pPlayer_2);
         }
         if (apAVObjectIn->HasOwner()) {
             OwnerInfo* pfadenode = apAVObjectIn->GetOwnerInfo();
             if (pfadenode) {
-                result = pfadenode->owner;
-                if (result) {
-                    if (result->data_pObjectReference && result->data_pObjectReference->cFormType == 0x2c) {
+                pretref = pfadenode->owner;
+                if (pretref) {
+                    if (pretref->data_pObjectReference && pretref->data_pObjectReference->cFormType == 0x2c) {
                         OwnerData* pparentref = TESObjectREFR_FindReferenceFor3D(apAVObjectIn->m_pkParent);
                         if (pparentref) {
-                            result = pparentref;
+                            pretref = pparentref;
                         }
                     }
-                    return result;
+                    return pretref;
                 }
             }
         }
     }
-    return result;
+    return pretref;
 }
 }   // namespace ns_TESObjectREFR_FindReferenceFor3D
 
@@ -20897,12 +20897,12 @@ void TESObjectREFR::TalkingSequenceStart()
     if (pObject == nullptr)
         return;
 
-    NiControllerManager* pManager = NiControllerManager_GetNiControllerManager(pObject);
-    if (pManager == nullptr)
+    NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(pObject);
+    if (pmanager == nullptr)
         return;
 
     BSFixedString name;
-    psayextra->pTalkingSequence = NiControllerManager_GetSequenceByName(pManager, BSFixedString_ctor_char(&name, "Talking"));
+    psayextra->pTalkingSequence = NiControllerManager_GetSequenceByName(pmanager, BSFixedString_ctor_char(&name, "Talking"));
     BSFixedString_dtor(&name);
 
     NiControllerSequence* pSequence = psayextra->pTalkingSequence;
@@ -20982,7 +20982,7 @@ void TESObjectREFR::TalkingSequenceUpdate()
     if (psayextra && psayextra->pTalkingSequence && psayextra->pTalkingSequence->m_eState != NiControllerSequence::INACTIVE)
     {
         float fDelta = appTimer_fDelta;
-        float fTime = 0.0f;
+        float ftime = 0.0f;
         float fLength = (psayextra->pTalkingSequence->m_fEndKeyTime - psayextra->pTalkingSequence->m_fBeginKeyTime) / psayextra->pTalkingSequence->m_fFrequency;
         if (psayextra->hLipFile)
         {
@@ -20997,36 +20997,36 @@ void TESObjectREFR::TalkingSequenceUpdate()
                     pdata->GetPhonemesForTime(fPosition, fphoneme, inumTargets, SEX_MALE);
                     for (unsigned int i = 0; i < inumTargets; ++i)
                     {
-                        if (fphoneme[i] > fTime)
-                            fTime = fphoneme[i];
+                        if (fphoneme[i] > ftime)
+                            ftime = fphoneme[i];
                     }
-                    fTime *= fLength;
+                    ftime *= fLength;
                 }
             }
         }
         else
         {
-            fTime = psayextra->pTalkingSequence->m_fLastTime;
+            ftime = psayextra->pTalkingSequence->m_fLastTime;
             if (bdirectionUp)
             {
-                fTime += fDelta;
-                if (fTime >= fLength)
+                ftime += fDelta;
+                if (ftime >= fLength)
                 {
-                    fTime = fLength;
+                    ftime = fLength;
                     bdirectionUp = false;
                 }
             }
             else
             {
-                fTime -= fDelta;
-                if (!(fTime >= 0.0f))
+                ftime -= fDelta;
+                if (!(ftime >= 0.0f))
                 {
-                    fTime = 0.0f;
+                    ftime = 0.0f;
                     bdirectionUp = true;
                 }
             }
         }
-        psayextra->pTalkingSequence->Update(fTime, true);
+        psayextra->pTalkingSequence->Update(ftime, true);
     }
 }
 }   // namespace ns_TESObjectREFR_TalkingSequenceUpdate
@@ -22578,14 +22578,14 @@ const char* TESObjectREFR::TESObjectREFR_GetFormEditorID()
 {
     if (IsUnavailable() == 0 && data_pObjectReference && BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->disabled)
     {
-        const char* name = data_pObjectReference->GetFormEditorID();
-        if (!name || !*name)
+        const char* pbaseid = data_pObjectReference->GetFormEditorID();
+        if (!pbaseid || !*pbaseid)
         {
             TESBoundObject* base = ExtraDataList_GetLevCreaOriginalBase(spExtraList);
             if (base)
-                name = base->GetFormEditorID();
+                pbaseid = base->GetFormEditorID();
         }
-        return name;
+        return pbaseid;
     }
     return "";
 }
@@ -24210,18 +24210,18 @@ struct TESObjectREFR
 
 uint8_t TESObjectREFR::TESObjectREFR_GetInterior()
 {
-    uint8_t allowed = 1;
+    uint8_t bretval = 1;
     if (pParentCell)
     {
-        allowed &= pParentCell->flags;
+        bretval &= pParentCell->flags;
     }
     else
     {
         TESObjectCELL* fallback = dispatch->GetFallbackState(this);
         if (fallback && !(fallback->flags & 1))
-            allowed = fallback->pWorldSpace ? 0 : allowed;
+            bretval = fallback->pWorldSpace ? 0 : bretval;
     }
-    return allowed;
+    return bretval;
 }
 }   // namespace ns_TESObjectREFR_GetInterior
 
@@ -24933,10 +24933,10 @@ void TESObjectREFR::AttachSound(bool abAttach)
     bool bDisabled = ((iFormFlags >> 11) & 1) != 0;   // name is a guess
     bool bFlag23 = ((iFormFlags >> 23) & 1) != 0;       // flag meaning unknown
     bool bAttach = abAttach && !bDisabled && !bFlag23 && !IsDead(false);
-    bool bHandled = TESAudio::HandleParentedSoundMarkers(*this, bAttach);
+    bool delayAttach = TESAudio::HandleParentedSoundMarkers(*this, bAttach);
     if (bAttach)
     {
-        if (!bHandled)
+        if (!delayAttach)
         {
             RefrAudioUtils::InitRefrLoopingSound(*this);
             StartSavedAnimSounds();
@@ -25958,12 +25958,12 @@ bool TESObjectREFR_ProcessInWater(TESObjectREFR* ref, hknpBodyId aBodyId, float 
         pphysicsWorld = TESObjectCELL_GetbhkWorld(ref->pParentCell)->spWorldNP;
     else
         pphysicsWorld = 0;
-    bool result = false;
+    bool bprocess = false;
     if (BGSWaterCollisionManager_ShouldProcessBody(aBodyId, pphysicsWorld, afWaterHeight)) {
-        uint32_t state = BGSWaterCollisionManager_ProcessBody(aBodyId, pphysicsWorld, afDeltaTime, afWaterHeight);
-        result = state == 2 || state == 3;
+        uint32_t eres = BGSWaterCollisionManager_ProcessBody(aBodyId, pphysicsWorld, afDeltaTime, afWaterHeight);
+        bprocess = eres == 2 || eres == 3;
     }
-    return result;
+    return bprocess;
 }
 }   // namespace ns_TESObjectREFR_ProcessInWater
 
@@ -27093,20 +27093,20 @@ void RefrAudioUtils::InitRefrLoopingSound(TESObjectREFR& arRef)
 
     if (pExisting == nullptr)
     {
-        const BGSSoundDescriptorForm* pSound = GetSoundForBaseObj(arRef);
-        if (pSound != nullptr)
+        const BGSSoundDescriptorForm* psound = GetSoundForBaseObj(arRef);
+        if (psound != nullptr)
         {
-            float fMaxAudibleDistance = pSound->GetMaxAudibleDistance() * 1.1f;
-            float fMaxDistSq = fMaxAudibleDistance * fMaxAudibleDistance;
-            bool bActive = fMaxDistSq >= BSAudioManager_QInstance()->GetListenerDistanceSq(arRef.data.Location);
+            float fMaxAudibleDistance = psound->GetMaxAudibleDistance() * 1.1f;
+            float maxDistSq = fMaxAudibleDistance * fMaxAudibleDistance;
+            bool inRange = maxDistSq >= BSAudioManager_QInstance()->GetListenerDistanceSq(arRef.data.Location);
 
-            if (BGSSoundDescriptorForm_GetIsLoop(pSound))
+            if (BGSSoundDescriptorForm_GetIsLoop(psound))
             {
-                if (bActive)
+                if (inRange)
                     StartLoopingSoundOnRefr(arRef, 0);
 
                 RefrAudioUtils::RefrLoopingSoundEntry* pEntry =
-                    new RefrAudioUtils::RefrLoopingSoundEntry(pSound, fMaxDistSq, bActive);
+                    new RefrAudioUtils::RefrLoopingSoundEntry(psound, maxDistSq, inRange);
 
                 BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry newEntry;
                 newEntry.pPtr = pEntry;
@@ -27130,7 +27130,7 @@ void RefrAudioUtils::InitRefrLoopingSound(TESObjectREFR& arRef)
                     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pEntry, false);
                 }
             }
-            else if (bActive)
+            else if (inRange)
             {
                 StartLoopingSoundOnRefr(arRef, 0);
             }

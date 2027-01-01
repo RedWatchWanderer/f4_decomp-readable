@@ -167,7 +167,7 @@ void BGSLoadGameBuffer_LoadDataEndian(Source* source, uint32_t* value, uint32_t 
 
 void HelpMessageManager_LoadGame(Task* self, Source* source)
 {
-    BSAutoLock<BSSpinLock> guard(self->HelpMessageArrayLock);
+    BSAutoLock<BSSpinLock> autoLock(self->HelpMessageArrayLock);
 
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(source);
     BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_SetSize(&self->ActiveArray_pBuffer, count);
@@ -626,9 +626,9 @@ template<> template<>
 void BSTArray<MessageData, BSTArrayHeapAllocator>::ConstructItems<const MessageData&>(
     unsigned aiStartIndex, unsigned aiCount, const MessageData& aP0)
 {
-    MessageData* next = static_cast<MessageData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) MessageData(aP0);
+    MessageData* ploc = static_cast<MessageData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) MessageData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_HelpMessageManager
 
@@ -686,7 +686,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -697,14 +697,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -712,10 +712,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::SetSize(uint32_t);

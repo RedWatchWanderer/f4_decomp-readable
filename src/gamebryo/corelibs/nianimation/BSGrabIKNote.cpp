@@ -223,9 +223,9 @@ public:
 
 NiObject* BSGrabIKNote::CreateClone(NiCloningProcess& arCloneData)
 {
-    BSGrabIKNote* pClone = new BSGrabIKNote;
-    CopyMembers(pClone, arCloneData);
-    return pClone;
+    BSGrabIKNote* pkCtlr = new BSGrabIKNote;
+    CopyMembers(pkCtlr, arCloneData);
+    return pkCtlr;
 }
 }   // namespace ns_BSGrabIKNote_CreateClone
 

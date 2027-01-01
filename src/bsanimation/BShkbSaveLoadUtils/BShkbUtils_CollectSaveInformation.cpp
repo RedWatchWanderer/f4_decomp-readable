@@ -1230,32 +1230,32 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
     if (!pRootBehavior || !pRootBehavior->m_isActive)
         return;
 
-    hkArray<hkbNodeInfo*>& activeNodes = *pRootBehavior->m_activeNodes;
-    for (hkbNodeInfo** ppNodeInfo = activeNodes.begin(); ppNodeInfo != activeNodes.end(); ++ppNodeInfo) {
-        hkbNode* pNodeTemplate = *ppNodeInfo ? (*ppNodeInfo)->m_nodeTemplate : 0;
-        hkbNode* pNodeClone = *ppNodeInfo ? (*ppNodeInfo)->m_nodeClone : 0;
+    hkArray<hkbNodeInfo*>& activeNodesA = *pRootBehavior->m_activeNodes;
+    for (hkbNodeInfo** cinode = activeNodesA.begin(); cinode != activeNodesA.end(); ++cinode) {
+        hkbNode* pNodeTemplate = *cinode ? (*cinode)->m_nodeTemplate : 0;
+        hkbNode* pNodeClone = *cinode ? (*cinode)->m_nodeClone : 0;
         if (!pNodeTemplate)
             continue;
 
-        const int iType = pNodeTemplate->m_type;
-        if (iType == HKB_NODE_TYPE_STATE_MACHINE) {
+        const int enodeType = pNodeTemplate->m_type;
+        if (enodeType == HKB_NODE_TYPE_STATE_MACHINE) {
             hkbStateMachine* pStateMachine = static_cast<hkbStateMachine*>(pNodeClone);
             if (!pStateMachine)
                 continue;
-            const bool bTemplateStateMachine = pNodeTemplate == &BSBehaviorGraphSwapUtils::GetTemplateStateMachine();
+            const bool bforSubgraphRoot = pNodeTemplate == &BSBehaviorGraphSwapUtils::GetTemplateStateMachine();
             BSStaticStringT<260> stateBehaviorString;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pStateMachine->m_name, stateBehaviorString);
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pStateMachine->m_name, stateBehaviorString);
             const unsigned int uiNumActiveTransitions = pStateMachine->m_activeTransitions.getSize();
             const char* pStateName =
                 pStateMachine->m_states[pStateMachine->getStateIndex(pStateMachine->m_currentStateId)]
                     ->m_name.cString();
             const unsigned int uiFirstInterval = arData.IntervalTransitionDataA.QSize();
             const unsigned int uiNumIntervals =
-                (*ppNodeInfo)->m_behavior
-                    ? CreateIntervalSaveInformation(*(*ppNodeInfo)->m_behavior, *pStateMachine, arData.IntervalTransitionDataA)
+                (*cinode)->m_behavior
+                    ? CreateIntervalSaveInformation(*(*cinode)->m_behavior, *pStateMachine, arData.IntervalTransitionDataA)
                     : 0;
             SubgraphIdentifier activeSubgraphIdentifier;
-            if (bTemplateStateMachine)
+            if (bforSubgraphRoot)
                 GetStateSubgraphID(*pRootBehavior, *pStateMachine,
                                    pStateMachine->getStateIndex(pStateMachine->m_currentStateId),
                                    activeSubgraphIdentifier);
@@ -1296,9 +1296,9 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                 savedActiveTransitionInfo.ToStateIdentifier.ulIdentifier = 0;
                 SetStateName(savedActiveTransitionInfo.ToStateName, *pToStateMachine,
                              pToStateMachine->getStateIndex(activeTransition.m_toStateId));
-                bool bValid = false;
+                bool btransitionValid = false;
                 if (savedActiveTransitionInfo.ToStateName.QLength() != 0) {
-                    if (bTemplateStateMachine)
+                    if (bforSubgraphRoot)
                         GetStateSubgraphID(*pRootBehavior, *pStateMachine,
                                            pStateMachine->getStateIndex(pStateMachine->m_currentStateId),
                                            savedActiveTransitionInfo.ToStateIdentifier);
@@ -1325,7 +1325,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                     savedActiveTransitionInfo.usTransitionIndex = reference.m_transitionIndex;
 
                     const hkbStateMachine* pTemplateStateMachine = static_cast<hkbStateMachine*>(pNodeTemplate);
-                    const hkArray<hkbStateMachine::TransitionInfo>* pTransitions = 0;
+                    const hkArray<hkbStateMachine::TransitionInfo>* ptransInfoA = 0;
                     if (reference.m_fromStateIndex == -1) {
                         pTemplateStateMachine =
                             reference.m_stateMachineId != -1
@@ -1333,12 +1333,12 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                                       reference.m_stateMachineId, 0)
                                 : static_cast<hkbStateMachine*>(pNodeTemplate);
                         // Q14: the null case is written out, not left to the initializer.
-                        pTransitions = pTemplateStateMachine && pTemplateStateMachine->m_wildcardTransitions
+                        ptransInfoA = pTemplateStateMachine && pTemplateStateMachine->m_wildcardTransitions
                                            ? &pTemplateStateMachine->m_wildcardTransitions->m_transitions
                                            : 0;
                     } else if (reference.m_fromStateIndex >= 0 &&
                                reference.m_fromStateIndex < pStateMachine->m_states.getSize()) {
-                        pTransitions =
+                        ptransInfoA =
                             TransitionsOf(pStateMachine->m_states[reference.m_fromStateIndex]->m_transitions);
                     }
 
@@ -1346,9 +1346,9 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                         hkRefPtr<const hkbBehaviorGraph::GlobalTransitionData> pGlobalTransitionData =
                             pRootBehavior->getGlobalTransitionData();
                         savedActiveTransitionInfo.EventName = BSShaderDataEmptyPath();
-                        if (pTransitions && reference.m_transitionIndex >= 0 &&
-                            reference.m_transitionIndex < pTransitions->getSize()) {
-                            int iEventId = (*pTransitions)[reference.m_transitionIndex].m_eventId;
+                        if (ptransInfoA && reference.m_transitionIndex >= 0 &&
+                            reference.m_transitionIndex < ptransInfoA->getSize()) {
+                            int iEventId = (*ptransInfoA)[reference.m_transitionIndex].m_eventId;
                             if (pGlobalTransitionData && iEventId >= 0) {
                                 const int iInfoIndex =
                                     pGlobalTransitionData->m_stateMachineTemplateToIndexMap.getWithDefault(
@@ -1380,13 +1380,13 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                         savedActiveTransitionInfo.StateMachineTransitionHeldName = BSShaderDataEmptyPath();
                         savedActiveTransitionInfo.StateMachineTransitionHeldIdentifier.ulIdentifier = 0;
                         if (savedActiveTransitionInfo.bGlobalTransition && pGlobalTransitionData) {
-                            hkbStateMachine* pHeldStateMachine =
+                            hkbStateMachine* pstateMachineTemplate =
                                 pGlobalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(
                                     reference.m_stateMachineId, 0);
-                            if (pHeldStateMachine) {
+                            if (pstateMachineTemplate) {
                                 const int iInfoIndex =
                                     pGlobalTransitionData->m_stateMachineTemplateToIndexMap.getWithDefault(
-                                        pHeldStateMachine, -1);
+                                        pstateMachineTemplate, -1);
                                 if (iInfoIndex >= 0 &&
                                     iInfoIndex < pGlobalTransitionData->m_stateMachineInfos.getSize()) {
                                     const hkbBehaviorGraph::StateMachineInfo& info =
@@ -1401,9 +1401,9 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                                             *pTempContext,
                                             savedActiveTransitionInfo.StateMachineTransitionHeldIdentifier)) {
                                         savedActiveTransitionInfo.sStateMachineTransitionHeldID =
-                                            pHeldStateMachine->m_id & 0x1ff;
+                                            pstateMachineTemplate->m_id & 0x1ff;
                                         savedActiveTransitionInfo.StateMachineTransitionHeldName =
-                                            pHeldStateMachine->m_name.cString();
+                                            pstateMachineTemplate->m_name.cString();
                                     }
                                     hkbContext_dtor(pTempContext);
                                 }
@@ -1415,14 +1415,14 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                         savedActiveTransitionInfo.FromStateName = BSShaderDataEmptyPath();
                         const short sFromStateIndex =
                             static_cast<short>(pStateMachine->getStateIndex(activeTransition.m_fromStateId));
-                        if (bTemplateStateMachine)
+                        if (bforSubgraphRoot)
                             GetStateSubgraphID(*pRootBehavior, *pStateMachine, sFromStateIndex,
                                                savedActiveTransitionInfo.FromStateIdentifier);
                         SetStateName(savedActiveTransitionInfo.FromStateName, *pStateMachine, sFromStateIndex);
-                        bValid = savedActiveTransitionInfo.FromStateName.QLength() != 0;
+                        btransitionValid = savedActiveTransitionInfo.FromStateName.QLength() != 0;
                     }
                 }
-                if (bValid)
+                if (btransitionValid)
                     arData.ActiveTransitionDataA.Push(savedActiveTransitionInfo);
                 else
                     --stateData.usNumActiveTransitions;
@@ -1430,35 +1430,35 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, SavedStateMachineData> stateDataToAdd(BSFixedString(stateBehaviorString.QString()),
                                                                           stateData);
             arData.StateMachineData.Push(stateDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_CLIP_GENERATOR) {
+        } else if (enodeType == HKB_NODE_TYPE_CLIP_GENERATOR) {
             hkbClipGenerator* pClip = static_cast<hkbClipGenerator*>(pNodeClone);
             if (!pClip)
                 continue;
             if (abSaveClipInfo || !pClip->m_mode) {
                 BSStaticStringT<260> clipBehaviorString;
-                CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pClip->m_name, clipBehaviorString);
+                CreateBehaviorPrependedName((*cinode)->m_behavior, pClip->m_name, clipBehaviorString);
                 BSFixedString animationName((pClip->m_userData & 8) ? pClip->m_animationName.cString() : "");
                 BSTTuple<BSFixedString, ClipGeneratorSaveData> clipDataToAdd(
                     BSFixedString(clipBehaviorString.QString()),
                     ClipGeneratorSaveData(animationName, pClip->getLocalLocalTime()));
                 arData.ClipData.Push(clipDataToAdd);
             }
-        } else if (iType == HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER) {
             hkbEventDrivenModifier* pModifier = static_cast<hkbEventDrivenModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSStaticStringT<260> eventDrivenModifierBehaviorString;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pModifier->m_name,
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pModifier->m_name,
                                         eventDrivenModifierBehaviorString);
             BSTTuple<BSFixedString, bool> edmDataToAdd(BSFixedString(eventDrivenModifierBehaviorString.QString()),
                                                        pModifier->m_isActive);
             arData.EventDrivenModifierData.Push(edmDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_BS_DIRECT_AT_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_DIRECT_AT_MODIFIER) {
             BSDirectAtModifier* pModifier = static_cast<BSDirectAtModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSStaticStringT<260> directAtModifierBehaviorString;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pModifier->m_name.cString(),
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pModifier->m_name.cString(),
                                         directAtModifierBehaviorString);
             SavedDirectAtModifierData directAtModifierData(
                 pModifier->m_firstModify, pModifier->m_headingOffset, pModifier->m_pitchOffset,
@@ -1468,33 +1468,33 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, SavedDirectAtModifierData> directAtDataToAdd(
                 BSFixedString(directAtModifierBehaviorString.QString()), directAtModifierData);
             arData.DirectAtModifierData.Push(directAtDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_BS_GAMEBRYO_SEQUENCE_GENERATOR) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_GAMEBRYO_SEQUENCE_GENERATOR) {
             BGSGamebryoSequenceGenerator* pGenerator = static_cast<BGSGamebryoSequenceGenerator*>(pNodeClone);
             if (!pGenerator)
                 continue;
             if (abSaveClipInfo || !pGenerator->m_bLooping) {
                 BSStaticStringT<260> gamebryoSequenceGeneratorBehaviorString;
-                CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pGenerator->m_name,
+                CreateBehaviorPrependedName((*cinode)->m_behavior, pGenerator->m_name,
                                             gamebryoSequenceGeneratorBehaviorString);
                 BSTTuple<BSFixedString, float> clipDataToAdd(
                     BSFixedString(gamebryoSequenceGeneratorBehaviorString.QString()), pGenerator->GetTime());
                 arData.GamebryoSequenceData.Push(clipDataToAdd);
             }
-        } else if (iType == HKB_NODE_TYPE_BS_LIMB_IK_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_LIMB_IK_MODIFIER) {
             BSLimbIKModifier* pModifier = static_cast<BSLimbIKModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSStaticStringT<260> limbIKModifierBehaviorString;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pModifier->m_name, limbIKModifierBehaviorString);
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pModifier->m_name, limbIKModifierBehaviorString);
             BSTTuple<BSFixedString, float> limbIKDataToAdd(BSFixedString(limbIKModifierBehaviorString.QString()),
                                                            pModifier->m_currentAngle);
             arData.LimbIKModifierData.Push(limbIKDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_BS_LOOK_AT_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_LOOK_AT_MODIFIER) {
             BSLookAtModifier* pModifier = static_cast<BSLookAtModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSStaticStringT<260> lookAtModifierBehaviorString;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pModifier->m_name.cString(),
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pModifier->m_name.cString(),
                                         lookAtModifierBehaviorString);
             SavedLookAtModifierBoneDataArray bonesA(pModifier->m_bones.getSize());
             SavedLookAtModifierBoneDataArray eyeBonesA(pModifier->m_bones.getSize());
@@ -1522,29 +1522,29 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, SavedLookAtModifierData> lookAtDataToAdd(
                 BSFixedString(lookAtModifierBehaviorString.QString()), lookAtModifierData);
             arData.LookAtModifierData.Push(lookAtDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_BS_PASS_BY_TARGET_TRIGGER_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_PASS_BY_TARGET_TRIGGER_MODIFIER) {
             BSPassByTargetTriggerModifier* pModifier = static_cast<BSPassByTargetTriggerModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSStaticStringT<260> passByTargetTriggerModifierName;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pModifier->m_name.cString(),
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pModifier->m_name.cString(),
                                         passByTargetTriggerModifierName);
             BSTTuple<BSFixedString, bool> passByTargetTriggerDataToAdd(
                 BSFixedString(passByTargetTriggerModifierName.QString()), pModifier->m_targetPassed);
             arData.PassByTargetTriggerModifierData.Push(passByTargetTriggerDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_BS_TIMER_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_TIMER_MODIFIER) {
             BSTimerModifier* pModifier = static_cast<BSTimerModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSTTuple<BSFixedString, float> timerDataToAdd(BSFixedString(pModifier->m_name.cString()),
                                                           pModifier->m_secondsElapsed);
             arData.TimerModifierData.Push(timerDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_BS_TWEENER_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_TWEENER_MODIFIER) {
             BSTweenerModifier* pModifier = static_cast<BSTweenerModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSStaticStringT<260> tweenerModifierName;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pModifier->m_name.cString(), tweenerModifierName);
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pModifier->m_name.cString(), tweenerModifierName);
             SavedTweenerModifierData tweenerModifierData;
             hkbGeneratorOutput::Tracks* pTracks = arCharacter.m_generatorOutput->m_tracks;
             memcpy_s(&tweenerModifierData.CurrentTransform, sizeof(tweenerModifierData.CurrentTransform),
@@ -1557,11 +1557,11 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, SavedTweenerModifierData> tweenerDataToAdd(
                 BSFixedString(tweenerModifierName.QString()), tweenerModifierData);
             arData.TweenerModifierData.Push(tweenerDataToAdd);
-        } else if (iType == HKB_NODE_TYPE_BLENDER_GENERATOR) {
+        } else if (enodeType == HKB_NODE_TYPE_BLENDER_GENERATOR) {
             if (pNodeTemplate->getClassType() == &hkbPoseMatchingGenerator_staticClass() && pNodeClone) {
                 hkbPoseMatchingGenerator* pGenerator = static_cast<hkbPoseMatchingGenerator*>(pNodeClone);
                 BSStaticStringT<260> poseMatchingGenName;
-                CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pGenerator->m_name.cString(),
+                CreateBehaviorPrependedName((*cinode)->m_behavior, pGenerator->m_name.cString(),
                                             poseMatchingGenName);
                 hkbPoseMatchingGeneratorInternalState interalState;
                 pGenerator->getInternalState(interalState);
@@ -1572,46 +1572,46 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                                                                            saveData);
                 arData.PoseMatchGeneratorData.Push(poseMatcherData);
             }
-        } else if (iType == HKB_NODE_TYPE_LAYER_GENERATOR) {
+        } else if (enodeType == HKB_NODE_TYPE_LAYER_GENERATOR) {
             hkbLayerGenerator* pGenerator = static_cast<hkbLayerGenerator*>(pNodeClone);
             if (!pGenerator)
                 continue;
             unsigned int uiNumLayers = 0;   // Q14: declared before the start index
             const unsigned int uiFirstLayer = arData.LayerData.QSize();
             for (int i = 0; i < pGenerator->m_layers.getSize(); ++i) {
-                hkbLayer* pLayer = pGenerator->m_layers[i];
+                hkbLayer* player = pGenerator->m_layers[i];
                 const hkbLayerGenerator::LayerInternalState* pInternal =
                     (i >= 0 && i < pGenerator->m_layerInternalStates.getSize()) ? &pGenerator->m_layerInternalStates[i]
                                                                                 : 0;
-                if (pLayer && pLayer->m_generator && pInternal) {
+                if (player && player->m_generator && pInternal) {
                     arData.LayerData.Add<BSFixedString, float, unsigned char>(
-                        BSFixedString(pLayer->m_generator->m_name.cString()), pInternal->m_onFraction,
+                        BSFixedString(player->m_generator->m_name.cString()), pInternal->m_onFraction,
                         static_cast<unsigned char>(pInternal->m_fadingState));
                     ++uiNumLayers;
                 }
             }
             if (uiNumLayers) {
                 BSStaticStringT<260> layerGenName;
-                CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pGenerator->m_name.cString(), layerGenName);
+                CreateBehaviorPrependedName((*cinode)->m_behavior, pGenerator->m_name.cString(), layerGenName);
                 SavedLayerGeneratorData layerInfo;
                 layerInfo.LayerStartIndex = uiFirstLayer;
                 layerInfo.NumberOfLayers = uiNumLayers;
                 arData.LayerGeneratorData.Push(BSFixedString(layerGenName.QString()), layerInfo);
             }
-        } else if (iType == HKB_NODE_TYPE_BS_LIMB_CYCLE_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_LIMB_CYCLE_MODIFIER) {
             BSLimbCycleModifier* pModifier = static_cast<BSLimbCycleModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSStaticStringT<260> limbCycleModifierName;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pModifier->m_name.cString(), limbCycleModifierName);
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pModifier->m_name.cString(), limbCycleModifierName);
             arData.LimbCycleModifierData.Add<const BSFixedString&, short>(
                 BSFixedString(limbCycleModifierName.QString()), pModifier->m_iFrontIndex);
-        } else if (iType == HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR) {
+        } else if (enodeType == HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR) {
             hkbManualSelectorGenerator* pSelector = static_cast<hkbManualSelectorGenerator*>(pNodeClone);
             if (!pSelector)
                 continue;
             BSStaticStringT<260> modifierGeneratorName;
-            CreateBehaviorPrependedName((*ppNodeInfo)->m_behavior, pSelector->m_name.cString(), modifierGeneratorName);
+            CreateBehaviorPrependedName((*cinode)->m_behavior, pSelector->m_name.cString(), modifierGeneratorName);
             const int iNumTransitions = pSelector->m_activeTransitions.getSize();
             BSFixedString generatorName;
             const short sSelected = pSelector->m_currentGeneratorIndex;

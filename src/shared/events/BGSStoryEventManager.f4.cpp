@@ -238,10 +238,10 @@ void BGSStoryEventManager::BuildDisplayStringsForEvent(
     char (*const apBuffer)[0x104], const BGSStoryEvent &arEvent) {
   for (unsigned i = 0; i < 6; ++i)
     apBuffer[i][0] = 0;
-  const BGSStoryEventMemberArray &members =
+  const BGSStoryEventMemberArray &pmemberArray =
       *QInstance().RegisteredEventArray[arEvent.uiIndex].pMembers;
-  for (unsigned i = 0; i < members.size(); ++i) {
-    const BGSStoryEventMember &member = members[i];
+  for (unsigned i = 0; i < pmemberArray.size(); ++i) {
+    const BGSStoryEventMember &member = pmemberArray[i];
     strcpy_s(apBuffer[i], member.QName());
     strcat_s(apBuffer[i], ": ");
     switch (member.eType) {
@@ -388,9 +388,9 @@ unsigned BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::Add(BGSRegist
     BGSRegisteredStoryEventAddFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    unsigned index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), uiCapacity, sizeof(BGSRegisteredStoryEvent));
+    unsigned iindex = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), uiCapacity, sizeof(BGSRegisteredStoryEvent));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (&static_cast<BGSRegisteredStoryEvent*>(data)[index]) BGSRegisteredStoryEvent(amValue);
-    return index;
+    new (&static_cast<BGSRegisteredStoryEvent*>(data)[iindex]) BGSRegisteredStoryEvent(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Add

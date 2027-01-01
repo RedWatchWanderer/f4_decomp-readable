@@ -598,14 +598,14 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
         }
     }
 
-    Actor* pTargetActor = 0;
+    Actor* pact = 0;
     const NiPoint3A& kMyLocation = apActor->data.Location;
     if (sptarget)
     {
-        pTargetActor = sptarget->IsActor();
-        if (pTargetActor && pTargetActor != apActor)
+        pact = sptarget->IsActor();
+        if (pact && pact != apActor)
         {
-            TESPackage* prun = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
+            TESPackage* prun = pact->pCurrentProcess->CurrentPackage.pPackage;
             if (sptarget != pPlayer && (!prun || (prun->PackData.cPackType != PTYPE_FOLLOW && !prun->GetIsCreated())))
             {
                 SetProcedureIndexRunning(0);
@@ -615,31 +615,31 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
     }
 
     NiPoint3 kOffset = kMyLocation;
-    if (pTargetActor)
+    if (pact)
     {
         // Q14: the difference is read back through the vector it is held in
         const __m128& rDiff = kMyLocation - sptarget->data.Location;
         kOffset = NiPoint3(rDiff.m128_f32[0], rDiff.m128_f32[1], rDiff.m128_f32[2]);
     }
 
-    float fWaitDistance = 0.0f;
+    float fwaitdistance = 0.0f;
 
-    if (pTargetActor)
+    if (pact)
     {
         int ipackdist = pPack->pPackTarg->GetTargValue();
         if (ipackdist <= 0)
             ipackdist = 200;
         if (sptarget == pPlayer)
-            fWaitDistance = static_cast<float>(ipackdist);
+            fwaitdistance = static_cast<float>(ipackdist);
         else if (apActor->pParentCell && (apActor->pParentCell->sCellFlags & 1))
-            fWaitDistance = fAIEscortWaitDistanceInterior_uValue_str;
+            fwaitdistance = fAIEscortWaitDistanceInterior_uValue_str;
         else
-            fWaitDistance = static_cast<float>(ipackdist) * fAIEscortWaitDistanceExterior_uValue_str;
+            fwaitdistance = static_cast<float>(ipackdist) * fAIEscortWaitDistanceExterior_uValue_str;
     }
 
     if (pPack->pPackLoc && pPack->IsActorAtLocation(apActor, false, -1.0f, false))
     {
-        if (!pTargetActor)
+        if (!pact)
         {
             PackageLocation* pPackLoc = pPack->pPackLoc;
             PackageTarget* pPackTarg = pPack->pPackTarg;
@@ -726,15 +726,15 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
             NiPoint3 kTargetOffset;
             float ftargdistance = sqrtf(kOffset.x * kOffset.x + kOffset.y * kOffset.y + kOffset.z * kOffset.z);
             float fMydistance = kMyOffset.Length();
-            if (!(ftargdistance > fWaitDistance) && !(fMydistance > kTargetOffset.Length()))
+            if (!(ftargdistance > fwaitdistance) && !(fMydistance > kTargetOffset.Length()))
             {
                 AddToProcedureIndexRunning(apActor, 1);
-                if (pTargetActor->pCurrentProcess->GetPackageThatIsRunning())
+                if (pact->pCurrentProcess->GetPackageThatIsRunning())
                 {
-                    pTargetActor->pCurrentProcess->AddToProcedureIndexRunning(apActor, 1);
-                    if (pTargetActor->pCurrentProcess->GetPackageThatIsRunning()->GetIsCreated())
+                    pact->pCurrentProcess->AddToProcedureIndexRunning(apActor, 1);
+                    if (pact->pCurrentProcess->GetPackageThatIsRunning()->GetIsCreated())
                     {
-                        pTargetActor->pCurrentProcess->ClearCurrentPackage(*pTargetActor);
+                        pact->pCurrentProcess->ClearCurrentPackage(*pact);
                         SetCurrentActionComplete(true);
                         CheckforNewPackage(apActor, false);
                         return false;
@@ -751,7 +751,7 @@ bool AIProcess::ProcessEscortOneHour_High(Actor* apActor)
         {
             apActor->StopMoving(1.0f);
         }
-        else if (!sptarget || !pTargetActor || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > fdistance * fdistance)
+        else if (!sptarget || !pact || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > fdistance * fdistance)
         {
             apActor->SetPathfindingGoal(pPack->GetLocationCoord(apActor), pPack->GetLocationCell(apActor),
                                         pPack->GetLocationWorld(apActor), fdistance, 0);

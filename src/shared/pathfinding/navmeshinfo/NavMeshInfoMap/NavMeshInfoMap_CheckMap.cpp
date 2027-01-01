@@ -548,12 +548,12 @@ void NavMeshInfoMap::CheckMap()
                     {
                         if (y == centerY && x == centerX)
                             continue;
-                        const BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>* infos = FindNavMeshInfoForCellKey(pinfo->QCell()->GetWorldSpace(), ((short)y * 65536) | (unsigned short)x);
-                        if (infos)
+                        const BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>* pinfos = FindNavMeshInfoForCellKey(pinfo->QCell()->GetWorldSpace(), ((short)y * 65536) | (unsigned short)x);
+                        if (pinfos)
                         {
-                            for (unsigned int i = 0; i < infos->size; ++i)
+                            for (unsigned int i = 0; i < pinfos->size; ++i)
                             {
-                                BSNavmeshInfo* const* pdata = static_cast<BSNavmeshInfo* const*>(infos->data);
+                                BSNavmeshInfo* const* pdata = static_cast<BSNavmeshInfo* const*>(pinfos->data);
                                 potentialAdjacentInfos.Add(pdata[i]);
                             }
                         }
@@ -580,8 +580,8 @@ void NavMeshInfoMap::CheckMap()
                 {
                     if (!IsEdgePortalValid(*spPortalNavMesh, (unsigned short)i))
                         continue;
-                    BSNavmeshInfo* pOtherInfo = QNavmeshInfoMap()->GetNavmeshInfo(spPortalNavMesh->ExtraEdgeInfo[(unsigned short)i].portal.OtherMeshID);
-                    if (!pOtherInfo)
+                    BSNavmeshInfo* potherMesh = QNavmeshInfoMap()->GetNavmeshInfo(spPortalNavMesh->ExtraEdgeInfo[(unsigned short)i].portal.OtherMeshID);
+                    if (!potherMesh)
                     {
                         spPortalNavMesh->DeleteExtraEdgeInfo((unsigned short)i);
                         extraCount = spPortalNavMesh->ExtraEdgeInfo.size;
@@ -591,11 +591,11 @@ void NavMeshInfoMap::CheckMap()
                     bool bNotFound = true;
                     for (unsigned short j = 0; j < pinfo->QAdjacentMeshCount() && bNotFound; ++j)
                     {
-                        bNotFound = (pinfo->QAdjacentMesh(j) != pOtherInfo->NavMeshID);
+                        bNotFound = (pinfo->QAdjacentMesh(j) != potherMesh->NavMeshID);
                     }
                     if (bNotFound)
                     {
-                        if (potentialAdjacentInfos.Find(pOtherInfo) != -1)
+                        if (potentialAdjacentInfos.Find(potherMesh) != -1)
                         {
                             bFixNavMesh = true;
                             break;
@@ -620,13 +620,13 @@ void NavMeshInfoMap::CheckMap()
                         }
                         else
                         {
-                            bool bFoundDoorPortal = false;
-                            for (unsigned short j = 0; (unsigned int)j < spPortalNavMesh->GetDoorPortalCount() && !bFoundDoorPortal; ++j)
+                            bool bnavmeshHasDoor = false;
+                            for (unsigned short j = 0; (unsigned int)j < spPortalNavMesh->GetDoorPortalCount() && !bnavmeshHasDoor; ++j)
                             {
                                 BSNavmeshTriangleDoorPortal* pDoorPortal = spPortalNavMesh->GetDoorPortalFromArray(j);
-                                bFoundDoorPortal = pDoorPortal && pDoorPortal->spDoor && pDoorPortal->spDoor->IsEqual(spDoor);
+                                bnavmeshHasDoor = pDoorPortal && pDoorPortal->spDoor && pDoorPortal->spDoor->IsEqual(spDoor);
                             }
-                            if (!bFoundDoorPortal)
+                            if (!bnavmeshHasDoor)
                             {
                                 char sdoorID[260];
                                 spDoor->PrintDebugText(sdoorID, 260);

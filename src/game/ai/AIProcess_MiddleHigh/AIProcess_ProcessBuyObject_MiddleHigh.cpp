@@ -251,8 +251,8 @@ void ProcessBuyObject_MiddleHigh(AIProcess *self, Actor *apActor) {
         if (payee) {
           const TBO_InstanceData *instance =
               self->pAcquireObject->extra ? self->pAcquireObject->extra->GetInstanceData() : 0;
-          int value = TESValueForm_GetFormValue(reinterpret_cast<const TESForm *>(self->pAcquireObject->item), instance);
-          TESObjectREFR_PayGoldToContainer(apActor, payee, self->pAcquireObject->count * value);
+          int ivalue = TESValueForm_GetFormValue(reinterpret_cast<const TESForm *>(self->pAcquireObject->item), instance);
+          TESObjectREFR_PayGoldToContainer(apActor, payee, self->pAcquireObject->count * ivalue);
         }
       }
       if (self->pAcquireObject)

@@ -522,13 +522,13 @@ void Renderer::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& aTra
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x190, 0x10, true);
-    UnknownCopy* item = memory ? NiPointLight_ctor(memory) : nullptr;
+    UnknownCopy* plight = memory ? NiPointLight_ctor(memory) : nullptr;
     Interface3D_Renderer_LightParams params(2);
-    item->unk60 = Unknown_Point(aTranslation.x, aTranslation.y, aTranslation.z);
-    item->unk12c = aDiffuse;
-    item->unk138 = aSpecular;
-    item->unk144 = afDimmerVal;
-    params.SetObject(item);
+    plight->unk60 = Unknown_Point(aTranslation.x, aTranslation.y, aTranslation.z);
+    plight->unk12c = aDiffuse;
+    plight->unk138 = aSpecular;
+    plight->unk144 = afDimmerVal;
+    params.SetObject(plight);
     BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(&unk1e0, &params);
     NeedsLightSetupOffscreen = true;
 }
@@ -952,7 +952,7 @@ void Interface3D::Renderer::TransferCachedShaderFXQuadsForRenderer(
     const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>& arColorFXInfosA,
     const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>& arBackgroundFXInfosA)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(CachedQuadsLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> quadLock(CachedQuadsLock);
     AutoMemContext memContext(MC_UI_SYSTEM, false, __FILE__, __LINE__);
 
     for (BSTArrayConstIterator<UIShaderFXInfo> iter = arColorFXInfosA.begin(), iterEnd = arColorFXInfosA.end(); iter != iterEnd; ++iter)
@@ -1131,18 +1131,18 @@ static __forceinline bool StartsWith(const char* apString, const char* apPrefix,
 // src: PC_PDB_2019 0x140ae7310
 void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
 {
-    const BSFixedString& rGeomName = apGeometry->GetName();
+    const BSFixedString& rgeomName = apGeometry->GetName();
     const BSFixedString& rmaterialName = GetMaterialName(apGeometry);
-    bool bHasGeomName = rGeomName.QLength() != 0;
-    bool bHasMaterialName = rmaterialName.QLength() != 0;
-    if (bHasGeomName || bHasMaterialName) {
+    bool bHasGeomName = rgeomName.QLength() != 0;
+    bool bHasMatName = rmaterialName.QLength() != 0;
+    if (bHasGeomName || bHasMatName) {
         bool bMasked = false;
         if (strMaskedGeomName.QLength() || strMaskedMaterialName.QLength()) {
             bMasked = true;
             if (strMaskedGeomName.QLength())
-                bMasked &= bHasGeomName && StartsWith(rGeomName.QString(), strMaskedGeomName.QString(), strMaskedGeomName);
+                bMasked &= bHasGeomName && StartsWith(rgeomName.QString(), strMaskedGeomName.QString(), strMaskedGeomName);
             if (bMasked && strMaskedMaterialName.QLength())
-                bMasked &= bHasMaterialName && rmaterialName == strMaskedMaterialName;
+                bMasked &= bHasMatName && rmaterialName == strMaskedMaterialName;
         }
         if (bMasked) {
             static_cast<BSShaderProperty*>(static_cast<NiProperty*>(apGeometry->spProperties[1]))->SetFlag(11, true);
@@ -1151,9 +1151,9 @@ void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
             if (strScreenGeomName.QLength() || strScreenMaterialName.QLength()) {
                 bScreen = true;
                 if (strScreenGeomName.QLength())
-                    bScreen &= bHasGeomName && StartsWith(rGeomName.QString(), strScreenGeomName.QString(), strScreenGeomName);
+                    bScreen &= bHasGeomName && StartsWith(rgeomName.QString(), strScreenGeomName.QString(), strScreenGeomName);
                 if (bScreen && strScreenMaterialName.QLength())
-                    bScreen &= bHasMaterialName && rmaterialName == strScreenMaterialName;
+                    bScreen &= bHasMatName && rmaterialName == strScreenMaterialName;
             }
             if (bScreen)
                 SetupDisplay(apGeometry);
@@ -1424,15 +1424,15 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
     }
 
     if (screenmode != 0) {
-        NiAVObject *pRoot;
+        NiAVObject *pscreenRoot;
         if (screenmode == 1)
-            pRoot = spWorldAttachedElementRoot;
+            pscreenRoot = spWorldAttachedElementRoot;
         else
-            pRoot = spScreenAttachedElementRoot;
+            pscreenRoot = spScreenAttachedElementRoot;
         BSShaderManager_St_uiPipboyScreenTarget = dest;
         if (bOffscreen || UI_CustomRenderHasMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, strName)) {
             TraverseClosure visitor = { this };
-            BSVisit_TraverseScenegraphGeometries_lambda_6c82a404(pRoot, visitor);
+            BSVisit_TraverseScenegraphGeometries_lambda_6c82a404(pscreenRoot, visitor);
         } else {
             DisableDisplays();
         }
@@ -1442,15 +1442,15 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
     case 2:
     case 3:
         if (spScreenAttachedElementRoot->IsFadeNode()) {
-            MenuEffect *pEffect = ImageSpaceManager_pInstance->pEffectList_m_pBase->pMenuEffect;
+            MenuEffect *peffect = ImageSpaceManager_pInstance->pEffectList_m_pBase->pMenuEffect;
             BSAutoReadLock lock(CachedQuadsLock);
-            pEffect->pRenderer = this;
+            peffect->pRenderer = this;
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, BSGraphics::SRTM_NO_CLEAR, 0, false);
             int renderTarget = bOffscreen ? menuTarget : target;
             BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, renderTarget, BSGraphics::SRTM_NO_CLEAR);
-            pEffect->bDrawingMenus = true;
+            peffect->bDrawingMenus = true;
             ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_HUD_GLASS, renderTarget, 0);
-            pEffect->bDrawingMenus = false;
+            peffect->bDrawingMenus = false;
         } else {
             SetClear(ClearColor);
             BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, bOffscreen ? menuTarget : target, bClearRenderTarget ? BSGraphics::SRTM_CLEAR : 3);
@@ -2092,11 +2092,11 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
     spAccum->bRenderDecals = !abUseForwardRenderer;
 
     BSShaderManager_St_ForceEffectShaderPremultAlpha = bUseFullPremultAlpha ? true : BSShaderManager_St_ForceEffectShaderPremultAlpha;
-    bool bOldState = ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
+    bool asyncAO = ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
     ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = false;
 
     bool hbao = NVHBAO_bEnable.uValue.b;
-    bool bOldEffectA = ImageSpaceManager_pInstance->pEffects->pEffectA->IsActive();
+    bool ao = ImageSpaceManager_pInstance->pEffects->pEffectA->IsActive();
     bool bOldEffectB = ImageSpaceManager_pInstance->pEffects->pEffectB->IsActive();
     bool saocs = ImageSpaceManager_pInstance->pEffects->pEffectC->bOption;
     if (!EnableAO) {
@@ -2197,11 +2197,11 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
         ImageSpaceManager_pInstance->pEffects->pEffectB->bIsActive = bOldEffectB;
         NVHBAO_bEnable.uValue.b = hbao;
         SettingHandlerMap_SettingUpdated(NVHBAO_bEnable);
-        ImageSpaceManager_pInstance->pEffects->pEffectA->bIsActive = bOldEffectA;
+        ImageSpaceManager_pInstance->pEffects->pEffectA->bIsActive = ao;
         ImageSpaceManager_pInstance->pEffects->pEffectC->SetOption(saocs);
     }
     BSShaderManager_St_cSceneGraph = 0;
-    ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = bOldState;
+    ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = asyncAO;
 }
 }   // namespace ns_Interface3D_Renderer_DrawModel
 

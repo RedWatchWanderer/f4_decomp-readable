@@ -224,10 +224,10 @@ namespace
         Functor& arNodeAndTangentFunctor)
     {
         bool bret = false;
-        float fAngleLength = arArc.GetAngleLength();
-        if ((fAngleLength > arParameters.fMinThresholdAngle &&
+        float fangleDelta = arArc.GetAngleLength();
+        if ((fangleDelta > arParameters.fMinThresholdAngle &&
              arPOV.SphereData.fRadius > arParameters.fMinThresholdRadius) ||
-            fAngleLength > arParameters.fMaxThresholdAngle)
+            fangleDelta > arParameters.fMaxThresholdAngle)
         {
             bret = IterateOverArc(
                 arNodeAndTangentFunctor,

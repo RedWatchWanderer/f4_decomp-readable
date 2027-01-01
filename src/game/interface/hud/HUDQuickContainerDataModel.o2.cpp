@@ -1102,10 +1102,10 @@ template <>
 void BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120> >::ConstructDefaultItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
-    InventoryItemDisplayData* next = static_cast<InventoryItemDisplayData*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        if (next)
-            InventoryItemDisplayData_ctor_InventoryUserUIInterface(next);
+    InventoryItemDisplayData* ploc = static_cast<InventoryItemDisplayData*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        if (ploc)
+            InventoryItemDisplayData_ctor_InventoryUserUIInterface(ploc);
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_InventoryItemDisplayData
 
@@ -1465,9 +1465,9 @@ template<>
 // src: PC_PDB_2019 0x140aa1b60
 void BSTArray<StackEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    StackEntry* next = static_cast<StackEntry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~StackEntry();
+    StackEntry* ploc = static_cast<StackEntry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~StackEntry();
 }
 }   // namespace ns_BSTArray_DestructItems_BGSInventoryItem
 
@@ -1695,9 +1695,9 @@ bool BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SmallArray* sel
 
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >
         functor(&self->m_kAllocator);
-    bool ok = BSTArrayBase_InsertUninitialized(&self->m_kBase, &functor, pData, uiCount, aiIndex,
+    bool bres = BSTArrayBase_InsertUninitialized(&self->m_kBase, &functor, pData, uiCount, aiIndex,
                             sizeof(uint16_t));
-    if (ok)
+    if (bres)
     {
         uint16_t* pSlot = (uint16_t*)((self->m_kAllocator.m_uiFlags & 0x80000000)
                                           ? self->m_kAllocator.m_auInline
@@ -1706,7 +1706,7 @@ bool BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SmallArray* sel
             *pSlot = *aValue;
     }
 
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert
 
@@ -5207,27 +5207,27 @@ struct UshortArraySmall8 : BSTSmallArrayHeapAllocator<8>, BSTArrayBase {
 // the block could not grow.
 bool UshortArraySmall8::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, 2  /* sizeof(ushort) */);
+                bres = Allocate(aiNewSize, 2  /* sizeof(ushort) */);
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, 2  /* sizeof(ushort) */);
+                bres = Reallocate(aiNewSize, size, 0, 0, 2  /* sizeof(ushort) */);
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_SetSize
 
@@ -5270,7 +5270,7 @@ void BSTArray_DestructItems_InventoryItemDisplayData(BSTArray_InventoryItemDispl
 
 bool BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_SetSize(BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->Data()) {
             uint32_t count = array->iSize;
@@ -5288,15 +5288,15 @@ bool BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_SetSize(BS
     } else {
         uint32_t size = array->iSize;
         if (aiNewSize == size) {
-            ok = true;
+            bres = true;
         } else {
             uint32_t capacity = array->capacity & 0x7fffffff;
             if (aiNewSize > capacity) {
                 if (capacity == 0)
-                    ok = BSTSmallArrayHeapAllocatorCore_Allocate(array, aiNewSize, 0x18, 0x78);
+                    bres = BSTSmallArrayHeapAllocatorCore_Allocate(array, aiNewSize, 0x18, 0x78);
                 else
-                    ok = BSTSmallArrayHeapAllocatorCore_Reallocate(array, aiNewSize, size, 0, 0, 0x18, 0x78);
-                if (ok)
+                    bres = BSTSmallArrayHeapAllocatorCore_Reallocate(array, aiNewSize, size, 0, 0, 0x18, 0x78);
+                if (bres)
                     BSTArray_ConstructDefaultItems_InventoryItemDisplayData(array, array->iSize, aiNewSize - array->iSize);
             } else if (aiNewSize < size) {
                 BSTArray_DestructItems_InventoryItemDisplayData(array, aiNewSize, size - aiNewSize);
@@ -5305,9 +5305,9 @@ bool BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_SetSize(BS
             }
         }
     }
-    if (ok)
+    if (bres)
         array->iSize = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_SetSize
 

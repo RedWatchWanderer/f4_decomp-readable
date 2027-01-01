@@ -48,10 +48,10 @@ protected:
 
 NiAnimationKey* NiLinBoolKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiLinBoolKey* keys = new NiLinBoolKey[uiNumKeys];
+    NiLinBoolKey* pkStepBoolKeys = new NiLinBoolKey[uiNumKeys];
     for (unsigned int i = 0; i < uiNumKeys; ++i)
-        keys[i].LoadBinary(stream);
-    return keys;
+        pkStepBoolKeys[i].LoadBinary(stream);
+    return pkStepBoolKeys;
 }
 }   // namespace ns_NiStepBoolKey_CreateFromStream
 
@@ -164,27 +164,27 @@ protected:
 
 bool NiStepBoolKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiStepBoolKey* pkOldKeys = (NiStepBoolKey*)pkKeys;
+    NiStepBoolKey* pkStepBoolKeys = (NiStepBoolKey*)pkKeys;
     unsigned int uiInsertAt = 0;
-    if (OkayToInsert(fTime, pkOldKeys, uiNumKeys, uiInsertAt, sizeof(NiStepBoolKey)))
+    if (OkayToInsert(fTime, pkStepBoolKeys, uiNumKeys, uiInsertAt, sizeof(NiStepBoolKey)))
     {
         NiStepBoolKey* pkNewKeys = new NiStepBoolKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiStepBoolKey);
-        NiMemcpy(pkNewKeys, uiDestSize, pkOldKeys, uiInsertAt * sizeof(NiStepBoolKey));
+        NiMemcpy(pkNewKeys, uiDestSize, pkStepBoolKeys, uiInsertAt * sizeof(NiStepBoolKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiStepBoolKey);
-            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkOldKeys[uiInsertAt], uiDestSize);
+            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkStepBoolKeys[uiInsertAt], uiDestSize);
         }
 
-        bool bValue = GenInterpDefault(fTime, pkOldKeys, STEPKEY, uiNumKeys, sizeof(NiStepBoolKey));
+        bool bValue = GenInterpDefault(fTime, pkStepBoolKeys, STEPKEY, uiNumKeys, sizeof(NiStepBoolKey));
 
         NiStepBoolKey* pkNewKey = &pkNewKeys[uiInsertAt];
         pkNewKey->m_fTime = fTime;
         pkNewKey->SetBool(bValue);
 
         uiNumKeys++;
-        delete[] pkOldKeys;
+        delete[] pkStepBoolKeys;
         pkKeys = pkNewKeys;
         return true;
     }

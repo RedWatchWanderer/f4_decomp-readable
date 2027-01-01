@@ -205,25 +205,25 @@ bool Explosion::RunLOSPick(const Explosion* apExplosion, const NiPoint3A& aLocat
         if (p3D && p3D->m_kWorldBound.m_iRadiusAsInt != 0)
         {
             TESObjectCELL* pCell = apTarget->pParentCell;
-            bhkWorld* pWorld = pCell ? pCell->GetHavokWorld() : 0;
-            if (!pWorld)
+            bhkWorld* pw = pCell ? pCell->GetHavokWorld() : 0;
+            if (!pw)
                 return false;
             __declspec(align(16)) NiPoint3A actorCenter;
             actorCenter.x = p3D->m_kWorldBound.m_kCenter.x;
             actorCenter.y = p3D->m_kWorldBound.m_kCenter.y;
             actorCenter.z = p3D->m_kWorldBound.m_kCenter.z;
             Actor* pActor = apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0;
-            AIProcess* pProcess = pActor ? GetCurrentProcess(pActor) : 0;
-            if (pProcess && AIProcess_GetPoseBound(pProcess) != 0)
+            AIProcess* pprocess = pActor ? GetCurrentProcess(pActor) : 0;
+            if (pprocess && AIProcess_GetPoseBound(pprocess) != 0)
             {
                 hkAabb aabb;
                 aabb.setEmpty();
-                AIProcess_GetPoseBound(pProcess)->GetAabb(aabb);
+                AIProcess_GetPoseBound(pprocess)->GetAabb(aabb);
                 if (aabb.isValid())
                 {
-                    hkVector4f vCenter;
-                    aabb.getCenter(vCenter);
-                    SetQuad(actorCenter, _mm_mul_ps(vCenter.m_quad, vHk2BSScaleSC_Explosion));
+                    hkVector4f centerHK;
+                    aabb.getCenter(centerHK);
+                    SetQuad(actorCenter, _mm_mul_ps(centerHK.m_quad, vHk2BSScaleSC_Explosion));
                 }
             }
 
@@ -248,15 +248,15 @@ bool Explosion::RunLOSPick(const Explosion* apExplosion, const NiPoint3A& aLocat
             __declspec(align(16)) NiPoint3A length;
             SetQuad(length, _mm_sub_ps(vToTarget, vStart));
             bhkPickData pd(filter, start, location);
-            ExplosionClosestHitCollector collector(apExplosion, *pWorld->spWorldNP);
+            ExplosionClosestHitCollector collector(apExplosion, *pw->spWorldNP);
             hknpCollisionQueryCollector* pCollector = &collector;
             pd.pnpCollector = pCollector;
             pd.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
             pd.CustomCollideLayers = 0x20026216;
-            pWorld->PickObject(pd);
+            pw->PickObject(pd);
 
-            bool bClear = true;
-            for (int i = 0; bClear && i < (pCollector->hasHit() == true ? 1 : 0); ++i)
+            bool bpickResult = true;
+            for (int i = 0; bpickResult && i < (pCollector->hasHit() == true ? 1 : 0); ++i)
             {
                 const hknpRayCastQueryResult& hit = (&collector.m_hit)[i];
                 __declspec(align(16)) NiPoint3A hitOffset;
@@ -267,12 +267,12 @@ bool Explosion::RunLOSPick(const Explosion* apExplosion, const NiPoint3A& aLocat
                     TESObjectREFR* pRef = TESObjectREFR_FindReferenceFor3D(pd.GetNiAVObject(hit));
                     if (pRef)
                         pRef->IncRefCount();
-                    bClear = pRef == apTarget;
+                    bpickResult = pRef == apTarget;
                     if (pRef)
                         pRef->DecRefCount();
                 }
             }
-            return bClear;
+            return bpickResult;
         }
     }
     return false;

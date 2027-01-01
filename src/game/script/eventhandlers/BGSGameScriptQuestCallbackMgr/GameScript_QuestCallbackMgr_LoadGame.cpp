@@ -372,52 +372,52 @@ private:
 bool GameScript::QuestCallbackMgr::LoadGame(const BSStorage& akStorage)
 {
     unsigned int uiquestFormID = 0;
-    unsigned int uiCount = 0;
-    bool bResult;
+    unsigned int uicount = 0;
+    bool bretVal;
     {
         BSAutoLock<BSSpinLock> lock(kWaitingOnQuestStartLock);
-        bResult = akStorage.ReadData(uiCount);
+        bretVal = akStorage.ReadData(uicount);
         BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStartScripts> pitem;
-        for (unsigned int i = 0; i < uiCount && bResult; ++i) {
-            bResult = ReadFormIDFromSave(akStorage, uiquestFormID);
-            if (bResult) {
+        for (unsigned int i = 0; i < uicount && bretVal; ++i) {
+            bretVal = ReadFormIDFromSave(akStorage, uiquestFormID);
+            if (bretVal) {
                 pitem = new QuestMgrInternal::WaitingOnQuestStartScripts();
-                bResult = pitem->Load(akStorage);
-                if (bResult)
+                bretVal = pitem->Load(akStorage);
+                if (bretVal)
                     kWaitingOnQuestStart.SetAt(uiquestFormID, pitem);
             }
         }
     }
-    if (bResult) {
+    if (bretVal) {
         {
             BSAutoLock<BSSpinLock> lock(kWaitingOnQuestStageLock);
-            bResult = akStorage.ReadData(uiCount);
+            bretVal = akStorage.ReadData(uicount);
             BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts> pitem;
-            for (unsigned int i = 0; i < uiCount && bResult; ++i) {
-                bResult = ReadFormIDFromSave(akStorage, uiquestFormID);
-                if (bResult) {
+            for (unsigned int uicurItem = 0; uicurItem < uicount && bretVal; ++uicurItem) {
+                bretVal = ReadFormIDFromSave(akStorage, uiquestFormID);
+                if (bretVal) {
                     pitem = new QuestMgrInternal::WaitingOnQuestStageScripts(uiquestFormID);
-                    bResult = pitem->Load(akStorage);
-                    if (bResult)
+                    bretVal = pitem->Load(akStorage);
+                    if (bretVal)
                         kWaitingOnQuestStage.SetAt(uiquestFormID, pitem);
                 }
             }
         }
-        if (bResult) {
+        if (bretVal) {
             BSAutoLock<BSSpinLock> lock(kWaitingOnProcessEventLock);
             unsigned int uieventID = 0;
-            bResult = akStorage.ReadData(uiCount);
+            bretVal = akStorage.ReadData(uicount);
             BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts> pitem;
-            for (unsigned int i = 0; i < uiCount && bResult; ++i) {
-                bResult = ReadFormIDFromSave(akStorage, uieventID);
-                if (bResult) {
+            for (unsigned int uicurItem = 0; uicurItem < uicount && bretVal; ++uicurItem) {
+                bretVal = ReadFormIDFromSave(akStorage, uieventID);
+                if (bretVal) {
                     pitem = new QuestMgrInternal::WaitingOnProcessEventScripts();
-                    bResult = pitem->Load(akStorage);
-                    if (bResult)
+                    bretVal = pitem->Load(akStorage);
+                    if (bretVal)
                         kWaitingOnProcessEvent.SetAt(uieventID, pitem);
                 }
             }
         }
     }
-    return bResult;
+    return bretVal;
 }

@@ -434,19 +434,19 @@ void PipboyInventoryMenu::DropCurrentItem(int aiSelectedIndex, uint32_t auiCount
     uint32_t handleID = pItem->GetMember<Unknown_UIntValue>(PipboyInventoryData_HandleIDKeySC)->Value;
     PipboyArray* pStacks = pItem->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
     const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
-    uint32_t uiTotal = 0;
+    uint32_t quantityBeforeDrop = 0;
     Unknown_IDArray stackIDs;
     for (uint32_t i = 0; i < pStacks->GetSize(); ++i) {
-        uint32_t uiStackID = static_cast<Unknown_UIntValue*>(pStacks->Data()[i])->Value;
-        const BGSInventoryItem::Stack* pstack = apItem->GetStackAt(uiStackID);
+        uint32_t stackID = static_cast<Unknown_UIntValue*>(pStacks->Data()[i])->Value;
+        const BGSInventoryItem::Stack* pstack = apItem->GetStackAt(stackID);
         if (pstack) {
-            uiTotal += pstack->uiCount;
-            stackIDs.Add(uiStackID);
+            quantityBeforeDrop += pstack->uiCount;
+            stackIDs.Add(stackID);
         }
     }
     DropItem(handleID, stackIDs, auiCount);
-    uint32_t uiRemaining = uiTotal - auiCount;
-    if (uiRemaining == 0 || (apItem->pObject && apItem->pObject->cFormType == 0x2c && uiRemaining == 1)) {
+    uint32_t quantityAfterDrop = quantityBeforeDrop - auiCount;
+    if (quantityAfterDrop == 0 || (apItem->pObject && apItem->pObject->cFormType == 0x2c && quantityAfterDrop == 1)) {
         UpdateItem3D(aiSelectedIndex);
     }
 }

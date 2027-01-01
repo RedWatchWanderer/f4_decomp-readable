@@ -191,16 +191,16 @@ bool LoadSuspendedScriptArray(const BSStorage& akStorage, BSTArray<SuspendedScri
 bool GameScript::LoadSuspendedScriptArray(const BSStorage& akStorage, BSTArray<SuspendedScript, BSTArrayHeapAllocator>& arkSuspendedScripts)
 {
     arkSuspendedScripts.Clear();
-    unsigned int uiCount = 0;
-    bool bSuccess = akStorage.Read(uiCount) == ::BSStorageDefs::NONE;
-    for (unsigned int i = 0; i < uiCount && bSuccess; ++i)
+    unsigned int uicount = 0;
+    bool bretVal = akStorage.Read(uicount) == ::BSStorageDefs::NONE;
+    for (unsigned int uicurItem = 0; uicurItem < uicount && bretVal; ++uicurItem)
     {
         SuspendedScript kscript;
-        bSuccess = akStorage.Read(kscript.uiStackID) == ::BSStorageDefs::NONE;
-        if (bSuccess)
+        bretVal = akStorage.Read(kscript.uiStackID) == ::BSStorageDefs::NONE;
+        if (bretVal)
             arkSuspendedScripts.Add(kscript);
     }
-    return bSuccess;
+    return bretVal;
 }
 }   // namespace ns_GameScript_LoadSuspendedScriptArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1747,25 +1747,25 @@ struct Msg1 {
 uint32_t LocalFn(IVirtualMachine* aVM) {
     GameScript_ConverterLock.Lock();
     if (!converted) {
-        const char* name = sVMTraceStatusOfQuest_uValue_str;
+        const char* pformString = sVMTraceStatusOfQuest_uValue_str;
         converted = 1;
-        if (name && *name) {
-            TESForm* n = TESForm_GetFormByString(name, 0x2c);
-            if (n) {
-                if (n->cFormType == QUST_ID) {
-                    questFormIDToTrack = n->iFormID;
-                    TESForm* s = n;
+        if (pformString && *pformString) {
+            TESForm* pform = TESForm_GetFormByString(pformString, 0x2c);
+            if (pform) {
+                if (pform->cFormType == QUST_ID) {
+                    questFormIDToTrack = pform->iFormID;
+                    TESForm* s = pform;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_vftable, &s);
                     aVM->PostCachedErrorToLogger(&m, 0);
                 } else {
-                    TESForm* s = n;
+                    TESForm* s = pform;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_vftable, &s);
                     aVM->PostCachedErrorToLogger(&m, 2);
                 }
             } else {
-                const char* s = name;
+                const char* s = pformString;
                 Msg1 m;
                 m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_vftable, &s);
                 aVM->PostCachedErrorToLogger(&m, 2);

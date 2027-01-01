@@ -308,23 +308,23 @@ void LockpickingMenu::CreateSweetSpot() {
     fSweetSpotLength = GamePlayFormulas::GetSweetSpotAngle(flockpickSkill, LockpickingMenu_eLockLevel_S, uiPicksBroken, fperkBonuses);
     fPartialPickLength = GamePlayFormulas::GetPartialPickAngle(flockpickSkill, LockpickingMenu_eLockLevel_S);
 
-    float fHalfSweetSpot = fSweetSpotLength * 0.5f;
-    float fMinAngle = fHalfSweetSpot - fPickMaxAngle_uValue_str;
-    float fMaxAngle = fPickMaxAngle_uValue_str - fHalfSweetSpot;
-    fSweetSpotCenter = BSRandom::Float0To1() * (fMaxAngle - fMinAngle) + fMinAngle;
+    float fvalidRadius = fSweetSpotLength * 0.5f;
+    float fminValidAngle = fvalidRadius - fPickMaxAngle_uValue_str;
+    float fmaxValidAngle = fPickMaxAngle_uValue_str - fvalidRadius;
+    fSweetSpotCenter = BSRandom::Float0To1() * (fmaxValidAngle - fminValidAngle) + fminValidAngle;
 
     float fstartingRange = 0.0f;
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_LOCKPICKING_STARTING_ANGLE, pPlayer_2, &fstartingRange);
     if (fstartingRange > 0.0f) {
         float fUpper = fSweetSpotCenter + fstartingRange;
-        if (fMaxAngle >= fUpper) {
-            fMaxAngle = fUpper;
+        if (fmaxValidAngle >= fUpper) {
+            fmaxValidAngle = fUpper;
         }
         float fLower = fSweetSpotCenter - fstartingRange;
-        if (fMinAngle <= fLower) {
-            fMinAngle = fLower;
+        if (fminValidAngle <= fLower) {
+            fminValidAngle = fLower;
         }
-        fPickAngle = BSRandom::Float(fMinAngle, fMaxAngle);
+        fPickAngle = BSRandom::Float(fminValidAngle, fmaxValidAngle);
     }
 
     fPickBreakSecs = GamePlayFormulas::GetPickBreakSeconds(flockpickSkill, LockpickingMenu_eLockLevel_S, 1.0f);

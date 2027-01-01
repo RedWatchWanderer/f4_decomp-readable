@@ -197,12 +197,12 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
     }
 
     TESObjectREFR *reference = spactorRef;
-    Actor *actor = reference->cFormType == ACHR_ID ? static_cast<Actor *>(reference) : nullptr;
-    if (actor && static_cast<WEAPON_STATE>(actor->nWeaponState) < 3) {
-        AIProcess *process = actor->pCurrentProcess;
-        if (process && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH && Methods(actor)->GetBiped(actor).pPtr == this &&
+    Actor *pactor = reference->cFormType == ACHR_ID ? static_cast<Actor *>(reference) : nullptr;
+    if (pactor && static_cast<WEAPON_STATE>(pactor->nWeaponState) < 3) {
+        AIProcess *process = pactor->pCurrentProcess;
+        if (process && Actor_GetProcessLevel(pactor) == PROCESS_TYPE_HIGH && Methods(pactor)->GetBiped(pactor).pPtr == this &&
             (!pSaveLoadGame || !pSaveLoadGame->HasFlag(1)))
-            AIProcess_FindSpecialIdletoPlay(process, *actor, DO_ACTION_ACTIVATE, apTorch, 0);
+            AIProcess_FindSpecialIdletoPlay(process, *pactor, DO_ACTION_ACTIVATE, apTorch, 0);
     }
 
     if (object[slot].Parent.pObject && object[slot].spPartClone) {

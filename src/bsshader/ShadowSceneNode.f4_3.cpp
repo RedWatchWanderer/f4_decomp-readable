@@ -29,13 +29,13 @@ template <>
 unsigned int BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::Add<NiPointer<BSMultiBoundRoom> >(NiPointer<BSMultiBoundRoom> aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, capacity, sizeof(BSMultiBoundNode*));
-    if (uiIndex != (unsigned int)-1)
+    unsigned int iindex = AddUninitialized(functor, capacity, sizeof(BSMultiBoundNode*));
+    if (iindex != (unsigned int)-1)
     {
         NiPointer<BSMultiBoundRoom> spRoom(aP0);
-        new (QData() + uiIndex) BSMultiBoundNode*(spRoom);
+        new (QData() + iindex) BSMultiBoundNode*(spRoom);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSMultiBoundNode
 
@@ -103,12 +103,12 @@ unsigned int BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::Add<NiPoint
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int index = AddUninitialized(functor, currentCapacity, sizeof(NiPointer<NiAVObject>));
-    if (index != 0xFFFFFFFF)
+    unsigned int iindex = AddUninitialized(functor, currentCapacity, sizeof(NiPointer<NiAVObject>));
+    if (iindex != 0xFFFFFFFF)
     {
         NiPointer<NiAVObject> item(aP0);
-        new (static_cast<NiPointer<NiAVObject>*>(data) + index) NiPointer<NiAVObject>(item);
+        new (static_cast<NiPointer<NiAVObject>*>(data) + iindex) NiPointer<NiAVObject>(item);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NiAVObject_BSMultiBoundRoom

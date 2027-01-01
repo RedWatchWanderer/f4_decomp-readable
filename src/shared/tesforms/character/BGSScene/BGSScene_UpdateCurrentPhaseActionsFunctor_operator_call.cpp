@@ -208,9 +208,9 @@ BSContainer::ForEachResult BGSScene::UpdateCurrentPhaseActionsFunctor::operator(
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
         TESObjectREFR* ref = spref;
-        Actor* pActor = nullptr;
+        Actor* pact = nullptr;
         if (ref != nullptr && ref->cFormType == 0x41)
-            pActor = static_cast<Actor*>(ref);
+            pact = static_cast<Actor*>(ref);
 
         if (apAction->bActive && !apAction->GetInPhaseRange(iphase))
         {
@@ -220,7 +220,7 @@ BSContainer::ForEachResult BGSScene::UpdateCurrentPhaseActionsFunctor::operator(
         else if (!apAction->bActive && apAction->GetInPhaseRange(iphase) && !apAction->bActionComplete)
         {
             if ((ref != nullptr && ref != TESObjectREFR_pPlayerRefr &&
-                 ((IsActorUnavailable(pActor)) ||
+                 ((IsActorUnavailable(pact)) ||
                   (GetCurrentScene(ref) != nullptr && GetCurrentScene(ref) != pParentScene))))
             {
                 apAction->EndAction(pParentScene);
@@ -234,7 +234,7 @@ BSContainer::ForEachResult BGSScene::UpdateCurrentPhaseActionsFunctor::operator(
         }
         if (apAction->bActive)
         {
-            if (IsActorUnavailable(pActor))
+            if (IsActorUnavailable(pact))
             {
                 apAction->EndAction(pParentScene);
             }

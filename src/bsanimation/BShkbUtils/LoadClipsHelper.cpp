@@ -646,17 +646,17 @@ namespace
 		BShkbUtils::GraphTraverser traverser(4, apRootNode);
 		short nextAnimationIndex = 0;   // Q14: the next binding index to hand out
 
-		for (hkbNode* pNode = traverser.Next(); pNode; pNode = traverser.Next())
+		for (hkbNode* pcurr = traverser.Next(); pcurr; pcurr = traverser.Next())
 		{
-			if (7 == pNode->m_type)
+			if (7 == pcurr->m_type)
 			{
 				arbHasUserControlledGenerators = true;
 				continue;
 			}
-			if (4 != pNode->m_type)
+			if (4 != pcurr->m_type)
 				continue;
 
-			hkbClipGenerator* pClipGenerator = static_cast<hkbClipGenerator*>(pNode);
+			hkbClipGenerator* pClipGenerator = static_cast<hkbClipGenerator*>(pcurr);
 			if (pClipGenerator->mode == hkbClipGenerator::MODE_USER_CONTROLLED)
 				arbHasUserControlledGenerators = true;
 			if (!pClipGenerator->animationName)

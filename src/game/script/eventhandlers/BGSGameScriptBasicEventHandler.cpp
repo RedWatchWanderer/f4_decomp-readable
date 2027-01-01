@@ -3378,17 +3378,17 @@ namespace GameScript
 // src: PC_PDB_2019 0x14145fce0
 BSContainer::ForEachResult AliasInitLambda::BGSGameScriptBasicEventHandler_lambda_2311f1ee_operator_call(BGSBaseAlias* apAlias) const throw()
 {
-    uint64_t hAlias = __this->pHandlePolicy->GetHandleForObject(0xa0, apAlias);
+    uint64_t haliasHandle = __this->pHandlePolicy->GetHandleForObject(0xa0, apAlias);
     {
         BSTThreadScrapFunction<bool(const BSTSmartPointer<BSScript::Object>&)> kNoFilter;
         BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> kArgs(&BSScript::ZeroFunctionArguments);
-        __this->pGameVM->SendEventToObjectAndRelated(hAlias, sOnAliasInitEventC, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+        __this->pGameVM->SendEventToObjectAndRelated(haliasHandle, sOnAliasInitEventC, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     }
     if (breset)
     {
         BSTThreadScrapFunction<bool(const BSTSmartPointer<BSScript::Object>&)> kNoFilter;
         BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> kArgs(&BSScript::ZeroFunctionArguments);
-        __this->pGameVM->SendEventToObjectAndRelated(hAlias, sOnAliasResetEventC, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+        __this->pGameVM->SendEventToObjectAndRelated(haliasHandle, sOnAliasResetEventC, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     }
     return BSContainer::kContinue;
 }
@@ -4095,9 +4095,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(const void* 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         BSTSmartPointer_BSScript_Object pnewObj;
         pnewObj.pPtr = NULL;
-        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x90, form);
+        uint64_t hobjHandle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x90, form);
         const char* className = BSFixedString_QString(&typeInfo->sName);
-        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+        if (!arVM->FindBoundObject(hobjHandle, className, false, pnewObj, false)
             && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_BGSMod_Attachment_Mod(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
@@ -4720,16 +4720,16 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 void BSScript_Internal_BindCObject_BGSMod_Attachment_Mod(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
-    int id = 0;
+    int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->GetTypeIDForScriptObject(&held->value, &id)) {
+    if (arVM->GetTypeIDForScriptObject(&held->value, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x90, akCObj);
-        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }

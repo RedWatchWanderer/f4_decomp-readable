@@ -677,7 +677,7 @@ FlashDirectionalHitIndicators::FlashDirectionalHitIndicators(const Scaleform::GF
     SubObjectsInit.initDisplayInfo.SetX(0.0);
     SubObjectsInit.initDisplayInfo.SetY(0.0);
 
-    for (unsigned int uiIndicator = 0; uiIndicator < static_cast<unsigned int>(HUDNamespace_iMaxDirectionalHitIndicators.uValue.i); ++uiIndicator)
+    for (unsigned int uiindex = 0; uiindex < static_cast<unsigned int>(HUDNamespace_iMaxDirectionalHitIndicators.uValue.i); ++uiindex)
     {
         AddChild(DirectionalHitIndicatorsA, SubObjectsInit);
         ShaderFXObjectsA.Add(DirectionalHitIndicatorsA.GetLast().get());

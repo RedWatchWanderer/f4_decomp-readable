@@ -110,19 +110,19 @@ bool BSOrientedBoxConstructor::CreateTriangleData(ShapePoints &arVertexArray, vo
     arVertexArray.setSize(8);
     arIndicesArray.setSize(36);
     NiPoint3 up(0.0f, 0.0f, 1.0f);
-    NiPoint3 side = (LeftVertex - RightVertex).cross(up);
-    side.z = 0.0f;
-    side.unitize();
-    side = side * fDepth;
-    NiPoint3 lift(0.0f, 0.0f, fHeight);
-    arVertexArray[0] = RightVertex - side + lift;
-    arVertexArray[1] = RightVertex + side + lift;
-    arVertexArray[2] = RightVertex - side;
-    arVertexArray[3] = RightVertex + side;
-    arVertexArray[4] = LeftVertex - side + lift;
-    arVertexArray[5] = LeftVertex + side + lift;
-    arVertexArray[6] = LeftVertex - side;
-    arVertexArray[7] = LeftVertex + side;
+    NiPoint3 perpVector = (LeftVertex - RightVertex).cross(up);
+    perpVector.z = 0.0f;
+    perpVector.unitize();
+    perpVector = perpVector * fDepth;
+    NiPoint3 heightVector(0.0f, 0.0f, fHeight);
+    arVertexArray[0] = RightVertex - perpVector + heightVector;
+    arVertexArray[1] = RightVertex + perpVector + heightVector;
+    arVertexArray[2] = RightVertex - perpVector;
+    arVertexArray[3] = RightVertex + perpVector;
+    arVertexArray[4] = LeftVertex - perpVector + heightVector;
+    arVertexArray[5] = LeftVertex + perpVector + heightVector;
+    arVertexArray[6] = LeftVertex - perpVector;
+    arVertexArray[7] = LeftVertex + perpVector;
 
     arIndicesArray[0] = 4;
     arIndicesArray[1] = 6;
@@ -270,15 +270,15 @@ bool BSOrientedBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *
     side.z = 0.0f;
     side.unitize();
     side = side * fDepth;
-    NiPoint3 lift(0.0f, 0.0f, fHeight);
+    NiPoint3 heightVector(0.0f, 0.0f, fHeight);
     arVertexArray.setSize(16);
     arBoolArray.setSize(16);
 
     // Trace the top and bottom outlines, then the remaining vertical edges.
-    arVertexArray[0] = LeftVertex + side + lift;
-    arVertexArray[1] = RightVertex + side + lift;
-    arVertexArray[2] = RightVertex - side + lift;
-    arVertexArray[3] = LeftVertex - side + lift;
+    arVertexArray[0] = LeftVertex + side + heightVector;
+    arVertexArray[1] = RightVertex + side + heightVector;
+    arVertexArray[2] = RightVertex - side + heightVector;
+    arVertexArray[3] = LeftVertex - side + heightVector;
     arVertexArray[4] = arVertexArray[0];
     arVertexArray[5] = LeftVertex + side;
     arVertexArray[6] = LeftVertex - side;
@@ -414,8 +414,8 @@ public:
 // src: PC_PDB_2019 0x141d05210
 void BSSphereConstructor::CreateVertexArray(BSScrapArray<NiPoint3> &arVertexArray)
 {
-    const float f = 1.0f / sqrtf(2.0f);
-    const float nf = -f;
+    const float fsqrt2Recip = 1.0f / sqrtf(2.0f);
+    const float nf = -fsqrt2Recip;
     unsigned iterations = uiIterations;
     if (!iterations) {
         if (fRadius >= 64.0f)
@@ -426,53 +426,53 @@ void BSSphereConstructor::CreateVertexArray(BSScrapArray<NiPoint3> &arVertexArra
     arVertexArray.reserve(24 << (2 * iterations));
     arVertexArray.setSize(24);
     arVertexArray[0] = NiPoint3(0.0f, 0.0f, 1.0f);
-    arVertexArray[1] = NiPoint3(f, nf, 0.0f);
-    arVertexArray[2] = NiPoint3(f, f, 0.0f);
+    arVertexArray[1] = NiPoint3(fsqrt2Recip, nf, 0.0f);
+    arVertexArray[2] = NiPoint3(fsqrt2Recip, fsqrt2Recip, 0.0f);
     arVertexArray[3] = NiPoint3(0.0f, 0.0f, 1.0f);
-    arVertexArray[4] = NiPoint3(f, f, 0.0f);
-    arVertexArray[5] = NiPoint3(nf, f, 0.0f);
+    arVertexArray[4] = NiPoint3(fsqrt2Recip, fsqrt2Recip, 0.0f);
+    arVertexArray[5] = NiPoint3(nf, fsqrt2Recip, 0.0f);
     arVertexArray[6] = NiPoint3(0.0f, 0.0f, 1.0f);
-    arVertexArray[7] = NiPoint3(nf, f, 0.0f);
+    arVertexArray[7] = NiPoint3(nf, fsqrt2Recip, 0.0f);
     arVertexArray[8] = NiPoint3(nf, nf, 0.0f);
     arVertexArray[9] = NiPoint3(0.0f, 0.0f, 1.0f);
     arVertexArray[10] = NiPoint3(nf, nf, 0.0f);
-    arVertexArray[11] = NiPoint3(f, nf, 0.0f);
+    arVertexArray[11] = NiPoint3(fsqrt2Recip, nf, 0.0f);
     arVertexArray[12] = NiPoint3(0.0f, 0.0f, -1.0f);
-    arVertexArray[13] = NiPoint3(f, f, 0.0f);
-    arVertexArray[14] = NiPoint3(f, nf, 0.0f);
+    arVertexArray[13] = NiPoint3(fsqrt2Recip, fsqrt2Recip, 0.0f);
+    arVertexArray[14] = NiPoint3(fsqrt2Recip, nf, 0.0f);
     arVertexArray[15] = NiPoint3(0.0f, 0.0f, -1.0f);
-    arVertexArray[16] = NiPoint3(nf, f, 0.0f);
-    arVertexArray[17] = NiPoint3(f, f, 0.0f);
+    arVertexArray[16] = NiPoint3(nf, fsqrt2Recip, 0.0f);
+    arVertexArray[17] = NiPoint3(fsqrt2Recip, fsqrt2Recip, 0.0f);
     arVertexArray[18] = NiPoint3(0.0f, 0.0f, -1.0f);
     arVertexArray[19] = NiPoint3(nf, nf, 0.0f);
-    arVertexArray[20] = NiPoint3(nf, f, 0.0f);
+    arVertexArray[20] = NiPoint3(nf, fsqrt2Recip, 0.0f);
     arVertexArray[21] = NiPoint3(0.0f, 0.0f, -1.0f);
-    arVertexArray[22] = NiPoint3(f, nf, 0.0f);
+    arVertexArray[22] = NiPoint3(fsqrt2Recip, nf, 0.0f);
     arVertexArray[23] = NiPoint3(nf, nf, 0.0f);
     for (unsigned i = 0; i < iterations; ++i) {
         const unsigned count = arVertexArray.size();
         for (unsigned j = 0; j < count; j += 3) {
-            NiPoint3 v0 = arVertexArray[j];
-            NiPoint3 v1 = arVertexArray[j + 1];
-            NiPoint3 v2 = arVertexArray[j + 2];
-            NiPoint3 m01 = (v0 + v1) * 0.5f;
-            NiPoint3 m12 = (v1 + v2) * 0.5f;
-            NiPoint3 m20 = (v2 + v0) * 0.5f;
-            m01.Unitize();
-            m12.Unitize();
-            m20.Unitize();
-            arVertexArray.append(v0, true);
-            arVertexArray.append(m01, true);
-            arVertexArray.append(m20, true);
-            arVertexArray.append(m01, true);
-            arVertexArray.append(v1, true);
-            arVertexArray.append(m12, true);
-            arVertexArray.append(m12, true);
-            arVertexArray.append(v2, true);
-            arVertexArray.append(m20, true);
-            arVertexArray[j] = m01;
-            arVertexArray[j + 1] = m12;
-            arVertexArray[j + 2] = m20;
+            NiPoint3 p1 = arVertexArray[j];
+            NiPoint3 p2 = arVertexArray[j + 1];
+            NiPoint3 p3 = arVertexArray[j + 2];
+            NiPoint3 midPoint1 = (p1 + p2) * 0.5f;
+            NiPoint3 midPoint2 = (p2 + p3) * 0.5f;
+            NiPoint3 midPoint3 = (p3 + p1) * 0.5f;
+            midPoint1.Unitize();
+            midPoint2.Unitize();
+            midPoint3.Unitize();
+            arVertexArray.append(p1, true);
+            arVertexArray.append(midPoint1, true);
+            arVertexArray.append(midPoint3, true);
+            arVertexArray.append(midPoint1, true);
+            arVertexArray.append(p2, true);
+            arVertexArray.append(midPoint2, true);
+            arVertexArray.append(midPoint2, true);
+            arVertexArray.append(p3, true);
+            arVertexArray.append(midPoint3, true);
+            arVertexArray[j] = midPoint1;
+            arVertexArray[j + 1] = midPoint2;
+            arVertexArray[j + 2] = midPoint3;
         }
     }
     for (NiPoint3 *p = arVertexArray.begin(), *e = arVertexArray.end(); p != e; ++p)
@@ -521,7 +521,7 @@ public:
 bool BSCylinderConstructor::CreateTriangleData(
     BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray,
     BSScrapArray<unsigned short> &arIndicesArray) {
-  float halfHeight = 0.5f * fHeight;
+  float fhalfHeight = 0.5f * fHeight;
   float increment = TWOPI_BSShapeConstructor / uiSlices;
   arVertexArray.reserve(2 * (uiSlices + 1));
   arIndicesArray.reserve(6 * (uiSlices + 1));
@@ -529,37 +529,37 @@ bool BSCylinderConstructor::CreateTriangleData(
     float angle = i * increment;
     float s = sinf(angle);
     float c = cosf(angle);
-    arVertexArray.append(NiPoint3(fBottomRadius * s, fBottomRadius * c, -halfHeight), true);
-    arVertexArray.append(NiPoint3(fTopRadius * s, fTopRadius * c, halfHeight), true);
+    arVertexArray.append(NiPoint3(fBottomRadius * s, fBottomRadius * c, -fhalfHeight), true);
+    arVertexArray.append(NiPoint3(fTopRadius * s, fTopRadius * c, fhalfHeight), true);
   }
-  unsigned bottomCenter = ~0u, topCenter = ~0u;
+  unsigned uicenterBottomIndex = ~0u, uicenterTopIndex = ~0u;
   if (fBottomRadius > 0.f && !bTube)
-    bottomCenter = arVertexArray.append(NiPoint3(0, 0, -halfHeight), true);
+    uicenterBottomIndex = arVertexArray.append(NiPoint3(0, 0, -fhalfHeight), true);
   if (fTopRadius > 0.f && !bTube)
-    topCenter = arVertexArray.append(NiPoint3(0, 0, halfHeight), true);
+    uicenterTopIndex = arVertexArray.append(NiPoint3(0, 0, fhalfHeight), true);
   for (unsigned i = 0; i < uiSlices; ++i) {
     unsigned bottom = i << 1;
     unsigned top = 2 * i + 1;
-    unsigned nextBottom = 0, nextTop = 1;
+    unsigned uibottomVert2 = 0, uitopVert2 = 1;
     if (i < uiSlices - 1) {
-      nextBottom = bottom + 2;
-      nextTop = top + 2;
+      uibottomVert2 = bottom + 2;
+      uitopVert2 = top + 2;
     }
     arIndicesArray.append(bottom, false);
     arIndicesArray.append(top, false);
-    arIndicesArray.append(nextBottom, false);
-    arIndicesArray.append(nextTop, false);
-    arIndicesArray.append(nextBottom, false);
+    arIndicesArray.append(uibottomVert2, false);
+    arIndicesArray.append(uitopVert2, false);
+    arIndicesArray.append(uibottomVert2, false);
     arIndicesArray.append(top, false);
-    if (bottomCenter != ~0u) {
-      arIndicesArray.append(nextBottom, false);
-      arIndicesArray.append(bottomCenter, false);
+    if (uicenterBottomIndex != ~0u) {
+      arIndicesArray.append(uibottomVert2, false);
+      arIndicesArray.append(uicenterBottomIndex, false);
       arIndicesArray.append(bottom, false);
     }
-    if (topCenter != ~0u) {
+    if (uicenterTopIndex != ~0u) {
       arIndicesArray.append(top, false);
-      arIndicesArray.append(topCenter, false);
-      arIndicesArray.append(nextTop, false);
+      arIndicesArray.append(uicenterTopIndex, false);
+      arIndicesArray.append(uitopVert2, false);
     }
   }
   return true;
@@ -635,10 +635,10 @@ bool BSCylinderConstructor::CreateWireData(
   float rise = fraction * height;
   arVertexArray.reserve(segments * (uiSlices + 1) + uiverticalSlices * 2);
   arBoolArray.reserve(segments * (uiSlices + 1) + uiverticalSlices * 2);
-  for (unsigned ring = 0; ring <= segments; ++ring) {
+  for (unsigned uilayer = 0; uilayer <= segments; ++uilayer) {
     float radius =
-        fBottomRadius + (fTopRadius - fBottomRadius) * ring * fraction;
-    float height = ring * rise - 0.5f * fHeight;
+        fBottomRadius + (fTopRadius - fBottomRadius) * uilayer * fraction;
+    float height = uilayer * rise - 0.5f * fHeight;
     for (unsigned i = 0; i < uiSlices; ++i) {
       float angle = i * ringAngle;
       NiPoint3 vertex;
@@ -723,14 +723,14 @@ public:
 bool BSCapsuleConstructor::CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
                                               BSScrapArray<unsigned short>& arIndicesArray)
 {
-    unsigned int vertexCount = uiSlices * 4 + 2;
-    arVertexArray.SetSize(vertexCount);
+    unsigned int uivertexCount = uiSlices * 4 + 2;
+    arVertexArray.SetSize(uivertexCount);
     arIndicesArray.SetSize(uiSlices * 24);
 
     float halfHeight = fHeight * 0.5f;
     NiPoint3 bottomPole(0.0f, 0.0f, -halfHeight);
     NiPoint3 bottomRing(0.0f, 0.0f, (1.0f - sqrtf(0.5f)) * fRadius - halfHeight);
-    NiPoint3 bottomSide(0.0f, 0.0f, fRadius - halfHeight);
+    NiPoint3 bottomSegment(0.0f, 0.0f, fRadius - halfHeight);
     NiPoint3 topSide(0.0f, 0.0f, halfHeight - fRadius);
     NiPoint3 topRing(0.0f, 0.0f, halfHeight - (1.0f - sqrtf(0.5f)) * fRadius);
     NiPoint3 topPole(0.0f, 0.0f, halfHeight);
@@ -747,53 +747,53 @@ bool BSCapsuleConstructor::CreateTriangleData(BSScrapArray<NiPoint3>& arVertexAr
 
         NiPoint3 circle(x, y, 0.0f);
         arVertexArray[i] = bottomRing + circle * diagonal;
-        arVertexArray[uiSlices + i] = bottomSide + circle;
+        arVertexArray[uiSlices + i] = bottomSegment + circle;
         arVertexArray[uiSlices * 2 + i] = topSide + circle;
         arVertexArray[uiSlices * 3 + i] = topRing + circle * diagonal;
     }
-    arVertexArray[vertexCount - 2] = bottomPole;
-    arVertexArray[vertexCount - 1] = topPole;
+    arVertexArray[uivertexCount - 2] = bottomPole;
+    arVertexArray[uivertexCount - 1] = topPole;
 
-    unsigned short slices = (unsigned short)uiSlices;
-    unsigned int index = 0;
+    unsigned short usslices = (unsigned short)uiSlices;
+    unsigned int uiindex = 0;
     for (unsigned short i = 0; i < uiSlices - 1; ++i)
     {
         for (unsigned short ring = 0; ring < 3; ++ring)
         {
-            unsigned short lower = ring * slices + i;
-            unsigned short upper = lower + slices;
-            arIndicesArray[index++] = lower;
-            arIndicesArray[index++] = lower + 1;
-            arIndicesArray[index++] = upper + 1;
-            arIndicesArray[index++] = lower;
-            arIndicesArray[index++] = upper + 1;
-            arIndicesArray[index++] = upper;
+            unsigned short lower = ring * usslices + i;
+            unsigned short upper = lower + usslices;
+            arIndicesArray[uiindex++] = lower;
+            arIndicesArray[uiindex++] = lower + 1;
+            arIndicesArray[uiindex++] = upper + 1;
+            arIndicesArray[uiindex++] = lower;
+            arIndicesArray[uiindex++] = upper + 1;
+            arIndicesArray[uiindex++] = upper;
         }
-        arIndicesArray[index++] = i + 1;
-        arIndicesArray[index++] = i;
-        arIndicesArray[index++] = vertexCount - 2;
-        arIndicesArray[index++] = slices * 3 + i;
-        arIndicesArray[index++] = slices * 3 + (i + 1);
-        arIndicesArray[index++] = vertexCount - 1;
+        arIndicesArray[uiindex++] = i + 1;
+        arIndicesArray[uiindex++] = i;
+        arIndicesArray[uiindex++] = uivertexCount - 2;
+        arIndicesArray[uiindex++] = usslices * 3 + i;
+        arIndicesArray[uiindex++] = usslices * 3 + (i + 1);
+        arIndicesArray[uiindex++] = uivertexCount - 1;
     }
 
     for (unsigned short ring = 0; ring < 3; ++ring)
     {
-        unsigned short start = ring * slices;
-        unsigned short last = start + slices - 1;
-        arIndicesArray[index++] = last;
-        arIndicesArray[index++] = start;
-        arIndicesArray[index++] = start + slices;
-        arIndicesArray[index++] = last;
-        arIndicesArray[index++] = start + slices;
-        arIndicesArray[index++] = last + slices;
+        unsigned short start = ring * usslices;
+        unsigned short last = start + usslices - 1;
+        arIndicesArray[uiindex++] = last;
+        arIndicesArray[uiindex++] = start;
+        arIndicesArray[uiindex++] = start + usslices;
+        arIndicesArray[uiindex++] = last;
+        arIndicesArray[uiindex++] = start + usslices;
+        arIndicesArray[uiindex++] = last + usslices;
     }
-    arIndicesArray[index++] = 0;
-    arIndicesArray[index++] = slices - 1;
-    arIndicesArray[index++] = vertexCount - 2;
-    arIndicesArray[index++] = slices * 4 - 1;
-    arIndicesArray[index++] = slices * 3;
-    arIndicesArray[index++] = vertexCount - 1;
+    arIndicesArray[uiindex++] = 0;
+    arIndicesArray[uiindex++] = usslices - 1;
+    arIndicesArray[uiindex++] = uivertexCount - 2;
+    arIndicesArray[uiindex++] = usslices * 4 - 1;
+    arIndicesArray[uiindex++] = usslices * 3;
+    arIndicesArray[uiindex++] = uivertexCount - 1;
 
     return true;
 }
@@ -857,9 +857,9 @@ bool BSCapsuleConstructor::CreateWireData(BSScrapArray<NiPoint3>& arVertexArray,
     arVertexArray.SetSize(ringPoints * 4);
     arBoolArray.SetSize(ringPoints * 4);
 
-    float halfHeight = fHeight * 0.5f;
-    float bottom = fRadius - halfHeight;
-    float top = halfHeight - fRadius;
+    float fhalfHeight = fHeight * 0.5f;
+    float bottom = fRadius - fhalfHeight;
+    float top = fhalfHeight - fRadius;
 
     for (unsigned int i = 0; i <= uiSlices; ++i)
     {

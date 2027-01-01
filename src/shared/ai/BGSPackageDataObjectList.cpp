@@ -1357,12 +1357,12 @@ void BGSPackageDataObjectList::Randomize()
     if (Array_iSize <= 1)
         return;
 
-    uint32_t first = 0;
-    while (first < Array_iSize)
+    uint32_t ilowestNotHeld = 0;
+    while (ilowestNotHeld < Array_iSize)
     {
-        if (Array_pBuffer[first].GetAcquireType() != 0)
+        if (Array_pBuffer[ilowestNotHeld].GetAcquireType() != 0)
             break;
-        ++first;
+        ++ilowestNotHeld;
     }
 
     ObjectListItem temp;
@@ -1372,9 +1372,9 @@ void BGSPackageDataObjectList::Randomize()
     temp.uiAcquireType = 0xffffffff;
     temp.fRadius = fAIDistanceRadiusMinLocation_uValue_str;
 
-    for (uint32_t i = Array_iSize - 1; i > first; --i)
+    for (uint32_t i = Array_iSize - 1; i > ilowestNotHeld; --i)
     {
-        uint32_t j = (uint32_t)BSRandom_Int_2((int)first, (int)i);
+        uint32_t j = (uint32_t)BSRandom_Int_2((int)ilowestNotHeld, (int)i);
         if (i != j)
         {
             temp = Array_pBuffer[i];
@@ -1742,17 +1742,17 @@ bool ObjectListItem_operator_eq(const ObjectListItem* a, const ObjectListItem* b
 // CompareArrays<ObjectListItem,ArrayEqualFunctor<...>,BSTArrayHeapAllocator,BSTArrayHeapAllocator> // src: PDB 1.10.155
 bool CompareArrays_ObjectListItem(const BSTArray_ObjectListItem* arArray, const BSTArray_ObjectListItem* arOtherArray) {
     uint32_t isize = arArray->iSize;
-    bool result = false;
+    bool bsame = false;
     if (arOtherArray->iSize == isize) {
-        result = true;
+        bsame = true;
         for (uint32_t i = 0; i < isize; i++) {
-            if (!result) break;
-            result = ObjectListItem_operator_eq(
+            if (!bsame) break;
+            bsame = ObjectListItem_operator_eq(
                 arArray->pBuffer + i,
                 arOtherArray->pBuffer + i);
         }
     }
-    return result;
+    return bsame;
 }
 }   // namespace ns_CompareArrays_ObjectListItem
 
@@ -1921,11 +1921,11 @@ bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::CopyTo<ObjectListItem, BST
         const uint32_t uiCapacity = arDestArray.capacity;
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(ObjectListItem)))
         {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -1971,9 +1971,9 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiStartIndex)
 {
-    uint32_t found = (uint32_t)-1;
-    uint32_t count = size;
-    for (uint32_t i = aiStartIndex; i < count && found == (uint32_t)-1; ++i)
+    uint32_t iretIndex = (uint32_t)-1;
+    uint32_t isize = size;
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == (uint32_t)-1; ++i)
     {
         NiPointer_TESObjectREFR ref;
         ref.m_pObject = 0;
@@ -1987,9 +1987,9 @@ uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiSta
                 h->DeleteThis();
         }
         if (same)
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_ObjectListItem
 
@@ -2724,13 +2724,13 @@ bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(ObjectList* array, uin
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     void* data = array->data;
     uint32_t cap = array->capacity;
-    bool ok = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, cap, aiIndex, sizeof(ObjectListItem));
-    if (ok) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, cap, aiIndex, sizeof(ObjectListItem));
+    if (bres) {
         ObjectListItem* slot = (ObjectListItem*)array->data + aiIndex;
         if (slot)
             new (slot) ObjectListItem(*aValue);
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert
 

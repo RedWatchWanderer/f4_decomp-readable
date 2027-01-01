@@ -454,16 +454,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entri
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, &entry->Key, 1, 0);
-                    BSTScatterTableEntry_unsigned_char_BSFixedString* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_unsigned_char_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uchar_64(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_char_BSFixedString), entry, sizeof(BSTScatterTableEntry_unsigned_char_BSFixedString));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_uchar_64(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -783,20 +783,20 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_char_BSFixedString* target(BSTScatterTableKernel* self, BSTScatterTableEntry_unsigned_char_BSFixedString* apTable, uint32_t aHashValue, const uint8_t& aKey) {
-    BSTScatterTableEntry_unsigned_char_BSFixedString* found = nullptr;
+    BSTScatterTableEntry_unsigned_char_BSFixedString* presult = nullptr;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_char_BSFixedString* e = &apTable[(self->uiSize - 1) & aHashValue];
-        if (e && e->pNext != nullptr) {
+        BSTScatterTableEntry_unsigned_char_BSFixedString* pentry = &apTable[(self->uiSize - 1) & aHashValue];
+        if (pentry && pentry->pNext != nullptr) {
             do {
-                if (e->Key == aKey) {
-                    found = e;
+                if (pentry->Key == aKey) {
+                    presult = pentry;
                     break;
                 }
-                e = e->pNext;
-            } while (e && e != self->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != self->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2
 
@@ -1013,16 +1013,16 @@ void BSTScatterTableBase::Rehash()
         }
     }
     if (oldTable && oldCapacity) {
-        unsigned int n = oldCapacity;
+        unsigned int uioldsize = oldCapacity;
         do {
-            --n;
+            --uioldsize;
             if (oldTable->pNext) {
                 unsigned int hash;
                 BSCRC32::GenerateCRC(hash, oldTable, 1, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2(this, pTable, hash, oldTable);
             }
             ++oldTable;
-        } while (n);
+        } while (uioldsize);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uchar_64

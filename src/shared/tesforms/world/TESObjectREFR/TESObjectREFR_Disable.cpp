@@ -233,13 +233,13 @@ void Disable(TESObjectREFR *self) {
     Actor_ForceMovementControllerToNotHigh(pactor);
   }
   PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2, self);
-  RefList *child = TESObjectREFR_GetEnableStateChildList(self);
-  while (child) {
-    RefList *next = child->m_pkNext;
-    if (!next && !child->m_item.iBits)
+  RefList *plist = TESObjectREFR_GetEnableStateChildList(self);
+  while (plist) {
+    RefList *next = plist->m_pkNext;
+    if (!next && !plist->m_item.iBits)
       break;
     NiPointer<TESObjectREFR> spchild;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(child->m_item, spchild);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(plist->m_item, spchild);
     if (TESObjectREFR *ref = spchild.m_pObject) {
       if (TESObjectREFR_GetEnableStateInverse(ref)) {
         if (ExtraDataList_ShouldPopInWhenEnabledByParent(ref->spExtraList.pPtr))
@@ -247,10 +247,10 @@ void Disable(TESObjectREFR *self) {
         TESObjectREFR_Enable(ref, true);
       } else
         methods(ref)->disable(ref);
-      child = next;
+      plist = next;
 
     } else
-      removeHead(child);
+      removeHead(plist);
   }
   RefList *pdroplist = ExtraDataList_GetDroppedItemList(self->spExtraList.pPtr);
   while (pdroplist && !BSSimpleList_IsEmpty(pdroplist)) {

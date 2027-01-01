@@ -74,15 +74,15 @@ float SummonCreatureEffect_computeDesirability(Actor* summoner, const NiPoint3& 
     NiPoint3 delta = {aLocation.x - summoner->data_Location.x, aLocation.y - summoner->data_Location.y,
                       aLocation.z - summoner->data_Location.z};
     float distance = delta.length();
-    float weight;
-    if (distance < 250.0f) weight = distance * 0.004f;
-    else if (distance < 500.0f) weight = (500.0f - distance) * 0.004f;
-    else weight = 0.0f;
+    float falpha;
+    if (distance < 250.0f) falpha = distance * 0.004f;
+    else if (distance < 500.0f) falpha = (500.0f - distance) * 0.004f;
+    else falpha = 0.0f;
     NiMatrix3 worldToCasterBody = NiMatrix3_IDENTITY;
     worldToCasterBody.set(Rotation4::aroundZ(-summoner->data_Angle_z));
     worldToCasterBody.inverse();
     NiPoint3 direction = worldToCasterBody.transposeMultiply(delta);
     direction.normalize();
     float center = 1.0f - fabsf(direction.x);
-    return center * center * weight * ((direction.y + 1.0f) * 0.5f);
+    return center * center * falpha * ((direction.y + 1.0f) * 0.5f);
 }

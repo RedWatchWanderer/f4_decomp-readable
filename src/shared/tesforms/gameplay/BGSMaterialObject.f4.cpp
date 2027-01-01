@@ -359,8 +359,8 @@ bool BGSMaterialObject::Load(TESFile* apFile)
 {
     Unknown_ContextScope scope(0x62);
     LoadForm(apFile);
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        switch (eChunk) {
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case CHUNK_EDID: {
             Unknown_ContextScope editorScope(0x62);
             MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
@@ -696,9 +696,9 @@ void BGSMaterialObject::LoadPropertiesFromFileData()
             NiStream tempstream;
             if (tempstream.Load(FileDataA[i].pFileData, FileDataA[i].uiSize))
             {
-                NiObject* pObject = tempstream.GetObjectAt(0);
-                if (pObject && pObject->IsKindOf(&NiProperty_ms_RTTI))
-                    PropertyA.Add(NiPointer<NiProperty>(static_cast<NiProperty*>(pObject)));
+                NiObject* pobj = tempstream.GetObjectAt(0);
+                if (pobj && pobj->IsKindOf(&NiProperty_ms_RTTI))
+                    PropertyA.Add(NiPointer<NiProperty>(static_cast<NiProperty*>(pobj)));
             }
         }
     }

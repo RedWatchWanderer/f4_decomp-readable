@@ -387,10 +387,10 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
             LoadVMData(apFile);
             break;
         case CHUNK_DATA: {
-            const uint32_t count = apFile->m_actualChunkSize / sizeof(SETTING_VALUE);
-            if (Data.iSize < count)
-                Data.BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(count);
-            apFile->GetChunkData(Data.pBuffer, count * sizeof(SETTING_VALUE));
+            const uint32_t icount = apFile->m_actualChunkSize / sizeof(SETTING_VALUE);
+            if (Data.iSize < icount)
+                Data.BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(icount);
+            apFile->GetChunkData(Data.pBuffer, icount * sizeof(SETTING_VALUE));
             break;
         }
         case CHUNK_ICON: {
@@ -404,14 +404,14 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
             if (apFile->m_actualChunkSize) {
                 ScrapBuffer buffer;
                 buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
-                char* name = buffer.m_data;
-                apFile->GetChunkData(name);
-                const size_t length = strlen(name);
-                if (length && name[0] == '\\') {
-                    for (size_t i = 0; i < length; ++i)
-                        name[i] = name[i + 1];
+                char* pmessage = buffer.m_data;
+                apFile->GetChunkData(pmessage);
+                const size_t uimessageSize = strlen(pmessage);
+                if (uimessageSize && pmessage[0] == '\\') {
+                    for (size_t i = 0; i < uimessageSize; ++i)
+                        pmessage[i] = pmessage[i + 1];
                 }
-                MaterialName = name;
+                MaterialName = pmessage;
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
             }
             break;
@@ -499,15 +499,15 @@ void BGSShaderParticleGeometryData::InitializeData()
         pData->iSize = 12;
     }
 
-    int index = 0;
+    int eid = 0;
     uint64_t offset = 0;
     do
     {
-        if (index == 10)
+        if (eid == 10)
         {
             *(uint32_t*)((char*)pData->pBuffer + offset) = 4096;
         }
-        else if ((uint32_t)index <= 6 || index == 11 || (uint32_t)(index - 7) <= 3)
+        else if ((uint32_t)eid <= 6 || eid == 11 || (uint32_t)(eid - 7) <= 3)
         {
             *(uint32_t*)((char*)pData->pBuffer + offset) = 0;
         }
@@ -517,7 +517,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             strtmp.pString = nullptr;
             strtmp.sLen = 0;
             strtmp.sMaxLen = 0;
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, "BGSShaderParticleGeometryData - Undefined data type found (id=%d)", (int)index);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, "BGSShaderParticleGeometryData - Undefined data type found (id=%d)", (int)eid);
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {
@@ -527,9 +527,9 @@ void BGSShaderParticleGeometryData::InitializeData()
                 strtmp.pString = nullptr;
             }
         }
-        ++index;
+        ++eid;
         offset += 8;
-    } while (index < 12);
+    } while (eid < 12);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_InitializeData
 
@@ -1820,24 +1820,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize
 

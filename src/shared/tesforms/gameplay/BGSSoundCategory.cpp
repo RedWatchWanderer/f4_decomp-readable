@@ -651,37 +651,37 @@ static inline bool TestBitByte(const unsigned char& value, unsigned char bit)
 
 unsigned short BGSSoundCategory::GetCategoryAttenuation(FadeType aeType) const
 {
-	unsigned total = 0;
+	unsigned uiatten = 0;
 	if (aeType < ::BSISoundCategoryUtils::EnumCount) {
-		total = usAttenuation[(unsigned)aeType];
+		uiatten = usAttenuation[(unsigned)aeType];
 	} else if (aeType == ::BSISoundCategoryUtils::EnumCount) {
 		if (TestBit(usStateFlags.all, 3) || TestBit(usStateFlags.all, 1) || TestBit(usStateFlags.all, 2) || usStateFlags.bits.muted) {
-			total = 4000;
+			uiatten = 4000;
 		} else {
 			const unsigned short* first = usAttenuation;
 			const unsigned short* last = first + 6;
 			for (; first != last; ++first)
-				total += *first;
+				uiatten += *first;
 			BGSSoundCategoryData* parent = pParentCategory;
-			if (total < 4000 && parent) do {
+			if (uiatten < 4000 && parent) do {
 				if (TestBit(parent->usStateFlags.all, 2) || parent->usStateFlags.bits.muted) {
-					total = 4000;
+					uiatten = 4000;
 					break;
 				}
 				unsigned i = 0;
 				const unsigned short* att = parent->usAttenuation;
 				do {
 					if (i > 2)
-						total += *att;
+						uiatten += *att;
 					++att;
 				} while (++i < 6);
 				parent = parent->pParentCategory;
-			} while (total < 4000 && parent);
+			} while (uiatten < 4000 && parent);
 		}
 	}
-	if (total > 10000)
+	if (uiatten > 10000)
 		return 10000;
-	return (unsigned short)total;
+	return (unsigned short)uiatten;
 }
 }   // namespace ns_BGSSoundCategory_GetCategoryAttenuation
 
@@ -723,14 +723,14 @@ bool BGSSoundCategory_CategoryPaused(ChainOwner* self)
     uint16_t flags = self->flags;
     uint8_t a = (uint8_t)(flags >> 3);
     uint8_t b = (uint8_t)(flags >> 2);
-    bool result = (a & 1) != 0 || (b & 1) != 0;
-    ChainNode* node = self->chain;
-    while (!result && node != NULL)
+    bool bpaused = (a & 1) != 0 || (b & 1) != 0;
+    ChainNode* pparentCat = self->chain;
+    while (!bpaused && pparentCat != NULL)
     {
-        result = ((node->flags >> 2) & 1) != 0;
-        node = node->next;
+        bpaused = ((pparentCat->flags >> 2) & 1) != 0;
+        pparentCat = pparentCat->next;
     }
-    return result;
+    return bpaused;
 }
 
 // @f4 0x1404bd7b0  shared/tesforms/gameplay/BGSSoundCategory.cpp:376
@@ -760,10 +760,10 @@ public:
 // src: PC_PDB_2019 0x1404bd7b0
 bool BGSSoundCategory::CategoryMute() const
 {
-    bool muted = LocallyMuted() || Muted();
-    for (const BGSSoundCategory* ancestor = parent; !muted && ancestor; ancestor = ancestor->parent)
-        muted = ancestor->Muted();
-    return muted;
+    bool bmuted = LocallyMuted() || Muted();
+    for (const BGSSoundCategory* pparentCat = parent; !bmuted && pparentCat; pparentCat = pparentCat->parent)
+        bmuted = pparentCat->Muted();
+    return bmuted;
 }
 }   // namespace ns_BGSSoundCategory_CategoryMute
 
@@ -1427,15 +1427,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BGSSoundCategoryUtils(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSSoundCategoryUtils
 

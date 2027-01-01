@@ -1372,17 +1372,17 @@ void CombatBehaviorSurround::Enter()
 
     CombatRange advanceRanges;
     CombatAIFormulas::CalcAdvanceRanges(attacker, target, advanceRanges);
-    const float optimalMinRange = pcombatController->pCombatInventory->fOptimalMinRange;
-    const float minDistance = advanceRanges.fMinRange + optimalMinRange + fCombatSurroundDistanceMin.uValue.f;
-    const float fdistanceMax = advanceRanges.fMinRange + optimalMinRange + fCombatSurroundDistanceMax.uValue.f;
+    const float foptimalRange = pcombatController->pCombatInventory->fOptimalMinRange;
+    const float minDistance = advanceRanges.fMinRange + foptimalRange + fCombatSurroundDistanceMin.uValue.f;
+    const float fdistanceMax = advanceRanges.fMinRange + foptimalRange + fCombatSurroundDistanceMax.uValue.f;
     const float fdistance = (fdistanceMax + minDistance) * 0.5f;
 
     if (!CombatController_CheckMovement_BGSWorldLocation(pcombatController, target->GetWorldLocation(), fdistance))
         goto checkPath;
 
     {
-        const float distanceSquared = CombatUtilities::CalculateDistanceSquared(attacker, target);
-        if (distanceSquared > fdistanceMax * fdistanceMax) {
+        const float fsquaredDistance = CombatUtilities::CalculateDistanceSquared(attacker, target);
+        if (fsquaredDistance > fdistanceMax * fdistanceMax) {
             spPath = CombatPathUtilities::CreatePath(attacker, target, fdistance, CombatPath::SPEED_RUN);
             CombatPathingRequest* request = spPath->GetRequest();
             request->Goal.Location.uiClientData &= ~1;
@@ -1390,15 +1390,15 @@ void CombatBehaviorSurround::Enter()
             spPath->GetRequest()->SearchParameters.uiFlags |= BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH;
             spPath->AddPathController(new CombatApproachTargetPathController(
                 CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTargetHandle(),
-                advanceRanges.fMinRange, advanceRanges.fMaxRange, optimalMinRange));
+                advanceRanges.fMinRange, advanceRanges.fMaxRange, foptimalRange));
             spPath->Start();
-        } else if (!(distanceSquared >= minDistance * minDistance)) {
+        } else if (!(fsquaredDistance >= minDistance * minDistance)) {
             CombatPathingGoalPolicyRetreat retreatPolicy(*target, fdistance);
             spPath = CombatPathUtilities::CreateGenericPath(attacker, retreatPolicy, CombatPath::SPEED_RUN);
             spPath->GetRequest()->SearchParameters.uiFlags |= BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH;
             spPath->AddPathController(new CombatApproachTargetPathController(
                 CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTargetHandle(),
-                advanceRanges.fMinRange, advanceRanges.fMaxRange, optimalMinRange));
+                advanceRanges.fMinRange, advanceRanges.fMaxRange, foptimalRange));
             spPath->Start();
         }
     }
@@ -2137,11 +2137,11 @@ void CombatBehaviorCircle::Update() {
     CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
     c = CurrentController();
     CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, c->hTarget));
-    float distance =
+    float fanticipatedDistance =
         CombatUtilities_CalculateAnticipatedDistance(spattacker.pObject, sptarget.pObject, fCombatAnticipateTime_uValue_str);
     CombatInventory *inventory = CurrentController()->pCombatInventory;
     float minRange = inventory->fOptimalMinRange;
-    if (distance > fCombatCircleDistanceMax_uValue_str + inventory->fMaxRange) {
+    if (fanticipatedDistance > fCombatCircleDistanceMax_uValue_str + inventory->fMaxRange) {
       spPath.m_pObject->Stop();
       CombatBehaviorController_pCurrentThread->Ascend();
     } else {
@@ -2501,7 +2501,7 @@ void CombatBehaviorCircleDistant::Enter() {
     NiPoint3 newLocation(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     bool bleft = !(BSRandom_Float0To1() > 0.5f);
     float angle = CombatAIFormulas_CalcCircleAngle(attacker, target) * DEG_1_CombatBehaviorCloseMovement;
-    for (unsigned attempt = 0; attempt < 2; bleft = !bleft, ++attempt) {
+    for (unsigned i = 0; i < 2; bleft = !bleft, ++i) {
       BSUtilities_RotateVector_2(vec, bleft ? -angle : angle, newLocation, 2);
       newLocation += targetLocation;
       float minimum = fCombatCircleMinMovementDistance_uValue_str;
@@ -2509,8 +2509,8 @@ void CombatBehaviorCircleDistant::Enter() {
       if (!(radius > minimum))
         radius = minimum;
       controller = CurrentController();
-      float speed = CombatPath_CalculateSpeed_DIRECTION(attacker, ::CombatPath::SPEED_FAST_WALK, bleft ? ::CombatPath::LEFT : ::CombatPath::RIGHT);
-      if (controller->CheckStraightPath(newLocation, speed, radius, 1)) {
+      float fspeed = CombatPath_CalculateSpeed_DIRECTION(attacker, ::CombatPath::SPEED_FAST_WALK, bleft ? ::CombatPath::LEFT : ::CombatPath::RIGHT);
+      if (controller->CheckStraightPath(newLocation, fspeed, radius, 1)) {
         spPath = CombatPathUtilities::CreateStraightPath(attacker, newLocation, -1.0f, 2);
         spPath.pObject->Start();
         break;

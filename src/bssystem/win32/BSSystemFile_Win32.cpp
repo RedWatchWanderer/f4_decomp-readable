@@ -228,14 +228,14 @@ unsigned int BSSystemFile_SetTime(const char* apcPath, const _FILETIME* apCreate
 {
     BSSystemFile file;
     BSSystemFile_ctor_char(&file, apcPath, BSSystemFile::AM_RDWR, BSSystemFile::OM_NONE, false, 0, false);
-    unsigned int result = file.uiFlags & 0x3fffffff;
-    if (result == 0) {
+    unsigned int eresult = file.uiFlags & 0x3fffffff;
+    if (eresult == 0) {
         if (!SetFileTime(file.hFile, apCreateTime, apAccessTime, apWriteTime)) {
-            result = BSTranslateFileError_ulong(GetLastError());
+            eresult = BSTranslateFileError_ulong(GetLastError());
         }
     }
     BSSystemFile_dtor(&file);
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSSystemFile_SetTime
 

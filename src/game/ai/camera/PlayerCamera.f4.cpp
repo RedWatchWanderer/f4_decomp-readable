@@ -2192,16 +2192,16 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
     {
         if (!abApplyOffsets)
         {
-            ThirdPersonState* pThirdPerson = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[7]));
+            ThirdPersonState* panimatedState = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[7]));
             PlayerCameraTransitionState* ptransitionState = static_cast<PlayerCameraTransitionState*>(static_cast<TESCameraState*>(CameraStatesA[5]));
-            pThirdPerson->SetAnimatedBone(pBone, false);
-            if (spCurrentState != pThirdPerson)
+            panimatedState->SetAnimatedBone(pBone, false);
+            if (spCurrentState != panimatedState)
             {
-                BSTSmartPointer<TESCameraState> spanimatedState(pThirdPerson);
+                BSTSmartPointer<TESCameraState> spanimatedState(panimatedState);
                 ptransitionState->SetTargets(spCurrentState, spanimatedState, iAnimatedTransitionMillis_G_uValue_str, PlayerCameraTransitionState::kLinear);
                 ptransitionState->bUpdateStartState = false;
                 ptransitionState->bUpdateEndState = true;
-                pThirdPerson->Begin();
+                panimatedState->Begin();
                 PushState(CS_PCTRANSITION);
             }
             bAllowAutoVanityMode = false;
@@ -2662,8 +2662,8 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
                                           TESObjectCELL *apNewCell) {
   if (!apNewCell)
     return;
-  bhkWorld *world = TESObjectCELL_GetbhkWorld(apNewCell);
-  if (!world || spPhysicsWorld.val() == world->spWorldNP)
+  bhkWorld *pnewWorld = TESObjectCELL_GetbhkWorld(apNewCell);
+  if (!pnewWorld || spPhysicsWorld.val() == pnewWorld->spWorldNP)
     return;
   if (spPhysicsWorld.val() && CameraBodyId.value() != 0x7fffffff) {
     {
@@ -2673,8 +2673,8 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
     CameraBodyId = hknpBodyId(0x7fffffff);
     spPhysicsWorld = 0;
   }
-  WorldLock lock(world);
-  spPhysicsWorld = world->spWorldNP;
+  WorldLock lock(pnewWorld);
+  spPhysicsWorld = pnewWorld->spWorldNP;
   if (!spCameraShape.val())
     spCameraShape.setAndDontIncrementRefCount(
         hknpSphereShape_createSphereShape(hkVector4f::getZero(), 0.001f));
@@ -2690,7 +2690,7 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
       sptarget.m_pObject)
     bodyCinfo.m_position.m_quad = _mm_and_ps(
         _mm_mul_ps(sptarget.m_pObject->location, vBS2HkScaleSC_PlayerCamera), DirectX_g_XMMask3);
-  CameraBodyId = world->spWorldNP->createBody(bodyCinfo, motionCinfo);
+  CameraBodyId = pnewWorld->spWorldNP->createBody(bodyCinfo, motionCinfo);
   hknpWorld_setBodyDeactivationEnabled(spPhysicsWorld.val(), CameraBodyId, false);
   hknpBSWorld_activateBody(spPhysicsWorld.val(), CameraBodyId);
   PlayerCamera_UpdateCameraRigidBodyPos(this);

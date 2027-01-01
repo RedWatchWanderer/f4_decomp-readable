@@ -250,7 +250,7 @@ struct AimModel {
 void AimModel::ApplyShotRecoil() {
   fLastShotDeltaMs = 0.0f;
   unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(rActor);
-  float arc = (uicrippledAttackCount > 1 ? fAimModelRecoilArcDegMultipleCrippledLimbMult_uValue_str
+  float frecoilArcDeg = (uicrippledAttackCount > 1 ? fAimModelRecoilArcDegMultipleCrippledLimbMult_uValue_str
                : uicrippledAttackCount   ? fAimModelRecoilArcDegSingleCrippledLimbMult_uValue_str
                                  : 1.0f) *
               AimModelData_fAimModelRecoilArcDeg;
@@ -264,7 +264,7 @@ void AimModel::ApplyShotRecoil() {
                AimModelData_fAimModelRecoilMaxDegPerShot;
   // Choose an angle within the model arc, then rotate it into the aim frame.
   float angle =
-      BSRandom_Float(-0.5f * DEG_TO_RAD_AimModel * arc, 0.5f * DEG_TO_RAD_AimModel * arc) +
+      BSRandom_Float(-0.5f * DEG_TO_RAD_AimModel * frecoilArcDeg, 0.5f * DEG_TO_RAD_AimModel * frecoilArcDeg) +
       AimModelData_fAimModelRecoilArcRotateDeg * DEG_TO_RAD_AimModel;
   NiPoint2 impulse = {sinf(angle), cosf(angle)};
   float fcontinuousRampScale = 1.0f - (frecoilMaxDeg > 0 ? frecoilMinDeg / frecoilMaxDeg : 1.0f);
@@ -370,7 +370,7 @@ inline float toRadians(float degrees) {
   return degrees * 0.017453292519943295f;
 }
 void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) const {
-  float stance = ((rActor->stanceFlags >> 11) == 1) ? AimModelData_fAimModelConeSneakMultiplier : 1.0f;
+  float fsneakMultiplier = ((rActor->stanceFlags >> 11) == 1) ? AimModelData_fAimModelConeSneakMultiplier : 1.0f;
   unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(rActor);
   float fironSightsMultiplier = 1.0f;
   if (rActor->gunStateValue() == Sighted ||
@@ -395,9 +395,9 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
   }
   float maxOffset = 0.0f, minOffset = 0.0f;
   if (rActor != TESObjectREFR_pPlayerRefr) {
-    float t = CombatFormulas_CalculateActorAccuracyMult(rActor);
-    minOffset = fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMinExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str) * t;
-    maxOffset = fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMaxExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str) * t;
+    float faccuracyMult = CombatFormulas_CalculateActorAccuracyMult(rActor);
+    minOffset = fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMinExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str) * faccuracyMult;
+    maxOffset = fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMaxExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str) * faccuracyMult;
   }
   float fentryPointMult = 1.0f;
   void *process = rActor->pCurrentProcess;
@@ -405,12 +405,12 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
     ConeAdjustment args = {this, &fentryPointMult};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
   }
-  float scale = 0.5f * stance * fironSightsMultiplier * fentryPointMult;
-  float hi = scale * maxFactor * AimModelData_fAimModelMaxConeDegrees + maxOffset;
+  float fextentMultiplier = 0.5f * fsneakMultiplier * fironSightsMultiplier * fentryPointMult;
+  float hi = fextentMultiplier * maxFactor * AimModelData_fAimModelMaxConeDegrees + maxOffset;
   if (hi >= fAimModelFireConeAngleLimitMax_uValue_str)
     hi = fAimModelFireConeAngleLimitMax_uValue_str;
   arfMax = toRadians(hi);
-  float lo = scale * minFactor * AimModelData_fAimModelMinConeDegrees + minOffset;
+  float lo = fextentMultiplier * minFactor * AimModelData_fAimModelMinConeDegrees + minOffset;
   if (lo >= fAimModelFireConeAngleLimitMin_uValue_str)
     lo = fAimModelFireConeAngleLimitMin_uValue_str;
   arfMin = toRadians(lo);
@@ -795,10 +795,10 @@ public:
 uint32_t BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float(ScrapArray* array, float aP0, float aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(BSTTuple_float_float));
-    if (index != 0xffffffff)
-        new (&array->data[index]) BSTTuple_float_float(aP0, aP1);
-    return index;
+    uint32_t iindex = array->base.AddUninitialized(functor, array->capacity, sizeof(BSTTuple_float_float));
+    if (iindex != 0xffffffff)
+        new (&array->data[iindex]) BSTTuple_float_float(aP0, aP1);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float
 
@@ -943,10 +943,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_2024637e(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0(parray, &pair);
     } else {
         result = 1;
     }

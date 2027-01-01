@@ -14371,17 +14371,17 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
     BSWin32TaskletData* pTaskData = NULL;
     BSWin32TaskletGroupData* pGroupData = NULL;
 
-    bool bContinue = true;
+    bool bSelect = true;
     if (abBlocking) {
         WaitForSingleObject(StartSemaphore, INFINITE);
-        bContinue = !bTerminated;
+        bSelect = !bTerminated;
     } else {
         if (WaitForSingleObject(StartSemaphore, 0) == WAIT_TIMEOUT || bTerminated) {
             return;
         }
     }
 
-    if (!bContinue) {
+    if (!bSelect) {
         return;
     }
 
@@ -14459,9 +14459,9 @@ bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, B
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
-    BSWin32Tasklet* tasklet = memory ? BSWin32TaskletGroupData_ctor(memory) : 0;
-    *result = tasklet;
-    return tasklet != 0;
+    BSWin32Tasklet* pData = memory ? BSWin32TaskletGroupData_ctor(memory) : 0;
+    *result = pData;
+    return pData != 0;
 }
 
 // @f4 0x141b6bf60  bssystem/win32/BSWin32TaskletManager.cpp:129
@@ -14532,7 +14532,7 @@ bool BSWin32TaskletManager_QueueTaskData(BSWin32TaskletManager* manager, BSWin32
 // src: PC_PDB_2019 0x141b6bfd0
 bool BSWin32TaskletManager::AttachTaskData(BSTaskletGroupData* apGroupData, BSTaskletData* apTaskData, bool abLastTask)
 {
-    bool result = false;
+    bool bResult = false;
     ((void(__stdcall*)(void*))imp_EnterCriticalSection)((uint8_t*)apGroupData + 0x18);
     long expected = 0;
     long desired = 1;
@@ -14547,22 +14547,22 @@ bool BSWin32TaskletManager::AttachTaskData(BSTaskletGroupData* apGroupData, BSTa
             *((uint8_t*)apTaskData + 8) = 0;
             if (abLastTask)
                 *((uint8_t*)apGroupData + 0x41) = 0;
-            result = BSWin32TaskletManager_QueueTaskData(this, *(BSWin32TaskletData*)apTaskData);
+            bResult = BSWin32TaskletManager_QueueTaskData(this, *(BSWin32TaskletData*)apTaskData);
             ++*(uint32_t*)((uint8_t*)apGroupData + 0x48);
         }
         else
         {
-            result = false;
+            bResult = false;
             _mm_mfence();
             _InterlockedExchange((long*)((uint8_t*)apTaskData + 0x1c), 0);
         }
     }
     else
     {
-        result = false;
+        bResult = false;
     }
     ((void(__stdcall*)(void*))imp_LeaveCriticalSection)((uint8_t*)apGroupData + 0x18);
-    return result;
+    return bResult;
 }
 }   // namespace ns_BSWin32TaskletManager_AttachTaskData
 

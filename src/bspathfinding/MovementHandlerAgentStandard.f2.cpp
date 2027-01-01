@@ -190,40 +190,40 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
     const MovementHandlerUpdateDataSmallDelta& rData = arUpdateDataC.rUpdateData;
     float distanceNeededToAdjustSpeed = 0.0f;
     float unusedTimeToStop = 0.0f;
-    float fTargetSpeed = aMaxSpeedOnPathC;
-    float fMinDistance = FLT_MAX;
+    float speedToCheck = aMaxSpeedOnPathC;
+    float distanceToCheck = FLT_MAX;
     bool bSpeedOverride = true;
     if (rData.bForcedSpeed)
     {
-        fTargetSpeed = rData.fForcedSpeed;
-        fMinDistance = rData.fForcedMinDistance;
+        speedToCheck = rData.fForcedSpeed;
+        distanceToCheck = rData.fForcedMinDistance;
     }
     else if (rData.bOverrideSpeed)
     {
-        fTargetSpeed = rData.fOverrideSpeed;
-        fMinDistance = rData.fOverrideMinDistance;
+        speedToCheck = rData.fOverrideSpeed;
+        distanceToCheck = rData.fOverrideMinDistance;
     }
     else
     {
         bSpeedOverride = false;
     }
 
-    if ((eState == kNone || eState == kAdjustingSpeed || eState == kStarting) && eState != kWaitingForController && bSpeedOverride && fabsf(aMaxSpeedOnPathC - fTargetSpeed) >= real_40a00000 )
+    if ((eState == kNone || eState == kAdjustingSpeed || eState == kStarting) && eState != kWaitingForController && bSpeedOverride && fabsf(aMaxSpeedOnPathC - speedToCheck) >= real_40a00000 )
     {
         BSPathingRequest* pRequest = aspRequestC.pPtr;
         float fAcceleration = pRequest && pRequest->spDefaultParameters ? pRequest->spDefaultParameters->GetAcceleration() : 2.0f;
-        float fDenormalized = pMovementState->DenormalizeAcceleration(fAcceleration);
-        if (fDenormalized > 0.0f)
+        float maxAccelAndDeceleration = pMovementState->DenormalizeAcceleration(fAcceleration);
+        if (maxAccelAndDeceleration > 0.0f)
         {
             float fStartSpeed = afCurrentAnimationSpeedC > afCurrentRequestedSpeedC ? afCurrentAnimationSpeedC : afCurrentRequestedSpeedC;
-            MovementUtils::EstimateTransitionDistance(fStartSpeed, fTargetSpeed, fDenormalized, fDenormalized, distanceNeededToAdjustSpeed, unusedTimeToStop);
+            MovementUtils::EstimateTransitionDistance(fStartSpeed, speedToCheck, maxAccelAndDeceleration, maxAccelAndDeceleration, distanceNeededToAdjustSpeed, unusedTimeToStop);
         }
-        if (!(fMinDistance >  distanceNeededToAdjustSpeed * 1.333f ))
+        if (!(distanceToCheck >  distanceNeededToAdjustSpeed * 1.333f ))
             State.eState = kAdjustingSpeed;
         else if (State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL)
             State.eState = kNone;
     }
-    else if ((State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL && (!bSpeedOverride || fabsf(aMaxSpeedOnPathC - fTargetSpeed) < real_40a00000)) ||
+    else if ((State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL && (!bSpeedOverride || fabsf(aMaxSpeedOnPathC - speedToCheck) < real_40a00000)) ||
              (State.eState == kStopping && afCurrentRequestedSpeedC < real_40a00000 && afCurrentAnimationSpeedC < real_40a00000))
     {
         State.eState = kNone;
@@ -448,7 +448,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
     AlignedPoint3A desiredVector_WS(NiPoint3::ZERO);
     desiredMovementVector_WS.GetVector(desiredVector_WS);
     const float fDesiredXYSpeed = GetXYSpeed(abCanMoveVerticalC, arDesiredMovement_WSC, desiredVector_WS, fAngleEpsilon);
-    const bool bDesiredMoving = fDesiredXYSpeed >= fMinMovingSpeed;
+    const bool bdesiredXYSpeedMovingC = fDesiredXYSpeed >= fMinMovingSpeed;
 
     MovementVector lastFrameXYMovementVector_WS(NiPoint3(0.0f, 0.0f, arLastFrameMovement_WSC.z), fLastFrameXYSpeed);
     MovementVector desiredXYMovementVector_WS(NiPoint3(0.0f, 0.0f, arDesiredMovement_WSC.z), fDesiredXYSpeed);
@@ -484,7 +484,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
             fYawDifference = fabsf(fYawDifference);
             if (!bLastFrameMoving)
             {
-                if (fYawDifference > ((bDesiredMoving && !bLastFrameRotateTowardsDesired) ? fMaxAngleToConsiderForwardC_MovementHandlerAgentStandard : fAngleEpsilon))
+                if (fYawDifference > ((bdesiredXYSpeedMovingC && !bLastFrameRotateTowardsDesired) ? fMaxAngleToConsiderForwardC_MovementHandlerAgentStandard : fAngleEpsilon))
                 {
                     bDampenOrientation = true;
                     State.bLastFrameNonAnimatedNoSpeedRotateTowardsDesired = true;
@@ -501,7 +501,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
                 }
             }
             // Q14: the two tests written as nested ifs
-            else if (!bDesiredMoving)
+            else if (!bdesiredXYSpeedMovingC)
             {
                 if (fYawDifference > fAngleEpsilon)
                     desiredXYMovementVector_WS.EulerAngles = static_cast<const NiPoint3&>(lastFrameXYMovementVector_WS.EulerAngles);
@@ -555,7 +555,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
         maxRotationalVelocityThisFrame.z = Clamp(maxRotationalVelocityThisFrame.z, -kMaxRotationSpeed.z, kMaxRotationSpeed.z);
         MovementUtils::DampenMovementVector(lastFrameXYMovementVector_WS, desiredXYMovementVector_WS, arUpdateData.fMaxAcceleration, arUpdateData.fMaxDeceleration, maxRotationalVelocityThisFrame, arUpdateData.fTimeDelta, arOutMovementVector_WS);
 
-        if (bInterfaceControlled && bLastFrameMoving && bDesiredMoving)
+        if (bInterfaceControlled && bLastFrameMoving && bdesiredXYSpeedMovingC)
         {
             const float fDesiredYaw = desiredXYMovementVector_WS.EulerAngles.z;
             if (BSAngleWrapAndAbs(fDesiredYaw - lastFrameXYMovementVector_WS.EulerAngles.z) >= fMaxAngleToCrossBlendS_uValue_str * DEG_TO_RAD_MovementHandlerAgentStandard
@@ -577,13 +577,13 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
         {
             const float fTargetYaw = bInterfaceControlled ? arDesiredOrientation_WSC.z : desiredXYMovementVector_WS.EulerAngles.z;
             // Q14: the angle wrap is written out here as well
-            float fYawDifference = fTargetYaw - arLastFrameOrientation_WSC.z;
-            if (fYawDifference > NI_PI)
-                fYawDifference = fmodf(fYawDifference - -NI_PI, 2.0f * NI_PI) - NI_PI;
-            else if (fYawDifference < -NI_PI)
-                fYawDifference = fmodf(fYawDifference - -NI_PI, 2.0f * NI_PI) + NI_PI;
+            float desiredYawLastFrameDifference = fTargetYaw - arLastFrameOrientation_WSC.z;
+            if (desiredYawLastFrameDifference > NI_PI)
+                desiredYawLastFrameDifference = fmodf(desiredYawLastFrameDifference - -NI_PI, 2.0f * NI_PI) - NI_PI;
+            else if (desiredYawLastFrameDifference < -NI_PI)
+                desiredYawLastFrameDifference = fmodf(desiredYawLastFrameDifference - -NI_PI, 2.0f * NI_PI) + NI_PI;
             float dampedYawVelocity = arLastFrameAngularVelocity.z;
-            DampenFacingVelocity_float(dampedYawVelocity, fYawDifference, arUpdateData.fTimeDelta, -arUpdateData.MaxRotationSpeed.z, arUpdateData.MaxRotationSpeed.z, arUpdateData.fAngleAcceleration, dampedYawVelocity);
+            DampenFacingVelocity_float(dampedYawVelocity, desiredYawLastFrameDifference, arUpdateData.fTimeDelta, -arUpdateData.MaxRotationSpeed.z, arUpdateData.MaxRotationSpeed.z, arUpdateData.fAngleAcceleration, dampedYawVelocity);
             // Q14: aligned stand-in type for the temporary (see AlignedPoint3A)
             arOutOrientation_WS = AlignedPoint3A(NiPoint3(0.0f, 0.0f, dampedYawVelocity * arUpdateData.fTimeDelta + arLastFrameOrientation_WSC.z));
             if (!bInterfaceControlled)
@@ -595,8 +595,8 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
     {
         // Q14: the last frame's vertical component read once into a local
         const float fLastZ = lastframeVector_WS.z;
-        const float fVertical = LimitChange(desiredVector_WS.z - fLastZ, arUpdateData.fMaxAcceleration * arUpdateData.fTimeDelta) + fLastZ;
-        const float fVerticalSpeed = fabsf(fVertical);
+        const float zoutSpeedC = LimitChange(desiredVector_WS.z - fLastZ, arUpdateData.fMaxAcceleration * arUpdateData.fTimeDelta) + fLastZ;
+        const float fVerticalSpeed = fabsf(zoutSpeedC);
         if (fVerticalSpeed >= fMinMovingSpeed)
         {
             const float fSpeed = sqrtf(fVerticalSpeed * fVerticalSpeed + arOutMovementVector_WS.fSpeed * arOutMovementVector_WS.fSpeed);
@@ -605,7 +605,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
             // Q14: the sine clamped through the helper, then the sign chosen
             const float fClampedSine = Clamp(fSine, 0.0f, 1.0f);
             float fSign = 1.0f;
-            if (fVertical > 0.0f)
+            if (zoutSpeedC > 0.0f)
                 fSign = -1.0f;
             arOutMovementVector_WS.EulerAngles.x = asinf(fClampedSine) * fSign;
         }

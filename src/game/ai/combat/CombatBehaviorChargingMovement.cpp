@@ -249,11 +249,11 @@ struct CombatProblematicTargets : BSTArrayHeapAllocator, BSTArrayBase
 // Returns whether the timer for id exists and has not yet run out.
 bool CombatProblematicTargets::CombatProblematicTargets_QContains(const uint32_t& ahTarget) const
 {
-    bool result = false;
+    bool bresult = false;
     uint32_t index = Find(ahTarget);
     if (index != 0xffffffff)
-        result = items()[index].expireTime - AITimer_fTimer > 0.0f;
-    return result;
+        bresult = items()[index].expireTime - AITimer_fTimer > 0.0f;
+    return bresult;
 }
 }   // namespace ns_CombatProblematicTargets_QContains
 
@@ -3412,27 +3412,27 @@ NiPoint3A CombatBehaviorChargePast::CalculateDestination()
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
 
-    float fAttackerWidth = Actor_GetWidth(spattacker.pObject);
+    float fattackerRadius = Actor_GetWidth(spattacker.pObject);
     float fTargetWidth = Actor_GetWidth(sptarget.pObject);
 
     NiPoint3A destination(sptarget.pObject->data.Location);
     XMVECTOR targetPos = destination;
-    float fOffset = fAttackerWidth + fTargetWidth;
+    float fcombinedRadius = fattackerRadius + fTargetWidth;
     NiPoint3A toTarget(XMVectorSubtract(targetPos, NiPoint3A(spattacker.pObject->GetWorldLocation().Point)));
 
     NiPoint3A offsetVec;
     if (bFront)
     {
         _mm_store_ps(&offsetVec.x, NormalizeOrZero(toTarget));
-        _mm_store_ps(&offsetVec.x, _mm_mul_ps(offsetVec, _mm_set_ps1(fOffset)));
+        _mm_store_ps(&offsetVec.x, _mm_mul_ps(offsetVec, _mm_set_ps1(fcombinedRadius)));
     }
     else
     {
         XMVECTOR side = XMVector3Cross(toTarget, NiPoint3A(NiPoint3_UNIT_Z.x, NiPoint3_UNIT_Z.y, NiPoint3_UNIT_Z.z));
         offsetVec = NiPoint3A(NormalizeOrZero(side));
         if (!bSide)
-            fOffset = -fOffset;
-        _mm_store_ps(&offsetVec.x, _mm_mul_ps(offsetVec, _mm_set_ps1(fOffset)));
+            fcombinedRadius = -fcombinedRadius;
+        _mm_store_ps(&offsetVec.x, _mm_mul_ps(offsetVec, _mm_set_ps1(fcombinedRadius)));
     }
 
     _mm_store_ps(&destination.x, _mm_add_ps(offsetVec, destination));
@@ -4641,8 +4641,8 @@ public:
 void CombatBehaviorFlipDynamicObject::FailAndWaitBeforeRetry(bool abQuick)
 {
     ePhase = CombatBehaviorFlipDynamicObject_FLIP_STATE::FLIP_POP_UP;
-    float fDelay = abQuick ? fCombatChargingFlipThrowQuickRechargeTime_uValue_str : BSRandom::Float(fCombatChargingFlipThrowRechargeMinTime_uValue_str, fCombatChargingFlipThrowRechargeMaxTime_uValue_str);
-    GetContext()->fRetryTime = AITimer_fTimer + fDelay;
+    float fwaitTime = abQuick ? fCombatChargingFlipThrowQuickRechargeTime_uValue_str : BSRandom::Float(fCombatChargingFlipThrowRechargeMinTime_uValue_str, fCombatChargingFlipThrowRechargeMaxTime_uValue_str);
+    GetContext()->fRetryTime = AITimer_fTimer + fwaitTime;
     GetContext()->bFlag = false;
     CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
     pThread->SetFailed(true);
@@ -8615,28 +8615,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -8957,18 +8957,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x1A8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x150);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -8976,16 +8976,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge(A
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x170);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x118);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_13(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_13(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge
 
@@ -9053,18 +9053,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyWithdraw(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyWithdraw aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x140);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xE8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -9072,16 +9072,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyWithdraw
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_15(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorChargingMovement_15(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyWithdraw
 
@@ -10891,10 +10891,10 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMove
     void* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement(self);
     uint32_t size = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(info) + 0x18);
     uint32_t aligned = (size + 3) & 0xFFFFFFFC;
-    uint32_t total = aligned + 0x70;
-    uint32_t offset = p->uiSize - total;
+    uint32_t uiobjectSize = aligned + 0x70;
+    uint32_t offset = p->uiSize - uiobjectSize;
     CombatBehaviorContextChargingMovement_dtor(reinterpret_cast<uint8_t*>(p->pBuffer) + offset);
-    p->uiSize -= (total + 3) & 0xFFFFFFFC;
+    p->uiSize -= (uiobjectSize + 3) & 0xFFFFFFFC;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextChargingMovement
 
@@ -11228,10 +11228,10 @@ struct BSFastNavmeshEdgeHandle
 
 int Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor(BSTArray_BSFastNavmeshEdgeHandle* arArray, BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
     uint32_t index = aiStartIndex;
-    for (; index < count; ++index)
+    for (; index < isize; ++index)
     {
         if (result != -1)
             break;
@@ -11263,9 +11263,9 @@ struct BSTArray_BSFastNavmeshEdgeHandle
 int Find_lambda_6fd958b2(BSTArray_BSFastNavmeshEdgeHandle* arArray, uint16_t* arValue, unsigned int aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     unsigned int index = aiStartIndex;
-    for (; index < count; ++index)
+    for (; index < isize; ++index)
     {
         if (result != -1)
             break;
@@ -12431,7 +12431,7 @@ void AStarSearch_GetPathToNode_CombatNavmeshSearchNode(void* apThis, const AStar
 {
     if (apFinalNode != nullptr)
     {
-        const AStarNode* node = apFinalNode;
+        const AStarNode* pcurrent = apFinalNode;
 
         if (arReturnArray->allocator.data != nullptr)
             arReturnArray->base.size = 0;
@@ -12464,7 +12464,7 @@ void AStarSearch_GetPathToNode_CombatNavmeshSearchNode(void* apThis, const AStar
                           linkAllocSize, linkSize + 32, 0x18);
         }
 
-        AStarNode* const* parent = &node->pParentAStarNode;
+        AStarNode* const* parent = &pcurrent->pParentAStarNode;
         if (*parent != nullptr)
         {
             const unsigned char* baseVtable = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -12483,15 +12483,15 @@ void AStarSearch_GetPathToNode_CombatNavmeshSearchNode(void* apThis, const AStar
                         reinterpret_cast<CombatNavmeshSearchNode*>(arReturnArray->allocator.data) + index;
                     if (element != nullptr)
                     {
-                        element->pNavMesh = node->NodeData.pNavMesh;
-                        element->usTriangle = node->NodeData.usTriangle;
-                        element->x = node->NodeData.x;
-                        element->y = node->NodeData.y;
-                        element->z = node->NodeData.z;
-                        element->fDistance = node->NodeData.fDistance;
-                        element->usUserData = node->NodeData.usUserData;
-                        element->ucGoalIndex = node->NodeData.ucGoalIndex;
-                        element->Flags = node->NodeData.Flags;
+                        element->pNavMesh = pcurrent->NodeData.pNavMesh;
+                        element->usTriangle = pcurrent->NodeData.usTriangle;
+                        element->x = pcurrent->NodeData.x;
+                        element->y = pcurrent->NodeData.y;
+                        element->z = pcurrent->NodeData.z;
+                        element->fDistance = pcurrent->NodeData.fDistance;
+                        element->usUserData = pcurrent->NodeData.usUserData;
+                        element->ucGoalIndex = pcurrent->NodeData.ucGoalIndex;
+                        element->Flags = pcurrent->NodeData.Flags;
                     }
                 }
 
@@ -12508,18 +12508,18 @@ void AStarSearch_GetPathToNode_CombatNavmeshSearchNode(void* apThis, const AStar
                         reinterpret_cast<BSFastNavmeshEdgeHandle*>(arReturnLinkArray->allocator.data) + linkIndex;
                     if (link != nullptr)
                     {
-                        link->pNavMesh = node->ParentLink.pNavMesh;
-                        link->usTriangle = node->ParentLink.usTriangle;
-                        link->iEdgeIndex = node->ParentLink.iEdgeIndex;
+                        link->pNavMesh = pcurrent->ParentLink.pNavMesh;
+                        link->usTriangle = pcurrent->ParentLink.usTriangle;
+                        link->iEdgeIndex = pcurrent->ParentLink.iEdgeIndex;
                     }
                 }
 
-                node = *parent;
-                parent = &node->pParentAStarNode;
+                pcurrent = *parent;
+                parent = &pcurrent->pParentAStarNode;
             } while (*parent != nullptr);
         }
 
-        BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(arReturnArray, &node->NodeData);
+        BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(arReturnArray, &pcurrent->NodeData);
         Reverse_CombatNavmeshSearchNode_BSTArrayHeapAllocator(arReturnArray);
         Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(arReturnLinkArray);
     }
@@ -12638,17 +12638,17 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatB
                    BSTBTreePolicy_EntryAccum &arAccum, const Key &arKey, const Value &arValue,
                    BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->uiUsedEntries;
-  unsigned first = 0, last = count;
-  if (count) {
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, last = uiused;
+  if (uiused) {
     do {
-      unsigned mid = (first + last) / 2;
+      unsigned mid = (uileft + last) / 2;
       if (arKey <= apNode->Entries[mid].First)
         last = mid;
       else
-        first = mid + 1;
-    } while (first < last);
-    if (last < count && apNode->Entries[last].First == arKey) {
+        uileft = mid + 1;
+    } while (uileft < last);
+    if (last < uiused && apNode->Entries[last].First == arKey) {
       arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
         apNode->Entries[last].Second = arValue;
@@ -12668,37 +12668,37 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatB
     accum.Entry.Second = arValue;
     aruiHeightModified = 1;
   }
-  if (count < 84) {
-    BSTBTreePolicy_ShiftRight_CombatNavmeshSearchNode(apNode, last, count);
+  if (uiused < 84) {
+    BSTBTreePolicy_ShiftRight_CombatNavmeshSearchNode(apNode, last, uiused);
     putEntry(apNode, last, accum);
-    apNode->uiUsedEntries = count + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
   } else {
-    BSTBTreePolicy_Node *right = BSTBTreePolicy_NewNode_CombatNavmeshSearchNode(tree);
+    BSTBTreePolicy_Node *pnewNode = BSTBTreePolicy_NewNode_CombatNavmeshSearchNode(tree);
     if (last < 42) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_CombatNavmeshSearchNode(&arAccum, apNode, 41);
       BSTBTreePolicy_ShiftRight_CombatNavmeshSearchNode(apNode, last, 41);
       putEntry(apNode, last, accum);
-      memcpy_s(right->Entries, 42 * sizeof(AStarSearch_MapEntry), apNode->Entries + 42,
+      memcpy_s(pnewNode->Entries, 42 * sizeof(AStarSearch_MapEntry), apNode->Entries + 42,
                42 * sizeof(AStarSearch_MapEntry));
-      memcpy_s(right->pNodes + 1, 42 * sizeof(BSTBTreePolicy_Node *),
+      memcpy_s(pnewNode->pNodes + 1, 42 * sizeof(BSTBTreePolicy_Node *),
                apNode->pNodes + 43, 42 * sizeof(BSTBTreePolicy_Node *));
     } else {
       unsigned distance = last - 42;
       if (distance) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_CombatNavmeshSearchNode(&arAccum, apNode, 42);
-        BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode(right, 0, apNode, 43, distance - 1);
-        putEntry(right, distance - 1, accum);
+        BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode(pnewNode, 0, apNode, 43, distance - 1);
+        putEntry(pnewNode, distance - 1, accum);
         index = distance;
       } else
         arAccum = accum;
       if (index < 42)
-        BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode(right, index, apNode, 42 + index, 42 - index);
+        BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode(pnewNode, index, apNode, 42 + index, 42 - index);
     }
     apNode->uiUsedEntries = 42;
-    right->uiUsedEntries = 42;
-    right->pNodes[0] = arAccum.pNode;
-    arAccum.pNode = right;
+    pnewNode->uiUsedEntries = 42;
+    pnewNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = pnewNode;
   }
   return true;
 }
@@ -12740,15 +12740,15 @@ BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(BSTBTreePolicy* pool, int 
 // Runs a lookup; when it reports new content, takes a block from the free list or allocates one, fills it and stores it in the slot.
 bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(BSTBTreePolicy* pool, BSTBTreePolicy_Node** arpNode, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    BSTBTreePolicy_Node* base = *arpNode;
+    BSTBTreePolicy_Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int count = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement(pool, base, &count, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (count != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement(pool, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         BSTBTreePolicy_Node* block = pool->pAvailNodes;
         if (block) {
             pool->pAvailNodes = block->next;
@@ -12757,14 +12757,14 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatB
             pool->uiAllocatedSize += 0x54;
         }
         block->uiUsedEntries = 1;
-        block->next = base;
+        block->next = pnode;
         block->word0 = accum.Entry_First;
         block->word8 = accum.Entry_Second;
         block->word548 = accum.pNode;
         *arpNode = block;
     }
     pool->uiActiveEntry += pvhid.uiUniqueKey;
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2
 
@@ -12970,17 +12970,17 @@ struct BSTScatterTableBase
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSTTuple_uchar(void (*aFunctor)(BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool *, unsigned int *), unsigned char abFreeMemory)
 {
-    BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool *node = this->pTable;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool *pentry = this->pTable;
 
-    if (node != 0) {
+    if (pentry != 0) {
         unsigned int uisize = this->uiSize;
         while (uisize != 0) {
             --uisize;
-            if (node->pNext != 0) {
-                aFunctor(node, &node->field4);
-                node->pNext = 0;
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->field4);
+                pentry->pNext = 0;
             }
-            ++node;
+            ++pentry;
         }
 
         if (abFreeMemory) {
@@ -13334,13 +13334,13 @@ template<class T, class Functor, class Allocator, class Value>
 unsigned int RemoveAllEqual(BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor)
 {
     unsigned int originalSize = arArray.size;
-    for (BSTArrayIterator<T> item = arArray.begin(); item != arArray.end();) {
-        if (arFunctor(*item, arValue)) {
-            unsigned int index = arArray.IndexOf(item);
+    for (BSTArrayIterator<T> it = arArray.begin(); it != arArray.end();) {
+        if (arFunctor(*it, arValue)) {
+            unsigned int index = arArray.IndexOf(it);
             arArray.Remove(index, 1);
-            item = arArray.IteratorAt(index);
+            it = arArray.IteratorAt(index);
         } else
-            ++item;
+            ++it;
     }
     return originalSize - arArray.size;
 }
@@ -13402,38 +13402,38 @@ bool BSTBTreePolicy_Node::Search(const unsigned __int64& arKey, unsigned __int64
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    BSTBTreePolicy_Node* node = this;
+    BSTBTreePolicy_Node* pnode = this;
     unsigned int count;
-    unsigned int low;
-    unsigned int high;
-    unsigned int middle;
+    unsigned int uileft;
+    unsigned int uiright;
+    unsigned int uiindex;
     unsigned __int64 searchKey;
 
     do
     {
-        count = node->uiUsedEntries;
-        low = 0;
-        high = count;
+        count = pnode->uiUsedEntries;
+        uileft = 0;
+        uiright = count;
         if (count != 0)
         {
             searchKey = *key;
             do
             {
-                middle = (low + high) >> 1;
-                if (searchKey <= node->Entries[middle].First)
-                    high = middle;
+                uiindex = (uileft + uiright) >> 1;
+                if (searchKey <= pnode->Entries[uiindex].First)
+                    uiright = uiindex;
                 else
-                    low = middle + 1;
-            } while (low < high);
+                    uileft = uiindex + 1;
+            } while (uileft < uiright);
 
-            if (high < count && node->Entries[high].First == searchKey)
+            if (uiright < count && pnode->Entries[uiright].First == searchKey)
             {
-                **arFunctor = node->Entries[high].Second;
+                **arFunctor = pnode->Entries[uiright].Second;
                 return true;
             }
         }
-        node = node->pNodes[high];
-    } while (node != nullptr);
+        pnode = pnode->pNodes[uiright];
+    } while (pnode != nullptr);
 
     return false;
 }
@@ -13586,16 +13586,16 @@ bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_NoOpPrevious
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -13667,16 +13667,16 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(BSTScatterTableK
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;

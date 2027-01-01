@@ -368,9 +368,9 @@ void BGSSynchronizedAnimationInstance::CalcDesiredWorldSpacePosition()
             fGain = NiMin(fGain, fBlend);
 
             const float fDelta = (fDistance - fOffsetDistance) * fGain;
-            const NiPoint3 correction = Scale(fDelta, dirToLead);
-            character.CurrentTransWS.m_Translate += correction;
-            pLeadCharacter->CurrentTransWS.m_Translate -= correction;
+            const NiPoint3 correctionOffset = Scale(fDelta, dirToLead);
+            character.CurrentTransWS.m_Translate += correctionOffset;
+            pLeadCharacter->CurrentTransWS.m_Translate -= correctionOffset;
 
             character.CurrentTransWS.m_Translate.z += (character.CurrentOffsetMS.m_Translate.z - fHeightToLead) * fGain;
             pLeadCharacter->CurrentTransWS.m_Translate.z -= (character.CurrentOffsetMS.m_Translate.z - fHeightToLead) * fGain;
@@ -406,11 +406,11 @@ void BGSSynchronizedAnimationInstance::CalcDesiredWorldSpacePosition()
                 // Too far apart to line up: each turns part of the way toward the other.
                 float fAngle = dirToLead.GetZAngleFromVector() + PI;
                 character.CurrentOffsetMS.m_Rotate.ToEulerAnglesZXY(offsetEuler.z, offsetEuler.x, offsetEuler.y);
-                float fOffsetAngle = 0.0f;
+                float foffsetZAngle = 0.0f;
                 if (ValidZAngle(character.CurrentOffsetMS.m_Translate))
-                    fOffsetAngle = character.CurrentOffsetMS.m_Translate.GetZAngleFromVector();
+                    foffsetZAngle = character.CurrentOffsetMS.m_Translate.GetZAngleFromVector();
 
-                float fTurn = fAngle - fOffsetAngle + offsetEuler.z;
+                float fTurn = fAngle - foffsetZAngle + offsetEuler.z;
                 character.CurrentTransWS.m_Rotate.ToEulerAnglesZXY(fcurrentZAngle, desiredEuler.x, desiredEuler.y);
                 fTurn -= fcurrentZAngle;
                 fTurn = BSAngleWrap(fTurn);
@@ -421,7 +421,7 @@ void BGSSynchronizedAnimationInstance::CalcDesiredWorldSpacePosition()
 
                 pLeadCharacter->CurrentTransWS.m_Rotate.ToEulerAnglesZXY(fcurrentZAngle, desiredEuler.x, desiredEuler.y);
                 pLeadCharacter->CurrentOffsetMS.m_Rotate.ToEulerAnglesZXY(offsetEuler.z, offsetEuler.x, offsetEuler.y);
-                fAngle = fAngle - fOffsetAngle - fcurrentZAngle;
+                fAngle = fAngle - foffsetZAngle - fcurrentZAngle;
                 fAngle = BSAngleWrap(fAngle);
                 desiredEuler.z = fAngle * 0.5f * fBlend;
                 NiMatrix3 leadRotation;

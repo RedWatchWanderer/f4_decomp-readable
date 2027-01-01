@@ -222,26 +222,26 @@ bool CompanionWarpUtil::CheckDistancesWarpRequest(const Actor& aWarpSubject, con
             if (fPathDistance > 0.0f)
                 fRatio = fPathDistance / fStraightDistance;
 
-            float fMaxDistance = fMaxPathDistanceForCompanionWarping.uValue.f;
-            float fMinDistance = fMinPathDistanceForCompanionWarping.uValue.f;
-            float fCriticalDistance = fCriticalPathDistanceForCompanionWarping.uValue.f;
+            float maxDistance = fMaxPathDistanceForCompanionWarping.uValue.f;
+            float minDistance = fMinPathDistanceForCompanionWarping.uValue.f;
+            float critDistance = fCriticalPathDistanceForCompanionWarping.uValue.f;
             if (aWarpToTarget.GetInterior()) {
-                fMaxDistance *= fDistanceModForInteriorCompanionWarping.uValue.f;
-                fMinDistance *= fDistanceModForInteriorCompanionWarping.uValue.f;
-                fCriticalDistance *= fDistanceModForInteriorCompanionWarping.uValue.f;
+                maxDistance *= fDistanceModForInteriorCompanionWarping.uValue.f;
+                minDistance *= fDistanceModForInteriorCompanionWarping.uValue.f;
+                critDistance *= fDistanceModForInteriorCompanionWarping.uValue.f;
             }
 
-            bool bCritical = fPathDistance > fCriticalDistance || fStraightDistance > fCriticalDistance;
-            if (!(bCritical || fPathDistance > fMaxDistance || fStraightDistance > fMaxDistance
-                  || (fPathDistance > fMinDistance && fRatio > PathToStraightLineFailRatio))) {
+            bool criticalWarp = fPathDistance > critDistance || fStraightDistance > critDistance;
+            if (!(criticalWarp || fPathDistance > maxDistance || fStraightDistance > maxDistance
+                  || (fPathDistance > minDistance && fRatio > PathToStraightLineFailRatio))) {
                 FailCount = 0;
                 FramesToSkip = FramesToWaitAfterWarp;
             } else {
                 FailCount += Max<unsigned short>(1, static_cast<unsigned short>(FailThreshold * 0.4f + 0.5f));
-                if (FailCount >= FailThreshold || bCritical) {
+                if (FailCount >= FailThreshold || criticalWarp) {
                     BSTSmartPointer<Container> pathingSolution;
                     aWarpSubject.GetCurrentPathingSolution(pathingSolution);
-                    if (!bCritical && bUsePathDerivedCompanionWarping.uValue.b
+                    if (!criticalWarp && bUsePathDerivedCompanionWarping.uValue.b
                         && !(aWarpToTarget.GetRelevantWaterHeight() > aWarpToTarget.location.z)
                         && !aWarpToTarget.GetInterior() && pathingSolution && pathingSolution->uiNumPoints > 1
                         && aWarpSubject.RequestedMoving()) {

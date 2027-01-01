@@ -710,13 +710,13 @@ uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
                         SortedFind(this->ProcessedPerksA, key) == static_cast<uint32_t>(-1);
         }
         if (shouldAdd) {
-            uint32_t curRank = 0;
+            uint32_t uihighestPlayerPerkRank = 0;
             uint32_t uimaxPerkRank = 0;
             const BGSPerk* plowestPerkInChain = nullptr;
-            PipboyPerksData::GetPerkRankInfo(form, plowestPerkInChain, curRank, uimaxPerkRank);
-            bool bplayerOwned = (curRank != 0);
+            PipboyPerksData::GetPerkRankInfo(form, plowestPerkInChain, uihighestPlayerPerkRank, uimaxPerkRank);
+            bool bplayerOwned = (uihighestPlayerPerkRank != 0);
             if (plowestPerkInChain->GetIsPlayable()) {
-                CreatePerkObject(plowestPerkInChain, curRank, uimaxPerkRank, bplayerOwned);
+                CreatePerkObject(plowestPerkInChain, uihighestPlayerPerkRank, uimaxPerkRank, bplayerOwned);
             }
             MarkPerkChainProcessed(plowestPerkInChain);
         }
@@ -844,22 +844,22 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
   ActorValueInfo *pSPECIALInfo = 0;
   unsigned specialValue = 0;
   Value newItemObj;
-  Scaleform::Ptr<Movie> movie(rPerkObjArray.pObjectInterface->movieRoot);
+  Scaleform::Ptr<Movie> spMovie(rPerkObjArray.pObjectInterface->movieRoot);
   apPerk->GetSPECIALForPerk(pSPECIALInfo, specialValue);
-  Scaleform_GFx_Movie_CreateObject(movie.ptr, &newItemObj, 0, 0, 0);
+  Scaleform_GFx_Movie_CreateObject(spMovie.ptr, &newItemObj, 0, 0, 0);
   Value arrayElem;
   if (pSPECIALInfo) {
-    PopulateItem(*movie.ptr, newItemObj, apPerk, auiCurrRank, auiMaxRank, abPlayerOwned);
-    unsigned row = bTEMPGridRowsByLevel_uValue_str ? apPerk->Data.cLevel : specialValue;
-    rPerkObjArray.GetElement(row, arrayElem);
+    PopulateItem(*spMovie.ptr, newItemObj, apPerk, auiCurrRank, auiMaxRank, abPlayerOwned);
+    unsigned rowIdx = bTEMPGridRowsByLevel_uValue_str ? apPerk->Data.cLevel : specialValue;
+    rPerkObjArray.GetElement(rowIdx, arrayElem);
     if (arrayElem.GetType() <= Value::Null) {
-      movie.ptr->CreateArray(&arrayElem);
-      rPerkObjArray.SetElement(row, arrayElem);
+      spMovie.ptr->CreateArray(&arrayElem);
+      rPerkObjArray.SetElement(rowIdx, arrayElem);
     }
     if (arrayElem.GetType() == Value::Array) {
       unsigned SPECIALColumn = UIUtils::GetSPECIALIndex(pSPECIALInfo);
       if (SPECIALColumn != ~0u) {
-        if (!row) {
+        if (!rowIdx) {
           const int displayRank = static_cast<int>(pPlayer_2->values.GetBaseActorValue(*pSPECIALInfo));
           newItemObj.SetMember("displayRank", displayRank);
           newItemObj.SetMember("displayMaxRank", Value(10));
@@ -961,35 +961,35 @@ inline void FreeText(char* data) {
 
 void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovie, Value* arItemObj, BGSPerk* apBasePerk, uint32_t auiCurrRank, uint32_t auiMaxRank, bool abPlayerOwned) {
     if (!apBasePerk) return;
-    BGSPerk* shown = apBasePerk;
-    uint32_t displayRank = auiCurrRank;
-    if (auiCurrRank != auiMaxRank && (!auiCurrRank || pPlayer_2->previewNextRank)) ++displayRank;
-    for (uint32_t i=0; auiCurrRank; ++i) {
-        BGSPerk* next = shown->pNextPerk;
-        if (!next || next == apBasePerk || i >= displayRank - 1) break;
-        shown = next;
+    BGSPerk* pperkToShow = apBasePerk;
+    uint32_t uiRankToShow = auiCurrRank;
+    if (auiCurrRank != auiMaxRank && (!auiCurrRank || pPlayer_2->previewNextRank)) ++uiRankToShow;
+    for (uint32_t uirankCt=0; auiCurrRank; ++uirankCt) {
+        BGSPerk* next = pperkToShow->pNextPerk;
+        if (!next || next == apBasePerk || uirankCt >= uiRankToShow - 1) break;
+        pperkToShow = next;
     }
     SetProperty(*arItemObj, "clipName", apBasePerk->iFormID);
     SetProperty(*arItemObj, "level", static_cast<uint32_t>(apBasePerk->Data_cLevel));
-    SetProperty(*arItemObj, "hasRequirements", shown->PerkConditions.pHead != 0);
+    SetProperty(*arItemObj, "hasRequirements", pperkToShow->PerkConditions.pHead != 0);
     bool available;
-    if (!TESCondition_IsTrue_TESObjectREFR(&shown->PerkConditions, pPlayer_2, 0)) available = false;
+    if (!TESCondition_IsTrue_TESObjectREFR(&pperkToShow->PerkConditions, pPlayer_2, 0)) available = false;
     else {
-        int8_t required = shown->Data_cLevel;
+        int8_t required = pperkToShow->Data_cLevel;
         available = required <= Actor_GetLevel(pPlayer_2) && auiCurrRank < auiMaxRank;
     }
     SetProperty(*arItemObj, "available", available);
     BSStringT_char_1 tmp;
-    BGSPerk_BuildDescriptionString(shown, &tmp);
+    BGSPerk_BuildDescriptionString(pperkToShow, &tmp);
     if (tmp.Size()) {
         Value tempVal;
         UIUtils_CreateManagedString(arMovie, &tempVal, tmp.pString ? tmp.pString : "");
         arItemObj->Set("description", tempVal);
         tempVal.Release();
     }
-    const char* name = shown->name.methods->unk40(&shown->name);
-    if (!name || !*name) name = shown->methods->unk1d0(shown);
-    SetProperty(*arItemObj, "text", name);
+    const char* strtext = pperkToShow->name.methods->unk40(&pperkToShow->name);
+    if (!strtext || !*strtext) strtext = pperkToShow->methods->unk1d0(pperkToShow);
+    SetProperty(*arItemObj, "text", strtext);
     SetProperty(*arItemObj, "rank", static_cast<int32_t>(auiCurrRank));
     SetProperty(*arItemObj, "maxRank", static_cast<int32_t>(auiMaxRank));
     SetProperty(*arItemObj, "displayRank", static_cast<int32_t>(auiCurrRank));
@@ -1092,14 +1092,14 @@ protected:
 // src: PC_PDB_2019 0x140b3a440
 void PerkAccumulatorFunc::MarkPerkChainProcessed(const BGSPerk* apPerk)
 {
-    const BGSPerk* pPerk = apPerk;
+    const BGSPerk* pcurrPerk = apPerk;
     do {
-        if (!pPerk) {
+        if (!pcurrPerk) {
             break;
         }
-        ProcessedPerksA.InsertSorted(pPerk);
-        pPerk = pPerk->pNextPerk;
-    } while (pPerk && pPerk != apPerk);
+        ProcessedPerksA.InsertSorted(pcurrPerk);
+        pcurrPerk = pcurrPerk->pNextPerk;
+    } while (pcurrPerk && pcurrPerk != apPerk);
 }
 }   // namespace ns_PerkAccumulatorFunc_MarkPerkChainProcessed
 
@@ -1683,8 +1683,8 @@ int PerkAccumulatorFunc_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && PerkAccumulatorFunc_operator_call(arFunc, item) == BSContainer::Stop) {
+    for (void* pform : list) {
+        if (pform != nullptr && PerkAccumulatorFunc_operator_call(arFunc, pform) == BSContainer::Stop) {
             break;
         }
     }
@@ -2368,14 +2368,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (grown) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
+    if (bres) {
         void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
             *element = *aValue;
         }
     }
-    return grown;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert
 

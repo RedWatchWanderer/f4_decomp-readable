@@ -234,8 +234,8 @@ void AddMovingStackedItem(TESObjectREFR &arChild, const NiPoint3 &arParentLocati
         if (Workshop_MovingStackedItemsA.find(*TESObjectREFR_GetHandle(&arChild, &first)) < ~0u)
             return;
     }
-    NiAVObject *node = Methods(arChild).Get3D(&arChild);
-    if (!node)
+    NiAVObject *p3d = Methods(arChild).Get3D(&arChild);
+    if (!p3d)
         return;
     BGSKeyword *keyword =
         WorkshopAcousticSpaceKeyword_DO_pForm && WorkshopAcousticSpaceKeyword_DO_pForm->cFormType == 4 ? static_cast<BGSKeyword *>(WorkshopAcousticSpaceKeyword_DO_pForm) : 0;
@@ -246,7 +246,7 @@ void AddMovingStackedItem(TESObjectREFR &arChild, const NiPoint3 &arParentLocati
     }
     bhkWorld_RemoveObjects(Methods(arChild).Get3D(&arChild), true, false);
     if (!PowerUtils_ItemIsPowerReceiver(arChild))
-        node->flags &= ~8ull;
+        p3d->flags &= ~8ull;
     if (!TESObjectREFR_CanBeMoved(&arChild)) {
         TESForm_SetInGameFormFlags(&arChild, 0x100, true);
         arChild.AddChange(0x2000);

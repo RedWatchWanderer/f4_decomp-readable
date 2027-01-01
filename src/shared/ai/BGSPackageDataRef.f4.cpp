@@ -333,7 +333,7 @@ extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
 // src: PC_PDB_2019 0x1406b15e0
 bool BGSPackageDataRef::IsRefAtLocation(AIWorldLocationContext& arContext, TESObjectREFR* apThatRef) const
 {
-    bool result = false;
+    bool bresult = false;
 
     // The work is done under the AI memory context; the user is held while its target is resolved.
     ScopedMemoryContext context(112);
@@ -354,9 +354,9 @@ bool BGSPackageDataRef::IsRefAtLocation(AIWorldLocationContext& arContext, TESOb
         Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
         if (pActor)
             fradius += spref->GetRadius();
-        result = BGSAIWorldLocationUtils::IsRefAtLocationRef(*spref, *apThatRef, fradius);
+        bresult = BGSAIWorldLocationUtils::IsRefAtLocationRef(*spref, *apThatRef, fradius);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BGSPackageDataRef_IsRefAtLocation
 
@@ -473,8 +473,8 @@ struct PackageCreate
 void UnitTestBGSPackageDataRef()
 {
 	BGSPackageDataList PackageDataList;
-	BGSPackageDataRef* pRef = static_cast<BGSPackageDataRef*>(PackageCreate::Create(kPackageDataRef2TypeName_2));
-	PackageDataList.Add(pRef, 0xff);
+	BGSPackageDataRef* plocData = static_cast<BGSPackageDataRef*>(PackageCreate::Create(kPackageDataRef2TypeName_2));
+	PackageDataList.Add(plocData, 0xff);
 	PackageDataList.DeleteData();
 }
 }   // namespace ns_UnitTestBGSPackageDataRef

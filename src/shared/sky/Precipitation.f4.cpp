@@ -372,7 +372,7 @@ void Precipitation::RenderOcclusionMapImpl(BSParticleShaderCubeEmitter* apEmitte
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 8, BSGraphics::SRTM_CLEAR, 0, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(BSGraphics_gRenderTargetManager);
     BSCullingProcess_SetAccumulator(kOcclusionData.pCullingProcess, kOcclusionData.spAccumulator.m_pObject);
-    NiAVObject* scene = BSShaderManager_St->scene->root;
+    NiAVObject* pcellNode = BSShaderManager_St->scene->root;
     if (BSPreCulledObjects_QEnabled())
     {
         BSCullingGroup kcullgroup;
@@ -389,7 +389,7 @@ void Precipitation::RenderOcclusionMapImpl(BSParticleShaderCubeEmitter* apEmitte
         BSCullingGroup_Cleanup(&kcullgroup, true, true);
     }
     else
-        BSShaderUtil_AccumulateScene(kOcclusionData.spCamera, scene, *kOcclusionData.pCullingProcess, false);
+        BSShaderUtil_AccumulateScene(kOcclusionData.spCamera, pcellNode, *kOcclusionData.pCullingProcess, false);
     BSShaderUtil_RenderScene(kOcclusionData.spCamera, kOcclusionData.spAccumulator.m_pObject, false);
     BSCullingProcess_SetAccumulator(kOcclusionData.pCullingProcess, 0);
     BSGraphics_RenderTargetManager_ReleaseRenderTarget(BSGraphics_gRenderTargetManager, 86);

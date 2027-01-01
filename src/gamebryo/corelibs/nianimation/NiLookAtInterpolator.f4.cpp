@@ -291,10 +291,10 @@ extern int atexit_atonexit(void (*cleanup)());
 // src: reasoned name, stores the tracked object's name before clearing its pointer.
 bool NiLookAtInterpolator::ResolveLookAtName()
 {
-    const char* name = BSFixedString_QString(&m_pkLookAt->m_kName);
-    if (name)
+    const char* pcName = BSFixedString_QString(&m_pkLookAt->m_kName);
+    if (pcName)
     {
-        BSFixedString_operator_assign(&m_kLookAtName, &BSFixedString(name));
+        BSFixedString_operator_assign(&m_kLookAtName, &BSFixedString(pcName));
         m_pkLookAt = 0;
         return true;
     }

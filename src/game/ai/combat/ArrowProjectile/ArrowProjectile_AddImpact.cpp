@@ -191,11 +191,11 @@ unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
               ? bhkUtilFunctions::FindFirstCollisionObject(rimpact.spClosestBone)
               : 0;
       if (pcol && pcol->GetBodyId().m_value != 0x7fffffff) {
-        if (const hknpBody *body = pcol->GetBody()) {
+        if (const hknpBody *pbody = pcol->GetBody()) {
           rimpact.pMaterialType = BGSMaterialType::GetMaterialFromID(
-              bhkUtilFunctions::GetMaterialForShape(body->m_shape, ~0u));
-          rimpact.eCollisionLayer = body->m_collisionFilterInfo & 127;
-          if ((body->m_collisionFilterInfo & 0x1f00) == 0x1200) {
+              bhkUtilFunctions::GetMaterialForShape(pbody->m_shape, ~0u));
+          rimpact.eCollisionLayer = pbody->m_collisionFilterInfo & 127;
+          if ((pbody->m_collisionFilterInfo & 0x1f00) == 0x1200) {
             uiFlags |= 0x8000000;
             float fbounceChance = 0.0f;
             BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SHIELD_DEFLECT_ARROW_CHANCE, target, &fbounceChance);

@@ -237,11 +237,11 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
     // Q14: shared value slot for all three CountMap inserts
     uint32_t mapValue;
     NumQuestsStarted.Find(node, uinumQuestsStarted);
-    VisitControl result = kContinue;
+    VisitControl eret = kContinue;
     pLastQuestParent = node;
     if (iCurrentCursorDepth >= 0) {
-        result = CursorAncestry_pBuffer[(uint32_t)iCurrentCursorDepth]->AcceptVisitor(*this);
-        if (result == 0) {
+        eret = CursorAncestry_pBuffer[(uint32_t)iCurrentCursorDepth]->AcceptVisitor(*this);
+        if (eret == 0) {
             uint32_t n = node->childCount;
             BGSStoryManagerTreeForm* const& item = CursorAncestry_pBuffer[(uint32_t)iCurrentCursorDepth];
             uint32_t found = (uint32_t)-1;
@@ -265,13 +265,13 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                           BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(counts);
                 }
                 if (uinumQuestsStarted < node->uiNumQuestsToStart)
-                    result = kContinue;
+                    eret = kContinue;
             }
         }
-        if (result != 1)
+        if (eret != 1)
             --iCurrentCursorDepth;
     }
-    if (result == 2) {
+    if (eret == 2) {
         ConditionCheckParams_ctor_TESForm(&paramdata, pPlayer_2, pPlayer_2, 0);
         paramdata.pStoryEvent = pEvent;
         bool done = false;
@@ -299,8 +299,8 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                           if (!BGSStoryManagerQuestNode_ShouldRunQuest(node, iQueryID, i, bDebugMessages) || (bool)((child->formFlags >> 5) & 1))
                               continue;
                           if (pick == 0) {
-                              result = node->children[i]->AcceptVisitor(*this);
-                              switch (result) {
+                              eret = node->children[i]->AcceptVisitor(*this);
+                              switch (eret) {
                               case 0:
                                   done = true;
                                   node->ChildrenLastRunA[i] = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -315,7 +315,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                                               BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(counts);
                                       }
                                       if (uinumQuestsStarted < node->uiNumQuestsToStart) {
-                                          result = kContinue;
+                                          eret = kContinue;
                                           done = false;
                                       }
                                   }
@@ -431,8 +431,8 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                               BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_ALREADYRANQUEST_DOONCE, pEvent, child, node, false, 0.0f, 0.0f);
                               continue;
                           }
-                          result = node->children[i]->AcceptVisitor(*this);
-                          switch (result) {
+                          eret = node->children[i]->AcceptVisitor(*this);
+                          switch (eret) {
                           case 0:
                               done = true;
                               node->ChildrenLastRunA[i] = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -448,7 +448,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                                           BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(&NumQuestsStarted);
                                   }
                                   if (uinumQuestsStarted < node->uiNumQuestsToStart) {
-                                      result = kContinue;
+                                      eret = kContinue;
                                       done = false;
                                   }
                               }
@@ -466,20 +466,20 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                 void* owner = node->owner;
                 BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_RESETTING_DOALLNODE, pEvent, node, owner, false, 0.0f, 0.0f);
                 if (BGSStoryManagerQuestNode_ResetRunStateForAllChildren(node, iQueryID))
-                    result = VisitQuestNode(*node, false);
+                    eret = VisitQuestNode(*node, false);
             }
         }
     }
-    if (result != 1)
+    if (eret != 1)
         node->lastVisitor = iQueryID;
     if ((bool)((node->nodeFlags >> 17) & 1)) {
         bSharedEvent = 1;
-        if (result == 0)
-            result = kContinue;
-    } else if (result == 2) {
+        if (eret == 0)
+            eret = kContinue;
+    } else if (eret == 2) {
         if (uinumQuestsStarted != 0)
-            result = kStop;
+            eret = kStop;
     }
-    return result;
+    return eret;
 }
 }   // namespace ns_BGSStoryManagerQuestFinder_VisitQuestNode

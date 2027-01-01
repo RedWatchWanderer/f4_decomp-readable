@@ -221,10 +221,10 @@ inline const char* SkipLocalizationId(const BGSLocalizedString& string)
 // Compares two strings, ignoring any localization id prefix.
 bool BGSLocalizedString_GetEquals(const BGSLocalizedString& lhs, const BGSLocalizedString& arOtherString)
 {
-    bool equal = lhs == arOtherString;
-    if (!equal)
-        equal = strcmp(SkipLocalizationId(lhs), SkipLocalizationId(arOtherString)) == 0;
-    return equal;
+    bool bretval = lhs == arOtherString;
+    if (!bretval)
+        bretval = strcmp(SkipLocalizationId(lhs), SkipLocalizationId(arOtherString)) == 0;
+    return bretval;
 }
 }   // namespace ns_BGSLocalizedString_GetEquals
 
@@ -237,15 +237,15 @@ public:
 };
 bool BGSLocalizedString::GetEquals(const char* apOtherString) const
 {
-    bool bEqual = false;
+    bool bequals = false;
     if (apOtherString) {
         const char* pcThis = StringData.QString();
         bool bHasID = false;
         if (pcThis) bHasID = strncmp(pcThis, "<ID=", 4) == 0;
         if (bHasID) pcThis += 13;
-        bEqual = strcmp(pcThis, apOtherString) == 0;
+        bequals = strcmp(pcThis, apOtherString) == 0;
     }
-    return bEqual;
+    return bequals;
 }
 }   // namespace ns_BGSLocalizedString_GetEquals_char
 
@@ -383,9 +383,9 @@ void BGSLocalizedString::LoadChunk(TESFile &arFile) {
     char tmp[2048];
     if (arFile.m_actualChunkSize > sizeof(tmp)) {
       MemoryManager::AutoScrapBuffer buf(arFile.m_actualChunkSize, 8);
-      char *text = static_cast<char *>(buf.pPtr);
-      arFile.GetChunkData(text);
-      StringData << text;
+      char *pbuf = static_cast<char *>(buf.pPtr);
+      arFile.GetChunkData(pbuf);
+      StringData << pbuf;
     } else {
       arFile.GetChunkData(tmp);
       StringData << tmp;
@@ -989,18 +989,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1046,18 +1046,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1118,15 +1118,15 @@ struct PersistentStringInfo {
 
 int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable* self, void* aFunctor, bool abFreeMemory)
 {
-    HouseRefEntry* entry = self->pTable;
-    if (entry != nullptr)
+    HouseRefEntry* pentry = self->pTable;
+    if (pentry != nullptr)
     {
         uint32_t uisize = self->uiSize;
         while (uisize--)
         {
-            if (entry->pNext != 0)
+            if (pentry->pNext != 0)
             {
-                PersistentStringInfo* object = entry->Value;
+                PersistentStringInfo* object = pentry->Value;
                 if (object != nullptr)
                 {
                     BSFixedString_dtor((RefSlot*)&object->FilePath);
@@ -1137,10 +1137,10 @@ int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable
                     }
                     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
                 }
-                entry->pNext = 0;
-                BSFixedString_dtor((RefSlot*)&entry->slot);
+                pentry->pNext = 0;
+                BSFixedString_dtor((RefSlot*)&pentry->slot);
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -1296,16 +1296,16 @@ bool ScatterTable_1401b4d80::SetAt(BSTScatterTableEntry_unsigned_int_BSFixedStri
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedStringCS), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedStringCS));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -2581,21 +2581,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_BSFixedStringCS* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSLocalizedString_4(BSTScatterTableEntry_unsigned_int_BSFixedStringCS* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* res = 0;
+    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSFixedStringCS* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSFixedStringCS* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_4
 
@@ -2611,21 +2611,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSLocalizedString_5(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_5
 
@@ -2651,24 +2651,24 @@ struct EntryTable
 
 Entry* EntryTable::BSTScatterTableKernel_GetAt_BGSLocalizedString_6(Entry* apTable, uint32_t aHashValue, const BSFixedString& aKey) const
 {
-    Entry* found = 0;
+    Entry* presult = 0;
     if (apTable)
     {
-        Entry* entry = apTable + (size_t(capacity - 1) & size_t(aHashValue));
-        if (entry && entry->pNext)
+        Entry* pentry = apTable + (size_t(capacity - 1) & size_t(aHashValue));
+        if (pentry && pentry->pNext)
         {
             do
             {
-                if (entry->Key.pData == aKey.pData)
+                if (pentry->Key.pData == aKey.pData)
                 {
-                    found = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != end);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != end);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_6
 
@@ -3016,24 +3016,24 @@ void BSTScatterTableBase_Rehash_uint_BSFixedStringCS(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -3077,24 +3077,24 @@ void BSTScatterTableBase_Rehash_PersistentStringInfo(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -3138,24 +3138,24 @@ void BSTScatterTableBase_Rehash_StringFileInfo(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

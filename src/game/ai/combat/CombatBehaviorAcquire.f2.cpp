@@ -642,16 +642,16 @@ void CombatBehaviorContextAcquireObject::Enter()
 
     CombatBehaviorController* const pController = CombatBehaviorController_pCurrentThread->pController;
     spattacker.pObject = pAttacker;
-    CombatController* const pCombatController = pController->pCombatController;
+    CombatController* const pcombatController = pController->pCombatController;
 
-    if (pCombatController->pCombatBlackboard->GetValue<AITimer>(AcquireObjectTimerKey).QDone() &&
-        pCombatController->pBehaviorController->GetResourcePriority(CombatMovementResource) < 3)
+    if (pcombatController->pCombatBlackboard->GetValue<AITimer>(AcquireObjectTimerKey).QDone() &&
+        pcombatController->pBehaviorController->GetResourcePriority(CombatMovementResource) < 3)
     {
         bool bAcquire = false;
         if (pAttacker->pRace->QCanUseWeapons() && pAttacker->pRace->QCanAcquireObjects() &&
             pAttacker->GetActorConfidence() != ACTOR_CONFIDENCE_COWARD && pAttacker->CanMove())
         {
-            if (AITimer_fTimer - pCombatController->pCombatBlackboard
+            if (AITimer_fTimer - pcombatController->pCombatBlackboard
                     ->GetValue<AITimeStamp>(CombatDisarmedTimeStampKey).fTimeStamp < fCombatAcquireObjectDisarmedTime_uValue_str)
             {
                 bAcquire = true;
@@ -677,7 +677,7 @@ void CombatBehaviorContextAcquireObject::Enter()
             AITimer kTimer;
             kTimer.fStartTime = AITimer_fTimer;
             kTimer.fTargetTime = fCombatAcquireObjectRetryDelay_uValue_str;
-            pCombatController->pCombatBlackboard->Set<AITimer>(AcquireObjectTimerKey, kTimer);
+            pcombatController->pCombatBlackboard->Set<AITimer>(AcquireObjectTimerKey, kTimer);
             Fail();
         }
     }
@@ -1246,15 +1246,15 @@ void CombatBehaviorFindObject::EvaluateWeapon(
                                     apWeaponRef->Location, fCombatAcquireWeaponFindAmmoDistance_uValue_str);
     BGSLoadedReferenceCollection_GatherObjects(pLoadedReferenceCollection, ammoIterator,
                   (arSearchData.pAttacker->IsTeammate() ? 0 : 8) | 3);
-    for (unsigned i = 0;
-         i < ammoIterator.ObjectArray.size && !ammoItem.IsValid(); ++i) {
+    for (unsigned j = 0;
+         j < ammoIterator.ObjectArray.size && !ammoItem.IsValid(); ++j) {
       NiPointer<TESObjectREFR> spammoRef;
-      ObjectManager::GetSmartPointer(ammoIterator.ObjectArray[i].hRef,
+      ObjectManager::GetSmartPointer(ammoIterator.ObjectArray[j].hRef,
                                      spammoRef);
       if (spammoRef.m_pObject) {
         if (arSearchData.CheckLocation(
                 spammoRef.m_pObject->GetWorldLocation(),
-                ammoIterator.ObjectArray[i].fDistanceSquared) != ACQUIRE_RESULT_DESTROYED) {
+                ammoIterator.ObjectArray[j].fDistanceSquared) != ACQUIRE_RESULT_DESTROYED) {
           ammoItem = CombatAcquireObject(spammoRef.m_pObject->GetHandle(),
                                          spammoRef.m_pObject->GetModelBoundXYSize(),
                                          BGSObjectInstanceT<TESAmmo>(pammo));

@@ -51,8 +51,8 @@ extern "C" void BSUtilities_SetAlwaysDraw(NiAVObject* apObject)
     NiAVObject* owner = apObject->IsNode();
     if (!owner)
         return;
-    for (unsigned int i = 0; i < owner->count; ++i)
-        BSUtilities_SetAlwaysDraw((NiAVObject*)owner->children[i]);
+    for (unsigned int I = 0; I < owner->count; ++I)
+        BSUtilities_SetAlwaysDraw((NiAVObject*)owner->children[I]);
 }
 }   // namespace ns_BSUtilities_SetAlwaysDraw
 
@@ -153,10 +153,10 @@ NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& 
                     bool created = abDefer;
                     pret = (NiAVObject*)((BSFlattenedBoneTree*)root)->GetOrCreateBoneNode(aName, created);
                 } else if (!abDefer && root->IsNode() && ((NiNode*)root)->m_usCount > 0) {
-                    NiAVObject* c0 = ((NiNode*)root)->m_pChildren[0];
-                    if (c0 && c0->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
+                    NiAVObject* pchild = ((NiNode*)root)->m_pChildren[0];
+                    if (pchild && pchild->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                         bool created = false;
-                        pret = (NiAVObject*)((BSFlattenedBoneTree*)c0)->GetOrCreateBoneNode(aName, created);
+                        pret = (NiAVObject*)((BSFlattenedBoneTree*)pchild)->GetOrCreateBoneNode(aName, created);
                     }
                 }
                 if (!pret && bTestScenegraph) {
@@ -953,14 +953,14 @@ struct FindNodeVisitor {
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes_lambda_0df06984(NiAVObject* ap3D, FindNodeVisitor& visitor) {
     BSVisit::BSVisitControl result = BSVisit::kContinue;
     if (ap3D) {
-        NiNode* node = ap3D->IsNode();
-        if (node) {
-            result = visitor(node);
-            uint32_t count = node->m_usSize;
-            for (uint32_t i = 0; i < count && result != BSVisit::kStop; ++i) {
-                NiAVObject* child = node->m_pBase[i];
-                if (child) {
-                    result = BSVisit_TraverseScenegraphNodes_lambda_0df06984(child, visitor);
+        NiNode* pnode = ap3D->IsNode();
+        if (pnode) {
+            result = visitor(pnode);
+            uint32_t icount = pnode->m_usSize;
+            for (uint32_t i = 0; i < icount && result != BSVisit::kStop; ++i) {
+                NiAVObject* pthing = pnode->m_pBase[i];
+                if (pthing) {
+                    result = BSVisit_TraverseScenegraphNodes_lambda_0df06984(pthing, visitor);
                 }
             }
         }
@@ -988,11 +988,11 @@ void NiMatrixStoreTranspose(const __m128& x, const __m128& y, const __m128& z,
     const __m128 colZ = _mm_load_ps(z.m128_f32);
     const __m128 xyLow = _mm_shuffle_ps(colX, colY, 0x44);
     const __m128 xyHigh = _mm_shuffle_ps(colX, colY, 0xee);
-    const __m128 zwLow = _mm_shuffle_ps(colZ, colW, 0x44);
+    const __m128 v6 = _mm_shuffle_ps(colZ, colW, 0x44);
     const __m128 zwHigh = _mm_shuffle_ps(colZ, colW, 0xee);
     const __m128 rowZ = _mm_shuffle_ps(xyHigh, zwHigh, 0x88);
-    const __m128 rowX = _mm_shuffle_ps(xyLow, zwLow, 0x88);
-    const __m128 rowY = _mm_shuffle_ps(xyLow, zwLow, 0xdd);
+    const __m128 rowX = _mm_shuffle_ps(xyLow, v6, 0x88);
+    const __m128 rowY = _mm_shuffle_ps(xyLow, v6, 0xdd);
     _mm_store_ps(rows.x.m128_f32, rowX);
     _mm_store_ps(rows.y.m128_f32, rowY);
     _mm_store_ps(rows.z.m128_f32, rowZ);

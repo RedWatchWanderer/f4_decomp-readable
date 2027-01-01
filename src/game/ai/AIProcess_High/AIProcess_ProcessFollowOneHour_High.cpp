@@ -192,13 +192,13 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
                 return false;
             }
         }
-        Actor* targetActor = target->cFormType == 65 ? static_cast<Actor*>(target) : 0;
+        Actor* pact = target->cFormType == 65 ? static_cast<Actor*>(target) : 0;
         if (TESPackage_GetIsCreated(pPack)) {
             ActorPackage* running = CurrentPackage.pPackage ? &CurrentPackage : 0;
             if (running) {
-                TESObjectCELL* cell = apActor->pParentCell;
-                if (running->TestFlag(9) && running->TestFlag(0) && cell &&
-                    TESObjectCELL_IsActorCellOwner(cell, apActor) && targetActor && Actor_RequestLOS(apActor, targetActor, DETECTION_PRIORITY_NORMAL))
+                TESObjectCELL* pparent = apActor->pParentCell;
+                if (running->TestFlag(9) && running->TestFlag(0) && pparent &&
+                    TESObjectCELL_IsActorCellOwner(pparent, apActor) && pact && Actor_RequestLOS(apActor, pact, DETECTION_PRIORITY_NORMAL))
                     return false;
             }
         }

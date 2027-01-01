@@ -717,7 +717,7 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
 // src: PC_PDB_2019 0x14079d1b0
 bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount>& aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution)
 {
-    bool bFound = false;
+    bool bsuccess = false;
     NiPointer<TESObjectREFR> spref;
     NiPoint3 movementAngle;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aspRequest->hTarget, spref);
@@ -744,7 +744,7 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
         bool bHasGoals = aspRequest->GoalsA.QSize() != 0;
         unsigned int uiGoalCount = bHasGoals ? aspRequest->GoalsA.QSize() : 1;
         long long iLevel = iProcessLevel;
-        for (unsigned int i = 0; !bFound && i < uiGoalCount; ++i)
+        for (unsigned int i = 0; !bsuccess && i < uiGoalCount; ++i)
         {
             const BSPathingGoal& rGoal = bHasGoals ? aspRequest->GoalsA[i] : aspRequest->Goal;
             NiPoint3 desiredHoverLocation = rGoal.Location.Location;
@@ -759,14 +759,14 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
             NiMatrix3 rot;
             rot.MakeZRotation(rGoal.GetZAngle(rGoal.Location.Location, FLT_MAX));
 
-            for (unsigned int j = 0; !bFound && j < actionInfoA.QSize(); ++j)
+            for (unsigned int j = 0; !bsuccess && j < actionInfoA.QSize(); ++j)
             {
                 NiPoint3 hoverLocation = desiredHoverLocation;
-                bool bLast = j == actionInfoA.QSize() - 1 && !bHasGoals;
+                bool bmustSucceed = j == actionInfoA.QSize() - 1 && !bHasGoals;
                 NiPoint3 kOffset = rot * static_cast<ActionInfo*>(actionInfoA.data)[j].Offset;
                 NiPoint3 offsetHoverLocation = desiredHoverLocation - kOffset;
                 float fOffsetZ = offsetHoverLocation.z;
-                if (!bLast)
+                if (!bmustSucceed)
                 {
                     if (kOffset.x * kOffset.x + kOffset.y * kOffset.y + kOffset.z * kOffset.z > 0.0f)
                         ValidateFlightPathLocation(*aspRequest, offsetHoverLocation, fRadius * 2.0f);
@@ -796,7 +796,7 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
                     break;
                 }
 
-                if (!bLast)
+                if (!bmustSucceed)
                 {
                     float fGoalZ = aspRequest->Goal.Location.Location.z;
                     if (fGoalZ < fOffsetZ - rGoal.fGoalRadius || fGoalZ > rGoal.fGoalRadius + fOffsetZ)
@@ -830,9 +830,9 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
                 aspSolution->VirtualPathingNodes.Add(aspRequest->Start.Location);
                 aspSolution->VirtualPathingNodes.Add(aspRequest->Goal.Location);
                 CalculateTangents(aspSolution);
-                bFound = true;
+                bsuccess = true;
             }
         }
     }
-    return bFound;
+    return bsuccess;
 }

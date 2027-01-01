@@ -424,19 +424,19 @@ struct PathingStreamSimpleBufferReadView {
 // length-prefixed string into the output when the buffer holds it, and reports whether it did.
 bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBufferReadView* stream, PathingStreamString* result)
 {
-    bool ok = stream->HasRoom(4);
-    if (ok) {
-        uint32_t length = *reinterpret_cast<uint32_t*>(stream->pPointer);
+    bool bret = stream->HasRoom(4);
+    if (bret) {
+        uint32_t uilength = *reinterpret_cast<uint32_t*>(stream->pPointer);
         stream->pPointer += 4;
-        ok = stream->HasRoom(length);
-        if (ok) {
+        bret = stream->HasRoom(uilength);
+        if (bret) {
             PathingStreamString text;
             BSFixedString_operator_assign_2(result, BSFixedString_ctor_char(&text, stream->pPointer));
             BSFixedString_dtor(&text);
-            stream->pPointer += length;
+            stream->pPointer += uilength;
         }
     }
-    return ok;
+    return bret;
 }
 
 // @f4 0x1424f9670  bspathfinding/BSPathingStreamSimpleBuffer.cpp:238

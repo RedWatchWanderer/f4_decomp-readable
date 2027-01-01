@@ -1646,10 +1646,10 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
         {
             void* pfromNode = slot.spRoot;
             ModelReferenceEffect_DetachHitEffectArt();
-            TargetItem* item = ptargetActor->GetCurrent3D()->IsNode();
-            slot.BSAttachTechniques_AttachTechniqueInput_SetRoot(item);
+            TargetItem* ptoNode = ptargetActor->GetCurrent3D()->IsNode();
+            slot.BSAttachTechniques_AttachTechniqueInput_SetRoot(ptoNode);
             ModelReferenceEffect_AttachHitEffectArt();
-            pController->SwitchAttachedRoot(pfromNode, item);
+            pController->SwitchAttachedRoot(pfromNode, ptoNode);
         }
     }
 }
@@ -1864,9 +1864,9 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
         loadStream.stream.vtbl = AnimationStreamLoadGame_vftable;
         loadStream.stream.apLoadGameBuffer = &loadStream.buffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &loadStream.stream)) {
-            void* obj = NiControllerManager_GetNiControllerManager(spArtObject3D);
-            if (obj != 0)
-                TESObjectREFR_LoadControllerManager(obj, &loadStream.buffer, -1.0f);
+            void* pmanager = NiControllerManager_GetNiControllerManager(spArtObject3D);
+            if (pmanager != 0)
+                TESObjectREFR_LoadControllerManager(pmanager, &loadStream.buffer, -1.0f);
         }
 
         AnimationStreamLoadGame_dtor(&loadStream.stream);
@@ -2107,13 +2107,13 @@ int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(NiAVObject* apAVObj
         apAVObject->m_uFlags |= 0x800;
         Vtable* vtable = (&apAVObject->vtable)[0];
         apAVObject->m_kWorldBound_m_fRadius = 1.0f;
-        Node* node = vtable->unk20(apAVObject);
-        if (node) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
+        Node* pnode = vtable->unk20(apAVObject);
+        if (pnode) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = node->children[i];
+                NiAVObject* child = pnode->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(child, visitor);
             }
         }

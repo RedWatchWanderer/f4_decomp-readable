@@ -147,14 +147,14 @@ void DetectionState_SetDetectionData(Entry* self, int aDetectionLevel, unsigned 
         self->LastVisibleLocation[1] = arVisibleLocation[1];
         self->LastVisibleLocation[2] = arVisibleLocation[2];
     }
-    int m = (self->countLo > self->countHi) ? self->countLo : self->countHi;
-    if (m > 0) {
+    int idetectionLevel = (self->countLo > self->countHi) ? self->countLo : self->countHi;
+    if (idetectionLevel > 0) {
         ab360LOS.value = AITimer_fTimer;
         self->fLastDetectedTimeStamp = ab360LOS.bits;
         self->LastDetectedLocation[0] = arDetectedLocation[0];
         self->LastDetectedLocation[1] = arDetectedLocation[1];
         self->LastDetectedLocation[2] = arDetectedLocation[2];
-    } else if (m == 0) {
+    } else if (idetectionLevel == 0) {
         self->DetectedEventLocation[0] = arDetectedLocation[0];
         self->DetectedEventLocation[1] = arDetectedLocation[1];
         self->DetectedEventLocation[2] = arDetectedLocation[2];

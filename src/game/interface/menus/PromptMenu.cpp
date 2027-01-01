@@ -369,13 +369,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -536,7 +536,7 @@ struct Sink {
 };
 
 EvData Sink::CopyEventData() const {
-    BSAutoLock<BSSpinLock> guard(DataLock);
+    BSAutoLock<BSSpinLock> locker(DataLock);
     return EventDataStruct;
 }
 

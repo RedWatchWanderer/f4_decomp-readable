@@ -131,16 +131,16 @@ void bhkCharacterStateFloating::Update(bhkCharacterController &arInput) {
       arInput.UpdateState();
     float waterHeight = fHk2BSScaleSC_bhkCharacterStateFloating * arInput.fWaterHeight;
     if (waterHeight > -FLT_MAX) {
-      float heightDelta;
+      float factorDepth;
       {
         NiPoint3 controllerPosition;
         arInput.GetPosition(controllerPosition);
-        heightDelta = waterHeight + arInput.fSwimFloatHeight - controllerPosition.z;
+        factorDepth = waterHeight + arInput.fSwimFloatHeight - controllerPosition.z;
       }
-      if (heightDelta > 0.0f) {
+      if (factorDepth > 0.0f) {
         NiPoint3 actorLinearVelocity;
         arInput.GetLinearVelocity(actorLinearVelocity);
-        float rise = (actorLinearVelocity.z < 0.0f ? 0.0f : actorLinearVelocity.z) + heightDelta;
+        float rise = (actorLinearVelocity.z < 0.0f ? 0.0f : actorLinearVelocity.z) + factorDepth;
         hkVector4f velocity;
         velocity(0) = actorLinearVelocity.x * fBS2HkScaleSC_bhkCharacterStateFloating;
         velocity(1) = actorLinearVelocity.y * fBS2HkScaleSC_bhkCharacterStateFloating;

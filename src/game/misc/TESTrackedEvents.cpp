@@ -4183,8 +4183,8 @@ void MiscStatManager_ModVal(void* counter, int32_t amount, bool notify);
 
 // Handles damage the player took from the current combat target: notifies and records the amount lost.
 uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const CountChangedEvent* arEvt) {
-    void* source = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &arEvt->uiItemID);
-    if (arEvt->uiInventoryOwnerID == pPlayer_2->formID && source && source == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
+    void* pobj = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &arEvt->uiItemID);
+    if (arEvt->uiInventoryOwnerID == pPlayer_2->formID && pobj && pobj == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
         InventoryToMiscStatHandler_UpdateMaxGold(sink);
         if (arEvt->iNewCount > arEvt->iOldCount) {
             MiscStatManager_ModVal(TESTrackedEvents_strCapsFound, arEvt->iNewCount - arEvt->iOldCount, true);
@@ -4494,16 +4494,16 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
     {
         value2 = 0;
     }
-    void* value3 = 0;
+    void* pworld = 0;
     if (value2 != 0 && (value2->m40 & 1) == 0)
     {
-        value3 = value2->mc8;
+        pworld = value2->mc8;
     }
     Object4* value8 = (Object4*)tmp;
     if (apArg2->Discovered != 0)
     {
         void* value6 = tmp;
-        if (value3 != 0 && value3 == WorldSpaceDLC03_DO_pForm)
+        if (pworld != 0 && pworld == WorldSpaceDLC03_DO_pForm)
         {
             void* value4 = tmp;
             MiscStatManager_Increment(TESTrackedEvents_strLocationsDiscoveredDLC03, 1);

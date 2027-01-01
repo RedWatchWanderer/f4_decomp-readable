@@ -254,9 +254,9 @@ void BSScript_MergeScripts(const BSScript::BoundScript* apkChild, const BSScript
         return;
     }
 
-    BoundScript::DiffType eDiffType = apkChild ? apkChild->eDiffType : BoundScript::DT_REMOVED;
+    BoundScript::DiffType ediffType = apkChild ? apkChild->eDiffType : BoundScript::DT_REMOVED;
 
-    switch (eDiffType)
+    switch (ediffType)
     {
     case BoundScript::DT_NONE:
     case BoundScript::DT_FULL:
@@ -284,7 +284,7 @@ void BSScript_MergeScripts(const BSScript::BoundScript* apkChild, const BSScript
                     kretVal.SetAt(apkParent->QProperties()[i].sName, kinheritedValue);
                 }
             }
-            if (apkChild && eDiffType == BoundScript::DT_DIFF)
+            if (apkChild && ediffType == BoundScript::DT_DIFF)
             {
                 for (unsigned int i = 0, n = apkChild->uiPropertyCount; i < n; ++i)
                 {

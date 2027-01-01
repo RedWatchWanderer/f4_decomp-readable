@@ -211,11 +211,11 @@ namespace BuildABot
     void RemoveInstanceDataEffects(TESObjectREFR& arRobot)
     {
         ExtraDataList* pExtraList = arRobot.spExtraList.pPtr;
-        TESObjectARMO::InstanceData* pInstanceData = static_cast<TESObjectARMO::InstanceData*>(pExtraList->GetInstanceData());
-        if (!pInstanceData)
+        TESObjectARMO::InstanceData* pinstdata = static_cast<TESObjectARMO::InstanceData*>(pExtraList->GetInstanceData());
+        if (!pinstdata)
             return;
 
-        BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>* pEnchantments = pInstanceData->GetEnchantmentArray();
+        BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>* pEnchantments = pinstdata->GetEnchantmentArray();
         Actor* pActor = (arRobot.cFormType == ACHR_ID) ? static_cast<Actor*>(&arRobot) : 0;
         if (pEnchantments && pActor)
         {
@@ -225,7 +225,7 @@ namespace BuildABot
             }
         }
 
-        if (auto effects = pInstanceData->pEnchantments)
+        if (auto effects = pinstdata->pEnchantments)
         {
             const unsigned int count = effects->iSize;
             BuildABotRemoval removal = { arRobot };

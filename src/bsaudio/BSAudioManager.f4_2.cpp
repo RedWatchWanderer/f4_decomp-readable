@@ -110,7 +110,7 @@ bool BSAudioManager::GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescr
                                     unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData)
 {
     AutoCtx ctx;
-    bool res = false;
+    bool bresult = false;
 
     unsigned int initFlags = BSFixedString_QEmptyString_local_static_guard;
     if ((initFlags & 1) == 0)
@@ -120,23 +120,23 @@ bool BSAudioManager::GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescr
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
-    BSISoundDescriptor::Resolution resolution;
-    resolution.Init(BSFixedString_QString(&BSFixedString_QEmptyString_empty));
+    BSISoundDescriptor::Resolution res;
+    res.Init(BSFixedString_QString(&BSFixedString_QEmptyString_empty));
 
     arHandle.iSoundID = static_cast<uint32_t>(-1);
     *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(&arHandle) + 4) = 0;
 
     if (arDescriptor.DoGetMultiResolves())
     {
-        res = BSAudioManager_GetMultisoundHandle(this, arHandle, arDescriptor, afDistance, auiUsageFlags, apData);
+        bresult = BSAudioManager_GetMultisoundHandle(this, arHandle, arDescriptor, afDistance, auiUsageFlags, apData);
     }
-    else if (arDescriptor.DoResolve(resolution, afDistance, apData))
+    else if (arDescriptor.DoResolve(res, afDistance, apData))
     {
-        res = BSAudioManager_GetSoundHandleFromResolution(this, arHandle, resolution, auiUsageFlags);
+        bresult = BSAudioManager_GetSoundHandleFromResolution(this, arHandle, res, auiUsageFlags);
     }
 
-    resolution.Clear();
-    return res;
+    res.Clear();
+    return bresult;
 }
 }   // namespace ns_BSAudioManager_GetSoundHandle
 
@@ -490,11 +490,11 @@ void PendingIOComplete(SoundRequest* apSound, bool abSucceeded)
         SoundEntry& entry = *it;
         if (abSucceeded) {
             for (BSGameSound* sound : entry.sounds) {
-                SoundParams* params = tPlatformInstanceS->GetGameSound(&NullID);
-                params->Copy(apSound, false);
-                OverrideCacheValues(sound, params);
-                sound->Apply(params, false);
-                tPlatformInstanceS->ReleaseGameSound(params);
+                SoundParams* ptempCopy = tPlatformInstanceS->GetGameSound(&NullID);
+                ptempCopy->Copy(apSound, false);
+                OverrideCacheValues(sound, ptempCopy);
+                sound->Apply(ptempCopy, false);
+                tPlatformInstanceS->ReleaseGameSound(ptempCopy);
             }
         } else {
             for (BSGameSound* sound : entry.sounds) {

@@ -647,9 +647,9 @@ void CombatBehaviorCoverFlank::Enter() {
   const NiPoint3A &attackerLocation = spattacker.pObject->data.Location;
   if (Actor_IsPointInAimCone(sptarget.pObject, attackerLocation, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str) &&
       CurrentController()->GetCombatState()->GetTargetLastKnownLocation(targetLocation)) {
-    CombatGroup *pGroup = CurrentController()->pCombatGroup;
-    if (pGroup->MemberArray.size > 1) {
-      if (HasElapsed(pGroup->pCombatBlackboard->GetValue(CoverFlankRestrictionTimerKey))) {
+    CombatGroup *pcombatGroup = CurrentController()->pCombatGroup;
+    if (pcombatGroup->MemberArray.size > 1) {
+      if (HasElapsed(pcombatGroup->pCombatBlackboard->GetValue(CoverFlankRestrictionTimerKey))) {
         CombatRange coverRange, maximumCoverRange;
         CombatAIFormulas::CalcCoverRanges(spattacker.pObject, targetLocation, coverRange);
         float fCoverMaxRange = coverRange.fMaxRange;
@@ -663,7 +663,7 @@ void CombatBehaviorCoverFlank::Enter() {
           unsigned int uithreatenedMemberCount;
           FindThreatenedMemberCountFunctor findThreatenedMemberCountFunctor(sptarget.spObject,
                                                                             uithreatenedMemberCount);
-          CombatGroup_ForEachActiveMemberT_lambda_8843e561(pGroup, findThreatenedMemberCountFunctor, spattacker.pObject);
+          CombatGroup_ForEachActiveMemberT_lambda_8843e561(pcombatGroup, findThreatenedMemberCountFunctor, spattacker.pObject);
           if (uithreatenedMemberCount + 1 >= iCombatCoverFlankMemberCount_uValue_str) {
             NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2(&spCoverSearch, new CombatCoverSearch(CombatCoverSearchData(
                                               CurrentController(), 0x201, coverRange, maximumCoverRange)));
@@ -672,11 +672,11 @@ void CombatBehaviorCoverFlank::Enter() {
             NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateGenericPath(spattacker.pObject, coverGoal, 5));
             CombatPath_SetSearchRadius(spPath, fCombatCoverFlankSearchRadius_uValue_str);
             CombatPath_SetSearchDistance(spPath, fCombatCoverFlankSearchDistance_uValue_str);
-            float fTargetHeading = Actor_GetAimHeading(sptarget.pObject);
+            float ftargetAimHeading = Actor_GetAimHeading(sptarget.pObject);
             // The vector subtraction reads and writes aligned points.
             __declspec(align(16)) NiPoint3A targetPoint(targetLocation);
             __declspec(align(16)) NiPoint3A targetVec = attackerLocation - targetPoint;
-            float fDiff = targetVec.GetZAngleFromVector() - fTargetHeading;
+            float fDiff = targetVec.GetZAngleFromVector() - ftargetAimHeading;
             float fSign = 0.0f;
             if (fDiff != 0.0f) {
               fSign = 1.0f;
@@ -695,7 +695,7 @@ void CombatBehaviorCoverFlank::Enter() {
             if (fDiff > fCombatCoverFlankTargetAimDelta_uValue_str * DEG_1_CombatBehaviorUseCover) {
               CombatMathUtilities::PlaneShape plane;
               plane.normal.z = NiPoint3_ZERO_z;
-              float fAngle = (fDiff - DEG_90_CombatBehaviorUseCover - fCombatCoverFlankTargetAimConeOffset_uValue_str * DEG_1_CombatBehaviorUseCover) * fSign + fTargetHeading;
+              float fAngle = (fDiff - DEG_90_CombatBehaviorUseCover - fCombatCoverFlankTargetAimConeOffset_uValue_str * DEG_1_CombatBehaviorUseCover) * fSign + ftargetAimHeading;
               plane.header.usID = 0;
               plane.header.bFlag = false;
               plane.header.eType = CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType;
@@ -1089,13 +1089,13 @@ void CombatBehaviorCoverRush::Enter() {
         pOptimalRange->fMaxRange * fCombatCoverRushOptimalRangeMult.uValue.f;
     if (limit >= controller->pCombatInventory->fDetectionRange)
       limit = controller->pCombatInventory->fDetectionRange;
-    float square = CombatUtilities_CalculateDistanceSquared_NiPoint3(attacker, targetLocation);
-    if (square > limit * limit) {
+    float ftargetDistanceSquared = CombatUtilities_CalculateDistanceSquared_NiPoint3(attacker, targetLocation);
+    if (ftargetDistanceSquared > limit * limit) {
       const float detection = controller->pCombatInventory->fDetectionRange;
       float high = controller->pCombatInventory->fMaxRange;
       if (high >= detection)
         high = detection;
-      float distance = sqrtf(square);
+      float distance = sqrtf(ftargetDistanceSquared);
       float approach = distance - fCombatCoverRushMinAdvanceDistance.uValue.f;
       if (approach <= high)
         high = approach < pOptimalRange->fMaxRange
@@ -1164,12 +1164,12 @@ void CombatBehaviorCoverRush::Enter() {
           }
         }
       if (CombatController_CheckMovement_NiPoint3(controller, targetLocation, high)) {
-        NiPointer<CombatAimController> aim(
+        NiPointer<CombatAimController> spaimController(
             controller->pActiveAimController->Clone());
-        aim.ptr->Flags |= 2;
-        CombatAimController_ClearAim(aim.ptr);
+        spaimController.ptr->Flags |= 2;
+        CombatAimController_ClearAim(spaimController.ptr);
         CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(
-            aim.ptr, optimalRange, maximumRange);
+            spaimController.ptr, optimalRange, maximumRange);
         CombatPathDestinationLocation findAttackLocationDestination(
             targetLocation, TESObjectREFR_GetSpace(sptarget.pObject),
             controller->pCombatInventory->fActorExtents);
@@ -3726,8 +3726,8 @@ void CombatBehaviorChangeCoverPosition::Enter()
         && Actor_GetWalkSpeed(spattacker.pObject) > 0.0f
         && rContext.spCoverLocation->CheckValid())
     {
-        CombatState* const pCombatState = GetCombatController()->pCombatState;
-        const NiPoint3& rThreatLocation = pCombatState->GetTargetLocation();
+        CombatState* const pcombatState = GetCombatController()->pCombatState;
+        const NiPoint3& rThreatLocation = pcombatState->GetTargetLocation();
         const float fDistance =
             sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, rThreatLocation));
 
@@ -3742,9 +3742,9 @@ void CombatBehaviorChangeCoverPosition::Enter()
             fMaximumRange > coverRange.fMaxRange ? fMaximumRange : coverRange.fMaxRange;
         maximumCoverRange.fMinRange = coverRange.fMinRange;
 
-        coverRange.LimitTo(pCombatState->bTargetKnown ? FLT_MAX : fDistance);
+        coverRange.LimitTo(pcombatState->bTargetKnown ? FLT_MAX : fDistance);
         {
-            float fLim = pCombatState->bTargetKnown ? FLT_MAX : fDistance;
+            float fLim = pcombatState->bTargetKnown ? FLT_MAX : fDistance;
             float fMax = maximumCoverRange.fMaxRange;
             if (fMax >= fLim)
                 fMax = fLim;

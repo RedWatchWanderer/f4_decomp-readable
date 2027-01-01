@@ -134,9 +134,9 @@ namespace {
 // src: PC_PDB_2019 0x1413a9700
 void mem_LocationAlias_ForceLocationTo(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSLocAlias* apSelf, BGSLocation* arg1) {
     if (arg1) {
-        TESQuest* pQuest = apSelf->pOwningQuest;
-        if (pQuest) {
-            pQuest->ForceLocIntoAlias(apSelf->uiAliasID, arg1);
+        TESQuest* pquest = apSelf->pOwningQuest;
+        if (pquest) {
+            pquest->ForceLocIntoAlias(apSelf->uiAliasID, arg1);
         }
     } else {
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot force the alias's location to a None location"), auiStackID, 2);

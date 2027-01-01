@@ -441,15 +441,15 @@ static inline unsigned int GetSortFieldTabMask(ContainerMenuBase::ItemSorter::SO
 
 // src: PC_PDB_2019 0x140b0af60
 void ContainerMenuBase::ItemSorter::IncrementSort() {
-    unsigned int uiNewSort = SOF_COUNT;
-    unsigned int uiField = CurrentSortA[CurrentTab];
+    unsigned int nextSort = SOF_COUNT;
+    unsigned int testSort = CurrentSortA[CurrentTab];
     do {
-        uiField = (uiField + 1) % SOF_COUNT;
-        if ((GetSortFieldTabMask(static_cast<SORT_ON_FIELD>(uiField)) & nsContainerMenuUtils_ContainerFilterTabsA[CurrentTab]) > 0) {
-            uiNewSort = uiField;
+        testSort = (testSort + 1) % SOF_COUNT;
+        if ((GetSortFieldTabMask(static_cast<SORT_ON_FIELD>(testSort)) & nsContainerMenuUtils_ContainerFilterTabsA[CurrentTab]) > 0) {
+            nextSort = testSort;
         }
-    } while (uiNewSort == SOF_COUNT);
-    CurrentSortA[CurrentTab] = static_cast<SORT_ON_FIELD>(uiNewSort);
+    } while (nextSort == SOF_COUNT);
+    CurrentSortA[CurrentTab] = static_cast<SORT_ON_FIELD>(nextSort);
 }
 }   // namespace ns_ContainerMenuBase_ItemSorter_IncrementSort
 
@@ -1899,10 +1899,10 @@ uint32_t BSTArray_Add_ContainerMenuBase(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ContainerMenuBase
 
@@ -2204,13 +2204,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_26f6d9d0(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_26f6d9d0
 
@@ -2264,10 +2264,10 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 uint32_t TESContainer_ForEachContainerObject_lambda_3e64961e(TESContainer* list, Holder* arFunc)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        result = ApplyRecord(list->pContainerObjectsA[i], arFunc);
         if (result != 1)
-            index = list->uiNumContainerObjects;
+            i = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -2385,13 +2385,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_d8c9897b(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_d8c9897b
 
@@ -2502,11 +2502,11 @@ struct BGSInventoryItem
 
 uint32_t BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_007edd8b(FindScrappableStack& arFunctor) const
 {
-    uint32_t result = 1;
-    for (Stack* stack = spStackData; result == 1 && stack; stack = stack->spNextStack) {
-        result = arFunctor(stack);
+    uint32_t eresult = 1;
+    for (Stack* pstack = spStackData; eresult == 1 && pstack; pstack = pstack->spNextStack) {
+        eresult = arFunctor(pstack);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_007edd8b
 

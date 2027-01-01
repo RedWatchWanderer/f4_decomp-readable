@@ -119,8 +119,8 @@ extern bool TESFile_GetChunkDataStructStream_BGSSoundCategorySnapshot(TESFile *,
 bool BGSSoundCategorySnapshot::Load(TESFile *apFile) {
   TESForm_LoadForm(this, apFile);
   TESForm_SetInitialized(this, false);
-  while (int chunk = apFile->GetTESChunk()) {
-    switch (chunk) {
+  while (int echunkID = apFile->GetTESChunk()) {
+    switch (echunkID) {
     case 'DAMV':
       TESForm_LoadVMData(this, apFile);
       break;

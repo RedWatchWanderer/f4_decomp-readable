@@ -325,14 +325,14 @@ bool NavMeshSearchClosePoint::BuildNodePath(const BSTSmartPointer<PathingRequest
         startNode.Location.y = center.y;
         startNode.Location.z = center.z;
         bAllowWater = (requestFlags & 2) || (requestFlags & 8) || (triangle && (triangle->usFlags & 4));
-        float heuristic = fDistanceUpperBound - (startNode.Location - avoidCenter).Length(); // Q14: the heuristic, kept for the bytes (the PDB lists no such local)
-        if (heuristic > fDistanceUpperBound) {
-            heuristic = fDistanceUpperBound;
-        } else if (heuristic < 0.0f) {
-            heuristic = 0.0f;
+        float fstartHeuristic = fDistanceUpperBound - (startNode.Location - avoidCenter).Length(); // Q14: the heuristic, kept for the bytes (the PDB lists no such local)
+        if (fstartHeuristic > fDistanceUpperBound) {
+            fstartHeuristic = fDistanceUpperBound;
+        } else if (fstartHeuristic < 0.0f) {
+            fstartHeuristic = 0.0f;
         }
-        heuristic *= fPreferredTriangleMultiplierSC.uValue.f;
-        AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* node = AddNode(MakeNodeKey(startNode), startNode, 0.0f, heuristic); // Q14: the added start node, kept for the bytes (the PDB lists no such local)
+        fstartHeuristic *= fPreferredTriangleMultiplierSC.uValue.f;
+        AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* node = AddNode(MakeNodeKey(startNode), startNode, 0.0f, fstartHeuristic); // Q14: the added start node, kept for the bytes (the PDB lists no such local)
         if (!pStartNode) {
             pStartNode = node;
         }
@@ -573,9 +573,9 @@ bool NavMeshSearchClosePoint::GetNodeConnections(const Node *apNode,
                                      apNode->pParentAStarNode->NodeData)
                                : BSFastNavmeshTriHandle(0, 0xffff);
   int irandom = BSRandom::UnsignedInt(~0u) % 6;
-  int step = (irandom & 1) + 1;
+  int istep = (irandom & 1) + 1;
   int edge = irandom / 2;
-  for (int i = 0; i < 3; ++i, edge = (edge + step) % 3) {
+  for (int i = 0; i < 3; ++i, edge = (edge + istep) % 3) {
     traversalData.hFromTriAndEdge.iEdgeIndex = edge;
     if (!BSNavmesh::GetMatchingTri(traversalData.hFromTriAndEdge,
                                    traversalData.hToTri) ||

@@ -114,46 +114,46 @@ void GameScript_mem_InputEnableLayer_DisablePlayerControls(VirtualMachine* apVM,
                    bool arg5, bool arg6, bool arg7, bool arg8,
                    bool arg9, bool arg10, bool arg11)
 {
-    uint32_t userMask = 0;
+    uint32_t uiuserFlags = 0;
     if (arg1) {
-        userMask = 0x401;
+        uiuserFlags = 0x401;
     }
     if (arg2) {
-        userMask |= 0x40;
+        uiuserFlags |= 0x40;
     }
-    uint32_t otherMask = 0;
+    uint32_t uiotherFlags = 0;
     if (arg3) {
-        otherMask = 8;
+        uiotherFlags = 8;
     }
     if (arg4) {
-        userMask |= 2;
+        uiuserFlags |= 2;
     }
     if (arg5) {
-        userMask |= 0x80;
+        uiuserFlags |= 0x80;
     }
     if (arg6) {
-        userMask |= 0x100;
+        uiuserFlags |= 0x100;
     }
     if (arg7) {
-        otherMask |= 2;
+        uiotherFlags |= 2;
     }
     if (arg8) {
-        otherMask |= 1;
+        uiotherFlags |= 1;
     }
     if (arg9) {
-        otherMask |= 0x10;
+        uiotherFlags |= 0x10;
     }
     if (arg10) {
-        otherMask |= 0x20;
+        uiotherFlags |= 0x20;
     }
     if (arg11) {
-        otherMask |= 0x100;
+        uiotherFlags |= 0x100;
     }
-    if (userMask != 0) {
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, userMask, 0, UserEvents::SENDER_SCRIPT);
+    if (uiuserFlags != 0) {
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, uiuserFlags, 0, UserEvents::SENDER_SCRIPT);
     }
-    if (otherMask != 0) {
-        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, otherMask, 0, UserEvents::SENDER_SCRIPT);
+    if (uiotherFlags != 0) {
+        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, uiotherFlags, 0, UserEvents::SENDER_SCRIPT);
         Actor_ForceUpdateCachedMovementType(pPlayer_2);
     }
 }
@@ -374,24 +374,24 @@ void Actor_ForceUpdateCachedMovementType(Target* target);
 void GameScript_mem_InputEnableLayer_EnablePlayerControls(void* apVM, void* auiStackID, const BSInputEnableLayer* apSelf, bool arg1, bool arg2, bool arg3, bool arg4, bool arg5, bool arg6,
                    bool arg7, bool arg8, bool arg9, bool arg10, bool arg11)
 {
-    uint32_t setFlags = 0;
-    uint32_t clearFlags = 0;
-    if (arg1) setFlags = 0x401;
-    if (arg2) setFlags |= 0x40;
-    if (arg3) clearFlags = 8;
-    if (arg4) setFlags |= 2;
-    if (arg5) setFlags |= 0x80;
-    if (arg6) setFlags |= 0x100;
-    if (arg7) clearFlags |= 2;
-    if (arg8) clearFlags |= 1;
-    if (arg9) clearFlags |= 0x10;
-    if (arg10) clearFlags |= 0x20;
-    if (arg11) clearFlags |= 0x100;
-    if (setFlags)
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, setFlags, true, UserEvents::SENDER_SCRIPT);
-    if (clearFlags)
+    uint32_t uiuserFlags = 0;
+    uint32_t uiotherFlags = 0;
+    if (arg1) uiuserFlags = 0x401;
+    if (arg2) uiuserFlags |= 0x40;
+    if (arg3) uiotherFlags = 8;
+    if (arg4) uiuserFlags |= 2;
+    if (arg5) uiuserFlags |= 0x80;
+    if (arg6) uiuserFlags |= 0x100;
+    if (arg7) uiotherFlags |= 2;
+    if (arg8) uiotherFlags |= 1;
+    if (arg9) uiotherFlags |= 0x10;
+    if (arg10) uiotherFlags |= 0x20;
+    if (arg11) uiotherFlags |= 0x100;
+    if (uiuserFlags)
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, uiuserFlags, true, UserEvents::SENDER_SCRIPT);
+    if (uiotherFlags)
     {
-        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, clearFlags, true, UserEvents::SENDER_SCRIPT);
+        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, uiotherFlags, true, UserEvents::SENDER_SCRIPT);
         Actor_ForceUpdateCachedMovementType(pPlayer_2);
     }
 }
@@ -1089,9 +1089,9 @@ Variable BSScript_Internal_CreateVarFromValue(const void* form, IVirtualMachine*
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         BSTSmartPointer_BSScript_Object pnewObj;
         pnewObj.pPtr = NULL;
-        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa4, form);
+        uint64_t hobjHandle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa4, form);
         const char* className = BSFixedString_QString(&typeInfo->sName);
-        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+        if (!arVM->FindBoundObject(hobjHandle, className, false, pnewObj, false)
             && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
@@ -1172,14 +1172,14 @@ struct BSTSmartPointer_BSScript_Object {
 
 void __fastcall BSTSmartPointer_BSScript_Object::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
     ObjectTypeInfo* sp = 0;
-    uint32_t id = 0;
+    uint32_t uitargetTypeID = 0;
     if (pPtr->pType) {
         sp = pPtr->pType;
         _InterlockedIncrement(&sp->uiRefCount);
     }
-    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &uitargetTypeID)) {
         void* val = akHandlePolicy->GetHandleForObject(0xa4, akCObj);
-        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -1889,9 +1889,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_ExtractFromVariable_GameScript(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument);
+    void* self = BSScript_TypeTraits_ExtractFromVariable_GameScript(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -1991,9 +1991,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(ItemSource
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_ExtractFromVariable_GameScript(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_ExtractFromVariable_GameScript(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -2062,9 +2062,9 @@ bool CallStub(
     Variable& arRetValue)
 {
     bool ok = true;
-    void* obj = BSScript_TypeTraits_ExtractFromVariable_GameScript(&arSelf, apVM);
-    if (obj) {
-        apStub(apVM, auiStackID, obj, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+    void* self = BSScript_TypeTraits_ExtractFromVariable_GameScript(&arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
     } else {
         ok = false;
     }

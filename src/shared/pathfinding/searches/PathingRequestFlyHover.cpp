@@ -282,9 +282,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x140793fc0
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::ConstructItems<const BSPathingGoal&>(
@@ -393,10 +393,10 @@ public:
         else if (arDestArray.QAllocSize() >= size || arDestArray.SetAllocSize(size))
         {
             unsigned int uiIndex = 0;
-            const unsigned int uiDestSize = arDestArray.size;
+            const unsigned int originalSize = arDestArray.size;
             for (BSTArrayConstIterator<T> srcIt = begin(), srcItEnd = end(); srcIt != srcItEnd; ++srcIt)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = *srcIt;
                 else
                     arDestArray.Add(*srcIt);

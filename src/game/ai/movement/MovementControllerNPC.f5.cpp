@@ -67,22 +67,22 @@ bool MovementControllerNPC::GetAdjustedSpeedForIdle(
   bool result = true;
   arfAdjustedSpeed = FLT_MAX;
   unsigned eearliestType = SyncPointCount;
-  float earliest = -FLT_MAX;
+  float shortestTime = -FLT_MAX;
   for (unsigned i = 0; i < 4; ++i) {
     float t = arSyncAnimTimesC[i];
-    if (t >= 0.0f && (earliest == -FLT_MAX || t < earliest)) {
-      earliest = t;
+    if (t >= 0.0f && (shortestTime == -FLT_MAX || t < shortestTime)) {
+      shortestTime = t;
       eearliestType = i;
     }
   }
-  if (actor && earliest >= 0.0f) {
+  if (actor && shortestTime >= 0.0f) {
     float speed = actor->speedQuery.methods->speed(&actor->speedQuery);
     ActiveSyncInfo syncInfo;
     if (fabsf(afRequestedSpeedC - speed) < fMaxSpeedPercentageDifferenceToAttemptFootSyncS_uValue_str * afRequestedSpeedC &&
         AnimationSystemUtils_GetActiveSyncInfo(*(actor ? &actor->graph : 0), &syncInfo)) {
       float fspeedAdjustment = 0.0f;
       result = AnimationSystemUtils_CalculateSpeedAdjustToSyncAnimationCycles(afRequestedSpeedC, afCurrentDistToAnimC, &syncInfo,
-                             earliest, &eearliestType, fspeedAdjustment);
+                             shortestTime, &eearliestType, fspeedAdjustment);
       arfAdjustedSpeed = afRequestedSpeedC + fspeedAdjustment;
     }
   }

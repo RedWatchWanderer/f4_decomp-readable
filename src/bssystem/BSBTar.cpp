@@ -63,7 +63,7 @@ uint64_t CalculateFileSize(const BTar::SourceFile* file);
 namespace BTar {
 
 unsigned __int64 CalculateSize(const FileArray& aFiles) {
-    unsigned __int64 total = 8;
+    unsigned __int64 retVal = 8;
     const SourceFile* end = nullptr;
     const SourceFile* begin = nullptr;
     if (aFiles.size != 0) {
@@ -71,9 +71,9 @@ unsigned __int64 CalculateSize(const FileArray& aFiles) {
         end = begin + aFiles.size;
     }
     for (const SourceFile* p = begin; p != end; ++p) {
-        total += CalculateFileSize(p);
+        retVal += CalculateFileSize(p);
     }
-    return total;
+    return retVal;
 }
 
 }  // namespace BTar
@@ -218,15 +218,15 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
 {
     BSSystemFileStorage fileToTar;
     uint64_t fileSize;
-    uint32_t error;
+    uint32_t continueWriting;
     struct { uint8_t* p; } buffer;
-    uint64_t chunk;
+    uint64_t sizeToRead;
 
     BSSystemFileStorage_ctor(&fileToTar, BSFixedString_QString(&aFile.FileOnDisk), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
     fileSize = BSSystemFileStorage_IsGood(&fileToTar) ? BSSystemFileStorage_GetSize(&fileToTar) : 0;
-    error = BSStorage_WriteString(&aBTarFile, BSFixedString_QString(&aFile.TarName), true) != BSStorageDefs::NONE ? 6 : 0;
+    continueWriting = BSStorage_WriteString(&aBTarFile, BSFixedString_QString(&aFile.TarName), true) != BSStorageDefs::NONE ? 6 : 0;
 
-    if (error == 0)
+    if (continueWriting == 0)
     {
         uint64_t value = fileSize;
         uint32_t status;
@@ -245,26 +245,26 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
             status = aBTarFile.vtable[5](&aBTarFile, 8, &value);
         }
         if (status != 0)
-            error = 6;
+            continueWriting = 6;
     }
 
-    if (fileSize != 0 && error == 0)
+    if (fileSize != 0 && continueWriting == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         buffer.p = (uint8_t*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa00000, 0, false);
-        while (fileSize != 0 && error == 0)
+        while (fileSize != 0 && continueWriting == 0)
         {
-            chunk = 0xa00000;
-            if (fileSize < chunk)
-                chunk = fileSize;
-            error = BSSystemFileStorage_Read(&fileToTar, chunk, buffer.p) != BSStorageDefs::NONE ? 3 : 0;
-            if (error == 0)
+            sizeToRead = 0xa00000;
+            if (fileSize < sizeToRead)
+                sizeToRead = fileSize;
+            continueWriting = BSSystemFileStorage_Read(&fileToTar, sizeToRead, buffer.p) != BSStorageDefs::NONE ? 3 : 0;
+            if (continueWriting == 0)
             {
-                if (aBTarFile.vtable[5](&aBTarFile, chunk, buffer.p) != 0)
-                    error = 6;
+                if (aBTarFile.vtable[5](&aBTarFile, sizeToRead, buffer.p) != 0)
+                    continueWriting = 6;
             }
-            fileSize -= chunk;
+            fileSize -= sizeToRead;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -272,7 +272,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
     }
 
     BSSystemFileStorage_dtor(&fileToTar);
-    return error;
+    return continueWriting;
 }
 }
 }   // namespace ns_WriteFile
@@ -430,10 +430,10 @@ namespace
 
 // @f4 0x141b625a0  bscore/bstarrayalg.h:197
 int32_t Find_BSFixedString_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -589,14 +589,14 @@ uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<uint8_t*>(pThis) + 0x10, &functor, pThis->iAllocSize, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<uint8_t*>(pThis) + 0x10, &functor, pThis->iAllocSize, 0x10);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    uint8_t* elem = reinterpret_cast<uint8_t*>(pThis->pBuffer) + static_cast<uint64_t>(idx) * 0x10;
+    uint8_t* elem = reinterpret_cast<uint8_t*>(pThis->pBuffer) + static_cast<uint64_t>(iindex) * 0x10;
     if (elem) {
         BSFixedString_ctor_2(elem, amValue);
         *reinterpret_cast<uint64_t*>(elem + 8) = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(amValue) + 8);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add
 

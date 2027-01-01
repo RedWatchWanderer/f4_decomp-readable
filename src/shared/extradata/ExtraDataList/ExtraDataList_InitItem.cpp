@@ -395,9 +395,9 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             break;
         case EXTRA_LOCK:
         {
-            REFR_LOCK* lock = static_cast<ExtraLock*>(extra)->pLock;
-            if (lock->pKey) {
-                if (!InitForm(lock->pKey, file))
+            REFR_LOCK* pLock = static_cast<ExtraLock*>(extra)->pLock;
+            if (pLock->pKey) {
+                if (!InitForm(pLock->pKey, file))
                     ExtraData.Delete(extra);
             }
             break;
@@ -529,9 +529,9 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 GetOrCreateMissingIDExtra()->uiEnableParentID = uitempID;
                 state->Parent().iBits = BSUntypedPointerHandle_21_5_hNull;
             } else {
-                TESObjectREFR* child = dynamic_cast<TESObjectREFR*>(apOwner);
-                if (child && Functions(child)->TESObjectREFR_CheckEnableParentLoop()) {
-                    const RefHandle hchild = MakeHandle(child);
+                TESObjectREFR* pchild = dynamic_cast<TESObjectREFR*>(apOwner);
+                if (pchild && Functions(pchild)->TESObjectREFR_CheckEnableParentLoop()) {
+                    const RefHandle hchild = MakeHandle(pchild);
                     ExtraDataList* const parentList = parent->spExtraList.pPtr;
                     parentList->AddEnableStateChild(hchild);
                 } else {
@@ -551,10 +551,10 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             } else {
                 attach->Handle().iBits = Functions(parent)->TESObjectREFR_GetHandle().iBits;
                 if (apOwner) {
-                    if (TESObjectREFR* child = GetReference(apOwner)) {
+                    if (TESObjectREFR* pchild = GetReference(apOwner)) {
                         ExtraDataList* const parentList = parent->spExtraList.pPtr;
-                        parentList->AddAttachRefChild(Functions(child)->TESObjectREFR_GetHandle());
-                        TESForm_SetInGameFormFlags(child, 4, true);
+                        parentList->AddAttachRefChild(Functions(pchild)->TESObjectREFR_GetHandle());
+                        TESForm_SetInGameFormFlags(pchild, 4, true);
                         TESForm_SetInGameFormFlags(parent, 4, true);
                     }
                 }

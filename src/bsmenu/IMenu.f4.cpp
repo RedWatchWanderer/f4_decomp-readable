@@ -188,9 +188,9 @@ private:
 // src: PC_PDB_2019 0x14210ef40
 void IMenu::RefreshPlatform()
 {
-    bool gamepad = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
+    bool bgamepadConnected = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     Scaleform::GFx::Value platformInfo[2];
-    if (gamepad)
+    if (bgamepadConnected)
         platformInfo[0].SetUInt(1);
     else
         platformInfo[0].SetUInt(0);
@@ -200,7 +200,7 @@ void IMenu::RefreshPlatform()
         MenuObj.Invoke("SetPlatform", 0, platformInfo, 2);
 
     if ((uiMenuFlags & 0x400) > 0) {
-        if (gamepad) {
+        if (bgamepadConnected) {
             uiMenuFlags &= ~4u;
             UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             queue->AddMessage(InterfaceStrings::QCursorMenu(), kHide);

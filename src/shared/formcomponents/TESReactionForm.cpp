@@ -180,15 +180,15 @@ void TESReactionForm::CopyComponent(BaseFormComponent* apCopyFC)
     AllocationContextScope allocation;
     allocation.Enter(0x62);
 
-    TESReactionForm* source = dynamic_cast<TESReactionForm*>(apCopyFC);
-    if (source)
+    TESReactionForm* pCopy = dynamic_cast<TESReactionForm*>(apCopyFC);
+    if (pCopy)
     {
         TESReactionForm_FreeReactionList();
         BSSimpleList_GROUP_REACTION_ptr* destination = &m_reactionList;
-        BSSimpleList_GROUP_REACTION_ptr* current = &source->m_reactionList;
-        while (current)
+        BSSimpleList_GROUP_REACTION_ptr* pCopyReactionList = &pCopy->m_reactionList;
+        while (pCopyReactionList)
         {
-            GROUP_REACTION* reaction = current->m_item;
+            GROUP_REACTION* reaction = pCopyReactionList->m_item;
             if (!reaction)
                 break;
             GROUP_REACTION* copied = static_cast<GROUP_REACTION*>(AllocateReactionMemory(sizeof(GROUP_REACTION)));
@@ -210,7 +210,7 @@ void TESReactionForm::CopyComponent(BaseFormComponent* apCopyFC)
             }
             if (destination->m_pkNext)
                 destination = destination->m_pkNext;
-            current = current->m_pkNext;
+            pCopyReactionList = pCopyReactionList->m_pkNext;
         }
     }
     allocation.Leave();
@@ -282,17 +282,17 @@ void TESReactionForm::InitComponent(TESForm* apOwner)
 {
     BSMemoryContext context(0x62);
     BSSimpleList<GROUP_REACTION*>* pList = &m_reactionList;
-    TESFile* pFile = apOwner ? TESForm_GetFile(apOwner, -1) : 0;
+    TESFile* pownerFile = apOwner ? TESForm_GetFile(apOwner, -1) : 0;
     while (pList)
     {
-        GROUP_REACTION* pReaction = pList->m_item;
-        if (!pReaction)
+        GROUP_REACTION* reaction = pList->m_item;
+        if (!reaction)
             break;
 
-        uint32_t tempID = (uint32_t)(uintptr_t)pReaction->pForm;
-        TESForm_AddCompileIndex(&tempID, pFile);
-        pReaction->pForm = TESForm_GetFormByNumericID(tempID);
-        if (pReaction->pForm)
+        uint32_t tempID = (uint32_t)(uintptr_t)reaction->pForm;
+        TESForm_AddCompileIndex(&tempID, pownerFile);
+        reaction->pForm = TESForm_GetFormByNumericID(tempID);
+        if (reaction->pForm)
         {
             pList = pList->m_pkNext;
             continue;
@@ -311,7 +311,7 @@ void TESReactionForm::InitComponent(TESForm* apOwner)
         {
             pList->m_item = 0;
         }
-        FreeMemory(pReaction);
+        FreeMemory(reaction);
     }
 }
 }   // namespace ns_TESReactionForm_InitComponent
@@ -749,13 +749,13 @@ void TESReactionForm::TESReactionForm_LoadGame(BGSLoadFormBuffer* file)
             uint64_t i = count;
             do
             {
-                GROUP_REACTION* item = (GROUP_REACTION*)LocalAllocate(sizeof(GROUP_REACTION));
+                GROUP_REACTION* preaction = (GROUP_REACTION*)LocalAllocate(sizeof(GROUP_REACTION));
                 uint32_t formID = 0;
                 BGSLoadGameBuffer_LoadFormID(file, &formID);
-                item->pForm = TESForm_GetFormByNumericID(formID);
-                BGSLoadGameBuffer_LoadDataEndian(file, &item->iReaction, 4, 4);
-                BGSLoadGameBuffer_LoadDataEndian(file, &item->iFightReaction, 4, 4);
-                if (item->pForm)
+                preaction->pForm = TESForm_GetFormByNumericID(formID);
+                BGSLoadGameBuffer_LoadDataEndian(file, &preaction->iReaction, 4, 4);
+                BGSLoadGameBuffer_LoadDataEndian(file, &preaction->iFightReaction, 4, 4);
+                if (preaction->pForm)
                 {
                     if (m_reactionList.m_item)
                     {
@@ -764,10 +764,10 @@ void TESReactionForm::TESReactionForm_LoadGame(BGSLoadFormBuffer* file)
                         node->m_pkNext = m_reactionList.m_pkNext;
                         m_reactionList.m_pkNext = node;
                     }
-                    m_reactionList.m_item = item;
+                    m_reactionList.m_item = preaction;
                 }
                 else
-                    Free(item);
+                    Free(preaction);
             } while (--i);
         }
     }
@@ -815,15 +815,15 @@ struct TESReactionForm
 void TESReactionForm::TESReactionForm_RemoveReactionItem(GROUP_REACTION* apRemove)
 {
     ScopedMemoryContext scope(0x62);
-    for (BSSimpleList_GROUP_REACTION_ptr* node = &m_reactionList; node; node = node->m_pkNext)
+    for (BSSimpleList_GROUP_REACTION_ptr* pList = &m_reactionList; pList; pList = pList->m_pkNext)
     {
-        if (node->m_item == apRemove)
+        if (pList->m_item == apRemove)
         {
-            BSSimpleList_GROUP_REACTION_ptr* next = node->m_pkNext;
+            BSSimpleList_GROUP_REACTION_ptr* next = pList->m_pkNext;
             if (next)
             {
-                node->m_pkNext = next->m_pkNext;
-                node->m_item = next->m_item;
+                pList->m_pkNext = next->m_pkNext;
+                pList->m_item = next->m_item;
                 next->m_pkNext = 0;
                 BSSimpleList_GROUP_REACTION_RemoveAll(next, 0, 0);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -832,7 +832,7 @@ void TESReactionForm::TESReactionForm_RemoveReactionItem(GROUP_REACTION* apRemov
             }
             else
             {
-                node->m_item = 0;
+                pList->m_item = 0;
             }
             return;
         }

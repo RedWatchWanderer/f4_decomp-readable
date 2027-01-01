@@ -778,13 +778,13 @@ void BGSAttackDataMap::Copy(BGSAttackDataMap* apCopy, TESForm* apOwner)
         pDefaultDataRace = apCopy->pDefaultDataRace;
         auto it = apCopy->AttackDataMap.table.begin();
         while (it.entry != apCopy->AttackDataMap.table.end()) {
-            NiPointer<BGSAttackData> spsource;
+            NiPointer<BGSAttackData> spattackDataCopy;
             if (it.entry)
-                spsource = it.entry->second;
+                spattackDataCopy = it.entry->second;
             ++it;
 
             NiPointer<BGSAttackData> spattackData(new BGSAttackData);
-            *spattackData = *spsource;
+            *spattackData = *spattackDataCopy;
             AttackDataMap.table.SetAt(spattackData->eventName, spattackData);
         }
     }
@@ -1308,16 +1308,16 @@ template <class Functor>
 void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     if (entries) {
-        entry_type* entry = entries;
+        entry_type* pentry = entries;
         uint32_t uisize = capacity;
         while (uisize) {
             --uisize;
-            if (entry->next) {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
-                entry->~entry_type();
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
+                pentry->~entry_type();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             allocator.Deallocate(entries);

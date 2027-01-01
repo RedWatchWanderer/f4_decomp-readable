@@ -404,17 +404,17 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* apOtherContainer, ITEM_REMOVE_
     }
     ScopedWrite guard;
     guard.Enter(inventory->RWLock);
-    uint32_t index = 0;
+    uint32_t iitemIndex = 0;
     for (;;) {
-        Item* entry = index < source->pInventoryList->DataA_iSize ? source->pInventoryList->DataA_pBuffer + index : 0;
-        if (!entry) break;
-        TESBoundObject* form = entry->pObject;
-        if (!form->methods->canRemove(form, BGSInventoryItem_GetInstanceData(entry, 0)) ||
-            (source == TESObjectREFR_pPlayerRefr && (BGSInventoryItem_IsQuestObject(entry, 0) || entry->pObject->cFormType == KEYM_ID))) {
-            ++index;
+        Item* pitem = iitemIndex < source->pInventoryList->DataA_iSize ? source->pInventoryList->DataA_pBuffer + iitemIndex : 0;
+        if (!pitem) break;
+        TESBoundObject* form = pitem->pObject;
+        if (!form->methods->canRemove(form, BGSInventoryItem_GetInstanceData(pitem, 0)) ||
+            (source == TESObjectREFR_pPlayerRefr && (BGSInventoryItem_IsQuestObject(pitem, 0) || pitem->pObject->cFormType == KEYM_ID))) {
+            ++iitemIndex;
             continue;
         }
-        TESObjectREFR_RemoveItemData rem(entry->pObject, aeReason, apOtherContainer);
+        TESObjectREFR_RemoveItemData rem(pitem->pObject, aeReason, apOtherContainer);
         uint32_t removed;
         source->methods->remove(source, &removed, &rem);
         if (rem.StackDataA.local || rem.StackDataA.external) {

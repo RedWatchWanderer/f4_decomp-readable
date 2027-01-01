@@ -1187,21 +1187,21 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
     CalcCameraShotDirection(offset, this, apTarget, afAngle);
 
     Actor* ptargetActor = apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0;
-    AIProcess* ptargetProcess = ptargetActor ? ptargetActor->GetCurrentProcess() : 0;
-    NiAVObject* pheadNode = ptargetProcess ? ptargetProcess->GetHeadNode() : 0;
+    AIProcess* ptargetAIProcess = ptargetActor ? ptargetActor->GetCurrentProcess() : 0;
+    NiAVObject* pheadNode = ptargetAIProcess ? ptargetAIProcess->GetHeadNode() : 0;
     const __declspec(align(16)) NiPoint3A targetPos = pheadNode ? pheadNode->m_kWorld.m_Translate : apTarget->Get3D()->m_kWorldBound.m_kCenter;
 
     bool bblocked = false;
     float fvisible = 0.0f;
     for (int i = 0; !bblocked && i < fVATSSmartCameraCheckStepCount.uValue.f; ++i)
     {
-        float fdistance = fVATSSmartCameraCheckStepDistance.uValue.f * (i + 1);
-        const __declspec(align(16)) NiPoint3A fromPos = offset * fdistance + cameraPosBase;
+        float offsetDistance = fVATSSmartCameraCheckStepDistance.uValue.f * (i + 1);
+        const __declspec(align(16)) NiPoint3A fromPos = offset * offsetDistance + cameraPosBase;
         CFilter filter((GetLoadedDataFlag(1) ? GetCollisionFilter().GetSystemGroup() : 6) << 16);
-        unsigned int uicount = BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12) ? 1 : 2;
-        for (unsigned int j = 0; j < uicount; ++j)
+        unsigned int uioffsetSelectCount = BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12) ? 1 : 2;
+        for (unsigned int uitargetOffsetSelect = 0; uitargetOffsetSelect < uioffsetSelectCount; ++uitargetOffsetSelect)
         {
-            __declspec(align(16)) NiPoint3A toPos = StoreAndLoad(j == 0 ? _mm_load_ps(&targetPos.x) : _mm_add_ps(offset * fdistance, _mm_load_ps(&targetPos.x)));
+            __declspec(align(16)) NiPoint3A toPos = StoreAndLoad(uitargetOffsetSelect == 0 ? _mm_load_ps(&targetPos.x) : _mm_add_ps(offset * offsetDistance, _mm_load_ps(&targetPos.x)));
             bhkPickData pd(filter, fromPos, toPos);
             pd.npCastQuery.m_flags = 4;
             hknpAllHitsCollector collector;
@@ -1218,9 +1218,9 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
             TESObjectCELL* pcell = pPlayer->pParentCell;
             pcell->GetbhkWorld()->PickObject(pd);
 
-            for (int k = 0; !bblocked && k < collector.m_hits.getSize(); ++k)
+            for (int j = 0; !bblocked && j < collector.m_hits.getSize(); ++j)
             {
-                const hknpRayCastQueryResult& point = static_cast<const hknpRayCastQueryResult&>(collector.m_hits[k]);
+                const hknpRayCastQueryResult& point = static_cast<const hknpRayCastQueryResult&>(collector.m_hits[j]);
                 NiAVObject* phit3D = pd.GetNiAVObject(point);
                 NiPointer<TESObjectREFR> sphitRef(TESObjectREFR::FindReferenceFor3D(phit3D));
                 if (phit3D && !pd.IsHitTriggerVolume(point) && sphitRef != apTarget)
@@ -1239,8 +1239,8 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
             }
 
             if (!bblocked)
-                j = uicount;
-            else if (j == 0 && uicount > 1)
+                uitargetOffsetSelect = uioffsetSelectCount;
+            else if (uitargetOffsetSelect == 0 && uioffsetSelectCount > 1)
                 bblocked = false;
         }
 

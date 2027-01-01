@@ -376,12 +376,12 @@ void TESQuest::LoadAllChildData()
 
     const bool bpaused = pIOManager_2->PauseIfOtherThread();
 
-    const bool bold = TESDataHandler_bSaveLoad;
+    const bool boldval = TESDataHandler_bSaveLoad;
     TESDataHandler_bSaveLoad = true;
 
     BSScrapArray<TESForm*> loadedformsA;
-    const uint32_t uiFiles = GetFileCount();
-    for (uint32_t i = 0; i < uiFiles; ++i)
+    const uint32_t uifilecount = GetFileCount();
+    for (uint32_t i = 0; i < uifilecount; ++i)
         LoadAllChildDataFromFile(GetFile(i), loadedformsA);
 
     for (TESForm* pform : loadedformsA)
@@ -406,7 +406,7 @@ void TESQuest::LoadAllChildData()
     if (!pSaveLoadGame->GetLoading())
         pSaveLoadGame->InitForms(false);
 
-    TESDataHandler_bSaveLoad = bold;
+    TESDataHandler_bSaveLoad = boldval;
     data.usFlags |= 0x8000;
     if (bpaused)
         pIOManager_2->Resume();
@@ -715,19 +715,19 @@ public:
 void QueuedPromoteQuestTask::AddReference(uint32_t aiFormID, BGSLocation* apLocation)
 {
     Unknown_ContextScope scope(100);
-    BGSLocationReferenceIDArray* refIDArray = nullptr;
+    BGSLocationReferenceIDArray* preferenceIDArray = nullptr;
     for (uint32_t i = 0; i < LocationReferencesArray.base.size; ++i) {
         if (LocationReferencesArray.Data()[i].pLocation == apLocation) {
-            refIDArray = &LocationReferencesArray.Data()[i];
+            preferenceIDArray = &LocationReferencesArray.Data()[i];
             break;
         }
     }
-    if (!refIDArray) {
+    if (!preferenceIDArray) {
         BGSLocationReferenceIDArray newArray;
         newArray.pLocation = apLocation;
         uint32_t index = LocationReferencesArray.Add(newArray);
-        refIDArray = &LocationReferencesArray.Data()[index];
+        preferenceIDArray = &LocationReferencesArray.Data()[index];
     }
-    refIDArray->ReferenceIDArray.Add(aiFormID);
+    preferenceIDArray->ReferenceIDArray.Add(aiFormID);
 }
 }   // namespace ns_QueuedPromoteQuestTask_AddReference

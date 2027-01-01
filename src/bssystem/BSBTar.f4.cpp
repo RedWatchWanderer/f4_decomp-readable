@@ -78,14 +78,14 @@ static inline BTar::Result ReadHeader(const BSStorage &aSource, unsigned short &
 // src: PC_PDB_2019 0x141b61c30
 BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest) {
   unsigned short fileCount;
-  Result result = ReadHeader(aSource, fileCount);
-  if (result == kSuccess) {
+  Result continueReading = ReadHeader(aSource, fileCount);
+  if (continueReading == kSuccess) {
     if (fileCount == 0)
       return NO_FILES;
     BSFixedString folderWithSlash;
   if (apDestinationFolder && *apDestinationFolder) {
-    char last = apDestinationFolder[strlen(apDestinationFolder) - 1];
-    if (last == '\\' || last == '/')
+    char lastChar = apDestinationFolder[strlen(apDestinationFolder) - 1];
+    if (lastChar == '\\' || lastChar == '/')
       folderWithSlash = apDestinationFolder;
     else {
       FixedStringBuffer260 folderBuffer;
@@ -93,8 +93,8 @@ BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFo
       folderWithSlash = folderBuffer.c_str();
     }
   }
-  for (int i = 0; i < fileCount && result == kSuccess; ++i)
-    result = (Result)ExtractFile(aSource, folderWithSlash, apExtensionBlacklist, apFileManifest);
+  for (int curFileIndex = 0; curFileIndex < fileCount && continueReading == kSuccess; ++curFileIndex)
+    continueReading = (Result)ExtractFile(aSource, folderWithSlash, apExtensionBlacklist, apFileManifest);
   }
-  return result;
+  return continueReading;
 }

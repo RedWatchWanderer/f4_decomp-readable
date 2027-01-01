@@ -344,20 +344,20 @@ protected:
 // src: PC_PDB_2019 0x140012c70
 void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
 {
-    Actor& rActor = arContext.QActor();
-    AIProcess* pproc = rActor.pCurrentProcess;
+    Actor& ractor = arContext.QActor();
+    AIProcess* pproc = ractor.pCurrentProcess;
     IProcedureTreeExecState& rExecState = arContext.QExecState();
     if (rExecState.unknown020 > 0)
     {
         return arContext.SetNodeSucceeded();
     }
-    if (rActor.GetFlag(static_cast<Actor::BOOL_FLAGS>(31)))
+    if (ractor.GetFlag(static_cast<Actor::BOOL_FLAGS>(31)))
     {
         return arContext.SetNodeFailed();
     }
 
     bool bCanPlayIdle = true; // Q14: whether the head-track check allows playing an idle, kept for the bytes (the PDB lists no such local)
-    if (pproc->GetCurrentHeadTrackType() == ::AIProcess::HEAD_TRACK_TYPE_SCRIPT && rActor.GetFlag(static_cast<Actor::BOOL_FLAGS>(22)))
+    if (pproc->GetCurrentHeadTrackType() == ::AIProcess::HEAD_TRACK_TYPE_SCRIPT && ractor.GetFlag(static_cast<Actor::BOOL_FLAGS>(22)))
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spheadtrackTarget(pproc->GetCurrentHeadTrackTarget());
         if (spheadtrackTarget)
@@ -409,18 +409,18 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
     }
     if (pproc->GetCurrentProcessIdle())
     {
-        pproc->StopCurrentIdle(rActor, false, true);
+        pproc->StopCurrentIdle(ractor, false, true);
         return;
     }
 
     IPackageData* pPackageData = BGSProcedureBase_ParameterArray_GetParam_2(&params, 0, &arContext.QPackageData());
     PackageTarget* ptargetActionList = pPackageData ? pPackageData->unknown010 : 0;
-    PACK_TARG_TYPE eTargType = static_cast<PACK_TARG_TYPE>(-1);
+    PACK_TARG_TYPE etargType = static_cast<PACK_TARG_TYPE>(-1);
     if (ptargetActionList)
     {
-        eTargType = ptargetActionList->GetTargType();
+        etargType = ptargetActionList->GetTargType();
     }
-    switch (eTargType) // Q14: a switch keeps the target type in a register (decrement-and-test) instead of a threaded compare
+    switch (etargType) // Q14: a switch keeps the target type in a register (decrement-and-test) instead of a threaded compare
     {
     case 1:
         {
@@ -455,13 +455,13 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
                     {
                         continue;
                     }
-                    TESActionData actionData(&rActor, static_cast<BGSAction*>(pitemForm));
-                    if (BGSAnimationSystemUtils::RunActionOnActor(rActor, actionData, false))
+                    TESActionData actionData(&ractor, static_cast<BGSAction*>(pitemForm));
+                    if (BGSAnimationSystemUtils::RunActionOnActor(ractor, actionData, false))
                     {
                         rExecState.unknown018 = actionData.pAnimObjIdle;
                         break;
                     }
-                    pproc->StopCurrentIdle(rActor, false, true);
+                    pproc->StopCurrentIdle(ractor, false, true);
                 }
             }
         }

@@ -488,13 +488,13 @@ bool TESObjectARMA::Load(TESFile* apFile)
     LoadForm(apFile);
     SetInitialized(false);
 
-    CHUNK_ID eChunk = apFile->GetTESChunk();
-    while (eChunk) {
+    CHUNK_ID chunkid = apFile->GetTESChunk();
+    while (chunkid) {
         char stringBuf[260];
         unsigned int id;
         OBJ_ARMA_OLD oldData;
         NiPoint3 scales;
-        switch (eChunk) {
+        switch (chunkid) {
         case NAM0_ID:
             apFile->GetChunkData(&id, sizeof(id));
             pSkinTexturesA[0] = reinterpret_cast<BGSTextureSet*>(static_cast<uintptr_t>(id));
@@ -649,7 +649,7 @@ bool TESObjectARMA::Load(TESFile* apFile)
 
         if (!apFile->NextChunk())
             break;
-        eChunk = apFile->GetTESChunk();
+        chunkid = apFile->GetTESChunk();
     }
 
     UpdateBipedFacebonesModel(SEX_MALE, false);
@@ -771,15 +771,15 @@ bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apTable, unsigned int auiH
             if (!bResult) {
                 entry_type* pFree = GetNewEntry(apTable);
                 if (pFree) {
-                    entry_type* pHome = &apTable[Traits::hasher::operator()(pEntry->Key) & (uiSize - 1)];
-                    if (pEntry == pHome) {
+                    entry_type* pcoll = &apTable[Traits::hasher::operator()(pEntry->Key) & (uiSize - 1)];
+                    if (pEntry == pcoll) {
                         ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
                         pEntry->pNext = pFree;
                     } else {
-                        while (pHome->pNext != pEntry)
-                            pHome = pHome->pNext;
+                        while (pcoll->pNext != pEntry)
+                            pcoll = pcoll->pNext;
                         memcpy_s(pFree, sizeof(entry_type), pEntry, sizeof(entry_type));
-                        pHome->pNext = pFree;
+                        pcoll->pNext = pFree;
                         ConstructEntry(pEntry, pTerminator, aKey, aValue);
                     }
                     bResult = true;

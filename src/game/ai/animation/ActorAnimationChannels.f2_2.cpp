@@ -55,10 +55,10 @@ extern PlayerControlsView* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 // PlayerControllerXSmoothedChannel_Actor_float_GetCurrentMovementDelta // src: PDB 1.10.155 PlayerControllerXSmoothedChannel<Actor,float>::GetCurrentMovementDelta
 float PlayerControllerXSmoothedChannel::GetCurrentMovementDelta(const Actor* actor)
 {
-    bool acceptInput = false;
+    bool abacceptInput = false;
     actor->animationGraphManagerHolder.vtable->GetGraphVariable(
-        &actor->animationGraphManagerHolder, 15u, &acceptInput);
-    if (acceptInput)
+        &actor->animationGraphManagerHolder, 15u, &abacceptInput);
+    if (abacceptInput)
     {
         float delta = BSTSingletonSDMBase_pinstanceS_PlayerControls->LookInputX * 180.0f;
         if (fabsf(delta) <= 1.0f)

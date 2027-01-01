@@ -805,7 +805,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
             VariableInfo* destVariables = QVariables();
             InitialValueInfo* destInitialValues = QInitialValues();
             PropertyInfo* destProperties = QProperties();
-            BSTSmartPointer<IFunction>* destStaticFunctions = QStaticFunctions();
+            BSTSmartPointer<IFunction>* pstaticBase = QStaticFunctions();
             BSTSmartPointer<IFunction>* destEmptyFunctions = QEmptyStateMemberFunctions();
             NamedStateInfo* destNamedStates = QNamedStates();
             unsigned char* destVariableUserFlags = static_cast<unsigned char*>(QVariableUserFlags());
@@ -855,7 +855,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
             }
 
             {
-                BSTSmartPointer<IFunction>* dest = destStaticFunctions;
+                BSTSmartPointer<IFunction>* dest = pstaticBase;
                 for (auto it = arLinkedData.StaticFunctions.Begin(), itEnd = arLinkedData.StaticFunctions.End();
                      it != itEnd; ++it, ++dest)
                 {
@@ -863,7 +863,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
                     arLinkedData.StaticFunctions.GetValue(it, *dest);
                 }
                 if (uiStaticFunctionCount > 1)
-                    QuickSortRecursive(destStaticFunctions, uiStaticFunctionCount);
+                    QuickSortRecursive(pstaticBase, uiStaticFunctionCount);
             }
 
             {

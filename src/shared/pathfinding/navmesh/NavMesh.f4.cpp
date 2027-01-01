@@ -671,8 +671,8 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
         }
     }
 
-    for (uint32_t i = 0; i < connectedInfos.size; ++i) {
-        BSNavmeshInfo* pInfo = connectedInfos[i];
+    for (uint32_t connectedInfoIndex = 0; connectedInfoIndex < connectedInfos.size; ++connectedInfoIndex) {
+        BSNavmeshInfo* pInfo = connectedInfos[connectedInfoIndex];
         for (uint16_t j = 0; j < (uint16_t)(pInfo->ConnectedNavmeshIDs.size + pInfo->sDoorCount); ++j) {
             BSNavmeshInfoMap* pInfoMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             uint32_t uiID = 0;
@@ -684,8 +684,8 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
                 if (k < pInfo->ConnectedNavmeshIDs.size)
                     uiID = pInfo->ConnectedNavmeshIDs[k];
             }
-            BSNavmeshInfo* pOtherInfo = pInfoMap->GetNavMeshInfo(uiID);
-            if (pOtherInfo && pOtherInfo == apNavmesh->QNavmeshInfo()) {
+            BSNavmeshInfo* pportal = pInfoMap->GetNavMeshInfo(uiID);
+            if (pportal && pportal == apNavmesh->QNavmeshInfo()) {
                 // the game never loads the connected navmesh here: it reads through a null pointer
                 NavMesh* pOther = 0;
                 for (uint16_t e = 0; e < pOther->ExtraEdgeInfo.size; ++e) {

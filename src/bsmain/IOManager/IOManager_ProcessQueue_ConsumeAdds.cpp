@@ -339,44 +339,44 @@ public:
 // src: PC_PDB_2019 0x141ca2a40
 void IOManager::ProcessQueue::ConsumeAdds()
 {
-    while (IOTask* pTask = AddQueue.Next())
+    while (IOTask* ptask = AddQueue.Next())
     {
         BSAutoLock<BSNonReentrantSpinLock> autoLock(Lock);
-        unsigned int uiQueueIndex = pTask->GetPriority(); // the task's queue index, read again after the queue pops and the table growth below (the PDB lists no such local)
-        unsigned int uiIndex = PopIndexQueue(uiAvailQueueIndexC);
-        if (uiIndex == 0xffffffff)
+        unsigned int uiQueueIndex = ptask->GetPriority(); // the task's queue index, read again after the queue pops and the table growth below (the PDB lists no such local)
+        unsigned int uiindex = PopIndexQueue(uiAvailQueueIndexC);
+        if (uiindex == 0xffffffff)
         {
-            uiIndex = uiTableAlloc;
-            if (uiIndex != uiTableSize)
+            uiindex = uiTableAlloc;
+            if (uiindex != uiTableSize)
             {
-                uiTableAlloc = uiIndex + 1;
+                uiTableAlloc = uiindex + 1;
             }
             else
             {
                 AutoMemContext memContext(MC_FILE_DBOVERHEAD, false, __FILE__, __LINE__);
-                unsigned int uiNewTableSize = uiTableSize ? uiTableSize * 2 : 512;
+                unsigned int uinewSize = uiTableSize ? uiTableSize * 2 : 512;
                 void* pNewMemoryRoot =
-                    MemoryManager::Instance().Allocate(uiNewTableSize * (sizeof(IOTask*) + sizeof(unsigned int)), 0, false);
+                    MemoryManager::Instance().Allocate(uinewSize * (sizeof(IOTask*) + sizeof(unsigned int)), 0, false);
                 unsigned int* pNewLinkA =
-                    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pNewMemoryRoot) + uiNewTableSize * sizeof(IOTask*));
+                    reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pNewMemoryRoot) + uinewSize * sizeof(IOTask*));
                 if (pMemoryRoot)
                 {
-                    unsigned int uiTaskBytes = uiTableSize * sizeof(IOTask*); // Q14: the stored task table's byte size, kept for the bytes (679 B with it and the link size, 680 B without both; the PDB lists no such local)
-                    unsigned int uiLinkBytes = uiTableSize * sizeof(unsigned int); // Q14: the stored link table's byte size, kept for the bytes (679 B with it and the task size, 680 B without both; the PDB lists no such local)
-                    memcpy_s(pNewMemoryRoot, uiTaskBytes, TaskA, uiTaskBytes);
-                    memcpy_s(pNewLinkA, uiLinkBytes, LinkA, uiLinkBytes);
+                    unsigned int uicpyTaskSize = uiTableSize * sizeof(IOTask*); // Q14: the stored task table's byte size, kept for the bytes (679 B with it and the link size, 680 B without both; the PDB lists no such local)
+                    unsigned int uicpyLinkSize = uiTableSize * sizeof(unsigned int); // Q14: the stored link table's byte size, kept for the bytes (679 B with it and the task size, 680 B without both; the PDB lists no such local)
+                    memcpy_s(pNewMemoryRoot, uicpyTaskSize, TaskA, uicpyTaskSize);
+                    memcpy_s(pNewLinkA, uicpyLinkSize, LinkA, uicpyLinkSize);
                     void* pOldMemoryRoot = pMemoryRoot; // Q14: the old memory root handed to the deallocation, kept for the bytes (679 B with it, 676 B without; the PDB lists no such local)
                     MemoryManager::Instance().Deallocate(pOldMemoryRoot, false);
                 }
-                uiIndex = uiTableSize;
+                uiindex = uiTableSize;
                 LinkA = pNewLinkA;
                 pMemoryRoot = pNewMemoryRoot;
                 TaskA = static_cast<IOTask**>(pNewMemoryRoot);
-                uiTableSize = uiNewTableSize;
-                uiTableAlloc = uiIndex + 1;
+                uiTableSize = uinewSize;
+                uiTableAlloc = uiindex + 1;
             }
         }
-        PushIndexQueue(uiQueueIndex, uiIndex);
-        TaskA[uiIndex] = pTask;
+        PushIndexQueue(uiQueueIndex, uiindex);
+        TaskA[uiindex] = ptask;
     }
 }

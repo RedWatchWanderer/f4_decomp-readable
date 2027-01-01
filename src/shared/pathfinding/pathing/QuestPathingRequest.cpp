@@ -369,9 +369,9 @@ void BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >::Construct
     unsigned aiStartIndex, unsigned aiCount, BSPathingLocation aP0)
 {
     void* storage = capacityAndFlags & 0x80000000u ? local : heap;
-    BSVirtualPathingNode* next = static_cast<BSVirtualPathingNode*>(storage) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSVirtualPathingNode(aP0);
+    BSVirtualPathingNode* ploc = static_cast<BSVirtualPathingNode*>(storage) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSVirtualPathingNode(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_112_BSPathingLocation
 
@@ -505,16 +505,16 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest(BSTScatterTableKernel* tabl
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -586,16 +586,16 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(BSTScatterTableKernel* ta
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IPathBuilderFactoryBase_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_IPathBuilderFactoryBase_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1278,7 +1278,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     uint64_t *v3;
     uint8_t *this_00;
     int v4;
-    bool v5;
+    bool bret;
     int v6;
     uint64_t *spreq;
 
@@ -1295,7 +1295,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
             if (v3 != (uint64_t *)0x0) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            v5 = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
+            bret = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
             if (v3 != (uint64_t *)0x0) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -1305,7 +1305,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
             goto LAB;
         }
     }
-    v5 = false;
+    bret = false;
 LAB:
     this_00 = *(uint8_t **)aspRetSolution;
     if (this_00 != (uint8_t *)0x0) {
@@ -1317,7 +1317,7 @@ LAB:
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
     }
-    return v5;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_QuestPathingRequest
 
@@ -1848,16 +1848,16 @@ void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(layout::BSTScatterTableB
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_QuestPathingRequest_4(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IPathBuilderFactoryBase

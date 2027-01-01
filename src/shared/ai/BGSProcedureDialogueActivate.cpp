@@ -353,9 +353,9 @@ void BGSProcedureDialogueActivate::InitExecState(
   Actor *actor = arContext.rParams->actor;
   if (!actor->pCurrentProcess)
     return;
-  BGSProcedureDialogueActivateExecState *state = arContext.rExecState;
+  BGSProcedureDialogueActivateExecState *rexecState = arContext.rExecState;
   if (BSPointerHandleManagerInterface<Actor, HandleManager>::IsValid(
-          state->GetActorToSpeakTo()))
+          rexecState->GetActorToSpeakTo()))
     return;
   TargetData *target =
       static_cast<TargetData *>(Parameters.GetParam(0, arContext.Data()));
@@ -369,17 +369,17 @@ void BGSProcedureDialogueActivate::InitExecState(
                              ? static_cast<Actor *>(sptarget.m_pObject)
                              : 0;
     if (targetActor)
-      state->hActorToSpeakTo = targetActor->GetActorHandle();
-    if (!state->pWaitLocation || !state->pWaitLocation->IsValid()) {
-      AllocateLocation(arContext, 1, state->pWaitLocation);
-      if (!state->pWaitLocation || !state->pWaitLocation->IsValid()) {
+      rexecState->hActorToSpeakTo = targetActor->GetActorHandle();
+    if (!rexecState->pWaitLocation || !rexecState->pWaitLocation->IsValid()) {
+      AllocateLocation(arContext, 1, rexecState->pWaitLocation);
+      if (!rexecState->pWaitLocation || !rexecState->pWaitLocation->IsValid()) {
         MemoryContext context(0x70);
-        BGSAIWorldLocationFactory::DestroySafe(state->pWaitLocation);
-        state->pWaitLocation =
+        BGSAIWorldLocationFactory::DestroySafe(rexecState->pWaitLocation);
+        rexecState->pWaitLocation =
             BGSAIWorldLocationRefRadius::Allocate(sptarget, 128.0f);
       }
     }
-    state->bHeadTrackTarget = GetBool(arContext, 2);
+    rexecState->bHeadTrackTarget = GetBool(arContext, 2);
   }
 }
 }   // namespace ns_BGSProcedureDialogueActivate_InitExecState

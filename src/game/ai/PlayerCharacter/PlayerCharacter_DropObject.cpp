@@ -930,7 +930,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
         }
     }
 
-    TESAmmo* pCurrentAmmo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+    TESAmmo* ppreviouslyEquippedAmmo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
 
     TESObjectREFR::RemoveItemData data(static_cast<TESBoundObject*>(arObject.pObject), aiNumber, IRR_DROPPING,
                                        0xffffffff, 0, apPoint, apRotate);
@@ -949,35 +949,35 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
         }
 
 
-        TESAmmo* pAmmo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
-        if (pAmmo && pAmmo == arObject.pObject &&  pAmmo->data.uiHealth == 0 )
+        TESAmmo* pcurrentAmmo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+        if (pcurrentAmmo && pcurrentAmmo == arObject.pObject &&  pcurrentAmmo->data.uiHealth == 0 )
         {
             unsigned int uiinventoryCount = GetInventoryObjectCount(static_cast<TESBoundObject*>(arObject.pObject));
             unsigned int uiAmmoCount = GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
             SetCurrentAmmoCount(BGSEquipIndex_DEFAULT, uiAmmoCount < uiinventoryCount ? uiAmmoCount : uiinventoryCount);
             AdjustArrowsInQuiver(GetBiped(false), BGSEquipIndex_DEFAULT, 0);
         }
-        else if ( pCurrentAmmo && !pAmmo )
+        else if ( ppreviouslyEquippedAmmo && !pcurrentAmmo )
         {
             EquipAmmo(BGSEquipIndex_DEFAULT);
         }
 
-        NiAVObject* pObject3D = spobjREFR->Get3D();
-        if (pObject3D)
+        NiAVObject* pav = spobjREFR->Get3D();
+        if (pav)
         {
-            bhkWorld::Enable(pObject3D, false, true, true);
+            bhkWorld::Enable(pav, false, true, true);
 
             NiUpdateData UpdateData(0.0f, 0);
-            pObject3D->Update(UpdateData);
+            pav->Update(UpdateData);
 
-            bhkWorld::Enable(pObject3D, true, true, true);
+            bhkWorld::Enable(pav, true, true, true);
 
             NiPoint3 location = spobjREFR->data.Location;
-            location += location - pObject3D->m_kWorldBound.m_kCenter;
+            location += location - pav->m_kWorldBound.m_kCenter;
 
             spobjREFR->SetLocationOnReference(location);
 
-            bhkNPCollisionObject::ResetSim(pObject3D, true);
+            bhkNPCollisionObject::ResetSim(pav, true);
         }
         else
         {

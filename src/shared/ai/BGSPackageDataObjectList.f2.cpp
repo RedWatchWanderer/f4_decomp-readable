@@ -108,10 +108,10 @@ bool BGSPackageDataObjectList::Compare(IPackageData const* apCompare) const
         dynamic_cast<const BGSNamedPackageData<IAITarget>*>(apCompare);
     const NamedPackageDataView* pNamedData = (const NamedPackageDataView*)pNamed;
 
-    bool differs = pNamed == 0
+    bool bdifferent = pNamed == 0
         || ((pNamedData->NameAndFlags ^ NameAndFlags) & ~(unsigned __int64)3) != 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    if (!differs)
+    if (!bdifferent)
     {
         const ObjectListView* pvalidComparison =
             (const ObjectListView*)dynamic_cast<const BGSPackageDataObjectList*>(apCompare);
@@ -120,7 +120,7 @@ bool BGSPackageDataObjectList::Compare(IPackageData const* apCompare) const
             return true;
         return false;
     }
-    return differs;
+    return bdifferent;
 }
 }   // namespace ns_BGSPackageDataObjectList_Compare
 
@@ -213,22 +213,22 @@ unsigned int FindFirstGreaterEqualSorted<ObjectListItem, ArrayQuickSortFunctor<O
     if (arArray.GetSize() == 0) {
         uiResult = 0;
     } else {
-        int iLow = 0;
-        int iHigh = arArray.GetSize() - 1;
-        while (iLow <= iHigh && uiResult == (unsigned int)-1) {
-            unsigned int uiMid = iLow + ((iHigh - iLow) >> 1);
-            int iCmp = arFunctor(arValue, arArray.QData()[uiMid]);
+        int ifront = 0;
+        int iback = arArray.GetSize() - 1;
+        while (ifront <= iback && uiResult == (unsigned int)-1) {
+            unsigned int imid = ifront + ((iback - ifront) >> 1);
+            int iCmp = arFunctor(arValue, arArray.QData()[imid]);
             if (iCmp < 0) {
-                iHigh = uiMid - 1;
+                iback = imid - 1;
             } else if (iCmp == 0) {
-                uiResult = uiMid;
+                uiResult = imid;
                 arbFoundExact = true;
             } else {
-                iLow = uiMid + 1;
+                ifront = imid + 1;
             }
         }
         if (uiResult == (unsigned int)-1) {
-            uiResult = iLow;
+            uiResult = ifront;
         }
     }
     return uiResult;

@@ -173,13 +173,13 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         NiPoint3 rayStart = rStartLocation->Location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -196,14 +196,14 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -461,13 +461,13 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         NiPoint3 rayStart = rStartLocation->Location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -484,14 +484,14 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -904,9 +904,9 @@ bool CheckSegmentAgainstNavMesh<PathTriangleArePreferredFunctor>(const BSFastNav
     EdgeFilterFunctor edgeFunctor(arParams.spActorLockData, arParams.ucTraversalFlags, arParams.IgnoreLocks);
     PathSmootherCountPreferredPercentFunctor<PathTriangleArePreferredFunctor, EdgeFilterFunctor> traverseEdgeFunctor(
         edgeFunctor, arStartLocation, arTraversalFunctor, arParams.fPreferredCostMultiplier);
-    bool bResult = rayCast.Cast(findMatchingEdgeFunctor, traverseEdgeFunctor, arReturnLocation);
-    arfRetCost = bResult ? traverseEdgeFunctor.GetCost(arReturnLocation) : 0.0f;
-    return bResult;
+    bool bret = rayCast.Cast(findMatchingEdgeFunctor, traverseEdgeFunctor, arReturnLocation);
+    arfRetCost = bret ? traverseEdgeFunctor.GetCost(arReturnLocation) : 0.0f;
+    return bret;
 }
 }
 }   // namespace ns_CheckSegmentAgainstNavMesh_PathTriangleArePreferredFunctor
@@ -980,8 +980,8 @@ bool PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePrefer
     bool bres = (*pFilter)(arSource, arDest, aEdgeType);
     const BSNavmeshTriangle* ptri = &arDest.pNavMesh->Triangles_pBuffer[arDest.usTriangle];
     if (bres && ptri) {
-        bool bPreferred = FlaggedPreferredTrianglesArePreferredFunctor()(*ptri);
-        if (bPreferred != bLastPreferred) {
+        bool bnewTriIsPreferred = FlaggedPreferredTrianglesArePreferredFunctor()(*ptri);
+        if (bnewTriIsPreferred != bLastPreferred) {
             float fDX = arSource.Location.x - kLastLocation.x;
             float fDY = arSource.Location.y - kLastLocation.y;
             float fDZ = arSource.Location.z - kLastLocation.z;
@@ -991,7 +991,7 @@ bool PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePrefer
             rLast.y = arSource.Location.y;
             rLast.z = arSource.Location.z;
             fPreferredLength += (bLastPreferred ? fPreferredWeight : 1.0f) * fDistance;
-            bLastPreferred = bPreferred;
+            bLastPreferred = bnewTriIsPreferred;
         }
     }
     return bres;
@@ -1056,9 +1056,9 @@ bool PathSmootherCountPreferredPercentFunctor<PathTriangleArePreferredFunctor, E
     const BSFastNavmeshEdgeLocation& arSource, const BSFastNavmeshEdgeHandle& arDest, EDGE_EXTRA_INFO_TYPE aEdgeType)
 {
     bool bres = (*pFilter)(arSource, arDest, aEdgeType);
-    const BSNavmeshTriangle* pTriangle = &arDest.pNavMesh->Triangles_pBuffer[arDest.usTriangle];
-    if (bres && pTriangle) {
-        bool bnewTriIsPreferred = pPreferred->IsPreferred(arDest, *pTriangle);
+    const BSNavmeshTriangle* ptri = &arDest.pNavMesh->Triangles_pBuffer[arDest.usTriangle];
+    if (bres && ptri) {
+        bool bnewTriIsPreferred = pPreferred->IsPreferred(arDest, *ptri);
         if (bnewTriIsPreferred != bLastPreferred) {
             float fDX = arSource.Location.x - kLastLocation.x;
             float fDY = arSource.Location.y - kLastLocation.y;

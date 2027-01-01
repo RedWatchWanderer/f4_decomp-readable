@@ -34,13 +34,13 @@ void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(CombatTunnel
     CombatTunnelPathController* self = a0;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((void*)(&self->spPath), (void*)(arEvent + 8));
     layout::BSPathingSolution* spPath = self->spPath.pPtr;
-    unsigned int index = 0;
+    unsigned int i = 0;
     unsigned char found = 0;
-    if (spPath->CurrentPathingNodes.iSize > index) {
+    if (spPath->CurrentPathingNodes.iSize > i) {
         for (;;) {
             if (found) goto L_77;
             __int64 array = reinterpret_cast<__int64>(spPath->CurrentPathingNodes.pBuffer);
-            uint64_t offset = (uint64_t)index * 9;
+            uint64_t offset = (uint64_t)i * 9;
             __int64 elem = *(__int64*)(array + offset * 8 + 0x30);
             if (elem != 0) {
                 int r = ((MovementMessage*)elem)->s2(reinterpret_cast<__int64>(spPath));
@@ -53,8 +53,8 @@ void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(CombatTunnel
             found = 0;
         advance:
             spPath = self->spPath.pPtr;
-            index++;
-            if (index < spPath->CurrentPathingNodes.iSize) continue;
+            i++;
+            if (i < spPath->CurrentPathingNodes.iSize) continue;
             break;
         }
     }

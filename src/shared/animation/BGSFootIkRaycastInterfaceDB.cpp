@@ -524,14 +524,14 @@ static_assert(sizeof(BGSFootIkRaycastInterfaceDB) == 88, "Foot IK raycast databa
 bool BGSFootIkRaycastInterfaceDB::GetCastResults(TESObjectREFR& arRefr, bool& arbHit) const
 {
     bool brefFound = false;
-    for (uint32_t index = 0; index < CachedRaycastA.size && !brefFound; ++index)
+    for (uint32_t ui = 0; ui < CachedRaycastA.size && !brefFound; ++ui)
     {
-        if (!CachedRaycastA[index].graphCastResults)
+        if (!CachedRaycastA[ui].graphCastResults)
         {
-            const ObjectRefHandle cachedRefr = CachedRaycastA[index].refr;
+            const ObjectRefHandle cachedRefr = CachedRaycastA[ui].refr;
             if (cachedRefr.handle.iBits == arRefr.GetHandle().handle.iBits)
             {
-                arbHit = CachedRaycastA[index].hit;
+                arbHit = CachedRaycastA[ui].hit;
                 brefFound = true;
             }
         }
@@ -937,16 +937,16 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(BSTScatterTableKerne
     if (apTable)
     {
         uint64_t index = (table->uiSize - 1) & auiHashValue;
-        BSTScatterTableEntry* entry = &apTable[index];
-        if (entry->pNext)
+        BSTScatterTableEntry* pentry = &apTable[index];
+        if (pentry->pNext)
         {
             const void* wanted = *arKey;
             BSTScatterTableEntry* prev = 0;
             do
             {
-                if (entry->Key == wanted)
+                if (pentry->Key == wanted)
                 {
-                    const Value* stored = (const Value*)&entry->valueLow;
+                    const Value* stored = (const Value*)&pentry->valueLow;
                     Value* target = *arFunctor;
                     if (stored != target)
                     {
@@ -954,27 +954,27 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(BSTScatterTableKerne
                         target->high = stored->high;
                     }
                     found = true;
-                    BSTScatterTableEntry* moved = entry->pNext;
-                    if (moved == table->pTerminator)
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator)
                     {
                         if (prev)
                             prev->pNext = table->pTerminator;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     }
                     else
                     {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry), moved, sizeof(BSTScatterTableEntry));
-                        moved->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 }
                 else
                 {
-                    prev = entry;
-                    entry = entry->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!found && entry != table->pTerminator);
+            } while (!found && pentry != table->pTerminator);
         }
     }
     return found;
@@ -1029,12 +1029,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = ExtractFootIKGraphVarFunctor_operator_call(*arFunctor, *slot);
@@ -1092,12 +1092,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor(BS
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = QueryFootIKGraphVarFunctor_operator_call(*arFunctor, *slot);
@@ -1155,12 +1155,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(BSA
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = RegisterFootIKDataFunctor_operator_call(*arFunctor, *slot);
@@ -1218,12 +1218,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(BSAn
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = ReleaseFootIKDataFunctor_operator_call(*arFunctor, *slot);
@@ -1294,16 +1294,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_hkbCharacter(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -3304,26 +3304,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
@@ -3788,14 +3788,14 @@ void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
     Entry* poldTable = allocator.entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
-    Entry* newEntries = allocator.Allocate(newCapacity);
-    this->capacity = newCapacity;
-    this->free = newCapacity;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
+    Entry* newEntries = allocator.Allocate(uinewsize);
+    this->capacity = uinewsize;
+    this->free = uinewsize;
     allocator.entries = newEntries;
-    this->lastFree = newCapacity;
+    this->lastFree = uinewsize;
     if (newEntries) {
-        for (uint32_t i = newCapacity; i; --i) {
+        for (uint32_t i = uinewsize; i; --i) {
             newEntries->next = 0;
             ++newEntries;
         }

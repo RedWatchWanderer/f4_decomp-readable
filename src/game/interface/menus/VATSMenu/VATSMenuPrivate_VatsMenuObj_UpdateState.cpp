@@ -1046,10 +1046,10 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
             SetMenuState(currentState.eNextState);
     }
 
-    float fActionPoints = GetPlayer()->GetActorValue(GetPlayer()->GetActionCostActorValue());
-    if (fActionPoints < fPrevActionPoints)
+    float fcurrentActionPoints = GetPlayer()->GetActorValue(GetPlayer()->GetActionCostActorValue());
+    if (fcurrentActionPoints < fPrevActionPoints)
         RefreshActionPointMeter();
-    fPrevActionPoints = fActionPoints;
+    fPrevActionPoints = fcurrentActionPoints;
 
     switch (eStateIndex)
     {
@@ -1139,10 +1139,10 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         UpdateOcclusionQueries(afTimeDelta);
         fTargetSelectTimer += afTimeDelta;
         NiPoint3AAlign camFacing(LoadRow(Camera.GetCurrentState().Rotation, 1));
-        float fHeading = MovementUtils::ComputeHeadingFromVector(camFacing);
+        float fheading = MovementUtils::ComputeHeadingFromVector(camFacing);
         float fPitch = MovementUtils::ComputePitchFromVector(camFacing);
         float fNegPitch = -fPitch;
-        GetPlayer()->SetHeading(fHeading);
+        GetPlayer()->SetHeading(fheading);
         GetPlayer()->SetLooking(fNegPitch);
         NiPointer<TESObjectREFR> spcurrentTarget;
         if (GetCurrentTarget(spcurrentTarget))
@@ -1244,10 +1244,10 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
                     targetVec.y -= camPos.y;
                     targetVec.z -= camPos.z;
                     targetVec.Unitize();
-                    float fDot = targetVec.Dot(facing);
-                    if (fDot > 0.0f && fDot > fBestDot)
+                    float ftargetCamDot = targetVec.Dot(facing);
+                    if (ftargetCamDot > 0.0f && ftargetCamDot > fBestDot)
                     {
-                        fBestDot = fDot;
+                        fBestDot = ftargetCamDot;
                         uiBestIndex = i;
                     }
                 }

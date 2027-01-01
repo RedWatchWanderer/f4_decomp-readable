@@ -477,11 +477,11 @@ void BSScript_Internal_CodeTasklet_Process(CodeTasklet* tasklet)
     }
 
     bool keepRunning = true;
-    uint32_t instructionCount = 0;
+    uint32_t uinumInstructionsRun = 0;
     do
     {
-        const uint32_t position = tasklet->GetBitPosition(instructionStream);
-        tasklet->pTopFrame->uiIP = position;
+        const uint32_t uicurIP = tasklet->GetBitPosition(instructionStream);
+        tasklet->pTopFrame->uiIP = uicurIP;
         if (tasklet->pStack->eFreezeState == 1)
         {
             BSScript_Internal_VirtualMachine_StackIsFrozen(tasklet->rkVM, tasklet->pStack);
@@ -489,7 +489,7 @@ void BSScript_Internal_CodeTasklet_Process(CodeTasklet* tasklet)
             return;
         }
 
-        if (position < tasklet->uiInstructionDataBitCount)
+        if (uicurIP < tasklet->uiInstructionDataBitCount)
         {
             int32_t opcode = instructionStream.ReadOpcode();
             switch (opcode)
@@ -647,7 +647,7 @@ void BSScript_Internal_CodeTasklet_Process(CodeTasklet* tasklet)
 
         // End of the function body, or an instruction that cannot be run.
         keepRunning = ReturnNone(tasklet, &instructionStream);
-    } while (keepRunning && ++instructionCount < 100);
+    } while (keepRunning && ++uinumInstructionsRun < 100);
 
     if (keepRunning)
     {
@@ -821,12 +821,12 @@ void BSScript::Internal::CodeTasklet::HandleAssign(BSBitReader& akArgStream)
     memset(&destArg.destination.textLow, 0, sizeof(BSFixedString));
     memset(&destArg.source.textLow, 0, sizeof(BSFixedString));
 
-    bool destinationRead = BSScript_ByteCode_Argument_ReadBitStream(
+    bool bargsValid = BSScript_ByteCode_Argument_ReadBitStream(
         destArg.destination, akArgStream, taskBytes[0x3d], taskBytes[0x3e]) != 0;
     uint8_t sourceRead = BSScript_ByteCode_Argument_ReadBitStream(
         destArg.source, akArgStream, taskBytes[0x3d], taskBytes[0x3e]);
 
-    if (sourceRead != 0 && destinationRead)
+    if (sourceRead != 0 && bargsValid)
     {
         reinterpret_cast<ZeroWord*>(&destArg.value)->value = 0;
         destArg.value.type = 0;
@@ -1193,12 +1193,12 @@ void BSScript::Internal::CodeTasklet::HandleArrayLength(BSBitReader& arArgStream
     ByteCode::Argument& destArg = args.a1;
     ByteCode::Argument& arrayArg = args.a2;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
 
     Variable arrayVar;
     arrayVar.InitZero();
-    if (bRead && ConvertArgument(arrayArg, arrayVar))
+    if (bargsValid && ConvertArgument(arrayArg, arrayVar))
     {
         uint32_t uiType = arrayVar.VarType.rawType32;
         if ((uiType - 0xb) <= 6 || (uiType >= 0x12 && (uiType & 1)))
@@ -1712,21 +1712,21 @@ class CodeTasklet {
 // src: PC_PDB_2019 0x1427772e0
 void CodeTasklet::HandleStructSet(BSBitReader &arArgStream) throw() {
   ByteCode::Argument structVarArg, memberArg, sourceArg;
-  bool valid = true;
-  valid = ByteCode::Argument::ReadBitStream(structVarArg, arArgStream,
+  bool argsValid = true;
+  argsValid = ByteCode::Argument::ReadBitStream(structVarArg, arArgStream,
                                             ubLocalVarBitCount,
                                             ubMemberVarBitCount) &&
-          valid;
-  valid = ByteCode::Argument::ReadBitStream(memberArg, arArgStream,
+          argsValid;
+  argsValid = ByteCode::Argument::ReadBitStream(memberArg, arArgStream,
                                             ubLocalVarBitCount,
                                             ubMemberVarBitCount) &&
-          valid;
-  valid = ByteCode::Argument::ReadBitStream(sourceArg, arArgStream,
+          argsValid;
+  argsValid = ByteCode::Argument::ReadBitStream(sourceArg, arArgStream,
                                             ubLocalVarBitCount,
                                             ubMemberVarBitCount) &&
-          valid;
+          argsValid;
   Variable source;
-  if (valid && ConvertArgument(sourceArg, source)) {
+  if (argsValid && ConvertArgument(sourceArg, source)) {
     MemberLookup capture = {memberArg, this};
     const LockFunc unlock = LockFunc(UnlockMember());
     const LockFunc lock = LockFunc(LockMember());
@@ -12631,9 +12631,9 @@ struct VariableArray : BSTArrayHeapAllocator, BSTArrayBase
 // Appends count copies of the value; returns the index of the first one, or -1 when the array cannot grow.
 int32_t VariableArray::BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddN(const BSScript::Variable& aValue, uint32_t aiHowMany)
 {
-    uint32_t first = size;
+    uint32_t ipreviousSize = size;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    if (!BSTArrayBase_SetAllocSize(this, functor, capacity, first + aiHowMany, sizeof(BSScript::Variable)))
+    if (!BSTArrayBase_SetAllocSize(this, functor, capacity, ipreviousSize + aiHowMany, sizeof(BSScript::Variable)))
     {
         return -1;
     }
@@ -12648,7 +12648,7 @@ int32_t VariableArray::BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddN(con
         } while (--remaining);
     }
     size += aiHowMany;
-    return first;
+    return ipreviousSize;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddN
 

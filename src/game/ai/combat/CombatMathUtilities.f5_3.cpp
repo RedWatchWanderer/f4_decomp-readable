@@ -168,9 +168,9 @@ bool CheckIntersection<Cone, Sphere>(const Cone &arShape1,
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
@@ -178,7 +178,7 @@ bool CheckIntersection<Cone, Sphere>(const Cone &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }

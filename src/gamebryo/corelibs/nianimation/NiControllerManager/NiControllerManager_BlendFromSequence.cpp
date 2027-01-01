@@ -162,16 +162,16 @@ bool NiControllerManager::BlendFromSequence(const BSFixedString& kSourceSequence
     const BSFixedString& kDestSequenceName, float fDuration, float fDestFrame, int iPriority, float fSourceWeight,
     float fDestWeight, const BSFixedString& kTimeSyncSeqName)
 {
-    NiControllerSequence* pkSourceSequence;
-    NiControllerSequence* pkDestSequence;
-    if (!m_kStringMap.GetAt(kSourceSequenceName, pkSourceSequence) ||
-        !m_kStringMap.GetAt(kDestSequenceName, pkDestSequence))
+    NiControllerSequence* pkSource;
+    NiControllerSequence* pkDest;
+    if (!m_kStringMap.GetAt(kSourceSequenceName, pkSource) ||
+        !m_kStringMap.GetAt(kDestSequenceName, pkDest))
         return false;
 
     NiControllerSequence* pkTimeSyncSeq = 0;
     if (kTimeSyncSeqName.QString() && !m_kStringMap.GetAt(kTimeSyncSeqName, pkTimeSyncSeq))
         return false;
 
-    return BlendFromSequence(pkSourceSequence, pkDestSequence, fDuration, fDestFrame, iPriority, fSourceWeight,
+    return BlendFromSequence(pkSource, pkDest, fDuration, fDestFrame, iPriority, fSourceWeight,
         fDestWeight, pkTimeSyncSeq);
 }

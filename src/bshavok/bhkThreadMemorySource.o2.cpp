@@ -82,40 +82,40 @@ extern BSFixedString AllocNameC_bhkThreadMemorySource;
 // src: PC_PDB_2019 0x141e230e0
 HeapBlock* bhkThreadMemorySource::ExtendUsedSpace(uint64_t ainBytes)
 {
-    char* start;
+    char* pbase;
     bool bReuseLast;
     if (pLastBlock && pLastBlock->IsFree()) {
-        start = reinterpret_cast<char*>(pLastBlock);
+        pbase = reinterpret_cast<char*>(pLastBlock);
         bReuseLast = true;
     } else {
-        start = pAllocEnd;
+        pbase = pAllocEnd;
         bReuseLast = false;
     }
     char* pcommitEnd = pCommitEnd;
-    char* pNewEnd = start + sizeof(HeapBlock) + ainBytes;
-    HeapBlock* pBlock = reinterpret_cast<HeapBlock*>(start);
+    char* pnewAllocEnd = pbase + sizeof(HeapBlock) + ainBytes;
+    HeapBlock* pBlock = reinterpret_cast<HeapBlock*>(pbase);
     HeapBlock* result;
 
-    if (pNewEnd <= pBlockPageCommit) {
-        if (pNewEnd <= pcommitEnd) {
-            pAllocEnd = pNewEnd;
+    if (pnewAllocEnd <= pBlockPageCommit) {
+        if (pnewAllocEnd <= pcommitEnd) {
+            pAllocEnd = pnewAllocEnd;
             result = pBlock;
         } else {
-            char* pNewCommitEnd = pcommitEnd + (((int)(pNewEnd - pcommitEnd) + 0x3FFFF) & 0xFFFFFFFFFFFC0000);
-            if (pNewCommitEnd > pAddressSpaceEnd) {
+            char* pnewCommitEnd = pcommitEnd + (((int)(pnewAllocEnd - pcommitEnd) + 0x3FFFF) & 0xFFFFFFFFFFFC0000);
+            if (pnewCommitEnd > pAddressSpaceEnd) {
                 result = nullptr;
                 goto done;
             }
             AllocNameC_bhkThreadMemorySource.QString();
-            if (!VirtualAlloc(pcommitEnd, pNewCommitEnd - pcommitEnd, MEM_COMMIT, PAGE_READWRITE)) {
+            if (!VirtualAlloc(pcommitEnd, pnewCommitEnd - pcommitEnd, MEM_COMMIT, PAGE_READWRITE)) {
                 result = nullptr;
                 goto done;
             }
-            // Q14: Keep pNewEnd live across the result assignment so VC11
-            // reuses the register that held pNewCommitEnd for the return pointer.
-            pCommitEnd = pNewCommitEnd;
+            // Q14: Keep pnewAllocEnd live across the result assignment so VC11
+            // reuses the register that held pnewCommitEnd for the return pointer.
+            pCommitEnd = pnewCommitEnd;
             result = pBlock;
-            pAllocEnd = pNewEnd;
+            pAllocEnd = pnewAllocEnd;
         }
     } else {
         result = nullptr;

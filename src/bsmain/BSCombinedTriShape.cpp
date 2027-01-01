@@ -547,8 +547,8 @@ void BSCombinedTriShape::UpdateMaterialData(TextureArrayInfo& arInfos)
                 pStaticTextures[i] = pcurTexture;
             }
         }
-        for (unsigned int j = 0; j < uiNumObjects; ++j)
-            pLocalMaterialData->Data[j].TexIndex[i] = info.pIndices[j];
+        for (unsigned int uj = 0; uj < uiNumObjects; ++uj)
+            pLocalMaterialData->Data[uj].TexIndex[i] = info.pIndices[uj];
     }
     BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
     BSGraphics_gRenderer.WriteToStructuredBuffer(pMaterialData, pLocalMaterialData->Data, uiMaterialSize, uiNumObjects);
@@ -694,15 +694,15 @@ void BSCombinedTriShape::UpdateWorldBound()
 {
     for (uint32_t i = 0; i < uiNumObjects; i++)
     {
-        NiBound& bound = WorldDatas.data[i].WorldBound;
-        NiBound_Update_BSGeometry(bound, WorldDatas.data[i].ModelBound, WorldDatas.data[i].pParentNode->m_kWorld);
+        NiBound& kcurWorldBound = WorldDatas.data[i].WorldBound;
+        NiBound_Update_BSGeometry(kcurWorldBound, WorldDatas.data[i].ModelBound, WorldDatas.data[i].pParentNode->m_kWorld);
         if (i == 0)
         {
-            m_kWorldBound = bound;
+            m_kWorldBound = kcurWorldBound;
         }
         else
         {
-            NiBound_Merge(m_kWorldBound, &bound);
+            NiBound_Merge(m_kWorldBound, &kcurWorldBound);
         }
     }
 }
@@ -1020,9 +1020,9 @@ bool Unknown_Array::BSTArray_CopyTo_BSCombinedTriShape(Unknown_Array& arDestArra
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 arDestArray[index++].BSCombinedTriShape_WorldData_operator_assign(item);
             } else {
                 Unknown_Functor functor;
@@ -1613,11 +1613,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add
 
@@ -1629,11 +1629,11 @@ uint32_t BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add(uint64_
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xf0));
-    if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_BSCombinedTriShape(self, callResult571, 1, aValue);
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xf0));
+    if (!(iindex == 0xffffffffu)) {
+        BSTArray_ConstructItems_BSCombinedTriShape(self, iindex, 1, aValue);
     }
-    return callResult571;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add
 
@@ -1900,13 +1900,13 @@ bool BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup(Ph
 
     array->base.size = 0;
     HeapAllocatorFunctor allocator(array);
-    bool allocated = BSTArrayBase_InitialReserve(&array->base, allocator, reserveSize, 240);
-    if (allocated && aiInitialSize)
+    bool bres = BSTArrayBase_InitialReserve(&array->base, allocator, reserveSize, 240);
+    if (bres && aiInitialSize)
     {
         BSTArray_ConstructDefaultItems_BSCombinedTriShape(array, 0, aiInitialSize);
         array->base.size = aiInitialSize;
     }
-    return allocated;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup
 

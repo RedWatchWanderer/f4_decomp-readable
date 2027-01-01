@@ -1951,11 +1951,11 @@ void CopyShadowMapEffect::CopyShadowMapToArray(RenderGeometry* apGeometry,
     BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 5);
     ActiveState().SetSampler(0, 0, 0);
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
-    unsigned slice = 0;
+    unsigned uislice = 0;
     if (apParam)
-        slice = apParam->slice;
+        uislice = apParam->slice;
     const unsigned target = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, target, BSGraphics::SRTM_INIT, slice, false);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, target, BSGraphics::SRTM_INIT, uislice, false);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
     ActiveState().SetDepthMode(2);
     ActiveState().SetStencilMode(0, 255);
@@ -3818,9 +3818,9 @@ void ImageSpaceTexture_SetToDevice(ImageResource* image, uint32_t slot);
 void BSImagespaceShaderGammaCorrectLUT::SetupGeometry(uint32_t)
 {
     const size_t imagesOffset = 0x160;
-    ImageResource* source = RenderField<ShaderImages*>(this, imagesOffset)->sourceImage;
-    if (source)
-        ImageSpaceTexture_SetToDevice(source, 0);
+    ImageResource* pimagespacetex = RenderField<ShaderImages*>(this, imagesOffset)->sourceImage;
+    if (pimagespacetex)
+        ImageSpaceTexture_SetToDevice(pimagespacetex, 0);
 
     TextureBinding* first = ImageSpaceManager_pInstance->GetTextureInputs()->GetTexture(0);
     TextureView* firstView = first ? first->view : 0;
@@ -3996,9 +3996,9 @@ void BSGraphics_CheckCurrentThread();
 void BSImagespaceShaderGammaCorrectResize::SetupGeometry(uint32_t)
 {
     const size_t imagesOffset = 0x160;
-    ImageResource* source = RenderField<ShaderImages*>(this, imagesOffset)->sourceImage;
-    if (source)
-        ImageSpaceTexture_SetToDevice(source, 0);
+    ImageResource* pimagespacetex = RenderField<ShaderImages*>(this, imagesOffset)->sourceImage;
+    if (pimagespacetex)
+        ImageSpaceTexture_SetToDevice(pimagespacetex, 0);
 
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
@@ -5475,9 +5475,9 @@ bool BSImagespaceShaderSSLRPrepass_SetupTechnique(void* pass)
             float* c = &ppixelGroup->pData[BSShader_pCurrentPixelShader->sizeSlot];
             c[0] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
             c[1] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager);
-            float y = BSShaderManager_spCamera->value.y;
+            float farDepth = BSShaderManager_spCamera->value.y;
             c[2] = BSShaderManager_spCamera->value.x;
-            c[3] = y;
+            c[3] = farDepth;
         }
         if (BSShader_pCurrentPixelShader->colorSlotA != 0xff) {
             float* c = &ppixelGroup->pData[BSShader_pCurrentPixelShader->colorSlotA];
@@ -5691,9 +5691,9 @@ bool BSImagespaceShaderSSLRRaytracing_SetupTechnique(void* pass)
         values[1] = static_cast<float>(BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager));
         const RenderCameraState* camera = BSShaderManager_spCamera;
         const float nearPlane = camera->nearPlane;
-        const float farPlane = camera->farPlane;
+        const float farDepth = camera->farPlane;
         values[2] = nearPlane;
-        values[3] = farPlane;
+        values[3] = farDepth;
     }
     const uint8_t colorScaleSlot = BSShader_pCurrentPixelShader->colorScaleSlot;
     if (colorScaleSlot != 0xff)

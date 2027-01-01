@@ -61,14 +61,14 @@ static inline NiPoint2 operator*(const NiPoint2 &point, float scale) {
 // src: PC_PDB_2019 0x141298ed0
 void LoadingMenu::AdjustPan(const NiPoint2 &arDelta) {
   Interface3D::Renderer *renderer = BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->GetRenderer();
-  NiPointer<NiNode> model = getEntry() && getEntry()->ready()
+  NiPointer<NiNode> pmodel = getEntry() && getEntry()->ready()
                                 ? NiPointer<NiNode>(getEntry()->Data)
                                 : NiPointer<NiNode>();
-  if (renderer && model) {
-    const NiPoint3 &position = model->m_kLocal.m_Translate;
+  if (renderer && pmodel) {
+    const NiPoint3 &position = pmodel->m_kLocal.m_Translate;
     NiPoint2 origin(position.x, position.z);
     NiPoint2 next =
-        NiPoint2(position.x, position.z) + (arDelta * model->m_kWorldBound.m_fRadius);
+        NiPoint2(position.x, position.z) + (arDelta * pmodel->m_kWorldBound.m_fRadius);
     if (CalcedPanMinima.x > next.x)
       next.x = CalcedPanMinima.x;
     if (CalcedPanMaxima.x < next.x)
@@ -80,7 +80,7 @@ void LoadingMenu::AdjustPan(const NiPoint2 &arDelta) {
     NiPoint2 move = next - origin;
     if (fabsf(move.x) > 0.0f || fabsf(move.y) > 0.0f) {
       NiPoint3 result = {position.x + move.x, position.y, position.z + move.y};
-      model->m_kLocal.m_Translate = result;
+      pmodel->m_kLocal.m_Translate = result;
       LastPanTime = LastAdvanceMovieTime;
     }
   }

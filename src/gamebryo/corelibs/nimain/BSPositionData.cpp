@@ -375,17 +375,17 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ap
                               unsigned aNumVertex, unsigned aNumIndices,
                               const VertexDescInfo &arVertexDesc, bool aHasSkinData) {
   const unsigned vertexWords = 6 * aNumVertex;
-  const unsigned totalWords = 6 * aNumVertex + aNumIndices;
-  const unsigned skinWords = 12 * aNumVertex;
-  BSPositionData *result = 0;
+  const unsigned uisize = 6 * aNumVertex + aNumIndices;
+  const unsigned uiskinsize = 12 * aNumVertex;
+  BSPositionData *ppd = 0;
   if (apVertexData && apIndexData) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPositionData), 0, false);
-    result = storage ? BSPositionData_ctor_uint(storage, totalWords + 2, skinWords) : 0;
+    ppd = storage ? BSPositionData_ctor_uint(storage, uisize + 2, uiskinsize) : 0;
 
-    unsigned short *data = result->pData;
+    unsigned short *data = ppd->pData;
     const unsigned stride = arVertexDesc.VertexSize;
     for (unsigned i = 0; i < aNumVertex; ++i) {
       const unsigned char *source = apVertexData + i * stride + arVertexDesc.PositionOffset;
@@ -393,25 +393,25 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ap
     }
     for (unsigned i = 0; i < aNumVertex; ++i) {
       unsigned short *dest = data + aNumVertex * 3u + 3u * i;
-      const unsigned char *normal = apVertexData + i * stride + arVertexDesc.NormalOffset;
+      const unsigned char *psrc = apVertexData + i * stride + arVertexDesc.NormalOffset;
       dest[0] = FloatToHalf(
-          normal[0] * (2.0f / 255.0f) - 1.0f);
+          psrc[0] * (2.0f / 255.0f) - 1.0f);
       dest[1] = FloatToHalf(
-          normal[1] * (2.0f / 255.0f) - 1.0f);
+          psrc[1] * (2.0f / 255.0f) - 1.0f);
       dest[2] = FloatToHalf(
-          normal[2] * (2.0f / 255.0f) - 1.0f);
+          psrc[2] * (2.0f / 255.0f) - 1.0f);
     }
     memcpy(data + vertexWords, apIndexData, sizeof(*apIndexData) * aNumIndices);
     if (aHasSkinData) {
-      const unsigned char *skin = apVertexData + arVertexDesc.SkinDataOffset;
-      SkinVertex *output = result->pSkinningData;
+      const unsigned char *pstart = apVertexData + arVertexDesc.SkinDataOffset;
+      SkinVertex *output = ppd->pSkinningData;
       for (unsigned i = 0; i < aNumVertex; ++i) {
-        const unsigned char *source = skin + i * stride;
+        const unsigned char *source = pstart + i * stride;
         memcpy(output + i, source, sizeof(*output));
       }
     }
   }
-  return result;
+  return ppd;
 }
 }   // namespace ns_BSPositionData_CreateFromVertexIndexData
 

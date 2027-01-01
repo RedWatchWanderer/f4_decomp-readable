@@ -601,9 +601,9 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                         fgoalDistance = fdistance;
                     } else {
                         NiPoint3 delta(intersection.Location - targetPathingLocation.Location);
-                        float fdistanceSq = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
-                        if (fdistanceSq > fminDistance * fminDistance) {
-                            fgoalDistance = sqrtf(fdistanceSq) - fActorSize;
+                        float fdistanceSquared = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
+                        if (fdistanceSquared > fminDistance * fminDistance) {
+                            fgoalDistance = sqrtf(fdistanceSquared) - fActorSize;
                             fgoalWidth = CombatTargetLocationSearch_CalculateActorWidth(fActorSize, fgoalDistance);
                             if (fgoalWidth > rAngle.fWidth)
                                 fgoalDistance = 0.0f;
@@ -865,13 +865,13 @@ public:
 bool CombatTargetMap::GetUnreservedAngle(unsigned int auiTargetID, BSPointerHandle<Actor> ahActor,
                                          float afAngle, CombatTargetLocationAngle& arAngle) const
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
-    bool available = true;
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    bool bresult = true;
     CombatTargetReservation* reservation;
     if (ReservationMap.GetAt(auiTargetID, reservation) && reservation)
-        available = reservation->GetUnreservedAngle(ahActor, afAngle, arAngle);
+        bresult = reservation->GetUnreservedAngle(ahActor, afAngle, arAngle);
     else
         arAngle = CombatTargetLocationAngle(afAngle, DEG_360_CombatTargetMap);
-    return available;
+    return bresult;
 }
 }   // namespace ns_CombatTargetMap_GetUnreservedAngle

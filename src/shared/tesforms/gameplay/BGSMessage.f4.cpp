@@ -153,21 +153,21 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
         BGSQuestInstanceText::ParseString(messageText, pOwnerQuest, pOwnerQuest->uiCurrentInstanceID);
 
     unsigned int doubleText = (messageText.GetLength() + 1) * 2;
-    unsigned int bufferSize = 4096;
-    if (doubleText > bufferSize)
-        bufferSize = doubleText;
-    MemoryManager::AutoScrapBuffer buf(bufferSize, 8);
-    memset(buf.pPtr, 0, bufferSize);
+    unsigned int bufSize = 4096;
+    if (doubleText > bufSize)
+        bufSize = doubleText;
+    MemoryManager::AutoScrapBuffer buf(bufSize, 8);
+    memset(buf.pPtr, 0, bufSize);
 
     char* text = messageText.pString;
     char* const buffer = static_cast<char*>(buf.pPtr);
-    char* output = buffer;
+    char* pcurrentTargetPos = buffer;
     if (text) {
         char* strcode = text;
         if (*strcode) {
-            char* const outputEnd = buffer + bufferSize - 1;
+            char* const outputEnd = buffer + bufSize - 1;
             do {
-                if (output >= outputEnd)
+                if (pcurrentTargetPos >= outputEnd)
                     break;
 
                 while (*strcode && *strcode != '[') {
@@ -176,12 +176,12 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
                     ++strcode;
                 }
 
-                unsigned int remaining = bufferSize - static_cast<unsigned int>(output - buffer);
+                unsigned int remaining = bufSize - static_cast<unsigned int>(pcurrentTargetPos - buffer);
                 unsigned int copyLength = static_cast<unsigned int>(strcode - text);
                 if (copyLength < remaining)
                     remaining = copyLength;
-                memcpy_s(output, remaining, text, remaining);
-                output += remaining;
+                memcpy_s(pcurrentTargetPos, remaining, text, remaining);
+                pcurrentTargetPos += remaining;
 
                 if (*strcode) {
                     char* eventStart = ++strcode;
@@ -200,8 +200,8 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
                     BSString strbutton;
                     if (!UIUtils::GetButtonHTMLFromUserEvent(event, strbutton, 0))
                         ++uiNumFailedConversions;
-                    strcpy_s(output, static_cast<size_t>(strbutton.GetLength()) + 1, strbutton.c_str());
-                    output += strbutton.GetLength();
+                    strcpy_s(pcurrentTargetPos, static_cast<size_t>(strbutton.GetLength()) + 1, strbutton.c_str());
+                    pcurrentTargetPos += strbutton.GetLength();
                 }
             } while (*strcode);
         }

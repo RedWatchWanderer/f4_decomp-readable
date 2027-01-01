@@ -96,17 +96,17 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
       hLipSynchAnim,  hCurrentSound,       CurrentSpeechMorphData,
       pEmotionalData, 54,                  fCurrentSpeechTime,
       fBlendInTimeAtStartOfLine_uValue_str,  fBlendOutTimeAtEndOfLine_uValue_str,       eSex};
-  BSFaceGenAnimationUtils::UpdateFromLipResult eResult =
+  BSFaceGenAnimationUtils::UpdateFromLipResult result =
       BSFaceGenAnimationUtils::UpdateChannelsFromLip(data, afDeltaTime, EmotionalIdleHandle);
   bool bChanged;
   float *pcspRaw = CurrentSpeechMorphData;
-  if (eResult == BSFaceGenAnimationUtils::Playing || BSAudioManager_QInstance().QSoundIgnoresLip()) {
+  if (result == BSFaceGenAnimationUtils::Playing || BSAudioManager_QInstance().QSoundIgnoresLip()) {
     fCurrentSpeechTime = data.fCurrentTime;
     bChanged = true;
   } else {
     bChanged = false;
   }
-  if (eResult == BSFaceGenAnimationUtils::Unavailable) {
+  if (result == BSFaceGenAnimationUtils::Unavailable) {
     if (ucLipSynchState == LIP_SYNC_STATE_ENDING) {
       float fDecay = fAllowedBlendLipMorphOutSpeedPerSecond_uValue_str * afDeltaTime;
       bool bAny = false;

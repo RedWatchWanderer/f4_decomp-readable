@@ -298,8 +298,8 @@ void AIProcess::LoadPackageFromExtraData(Actor* apMob)
 
         apMob->AddChangeFlagsForPackage(CurrentPackage.pPackage);
         int iindex = apMob->QExtraList()->GetPackageExtraIndex();
-        PACKAGE_PROCEDURE_TYPE eType = QProcedureType(CurrentPackage.pPackage);
-        if (eType != PACKAGE_PROCEDURE_TYPE_NONE && iindex >= Procedure::GetProcedureCount(eType))
+        PACKAGE_PROCEDURE_TYPE eprocType = QProcedureType(CurrentPackage.pPackage);
+        if (eprocType != PACKAGE_PROCEDURE_TYPE_NONE && iindex >= Procedure::GetProcedureCount(eprocType))
             iindex = 0;
         CurrentPackage.iCurrentProcedureIndex = iindex;
 

@@ -1003,9 +1003,9 @@ void BSTObjectArena_Clear_BSAnimationDBData(BSTObjectArena* arena, bool abFreeMe
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }

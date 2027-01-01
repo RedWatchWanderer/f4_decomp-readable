@@ -289,25 +289,25 @@ class ShadowMemoryContext {
 void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, const NiPoint3& aLightUp,
                                                const NiCamera* apWorldCamera) {
     ShadowMap& firstMap = *shadowMapData;
-    NiCamera* camera = firstMap.spCamera;
+    NiCamera* pcamera = firstMap.spCamera;
     firstMap.iShadowMap = BSGraphics_gRenderTargetManager.QShadowMapArrayDepthStencil();
     const NiAVObject* focus = pFocusObject;
-    NiFrustum kfrustum = camera->m_kViewFrustum;
-    const float radius = focus->worldBound.radius;
+    NiFrustum kfrustum = pcamera->m_kViewFrustum;
+    const float fradius = focus->worldBound.radius;
     // Fit an orthographic view to the focus sphere along the light direction.
-    const NiPoint3 eye = eyeFromBound(focus->worldBound.center, aLightDirection, radius);
-    camera->SetTranslate(eye);
+    const NiPoint3 eye = eyeFromBound(focus->worldBound.center, aLightDirection, fradius);
+    pcamera->SetTranslate(eye);
     const NiMatrix3 cameraRotation =
         buildRotation(aLightDirection, aLightUp, aLightDirection.Cross(aLightUp));
-    camera->SetRotate(cameraRotation);
-    kfrustum.m_fNear = radius * 0.1f;
-    kfrustum.m_fFar = radius * 2.2f;
-    kfrustum.m_fLeft = -radius;
-    kfrustum.m_fRight = radius;
-    kfrustum.m_fTop = radius;
-    kfrustum.m_fBottom = -radius;
+    pcamera->SetRotate(cameraRotation);
+    kfrustum.m_fNear = fradius * 0.1f;
+    kfrustum.m_fFar = fradius * 2.2f;
+    kfrustum.m_fLeft = -fradius;
+    kfrustum.m_fRight = fradius;
+    kfrustum.m_fTop = fradius;
+    kfrustum.m_fBottom = -fradius;
     kfrustum.m_bOrtho = true;
-    camera->SetViewFrustum(kfrustum);
+    pcamera->SetViewFrustum(kfrustum);
 
     // Select the shadow-map resolution from the distance to the world camera.
     const NiPoint3 delta = pFocusObject->world.m_Translate - apWorldCamera->world.m_Translate;
@@ -315,31 +315,31 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     float power = (4.0f * focusShadowMapDoubleEveryXUnit_uValue_str - distance) / focusShadowMapDoubleEveryXUnit_uValue_str;
     if (power < 0.0f)
         power = 0.0f;
-    const float pixels = 128.0f * powf(2.0f, power);
-    const unsigned int requested = static_cast<unsigned int>(pixels);
-    const unsigned int maximum = BSGraphics_gRenderTargetManager.pDepthStencilTargetDataA[shadowMapData->iShadowMap].uiHeight;
-    const unsigned int size = maximum < requested ? maximum : requested;
+    const float focusShadowSize = 128.0f * powf(2.0f, power);
+    const unsigned int requested = static_cast<unsigned int>(focusShadowSize);
+    const unsigned int uitargetHeight = BSGraphics_gRenderTargetManager.pDepthStencilTargetDataA[shadowMapData->iShadowMap].uiHeight;
+    const unsigned int size = uitargetHeight < requested ? uitargetHeight : requested;
     shadowMapData->kShadowMapRect[0] = 0;
     shadowMapData->kShadowMapRect[1] = size;
     shadowMapData->kShadowMapRect[3] = 0;
     shadowMapData->kShadowMapRect[2] = size;
-    const float fraction = pixels / maximum;
+    const float fraction = focusShadowSize / uitargetHeight;
     NiCamera::Port port(0, 0, 0, 0);
     port.m_right = fraction > 1.0f ? 1.0f : fraction;
     port.m_top = fraction > 1.0f ? 1.0f : fraction;
     shadowMapData->spCamera->m_kPort = port;
 
     NiUpdateData kupdata;
-    camera->Update(kupdata);
+    pcamera->Update(kupdata);
     SetShape(BOX, 0, 0, 0, 1, 1, 1);
     NiPoint3 center = aLightDirection * 2000.0f;
     center += focus->worldBound.center;
     box.center = center;
-    box.halfExtents.x = radius + 2000.0f;
-    box.halfExtents.y = radius;
-    box.halfExtents.z = radius;
+    box.halfExtents.x = fradius + 2000.0f;
+    box.halfExtents.y = fradius;
+    box.halfExtents.z = fradius;
     for (unsigned row = 0; row < 3; ++row)
-        copyRow(rotation.m_pEntry[row], camera->world.m_Rotate.m_pEntry[row]);
+        copyRow(rotation.m_pEntry[row], pcamera->world.m_Rotate.m_pEntry[row]);
 
     if (!shadowMapData->spAccumulator.m_pObject) {
         ShadowMemoryContext memory;

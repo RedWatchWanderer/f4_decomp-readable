@@ -257,11 +257,11 @@ HUDMarkerData::HUDMarkerData(
     bShowFloatingQuestMarker = abShowFloatingQuestMarker;
     bHostile = abHostile;
 
-    float fZOffset = arTargetREFR.GetTeleport()
+    float zCorrection = arTargetREFR.GetTeleport()
         ? fDoorMarkerDisplayHeight.uValue.f
         : fFloatQuestMarkerFloatHeight.uValue.f;
 
-    SetMarkerLocation(tMarkerLocation, arTargetREFR.GetDisplayLocation(), fZOffset);
+    SetMarkerLocation(tMarkerLocation, arTargetREFR.GetDisplayLocation(), zCorrection);
 
     NiPoint3 TargetDisplacementToPlayer =
         arTargetREFR.data.Location - pPlayer_2->data.Location;
@@ -283,11 +283,11 @@ HUDMarkerData::HUDMarkerData(
 
     if (eMarkerIconType != kMarkerIconQuestDoor) {
         float fZThreshold = fQuestMarkerZDiffThreshold.uValue.f;
-        bool bBelow = (TargetDisplacementToPlayer.z < -fZThreshold);
+        bool bBelowPlayer = (TargetDisplacementToPlayer.z < -fZThreshold);
         if (TargetDisplacementToPlayer.z > fZThreshold) {
             eRelativeMarkerHeight = kRelativeHeightAbove;
         }
-        if (!(TargetDisplacementToPlayer.z > fZThreshold) && bBelow) {
+        if (!(TargetDisplacementToPlayer.z > fZThreshold) && bBelowPlayer) {
             eRelativeMarkerHeight = kRelativeHeightBelow;
         }
     }
@@ -421,17 +421,17 @@ struct HUDMarkerData {
 float HUDMarkerData::CalculateLocationMarkerScale() const
 {
     float maxDist = HUDMarkerData_fMarkerRevealDistSqr;
-    float scale;
+    float markerScale;
     if (maxDist != 0.0f) {
         float dist = fDistanceToPlayerSqr;
         if (dist >= maxDist)
             dist = maxDist;
         float t = (dist - maxDist) / (0.0f - maxDist);
-        scale = (fMapMarkerMaxPercentSize_uValue_str - fMapMarkerMinPercentSize_uValue_str) * t + fMapMarkerMinPercentSize_uValue_str;
+        markerScale = (fMapMarkerMaxPercentSize_uValue_str - fMapMarkerMinPercentSize_uValue_str) * t + fMapMarkerMinPercentSize_uValue_str;
     } else {
-        scale = fMapMarkerMaxPercentSize_uValue_str;
+        markerScale = fMapMarkerMaxPercentSize_uValue_str;
     }
-    return 0.01f * fCompMarkerHeight_uValue_str * scale;
+    return 0.01f * fCompMarkerHeight_uValue_str * markerScale;
 }
 }   // namespace ns_HUDMarkerData_CalculateLocationMarkerScale
 

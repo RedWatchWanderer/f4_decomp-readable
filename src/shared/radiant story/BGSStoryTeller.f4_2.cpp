@@ -408,21 +408,21 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(
     BGSDialogueBranch* apBranch,
     BGSKeyword* apKeyword)
 {
-    BGSKeyword* pHelloKw = HelloTopicSubtypeKeyword_DO_pForm;
-    BGSKeyword* pGoodbyeKw = IdleSubtypeKeyword_DO_pForm;
+    BGSKeyword* phelloKeyword = HelloTopicSubtypeKeyword_DO_pForm;
+    BGSKeyword* pidleKeyword = IdleSubtypeKeyword_DO_pForm;
 
     GetRunningQuestTopicInfoFunctor dos(apBranch);
     dos.Matcher.hActor = apActor->GetHandle();
     dos.Matcher.hTarget = apTarget->GetHandle();
     dos.Matcher.pPrevTopic = apPrevTopic;
 
-    if (pHelloKw && apKeyword == pHelloKw)
+    if (phelloKeyword && apKeyword == phelloKeyword)
     {
         dos.Matcher.eSubtype = DIALOGUE_SUBTYPE_HELLO;
         dos.Matcher.eType = DIALOGUE_TYPE_MISC;
         dos.Matcher.pKeyword = 0;
     }
-    else if (pGoodbyeKw && apKeyword == pGoodbyeKw)
+    else if (pidleKeyword && apKeyword == pidleKeyword)
     {
         dos.Matcher.eSubtype = DST_MISC_IDLE;
         dos.Matcher.eType = DIALOGUE_TYPE_MISC;

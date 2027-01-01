@@ -142,16 +142,16 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
     bool blodBasedFootIKEnable = true;
     fInterpolationTimeOffsetA[0] -= dt;
     fInterpolationTimeOffsetA[1] -= dt;
-    short older = fInterpolationTimeOffsetA[1] > fInterpolationTimeOffsetA[0];
-    if (!arUpdateData.bForceUpdate && fInterpolationTimeOffsetA[older] >= 0 &&
-        fInterpolationTimeOffsetA[older ^ 1] > -FLT_MAX) {
+    short usnewerInterpPose = fInterpolationTimeOffsetA[1] > fInterpolationTimeOffsetA[0];
+    if (!arUpdateData.bForceUpdate && fInterpolationTimeOffsetA[usnewerInterpPose] >= 0 &&
+        fInterpolationTimeOffsetA[usnewerInterpPose ^ 1] > -FLT_MAX) {
         bUpdate = false;
         usNumBones = GetBoneLOD(arUpdateData.pOptionalEyePosition, arUpdateData.bVisible, blodBasedFootIKEnable, arUpdateData.usMinUpdateBones);
         bGenerate = false;
     } else {
         std::swap(pLastOutput, pOutput);
-        short usolderInterpPose = older;
-        older ^= 1;
+        short usolderInterpPose = usnewerInterpPose;
+        usnewerInterpPose ^= 1;
         bool interpolate = false;
         if (arUpdateData.pOptionalEyePosition && !arUpdateData.bForceUpdate && arUpdateData.bCanInterpolate &&
             !bControlsGamebryoAnimation && (!arUpdateData.bVisible || pLastOutput->HasPose())) {
@@ -166,12 +166,12 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
                 float interval = fAnimInterpMaxTimeS_uValue_str;
                 if (fdistSquared < fAnimInterpFarDistS_uValue_str * fAnimInterpFarDistS_uValue_str)
                     interval = fAnimInterpMinTimeS_uValue_str + (sqrtf(fdistSquared) - fAnimInterpNearDistS_uValue_str) / (fAnimInterpFarDistS_uValue_str - fAnimInterpNearDistS_uValue_str) * (interval - fAnimInterpMinTimeS_uValue_str);
-                float eventTime = BShkbUtils_GetTimeUntilEvent(*sphkbBehaviorGraph);
-                if (eventTime <= interval)
-                    interval = eventTime - dt * 0.5f;
+                float ftimeUntilEvent = BShkbUtils_GetTimeUntilEvent(*sphkbBehaviorGraph);
+                if (ftimeUntilEvent <= interval)
+                    interval = ftimeUntilEvent - dt * 0.5f;
                 float next = fInterpolationTimeOffsetA[usolderInterpPose] + interval;
                 if (next > dt * (1.0f + fAnimInterpSlopS_uValue_str)) {
-                    fInterpolationTimeOffsetA[older] = next;
+                    fInterpolationTimeOffsetA[usnewerInterpPose] = next;
                     dt = interval;
                     interpolate = true;
                 }

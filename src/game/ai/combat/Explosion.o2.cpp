@@ -237,13 +237,13 @@ uint32_t BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add(SmallPointerAr
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add
 
@@ -331,15 +331,15 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t aiIndex, const ExplodedLimb* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex,
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex,
                                   sizeof(ExplodedLimb));
-    if (inserted) {
+    if (bres) {
         ExplodedLimb* slot = &static_cast<ExplodedLimb*>(array->allocator.data)[aiIndex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert
 

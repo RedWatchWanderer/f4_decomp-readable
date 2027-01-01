@@ -142,14 +142,14 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             CallbackArray arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
-                Callback* callback = &arrayCopy.data()[i];
-                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatPathStateChangeEvent(this, callback)) {
-                    callback->pFunction(callback, arEvent);
+                Callback* delegate = &arrayCopy.data()[i];
+                if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatPathStateChangeEvent(this, delegate)) {
+                    delegate->pFunction(delegate, arEvent);
                     called = true;
                 }
             }

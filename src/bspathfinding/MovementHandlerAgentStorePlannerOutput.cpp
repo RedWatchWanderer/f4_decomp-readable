@@ -451,12 +451,12 @@ struct Output
 
 void Output::MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream)
 {
-    struct V3 { float x, y, z; } v; float w;
+    struct V3 { float x, y, z; } v; float fspeed;
     stream->DoRead(&v.x);
     stream->DoRead(&v.y);
     stream->DoRead(&v.z);
-    stream->DoRead(&w);
-    State_Translation_EulerAngles_x = v.x; State_Translation_EulerAngles_y = v.y; State_Translation_EulerAngles_z = v.z; State_Translation_fSpeed = w;
+    stream->DoRead(&fspeed);
+    State_Translation_EulerAngles_x = v.x; State_Translation_EulerAngles_y = v.y; State_Translation_EulerAngles_z = v.z; State_Translation_fSpeed = fspeed;
     stream->DoRead(&e);
     stream->DoRead(&State_Angle_y);
     stream->DoRead(&State_Angle_z);

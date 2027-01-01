@@ -236,10 +236,10 @@ void SetupDepthPass() {
     }
     for (unsigned i = 0; i < 8; i++)
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, i, -1, BSGraphics::SRTM_NO_CLEAR);
-    unsigned shift = NVGodrays_quality_settings->bufferSize;
-    unsigned w = BSGraphics_gState_uiBackBufferWidth >> shift;
-    unsigned h = BSGraphics_gState_uiBackBufferHeight >> shift;
-    BSGraphics_Renderer_UpdateViewPort(&BSGraphics_gRenderer, &CurrentPassState(), w, h, false);
+    unsigned godrays_downsample_steps = NVGodrays_quality_settings->bufferSize;
+    unsigned godrays_buffer_width = BSGraphics_gState_uiBackBufferWidth >> godrays_downsample_steps;
+    unsigned godrays_buffer_height = BSGraphics_gState_uiBackBufferHeight >> godrays_downsample_steps;
+    BSGraphics_Renderer_UpdateViewPort(&BSGraphics_gRenderer, &CurrentPassState(), godrays_buffer_width, godrays_buffer_height, false);
 }
 }
 }   // namespace ns_NVGodrays_SetupDepthPass
@@ -481,7 +481,7 @@ struct PostprocessSettings {
 };
 // src: PC_PDB_2019 0x14287a480
 void ApplyLighting(NiCamera *apViewerCam, PostprocessSettings *apPost, NiColor *apFogLight) {
-  ID3D11DeviceContext *context = BSGraphics_pContext;
+  ID3D11DeviceContext *renderCtx = BSGraphics_pContext;
   GFSDK_GodraysLib_PostProcessDesc postprocessDesc;
   postprocessDesc.vHazeIntensity = apPost->fIntensity;
   if (apFogLight) {
@@ -505,10 +505,10 @@ void ApplyLighting(NiCamera *apViewerCam, PostprocessSettings *apPost, NiColor *
   XMMATRIX view = XMMatrixMultiply(XMMatrixTranslation(-viewer_origin.x, -viewer_origin.y, -viewer_origin.z),
                                    viewer_view);
   XMStoreFloat4x4(&postprocessDesc.mUnjitteredViewProj, XMMatrixMultiply(view, viewer_proj));
-  unsigned sceneTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, 1);
+  unsigned viewerSceneIdx = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, 1);
   unsigned depthTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1);
-  GFSDK_GodraysLib_ApplyLighting(NVGodrays_godrays_ctx, context,
-                                 BSGraphics_gRenderer.Data.pRenderTargetsA[sceneTarget].pRTView,
+  GFSDK_GodraysLib_ApplyLighting(NVGodrays_godrays_ctx, renderCtx,
+                                 BSGraphics_gRenderer.Data.pRenderTargetsA[viewerSceneIdx].pRTView,
                                  BSGraphics_gRenderer.Data.pDepthStencilTargetsA[depthTarget].pSRViewDepth,
                                  &postprocessDesc, NVGodrays_quality_settings->upsample, 1.0f, 0);
   for (unsigned i = 0, mask = 1; i < 8; ++i, mask = _rotl(mask, 1)) {

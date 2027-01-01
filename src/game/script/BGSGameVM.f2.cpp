@@ -115,11 +115,11 @@ void GameVM::Update(float dt) {
     }
     if (pImpl) {
         int64_t remCycles = (maxCycles + startTime) - BSPrecisionTimer::GetTimer();
-        float rem = static_cast<float>(remCycles) * BSPrecisionTimer_fFrequencyMSRecip * 0.9f;
-        if (rem <= 0.1f) {
-            rem = 0.1f;
+        float fremainingTime = static_cast<float>(remCycles) * BSPrecisionTimer_fFrequencyMSRecip * 0.9f;
+        if (fremainingTime <= 0.1f) {
+            fremainingTime = 0.1f;
         }
-        pImpl->Update(rem);
+        pImpl->Update(fremainingTime);
     }
     if (!bisFrozen) {
         GameScript_HandlePolicy_UpdatePersistence(kHandlePolicy);

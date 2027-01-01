@@ -197,16 +197,16 @@ void SummonCreatureEffect::Start()
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(92), false, 0, 0);
     if (pTarget)
     {
-        Actor* sptarget = MagicTarget_GetTargetAsActor(pTarget);
-        if (sptarget)
+        Actor* pownerActor = MagicTarget_GetTargetAsActor(pTarget);
+        if (pownerActor)
         {
             bool bfound = false;
-            ActorState* pstate = sptarget;
+            ActorState* pstate = pownerActor;
             unsigned int uiState = pstate->nFlyState;
-            if (!(uiState == 0 || uiState == 5) || sptarget->nFlyState == 5)
+            if (!(uiState == 0 || uiState == 5) || pownerActor->nFlyState == 5)
             {
                 NiPointer<Actor> spcombatTarget;
-                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(sptarget->hCurrentCombatTarget), spcombatTarget);
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(pownerActor->hCurrentCombatTarget), spcombatTarget);
                 if (spcombatTarget)
                     bfound = GetBestSummonLocation(spcombatTarget, AppearLocation);
             }
@@ -215,28 +215,28 @@ void SummonCreatureEffect::Start()
                 NiPoint3& rlocation = AppearLocation;
                 if (rlocation.x == NiPoint3_ZERO.x && rlocation.y == NiPoint3_ZERO.y && rlocation.z == NiPoint3_ZERO.z)
                 {
-                    if (!GetBestSummonLocation(sptarget, rlocation))
-                        rlocation = sptarget->data.Location;
+                    if (!GetBestSummonLocation(pownerActor, rlocation))
+                        rlocation = pownerActor->data.Location;
                 }
                 else
                 {
-                    NiPoint3 kOffset = rlocation - sptarget->data.Location;
-                    float fdistSq = kOffset.x * kOffset.x + kOffset.y * kOffset.y + kOffset.z * kOffset.z;
+                    NiPoint3 kOffset = rlocation - pownerActor->data.Location;
+                    float fsqrDistCreatureToOwner = kOffset.x * kOffset.x + kOffset.y * kOffset.y + kOffset.z * kOffset.z;
                     float fthreshold = fSummonDistanceCheckThreshold.uValue.f;
-                    if (fdistSq < fthreshold * fthreshold)
+                    if (fsqrDistCreatureToOwner < fthreshold * fthreshold)
                     {
                         NiPoint3 defaultLocation;
-                        if (GetBestSummonLocation(sptarget, defaultLocation))
+                        if (GetBestSummonLocation(pownerActor, defaultLocation))
                         {
-                            NiPoint3 kDefaultOffset = defaultLocation - sptarget->data.Location;
+                            NiPoint3 kDefaultOffset = defaultLocation - pownerActor->data.Location;
                             float fdefaultSq = kDefaultOffset.x * kDefaultOffset.x + kDefaultOffset.y * kDefaultOffset.y + kDefaultOffset.z * kDefaultOffset.z;
-                            if (fdefaultSq > fdistSq)
+                            if (fdefaultSq > fsqrDistCreatureToOwner)
                                 rlocation = defaultLocation;
                         }
                     }
                 }
             }
-            AppearRotation = sptarget->data.Angle;
+            AppearRotation = pownerActor->data.Angle;
             void* pMemory = MemoryManager::Instance().Allocate(sizeof(SummonPlacementEffect), 0, false);
             spSummonVisual = pMemory ? new (pMemory) SummonPlacementEffect(AppearLocation, kController) : 0;
             if (spSummonVisual)

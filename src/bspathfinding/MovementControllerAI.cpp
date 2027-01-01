@@ -864,11 +864,11 @@ uint32_t BSTArray_Add_MovementArbiter(ArbiterArray* self, MovementArbiter* aP0)
     functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &self->allocator;
     uint32_t uiAllocSize = self->allocator.uiAllocSize;
-    uint32_t result = self->base.AddUninitialized(
+    uint32_t iindex = self->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), uiAllocSize, 8);
-    if (result != 0xFFFFFFFF)
+    if (iindex != 0xFFFFFFFF)
     {
-        MovementArbiter** dest = &self->allocator.pBuffer[result];
+        MovementArbiter** dest = &self->allocator.pBuffer[iindex];
         if (dest != nullptr)
         {
             *dest = aP0;
@@ -876,7 +876,7 @@ uint32_t BSTArray_Add_MovementArbiter(ArbiterArray* self, MovementArbiter* aP0)
                 _InterlockedIncrement(&aP0->uiRefCount);
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_MovementArbiter
 
@@ -1123,9 +1123,9 @@ struct EntryArray {
 void EntryArray::BSTArray_ConstructItems_IMovementInterface(uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0, void* aP1)
 {
     Entry* base = (flags & 0x80000000) ? (Entry*)inlineData : heapData;
-    Entry* p = base + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++p)
-        new (p) Entry(aP0, aP1);
+    Entry* ploc = base + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Entry(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementInterface
 
@@ -1195,16 +1195,16 @@ uint32_t Find_MovementControllerAI(TaggedPointerArray* arArray, void* arValue, u
     uint32_t isize = arArray->base.size;
     uint32_t iretIndex = UINT32_MAX;
 
-    for (uint32_t index = aiStartIndex; index < isize && iretIndex == UINT32_MAX; ++index)
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == UINT32_MAX; ++i)
     {
         uintptr_t* slots;
         if (arArray->flags & 0x80000000)
             slots = arArray->inlineItems;
         else
             slots = arArray->heapItems;
-        void* item = reinterpret_cast<void*>(slots[index] & ~static_cast<uintptr_t>(1));
+        void* item = reinterpret_cast<void*>(slots[i] & ~static_cast<uintptr_t>(1));
         if (arFunctor(item, arValue))
-            iretIndex = index;
+            iretIndex = i;
     }
 
     return iretIndex;
@@ -3444,11 +3444,11 @@ uint32_t BSTTupleUintUintArrayScrap::Add(const BSTTuple_unsigned_int_unsigned_in
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_unsigned_int));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_unsigned_int_unsigned_int*>(data)[index]) BSTTuple_unsigned_int_unsigned_int(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_unsigned_int));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTuple_unsigned_int_unsigned_int*>(data)[iindex]) BSTTuple_unsigned_int_unsigned_int(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_Add
 
@@ -3505,10 +3505,10 @@ uint32_t BSTArray_Add_MovementControllerAI_ActiveAgentSmartPtr(BSTArray* array, 
 {
     uint32_t capacity = array->capacityAndMode & 0x7fffffffu;
     AllocationPolicy policy = { BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, array };
-    const uint32_t index = BSTArrayBase_AddUninitialized(&array->size, &policy, capacity, sizeof(ActiveAgentSmartPtr));
-    if (index != uint32_t(-1))
-        new (array->Data() + index) ActiveAgentSmartPtr(aValue);
-    return index;
+    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->size, &policy, capacity, sizeof(ActiveAgentSmartPtr));
+    if (iindex != uint32_t(-1))
+        new (array->Data() + iindex) ActiveAgentSmartPtr(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_MovementControllerAI_ActiveAgentSmartPtr
 
@@ -3554,11 +3554,11 @@ struct TaggedPointerList {
 // Appends a copy of pointer; returns its index.
 uint32_t TaggedPointerList::BSTArray_Add_ActiveArbiterSmartPtr(const ActiveArbiterSmartPtr* aValue) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(ActiveArbiterSmartPtr));
-    if (index != 0xffffffff) {
-        new (&static_cast<ActiveArbiterSmartPtr*>(allocator.GetData())[index]) ActiveArbiterSmartPtr(*aValue);
+    uint32_t iindex = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(ActiveArbiterSmartPtr));
+    if (iindex != 0xffffffff) {
+        new (&static_cast<ActiveArbiterSmartPtr*>(allocator.GetData())[iindex]) ActiveArbiterSmartPtr(*aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_MovementControllerAI_ActiveArbiterSmartPtr
 
@@ -3999,9 +3999,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -4077,9 +4077,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }

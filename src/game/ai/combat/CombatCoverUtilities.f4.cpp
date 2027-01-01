@@ -708,12 +708,12 @@ extern const uint8_t BSNavmeshCoverEdgeBase_HEIGHT_MASK;
 // src: PC_PDB_2019 0x14100d6d0
 unsigned char CombatCoverUtilities::GetCoverHeight(const CombatCoverEdge& arCoverEdge, float afOffset)
 {
-    unsigned char ucHeight = 0;
+    unsigned char ucheight = 0;
     uint16_t uscoverIndex = GetCoverIndex(arCoverEdge, afOffset);
     BSTSmartPointer<BSNavmesh> spnavmesh;
     if (uscoverIndex != 0xFFFF && arCoverEdge.hEdge.pNavmeshInfo && arCoverEdge.hEdge.pNavmeshInfo->GetNavMesh(spnavmesh))
-        ucHeight = spnavmesh->QCoverEdge(uscoverIndex).ucData & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
-    return ucHeight;
+        ucheight = spnavmesh->QCoverEdge(uscoverIndex).ucData & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
+    return ucheight;
 }
 }   // namespace ns_CombatCoverUtilities_GetCoverHeight
 
@@ -802,8 +802,8 @@ void CombatCoverUtilities::GetConnectedCoverHeight(const CombatCoverEdge& arStar
         GetCoverHeight(arStartCoverEdge, firstOffset, secondOffset, arucMinHeight, arucMaxHeight);
     } else if (arStartCoverEdge.hEdge.pNavMeshInfo->GetNavMesh(spnavmesh)) {
         unsigned short startIndex = GetCoverIndex(arStartCoverEdge, afStartOffset);
-        unsigned short endIndex = GetCoverIndex(arEndCoverEdge, afEndOffset);
-        BSNavmeshCoverUtilities::GetConnectedCoverHeight(spnavmesh.pPtr, startIndex, endIndex, auiDirection,
+        unsigned short usendCoverIndex = GetCoverIndex(arEndCoverEdge, afEndOffset);
+        BSNavmeshCoverUtilities::GetConnectedCoverHeight(spnavmesh.pPtr, startIndex, usendCoverIndex, auiDirection,
                                                          arucMinHeight, arucMaxHeight);
     }
 }
@@ -1214,12 +1214,12 @@ void CombatMantlePathController::Update(CombatPath* apPath)
         for (uint32_t i = 0; i < CollisionQueryArray.size; ++i) {
             if (CollisionQueryArray[i].second < 0.0f) {
                 bhkCollisionQueryResult result;
-                bhkCollisionQuery::ResultsState eState = bhkCollisionQuery::GetResults(CollisionQueryArray[i].first, result, 0);
+                bhkCollisionQuery::ResultsState estate = bhkCollisionQuery::GetResults(CollisionQueryArray[i].first, result, 0);
                 float fHeight;
-                if (eState == bhkCollisionQuery::RS_DONE && result.GetHitCount()) {
+                if (estate == bhkCollisionQuery::RS_DONE && result.GetHitCount()) {
                     float fValue = fCombatCoverMantleCollisionQueryHeight.uValue.f - fCombatCoverMantleCollisionQueryDistance.uValue.f * result.pCollisionResultA->m_fraction;
                     fHeight = fValue > 0.0f ? fValue : 0.0f;
-                } else if (eState == bhkCollisionQuery::RS_FAILED) {
+                } else if (estate == bhkCollisionQuery::RS_FAILED) {
                     fHeight = -1.0f;
                 } else {
                     fHeight = 0.0f;
@@ -1444,9 +1444,9 @@ struct OpenPathDoorsLambda
 BSContainer::ForEachResult OpenPathDoorsLambda::operator()(const BSTSmartPointer<PathingDoor>& arspDoor) const
 {
     NiPointer<TESObjectREFR> spdoor = GetReference(arspDoor->QDoor());
-    BGSOpenCloseForm::OPEN_STATE eState = BGSOpenCloseForm::GetOpenState(spdoor);
-    bresult = eState == BGSOpenCloseForm::OPEN_STATE_CLOSED ? spdoor->ActivateRef(apActor, 0, 1, false, false, false)
-                                                         : eState != BGSOpenCloseForm::OPEN_STATE_CLOSING;
+    BGSOpenCloseForm::OPEN_STATE estate = BGSOpenCloseForm::GetOpenState(spdoor);
+    bresult = estate == BGSOpenCloseForm::OPEN_STATE_CLOSED ? spdoor->ActivateRef(apActor, 0, 1, false, false, false)
+                                                         : estate != BGSOpenCloseForm::OPEN_STATE_CLOSING;
     return bresult ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_48f9435a_operator_call
@@ -1978,15 +1978,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindCover(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindCover
 
@@ -3733,10 +3733,10 @@ bool CombatCoverActorUtilities::CalculateMantleLocation(Actor* apActor, BSPathin
             {
                 ucminCoverHeight = 0;
                 ucmaxCoverHeight = 0;
-                float fHalfWidth = Actor_GetWidth(apActor) * 0.5f;
+                float fhalfActorWidth = Actor_GetWidth(apActor) * 0.5f;
                 const CombatCoverEdge& rEdge = spcurrentCoverLocation->Edge;
                 float fOffset = (apActor->Location - rEdge.StartPos).Dot(rEdge.EdgeVector);
-                if (rEdge.GetCoverHeight(fOffset - fHalfWidth, fOffset + fHalfWidth, ucminCoverHeight, ucmaxCoverHeight)
+                if (rEdge.GetCoverHeight(fOffset - fhalfActorWidth, fOffset + fhalfActorWidth, ucminCoverHeight, ucmaxCoverHeight)
                     && ucminCoverHeight == ucmaxCoverHeight && ucminCoverHeight <= 0x50)
                 {
                     float fHeading = rEdge.GetHeading();

@@ -2026,9 +2026,9 @@ bool Script::PerformActionFunction(const SCRIPT_PARAMETER *apParameters,
   if (paction) {
     TESActionData actionData(ActionInput::Normal, apRefObject, paction, 0,
                              ActionInput::Data(uidata));
-    Actor *pActor = apRefObject ? AsActor(apRefObject) : 0;
-    if (pActor &&
-        BGSAnimationSystemUtils::RunActionOnActor(*pActor, actionData, false)) {
+    Actor *pactor = apRefObject ? AsActor(apRefObject) : 0;
+    if (pactor &&
+        BGSAnimationSystemUtils::RunActionOnActor(*pactor, actionData, false)) {
       const char *pEvent = actionData.AnimEvent.QString();
       GetConsole()->PrintLine("Action '%s' succeeded with event '%s'",
                               paction->GetFormEditorID(), pEvent);
@@ -2359,9 +2359,9 @@ bool Cmd_StartPapyrusScriptProfile_Execute(const SCRIPT_PARAMETER* apParameters,
     memset(pscriptName, 0, sizeof(pscriptName));
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pscriptName))
         return false;
-    ScriptProfiler* profiler = BSTSingletonSDMBase_pinstanceS_GameVM->GameVM_GetProfiler();
-    if (profiler)
-        profiler->GameScript_Profiler_RegisterScriptForProfile(BSFixedString(pscriptName));
+    ScriptProfiler* pprofiler = BSTSingletonSDMBase_pinstanceS_GameVM->GameVM_GetProfiler();
+    if (pprofiler)
+        pprofiler->GameScript_Profiler_RegisterScriptForProfile(BSFixedString(pscriptName));
     else
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Papyrus profiling is disabled - profile request ignored");
     return true;
@@ -2419,7 +2419,7 @@ namespace
 // src: PC_PDB_2019 0x1405335a0
 bool CalculateAliasFromString(const char* const apString, const Script* const apScript, const ScriptLocals* const apScriptLocals, BGSBaseAlias*& arpOutAlias)
 {
-    TESQuest* pquestForm = Console_pScopeQuest;
+    TESQuest* paliasQuest = Console_pScopeQuest;
     bool bFound = false;
     BSFixedString questName;
     BSFixedString aliasName;
@@ -2440,13 +2440,13 @@ bool CalculateAliasFromString(const char* const apString, const Script* const ap
     {
         TESForm* pForm = 0;
         if (CalculateFormFromString(questName.QString(), apScript, apScriptLocals, pForm) && pForm && pForm->cFormType == QUST_ID)   // a quest
-            pquestForm = static_cast<TESQuest*>(pForm);
+            paliasQuest = static_cast<TESQuest*>(pForm);
         else
-            pquestForm = 0;
+            paliasQuest = 0;
     }
-    if (pquestForm)
+    if (paliasQuest)
     {
-        arpOutAlias = pquestForm->GetAlias(aliasName);
+        arpOutAlias = paliasQuest->GetAlias(aliasName);
         bFound = arpOutAlias != 0;
     }
     return bFound;
@@ -4417,12 +4417,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_309542c3(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_4015a807(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_4015a807(pcontainer, &pair);
         }
     }
 }
@@ -4855,9 +4855,9 @@ public:
 template <>
 void ProcessLists::ForHighProcessArray<ClearDetectionStatesFunctor>(ClearDetectionStatesFunctor&) const
 {
-    for (unsigned int i = 0; i < HighActorHandleArray.size; ++i)
+    for (unsigned int j = 0; j < HighActorHandleArray.size; ++j)
     {
-        BSPointerHandle<Actor> hActor = HighActorHandleArray[i];
+        BSPointerHandle<Actor> hActor = HighActorHandleArray[j];
         NiPointer<Actor> spActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spActor);
         if (spActor)
@@ -5072,8 +5072,8 @@ public:
 SetPapyrusVarFunctor::SetPapyrusVarFunctor(const BSTSmartPointer_BSScript_IVirtualMachine& apVM, char* apName, const char* apValue)
     : pvm(apVM), pValue(apValue) {
     if (apName) {
-        char* suffix = strstr(apName, "_var");
-        if (suffix) *suffix = 0;
+        char* pundervar = strstr(apName, "_var");
+        if (pundervar) *pundervar = 0;
     }
     strVar = BSFixedString(apName);
 }
@@ -5678,8 +5678,8 @@ public:
 		base->size = 0;
 		unsigned int requested = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
 		BSTArrayAllocatorFunctor<A> functor(this);
-		bool reserved = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
-		if (reserved && aiInitialSize != 0)
+		bool bres = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
+		if (bres && aiInitialSize != 0)
 		{
 			T* items = reinterpret_cast<T*>(data);
 			for (unsigned int i = 0; i < aiInitialSize; ++i)
@@ -5688,7 +5688,7 @@ public:
 			}
 			base->size = aiInitialSize;
 		}
-		return reserved;
+		return bres;
 	}
 };
 

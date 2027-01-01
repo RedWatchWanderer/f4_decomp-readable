@@ -356,11 +356,11 @@ void BGSTypedKeywordValueArray<4>::LoadData(TESFile* apFile, TESForm* apOwner) {
     if (uiSize) {
         pArray = new BGSTypedKeywordValue_4[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
-        apFile->GetChunkData(pIDs, uiSize * 4);
+        uint32_t* pbuff = static_cast<uint32_t*>(buff.pPtr);
+        apFile->GetChunkData(pbuff, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
             BGSTypedKeywordValue_4* pDst = &pArray[i];
-            BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
+            BGSKeyword* pKw = ResolveKeyword(pbuff[i], apOwner);
             if (pKw) {
                 pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::InstantiationFilter));
             }
@@ -444,11 +444,11 @@ void BGSTypedKeywordValueArray<5>::LoadData(TESFile* apFile, TESForm* apOwner) {
     if (uiSize) {
         pArray = new BGSTypedKeywordValue_5[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
-        apFile->GetChunkData(pIDs, uiSize * 4);
+        uint32_t* pbuff = static_cast<uint32_t*>(buff.pPtr);
+        apFile->GetChunkData(pbuff, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
             BGSTypedKeywordValue_5* pDst = &pArray[i];
-            BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
+            BGSKeyword* pKw = ResolveKeyword(pbuff[i], apOwner);
             if (pKw) {
                 pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::ModAssociation));
             }

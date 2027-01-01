@@ -243,16 +243,16 @@ void PipboyQuestData::Populate(bool)
     for (BSTArrayIterator<BGSInstancedQuestObjective> it = pPlayer_2->listObjectives.begin(); it != pPlayer_2->listObjectives.end(); ++it)  // Q14: the walk over the player's objectives, kept for the bytes (the PDB lists no such local); 472 B with the iterator, 494 B as an indexed walk
     {
         BGSInstancedQuestObjective objInst = *it;
-        TESQuest* pQuest = objInst.pObjective->pOwnerQuest;  // Q14: the objective's owner quest, kept for the bytes (the PDB lists no such local); 472 B with it, 476 B reading it through the objective at each use
+        TESQuest* pcurrQuest = objInst.pObjective->pOwnerQuest;  // Q14: the objective's owner quest, kept for the bytes (the PDB lists no such local); 472 B with it, 476 B reading it through the objective at each use
         if (QuestMenuUtils::IsValidForJournal(objInst))
         {
-            if (pQuest && pQuest->data_ucQuestType == QTYPE_MISCELLANEOUS)
+            if (pcurrQuest && pcurrQuest->data_ucQuestType == QTYPE_MISCELLANEOUS)
             {
                 bHasMisc = true;
             }
             else
             {
-                const BSTTuple<TESQuest*, uint32_t> kInstance = { pQuest, objInst.uiInstanceID };  // Q14: the quest and instance being checked for a repeat, kept for the bytes (the PDB lists no such local); 472 B with it, 509 B with a temporary at each use
+                const BSTTuple<TESQuest*, uint32_t> kInstance = { pcurrQuest, objInst.uiInstanceID };  // Q14: the quest and instance being checked for a repeat, kept for the bytes (the PDB lists no such local); 472 B with it, 509 B with a temporary at each use
                 if (questInfoArray.Find(kInstance) == (uint32_t)-1)
                 {
                     GenerateStandardQuest(&objInst);
@@ -388,9 +388,9 @@ PipboyQuestData::ProcessEvent(const TESQuestEvent::Event &arEvent,
                               BSTEventSource<TESQuestEvent::Event> *) {
   PipboyDataGroup_LockDataGroup(this);
   if (arEvent.ChangeType == ::TESQuestEvent::UpdateMiscQuestVisibility) {
-    PipboyObject *quest = GetQuest(PipboyQuestData_MiscQuestKeySC);
-    if (quest) {
-      PipboyPrimitive *active = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(quest, PipboyQuestData_ActiveKeySC);
+    PipboyObject *pmiscQuestContainer = GetQuest(PipboyQuestData_MiscQuestKeySC);
+    if (pmiscQuestContainer) {
+      PipboyPrimitive *active = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(pmiscQuestContainer, PipboyQuestData_ActiveKeySC);
       if (active->active != true) {
         active->active = true;
         active->methods->MarkChanged(active);
@@ -399,9 +399,9 @@ PipboyQuestData::ProcessEvent(const TESQuestEvent::Event &arEvent,
   } else {
     BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 updatedObjects;
     if (arEvent.pQuest && arEvent.pQuest->data_ucQuestType == 6) {
-      PipboyObject *quest = GetQuest(PipboyQuestData_MiscQuestKeySC);
-      if (quest) {
-        PipboyArray *items = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(quest, PipboyQuestData_ObjectiveArrayKeySC);
+      PipboyObject *pmiscQuestContainer = GetQuest(PipboyQuestData_MiscQuestKeySC);
+      if (pmiscQuestContainer) {
+        PipboyArray *items = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(pmiscQuestContainer, PipboyQuestData_ObjectiveArrayKeySC);
         if (items)
           for (unsigned i = 0; i < PipboyArray_GetSize(items); ++i) {
             PipboyObject *item = items->Elements_pBuffer[i];
@@ -1077,10 +1077,10 @@ private:
 // src: PC_PDB_2019 0x140c36de0
 void PipboyQuestData::RemoveQuest(const BGSInstancedQuestObjective* apQuestObjective)
 {
-    const TESQuest* pQuest = apQuestObjective->pObjective->pOwnerQuest;
+    const TESQuest* pcurrQuest = apQuestObjective->pObjective->pOwnerQuest;
     // Miscellaneous objectives share a Pip-Boy quest entry.
-    const bool bMisc = pQuest && pQuest->data.ucQuestType == 6;
-    const unsigned int uiQuestID = bMisc ? 0 : pQuest->GetFormID();
+    const bool bMisc = pcurrQuest && pcurrQuest->data.ucQuestType == 6;
+    const unsigned int uiQuestID = bMisc ? 0 : pcurrQuest->GetFormID();
     const unsigned int uiInstanceID = bMisc ? 0 : apQuestObjective->uiInstanceID;
     for (unsigned int i = 0; i < rQuestArray.GetSize(); ++i) {
         PipboyObject* pEntry = static_cast<PipboyObject*>(static_cast<PipboyValue**>(rQuestArray.Elements.data)[i]);
@@ -1332,35 +1332,35 @@ void PipboyQuestData::AddObjectiveToQuest(
   ObjectiveArray *objectives = 0;
   QuestKey key(Key(&arQuestObjective));
   ObjectivesByQuest.Get(key, objectives);
-  BGSQuestObjective *objective = arQuestObjective.pObjective;
-  unsigned insertIndex = objectives->size;
-  TESQuest *quest = objective->pOwnerQuest;
+  BGSQuestObjective *paddedObjective = arQuestObjective.pObjective;
+  unsigned uiinsertionIndex = objectives->size;
+  TESQuest *quest = paddedObjective->pOwnerQuest;
   ObjectiveArena addedObjectiveOrBlock;
   quest->GetObjectiveORBlock(addedObjectiveOrBlock,
                              arQuestObjective.pObjective);
   for (unsigned i = 0; i < objectives->size; ++i) {
-    BGSQuestObjective *current = (*objectives)[i].pObjective;
-    if (IsInSameORBlock(addedObjectiveOrBlock, current, objective)) {
-      if (objective->usIndex <= current->usIndex) {
-        insertIndex = i;
+    BGSQuestObjective *pcurrentObjective = (*objectives)[i].pObjective;
+    if (IsInSameORBlock(addedObjectiveOrBlock, pcurrentObjective, paddedObjective)) {
+      if (paddedObjective->usIndex <= pcurrentObjective->usIndex) {
+        uiinsertionIndex = i;
         break;
       }
-      insertIndex = i + 1;
+      uiinsertionIndex = i + 1;
     }
   }
   void *storage = MemoryManager::Instance().Allocate(sizeof(PipboyObject), 0, false);
   PipboyObject *objectiveData =
       storage ? new (storage) PipboyObject(apObjectiveDataArray) : 0;
-  apObjectiveDataArray->InsertElement(objectiveData, insertIndex);
-  objectives->Insert(insertIndex, arQuestObjective);
+  apObjectiveDataArray->InsertElement(objectiveData, uiinsertionIndex);
+  objectives->Insert(uiinsertionIndex, arQuestObjective);
   bool isOrObjective = false;
-  if (insertIndex != 0)
+  if (uiinsertionIndex != 0)
     isOrObjective = addedObjectiveOrBlock.IsInArray(
-        (*objectives)[insertIndex - 1].pObjective);
+        (*objectives)[uiinsertionIndex - 1].pObjective);
   SetObjectiveToPipboyData(arQuestObjective, *objectiveData, isOrObjective);
-  if (!isOrObjective && insertIndex != objectives->size - 1) {
+  if (!isOrObjective && uiinsertionIndex != objectives->size - 1) {
     BGSInstancedQuestObjective *items = objectives->Data();
-    BGSInstancedQuestObjective nextObjectiveInstance = items[insertIndex + 1];
+    BGSInstancedQuestObjective nextObjectiveInstance = items[uiinsertionIndex + 1];
     QuestKey nextKey(Key(&arQuestObjective));
     PipboyObject *nextObjective =
         GetObjective(&nextObjectiveInstance, GetQuest(nextKey));
@@ -2306,13 +2306,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
     (void)functor;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(uiSize - 1) & hash];
-        if (!slot->pNext) {
-            new (slot) ScatterEntry(key, val, pTerminator);
+        ScatterEntry* phead = &entries[(uiSize - 1) & hash];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(key, val, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            ScatterEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->key == key) {
@@ -2328,19 +2328,19 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
                 ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC(&homeHash, &slot->key, sizeof(ScatterKey), 0);
+                    BSCRC32_GenerateCRC(&homeHash, &phead->key, sizeof(ScatterKey), 0);
                     ScatterEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        new (spare) ScatterEntry(key, val, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
+                        memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->pNext = spare;
-                        new (slot) ScatterEntry(key, val, pTerminator);
+                        new (phead) ScatterEntry(key, val, pTerminator);
                     }
                     inserted = true;
                 }

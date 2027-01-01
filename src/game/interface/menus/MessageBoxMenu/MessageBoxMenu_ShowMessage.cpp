@@ -377,11 +377,11 @@ private:
 void MessageBoxMenu::ShowMessage()
 {
     AutoMemContext memContext(0x42);
-    BSString strPrevBodyText;
+    BSString currentBodyText;
 
     if (pCurrMessage)
     {
-        strPrevBodyText = pCurrMessage->strBodyText;
+        currentBodyText = pCurrMessage->strBodyText;
         delete pCurrMessage;
         pCurrMessage = 0;
     }
@@ -389,8 +389,8 @@ void MessageBoxMenu::ShowMessage()
     while (!BSTSingletonSDMBase_pinstanceS_MessageMenuManager->QMessagesArrayEmpty() && !pCurrMessage && !GFxIsUndefined(MenuObj))
     {
         pCurrMessage = BSTSingletonSDMBase_pinstanceS_MessageMenuManager->GetNextMessage();
-        if (strPrevBodyText.QLength() > 0 && pCurrMessage && pCurrMessage->bEnsureUnique &&
-            pCurrMessage->strBodyText == strPrevBodyText)
+        if (currentBodyText.QLength() > 0 && pCurrMessage && pCurrMessage->bEnsureUnique &&
+            pCurrMessage->strBodyText == currentBodyText)
         {
             delete pCurrMessage;
             pCurrMessage = 0;

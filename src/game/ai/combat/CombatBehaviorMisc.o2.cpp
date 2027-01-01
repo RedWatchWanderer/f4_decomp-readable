@@ -270,16 +270,16 @@ HashEntry1581f0* BSTScatterTableKernel_GetAt_Actor_AITimeStamp(HashTable1581f0* 
 {
     HashEntry1581f0* found = 0;
     if (buckets != 0) {
-        HashEntry1581f0* entry = &buckets[(table->uiSize - 1) & hash];
-        if (entry != 0 && entry->pNext != 0) {
+        HashEntry1581f0* pentry = &buckets[(table->uiSize - 1) & hash];
+        if (pentry != 0 && pentry->pNext != 0) {
             uint32_t wanted = key->iBits;
             do {
-                if (entry->Key == wanted) {
-                    found = entry;
+                if (pentry->Key == wanted) {
+                    found = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != 0 && pentry != table->pTerminator);
         }
     }
     return found;
@@ -2809,14 +2809,14 @@ void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(CombatNavmeshSearchT* se
 
 bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self, AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* apNode)
 {
-    uint32_t result = CombatPathingGoalPolicyFindValidLocation_IsGoal(&self->unk1D0, &apNode->unk08);
-    if (result == 5) {
+    uint32_t eresult = CombatPathingGoalPolicyFindValidLocation_IsGoal(&self->unk1D0, &apNode->unk08);
+    if (eresult == 5) {
         CombatNavmeshSearch_AddWaypoint(self, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(self);
-    } else if (result == 2) {
+    } else if (eresult == 2) {
         self->pAlternateGoalNode = apNode;
     }
-    return result == 1;
+    return eresult == 1;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel
 
@@ -2853,17 +2853,17 @@ void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(CombatNavmeshSearchT* se
 bool CombatNavmeshSearchT::CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyStandard(const AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle& apNode)
 {
     enum CandidateResult { Accepted = 1, Deferred = 2, UpdateSearch = 5 };
-    const unsigned result = CombatPathingGoalPolicyFindValidLocation_IsGoal(&goalPolicy, apNode.NodeData);
-    if (result == UpdateSearch)
+    const unsigned eresult = CombatPathingGoalPolicyFindValidLocation_IsGoal(&goalPolicy, apNode.NodeData);
+    if (eresult == UpdateSearch)
     {
         CombatNavmeshSearch_AddWaypoint(this, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(this);
     }
-    else if (result == Deferred)
+    else if (eresult == Deferred)
     {
         pAlternateGoalNode = &apNode;
     }
-    return result == Accepted;
+    return eresult == Accepted;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyStandard
 
@@ -2896,14 +2896,14 @@ struct CombatNavmeshSearchT {
 
 bool CombatNavmeshSearchT::CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(SearchNode* apNode)
 {
-    int result = goal.CombatPathingGoalPolicyReturnToCombatArea_IsGoal(apNode->NodeData);
-    if (result == 5) {
+    int eresult = goal.CombatPathingGoalPolicyReturnToCombatArea_IsGoal(apNode->NodeData);
+    if (eresult == 5) {
         CombatNavmeshSearch_AddWaypoint(apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode();
-    } else if (result == 2) {
+    } else if (eresult == 2) {
         pAlternateGoalNode = apNode;
     }
-    return result == 1;
+    return eresult == 1;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel
 
@@ -2949,17 +2949,17 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathi
 {
     CombatPathingGoalPolicyReturnToCombatArea* goalPolicy =
         reinterpret_cast<CombatPathingGoalPolicyReturnToCombatArea*>(reinterpret_cast<uint8_t*>(this) + 0x1d0);
-    int result = goalPolicy->CombatPathingGoalPolicyReturnToCombatArea_IsGoal(&apNode->location);
-    if (result == 5)
+    int eresult = goalPolicy->CombatPathingGoalPolicyReturnToCombatArea_IsGoal(&apNode->location);
+    if (eresult == 5)
     {
         CombatNavmeshSearch_AddWaypoint(apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode();
     }
-    else if (result == 2)
+    else if (eresult == 2)
     {
         *reinterpret_cast<CombatPathingSearchNode**>(reinterpret_cast<uint8_t*>(this) + 0x1c0) = apNode;
     }
-    return result == 1;
+    return eresult == 1;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyStandard
 
@@ -5711,19 +5711,19 @@ void BSTScatterTableBase_Rehash_Actor_AITimeStamp(Table_BSTScatterTableBase_Reha
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -7728,13 +7728,13 @@ struct CombatPathingRequestGeneric {
 bool CombatPathingRequestGeneric::SetupSearch(CombatNavmeshSearch* apSearch) {
     bool bresult = CombatPathingRequest_SetupSearch(this, apSearch);
     if (bresult) {
-        CombatPathingGoalPolicyFindValidLocation* dstGoal = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindValidLocation(apSearch);
-        if (dstGoal) {
-            *dstGoal = GoalData;
+        CombatPathingGoalPolicyFindValidLocation* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindValidLocation(apSearch);
+        if (pgoalPolicy) {
+            *pgoalPolicy = GoalData;
         }
-        CombatPathingSearchPolicyStandard* dstSearch = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
-        if (dstSearch) {
-            *dstSearch = SearchData;
+        CombatPathingSearchPolicyStandard* psearchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        if (psearchPolicy) {
+            *psearchPolicy = SearchData;
         }
     }
     return bresult;
@@ -7763,9 +7763,9 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyReturnToComb
         void* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyReturnToCombatArea(apSearch);
         if (pgoalPolicy)
             CombatPathingGoalPolicyReturnToCombatArea_operator_assign(pgoalPolicy, owner->unk168);
-        CombatPathingSearchPolicyStandard* destination = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
-        if (destination)
-            *destination = owner->SearchData;
+        CombatPathingSearchPolicyStandard* psearchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        if (psearchPolicy)
+            *psearchPolicy = owner->SearchData;
     }
     return bresult;
 }
@@ -8121,7 +8121,7 @@ void CombatBehaviorWaitForEventBase<T, E>::Update()
 {
     CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
     if (pthread->GetAscendingUpdate()) {
-        const bool bSucc = CombatBehaviorController_pCurrentThread->IsSucceeded(); if ((bSucc && Flags.Get1()) || (!bSucc && Flags.Get0())) {
+        const bool bfailed = CombatBehaviorController_pCurrentThread->IsSucceeded(); if ((bfailed && Flags.Get1()) || (!bfailed && Flags.Get0())) {
             CombatBehaviorController_pCurrentThread->SetFailed(false);
             Flags.flags |= 4;
             pthread->Flags |= 1;

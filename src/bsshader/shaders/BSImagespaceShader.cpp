@@ -382,12 +382,12 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
 {
     ImageResource** images = RenderField<ImageResource**>(this, 0x160);
     RenderTargetManager* renderer = &BSGraphics_gRenderTargetManager;
-    int32_t targetIndex = ImageSpaceTexture_GetRenderTarget(images[0]);
-    float width = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[targetIndex].uiWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
+    int32_t uidestTarget = ImageSpaceTexture_GetRenderTarget(images[0]);
+    float width = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[uidestTarget].uiWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
     if (!(width > 1.0f))
         width = 1.0f;
     float halfTexelX = 0.5f / width;
-    float height = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[targetIndex].uiHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
+    float height = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[uidestTarget].uiHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     if (!(height > 1.0f))
         height = 1.0f;
     float halfTexelY = 0.5f / height;
@@ -441,18 +441,18 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
     }
 
     for (uint32_t i = 0; i < RenderField<uint32_t>(this, 0x220); ++i) {
-        ImageResource* image = RenderField<ImageResource**>(this, 0x160)[RenderField<uint32_t>(this, 0x1bc) + i];
-        if (image)
-            ImageSpaceTexture_SetToDevice(image, i);
+        ImageResource* pimagespacetex = RenderField<ImageResource**>(this, 0x160)[RenderField<uint32_t>(this, 0x1bc) + i];
+        if (pimagespacetex)
+            ImageSpaceTexture_SetToDevice(pimagespacetex, i);
     }
     if (RenderField<bool>(this, 0x1c0))
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(renderer);
     else
         BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(renderer);
     for (uint32_t i = 0; i < RenderField<uint32_t>(this, 0x238); ++i) {
-        ShaderResource* resource = RenderField<ShaderResource**>(this, 0x178)[i];
-        if (resource)
-            ImageSpaceTexture_SetVSTextureToDevice(resource, i);
+        ShaderResource* pimagespacetex = RenderField<ShaderResource**>(this, 0x178)[i];
+        if (pimagespacetex)
+            ImageSpaceTexture_SetVSTextureToDevice(pimagespacetex, i);
     }
 }
 }   // namespace ns_BSImagespaceShader_SetupGeometry
@@ -607,9 +607,9 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
 
     for (; textureIndex < TextureNamesA.size; ++textureIndex)
     {
-        ImageSpaceTexture* texture = textures[firstTexture + textureIndex];
-        if (texture)
-            texture->SetCSTextureToDevice(textureIndex);
+        ImageSpaceTexture* pimagespacetex = textures[firstTexture + textureIndex];
+        if (pimagespacetex)
+            pimagespacetex->SetCSTextureToDevice(textureIndex);
     }
 }
 }   // namespace ns_BSImagespaceShader_SetupComputeShaderResources
@@ -707,10 +707,10 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 {
 	pCurrentParam = apParam ? apParam : &BSImagespaceShader_DefaultParam;
 	int uiMainRenderTarget = ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[0]);
-	bool clear = pCurrentParam->clearTarget;
+	bool bclear = pCurrentParam->clearTarget;
 	if (uiMainRenderTarget == 0 && BSGraphics_gState_bLetterbox)
 	{
-		clear = true;
+		bclear = true;
 		BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 1.0f);
 	}
 	else if (pCurrentParam->clearTarget)
@@ -718,7 +718,7 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 		RenderView* current = pCurrentParam;
 		BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, current->clearColor[0], current->clearColor[1], current->clearColor[2], current->clearColor[3]);
 	}
-	if (clear)
+	if (bclear)
 	{
 		BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, uiMainRenderTarget, BSGraphics::SRTM_CLEAR);
 		BSGraphics_Renderer_ClearColor(&BSGraphics_gRenderer);
@@ -739,7 +739,7 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 	owner->vtbl->End(owner);
 	for (uint32_t i = 0; i < self->targetCount; ++i)
 		BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(&BSGraphics_gRenderTargetManager, i, -1);
-	if (clear || pCurrentParam->clearTarget != clear)
+	if (bclear || pCurrentParam->clearTarget != bclear)
 		BSGraphics_Renderer_RestorePreviousClearColor(&BSGraphics_gRenderer);
 	pCurrentParam = 0;
 	BSBatchRenderer_EndPass();

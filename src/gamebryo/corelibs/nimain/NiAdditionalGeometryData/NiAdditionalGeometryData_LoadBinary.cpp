@@ -104,8 +104,8 @@ void NiAdditionalGeometryData::LoadBinary(NiStream& kStream) {
 
     if (m_uiDataStreamCount) {
         m_pkDataStreamEntries = new NiAGDDataStream[m_uiDataStreamCount];
-        for (unsigned int i = 0; i < m_uiDataStreamCount; ++i)
-            m_pkDataStreamEntries[i].LoadBinary(kStream);
+        for (unsigned int ui = 0; ui < m_uiDataStreamCount; ++ui)
+            m_pkDataStreamEntries[ui].LoadBinary(kStream);
     }
 
     unsigned int uiBlockCount = 0;

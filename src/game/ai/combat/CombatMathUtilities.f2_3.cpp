@@ -265,15 +265,15 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1, const 
   simplex.push_back(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   float distance = FLT_MAX;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportInlined(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -465,14 +465,14 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1, const Poi
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportLoop(arShape1, arShape2, point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -661,14 +661,14 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1, cons
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportLoop(arShape1, arShape2, point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -1043,14 +1043,14 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const SweptShape<Point
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportLoop(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -1203,14 +1203,14 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const AABB &arShape2) 
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportLoop(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -1400,8 +1400,8 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Box &arShape2) {
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration)
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations)
   {
       const Box &rShape2 = arShape2;
       const NiPoint3 point = currentPoint;
@@ -1410,8 +1410,8 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Box &arShape2) {
       BSTSmallArray<NiPoint3, 4> &rSimplex = simplex;
       const NiPoint3 &rPoint = point;
       const float projection = Dot(rPoint, rSimplex.back()) / distance;
-      minimum = minimum > projection ? minimum : projection;
-      if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+      fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+      if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
         if (UpdateClosestPoint(simplex, currentPoint))
           result = 1;
       }
@@ -1618,14 +1618,14 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Capsule &arShape
   signed char cresult = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   for (unsigned uiiterations = 0; cresult == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportLoop(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         cresult = 1;
     } else
@@ -1816,8 +1816,8 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Cone &arShape2) 
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration)
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations)
   {
       const Cone &rShape2 = arShape2;
       const NiPoint3 point = currentPoint;
@@ -1826,8 +1826,8 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Cone &arShape2) 
       BSTSmallArray<NiPoint3, 4> &rSimplex = simplex;
       const NiPoint3 &rPoint = point;
       const float projection = Dot(rPoint, rSimplex.back()) / distance;
-      minimum = minimum > projection ? minimum : projection;
-      if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+      fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+      if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
         if (UpdateClosestPoint(simplex, currentPoint))
           result = 1;
       }
@@ -2019,8 +2019,8 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const HalfSpace &arSha
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration)
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations)
   {
       const HalfSpace &rShape2 = arShape2;
       const NiPoint3 point = currentPoint;
@@ -2029,8 +2029,8 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const HalfSpace &arSha
       BSTSmallArray<NiPoint3, 4> &rSimplex = simplex;
       const NiPoint3 &rPoint = point;
       const float projection = Dot(rPoint, rSimplex.back()) / distance;
-      minimum = minimum > projection ? minimum : projection;
-      if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+      fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+      if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
         if (UpdateClosestPoint(simplex, currentPoint))
           result = 1;
       }
@@ -2204,14 +2204,14 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Point &arShape2)
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportLoop(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -2617,15 +2617,15 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const Point &arShap
   simplex.push_back(kFirst);
   signed char cresult = -1;
   NiPoint3 currentPoint = simplex.back();
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   float distance = FLT_MAX;
   for (unsigned uiiterations = 0; cresult == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportInlined(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         cresult = 1;
     } else
@@ -2985,24 +2985,24 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const AABB &arShape2)
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  unsigned iteration = 0;
-  while (result == -1 && iteration < 20)
+  float fdistanceThreshold = 0.0f;
+  unsigned uiiterations = 0;
+  while (result == -1 && uiiterations < 20)
   {
       const NiPoint3 point = currentPoint;
       simplex.push_back(SupportLoop(arShape1, arShape2, -point));
       distance = Length(point);
       const float projection = Dot(point, simplex.back()) / distance;
       // Q14: the max is written as a negated compare (the ?: form leaves 4 rows in the loop).
-      if (!(minimum > projection))
-        minimum = projection;
-      if (distance >= 0.01 && distance >= minimum + distance * kTolerance) {
+      if (!(fdistanceThreshold > projection))
+        fdistanceThreshold = projection;
+      if (distance >= 0.01 && distance >= fdistanceThreshold + distance * kTolerance) {
         if (UpdateClosestPoint(simplex, currentPoint))
           result = 1;
       }
       else
         result = 0;
-      ++iteration;
+      ++uiiterations;
   }
   if (!(result < 1 && distance > 0.01))
     distance = 0.0f;
@@ -3171,14 +3171,14 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Box &arShape2) 
   signed char cresult = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   for (unsigned uiiterations = 0; cresult == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(CalculateSupport(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         cresult = 1;
     } else
@@ -3368,15 +3368,15 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Capsule &arShap
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     const Capsule &rShape2 = arShape2;
     simplex.push_back(SupportInlined(arShape1, rShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -3573,14 +3573,14 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Cone &arShape2)
   signed char cresult = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   for (unsigned uiiterations = 0; cresult == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(CalculateSupport(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         cresult = 1;
     } else
@@ -3738,14 +3738,14 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const HalfSpace &arSh
   signed char cresult = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   for (unsigned uiiterations = 0; cresult == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(CalculateSupport(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         cresult = 1;
     } else
@@ -3917,14 +3917,14 @@ float CalculateDistance(const AABB &arShape1, const SweptShape<Point> &arShape2)
   signed char cresult = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   for (unsigned uiiterations = 0; cresult == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportLoop(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         cresult = 1;
     } else
@@ -4991,14 +4991,14 @@ float CalculateDistance(const Box &arShape1, const Capsule &arShape2) {
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportInlined(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -5201,15 +5201,15 @@ float CalculateDistance(const Capsule &arShape1, const SweptShape<Point> &arShap
   simplex.push_back(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   float distance = FLT_MAX;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportInlined(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -5819,14 +5819,14 @@ float CalculateDistance(const Cone &arShape1, const Capsule &arShape2) {
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportInlined(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -6183,14 +6183,14 @@ float CalculateDistance(const HalfSpace &arShape1, const Capsule &arShape2) {
   signed char result = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(SupportInlined(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * 0.0001f) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * 0.0001f) {
       if (UpdateClosestPoint(simplex, currentPoint))
         result = 1;
     } else
@@ -6354,14 +6354,14 @@ float CalculateDistance(const Point &arShape1, const Point &arShape2) {
   signed char cresult = -1;
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   for (unsigned uiiterations = 0; cresult == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(CalculateSupport(arShape1, arShape2, -point));
     distance = Length(point);
     const float projection = Dot(point, simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance >= 0.01 && distance >= minimum + distance * kTolerance) {
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance >= 0.01 && distance >= fdistanceThreshold + distance * kTolerance) {
       if (UpdateClosestPoint(simplex, currentPoint))
         cresult = 1;
     } else
@@ -6535,7 +6535,7 @@ float CalculateDistance(const Point &arShape1, const SweptShape<Point> &arShape2
   NiPoint3 currentPoint = simplex.back();
   float distance = FLT_MAX;
   float minimum = 0.0f;
-  for (unsigned iteration = 0; result == -1 && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == -1 && uiiterations < 20; ++uiiterations) {
     const NiPoint3 point = currentPoint;
     simplex.push_back(CalculateSupport(arShape1, arShape2, -point));
     distance = Length(point);

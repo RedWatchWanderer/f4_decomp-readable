@@ -1415,11 +1415,11 @@ struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkLocksPicked_EventPtrArray::Add(BSTEventSinkLocksPicked_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLocksPicked_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLocksPicked_Event**>(data)[index]) BSTEventSinkLocksPicked_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLocksPicked_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkLocksPicked_Event**>(data)[iindex]) BSTEventSinkLocksPicked_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add
 

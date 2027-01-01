@@ -70,11 +70,11 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
     }
     controller->flags.bits &= 0xff7f;
     if(!ptargetNode) goto done;
-    bool visible=false,alternate=false,sample=false;
+    bool bgenerateVal=false,bmutateVal=false,binterpolatorBool=false;
     Track* track=controller->visibleTrack;
-    if(track && track->methods->Sample(track,controller->time,0,&sample)) visible=sample;
+    if(track && track->methods->Sample(track,controller->time,0,&binterpolatorBool)) bgenerateVal=binterpolatorBool;
     track=controller->alternateTrack;
-    if(track && track->methods->Sample(track,controller->time,0,&sample)) alternate=sample;
+    if(track && track->methods->Sample(track,controller->time,0,&binterpolatorBool)) bmutateVal=binterpolatorBool;
     Child*& child=controller->child;
     if(!child && !controller->pending) {
         BSProceduralLightningController_UpdateGenerationParams(controller,controller->time);
@@ -102,9 +102,9 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
         }
     }
     if(child) {
-        child->methods->SetHidden(child,!visible);
-        if(visible) {
-            if(controller->visible!=visible || controller->alternate!=alternate) {
+        child->methods->SetHidden(child,!bgenerateVal);
+        if(bgenerateVal) {
+            if(controller->visible!=bgenerateVal || controller->alternate!=bmutateVal) {
                 BSProceduralLightningController_UpdateProcessParams(controller,controller->time);
                 controller->changed=true;
                 BSProceduralGeometry_Lightning_Process(controller->state,&controller->sequence);
@@ -113,11 +113,11 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
                 Child* current=child;
                 BSTEventSource_BSProceduralGeomEvent_Notify(controller->children,&current);
             } else if(controller->animated) {
-                float last=controller->weight;
+                float farcMultiplier=controller->weight;
                 BSProceduralLightningController_UpdateProcessParams(controller,controller->time);
-                if(last!=0) {
+                if(farcMultiplier!=0) {
                     Child* activeChild=child;
-                    controller->ratio=controller->weight/last;
+                    controller->ratio=controller->weight/farcMultiplier;
                     controller->changed=false;
                     controller->sequence.Resources_Bound.Assign(activeChild->kModelBound);
                     BSProceduralGeometry_Lightning_Process(controller->state,&controller->sequence);
@@ -127,8 +127,8 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
             }
         }
     }
-    controller->visible=visible;
-    controller->alternate=alternate;
+    controller->visible=bgenerateVal;
+    controller->alternate=bmutateVal;
     }
 done:
     context.Leave();

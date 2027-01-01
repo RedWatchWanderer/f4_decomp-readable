@@ -442,18 +442,18 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
         FXPartInfo::PartInfoInit partInit;
         BSFixedStringCS_operator_shl(&partInit.SymbolName, "PartInfo");
         partInit.InitDisplayInfo.SetVisible(false);
-        BGSBodyPart* pBodyPart = part.pBodyPart;
+        BGSBodyPart* pbodyPart = part.pBodyPart;
         if (bMeleeAttacking || !ptargetActor)
           BSFixedString_operator_shl(&partInit.pName, TESObjectREFR_GetDisplayFullName(sptarget));
-        else if (pBodyPart)
+        else if (pbodyPart)
           BSFixedString_operator_shl(&partInit.pName,
-                        BGSLocalizedString_QString(reinterpret_cast<const BGSLocalizedString*>(pBodyPart->PartName)));
+                        BGSLocalizedString_QString(reinterpret_cast<const BGSLocalizedString*>(pbodyPart->PartName)));
         float fPercent = 1.0f;
-        ActorValueInfo* pinfo = pBodyPart ? pBodyPart->QActorValue() : 0;
+        ActorValueInfo* pinfo = pbodyPart ? pbodyPart->QActorValue() : 0;
         if (IsConditionValue(pinfo) && ptargetActor)
           fPercent = Actor_GetActorValuePercentage(ptargetActor, *pinfo);
         partInit.fHealth = fPercent;
-        partInit.bOffsetPosition = pBodyPart && ((pBodyPart->eType & 0xfa) || pBodyPart->eType == 4);
+        partInit.bOffsetPosition = pbodyPart && ((pbodyPart->eType & 0xfa) || pbodyPart->eType == 4);
         BSTArray_Add_FXPartInfo(&FXPartsA, new FXPartInfo(*this, partInit));
         gfxpartInfosA.PushBack(FXPartsA.back()->QValue());
       }

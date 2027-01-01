@@ -512,12 +512,12 @@ void ActorCause::ClearActor(Actor* apActor)
 {
     ActorHandle ahActor = apActor->GetActorHandle();
     kCauseLock.Lock();
-    for (ActorCause* pCause : kCauseList) {
-        if (IsHandleValid(pCause->hActor) && pCause->hActor.iBits == ahActor.iBits) {
-            pCause->hActor = BSUntypedPointerHandle_21_5_hNull;
-            pCause->kOrigin.x = NiPoint3_ZERO.x;
-            pCause->kOrigin.y = NiPoint3_ZERO.y;
-            pCause->kOrigin.z = NiPoint3_ZERO.z;
+    for (ActorCause* pcause : kCauseList) {
+        if (IsHandleValid(pcause->hActor) && pcause->hActor.iBits == ahActor.iBits) {
+            pcause->hActor = BSUntypedPointerHandle_21_5_hNull;
+            pcause->kOrigin.x = NiPoint3_ZERO.x;
+            pcause->kOrigin.y = NiPoint3_ZERO.y;
+            pcause->kOrigin.z = NiPoint3_ZERO.z;
         }
     }
     kCauseLock.Unlock();
@@ -773,9 +773,9 @@ void ActorCause::SaveActorCausesList(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData(iActorCauseIDCounter);
     kCauseLock.Lock();
-    unsigned int uiCount = kCauseList.uiSize;
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
-    for (unsigned int i = 0; i < uiCount; ++i)
+    unsigned int saveGameArrayCount = kCauseList.uiSize;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (unsigned int i = 0; i < saveGameArrayCount; ++i)
         kCauseList.pData[i]->SaveGame(apSaveGameBuffer);
     kCauseLock.Unlock();
 }
@@ -1305,15 +1305,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_ActorCause_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_Add
 

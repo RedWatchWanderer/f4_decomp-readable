@@ -1472,31 +1472,31 @@ struct Arr_141ce5000 {
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x141ce5000
 bool Arr_141ce5000::SetSize(uint32_t auiNewSize) {
-    bool bResult = true;
+    bool bres = true;
     if (auiNewSize == 0) {
         if (pBuffer) {
             iSize = 0;
         }
     } else if (auiNewSize == iSize) {
-        bResult = true;
+        bres = true;
     } else {
         if (auiNewSize > uiAllocSize) {
             if (uiAllocSize == 0) {
-                bResult = BSScrapArrayAllocator_Allocate(this, auiNewSize, sizeof(Elem_141ce5000));
+                bres = BSScrapArrayAllocator_Allocate(this, auiNewSize, sizeof(Elem_141ce5000));
             } else {
-                bResult = BSScrapArrayAllocator_Reallocate(this, auiNewSize, iSize, 0, 0, sizeof(Elem_141ce5000));
+                bres = BSScrapArrayAllocator_Reallocate(this, auiNewSize, iSize, 0, 0, sizeof(Elem_141ce5000));
             }
-            if (bResult) {
+            if (bres) {
                 ConstructRange(iSize, auiNewSize - iSize);
             }
         } else if (auiNewSize >= iSize) {
             ConstructRange(iSize, auiNewSize - iSize);
         }
     }
-    if (bResult) {
+    if (bres) {
         iSize = auiNewSize;
     }
-    return bResult;
+    return bres;
 }
 
 // @f4 0x142af5410  bscore/bscoremath.h:44

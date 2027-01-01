@@ -1285,9 +1285,9 @@ bool NiSkinInstance::NeedClone(NiCloningProcess& kCloning) const
     if (kCloning.m_kCloneMap.QContainsKey(m_pkRootParent))
         return true;
     const unsigned int uiBoneCount = m_spSkinData->GetBoneCount();  // Q14: the bone count read once, kept for the bytes (the PDB lists no such local; GetBoneCount in the loop condition makes the target DIFFER)
-    for (unsigned int uiBone = 0; uiBone < uiBoneCount; ++uiBone)
+    for (unsigned int i = 0; i < uiBoneCount; ++i)
     {
-        if (kCloning.m_kCloneMap.QContainsKey(m_ppkBones[uiBone]))
+        if (kCloning.m_kCloneMap.QContainsKey(m_ppkBones[i]))
             return true;
     }
     return false;
@@ -1572,21 +1572,21 @@ struct FindFlattenedBoneReferenceFromWorldPointer {
 // BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::FindFlattenedBoneReferenceFromWorldPointer>
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(NiAVObject* apAVObject, FindFlattenedBoneReferenceFromWorldPointer& visitor) throw()
 {
-    BSVisit::BSVisitControl eResult = BSVisit::kContinue;
+    BSVisit::BSVisitControl econtrol = BSVisit::kContinue;
     if (apAVObject) {
-        eResult = visitor(apAVObject);
-        if (eResult == BSVisit::kSkipChildren) {
-            eResult = BSVisit::kContinue;
+        econtrol = visitor(apAVObject);
+        if (econtrol == BSVisit::kSkipChildren) {
+            econtrol = BSVisit::kContinue;
         } else {
-            NiNode* pNode = apAVObject->IsNodeMutable();
-            if (pNode) {
-                unsigned int uiSize = pNode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < uiSize && eResult != BSVisit::kStop; ++i)
-                    eResult = BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pNode->m_kChildren.GetAt(i).m_pObject, visitor);
+            NiNode* pnode = apAVObject->IsNodeMutable();
+            if (pnode) {
+                unsigned int icount = pnode->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < icount && econtrol != BSVisit::kStop; ++i)
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pnode->m_kChildren.GetAt(i).m_pObject, visitor);
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer
 

@@ -271,15 +271,15 @@ void PlayerCharacter::PostCreateAnimationGraphManager(ManagerPtr& manager)
         const unsigned int uiunusedIndex = (manager->uiActiveGraph - 1) & 1;
         DisableFootIKFunctor setVarFunctor;
         {
-            BSTEventSource<BSAnimationGraphEvent>* animationEvents = nullptr;
-            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, uiunusedIndex, animationEvents))
-                animationEvents->UnregisterSink(BSTSingletonSDMBase_pinstanceS_ActorMediator);
+            BSTEventSource<BSAnimationGraphEvent>* pgraphEventSource = nullptr;
+            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, uiunusedIndex, pgraphEventSource))
+                pgraphEventSource->UnregisterSink(BSTSingletonSDMBase_pinstanceS_ActorMediator);
         }
 
         {
-            BSTEventSource<BSMovementDataChangedEvent>* movementEvents = nullptr;
-            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, uiunusedIndex, movementEvents))
-                movementEvents->UnregisterSink(this);
+            BSTEventSource<BSMovementDataChangedEvent>* pmovementDataChangedSource = nullptr;
+            if (AnimationSystemUtils::GetEventSourcePointerFromGraph(manager, uiunusedIndex, pmovementDataChangedSource))
+                pmovementDataChangedSource->UnregisterSink(this);
         }
 
         {
@@ -328,10 +328,10 @@ bool PlayerCharacter_PopulateGraphNodesToTarget(PlayerCharacter* owner, BSScrapA
     uint32_t count = arNodeToAnimateA->uiAllocSize;
     Functor functor = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, arNodeToAnimateA };
     BSTArrayBase_SetAllocSize(&arNodeToAnimateA->unk18, &functor, count, 2, 8);
-    bool ok = TESObjectREFR_PopulateGraphNodesToTarget(owner, arNodeToAnimateA);
+    bool breturnVal = TESObjectREFR_PopulateGraphNodesToTarget(owner, arNodeToAnimateA);
     RefCounted* target = owner->PlayerCurrentCommandType_DataLock;
     if (!target)
-        return ok;
+        return breturnVal;
     _InterlockedIncrement(&target->refCount);
     RefCounted* savedTarget = target;
     BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(arNodeToAnimateA, &savedTarget);
@@ -1452,14 +1452,14 @@ extern void SendHUDMessage_PopHudMode(HUDModeType const &) throw();
 
 // src: PC_PDB_2019 0x140ec1110
 bool PlayerCharacter::SetInIronSightsImpl(bool abSighted) throw() {
-  bool changed;
+  bool bsetSuccess;
   if (abSighted != IsInIronSights()) {
     if (abSighted && sprinting) {
       StopSprinting();
       ToggleSprint();
     }
-    changed = Actor::SetInIronSightsImpl(abSighted);
-    if (changed) {
+    bsetSuccess = Actor::SetInIronSightsImpl(abSighted);
+    if (bsetSuccess) {
       BGSObjectInstanceT<TESObjectWEAP> weapon =
           GetCurrentWeapon(BGSEquipIndex_DEFAULT);
       bool scoped = weapon.pObject && weapon.TestFlag(21) &&
@@ -1489,9 +1489,9 @@ bool PlayerCharacter::SetInIronSightsImpl(bool abSighted) throw() {
       }
     }
   } else {
-    changed = false;
+    bsetSuccess = false;
   }
-  return changed;
+  return bsetSuccess;
 }
 }   // namespace ns_PlayerCharacter_SetInIronSightsImpl
 
@@ -1647,19 +1647,19 @@ static inline void ShowNode(NiAVObject *root, bool recurse, bool show) {
 }
 // src: PC_PDB_2019 0x140ec1450
 void PlayerCharacter::ShowHidePipboyFX(bool abShow) throw() {
-  int slot = TESObjectREFR_GetPipboyObject(this);
-  if (slot != -1) {
+  int epipboyBO = TESObjectREFR_GetPipboyObject(this);
+  if (epipboyBO != -1) {
     BipedPtr spBiped = *ActorMethods::Get(this).GetBiped(this, false);
     NiAVObject *root =
         (spBiped.pPtr
-             ? NiPointer<NiAVObject>(spBiped.pPtr->object[slot].partClone)
+             ? NiPointer<NiAVObject>(spBiped.pPtr->object[epipboyBO].partClone)
              : NiPointer<NiAVObject>(0))
             .get();
     if (root)
       ShowNode(root, true, abShow);
     spBiped = *ActorMethods::Get(this).GetBiped(this, true);
     root = (spBiped.pPtr
-                ? NiPointer<NiAVObject>(spBiped.pPtr->object[slot].partClone)
+                ? NiPointer<NiAVObject>(spBiped.pPtr->object[epipboyBO].partClone)
                 : NiPointer<NiAVObject>(0))
                .get();
     if (root)
@@ -2279,14 +2279,14 @@ static inline BSTEventSource<T> *GetEventSource(char *&arpSource, char *apStorag
 
 // src: PC_PDB_2019 0x140ec1f40
 void PlayerCharacter::OnExperienceModified(float aOriginalValue, float aDelta) {
-    unsigned int uiOldLevel = GetLevel();
-    XPChangeData xpChange(uiOldLevel, aOriginalValue, aDelta, ((ucFlagsDFC >> 1) & 1) != 0);
+    unsigned int prevLevel = GetLevel();
+    XPChangeData xpChange(prevLevel, aOriginalValue, aDelta, ((ucFlagsDFC >> 1) & 1) != 0);
     if (ucFlagsDFC & 2)
         SyncedXPChange = xpChange;
     GetEventSource<HUDExperienceUpdateEvent>(BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent, BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExperienceUpdateEvent)->Notify(HUDExperienceUpdateEvent(xpChange));
     if (UpdateLevel()) {
         unsigned char ucPerks = _PerkCount;
-        unsigned char ucNewCount = static_cast<unsigned char>(ucPerks - uiOldLevel + GetLevel());
+        unsigned char ucNewCount = static_cast<unsigned char>(ucPerks - prevLevel + GetLevel());
         _PerkCount = ucNewCount;
         PerkPointIncreaseEvent event = { ucNewCount };
         GetEventSource<PerkPointIncreaseEvent>(BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent, BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent)->Notify(event);
@@ -7396,10 +7396,10 @@ public:
     unsigned int Add(U aP0)
     {
         BSTArrayAllocatorFunctor<Allocator> functor(this);
-        unsigned int uiIndex = AddUninitialized(functor, this->capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-            new (&((T*)this->data)[uiIndex]) T(aP0);
-        return uiIndex;
+        unsigned int iindex = AddUninitialized(functor, this->capacity, sizeof(T));
+        if (iindex != 0xFFFFFFFF)
+            new (&((T*)this->data)[iindex]) T(aP0);
+        return iindex;
     }
 };
 
@@ -7429,10 +7429,10 @@ struct BSTArray {
 
 unsigned int BSTArray_Add_BSTransformDeltaEvent(BSTArray* pthis, BShkbAnimationGraph* aP0) {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&pthis->allocator);
-    uint32_t index = pthis->base.AddUninitialized(functor, pthis->uiAllocSize, 8);
+    uint32_t iindex = pthis->base.AddUninitialized(functor, pthis->uiAllocSize, 8);
 
-    if (index != (uint32_t)-1) {
-        BSTEventSource<BSTransformDeltaEvent>** slot = pthis->pBuffer + index;
+    if (iindex != (uint32_t)-1) {
+        BSTEventSource<BSTransformDeltaEvent>** slot = pthis->pBuffer + iindex;
         if (slot) {
             BSTEventSource<BSTransformDeltaEvent>* value = aP0
                 ? reinterpret_cast<BSTEventSource<BSTransformDeltaEvent>*>(reinterpret_cast<char*>(aP0) + 0x170)
@@ -7440,7 +7440,7 @@ unsigned int BSTArray_Add_BSTransformDeltaEvent(BSTArray* pthis, BShkbAnimationG
             *slot = value;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTransformDeltaEvent
 
@@ -7586,13 +7586,13 @@ uint32_t ScrapArray::BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiN
 {
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, cap, sizeof(void*));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, cap, sizeof(void*));
+    if (iindex != 0xffffffff)
     {
         NiRefObject* c = aP0->m_pObject;
         if (c)
             _InterlockedIncrement(&c->m_uiRefCount);
-        NiRefObject** slot = &data[index];
+        NiRefObject** slot = &data[iindex];
         if (slot)
             *slot = c;
         if (c && AtomicDecrement(&c->m_uiRefCount) == 0)
@@ -7601,7 +7601,7 @@ uint32_t ScrapArray::BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiN
     NiRefObject* p = aP0->m_pObject;
     if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
         p->DeleteThis();
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode
 
@@ -8029,28 +8029,28 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        ScatterTableEntry* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry* pprev = 0;
             do {
-                if (entry->key == *key) {
+                if (pentry->key == *key) {
                     removed = true;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->next = table->sentinel;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -8078,29 +8078,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -8132,28 +8132,28 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, BSTScatterTableEntry* apTable, ui
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (map->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (map->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == map->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == map->sentinel) {
                         if (previous)
                             previous->pNext = map->sentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(pentry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(pentry, 0);
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++map->freeCount;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != map->sentinel);
+            } while (!removed && pentry != map->sentinel);
         }
     }
     return removed;
@@ -8186,28 +8186,28 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, BSTScatterTableEntry* apTable, ui
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (map->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (map->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == map->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == map->sentinel) {
                         if (previous)
                             previous->pNext = map->sentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(pentry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(pentry, 0);
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++map->freeCount;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != map->sentinel);
+            } while (!removed && pentry != map->sentinel);
         }
     }
     return removed;
@@ -8366,9 +8366,9 @@ bool Unknown_Array::BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPoint
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 arDestArray[index++] = item;
             } else {
                 Unknown_Functor functor;
@@ -8393,8 +8393,8 @@ struct BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr { void* pBuffer; uin
 int Find_BobbleheadCollected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8429,8 +8429,8 @@ struct BSTArray_BSTEventSink_Bounty_Event__ptr { void* pBuffer; uint8_t unknown8
 int Find_Bounty_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Bounty_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8465,8 +8465,8 @@ struct BSTArray_BSTEventSink_ChestLooted_Event__ptr { void* pBuffer; uint8_t unk
 int Find_ChestLooted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ChestLooted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8501,8 +8501,8 @@ struct BSTArray_BSTEventSink_CorpseEaten_Event__ptr { void* pBuffer; uint8_t unk
 int Find_CorpseEaten_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CorpseEaten_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8537,8 +8537,8 @@ struct BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr { void* pBuffer; uint8_
 int Find_CriticalHitEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8573,8 +8573,8 @@ struct BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr { void* pBuffer; uint
 int Find_CustomMarkerUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8609,8 +8609,8 @@ struct BSTArray_BSTEventSink_DaysJailed_Event__ptr { void* pBuffer; uint8_t unkn
 int Find_DaysJailed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_DaysJailed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8645,8 +8645,8 @@ struct BSTArray_BSTEventSink_FatmanDeaths_Event__ptr { void* pBuffer; uint8_t un
 int Find_FatmanDeaths_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FatmanDeaths_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8681,8 +8681,8 @@ struct BSTArray_BSTEventSink_FinePaid_Event__ptr { void* pBuffer; uint8_t unknow
 int Find_FinePaid_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FinePaid_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8717,8 +8717,8 @@ struct BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr { void* pBuffer; 
 int Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8753,8 +8753,8 @@ struct BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr { void* pBuffer; uint
 int Find_FusionCoreConsumed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8789,8 +8789,8 @@ struct BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr { void* pBuffer; uint8
 int Find_FusionCoreEjected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8825,8 +8825,8 @@ struct BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr { void* pBuffer; ui
 int Find_HolotapeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8861,8 +8861,8 @@ struct BSTArray_BSTEventSink_InvestmentMade_Event__ptr { void* pBuffer; uint8_t 
 int Find_InvestmentMade_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InvestmentMade_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8898,8 +8898,8 @@ struct BSTArray_BSTEventSink_ItemCrafted_Event__ptr { void* pBuffer; uint8_t unk
 int Find_ItemCrafted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemCrafted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8935,8 +8935,8 @@ struct BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr { void* pBuffer; uint8_
 int Find_ItemPickpocketed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -8991,8 +8991,8 @@ struct BSTArray_BSTEventSink_ItemSteal_Event__ptr { void* pBuffer; uint8_t unkno
 int Find_ItemSteal_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemSteal_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9028,8 +9028,8 @@ struct BSTArray_BSTEventSink_JailEscape_Event__ptr { void* pBuffer; uint8_t unkn
 int Find_JailEscape_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JailEscape_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9065,8 +9065,8 @@ struct BSTArray_BSTEventSink_Jailing_Event__ptr { void* pBuffer; uint8_t unknown
 int Find_Jailing_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Jailing_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9102,8 +9102,8 @@ struct BSTArray_BSTEventSink_JunkItemFound_Event__ptr { void* pBuffer; uint8_t u
 int Find_JunkItemFound_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JunkItemFound_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9139,8 +9139,8 @@ struct BSTArray_BSTEventSink_LevelIncrease_Event__ptr { void* pBuffer; uint8_t u
 int Find_LevelIncrease_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LevelIncrease_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9176,8 +9176,8 @@ struct BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr { void* pBuffe
 int Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9213,8 +9213,8 @@ struct BSTArray_BSTEventSink_MineDisarmed_Event__ptr { void* pBuffer; uint8_t un
 int Find_MineDisarmed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MineDisarmed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9250,8 +9250,8 @@ struct BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr { void* pBuffer
 int Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9287,8 +9287,8 @@ struct BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr { void* pBuffe
 int Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9324,8 +9324,8 @@ struct BSTArray_BSTEventSink_PlayerAddicted_Event__ptr { void* pBuffer; uint8_t 
 int Find_PlayerAddicted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerAddicted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9361,8 +9361,8 @@ struct BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr { void* pBuffe
 int Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9398,8 +9398,8 @@ struct BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr { void* p
 int Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9435,8 +9435,8 @@ struct BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr { void* pBuffer;
 int Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9471,8 +9471,8 @@ struct BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr { void* pBuffer; 
 int Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9507,8 +9507,8 @@ struct BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr { void* pBuffer; uint8_t 
 int Find_PoisonedWeapon_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9543,8 +9543,8 @@ struct BSTArray_BSTEventSink_RelationshipChange_Event__ptr { void* pBuffer; uint
 int Find_RelationshipChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RelationshipChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9579,8 +9579,8 @@ struct BSTArray_BSTEventSink_RicochetHit_Event__ptr { void* pBuffer; uint8_t unk
 int Find_RicochetHit_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RicochetHit_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9615,8 +9615,8 @@ struct BSTArray_BSTEventSink_SandmanKill_Event__ptr { void* pBuffer; uint8_t unk
 int Find_SandmanKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SandmanKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9651,8 +9651,8 @@ struct BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr { void* pBuffer
 int Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9687,8 +9687,8 @@ struct BSTArray_BSTEventSink_TerminalHacked_Event__ptr { void* pBuffer; uint8_t 
 int Find_TerminalHacked_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TerminalHacked_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9723,8 +9723,8 @@ struct BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr { void* pBuffer;
 int Find_TravelMarkerStateChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9759,8 +9759,8 @@ struct BSTArray_BSTEventSink_WeaponAttack_Event__ptr { void* pBuffer; uint8_t un
 int Find_WeaponAttack_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_WeaponAttack_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9791,9 +9791,9 @@ int32_t Find_BSTEventSink_WeaponAttack_Event(BSTArray_BSTEventSink_WeaponAttack_
 // @f4 0x140ecd650  bscore/bstarrayalg.h:197
 uint32_t Find_MagicItem(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 40);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 40);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -9836,10 +9836,10 @@ int32_t FindKey(SmallArr* arr, const uint64_t* key) {
 
 // @f4 0x140ecd710  bscore/bstarrayalg.h:197
 int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -9917,10 +9917,10 @@ struct SearchValue
 
 int Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor(BSTArray_BSTTuple_NiPointer_NiLight_bool* arArray, SearchValue* arValue, unsigned int aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
     unsigned int index = aiStartIndex;
-    for (; index < count; ++index)
+    for (; index < isize; ++index)
     {
         if (result != -1)
             break;
@@ -9988,9 +9988,9 @@ struct SearchValue
 
 int Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -10004,9 +10004,9 @@ int Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool(BSTArray
 // @f4 0x140ecd910  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -10058,18 +10058,18 @@ unsigned int FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lam
         iFound = 0;
     } else {
         int iLow = 0;
-        int iHigh = static_cast<int>(arArray.size) - 1;
+        int iback = static_cast<int>(arArray.size) - 1;
 
-        while (iLow <= iHigh && iFound == -1) {
-            int iMid = ((iHigh - iLow) >> 1) + iLow;
+        while (iLow <= iback && iFound == -1) {
+            int imid = ((iback - iLow) >> 1) + iLow;
             TESObjectREFR* const* pData = static_cast<TESObjectREFR* const*>(arArray.data);
-            int iComp = arFunctor(arValue, pData[static_cast<unsigned int>(iMid)]);
+            int iComp = arFunctor(arValue, pData[static_cast<unsigned int>(imid)]);
             if (iComp > 0) {
-                iLow = iMid + 1;
+                iLow = imid + 1;
             } else if (iComp < 0) {
-                iHigh = iMid - 1;
+                iback = imid - 1;
             } else {
-                iFound = iMid;
+                iFound = imid;
                 arbFoundExact = true;
             }
         }
@@ -10222,14 +10222,14 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach<EquippedItemTypeFilter>(const EquippedItemTypeFilter& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (const EquippedItem& item : *this)
     {
-        eResult = functor(item);
-        if (eResult != BSContainer::kContinue)
+        result = functor(item);
+        if (result != BSContainer::kContinue)
             break;
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_30fee536
 
@@ -10751,24 +10751,24 @@ public:
 BSContainer::ForEachResult QuestObjectiveArena::BSTObjectArena_ForEach_BGSQuestObjective(const FindObjectiveInsertion& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
-    Page* pPage = pHead;
-    BGSQuestObjective** ppEnd = pPage->cBuffer + 32;
-    BGSQuestObjective** ppIter = pCurrHeadPos;
+    Page* pcurr = pHead;
+    BGSQuestObjective** pend = pcurr->cBuffer + 32;
+    BGSQuestObjective** pobj = pCurrHeadPos;
     unsigned int uinumObj = uiSize;
     while (uinumObj)
     {
         --uinumObj;
         if (eResult != BSContainer::FOR_EACH_CONTINUE)
             break;
-        eResult = aFunctor(*ppIter);
-        ++ppIter;
-        if (ppIter >= ppEnd)
+        eResult = aFunctor(*pobj);
+        ++pobj;
+        if (pobj >= pend)
         {
-            pPage = pPage->pNext;
-            if (pPage)
+            pcurr = pcurr->pNext;
+            if (pcurr)
             {
-                ppIter = pPage->cBuffer;
-                ppEnd = pPage->cBuffer + 32;
+                pobj = pcurr->cBuffer;
+                pend = pcurr->cBuffer + 32;
             }
         }
     }
@@ -11098,10 +11098,10 @@ uint32_t PlayerCharacter_lambda_09d1b657_operator_call(Visitor* visitor, TESObje
 
 uint32_t GridCellArray_ForEachAttachedCell_lambda_09d1b657(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
-    uint32_t result = 1;
-    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
+    uint32_t eresult = 1;
+    for (uint32_t x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
+        for (uint32_t y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -11112,11 +11112,11 @@ uint32_t GridCellArray_ForEachAttachedCell_lambda_09d1b657(GridCellArray* grid, 
                         continue;
                     apStartCell = 0;
                 }
-                result = PlayerCharacter_lambda_09d1b657_operator_call(arFunctor, pcell);
+                eresult = PlayerCharacter_lambda_09d1b657_operator_call(arFunctor, pcell);
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_09d1b657
 
@@ -11133,16 +11133,16 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
   uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
-  uint32_t index;
+  uint32_t x;
 
   iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  index = 0;
+  x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(index),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
           value1 = *get;
           if ((value1 != 0) && (*(char *)(value1 + 0x44) == '\b')) {
             if (apStartCell != 0) {
@@ -11157,8 +11157,8 @@ finish:
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      index = index + 1;
-    } while (index < iDimension2);
+      x = x + 1;
+    } while (x < iDimension2);
   }
   return BSContainer::Continue;
 }
@@ -11369,12 +11369,12 @@ static uint32_t StepRec(Rec24* e, Pair* pr)
 
 uint32_t TESContainer_ForEachContainerObject_lambda_1027b657(TESContainer* arr, Pair* arFunc)
 {
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     for (uint32_t i = 0; i < arr->uiNumContainerObjects; ++i) {
-        result = StepRec(arr->pContainerObjectsA[i], arFunc);
-        if (result != 1) i = arr->uiNumContainerObjects;
+        eresult = StepRec(arr->pContainerObjectsA[i], arFunc);
+        if (eresult != 1) i = arr->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_1027b657
 
@@ -11712,10 +11712,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_8f10229b(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(parray, &pair);
     } else {
         result = 1;
     }

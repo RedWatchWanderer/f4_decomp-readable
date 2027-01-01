@@ -1103,8 +1103,8 @@ void CombatBehaviorHover::Update() {
         __declspec(align(16)) NiPoint3A target(targetLocation);
         __declspec(align(16)) NiPoint3A direction;
         _mm_store_ps(&direction.x, _mm_sub_ps(_mm_load_ps(&attacker->data.Location.x), _mm_load_ps(&target.x)));
-        unsigned tested = 0;
-        for (unsigned i = 0; i < strafeLocationArray.size && tested < iCombatHoverLocationCheckCount_uValue_str; ++i) {
+        unsigned uicheckedLocationCount = 0;
+        for (unsigned i = 0; i < strafeLocationArray.size && uicheckedLocationCount < iCombatHoverLocationCheckCount_uValue_str; ++i) {
             NiPoint3 strafeLocation = strafeLocationArray[i];
             float altitude = BSRandom_Float(targetLocation.z + fCombatHoverHeightMin_uValue_str, targetLocation.z + fCombatHoverHeightMax_uValue_str);
             if (strafeLocation.z <= altitude)
@@ -1115,7 +1115,7 @@ void CombatBehaviorHover::Update() {
                 continue;
             const float minimumDistance = fCombatHoverStrafeDistanceMin_uValue_str;
             if (CombatUtilities_CalculateDistanceSquared_NiPoint3(attacker, strafeLocation) > minimumDistance * minimumDistance) {
-                ++tested;
+                ++uicheckedLocationCount;
                 PathingRequestFly request;
                 BSPathingLocation start;
                 request.SetStart(Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &start, attacker));
@@ -1302,14 +1302,14 @@ void CombatBehaviorPerchAttack::Update() {
             } else if (!spPath.ptr->running())
                 spPath = 0;
         } else {
-            unsigned flyState = spattacker.pObject->nFlyState;
-            if (flyState == 5) {
+            unsigned eflyState = spattacker.pObject->nFlyState;
+            if (eflyState == 5) {
                 if (!Actor_HasRequestedFlight(spattacker.pObject)) {
                     Actor_EnterFurniture(spattacker.pObject);
                     spDisableActionController = 0;
                     WaitTimer.Start(CombatAIFormulas::CalcPerchAttackTime(spattacker.pObject));
                 }
-            } else if (flyState == 2)
+            } else if (eflyState == 2)
                 CombatBehaviorController_pCurrentThread->Ascend();
         }
     }

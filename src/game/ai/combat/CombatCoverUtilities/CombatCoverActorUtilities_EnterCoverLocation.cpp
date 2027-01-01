@@ -76,7 +76,7 @@ namespace CombatCoverActorUtilities {
 // src: PC_PDB_2019 0x141010d80
 bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
   CombatController *pcombatController = apActor->pCombatController;
-  bool entered = true;
+  bool bresult = true;
   if (!pcombatController || !StartEnteringCoverLocation(apActor, apCoverLocation))
     return false;
   if (apCoverLocation->IsAttackStance()) {
@@ -87,9 +87,9 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
     const CombatCoverEdge &edge = apCoverLocation->CoverEdge;
     const NiPoint3 &location = apCoverLocation->GetPosition();
     bool direction = apCoverLocation->TestFlag(3);
-    entered =
+    bresult =
         Actor_EnterCover(apActor, stance, direction, location, edge.GetHeading());
-    if (entered) {
+    if (bresult) {
       IAnimationGraphManagerHolder_SetGraphVariable_bool(apActor, FixedStrings_strPartialCover, apCoverLocation->TestFlag(10));
       apActor->uiFlags |= 1u << 20;
       reinterpret_cast<unsigned &>(apActor->m_uFlags) |= 1u << 4;
@@ -99,22 +99,22 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
     const CombatCoverEdge &edge = apCoverLocation->CoverEdge;
     const NiPoint3 &location = apCoverLocation->GetPosition();
     bool direction = apCoverLocation->TestFlag(3);
-    entered =
+    bresult =
         Actor_EnterCover(apActor, stance, direction, location, edge.GetHeading());
-    if (entered) {
+    if (bresult) {
       if (!CombatCoverLocation_QHasAttackLocation(apCoverLocation))
         reinterpret_cast<unsigned &>(apActor->m_uFlags) |= 16;
       else
         reinterpret_cast<unsigned &>(apActor->m_uFlags) &= ~16u;
     } else if (apActor->nStance != 1) {
-      entered =
+      bresult =
           CombatAnimation::Execute(apActor, CombatAnimation::SNEAK, 0.0f);
     } else {
-      entered = true;
+      bresult = true;
     }
   }
-  if (!entered)
-    return entered;
+  if (!bresult)
+    return bresult;
   {
     CombatBlackboard *board = pcombatController->pCombatBlackboard;
     // Hold the location through Set and release the same reference afterward.
@@ -124,6 +124,6 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
     apCoverLocation->DecRefCount();
     pcombatController->ForceStance(kCoverStance);
   }
-  return entered;
+  return bresult;
 }
 } // namespace CombatCoverActorUtilities

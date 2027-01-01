@@ -17,7 +17,7 @@ extern __declspec(thread) int etMemContextS;class AllocationContext{public:int p
 class MemoryManager{public:class AutoScrapBuffer{public:void*pPtr;AutoScrapBuffer(size_t,size_t);~AutoScrapBuffer();};};
 class ImageSpaceBaseData{public:float fHDRDataA[9];float fCinematicDataA[3];float fTintDataA[4];float fDOFDataA[6];ImageSpaceBaseData();};class TESTexture{public:virtual ~TESTexture();const char*TextureName;void LoadTextureChunk(TESFile*);};class BSFixedString{public:const char*pData;~BSFixedString();};class NiTexture;namespace BSResource{enum ErrorCode{None};}class ImageSpaceManager{public:static BSResource::ErrorCode GetOrCreateLUTDataTexture(NiPointer<NiTexture>&,const BSFixedString&);};
 class TESImageSpace:public TESForm{public:ImageSpaceBaseData Data;TESTexture LutTexture;NiPointer<NiTexture>spLutTexture;virtual bool Load(TESFile*);BSFixedString GetImagespaceLUTTexture()const;};
-bool TESImageSpace::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=IMGS_ID)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);ImageSpaceBaseData data;int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
+bool TESImageSpace::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=IMGS_ID)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);ImageSpaceBaseData data;int chunkid=TESFile_GetTESChunk(apFile);while(chunkid){switch(chunkid){
 case 0x44494445:{AllocationContext context;MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*name=(char*)buffer.pPtr;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);SetEditorID(name);break;}
 case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
 case 0x30305854:LutTexture.LoadTextureChunk(apFile);break;
@@ -30,7 +30,7 @@ case 0x4d414e45:{float olddata[14];TESFile_GetChunkData_uint(apFile,olddata,size
 case 0x4e525450:ReadPattern(apFile);break;
 case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void*ptemplate=GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
 case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
-}if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}ImageSpaceManager::GetOrCreateLUTDataTexture(spLutTexture,GetImagespaceLUTTexture());TESForm_SetInitialized(this,true);return true;}
+}if(!TESFile_NextChunk(apFile))break;chunkid=TESFile_GetTESChunk(apFile);}ImageSpaceManager::GetOrCreateLUTDataTexture(spLutTexture,GetImagespaceLUTTexture());TESForm_SetInitialized(this,true);return true;}
 }   // namespace ns_TESImageSpace_Load
 
 // @f4 0x140399dc0  shared/formcomponents/TESForm.h:231

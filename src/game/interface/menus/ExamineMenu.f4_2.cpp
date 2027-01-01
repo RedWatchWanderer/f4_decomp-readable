@@ -1404,7 +1404,7 @@ void ExamineMenu::UpdateItemCard(bool abCompare)
     else
         pEntry = &InventoryUserUIInterface_INVALID_ENTRY;
     const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(pEntry->hInvHandle);
-    bool bModSelected = GetCurrentModSelected();
+    bool bcurrentMod = GetCurrentModSelected();
     BSTInstanceDataPointer<TBO_InstanceData> spcurrentExtra;
     const void* pExtra = GetCurrentObjectExtra();
     const BGSInventoryItem* pModded = GetModdedInventoryItem();
@@ -1416,7 +1416,7 @@ void ExamineMenu::UpdateItemCard(bool abCompare)
     if (!infoObj.IsNull() && pCurrent && pItem)
     {
         BSScrapArray<BSTTuple<const BGSInventoryItem*, uint32_t> > comparisonItems;
-        if (bCompare && !bModSelected)
+        if (bCompare && !bcurrentMod)
             comparisonItems.push_back(BSTTuple<const BGSInventoryItem*, uint32_t>(pItem, pEntry->usStackIndexA[0]));
         else
             comparisonItems.push_back(BSTTuple<const BGSInventoryItem*, uint32_t>(pCurrent, 0));

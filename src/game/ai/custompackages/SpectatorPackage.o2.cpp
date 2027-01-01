@@ -78,21 +78,21 @@ void SpectatorPackage::LookAtCombatants(Actor* apActor, bool bflag)
 {
     BSPointerHandleSmartPointer sptarget;
     Actor* target = 0;
-    Actor* valid = 0;
+    Actor* pactor = 0;
     if (bflag && ThreatInfoList.iSize > 0)
     {
         BSPointerHandle_Actor handle;
         handle.iBits = ThreatInfoList.pBuffer[0].hTarget.iBits;
-        sptarget.m_pObject = valid;
+        sptarget.m_pObject = pactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, sptarget);
         target = sptarget.m_pObject;
-        valid = target;
-        if (valid)
+        pactor = target;
+        if (pactor)
         {
-            valid = target->cFormType == 0x41 ? target : 0;
-            if (valid)
+            pactor = target->cFormType == 0x41 ? target : 0;
+            if (pactor)
             {
-                apActor->pCurrentProcess->SetActionHeadTrackTarget(apActor, (TESObjectREFR*)valid);
+                apActor->pCurrentProcess->SetActionHeadTrackTarget(apActor, (TESObjectREFR*)pactor);
                 BSHandleRefObject* ref = &target->refObject;
                 long oldRef = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
                 if (((oldRef - 1) & 0x3ff) == 0)

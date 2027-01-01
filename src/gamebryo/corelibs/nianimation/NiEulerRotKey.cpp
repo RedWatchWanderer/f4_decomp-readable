@@ -421,8 +421,8 @@ bool __fastcall NiEulerRotKey_Insert(float fTime, NiFloatKey** pkKeys, unsigned 
         unsigned int uiNumFloatKeys = key->m_uiNumKeys[3 - channel];
         if (uiNumFloatKeys != 0)
         {
-            InsertFn fn = inserts[key->m_eType[3 - channel]];
-            if (fn(fTime, &pkFloatKeys, &uiNumFloatKeys))
+            InsertFn fnInsert = inserts[key->m_eType[3 - channel]];
+            if (fnInsert(fTime, &pkFloatKeys, &uiNumFloatKeys))
                 anyInserted = true;
             key->m_uiNumKeys[3 - channel] = uiNumFloatKeys;
             key->m_apkKeys[3 - channel] = pkFloatKeys;

@@ -335,27 +335,27 @@ void TESForm::LoadVMData(TESFile* apFile) const
     {
         BSTSmartPointerVM pvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVM);
         BSScript::ObjectBindPolicy& rbindPolicy = pvm->GetObjectBindPolicy();
-        uint32_t uiSize = apFile->m_actualChunkSize;
-        if (uiSize)
+        uint32_t uisize = apFile->m_actualChunkSize;
+        if (uisize)
         {
-            if (uiSize > 0x100000)
+            if (uisize > 0x100000)
             {
                 BSCoreMessage::Command("ShowNext", 0, 0, 0);
             }
             else
             {
-                void* pbuffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiSize, 8);
+                void* pbuffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uisize, 8);
                 uint64_t kobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(cFormType, this);
-                apFile->GetChunkData(pbuffer, uiSize);
+                apFile->GetChunkData(pbuffer, uisize);
                 if (bBackgroundLoadVMData_uValue_str && BSTSingletonSDMBase_pinstanceS_TESDataHandler->bBackgroundLoadVMData)
                 {
-                    BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uiSize, kobjHandle, apFile, Unk50() != 0);
+                    BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uisize, kobjHandle, apFile, Unk50() != 0);
                     pIOManager_2->AddTask(ptask);
                 }
                 else
                 {
                     {
-                        BSMemStorage kstorage(pbuffer, uiSize);
+                        BSMemStorage kstorage(pbuffer, uisize);
                         GameScript::DataFileHandleReaderWriter khandleReaderWriter(*apFile, pvm->GetObjectHandlePolicy());
                         rbindPolicy.LoadFromBoundInfoBuffer(kobjHandle, khandleReaderWriter, kstorage);
                     }

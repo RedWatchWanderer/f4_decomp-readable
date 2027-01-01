@@ -1187,12 +1187,12 @@ void Actor::InitiateSpectator(Actor* apCombatant)
     if (IsSpectatorBlockingProcedure(pproc->GetRunOncePackage()) || IsSpectatorBlockingProcedure(pproc->CurrentPackage.pPackage))
         return;
 
-    SpectatorPackage* pspectatorPackage = new SpectatorPackage;
+    SpectatorPackage* pspecPack = new SpectatorPackage;
     pCurrentProcess->ComputeLastTimeProcessed();
     if (GetCurrentPackage())
-        pspectatorPackage->CopyAllFlags(GetCurrentPackage());
-    pspectatorPackage->Update(this);
-    if (pspectatorPackage->IsActorWithinThreatArea(*this))
+        pspecPack->CopyAllFlags(GetCurrentPackage());
+    pspecPack->Update(this);
+    if (pspecPack->IsActorWithinThreatArea(*this))
     {
         pCurrentProcess->ClearRunOncePackage(*this);
         pCurrentProcess->ClearActionHeadTrackTarget(this, true);
@@ -1201,7 +1201,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
         if (GetCurrentPackage() && pCurrentProcess->GetPackageThatIsRunning()->IsInterruptPackage())
             EndInterruptPackage(false);
         pCurrentProcess->SavePackageToExtraData(this);
-        PutCreatedPackage(pspectatorPackage, false, true, false);
+        PutCreatedPackage(pspecPack, false, true, false);
         ClearPath();
         BGSScene* pscene = GetCurrentScene();
         if (pscene)
@@ -1209,6 +1209,6 @@ void Actor::InitiateSpectator(Actor* apCombatant)
     }
     else
     {
-        delete pspectatorPackage;
+        delete pspecPack;
     }
 }

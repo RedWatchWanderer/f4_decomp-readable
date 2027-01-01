@@ -920,7 +920,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     void* result;
     NiControllerManager* pman;
     void* value6;
-    NiAVObjectPalette* value3;
+    NiAVObjectPalette* ppal;
     void* result3;
     void* result4;
     void* result5;
@@ -943,13 +943,13 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         value6 = pman->m_spObjectPalette;
         if (pman != 0 && pman->m_spObjectPalette != 0)
         {
-            value3 = pman->m_spObjectPalette;
+            ppal = pman->m_spObjectPalette;
             result3 = BSFixedString_QString(&arNode->m_pObject->m_kName);
             if (result3 != 0)
             {
-                result4 = value3->SetAVObject(&arNode->m_pObject->m_kName, 0);
+                result4 = ppal->SetAVObject(&arNode->m_pObject->m_kName, 0);
             }
-            value6 = value3;
+            value6 = ppal;
         }
     }
     result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);

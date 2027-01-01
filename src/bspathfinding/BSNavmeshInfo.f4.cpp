@@ -241,9 +241,9 @@ void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
     }
   }
 
-  bool bHasBounds = pBounds != 0;
-  arStream.WriteBool(bHasBounds);
-  if (bHasBounds) {
+  bool bBounds = pBounds != 0;
+  arStream.WriteBool(bBounds);
+  if (bBounds) {
     BSNavmeshBounds bounds;
     pBounds->ToBSNavmeshBounds(bounds);
     bounds.Write(arStream);

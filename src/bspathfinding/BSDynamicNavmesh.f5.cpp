@@ -267,19 +267,19 @@ void DynamicNavmesh::AddNavmeshForObject(const TESObjectREFR* const apRef,
             pOps = &OperationsA;
             uiIndex = BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_Add(pOps);
         }
-        OperationRecord& rRecord = GetAtP(pOps, uiIndex);
+        OperationRecord& rnewNavmeshRecord = GetAtP(pOps, uiIndex);
         BSNavmeshMath::AxisAlignedBoundingBox aabb = {NiPoint3(FLT_MAX, FLT_MAX, FLT_MAX), NiPoint3(-FLT_MAX, -FLT_MAX, -FLT_MAX)};
-        rRecord.uiParentID = uiParentID;
-        rRecord.Layer = aLayer;
-        AssignRotation(rRecord.Bounds.Transform.m_Rotate, arBounds.Transform.m_Rotate);
-        rRecord.Bounds.Transform.m_Translate = arBounds.Transform.m_Translate;
-        rRecord.Bounds.Transform.m_fScale = arBounds.Transform.m_fScale;
-        rRecord.Bounds.MinLocalPos = arBounds.MinLocalPos;
-        rRecord.Bounds.MaxLocalPos = arBounds.MaxLocalPos;
-        rRecord.Bounds.MinLocalPos -= NiPoint3(5.0f, 5.0f, 5.0f);
-        rRecord.Bounds.MaxLocalPos += NiPoint3(5.0f, 5.0f, 5.0f);
+        rnewNavmeshRecord.uiParentID = uiParentID;
+        rnewNavmeshRecord.Layer = aLayer;
+        AssignRotation(rnewNavmeshRecord.Bounds.Transform.m_Rotate, arBounds.Transform.m_Rotate);
+        rnewNavmeshRecord.Bounds.Transform.m_Translate = arBounds.Transform.m_Translate;
+        rnewNavmeshRecord.Bounds.Transform.m_fScale = arBounds.Transform.m_fScale;
+        rnewNavmeshRecord.Bounds.MinLocalPos = arBounds.MinLocalPos;
+        rnewNavmeshRecord.Bounds.MaxLocalPos = arBounds.MaxLocalPos;
+        rnewNavmeshRecord.Bounds.MinLocalPos -= NiPoint3(5.0f, 5.0f, 5.0f);
+        rnewNavmeshRecord.Bounds.MaxLocalPos += NiPoint3(5.0f, 5.0f, 5.0f);
         if (arspNavmesh && arspNavmesh->Triangles.size > 0) {
-            rRecord.spNavmeshToInject = arspNavmesh;
+            rnewNavmeshRecord.spNavmeshToInject = arspNavmesh;
             int iTriangleCount = static_cast<unsigned short>(arspNavmesh->Triangles.size);
             for (unsigned short usTriangle = 0; usTriangle < iTriangleCount; ++usTriangle) {
                 const BSNavmeshTriangle& rTriangle = GetAt(arspNavmesh->Triangles, usTriangle);
@@ -300,41 +300,41 @@ void DynamicNavmesh::AddNavmeshForObject(const TESObjectREFR* const apRef,
                 }
             }
             if (aabb.Max.z - aabb.Min.z >= 155.0f) {
-                CreateObstaclesForNavmeshUndercut(arspNavmesh, arBounds.Transform, rRecord.spUndercutObstaclesA);
+                CreateObstaclesForNavmeshUndercut(arspNavmesh, arBounds.Transform, rnewNavmeshRecord.spUndercutObstaclesA);
             } else {
                 const float minPadding = -2.0f;
-                NiPoint3 kBoxMin(aabb.Min.x - minPadding, aabb.Min.y - minPadding, aabb.Min.z - minPadding);
-                NiPoint3 kBoxMax(aabb.Max.x - 2.0f, aabb.Max.y - 2.0f, aabb.Max.z - 2.0f);
+                NiPoint3 boxMin(aabb.Min.x - minPadding, aabb.Min.y - minPadding, aabb.Min.z - minPadding);
+                NiPoint3 boxMax(aabb.Max.x - 2.0f, aabb.Max.y - 2.0f, aabb.Max.z - 2.0f);
                 BSNavmeshMath_OrientedBoundingBox obb;
                 CopyRow(obb.Transform.m_Rotate.m_pEntry[0], arBounds.Transform.m_Rotate.m_pEntry[0]);
                 CopyRow(obb.Transform.m_Rotate.m_pEntry[1], arBounds.Transform.m_Rotate.m_pEntry[1]);
                 CopyRow(obb.Transform.m_Rotate.m_pEntry[2], arBounds.Transform.m_Rotate.m_pEntry[2]);
                 obb.Transform.m_Translate = arBounds.Transform.m_Translate;
                 obb.Transform.m_fScale = arBounds.Transform.m_fScale;
-                obb.MinLocalPos = kBoxMin;
-                obb.MaxLocalPos = kBoxMax;
+                obb.MinLocalPos = boxMin;
+                obb.MaxLocalPos = boxMax;
                 AxisBounds kWorldBounds;
                 ComputeWorldBoxBounds(kWorldBounds, obb);
                 NiPointer<BSNavmeshObstacleData> spObstacle(new BSNavmeshObstacleData);
                 AssignRotation(spObstacle->Orientation, arBounds.Transform.m_Rotate);
                 spObstacle->Center = arBounds.Transform.m_Translate;
-                spObstacle->BoxMin = kBoxMin;
-                spObstacle->BoxMax = kBoxMax;
+                spObstacle->BoxMin = boxMin;
+                spObstacle->BoxMax = boxMax;
                 spObstacle->aabbMin = kWorldBounds.Min;
                 spObstacle->aabbMax = kWorldBounds.Max;
-                Add(rRecord.spUndercutObstaclesA, spObstacle);
+                Add(rnewNavmeshRecord.spUndercutObstaclesA, spObstacle);
             }
             aabb.Min += NiPoint3(-5.0f, -5.0f, -5.0f);
             aabb.Max += NiPoint3(real_40a00000, real_40a00000, real_40a00000);
-            rRecord.Bounds.MinLocalPos.x = NiMin(aabb.Min.x, rRecord.Bounds.MinLocalPos.x);
-            rRecord.Bounds.MinLocalPos.y = NiMin(aabb.Min.y, rRecord.Bounds.MinLocalPos.y);
-            rRecord.Bounds.MinLocalPos.z = NiMin(aabb.Min.z, rRecord.Bounds.MinLocalPos.z);
-            rRecord.Bounds.MaxLocalPos.x = NiMax(aabb.Max.x, rRecord.Bounds.MaxLocalPos.x);
-            rRecord.Bounds.MaxLocalPos.y = NiMax(aabb.Max.y, rRecord.Bounds.MaxLocalPos.y);
-            rRecord.Bounds.MaxLocalPos.z = NiMax(aabb.Max.z, rRecord.Bounds.MaxLocalPos.z);
+            rnewNavmeshRecord.Bounds.MinLocalPos.x = NiMin(aabb.Min.x, rnewNavmeshRecord.Bounds.MinLocalPos.x);
+            rnewNavmeshRecord.Bounds.MinLocalPos.y = NiMin(aabb.Min.y, rnewNavmeshRecord.Bounds.MinLocalPos.y);
+            rnewNavmeshRecord.Bounds.MinLocalPos.z = NiMin(aabb.Min.z, rnewNavmeshRecord.Bounds.MinLocalPos.z);
+            rnewNavmeshRecord.Bounds.MaxLocalPos.x = NiMax(aabb.Max.x, rnewNavmeshRecord.Bounds.MaxLocalPos.x);
+            rnewNavmeshRecord.Bounds.MaxLocalPos.y = NiMax(aabb.Max.y, rnewNavmeshRecord.Bounds.MaxLocalPos.y);
+            rnewNavmeshRecord.Bounds.MaxLocalPos.z = NiMax(aabb.Max.z, rnewNavmeshRecord.Bounds.MaxLocalPos.z);
         }
-        rRecord.NavmeshBounds.Min = aabb.Min;
-        rRecord.NavmeshBounds.Max = aabb.Max;
+        rnewNavmeshRecord.NavmeshBounds.Min = aabb.Min;
+        rnewNavmeshRecord.NavmeshBounds.Max = aabb.Max;
         LastModificationTime = static_cast<float>(appTimer_uiLastTime) * 0.001f;
         bNeedsBuild = true;
     }
@@ -442,20 +442,20 @@ void DynamicNavmesh::PartitionNavmeshByNormal(const BSTSmartPointer<NavMesh, BST
         bool excluded = (triangle.flags & 0x20) != 0;  // src: reasoned (flag bit 5 skips the triangle)
         if (excluded)
             continue;
-        const NiPoint3& a = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[0]].location;
-        const NiPoint3& b = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[1]].location;
+        const NiPoint3& rp0 = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[0]].location;
+        const NiPoint3& rp1 = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[1]].location;
         const NiPoint3& c = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[2]].location;
-        BSNavmeshMath::CalculateTriangleNormalAndArea(a, b, c, normal);
+        BSNavmeshMath::CalculateTriangleNormalAndArea(rp0, rp1, c, normal);
 
         bool found = false;
         for (NavmeshPartition& partition : arOUTPartitions) {
             if (normal.x * partition.Normal.x + normal.y * partition.Normal.y + normal.z * partition.Normal.z >= aMinPartitionCos) {
-                partition.MinPos.x = NiMin(partition.MinPos.x, NiMin(a.x, NiMin(b.x, c.x)));
-                partition.MinPos.y = NiMin(partition.MinPos.y, NiMin(a.y, NiMin(b.y, c.y)));
-                partition.MinPos.z = NiMin(partition.MinPos.z, NiMin(a.z, NiMin(b.z, c.z)));
-                partition.MaxPos.x = NiMax(partition.MaxPos.x, NiMax(a.x, NiMax(b.x, c.x)));
-                partition.MaxPos.y = NiMax(partition.MaxPos.y, NiMax(a.y, NiMax(b.y, c.y)));
-                partition.MaxPos.z = NiMax(partition.MaxPos.z, NiMax(a.z, NiMax(b.z, c.z)));
+                partition.MinPos.x = NiMin(partition.MinPos.x, NiMin(rp0.x, NiMin(rp1.x, c.x)));
+                partition.MinPos.y = NiMin(partition.MinPos.y, NiMin(rp0.y, NiMin(rp1.y, c.y)));
+                partition.MinPos.z = NiMin(partition.MinPos.z, NiMin(rp0.z, NiMin(rp1.z, c.z)));
+                partition.MaxPos.x = NiMax(partition.MaxPos.x, NiMax(rp0.x, NiMax(rp1.x, c.x)));
+                partition.MaxPos.y = NiMax(partition.MaxPos.y, NiMax(rp0.y, NiMax(rp1.y, c.y)));
+                partition.MaxPos.z = NiMax(partition.MaxPos.z, NiMax(rp0.z, NiMax(rp1.z, c.z)));
                 found = true;
                 break;
             }
@@ -465,12 +465,12 @@ void DynamicNavmesh::PartitionNavmeshByNormal(const BSTSmartPointer<NavMesh, BST
                                                               arOUTPartitions.capacity, sizeof(NavmeshPartition));
             NavmeshPartition& partition = static_cast<NavmeshPartition*>(arOUTPartitions.data)[index];
             partition.Normal = normal;
-            partition.MinPos.x = NiMin(a.x, NiMin(b.x, c.x));
-            partition.MinPos.y = NiMin(a.y, NiMin(b.y, c.y));
-            partition.MinPos.z = NiMin(a.z, NiMin(b.z, c.z));
-            partition.MaxPos.x = NiMax(a.x, NiMax(b.x, c.x));
-            partition.MaxPos.y = NiMax(a.y, NiMax(b.y, c.y));
-            partition.MaxPos.z = NiMax(a.z, NiMax(b.z, c.z));
+            partition.MinPos.x = NiMin(rp0.x, NiMin(rp1.x, c.x));
+            partition.MinPos.y = NiMin(rp0.y, NiMin(rp1.y, c.y));
+            partition.MinPos.z = NiMin(rp0.z, NiMin(rp1.z, c.z));
+            partition.MaxPos.x = NiMax(rp0.x, NiMax(rp1.x, c.x));
+            partition.MaxPos.y = NiMax(rp0.y, NiMax(rp1.y, c.y));
+            partition.MaxPos.z = NiMax(rp0.z, NiMax(rp1.z, c.z));
         }
     }
 }
@@ -676,36 +676,36 @@ void DynamicNavmesh::CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<Nav
 
     for (NavmeshPartition& kPartition : partitions)
     {
-        NiPoint3 kExtent = kPartition.MaxPos - kPartition.MinPos;
+        NiPoint3 delta = kPartition.MaxPos - kPartition.MinPos;
         NiPoint3 kAlongX(0.0f, 1.0f, 0.0f);
         NiPoint3 kAlongY(1.0f, 0.0f, 0.0f);
         float fAlongX = fabsf(-kPartition.Normal.Cross(kAlongX).z);
         float fAlongY = fabsf(-kPartition.Normal.Cross(kAlongY).z);
 
-        int iSlices = static_cast<int>(ceilf((fAlongX >= fAlongY ? kExtent.x * fAlongX : kExtent.y * fAlongY) * 0.03125f));
+        int iSlices = static_cast<int>(ceilf((fAlongX >= fAlongY ? delta.x * fAlongX : delta.y * fAlongY) * 0.03125f));
         if (iSlices < 1)
             iSlices = 1;
         float fStep = 1.0f / static_cast<float>(iSlices);
-        float fStepX = fStep * kExtent.x;
-        float fStepY = fStep * kExtent.y;
+        float obstacleDeltaX = fStep * delta.x;
+        float obstacleDeltaY = fStep * delta.y;
 
         int iCreated = 0;
-        for (int i = 0; i < iSlices; ++i)
+        for (int obstacleIndex = 0; obstacleIndex < iSlices; ++obstacleIndex)
         {
             NiPoint3 kMin, kMax;
             if (fAlongX >= fAlongY)
             {
                 kMin.y = kPartition.MinPos.y;
                 kMax.y = kPartition.MaxPos.y;
-                kMin.x = static_cast<float>(i) * fStepX + kPartition.MinPos.x;
-                kMax.x = kMin.x + fStepX;
+                kMin.x = static_cast<float>(obstacleIndex) * obstacleDeltaX + kPartition.MinPos.x;
+                kMax.x = kMin.x + obstacleDeltaX;
             }
             else
             {
                 kMin.x = kPartition.MinPos.x;
                 kMax.x = kPartition.MaxPos.x;
-                kMin.y = static_cast<float>(i) * fStepY + kPartition.MinPos.y;
-                kMax.y = kMin.y + fStepY;
+                kMin.y = static_cast<float>(obstacleIndex) * obstacleDeltaY + kPartition.MinPos.y;
+                kMax.y = kMin.y + obstacleDeltaY;
             }
 
             kMin.z = FLT_MAX;
@@ -991,8 +991,8 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
         BSScrapArray<BSFastNavmeshEdgeHandle> openEdgesB;
         GatherOpenEdges_BSTSmartPointer(arspNavmeshA, openEdgesA, 0, 0xffff);
         GatherOpenEdges_BSTSmartPointer(arspNavmeshB, openEdgesB, 0, 0xffff);
-        for (unsigned int a = 0; a < openEdgesA.QSize(); ++a) {
-            const BSFastNavmeshEdgeHandle& edgeA = openEdgesA[a];
+        for (unsigned int openEdgeAIndex = 0; openEdgeAIndex < openEdgesA.QSize(); ++openEdgeAIndex) {
+            const BSFastNavmeshEdgeHandle& edgeA = openEdgesA[openEdgeAIndex];
             const BSNavmeshTriangle& triA = arspNavmeshA->Triangles[edgeA.Triangle.usTriangle];
             if (triA.IsDeleted())
                 continue;
@@ -1018,7 +1018,7 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
                     BSNavmesh* pNavmesh = arspNavmeshA;
                     BSNavmeshVertex newVert(newVertLoc);
                     unsigned short usNewVert = pNavmesh->AddVertex(newVert);
-                    BreakEdgeAndUpdateOpenEdgeList(pNavmesh, a, usNewVert, openEdgesA);
+                    BreakEdgeAndUpdateOpenEdgeList(pNavmesh, openEdgeAIndex, usNewVert, openEdgesA);
                     bDone = false;
                     arOUTTouchedA = true;
                     break;
@@ -1026,7 +1026,7 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
                     BSNavmesh* pNavmesh = arspNavmeshA;
                     BSNavmeshVertex newVert(newVertLoc);
                     unsigned short usNewVert = pNavmesh->AddVertex(newVert);
-                    BreakEdgeAndUpdateOpenEdgeList(pNavmesh, a, usNewVert, openEdgesA);
+                    BreakEdgeAndUpdateOpenEdgeList(pNavmesh, openEdgeAIndex, usNewVert, openEdgesA);
                     bDone = false;
                     arOUTTouchedA = true;
                     break;
@@ -1273,20 +1273,20 @@ bool DoPhysicsTrace(bhkWorld *apWorld, const NiPoint3 &arEdge0Vert0, const NiPoi
                     const NiPoint3 &arEdge1Vert0, const NiPoint3 &arEdge1Vert1) {
   bool result = true;
   if (apWorld) {
-    hknpBSWorld *world = apWorld->spWorldNP;
-    NiPoint3 edge0 = arEdge0Vert1 - arEdge0Vert0;
-    edge0.Unitize();
+    hknpBSWorld *pw = apWorld->spWorldNP;
+    NiPoint3 edge0Dir = arEdge0Vert1 - arEdge0Vert0;
+    edge0Dir.Unitize();
     NiPoint3 edge1 = arEdge1Vert1 - arEdge1Vert0;
     edge1.Unitize();
-    edge0 = edge0 * 0.01f;
-    edge0 = edge0 * 2.0f;
+    edge0Dir = edge0Dir * 0.01f;
+    edge0Dir = edge0Dir * 2.0f;
     edge1 = edge1 * 0.01f;
     edge1 = edge1 * 2.0f;
     const NiPoint3 lower(0.0f, 0.0f, 32.0f);
     const NiPoint3 upper(0.0f, 0.0f, 128.0f);
     NiPoint3 hullPoints[8] = {
-        arEdge0Vert0 + lower + edge0, arEdge0Vert1 + lower - edge0, arEdge1Vert0 + lower + edge1,
-        arEdge1Vert1 + lower - edge1, arEdge0Vert0 + upper + edge0, arEdge0Vert1 + upper - edge0,
+        arEdge0Vert0 + lower + edge0Dir, arEdge0Vert1 + lower - edge0Dir, arEdge1Vert0 + lower + edge1,
+        arEdge1Vert1 + lower - edge1, arEdge0Vert0 + upper + edge0Dir, arEdge0Vert1 + upper - edge0Dir,
         arEdge1Vert0 + upper + edge1, arEdge1Vert1 + upper - edge1,
     };
     __declspec(align(16)) char shapeBuffer[sizeof(hknpConvexShape) + 8 * sizeof(hkcdVertex)];
@@ -1309,12 +1309,12 @@ bool DoPhysicsTrace(bhkWorld *apWorld, const NiPoint3 &arEdge0Vert0, const NiPoi
     }
     hknpClosestPointsQuery query(shape);
     query.m_filterData.m_collisionFilterInfo = 0x60022;
-    query.m_filter = world->getCollisionFilter();
+    query.m_filter = pw->getCollisionFilter();
     hknpAnyHitCollector collector;
     bhkWorldReadGuard lock(apWorld->spWorldNP);
     hkTransformf queryTransf;
     queryTransf.setIdentity();
-    world->getClosestPoints(query, queryTransf, &collector);
+    pw->getClosestPoints(query, queryTransf, &collector);
     result = !collector.m_hasHit;
   }
   return result;
@@ -1460,8 +1460,8 @@ namespace
     // src: PC_PDB_2019 0x1424df160
     void LinkCrossCellTriangleEdges(BSScrapArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> >& arspNavmeshes)
     {
-        const unsigned int uiNavmeshCount = arspNavmeshes.size;
-        for (unsigned int uiNavmesh = 0; uiNavmesh < uiNavmeshCount; ++uiNavmesh)
+        const unsigned int uinavmeshCount = arspNavmeshes.size;
+        for (unsigned int uiNavmesh = 0; uiNavmesh < uinavmeshCount; ++uiNavmesh)
         {
             BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> spNavmesh = arspNavmeshes[uiNavmesh];
             TESObjectCELL* pParentCell = spNavmesh->GetParentCell();
@@ -1470,17 +1470,17 @@ namespace
                 const unsigned short usTriangleCount = static_cast<unsigned short>(spNavmesh->Triangles.size);
                 for (unsigned short usTri = 0; usTri < usTriangleCount; ++usTri)
                 {
-                    BSNavmeshTriangle& tri = spNavmesh->Triangles[usTri];
-                    if (!tri.GetFlag(5))
+                    BSNavmeshTriangle& ptriA = spNavmesh->Triangles[usTri];
+                    if (!ptriA.GetFlag(5))
                     {
                         for (unsigned int uiVert = 0; uiVert < 3; ++uiVert)
                         {
-                            if ((tri.TriangleFlags & (1u << uiVert)) == 0 && tri.Triangles[uiVert] == 0xffff)
+                            if ((ptriA.TriangleFlags & (1u << uiVert)) == 0 && ptriA.Triangles[uiVert] == 0xffff)
                             {
-                                const NiPoint3& ptVert1 = spNavmesh->Vertices[tri.Vertices[uiVert]].Location;
-                                const NiPoint3& ptVert2 = spNavmesh->Vertices[tri.Vertices[(uiVert + 1) % 3]].Location;
+                                const NiPoint3& ptVert1 = spNavmesh->Vertices[ptriA.Vertices[uiVert]].Location;
+                                const NiPoint3& ptVert2 = spNavmesh->Vertices[ptriA.Vertices[(uiVert + 1) % 3]].Location;
                                 bool bFound = false;
-                                for (unsigned int uiOtherNavmesh = uiNavmesh + 1; uiOtherNavmesh < uiNavmeshCount && !bFound; ++uiOtherNavmesh)
+                                for (unsigned int uiOtherNavmesh = uiNavmesh + 1; uiOtherNavmesh < uinavmeshCount && !bFound; ++uiOtherNavmesh)
                                 {
                                     BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> spOtherNavmesh = arspNavmeshes[uiOtherNavmesh];
                                     if (pParentCell != spOtherNavmesh->GetParentCell())
@@ -2064,9 +2064,9 @@ void SnapPositionToWorld(bhkWorld* apWorld, const NiPoint3A& arStartPos, const f
 
     DecalCaster::ShapeCast(apWorld, endPos, arStartPos, 0.1f, collector, customDecalLayerCollision);
 
-    for (int i = 0; i < collector.getNumHits(); ++i)
+    for (int hitIndex = 0; hitIndex < collector.getNumHits(); ++hitIndex)
     {
-        const hknpCollisionResult& hit = collector.getHits()[i];
+        const hknpCollisionResult& hit = collector.getHits()[hitIndex];
         TESObjectREFR* phitRef = TESHavokUtilities::FindBodyIdRef(*apWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
         if (!phitRef || !phitRef->IsCreated())
         {

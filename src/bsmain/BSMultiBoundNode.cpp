@@ -586,10 +586,10 @@ void BSMultiBoundNode::UpdateWorldBound()
         return;
     }
 
-    unsigned int count = children.m_usSize;
+    unsigned int isize = children.m_usSize;
     worldBound.m_iRadiusAsInt = 0;
     unsigned int i = 0;
-    for (; i < count; ++i)
+    for (; i < isize; ++i)
     {
         NiAVObject* child = children[i];
         if (child && child->worldBound.m_iRadiusAsInt)
@@ -599,7 +599,7 @@ void BSMultiBoundNode::UpdateWorldBound()
             break;
         }
     }
-    for (; i < count; ++i)
+    for (; i < isize; ++i)
     {
         NiAVObject* child = children[i];
         if (child && child->worldBound.m_iRadiusAsInt)

@@ -782,16 +782,16 @@ extern "C" void AnimationObjects_FinishLoadGame(AnimationObjects* self)
     }
     do {
         void* rdx = self->AnimObject_pBuffer[i];
-        bool skip = true;
+        bool increment = true;
         if (rdx != nullptr &&
             *reinterpret_cast<void**>(static_cast<uint8_t*>(rdx) + 0x30) != nullptr &&
             *(static_cast<uint8_t*>(rdx) + 0x41) != 0) {
             *(static_cast<uint8_t*>(rdx) + 0x41) = 0;
             void* rcx = self->AnimObject_pBuffer[i];
             void* arg = *reinterpret_cast<void**>(static_cast<uint8_t*>(rcx) + 0x30);
-            skip = !AnimationObjects_Loaded(self, arg, 1);
+            increment = !AnimationObjects_Loaded(self, arg, 1);
         }
-        if (skip) {
+        if (increment) {
             ++i;
         }
     } while (i < self->AnimObject_iSize);
@@ -901,19 +901,19 @@ void AnimationObjects::AnimationObjects_Update()
 {
     BSNonReentrantSpinLock* heldLock = &lock;
     heldLock->Lock();
-    uint32_t index = 0;
+    uint32_t i = 0;
     BSAnimationUpdateData updateData;
-    if (count > index)
+    if (count > i)
     {
         do
         {
             BSTSmartPointer_BSAnimationGraphManager spobjectAnimGraph;
-            IAnimationGraphManagerHolder* source = sources[index];
+            IAnimationGraphManagerHolder* source = sources[i];
             if (spobjectAnimGraph.Get(source) && spobjectAnimGraph.pPtr)
                 BSAnimationGraphManager_Update(spobjectAnimGraph.pPtr, &updateData);
             spobjectAnimGraph.Release();
-            ++index;
-        } while (index < count);
+            ++i;
+        } while (i < count);
     }
     if (heldLock)
         heldLock->Unlock();
@@ -1408,10 +1408,10 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 uint32_t BSTArray_Add_AnimationObject(ObjectPointerArray* array, AnimationObject* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
-    if (index != uint32_t(-1))
-        new (static_cast<LocalObjectPointer*>(array->data) + index) LocalObjectPointer(aP0);
-    return index;
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
+    if (iindex != uint32_t(-1))
+        new (static_cast<LocalObjectPointer*>(array->data) + iindex) LocalObjectPointer(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationObject
 
@@ -1605,11 +1605,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, Tra
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
                 }
             }
@@ -1679,32 +1679,32 @@ namespace BSVisit
 template <class TVisitor>
 BSVisitControl TraverseScenegraphAVObjects( NiAVObject* apAVObject, const TVisitor* visitor )
 {
-    BSVisitControl result = BSVC_CONTINUE;
+    BSVisitControl econtrol = BSVC_CONTINUE;
     if ( apAVObject != nullptr )
     {
         if ( apAVObject->m_pVtbl->IsLight( apAVObject ) != nullptr )
             apAVObject->m_pVtbl->SetAppCulled( apAVObject, true );
-        NiNode* node = apAVObject->m_pVtbl->IsNode_2( apAVObject );
-        if ( node != nullptr )
+        NiNode* pnode = apAVObject->m_pVtbl->IsNode_2( apAVObject );
+        if ( pnode != nullptr )
         {
-            unsigned int icount = node->m_kChildren.m_usEmptyRunStart;
+            unsigned int icount = pnode->m_kChildren.m_usEmptyRunStart;
             unsigned int i = 0;
             if ( icount != 0 )
             {
                 size_t offset = 0;
                 do
                 {
-                    if ( result == BSVC_STOP )
+                    if ( econtrol == BSVC_STOP )
                         break;
-                    NiAVObject* child = *(NiAVObject**)( (char*)node->m_kChildren.m_ppObjects + offset );
-                    result = TraverseScenegraphAVObjects( child, visitor );
+                    NiAVObject* child = *(NiAVObject**)( (char*)pnode->m_kChildren.m_ppObjects + offset );
+                    econtrol = TraverseScenegraphAVObjects( child, visitor );
                     ++i;
                     offset += sizeof( NiAVObject* );
                 } while ( i < icount );
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // The instance the animation object loader calls.  src: PDB 1.10.155

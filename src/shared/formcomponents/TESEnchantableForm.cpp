@@ -98,13 +98,13 @@ void TESEnchantableForm_InitComponent(TESEnchantableForm* slot, TESForm* apOwner
 {
     if (slot->serializedFormId)
     {
-        uint32_t formId = static_cast<uint32_t>(slot->serializedFormId);
+        uint32_t tempint = static_cast<uint32_t>(slot->serializedFormId);
         if (apOwner)
         {
             PluginFile* file = TESForm_GetFile(apOwner, -1);
-            TESForm_AddCompileIndex(&formId, file);
+            TESForm_AddCompileIndex(&tempint, file);
         }
-        slot->pFormEnchanting = dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(formId));
+        slot->pFormEnchanting = dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(tempint));
         if (!slot->pFormEnchanting && apOwner)
         {
             const FormOperations* operations = *reinterpret_cast<const FormOperations* const*>(apOwner);

@@ -551,19 +551,19 @@ void CombatPath::GetSpeedName(char* apSpeedName, unsigned int auiLength) const
     }
     else
         fCurrentSpeed = 0.0f;
-    for (int iSpeed = SPEED_RUN; iSpeed >= SPEED_NONE; --iSpeed)
+    for (int i = SPEED_RUN; i >= SPEED_NONE; --i)
     {
-        float fSpeed = CalculateSpeed(static_cast<SPEED>(iSpeed));
-        if (fabsf(fCurrentSpeed - fSpeed) < 1.0f)
+        float ftestSpeed = CalculateSpeed(static_cast<SPEED>(i));
+        if (fabsf(fCurrentSpeed - ftestSpeed) < 1.0f)
         {
-            strcpy_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[iSpeed]);
+            strcpy_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[i]);
             return;
         }
-        if (fCurrentSpeed > fSpeed)
+        if (fCurrentSpeed > ftestSpeed)
         {
-            strcpy_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[iSpeed]);
+            strcpy_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[i]);
             strcat_s(apSpeedName, auiLength, "/");
-            strcat_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[iSpeed + 1]);
+            strcat_s(apSpeedName, auiLength, pCombatPathSpeedNameArray[i + 1]);
             return;
         }
     }

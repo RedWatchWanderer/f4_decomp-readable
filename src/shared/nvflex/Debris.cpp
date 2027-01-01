@@ -287,10 +287,10 @@ ExplosionTemplate* GetExplosion(const char* weaponName)
     }
     *pDest = 0;
 
-    for (unsigned int i = 0; i < count; ++i)
+    for (unsigned int index = 0; index < count; ++index)
     {
-        if (_stricmp(NVFlex_explosionTemplates[i]->weapon, strippedName) == 0)
-            return NVFlex_explosionTemplates[i];
+        if (_stricmp(NVFlex_explosionTemplates[index]->weapon, strippedName) == 0)
+            return NVFlex_explosionTemplates[index];
     }
 
     return NVFlex_explosionTemplates[0];
@@ -361,10 +361,10 @@ NVFlex::CreatureTemplate* NVFlex::GetCreatureTemplate(const char* creatureName)
     }
     *q = 0;
 
-    for (unsigned int i = 0; i < numTemplates; ++i)
+    for (unsigned int index = 0; index < numTemplates; ++index)
     {
-        if (_stricmp(NVFlex_creatureTemplates[i]->creature, strippedName) == 0)
-            return NVFlex_creatureTemplates[i];
+        if (_stricmp(NVFlex_creatureTemplates[index]->creature, strippedName) == 0)
+            return NVFlex_creatureTemplates[index];
     }
     return 0;
 }
@@ -687,11 +687,11 @@ int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAV
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(child, visitor);
                 }
             }
@@ -1769,15 +1769,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1402616b0  bscore/BSTArray.inl:584
@@ -1793,11 +1793,11 @@ struct NVFlex_DebrisTemplatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t NVFlex_DebrisTemplatePtrArray::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Add(NVFlex_DebrisTemplate* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(NVFlex_DebrisTemplate*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NVFlex_DebrisTemplate**>(data)[index]) NVFlex_DebrisTemplate*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(NVFlex_DebrisTemplate*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NVFlex_DebrisTemplate**>(data)[iindex]) NVFlex_DebrisTemplate*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Add
 
@@ -1814,11 +1814,11 @@ struct NVFlex_ExplosionTemplatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t NVFlex_ExplosionTemplatePtrArray::BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Add(NVFlex_ExplosionTemplate* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(NVFlex_ExplosionTemplate*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NVFlex_ExplosionTemplate**>(data)[index]) NVFlex_ExplosionTemplate*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(NVFlex_ExplosionTemplate*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NVFlex_ExplosionTemplate**>(data)[iindex]) NVFlex_ExplosionTemplate*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Add
 
@@ -1835,11 +1835,11 @@ struct BSTriShapePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTriShapePtrArray::BSTArray_BSTriShape_BSTArrayHeapAllocator_Add(BSTriShape* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTriShape*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTriShape**>(data)[index]) BSTriShape*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTriShape*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTriShape**>(data)[iindex]) BSTriShape*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_Add
 
@@ -1875,13 +1875,13 @@ uint32_t BSTArray_Add_DebrisTemplate(ItemContainer_1402617d0* array, void* amVal
     Functor_1402617d0 functor;
     functor.unk00 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.unk08 = &array->storage;
-    const uint32_t index = array->base.AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), capacity, 0x18);
+    const uint32_t iindex = array->base.AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor), capacity, 0x18);
     functor.unk00 = BSTArrayBase_IAllocatorFunctor_vftable;
-    const uint64_t wordIndex = static_cast<uint64_t>(index) * 3;
-    ArrayItem_1402617d0* item = reinterpret_cast<ArrayItem_1402617d0*>(static_cast<uint64_t*>(array->storage.data) + wordIndex);
-    if (item)
-        BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(item, amValue, wordIndex);
-    return index;
+    const uint64_t wordIndex = static_cast<uint64_t>(iindex) * 3;
+    ArrayItem_1402617d0* ploc = reinterpret_cast<ArrayItem_1402617d0*>(static_cast<uint64_t*>(array->storage.data) + wordIndex);
+    if (ploc)
+        BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(ploc, amValue, wordIndex);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_DebrisTemplate
 
@@ -1898,9 +1898,9 @@ uint32_t NiPoint3Array::Add(NiPoint3&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
-    new (&static_cast<NiPoint3*>(data)[index]) NiPoint3(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
+    new (&static_cast<NiPoint3*>(data)[iindex]) NiPoint3(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_Debris
 
@@ -2200,9 +2200,9 @@ typedef BSTArray<NVFlex::DebrisTemplate*, BSTArrayHeapAllocator> DebrisTemplates
 template <>
 // src: PC_PDB_2019 0x140261c10
 void BSTArray<DebrisTemplates, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
-    DebrisTemplates* next = static_cast<DebrisTemplates*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~DebrisTemplates();
+    DebrisTemplates* ploc = static_cast<DebrisTemplates*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~DebrisTemplates();
 }
 }   // namespace ns_BSTArray_DestructItems_DebrisTemplate
 

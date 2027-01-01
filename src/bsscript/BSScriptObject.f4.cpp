@@ -222,15 +222,15 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
     }
     bool result;
     if (flags & 1) {
-        uint32_t count = BSScript_ObjectTypeInfo_GetVariableCount(type);
-        result = ok && BSStorage_Write_unsigned_int(&stream, count) == BSStorageDefs::NONE;
-        for (uint32_t i = 0; result && i < count; ++i) {
-            result = result && BSScript_Variable_WriteVariable(&variables[i], &stream, akSaveLoadInterface);
+        uint32_t uivarCount = BSScript_ObjectTypeInfo_GetVariableCount(type);
+        result = ok && BSStorage_Write_unsigned_int(&stream, uivarCount) == BSStorageDefs::NONE;
+        for (uint32_t uicurVar = 0; result && uicurVar < uivarCount; ++uicurVar) {
+            result = result && BSScript_Variable_WriteVariable(&variables[uicurVar], &stream, akSaveLoadInterface);
             if (!result) {
                 CachedString_BSFixedString_ctor typeName;
                 BSScript_Object_pHandlePolicy->ConvertHandleToString(handle, &typeName.str);
                 BSFixedString varName("<unknown variable>");
-                BSScript_ObjectTypeInfo_GetNameForVariable(type, &varName, i);
+                BSScript_ObjectTypeInfo_GetNameForVariable(type, &varName, uicurVar);
                 FormatTextBuffer(serrorText, 0x400, "Failed to write variable %s on script %s attached to %s to save game", BSFixedString_QString(&varName), BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
                 ErrorText error(serrorText);
                 akVM->PostCachedErrorToLogger(error, 2);

@@ -202,9 +202,9 @@ namespace NVGodrays {
 // src: PC_PDB_2019 0x1428785d0
 void BeginAccumulation(NiCamera *apViewerCam, unsigned aiViewerSceneIdx, unsigned aiViewerDepthIdx,
                        MediumSettings *apMedium) {
-  ID3D11DeviceContext *context = BSGraphics_pContext;
-  int quality = iNVGodraysQuality_uValue_str > 3 ? 3 : (iNVGodraysQuality_uValue_str < 0 ? 0 : iNVGodraysQuality_uValue_str);
-  NVGodrays_quality_settings = &QUALITY_SETTINGS[quality];
+  ID3D11DeviceContext *renderCtx = BSGraphics_pContext;
+  int quality_level = iNVGodraysQuality_uValue_str > 3 ? 3 : (iNVGodraysQuality_uValue_str < 0 ? 0 : iNVGodraysQuality_uValue_str);
+  NVGodrays_quality_settings = &QUALITY_SETTINGS[quality_level];
 
   GFSDK_GodraysLib_MediumDesc mediumDesc;
   GFSDK_GodraysLib_ViewerDesc viewerDesc;
@@ -249,11 +249,11 @@ void BeginAccumulation(NiCamera *apViewerCam, unsigned aiViewerSceneIdx, unsigne
   mediumDesc.vExtra.g = vExtra.g;
   mediumDesc.vExtra.b = vExtra.b;
 
-  unsigned sceneTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, aiViewerSceneIdx);
+  unsigned viewerSceneIdx = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, aiViewerSceneIdx);
   unsigned depthTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, aiViewerDepthIdx);
   const Quality *q = NVGodrays_quality_settings;
   GFSDK_GodraysLib_BeginAccumulation(
-      NVGodrays_godrays_ctx, context, &viewerDesc, BSGraphics_gRenderer.Data.pRenderTargetsA[sceneTarget].pRTView,
+      NVGodrays_godrays_ctx, renderCtx, &viewerDesc, BSGraphics_gRenderer.Data.pRenderTargetsA[viewerSceneIdx].pRTView,
       BSGraphics_gRenderer.Data.pDepthStencilTargetsA[depthTarget].pSRViewDepth, &mediumDesc, NVGodrays_distance_scale,
       GFSDK_GODRAYS_TECHNIQUE_PHASE, q->bufferSize, true, q->sampleCount);
   BSGraphics_Renderer_SetShaders(&BSGraphics_gRenderer, 0, 0, 0, 0);

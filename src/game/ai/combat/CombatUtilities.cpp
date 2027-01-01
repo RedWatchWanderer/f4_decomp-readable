@@ -2267,14 +2267,14 @@ public:
 
 bool CombatUtilities::CheckLOS(Actor& arActor, Actor& arTarget)
 {
-    bool bLOS;
+    bool bresult;
     DetectionState* pState = arActor.GetDetectionState(&arTarget);
     NiPointer<DetectionState> spState = pState;
     if (!pState || GetElapsed(pState->fDetectionRunTimeStamp) >= 2.0f)
-        bLOS = CalculateLOS(&arActor, &arTarget, arActor.data.Location, arTarget.data.Location, -1);
+        bresult = CalculateLOS(&arActor, &arTarget, arActor.data.Location, arTarget.data.Location, -1);
     else
-        bLOS = pState->GetLOS();
-    return bLOS;
+        bresult = pState->GetLOS();
+    return bresult;
 }
 }   // namespace ns_CombatUtilities_CheckLOS
 
@@ -2890,9 +2890,9 @@ bool TraversalFlagsAreCompatible(unsigned char a, unsigned char b);
 
 bool CombatUtilities_GetMatchingEdge(const LocalBSFastNavmeshEdgeHandle& arEdge, unsigned char aucTraversalFlags, LocalBSFastNavmeshEdgeHandle& arMatchingEdge)
 {
-    unsigned int type = LocalBSNavmesh::GetEdgeType(arEdge);
+    unsigned int etype = LocalBSNavmesh::GetEdgeType(arEdge);
     LocalBSFastNavmeshEdgeHandle matchingEdge;
-    if (type - 1 > 1 && LocalBSNavmesh::GetMatchingEdge(arEdge, matchingEdge))
+    if (etype - 1 > 1 && LocalBSNavmesh::GetMatchingEdge(arEdge, matchingEdge))
     {
         uint16_t tri = matchingEdge.usTriangle;
         NavmeshData* navmesh = matchingEdge.pNavMesh;
@@ -4815,39 +4815,39 @@ public:
 bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 {
     const TESForm* item = arItem.pObject;
-    bool isOffensive = false;
+    bool boffensive = false;
     switch (item->GetFormType()) {
     case kEnchantment:
     case kSpell:
     case SCRL_ID:
-        isOffensive = static_cast<const MagicItem*>(item)->hostileCount > 0;
+        boffensive = static_cast<const MagicItem*>(item)->hostileCount > 0;
         break;
     case kWeapon: {
         const TESObjectWEAP* weapon = static_cast<const TESObjectWEAP*>(item);
-        isOffensive = true;
+        boffensive = true;
         if (weapon->weaponData.weaponType == TESObjectWEAP::kStaff) {
             const EnchantmentItem* enchantment = weapon->formEnchanting;
             if (!enchantment || enchantment->hostileCount <= 0) {
-                isOffensive = false;
+                boffensive = false;
             }
         }
         break;
     }
     case kAmmo:
-        isOffensive = true;
+        boffensive = true;
         break;
     case kShout: {
         const TESShout* shout = static_cast<const TESShout*>(item);
         const SpellItem* pspell = shout->variations[shout->GetHighestVariation()].pSpell;
         if (!pspell) {
-            isOffensive = false;
+            boffensive = false;
         } else {
-            isOffensive = pspell->hostileCount > 0;
+            boffensive = pspell->hostileCount > 0;
         }
         break;
     }
     }
-    return isOffensive;
+    return boffensive;
 }
 }   // namespace ns_CombatUtilities_IsOffensiveItem
 
@@ -6626,17 +6626,17 @@ public:
     unsigned int Add(U aP0, V aP1)
     {
         BSTArrayAllocatorFunctor<Allocator> functor(&allocator);
-        uint32_t index = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(T));
-        if (index != uint32_t(-1))
+        uint32_t iindex = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(T));
+        if (iindex != uint32_t(-1))
         {
             T value(aP0, aP1);
-            T* pEntry = static_cast<T*>(allocator.GetData()) + index;
+            T* pEntry = static_cast<T*>(allocator.GetData()) + iindex;
             if (pEntry)
             {
                 new (pEntry) T(value);
             }
         }
-        return index;
+        return iindex;
     }
 
     Allocator allocator;    // 0x00
@@ -6930,13 +6930,13 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         NiPoint3 rayStart = rStartLocation->Location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -6953,14 +6953,14 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -7149,13 +7149,13 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         NiPoint3 rayStart = rStartLocation->Location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -7172,14 +7172,14 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -7378,13 +7378,13 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         NiPoint3 rayStart = rStartLocation->location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -7401,14 +7401,14 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -7737,12 +7737,12 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSight
     if (BSPathingLocation_ResolveNavMeshInfo(arStartLocation) && BSPathingLocation_HasNavMeshData(arStartLocation))
     {
         BSFastNavmeshEdgeLocation intersectionEdgeLocation;
-        const bool reachedTarget = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
+        const bool bresult = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
         Navmesh* mesh = BSNavmesh_QNavmeshInfo(intersectionEdgeLocation.pNavMesh);
         BSPathingLocation position;
         BSPathingLocation_operator_assign(arIntersection, BSPathingLocation_ctor_ushort(&position, &intersectionEdgeLocation.Location, mesh, intersectionEdgeLocation.usTriangle));
         BSPathingLocation_dtor(&position);
-        return reachedTarget;
+        return bresult;
     }
 
     BSPathingLocation_operator_assign(arIntersection, arStartLocation);
@@ -8319,18 +8319,18 @@ template <>
 BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach<lambda_2f4071ce1e7aa93fe795c979d4586da5>(
     const lambda_2f4071ce1e7aa93fe795c979d4586da5& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     const EquippedItem* pIter = begin();
     const EquippedItem* pEnd = end();
     for (; pIter != pEnd; ++pIter)
     {
-        eResult = functor(*pIter);
-        if (eResult != BSContainer::kContinue)
+        result = functor(*pIter);
+        if (result != BSContainer::kContinue)
         {
             break;
         }
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2f4071ce
 
@@ -9066,9 +9066,9 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_a33a0595(void* arFunctor) {
     if (lock)
         BSSpinLock_Lock(lock, 0);
     int result;
-    EventHandler* handler = AIProcess_GetEquippedItemArray();
-    if (handler)
-        result = handler->BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a33a0595(arFunctor);
+    EventHandler* parray = AIProcess_GetEquippedItemArray();
+    if (parray)
+        result = parray->BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a33a0595(arFunctor);
     else
         result = 1;
     if (lock) {
@@ -9100,10 +9100,10 @@ int AIProcess_ForEachEquippedItem_lambda_e3ac6f6d(void* self, void* arFunctor)
     if (lock)
         BSSpinLock_Lock(lock, 0);
 
-    void* object = AIProcess_GetEquippedItemArray(self);
+    void* parray = AIProcess_GetEquippedItemArray(self);
     int result;
-    if (object)
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d(object, arFunctor);
+    if (parray)
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d(parray, arFunctor);
     else
         result = 1;
 
@@ -9295,10 +9295,10 @@ void AvoidTable::ForEachImpl<AvoidForEachFunctor>(const AvoidForEachFunctor& a_f
 {
     ConstIterator it = begin();
     ConstIterator endIt = end();
-    BSContainer::ForEachResult res = BSContainer::Continue;
-    while (it != endIt && res == BSContainer::Continue)
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (it != endIt && eresult == BSContainer::Continue)
     {
-        res = a_functor(*it);
+        eresult = a_functor(*it);
         ++it;
     }
 }
@@ -9942,15 +9942,15 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
+	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (ploc)
 	{
 	ploc->pNavMesh = amValue->pNavMesh;
 	ploc->usTriangle = (unsigned short)amValue->usTriangle;
 	ploc->iEdgeIndex = amValue->iEdgeIndex;
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities
 

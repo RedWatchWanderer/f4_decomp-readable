@@ -569,16 +569,16 @@ void BSScript_Array_DumpToLogIfObjIs(BSScript::Array* array, ObjectCollection* c
 
 void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, ObjectCollection* arLogger, const ObjectFilter& aPredicate, CollectContext* aNameGenerator)
 {
-    uint32_t type = variable->BSScript_TypeInfo_GetRawType();
-    if (type == 1) {
+    uint32_t erawType = variable->BSScript_TypeInfo_GetRawType();
+    if (erawType == 1) {
         BSScript::Object* const& object = variable->GetObject();
         if (object && aPredicate(*object))
             BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(arLogger, aNameGenerator, ::BSScript::ErrorLogger::ERR_INFO);
-    } else if (type == 7) {
+    } else if (erawType == 7) {
         BSScript::Struct* const& structure = variable->GetStruct();
         if (structure)
             BSScript_Struct_DumpToLogIfObjIs(structure, arLogger, aPredicate, aNameGenerator);
-    } else if (type == 6) {
+    } else if (erawType == 6) {
         const BSScript::Variable& inner = variable->GetVariable();
         BSScript::Variable copy;
         copy.BSScript_Variable_Assign(inner);
@@ -627,7 +627,7 @@ struct TempDescriptor {
 // through a temporary descriptor.  src: reasoned name
 void Variable::ClearRefVariables()
 {
-    int32_t kind = BSScript_TypeInfo_GetRawType(this);
+    int32_t erawType = BSScript_TypeInfo_GetRawType(this);
     uint32_t VarType_uData_eRawType = this->VarType_uData_eRawType;
 
     if ((uint32_t)(VarType_uData_eRawType - 0xb) <= 6)
@@ -635,9 +635,9 @@ void Variable::ClearRefVariables()
     if (VarType_uData_eRawType >= 0x12 && (VarType_uData_eRawType & 1) != 0)
         goto cleanup;
 
-    if (kind == 1 || kind == 7)
+    if (erawType == 1 || erawType == 7)
         goto cleanup;
-    if (kind != 6)
+    if (erawType != 6)
         return;
 
     {
@@ -1005,16 +1005,16 @@ bool UInt64ScrapTree::InsertEntry(
     Node *node, unsigned &split, EntryAccum &result, const Key &key,
     const Key &value, PreviousValueInvokedDetect<NoOpFunctor> &existing,
     bool unique) {
-  const unsigned size = node->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  const unsigned uiused = node->size;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (key <= node->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && node->keys[hi].key == key) {
+  if (hi < uiused && node->keys[hi].key == key) {
     if (!unique) {
       existing.countAdded = 0;
       return true;
@@ -1022,22 +1022,22 @@ bool UInt64ScrapTree::InsertEntry(
     existing.countAdded = 0;
     return false;
   }
-  EntryAccum incoming;
-  incoming.right = 0;
-  Node *child = node->children[hi];
-  if (child) {
-    bool ok = InsertEntry(child, split, incoming, key, value, existing, unique);
+  EntryAccum accum;
+  accum.right = 0;
+  Node *pnextNode = node->children[hi];
+  if (pnextNode) {
+    bool ok = InsertEntry(pnextNode, split, accum, key, value, existing, unique);
     if (!split)
       return ok;
   } else {
-    incoming.entry.key = key;
+    accum.entry.key = key;
     split = 1;
   }
-  if (size < Capacity) {
-    node->BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(hi, size);
-    new (node->keys + hi) Entry(incoming.entry);
-    node->children[hi + 1] = incoming.right;
-    node->size = size + 1;
+  if (uiused < Capacity) {
+    node->BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(hi, uiused);
+    new (node->keys + hi) Entry(accum.entry);
+    node->children[hi + 1] = accum.right;
+    node->size = uiused + 1;
     split = 0;
     return true;
   }
@@ -1051,8 +1051,8 @@ bool UInt64ScrapTree::InsertEntry(
       bytes = moveCount * sizeof(Node *);
       memmove_s(node->children + 2 + hi, bytes, node->children + 1 + hi, bytes);
     }
-    new (node->keys + hi) Entry(incoming.entry);
-    node->children[hi + 1] = incoming.right;
+    new (node->keys + hi) Entry(accum.entry);
+    node->children[hi + 1] = accum.right;
     memcpy_s(right->keys, Half * sizeof(Entry), node->keys + Half,
              Half * sizeof(Entry));
     memcpy_s(right->children + 1, Half * sizeof(Node *),
@@ -1064,12 +1064,12 @@ bool UInt64ScrapTree::InsertEntry(
       result.AdoptNodeEntry(node, Half);
       const unsigned prefix = shift - 1;
       right->BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(0, node, Half + 1, prefix);
-      new (right->keys + prefix) Entry(incoming.entry);
-      right->children[prefix + 1] = incoming.right;
+      new (right->keys + prefix) Entry(accum.entry);
+      right->children[prefix + 1] = accum.right;
       dest = shift;
     } else {
-      result.entry.key = incoming.entry.key;
-      result.right = incoming.right;
+      result.entry.key = accum.entry.key;
+      result.right = accum.right;
     }
     if (dest < Half)
       right->BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(dest, node, Half + dest, Half - dest);
@@ -1116,15 +1116,15 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
 bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *arpNode;
+    Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int status = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (status != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         Node* n = self->pAvailNodes;
         if (n != 0) {
             self->pAvailNodes = n->f30;
@@ -1133,13 +1133,13 @@ bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(BSTBTreePolicy* self, Node** 
             self->uiAllocatedSize += 6;
         }
         n->uiUsedEntries = 1;
-        n->f30 = cur;
+        n->f30 = pnode;
         n->f00 = accum.Entry;
         n->f38 = accum.pNode;
         *arpNode = n;
     }
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet
 
@@ -1711,32 +1711,32 @@ struct BTreeSearchNode
 // searching each level; true if a key compares equal, false at a null child.
 bool BSTBTreePolicy_Search_uint64(BTreeSearchNode const * apNode, TESObjectREFR * const & arKey, NoOpSearchFunctor & arFunctor)
 {
-    BTreeSearchNode const * pNode = apNode;
+    BTreeSearchNode const * pnode = apNode;
     bool bResult = false;
     for (;;)
     {
-        unsigned int uiCount = pNode->uiUsedEntries;
+        unsigned int uiCount = pnode->uiUsedEntries;
         unsigned int uiLow = 0;
-        unsigned int uiHigh = uiCount;
+        unsigned int uiright = uiCount;
         if (uiCount)
         {
             TESObjectREFR * pKey = arKey;
-            while (uiLow < uiHigh)
+            while (uiLow < uiright)
             {
-                unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (pKey <= pNode->Entries[uiMid])
-                    uiHigh = uiMid;
+                unsigned int uiindex = (uiLow + uiright) >> 1;
+                if (pKey <= pnode->Entries[uiindex])
+                    uiright = uiindex;
                 else
-                    uiLow = uiMid + 1;
+                    uiLow = uiindex + 1;
             }
-            if (uiHigh < uiCount && pNode->Entries[uiHigh] == pKey)
+            if (uiright < uiCount && pnode->Entries[uiright] == pKey)
             {
                 bResult = true;
                 break;
             }
         }
-        pNode = pNode->pNodes[uiHigh];
-        if (!pNode)
+        pnode = pnode->pNodes[uiright];
+        if (!pnode)
             break;
     }
     return bResult;

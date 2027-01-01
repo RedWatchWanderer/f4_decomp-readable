@@ -199,7 +199,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
   TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(this);
   NiPointer<TESObjectREFR> sptarget;
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-  int eState = apActor->State.GetSitSleepState();
+  int esitSleepState = apActor->State.GetSitSleepState();
   if (!sptarget || sptarget->IsDeleted()) {
     SetTargetForPackage(apActor);
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
@@ -230,12 +230,12 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
       bAtTarget = true;
     else if (!(fDist > fRadius))
       bAtTarget = true;
-  } else if (sptarget->IsFurniture() && eState) {
+  } else if (sptarget->IsFurniture() && esitSleepState) {
     bAtTarget = true;
   } else {
-    if (sptarget->IsFurniture() && !eState && sptarget->GetMarkerUsed(pMiddleHigh->iCurrentFurnitureMarkerId, true) &&
+    if (sptarget->IsFurniture() && !esitSleepState && sptarget->GetMarkerUsed(pMiddleHigh->iCurrentFurnitureMarkerId, true) &&
         !Actor_IsPathingComplete(apActor)) {
-      ClearFurniture(*apActor, (SIT_SLEEP_STATE)(eState + 9));
+      ClearFurniture(*apActor, (SIT_SLEEP_STATE)(esitSleepState + 9));
       ClearTarget();
       return false;
     }
@@ -246,7 +246,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
   if (!bAtTarget) {
     bool bAbort = false;
     if (!Actor_DidPathingFail(apActor)) {
-      if (eState == 3 || eState == 7) {
+      if (esitSleepState == 3 || esitSleepState == 7) {
         apActor->FinishSitSleep();
         return true;
       }
@@ -301,7 +301,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
       AddToProcedureIndexRunning(apActor, 1);
     if (!Actor_DidPathingFail(apActor)) {
       if (sptarget->IsFurniture()) {
-        if (eState == 3 || eState == 7) {
+        if (esitSleepState == 3 || esitSleepState == 7) {
           AddToProcedureIndexRunning(apActor, 1);
           SetTargetActivated(true);
           return true;
@@ -322,7 +322,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
     }
   } else if (!Actor_DidPathingFail(apActor)) {
     if (sptarget->IsFurniture()) {
-      if (eState == 3 || eState == 7) {
+      if (esitSleepState == 3 || esitSleepState == 7) {
         SetTargetActivated(true);
         return true;
       }

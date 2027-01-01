@@ -1193,13 +1193,13 @@ CombatPath* CombatPathUtilities::CreateLandingPath(Actor* apActor, const BGSWorl
     CombatFlagsT<__int64>& rFlags = flags;
     rFlags.Flags |= 0x400;
 
-    CombatPath* pPath = CreateCombatPath(apActor, landRequest, location, flags);
+    CombatPath* ppath = CreateCombatPath(apActor, landRequest, location, flags);
 
     CombatPathingRequest* pRequest = landRequest.spRequest;
     if (pRequest && _InterlockedDecrement((long*)&pRequest->uiRefCount) == 0)
         delete pRequest;
 
-    return pPath;
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateLandingPath_BGSWorldLocation
 
@@ -1270,7 +1270,7 @@ CombatPath* CombatPathUtilities::CreateHoverPath(Actor* apActor, const BSScrapAr
 	CombatPathRequestHover hoverRequest(arDestinationArray);
 	CombatFlagsT<__int64> flags[1];
 	flags[0].Flags = aParameters.Flags | (1 << 10);
-	CombatPath* pPath = CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(apActor, hoverRequest, flags[0]);
+	CombatPath* ppath = CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(apActor, hoverRequest, flags[0]);
 	BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(&hoverRequest.m_goals);
 	CombatPathingRequest* pObject = hoverRequest.spRequest;
 	if (pObject != NULL) {
@@ -1278,7 +1278,7 @@ CombatPath* CombatPathUtilities::CreateHoverPath(Actor* apActor, const BSScrapAr
 			delete pObject;
 		}
 	}
-	return pPath;
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateHoverPath
 
@@ -1713,7 +1713,7 @@ extern "C" int CombatPathUtilities_GetSpeed(float speed);
 
 extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
 {
-    int result = 0;
+    int espeed = 0;
     if (Actor_GetWantSprinting(apActor)) {
         return 7;
     }
@@ -1722,7 +1722,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
         if (Actor_GetCurrentPathingRequest(apActor, &sprequest)) {
             void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sprequest) + 0x100);
             void** vtbl = *reinterpret_cast<void***>(inner);
-            result = CombatPathUtilities_GetSpeed(reinterpret_cast<float(*)(void*)>(vtbl[1])(inner));
+            espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<float(*)(void*)>(vtbl[1])(inner));
         }
     }
     if (sprequest != nullptr) {
@@ -1732,7 +1732,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
         }
     }
-    return result;
+    return espeed;
 }
 }   // namespace ns_CombatPathUtilities_GetDesiredSpeed
 
@@ -2047,7 +2047,7 @@ public:
 bool CombatPathUtilities::CheckLocationNearPath(const CombatPathingSolution& arPath, BSPathingLocation& arLocation,
                                               float afDistance, NiPoint3& arClosestLocation)
 {
-    bool found = false;
+    bool bresult = false;
     __declspec(align(16)) NiPoint3A currentPathLocation;
     if (arPath.spPath.pPtr && arPath.spPath.pPtr->CurrentPathingNodes.size >= 2 &&
         arPath.spPath.pPtr->ComputeLocationFromParameter(arPath.fPosition, currentPathLocation))
@@ -2075,18 +2075,18 @@ bool CombatPathUtilities::CheckLocationNearPath(const CombatPathingSolution& arP
             closestLocationArray.InitialReserve(16);
             CombatPathingSolution_ForEachPathSegment_lambda_3d75c1ac(arPath, NearPathSegmentVisitor(arLocation, arPath, fmaxDistanceSquared, closestLocationArray));
 
-            for (unsigned int index = 0; index < closestLocationArray.size; ++index)
+            for (unsigned int i = 0; i < closestLocationArray.size; ++i)
             {
-                if (found)
+                if (bresult)
                     break;
 
-                found = CombatUtilities::CheckNavmeshLineOfSight(arLocation, closestLocationArray[index].First);
-                arClosestLocation = found ? closestLocationArray[index].First : arClosestLocation;
+                bresult = CombatUtilities::CheckNavmeshLineOfSight(arLocation, closestLocationArray[i].First);
+                arClosestLocation = bresult ? closestLocationArray[i].First : arClosestLocation;
             }
             closestLocationArray.Release();
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_CombatPathUtilities_CheckLocationNearPath_NiPoint3
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -2802,14 +2802,14 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFollow::IsGoal(const Comb
         if (found == -1)
             found = lo;
     }
-    unsigned int index = hit ? found : 0xFFFFFFFFu;
-    if (index != 0xFFFFFFFFu) {
+    unsigned int uiindex = hit ? found : 0xFFFFFFFFu;
+    if (uiindex != 0xFFFFFFFFu) {
         unsigned int desired = uiDesiredGoalIndex;
-        if (index == desired
+        if (uiindex == desired
             || uiCurrentGoalIndex == 0xFFFFFFFF
-            || CombatUtilities::CheckDistanceCloser(kGoalLocations[index].kPoint, kGoalLocations[uiCurrentGoalIndex].kPoint, kGoalLocations[desired].kPoint)) {
-            uiCurrentGoalIndex = index;
-            result = (index != desired) + 1;
+            || CombatUtilities::CheckDistanceCloser(kGoalLocations[uiindex].kPoint, kGoalLocations[uiCurrentGoalIndex].kPoint, kGoalLocations[desired].kPoint)) {
+            uiCurrentGoalIndex = uiindex;
+            result = (uiindex != desired) + 1;
         }
     }
     return (CombatPathingGoalPolicy::RESULT)result;
@@ -4218,14 +4218,14 @@ template <>
 template <>
 void BSTArray<BSPathingStart, BSScrapArrayAllocator>::ConstructItems<BSPathingLocation>(unsigned int aiStartIndex, unsigned int aiCount, BSPathingLocation aP0)
 {
-    BSPathingStart* pItem = (BSPathingStart*)pBuffer + aiStartIndex;
+    BSPathingStart* ploc = (BSPathingStart*)pBuffer + aiStartIndex;
     if (aiCount)
     {
         uint64_t i = aiCount;
         do
         {
-            new (pItem) BSPathingStart(aP0);
-            ++pItem;
+            new (ploc) BSPathingStart(aP0);
+            ++ploc;
         } while (--i);
     }
 }
@@ -4262,16 +4262,16 @@ void BSTArray_ConstructItems_BSVirtualPathingNode_uchar(RangeArray* self, unsign
         data = (BSVirtualPathingNode*)((char*)self + 8);
     else
         data = (BSVirtualPathingNode*)self->m_pData;
-    BSVirtualPathingNode* element = data + aiStartIndex;
+    BSVirtualPathingNode* ploc = data + aiStartIndex;
 
     if (aiCount)
     {
         uint64_t remaining = aiCount;
         do
         {
-            if (element)
-                BSVirtualPathingNode_ctor_uchar(element, aP0, aP1);
-            element = (BSVirtualPathingNode*)((char*)element + 0x38);
+            if (ploc)
+                BSVirtualPathingNode_ctor_uchar(ploc, aP0, aP1);
+            ploc = (BSVirtualPathingNode*)((char*)ploc + 0x38);
         } while (--remaining);
     }
     BSPathingLocation_dtor(aP0);
@@ -4341,18 +4341,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x1A0);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPathUtilities(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x148);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities_14(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPathUtilities_14(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -4360,16 +4360,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(A
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x168);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities_10(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPathUtilities_10(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x110);
-			made = memory ? CombatPathT_ctor_CombatPathUtilities_16(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPathUtilities_16(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow
 
@@ -4459,18 +4459,18 @@ inline bool UseLargeKind(Actor* owner, CombatFlagsT_int64 flags)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationActor(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-    CombatPath* result;
+    CombatPath* ppath;
     if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
     {
         if (UseLargeKind(apActor, aParameters))
         {
             void* memory = Allocate(0x118);
-            result = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = Allocate(0xc0);
-            result = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
     else
@@ -4478,16 +4478,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
         if (UseLargeKind(apActor, aParameters))
         {
             void* memory = Allocate(0xe0);
-            result = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = Allocate(0x88);
-            result = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    result->Setup(aParameters);
-    return result;
+    ppath->Setup(aParameters);
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
@@ -4691,18 +4691,18 @@ static inline void* AllocateNode(size_t size)
 // Creates the node type the owner and flags call for, and initialises it with the flags.
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-    CombatPath* node;
+    CombatPath* ppath;
     if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
     {
         if (UsesSharedNode(apActor, aParameters))
         {
             void* memory = AllocateNode(0xf8);
-            node = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = AllocateNode(0xa0);
-            node = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
     else
@@ -4710,16 +4710,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
         if (UsesSharedNode(apActor, aParameters))
         {
             void* memory = AllocateNode(0xc0);
-            node = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
             void* memory = AllocateNode(0x68);
-            node = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+            ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    node->Initialize(aParameters);
-    return node;
+    ppath->Initialize(aParameters);
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
@@ -4782,18 +4782,18 @@ static void* AllocateObject(size_t size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* object;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = AllocateObject(0x110);
-			object = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = AllocateObject(0xB8);
-			object = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -4801,16 +4801,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = AllocateObject(0xD8);
-			object = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = AllocateObject(0x80);
-			object = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	object->vtbl->Init(object, aParameters);
-	return object;
+	ppath->vtbl->Init(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
@@ -5006,18 +5006,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* apActor, void* arRequest, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x98);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 	}
 	else
@@ -5025,16 +5025,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* a
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xB8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x60);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(memory, apActor, arRequest, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestHover
 
@@ -5101,18 +5101,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -5120,16 +5120,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding(Actor*
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x78);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding
 
@@ -5346,18 +5346,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x128);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -5365,16 +5365,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_Comb
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x98);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
@@ -5441,18 +5441,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x100);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA8);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -5460,16 +5460,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* a
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xC8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x70);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit
 
@@ -5519,7 +5519,7 @@ void MemoryManager_UpdateInitState(unsigned char*, unsigned*);
 // CreateCombatPath<CombatPathRequestRotatePath, CombatPathDestinationLocation>  // src: PDB 1.10.155
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Actor* apActor, const CombatPathDestinationLocation* arDestination, CombatFlagsT_int64 aParameters)
 {
-    CombatPath* path;
+    CombatPath* ppath;
 
     if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters.Flags) != 0)
     {
@@ -5534,7 +5534,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
             void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xf8, 0, 0);
             if (mem)
             {
-                path = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
+                ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
                 goto done;
             }
         }
@@ -5545,7 +5545,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
             void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa0, 0, 0);
             if (mem)
             {
-                path = (CombatPath*)CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
+                ppath = (CombatPath*)CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
                 goto done;
             }
         }
@@ -5563,7 +5563,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
             void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xc0, 0, 0);
             if (mem)
             {
-                path = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
+                ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
                 goto done;
             }
         }
@@ -5574,17 +5574,17 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
             void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x68, 0, 0);
             if (mem)
             {
-                path = (CombatPath*)CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
+                ppath = (CombatPath*)CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
                 goto done;
             }
         }
     }
 
-    path = nullptr;
+    ppath = nullptr;
 
 done:
-    path->vtbl->BuildRequest(path, aParameters.Flags);
-    return path;
+    ppath->vtbl->BuildRequest(ppath, aParameters.Flags);
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath
 
@@ -5651,18 +5651,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x118);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -5670,16 +5670,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_Comba
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xE0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x88);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
@@ -5746,18 +5746,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -5765,16 +5765,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_Comba
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x68);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
@@ -5853,26 +5853,26 @@ inline bool Actor::UseFullHandler(CombatFlagsT_int64 flags)
 
 CombatPath* Actor::CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationRef(void* arDestination, CombatFlagsT_int64 aParameters)
 {
-    CombatPath* handler;
+    CombatPath* ppath;
     if (CombatPathUtilities_CheckUseCoveredPath(this, aParameters)) {
         if (UseFullHandler(aParameters)) {
             void* mem = HandlerAlloc(0x110);
-            handler = mem ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
+            ppath = mem ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         } else {
             void* mem = HandlerAlloc(0xb8);
-            handler = mem ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
+            ppath = mem ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         }
     } else {
         if (UseFullHandler(aParameters)) {
             void* mem = HandlerAlloc(0xd8);
-            handler = mem ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
+            ppath = mem ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         } else {
             void* mem = HandlerAlloc(0x80);
-            handler = mem ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
+            ppath = mem ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         }
     }
-    handler->SetFlags(aParameters);
-    return handler;
+    ppath->SetFlags(aParameters);
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
@@ -5939,18 +5939,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xF8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -5958,16 +5958,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(A
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x68);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath
 
@@ -6034,18 +6034,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -6053,16 +6053,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiG
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x78);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal
 
@@ -6129,18 +6129,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x140);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xE8);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -6148,16 +6148,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiG
 		if ((bool)((aParameters.Flags >> 15) & 1) && ((bool)((aParameters.Flags >> 34) & 1) || (apActor->pCombatController && apActor->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(apActor))))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
@@ -6264,10 +6264,10 @@ struct EntryArray
 uint32_t Find_lambda_a0445993(const EntryArray* array, const uint16_t& key, uint32_t start)
 {
     const uint32_t missing = uint32_t(-1);
-    const uint32_t count = array->count;
+    const uint32_t isize = array->count;
     uint32_t result = missing;
     uint32_t index = start;
-    if (index < count)
+    if (index < isize)
     {
         do
         {
@@ -6276,7 +6276,7 @@ uint32_t Find_lambda_a0445993(const EntryArray* array, const uint16_t& key, uint
             if (array->entries[index].key == key)
                 result = index;
             ++index;
-        } while (index < count);
+        } while (index < isize);
     }
     return result;
 }
@@ -6682,14 +6682,14 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
         int low = 0;
         int high = arArray.size - 1;
         while (low <= high && found == 0xffffffffu) {
-            int mid = low + ((high - low) >> 1);
-            int comparison = arFunctor(arValue, arArray[mid]);
+            int imid = low + ((high - low) >> 1);
+            int comparison = arFunctor(arValue, arArray[imid]);
             if (comparison < 0)
-                high = mid - 1;
+                high = imid - 1;
             else if (comparison > 0)
-                low = mid + 1;
+                low = imid + 1;
             else {
-                found = mid;
+                found = imid;
                 arbFoundExact = true;
             }
         }

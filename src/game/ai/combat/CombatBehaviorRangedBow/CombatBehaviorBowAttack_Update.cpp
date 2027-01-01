@@ -448,9 +448,9 @@ void CombatBehaviorBowAttack::Update()
     CombatBehaviorContextBow* const pcontext = reinterpret_cast<CombatBehaviorContextBow*>(
         rContextPtr.pThread->Stack.pBuffer + pFrames[rContextPtr.uiStackIndex].second);
     const BGSEquipIndex kEquipIndex = pcontext->EquipIndex;
-    const ATTACK_STATE_ENUM eState = spattacker.pObject->GetAttackState(kEquipIndex);
+    const ATTACK_STATE_ENUM eattackState = spattacker.pObject->GetAttackState(kEquipIndex);
 
-    if (eState == ATTACK_STATE_NONE || eState == ATTACK_STATE_BOW_NEXT_ATTACK)
+    if (eattackState == ATTACK_STATE_NONE || eattackState == ATTACK_STATE_BOW_NEXT_ATTACK)
     {
         CombatBehaviorController_pCurrentThread->Ascend();
     }
@@ -490,7 +490,7 @@ void CombatBehaviorBowAttack::Update()
             }
         }
     }
-    else if (eState == ATTACK_STATE_BOW_DRAWN)
+    else if (eattackState == ATTACK_STATE_BOW_DRAWN)
     {
         pcontext->BowDrawn();
         CombatController* const pTargetController = CombatBehaviorController_pCurrentThread->pController->pCombatController;

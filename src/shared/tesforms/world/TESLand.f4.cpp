@@ -328,28 +328,28 @@ void TESObjectLAND::OutputToFile(const char* apLabel)
         outLine.Set("-----Textures-----\n", 0);
         outFile.Write(outLine.c_str(), outLine.length());
 
-        for (uint16_t layer = 0; layer < kTextureCount; ++layer) {
-            TESLandTexture* texture = GetTexture(block, layer);
+        for (uint16_t t = 0; t < kTextureCount; ++t) {
+            TESLandTexture* texture = GetTexture(block, t);
             if (texture) {
                 const uint32_t textureID = texture->formID;
-                FormatBSString(&outLine, "%u: %08x '%s'\n", layer, textureID, texture->GetFormEditorID());
+                FormatBSString(&outLine, "%u: %08x '%s'\n", t, textureID, texture->GetFormEditorID());
                 outFile.Write(outLine.c_str(), outLine.length());
             } else {
-                FormatBSString(&outLine, "%u:\n", layer);
+                FormatBSString(&outLine, "%u:\n", t);
                 outFile.Write(outLine.c_str(), outLine.length());
             }
         }
 
         outLine.Set("-----Vertices-----\n", 0);
         outFile.Write(outLine.c_str(), outLine.length());
-        for (uint16_t row = 0; row < kBlockWidth; ++row) {
-            FormatBSString(&outLine, "%02u:", row);
+        for (uint16_t y = 0; y < kBlockWidth; ++y) {
+            FormatBSString(&outLine, "%02u:", y);
             outFile.Write(outLine.c_str(), outLine.length());
-            const int rowBase = row * kBlockWidth;
-            for (uint16_t column = 0; column < kBlockWidth; ++column) {
-                NiPoint3 point;
-                GetVertex(blockNumber, rowBase + column, point);
-                FormatBSString(&outLine, " %04.02f", point.z);
+            const int rowBase = y * kBlockWidth;
+            for (uint16_t x = 0; x < kBlockWidth; ++x) {
+                NiPoint3 kvert;
+                GetVertex(blockNumber, rowBase + x, kvert);
+                FormatBSString(&outLine, " %04.02f", kvert.z);
                 outFile.Write(outLine.c_str(), outLine.length());
             }
             FormatBSString(&outLine, "\n");
@@ -359,11 +359,11 @@ void TESObjectLAND::OutputToFile(const char* apLabel)
         outLine.Set("-----Texture percents-----\n", 0);
         outFile.Write(outLine.c_str(), outLine.length());
         for (uint16_t row = 0; row < kBlockWidth; ++row) {
-            for (uint16_t column = 0; column < kBlockWidth; ++column) {
-                FormatBSString(&outLine, "%02u, %02u:", row, column);
+            for (uint16_t x = 0; x < kBlockWidth; ++x) {
+                FormatBSString(&outLine, "%02u, %02u:", row, x);
                 outFile.Write(outLine.c_str(), outLine.length());
-                for (uint16_t layer = 0; layer < kTextureCount; ++layer) {
-                    FormatBSString(&outLine, " %04.02f", GetTexturePercent(block, column + row * kBlockWidth, layer));
+                for (uint16_t t = 0; t < kTextureCount; ++t) {
+                    FormatBSString(&outLine, " %04.02f", GetTexturePercent(block, x + row * kBlockWidth, t));
                     outFile.Write(outLine.c_str(), outLine.length());
                 }
                 FormatBSString(&outLine, "\n");
@@ -1320,15 +1320,15 @@ bool TESObjectLAND::CreateLandscape()
 
     for (unsigned int uiQuad = 0; uiQuad < 4; ++uiQuad)
     {
-        for (unsigned int uiVertex = 0; uiVertex < 289; ++uiVertex)
+        for (unsigned int j = 0; j < 289; ++j)
         {
-            pLoadedData->pfHeights[uiQuad * 289 + uiVertex] = fDefaultHeight;
-            pLoadedData->pNormals[uiQuad][uiVertex].cX = 0;
-            pLoadedData->pNormals[uiQuad][uiVertex].cY = 0;
-            pLoadedData->pNormals[uiQuad][uiVertex].cZ = 0x7f;
-            pLoadedData->pColors[uiQuad][uiVertex][0] = 0xff;
-            pLoadedData->pColors[uiQuad][uiVertex][1] = 0xff;
-            pLoadedData->pColors[uiQuad][uiVertex][2] = 0xff;
+            pLoadedData->pfHeights[uiQuad * 289 + j] = fDefaultHeight;
+            pLoadedData->pNormals[uiQuad][j].cX = 0;
+            pLoadedData->pNormals[uiQuad][j].cY = 0;
+            pLoadedData->pNormals[uiQuad][j].cZ = 0x7f;
+            pLoadedData->pColors[uiQuad][j][0] = 0xff;
+            pLoadedData->pColors[uiQuad][j][1] = 0xff;
+            pLoadedData->pColors[uiQuad][j][2] = 0xff;
             memset(pLoadedData->pPercentArrays, 0, sizeof(pLoadedData->pPercentArrays));
         }
         memset(pLoadedData->pQuadTextureArray[uiQuad], 0, sizeof(pLoadedData->pQuadTextureArray[uiQuad]));

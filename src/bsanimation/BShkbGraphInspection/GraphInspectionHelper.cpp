@@ -691,20 +691,20 @@ namespace
                 BShkbUtils::CopyVariablesToMembersToNode(arNode, arContext);
                 hkbBlenderGenerator_computeEndInterval(blender);
             }
-            for (int i = 0; i < blender.m_children.getSize(); ++i)
+            for (int igen = 0; igen < blender.m_children.getSize(); ++igen)
             {
                 RecursionParameters recursionParams = arRecursionParams;
                 if (arConfig.bActivateWhileRecursing)
                 {
-                    arInspect.ActivateBlenderGeneratorChild(arContext, blender, arRecursionParams, i, recursionParams);
+                    arInspect.ActivateBlenderGeneratorChild(arContext, blender, arRecursionParams, igen, recursionParams);
                 }
-                float fblendFraction = hkbBlenderGeneratorUtils::getGeneratorWeight(blender, i);
-                hkbNode* pchild = GetNodeClone(arContext, blender.m_children[i]->m_generator.val(), arRecursionParams);
-                if (pchild && (arConfig.bRecurseAllBlenderChildren || fblendFraction > 0.0f || (blender.m_flags & hkbBlenderGenerator::FLAG_DONT_DEACTIVATE_CHILDREN_WITH_ZERO_WEIGHTS)))
+                float fblendWeight = hkbBlenderGeneratorUtils::getGeneratorWeight(blender, igen);
+                hkbNode* pchild = GetNodeClone(arContext, blender.m_children[igen]->m_generator.val(), arRecursionParams);
+                if (pchild && (arConfig.bRecurseAllBlenderChildren || fblendWeight > 0.0f || (blender.m_flags & hkbBlenderGenerator::FLAG_DONT_DEACTIVATE_CHILDREN_WITH_ZERO_WEIGHTS)))
                 {
-                    recursionParams.InactiveAndDepth |= (fblendFraction == 0.0f && !(blender.m_flags & hkbBlenderGenerator::FLAG_DONT_DEACTIVATE_CHILDREN_WITH_ZERO_WEIGHTS));
-                    recursionParams.fBlendWeight *= fblendFraction;
-                    recursionParams.fMotionWeight *= fblendFraction * blender.m_children[i]->m_worldFromModelWeight;
+                    recursionParams.InactiveAndDepth |= (fblendWeight == 0.0f && !(blender.m_flags & hkbBlenderGenerator::FLAG_DONT_DEACTIVATE_CHILDREN_WITH_ZERO_WEIGHTS));
+                    recursionParams.fBlendWeight *= fblendWeight;
+                    recursionParams.fMotionWeight *= fblendWeight * blender.m_children[igen]->m_worldFromModelWeight;
                     bresult = GraphInspectionHelper(arContext, arConfig, arInspect, *pchild, recursionParams, arNodeMap) || bresult;
                 }
             }
@@ -835,18 +835,18 @@ namespace
                     }
                     else
                     {
-                        hkbLayerGeneratorLayerInternalState* pinternalState = (i >= 0 && i < layerGenerator.m_layerInternalStates.getSize()) ? &layerGenerator.m_layerInternalStates[i] : 0;
-                        if (pinternalState)
+                        hkbLayerGeneratorLayerInternalState* playerState = (i >= 0 && i < layerGenerator.m_layerInternalStates.getSize()) ? &layerGenerator.m_layerInternalStates[i] : 0;
+                        if (playerState)
                         {
-                            recursionParams.fBlendWeight *= pinternalState->m_weight;
-                            recursionParams.fMotionWeight *= pinternalState->m_useMotion ? pinternalState->m_weight : 0.0f;
+                            recursionParams.fBlendWeight *= playerState->m_weight;
+                            recursionParams.fMotionWeight *= playerState->m_useMotion ? playerState->m_weight : 0.0f;
                         }
                     }
                     hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
-                    hkbNode* pchild = GetNodeCloneFromRoot(prootBehavior, layerGenerator.m_layers[i]->m_generator, arRecursionParams);
-                    if (pchild)
+                    hkbNode* pnodeClone = GetNodeCloneFromRoot(prootBehavior, layerGenerator.m_layers[i]->m_generator, arRecursionParams);
+                    if (pnodeClone)
                     {
-                        bresult = GraphInspectionHelper(arContext, arConfig, arInspect, *pchild, recursionParams, arNodeMap) || bresult;
+                        bresult = GraphInspectionHelper(arContext, arConfig, arInspect, *pnodeClone, recursionParams, arNodeMap) || bresult;
                     }
                 }
             }

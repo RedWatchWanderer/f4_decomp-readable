@@ -292,14 +292,14 @@ public:
 unsigned int BGSInventoryList::GetQuestItemCount(const TESBoundObject* apObject) const
 {
     BSAutoReadLock lock(&RWLock);
-    unsigned int uiCount = 0;
+    unsigned int count = 0;
     unsigned int uiIndex = FindItemIndex(apObject);
     if (uiIndex < DataA.size)
     {
-        CountQuestItemsFunctor functor(uiCount);
+        CountQuestItemsFunctor functor(count);
         DataA[uiIndex].ForEachStack(functor);
     }
-    return uiCount;
+    return count;
 }
 }   // namespace ns_BGSInventoryList_GetQuestItemCount
 
@@ -561,18 +561,18 @@ void BGSInventoryList::ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, u
     typedef BSTTuple<unsigned, unsigned> IndexPair;
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RWLock);
     for (unsigned ilistIndex = 0; ilistIndex < DataA.size; ++ilistIndex) {
-        unsigned stackIndex = 0;
-        for (BGSInventoryItem::Stack* stack = DataA[ilistIndex].spStackData.pPtr;
-             stack; stack = stack->spNextStack.pPtr, ++stackIndex) {
-            if (stack->ShouldEquip()) {
-                unsigned flags = stack->usFlags & ~0x10u;
-                stack->usFlags = static_cast<unsigned short>(flags);
+        unsigned uistackID = 0;
+        for (BGSInventoryItem::Stack* pstack = DataA[ilistIndex].spStackData.pPtr;
+             pstack; pstack = pstack->spNextStack.pPtr, ++uistackID) {
+            if (pstack->ShouldEquip()) {
+                unsigned flags = pstack->usFlags & ~0x10u;
+                pstack->usFlags = static_cast<unsigned short>(flags);
                 if (!(flags & 7)) {
                     unsigned index = arItemsToReEquipOUT.AddUninitialized(
                         BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arItemsToReEquipOUT),
                         arItemsToReEquipOUT.capacity, sizeof(IndexPair));
                     if (index != unsigned(-1)) {
-                        new (static_cast<IndexPair*>(arItemsToReEquipOUT.data) + index) IndexPair(ilistIndex, stackIndex);
+                        new (static_cast<IndexPair*>(arItemsToReEquipOUT.data) + index) IndexPair(ilistIndex, uistackID);
                     }
                 }
             }
@@ -1428,10 +1428,10 @@ public:
 
 // src: PC_PDB_2019 0x1401ad330
 void BGSInventoryList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
-    TESForm* pForm = apLoadGameBuffer->GetForm();
-    BGSChangeFlags savedChangeFlags = apLoadGameBuffer->ChangeFlags;
-    BGSChangeFlags savedOldFlags = apLoadGameBuffer->OldChangeFlags;
-    uint32_t uiFormID = apLoadGameBuffer->uiFormID;
+    TESForm* pform = apLoadGameBuffer->GetForm();
+    BGSChangeFlags ichangeFlags = apLoadGameBuffer->ChangeFlags;
+    BGSChangeFlags ioldChangeFlags = apLoadGameBuffer->OldChangeFlags;
+    uint32_t uiformID = apLoadGameBuffer->uiFormID;
 
     apLoadGameBuffer->pForm = 0;
     apLoadGameBuffer->uiFormID = 0;
@@ -1443,10 +1443,10 @@ void BGSInventoryList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
         return BSContainer::kContinue;
     });
 
-    apLoadGameBuffer->pForm = pForm;
-    apLoadGameBuffer->uiFormID = uiFormID;
-    apLoadGameBuffer->ChangeFlags = savedChangeFlags;
-    apLoadGameBuffer->OldChangeFlags = savedOldFlags;
+    apLoadGameBuffer->pForm = pform;
+    apLoadGameBuffer->uiFormID = uiformID;
+    apLoadGameBuffer->ChangeFlags = ichangeFlags;
+    apLoadGameBuffer->OldChangeFlags = ioldChangeFlags;
 }
 }   // namespace ns_BGSInventoryList_InitLoadGame
 

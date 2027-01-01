@@ -178,21 +178,21 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
 {
     Timer<timer::CPU> t("NVFlex::convertConvexShapeWithCollisionRadius");
 
-    const float convexRadius=s.m_convexRadius;
-    const int faces=s.getNumberOfFaces();
+    const float collisionRadius=s.m_convexRadius;
+    const int numFaces=s.getNumberOfFaces();
     FlexTriangleMesh* mesh=cache->FindTriangleMesh(&s,0);
     BSTArray<NiPoint3,BSTArrayHeapAllocator> vertices;
     BSTArray<Triangle,BSTArrayHeapAllocator> indices;
     NiPoint3 lower(FLT_MAX,FLT_MAX,FLT_MAX);
     NiPoint3 upper(-FLT_MAX,-FLT_MAX,-FLT_MAX);
     int face=0;
-    if (faces>0) {
+    if (numFaces>0) {
         // Q14: Keep the scaled radius outside the loop and refresh the conversion
         // factor after calls that can change the global value.
-        const float radius=convexRadius*scale;
+        const float capRadius=collisionRadius*scale;
         float units=fHk2BSScaleSC_utility;
         do {
-            const bool addEdges=radius>flexRadius;
+            const bool addEdges=capRadius>flexRadius;
             hkVector4f plane;
             hkcdVertex vBuffer[16];
             int count=0;
@@ -202,7 +202,7 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
                 units=fHk2BSScaleSC_utility;
             }
             if (!mesh) {
-                plane.m_quad=_mm_mul_ps(plane.m_quad,_mm_set1_ps(convexRadius));
+                plane.m_quad=_mm_mul_ps(plane.m_quad,_mm_set1_ps(collisionRadius));
                 for (int i=0;i<count;++i) {
                     hkVector4f v;
                     v.setAdd(vBuffer[i],plane);
@@ -260,10 +260,10 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
                 hkVector4f m_a,m_b;
                 m_a.setTransformedPos(trans,vBuffer[i]);
                 m_b.setTransformedPos(trans,vBuffer[j]);
-                hkVector4f center,axis,tangent;
-                center.setAdd(m_a,m_b);
-                center.mul(xmm_3f0000003f0000003f0000003f000000);
-                axis.setSub(m_a,center);
+                hkVector4f translate,axis,tangent;
+                translate.setAdd(m_a,m_b);
+                translate.mul(xmm_3f0000003f0000003f0000003f000000);
+                axis.setSub(m_a,translate);
                 float halfHeight=axis.length<3>().getReal();
                 axis.normalize<3>();
                 // Q14: Share the shuffled axis between the two cross products.
@@ -296,9 +296,9 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
                     R.setCols(axis,tangent,third);
                     rotate.mul(R);
                 }
-                float x=toUnits(center.m_quad,hkVector4fComparison_maskToComparison_4_utility,fHk2BSScaleSC_utility);
-                float y=toUnits(center.m_quad,hkVector4fComparison_maskToComparison_8_utility,fHk2BSScaleSC_utility);
-                float z=toUnits(center.m_quad,hkVector4fComparison_maskToComparison_16_utility,fHk2BSScaleSC_utility);
+                float x=toUnits(translate.m_quad,hkVector4fComparison_maskToComparison_4_utility,fHk2BSScaleSC_utility);
+                float y=toUnits(translate.m_quad,hkVector4fComparison_maskToComparison_8_utility,fHk2BSScaleSC_utility);
+                float z=toUnits(translate.m_quad,hkVector4fComparison_maskToComparison_16_utility,fHk2BSScaleSC_utility);
 
                 q.set(rotate);
                 units=fHk2BSScaleSC_utility;
@@ -321,14 +321,14 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
                     rotations[index]=rotation;
                     prevRotations[index]=rotation;
                     FlexCollisionGeometry g;
-                    g.mCapsule.mRadius=radius*units;
+                    g.mCapsule.mRadius=capRadius*units;
                     g.mCapsule.mHalfHeight=halfHeight*units;
                     offsets[index]=gindex;
                     geometries[gindex]=g;
                     flags[index]=1;
                 }
                 hkVector4f padding,lo,hi;
-                padding.set(radius,radius,radius,0.0f);
+                padding.set(capRadius,capRadius,capRadius,0.0f);
                 lo.setMin(m_a,m_b);
                 hi.setMax(m_a,m_b);
                 lo.sub(padding);
@@ -350,7 +350,7 @@ void convertConvexShapeWithCollisionRadius(CollisionGeometryCache* cache,const h
                 hi4.v.z=hiz;
                 hi4.v.w=0.0f;
             }
-        } while (++face<faces);
+        } while (++face<numFaces);
     }
     if (!mesh && indices.size) {
         mesh = cache->CreateTriangleMesh(&s,0);

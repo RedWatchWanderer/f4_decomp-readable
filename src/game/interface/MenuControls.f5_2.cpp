@@ -176,19 +176,19 @@ inline Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned in
 void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
 {
     AutoMemContext kContext(0x42);
-    Scaleform::GFx::Event* pEvent = 0;
+    Scaleform::GFx::Event* pnewEvent = 0;
 
     if (apEvent->eDevice == 1 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (apEvent->IsDown()) {
             unsigned int uiButton = apEvent->iIDCode;
             if (uiButton - 1 <= 1) {
-                pEvent = GetMouse(2, uiButton, 0.0f);
+                pnewEvent = GetMouse(2, uiButton, 0.0f);
             } else if ((uiButton - 0x800 & 0xfffffeff) == 0) {
                 float fDelta = uiButton == 0x800 ? 1.0f : -1.0f;
-                pEvent = GetMouse(4, 0, fDelta);
+                pnewEvent = GetMouse(4, 0, fDelta);
             }
         } else if (apEvent->IsUp() && apEvent->iIDCode - 1 <= 1) {
-            pEvent = GetMouse(3, apEvent->iIDCode, 0.0f);
+            pnewEvent = GetMouse(3, apEvent->iIDCode, 0.0f);
         }
     } else if ((apEvent->eDevice == 0 && (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) || apEvent->eDevice == 2) {
         unsigned int uiCode = 0;
@@ -232,10 +232,10 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
                 BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), pKey);
         }
 
-        pEvent = GetGFxKeyboardEvent(uiCode, apEvent);
+        pnewEvent = GetGFxKeyboardEvent(uiCode, apEvent);
     }
-    if (pEvent)
-        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), pEvent);
+    if (pnewEvent)
+        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), pnewEvent);
     const_cast<ButtonEvent*>(apEvent)->eHandled = 1;
 }
 }   // namespace ns_GFxConvertHandler_HandleEvent_ButtonEvent

@@ -496,7 +496,7 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
         ScopedMemoryContext kMemContext(0x21);
         BSResource::TextureHandle htexturehandles[10];
 
-        BSResource::ErrorCode eDiffuse = BSTextureDB::Request(
+        BSResource::ErrorCode ecode0 = BSTextureDB::Request(
             arDecalData.pTexSet->GetTextureFilename(0), htexturehandles[0], true, false, 0, 0, false, true, true);
         BSResource::ErrorCode eNormal = BSTextureDB::Request(
             arDecalData.pTexSet->GetTextureFilename(1), htexturehandles[1], true, false, 0, 0, false, false, true);
@@ -507,7 +507,7 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
         BSTextureDB::Request(arDecalData.pTexSet->GetTextureFilename(4), htexturehandles[4], true, false, 0, 0,
                              false, false, true);
 
-        if (eDiffuse != BSResource::E_NOT_EXIST && eNormal != BSResource::E_NOT_EXIST) {
+        if (ecode0 != BSResource::E_NOT_EXIST && eNormal != BSResource::E_NOT_EXIST) {
             unsigned short uistencilref = 0;
             AlignedMatrix3 kdecalproj(arDecalData.kProjection);
             AlignedPoint3A kdecalorigin(arDecalData.pOrigin);
@@ -563,9 +563,9 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
                     if (pOldEffect && pOldEffect->GetRTTI() == GetScreenSpaceDecalRTTI()) {
                         BSTempEffectScreenSpaceDecal *pOldScreenDecal =
                             static_cast<BSTempEffectScreenSpaceDecal *>(pOldEffect);
-                        unsigned short usRef = pOldScreenDecal->QStencilRef();
-                        if (pOldScreenDecal->QDynamic() && usRef > 1) {
-                            unsigned int uiIdx = (static_cast<unsigned int>(usRef) >> 1) - 1u;
+                        unsigned short uistencilrefToDecrement = pOldScreenDecal->QStencilRef();
+                        if (pOldScreenDecal->QDynamic() && uistencilrefToDecrement > 1) {
+                            unsigned int uiIdx = (static_cast<unsigned int>(uistencilrefToDecrement) >> 1) - 1u;
                             --uiDynamicObjects[uiIdx];
                         }
                     }

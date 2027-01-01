@@ -102,7 +102,7 @@ namespace BSDismember {
 // src: PC_PDB_2019 0x1402bec40
 NiNode *CloneBoneFunctor::DoClone(NiNode *apNode, bool abParentNeedsClone,
                                   bool abNeedCollision) {
-  NiNode *result = 0;
+  NiNode *pclone = 0;
   if (apNode && apNode->m_kName.pData != FixedStrings_strLimbNodeName) {
     ChildClones childCloneA;
     bool bcloneNeeded = false, bcollisionNeeded = false;
@@ -132,14 +132,14 @@ NiNode *CloneBoneFunctor::DoClone(NiNode *apNode, bool abParentNeedsClone,
       bStopCloning = true;
     if (bcloneNeeded || (abParentNeedsClone && childCloneA.size) ||
         childCloneA.size > 1) {
-      result = BSDismember_CloneBone(apNode, rProc, bcollisionNeeded);
+      pclone = BSDismember_CloneBone(apNode, rProc, bcollisionNeeded);
       if (apNode->m_kName.pData == rInput.hitBone->m_kName.pData)
-        pHitBone = result;
+        pHitBone = pclone;
       for (auto child : childCloneA)
-        result->methods->attachChild(result, child, true);
+        pclone->methods->attachChild(pclone, child, true);
     } else if (childCloneA.size == 1)
-      result = childCloneA.data[0];
+      pclone = childCloneA.data[0];
   }
-  return result;
+  return pclone;
 }
 } // namespace BSDismember

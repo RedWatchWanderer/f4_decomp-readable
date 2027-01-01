@@ -118,12 +118,12 @@ extern "C" uint32_t BGSSaveLoadFormIDMap_AddFormID(uint32_t* state);
 
 uint32_t BGSNumericIDIndex_SetNumericID(BGSNumericIDIndex* output, uint32_t aiNumericID)
 {
-    uint32_t highByte = aiNumericID >> 24;
+    uint32_t uifileIndex = aiNumericID >> 24;
     uint32_t uiindex;
-    if (aiNumericID == 0 || (highByte != 0 && highByte != 0xff))
+    if (aiNumericID == 0 || (uifileIndex != 0 && uifileIndex != 0xff))
         uiindex = BGSSaveLoadFormIDMap_AddFormID(&pSaveLoadGame->unknown2b8);
     else
-        uiindex = (highByte == 0 ? 0x400000 : 0x800000) | aiNumericID;
+        uiindex = (uifileIndex == 0 ? 0x400000 : 0x800000) | aiNumericID;
     output->cData3 = (uint8_t)uiindex;
     output->cData1 = (uint8_t)(uiindex >> 16);
     output->cData2 = (uint8_t)(uiindex >> 8);
@@ -164,8 +164,8 @@ void SaveGameWarning_char(void* object, int32_t index, const char* text);
 
 void BGSSaveLoadFormInfo_SetFormType(BGSSaveLoadFormInfo* object, int32_t aeFormType)
 {
-    uint8_t value = lambda_1472f570_operator_call_helper[0x5a736e0 + (uint64_t)aeFormType];
-    if (value >= iSaveGameFormTypeCount)
+    uint8_t csaveGameFormType = lambda_1472f570_operator_call_helper[0x5a736e0 + (uint64_t)aeFormType];
+    if (csaveGameFormType >= iSaveGameFormTypeCount)
     {
         const char* text;
         if (aeFormType < FORM_ID_COUNT)
@@ -179,7 +179,7 @@ void BGSSaveLoadFormInfo_SetFormType(BGSSaveLoadFormInfo* object, int32_t aeForm
         SaveGameWarning_char("Unknown form type %i %s in BGSSaveLoadFormInfo::SetFormType()", aeFormType, text);
     }
     object->cData &= 0xc0;
-    object->cData |= value;
+    object->cData |= csaveGameFormType;
 }
 }   // namespace ns_BGSSaveLoadFormInfo_SetFormType
 
@@ -731,16 +731,16 @@ void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_AddForm(unsigned aiFormID, struct 
                                  unsigned aiSize, unsigned auiCompressedSize,
                                  unsigned aiOverhead, unsigned aiDebugOverhead,
                                  unsigned char acVersion, bool abUnloaded) {
-  SavedFormData *record = new SavedFormData;
-  record->iFormID = aiFormID;
-  record->pForm = apForm;
-  record->iChangeFlags = aiChangeFlags;
-  record->iSize = aiSize;
-  record->uiCompressedSize = auiCompressedSize;
-  record->iOverhead = aiOverhead;
-  record->iDebugOverhead = aiDebugOverhead;
-  record->cVersion = acVersion;
-  record->bUnloaded = abUnloaded;
+  SavedFormData *pformData = new SavedFormData;
+  pformData->iFormID = aiFormID;
+  pformData->pForm = apForm;
+  pformData->iChangeFlags = aiChangeFlags;
+  pformData->iSize = aiSize;
+  pformData->uiCompressedSize = auiCompressedSize;
+  pformData->iOverhead = aiOverhead;
+  pformData->iDebugOverhead = aiDebugOverhead;
+  pformData->cVersion = acVersion;
+  pformData->bUnloaded = abUnloaded;
 
   Entry *entry = m_ppkHashTable[bucket(aeFormType)];
   while (entry && !equal(aeFormType, entry->m_key))
@@ -757,11 +757,11 @@ void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_AddForm(unsigned aiFormID, struct 
   bool inserted = false;
   for (; node && !inserted; prev = node, node = node->m_pkNext) {
     if (!node->m_item) {
-      node->m_item = record;
+      node->m_item = pformData;
       inserted = true;
-    } else if (record->compare(*node->m_item) > 0) {
+    } else if (pformData->compare(*node->m_item) > 0) {
       if (!node->m_pkNext) {
-        node->m_pkNext = new BSSimpleList_SavedFormData_ptr(record);
+        node->m_pkNext = new BSSimpleList_SavedFormData_ptr(pformData);
         inserted = true;
       }
     } else {
@@ -771,9 +771,9 @@ void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_AddForm(unsigned aiFormID, struct 
           old->m_pkNext = list->m_pkNext;
           list->m_pkNext = old;
         }
-        list->m_item = record;
+        list->m_item = pformData;
       } else {
-        prev->m_pkNext = new BSSimpleList_SavedFormData_ptr(record);
+        prev->m_pkNext = new BSSimpleList_SavedFormData_ptr(pformData);
         prev->m_pkNext->m_pkNext = node;
       }
       inserted = true;
@@ -1259,28 +1259,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSFormChanges* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_int_BGSFormChanges* previous = 0;
+        BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_BGSFormChanges* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2734,12 +2734,12 @@ extern "C" uint32_t BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_Add(BSTArr
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     uint32_t index = BSTArrayBase_AddUninitialized(&self->base, functor, self->iAllocSize, 0xc);
-    BGSChangeFlagStats* dest = reinterpret_cast<BGSChangeFlagStats*>(
+    BGSChangeFlagStats* ploc = reinterpret_cast<BGSChangeFlagStats*>(
         reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(index) * 0xc);
-    if (dest != nullptr) {
-        dest->uiFlag = amValue->uiFlag;
-        dest->uiCount = amValue->uiCount;
-        dest->uiSize = amValue->uiSize;
+    if (ploc != nullptr) {
+        ploc->uiFlag = amValue->uiFlag;
+        ploc->uiCount = amValue->uiCount;
+        ploc->uiSize = amValue->uiSize;
     }
     return index;
 }
@@ -2758,11 +2758,11 @@ uint32_t BGSSaveLoadBaseObjectStatsArrayScrap::Add(const BGSSaveLoadBaseObjectSt
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSSaveLoadBaseObjectStats));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BGSSaveLoadBaseObjectStats*>(data)[index]) BGSSaveLoadBaseObjectStats(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSSaveLoadBaseObjectStats));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BGSSaveLoadBaseObjectStats*>(data)[iindex]) BGSSaveLoadBaseObjectStats(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_Add
 
@@ -3164,26 +3164,26 @@ struct BSTScatterTableKernel
 
 BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* BSTScatterTableKernel_GetAt_BGSSaveLoadStructs_2(BSTScatterTableKernel* table, BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* found = NULL;
+    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entry = &apTable[bucket];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (entry->Key == target)
+                if (pentry->Key == target)
                 {
-                    found = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadStructs_2
 
@@ -3792,9 +3792,9 @@ void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges(BSTScatter
 
 void BSTScatterTableBase::Rehash()
 {
-    unsigned int uiSize = this->uiSize;
-    BSTScatterTableEntry* pOldTable = this->pTable;
-    unsigned int uiNewSize = uiSize ? 2 * uiSize : 8;
+    unsigned int uioldsize = this->uiSize;
+    BSTScatterTableEntry* poldTable = this->pTable;
+    unsigned int uiNewSize = uioldsize ? 2 * uioldsize : 8;
     BSTScatterTableEntry* pNewTable =
         (BSTScatterTableEntry*)ScrapHeap_Allocate(this->pThreadScrapHeap, 32LL * uiNewSize, 0x10u);
     this->uiSize = uiNewSize;
@@ -3811,20 +3811,20 @@ void BSTScatterTableBase::Rehash()
             --uiNewSize;
         } while (uiNewSize != 0);
     }
-    if (pOldTable != nullptr)
+    if (poldTable != nullptr)
     {
         unsigned int uiHash;
-        BSTScatterTableEntry* pEntry = pOldTable;
-        for (; uiSize != 0; ++pEntry)
+        BSTScatterTableEntry* pentry = poldTable;
+        for (; uioldsize != 0; ++pentry)
         {
-            --uiSize;
-            if (pEntry->pNext != nullptr)
+            --uioldsize;
+            if (pentry->pNext != nullptr)
             {
-                BSCRC32_GenerateCRC_2(&uiHash, pEntry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges(this, this->pTable, uiHash, pEntry);
+                BSCRC32_GenerateCRC_2(&uiHash, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges(this, this->pTable, uiHash, pentry);
             }
         }
-        ScrapHeap_Deallocate(this->pThreadScrapHeap, pOldTable);
+        ScrapHeap_Deallocate(this->pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator
@@ -3867,19 +3867,19 @@ void BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats(Table_BSTScatterTable
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries = (BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries = (BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

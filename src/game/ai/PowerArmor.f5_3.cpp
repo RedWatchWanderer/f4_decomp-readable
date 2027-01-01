@@ -269,10 +269,10 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
     if (!apActor)
         return;
     const ActorValueInfo &battery = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
-    float current = apActor->avOwner.GetBaseActorValue(battery);
+    float fbatteryBase = apActor->avOwner.GetBaseActorValue(battery);
     bool bUpdate = false;
     float fbatteryVal = afOriginalValue + afDelta;
-    if (afOriginalValue >= 0.0f && fbatteryVal <= 0.01f && current > 0.0f) {
+    if (afOriginalValue >= 0.0f && fbatteryVal <= 0.01f && fbatteryBase > 0.0f) {
         FusionCoreConsumed_NotifyOfFusionCoreConsumed();
         if (apActor == TESObjectREFR_pPlayerRefr) {
             if (PowerArmor_GetBatteryDepletedSound())
@@ -281,27 +281,27 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
         BSScrapArray<TESForm *> batteryList(1, 8);
         unsigned count = TESObjectREFR_GetKeywordItemCount(apActor, PowerArmor_GetBatteryKeyword(), NO_FORM, false, &batteryList);
         if (count) {
-            const BGSInventoryItem *item = TESObjectREFR_GetInventoryItem(apActor, reinterpret_cast<TESBoundObject *>(batteryList[0]));
-            if (item) {
-                const ExtraDataList *pfirstBatteryExtra = BGSInventoryItem_GetExtraDataAt(item, 0);
-                float healthPerc = pfirstBatteryExtra ? ExtraDataList_GetHealthPerc(pfirstBatteryExtra) : -1.0f;
+            const BGSInventoryItem *pfirstBattery = TESObjectREFR_GetInventoryItem(apActor, reinterpret_cast<TESBoundObject *>(batteryList[0]));
+            if (pfirstBattery) {
+                const ExtraDataList *pfirstBatteryExtra = BGSInventoryItem_GetExtraDataAt(pfirstBattery, 0);
+                float fbatteryHealth = pfirstBatteryExtra ? ExtraDataList_GetHealthPerc(pfirstBatteryExtra) : -1.0f;
                 Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo);
                 float base = PowerArmor_fNewBatteryCapacity_uValue_str;
                 const ActorValueInfo &setInfo = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
                 apActor->avOwner.SetActorValue(setInfo, base);
-                if (healthPerc >= 0.0f) {
+                if (fbatteryHealth >= 0.0f) {
                     float full = PowerArmor_fNewBatteryCapacity_uValue_str;
                     const ActorValueInfo &modInfo = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
-                    apActor->avOwner.ModActorValue(2, modInfo, full * healthPerc - full);
+                    apActor->avOwner.ModActorValue(2, modInfo, full * fbatteryHealth - full);
                 }
                 if (apActor == TESObjectREFR_pPlayerRefr) {
-                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(item->pObject), 0, 0, REMOVE_TYPE_CONSUMED);
+                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(pfirstBattery->pObject), 0, 0, REMOVE_TYPE_CONSUMED);
                     if (PowerArmor_GetBatteryAutoLoadSound())
                         PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryAutoLoadSound());
                     if (PowerArmor_GetBatteryMaximumSound())
                         PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryMaximumSound());
                 }
-                RemoveItemData data(item->pObject, 1, 0, 0);
+                RemoveItemData data(pfirstBattery->pObject, 1, 0, 0);
                 data.stackData.push(0);
                 apActor->RemoveItem(data);
             }

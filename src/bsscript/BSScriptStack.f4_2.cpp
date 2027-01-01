@@ -146,7 +146,7 @@ bool Binder::BSScript_BuildUnlinkedFunction(ObjectTypeInfo** apObjType, IVirtual
     else
     {
         NodePtr node(*apObjType);
-        BSFixedString name(pPtr->GetName());
+        BSFixedString sowningType(pPtr->GetName());
         for (;;)
         {
             if (!node.object)
@@ -154,7 +154,7 @@ bool Binder::BSScript_BuildUnlinkedFunction(ObjectTypeInfo** apObjType, IVirtual
                 result = false;
                 break;
             }
-            if (node.object->sName.data == name.data)
+            if (node.object->sName.data == sowningType.data)
             {
                 NameArray kreverseMemberHash;
                 BSScript_ObjectTypeInfo_GetVariableNameArray(node.object, &kreverseMemberHash);

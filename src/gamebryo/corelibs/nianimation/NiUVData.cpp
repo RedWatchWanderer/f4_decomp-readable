@@ -70,9 +70,9 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         kStream.Read(eUOffsetType);
         m_ucUOffsetSize = NiAnimationKey_ms_keysizes[eUOffsetType];
         CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eUOffsetType];
-        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
-        NiAnimationKey_ms_fillderived[eUOffsetType](keys, uiNumKeys, m_ucUOffsetSize);
-        NiUVData_ReplaceUOffsetAnim(this, keys, uiNumKeys, eUOffsetType);
+        NiFloatKey* pkUOffsetKeys = pfnCreate(kStream, uiNumKeys);
+        NiAnimationKey_ms_fillderived[eUOffsetType](pkUOffsetKeys, uiNumKeys, m_ucUOffsetSize);
+        NiUVData_ReplaceUOffsetAnim(this, pkUOffsetKeys, uiNumKeys, eUOffsetType);
     }
     kStream.Read(uiNumKeys);
     if (uiNumKeys > 0) {
@@ -80,9 +80,9 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         kStream.Read(eVOffsetType);
         m_ucVOffsetSize = NiAnimationKey_ms_keysizes[eVOffsetType];
         CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eVOffsetType];
-        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
-        NiAnimationKey_ms_fillderived[eVOffsetType](keys, uiNumKeys, m_ucVOffsetSize);
-        NiUVData_ReplaceVOffsetAnim(this, keys, uiNumKeys, eVOffsetType);
+        NiFloatKey* pkVOffsetKeys = pfnCreate(kStream, uiNumKeys);
+        NiAnimationKey_ms_fillderived[eVOffsetType](pkVOffsetKeys, uiNumKeys, m_ucVOffsetSize);
+        NiUVData_ReplaceVOffsetAnim(this, pkVOffsetKeys, uiNumKeys, eVOffsetType);
     }
     kStream.Read(uiNumKeys);
     if (uiNumKeys > 0) {
@@ -90,9 +90,9 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         kStream.Read(eUTilingType);
         m_ucUTilingSize = NiAnimationKey_ms_keysizes[eUTilingType];
         CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eUTilingType];
-        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
-        NiAnimationKey_ms_fillderived[eUTilingType](keys, uiNumKeys, m_ucUTilingSize);
-        NiUVData_ReplaceUTilingAnim(this, keys, uiNumKeys, eUTilingType);
+        NiFloatKey* pkUTilingKeys = pfnCreate(kStream, uiNumKeys);
+        NiAnimationKey_ms_fillderived[eUTilingType](pkUTilingKeys, uiNumKeys, m_ucUTilingSize);
+        NiUVData_ReplaceUTilingAnim(this, pkUTilingKeys, uiNumKeys, eUTilingType);
     }
     kStream.Read(uiNumKeys);
     if (uiNumKeys > 0) {
@@ -100,9 +100,9 @@ void NiUVData::LoadBinary(NiStream& kStream) {
         kStream.Read(eVTilingType);
         m_ucVTilingSize = NiAnimationKey_ms_keysizes[eVTilingType];
         CreateKeys pfnCreate = NiAnimationKey_ms_loaders[eVTilingType];
-        NiFloatKey* keys = pfnCreate(kStream, uiNumKeys);
-        NiAnimationKey_ms_fillderived[eVTilingType](keys, uiNumKeys, m_ucVTilingSize);
-        NiUVData_ReplaceVTilingAnim(this, keys, uiNumKeys, eVTilingType);
+        NiFloatKey* pkVTilingKeys = pfnCreate(kStream, uiNumKeys);
+        NiAnimationKey_ms_fillderived[eVTilingType](pkVTilingKeys, uiNumKeys, m_ucVTilingSize);
+        NiUVData_ReplaceVTilingAnim(this, pkVTilingKeys, uiNumKeys, eVTilingType);
     }
 }
 }   // namespace ns_NiUVData_LoadBinary
@@ -321,10 +321,10 @@ bool NiUVData::IsEqual(NiObject* pkObject)
         }
     }
 
-    NiKeyEqualFunc pfnUTiling = NiAnimationKey_ms_equals[m_eUTilingType];
+    NiKeyEqualFunc pfnUTilingEqual = NiAnimationKey_ms_equals[m_eUTilingType];
     for (unsigned int i = 0; i < m_uiNumUTilingKeys; i++)
     {
-        if (!pfnUTiling(
+        if (!pfnUTilingEqual(
                 (const NiFloatKey*)((const char*)m_pkUTilingKeys + i * m_ucUTilingSize),
                 (const NiFloatKey*)((const char*)pkOther->m_pkUTilingKeys + i * m_ucUTilingSize)))
         {

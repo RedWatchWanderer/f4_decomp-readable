@@ -675,8 +675,8 @@ void BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::Construc
     BGSMod::Attachment::Mod* aP1, unsigned char aP2, unsigned char aP3)
 {
     typedef WorkbenchMenuBase::ModChoiceData ModChoiceData;
-    ModChoiceData* next = static_cast<ModChoiceData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ModChoiceData(aP0, aP1, aP2, aP3);
+    ModChoiceData* ploc = static_cast<ModChoiceData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ModChoiceData(aP0, aP1, aP2, aP3);
 }
 }   // namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_RobotModMenu

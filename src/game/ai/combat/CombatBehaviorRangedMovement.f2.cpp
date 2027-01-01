@@ -271,33 +271,33 @@ void CombatBehaviorStrafe::Enter() throw() {
 
   Actor *actor = spattacker.pObject;
   Actor *target = sptarget.pObject;
-  const NiPoint3 &goal = target->data.Location;
+  const NiPoint3 &targetLoc = target->data.Location;
   CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
   if (elapsed(timer(CombatBehaviorController_pCurrentThread)) && !Actor_IsMovementAnimationDriven(actor) &&
-      Actor_IsPointInAimCone(actor, goal, DEG_60_CombatBehaviorRangedMovement)) {
+      Actor_IsPointInAimCone(actor, targetLoc, DEG_60_CombatBehaviorRangedMovement)) {
     CombatState *state = controller->pCombatState;
     if (!state->bTargetLost) {
       NiPoint3 targetVec;
-      targetVec = actor->data.Location - goal;
+      targetVec = actor->data.Location - targetLoc;
       NiPoint3 displacement;
       displacement = -targetVec;
       float distance = targetVec.UnitizeGetLength();
-      bool lineOfSight = state->bTarget360LOS;
+      bool bhasTargetLOS = state->bTarget360LOS;
       float arc = CombatAIFormulas_CalcStrafeDistance(actor) / distance;
-      float angle = smaller(arc, DEG_1_CombatBehaviorRangedMovement * fCombatStrafeMaxAngle_uValue_str);
-      float spread = angle * distance * fCombatStrafeOffsetMult_uValue_str;
+      float fangle = smaller(arc, DEG_1_CombatBehaviorRangedMovement * fCombatStrafeMaxAngle_uValue_str);
+      float foffset = fangle * distance * fCombatStrafeOffsetMult_uValue_str;
 
       CombatRange optimalRange = {0, 0};
-      CombatAIFormulas_CalcActiveOptimalRanges(actor, goal, optimalRange);
+      CombatAIFormulas_CalcActiveOptimalRanges(actor, targetLoc, optimalRange);
       float nearRange = distance;
       if (distance >= optimalRange.fMinRange)
-        nearRange = optimalRange.clamp(distance - spread);
+        nearRange = optimalRange.clamp(distance - foffset);
       float fdistanceMax =
-          distance <= optimalRange.fMaxRange ? optimalRange.clamp(distance + spread) : distance;
+          distance <= optimalRange.fMaxRange ? optimalRange.clamp(distance + foffset) : distance;
       NiPoint3 movementVectorArray[2];
-      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), angle, movementVectorArray[0],
+      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), fangle, movementVectorArray[0],
                     2);
-      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), -angle, movementVectorArray[1],
+      BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), -fangle, movementVectorArray[1],
                     2);
       bool bleft = CombatController_ChooseBestMovementDirection(controller, movementVectorArray[1] + displacement,
                                      movementVectorArray[0] + displacement, 0.5f);
@@ -305,16 +305,16 @@ void CombatBehaviorStrafe::Enter() throw() {
       for (unsigned n = 0; n < 2; bleft = !bleft, ++n) {
         if (spPath)
           break;
-        NiPoint3 newLocation = goal + movementVectorArray[bleft];
+        NiPoint3 newLocation = targetLoc + movementVectorArray[bleft];
         float maxRadius = fCombatStrafeDistanceMin_uValue_str;
         float radius = smaller(Actor_GetRadius(actor) * 2.0f, maxRadius);
         float fspeed = CombatPath_CalculateSpeed_DIRECTION(actor, 2, bleft ? 2 : 3);
-        int flags = lineOfSight ? 0x2b : 0x23;
+        int flags = bhasTargetLOS ? 0x2b : 0x23;
         if (!CombatController_CheckStraightPath(controller, newLocation, fspeed, radius, flags))
           continue;
         if (controller->eCurrentStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
             square(actor->data.Location - newLocation) < fCombatStrafeCrouchDistanceMax_uValue_str * fCombatStrafeCrouchDistanceMax_uValue_str &&
-            (!lineOfSight || CombatController_CheckAim(controller, newLocation)))
+            (!bhasTargetLOS || CombatController_CheckAim(controller, newLocation)))
           CombatController_ChangeStance(controller, COMBAT_STANCE_CROUCH);
         if (roll(fCombatStrafeShuffleChance_uValue_str) && !Actor_IsStartingAction(actor) && !Actor_GetMobilityCrippled(actor)) {
           CombatMovementAnimation shuffleAnim;

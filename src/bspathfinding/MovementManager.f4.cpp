@@ -96,14 +96,14 @@ bool MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters, BSTSmartP
     WeightedModifier<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> > modifier;
     if (arVisitor.GetFirst(modifier)) {
         arRetValue = modifier.Value;
-        float fMaxWeight = modifier.fWeight;
+        float fmaxWeight = modifier.fWeight;
         while (arVisitor.GetNext(modifier)) {
-            if (modifier.fWeight > fMaxWeight) {
-                fMaxWeight = modifier.fWeight;
+            if (modifier.fWeight > fmaxWeight) {
+                fmaxWeight = modifier.fWeight;
                 arRetValue = modifier.Value;
             }
         }
-        bResult = fMaxWeight > 0.0f;
+        bResult = fmaxWeight > 0.0f;
     }
     return bResult;
 }

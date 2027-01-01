@@ -310,9 +310,9 @@ public:
 // src: PDB 1.10.155 (the call operator of this closure)
 BSContainer::ForEachResult lambda_59bfd90966fc8829193a9dc59d492910::operator()(const BSFixedString& aKey, const BSTSmartPointer<ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>& aspMyData) const
 {
-    BSTSmartPointer<ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount> spOtherData;
-    bdifferent = !(pcomp->SoundsMap.GetAt(aKey, spOtherData) && aspMyData->NodeName.pData == spOtherData->NodeName.pData &&
-                   aspMyData->DescriptorID == spOtherData->DescriptorID);
+    BSTSmartPointer<ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount> spotherData;
+    bdifferent = !(pcomp->SoundsMap.GetAt(aKey, spotherData) && aspMyData->NodeName.pData == spotherData->NodeName.pData &&
+                   aspMyData->DescriptorID == spotherData->DescriptorID);
 
     return bdifferent ? BSContainer::Stop : BSContainer::Continue;
 }

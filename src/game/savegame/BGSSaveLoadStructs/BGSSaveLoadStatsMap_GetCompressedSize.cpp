@@ -40,11 +40,11 @@ public:
 // src: PC_PDB_2019 0x140d01e00
 unsigned int BGSSaveLoadStatsMap::GetCompressedSize(const BGSSaveFormBuffer &arSaveFormBuffer) {
     BGSSaveLoadBuffer buffer = arSaveFormBuffer.Buffer;
-    unsigned int uiBufferSize = arSaveFormBuffer.iBufferPosition;
-    ScrapBuffer<0x1000> compressedBuffer(uiBufferSize);
-    unsigned int uiCompressedSize =
-        BGSSaveLoadUtilities::CompressBuffer(buffer.pBuffer, uiBufferSize, compressedBuffer.GetBuffer(), uiBufferSize);
-    if (!uiCompressedSize)
-        uiCompressedSize = arSaveFormBuffer.iBufferPosition;
-    return uiCompressedSize;
+    unsigned int uisize = arSaveFormBuffer.iBufferPosition;
+    ScrapBuffer<0x1000> compressedBuffer(uisize);
+    unsigned int uicompressedSize =
+        BGSSaveLoadUtilities::CompressBuffer(buffer.pBuffer, uisize, compressedBuffer.GetBuffer(), uisize);
+    if (!uicompressedSize)
+        uicompressedSize = arSaveFormBuffer.iBufferPosition;
+    return uicompressedSize;
 }

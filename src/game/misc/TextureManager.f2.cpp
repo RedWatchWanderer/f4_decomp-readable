@@ -496,30 +496,30 @@ extern void NiNode_ForEachChild_lambda_5c1e66f3(BSFadeNode *, const ObjectVisito
 extern void NiNode_ForEachChild_lambda_2968b4ad(NiNode *, const ObjectVisitor &);
 // src: PC_PDB_2019 0x140d6d450
 BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
-  BSVisitControl control = BSVisit::Continue;
+  BSVisitControl eres = BSVisit::Continue;
   if (object && object->Test(43) != TextureUpdateStage_bRoundToggleS) {
     if (object == pPlayer3d || object == pPlayer3d1stPerson)
       bForceUpgrade = true;
     bNoUpgrade = !bForceUpgrade && TextureUpdateStage_bNoUpgradeS;
-    if (BSGeometry *geom = object->methods->IsGeometry(object)) {
-      if (BSShaderProperty *prop = geom->shaderProperty) {
-        unsigned saved = uiWantState;
-        if (bForceUpgrade || geom->methods->IsParticlesGeom(geom))
+    if (BSGeometry *pgeom = object->methods->IsGeometry(object)) {
+      if (BSShaderProperty *pprop = pgeom->shaderProperty) {
+        unsigned savewant = uiWantState;
+        if (bForceUpgrade || pgeom->methods->IsParticlesGeom(pgeom))
           uiWantState = 0;
         else if (bDegradeAll)
           uiWantState = 2;
         if (bCalculateWantState) {
-          const NiBound &b = geom->m_kWorldBound;
-          uiWantState = GetDesiredDegradeLevel(b.m_kCenter, b.radius);
+          const NiBound &geomBound = pgeom->m_kWorldBound;
+          uiWantState = GetDesiredDegradeLevel(geomBound.m_kCenter, geomBound.radius);
         }
-        prop->methods->ForEachTexture(prop, *this);
-        uiWantState = saved;
+        pprop->methods->ForEachTexture(pprop, *this);
+        uiWantState = savewant;
       }
     } else {
       if (BSFadeNode *fade = object->methods->IsFadeNode(object)) {
         if (fade->m_kWorldBound.radius != 0) {
           bool saveCalculateWantState = bCalculateWantState;
-          unsigned saved = uiWantState;
+          unsigned saveWantState = uiWantState;
           if (saveCalculateWantState && fade->MergedGeomBounds.size > 0u) {
             bCalculateWantState = false;
             const NiBound &first = fade->MergedGeomBounds.data[0];
@@ -538,30 +538,30 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
             AdditionalDegrade = 100;
           else if (fade->Test(50))
             AdditionalDegrade = 1;
-          ObjectVisitor visit = {control, this};
+          ObjectVisitor visit = {eres, this};
           NiNode_ForEachChild_lambda_5c1e66f3(fade, visit);
           bCalculateWantState = saveCalculateWantState;
-          uiWantState = saved;
+          uiWantState = saveWantState;
           AdditionalDegrade = 0;
         }
-      } else if (NiNode *node = object->methods->IsNode(object)) {
-        if (node->m_kWorldBound.radius != 0 ||
-            node->methods->GetRTTI(node) == &BSPortalSharedNode_ms_RTTI ||
-            node->methods->GetRTTI(node) == &BSMultiBoundRoom_ms_RTTI) {
-          ObjectVisitor visit = {control, this};
-          NiNode_ForEachChild_lambda_2968b4ad(node, visit);
+      } else if (NiNode *pnode = object->methods->IsNode(object)) {
+        if (pnode->m_kWorldBound.radius != 0 ||
+            pnode->methods->GetRTTI(pnode) == &BSPortalSharedNode_ms_RTTI ||
+            pnode->methods->GetRTTI(pnode) == &BSMultiBoundRoom_ms_RTTI) {
+          ObjectVisitor visit = {eres, this};
+          NiNode_ForEachChild_lambda_2968b4ad(pnode, visit);
         }
       }
-      if (control == BSVisit::Stop)
+      if (eres == BSVisit::Stop)
         return BSVisit::Stop;
     }
     object->Set(43, TextureUpdateStage_bRoundToggleS);
     if (CheckStop(25))
-      control = BSVisit::Stop;
+      eres = BSVisit::Stop;
     if (object == pPlayer3d || object == pPlayer3d1stPerson)
       bForceUpgrade = false;
   }
-  return control;
+  return eres;
 }
 }   // namespace ns_ProcessObjects_UpdateRec
 

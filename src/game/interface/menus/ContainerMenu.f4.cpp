@@ -503,14 +503,14 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             }
         }
         if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) && !menu->bMenuOpening) {
-            void* target = ((PlayerCharacter *)pPlayer_2)->Get3D(true);
-            if (target) {
-                NiUpdateData params;
-                params.pCamera = 0;
-                params.unk10 = 0x200;
-                params.FadeNodeDepth = 0;
-                params.fTime = 0.0f;
-                NiAVObject_UpdateSelected(target, &params);
+            void* pFirstPersonGraph = ((PlayerCharacter *)pPlayer_2)->Get3D(true);
+            if (pFirstPersonGraph) {
+                NiUpdateData data;
+                data.pCamera = 0;
+                data.unk10 = 0x200;
+                data.FadeNodeDepth = 0;
+                data.fTime = 0.0f;
+                NiAVObject_UpdateSelected(pFirstPersonGraph, &data);
             }
         }
         result = 2;
@@ -529,18 +529,18 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         if (container.ref && container.ref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PowerArmorTransferEntered")));
 
-        const char* title = "$CONTAINER";
+        const char* pcontainerTitle = "$CONTAINER";
         if (menu->eMode == 5) {
-            title = "$JUNK JET";
+            pcontainerTitle = "$JUNK JET";
         } else if (menu->eMode == 7) {
-            title = "$SYRINGER";
+            pcontainerTitle = "$SYRINGER";
         } else if (container.ref) {
             BaseForm* base = container.ref->data_pObjectReference;
-            if (!(base && base->formType == 0x2d) || ((title = TESNPC_GetShortName(base)) != 0 && *title))
-                title = TESObjectREFR_GetDisplayFullName(container.ref);
+            if (!(base && base->formType == 0x2d) || ((pcontainerTitle = TESNPC_GetShortName(base)) != 0 && *pcontainerTitle))
+                pcontainerTitle = TESObjectREFR_GetDisplayFullName(container.ref);
         }
 
-        Value args[2] = { Value(title), Value(menu->eMode) };
+        Value args[2] = { Value(pcontainerTitle), Value(menu->eMode) };
         menu->MenuObj.Invoke("SetContainerInfo", 0, args, 2);
         ContainerMenu_AddTempDroppedItems(menu);
 
@@ -3503,10 +3503,10 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
     const InventoryUserUIInterfaceEntry& entry =
         abFromContainer ? ContainerInv.GetEntry(auiItemIndex) : PlayerInv.GetEntry(auiItemIndex);
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle.uiID);
-    if (item && !IsPlantedExplosiveWeapon(*item, entry.GetFirstStack())) {
+    const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle.uiID);
+    if (apItem && !IsPlantedExplosiveWeapon(*apItem, entry.GetFirstStack())) {
         unsigned int uiamount = auiAmount;
-        ClampItemAmountByWeight(*item, entry.GetFirstStack(), auiAmount, uiamount, abFromContainer);
+        ClampItemAmountByWeight(*apItem, entry.GetFirstStack(), auiAmount, uiamount, abFromContainer);
         if (eMode == kPowerArmor) {
             if (uiamount) {
                 uiamount = 1;
@@ -4098,41 +4098,41 @@ bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
     if (aItemIndex > -1)
     {
         // the player equips, or in the container's list the container itself when it is an actor
-        Actor* pEquipper = pPlayer_2;
+        Actor* pactor = pPlayer_2;
         if (aInContainer)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(QContainerRef());
-            pEquipper = spref ? spref->IsActor() : 0;
+            pactor = spref ? spref->IsActor() : 0;
         }
 
-        if (pEquipper)
+        if (pactor)
         {
             InventoryUserUIInterfaceEntry& rEntry = aInContainer ? ContainerInv.GetEntry(aItemIndex) : PlayerInv.GetEntry(aItemIndex);
             const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(rEntry.QInvHandle());
-            TESBoundObject* pBaseObject = pitem ? pitem->QObject() : 0;
-            if (pBaseObject)
+            TESBoundObject* pobj = pitem ? pitem->QObject() : 0;
+            if (pobj)
             {
-                switch (pBaseObject->GetFormType())
+                switch (pobj->GetFormType())
                 {
                 case WEAP_ID:   // the PDB's WEAP_ID
-                    result = pEquipper->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(static_cast<TESObjectWEAP*>(pBaseObject), 0), true);
+                    result = pactor->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(static_cast<TESObjectWEAP*>(pobj), 0), true);
                     break;
 
                 case ARMO_ID:   // the PDB's ARMO_ID
                     {
-                        TESNPC* pNPC = pEquipper->GetNPC();
-                        result = pNPC && pNPC->GetRace() && static_cast<TESObjectARMO*>(pBaseObject)->UseArmor(pNPC->GetRace());
+                        TESNPC* pnpc = pactor->GetNPC();
+                        result = pnpc && pnpc->GetRace() && static_cast<TESObjectARMO*>(pobj)->UseArmor(pnpc->GetRace());
                     }
                     break;
                 }
 
                 if (result)
                 {
-                    const ActorEquipManager::CanEquipResult eResult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->CanEquip(*pEquipper, rEntry.QInvHandle(), rEntry.QStackID(0));
+                    const ActorEquipManager::CanEquipResult canEquipResult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->CanEquip(*pactor, rEntry.QInvHandle(), rEntry.QStackID(0));
 
                     // an item whose equip state is locked still counts as equippable for anyone but the player
-                    result = eResult == ActorEquipManager::SUCCESS ||
-                                  (!pEquipper->QIsPlayer() && eResult == ActorEquipManager::EQUIP_STATE_LOCKED);
+                    result = canEquipResult == ActorEquipManager::SUCCESS ||
+                                  (!pactor->QIsPlayer() && canEquipResult == ActorEquipManager::EQUIP_STATE_LOCKED);
                 }
             }
         }
@@ -4976,12 +4976,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_nsContainerMenu(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_32e381ea(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_32e381ea(pcontainer, &pair);
         }
     }
 }

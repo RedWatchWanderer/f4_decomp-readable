@@ -286,9 +286,9 @@ void BGSDynamicPersistenceManager::PromoteReferences(const RefDataArray *apRefDa
   typedef BSTObjectArena<const UnloadedRefData *, BSTObjectArenaScrapAlloc, 32> RefArena;
   RefArena loadedRefA;
   for (const UnloadedRefData &data : *apRefDataArray) {
-    TESForm *form = TESForm_GetFormByNumericID(data.iRefID);
-    if (form) {
-      TESObjectREFR *ref = form->IsReference();
+    TESForm *pform = TESForm_GetFormByNumericID(data.iRefID);
+    if (pform) {
+      TESObjectREFR *ref = pform->IsReference();
       NiPointer<TESObjectREFR> existing(ref);
       if (ref && PromoteReference(ref, apOwner)) {
         RefHandle handle;

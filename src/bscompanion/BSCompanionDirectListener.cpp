@@ -63,11 +63,11 @@ void BSListenSocket_Renew(void*);
 
 unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis, Arg1* apArg1)
 {
-	BSSocketError kLocal8;
+	BSSocketError error;
 	Local10 kLocal10;
 	kLocal10.u0 = 0xffffffffffffffff;
-	BSListenSocket_Accept(&apThis->k8, &kLocal8, &kLocal10);
-	unsigned int v0 = kLocal8.PlatformCode;
+	BSListenSocket_Accept(&apThis->k8, &error, &kLocal10);
+	unsigned int v0 = error.PlatformCode;
 	apArg1->u0 = 0;
 	if (BSSocketError_NONE == v0)
 	{

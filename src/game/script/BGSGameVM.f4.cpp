@@ -1020,11 +1020,11 @@ private:
 // src: PC_PDB_2019 0x141371e70
 bool GameVM::SaveStackCallback(BSStorage& arBuffer, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& akCallback) const
 {
-    const bool hasCallback = akCallback;
-    if (hasCallback && akCallback->CanSave()) {
+    const bool bhasCallback = akCallback;
+    if (bhasCallback && akCallback->CanSave()) {
         return akCallback->BaseCallbackAdapter_Save(arBuffer);
     }
-    if (hasCallback) {
+    if (bhasCallback) {
         const BSScript::IVirtualMachine* vm = virtualMachine;
         const BSScript::Internal::CachedErrorMessageImpl<const char*> message(
             "Attempting to save callback that cannot be saved");
@@ -1064,15 +1064,15 @@ public:
 // Adds the frame time (in milliseconds) to the script clocks unless paused, and stores the calendar time.
 void GameVM::UpdateTime()
 {
-    bool isPaused;
+    bool bisFrozen;
     {
         BSAutoLock<BSSpinLock> guard(kFreezeLock);
-        isPaused = bFrozen;
+        bisFrozen = bFrozen;
     }
     BSAutoLock<BSSpinLock> guard(kVMTimeLock);
-    if (!isPaused) {
-        const float seconds = appTimer_fDelta > 0.0f ? appTimer_fDelta : 0.0f;
-        const uint32_t milliseconds = static_cast<uint32_t>(seconds * 1000.0f);
+    if (!bisFrozen) {
+        const float fdeltaSeconds = appTimer_fDelta > 0.0f ? appTimer_fDelta : 0.0f;
+        const uint32_t milliseconds = static_cast<uint32_t>(fdeltaSeconds * 1000.0f);
         uiCurrentMenuModeTime += milliseconds;
         if (!appMain->menuMode) {
             uiCurrentTime += milliseconds;
@@ -1641,7 +1641,7 @@ public:
 // src: PC_PDB_2019 0x141372940
 void GameVM::CloseUserLog(const BSFixedString& asLogName)
 {
-    BSAutoLock<BSSpinLock> kLock(kUserLogLock);
+    BSAutoLock<BSSpinLock> klock(kUserLogLock);
     const BSFixedString* const& rpName = &asLogName;
     BSScript::ErrorLogger* pLog;
     if (kUserLogs.GetValue(*rpName, pLog))
@@ -2194,46 +2194,46 @@ NotifyControl GameVM::ProcessEvent(const TESUniqueIDChangeEvent& arEvt, EventSou
 {
     TlsMarkerScope scope(18);
 
-    unsigned __int64 uiOldHandle = kHandlePolicy.EmptyHandle();
-    unsigned __int64 uiNewHandle = kHandlePolicy.EmptyHandle();
+    unsigned __int64 holdHandle = kHandlePolicy.EmptyHandle();
+    unsigned __int64 hnewHandle = kHandlePolicy.EmptyHandle();
 
     bool bOldIsNull = false;
-    bool bNewIsNull = false;
+    bool bisDeletedObject = false;
 
     if (arEvt.usOldUniqueID == 0)
     {
         bOldIsNull = (arEvt.uiOldBaseID == 0);
-        uiOldHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiOldBaseID);
+        holdHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiOldBaseID);
     }
     else
     {
-        uiOldHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usOldUniqueID, arEvt.uiOldBaseID);
+        holdHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usOldUniqueID, arEvt.uiOldBaseID);
     }
 
     if (arEvt.usNewUniqueID == 0)
     {
-        bNewIsNull = (arEvt.uiNewBaseID == 0);
-        uiNewHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiNewBaseID);
+        bisDeletedObject = (arEvt.uiNewBaseID == 0);
+        hnewHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiNewBaseID);
     }
     else
     {
-        uiNewHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usNewUniqueID, arEvt.uiNewBaseID);
+        hnewHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usNewUniqueID, arEvt.uiNewBaseID);
     }
 
-    unsigned __int64 uiReleaseHandle = bNewIsNull ? uiOldHandle : uiNewHandle;
-    if (uiReleaseHandle != kHandlePolicy.EmptyHandle())
+    unsigned __int64 hcleanupHandle = bisDeletedObject ? holdHandle : hnewHandle;
+    if (hcleanupHandle != kHandlePolicy.EmptyHandle())
     {
-        GameVM_ForceReleaseObject(this, uiReleaseHandle);
+        GameVM_ForceReleaseObject(this, hcleanupHandle);
     }
 
     if (bOldIsNull)
     {
-        unsigned __int64 uiObjectHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiObjectID);
-        GameScript_ObjectBindPolicy_InitInventoryItemScripts(&kObjectBindPolicy, uiNewHandle, uiObjectHandle);
+        unsigned __int64 hbaseObj = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiObjectID);
+        GameScript_ObjectBindPolicy_InitInventoryItemScripts(&kObjectBindPolicy, hnewHandle, hbaseObj);
     }
-    else if (!bNewIsNull)
+    else if (!bisDeletedObject)
     {
-        GameVM_HandleChanged(this, uiOldHandle, uiNewHandle);
+        GameVM_HandleChanged(this, holdHandle, hnewHandle);
     }
 
     return kNotifyContinue;
@@ -2283,7 +2283,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
     int64_t *v2;
     int64_t v3;
     bool v4;
-    bool v5;
+    bool bsaveSucceded;
     uint32_t EVar6;
     uint16_t home_18;
     struct { uint8_t **f0; char *f1; } m_s38;
@@ -2294,8 +2294,8 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
     if (v4) {
         if (*(int64_t *)&((fields::GameVM *)self)->pSaveLoadInterface != 0) {
             v4 = *(bool *)(pSaveLoadManager + 0x3c);
-            v5 = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(arStorage), v4);
-            if (!v5) {
+            bsaveSucceded = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(arStorage), v4);
+            if (!bsaveSucceded) {
                 BSScript_ErrorLogger_PostError_char_56_BGSGameVM ((uint8_t *)(self + 0x130), "Errors occurred while saving the Papyrus save game data",BSScript::ErrorLogger::ERR_ERROR);
             }
             if (v4 == false) {
@@ -3169,7 +3169,7 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage("Starting script reload..."), Logger::kInfo);
     uint32_t uiSucceeded = 0;
     uint32_t uiFailed = 0;
-    BSStorage* pStorage = 0;
+    BSStorage* psaveGame = 0;
     if (abKeepData) {
         GameVM_FreezeAndWait(this);
         GameScript_ObjectBindPolicy_StartSaveLoad(kObjectBindPolicy);
@@ -3178,8 +3178,8 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
         if (GameVM_IsCompletelyFrozen(this) && pSaveLoadInterface) {
             BSCounterStorage kcounterStorage;
             bsuccess = GameVM_SaveGameImpl(this, kcounterStorage.AsStorage(), true);
-            pStorage = new BSMemStorageAllocated<BSMemStorageHeapAllocator>(BSCounterStorage_GetSize(&kcounterStorage.AsStorage()));
-            bsuccess = bsuccess && GameVM_SaveGameImpl(this, *pStorage, false);
+            psaveGame = new BSMemStorageAllocated<BSMemStorageHeapAllocator>(BSCounterStorage_GetSize(&kcounterStorage.AsStorage()));
+            bsuccess = bsuccess && GameVM_SaveGameImpl(this, *psaveGame, false);
             pSaveLoadInterface->CleanupSave();
         }
     } else {
@@ -3206,16 +3206,16 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
             }
         }
         GameScript_ObjectBindPolicy_ResetAllScripts(kObjectBindPolicy);
-        if (abKeepData && pStorage) {
-            pStorage->Seek(0, BSStorage::kSeekSet);
+        if (abKeepData && psaveGame) {
+            psaveGame->Seek(0, BSStorage::kSeekSet);
             bool bfatalLoad;
-            bsuccess = GameVM_LoadGameImpl(this, *pStorage, bfatalLoad);
+            bsuccess = GameVM_LoadGameImpl(this, *psaveGame, bfatalLoad);
             pSaveLoadInterface->CleanupLoad();
         }
     }
     if (abKeepData)
         GameVM_EndSaveLoad(this);
-    delete pStorage;
+    delete psaveGame;
     if (!bsuccess)
         BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage("Script reload FAILED"), Logger::kError);
     else
@@ -3738,11 +3738,11 @@ __forceinline int ReadValue(const BSStorage& s, T& out) {
 bool GameVM::LoadUserLogs(const BSStorage& akStorage, bool* arbDataValid)
 {
     BSAutoLock<BSSpinLock> lock(kUserLogLock);
-    unsigned uiCount = 0;
-    int err = ReadValue(akStorage, uiCount);
-    bool bOk = err == 0;
+    unsigned uicount = 0;
+    int err = ReadValue(akStorage, uicount);
+    bool bretVal = err == 0;
     BSFixedString slogName;
-    for (unsigned i = 0; i < uiCount && bOk; ++i) {
+    for (unsigned uicurLog = 0; uicurLog < uicount && bretVal; ++uicurLog) {
         {
             BSFixedStringCS cs;
             unsigned length = 0;
@@ -3765,11 +3765,11 @@ bool GameVM::LoadUserLogs(const BSStorage& akStorage, bool* arbDataValid)
             }
             slogName = BSFixedString(cs);
         }
-        bOk = err == 0;
-        if (bOk)
+        bretVal = err == 0;
+        if (bretVal)
             *arbDataValid = OpenUserLog(slogName) && *arbDataValid;
     }
-    return bOk;
+    return bretVal;
 }
 }   // namespace ns_GameVM_LoadUserLogs
 

@@ -294,42 +294,42 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
         }
     }
 
-    Actor* pTargetActor = nullptr;
+    Actor* pact = nullptr;
     if (sptarget)
-        pTargetActor = AsActor(sptarget);
-    if (pTargetActor && sptarget != apActor) {
-        TESPackage* prun = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
-        if (pTargetActor != pPlayer_2 && (!prun || (prun->PackData_cPackType != 1 && !TESPackage_GetIsCreated(prun)))) {
+        pact = AsActor(sptarget);
+    if (pact && sptarget != apActor) {
+        TESPackage* prun = pact->pCurrentProcess->CurrentPackage.pPackage;
+        if (pact != pPlayer_2 && (!prun || (prun->PackData_cPackType != 1 && !TESPackage_GetIsCreated(prun)))) {
             AIProcess_SetProcedureIndexRunning(apProcess, 0);
             return false;
         }
     }
 
     NiPoint3 kDelta = apActor->data.Location;
-    if (pTargetActor) {
+    if (pact) {
         __declspec(align(16)) NiPoint3A kDiff;
-        kDiff = apActor->data.Location - pTargetActor->data.Location;
+        kDiff = apActor->data.Location - pact->data.Location;
         kDelta.y = kDiff.y;
         kDelta.x = kDiff.x;
         kDelta.z = kDiff.z;
     }
-    float fRadius = 0.0f;
-    if (pTargetActor) {
+    float fwaitdistance = 0.0f;
+    if (pact) {
         int iRadius = PackageTarget_GetTargValue(pPack->pPackTarg);
         if (iRadius <= 0)
             iRadius = 200;
         if (sptarget == pPlayer_2)
-            fRadius = static_cast<float>(iRadius);
+            fwaitdistance = static_cast<float>(iRadius);
         else if (IsInteriorCell(apActor->pParentCell))
-            fRadius = fAIEscortWaitDistanceInterior_uValue_str;
+            fwaitdistance = fAIEscortWaitDistanceInterior_uValue_str;
         else
-            fRadius = static_cast<float>(iRadius) * fAIEscortWaitDistanceExterior_uValue_str;
+            fwaitdistance = static_cast<float>(iRadius) * fAIEscortWaitDistanceExterior_uValue_str;
     }
 
     if (pPack->pPackLoc && (*reinterpret_cast<const PackageVirtuals* const*>(pPack))->IsActorAtLocation(pPack, apActor, false, -1.0f, false)) {
-        if (!pTargetActor) {
+        if (!pact) {
             PackageLocation* ppackloc = pPack->pPackLoc;
-            PackageTarget* pTarget = pPack->pPackTarg;
+            PackageTarget* ppacktarg = pPack->pPackTarg;
             if (pObject) {
                 NiPointer<TESObjectREFR> spgeneric;
                 RefHandles::GetSmartPointer(apProcess->hGenericLocation, spgeneric);
@@ -341,13 +341,13 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                 } else {
                     const NiPoint3* pDropLoc = GetDropLocation(ppackloc, spgeneric);
                     int iCount = 1;
-                    if (!pTarget->GetTargReference().iBits)
+                    if (!ppacktarg->GetTargReference().iBits)
                         iCount = TESPackage_GetInitialTargetCount(pPack);
                     BGSObjectInstance kInstance(pObject, nullptr);
                     ObjectRefHandle hDropped;
                     (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->AddObjectToContainer(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
                 }
-                if (PackageTarget_GetTargObjectType(pTarget) == POTYPE_WEAP || (PackageTarget_GetTargObjectType(pTarget) >= 0x10 && PackageTarget_GetTargObjectType(pTarget) <= 0x14)) {
+                if (PackageTarget_GetTargObjectType(ppacktarg) == POTYPE_WEAP || (PackageTarget_GetTargObjectType(ppacktarg) >= 0x10 && PackageTarget_GetTargObjectType(ppacktarg) <= 0x14)) {
                     while (!IsListEmpty(&apProcess->ObjectList)) {
                         apProcess->pAcquireObject = apProcess->ObjectList.m_item;
                         BSSimpleList_ObjectstoAcquire_Remove(&apProcess->ObjectList, apProcess->pAcquireObject, nullptr, nullptr);
@@ -362,7 +362,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                         } else {
                             const NiPoint3* pDropLoc = GetDropLocation(ppackloc, spgenericloc);
                             int iCount = 1;
-                            if (!pTarget->GetTargReference().iBits)
+                            if (!ppacktarg->GetTargReference().iBits)
                                 iCount = TESPackage_GetInitialTargetCount(pPack);
                             BGSObjectInstance kInstance(pItem, nullptr);
                             ObjectRefHandle hDropped;
@@ -380,12 +380,12 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
             NiPoint3 kSpeedA;
             NiPoint3 kSpeedB;
             float fSpeedA = kSpeedA.Length();
-            if (sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) <= fRadius && !(fSpeedA > kSpeedB.Length())) {
+            if (sqrtf(kDelta.x * kDelta.x + kDelta.y * kDelta.y + kDelta.z * kDelta.z) <= fwaitdistance && !(fSpeedA > kSpeedB.Length())) {
                 AIProcess_AddToProcedureIndexRunning(apProcess, apActor, 1);
-                if (AIProcess_GetPackageThatIsRunning_2(pTargetActor->pCurrentProcess)) {
-                    AIProcess_AddToProcedureIndexRunning(pTargetActor->pCurrentProcess, apActor, 1);
-                    if (TESPackage_GetIsCreated(AIProcess_GetPackageThatIsRunning_2(pTargetActor->pCurrentProcess))) {
-                        AIProcess_ClearCurrentPackage(pTargetActor->pCurrentProcess, *apActor);
+                if (AIProcess_GetPackageThatIsRunning_2(pact->pCurrentProcess)) {
+                    AIProcess_AddToProcedureIndexRunning(pact->pCurrentProcess, apActor, 1);
+                    if (TESPackage_GetIsCreated(AIProcess_GetPackageThatIsRunning_2(pact->pCurrentProcess))) {
+                        AIProcess_ClearCurrentPackage(pact->pCurrentProcess, *apActor);
                         AIProcess_SetCurrentActionComplete(apProcess, true);
                         AIProcess_CheckforNewPackage(apProcess, apActor, false);
                         return false;

@@ -337,13 +337,13 @@ void HUDEnemyHealthMeter::UpdateDisplayObject()
             SkullIcon_mc.object.SetMemberBool("visible", data.bShowSkull);
             if (data.bLegendary || data.bShowSkull) {
                 const float labelX = displayObject.GetMemberFloat("x");
-                float iconX = displayObject.GetMemberFloat("width") + labelX;
+                float xCoord = displayObject.GetMemberFloat("width") + labelX;
                 if (data.bLegendary) {
-                    LegendaryIcon_mc.object.SetMemberFloat("x", iconX);
-                    iconX += fSpacingBetweenStarAndSkull_uValue_str + LegendaryWidth;
+                    LegendaryIcon_mc.object.SetMemberFloat("x", xCoord);
+                    xCoord += fSpacingBetweenStarAndSkull_uValue_str + LegendaryWidth;
                 }
                 if (data.bShowSkull) {
-                    SkullIcon_mc.object.SetMemberFloat("x", iconX);
+                    SkullIcon_mc.object.SetMemberFloat("x", xCoord);
                 }
             }
         } else {

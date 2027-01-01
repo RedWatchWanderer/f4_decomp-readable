@@ -223,10 +223,10 @@ float VATS::PredictCommandDamage(BSTSmartPointer<VATSCommand, BSTSmartPointerInt
         if (splookup) {
             BSScopedHandleRef<TESObjectREFR> sptarget(splookup);
             // Only an actor takes damage.
-            Actor* pActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
-            if (pActor) {
+            Actor* pactor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
+            if (pactor) {
                 // Add up the damage the command is predicted to do to that actor.
-                CommandDamageCalculator damageCalculator(pActor);
+                CommandDamageCalculator damageCalculator(pactor);
                 damageCalculator(aspCommand);
                 fDamage = damageCalculator.fEnemyDamage;
             }
@@ -349,11 +349,11 @@ bool VATS::IsValidGoalLocation(const TESObjectREFR* apTarget, float& arNavmeshZ)
 {
     bool result = false;
     if (apTarget) {
-        const Actor* actor = apTarget->cFormType == ACHR_ID ? static_cast<const Actor*>(apTarget) : 0;
-        if (actor && actor->DoesFloat()) {
+        const Actor* pactor = apTarget->cFormType == ACHR_ID ? static_cast<const Actor*>(apTarget) : 0;
+        if (pactor && pactor->DoesFloat()) {
             BSTSmartPointer<BSNavmesh> spnavmesh;
             BSPathingLocation targetLoc;
-            actor->GetPathingLocation(targetLoc);
+            pactor->GetPathingLocation(targetLoc);
             const BSNavmeshInfo* pinfo = targetLoc.GetBestNavMeshInfo();
             result = pinfo && pinfo->GetNavMesh(spnavmesh) &&
                 spnavmesh.pPtr->ComputeNavMeshZForLocation(targetLoc.Location, fVATSTargetMaxNavmeshZOffsetAbove_uValue_str, fVATSTargetMaxNavmeshZOffsetBelow_uValue_str, arNavmeshZ);
@@ -2249,7 +2249,7 @@ extern float BSTimer_fGlobalTimeMultiplier, BSTimer_fGlobalTimeMultiplierTarget;
 // src: PC_PDB_2019 0x140fe3c00
 float VATS::GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const
 {
-    float updateMult = 1.0f;
+    float ftargetUpdateMult = 1.0f;
     bool busePlayerMult = false;
     if (eMode == ::VATS::VATS_PLAYBACK) {
         BSAutoLock<BSSpinLock> guard(kSpinLock);
@@ -2261,22 +2261,22 @@ float VATS::GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const
                 BSPointerHandleSmartPointer sptarget(target);
                 busePlayerMult = sptarget.m_pObject == apUpdatingRef;
                 if (busePlayerMult)
-                    updateMult = VATS_GetPlayerUpdateMult(this);
+                    ftargetUpdateMult = VATS_GetPlayerUpdateMult(this);
             }
         }
         if (!busePlayerMult && rCameraContext.pCamera && BGSCameraShot_IsInitialized(rCameraContext.pCamera)) {
             float multiplier = rCameraContext.pCamera->Data_fTargetTimeMult;
             if (multiplier > 0.0f)
-                updateMult = multiplier;
+                ftargetUpdateMult = multiplier;
         }
     }
     if (!busePlayerMult) {
         if (BSTimer_fGlobalTimeMultiplier > 0.0f)
-            updateMult *= BSTimer_fGlobalTimeMultiplierTarget / BSTimer_fGlobalTimeMultiplier;
+            ftargetUpdateMult *= BSTimer_fGlobalTimeMultiplierTarget / BSTimer_fGlobalTimeMultiplier;
         else
             return 0.0f;
     }
-    return updateMult;
+    return ftargetUpdateMult;
 }
 }   // namespace ns_VATS_GetTargetUpdateMult
 
@@ -3998,8 +3998,8 @@ void VATS::QueryCommandAction(Actor &arActor, VATSCommand &arCommand,
     return;
   arCommand.bSyncedAnim = false;
   arActionData.uiFlags = 1;
-  const bool melee = ActionPoints_IsMeleeAttackAction(arCommand.eAction);
-  if (!arCommand.bActionExecuteSuccess && melee && arActionData.spTargetRef) {
+  const bool bmeleeAction = ActionPoints_IsMeleeAttackAction(arCommand.eAction);
+  if (!arCommand.bActionExecuteSuccess && bmeleeAction && arActionData.spTargetRef) {
     BGSSynchronizedAnimationManager *manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
     if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(manager, arActionData.spTargetRef->GetHandle())) {
@@ -4022,38 +4022,38 @@ void VATS::QueryCommandAction(Actor &arActor, VATSCommand &arCommand,
   }
   if (arCommand.bSyncedAnim)
     return;
-  int action;
+  int eaction;
   if (ActionPoints_IsAttackAction(arCommand.eAction) &&
       (arActor.weaponState & 0x3c000) != 0x10000) {
-    if (melee && arCommand.bCriticalAttack)
-      action = 59;
+    if (bmeleeAction && arCommand.bCriticalAttack)
+      eaction = 59;
     else {
-      action = ActorUtils_GetAttackAction_Actor(arActor);
-      if (action >= 394)
+      eaction = ActorUtils_GetAttackAction_Actor(arActor);
+      if (eaction >= 394)
         return;
     }
   } else if (arCommand.eAction == ActionPoints::ACTION_RELOAD)
-    action = 108;
+    eaction = 108;
   else if (arCommand.eAction == ActionPoints::ACTION_SIGHTED_ENTER)
-    action = 110;
+    eaction = 110;
   else
     return;
   BGSObjectInstanceT<TESObjectWEAP> weapon =
       arActor.GetCurrentWeapon(BGSEquipIndex_DEFAULT);
   if (weapon.pObject) {
     if (weapon.TestFlag(9)) {
-      if (action == 110)
-        action = 143;
-      else if (action == 114) {
+      if (eaction == 110)
+        eaction = 143;
+      else if (eaction == 114) {
         if (weapon.TestFlag(15))
-          action = 116;
+          eaction = 116;
         else if (weapon.pObject->WeaponData.eType == 9)
-          action = 113;
+          eaction = 113;
       }
-    } else if ((weapon.TestFlag(11)) && action == 115)
-      action = 113;
+    } else if ((weapon.TestFlag(11)) && eaction == 115)
+      eaction = 113;
   }
-  arActionData.pAction = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[action];
+  arActionData.pAction = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[eaction];
   arActionData.methods->Process(&arActionData);
 }
 }   // namespace ns_VATS_QueryCommandAction
@@ -5365,16 +5365,16 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
 {
     aspProjectile = 0;
 
-    TESAmmo* ammo = 0;
+    TESAmmo* pcurrentAmmo = 0;
     BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     if (weapon.pObject) {
         TESObjectWEAP* weaponForm = static_cast<TESObjectWEAP*>(weapon.pObject);
         if (weaponForm->WeaponData_eType >= 7 && weaponForm->WeaponData_eType <= 9) {
-            ammo = pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+            pcurrentAmmo = pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
         }
     }
     if (weapon.pObject) {
-        BGSProjectile* projectileBase = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(weapon.pObject, ammo, weapon.spInstanceData.pObject));
+        BGSProjectile* projectileBase = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(weapon.pObject, pcurrentAmmo, weapon.spInstanceData.pObject));
         if (projectileBase) {
             BGSProjectile::BGSProjectileFlags eprojectileMotionType = static_cast<BGSProjectile::BGSProjectileFlags>(projectileBase->Data_iFlags & BGSProjectile::kTypeMask);
             if (eprojectileMotionType == BGSProjectile::kTypeArrow || eprojectileMotionType == BGSProjectile::kTypeBeam) {
@@ -5383,7 +5383,7 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
                 data.pProjectileBase = projectileBase;
                 data.bAutoAim = true;
                 data.FromWeapon = weapon;
-                data.pFromAmmo = ammo;
+                data.pFromAmmo = pcurrentAmmo;
                 Projectile::SetOriginAndDirection(data);
                 CreatePredictionProjectile(eprojectileMotionType, data, aspProjectile);
             }
@@ -5557,7 +5557,7 @@ namespace VATSUtils {
 // src: PC_PDB_2019 0x140fe9340
 void SimulatePredictionProjectile(Projectile &arProjectile,
                                   NiPointer<TESObjectREFR> &aspCollidedRef) {
-  float elapsed = 0;
+  float ftimeUntilImpact = 0;
   if (arProjectile.GetProjectileBase()->IsBeamLike()) {
     NiPoint3 ptfrom = pPlayer_2->location;
     if (!(ptfrom.z >= arProjectile.location.z))
@@ -5567,17 +5567,17 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
   const Projectile::ImpactData *impact = arProjectile.ImpactsA.first();
   if (!(arProjectile.uiFlags & 1)) {
     while (!impact && arProjectile.fDistanceMoved <= arProjectile.fRange &&
-           !(elapsed >= 10.0f)) {
+           !(ftimeUntilImpact >= 10.0f)) {
       if (arProjectile.hDesiredTarget.uiHandle) {
         NiPoint3 collideeAnticipatedLoc = NiPoint3_ZERO;
         BSPointerHandleSmartPointer<TESObjectREFR> sptarget(
             arProjectile.hDesiredTarget);
-        CombatUtilities_CalculateAnticipatedLocation(sptarget.pObject, elapsed, collideeAnticipatedLoc);
+        CombatUtilities_CalculateAnticipatedLocation(sptarget.pObject, ftimeUntilImpact, collideeAnticipatedLoc);
         arProjectile.AimAtPoint(collideeAnticipatedLoc);
       }
       arProjectile.Move(0.033f);
       impact = arProjectile.GetImpactData();
-      elapsed += 0.033f;
+      ftimeUntilImpact += 0.033f;
     }
   }
   if (impact) {
@@ -5587,20 +5587,20 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
     if (aspCollidedRef.pObject) {
       arProjectile.RemoveImpacts();
       if (arProjectile.GetProjectileBase()->IsBeamLike()) {
-        NiAVObject *node = Actor_GetFireNode(pPlayer_2, BGSEquipIndex_DEFAULT);
-        if (node) {
-          NiPoint3 testLocFrom3rdP = node->m_kWorld_m_Translate;
+        NiAVObject *pfireObject = Actor_GetFireNode(pPlayer_2, BGSEquipIndex_DEFAULT);
+        if (pfireObject) {
+          NiPoint3 testLocFrom3rdP = pfireObject->m_kWorld_m_Translate;
           NiPoint3 targetLoc = NiPoint3_ZERO;
-          Actor *actor = aspCollidedRef.pObject->formType == 65
+          Actor *ptargetactor = aspCollidedRef.pObject->formType == 65
                              ? static_cast<Actor *>(
                                    static_cast<TESObjectREFR *>(aspCollidedRef))
                              : 0;
-          if (actor) {
+          if (ptargetactor) {
             NiPoint3 location;
-            int kind = Actor_RequestLOSLocation(pPlayer_2, actor, DETECTION_PRIORITY_NORMAL);
+            int elosLoc = Actor_RequestLOSLocation(pPlayer_2, ptargetactor, DETECTION_PRIORITY_NORMAL);
             targetLoc =
-                *(*reinterpret_cast<ActorMethods **>(actor))
-                     ->GetLOSLocation(actor, &location, kind);
+                *(*reinterpret_cast<ActorMethods **>(ptargetactor))
+                     ->GetLOSLocation(ptargetactor, &location, elosLoc);
           } else
             targetLoc = impact->kLocation;
           arProjectile.SetLocationOnReference(testLocFrom3rdP);
@@ -5752,9 +5752,9 @@ BSContainer::ForEachResult WouldKillAllCombatantsAlreadyHaveTargetFunctor::opera
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hMember, spactor);
         if (spactor)
         {
-            float fdamage = 0.0f;
             float fdelay = 0.0f;
-            if (!spactor->WouldSpellKill(pPlayer_2, pSpell, bFlag, fdamage, fdelay, true))
+            float fdamage = 0.0f;
+            if (!spactor->WouldSpellKill(pPlayer_2, pSpell, bFlag, fdelay, fdamage, true))
             {
                 bResult = false;
                 i = apGroup->MemberArray.size;
@@ -5914,12 +5914,12 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
                                          const NiPointer<Projectile>& aspLastProjectile) {
     if (!pCameraPath || !pCamera || pCamera->IsInitialized())
         return;
-    int eLocation = pCamera->Data.eLocation;
-    if (eLocation == 3) {
+    int elocationObject = pCamera->Data.eLocation;
+    if (elocationObject == 3) {
         RefHandle hlead;
         RefHandle hTarget = arCommand.hTarget;
         BGSSynchronizedAnimationManager_GetLeadForSceneContaining(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, &hlead, &hTarget);
-        eLocation = hlead == arCommand.hTarget ? 2 : 0;
+        elocationObject = hlead == arCommand.hTarget ? 2 : 0;
     }
     pCamera->InitCamera(aspVATSAttacker.m_pObject, aspVATSTarget.m_pObject, BSTSingletonSDMBase_pinstanceS_VATS->fVATSPlaybackTimer,
                         static_cast<BGSCameraShot::CAM_USER>(1), 0.0f, 0.0f);
@@ -5946,8 +5946,8 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
     }
 
     Actor* pAttacker = aspVATSAttacker.m_pObject;
-    NiAVObject* pRoot = Slots(pAttacker)->Get3DFlag(pAttacker, 0);
-    NiAVObject *pWeaponBone = 0, *pTarget3D = 0, *pAim = 0;
+    NiAVObject* pattacker3d = Slots(pAttacker)->Get3DFlag(pAttacker, 0);
+    NiAVObject *pattackerWeapon = 0, *ptarget3d = 0, *ptargetLimb = 0;
     if (pCamera->Data.UseWeaponBone()) {
         BGSObjectInstanceT<TESObjectWEAP> kWeapon;
         BGSObjectInstance_ctor_TESForm(&kWeapon, 0, 0);
@@ -5956,30 +5956,30 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
         BGSEquipIndex uiEquip;
         BGSEquipIndex* pIndex = Actor_GetWeaponEquipIndex(pActor, &uiEquip, kWeapon);
         const BipedPtr& biped = Slots(pActor)->GetBiped(pActor);
-        pWeaponBone = AIProcess_GetWeaponBone(pProcess, *pActor, biped, *pIndex);
+        pattackerWeapon = AIProcess_GetWeaponBone(pProcess, *pActor, biped, *pIndex);
     }
     BGSBodyPartData* pbodyPartData = Actor_GetBodyPartData(aspVATSAttacker.m_pObject);
     if (pbodyPartData) {
-        BGSBodyPart* pPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, BGSBodyPartDefs::LIMB_TORSO);
-        if (pPart)
-            pRoot = BSUtilities_GetObjectByName(pRoot, pPart->TargetName, true, true);
+        BGSBodyPart* pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, BGSBodyPartDefs::LIMB_TORSO);
+        if (pbodyPart)
+            pattacker3d = BSUtilities_GetObjectByName(pattacker3d, pbodyPart->TargetName, true, true);
     }
     TESObjectREFR* pTarget = aspVATSTarget.m_pObject;
     if (pTarget) {
         Actor* pTargetActor = pTarget->cFormType == ACHR_ID ? static_cast<Actor*>(pTarget) : 0;
-        pTarget3D = Slots(pTarget)->Get3D(pTarget);
+        ptarget3d = Slots(pTarget)->Get3D(pTarget);
         if (pTargetActor && pTargetActor->pCurrentProcess) {
-            AIProcess* pProc = pTargetActor->pCurrentProcess;
-            if (ActionPoints_IsMeleeAttackAction(arCommand.eAction) || !(pAim = arCommand.spAimAtObj.m_pObject))
-                pAim = AIProcess_GetTorsoNode(pProc);
+            AIProcess* ptargetProcess = pTargetActor->pCurrentProcess;
+            if (ActionPoints_IsMeleeAttackAction(arCommand.eAction) || !(ptargetLimb = arCommand.spAimAtObj.m_pObject))
+                ptargetLimb = AIProcess_GetTorsoNode(ptargetProcess);
         }
     }
-    switch (eLocation) {
+    switch (elocationObject) {
     case 0:
-        if (pWeaponBone)
-            pCamera->SetCameraLocation(pWeaponBone);
+        if (pattackerWeapon)
+            pCamera->SetCameraLocation(pattackerWeapon);
         else
-            pCamera->SetCameraLocation(pRoot);
+            pCamera->SetCameraLocation(pattacker3d);
         break;
     case 1:
         if (!BGSCameraShot_GetLocationNode(pCamera)) {
@@ -5987,66 +5987,66 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
                 aspFirstProjectile.m_pObject ? aspFirstProjectile.m_pObject : aspLastProjectile.m_pObject;
             if (pProj)
                 pCamera->SetCameraLocation(Slots(pProj)->Get3D(pProj));
-            else if (pWeaponBone)
-                pCamera->SetCameraTarget(pWeaponBone);
+            else if (pattackerWeapon)
+                pCamera->SetCameraTarget(pattackerWeapon);
             else
-                pCamera->SetCameraTarget(pRoot);
+                pCamera->SetCameraTarget(pattacker3d);
         }
         break;
     case 2:
-        if (pAim)
-            pCamera->SetCameraLocation(pAim);
-        else if (pTarget3D)
-            pCamera->SetCameraLocation(pTarget3D);
-        else if (pWeaponBone)
-            pCamera->SetCameraLocation(pWeaponBone);
+        if (ptargetLimb)
+            pCamera->SetCameraLocation(ptargetLimb);
+        else if (ptarget3d)
+            pCamera->SetCameraLocation(ptarget3d);
+        else if (pattackerWeapon)
+            pCamera->SetCameraLocation(pattackerWeapon);
         else
-            pCamera->SetCameraLocation(pRoot);
+            pCamera->SetCameraLocation(pattacker3d);
         break;
     }
 
-    int eTarget = pCamera->Data.eTarget;
-    if (eTarget == 3) {
+    int etargetObject = pCamera->Data.eTarget;
+    if (etargetObject == 3) {
         RefHandle hlead;
         RefHandle hTarget = arCommand.hTarget;
         BGSSynchronizedAnimationManager_GetLeadForSceneContaining(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, &hlead, &hTarget);
-        eTarget = hlead == arCommand.hTarget ? 2 : 0;
+        etargetObject = hlead == arCommand.hTarget ? 2 : 0;
     }
-    switch (eTarget) {
+    switch (etargetObject) {
     case 0:
-        if (pWeaponBone)
-            pCamera->SetCameraTarget(pWeaponBone);
+        if (pattackerWeapon)
+            pCamera->SetCameraTarget(pattackerWeapon);
         else
-            pCamera->SetCameraTarget(pRoot);
+            pCamera->SetCameraTarget(pattacker3d);
         break;
     case 1:
         if (!BGSCameraShot_GetTargetNode(pCamera)) {
             const NiPointer<Projectile>& rProj =
                 aspFirstProjectile.m_pObject ? aspFirstProjectile : aspLastProjectile;
-            Projectile* pProj = rProj.m_pObject;
-            if (pProj) {
-                if (pProj->TestFlag(26))
-                    pProj->TurnOffParticles(false);
+            Projectile* ptargetProjectile = rProj.m_pObject;
+            if (ptargetProjectile) {
+                if (ptargetProjectile->TestFlag(26))
+                    ptargetProjectile->TurnOffParticles(false);
                 if (pCamera->Data.TestFlag(4))
-                    pProj->TurnOffTracer();
-                pCamera->SetCameraTarget(Slots(pProj)->Get3D(pProj));
+                    ptargetProjectile->TurnOffTracer();
+                pCamera->SetCameraTarget(Slots(ptargetProjectile)->Get3D(ptargetProjectile));
             } else {
-                if (pWeaponBone)
-                    pCamera->SetCameraTarget(pWeaponBone);
+                if (pattackerWeapon)
+                    pCamera->SetCameraTarget(pattackerWeapon);
                 else
-                    pCamera->SetCameraTarget(pRoot);
+                    pCamera->SetCameraTarget(pattacker3d);
             }
         }
         break;
     case 2:
-        if (pAim)
-            pCamera->SetCameraTarget(pAim);
-        else if (pTarget3D)
-            pCamera->SetCameraTarget(pTarget3D);
-        else if (pWeaponBone)
-            pCamera->SetCameraTarget(pWeaponBone);
+        if (ptargetLimb)
+            pCamera->SetCameraTarget(ptargetLimb);
+        else if (ptarget3d)
+            pCamera->SetCameraTarget(ptarget3d);
+        else if (pattackerWeapon)
+            pCamera->SetCameraTarget(pattackerWeapon);
         else
-            pCamera->SetCameraTarget(pRoot);
+            pCamera->SetCameraTarget(pattacker3d);
         break;
     }
     StartCameraImagespaceMod();
@@ -6298,9 +6298,9 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
     if (pprocess && AIProcess_GetActorEyeLocation(pprocess, stranger, eyeLocation))
       origin = eyeLocation;
     else {
-      NiAVObject *node = pprocess ? AIProcess_GetHeadNode(pprocess) : 0;
-      if (node)
-        origin = node->m_kWorld.m_Translate;
+      NiAVObject *pheadNode = pprocess ? AIProcess_GetHeadNode(pprocess) : 0;
+      if (pheadNode)
+        origin = pheadNode->m_kWorld.m_Translate;
       else
         origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->eyeHeight(stranger);
     }
@@ -6313,10 +6313,10 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
       Actor *actor =
           ref->cFormType == characterForm ? static_cast<Actor *>(ref) : 0;
       if (actor) {
-        NiAVObject *node =
+        NiAVObject *ptorsoNode =
             actor->pCurrentProcess ? AIProcess_GetTorsoNode(actor->pCurrentProcess) : 0;
-        if (node)
-          target = node->m_kWorld.m_Translate;
+        if (ptorsoNode)
+          target = ptorsoNode->m_kWorld.m_Translate;
         else
           target.z += Actor_GetCurrentHeight(actor) * 0.5f;
       }

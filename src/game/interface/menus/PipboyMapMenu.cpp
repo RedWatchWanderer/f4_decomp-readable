@@ -1229,7 +1229,7 @@ extern "C" void LocalMapCamera_SetZRotation(void*, float);
 
 LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
 {
-    LocalMapRenderer* renderer;
+    LocalMapRenderer* pmapRenderer;
     NiPoint3 playerLoc;
     NiPoint3 minExtent;
     NiPoint3 maxExtent;
@@ -1242,11 +1242,11 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x2b0, 0, 0);
     if (mem != 0)
     {
-        renderer = (LocalMapRenderer*)LocalMapRenderer_ctor(mem, abIsCompanion);
+        pmapRenderer = (LocalMapRenderer*)LocalMapRenderer_ctor(mem, abIsCompanion);
     }
     else
     {
-        renderer = 0;
+        pmapRenderer = 0;
     }
     if (TESObjectREFR_GetInterior(pPlayer_2))
     {
@@ -1282,18 +1282,18 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
             TESWorldSpace_AdjustMapMarkerCoord(TESObjectREFR_GetWorldSpace(pPlayer_2), &playerLoc, false);
         }
     }
-    auto t1 = (uint8_t*)renderer;
+    auto t1 = (uint8_t*)pmapRenderer;
     LocalMapCamera_SetInitialPosition(t1 + 0x1a0, &playerLoc);
-    LocalMapCamera_SetMinFrustum((uint8_t*)renderer + 0x1a0, minFrustum, minFrustum * 0.5625f);
+    LocalMapCamera_SetMinFrustum((uint8_t*)pmapRenderer + 0x1a0, minFrustum, minFrustum * 0.5625f);
     nsPipboy_LocalMap_GetLoadedAreaExtents_bool(&minExtent, &maxExtent, abIsCompanion);
-    LocalMapCamera_SetExtents((uint8_t*)renderer + 0x1a0, &maxExtent, &minExtent);
+    LocalMapCamera_SetExtents((uint8_t*)pmapRenderer + 0x1a0, &maxExtent, &minExtent);
     Object4* __restrict playerObj = (Object4*)pPlayer_2;
     if (playerObj->mb8 != 0)
     {
         float rot = TESObjectCELL_GetNorthRotation(playerObj->mb8);
-        LocalMapCamera_SetZRotation((uint8_t*)renderer + 0x1a0, -rot);
+        LocalMapCamera_SetZRotation((uint8_t*)pmapRenderer + 0x1a0, -rot);
     }
-    return renderer;
+    return pmapRenderer;
 }
 }   // namespace ns_nsPipboy_LocalMap_InitRenderer
 
@@ -1964,12 +1964,12 @@ public:
 BSContainer::ForEachResult FindArrayElementFunctor::PipboyMapMenu_lambda_8f66fd66_operator_call(unsigned int auiIndex, PipboyObject* apQuestMarker)
 {
     PipboyArray* pArray = apQuestMarker->GetMemberAs<PipboyArray>(PipboyMapData_QuestMarkerQuestIdSC);
-    unsigned int i = 0;
+    unsigned int questIdx = 0;
     if (pArray)
     {
-        for (; KeepSearching(pArray, i); ++i)
+        for (; KeepSearching(pArray, questIdx); ++questIdx)
         {
-            if (static_cast<PipboyPrimitiveValue<unsigned int>*>(pArray->Elements_pBuffer[i])->Value == __this->CenteredQuestMarkerID)
+            if (static_cast<PipboyPrimitiveValue<unsigned int>*>(pArray->Elements_pBuffer[questIdx])->Value == __this->CenteredQuestMarkerID)
                 *uiresult = apQuestMarker->GetId();
         }
     }
@@ -3875,15 +3875,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_LocalMapCameraUpdate(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_LocalMapCameraUpdate
 
@@ -3898,15 +3898,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_LocalMapPostRendered(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_LocalMapPostRendered
 
@@ -3921,15 +3921,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_LocalMapRendered_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_LocalMapRendered_Event_BSTArrayHeapAllocator_Add
 

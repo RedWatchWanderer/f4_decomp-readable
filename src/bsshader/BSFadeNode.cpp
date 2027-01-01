@@ -344,16 +344,16 @@ public:
 
 void BSFadeNode::BSFadeNode_GetMeshLODFadeDistances(float* afL1Dist, float* afL2Dist)
 {
-    float scale = 1.0f;
+    float fscale = 1.0f;
     if ((uint8_t)(m_uFlags >> 32) & 1)
-        scale = powf(BSFadeNode_fMeshLODFadePercent, logf(level / BSFadeNode_fMeshLODFadeBound) * fInvLog2);
+        fscale = powf(BSFadeNode_fMeshLODFadePercent, logf(level / BSFadeNode_fMeshLODFadeBound) * fInvLog2);
     uint32_t index;
     if (eMultType == 4 && GetType() == &BSTreeNode_ms_RTTI)
         index = 4;
     else
         index = 1;
-    *afL1Dist = (BSShaderManager_St_bInterior ? BSFadeNode_fInteriorMeshLODLevel1Fade[index] : BSFadeNode_fMeshLODLevel1Fade[index]) * scale;
-    *afL2Dist = (BSShaderManager_St_bInterior ? BSFadeNode_fInteriorMeshLODLevel2Fade[index] : BSFadeNode_fMeshLODLevel2Fade[index]) * scale;
+    *afL1Dist = (BSShaderManager_St_bInterior ? BSFadeNode_fInteriorMeshLODLevel1Fade[index] : BSFadeNode_fMeshLODLevel1Fade[index]) * fscale;
+    *afL2Dist = (BSShaderManager_St_bInterior ? BSFadeNode_fInteriorMeshLODLevel2Fade[index] : BSFadeNode_fMeshLODLevel2Fade[index]) * fscale;
 }
 }   // namespace ns_BSFadeNode_GetMeshLODFadeDistances
 

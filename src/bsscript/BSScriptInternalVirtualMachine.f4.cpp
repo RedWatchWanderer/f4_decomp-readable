@@ -3537,18 +3537,18 @@ bool VirtualMachine::CreateStruct(const BSFixedString &asStructTypeName, StructP
   MemoryContext context(0x14);
   arNewStruct.Reset();
   StructTypeInfoPointer pstructType;
-  bool bSuccess = GetScriptStructType(asStructTypeName, pstructType);
-  if (bSuccess) {
+  bool bsuccess = GetScriptStructType(asStructTypeName, pstructType);
+  if (bsuccess) {
     arNewStruct = new (pstructType) Struct(pstructType);
     if (arNewStruct.pObject) {
       arNewStruct.pObject->Construct();
       BSAutoLock<BSSpinLock> lock(StructsLock);
       BSTArray_Add_Struct(&AllStructs, &arNewStruct);
     } else {
-      bSuccess = false;
+      bsuccess = false;
     }
   }
-  return bSuccess;
+  return bsuccess;
 }
 } // namespace Internal
 } // namespace BSScript
@@ -3690,27 +3690,27 @@ bool VirtualMachine::CreateArray(TypeInfo::RawType aeElementType, const BSFixedS
                                  unsigned int auiElementCount, BSTSmartPointer<Array>& arNewArray)
 {
     TypeInfo newType(aeElementType);
-    bool bResult = true;
+    bool bsuccess = true;
     if (aeElementType == TypeInfo::kObject)
     {
         BSTSmartPointer<ObjectTypeInfo> pobjType;
-        bResult = GetScriptObjectType(asElementObjectTypeName, pobjType) && pobjType;
-        if (bResult)
+        bsuccess = GetScriptObjectType(asElementObjectTypeName, pobjType) && pobjType;
+        if (bsuccess)
             newType = TypeInfo(pobjType, false);
     }
     else if (aeElementType == TypeInfo::kStruct)
     {
         BSTSmartPointer<StructTypeInfo> pstructType;
-        bResult = GetScriptStructType(asElementObjectTypeName, pstructType) && pstructType;
-        if (bResult)
+        bsuccess = GetScriptStructType(asElementObjectTypeName, pstructType) && pstructType;
+        if (bsuccess)
             newType = TypeInfo(pstructType, false);
     }
-    if (bResult)
+    if (bsuccess)
     {
         BSAutoLock<BSSpinLock> kLock(kArraysLock);
-        bResult = CreateArrayImpl(newType, auiElementCount, arNewArray);
+        bsuccess = CreateArrayImpl(newType, auiElementCount, arNewArray);
     }
-    return bResult;
+    return bsuccess;
 }
 
 }
@@ -4450,16 +4450,16 @@ bool VirtualMachine::CastObject(const BSTSmartPointer<Object>& apSourceObj, cons
             spType = spType->GetParent();
     }
 
-    const unsigned __int64 handle = apSourceObj->GetHandle();
-    if (!arCastedObj && handle != rkHandlePolicy.EmptyHandle())
+    const unsigned __int64 hhandle = apSourceObj->GetHandle();
+    if (!arCastedObj && hhandle != rkHandlePolicy.EmptyHandle())
     {
         unsigned int uitypeID = 0;
-        const bool bHasTypeID = GetTypeIDForScriptObject(apTargetType->GetName(), uitypeID);
+        const bool blookingForNativeType = GetTypeIDForScriptObject(apTargetType->GetName(), uitypeID);
         const char* pTypeName = apTargetType->GetName().QString();   // Q14: a named local (passed inline, the registers differ)
-        FindBoundObject(handle, pTypeName, !bHasTypeID, arCastedObj, false);
-        if (!arCastedObj && bHasTypeID && rkHandlePolicy.HandleIsType(uitypeID, handle) &&
+        FindBoundObject(hhandle, pTypeName, !blookingForNativeType, arCastedObj, false);
+        if (!arCastedObj && blookingForNativeType && rkHandlePolicy.HandleIsType(uitypeID, hhandle) &&
             CreateObject(apTargetType->GetName(), arCastedObj) && arCastedObj)
-            rkObjectBindPolicy.BindObject(arCastedObj, handle);
+            rkObjectBindPolicy.BindObject(arCastedObj, hhandle);
     }
 
     return arCastedObj;
@@ -5193,8 +5193,8 @@ public:
 bool VirtualMachine::AddEventRelay(unsigned __int64 ahSourceObject, const BSFixedString& asEventName,
     const BSTSmartPointer<Object>& apDestObj)
 {
-    bool bResult = HandleImplementsEvent(ahSourceObject, asEventName);
-    if (bResult) {
+    bool bretVal = HandleImplementsEvent(ahSourceObject, asEventName);
+    if (bretVal) {
         AutoMemContext context(0x12);
         BSAutoLock<BSSpinLock> lock(kEventRelayLock);
 
@@ -5205,7 +5205,7 @@ bool VirtualMachine::AddEventRelay(unsigned __int64 ahSourceObject, const BSFixe
         }
         prelay->AddRelay(asEventName, apDestObj);
     }
-    return bResult;
+    return bretVal;
 }
 }
 }
@@ -5848,16 +5848,16 @@ namespace BSScript
                 ScopedMemoryContext kContext(0x16);
                 HandleLoadedBinding(apObj, auiCObjHandle, abLoadedFromDisk);
 
-                BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spType;
-                spType = apObj->spType;
-                bool bBound = false;
-                while (spType && !bBound) {
+                BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
+                pobjType = apObj->spType;
+                bool bisCorrectType = false;
+                while (pobjType && !bisCorrectType) {
                     uint32_t uitypeID = 0;
-                    if (GetTypeIDForScriptObject(spType->kName, uitypeID))
-                        bBound = rkHandlePolicy.HandleIsType(uitypeID, auiCObjHandle);
-                    spType = spType->spParent;
+                    if (GetTypeIDForScriptObject(pobjType->kName, uitypeID))
+                        bisCorrectType = rkHandlePolicy.HandleIsType(uitypeID, auiCObjHandle);
+                    pobjType = pobjType->spParent;
                 }
-                if (!bBound)
+                if (!bisCorrectType)
                     apObj->SetHandle(rkHandlePolicy.EmptyHandle());
             }
         }
@@ -6880,11 +6880,11 @@ void BSScript::Internal::VirtualMachine::HandleCObjectDeletion(unsigned __int64 
         BSTSmallSharedArray<AttachedScript> kscriptList;
         if (kAttachedScripts.RemoveAt(auiCObjHandle, kscriptList)) {
             const unsigned __int64 uiEmptyHandle = rkHandlePolicy.EmptyHandle();
-            for (unsigned int i = 0; i < kscriptList.GetSize(); ++i) {
-                Object* pObject = kscriptList[i].Get();
-                if (pObject && pObject->GetInUse(0)) {
-                    pObject->SetHandle(uiEmptyHandle);
-                    kDetachedScripts.Add(pObject);
+            for (unsigned int uiindex = 0; uiindex < kscriptList.GetSize(); ++uiindex) {
+                Object* pobj = kscriptList[uiindex].Get();
+                if (pobj && pobj->GetInUse(0)) {
+                    pobj->SetHandle(uiEmptyHandle);
+                    kDetachedScripts.Add(pobj);
                 }
             }
             kscriptList.Clear();
@@ -7015,22 +7015,22 @@ bool VirtualMachine::CreateObject(const BSFixedString& asObjectTypeName, unsigne
         if (pOld->DecRef() == 0)
             delete pOld;
     }
-    bool result;
+    bool bsuccess;
     {
         BSTSmartPointer<ObjectTypeInfo> pobjType;
-        result = GetScriptObjectType(asObjectTypeName, pobjType);
-        if (result) {
+        bsuccess = GetScriptObjectType(asObjectTypeName, pobjType);
+        if (bsuccess) {
             arNewObj = new (pobjType.pPtr->GetVariableCount()) Object(pobjType, *rkHandlePolicy, auiPropertiesLeftToInit);
             if (arNewObj.pPtr) {
                 rkObjectBindPolicy->BindObject(arNewObj, rkHandlePolicy->EmptyHandle());
                 arNewObj.pPtr->Construct();
             } else {
-                result = false;
+                bsuccess = false;
             }
         }
     }
     scope.Restore();
-    return result;
+    return bsuccess;
 }
 }
 }
@@ -7785,23 +7785,23 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                 TypeInfo kdestType;
                 kdestType.uData.pComplexTypeInfo = kpropInfo.kType.uData.pComplexTypeInfo;
                 TypeInfo ksourceType = kpropValue.VarType;
-                bool bMatched = ksourceType == kdestType;
-                if (!bMatched)
+                bool btypeMatches = ksourceType == kdestType;
+                if (!btypeMatches)
                 {
                     if (kdestType.GetRawType() == TypeInfo::kRawTypeObject && ksourceType.GetRawType() == TypeInfo::kRawTypeObject)
                     {
                         const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& ksrcObj = kpropValue.AsObjectReference();
                         BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> kdestObj;
                         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spdestTypeInfo(kdestType.GetObjectTypeInfo());
-                        bMatched = CastObject(ksrcObj, spdestTypeInfo, kdestObj);
-                        if (bMatched)
+                        btypeMatches = CastObject(ksrcObj, spdestTypeInfo, kdestObj);
+                        if (btypeMatches)
                         {
                             kpropValue.FromObject(kdestObj, spdestTypeInfo);
                         }
                     }
                 }
 
-                if (!bMatched)
+                if (!btypeMatches)
                 {
                     char swarningText[1024];
                     BSsprintf(swarningText, sizeof(swarningText), "The type of property %s on object %s does not match the passed-in type at creation, property skipped.", spropName.QString(), pobjType->sName.QString());
@@ -8376,10 +8376,10 @@ public:
 bool VirtualMachine::GetObjectBySaveHandle(uint64_t aHandle,
                                            const TypeInfo &aDesiredType,
                                            ObjectPtr &arObj) const {
-  bool found = GetObjectBySaveHandle(aHandle, arObj);
-  if (!found && aDesiredType.GetRawType() == TypeInfo::ObjectType) {
-    ObjectTypeInfo *type = aDesiredType.GetObjectTypeInfo();
-    if (type) {
+  bool retVal = GetObjectBySaveHandle(aHandle, arObj);
+  if (!retVal && aDesiredType.GetRawType() == TypeInfo::ObjectType) {
+    ObjectTypeInfo *pobjTypeInfo = aDesiredType.GetObjectTypeInfo();
+    if (pobjTypeInfo) {
       uint64_t empty = rkHandlePolicy.methods->EmptyHandle(&rkHandlePolicy);
       uint64_t cobjHandle = empty;
       {
@@ -8387,11 +8387,11 @@ bool VirtualMachine::GetObjectBySaveHandle(uint64_t aHandle,
         LoadHandlesTable.GetAt(aHandle, cobjHandle);
       }
       if (cobjHandle != empty) {
-        BSFixedString typeName(type->sName);
+        BSFixedString typeName(pobjTypeInfo->sName);
         ObjectPtr spsubstituteObj;
         const char *name = typeName.QString();
         if (FindBoundObject(cobjHandle, name, false, spsubstituteObj, false)) {
-          found = true;
+          retVal = true;
           arObj = spsubstituteObj;
           SubstitutedObjectMessage message = {this, &cobjHandle, &aHandle,
                                               &typeName};
@@ -8401,7 +8401,7 @@ bool VirtualMachine::GetObjectBySaveHandle(uint64_t aHandle,
       }
     }
   }
-  return found;
+  return retVal;
 }
 } // namespace Internal
 } // namespace BSScript
@@ -9297,15 +9297,15 @@ bool VirtualMachine::QueueFunctionCall(
   bool result;
   {
     BSAutoLock<BSSpinLock> guard(kFuncQueueLock);
-    bool queued = kFuncMsgQueue.Push(
+    bool bretVal = kFuncMsgQueue.Push(
         FunctionMessage(FunctionMessage::Call, apStack, akQuery));
-    if (!queued) {
+    if (!bretVal) {
       kOverflowFuncMsgArray.Push(
           FunctionMessage(FunctionMessage::Call, apStack, akQuery));
-      queued = true;
+      bretVal = true;
     }
     ++uiWaitingFunctionMessages;
-    result = queued;
+    result = bretVal;
   }
 
   return result;
@@ -9438,30 +9438,30 @@ public:
 // src: PC_PDB_2019 0x14273dde0
 bool VirtualMachine::QueueReturn(Stack *apStack) {
   if (pProfilePolicy && apStack->pTop) {
-    StackFrame *frame = apStack->pTop;
+    StackFrame *ptopFrame = apStack->pTop;
     BSTSmartPointer<StackFunction> function(0);
-    if (frame->pOwningFunction) {
-      function.ptr = frame->pOwningFunction;
+    if (ptopFrame->pOwningFunction) {
+      function.ptr = ptopFrame->pOwningFunction;
       function.ptr->IncRef();
     }
     unsigned frames = apStack->uiFrames, stackID = apStack->uiStackID;
     pProfilePolicy->StackFramePopQueued(
-        stackID, frames - 1, &frame->self, function.ptr->GetObjectTypeName(),
+        stackID, frames - 1, &ptopFrame->self, function.ptr->GetObjectTypeName(),
         function.ptr->GetStateName(), function.ptr->GetName());
   }
   MemoryContext context(18);
   bool result;
   {
     BSAutoLock<BSSpinLock> guard(kFuncQueueLock);
-    bool queued = kFuncMsgQueue.Push(
+    bool bretVal = kFuncMsgQueue.Push(
         FunctionMessage(FunctionMessage::Return, apStack, nullptr));
-    if (!queued) {
+    if (!bretVal) {
       kOverflowFuncMsgArray.Push(
           FunctionMessage(FunctionMessage::Return, apStack, nullptr));
-      queued = true;
+      bretVal = true;
     }
     ++uiWaitingFunctionMessages;
-    result = queued;
+    result = bretVal;
   }
 
   return result;
@@ -10024,12 +10024,12 @@ bool BSScript::Internal::VirtualMachine::AttemptObjectReset(
     if (!apObjToReset->IsLockedForReset())
     {
         uint64_t hattachedCObj = apObjToReset->GetHandle();
-        BSTSmartPointer<ObjectTypeInfo> spTypeInfo(apObjToReset->spTypeInfo);
+        BSTSmartPointer<ObjectTypeInfo> pobjType(apObjToReset->spTypeInfo);
         BSTScrapHashMap<BSFixedString, Variable> kpropertyValues;
         uint32_t uifailedConversionCount = 0;
 
         rkObjectBindPolicy->GetInitialPropertyValues(
-            hattachedCObj, spTypeInfo->kName, kpropertyValues, uifailedConversionCount);
+            hattachedCObj, pobjType->kName, kpropertyValues, uifailedConversionCount);
         apObjToReset->Reset(kpropertyValues.size());
         SetPropertyValues(apObjToReset, kpropertyValues, false, true);
         BSScript_Object_UnlockForReset(apObjToReset.pPtr);
@@ -10168,12 +10168,12 @@ bool VirtualMachine::SuspendStack(Stack* apStack, const BSTSmartPointer<IFuncCal
 {
     MemoryContextScope scope(0x12);
     BSAutoLock<BSSpinLock> locker(kSuspendQueueLock);
-    bool bsuspended = pStacksToSuspend->Push(SuspendedStack(apStack, apQuery));
-    if (!bsuspended) {
+    bool bsuccess = pStacksToSuspend->Push(SuspendedStack(apStack, apQuery));
+    if (!bsuccess) {
         pStacksToSuspendOverflow->push_back(SuspendedStack(apStack, apQuery));
-        bsuspended = true;
+        bsuccess = true;
     }
-    return bsuspended;
+    return bsuccess;
 }
 
 }
@@ -10246,8 +10246,8 @@ namespace BSScript
 bool BSScript::Internal::VirtualMachine::PopNextStackToResume(SuspendedStack& arkSuspendedStack)
 {
     ScopedMemoryContext kContext(0x12);
-    bool bResult = pStacksToResume->TryPop(arkSuspendedStack);
-    if (!bResult && pStacksToResumeOverflow->size > 0)
+    bool bpopped = pStacksToResume->TryPop(arkSuspendedStack);
+    if (!bpopped && pStacksToResumeOverflow->size > 0)
     {
         if (bOverstressed)
         {
@@ -10259,11 +10259,11 @@ bool BSScript::Internal::VirtualMachine::PopNextStackToResume(SuspendedStack& ar
             arkSuspendedStack = pStacksToResumeOverflow->back();
             pStacksToResumeOverflow->RemoveLast();
         }
-        bResult = true;
+        bpopped = true;
         if (pStacksToResumeOverflow->size == 0)
             pStacksToResumeOverflow->Clear(true);
     }
-    return bResult;
+    return bpopped;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_PopNextStackToResume
 
@@ -11197,20 +11197,20 @@ private:
 bool VirtualMachine::PopNextFunctionMessage(FunctionMessage& arkMessage)
 {
     MemoryContextScope Context(0x12);
-    bool bResult = kFuncMsgQueue.TryPop(arkMessage);
-    if (!bResult) {
+    bool bpopped = kFuncMsgQueue.TryPop(arkMessage);
+    if (!bpopped) {
         if (kOverflowFuncMsgArray.size > 0) {
-            bResult = true;
+            bpopped = true;
             kOverflowFuncMsgArray.Pop(arkMessage);
             if (kOverflowFuncMsgArray.size == 0) {
                 kOverflowFuncMsgArray.ClearAndFree();
             }
         }
     }
-    if (bResult) {
+    if (bpopped) {
         --uiWaitingFunctionMessages;
     }
-    return bResult;
+    return bpopped;
 }
 }
 }
@@ -13174,15 +13174,15 @@ namespace BSScript
         bool VirtualMachine::LoadStructTable(const BSStorage& aStorage, unsigned int& aruiStructCount, bool& arbDataValid)
         {
             MemoryContextScope kContext(0x14);
-            bool bResult = aStorage.ReadValue(aruiStructCount) == BSStorageDefs::kSuccess;
+            bool bloadSucceeded = aStorage.ReadValue(aruiStructCount) == BSStorageDefs::kSuccess;
             unsigned __int64 uiscriptHandle = 0;
             BSFixedString sstructTypeName;
             BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> pnewStruct;
             BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> spexistingStruct;
-            for (unsigned int i = 0; i < aruiStructCount && bResult; ++i)
+            for (unsigned int i = 0; i < aruiStructCount && bloadSucceeded; ++i)
             {
-                bResult = aStorage.ReadValue(uiscriptHandle) == BSStorageDefs::kSuccess && kReadableStringTable.ReadString(aStorage, sstructTypeName);
-                if (bResult)
+                bloadSucceeded = aStorage.ReadValue(uiscriptHandle) == BSStorageDefs::kSuccess && kReadableStringTable.ReadString(aStorage, sstructTypeName);
+                if (bloadSucceeded)
                 {
                     if (CreateStruct(sstructTypeName, pnewStruct) && pnewStruct.pPtr)
                     {
@@ -13206,7 +13206,7 @@ namespace BSScript
                 else
                     PostError(TextMessage("Unable to load struct table entry from save game"), ErrorLogger::kError);
             }
-            return bResult;
+            return bloadSucceeded;
         }
     }
 }
@@ -14098,7 +14098,7 @@ namespace BSScript
             BSFixedString sobjTypeName;
             BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> newArray;
             unsigned char ucType = 0;
-            for (unsigned int i = 0; i < aruiArrayCount && bResult; ++i)
+            for (unsigned int uicurArray = 0; uicurArray < aruiArrayCount && bResult; ++uicurArray)
             {
                 bool bReadOK = aStorage.ReadValue(uiscriptHandle) == BSStorageDefs::kSuccess && aStorage.ReadValue(ucType) == BSStorageDefs::kSuccess;
                 TypeInfo::RawType eType;
@@ -14748,26 +14748,26 @@ bool VirtualMachine::LoadObjects(
     const BSStorage &akStorage, unsigned auiObjCount, bool &arbDataValid,
     BSTScrapSet<unsigned> &arkPossiblyDeadlockedStacks) {
   MemoryContext context(20);
-  bool success = true;
+  bool bloadSucceeded = true;
   ObjectHandle handle = 0;
   {
     SpinGuard guard(LoadTableLock);
-    for (unsigned i = 0; i < auiObjCount && success; ++i) {
+    for (unsigned i = 0; i < auiObjCount && bloadSucceeded; ++i) {
       ObjectHandle input;
       unsigned result = akStorage.Read(sizeof(input), &input);
       if (!result)
         handle = input;
-      success = result == 0;
-      if (success) {
+      bloadSucceeded = result == 0;
+      if (bloadSucceeded) {
         ScopedObject owner;
         LoadTable.find(handle, owner);
         Object *object = owner.ptr;
         bool bobjValid = true;
         unsigned uistackLockedTo = 0;
-        success = BSScript_Object_LoadObject(object, akStorage, this ? &saver : 0, this,
+        bloadSucceeded = BSScript_Object_LoadObject(object, akStorage, this ? &saver : 0, this,
                                 bobjValid, uistackLockedTo);
         if (object) {
-          if (success && bobjValid) {
+          if (bloadSucceeded && bobjValid) {
             if (object->hasLock() && object->lockData())
               BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(&arkPossiblyDeadlockedStacks, uistackLockedTo,
                             uistackLockedTo);
@@ -14793,7 +14793,7 @@ bool VirtualMachine::LoadObjects(
     }
   }
   context.restore();
-  return success;
+  return bloadSucceeded;
 }
 } // namespace Internal
 } // namespace BSScript
@@ -15125,25 +15125,25 @@ namespace Internal {
 bool VirtualMachine::LoadStructs(const BSStorage &aStorage,
                                  unsigned auiStructCount, bool &arbDataValid) {
   MemoryContext context(20);
-  bool success = true;
+  bool bloadSucceeded = true;
   ObjectHandle uistructHandle = 0;
   {
     SpinGuard guard(LoadTableLock);
-    for (unsigned i = 0; i < auiStructCount && success; ++i) {
+    for (unsigned i = 0; i < auiStructCount && bloadSucceeded; ++i) {
       ObjectHandle input;
       unsigned result = aStorage.Read(sizeof(input), &input);
       if (!result)
         uistructHandle = input;
-      success = result == 0;
-      if (success) {
+      bloadSucceeded = result == 0;
+      if (bloadSucceeded) {
         ScopedStruct owner;
         StructLoadTable.find(uistructHandle, owner);
         Struct *object = owner.ptr;
         bool bstructValid = true;
-        success = BSScript_Struct_LoadStruct(object, aStorage, this ? &saver : 0, this,
+        bloadSucceeded = BSScript_Struct_LoadStruct(object, aStorage, this ? &saver : 0, this,
                                 bstructValid);
         if (object) {
-          if (!success || !bstructValid) {
+          if (!bloadSucceeded || !bstructValid) {
             HandleErrorCapture capture = {uistructHandle};
             reportHandle(BSScript_Internal_CachedErrorMessageImpl_lambda_9455d53f_vftable, capture);
             arbDataValid = false;
@@ -15160,7 +15160,7 @@ bool VirtualMachine::LoadStructs(const BSStorage &aStorage,
     }
   }
   context.restore();
-  return success;
+  return bloadSucceeded;
 }
 } // namespace Internal
 } // namespace BSScript
@@ -15305,18 +15305,18 @@ struct MemoryContext {
 // Reads the saved array handles and loads each array, reporting arrays that are missing or fail to load.
 bool VirtualMachine::LoadArrays(IStore *akStorage, unsigned auiArrayCount, bool *arbDataValid) {
   MemoryContext context(20);
-  bool success = true;
+  bool bloadSucceeded = true;
   ArrayHandle handle = 0;
   {
     BSAutoLock<BSSpinLock> guard(LoadTableLock);
     unsigned i = 0;
-    for (; i < auiArrayCount && success; ++i) {
+    for (; i < auiArrayCount && bloadSucceeded; ++i) {
       ArrayHandle input;
       int result = akStorage->Read(sizeof(input), &input);
       if (result == 0)
         handle = input;
-      success = result == 0;
-      if (success) {
+      bloadSucceeded = result == 0;
+      if (bloadSucceeded) {
         BSScript_Internal_VirtualMachine_LoadedArrayEntry arrayEntry;
         BSScript_Array *selected = 0;
         arrayEntry.pArray.pPtr = 0;
@@ -15327,10 +15327,10 @@ bool VirtualMachine::LoadArrays(IStore *akStorage, unsigned auiArrayCount, bool 
           arrayType = arrayEntry.uiArraySize;
         }
         bool bobjValid = true;
-        success = BSScript_Array_LoadArray(selected, arrayType, akStorage, this ? &saver : 0,
+        bloadSucceeded = BSScript_Array_LoadArray(selected, arrayType, akStorage, this ? &saver : 0,
                                 this, &bobjValid);
         if (selected) {
-          if (!success || !bobjValid) {
+          if (!bloadSucceeded || !bobjValid) {
             char serrorText[1024];
             BSsprintf_char_uint64(serrorText, sizeof(serrorText),
                           "Unable to load array 0x%016I64X from save game",
@@ -15358,7 +15358,7 @@ bool VirtualMachine::LoadArrays(IStore *akStorage, unsigned auiArrayCount, bool 
     }
   }
   context.restore();
-  return success;
+  return bloadSucceeded;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadArrays
 
@@ -15855,12 +15855,12 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
     int iError = akStorage.Read(sizeof(uiValue), &uiValue);
     if (iError == 0)
         uimsgCount = uiValue;
-    bool bResult = iError == 0;
+    bool bretVal = iError == 0;
     FunctionMessage kcurMsg;
-    for (uint32_t i = 0; i < uimsgCount && bResult; ++i) {
+    for (uint32_t uicurMsg = 0; uicurMsg < uimsgCount && bretVal; ++uicurMsg) {
         bool bmsgValid = true;
-        bResult = kcurMsg.ReadMessage(akStorage, *this, *this, bmsgValid);
-        if (bResult && bmsgValid) {
+        bretVal = kcurMsg.ReadMessage(akStorage, *this, *this, bmsgValid);
+        if (bretVal && bmsgValid) {
             if (!kFuncMsgQueue.Push(kcurMsg))
                 kOverflowFuncMsgArray.Add(kcurMsg);
             ++uiWaitingFunctionMessages;
@@ -15869,7 +15869,7 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
             arbDataValid = false;
         }
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadFuncMsgQueue
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16135,21 +16135,21 @@ private:
 bool VirtualMachine::LoadQueuedUnbindArray(const BSStorage& akStorage, bool& arbDataValid) {
     MemoryContextScope kContext(0x16);
     uint32_t uiCount = 0;
-    bool bResult = akStorage.Read(uiCount) == ::BSStorageDefs::NONE;
+    bool bretVal = akStorage.Read(uiCount) == ::BSStorageDefs::NONE;
     uint64_t uiobjHandle = 0;
     uint32_t uiData = 0;
     BSTSmartPointer<Object> pobj;
-    for (uint32_t i = 0; i < uiCount && bResult; ++i) {
-        bResult = akStorage.Read(uiobjHandle) == ::BSStorageDefs::NONE && akStorage.Read(uiData) == ::BSStorageDefs::NONE;
+    for (uint32_t i = 0; i < uiCount && bretVal; ++i) {
+        bretVal = akStorage.Read(uiobjHandle) == ::BSStorageDefs::NONE && akStorage.Read(uiData) == ::BSStorageDefs::NONE;
         arbDataValid = GetObjectBySaveHandle(uiobjHandle, pobj) && arbDataValid;
-        if (bResult && pobj.get()) {
+        if (bretVal && pobj.get()) {
             kQueuedUnbinds.Add(QueuedUnbind(pobj, uiData));
         }
     }
-    if (!bResult) {
+    if (!bretVal) {
         PostCachedErrorToLogger(CachedErrorMessageImpl<const char*>("Failed to read queued unbind array from save game"), ErrorLogger::kError);
     }
-    return bResult;
+    return bretVal;
 }
 
 }  // namespace Internal
@@ -16739,7 +16739,7 @@ bool BSScript::Internal::VirtualMachine::LoadEventRelays(BSStorage const& akStor
     uint64_t hcobj = rkHandlePolicy.EmptyHandle();
     uint32_t uirelayCount = 0;
     bool bSuccess = akStorage.Read(uirelayCount);
-    for (uint32_t i = 0; i < uirelayCount && bSuccess; ++i) {
+    for (uint32_t uicurRelay = 0; uicurRelay < uirelayCount && bSuccess; ++uicurRelay) {
         bool brelayValid = true;
         BSTSmartPointer<EventRelay, BSTSmartPointerIntrusiveRefCount> prelay;
         if (akHandleReaderWriter.ReadHandle(akStorage, hcobj) && EventRelay::Load(akStorage, *this, *this, brelayValid, prelay)) {
@@ -16921,9 +16921,9 @@ struct WriteSingleObjectFunctor {
 };
 void WriteSingleObjectFunctor::WriteObjectToDisk(const Object *apObj) {
   if (apObj) {
-    unsigned __int64 objectHandle =
+    unsigned __int64 uiscriptHandle =
         kSaveLoadInterface.GetSaveHandleForObject(apObj);
-    bSuccess = bSuccess && BSStorage_Write_unsigned_int64(&rkStorage, objectHandle) == BSStorageDefs::NONE;
+    bSuccess = bSuccess && BSStorage_Write_unsigned_int64(&rkStorage, uiscriptHandle) == BSStorageDefs::NONE;
     bSuccess = bSuccess &&
                BSScript_Object_SaveObject(apObj, rkStorage, kSaveLoadInterface, &kVM);
     if (!bSuccess) {
@@ -18747,44 +18747,44 @@ bool ObjectScrapTree::InsertEntry(Node *apNode, unsigned &aruiHeightModified, En
                                   const Key &arKey, const Key &arValue,
                                   PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
                                   bool abRequireUnique) {
-    bool success;
-    const unsigned size = apNode->size;
-    unsigned lo = 0, hi = size;
-    if (size) {
+    bool bresult;
+    const unsigned uiused = apNode->size;
+    unsigned uileft = 0, hi = uiused;
+    if (uiused) {
         BSScript::Object *needle = arKey.ptr;
         do {
-            const unsigned mid = (lo + hi) >> 1;
+            const unsigned mid = (uileft + hi) >> 1;
             if (needle <= apNode->keys[mid].key.ptr)
                 hi = mid;
             else
-                lo = mid + 1;
-        } while (lo < hi);
+                uileft = mid + 1;
+        } while (uileft < hi);
     }
-    if (hi < size && apNode->keys[hi].key.ptr == arKey.ptr) {
-        success = false;
+    if (hi < uiused && apNode->keys[hi].key.ptr == arKey.ptr) {
+        bresult = false;
         arPreviousValue.countAdded = 0;
         if (!abRequireUnique)
-            success = true;
+            bresult = true;
     } else {
-        Node *child = apNode->children[hi];
+        Node *pnextNode = apNode->children[hi];
         EntryAccum accum;
         accum.right = 0;
-        if (child) {
-            success =
-                InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+        if (pnextNode) {
+            bresult =
+                InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
         } else {
             accum.entry.key = arKey;
             aruiHeightModified = 1;
         }
         if (aruiHeightModified) {
-            if (size < Capacity) {
-                ShiftRight(apNode, hi, size);
+            if (uiused < Capacity) {
+                ShiftRight(apNode, hi, uiused);
                 new (apNode->keys + hi) Entry(accum.entry);
                 apNode->children[hi + 1] = accum.right;
-                apNode->size = size + 1;
+                apNode->size = uiused + 1;
                 aruiHeightModified = 0;
             } else {
-                Node *right = NewNode();
+                Node *pnewNode = NewNode();
                 if (hi < Half) {
                     arAccum.AdoptNodeEntry(apNode, Half - 1);
                     const unsigned moveCount = Half - 1 - hi;
@@ -18796,8 +18796,8 @@ bool ObjectScrapTree::InsertEntry(Node *apNode, unsigned &aruiHeightModified, En
                     }
                     new (apNode->keys + hi) Entry(accum.entry);
                     apNode->children[hi + 1] = accum.right;
-                    memcpy_s(right->keys, Half * sizeof(Entry), apNode->keys + Half, Half * sizeof(Entry));
-                    memcpy_s(right->children + 1, Half * sizeof(Node *), apNode->children + Half + 1,
+                    memcpy_s(pnewNode->keys, Half * sizeof(Entry), apNode->keys + Half, Half * sizeof(Entry));
+                    memcpy_s(pnewNode->children + 1, Half * sizeof(Node *), apNode->children + Half + 1,
                              Half * sizeof(Node *));
                 } else {
                     unsigned dest = 0;
@@ -18805,26 +18805,26 @@ bool ObjectScrapTree::InsertEntry(Node *apNode, unsigned &aruiHeightModified, En
                     if (shift) {
                         arAccum.AdoptNodeEntry(apNode, Half);
                         const unsigned prefix = shift - 1;
-                        MoveToNode(right, 0, apNode, Half + 1, prefix);
-                        new (right->keys + prefix) Entry(accum.entry);
-                        right->children[prefix + 1] = accum.right;
+                        MoveToNode(pnewNode, 0, apNode, Half + 1, prefix);
+                        new (pnewNode->keys + prefix) Entry(accum.entry);
+                        pnewNode->children[prefix + 1] = accum.right;
                         dest = shift;
                     } else {
                         arAccum.entry.key = accum.entry.key;
                         arAccum.right = accum.right;
                     }
                     if (dest < Half)
-                        MoveToNode(right, dest, apNode, Half + dest, Half - dest);
+                        MoveToNode(pnewNode, dest, apNode, Half + dest, Half - dest);
                 }
                 apNode->size = Half;
-                right->size = Half;
-                right->children[0] = arAccum.right;
-                arAccum.right = right;
+                pnewNode->size = Half;
+                pnewNode->children[0] = arAccum.right;
+                arAccum.right = pnewNode;
             }
-            success = true;
+            bresult = true;
         }
     }
-    return success;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine
 
@@ -18902,7 +18902,7 @@ bool BSTBTreePolicy::BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool result = BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine(this, key, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    bool bresult = BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine(this, key, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (uiheightModified)
     {
         Node* node = pAvailNodes;
@@ -18922,7 +18922,7 @@ bool BSTBTreePolicy::BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_
         *arpNode = node;
     }
     uiActiveEntry += pvhid.uiUniqueKey;
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2
 
@@ -19069,8 +19069,8 @@ template <>
 BSTCommonLLMessageQueue<FunctionMessage>::~BSTCommonLLMessageQueue()
 {
     // Drain what is left, releasing each message's references.
-    FunctionMessage message;
-    while (TryPop(message)) {
+    FunctionMessage dummyMessage;
+    while (TryPop(dummyMessage)) {
     }
 }
 }   // namespace ns_BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor
@@ -19830,7 +19830,7 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
     BSFixedString selementArrayTypeName;
     BSFixedString_ctor(&selementArrayTypeName);
     uint64_t uiscriptHandle = 0;
-    uint32_t size = 0;
+    uint32_t uiarrayLength = 0;
 
     if (apArray.get()) {
         uiscriptHandle = SaveLoadInterface->GetSaveHandleForArray(apArray.get());
@@ -19846,7 +19846,7 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
                 selementArrayTypeName = structType->name;
         }
 
-        size = apArray->elements.size;
+        uiarrayLength = apArray->elements.size;
     }
 
     bSuccess = bSuccess && rStorage->Write(uiscriptHandle) == BSStorageDefs::kSuccess;
@@ -19854,7 +19854,7 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
     if (erawType == TypeInfo::kObject || erawType == TypeInfo::kStruct)
         bSuccess = bSuccess && SaveLoadInterface->GetWritableStringTable().WriteString(*rStorage, selementArrayTypeName);
 
-    bSuccess = bSuccess && rStorage->Write(size) == BSStorageDefs::kSuccess;
+    bSuccess = bSuccess && rStorage->Write(uiarrayLength) == BSStorageDefs::kSuccess;
     if (!bSuccess) {
         const ScopedScriptHeap heapScope;
         const ArrayWriteErrorFormatter formatter = { uiscriptHandle };
@@ -20194,11 +20194,11 @@ struct WriteObjectTableEntryFunctor {
 };
 int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& attached) {
     BSFixedString typeName;
-    bool flagged = false;
-    uint64_t id = 0;
+    bool ucloadedFromDisk = false;
+    uint64_t uiscriptHandle = 0;
     if (attached.Object()) {
-        id = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, attached.Object());
-        flagged = (attached.uiPtrAndFlagsStorage & 1) != 0;
+        uiscriptHandle = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, attached.Object());
+        ucloadedFromDisk = (attached.uiPtrAndFlagsStorage & 1) != 0;
         ObjectTypeInfo* type = attached.Object()->type;
         if (type) {
             _InterlockedIncrement(&type->references);
@@ -20206,10 +20206,10 @@ int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor
             if (!_InterlockedDecrement(&type->references)) delete type;
         }
     }
-    bSuccess = bSuccess && !rkStorage->Write(id);
+    bSuccess = bSuccess && !rkStorage->Write(uiscriptHandle);
     bSuccess = bSuccess && BSScript_Internal_WritableStringTable_WriteString(kSaveLoadInterface->ops->GetStringTable(kSaveLoadInterface),*rkStorage,typeName);
     bSuccess = bSuccess && kHandleReaderWriter->ops->WriteHandle(kHandleReaderWriter,rkStorage,kObjHandle);
-    bSuccess = bSuccess && !rkStorage->Write(flagged);
+    bSuccess = bSuccess && !rkStorage->Write(ucloadedFromDisk);
     if (!bSuccess) {
         AllocationContextScope scope;
         scope.Enter(18);
@@ -20911,7 +20911,7 @@ public:
 // Appends the tasklet to the task array under the lock.
 void BSScript::Internal::VirtualMachine::PushTask(CodeTasklet* apTask)
 {
-    BSAutoLock<BSSpinLock> guard(kFuncQueueLock);
+    BSAutoLock<BSSpinLock> klock(kFuncQueueLock);
     VMTaskA.Push(apTask);
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_PushTask

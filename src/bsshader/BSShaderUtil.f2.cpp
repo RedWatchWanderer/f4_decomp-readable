@@ -355,7 +355,7 @@ void BSShaderUtil::SetCameraFOV(BSSceneGraph* apSceneGraph, float afFOV, bool ab
         apSceneGraph->fCurrentFOV = afFOV;
     }
 
-    const float halfAngle = afFOV * DEG_TO_RAD_BSShaderUtil * 0.5f;
+    const float theta = afFOV * DEG_TO_RAD_BSShaderUtil * 0.5f;
     NiFrustum fr(false);
     fr.m_fFar = apSceneGraph->GetFarDistance();
     fr.m_fNear = apSceneGraph->GetNearDistance();
@@ -367,38 +367,38 @@ void BSShaderUtil::SetCameraFOV(BSSceneGraph* apSceneGraph, float afFOV, bool ab
     pcamera->SetViewPort(viewport);
     const NiRect<float>* __restrict port = &pcamera->m_kPort;
     const NiRect<float>& view = *port;
-    float scale;
+    float faspectDelta;
     const float screenWidth = static_cast<float>(BSGraphics_gRenderTargetManager);
     const float screenHeight = static_cast<float>(BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight);
     const float viewportHeight = view.m_top - view.m_bottom;
-    float height;
-    float width;
+    float fheight;
+    float fwidth;
 
     // Q14: Both cameras use the same pixel extents. Keeping the explicit and
     // scene camera paths separate preserves the order of the viewport calculations.
     if (apCamera)
     {
-        height = viewportHeight * screenHeight;
-        width = screenWidth * (view.m_right - view.m_left);
+        fheight = viewportHeight * screenHeight;
+        fwidth = screenWidth * (view.m_right - view.m_left);
     }
     else
     {
-        height = viewportHeight * screenHeight;
-        width = screenWidth * (view.m_right - view.m_left);
+        fheight = viewportHeight * screenHeight;
+        fwidth = screenWidth * (view.m_right - view.m_left);
     }
 
-    const float heightOverWidth = height / width;
+    const float heightOverWidth = fheight / fwidth;
     if (apSceneGraph->bMenuSceneGraph && !apCamera)
-        scale = 1.0f;
+        faspectDelta = 1.0f;
     else
-        scale = 0.5625f / heightOverWidth;
+        faspectDelta = 0.5625f / heightOverWidth;
 
     // Q14: Preserve the multiplication order for the vertical extent.
-    const float tangent = tanf(halfAngle);
-    const float horizontal = tangent * scale;
+    const float tangent = tanf(theta);
+    const float horizontal = tangent * faspectDelta;
     fr.m_fLeft = -horizontal;
     fr.m_fRight = horizontal;
-    const float vertical = scale * (tangent * heightOverWidth);
+    const float vertical = faspectDelta * (tangent * heightOverWidth);
     fr.m_fBottom = -vertical;
     fr.m_fTop = vertical;
 

@@ -1847,10 +1847,10 @@ bool ActiveEffectReferenceEffectController::GetAllowNo3D() const
 {
     if (pEffect && pEffect->GetTarget())
     {
-        TESObjectREFR* target = pEffect->GetTarget()->GetTargetStatsObject();
-        if (!target)
+        TESObjectREFR* pactiveEffectTarget = pEffect->GetTarget()->GetTargetStatsObject();
+        if (!pactiveEffectTarget)
             return false;
-        if (target->Get3D())
+        if (pactiveEffectTarget->Get3D())
             return true;
     }
     return false;

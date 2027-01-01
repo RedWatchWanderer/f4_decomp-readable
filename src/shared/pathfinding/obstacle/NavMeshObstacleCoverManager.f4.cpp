@@ -285,9 +285,9 @@ bool NavMeshObstacleCoverManager::Load(TESFile *apFile) {
     NiPointer<BSNavmeshObstacleCoverDataArray> spcoverDataArray =
         new BSNavmeshObstacleCoverDataArray;
 
-    int chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-      switch (chunk) {
+    int chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+      switch (chunkid) {
       case 'XDNI':
         BSTArray_Add_BSNavmeshObstacleCoverData(spcoverDataArray.m_pObject, new BSNavmeshObstacleCoverData);
         break;
@@ -316,7 +316,7 @@ bool NavMeshObstacleCoverManager::Load(TESFile *apFile) {
       }
       if (!TESFile_NextChunk(apFile))
         break;
-      chunk = TESFile_GetTESChunk(apFile);
+      chunkid = TESFile_GetTESChunk(apFile);
     }
   }
   TESForm_SetInitialized(this, false);

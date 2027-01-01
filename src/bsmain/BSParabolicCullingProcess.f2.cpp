@@ -90,7 +90,7 @@ protected:
 // src: PC_PDB_2019 0x142977950
 unsigned int BSParabolicCullingProcess::TestParabolicCulling(NiBound const& arBound)
 {
-    unsigned int uiResult = 0;
+    unsigned int uiresult = 0;
 
     // distance between the surfaces of the bound and of the camera sphere
     NiPoint3 kDiff = arBound.m_kCenter - kCameraBound.m_kCenter;
@@ -100,17 +100,17 @@ unsigned int BSParabolicCullingProcess::TestParabolicCulling(NiBound const& arBo
     if (fBoundDist < 0.0f) {
         if (fplanedist - arBound.m_fRadius < 0.0f) {
             // the bound reaches across the plane: both accumulators, or the only one there is
-            uiResult = spBackAccumulator.m_pObject ? 3 : 1;
+            uiresult = spBackAccumulator.m_pObject ? 3 : 1;
         } else {
             // the bound lies entirely on one side of the plane: 1 in front of it, 0 on it, 2 behind it
             int iboundside = (fplanedist < 0.0f) ? 2 : ((fplanedist > 0.0f) ? 1 : 0);
             // the main accumulator takes what is in front of the plane, the back accumulator what is not
-            uiResult = iboundside == 1 ? 1 : 2;
-            if (!spBackAccumulator.m_pObject && uiResult == 2)
-                uiResult = 0;
+            uiresult = iboundside == 1 ? 1 : 2;
+            if (!spBackAccumulator.m_pObject && uiresult == 2)
+                uiresult = 0;
         }
     }
-    return uiResult;
+    return uiresult;
 }
 }   // namespace ns_BSParabolicCullingProcess_TestParabolicCulling
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

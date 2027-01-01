@@ -713,42 +713,42 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
 {
     NiBinaryStream_BufferInfo kfileinfo;
     stream->GetBufferInfo(&kfileinfo);
-    const uint32_t size = (uint32_t)kfileinfo.uiTotalSize;
+    const uint32_t uifilesize = (uint32_t)kfileinfo.uiTotalSize;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    stream->m_uiAbsoluteCurrentPos += stream->DoRead(pbuffer, size);
+    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uifilesize, 0, false);
+    stream->m_uiAbsoluteCurrentPos += stream->DoRead(pbuffer, uifilesize);
 
     const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;
     const uint32_t dataOffset = 0x80 + (isDX10 ? 0x14 : 0);
-    const uint8_t* data = pbuffer + dataOffset;
+    const uint8_t* ptexeldata = pbuffer + dataOffset;
     const uint32_t isCubemap = (file->caps2 >> 9) & 1;
     const uint32_t mipMapCount = file->mipMapCount;
     const uint8_t format = BSGraphics_GetDXGIFormat(&file->pixelFormat);
 
     const uint32_t height = file->height;
-    TextureHeader desc;
-    desc.width = (uint16_t)file->width;
-    desc.format = format;
-    desc.height = (uint16_t)height;
-    desc.mipCount = mipMapCount < 1 ? 1 : (uint8_t)mipMapCount;
-    desc.isCubemap = (uint8_t)isCubemap;
-    desc.unk07 = 0;
-    BSGraphics_Renderer_SetSRGB(&desc, DirectX_IsSRGB(apTexture->Header.format));
+    TextureHeader hdr;
+    hdr.width = (uint16_t)file->width;
+    hdr.format = format;
+    hdr.height = (uint16_t)height;
+    hdr.mipCount = mipMapCount < 1 ? 1 : (uint8_t)mipMapCount;
+    hdr.isCubemap = (uint8_t)isCubemap;
+    hdr.unk07 = 0;
+    BSGraphics_Renderer_SetSRGB(&hdr, DirectX_IsSRGB(apTexture->Header.format));
 
-    bool bresult = desc.height == apTexture->Header.height
-        && desc.width == apTexture->Header.width
-        && desc.format == apTexture->Header.format
-        && desc.isCubemap == apTexture->Header.isCubemap
-        && desc.mipCount >= apTexture->Header.mipCount;
+    bool bresult = hdr.height == apTexture->Header.height
+        && hdr.width == apTexture->Header.width
+        && hdr.format == apTexture->Header.format
+        && hdr.isCubemap == apTexture->Header.isCubemap
+        && hdr.mipCount >= apTexture->Header.mipCount;
     if (apOutSourceHeader)
     {
-        *apOutSourceHeader = desc;
+        *apOutSourceHeader = hdr;
         apOutSourceHeader->unk07 = 0;
     }
     if (bresult)
-        bresult = BSGraphics_LoadTextureDataToArraySlice(apTexture, data, size - dataOffset, auiSlice);
+        bresult = BSGraphics_LoadTextureDataToArraySlice(apTexture, ptexeldata, uifilesize - dataOffset, auiSlice);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1090,7 +1090,7 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
         break;
     }
     unsigned int uiw = aHeader.uiWidth;
-    unsigned int height = aHeader.uiHeight;
+    unsigned int uih = aHeader.uiHeight;
     unsigned int i = 0;
     unsigned int minimum = i + 1;
     while (i < aHeader.uiMipCount) {
@@ -1099,18 +1099,18 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
             unsigned int w = 0;
             if (uiw) { w = (uiw + 3) >> 2; if (w < minimum) w = minimum; }
             unsigned int h = 0;
-            if (height) { h = (height + 3) >> 2; if (h < minimum) h = minimum; }
+            if (uih) { h = (uih + 3) >> 2; if (h < minimum) h = minimum; }
             rowSize = w * blockSize;
             numRows = h;
         } else {
             rowSize = (BitsPerPixel((DXGI_FORMAT)aHeader.uiFormat) * uiw + 7) >> 3;
-            numRows = height;
+            numRows = uih;
         }
         unsigned int size = numRows * rowSize;
         uiw >>= 1; if (uiw < minimum) uiw = minimum;
-        height >>= 1;
+        uih >>= 1;
         apOutSizes[i] = size;
-        if (height < minimum) height = minimum;
+        if (uih < minimum) uih = minimum;
         ++i;
     }
 }
@@ -1307,7 +1307,7 @@ void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT a
 {
     unsigned int numBytes = 0;
     unsigned int rowBytes = 0;
-    unsigned int numRows = 0;
+    unsigned int uinumrows = 0;
 
     bool bc = false;
     bool packed = false;
@@ -1364,21 +1364,21 @@ void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT a
                 numBlocksHigh = 1;
         }
         rowBytes = numBlocksWide * bcnumBytesPerBlock;
-        numRows = numBlocksHigh;
+        uinumrows = numBlocksHigh;
     }
     else if (packed)
     {
         rowBytes = ((auiWidth + 1) >> 1) * 4;
-        numRows = auiHeight;
+        uinumrows = auiHeight;
     }
     else
     {
-        unsigned int bpp = BitsPerPixel(aeFormat);
-        rowBytes = (auiWidth * bpp + 7) / 8;
-        numRows = auiHeight;
+        unsigned int uibpp = BitsPerPixel(aeFormat);
+        rowBytes = (auiWidth * uibpp + 7) / 8;
+        uinumrows = auiHeight;
     }
 
-    numBytes = rowBytes * numRows;
+    numBytes = rowBytes * uinumrows;
     *apNumBytesOut = numBytes;
     *apRowBytesOut = rowBytes;
 }
@@ -1413,7 +1413,7 @@ void BSGraphics_FillInitData(const TextureHeader* aHeader, uint32_t auiSkippedMi
     uint32_t arraySize = (aHeader->flags & 1) ? 6 : 1;
     uint32_t uimipcount = aHeader->mipCount - auiSkippedMips;
     const uint8_t* pend = apBuffer + auiBufferSize;
-    const uint8_t* srcBits = apBuffer;
+    const uint8_t* psrc = apBuffer;
     uint32_t uiindex = 0;
     for (uint32_t j = 0; j < arraySize; j++) {
         uint32_t w = width;
@@ -1456,11 +1456,11 @@ void BSGraphics_FillInitData(const TextureHeader* aHeader, uint32_t auiSkippedMi
                 numRows = h;
             }
             uint32_t numBytes = rowBytes * numRows;
-            apInitData[uiindex].pSysMem = srcBits;
+            apInitData[uiindex].pSysMem = psrc;
             apInitData[uiindex].SysMemPitch = rowBytes;
             apInitData[uiindex].SysMemSlicePitch = numBytes;
             uiindex++;
-            srcBits = srcBits + numBytes <= pend ? srcBits + numBytes : apBuffer;
+            psrc = psrc + numBytes <= pend ? psrc + numBytes : apBuffer;
             w >>= 1;
             if (w == 0)
                 w = 1;
@@ -1816,11 +1816,11 @@ void LoadTextureData(Texture *apTexture, const char *apData,
   D3D11_SUBRESOURCE_DATA srd[100];
   D3D11_TEXTURE2D_DESC desc;
   BSGraphics_GetMipSizes(uimipsize, apTexture->Header);
-  unsigned int offset = 0;
+  unsigned int uioffset = 0;
   for (unsigned int i = 0; i < auiFirstMip; ++i)
-    offset += uimipsize[i];
-  BSGraphics_FillInitData(apTexture->Header, auiFirstMip, apData + offset,
-                auiDataSize - offset, srd);
+    uioffset += uimipsize[i];
+  BSGraphics_FillInitData(apTexture->Header, auiFirstMip, apData + uioffset,
+                auiDataSize - uioffset, srd);
   if (BSGraphics_gState_ImmediateTextureLoads) {
     ID3D11Texture2D *pnewtex;
     ID3D11ShaderResourceView *pnewsrv;
@@ -2025,26 +2025,26 @@ bool BSGraphics_LoadTextureDataToArraySlice(BSGraphics_Texture *apTexture, const
   D3D11_TEXTURE2D_DESC tdesc;
   pD3DDestTex2D->methods->getDesc(pD3DDestTex2D, &tdesc);
   unsigned uidstIndex = tdesc.MipLevels * auiSlice;
-  unsigned faces = (tdesc.MiscFlags & 4) ? 6 : 1;
+  unsigned uiarrayCount = (tdesc.MiscFlags & 4) ? 6 : 1;
   unsigned uitotalSize = 0;
   const unsigned char *cursor = apData;
   BSGraphics_gRenderer.Lock();
-  for (unsigned face = 0; face < faces; ++face) {
-    unsigned width = tdesc.Width, uiheight = tdesc.Height;
+  for (unsigned face = 0; face < uiarrayCount; ++face) {
+    unsigned uiwidth = tdesc.Width, uiheight = tdesc.Height;
     for (unsigned uiml = 0; uiml < tdesc.MipLevels; ++uiml, ++uidstIndex) {
-      unsigned pitch, bytes;
-      surfaceSize(width == 0 ? 1u : width, uiheight == 0 ? 1u : uiheight,
-                  tdesc.Format, pitch, bytes);
+      unsigned pitch, uimipBytes;
+      surfaceSize(uiwidth == 0 ? 1u : uiwidth, uiheight == 0 ? 1u : uiheight,
+                  tdesc.Format, pitch, uimipBytes);
       BSGraphics_pContext->methods->update(BSGraphics_pContext, pD3DDestTex2D, uidstIndex, 0,
                                      cursor, pitch, 0);
-      uitotalSize += bytes;
+      uitotalSize += uimipBytes;
       if (uitotalSize >= auiBufferSize) {
         cursor = apData;
         uitotalSize = 0;
       }
-      cursor += bytes;
+      cursor += uimipBytes;
 
-      width >>= 1;
+      uiwidth >>= 1;
       uiheight >>= 1;
     }
   }
@@ -2211,7 +2211,7 @@ BSGraphics::Texture* BSGraphics::CreateLooseDDSTexture(BSResourceNiBinaryStream*
         const char* pFileBytes = reinterpret_cast<const char*>(pbuffer);
         const DdsHeaderDx10* pdxt10header = bDX10 ? reinterpret_cast<const DdsHeaderDx10*>(pFileBytes + sizeof(DdsFile)) : nullptr;
         const uint32_t uiDataOffset = sizeof(DdsFile) + (bDX10 ? sizeof(DdsHeaderDx10) : 0);
-        const char* pTextureData = pFileBytes + uiDataOffset;
+        const char* ptexeldata = pFileBytes + uiDataOffset;
         const DXGI_FORMAT eFormat = pdxt10header ? pdxt10header->dxgiFormat : GetDdsDxgiFormat(pixelFormat);
 
         uint32_t uiDegrade = 1;
@@ -2229,7 +2229,7 @@ BSGraphics::Texture* BSGraphics::CreateLooseDDSTexture(BSResourceNiBinaryStream*
             uiDegrade = 0;
         pTexture->usFlags |= static_cast<uint8_t>(uiDegrade);
 
-        LoadTextureData(pTexture, pTextureData, uiTotalSize - uiDataOffset, 0);
+        LoadTextureData(pTexture, ptexeldata, uiTotalSize - uiDataOffset, 0);
         MemoryManager::Instance().Deallocate(pbuffer, false);
         pResult = pTexture;
     }
@@ -2293,7 +2293,7 @@ void InitImagespaceLUT()
 {
     MemoryManager::AutoScrapBuffer buffer(0x4000, 8);
 
-    uint8_t* pixels = (uint8_t*)buffer.pPtr;
+    uint8_t* ppixels = (uint8_t*)buffer.pPtr;
     uint32_t k = 0;
     do
     {
@@ -2303,10 +2303,10 @@ void InitImagespaceLUT()
             uint32_t i = 0;
             do
             {
-                *pixels++ = (uint8_t)i;
-                *pixels++ = (uint8_t)j;
-                *pixels++ = (uint8_t)k;
-                *pixels++ = 0xff;
+                *ppixels++ = (uint8_t)i;
+                *ppixels++ = (uint8_t)j;
+                *ppixels++ = (uint8_t)k;
+                *ppixels++ = 0xff;
                 i += 0x11;
             } while (i <= 0xff);
             j += 0x11;

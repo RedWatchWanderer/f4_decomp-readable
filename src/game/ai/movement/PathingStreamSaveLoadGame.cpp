@@ -1063,11 +1063,11 @@ struct BSTArray
 void BSTArray_ConstructItems_BSPathingSolution(BSTArray* self, uint32_t aiStartIndex, uint32_t aiCount,
                    void* aP0, BSTSmartPointer_BSPathingSolution aP1)
 {
-    BSTTuple* element = &self->pBuffer[aiStartIndex];
+    BSTTuple* ploc = &self->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (element) BSTTuple(aP0, aP1);
-        ++element;
+        new (ploc) BSTTuple(aP0, aP1);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingSolution
@@ -1525,10 +1525,10 @@ bool BSTPathingSmartPointerMap::GetAt(BSPathingSolution* const& arpPtr1, BSTSmar
         if (arpPtr1 == PointerTupleArray_pBuffer[i].First)
             found = i;
     }
-    bool result = found != 0xffffffff;
-    if (result)
+    bool bret = found != 0xffffffff;
+    if (bret)
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&aspPtr2, &PointerTupleArray_pBuffer[found].Second);
-    return result;
+    return bret;
 }
 }   // namespace ns_BSTPathingSmartPointerMap_GetAt_BSPathingSolution
 
@@ -1625,24 +1625,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2
 

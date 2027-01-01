@@ -965,18 +965,18 @@ extern float fBS2HkScaleSC_bhkCharacterController;
 // src: PC_PDB_2019 0x141d98730
 bool bhkCharacterController::CheckGoodPos(const NiPoint3& arPosition, const CheckGoodType& arCheckType, bool abCastToPoint)
 {
-    bool bBlocked = false;
+    bool bpenetrating = false;
     float fRadius = this->fRadius;
     if (spShapes[0] && spShapes[0]->getType() == hknpShapeType::CAPSULE)
         fRadius = spShapes[0]->m_convexRadius;
     const float fNearDistance = -0.9f * fRadius;
     const float fClearance = fNearDistance > -fGoodPosCheckDepthS_uValue_str ? fNearDistance : -fGoodPosCheckDepthS_uValue_str;
     const float fTolerance = -fNearDistance > fGoodPosCastCheckDepthS_uValue_str ? -fNearDistance : fGoodPosCastCheckDepthS_uValue_str;
-    hknpBSWorld* pWorld = GetWorldImpl() ? GetWorldImpl()->spWorldNP.val() : 0;
+    hknpBSWorld* pphysicsWorld = GetWorldImpl() ? GetWorldImpl()->spWorldNP.val() : 0;
     hknpShape* pShape = GetShape();
-    if (pWorld && pShape)
+    if (pphysicsWorld && pShape)
     {
-        bhkWorldReadScope kReadScope(pWorld);
+        bhkWorldReadScope kReadScope(pphysicsWorld);
         unsigned __int64 uiLayers = 0;
         if (arCheckType.bCheckDangerous)
             uiLayers |= 0x1c15000;
@@ -1004,21 +1004,21 @@ bool bhkCharacterController::CheckGoodPos(const NiPoint3& arPosition, const Chec
         hkTransformf goalTransf = currentTransf;
         goalTransf.getTranslation().sub(offsetPos);
         goalTransf.getTranslation().add(goalPos);
-        pWorld->getClosestPoints(goalPositionQuery, goalTransf, &goalPositionCollector);
-        bBlocked = goalPositionCollector.hasHit();
+        pphysicsWorld->getClosestPoints(goalPositionQuery, goalTransf, &goalPositionCollector);
+        bpenetrating = goalPositionCollector.hasHit();
         if (abCastToPoint && !goalPositionCollector.hasHit())
         {
             hknpShapeCastQuery pathToGoalQuery(*pShape, currentTransf.getTranslation(), goalTransf.getTranslation());
             pathToGoalQuery.m_filterData.m_collisionFilterInfo = charFilter.uiFilter;
-            pathToGoalQuery.m_filter = pWorld->getCollisionFilter();
+            pathToGoalQuery.m_filter = pphysicsWorld->getCollisionFilter();
             if (arCheckType.bUseHitToleranceCheck)
                 pathToGoalQuery.m_hitTolerance = fTolerance;
             hknpAnyHitCollector pathToGoalCollector;
-            pWorld->castShape(pathToGoalQuery, currentTransf.getRotation(), &pathToGoalCollector, 0);
-            bBlocked = pathToGoalCollector.hasHit();
+            pphysicsWorld->castShape(pathToGoalQuery, currentTransf.getRotation(), &pathToGoalCollector, 0);
+            bpenetrating = pathToGoalCollector.hasHit();
         }
     }
-    return !bBlocked;
+    return !bpenetrating;
 }
 }   // namespace ns_bhkCharacterController_CheckGoodPos
 
@@ -1156,17 +1156,17 @@ void bhkCharacterController::SetBumperEnabled(bool abEnable)
 	if (!bHasBumper || bUseBumper == abEnable)
 		return;
 	bUseBumper = abEnable;
-	hknpShape* shape = GetShape();
-	if (!shape || shape->getType() != hknpShapeType::DYNAMIC_COMPOUND || !IsInWorld())
+	hknpShape* phknpShape = GetShape();
+	if (!phknpShape || phknpShape->getType() != hknpShapeType::DYNAMIC_COMPOUND || !IsInWorld())
 		return;
-	hknpDynamicCompoundShape* compound = static_cast<hknpDynamicCompoundShape*>(shape);
+	hknpDynamicCompoundShape* compound = static_cast<hknpDynamicCompoundShape*>(phknpShape);
 	for (hknpDynamicCompoundShape::InstanceIterator it = compound->getShapeInstanceIterator(); compound->isValid(it); compound->next(it))
 	{
-		const hknpShapeInstance& instance = compound->getValue(it);
-		if (ShapeHasMaterial(instance.getShape(), bhkCharacterController_uiBumperMaterialIDS) && instance.isEnabled() != abEnable)
+		const hknpShapeInstance& rinstance = compound->getValue(it);
+		if (ShapeHasMaterial(rinstance.getShape(), bhkCharacterController_uiBumperMaterialIDS) && rinstance.isEnabled() != abEnable)
 		{
 			hknpShapeInstanceId newId = compound->getId(it);
-			hknpShapeInstance newInstance(instance);
+			hknpShapeInstance newInstance(rinstance);
 			newInstance.setEnabled(abEnable);
 			compound->updateInstances(&newId, 1, &newInstance);
 		}
@@ -1349,19 +1349,19 @@ void bhkCharacterController::SetImmobile(bool abImmobile)
 {
     hknpBodyId bodyId;
     GetBodyId(bodyId);
-    hknpBSWorld* pWorld = bhkNPCollisionObject_AccessWorld();
-    if (bodyId.m_serialAndIndex != 0x7fffffff && pWorld)
+    hknpBSWorld* pworld = bhkNPCollisionObject_AccessWorld();
+    if (bodyId.m_serialAndIndex != 0x7fffffff && pworld)
     {
-        bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
+        bhkWorldLock lock(pworld, bhkWorldLock::kWrite);
         hknpMotionPropertiesId motionPropertiesId = hknpMotionPropertiesId::KEYFRAMED;
         if (abImmobile)
         {
             hknpMotionProperties motionProperties;
             motionProperties.setPreset(hknpMotionPropertiesId::STATIC);
             motionProperties.m_isExclusive = 0;
-            motionPropertiesId = pWorld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
+            motionPropertiesId = pworld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
         }
-        pWorld->setBodyMotionProperties(bodyId, motionPropertiesId);
+        pworld->setBodyMotionProperties(bodyId, motionPropertiesId);
     }
 }
 }   // namespace ns_bhkCharacterController_SetImmobile
@@ -2322,14 +2322,14 @@ hknpShape *AddBumperShape(bhkNPCollisionObject *apBumperObj, hknpShape *apCharCo
 
     hknpCompoundShapeCinfo csInfo(instanceA.begin(), instanceA.getSize());
     hknpDynamicCompoundShape *result = new hknpDynamicCompoundShape(csInfo);
-    hknpBSMaterialProperties *properties = new hknpBSMaterialProperties;
+    hknpBSMaterialProperties *propA = new hknpBSMaterialProperties;
     // The caller assumes the bumper layer is registered and ignores lookup failure.
     COL_LAYER ebumperLayer;
     getBumperLayer(ebumperLayer);
-    properties->m_MaterialA.pushBack(hknpBSMaterial(ebumperLayer, bhkCharacterController_uiBumperMaterialIDS));
-    properties->m_MaterialA.pushBack(hknpBSMaterial(L_CHARCONTROLLER, 0));
-    result->setMaterialProperties(properties);
-    properties->removeReference();
+    propA->m_MaterialA.pushBack(hknpBSMaterial(ebumperLayer, bhkCharacterController_uiBumperMaterialIDS));
+    propA->m_MaterialA.pushBack(hknpBSMaterial(L_CHARCONTROLLER, 0));
+    result->setMaterialProperties(propA);
+    propA->removeReference();
     return result;
 }
 }   // namespace ns_AddBumperShape

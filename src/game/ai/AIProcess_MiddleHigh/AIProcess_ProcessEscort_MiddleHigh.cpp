@@ -462,37 +462,37 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
         }
     }
 
-    Actor* pTargetActor = 0;
+    Actor* pact = 0;
     if (sptarget) {
-        pTargetActor = AsActor(sptarget);
-        if (pTargetActor && pTargetActor != apActor) {
-            TESPackage* prun = pTargetActor->pCurrentProcess->CurrentPackage.pPackage;
-            if (pTargetActor != pPlayer_2 && (!prun || (prun->eType != 1 && !prun->GetIsCreated()))) {
+        pact = AsActor(sptarget);
+        if (pact && pact != apActor) {
+            TESPackage* prun = pact->pCurrentProcess->CurrentPackage.pPackage;
+            if (pact != pPlayer_2 && (!prun || (prun->eType != 1 && !prun->GetIsCreated()))) {
                 SetProcedureIndexRunning(0);
                 return;
             }
         }
     }
 
-    Actor* pCompanion = 0;
+    Actor* ptarg = 0;
     NiPoint3 kDiff = (NiPoint3)(SubPoint3A(apActor->data.Location, apActor->data.Location));
     float fwaitdistance = 0.0f;
-    if (pTargetActor) {
-        pCompanion = pTargetActor;
-        kDiff = (NiPoint3)(SubPoint3A(apActor->data.Location, pTargetActor->data.Location));
-        int iDist = pPack->pPackTarg->GetTargValue();
-        if (iDist <= 0)
-            iDist = 200;
-        if (pTargetActor == pPlayer_2)
-            fwaitdistance = static_cast<float>(iDist);
+    if (pact) {
+        ptarg = pact;
+        kDiff = (NiPoint3)(SubPoint3A(apActor->data.Location, pact->data.Location));
+        int idistpack = pPack->pPackTarg->GetTargValue();
+        if (idistpack <= 0)
+            idistpack = 200;
+        if (pact == pPlayer_2)
+            fwaitdistance = static_cast<float>(idistpack);
         else if (reinterpret_cast<TESObjectCELL_Fields*>(apActor->pParentCell)->sCellFlags & 1)
             fwaitdistance = fAIEscortWaitDistanceInterior_uValue_str;
         else
-            fwaitdistance = static_cast<float>(iDist) * fAIEscortWaitDistanceExterior_uValue_str;
+            fwaitdistance = static_cast<float>(idistpack) * fAIEscortWaitDistanceExterior_uValue_str;
     }
 
     if (pPack->pPackLoc && IsActorAtLocation(pPack, apActor, false, -1.0f, false)) {
-        if (!pTargetActor) {
+        if (!pact) {
             if (pescortObject) {
                 TESObjectREFR* pDest = pPack->pPackLoc->GetLocReference();
                 NiPointer<TESObjectREFR> spgeneric;
@@ -519,12 +519,12 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
         } else {
             if (!(VecLen(kDiff) > fwaitdistance)) {
                 AddToProcedureIndexRunning(apActor, 1);
-                if (pTargetActor->pCurrentProcess->GetPackageThatIsRunning()) {
-                    pTargetActor->pCurrentProcess->AddToProcedureIndexRunning(apActor, 1);
-                    if (pTargetActor->pCurrentProcess->GetPackageThatIsRunning()->GetIsCreated()) {
-                        TESPackage* pDel = pTargetActor->pCurrentProcess->GetPackageThatIsRunning();
-                        delete pDel;
-                        pTargetActor->pCurrentProcess->ClearCurrentPackage(*apActor);
+                if (pact->pCurrentProcess->GetPackageThatIsRunning()) {
+                    pact->pCurrentProcess->AddToProcedureIndexRunning(apActor, 1);
+                    if (pact->pCurrentProcess->GetPackageThatIsRunning()->GetIsCreated()) {
+                        TESPackage* pfollow = pact->pCurrentProcess->GetPackageThatIsRunning();
+                        delete pfollow;
+                        pact->pCurrentProcess->ClearCurrentPackage(*apActor);
                         CheckforNewPackage(apActor, false);
                         return;
                     }
@@ -533,11 +533,11 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
         }
         Actor_IsPathingComplete(apActor);
     } else {
-        if (pTargetActor) {
+        if (pact) {
             AlignedPoint3A kActorDelta = SubPoint3A(apActor->data.Location, AlignedPoint3A(pPack->GetLocationCoord(apActor)));
-            AlignedPoint3A kCompDelta = SubPoint3A(pCompanion->data.Location, AlignedPoint3A(pPack->GetLocationCoord(apActor)));
+            AlignedPoint3A kCompDelta = SubPoint3A(ptarg->data.Location, AlignedPoint3A(pPack->GetLocationCoord(apActor)));
             if ((VecLen(kDiff) > fwaitdistance && !(VecLen(kActorDelta) > VecLen(kCompDelta))) ||
-                (pCompanion != pPlayer_2 && Actor_GetCurrentPackage(pCompanion) && Actor_GetCurrentPackage(pCompanion)->IsInterruptPackage())) {
+                (ptarg != pPlayer_2 && Actor_GetCurrentPackage(ptarg) && Actor_GetCurrentPackage(ptarg)->IsInterruptPackage())) {
                 if (!Actor_IsPathingComplete(apActor)) {
                     AddToProcedureIndexRunning(apActor, -1);
                     return;
@@ -545,7 +545,7 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
             }
         }
 
-        if (Actor_IsPathingComplete(apActor) && (!pTargetActor || !(VecLen(kDiff) > fwaitdistance))) {
+        if (Actor_IsPathingComplete(apActor) && (!pact || !(VecLen(kDiff) > fwaitdistance))) {
             SetupPathFinding(apActor, pPack->GetLocationCoord(apActor), pPack->GetLocationCell(apActor), pPack->GetLocationWorld(apActor));
         }
     }

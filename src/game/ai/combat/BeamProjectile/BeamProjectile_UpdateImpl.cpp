@@ -468,11 +468,11 @@ void BeamProjectile::UpdateImpl(float)
 {
     if (GetFormFlag(5))
         return;
-    NiAVObject* p3D = Get3D();
-    BGSProjectile* pProjBase = GetProjectileBase();
+    NiAVObject* p3d = Get3D();
+    BGSProjectile* pprojectileBase = GetProjectileBase();
     if (bTransformSet && bQueueUncull) {
         bQueueUncull = false;
-        p3D->SetAppCulled(false);
+        p3d->SetAppCulled(false);
     }
     if (hCastResult.ullData != ~0ull) {
         bhkCollisionQueryResult result;
@@ -480,9 +480,9 @@ void BeamProjectile::UpdateImpl(float)
         bhkCollisionQuery::ResultsState eState = bhkCollisionQuery::GetResults(hCastResult, result, &originalReq);
         if (eState == bhkCollisionQuery::kResultsReady) {
             bhkWorld* pphysicsWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
-            bool bHasHit = result.HasHit();
+            bool bhit = result.HasHit();
             bhkPickData pd(originalReq, pphysicsWorld);
-            if (bHasHit) {
+            if (bhit) {
                 hknpAllHitsCollector tempCollector;
                 result.FillCollector(tempCollector);
                 tempCollector.sortHits();
@@ -495,9 +495,9 @@ void BeamProjectile::UpdateImpl(float)
         } else if (eState == bhkCollisionQuery::kResultsLost) {
             RunTargetPick();
         }
-    } else if (p3D && GetFormFlag(3) && (!bTransformSet || pProjBase->GetFlag(12))) {
+    } else if (p3d && GetFormFlag(3) && (!bTransformSet || pprojectileBase->GetFlag(12))) {
         ObjectRefSmartPointer spshooter(hShooter);
-        Actor* pShooterActor = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(spshooter.m_pObject) : 0) : 0;
+        Actor* pshooterActor = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(spshooter.m_pObject) : 0) : 0;
         NiPoint3 translate = NiPoint3_ZERO;
         NiMatrix3 rotate;
         rotate.MakeIdentity();
@@ -505,19 +505,19 @@ void BeamProjectile::UpdateImpl(float)
         if (GetFlag(29)) {
             translate = data.Location;
         } else {
-            bool bFireNode = GetFireNodePos(translate);
-            if (bFireNode) {
+            bool bvalidFireNode = GetFireNodePos(translate);
+            if (bvalidFireNode) {
                 if (ImpactsA.size != 0)
                     fRange = (GetImpacts()[0].kLocation - translate).Length();
             } else if (spshooter) {
                 translate = spshooter->data.Location;
             }
             if (ShouldUseDesiredTarget() ||
-                (pSpell && pShooterActor && pShooterActor->pRace && pShooterActor->pRace->GetFlag(0x10000) && bFireNode))
+                (pSpell && pshooterActor && pshooterActor->pRace && pshooterActor->pRace->GetFlag(0x10000) && bvalidFireNode))
                 SetProjectileOrientation(rotate);
         }
-        if (pShooterActor && !GetFlag(29)) {
-            if (pProjBase->GetFlag(12)) {
+        if (pshooterActor && !GetFlag(29)) {
+            if (pprojectileBase->GetFlag(12)) {
                 if (ImpactsA.size == 0) {
                     rotate.FromEulerAnglesZXY(spshooter->data.Angle.z, spshooter->data.Angle.x, 0.0f);
                 } else {
@@ -539,11 +539,11 @@ void BeamProjectile::UpdateImpl(float)
             rotate = rotate * kFollowOffset.m_Rotate;
             SetProjectileOrientation(rotate);
         }
-        p3D->m_kLocal.m_Rotate = rotate;
-        p3D->m_kLocal.m_Translate = translate;
-        ScaleBeam3D(p3D);
+        p3d->m_kLocal.m_Rotate = rotate;
+        p3d->m_kLocal.m_Translate = translate;
+        ScaleBeam3D(p3d);
         TESObjectREFR_SetLocationOnReference(this, translate);
-        if (pProjBase->GetFlag(12) && LaunchData.pProjectileBase) {
+        if (pprojectileBase->GetFlag(12) && LaunchData.pProjectileBase) {
             SetOriginAndDirection(LaunchData);
             InitializeFromLaunch(LaunchData);
             RunTargetPick();
@@ -551,14 +551,14 @@ void BeamProjectile::UpdateImpl(float)
         bTransformSet = true;
         bQueueUncull = true;
     }
-    if (p3D) {
-        float fBeamLength = FindBeamLength(p3D);
-        if (fBeamLength > 0.0f) {
+    if (p3d) {
+        float fbaseLength = FindBeamLength(p3d);
+        if (fbaseLength > 0.0f) {
             ScaleBeamUtil::UpdateGeometryBoundFunc boundUpdate;
-            boundUpdate.fScale = fRange / fBeamLength;
-            BSVisit::TraverseScenegraphGeometries(p3D, boundUpdate);
+            boundUpdate.fScale = fRange / fbaseLength;
+            BSVisit::TraverseScenegraphGeometries(p3d, boundUpdate);
         }
     }
-    if (fAge > pProjBase->Data.fLifetime)
+    if (fAge > pprojectileBase->Data.fLifetime)
         Kill();
 }

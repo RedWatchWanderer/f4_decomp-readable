@@ -1633,9 +1633,9 @@ float CombatPathingSearchPolicyFlank::CalculateCost(const CombatNavmeshSearchNod
 {
     float fcost = CombatPathingSearchPolicyStandard::CalculateCost(arStartLocation, arEndLocation, arConnection, afDistance);
     const unsigned int tier = static_cast<unsigned int>(search->GetFallbackNode()->GetKey()) & 0xf;
-    const unsigned int scaledTier = tier / 2;
-    if (scaledTier != 0)
-        fcost *= ((scaledTier + 1) / 2) * fCombatFlankingDirectionOffsetCostMult_uValue_str;
+    const unsigned int uioffset = tier / 2;
+    if (uioffset != 0)
+        fcost *= ((uioffset + 1) / 2) * fCombatFlankingDirectionOffsetCostMult_uValue_str;
 
     const float inverseGridSize = 1.0f / fCombatFlankingLocationGridSize_uValue_str;
     const NiPoint3& position = arEndLocation.GetPosition();
@@ -2792,18 +2792,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x1A0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x148);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_13(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_13(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -2811,16 +2811,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x168);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x110);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_19(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_19(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyDistract
 
@@ -2873,18 +2873,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x1A8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x150);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_15(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_15(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -2892,16 +2892,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank(Ac
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x170);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x118);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_21(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_21(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlank
 
@@ -2969,18 +2969,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlankDistant(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlankDistant aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x138);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xE0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_17(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_17(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -2988,16 +2988,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlankDis
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x100);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_23(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlankingMovement_23(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlankDistant
 
@@ -4171,8 +4171,8 @@ static inline int GetOpenEvent()
 int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFlankDistant(CombatPathingRequestGeneric* self)
 {
     bool flagged = self->IsFlagged();
-    int value = flagged ? GetOpenEvent() : GetOpenEvent();
-    return flagged ? value : value;
+    int uibuilderType = flagged ? GetOpenEvent() : GetOpenEvent();
+    return flagged ? uibuilderType : uibuilderType;
 }
 }   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -13788,8 +13788,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMoveme
 void CombatStaticBlackboard_dtor_CombatBehaviorContextFlankingMovement(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }

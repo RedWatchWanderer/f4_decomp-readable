@@ -254,27 +254,27 @@ bool NiPSysBombModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
 
     const float fAxisX = kBombAxis.x;
     const float fAxisY = kBombAxis.y;
-    for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
-        NiPSysData::Particle &kParticle = pkData->m_pkParticleInfo[i];
-        if (fTime > kParticle.m_fLastUpdate) {
-            float fDelta = fTime - kParticle.m_fLastUpdate;
-            NiPoint3 kDiff = apVerts[i];
-            kDiff -= kBombPos;
-            float fDist = kDiff.Length();
+    for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
+        NiPSysData::Particle &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        if (fTime > pkCurrentParticle.m_fLastUpdate) {
+            float fActiveTime = fTime - pkCurrentParticle.m_fLastUpdate;
+            NiPoint3 kDir = apVerts[us];
+            kDir -= kBombPos;
+            float fDist = kDir.Length();
             if (m_eDecayType != DECAY_NONE && fDist > m_fDecay)
                 continue;
             NiPoint3 kForce;
             switch (m_eSymmType) {
             case SYMM_SPHERICAL:
-                kForce = kDiff;
+                kForce = kDir;
                 if (fDist != 0.0f)
                     kForce = kForce / fDist;
                 break;
             case SYMM_CYLINDRICAL: {
-                const float fAlong = -kDiff.Dot(kBombAxis);
+                const float fAlong = -kDir.Dot(kBombAxis);
                 kForce = NiPoint3(fAxisX, fAxisY, kBombAxis.z);
                 kForce *= fAlong;
-                kForce += kDiff;
+                kForce += kDir;
                 fDist = kForce.Length();
                 if (fDist != 0.0f)
                     kForce = kForce / fDist;
@@ -282,20 +282,20 @@ bool NiPSysBombModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
             }
             case SYMM_PLANAR:
                 kForce = kBombAxis;
-                fDist = kDiff.Dot(kBombAxis);
+                fDist = kDir.Dot(kBombAxis);
                 if (fDist < 0.0f) {
                     fDist = -fDist;
                     kForce *= -1.0f;
                 }
                 break;
             }
-            float fScale = 1.0f;
+            float fDecay = 1.0f;
             if (m_eDecayType == DECAY_LINEAR)
-                fScale = (m_fDecay - fDist) / m_fDecay;
+                fDecay = (m_fDecay - fDist) / m_fDecay;
             else if (m_eDecayType == DECAY_EXPONENTIAL)
-                fScale = expf(-1.0f / m_fDecay * fDist);
-            kForce *= fScale * m_fDeltaV * fDelta;
-            kParticle.m_kVelocity = kForce + kParticle.m_kVelocity;
+                fDecay = expf(-1.0f / m_fDecay * fDist);
+            kForce *= fDecay * m_fDeltaV * fActiveTime;
+            pkCurrentParticle.m_kVelocity = kForce + pkCurrentParticle.m_kVelocity;
         }
     }
     return true;

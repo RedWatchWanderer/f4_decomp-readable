@@ -29,23 +29,23 @@ class BGSStoryEventScriptFunctions { public: enum FUNCTION { IsID, IsInList, Get
 unsigned BGSStoryEventScriptFunctions::GetEventData(const BGSStoryEvent* apEvent,FUNCTION aeFunction,unsigned auiMemberID,void* apData) {
     if (!apEvent || aeFunction>=Count) return 0;
     unsigned eventIndex=apEvent->uiIndex;
-    unsigned result=0;
-    unsigned index=BGSStoryEventManager::QInstance().GetEventMemberIndex(eventIndex,auiMemberID);
-    if (index!=~0u) {
+    unsigned uiresult=0;
+    unsigned uimemberIndex=BGSStoryEventManager::QInstance().GetEventMemberIndex(eventIndex,auiMemberID);
+    if (uimemberIndex!=~0u) {
         switch (aeFunction) {
-        case IsID: if (BGSStoryEvent_QBaseForm(apEvent,index)==apData) result=1; break;
+        case IsID: if (BGSStoryEvent_QBaseForm(apEvent,uimemberIndex)==apData) uiresult=1; break;
         case IsInList: {
-            TESForm* form=BGSStoryEvent_QBaseForm(apEvent,index);
-            if (apData && static_cast<BGSListForm*>(apData)->GetItemIndex(form)>=0) result=1;
+            TESForm* pform=BGSStoryEvent_QBaseForm(apEvent,uimemberIndex);
+            if (apData && static_cast<BGSListForm*>(apData)->GetItemIndex(pform)>=0) uiresult=1;
             break;
         }
-        case GetValue: result=apEvent->QValue(index); break;
+        case GetValue: uiresult=apEvent->QValue(uimemberIndex); break;
         case HasKeyword: {
-            BGSKeywordForm* form=BGSKeywordForm::GetFormAsKeywordForm(BGSStoryEvent_QBaseForm(apEvent,index));
-            if (form && form->Keywords()->HasKeyword(static_cast<BGSKeyword*>(apData),0)) result=1;
+            BGSKeywordForm* pkeywordForm=BGSKeywordForm::GetFormAsKeywordForm(BGSStoryEvent_QBaseForm(apEvent,uimemberIndex));
+            if (pkeywordForm && pkeywordForm->Keywords()->HasKeyword(static_cast<BGSKeyword*>(apData),0)) uiresult=1;
             break;
         }
         }
     }
-    return result;
+    return uiresult;
 }

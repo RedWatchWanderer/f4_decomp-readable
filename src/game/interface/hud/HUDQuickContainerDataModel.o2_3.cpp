@@ -533,28 +533,28 @@ public:
 bool lambda_5a8bd09f4412894a134f6e6765b59dfb::operator()() const
 {
     // Q14: the result the lambda computes and returns once, kept for the bytes (the PDB lists no such local)
-    bool bEnabled = userEventActivationEnabled();
-    if (bEnabled)
+    bool buttonEnabled = userEventActivationEnabled();
+    if (buttonEnabled)
     {
         switch (nextQuickContainerMode())
         {
         case LOOT:
         case STEALING:
-            bEnabled = nextQuickContainerData.ItemDataA.size != 0;
+            buttonEnabled = nextQuickContainerData.ItemDataA.size != 0;
             break;
         case CRAFTING:
-            bEnabled = UIUtils::HasRequiredInventoryForCraftingMenu(&*spnextContainer.BSTCachedCalculation_lambda_170b21ea_operator_call()) &&
+            buttonEnabled = UIUtils::HasRequiredInventoryForCraftingMenu(&*spnextContainer.BSTCachedCalculation_lambda_170b21ea_operator_call()) &&
                        !PowerArmor::QActorInPowerArmor(*pPlayer_2) && !cannotUseDueToCombat.BSTCachedCalculation_lambda_52a60ba7_operator_call();
             break;
         case POWER_ARMOR:
         case TURRET:
         case WORKSHOP:
         case STEALING_POWER_ARMOR:
-            bEnabled = !spnextContainer.BSTCachedCalculation_lambda_170b21ea_operator_call()->IsActivationBlocked();
+            buttonEnabled = !spnextContainer.BSTCachedCalculation_lambda_170b21ea_operator_call()->IsActivationBlocked();
             break;
         }
     }
-    return bEnabled;
+    return buttonEnabled;
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_5a8bd09f_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

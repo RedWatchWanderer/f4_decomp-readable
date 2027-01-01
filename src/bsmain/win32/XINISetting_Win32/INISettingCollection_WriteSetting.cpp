@@ -26,28 +26,28 @@ bool INISettingCollection::WriteSetting(Setting& arSetting) {
     char pbuffer[1024];
     char psubKey[64];
     char pmainKey[64];
-    bool bResult = false;
+    bool bres = false;
     if (arSetting.pKey) {
         bool bopen = (pHandle == 0);
         if (bopen) {
             Open(true);
         }
         if (pHandle) {
-            Setting::SETTING_TYPE eType = Setting::DataType(arSetting.pKey);
+            Setting::SETTING_TYPE etype = Setting::DataType(arSetting.pKey);
             MainKey(arSetting, pmainKey);
             SubKey(arSetting, psubKey);
-            switch (static_cast<int>(eType)) {
+            switch (static_cast<int>(etype)) {
                 case kString:
-                    bResult = WritePrivateProfileStringA(pmainKey, psubKey, arSetting.uValue.str, pSettingFile) != 0;
+                    bres = WritePrivateProfileStringA(pmainKey, psubKey, arSetting.uValue.str, pSettingFile) != 0;
                     break;
                 case kChar:
                 case kInt:
                     BSsprintf(pbuffer, sizeof(pbuffer), "%d", arSetting.uValue.i);
-                    bResult = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
+                    bres = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
                     break;
                 case kFloat:
                     BSsprintf(pbuffer, sizeof(pbuffer), "%.4f", arSetting.uValue.f);
-                    bResult = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
+                    bres = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
                     break;
                 case kRGB: {
                     unsigned int u = arSetting.uValue.u;
@@ -58,7 +58,7 @@ bool INISettingCollection::WriteSetting(Setting& arSetting) {
                         u >> 24,
                         (u >> 16) & 0xFF,
                         (u >> 8) & 0xFF);
-                    bResult = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
+                    bres = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
                     break;
                 }
                 case kRGBA: {
@@ -71,14 +71,14 @@ bool INISettingCollection::WriteSetting(Setting& arSetting) {
                         (u >> 16) & 0xFF,
                         (u >> 8) & 0xFF,
                         u & 0xFF);
-                    bResult = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
+                    bres = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
                     break;
                 }
                 case kUChar:
                 case kUInt:
                 default:
                     BSsprintf(pbuffer, sizeof(pbuffer), "%u", arSetting.uValue.u);
-                    bResult = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
+                    bres = WritePrivateProfileStringA(pmainKey, psubKey, pbuffer, pSettingFile) != 0;
                     break;
             }
         }
@@ -86,5 +86,5 @@ bool INISettingCollection::WriteSetting(Setting& arSetting) {
             Close();
         }
     }
-    return bResult;
+    return bres;
 }

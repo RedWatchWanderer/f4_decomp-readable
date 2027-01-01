@@ -74,17 +74,17 @@ template <>
 void BSNavmeshGrid::DoGetTriangleDataForAABB<BSTArrayHeapAllocator>(
     const NiPoint3 &aLocStart, const NiPoint3 &aLocEnd,
     BSTArray<unsigned short, BSTArrayHeapAllocator> &arReturnArray) const {
-  int startX, startY, endX, endY;
+  int startX, startY, endX, igoalrow;
   GetGridPosition(aLocStart, startX, startY);
-  GetGridPosition(aLocEnd, endX, endY);
-  for (int row = startY; row <= endY; ++row)
-    for (int col = startX; col <= endX; ++col) {
+  GetGridPosition(aLocEnd, endX, igoalrow);
+  for (int row = startY; row <= igoalrow; ++row)
+    for (int j = startX; j <= endX; ++j) {
       const BSTArray<unsigned short, BSTArrayHeapAllocator> &cell =
-          GridData[row * iGridSize + col];
-      for (unsigned i = 0; i < cell.size; ++i) {
+          GridData[row * iGridSize + j];
+      for (unsigned k = 0; k < cell.size; ++k) {
         const unsigned short *items =
             static_cast<const unsigned short *>(cell.data);
-        append(arReturnArray, items[i]);
+        append(arReturnArray, items[k]);
       }
     }
   if (arReturnArray.size) {

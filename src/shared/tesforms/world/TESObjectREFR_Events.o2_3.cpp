@@ -15395,13 +15395,13 @@ uint32_t BSStorage_ReadString_BSFixedString(BinaryReader* reader, FixedString* d
 {
     WideFixedString wideString;
     BSFixedStringCS_ctor(&wideString);
-    const uint32_t result = BSStorage_ReadString_BSFixedStringCS(reader, &wideString, wideLength);
+    const uint32_t eretVal = BSStorage_ReadString_BSFixedStringCS(reader, &wideString, wideLength);
 
     FixedString converted;
     BSFixedString_operator_assign_2(destination, BSFixedString_ctor_BSFixedStringCS(&converted, &wideString));
     BSFixedString_dtor(&converted);
     BSFixedStringCS_dtor(&wideString);
-    return result;
+    return eretVal;
 }
 
 // @f4 0x1404667b0  bscore/bstevent.h:131

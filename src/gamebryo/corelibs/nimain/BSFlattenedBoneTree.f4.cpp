@@ -862,10 +862,10 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
         }
     }
 
-    NiNode* pParent = pSrcRoot->m_pkParent;
-    if (pParent) {
-        (*reinterpret_cast<void (* const*)(NiNode*, NiAVObject*)>(*reinterpret_cast<const char* const*>(pParent) + 0x1e8))(pParent, pSrcRoot);
-        (*reinterpret_cast<void (* const*)(NiNode*, NiAVObject*, bool)>(*reinterpret_cast<const char* const*>(pParent) + 0x1d0))(pParent, pTree, true);
+    NiNode* psrcParent = pSrcRoot->m_pkParent;
+    if (psrcParent) {
+        (*reinterpret_cast<void (* const*)(NiNode*, NiAVObject*)>(*reinterpret_cast<const char* const*>(psrcParent) + 0x1e8))(psrcParent, pSrcRoot);
+        (*reinterpret_cast<void (* const*)(NiNode*, NiAVObject*, bool)>(*reinterpret_cast<const char* const*>(psrcParent) + 0x1d0))(psrcParent, pTree, true);
     }
 
         return pTree;
@@ -1036,17 +1036,17 @@ namespace
 	void TraverseChildGraph(BSScrapArray<ChildBoneAccum>& arBoneAccumA, int aiParent, const NiNode* apNode)
 	{
 		int iPrevSibling = -1;
-		const unsigned int uiCount = apNode->GetArrayCount();
-		for (unsigned int i = 0; i < uiCount; ++i)
+		const unsigned int uicount = apNode->GetArrayCount();
+		for (unsigned int i = 0; i < uicount; ++i)
 		{
-			NiAVObject* pChild = apNode->GetAt(i);
-			if (!pChild)
+			NiAVObject* pchild = apNode->GetAt(i);
+			if (!pchild)
 				continue;
 
-			if (pChild->GetRTTI() == &NiNode_ms_RTTI)
+			if (pchild->GetRTTI() == &NiNode_ms_RTTI)
 			{
-				const NiNode* pChildNode = static_cast<const NiNode*>(pChild);
-				bool bRequired = !IsSimpleNode(pChildNode);
+				const NiNode* pChildNode = static_cast<const NiNode*>(pchild);
+				bool bchildMustBeReal = !IsSimpleNode(pChildNode);
 
 				unsigned int uiIndex = arBoneAccumA.AddUninitializedItem();
 				ChildBoneAccum& kAccum = arBoneAccumA[uiIndex];
@@ -1054,7 +1054,7 @@ namespace
 				kAccum.sNextSibling = -1;
 				kAccum.sParent = (short)aiParent;
 				kAccum.pNode = pChildNode;
-				kAccum.bRequired = bRequired;
+				kAccum.bRequired = bchildMustBeReal;
 				kAccum.usNumChildren = 0;
 				kAccum.bChildRequired = false;
 				kAccum.bDescendantRequired = false;
@@ -1071,7 +1071,7 @@ namespace
 
 				TraverseChildGraph(arBoneAccumA, uiIndex, pChildNode);
 
-				if (!bRequired)
+				if (!bchildMustBeReal)
 					continue;
 			}
 

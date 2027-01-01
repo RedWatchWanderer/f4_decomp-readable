@@ -139,7 +139,7 @@ void Precipitation::ComputeProjection(NiPointer<NiCamera> aspCamera) const {
     for (int row = 0; row < 3; ++row)
         rotation.m_pEntry[row] = kprojrot.m_pEntry[row];
 
-    float step = Precipitation_fCurrentCubeSize * (1.0f / 128.0f);
+    float TexelSize = Precipitation_fCurrentCubeSize * (1.0f / 128.0f);
     NiPlane planeX(korthoX, NiPoint3::ZERO);
     NiPlane planeY(korthoY, NiPoint3::ZERO);
     NiPlane planeZ(korthoZ, NiPoint3::ZERO);
@@ -154,15 +154,15 @@ void Precipitation::ComputeProjection(NiPointer<NiCamera> aspCamera) const {
         planeX.m_kNormal.Dot(center) - planeX.m_fConstant,
         planeY.m_kNormal.Dot(center) - planeY.m_fConstant,
         planeZ.m_kNormal.Dot(center) - planeZ.m_fConstant);
-    float gridX = coords.x / step;
+    float gridX = coords.x / TexelSize;
     float wholeX = float(int(gridX));
-    float x = (gridX - wholeX >= 0.0f ? wholeX : wholeX - 1.0f) * step;
-    float gridY = coords.y / step;
+    float x = (gridX - wholeX >= 0.0f ? wholeX : wholeX - 1.0f) * TexelSize;
+    float gridY = coords.y / TexelSize;
     float wholeY = float(int(gridY));
-    float y = (gridY - wholeY >= 0.0f ? wholeY : wholeY - 1.0f) * step;
-    float gridZ = coords.z / step;
+    float y = (gridY - wholeY >= 0.0f ? wholeY : wholeY - 1.0f) * TexelSize;
+    float gridZ = coords.z / TexelSize;
     float wholeZ = float(int(gridZ));
-    float z = (gridZ - wholeZ >= 0.0f ? wholeZ : wholeZ - 1.0f) * step;
+    float z = (gridZ - wholeZ >= 0.0f ? wholeZ : wholeZ - 1.0f) * TexelSize;
     NiCamera* camera = aspCamera;
     ProjectionAxis position = korthoX * x + korthoY * y + korthoZ * z;
     __m128 v = position.vector();

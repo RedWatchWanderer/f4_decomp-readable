@@ -189,12 +189,12 @@ void NiBillboardNode::RotateToCamera(const NiCamera* pkCamera)
         kCamU = kCamU * m_kWorld.m_Rotate;
         kCamR = kCamR * m_kWorld.m_Rotate;
 
-        float fLength = sqrtf(kCamU.y * kCamU.y + kCamR.y * kCamR.y);
-        if (fLength > 1e-06f)
+        float fInvRoot = sqrtf(kCamU.y * kCamU.y + kCamR.y * kCamR.y);
+        if (fInvRoot > 1e-06f)
         {
-            fLength = 1.0f / fLength;
-            float fCos = kCamU.y * fLength;
-            float fSin = -(kCamR.y * fLength);
+            fInvRoot = 1.0f / fInvRoot;
+            float fCos = kCamU.y * fInvRoot;
+            float fSin = -(kCamR.y * fInvRoot);
             kFaceMat.m_pEntry[0].v.x = fCos * kCamR.x + fSin * kCamU.x;
             kFaceMat.m_pEntry[0].v.y = fCos * kCamR.y + fSin * kCamU.y;
             kFaceMat.m_pEntry[0].v.z = fCos * kCamR.z + fSin * kCamU.z;

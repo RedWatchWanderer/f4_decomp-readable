@@ -251,10 +251,10 @@ __forceinline void MenuTopicManager::UpdateFocus(bool over) {
 // src: PC_PDB_2019 0x140ca32e0
 void MenuTopicManager::UpdateSpeaker() {
   RefPtr spspeaker(hSpeaker);
-  Actor *pactor = GetSpeakerActor();
+  Actor *pact = GetSpeakerActor();
   if (!spspeaker)
     return;
-  if ((!pactor || pactor->pCurrentProcess) && spspeaker->GetCurrentScene() &&
+  if ((!pact || pact->pCurrentProcess) && spspeaker->GetCurrentScene() &&
       spspeaker->QScene()->IsPlayerDialogue()) {
     BGSScene *pscene = spspeaker->QScene();
     const ViewCasterData currentVCData = BSTSingletonSDMBase_pinstanceS_ViewCaster->GetViewCasterData();
@@ -306,14 +306,14 @@ void MenuTopicManager::UpdateSpeaker() {
       bool boveractor = false;
       bool bknockedout = false;
       RefPtr sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
-      if (bNeedEnterDialogueAction && pactor) {
-        bknockedout = bDialogueUseFrustrumCheckNotPick_uValue_str && (pactor->nVisFlags & 1);
-        DialogueItem *pitem = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
+      if (bNeedEnterDialogueAction && pact) {
+        bknockedout = bDialogueUseFrustrumCheckNotPick_uValue_str && (pact->nVisFlags & 1);
+        DialogueItem *pitem = AIProcess_GetGreetingInfo(pact->pCurrentProcess);
         if (!pitem || !DialogueItem_GetCurrentResponse(pitem) || !DialogueItem_GetCurrentResponse(pitem)->pSpeakerIdle ||
-            AIProcess_GetPickNewIdle(pactor->pCurrentProcess)) {
-          if (!AIProcess_GetSkipVoiceEndIdleStop(pactor->pCurrentProcess))
-            AIProcess_SetPickNewIdle(pactor->pCurrentProcess, true);
-          AIProcess_SetupSpecialIdle(pactor->pCurrentProcess, *pactor, DO_ACTION_IDLE_DIALOGUE_ENTER, 0, true, 0);
+            AIProcess_GetPickNewIdle(pact->pCurrentProcess)) {
+          if (!AIProcess_GetSkipVoiceEndIdleStop(pact->pCurrentProcess))
+            AIProcess_SetPickNewIdle(pact->pCurrentProcess, true);
+          AIProcess_SetupSpecialIdle(pact->pCurrentProcess, *pact, DO_ACTION_IDLE_DIALOGUE_ENTER, 0, true, 0);
         }
         bNeedEnterDialogueAction = false;
       }
@@ -356,8 +356,8 @@ void MenuTopicManager::UpdateSpeaker() {
       }
       if (boveractor && !bNeedEnterDialogueAction && fButtonShowTimer <= 0.0f &&
           PlayerCharacter::GetSingleton()->GetCurrentScene() && bShowhelpbutton &&
-          (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) || !pactor ||
-           Actor_Request360LOS(pPlayer_2, pactor, DETECTION_PRIORITY_NORMAL))) {
+          (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) || !pact ||
+           Actor_Request360LOS(pPlayer_2, pact, DETECTION_PRIORITY_NORMAL))) {
         if (!bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->QScene())) {
           DialogueMenuUtils_ShowButtons();
           fMenuStart = 0.0f;
@@ -481,11 +481,11 @@ struct __declspec(novtable) SpeakerDebugNameFunctor {
 // src: PC_PDB_2019 0x140ca3c30
 void MenuTopicManager::SetSpeaker(TESObjectREFR* apRef) {
     if (apRef && apRef->AsActor() && !apRef->methods()->Get3D(apRef)) return;
-    Actor* previous;
-    if ((previous = AsSpeakerActor(GetSpeakerReference())) != 0) {
-        if (previous->pCurrentProcess) {
-            previous->pCurrentProcess->SetTalkingtoPC(false);
-            previous->pCurrentProcess->ClearDialogHeadTrackTarget(previous, false);
+    Actor* pact;
+    if ((pact = AsSpeakerActor(GetSpeakerReference())) != 0) {
+        if (pact->pCurrentProcess) {
+            pact->pCurrentProcess->SetTalkingtoPC(false);
+            pact->pCurrentProcess->ClearDialogHeadTrackTarget(pact, false);
         }
     }
     if (apRef) {
@@ -493,7 +493,7 @@ void MenuTopicManager::SetSpeaker(TESObjectREFR* apRef) {
         hSpeaker = apRef->GetHandle();
         if (!bNeedEnterDialogueAction && fButtonShowTimer <= 0.0f &&
             pPlayer_2->methods()->GetCurrentScene(pPlayer_2) && bShowhelpbutton &&
-            (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) || !previous || Actor_Request360LOS(pPlayer_2, previous, DETECTION_PRIORITY_NORMAL)) &&
+            (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) || !pact || Actor_Request360LOS(pPlayer_2, pact, DETECTION_PRIORITY_NORMAL)) &&
             !bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(pPlayer_2->methods()->GetCurrentScene(pPlayer_2))) {
             DialogueMenuUtils_ShowButtons();
             bAllowInput = true;

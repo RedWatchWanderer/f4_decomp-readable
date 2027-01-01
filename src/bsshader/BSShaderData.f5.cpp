@@ -154,68 +154,68 @@ inline bool NiIsExactKindOf(const NiRTTI *type, const NiObject *object) {
 
 // src: PC_PDB_2019 0x1427bd9e0
 void BSShaderData::AddShaderProperty(NiAVObject *apTarget, bool abLoadTextures) {
-  BSShaderProperty *prop = GetShaderProperty();
-  if (!prop)
+  BSShaderProperty *pshaderProp = GetShaderProperty();
+  if (!pshaderProp)
     return;
-  prop->SetMaterial(prop->pMaterial, true);
-  SetupShaderFlags(prop, apTarget, true, false);
+  pshaderProp->SetMaterial(pshaderProp->pMaterial, true);
+  SetupShaderFlags(pshaderProp, apTarget, true, false);
   if (materialPath.QLength())
-    NiObjectNET_SetName(prop, static_cast<BSFixedString &&>(materialPath));
+    NiObjectNET_SetName(pshaderProp, static_cast<BSFixedString &&>(materialPath));
 
-  BSLightingShaderProperty *lighting =
-      (prop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || prop->GetRTTI() == &BSGrassShaderProperty_ms_RTTI)
-          ? static_cast<BSLightingShaderProperty *>(prop)
+  BSLightingShaderProperty *plightingShaderProp =
+      (pshaderProp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || pshaderProp->GetRTTI() == &BSGrassShaderProperty_ms_RTTI)
+          ? static_cast<BSLightingShaderProperty *>(pshaderProp)
           : 0;
-  if (lighting) {
-    SetupDataLightingShader(lighting);
-    SetupTexturesLightingShader(lighting);
+  if (plightingShaderProp) {
+    SetupDataLightingShader(plightingShaderProp);
+    SetupTexturesLightingShader(plightingShaderProp);
     if (abLoadTextures)
-      lighting->LoadTextureSet(0);
+      plightingShaderProp->LoadTextureSet(0);
   }
 
-  BSEffectShaderProperty *effect =
-      prop->GetRTTI() == &BSEffectShaderProperty_ms_RTTI ? static_cast<BSEffectShaderProperty *>(prop) : 0;
-  if (effect)
-    SetupEffectShaderProperty(effect);
+  BSEffectShaderProperty *peffectShaderProp =
+      pshaderProp->GetRTTI() == &BSEffectShaderProperty_ms_RTTI ? static_cast<BSEffectShaderProperty *>(pshaderProp) : 0;
+  if (peffectShaderProp)
+    SetupEffectShaderProperty(peffectShaderProp);
 
   BSGrassShaderProperty *grass =
-      NiIsExactKindOf(&BSGrassShaderProperty_ms_RTTI, prop) ? static_cast<BSGrassShaderProperty *>(prop) : 0;
+      NiIsExactKindOf(&BSGrassShaderProperty_ms_RTTI, pshaderProp) ? static_cast<BSGrassShaderProperty *>(pshaderProp) : 0;
   if (grass && spTextureSet) {
     grass->SetTextureFile(BSFixedString(spTextureSet->functions->GetTextureFilename(spTextureSet, 0)));
   }
 
-  BSSkyShaderProperty *sky =
-      prop->GetRTTI() == &BSSkyShaderProperty_ms_RTTI ? static_cast<BSSkyShaderProperty *>(prop) : 0;
-  if (sky) {
+  BSSkyShaderProperty *pskyShaderProp =
+      pshaderProp->GetRTTI() == &BSSkyShaderProperty_ms_RTTI ? static_cast<BSSkyShaderProperty *>(pshaderProp) : 0;
+  if (pskyShaderProp) {
     if (spTextureSet) {
-      sky->SetTextureFile(BSFixedString(spTextureSet->functions->GetTextureFilename(spTextureSet, 0)));
+      pskyShaderProp->SetTextureFile(BSFixedString(spTextureSet->functions->GetTextureFilename(spTextureSet, 0)));
     }
-    sky->SkyObjectType = iSkyTYpe;
+    pskyShaderProp->SkyObjectType = iSkyTYpe;
   }
 
-  BSWaterShaderProperty *water =
-      prop->GetRTTI() == &BSWaterShaderProperty_ms_RTTI ? static_cast<BSWaterShaderProperty *>(prop) : 0;
-  if (water)
-    SetupWaterShaderFlags(water);
+  BSWaterShaderProperty *pwaterShaderProp =
+      pshaderProp->GetRTTI() == &BSWaterShaderProperty_ms_RTTI ? static_cast<BSWaterShaderProperty *>(pshaderProp) : 0;
+  if (pwaterShaderProp)
+    SetupWaterShaderFlags(pwaterShaderProp);
 
-  prop->SetTexCoordOffset(UVoffset);
-  prop->SetTexCoordScale(UVScale);
+  pshaderProp->SetTexCoordOffset(UVoffset);
+  pshaderProp->SetTexCoordScale(UVScale);
 
   if (apTarget->IsGeometry())
-    static_cast<BSGeometry *>(apTarget)->AttachProperty(prop);
+    static_cast<BSGeometry *>(apTarget)->AttachProperty(pshaderProp);
   else {
     NiProperty *&slot = static_cast<NiGeometry *>(apTarget)->spProperties[1];
-    if (slot != prop) {
+    if (slot != pshaderProp) {
       NiProperty *old = slot;
-      prop->IncRefCount();
-      slot = prop;
+      pshaderProp->IncRefCount();
+      slot = pshaderProp;
       if (old)
         old->DecRefCount();
     }
   }
 
-  if (lighting && abLoadTextures && apTarget->IsGeometry())
-    lighting->MakeValidForRendering(static_cast<BSGeometry *>(apTarget));
+  if (plightingShaderProp && abLoadTextures && apTarget->IsGeometry())
+    plightingShaderProp->MakeValidForRendering(static_cast<BSGeometry *>(apTarget));
 }
 }   // namespace ns_BSShaderData_AddShaderProperty
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

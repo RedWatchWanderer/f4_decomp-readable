@@ -78,15 +78,15 @@ struct ListHead {
 
 void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead* list, ListNode* node)
 {
-    ListNode* next = node->pRight;
+    ListNode* prightPage = node->pRight;
 
-    if (next == node) {
+    if (prightPage == node) {
         list->pPageList = 0;
     } else {
         if (node == list->pPageList)
-            list->pPageList = next;
-        next->pLeft = node->pLeft;
-        node->pLeft->pRight = next;
+            list->pPageList = prightPage;
+        prightPage->pLeft = node->pLeft;
+        node->pLeft->pRight = prightPage;
     }
 
     if (node == list->pCurrAlloc)
@@ -127,16 +127,16 @@ void Pool::AddPageExternal(BlockPage* apPage)
 {
     apPage->pLeft = 0;
     apPage->pRight = 0;
-    uint32_t size = ElementSize;
-    uint32_t remaining = 0x1fe0;
+    uint32_t elemSize = ElementSize;
+    uint32_t bufferSize = 0x1fe0;
     char* element = (char*)apPage - 0x1fe0;
     void* last = 0;
     uint16_t count = 0;
-    while (size <= remaining) {
-        remaining -= size;
+    while (elemSize <= bufferSize) {
+        bufferSize -= elemSize;
         *(void**)element = last;
         last = element;
-        element += size;
+        element += elemSize;
         ++count;
     }
     apPage->TotalElem = count;
@@ -329,23 +329,23 @@ struct Pool
 
 void Pool::AddPage(BlockPage* apPage, uint8_t* apBuffer)
 {
-    uint32_t blockSize = this->ElementSize;
+    uint32_t elemSize = this->ElementSize;
     void* previous = 0;
 
     (&apPage->magic)[0] = 0xdeaf;
-    (&apPage->blockSize)[0] = (uint16_t)blockSize;
+    (&apPage->blockSize)[0] = (uint16_t)elemSize;
     apPage->pLeft = 0;
     apPage->pRight = 0;
 
-    uint32_t remaining = 0x2000;
+    uint32_t bufferSize = 0x2000;
     uint16_t count = 0;
     uint8_t* block = apBuffer;
-    while (remaining >= blockSize)
+    while (bufferSize >= elemSize)
     {
         *(void**)block = previous;
-        remaining -= blockSize;
+        bufferSize -= elemSize;
         previous = block;
-        block += blockSize;
+        block += elemSize;
         ++count;
     }
 
@@ -537,11 +537,11 @@ void GetMemoryStats(BSSmallBlockAllocator* allocator, MemoryStats* apStats)
     apStats->reserved = allocator->reservedSize;
     apStats->uiCommittedSize = committed;
     apStats->uiOverhead = (committed >> 13) * 32 + 0x1268;
-    uint32_t blockSize = 8;
+    uint32_t iblockSize = 8;
     for (uint32_t i = 0; i < 64; ++i) {
-        apStats->uiFreeSize += allocator->pools[i].freeBlocks * blockSize;
-        apStats->uiUsedSize += allocator->pools[i].usedBlocks * blockSize;
-        blockSize += 8;
+        apStats->uiFreeSize += allocator->pools[i].freeBlocks * iblockSize;
+        apStats->uiUsedSize += allocator->pools[i].usedBlocks * iblockSize;
+        iblockSize += 8;
     }
 }
 }   // namespace ns_BSSmallBlockAllocator_GetMemoryStats
@@ -796,17 +796,17 @@ private:
 void BSSmallBlockAllocator::DeallocateAlignImpl(void*& arpFreeBlock) throw()
 {
     char* pBlock = static_cast<char*>(arpFreeBlock);
-    MegaBlockPage* pMegaBlockPage = reinterpret_cast<MegaBlockPage*>(
+    MegaBlockPage* powner = reinterpret_cast<MegaBlockPage*>(
         pAllocBase + ((pBlock - pAllocBase) & ~static_cast<__int64>(kMegaBlockPageSize - 1)));
     BSSmallBlockAllocatorUtil::BlockPage* pPage =
-        &pMegaBlockPage->BlockPageA[(pBlock - reinterpret_cast<char*>(pMegaBlockPage)) >> kBlockPageShift];
+        &powner->BlockPageA[(pBlock - reinterpret_cast<char*>(powner)) >> kBlockPageShift];
     Pool& rPool = PoolA[(pPage->usBlockSize >> 3) - 1];
 
-    bool bPageEmpty;
+    bool bdeallocPage;
     {
         BSAutoLock<BSCriticalSection> kLocker(rPool.Lock);
-        bPageEmpty = rPool.DeallocateToPage(pPage, pBlock);
-        if (bPageEmpty)
+        bdeallocPage = rPool.DeallocateToPage(pPage, pBlock);
+        if (bdeallocPage)
         {
             BSSmallBlockAllocatorUtil::BlockPage* pNext = pPage->pNext;
             if (pNext == pPage)
@@ -831,10 +831,10 @@ void BSSmallBlockAllocator::DeallocateAlignImpl(void*& arpFreeBlock) throw()
         }
     }
 
-    if (bPageEmpty)
+    if (bdeallocPage)
     {
         BSAutoLock<BSCriticalSection> kLocker(Lock);
-        FreeBlockPage(pPage, pMegaBlockPage, bAllowDecommits);
+        FreeBlockPage(pPage, powner, bAllowDecommits);
         PopUnusedBlockPages();
     }
     arpFreeBlock = 0;
@@ -1048,14 +1048,14 @@ private:
 
 void BSSmallBlockAllocator::DeallocateToUserPool(BSSmallBlockAllocatorUtil::UserPoolBase& arPool, void* apBlock) {
     ptrdiff_t offset = static_cast<char*>(apBlock) - pAllocBase;
-    MegaBlockPage* pMegaPage = reinterpret_cast<MegaBlockPage*>(pAllocBase + (offset & ~0x1FFFFFULL));
-    ptrdiff_t pageIdx = (static_cast<char*>(apBlock) - reinterpret_cast<char*>(pMegaPage)) >> 13;
-    BSSmallBlockAllocatorUtil::BlockPage* pPage = &pMegaPage->BlockPages[pageIdx];
+    MegaBlockPage* powner = reinterpret_cast<MegaBlockPage*>(pAllocBase + (offset & ~0x1FFFFFULL));
+    ptrdiff_t pageIdx = (static_cast<char*>(apBlock) - reinterpret_cast<char*>(powner)) >> 13;
+    BSSmallBlockAllocatorUtil::BlockPage* pPage = &powner->BlockPages[pageIdx];
 
     if (arPool.MyPool.DeallocateToPage(pPage, apBlock)) {
         BSSmallBlockAllocatorUtil::Pool* pPool = &arPool.MyPool;
-        uint32_t total = pPool->TotalAllocatedBlocks + pPool->TotalFreeBlocks;
-        if (total > pPage->FreeElem && (total - pPage->FreeElem) >= arPool.InitialReserve) {
+        uint32_t totalBlocks = pPool->TotalAllocatedBlocks + pPool->TotalFreeBlocks;
+        if (totalBlocks > pPage->FreeElem && (totalBlocks - pPage->FreeElem) >= arPool.InitialReserve) {
             BSSmallBlockAllocatorUtil::BlockPage* pPrev = pPage->pRight;
             if (pPrev == pPage) {
                 arPool.MyPool.pPageList = 0;
@@ -1079,7 +1079,7 @@ void BSSmallBlockAllocator::DeallocateToUserPool(BSSmallBlockAllocatorUtil::User
             pPage->pLeft = 0;
 
             BSAutoLock<BSCriticalSection> lock(Lock);
-            FreeBlockPage(pPage, pMegaPage, arPool.BatchModeEnableCount <= 0);
+            FreeBlockPage(pPage, powner, arPool.BatchModeEnableCount <= 0);
             PopUnusedBlockPages();
         }
     }
@@ -1141,40 +1141,40 @@ struct ChunkHeap
 void ChunkHeap::BSSmallBlockAllocator_PopUnusedBlockPages()
 {
     const uint16_t pagesPerChunk = 255;
-    HeapChunk* end = pBlockPageCommit;
-    if (end > pBlockPageCommitMin)
+    HeapChunk* pcurr = pBlockPageCommit;
+    if (pcurr > pBlockPageCommitMin)
     {
-        HeapChunk* chunk = end - 1;
+        HeapChunk* ppage = pcurr - 1;
         do
         {
-            if (chunk->freePages != pagesPerChunk)
+            if (ppage->freePages != pagesPerChunk)
                 break;
-            HeapChunk* next = chunk->next;
-            if (chunk == pMegaBlockCurrAlloc)
+            HeapChunk* pright = ppage->next;
+            if (ppage == pMegaBlockCurrAlloc)
                 pMegaBlockCurrAlloc = 0;
-            if (next == chunk)
+            if (pright == ppage)
             {
                 pMegaBlockPageList = 0;
             }
             else
             {
-                if (chunk == pMegaBlockPageList)
-                    pMegaBlockPageList = next;
-                next->previous = chunk->previous;
-                chunk->previous->next = next;
+                if (ppage == pMegaBlockPageList)
+                    pMegaBlockPageList = pright;
+                pright->previous = ppage->previous;
+                ppage->previous->next = pright;
             }
             TotalFreeBlockPages -= pagesPerChunk;
-            end = chunk--;
-        } while (end > pBlockPageCommitMin);
+            pcurr = ppage--;
+        } while (pcurr > pBlockPageCommitMin);
 
         if (bAllowDecommits)
         {
             size_t totalSpace = reinterpret_cast<unsigned char*>(pBlockPageCommit)
-                         - reinterpret_cast<unsigned char*>(end);
+                         - reinterpret_cast<unsigned char*>(pcurr);
             if (totalSpace >= sizeof(HeapChunk))
             {
-                VirtualFree(end, totalSpace, kDecommit);
-                pBlockPageCommit = end;
+                VirtualFree(pcurr, totalSpace, kDecommit);
+                pBlockPageCommit = pcurr;
             }
         }
     }
@@ -1213,7 +1213,7 @@ struct BSSmallBlockAllocator {
 };
 
 BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddPages) {
-    BlockPage* entry = 0;
+    BlockPage* presult = 0;
     MegaBlockPage* page = 0;
     if (TotalFreeBlockPages) {
         page = pMegaBlockCurrAlloc;
@@ -1226,11 +1226,11 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
             }
         }
     } else if (abAddPages) {
-        MegaBlockPage* end = pBlockPageCommit + 1;
-        if (reinterpret_cast<char*>(end) <= pAllocBase + AddressSpaceSize &&
+        MegaBlockPage* pnewCommit = pBlockPageCommit + 1;
+        if (reinterpret_cast<char*>(pnewCommit) <= pAllocBase + AddressSpaceSize &&
             VirtualAlloc(pBlockPageCommit, sizeof(MegaBlockPage), 0x1000, 4)) {
             page = pBlockPageCommit;
-            pBlockPageCommit = end;
+            pBlockPageCommit = pnewCommit;
             if (pMegaBlockPageList) {
                 page->pRight = pMegaBlockPageList;
                 page->pLeft = pMegaBlockPageList->pLeft;
@@ -1249,29 +1249,29 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
         }
     }
     if (page) {
-        entry = page->pFreeBlockPages;
-        if (entry) {
-            page->pFreeBlockPages = entry->pRight;
-            *arpOutBuffer = page->blocks[entry - page->entries];
+        presult = page->pFreeBlockPages;
+        if (presult) {
+            page->pFreeBlockPages = presult->pRight;
+            *arpOutBuffer = page->blocks[presult - page->entries];
         } else {
-            entry = &page->entries[page->NextBlockPageAlloc];
+            presult = &page->entries[page->NextBlockPageAlloc];
             *arpOutBuffer = page->blocks[page->NextBlockPageAlloc];
             ++page->NextBlockPageAlloc;
-            entry->signature = 0xfeed;
+            presult->signature = 0xfeed;
         }
         if (--page->FreeBlockPages) {
             pMegaBlockCurrAlloc = page;
         } else if (pMegaBlockPageList) {
-            MegaBlockPage* next = page->pRight;
-            if (next == page) {
+            MegaBlockPage* pright = page->pRight;
+            if (pright == page) {
                 pMegaBlockCurrAlloc = 0;
             } else {
                 if (page == pMegaBlockCurrAlloc)
                     pMegaBlockCurrAlloc = 0;
                 if (page == pMegaBlockPageList)
-                    pMegaBlockPageList = next;
-                next->pLeft = page->pLeft;
-                page->pLeft->pRight = next;
+                    pMegaBlockPageList = pright;
+                pright->pLeft = page->pLeft;
+                page->pLeft->pRight = pright;
                 page->pRight = pMegaBlockPageList;
                 page->pLeft = pMegaBlockPageList->pLeft;
                 pMegaBlockPageList->pLeft->pRight = page;
@@ -1284,7 +1284,7 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
         }
         --TotalFreeBlockPages;
     }
-    return entry;
+    return presult;
 }
 }   // namespace ns_BSSmallBlockAllocator_AllocBlockPage
 

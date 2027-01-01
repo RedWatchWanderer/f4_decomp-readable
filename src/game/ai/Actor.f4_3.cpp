@@ -176,7 +176,7 @@ bool Actor::IsOnMovingObject(bool aCheckMinimumSpeed) const
     supportBodyPrevVel.setZero();
     bhkCharacterController* pcon = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
     bhkNPCollisionObject* psupportBody = pcon ? pcon->GetSupportBody() : 0;
-    bool bOnMovingObject = false;
+    bool bcheckVelocity = false;
     if (psupportBody)
     {
         hknpBSWorld* pWorld = psupportBody->GetWorld();
@@ -189,12 +189,12 @@ bool Actor::IsOnMovingObject(bool aCheckMinimumSpeed) const
             // activators (0x1b) and statics, static collections and movable statics (0x24-0x26) count only when they
             // carry form flag 0x800; anything else under the actor is moving
             if (pBase && (pBase->cFormType == ACTI_ID || static_cast<unsigned char>(pBase->cFormType - 0x24) <= 2))
-                bOnMovingObject = (pBase->iFormFlags & 0x800) > 0;
+                bcheckVelocity = (pBase->iFormFlags & 0x800) > 0;
             else
-                bOnMovingObject = true;
+                bcheckVelocity = true;
         }
     }
-    return bOnMovingObject && (!aCheckMinimumSpeed || supportBodyPrevVel.lengthSquared<3>().getReal() * fHk2BSScaleSC_Actor * fHk2BSScaleSC_Actor > fMinMoveSpeedSqrS_Actor);
+    return bcheckVelocity && (!aCheckMinimumSpeed || supportBodyPrevVel.lengthSquared<3>().getReal() * fHk2BSScaleSC_Actor * fHk2BSScaleSC_Actor > fMinMoveSpeedSqrS_Actor);
 }
 }   // namespace ns_Actor_IsOnMovingObject
 
@@ -2678,12 +2678,12 @@ void Actor::PollDefaultArchetypeChange(bool abForceChangeC)
         if (etype != ARCHETYPE_CHANGE_NONE)
         {
             BGSAction* pAction = etype == ARCHETYPE_CHANGE_FLAVOR ? AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor() : AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();
-            bool bFailed;
+            bool brunDefaultSwitchAction;
             {
                 TESActionData actionData(ActionInput::ACTIONPRIORITY_TRY, this, pAction, 0, ActionInput::Data());
-                bFailed = !BGSAnimationSystemUtils::RunActionOnActor(*this, actionData, true);
+                brunDefaultSwitchAction = !BGSAnimationSystemUtils::RunActionOnActor(*this, actionData, true);
             }
-            if (bFailed)
+            if (brunDefaultSwitchAction)
             {
                 TESActionData actionData(ActionInput::ACTIONPRIORITY_TRY, this, AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState(), 0,
                                          ActionInput::Data());
@@ -2852,12 +2852,12 @@ void Actor::PollItemEquip(bool abForceEquipC) {
     pCurrentProcess->ClearUnusedWeaponAnimationSet(*this);
     if (methods->ShouldHandleEquipNow(this)) {
       pCurrentProcess->ClearItemEquipQueued();
-      bool inFurniture = ActorUtils::InCanUseForCombatFurniture(*this);
-      bool bmanualGraphChange = !inFurniture;
-      unsigned state = nWeaponState;
-      if ((state == 2 || state == 3) && AIProcess_QAllowForceReadyWeapon(pCurrentProcess)) {
+      bool binCombatFurniture = ActorUtils::InCanUseForCombatFurniture(*this);
+      bool bmanualGraphChange = !binCombatFurniture;
+      unsigned eweaponState = nWeaponState;
+      if ((eweaponState == 2 || eweaponState == 3) && AIProcess_QAllowForceReadyWeapon(pCurrentProcess)) {
         bool graphBusy = false;
-        if (!inFurniture && !ShouldBeRagdolled() &&
+        if (!binCombatFurniture && !ShouldBeRagdolled() &&
             !QSyncManager()->IsReferenceInSynchronizedScene(GetHandle()) &&
             !(graph.methods->GetGraphVariableImpl(&graph, ManualGraphChange,
                                                   graphBusy) &&
@@ -2874,12 +2874,12 @@ void Actor::PollItemEquip(bool abForceEquipC) {
             actionData2.DoIt();
           }
         }
-      } else if ((state == 5 || state == 0) &&
+      } else if ((eweaponState == 5 || eweaponState == 0) &&
                  !pCurrentProcess->HasDefaultAnimationSet())
         PollDefaultArchetypeChange(true);
       if (bmanualGraphChange)
         pCurrentProcess->SetWeaponBonesCulled(*this, false, AllWeaponBones);
-      if (state == 2 || state == 3)
+      if (eweaponState == 2 || eweaponState == 3)
         pCurrentProcess->SetArchetypeChangeType(NoPendingChange);
     } else if (!methods->IsDead(this, true))
       pCurrentProcess->QueueItemEquip();

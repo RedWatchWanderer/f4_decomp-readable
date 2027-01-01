@@ -137,12 +137,12 @@ bool ApplyFootIKErrorFeedback(Actor &arActor) {
   bool success = false;
   bool bcastHit = false;
   if (FootIKUtils_bFootIKFeedback_uValue_str && !TES_bCollisionDisable && BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB->GetCastResults(arActor, bcastHit)) {
-    bhkCharacterController *pCharCon = Actor_GetCharController(&arActor);
+    bhkCharacterController *pcon = Actor_GetCharController(&arActor);
     ManagerPtr spmanager;
-    if (pCharCon && arActor.pParentCell && GetAnimationGraphManager(arActor, spmanager)) {
-      bool bOnGround = pCharCon->Context.getState() == hknpCharacterState::HK_CHARACTER_ON_GROUND;
+    if (pcon && arActor.pParentCell && GetAnimationGraphManager(arActor, spmanager)) {
+      bool bisOnGroundC = pcon->Context.getState() == hknpCharacterState::HK_CHARACTER_ON_GROUND;
       AlignedPoint charConLoc(NiPoint3_ZERO);
-      pCharCon->GetPredictedPosition(charConLoc);
+      pcon->GetPredictedPosition(charConLoc);
       FootIKUtilFunctor footIKFunc;
       footIKFunc.FootIKError.x = NiPoint3_ZERO.x;
       footIKFunc.FootIKError.y = NiPoint3_ZERO.y;
@@ -151,29 +151,29 @@ bool ApplyFootIKErrorFeedback(Actor &arActor) {
       footIKFunc.bTranslError = false;
       footIKFunc.bRotError = false;
       footIKFunc.bHitSomething = false;
-      footIKFunc.bOnStairs = (pCharCon->iFlags & 0x1000000) != 0;
+      footIKFunc.bOnStairs = (pcon->iFlags & 0x1000000) != 0;
       footIKFunc.bHumanGraph = false;
       footIKFunc.bIsPlayer = &arActor == TESObjectREFR_pPlayerRefr;
       VisithkbGraphFunctor visithkbGraphFunctor = {footIKFunc};
       BSAnimationGraphManager_VisitActiveGraph_FootIKUtils(spmanager.pPtr, visithkbGraphFunctor);
       const __m128 predicted = charConLoc;
       AlignedPoint newLoc = predicted;
-      bool bSuppressFeedback = (pCharCon->iFlags >> 17) & 1;
-      if (footIKFunc.bTranslError && bOnGround && !bSuppressFeedback) {
+      bool bSuppressFeedback = (pcon->iFlags >> 17) & 1;
+      if (footIKFunc.bTranslError && bisOnGroundC && !bSuppressFeedback) {
         bool bUseFootIK = bcastHit && footIKFunc.bHitSomething && !IsActorFlagSet(arActor, 18);
-        float fRate = appTimer_fDelta;
+        float ftimeStep = appTimer_fDelta;
         ObjectRefHandle handle;
         const ObjectRefHandle &h = *TESObjectREFR_GetHandle(&arActor, &handle);
         NiPointer<TESObjectREFR> hactor;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, hactor);
         VATS *vats = BSTSingletonSDMBase_pinstanceS_VATS;
         if (vats->eMode == VATS::VATS_PLAYBACK && hactor == vats->spVATSTarget)
-          fRate *= vats->GetUpdateMult(hactor);
+          ftimeStep *= vats->GetUpdateMult(hactor);
         float fScale;
         if (bUseFootIK) {
           fScale = 1.0f;
         } else {
-          fScale = Clamp(fRate * 0.5f * 30.0f, 0.0f, 1.0f);
+          fScale = Clamp(ftimeStep * 0.5f * 30.0f, 0.0f, 1.0f);
         }
         AlignedPoint curLocC = arActor.data.Location;
         AlignedPoint diffC =
@@ -195,12 +195,12 @@ bool ApplyFootIKErrorFeedback(Actor &arActor) {
         }
       }
       TESObjectREFR_SetLocationOnReference(&arActor, newLoc);
-      bool bApplyRotation = footIKFunc.bRotError && bcastHit && bOnGround;
+      bool bApplyRotation = footIKFunc.bRotError && bcastHit && bisOnGroundC;
       bool calculatePitch = !bApplyRotation && !bSuppressFeedback;
-      pCharCon->bCalculatePitch = calculatePitch;
+      pcon->bCalculatePitch = calculatePitch;
       if (bApplyRotation && !bSuppressFeedback) {
         NiMatrix3 tempM;
-        tempM.FromEulerAnglesZXY(arActor.data.Angle.z, pCharCon->fPitchAngle, pCharCon->fRollAngle);
+        tempM.FromEulerAnglesZXY(arActor.data.Angle.z, pcon->fPitchAngle, pcon->fRollAngle);
         NiQuaternion cur3dRotQ;
         cur3dRotQ.FromRotation(tempM);
         NiQuaternion new3DRotQ;
@@ -212,13 +212,13 @@ bool ApplyFootIKErrorFeedback(Actor &arActor) {
         new3DRotQ.ToRotation(tempM);
         NiPoint3 new3DRotE;
         tempM.ToEulerAnglesZXY(new3DRotE.z, new3DRotE.x, new3DRotE.y);
-        float fx = pCharCon->fPitchAngle;
+        float fx = pcon->fPitchAngle;
         float blend = real_3f000000;
-        float fy = pCharCon->fRollAngle;
+        float fy = pcon->fRollAngle;
         if (fabsf(fy - new3DRotE.y) > 0.005f)
-          pCharCon->fRollAngle = (new3DRotE.y - fy) * blend + fy;
+          pcon->fRollAngle = (new3DRotE.y - fy) * blend + fy;
         if (fabsf(fx - new3DRotE.x) > 0.005f)
-          pCharCon->fPitchAngle = (new3DRotE.x - fx) * blend + fx;
+          pcon->fPitchAngle = (new3DRotE.x - fx) * blend + fx;
       }
     }
     success = true;

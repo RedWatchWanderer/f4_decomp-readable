@@ -437,7 +437,7 @@ void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique
                                                           const NiTransform& world)
 {
     const unsigned char offset = BSShader_pCurrentVertexShader->worldViewProjOffset;
-    DirectX::XMMATRIX* destination = offset != 0xff
+    DirectX::XMMATRIX* mat = offset != 0xff
         ? reinterpret_cast<DirectX::XMMATRIX*>(constants->GetConstant(offset)) : &BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 
     if (technique - 4 > 1) {
@@ -454,7 +454,7 @@ void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique
         worldMatrix.r[0] = _mm_mul_ps(world.rotation[0], scale);
         worldMatrix.r[3] = relativeTranslation;
         worldMatrix.r[2] = _mm_mul_ps(world.rotation[2], scale);
-        *destination = DirectX::XMMatrixMultiplyTranspose(worldMatrix, GetShadowState().viewProjection);
+        *mat = DirectX::XMMatrixMultiplyTranspose(worldMatrix, GetShadowState().viewProjection);
     } else {
         const DirectX::XMMATRIX& viewProjection = GetShadowState().viewProjection;
         const __m128 low01 = _mm_shuffle_ps(viewProjection.r[0], viewProjection.r[1], 0x44);
@@ -466,7 +466,7 @@ void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique
         transpose.r[1] = _mm_shuffle_ps(low01, low23, 0xdd);
         transpose.r[2] = _mm_shuffle_ps(high01, high23, 0x88);
         transpose.r[3] = _mm_shuffle_ps(high01, high23, 0xdd);
-        *destination = transpose;
+        *mat = transpose;
     }
 }
 

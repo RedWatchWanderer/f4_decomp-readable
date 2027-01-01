@@ -601,17 +601,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy*, BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy*), bool abFreeMemory)
 {
-    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {

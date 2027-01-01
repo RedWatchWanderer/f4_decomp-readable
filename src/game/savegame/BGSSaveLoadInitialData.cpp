@@ -581,7 +581,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(
 	}
 
 	unsigned int uiDataSize = BGSSaveLoadInitialData_iInitialDataTypeData_global[aeType].ucDataSize;
-	unsigned int uiResult = uiDataSize;
+	unsigned int uisize = uiDataSize;
 
 	if (auiCompressedSize != 0) {
 		if (auiCompressedSize > 0x1000) {
@@ -601,7 +601,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(
 			pbuffer,
 			uiDataSize,
 			true);
-		uiResult = auiCompressedSize;
+		uisize = auiCompressedSize;
 
 		if (compressedBuffer.pData != compressedBuffer.stack) {
 			if (MemoryManager_Instance_uiinitFence_global != 2) {
@@ -614,7 +614,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(
 	}
 
 	LoadInitialDataStruct(pbuffer, aeType, apInitialDataBuffer);
-	return uiResult;
+	return uisize;
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSSaveLoadFile
 
@@ -731,12 +731,12 @@ struct DecodedRecord {
 
 unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer, int type, void *apInitialDataBuffer) {
 
-  const unsigned size = BGSSaveLoadInitialData_iInitialDataTypeData[type].size;
+  const unsigned isize = BGSSaveLoadInitialData_iInitialDataTypeData[type].size;
   switch (type) {
   case 1: {
     DecodedCell *out = static_cast<DecodedCell *>(apInitialDataBuffer);
     ShortRecord r;
-    memcpy(&r, apBuffer, size);
+    memcpy(&r, apBuffer, isize);
     out->gridX = r.x;
     out->gridY = r.y;
     out->value = r.value;
@@ -747,7 +747,7 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer,
   case 2: {
     DecodedCell *out = static_cast<DecodedCell *>(apInitialDataBuffer);
     WideRecord r;
-    memcpy(&r, apBuffer, size);
+    memcpy(&r, apBuffer, isize);
     out->gridX = r.x;
     out->gridY = r.y;
     out->value = r.value;
@@ -758,7 +758,7 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer,
   case 3: {
     DecodedCell *out = static_cast<DecodedCell *>(apInitialDataBuffer);
     int value;
-    memcpy(&value, apBuffer, size);
+    memcpy(&value, apBuffer, isize);
     out->gridX = 0;
     out->value = value;
     out->gridY = 0;
@@ -768,7 +768,7 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer,
   case 4: {
     DecodedRecord *out = static_cast<DecodedRecord *>(apInitialDataBuffer);
     TransformRecord r;
-    memcpy(&r, apBuffer, size);
+    memcpy(&r, apBuffer, isize);
     out->reference = BGSNumericIDIndex_GetNumericID(&r.reference);
     out->parent = 0;
     out->grid = 0;
@@ -782,7 +782,7 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer,
   case 5: {
     DecodedRecord *out = static_cast<DecodedRecord *>(apInitialDataBuffer);
     AttachedRecord r;
-    memcpy(&r, apBuffer, size);
+    memcpy(&r, apBuffer, isize);
     out->reference = BGSNumericIDIndex_GetNumericID(&r.transform.reference);
     out->parent = BGSNumericIDIndex_GetNumericID(&r.parent);
     out->grid = 0;
@@ -796,7 +796,7 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer,
   case 6: {
     DecodedRecord *out = static_cast<DecodedRecord *>(apInitialDataBuffer);
     GridRecord r;
-    memcpy(&r, apBuffer, size);
+    memcpy(&r, apBuffer, isize);
     out->reference = BGSNumericIDIndex_GetNumericID(&r.transform.reference);
     out->parent = 0;
     out->grid = BGSNumericIDIndex_GetNumericID(&r.grid);
@@ -1158,9 +1158,9 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   }
   case Location: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
-    TESForm *location = GetSaveLocationFormForRef_TESObjectREFR(ref);
+    TESForm *plocation = GetSaveLocationFormForRef_TESObjectREFR(ref);
     ReferenceLocationInitialData refLocationData;
-    refLocationData.LocationIDIndex.SetNumericID(location->iFormID);
+    refLocationData.LocationIDIndex.SetNumericID(plocation->iFormID);
     refLocationData.Location = ref->Location;
     refLocationData.Angle = ref->Angle;
     apSaveGameBuffer->SaveData(
@@ -1170,9 +1170,9 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   }
   case Created: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
-    TESForm *location = GetSaveLocationFormForRef_TESObjectREFR(ref);
+    TESForm *plocation = GetSaveLocationFormForRef_TESObjectREFR(ref);
     CreatedReferenceInitialData createdRefData;
-    createdRefData.LocationIDIndex.SetNumericID(location->iFormID);
+    createdRefData.LocationIDIndex.SetNumericID(plocation->iFormID);
     createdRefData.Location = ref->Location;
     createdRefData.Angle = ref->Angle;
     createdRefData.BoundIDIndex.SetNumericID(TESObjectREFR_GetOriginalObjectReference(ref)->iFormID);
@@ -1189,9 +1189,9 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   }
   case Moved: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
-    TESForm *location = GetSaveLocationFormForRef_TESObjectREFR(ref);
+    TESForm *plocation = GetSaveLocationFormForRef_TESObjectREFR(ref);
     MovedReferenceInitialData movedRefData;
-    movedRefData.LocationIDIndex.SetNumericID(location->iFormID);
+    movedRefData.LocationIDIndex.SetNumericID(plocation->iFormID);
     movedRefData.Location = ref->Location;
     movedRefData.Angle = ref->Angle;
     NiPoint3 editorLoc, editorAngle;
@@ -1226,10 +1226,10 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
       unsigned char ucversion = apSaveGameBuffer->Header_cVersion;
       apSaveGameBuffer->SaveData(&ucversion, 1);
       unsigned isizePosition = apSaveGameBuffer->StartVariableSizedValue();
-      unsigned start = apSaveGameBuffer->uiPosition;
+      unsigned iposition1 = apSaveGameBuffer->uiPosition;
       TESObjectREFR_SaveHavokData(ref, apSaveGameBuffer);
       apSaveGameBuffer->SaveVariableSizedValue(
-          apSaveGameBuffer->uiPosition - start, isizePosition);
+          apSaveGameBuffer->uiPosition - iposition1, isizePosition);
     } else
       savedHavokData.SaveGame(apSaveGameBuffer);
   }

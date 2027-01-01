@@ -247,9 +247,9 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController) co
     {
         CombatHandlePtr<Actor> spattacker(apCombatController->GetAttacker());
         const MagicSystem::CastingSource esource = spattacker->GetMagicCastingSource(spMagicItem->QEquipSlot());
-        const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(pMagic, esource);
-        if (pResource)
-            bCanPay = spMagicItem->QCost() < spattacker->kActorValues.GetActorValue(*pResource);
+        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(pMagic, esource);
+        if (presource)
+            bCanPay = spMagicItem->QCost() < spattacker->kActorValues.GetActorValue(*presource);
     }
     return bCanPay;
 }
@@ -621,7 +621,7 @@ public:
 bool CombatMagicCasterSummon::CheckShouldEquip(const CombatController* apCombatController,
     const CombatInventoryItemMagic* apMagicItem)
 {
-    bool bEquip = false;
+    bool bresult = false;
     if (!apCombatController->IsFleeing() && apCombatController->pCombatBlackboard->GetValue(MagicSummonRestrictionTimerKey).IsExpired()
         && CheckCost(apCombatController, apMagicItem))
     {
@@ -630,12 +630,12 @@ bool CombatMagicCasterSummon::CheckShouldEquip(const CombatController* apCombatC
             && CheckTargetValid(apCombatController, spattacker.pObject, apMagicItem))
         {
             if (apMagicItem->fDuration > fCombatMagicDefaultLongDuration.uValue.f)
-                bEquip = apCombatController->pCombatState->bTargetDetected;
+                bresult = apCombatController->pCombatState->bTargetDetected;
             else
-                bEquip = apCombatController->pCombatState->CheckTargetEngaged();
+                bresult = apCombatController->pCombatState->CheckTargetEngaged();
         }
     }
-    return bEquip;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterSummon_CheckShouldEquip
 
@@ -978,7 +978,7 @@ public:
 // src: PC_PDB_2019 0x141056ac0
 bool CombatMagicCasterSummon::CheckStartCast(const CombatController* apCombatController)
 {
-    bool startCast = false;
+    bool bresult = false;
     if (apCombatController->pCombatBlackboard->GetValue(MagicSummonRestrictionTimerKey).IsExpired())
     {
         CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(
@@ -987,12 +987,12 @@ bool CombatMagicCasterSummon::CheckStartCast(const CombatController* apCombatCon
             && CheckTargetValid(apCombatController, spattacker.pObject, spMagicItem))
         {
             if (spMagicItem->fDuration > fCombatMagicDefaultLongDuration.uValue.f)
-                startCast = apCombatController->pCombatState->bTargetDetected;
+                bresult = apCombatController->pCombatState->bTargetDetected;
             else
-                startCast = apCombatController->pCombatState->CheckTargetEngaged();
+                bresult = apCombatController->pCombatState->CheckTargetEngaged();
         }
     }
-    return startCast;
+    return bresult;
 }
 }   // namespace ns_CombatMagicCasterSummon_CheckStartCast
 

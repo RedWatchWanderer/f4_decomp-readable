@@ -237,9 +237,9 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* apIdle) {
         LoadedIdleArray.Add(apIdle);
         uint32_t uiparent = (uint32_t)(uintptr_t)apIdle->pParentIdle;
         TESForm::AddCompileIndex(uiparent, apIdle->GetFile(-1));
-        TESForm* pParent = TESForm::GetFormByNumericID(uiparent);
-        if (pParent && pParent->GetFormType() == AACT_ID) {
-            AddIdleForAction(apIdle, static_cast<BGSAction*>(pParent),
+        TESForm* pform = TESForm::GetFormByNumericID(uiparent);
+        if (pform && pform->GetFormType() == AACT_ID) {
+            AddIdleForAction(apIdle, static_cast<BGSAction*>(pform),
                              AddIdleAnimRoot(apIdle->BehaviorGraphName.QString()));
             apIdle->pParentIdle = nullptr;
         }
@@ -1122,7 +1122,7 @@ bool TESIdleForm_CheckIdleEvent(Match* match);
 
 Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(TESIdleManager* source, Form* apActionRef, TESObjectREFR* apTargetRef, const BGSAction* apAction)
 {
-    Match* result = 0;
+    Match* pretidle = 0;
     if (apAction == 0)
         apAction = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->owner;
     if (apActionRef != 0 && apAction != 0) {
@@ -1157,18 +1157,18 @@ Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(TESIdleManager* source, Form* 
         if (reference)
             referenceData = Actor_GetReplayDelayArray(reference);
 
-        for (uint32_t i = 0; i < animRootA.size && !result; ++i) {
-            void* item = animRootA.entries[i];
+        for (uint32_t ui = 0; ui < animRootA.size && !pretidle; ++ui) {
+            void* item = animRootA.entries[ui];
             if (item) {
                 uint32_t key = apAction->uiIndex;
                 Entry* entry = NiFormArray_GetFormAt(item, key);
                 if (entry && !((uint8_t)(entry->iFormFlags >> 5) & 1)) {
                     QueryContext paramdata;
                     ConditionCheckParams_ctor_TESForm(&paramdata, apActionRef, apTargetRef, 0);
-                    result = TESIdleForm_GetIdleToPlay(entry, &paramdata, referenceData);
-                    if (result && !(result->flags & 2)) {
-                        if (!TESIdleForm_CheckIdleEvent(result))
-                            result = 0;
+                    pretidle = TESIdleForm_GetIdleToPlay(entry, &paramdata, referenceData);
+                    if (pretidle && !(pretidle->flags & 2)) {
+                        if (!TESIdleForm_CheckIdleEvent(pretidle))
+                            pretidle = 0;
                     }
                 }
             }
@@ -1180,7 +1180,7 @@ Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(TESIdleManager* source, Form* 
         }
         BSTArrayBase_dtor(&animRootA.size);
     }
-    return result;
+    return pretidle;
 }
 }   // namespace ns_TESIdleManager_GetIdleToPlay_TESObjectREFR
 
@@ -1198,9 +1198,9 @@ bool TESIdleManager_CollectIdles(TESIdleManager* manager, void* actor, void* act
 bool TESIdleManager::CollectIdles(BGSActionData& arActionData, IdleArray& arIdleArray)
 {
     TESIdleManager_pCurrentActionData = &arActionData;
-    bool result = TESIdleManager_CollectIdles(this, arActionData.spRef, arActionData.spTargetRef, arActionData.pAction, arIdleArray);
+    bool bresult = TESIdleManager_CollectIdles(this, arActionData.spRef, arActionData.spTargetRef, arActionData.pAction, arIdleArray);
     TESIdleManager_pCurrentActionData = 0;
-    return result;
+    return bresult;
 }
 }   // namespace ns_TESIdleManager_CollectIdles_BGSActionData
 
@@ -2046,10 +2046,10 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 
 // @f4 0x1405ac590  bscore/bstarrayalg.h:197
 int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -2166,9 +2166,9 @@ void TESIdleForm::TESIdleForm_ForEachIdle_lambda_75c70356(void* arFunc)
                 done = true;
             else
             {
-                TESIdleForm* child = pChildIdles->m_pBase[uiindex];
-                if (child)
-                    child->TESIdleForm_ForEachIdle_lambda_75c70356(arFunc);
+                TESIdleForm* pchild = pChildIdles->m_pBase[uiindex];
+                if (pchild)
+                    pchild->TESIdleForm_ForEachIdle_lambda_75c70356(arFunc);
                 ++uiindex;
             }
         }
@@ -2210,9 +2210,9 @@ void TESIdleForm::TESIdleForm_ForEachIdle_ObjectEventFinder(void* arFunc)
                 done = true;
             else
             {
-                TESIdleForm* child = pChildIdles->m_pBase[uiindex];
-                if (child)
-                    child->TESIdleForm_ForEachIdle_ObjectEventFinder(arFunc);
+                TESIdleForm* pchild = pChildIdles->m_pBase[uiindex];
+                if (pchild)
+                    pchild->TESIdleForm_ForEachIdle_ObjectEventFinder(arFunc);
                 ++uiindex;
             }
         }
@@ -2280,10 +2280,10 @@ public:
 bool TESCondition::TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck(ConditionCheckParams& aParamData,
     const ConditionItemIsTrueForActivateObjectCheck& arIsTrueFunc) const
 {
-    TESConditionItem* pItem = pHead;
+    TESConditionItem* pitem = pHead;
     bool bretval = true;
     aParamData.bOutDispFailure = false;
-    if (pItem)
+    if (pitem)
     {
         ScriptScopeData scopeData(aParamData);
         bool bblockval = false;
@@ -2292,8 +2292,8 @@ bool TESCondition::TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
         {
             if (!bInOr)
             {
-                bblockval = arIsTrueFunc(*pItem, aParamData);
-                if ((pItem->Data_iFlags & 1) != 0)
+                bblockval = arIsTrueFunc(*pitem, aParamData);
+                if ((pitem->Data_iFlags & 1) != 0)
                 {
                     bInOr = true;
                 }
@@ -2306,15 +2306,15 @@ bool TESCondition::TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
             {
                 if (!bblockval)
                 {
-                    bblockval = arIsTrueFunc(*pItem, aParamData);
+                    bblockval = arIsTrueFunc(*pitem, aParamData);
                 }
-                if ((pItem->Data_iFlags & 1) == 0)
+                if ((pitem->Data_iFlags & 1) == 0)
                 {
                     bInOr = false;
                     bretval &= bblockval;
                 }
             }
-        } while ((bInOr | bretval) && (pItem = pItem->pNext) != 0);
+        } while ((bInOr | bretval) && (pitem = pitem->pNext) != 0);
         if (bInOr)
         {
             bretval &= bblockval;
@@ -3230,14 +3230,14 @@ struct ScrapArray {
 uint32_t BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add
 
@@ -3252,15 +3252,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add
 

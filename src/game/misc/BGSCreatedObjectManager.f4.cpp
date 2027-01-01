@@ -178,8 +178,8 @@ void CreatedObjectManager::IncrementRef(TESForm* apAlchItem) {
         return;
     }
     BSAutoLock<BSSpinLock> guard(DataLock);
-    TableWrapper* wrapper = apAlchItem->IsPoison() ? &m_tableB : &m_tableA;
-    BSTScatterTableKernel<CreatedMagicItemTraits>* table = &wrapper->m_base;
+    TableWrapper* pmagicItems = apAlchItem->IsPoison() ? &m_tableB : &m_tableA;
+    BSTScatterTableKernel<CreatedMagicItemTraits>* table = &pmagicItems->m_base;
     CreatedMagicItemEntry* found;
     if (table->FindEntry(apAlchItem->iFormID, found)) {
         BGSCreatedObjectManager::CreatedMagicItemData createdData = found->Value;
@@ -304,8 +304,8 @@ void BGSCreatedObjectManager::DecrementRef(AlchemyItem *apAlchItem) {
   if (!apAlchItem)
     return;
   BSAutoLock<BSSpinLock> lock(DataLock);
-  MapTable *table = apAlchItem->IsPoison() ? &Poisons : &Potions;
-  MapKernel *kernel = &table->kernel;
+  MapTable *pmagicItems = apAlchItem->IsPoison() ? &Poisons : &Potions;
+  MapKernel *kernel = &pmagicItems->kernel;
   CreatedMagicItemData createdData;
   if (Find(kernel, apAlchItem->iFormID, createdData)) {
     MagicItem *item = createdData.pCreatedItem;

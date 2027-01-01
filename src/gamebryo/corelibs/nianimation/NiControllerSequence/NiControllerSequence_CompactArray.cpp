@@ -132,9 +132,9 @@ void NiControllerSequence::CompactArray()
                 removeIdxSet.Add(ui);
         }
     }
-    unsigned int uiNewSize = m_uiArraySize - removeIdxSet.GetSize();
-    InterpArrayItem* pkNewInterpArray = new InterpArrayItem[uiNewSize];
-    IDTag* pkNewIDTagArray = new IDTag[uiNewSize];
+    unsigned int uinewSize = m_uiArraySize - removeIdxSet.GetSize();
+    InterpArrayItem* pkNewInterpArray = new InterpArrayItem[uinewSize];
+    IDTag* pkNewIDTagArray = new IDTag[uinewSize];
     unsigned int uj = 0;
     unsigned int uiNew = 0;
     for (; uj < m_uiArraySize; uj++) {
@@ -146,7 +146,7 @@ void NiControllerSequence::CompactArray()
     }
     delete[] m_pkInterpArray;
     delete[] m_pkIDTagArray;
-    m_uiArraySize = uiNewSize;
+    m_uiArraySize = uinewSize;
     m_pkInterpArray = pkNewInterpArray;
     m_pkIDTagArray = pkNewIDTagArray;
 }

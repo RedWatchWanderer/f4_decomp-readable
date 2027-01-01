@@ -345,10 +345,10 @@ void CombatProblematicTargets::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
     // Q14: the count is read behind a test of the array's address; reading Targets.GetSize() directly compiles
     // to different code (no test, other saved registers).
     const BSTArray<Target>* pTargets = &Targets;
-    uint32_t uiCount = pTargets ? Targets.GetSize() : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
+    uint32_t saveGameArrayCount = pTargets ? Targets.GetSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
     // Save each target as the form ID of the reference its handle refers to, then the time it was stamped.
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         // Q14: the element is bound to a reference first; handing Targets[i].hTarget straight to the lookup
         // compiles to different code (other saved registers and a longer loop body).
         const Target& rTarget = (*pTargets)[i];
@@ -978,8 +978,8 @@ float CombatBehaviorContextChargingMovement::CalcSideswipeChance() const
     float fChance = 0.0f;
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController::GetCurrentCombatController()->GetAttacker());
     if (spattacker && !(AllowSideswipe.GetTimeUntil() > 0.0f) && QCanSideswipe()) {
-        const float fFirst = CombatAIFormulas_CalcFlipThrowProbability(spattacker);
-        const float fRemaining = 1.0f - (CombatAIFormulas_CalcSprintChargeProbability(spattacker) + fFirst);
+        const float fflipThrowProb = CombatAIFormulas_CalcFlipThrowProbability(spattacker);
+        const float fRemaining = 1.0f - (CombatAIFormulas_CalcSprintChargeProbability(spattacker) + fflipThrowProb);
         fChance = CombatAIFormulas_CalcSideswipeProbability(spattacker) / fRemaining;
     }
     return fChance;
@@ -4997,13 +4997,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
     (void)functor;
     bool inserted = false;
     if (entries) {
-        ScatterEntry* slot = &entries[(uiSize - 1) & hash];
-        if (!slot->pNext) {
-            new (slot) ScatterEntry(key, val, pTerminator);
+        ScatterEntry* phead = &entries[(uiSize - 1) & hash];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(key, val, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            ScatterEntry* cur = slot;
+            ScatterEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->Key == key) {
@@ -5019,19 +5019,19 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                 ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->Key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
                     ScatterEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) ScatterEntry(key, val, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        new (spare) ScatterEntry(key, val, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
+                        memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->pNext = spare;
-                        new (slot) ScatterEntry(key, val, pTerminator);
+                        new (phead) ScatterEntry(key, val, pTerminator);
                     }
                     inserted = true;
                 } else {
@@ -6065,15 +6065,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyCharge
 
@@ -6152,15 +6152,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyWithdraw
 

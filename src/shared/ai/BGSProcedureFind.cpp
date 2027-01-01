@@ -224,9 +224,9 @@ public:
 void BGSProcedureFind::InitActorLocation(BGSProcessContext* arContext)
 {
     Result* rexecState = arContext->rExecState;
-    bool empty = rexecState->target == 0;
+    bool bfirstTimeThrough = rexecState->target == 0;
     InitExecState(arContext);
-    if (empty && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0 && !arContext->rParams->bPackageDone)
+    if (bfirstTimeThrough && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0 && !arContext->rParams->bPackageDone)
     {
         rexecState->found = 1;
         Process(arContext);
@@ -1315,14 +1315,14 @@ struct Visitor {
 uint32_t TESContainer_ForEachContainerObject_lambda_c4051fff(TESContainer* array, Wrapper* arFunc)
 {
     Visitor visitor = { arFunc };
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     uint32_t i = 0;
     for (; i < array->uiNumContainerObjects; ++i) {
-        result = visitor(array->pContainerObjectsA[i]);
-        if (result != 1u)
+        eresult = visitor(array->pContainerObjectsA[i]);
+        if (eresult != 1u)
             i = array->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_c4051fff
 

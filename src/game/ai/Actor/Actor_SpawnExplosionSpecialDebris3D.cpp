@@ -423,7 +423,7 @@ namespace BSModelDB
 // src: PC_PDB_2019 0x140d9d0d0
 void Actor::SpawnExplosionSpecialDebris3D(BGSBodyPartDefs::LIMB_ENUM aeLimbIndex, NiAVObject* apOldLimb, NiPointer<NiNode>& arOutNodePtr)
 {
-    NiNode* pCloneNode = 0;
+    NiNode* presult = 0;
     BGSBodyPartData* pBodyPartData = 0;
     if (BGSBodyPartData_pPlayerBodyPartData && this == TESObjectREFR::pPlayerRefr)
         pBodyPartData = BGSBodyPartData_pPlayerBodyPartData;
@@ -437,26 +437,26 @@ void Actor::SpawnExplosionSpecialDebris3D(BGSBodyPartDefs::LIMB_ENUM aeLimbIndex
     }
     if (pBodyPartData && apOldLimb)
     {
-        BGSBodyPart* pBodyPart = pBodyPartData->GetBodyPart(aeLimbIndex);
-        if (pBodyPart && pBodyPart->ExplosionSpecialDebris.cModel.QLength())
+        BGSBodyPart* pbodyPart = pBodyPartData->GetBodyPart(aeLimbIndex);
+        if (pbodyPart && pbodyPart->ExplosionSpecialDebris.cModel.QLength())
         {
             NiPointer<NiNode> sp3d;
-            if (BSModelDB::Demand(pBodyPart->ExplosionSpecialDebris.GetModel(), sp3d, BSModelDB::DBTraits::ArgsType()) == BSResource::EC_NONE && sp3d)
+            if (BSModelDB::Demand(pbodyPart->ExplosionSpecialDebris.GetModel(), sp3d, BSModelDB::DBTraits::ArgsType()) == BSResource::EC_NONE && sp3d)
             {
                 BSCloningProcess cloneProcess(1.0f);
-                pCloneNode = static_cast<NiNode*>(sp3d->Clone(cloneProcess));
+                presult = static_cast<NiNode*>(sp3d->Clone(cloneProcess));
                 NiTransform rotMult;
                 rotMult.m_fScale = 1.0f;
                 Get3D()->m_kWorld.InvertNonUniform(rotMult);
                 NiTransform rot;
                 rot = rotMult * apOldLimb->m_kWorld;
-                pCloneNode->m_kLocal.m_Translate = rot.m_Translate;
-                pCloneNode->m_kLocal.m_Rotate = rot.m_Rotate;
-                pCloneNode->m_kLocal.m_fScale = fabsf(pBodyPart->Data.fExplosionSpecialDebrisScale);
-                pCloneNode->AddExtraData(new BSDismembermentLimbExtraData(aeLimbIndex, BSDismembermentLimbExtraData::GEOMETRY_TYPE_LIMB));
-                BGSModelMaterialSwap::SwapMaterials(pCloneNode, 0, spExtraList.pPtr->GetMaterialSwap(), spExtraList.pPtr->GetInstanceData(), 0);
+                presult->m_kLocal.m_Translate = rot.m_Translate;
+                presult->m_kLocal.m_Rotate = rot.m_Rotate;
+                presult->m_kLocal.m_fScale = fabsf(pbodyPart->Data.fExplosionSpecialDebrisScale);
+                presult->AddExtraData(new BSDismembermentLimbExtraData(aeLimbIndex, BSDismembermentLimbExtraData::GEOMETRY_TYPE_LIMB));
+                BGSModelMaterialSwap::SwapMaterials(presult, 0, spExtraList.pPtr->GetMaterialSwap(), spExtraList.pPtr->GetInstanceData(), 0);
             }
         }
     }
-    arOutNodePtr = pCloneNode;
+    arOutNodePtr = presult;
 }

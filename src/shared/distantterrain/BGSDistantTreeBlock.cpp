@@ -922,27 +922,27 @@ void BGSDistantTreeBlock::UpdateTreeVisibility()
 {
     for (uint32_t uigroup = 0; uigroup < TreeGroups_iSize; ++uigroup) {
         BGSDistantTreeBlock_TreeGroup* group = TreeGroups_pBuffer[uigroup];
-        for (uint32_t j = 0; j < group->Instances_iSize; ++j) {
-            BGSDistantTreeBlock_InstanceData* slot = &group->Instances_pBuffer[j];
-            TESObjectREFR* base = NULL;
-            for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileCount && !base; ++i) {
-                TESForm* form = TESForm_GetFormByNumericID((slot->id & 0xFFFFFF) | (i << 24));
-                base = form ? form->IsReference() : NULL;
+        for (uint32_t uiinst = 0; uiinst < group->Instances_iSize; ++uiinst) {
+            BGSDistantTreeBlock_InstanceData* inst = &group->Instances_pBuffer[uiinst];
+            TESObjectREFR* pref = NULL;
+            for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileCount && !pref; ++i) {
+                TESForm* pform = TESForm_GetFormByNumericID((inst->id & 0xFFFFFF) | (i << 24));
+                pref = pform ? pform->IsReference() : NULL;
             }
-            const uint8_t old = slot->bHidden;
+            const uint8_t bhidden = inst->bHidden;
             bool flag = false;
-            if (base) {
-                if (base->GetPart() && !B09C0Bit(base->GetPart()->flags, 0)) {
-                    if (base->pParentCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
+            if (pref) {
+                if (pref->GetPart() && !B09C0Bit(pref->GetPart()->flags, 0)) {
+                    if (pref->pParentCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                         flag = true;
                     }
                 }
-                if (B09C0Bit(base->iFormFlags, 11) || B09C0Bit(base->iFormFlags, 5)) {
+                if (B09C0Bit(pref->iFormFlags, 11) || B09C0Bit(pref->iFormFlags, 5)) {
                     flag = true;
                 }
             }
-            if (static_cast<uint8_t>(flag) != old) {
-                slot->bHidden = flag;
+            if (static_cast<uint8_t>(flag) != bhidden) {
+                inst->bHidden = flag;
                 group->bShaderPropertyUpToDate = 0;
             }
             if (flag) {
@@ -963,10 +963,10 @@ struct BGSDistantTreeBlock {
 
 extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, bool abCull)
 {
-    uint32_t i = 0;
+    uint32_t uigroup = 0;
     if (self->TreeGroups_iSize > 0) {
         do {
-            void* item = self->TreeGroups_pBuffer[i];
+            void* item = self->TreeGroups_pBuffer[uigroup];
             void* obj = *reinterpret_cast<void**>(item);
             if (obj != nullptr) {
                 void** vtbl = *reinterpret_cast<void***>(obj);
@@ -974,8 +974,8 @@ extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, bool ab
                 Fn fn = reinterpret_cast<Fn>(vtbl[0x2d]);
                 fn(obj, abCull);
             }
-            ++i;
-        } while (i < self->TreeGroups_iSize);
+            ++uigroup;
+        } while (uigroup < self->TreeGroups_iSize);
     }
 }
 }   // namespace ns_BGSDistantTreeBlock_CullTrees
@@ -1049,52 +1049,52 @@ struct TreeType {
 };
 
 void BGSDistantTreeBlock_AllocateStaticDataForTreeType(TreeType *aType) {
-  NiPoint3 *positions;
-  NiPoint2 *uv;
-  unsigned short *indices;
+  NiPoint3 *pvertices;
+  NiPoint2 *ptexcoords;
+  unsigned short *pindices;
   MemoryContext context(83);
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
   ScrapHeap *heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-  positions = static_cast<NiPoint3 *>(heap->Allocate(8 * sizeof(NiPoint3), 8));
-  uv = static_cast<NiPoint2 *>(heap->Allocate(8 * sizeof(NiPoint2), 8));
-  indices = static_cast<unsigned short *>(
+  pvertices = static_cast<NiPoint3 *>(heap->Allocate(8 * sizeof(NiPoint3), 8));
+  ptexcoords = static_cast<NiPoint2 *>(heap->Allocate(8 * sizeof(NiPoint2), 8));
+  pindices = static_cast<unsigned short *>(
       heap->Allocate(12 * sizeof(unsigned short), 8));
-  float half = aType->fWidth * .5f, height = aType->fHeight;
-  float left = aType->left, top = aType->top, right = aType->right,
-        bottom = aType->bottom;
-  positions[0] = NiPoint3(-half, 0, height);
-  uv[0].set(left, top);
-  positions[1] = NiPoint3(half, 0, height);
-  uv[1].set(right, top);
-  positions[2] = NiPoint3(-half, 0, 0);
-  uv[2].set(left, bottom);
-  positions[3] = NiPoint3(half, 0, 0);
-  uv[3].set(right, bottom);
-  positions[4] = NiPoint3(0, -half, height);
-  uv[4].set(left, top);
-  positions[5] = NiPoint3(0, half, height);
-  uv[5].set(right, top);
-  positions[6] = NiPoint3(0, -half, 0);
-  uv[6].set(left, bottom);
-  positions[7] = NiPoint3(0, half, 0);
-  uv[7].set(right, bottom);
+  float fhalfBaseWidth = aType->fWidth * .5f, fbaseHeight = aType->fHeight;
+  float u0 = aType->left, v0 = aType->top, u1 = aType->right,
+        v1 = aType->bottom;
+  pvertices[0] = NiPoint3(-fhalfBaseWidth, 0, fbaseHeight);
+  ptexcoords[0].set(u0, v0);
+  pvertices[1] = NiPoint3(fhalfBaseWidth, 0, fbaseHeight);
+  ptexcoords[1].set(u1, v0);
+  pvertices[2] = NiPoint3(-fhalfBaseWidth, 0, 0);
+  ptexcoords[2].set(u0, v1);
+  pvertices[3] = NiPoint3(fhalfBaseWidth, 0, 0);
+  ptexcoords[3].set(u1, v1);
+  pvertices[4] = NiPoint3(0, -fhalfBaseWidth, fbaseHeight);
+  ptexcoords[4].set(u0, v0);
+  pvertices[5] = NiPoint3(0, fhalfBaseWidth, fbaseHeight);
+  ptexcoords[5].set(u1, v0);
+  pvertices[6] = NiPoint3(0, -fhalfBaseWidth, 0);
+  ptexcoords[6].set(u0, v1);
+  pvertices[7] = NiPoint3(0, fhalfBaseWidth, 0);
+  ptexcoords[7].set(u1, v1);
   unsigned short base = 0;
   for (unsigned i = 0; i < 2; ++i) {
-    indices[i * 6] = base;
-    indices[i * 6 + 1] = base + 1;
-    indices[i * 6 + 2] = base + 2;
-    indices[i * 6 + 3] = base + 1;
-    indices[i * 6 + 4] = base + 3;
-    indices[i * 6 + 5] = base + 2;
+    pindices[i * 6] = base;
+    pindices[i * 6 + 1] = base + 1;
+    pindices[i * 6 + 2] = base + 2;
+    pindices[i * 6 + 3] = base + 1;
+    pindices[i * 6 + 4] = base + 3;
+    pindices[i * 6 + 5] = base + 2;
     base += 4;
   }
-  BSTriShape *mesh = BSGraphics_Utility_CreateTriShape(4, indices, 8, positions, uv, 0, 0, 0, 0, 0, 0,
+  BSTriShape *mesh = BSGraphics_Utility_CreateTriShape(4, pindices, 8, pvertices, ptexcoords, 0, 0, 0, 0, 0, 0,
                                  0, 0, 0, 0, false);
   aType->spTreeModel = mesh;
-  heap->Deallocate(indices);
-  heap->Deallocate(uv);
-  heap->Deallocate(positions);
+  heap->Deallocate(pindices);
+  heap->Deallocate(ptexcoords);
+  heap->Deallocate(pvertices);
   context.restore();
 }
 }   // namespace ns_BGSDistantTreeBlock_AllocateStaticDataForTreeType
@@ -1346,10 +1346,10 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
     SpinWait kWait = { 0 };
     do {
         LockRead(kWait);
-        DistantTreeEntry** ppEntry = BSResource_REntryCache_Search_BGSDistantTreeBlock(this, arID, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
+        DistantTreeEntry** ppresult = BSResource_REntryCache_Search_BGSDistantTreeBlock(this, arID, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
         uint32_t uiTombstone = 0;
-        if (ppEntry) {
-            DistantTreeEntry* pExisting = *ppEntry;
+        if (ppresult) {
+            DistantTreeEntry* pExisting = *ppresult;
             uiTombstone = pExisting == &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock;
             if (!uiTombstone && pExisting) {
                 pExisting->IncRef();
@@ -1365,7 +1365,7 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
                         BSResource_REntryCache_RemoveTombstones_BGSDistantTreeBlock(this);
                         InsertEntry(ppTable, TableSize, pEntry);
                     } else {
-                        *ppEntry = pEntry;
+                        *ppresult = pEntry;
                         TombstoneCount -= uiTombstone;
                     }
                     ++Active;
@@ -1379,8 +1379,8 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
             const uint32_t uiNewSize = TableSize << 1;
             DistantTreeEntry** ppNewTable = static_cast<DistantTreeEntry**>(BSResource_DAP_Allocate(uiNewSize * sizeof(DistantTreeEntry*)));
             memset(ppNewTable, 0, uiNewSize * sizeof(DistantTreeEntry*));
-            for (uint32_t i = 0; i < TableSize; ++i) {
-                DistantTreeEntry* pOld = ppTable[i];
+            for (uint32_t ui = 0; ui < TableSize; ++ui) {
+                DistantTreeEntry* pOld = ppTable[ui];
                 if (pOld && pOld != &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock)
                     InsertEntry(ppNewTable, uiNewSize, pOld);
             }
@@ -1638,11 +1638,11 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 
         TEntry** ppSlot = Search(arID, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
         if (ppSlot) {
-            TEntry* pFound = *ppSlot;
-            uint32_t isTombstone = (pFound == &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
-            if (!isTombstone && pFound) {
-                pFound->Ctrl.Increment();
-                pResult = pFound;
+            TEntry* pentry = *ppSlot;
+            uint32_t isTombstone = (pentry == &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
+            if (!isTombstone && pentry) {
+                pentry->Ctrl.Increment();
+                pResult = pentry;
                 Ctrl.DecrementRelease();
                 continue;
             }
@@ -1681,8 +1681,8 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
             uint32_t newSize = TableSize << 1;
             TEntry** ppNewTable = static_cast<TEntry**>(BSResource::DAP::Allocate(newSize * 8));
             memset(ppNewTable, 0, static_cast<size_t>(newSize) * 8);
-            for (uint32_t i = 0; i < TableSize; ++i) {
-                TEntry* pOld = ppTable[i];
+            for (uint32_t ui = 0; ui < TableSize; ++ui) {
+                TEntry* pOld = ppTable[ui];
                 if (pOld && pOld != &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock) {
                     InsertFresh(ppNewTable, newSize, pOld);
                 }
@@ -1797,16 +1797,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_InstanceData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1837,16 +1837,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TreeGroup(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -2210,10 +2210,10 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSDistantTreeBlock_BGSBttDB_1024_R
 
 // @f4 0x1407b2680  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* uncle = node->m_right;
-    if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
+    RbNode* puncle = node->m_right;
+    if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
-        uncle->m_parentColor |= 1;
+        puncle->m_parentColor |= 1;
         RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
         *b = grand;
         if (grand == 0)
@@ -2281,10 +2281,10 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_L
 // @f4 0x1407b27d0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
-    RbNode* uncle = apGrandparent->m_left;
-    if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
+    RbNode* puncle = apGrandparent->m_left;
+    if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
         (*apParent)->m_parentColor |= 1;
-        uncle->m_parentColor |= 1;
+        puncle->m_parentColor |= 1;
         RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
         *apParent = grand;
         if (grand == 0)
@@ -2364,13 +2364,13 @@ struct TaggedTreeNode {
 void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pivot = node->pRight;
+    TaggedTreeNode* pnewRotationRoot = node->pRight;
     TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(node->ParentAndBlack & ~colorMask);
-    TaggedTreeNode* middle = pivot->pLeft;
+    TaggedTreeNode* middle = pnewRotationRoot->pLeft;
 
-    pivot->pLeft = node;
+    pnewRotationRoot->pLeft = node;
     node->ParentAndBlack &= colorMask;
-    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
+    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
     node->pRight = middle;
     if (middle) {
         middle->ParentAndBlack &= colorMask;
@@ -2378,15 +2378,15 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     }
 
     if (!parent) {
-        root = pivot;
+        root = pnewRotationRoot;
     } else if (parent->pLeft == node) {
-        parent->pLeft = pivot;
+        parent->pLeft = pnewRotationRoot;
     } else {
-        parent->pRight = pivot;
+        parent->pRight = pnewRotationRoot;
     }
 
-    pivot->ParentAndBlack &= colorMask;
-    pivot->ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
+    pnewRotationRoot->ParentAndBlack &= colorMask;
+    pnewRotationRoot->ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 
 // @f4 0x1407b2990  bscore/bstintrusiverbtree.h:436
@@ -2402,11 +2402,11 @@ struct StreamRequest   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, StreamRequest* apNode) {
-    StreamRequest* pivot = apNode->pLeft;
+    StreamRequest* pnewRotationRoot = apNode->pLeft;
     const uintptr_t oldParentAndColor = apNode->ParentAndBlack;
-    StreamRequest* moved = pivot->pRight;
-    pivot->pRight = apNode;
-    apNode->ParentAndBlack = (apNode->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
+    StreamRequest* moved = pnewRotationRoot->pRight;
+    pnewRotationRoot->pRight = apNode;
+    apNode->ParentAndBlack = (apNode->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
     apNode->pLeft = moved;
     if (moved) {
@@ -2414,7 +2414,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, StreamRequest* apN
         child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    StreamRequest* replacement = pivot;
+    StreamRequest* replacement = pnewRotationRoot;
     StreamRequest* original = apNode;
     if (!parent) {
         *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
@@ -2423,7 +2423,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, StreamRequest* apN
     } else {
         parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot->ParentAndBlack = (pivot->ParentAndBlack & 1) | oldParent;
+    pnewRotationRoot->ParentAndBlack = (pnewRotationRoot->ParentAndBlack & 1) | oldParent;
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSDistantTreeBlock_BGSBttDB_1024_RightLeft
 
@@ -2487,16 +2487,16 @@ bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_NoOpPreviousVa
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -2568,16 +2568,16 @@ bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValue
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -4106,14 +4106,14 @@ struct NodePool
 
 PoolNode* NodePool::Take(PoolNode* apReq, BSResource_EntryDBTraits_CArgs& arArgs)
 {
-    PoolNode* next = apReq->next;
+    PoolNode* presult = apReq->next;
     uint32_t index = (uint32_t)(apReq - Queue);
     BSResource_EntryDBTraits_CArgs& info = infos[index];
     arArgs.UserArgs_pNode = info.UserArgs_pNode;
     arArgs.UserArgs_uiLevel = info.UserArgs_uiLevel;
     BSFixedString_operator_assign(&arArgs.NameText, &info.NameText);
     apReq->next = 0;
-    return next;
+    return presult;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BGSDistantTreeBlock
 
@@ -4279,15 +4279,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add
 
@@ -4368,9 +4368,9 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -4858,9 +4858,9 @@ void BSTObjectArena_Clear_BGSDistantTreeBlock(BSTObjectArena* arena, bool abFree
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -5225,21 +5225,21 @@ struct BSTScatterTableKernel {
 // Finds the entry with the key inside the bucket the hash selects.  src: reasoned name
 BSTScatterTableEntry* HashTable_Find(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t* aKey)
 {
-    BSTScatterTableEntry* result = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable != 0) {
-        BSTScatterTableEntry* entry = &apTable[(table->uiSize - 1) & aHashValue];
-        if (entry != 0 && entry->pNext != 0) {
+        BSTScatterTableEntry* pentry = &apTable[(table->uiSize - 1) & aHashValue];
+        if (pentry != 0 && pentry->pNext != 0) {
             uint32_t key = *aKey;
             do {
-                if (entry->Key == key) {
-                    result = entry;
+                if (pentry->Key == key) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != 0 && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock_2
 
@@ -5581,11 +5581,11 @@ void BSTIntrusiveRBTree<
         }
         if (Traits::RBTNodeAccess::IsRed(par)) {
             for (;;) {
-                Traits::StreamRequest* grandParent = Traits::RBTNodeAccess::GetParent(par);
-                bool done = (par == grandParent->pLeft)
-                    ? ResolveInsertUpwards<LeftRight>(arpTreeRoot, cur, pparent, grandParent)
-                    : ResolveInsertUpwards<RightLeft>(arpTreeRoot, cur, pparent, grandParent);
-                if (done) {
+                Traits::StreamRequest* pgrandparent = Traits::RBTNodeAccess::GetParent(par);
+                bool bdone = (par == pgrandparent->pLeft)
+                    ? ResolveInsertUpwards<LeftRight>(arpTreeRoot, cur, pparent, pgrandparent)
+                    : ResolveInsertUpwards<RightLeft>(arpTreeRoot, cur, pparent, pgrandparent);
+                if (bdone) {
                     break;
                 }
                 par = pparent;
@@ -5829,8 +5829,8 @@ bool ResourceManager::BSResource_EntryDBBase_PopIfSameOrBetter_BGSBttDB(uint32_t
     cargs.Initialize();
 
     ResourceEntry* pentry = Index().BSResource_Streamer_PopRequestIfSameOrBetter_BGSDistantTreeBlock(aPriority, cargs);
-    bool found = pentry ? true : false;
-    if (found)
+    bool bresult = pentry ? true : false;
+    if (bresult)
     {
         if (!BSResource_EntryDBBase_LoadEntryFromQueue_BGSBttDB(pentry, cargs, abSkipIfBusy))
         {
@@ -5843,7 +5843,7 @@ bool ResourceManager::BSResource_EntryDBBase_PopIfSameOrBetter_BGSBttDB(uint32_t
     }
 
     cargs.Release();
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSBttDB
 
@@ -5972,18 +5972,18 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
     BSFixedString_ctor_2(&cargs.str, pTmp);
     BSFixedString_dtor(&tmp);
 
-    uint32_t minPrio = aPriority ? (aPriority - 1) : 0;
-    uint32_t res = 6;
+    uint32_t popPriority = aPriority ? (aPriority - 1) : 0;
+    uint32_t eresult = 6;
     while (!BSResource_Streamer_Request_BGSDistantTreeBlock(kStreamer, apEntry, aPriority, &cargs)) {
-        if (!BSResource_EntryDBBase_PopIfSameOrBetter_BGSBttDB(this, minPrio, true)) {
+        if (!BSResource_EntryDBBase_PopIfSameOrBetter_BGSBttDB(this, popPriority, true)) {
             BSResource_EntryDBBase_LoadEntryFromQueue_BGSBttDB(this, apEntry, &cargs, 0);
-            res = ((apEntry->Ctrl & 0x70000000u) != 0x30000000u) ? 1u : 0u;
+            eresult = ((apEntry->Ctrl & 0x70000000u) != 0x30000000u) ? 1u : 0u;
             break;
         }
     }
 
     BSFixedString_dtor(&cargs.str);
-    return res;
+    return eresult;
 }
 
 } // namespace BSResource
@@ -6033,21 +6033,21 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_InstanceData() {
     uint32_t           oldCapacity = capacity;
     ScatterTableEntry* poldTable  = entries;
-    uint32_t           newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
         MemoryManager::GetSingleton(),
-        static_cast<size_t>(newCapacity) * sizeof(ScatterTableEntry),
+        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
         0,
         false));
-    capacity  = newCapacity;
-    freeCount = newCapacity;
+    capacity  = uinewsize;
+    freeCount = uinewsize;
     entries   = newEntries;
-    lastFree  = newCapacity;
+    lastFree  = uinewsize;
 
     if (newEntries) {
         ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -6114,21 +6114,21 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_TreeGroup() {
     uint32_t           oldCapacity = capacity;
     ScatterTableEntry* poldTable  = entries;
-    uint32_t           newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
         MemoryManager::GetSingleton(),
-        static_cast<size_t>(newCapacity) * sizeof(ScatterTableEntry),
+        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
         0,
         false));
-    capacity  = newCapacity;
-    freeCount = newCapacity;
+    capacity  = uinewsize;
+    freeCount = uinewsize;
     entries   = newEntries;
-    lastFree  = newCapacity;
+    lastFree  = uinewsize;
 
     if (newEntries) {
         ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -6401,15 +6401,15 @@ void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
     BSResource_StreamerTraits_StreamRequest* cx;
     BSResource_StreamerTraits_StreamRequest* cp;
 
-    BSResource_StreamerTraits_StreamRequest* left = node->pLeft;
+    BSResource_StreamerTraits_StreamRequest* pleftChild = node->pLeft;
     BSResource_StreamerTraits_StreamRequest* right = 0;
-    if (left == 0) {
+    if (pleftChild == 0) {
         cx = node->pRight;
         x = cx;
     } else {
         right = node->pRight;
         if (right == 0) {
-            cx = left;
+            cx = pleftChild;
             x = cx;
         } else {
             y = right;
@@ -6437,8 +6437,8 @@ void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
             *rootPtr = cx;
         }
     } else {
-        left->SetParent(y);
-        y->pLeft = left;
+        pleftChild->SetParent(y);
+        y->pLeft = pleftChild;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -6463,9 +6463,9 @@ void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
             *rootPtr = y;
         }
         y->SetParent(nodeParent);
-        bool yBlack = y->IsBlack();
+        bool boldsuccessorBlack = y->IsBlack();
         y->SetBlack(isBlack);
-        isBlack = yBlack;
+        isBlack = boldsuccessorBlack;
     }
 
     if (isBlack) {
@@ -7157,16 +7157,16 @@ static inline bool KeyLess(const BSResource_StreamerTraits_StreamRequest* a, con
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x22488)
 void SpliceListToTree(BSResource_Streamer* owner, BSResource_StreamerTraits_StreamRequest** apHead) {
-    BSResource_StreamerTraits_StreamRequest* node = *apHead;
-    while (node != 0) {
-        BSResource_StreamerTraits_StreamRequest* next = node->pRight;
+    BSResource_StreamerTraits_StreamRequest* preq = *apHead;
+    while (preq != 0) {
+        BSResource_StreamerTraits_StreamRequest* next = preq->pRight;
         NodePtr curMin = owner->pLowest ? NodePtr(owner->pLowest) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock);
-        if (KeyLess(node, curMin.p)) {
-            owner->pLowest = node;
+        if (KeyLess(preq, curMin.p)) {
+            owner->pLowest = preq;
         }
         BSResource_StreamerTraits_StreamRequest* inserted;
-        BSTIntrusiveRBTree_Insert_BGSDistantTreeBlock(&owner->pRoot, node, &inserted);
-        node = next;
+        BSTIntrusiveRBTree_Insert_BGSDistantTreeBlock(&owner->pRoot, preq, &inserted);
+        preq = next;
     }
     *apHead = 0;
 }

@@ -445,7 +445,7 @@ struct BSAnimationGraphManager
 void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* arFunctor)
 {
     ScopedMemoryContext context(0x73);
-    BSAutoLock<BSSpinLock> guard(slUpdateLock);
+    BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
 
     for (uint32_t i = 0; i < graphs.size; ++i) {
         AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[i];

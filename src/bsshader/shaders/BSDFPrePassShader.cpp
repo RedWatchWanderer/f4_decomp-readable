@@ -412,13 +412,13 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     bool usesMergeInstancing =
         (auiCurrentPass & (1u << 28)) && (auiCurrentPass & (1u << 27));
     setIndexBuffer(!usesMergeInstancing);
-    ConstantGroup *pixel = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+    ConstantGroup *ppixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     if (auiCurrentPass & (1u << 15))
       setWriteMode(1);
     else
       setWriteMode(2);
-    unsigned mask = 0x234806a4 | (usesMergeInstancing ? 0u : (1u << 28));
-    if (!(auiCurrentPass & mask) && !ForceZWrites) {
+    unsigned depthwritetechniques = 0x234806a4 | (usesMergeInstancing ? 0u : (1u << 28));
+    if (!(auiCurrentPass & depthwritetechniques) && !ForceZWrites) {
       RendererShadowState &s = currentState();
       if (s.eDepthStencilDepthMode != ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST) {
         s.uiDirty |= 4;
@@ -471,7 +471,7 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     }
     unsigned char slot = BSShader_pCurrentPixelShader->offset[18];
     if (slot != 255) {
-      Vec4 &out = pixel->at(slot);
+      Vec4 &out = ppixelGroup->at(slot);
       out.x = fLODLandSpecPower_uValue_str;
       out.y = fLODLandSpecScale_uValue_str;
       const NiPoint3 &pos = currentState().PosAdjust;
@@ -481,19 +481,19 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     if ((auiCurrentPass & (1u << 16)) && !(auiCurrentPass & (1u << 11)))
       BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 4, BSShaderManager_St_uiPipboyScreenTarget, false);
     if (BSShader_pCurrentVertexShader->offset[21] != 255) {
-      ConstantGroup *material = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
+      ConstantGroup *pmatvertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, ::BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
       unsigned char offset = BSShader_pCurrentVertexShader->offset[21];
-      Vec4 &out = offset != 255 ? material->at(offset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp[0];
+      Vec4 &out = offset != 255 ? pmatvertexGroup->at(offset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp[0];
       out.x = 0;
       out.y = 0;
       out.z = 1;
       out.w = 1;
-      applyGroup(material, 1, true);
+      applyGroup(pmatvertexGroup, 1, true);
       bTextureTransformOff = true;
     }
     if ((auiCurrentPass & (1u << 23)) && !(auiCurrentPass & (1u << 10))) {
       unsigned char offset = BSShader_pCurrentPixelShader->offset[16];
-      Vec4 &out = offset != 255 ? pixel->at(offset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[0];
+      Vec4 &out = offset != 255 ? ppixelGroup->at(offset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[0];
       out.x = fPipboyScreenGlassDepth_uValue_str;
       out.y = fPipboyScreenGlassRefractStrength_uValue_str;
       out.z = BSShaderManager_St_fPipboyScreenDiffuseIntensityWA;
@@ -503,13 +503,13 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
     }
     slot = BSShader_pCurrentPixelShader->offset[6];
     if (slot != 255) {
-      Vec4 &out = pixel->at(slot);
+      Vec4 &out = ppixelGroup->at(slot);
       out.x = BSShaderManager_St->scale;
       out.y = 0;
       out.z = 0;
       out.w = 0;
     }
-    applyGroup(pixel, 0, false);
+    applyGroup(ppixelGroup, 0, false);
   }
   return bok;
 }
@@ -1385,23 +1385,23 @@ void BSGraphics::Renderer::SetDSTextureMode(unsigned int auiStage, BSGraphics::T
 {
     void* tlsContext = BSGraphics_pCurContext;
     BSGraphics::Context* context;
-    BSGraphics::RendererShadowState* shadowState;
+    BSGraphics::RendererShadowState* rshadowState;
     if (tlsContext != nullptr) {
         context = (BSGraphics::Context*)tlsContext;
-        shadowState = &context->ShadowState;
+        rshadowState = &context->ShadowState;
     } else {
         context = (BSGraphics::Context*)BSGraphics_pDefaultContext;
-        shadowState = &context->ShadowState;
+        rshadowState = &context->ShadowState;
     }
 
     unsigned int bit = 1u;
-    if (shadowState->eDSTextureAddressMode[auiStage] != aeAddrMode) {
-        shadowState->eDSTextureAddressMode[auiStage] = aeAddrMode;
-        shadowState->uiDSTextureStateDirty |= bit << auiStage;
+    if (rshadowState->eDSTextureAddressMode[auiStage] != aeAddrMode) {
+        rshadowState->eDSTextureAddressMode[auiStage] = aeAddrMode;
+        rshadowState->uiDSTextureStateDirty |= bit << auiStage;
     }
-    if (shadowState->eDSTextureFilterMode[auiStage] != aeFilterMode) {
-        shadowState->eDSTextureFilterMode[auiStage] = aeFilterMode;
-        shadowState->uiDSTextureStateDirty |= bit << auiStage;
+    if (rshadowState->eDSTextureFilterMode[auiStage] != aeFilterMode) {
+        rshadowState->eDSTextureFilterMode[auiStage] = aeFilterMode;
+        rshadowState->uiDSTextureStateDirty |= bit << auiStage;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_SetDSTextureMode

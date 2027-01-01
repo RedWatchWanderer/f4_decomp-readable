@@ -1245,7 +1245,7 @@ namespace GameScript
 // src: PC_PDB_2019 0x1413431d0
 void GameScript::Profiler::UnregisterScriptForProfile(const BSFixedString& asScriptName)
 {
-    BSAutoLock<BSSpinLock> kLock(kDataLock);
+    BSAutoLock<BSSpinLock> klock(kDataLock);
     const BSFixedString* const& rpName = &asScriptName;
     BSLog* plog;
     if (kWatchedScripts.GetValue(*rpName, plog))
@@ -2223,21 +2223,21 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<T> it = begin();
+    BSTArrayIterator<T> curr = begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 

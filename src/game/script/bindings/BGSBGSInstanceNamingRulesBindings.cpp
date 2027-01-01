@@ -382,9 +382,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(ItemSo
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());

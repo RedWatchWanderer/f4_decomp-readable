@@ -1062,14 +1062,14 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
       bool resetTimer = UpdateTimer.IsForced();
       if (!resetTimer && !spactor->IsMovementAnimationDriven()) {
         const bhkCharacterController *controller = spactor->GetCharController();
-        unsigned material =
+        unsigned ematerialType =
             controller && controller->QSupportMaterial()
                 ? controller->QSupportMaterial()
                 : (controller && controller->QSupportLayer() == L_GROUND
                        ? tes_2->GetLandMaterialType(spactor->Location)
                        : 0);
         BGSMaterialType *pmaterial =
-            material ? BGSMaterialType::GetMaterialFromID(material) : 0;
+            ematerialType ? BGSMaterialType::GetMaterialFromID(ematerialType) : 0;
         resetTimer = pmaterial && pmaterial->QCanTunnel();
       }
       if (resetTimer)

@@ -579,15 +579,15 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
         TESAmmo* pammo = static_cast<TESAmmo*>(pobject);
         if (pammo->keywords.HasKeyword(PowerArmor_GetBatteryKeyword(), 0))
         {
-            char chargeText[0x104] = "\0";
+            char pammoText[0x104] = "\0";
             float fcharge = apStack->spExtra.pPtr->GetHealthPerc();
             if (!(fcharge >= 0.0f))
                 fcharge = 1.0f;
             fcharge *= PowerArmor_fNewBatteryCapacity_uValue_str;
             unsigned int uiMaxCharge = static_cast<unsigned int>(PowerArmor_fNewBatteryCapacity_uValue_str);
-            FormatTextBuffer(chargeText, 0x104, PipboyInventoryData_ItemCardRatioFormatSC.QString(), static_cast<unsigned int>(fcharge), uiMaxCharge);
+            FormatTextBuffer(pammoText, 0x104, PipboyInventoryData_ItemCardRatioFormatSC.QString(), static_cast<unsigned int>(fcharge), uiMaxCharge);
             // Q14: the label is passed as a copy
-            PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(PipboyInventoryData_ItemCardChargeKeySC), BSFixedStringCS(chargeText), itemArray);
+            PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(PipboyInventoryData_ItemCardChargeKeySC), BSFixedStringCS(pammoText), itemArray);
             entry.CreateMember<unsigned int>(PipboyInventoryData_DamageTypeKeySC, 10);
         }
         break;
@@ -636,11 +636,11 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
             entry.AddMember(PipboyInventoryData_DamageTypeKeySC, new PipboyPrimitiveValue<unsigned int>(uiType, &entry));
         }
 
-        void* plegendary = FindEntryInType35Collection(apStack->spExtra.pPtr);
-        if (plegendary)
+        void* plegendaryMod = FindEntryInType35Collection(apStack->spExtra.pPtr);
+        if (plegendaryMod)
         {
             BSString legendaryDesc;
-            static_cast<LegendaryModEntry*>(plegendary)->description.Get(&legendaryDesc, 0);
+            static_cast<LegendaryModEntry*>(plegendaryMod)->description.Get(&legendaryDesc, 0);
             PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(legendaryDesc.QString()), 0, itemArray);
             entry.AddMember(PipboyInventoryData_ShowAsDescriptionKeySC, new PipboyPrimitiveValue<bool>(true, &entry));
         }
@@ -723,11 +723,11 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
             }
         }
 
-        void* plegendary = FindEntryInType35Collection(apStack->spExtra.pPtr);
-        if (plegendary)
+        void* plegendaryMod = FindEntryInType35Collection(apStack->spExtra.pPtr);
+        if (plegendaryMod)
         {
             BSString legendaryDesc;
-            static_cast<LegendaryModEntry*>(plegendary)->description.Get(&legendaryDesc, 0);
+            static_cast<LegendaryModEntry*>(plegendaryMod)->description.Get(&legendaryDesc, 0);
             PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(legendaryDesc.QString()), 0, itemArray);
             entry.AddMember(PipboyInventoryData_ShowAsDescriptionKeySC, new PipboyPrimitiveValue<bool>(true, &entry));
         }

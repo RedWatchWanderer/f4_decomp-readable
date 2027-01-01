@@ -200,24 +200,24 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ScriptUtil::Place
             {
                 NiMatrix3 rotMatrix = p3D->m_kLocal.m_Rotate;
                 NiPoint3 origin = p3D->m_kLocal.m_Translate;  // the translation of the 3d object, adjusted below (the PDB lists no such local)
-                NiPoint3 offset;  // the scaled direction row, adjusted below (the PDB lists no such local)
+                NiPoint3 moveVec;  // the scaled direction row, adjusted below (the PDB lists no such local)
                 if (static_cast<unsigned int>(aiDirection) - 2 <= 1)
                 {
-                    offset.x = rotMatrix.m_pEntry[0].v.x;
-                    offset.y = rotMatrix.m_pEntry[0].v.y;
-                    offset.z = rotMatrix.m_pEntry[0].v.z;
+                    moveVec.x = rotMatrix.m_pEntry[0].v.x;
+                    moveVec.y = rotMatrix.m_pEntry[0].v.y;
+                    moveVec.z = rotMatrix.m_pEntry[0].v.z;
                 }
                 else
                 {
-                    offset.x = rotMatrix.m_pEntry[1].v.x;
-                    offset.y = rotMatrix.m_pEntry[1].v.y;
-                    offset.z = rotMatrix.m_pEntry[1].v.z;
+                    moveVec.x = rotMatrix.m_pEntry[1].v.x;
+                    moveVec.y = rotMatrix.m_pEntry[1].v.y;
+                    moveVec.z = rotMatrix.m_pEntry[1].v.z;
                 }
-                offset *= static_cast<float>(aiDistance);
+                moveVec *= static_cast<float>(aiDistance);
                 if (static_cast<unsigned int>(aiDirection) - 1 <= 1)
-                    origin -= offset;
+                    origin -= moveVec;
                 else
-                    origin += offset;
+                    origin += moveVec;
                 pos.z = origin.z;
                 pos.y = origin.y;
                 pos.x = origin.x;

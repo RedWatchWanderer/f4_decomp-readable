@@ -661,9 +661,9 @@ public:
 
 void BGSSaveLoadReferencesMap::Remove(uint32_t aiWorldSpaceID, uint32_t aiReferenceID, const NiPoint3& arReferenceLocation) {
     LockGuard guard(&Lock);
-    BGSCellNumericIDArrayMap* map;
-    if (WorldspaceReferencesMap.Find(aiWorldSpaceID, map)) {
-        map->RemoveReference(TESWorldSpace::GetKeyForWorldCoord(arReferenceLocation), aiReferenceID);
+    BGSCellNumericIDArrayMap* pcellNumericIDArrayMap;
+    if (WorldspaceReferencesMap.Find(aiWorldSpaceID, pcellNumericIDArrayMap)) {
+        pcellNumericIDArrayMap->RemoveReference(TESWorldSpace::GetKeyForWorldCoord(arReferenceLocation), aiReferenceID);
     }
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_RemoveReference_NiPoint3

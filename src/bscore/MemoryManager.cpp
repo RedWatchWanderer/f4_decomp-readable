@@ -99,10 +99,10 @@ MemoryManager::~MemoryManager()
     }
     if (ppHeaps) {
         while (iNumHeaps > 0) {
-            Store* heap = ppHeaps[iNumHeaps - 1];
+            Store* pheap = ppHeaps[iNumHeaps - 1];
             ppHeaps[iNumHeaps - 1] = 0;
             --iNumHeaps;
-            delete heap;
+            delete pheap;
         }
         Store** heapTable = ppHeaps;
         FreeUnalignedMemory(&MemoryManager::Instance(), heapTable);
@@ -856,9 +856,9 @@ extern __declspec(thread) bool ThreadLocalSettings_bEnableFailedAllocST;
 // src: reasoned; sets the thread-local flag and returns its previous value. Name unknown.
 bool MemoryManager_EnableFailedAlloc(bool value)
 {
-    bool previous = ThreadLocalSettings_bEnableFailedAllocST;
+    bool bresult = ThreadLocalSettings_bEnableFailedAllocST;
     ThreadLocalSettings_bEnableFailedAllocST = value;
-    return previous;
+    return bresult;
 }
 
 // @f4 0x141b0e960  bscore/MemoryManager.cpp:1602
@@ -924,14 +924,14 @@ public:
 
 IMemoryHeap* MemoryManager::GetHeapForPointer(const void* apMem) const
 {
-    IMemoryHeap* pHeap = 0;
-    for (uint16_t i = 0; i < iNumHeaps && !pHeap; ++i)
+    IMemoryHeap* presult = 0;
+    for (uint16_t i = 0; i < iNumHeaps && !presult; ++i)
     {
         IMemoryHeap* pm = ppHeaps[i];
         if (pm->PointerInHeap(apMem))
-            pHeap = pm;
+            presult = pm;
     }
-    return pHeap;
+    return presult;
 }
 }   // namespace ns_MemoryManager_GetHeapForPointer
 
@@ -964,15 +964,15 @@ struct MemoryManager
 
 IMemoryHeap*MemoryManager::GetHeapForPhysicalPointer(void* apMem) const
 {
-    IMemoryHeap* result = 0;
+    IMemoryHeap* pheap = 0;
     for (uint16_t i = 0; i < iNumPhysicalHeaps; ++i)
     {
-        if (result)
+        if (pheap)
             break;
         if (ppPhysicalHeaps[i]->PointerInHeap(apMem))
-            result = ppPhysicalHeaps[i];
+            pheap = ppPhysicalHeaps[i];
     }
-    return result;
+    return pheap;
 }
 }   // namespace ns_MemoryManager_GetHeapForPhysicalPointer
 
@@ -1713,11 +1713,11 @@ struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkMemoryManagement_PMPEventPtrArray::Add(BSTEventSinkMemoryManagement_PMPEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkMemoryManagement_PMPEvent**>(data)[index]) BSTEventSinkMemoryManagement_PMPEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkMemoryManagement_PMPEvent**>(data)[iindex]) BSTEventSinkMemoryManagement_PMPEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_MemoryManagement
 

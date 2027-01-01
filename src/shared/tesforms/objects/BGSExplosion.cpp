@@ -80,13 +80,13 @@ struct BGSExplosionData {
 
 void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* reader) {
     uint32_t uilight = 0;
-    uint32_t formID2 = 0;
+    uint32_t uisound1 = 0;
     uint32_t uisound2 = 0;
     uint32_t uiimpactDataSet = 0;
     uint32_t uiimpactPlacedObject = 0;
     uint32_t uispawnProjectile = 0;
     reader->ReadBytes(&uilight, 4);
-    reader->ReadBytes(&formID2, 4);
+    reader->ReadBytes(&uisound1, 4);
     reader->ReadBytes(&uisound2, 4);
     reader->ReadBytes(&uiimpactDataSet, 4);
     reader->ReadBytes(&uiimpactPlacedObject, 4);
@@ -112,7 +112,7 @@ void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* reader) {
         reader->ReadBytes(&extendedAttributes[4], 4);
     }
     forms[0] = uilight;
-    forms[1] = formID2;
+    forms[1] = uisound1;
     forms[2] = uisound2;
     forms[3] = uiimpactDataSet;
     forms[4] = uiimpactPlacedObject;

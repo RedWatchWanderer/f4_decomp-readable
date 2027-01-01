@@ -358,14 +358,14 @@ bool ActorMover::SetStaticPath(const BSTSmartPointer<BSPathingSolution>& aspPath
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementSetGoal* pPathFollowing = spController->unresolved_vfunc_3(IMovementSetGoal_TypeString);
-        if (pPathFollowing)
+        IMovementSetGoal* psetGoal = spController->unresolved_vfunc_3(IMovementSetGoal_TypeString);
+        if (psetGoal)
         {
             BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->MakeSimpleRequestFromPath(aspPath, aspRequest);
             if (aspRequest)
             {
                 aspRequest->SetActorAvoidanceParametersNoActor();
-                pPathFollowing->unresolved_vfunc_3(aspPath, aspRequest);
+                psetGoal->unresolved_vfunc_3(aspPath, aspRequest);
                 bResult = true;
             }
         }
@@ -480,13 +480,13 @@ bool ActorMover::IsRequestComplete(BSTSmartPointer<BSPathingRequest>& arRequest,
     bool success = true;
     BSTSmartPointer<MovementControllerNPC> controller(pActor->QMovementControllerNPC());
     if (controller.pObject) {
-        IMovementQueryPathingState* pathing = controller.pObject->GetInterface(IMovementQueryPathingState_TypeString);
-        if (pathing) {
+        IMovementQueryPathingState* pqueryPathingState = controller.pObject->GetInterface(IMovementQueryPathingState_TypeString);
+        if (pqueryPathingState) {
             BSTSmartPointer<BSPathingRequest> sprequest;
-            pathing->GetCurrentRequest(sprequest);
+            pqueryPathingState->GetCurrentRequest(sprequest);
             if (sprequest.pObject && arRequest.pObject == sprequest.pObject) {
-                complete = pathing->GetRequestState(sprequest) == 1;
-                success = pathing->GetRequestResult(sprequest) == 1;
+                complete = pqueryPathingState->GetRequestState(sprequest) == 1;
+                success = pqueryPathingState->GetRequestResult(sprequest) == 1;
             } else {
                 complete = false;
                 success = false;
@@ -1113,12 +1113,12 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(BSPointerHandle<TESObjectREFR, 
         if (src.pPtr)
             _InterlockedIncrement(&src.pPtr->refCount);
         if (controller) {
-            IMovementQueryPathFollowing* pinterface = controller->GetInterface(IMovementQueryPathFollowing_TypeString);
-            if (pinterface) {
+            IMovementQueryPathFollowing* pqueryPathFollowing = controller->GetInterface(IMovementQueryPathFollowing_TypeString);
+            if (pqueryPathFollowing) {
                 BSTSmartPointer<MovementMessage> spaction;
                 BSPathingLocation actionLocation;
                 float fignore = 0.0f;
-                if (pinterface->GetNextAction(spaction, fignore, actionLocation) && spaction->GetType() == MovementMessageActivateDoor_GetClassType()) {
+                if (pqueryPathFollowing->GetNextAction(spaction, fignore, actionLocation) && spaction->GetType() == MovementMessageActivateDoor_GetClassType()) {
                     const BSTSmartPointer<PathingDoor>& srcDoor = static_cast<MovementMessageActivateDoor*>(spaction.pPtr)->spDoor;
                     PathingDoor* door = srcDoor.pPtr;
                     if (srcDoor.pPtr)

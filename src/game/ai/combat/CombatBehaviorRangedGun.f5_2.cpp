@@ -257,13 +257,13 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
                 Unpack(_mm_sub_ps(_mm_load_ps(&actor->data.Location.x), _mm_load_ps(&target->data.Location.x)));
             NiPoint3 leftVector;
             NiPoint3_UnitCross(&targetVec, &leftVector, NiPoint3_UNIT_Z);
-            bool direction = CombatController_ChooseBestMovementDirection(pcombatController, leftVector, -leftVector, 0.5f);
-            float width = Actor_GetWidth(actor);
-            for (unsigned n = 0; n < 2; direction = !direction, ++n) {
+            bool bleft = CombatController_ChooseBestMovementDirection(pcombatController, leftVector, -leftVector, 0.5f);
+            float fwidth = Actor_GetWidth(actor);
+            for (unsigned i = 0; i < 2; bleft = !bleft, ++i) {
                 NiPoint3 location = Translate(actor->data.Location,
-                                              leftVector * width * fCombatRangedGunReloadBehindCoverWidthMultMax_uValue_str * (direction ? 1.0f : -1.0f));
-                float fspeed = CombatPath_CalculateSpeed_DIRECTION(actor, 3, direction ? 2 : 3);
-                float fminDistance = fCombatRangedGunReloadBehindCoverWidthMultMin_uValue_str * width;
+                                              leftVector * fwidth * fCombatRangedGunReloadBehindCoverWidthMultMax_uValue_str * (bleft ? 1.0f : -1.0f));
+                float fspeed = CombatPath_CalculateSpeed_DIRECTION(actor, 3, bleft ? 2 : 3);
+                float fminDistance = fCombatRangedGunReloadBehindCoverWidthMultMin_uValue_str * fwidth;
                 if (CombatController_CheckStraightPath(pcombatController, location, fspeed, fminDistance, 5) &&
                     !CombatController_CheckLOS(pcombatController, ActorStance(), location)) {
                     if (CombatBehaviorResource_ForceAcquireResource(spresource, CombatBehaviorController_pCurrentThread)) {

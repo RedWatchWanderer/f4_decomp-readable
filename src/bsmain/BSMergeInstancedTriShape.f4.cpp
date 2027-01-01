@@ -97,19 +97,19 @@ static_assert(sizeof(BSMergeInstancedTriShape) == 432, "layout");
 NiObject* BSMergeInstancedTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    BSMergeInstancedTriShape* clone = new BSMergeInstancedTriShape;
-    BSTriShape::CopyMembers(clone, kCloning);
+    BSMergeInstancedTriShape* pkObject = new BSMergeInstancedTriShape;
+    BSTriShape::CopyMembers(pkObject, kCloning);
     if (pShapeDataBuffer)
     {
         BSGraphics_gRenderer.IncRef(pShapeDataBuffer);
-        clone->pShapeDataBuffer = pShapeDataBuffer;
+        pkObject->pShapeDataBuffer = pShapeDataBuffer;
     }
     if (pLookupTableBuffer)
     {
         BSGraphics_gRenderer.IncRef(pLookupTableBuffer);
-        clone->pLookupTableBuffer = pLookupTableBuffer;
+        pkObject->pLookupTableBuffer = pLookupTableBuffer;
     }
-    return clone;
+    return pkObject;
 }
 }   // namespace ns_BSMergeInstancedTriShape_CreateClone
 

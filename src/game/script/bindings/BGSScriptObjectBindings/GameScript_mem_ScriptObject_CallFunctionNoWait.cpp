@@ -318,7 +318,7 @@ namespace BSScript
 // src: PC_PDB_2019 0x1413d69d0
 void GameScript_mem_ScriptObject_CallFunctionNoWait(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, const BSFixedString& arg1, BSScript::ArrayWrapper<BSScript::Variable> arg2) throw()
 {
-    bool bDispatched = apVM->DispatchMethodCall(BSTSmartPointer<BSScript::Object>(apSelf), arg1, CallFunctionArgsLambda(arg2, apVM), BSTSmartPointer<BSScript::IStackCallbackFunctor>());
-    if (!bDispatched)
+    bool success = apVM->DispatchMethodCall(BSTSmartPointer<BSScript::Object>(apSelf), arg1, CallFunctionArgsLambda(arg2, apVM), BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+    if (!success)
         apVM->PostCachedErrorToLogger(BSScript::Internal::CallFunctionErrorMessage(CallFunctionErrorLambda(apSelf, arg1)), auiStackID, BSScript::ErrorLogger::kError);
 }

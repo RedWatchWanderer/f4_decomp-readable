@@ -657,15 +657,15 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
                 ftargetDistance = arData.AttackerWorldLocation.GetModifiedDistance(targetWorldLoc, NiPoint3(1.0f, 1.0f, fCombatTargetSelectorDistanceHeightMult.uValue.f));
             }
 
-            bool bClose = (ftargetDistance < fCombatTargetSelectorTargetCloseDistance.uValue.f);
+            bool btargetClose = (ftargetDistance < fCombatTargetSelectorTargetCloseDistance.uValue.f);
             fScore += CombatAIFormulas::Interpolate(ftargetDistance, 0.0f, arData.fOptimalRange, fCombatTargetSelectorDistanceMax.uValue.f,
                 fCombatTargetSelectorScoreDistanceMin.uValue.f, fCombatTargetSelectorScoreDistanceMax.uValue.f, 0.0f);
-            fScore += bClose ? fCombatTargetSelectorScoreTargetClose.uValue.f : 0.0f;
+            fScore += btargetClose ? fCombatTargetSelectorScoreTargetClose.uValue.f : 0.0f;
 
             bool bEngaged = (apCombatTarget->fLastAttackTimeStamp.fTimeStamp != -FLT_MAX) && CombatUtilities::IsActorEngagingTarget(pTarget, apAttacker);
             fScore += bEngaged ? fCombatTargetSelectorScoreTargetEngaged.uValue.f : 0.0f;
 
-            bool btargetEngagedClose = bEngaged && bClose;
+            bool btargetEngagedClose = bEngaged && btargetClose;
             bool bFacing = b360LOS
                 && (btargetEngagedClose || apAttacker->IsPointInAimCone(targetWorldLoc.Point, DEG_1_CombatTargetSelector * fCombatTargetSelectorTargetDirectionCone.uValue.f));
             fScore += bFacing ? fCombatTargetSelectorScoreTargetDirection.uValue.f : 0.0f;
@@ -730,11 +730,11 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
             }
 
             if (arData.fAttackerMaximumOffensiveRange < fCombatRangedDistance.uValue.f || bspaceDifferent) {
-                float fExtents = CombatUtilities::GetAttackerTargetExtents(apAttacker, pTarget);
+                float factorExtents = CombatUtilities::GetAttackerTargetExtents(apAttacker, pTarget);
                 CombatArea* pCombatArea = pCombatController->pActiveCombatArea;
                 if ((pCombatArea && pCombatArea->GetObjectType() != CombatAreaStandard::GetClassType()
-                        && !pCombatController->CheckMovement(targetWorldLoc, fExtents + arData.fAttackerMaximumOffensiveRange))
-                    || pCombatController->GetCombatState()->GetUnreachableTargetDistance(pTarget) >= fExtents + arData.fAttackerOptimalOffensiveRange)
+                        && !pCombatController->CheckMovement(targetWorldLoc, factorExtents + arData.fAttackerMaximumOffensiveRange))
+                    || pCombatController->GetCombatState()->GetUnreachableTargetDistance(pTarget) >= factorExtents + arData.fAttackerOptimalOffensiveRange)
                 {
                     fScore += fCombatTargetSelectorScoreTargetUnreachable.uValue.f;
                 }

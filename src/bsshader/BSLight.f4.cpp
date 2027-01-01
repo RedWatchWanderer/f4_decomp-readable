@@ -137,11 +137,11 @@ void BSLight::AddFadeNode(BSFadeNode* apFadeNode)
     if (pLightData)
     {
         BSAutoLock<BSSpinLock> kLock(FadeNodeListLock);
-        NiTListIterator kPos = kGeomListFence ? kGeomListFence : lFadeNodeList.GetHeadPos();
-        while (kPos)
+        NiTListIterator iobjectIter = kGeomListFence ? kGeomListFence : lFadeNodeList.GetHeadPos();
+        while (iobjectIter)
         {
-            NiTListIterator kCurrent = kPos;
-            if (lFadeNodeList.GetNext(kPos) == apFadeNode)
+            NiTListIterator kCurrent = iobjectIter;
+            if (lFadeNodeList.GetNext(iobjectIter) == apFadeNode)
             {
                 if (kGeomListFence)
                     lFadeNodeList.MoveToBefore(kCurrent, kGeomListFence);
@@ -223,16 +223,16 @@ public:
 // src: PC_PDB_2019 0x14285b9c0
 void BSLight::RemoveAllObjects()
 {
-    BSAutoLock<BSSpinLock> kAutoLock(FadeNodeListLock);
+    BSAutoLock<BSSpinLock> lock(FadeNodeListLock);
     NiTListIterator itobjectIter = lFadeNodeList.GetHeadPos();
     while (itobjectIter) {
-        BSFadeNode* pFadeNode = lFadeNodeList.GetNext(itobjectIter);
-        if (pFadeNode) {
-            BSShaderPropertyLightData* pLightData = pFadeNode->GetLightData();
+        BSFadeNode* pfn = lFadeNodeList.GetNext(itobjectIter);
+        if (pfn) {
+            BSShaderPropertyLightData* pLightData = pfn->GetLightData();
             if (pLightData)
                 pLightData->RemoveLight(this);
-            if (pFadeNode->GetRefCount() == 1 && BSShaderManager_pGarbageCollectorCallback)
-                BSShaderManager_pGarbageCollectorCallback(pFadeNode);
+            if (pfn->GetRefCount() == 1 && BSShaderManager_pGarbageCollectorCallback)
+                BSShaderManager_pGarbageCollectorCallback(pfn);
         }
     }
     lFadeNodeList.RemoveAll();
@@ -263,7 +263,7 @@ public:
 void BSLight::ClearRenderPasses()
 {
     Node* kiter = kGeomListFence;
-    BSAutoLock<BSSpinLock> guard(FadeNodeListLock);
+    BSAutoLock<BSSpinLock> lock(FadeNodeListLock);
     while (kiter) {
         void*& object = kiter->object;
         kiter = kiter->next;
@@ -397,14 +397,14 @@ void BSLight::ParseObjectRemove(NiNode* apNode)
     if (!apNode)
         return;
     if (apNode->IsFadeNodeFlag()) {
-        BSFadeNode* pFade = apNode->IsFadeNode();
-        if (pFade) {
-            BSShaderPropertyLightData* pLightData = &pFade->kLightData;
+        BSFadeNode* pfn = apNode->IsFadeNode();
+        if (pfn) {
+            BSShaderPropertyLightData* pLightData = &pfn->kLightData;
             if (pLightData)
                 pLightData->RemoveLight(this);
             BSAutoLock<BSSpinLock> lock(FadeNodeListLock);
             FadeNodeListT<NiPointer<BSFadeNode> >& rList = lFadeNodeList;
-            rList.Remove(pFade);
+            rList.Remove(pfn);
             return;
         }
     }
@@ -571,9 +571,9 @@ void BSLight::UpdateGeometryForShadowLight_Recurse(NiAVObject* apObject)
         NiNode* node = static_cast<NiNode*>(apObject);
         unsigned int uicnt = node->m_kChildren.m_usSize;
         for (unsigned int i = 0; i < uicnt; ++i) {
-            NiAVObject* child = node->m_kChildren.m_pBase[i].m_pObject;
-            if (child)
-                UpdateGeometryForShadowLight_Recurse(child);
+            NiAVObject* apobj = node->m_kChildren.m_pBase[i].m_pObject;
+            if (apobj)
+                UpdateGeometryForShadowLight_Recurse(apobj);
         }
     }
 }

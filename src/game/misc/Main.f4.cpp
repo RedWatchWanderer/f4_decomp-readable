@@ -982,11 +982,11 @@ void Main_InitSceneGraph(void* owner, void* arg)
     pshadowSceneNode->SetAt(2, Main_pLandLOD);
 
     mem = HeapAllocate(0x140, 0x10, true);
-    SceneObj* landLOD = mem ? NiNode_ctor(mem, 0) : 0;
-    landLOD->SetFadeNode();
-    landLOD->SetNoCull();
-    landLOD->NiObjectNET_SetName_2(BSFixedString("LandAndObjectLOD"));
-    Main_pLandLOD->AttachChild(landLOD, true);
+    SceneObj* plodnode = mem ? NiNode_ctor(mem, 0) : 0;
+    plodnode->SetFadeNode();
+    plodnode->SetNoCull();
+    plodnode->NiObjectNET_SetName_2(BSFixedString("LandAndObjectLOD"));
+    Main_pLandLOD->AttachChild(plodnode, true);
 
     BSShaderManager_fLODLandDrop = fLODLandDropAmount_uValue_str;
 
@@ -999,12 +999,12 @@ void Main_InitSceneGraph(void* owner, void* arg)
     BGSTerrainManager_spWaterNode.Set(Main_pWaterLOD);
 
     mem = HeapAllocate(0x140, 0x10, true);
-    SceneObj* trees = mem ? NiNode_ctor(mem, 0) : 0;
-    trees->SetFadeNode();
-    trees->SetNoCull();
-    trees->NiObjectNET_SetName_2(BSFixedString("LOD Trees"));
-    landLOD->AttachChild(trees, true);
-    BGSTerrainManager_spTreeNode.Set(trees);
+    SceneObj* plodtreenode = mem ? NiNode_ctor(mem, 0) : 0;
+    plodtreenode->SetFadeNode();
+    plodtreenode->SetNoCull();
+    plodtreenode->NiObjectNET_SetName_2(BSFixedString("LOD Trees"));
+    plodnode->AttachChild(plodtreenode, true);
+    BGSTerrainManager_spTreeNode.Set(plodtreenode);
 
     mem = HeapAllocate(0x140, 0x10, true);
     Main_pObjectLOD = mem ? NiNode_ctor(mem, 0) : 0;
@@ -1988,9 +1988,9 @@ void Main::PerformGameReset()
 	}
 	DetachPlayer3D(pPlayer_2->Get3D(true));
 	DetachPlayer3D(pPlayer_2->Get3D(false));
-	bhkCharacterController* pController = pPlayer_2->GetCharController();
-	if (pController && pController->GetWorldImpl()) {
-		pController->GetWorldImpl()->UnregisterCharacterForNextUpdate(*pController);
+	bhkCharacterController* pcharConPlayer = pPlayer_2->GetCharController();
+	if (pcharConPlayer && pcharConPlayer->GetWorldImpl()) {
+		pcharConPlayer->GetWorldImpl()->UnregisterCharacterForNextUpdate(*pcharConPlayer);
 	}
 	tes_2->ClearAllCells(false, false);
 	tes_2->ClearTransitionCells();
@@ -4176,11 +4176,11 @@ template <>
 BSEventNotifyControl BSTValueEventSource<HUDSubtitleDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDSubtitleDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >* source)
 {
     BSAutoLock locker(DataLock);
-    BSTEventSink<BSTValueEvent<HUDSubtitleDisplayEvent> >* requester = arEvent.rValueEventSink;
+    BSTEventSink<BSTValueEvent<HUDSubtitleDisplayEvent> >* rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(OptionalValue.GetValue()), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(OptionalValue.GetValue()), 0);
     } else {
-        requester->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(), 0);
     }
     return kContinue;
 }

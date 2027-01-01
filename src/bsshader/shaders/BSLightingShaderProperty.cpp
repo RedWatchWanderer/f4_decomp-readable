@@ -1172,75 +1172,75 @@ public:
 
 uint32_t BSLightingShaderProperty::DetermineBaseTechnique(BSGeometry*) const {
     uint64_t f = ulFlags;
-    bool b01 = (f & 0x2ULL) > 0;
-    bool b12 = (f & 0x1000ULL) > 0;
-    bool b61 = (f & 0x2000000000000000ULL) > 0;
-    bool b07 = (f & 0x80ULL) > 0;
-    bool b38 = (f & 0x4000000000ULL) > 0;
-    bool b18 = (f & 0x40000ULL) > 0;
-    bool b10 = (f & 0x400ULL) > 0;
-    bool b21 = (f & 0x200000ULL) > 0;
-    bool b14 = (f & 0x4000ULL) > 0;
-    bool b46 = (f & 0x400000000000ULL) > 0;
-    bool b33 = (f & 0x200000000ULL) > 0;
-    bool b34 = (f & 0x400000000ULL) > 0;
-    bool b23 = (f & 0x800000ULL) > 0;
-    bool b56 = (f & 0x100000000000000ULL) > 0;
-    bool b53 = (f & 0x20000000000000ULL) > 0;
+    bool bskinned = (f & 0x2ULL) > 0;
+    bool bmodelspacenormals = (f & 0x1000ULL) > 0;
+    bool btreeanim = (f & 0x2000000000000000ULL) > 0;
+    bool benvmap = (f & 0x80ULL) > 0;
+    bool bglowmap = (f & 0x4000000000ULL) > 0;
+    bool bhair = (f & 0x40000ULL) > 0;
+    bool bface = (f & 0x400ULL) > 0;
+    bool bskintint = (f & 0x200000ULL) > 0;
+    bool bmultitexturelandscape = (f & 0x4000ULL) > 0;
+    bool blodlandblend = (f & 0x400000000000ULL) > 0;
+    bool blodlandscape = (f & 0x200000000ULL) > 0;
+    bool blodobjects = (f & 0x400000000ULL) > 0;
+    bool bprojuv = (f & 0x800000ULL) > 0;
+    bool bmultilayerparallax = (f & 0x100000000000000ULL) > 0;
+    bool banisolighting = (f & 0x20000000000000ULL) > 0;
     bool b37 = (f & 0x2000000000ULL) > 0;
-    bool b17 = (f & 0x20000ULL) > 0;
+    bool beye = (f & 0x20000ULL) > 0;
 
     uint32_t tech = 0;
     uint32_t sub = 0;
     if (b37) {
         sub = 1;
     }
-    if (b01) {
+    if (bskinned) {
         sub |= 2;
     }
-    if (b12) {
+    if (bmodelspacenormals) {
         sub |= 4;
     }
-    if (b23) {
+    if (bprojuv) {
         sub |= 8;
     }
-    if (b53) {
+    if (banisolighting) {
         sub |= 0x10;
     }
-    if (b07) {
+    if (benvmap) {
         tech = 1;
     }
-    if (b38) {
+    if (bglowmap) {
         tech = 2;
     }
-    if (b10) {
+    if (bface) {
         tech = 4;
     }
-    if (b21) {
+    if (bskintint) {
         tech = 5;
     }
-    if (b18) {
+    if (bhair) {
         tech = 6;
     }
-    if (b14) {
+    if (bmultitexturelandscape) {
         tech = 8;
     }
-    if (b46) {
+    if (blodlandblend) {
         tech = 0x13;
     }
-    if (b33) {
+    if (blodlandscape) {
         tech = 0x12;
     }
-    if (b56) {
+    if (bmultilayerparallax) {
         tech = 0xb;
     }
-    if (b61) {
+    if (btreeanim) {
         tech = 0xc;
     }
-    if (b34) {
+    if (blodobjects) {
         tech = 0xd;
     }
-    if (b17) {
+    if (beye) {
         tech = 0x10;
     }
     return (tech << 8) | sub;
@@ -1324,10 +1324,10 @@ public:
 unsigned int BSLightingShaderProperty::AddToDebugTintTable(NiColor const& aColor)
 {
     ArrayEqualFunctor<NiColor, NiColor> equal;
-    uint32_t index = Find(BSLightingShaderProperty_DebugTintColorTableS, aColor, 0, equal);
-    if (index == uint32_t(-1))
-        index = AppendValue(BSLightingShaderProperty_DebugTintColorTableS, aColor);
-    return index;
+    uint32_t uiindex = Find(BSLightingShaderProperty_DebugTintColorTableS, aColor, 0, equal);
+    if (uiindex == uint32_t(-1))
+        uiindex = AppendValue(BSLightingShaderProperty_DebugTintColorTableS, aColor);
+    return uiindex;
 }
 }   // namespace ns_BSLightingShaderProperty_AddToDebugTintTable
 
@@ -1777,11 +1777,11 @@ uint32_t NiColorArray::Add(const NiColor& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColor));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiColor*>(data)[index]) NiColor(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColor));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiColor*>(data)[iindex]) NiColor(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Add
 

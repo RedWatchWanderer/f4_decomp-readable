@@ -243,14 +243,14 @@ struct Grid_1401d2df0
 bool Grid_1401d2df0::GridCellArray_HasAllCellsLoaded()
 {
     uint32_t uicount = iDimension * iDimension;
-    bool ready = true;
-    for (uint32_t i = 0; i < uicount && ready; ++i)
+    bool ballloaded = true;
+    for (uint32_t i = 0; i < uicount && ballloaded; ++i)
     {
         Cell_1401d2df0* cell = pGridCellA[i];
         if (!cell || cell->cCellState != 4)
-            ready = false;
+            ballloaded = false;
     }
-    return ready;
+    return ballloaded;
 }
 
 // @f4 0x1401d2e40  shared/misc/GridCell.cpp:167
@@ -847,9 +847,9 @@ void GridCellArray::ReleaseCell(TESObjectCELL* apCell)
         }
     }
     for (uint32_t ix = 0; ix < uiDimension; ++ix) {
-        for (uint32_t y = 0; y < uiDimension; ++y) {
-            if (GetCell(ix, y)->pCell == pCell) {
-                ClearItem(ix, y);
+        for (uint32_t iy = 0; iy < uiDimension; ++iy) {
+            if (GetCell(ix, iy)->pCell == pCell) {
+                ClearItem(ix, iy);
             }
         }
     }
@@ -1097,9 +1097,9 @@ struct BSTArray_GridCellArray_QueuedAttach
 
 int Find_QueuedAttach_TESObjectCELL(BSTArray_GridCellArray_QueuedAttach* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -1186,8 +1186,8 @@ struct KeyedArray
 uint32_t Find_GridCellArray_QueuedDetach_ArrayEqualFunctor(const KeyedArray* arArray, const void* const& arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
-    const uint32_t count = arArray->count;
-    for (uint32_t index = aiStartIndex; index < count && found == UINT32_MAX; ++index)
+    const uint32_t isize = arArray->count;
+    for (uint32_t index = aiStartIndex; index < isize && found == UINT32_MAX; ++index)
     {
         if (arArray->entries[index].pCell == arValue)
         {

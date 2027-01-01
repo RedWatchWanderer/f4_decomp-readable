@@ -270,26 +270,26 @@ void ActorMagicCaster::Update(float afDelta) {
     CheckAttachCastingArt();
     MagicItem* pcurrentSpell = currentSpell;
     if (pcurrentSpell && pCasterActor) {
-        bool isPlayer = pCasterActor == TESObjectREFR_pPlayerRefr;
+        bool bplayerCaster = pCasterActor == TESObjectREFR_pPlayerRefr;
         if (pcurrentSpell->GetCastingType() == MagicSystem::kConcentration && state == kCasting) {
             if (pcurrentSpell->GetDelivery() == MagicSystem::kAimed) {
-                if (!(projectileTimer - afDelta > 0.0f) && isPlayer) {
+                if (!(projectileTimer - afDelta > 0.0f) && bplayerCaster) {
                     BSTSingletonSDMBase_pinstanceS_VATS->ProcessSpell(*this);
                 }
             } else {
-                MagicItem::SkillUsageData use = { 0, 0, 0.0f, false };
-                if (pcurrentSpell->GetSkillUsageData(use) && !use.customSkillUse) {
-                    use.magnitude *= afDelta;
-                    pCasterActor->UseSkill(use.skill, use.magnitude, 0);
+                MagicItem::SkillUsageData data = { 0, 0, 0.0f, false };
+                if (pcurrentSpell->GetSkillUsageData(data) && !data.customSkillUse) {
+                    data.magnitude *= afDelta;
+                    pCasterActor->UseSkill(data.skill, data.magnitude, 0);
                 }
             }
         }
 
         const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(pcurrentSpell, eCastingSource);
-        if (resource && (!isPlayer || !PlayerCharacter::IsGodMode()) && !SkipsResourceUse()) {
-            const bool usesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(pcurrentSpell, eCastingSource);
+        if (resource && (!bplayerCaster || !PlayerCharacter::IsGodMode()) && !SkipsResourceUse()) {
+            const bool busesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(pcurrentSpell, eCastingSource);
             float drain = 0.0f;
-            if (usesResourceWhileCasting && state == kCasting) {
+            if (busesResourceWhileCasting && state == kCasting) {
                 drain = GetCurrentSpellCost() * afDelta;
                 const float available = pCasterActor->actorValues.GetActorValue(*resource);
                 if (drain >= available) {
@@ -298,11 +298,11 @@ void ActorMagicCaster::Update(float afDelta) {
             } else if (MagicUtilities::UsesResourceWhileCharging(pcurrentSpell, eCastingSource) && state == kCharging) {
                 const float cost = GetCurrentSpellCost();
                 drain = cost * afDelta;
-                if (!usesResourceWhileCasting) {
+                if (!busesResourceWhileCasting) {
                     drain /= pcurrentSpell->GetChargeTime();
                 }
                 fCostCharged += drain;
-                if (!usesResourceWhileCasting && fCostCharged > cost) {
+                if (!busesResourceWhileCasting && fCostCharged > cost) {
                     const float excess = fCostCharged - cost;
                     fCostCharged -= excess;
                     drain -= excess;
@@ -318,7 +318,7 @@ void ActorMagicCaster::Update(float afDelta) {
             }
         }
 
-        if (isPlayer) {
+        if (bplayerCaster) {
             const MagicSystem::CastingSource source = eCastingSource;
             if (reticuleController.count && reticuleController.data()[0] == source &&
                 GetTickCount64() >= reticuleController_uiNextUpdate) {

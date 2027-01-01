@@ -597,9 +597,9 @@ public:
 float AiFormulas::ComputeRandomSandboxSubProcessDuration(float afEngergyLevel, int aiProcIndex)
 {
     float duration = (fSandboxEnergyMult.uValue.f * fSandboxEnergyMultProc[aiProcIndex]->uValue.f * afEngergyLevel + 1.0f) * (fSandboxDurationBase.uValue.f * fSandboxDurationMultProc[aiProcIndex]->uValue.f);
-    float minDuration = (1.0f - fSandboxDurationRangeMult.uValue.f) * duration;
-    float maxDuration = (fSandboxDurationRangeMult.uValue.f + 1.0f) * duration;
-    return BSRandom::Float(minDuration, maxDuration);
+    float fdurationMin = (1.0f - fSandboxDurationRangeMult.uValue.f) * duration;
+    float fdurationMax = (fSandboxDurationRangeMult.uValue.f + 1.0f) * duration;
+    return BSRandom::Float(fdurationMin, fdurationMax);
 }
 }   // namespace ns_AiFormulas_ComputeRandomSandboxSubProcessDuration
 
@@ -620,17 +620,17 @@ struct Obj {
 
 extern "C" float AiFormulas_AVDeriveUnarmedDamage(void* apActor)
 {
-    Obj* obj;
+    Obj* pactor;
     if (apActor != nullptr) {
-        obj = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(apActor) - 0x58);
+        pactor = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(apActor) - 0x58);
     } else {
-        obj = nullptr;
+        pactor = nullptr;
     }
     float half = fAVDUnarmedDamageMult_uValue_str;
     void* result = BSTSingletonImplicit_ActorValue_QInstance();
     void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x248);
-    Vtbl* vtbl = obj->vtbl;
-    float value = vtbl->fn08(&obj->vtbl, arg);
+    Vtbl* vtbl = pactor->vtbl;
+    float value = vtbl->fn08(&pactor->vtbl, arg);
     return value * half;
 }
 }   // namespace ns_AiFormulas_AVDeriveUnarmedDamage
@@ -652,17 +652,17 @@ struct Obj {
 
 extern "C" float AiFormulas_AVDeriveMeleeDamage(void* apActor)
 {
-    Obj* obj;
+    Obj* pactor;
     if (apActor != nullptr) {
-        obj = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(apActor) - 0x58);
+        pactor = reinterpret_cast<Obj*>(reinterpret_cast<uint8_t*>(apActor) - 0x58);
     } else {
-        obj = nullptr;
+        pactor = nullptr;
     }
     float half = fAVDMeleeDamageMult_uValue_str;
     void* result = BSTSingletonImplicit_ActorValue_QInstance();
     void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x248);
-    Vtbl* vtbl = obj->vtbl;
-    float value = vtbl->fn08(&obj->vtbl, arg);
+    Vtbl* vtbl = pactor->vtbl;
+    float value = vtbl->fn08(&pactor->vtbl, arg);
     return value * half;
 }
 }   // namespace ns_AiFormulas_AVDeriveMeleeDamage
@@ -800,10 +800,10 @@ float AiFormulas_AVDeriveHealth(const ActorValueOwner* apOwner, const LocalActor
     {
         const LocalActorValueInfo* pAV = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
         const LocalActorValueInfo* pClamp = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
-        float fEndurance = ActorValueInfo_ClampActorValue(pClamp, pActor->GetBaseValue(pAV));
+        float fendurance = ActorValueInfo_ClampActorValue(pClamp, pActor->GetBaseValue(pAV));
         int iLevel = Actor_GetLevel(pActor) - 1;
         int iBonus = iLevel > 0 ? iLevel : 0;
-        fHealth = (fHealthEnduranceMult_uValue_str * fEndurance + fHealthEnduranceOffset_uValue_str) * (float)iBonus + fAVDHealthStartEndMult_uValue_str * fEndurance;
+        fHealth = (fHealthEnduranceMult_uValue_str * fendurance + fHealthEnduranceOffset_uValue_str) * (float)iBonus + fAVDHealthStartEndMult_uValue_str * fendurance;
     }
     return fHealth;
 }
@@ -857,15 +857,15 @@ public:
 float AiFormulas::AVDeriveFatigueAPMax(const ActorValueOwner* apOwner, const ActorValueInfo&)
 {
     const ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
-    float fBase = apOwner->GetPermanentActorValue(pInfo);
+    float fbaseMaxAP = apOwner->GetPermanentActorValue(pInfo);
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
-    float fMod = apOwner->GetModifier(1, pInfo);
-    float fTotal = fMod + fBase;
+    float ftempMaxAP = apOwner->GetModifier(1, pInfo);
+    float ftotalMaxAP = ftempMaxAP + fbaseMaxAP;
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pFatigue;
     float ffatigue = apOwner->GetActorValue(pInfo);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kAPMax, (Actor*)((char*)apOwner - 0x58), &ffatigue);
-    float fMin = fFatigueAPMin_uValue_str * fTotal;
-    float fResult = powf((fLethalFatigue_uValue_str - ffatigue) / fLethalFatigue_uValue_str, fFatigueAPCurve_uValue_str) * (fTotal - fMin) + fMin;
+    float fMin = fFatigueAPMin_uValue_str * ftotalMaxAP;
+    float fResult = powf((fLethalFatigue_uValue_str - ffatigue) / fLethalFatigue_uValue_str, fFatigueAPCurve_uValue_str) * (ftotalMaxAP - fMin) + fMin;
     return fResult >= 0.0f ? fResult : 0.0f;
 }
 }   // namespace ns_AiFormulas_AVDeriveFatigueAPMax
@@ -1314,8 +1314,8 @@ public:
 };
 
 void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const ForEachActorValueLambda& arFunc) {
-    for (TESForm* pForm : pFormArrayA[aeType]) {
-        arFunc(pForm);
+    for (TESForm* pform : pFormArrayA[aeType]) {
+        arFunc(pform);
     }
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_cebdbe90
@@ -1559,8 +1559,8 @@ void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t aiRe
     f18.iSize = 0;
     functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool ok = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (ok && aiInitialSize != 0) {
+    bool bres = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
+    if (bres && aiInitialSize != 0) {
         f18.iSize = aiInitialSize;
     }
 }
@@ -1882,24 +1882,24 @@ struct FollowerDistArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool FollowerDistArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 24  /* sizeof(FollowerDist) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 24  /* sizeof(FollowerDist) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(FollowerDist) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(FollowerDist) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_SetSize
 

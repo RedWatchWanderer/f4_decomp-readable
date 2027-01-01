@@ -204,9 +204,9 @@ bool AIProcess::EnterCombat_MiddleHigh(Actor* apActor, Actor* apTarget, Actor* a
         bool bInterrupt = false;
         TESActorBase* pBase = Actor_GetActorBase(apActor);
         if (pBase && !GetIgnoringCombat() && (!pHigh || Get3D(apActor))) {
-            TESPackage* pPackage = TESNPC_ComputeEnterCombatOverrideInteruptPackage(reinterpret_cast<TESNPC*>(pBase), apActor);
-            if (pPackage && pPackage != CurrentPackage.pPackage) {
-                InitiateCombatInterruptOverridePackage_MiddleHigh(*apActor, *pPackage, apTarget);
+            TESPackage* ppack = TESNPC_ComputeEnterCombatOverrideInteruptPackage(reinterpret_cast<TESNPC*>(pBase), apActor);
+            if (ppack && ppack != CurrentPackage.pPackage) {
+                InitiateCombatInterruptOverridePackage_MiddleHigh(*apActor, *ppack, apTarget);
                 bInterrupt = true;
             }
         }

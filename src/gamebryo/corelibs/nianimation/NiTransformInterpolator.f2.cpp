@@ -149,35 +149,35 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fT
     }
     if (self->data) {
         unsigned count = self->data->translationCount;
-        unsigned kind = self->data->translationKind;
+        unsigned eTransType = self->data->translationKind;
         unsigned char stride = self->data->translationStride;
-        const void* keys = self->data->translationKeys;
+        const void* pkTransKeys = self->data->translationKeys;
         if (count) {
             unsigned index = self->translationIndex;
-            self->value.m_kTranslate = NiPosKey_GenInterp(fTime, keys, kind, count, index, stride);
+            self->value.m_kTranslate = NiPosKey_GenInterp(fTime, pkTransKeys, eTransType, count, index, stride);
             self->translationIndex = static_cast<unsigned short>(index);
         }
     }
     if (self->data) {
         unsigned count = self->data->rotationCount;
-        unsigned kind = self->data->rotationKind;
+        unsigned eRotType = self->data->rotationKind;
         unsigned char stride = self->data->rotationStride;
-        const void* keys = self->data->rotationKeys;
+        const void* pkRotKeys = self->data->rotationKeys;
         if (count) {
             unsigned index = self->rotationIndex;
-            self->value.m_kRotate = NiRotKey_GenInterp(fTime, keys, kind, count, index, stride);
+            self->value.m_kRotate = NiRotKey_GenInterp(fTime, pkRotKeys, eRotType, count, index, stride);
             self->rotationIndex = static_cast<unsigned short>(index);
         }
     }
     if (self->data) {
         unsigned count = self->data->scaleCount;
-        unsigned kind = self->data->scaleKind;
+        unsigned eScaleType = self->data->scaleKind;
         unsigned char stride = self->data->scaleStride;
-        const void* keys = self->data->scaleKeys;
+        const void* pkScaleKeys = self->data->scaleKeys;
         if (count) {
             unsigned short& last = self->scaleIndex;
             unsigned index = last;
-            float scale = NiFloatKey_GenInterp(fTime, keys, kind, count, index, stride);
+            float scale = NiFloatKey_GenInterp(fTime, pkScaleKeys, eScaleType, count, index, stride);
             self->value.m_fScale = scale;
             last = static_cast<unsigned short>(index);
         }

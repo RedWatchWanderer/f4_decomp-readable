@@ -108,13 +108,13 @@ void BSPCKeyboardDevice::ProcessWinPCRawInput(const tagRAWINPUT* apInputData)
 {
     uint32_t key = apInputData->data_mouse_usButtonData;
     uint32_t flags = apInputData->data_keyboard_Flags;
-    uint32_t makeCode = apInputData->data_mouse_usFlags;
+    uint32_t scanCode = apInputData->data_mouse_usFlags;
 
     if (key == 0xff)
         return;
 
     if (key == 0x10)
-        key = imp_MapVirtualKeyA(makeCode, 3);
+        key = imp_MapVirtualKeyA(scanCode, 3);
     else if (key == 0x90)
         imp_MapVirtualKeyA(key, 0);
 

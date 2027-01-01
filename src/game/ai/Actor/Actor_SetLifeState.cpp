@@ -290,8 +290,8 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
         BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
     }
     if (aeLifeState != ACTOR_LIFE_ALIVE && pCurrentProcess && pCurrentProcess->ucProcessLevel == 0) {
-        int iFade = AIProcess_GetFadeState(pCurrentProcess);
-        if (iFade == 3 || iFade == 4)
+        int estate = AIProcess_GetFadeState(pCurrentProcess);
+        if (estate == 3 || estate == 4)
             AIProcess_FadeIn(pCurrentProcess, this, false);
     }
     if (nLifeState != aeLifeState)
@@ -301,18 +301,18 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
     ACTOR_LIFE_STATE enewState = static_cast<ACTOR_LIFE_STATE>(this->nLifeState);
     if (eoldstate != enewState && (eoldstate != ACTOR_LIFE_DEAD || enewState == ACTOR_LIFE_DYING) && enewState != ACTOR_LIFE_DEAD) {
         bool bWasBleedout = eoldstate == ACTOR_LIFE_ESSENTIAL_DOWN || eoldstate == ACTOR_LIFE_BLEEDOUT;
-        bool bBleedout = enewState == ACTOR_LIFE_ESSENTIAL_DOWN || enewState == ACTOR_LIFE_BLEEDOUT;
+        bool bshouldBleedout = enewState == ACTOR_LIFE_ESSENTIAL_DOWN || enewState == ACTOR_LIFE_BLEEDOUT;
         if (enewState == ACTOR_LIFE_DYING && bWasBleedout && pCurrentProcess)
             AIProcess_SetDyingFromBleedout(pCurrentProcess, true);
-        if (bWasBleedout != bBleedout) {
+        if (bWasBleedout != bshouldBleedout) {
             if (bWasBleedout && pCurrentProcess)
                 AIProcess_SetEssentialDownTimer(pCurrentProcess, 2.0f);
-            TESActionData actionData(ActionInput::kPriority_Queued, this, reinterpret_cast<BGSAction* const&>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[bBleedout ? 68 : 69]), 0);
+            TESActionData actionData(ActionInput::kPriority_Queued, this, reinterpret_cast<BGSAction* const&>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[bshouldBleedout ? 68 : 69]), 0);
             if (!actionData.DoIt() && this != TESObjectREFR_pPlayerRefr) {
                 if (pCurrentProcess)
                     AIProcess_SetDyingFromBleedout(pCurrentProcess, false);
             } else {
-                if (bBleedout) {
+                if (bshouldBleedout) {
                     NiPointer<TESObjectREFR> spthis = GetSmartPointerFromHandle(TESObjectREFR_GetHandle());
                     TESObjectREFR_Events::SendEnterBleedout(spthis);
                     if (enewState == ACTOR_LIFE_ESSENTIAL_DOWN) {
@@ -326,7 +326,7 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
                         AIProcess_SetEssentialDownTimer(pCurrentProcess, fEssentialCompanionDeathTime_uValue_str);
                 }
                 if (this == TESObjectREFR_pPlayerRefr) {
-                    if (bBleedout) {
+                    if (bshouldBleedout) {
                         BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartBleedoutMode();
                         SendHUDMessage::ShowHUDMessage(sBleedingOutMessage_uValue_str, 0, true, true);
                         TESObjectREFR_DisableInputForPlayer(this, "Player bleedout", 0x424);

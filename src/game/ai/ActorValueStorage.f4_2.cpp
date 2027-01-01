@@ -54,7 +54,7 @@ public:
 // src: PC_PDB_2019 0x140e25c40
 void ActorValueStorage::SetBaseActorValue(const ActorValueInfo& arInfo, float afValue)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(AVLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> locker(AVLock);
     typedef BSTTuple<unsigned int, float> Entry;
     for (Entry& value : BaseValuesA) {
         if (value.first == arInfo.iFormID) {

@@ -292,10 +292,10 @@ void DisguiseEffect::InitiateDetectionCheck()
 	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &initiateDetection);
 	DetectionCollector_Start(v0);
 	v0->u30 = 0;
-	Actor* assumedIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
-	if (assumedIdentity)
+	Actor* poldIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
+	if (poldIdentity)
 	{
-	MagicTarget_Dispel_EffectItem(&assumedIdentity->k110, pEffect, pSpell, pPlayer_2, 0);
+	MagicTarget_Dispel_EffectItem(&poldIdentity->k110, pEffect, pSpell, pPlayer_2, 0);
 	}
 	if (!eState)
 	{

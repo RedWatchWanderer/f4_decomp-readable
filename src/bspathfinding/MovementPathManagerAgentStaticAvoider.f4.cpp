@@ -172,17 +172,17 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(const BSTSm
 {
     const unsigned int restrictionCount = restrictions.Size();
     if (restrictionCount) {
-        BSPathingAvoidNodeArray* nodes = aspRequest->avoidNodes.get();
-        if (!nodes) {
-            nodes = new BSPathingAvoidNodeArray;
-            nodes->SetAllocSize(restrictions.Size());
-            const BSTSmartPointer<BSPathingAvoidNodeArray> newNodes(nodes);
+        BSPathingAvoidNodeArray* pavoidNodes = aspRequest->avoidNodes.get();
+        if (!pavoidNodes) {
+            pavoidNodes = new BSPathingAvoidNodeArray;
+            pavoidNodes->SetAllocSize(restrictions.Size());
+            const BSTSmartPointer<BSPathingAvoidNodeArray> newNodes(pavoidNodes);
             aspRequest->avoidNodes = newNodes;
         } else {
-            nodes->ReserveAdditional(restrictionCount);
+            pavoidNodes->ReserveAdditional(restrictionCount);
         }
-        for (unsigned int index = 0; index < restrictions.Size(); ++index) {
-            nodes->Add(restrictions[index]);
+        for (unsigned int i = 0; i < restrictions.Size(); ++i) {
+            pavoidNodes->Add(restrictions[i]);
         }
         restrictions.Clear();
     }

@@ -128,8 +128,8 @@ bool RotatePathBuilderFactory::AutoRegisterPathBuilderFactory_BuildPath_PathingR
     bool bret;
     if (aspRequest && aspRequest->GetClassType() == PathingRequestRotate_GetClassType())   // PathingRequestRotate::GetClassType
     {
-        BSTSmartPointer<PathingRequestRotate> spRequest(aspRequest);
-        bret = PathBuilderRotatePath::BuildPath(spRequest, aspRetSolution);
+        BSTSmartPointer<PathingRequestRotate> spreq(aspRequest);
+        bret = PathBuilderRotatePath::BuildPath(spreq, aspRetSolution);
     }
     else
     {

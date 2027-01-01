@@ -240,11 +240,11 @@ void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, 
 
         motion.getPointVelocity(rbPos, relVel);
 
-        hkVector4f springForce;
-        springForce.setMul(hkSimdFloat32::fromFloat(m_springElasticity) * invDeltaTime, diff);
-        springForce.addMul(hkSimdFloat32::fromFloat(m_springDamping), relVel);
+        hkVector4f delta;
+        delta.setMul(hkSimdFloat32::fromFloat(m_springElasticity) * invDeltaTime, diff);
+        delta.addMul(hkSimdFloat32::fromFloat(m_springDamping), relVel);
 
-        impulse._setRotatedDir(effMassMatrix, springForce);
+        impulse._setRotatedDir(effMassMatrix, delta);
         impulse.setNeg<4>(impulse);
 
         apWorld->setBodyAngularVelocity(m_bodyId, goalAngVel);

@@ -135,8 +135,8 @@ void TESTexture_CopyComponent(TESTexture* destination, const BaseFormComponent* 
 {
     AllocationContextScope scope;
     scope.Enter(0x62);
-    if (const TESTexture* texture = dynamic_cast<const TESTexture*>(apCopyFC))
-        BSFixedString_operator_assign(&destination->TextureName, texture->TextureName);
+    if (const TESTexture* pcopy = dynamic_cast<const TESTexture*>(apCopyFC))
+        BSFixedString_operator_assign(&destination->TextureName, pcopy->TextureName);
     scope.Leave();
 }
 }   // namespace ns_TESTexture_CopyComponent

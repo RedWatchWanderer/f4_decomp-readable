@@ -153,13 +153,13 @@ bool Actor::DetectMalformedPath(NiPoint3& arFirstValidNodePos)
         sppathingsolution->CurrentPathingNodes.QSize() > 1)
     {
         bool bFoundAttachedCell = false;
-        BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spPreviousCell;
+        BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> currentPathingCell;
         for (unsigned int uiIndex = 0; uiIndex < sppathingsolution->CurrentPathingNodes.QSize(); ++uiIndex)
         {
             BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell = sppathingsolution->CurrentPathingNodes[uiIndex].Location.GetCell();
-            if (spCell != spPreviousCell)
+            if (spCell != currentPathingCell)
             {
-                spPreviousCell = spCell;
+                currentPathingCell = spCell;
                 if (!bFoundAttachedCell && spCell->QAttached())
                 {
                     bFoundAttachedCell = true;

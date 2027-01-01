@@ -479,9 +479,9 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
   }
   bool result = false;
   BSAutoLock<BSSpinLock> guard(ActorArraySpinLock);
-  for (unsigned i = 0; i < ActionInterestedActorA.size; ++i) {
+  for (unsigned ui = 0; ui < ActionInterestedActorA.size; ++ui) {
     NiPointer<Actor> spactor;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(static_cast<ActorHandle *>(ActionInterestedActorA.data)[i], spactor);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(static_cast<ActorHandle *>(ActionInterestedActorA.data)[ui], spactor);
     const bool brunAttackAction =
         !spactor || !spactor->pCurrentProcess || !AIProcess_CurrentlyLoadingWeaponSet(spactor->pCurrentProcess);
     TESActionData actionData(aePriority, spactor, form, target, 0.0f);
@@ -493,7 +493,7 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
       actionData.TargetAnimEvent = BSShaderDataEmptyPath();
       acted = actionData.DoIt();
     }
-    if (acted && static_cast<ActorHandle *>(ActionInterestedActorA.data)[i] == hPlayer_2) {
+    if (acted && static_cast<ActorHandle *>(ActionInterestedActorA.data)[ui] == hPlayer_2) {
       pPlayer_2->OnPlayerAction(aeAction, &actionData);
       result = true;
     } else if (!acted) {
@@ -665,13 +665,13 @@ void PlayerControls::ForceReleaseHeldStateHandlers()
     BSAutoReadLock kLock(&nsPlayerControls_HeldStateHandlerArrayLock);
     for (BSTArray<HeldStateHandler*>::iterator it = HeldStateHandlersA.begin(), itEnd = HeldStateHandlersA.end(); it != itEnd; ++it)
     {
-        HeldStateHandler* pHandler = *it;
-        if (pHandler->bHeldStateActive)
+        HeldStateHandler* iter = *it;
+        if (iter->bHeldStateActive)
         {
-            pHandler->OnButtonEvent(&releaseEvent);
+            iter->OnButtonEvent(&releaseEvent);
             releaseEvent.eHandled = ::InputEvent::HR_HANDLED_CONTINUE;
-            pHandler->UpdateHeldStateActive(false);
-            pHandler->bHeldStateActive = false;
+            iter->UpdateHeldStateActive(false);
+            iter->bHeldStateActive = false;
         }
     }
 }
@@ -1354,21 +1354,21 @@ extern float fPlayerMobilityBothLegsCrippledSpeedMult_uValue_str;         // spe
 void PlayerControls::GetControllerOutput(unsigned int aeNumericID, PlayerControlsMovementData& arNormalizedOutputData)
 {
     TESForm* pcontrolledActor = TESForm_GetFormByNumericID(aeNumericID);
-    Actor* pActor = pcontrolledActor ? (pcontrolledActor->cFormType == ACHR_ID ? static_cast<Actor*>(pcontrolledActor) : 0) : 0;
-    if (pActor)
+    Actor* pactor = pcontrolledActor ? (pcontrolledActor->cFormType == ACHR_ID ? static_cast<Actor*>(pcontrolledActor) : 0) : 0;
+    if (pactor)
     {
-        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInThirdPerson() && Actor_UseScreenSpaceMovement(pActor))
+        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInThirdPerson() && Actor_UseScreenSpaceMovement(pactor))
         {
-            CalculateScreenSpaceMovement(*pActor, arNormalizedOutputData);
+            CalculateScreenSpaceMovement(*pactor, arNormalizedOutputData);
         }
         else
         {
-            CalculateCameraLockedMovement(*pActor, arNormalizedOutputData);
-            if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInThirdPerson() && reinterpret_cast<ActorSlots*>(pActor)->ShouldPivotToFaceCamera())
+            CalculateCameraLockedMovement(*pactor, arNormalizedOutputData);
+            if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInThirdPerson() && reinterpret_cast<ActorSlots*>(pactor)->ShouldPivotToFaceCamera())
             {
                 // Turn the movement by the difference between the camera yaw and the actor's heading.
                 NiPoint3 currentOrientation_WS;
-                reinterpret_cast<ActorMovementStateSlots*>(static_cast<ActorState*>(pActor))->DoGetEulerAngles(currentOrientation_WS);
+                reinterpret_cast<ActorMovementStateSlots*>(static_cast<ActorState*>(pactor))->DoGetEulerAngles(currentOrientation_WS);
                 ThirdPersonState* pThirdPerson;
                 {
                     BSTSmartPointer<TESCameraState> spState(BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraState());
@@ -1384,7 +1384,7 @@ void PlayerControls::GetControllerOutput(unsigned int aeNumericID, PlayerControl
         }
 
         // Crippled legs slow the actor down.
-        unsigned char ccrippled = Actor_GetMobilityCrippled(pActor);
+        unsigned char ccrippled = Actor_GetMobilityCrippled(pactor);
         if (ccrippled)
         {
             float fSpeedMultiplier = ccrippled == 1 ? fPlayerMobilityOneLegCrippledSpeedMult_uValue_str : fPlayerMobilityBothLegsCrippledSpeedMult_uValue_str;
@@ -2100,17 +2100,17 @@ public:
 
 bool AttackBlockHandler::AttackBlockHandler_PerformDualAttackCheck()
 {
-    int a;
+    int eleftHandWeapType;
     {
         BGSObjectInstance first;
-        a = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &first, 1));
+        eleftHandWeapType = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &first, 1));
     }
-    int b;
+    int erightHandWeapType;
     {
         BGSObjectInstance second;
-        b = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &second, 0));
+        erightHandWeapType = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &second, 0));
     }
-    if (Actor_GetCanDualCast(pPlayer_2) || ((uint32_t)(a + 1) <= 7 && (uint32_t)(b + 1) <= 7) || uiDualAttackStartTime)
+    if (Actor_GetCanDualCast(pPlayer_2) || ((uint32_t)(eleftHandWeapType + 1) <= 7 && (uint32_t)(erightHandWeapType + 1) <= 7) || uiDualAttackStartTime)
         return true;
     return false;
 }

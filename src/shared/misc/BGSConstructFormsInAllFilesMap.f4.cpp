@@ -2207,7 +2207,7 @@ inline int Floor(float value)
 // src: PC_PDB_2019 0x140177890
 void BGSConstructFormsInFileMap::AddForm(TESForm* apForm, unsigned int aiFlags)
 {
-    int formType = apForm->GetSavedFormType();
+    int eformType = apForm->GetSavedFormType();
     TESObjectREFR* pref = apForm->IsReference();
     if (pref) {
         NiPoint3 loc;
@@ -2233,7 +2233,7 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* apForm, unsigned int aiFlags)
         } else if (pcell) {
             AddCellForm(pcell, apForm, 0, aiFlags);
         }
-    } else if (formType == 0x4C) {
+    } else if (eformType == 0x4C) {
         TESObjectCELL* pcell = NavMesh_GetParentCell(apForm);
         if (pcell) {
             TESWorldSpace* pworld = pcell->GetWorldSpace();
@@ -2242,9 +2242,9 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* apForm, unsigned int aiFlags)
             else
                 AddCellForm(pcell, apForm, 0, aiFlags);
         }
-    } else if (formType == 0x3F) {
+    } else if (eformType == 0x3F) {
         AddCellForm(static_cast<TESObjectCELL*>(apForm), apForm, 0, aiFlags);
-    } else if (formType != 0x4A) {
+    } else if (eformType != 0x4A) {
         unsigned int iformString = formEnumString_0_iFormString[apForm->GetSavedFormType()].iformString;
         BGSConstructFormsMap* pformsMap;
         if (!GetAt(iformString, pformsMap)) {
@@ -2495,7 +2495,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
   BGSConstructCellBlocksMap *pcellBlocks = 0;
   BGSConstructCellSubBlocksMap *psubBlocks = 0;
   BGSConstructCellsMap *pcells = 0;
-  BGSConstructFormsMap *pforms = 0;
+  BGSConstructFormsMap *pcurrentFormsMap = 0;
   unsigned int icurrentWorldID = 0;
   unsigned int icurrentCellID = 0;
   pLastLoadedWorld = 0;
@@ -2524,7 +2524,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
               apFile->NextGroup();
             psubBlocks = 0;
             pcells = 0;
-            pforms = 0;
+            pcurrentFormsMap = 0;
             break;
           }
           case 2:
@@ -2534,7 +2534,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
             else
               apFile->NextGroup();
             pcells = 0;
-            pforms = 0;
+            pcurrentFormsMap = 0;
             break;
           case 3:
           case 5:
@@ -2542,19 +2542,19 @@ void BGSConstructFormsInFileMap::ConstructForms(
               apFile->NextForm(true);
             else
               apFile->NextGroup();
-            pforms = 0;
+            pcurrentFormsMap = 0;
             break;
           case 6:
-            if (pforms) {
-              bool bpersistent = pforms->iFlags.bPersistent;
-              bool btemporary = pforms->iFlags.bTemporary;
-              if (boptimized && icurrentWorldID == 0 && btemporary &&
+            if (pcurrentFormsMap) {
+              bool bpersistent = pcurrentFormsMap->iFlags.bPersistent;
+              bool bconstructTempChildren = pcurrentFormsMap->iFlags.bTemporary;
+              if (boptimized && icurrentWorldID == 0 && bconstructTempChildren &&
                   apFile->m_currentform.iVersionControl != 0) {
                 offsetArray.Add(
-                    OffsetData(apFile->m_currentform.iVersionControl, pforms));
-                btemporary = false;
+                    OffsetData(apFile->m_currentform.iVersionControl, pcurrentFormsMap));
+                bconstructTempChildren = false;
               }
-              if (bpersistent || btemporary)
+              if (bpersistent || bconstructTempChildren)
                 apFile->NextForm(true);
               else
                 apFile->NextGroup();
@@ -2563,13 +2563,13 @@ void BGSConstructFormsInFileMap::ConstructForms(
             break;
           case 8:
             // The cast keeps the listing's shift-and-test read of the bit.
-            if (static_cast<bool>(pforms->iFlags.bPersistent))
+            if (static_cast<bool>(pcurrentFormsMap->iFlags.bPersistent))
               apFile->NextForm(true);
             else
               apFile->NextGroup();
             break;
           case 9:
-            if (static_cast<bool>(pforms->iFlags.bTemporary))
+            if (static_cast<bool>(pcurrentFormsMap->iFlags.bTemporary))
               apFile->NextForm(true);
             else
               apFile->NextGroup();
@@ -2579,7 +2579,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
             break;
           }
         } else {
-          if (GetAt(apFile->m_currentform.flags, pforms))
+          if (GetAt(apFile->m_currentform.flags, pcurrentFormsMap))
             apFile->NextForm(true);
           else
             apFile->NextGroup();
@@ -2600,7 +2600,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
         }
         psubBlocks = 0;
         pcells = 0;
-        pforms = 0;
+        pcurrentFormsMap = 0;
       }
     } else if (apFile->m_currentform.form == formEnumString_74_iFormString) {
       icurrentWorldID = apFile->m_currentform.iFormID;
@@ -2626,15 +2626,15 @@ void BGSConstructFormsInFileMap::ConstructForms(
                      static_cast<unsigned short>(coorddata.iCellY);
         }
         pLastLoadedCell = 0;
-        if (pcells->GetAt(icellKey, pforms)) {
-          pforms->iFlags.bVisited = true;
-          if (pforms->iFlags.bConstruct) {
+        if (pcells->GetAt(icellKey, pcurrentFormsMap)) {
+          pcurrentFormsMap->iFlags.bVisited = true;
+          if (pcurrentFormsMap->iFlags.bConstruct) {
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(apFile, false, 0, false);
             apFile->NextForm(true);
             ConstructFormData formData;
             formData.pForm = TESForm_GetFormByNumericID(icurrentCellID);
             if (formData.pForm) {
-              formData.iFlags = pforms->iFlags;
+              formData.iFlags = pcurrentFormsMap->iFlags;
               apConstructedForms->AddForm(formData);
             }
             ++iconstructed;
@@ -2643,9 +2643,9 @@ void BGSConstructFormsInFileMap::ConstructForms(
         } else
           apFile->NextForm(true);
       } else {
-        pforms = pcellBlocks->pPersistentCell;
-        if (pforms)
-          pforms->iFlags.bVisited = true;
+        pcurrentFormsMap = pcellBlocks->pPersistentCell;
+        if (pcurrentFormsMap)
+          pcurrentFormsMap->iFlags.bVisited = true;
         icurrentCellID = apFile->m_currentform.iFormID;
         pLastLoadedCell = 0;
         apFile->NextForm(true);
@@ -2662,7 +2662,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
     } else {
       unsigned int iformID = apFile->m_currentform.iFormID;
       ConstructFormData formData;
-      if (pforms->GetAt(iformID, formData)) {
+      if (pcurrentFormsMap->GetAt(iformID, formData)) {
         if (icurrentWorldID != 0 &&
             (!pLastLoadedWorld || pLastLoadedWorld->iFormID != icurrentWorldID))
           pLastLoadedWorld = TESForm_GetFormByNumericID(icurrentWorldID);
@@ -2699,7 +2699,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
       iendOffset = apFile->m_fileoffset + ilength;
       pcellBlocks = 0;
       pcells = 0;
-      pforms = 0;
+      pcurrentFormsMap = 0;
       if (inewWorldID != 0) {
         icurrentWorldID = inewWorldID;
         BGSConstructWorldSpacesMap::Entry *pentry =
@@ -2710,7 +2710,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
           apFile->NextGroup();
       } else {
         icurrentCellID = apFile->m_currentform.flags;
-        pforms = currentOffsetData.pFormsMap;
+        pcurrentFormsMap = currentOffsetData.pFormsMap;
       }
     }
   }

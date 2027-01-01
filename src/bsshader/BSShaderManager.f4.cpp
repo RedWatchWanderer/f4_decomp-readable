@@ -523,11 +523,11 @@ public:
 bool BSShaderManager::StartMapForInstancing()
 {
     if (binstancing) {
-        for (unsigned int i = 0; i < BSShaderManager_InstanceGroups.size; ++i) {
-            InstanceGroupPtr group = BSShaderManager_InstanceGroups.items()[i];
-            if (group.get()) {
-                group.get()->RemoveAll();
-                BSShaderManager_St->portalGraph->DetachAlwaysRenderChild(group.get());
+        for (unsigned int uig = 0; uig < BSShaderManager_InstanceGroups.size; ++uig) {
+            InstanceGroupPtr spgroup = BSShaderManager_InstanceGroups.items()[uig];
+            if (spgroup.get()) {
+                spgroup.get()->RemoveAll();
+                BSShaderManager_St->portalGraph->DetachAlwaysRenderChild(spgroup.get());
             }
         }
         BSShaderManager_InstanceGroups.clear();

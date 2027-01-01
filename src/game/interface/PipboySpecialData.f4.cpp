@@ -177,16 +177,16 @@ private:
 void PipboySpecialData::Populate(bool) {
   pPlayer_2->valueChanged.RegisterSink(this);
   for (unsigned i = 0; i < 7; ++i) {
-    ActorValueInfo *info = PipboySpecialData_SpecialStatTypesSC[i];
+    ActorValueInfo *valueInfo = PipboySpecialData_SpecialStatTypesSC[i];
     PipboyArray &values = rSpecialsArray;
     PipboyObject *special = values.AddObject();
     special->CreateMember(PipboySpecialData_SpecialNameKeySC,
-                          BSFixedStringCS(info->GetActorValueName()));
+                          BSFixedStringCS(valueInfo->GetActorValueName()));
     special->CreateMember(PipboySpecialData_SpecialValueKeySC, 0);
     special->CreateMember(PipboySpecialData_SpecialModifierKeySC, 0);
     BSString description;
-    info->description.Get(&description, 0);
+    valueInfo->description.Get(&description, 0);
     special->CreateMember(PipboySpecialData_SpecialDescriptionKeySC, DynamicString(description));
-    UpdateSpecial(*special, *info);
+    UpdateSpecial(*special, *valueInfo);
   }
 }

@@ -503,10 +503,10 @@ uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(Po
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker
 
@@ -538,14 +538,14 @@ struct EntryArray
 uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* aP0)
 {
     ArrayAllocatorCall allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
-    uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
-    if (index != uint32_t(-1))
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
+    if (iindex != uint32_t(-1))
     {
-        ArrayEntry** slot = entries + index;
+        ArrayEntry** slot = entries + iindex;
         if (slot)
             *slot = aP0;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 
@@ -1087,9 +1087,9 @@ uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add(ScrapPointerArray* arr
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + index) void*(amValue);
-    return index;
+    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + iindex) void*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add
 
@@ -1108,9 +1108,9 @@ uint32_t ScrapItemArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArr
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(ArrayItem*));
-    new (static_cast<ArrayItem**>(data) + index) ArrayItem*(amValue);
-    return index;
+    uint32_t iindex = AddUninitialized(functor, currentCapacity, sizeof(ArrayItem*));
+    new (static_cast<ArrayItem**>(data) + iindex) ArrayItem*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add
 

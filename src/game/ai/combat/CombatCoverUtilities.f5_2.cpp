@@ -471,7 +471,7 @@ unsigned CombatCoverUtilities::FindConnectedCoverLocations(
   const float squared = delta.Dot(delta);
   const float maximum =
       data.MaximumRange.fMaxRange + fCombatCoverMidPointMaxRangeBuffer.Float();
-  unsigned result = 0;
+  unsigned uiresult = 0;
   if (!(squared < data.MaximumRange.fMinRange * data.MaximumRange.fMinRange ||
         squared > maximum * maximum) &&
       CombatNavmeshCoverEdge_CheckThreatDirection(&arNavmeshEdge, threat)) {
@@ -531,11 +531,11 @@ unsigned CombatCoverUtilities::FindConnectedCoverLocations(
           }
         }
       }
-      result = (validSegment.fEnd >= coverEdge.fLength - 0.0001f ? 2 : 0) |
+      uiresult = (validSegment.fEnd >= coverEdge.fLength - 0.0001f ? 2 : 0) |
                (validSegment.fStart <= 0.0001f ? 1 : 0);
     }
   }
-  return result;
+  return uiresult;
 }
 }   // namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatNavmeshCoverEdge
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

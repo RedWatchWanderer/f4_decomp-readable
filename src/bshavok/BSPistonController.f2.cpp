@@ -82,25 +82,25 @@ BSPistonController::BSPistonController(NiAVObject *apPiston, PistonTarget *apTar
   bEnabled = false;
   if (!apPiston)
     return;
-  NiNode *node = apPiston->IsNode();
-  if (!node)
+  NiNode *ppistonNode = apPiston->IsNode();
+  if (!ppistonNode)
     return;
-  if (NiNode *parent = apPiston->m_pkParent) {
-    parent->m_kLocal.m_Rotate = apPiston->m_kLocal.m_Rotate;
-    parent->m_kLocal.m_Translate = apPiston->m_kLocal.m_Translate;
-    parent->m_kLocal.m_fScale = apPiston->m_kLocal.m_fScale;
+  if (NiNode *pparent = apPiston->m_pkParent) {
+    pparent->m_kLocal.m_Rotate = apPiston->m_kLocal.m_Rotate;
+    pparent->m_kLocal.m_Translate = apPiston->m_kLocal.m_Translate;
+    pparent->m_kLocal.m_fScale = apPiston->m_kLocal.m_fScale;
     apPiston->m_kLocal = NiTransform_IDENTITY;
   }
-  NiAVObject *first = node->m_kChildren_m_pBase[0];
-  if (!first)
+  NiAVObject *pshaft = ppistonNode->m_kChildren_m_pBase[0];
+  if (!pshaft)
     return;
-  NiNode *pshaftNode = first->IsNode();
+  NiNode *pshaftNode = pshaft->IsNode();
   if (!pshaftNode)
     return;
   NiAVObject *pupperMount = pshaftNode->m_kChildren_m_pBase[0];
   if (pupperMount) {
     fPistonLength = fabsf(pupperMount->m_kLocal.m_Translate.x);
-    fShaftLength = fabsf(first->m_kLocal.m_Translate.x);
+    fShaftLength = fabsf(pshaft->m_kLocal.m_Translate.x);
     bEnabled = true;
   }
 }

@@ -374,36 +374,36 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
             csInfo.m_numInstances = shapeInstanceA.getSize();
             csInfo.m_capacity = shapeInstanceA.getSize();
             hknpDynamicCompoundShape* pshape = new hknpDynamicCompoundShape(csInfo);
-            hknpPhysicsSystemData* pSystemData = new hknpPhysicsSystemData();
-            hknpBodyCinfo& bodyCinfo = pSystemData->m_bodyCinfos.expandOne();
+            hknpPhysicsSystemData* psystemData = new hknpPhysicsSystemData();
+            hknpBodyCinfo& bodyCinfo = psystemData->m_bodyCinfos.expandOne();
             bodyCinfo.m_collisionFilterInfo = 0x30001;
             bodyCinfo.m_motionId = 0x7fffffff;
             bodyCinfo.m_shape = pshape;
-            bodyCinfo.m_materialId = hknpMaterialId(static_cast<uint16_t>(pSystemData->m_materials.getSize()));
+            bodyCinfo.m_materialId = hknpMaterialId(static_cast<uint16_t>(psystemData->m_materials.getSize()));
             bodyCinfo.m_flags.orWith(0x100);
-            hknpMaterial& mat = pSystemData->m_materials.expandOne();
+            hknpMaterial& mat = psystemData->m_materials.expandOne();
             mat.m_triggerType = 2;
             mat.synchronizeFlags();
-            pSystemData->m_referencedObjects.pushBack(hkRefPtr<const hkReferencedObject>(pshape));
+            psystemData->m_referencedObjects.pushBack(hkRefPtr<const hkReferencedObject>(pshape));
             pshape->removeReference();
-            bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*pSystemData);
-            pSystemData->removeReference();
+            bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*psystemData);
+            psystemData->removeReference();
             uint8_t bCreated;
             (NiObjectNET_GetOrCreateExtraData_lambda_be24b7a4(apObj, &BSXFlags_TagS, &bCreated))->flags |= 2;
             {
                 AllocationTagScope tagScope(0x41);
-                bhkNPCollisionObject* pCollision = new bhkNPCollisionObject(0, *psystem);
-                pCollision->SetSceneObject(apObj);
+                bhkNPCollisionObject* pcol = new bhkNPCollisionObject(0, *psystem);
+                pcol->SetSceneObject(apObj);
                 {
                   NiUpdateData UpdateData;
                   pnode->Update(UpdateData);
                 }
                 if (pParentCell)
                 {
-                    bhkWorld* pWorld = pParentCell->GetHavokWorld();
-                    if (pWorld)
+                    bhkWorld* pw = pParentCell->GetHavokWorld();
+                    if (pw)
                     {
-                        pCollision->AddToWorld(pWorld);
+                        pcol->AddToWorld(pw);
                     }
                 }
             }

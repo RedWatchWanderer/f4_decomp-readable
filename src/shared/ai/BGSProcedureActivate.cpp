@@ -2944,9 +2944,9 @@ struct BSPathingSolution
 
 void BSPathingSolution::BSPathingSolution_MakeSplineForNodes(uint32_t auiFirstNodeIndex, void* arOutSpline)
 {
-    Entry* a = &CurrentPathingNodes_pBuffer[auiFirstNodeIndex];
-    Entry* b = &CurrentPathingNodes_pBuffer[auiFirstNodeIndex + 1];
-    BSPathingSpline_SetKeys_NiPoint3(arOutSpline, a, a->sub, b, b->sub, false);
+    Entry* rfirstNode = &CurrentPathingNodes_pBuffer[auiFirstNodeIndex];
+    Entry* rsecondNode = &CurrentPathingNodes_pBuffer[auiFirstNodeIndex + 1];
+    BSPathingSpline_SetKeys_NiPoint3(arOutSpline, rfirstNode, rfirstNode->sub, rsecondNode, rsecondNode->sub, false);
 }
 }   // namespace ns_BSPathingSolution_MakeSplineForNodes
 

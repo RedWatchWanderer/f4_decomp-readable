@@ -1015,11 +1015,11 @@ typedef const char* (*GetNameFn)(void* self);
 void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem& arEnchantment, const EffectItemArray* arEffectDataA, bool abWeapon)
 {
     void* pDefaultObjects = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    void* pCastingForm = ((BGSDefaultObjectManager*)pDefaultObjects)->pObjectArray[240 + (abWeapon ? -1 : 0)];
+    void* pbase = ((BGSDefaultObjectManager*)pDefaultObjects)->pObjectArray[240 + (abWeapon ? -1 : 0)];
 
     void** vtable = *(void***)&arEnchantment;
-    if (pCastingForm != nullptr) {
-        ((CopyFormFn)vtable[54])(&arEnchantment, pCastingForm);
+    if (pbase != nullptr) {
+        ((CopyFormFn)vtable[54])(&arEnchantment, pbase);
     } else {
         int weapon = abWeapon != 0;
         ((SetCastingFn)vtable[104])(&arEnchantment, weapon);
@@ -1089,16 +1089,16 @@ void MagicItem_RemoveEffect(MagicItem* destination, void* item);
 
 void BGSCreatedObjectManager_SetEffectItemData(BSTArray_EffectItem* arEffectDataA, MagicItem& arCreatedItem)
 {
-    uint32_t index = 0;
+    uint32_t i = 0;
 
-    for (; index < arEffectDataA->iSize; ++index)
+    for (; i < arEffectDataA->iSize; ++i)
     {
-        if (index < arCreatedItem.listOfEffects_iSize)
+        if (i < arCreatedItem.listOfEffects_iSize)
         {
-            void* existing = arCreatedItem.listOfEffects_pBuffer[index];
+            void* existing = arCreatedItem.listOfEffects_pBuffer[i];
             if (existing != 0)
             {
-                EffectItem_Copy(existing, &arEffectDataA->pBuffer[index]);
+                EffectItem_Copy(existing, &arEffectDataA->pBuffer[i]);
                 continue;
             }
         }
@@ -1111,7 +1111,7 @@ void BGSCreatedObjectManager_SetEffectItemData(BSTArray_EffectItem* arEffectData
         if (storage != 0)
         {
             EffectItem* base = arEffectDataA->pBuffer;
-            item = EffectItem_ctor(storage, &base[index]);
+            item = EffectItem_ctor(storage, &base[i]);
         }
         else
         {
@@ -1122,8 +1122,8 @@ void BGSCreatedObjectManager_SetEffectItemData(BSTArray_EffectItem* arEffectData
         MagicItem_AddEffect(&arCreatedItem, item);
     }
 
-    for (; index < arCreatedItem.listOfEffects_iSize; ++index)
-        MagicItem_RemoveEffect(&arCreatedItem, arCreatedItem.listOfEffects_pBuffer[index]);
+    for (; i < arCreatedItem.listOfEffects_iSize; ++i)
+        MagicItem_RemoveEffect(&arCreatedItem, arCreatedItem.listOfEffects_pBuffer[i]);
 }
 }   // namespace ns_BGSCreatedObjectManager_SetEffectItemData
 
@@ -1336,13 +1336,13 @@ struct MagicItem {
 };
 bool MatchesHelper(MagicItem* apItem, BSTArray_EffectItem* arEffectDataA) {
     if (apItem && arEffectDataA->iSize == apItem->listOfEffects_iSize) {
-        bool ok = true;
-        for (unsigned int i = 0; i < arEffectDataA->iSize && ok; ++i) {
+        bool bretval = true;
+        for (unsigned int i = 0; i < arEffectDataA->iSize && bretval; ++i) {
             EffectItem* o = i < apItem->listOfEffects_iSize ? apItem->listOfEffects_pBuffer[i] : 0;
             EffectItem* d = arEffectDataA->pBuffer;
-            ok = !d[i].Compare(o);
+            bretval = !d[i].Compare(o);
         }
-        return ok;
+        return bretval;
     }
     return false;
 }
@@ -1422,10 +1422,10 @@ void MagicItemCreationHelpers_SaveCreatedItem(BGSSaveGameBuffer* apSaveGameBuffe
         apSaveGameBuffer->iBufferPosition = value5;
         uint32_t uieffectcount = arData.pCreatedItem->listOfEffects_iSize;
         BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, uieffectcount);
-        for (uint32_t i = 0; i < uieffectcount; ++i)
+        for (uint32_t ieffect = 0; ieffect < uieffectcount; ++ieffect)
         {
             MagicItem* obj = arData.pCreatedItem;
-            void* item = (i < obj->listOfEffects_iSize) ? obj->listOfEffects_pBuffer[i] : 0;
+            void* item = (ieffect < obj->listOfEffects_iSize) ? obj->listOfEffects_pBuffer[ieffect] : 0;
             if (item != 0)
             {
                 EffectItem_SaveGame(item, apSaveGameBuffer);
@@ -1569,26 +1569,26 @@ struct MemoryContext {
 namespace MagicItemCreationHelpers {
 // src: PC_PDB_2019 0x140d15b00
 AlchemyItem *CreateNewPotion(const BSTArray<EffectItem> &arEffectDataA, bool abPoison) {
-  AlchemyItem *ptemp = new AlchemyItem;
+  AlchemyItem *pretpot = new AlchemyItem;
   TESForm *pDefault = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objectArray[abPoison ? 246 : 245];
   if (pDefault) {
-    ptemp->Copy(pDefault);
-    ptemp->CopyBoundData((TESBoundObject *)pDefault);
+    pretpot->Copy(pDefault);
+    pretpot->CopyBoundData((TESBoundObject *)pDefault);
   } else {
-    ptemp->SetCastingType(1);
-    ptemp->SetDelivery(abPoison ? 1 : 0);
+    pretpot->SetCastingType(1);
+    pretpot->SetDelivery(abPoison ? 1 : 0);
   }
   if (arEffectDataA.size)
-    BGSCreatedObjectManager::SetEffectItemData(arEffectDataA, *ptemp);
-  if (EffectItem *pEffect = ptemp->GetEffect(0)) {
-    char buffer[260];
-    FormatTextBuffer(buffer, 260, "%s%s", abPoison ? sCreatedPoisonNamePrefix.uValue.str : sCreatedPotionNamePrefix.uValue.str,
+    BGSCreatedObjectManager::SetEffectItemData(arEffectDataA, *pretpot);
+  if (EffectItem *pEffect = pretpot->GetEffect(0)) {
+    char ptemp[260];
+    FormatTextBuffer(ptemp, 260, "%s%s", abPoison ? sCreatedPoisonNamePrefix.uValue.str : sCreatedPotionNamePrefix.uValue.str,
                      pEffect->pEffectSetting->fullName.GetFullName());
     MemoryContext context(98);
-    ptemp->fullName.strFullName.SetString(buffer);
+    pretpot->fullName.strFullName.SetString(ptemp);
   }
-  BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(ptemp);
-  return ptemp;
+  BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(pretpot);
+  return pretpot;
 }
 }
 }   // namespace ns_MagicItemCreationHelpers_CreateNewPotion
@@ -1766,31 +1766,31 @@ struct BSTScatterTableKernel {
 bool BSTScatterTableKernel::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t& arKey, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor& arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* cur = &apTable[auiHashValue & (uiSize - 1)];
-        if (cur->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
             uint32_t k = arKey;
             BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->Key == k) {
+                if (pentry->Key == k) {
                     removed = true;
-                    *arFunctor.pValueStore = cur->Value;
-                    BSTScatterTableEntry* next = cur->pNext;
-                    if (next == pTerminator) {
+                    *arFunctor.pValueStore = pentry->Value;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == pTerminator) {
                         if (prev) {
                             prev->pNext = pTerminator;
                         }
-                        cur->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        cur->pNext = 0;
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != pTerminator);
+            } while (!removed && pentry != pTerminator);
         }
     }
     return removed;
@@ -1819,28 +1819,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Item == *arKey) {
+                if (pentry->Item == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1864,13 +1864,13 @@ struct BSTArray_BGSCreatedObjectManager_CreatedMagicItemData
 uint32_t Find_BGSCreatedObjectManager(BSTArray_BGSCreatedObjectManager_CreatedMagicItemData* arArray, void** arValue, uint32_t aiStartIndex, bool (*arFunctor)(Entry*, void*))
 {
     uint32_t isize = arArray->iSize;
-    uint32_t result = -1;
-    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i)
+    uint32_t iretIndex = -1;
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == -1; ++i)
     {
         if (arFunctor(&arArray->pBuffer[i], *arValue))
-            result = i;
+            iretIndex = i;
     }
-    return result;
+    return iretIndex;
 }
 }   // namespace ns_Find_BGSCreatedObjectManager
 
@@ -2328,17 +2328,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_MagicItem_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2563,14 +2563,14 @@ struct BSTScatterTableKernel {
 bool BSTScatterTableKernel::Insert(BSTScatterTableEntry* entries, uint32_t auiHashValue, const Key& aKey, const Val& aValue) {
     bool inserted = false;
     if (entries) {
-        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
+        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
         Key k = aKey;
-        if (!slot->pNext) {
-            FillEntry(slot, k, aValue, pTerminator);
+        if (!phead->pNext) {
+            FillEntry(phead, k, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* cur = slot;
+            BSTScatterTableEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->key == k) {
@@ -2586,19 +2586,19 @@ bool BSTScatterTableKernel::Insert(BSTScatterTableEntry* entries, uint32_t auiHa
                 BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSCreatedObjectManager(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
                     BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        FillEntry(spare, aKey, aValue, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        FillEntry(spare, aKey, aValue, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         BSTScatterTableEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         prev->pNext = spare;
-                        FillEntry(slot, aKey, aValue, pTerminator);
+                        FillEntry(phead, aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }
@@ -2637,13 +2637,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Item == *aKey) {
                     result = true;
@@ -2656,18 +2656,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MagicItem_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -2920,8 +2920,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 BSTSmartPointer* BSTSmartPointer_operator_assign_AlchemyItem(BSTSmartPointer* self, AlchemyItem* apRhs)
 {
-    AlchemyItem* value1 = self->pPtr;
-    if (apRhs != value1) {
+    AlchemyItem* ptmp = self->pPtr;
+    if (apRhs != ptmp) {
         if (apRhs != 0) {
             uint8_t result2 = TESForm_IsCreated(reinterpret_cast<char*>(apRhs));
             if (result2 != 0) {
@@ -2933,13 +2933,13 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_AlchemyItem(BSTSmartPointer* se
             }
         }
         self->pPtr = apRhs;
-        if (value1 != 0) {
-            uint8_t result8 = TESForm_IsCreated(reinterpret_cast<char*>(value1));
+        if (ptmp != 0) {
+            uint8_t result8 = TESForm_IsCreated(reinterpret_cast<char*>(ptmp));
             if (result8 != 0) {
-                uint8_t value9 = value1->cFormType;
+                uint8_t value9 = ptmp->cFormType;
                 if (value9 == 0x30) {
                     char* value10 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                    BGSCreatedObjectManager_DecrementRef(value10, value1);
+                    BGSCreatedObjectManager_DecrementRef(value10, ptmp);
                 }
             }
         }
@@ -3230,12 +3230,12 @@ struct EffectItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void EffectItemArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    EffectItem* item = &static_cast<EffectItem*>(data)[aiStartIndex];
+    EffectItem* ploc = &static_cast<EffectItem*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->EffectItem_ctor_2();
+        if (ploc) {
+            ploc->EffectItem_ctor_2();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ConstructDefaultItems
@@ -3786,19 +3786,19 @@ void BSTScatterTableBase_Rehash_BGSCreatedObjectManager(Table_BSTScatterTableBas
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -3863,19 +3863,19 @@ void BSTScatterTableBase_Rehash_MagicItem_BSTSetKeyValuePolicy(Table_BSTScatterT
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

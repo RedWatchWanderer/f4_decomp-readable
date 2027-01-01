@@ -2906,13 +2906,13 @@ bool BSTArray<BSString, BSTArrayHeapAllocator>::CopyTo<BSString, BSTArrayHeapAll
         if (!arDestArray.Reserve(size))
             return false;
 
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         uint32_t index = 0;
         BSTArrayConstIterator<BSString> itObj = BSTArray_begin_CreationClubMenu();
         BSTArrayConstIterator<BSString> lastObj = end();
         for (BSStringArrayIter it(itObj.pCurrent), last(lastObj.pCurrent); it != last; ++it)
         {
-            if (index < oldSize)
+            if (index < originalSize)
             {
                 arDestArray[index++] = *it;
             }
@@ -3022,13 +3022,13 @@ bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::CopyTo<BSPlatform::
         if (!arDestArray.Reserve(size))
             return false;
 
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         uint32_t index = 0;
         BSTArrayConstIterator<BSPlatform::BNetImage> itObj = BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_begin();
         BSTArrayConstIterator<BSPlatform::BNetImage> lastObj = end();
         for (BNetImageArrayIter it(itObj.pCurrent), last(lastObj.pCurrent); it != last; ++it)
         {
-            if (index < oldSize)
+            if (index < originalSize)
             {
                 arDestArray[index++] = *it;
             }
@@ -3106,14 +3106,14 @@ bool BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::Co
             return bAllocated;
     }
 
-    const uint32_t uiDestSize = arDestArray.size;
+    const uint32_t originalSize = arDestArray.size;
     uint32_t uiIndex = 0;
     {
         const const_iterator& rBegin = BSTArray_begin_BSPlatform();
         const const_iterator& rEnd = end();
         for (const_iterator kIter = rBegin, kEnd = rEnd; kIter != kEnd; ++kIter)
         {
-            if (uiIndex < uiDestSize)
+            if (uiIndex < originalSize)
                 arDestArray[uiIndex++] = *kIter;
             else
                 arDestArray.Add(*kIter);
@@ -3210,13 +3210,13 @@ bool BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::CopyTo<BSPlatfor
         if (!arDestArray.Reserve(size))
             return false;
 
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         uint32_t index = 0;
         BNetPlatformConstIter itObj = begin();
         BNetPlatformConstIter lastObj = end();
         for (Iter it(itObj.p), last(lastObj.p); it != last; ++it)
         {
-            if (index < oldSize)
+            if (index < originalSize)
             {
                 arDestArray[index] = *it;
                 ++index;
@@ -3321,13 +3321,13 @@ bool BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::CopyTo<BSP
         if (!arDestArray.Reserve(size))
             return false;
 
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         uint32_t index = 0;
         BNetPlatformConstIter itObj = begin();
         BNetPlatformConstIter lastObj = end();
         for (Iter it(itObj.p), last(lastObj.p); it != last; ++it)
         {
-            if (index < oldSize)
+            if (index < originalSize)
             {
                 arDestArray[index] = *it;
                 ++index;

@@ -236,10 +236,10 @@ void BGSArtObjectCloneTask::BGSArtObjectCloneTask_DoRequestHandles()
     void* model = art ? art->model : 0;
     args.unknown000 = 0;
     args.flags = (args.flags & 0xfd) | 0x3d;
-    int result = TESModelDB_Request(model, &modelHandle, this, &args);
-    if (result == 6 || result == 0) {
+    int ec = TESModelDB_Request(model, &modelHandle, this, &args);
+    if (ec == 6 || ec == 0) {
         BSFixedString name;
-        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, &modelHandle, result == 6, BSFixedString_ctor(&name));
+        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, &modelHandle, ec == 6, BSFixedString_ctor(&name));
         BSFixedString_dtor(&name);
     }
     EntryBase* entry = modelHandle.pEntry;
@@ -583,24 +583,24 @@ public:
 // src: PC_PDB_2019 0x1402e5e20
 uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor& aFunctor) {
     uint32_t* pCur = &BusyList;
-    uint32_t idx = *pCur;
-    while (idx != 0xFFFFFFFFu) {
-        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
+    uint32_t curr = *pCur;
+    while (curr != 0xFFFFFFFFu) {
+        BSResource_Entry* pEntry = HandlesA.Data()[curr].pEntry;
         if (pEntry) {
             uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[curr].pEntry;
                 if (pResched) {
                     BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, pResched, aFunctor.aeNewPriority);
                 }
-                pCur = &HandlesA.Data()[idx].uiNext;
-                idx = *pCur;
+                pCur = &HandlesA.Data()[curr].uiNext;
+                curr = *pCur;
                 continue;
             }
         }
-        *pCur = HandlesA.Data()[idx].uiNext;
+        *pCur = HandlesA.Data()[curr].uiNext;
         --uiBusyCount;
-        idx = *pCur;
+        curr = *pCur;
     }
     return uiBusyCount;
 }

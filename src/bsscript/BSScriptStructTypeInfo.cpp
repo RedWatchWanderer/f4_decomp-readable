@@ -2029,16 +2029,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_unsigned_int* entrie
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_unsigned_int* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_BSFixedString_unsigned_int* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_unsigned_int), entry, sizeof(BSTScatterTableEntry_BSFixedString_unsigned_int));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -2316,23 +2316,23 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
     functor.allocator = a;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     auto t1 = a->capacity;
-    uint32_t index = BSTArrayBase_AddUninitialized(&a->size, &functor, t1, 0x28);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&a->size, &functor, t1, 0x28);
     Functor* dead = (Functor*)&functor;
     dead->vftable = BSTArrayBase_IAllocatorFunctor_vftable;
-    StructVar* __restrict item = (StructVar*)((uint8_t*)a->data + (uint64_t)index * 40);
-    if (item)
+    StructVar* __restrict ploc = (StructVar*)((uint8_t*)a->data + (uint64_t)iindex * 40);
+    if (ploc)
     {
-        Variable* var = &item->InitialValue;
+        Variable* var = &ploc->InitialValue;
         *(void**)var = 0;
         *(void**)((uint8_t*)var + 8) = 0;
         *(uint32_t*)var = 0;
         BSScript_Variable_Assign(var, &amValue->InitialValue);
-        item->VarType_uData = amValue->VarType_uData;
-        BSFixedString_ctor_2(&item->sDocString, &amValue->sDocString);
-        item->uiUserFlags = amValue->uiUserFlags;
-        item->bIsConst = amValue->bIsConst;
+        ploc->VarType_uData = amValue->VarType_uData;
+        BSFixedString_ctor_2(&ploc->sDocString, &amValue->sDocString);
+        ploc->uiUserFlags = amValue->uiUserFlags;
+        ploc->bIsConst = amValue->bIsConst;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add
 
@@ -2488,16 +2488,16 @@ struct BSTArray_BSScript_StructTypeInfo_StructVar
 
 void BSTArray_BSScript_StructTypeInfo_StructVar::BSTArray_DestructItems_StructTypeInfo(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSScript_StructTypeInfo_StructVar* entry = pBuffer + aiStartIndex;
+    BSScript_StructTypeInfo_StructVar* ploc = pBuffer + aiStartIndex;
     if (!aiCount)
         return;
 
     size_t remaining = aiCount;
     do
     {
-        BSFixedString_dtor(&entry->sDocString);
-        BSScript_Variable_Cleanup(&entry->InitialValue);
-        ++entry;
+        BSFixedString_dtor(&ploc->sDocString);
+        BSScript_Variable_Cleanup(&ploc->InitialValue);
+        ++ploc;
     }
     while (--remaining);
 }

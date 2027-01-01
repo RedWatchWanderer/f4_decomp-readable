@@ -112,9 +112,9 @@ extern void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject *, const NiPoint3 &
 bool GrenadeProjectile::ProcessBounce() {
     if (ImpactsA.size) {
         NiAVObject *object = Get3D();
-        ImpactData &impact = *static_cast<ImpactData *>(ImpactsA.data);
+        ImpactData &rimpact = *static_cast<ImpactData *>(ImpactsA.data);
         bhkWorld_UpdatePosition(object, true, false);
-        object->m_kLocal.m_Translate = impact.kLocation + impact.kNormal * object->m_kWorldBound.m_fRadius;
+        object->m_kLocal.m_Translate = rimpact.kLocation + rimpact.kNormal * object->m_kWorldBound.m_fRadius;
         NiUpdateData UpdateData;
         NiAVObject_Update(object, UpdateData);
         NiPoint3 reflectedVelocity = NiPoint3::ZERO;
@@ -122,8 +122,8 @@ bool GrenadeProjectile::ProcessBounce() {
         const NiPoint3 axis(col.x, col.y, col.z);
         NiPoint3 accum = axis * -1.0f;
         NiPoint3_UnitizeVector(accum);
-        NiPoint3_UnitizeVector(impact.kNormal);
-        reflectedVelocity = (impact.kNormal * impact.kNormal.Dot(accum) - accum) * 2.0f + accum;
+        NiPoint3_UnitizeVector(rimpact.kNormal);
+        reflectedVelocity = (rimpact.kNormal * rimpact.kNormal.Dot(accum) - accum) * 2.0f + accum;
         reflectedVelocity *= Projectile_GetProjectileBase(this)->Data.speed;
         WorldLock lock(TESObjectCELL_GetbhkWorld(pParentCell));
         bhkUtilFunctions_AddVelocity_NiPoint3(object, reflectedVelocity, true);

@@ -798,7 +798,7 @@ public:
 bool BGSSaveLoadChangesMap::RemoveChanges(unsigned int aiFormID)
 {
 	const unsigned int uiFormID = aiFormID;
-	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kAutoLock(kLock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(kLock);
 	BGSFormChanges changes;
 	FormChangesKernel& kMap = kChangesMap;
 	unsigned int uiHash = kMap.GetHash(uiFormID);

@@ -149,9 +149,9 @@ void BSTerrainEffect::BeginEffect()
         ProcessForwardableRequest(spModel, &updateData);
         NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(spModel);
         if (pmanager && 0 < pmanager->m_usESize) {
-            NiControllerSequence* pSequence = pmanager->m_pSequences[0];
-            pSequence->m_fOffset = fAge - fCellAppTime;
-            pSequence->Activate(0, false, 1.0f, 0.0f, 0, false);
+            NiControllerSequence* psequence = pmanager->m_pSequences[0];
+            psequence->m_fOffset = fAge - fCellAppTime;
+            psequence->Activate(0, false, 1.0f, 0.0f, 0, false);
         }
         spModel->m_uFlags &= ~8ui64;
         spPhysWorld = pCell->GetHavokWorld();

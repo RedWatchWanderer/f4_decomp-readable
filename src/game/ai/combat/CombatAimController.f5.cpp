@@ -920,10 +920,10 @@ void CombatProjectileAimController::CalculateSuppressiveFireLocation() {
                            NonnegativeHeight(HeightOffset(attacker) + TargetLocation.z - TargetLocationOffset.z))
             : NiPoint3(0.0f, 0.0f, CombatUtilities::GetTargetAttackOffset(sptarget.pObject, location).z);
     if (!IsTargetSeen() && GetTargetLastKnownLocation(targetLastKnownLocation)) {
-        NiPoint3 direction(targetLastKnownLocation.x - TargetLocation.x,
+        NiPoint3 movementVec(targetLastKnownLocation.x - TargetLocation.x,
                            targetLastKnownLocation.y - TargetLocation.y, 0.0f);
-        direction.Unitize();
-        TargetLocation -= direction * fCombatAimProjectileSuppressiveFirePullbackDistance_uValue_str;
+        movementVec.Unitize();
+        TargetLocation -= movementVec * fCombatAimProjectileSuppressiveFirePullbackDistance_uValue_str;
     }
     CalculateAimLocation(AnticipatedFireLocation, *sptarget.pObject, TargetLocationOffset, false, TargetLocation,
                          aimLocation, fImpactTime);

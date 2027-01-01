@@ -6482,23 +6482,23 @@ void GraphPhysicsStepListener::AfterWholePhysicsUpdate_FinishImpl()
 
     uint32_t pendingCount = GraphOverflowA_iSize;
 
-    for (uint32_t index = 0; index < uiCurrIndex; ++index)
+    for (uint32_t i = 0; i < uiCurrIndex; ++i)
     {
-        AnimationGraph* graph = activeGraphs[index];
-        BShkbAnimationGraph_MoveCharacter(graph, DeferredMovesA_pBuffer[index]);
+        AnimationGraph* graph = activeGraphs[i];
+        BShkbAnimationGraph_MoveCharacter(graph, DeferredMovesA_pBuffer[i]);
         graph->character->m_wroteTransformToCharacter = 0;
-        AnimationGraph* stored = activeGraphs[index];
+        AnimationGraph* stored = activeGraphs[i];
         if (stored != 0)
         {
-            activeGraphs[index] = 0;
+            activeGraphs[i] = 0;
             ReleaseGraph(stored);
         }
     }
 
-    for (uint32_t index = 0; index < pendingCount; ++index)
+    for (uint32_t i = 0; i < pendingCount; ++i)
     {
-        AnimationGraph* graph = static_cast<AnimationGraph**>(pendingGraphs.data)[index];
-        BShkbAnimationGraph_MoveCharacter(graph, DeferredMovesA_pBuffer[uiCurrIndex + index]);
+        AnimationGraph* graph = static_cast<AnimationGraph**>(pendingGraphs.data)[i];
+        BShkbAnimationGraph_MoveCharacter(graph, DeferredMovesA_pBuffer[uiCurrIndex + i]);
         graph->character->m_wroteTransformToCharacter = 0;
     }
 
@@ -6603,12 +6603,12 @@ void GraphPhysicsStepListener::AfterWholePhysicsUpdate_GenerateGraphImpl(
     int aiNumThreads, hkTaskGraph *apTaskGraphOut) {
   hkMonitorStream &stream = hkMonitorStream::getInstance();
   stream.timer("TtGraphPhysicsStepListener-AfterWholePhysicsUpdate_GenerateGraph");
-  unsigned count = GraphOverflowA.size;
+  unsigned uiOverflowSize = GraphOverflowA.size;
   BShkbAnimationGraph::DeferredMove identityMove;
   identityMove.WorldFromModel_m_translation.setZero();
   identityMove.WorldFromModel_m_rotation = g_vectorfConstants_32_m128_f32_0;
   identityMove.WorldFromModel_m_scale = g_vectorfConstants_3_m128_f32_0;
-  DeferredMovesA.AddN(identityMove, uiCurrIndex + count);
+  DeferredMovesA.AddN(identityMove, uiCurrIndex + uiOverflowSize);
   for (unsigned i = 0; i < uiCurrIndex; ++i) {
     hkReferencedObject *task = new hkBSFinishGraphPhysicsUpdateTask(
         GraphsToUpdateA[i], DeferredMovesA.begin() + i);
@@ -6616,7 +6616,7 @@ void GraphPhysicsStepListener::AfterWholePhysicsUpdate_GenerateGraphImpl(
     info.m_task.setAndDontIncrementRefCount(task);
     info.m_multiplicity = 1;
   }
-  for (unsigned i = 0; i < count; ++i) {
+  for (unsigned i = 0; i < uiOverflowSize; ++i) {
     hkReferencedObject *task = new hkBSFinishGraphPhysicsUpdateTask(
         GraphOverflowA[i], &DeferredMovesA[uiCurrIndex + i]);
     hkTaskGraph::Task &info = apTaskGraphOut->m_tasks.expandOne();
@@ -6662,21 +6662,21 @@ extern "C" void GraphPhysicsStepListener_BeforeWholePhysicsUpdate_GenerateGraphI
     (void)aiNumThreads; (void)apTaskGraphOut;
     MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     if (stream->cur < stream->end) {
-        MonitorEntry* e = stream->cur;
-        e->name = "TtGraphPhysicsStepListener-BeforeWholePhysicsUpdate";
-        e->time = (uint32_t)__rdtsc();
-        stream->cur = e + 1;
+        MonitorEntry* h = stream->cur;
+        h->name = "TtGraphPhysicsStepListener-BeforeWholePhysicsUpdate";
+        h->time = (uint32_t)__rdtsc();
+        stream->cur = h + 1;
     }
 
     if (self->uiCurrIndex != 0) {
         char buf[0x8000];
-        void* aligned = (void*)(((uintptr_t)buf + 15) & ~(uintptr_t)15);
+        void* pmem = (void*)(((uintptr_t)buf + 15) & ~(uintptr_t)15);
         for (uint32_t i = 0; i < self->uiCurrIndex; ++i) {
-            BShkbAnimationGraph_BeforeWholePhysicsUpdate(self->GraphsToUpdateA[i], aligned);
+            BShkbAnimationGraph_BeforeWholePhysicsUpdate(self->GraphsToUpdateA[i], pmem);
         }
         uint32_t extra = self->GraphOverflowA_iSize;
         for (uint32_t i = 0; i < extra; ++i) {
-            BShkbAnimationGraph_BeforeWholePhysicsUpdate(self->GraphOverflowA_pBuffer[i], aligned);
+            BShkbAnimationGraph_BeforeWholePhysicsUpdate(self->GraphOverflowA_pBuffer[i], pmem);
         }
     }
 
@@ -7896,9 +7896,9 @@ void BlockQueue::BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Clear(bool f
     ppTail = &pHead;
     if (freeMemory) {
         while (pAvail) {
-            QueueBlock* next = pAvail->pNext;
+            QueueBlock* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -7973,9 +7973,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8054,9 +8054,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8133,9 +8133,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8212,9 +8212,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8332,7 +8332,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     while (pHead != NULL) { PopFront(abFreeMemory); }
     pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
     if (abFreeMemory) {
-        while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
+        while (pAvail != NULL) { Page* pnext = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = pnext; }
     }
 }
 }   // namespace ns_BSTObjectArena_Clear_SavedManualSelectorGeneratorData
@@ -8407,9 +8407,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8488,9 +8488,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8567,9 +8567,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8646,9 +8646,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8729,9 +8729,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8766,7 +8766,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     while (pHead != NULL) { PopFront(abFreeMemory); }
     pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
     if (abFreeMemory) {
-        while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
+        while (pAvail != NULL) { Page* pnext = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = pnext; }
     }
 }
 }   // namespace ns_BSTObjectArena_Clear_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2
@@ -8830,7 +8830,7 @@ void BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32::Clear(bool abFre
     while (pHead != NULL) { PopFront(abFreeMemory); }
     pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
     if (abFreeMemory) {
-        while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
+        while (pAvail != NULL) { Page* pnext = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = pnext; }
     }
 }
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Clear
@@ -8864,7 +8864,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     while (pHead != NULL) { PopFront(abFreeMemory); }
     pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
     if (abFreeMemory) {
-        while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
+        while (pAvail != NULL) { Page* pnext = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = pnext; }
     }
 }
 }   // namespace ns_BSTObjectArena_Clear_SavedIntervalTransitionInfo
@@ -8939,9 +8939,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -10463,26 +10463,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_float_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_float_BSTScatterTableScrapAllocator
 
@@ -10503,21 +10503,21 @@ struct BSTScatterTableKernel {
 
 BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t aHashValue, BSFixedString* aKey)
 {
-    BSTScatterTableEntry* found = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable != 0) {
-        BSTScatterTableEntry* entry = &apTable[(table->uiSize - 1) & aHashValue];
-        if (entry != 0 && entry->pNext != 0) {
+        BSTScatterTableEntry* pentry = &apTable[(table->uiSize - 1) & aHashValue];
+        if (pentry != 0 && pentry->pNext != 0) {
             void* wanted = aKey->pData;
             do {
-                if (entry->Key == wanted) {
-                    found = entry;
+                if (pentry->Key == wanted) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != 0 && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_4
 
@@ -10555,22 +10555,22 @@ public:
 // src: PC_PDB_2019 0x141641060
 BSTScatterTableEntry_BSFixedString_SavedPoseMatchingGenData const* BSTScatterTableKernel<BSTScatterTableTraits_BSFixedString_SavedPoseMatchingGenData>::GetAt(BSTScatterTableEntry_BSFixedString_SavedPoseMatchingGenData const* apTable, unsigned int aHashValue, BSFixedString const& aKey) const
 {
-    Entry const* result = 0;
+    Entry const* presult = 0;
     if (apTable) {
         unsigned int mask = *(unsigned int*)(this + 4) - 1;
-        Entry const* entry = &apTable[mask & aHashValue];
-        if (entry && entry->pNext) {
+        Entry const* pentry = &apTable[mask & aHashValue];
+        if (pentry && pentry->pNext) {
             void const* wanted = aKey.pData;
             do {
-                if (entry->key.pData == wanted) {
-                    result = entry;
+                if (pentry->key.pData == wanted) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != *(Entry**)(this + 0x10));
+                pentry = pentry->pNext;
+            } while (pentry && pentry != *(Entry**)(this + 0x10));
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_5
 
@@ -10597,21 +10597,21 @@ const WideScatterLookupEntry* FindWideScatterEntry(const WideScatterLookupTable*
                                                     const WideScatterLookupEntry* entries,
                                                     uint32_t hash, const uintptr_t& key)
 {
-    const WideScatterLookupEntry* match = nullptr;
+    const WideScatterLookupEntry* presult = nullptr;
     if (entries) {
-        const WideScatterLookupEntry* entry = &entries[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
+        const WideScatterLookupEntry* pentry = &entries[hash & (table->uiSize - 1)];
+        if (pentry && pentry->pNext) {
             const uintptr_t searchKey = key;
             do {
-                if (entry->Key == searchKey) {
-                    match = entry;
+                if (pentry->Key == searchKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return match;
+    return presult;
 }
 
 // @f4 0x1416411c0  bscore/BSTScatterTable.h:301
@@ -10626,26 +10626,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2
 
@@ -12427,35 +12427,35 @@ void BSTScatterTableKernel_SetAt_short_BSTScatterTableDefaultKVStorage_BSTScatte
 void GrowShortKeyScrapScatterTable(BSTScatterTableBase* table)
 {
     const uint32_t oldCapacity = table->uiSize;
-    ShortKeyScatterBucket* oldBuckets = table->pTable;
-    const uint32_t capacity = oldCapacity != 0 ? 2 * oldCapacity : 8;
+    ShortKeyScatterBucket* poldTable = table->pTable;
+    const uint32_t uinewsize = oldCapacity != 0 ? 2 * oldCapacity : 8;
 
     ShortKeyScatterBucket* buckets = static_cast<ShortKeyScatterBucket*>(
-        ScrapHeap_Allocate(table->pThreadScrapHeap, size_t(capacity) * sizeof(ShortKeyScatterBucket), 16));
-    table->uiSize = capacity;
-    table->uiFree = capacity;
+        ScrapHeap_Allocate(table->pThreadScrapHeap, size_t(uinewsize) * sizeof(ShortKeyScatterBucket), 16));
+    table->uiSize = uinewsize;
+    table->uiFree = uinewsize;
     table->pTable = buckets;
-    table->uiLastFree = capacity;
+    table->uiLastFree = uinewsize;
 
     if (buckets) {
-        for (uint32_t remaining = capacity; remaining != 0; --remaining, ++buckets) {
+        for (uint32_t remaining = uinewsize; remaining != 0; --remaining, ++buckets) {
             buckets->next = nullptr;
         }
     }
 
-    if (oldBuckets) {
-        ShortKeyScatterBucket* entry = oldBuckets;
-        uint32_t remaining = oldCapacity;
-        while (remaining != 0) {
-            --remaining;
-            if (entry->next) {
+    if (poldTable) {
+        ShortKeyScatterBucket* pentry = poldTable;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(table, table->pTable, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSTScatterTableKernel_SetAt_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(table, table->pTable, hash, pentry);
             }
-            ++entry;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(table->pThreadScrapHeap, oldBuckets);
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
@@ -12492,33 +12492,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSFixedString_short_BSTScatterTableScrapAllocator()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_BSFixedString_short* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_BSFixedString_short* data = (BSTScatterTableEntry_BSFixedString_short*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BSFixedString_short), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_BSFixedString_short* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_BSFixedString_short* data = (BSTScatterTableEntry_BSFixedString_short*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_short), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_BSFixedString_short* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_BSFixedString_short* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_BSFixedString_short* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph_2(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph_2(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_short_BSTScatterTableScrapAllocator
@@ -12555,33 +12555,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSFixedString_float_BSTScatterTableScrapAllocator()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_BSFixedString_float* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_BSFixedString_float* data = (BSTScatterTableEntry_BSFixedString_float*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BSFixedString_float), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_BSFixedString_float* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_BSFixedString_float* data = (BSTScatterTableEntry_BSFixedString_float*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_float), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_BSFixedString_float* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_BSFixedString_float* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_BSFixedString_float* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph_2(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph_2(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_float_BSTScatterTableScrapAllocator
@@ -12637,10 +12637,10 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSAnimationGraphLoadScrappe
     if (oldEntries && oldCapacity)
     {
         BSTScatterTableEntry* entry = oldEntries;
-        uint32_t count = oldCapacity;
+        uint32_t uioldsize = oldCapacity;
         do
         {
-            --count;
+            --uioldsize;
             if (entry->pNext)
             {
                 uint32_t hash;
@@ -12648,7 +12648,7 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSAnimationGraphLoadScrappe
                 BSTScatterTableKernel_SetAt_BShkbAnimationGraph_2(pTable, hash, entry);
             }
             ++entry;
-        } while (count);
+        } while (uioldsize);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSAnimationGraphLoadScrapper

@@ -200,9 +200,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(const Vari
     ScriptArguments* p1, ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
-    ScriptObject* target = BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(arSelf, apVM);
-    if (target)
-        apStub(apVM, auiStackID, target, p1);
+    ScriptObject* self = BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         invoked = false;
 
@@ -241,9 +241,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, void* f
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, float p2, void* p3, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2, p3);
+    void* self = BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {

@@ -520,9 +520,9 @@ public:
 
 // src: PC_PDB_2019 0x141cc1d40
 NiNode* BSPSysArrayEmitter::Add(NiAVObject* apObject) {
-    NiNode* pNode = 0;
+    NiNode* pnode = 0;
     if (apObject) {
-        pNode = apObject->IsNode();
+        pnode = apObject->IsNode();
         if (apObject == m_pkEmitterObj)
             return 0;
         bool bValid;
@@ -534,7 +534,7 @@ NiNode* BSPSysArrayEmitter::Add(NiAVObject* apObject) {
             bValid = apObject->GetExtraData(PArrayPoint_TagS) != 0;
             break;
         default:
-            bValid = pNode != 0;
+            bValid = pnode != 0;
             break;
         }
         if (bValid) {
@@ -546,7 +546,7 @@ NiNode* BSPSysArrayEmitter::Add(NiAVObject* apObject) {
             apObject->DecRefCount();
         }
     }
-    return pNode;
+    return pnode;
 }
 }   // namespace ns_BSPSysArrayEmitter_Add
 

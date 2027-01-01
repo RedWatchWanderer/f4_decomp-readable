@@ -947,9 +947,9 @@ public:
 // src: PC_PDB_2019 0x141b98df0
 void NiNode::DetachAllChildren() {
     for (unsigned int i = 0; i < m_kChildren.GetSize(); i++) {
-        NiAVObject* pkChild = m_kChildren.GetAt(i);
-        if (pkChild) {
-            pkChild->DetachParent();
+        NiAVObject* pchild = m_kChildren.GetAt(i);
+        if (pchild) {
+            pchild->DetachParent();
         }
     }
     SetScenegraphChange();
@@ -1689,7 +1689,7 @@ void NiBound_Merge(NiBound* self, const NiBound* other);
 
 void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 {
-    char savedControllersFlag = (char)(arData.Flags & 1);
+    char boldUpdateValue = (char)(arData.Flags & 1);
     if ((unsigned char)(m_uFlags.Flags >> 3) & 1)
         arData.Flags |= 1;
     else
@@ -1701,7 +1701,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
             controller->Update(&arData);
     }
 
-    if (savedControllersFlag != 0)
+    if (boldUpdateValue != 0)
         arData.Flags |= 1;
     else
         arData.Flags &= ~1;
@@ -1714,14 +1714,14 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
         uFlags |= 1;
 
     unsigned int isize = m_kChildren.m_usSize;
-    unsigned int childIndex = 0;
+    unsigned int i = 0;
     if (((unsigned char)(m_uFlags.Flags >> 13) & 1) == 0)
     {
         if (updateTransforms)
             m_kWorldBound.m_iRadiusAsInt = 0;
-        for (; childIndex < isize; ++childIndex)
+        for (; i < isize; ++i)
         {
-            NiAVObject* child = m_kChildren.m_pBase[childIndex].m_pObject;
+            NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
             if (child != nullptr)
             {
                 unsigned __int64 childFlags = child->m_uFlags.Flags;
@@ -1735,7 +1735,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
                 if (child->m_kWorldBound.m_iRadiusAsInt != 0 && updateTransforms)
                 {
                     float radius = child->m_kWorldBound.m_fRadius;
-                    ++childIndex;
+                    ++i;
                     m_kWorldBound.m_kCenter.x = child->m_kWorldBound.m_kCenter.x;
                     m_kWorldBound.m_kCenter.y = child->m_kWorldBound.m_kCenter.y;
                     m_kWorldBound.m_kCenter.z = child->m_kWorldBound.m_kCenter.z;
@@ -1746,9 +1746,9 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
         }
     }
 
-    for (; childIndex < isize; ++childIndex)
+    for (; i < isize; ++i)
     {
-        NiAVObject* child = m_kChildren.m_pBase[childIndex].m_pObject;
+        NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
         if (child != nullptr)
         {
             unsigned __int64 childFlags = child->m_uFlags.Flags;
@@ -1868,24 +1868,24 @@ void NiNode::UpdateWorldBound()
         return;
     }
 
-    uint32_t uiCount = m_kChildren.GetSize();
-    uint32_t uiIndex = 0;
+    uint32_t isize = m_kChildren.GetSize();
+    uint32_t i = 0;
     m_kWorldBound.m_fRadius = 0.0f;
 
-    for (; uiIndex < uiCount; ++uiIndex)
+    for (; i < isize; ++i)
     {
-        NiAVObject* pkChild = m_kChildren.GetAt(uiIndex);
+        NiAVObject* pkChild = m_kChildren.GetAt(i);
         if (pkChild && pkChild->m_kWorldBound.GetRadiusAsInt() != 0)
         {
             m_kWorldBound = pkChild->m_kWorldBound;
-            ++uiIndex;
+            ++i;
             break;
         }
     }
 
-    for (; uiIndex < uiCount; ++uiIndex)
+    for (; i < isize; ++i)
     {
-        NiAVObject* pkChild = m_kChildren.GetAt(uiIndex);
+        NiAVObject* pkChild = m_kChildren.GetAt(i);
         if (pkChild && pkChild->m_kWorldBound.GetRadiusAsInt() != 0)
         {
             m_kWorldBound.Merge(&pkChild->m_kWorldBound);
@@ -2002,21 +2002,21 @@ private:
 // src: PC_PDB_2019 0x141b997a0
 void NiNode::UpdateRigidDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 {
-    const bool updateControllers = arData.GetUpdateControllers();
+    const bool boldUpdateValue = arData.GetUpdateControllers();
     arData.SetUpdateControllers(m_selectiveUpdateControllers);
     if (arData.GetUpdateControllers()) {
         for (NiTimeController* controller = m_controllers; controller; controller = controller->GetNext())
             controller->Update(arData);
     }
-    arData.SetUpdateControllers(updateControllers);
+    arData.SetUpdateControllers(boldUpdateValue);
 
     if (GetSelectiveUpdateTransforms())
         UpdateWorldData(&arData);
     if (m_applicationCulled)
         uFlags |= 1;
 
-    const unsigned int childCount = m_kChildren.GetSize();
-    for (unsigned int index = 0; index < childCount; ++index) {
+    const unsigned int isize = m_kChildren.GetSize();
+    for (unsigned int index = 0; index < isize; ++index) {
         NiAVObject* pkChild = m_kChildren.GetAt(index);
         if (pkChild && pkChild->GetSelectiveUpdate())
             pkChild->UpdateRigidDownwardPass(arData, uFlags);
@@ -2222,9 +2222,9 @@ void NiNode_UpdateTransforms(NiNode* table, void* arData)
 
     uint32_t i = 0;
     while (i < table->m_kChildren_m_usSize) {
-        NiAVObject* item = table->m_kChildren_m_pBase[i];
-        if (item != 0)
-            item->UpdateTransforms(arData);
+        NiAVObject* pchild = table->m_kChildren_m_pBase[i];
+        if (pchild != 0)
+            pchild->UpdateTransforms(arData);
         i++;
     }
 }
@@ -2966,15 +2966,15 @@ unsigned int NiAVObjectArray::InsertAt(unsigned int uiIndex, const NiPointer<NiA
         return 0xffffffff;
 
     unsigned int uiSize = m_usSize;
-    for (unsigned int t = uiSize; t > uiIndex; t--) {
+    for (unsigned int i = uiSize; i > uiIndex; i--) {
         // Q14: the moved element is held through a raw pointer and an uncounted holder, so the release does not reload it.
-        NiAVObject* pObject = m_pBase[t - 1].m_pObject;
+        NiAVObject* pObject = m_pBase[i - 1].m_pObject;
         if (pObject)
             pObject->IncRefCount();
         NiAVObject* pHeld = pObject;
-        if (t == uiSize && t >= m_usMaxSize)
-            SetSize(t + m_usGrowBy);
-        SetAt(t, reinterpret_cast<const NiPointer<NiAVObject>&>(pHeld));
+        if (i == uiSize && i >= m_usMaxSize)
+            SetSize(i + m_usGrowBy);
+        SetAt(i, reinterpret_cast<const NiPointer<NiAVObject>&>(pHeld));
         if (pObject)
             pObject->DecRefCount();
     }

@@ -93,11 +93,11 @@ public:
 NiObject* BSMeshLODTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContext context(0x3B);
-    BSMeshLODTriShape* clone = new BSMeshLODTriShape();
-    CopyMembers(clone, kCloning);
+    BSMeshLODTriShape* pkObject = new BSMeshLODTriShape();
+    CopyMembers(pkObject, kCloning);
     for (unsigned int i = 0; i < 3; ++i)
-        clone->uiNumPrimitivesA[i] = uiNumPrimitivesA[i];
-    return clone;
+        pkObject->uiNumPrimitivesA[i] = uiNumPrimitivesA[i];
+    return pkObject;
 }
 }   // namespace ns_BSMeshLODTriShape_CreateClone
 
@@ -205,9 +205,9 @@ public:
 void BSMeshLODTriShape::OnVisible(NiCullingProcess& kCuller)
 {
     ScopedContext scope(0x3f);
-    ShaderPropertyData* data = shaderProperty->data;
-    unsigned int lod = data->lodFlags;
-    bool b = data->mode != 2;
+    ShaderPropertyData* pfadenode = shaderProperty->data;
+    unsigned int lod = pfadenode->lodFlags;
+    bool b = pfadenode->mode != 2;
     bool a = GetNumPrimitivesAtLodMode(lod) != 0;
     if (b)
         b = GetNumPrimitivesAtLodMode(lod | 0x80) != 0;

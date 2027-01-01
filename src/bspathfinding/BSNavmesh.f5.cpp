@@ -117,20 +117,20 @@ public:
 // src: PC_PDB_2019 0x1424b09f0
 void BSNavmesh::CreateGrid() {
     MemoryContextScope context(0x48);
-    unsigned int uiTriangleCount = Triangles.size;
+    unsigned int itriSize = Triangles.size;
     MeshGrid.Clear();
-    if (uiTriangleCount == 0)
+    if (itriSize == 0)
         return;
     NiPoint3 tempMax;
     NiPoint3 tempMin;
     if (!ComputeLogicalBounds(tempMin, tempMax))
         return;
-    MeshGrid.SetBoundingExtents(tempMin, tempMax, uiTriangleCount);
+    MeshGrid.SetBoundingExtents(tempMin, tempMax, itriSize);
     const float fColumnLen = MeshGrid.fColumnSectionLen;
     const float fRowLen = MeshGrid.fRowSectionLen;
-    unsigned int uiGridSize = MeshGrid.iGridSize;
-    for (unsigned int uiTriangle = 0; uiTriangle < uiTriangleCount; ++uiTriangle) {
-        const BSNavmeshTriangle &rTriangle = Triangles[(unsigned short)uiTriangle];
+    unsigned int igridSize = MeshGrid.iGridSize;
+    for (unsigned int uiTriangle = 0; uiTriangle < itriSize; ++uiTriangle) {
+        const BSNavmeshTriangle &ptri = Triangles[(unsigned short)uiTriangle];
         unsigned int vertCell[3][2];
         NiPoint3 verts[3];
         float fMinY = FLT_MAX;
@@ -138,7 +138,7 @@ void BSNavmesh::CreateGrid() {
         float fMaxY = -FLT_MAX;
         float fMaxX = -FLT_MAX;
         for (int i = 0; i < 3; ++i) {
-            NiPoint3 vertex = Vertices[rTriangle.Vertices[i]].Location;
+            NiPoint3 vertex = Vertices[ptri.Vertices[i]].Location;
             verts[i] = vertex;
             if (verts[i].x < fMinX)
                 fMinX = verts[i].x;
@@ -150,10 +150,10 @@ void BSNavmesh::CreateGrid() {
                 fMaxY = verts[i].y;
             vertCell[i][0] = (unsigned int)floorf((verts[i].x - tempMin.x) / fColumnLen);
             vertCell[i][1] = (unsigned int)floorf((verts[i].y - tempMin.y) / fRowLen);
-            if (vertCell[i][0] >= uiGridSize)
-                vertCell[i][0] = uiGridSize - 1;
-            if (vertCell[i][1] >= uiGridSize)
-                vertCell[i][1] = uiGridSize - 1;
+            if (vertCell[i][0] >= igridSize)
+                vertCell[i][0] = igridSize - 1;
+            if (vertCell[i][1] >= igridSize)
+                vertCell[i][1] = igridSize - 1;
         }
         unsigned int uiMaxColumn = vertCell[0][0];
         unsigned int uiMinColumn = vertCell[0][0];
@@ -172,26 +172,26 @@ void BSNavmesh::CreateGrid() {
         if (uiMinColumn == uiMaxColumn && uiMinRow == uiMaxRow) {
             MeshGrid.GetCell(uiMinColumn, uiMinRow).Add((unsigned short)uiTriangle);
         } else {
-            for (unsigned int uiColumn = uiMinColumn; uiColumn <= uiMaxColumn; ++uiColumn) {
+            for (unsigned int column = uiMinColumn; column <= uiMaxColumn; ++column) {
                 for (unsigned int uiRow = uiMinRow; uiRow <= uiMaxRow; ++uiRow) {
-                    if ((vertCell[0][0] == uiColumn && vertCell[0][1] == uiRow) || (vertCell[1][0] == uiColumn && vertCell[1][1] == uiRow) ||
-                        (vertCell[2][0] == uiColumn && vertCell[2][1] == uiRow)) {
-                        MeshGrid.GetCell(uiColumn, uiRow).Add((unsigned short)uiTriangle);
+                    if ((vertCell[0][0] == column && vertCell[0][1] == uiRow) || (vertCell[1][0] == column && vertCell[1][1] == uiRow) ||
+                        (vertCell[2][0] == column && vertCell[2][1] == uiRow)) {
+                        MeshGrid.GetCell(column, uiRow).Add((unsigned short)uiTriangle);
                         continue;
                     }
                     NiPoint3 topLeft;
                     NiPoint3 bottomRight;
                     NiPoint3 bottomLeft;
                     NiPoint3 topRight;
-                    bottomLeft = MeshGrid.GetGridPosition(uiColumn, uiRow);
-                    bottomRight = MeshGrid.GetGridPosition(uiColumn + 1, uiRow);
-                    topLeft = MeshGrid.GetGridPosition(uiColumn, uiRow + 1);
-                    topRight = MeshGrid.GetGridPosition(uiColumn + 1, uiRow + 1);
+                    bottomLeft = MeshGrid.GetGridPosition(column, uiRow);
+                    bottomRight = MeshGrid.GetGridPosition(column + 1, uiRow);
+                    topLeft = MeshGrid.GetGridPosition(column, uiRow + 1);
+                    topRight = MeshGrid.GetGridPosition(column + 1, uiRow + 1);
                     // the second vertex is tested against the third vertex's y, as the game does
                     if ((verts[0].x <= topRight.x && verts[0].y <= topRight.y && verts[0].x >= bottomLeft.x && verts[0].y >= bottomLeft.y) ||
                         (verts[1].x <= topRight.x && verts[1].y <= topRight.y && verts[1].x >= bottomLeft.x && verts[2].y >= bottomLeft.y) ||
                         (verts[2].x <= topRight.x && verts[2].y <= topRight.y && verts[2].x >= bottomLeft.x && verts[2].y >= bottomLeft.y)) {
-                        MeshGrid.GetCell(uiColumn, uiRow).Add((unsigned short)uiTriangle);
+                        MeshGrid.GetCell(column, uiRow).Add((unsigned short)uiTriangle);
                         continue;
                     }
                     FindTriangleForLocationFilterCheckDeltaZ filter(64.0f);
@@ -200,14 +200,14 @@ void BSNavmesh::CreateGrid() {
                         IsPointInsideTriangle((unsigned short)uiTriangle, bottomRight, filter, fdontCare) ||
                         IsPointInsideTriangle((unsigned short)uiTriangle, topLeft, filter, fdontCare) ||
                         IsPointInsideTriangle((unsigned short)uiTriangle, topRight, filter, fdontCare)) {
-                        MeshGrid.GetCell(uiColumn, uiRow).Add((unsigned short)uiTriangle);
+                        MeshGrid.GetCell(column, uiRow).Add((unsigned short)uiTriangle);
                         continue;
                     }
                     bool bIntersects = false;
-                    for (unsigned int uiCellEdge = 0; uiCellEdge < 4 && !bIntersects; ++uiCellEdge) {
+                    for (unsigned int icellEdges = 0; icellEdges < 4 && !bIntersects; ++icellEdges) {
                         NiPoint3 cellEdge0;
                         NiPoint3 cellEdge1;
-                        switch (uiCellEdge) {
+                        switch (icellEdges) {
                         case 0:
                             cellEdge0 = bottomLeft;
                             cellEdge1 = bottomRight;
@@ -250,7 +250,7 @@ void BSNavmesh::CreateGrid() {
                         }
                     }
                     if (bIntersects)
-                        MeshGrid.GetCell(uiColumn, uiRow).Add((unsigned short)uiTriangle);
+                        MeshGrid.GetCell(column, uiRow).Add((unsigned short)uiTriangle);
                 }
             }
         }
@@ -402,9 +402,9 @@ bool BSNavmesh::RemoveTrianglesFromGrid(unsigned short ausFirstTriangleIndex, un
 
         for (unsigned int uiRow = uiFirstRow; uiRow <= uiLastRow; ++uiRow)
         {
-            for (unsigned int uiColumn = uiFirstColumn; uiColumn <= uiLastColumn; ++uiColumn)
+            for (unsigned int j = uiFirstColumn; j <= uiLastColumn; ++j)
             {
-                BSTArray<unsigned short, BSTArrayHeapAllocator>* ptriangles = MeshGrid.GetTriangleArray(uiColumn, uiRow);
+                BSTArray<unsigned short, BSTArrayHeapAllocator>* ptriangles = MeshGrid.GetTriangleArray(j, uiRow);
                 uint32_t found = 0xFFFFFFFF;
                 uint32_t uiSize = ptriangles->QSize(); // Q14: the cell triangle count, kept for the bytes (the PDB lists no such local; reading QSize() in the loop condition, or a break loop, makes the target DIFFER)
                 for (uint32_t index = 0; index < uiSize && found == 0xFFFFFFFF; ++index)
@@ -748,13 +748,13 @@ unsigned int BSNavmesh::GetGridIndicesForTriangle(unsigned short ausTriangleInde
 
     for (unsigned int row = minRow; row < maxRow + 1; ++row)
     {
-        for (unsigned int column = minColumn; column < maxColumn + 1; ++column)
+        for (unsigned int j = minColumn; j < maxColumn + 1; ++j)
         {
-            const unsigned int cell = column + row * grid.iGridSize;
+            const unsigned int cell = j + row * grid.iGridSize;
             if (grid.IsTriangleInGridCell(ausTriangleIndex, cell))
             {
                 const unsigned int gridSize = grid.iGridSize;
-                new (arGridCells.AddUninitialized()) unsigned int(gridSize * row + column);
+                new (arGridCells.AddUninitialized()) unsigned int(gridSize * row + j);
             }
         }
     }

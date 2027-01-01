@@ -650,9 +650,9 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
                 INITIAL_DATA_TYPE einitialDataType = BGSSaveLoadInitialData::GetInitialDataType(
                     iFormID, GetSavedFormType(changes.UnloadedFormBuffer.pBuffer), changes.iChangeFlags);
                 BGSSaveLoadInitialData::LoadInitialDataStruct(changes.UnloadedFormBuffer, einitialDataType, &refData);
-                TESForm* pForm = BGSSaveLoadInitialData::CreateReference(iFormID, &refData, 0);
-                if (pForm)
-                    AddUnloadedForm(pForm, changes);
+                TESForm* pform = BGSSaveLoadInitialData::CreateReference(iFormID, &refData, 0);
+                if (pform)
+                    AddUnloadedForm(pform, changes);
             }
         }
     }

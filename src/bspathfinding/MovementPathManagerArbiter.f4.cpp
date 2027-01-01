@@ -387,7 +387,7 @@ private:
 // src: PC_PDB_2019 0x1424ff830
 void MovementPathManagerArbiter::ClearGoal()
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
 
     if (eState == kState_Building)
     {
@@ -863,11 +863,11 @@ void MovementPathManagerArbiter::Update(const MovementPathManagerUpdateData& arU
         UpdateBuildingPath(arUpdateData);
     if (eState == STATE_PROCESSING) {
         if (pRegisterInterface) {
-            IMovementQueryPathFollowing* pathingState = pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
-            if (pathingState) {
-                if (pathingState->IsPathComplete())
+            IMovementQueryPathFollowing* pqueryPath = pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
+            if (pqueryPath) {
+                if (pqueryPath->IsPathComplete())
                     CompletePath();
-                else if (pathingState->IsPathFailed())
+                else if (pqueryPath->IsPathFailed())
                     ClearPath(true);
             }
         }
@@ -1178,10 +1178,10 @@ void MovementPathManagerArbiter::CompletePath()
         pAgentsA[i]->PathComplete(spRequest);
 
     if (pRegisterInterface) {
-        IMovementMessageInterface* messages = static_cast<IMovementMessageInterface*>(pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString));
-        if (messages) {
+        IMovementMessageInterface* pmessageInterface = static_cast<IMovementMessageInterface*>(pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString));
+        if (pmessageInterface) {
             BSTSmartPointer<MovementMessage> message = new MovementMessagePathComplete(spRequest, spPath);
-            messages->QueueMessage(message);
+            pmessageInterface->QueueMessage(message);
         }
     }
 
@@ -1381,12 +1381,12 @@ void MovementPathManagerArbiter::ClearPath(bool abSendFailureMessage) {
       spMessageQueue = new BSActorPathingMessageQueue();
     eState = ::MovementPathManagerArbiter::PATH_MANAGER_STATE_IDLE;
     if (pRegisterInterface) {
-      IMovementMessageInterface *receiver = pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString);
-      if (receiver && spRequest.pObject) {
+      IMovementMessageInterface *pmessageInterface = pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString);
+      if (pmessageInterface && spRequest.pObject) {
         if (abSendFailureMessage)
-          receiver->PostMessage(new MovementMessagePathFailed(spRequest, spprevPath));
+          pmessageInterface->PostMessage(new MovementMessagePathFailed(spRequest, spprevPath));
         else
-          receiver->PostMessage(new MovementMessagePathCleared(spRequest, spprevPath));
+          pmessageInterface->PostMessage(new MovementMessagePathCleared(spRequest, spprevPath));
       }
     }
     pDataTracker->SetCurrentPath(spRequest, spPath);
@@ -1461,9 +1461,9 @@ struct ElementArray
 
 void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(unsigned int a_index, unsigned int a_count)
 {
-	Element* element = m_data + a_index;
-	for (unsigned int i = 0; i < a_count; ++i, ++element)
-		new (element) Element();
+	Element* ploc = m_data + a_index;
+	for (unsigned int i = 0; i < a_count; ++i, ++ploc)
+		new (ploc) Element();
 }
 
 // @f4 0x142b3a8f0  bspathfinding/MovementPathManagerArbiter.cpp:129

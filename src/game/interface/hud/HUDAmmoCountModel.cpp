@@ -927,10 +927,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b44a3bb1(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe(parray, &pair);
     } else {
         result = 1;
     }

@@ -587,8 +587,8 @@ unsigned LogWriteThread::ThreadProc() {
     while (bRunning) {
         WaitForSingleObjectEx(hWriteEvent, 0xffffffff, 0);
         LockInline(kLock);
-        for (unsigned i = 0; i < uiLogCount; ++i) {
-            BSLog* pLog = pLogs[i];
+        for (unsigned uicurLog = 0; uicurLog < uiLogCount; ++uicurLog) {
+            BSLog* pLog = pLogs[uicurLog];
             if (pLog) {
                 // the listing reads the buffer size into a callee-saved register before the lock is taken
                 unsigned bytes = pLog->uiBufferSizeC;
@@ -757,8 +757,8 @@ struct PointerArray
 int32_t PointerArray::Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& arValue, uint32_t aiStartIndex) const
 {
     int32_t found = -1;
-    const uint32_t entryCount = count;
-    for (uint32_t index = aiStartIndex; index < entryCount && found == -1; ++index)
+    const uint32_t isize = count;
+    for (uint32_t index = aiStartIndex; index < isize && found == -1; ++index)
     {
         if (entries[index] == arValue)
             found = index;
@@ -865,11 +865,11 @@ struct PointerArray {
 uint32_t PointerArray::push_back(void* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<void**>(allocator.data) + index) void*(aValue);
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<void**>(allocator.data) + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Add
 

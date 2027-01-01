@@ -116,10 +116,10 @@ void BSCompressedNavmeshBounds::FromBSNavmeshBounds(const BSNavmeshBounds& arBou
         uiNumVertices = (unsigned char)((255 < arBounds.uiNumVertices) ? 255 : arBounds.uiNumVertices);
         pVertices = new NavMeshBoundsVertex[uiNumVertices];
 
-        NiPoint3 kSize = BoundingBoxMax - BoundingBoxMin;
-        float fScaleX = (kSize.x >= 1.0f) ? fMaxCoordSC / kSize.x : fMaxCoordSC;
-        float fScaleY = (kSize.y >= 1.0f) ? fMaxCoordSC / kSize.y : fMaxCoordSC;
-        float fScaleZ = (kSize.z >= 1.0f) ? fMaxCoordSC / kSize.z : fMaxCoordSC;
+        NiPoint3 Extents = BoundingBoxMax - BoundingBoxMin;
+        float fScaleX = (Extents.x >= 1.0f) ? fMaxCoordSC / Extents.x : fMaxCoordSC;
+        float fScaleY = (Extents.y >= 1.0f) ? fMaxCoordSC / Extents.y : fMaxCoordSC;
+        float fScaleZ = (Extents.z >= 1.0f) ? fMaxCoordSC / Extents.z : fMaxCoordSC;
 
         for (unsigned short i = 0; i < uiNumVertices; ++i)
         {

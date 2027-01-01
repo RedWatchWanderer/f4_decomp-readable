@@ -2223,7 +2223,7 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
     unsigned int v1007;
     __int64 v1008;
     __int64 v1009;
-    unsigned int v1010;
+    unsigned int uigridOffset;
     __int64 v1011;
     float v1025;
     float v1026;
@@ -2232,12 +2232,12 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
     v1003 = (unsigned int)(*(signed char*)((char*)((__int64)(self)) + 13));
     v1006 = (unsigned int)(v1003 * v1004);
     v1007 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
-    v1010 = (unsigned int)(v1006 + v1007);
-    v1011 = (__int64)v1010 + ((__int64)v1010 << 1);
+    uigridOffset = (unsigned int)(v1006 + v1007);
+    v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
     v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
     v1008 = (__int64)(__int64)&lframe;
     v1009 = (__int64)(__int64)(arFireLocationTransformData);
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(v1009), (__int64)(v1008), (__int64)((__int64)(arFireLocationTransformData)), (int)((int)(v1010)));
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(v1009), (__int64)(v1008), (__int64)((__int64)(arFireLocationTransformData)), (int)((int)(uigridOffset)));
     v1025 = (float)(*(float*)((char*)((__int64)&lframe) + 16));
     v1026 = (float)(*(float*)((char*)((__int64)&lframe) + 20));
     *(float*)((char*)(v1005) + (v1011)*4) = (float)(v1025);
@@ -2830,7 +2830,7 @@ public:
 // src: PC_PDB_2019 0x1416b12b0
 void AnimationStanceData<AnimationBoneTransform>::GenerateFireLocationDataArray(unsigned int auiFireLocationKey, const NiAVObject* apSkeleton, const NiPoint3& arFireLocationOffset, BSTArray<OutEntry, BSTArrayHeapAllocator>& arFireLocationArray)
 {
-    unsigned int uiKeyGroup = auiFireLocationKey & 0xFFFF0000;
+    unsigned int uifireLocationKey = auiFireLocationKey & 0xFFFF0000;
 
     OutEntry* pOut = static_cast<OutEntry*>(arFireLocationArray.data);
     if (pOut)
@@ -2845,7 +2845,7 @@ void AnimationStanceData<AnimationBoneTransform>::GenerateFireLocationDataArray(
     FireEntry* pEnd = FireLocationDataArray.end();
     for (; pIter != pEnd; ++pIter)
     {
-        if (auiFireLocationKey == 0xFFFFFFFF || (pIter->first & 0xFFFF0000) == uiKeyGroup)
+        if (auiFireLocationKey == 0xFFFFFFFF || (pIter->first & 0xFFFF0000) == uifireLocationKey)
         {
             uint32_t uiIndex = arFireLocationArray.Add(auiFireLocationKey == 0xFFFFFFFF ? pIter->first : (unsigned short)pIter->first, AnimationStanceFireLocationData<NiPoint3>());
             pIter->second.GenerateData(apSkeleton, arFireLocationOffset, arFireLocationArray[uiIndex].second);
@@ -2899,7 +2899,7 @@ void AnimationStanceData::GenerateFireLocationDataArray(uint32_t auiFireLocation
                                         const NiPoint3& arFireLocationOffset, FireLocationArray* arFireLocationArray)
 {
     const NiAVObject* skeleton = apSkeleton;
-    uint32_t keyHigh = auiFireLocationKey & 0xFFFF0000;
+    uint32_t uifireLocationKey = auiFireLocationKey & 0xFFFF0000;
     FireLocationTuple* outBuffer = (FireLocationTuple*)arFireLocationArray->data;
     if (arFireLocationArray->data != nullptr)
     {
@@ -2930,7 +2930,7 @@ void AnimationStanceData::GenerateFireLocationDataArray(uint32_t auiFireLocation
         for (;;)
         {
             if (auiFireLocationKey == 0xFFFFFFFF ||
-                ((*(uint32_t*)pBuffer & 0xFFFF0000) == keyHigh))
+                ((*(uint32_t*)pBuffer & 0xFFFF0000) == uifireLocationKey))
             {
                 uint32_t foundKey = auiFireLocationKey == 0xFFFFFFFF ? *(uint32_t*)pBuffer : *(uint16_t*)pBuffer;
                 AnimationStanceFireLocationData_NiPoint3 item;
@@ -3195,10 +3195,10 @@ void AnimationStanceFireLocationData<AnimationBoneTransform>::Init(
     GridExtents = arGridExtents;
     GridStart = arGridStart;
     GridSize = arGridSize;
-    unsigned int count = GridExtents.x * GridExtents.y;
-    if (count != 0) {
-        pFireLocationGridArray = new AnimationBoneTransform[count];
-        memset(pFireLocationGridArray, 0, sizeof(AnimationBoneTransform) * count);
+    unsigned int uigridSize = GridExtents.x * GridExtents.y;
+    if (uigridSize != 0) {
+        pFireLocationGridArray = new AnimationBoneTransform[uigridSize];
+        memset(pFireLocationGridArray, 0, sizeof(AnimationBoneTransform) * uigridSize);
     }
 }
 }   // namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_Init
@@ -3716,16 +3716,16 @@ void BSTScatterTableBase_Rehash_IAnimationStanceData_4(void* self)
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2(self, *reinterpret_cast<void**>(base + 0xd8), hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IAnimationStanceData_4
@@ -3869,7 +3869,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -3881,14 +3881,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
         }
     } else if (aiNewSize == size) {
         // Already the requested size; the game sets the flag here as well.
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -3896,10 +3896,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 // src: PC_PDB_2019 0x1416b27b0

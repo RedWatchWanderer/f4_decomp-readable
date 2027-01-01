@@ -67,7 +67,7 @@ template <>
 bool BSAnimationGraphManager::AddDependentManagerHelper<BSTArrayHeapAllocator>(
     const ManagerPtr& aspGraphManager, bool abLinkChannelsC,
     const BSTArray<ChannelPtr, BSTArrayHeapAllocator>& arChannelsToLink) {
-    BSAutoLock<BSSpinLock> dependentLock(slDependentManagerLock);
+    BSAutoLock<BSSpinLock> autoDependentManagerLock(slDependentManagerLock);
     BSTArray<DependentManagerSmartPtr>& subManagers = spSubManagersA;
     const uint32_t count = subManagers.size;
     const uint32_t notFound = uint32_t(-1);
@@ -77,14 +77,14 @@ bool BSAnimationGraphManager::AddDependentManagerHelper<BSTArrayHeapAllocator>(
             foundIndex = index;
     }
 
-    bool found = foundIndex != notFound;
-    if (aspGraphManager.pPtr && !found) {
+    bool breturnVal = foundIndex != notFound;
+    if (aspGraphManager.pPtr && !breturnVal) {
         subManagers.Add(aspGraphManager, abLinkChannelsC);
         if (abLinkChannelsC) {
             BSAutoLock<BSSpinLock> updateLock(aspGraphManager.pPtr->slUpdateLock);
             aspGraphManager.pPtr->RegisterChannelsHelper(arChannelsToLink, &aspGraphManager.pPtr->spBumpedChannelA);
         }
-        found = true;
+        breturnVal = true;
     }
-    return found;
+    return breturnVal;
 }

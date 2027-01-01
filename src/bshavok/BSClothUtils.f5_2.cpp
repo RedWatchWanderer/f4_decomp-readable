@@ -650,8 +650,8 @@ hkResult BSClothUtils::BSTransformSet::notifyEndAccess()
                 }
             }
 
-            const int iNumTransforms = m_transforms.getSize();
-            for (int i = 0; i < iNumTransforms; ++i)
+            const int numTransforms = m_transforms.getSize();
+            for (int i = 0; i < numTransforms; ++i)
             {
                 if (TransformsNeededForScaling.get(i))
                 {

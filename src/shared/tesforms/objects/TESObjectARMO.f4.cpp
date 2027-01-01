@@ -279,8 +279,8 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     models.base.size = 0;
   TESForm_LoadForm(this, apFile);
   TESForm_SetInitialized(this, false);
-  while (int chunk = TESFile_GetTESChunk(apFile)) {
-    switch (chunk) {
+  while (int chunkid = TESFile_GetTESChunk(apFile)) {
+    switch (chunkid) {
     case 'DIDE': {
       MemoryContext editorContext(0x62);
       MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
@@ -811,7 +811,7 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<ArmorPropertyVis
   for (unsigned i = 0; i < priorityA.size;) {
     char cpri = static_cast<const char *>(priorityA.data)[i++];
     efilter = abInOpOrder ? Property::Set : Property::All;
-    for (unsigned pass = 0; pass < 3;) {
+    for (unsigned uipass = 0; uipass < 3;) {
       if (apObject && cpri == 0) {
         for (const Template::Item *pitem = BGSObjectInstanceExtra_GetItem(this, *apObject); pitem; pitem = BGSMod_Template_Item_GetParentItem(pitem)) {
           pitem->properties.ForEachPropertyMod(propvisitor);
@@ -821,12 +821,12 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<ArmorPropertyVis
       ForEachAttachmentIndexAndRank(visit, false);
       if (!abInOpOrder)
         break;
-      ++pass;
-      if (pass == 1 && !bfoundmul)
-        ++pass;
-      if (pass == 1)
+      ++uipass;
+      if (uipass == 1 && !bfoundmul)
+        ++uipass;
+      if (uipass == 1)
         efilter = Property::Multiply;
-      else if (pass == 2) {
+      else if (uipass == 2) {
         if (!bfoundadd)
           break;
         efilter = Property::Add;

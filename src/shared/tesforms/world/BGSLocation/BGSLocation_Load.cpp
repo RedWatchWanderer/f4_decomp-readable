@@ -272,8 +272,8 @@ bool BGSLocation::Load(TESFile* apFile)
         switch (chunk) {
         case 'DIDE': {
             MemoryContext editorContext(0x62);
-            MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
-            char* buf = static_cast<char*>(scrap.pPtr);
+            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+            char* buf = static_cast<char*>(buffer.pPtr);
             TESFile_GetChunkData_uint(apFile, buf, apFile->m_actualChunkSize);
             SetFormEditorID(buf);
             break;
@@ -443,8 +443,8 @@ bool BGSLocation::Load(TESFile* apFile)
         case 'CECR': {
             unsigned uiCount = apFile->m_actualChunkSize >> 2;
             if (uiCount > 1) {
-                MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
-                unsigned* buffer = static_cast<unsigned*>(scrap.pPtr);
+                MemoryManager::AutoScrapBuffer buf(apFile->m_actualChunkSize, 8);
+                unsigned* buffer = static_cast<unsigned*>(buf.pPtr);
                 TESFile_GetChunkData_uint(apFile, buffer, uiCount * 4);
                 TESForm_AddCompileIndex(buffer[0], apFile);
                 TESForm* pWorld = TESForm_GetFormByNumericID(buffer[0]);

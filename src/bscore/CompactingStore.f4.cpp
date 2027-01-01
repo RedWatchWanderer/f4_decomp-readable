@@ -171,12 +171,12 @@ namespace CompactingStore {
             if (owner) {
                 // Q14: Keep alignment arithmetic and the rounded request in 32 bits.
                 uint32_t padding = static_cast<uint32_t>(auiAlignment) - 1;
-                uint32_t mask = 0u - static_cast<uint32_t>(auiAlignment);
+                uint32_t uialignMask = 0u - static_cast<uint32_t>(auiAlignment);
                 uint32_t required = static_cast<uint32_t>(auiSize + sizeof(BlockHeader) +
                                                            (apCallback ? sizeof(apCallback) : 0) + 7) & ~7u;
-                uint32_t reserve = required + static_cast<uint32_t>(auiAlignment) + static_cast<uint32_t>(sizeof(BlockHeader));
+                uint32_t uialignPlusSize = required + static_cast<uint32_t>(auiAlignment) + static_cast<uint32_t>(sizeof(BlockHeader));
                 size_t size = required;
-                FreeBlock* found = nullptr;
+                FreeBlock* pblockToUse = nullptr;
                 size_t start = 0;
                 size_t blockEnd = 0;
                 size_t end = 0;
@@ -190,23 +190,23 @@ namespace CompactingStore {
                     for (uint32_t i = 1; i < limit; ++i)
                         last = MergeBlockList(pSmallFreeA[i], last);
 
-                    for (; bin < NumBins && !found; ++bin) {
-                        found = GetBestScoredBlockFromList(pSmallFreeA[bin], required, static_cast<uint32_t>(auiAlignment),
-                                                           padding, mask, start, blockEnd, end, prefix, originalSize);
+                    for (; bin < NumBins && !pblockToUse; ++bin) {
+                        pblockToUse = GetBestScoredBlockFromList(pSmallFreeA[bin], required, static_cast<uint32_t>(auiAlignment),
+                                                           padding, uialignMask, start, blockEnd, end, prefix, originalSize);
                     }
-                    if (!found && pCurrentFree) {
-                        found = GetBestScoredBlockFromList(pCurrentFree, required, static_cast<uint32_t>(auiAlignment),
-                                                           padding, mask, start, blockEnd, end, prefix, originalSize);
+                    if (!pblockToUse && pCurrentFree) {
+                        pblockToUse = GetBestScoredBlockFromList(pCurrentFree, required, static_cast<uint32_t>(auiAlignment),
+                                                           padding, uialignMask, start, blockEnd, end, prefix, originalSize);
                     }
                 }
-                if (found) {
-                    RemoveFreeBlock(found, originalSize);
+                if (pblockToUse) {
+                    RemoveFreeBlock(pblockToUse, originalSize);
                 } else if (abMustSucceed && abAllowExtend) {
-                    found = AddPages(reserve);
-                    if (found) {
-                        size_t address = reinterpret_cast<size_t>(found);
-                        blockEnd = address + found->size;
-                        size_t aligned = ((address + sizeof(BlockHeader) + padding) & mask) - sizeof(BlockHeader);
+                    pblockToUse = AddPages(uialignPlusSize);
+                    if (pblockToUse) {
+                        size_t address = reinterpret_cast<size_t>(pblockToUse);
+                        blockEnd = address + pblockToUse->size;
+                        size_t aligned = ((address + sizeof(BlockHeader) + padding) & uialignMask) - sizeof(BlockHeader);
                         size_t gap = aligned - address;
                         start = aligned;
                         prefix = gap;
@@ -218,11 +218,11 @@ namespace CompactingStore {
                     }
                 }
 
-                if (found) {
+                if (pblockToUse) {
                     size_t suffix = blockEnd - end;
                     if (prefix) {
-                        found->size = prefix;
-                        InsertFreeBlock(found, prefix);
+                        pblockToUse->size = prefix;
+                        InsertFreeBlock(pblockToUse, prefix);
                     }
 
                     // Q14: The suffix insertion is inline. The prefix uses InsertFreeBlock.

@@ -407,11 +407,11 @@ uint64_t BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self
     }
     reinterpret_cast<IProcedureTreeExecState*>(value4)->CleanUp(reinterpret_cast<uint64_t>(arContext));
     Actor* value7 = arContext->rActor;
-    AIProcess* value8 = value7->pCurrentProcess;
-    if (value8 == 0) {
+    AIProcess* pproc = value7->pCurrentProcess;
+    if (pproc == 0) {
         return reinterpret_cast<uint64_t>(value7);
     }
-    const uint64_t callResult3 = AIProcess_SetSandboxLocation(value8, 0);
+    const uint64_t callResult3 = AIProcess_SetSandboxLocation(pproc, 0);
     return callResult3;
 }
 }   // namespace ns_BGSProcedureSandboxExecState_CleanUp
@@ -1070,25 +1070,25 @@ void BGSProcedureSandboxExecState::SetUpNextActivity() {
     float fduration = FLT_MAX;
     float bestDelay = FLT_MAX;
     float bestStart = FLT_MAX;
-    float bestDuration = FLT_MAX;
-    unsigned bestDay = 0;
+    float fbestDuration = FLT_MAX;
+    unsigned ibestDay = 0;
     int bestActivity = -2;
     bool found = false;
 
-    for (int candidate = 0; candidate < 4; ++candidate) {
-        AiFormulas::ComputeRandomSandboxActivityStartAndDuration(candidate, fstart, fduration);
+    for (int iactivity = 0; iactivity < 4; ++iactivity) {
+        AiFormulas::ComputeRandomSandboxActivityStartAndDuration(iactivity, fstart, fduration);
         const bool bwouldStartTomorrow = fthisHour >= fstart + fduration;
-        if (avoidRepeat && !bwouldStartTomorrow && candidate == eActivity)
+        if (avoidRepeat && !bwouldStartTomorrow && iactivity == eActivity)
             continue;
 
-        const float delay = (bwouldStartTomorrow ? fstart + 24.0f : fstart) - fthisHour;
-        const bool bshouldOccurNow = !(delay > 0.0f);
-        if (bshouldOccurNow || !(delay >= bestDelay)) {
-            bestDelay = delay;
-            bestActivity = candidate;
+        const float fhoursFromNow = (bwouldStartTomorrow ? fstart + 24.0f : fstart) - fthisHour;
+        const bool bshouldOccurNow = !(fhoursFromNow > 0.0f);
+        if (bshouldOccurNow || !(fhoursFromNow >= bestDelay)) {
+            bestDelay = fhoursFromNow;
+            bestActivity = iactivity;
             bestStart = fstart;
-            bestDay = bwouldStartTomorrow ? today + 1 : today;
-            bestDuration = fduration;
+            ibestDay = bwouldStartTomorrow ? today + 1 : today;
+            fbestDuration = fduration;
             found = true;
             if (bshouldOccurNow)
                 break;
@@ -1097,9 +1097,9 @@ void BGSProcedureSandboxExecState::SetUpNextActivity() {
 
     if (found) {
         fActivityStartHour = bestStart;
-        fActivityDuration = bestDuration;
+        fActivityDuration = fbestDuration;
         eActivity = bestActivity;
-        iActivityStartDay = bestDay;
+        iActivityStartDay = ibestDay;
     }
 }
 }   // namespace ns_BGSProcedureSandboxExecState_SetUpNextActivity
@@ -1587,9 +1587,9 @@ void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, 
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &entry.third, 4, 4);
         BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &entry.formId);
     }
-    bool hasProcedure;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasProcedure, 1, 1);
-    if (hasProcedure) {
+    bool bhasLocation;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
+    if (bhasLocation) {
         BSFixedString string;
         BSFixedString_ctor(&string);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
@@ -1960,16 +1960,16 @@ unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_int(Object* apThis,
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = (unsigned int)aP0;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_int_BSScrapArrayAllocator_Add_unsigned_int
 
@@ -2102,8 +2102,8 @@ template<class T, class F, class A, class V>
 // src: PC_PDB_2019 0x1406fbd70
 unsigned Find(const BSTArray<T, A>& arArray, const V& arValue, unsigned aiStartIndex, const F& arFunctor) {
     unsigned found = ~0u;
-    const unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    const unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == ~0u; ++i) {
         if (arFunctor(arArray[i], arValue))
             found = i;
     }
@@ -3079,9 +3079,9 @@ uint32_t IntArrayScrap::Add(int&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
-    new (&static_cast<int*>(data)[index]) int(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
+    new (&static_cast<int*>(data)[iindex]) int(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_int_BSScrapArrayAllocator_Add
 
@@ -3109,11 +3109,11 @@ uint32_t BSTTupleUintFloatArray::Add(const BSTTuple_unsigned_int_float& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_float));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_unsigned_int_float*>(data)[index]) BSTTuple_unsigned_int_float(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_float));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTuple_unsigned_int_float*>(data)[iindex]) BSTTuple_unsigned_int_float(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Add
 
@@ -3178,13 +3178,13 @@ uint32_t BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Add(BSTArray_Sandbo
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_allocator = a_this;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->iAllocSize, 0x50);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->iAllocSize, 0x50);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    uint8_t* elem = a_this->pBuffer + (static_cast<uint64_t>(idx) * 0x50);
+    uint8_t* elem = a_this->pBuffer + (static_cast<uint64_t>(iindex) * 0x50);
     if (elem) {
         SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2(elem, amValue);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Add
 
@@ -3450,9 +3450,9 @@ template <>
 // src: PC_PDB_2019 0x1406fcea0
 void BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    SandboxFurnitureInfo* next = static_cast<SandboxFurnitureInfo*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) SandboxFurnitureInfo;
+    SandboxFurnitureInfo* ploc = static_cast<SandboxFurnitureInfo*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) SandboxFurnitureInfo;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_SandboxFurnitureInfo
 
@@ -3520,9 +3520,9 @@ struct BSTArray_SandboxFurnitureInfo
 
 void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems(BSTArray_SandboxFurnitureInfo* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &array->pBuffer[aiStartIndex];
+    Element* ploc = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
-        element[i].~Element();
+        ploc[i].~Element();
 }
 }   // namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems
 
@@ -3753,22 +3753,22 @@ uint32_t PriorityHeap::SiftDown(uint32_t aiIndex)
 
     const uint32_t startIndex = aiIndex;
     while (aiIndex < size / 2) {
-        uint32_t child = 2 * aiIndex + 1;
-        if (child < size - 1) {
-            const uint32_t right = child + 1;
+        uint32_t ichildIndex = 2 * aiIndex + 1;
+        if (ichildIndex < size - 1) {
+            const uint32_t right = ichildIndex + 1;
             const PriorityHeapEntry* entries = static_cast<const PriorityHeapEntry*>(data);
-            if (!(entries[right].priority >= entries[child].priority)) {
-                child = right;
+            if (!(entries[right].priority >= entries[ichildIndex].priority)) {
+                ichildIndex = right;
             }
         }
 
         PriorityHeapEntry* entries = static_cast<PriorityHeapEntry*>(data);
-        if (!(tempBuffer.priority >= entries[child].priority)) {
+        if (!(tempBuffer.priority >= entries[ichildIndex].priority)) {
             break;
         }
 
-        memcpy_s(&entries[aiIndex], sizeof(tempBuffer), &entries[child], sizeof(tempBuffer));
-        aiIndex = child;
+        memcpy_s(&entries[aiIndex], sizeof(tempBuffer), &entries[ichildIndex], sizeof(tempBuffer));
+        aiIndex = ichildIndex;
     }
 
     if (aiIndex != startIndex) {
@@ -3836,11 +3836,11 @@ unsigned int BSTBinaryHeap_MoveUp_BSTTuple(Heap* self, unsigned int aiIndex)
     unsigned int origIndex = aiIndex;
     while (aiIndex > 0)
     {
-        unsigned int parent = (aiIndex - 1) >> 1;
-        if (tempBuffer.Second >= self->HeapArray_pBuffer[parent].Second)
+        unsigned int iparentIndex = (aiIndex - 1) >> 1;
+        if (tempBuffer.Second >= self->HeapArray_pBuffer[iparentIndex].Second)
             break;
-        memcpy_s(&self->HeapArray_pBuffer[aiIndex], sizeof(tempBuffer), &self->HeapArray_pBuffer[parent], sizeof(tempBuffer));
-        aiIndex = parent;
+        memcpy_s(&self->HeapArray_pBuffer[aiIndex], sizeof(tempBuffer), &self->HeapArray_pBuffer[iparentIndex], sizeof(tempBuffer));
+        aiIndex = iparentIndex;
     }
     if (aiIndex != origIndex)
         memcpy_s(&self->HeapArray_pBuffer[aiIndex], sizeof(tempBuffer), &tempBuffer, sizeof(tempBuffer));
@@ -4388,7 +4388,7 @@ void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems(SandboxFu
 
 bool BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize(SandboxFurnitureInfoArray* arr, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (arr->data) {
             SandboxFurnitureInfo* items = (SandboxFurnitureInfo*)arr->data;
@@ -4398,14 +4398,14 @@ bool BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize(SandboxFurnitur
             arr->size = 0;
         }
     } else if (aiNewSize == arr->size) {
-        ok = true;
+        bres = true;
     } else {
         if (aiNewSize > arr->capacity) {
             if (arr->capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(arr, aiNewSize, sizeof(SandboxFurnitureInfo));
+                bres = BSTArrayHeapAllocator_Allocate(arr, aiNewSize, sizeof(SandboxFurnitureInfo));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(arr, aiNewSize, arr->size, 0, 0, sizeof(SandboxFurnitureInfo));
-            if (ok)
+                bres = BSTArrayHeapAllocator_Reallocate(arr, aiNewSize, arr->size, 0, 0, sizeof(SandboxFurnitureInfo));
+            if (bres)
                 BSTArray_ConstructDefaultItems_SandboxFurnitureInfo(arr, arr->size, aiNewSize - arr->size);
         } else if (aiNewSize < arr->size) {
             BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems(arr, aiNewSize, arr->size - aiNewSize);
@@ -4413,9 +4413,9 @@ bool BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize(SandboxFurnitur
             BSTArray_ConstructDefaultItems_SandboxFurnitureInfo(arr, arr->size, aiNewSize - arr->size);
         }
     }
-    if (ok)
+    if (bres)
         arr->size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize
 

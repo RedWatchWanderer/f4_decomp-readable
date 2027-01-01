@@ -227,28 +227,28 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     unsigned uistride[2];
     unsigned uiPositionsOffset=0;
     unsigned uiTexCoords0Offset=0;
-    unsigned uiTexCoords1Offset=0;
-    unsigned uiNormalsOffset=0;
-    unsigned uiBinormalsOffset=0;
-    unsigned uiColorsOffset=0;
-    unsigned uiSkinBoneWeightsOffset=0;
-    unsigned uiLandscapeDataOffset=0;
-    unsigned uiEyeDataOffset=0;
+    unsigned uitexcoord1_offset=0;
+    unsigned uinormal_offset=0;
+    unsigned uibinormal_offset=0;
+    unsigned uicolor_offset=0;
+    unsigned uiskin_offset=0;
+    unsigned uiland_offset=0;
+    unsigned uieye_offset=0;
     uistride[0]=0;
     uistride[1]=0;
     PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,Position,8,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apTexCoords0,uiTexCoords0Offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords1,uiTexCoords1Offset,uistride,uiDesc,TexCoord1,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apNormals,uiNormalsOffset,uistride,uiDesc,Normal,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apBinormals,uiBinormalsOffset,uistride,uiDesc,Binormal,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apColors,uiColorsOffset,uistride,uiDesc,Color,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apSkinBoneWeights,uiSkinBoneWeightsOffset,uistride,uiDesc,Skin,12,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apLandscapeData1,uiLandscapeDataOffset,uistride,uiDesc,Landscape,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apEyeData,uiEyeDataOffset,uistride,uiDesc,Eye,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,TexCoord1,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,Normal,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,Binormal,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apColors,uicolor_offset,uistride,uiDesc,Color,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apSkinBoneWeights,uiskin_offset,uistride,uiDesc,Skin,12,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apLandscapeData1,uiland_offset,uistride,uiDesc,Landscape,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apEyeData,uieye_offset,uistride,uiDesc,Eye,4,auiDynamicFlags);
     uiDesc=(uiDesc & ~uint64_t(15)) | (uint64_t(uistride[0])>>2);
     uiDesc=(uiDesc & ~uint64_t(0xf0)) | (uint64_t(uistride[1])<<2);
-    const unsigned uiNeededSize=uistride[0]*auiNumVertices;
-    if (apBuffer && uiNeededSize <= auiBufferSize)
+    const unsigned uirequiredBufSize=uistride[0]*auiNumVertices;
+    if (apBuffer && uirequiredBufSize <= auiBufferSize)
     {
         if (apPositions && !(auiDynamicFlags & 1))
         {
@@ -275,46 +275,46 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
         if (apTexCoords1 && !((auiDynamicFlags >> 2) & 1))
         {
-            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uiTexCoords1Offset), uistride[0], (float*)apTexCoords1, 16, auiNumVertices, apVertexMap);
-            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uiTexCoords1Offset + 2), uistride[0], (float*)apTexCoords1 + 1, 16, auiNumVertices, apVertexMap);
-            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uiTexCoords1Offset + 4), uistride[0], (float*)apTexCoords1 + 2, 16, auiNumVertices, apVertexMap);
-            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uiTexCoords1Offset + 6), uistride[0], (float*)apTexCoords1 + 3, 16, auiNumVertices, apVertexMap);
+            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uitexcoord1_offset), uistride[0], (float*)apTexCoords1, 16, auiNumVertices, apVertexMap);
+            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uitexcoord1_offset + 2), uistride[0], (float*)apTexCoords1 + 1, 16, auiNumVertices, apVertexMap);
+            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uitexcoord1_offset + 4), uistride[0], (float*)apTexCoords1 + 2, 16, auiNumVertices, apVertexMap);
+            ConvertFloatToHalfStream((unsigned short*)(apBuffer + uitexcoord1_offset + 6), uistride[0], (float*)apTexCoords1 + 3, 16, auiNumVertices, apVertexMap);
         }
 
         const float maximum=1.0f;
         const float minimum=-1.0f;
         if (apNormals && !((auiDynamicFlags >> 3) & 1))
         {
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiNormalsOffset), uistride[0], (float*)apNormals, 12, auiNumVertices, minimum, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiNormalsOffset + 1), uistride[0], (float*)apNormals + 1, 12, auiNumVertices, minimum, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiNormalsOffset + 2), uistride[0], (float*)apNormals + 2, 12, auiNumVertices, minimum, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uinormal_offset), uistride[0], (float*)apNormals, 12, auiNumVertices, minimum, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uinormal_offset + 1), uistride[0], (float*)apNormals + 1, 12, auiNumVertices, minimum, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uinormal_offset + 2), uistride[0], (float*)apNormals + 2, 12, auiNumVertices, minimum, maximum, apVertexMap);
             if (apTangents)
-                ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiNormalsOffset + 3), uistride[0], (float*)apTangents + 1, 12, auiNumVertices, minimum, maximum, apVertexMap);
+                ConvertFloatToUByteStream((unsigned char*)(apBuffer + uinormal_offset + 3), uistride[0], (float*)apTangents + 1, 12, auiNumVertices, minimum, maximum, apVertexMap);
         }
 
         if (apBinormals && !tangentDynamic)
         {
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiBinormalsOffset), uistride[0], (float*)apBinormals, 12, auiNumVertices, minimum, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiBinormalsOffset + 1), uistride[0], (float*)apBinormals + 1, 12, auiNumVertices, minimum, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiBinormalsOffset + 2), uistride[0], (float*)apBinormals + 2, 12, auiNumVertices, minimum, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uibinormal_offset), uistride[0], (float*)apBinormals, 12, auiNumVertices, minimum, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uibinormal_offset + 1), uistride[0], (float*)apBinormals + 1, 12, auiNumVertices, minimum, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uibinormal_offset + 2), uistride[0], (float*)apBinormals + 2, 12, auiNumVertices, minimum, maximum, apVertexMap);
             if (apTangents)
-                ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiBinormalsOffset + 3), uistride[0], (float*)apTangents + 2, 12, auiNumVertices, minimum, maximum, apVertexMap);
+                ConvertFloatToUByteStream((unsigned char*)(apBuffer + uibinormal_offset + 3), uistride[0], (float*)apTangents + 2, 12, auiNumVertices, minimum, maximum, apVertexMap);
         }
 
         if (apColors && !((auiDynamicFlags >> 5) & 1))
         {
-            uint32_t* pDst=reinterpret_cast<uint32_t*>(apBuffer+uiColorsOffset);
+            uint32_t* pDst=reinterpret_cast<uint32_t*>(apBuffer+uicolor_offset);
             unsigned step=uistride[0]/4;
             for (unsigned i=0; i<auiNumVertices; ++i) {
-                const NiColorA& c=apColors[apVertexMap ? apVertexMap[i] : i];
-                c.GetRGBA(pDst);
+                const NiColorA& pcolor=apColors[apVertexMap ? apVertexMap[i] : i];
+                pcolor.GetRGBA(pDst);
                 pDst+=step;
             }
         }
 
         if (apSkinBoneWeights && !((auiDynamicFlags >> 6) & 1))
         {
-            unsigned short* pDst = (unsigned short*)(apBuffer + uiSkinBoneWeightsOffset);
+            unsigned short* pDst = (unsigned short*)(apBuffer + uiskin_offset);
             DirectX::PackedVector::XMConvertFloatToHalfStream(pDst, uistride[0], (float*)apSkinBoneWeights, 16, auiNumVertices);
             DirectX::PackedVector::XMConvertFloatToHalfStream(pDst + 1, uistride[0], (float*)apSkinBoneWeights + 1, 16, auiNumVertices);
             DirectX::PackedVector::XMConvertFloatToHalfStream(pDst + 2, uistride[0], (float*)apSkinBoneWeights + 2, 16, auiNumVertices);
@@ -333,30 +333,30 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
         if (apLandscapeData1 && !((auiDynamicFlags >> 7) & 1))
         {
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset), uistride[0], (float*)apLandscapeData1, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset + 1), uistride[0], (float*)apLandscapeData1 + 1, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset + 2), uistride[0], (float*)apLandscapeData1 + 2, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset + 3), uistride[0], (float*)apLandscapeData1 + 3, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset + 4), uistride[0], (float*)apLandscapeData2, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset + 5), uistride[0], (float*)apLandscapeData2 + 1, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset + 6), uistride[0], (float*)apLandscapeData2 + 2, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
-            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiLandscapeDataOffset + 7), uistride[0], (float*)apLandscapeData2 + 3, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset), uistride[0], (float*)apLandscapeData1, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset + 1), uistride[0], (float*)apLandscapeData1 + 1, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset + 2), uistride[0], (float*)apLandscapeData1 + 2, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset + 3), uistride[0], (float*)apLandscapeData1 + 3, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset + 4), uistride[0], (float*)apLandscapeData2, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset + 5), uistride[0], (float*)apLandscapeData2 + 1, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset + 6), uistride[0], (float*)apLandscapeData2 + 2, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
+            ConvertFloatToUByteStream((unsigned char*)(apBuffer + uiland_offset + 7), uistride[0], (float*)apLandscapeData2 + 3, 16, auiNumVertices, 0.0f, maximum, apVertexMap);
         }
 
         if (apEyeData && !((auiDynamicFlags >> 8) & 1))
         {
-            const unsigned eyeStride=uistride[0]>>2;
-            float* pDst = reinterpret_cast<float*>(apBuffer + uiEyeDataOffset);
+            const unsigned uistride4=uistride[0]>>2;
+            float* pDst = reinterpret_cast<float*>(apBuffer + uieye_offset);
             for (unsigned int i = 0; i < auiNumVertices; ++i)
             {
                 unsigned int uiIndex = apVertexMap ? apVertexMap[i] : i;
                 *pDst = apEyeData[uiIndex];
-                pDst += eyeStride;
+                pDst += uistride4;
             }
         }
     }
 
-    auiBufferSize = uiNeededSize;
+    auiBufferSize = uirequiredBufSize;
     return uiDesc;
 }
 }
@@ -427,10 +427,10 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
     unsigned int uibufsize = 0;
     PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
       apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, 0, uibufsize, 0, 0, 0, 0);
-    char* buf = (char*)pscrapheap->Allocate(uibufsize * 2, 8);
+    char* pdata = (char*)pscrapheap->Allocate(uibufsize * 2, 8);
     unsigned long long uivertexdesc = PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
-      apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, buf, uibufsize, 0, 0, 0, 0);
-    TriShape* ptrishape = BSGraphics_gRenderer.CreateTriShape(uibufsize, buf, uivertexdesc, apIndices, auiNumTriangles * 3);
+      apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, pdata, uibufsize, 0, 0, 0, 0);
+    TriShape* ptrishape = BSGraphics_gRenderer.CreateTriShape(uibufsize, pdata, uivertexdesc, apIndices, auiNumTriangles * 3);
     BSTriShape* result = new BSTriShape(ptrishape, uivertexdesc, auiNumVertices, auiNumTriangles);
     if (result && aGeneratePositionData) {
       unsigned long long vd = result->uiVertexDesc;
@@ -440,10 +440,10 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
       vertexDescInfo.NormalOffset = (unsigned int)((vd >> 14) & 0x3c);
       bool hasSkinData = result->spSkinInstance != 0;
       if (hasSkinData) vertexDescInfo.SkinDataOffset = (unsigned int)((vd >> 26) & 0x3c);
-      BSPositionData* pposData = BSPositionData::CreateFromVertexIndexData(buf, apIndices, auiNumVertices, auiNumTriangles * 3, vertexDescInfo, hasSkinData);
+      BSPositionData* pposData = BSPositionData::CreateFromVertexIndexData(pdata, apIndices, auiNumVertices, auiNumTriangles * 3, vertexDescInfo, hasSkinData);
       if (pposData) result->AddExtraData(pposData);
     }
-    pscrapheap->Deallocate(buf);
+    pscrapheap->Deallocate(pdata);
     result->kBound.ComputeFromData(auiNumVertices, apPositions);
     return result;
   }
@@ -648,9 +648,9 @@ BSLines* CreateLineShape(unsigned int auiNumLines, unsigned short* apIndices,
     apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, pdata, uibufsize, 0, 0, 0, 0);
   LineShape* ptrishape = BSGraphics_gRenderer.CreateLineShape(pdata, uibufsize, uivertexdesc, auiNumVertices, apIndices, auiNumLines * 2);
   pscrapheap->Deallocate(pdata);
-  BSLines* result = new BSLines(ptrishape, uivertexdesc, auiNumVertices, auiNumLines);
-  result->kBound.ComputeFromData(auiNumVertices, apPositions);
-  return result;
+  BSLines* pgeom = new BSLines(ptrishape, uivertexdesc, auiNumVertices, auiNumLines);
+  pgeom->kBound.ComputeFromData(auiNumVertices, apPositions);
+  return pgeom;
 }
 }
 }
@@ -1245,8 +1245,8 @@ ConvertBSTriShapeToBSDynamicTriShape(BSTriShape *apTriShape,
       pgeom = new BSDynamicTriShape(apTriShape->GetVertexDesc(),
                                     apTriShape->GetVertexCount(),
                                     apTriShape->GetTriangleCount(), uidynamicSize);
-      void *data = BSDynamicTriShape_LockDynamicData(pgeom);
-      memcpy_s(data, uidynamicSize, vertices->m_pcBinaryData, uidynamicSize);
+      void *pdynData = BSDynamicTriShape_LockDynamicData(pgeom);
+      memcpy_s(pdynData, uidynamicSize, vertices->m_pcBinaryData, uidynamicSize);
       apTriShape->RemoveExtraData(BSDynPosData_TagS);
       pgeom->UnlockDynamicData();
       TriShape *renderer = apTriShape->pRendererData;
@@ -1429,16 +1429,16 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
 {
     for (unsigned int i = 0; i < node->GetArrayCount(); ++i) {
         NiAVObject* pchild = node->GetAt(i);
-        NiNode* childNode = pchild->AsNode();
-        BSDynamicTriShape* dynamicShape = pchild->AsDynamicTriShape();
-        if (childNode) {
-            ConvertBSDynamicTriShapeToBSTriShape(childNode);
-        } else if (dynamicShape) {
-            NiPointer<NiExtraData> extraData = dynamicShape->GetExtraData(BSEyeCenterExtraData_Key);
-            BSTriShape* shape = ConvertBSDynamicTriShapeToBSTriShape(dynamicShape);
+        NiNode* pnode = pchild->AsNode();
+        BSDynamicTriShape* ptrishape = pchild->AsDynamicTriShape();
+        if (pnode) {
+            ConvertBSDynamicTriShapeToBSTriShape(pnode);
+        } else if (ptrishape) {
+            NiPointer<NiExtraData> extraData = ptrishape->GetExtraData(BSEyeCenterExtraData_Key);
+            BSTriShape* pnewshape = ConvertBSDynamicTriShapeToBSTriShape(ptrishape);
             if (extraData)
-                shape->AddExtraData(extraData);
-            node->SetAt(i, shape);
+                pnewshape->AddExtraData(extraData);
+            node->SetAt(i, pnewshape);
         }
     }
 }
@@ -1757,13 +1757,13 @@ bool LoadSSFMetadata(NiAVObject *apRoot, const char *apSSFName) {
         const char *pmemberName = name.c_str();
         const Json::Value &rbranch = root[pmemberName];
         BSFixedString geomName(pmemberName);
-        NiAVObject *object = apRoot->GetObjectByName(geomName);
-        if (!object)
+        NiAVObject *pobj = apRoot->GetObjectByName(geomName);
+        if (!pobj)
           continue;
-        BSGeometry *geometry = object->IsGeometry();
-        if (!geometry)
+        BSGeometry *pgeom = pobj->IsGeometry();
+        if (!pgeom)
           continue;
-        BSGeometrySegmentData *pseg = geometry->GetSegmentData();
+        BSGeometrySegmentData *pseg = pgeom->GetSegmentData();
         if (pseg && pseg->spSharedData)
           pseg->spSharedData->SegmentsEnabledData.ReadFromJson(rbranch);
       }
@@ -2606,7 +2606,7 @@ namespace BSGraphics
     {
         bool ApplyExtraDataRemapBones(BSTriShape* apTriShape, bool& arBonesAdded)
         {
-            unsigned int uiNewBones = 0;
+            unsigned int uinewbones = 0;
             bool success = true;
             if (apTriShape->GetExtraData(CustomizationRemapNewBonesExtraDataKey))
             {
@@ -2614,10 +2614,10 @@ namespace BSGraphics
                 if (pkExtraData)
                 {
                     CustomizationRemapBoneData* pkBoneData = reinterpret_cast<CustomizationRemapBoneData*>(pkExtraData->m_pcBinaryData);
-                    uiNewBones = pkExtraData->m_uiSize / sizeof(CustomizationRemapBoneData);
+                    uinewbones = pkExtraData->m_uiSize / sizeof(CustomizationRemapBoneData);
                     if (pkExtraData->m_uiSize % sizeof(CustomizationRemapBoneData) != 0)
-                        uiNewBones = 0;
-                    else if (uiNewBones != 0)
+                        uinewbones = 0;
+                    else if (uinewbones != 0)
                     {
                         NiAVObject* pkRoot = BSFadeNode::FindParentFadeNode(apTriShape);
                         if (!pkRoot)
@@ -2627,14 +2627,14 @@ namespace BSGraphics
                         }
 
                         BSTArray<const NiAVObject*, BSTArrayHeapAllocator> kdstnewbones;
-                        BSSkin::BoneData kdstnewbonedata(uiNewBones);
+                        BSSkin::BoneData kdstnewbonedata(uinewbones);
 
-                        for (unsigned int uiBone = 0; uiBone < uiNewBones; ++uiBone)
+                        for (unsigned int uiBone = 0; uiBone < uinewbones; ++uiBone)
                         {
-                            NiAVObject* pkBone = pkRoot->GetObjectByName(BSFixedString(pkBoneData[uiBone].kBoneName));
-                            if (pkBone)
+                            NiAVObject* pnewbone = pkRoot->GetObjectByName(BSFixedString(pkBoneData[uiBone].kBoneName));
+                            if (pnewbone)
                             {
-                                kdstnewbones.Add(pkBone);
+                                kdstnewbones.Add(pnewbone);
                                 kdstnewbonedata.DataA[uiBone].Bound = pkBoneData[uiBone].kBoundTransform.Bound;
                                 kdstnewbonedata.DataA[uiBone].Transform = pkBoneData[uiBone].kBoundTransform.Transform;
                             }
@@ -2651,7 +2651,7 @@ namespace BSGraphics
                 }
             }
 
-            arBonesAdded = uiNewBones != 0;
+            arBonesAdded = uinewbones != 0;
             return success;
         }
     }
@@ -2892,8 +2892,8 @@ bool CreateCustomizationRemapData(BSTriShape *apDestTriShape,
   // weights.
   SkinInstance *dst = apSrcTriShape->skin;
   SkinInstance *src = apDestTriShape->skin;
-  uint64_t desc = apDestTriShape->GetVertexDesc();
-  unsigned skinOffset = (desc >> 26) & 60;
+  uint64_t uidstvertdesc = apDestTriShape->GetVertexDesc();
+  unsigned skinOffset = (uidstvertdesc >> 26) & 60;
   TriShapeDataAccess *access =
       apDestTriShape->type != 4
           ? BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(
@@ -2905,7 +2905,7 @@ bool CreateCustomizationRemapData(BSTriShape *apDestTriShape,
                 static_cast<DynamicTriShape *>(apDestTriShape->rendererData),
                 true);
   unsigned char *weights = access->pData + skinOffset;
-  size_t stride = (desc * 4) & 60;
+  size_t stride = (uidstvertdesc * 4) & 60;
   unsigned oldCount = dst->BoneTransA.size, srcCount = src->BoneTransA.size;
 
   NewBones kdstnewbones;
@@ -3764,16 +3764,16 @@ unsigned __int64 InsertVertexColors(const unsigned char *apSource, unsigned __in
     const unsigned int destStride = sourceStride + 4;
     unsigned int remaining = destStride * aNumVerts;
 
-    unsigned char *pDest = apDest;
-    const unsigned char *pSrc = apSource;
+    unsigned char *pcurDest = apDest;
+    const unsigned char *pcurSource = apSource;
     const NiColorA *pColor = apColors;
     for (unsigned int i = 0; i < aNumVerts; ++i) {
-        memcpy_s(pDest, remaining, pSrc, sourceStride);
-        pDest += sourceStride;
-        pSrc += sourceStride;
-        pColor->GetRGBA(reinterpret_cast<unsigned int *>(pDest));
+        memcpy_s(pcurDest, remaining, pcurSource, sourceStride);
+        pcurDest += sourceStride;
+        pcurSource += sourceStride;
+        pColor->GetRGBA(reinterpret_cast<unsigned int *>(pcurDest));
         ++pColor;
-        pDest += 4;
+        pcurDest += 4;
         remaining -= sourceStride;
         remaining -= 4;
     }
@@ -3819,14 +3819,14 @@ unsigned __int64 InsertSameVertexColorForAllVertices(const unsigned char* apSour
     const unsigned int destStride = sourceStride + 4;
     unsigned int remaining = destStride * aNumVerts;
 
-    unsigned char* pDest = apDest;
+    unsigned char* pcurDest = apDest;
     const unsigned char* pSrc = apSource;
     for (unsigned int i = 0; i < aNumVerts; ++i) {
-        memcpy_s(pDest, remaining, pSrc, sourceStride);
-        pDest += sourceStride;
+        memcpy_s(pcurDest, remaining, pSrc, sourceStride);
+        pcurDest += sourceStride;
         pSrc += sourceStride;
-        arColorC.GetRGBA(reinterpret_cast<unsigned int*>(pDest));
-        pDest += 4;
+        arColorC.GetRGBA(reinterpret_cast<unsigned int*>(pcurDest));
+        pcurDest += 4;
         remaining -= sourceStride;
         remaining -= 4;
     }
@@ -3957,11 +3957,11 @@ void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint3
                    uint64_t* bits, uint32_t index, uint32_t value,
                    uint32_t flagIndex)
 {
-    uint32_t flag = (flagIndex >> index) & 1u;
-    if (!owner && !flag)
+    uint32_t uistream = (flagIndex >> index) & 1u;
+    if (!owner && !uistream)
         return;
 
-    uint32_t* slot = base + flag;
+    uint32_t* slot = base + uistream;
     uint32_t current = *slot;
     *out = current;
 
@@ -3970,7 +3970,7 @@ void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint3
         *bits = (*bits & keep) | ((uint64_t)current << (index * 4 + 2));
     }
 
-    *bits |= (uint64_t)0x100000000000ull << (index + flag * 10);
+    *bits |= (uint64_t)0x100000000000ull << (index + uistream * 10);
     *slot += value;
 }
 
@@ -4476,9 +4476,9 @@ void PrepareSkinningData(BSTriShape *apTriShape, SoftwareSkinningData *apSkinnin
         kbonetransf.r[3] = xmm_3f800000000000000000000000000000;
         kbonetransf = XMMatrixTranspose(kbonetransf);
         XMVECTOR xmposadj = _mm_and_ps(apTriShape->worldTranslateAndScale, DirectX_g_XMMask3);
-        XMMATRIX offset = XMMatrixTranslationFromVector(_mm_sub_ps(_mm_setzero_ps(), xmposadj));
+        XMMATRIX xmmatadj = XMMatrixTranslationFromVector(_mm_sub_ps(_mm_setzero_ps(), xmposadj));
         apSkinningData->pbonetransf[uicurrbone] =
-            XMMatrixMultiplyTranspose(kbonetransf, offset);
+            XMMatrixMultiplyTranspose(kbonetransf, xmmatadj);
     }
 }
 }}
@@ -5244,9 +5244,9 @@ inline uint32_t ExtraDataAdder::operator()(NiExtraData* data) const
 
 uint32_t NiObjectNET::ForEachExtraData(const ExtraDataAdder& aFunctor) const
 {
-    for (uint16_t i = 0; i < GetExtraDataCount(); ++i)
+    for (uint16_t uscurExtra = 0; uscurExtra < GetExtraDataCount(); ++uscurExtra)
     {
-        NiExtraData* data = GetExtraDataAt(i);
+        NiExtraData* data = GetExtraDataAt(uscurExtra);
         if (data)
             aFunctor(data);
     }
@@ -5318,8 +5318,8 @@ void NiObjectNET_AddExtraData(Sink* sink, Item* item);
 // Hands every item in the owner's list to the sink.
 uint32_t NiObjectNET::ForEachExtraData(Sink*** aFunctor)
 {
-    for (uint16_t i = 0; i < static_cast<uint16_t>(GetItemCount()); ++i) {
-        Item* item = GetItem(i);
+    for (uint16_t uscurExtra = 0; uscurExtra < static_cast<uint16_t>(GetItemCount()); ++uscurExtra) {
+        Item* item = GetItem(uscurExtra);
         if (item)
             NiObjectNET_AddExtraData(**aFunctor, item);
     }
@@ -5932,14 +5932,14 @@ struct LocalBSStringT {
 LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
-        size_t newLen = static_cast<size_t>(Length()) + addLen;
+        size_t uitotalLen = static_cast<size_t>(Length()) + addLen;
         size_t maxLen = sMaxLen;
-        if (newLen >= maxLen) {
-            BSStringT_char_128_FixedLengthMemoryManagementPol_Set(this, pData, newLen);
+        if (uitotalLen >= maxLen) {
+            BSStringT_char_128_FixedLengthMemoryManagementPol_Set(this, pData, uitotalLen);
             maxLen = sMaxLen;
             size_t cap = maxLen - 1;
-            newLen = (newLen < cap) ? newLen : cap;
-            addLen = newLen - Length();
+            uitotalLen = (uitotalLen < cap) ? uitotalLen : cap;
+            addLen = uitotalLen - Length();
         }
         if (pData) {
             uint32_t curLen = Length();
@@ -5951,8 +5951,8 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
             } else {
                 memcpy_s(dst, dstSize, apStr, addLen);
             }
-            pData[newLen] = 0;
-            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pData[uitotalLen] = 0;
+            sLen = static_cast<uint16_t>(uitotalLen <= 0xffff ? uitotalLen : 0xffff);
         } else {
             BSStringT_char_128_FixedLengthMemoryManagementPol_Set(this, apStr, 0);
         }
@@ -6101,9 +6101,9 @@ void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* ar
     arena->tailLink = &arena->head;
     if (abFreeMemory) {
     while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
+        ArenaPage* pnext = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+        arena->freePages = pnext;
     }
     }
 }

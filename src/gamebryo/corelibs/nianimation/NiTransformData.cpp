@@ -88,11 +88,11 @@ void NiTransformData::LoadBinary(NiStream& stream)
     {
         NiAnimationKey::KeyType eRotType;
         stream.m_pkIstr->Read(eRotType);
-        const unsigned char keySize = NiAnimationKey_ms_keysizes[NiAnimationKey::RotKey][eRotType];
-        NiAnimationKey::LoadFunction loadKeys = NiAnimationKey_ms_loaders[NiAnimationKey::RotKey][eRotType];
-        NiRotKey* keys = static_cast<NiRotKey*>(loadKeys(stream, uiNumKeys));
-        NiAnimationKey_ms_fillderived[NiAnimationKey::RotKey][eRotType](keys, uiNumKeys, keySize);
-        ReplaceRotAnim(keys, uiNumKeys, eRotType);
+        const unsigned char ucSize = NiAnimationKey_ms_keysizes[NiAnimationKey::RotKey][eRotType];
+        NiAnimationKey::LoadFunction cf = NiAnimationKey_ms_loaders[NiAnimationKey::RotKey][eRotType];
+        NiRotKey* pkRotKeys = static_cast<NiRotKey*>(cf(stream, uiNumKeys));
+        NiAnimationKey_ms_fillderived[NiAnimationKey::RotKey][eRotType](pkRotKeys, uiNumKeys, ucSize);
+        ReplaceRotAnim(pkRotKeys, uiNumKeys, eRotType);
     }
 
     stream.m_pkIstr->Read(uiNumKeys);
@@ -101,8 +101,8 @@ void NiTransformData::LoadBinary(NiStream& stream)
         NiAnimationKey::KeyType ePosType;
         stream.m_pkIstr->Read(ePosType);
         const unsigned char keySize = NiAnimationKey_ms_keysizes[NiAnimationKey::PosKey][ePosType];
-        NiAnimationKey::LoadFunction loadKeys = NiAnimationKey_ms_loaders[NiAnimationKey::PosKey][ePosType];
-        NiPosKey* keys = static_cast<NiPosKey*>(loadKeys(stream, uiNumKeys));
+        NiAnimationKey::LoadFunction cf = NiAnimationKey_ms_loaders[NiAnimationKey::PosKey][ePosType];
+        NiPosKey* keys = static_cast<NiPosKey*>(cf(stream, uiNumKeys));
         NiAnimationKey_ms_fillderived[NiAnimationKey::PosKey][ePosType](keys, uiNumKeys, keySize);
         ReplacePosAnim(keys, uiNumKeys, ePosType);
     }
@@ -112,10 +112,10 @@ void NiTransformData::LoadBinary(NiStream& stream)
     {
         NiAnimationKey::KeyType eScaleType;
         stream.m_pkIstr->Read(eScaleType);
-        const unsigned char keySize = NiAnimationKey_ms_keysizes[NiAnimationKey::FloatKey][eScaleType];
-        NiAnimationKey::LoadFunction loadKeys = NiAnimationKey_ms_loaders[NiAnimationKey::FloatKey][eScaleType];
-        NiFloatKey* keys = static_cast<NiFloatKey*>(loadKeys(stream, uiNumKeys));
-        NiAnimationKey_ms_fillderived[NiAnimationKey::FloatKey][eScaleType](keys, uiNumKeys, keySize);
+        const unsigned char ucSize = NiAnimationKey_ms_keysizes[NiAnimationKey::FloatKey][eScaleType];
+        NiAnimationKey::LoadFunction cf = NiAnimationKey_ms_loaders[NiAnimationKey::FloatKey][eScaleType];
+        NiFloatKey* keys = static_cast<NiFloatKey*>(cf(stream, uiNumKeys));
+        NiAnimationKey_ms_fillderived[NiAnimationKey::FloatKey][eScaleType](keys, uiNumKeys, ucSize);
         ReplaceScaleAnim(keys, uiNumKeys, eScaleType);
     }
 }
@@ -309,10 +309,10 @@ bool NiTransformData::IsEqual(NiObject* pkObject)
             return false;
     }
 
-    NiKeyEqualFunc pfnPosEqual = NiAnimationKey_ms_equals[1][m_ePosType];
+    NiKeyEqualFunc posEqual = NiAnimationKey_ms_equals[1][m_ePosType];
     for (unsigned int uiIndex = 0; uiIndex < m_usNumPosKeys; uiIndex++)
     {
-        if (!pfnPosEqual((const char*) m_pkPosKeys + uiIndex * m_ucPosSize,
+        if (!posEqual((const char*) m_pkPosKeys + uiIndex * m_ucPosSize,
                          (const char*) pkOther->m_pkPosKeys + uiIndex * m_ucPosSize))
             return false;
     }

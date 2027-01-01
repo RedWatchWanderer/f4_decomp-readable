@@ -131,39 +131,39 @@ bool PlayerCamera::ApplyCameraCaster(const NiPoint3& arFrom, NiPoint3& arCameraP
         return false;
 
     NiPointer<Actor> sptarget;
-    bhkWorld* pWorld = 0;
+    bhkWorld* pworld = 0;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCameraTarget, sptarget);
     bool firstCast = false;
     if (sptarget && sptarget->pParentCell)
-        pWorld = sptarget->pParentCell->GetHavokWorld();
+        pworld = sptarget->pParentCell->GetHavokWorld();
 
     fCollisionDistPercent = 1.0f;
-    if (pWorld && (!spCurrentState || spCurrentState != firstPersonState))
+    if (pworld && (!spCurrentState || spCurrentState != firstPersonState))
     {
-        float fReach = fCameraCasterSize_G_uValue_str;
+        float fsphereRadius = fCameraCasterSize_G_uValue_str;
         if (!(spCurrentState && spCurrentState == thirdPersonState) && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 0)
         {
             if (spCurrentState && spCurrentState == vatsState)
-                fReach = fCameraCasterDialogueSize_G_uValue_str;
+                fsphereRadius = fCameraCasterDialogueSize_G_uValue_str;
         }
         else
-            fReach = fCameraCasterBleedOutSize_G_uValue_str;
+            fsphereRadius = fCameraCasterBleedOutSize_G_uValue_str;
 
         NiPoint3 collisionPoint;
         if (!apCameraThroughPoint)
         {
             collisionPoint = arCameraPos;
-            CameraCaster::Pick(pWorld, arFrom, collisionPoint, arCollidedActorP, fReach);
+            CameraCaster::Pick(pworld, arFrom, collisionPoint, arCollidedActorP, fsphereRadius);
         }
         else
         {
             NiPoint3 throughPoint = *apCameraThroughPoint;
             collisionPoint = throughPoint;
-            CameraCaster::Pick(pWorld, arFrom, collisionPoint, arCollidedActorP, fReach);
+            CameraCaster::Pick(pworld, arFrom, collisionPoint, arCollidedActorP, fsphereRadius);
             if (collisionPoint == throughPoint)
             {
                 collisionPoint = arCameraPos;
-                CameraCaster::Pick(pWorld, throughPoint, collisionPoint, arCollidedActorP, fReach);
+                CameraCaster::Pick(pworld, throughPoint, collisionPoint, arCollidedActorP, fsphereRadius);
             }
         }
 

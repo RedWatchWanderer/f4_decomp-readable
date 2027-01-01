@@ -57,29 +57,29 @@ struct ObstacleList {
 extern float fMinMoveSpeedSqrS_MovementPlannerArbiter;
 bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList& obstacles, const NiPoint3& arLocation,
                    const NiPoint3& arVelocity, bool abMovingOnly, float& arfInOutMinTOI) {
-    float earliest = FLT_MAX;
+    float fminTOI = FLT_MAX;
     bool clear = true;
     for (ObstacleIterator it = obstacles.begin(), end = obstacles.end(); it.item != end.item; it.advance()) {
         MovingObstacle robstacleMovingSphereIteratorC = *it.item;
-        float entry = FLT_MAX, ftoe = FLT_MAX;
+        float ftoi = FLT_MAX, ftoe = FLT_MAX;
         if ((!abMovingOnly || robstacleMovingSphereIteratorC.velocity.squaredLength() >= fMinMoveSpeedSqrS_MovementPlannerArbiter) &&
-            !robstacleMovingSphereIteratorC.VelocityObstacle_ObstacleMovingSphere_CheckVelocity(arLocation, arVelocity, entry, ftoe)) {
-            if (entry <= 0.0f) {
+            !robstacleMovingSphereIteratorC.VelocityObstacle_ObstacleMovingSphere_CheckVelocity(arLocation, arVelocity, ftoi, ftoe)) {
+            if (ftoi <= 0.0f) {
                 if ((robstacleMovingSphereIteratorC.velocity + arVelocity).dot(robstacleMovingSphereIteratorC.position - arLocation) > 0.0f) {
                     clear = false;
-                    earliest = 0.0f;
+                    fminTOI = 0.0f;
                 }
-            } else if (entry < earliest) {
+            } else if (ftoi < fminTOI) {
                 clear = false;
-                earliest = entry;
+                fminTOI = ftoi;
             }
         }
-        if (earliest <= 0.0f) {
+        if (fminTOI <= 0.0f) {
             robstacleMovingSphereIteratorC.VelocityObstacle_ObstacleMovingSphere_dtor();
             break;
         }
         robstacleMovingSphereIteratorC.VelocityObstacle_ObstacleMovingSphere_dtor();
     }
-    if (!clear) arfInOutMinTOI = earliest;
+    if (!clear) arfInOutMinTOI = fminTOI;
     return clear;
 }

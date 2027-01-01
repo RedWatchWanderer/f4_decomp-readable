@@ -147,9 +147,9 @@ namespace NVFlex
 // src: PC_PDB_2019 0x1428356d0
 bool NVFlex::DebrisInstanceGroup::CullInstances(std::function<bool(DebrisInstanceNode&)> aFunction) throw()
 {
-    NiPointer<DebrisInstanceData> spInstances = CreateInstanceData();
+    NiPointer<DebrisInstanceData> visibleInstances = CreateInstanceData();
     CullInstancesLambda kLambda = { this, &aFunction };
-    uint32_t uiVisible = spInstances->Write(std::function<void(DebrisDataArray&)>(kLambda));
-    m_visibleInstances = spInstances;
+    uint32_t uiVisible = visibleInstances->Write(std::function<void(DebrisDataArray&)>(kLambda));
+    m_visibleInstances = visibleInstances;
     return uiVisible != 0;
 }

@@ -500,9 +500,9 @@ public:
 // src: PC_PDB_2019 0x14126b510
 UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = kMessageResult_Handled;
+    UI_MESSAGE_RESULTS eresult = kMessageResult_Handled;
     if (arMessage.eType != kMessage_UserEvent) {
-        result = IMenu::ProcessMessage(arMessage);
+        eresult = IMenu::ProcessMessage(arMessage);
     } else if (arMessage.QData() && arMessage.Menu == InterfaceStrings::QDialogueMenu()) {
         MemoryContextScope context(0x42);
         DialogueMenuEventData* data = static_cast<DialogueMenuEventData*>(arMessage.QData());
@@ -524,7 +524,7 @@ UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
             UpdateInputContext();
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_DialogueMenu_ProcessMessage
 
@@ -640,12 +640,12 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* apEvent) {
         const unsigned int screenWidth = BSGraphics_gState_uiScreenWidth;
         const float divider = fDialogueScreenDivider.uValue.f;
         const int fixedScreenBorderX = static_cast<int>(screenWidth * divider);
-        const int x = apEvent->iCursorPosX;
+        const int inputX = apEvent->iCursorPosX;
         float horizontal;
-        if (x <= fixedScreenBorderX)
-            horizontal = static_cast<float>(fixedScreenBorderX - x) / static_cast<float>(fixedScreenBorderX) * -1.0f;
-        else if (x >= static_cast<int>(screenWidth) - fixedScreenBorderX)
-            horizontal = static_cast<float>(x - static_cast<int>(screenWidth) + fixedScreenBorderX) / static_cast<float>(fixedScreenBorderX);
+        if (inputX <= fixedScreenBorderX)
+            horizontal = static_cast<float>(fixedScreenBorderX - inputX) / static_cast<float>(fixedScreenBorderX) * -1.0f;
+        else if (inputX >= static_cast<int>(screenWidth) - fixedScreenBorderX)
+            horizontal = static_cast<float>(inputX - static_cast<int>(screenWidth) + fixedScreenBorderX) / static_cast<float>(fixedScreenBorderX);
         else
             horizontal = 0.0f;
         const float yaw = fDialogueMaxCursorLookSpeed.uValue.f * horizontal;

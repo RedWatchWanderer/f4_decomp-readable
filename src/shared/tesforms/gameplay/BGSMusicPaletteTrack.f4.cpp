@@ -175,17 +175,17 @@ void BGSMusicPaletteTrack::Load(TESFile* apFile)
         } else {
             switch (chunkid) {
             case CHUNK_SNAM: {
-                uint32_t uiLayer = 0;
+                uint32_t uilayer = 0;
                 uint32_t uiSize = apFile->m_actualChunkSize;
                 uint32_t uiCount = uiSize >> 2;
                 MemoryManager::AutoScrapBuffer buffer(uiSize, 8);
-                uint32_t* pIDs = static_cast<uint32_t*>(buffer.pPtr);
-                apFile->GetChunkData(pIDs, uiCount * 4);
+                uint32_t* ptempArray = static_cast<uint32_t*>(buffer.pPtr);
+                apFile->GetChunkData(ptempArray, uiCount * 4);
                 for (uint32_t i = 0; i < uiCount; ++i) {
-                    if (pIDs[i] == 0) {
-                        ++uiLayer;
+                    if (ptempArray[i] == 0) {
+                        ++uilayer;
                     } else {
-                        pLayersA[uiLayer].Add(reinterpret_cast<BSIMusicTrack*>(static_cast<uintptr_t>(pIDs[i])));
+                        pLayersA[uilayer].Add(reinterpret_cast<BSIMusicTrack*>(static_cast<uintptr_t>(ptempArray[i])));
                     }
                 }
                 break;

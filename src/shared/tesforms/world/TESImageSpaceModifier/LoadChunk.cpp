@@ -123,10 +123,10 @@ NiFloatInterpolator* LoadChunk(TESFile* apFile, unsigned int& auiSize, bool bani
         NiFloatKey* pkKeys = new NiFloatKey[auiSize];
         memcpy_s(pkKeys, auiSize * sizeof(NiFloatKey), scrap.pPtr, auiSize * sizeof(NiFloatKey));
 
-        NiFloatData* pkData = new NiFloatData;
-        pkData->ReplaceAnim(pkKeys, auiSize, NiAnimationKey::LINKEY);
+        NiFloatData* pdata = new NiFloatData;
+        pdata->ReplaceAnim(pkKeys, auiSize, NiAnimationKey::LINKEY);
 
-        pkInterpolator = new NiFloatInterpolator(pkData);
+        pkInterpolator = new NiFloatInterpolator(pdata);
     }
 
     return pkInterpolator;

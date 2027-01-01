@@ -431,7 +431,7 @@ extern NiPointer<SceneGraph> Main_spWorldRoot;
 bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* apTargetRef, bool& arbPickPerformed)
 {
     arbPickPerformed = false;
-    bool bLOS = false;
+    bool bretVal = false;
     if (apTargetRef) {
         NiAVObject* pCameraNode = Main_spWorldRoot->GetAtChecked(0);
         NiCamera* pcam = Main_spWorldRoot->pCamera;
@@ -440,18 +440,18 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* apTargetRef, bool& arbPickPe
         if (ptargetNode) {
             arbPickPerformed = NodeInFrustum(ptargetNode, pcam);
         } else if (apTargetRef->IsMarker()) {
-            NiBound kBound;
-            kBound.m_kCenter = apTargetRef->data.Location;
-            kBound.m_fRadius = 1.0f;
-            arbPickPerformed = BoundInFrustum(kBound, pcam);
+            NiBound temp;
+            temp.m_kCenter = apTargetRef->data.Location;
+            temp.m_fRadius = 1.0f;
+            arbPickPerformed = BoundInFrustum(temp, pcam);
         }
 
         if (arbPickPerformed) {
-            Actor* pTargetActor = apTargetRef->cFormType == ACHR_ID ? static_cast<Actor*>(apTargetRef) : 0;
-            NiPoint3 kCameraPos = pCameraNode->m_kLocal.m_Translate;
+            Actor* ptargetMob = apTargetRef->cFormType == ACHR_ID ? static_cast<Actor*>(apTargetRef) : 0;
+            NiPoint3 kposition = pCameraNode->m_kLocal.m_Translate;
             bhkPickData kpickRes;
             kpickRes.npResult.m_fraction = 3.40282e+38f;
-            SpecificItemCollector kcollector(pTargetActor);
+            SpecificItemCollector kcollector(ptargetMob);
             kpickRes.pnpCollector = &kcollector;
             kpickRes.eCollectorType = bhkPickData::COLLECTOR_CLOSEST;
             CFilter icolFilter = GetCollisionFilter();
@@ -466,20 +466,20 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* apTargetRef, bool& arbPickPe
             fzs[2] = fHeight * 0.25f + fZ;
 
             for (int i = 0; i < 3; ++i) {
-                if (bLOS)
+                if (bretVal)
                     break;
                 temp.z = fzs[i];
-                SetPickStartEnd(kpickRes, kCameraPos, temp);
+                SetPickStartEnd(kpickRes, kposition, temp);
                 NiAVObject* pPicked = tes->Pick(kpickRes);
                 NiPointer<TESObjectREFR> spRef(TESObjectREFR::FindReferenceFor3D(pPicked));
-                bLOS = !pPicked || spRef == apTargetRef;
+                bretVal = !pPicked || spRef == apTargetRef;
             }
 
-            if (!bLOS && pTargetActor)
-                bLOS = RequestLOS(pTargetActor, DETECTION_PRIORITY_UNKNOWN3);
+            if (!bretVal && ptargetMob)
+                bretVal = RequestLOS(ptargetMob, DETECTION_PRIORITY_UNKNOWN3);
         }
     }
-    return bLOS;
+    return bretVal;
 }
 }   // namespace ns_PlayerCharacter_HasLOSToTarget
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

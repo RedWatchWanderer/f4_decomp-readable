@@ -60,18 +60,18 @@ int MessageBoxA(const char *apText, const char *apCaption, unsigned int aiType)
     char cType = aiType & 0xF;
     if (bonlyOnce_Main && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
         bonlyOnce_Main = false;
-        const char *pBtn1 = 0;
-        const char *pBtn2 = 0;
-        const char *pBtn3 = 0;
+        const char *pbutton1 = 0;
+        const char *pbutton2 = 0;
+        const char *pbutton3 = 0;
         switch (cType) {
         case 3:
-            pBtn3 = pYesToAllText.uValue.str;
+            pbutton3 = pYesToAllText.uValue.str;
         case 4:
-            pBtn1 = pYesText.uValue.str;
-            pBtn2 = pNoText.uValue.str;
+            pbutton1 = pYesText.uValue.str;
+            pbutton2 = pNoText.uValue.str;
         }
         if (cType != 0 && cType != 2) {
-            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", apText, NewMessageMenuCallback(), WARN_DEFAULT, pBtn1, pBtn2, pBtn3, 0, false);
+            MessageMenuManager_Create(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", apText, NewMessageMenuCallback(), WARN_DEFAULT, pbutton1, pbutton2, pbutton3, 0, false);
         } else if (BSGraphics_gRenderer_Data_bInitialized && BSGraphics_gRenderer_Data_bAppFullScreen) {
             switch (cType) {
             case 2:

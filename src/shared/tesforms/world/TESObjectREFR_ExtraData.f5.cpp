@@ -523,8 +523,8 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
         result = false;
     } else {
         result = true;
-        bool currentActive = receiver ? receiver->data.bActive : baseReceiverData.bActive;
-        if (currentActive != abActive) {
+        bool bisActive = receiver ? receiver->data.bActive : baseReceiverData.bActive;
+        if (bisActive != abActive) {
             RadioManager::SetReceiverActive(GetHandle(), abActive);
             if (receiver) {
                 receiver->data.bActive = abActive;
@@ -720,30 +720,30 @@ bool TESObjectREFR::SetReceiverFrequency(float afFreq)
         bHasBaseData = true;
     }
     BSAutoWriteLock kLock(spExtraList->ExtraRWLock);
-    ExtraRadioReceiver* pReceiver = static_cast<ExtraRadioReceiver*>(spExtraList->GetByType(0xc0));
+    ExtraRadioReceiver* pextra = static_cast<ExtraRadioReceiver*>(spExtraList->GetByType(0xc0));
     bool bResult;
-    if (!bHasBaseData && !pReceiver)
+    if (!bHasBaseData && !pextra)
     {
         bResult = false;
     }
     else
     {
         bResult = true;
-        float fCurrent = pReceiver ? pReceiver->kData.fFrequency : baseReceiverData.fFrequency;
+        float fCurrent = pextra ? pextra->kData.fFrequency : baseReceiverData.fFrequency;
         if (fCurrent != afFreq)
         {
             RadioManager::SetReceiverFrequency(GetHandle(), afFreq);
-            if (pReceiver)
+            if (pextra)
             {
-                pReceiver->kData.fFrequency = afFreq;
-                if (bHasBaseData && pReceiver->kData == baseReceiverData)
+                pextra->kData.fFrequency = afFreq;
+                if (bHasBaseData && pextra->kData == baseReceiverData)
                     spExtraList->RemoveExtra(EXTRA_RADIO_RECEIVER);
             }
             else
             {
-                pReceiver = new ExtraRadioReceiver(baseReceiverData);
-                spExtraList->AddExtra(pReceiver);
-                pReceiver->kData.fFrequency = afFreq;
+                pextra = new ExtraRadioReceiver(baseReceiverData);
+                spExtraList->AddExtra(pextra);
+                pextra->kData.fFrequency = afFreq;
                 AddChange(0x80000000);
             }
         }
@@ -929,30 +929,30 @@ bool TESObjectREFR::SetReceiverVolume(float afVolume)
         bHasBaseData = true;
     }
     BSAutoWriteLock kLock(spExtraList->ExtraRWLock);
-    ExtraRadioReceiver* pReceiver = static_cast<ExtraRadioReceiver*>(spExtraList->GetByType(0xc0));
+    ExtraRadioReceiver* pextra = static_cast<ExtraRadioReceiver*>(spExtraList->GetByType(0xc0));
     bool bResult;
-    if (!bHasBaseData && !pReceiver)
+    if (!bHasBaseData && !pextra)
     {
         bResult = false;
     }
     else
     {
         bResult = true;
-        float fCurrent = pReceiver ? pReceiver->kData.fVolume : baseReceiverData.fVolume;
+        float fCurrent = pextra ? pextra->kData.fVolume : baseReceiverData.fVolume;
         if (fCurrent != afVolume)
         {
             RadioManager::SetReceiverVolume(GetHandle(), afVolume);
-            if (pReceiver)
+            if (pextra)
             {
-                pReceiver->kData.fVolume = afVolume;
-                if (bHasBaseData && pReceiver->kData == baseReceiverData)
+                pextra->kData.fVolume = afVolume;
+                if (bHasBaseData && pextra->kData == baseReceiverData)
                     spExtraList->RemoveExtra(EXTRA_RADIO_RECEIVER);
             }
             else
             {
-                pReceiver = new ExtraRadioReceiver(baseReceiverData);
-                spExtraList->AddExtra(pReceiver);
-                pReceiver->kData.fVolume = afVolume;
+                pextra = new ExtraRadioReceiver(baseReceiverData);
+                spExtraList->AddExtra(pextra);
+                pextra->kData.fVolume = afVolume;
                 AddChange(0x80000000);
             }
         }
@@ -1273,9 +1273,9 @@ void TESObjectREFR::DetachFromParentRef3D()
                 spFadeNode->m_uFlags &= ~0x40000000ull;
                 spFadeNode = BSFadeNode::FindParentFadeNode(spFadeNode->m_pkParent);
             }
-            NiPointer<NiNode> spParent = sp3D->m_pkParent;
-            if (spParent) {
-                spParent->DetachChild(sp3D);
+            NiPointer<NiNode> spparent = sp3D->m_pkParent;
+            if (spparent) {
+                spparent->DetachChild(sp3D);
             }
             NiMatrix3 rot;
             GetOrientation(rot);

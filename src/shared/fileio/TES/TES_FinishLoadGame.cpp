@@ -256,9 +256,9 @@ void TES::FinishLoadGame(BGSLoadGameBuffer*) {
         }
     }
     if (pWorldSpace) {
-        TESObjectCELL* skyCell = pWorldSpace->GetSkyCell();
-        if (skyCell) {
-            skyCell->ResetSounds();
+        TESObjectCELL* pskyCell = pWorldSpace->GetSkyCell();
+        if (pskyCell) {
+            pskyCell->ResetSounds();
         }
     }
     spLoadedAreaBound->Clear();

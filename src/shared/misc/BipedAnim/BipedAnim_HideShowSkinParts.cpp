@@ -135,11 +135,11 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
   NiPointer<TESObjectREFR> spactorRef;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hActorRef, spactorRef);
   TESObjectREFR *ref = spactorRef.ptr;
-  TESRace *race = 0;
+  TESRace *prace = 0;
   BIPED_OBJECT epipboyObj = BIPED_NONE;
   bool hasPipboy = false;
   if (ref) {
-    race = static_cast<TESNPC *>(ref->data.pObjectReference)->pRace;
+    prace = static_cast<TESNPC *>(ref->data.pObjectReference)->pRace;
     epipboyObj = TESObjectREFR_GetPipboyObject(ref);
     if (epipboyObj != BIPED_NONE &&
         object[epipboyObj].pArmorAddon != object[epipboyObj].Parent_pObject)
@@ -147,67 +147,67 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
   }
 
   if (pseg) {
-    for (unsigned i = 0; i < BSGeometrySegmentData_GetNumSegments(pseg); ++i) {
-      unsigned count = pseg->GetSubSegmentCount(i);
-      for (unsigned j = 0; j < count; ++j) {
-        unsigned user = pseg->GetUserIndex(i, j);
-        unsigned slot = user - 30;
+    for (unsigned uisegmentIndex = 0; uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg); ++uisegmentIndex) {
+      unsigned uisubSegmentCount = pseg->GetSubSegmentCount(uisegmentIndex);
+      for (unsigned uisubSegmentIndex = 0; uisubSegmentIndex < uisubSegmentCount; ++uisubSegmentIndex) {
+        unsigned uiuserIndex = pseg->GetUserIndex(uisegmentIndex, uisubSegmentIndex);
+        unsigned slot = uiuserIndex - 30;
         if (slot <= 31) {
-          bool visible = false;
-          if (epipboyObj != BIPED_NONE && user == unsigned(epipboyObj + 30))
-            visible = !hasPipboy;
-          else if (abFirstPerson && race &&
-                   !race->firstPersonSlots.FillsBipedSlot(
-                       BIPED_OBJECT(int(user) - 30)))
-            visible = false;
-          else if (user == unsigned(aeBipedObject + 30))
-            visible = true;
+          bool bfound = false;
+          if (epipboyObj != BIPED_NONE && uiuserIndex == unsigned(epipboyObj + 30))
+            bfound = !hasPipboy;
+          else if (abFirstPerson && prace &&
+                   !prace->firstPersonSlots.FillsBipedSlot(
+                       BIPED_OBJECT(int(uiuserIndex) - 30)))
+            bfound = false;
+          else if (uiuserIndex == unsigned(aeBipedObject + 30))
+            bfound = true;
           else if (object[slot].pPart && object[aeBipedObject].pPart) {
             const char *equippedModel = object[aeBipedObject].pPart->GetModel();
             if (!_stricmp(object[slot].pPart->GetModel(), equippedModel))
-              visible = true;
+              bfound = true;
           }
 
           Actor *pactor = 0;
           if (ref)
             pactor = ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
-          ExtraDismemberedLimbs *limbs =
+          ExtraDismemberedLimbs *pdismemberedlimbsExtra =
               pactor ? ExtraDataList_GetDismembermentExtra(pactor->spExtraList.pPtr) : 0;
-          bool dismembered = false;
-          if (limbs)
-            dismembered = limbs->AppliedTo3D != 0;
-          if (visible && dismembered &&
-              Actor_IsSkinnedToDismemberedLimb(pactor, static_cast<unsigned char>(i)))
-            visible = false;
-          pseg->SetSegmentDisableCount(i, j, 0);
-          if (visible)
-            pseg->EnableSegment(i, j, false);
+          bool bapplied = false;
+          if (pdismemberedlimbsExtra)
+            bapplied = pdismemberedlimbsExtra->AppliedTo3D != 0;
+          if (bfound && bapplied &&
+              Actor_IsSkinnedToDismemberedLimb(pactor, static_cast<unsigned char>(uisegmentIndex)))
+            bfound = false;
+          pseg->SetSegmentDisableCount(uisegmentIndex, uisubSegmentIndex, 0);
+          if (bfound)
+            pseg->EnableSegment(uisegmentIndex, uisubSegmentIndex, false);
           else
-            pseg->DisableSegment(i, j, false);
-        } else if (user >= 100 && user <= 102) {
-          pseg->SetSegmentDisableCount(i, j, 0);
-          pseg->DisableSegment(i, j, false);
+            pseg->DisableSegment(uisegmentIndex, uisubSegmentIndex, false);
+        } else if (uiuserIndex >= 100 && uiuserIndex <= 102) {
+          pseg->SetSegmentDisableCount(uisegmentIndex, uisubSegmentIndex, 0);
+          pseg->DisableSegment(uisegmentIndex, uisubSegmentIndex, false);
         }
       }
 
       if (epipboyObj != BIPED_NONE) {
-        unsigned sub = pseg->GetSubSegmentIndex(i, epipboyObj + 130);
-        if (sub != 255) {
-          pseg->SetSegmentDisableCount(i, sub, 0);
+        unsigned uipipboyWornSubSegmentIndex = pseg->GetSubSegmentIndex(uisegmentIndex, epipboyObj + 130);
+        if (uipipboyWornSubSegmentIndex != 255) {
+          pseg->SetSegmentDisableCount(uisegmentIndex, uipipboyWornSubSegmentIndex, 0);
           if (hasPipboy)
-            pseg->EnableSegment(i, sub, false);
+            pseg->EnableSegment(uisegmentIndex, uipipboyWornSubSegmentIndex, false);
           else
-            pseg->DisableSegment(i, sub, false);
+            pseg->DisableSegment(uisegmentIndex, uipipboyWornSubSegmentIndex, false);
         }
       }
     }
   }
 
-  if (race && (race->eHairObject == aeBipedObject ||
-               race->eBeardObject == aeBipedObject)) {
-    for (int i = 0; i < 32; ++i)
-      if (i != aeBipedObject &&
-          object[i].pArmorAddon == object[aeBipedObject].pArmorAddon)
-        HideHeadExtraGeometry(BIPED_OBJECT(i));
+  if (prace && (prace->eHairObject == aeBipedObject ||
+               prace->eBeardObject == aeBipedObject)) {
+    for (int n = 0; n < 32; ++n)
+      if (n != aeBipedObject &&
+          object[n].pArmorAddon == object[aeBipedObject].pArmorAddon)
+        HideHeadExtraGeometry(BIPED_OBJECT(n));
   }
 }

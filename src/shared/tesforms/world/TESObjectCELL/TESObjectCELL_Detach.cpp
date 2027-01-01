@@ -298,8 +298,8 @@ class TESObjectCELL : public TESForm {
 // src: PC_PDB_2019 0x1403bfe60
 void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload) {
     MemoryContextScope context(0x67);
-    int eOldState = cCellState;
-    if (eOldState == 7 || eOldState == 8) {
+    int estate = cCellState;
+    if (estate == 7 || estate == 8) {
         CellAttachDetachEvent detaching = {this, 2};
         CellAttachDetachEventSource_NotifyCellAttachDetach(detaching);
         cCellState = 5;
@@ -344,10 +344,10 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
         if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
             pSaveLoadGame->RemoveChanges(this);
         if (!IsInterior() && pWorldSpace) {
-            TESWorldSpace *pWorld = pWorldSpace;
-            pWorld->LargeRefData.HandleCellAttachDetach(this, false);
+            TESWorldSpace *pworld = pWorldSpace;
+            pworld->LargeRefData.HandleCellAttachDetach(this, false);
             if (!tes_2->pInteriorCell && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSaveLoadGame) {
-                BGSTerrainManager *pterrain = pWorld->GetTerrainManager(false);
+                BGSTerrainManager *pterrain = pworld->GetTerrainManager(false);
                 if (pterrain->bInitialUpdateDone)
                     pterrain->Update(Main_spWorldRoot->pCameraNode->m_kWorld.m_Translate, BGSTerrainManager::DetachCell,
                                      false);
@@ -386,7 +386,7 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
         pLoadedData->bRefsFullyLoaded = false;
     }
     DetachCombinedObjectArt();
-    if (eOldState >= 4 && !TESForm_IsCreated(this)) {
+    if (estate >= 4 && !TESForm_IsCreated(this)) {
         unsigned uiHoursPassed = BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed();
         if (uiHoursPassed != 0xffffffff || spExtraList.pPtr->GetDetachTime() != 0) {
             if (!((pSaveLoadGame->GetSaveFlag() || appMain->bValue) && uiHoursPassed))

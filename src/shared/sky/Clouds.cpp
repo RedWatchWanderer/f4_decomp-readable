@@ -193,9 +193,9 @@ void LocalClouds::Clouds_ClearTransTextures()
         Geometry* pGeometry = spClouds[i];
         if (pGeometry != 0)
         {
-            ShaderProperty* pShaderProperty = pGeometry->pShaderProperty;
-            pShaderProperty->spTexture.SetNull();
-            pShaderProperty->uiTextureSlot = 0;
+            ShaderProperty* pprop = pGeometry->pShaderProperty;
+            pprop->spTexture.SetNull();
+            pprop->uiTextureSlot = 0;
         }
     }
 }

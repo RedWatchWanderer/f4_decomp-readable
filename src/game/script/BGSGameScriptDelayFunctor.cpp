@@ -178,7 +178,7 @@ namespace GameScript
     {
         arspNewFunctor.reset();
         unsigned char type;
-        bool loaded = false;
+        bool retVal = false;
         if (aStorage.Read(sizeof(type), &type) == BSStorageDefs::kSuccess && type < 31) {
             const DelayFunctorFactory* factory = 0;
             const int index = type;
@@ -189,15 +189,15 @@ namespace GameScript
             if (index < 31) {
                 factory = GameScript_pDelayFunctorFactoriesA[index];
             }
-            loaded = factory != 0;
-            if (loaded) {
+            retVal = factory != 0;
+            if (retVal) {
                 factory->Create(arspNewFunctor);
                 if (arspNewFunctor) {
-                    loaded = arspNewFunctor->Load(aStorage, aScriptSaveVersion, arDataValid);
+                    retVal = arspNewFunctor->Load(aStorage, aScriptSaveVersion, arDataValid);
                 }
             }
         }
-        return loaded && arspNewFunctor;
+        return retVal && arspNewFunctor;
     }
 }
 }   // namespace ns_GameScript_DelayFunctor_LoadAndCreate
@@ -317,13 +317,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }

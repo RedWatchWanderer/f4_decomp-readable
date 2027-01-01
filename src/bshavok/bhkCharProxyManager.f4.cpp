@@ -226,18 +226,18 @@ void bhkCharProxyManager::BeforeWholePhysicsUpdate_GenerateGraphImpl(int aiNumTh
 {
     hkMonitorStream* pStream = hkMonitorStream::getInstancePtr();
     if (pStream->m_end < pStream->m_capacityMinus16) {
-        hkMonitorStream::TimerCommand* pCommand = reinterpret_cast<hkMonitorStream::TimerCommand*>(pStream->m_end);
-        pCommand->m_commandAndMonitor = "TtbhkCharProxyManager-BeforeWholePhysicsUpdate_GenerateGraph";
-        pCommand->m_time0 = static_cast<hkUint32>(__rdtsc());
-        pStream->m_end = reinterpret_cast<char*>(pCommand + 1);
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(pStream->m_end);
+        h->m_commandAndMonitor = "TtbhkCharProxyManager-BeforeWholePhysicsUpdate_GenerateGraph";
+        h->m_time0 = static_cast<hkUint32>(__rdtsc());
+        pStream->m_end = reinterpret_cast<char*>(h + 1);
     }
 
     BSTArray_SetSize_bhkCharProxyManager(&DeferredCommandsA, aiNumThreads + 1);
 
     for (uint32_t i = 0; i < ProxyControllersA.size; ++i) {
-        bhkCharProxyController* pController = ProxyControllersA[i];
+        bhkCharProxyController* pcontroller = ProxyControllersA[i];
         apTaskGraphOut->addTaskAndDontIncrementReference(
-            new CharProxyBeforeWholePhysicsUpdateTask(pController, &DeferredCommandsA, pWorld), 1);
+            new CharProxyBeforeWholePhysicsUpdateTask(pcontroller, &DeferredCommandsA, pWorld), 1);
     }
 
     {
@@ -289,13 +289,13 @@ struct ScatterTable {
 int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
     int result = 0;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = 1;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     result = -1;
@@ -307,18 +307,18 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharProxyController(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = 1;
                 }

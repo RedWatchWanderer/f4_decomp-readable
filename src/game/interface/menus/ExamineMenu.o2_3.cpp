@@ -105,15 +105,15 @@ BSContainer::ForEachResult lambda_5fbeff62ef068090e7eb59983bd11f4a::operator()(c
             // Q14: named local breaks rcx argument-register preference back-propagation onto arItem.pObject.
             BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pComponentData =
                 static_cast<TESObjectMISC*>(arItem.pObject)->pComponentDataA;
-            unsigned int uiValue = BGSTypedFormValuePair::GetFormValue(pComponentData, apForm);
-            if (uiValue)
+            unsigned int uicount = BGSTypedFormValuePair::GetFormValue(pComponentData, apForm);
+            if (uicount)
             {
                 unsigned int itemCount = 0;
                 arItem.ForEachStack([&itemCount](const BGSInventoryItem::Stack& arStack) -> BSContainer::ForEachResult {
                     itemCount += arStack.QCount();
                     return BSContainer::Continue;
                 });
-                uitotal += itemCount * uiValue;
+                uitotal += itemCount * uicount;
             }
         }
         else if (arItem.pObject == apForm)

@@ -171,41 +171,41 @@ BINKTEXTURESET *Open_RAD_3D_image_pow2(unsigned int width, unsigned int height, 
   rad_image->maximum_texture_size = maximum_texture_size;
   rad_image->d3d_textures = textures;
 
-  float fTileWidth = static_cast<float>(maximum_texture_size) / static_cast<float>(pMoviePlayer->GetScreenWidth()) * afScale;
-  float fTileHeight = static_cast<float>(rad_image->maximum_texture_size) / static_cast<float>(pMoviePlayer->GetScreenHeight()) * afScale;
-  float fRemnantWidth = static_cast<float>(rad_image->remnant_width) / static_cast<float>(pMoviePlayer->GetScreenWidth()) * afScale;
-  float fRemnantHeight = static_cast<float>(rad_image->remnant_height) / static_cast<float>(pMoviePlayer->GetScreenHeight()) * afScale;
+  float fwidthC = static_cast<float>(maximum_texture_size) / static_cast<float>(pMoviePlayer->GetScreenWidth()) * afScale;
+  float fheightC = static_cast<float>(rad_image->maximum_texture_size) / static_cast<float>(pMoviePlayer->GetScreenHeight()) * afScale;
+  float fremnantWidthC = static_cast<float>(rad_image->remnant_width) / static_cast<float>(pMoviePlayer->GetScreenWidth()) * afScale;
+  float fremnantHeightC = static_cast<float>(rad_image->remnant_height) / static_cast<float>(pMoviePlayer->GetScreenHeight()) * afScale;
   float fXStep = afScale / static_cast<float>(pMoviePlayer->GetScreenWidth());
   float fYStep = afScale / static_cast<float>(pMoviePlayer->GetScreenHeight());
   float fXStart = fXStep * fXOffset;
-  float fX = fXStart;
+  float fstartX = fXStart;
   float fY = fYOffset / static_cast<float>(pMoviePlayer->GetScreenHeight());
 
   unsigned int x, y;
   for (y = 0; y < rad_image->textures_down; y++) {
     for (x = 0; x < rad_image->textures_across; x++) {
       *textures++ = CreateClearedTexture(rad_image->pixel_size, rad_image->maximum_texture_size, rad_image->maximum_texture_size);
-      rad_image->ShapesA.Add(CreateScreenQuadShape(fX, fY, fTileWidth, fTileHeight));
-      fX += static_cast<float>(rad_image->maximum_texture_size) * fXStep;
+      rad_image->ShapesA.Add(CreateScreenQuadShape(fstartX, fY, fwidthC, fheightC));
+      fstartX += static_cast<float>(rad_image->maximum_texture_size) * fXStep;
     }
     if (rad_image->remnant_width) {
       *textures++ = CreateClearedTexture(rad_image->pixel_size, rad_image->maximum_texture_size, rad_image->remnant_width);
-      rad_image->ShapesA.Add(CreateScreenQuadShape(fX, fY, fRemnantWidth, fTileHeight));
+      rad_image->ShapesA.Add(CreateScreenQuadShape(fstartX, fY, fremnantWidthC, fheightC));
     }
-    fX = fXStart;
+    fstartX = fXStart;
     fY += static_cast<float>(rad_image->maximum_texture_size) * fYStep;
   }
 
   if (rad_image->remnant_height) {
     for (x = 0; x < rad_image->textures_across; x++) {
       *textures++ = CreateClearedTexture(rad_image->pixel_size, rad_image->remnant_height, rad_image->maximum_texture_size);
-      rad_image->ShapesA.Add(CreateScreenQuadShape(fX, fY, fTileWidth, fRemnantHeight));
-      fX += static_cast<float>(rad_image->maximum_texture_size) * fXStep;
+      rad_image->ShapesA.Add(CreateScreenQuadShape(fstartX, fY, fwidthC, fremnantHeightC));
+      fstartX += static_cast<float>(rad_image->maximum_texture_size) * fXStep;
     }
     if (rad_image->remnant_width) {
       *textures = Create_texture(rad_image->pitch, rad_image->pixel_size, rad_image->remnant_width,
                                  rad_image->remnant_height);
-      rad_image->ShapesA.Add(CreateScreenQuadShape(fX, fY, fRemnantWidth, fRemnantHeight));
+      rad_image->ShapesA.Add(CreateScreenQuadShape(fstartX, fY, fremnantWidthC, fremnantHeightC));
     }
   }
 

@@ -517,10 +517,10 @@ bool BGSProjectile::Load(TESFile* apFile)
     InitDefaults();
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
+    int32_t echunkid = TESFile_GetTESChunk(apFile);
+    while (echunkid) {
         {
-            switch (chunk) {
+            switch (echunkid) {
             case 'ATAD':
                 if (apFile->m_currentform_sFormVersion < 0x2f) {
                     ProjectileDataOld oldData;
@@ -639,7 +639,7 @@ bool BGSProjectile::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        echunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -1095,7 +1095,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
 {
     NiAVObject* value;
     void* result;
-    void* result2;
+    void* ploadedArt;
     unsigned char result3;
     unsigned char result4;
     void* result5;
@@ -1113,8 +1113,8 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     }
     if (apRequester != 0)
     {
-        result2 = apThis->LoadGraphics(apRequester);
-        if (result2 != 0)
+        ploadedArt = apThis->LoadGraphics(apRequester);
+        if (ploadedArt != 0)
         {
             result3 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
             if (result3 != 0)
@@ -1124,12 +1124,12 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
                     result4 = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
                     if (result4 == 0)
                     {
-                        result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, result2, arsp3d);
+                        result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
                         if (arsp3d->m_pObject == 0)
                         {
                             goto L_c2;
                         }
-                        apRequester->pClonePoolKey = result2;
+                        apRequester->pClonePoolKey = ploadedArt;
                     }
                 }
             }
@@ -1139,7 +1139,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
             goto L_e0;
         }
         L_c2: ;
-        result6 = TESBoundObject_CloneLoadedGraphics(apThis, apRequester, result2, arsp3d, aDeepCopy);
+        result6 = TESBoundObject_CloneLoadedGraphics(apThis, apRequester, ploadedArt, arsp3d, aDeepCopy);
     }
     if (arsp3d->m_pObject != 0)
     {

@@ -113,12 +113,12 @@ public:
 bool Script::IsLastHostileActorConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    Actor* pActor = arData.pActionRef ? arData.pActionRef->AsActor() : nullptr;
-    if (pActor) {
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : nullptr;
+    if (pactor) {
         BSScrapArray<BSPointerHandle<Actor> > HostileActorArray;
         if (!BSTSingletonSDMBase_pinstanceS_ProcessLists->AreHostileActorsNear(&HostileActorArray)) {
             afReturnValue = 1.0f;
-        } else if (HostileActorArray.base.size == 1 && HostileActorArray[0].iBits == pActor->GetActorHandle().iBits) {
+        } else if (HostileActorArray.base.size == 1 && HostileActorArray[0].iBits == pactor->GetActorHandle().iBits) {
             afReturnValue = 1.0f;
         }
     }

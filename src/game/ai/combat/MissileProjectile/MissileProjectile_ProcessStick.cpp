@@ -423,7 +423,7 @@ void MissileProjectile::ProcessStick()
         }
         else
         {
-            const hknpBody* pbody = rimpact.spColObj->GetBody();
+            const hknpBody* ptargetBody = rimpact.spColObj->GetBody();
             NiPointer<TESObjectREFR> spcollidee;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rimpact.hCollidee, spcollidee);
             TESObjectREFRVirtuals* pactor = 0;
@@ -486,7 +486,7 @@ void MissileProjectile::ProcessStick()
                 }
                 Kill();
             }
-            else if (pbody)
+            else if (ptargetBody)
             {
                 if (spCollisionObject)
                 {
@@ -503,7 +503,7 @@ void MissileProjectile::ProcessStick()
                     TESObjectREFR_SetLocationOnReference(this, rimpact.kLocation + MovementDirection * fCombatMissileStickDepth_uValue_str);
                 Sync3DWithReference(false, false, 0);
                 WorldWriteLocker kLocker(spCollisionObject ? bhkNPCollisionObject_GetWorld(spCollisionObject) : 0);
-                if (pbody->uiFlags & 1)
+                if (ptargetBody->uiFlags & 1)
                 {
                     bhkWorld::SetMotion(spprojectile3D, hknpMotionPropertiesId::STATIC, false, false, true);
                 }
@@ -520,7 +520,7 @@ void MissileProjectile::ProcessStick()
                         InvertTransform(ptarget->m_kWorld, targetInvert);
                         kFollowOffset = targetInvert * spprojectile3D->m_kWorld;
                     }
-                    unsigned int uiLayer = pbody->usLayer;
+                    unsigned int uiLayer = ptargetBody->usLayer;
                     BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(spprojectile3D, uiLayer);
                 }
             }

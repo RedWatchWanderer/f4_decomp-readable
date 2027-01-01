@@ -407,7 +407,7 @@ struct SoundMessageStack
 
 void SoundMessageStack_Clear(SoundMessageStack* self)
 {
-    uint8_t saved = self->bBottomless;
+    uint8_t bwasBottomless = self->bBottomless;
     self->bBottomless = 0;
     BSSoundMessage* node = self->SoundMessageStack_Pop();
     while (node)
@@ -426,7 +426,7 @@ void SoundMessageStack_Clear(SoundMessageStack* self)
         }
         node = self->SoundMessageStack_Pop();
     }
-    self->bBottomless = saved;
+    self->bBottomless = bwasBottomless;
 }
 }   // namespace ns_SoundMessageStack_Clear
 

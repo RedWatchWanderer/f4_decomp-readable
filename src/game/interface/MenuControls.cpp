@@ -288,7 +288,7 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
     __int64 pauseMenu;
     __int64 v1172;
     __int64 v1173;
-    unsigned char bSFixedString2;
+    unsigned char pauseMenuOpenedC;
     __int64 v1187;
     __int64 pauseMenu2;
     unsigned int v1201;
@@ -365,8 +365,8 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
     pauseMenu = (__int64)InterfaceStrings_QPauseMenu();
     v1172 = (__int64)(v1005);
     v1173 = (__int64)(pauseMenu);
-    bSFixedString2 = (unsigned char)UI_GetMenuOpen_BSFixedString((__int64)(v1172), (__int64)(v1173));
-    if (bSFixedString2 != (unsigned char)0) {
+    pauseMenuOpenedC = (unsigned char)UI_GetMenuOpen_BSFixedString((__int64)(v1172), (__int64)(v1173));
+    if (pauseMenuOpenedC != (unsigned char)0) {
         v1187 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue));
         if (v1187 == (__int64)0) goto LocalL;
         pauseMenu2 = (__int64)InterfaceStrings_QPauseMenu();
@@ -2218,11 +2218,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_Add
 
@@ -2239,11 +2239,11 @@ struct BSInputEventUserPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSInputEventUserPtrArray::Add(BSInputEventUser* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSInputEventUser*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSInputEventUser**>(data)[index]) BSInputEventUser*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSInputEventUser*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSInputEventUser**>(data)[iindex]) BSInputEventUser*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSInputEventUser_BSTArrayHeapAllocator_Add
 
@@ -2545,11 +2545,11 @@ void GFxConvertHandler::HandleEvent(ThumbstickEvent const* apEvent)
     float fx = apEvent->fXValue;
     float fy = apEvent->fYValue;
     unsigned int code = (apEvent->iIDCode == 0xb);
-    Scaleform::GFx::GamePadAnalogEvent* analog =
+    Scaleform::GFx::GamePadAnalogEvent* pevent =
         BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetGamePadAnalogEvent(Scaleform::PadKeyCode(code + 0xff1a),
                                              fx, fy);
-    if (analog)
-        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), analog);
+    if (pevent)
+        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), pevent);
 
     if ((UserEvents_QLeftStick_local_static_guard & 1) == 0)
     {
@@ -3676,7 +3676,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned int v1006;
     unsigned int v1007;
     unsigned int v1008;
-    unsigned char v1009;
+    unsigned char deadOrDying;
     unsigned int v1010;
     unsigned int v1011;
     unsigned int v1012;
@@ -3711,11 +3711,11 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
         v1007 = (unsigned int)(v1006 & (unsigned int)15);
         v1008 = (unsigned int)(v1007 - (unsigned int)1);
         if (v1008 <= (unsigned int)1) {
-            v1009 = (unsigned char)((unsigned char)1);
+            deadOrDying = (unsigned char)((unsigned char)1);
             goto LocalL;
         }
     }
-    v1009 = (unsigned char)((unsigned char)0);
+    deadOrDying = (unsigned char)((unsigned char)0);
     LocalL:;
     if (v1002.rz_v != (__int64)0) {
         v1010 = (unsigned int)(*(int*)((char*)(v1002.rz_v) + 308));
@@ -3730,7 +3730,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     }
     v1014 = (unsigned char)((unsigned char)0);
     LCopy:;
-    if (v1009 == (unsigned char)0) {
+    if (deadOrDying == (unsigned char)0) {
         if (v1014 == (unsigned char)0) {
             v1015 = (__int64)(*(__int64*)((char*)(v1003)));
             v1016 = (__int64)(v1003);

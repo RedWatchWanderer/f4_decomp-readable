@@ -788,7 +788,7 @@ void ArchiveManager::CleanupArchiveStringsAfterStartup() throw()
     NiPointer<Archive>* end = arr->end();
     for (; pit->p != end; ++pit->p) {
         Archive* pArch = pit->p->m_pObject;
-        NiPointer<Archive> spArchive = *pit->p;
+        NiPointer<Archive> curr = *pit->p;
         bool keepDirs = ArchiveManager_iRetainDirectoryStringTable == 1 ? ((pArch->uiFlags >> 3) & 1) != 0 : ArchiveManager_iRetainDirectoryStringTable != 0;
         if (!keepDirs)
             Archive_DeleteDirectoryStringArray(pArch);
@@ -909,7 +909,7 @@ namespace ns_Archive_FindNewerAndInvalidate {
 struct Hash{unsigned __int64 value;int Compare(unsigned __int64 b)const{if(value<b)return -1;if(value>b)return 1;return 0;}};struct List{Hash** data;void* p8;unsigned count;bool Has(const unsigned __int64& h)const{for(unsigned i=0;i<count;++i)if(data[i]->Compare(h)==0)return true;return false;}};extern List* ArchiveManager_pInvalidateDirectoryHashes;extern List* ArchiveManager_pInvalidateFileNameHashes;extern unsigned char ArchiveManager_sMasterFilePath;
 struct BSFileEntry{unsigned __int64 hash;unsigned iSize,iOffset;void Clear(){iOffset&=0x80000000u;}};struct Entry{unsigned __int64 hash;unsigned uiFiles;BSFileEntry* pFiles;};struct Archive{
 void* p0;void* m_uiAbsoluteCurrentPos;void* m_uiBufferAllocSize;void* m_uiBufferReadSize;void* m_uiPos;void* m_uiCurrentFilePos;void* m_pBuffer;void* p38;void* m_kSystemFile_hFile;void* p48;void* p50;void* m_pAuxBuffer;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* uiResult;void* uiIOSize;void* uiTrueFilePos;void* uiFileSize;void* p190;void* spPageCache;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;unsigned uiHeaderSize,oFlags,uiDirectories,uiFiles;void* p1d8;void* p1e0;Entry* pDirectories;bool Flag1()const{return(oFlags&1)!=0;}bool Flag2()const{return(oFlags>>1)&1;}const char* Archive_GetDirectoryString(size_t);const char* Archive_GetFileString(size_t,size_t);void Archive_PlatformGetLastWriteTime(unsigned __int64*);unsigned Archive_InvalidateOlderFilesByPath(void*,const char*,unsigned __int64*);size_t Archive_FindNewerAndInvalidate();};
-size_t Archive::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<uiDirectories;++i){Entry* e=pDirectories+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->uiFiles;++k)e->pFiles[k].Clear();result+=e->uiFiles;continue;}char pdirectoryName[260];strcpy_s(pdirectoryName,260,"Data\\");strcat_s(pdirectoryName,260,Archive_GetDirectoryString(i));if(_access(pdirectoryName,0)!=-1){for(unsigned j=0;j<e->uiFiles;++j){BSFileEntry* sub=e->pFiles+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char pfileName[260];strcpy_s(pfileName,260,pdirectoryName);strcat_s(pfileName,260,"\\");strcat_s(pfileName,260,Archive_GetFileString(i,j));if(_access(pfileName,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 LastWriteTime;Archive_PlatformGetLastWriteTime(&LastWriteTime);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,"",&LastWriteTime);}return result;}
+size_t Archive::Archive_FindNewerAndInvalidate(){size_t uinumInvalidated=0;if(Flag1()&&Flag2()){for(size_t i=0;i<uiDirectories;++i){Entry* pdirectory=pDirectories+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(pdirectory->hash)){for(unsigned j=0;j<pdirectory->uiFiles;++j)pdirectory->pFiles[j].Clear();uinumInvalidated+=pdirectory->uiFiles;continue;}char pdirectoryName[260];strcpy_s(pdirectoryName,260,"Data\\");strcat_s(pdirectoryName,260,Archive_GetDirectoryString(i));if(_access(pdirectoryName,0)!=-1){for(unsigned j=0;j<pdirectory->uiFiles;++j){BSFileEntry* sub=pdirectory->pFiles+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++uinumInvalidated;continue;}char pfileName[260];strcpy_s(pfileName,260,pdirectoryName);strcat_s(pfileName,260,"\\");strcat_s(pfileName,260,Archive_GetFileString(i,j));if(_access(pfileName,0)!=-1){sub->Clear();++uinumInvalidated;}}}}}else{unsigned __int64 LastWriteTime;Archive_PlatformGetLastWriteTime(&LastWriteTime);uinumInvalidated=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,"",&LastWriteTime);}return uinumInvalidated;}
 }   // namespace ns_Archive_FindNewerAndInvalidate
 
 // @f4 0x141b5d680  bssystem/Archive.cpp:2131
@@ -1082,8 +1082,8 @@ bool Archive::Archive_FindDirectory(BSHash* arDirectoryHash,size_t* aruiDirector
  bool bfound=false;
  size_t uitempLastDirectoryIndex=uiLastDirectoryIndex;
  if(uitempLastDirectoryIndex<uiDirectories){if(arDirectoryHash->Compare(GetHash(uitempLastDirectoryIndex))==0){*aruiDirectoryIndex=uitempLastDirectoryIndex;bfound=true;}}
- if(!bfound){uiLastFileIndex=-1;if(uiDirectories){size_t lower=0;size_t uiupperBound=uiDirectories;size_t uicurrent=0;size_t step=1;int icompare=0;
- while(step){step=(uiupperBound-lower)>>1;uicurrent=lower+step;icompare=arDirectoryHash->Compare(GetHash(uicurrent));if(icompare>0)lower=uicurrent;else if(icompare<0)uiupperBound=uicurrent;else break;}
+ if(!bfound){uiLastFileIndex=-1;if(uiDirectories){size_t uilowerBound=0;size_t uiupperBound=uiDirectories;size_t uicurrent=0;size_t step=1;int icompare=0;
+ while(step){step=(uiupperBound-uilowerBound)>>1;uicurrent=uilowerBound+step;icompare=arDirectoryHash->Compare(GetHash(uicurrent));if(icompare>0)uilowerBound=uicurrent;else if(icompare<0)uiupperBound=uicurrent;else break;}
  if(icompare==0){*aruiDirectoryIndex=uicurrent;uiLastDirectoryIndex=uicurrent;bfound=true;if(apFileName&&ArchiveManager_bCheckRuntimeCollisions&&(oFlags&1)){char pdirectoryName[260];_splitpath_s(apFileName,0,0,pdirectoryName,260,0,0,0,0);const char* pdirectoryString=Archive_GetDirectoryString(uicurrent);if(_stricmp(pdirectoryString,pdirectoryName))bfound=false;}}
  }}return bfound;
 }
@@ -1156,17 +1156,17 @@ bool Archive::FindFileInDirectory(ArchiveIndex auiDirectoryIndex,
     ArchiveIndex uiupperBound = pdirectory.uiFiles;
     if (pdirectory.uiFiles) {
       const ArchiveFile *entry;
-      ArchiveIndex low = 0, ioffset;
+      ArchiveIndex uilowerBound = 0, ioffset;
       int icompare;
       do {
-        ioffset = (uiupperBound - low) / 2;
-        index = low + ioffset;
+        ioffset = (uiupperBound - uilowerBound) / 2;
+        index = uilowerBound + ioffset;
         entry = &pdirectory.pFiles[index];
         icompare = arFileNameHash.compare(entry->name);
         if (icompare < 0)
           uiupperBound = index;
         else if (icompare > 0)
-          low = index;
+          uilowerBound = index;
         else
           break;
       } while (ioffset);
@@ -1678,13 +1678,13 @@ char *Archive::GetFileString(size_t aiDirectoryIndex, size_t aiFileIndex) {
     }
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    unsigned index = 0;
+    unsigned ipos = 0;
     pFileNameStringArray = static_cast<char *>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 256, 0, false));
     if (checkRetain(oFlags.bits.indexed, ArchiveManager_iRetainFilenameOffsetTable)) {
       methods->seek(this, uiFileNameArrayOffset + pFileNameStringOffsets[aiDirectoryIndex][aiFileIndex], NiFile_ms_iSeekSet);
-      read(pFileNameStringArray[index]);
-      while (pFileNameStringArray[index])
-        read(pFileNameStringArray[++index]);
+      read(pFileNameStringArray[ipos]);
+      while (pFileNameStringArray[ipos])
+        read(pFileNameStringArray[++ipos]);
       return pFileNameStringArray;
     } else {
       methods->seek(this, uiFileNameArrayOffset, NiFile_ms_iSeekSet);
@@ -1693,9 +1693,9 @@ char *Archive::GetFileString(size_t aiDirectoryIndex, size_t aiFileIndex) {
           skipName();
       for (unsigned j = 0; j < aiFileIndex; ++j)
         skipName();
-      read(pFileNameStringArray[index]);
-      while (pFileNameStringArray[index])
-        read(pFileNameStringArray[++index]);
+      read(pFileNameStringArray[ipos]);
+      while (pFileNameStringArray[ipos])
+        read(pFileNameStringArray[++ipos]);
     }
     return pFileNameStringArray;
   }
@@ -2275,18 +2275,18 @@ struct ArchiveFile {
 size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
                                     __int64 aiOffset) {
   size_t additional = 0, bytesRead = 0;
-  size_t pos = iArchiveOffset + uiTrueFilePos + aiOffset;
+  size_t uiarchivePos = iArchiveOffset + uiTrueFilePos + aiOffset;
   if (spArchive)
     EnterCriticalSection(spArchive->ArchiveCriticalSection);
   size_t current = spArchive->m_uiCurrentFilePos;
-  __int64 start = current - spArchive->m_uiBufferReadSize;
-  if (start <= (__int64)pos && current > pos) {
-    size_t index = pos - start;
-    additional = spArchive->m_uiBufferReadSize - index;
+  __int64 ibufferStartPos = current - spArchive->m_uiBufferReadSize;
+  if (ibufferStartPos <= (__int64)uiarchivePos && current > uiarchivePos) {
+    size_t ipos = uiarchivePos - ibufferStartPos;
+    additional = spArchive->m_uiBufferReadSize - ipos;
     if (additional > auiByteCount)
       additional = auiByteCount;
     char *data = NiFile_GetBuffer(spArchive);
-    memcpy(apReadBuffer, data + index, additional);
+    memcpy(apReadBuffer, data + ipos, additional);
     apReadBuffer = (char *)apReadBuffer + additional;
     if (auiByteCount == additional) {
       if (spArchive)
@@ -2294,20 +2294,20 @@ size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
       return auiByteCount;
     }
     auiByteCount -= additional;
-    pos += additional;
+    uiarchivePos += additional;
   }
   spArchive->m_uiPos = 0;
   spArchive->m_uiBufferReadSize = 0;
-  __int64 delta = pos - current;
-  if (delta) {
-    NiFile_Seek_int(spArchive, delta, NiFile_ms_iSeekCur);
-    spArchive->uiTrueFilePos = pos;
+  __int64 iarchiveSeek = uiarchivePos - current;
+  if (iarchiveSeek) {
+    NiFile_Seek_int(spArchive, iarchiveSeek, NiFile_ms_iSeekCur);
+    spArchive->uiTrueFilePos = uiarchivePos;
   }
   if (uiTrueFilePos + auiByteCount + aiOffset > uiFileSize)
     auiByteCount = uiFileSize - uiTrueFilePos - aiOffset;
   Archive *input = spArchive;
   size_t actual;
-  if (pos < input->uiFileSize) {
+  if (uiarchivePos < input->uiFileSize) {
     if (auiByteCount < input->m_uiBufferAllocSize) {
       actual = NiFile_DiskRead(input, NiFile_GetBuffer(input), input->m_uiBufferAllocSize);
       spArchive->m_uiPos = 0;
@@ -2319,7 +2319,7 @@ size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
     }
   } else
     actual = 0;
-  spArchive->uiTrueFilePos = pos + actual;
+  spArchive->uiTrueFilePos = uiarchivePos + actual;
   if (spArchive)
     LeaveCriticalSection(spArchive->ArchiveCriticalSection);
   return additional + bytesRead;
@@ -2376,9 +2376,9 @@ size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)
     if (file->source) {
         EnterCriticalSection(file->source->lock);
     }
-    int64_t position = ArchiveStreamPosition(file) + file->offset;
-    if (ArchiveStreamPosition(file->source) != position) {
-        file->source->Seek(position, 0);
+    int64_t uiarchivePos = ArchiveStreamPosition(file) + file->offset;
+    if (ArchiveStreamPosition(file->source) != uiarchivePos) {
+        file->source->Seek(uiarchivePos, 0);
     }
     size_t uibytesRead = file->source->ReadString(arString, file->readSize);
     file->position += uibytesRead;
@@ -2835,14 +2835,14 @@ unsigned __int64 CompressedArchiveFile::StandardReadF(void* apReadBuffer, unsign
                 pzstream->next_in = reinterpret_cast<unsigned char*>(m_pBuffer + m_uiPos);
                 if (uiAvailable)
                 {
-                    int iStatus = inflate(pzstream, Z_SYNC_FLUSH);
-                    if (iStatus == Z_DATA_ERROR || iStatus == Z_STREAM_ERROR || iStatus == Z_NEED_DICT || iStatus == Z_MEM_ERROR)
+                    int ret = inflate(pzstream, Z_SYNC_FLUSH);
+                    if (ret == Z_DATA_ERROR || ret == Z_STREAM_ERROR || ret == Z_NEED_DICT || ret == Z_MEM_ERROR)
                     {
                         inflateEnd(pzstream);
                         uiRemaining = 0;
                         break;
                     }
-                    if (iStatus == Z_STREAM_END)
+                    if (ret == Z_STREAM_END)
                         break;
                 }
                 m_uiPos += uiAvailable - pzstream->avail_in;
@@ -3023,10 +3023,10 @@ public:
 uint32_t Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Archive* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(Elem));
-    if (index != 0xffffffff)
-        new ((Elem*)data + index) Elem(aP0);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(Elem));
+    if (iindex != 0xffffffff)
+        new ((Elem*)data + iindex) Elem(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive
 
@@ -3089,8 +3089,8 @@ bool ArchiveArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archi
     uint32_t iAllocSize = capacity;
     void* pBuffer = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> arFunctor(this);
-    bool result = BSTArrayBase_InsertUninitialized(this, &arFunctor, pBuffer, iAllocSize, aiIndex, 8u);
-    if (result) {
+    bool bres = BSTArrayBase_InsertUninitialized(this, &arFunctor, pBuffer, iAllocSize, aiIndex, 8u);
+    if (bres) {
         Archive** slot = &((Archive**)data)[aiIndex];
         if (slot != nullptr) {
             *slot = aP0;
@@ -3098,7 +3098,7 @@ bool ArchiveArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archi
                 _InterlockedIncrement(&aP0->m_uiRefCount);
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archive_uint
 
@@ -3538,9 +3538,9 @@ uint32_t BSTArray_BSHash_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, K
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(amValue);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Add
 

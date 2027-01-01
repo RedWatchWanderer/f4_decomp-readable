@@ -1166,7 +1166,7 @@ bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHandle<Ac
     {
         float fheight = spactor->GetHeight();
         const float fhalfHeight = fheight * 0.5f;
-        float fangle = 0.0f;
+        float ftargetAngle = 0.0f;
         DirectX::XMVECTOR targetDir = _mm_sub_ps(spactor->data.Location, ToVector(AimingPos));
         targetDir.m128_f32[2] += fhalfHeight;
         float fforward = DirectX::XMVectorGetX(DirectX::XMVector3Dot(ToVector(AimingDir), targetDir));
@@ -1185,15 +1185,15 @@ bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHandle<Ac
             float fborderWidth = (fMagnetismFalloffBorderWidth.Float() + fhalfWidth) * fmult;
             if (fside >= -fborderWidth && fside <= fborderWidth)
             {
-                float fborderHeight = fMagnetismFalloffBorderHeight.Float() * fmult;
-                NiPoint3 bottom(spactor->data.Location.x, spactor->data.Location.y, spactor->data.Location.z - fborderHeight);
+                float fmagnetismHeight = fMagnetismFalloffBorderHeight.Float() * fmult;
+                NiPoint3 bottom(spactor->data.Location.x, spactor->data.Location.y, spactor->data.Location.z - fmagnetismHeight);
                 float fbottom = bottom.Dot(AimingDirUp);
-                bottom.z += spactor->GetHeight() + fborderHeight * 2.0f;
+                bottom.z += spactor->GetHeight() + fmagnetismHeight * 2.0f;
                 if (fAimingPosProjUp >= fbottom && fAimingPosProjUp <= bottom.Dot(AimingDirUp))
                 {
                     ActorKnowledge* pknowledge = pPlayer->GetActorKnowledge(spactor);
-                    bool bvisible = pknowledge && pknowledge->spDetectionState && TestBit(pknowledge->spDetectionState->uiFlags, 3);
-                    if (!bvisible && spactor == spAutoAimActor)
+                    bool bvalidLOS = pknowledge && pknowledge->spDetectionState && TestBit(pknowledge->spDetectionState->uiFlags, 3);
+                    if (!bvalidLOS && spactor == spAutoAimActor)
                     {
                         if (!(ahActor == PlayerMagnetismUtil_hLOSCheckActor))
                         {
@@ -1203,13 +1203,13 @@ bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHandle<Ac
                         else if (PlayerMagnetismUtil_hLOSRaycast.IsValid())
                         {
                             bhkCollisionQueryResult result;
-                            bhkCollisionQuery::ResultsState eState = bhkCollisionQuery::GetResults(PlayerMagnetismUtil_hLOSRaycast, result, 0);
-                            if (eState == bhkCollisionQuery::RESULTS_READY)
+                            bhkCollisionQuery::ResultsState eresultState = bhkCollisionQuery::GetResults(PlayerMagnetismUtil_hLOSRaycast, result, 0);
+                            if (eresultState == bhkCollisionQuery::RESULTS_READY)
                             {
-                                bvisible = !result.HasHit();
+                                bvalidLOS = !result.HasHit();
                                 PlayerMagnetismUtil_hLOSRaycast.Invalidate();
                             }
-                            else if (eState == bhkCollisionQuery::RESULTS_FAILED)
+                            else if (eresultState == bhkCollisionQuery::RESULTS_FAILED)
                             {
                                 PlayerMagnetismUtil_hLOSRaycast.Invalidate();
                             }
@@ -1239,13 +1239,13 @@ bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHandle<Ac
                         }
                     }
 
-                    if (bvisible)
+                    if (bvalidLOS)
                     {
                         if (fdist > 0.0f)
-                            fangle = NiACos(fforward / fdist) * RAD_TO_DEG_PlayerCharacter_Combat;
-                        if (fangle < fBestTargetScore)
+                            ftargetAngle = NiACos(fforward / fdist) * RAD_TO_DEG_PlayerCharacter_Combat;
+                        if (ftargetAngle < fBestTargetScore)
                         {
-                            fBestTargetScore = fangle;
+                            fBestTargetScore = ftargetAngle;
                             spActorTarget = spactor;
                         }
                     }

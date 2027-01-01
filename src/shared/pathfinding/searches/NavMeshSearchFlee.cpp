@@ -186,11 +186,11 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
     tracker->StartNode_Location_y = info->Location_y;
     tracker->StartNode_Location_z = info->Location_z;
 
-    NiPoint3 position = (*targetRef)->Start_Location_Location;
+    NiPoint3 startPoint = (*targetRef)->Start_Location_Location;
     tracker->bound.SetCenter(NiPoint3_ZERO);
     tracker->bound.radius = (*targetRef)->fMinFleeDistance;
     if (tracker->spCurrentRequest->Restrictions_spAvoidNodeArray) {
-        BSPathingAvoidNodeArray_ComputeCenter(tracker->spCurrentRequest->Restrictions_spAvoidNodeArray, &position, &tracker->bound.center);
+        BSPathingAvoidNodeArray_ComputeCenter(tracker->spCurrentRequest->Restrictions_spAvoidNodeArray, &startPoint, &tracker->bound.center);
     }
 
     uint32_t typeBits = info->pNavMesh->QNavmeshID() << 16;
@@ -206,15 +206,15 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
         tracker->GoalLocation = tracker->spCurrentRequest->Goal_Location_Location;
     }
 
-    bool result = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(tracker, list, context, tracker->spCurrentRequest->field_ba & 1);
-    if (!result && list->array.size != 0) {
+    bool bresult = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(tracker, list, context, tracker->spCurrentRequest->field_ba & 1);
+    if (!bresult && list->array.size != 0) {
         NiPoint3 last = (*list)[list->array.size - 1].position;
         float limit = tracker->GetLimit();
-        if (DistanceSquared(position, last) > limit * limit) {
-            result = true;
+        if (DistanceSquared(startPoint, last) > limit * limit) {
+            bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x140789ef0  bssystem/BSTSmartPointer.h:194
@@ -235,17 +235,17 @@ struct SmartPointer {
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchFlee(const SmartPointer& other)
 {
     RefCounted* newObject = other.pPtr;
-    RefCounted* oldObject = pPtr;
-    if (newObject != oldObject)
+    RefCounted* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;

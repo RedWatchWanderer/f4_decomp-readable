@@ -644,8 +644,8 @@ bool NiExtraDataController::InterpTargetIsCorrectType(NiObjectNET* pkTarget) con
 {
     if (!IsKindOfNiObjectNET(pkTarget) || !m_kExtraDataName)
         return false;
-    for (unsigned short i = 0; i < (unsigned short)pkTarget->GetExtraDataSize(); ++i) {
-        if (pkTarget->GetExtraDataAt(i)->GetName() == m_kExtraDataName)
+    for (unsigned short ui = 0; ui < (unsigned short)pkTarget->GetExtraDataSize(); ++ui) {
+        if (pkTarget->GetExtraDataAt(ui)->GetName() == m_kExtraDataName)
             return true;
     }
     return false;

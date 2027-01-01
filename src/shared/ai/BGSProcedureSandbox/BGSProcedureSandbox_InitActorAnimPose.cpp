@@ -427,39 +427,39 @@ public:
 
 // src: PC_PDB_2019 0x1406f3860
 void BGSProcedureSandbox::InitActorAnimPose(BGSProcessContext &arContext) const {
-  BGSProcedureSandboxExecState &state = arContext.rExecState;
+  BGSProcedureSandboxExecState &rexecState = arContext.rExecState;
   if (!arContext.rParams.bLoadIntoFurniture)
     return;
-  if (!state.pLocation || !state.pLocation->IsValid()) {
+  if (!rexecState.pLocation || !rexecState.pLocation->IsValid()) {
     InitExecState(arContext);
-    if (!state.pLocation || !state.pLocation->IsValid())
+    if (!rexecState.pLocation || !rexecState.pLocation->IsValid())
       return;
   }
-  ObjectHandle htarget = state.hCurrentTargetObject;
+  ObjectHandle htarget = rexecState.hCurrentTargetObject;
   NiPointer<TESObjectREFR> sptarget;
   RefManager::GetSmartPointer(htarget, sptarget);
   SandBoxTarget *target = 0;
-  if (state.bShouldPickNewProcedure || !sptarget) {
-    unsigned index = state.PickProcedure(arContext, arContext.GetActor(), true, ~0u, false);
+  if (rexecState.bShouldPickNewProcedure || !sptarget) {
+    unsigned index = rexecState.PickProcedure(arContext, arContext.GetActor(), true, ~0u, false);
     if (index != ~0u) {
-      target = &state.PotentialTargets[index];
+      target = &rexecState.PotentialTargets[index];
       htarget = target->hTarget;
       RefManager::GetSmartPointer(htarget, sptarget);
     }
   }
   if (sptarget && sptarget->IsFurniture() && arContext.rParams.rProcessingActor.currentProcess &&
       arContext.rParams.rProcessingActor.currentProcess->GetOccupiedFurniture().iBits != htarget.iBits) {
-    Actor &actor = arContext.rParams.rProcessingActor;
-    if (state.pLocation->IsInSameSpaceAs(&actor) && (!actor.IsInCombat() || TESFurniture::CanUseForCombat(*sptarget.m_pObject)) && target) {
+    Actor &ractor = arContext.rParams.rProcessingActor;
+    if (rexecState.pLocation->IsInSameSpaceAs(&ractor) && (!ractor.IsInCombat() || TESFurniture::CanUseForCombat(*sptarget.m_pObject)) && target) {
       BSScrapArray<InteractionUtils::MarkerData> markerDataA;
-      TESRace *race = actor.GetVisualsRace();
-      if (race && InteractionUtils::GetAllAvailableExitPoints(actor, *race, actor.GetSex(), &actor == TESObjectREFR_pPlayerRefr, false, *sptarget.m_pObject, markerDataA)) {
+      TESRace *race = ractor.GetVisualsRace();
+      if (race && InteractionUtils::GetAllAvailableExitPoints(ractor, *race, ractor.GetSex(), &ractor == TESObjectREFR_pPlayerRefr, false, *sptarget.m_pObject, markerDataA)) {
         for (auto &marker : markerDataA) {
-          if (sptarget->SetMarkerReserved(marker.iMarkerId, &actor, true, false)) {
-            state.cCurrentTargetMarker = static_cast<unsigned char>(marker.iMarkerId);
-            state.SetProcedureAndTarget(arContext, target->eProcedure, htarget);
-            actor.PutActorInChairBedQuick(sptarget, marker.iMarkerId);
-            state.eState = 3;
+          if (sptarget->SetMarkerReserved(marker.iMarkerId, &ractor, true, false)) {
+            rexecState.cCurrentTargetMarker = static_cast<unsigned char>(marker.iMarkerId);
+            rexecState.SetProcedureAndTarget(arContext, target->eProcedure, htarget);
+            ractor.PutActorInChairBedQuick(sptarget, marker.iMarkerId);
+            rexecState.eState = 3;
             break;
           }
         }

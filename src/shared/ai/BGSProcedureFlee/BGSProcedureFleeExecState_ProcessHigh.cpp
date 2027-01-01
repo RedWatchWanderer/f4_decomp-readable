@@ -649,8 +649,8 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool abRideHorse)
 {
     Actor& rActor = arContext.QActor();
-    AIProcess* pProcess = rActor.pCurrentProcess;
-    if (!pProcess)
+    AIProcess* pproc = rActor.pCurrentProcess;
+    if (!pproc)
         return;
 
     AvoidRefsA.ConditionalRemove(RemoveInvalidRefs(this), false);
@@ -672,20 +672,20 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
     bool brequestIsCurrent = spRequest && (spRequest == spactorCurrentRequest);   // Q14: the test is made three times below, so it is kept in a local (a register local, so the PDB does not list it)
     bool bPathingComplete = brequestIsCurrent && rActor.IsPathingComplete();   // Q14: kept in a local for the two tests below (a register local, so the PDB does not list it)
 
-    TESPackage* pRunningPackage = pProcess->GetPackageThatIsRunning();
-    bool bEssentialDown = pRunningPackage && (pRunningPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_CUSTOM_FLEE);
+    TESPackage* ppack = pproc->GetPackageThatIsRunning();
+    bool bEssentialDown = ppack && (ppack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_CUSTOM_FLEE);
 
     if (bFaceFleeTarget)
     {
-        TESObjectREFR* pLookAtRef = spfleeToRef ? spfleeToRef : (TESObjectREFR*)pavoidRef;
-        if (pLookAtRef)
-            rActor.SetLookAtTarget(pLookAtRef->data.Location, 1.17549435e-38f, 1.0f, 1.0f);
+        TESObjectREFR* plookAtRef = spfleeToRef ? spfleeToRef : (TESObjectREFR*)pavoidRef;
+        if (plookAtRef)
+            rActor.SetLookAtTarget(plookAtRef->data.Location, 1.17549435e-38f, 1.0f, 1.0f);
     }
 
     if (spfleeToRef ? (bPathingComplete && !spteleportDoor) : (!pavoidRef || (brequestIsCurrent && bPathingComplete)))
     {
         if (!bFleeSucceeded)
-            pProcess->SetupSpecialIdle(rActor, static_cast<DEFAULT_OBJECT>(0x35), 0, true, 0);
+            pproc->SetupSpecialIdle(rActor, static_cast<DEFAULT_OBJECT>(0x35), 0, true, 0);
         bFleeSucceeded = true;
         arContext.SetNodeSucceeded();
         if (bEssentialDown)
@@ -740,8 +740,8 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
 
         if (spfleeToRef)
         {
-            Actor* pFleeRefActor = (spfleeToRef)->cFormType == 0x41 ? (Actor*)(TESObjectREFR*)spfleeToRef : 0;
-            if ((bForgetDeadThreats && spfleeToRef->IsDead(false)) || ((uint8_t)(spfleeToRef->iFormFlags >> 11) & 1) != 0 || (pFleeRefActor && (pFleeRefActor->IsInCombat() || !pFleeRefActor->CanMove())))
+            Actor* pactorflee = (spfleeToRef)->cFormType == 0x41 ? (Actor*)(TESObjectREFR*)spfleeToRef : 0;
+            if ((bForgetDeadThreats && spfleeToRef->IsDead(false)) || ((uint8_t)(spfleeToRef->iFormFlags >> 11) & 1) != 0 || (pactorflee && (pactorflee->IsInCombat() || !pactorflee->CanMove())))
                 // Q14: the null handle is written through the inline GetHandle(T*) (as at the other three sites), whose by-value
                 // return slot the game reads back after its CreateHandle(0) call
                 hRefFleeTo = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(0);
@@ -749,7 +749,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
 
         if (!pavoidRef || (fAvoidDistanceSq < ffleeStartDist * ffleeStartDist && !spteleportDoor))
         {
-            float fdowntime = pProcess->GetEssentialDownTimer();
+            float fdowntime = pproc->GetEssentialDownTimer();
             if (fdowntime <= 0.0f)
             {
                 fdowntime = 20.0f;
@@ -757,7 +757,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
             }
             else
                 fdowntime -= arContext.QSeconds();
-            pProcess->SetEssentialDownTimer(fdowntime);
+            pproc->SetEssentialDownTimer(fdowntime);
 
             if (bUseDynamicGoalLocation)
             {
@@ -788,7 +788,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
             hRefFleeTo = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(0);
         else if (!spfleeDest || spRequest || rActor.GetDistanceSqFromReference(spfleeDest, false, false, true) <= fFleeDestinationRadius * fFleeDestinationRadius)
         {
-            pProcess->SetupSpecialIdle(rActor, static_cast<DEFAULT_OBJECT>(0x35), 0, true, 0);
+            pproc->SetupSpecialIdle(rActor, static_cast<DEFAULT_OBJECT>(0x35), 0, true, 0);
             bFleeSucceeded = true;
         }
         else

@@ -130,8 +130,8 @@ int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(ArchiveSearchCon
     const char* root = rootName.pString != nullptr ? rootName.pString : "";
     BSsprintf_char_uint64(context->searchPath, 0x104, "%s*.ba2", root);
 
-    void* handle = FindFirstFileA(context->searchPath, context->findData);
-    if (handle != (void*)-1) {
+    void* hfindData = FindFirstFileA(context->searchPath, context->findData);
+    if (hfindData != (void*)-1) {
         do {
             if (BSGameDataSystemUtility_ShouldRegisterArchive(context->findData->cFileName)) {
                 BSsprintf_char_uint64(context->archivePath, 0x104, "Data\\%s", context->findData->cFileName);
@@ -149,9 +149,9 @@ int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(ArchiveSearchCon
                     BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(archives, pArchiveName);
                 BSFixedString_dtor(&archiveName);
             }
-        } while (FindNextFileA(handle, context->findData));
+        } while (FindNextFileA(hfindData, context->findData));
     }
-    FindClose(handle);
+    FindClose(hfindData);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call

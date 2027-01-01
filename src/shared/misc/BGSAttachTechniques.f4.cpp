@@ -156,16 +156,16 @@ bool RefAttachTechniqueInput::BGSAttachTechniques_AttachItem()
         ScopedMemoryContext guard(0x5c);
         BGSAttachTechniquesUtil::AttachTechniquesFunctor functor;
         BGSAttachTechniquesUtil_ProcessAttachTechniques(this, &functor);
-        Item* item = (Item*)((NiObject*)spAttaching)->IsNode();
-        if (item && !item->m_pkParent)
+        Item* pattaching = (Item*)((NiObject*)spAttaching)->IsNode();
+        if (pattaching && !pattaching->m_pkParent)
         {
-            bool found = item->Has();
-            if (!found)
-                found = NiControllerManager_GetNiControllerManager(item) != 0;
-            if (found)
-                spRoot->AttachChild(item, true);
+            bool battach = pattaching->Has();
+            if (!battach)
+                battach = NiControllerManager_GetNiControllerManager(pattaching) != 0;
+            if (battach)
+                spRoot->AttachChild(pattaching, true);
         }
-        BGSAttachTechniques_AddLightsAndAddonNodes(item);
+        BGSAttachTechniques_AddLightsAndAddonNodes(pattaching);
     }
     return true;
 }
@@ -331,13 +331,13 @@ bool BGSAttachTechniquesUtil::ProcessAttachTechniques(RefAttachTechniqueInput& a
             result |= arFunctor(arData, BSAttachTechniques::GetTechnique(technique));
         }
         if (count > 0) {
-            BSFadeNode* fade = 0;
+            BSFadeNode* pfade = 0;
             if (arData.spRoot && arData.spRoot->TestFlag(14))
-                fade = arData.spRoot->IsFadeNode();
-            if (!fade)
-                fade = BSFadeNode::FindParentFadeNode(arData.spAttaching);
-            if (fade)
-                fade->m_uFlags &= ~0x40000000ull;
+                pfade = arData.spRoot->IsFadeNode();
+            if (!pfade)
+                pfade = BSFadeNode::FindParentFadeNode(arData.spAttaching);
+            if (pfade)
+                pfade->m_uFlags &= ~0x40000000ull;
         }
         extra->DecRefCount();
     } else {
@@ -792,14 +792,14 @@ void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(const char* apS
 {
     uint32_t length = static_cast<uint32_t>(strlen(apString)) + 1;
     MemoryManager::AutoScrapBuffer buff(length, 8);
-    char* text = static_cast<char*>(buff.pPtr);
-    strcpy_s(text, length, apString);
+    char* pctempSplitStringAS = static_cast<char*>(buff.pPtr);
+    strcpy_s(pctempSplitStringAS, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
         arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(""));
     }
     char* ptokContext = nullptr;
-    for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
+    for (char* token = strtok_s(pctempSplitStringAS, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
         arSplitStrings.Push(BSFixedString(token));
         if (abAllowEmptyFields) {
             while (*ptokContext && strchr(apSplitOn, *ptokContext)) {
@@ -1015,9 +1015,9 @@ class BGSMultiTechniqueAttach {
 void BGSMultiTechniqueAttach::PerformMultiAttach(
     BSTArray<NiPointer<NiAVObject>> &arAttachObjsA,
     RefAttachTechniqueInput &arData) {
-  NiPointer<NiNode> root = arData.spAttaching.m_pObject->AsNode();
-  for (unsigned i = 0; i < root.m_pObject->m_emptyRunStart; ++i) {
-    NiPointer<NiAVObject> child = root.m_pObject->m_children[i].m_pObject;
+  NiPointer<NiNode> spattachRoot = arData.spAttaching.m_pObject->AsNode();
+  for (unsigned i = 0; i < spattachRoot.m_pObject->m_emptyRunStart; ++i) {
+    NiPointer<NiAVObject> child = spattachRoot.m_pObject->m_children[i].m_pObject;
     if (child.m_pObject) {
       arData.spAttaching = child.m_pObject;
       BGSAttachTechniquesUtil::AttachTechniquesFunctor attachFunctor;
@@ -1031,6 +1031,6 @@ void BGSMultiTechniqueAttach::PerformMultiAttach(
       }
     }
   }
-  arData.spAttaching = root.m_pObject;
+  arData.spAttaching = spattachRoot.m_pObject;
 }
 }   // namespace ns_BGSMultiTechniqueAttach_PerformMultiAttach

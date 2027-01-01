@@ -340,24 +340,24 @@ BSContainer::ForEachResult GuardUtils::FindActorToWarn::operator()(unsigned int,
             if (pstate) {
                 short sLevel = pstate->DetectionLevel_sVisualLevel > pstate->DetectionLevel_sSoundLevel ? pstate->DetectionLevel_sVisualLevel : pstate->DetectionLevel_sSoundLevel;
                 if (sLevel > 0 || !(AITimeStamp(pstate->fLastDetectedTimeStamp).GetAge() >= fWarningTimer_uValue_str)) {
-                    float fDistance2;
-                    bool bInLocation = false;
+                    float fdist2;
+                    bool binArea = false;
                     if (pWarnAttackLocation) {
-                        bInLocation = pWarnAttackLocation->IsRefAt(pActor);
+                        binArea = pWarnAttackLocation->IsRefAt(pActor);
                         const NiPoint3* pCenter = pWarnAttackLocation->GetLocationCoord();
                         float fX = pCenter->x - pActor->kPosition.x;
                         float fY = pCenter->y - pActor->kPosition.y;
-                        fDistance2 = fY * fY + fX * fX;
+                        fdist2 = fY * fY + fX * fX;
                     }
-                    if (!bInLocation && pWarnLocation) {
-                        bInLocation = pWarnLocation->IsRefAt(pActor);
+                    if (!binArea && pWarnLocation) {
+                        binArea = pWarnLocation->IsRefAt(pActor);
                         const NiPoint3* pCenter = pWarnLocation->GetLocationCoord();
                         float fX = pCenter->x - pActor->kPosition.x;
                         float fY = pCenter->y - pActor->kPosition.y;
-                        fDistance2 = fY * fY + fX * fX;
+                        fdist2 = fY * fY + fX * fX;
                     }
-                    if (bInLocation
-                        && (!pActorAlreadyBeingWarned || !(fDistance2 >= fAlreadyWarningActorRadius2))
+                    if (binArea
+                        && (!pActorAlreadyBeingWarned || !(fdist2 >= fAlreadyWarningActorRadius2))
                         && (!bOwned || !pGuardedRef->IsAnOwner(pActor, true, false))
                         && rActor.GetShouldAttackActor(pActor, true)) {
                         pActorToWarn = pActor;

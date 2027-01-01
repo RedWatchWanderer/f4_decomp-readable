@@ -1163,12 +1163,12 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
         if (!BSShader_BeginTechnique(uivsid, 0, 0, BSDFCompositeShaderMacros_GetPixelShaderID(uiCurrentTechniqueID)))
             return;
     }
-    ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
-    ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
+    ConstantGroup* pvertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
+    ConstantGroup* ppixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     uint8_t index = BSShader_pCurrentPixelShader->constantIndex[0];
     if (index != 0xff) {
         size_t slot = index;
-        float* constants = pixelGroup->pData;
+        float* constants = ppixelGroup->pData;
         float width = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
         float height = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager);
         constants[slot] = 1.0f / width;
@@ -1178,11 +1178,11 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     }
     index = BSShader_pCurrentVertexShader->constantIndex[0x11];
     if (index != 0xff)
-        ((int32_t*)vertexGroup->pData)[index] = uiInstanceStartIdx;
+        ((int32_t*)pvertexGroup->pData)[index] = uiInstanceStartIdx;
     index = BSShader_pCurrentPixelShader->constantIndex[5];
     if (index != 0xff) {
         size_t slot = index;
-        float* constants = pixelGroup->pData;
+        float* constants = ppixelGroup->pData;
         constants[slot] = 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
         constants[slot + 1] = 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
         constants[slot + 2] = BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
@@ -1203,19 +1203,19 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
         GetState().SetStencilMode(2);
     }
     BSGraphics_CheckCurrentThread();
-    if (vertexGroup->pBuffer)
-        BSGraphics_pContext->Unmap(vertexGroup->pBuffer, 0);
-    if (pixelGroup->pBuffer)
-        BSGraphics_pContext->Unmap(pixelGroup->pBuffer, 0);
+    if (pvertexGroup->pBuffer)
+        BSGraphics_pContext->Unmap(pvertexGroup->pBuffer, 0);
+    if (ppixelGroup->pBuffer)
+        BSGraphics_pContext->Unmap(ppixelGroup->pBuffer, 0);
     BSGraphics_CheckCurrentThread();
     RendererState& state = GetState();
-    if (vertexGroup->pBuffer != state.vertexConstantBuffers[2]) {
-        BSGraphics_pContext->VSSetConstantBuffers(2, 1, &vertexGroup->pBuffer);
-        state.vertexConstantBuffers[2] = vertexGroup->pBuffer;
+    if (pvertexGroup->pBuffer != state.vertexConstantBuffers[2]) {
+        BSGraphics_pContext->VSSetConstantBuffers(2, 1, &pvertexGroup->pBuffer);
+        state.vertexConstantBuffers[2] = pvertexGroup->pBuffer;
     }
-    if (pixelGroup->pBuffer != state.pixelConstantBuffers[2]) {
-        BSGraphics_pContext->PSSetConstantBuffers(2, 1, &pixelGroup->pBuffer);
-        state.pixelConstantBuffers[2] = pixelGroup->pBuffer;
+    if (ppixelGroup->pBuffer != state.pixelConstantBuffers[2]) {
+        BSGraphics_pContext->PSSetConstantBuffers(2, 1, &ppixelGroup->pBuffer);
+        state.pixelConstantBuffers[2] = ppixelGroup->pBuffer;
     }
     NiPointer_NiTexture texture;
     texture.m_pObject = 0;
@@ -1247,15 +1247,15 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     index = BSShader_pCurrentPixelShader->constantIndex[1];
     if (index != 0xff) {
         size_t slot = index;
-        float* constants = pixelGroup->pData;
+        float* constants = ppixelGroup->pData;
         constants[slot] = 1.0f;
         BSTextureDB_GetTextureFromHandle(&texture, &material->noiseTexture);
         if (!texture.m_pObject)
             texture.Assign(BSShaderManager_St->defaultNoiseTexture);
         if (texture.m_pObject) {
-            uint32_t levels = BSDFCompositeShaderEnvmapAccumulator_AssignUsedTexture(texture.m_pObject->rendererTexture);
-            if (levels < 0xff) {
-                constants[slot + 1] = levels + 1.0f;
+            uint32_t envmapIdx = BSDFCompositeShaderEnvmapAccumulator_AssignUsedTexture(texture.m_pObject->rendererTexture);
+            if (envmapIdx < 0xff) {
+                constants[slot + 1] = envmapIdx + 1.0f;
             } else {
                 BSResource_RHandleType_operator_assign_TESDataHandler(&material->noiseTexture, 0);
                 constants[slot + 1] = 0.0f;
@@ -1269,7 +1269,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
         float strength = material->fParallaxOcclusionScale;
         uint8_t samples = material->maxParralaxOcclusionSteps;
         size_t slot = index;
-        float* constants = pixelGroup->pData;
+        float* constants = ppixelGroup->pData;
         constants[slot] = strength * 0.1f;
         constants[slot + 1] = Min(Max((float)samples, 16.0f), 72.0f);
     }
@@ -1284,7 +1284,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
         index = BSShader_pCurrentPixelShader->constantIndex[8];
         if (index != 0xff) {
             size_t slot = index;
-            float* constants = pixelGroup->pData;
+            float* constants = ppixelGroup->pData;
             constants[slot] = -1.0f;
             constants[slot + 1] = -1.0f;
             constants[slot + 2] = 0.0f;

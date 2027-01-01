@@ -835,11 +835,11 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
                     if (fprevAmmoHealth < 0.0f)
                         fprevAmmoHealth = 1.0f;
                     float fHealthPerAmmo = 1.0f / (fammoHealthMult * fAmmoHealth);
-                    float fNewHealth = fprevAmmoHealth - (float)(uiCurrentCount - uiAmmoCount) * fHealthPerAmmo;
-                    if (fNewHealth > fHealthPerAmmo)
+                    float fupdatedAmmoHealth = fprevAmmoHealth - (float)(uiCurrentCount - uiAmmoCount) * fHealthPerAmmo;
+                    if (fupdatedAmmoHealth > fHealthPerAmmo)
                     {
                         BGSInventoryItem::FindEquippedStackFunctor equippedFunc;
-                        BGSInventoryItem::SetHealthFunctor setHealthFunc(fNewHealth);
+                        BGSInventoryItem::SetHealthFunctor setHealthFunc(fupdatedAmmoHealth);
                         FindAndWriteStackDataForInventoryItem(pammo, equippedFunc, setHealthFunc, &BGSInventoryList::StandardObjectCompareCallbackFn, false);
                     }
                     else

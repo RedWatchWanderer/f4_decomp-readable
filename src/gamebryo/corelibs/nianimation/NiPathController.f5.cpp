@@ -192,7 +192,7 @@ void NiPathController::ReplacePathData(NiPosKey* pkKeys, unsigned int uiNumKeys,
         SetCVDataChanged(false);
     }
 
-    NiAnimationKey::CurvatureFunction pfnCurvature = NiAnimationKey_ms_curves_6[eType];
-    m_fMaxCurvature = pfnCurvature(pkKeys, uiNumKeys);
+    NiAnimationKey::CurvatureFunction pfnCF = NiAnimationKey_ms_curves_6[eType];
+    m_fMaxCurvature = pfnCF(pkKeys, uiNumKeys);
 }
 }   // namespace ns_NiPathController_ReplacePathData

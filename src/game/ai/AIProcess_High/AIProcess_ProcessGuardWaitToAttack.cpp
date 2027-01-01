@@ -233,14 +233,14 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
         !TestFlag(*reinterpret_cast<const unsigned *>(warned->m_uFlags), 31) &&
         warned->nLifeState != 3) {
       IAIWorldLocation *immediate = apData->pAttackImmediatelyArea,
-                       *pwarnAndAttackArea = apData->pWarnAndAttackArea, *warn = apData->pWarnOnlyArea;
+                       *pwarnAndAttackArea = apData->pWarnAndAttackArea, *pwarnOnlyArea = apData->pWarnOnlyArea;
       bool inImmediate = immediate ? immediate->Contains(warned) : false;
       bool inAttack = inImmediate || (pwarnAndAttackArea && pwarnAndAttackArea->Contains(warned));
-      bool inWarn = warn ? warn->Contains(warned) : false;
+      bool bwithinWarnOnlyArea = pwarnOnlyArea ? pwarnOnlyArea->Contains(warned) : false;
       bool waiting = apData->bWaitingForWarnAnimToFinish;
-      if (!inAttack && !inWarn && !inImmediate) {
-        ActorPackage *package = AIProcess_GetActorPackageThatIsRunning(process);
-        if (!package || !TestFlag(package->iModifiedPackageFlag, 23))
+      if (!inAttack && !bwithinWarnOnlyArea && !inImmediate) {
+        ActorPackage *pactorPack = AIProcess_GetActorPackageThatIsRunning(process);
+        if (!pactorPack || !TestFlag(pactorPack->iModifiedPackageFlag, 23))
           Methods(apActor)->DrawWeapon(apActor, false);
         AIProcess_ClearProcedureHeadTrackTarget(process, apActor, true);
         if (apData->bInterruptMode)
@@ -257,9 +257,9 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
         if (static_cast<int>(apActor->nWeaponState) < 3)
           Methods(apActor)->DrawWeapon(apActor, true);
         if ((!greeting && !waiting) || inImmediate) {
-          TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
-          const GuardPackageData *settings = package ? TESPackage_GetGuardPackageData(package) : 0;
-          int limit = settings ? settings->iWarningMaxCount : 3;
+          TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(process);
+          const GuardPackageData *pdata = ppack ? TESPackage_GetGuardPackageData(ppack) : 0;
+          int limit = pdata ? pdata->iWarningMaxCount : 3;
           bool shouldWarn = apData->fGuardTimer >= fWarningTimer.Float() && !inImmediate &&
                             Actor_RequestDetectionLevel(apActor, warned, DETECTION_PRIORITY_NORMAL) > 0;
           bool shouldAttack = apData->iWarningCount > limit || inImmediate;
@@ -280,7 +280,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
             if (facing) {
               AIProcess_ProcessGuardWarn(process, apActor, warned);
               apData->fGuardTimer = 0;
-              if (!inWarn)
+              if (!bwithinWarnOnlyArea)
                 apData->bWaitingForWarnAnimToFinish = true;
               else
                 apData->fGuardTimer = -fWarningWarnTimer.Float();

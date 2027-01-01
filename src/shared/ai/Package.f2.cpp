@@ -482,7 +482,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
         if (pPackLoc->GetLocType() == PLT_EDITORLOC && !apActor->HasEditorLocation()) {
             bresult = true;
         } else {
-            TESWorldSpace* pWorld = GetLocationWorld(apActor);
+            TESWorldSpace* plocworld = GetLocationWorld(apActor);
             TESObjectCELL* plocintcell = GetLocationCell(apActor);
             if (plocintcell && !plocintcell->IsInterior())
                 plocintcell = 0;
@@ -498,7 +498,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                         bsamespace = true;
                 }
             } else if (!plocintcell) {
-                bsamespace = pactorworld == pWorld;
+                bsamespace = pactorworld == plocworld;
             }
             if (bInteriorHit) {
                 bresult = true;
@@ -509,13 +509,13 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                 if (pPackLoc && (float)pPackLoc->GetRadius() == 0.0f && pPackLoc->IsRefAtLocationTrigger(apActor, apActor, btriggered)) {
                     bresult = btriggered;
                 } else {
-                    int iRadius = GetLocationRadius(apActor);
+                    int iradius = GetLocationRadius(apActor);
                     if (bignoredistance) {
-                        iRadius = 0;
+                        iradius = 0;
                     } else {
                         if (afExtraRadius != -1.0f)
-                            iRadius += (int)afExtraRadius;
-                        if (iRadius > 0)
+                            iradius += (int)afExtraRadius;
+                        if (iradius > 0)
                             bInfurniture = false;
                     }
                     bool bexactpos = false;
@@ -523,48 +523,48 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                     TESObjectREFR* pRef = 0;
                     if (pPackLoc)
                         pRef = GetLocationReference(apActor);
-                    if (!iRadius && pPackLoc) {
+                    if (!iradius && pPackLoc) {
                         if (pRef) {
                             if (pRef->IsFurniture() && pRef->pObjectReference && apActor->pCurrentProcess) {
                                 if (apActor->GetProcessLevel() == PROCESS_TYPE_HIGH)
                                     loccoord = *apActor->pCurrentProcess->GetFurnitureEntryPosition();
-                                iRadius = 20;
+                                iradius = 20;
                                 bexactpos = true;
                             } else if (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker) {
-                                iRadius = 20;
+                                iradius = 20;
                                 bexactpos = true;
                             } else {
                                 Actor* pact = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                                 if (pact) {
                                     if (apActor->GetProcessLevel() == PROCESS_TYPE_HIGH && apActor->IsMountingActor() && pact->IsMountable()) {
                                         loccoord = *apActor->pCurrentProcess->GetActorMountEntryPosition();
-                                        iRadius = 20;
+                                        iradius = 20;
                                         bexactpos = true;
                                     } else if (pact->actorState.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING) {
-                                        iRadius = 90;
+                                        iradius = 90;
                                         bexactpos = true;
                                     } else {
-                                        iRadius = (int)pRef->GetModelBoundSize() + 20;
+                                        iradius = (int)pRef->GetModelBoundSize() + 20;
                                     }
                                 } else {
-                                    iRadius = (int)pRef->GetModelBoundSize();
+                                    iradius = (int)pRef->GetModelBoundSize();
                                     const int type = pRef->pObjectReference->cFormType;
                                     if (type != 0x1b && type != 0x1f && type != 0x24 && type != 0x25)
-                                        iRadius += 20;
-                                    if (iRadius < 0)
-                                        iRadius = 0;
+                                        iradius += 20;
+                                    if (iradius < 0)
+                                        iradius = 0;
                                 }
                             }
                         } else if (pPackLoc->GetLocType() == PLT_EDITORLOC) {
-                            iRadius = 10;
+                            iradius = 10;
                             bexactpos = true;
                         }
                     }
                     if (GetLocationRadius(apActor) <= 20 && pRef && (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker))
                         bexactpos = true;
                     float fradius;
-                    if (iRadius)
-                        fradius = (float)iRadius;
+                    if (iradius)
+                        fradius = (float)iradius;
                     else
                         fradius = 100.0f;
                     if (bInfurniture && pRef && pRef->IsFurniture() && apActor->pCurrentProcess) {
@@ -704,18 +704,18 @@ bool TESPackage::IsTargetAtLocation(Actor* apActor, int aiExtraRadius)
     TESObjectREFR* ptarget = sptargref.m_pObject;
     if (!ptarget)
         return false;
-    TESWorldSpace* ptargetWorld = ptarget->GetWorldspace();
-    TESObjectCELL* ptargetCell = ptarget->pParentCell;
-    if (ptargetCell && !(ptargetCell->cellFlags & 1))
-        ptargetCell = 0;
-    TESWorldSpace* plocWorld = GetLocationWorld(apActor);
-    TESObjectCELL* plocCell = TESPackage_GetLocationCell(this, apActor);
-    if (plocCell && !(plocCell->cellFlags & 1))
-        plocCell = 0;
-    if (plocCell) {
-        if (plocCell != ptargetCell)
+    TESWorldSpace* ptargworld = ptarget->GetWorldspace();
+    TESObjectCELL* ptargintcell = ptarget->pParentCell;
+    if (ptargintcell && !(ptargintcell->cellFlags & 1))
+        ptargintcell = 0;
+    TESWorldSpace* plocworld = GetLocationWorld(apActor);
+    TESObjectCELL* plocintcell = TESPackage_GetLocationCell(this, apActor);
+    if (plocintcell && !(plocintcell->cellFlags & 1))
+        plocintcell = 0;
+    if (plocintcell) {
+        if (plocintcell != ptargintcell)
             return false;
-    } else if (ptargetCell || plocWorld != ptargetWorld) {
+    } else if (ptargintcell || plocworld != ptargworld) {
         return false;
     }
     PackageLocation* pLoc = pPackLoc;
@@ -844,7 +844,7 @@ extern bool TESFurniture_CanSleepOn(const TESForm *);
 extern bool TESFurniture_CanSitOn(const TESForm *);
 
 bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType aeType) {
-    bool matches = false;
+    bool bretval = false;
     if (apForm && aeType != None) {
         bool matchesActivator = false;
         switch (apForm->cFormType) {
@@ -855,90 +855,90 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType 
             break;
         case FormType::Static:
             if (aeType == HeadtrackMarkers && apForm->methods->IsHeadtrackMarker(apForm))
-                matches = true;
+                bretval = true;
             break;
         case FormType::Book:
             if (aeType == Books)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Container:
             if (aeType == Containers)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Door:
             if (aeType == Doors)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Light:
             if (aeType == Lights)
-                matches = true;
+                bretval = true;
             break;
         case FormType::MiscItem:
         case FormType::ConstructibleObject:
             if (aeType == Miscellaneous)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Tree:
             if (static_cast<const TESObjectTREE *>(apForm)->produceItem && aeType == Flora)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Flora:
             if (aeType == Flora)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Furniture:
         case FormType::Terminal:
             if (aeType == Furniture || (aeType == Beds && TESFurniture_CanSleepOn(apForm)) ||
                 (aeType == Chairs && TESFurniture_CanSitOn(apForm)))
-                matches = true;
+                bretval = true;
             break;
         case FormType::NPC:
             if (aeType == Actors)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Key:
             if (aeType == Keys)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Alchemy:
             if (aeType == Alchemy || (aeType == Food && apForm->methods->IsFood(apForm)))
-                matches = true;
+                bretval = true;
             break;
         case FormType::Ingredient:
             if (aeType == Ingredients || (aeType == Food && apForm->methods->IsFood(apForm)))
-                matches = true;
+                bretval = true;
             break;
         case FormType::Armor:
             switch (aeType) {
             case Armor:
-                matches =
+                bretval =
                     static_cast<float>(static_cast<const TESObjectARMO *>(apForm)->rating) > 0.0f;
                 break;
             case Clothing:
-                matches =
+                bretval =
                     static_cast<float>(static_cast<const TESObjectARMO *>(apForm)->rating) == 0.0f;
                 break;
             case Wearable:
-                matches = true;
+                bretval = true;
                 break;
             }
             break;
         case FormType::Weapon:
             if (aeType == AnyWeapon || aeType == Wearable)
-                matches = true;
+                bretval = true;
             else if (aeType == MeleeWeapons || aeType == RangedWeapons) {
                 const TESObjectWEAP *weapon = static_cast<const TESObjectWEAP *>(apForm);
                 int type = weapon->weaponType;
                 if (type >= TESObjectWEAP::None && type <= TESObjectWEAP::TwoHandAxe &&
                     aeType == MeleeWeapons)
-                    matches = true;
+                    bretval = true;
                 else {
                     switch (weapon->weaponType) {
                     case TESObjectWEAP::Bow:
                     case TESObjectWEAP::Staff:
                     case TESObjectWEAP::Gun:
                         if (aeType == RangedWeapons)
-                            matches = true;
+                            bretval = true;
                         break;
                     }
                 }
@@ -946,28 +946,28 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType 
             break;
         case FormType::Ammo:
             if (aeType == Ammo || aeType == Wearable)
-                matches = true;
+                bretval = true;
             break;
         case FormType::Shout:
-            matches = aeType == Shouts;
+            bretval = aeType == Shouts;
             break;
         default:
             if (TESFormUtils_IsSpellForm(apForm)) {
                 if (aeType == AnySpell)
-                    matches = true;
+                    bretval = true;
                 else if (aeType >= TargetSpells && aeType <= SelfSpells) {
                     switch (aeType) {
                     case TargetSpells:
                         if (apForm->methods->GetDelivery(apForm) == 2)
-                            matches = true;
+                            bretval = true;
                         break;
                     case TouchSpells:
                         if (apForm->methods->GetDelivery(apForm) == 1)
-                            matches = true;
+                            bretval = true;
                         break;
                     case SelfSpells:
                         if (apForm->methods->GetDelivery(apForm) == 0)
-                            matches = true;
+                            bretval = true;
                         break;
                     }
                 }
@@ -975,9 +975,9 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType 
             break;
         }
         if (matchesActivator)
-            matches = true;
+            bretval = true;
     }
-    return matches;
+    return bretval;
 }
 }   // namespace ns_TESPackage_FormMatchesPackageObjectType
 

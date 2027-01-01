@@ -293,14 +293,14 @@ bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* self, TESForm* apForm)
     char other[0x28];
     BGSLoadFormData_ctor(other);
     BGSLoadFormBuffer* buffer = new (lfb) BGSLoadFormBuffer;
-    bool result = BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(self, apForm, buffer);
+    bool bres = BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(self, apForm, buffer);
     ScrapHeap_Deallocate(buffer->Buffer_pScrapHeap, buffer->Buffer_pBuffer);
     buffer->Buffer_pBuffer = nullptr;
     buffer->Buffer_pScrapHeap = nullptr;
     buffer->Buffer_uiSize = 0;
     buffer->field20 = nullptr;
     BGSLoadGameBuffer_dtor(buffer);
-    return result;
+    return bres;
 }
 }   // namespace ns_BGSSaveLoadGame_LoadForm
 
@@ -395,10 +395,10 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
     bool loaded = false;
     BGSFormChanges changes;
     if (BGSSaveLoadChangesMap_GetChanges(pChangesMap, iformID, changes) && changes.UnloadedFormBuffer.Buffer) {
-        int savedType = BGSSaveLoadFormInfo_GetFormType(changes.UnloadedFormBuffer.Buffer);
-        if (apForm->cFormType != savedType) {
+        int eformType = BGSSaveLoadFormInfo_GetFormType(changes.UnloadedFormBuffer.Buffer);
+        if (apForm->cFormType != eformType) {
             const char* currentName = formEnumString[apForm->cFormType].name;
-            const char* savedName = savedType < 159 ? formEnumString[savedType].name : "";
+            const char* savedName = eformType < 159 ? formEnumString[eformType].name : "";
             SaveGameWarning_char("(Load Error) Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.",
                 apForm->methods->GetEditorID(apForm), iformID,
                 savedName, currentName);
@@ -414,20 +414,20 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
         arBuffer.pForm = apForm;
         arBuffer.iChangeFlags = changes.iChangeFlags;
         apForm->iFormFlags |= 0x200000;
-        int initialType = BGSSaveLoadInitialData_LoadInitialData(&arBuffer, apForm, changes.iChangeFlags);
+        int einitialDataType = BGSSaveLoadInitialData_LoadInitialData(&arBuffer, apForm, changes.iChangeFlags);
         apForm->methods->LoadGame(apForm, &arBuffer);
         FormDataArray.Add(BGSLoadFormData_CreateDataCopy(&arBuffer.formData));
-        if (initialType == 5 || initialType == 6) {
+        if (einitialDataType == 5 || einitialDataType == 6) {
             TESObjectREFR* ref = static_cast<TESObjectREFR*>(apForm);
-            TESObjectCELL* cell = ref->parentCell;
-            TESWorldSpace* world = TESObjectREFR_GetWorldSpace(ref);
-            if (cell && ((cell->cellFlags & 1) || cell->HasFlag(13)))
-                BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame(&ReferencesMap, cell->iFormID, iformID);
-            else if (world)
-                BGSSaveLoadReferencesMap_RemoveReference_NiPoint3(&ReferencesMap, world->iFormID, iformID, ref->location);
+            TESObjectCELL* pcell = ref->parentCell;
+            TESWorldSpace* pworld = TESObjectREFR_GetWorldSpace(ref);
+            if (pcell && ((pcell->cellFlags & 1) || pcell->HasFlag(13)))
+                BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame(&ReferencesMap, pcell->iFormID, iformID);
+            else if (pworld)
+                BGSSaveLoadReferencesMap_RemoveReference_NiPoint3(&ReferencesMap, pworld->iFormID, iformID, ref->location);
             else
                 SaveGameWarning_char("FORMS: No Worldspace or Cell could not be found while loading reference '%s' (%08X)", apForm->methods->GetEditorID(apForm), iformID);
-            if (initialType == 6)
+            if (einitialDataType == 6)
                 BGSSaveLoadReferencesMap_RemoveMovedReference(&ReferencesMap, iformID);
         }
         BGSSaveLoadGame_SetLoadingSaveData(this, loading);
@@ -892,12 +892,12 @@ bool BGSSaveLoadGame::BGSSaveLoadGame_ShouldAddChanges(TESForm* apForm, bool abF
         uint32_t f = apForm->iFormFlags;
         if (IsBit(f, 14))
             return false;
-        uint32_t id = apForm->iFormID;
-        if (id == 0)
+        uint32_t iformID = apForm->iFormID;
+        if (iformID == 0)
             return false;
         if (IsBit(f, 5))
         {
-            if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id))
+            if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iformID))
             {
                 void* pref = apForm->IsReference();
                 if (!pref)
@@ -2768,12 +2768,12 @@ void Tree::BSTBTreePolicy_ClearNode_int64(Node*& appNode, void* arFunctor, bool 
     if (pnode != nullptr) {
         uint32_t uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            Node** p = pnode->children;
+            Node** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_int64(*p, arFunctor, abFreeMemory);
-                ++p;
+                BSTBTreePolicy_ClearNode_int64(*ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
             } while (--uientry != 0);
-            BSTBTreePolicy_ClearNode_int64(*p, arFunctor, abFreeMemory);
+            BSTBTreePolicy_ClearNode_int64(*ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
@@ -2813,28 +2813,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2864,28 +2864,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSFormChanges* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_int_BGSFormChanges* previous = 0;
+        BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_BGSFormChanges* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2998,33 +2998,33 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(EntryType* apTable, uint
                                                         Functor& arFunctor) {
     bool bRemoved = false;
     if (apTable) {
-        EntryType* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->pNext) {
-            EntryType* pPrev = nullptr;
+        EntryType* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
+            EntryType* pprev = nullptr;
             do {
-                if (pEntry->key == arKey) {
-                    bRemoved = arFunctor(*pEntry);
+                if (pentry->key == arKey) {
+                    bRemoved = arFunctor(*pentry);
                     if (bRemoved) {
-                        EntryType* pNext = pEntry->pNext;
-                        if (pNext == pTerminator) {
-                            if (pPrev) {
-                                pPrev->pNext = pTerminator;
+                        EntryType* pfree = pentry->pNext;
+                        if (pfree == pTerminator) {
+                            if (pprev) {
+                                pprev->pNext = pTerminator;
                             }
-                            pEntry->pNext = nullptr;
+                            pentry->pNext = nullptr;
                         } else {
-                            pEntry->pNext = nullptr;
-                            memcpy_s(pEntry, sizeof(EntryType), pNext, sizeof(EntryType));
-                            pNext->pNext = nullptr;
+                            pentry->pNext = nullptr;
+                            memcpy_s(pentry, sizeof(EntryType), pfree, sizeof(EntryType));
+                            pfree->pNext = nullptr;
                         }
                         ++uiFree;
                         break;
                     }
-                    pEntry = pTerminator;
+                    pentry = pTerminator;
                 } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (pEntry != pTerminator);
+            } while (pentry != pTerminator);
         }
     }
     return bRemoved;
@@ -3394,17 +3394,17 @@ bool BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvok
                    Promotion &arAccum, const Key &arKey, const Value &arValue,
                    InsertResult &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->uiUsedEntries;
-  unsigned first = 0, last = count;
-  if (count) {
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, last = uiused;
+  if (uiused) {
     do {
-      unsigned mid = (first + last) / 2;
+      unsigned mid = (uileft + last) / 2;
       if (arKey <= apNode->Entries[mid].iKey)
         last = mid;
       else
-        first = mid + 1;
-    } while (first < last);
-    if (last < count && apNode->Entries[last].iKey == arKey) {
+        uileft = mid + 1;
+    } while (uileft < last);
+    if (last < uiused && apNode->Entries[last].iKey == arKey) {
       arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
         apNode->Entries[last].iValue = arValue;
@@ -3424,13 +3424,13 @@ bool BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvok
     accum.Entry.iValue = arValue;
     aruiHeightModified = 1;
   }
-  if (count < 4) {
-    BSTBTreePolicy_ShiftRight_int64(apNode, last, count);
+  if (uiused < 4) {
+    BSTBTreePolicy_ShiftRight_int64(apNode, last, uiused);
     putEntry(apNode, last, accum);
-    apNode->uiUsedEntries = count + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
   } else {
-    TreePage *right = BSTBTreePolicy_NewNode_int64(tree);
+    TreePage *pnewNode = BSTBTreePolicy_NewNode_int64(tree);
     if (last < 2) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(&arAccum, apNode, 1);
       unsigned move = 1 - last;
@@ -3442,26 +3442,26 @@ bool BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvok
                   bytes);
       }
       putEntry(apNode, last, accum);
-      memcpy_s(right->Entries, 2 * sizeof(TreeEntry), apNode->Entries + 2,
+      memcpy_s(pnewNode->Entries, 2 * sizeof(TreeEntry), apNode->Entries + 2,
                2 * sizeof(TreeEntry));
-      memcpy_s(right->pNodes + 1, 2 * sizeof(TreePage *), apNode->pNodes + 3,
+      memcpy_s(pnewNode->pNodes + 1, 2 * sizeof(TreePage *), apNode->pNodes + 3,
                2 * sizeof(TreePage *));
     } else {
       unsigned distance = last - 2;
       if (distance) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(&arAccum, apNode, 2);
-        BSTBTreePolicy_MoveToNode_int64(right, 0, apNode, 3, distance - 1);
-        putEntry(right, distance - 1, accum);
+        BSTBTreePolicy_MoveToNode_int64(pnewNode, 0, apNode, 3, distance - 1);
+        putEntry(pnewNode, distance - 1, accum);
         index = distance;
       } else
         arAccum = accum;
       if (index < 2)
-        BSTBTreePolicy_MoveToNode_int64(right, index, apNode, 2 + index, 2 - index);
+        BSTBTreePolicy_MoveToNode_int64(pnewNode, index, apNode, 2 + index, 2 - index);
     }
     apNode->uiUsedEntries = 2;
-    right->uiUsedEntries = 2;
-    right->pNodes[0] = arAccum.pNode;
-    arAccum.pNode = right;
+    pnewNode->uiUsedEntries = 2;
+    pnewNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = pnewNode;
   }
   return true;
 }
@@ -3520,11 +3520,11 @@ template <>
 bool ExpiredCellTree::InsertEntry(Node *&arpNode, const __int64 &arKey, const int &arValue,
                           NoOpFunctor &arPreviousValue, bool abRequireUnique)
 {
-    Node *oldRoot = arpNode;
+    Node *pnode = arpNode;
     EntryAccum accum;
     unsigned uiheightModified = 0;
     PreviousValueInvokedDetect<NoOpFunctor> pvhid(arPreviousValue);
-    bool inserted = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(this, oldRoot, uiheightModified, &accum,
+    bool bresult = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(this, pnode, uiheightModified, &accum,
                                   arKey, arValue, &pvhid, abRequireUnique);
     if (uiheightModified) {
         Node *root = pAvailNodes;
@@ -3535,13 +3535,13 @@ bool ExpiredCellTree::InsertEntry(Node *&arpNode, const __int64 &arKey, const in
             uiAllocatedSize += 4;
         }
         root->size = 1;
-        root->children[0] = oldRoot;
+        root->children[0] = pnode;
         root->keys[0] = accum.entry;
         root->children[1] = accum.right;
         arpNode = root;
     }
     uiActiveEntry += pvhid.countAdded;
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc
 
@@ -3618,17 +3618,17 @@ struct BSTScatterTableBase
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSPointerHandle_Actor(void (*aFunctor)(BSTScatterTableEntry *, unsigned int *), unsigned char abFreeMemory)
 {
-    BSTScatterTableEntry *node = this->pTable;
+    BSTScatterTableEntry *pentry = this->pTable;
 
-    if (node != 0) {
+    if (pentry != 0) {
         unsigned int uisize = this->uiSize;
         while (uisize != 0) {
             --uisize;
-            if (node->pNext != 0) {
-                aFunctor(node, &node->field4);
-                node->pNext = 0;
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->field4);
+                pentry->pNext = 0;
             }
-            ++node;
+            ++pentry;
         }
 
         if (abFreeMemory) {
@@ -3682,11 +3682,11 @@ typedef struct
 
 void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunctor, bool abFreeMemory)
 {
-    Entry* entries = self->pTable;
+    Entry* pentry = self->pTable;
     unsigned int z = 0;
     void* f = aFunctor;
     Table* s = self;
-    if (entries)
+    if (pentry)
     {
         unsigned int uisize = s->count;
         if (uisize)
@@ -3694,13 +3694,13 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunct
             do
             {
                 --uisize;
-                if (entries->next != (void*)z)
+                if (pentry->next != (void*)z)
                 {
-                    unsigned int h = entries->value;
-                    BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(f, entries->key, &h);
-                    entries->next = (void*)z;
+                    unsigned int h = pentry->value;
+                    BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(f, pentry->key, &h);
+                    pentry->next = (void*)z;
                 }
-                ++entries;
+                ++pentry;
             } while (uisize);
         }
         if (abFreeMemory)
@@ -3776,33 +3776,33 @@ struct LocalExtractValueFunctor
 // equal key the entry value is written through the functor and true returned.
 bool BSTBTreePolicy_Search_int64(ExpiredCellNode * apNode, const __int64 & arKey, LocalExtractValueFunctor & arFunctor)
 {
-    ExpiredCellNode * pNode = apNode;
+    ExpiredCellNode * pnode = apNode;
     bool bResult = false;
     for (;;)
     {
-        unsigned int uiCount = pNode->uiUsedEntries;
-        unsigned int uiLow = 0;
-        unsigned int uiHigh = uiCount;
+        unsigned int uiCount = pnode->uiUsedEntries;
+        unsigned int uileft = 0;
+        unsigned int uiright = uiCount;
         if (uiCount)
         {
             __int64 key = arKey;
-            while (uiLow < uiHigh)
+            while (uileft < uiright)
             {
-                unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (key <= pNode->Entries[uiMid].iKey)
-                    uiHigh = uiMid;
+                unsigned int uiindex = (uileft + uiright) >> 1;
+                if (key <= pnode->Entries[uiindex].iKey)
+                    uiright = uiindex;
                 else
-                    uiLow = uiMid + 1;
+                    uileft = uiindex + 1;
             }
-            if (uiHigh < uiCount && pNode->Entries[uiHigh].iKey == key)
+            if (uiright < uiCount && pnode->Entries[uiright].iKey == key)
             {
-                *arFunctor.rValueStore = pNode->Entries[uiHigh].iValue;
+                *arFunctor.rValueStore = pnode->Entries[uiright].iValue;
                 bResult = true;
                 break;
             }
         }
-        pNode = pNode->pNodes[uiHigh];
-        if (!pNode)
+        pnode = pnode->pNodes[uiright];
+        if (!pnode)
             break;
     }
     return bResult;
@@ -4889,9 +4889,9 @@ uint32_t BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame(Keyw
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x140ce2c40  bscore/BSTArray.inl:584
@@ -4904,15 +4904,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Add_BGSSaveLoadGame_2(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140ce2de0  bscore/BSTArray.inl:731
@@ -5744,19 +5744,19 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

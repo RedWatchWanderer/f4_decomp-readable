@@ -483,31 +483,31 @@ namespace BShkbUtils
     bool WillEventChangeState(const hkbCharacter& arCharacter, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable>& arEventMapC, const BSFixedString& arEventName)
     {
         hkbBehaviorGraph* prootBehavior = arCharacter.m_behaviorGraph.val();
-        bool bWillChangeState = false;
+        bool breturnVal = false;
         int iEventId;
         if (arEventMapC.GetAt(arEventName, iEventId) && prootBehavior)
         {
-            const hkbBehaviorGraph::GlobalTransitionData* pGlobalTransitionData = prootBehavior->getGlobalTransitionData();
-            if (pGlobalTransitionData)
+            const hkbBehaviorGraph::GlobalTransitionData* pglobalTransitions = prootBehavior->getGlobalTransitionData();
+            if (pglobalTransitions)
             {
                 hkArray<int>* pStateMachineInfoIndices = 0;
-                if (pGlobalTransitionData->m_eventToStateMachineInfoIndices.get(iEventId, &pStateMachineInfoIndices) == HK_SUCCESS)
+                if (pglobalTransitions->m_eventToStateMachineInfoIndices.get(iEventId, &pStateMachineInfoIndices) == HK_SUCCESS)
                 {
-                    for (int iInfoIndex = 0; iInfoIndex < pStateMachineInfoIndices->getSize(); ++iInfoIndex)
+                    for (int i = 0; i < pStateMachineInfoIndices->getSize(); ++i)
                     {
-                        if (bWillChangeState)
+                        if (breturnVal)
                             break;
-                        const hkbBehaviorGraph::StateMachineInfo& rStateMachineInfo = pGlobalTransitionData->m_stateMachineInfos[(*pStateMachineInfoIndices)[iInfoIndex]];
+                        const hkbBehaviorGraph::StateMachineInfo& rStateMachineInfo = pglobalTransitions->m_stateMachineInfos[(*pStateMachineInfoIndices)[i]];
                         const short sGlobalTransitionIndex = rStateMachineInfo.m_eventToGlobalTransitionMap ? rStateMachineInfo.m_eventToGlobalTransitionMap->getWithDefault(iEventId, -1) : static_cast<short>(-1);
                         if (rStateMachineInfo.m_stateMachineTemplate && rStateMachineInfo.m_stateMachineTemplate->getTransitionsFromAnyState() && sGlobalTransitionIndex >= 0 && sGlobalTransitionIndex < rStateMachineInfo.m_stateMachineTemplate->getTransitionsFromAnyState()->getSize())
                         {
-                            bWillChangeState = !(*rStateMachineInfo.m_stateMachineTemplate->getTransitionsFromAnyState())[sGlobalTransitionIndex].m_flags.anyIsSet(hkbStateMachine::TransitionInfo::FLAG_DISABLED);
+                            breturnVal = !(*rStateMachineInfo.m_stateMachineTemplate->getTransitionsFromAnyState())[sGlobalTransitionIndex].m_flags.anyIsSet(hkbStateMachine::TransitionInfo::FLAG_DISABLED);
                         }
                     }
                 }
             }
 
-            if (!bWillChangeState)
+            if (!breturnVal)
             {
             for (hkbNodeInfo* pactiveNodeInfo : *prootBehavior->m_activeNodes)
             {
@@ -526,11 +526,11 @@ namespace BShkbUtils
                 const int icurrentStateIndex = pStateMachine->getStateIndex(iCurrentStateId);
                 if (icurrentStateIndex >= 0 && icurrentStateIndex < pStateMachine->m_states.getSize())
                 {
-                    const hkbStateMachine::StateInfo* pStateInfo = pStateMachine->m_states[icurrentStateIndex];
-                    for (int itransition = 0; itransition < (!pStateInfo->m_transitions.val() ? 0 : pStateInfo->m_transitions.val()->m_transitions.getSize()) && !bWillChangeState; ++itransition)
+                    const hkbStateMachine::StateInfo* rstateInfo = pStateMachine->m_states[icurrentStateIndex];
+                    for (int itransition = 0; itransition < (!rstateInfo->m_transitions.val() ? 0 : rstateInfo->m_transitions.val()->m_transitions.getSize()) && !breturnVal; ++itransition)
                     {
-                        const hkbStateMachine::TransitionInfo& rTransition = pStateInfo->m_transitions.val()->m_transitions[itransition];
-                        bWillChangeState = !rTransition.m_flags.anyIsSet(hkbStateMachine::TransitionInfo::FLAG_DISABLED) && rTransition.m_eventId == iCurrentEventId;
+                        const hkbStateMachine::TransitionInfo& rTransition = rstateInfo->m_transitions.val()->m_transitions[itransition];
+                        breturnVal = !rTransition.m_flags.anyIsSet(hkbStateMachine::TransitionInfo::FLAG_DISABLED) && rTransition.m_eventId == iCurrentEventId;
                     }
                 }
 
@@ -538,15 +538,15 @@ namespace BShkbUtils
                 const int inumWildcards = plocalWildcards ? plocalWildcards->getSize() : 0;
                 for (int iWildcardIndex = 0; iWildcardIndex < inumWildcards; ++iWildcardIndex)
                 {
-                    if (bWillChangeState)
+                    if (breturnVal)
                         break;
-                    bWillChangeState = !(*plocalWildcards)[iWildcardIndex].m_flags.anyIsSet(hkbStateMachine::TransitionInfo::FLAG_DISABLED) && (*plocalWildcards)[iWildcardIndex].m_eventId == iCurrentEventId;
+                    breturnVal = !(*plocalWildcards)[iWildcardIndex].m_flags.anyIsSet(hkbStateMachine::TransitionInfo::FLAG_DISABLED) && (*plocalWildcards)[iWildcardIndex].m_eventId == iCurrentEventId;
                 }
-                if (bWillChangeState)
+                if (breturnVal)
                     break;
             }
             }
         }
-        return bWillChangeState;
+        return breturnVal;
     }
 }

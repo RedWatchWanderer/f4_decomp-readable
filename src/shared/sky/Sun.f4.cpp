@@ -188,10 +188,10 @@ void Sun::CalculateSunGlare(unsigned int aiTestNumber, BSShaderAccumulator* apAc
     if (spSunQuery && bDoOcclusionTests && apAccumulator)
     {
         spSunAccumulator = apAccumulator;
-        BSTriShape* query = spSunQuery;
-        query->SetAppCulled(false);
-        apAccumulator->DoSunOcclusionQueury(query, aiTestNumber, apCamera);
-        query->SetAppCulled(true);
+        BSTriShape* pgeometry = spSunQuery;
+        pgeometry->SetAppCulled(false);
+        apAccumulator->DoSunOcclusionQueury(pgeometry, aiTestNumber, apCamera);
+        pgeometry->SetAppCulled(true);
     }
 }
 }   // namespace ns_Sun_CalculateSunGlare

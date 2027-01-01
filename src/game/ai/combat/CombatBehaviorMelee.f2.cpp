@@ -265,7 +265,7 @@ public:
 // src: PC_PDB_2019 0x141164e50
 const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacker, Actor &arTarget) {
   CalculateAnimationData();
-  CombatAttackData *pResult = 0;
+  CombatAttackData *presult = 0;
   if (fMaxAttackDistance >= 0.0f) {
     if (AITimer_fTimer - CombatBehaviorController_pCurrentThread->pController->pCombatController->Blackboard().GetValue(CombatLastAnimationDrivenAttackTimeStampKey).fTimeStamp > fCombatAttackAnimationDrivenDelayTime_uValue_str ||
         !Actor_IsPathing(&arAttacker)) {
@@ -275,26 +275,26 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
         if (CombatUtilities::CalculateAnticipatedMeleeAttackResult(&arTarget, &arAttacker) &&
             CombatFormulas::CalcAttackStagger(&arTarget, &arAttacker, arTarget.GetCurrentMeleeAttackWeapon()) > 0)
           fmaxAttackTime = CombatAnimation::CalculateEventTime(arTarget, FixedStrings_strHitFrame);
-        float fTotalChance = 0.0f;
+        float ftotalChance = 0.0f;
         const ActorValueInfo *pActionPoints = BSTSingletonImplicit<ActorValue>::QInstance().pActionPoints;
-        bool bHasActionPoints = arAttacker.GetActorValue(*pActionPoints) > 0.0f;
+        bool bhasActionPoints = arAttacker.GetActorValue(*pActionPoints) > 0.0f;
         BSScrapArray<PotentialAttack> potentialAttackArray(AttackDataArray.size);
         for (unsigned int i = 0; i < AttackDataArray.size; ++i) {
           CombatAttackData &rAttackData = AttackDataArray[i];
           if (rAttackData.fAttackTime > 0.0f && AITimer_fTimer - rAttackData.RecoveryTimer.fStartTime >= rAttackData.RecoveryTimer.fTargetTime &&
               rAttackData.fAttackTime < fmaxAttackTime) {
-            if (!bHasActionPoints &&
+            if (!bhasActionPoints &&
                 CombatFormulas::CalcAttackActionPointsDrain(&arAttacker, rAttackData.pAttackData, arAttacker.GetCurrentWeapon(EquipIndex)) > 0.0f)
               continue;
-            float fChance = CombatAIFormulas::CalcAttackChance(&arAttacker, &arTarget, rAttackData.pAttackData);
-            if (fChance > 0.0f) {
-              potentialAttackArray.Add(PotentialAttack(&rAttackData, fChance));
-              fTotalChance += fChance;
+            float fchance = CombatAIFormulas::CalcAttackChance(&arAttacker, &arTarget, rAttackData.pAttackData);
+            if (fchance > 0.0f) {
+              potentialAttackArray.Add(PotentialAttack(&rAttackData, fchance));
+              ftotalChance += fchance;
             }
           }
         }
-        while (!pResult && potentialAttackArray.size) {
-          float fRandom = BSRandom::Float(0.0f, fTotalChance);
+        while (!presult && potentialAttackArray.size) {
+          float fRandom = BSRandom::Float(0.0f, ftotalChance);
           unsigned int uiIndex = 0xffffffff;
           unsigned int uiCount = potentialAttackArray.size;
           for (unsigned int i = 0; i < uiCount && uiIndex == 0xffffffff; ++i) {
@@ -311,18 +311,18 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
               CombatAnimation attackAnim(&arAttacker, CombatAnimation::ANIM_ATTACK, EquipIndex);
               attackAnim.SetAnimEvent(pAttack->pAttackData->event);
               if (attackAnim.Execute()) {
-                pResult = pAttack;
+                presult = pAttack;
                 pAttack->RecoveryTimer.Start(pAttack->pAttackData->fRecoveryTime);
               }
             }
           }
-          fTotalChance -= potentialAttackArray[uiIndex].fChance;
+          ftotalChance -= potentialAttackArray[uiIndex].fChance;
           potentialAttackArray.RemoveFast(uiIndex, 1);
         }
       }
     }
   }
-  return pResult;
+  return presult;
 }
 }   // namespace ns_CombatBehaviorContextMelee_StartAttack
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -463,18 +463,18 @@ public:
 // src: PC_PDB_2019 0x1411656b0
 bool CombatBehaviorContextMelee::CheckAttack(Actor &arAttacker, Actor &arTarget, const CombatAttackData &arAttackData) {
   int result = 15;
-  float attackTime = fSpeedMult * arAttackData.fAttackTime;
+  float fattackTime = fSpeedMult * arAttackData.fAttackTime;
   float attackLength = arAttackData.fAttackDistance;
   if (attackLength < 0.0f)
-    attackLength = arAttacker.state.DoGetCurrentSpeed() * attackTime;
-  float weaponReach = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory->fActorExtents;
-  float targetMove = arTarget.state.DoGetCurrentSpeed() * attackTime;
+    attackLength = arAttacker.state.DoGetCurrentSpeed() * fattackTime;
+  float factorExtents = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory->fActorExtents;
+  float ftargetMovementDistance = arTarget.state.DoGetCurrentSpeed() * fattackTime;
   bool charge = ((arAttackData.pAttackData->flags >> 3) & 1) != 0;
   bool knocked = charge && arAttacker.state.GetKnockState() == 0x2000000;
   NiPoint3 anticipatedAttackerLocation(NiPoint3_ZERO);
   NiPoint3 anticipatedAttackerRotation(NiPoint3_ZERO);
   NiPoint3 anticipatedTargetLocation(NiPoint3_ZERO);
-  float maxDistance = attackLength + fReach + weaponReach + targetMove;
+  float maxDistance = attackLength + fReach + factorExtents + ftargetMovementDistance;
   if (CombatUtilities_CalculateMeleeDistanceSquared(&arAttacker, &arTarget) > maxDistance * maxDistance) {
     result = 8;
   } else {
@@ -489,21 +489,21 @@ bool CombatBehaviorContextMelee::CheckAttack(Actor &arAttacker, Actor &arTarget,
     } else {
       anticipatedAttackerLocation = arAttacker.location;
       if (arAttackData.fAttackDistance < 0.0f) {
-        anticipatedAttackerRotation.z = CombatUtilities_CalculateAnticipatedLocationAndHeading(&arAttacker, attackTime, anticipatedAttackerLocation);
+        anticipatedAttackerRotation.z = CombatUtilities_CalculateAnticipatedLocationAndHeading(&arAttacker, fattackTime, anticipatedAttackerLocation);
       } else {
         anticipatedAttackerRotation.z = arAttacker.GetHeading();
         if (attackLength > fCombatAttackStationaryAttackDistance_uValue_str) {
           const NiPoint3 &attackVector = arAttackData.AttackVector;
           anticipatedAttackerLocation += attackerOrientation * attackVector;
           if (attackLength > fCombatAttackMovingAttackDistance_uValue_str) {
-            float time = attackLength / attackTime;
+            float time = attackLength / fattackTime;
             float minDistance = attackLength - fMinAttackDistance;
             if (!(minDistance > 0.0f))
               minDistance = 0.0f;
             if (knocked)
               minDistance = 0.0f;
             else if (charge)
-              minDistance = fCombatChargeAttackMinDistance_uValue_str + weaponReach;
+              minDistance = fCombatChargeAttackMinDistance_uValue_str + factorExtents;
             else if (minDistance > fCombatAttackAllowedOverrunDistance_uValue_str * 2.0f)
               minDistance -= fCombatAttackAllowedOverrunDistance_uValue_str;
             else
@@ -515,24 +515,24 @@ bool CombatBehaviorContextMelee::CheckAttack(Actor &arAttacker, Actor &arTarget,
           }
         }
       }
-      float targetTime;
+      float fanticipateTime;
       if (charge && attackLength > 0.0f)
-        targetTime = (anticipatedAttackerLocation - arAttacker.location).Length() * attackTime / attackLength;
+        fanticipateTime = (anticipatedAttackerLocation - arAttacker.location).Length() * fattackTime / attackLength;
       else
-        targetTime = attackTime;
+        fanticipateTime = fattackTime;
       if (&arTarget == TESObjectREFR_pPlayerRefr && !CombatUtilities_IsActorMovingAway(&arTarget, &arAttacker))
-        targetTime *= fCombatAttackPlayerAnticipateMult_uValue_str;
-      CombatUtilities_CalculateAnticipatedLocation(&arTarget, targetTime, anticipatedTargetLocation);
-      float distanceSq = CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(&arAttacker, anticipatedAttackerLocation, &arTarget, anticipatedTargetLocation);
-      bool moved = (anticipatedAttackerLocation - arAttacker.location).SqrLength() > fCombatAttackMovingAttackDistance_uValue_str * fCombatAttackMovingAttackDistance_uValue_str;
-      float reach = (moved ? 0.9f : 1.0f) * fReach + weaponReach;
-      if (distanceSq > reach * reach) {
+        fanticipateTime *= fCombatAttackPlayerAnticipateMult_uValue_str;
+      CombatUtilities_CalculateAnticipatedLocation(&arTarget, fanticipateTime, anticipatedTargetLocation);
+      float fdistanceSquared = CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(&arAttacker, anticipatedAttackerLocation, &arTarget, anticipatedTargetLocation);
+      bool bmovingAttack = (anticipatedAttackerLocation - arAttacker.location).SqrLength() > fCombatAttackMovingAttackDistance_uValue_str * fCombatAttackMovingAttackDistance_uValue_str;
+      float reach = (bmovingAttack ? 0.9f : 1.0f) * fReach + factorExtents;
+      if (fdistanceSquared > reach * reach) {
         result = 11;
       } else {
-        bool hasAngle = arAttackData.pAttackData->fStrikeAngle != 0.0f;
-        if ((moved || hasAngle) &&
+        bool bdirectionalAttack = arAttackData.pAttackData->fStrikeAngle != 0.0f;
+        if ((bmovingAttack || bdirectionalAttack) &&
             !CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3(&arAttacker, &arTarget, anticipatedAttackerLocation, anticipatedAttackerRotation, anticipatedTargetLocation,
-                           arAttackData.pAttackData, hasAngle ? fCombatAttackDirectionalStrikeAngleMult_uValue_str : fCombatAttackMovingStrikeAngleMult_uValue_str, 0, false)) {
+                           arAttackData.pAttackData, bdirectionalAttack ? fCombatAttackDirectionalStrikeAngleMult_uValue_str : fCombatAttackMovingStrikeAngleMult_uValue_str, 0, false)) {
           result = 12;
         } else {
           NiPoint3 attackerLOSLocation(anticipatedAttackerLocation + CombatUtilities_GetTargetAttackOffset(&arAttacker, ACTOR_LOS_LOCATION_TORSO));

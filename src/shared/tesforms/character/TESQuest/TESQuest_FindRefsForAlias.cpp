@@ -1632,7 +1632,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                 while (!state.bCheckedLoaded || !state.bCheckedAttached)
                 {
                     bool bfoundtimedout = false;
-                    TESObjectCELL* pfirstcell = 0;
+                    TESObjectCELL* pstartcell = 0;
                     TESWorldSpace* pfirstworld = 0;
                     unsigned int uistartkey = 0x7fff7fff;
                     if (state.ConditionChecker.uiTimeOutID)
@@ -1643,7 +1643,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         {
                             bfoundtimedout = true;
                             state.ConditionChecker.bContinued = false;
-                            pfirstcell = sptimeoutref->pParentCell;
+                            pstartcell = sptimeoutref->pParentCell;
                             pfirstworld = sptimeoutref->GetWorldSpace();
                             if (pfirstworld && TESWorldSpace::IsFixedRef(sptimeoutref))
                                 uistartkey = TESWorldSpace::GetKeyForWorldCoord(sptimeoutref->GetLocation());
@@ -1656,14 +1656,14 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     if (!state.bCheckedAttached)
                     {
                         if (!apAlias->QActorsOnly())
-                            tes->ForEachLoadedReference(state.ConditionChecker, pfirstcell);
+                            tes->ForEachLoadedReference(state.ConditionChecker, pstartcell);
                         else
                             BSTSingletonSDMBase_pinstanceS_ProcessLists->pLoadedActorsA->BSTArray_ForEach_Actor_CheckRefAgainstConditionsFunc(state.ConditionChecker);
                     }
                     else if (!apAlias->QLoadedOnly())
                     {
                         if (!apAlias->QActorsOnly())
-                            ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(state.ConditionChecker, pfirstcell, pfirstworld, uistartkey);
+                            ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(state.ConditionChecker, pstartcell, pfirstworld, uistartkey);
                         else
                             BSTSingletonSDMBase_pinstanceS_ProcessLists->ForAllActors(state.ConditionChecker);
                     }
@@ -1716,8 +1716,8 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     {
                         if (apAlias->QClosestAliasID() != BGSRefAlias::NO_ALIAS)
                         {
-                            ObjectRefHandle hclosealias(DoGetAliasedRef(apAlias->QClosestAliasID()));
-                            ObjectRefHandleManager::GetSmartPointer(hclosealias, spcloseref);
+                            ObjectRefHandle hcloseto(DoGetAliasedRef(apAlias->QClosestAliasID()));
+                            ObjectRefHandleManager::GetSmartPointer(hcloseto, spcloseref);
                         }
                     }
                     else

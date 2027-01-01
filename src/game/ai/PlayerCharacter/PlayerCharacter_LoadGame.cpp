@@ -1222,8 +1222,8 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         }
     }
 
-    unsigned int uiquests = apLoadGameBuffer->LoadVariableSizedValue();
-    for (unsigned int i = 0; i < uiquests; ++i) {
+    unsigned int isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (unsigned int i = 0; i < isaveGameCount; ++i) {
         unsigned short sstageIndex = 0;
         unsigned char cstageitemIndex = 0;
         TESQuest* pQuest = LoadFormPointer<TESQuest>(apLoadGameBuffer);

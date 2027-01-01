@@ -1195,20 +1195,20 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
 
                 // Q14: the pointer locals below are register values (the debug info lists only the stack locals)
                 const hkaSkeleton* pRagdollSkeleton = CharacterInstance.m_ragdollInterface.val() ? CharacterInstance.m_ragdollInterface.val()->getSkeleton() : 0;
-                hkbCharacterSetup* pSetup = CharacterInstance.m_setup.val();
+                hkbCharacterSetup* punlockedSetup = CharacterInstance.m_setup.val();
                 hkaSkeleton* pAnimationSkeleton = 0;
-                hkaSkeleton* pNewRagdollSkeleton = 0;
+                hkaSkeleton* plockedAnimSkel = 0;
                 hkbCharacterSetup* pNewSetup = 0;
-                if (pSetup && pRagdollSkeleton)
+                if (punlockedSetup && pRagdollSkeleton)
                 {
-                    bool bCloneSkeletons = false;
-                    for (int iBone = 1; iBone < pRagdollSkeleton->m_bones.getSize() && !bCloneSkeletons; ++iBone)
-                        bCloneSkeletons = !pRagdollSkeleton->m_bones[iBone].lockTranslation;
-                    if (bCloneSkeletons)
+                    bool bunlockedRagdollBones = false;
+                    for (int iBone = 1; iBone < pRagdollSkeleton->m_bones.getSize() && !bunlockedRagdollBones; ++iBone)
+                        bunlockedRagdollBones = !pRagdollSkeleton->m_bones[iBone].lockTranslation;
+                    if (bunlockedRagdollBones)
                     {
                         pNewSetup = new hkbCharacterSetup();
-                        pNewSetup->setCharacterPropertyIdMap(const_cast<hkbSymbolIdMap*>(pSetup->getCharacterPropertyIdMap()));
-                        pNewSetup->setData(pSetup->m_data.val());
+                        pNewSetup->setCharacterPropertyIdMap(const_cast<hkbSymbolIdMap*>(punlockedSetup->getCharacterPropertyIdMap()));
+                        pNewSetup->setData(punlockedSetup->m_data.val());
                         pAnimationSkeleton = new hkaSkeleton(*pRagdollSkeleton);
                         const int iAnimationBoneCount = pAnimationSkeleton->m_bones.getSize(); // Q14: the bone count read once for the loop
                         for (int iBone = 0; iBone < iAnimationBoneCount; ++iBone)
@@ -1216,39 +1216,39 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                             if (pAnimationSkeleton->m_parentIndices[iBone] >= 0)
                                 pAnimationSkeleton->m_bones[iBone].lockTranslation = true;
                         }
-                        const hkaSkeleton* pSetupAnimationSkeleton = pSetup->m_animationSkeleton.val(); // Q14: read before the allocation
-                        pNewRagdollSkeleton = new hkaSkeleton(*pSetupAnimationSkeleton);
-                        const int iRagdollBoneCount = pNewRagdollSkeleton->m_bones.getSize(); // Q14: the bone count read once for the loop
+                        const hkaSkeleton* pSetupAnimationSkeleton = punlockedSetup->m_animationSkeleton.val(); // Q14: read before the allocation
+                        plockedAnimSkel = new hkaSkeleton(*pSetupAnimationSkeleton);
+                        const int iRagdollBoneCount = plockedAnimSkel->m_bones.getSize(); // Q14: the bone count read once for the loop
                         for (int iBone = 0; iBone < iRagdollBoneCount; ++iBone)
                         {
-                            if (pNewRagdollSkeleton->m_parentIndices[iBone] >= 0)
-                                pNewRagdollSkeleton->m_bones[iBone].lockTranslation = true;
+                            if (plockedAnimSkel->m_parentIndices[iBone] >= 0)
+                                plockedAnimSkel->m_bones[iBone].lockTranslation = true;
                         }
-                        if (pSetup->m_ragdollToAnimationSkeletonMapper.val())
+                        if (punlockedSetup->m_ragdollToAnimationSkeletonMapper.val())
                         {
                             hkLocalArray<short> boneChainA(8);
-                            FindRootRagdollBoneChain(*pSetup->m_ragdollToAnimationSkeletonMapper.val(), boneChainA);
+                            FindRootRagdollBoneChain(*punlockedSetup->m_ragdollToAnimationSkeletonMapper.val(), boneChainA);
                             for (int iBone = 0; iBone < boneChainA.getSize(); ++iBone)
-                                pNewRagdollSkeleton->m_bones[boneChainA[iBone]].lockTranslation = false;
+                                plockedAnimSkel->m_bones[boneChainA[iBone]].lockTranslation = false;
                         }
-                        pNewSetup->m_animationSkeleton.setAndDontIncrementRefCount(pNewRagdollSkeleton);
-                        if (pSetup->m_ragdollToAnimationSkeletonMapper.val())
+                        pNewSetup->m_animationSkeleton.setAndDontIncrementRefCount(plockedAnimSkel);
+                        if (punlockedSetup->m_ragdollToAnimationSkeletonMapper.val())
                         {
-                            hkaSkeletonMapper* pMapper = new hkaSkeletonMapper(pSetup->m_ragdollToAnimationSkeletonMapper.val()->mapping);
-                            pMapper->mapping.skeletonA = pAnimationSkeleton;
-                            pMapper->mapping.skeletonB = pNewRagdollSkeleton;
-                            pNewSetup->m_ragdollToAnimationSkeletonMapper.setAndDontIncrementRefCount(pMapper);
+                            hkaSkeletonMapper* plockedRagdollToAnimationSkeletonMapper = new hkaSkeletonMapper(punlockedSetup->m_ragdollToAnimationSkeletonMapper.val()->mapping);
+                            plockedRagdollToAnimationSkeletonMapper->mapping.skeletonA = pAnimationSkeleton;
+                            plockedRagdollToAnimationSkeletonMapper->mapping.skeletonB = plockedAnimSkel;
+                            pNewSetup->m_ragdollToAnimationSkeletonMapper.setAndDontIncrementRefCount(plockedRagdollToAnimationSkeletonMapper);
                         }
-                        if (pSetup->m_animationToRagdollSkeletonMapper.val())
+                        if (punlockedSetup->m_animationToRagdollSkeletonMapper.val())
                         {
-                            hkaSkeletonMapper* pMapper = new hkaSkeletonMapper(pSetup->m_animationToRagdollSkeletonMapper.val()->mapping);
-                            pMapper->mapping.skeletonA = pNewRagdollSkeleton;
-                            pMapper->mapping.skeletonB = pAnimationSkeleton;
-                            pNewSetup->m_animationToRagdollSkeletonMapper.setAndDontIncrementRefCount(pMapper);
+                            hkaSkeletonMapper* plockedAnimationToRagdollSkeletonMapper = new hkaSkeletonMapper(punlockedSetup->m_animationToRagdollSkeletonMapper.val()->mapping);
+                            plockedAnimationToRagdollSkeletonMapper->mapping.skeletonA = plockedAnimSkel;
+                            plockedAnimationToRagdollSkeletonMapper->mapping.skeletonB = pAnimationSkeleton;
+                            pNewSetup->m_animationToRagdollSkeletonMapper.setAndDontIncrementRefCount(plockedAnimationToRagdollSkeletonMapper);
                         }
                         initData.pSpLockedSetup->setAndDontIncrementRefCount(pNewSetup);
-                        initData.pSpUnlockedSetup->setAndDontIncrementRefCount(pSetup);
-                        pSetup->addReference();
+                        initData.pSpUnlockedSetup->setAndDontIncrementRefCount(punlockedSetup);
+                        punlockedSetup->addReference();
                         pAnimationSkeleton->removeReference();
                     }
                 }

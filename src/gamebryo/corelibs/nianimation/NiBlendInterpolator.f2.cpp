@@ -203,9 +203,9 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2()
 	}
 
 	float fInv;
-	float fReal1 = pkItem1->m_fEaseSpinner * pkItem1->m_fWeight;
-	float fReal2 = pkItem2->m_fEaseSpinner * pkItem2->m_fWeight;
-	if (fReal1 == 0.0f && fReal2 == 0.0f) {
+	float fRealWeight1 = pkItem1->m_fEaseSpinner * pkItem1->m_fWeight;
+	float fRealWeight2 = pkItem2->m_fEaseSpinner * pkItem2->m_fWeight;
+	if (fRealWeight1 == 0.0f && fRealWeight2 == 0.0f) {
 		pkItem1->m_fNormalizedWeight = 0.0f;
 		pkItem2->m_fNormalizedWeight = 0.0f;
 		return;
@@ -217,25 +217,25 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2()
 			pkItem2->m_fNormalizedWeight = 0.0f;
 			return;
 		}
-		float fOneMinus = 1.0f - pkItem1->m_fEaseSpinner;
-		fInv = 1.0f / (fOneMinus * fReal2 + pkItem1->m_fEaseSpinner * fReal1);
-		pkItem1->m_fNormalizedWeight = fReal1 * pkItem1->m_fEaseSpinner * fInv;
-		pkItem2->m_fNormalizedWeight = fOneMinus * fReal2 * fInv;
+		float fOneMinusEaseSpinner = 1.0f - pkItem1->m_fEaseSpinner;
+		fInv = 1.0f / (fOneMinusEaseSpinner * fRealWeight2 + pkItem1->m_fEaseSpinner * fRealWeight1);
+		pkItem1->m_fNormalizedWeight = fRealWeight1 * pkItem1->m_fEaseSpinner * fInv;
+		pkItem2->m_fNormalizedWeight = fOneMinusEaseSpinner * fRealWeight2 * fInv;
 	} else if (pkItem1->m_cPriority < pkItem2->m_cPriority) {
 		if (pkItem2->m_fEaseSpinner == 1.0f) {
 			pkItem1->m_fNormalizedWeight = 0.0f;
 			pkItem2->m_fNormalizedWeight = 1.0f;
 			return;
 		}
-		float fTerm1 = (1.0f - pkItem2->m_fEaseSpinner) * fReal1;
-		float fSum = pkItem2->m_fEaseSpinner * fReal2 + fTerm1;
+		float fTerm1 = (1.0f - pkItem2->m_fEaseSpinner) * fRealWeight1;
+		float fSum = pkItem2->m_fEaseSpinner * fRealWeight2 + fTerm1;
 		fInv = 1.0f / fSum;
 		pkItem1->m_fNormalizedWeight = fTerm1 * fInv;
-		pkItem2->m_fNormalizedWeight = fReal2 * pkItem2->m_fEaseSpinner * fInv;
+		pkItem2->m_fNormalizedWeight = fRealWeight2 * pkItem2->m_fEaseSpinner * fInv;
 	} else {
-		fInv = 1.0f / (fReal1 + fReal2);
-		pkItem1->m_fNormalizedWeight = fReal1 * fInv;
-		pkItem2->m_fNormalizedWeight = fReal2 * fInv;
+		fInv = 1.0f / (fRealWeight1 + fRealWeight2);
+		pkItem1->m_fNormalizedWeight = fRealWeight1 * fInv;
+		pkItem2->m_fNormalizedWeight = fRealWeight2 * fInv;
 	}
 
 	if (m_uFlags & 2) {

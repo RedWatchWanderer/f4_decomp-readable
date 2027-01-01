@@ -131,11 +131,11 @@ BSEventNotifyControl HandlePlayerPerspectiveSwitchForEyeTracking::ProcessEvent(
     ResetEyes(process, pPlayer_2);
     NiPointer<NiAVObject> spCamera(Main_spWorldRoot->camera);
     NiPointer<NiAVObject> sp3rdPersonEye;
-    BGSHeadPart *eyes = TESNPC_GetHeadPart_2(Actor_GetNPC(pPlayer_2), 2);
-    if (eyes)
+    BGSHeadPart *pheadpart = TESNPC_GetHeadPart_2(Actor_GetNPC(pPlayer_2), 2);
+    if (pheadpart)
       sp3rdPersonEye =
           BSUtilities_GetObjectByName(ReferenceMethods::Get3D(pPlayer_2, false),
-                        eyes->cFormEditorID, true, true);
+                        pheadpart->cFormEditorID, true, true);
     if (!arEvent.perspective) {
       EyeTrackingService_ChangePlayersEye(spCamera, sp3rdPersonEye);
       ObjectRefHandle handle = pPlayer_2->hDialogueItemTarget;

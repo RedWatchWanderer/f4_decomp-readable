@@ -268,25 +268,25 @@ struct InteractionCombatDataCollectFunctor {
 
 bool InteractionUtils_CollectCombatData_IKeywordFormBase(TESRace* arRace, uint32_t aeSex, void* apActor, void* arWeaponA, BSScrapArray<OutEntry>* arCombatData)
 {
-    bool result = false;
+    bool breturnVal = false;
     BSScrapArray<void*> subGraphIDA(0x10);
     BSScrapArray<BGSBehaviorRootData> rootDataA(0x10);
 
     CollectQualifyingSubgraphsForRaceHelper(arRace->iFormID, BGSAnimationSubGraphDataSingleton::SGR_WEAPON, 0, apActor, arWeaponA, &subGraphIDA);
     if (CreateIdleRootArray(arRace, aeSex, &subGraphIDA, &rootDataA)) {
         arCombatData->Reserve(arCombatData->size + 0x20);
-        for (uint32_t i = 0; i < rootDataA.size; ++i) {
-            BGSBehaviorRootData& entry = static_cast<BGSBehaviorRootData*>(rootDataA.pBuffer)[i];
+        for (uint32_t ui = 0; ui < rootDataA.size; ++ui) {
+            BGSBehaviorRootData& entry = static_cast<BGSBehaviorRootData*>(rootDataA.pBuffer)[ui];
             InteractionCombatDataCollectFunctor collectFunctor;
             collectFunctor.Identifier = entry.Identifier;
             collectFunctor.rCombatData = arCombatData;
             collectFunctor.bSuccess = false;
             AnimationEventLookupSingleton_ForEachImportantEventData(&entry.BehaviorRootFilename, &collectFunctor);
-            result = collectFunctor.bSuccess || result;
+            breturnVal = collectFunctor.bSuccess || breturnVal;
             IAnimationEventDataForEachFunctor_dtor(&collectFunctor);
         }
     }
-    return result;
+    return breturnVal;
 }
 }   // namespace ns_InteractionUtils_CollectCombatData_IKeywordFormBase
 
@@ -1062,17 +1062,17 @@ namespace
                                        BSScrapArray<InteractionData>& arEntryDataA)
     {
         bool bResult = false;
-        for (uint32_t i = 0; i < arIdleA.size; ++i)
+        for (uint32_t uiidle = 0; uiidle < arIdleA.size; ++uiidle)
         {
             BSFixedString clipGeneratorName;
             BSFixedString_ctor(&clipGeneratorName);
-            const TESIdleForm* pIdleForm = arIdleA[i].pIdleForm;
-            if (AnimationEventLookupSingleton_GetClipGeneratorForEvent(&arIdleA[i].eventName, &pIdleForm->animationEventName, &clipGeneratorName))
+            const TESIdleForm* pIdleForm = arIdleA[uiidle].pIdleForm;
+            if (AnimationEventLookupSingleton_GetClipGeneratorForEvent(&arIdleA[uiidle].eventName, &pIdleForm->animationEventName, &clipGeneratorName))
             {
-                uint32_t uiIndex = BSTArray_Add_InteractionData(&arEntryDataA, arIdleA[i].pIdleForm, &arIdleA[i].animationName,
-                                                 &arIdleA[i].subgraphIdentifier);
+                uint32_t uiIndex = BSTArray_Add_InteractionData(&arEntryDataA, arIdleA[uiidle].pIdleForm, &arIdleA[uiidle].animationName,
+                                                 &arIdleA[uiidle].subgraphIdentifier);
 
-                const char* pAnimName = BSFixedString_QString(&arIdleA[i].animationName);
+                const char* pAnimName = BSFixedString_QString(&arIdleA[uiidle].animationName);
                 BSStaticStringT_260 animName;
                 animName.Set(pAnimName, 0);
 
@@ -1080,7 +1080,7 @@ namespace
                 FilePathUtilities_SplitExt(animName.QString(), &animName, &temp);
 
                 BSFixedString animClipName;
-                bool bFailed = !AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(&arIdleA[i].subgraphIdentifier, &clipGeneratorName,
+                bool bFailed = !AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(&arIdleA[uiidle].subgraphIdentifier, &clipGeneratorName,
                                               BSFixedString_ctor_char(&animClipName, animName.QString()),
                                               &arEntryDataA[uiIndex]);
                 BSFixedString_dtor(&animClipName);
@@ -1804,11 +1804,11 @@ uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectREFR(BSTAr
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(
         reinterpret_cast<BSScrapArrayAllocator*>(array));
-    uint32_t index = array->base.AddUninitialized(functor, array->uiAllocSize, sizeof(const void*));
-    if (index != 0xffffffff) {
-        new (array->pBuffer + index) const void*(aP0 ? &aP0->sub : 0);
+    uint32_t iindex = array->base.AddUninitialized(functor, array->uiAllocSize, sizeof(const void*));
+    if (iindex != 0xffffffff) {
+        new (array->pBuffer + iindex) const void*(aP0 ? &aP0->sub : 0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectREFR
 
@@ -2078,17 +2078,17 @@ void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(I
 void BSTArray_ConstructItems_CollectQualifyingSubgraphsHelperData(BSTArray* owner, uint32_t aiStartIndex, uint32_t aiCount, void** aP0, void* aP1, uint32_t aP2)
 {
     uint64_t wideIndex = aiStartIndex;
-    Item* item = &owner->pBuffer[wideIndex];
+    Item* ploc = &owner->pBuffer[wideIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (item != 0)
+        if (ploc != 0)
         {
-            BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(item, aP1);
+            BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(ploc, aP1);
             void* pointer = *aP0;
-            item->boundValue = aP2;
-            item->boundPointer = pointer;
+            ploc->boundValue = aP2;
+            ploc->boundPointer = pointer;
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_CollectQualifyingSubgraphsHelperData
@@ -2113,12 +2113,12 @@ struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator
 
 void BSTArray_ConstructItems_BGSInteractionUtils(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, void* aP2, uint8_t aP3)
 {
-    Item* item = &owner->pBuffer[aiStartIndex];
+    Item* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (item != 0)
-            BGSBehaviorRootData_ctor_BSFixedString(item, aP0, aP1, aP2, aP3);
-        ++item;
+        if (ploc != 0)
+            BGSBehaviorRootData_ctor_BSFixedString(ploc, aP0, aP1, aP2, aP3);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInteractionUtils
@@ -2143,12 +2143,12 @@ struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator
 
 void BSTArray_ConstructItems_BGSInteractionUtils_2(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, void* aP2, uint8_t aP3)
 {
-    Item* item = &owner->pBuffer[aiStartIndex];
+    Item* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (item != 0)
-            BGSBehaviorRootData_ctor_BSFixedString(item, aP0, aP1, aP2, aP3);
-        ++item;
+        if (ploc != 0)
+            BGSBehaviorRootData_ctor_BSFixedString(ploc, aP0, aP1, aP2, aP3);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInteractionUtils_2
@@ -2185,9 +2185,9 @@ void BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::ConstructItems<
     unsigned aiStartIndex, unsigned aiCount, const BSFixedString& aP0,
     const BSFixedString& aP1, SubgraphIdentifier aP2, const bool aP3)
 {
-    BGSBehaviorRootData* next = static_cast<BGSBehaviorRootData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BGSBehaviorRootData(aP0, aP1, aP2, aP3);
+    BGSBehaviorRootData* ploc = static_cast<BGSBehaviorRootData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BGSBehaviorRootData(aP0, aP1, aP2, aP3);
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInteractionUtils_3
 
@@ -2253,11 +2253,11 @@ void BSTArray_ConstructItems_InteractionUtils(BSTArray_InteractionUtils_Interact
                    RecordContext* aP0, const BSFixedString& aP1, RecordValue* const& aP2)
 {
 
-    InteractionUtils_InteractionData* record = records->pBuffer + aiStartIndex;
-    for (uint32_t index = 0; index < aiCount; ++index, ++record)
+    InteractionUtils_InteractionData* ploc = records->pBuffer + aiStartIndex;
+    for (uint32_t index = 0; index < aiCount; ++index, ++ploc)
     {
-        if (record)
-            record->Initialize(aP0, aP1, aP2);
+        if (ploc)
+            ploc->Initialize(aP0, aP1, aP2);
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_InteractionData
@@ -2365,9 +2365,9 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
         }
     }
     uint32_t i = 0;
-    uint32_t count = arDestArray.base.size;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : *this) {
-        if (i < count) {
+        if (i < originalSize) {
             arDestArray.Data()[i++] = item;
         } else {
             arDestArray.Push(item);
@@ -2419,10 +2419,10 @@ uint32_t Find_CollectQualifyingSubgraphsHelperData(SearchCollection* arArray, vo
 
 // @f4 0x14019f110  bscore/bstarrayalg.h:197
 int32_t Find_SubgraphIdentifier(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -2510,16 +2510,16 @@ struct SegmentedPointerArray {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
         if (*current == *value)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->items + 32) {
             block = block->next;
             if (block)
@@ -2579,17 +2579,17 @@ void TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor(int64_t self,uin
 {
   char markerEnabled;
   uint32_t markersArray_pBuffer = 1;
-  uint32_t index = 0;
+  uint32_t i = 0;
 
   do {
-    if (index >= ((fields::TESFurniture *)self)->MarkersArray_iSize) {
+    if (i >= ((fields::TESFurniture *)self)->MarkersArray_iSize) {
       return;
     }
-    markerEnabled = TESFurniture_GetMarkerEnabled((uint64_t)(self), (uint32_t)(index));
+    markerEnabled = TESFurniture_GetMarkerEnabled((uint64_t)(self), (uint32_t)(i));
     if (markerEnabled != '\0') {
-      markersArray_pBuffer = CollectMarkerDataFunctor_operator_call((uint64_t)(arFunc), (uint32_t)(index), (uint64_t)((uint64_t)index * 0x20 + *(int64_t *)&((fields::TESFurniture *)self)->MarkersArray_pBuffer));
+      markersArray_pBuffer = CollectMarkerDataFunctor_operator_call((uint64_t)(arFunc), (uint32_t)(i), (uint64_t)((uint64_t)i * 0x20 + *(int64_t *)&((fields::TESFurniture *)self)->MarkersArray_pBuffer));
     }
-    index = index + 1;
+    i = i + 1;
   } while (markersArray_pBuffer == 1);
   return;
 }
@@ -4434,12 +4434,12 @@ uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_BGSInteractionUtils
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_BGSInteractionUtils
 
@@ -4454,14 +4454,14 @@ struct ScrapArray {
 uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils
 
@@ -4553,14 +4553,14 @@ struct ScrapArray {
 uint32_t BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_Add
 
@@ -5181,17 +5181,17 @@ struct CollectQualifyingSubgraphsFunctor {
 
 extern "C" void CollectQualifyingSubgraphsFunctor_CollateData(CollectQualifyingSubgraphsFunctor* self)
 {
-    uint32_t i = 0;
+    uint32_t ui = 0;
     if (self->CollectedData_iSize > 0) {
         do {
             void* base = self->CollectedData_pBuffer;
             void* items = self->rSubGraphA;
-            uint64_t offset = static_cast<uint64_t>(i) * 3;
+            uint64_t offset = static_cast<uint64_t>(ui) * 3;
             offset <<= 4;
             void* item = static_cast<uint8_t*>(base) + 0x20 + offset;
             AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(items, item);
-            ++i;
-        } while (i < self->CollectedData_iSize);
+            ++ui;
+        } while (ui < self->CollectedData_iSize);
     }
 }
 }   // namespace ns_CollectQualifyingSubgraphsFunctor_CollateData
@@ -5231,13 +5231,13 @@ struct BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator {
 
 void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator::BSTArray_ConstructDefaultItems_InteractionUtils(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    InteractionUtils_MarkerData* e = pBuffer + aiStartIndex;
+    InteractionUtils_MarkerData* ploc = pBuffer + aiStartIndex;
     if (aiCount) {
         size_t n = aiCount;
         do {
-            if (e)
-                InitSlot(&e->slot);
-            ++e;
+            if (ploc)
+                InitSlot(&ploc->slot);
+            ++ploc;
             --n;
         } while (n);
     }
@@ -5648,11 +5648,11 @@ template<>
 void BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator>::RemoveFast(unsigned aiIndex, unsigned aiHowMany)
 {
     unsigned remaining = size - aiIndex - aiHowMany;
-    unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     CollectQualifyingSubgraphsHelperData* first = static_cast<CollectQualifyingSubgraphsHelperData*>(data) + aiIndex;
     for (unsigned i = 0; i < aiHowMany; ++i, ++first)
         first->~CollectQualifyingSubgraphsHelperData();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(CollectQualifyingSubgraphsHelperData));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(CollectQualifyingSubgraphsHelperData));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_CollectQualifyingSubgraphsHelperData
@@ -5798,24 +5798,24 @@ struct TESIdleFormPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool TESIdleFormPtrArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(TESIdleForm*));
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(TESIdleForm*));
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(TESIdleForm*));
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(TESIdleForm*));
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_SetSize
 

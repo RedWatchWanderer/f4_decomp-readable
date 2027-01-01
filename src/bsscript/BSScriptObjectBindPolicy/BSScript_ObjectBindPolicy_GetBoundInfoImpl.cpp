@@ -704,9 +704,9 @@ namespace BSScript
             BSTHashMap<MergedScriptTraits> kmergedScripts(attachedChildScripts.QSize() + attachedParentScripts.QSize());
             BSTHashMap<ChildScriptTraits> kchildScripts(attachedChildScripts.QSize());
 
-            for (unsigned int i = 0; i < attachedChildScripts.QSize(); ++i)
+            for (unsigned int uicurScript = 0; uicurScript < attachedChildScripts.QSize(); ++uicurScript)
             {
-                BoundScriptPtr pcurScript = attachedChildScripts[i];
+                BoundScriptPtr pcurScript = attachedChildScripts[uicurScript];
                 kchildScripts.SetAt(pcurScript->QType(), pcurScript);
                 kmergedScripts.SetAt(pcurScript->QType(), MergedBoundScript(pcurScript, BoundScriptPtr()));
             }

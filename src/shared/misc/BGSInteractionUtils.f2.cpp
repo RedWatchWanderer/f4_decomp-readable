@@ -113,34 +113,34 @@ bool InteractionUtils_GetNearestUnobstructedFurnitureExitPosition(TESObjectREFR 
                    bool abForPlayer, TESObjectREFR *arInteractionRef, int aiOccupiedFurnitureMarkerIndex,
                    NiPoint3 &arPositionOUT) throw() {
   NiPoint3 exitTranslation;
-  bool found = false;
+  bool bsuccess = false;
   ScrapArray<MarkerGroup> markerDataA;
   float best = FLT_MAX;
-  NiPoint3 origin = arInteractingRef->position;
-  bool any = aiOccupiedFurnitureMarkerIndex == -1;
+  NiPoint3 refloc = arInteractingRef->position;
+  bool all = aiOccupiedFurnitureMarkerIndex == -1;
   if (InteractionUtils_GetAllAvailableExitPoints(arInteractingRef, arInteractingRace, aInteractingSex, abForPlayer, false, arInteractionRef,
                     markerDataA)) {
     for (const MarkerGroup &group : markerDataA) {
-      if (!any && group.index != static_cast<unsigned>(aiOccupiedFurnitureMarkerIndex))
+      if (!all && group.index != static_cast<unsigned>(aiOccupiedFurnitureMarkerIndex))
         continue;
       for (const MarkerPoint &marker : group.points) {
-        float distance = (origin - marker.position).squaredLength();
+        float distance = (refloc - marker.position).squaredLength();
         if (distance < best) {
           arPositionOUT = marker.position;
           best = distance;
-          found = true;
+          bsuccess = true;
         }
       }
     }
   }
-  if (!found &&
+  if (!bsuccess &&
       InteractionUtils_GetFurnitureExitTranslation(arInteractingRef, arInteractingRace, aInteractingSex, abForPlayer, arInteractionRef, exitTranslation)) {
     exitTranslation *= arInteractingRef->GetScale();
     NiMatrix3 myrotation;
     arInteractingRef->GetOrientation(myrotation);
     exitTranslation = myrotation.apply(exitTranslation);
     arPositionOUT = exitTranslation + arInteractingRef->position;
-    found = true;
+    bsuccess = true;
   }
-  return found;
+  return bsuccess;
 }

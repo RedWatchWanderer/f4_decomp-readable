@@ -130,22 +130,22 @@ namespace BSPrecomputedNavmeshInfoPathUtils {
 
 bool ReversePath(const BSScrapNavmeshInfoPath& arPath, BSScrapNavmeshInfoPath& arOutReversePath)
 {
-    bool bresult = true;
+    bool bret = true;
     arOutReversePath.Clear();
     arOutReversePath.kInfos.SetAllocSize(arPath.kInfos.size);
     for (uint32_t i = arPath.kInfos.size - 1; i != (uint32_t)-1; --i)
         arOutReversePath.kInfos.push_back(arPath.kInfos[i]);
     arOutReversePath.kDoors.SetAllocSize(arPath.kDoors.size);
-    for (uint32_t i = arPath.kDoors.size - 1; i != (uint32_t)-1 && bresult; --i) {
+    for (uint32_t i = arPath.kDoors.size - 1; i != (uint32_t)-1 && bret; --i) {
         BSTSmartPointer<BSPathingDoor> spdoor(arPath.kDoors[i]);
         BSTSmartPointer<BSPathingDoor> spotherDoor;
         if (spdoor) {
             spdoor->GetOtherDoor(spotherDoor);
-            bresult = spotherDoor != 0;
+            bret = spotherDoor != 0;
         }
         arOutReversePath.kDoors.push_back(spotherDoor);
     }
-    return bresult;
+    return bret;
 }
 
 }

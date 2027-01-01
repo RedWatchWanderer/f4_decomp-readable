@@ -286,8 +286,8 @@ static __forceinline void WaitForDialogue(Actor *apTarget) {
 
 // src: PC_PDB_2019 0x1406ca460
 void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arContext) {
-    Actor *pActor = arContext.pData->rProcessingActor;
-    if (!pActor->pCurrentProcess)
+    Actor *ractor = arContext.pData->rProcessingActor;
+    if (!ractor->pCurrentProcess)
         return;
     if (pDialogueExecState) {
         BGSProcessContext activateContext(arContext.pData, pDialogueExecState);
@@ -300,26 +300,26 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActorToSpeakTo, sptargetActor);
     if (sptargetActor) {
         if (IsDead(sptargetActor)) {
-            StopInteractingQuick(pActor);
+            StopInteractingQuick(ractor);
             BGSProcessContext_SetNodeFailed(&arContext);
         } else if (sptargetActor == TESObjectREFR_pPlayerRefr) {
             PathingSolutionPtr spcurrentRequest;
-            Actor_GetCurrentPathingRequest(pActor, spcurrentRequest);
+            Actor_GetCurrentPathingRequest(ractor, spcurrentRequest);
             bool bArrived =
                 !spPathRequest.ptr ||
-                (static_cast<void *>(spPathRequest.ptr) == spcurrentRequest.ptr && Actor_IsPathingComplete(pActor));
+                (static_cast<void *>(spPathRequest.ptr) == spcurrentRequest.ptr && Actor_IsPathingComplete(ractor));
             bool bRepath;
-            if (!bArrived && !Actor_DidPathingFail(pActor)) {
+            if (!bArrived && !Actor_DidPathingFail(ractor)) {
                 NiPoint3 delta = NiPoint3_INFINITY_POINT3;
-                Actor_GetCurrentPathfindingGoal_NiPoint3(pActor, delta);
+                Actor_GetCurrentPathfindingGoal_NiPoint3(ractor, delta);
                 delta -= pWaitLocation->GetPosition();
                 bRepath = delta.Dot(delta) > 10000.0f;
             } else {
-                bRepath = pWaitLocation && !pWaitLocation->IsRefAt(pActor);
+                bRepath = pWaitLocation && !pWaitLocation->IsRefAt(ractor);
             }
             if (bRepath) {
-                if (Actor_IsInSittingSleepingState(pActor, false)) {
-                    StandUp(pActor);
+                if (Actor_IsInSittingSleepingState(ractor, false)) {
+                    StandUp(ractor);
                 } else {
                     MemoryContext context(0x4a);
                     void *pMemory = operator_new(0x140);
@@ -328,20 +328,20 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     GoalLocation targetLoc =
                         pPathing->MakePathingLocation(pWaitLocation->GetPosition(), pWaitLocation->GetParentCell(),
                                                 pWaitLocation->GetWorldSpace());
-                    Actor_BuildRequest_BSPathingLocation(pActor, sprequest, targetLoc, pWaitLocation->GetRadius(), 0, false);
+                    Actor_BuildRequest_BSPathingLocation(ractor, sprequest, targetLoc, pWaitLocation->GetRadius(), 0, false);
                     unsigned char &clientData = sprequest->Goal.Location.uiClientData;
                     clientData &= ~1u;
                     clientData |= 2;
                     BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(sprequest.ptr, sptargetActor->iFormID);
-                    Actor_SetPathfindingGoal_BSTSmartPointer(pActor, sprequest);
+                    Actor_SetPathfindingGoal_BSTSmartPointer(ractor, sprequest);
                 }
             } else if (bArrived) {
                 if (!pTargetTriggerLocation || pTargetTriggerLocation->IsRefAt(sptargetActor)) {
                     if (bHeadTrackTarget) {
                         if (Actor_ShouldRotateToTrack(sptargetActor) && GetKnockState(sptargetActor) == 0)
-                            Actor_RequestRotate_NiPoint3(sptargetActor, pActor->data.Location, 1.17549435e-38f);
-                        if (Actor_ShouldRotateToTrack(pActor) && GetKnockState(pActor) == 0)
-                            Actor_RequestRotate_NiPoint3(pActor, sptargetActor->data.Location, 1.17549435e-38f);
+                            Actor_RequestRotate_NiPoint3(sptargetActor, ractor->data.Location, 1.17549435e-38f);
+                        if (Actor_ShouldRotateToTrack(ractor) && GetKnockState(ractor) == 0)
+                            Actor_RequestRotate_NiPoint3(ractor, sptargetActor->data.Location, 1.17549435e-38f);
                     }
                     IProcedureTreeExecState *pState = 0;
                     Entry<ExecStateCreator> *it = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes);
@@ -350,14 +350,14 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     pDialogueExecState = static_cast<BGSProcedureDialogueExecState *>(pState);
                     if (pDialogueExecState) {
                         ActorHandle hSpeaker;
-                        pDialogueExecState->hInitiatingActor = *Actor_GetActorHandle(pActor, &hSpeaker);
+                        pDialogueExecState->hInitiatingActor = *Actor_GetActorHandle(ractor, &hSpeaker);
                         pDialogueExecState->hTargetActor = hActorToSpeakTo;
                         pDialogueExecState->TopicSelection = TopicSelection;
                     }
                 }
             }
         } else {
-            BGSScene *pScene = GetCurrentScene(pActor);
+            BGSScene *pScene = GetCurrentScene(ractor);
             if (pScene) {
                 if (!bScenePlaying) {
                     if (!pScene->TestFlag(5) || !sptargetActor->pCurrentProcess) {
@@ -365,36 +365,36 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     } else {
                         bSceneRequested = true;
                         pScene->uiFlags |= 4;
-                        float fDistance = fAIDialogueDistance_uValue_str;
-                        bool bFar;
-                        if (!Actor_IsPathingComplete(pActor) && !Actor_DidPathingFail(pActor)) {
+                        float fradius = fAIDialogueDistance_uValue_str;
+                        bool bpath;
+                        if (!Actor_IsPathingComplete(ractor) && !Actor_DidPathingFail(ractor)) {
                             NiPoint3 delta = NiPoint3_INFINITY_POINT3;
-                            Actor_GetCurrentPathfindingGoal_NiPoint3(pActor, delta);
+                            Actor_GetCurrentPathfindingGoal_NiPoint3(ractor, delta);
                             delta -= sptargetActor->data.Location;
-                            bFar = delta.Dot(delta) > 10000.0f;
+                            bpath = delta.Dot(delta) > 10000.0f;
                         } else {
-                            bFar = TESObjectREFR_GetDistanceSqFromReference(pActor, sptargetActor, false, false, true) >
-                                   fDistance * fDistance;
+                            bpath = TESObjectREFR_GetDistanceSqFromReference(ractor, sptargetActor, false, false, true) >
+                                   fradius * fradius;
                         }
-                        if (bFar) {
-                            if (Actor_IsInSittingSleepingState(pActor, false)) {
-                                StandUp(pActor);
+                        if (bpath) {
+                            if (Actor_IsInSittingSleepingState(ractor, false)) {
+                                StandUp(ractor);
                             } else if (BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter)) {
                                 MemoryContext context(0x4a);
                                 void *pMemory = operator_new(0x140);
                                 BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spPathRequest, pMemory ? PathingRequest_ctor(pMemory) : 0);
                                 GoalLocation targetLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(sptargetActor);
-                                Actor_BuildRequest_BSPathingLocation(pActor, spPathRequest, targetLoc, fDistance, 0, false);
+                                Actor_BuildRequest_BSPathingLocation(ractor, spPathRequest, targetLoc, fradius, 0, false);
                                 unsigned char &clientData = spPathRequest->Goal.Location.uiClientData;
                                 clientData &= ~1u;
                                 clientData |= 2;
                                 BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(spPathRequest.ptr, sptargetActor->iFormID);
-                                Actor_SetPathfindingGoal_BSTSmartPointer(pActor, spPathRequest);
+                                Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spPathRequest);
                             }
-                        } else if (!Actor_IsPathing(pActor)) {
-                            if (sptargetActor != pActor) {
-                                Actor_RequestRotate_NiPoint3(sptargetActor, pActor->data.Location, 1.17549435e-38f);
-                                Actor_RequestRotate_NiPoint3(pActor, sptargetActor->data.Location, 1.17549435e-38f);
+                        } else if (!Actor_IsPathing(ractor)) {
+                            if (sptargetActor != ractor) {
+                                Actor_RequestRotate_NiPoint3(sptargetActor, ractor->data.Location, 1.17549435e-38f);
+                                Actor_RequestRotate_NiPoint3(ractor, sptargetActor->data.Location, 1.17549435e-38f);
                             }
                             pScene->uiFlags &= ~4;
                             bScenePlaying = true;
@@ -413,7 +413,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                 BGSProcessContext_SetNodeSucceeded(&arContext);
             } else if (fEventWaitTimer < 0.0f) {
                 BGSDialogueEvent actordialogueevent;
-                BGSDialogueEvent_ctor(&actordialogueevent, TESObjectREFR_GetCurrentLocation(pActor), pActor, sptargetActor);
+                BGSDialogueEvent_ctor(&actordialogueevent, TESObjectREFR_GetCurrentLocation(ractor), ractor, sptargetActor);
                 BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSDialogueEvent_uiIndex, &actordialogueevent);
                 fEventWaitTimer = fAISocialTimerToWaitForEvent_uValue_str;
                 WaitForDialogue(sptargetActor);

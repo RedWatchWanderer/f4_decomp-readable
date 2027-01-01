@@ -171,21 +171,21 @@ void BGSProcedureWait::Process(BGSProcessContext& arContext) const
     Actor& ractor = arContext.rParams.actor;
     AIProcess* pproc = ractor.GetProcess();
     if (pproc) {
-        const float deltaTime = ractor.GetProcessLevel() == PROCESS_TYPE_HIGH ? arContext.rParams.deltaTime : pproc->GetTimeDelta();
-        BGSProcedureWaitExecState& state = static_cast<BGSProcedureWaitExecState&>(*arContext.rExecState);
-        if (state.remainingTime < 0.0f) {
+        const float felapsedTime = ractor.GetProcessLevel() == PROCESS_TYPE_HIGH ? arContext.rParams.deltaTime : pproc->GetTimeDelta();
+        BGSProcedureWaitExecState& execState = static_cast<BGSProcedureWaitExecState&>(*arContext.rExecState);
+        if (execState.remainingTime < 0.0f) {
             const BGSPackageDataFloat* duration =
                 GetParam<BGSPackageDataFloat>(arContext.rParams.packageData, kWaitDuration);
-            state.remainingTime = duration ? duration->GetValue() : 10.0f;
+            execState.remainingTime = duration ? duration->GetValue() : 10.0f;
         }
 
         const BGSPackageDataBool* stop = GetParam<BGSPackageDataBool>(arContext.rParams.packageData, kStopMoving);
         if (stop && stop->GetValue() && ractor.GetMoving())
             ractor.StopMoving(1.0f);
 
-        if (state.remainingTime > 0.0f) {
-            state.remainingTime -= deltaTime;
-            if (!(state.remainingTime > 0.0f))
+        if (execState.remainingTime > 0.0f) {
+            execState.remainingTime -= felapsedTime;
+            if (!(execState.remainingTime > 0.0f))
                 arContext.SetNodeSucceeded();
         }
     }

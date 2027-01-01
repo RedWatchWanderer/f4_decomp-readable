@@ -246,14 +246,14 @@ void CombatBehaviorCircle::Enter() {
     c = CurrentController();
     if (c->pCombatState->bTargetKnown) {
       NiPoint3 vec = spattacker.pObject->data.Location - target->data.Location;
-      const float squared = vec.x * vec.x + vec.y * vec.y + vec.z * vec.z;
+      const float fsquaredLength = vec.x * vec.x + vec.y * vec.y + vec.z * vec.z;
       const float foptimalDistance = CurrentController()->pCombatInventory->fOptimalMinRange;
-      if (squared < foptimalDistance * foptimalDistance)
+      if (fsquaredLength < foptimalDistance * foptimalDistance)
         vec *= foptimalDistance / vec.Length();
       NiPoint3 newLocation = NiPoint3::ZERO;
       bool bleft = BSRandom_Float0To1() <= 0.5f;
       float angle = CombatAIFormulas_CalcCircleAngle(attacker, target);
-      for (unsigned attempt = 0; attempt < 2; bleft = !bleft, ++attempt) {
+      for (unsigned i = 0; i < 2; bleft = !bleft, ++i) {
         BSUtilities_RotateVector_2(vec, bleft ? -angle : angle, newLocation, 2);
         newLocation += targetLoc;
         if (!Actor_IsPointInAimCone(target, newLocation, DEG_1_CombatBehaviorCloseMovement * fCombatCircleViewConeAngle_uValue_str))

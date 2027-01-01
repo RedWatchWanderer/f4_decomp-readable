@@ -877,9 +877,9 @@ bool BSTArray_CopyTo_NiAVObject(const Unknown_Array* source, Unknown_Array* arDe
         arDestArray->BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {

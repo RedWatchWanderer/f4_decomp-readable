@@ -315,61 +315,61 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
   if (apObject->IsTriShape() && !apObject->IsDynamicTriShape() &&
       (shape = static_cast<BSTriShape *>(apObject))->VertexCount > 0u &&
       (abAllowMarkers || !BSstristr(shape->m_kName.QString(), FixedStrings_strEditorMarker.QString()))) {
-    bool full = BSGeometry::CalculateVertexAttributeStreamExt(shape->GetVertexDesc(), 0) == 1;
+    bool b32bitPositions = BSGeometry::CalculateVertexAttributeStreamExt(shape->GetVertexDesc(), 0) == 1;
     if (shape->pRendererData) {
-      TriShapeDataAccess *access = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, shape->pRendererData, true);
+      TriShapeDataAccess *pda = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, shape->pRendererData, true);
       unsigned stride = static_cast<unsigned>(shape->uiVertexDesc << 2) & 0x3c;
-      const unsigned char *pbuf = access->pData;
+      const unsigned char *pbuf = pda->pData;
       const unsigned char *pvertsend = pbuf + shape->VertexCount * stride;
       const Half4 *firstHalf = reinterpret_cast<const Half4 *>(pbuf);
-      const PackedPoint &first = full ? PackedPoint::Full(pbuf) : PackedPoint::Half(firstHalf);
-      __m128 low = first.packed, high = low;
+      const PackedPoint &first = b32bitPositions ? PackedPoint::Full(pbuf) : PackedPoint::Half(firstHalf);
+      __m128 vmin = first.packed, vmax = vmin;
       const unsigned char *current = pbuf + stride;
       if (current != pvertsend) {
         const unsigned char *halfVertex = current;
         do {
           const PackedPoint &point =
-              full ? PackedPoint::Full(current)
+              b32bitPositions ? PackedPoint::Full(current)
                    : PackedPoint::Half(reinterpret_cast<const Half4 *>(halfVertex));
-          low = _mm_min_ps(low, point.packed);
-          high = _mm_max_ps(high, point.packed);
+          vmin = _mm_min_ps(vmin, point.packed);
+          vmax = _mm_max_ps(vmax, point.packed);
           halfVertex += stride;
           current += stride;
         } while (halfVertex != pvertsend);
       }
       NiPoint3 ab[2];
-      ab[0].x = _mm_cvtss_f32(low);
-      ab[0].y = _mm_cvtss_f32(_mm_shuffle_ps(low, low, 0x55));
-      ab[0].z = _mm_cvtss_f32(_mm_shuffle_ps(low, low, 0xaa));
-      ab[1].x = _mm_cvtss_f32(high);
-      ab[1].y = _mm_cvtss_f32(_mm_shuffle_ps(high, high, 0x55));
-      ab[1].z = _mm_cvtss_f32(_mm_shuffle_ps(high, high, 0xaa));
-      NiPoint3 transformed[2];
-      NiMatrix3_TransformVertices(arRot, arPos, 2, ab, transformed);
-      transformed[0].x *= afScale;
-      transformed[0].y *= afScale;
-      transformed[0].z *= afScale;
-      transformed[1].x *= afScale;
-      transformed[1].y *= afScale;
-      transformed[1].z *= afScale;
-      ab[0].x = transformed[0].x;
-      ab[0].y = transformed[0].y;
-      ab[0].z = transformed[0].z;
-      ab[1].x = transformed[0].x;
-      ab[1].y = transformed[0].y;
-      ab[1].z = transformed[0].z;
-      if (transformed[1].x < ab[0].x)
-        ab[0].x = transformed[1].x;
-      if (transformed[1].x > ab[1].x)
-        ab[1].x = transformed[1].x;
-      if (transformed[1].y < ab[0].y)
-        ab[0].y = transformed[1].y;
-      if (transformed[1].y > ab[1].y)
-        ab[1].y = transformed[1].y;
-      if (transformed[1].z < ab[0].z)
-        ab[0].z = transformed[1].z;
-      if (transformed[1].z > ab[1].z)
-        ab[1].z = transformed[1].z;
+      ab[0].x = _mm_cvtss_f32(vmin);
+      ab[0].y = _mm_cvtss_f32(_mm_shuffle_ps(vmin, vmin, 0x55));
+      ab[0].z = _mm_cvtss_f32(_mm_shuffle_ps(vmin, vmin, 0xaa));
+      ab[1].x = _mm_cvtss_f32(vmax);
+      ab[1].y = _mm_cvtss_f32(_mm_shuffle_ps(vmax, vmax, 0x55));
+      ab[1].z = _mm_cvtss_f32(_mm_shuffle_ps(vmax, vmax, 0xaa));
+      NiPoint3 rot[2];
+      NiMatrix3_TransformVertices(arRot, arPos, 2, ab, rot);
+      rot[0].x *= afScale;
+      rot[0].y *= afScale;
+      rot[0].z *= afScale;
+      rot[1].x *= afScale;
+      rot[1].y *= afScale;
+      rot[1].z *= afScale;
+      ab[0].x = rot[0].x;
+      ab[0].y = rot[0].y;
+      ab[0].z = rot[0].z;
+      ab[1].x = rot[0].x;
+      ab[1].y = rot[0].y;
+      ab[1].z = rot[0].z;
+      if (rot[1].x < ab[0].x)
+        ab[0].x = rot[1].x;
+      if (rot[1].x > ab[1].x)
+        ab[1].x = rot[1].x;
+      if (rot[1].y < ab[0].y)
+        ab[0].y = rot[1].y;
+      if (rot[1].y > ab[1].y)
+        ab[1].y = rot[1].y;
+      if (rot[1].z < ab[0].z)
+        ab[0].z = rot[1].z;
+      if (rot[1].z > ab[1].z)
+        ab[1].z = rot[1].z;
       if (ab[0].x < apMin->x)
         apMin->x = ab[0].x;
       if (ab[1].x > apMax->x)
@@ -382,7 +382,7 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
         apMin->z = ab[0].z;
       if (ab[1].z > apMax->z)
         apMax->z = ab[1].z;
-      BSGraphics_gRenderer.ReleaseTriShapeDataAccess(access);
+      BSGraphics_gRenderer.ReleaseTriShapeDataAccess(pda);
     }
     abHitTriBasedGeom = true;
   } else if (apObject->IsParticlesGeom())

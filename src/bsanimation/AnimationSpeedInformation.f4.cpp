@@ -395,7 +395,7 @@ bool AnimationSpeedInformation::LoadBinary(NiBinaryStream& arStream)
     SpeedCountours.Clear();
     unsigned int uinumElements = 0;
     arStream.Read(&uinumElements, 4);
-    for (unsigned int i = 0; i < uinumElements; ++i) {
+    for (unsigned int ui = 0; ui < uinumElements; ++ui) {
         BSFixedString contourStateName;
         LoadString(arStream, contourStateName);
         if (contourStateName.QLength()) {
@@ -660,7 +660,7 @@ bool SaveLoadBinaryHelpers::LoadContourArray(NiBinaryStream& arStream, unsigned 
     NiStreamLoadBinary(arStream, uinumContours);
     ClearContours(arContourA);
     ReserveContours(arContourA, uinumContours);
-    for (unsigned int i = 0; i < uinumContours; ++i)
+    for (unsigned int ui = 0; ui < uinumContours; ++ui)
     {
         BSTSmartPointer<AnimationSpeedContour> spchild;
         if (AnimationSpeedContour::LoadBinary(arStream, auiStreamVersionC, spchild))

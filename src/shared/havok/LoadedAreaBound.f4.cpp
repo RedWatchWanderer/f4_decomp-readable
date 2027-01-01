@@ -271,13 +271,13 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
     if (pWorld) {
         WorldLock lock(pWorld->m_userData);
 
-        for (unsigned int i = 0; i < 6; ++i) {
-            ClearBound(i);
+        for (unsigned int ui = 0; ui < 6; ++ui) {
+            ClearBound(ui);
 
             float extraHeight = arCell.IsInterior() ? 0.0f : fExteriorExtraHeight;
             hkVector4f wallMax;
             hkVector4f wallMin;
-            switch (i) {
+            switch (ui) {
             case 0:
                 wallMax.set(arboundAABB.m_max(0) + fBoundThickness, arboundAABB.m_max(1) + fBoundThickness,
                             arboundAABB.m_min(2) - fBoundScale, 0.0f);
@@ -350,7 +350,7 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
             bhkNPCollisionObject* collisionObject = new bhkNPCollisionObject(0, *psystem);
             if (arCell.GetHavokWorld())
                 collisionObject->vtable->SetWorld(collisionObject, arCell.GetHavokWorld());
-            LoadedAreaBound_pBoundCollisionsAS[i] = collisionObject;
+            LoadedAreaBound_pBoundCollisionsAS[ui] = collisionObject;
 
             hknpEventSignal& contactSignal = hknpWorld_getEventSignal_hknpBodyId(pWorld, hknpEventType::TRIGGER, collisionObject->GetBodyId());
             if (!hkSignal2_hasSubscription(&contactSignal, 0, &LoadedAreaBound::ContactEvent))
@@ -480,15 +480,15 @@ bool LoadedAreaBound::WarpPhysicsBody(
   if ((body.m_collisionFilterInfo & 0x7f) == 30) {
     TESObjectREFR *pref = TESHavokUtilities::FindBodyIdRef(arWorld, aBodyId);
     if (pref) {
-      Actor *actor = pref->cFormType == ACHR_ID ? static_cast<Actor *>(pref) : 0;
-      if (actor && (!actor->pParentCell || !actor->pParentCell->TestFlag(13))) {
+      Actor *pactor = pref->cFormType == ACHR_ID ? static_cast<Actor *>(pref) : 0;
+      if (pactor && (!pactor->pParentCell || !pactor->pParentCell->TestFlag(13))) {
         hkAabb bodyAabb;
         arWorld.getBodyAabb(aBodyId, bodyAabb);
         NiPoint3 warpLocation;
-        FindWarpLocation(actor, actor->data_Location, warpLocation, bodyAabb);
-        actor->SetPosition(warpLocation, true);
-        if (actor->GetCharController())
-          actor->GetCharController()->iFlags &= ~32u;
+        FindWarpLocation(pactor, pactor->data_Location, warpLocation, bodyAabb);
+        pactor->SetPosition(warpLocation, true);
+        if (pactor->GetCharController())
+          pactor->GetCharController()->iFlags &= ~32u;
         arWarpedBodiesA.pushBack(aBodyId);
         warped = true;
       }
@@ -736,7 +736,7 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
 
     hknpBSWorld& bodyWorld = *pWorld;
     const hknpBody& body = bodyWorld.accessBody(arBodyId);
-    TESObjectREFR* const ref = TESHavokUtilities::FindBodyIdRef(*pWorld, arBodyId);
+    TESObjectREFR* const pref = TESHavokUtilities::FindBodyIdRef(*pWorld, arBodyId);
     const NiTransform& nitransf = ToNiTransform(body.m_transform);
     // This local transform is the only source of the original position.
     const NiPoint3* __restrict origin = &nitransf.m_Translate;
@@ -755,8 +755,8 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
             constrainedSystemAabb.setEmpty();
             hkVector4f lo = constrainedSystemAabb.m_min;
             hkVector4f hi = constrainedSystemAabb.m_max;
-            bool fixed = false;
-            for (hkInt32 i = 0; i < constrainedBodyIdA.getSize() && fixed == false; ++i) {
+            bool systemHasStaticObject = false;
+            for (hkInt32 i = 0; i < constrainedBodyIdA.getSize() && systemHasStaticObject == false; ++i) {
                 hkAabb aabb;
                 pWorld->getBodyAabb(constrainedBodyIdA[i], aabb);
                 lo.m_quad = _mm_min_ps(lo.m_quad, aabb.m_min.m_quad);
@@ -767,37 +767,37 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
                 constrainedSystemAabb.m_max = hi;
                 const hknpBody& curBody = world.getBody(curId);
                 if (curBody.m_flags & 1) {
-                    fixed = true;
+                    systemHasStaticObject = true;
                 }
             }
-            if (!fixed) {
-                FindWarpLocation(ref, *origin, warpLoc, constrainedSystemAabb);
+            if (!systemHasStaticObject) {
+                FindWarpLocation(pref, *origin, warpLoc, constrainedSystemAabb);
                 hkVector4f warpOffset;
-                const NiPoint3 delta = warpLoc - *origin;
-                const float dy = fBS2HkScaleSC_LoadedAreaBound * delta.y;
-                const float dx = delta.x * fBS2HkScaleSC_LoadedAreaBound;
+                const NiPoint3 warpDiff = warpLoc - *origin;
+                const float dy = fBS2HkScaleSC_LoadedAreaBound * warpDiff.y;
+                const float dx = warpDiff.x * fBS2HkScaleSC_LoadedAreaBound;
                 warpOffset.m_quad.m128_f32[0] = dx;
-                warpOffset.m_quad.m128_f32[2] = fBS2HkScaleSC_LoadedAreaBound * delta.z;
+                warpOffset.m_quad.m128_f32[2] = fBS2HkScaleSC_LoadedAreaBound * warpDiff.z;
                 warpOffset.m_quad.m128_f32[1] = dy;
                 warpOffset.m_quad.m128_f32[3] = 0.0f;
                 warpOffset(2) += _mm_cvtss_f32(magnitudeZ(constrainedSystemAabb.m_max(2), constrainedSystemAabb.m_min(2), mask));
 
                 for (hknpBodyId* it = constrainedBodyIdA.begin(), *end = constrainedBodyIdA.end(); it != end; ++it) {
-                    hknpBodyId current = *it;
-                    const hknpMotionId& motionId = pWorld->getBody(current).m_motionId;
-                    if (pWorld->getMotion(motionId).m_firstAttachedBodyId == current) {
-                        hkVector4f bodyPosition = pWorld->getBodyPosition(current);
+                    hknpBodyId bodyId = *it;
+                    const hknpMotionId& motionId = pWorld->getBody(bodyId).m_motionId;
+                    if (pWorld->getMotion(motionId).m_firstAttachedBodyId == bodyId) {
+                        hkVector4f bodyPosition = pWorld->getBodyPosition(bodyId);
                         bodyPosition.add(warpOffset);
-                        pWorld->setBodyPosition(current, bodyPosition, hknpActivationBehavior::ACTIVATE);
-                        pWorld->setBodyVelocity(current, hkVector4f::getZero(), hkVector4f::getZero());
-                        pWorld->activateBody(current);
+                        pWorld->setBodyPosition(bodyId, bodyPosition, hknpActivationBehavior::ACTIVATE);
+                        pWorld->setBodyVelocity(bodyId, hkVector4f::getZero(), hkVector4f::getZero());
+                        pWorld->activateBody(bodyId);
                     }
-                    arWarpedBodyIds.pushBack(current);
+                    arWarpedBodyIds.pushBack(bodyId);
                 }
 
-                Actor* actor = ref ? (ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0) : 0;
+                Actor* pact = pref ? (pref->cFormType == ACHR_ID ? static_cast<Actor*>(pref) : 0) : 0;
                 PenetrationPtr spragdollPenUtil;
-                if (actor && actor->GetRagdollPenetrationUtil(spragdollPenUtil)) {
+                if (pact && pact->GetRagdollPenetrationUtil(spragdollPenUtil)) {
                     spragdollPenUtil.pPtr->bAttemptToInitializeNextUpdate = true;
                 }
             }
@@ -805,7 +805,7 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
     }
 
     if (!handled) {
-        FindWarpLocation(ref, *origin, warpLoc, bodyAabb);
+        FindWarpLocation(pref, *origin, warpLoc, bodyAabb);
         hkVector4f bodyWarpPosition;
         const float& zComponent = warpLoc.z;
         const float scaledZ = fBS2HkScaleSC_LoadedAreaBound * zComponent;
@@ -1003,12 +1003,12 @@ bool LoadedAreaBound::GetBoundFromCell(TESObjectCELL *apCell, GridCellArray *apC
 
             CellBoundUpdate cellBoundUpdate(worldAabb);
             CellBoundUpdate queuedUpdate = cellBoundUpdate;
-            unsigned size = apCellGrid->iDimension;
-            for (unsigned x = 0; x < size; ++x) {
-                for (unsigned y = 0; y < size; ++y) {
-                    const GridCell &gridCell = *apCellGrid->Get(x, y);
-                    TESObjectCELL *cell = gridCell.pCell;
-                    if (gridCell.IsAttached()) {
+            unsigned idim = apCellGrid->iDimension;
+            for (unsigned x = 0; x < idim; ++x) {
+                for (unsigned y = 0; y < idim; ++y) {
+                    const GridCell &pgridcell = *apCellGrid->Get(x, y);
+                    TESObjectCELL *cell = pgridcell.pCell;
+                    if (pgridcell.IsAttached()) {
                         cellBoundUpdate(cell);
                     }
                 }

@@ -964,9 +964,9 @@ void TESAIForm_AddFormChange(TESAIForm_AddFormChange_Inner* part)
 {
     if (part)
     {
-        TESAIForm_AddFormChange_Outer* outer = reinterpret_cast<TESAIForm_AddFormChange_Outer*>(reinterpret_cast<char*>(part) - 0xf8);
-        if (outer)
-            outer->Run();
+        TESAIForm_AddFormChange_Outer* pactbase = reinterpret_cast<TESAIForm_AddFormChange_Outer*>(reinterpret_cast<char*>(part) - 0xf8);
+        if (pactbase)
+            pactbase->Run();
     }
 }
 

@@ -413,10 +413,10 @@ BSEventNotifyControl GameScript::FragmentEventHandler::ProcessEvent(const TESTop
     MemoryContextScope kContext(0x12);
     bool bFlag = false;
     TESTopicInfo* pTopicInfo = 0;
-    TESForm* pForm = TESForm::GetFormByNumericID(aEvt.uiTopicInfoFormID);
-    if (pForm && pForm->cFormType == 0x4f)
+    TESForm* ptopicInfoForm = TESForm::GetFormByNumericID(aEvt.uiTopicInfoFormID);
+    if (ptopicInfoForm && ptopicInfoForm->cFormType == 0x4f)
     {
-        pTopicInfo = static_cast<TESTopicInfo*>(pForm);
+        pTopicInfo = static_cast<TESTopicInfo*>(ptopicInfoForm);
         bFlag = (pTopicInfo->m_Data_usFlags >> 14) & 1;
     }
     const TESQuest* pQuest = 0;

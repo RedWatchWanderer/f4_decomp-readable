@@ -970,7 +970,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
     uint32_t count = 0;
     bool ok = ReadValue(akStorage, count);
     TypeMap kevents(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t uicurEvent = 0; uicurEvent < count; ++uicurEvent) {
         if (!ok)
             break;
         CachedString_BSFixedString_ctor seventName;

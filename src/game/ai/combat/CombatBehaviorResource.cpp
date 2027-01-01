@@ -650,13 +650,13 @@ public:
 uint32_t CombatBehaviorResource::ChangePriority(const CombatBehaviorThread& arThread, uint32_t auiPriority)
 {
     const uint32_t uiCount = ThreadArray.base.size;
-    const uint32_t uiLast = uiCount - 1;
+    const uint32_t uiindex = uiCount - 1;
     uint32_t uiOld = 0;
     if (uiCount != 0) {
-        if (CombatBehaviorThread_CheckParent(&arThread, ThreadArray[uiLast].pThread)
-            && (uiLast == 0 || ThreadArray[uiLast - 1].uiPriority <= auiPriority)) {
-            uiOld = ThreadArray[uiLast].uiPriority;
-            ThreadArray[uiLast].uiPriority = auiPriority;
+        if (CombatBehaviorThread_CheckParent(&arThread, ThreadArray[uiindex].pThread)
+            && (uiindex == 0 || ThreadArray[uiindex - 1].uiPriority <= auiPriority)) {
+            uiOld = ThreadArray[uiindex].uiPriority;
+            ThreadArray[uiindex].uiPriority = auiPriority;
         }
     }
     return uiOld;
@@ -937,30 +937,30 @@ void CombatBehaviorResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     uint32_t isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
     InterruptedThreadStack.SetSize(isaveGameCount);
-    for (uint32_t i = 0; i < isaveGameCount; ++i) {
-        CombatBehaviorThread*& pThread = InterruptedThreadStack[i];
+    for (uint32_t iloop = 0; iloop < isaveGameCount; ++iloop) {
+        CombatBehaviorThread*& pthread = InterruptedThreadStack[iloop];
         uint32_t uithreadID = 0;
         apLoadGameBuffer->LoadDataEndian(&uithreadID, sizeof(uithreadID), sizeof(uithreadID));
-        pThread = pController->GetThread(uithreadID);
-        if (!pThread) {
-            InterruptedThreadStack.RemoveAt(i);
+        pthread = pController->GetThread(uithreadID);
+        if (!pthread) {
+            InterruptedThreadStack.RemoveAt(iloop);
             --isaveGameCount;
-            --i;
+            --iloop;
         }
     }
 
     uint32_t uiarraySize = apLoadGameBuffer->LoadVariableSizedValue();
     ThreadArray.SetSize(uiarraySize);
-    for (uint32_t i = 0; i < uiarraySize; ++i) {
-        BSTTuple<uint32_t, CombatBehaviorThread*>& entry = ThreadArray[i];
-        apLoadGameBuffer->LoadDataEndian(&entry.first, sizeof(entry.first), sizeof(entry.first));
+    for (uint32_t iloop = 0; iloop < uiarraySize; ++iloop) {
+        BSTTuple<uint32_t, CombatBehaviorThread*>& threadPriority = ThreadArray[iloop];
+        apLoadGameBuffer->LoadDataEndian(&threadPriority.first, sizeof(threadPriority.first), sizeof(threadPriority.first));
         uint32_t uithreadID = 0;
         apLoadGameBuffer->LoadDataEndian(&uithreadID, sizeof(uithreadID), sizeof(uithreadID));
-        entry.second = pController->GetThread(uithreadID);
-        if (!entry.second) {
-            ThreadArray.RemoveAt(i);
+        threadPriority.second = pController->GetThread(uithreadID);
+        if (!threadPriority.second) {
+            ThreadArray.RemoveAt(iloop);
             --uiarraySize;
-            --i;
+            --iloop;
         }
     }
 
@@ -1135,13 +1135,13 @@ private:
 // src: PC_PDB_2019 0x1410c63f0
 void CombatBehaviorAcquireResource::Enter()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-    if (spResource->AcquireResource(thread, uiPriority, Flags.IsSet(QueueRequest))) {
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    if (spResource->AcquireResource(pthread, uiPriority, Flags.IsSet(QueueRequest))) {
         return;
     }
     if (!Flags.IsSet(QueueRequest) &&
-        (!Flags.IsSet(RequireOtherOwner) || spResource->GetOwner() == thread)) {
-        thread->Flags |= CombatBehaviorThread::WaitingForResource;
+        (!Flags.IsSet(RequireOtherOwner) || spResource->GetOwner() == pthread)) {
+        pthread->Flags |= CombatBehaviorThread::WaitingForResource;
     } else {
         CombatBehaviorThread* failedThread = CombatBehaviorController_pCurrentThread;
         failedThread->SetFailed(true);
@@ -2125,9 +2125,9 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_Insert_CombatBehaviorThread(HeapPointerArray* array, uint32_t aiIndex, const BSTTuple_unsigned_int_CombatBehaviorThread_ptr* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->count, allocator, static_cast<void**>(array->data),
+    bool bres = BSTArrayBase_InsertUninitialized(&array->count, allocator, static_cast<void**>(array->data),
                                   array->capacity, aiIndex, sizeof(BSTTuple_unsigned_int_CombatBehaviorThread_ptr));
-    if (inserted)
+    if (bres)
     {
         BSTTuple_unsigned_int_CombatBehaviorThread_ptr* slot = static_cast<BSTTuple_unsigned_int_CombatBehaviorThread_ptr*>(array->data) + aiIndex;
         if (slot != 0)
@@ -2136,7 +2136,7 @@ bool BSTArray_Insert_CombatBehaviorThread(HeapPointerArray* array, uint32_t aiIn
             slot->Second = aValue->Second;
         }
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_CombatBehaviorThread
 
@@ -2213,24 +2213,24 @@ struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSTTupleBGSKeywordBoolArray::BSTArray_SetSize_CombatBehaviorThread(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_CombatBehaviorThread
 

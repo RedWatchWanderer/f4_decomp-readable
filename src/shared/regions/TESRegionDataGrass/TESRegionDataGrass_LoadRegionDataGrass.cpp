@@ -34,11 +34,11 @@ public:
 bool TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile) {
     if (!apFile || apFile->GetTESChunk() != RDGS) return false;
     typedef TESRegionGrassObject::REGION_GRASS_OBJECT_FILE_DATA GrassRecord;
-    unsigned bytes=apFile->m_actualChunkSize, count=bytes/sizeof(GrassRecord);
-    if (bytes % sizeof(GrassRecord)) return false;
+    unsigned isize=apFile->m_actualChunkSize, count=isize/sizeof(GrassRecord);
+    if (isize % sizeof(GrassRecord)) return false;
     if (count) {
         GrassRecord* records=new GrassRecord[count];
-        apFile->GetChunkData(records,bytes);
+        apFile->GetChunkData(records,isize);
         for (unsigned i=0;i<count;++i) {
             TESRegionGrassObject* object=new TESRegionGrassObject(records+i);
             if (object) {

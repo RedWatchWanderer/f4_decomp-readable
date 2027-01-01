@@ -277,8 +277,8 @@ public:
 // src: PC_PDB_2019 0x1413752b0
 void GameVM::DispatchFragment(unsigned int aFormID, BSFixedString const& aFragmentObjectName, BSFixedString const& aFragmentFunctionName, BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> const& aFragmentArgs, BSFixedString const& aEventName, BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> const& aEventArgs, TESQuest const* apQuest, unsigned short aStageToSet, BSTSmartPointer<REFREventCallbacks::IEventCallback,::BSTSmartPointerIntrusiveRefCount> const& aspCallback, BSTThreadScrapFunction<void (BSFixedString&)> const& aQuestSetterName)
 {
-    TESForm* form = TESForm::GetFormByNumericID(aFormID);
-    if (form)
+    TESForm* pform = TESForm::GetFormByNumericID(aFormID);
+    if (pform)
     {
         AutoMemContext memContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
 
@@ -286,7 +286,7 @@ void GameVM::DispatchFragment(unsigned int aFormID, BSFixedString const& aFragme
         if (aspCallback.IsSet())
             spcallbackAdapter = BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>(new EventCallbackAdapter(aspCallback));
 
-        unsigned long long handle = pImpl->GetObjectHandlePolicy()->GetHandleForObject(form->cFormType, form);
+        unsigned long long objHandle = pImpl->GetObjectHandlePolicy()->GetHandleForObject(pform->cFormType, pform);
         if (spcallbackAdapter.IsSet())
             spcallbackAdapter->Begin();
 
@@ -295,9 +295,9 @@ void GameVM::DispatchFragment(unsigned int aFormID, BSFixedString const& aFragme
             BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount> spbindInfo;
             kFragmentSystem.GetFragmentBoundInfo(aFormID, spbindInfo);
             if (spbindInfo.IsSet() && spbindInfo->name == aFragmentObjectName)
-                pImpl->DispatchFragment(handle, spbindInfo, aFragmentFunctionName, aFragmentArgs, spcallbackAdapter);
+                pImpl->DispatchFragment(objHandle, spbindInfo, aFragmentFunctionName, aFragmentArgs, spcallbackAdapter);
             else
-                pImpl->DispatchFragment(handle, aFragmentObjectName, aFragmentFunctionName, aFragmentArgs, spcallbackAdapter);
+                pImpl->DispatchFragment(objHandle, aFragmentObjectName, aFragmentFunctionName, aFragmentArgs, spcallbackAdapter);
         }
 
         if (aEventName.QLength() != 0)
@@ -305,8 +305,8 @@ void GameVM::DispatchFragment(unsigned int aFormID, BSFixedString const& aFragme
             ScrapFilter filter;
             if (spcallbackAdapter.IsSet())
                 spcallbackAdapter->Begin();
-            pImpl->CreateFilter(handle, aEventName, aEventArgs, filter, spcallbackAdapter);
-            SendEventToRelated(handle, aEventName, aEventArgs, filter, spcallbackAdapter);
+            pImpl->CreateFilter(objHandle, aEventName, aEventArgs, filter, spcallbackAdapter);
+            SendEventToRelated(objHandle, aEventName, aEventArgs, filter, spcallbackAdapter);
             if (spcallbackAdapter.IsSet())
                 spcallbackAdapter->End();
         }

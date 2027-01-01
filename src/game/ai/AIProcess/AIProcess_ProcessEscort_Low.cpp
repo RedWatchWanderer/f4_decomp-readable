@@ -867,8 +867,8 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
 
     int iInitialTargetCount = 0;
     unsigned int id = 0;
-    TESBoundObject* pEscortedObject = apActor->GetObjectBeingEscorted(&id);
-    if (!pEscortedObject &&
+    TESBoundObject* pescortObject = apActor->GetObjectBeingEscorted(&id);
+    if (!pescortObject &&
         (!sptarget || (!sptarget->IsActor() && !apActor->HasObjectId(sptarget->iFormID, false))))
     {
         SetTargetForPackage(apActor);
@@ -880,9 +880,9 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
     }
 
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spacq(pAcquireObject->hRef);
-    if (!pEscortedObject && pAcquireObject && spacq == apActor &&
+    if (!pescortObject && pAcquireObject && spacq == apActor &&
         apActor->GetInventoryObjectCount(pAcquireObject->pObject) != 0)
-        pEscortedObject = pAcquireObject->pObject;
+        pescortObject = pAcquireObject->pObject;
 
     if (GetCurrentPackage()->pPackTarg)
         iInitialTargetCount = GetCurrentPackage()->GetInitialTargetCount();
@@ -898,7 +898,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
     {
         if (!sptarget->IsActor())
         {
-            if (pEscortedObject)
+            if (pescortObject)
             {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spgenicloc(hGenericLocation);
                 TESObjectREFR* pLocRef = pPackage->pPackLoc->GetLocReference();
@@ -907,16 +907,16 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
 
                 if (pLocRef && pLocRef->HasContainer())
                 {
-                    apActor->PutItemInReference(pEscortedObject, pLocRef, pPackage->GetInitialTargetCount(), id);
+                    apActor->PutItemInReference(pescortObject, pLocRef, pPackage->GetInitialTargetCount(), id);
                 }
                 else
                 {
                     const NiPoint3* pDropLocation = 0;
-                    PackageLocation* pPackLoc = pPackage->pPackLoc;
+                    PackageLocation* ppackloc = pPackage->pPackLoc;
                     PackageTarget* ppacktarg = pPackage->pPackTarg;
-                    if (pPackLoc)
+                    if (ppackloc)
                     {
-                        TESObjectREFR* pGenericLocRef = pPackLoc->GetLocReference();
+                        TESObjectREFR* pGenericLocRef = ppackloc->GetLocReference();
                         if (!pGenericLocRef)
                             pGenericLocRef = spgenicloc;
                         if (pGenericLocRef &&
@@ -929,7 +929,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
                     if (ppacktarg->GetTargReference().iBits == 0)
                         iDropCount = pPackage->GetInitialTargetCount();
 
-                    apActor->DropObject(pEscortedObject, 0, iDropCount, pDropLocation, 0);
+                    apActor->DropObject(pescortObject, 0, iDropCount, pDropLocation, 0);
                 }
             }
         }
@@ -949,11 +949,11 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
         if (pTargetActor)
         {
             NiPoint3 destcoord = pPackage->GetLocationCoord(apActor);
-            TESObjectCELL* pDestCell = pPackage->GetLocationCell(apActor);
+            TESObjectCELL* pdestcell = pPackage->GetLocationCell(apActor);
             TESWorldSpace* pDestWorld = pPackage->GetLocationWorld(apActor);
             {
                 BSPathingLocation pl1 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor);
-                BSPathingLocation pl2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pDestCell, pDestWorld);
+                BSPathingLocation pl2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pdestcell, pDestWorld);
                 BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(pl1, pl2, &fMydistance);
                 BSPathingLocation pl3 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pTargetActor);
                 BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(pl3, pl2, &ftargdistance);

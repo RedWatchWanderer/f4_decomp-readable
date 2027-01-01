@@ -466,12 +466,12 @@ int Ctx::DispelAppropriateEffectsVisitor_operator_call(BSTSmartPointer_ActiveEff
     ActiveEffect* obj = arspEffect->pPtr;
     if (obj && obj != this->spDispeller)
     {
-        MagicItem* sub = *(MagicItem**)(obj + 0x48);
-        if (sub->GetSpellType() == 0 || sub->GetSpellType() == 0xd)
+        MagicItem* pspell = *(MagicItem**)(obj + 0x48);
+        if (pspell->GetSpellType() == 0 || pspell->GetSpellType() == 0xd)
         {
             ActiveEffect* selfObj = this->spDispeller;
             float scale = fMagicDispelMagnitudeMult_uValue_str;
-            float dist = MagicItem_GetCost(sub, this->pCost);
+            float dist = MagicItem_GetCost(pspell, this->pCost);
             if (dist > ActiveEffect_GetMagnitude(selfObj) * scale)
                 return BSContainer::Continue;
             ActiveEffect_Dispel(arspEffect->pPtr, 0);

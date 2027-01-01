@@ -204,12 +204,12 @@ void BSBatchRenderer::RenderBatchesInOrder(int aiShader, bool abAlphaPass)
     for (unsigned int uiOrderIndex = 0; uiOrderIndex < orderA.size; ++uiOrderIndex)
     {
         unsigned int uiPassGroupIndex = orderA[uiOrderIndex]; // Q14: the ordered group index, kept for the bytes (650 B with it, 660 B without; the PDB lists no such local)
-        BSRenderPass* pRenderPass = RenderPassA[aiShader][uiPassGroupIndex].pPassHead;
-        if (pRenderPass)
+        BSRenderPass* ppass = RenderPassA[aiShader][uiPassGroupIndex].pPassHead;
+        if (ppass)
         {
-            if (RenderPassImmediately(pRenderPass, RenderPassA[aiShader][uiPassGroupIndex].uiPassEnum, abAlphaPass))
+            if (RenderPassImmediately(ppass, RenderPassA[aiShader][uiPassGroupIndex].uiPassEnum, abAlphaPass))
             {
-                for (BSRenderPass* pNextPass = pRenderPass->pPassGroupNext; pNextPass; pNextPass = pNextPass->pPassGroupNext)
+                for (BSRenderPass* pNextPass = ppass->pPassGroupNext; pNextPass; pNextPass = pNextPass->pPassGroupNext)
                     RenderPassImmediatelySameTechnique(pNextPass, abAlphaPass);
             }
             if (BSBatchRenderer_pLastShader)

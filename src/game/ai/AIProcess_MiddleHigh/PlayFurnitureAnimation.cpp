@@ -184,27 +184,27 @@ bool PlayFurnitureAnimation(AIProcess& arProcess, Actor& arActor, const TESObjec
     BGSDefaultObjectManager& defaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
     TESActionData actionData(ActionInput::Normal, &arActor, defaults.pObjectArray[138],
                              0, ActionInput::Data(0.f));
-    bool tweening = false;
+    bool btweenerSetup = false;
     if (apFurnitureIdle) {
         TESFurniture* pfurn = TESObjectREFR_IsFurniture(&arFurnitureRef) ? GetBaseFurniture(arFurnitureRef) : 0;
         if (pfurn) {
-            const BSFurnitureMarker* marker = pfurn->GetMarker(arProcess.pMiddleHigh ?
+            const BSFurnitureMarker* pfurnMarker = pfurn->GetMarker(arProcess.pMiddleHigh ?
                 arProcess.pMiddleHigh->iCurrentFurnitureMarkerId : ~0u);
-            if (marker) {
+            if (pfurnMarker) {
                 NiTransform tweenXForm, markerXForm;
                 XMMATRIX furnRotation = RotationZ(arFurnitureRef.data.Angle.z);
                 tweenXForm.m_Translate = arFurnitureRef.data.Location;
                 tweenXForm.m_fScale = 1.f;
-                markerXForm.m_Translate = marker->Position;
-                XMMATRIX markerRotation = RotationZ(marker->Heading);
+                markerXForm.m_Translate = pfurnMarker->Position;
+                XMMATRIX markerRotation = RotationZ(pfurnMarker->Heading);
                 markerXForm.m_fScale = 1.f;
                 Compose(tweenXForm, furnRotation, markerRotation, markerXForm);
                 NiPoint3 tweenRotation = TweenRotation(tweenXForm);
-                tweening = Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier(&arActor, *apFurnitureIdle, arSubGraphID,
+                btweenerSetup = Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier(&arActor, *apFurnitureIdle, arSubGraphID,
                                          tweenXForm.m_Translate, tweenRotation);
             }
         }
-        if (!tweening) {
+        if (!btweenerSetup) {
             TESObjectREFR_SetLocationOnReference(&arActor, arEntryPoint);
             Actor_SetHeading_float(&arActor, afEntryHeading);
             TaskQueueInterface_QueueActorSetPosition(TaskQueueInterface_pInstance, &arActor, arActor.pParentCell, arEntryPoint, afEntryHeading, false, false);
@@ -213,11 +213,11 @@ bool PlayFurnitureAnimation(AIProcess& arProcess, Actor& arActor, const TESObjec
         actionData.AnimEvent = apFurnitureIdle->AnimEventName;
     }
     actionData.pAnimObjIdle = apFurnitureIdle;
-    if (tweening && Actor_IsMovementAnimationDriven(&arActor))
+    if (btweenerSetup && Actor_IsMovementAnimationDriven(&arActor))
         Actor_InitTweeningCorrection(&arActor);
-    bool result = actionData.DoIt();
-    if (!result)
+    bool bactionSuccess = actionData.DoIt();
+    if (!bactionSuccess)
         Actor_ClearTweenerData(&arActor);
-    return result;
+    return bactionSuccess;
 }
 }

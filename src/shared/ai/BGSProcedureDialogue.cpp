@@ -764,8 +764,8 @@ protected:
 // src: PC_PDB_2019 0x1406c86c0
 void BGSProcedureDialogueExecState::ProcessHigh(
     BGSProcessContext &arContext) throw() {
-  Actor *actor = arContext.rParams->rProcessingActor;
-  if (!actor->pCurrentProcess)
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  if (!ractor->pCurrentProcess)
     return;
   if (bCompleted) {
     arContext.SetNodeSucceeded();
@@ -783,36 +783,36 @@ void BGSProcedureDialogueExecState::ProcessHigh(
       ActorHandles::GetSmartPointer(hTargetActor, sptarget);
       if (!spactor || !sptarget)
         finish = true;
-      else if (!actor->methods()->GetCurrentScene(actor))
+      else if (!ractor->methods()->GetCurrentScene(ractor))
         fEventWaitTimer -= arContext.rParams->fSeconds;
     }
     if (finish) {
       bCompleted = true;
-      actor->methods()->EndDialogue(actor);
+      ractor->methods()->EndDialogue(ractor);
       arContext.SetNodeSucceeded();
     }
   } else {
     bool bdispositionFailure = false;
-    actor->pCurrentProcess->SetTalkingtoPC(true);
+    ractor->pCurrentProcess->SetTalkingtoPC(true);
     TESTopicInfo *info = 0;
     if (!TopicSelection.IsForceGreet())
-      info = TopicSelection.GetTopicInfo(actor, pPlayer_2,
+      info = TopicSelection.GetTopicInfo(ractor, pPlayer_2,
                                          bdispositionFailure);
-    actor->pCurrentProcess->SetTalkingtoPC(false);
+    ractor->pCurrentProcess->SetTalkingtoPC(false);
     if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && !pPlayer_2->bSayingHello &&
         !pPlayer_2->IsImportantConversationRunning() &&
         !pPlayer_2->bGreetingPlayer) {
-      actor->methods()->EndDialogue(actor);
-      BSFadeNode *fade = actor->methods()->Get3D(actor)
-                             ? actor->methods()->Get3D(actor)->GetFadeNode()
+      ractor->methods()->EndDialogue(ractor);
+      BSFadeNode *pfn = ractor->methods()->Get3D(ractor)
+                             ? ractor->methods()->Get3D(ractor)->GetFadeNode()
                              : 0;
-      if ((!actor->IsKnockedOut() && pPlayer_2->GetCanForceGreet() &&
-           fade && fade->IsFullyVisible()) ||
-          actor->GetGhost()) {
+      if ((!ractor->IsKnockedOut() && pPlayer_2->GetCanForceGreet() &&
+           pfn && pfn->IsFullyVisible()) ||
+          ractor->GetGhost()) {
         bCompleted = true;
         arContext.SetNodeSucceeded();
-        actor->methods()->StopCurrentDialogue(actor, false);
-        TaskQueueInterface_pInstance->QueueActorGreetPlayer(*actor, info);
+        ractor->methods()->StopCurrentDialogue(ractor, false);
+        TaskQueueInterface_pInstance->QueueActorGreetPlayer(*ractor, info);
       }
     }
   }

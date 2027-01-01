@@ -95,15 +95,15 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
         {
             void* owner = &arArgs.pCaster->actorValueOwner;
             float cost = MagicItem_GetCost(arArgs.pSpell, arArgs.pCaster);
-            float mult = MagicFormulas_CalcDualCastingEffectivenessMult(owner, cost);
+            float fpower = MagicFormulas_CalcDualCastingEffectivenessMult(owner, cost);
             unsigned int flags = ((EffectSetting*)arArgs.pEffectSetting)->iFlags;
             if (((unsigned char)(flags >> 0x15) & 1) != 0)
-                arArgs.fMagnitude = mult * arArgs.fMagnitude;
+                arArgs.fMagnitude = fpower * arArgs.fMagnitude;
         }
     }
 
-    bool result = (float)aiTargetLevel <= arArgs.fMagnitude;
-    if (!result)
+    bool bokToAdd = (float)aiTargetLevel <= arArgs.fMagnitude;
+    if (!bokToAdd)
         arArgs.eFailReason = ::ActiveEffectFactory::CheckTargetArgs_FailReason::CTFR_TARGET_LEVEL_TOO_HIGH;
 
     TBO_InstanceData* spellData = spellInstance.spInstanceData;
@@ -114,7 +114,7 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
     if (targetData != nullptr && _InterlockedDecrement(&targetData->uiRefCount) == 0)
         delete targetData;
 
-    return result;
+    return bokToAdd;
 }
 }   // namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude
 

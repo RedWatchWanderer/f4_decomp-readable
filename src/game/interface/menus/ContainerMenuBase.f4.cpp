@@ -1021,11 +1021,11 @@ ContainerMenuBase::ContainerMenuBase(const char* apMovieName) : eMode(CMM_LOOT),
         prenderer->Offscreen_SetPostEffect(Interface3D::PE_PIPBOY);
         prenderer->Enable(true);
 
-        NiPoint3 kglassPos(fUIHUDGlass_TranslateX_uValue_str, fUIHUDGlass_TranslateY_uValue_str, fUIHUDGlass_TranslateZ_uValue_str); // Q14: the glass position, kept for the bytes (the PDB lists no such local); 2083 B with it, still 2083 B but 38 bytes differ with the point built inline (the three globals are read in another order)
+        NiPoint3 loc(fUIHUDGlass_TranslateX_uValue_str, fUIHUDGlass_TranslateY_uValue_str, fUIHUDGlass_TranslateZ_uValue_str); // Q14: the glass position, kept for the bytes (the PDB lists no such local); 2083 B with it, still 2083 B but 38 bytes differ with the point built inline (the three globals are read in another order)
         nsContainerMenuBase_StoredGlassLoc = spglass->kWorldTranslate.x;
         nsContainerMenuBase_StoredGlassLoc_y = spglass->kWorldTranslate.y;
         nsContainerMenuBase_StoredGlassLoc_z = spglass->kWorldTranslate.z;
-        spglass->kLocalTranslate = kglassPos;
+        spglass->kLocalTranslate = loc;
         NiUpdateData updateData(0.0f, 0);
         spglass->Update(updateData);
         spglass->DecRefCount();
@@ -1346,12 +1346,12 @@ void ContainerMenuBase::Call(const Params& params) {
         break;
     case 16: {
         const bool bContainer = params.pArgs[0].GetBool();
-        const uint32_t uiSort = params.pArgs[1].GetUInt();
-        const bool bIncrement = params.pArgs[2].GetBool();
-        ItemSorter& rSorter = bContainer ? ContainerItemSorter : PlayerItemSorter;
-        rSorter.CurrentTab = uiSort;
-        if (bIncrement) {
-            rSorter.IncrementSort();
+        const uint32_t tab = params.pArgs[1].GetUInt();
+        const bool incrementSort = params.pArgs[2].GetBool();
+        ItemSorter& rsorter = bContainer ? ContainerItemSorter : PlayerItemSorter;
+        rsorter.CurrentTab = tab;
+        if (incrementSort) {
+            rsorter.IncrementSort();
         }
         UpdateList(bContainer);
         MenuObj.Invoke("InvalidateLists");
@@ -1362,10 +1362,10 @@ void ContainerMenuBase::Call(const Params& params) {
         break;
     case 15: {
         const bool bContainer = params.pArgs[0].GetBool();
-        const uint32_t uiSort = params.pArgs[1].GetUInt();
-        ItemSorter& rSorter = bContainer ? ContainerItemSorter : PlayerItemSorter;
-        rSorter.CurrentTab = uiSort;
-        MenuObj.SetMember("sortButtonLabel", rSorter.GetSortLabel());
+        const uint32_t tab = params.pArgs[1].GetUInt();
+        ItemSorter& rsorter = bContainer ? ContainerItemSorter : PlayerItemSorter;
+        rsorter.CurrentTab = tab;
+        MenuObj.SetMember("sortButtonLabel", rsorter.GetSortLabel());
         break;
     }
     default:
@@ -1599,11 +1599,11 @@ public:
 BSEventNotifyControl ContainerMenuBase::ProcessEvent(const InvInterfaceStateChangeEvent& arEvent,
     BSTEventSource<InvInterfaceStateChangeEvent>* apSource)
 {
-    bool isPlayer = apSource == &PlayerInv;
-    InventoryUserUIInterface* inventory = isPlayer ? &PlayerInv : &ContainerInv;
-    BSPointerHandle<TESObjectREFR> owner = isPlayer ? pPlayer_2->GetHandle() : hContainerRef;
+    bool bisPlayerInv = apSource == &PlayerInv;
+    InventoryUserUIInterface* inventory = bisPlayerInv ? &PlayerInv : &ContainerInv;
+    BSPointerHandle<TESObjectREFR> owner = bisPlayerInv ? pPlayer_2->GetHandle() : hContainerRef;
     Scaleform::GFx::Value listArray;
-    if (menuObj.GetMember(isPlayer ? "playerListArray" : "containerListArray", &listArray) && listArray.IsArray()) {
+    if (menuObj.GetMember(bisPlayerInv ? "playerListArray" : "containerListArray", &listArray) && listArray.IsArray()) {
         switch (arEvent.eType) {
         case InvInterfaceStateChangeEvent::kAdded: {
             const InventoryUserUIInterfaceEntry& entry = inventory->GetEntry(static_cast<int>(arEvent.uiItemIndex));
@@ -4371,9 +4371,9 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
     BSTArrayIterator<T> it = begin();
     while (it != end() && eResult == BSContainer::Continue)
     {
-        bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
-        if (bRemove)
+        bool bshouldDelete = false;
+        eResult = aFunctor(*it, bshouldDelete);
+        if (bshouldDelete)
         {
             if (abRemoveFast)
                 it = RemoveFastAt(it);
@@ -4436,12 +4436,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_3e64961e(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_3e64961e(pcontainer, &pair);
         }
     }
 }
@@ -4494,12 +4494,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_d8c9897b(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_d8c9897b(pcontainer, &pair);
         }
     }
 }
@@ -4552,12 +4552,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_26f6d9d0(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_26f6d9d0(pcontainer, &pair);
         }
     }
 }

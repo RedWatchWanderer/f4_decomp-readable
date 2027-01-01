@@ -120,10 +120,10 @@ void hknpWorkshopCastCollector::addHit(const hknpCollisionResult &hit) {
   kHitLocation.x = hit.m_position.getComponent(0).getReal() * fHk2BSScaleSC_Workshop;
   kHitLocation.y = hit.m_position.getComponent(1).getReal() * fHk2BSScaleSC_Workshop;
   kHitLocation.z = hit.m_position.getComponent(2).getReal() * fHk2BSScaleSC_Workshop;
-  const bool bVisible = IgnoreFrustumCheck ? true :
+  const bool bfrustumCheck = IgnoreFrustumCheck ? true :
       PointInFrustum(kHitLocation, Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str);
   TESObjectREFR *phitRef = 0;
-  if (!bVisible)
+  if (!bfrustumCheck)
     return;
   if (!(fabsf(hit.m_normal.m_quad.m128_f32[2]) > Workshop_fWorkshopShapeCastMinNormal_uValue_str))
     return;

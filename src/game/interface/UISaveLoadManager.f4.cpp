@@ -277,7 +277,7 @@ void UISaveLoadManager::UpdateSaveLoadListLoading(Scaleform::GFx::Movie&, Scalef
             return;
     }
 
-    for (unsigned char i = 0; uiCurrIndex < pSaveLoadManager->SaveGameList.size && i < byBatchSize; ++i)
+    for (unsigned char bysave = 0; uiCurrIndex < pSaveLoadManager->SaveGameList.size && bysave < byBatchSize; ++bysave)
     {
         Scaleform::GFx::Value currObj;
         int iIndex = (int)uiCurrIndex;
@@ -637,25 +637,25 @@ namespace
 // src: PC_PDB_2019 0x1412bd280
 void SetPlayTime(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntry)
 {
-    const char* pPlayTime = apEntry->GetPlayTime();
-    if (pPlayTime == 0 || *pPlayTime == 0)
+    const char* pplayTime = apEntry->GetPlayTime();
+    if (pplayTime == 0 || *pplayTime == 0)
     {
         Scaleform::GFx::Value playTime("");
         arPanelObj.SetMember("playTime", playTime);
     }
-    else if (strchr(pPlayTime, '.'))
+    else if (strchr(pplayTime, '.'))
     {
-        Scaleform::GFx::Value playTime(pPlayTime);
+        Scaleform::GFx::Value playTime(pplayTime);
         arPanelObj.SetMember("playTime", playTime);
     }
-    else if (strlen(pPlayTime) == 6)
+    else if (strlen(pplayTime) == 6)
     {
         char day[10] = {};
         char min[10] = {};
         char sec[10] = {};
-        strncpy_s(day, 3, pPlayTime, 2);
-        strncpy_s(min, 3, pPlayTime + 2, 2);
-        strncpy_s(sec, 3, pPlayTime + 4, 2);
+        strncpy_s(day, 3, pplayTime, 2);
+        strncpy_s(min, 3, pplayTime + 2, 2);
+        strncpy_s(sec, 3, pplayTime + 4, 2);
         char* end;
         char buffer[260];
         BSsprintf(buffer, sizeof(buffer), "%u%s.%u%s.%u%s.%u%s.%u%s.%u%s",

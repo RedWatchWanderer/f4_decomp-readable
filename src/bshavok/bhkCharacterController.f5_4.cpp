@@ -910,7 +910,7 @@ bool bhkCharacterController::IsStep(hknpCharacterProxy::Contact const &arResult)
                 const hkSimdFloat32 contactHeight = contactPos.getComponent(2);
                 hkVector4f rayFrom;
                 GetPositionImpl(rayFrom, true);
-                const int iSurface = pOrientationCtrl->GetStepSurface(this, contactPos, rayFrom);
+                const int iclosestIdxC = pOrientationCtrl->GetStepSurface(this, contactPos, rayFrom);
 
                 hkVector4f contactNorm;
                 contactNorm.setSub(rayFrom, contactPos);
@@ -919,7 +919,7 @@ bool bhkCharacterController::IsStep(hknpCharacterProxy::Contact const &arResult)
                 if (arResult.m_normal.dot<3>(contactNorm).getReal() < 0.0f && !(iFlags & 1))
                     bstairMaterialOnly = true;
 
-                if (iSurface == -1)
+                if (iclosestIdxC == -1)
                     rayFrom(2) += fStepHeight + StepHeightMod;
 
                 contactPos(2) = rayFrom.getComponent(2).getReal();
@@ -928,7 +928,7 @@ bool bhkCharacterController::IsStep(hknpCharacterProxy::Contact const &arResult)
                 bool bAbove = fRise > 0.0f;
                 if (fRise > fMaxStep && !bstairMaterialOnly)
                     bstairMaterialOnly =
-                        pOrientationCtrl->RejectStep(this, fMaxStep, contactHeight.getReal(), iSurface, &bAbove);
+                        pOrientationCtrl->RejectStep(this, fMaxStep, contactHeight.getReal(), iclosestIdxC, &bAbove);
                 if (!bstairMaterialOnly)
                 {
                     bool bHit = false;

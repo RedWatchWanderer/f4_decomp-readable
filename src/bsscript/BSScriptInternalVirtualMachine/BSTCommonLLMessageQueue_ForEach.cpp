@@ -156,8 +156,8 @@ void BSTCommonLLMessageQueue<T>::ForEach(F& akFunctor) const
         bLocked = this->TryLock();
         if (bLocked) {
             _mm_mfence();
-            for (BSTFreeListElem<T>* pElem = pHead; pElem; pElem = pElem->pNext) {
-                if (akFunctor(*reinterpret_cast<const T*>(pElem->RawElem)) == BSContainer::kStop) {
+            for (BSTFreeListElem<T>* pelem = pHead; pelem; pelem = pelem->pNext) {
+                if (akFunctor(*reinterpret_cast<const T*>(pelem->RawElem)) == BSContainer::kStop) {
                     break;
                 }
             }

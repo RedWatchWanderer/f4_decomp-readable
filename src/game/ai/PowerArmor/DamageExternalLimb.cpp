@@ -228,8 +228,8 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
         return;
     }
 
-    ActorValueInfo* pActorValue = arExternalBodyPart.pActorValue;
-    if (pActorValue && pActorValue->eAVType == 5)
+    ActorValueInfo* plimbCondition = arExternalBodyPart.pActorValue;
+    if (plimbCondition && plimbCondition->eAVType == 5)
     {
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > haggressor = arHitData.hAggressor;
         flimbDamage = arHitData.fTargetedLimbDamage;
@@ -246,17 +246,17 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
             BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModTargetDamage, spaggressor, &targetInstance,
                                             pweaponObject ? &rweapon : &unarmedInstance, &flimbDamage);
         }
-        float fcurrent = arHitActor.GetActorValue(*pActorValue);
-        if (fcurrent > 0.0f && !(fcurrent - flimbDamage > 0.0f))
+        float flimbConditionPre = arHitActor.GetActorValue(*plimbCondition);
+        if (flimbConditionPre > 0.0f && !(flimbConditionPre - flimbDamage > 0.0f))
         {
             arHitActor.OnCrippleLimb(&arExternalBodyPart);
             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hhitActor;
             const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& rhitActor = *TESObjectREFR_GetHandle(&arHitActor, &hhitActor);
             NiPointer<TESObjectREFR> sphitActor;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rhitActor, sphitActor);
-            TESObjectREFR_Events::SendLimbCrippleEvent(*pActorValue, true, sphitActor, false);
+            TESObjectREFR_Events::SendLimbCrippleEvent(*plimbCondition, true, sphitActor, false);
         }
-        arHitActor.ModActorValue(AVM_DAMAGE, *pActorValue, -flimbDamage, spaggressor);
+        arHitActor.ModActorValue(AVM_DAMAGE, *plimbCondition, -flimbDamage, spaggressor);
     }
 }
 }

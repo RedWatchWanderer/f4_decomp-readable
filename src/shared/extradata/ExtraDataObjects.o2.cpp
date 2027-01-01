@@ -645,15 +645,15 @@ struct BSTArray_BSTTuple_BSFixedString_BSFixedString
 
 void BSTArray_ConstructDefaultItems_BSTTuple_BSFixedString(BSTArray_BSTTuple_BSFixedString_BSFixedString* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSTTuple_BSFixedString_BSFixedString* entry = &owner->pBuffer[aiStartIndex];
+    BSTTuple_BSFixedString_BSFixedString* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != 0)
+        if (ploc != 0)
         {
-            BSFixedString_ctor(&entry->First);
-            BSFixedString_ctor(&entry->Second);
+            BSFixedString_ctor(&ploc->First);
+            BSFixedString_ctor(&ploc->Second);
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSTTuple_BSFixedString
@@ -754,14 +754,14 @@ SubGraphData* SubGraphData_ctor_BGSAnimationSubGraphDataSingleton(SubGraphData* 
 void BSTArray_ConstructDefaultItems_SubGraphData(EntryArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
     SubGraphData* entries = array->storageFlags & 0x80000000u ? array->inlineEntries : array->heapEntries;
-    SubGraphData* entry = entries + aiStartIndex;
+    SubGraphData* ploc = entries + aiStartIndex;
     if (aiCount == 0)
         return;
 
-    for (size_t remaining = aiCount; remaining != 0; --remaining, ++entry)
+    for (size_t remaining = aiCount; remaining != 0; --remaining, ++ploc)
     {
-        if (entry)
-            SubGraphData_ctor_BGSAnimationSubGraphDataSingleton(entry);
+        if (ploc)
+            SubGraphData_ctor_BGSAnimationSubGraphDataSingleton(ploc);
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_SubGraphData
@@ -799,11 +799,11 @@ struct SmallItemArray
 // Default-constructs count items starting at index.
 void SmallItemArray::BSTArray_ConstructDefaultItems_SubgraphHandle_8(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SmallItem* item = &data()[aiStartIndex];
+    SmallItem* ploc = &data()[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (item) SmallItem;
-        ++item;
+        new (ploc) SmallItem;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_SubgraphHandle_8
@@ -829,13 +829,13 @@ struct BSTArray_BSTSmallArray_SubgraphHandle_2
 
 void BSTArray_BSTSmallArray_SubgraphHandle_2::BSTArray_ConstructDefaultItems_BSTSmallArray(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* e = &pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++e)
+    Element* ploc = &pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
-        if (e)
+        if (ploc)
         {
-            e->flags = 0x80000000;
-            BSTArrayBase_ctor(&e->base);
+            ploc->flags = 0x80000000;
+            BSTArrayBase_ctor(&ploc->base);
         }
     }
 }
@@ -859,12 +859,12 @@ struct BSFixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void BSFixedStringArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSFixedString* item = &static_cast<BSFixedString*>(data)[aiStartIndex];
+    BSFixedString* ploc = &static_cast<BSFixedString*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->BSFixedString_ctor();
+        if (ploc) {
+            ploc->BSFixedString_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructDefaultItems
@@ -1108,10 +1108,10 @@ struct BSTArray_BSTSmallArray_SubgraphHandle_2
 
 void BSTArray_BSTSmallArray_SubgraphHandle_2::DestroyItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SmallArray* item = pBuffer + aiStartIndex;
+    SmallArray* ploc = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        item->~SmallArray();
-        ++item;
+        ploc->~SmallArray();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_SubgraphHandle
@@ -1465,26 +1465,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_5(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_5
 
@@ -1500,26 +1500,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_TESPackage(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_ExtraDataObjects_2
 
@@ -1535,26 +1535,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects_2
 
@@ -1570,26 +1570,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_6(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_6
 
@@ -1608,22 +1608,22 @@ struct HashTable {
 
 HashEntry* BSTScatterTableKernel_GetAt_ExtraDataObjects_7(HashTable* table, HashEntry* apTable, uint32_t aHashValue, const layout::BSFixedString* aKey)
 {
-    HashEntry* result = nullptr;
+    HashEntry* presult = nullptr;
     if (apTable != nullptr) {
         size_t index = (size_t)(table->bucketCount - 1) & aHashValue;
-        HashEntry* item = &apTable[index];
-        if (item != nullptr && item->next != nullptr) {
+        HashEntry* pentry = &apTable[index];
+        if (pentry != nullptr && pentry->next != nullptr) {
             layout::BSStringPool_Entry* wanted = aKey->pData;
             do {
-                if (item->key == reinterpret_cast<uint64_t>(wanted)) {
-                    result = item;
+                if (pentry->key == reinterpret_cast<uint64_t>(wanted)) {
+                    presult = pentry;
                     break;
                 }
-                item = item->next;
-            } while (item != nullptr && item != table->end);
+                pentry = pentry->next;
+            } while (pentry != nullptr && pentry != table->end);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7
 
@@ -1955,10 +1955,10 @@ extern BSTDefaultScatterTable<const BGSRefAlias*, BGSKeywordForm*> BGSRefAlias_A
 // src: PC_PDB_2019 0x1400da140
 bool BGSRefAlias::HasKeyword(const BGSKeyword* apKeyword) const
 {
-    BGSKeywordForm* keywords = 0;
-    BGSRefAlias_AllKeywordDataMap_at_8.GetAt(this, keywords);
-    if (keywords)
-        return keywords->HasKeyword(apKeyword, 0);
+    BGSKeywordForm* pKeywordData = 0;
+    BGSRefAlias_AllKeywordDataMap_at_8.GetAt(this, pKeywordData);
+    if (pKeywordData)
+        return pKeywordData->HasKeyword(apKeyword, 0);
     return false;
 }
 }   // namespace ns_BGSRefAlias_HasKeyword
@@ -2276,15 +2276,15 @@ bool BSTArray_BSTSmallArray_SubgraphHandle_2::InitialSetup(uint32_t aiReserveSiz
     LocalFunc func;
     func.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     func.allocator = this;
-    bool ok = BSTArrayBase_InitialReserve(&iSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(BSTSmallArray_SubgraphHandle_2));
-    if (ok && aiInitialSize) {
+    bool bres = BSTArrayBase_InitialReserve(&iSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(BSTSmallArray_SubgraphHandle_2));
+    if (bres && aiInitialSize) {
         BSTSmallArray_SubgraphHandle_2* p = pBuffer;
         for (uint32_t i = 0; i < aiInitialSize; ++i) {
             ::new (&p[i]) BSTSmallArray_SubgraphHandle_2();
         }
         iSize = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_BSTSmallArray
 
@@ -2305,16 +2305,16 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Insert(HeapPointerArray* array, uint32_t aiIndex, const BSTTuple_BGSKeyword_ptr_bool* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    bool ok = BSTArrayBase_InsertUninitialized(&array->count, allocator, static_cast<void**>(array->data),
+    bool bres = BSTArrayBase_InsertUninitialized(&array->count, allocator, static_cast<void**>(array->data),
                             array->capacity, aiIndex, sizeof(BSTTuple_BGSKeyword_ptr_bool));
-    if (ok) {
+    if (bres) {
         BSTTuple_BGSKeyword_ptr_bool* target = static_cast<BSTTuple_BGSKeyword_ptr_bool*>(array->data) + aiIndex;
         if (target != 0) {
             target->First = aValue->First;
             target->Second = aValue->Second;
         }
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Insert
 
@@ -2333,15 +2333,15 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t aiIndex, const BGSRefAliasInstanceData* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex,
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex,
                                   sizeof(BGSRefAliasInstanceData));
-    if (inserted) {
+    if (bres) {
         BGSRefAliasInstanceData* slot = &static_cast<BGSRefAliasInstanceData*>(array->allocator.data)[aiIndex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert
 
@@ -3081,24 +3081,24 @@ void BSTScatterTableBase_Rehash_BSMagicShaderParticles(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -3142,24 +3142,24 @@ void BSTScatterTableBase_Rehash_ExtraAnimSounds(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -4676,25 +4676,25 @@ bool BSTArrayHeapAllocator_Reallocate(IntegerArray* array, uint32_t capacity, ui
 
 bool IntegerArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool success = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear();
     }
     else if (aiNewSize == count)
     {
-        success = aiNewSize == count;
+        bres = aiNewSize == count;
     }
     else if (aiNewSize > capacity)
     {
-        success = capacity == 0
+        bres = capacity == 0
             ? BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(*entries))
             : BSTArrayHeapAllocator_Reallocate(this, aiNewSize, count, 0, 0, sizeof(*entries));
     }
 
-    if (success)
+    if (bres)
         count = aiNewSize;
-    return success;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize
 
@@ -4714,24 +4714,24 @@ struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool FloatArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(float) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(float) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(float) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(float) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_SetSize
 
@@ -4754,24 +4754,24 @@ struct BGSKeywordPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool BGSKeywordPtrArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BGSKeyword*));
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BGSKeyword*));
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BGSKeyword*));
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BGSKeyword*));
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_SetSize
 
@@ -4789,24 +4789,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BGSKeyword_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_SetSize
 
@@ -4827,24 +4827,24 @@ struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSTTupleBGSKeywordBoolArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_SetSize
 
@@ -4882,7 +4882,7 @@ typedef BSTTuple<BSFixedString, BSFixedString> StringPair;
 template <>
 bool BSTArray<StringPair, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             StringPair* it = (StringPair*)data;
@@ -4897,14 +4897,14 @@ bool BSTArray<StringPair, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(StringPair));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(StringPair));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(StringPair));
-            if (ok)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(StringPair));
+            if (bres)
                 ConstructDefaultItems(size, aiNewSize - size);
         } else if (aiNewSize < size) {
             DestructItems(aiNewSize, size - aiNewSize);
@@ -4912,9 +4912,9 @@ bool BSTArray<StringPair, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
             ConstructDefaultItems(size, aiNewSize - size);
         }
     }
-    if (ok)
+    if (bres)
         size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSFixedString
 
@@ -5032,27 +5032,27 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
 }
 
 bool __fastcall Array::Resize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
         }
-        if (ok) {
+        if (bres) {
             ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_SetSize
 
@@ -5332,24 +5332,24 @@ struct BoolArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool BoolArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 1  /* sizeof(bool) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 1  /* sizeof(bool) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(bool) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(bool) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_SetSize
 

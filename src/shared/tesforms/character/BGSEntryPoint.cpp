@@ -458,7 +458,7 @@ bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwne
     return false;
   bool handled = false;
   if (apPerkOwner->HasPerkEntries(static_cast<unsigned char>(aeEntryPoint))) {
-    unsigned char ucNumFilters = BGSEntryPoint_EntryPoints_0_FilterParameters_cCount[aeEntryPoint].ucNumFilters;
+    unsigned char cparameterNum = BGSEntryPoint_EntryPoints_0_FilterParameters_cCount[aeEntryPoint].ucNumFilters;
     unsigned int eFunctionType = BGSEntryPoint_EntryPoints_0_FilterParameters_cCount[aeEntryPoint].eFunctionType;
     unsigned char ucNumArguments = BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount[eFunctionType].ucNumArguments;
     BGSObjectInstance ownerInstance(apPerkOwner, apPerkOwner->spExtraList->GetInstanceData());
@@ -467,7 +467,7 @@ bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwne
     pfilterForms[0] = &ownerInstance;
     va_list argList;
     va_start(argList, apPerkOwner);
-    for (unsigned int i = 1; i < ucNumFilters; ++i)
+    for (unsigned int i = 1; i < cparameterNum; ++i)
       pfilterForms[i] = va_arg(argList, void *);
     bool valid = true;
     for (unsigned int i = 0; i < ucNumArguments; ++i) {
@@ -483,7 +483,7 @@ bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwne
       visitor.eFunctionType = eFunctionType;
       visitor.pFilterForms = pfilterForms;
       visitor.pFunctionArguments = pfunctionArguments;
-      visitor.cParameterNum = ucNumFilters;
+      visitor.cParameterNum = cparameterNum;
       visitor.cArgumentNum = ucNumArguments;
       apPerkOwner->VisitPerkEntries(static_cast<unsigned char>(aeEntryPoint),
                                     *reinterpret_cast<PerkEntryVisitor *>(&visitor));

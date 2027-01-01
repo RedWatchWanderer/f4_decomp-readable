@@ -606,14 +606,14 @@ struct ObjectReference
 ObjectReference& ObjectReference::BSTSmartPointer_operator_assign_BSPathingLOSGridMap_PathingRequestLOS(const ObjectReference& source)
 {
     ReferenceCountedObject* replacement = source.object;
-    ReferenceCountedObject* previous = object;
-    if (replacement != previous)
+    ReferenceCountedObject* ptmp = object;
+    if (replacement != ptmp)
     {
         if (replacement)
             _InterlockedIncrement(&replacement->References());
         object = replacement;
-        if (previous && _InterlockedDecrement(&previous->References()) == 0)
-            delete previous;
+        if (ptmp && _InterlockedDecrement(&ptmp->References()) == 0)
+            delete ptmp;
     }
     return *this;
 }
@@ -939,11 +939,11 @@ public:
 };
 
 bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, const BSTArray_NiPoint3* arVal) {
-    uint32_t count = arVal->iSize;
-    arStream->reserve(count);
-    if (count == 0)
+    uint32_t isize = arVal->iSize;
+    arStream->reserve(isize);
+    if (isize == 0)
         return true;
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < isize; ++i) {
         const NiPoint3& v = arVal->pBuffer[i];
         arStream->add(v.x);
         arStream->add(v.y);

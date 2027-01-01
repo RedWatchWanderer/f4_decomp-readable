@@ -229,14 +229,14 @@ BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::ContainerM
     const InventoryUserUIInterfaceEntry& arEntry) const
 {
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.uiID);
-    if (item && !__this->IsPlantedExplosiveWeapon(*item, arEntry.GetFirstStack())) {
-        float fweight = GetStackWeight(*item, arEntry.GetFirstStack());
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.uiID);
+    if (pitem && !__this->IsPlantedExplosiveWeapon(*pitem, arEntry.GetFirstStack())) {
+        float fweight = GetStackWeight(*pitem, arEntry.GetFirstStack());
         fweight = fweight > 0.0f ? fweight : 0.0f;
-        unsigned int value = item->GetInventoryValue(arEntry.GetFirstStack(), false);
-        if (fPackratRatio.uValue.f == FLT_MAX || !(fweight > 0.0f) || float(value) / fweight > fPackratRatio.uValue.f) {
-            ContainerMenu::TRANSFER_RESULT transfer = __this->TransferItem(arEntry, unsigned int(-1), true);
-            if (transfer == ContainerMenu::kTransferFailed || transfer == ContainerMenu::kTransferTooHeavy) {
+        unsigned int uivalue = pitem->GetInventoryValue(arEntry.GetFirstStack(), false);
+        if (fPackratRatio.uValue.f == FLT_MAX || !(fweight > 0.0f) || float(uivalue) / fweight > fPackratRatio.uValue.f) {
+            ContainerMenu::TRANSFER_RESULT transResult = __this->TransferItem(arEntry, unsigned int(-1), true);
+            if (transResult == ContainerMenu::kTransferFailed || transResult == ContainerMenu::kTransferTooHeavy) {
                 eresult = BSContainer::kStop;
             }
         }

@@ -180,8 +180,8 @@ void ExtraDataList::SetNavMeshPortal(ExtraNavMeshPortal* apPortal)
 {
     ScopedMemoryContext context(94);
     if (!ExtraDataList_GetExtraData(this, kExtraData_NavMeshPortal)) {
-        ExtraNavMeshPortal* pExtra = new ExtraNavMeshPortal(apPortal->kData);
-        AddExtra(pExtra);
+        ExtraNavMeshPortal* pextra = new ExtraNavMeshPortal(apPortal->kData);
+        AddExtra(pextra);
     }
 }
 }   // namespace ns_ExtraDataList_SetNavMeshPortal

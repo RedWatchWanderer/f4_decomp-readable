@@ -73,7 +73,7 @@ unsigned char CombatCoverEdge::GetCoverHeight(float afOffset)
 {
     BSTSmartPointer_BSNavmesh spnavmesh;
     spnavmesh.pPtr = 0;
-    unsigned char result = 0;
+    unsigned char uccoverHeight = 0;
     void* navmeshInfo = hEdge_pNavMeshInfo;
     if (navmeshInfo != 0)
     {
@@ -89,16 +89,16 @@ unsigned char CombatCoverEdge::GetCoverHeight(float afOffset)
                     if (index == endIndex)
                     {
                         Object2* edge = BSNavmesh_QCoverEdge(spnavmesh.pPtr, index);
-                        result = edge->flags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
+                        uccoverHeight = edge->flags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
                     }
                     else
                     {
                         float ratio = afOffset / fLength;
-                        if (index <= endIndex && result == 0)
+                        if (index <= endIndex && uccoverHeight == 0)
                         {
                             do
                             {
-                                if (result != 0)
+                                if (uccoverHeight != 0)
                                 {
                                     break;
                                 }
@@ -109,7 +109,7 @@ unsigned char CombatCoverEdge::GetCoverHeight(float afOffset)
                                     float vertexPosition2 = BSNavmeshCoverUtilities_GetVertexPosition(edge, 0);
                                     if (vertexPosition2 <= ratio)
                                     {
-                                        result = edge->flags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
+                                        uccoverHeight = edge->flags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
                                     }
                                 }
                                 index++;
@@ -128,7 +128,7 @@ unsigned char CombatCoverEdge::GetCoverHeight(float afOffset)
             smartPtr->vf0(1);
         }
     }
-    return result;
+    return uccoverHeight;
 }
 }   // namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities
 
@@ -200,9 +200,9 @@ bool CombatCoverEdge::GetCoverHeight(float afStartOffset, float afEndOffset, uns
     arucMaxCoverHeight = 0;
     unsigned short usIndex = usCoverEdgeIndexArray[0];
     if (usIndex == usCoverEdgeIndexArray[1]) {
-      const BSNavmeshCoverEdge &rEdge = spnavmesh->QCoverEdge(usIndex);
-      arucMinCoverHeight = Min<unsigned char>(arucMinCoverHeight, rEdge.ucFlags & BSNavmeshCoverEdgeBase_HEIGHT_MASK);
-      arucMaxCoverHeight = rEdge.ucFlags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
+      const BSNavmeshCoverEdge &navmeshCoverEdge = spnavmesh->QCoverEdge(usIndex);
+      arucMinCoverHeight = Min<unsigned char>(arucMinCoverHeight, navmeshCoverEdge.ucFlags & BSNavmeshCoverEdgeBase_HEIGHT_MASK);
+      arucMaxCoverHeight = navmeshCoverEdge.ucFlags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
     } else {
       float fInvLength = 1.0f / fLength;
       float fStart = fInvLength * afStartOffset;
@@ -468,9 +468,9 @@ struct CombatCoverSearchData {
 // True when the point lies between the inner radius and the outer radius plus the margin.
 bool CombatCoverSearchData::CombatCoverSearchData_CheckRange(const NiPoint3& arLocation, float afMaxRangeBuffer) const
 {
-    float distanceSquared = (arLocation - ThreatLocation).SqrLength();
+    float fdistanceSquared = (arLocation - ThreatLocation).SqrLength();
     float outer = afMaxRangeBuffer + MaximumRange_fMaxRange;
-    return distanceSquared >= MaximumRange_fMinRange * MaximumRange_fMinRange && distanceSquared <= outer * outer;
+    return fdistanceSquared >= MaximumRange_fMinRange * MaximumRange_fMinRange && fdistanceSquared <= outer * outer;
 }
 }   // namespace ns_CombatCoverSearchData_CheckRange
 
@@ -948,60 +948,60 @@ bool CombatCoverUtilities::FindConnectedCoverLocations(
 {
     BSNavmeshInfo* pNavmeshInfo = apCoverLocation->CoverEdge.hEdge.pNavMeshInfo;
     if (pNavmeshInfo && pNavmeshInfo->pNavMesh) {
-        BSNavmesh* pNavmesh = pNavmeshInfo->pNavMesh;
-        uint16_t usCoverIndex = GetCoverIndex(apCoverLocation->CoverEdge, apCoverLocation->fCoverOffset);
-        if (pNavmesh && usCoverIndex != 0xFFFF) {
+        BSNavmesh* pnavmesh = pNavmeshInfo->pNavMesh;
+        uint16_t uscoverIndex = GetCoverIndex(apCoverLocation->CoverEdge, apCoverLocation->fCoverOffset);
+        if (pnavmesh && uscoverIndex != 0xFFFF) {
             // Q14: high height read first, then the smaller of the two by a conditional
             uint8_t ucHigh = apCoverSearch->SearchData.ucActorHighCoverHeight;
             uint8_t ucLow = apCoverSearch->SearchData.ucActorLowCoverHeight;
             uint8_t ucHeight = (ucLow < ucHigh) ? ucLow : ucHigh;
-            uint32_t usLeftIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pNavmesh, usCoverIndex, 0);
-            uint32_t usRightIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pNavmesh, usCoverIndex, 1);
+            uint32_t usLeftIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pnavmesh, uscoverIndex, 0);
+            uint32_t usRightIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pnavmesh, uscoverIndex, 1);
             NiPoint3 vertexArray[2];
-            BSNavmeshCoverUtilities::GetCoverEdgeVertices(pNavmesh, usLeftIndex, usRightIndex, vertexArray[0], vertexArray[1]);
-            CombatNavmeshCoverEdge startNavmeshEdge(pNavmesh, apCoverLocation->CoverEdge.usCoverEdgeIndexArray[0], vertexArray[0], vertexArray[1]);
+            BSNavmeshCoverUtilities::GetCoverEdgeVertices(pnavmesh, usLeftIndex, usRightIndex, vertexArray[0], vertexArray[1]);
+            CombatNavmeshCoverEdge startNavmeshEdge(pnavmesh, apCoverLocation->CoverEdge.usCoverEdgeIndexArray[0], vertexArray[0], vertexArray[1]);
             apCoverSearch->fCurrentCoverOffset = apCoverLocation->fCoverOffset;
             apCoverSearch->fCurrentDistance = 0.0f;
-            uint32_t uiFlags = FindConnectedCoverLocations(startNavmeshEdge, apCoverSearch, usLeftIndex, usRightIndex, ucHeight, arConnectedCoverLocationArray);
+            uint32_t uivalidDirections = FindConnectedCoverLocations(startNavmeshEdge, apCoverSearch, usLeftIndex, usRightIndex, ucHeight, arConnectedCoverLocationArray);
 
             apCoverSearch->fCurrentCoverOffset = FLT_MAX;
-            float fDist = (uiFlags & 1) ? apCoverLocation->fCoverOffset : real_7f7fffff;
+            float fDist = (uivalidDirections & 1) ? apCoverLocation->fCoverOffset : real_7f7fffff;
             while (fDist < afMaxDistance) {
-                uint16_t usNextIndex = BSNavmeshCoverUtilities::FindConnectedCoverEdge(pNavmesh, usLeftIndex, 0);
-                if (usNextIndex == 0xFFFF || BSNavmeshCoverUtilities::GetConnectionHeight(pNavmesh, usLeftIndex, usNextIndex, 0) < ucHeight) {
+                uint16_t uscurrentCoverIndexEnd = BSNavmeshCoverUtilities::FindConnectedCoverEdge(pnavmesh, usLeftIndex, 0);
+                if (uscurrentCoverIndexEnd == 0xFFFF || BSNavmeshCoverUtilities::GetConnectionHeight(pnavmesh, usLeftIndex, uscurrentCoverIndexEnd, 0) < ucHeight) {
                     break;
                 }
-                usLeftIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pNavmesh, usNextIndex, 0);
+                usLeftIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pnavmesh, uscurrentCoverIndexEnd, 0);
                 NiPoint3 connectedVertexArray[2];
                 CombatNavmeshCoverEdge navmeshEdge;
 
-                BSNavmeshCoverUtilities::GetCoverEdgeVertices(pNavmesh, usLeftIndex, usNextIndex, connectedVertexArray[0], connectedVertexArray[1]);
-                navmeshEdge.InitInlined(pNavmesh, BSNavmeshCoverUtilities::FindContinuousEdgeExtent(pNavmesh, usLeftIndex, 0), connectedVertexArray[0], connectedVertexArray[1]);
+                BSNavmeshCoverUtilities::GetCoverEdgeVertices(pnavmesh, usLeftIndex, uscurrentCoverIndexEnd, connectedVertexArray[0], connectedVertexArray[1]);
+                navmeshEdge.InitInlined(pnavmesh, BSNavmeshCoverUtilities::FindContinuousEdgeExtent(pnavmesh, usLeftIndex, 0), connectedVertexArray[0], connectedVertexArray[1]);
                 apCoverSearch->fCurrentDistance = fDist;
-                uint32_t uiHit = FindConnectedCoverLocations(navmeshEdge, apCoverSearch, usLeftIndex, usNextIndex, ucHeight, arConnectedCoverLocationArray);
-                fDist += (uiHit & 1) ? navmeshEdge.GetLength() : real_7f7fffff;
+                uint32_t uicurrentValidDirections = FindConnectedCoverLocations(navmeshEdge, apCoverSearch, usLeftIndex, uscurrentCoverIndexEnd, ucHeight, arConnectedCoverLocationArray);
+                fDist += (uicurrentValidDirections & 1) ? navmeshEdge.GetLength() : real_7f7fffff;
             }
 
             // Q14: the backward default is read before the cover offset store
             float fBackDist = real_7f7fffff;
             apCoverSearch->fCurrentCoverOffset = -FLT_MAX;
-            if (uiFlags & 2) {
+            if (uivalidDirections & 2) {
                 fBackDist = apCoverLocation->CoverEdge.fLength - apCoverLocation->fCoverOffset;
             }
             while (fBackDist < afMaxDistance) {
-                uint16_t usNextIndex = BSNavmeshCoverUtilities::FindConnectedCoverEdge(pNavmesh, usRightIndex, 1);
-                if (usNextIndex == 0xFFFF || BSNavmeshCoverUtilities::GetConnectionHeight(pNavmesh, usRightIndex, usNextIndex, 1) < ucHeight) {
+                uint16_t uscurrentCoverIndexStart = BSNavmeshCoverUtilities::FindConnectedCoverEdge(pnavmesh, usRightIndex, 1);
+                if (uscurrentCoverIndexStart == 0xFFFF || BSNavmeshCoverUtilities::GetConnectionHeight(pnavmesh, usRightIndex, uscurrentCoverIndexStart, 1) < ucHeight) {
                     break;
                 }
-                usRightIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pNavmesh, usNextIndex, 1);
+                usRightIndex = BSNavmeshCoverUtilities::FindContinuousConnectedEdgeExtent(pnavmesh, uscurrentCoverIndexStart, 1);
                 NiPoint3 connectedVertexArray[2];
                 CombatNavmeshCoverEdge navmeshEdge;
 
-                BSNavmeshCoverUtilities::GetCoverEdgeVertices(pNavmesh, usNextIndex, usRightIndex, connectedVertexArray[0], connectedVertexArray[1]);
-                navmeshEdge.InitInlined(pNavmesh, usNextIndex, connectedVertexArray[0], connectedVertexArray[1]);
+                BSNavmeshCoverUtilities::GetCoverEdgeVertices(pnavmesh, uscurrentCoverIndexStart, usRightIndex, connectedVertexArray[0], connectedVertexArray[1]);
+                navmeshEdge.InitInlined(pnavmesh, uscurrentCoverIndexStart, connectedVertexArray[0], connectedVertexArray[1]);
                 apCoverSearch->fCurrentDistance = fBackDist;
-                uint32_t uiHit = FindConnectedCoverLocations(navmeshEdge, apCoverSearch, usNextIndex, usRightIndex, ucHeight, arConnectedCoverLocationArray);
-                fBackDist += (uiHit & 2) ? navmeshEdge.GetLength() : real_7f7fffff;
+                uint32_t uicurrentValidDirections = FindConnectedCoverLocations(navmeshEdge, apCoverSearch, uscurrentCoverIndexStart, usRightIndex, ucHeight, arConnectedCoverLocationArray);
+                fBackDist += (uicurrentValidDirections & 2) ? navmeshEdge.GetLength() : real_7f7fffff;
             }
         }
     }

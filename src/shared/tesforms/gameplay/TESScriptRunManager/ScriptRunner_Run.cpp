@@ -156,7 +156,7 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
     m_ifNested = 0;
     m_ifFlags[0] = 0;
 
-    unsigned int uiOffset = 0;
+    unsigned int uiDataOffset = 0;
 
     if (apOwnerObject != nullptr)
         m_currentObject = reinterpret_cast<TESObject*>(apOwnerObject->data.pObjectReference);
@@ -189,26 +189,26 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
     unsigned int uiSkipLines = iSkipLines;
     TESObjectREFR* pReferencedRef = nullptr;
     bool bScriptStopped = false;
-    unsigned int auiCurrentLine = 0;
+    unsigned int icurrentLine = 0;
     int iLineSize;
 
-    while (uiOffset < apScript->m_header.dataSize)
+    while (uiDataOffset < apScript->m_header.dataSize)
     {
         m_global = nullptr;
 
-        ++auiCurrentLine;
+        ++icurrentLine;
 
-        SCRIPT_OUTPUT eOutput = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + uiOffset));
+        SCRIPT_OUTPUT eNextExp = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + uiDataOffset));
 
         bool bSkipLine = uiSkipLines != 0;
 
-        uiOffset += 2;
+        uiDataOffset += 2;
 
-        if (eOutput == FLOW_REFERENCE_FUNCTION)
+        if (eNextExp == FLOW_REFERENCE_FUNCTION)
         {
-            unsigned int uiRefObjectIndex = static_cast<unsigned int>(*reinterpret_cast<const short*>(apScript->m_data + uiOffset));
+            unsigned int uiRefObjectIndex = static_cast<unsigned int>(*reinterpret_cast<const short*>(apScript->m_data + uiDataOffset));
             bool bIsVariable = false;
-            uiOffset += 2;
+            uiDataOffset += 2;
 
             if (!bSkipLine)
             {
@@ -222,12 +222,12 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
                 }
             }
 
-            eOutput = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + uiOffset));
-            uiOffset += 2;
+            eNextExp = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + uiDataOffset));
+            uiDataOffset += 2;
 
             if (!bSkipLine && pReferencedRef == nullptr && !bIsVariable)
             {
-                SCRIPT_FUNCTION* pFunctionDef = ScriptCompiler::GetFunctionDef(eOutput);
+                SCRIPT_FUNCTION* pFunctionDef = ScriptCompiler::GetFunctionDef(eNextExp);
                 if (pFunctionDef != nullptr)
                     ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", pFunctionDef->pFunctionName,
                                              apScript->GetFormEditorID());
@@ -243,9 +243,9 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
             pReferencedRef = nullptr;
         }
 
-        int lineSize = *reinterpret_cast<const short*>(apScript->m_data + uiOffset);
+        int lineSize = *reinterpret_cast<const short*>(apScript->m_data + uiDataOffset);
         iLineSize = lineSize;
-        uiOffset += 2;
+        uiDataOffset += 2;
 
         if (uiSkipLines != 0)
         {
@@ -253,14 +253,14 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
         }
         else
         {
-            if (eOutput == FLOW_RETURN)
+            if (eNextExp == FLOW_RETURN)
                 break;
 
             if (pReferencedRef == nullptr)
                 pReferencedRef = Script_pScopeRef;
 
-            if (!EvaluateLine(apScript, eOutput, pReferencedRef, iLineSize, uiOffset, iSkipLines,
-                              auiCurrentLine, false, false))
+            if (!EvaluateLine(apScript, eNextExp, pReferencedRef, iLineSize, uiDataOffset, iSkipLines,
+                              icurrentLine, false, false))
             {
                 bScriptStopped = true;
                 break;
@@ -270,7 +270,7 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
             uiSkipLines = iSkipLines;
         }
 
-        uiOffset += lineSize;
+        uiDataOffset += lineSize;
     }
 
     if (!abIsPartialScript && !bScriptStopped)

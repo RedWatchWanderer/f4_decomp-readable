@@ -136,8 +136,8 @@ bool latentMem_ObjectReference_PlaySyncedAnimationAndWaitSS(BSScript::IVirtualMa
             TESObjectREFR* pOtherActor = arg3->cFormType == ACHR_ID ? arg3 : 0;
             if (!pOtherActor) {
                 bool bplaying1 = pSelf->NotifyAnimationGraphImpl(sanim1);
-                bool bplaying2 = arg3->NotifyAnimationGraphImpl(sanim2);
-                bresult = bplaying1 || bplaying2;
+                bool bsecondSucceded = arg3->NotifyAnimationGraphImpl(sanim2);
+                bresult = bplaying1 || bsecondSucceded;
                 if (bresult) {
                     BSTArray<AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator> kevents;
                     if (bplaying1) {
@@ -149,7 +149,7 @@ bool latentMem_ObjectReference_PlaySyncedAnimationAndWaitSS(BSScript::IVirtualMa
                         }
                         new (static_cast<AnimCallbackMgr::AnimEvent*>(kevents.data) + uiIndex) AnimCallbackMgr::AnimEvent(kevent);
                     }
-                    if (bplaying2) {
+                    if (bsecondSucceded) {
                         AnimCallbackMgr::AnimEvent kevent = { arg3->iFormID, sevent2 };
                         unsigned int uiIndex;
                         {

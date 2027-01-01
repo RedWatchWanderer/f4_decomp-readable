@@ -476,20 +476,20 @@ void AnimationClipDataSingleton::AddSubgraphDataHelper(const SubgraphIdentifier&
 {
     bool bShouldAdd = true;
     SubgraphClipData* pdataToAdd;
-    SubgraphClipData* pexistingData = 0;    // Q14: the existing entry's value across the read lock, kept for the bytes (the PDB lists no such local; the first lookup written into pdataToAdd makes the target DIFFER)
+    SubgraphClipData* poldSubgraphClipData = 0;    // Q14: the existing entry's value across the read lock, kept for the bytes (the PDB lists no such local; the first lookup written into pdataToAdd makes the target DIFFER)
     bool bFound;
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(ClipDataSingletonLock);
-        bFound = mSubgraphData.GetAt(arIdentifierC, pexistingData);
+        bFound = mSubgraphData.GetAt(arIdentifierC, poldSubgraphClipData);
     }
     if (bFound)
     {
         if (abShouldBePermanentC)
         {
-            if (pexistingData)
-                delete pexistingData;
+            if (poldSubgraphClipData)
+                delete poldSubgraphClipData;
         }
-        else if (pexistingData)
+        else if (poldSubgraphClipData)
         {
             bShouldAdd = false;
         }
@@ -497,7 +497,7 @@ void AnimationClipDataSingleton::AddSubgraphDataHelper(const SubgraphIdentifier&
     else
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(ClipDataSingletonLock);
-        if (!mSubgraphData.GetAt(arIdentifierC, pexistingData))
+        if (!mSubgraphData.GetAt(arIdentifierC, poldSubgraphClipData))
         {
             pdataToAdd = 0;
             mSubgraphData.SetAt(arIdentifierC, pdataToAdd);

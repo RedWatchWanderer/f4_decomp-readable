@@ -348,9 +348,9 @@ bool TESWeather::Load(TESFile *apFile) {
       unsigned int uiSize = apFile->m_actualChunkSize;
       if (uiSize < 0x220) {
         MemoryManager::AutoScrapBuffer buffer(uiSize, 8);
-        unsigned int *pData = static_cast<unsigned int *>(buffer.pPtr);
-        apFile->GetChunkData(pData, uiSize);
-        ShuffleData(pData, static_cast<unsigned int>(uiSize / sizeof(unsigned int)), &uiColorData[0][0], 4, 8);
+        unsigned int *pbuf = static_cast<unsigned int *>(buffer.pPtr);
+        apFile->GetChunkData(pbuf, uiSize);
+        ShuffleData(pbuf, static_cast<unsigned int>(uiSize / sizeof(unsigned int)), &uiColorData[0][0], 4, 8);
         AverageDataColors(&uiColorData[0][0], 19, 8, 4, 3, 0);
         AverageDataColors(&uiColorData[0][0], 19, 8, 5, 0, 1);
         AverageDataColors(&uiColorData[0][0], 19, 8, 6, 1, 2);
@@ -421,9 +421,9 @@ bool TESWeather::Load(TESFile *apFile) {
     case OBTE_ID:
     case OBML_ID:
     case OBLT_ID: {
-      BGSMod::Template::Items *pTemplate = GetObjectTemplate();
-      if (pTemplate)
-        pTemplate->Load(apFile);
+      BGSMod::Template::Items *ptemplate = GetObjectTemplate();
+      if (ptemplate)
+        ptemplate->Load(apFile);
       break;
     }
     case ANAM_ID:
@@ -461,9 +461,9 @@ bool TESWeather::Load(TESFile *apFile) {
       unsigned int uiSize = apFile->m_actualChunkSize;
       if (uiSize != sizeof(uiCloudColorData)) {
         MemoryManager::AutoScrapBuffer buffer(uiSize, 8);
-        unsigned int *pData = static_cast<unsigned int *>(buffer.pPtr);
-        apFile->GetChunkData(pData, uiSize);
-        ShuffleData(pData, static_cast<unsigned int>(uiSize / sizeof(unsigned int)), &uiCloudColorData[0][0], 4, 8);
+        unsigned int *pbuf = static_cast<unsigned int *>(buffer.pPtr);
+        apFile->GetChunkData(pbuf, uiSize);
+        ShuffleData(pbuf, static_cast<unsigned int>(uiSize / sizeof(unsigned int)), &uiCloudColorData[0][0], 4, 8);
         AverageDataColors(&uiCloudColorData[0][0], 32, 8, 4, 3, 0);
         AverageDataColors(&uiCloudColorData[0][0], 32, 8, 5, 0, 1);
         AverageDataColors(&uiCloudColorData[0][0], 32, 8, 6, 1, 2);
@@ -516,9 +516,9 @@ bool TESWeather::Load(TESFile *apFile) {
       break;
     }
     case SNAM_ID: {
-      WeatherSound *pSound = new WeatherSound;
-      apFile->GetChunkDataStructStream(*pSound);
-      if (pSound) {
+      WeatherSound *pWeatherSound = new WeatherSound;
+      apFile->GetChunkDataStructStream(*pWeatherSound);
+      if (pWeatherSound) {
         BSSimpleList<WeatherSound *> *pNode = &soundList;
         while (pNode->m_pkNext)
           pNode = pNode->m_pkNext;
@@ -527,16 +527,16 @@ bool TESWeather::Load(TESFile *apFile) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
           void *pStorage =
               reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Allocate(sizeof(WeatherSoundList), 0, false);
-          pNode->m_pkNext = new (pStorage) WeatherSoundList(pSound);
+          pNode->m_pkNext = new (pStorage) WeatherSoundList(pWeatherSound);
         } else
-          pNode->m_item = pSound;
+          pNode->m_item = pWeatherSound;
       }
       break;
     }
     case TNAM_ID: {
-      unsigned int uiid;
-      apFile->GetChunkData(&uiid, 4);
-      SkyStaticsA.Add(reinterpret_cast<TESObjectSTAT *>(static_cast<uintptr_t>(uiid)));
+      unsigned int itmp;
+      apFile->GetChunkData(&itmp, 4);
+      SkyStaticsA.Add(reinterpret_cast<TESObjectSTAT *>(static_cast<uintptr_t>(itmp)));
       break;
     }
     case GNAM_ID: {
@@ -742,14 +742,14 @@ template <>
 bool TESFile::GetChunkDataStructStream<TESWeather::WeatherSound>(TESWeather::WeatherSound& aStruct)
 {
     BSStreamer_ScrapStreamer buffer(m_actualChunkSize, m_currentform.sFormVersion);
-    bool result = GetChunkData(buffer.BufferA, buffer.uiSize);
-    if (result) {
+    bool bres = GetChunkData(buffer.BufferA, buffer.uiSize);
+    if (bres) {
         uint32_t formID = 0;
         buffer.Read(formID);
         buffer.Read(aStruct.eType);
         aStruct.pSoundForm = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<uintptr_t>(formID));
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_TESWeather_WeatherSound
 

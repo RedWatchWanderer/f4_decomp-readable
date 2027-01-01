@@ -93,20 +93,20 @@ bool BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::CopyTo<BSTArra
     bool bResult = false;
     if (arDestArray.size >= Size)
     {
-        uint32_t uiIndex = 0;
+        uint32_t index = 0;
         for (const_iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter)
-            arDestArray[uiIndex++] = *kIter;
+            arDestArray[index++] = *kIter;
         arDestArray.SetSize(Size);
         bResult = true;
     }
     else if (arDestArray.Reserve(Size))
     {
-        uint32_t uiIndex = 0;
-        const uint32_t uiDestSize = arDestArray.size;
+        uint32_t index = 0;
+        const uint32_t originalSize = arDestArray.size;
         for (const_iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter)
         {
-            if (uiIndex < uiDestSize)
-                arDestArray[uiIndex++] = *kIter;
+            if (index < originalSize)
+                arDestArray[index++] = *kIter;
             else
                 arDestArray.Add(*kIter);
         }

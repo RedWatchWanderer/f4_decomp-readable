@@ -2190,7 +2190,7 @@ inline unsigned int Find(const BSTArray<T>& arArray, const F& arFunctor)
 // src: PC_PDB_2019 0x14108da20
 CombatThreat* CombatState::GetAnticipatedThreat(unsigned int auiThreatType) const
 {
-    CombatThreat* pThreat = 0;
+    CombatThreat* pthreat = 0;
     if (AnticipatedThreatArray.size)
     {
         // The first threat of the type, or the first threat of all for any type.
@@ -2199,9 +2199,9 @@ CombatThreat* CombatState::GetAnticipatedThreat(unsigned int auiThreatType) cons
                   return arspThreat->GetObjectType() == auiThreatType;
               })
             : 0;
-        pThreat = uiIndex < 0xffffffff ? AnticipatedThreatArray[uiIndex] : NiPointer<CombatThreat>();
+        pthreat = uiIndex < 0xffffffff ? AnticipatedThreatArray[uiIndex] : NiPointer<CombatThreat>();
     }
-    return pThreat;
+    return pthreat;
 }
 }   // namespace ns_CombatState_GetAnticipatedThreat
 
@@ -2569,8 +2569,8 @@ struct ThreatVisitor
 int ThreatVisitor::operator()(Threat* const& arspThreat) const
 {
     BSPointerHandleSmartPointer spthreatOwner(arspThreat->owner);
-    Actor* actor = spthreatOwner.m_pObject ? spthreatOwner.m_pObject->AsActor() : 0;
-    if (actor && __this->pCombatController->IsActoraCombatTarget(actor)) __this->pCombatController->AttackedBy(actor);
+    Actor* pthreatOwner = spthreatOwner.m_pObject ? spthreatOwner.m_pObject->AsActor() : 0;
+    if (pthreatOwner && __this->pCombatController->IsActoraCombatTarget(pthreatOwner)) __this->pCombatController->AttackedBy(pthreatOwner);
     return 1;
 }
 }   // namespace ns_CombatState_lambda_821059b4_operator_call
@@ -2891,7 +2891,7 @@ typedef BSTTuple<TESObjectREFR*, AITimeStamp> ReferenceTime; // src: reasoned na
 template <>
 void CombatBlackboard::Set(const CombatBlackboardKey<ReferenceTime>& arKey, const ReferenceTime& arData)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
 
     const unsigned int offsetMask = 0x0fffffff;
     const unsigned int invalidOffset = ~0u;

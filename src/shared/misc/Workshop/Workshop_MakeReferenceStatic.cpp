@@ -324,19 +324,19 @@ void Workshop::MakeReferenceStatic(TESObjectREFR &arRef) {
     TESObjectREFR_Events::SendObjectLoaded(arRef.iFormID, true);
     PowerUtils::SetInitialState(arRef);
   }
-  if (Actor *actor = AsActor(arRef)) {
-    if (actor->pCurrentProcess)
-      actor->pCurrentProcess->SetIgnoringCombat(false);
-    actor->SetNoBleedoutRecovery(true);
-    actor->uiMoreFlags |= 0x100;
-    actor->SetProcessMe(true, false);
-    actor->SetGhost(false);
+  if (Actor *pactor = AsActor(arRef)) {
+    if (pactor->pCurrentProcess)
+      pactor->pCurrentProcess->SetIgnoringCombat(false);
+    pactor->SetNoBleedoutRecovery(true);
+    pactor->uiMoreFlags |= 0x100;
+    pactor->SetProcessMe(true, false);
+    pactor->SetGhost(false);
     if (!(arRef.keywords.HasKeyword(CanBePowered_pForm, 0) ||
           (CanBePoweredAV_pForm &&
            arRef.values.GetActorValue(*CanBePoweredAV_pForm) != 0.0f)) ||
         Workshop::IsPowered(arRef))
-      actor->SetUnconscious(false);
-    actor->EvaluatePackage(false, false);
+      pactor->SetUnconscious(false);
+    pactor->EvaluatePackage(false, false);
   }
   TaskQueueInterface_pInstance->QueueHavokInit(&arRef);
   if (FindMovingStackedItem(arRef.GetHandle()) >= ~0u) {

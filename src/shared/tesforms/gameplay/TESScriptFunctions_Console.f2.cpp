@@ -220,15 +220,15 @@ bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     } else if (f1stFOV == 0.0f) {
         f1stFOV = 80.0f;
     }
-    const float world = fFOV > 0.0f ? fFOV : -1.0f / fFOV;
-    const float firstPerson = f1stFOV > 0.0f ? f1stFOV : -1.0f / f1stFOV;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, world, NULL, NULL, false);
-    BSShaderManager_SetFOV(world);
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x168) = world;
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x16C) = world;
-    BSSceneGraph_fDefaultWorldFOV.uValue.f = world;
+    const float ffov = fFOV > 0.0f ? fFOV : -1.0f / fFOV;
+    const float f1stfov = f1stFOV > 0.0f ? f1stFOV : -1.0f / f1stFOV;
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, ffov, NULL, NULL, false);
+    BSShaderManager_SetFOV(ffov);
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x168) = ffov;
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x16C) = ffov;
+    BSSceneGraph_fDefaultWorldFOV.uValue.f = ffov;
     SettingHandlerMap_SettingUpdated(&BSSceneGraph_fDefaultWorldFOV);
-    BSSceneGraph_fDefault1stPersonFOV.uValue.f = firstPerson;
+    BSSceneGraph_fDefault1stPersonFOV.uValue.f = f1stfov;
     SettingHandlerMap_SettingUpdated(&BSSceneGraph_fDefault1stPersonFOV);
     return true;
 }
@@ -1147,11 +1147,11 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
     if (_stricmp(sSettingName, "air") == 0) {
       if (param1 >= 0.0f && param2 >= 0.0f && param3 >= 0.0f) {
         NiColor kcolor = NVGodrays_gManualMediumSettings;
-        float fmax = Max(kcolor.r, Max(kcolor.g, kcolor.b));
-        if (!(fmax > 0.0f)) {
-          fmax = 1.0f;
+        float max_val = Max(kcolor.r, Max(kcolor.g, kcolor.b));
+        if (!(max_val > 0.0f)) {
+          max_val = 1.0f;
         }
-        NVGodrays_gManualMediumSettings = NiColor(param1, param2, param3) * fmax;
+        NVGodrays_gManualMediumSettings = NiColor(param1, param2, param3) * max_val;
         NVGodrays_use_manual_settings = true;
       } else {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr air <r> <g> <b>");
@@ -1162,11 +1162,11 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
     if (_stricmp(sSettingName, "fwd") == 0) {
       if (param1 >= 0.0f && param2 >= 0.0f && param3 >= 0.0f) {
         NiColor kcolor = NVGodrays_gManualMediumSettings_vScatterFwd_r;
-        float fmax = Max(kcolor.r, Max(kcolor.g, kcolor.b));
-        if (!(fmax > 0.0f)) {
-          fmax = 1.0f;
+        float max_val = Max(kcolor.r, Max(kcolor.g, kcolor.b));
+        if (!(max_val > 0.0f)) {
+          max_val = 1.0f;
         }
-        NVGodrays_gManualMediumSettings_vScatterFwd_r = NiColor(param1, param2, param3) * fmax;
+        NVGodrays_gManualMediumSettings_vScatterFwd_r = NiColor(param1, param2, param3) * max_val;
         NVGodrays_use_manual_settings = true;
       } else {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fwd <r> <g> <b>");
@@ -1177,11 +1177,11 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
     if (_stricmp(sSettingName, "back") == 0) {
       if (param1 >= 0.0f && param2 >= 0.0f && param3 >= 0.0f) {
         NiColor kcolor = NVGodrays_gManualMediumSettings_vScatterBack_r;
-        float fmax = Max(kcolor.r, Max(kcolor.g, kcolor.b));
-        if (!(fmax > 0.0f)) {
-          fmax = 1.0f;
+        float max_val = Max(kcolor.r, Max(kcolor.g, kcolor.b));
+        if (!(max_val > 0.0f)) {
+          max_val = 1.0f;
         }
-        NVGodrays_gManualMediumSettings_vScatterBack_r = NiColor(param1, param2, param3) * fmax;
+        NVGodrays_gManualMediumSettings_vScatterBack_r = NiColor(param1, param2, param3) * max_val;
         NVGodrays_use_manual_settings = true;
       } else {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr back <r> <g> <b>");
@@ -1447,18 +1447,18 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
   float param4 = -1.0f;
   if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                       sSettingName, &param1, &param2, &param3, &param4)) {
-    ImageSpaceEffectHBAO *pEffect = ImageSpaceManager_pInstance->pEffects->pHBAO;
+    ImageSpaceEffectHBAO *peffect = ImageSpaceManager_pInstance->pEffects->pHBAO;
     if (_stricmp(sSettingName, "off") == 0) {
       NVHBAO::bEnable.uValue.b = false;
       SettingHandlerMap::SettingUpdated(NVHBAO::bEnable);
-      if (pEffect)
-        pEffect->ForceDisable(true);
+      if (peffect)
+        peffect->ForceDisable(true);
       // This branch returns on its own: the listing gives the null-effect test a private exit at +0x127
       // instead of sharing the exit after the load branch.
       return true;
     } else if (_stricmp(sSettingName, "on") == 0) {
-      if (pEffect)
-        pEffect->ForceDisable(false);
+      if (peffect)
+        peffect->ForceDisable(false);
       NVHBAO::bEnable.uValue.b = true;
       SettingHandlerMap::SettingUpdated(NVHBAO::bEnable);
     } else if (_stricmp(sSettingName, "load") == 0) {
@@ -1666,15 +1666,15 @@ unsigned ArrayPartitionRecursive(BSTArray<ReferenceEntry, BSScrapArrayAllocator>
 {
     unsigned left = aiLowIndex;
     const ReferenceEntry& pivot = arArray[aiLowIndex];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && arFunctor(arArray[last], pivot))
-            --last;
-        while (left < last && !arFunctor(arArray[left], pivot))
+    unsigned iright = aiHighIndex;
+    while (left < iright) {
+        while (left < iright && arFunctor(arArray[iright], pivot))
+            --iright;
+        while (left < iright && !arFunctor(arArray[left], pivot))
             ++left;
-        if (left < last) {
+        if (left < iright) {
             ReferenceEntry& lower = arArray[left];
-            ReferenceEntry& upper = arArray[last];
+            ReferenceEntry& upper = arArray[iright];
             uint64_t temp;
             memcpy(&temp, &lower, sizeof(lower));
             memcpy(&lower, &upper, sizeof(lower));
@@ -1682,11 +1682,11 @@ unsigned ArrayPartitionRecursive(BSTArray<ReferenceEntry, BSScrapArrayAllocator>
         }
     }
     ReferenceEntry& first = arArray[aiLowIndex];
-    ReferenceEntry& end = arArray[last];
+    ReferenceEntry& end = arArray[iright];
     uint64_t temp;
     memcpy(&temp, &first, sizeof(first));
     memcpy(&first, &end, sizeof(first));
     memcpy(&end, &temp, sizeof(end));
-    return last;
+    return iright;
 }
 }   // namespace ns_ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR

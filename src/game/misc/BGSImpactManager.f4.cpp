@@ -511,14 +511,14 @@ extern unsigned __int64 appTimer_uiLastTime;   // the current time the history i
 // src: PC_PDB_2019 0x140d19e10
 BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCollisionSoundEvent& arEvt, BSTEventSource<BGSCollisionSoundEvent>* __formal)
 {
-    BGSMaterialType* pMaterial1 = BGSMaterialType::GetMaterialFromID(arEvt.Material1);   // src: reasoned
-    BGSMaterialType* pMaterial2 = BGSMaterialType::GetMaterialFromID(arEvt.Material2);   // src: reasoned
-    if (pMaterial1 && pMaterial2) {
+    BGSMaterialType* type1 = BGSMaterialType::GetMaterialFromID(arEvt.Material1);   // src: reasoned
+    BGSMaterialType* type2 = BGSMaterialType::GetMaterialFromID(arEvt.Material2);   // src: reasoned
+    if (type1 && type2) {
         unsigned __int64 uiTime = appTimer_uiLastTime;   // src: reasoned; Q14: read once before the item, as the game loads it first
         CollisionSoundHistoryItem historyItem(arEvt.Material1, arEvt.Material2, uiTime);
         if (!CollisionSoundPlayedRecently(historyItem, uiTime)) {
-            bool bsoundPlayed = PlayCollisionSound(*pMaterial1, *pMaterial2, arEvt);   // src: reasoned
-            if (PlayCollisionSound(*pMaterial2, *pMaterial1, arEvt) || bsoundPlayed) {
+            bool bsoundPlayed = PlayCollisionSound(*type1, *type2, arEvt);   // src: reasoned
+            if (PlayCollisionSound(*type2, *type1, arEvt) || bsoundPlayed) {
                 CollisionSoundHistory.AddBack(historyItem);
             }
         }
@@ -848,16 +848,16 @@ private:
 void BGSImpactManager::KnockAreaEffect(TESObjectREFR* apRefObject, float afMagnitude, float afRadius)
 {
     const NiPoint3 sourceLocation = apRefObject->data.Location;
-    const float fRadiusSquared = afRadius * afRadius;
+    const float fradiusSqr = afRadius * afRadius;
     for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandlesA.size; ++i) {
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ArrayAt(BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandlesA, i), spactor);
         if (spactor && spactor != apRefObject)
-            ApplyActorKnockEffect(spactor, sourceLocation, afMagnitude, fRadiusSquared);
+            ApplyActorKnockEffect(spactor, sourceLocation, afMagnitude, fradiusSqr);
     }
     PlayerCharacter* pPlayer = pPlayer_2;
     if (pPlayer && apRefObject != pPlayer)
-        ApplyActorKnockEffect(pPlayer, sourceLocation, afMagnitude, fRadiusSquared);
+        ApplyActorKnockEffect(pPlayer, sourceLocation, afMagnitude, fradiusSqr);
 }
 }   // namespace ns_BGSImpactManager_KnockAreaEffect
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

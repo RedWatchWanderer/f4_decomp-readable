@@ -1836,10 +1836,10 @@ void BSPlatform::BSModsManager::OnGetFeaturedContentList(
     typedef BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, const BSTArray<BSUserContent, BSTArrayHeapAllocator>&)> > FeaturedContentRequest;
     FeaturedContentRequest* prequest = dynamic_cast<FeaturedContentRequest*>(prequestBase);
     if (prequest) {
-        BNetResult eResult = GetBNetResult(aeErrorCode);
+        BNetResult eresult = GetBNetResult(aeErrorCode);
         BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
 
-        if (aspResult && eResult == BNetResult_Success) {
+        if (aspResult && eresult == BNetResult_Success) {
             const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetSession()->bnet_User_GetUsername() : "";
             for (const bnet::UgcContent* it = aspResult->begin(); it != aspResult->end(); ++it) {
                 if (!pParent->bEditor && !IsValidForCurrentPlatform(*it)) {
@@ -1853,7 +1853,7 @@ void BSPlatform::BSModsManager::OnGetFeaturedContentList(
         }
 
         if (prequest->callback) {
-            prequest->callback(eResult, aOperationId, contentList);
+            prequest->callback(eresult, aOperationId, contentList);
         }
     }
 

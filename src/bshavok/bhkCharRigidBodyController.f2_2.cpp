@@ -448,27 +448,27 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
         const hknpBSWorld* pphysicsWorld = static_cast<hknpBSWorld*>(apCharacterRB->m_world);
         for (ContactPointInfo& contact : character->DynamicBodyContactA) {
             const hknpBody& body = pphysicsWorld->getBody(contact.m_otherBodyId);
-            const hknpMotion& motion = pphysicsWorld->getMotion(body.m_motionId);
+            const hknpMotion& rotherMotion = pphysicsWorld->getMotion(body.m_motionId);
             bool constrain = true;
             if ((body.m_collisionFilterInfo & 0x7f) == 30) {
                 if (TestFlag(27))
                     continue;
                 if (iFlags & 0x10004000)
                     constrain = false;
-                bhkCharacterController* other = bhkCharacterController_GetCharController(pphysicsWorld, contact.m_otherBodyId);
-                if (other) {
+                bhkCharacterController* potherController = bhkCharacterController_GetCharController(pphysicsWorld, contact.m_otherBodyId);
+                if (potherController) {
                     if (character->pDeferredCommands) {
                         HandleBumpedCharacterCmd cmd;
                         cmd.pMyController = this;
-                        cmd.pOtherController = other;
+                        cmd.pOtherController = potherController;
                         cmd.ContactPoint = contact.m_contactPoint;
                         BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(&character->pDeferredCommands->HandleBumpedCharacterCmdA, cmd);
                     } else {
-                        bhkCharacterController_HandleBumpedCharacter(this, *other, contact.m_contactPoint);
+                        bhkCharacterController_HandleBumpedCharacter(this, *potherController, contact.m_contactPoint);
                         if (BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler)
-                            BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler->OnBump(this, other);
+                            BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler->OnBump(this, potherController);
                     }
-                    if (other->iFlags & 0x10004000) {
+                    if (potherController->iFlags & 0x10004000) {
                         contact.m_contactType = hknpCharacterRigidBody::VirtualContact;
                         contact.m_otherBodyId = hknpBodyId(0);
                         constrain = true;
@@ -477,11 +477,11 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
                 if (!constrain)
                     continue;
             } else {
-                if (motion.getMass() >= bhkCharacterController_fMoveLimitMass) {
+                if (rotherMotion.getMass() >= bhkCharacterController_fMoveLimitMass) {
                     contact.m_contactType = hknpCharacterRigidBody::VirtualContact;
                     contact.m_otherBodyId = hknpBodyId(0);
                 }
-                if (TestFlag(21) && bhkCharacterController_IsHurtfulBody(body, motion))
+                if (TestFlag(21) && bhkCharacterController_IsHurtfulBody(body, rotherMotion))
                     bhkCharacterController_ProcessHurtfulBody(this, contact.m_otherBodyId, contact.m_contactPoint);
             }
             bhkCharacterRigidBody_AddContactConstraintImmediateMT(&CharRigidBody, contact, apCollideOut, charRbBodyId);
@@ -562,20 +562,20 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
     hkVector4f avgSupportNorm = g_vectorfConstants_2_m128_f32_0;
     bool foundSupport = false;
     for (int i = 0; i < PointCollector.getNumHits(); ++i) {
-        const hknpCollisionResult& hit = PointCollector.getHits()[i];
-        float normalZ = hit.m_normal.getComponent(2).getReal();
+        const hknpCollisionResult& rHit = PointCollector.getHits()[i];
+        float normalZ = rHit.m_normal.getComponent(2).getReal();
         const __m128 zero = {0.0f};
         if (normalZ >= _mm_cvtss_f32(zero)) {
-            contact.m_position = hit.m_position;
-            contact.m_normal = hit.m_normal;
-            contact.m_fraction = hit.m_fraction;
-            contact.m_bodyB = hit.m_hitBodyInfo.m_bodyId;
-            contact.m_shapeKeyB = hit.m_hitBodyInfo.m_shapeKey;
-            contact.m_collisionFilterInfoB = hit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
+            contact.m_position = rHit.m_position;
+            contact.m_normal = rHit.m_normal;
+            contact.m_fraction = rHit.m_fraction;
+            contact.m_bodyB = rHit.m_hitBodyInfo.m_bodyId;
+            contact.m_shapeKeyB = rHit.m_hitBodyInfo.m_shapeKey;
+            contact.m_collisionFilterInfoB = rHit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
             bhkCharacterController_SetSupportMaterial(this, contact);
-            bhkCharacterController_SetSupportBody(this, bhkNPCollisionObject_Getbhk_bhkWorld(GetWorldImpl(), hit.m_hitBodyInfo.m_bodyId));
+            bhkCharacterController_SetSupportBody(this, bhkNPCollisionObject_Getbhk_bhkWorld(GetWorldImpl(), rHit.m_hitBodyInfo.m_bodyId));
             foundSupport = true;
-            avgSupportNorm.add(hit.m_normal);
+            avgSupportNorm.add(rHit.m_normal);
         }
     }
     if (foundSupport) {

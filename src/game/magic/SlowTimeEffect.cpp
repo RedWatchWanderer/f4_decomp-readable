@@ -444,17 +444,17 @@ void ScriptEffect_Start(SlowTimeEffect* state);
 
 void SlowTimeEffect_Start(SlowTimeEffect* state)
 {
-    float scale = fVATSPlayerMagicTimeSlowdownMult_uValue_str;
+    float fplayerSlowdown = fVATSPlayerMagicTimeSlowdownMult_uValue_str;
     BGSObjectInstance instance;
 
     BGSObjectInstance_ctor_TESForm(&instance, state->pSpell, 0);
 
     void* ptr = MagicTarget_GetTargetAsActor(state->pTarget);
-    BGSEntryPoint_HandleEntryPoint(0x46, ptr, &instance, &scale);
+    BGSEntryPoint_HandleEntryPoint(0x46, ptr, &instance, &fplayerSlowdown);
 
     void* global = BSTSingletonSDMBase_pinstanceS_VATS;
     float adjustment = ActiveEffect_GetMagnitude(state);
-    VATS_SetMagicTimeSlowdown(global, adjustment, scale);
+    VATS_SetMagicTimeSlowdown(global, adjustment, fplayerSlowdown);
 
     void* result = BSAudioManager_QInstance();
     BSAudioManager_GetSoundHandleByName(result, state->effect, "MAGShoutSlowTimeActiveLP", 0.0f, 0x802, 0);

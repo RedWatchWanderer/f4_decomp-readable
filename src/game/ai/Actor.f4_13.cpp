@@ -202,10 +202,10 @@ Actor::ProcessEvent(const bhkNonSupportContactEvent &arEventC,
     ContactPoint.x = MaskedComponent(hkVector4fComparison_maskToComparison_4_Actor, contact) * fHk2BSScaleSC_Actor;
     ContactPoint.y = MaskedComponent(hkVector4fComparison_maskToComparison_8_Actor, contact) * fHk2BSScaleSC_Actor;
     ContactPoint.z = MaskedComponent(hkVector4fComparison_maskToComparison_16_Actor, contact) * fHk2BSScaleSC_Actor;
-    bhkNPCollisionObject *collision =
+    bhkNPCollisionObject *pobstacleCol =
         bhkNPCollisionObject::Getbhk(arEventC.m_pWorld, arEventC.m_obstacleId);
-    NiAVObject *target = collision ? collision->GetTarget() : 0;
-    NiPointer<TESObjectREFR> ref(target ? FindReferenceFor3D(target) : 0);
+    NiAVObject *pobstacleObj = pobstacleCol ? pobstacleCol->GetTarget() : 0;
+    NiPointer<TESObjectREFR> ref(pobstacleObj ? FindReferenceFor3D(pobstacleObj) : 0);
     const CombatNonSupportContactEvent event(ContactPoint, ref);
     pCombatController->Notify(event);
   }

@@ -45,12 +45,12 @@ template <class T, class A>
 void BSTList<T, A>::Clear()
 {
     if (pList) {
-        Node* pNode = pList->pNext;
-        while (pNode != pList) {
-            Node* pNext = pNode->pNext;
-            pNode->Data.~T();
-            A::Deallocate(pNode);
-            pNode = pNext;
+        Node* pcurrent = pList->pNext;
+        while (pcurrent != pList) {
+            Node* pNext = pcurrent->pNext;
+            pcurrent->Data.~T();
+            A::Deallocate(pcurrent);
+            pcurrent = pNext;
         }
         pList->pPrev = pList;
         pList->pNext = pList;

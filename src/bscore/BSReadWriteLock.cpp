@@ -102,8 +102,8 @@ public:
 
 void BSReadWriteLock::LockForWrite()
 {
-	unsigned int threadId = GetCurrentThreadId();
-	if (uiWriterThread == threadId) {
+	unsigned int uicurrentThread = GetCurrentThreadId();
+	if (uiWriterThread == uicurrentThread) {
 		_InterlockedIncrement(&uiLock);
 		return;
 	}
@@ -119,7 +119,7 @@ void BSReadWriteLock::LockForWrite()
 		}
 	}
 
-	uiWriterThread = threadId;
+	uiWriterThread = uicurrentThread;
 	_mm_mfence();
 }
 }   // namespace ns_BSReadWriteLock_LockForWrite
@@ -234,17 +234,17 @@ public:
 // Takes the lock for writing if it is free (or already this thread's), without waiting.  src: modding community (CommonLibF4 + Address Library, try_lock_write)
 bool BSReadWriteLock::TryLockWrite()
 {
-    uint32_t thread = GetCurrentThreadId();
-    if (uiWriterThread == thread) {
+    uint32_t uicurrentThread = GetCurrentThreadId();
+    if (uiWriterThread == uicurrentThread) {
         _InterlockedIncrement(&uiLock);
         return true;
     }
-    bool locked = _InterlockedCompareExchange(&uiLock, static_cast<long>(0x80000001), 0) == 0;
-    if (locked) {
-        uiWriterThread = thread;
+    bool blocked = _InterlockedCompareExchange(&uiLock, static_cast<long>(0x80000001), 0) == 0;
+    if (blocked) {
+        uiWriterThread = uicurrentThread;
         _mm_mfence();
     }
-    return locked;
+    return blocked;
 }
 }   // namespace ns_BSReadWriteLock_TryLockForWrite
 

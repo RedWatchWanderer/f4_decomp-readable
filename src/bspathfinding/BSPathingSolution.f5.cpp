@@ -254,8 +254,8 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
     const unsigned int uiNodeCount = GetNodeCount();
     const int iNodeCount = uiNodeCount;
     const bool bCanFly = apRequest->CanFly();
-    const float fFloatHeight = apRequest->GetFloatHeight();
-    const float fHalfHeight = apRequest->GetHalfHeight();
+    const float factorFloatHeight = apRequest->GetFloatHeight();
+    const float fhalfActorHeight = apRequest->GetHalfHeight();
     if (iNodeCount >= 2)
     {
         const float fStartHeight = apRequest->GetStartHeight();
@@ -269,7 +269,7 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
         BSScrapArray<SmoothingData> smoothingDataA;
         smoothingDataA.SetSize(iCount);
 
-        float fTotalDistance = 0.0f;
+        float ftotalPathLengthXY = 0.0f;
         for (int i = iCount - 1; i >= 0; --i)
         {
             SmoothingData &rData = smoothingDataA[i];
@@ -278,20 +278,20 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
             const NiPoint3 currentPos = currentLoc.GetPosition();
             rData.SetHeight(currentPos.z);
             float fMinHeight = FloorHeight(currentLoc, bCanFly);
-            fTotalDistance += (lastPos - currentPos).XYLength();
-            rData.SetDistance(fTotalDistance);
+            ftotalPathLengthXY += (lastPos - currentPos).XYLength();
+            rData.SetDistance(ftotalPathLengthXY);
             lastPos = currentPos;
             fMinHeight = NiMax(fMinHeight, currentPos.z);
-            fMinHeight += fFloatHeight;
+            fMinHeight += factorFloatHeight;
             currentLoc.ResolveNavMeshInfo();
             NiPoint2 navMeshZRange;
             currentLoc.GetNavMeshZRange(navMeshZRange);
-            if (navMeshZRange.x + fFloatHeight > fMinHeight)
-                fMinHeight = navMeshZRange.x + fFloatHeight;
+            if (navMeshZRange.x + factorFloatHeight > fMinHeight)
+                fMinHeight = navMeshZRange.x + factorFloatHeight;
             float fMaxHeight = navMeshZRange.y;
             if (fMaxHeight < FLT_MAX)
             {
-                fMaxHeight -= fHalfHeight;
+                fMaxHeight -= fhalfActorHeight;
                 fMaxHeight = NiMax(fMinHeight, fMaxHeight);
                 rData.SetMinHeight(fMinHeight);
             }
@@ -303,11 +303,11 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
             rData.SetMaxHeight(fMaxHeight);
         }
 
-        if (fTotalDistance > 0.0f)
+        if (ftotalPathLengthXY > 0.0f)
         {
             smoothingDataA[0].SetHeight(fStartHeight);
-            const float fInvDistance = 1.0f / fTotalDistance;
-            const float fHeightDelta = goalPos.z + fFloatHeight - fStartHeight;
+            const float fInvDistance = 1.0f / ftotalPathLengthXY;
+            const float fHeightDelta = goalPos.z + factorFloatHeight - fStartHeight;
             for (int i = 1; i < iCount - 1; ++i)
             {
                 SmoothingData &rData = smoothingDataA[i];
@@ -370,7 +370,7 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
                     const float fFloor = _mm_cvtss_f32(_mm_setzero_ps());
                     const float fScale = NiClamp((sqrtf(fDistanceSqr) - real_42800000) * 0.015625f, fFloor, 1.0f);
                     editPos.z =
-                        NiMin(fScale * fRandom * fFloor * fFloatHeight + rData.Height(), rData.MaxHeight());
+                        NiMin(fScale * fRandom * fFloor * factorFloatHeight + rData.Height(), rData.MaxHeight());
                 }
                 else
                 {
@@ -388,15 +388,15 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
         NiPoint3 editPos = editLoc.GetPosition();
         float fMinHeight = FloorHeight(editLoc, bCanFly);
         fMinHeight = NiMax(fMinHeight, editPos.z);
-        fMinHeight += fFloatHeight;
+        fMinHeight += factorFloatHeight;
         NiPoint2 navMeshZRange;
         editLoc.GetNavMeshZRange(navMeshZRange);
-        if (navMeshZRange.x + fFloatHeight > fMinHeight)
-            fMinHeight = navMeshZRange.x + fFloatHeight;
+        if (navMeshZRange.x + factorFloatHeight > fMinHeight)
+            fMinHeight = navMeshZRange.x + factorFloatHeight;
         float fMaxHeight = navMeshZRange.y;
         if (fMaxHeight < FLT_MAX)
         {
-            fMaxHeight -= fHalfHeight;
+            fMaxHeight -= fhalfActorHeight;
             fMaxHeight = NiMax(fMinHeight, fMaxHeight);
         }
         else
@@ -741,15 +741,15 @@ public:
 void BSPathingSolution::TrimPath(float afParameter) {
   float whole = static_cast<float>(static_cast<int>(afParameter));
   float lower = whole - 1.0f;
-  unsigned index = static_cast<int>(afParameter - whole < 0.0f ? lower : whole);
-  if (index + 1 >= CurrentPathingNodes.size)
+  unsigned uicurrentNode = static_cast<int>(afParameter - whole < 0.0f ? lower : whole);
+  if (uicurrentNode + 1 >= CurrentPathingNodes.size)
     return;
   BSPathingNode *nodes = static_cast<BSPathingNode *>(CurrentPathingNodes.data);
-  BSPathingNode &a = nodes[index];
-  BSPathingNode &b = nodes[index + 1];
+  BSPathingNode &a = nodes[uicurrentNode];
+  BSPathingNode &b = nodes[uicurrentNode + 1];
   BSPathingSpline spline;
   spline.SetKeys(a.Location.Location, a.Tangent, b.Location.Location, b.Tangent, false);
-  float t = afParameter - static_cast<float>(index);
+  float t = afParameter - static_cast<float>(uicurrentNode);
   NiPoint3 p = ((spline.cubic * t + spline.quadratic) * t + spline.linear) * t;
   if (spline.fOneOverDeltaSqrXYLength != FLT_MAX)
     p.z = (p.x * spline.SplineDelta.x + p.y * spline.SplineDelta.y) * spline.SplineDelta.z * spline.fOneOverDeltaSqrXYLength;
@@ -759,10 +759,10 @@ void BSPathingSolution::TrimPath(float afParameter) {
   NiPoint3 location = p;
   NiPoint3 tangent;
   spline.FindTangentOnSpline(t, tangent);
-  CurrentPathingNodes.Remove(index + 1, CurrentPathingNodes.size - index - 1);
+  CurrentPathingNodes.Remove(uicurrentNode + 1, CurrentPathingNodes.size - uicurrentNode - 1);
   BSPathingNode *after = static_cast<BSPathingNode *>(CurrentPathingNodes.data);
   BSPathingLocation node;
-  BSPathingLocation *made = BSPathingLocation_ctor_NiPoint3(&node, location, after[index].Location);
+  BSPathingLocation *made = BSPathingLocation_ctor_NiPoint3(&node, location, after[uicurrentNode].Location);
   CurrentPathingNodes.Add(*made, tangent);
 }
 }   // namespace ns_BSPathingSolution_TrimPath_float

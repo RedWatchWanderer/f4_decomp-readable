@@ -234,12 +234,12 @@ public:
 float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInstanceT<TESObjectWEAP> aWeapon,
                                          const BGSBodyPart* apTargetedLimb, float afPartPercentVisible)
 {
-    float fVisibility = fVATSChancePartVisibilityMax.uValue.f > 0 ? Clamp(afPartPercentVisible / fVATSChancePartVisibilityMax.uValue.f, 0, 1) : 1;
+    float fvisibilityTerm = fVATSChancePartVisibilityMax.uValue.f > 0 ? Clamp(afPartPercentVisible / fVATSChancePartVisibilityMax.uValue.f, 0, 1) : 1;
     float fAccuracy = aWeapon.pObject ? CalcWeaponAccuracy(aWeapon, pPlayer_2) : 1;
     float fBodyTerm = apTargetedLimb ? apTargetedLimb->Data_cToHitChance : fVATSChanceNonActorBodyTerm.uValue.f;
     Actor* pPlayer = pPlayer_2;
     const ActorValueInfo* pPerception = ActorValue::QInstance().pPERCEPTION;
-    float fPerception = pPlayer->kActorValues.GetActorValue(*pPerception);
+    float fperceptionTerm = pPlayer->kActorValues.GetActorValue(*pPerception);
     pPlayer = pPlayer_2;   // the game reads the player again after the virtual call
     unsigned int uiCrippledLimbs = 0;
     if (BGSBodyPartData* pBodyParts = pPlayer->GetBodyPartData())
@@ -266,16 +266,16 @@ float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInsta
     if (paimModel)
     {
         float fCone = Clamp(paimModel->AimModelData_fAimModelMaxConeDegrees / fVATSChanceConeDistanceMaxDegrees.uValue.f, 0, 1);
-        float fConeDistance = (1 - fCone) * fVATSChanceConeDistanceMult.uValue.f + fVATSChanceConeDistanceOffset.uValue.f;
-        if (fConeDistance > 0)
-            fdistanceTerm += fVATSChanceConeDistanceBonus.uValue.f * Clamp(1 - fDistance / fConeDistance, 0, 1);
+        float fconeBonusMaxDist = (1 - fCone) * fVATSChanceConeDistanceMult.uValue.f + fVATSChanceConeDistanceOffset.uValue.f;
+        if (fconeBonusMaxDist > 0)
+            fdistanceTerm += fVATSChanceConeDistanceBonus.uValue.f * Clamp(1 - fDistance / fconeBonusMaxDist, 0, 1);
     }
-    float fchanceToHit = (fVATSChancePerceptionMultiplier.uValue.f * fPerception + fVATSChanceWeaponBaseMultiplier.uValue.f * fAccuracy + fVATSChanceWeaponPerceptionOffset.uValue.f)
-        * (fArmCondition * fVisibility) * (fVATSChanceBodyPartMultiplier.uValue.f * fBodyTerm + fVATSChanceBodyPartOffset.uValue.f)
+    float fchanceToHit = (fVATSChancePerceptionMultiplier.uValue.f * fperceptionTerm + fVATSChanceWeaponBaseMultiplier.uValue.f * fAccuracy + fVATSChanceWeaponPerceptionOffset.uValue.f)
+        * (fArmCondition * fvisibilityTerm) * (fVATSChanceBodyPartMultiplier.uValue.f * fBodyTerm + fVATSChanceBodyPartOffset.uValue.f)
         * (fVATSChanceDistanceMultiplier.uValue.f * fdistanceTerm + fVATSChanceDistanceOffset.uValue.f) + fVATSChanceOffset.uValue.f;
     if (aWeapon.pObject && static_cast<unsigned int>(aWeapon.pObject->weaponData.eType + 1) > 7)
     {
-        if (fVisibility > 0)
+        if (fvisibilityTerm > 0)
         {
             if (apTargetedLimb && (apTargetedLimb->Data_cType == 1 || apTargetedLimb->Data_cType == 5))
                 BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(122), pPlayer_2, &aWeapon, &fchanceToHit);

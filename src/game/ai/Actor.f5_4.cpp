@@ -1028,8 +1028,8 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
     static_assert(offsetof(bhkCharacterController, iFlags) == 0x300, "flags");
     MOVE_RESULTS eResult = MOVE_RESULT_NOT_MOVED;
     bhkCharacterController* pcon = arActor.pCurrentProcess ? arActor.pCurrentProcess->GetCharController() : 0;
-    NiAVObject* p3D = arActor.Get3D();
-    BSFadeNode* pFadeNode = (p3D && p3D->GetFlagBit(14)) ? p3D->IsFadeNode() : 0;
+    NiAVObject* p3d = arActor.Get3D();
+    BSFadeNode* pfadeNode = (p3d && p3d->GetFlagBit(14)) ? p3d->IsFadeNode() : 0;
 
     // Q14: cached squared distance thresholds and their init guard (local static symbols not in shared map)
     if (!(S46_Actor & 1))
@@ -1044,16 +1044,16 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
     }
 
     float factorToCameraDistSqr = SqrLength3(DirectX::XMVectorSubtract(arActor.data.Location, ToVector(Main_WorldRootCamera()->kWorldTranslate)));
-    bool bVisible = (!pFadeNode || pFadeNode->ShouldUpdate(Main_WorldRootCamera(), 0.8f)) && pcon && !pcon->GetFlagBit(18);
+    bool bVisible = (!pfadeNode || pfadeNode->ShouldUpdate(Main_WorldRootCamera(), 0.8f)) && pcon && !pcon->GetFlagBit(18);
 
-    bhkWorld* pWorld = pcon ? pcon->GetWorldImpl() : 0;
-    bool bKeepOnNavmesh = pcon && pcon->GetFlagBit(17);
+    bhkWorld* pphysicsWorld = pcon ? pcon->GetWorldImpl() : 0;
+    bool bcollisionDisabled = pcon && pcon->GetFlagBit(17);
 
-    if (NavMeshMovement_bUseNavMeshForMovement_uValue_str && pcon && pWorld)
+    if (NavMeshMovement_bUseNavMeshForMovement_uValue_str && pcon && pphysicsWorld)
     {
         if (pcon->Context.getState() == hknpCharacterState::HKNP_CHARACTER_ON_GROUND && !arActor.IsOnMovingObject(false))
         {
-            if (bKeepOnNavmesh || (bVisible && factorToCameraDistSqr > fvisibleNavMeshMoveDistSqr) || (!bVisible && factorToCameraDistSqr > fnotVisibleNavMeshMoveDistSqr))
+            if (bcollisionDisabled || (bVisible && factorToCameraDistSqr > fvisibleNavMeshMoveDistSqr) || (!bVisible && factorToCameraDistSqr > fnotVisibleNavMeshMoveDistSqr))
             {
                 NiPoint3 tmpLoc = arPos;
                 NiPoint3 tmpMove = arDeltaMove;
@@ -1071,7 +1071,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                     if (spmesh)
                         spmesh->ComputeTriangleZForLocation(ustriangle, tmpLoc, fheightNavMesh);
                 }
-                else if (bKeepOnNavmesh)
+                else if (bcollisionDisabled)
                 {
                     IMovementQueryState* pState = arActor.spMovementController->QueryMovementInterface(IMovementQueryPathFollowing_TypeString);
                     NiPoint3A pathLocation;
@@ -1090,17 +1090,17 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                             else
                                 pLoadedData->fRelevantWaterHeight = tes->GetWaterHeight(arActor.data.Location);
                         }
-                        float fWaterHeight = arActor.GetRelevantWaterHeight();
-                        if (fWaterHeight == -FLT_MAX)
+                        float fheightWater = arActor.GetRelevantWaterHeight();
+                        if (fheightWater == -FLT_MAX)
                         {
                             if (arActor.pRace->GetFlagBit(7)) pcon->eWantState = 2; else pcon->eWantState = 0;
                             tmpLoc.z = fheightNavMesh;
                         }
-                        else if (tmpLoc.z > fWaterHeight)
+                        else if (tmpLoc.z > fheightWater)
                         {
-                            tmpLoc.z = fWaterHeight;
+                            tmpLoc.z = fheightWater;
                         }
-                        else if (tmpLoc.z < fheightNavMesh && fheightNavMesh < fWaterHeight)
+                        else if (tmpLoc.z < fheightNavMesh && fheightNavMesh < fheightWater)
                         {
                             tmpLoc.z = fheightNavMesh;
                         }
@@ -1114,7 +1114,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                     hkVector4f rotDir;
                     WorldWriteLocker kLocker(bhkNPCollisionObject_GetWorld(pcon));
                     eResult = MOVE_RESULT_MOVED_DEFERRED;
-                    if ((pcon->iFlags & 0x46000001) && ustriangle != 0xffff && !bKeepOnNavmesh)
+                    if ((pcon->iFlags & 0x46000001) && ustriangle != 0xffff && !bcollisionDisabled)
                     {
                         NiPoint3 navmeshNorm = spmesh->GetNormal(ustriangle);
                         hkVector4f navmeshNormHK;
@@ -1126,17 +1126,17 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                         pcon->fMaxSlope = bhkCharacterController_fCalculatePitchTimeOut;
                         hkTransformf transf;
                         pcon->GetTransformImpl(transf);
-                        float fMaxAngle = DEG_TO_RAD_Actor * bhkCharacterController_fMaxSlopeDefaultS;
+                        float fmaxAngleC = DEG_TO_RAD_Actor * bhkCharacterController_fMaxSlopeDefaultS;
                         rotDir.setRotatedInverseDir(transf.getRotation(), navmeshNormHK);
                         unsigned int uiFlags = pcon->iFlags;
                         if (IsBitSet(uiFlags, 26))
                         {
-                            float fAngle = NiClamp(rotDir.getComponent(0).getReal() * -1.0f, -fMaxAngle, fMaxAngle);
+                            float fAngle = NiClamp(rotDir.getComponent(0).getReal() * -1.0f, -fmaxAngleC, fmaxAngleC);
                             pcon->fRollAngle = pcon->fRollAngle + (fAngle - pcon->fRollAngle) * 0.3f;
                         }
                         if (IsBitSet(uiFlags, 25))
                         {
-                            float fAngle = NiClamp(rotDir.getComponent(1).getReal(), -fMaxAngle, fMaxAngle);
+                            float fAngle = NiClamp(rotDir.getComponent(1).getReal(), -fmaxAngleC, fmaxAngleC);
                             pcon->fPitchAngle = pcon->fPitchAngle + (fAngle - pcon->fPitchAngle) * 0.3f;
                         }
                         hkQuaternionf hkrot;
@@ -1177,7 +1177,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                     {
                         pcon->iFlags |= 0x400000;
                         UnsubscribeControllerFromWorld(*pcon);
-                        pWorld->RegisterCharacterForNextUpdate(*pcon);
+                        pphysicsWorld->RegisterCharacterForNextUpdate(*pcon);
                     }
                 }
             }

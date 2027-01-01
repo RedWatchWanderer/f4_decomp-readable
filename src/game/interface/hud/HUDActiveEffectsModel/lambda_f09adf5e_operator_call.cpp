@@ -168,8 +168,8 @@ struct lambda_f09adf5ee9c8e1133c65616dc07da57a
 // src: PC_PDB_2019 0x140a0aaa0
 BSContainer::ForEachResult lambda_f09adf5ee9c8e1133c65616dc07da57a::operator()(const PlayerActiveEffectData& arData, bool& abRemove) const
 {
-    int32_t icon = arData.eEffectID;
-    abRemove = !arData.CanDisplayOnPipboy() || icon >= 59;
+    int32_t iconID = arData.eEffectID;
+    abRemove = !arData.CanDisplayOnPipboy() || iconID >= 59;
     if (!abRemove && arData.ShouldDisplayOnHUD())
     {
         SetIconBit(nextIcons, arData);

@@ -1103,10 +1103,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_24ea6ca6(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(parray, &pair);
     } else {
         result = 1;
     }
@@ -1173,10 +1173,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b87a6658(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(parray, &pair);
     } else {
         result = 1;
     }

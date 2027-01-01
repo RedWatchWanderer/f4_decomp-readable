@@ -677,9 +677,9 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
         {
             BSTSmartPointer<BSPathingDoor> spdoorHit;
             spdoorHit.pPtr = nullptr;
-            bool bActivate = !((bool(__fastcall*)(BSPathingDoor*, BSTSmartPointer<BSPathingDoor>*))aspDoor->pPtr->__vftable[16])(
+            bool postdooropen = !((bool(__fastcall*)(BSPathingDoor*, BSTSmartPointer<BSPathingDoor>*))aspDoor->pPtr->__vftable[16])(
                                  aspDoor->pPtr, &spdoorHit);
-            if (!bActivate && apPathFollowing != nullptr)
+            if (!postdooropen && apPathFollowing != nullptr)
             {
                 IsTeleportDoorOnPath isDoorOnPath;
                 isDoorOnPath.__vftable = IsTeleportDoorOnPath_vftable;
@@ -688,18 +688,18 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                 ((void(__fastcall*)(IMovementQueryPathFollowing*, IsTeleportDoorOnPath*))apPathFollowing->__vftable[25])(
                     apPathFollowing, &isDoorOnPath);
                 if (isDoorOnPath.bIsDoorOnPath)
-                    bActivate = true;
+                    postdooropen = true;
                 IMovementQueryPathFollowing_INodeVisitor_dtor(&isDoorOnPath);
             }
-            if (bActivate)
+            if (postdooropen)
             {
                 IMovementControllerRegisterInterface* pRegisterInterface = this->pRegisterInterface;
                 if (pRegisterInterface != nullptr)
                 {
-                    IMovementMessageInterface* pMessageInterface = (IMovementMessageInterface*)(
+                    IMovementMessageInterface* pmessageInterface = (IMovementMessageInterface*)(
                         ((void*(__fastcall*)(IMovementControllerRegisterInterface*, const void*))pRegisterInterface->__vftable[3])(
                             pRegisterInterface, IMovementMessageInterface_TypeString));
-                    if (pMessageInterface != nullptr)
+                    if (pmessageInterface != nullptr)
                     {
                         MovementMessageActivateDoor* pMessage = nullptr;
                         void* pMem = operator_new(sizeof(MovementMessageActivateDoor));
@@ -713,8 +713,8 @@ bool MovementPathManagerAgentAvoidBox::ProcessDoorOnPath(
                         spMessage.pPtr = pMessage;
                         if (pMessage != nullptr)
                             _InterlockedIncrement(&pMessage->uiRefCount);
-                        ((void(__fastcall*)(IMovementMessageInterface*, BSTSmartPointer<MovementMessageActivateDoor>*))pMessageInterface->__vftable[2])(
-                            pMessageInterface, &spMessage);
+                        ((void(__fastcall*)(IMovementMessageInterface*, BSTSmartPointer<MovementMessageActivateDoor>*))pmessageInterface->__vftable[2])(
+                            pmessageInterface, &spMessage);
                         MovementMessageActivateDoor* pSent = spMessage.pPtr;
                         if (pSent != nullptr && _InterlockedDecrement(&pSent->uiRefCount) == 0)
                             ((void(__fastcall*)(MovementMessageActivateDoor*, int))pSent->__vftable[0])(pSent, 1);
@@ -1009,14 +1009,14 @@ struct RefCounted
 
 RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(RefCounted** apThis, RefCounted* apObject)
 {
-	RefCounted* pOld = *apThis;
-	if (apObject != pOld)
+	RefCounted* ptmp = *apThis;
+	if (apObject != ptmp)
 	{
 		if (apObject)
 			_InterlockedIncrement(&apObject->uiRefCount);
 		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			delete pOld;
+		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+			delete ptmp;
 	}
 	return apThis;
 }
@@ -1403,24 +1403,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2
 
@@ -1653,9 +1653,9 @@ struct MovementAvoidBoxResultSignal {
 // src: reasoned name
 bool MovementAvoidBoxResultSignal::TryGet(Result* arRetValue)
 {
-    bool taken = _InterlockedCompareExchange((long*)&eState, -1, 1) == 1;
+    bool bret = _InterlockedCompareExchange((long*)&eState, -1, 1) == 1;
 
-    if (taken) {
+    if (bret) {
         arRetValue->eType = Value_eType;
 
         BSPathingDoor* object = this->Value_spDoor;
@@ -1673,7 +1673,7 @@ bool MovementAvoidBoxResultSignal::TryGet(Result* arRetValue)
         _InterlockedExchange((long*)&eState, 0);
     }
 
-    return taken;
+    return bret;
 }
 }   // namespace ns_MovementAvoidBoxResultSignal_TryGet
 

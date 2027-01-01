@@ -229,14 +229,14 @@ BaseFormComponent* GetComponentsTESObjectSTAT(TESForm* form, unsigned int compon
 BaseFormComponent* GetComponentsMSTT(TESForm* apForm, unsigned int auiType)
 {
     BGSMovableStatic* const item = static_cast<BGSMovableStatic*>(apForm);
-    BaseFormComponent* component;
+    BaseFormComponent* pcomp;
     if (auiType == COMPONENT_ID_CDOF)
-        component = static_cast<BGSDestructibleObjectForm*>(item);
+        pcomp = static_cast<BGSDestructibleObjectForm*>(item);
     else if (auiType == COMPONENT_ID_CKWD)
-        component = static_cast<BGSKeywordForm*>(item);
+        pcomp = static_cast<BGSKeywordForm*>(item);
     else
-        component = GetComponentsTESObjectSTAT(apForm, auiType);
-    return component;
+        pcomp = GetComponentsTESObjectSTAT(apForm, auiType);
+    return pcomp;
 }
 }   // namespace ns_GetComponentsBGSMovableStatic
 

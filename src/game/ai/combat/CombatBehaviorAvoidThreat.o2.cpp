@@ -389,7 +389,7 @@ void CombatBehaviorWaitForEventBase<T, E>::Update()
 {
     CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
     if (pthread->GetAscendingUpdate()) {
-        const bool bSucc = CombatBehaviorController_pCurrentThread->IsSucceeded(); if ((bSucc && Flags.Get1()) || (!bSucc && Flags.Get0())) {
+        const bool bfailed = CombatBehaviorController_pCurrentThread->IsSucceeded(); if ((bfailed && Flags.Get1()) || (!bfailed && Flags.Get0())) {
             CombatBehaviorController_pCurrentThread->SetFailed(false);
             Flags.flags |= 4;
             pthread->Flags |= 1;

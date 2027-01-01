@@ -1163,8 +1163,8 @@ unsigned int Projectile::AddImpact(const Projectile::ImpactCreation& arCData)
     rImpact.bBackface = arCData.bBackface;
     rImpact.iCollisionShapeKey = arCData.iCollisionShapeKey;
 
-    bhkWorld* pWorld = pParentCell ? pParentCell->GetbhkWorld() : 0;
-    rImpact.spColObj = bhkNPCollisionObject::Getbhk(pWorld ? pWorld->spWorldNP.val() : 0, arCData.CollisionBodyId);
+    bhkWorld* pworld = pParentCell ? pParentCell->GetbhkWorld() : 0;
+    rImpact.spColObj = bhkNPCollisionObject::Getbhk(pworld ? pworld->spWorldNP.val() : 0, arCData.CollisionBodyId);
 
     rImpact.kLocation = arCData.ContactPoint;
     rImpact.kNormal = arCData.ContactNormal;

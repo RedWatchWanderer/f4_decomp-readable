@@ -932,20 +932,20 @@ public:
 
 NiCollisionData::CollisionTest NiCollisionData::GetCollisionTestType(NiAVObject* pkObj1, NiAVObject* pkObj2)
 {
-    int iMode1 = pkObj1->m_spCollisionObject->m_eCollisionMode;
-    int iMode2 = pkObj2->m_spCollisionObject->m_eCollisionMode;
+    int eCM1 = pkObj1->m_spCollisionObject->m_eCollisionMode;
+    int eCM2 = pkObj2->m_spCollisionObject->m_eCollisionMode;
 
-    if (iMode1 == NOTEST || iMode2 == NOTEST)
+    if (eCM1 == NOTEST || eCM2 == NOTEST)
         return NOTEST_NOTEST;
 
-    if (iMode2 < iMode1)
+    if (eCM2 < eCM1)
     {
-        int iTemp = iMode1;
-        iMode1 = iMode2;
-        iMode2 = iTemp;
+        int iTemp = eCM1;
+        eCM1 = eCM2;
+        eCM2 = iTemp;
     }
 
-    switch (static_cast<unsigned int>(iMode1 * 5 + iMode2))
+    switch (static_cast<unsigned int>(eCM1 * 5 + eCM2))
     {
     case USE_OBB * 5 + USE_TRI:         return OBB_TRI;
     case USE_OBB * 5 + USE_ABV:         return OBB_ABV;

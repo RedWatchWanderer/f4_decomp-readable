@@ -216,11 +216,11 @@ bool Script::ShowLightBounds(
     }
 
     for (BSScrapArray<NiAVObject*>::iterator it = old.begin(), itEnd = old.end(); it != itEnd; ++it) {
-        NiAVObject* obj = *it;
-        NiNode* parent = obj->m_pkParent;
-        if (parent) {
-            parent->DetachChild(obj);
-            BSFadeNode* pfn = BSFadeNode::FindParentFadeNode(parent);
+        NiAVObject* pobj = *it;
+        NiNode* pparent = pobj->m_pkParent;
+        if (pparent) {
+            pparent->DetachChild(pobj);
+            BSFadeNode* pfn = BSFadeNode::FindParentFadeNode(pparent);
             if (pfn) {
                 pfn->UpdateGeomArray((unsigned int)-1);
             }

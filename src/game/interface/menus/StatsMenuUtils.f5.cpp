@@ -79,7 +79,7 @@ void GetEffectDisplayInfo(MagicItem *apEffectSource, EffectItem *apEffectInfo,
     float taper = !(setting->iFlags & 0x600) ? setting->fTaperDuration : 0.0f;
     arDuration = EffectItem_GetDuration(apEffectInfo) + taper;
     MagicTarget *target = &pPlayer_2->magicTarget;
-    float factor = target->methods->GetEffectMultiplier(target, apEffectSource,
+    float fresistance = target->methods->GetEffectMultiplier(target, apEffectSource,
                                                         apEffectInfo, 0);
     bool noDuration = arDuration == 0 || apEffectInfo->pEffectSetting->Flag(9);
     if (!noDuration) {
@@ -103,8 +103,8 @@ void GetEffectDisplayInfo(MagicItem *apEffectSource, EffectItem *apEffectInfo,
       if (apEffectInfo->pEffectSetting->Flag(20))
         arDuration *= durationMult;
     }
-    arMagnitude *= factor;
-    arDuration *= factor;
+    arMagnitude *= fresistance;
+    arDuration *= fresistance;
     if (apEffectInfo->pEffectSetting->eArchetype == EffectArchetypes::STIMPAK)
       arMagnitude = noDuration ? arMagnitude : arMagnitude * arDuration;
     if (apEffectInfo->pEffectSetting->Flag(2))

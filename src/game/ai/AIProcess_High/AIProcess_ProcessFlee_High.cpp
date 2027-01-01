@@ -1659,7 +1659,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
     RefrSmartPointer spteleportDoor(pfleePackage->GetTeleportDoor());
     TESObjectCELL* pparentCell = apActor->GetParentCell();
     apActor->GetWorldspace();
-    float ffleeTimer = pfleePackage->fFleeTimer;
+    float fFleetime = pfleePackage->fFleeTimer;
     RefrSmartPointer pavoidRef(pfleePackage->GetClosestAvoidedRef(CreateRefHandle(apActor)));
     RefrSmartPointer spfleeToRef(pfleePackage->GetRefFleeTo());
     bool bFB = pfleePackage->bknowstarget;
@@ -1667,9 +1667,9 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CreateRefHandle(sppackageTarget), pavoidRef);
 
     float ffleeDistance = (pparentCell && pparentCell->IsInterior()) ? fFleeDistanceInterior_uValue_str : fFleeDistanceExterior_uValue_str;
-    float fsafeDistance = (pparentCell && pparentCell->IsInterior()) ? fFleeDoneDistanceInterior_uValue_str : fFleeDoneDistanceExterior_uValue_str;
+    float fFleeDoneDist = (pparentCell && pparentCell->IsInterior()) ? fFleeDoneDistanceInterior_uValue_str : fFleeDoneDistanceExterior_uValue_str;
     if (pfleePackage->pPackTarg && (float)pfleePackage->pPackTarg->GetTargValue() > 0.0f)
-        fsafeDistance = (float)pfleePackage->pPackTarg->GetTargValue();
+        fFleeDoneDist = (float)pfleePackage->pPackTarg->GetTargValue();
 
     bool bsafe = true;
     if ((spfleeToRef || !pavoidRef) && (pfleePackage->GetPackFlag(2) || pfleePackage->GetPackFlag(1)))
@@ -1750,7 +1750,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
         else
         {
             spfleeRequest = new PathingRequestFlee;
-            spfleeRequest->fFleeDistance = fsafeDistance;
+            spfleeRequest->fFleeDistance = fFleeDoneDist;
             spfleeRequest->kGoal.SetFlag(2);
             sprequest = spfleeRequest;
         }
@@ -1788,7 +1788,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                     pfleePackage->SetRefFleeTo(0);
             }
 
-            if ((fDistanceSq < ffleeDistance * ffleeDistance && !spteleportDoor) || (!bFB && ffleeTimer == 0.0f && pfleePackage->bEvaluatePoint))
+            if ((fDistanceSq < ffleeDistance * ffleeDistance && !spteleportDoor) || (!bFB && fFleetime == 0.0f && pfleePackage->bEvaluatePoint))
             {
                 bool bsearchDoor;
                 if (fEssentialDownTimer <= 0.0f)
@@ -1835,7 +1835,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                     else
                     {
                         spfleeRequest = new PathingRequestFlee;
-                        spfleeRequest->fFleeDistance = fsafeDistance;
+                        spfleeRequest->fFleeDistance = fFleeDoneDist;
                         spfleeRequest->kGoal.SetFlag(2);
                         sprequest = spfleeRequest;
                     }

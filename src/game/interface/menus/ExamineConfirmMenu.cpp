@@ -516,9 +516,9 @@ UI_MESSAGE_RESULTS ExamineConfirmMenu::ProcessMessage(UIMessage& arMessage)
         filterHolder->CreateAndSetFiltersToHUD(kHUDColor_Menu, 1.0f);
         shaderFXObjects.push_back(filterHolder.get());
         SendHUDMessage_PushHudMode(HUDMode::QMessageMode());
-        InitData* data = static_cast<InitData*>(static_cast<BSUIMessageData*>(arMessage.QData())->data2.p);
-        Initialize(data);
-        delete data;
+        InitData* pinit = static_cast<InitData*>(static_cast<BSUIMessageData*>(arMessage.QData())->data2.p);
+        Initialize(pinit);
+        delete pinit;
         break;
     }
     case kMessage_Hide:
@@ -958,8 +958,8 @@ const char* TESFullName_GetFullName_TESForm(BaseForm*);
 int32_t BGSTypedFormValuePair_GetFormValue(ComponentArray*, BaseForm*);
 int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visitor, BSTTuple_TESBoundObject_ptr_unsigned_int* arTuple) {
     BaseForm* requested = *visitor->apForm;
-    BaseForm* object = arTuple->First;
-    if (object == requested) {
+    BaseForm* pmisc = arTuple->First;
+    if (pmisc == requested) {
         Scaleform_GFx_Value args[4];
         { Scaleform_GFx_Value name(TESFullName_GetFullName_TESForm(requested)); args[0].SetArg(name); }
         { Scaleform_GFx_Value count(arTuple->Second); args[1].SetArg(count); }
@@ -968,18 +968,18 @@ int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visit
         (*visitor->__this)->ConfirmObj.Invoke(args);
         Scaleform_GFx_Value* end = args + 4;
         for (int i = 3; i >= 0; --i) (--end)->Release();
-    } else if (object->cFormType == 0x23) {
-        MiscItem* source = static_cast<MiscItem*>(object);
-        int32_t count = BGSTypedFormValuePair_GetFormValue(source->components, requested) * arTuple->Second;
-        if (count) {
-            if (count > *visitor->count) count = *visitor->count;
+    } else if (pmisc->cFormType == 0x23) {
+        MiscItem* source = static_cast<MiscItem*>(pmisc);
+        int32_t provided = BGSTypedFormValuePair_GetFormValue(source->components, requested) * arTuple->Second;
+        if (provided) {
+            if (provided > *visitor->count) provided = *visitor->count;
             Scaleform_GFx_Value args[4];
             { Scaleform_GFx_Value name(source->fullName.methods->getName(&source->fullName)); args[0].SetArg(name); }
             { Scaleform_GFx_Value stackCount(arTuple->Second); args[1].SetArg(stackCount); }
             { Scaleform_GFx_Value componentName(TESFullName_GetFullName_TESForm(*visitor->apForm)); args[2].SetArg(componentName); }
-            { Scaleform_GFx_Value quantity(static_cast<uint32_t>(count)); args[3].SetArg(quantity); }
+            { Scaleform_GFx_Value quantity(static_cast<uint32_t>(provided)); args[3].SetArg(quantity); }
             (*visitor->__this)->ConfirmObj.Invoke(args);
-            *visitor->count -= count;
+            *visitor->count -= provided;
             Scaleform_GFx_Value* end = args + 4;
             for (int i = 3; i >= 0; --i) (--end)->Release();
         }
@@ -1203,9 +1203,9 @@ bool BSTArray_CopyTo_ExamineConfirmMenu(const Unknown& source, Unknown& arDestAr
         }
     }
     uint32_t i = 0;
-    uint32_t count = arDestArray.base.size;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : source) {
-        if (i < count) {
+        if (i < originalSize) {
             arDestArray[i++] = item;
         } else {
             arDestArray.Push(item);
@@ -1452,16 +1452,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_ExamineConfirmMenu(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1973,21 +1973,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &table[hash & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = key;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 
 // @f4 0x140b17360  bscore/BSTScatterTable.h:1133

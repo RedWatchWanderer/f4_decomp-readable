@@ -459,8 +459,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (IsDead(a, true)) {
         bhkCharacterController* cc = GetController(a);
         if (cc) bhkCharacterController_SetWorld(cc, 0);
-        void* y = a->pCurrentProcess ? AIProcess_GetPoseBound(a->pCurrentProcess) : 0;
-        if (y) VF(void (*)(void*), y, 0x178)(y);
+        void* pposeBound = a->pCurrentProcess ? AIProcess_GetPoseBound(a->pCurrentProcess) : 0;
+        if (pposeBound) VF(void (*)(void*), pposeBound, 0x178)(pposeBound);
     }
     bool full;
     if (!(bool)((ld->iChangeFlags >> 2) & 1) && (IsDead(a, true) || (a->actorState.uiState1 & 0x1e0000) == 0x20000))
@@ -510,19 +510,19 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     bhkWorld* world;
     if (a->pParentCell && (world = a->pParentCell->GetHavokWorld()) != 0) {
         bool bragdollInWorldRace = a->pRace ? (bool)((a->pRace->Data_iFlags >> 18) & 1) : false;
-        bool pc = Actor_ShouldBeRagdolled(a);
+        bool bshouldBeRagdolled = Actor_ShouldBeRagdolled(a);
         TESPackage* ppack = a->pCurrentProcess ? AIProcess_GetPackageThatIsRunning_2(a->pCurrentProcess) : 0;
         bool big = (ppack && (bool)((ppack->PackData_iPackageSpecificFlags >> 13) & 1)) ? true : false;
         bool keyed = false;
         bool attach = true;
         bool moving = State(a) != 0;
-        if (moving || (a->actorState.uiState2 & 1) || (a->actorState.uiState1 & 0x1e00000) == 0xc00000 || big || (bragdollInWorldRace && !pc)) {
+        if (moving || (a->actorState.uiState2 & 1) || (a->actorState.uiState1 & 0x1e00000) == 0xc00000 || big || (bragdollInWorldRace && !bshouldBeRagdolled)) {
             bool t = true;
             attach = t;
             keyed = t;
             if ((a->actorState.uiState1 & 0x1e00000) == 0xc00000)
                 { if (IsDead(a, false)) attach = false; }
-        } else if (pc) {
+        } else if (bshouldBeRagdolled) {
             attach = false;
             keyed = true;
         }
@@ -539,8 +539,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             bhkWorld* wfn = world;
             BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff(obj, &wfn);
             int layer = (State(a) != 0 || bragdollInWorldRace) ? 0x21 : 8;
-            if (pc) layer = !IsDead(a, true) ? 8 : 0x20;
-            int motion = pc ? 1 : 2;
+            if (bshouldBeRagdolled) layer = !IsDead(a, true) ? 8 : 0x20;
+            int motion = bshouldBeRagdolled ? 1 : 2;
             void* pseveredRoot = TESObjectREFR_GetDismembered(a, BGSBodyPartDefs::LIMB_COUNT) ? BSUtilities_GetObjectByName(obj, &FixedStrings_strLimbNodeName, true, true) : 0;
             BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(pseveredRoot, EmptyLambda());
             uint32_t grp;
@@ -567,7 +567,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 fn.ragdollBodyForAddA = &ragdollBodyForAddA; fn.pworld = world; fn.inFurniture = moving;
                 BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(obj, &fn);
                 hknpWorld_addBodies(world->spWorldNP, ragdollBodyForAddA.m_data, ragdollBodyForAddA.m_size, hknpWorld::ADD_BODY_IN_NEXT_STEP);
-                if (pc) {
+                if (bshouldBeRagdolled) {
                     if (!IsDead(a, true)) {
                         EvInt changeMotionFunc; changeMotionFunc.b = 0; changeMotionFunc.a = 2;
                         Visit<EvInt, BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments>(&a->animGraphHolder, &changeMotionFunc);
@@ -694,8 +694,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (a->spMovementController) MovementControllerNPC_FinishLoadGame(a->spMovementController);
     TESNPC* base = a->data_pObjectReference;
     if (base && (bool)((base->actorData_iActorBaseFlags >> 5) & 1) && !TESActorBaseData_GetUsesLeveledTemplate(&base->actorBaseData, 0xffffffffu)) {
-        void* pk = a->data_pObjectReference->pCrimeFaction;
-        if (pk && Actor_GetFactionRank(a, pk, 0) == -1)
+        void* pfaction = a->data_pObjectReference->pCrimeFaction;
+        if (pfaction && Actor_GetFactionRank(a, pfaction, 0) == -1)
             a->data_pObjectReference->pCrimeFaction = 0;
     }
     if (PowerArmor_QActorInPowerArmor(a)) {

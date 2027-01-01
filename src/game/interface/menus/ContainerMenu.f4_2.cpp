@@ -542,11 +542,11 @@ struct NamedEntryArray
 
 void NamedEntryArray::BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t aiStartIndex, uint32_t aiCount, const InventoryUserUIInterfaceEntry& aP0)
 {
-    InventoryUserUIInterfaceEntry* entry = data + aiStartIndex;
+    InventoryUserUIInterfaceEntry* ploc = data + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (entry) InventoryUserUIInterfaceEntry(aP0);
-        ++entry;
+        new (ploc) InventoryUserUIInterfaceEntry(aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator
@@ -818,8 +818,8 @@ template<>
 void BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
-    InventoryUserUIInterfaceEntry* next = static_cast<InventoryUserUIInterfaceEntry*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~InventoryUserUIInterfaceEntry();
+    InventoryUserUIInterfaceEntry* ploc = static_cast<InventoryUserUIInterfaceEntry*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~InventoryUserUIInterfaceEntry();
 }
 }   // namespace ns_BSTArray_DestructItems_ContainerMenu

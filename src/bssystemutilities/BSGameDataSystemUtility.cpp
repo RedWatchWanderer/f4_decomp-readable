@@ -640,13 +640,13 @@ void ReadInCCList()
                 AutoScrapBuffer buff;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buff, sizePlusOne, 8);
                 bytesread = 0;
-                char* buffer = (char*)buff.pPtr;
+                char* pbuff = (char*)buff.pPtr;
                 if ((spstream.pPtr->uiFlags & 1) == 0 &&
-                    spstream.pPtr->DoRead(buffer, uiTotalSize, &bytesread) == 0 && bytesread == uiTotalSize)
+                    spstream.pPtr->DoRead(pbuff, uiTotalSize, &bytesread) == 0 && bytesread == uiTotalSize)
                 {
-                    buffer[uiTotalSize] = 0;
-                    _strlwr_s(buffer, sizePlusOne);
-                    BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(buffer, "\r\n", &CCFileNamesA, false);
+                    pbuff[uiTotalSize] = 0;
+                    _strlwr_s(pbuff, sizePlusOne);
+                    BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(pbuff, "\r\n", &CCFileNamesA, false);
                 }
                 MemoryManager_AutoScrapBuffer_dtor(&buff);
             }

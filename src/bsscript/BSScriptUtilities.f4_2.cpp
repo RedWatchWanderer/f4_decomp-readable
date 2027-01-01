@@ -365,13 +365,13 @@ namespace BSScript
 void BSScript::Internal::WritableStringTable::AddToStringTable(const BSFixedString& aString)
 {
     const BSFixedString* const& rpString = &aString;
-    BSTScrapHashMap<BSFixedString, unsigned int>& kMap = GetReferenceMap();
-    if (!kMap.QContainsKey(*rpString))
+    BSTScrapHashMap<BSFixedString, unsigned int>& rmap = GetReferenceMap();
+    if (!rmap.QContainsKey(*rpString))
     {
         BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& kTable = GetStringTable();
         unsigned int stringIndex = kTable.Size;
         new (kTable.Reserve()) ArenaString(*rpString);
-        kMap.SetAt(*rpString, stringIndex);
+        rmap.SetAt(*rpString, stringIndex);
     }
 }
 }   // namespace ns_BSScript_Internal_WritableStringTable_AddToStringTable

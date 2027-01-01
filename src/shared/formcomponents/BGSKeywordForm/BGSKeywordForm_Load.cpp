@@ -66,21 +66,21 @@ void BGSKeywordForm::Load(TESFile *apFile) {
     if (uiNumKeywords)
       pKeywordsA = new (kMemoryManager) BGSKeyword *[uiNumKeywords];
     TESFile_NextChunk(apFile);
-    unsigned int uiValid = 0;
+    unsigned int uiindex = 0;
     unsigned int kwdBuffer[32];
-    unsigned int *kwdA = kwdBuffer;
+    unsigned int *ptempArray = kwdBuffer;
     if (uiNumKeywords > 32)
-      kwdA = static_cast<unsigned int *>(GetMemoryManager()->AllocateScrap(sizeof(unsigned int) * uiNumKeywords));
-    TESFile_GetChunkData_uint(apFile, kwdA, uiNumKeywords * sizeof(unsigned int));
+      ptempArray = static_cast<unsigned int *>(GetMemoryManager()->AllocateScrap(sizeof(unsigned int) * uiNumKeywords));
+    TESFile_GetChunkData_uint(apFile, ptempArray, uiNumKeywords * sizeof(unsigned int));
     for (unsigned int i = 0; i < uiNumKeywords; ++i) {
-      unsigned int v = kwdA[i];
+      unsigned int v = ptempArray[i];
       TESForm::AddCompileIndex(v, apFile);
       TESForm *pform = TESForm::GetFormByNumericID(v);
       if (pform && pform->cFormType == 4)
-        pKeywordsA[uiValid++] = reinterpret_cast<BGSKeyword *>(pform);
+        pKeywordsA[uiindex++] = reinterpret_cast<BGSKeyword *>(pform);
     }
     if (uiNumKeywords > 32)
-      ScrapHeap_Deallocate(GetMemoryManager()->GetThreadScrapHeap(), kwdA);
-    uiNumKeywords = uiValid;
+      ScrapHeap_Deallocate(GetMemoryManager()->GetThreadScrapHeap(), ptempArray);
+    uiNumKeywords = uiindex;
   }
 }

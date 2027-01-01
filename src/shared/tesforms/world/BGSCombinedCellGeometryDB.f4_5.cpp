@@ -57,10 +57,10 @@ void CDX::GetRefrKeys(void* aCursor, const CDXInfoKey& aCellKey, LoadTask* apTas
             BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(&Tr, aCursor, &startRefrKey);
         }
         if (BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(&Tr, aCursor, &workingKey) && workingKey.HighBits == keyPrefix) {
-            uint32_t prev = apTask->CellID & 0xff000000;
+            uint32_t fileindex = apTask->CellID & 0xff000000;
             apTask->CellID = (uint32_t)(workingKey.LowBits >> 32);
             *((uint8_t*)&apTask->CellID + 3) = 0;
-            apTask->CellID |= prev;
+            apTask->CellID |= fileindex;
             do {
                 apTask->KeyA.push_back((uint32_t)workingKey.LowBits);
             } while (BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(&Tr, aCursor, &workingKey) && workingKey.HighBits == keyPrefix);

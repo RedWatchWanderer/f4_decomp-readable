@@ -435,7 +435,7 @@ uint32_t FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, cons
 // reference that owns the item and the item's index in that reference's inventory list.
 const BGSInventoryItem* BGSInventoryInterface::RequestInventoryItem(const unsigned int& arHandleID) const
 {
-    const BGSInventoryItem* pItem = 0;
+    const BGSInventoryItem* pitem = 0;
     if (arHandleID != 0xffffffff) {
         // The agent array is shared between threads.
         EnterCriticalSection(&AgentLock_cs);
@@ -451,11 +451,11 @@ const BGSInventoryItem* BGSInventoryInterface::RequestInventoryItem(const unsign
             NiPointer<TESObjectREFR> spfound(LookupRefByHandle(AgentArray[uiIndex].hListOwner));
             if (spfound) {
                 BSScopedHandleRef<TESObjectREFR> splistOwnerREFR(spfound);
-                pItem = splistOwnerREFR->GetInventoryItemAt(AgentArray[uiIndex].usStackIndex);
+                pitem = splistOwnerREFR->GetInventoryItemAt(AgentArray[uiIndex].usStackIndex);
             }
         }
         LeaveCriticalSection(&AgentLock_cs);
     }
-    return pItem;
+    return pitem;
 }
 }   // namespace ns_BGSInventoryInterface_RequestInventoryItem

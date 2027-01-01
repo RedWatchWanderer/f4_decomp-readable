@@ -148,20 +148,20 @@ void BGSSceneActionStartScene::InitItem(BGSScene* apParentScene)
 {
     BGSSceneAction_InitItem(apParentScene);
     for (uint32_t i = 0; i < ScenesA.size; ++i) {
-        StartSceneData* data = ScenesA.data_()[i];
-        uint32_t iid = (uint32_t)(uintptr_t)data->m_scene;
+        StartSceneData* pinfo = ScenesA.data_()[i];
+        uint32_t iid = (uint32_t)(uintptr_t)pinfo->m_scene;
         TESForm::AddCompileIndex(iid, apParentScene->GetFile(-1));
         if (iid) {
             TESForm* form = TESForm_GetFormByNumericID(iid);
             if (form && form->m_formType == 0x7e) {
                 BGSScene* target = (BGSScene*)form;
-                data->m_scene = target;
-                data->m_quest = target->m_parentQuest;
+                pinfo->m_scene = target;
+                pinfo->m_quest = target->m_parentQuest;
                 if (!target->IsInitialized() && target != apParentScene)
-                    FixupForm(data->m_quest, target);
-                data->m_conditions.TESCondition_InitItem(data->m_quest);
+                    FixupForm(pinfo->m_quest, target);
+                pinfo->m_conditions.TESCondition_InitItem(pinfo->m_quest);
             } else {
-                data->m_scene = 0;
+                pinfo->m_scene = 0;
             }
         }
     }
@@ -843,11 +843,11 @@ struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add(STARTSCENEACTIONDATA* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(STARTSCENEACTIONDATA*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<STARTSCENEACTIONDATA**>(data)[index]) STARTSCENEACTIONDATA*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(STARTSCENEACTIONDATA*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<STARTSCENEACTIONDATA**>(data)[iindex]) STARTSCENEACTIONDATA*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add
 
@@ -901,21 +901,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &table[hash & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = key;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 
 // @f4 0x1402c9840  bscore/BSTScatterTable.h:1133

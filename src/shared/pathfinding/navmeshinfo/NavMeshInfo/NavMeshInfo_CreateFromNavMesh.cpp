@@ -337,9 +337,9 @@ void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
     }
   }
   SetFlag(8, triangleCount == 0);
-  unsigned doorCount = arNavmesh.DoorPortals.size;
+  unsigned uinavmeshDoorPortalCount = arNavmesh.DoorPortals.size;
   BSScrapArray<BSTSmartPointer<BSPathingDoor> > newConnectedDoorsA;
-  for (unsigned i = 0; i < doorCount; ++i) {
+  for (unsigned i = 0; i < uinavmeshDoorPortalCount; ++i) {
     const BSNavmeshTriangleDoorPortal *doorPortal = BSNavmesh_GetDoorPortalFromArray_2(&arNavmesh, i);
     if (doorPortal && doorPortal->spDoor.ptr) {
       if (newConnectedDoorsA.Find(doorPortal->spDoor) == 0xffffffff)
@@ -358,19 +358,19 @@ void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
     memcpy_s(pAdjacentMeshesA, usAdjacentMeshCount * sizeof(unsigned), adjacentMeshes.data, adjacentMeshes.size * sizeof(unsigned));
   }
   ApproxLocation = NiPoint3_ZERO;
-  unsigned vertexCount = arNavmesh.Vertices.size;
-  if (vertexCount) {
-    for (unsigned i = 0; i < vertexCount; ++i)
+  unsigned iverts = arNavmesh.Vertices.size;
+  if (iverts) {
+    for (unsigned i = 0; i < iverts; ++i)
       ApproxLocation += arNavmesh.GetVertex(i);
-    ApproxLocation /= (float)vertexCount;
+    ApproxLocation /= (float)iverts;
   }
   unsigned count = arNavmesh.Triangles.size;
-  unsigned preferredCount = 0;
+  unsigned ipreferredTris = 0;
   for (unsigned i = 0; i < count; ++i) {
     if (arNavmesh.GetTriangle(i).bPreferred)
-      ++preferredCount;
+      ++ipreferredTris;
   }
   if (count)
-    fPreferredPercent = (float)preferredCount / (float)count;
+    fPreferredPercent = (float)ipreferredTris / (float)count;
   SetFlag(0x80, TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NavMeshID));
 }

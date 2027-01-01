@@ -551,9 +551,9 @@ void PatrolActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     apSaveGameBuffer->Write(bCircularArray);
     apSaveGameBuffer->Write(iLoopAroundIndex);
     const BSTArray<ObjectRefHandle, BSTArrayHeapAllocator>* pReferences = &References;
-    const uint32_t uiCount = pReferences ? References.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    const uint32_t saveGameArrayCount = pReferences ? References.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         HandlePointer<TESObjectREFR> spref = LookupHandle((*pReferences)[i]);
         apSaveGameBuffer->SaveFormID(spref.m_pointer, 0);
         if (spref.m_pointer)
@@ -772,16 +772,16 @@ protected:
 // src: PC_PDB_2019 0x140f57c50
 void PatrolActorPackageData::InitLoadGame(ActorPackageLoadFormBuffer* apActorPackageLoadGameBuffer)
 {
-    for (unsigned i = 0, count = References.size; i < count; ++i) {
+    for (unsigned iloop = 0, isaveGameCount = References.size; iloop < isaveGameCount; ++iloop) {
         NiPointer<TESObjectREFR> spref;
-        RefManager::GetSmartPointer(References[i], spref);
+        RefManager::GetSmartPointer(References[iloop], spref);
         if (spref) {
             TESObjectREFR_SetTargeted(spref, true);
         } else {
             iCurrentReference = iCurrentReference ? iCurrentReference - 1 : 0;
-            References.RemoveAt(i);
-            --i;
-            --count;
+            References.RemoveAt(iloop);
+            --iloop;
+            --isaveGameCount;
         }
     }
     Actor* actor = apActorPackageLoadGameBuffer->pBuffer->loadData.GetActor();
@@ -1055,7 +1055,7 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
   if (!spactor.ptr)
     return;
   int iCount = References_iSize;
-  TESForm *pActorSpace = TESObjectREFR_GetSpace(spactor.ptr);
+  TESForm *pactorSpace = TESObjectREFR_GetSpace(spactor.ptr);
   unsigned hRef =
       *(References_iSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
   ObjectPtr spsegmentEndRef;
@@ -1064,7 +1064,7 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
     const NiPoint3 &point = spsegmentEndRef.ptr->position;
     float nearest = FLT_MAX;
 
-    unsigned best = 0;
+    unsigned ibestOverallStartRef = 0;
     bool bestForward = true, found = false;
     for (int i = 0; i < iCount; ++i) {
       unsigned iPrevious = iCurrentReference;
@@ -1111,12 +1111,12 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
           spnewRef.release();
           break;
         }
-        if (pActorSpace == TESObjectREFR_GetSpace(previous)) {
+        if (pactorSpace == TESObjectREFR_GetSpace(previous)) {
           float x = point.x - aActorPos.x, y = point.y - aActorPos.y;
-          float distance = x * x + y * y;
-          if (!(distance >= nearest)) {
-            nearest = distance;
-            best = iPrevious;
+          float fflatDistSqrToSegment = x * x + y * y;
+          if (!(fflatDistSqrToSegment >= nearest)) {
+            nearest = fflatDistSqrToSegment;
+            ibestOverallStartRef = iPrevious;
             bestForward = bPreviousDirection;
             found = true;
           }
@@ -1125,7 +1125,7 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
       spnewRef.release();
     }
     if (found) {
-      PatrolActorPackageData_SetCurrentReference(this, best, abWaitForOccupiedPoints);
+      PatrolActorPackageData_SetCurrentReference(this, ibestOverallStartRef, abWaitForOccupiedPoints);
       bPatrolDirection = bestForward;
     }
     bPatrolDirection = true;

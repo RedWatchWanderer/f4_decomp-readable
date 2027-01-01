@@ -152,12 +152,12 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
         NiPoint3 edgeVert0;
         float fsegmentParameter;
         float ftriZ;
-        unsigned int count = 0;
+        unsigned int uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = BSNavmesh_FindExitEdge(hcurrentEdge.pNavMesh, hcurrentEdge.usTriangle, rayStart, rayEnd, hcurrentEdge.location);
             if (hcurrentEdge.iEdgeIndex == -1)
                 break;
-            bres = ++count < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres)
                 break;
             int type = BSNavmesh_GetEdgeType(hcurrentEdge);

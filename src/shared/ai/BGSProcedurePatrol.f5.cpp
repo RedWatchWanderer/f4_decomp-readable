@@ -470,17 +470,17 @@ public:
 // src: PC_PDB_2019 0x1406ec010
 void BGSProcedurePatrol::InitExecState(BGSProcessContext& arContext) const
 {
-    Actor& rActor = arContext.rParams.rProcessingActor;
+    Actor& ractor = arContext.rParams.rProcessingActor;
     BGSProcedurePatrolExecState& rExecState = static_cast<BGSProcedurePatrolExecState&>(arContext.rExecState);
     if (rExecState.pPatrolData->QHasPatrolPoints()) {
         return;
     }
 
-    AITargetContext targContext(rActor, arContext.rParams.pQuest);
+    AITargetContext targContext(ractor, arContext.rParams.pQuest);
     IAITarget* const pTarget = GetParam<IAITarget>(arContext, 0);
 
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurrentPath;
-    Actor_GetCurrentPathingRequest(&rActor, spcurrentPath);
+    Actor_GetCurrentPathingRequest(&ractor, spcurrentPath);
     rExecState.bPathThroughMarker = spcurrentPath.pPtr != 0
         && spcurrentPath.pPtr->Goal.fNormalizedSpeedAtGoal > 0.0f;
 
@@ -490,7 +490,7 @@ void BGSProcedurePatrol::InitExecState(BGSProcessContext& arContext) const
     if (spfirstPointRef.m_pObject != 0) {
         const bool bRepeatable = GetParam<BGSPackageDataBool, bool>(arContext, 2, false);
         const bool bStartAtNearestPoint = GetParam<BGSPackageDataBool, bool>(arContext, 3, false);
-        rExecState.pPatrolData->Init(&rActor, hfirstPointRef,
+        rExecState.pPatrolData->Init(&ractor, hfirstPointRef,
                                      bRepeatable, bStartAtNearestPoint, false);
         if (rExecState.pPatrolData->QHasPatrolPoints()) {
             rExecState.fStandardPatrolPointRadius = GetParam<BGSPackageDataFloat, float>(arContext, 1, 0.0f);
@@ -747,79 +747,79 @@ static __forceinline float NormalizeAngle(float angle) {
 bool BGSProcedurePatrol::UpdateBuildQueue(BGSProcessContext &arContext,
     const TESObjectREFR &arCurrentPatrolReferenceC, bool abPathRepeatableC) const {
     MemoryContext memory(0x4a);
-    BGSProcedurePatrolExecState &state = arContext.rExecState;
+    BGSProcedurePatrolExecState &rexecState = arContext.rExecState;
     bool success = true;
     BSActorPathingMessage pathMessage;
-    while (state.spBuildingNextPathQueue.pPtr && state.spBuildingNextPathQueue->TryPop(pathMessage)) {
-        if (pathMessage.spRequest.pPtr == state.spToOneAheadMarkerPathRequest.pPtr ||
-            pathMessage.spRequest.pPtr == state.spOneToTwoAheadMarkerPathRequest.pPtr) {
+    while (rexecState.spBuildingNextPathQueue.pPtr && rexecState.spBuildingNextPathQueue->TryPop(pathMessage)) {
+        if (pathMessage.spRequest.pPtr == rexecState.spToOneAheadMarkerPathRequest.pPtr ||
+            pathMessage.spRequest.pPtr == rexecState.spOneToTwoAheadMarkerPathRequest.pPtr) {
             bool failed = true;
             if (pathMessage.spSolution.pPtr && pathMessage.spSolution->IsValid()) {
-                if (!state.spNextPathRequest.pPtr) {
+                if (!rexecState.spNextPathRequest.pPtr) {
                     RefHandle handle;
-                    NiPointer<TESObjectREFR> sponeRefAhead(state.pPatrolData->GetFutureReference(handle, 1, abPathRepeatableC));
+                    NiPointer<TESObjectREFR> sponeRefAhead(rexecState.pPatrolData->GetFutureReference(handle, 1, abPathRepeatableC));
                     if (sponeRefAhead.pObject) {
-                        BGSProcedurePatrol_BuildAppropriatePathingRequest(this, arContext, *sponeRefAhead.pObject, state.GetPatrolPointRadius(), state.spNextPathRequest);
-                        PathingRequest *request = state.spNextPathRequest.pPtr;
+                        BGSProcedurePatrol_BuildAppropriatePathingRequest(this, arContext, *sponeRefAhead.pObject, rexecState.GetPatrolPointRadius(), rexecState.spNextPathRequest);
+                        PathingRequest *request = rexecState.spNextPathRequest.pPtr;
                         BSPathingLocation start;
                         request->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(start, &arCurrentPatrolReferenceC));
                         BSPathingLocation_dtor(&start);
-                        if (state.spPathRequest.pPtr) {
-                            float heading = state.spPathRequest->Goal.Heading(arCurrentPatrolReferenceC.data.Angle.z);
-                            state.spNextPathRequest->Start.SetHeading(heading);
+                        if (rexecState.spPathRequest.pPtr) {
+                            float heading = rexecState.spPathRequest->Goal.Heading(arCurrentPatrolReferenceC.data.Angle.z);
+                            rexecState.spNextPathRequest->Start.SetHeading(heading);
                         }
-                        float angle = sponeRefAhead->data.Angle.z;
+                        float fgoalAngleToFace = sponeRefAhead->data.Angle.z;
                         AlignedPoint pathTangent = NiPoint3::ZERO;
-                        if ((pathMessage.spRequest.pPtr == state.spToOneAheadMarkerPathRequest.pPtr &&
+                        if ((pathMessage.spRequest.pPtr == rexecState.spToOneAheadMarkerPathRequest.pPtr &&
                              pathMessage.spSolution->FindTangentOnPath(real_3f800000, pathTangent)) ||
-                            (pathMessage.spRequest.pPtr == state.spOneToTwoAheadMarkerPathRequest.pPtr &&
+                            (pathMessage.spRequest.pPtr == rexecState.spOneToTwoAheadMarkerPathRequest.pPtr &&
                              pathMessage.spSolution->FindTangentOnPath(0.0f, pathTangent))) {
                             if (pathTangent.x != 0 || pathTangent.y != 0)
-                                angle = NiPoint3_GetZAngleFromVector(&pathTangent);
+                                fgoalAngleToFace = NiPoint3_GetZAngleFromVector(&pathTangent);
                         }
-                        state.spNextPathRequest->Goal.SetHeading(angle);
-                        state.spNextPathRequest->Goal.fNormalizedSpeedAtGoal = 1.0f;
+                        rexecState.spNextPathRequest->Goal.SetHeading(fgoalAngleToFace);
+                        rexecState.spNextPathRequest->Goal.fNormalizedSpeedAtGoal = 1.0f;
                         failed = false;
                     }
                 } else {
-                    float incoming = state.spNextPathRequest->Goal.Heading(FLT_MAX);
-                    float outgoing = state.spNextPathRequest->Goal.Heading(FLT_MAX);
+                    float fgoalAngleToFaceFirstPath = rexecState.spNextPathRequest->Goal.Heading(FLT_MAX);
+                    float outgoing = rexecState.spNextPathRequest->Goal.Heading(FLT_MAX);
                     AlignedPoint pathTangent = NiPoint3::ZERO;
-                    if (pathMessage.spRequest.pPtr == state.spToOneAheadMarkerPathRequest.pPtr &&
+                    if (pathMessage.spRequest.pPtr == rexecState.spToOneAheadMarkerPathRequest.pPtr &&
                         pathMessage.spSolution->FindTangentOnPath(real_3f800000, pathTangent) &&
                         (pathTangent.x != 0 || pathTangent.y != 0)) {
-                        incoming = NiPoint3_GetZAngleFromVector(&pathTangent);
+                        fgoalAngleToFaceFirstPath = NiPoint3_GetZAngleFromVector(&pathTangent);
                         failed = false;
-                    } else if (pathMessage.spRequest.pPtr == state.spOneToTwoAheadMarkerPathRequest.pPtr &&
+                    } else if (pathMessage.spRequest.pPtr == rexecState.spOneToTwoAheadMarkerPathRequest.pPtr &&
                                pathMessage.spSolution->FindTangentOnPath(0.0f, pathTangent) &&
                                (pathTangent.x != 0 || pathTangent.y != 0)) {
                         outgoing = NiPoint3_GetZAngleFromVector(&pathTangent);
                         failed = false;
                     }
-                    incoming = NormalizeAngle(incoming);
+                    fgoalAngleToFaceFirstPath = NormalizeAngle(fgoalAngleToFaceFirstPath);
                     outgoing = NormalizeAngle(outgoing);
                     if (!failed) {
-                        float delta = outgoing - incoming;
+                        float delta = outgoing - fgoalAngleToFaceFirstPath;
                         if (delta > pi) delta -= TWOPI_BGSProcedurePatrol;
                         else if (delta < -pi) delta += TWOPI_BGSProcedurePatrol;
-                        float heading = fabsf(NormalizeAngle(delta)) < fMaxAngleToBlendPathTangentsSC ? incoming + delta * 0.5f : outgoing;
-                        state.spNextPathRequest->Goal.SetHeading(heading);
-                        state.spNextPathRequest->Start.SetMoving(state.spPathRequest.pPtr &&
-                            state.spPathRequest->Goal.fNormalizedSpeedAtGoal > 0.0f);
-                        PathingPtr<BSPathingRequest> baseRequest(state.spNextPathRequest.pPtr);
-                        BSPathManager_BuildPath(BSPathManager::Instance(), baseRequest, state.spBuildingNextPathQueue, true);
+                        float heading = fabsf(NormalizeAngle(delta)) < fMaxAngleToBlendPathTangentsSC ? fgoalAngleToFaceFirstPath + delta * 0.5f : outgoing;
+                        rexecState.spNextPathRequest->Goal.SetHeading(heading);
+                        rexecState.spNextPathRequest->Start.SetMoving(rexecState.spPathRequest.pPtr &&
+                            rexecState.spPathRequest->Goal.fNormalizedSpeedAtGoal > 0.0f);
+                        PathingPtr<BSPathingRequest> baseRequest(rexecState.spNextPathRequest.pPtr);
+                        BSPathManager_BuildPath(BSPathManager::Instance(), baseRequest, rexecState.spBuildingNextPathQueue, true);
                     }
                 }
-                if (pathMessage.spRequest.pPtr == state.spToOneAheadMarkerPathRequest.pPtr)
-                    state.spToOneAheadMarkerPathRequest.Clear();
-                else if (pathMessage.spRequest.pPtr == state.spOneToTwoAheadMarkerPathRequest.pPtr)
-                    state.spOneToTwoAheadMarkerPathRequest.Clear();
+                if (pathMessage.spRequest.pPtr == rexecState.spToOneAheadMarkerPathRequest.pPtr)
+                    rexecState.spToOneAheadMarkerPathRequest.Clear();
+                else if (pathMessage.spRequest.pPtr == rexecState.spOneToTwoAheadMarkerPathRequest.pPtr)
+                    rexecState.spOneToTwoAheadMarkerPathRequest.Clear();
             }
             success = !failed;
-        } else if (pathMessage.spRequest.pPtr == state.spNextPathRequest.pPtr &&
+        } else if (pathMessage.spRequest.pPtr == rexecState.spNextPathRequest.pPtr &&
                    pathMessage.spSolution.pPtr && pathMessage.spSolution->IsValid()) {
-            state.spNextPath = pathMessage.spSolution;
-            state.spBuildingNextPathQueue.Clear();
+            rexecState.spNextPath = pathMessage.spSolution;
+            rexecState.spBuildingNextPathQueue.Clear();
         }
     }
     return success;

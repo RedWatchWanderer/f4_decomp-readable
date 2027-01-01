@@ -188,15 +188,15 @@ BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell
             maxExtent = NiPoint3(x + 4096.0f, y + 4096.0f, 0);
         }
 
-        ScrapHeap *heap = MemoryManager::Instance().GetThreadScrapHeap();
+        ScrapHeap *pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
         unsigned short vertexCount = ussampleDensity * ussampleDensity;
-        NiPoint3 *positions = static_cast<NiPoint3 *>(ScrapHeap_Allocate(heap, vertexCount * sizeof(NiPoint3), 8));
-        NiColorA *colors = static_cast<NiColorA *>(ScrapHeap_Allocate(heap, vertexCount * sizeof(NiColorA), 8));
-        NiPoint2 *uvs = static_cast<NiPoint2 *>(ScrapHeap_Allocate(heap, vertexCount * sizeof(NiPoint2), 8));
-        unsigned short indexCount = (ussampleDensity - 1) * (ussampleDensity - 1) * 6;
-        unsigned short triangleCount = indexCount / 3;
-        MemoryManager::AutoScrapBuffer buffer(indexCount * sizeof(unsigned short), 8);
-        unsigned short *indices = static_cast<unsigned short *>(buffer.pPtr);
+        NiPoint3 *pverts = static_cast<NiPoint3 *>(ScrapHeap_Allocate(pscrapheap, vertexCount * sizeof(NiPoint3), 8));
+        NiColorA *colors = static_cast<NiColorA *>(ScrapHeap_Allocate(pscrapheap, vertexCount * sizeof(NiColorA), 8));
+        NiPoint2 *ptexcoords = static_cast<NiPoint2 *>(ScrapHeap_Allocate(pscrapheap, vertexCount * sizeof(NiPoint2), 8));
+        unsigned short usindexCount = (ussampleDensity - 1) * (ussampleDensity - 1) * 6;
+        unsigned short triangleCount = usindexCount / 3;
+        MemoryManager::AutoScrapBuffer buffer(usindexCount * sizeof(unsigned short), 8);
+        unsigned short *pindices = static_cast<unsigned short *>(buffer.pPtr);
 
         NiPoint3 extent = maxExtent - minExtent;
         float step = 1.0f / (ussampleDensity - 1);
@@ -204,8 +204,8 @@ BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell
             for (unsigned y = 0; y < ussampleDensity; ++y) {
                 unsigned index = y * ussampleDensity + x;
                 NiPoint2 uv = { x * step, y * step };
-                NiPoint3 &position = positions[index];
-                uvs[index] = uv;
+                NiPoint3 &position = pverts[index];
+                ptexcoords[index] = uv;
                 position = NiPoint3(extent.x * uv.x, extent.y * uv.y, 0.0f);
                 NiPoint3 sampleVert = position + minExtent;
                 int seen = TESObjectCELL_GetSeenValue(sampleVert);
@@ -217,21 +217,21 @@ BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell
         unsigned short k = 0;
         for (unsigned short x = 0; x < ussampleDensity - 1; ++x) {
             for (unsigned short y = 0; y < ussampleDensity - 1; ++y) {
-                indices[k++] = y * ussampleDensity + x;
-                indices[k++] = y * ussampleDensity + x + 1;
-                indices[k++] = (y + 1) * ussampleDensity + x + 1;
-                indices[k++] = y * ussampleDensity + x;
-                indices[k++] = (y + 1) * ussampleDensity + x + 1;
-                indices[k++] = (y + 1) * ussampleDensity + x;
+                pindices[k++] = y * ussampleDensity + x;
+                pindices[k++] = y * ussampleDensity + x + 1;
+                pindices[k++] = (y + 1) * ussampleDensity + x + 1;
+                pindices[k++] = y * ussampleDensity + x;
+                pindices[k++] = (y + 1) * ussampleDensity + x + 1;
+                pindices[k++] = (y + 1) * ussampleDensity + x;
             }
         }
 
-        BSTriShape *poverlay = BSGraphics_Utility_CreateTriShape(triangleCount, indices, vertexCount, positions, uvs, 0,
-                                         positions, 0, 0, colors, 0, 0, 0, 0, 0, false);
+        BSTriShape *poverlay = BSGraphics_Utility_CreateTriShape(triangleCount, pindices, vertexCount, pverts, ptexcoords, 0,
+                                         pverts, 0, 0, colors, 0, 0, 0, 0, 0, false);
         NiObjectNET_SetName_2(poverlay, BSFixedString("FogOfWarOverlay"));
-        ScrapHeap_Deallocate(heap, positions);
-        ScrapHeap_Deallocate(heap, colors);
-        ScrapHeap_Deallocate(heap, uvs);
+        ScrapHeap_Deallocate(pscrapheap, pverts);
+        ScrapHeap_Deallocate(pscrapheap, colors);
+        ScrapHeap_Deallocate(pscrapheap, ptexcoords);
 
         BSEffectShaderProperty *pprop = new BSEffectShaderProperty;
         BSShaderProperty_SetMaterial(pprop, pprop->pMaterial, true);

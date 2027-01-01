@@ -129,19 +129,19 @@ public:
 bool Pathing::FindPointOnNavMesh(TESWorldSpace* apWorldSpace, TESObjectCELL* apCell,
                                  const NiPoint3& aLocation, float aRadius, NiPoint3* apRetPt)
 {
-    bool bFound = false;
+    bool bret = false;
     BSPathingLocation loc(aLocation, GetPathingCell(aLocation, apCell, apWorldSpace));
     BSTSmartPointer<BSNavmesh> testMesh;
     if (loc.ResolveNavMeshInfo() && loc.GetNavMesh(testMesh))
     {
-        bFound = testMesh->FindRandomPointWithinRadius(aLocation, aRadius, apRetPt);
-        if (!bFound)
+        bret = testMesh->FindRandomPointWithinRadius(aLocation, aRadius, apRetPt);
+        if (!bret)
         {
             // Fall back to the center of the closest triangle.
             unsigned short usTriIndex = 0xffff;
             bool bonTri = false;
-            bFound = testMesh->FindClosestTriangleForLocation(aLocation, usTriIndex, bonTri, 0);
-            if (bFound)
+            bret = testMesh->FindClosestTriangleForLocation(aLocation, usTriIndex, bonTri, 0);
+            if (bret)
             {
                 const NiPoint3* pVerts = static_cast<const NiPoint3*>(testMesh->Vertices.data);
                 const BSNavmeshTriangle& tri = static_cast<const BSNavmeshTriangle*>(testMesh->Triangles.data)[usTriIndex];
@@ -154,7 +154,7 @@ bool Pathing::FindPointOnNavMesh(TESWorldSpace* apWorldSpace, TESObjectCELL* apC
         }
     }
 
-    if (!bFound)
+    if (!bret)
     {
         // No navmesh point: pick a random point within the radius.
         float fOffsetX = BSRandom::Float(-aRadius, aRadius);
@@ -162,7 +162,7 @@ bool Pathing::FindPointOnNavMesh(TESWorldSpace* apWorldSpace, TESObjectCELL* apC
         float fOffsetY = BSRandom::Float(-fMaxY, fMaxY);
         *apRetPt = NiPoint3(aLocation.x + fOffsetX, aLocation.y + fOffsetY, aLocation.z);
     }
-    return bFound;
+    return bret;
 }
 }   // namespace ns_Pathing_FindPointOnNavMesh
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -544,17 +544,17 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
 
     NiPoint3 threatPos = aspRequest->kThreatLocation;
     NiPoint2 threatPos2D = { threatPos.x, threatPos.y };
-    NiPoint2 threatDir2D = { searchLocation.x - threatPos.x, searchLocation.y - threatPos.y };
+    NiPoint2 threatToActor2D = { searchLocation.x - threatPos.x, searchLocation.y - threatPos.y };
 
     unsigned short usStandHeight = BSNavmeshCoverEdge::GetCoverHeight(aspRequest->fStandHeight, true, false);
     unsigned short usCrouchHeight = BSNavmeshCoverEdge::GetCoverHeight(aspRequest->fCrouchHeight, true, false);
-    float fRadiusSq = aspRequest->fSearchRadius * aspRequest->fSearchRadius;
+    float fsquaredMaxDistance = aspRequest->fSearchRadius * aspRequest->fSearchRadius;
 
     BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32> navmeshes;
     GetNavmeshesInRadius(aspRequest->kStart.Location, aspRequest->fSearchRadius, navmeshes);
 
-    bool bUseStandHeight = aspRequest->bUseStandHeight;
-    bool bRequireLean = aspRequest->bRequireLean;
+    bool bcanCrouch = aspRequest->bUseStandHeight;
+    bool bhideCover = aspRequest->bRequireLean;
     NiPoint3 normal;
     for (BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32>::Iterator it = navmeshes.begin(),
                                                                                          itEnd = navmeshes.end();
@@ -574,10 +574,10 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
             if (bHasSearchLocation)
             {
                 NiPoint3 toStart = startLocation - center;
-                if (toStart * toStart > fRadiusSq)
+                if (toStart * toStart > fsquaredMaxDistance)
                     continue;
             }
-            else if (fDistance > fRadiusSq)
+            else if (fDistance > fsquaredMaxDistance)
             {
                 continue;
             }
@@ -605,7 +605,7 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
             if (fabsf(searchLocation.z - center.z) > aspRequest->fMaxHeightDifference)
                 continue;
 
-            float fSide = (center.x - threatPos2D.x) * threatDir2D.x + (center.y - threatPos2D.y) * threatDir2D.y;
+            float fSide = (center.x - threatPos2D.x) * threatToActor2D.x + (center.y - threatPos2D.y) * threatToActor2D.y;
             if (aspRequest->bReverseThreatSide)
                 fSide = -fSide;
             if (!aspRequest->bAllowBehindThreat && fSide <= 0.0f)
@@ -614,23 +614,23 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
             normal = spNavmesh->GetNormal(usTriangle);
             for (unsigned short usEdge = 0; usEdge < 2; ++usEdge)
             {
-                unsigned short usCoverIndex = spNavmesh->GetCoverIndexForEdge(usTriangle, usEdge);
-                if (usCoverIndex != 0xFFFF)
+                unsigned short uscoverIndex = spNavmesh->GetCoverIndexForEdge(usTriangle, usEdge);
+                if (uscoverIndex != 0xFFFF)
                 {
-                    const BSNavmeshCoverEdge& coverEdge = spNavmesh->QCoverEdge(usCoverIndex);
+                    const BSNavmeshCoverEdge& coverEdge = spNavmesh->QCoverEdge(uscoverIndex);
                     unsigned short usCoverHeight = static_cast<unsigned char>(coverEdge.uiFlags) & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
-                    bool bLeanLeft = ((coverEdge.uiFlags & BSNavmeshCoverEdgeBase_LOS_MASK) >> BSNavmeshCoverEdgeBase_LOS_MASK_0_uiShift) != 0;
-                    bool bLeanRight = ((coverEdge.uiFlags & BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask) >> BSNavmeshCoverEdgeBase_LOS_MASK_1_uiShift) != 0;
+                    bool bleft = ((coverEdge.uiFlags & BSNavmeshCoverEdgeBase_LOS_MASK) >> BSNavmeshCoverEdgeBase_LOS_MASK_0_uiShift) != 0;
+                    bool bright = ((coverEdge.uiFlags & BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask) >> BSNavmeshCoverEdgeBase_LOS_MASK_1_uiShift) != 0;
                     if (static_cast<unsigned char>(usCoverHeight) == BSNavmeshCoverEdgeBase_LEDGE_COVER_HEIGHT)
                     {
-                        if (bRequireLean)
+                        if (bhideCover)
                             continue;
                     }
-                    else if (usCoverHeight < (bUseStandHeight ? usStandHeight : usCrouchHeight))
+                    else if (usCoverHeight < (bcanCrouch ? usStandHeight : usCrouchHeight))
                     {
                         continue;
                     }
-                    if (!bLeanLeft && !bLeanRight && usCoverHeight > usStandHeight && !bRequireLean)
+                    if (!bleft && !bright && usCoverHeight > usStandHeight && !bhideCover)
                         continue;
                     BSNavmeshEdgeVertices edge = spNavmesh->GetEdgeVertices(usTriangle, usEdge);
                     NiPoint3 edgeDir = *edge.pVertex1 - *edge.pVertex0;
@@ -650,7 +650,7 @@ unsigned int Pathing::GetCoverPoints(const BSTSmartPointer<PathingRequestCover, 
                         newLoc.LeftVertex = *edge.pVertex1;
                         newLoc.RightVertex = *edge.pVertex0;
                         newLoc.EdgeDirection = coverNormal;
-                        newLoc.SetCoverData(usCoverHeight, usCrouchHeight, usStandHeight, bLeanLeft, bLeanRight,
+                        newLoc.SetCoverData(usCoverHeight, usCrouchHeight, usStandHeight, bleft, bright,
                                             static_cast<unsigned char>(usEdge));
 
                         unsigned int uiIndex = 0;

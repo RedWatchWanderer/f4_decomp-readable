@@ -366,9 +366,9 @@ soundDone:;
         unsigned int uiID;
         uiID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pDefOutfit));
         TESForm_AddCompileIndex(uiID, TESForm_GetFile(this, -1));
-        TESForm* pForm = TESForm_GetFormByNumericID(uiID);
-        if (pForm && pForm->cFormType == OTFT_ID)
-            pDefOutfit = static_cast<BGSOutfit*>(pForm);
+        TESForm* pform = TESForm_GetFormByNumericID(uiID);
+        if (pform && pform->cFormType == OTFT_ID)
+            pDefOutfit = static_cast<BGSOutfit*>(pform);
         else
             pDefOutfit = 0;
     }
@@ -376,9 +376,9 @@ soundDone:;
         unsigned int uiID;
         uiID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pSleepOutfit));
         TESForm_AddCompileIndex(uiID, TESForm_GetFile(this, -1));
-        TESForm* pForm = TESForm_GetFormByNumericID(uiID);
-        if (pForm && pForm->cFormType == OTFT_ID)
-            pSleepOutfit = static_cast<BGSOutfit*>(pForm);
+        TESForm* pform = TESForm_GetFormByNumericID(uiID);
+        if (pform && pform->cFormType == OTFT_ID)
+            pSleepOutfit = static_cast<BGSOutfit*>(pform);
         else
             pSleepOutfit = 0;
     }
@@ -386,9 +386,9 @@ soundDone:;
         unsigned int uiID;
         uiID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pCrimeFaction));
         TESForm_AddCompileIndex(uiID, TESForm_GetFile(this, -1));
-        TESForm* pForm = TESForm_GetFormByNumericID(uiID);
-        if (pForm && pForm->cFormType == FACT_ID)
-            pCrimeFaction = static_cast<TESFaction*>(pForm);
+        TESForm* pform = TESForm_GetFormByNumericID(uiID);
+        if (pform && pform->cFormType == FACT_ID)
+            pCrimeFaction = static_cast<TESFaction*>(pform);
         else
             pCrimeFaction = 0;
     }
@@ -440,8 +440,8 @@ soundDone:;
                         unsigned int uiCount = pPalette->ColorValuesA.QSize();
                         unsigned int uiFound = 0xffffffff;
                         for (unsigned int j = 0; uiFound == 0xffffffff && j < uiCount; ++j) {
-                            BGSColorForm* pColor = pPalette->ColorValuesA[j].pColorForm;
-                            if (pColor && pColor->GetColor() == pPalEntry->uiTintingColor)
+                            BGSColorForm* pcolor = pPalette->ColorValuesA[j].pColorForm;
+                            if (pcolor && pcolor->GetColor() == pPalEntry->uiTintingColor)
                                 uiFound = j;
                         }
                         if (uiFound < uiCount)

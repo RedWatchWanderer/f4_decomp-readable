@@ -542,18 +542,18 @@ void Clouds::Init(NiNode* apSkyRoot)
     if (BSModelDB::Demand("Meshes\\Sky\\Clouds.nif", handle,
                           BSModelDB::DBTraits::ArgsType(LOD_MULT_NONE, true, false, 0, true, true, false, true)) == BSResource::EC_NONE)
     {
-        NiNode* pkCloudsRoot = handle->Data;  // Q14: the clouds root, kept for the bytes (the PDB lists no such local; written as handle->Data in both uses the target DIFFERS)
+        NiNode* pnode = handle->Data;  // Q14: the clouds root, kept for the bytes (the PDB lists no such local; written as handle->Data in both uses the target DIFFERS)
         apSkyRoot->AttachChild(spRoot, true);
 
-        unsigned int uiArrayCount = pkCloudsRoot->GetArrayCount();  // Q14: the child count, kept for the bytes (the PDB lists no such local; read in the loop condition the target DIFFERS)
+        unsigned int uinumchildren = pnode->GetArrayCount();  // Q14: the child count, kept for the bytes (the PDB lists no such local; read in the loop condition the target DIFFERS)
         unsigned int uiNumLayers = 0;
-        for (unsigned int uiChild = 0; uiChild < uiArrayCount; ++uiChild)
+        for (unsigned int i = 0; i < uinumchildren; ++i)
         {
-            NiAVObject* pkChild = pkCloudsRoot->GetAt(uiChild);
-            BSGeometry* pkGeometry = pkChild ? pkChild->IsGeometry() : 0;
-            if (pkGeometry && pkGeometry->QProperty(1) && pkGeometry->QProperty(1)->GetRTTI() == &BSSkyShaderProperty_ms_RTTI)
+            NiAVObject* pchild = pnode->GetAt(i);
+            BSGeometry* pgeom = pchild ? pchild->IsGeometry() : 0;
+            if (pgeom && pgeom->QProperty(1) && pgeom->QProperty(1)->GetRTTI() == &BSSkyShaderProperty_ms_RTTI)
             {
-                spClouds[uiNumLayers] = pkGeometry;
+                spClouds[uiNumLayers] = pgeom;
                 spRoot->AttachChild(spClouds[uiNumLayers], true);
                 if (++uiNumLayers >= MAX_LAYERS) break;
             }

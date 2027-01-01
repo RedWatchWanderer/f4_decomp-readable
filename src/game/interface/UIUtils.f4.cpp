@@ -356,90 +356,90 @@ const char* GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TESObjectRE
 // src: PC_PDB_2019 0x1412be630
 const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TESObjectREFR* apTarget)
 {
-    const char* text = 0;
-    Actor* commandedActor = pPlayer_2->GetActorDoingPlayerCommand();
+    const char* ptext = 0;
+    Actor* pactor = pPlayer_2->GetActorDoingPlayerCommand();
 
     switch (aeCommandType) {
     case COMMAND_ATTACK:
-        text = sHUDCommandAttack.uValue.str;
+        ptext = sHUDCommandAttack.uValue.str;
         break;
     case COMMAND_CALL:
-        text = sHUDCommandCall.uValue.str;
+        ptext = sHUDCommandCall.uValue.str;
         break;
     case COMMAND_FOLLOW:
-        text = sHUDCommandFollow.uValue.str;
+        ptext = sHUDCommandFollow.uValue.str;
         break;
     case COMMAND_INSPECT:
         if (apTarget) {
             if (apTarget->IsFurniture()) {
                 TESFurniture* pfurn = static_cast<TESFurniture*>(apTarget->data.pObjectReference);
-                TESRace* race = commandedActor ? commandedActor->GetRace() : 0;
-                if (race) {
+                TESRace* pactorRace = pactor ? pactor->GetRace() : 0;
+                if (pactorRace) {
                     BSScrapArray<InteractionUtils::MarkerData> markersA;
-                    if (InteractionUtils::GetAllAvailableEntryPoints(*commandedActor, *race, commandedActor->GetAnimationSex(),
-                            commandedActor == TESObjectREFR_pPlayerRefr, false, *apTarget, markersA)
+                    if (InteractionUtils::GetAllAvailableEntryPoints(*pactor, *pactorRace, pactor->GetAnimationSex(),
+                            pactor == TESObjectREFR_pPlayerRefr, false, *apTarget, markersA)
                         && !pfurn->CanSleepOn()) {
                         if (apTarget->data.pObjectReference->cFormType == FORM_TERMINAL) {
                             REFR_LOCK* plock = apTarget->GetLock();
-                            if (plock && (plock->cFlags & 1) && !apTarget->IsAnOwner(commandedActor, true, true))
-                                text = sUnlock.uValue.str;
+                            if (plock && (plock->cFlags & 1) && !apTarget->IsAnOwner(pactor, true, true))
+                                ptext = sUnlock.uValue.str;
                             else
-                                text = sUse.uValue.str;
+                                ptext = sUse.uValue.str;
                         } else {
-                            text = pfurn->CanSitOn() ? sSit.uValue.str : sHUDCommandInspect.uValue.str;
+                            ptext = pfurn->CanSitOn() ? sSit.uValue.str : sHUDCommandInspect.uValue.str;
                         }
                     } else {
-                        text = sHUDCommandInspect.uValue.str;
+                        ptext = sHUDCommandInspect.uValue.str;
                     }
                 } else {
-                    text = sHUDCommandInspect.uValue.str;
+                    ptext = sHUDCommandInspect.uValue.str;
                 }
             } else {
                 Actor* targetActor = apTarget->cFormType == FORM_ACTOR ? static_cast<Actor*>(apTarget) : 0;
                 if (!targetActor && apTarget->data.pObjectReference->cFormType == FORM_DOOR && !apTarget->GetTeleport()) {
-                    BGSOpenCloseForm::OPEN_STATE openState = BGSOpenCloseForm::GetOpenState(apTarget);
+                    BGSOpenCloseForm::OPEN_STATE estate = BGSOpenCloseForm::GetOpenState(apTarget);
                     REFR_LOCK* plock = apTarget->GetLock();
-                    if (plock && (plock->cFlags & 1) && commandedActor && !apTarget->IsAnOwner(commandedActor, true, true))
-                        text = sUnlock.uValue.str;
+                    if (plock && (plock->cFlags & 1) && pactor && !apTarget->IsAnOwner(pactor, true, true))
+                        ptext = sUnlock.uValue.str;
                     else
-                        text = openState == BGSOpenCloseForm::OPEN_STATE_OPEN ? sClose.uValue.str : sOpen.uValue.str;
+                        ptext = estate == BGSOpenCloseForm::OPEN_STATE_OPEN ? sClose.uValue.str : sOpen.uValue.str;
                 } else {
-                    text = sHUDCommandInspect.uValue.str;
+                    ptext = sHUDCommandInspect.uValue.str;
                 }
             }
         }
         break;
     case COMMAND_MOVE:
-        text = sHUDCommandMove.uValue.str;
+        ptext = sHUDCommandMove.uValue.str;
         break;
     case COMMAND_RETRIEVE:
         if (apTarget) {
             if (TESObjectREFR_HasContainer(apTarget))
-                text = sHUDCommandInspect.uValue.str;
+                ptext = sHUDCommandInspect.uValue.str;
             else
-                text = apTarget->IsCrimeToActivate() ? sSteal.uValue.str : sHUDCommandRetrieve.uValue.str;
+                ptext = apTarget->IsCrimeToActivate() ? sSteal.uValue.str : sHUDCommandRetrieve.uValue.str;
         }
         break;
     case COMMAND_STAY:
-        text = sHUDCommandStay.uValue.str;
+        ptext = sHUDCommandStay.uValue.str;
         break;
     case COMMAND_HEAL:
         if (ActorUtils::PlayerCanRepairKit(*apTarget) && ActorUtils::HasRepairKits(*pPlayer_2))
-            text = sRepair.uValue.str;
+            ptext = sRepair.uValue.str;
         else
-            text = sHUDCommandHeal.uValue.str;
+            ptext = sHUDCommandHeal.uValue.str;
         break;
     case COMMAND_ASSIGN:
-        text = sHUDCommandAssign.uValue.str;
+        ptext = sHUDCommandAssign.uValue.str;
         break;
     case COMMAND_RIDE:
-        text = sHUDCommandRide.uValue.str;
+        ptext = sHUDCommandRide.uValue.str;
         break;
     case COMMAND_ENTER:
-        text = sHUDCommandEnter.uValue.str;
+        ptext = sHUDCommandEnter.uValue.str;
         break;
     }
-    return text;
+    return ptext;
 }
 }   // namespace ns_UIUtils_GetHUDTextForCommandOnTarget
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -495,34 +495,34 @@ namespace UIUtils {
 // src: PC_PDB_2019 0x1412c1230
 void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apDestVal, const char* text)
 {
-    const size_t length = std::strlen(text);
+    const size_t uilen = std::strlen(text);
     bool valid = true;
     const char* pUTFTest = text;
-    int encodedLength = 0;
+    int iUTFSize = 0;
     if (pUTFTest) {
-        int firstByte;
-        unsigned long codePoint = Scaleform::UTF8Util::DecodeStringChar(pUTFTest, firstByte);
-        if (!codePoint && firstByte)
+        int uinextChar;
+        unsigned long codePoint = Scaleform::UTF8Util::DecodeStringChar(pUTFTest, uinextChar);
+        if (!codePoint && uinextChar)
             goto transcode;
         while (valid && codePoint) {
             if (codePoint == 0xfffd)
                 valid = false;
-            codePoint = Scaleform::UTF8Util::DecodeStringChar(pUTFTest, firstByte);
-            if (!codePoint && firstByte)
+            codePoint = Scaleform::UTF8Util::DecodeStringChar(pUTFTest, uinextChar);
+            if (!codePoint && uinextChar)
                 goto transcode;
         }
     }
     if (valid)
         goto copyUtf8;
 transcode: {
-        for (unsigned int i = 0; i < length; ++i) {
-            encodedLength += GetUtf8SequenceLength(text[i] & 0xff);
+        for (unsigned int uiletter = 0; uiletter < uilen; ++uiletter) {
+            iUTFSize += GetUtf8SequenceLength(text[uiletter] & 0xff);
         }
-        MemoryManager::AutoScrapBuffer UTFString(encodedLength + 1, 8);
+        MemoryManager::AutoScrapBuffer UTFString(iUTFSize + 1, 8);
         __int64 ioffset = 0;
-        for (unsigned int i = 0; i < length; ++i)
-            Scaleform::UTF8Util::EncodeChar(UTFString.GetBuffer(), &ioffset, text[i] & 0xff);
-        UTFString.GetBuffer()[encodedLength] = '\0';
+        for (unsigned int uiletter = 0; uiletter < uilen; ++uiletter)
+            Scaleform::UTF8Util::EncodeChar(UTFString.GetBuffer(), &ioffset, text[uiletter] & 0xff);
+        UTFString.GetBuffer()[iUTFSize] = '\0';
         arMovie.CreateString(apDestVal, UTFString.GetBuffer());
     }
     return;
@@ -770,20 +770,20 @@ bool HasNullMods(TESObjectREFR* apWorkbenchRef, TESObjectREFR* apInventoryRef, c
     bool shouldShowASlot = false;
     BSScrapArray<NiPointer<TESObjectREFR> > looseModContainersA;
     ShowSlotFunctor kFunctor(arItem, looseModContainersA, shouldShowASlot);
-    TESObjectREFR* pWorkshop = apWorkbenchRef ? Workshop::GetWorkshop(*apWorkbenchRef) : 0;
-    TESObjectREFR* pLinked = 0;
+    TESObjectREFR* pworkshop = apWorkbenchRef ? Workshop::GetWorkshop(*apWorkbenchRef) : 0;
+    TESObjectREFR* plinkedContainer = 0;
     looseModContainersA.push_back(apInventoryRef);
     if (apWorkbenchRef) {
         looseModContainersA.push_back(apWorkbenchRef);
-        pLinked = LinkedWorkbenchContainer_DO_pForm ? TESObjectREFR_GetLinkedRef(apWorkbenchRef, LinkedWorkbenchContainer_DO_pForm) : 0;
-        if (pLinked) looseModContainersA.push_back(pLinked);
+        plinkedContainer = LinkedWorkbenchContainer_DO_pForm ? TESObjectREFR_GetLinkedRef(apWorkbenchRef, LinkedWorkbenchContainer_DO_pForm) : 0;
+        if (plinkedContainer) looseModContainersA.push_back(plinkedContainer);
     }
-    if (!pWorkshop && pLinked) pWorkshop = Workshop::GetWorkshop(*pLinked);
-    if (pWorkshop) {
+    if (!pworkshop && plinkedContainer) pworkshop = Workshop::GetWorkshop(*plinkedContainer);
+    if (pworkshop) {
         NiPointer<TESObjectREFR> spcont;
-        Workshop::GetWorkshopContainer(*pWorkshop, spcont);
+        Workshop::GetWorkshopContainer(*pworkshop, spcont);
         if (spcont) looseModContainersA.push_back(spcont);
-        const BGSLocation* pcurrloc = (pWorkshop && TESObjectREFR_GetCurrentLocation(pWorkshop)) ? TESObjectREFR_GetCurrentLocation(pWorkshop)->FindLocationWithKeyword(Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
+        const BGSLocation* pcurrloc = (pworkshop && TESObjectREFR_GetCurrentLocation(pworkshop)) ? TESObjectREFR_GetCurrentLocation(pworkshop)->FindLocationWithKeyword(Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
         Workshop::AddOtherContainers(looseModContainersA, pcurrloc, false);
     }
     if (apArray) {
@@ -997,12 +997,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_b99633af(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_b99633af(pcontainer, &pair);
         }
     }
 }
@@ -1056,12 +1056,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_94c0b251(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_486639bd(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_486639bd(pcontainer, &pair);
         }
     }
 }

@@ -1649,10 +1649,10 @@ void AnimationObjects::LoadAnimation(BGSLoadGameBuffer* apLoadGameBuffer)
             href = GetHandle(dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(refID)));
             unsigned int anioID = 0;
             apLoadGameBuffer->LoadFormID(anioID);
-            TESObjectANIO* panio = dynamic_cast<TESObjectANIO*>(TESForm::GetFormByNumericID(anioID));
+            TESObjectANIO* paniObj = dynamic_cast<TESObjectANIO*>(TESForm::GetFormByNumericID(anioID));
             for (unsigned int j = 0; j < AnimObject.size; ++j) {
                 AnimationObject* pobject = AnimObject[j];
-                if (pobject && pobject->hRef == href && pobject->pANIO == panio && !pobject->pLoaded)
+                if (pobject && pobject->hRef == href && pobject->pANIO == paniObj && !pobject->pLoaded)
                     Loaded(pobject->pQueued, false);
             }
             bool bfound = false;

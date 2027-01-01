@@ -112,26 +112,26 @@ public:
 
 void BSCullingGroup::ProcessNodeCuller(BSCuller& arNodeCuller, CullingJob::SubGroup* apSubGroup)
 {
-    const uint32_t count = arNodeCuller.uiSize;
-    for (uint32_t i = 0; i < count; ++i)
+    const uint32_t uiend = arNodeCuller.uiSize;
+    for (uint32_t i = 0; i < uiend; ++i)
     {
-        NiAVObject* object = arNodeCuller.pObject[i];
-        const bool visible = arNodeCuller.pFlags[i].bAlwaysRender | arNodeCuller.pFlags[i].bCullResults;
+        NiAVObject* pobj = arNodeCuller.pObject[i];
+        const bool bvis = arNodeCuller.pFlags[i].bAlwaysRender | arNodeCuller.pFlags[i].bCullResults;
         if (bCallFadeNodeOnVisible)
         {
-            if (visible)
+            if (bvis)
             {
-                object->uiFlags |= 0x40000000000ull;
+                pobj->uiFlags |= 0x40000000000ull;
             }
             else
             {
-                object->uiFlags &= ~0x40000000000ull;
+                pobj->uiFlags &= ~0x40000000000ull;
                 continue;
             }
         }
-        if (!visible || object->IsGeometry())
+        if (!bvis || pobj->IsGeometry())
             continue;
-        NiNode* node = object->IsNode();
+        NiNode* node = pobj->IsNode();
         if (!node)
             continue;
         BSFadeNode* fadeNode = node->kFlags.GetFadeContainer() ? node->IsFadeNode() : 0;

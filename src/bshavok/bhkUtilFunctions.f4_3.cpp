@@ -509,7 +509,7 @@ namespace
 // `anonymous namespace'::TGenerateCombinedShape<BSTObjectArena<hknpBodyCinfo,BSTObjectArenaScrapAlignAlloc<16>,32>>  // src: PC_PDB_2019 0x141d91480
 hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32>& bodies, hkVector4f& arCombinedBodyPosOUT)
 {
-    hknpCompressedMeshShape* shape = 0;
+    hknpCompressedMeshShape* pcombinedMesh = 0;
 
     hkAabb combinedBodyAabb;
     combinedBodyAabb.setEmpty();
@@ -538,7 +538,7 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCin
             &combinedData.Geometry,
             combinedData.ConvexShapesA.begin(),
             combinedData.ConvexShapesA.getSize());
-        shape = new hknpCompressedMeshShape(combinedMeshInfo);
+        pcombinedMesh = new hknpCompressedMeshShape(combinedMeshInfo);
 
         hknpBSMaterialProperties* pmaterialProperties = new hknpBSMaterialProperties();
         pmaterialProperties->m_MaterialA.setSize(combinedData.MaterialMap.QCount());
@@ -550,11 +550,11 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCin
             pmaterialProperties->m_MaterialA[index].m_uiMaterialCRC = entry.QKey().MaterialCRC;
         }
 
-        shape->setProperty(0xf601, pmaterialProperties);
+        pcombinedMesh->setProperty(0xf601, pmaterialProperties);
         pmaterialProperties->removeReference();
     }
 
-    return shape;
+    return pcombinedMesh;
 }
 }   // namespace ns_TGenerateCombinedShape
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -980,7 +980,7 @@ namespace
 // `anonymous namespace'::TGenerateCombinedShape<hkLocalArray<hknpBodyCinfo>>  // src: PC_PDB_2019 0x141d91a30
 hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo>& bodies, hkVector4f& arCombinedBodyPosOUT)
 {
-    hknpCompressedMeshShape* shape = 0;
+    hknpCompressedMeshShape* pcombinedMesh = 0;
 
     hkAabb combinedBodyAabb;
     combinedBodyAabb.setEmpty();
@@ -1009,7 +1009,7 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo
             &combinedData.Geometry,
             combinedData.ConvexShapesA.begin(),
             combinedData.ConvexShapesA.getSize());
-        shape = new hknpCompressedMeshShape(combinedMeshInfo);
+        pcombinedMesh = new hknpCompressedMeshShape(combinedMeshInfo);
 
         hknpBSMaterialProperties* pmaterialProperties = new hknpBSMaterialProperties();
         pmaterialProperties->m_MaterialA.setSize(combinedData.MaterialMap.QCount());
@@ -1021,11 +1021,11 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo
             pmaterialProperties->m_MaterialA[index].m_uiMaterialCRC = entry.QKey().MaterialCRC;
         }
 
-        shape->setProperty(0xf601, pmaterialProperties);
+        pcombinedMesh->setProperty(0xf601, pmaterialProperties);
         pmaterialProperties->removeReference();
     }
 
-    return shape;
+    return pcombinedMesh;
 }
 }   // namespace ns_TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

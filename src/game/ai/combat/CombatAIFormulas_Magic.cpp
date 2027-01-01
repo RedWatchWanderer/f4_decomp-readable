@@ -87,8 +87,8 @@ float LerpByFactor(float a, float b, float t);
 
 float CombatAIFormulas::CalcCastOffensiveConcentrationMagicCastTime(Actor* apActor, MagicItem const* apMagic)
 {
-    float base = CombatAIFormulas_CalcModifiedOffensiveMult(apActor, apMagic);
-    float lerped = LerpByFactor(base, fCombatCastConcentrationOffensiveMagicCastTimeMin_uValue_str, fCombatCastConcentrationOffensiveMagicCastTimeMax_uValue_str);
+    float fbaseMult = CombatAIFormulas_CalcModifiedOffensiveMult(apActor, apMagic);
+    float lerped = LerpByFactor(fbaseMult, fCombatCastConcentrationOffensiveMagicCastTimeMin_uValue_str, fCombatCastConcentrationOffensiveMagicCastTimeMax_uValue_str);
     float rnd = BSRandom_Float(fCombatCastConcentrationOffensiveMagicCastTimeMin_uValue_str, lerped);
     void const* const* vtable = *reinterpret_cast<void const* const* const*>(apMagic);
     float extra = reinterpret_cast<float (*)(void const*)>(vtable[120])(apMagic);

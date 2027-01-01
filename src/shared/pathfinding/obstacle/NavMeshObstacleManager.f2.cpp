@@ -159,14 +159,14 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* apObstacl
     apObstacle->OriginalMax = HavokToGame(aabb.m_max);
     __m128 size = _mm_sub_ps(apObstacle->OriginalMax, apObstacle->OriginalMin);
     if (size.m128_f32[0] < 5.0f) {
-        float fCenter = size.m128_f32[0] * 0.5f + apObstacle->OriginalMin.x;
-        apObstacle->OriginalMin.x = fCenter - 5.0f;
-        apObstacle->OriginalMax.x = fCenter + 5.0f;
+        float centerX = size.m128_f32[0] * 0.5f + apObstacle->OriginalMin.x;
+        apObstacle->OriginalMin.x = centerX - 5.0f;
+        apObstacle->OriginalMax.x = centerX + 5.0f;
     }
     if (size.m128_f32[1] < 5.0f) {
-        float fCenter = size.m128_f32[1] * 0.5f + apObstacle->OriginalMin.y;
-        apObstacle->OriginalMin.y = fCenter - 5.0f;
-        apObstacle->OriginalMax.y = fCenter + 5.0f;
+        float centerY = size.m128_f32[1] * 0.5f + apObstacle->OriginalMin.y;
+        apObstacle->OriginalMin.y = centerY - 5.0f;
+        apObstacle->OriginalMax.y = centerY + 5.0f;
     }
 
     apObstacle->Center = wTransform.m_Translate;

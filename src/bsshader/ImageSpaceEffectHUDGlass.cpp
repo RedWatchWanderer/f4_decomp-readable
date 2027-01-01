@@ -155,28 +155,28 @@ void ImageSpaceEffect_dtor(void*);
 void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
 {
     apArg1->m0 = ImageSpaceEffectHUDGlass_vftable;
-    int cur = 0;
+    int i = 0;
     do
     {
-        if ((*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
+        if ((*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)i) * 8))) != 0)
         {
-            ImageSpaceEffectParam* sub = (ImageSpaceEffectParam*)(*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8)));
+            ImageSpaceEffectParam* sub = (ImageSpaceEffectParam*)(*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)i) * 8)));
             sub->vf0(1);
-            if ((unsigned int)cur >= (unsigned int)apArg1->pEffectParamList_m_usSize)
+            if ((unsigned int)i >= (unsigned int)apArg1->pEffectParamList_m_usSize)
             {
-                apArg1->pEffectParamList_m_usSize = cur + 1;
+                apArg1->pEffectParamList_m_usSize = i + 1;
             }
             else
             {
-                if ((*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
+                if ((*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)i) * 8))) != 0)
                 {
                     apArg1->pEffectParamList_m_usESize += 0xffff;
                 }
             }
-            (*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8))) = 0;
+            (*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)i) * 8))) = 0;
         }
-        cur = cur + 1;
-    } while ((cur) < 8);
+        i = i + 1;
+    } while ((i) < 8);
     ImageSpaceEffect_dtor(apArg1);
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_dtor
@@ -478,7 +478,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
             }
         }
 
-        ImageSpaceEffect* effect = this->pEffectList_m_pBase[7];
+        ImageSpaceEffect* peffect = this->pEffectList_m_pBase[7];
         BSGraphics::RendererShadowState* shadowState;
         if (BSGraphics_pCurContext != nullptr)
             shadowState = &BSGraphics_pCurContext->ShadowState;
@@ -491,7 +491,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
             shadowState->eRasterStateCullMode = BSGraphics::RASTER_STATE_CULL_MODE_NONE;
         }
 
-        effect->Render(shape, this->pEffectParamList_m_pBase[7]);
+        peffect->Render(shape, this->pEffectParamList_m_pBase[7]);
 
         if (BSGraphics_pCurContext != nullptr)
             shadowState = &BSGraphics_pCurContext->ShadowState;
@@ -514,7 +514,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
         {
             ImageSpaceEffect_ApplyEffectTextures(this, i);
 
-            ImageSpaceEffect* effect = this->pEffectList_m_pBase[i];
+            ImageSpaceEffect* peffect = this->pEffectList_m_pBase[i];
 
             BSGraphics::RendererShadowState* shadowState;
             if (BSGraphics_pCurContext != nullptr)
@@ -538,7 +538,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
                 renderGeo = this->pClearGeometry[this->uiCurrentGeoemtry];
             }
 
-            effect->Render(renderGeo, this->pEffectParamList_m_pBase[i]);
+            peffect->Render(renderGeo, this->pEffectParamList_m_pBase[i]);
 
             if (BSGraphics_pCurContext != nullptr)
                 shadowState = &BSGraphics_pCurContext->ShadowState;
@@ -703,8 +703,8 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSD
       enlargedQuads[i] = _mm_add_ps(_mm_loadu_ps(elements->data[i].RenderQuad), offset);
 
     apGeom->TriangleCount = count * 2 < 2 ? 2 : count * 2;
-    QuadVertex *vertices = BSDynamicTriShape_LockDynamicData(apGeom);
-    if (vertices) {
+    QuadVertex *pdata = BSDynamicTriShape_LockDynamicData(apGeom);
+    if (pdata) {
       unsigned one = DirectX_PackedVector_XMConvertFloatToHalf(1.0f);
       for (unsigned i = 0; i < count; ++i) {
         __m128 clip = _mm_mul_ps(
@@ -716,14 +716,14 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSD
         unsigned short bottom = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[3]);
         const UIShaderFXInfo &element = pass->pUIShaderFXInfoArray->data[i];
         unsigned color = element.packedColor();
-        vertices->set(left, bottom, static_cast<unsigned short>(one), color);
-        ++vertices;
-        vertices->set(left, top, static_cast<unsigned short>(one), color);
-        ++vertices;
-        vertices->set(right, top, static_cast<unsigned short>(one), color);
-        ++vertices;
-        vertices->set(right, bottom, static_cast<unsigned short>(one), color);
-        ++vertices;
+        pdata->set(left, bottom, static_cast<unsigned short>(one), color);
+        ++pdata;
+        pdata->set(left, top, static_cast<unsigned short>(one), color);
+        ++pdata;
+        pdata->set(right, top, static_cast<unsigned short>(one), color);
+        ++pdata;
+        pdata->set(right, bottom, static_cast<unsigned short>(one), color);
+        ++pdata;
       }
       BSDynamicTriShape_UnlockDynamicData(apGeom);
       apGeom->uiFrameCount = 0;

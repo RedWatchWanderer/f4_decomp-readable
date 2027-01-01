@@ -589,11 +589,11 @@ namespace PowerArmor {
 // src: PC_PDB_2019 0x1403fd7c0
 bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
 {
-    bool bInit = false;
+    bool brequiresInit = false;
     TESContainer* pContainer = 0;
     if (data.pObjectReference)
         pContainer = (TESContainer*)TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
-    Actor* pActor = cFormType == ACHR_ID ? (Actor*)this : 0;
+    Actor* pactor = cFormType == ACHR_ID ? (Actor*)this : 0;
     if (pContainer) {
         ContainerObject** pcontainerObjectsA = pContainer->pContainerObjectsA;
         uint32_t uinumcontainerObjects = pContainer->uiNumContainerObjects;
@@ -603,19 +603,19 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
             if (pcont && pcont->pObj) {
                 BGSKeywordForm* pKeywords;
                 if (pcont->pObj->cFormType == LVLI_ID) {
-                    bInit = true;
+                    brequiresInit = true;
                     i = uinumcontainerObjects;
                 } else if ((pKeywords = (BGSKeywordForm*)TESForm_GetFormComponent_2(pcont->pObj, 0x544a424f)) != 0 && pKeywords->uiNumKeywords) {
-                    bInit = true;
+                    brequiresInit = true;
                     i = uinumcontainerObjects;
-                } else if (!bInit && pcont->pObj->cFormType == WEAP_ID) {
-                    bInit = pcont->pObj->pTemplateData != 0;
+                } else if (!brequiresInit && pcont->pObj->cFormType == WEAP_ID) {
+                    brequiresInit = pcont->pObj->pTemplateData != 0;
                 }
             }
         }
 
-        if (pActor) {
-            if (!pActor->GetBoolBit12()) {
+        if (pactor) {
+            if (!pactor->GetBoolBit12()) {
                 RemoveAllOutfitItems();
                 bool bAttached = false;
                 if (pParentCell) {
@@ -626,16 +626,16 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
                     }
                 }
                 if (bAttached) {
-                    bInit = true;
-                } else if (!bInit) {
+                    brequiresInit = true;
+                } else if (!brequiresInit) {
                     TBO_InstanceData* pInstance = spExtraList->GetInstanceData();
                     if (pInstance)
-                        bInit = pInstance->pKeywordData && pInstance->pKeywordData->uiNumKeywords;
+                        brequiresInit = pInstance->pKeywordData && pInstance->pKeywordData->uiNumKeywords;
                 }
             }
         }
 
-        if (bInit) {
+        if (brequiresInit) {
             if (!pInventoryList && data.pObjectReference) {
                 TESContainer* pBaseContainer = (TESContainer*)TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
                 if (pBaseContainer)
@@ -647,12 +647,12 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
             InitScripts();
         }
 
-        if (pActor && pActor->GetNPC() && pActor->GetNPC()->pPowerArmorFurn) {
+        if (pactor && pactor->GetNPC() && pactor->GetNPC()->pPowerArmorFurn) {
             if (!GetKeywordItemCount(PowerArmor_GetFrameKeyword(), ARMO_ID, true, 0) &&
                 !spExtraList->GetLinkedRef(PowerArmor_GetLinkedFurnitureKeyword(), true))
-                PowerArmor::SwitchToPowerArmor(*pActor, 0, false);
+                PowerArmor::SwitchToPowerArmor(*pactor, 0, false);
         }
     }
-    return bInit;
+    return brequiresInit;
 }
 }   // namespace ns_TESObjectREFR_InitInventoryIfRequired

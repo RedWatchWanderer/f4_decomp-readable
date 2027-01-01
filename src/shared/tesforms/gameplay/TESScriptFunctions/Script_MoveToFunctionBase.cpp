@@ -196,7 +196,7 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
     sptargetref = apTargetRef;
   TESObjectREFR *target = sptargetref.m_pObject;
   TESObjectCELL *pCell = target->pParentCell;
-  TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
+  TESWorldSpace *pWorld = TESObjectREFR_GetWorldSpace(target);
   NiPoint3 rotation = sptargetref.m_pObject->data.Angle;
   NiPoint3 position = sptargetref.m_pObject->data.Location;
   position.x += afX;
@@ -210,8 +210,8 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
     loc.Angle.x = rotation.x;
     loc.bResetWeather = true;
     loc.bIsValid = true;
-    if (world)
-      loc.pWorld = world;
+    if (pWorld)
+      loc.pWorld = pWorld;
     else if (pCell && pCell->Interior())
       loc.pInterior = pCell;
     ObjectRefHandle furniture;
@@ -225,7 +225,7 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
       pPlayer_2->RequestPositionPlayer(loc);
     }
   } else if (Actor *actor = apMoveRef->cFormType == ACHR_ID ? static_cast<Actor *>(apMoveRef) : 0) {
-    Actor_WarpTo(actor, position, rotation.z, 0, pCell, world, true, false, false);
+    Actor_WarpTo(actor, position, rotation.z, 0, pCell, pWorld, true, false, false);
   } else {
     if (!Dispatch(apMoveRef)->Get3D(apMoveRef) && apMoveRef->spExtraList.pPtr->HasExtra(EXTRA_SAVED_HAVOK_DATA))
       TESObjectREFR_MoveHavokSaveData(apMoveRef, position, rotation);
@@ -241,7 +241,7 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
         NiAVObject_Update(p3D, UpdateData);
       }
     }
-    TESObjectREFR_MoveRefToNewSpace(apMoveRef, pCell, world);
+    TESObjectREFR_MoveRefToNewSpace(apMoveRef, pCell, pWorld);
     if (apMoveRef->pParentCell && tes_2->IsCellLoaded(apMoveRef->pParentCell, false))
       Dispatch(apMoveRef)->InitHavok(apMoveRef);
   }

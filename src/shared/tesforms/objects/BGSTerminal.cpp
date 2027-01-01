@@ -974,17 +974,17 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
 
         if (plock && (plock->cFlags & 1) && (bplayerActivated || !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0)))
         {
-            int state = BGSTerminal_GetHackDifficultyLockLevel(this, apItemActivated);
-            bool known;
+            int elockLevel = BGSTerminal_GetHackDifficultyLockLevel(this, apItemActivated);
+            bool blockedOut;
             uint32_t tmp;
             PlayerData_BGSTerminal_Activate* data;
             if (bplayerActivated && (data = pPlayer_2)->IsKnown_PlayerCharacter_IsLockedOutOfTerminal(TESObjectREFR_GetHandle(apItemActivated, &tmp)))
-                known = true;
+                blockedOut = true;
             else
-                known = false;
-            bool blocked = (unsigned)(state - 4) <= 1 || known;
+                blockedOut = false;
+            bool blocked = (unsigned)(elockLevel - 4) <= 1 || blockedOut;
 
-            if (state != 5 && plock->pKey && Actor_HasObjects(apActionRef, plock->pKey, 0, 1, 0, &eUseItem))
+            if (elockLevel != 5 && plock->pKey && Actor_HasObjects(apActionRef, plock->pKey, 0, 1, 0, &eUseItem))
             {
                 if (holder)
                 {
@@ -996,24 +996,24 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
             {
                 if (bplayerActivated)
                 {
-                    if (state != 5)
+                    if (elockLevel != 5)
                     {
                         BSStaticStringT_260 message;
-                        if (known)
+                        if (blockedOut)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalLockout_uValue_str, 0);
                         else if (plock->pKey)
                         {
                             const char* format = sHackingKeyOnly_uValue_str;
                             FormatFixedString260(&message, format, plock->pKey->name.GetFullName());
                         }
-                        else if (state == 4)
+                        else if (elockLevel == 4)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalPasswordRequired_uValue_str, 0);
                         SendHUDMessage_ShowHUDMessage(message.c_str(), 0, true, true);
                     }
                     bopen = false;
                 }
             }
-            else if (bplayerActivated && !GamePlayFormulas_CanHackGateCheck(state))
+            else if (bplayerActivated && !GamePlayFormulas_CanHackGateCheck(elockLevel))
             {
                 SendHUDMessage_ShowHUDMessage(sHackingGateFail_uValue_str, 0, true, true);
                 bopen = false;
@@ -2222,9 +2222,9 @@ template <> class BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>
 void BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     typedef BGSTerminal::BodyTextItem Item;
-    Item* item = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++item)
-        new (item) Item;
+    Item* ploc = static_cast<Item*>(data) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Item;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BodyTextItem
 
@@ -2269,13 +2269,13 @@ static inline void InitSlot(BGSTerminal_MenuItem* e)
 }
 void BSTArray_ConstructDefaultItems_BGSTerminal(BSTArray_BGSTerminal_MenuItem* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BGSTerminal_MenuItem* e = self->pBuffer + aiStartIndex;
+    BGSTerminal_MenuItem* ploc = self->pBuffer + aiStartIndex;
     if (aiCount) {
         size_t n = aiCount;
         do {
-            if (e)
-                InitSlot(e);
-            ++e;
+            if (ploc)
+                InitSlot(ploc);
+            ++ploc;
             --n;
         } while (n);
     }
@@ -2351,14 +2351,14 @@ struct BSTArray_BGSTerminal_MenuItem
 
 void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems(BSTArray_BGSTerminal_MenuItem* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element40* item = &table->pBuffer[aiStartIndex];
+    Element40* ploc = &table->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        BGSTerminal_MenuItem_ClearExistingResult(item);
-        TESCondition_dtor(&item->unk18);
-        BSFixedStringCS_dtor(&item->unk08);
-        BSFixedStringCS_dtor(item);
-        ++item;
+        BGSTerminal_MenuItem_ClearExistingResult(ploc);
+        TESCondition_dtor(&ploc->unk18);
+        BSFixedStringCS_dtor(&ploc->unk08);
+        BSFixedStringCS_dtor(ploc);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems

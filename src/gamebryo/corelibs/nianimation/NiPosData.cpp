@@ -239,18 +239,18 @@ void* NiPosData_CreateObject()
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiPosData* obj = (NiPosData*)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-    if (obj)
+    NiPosData* pkObject = (NiPosData*)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+    if (pkObject)
     {
-        NiObject_ctor(obj);
-        ((void**)obj)[0] = NiPosData_vftable;
-        obj->a = 0;
-        obj->b = 0;
-        obj->c = 0;
-        obj->d = 0;
-        return obj;
+        NiObject_ctor(pkObject);
+        ((void**)pkObject)[0] = NiPosData_vftable;
+        pkObject->a = 0;
+        pkObject->b = 0;
+        pkObject->c = 0;
+        pkObject->d = 0;
+        return pkObject;
     }
-    return obj;
+    return pkObject;
 }
 }   // namespace ns_NiPosData_CreateObject
 

@@ -3397,9 +3397,9 @@ void BSModsManager::OnGetAuthoredContentList(unsigned __int64 aOperationId,
 
     UserContentListRequest* prequest = dynamic_cast<UserContentListRequest*>(prequestBase);
     if (prequest) {
-        BNetResult eResult = GetBNetResult(aeErrorCode);
+        BNetResult eresult = GetBNetResult(aeErrorCode);
         BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
-        if (eResult == BNET_RESULT_OK && aspResult && aspResult->m_content) {
+        if (eresult == BNET_RESULT_OK && aspResult && aspResult->m_content) {
             for (bnet::UgcContent* it = aspResult->m_content->begin();
                  it != aspResult->m_content->end(); ++it) {
                 if (pParent->bEditor || IsValidForCurrentPlatform(*it))
@@ -3407,7 +3407,7 @@ void BSModsManager::OnGetAuthoredContentList(unsigned __int64 aOperationId,
             }
         }
         if (prequest->callback)
-            prequest->callback(eResult, aOperationId, contentList);
+            prequest->callback(eresult, aOperationId, contentList);
     }
     pParent->DeleteRequest(aOperationId);
 }

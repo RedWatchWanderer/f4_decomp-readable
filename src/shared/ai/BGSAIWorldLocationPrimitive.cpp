@@ -936,14 +936,14 @@ public:
 // src: reasoned name (smart-pointer assignment; the handle count lives in the low 10 bits of the reference count)
 BSHandleRefObjectPtr& BSHandleRefObjectPtr::operator=(BSHandleRefObject* newObject)
 {
-    BSHandleRefObject* oldObject = object;
-    if (oldObject != newObject) {
+    BSHandleRefObject* ptmp = object;
+    if (ptmp != newObject) {
         if (newObject) {
             newObject->IncRefCount();
         }
         object = newObject;
-        if (oldObject) {
-            oldObject->DecRefCount();
+        if (ptmp) {
+            ptmp->DecRefCount();
         }
     }
     return *this;
@@ -1423,13 +1423,13 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 	uint32_t uiHandle = aHandle.uiHandle;
 	if (uiHandle)
 	{
-		uint32_t uiIndex = uiHandle & 0x1fffff;
+		uint32_t iindex = uiHandle & 0x1fffff;
 		uint32_t uiAge = uiHandle & 0x3e00000;
-		HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[uiIndex];
-		spSmartPointerOut.Set(pEntry->pObject ? static_cast<TESObjectREFR*>(pEntry->pObject) : 0);
-		if ((pEntry->uiHandle & 0x4000000) == 0
-			|| (pEntry->uiHandle & 0x3e00000) != uiAge
-			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != uiIndex)
+		HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[iindex];
+		spSmartPointerOut.Set(arrayEntry->pObject ? static_cast<TESObjectREFR*>(arrayEntry->pObject) : 0);
+		if ((arrayEntry->uiHandle & 0x4000000) == 0
+			|| (arrayEntry->uiHandle & 0x3e00000) != uiAge
+			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != iindex)
 		{
 			aHandle.uiHandle = 0;
 			spSmartPointerOut = 0;
@@ -1504,14 +1504,14 @@ struct NiPointer_TESObjectREFR {
 bool __fastcall ResolveHandle(const layout::BSPointerHandle_TESObjectREFR* aHandle, NiPointer_TESObjectREFR& spSmartPointerOut) {
     uint32_t id = aHandle->iBits;
     if (id != 0) {
-        uint32_t index = id & 0x1FFFFF;
+        uint32_t iindex = id & 0x1FFFFF;
         uint32_t age = id & 0x3E00000;
-        HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[index];
-        NiRefObject* r = entry->objRef;
+        HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[iindex];
+        NiRefObject* r = arrayEntry->objRef;
         TargetObj* target = r ? reinterpret_cast<TargetObj*>(reinterpret_cast<uintptr_t>(r) - 0x20) : NULL;
         spSmartPointerOut.Assign(target);
-        uint32_t flags = entry->flags;
-        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(spSmartPointerOut.m_pObject->ref.m_uiRefCount) >> 11) != index) {
+        uint32_t flags = arrayEntry->flags;
+        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(spSmartPointerOut.m_pObject->ref.m_uiRefCount) >> 11) != iindex) {
             spSmartPointerOut.Assign(NULL);
         }
     } else {

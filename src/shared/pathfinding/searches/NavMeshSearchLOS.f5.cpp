@@ -313,23 +313,23 @@ bool NavMeshSearchLOS::GetNodeConnections(const Node *apNode,
       continue;
     NiPoint3 nodeCenter;
     potherMesh->GetCenter(usotherTri, nodeCenter);
-    float cost = (from - nodeCenter).XYLength();
+    float fcost = (from - nodeCenter).XYLength();
     float avoidance = 0.0f;
     if (spCurrentRequest->Restrictions.spAvoidNodeArray)
       avoidance =
           spCurrentRequest->Restrictions.spAvoidNodeArray->GetCostForPoint(
               nodeCenter);
     if (bHasGoalNode) {
-      NiPoint3 goal = from - GoalNode.Location;
-      NiPoint3 path = from - nodeCenter;
-      goal.Unitize();
-      path.Unitize();
-      cost *= 1.0f - path.Dot(goal);
-      cost = cost > 0.0f ? cost : 0.0f;
+      NiPoint3 deltaToGoal = from - GoalNode.Location;
+      NiPoint3 deltaToNode = from - nodeCenter;
+      deltaToGoal.Unitize();
+      deltaToNode.Unitize();
+      fcost *= 1.0f - deltaToNode.Dot(deltaToGoal);
+      fcost = fcost > 0.0f ? fcost : 0.0f;
     }
-    cost = (apNode->fCost + cost) * (1.0f + avoidance);
+    fcost = (apNode->fCost + fcost) * (1.0f + avoidance);
     Node *pnode;
-    switch (GetOrCreateAStarNode(key, cost, pnode)) {
+    switch (GetOrCreateAStarNode(key, fcost, pnode)) {
     case Created:
       SetNodeData(pnode, potherMesh, usotherTri);
     case ASTAR_MUST_SET_LINKDATA:

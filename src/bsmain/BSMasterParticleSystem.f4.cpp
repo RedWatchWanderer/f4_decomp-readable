@@ -237,10 +237,10 @@ void BSMasterParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsign
 
     if (usActiveEmitterObjCount || ChildHasActiveParticles()) {
         fMasterPSysTime += UpdateData.fTime;
-        float fSavedTime = UpdateData.fTime;
+        float foldTime = UpdateData.fTime;
         UpdateData.fTime = fMasterPSysTime;
         NiNode::UpdateDownwardPass(UpdateData, uFlags);
-        UpdateData.fTime = fSavedTime;
+        UpdateData.fTime = foldTime;
     }
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateDownwardPass

@@ -155,21 +155,21 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(BSFadeNode *apFadeNode, co
                                                       bool __formal, bool abActiveLightsOnly,
                                                       bool abSingleLightList, bool abLockLightAdd)
 {
-    NiNode *parent = apFadeNode->m_pkParent;
+    NiNode *pparent = apFadeNode->m_pkParent;
     BSMultiBoundRoom *room = 0;
     BSPortalSharedNode *portal = 0;
-    if (parent)
+    if (pparent)
     {
-        if (parent->GetRTTI() == &BSMultiBoundRoom_ms_RTTI)
-            room = static_cast<BSMultiBoundRoom *>(parent);
-        else if (parent->GetRTTI() == &BSPortalSharedNode_ms_RTTI)
-            portal = static_cast<BSPortalSharedNode *>(parent);
+        if (pparent->GetRTTI() == &BSMultiBoundRoom_ms_RTTI)
+            room = static_cast<BSMultiBoundRoom *>(pparent);
+        else if (pparent->GetRTTI() == &BSPortalSharedNode_ms_RTTI)
+            portal = static_cast<BSPortalSharedNode *>(pparent);
     }
     if (abSingleLightList)
     {
         ScrapHeap *heap = MemoryManager::Instance().GetThreadScrapHeap();
         LightListEntry *entries;
-        int count = 0;
+        int ilightcount = 0;
         const NiBound &bound = apFadeNode->m_kWorldBound;
         if (room)
         {
@@ -179,9 +179,9 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(BSFadeNode *apFadeNode, co
             {
                 if (AffectsSpace(light, room, apFadeNode, bound, abActiveLightsOnly))
                 {
-                    entries[count].light = light;
-                    entries[count].luminance = light->CalculateLuminanceToBound(&apFadeNode->m_kWorldBound);
-                    ++count;
+                    entries[ilightcount].light = light;
+                    entries[ilightcount].luminance = light->CalculateLuminanceToBound(&apFadeNode->m_kWorldBound);
+                    ++ilightcount;
                 }
             }
         }
@@ -193,9 +193,9 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(BSFadeNode *apFadeNode, co
             {
                 if (AffectsSpace(light, portal, apFadeNode, bound, abActiveLightsOnly))
                 {
-                    entries[count].light = light;
-                    entries[count].luminance = light->CalculateLuminanceToBound(&apFadeNode->m_kWorldBound);
-                    ++count;
+                    entries[ilightcount].light = light;
+                    entries[ilightcount].luminance = light->CalculateLuminanceToBound(&apFadeNode->m_kWorldBound);
+                    ++ilightcount;
                 }
             }
         }
@@ -212,16 +212,16 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(BSFadeNode *apFadeNode, co
                 if ((!abActiveLightsOnly || light->usFrustumCull != 0xff) &&
                     BSLight_BoundWithinLightRadius(light, bound, light->spLight.m_pObject, 1.0f) && !light->GetIsShadowLight())
                 {
-                    entries[count].light = light;
-                    entries[count].luminance = light->CalculateLuminanceToBound(&bound);
-                    ++count;
+                    entries[ilightcount].light = light;
+                    entries[ilightcount].luminance = light->CalculateLuminanceToBound(&bound);
+                    ++ilightcount;
                 }
                 light->DecRefCount();
             }
         }
-        if (count > 0)
-            qsort(entries, count, sizeof(LightListEntry), CompareLightLum);
-        entries[count].light = 0;
+        if (ilightcount > 0)
+            qsort(entries, ilightcount, sizeof(LightListEntry), CompareLightLum);
+        entries[ilightcount].light = 0;
         if (abLockLightAdd)
             UpdateQueuedObjectLightingListT<1>(apFadeNode, entries);
         else

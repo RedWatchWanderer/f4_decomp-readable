@@ -179,16 +179,16 @@ extern SettingT<GameSettingCollection> fAIStayAwayHysteresis;
 // src: PC_PDB_2019 0x140027bb0
 void BGSProcedureStayAwayExecState::ProcessHigh(BGSProcessContext& arContext)
 {
-    Actor* pActor = arContext.rParams.rProcessingActor;
+    Actor* ractor = arContext.rParams.rProcessingActor;
 
     // Find the avoided reference closest to the actor.
     // Q14: the lookup goes through LookupRefByHandle and a second holder that owns the reference. A holder whose
     // constructor takes the handle, or one owning holder handed straight to GetSmartPointer, keeps this and the
     // actor in other registers and saves rbx on the stack instead of pushing it.
-    BSScopedHandleRef<TESObjectREFR> pavoidRef(LookupRefByHandle(GetClosestAvoidedRef(GetRefHandle(pActor))));
+    BSScopedHandleRef<TESObjectREFR> pavoidRef(LookupRefByHandle(GetClosestAvoidedRef(GetRefHandle(ractor))));
 
     // Closer than the stay-away distance: flee until the actor is a little beyond it.
-    if (pActor->GetDistanceSqFromReference(pavoidRef, false, false, true) < fStayAwayDist * fStayAwayDist)
-        pActor->InitiateNewFlee(pavoidRef, fStayAwayDist + fAIStayAwayHysteresis.uValue.f, fDestinationRadius,
+    if (ractor->GetDistanceSqFromReference(pavoidRef, false, false, true) < fStayAwayDist * fStayAwayDist)
+        ractor->InitiateNewFlee(pavoidRef, fStayAwayDist + fAIStayAwayHysteresis.uValue.f, fDestinationRadius,
             fAvoidNodeRadius, bQuiet, bFaceTarget);
 }

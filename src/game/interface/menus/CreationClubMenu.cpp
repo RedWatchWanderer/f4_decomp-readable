@@ -2982,10 +2982,10 @@ extern char CreationClub_AsyncLogLock[];
 void CreationClub_BnetCreationListCallbackFn(uint32_t aeResult, char* aRequestID, char* arCreations)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
-    AsyncModRequest* result2 = CreationClub_GetAsyncRequestByID(aRequestID);
-    if (result2 != 0) {
-        BSTArray_CopyTo_BSCreation(arCreations, (reinterpret_cast<char*>(result2) + 0x20));
-        result2->_Result = aeResult;
+    AsyncModRequest* prequest = CreationClub_GetAsyncRequestByID(aRequestID);
+    if (prequest != 0) {
+        BSTArray_CopyTo_BSCreation(arCreations, (reinterpret_cast<char*>(prequest) + 0x20));
+        prequest->_Result = aeResult;
     }
     BSReadWriteLock_UnlockRead(CreationClub_AsyncLogLock);
 }
@@ -4533,8 +4533,8 @@ void CreationClub_QueueBundleDownload(Value* arBundle) {
         zero.Release();
     }
     arBundle->Get("bundleIDs", bundleIDs);
-    for (uint32_t index = 0; index < bundleIDs.Size(); ++index) {
-        bundleIDs.At(index, bundleCreation);
+    for (uint32_t i = 0; i < bundleIDs.Size(); ++i) {
+        bundleIDs.At(i, bundleCreation);
         CreationClub_CreationDataMap.Get(bundleCreation.String(), bundleCreation);
         {
             Value owned(true);
@@ -4809,7 +4809,7 @@ void CreationClub_AddCreationDataToPluginArray(const char* astrPluginName, Value
     else
         pluginArraySize = 0;
 
-    for (unsigned int i = 0; i < pluginArraySize; ++i) {
+    for (unsigned int pluginIdx = 0; pluginIdx < pluginArraySize; ++pluginIdx) {
         Value pluginObj;
         Value currentText;
         Value tempVal;
@@ -4817,7 +4817,7 @@ void CreationClub_AddCreationDataToPluginArray(const char* astrPluginName, Value
         currentText.pObjectInterface = nullptr; currentText.Type = 0;
         tempVal.pObjectInterface = nullptr; tempVal.Type = 0;
 
-        Scaleform_GFx_Value_ObjectInterface_GetElement(CreationClub_LibraryPluginArray.pObjectInterface, CreationClub_LibraryPluginArray.mValue, i, &pluginObj);
+        Scaleform_GFx_Value_ObjectInterface_GetElement(CreationClub_LibraryPluginArray.pObjectInterface, CreationClub_LibraryPluginArray.mValue, pluginIdx, &pluginObj);
         Scaleform_GFx_Value_ObjectInterface_GetMember(pluginObj.pObjectInterface, pluginObj.mValue, "filename", &currentText, IsObjectKind(pluginObj.Type));
         void* fieldData = IsRefcounted(currentText.Type) ? *static_cast<void**>(currentText.mValue) : currentText.mValue;
         if (_stricmp(astrPluginName, static_cast<const char*>(fieldData)) == 0) {
@@ -6145,9 +6145,9 @@ template<> template<>
 void BSTArray<String, BSTArrayHeapAllocator>::ConstructItems<const String&>(
     unsigned aiStartIndex, unsigned aiCount, const String& aP0)
 {
-    String* next = static_cast<String*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) String(aP0);
+    String* ploc = static_cast<String*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) String(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_CreationClubMenu
 
@@ -6187,9 +6187,9 @@ template<> template<>
 void BSTArray<BNetImage, BSTArrayHeapAllocator>::ConstructItems<const BNetImage&>(
     unsigned aiStartIndex, unsigned aiCount, const BNetImage& aP0)
 {
-    BNetImage* next = static_cast<BNetImage*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BNetImage(aP0);
+    BNetImage* ploc = static_cast<BNetImage*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BNetImage(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BNetImage
 
@@ -6268,12 +6268,12 @@ struct BSTArray_BSPlatform_BSLegalDocument
 
 void BSTArray_ConstructItems_BSLegalDocument(BSTArray_BSPlatform_BSLegalDocument* table, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Entry64* entry = &table->pBuffer[aiStartIndex];
+    Entry64* ploc = &table->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != 0)
-            BSPlatform_BSLegalDocument_ctor_2(entry, aP0);
-        ++entry;
+        if (ploc != 0)
+            BSPlatform_BSLegalDocument_ctor_2(ploc, aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSLegalDocument
@@ -6367,9 +6367,9 @@ bool BSTArray_CopyTo_BSCreation(const Unknown_Array* source, Unknown_Array* arDe
         }
     }
     uint32_t i = 0;
-    uint32_t size = arDestArray->base.size;
+    uint32_t originalSize = arDestArray->base.size;
     for (auto& item : *source) {
-        if (i < size) {
+        if (i < originalSize) {
             arDestArray->At(i++)->BSPlatform_BSCreation_operator_assign(&item);
         } else {
             Unknown_Functor functor;
@@ -6441,10 +6441,10 @@ bool BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::CopyTo<BSPlat
         const uint32_t uiCapacity = arDestArray.capacity;
         if (uiCapacity >= size ||
             arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSPlatform::BSLegalDocument))) {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = *it;
                 else
                     arDestArray.Add(*it);
@@ -6473,9 +6473,9 @@ struct BSTArray_CreationClub_AsyncModRequest_ptr
 
 int Find_lambda_3c676674(BSTArray_CreationClub_AsyncModRequest_ptr* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int found = -1;
-    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < isize; ++aiStartIndex, ++index)
     {
         if (found != -1)
             break;
@@ -6504,9 +6504,9 @@ struct BSTArray_CreationClub_AsyncModRequest_ptr
 
 int Find_lambda_62458e07(BSTArray_CreationClub_AsyncModRequest_ptr* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int found = -1;
-    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < isize; ++aiStartIndex, ++index)
     {
         if (found != -1)
             break;
@@ -6543,9 +6543,9 @@ struct BSTArray_CreationClub_AsyncModRequest_ptr {
 // Find_lambda_fec12177: linear search for the first entry whose identifier matches
 // the key, starting at startIndex.  Returns -1 when nothing matches.
 int Find_lambda_fec12177(const BSTArray_CreationClub_AsyncModRequest_ptr* arArray, const SearchKey* arValue, uint32_t aiStartIndex) {
-    const uint32_t count = arArray->iSize;
+    const uint32_t isize = arArray->iSize;
     int found = -1;
-    for (uint32_t i = aiStartIndex; i < count && found == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && found == -1; ++i) {
         if (arArray->pBuffer[i]->_ID == arValue->id) {
             found = static_cast<int>(i);
         }
@@ -10293,15 +10293,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add
 
@@ -10321,9 +10321,9 @@ uint32_t BSTArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Add(Ke
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x140b5c9f0  bscore/BSTArray.inl:584
@@ -10337,15 +10337,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CreationClub_DownloadImageRequest_BSTArrayHeapAllocator_Add
 
@@ -10423,10 +10423,10 @@ public:
 uint32_t LocalBSTArray::BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_CreationClubMenu(const void* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, 0x108);
-    if (index != 0xFFFFFFFF)
-        BSTArray_ConstructItems_BSCreation(index, 1, aValue);
-    return index;
+    uint32_t iindex = AddUninitialized(functor, capacity, 0x108);
+    if (iindex != 0xFFFFFFFF)
+        BSTArray_ConstructItems_BSCreation(iindex, 1, aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_CreationClubMenu
 
@@ -10831,12 +10831,12 @@ struct BSTArray_BSPlatform_BSCreation
 // Constructs count items in place, starting at index.
 void BSTArray_BSPlatform_BSCreation::BSTArray_ConstructDefaultItems_BSCreation(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item* item = &pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++item)
+    Item* ploc = &pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
-        if (item)
+        if (ploc)
         {
-            BSPlatform_BSCreation_ctor(item);
+            BSPlatform_BSCreation_ctor(ploc);
         }
     }
 }
@@ -10860,12 +10860,12 @@ struct BSPlatform_BSLegalDocumentArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void BSPlatform_BSLegalDocumentArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSLegalDocument* item = &static_cast<BSPlatform_BSLegalDocument*>(data)[aiStartIndex];
+    BSPlatform_BSLegalDocument* ploc = &static_cast<BSPlatform_BSLegalDocument*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->BSPlatform_BSLegalDocument_ctor();
+        if (ploc) {
+            ploc->BSPlatform_BSLegalDocument_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSLegalDocument

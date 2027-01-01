@@ -187,12 +187,12 @@ inline uint32_t PathingMasterFileReadType()
 // stream is not a master-file stream, an id the cell manager does not know is cleared.
 void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
 {
-    bool none = false;
+    bool bsavednonnull = false;
     uint32_t id;
-    stream.ReadFormIDOrNone(&id, &none);
+    stream.ReadFormIDOrNone(&id, &bsavednonnull);
     ids->Info_WorldSpaceID = id;
     uint32_t cellID;
-    if (!id && !none) {
+    if (!id && !bsavednonnull) {
         stream.ReadRawID(&cellID);
         const uint32_t masterType = PathingMasterFileReadType();
         if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
@@ -278,12 +278,12 @@ uint64_t PathingCell_GetWorldSpace(PathingCell* self)
 {
     const uint32_t value1 = self->Info.WorldSpaceID;
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    TESForm* callResult1 = Pathing_GetFormByNumericID(value2, value1);
-    if (!(callResult1 == 0)) {
-        const uint8_t value4 = callResult1->cFormType;
-        return (value4 == 0x4a) ? reinterpret_cast<uint64_t>(callResult1) : static_cast<uint64_t>(0);
+    TESForm* pform = Pathing_GetFormByNumericID(value2, value1);
+    if (!(pform == 0)) {
+        const uint8_t value4 = pform->cFormType;
+        return (value4 == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
     }
-    return reinterpret_cast<uint64_t>(callResult1);
+    return reinterpret_cast<uint64_t>(pform);
 }
 }   // namespace ns_PathingCell_GetWorldSpace
 
@@ -337,10 +337,10 @@ void* PathingCell::PathingCell_GetExteriorCell() const
         Form* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, Info_WorldSpaceID);
         if (form)
         {
-            Form* typed = form->formType == 0x4a ? form : NULL;
-            if (typed)
+            Form* pworldSpace = form->formType == 0x4a ? form : NULL;
+            if (pworldSpace)
             {
-                return TESWorldSpace_GetCellFromKey(typed, Info_iCellKey);
+                return TESWorldSpace_GetCellFromKey(pworldSpace, Info_iCellKey);
             }
         }
     }
@@ -382,8 +382,8 @@ TESObjectCELL* PathingCell::GetCell() const
 {
     if (Info.uiWorldSpaceID != 0)
     {
-        TESWorldSpace* pWorldSpace = FormCast<TESWorldSpace>(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(Info.uiWorldSpaceID), 0x4a);
-        return pWorldSpace ? pWorldSpace->GetCellFromKey(Info.uiCellID) : 0;
+        TESWorldSpace* pworldSpace = FormCast<TESWorldSpace>(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(Info.uiWorldSpaceID), 0x4a);
+        return pworldSpace ? pworldSpace->GetCellFromKey(Info.uiCellID) : 0;
     }
     return FormCast<TESObjectCELL>(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(Info.uiCellID), 0x3f);
 }
@@ -646,14 +646,14 @@ struct RefCounted {
 extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounted** self, RefCounted** src)
 {
     RefCounted* incoming = *src;
-    RefCounted* previous = *self;
+    RefCounted* ptmp = *self;
     if (incoming != nullptr) {
         _InterlockedIncrement(&incoming->uiRefCount);
     }
     *self = incoming;
-    if (previous != nullptr) {
-        if (_InterlockedDecrement(&previous->uiRefCount) == 0) {
-            previous->Release(1);
+    if (ptmp != nullptr) {
+        if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+            ptmp->Release(1);
         }
     }
     return self;
@@ -748,16 +748,16 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1419,16 +1419,16 @@ void BSTScatterTableBase_Rehash_BSPathingCell(layout::BSTScatterTableBase_unsign
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPathingCell

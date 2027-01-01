@@ -202,6 +202,6 @@ void ProcessLists::ForHighProcessArray<RandomDialogueStoryEventProcessor::VisitH
     RandomDialogueStoryEventProcessor::VisitHighProcesses& aVisitor) const
 {
     bool bContinue = true;
-    for (uint32_t i = 0; i < HighActorHandleArray.size && bContinue; ++i)
-        bContinue = aVisitor(static_cast<const ActorHandle*>(HighActorHandleArray.data)[i]);
+    for (uint32_t j = 0; j < HighActorHandleArray.size && bContinue; ++j)
+        bContinue = aVisitor(static_cast<const ActorHandle*>(HighActorHandleArray.data)[j]);
 }

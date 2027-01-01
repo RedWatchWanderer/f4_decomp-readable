@@ -1929,10 +1929,10 @@ bool BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup(UIntScrapArray* th
     ScrapAllocatorFunctor functor;
     functor.pAllocator = &this_->allocator;
     functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    bool result = BSTArrayBase_InitialReserve(base, &functor, aiInitialSize, 4);
-    if (result && initial != 0)
+    bool bres = BSTArrayBase_InitialReserve(base, &functor, aiInitialSize, 4);
+    if (bres && initial != 0)
         base->size = initial;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup
 

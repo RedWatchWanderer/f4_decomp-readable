@@ -117,17 +117,17 @@ struct BSTSmartPointer_NavMesh
 BSTSmartPointer_NavMesh* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(BSTSmartPointer_NavMesh* handle, NavMesh** aRhs)
 {
     NavMesh* incoming = *aRhs;
-    NavMesh* previous = handle->pPtr;
+    NavMesh* ptmp = handle->pPtr;
 
-    if (incoming != previous)
+    if (incoming != ptmp)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->uiRefCount);
 
         handle->pPtr = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-            delete previous;
+        if (ptmp != 0 && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            delete ptmp;
     }
 
     return handle;

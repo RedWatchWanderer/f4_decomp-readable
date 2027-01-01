@@ -292,24 +292,24 @@ bool BSMultiBoundShape::VisibleAgainstActiveOccluders(const NiPoint3& akViewPoin
     if (apOccluder->GetIsPlane()) {
         BSOcclusionPlane* plane = static_cast<BSOcclusionPlane*>(apOccluder);
         if (plane->kCullResult == 0) {
-            bool withinFrustum = plane->WithinAdjustedFrustum(akCuller.m_pkCamera->m_kWorld_m_Translate);
-            plane->kCullResult = withinFrustum ? 1 : 3;
-            if (!withinFrustum)
+            bool bvis = plane->WithinAdjustedFrustum(akCuller.m_pkCamera->m_kWorld_m_Translate);
+            plane->kCullResult = bvis ? 1 : 3;
+            if (!bvis)
                 return true;
         } else if (plane->kCullResult != 1) {
             return true;
         }
-        const NiFrustumPlanes& occluderPlanes = plane->GetFrustumPlanes(akViewPoint);
-        if (CompletelyWithinFrustum(occluderPlanes)) {
+        const NiFrustumPlanes& kPlanes = plane->GetFrustumPlanes(akViewPoint);
+        if (CompletelyWithinFrustum(kPlanes)) {
             kCullResult = 2;
             return false;
         }
     } else {
         BSOcclusionBox* box = static_cast<BSOcclusionBox*>(apOccluder);
         if (box->kCullResult == 0) {
-            bool withinFrustum = box->WithinFrustum(*akCuller.m_pkCamera, akCuller.frustumPlanes);
-            box->kCullResult = withinFrustum ? 1 : 3;
-            if (!withinFrustum)
+            bool bvis = box->WithinFrustum(*akCuller.m_pkCamera, akCuller.frustumPlanes);
+            box->kCullResult = bvis ? 1 : 3;
+            if (!bvis)
                 return true;
         } else if (box->kCullResult != 1) {
             return true;

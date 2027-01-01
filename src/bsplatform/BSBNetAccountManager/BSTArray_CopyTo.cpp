@@ -133,14 +133,14 @@ bool BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::CopyTo<BSPlatfo
     if (arDestArray.QAllocSize() < QSize() && !arDestArray.SetAllocSize(QSize()))
         return false;
     {
-        const unsigned int uiDestSize = arDestArray.QSize();
-        unsigned int uiIndex = 0;
+        const unsigned int originalSize = arDestArray.QSize();
+        unsigned int index = 0;
         BSTArrayConstIterator<BSPlatform::BSEntitlement> iterRaw = begin(), iterEndRaw = end();
         BSTArrayConstIterator<BSPlatform::BSEntitlement> iter = iterRaw, iterEnd = iterEndRaw;
         for (; iter != iterEnd; ++iter)
         {
-            if (uiIndex < uiDestSize)
-                arDestArray[uiIndex++] = *iter;
+            if (index < originalSize)
+                arDestArray[index++] = *iter;
             else
                 arDestArray.Add(*iter);
         }

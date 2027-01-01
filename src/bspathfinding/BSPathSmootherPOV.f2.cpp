@@ -496,7 +496,7 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
                                                             const BSPathSmootherPOV& arNextPOV, const NiPoint3& arStart,
                                                             const NiPoint3& arGoal, float& arfRetCost)
 {
-    bool bValid = true;
+    bool bcanCross = true;
     // Q14: construct the delta from the vector difference before clearing the cost.
     NiPoint3 delta = arGoal - arStart;
     arfRetCost = 0.0f;
@@ -510,25 +510,25 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
     // Q14: group the squared terms and sum Y before X.
     if ((delta.y * delta.y + delta.x * delta.x) >= 0.1f)
     {
-        for (uint32_t i = 0; i < AvoidNodePOVs.size && bValid; ++i)
+        for (uint32_t i = 0; i < AvoidNodePOVs.size && bcanCross; ++i)
         {
-            BSPathSmootherPOV* pAvoidNode = static_cast<BSPathSmootherPOV**>(AvoidNodePOVs.QBuffer())[i];
-            if (!pAvoidNode || pAvoidNode == &arPrevPOV || pAvoidNode == &arNextPOV)
+            BSPathSmootherPOV* ppov = static_cast<BSPathSmootherPOV**>(AvoidNodePOVs.QBuffer())[i];
+            if (!ppov || ppov == &arPrevPOV || ppov == &arNextPOV)
                 continue;
             if (!BSNavmeshMath::DoCircleAndSegmentIntersect(
-                    pAvoidNode->SphereData.Center, pAvoidNode->SphereData.fRadius, arStart, arGoal))
+                    ppov->SphereData.Center, ppov->SphereData.fRadius, arStart, arGoal))
                 continue;
-            bValid = pAvoidNode->eType != BSPathSmootherPOV::POV_TYPE_5 ||
+            bcanCross = ppov->eType != BSPathSmootherPOV::POV_TYPE_5 ||
                      (arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_2 && arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_8) ||
                      (arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_3 && arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_9) ||
                      (arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_8 && arPrevPOV.pAvoidNode == &arNextPOV) ||
                      (arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_9 && arNextPOV.pAvoidNode == &arPrevPOV);
-            if (!bValid)
+            if (!bcanCross)
                 continue;
 
             BSNavmeshMath::CSIResults result;
             // Q14: pass a temporary sphere so the center loads can overlap the copy.
-            BSNavmeshMath::CircleSegmentIntersection(Sphere(pAvoidNode->SphereData), seg, result);
+            BSNavmeshMath::CircleSegmentIntersection(Sphere(ppov->SphereData), seg, result);
 
             // Q14: initialize the two arc points before the segment points.
             NiPoint3 arcPoint1 = NiPoint3::ZERO;
@@ -547,8 +547,8 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
             {
                 // Q14: bind one temporary for both directions. Subtract the first center in place.
                 NiPoint3&& dir = NiPoint3(arStart.x, arStart.y, 0.0f);
-                dir.x -= pAvoidNode->SphereData.Center.x;
-                dir.y -= pAvoidNode->SphereData.Center.y;
+                dir.x -= ppov->SphereData.Center.x;
+                dir.y -= ppov->SphereData.Center.y;
                 if (dir.SqrXYLength() > fSmallVectorSqrLengthS_BSPathSmootherPOV)
                 {
                     dir.Unitize();
@@ -562,13 +562,13 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
                 }
 
                 // Q14: cache the radius for the first projection.
-                const float radius = pAvoidNode->SphereData.fRadius;
-                arcPoint1 = NiPoint3(pAvoidNode->SphereData.Center.x + radius * point1Angle.fCos,
-                                     pAvoidNode->SphereData.Center.y + radius * point1Angle.fSin,
-                                     pAvoidNode->SphereData.Center.z);
+                const float radius = ppov->SphereData.fRadius;
+                arcPoint1 = NiPoint3(ppov->SphereData.Center.x + radius * point1Angle.fCos,
+                                     ppov->SphereData.Center.y + radius * point1Angle.fSin,
+                                     ppov->SphereData.Center.z);
 
                 // Q14: form the goal direction before copying the start endpoint.
-                dir = NiPoint3(arGoal.x - pAvoidNode->SphereData.Center.x, arGoal.y - pAvoidNode->SphereData.Center.y, 0.0f);
+                dir = NiPoint3(arGoal.x - ppov->SphereData.Center.x, arGoal.y - ppov->SphereData.Center.y, 0.0f);
                 segPoint1 = arStart;
                 if (dir.SqrXYLength() > fSmallVectorSqrLengthS_BSPathSmootherPOV)
                 {
@@ -581,9 +581,9 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
                     point2Angle.fCos = fUnit;
                     point2Angle.fSin = 0.0f;
                 }
-                arcPoint2 = NiPoint3(pAvoidNode->SphereData.Center.x + pAvoidNode->SphereData.fRadius * point2Angle.fCos,
-                                     pAvoidNode->SphereData.Center.y + pAvoidNode->SphereData.fRadius * point2Angle.fSin,
-                                     pAvoidNode->SphereData.Center.z);
+                arcPoint2 = NiPoint3(ppov->SphereData.Center.x + ppov->SphereData.fRadius * point2Angle.fCos,
+                                     ppov->SphereData.Center.y + ppov->SphereData.fRadius * point2Angle.fSin,
+                                     ppov->SphereData.Center.z);
                 segPoint2 = arGoal;
                 break;
             }
@@ -604,12 +604,12 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
             case ::BSNavmeshMath::CSI_ONEPOINT_LOWER:
             {
                 point1Angle.SetDirection(
-                    NiPoint3(arStart.x - pAvoidNode->SphereData.Center.x,
-                             arStart.y - pAvoidNode->SphereData.Center.y, 0.0f), fUnit);
+                    NiPoint3(arStart.x - ppov->SphereData.Center.x,
+                             arStart.y - ppov->SphereData.Center.y, 0.0f), fUnit);
                 point2Angle = result.Results[0].CircleParam;
-                arcPoint1 = NiPoint3(pAvoidNode->SphereData.Center.x + pAvoidNode->SphereData.fRadius * point1Angle.fCos,
-                                     pAvoidNode->SphereData.Center.y + pAvoidNode->SphereData.fRadius * point1Angle.fSin,
-                                     pAvoidNode->SphereData.Center.z);
+                arcPoint1 = NiPoint3(ppov->SphereData.Center.x + ppov->SphereData.fRadius * point1Angle.fCos,
+                                     ppov->SphereData.Center.y + ppov->SphereData.fRadius * point1Angle.fSin,
+                                     ppov->SphereData.Center.z);
                 segPoint1 = arStart;
                 // Q14: scale and translate the exit after the start projection.
                 arcPoint2 = delta;
@@ -622,53 +622,53 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
             {
                 point1Angle = result.Results[0].CircleParam;
                 point2Angle.SetDirection(
-                    NiPoint3(arGoal.x - pAvoidNode->SphereData.Center.x,
-                             arGoal.y - pAvoidNode->SphereData.Center.y, 0.0f), fUnit);
+                    NiPoint3(arGoal.x - ppov->SphereData.Center.x,
+                             arGoal.y - ppov->SphereData.Center.y, 0.0f), fUnit);
                 // Q14: interpolate by component and copy endpoints after both projections.
                 arcPoint1.x = arStart.x + delta.x * result.Results[0].fSegmentParam;
                 arcPoint1.y = arStart.y + delta.y * result.Results[0].fSegmentParam;
                 arcPoint1.z = arStart.z + delta.z * result.Results[0].fSegmentParam;
-                arcPoint2 = NiPoint3(pAvoidNode->SphereData.Center.x + pAvoidNode->SphereData.fRadius * point2Angle.fCos,
-                                     pAvoidNode->SphereData.Center.y + pAvoidNode->SphereData.fRadius * point2Angle.fSin,
-                                     pAvoidNode->SphereData.Center.z);
+                arcPoint2 = NiPoint3(ppov->SphereData.Center.x + ppov->SphereData.fRadius * point2Angle.fCos,
+                                     ppov->SphereData.Center.y + ppov->SphereData.fRadius * point2Angle.fSin,
+                                     ppov->SphereData.Center.z);
                 segPoint1 = arcPoint1;
                 segPoint2 = arGoal;
                 break;
             }
             }
 
-            float fRadius = pAvoidNode->SphereData.fRadius;
-            float fCCWArc = AngleSinCosArc(point1Angle, point2Angle, Counterclockwise).GetLength(fRadius);
-            float fCWArc = AngleSinCosArc(point1Angle, point2Angle, Clockwise).GetLength(fRadius);
+            float fRadius = ppov->SphereData.fRadius;
+            float farc1Length = AngleSinCosArc(point1Angle, point2Angle, Counterclockwise).GetLength(fRadius);
+            float farc2Length = AngleSinCosArc(point1Angle, point2Angle, Clockwise).GetLength(fRadius);
 
-            float fArc = fCCWArc < fCWArc ? fCCWArc : fCWArc;
-            if (fCCWArc > real_41200000 && fCWArc > real_41200000 &&
+            float flongestArc = farc1Length < farc2Length ? farc1Length : farc2Length;
+            if (farc1Length > real_41200000 && farc2Length > real_41200000 &&
                 !(arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_2 && arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_5))
-                fArc = fCCWArc > fCWArc ? fCCWArc : fCWArc;
-            if (fArc < fUnit)
-                fArc = fUnit;
+                flongestArc = farc1Length > farc2Length ? farc1Length : farc2Length;
+            if (flongestArc < fUnit)
+                flongestArc = fUnit;
 
             float fsqrNodeRadius = fRadius * fRadius;
-            bool bPrevInside = arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_5 &&
-                               SqrDistance(arPrevPOV.SphereData.Center, pAvoidNode->SphereData.Center) < fsqrNodeRadius;
+            bool bprevIsActorNodeAndInsideThisNode = arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_5 &&
+                               SqrDistance(arPrevPOV.SphereData.Center, ppov->SphereData.Center) < fsqrNodeRadius;
             bool bnextIsActorNodeAndInsideThisNode = arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_5 &&
-                               SqrDistance(arNextPOV.SphereData.Center, pAvoidNode->SphereData.Center) < fsqrNodeRadius;
+                               SqrDistance(arNextPOV.SphereData.Center, ppov->SphereData.Center) < fsqrNodeRadius;
             // Q14: measure the chord from the first segment point to the second.
             float fSegmentLength = Distance(segPoint2, segPoint1);
-            float fPrevLength = bPrevInside ? 0.0f : Distance(segPoint1, arcPoint1);
-            float fNextLength = bnextIsActorNodeAndInsideThisNode ? 0.0f : Distance(segPoint2, arcPoint2);
+            float fPrevLength = bprevIsActorNodeAndInsideThisNode ? 0.0f : Distance(segPoint1, arcPoint1);
+            float fdistFromCircleToPoint2 = bnextIsActorNodeAndInsideThisNode ? 0.0f : Distance(segPoint2, arcPoint2);
 
-            if (bPrevInside != bnextIsActorNodeAndInsideThisNode)
-                fArc *= 0.5f;
-            else if (bPrevInside && bnextIsActorNodeAndInsideThisNode)
-                fArc = 0.0f;
+            if (bprevIsActorNodeAndInsideThisNode != bnextIsActorNodeAndInsideThisNode)
+                flongestArc *= 0.5f;
+            else if (bprevIsActorNodeAndInsideThisNode && bnextIsActorNodeAndInsideThisNode)
+                flongestArc = 0.0f;
 
-            float fnodeCost = (fPrevLength + fArc + fNextLength) * pAvoidNode->fCostFactor - fSegmentLength;
+            float fnodeCost = (fPrevLength + flongestArc + fdistFromCircleToPoint2) * ppov->fCostFactor - fSegmentLength;
             if (fnodeCost > 0.0f)
                 arfRetCost += fnodeCost;
         }
     }
-    return bValid;
+    return bcanCross;
 }
 }   // namespace ns_BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

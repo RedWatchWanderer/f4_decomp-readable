@@ -977,9 +977,9 @@ void BSCompanionConnection::QueueReceivedMessage(const char* apMessageStart, con
     };
     ParseState json;
     Json_Value_ctor_ValueType(&json.root, Json::nullValue);
-    const bool parsed = Json_Reader_parse_jsoncpp(Json_Reader_ctor(&json.reader), apMessageStart, apMessageEnd, &json.root, true);
+    const bool parseSuccessful = Json_Reader_parse_jsoncpp(Json_Reader_ctor(&json.reader), apMessageStart, apMessageEnd, &json.root, true);
     Json_Reader_dtor(&json.reader);
-    if (parsed)
+    if (parseSuccessful)
     {
         BSSpinLock* lock = &ReceptionQueueLock;
         BSSpinLock_Lock(lock, 0);

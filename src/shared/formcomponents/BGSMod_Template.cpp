@@ -1032,19 +1032,19 @@ public:
 void BGSMod::Template::Items::InitComponent(TESForm* apOwner)
 {
     uint32_t count = ItemA_iSize;
-    uint32_t index = 0;
+    uint32_t I = 0;
     if (count != 0)
     {
         uint16_t sentinel = 0xffff;
         do
         {
-            uint16_t oldIndex = ItemA[index]->usParent;
+            uint16_t oldIndex = ItemA[I]->usParent;
             if (oldIndex != sentinel && (uint32_t)oldIndex >= count)
-                ItemA[index]->usParent = sentinel;
-            BGSMod_Template_Item_Init(ItemA[index], apOwner);
+                ItemA[I]->usParent = sentinel;
+            BGSMod_Template_Item_Init(ItemA[I], apOwner);
             count = ItemA_iSize;
-            ++index;
-        } while (index < count);
+            ++I;
+        } while (I < count);
     }
 }
 }   // namespace ns_BGSMod_Template_Items_InitComponent
@@ -2058,11 +2058,11 @@ struct BGSMod_Template_ItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add(BGSMod_Template_Item* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BGSMod_Template_Item*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BGSMod_Template_Item**>(data)[index]) BGSMod_Template_Item*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSMod_Template_Item*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BGSMod_Template_Item**>(data)[iindex]) BGSMod_Template_Item*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add
 
@@ -2257,22 +2257,22 @@ public:
 // src: PC_PDB_2019 0x1400529a0
 bool BGSMod::Template::Item::HasNameKeyword(BGSKeyword const* apKeyword) const
 {
-    bool found = false;
+    bool bfound = false;
 
     // Q14: Keep the empty-list check separate from the loop bound.
     if (cKeywords != 0)
     {
-        for (unsigned int index = 0; index < cKeywords && !found; ++index)
-            found = pNameKeywordA[index] == apKeyword;
+        for (unsigned int index = 0; index < cKeywords && !bfound; ++index)
+            bfound = pNameKeywordA[index] == apKeyword;
     }
 
-    if (!found)
+    if (!bfound)
     {
         if (Item* parent = GetParentItem())
-            found = parent->HasNameKeyword(apKeyword);
+            bfound = parent->HasNameKeyword(apKeyword);
     }
 
-    return found;
+    return bfound;
 }
 }   // namespace ns_BGSMod_Template_Item_HasNameKeyword
 

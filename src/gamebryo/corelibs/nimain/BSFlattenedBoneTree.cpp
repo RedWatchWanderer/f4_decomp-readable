@@ -554,10 +554,10 @@ public:
 // src: PC_PDB_2019 0x141ba1860
 int BSFlattenedBoneTree::GetBoneIndex(BSFixedString const& arBoneName) const {
     int iResult = -1;
-    int iIndex;
-    if (BoneMap.GetAt(arBoneName, iIndex)) {
-        if (iIndex >= 0 && iIndex < iBoneCount) {
-            iResult = iIndex;
+    int iboneIndex;
+    if (BoneMap.GetAt(arBoneName, iboneIndex)) {
+        if (iboneIndex >= 0 && iboneIndex < iBoneCount) {
+            iResult = iboneIndex;
         }
     }
     return iResult;
@@ -603,9 +603,9 @@ NiNode* BSFlattenedBoneTree::GetBoneNode(int aiBone) const
 	BSFlattenedBoneTree* pkResult = const_cast<BSFlattenedBoneTree*>(this);
 	if (aiBone < 0)
 		return pkResult;
-	FlattenedBone* bone = pkResult->pBoneA + aiBone;
-	if (bone->spGBNode != nullptr)
-		pkNode = bone->spGBNode;
+	FlattenedBone* rbone = pkResult->pBoneA + aiBone;
+	if (rbone->spGBNode != nullptr)
+		pkNode = rbone->spGBNode;
 	return pkNode;
 }
 }   // namespace ns_BSFlattenedBoneTree_GetBoneNode_int
@@ -822,24 +822,24 @@ public:
 // src: PC_PDB_2019 0x141ba1eb0
 const BSFlattenedBoneTree* BSFlattenedBoneTree::Find(const NiAVObject* apRoot, int aDepth)
 {
-    const BSFlattenedBoneTree* found = 0;
+    const BSFlattenedBoneTree* pfound = 0;
     if (apRoot) {
         if (apRoot->GetRTTI() == &BSFlattenedBoneTree_ms_RTTI) {
-            found = static_cast<const BSFlattenedBoneTree*>(apRoot);
+            pfound = static_cast<const BSFlattenedBoneTree*>(apRoot);
         } else if (aDepth > 0) {
-            const NiNode* node = apRoot->IsNode();
-            if (node) {
+            const NiNode* pnode = apRoot->IsNode();
+            if (pnode) {
                 uint32_t i = 0;
                 do {
-                    if (i >= node->childSize) {
+                    if (i >= pnode->childSize) {
                         break;
                     }
-                    found = Find(node->children[i++], aDepth - 1);
-                } while (!found);
+                    pfound = Find(pnode->children[i++], aDepth - 1);
+                } while (!pfound);
             }
         }
     }
-    return found;
+    return pfound;
 }
 }   // namespace ns_BSFlattenedBoneTree_Find
 
@@ -878,23 +878,23 @@ public:
 // src: PC_PDB_2019 0x141ba1f70
 BSFlattenedBoneTree* BSFlattenedBoneTree::Find(NiAVObject* apRoot, int aDepth)
 {
-    BSFlattenedBoneTree* result = nullptr;
+    BSFlattenedBoneTree* pfound = nullptr;
     if (apRoot != nullptr) {
         if (apRoot->GetRTTI() == &BSFlattenedBoneTree_ms_RTTI)
-            result = (BSFlattenedBoneTree*)apRoot;
+            pfound = (BSFlattenedBoneTree*)apRoot;
         else if (aDepth > 0) {
-            NiNode* node = apRoot->IsNode();
-            if (node != nullptr) {
-                unsigned int index = 0;
-                while (result == nullptr && index < node->usSize) {
-                    NiAVObject* child = node->m_pkChildren[index];
-                    result = Find(child, aDepth - 1);
-                    ++index;
+            NiNode* pnode = apRoot->IsNode();
+            if (pnode != nullptr) {
+                unsigned int i = 0;
+                while (pfound == nullptr && i < pnode->usSize) {
+                    NiAVObject* child = pnode->m_pkChildren[i];
+                    pfound = Find(child, aDepth - 1);
+                    ++i;
                 }
             }
         }
     }
-    return result;
+    return pfound;
 }
 }   // namespace ns_BSFlattenedBoneTree_Find_2
 
@@ -1478,31 +1478,31 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFi
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry_BSFixedString_int* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_BSFixedString_int* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_BSFixedString_int* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    **arFunctor = entry->Value;
-                    BSTScatterTableEntry_BSFixedString_int* next = entry->pNext;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->Value;
+                    BSTScatterTableEntry_BSFixedString_int* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->pNext = table->pTerminator;
-                        entry->pNext = 0;
-                        entry->Key.~BSFixedString();
+                        pentry->pNext = 0;
+                        pentry->Key.~BSFixedString();
                     } else {
-                        entry->pNext = 0;
-                        entry->Key.~BSFixedString();
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        pentry->Key.~BSFixedString();
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->pTerminator);
+            } while (!bresult && pentry != table->pTerminator);
         }
     }
     return bresult;

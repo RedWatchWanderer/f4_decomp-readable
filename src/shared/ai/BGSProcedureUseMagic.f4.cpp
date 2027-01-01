@@ -539,9 +539,9 @@ static inline float RandomRange(float low, float high)
 // src: PC_PDB_2019 0x14070bc90
 void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
 {
-    Actor* pActor = arContext.rParams.pActor;
+    Actor* ractor = arContext.rParams.pActor;
     bool bDualCast = false;
-    AIProcess* pproc = pActor->pProcess;
+    AIProcess* pproc = ractor->pProcess;
     NiPointer<TESObjectREFR> sptarget;
     if (!pproc)
         return;
@@ -557,13 +557,13 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         AIProcess_SetPickNewIdle(pproc, false);
     AIProcess_SetDetectAlert(pproc, true);
     AIProcess_SetProcedureDoesEquip(pproc, true);
-    int life = pActor->state.GetLifeState();
-    if (life == 3 || life == 7) {
-        pActor->ResetCombat();
+    int furnState = ractor->state.GetLifeState();
+    if (furnState == 3 || furnState == 7) {
+        ractor->ResetCombat();
         goto finish;
     }
     {
-        void* key = arContext.rParams.key;
+        void* ppackData = arContext.rParams.key;
         IAIWorldLocation* pLocation = pExecState->pLocation;
         if (!pLocation || !pLocation->IsReady()) {
             Reset(arContext);
@@ -579,11 +579,11 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         }
         if (!pExecState->item) {
             if (!pExecState->itemKind) {
-                void* picker = BGSProcedureBase_ParameterArray_GetParam_2(&parameters, 1, key)->object;
+                void* ptargetMagic = BGSProcedureBase_ParameterArray_GetParam_2(&parameters, 1, ppackData)->object;
                 MagicItem* item = 0;
-                switch (PackageTarget_GetTargType(picker)) {
+                switch (PackageTarget_GetTargType(ptargetMagic)) {
                 case PTT_OBJECT: {
-                    MagicItem* p = PackageTarget_GetTargObject(picker);
+                    MagicItem* p = PackageTarget_GetTargObject(ptargetMagic);
                     if (p && p->IsUsable())
                         item = p;
                     else
@@ -592,12 +592,12 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 }
                 case PTT_TYPE:
                     pExecState->item = 0;
-                    pExecState->itemKind = PackageTarget_GetTargObjectType(picker);
+                    pExecState->itemKind = PackageTarget_GetTargObjectType(ptargetMagic);
                     goto picked;
                 default: {
                     targetContext.pQuest = arContext.rParams.source;
-                    targetContext.rUser = pActor;
-                    uint32_t* h = PackageTarget_GetRef(picker, &handle1, &targetContext);
+                    targetContext.rUser = ractor;
+                    uint32_t* h = PackageTarget_GetRef(ptargetMagic, &handle1, &targetContext);
                     NiPointer<TESObjectREFR> spRef;
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, spRef);
                     if (spRef) {
@@ -629,9 +629,9 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         if (!spTargetRef) {
             AITargetContext targContext;
             targContext.pQuest = arContext.rParams.source;
-            targContext.rUser = pActor;
-            Picker* picker = static_cast<Picker*>(BGSProcedureBase_ParameterArray_GetParam_2(&parameters, 2, key));
-            pExecState->level = *TESObjectREFR_GetHandle(pActor, &handle2);
+            targContext.rUser = ractor;
+            Picker* picker = static_cast<Picker*>(BGSProcedureBase_ParameterArray_GetParam_2(&parameters, 2, ppackData));
+            pExecState->level = *TESObjectREFR_GetHandle(ractor, &handle2);
             pExecState->targetHandle = *picker->Pick(&handle4, &targContext);
             while (pExecState->targetHandle == BSUntypedPointerHandle_21_5_hNull && picker->HasMore()) {
                 picker->Advance();
@@ -645,12 +645,12 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         }
         {
             uint32_t handle = pExecState->targetHandle;
-            AIProcess_SetTarget(pproc, pActor, &handle);
+            AIProcess_SetTarget(pproc, ractor, &handle);
         }
-        if (pLocation->IsValidFor(pActor) && pLocation->IsValidFor(spTargetRef) && spTargetRef) {
+        if (pLocation->IsValidFor(ractor) && pLocation->IsValidFor(spTargetRef) && spTargetRef) {
             sptarget = spTargetRef;
         }
-        if (pLocation->IsReached(pActor)) {
+        if (pLocation->IsReached(ractor)) {
             pExecState->state = 3;
         } else {
             if (!pExecState->action) {
@@ -686,8 +686,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             ProcedureParam* ammo = BGSProcedureBase_ParameterArray_GetParam_2(settings, 10, ammoKey);
             bDualCast = ammo ? ((ammo->flags >> 1) & 1) != 0 : false;
         }
-        pRightSlot = Actor_GetMagicEquipSlot(pActor, MagicSystem::RIGHT_HAND);
-        pLeftSlot = Actor_GetMagicEquipSlot(pActor, MagicSystem::LEFT_HAND);
+        pRightSlot = Actor_GetMagicEquipSlot(ractor, MagicSystem::RIGHT_HAND);
+        pLeftSlot = Actor_GetMagicEquipSlot(ractor, MagicSystem::LEFT_HAND);
         bCanFallback = 1;
         if (!pExecState->item) {
             int kind = pExecState->itemKind;
@@ -696,7 +696,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 findObj.ePackObjType = kind;
                 findObj.pFoundObj = 0;
                 findObj.uiCount = 0;
-                BGSInventoryList* inventory = pActor->inventory;
+                BGSInventoryList* inventory = ractor->inventory;
                 if (inventory) {
                     BSReadLockGuard guard(inventory->RWLock);
                     EntryIterator it(inventory->DataA_iSize == 0 ? 0 : inventory->DataA_pBuffer);
@@ -706,7 +706,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                             break;
                     }
                 } else {
-                    void* container = TESObjectREFR_HasContainer(pActor);
+                    void* container = TESObjectREFR_HasContainer(ractor);
                     if (container) {
                         visitor.ritem = BGSInventoryItem_GetScratchItem();
                         visitor.arFunctor = &findObj;
@@ -718,7 +718,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     pExecState->item = found;
                 } else {
                     int ereason = MagicSystem::NOCAST_OK;
-                    Actor_FindASpellToUse(pActor, kind, bDualCast, &ereason);
+                    Actor_FindASpellToUse(ractor, kind, bDualCast, &ereason);
                     pExecState->item = pproc->GetCurrentPackageSpell();
                     if (!pExecState->item || ereason)
                         pExecState->failure = ereason;
@@ -738,7 +738,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 bool unarmed = type == 0;
                 if (!unarmed && type != 13) {
                     bDualCast = false;
-                    pCaster = pActor->GetMagicCaster(pRightSlot);
+                    pCaster = ractor->GetMagicCaster(pRightSlot);
                 } else {
                     pSpell = static_cast<SpellItem*>(pExecState->item);
                     if (bDualCast && (!unarmed || pSpell->holder.GetList(0)->ParentSlotA_iSize <= 1)) {
@@ -751,9 +751,9 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                         iActionIndex = 0x23;
                     }
                     if (bDualCast)
-                        pCaster = pActor->GetEquipped(0);
+                        pCaster = ractor->GetEquipped(0);
                     else
-                        pCaster = pActor->GetMagicCaster(pSlot);
+                        pCaster = ractor->GetMagicCaster(pSlot);
                 }
                 pExecState->slot = pCaster->GetSlot();
                 pCaster->SetDrawn(bDualCast);
@@ -777,28 +777,28 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                         goto equipped;
                 }
                 {
-                    bool ok = true;
+                    bool bequipSucceeded = true;
                     if (pSpell) {
                         if (bDualCast) {
                             if (pSpell->IsThrown()) {
-                                ok = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(pActor, pSpell, 0);
+                                bequipSucceeded = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(ractor, pSpell, 0);
                             } else {
                                 BGSEquipSlot* list = pSpell->holder.GetList(0);
                                 for (uint32_t i = 0; i < list->ParentSlotA_iSize; ++i) {
                                     BGSEquipSlot* s = list->ParentSlotA_pBuffer[i];
-                                    if (!BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(pActor, pSpell, s))
-                                        ok = false;
+                                    if (!BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(ractor, pSpell, s))
+                                        bequipSucceeded = false;
                                 }
                             }
                         } else {
-                            ok = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(pActor, pSpell, pSlot);
+                            bequipSucceeded = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(ractor, pSpell, pSlot);
                         }
                     } else {
                         BGSObjectInstance_ctor_TESForm(&spmagicItemRef, pExecState->item, 0);
-                        ok = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pActor, &spmagicItemRef, 0, 1, pRightSlot, true, false, true, false, false);
+                        bequipSucceeded = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, ractor, &spmagicItemRef, 0, 1, pRightSlot, true, false, true, false, false);
                         spmagicItemRef.Release();
                     }
-                    if (ok)
+                    if (bequipSucceeded)
                         pExecState->phase = 1;
                 }
             }
@@ -811,8 +811,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             }
             equipped:;
 
-            if ((int)pActor->state.nWeaponState < 3) {
-                pActor->SetAlert(true);
+            if ((int)ractor->state.nWeaponState < 3) {
+                ractor->SetAlert(true);
                 goto done_early;
             }
             // Q14: empty if arm preserves the cold-branch layout for phase = 0
@@ -821,18 +821,18 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 pExecState->phase = 0;
                 goto done_early;
             }
-            uint8_t useCover = (BGSProcedureBase_ParameterArray_GetParam_2(settings, 3, key)->flags >> 1) & 1;
+            uint8_t bholdFire = (BGSProcedureBase_ParameterArray_GetParam_2(settings, 3, ppackData)->flags >> 1) & 1;
             if (pExecState->sight && !pExecState->sight->CanSee(spTargetRef))
                 pExecState->state = 1;
-            if (sptarget && sptarget != pActor) {
-                if (!pproc->AimAtTarget(pActor, spTargetRef, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation))
+            if (sptarget && sptarget != ractor) {
+                if (!pproc->AimAtTarget(ractor, spTargetRef, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation))
                     pExecState->state = 2;
             }
-            if (useCover) {
-                float fdistSquaredToTarget = TESObjectREFR_GetDistanceSqFromReference(pActor, spTargetRef, 0, 0, true);
+            if (bholdFire) {
+                float fdistSquaredToTarget = TESObjectREFR_GetDistanceSqFromReference(ractor, spTargetRef, 0, 0, true);
                 uint8_t* lock = pLoadedReferenceCollection + 0xe0;
                 CoverVisit visit;
-                visit.ractor = pActor;
+                visit.ractor = ractor;
                 visit.sptarget = &spTargetRef;
                 visit.fdistSquaredToTarget = &fdistSquaredToTarget;
                 visit.rexecState = pExecState;
@@ -844,27 +844,27 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
 
             switch (pExecState->phase) {
             case 1:
-                if ((int)pActor->state.nWeaponState >= 3)
+                if ((int)ractor->state.nWeaponState >= 3)
                     pExecState->phase = 2;
                 else
-                    pActor->SetAlert(true);
+                    ractor->SetAlert(true);
                 break;
             case 2:
                 if (pExecState->state != 3)
                     break;
                 pExecState->failure = 0;
                 if (spTargetRef) {
-                    bool started;
+                    bool bresult;
                     if (bDualCast) {
-                        started = Actor_DualCastSpell(pActor, spTargetRef);
+                        bresult = Actor_DualCastSpell(ractor, spTargetRef);
                     } else {
                         pCaster->Refresh();
-                        started = pCaster->CastSpell(pExecState->item, spTargetRef, false);
+                        bresult = pCaster->CastSpell(pExecState->item, spTargetRef, false);
                     }
-                    if (started) {
+                    if (bresult) {
                         pExecState->timer = pExecState->item->GetDrawTime();
-                        ProcedureParam* low = BGSProcedureBase_ParameterArray_GetParam_2(settings, 4, key);
-                        ProcedureParam* high = BGSProcedureBase_ParameterArray_GetParam_2(settings, 5, key);
+                        ProcedureParam* low = BGSProcedureBase_ParameterArray_GetParam_2(settings, 4, ppackData);
+                        ProcedureParam* high = BGSProcedureBase_ParameterArray_GetParam_2(settings, 5, ppackData);
                         float wait = RandomRange(high->value, low->value);
                         pExecState->phase = 3;
                         pExecState->timer = wait + pExecState->timer;
@@ -888,7 +888,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                             // Q14: pass zero-initialized Data through a const reference to match stack slot coloring and zero store
                             ActionInput::Data data0 = { 0 };
                             const ActionInput::Data& rd = data0;
-                            TESActionData actionData((ActionInput::ACTIONPRIORITY)(state - 1), pActor, globals->actions[iActionIndex], 0, rd);
+                            TESActionData actionData((ActionInput::ACTIONPRIORITY)(state - 1), ractor, globals->actions[iActionIndex], 0, rd);
                             if (TESActionData_DoIt(&actionData))
                                 pExecState->phase = 6;
                         }
@@ -909,8 +909,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             }
             case 5: {
                 pExecState->phase = 4;
-                ProcedureParam* low = BGSProcedureBase_ParameterArray_GetParam_2(settings, 6, key);
-                ProcedureParam* high = BGSProcedureBase_ParameterArray_GetParam_2(settings, 7, key);
+                ProcedureParam* low = BGSProcedureBase_ParameterArray_GetParam_2(settings, 6, ppackData);
+                ProcedureParam* high = BGSProcedureBase_ParameterArray_GetParam_2(settings, 7, ppackData);
                 pExecState->timer = RandomRange(low->value, high->value);
                 break;
             }
@@ -932,18 +932,18 @@ finish:
     {
         Actor* hit = 0;
         if (sptarget) {
-            if (sptarget != pActor) {
-                pActor->SetLookAtTarget(sptarget->location, fCombatAngleTolerance_uValue_str * DEG_TO_RAD_BGSProcedureUseMagic, 1.0f, 1.0f);
-                pproc->AimAtTarget(pActor, sptarget, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation);
+            if (sptarget != ractor) {
+                ractor->SetLookAtTarget(sptarget->location, fCombatAngleTolerance_uValue_str * DEG_TO_RAD_BGSProcedureUseMagic, 1.0f, 1.0f);
+                pproc->AimAtTarget(ractor, sptarget, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation);
             } else {
-                Actor_ClearLookAtTarget(pActor);
+                Actor_ClearLookAtTarget(ractor);
             }
             hit = TESObjectREFR_AsActor(sptarget);
         } else {
-            Actor_ClearLookAtTarget(pActor);
+            Actor_ClearLookAtTarget(ractor);
         }
         // Q14: the head-track target is passed through a conditionally built smart pointer (the game's two destruction flags)
-        pproc->SetProcedureHeadTrackTarget(pActor, hit ? sptarget : NiPointer<TESObjectREFR>());
+        pproc->SetProcedureHeadTrackTarget(ractor, hit ? sptarget : NiPointer<TESObjectREFR>());
     }
 }
 }   // namespace ns_BGSProcedureUseMagic_ProcessHigh
@@ -1206,12 +1206,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_53eb7f7a(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_53eb7f7a(pcontainer, &pair);
         }
     }
 }

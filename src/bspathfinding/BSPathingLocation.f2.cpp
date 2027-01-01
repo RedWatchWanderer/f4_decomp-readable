@@ -58,8 +58,8 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, NiPoi
     const NiPoint3 a = mesh->Vertices[triangle->vertices[0]];
     const NiPoint3 b = mesh->Vertices[triangle->vertices[1]];
     const NiPoint3 c = mesh->Vertices[triangle->vertices[2]];
-    const float area = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-    if (fabsf(area) > 1.0e-4f) {
+    const float f0 = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    if (fabsf(f0) > 1.0e-4f) {
         const float bx = b.x - location.Location.x;
         const float cx = c.x - location.Location.x;
         const float by = b.y - location.Location.y;
@@ -72,14 +72,14 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, NiPoi
             if (value > 1.0f) return 1.0f;
             return value;
         };
-        float wa = (bx * cy - by * cx) / area;
+        float wa = (bx * cy - by * cx) / f0;
         wa = clampWeight(wa);
-        float wb = (cx * ay - cy * ax) / area;
+        float wb = (cx * ay - cy * ax) / f0;
         wb = clampWeight(wb);
-        float wc = (ax * by - ay * bx) / area;
-        wc = clampWeight(wc);
+        float fC = (ax * by - ay * bx) / f0;
+        fC = clampWeight(fC);
 
-        arOutTriangleRange->x = (a.z * wa + b.z * wb + c.z * wc) / (wa + wb + wc);
+        arOutTriangleRange->x = (a.z * wa + b.z * wb + c.z * fC) / (wa + wb + fC);
         arOutTriangleRange->y = height < FLT_MAX ? arOutTriangleRange->x + height : FLT_MAX;
         return true;
     }
@@ -238,10 +238,10 @@ bool BSPathingLocation::ResolveNavMeshInfo(
             SetReachable(true);
             resolved = true;
           } else {
-            NiPoint3 saved = Location;
+            NiPoint3 prevLoc = Location;
             resolved = ResolveToClosestNavmeshAndTriangle(arFilter);
             usTriangle = 0xffff;
-            Location = saved;
+            Location = prevLoc;
             if (resolved)
               SetReachable(resolved);
           }
@@ -262,24 +262,24 @@ bool BSPathingLocation::ResolveNavMeshInfo(
         }
         if (!resolved) {
           unsigned fallback = ~0u, closest = ~0u;
-          float distance = FLT_MAX;
+          float fBestDistanceSqr = FLT_MAX;
           for (unsigned i = 0; i < pNavMeshes->size; ++i) {
-            const BSNavmeshInfo *info = (*pNavMeshes)[i];
+            const BSNavmeshInfo *pmesh = (*pNavMeshes)[i];
             BSNavmeshBounds bounds;
-            if (info->GetBounds(bounds)) {
+            if (pmesh->GetBounds(bounds)) {
               NiPoint3 delta = bounds.DistanceFromPointToBounds(Location);
               float d = delta.SqrLength();
-              if (d < distance) {
-                distance = d;
+              if (d < fBestDistanceSqr) {
+                fBestDistanceSqr = d;
                 closest = i;
               }
-            } else if ((info->usConnectedDoorCount ||
-                        info->GetAdjacentMeshCount()) &&
-                       !(info->uiFlags & 0x80)) {
+            } else if ((pmesh->usConnectedDoorCount ||
+                        pmesh->GetAdjacentMeshCount()) &&
+                       !(pmesh->uiFlags & 0x80)) {
               fallback = i;
             }
           }
-          if (distance < 16384.0f) {
+          if (fBestDistanceSqr < 16384.0f) {
             Select(closest);
             usTriangle = 0xffff;
             SetReachable(true);

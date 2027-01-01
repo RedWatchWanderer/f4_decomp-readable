@@ -350,9 +350,9 @@ bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t aiIndex, BSTSmartPo
         return false;
     }
     uint32_t prevOffset = 0;
-    uint32_t i = 0;
-    for (; i < NavMeshes_iSize; ++i) {
-        uint32_t navId = NavMeshes_pBuffer[i]->GetNavmeshID();
+    uint32_t inavmeshIndex = 0;
+    for (; inavmeshIndex < NavMeshes_iSize; ++inavmeshIndex) {
+        uint32_t navId = NavMeshes_pBuffer[inavmeshIndex]->GetNavmeshID();
         uint32_t startOffset = 0;
         if (!m_offsets.GetAt(navId, startOffset)) {
             return false;
@@ -363,7 +363,7 @@ bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t aiIndex, BSTSmartPo
         prevOffset = startOffset;
     }
     aRetTriangle = static_cast<uint16_t>(aiIndex - prevOffset);
-    aRetNavMesh = NavMeshes_pBuffer[i - 1];
+    aRetNavMesh = NavMeshes_pBuffer[inavmeshIndex - 1];
     return true;
 }
 }   // namespace ns_BSPathingLOSMap_GetNavMeshAndTriangleForIndex
@@ -494,8 +494,8 @@ bool BSPathingLOSMap::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& aR
     if (!NavMeshes.size)
         return false;
 
-    for (unsigned index = 0; index < iTotalTriangleCount; ++index) {
-        if (pTriangleScores[index] <= 0 && GetNavMeshAndTriangle(index, aRetNavMesh, aRetTriangle))
+    for (unsigned i = 0; i < iTotalTriangleCount; ++i) {
+        if (pTriangleScores[i] <= 0 && GetNavMeshAndTriangle(i, aRetNavMesh, aRetTriangle))
             return true;
     }
     return false;

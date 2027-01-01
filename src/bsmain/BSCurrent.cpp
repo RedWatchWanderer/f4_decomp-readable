@@ -915,17 +915,17 @@ public:
 // src: PC_PDB_2019 0x141ca9d00
 unsigned int BSCurrent::ActionArray::GetIndex(BSCurrent::Action* apAction) const
 {
-    unsigned int uiIndex = 0;
+    unsigned int uicur = 0;
     unsigned int uiResult = static_cast<unsigned int>(-1);
     Action* pCurr = GetFirst();
     while (pCurr != nullptr)
     {
         if (pCurr == apAction)
         {
-            uiResult = uiIndex;
+            uiResult = uicur;
             break;
         }
-        ++uiIndex;
+        ++uicur;
         pCurr = GetNext(pCurr);
     }
     return uiResult;

@@ -177,19 +177,19 @@ public:
 // src: PC_PDB_2019 0x141095360
 bool CombatTargetMap::FindTargetReservations(unsigned int auiTargetID, BSPointerHandle<Actor> ahActor, unsigned int auiCount, BSScrapArray<CombatTargetLocationAngle>& arAngleArray) const
 {
-	bool bResult;
-	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(Lock);
+	bool bresult;
+	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
 	CombatTargetReservation* pReservation;
 	if (ReservationMap.kKernel.GetAt(auiTargetID, pReservation))
 	{
-		bResult = pReservation->FindTargetReservations(ahActor, auiCount, arAngleArray);
+		bresult = pReservation->FindTargetReservations(ahActor, auiCount, arAngleArray);
 	}
 	else
 	{
 		CombatTargetReservation reservation(auiTargetID);
-		bResult = reservation.FindTargetReservations(ahActor, auiCount, arAngleArray);
+		bresult = reservation.FindTargetReservations(ahActor, auiCount, arAngleArray);
 	}
-	return bResult;
+	return bresult;
 }
 }   // namespace ns_CombatTargetMap_FindTargetReservations
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -416,7 +416,7 @@ public:
 CombatTargetLocation* CombatTargetMap::ReserveTarget(unsigned int auiTargetID, BSPointerHandle<Actor> ahActor, const CombatTargetLocationAngle& arAngle, const NiPoint3& arLocationOffset)
 {
 	unsigned int uiTargetID = auiTargetID;
-	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(Lock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
 	CombatTargetReservation* pReservation;
 	if (!ReservationMap.kKernel.GetAt(uiTargetID, pReservation))
 	{
@@ -693,7 +693,7 @@ public:
 // src: PC_PDB_2019 0x141095750
 void CombatTargetMap::UnreserveTarget(CombatTargetLocation* apTargetLocation)
 {
-	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(Lock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
 	CombatTargetReservation* pReservation;
 	if (ReservationMap.kKernel.GetAt(apTargetLocation->QTargetID(), pReservation))
 	{
@@ -936,7 +936,7 @@ public:
 // src: PC_PDB_2019 0x1410958c0
 bool CombatTargetMap::ReserveTarget(CombatTargetLocation* apTargetLocation)
 {
-	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(Lock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
 	CombatTargetReservation* pReservation;
 	if (!ReservationMap.kKernel.GetAt(apTargetLocation->QTargetID(), pReservation))
 	{

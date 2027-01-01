@@ -561,21 +561,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1427b9b50
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = CArgsA[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -595,20 +595,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -712,21 +712,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1427b9de0
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = CArgsA[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -746,20 +746,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource

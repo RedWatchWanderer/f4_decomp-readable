@@ -463,7 +463,7 @@ void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
   for (int us = 0; us < usNumInterps; ++us) {
     if (!BlendInterpsA[us].methods->update(&BlendInterpsA[us], UpdateData, 0, &kTransform))
       continue;
-    float t = BlendInterpsA[us].weight;
+    float fcurrLerp = BlendInterpsA[us].weight;
     for (unsigned short ul = 0; ul < usNumLinks; ++ul) {
       LinkAVObj &binding = *pLinksA[ul];
       if (us != binding.usBlendIdx || !binding.pTarget ||
@@ -474,10 +474,10 @@ void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
       const NiPoint3 &finish = ends[1].translate;
       const NiQuaternion startRot = binding.pLink[0].rotate;
       const NiQuaternion endRot = binding.pLink[1].rotate;
-      float u = 1.0f - t;
+      float u = 1.0f - fcurrLerp;
       NiPoint3 curPos = start;
       curPos *= u;
-      curPos += finish * t;
+      curPos += finish * fcurrLerp;
       NiQuaternion curRot;
       curRot.Slerp(u, endRot, startRot);
       pLinksA[ul]->pTarget->m_kLocal_m_Translate = curPos;

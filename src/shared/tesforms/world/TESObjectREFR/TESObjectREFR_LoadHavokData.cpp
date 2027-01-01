@@ -764,10 +764,10 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
         const bool bAny = (pDism != 0) ? (pDism->DismemberedLimbs.size != 0) : false;
         if (bAny)
         {
-            NiAVObject* pObj = BSUtilities::GetObjectByName(p3D, FixedStrings_strLimbNodeName, true, true);
+            NiAVObject* pseveredRoot = BSUtilities::GetObjectByName(p3D, FixedStrings_strLimbNodeName, true, true);
             bhkWorld* pWorld = apThis->pParentCell->GetbhkWorld();
-            pWorld->AddObjects(pObj, true, false, 0, true, 0);
-            bhkWorld::SetMotion(pObj, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, false);
+            pWorld->AddObjects(pseveredRoot, true, false, 0, true, 0);
+            bhkWorld::SetMotion(pseveredRoot, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, false);
         }
     }
 
@@ -856,20 +856,20 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
                 rotation = NiQuaternion_IDENTITY;
             }
 
-            bool bActive = (havokSaveData.Flags & 1) != 0;
+            bool bactive = (havokSaveData.Flags & 1) != 0;
             bool bFlag4 = false;
-            bool bFlag8 = false;
+            bool forceSyncOnUpdate = false;
             if ((havokSaveData.Flags & 4) != 0)
             {
                 unsigned char boneFlags = 0;
                 apLoadGameBuffer->LoadDataEndian(&boneFlags, 1, 1);
-                bActive = (boneFlags & 1) != 0;
+                bactive = (boneFlags & 1) != 0;
                 if ((boneFlags & 2) != 0)
                 {
                     pCol->SetMotionType(hknpMotionPropertiesId::PRESET_KEYFRAMED);
                 }
                 bFlag4 = (boneFlags & 4) != 0;
-                bFlag8 = (boneFlags & 8) != 0;
+                forceSyncOnUpdate = (boneFlags & 8) != 0;
             }
 
             if (bFlag4 != pCol->IsKeyframedRagdoll())
@@ -910,7 +910,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
                 pCol->m_pkSceneObject->m_kLocal.m_Translate = position;
                 rotation.ToRotation(pCol->m_pkSceneObject->m_kLocal.m_Rotate);
                 pCol->ForceNoSync();
-                if (bFlag8)
+                if (forceSyncOnUpdate)
                 {
                     pCol->m_uFlags |= 0x80;
                 }
@@ -925,7 +925,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
             colObjLoad.PrevSetLocal = false;
             colObjLoad.ForceNoSync = false;
 
-            if (bActive)
+            if (bactive)
             {
                 colObjLoad.ActiveBody = true;
                 NiPoint3 linearVelocity;
@@ -943,7 +943,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
                 pCol->m_uFlags |= 8;
             }
 
-            colObjLoad.ForceNoSync = pCol->IsKeyframedRagdoll() && !bFlag8;
+            colObjLoad.ForceNoSync = pCol->IsKeyframedRagdoll() && !forceSyncOnUpdate;
             saveGameColObjA.push_back(colObjLoad);
         }
 
@@ -971,19 +971,19 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
                     cachedDismemBodyData.Pos = apThis->data.Location;
                 }
 
-                bool bBodyActive = (cRefrFlags & 1) != 0;
+                bool bactive = (cRefrFlags & 1) != 0;
                 if ((cRefrFlags & 4) != 0)
                 {
                     apLoadGameBuffer->LoadDataEndian(&cachedDismemBodyData.cFlags, 1, 1);
                     cachedDismemBodyData.bComponentWritten[2] = true;
-                    bBodyActive = (cachedDismemBodyData.cFlags & 1) != 0;
+                    bactive = (cachedDismemBodyData.cFlags & 1) != 0;
                 }
                 else
                 {
                     cachedDismemBodyData.bComponentWritten[2] = false;
                 }
 
-                if (bBodyActive)
+                if (bactive)
                 {
                     apLoadGameBuffer->LoadDataEndian(&cachedDismemBodyData.LinVel, 12, 4);
                     apLoadGameBuffer->LoadDataEndian(&cachedDismemBodyData.AngVel, 12, 4);

@@ -1307,7 +1307,7 @@ bool AdjacencyTable::BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnectio
 // src: PC_PDB_2019 0x14024cf40
 PowerGrid* PowerGrid::Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSScrapArray<TESObjectREFR*>* apNodesAdjToAPostSplit)
 {
-    PowerGrid* pNewGrid = 0;
+    PowerGrid* pnewGrid = 0;
     BSScrapArray<TESObjectREFR*> checkedNodesFrom0;
     BSScrapArray<TESObjectREFR*>& rNodes = apNodesAdjToAPostSplit ? *apNodesAdjToAPostSplit : checkedNodesFrom0;
 
@@ -1326,7 +1326,7 @@ PowerGrid* PowerGrid::Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSSc
         FindWire kFind = { uiConnection, apNode1 };
         pNode0->kConnections.ForEach(kFind);
 
-        pNewGrid = new PowerGrid;
+        pnewGrid = new PowerGrid;
 
         AdjacencyTable::iterator it;
         it = kNodes.begin();
@@ -1342,7 +1342,7 @@ PowerGrid* PowerGrid::Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSSc
             TESForm* pForm = TESForm::GetFormByNumericID(uinodeID);
             if (pForm && rNodes.Find(static_cast<TESObjectREFR*>(pForm)) == (uint32_t)-1)
             {
-                pNewGrid->kNodes.Insert(uinodeID, padjacencySet);
+                pnewGrid->kNodes.Insert(uinodeID, padjacencySet);
                 if (pForm == apNode1)
                 {
                     GridConnection kConnection = { uinodeID, uiConnection };
@@ -1361,9 +1361,9 @@ PowerGrid* PowerGrid::Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSSc
     }
 
     UpdatePower();
-    if (pNewGrid)
-        pNewGrid->UpdatePower();
-    return pNewGrid;
+    if (pnewGrid)
+        pnewGrid->UpdatePower();
+    return pnewGrid;
 }
 }   // namespace ns_PowerUtils_PowerGrid_Split
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

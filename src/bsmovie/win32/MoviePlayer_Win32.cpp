@@ -154,18 +154,18 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
     // The localized file wins when it exists; it carries its speech on track 1.
     unsigned int audioTrackToUse = arSettings.PreferredAudioTrack;
     struct stat stats;
-    const char* pvideoPath = NULL;
+    const char* existingFile = NULL;
     if (stat(localizedVideoPath, &stats) != -1)
     {
-        pvideoPath = localizedVideoPath;
+        existingFile = localizedVideoPath;
         audioTrackToUse = 1;
     }
     else if (stat(defaultVideoPath, &stats) != -1)
     {
-        pvideoPath = defaultVideoPath;
+        existingFile = defaultVideoPath;
     }
 
-    if (pvideoPath)
+    if (existingFile)
     {
         unsigned int uibinkOpenFlags = 0;
         if (arSettings.Options & (OPTION_PRELOAD_IF_SMALL | OPTION_PRELOAD_ALWAYS))
@@ -184,7 +184,7 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
         }
 
         pMoviePlayer->SuspendAudioThread();
-        pBink = BinkOpen(pvideoPath, uibinkOpenFlags);
+        pBink = BinkOpen(existingFile, uibinkOpenFlags);
         if (!pBink)
         {
             ePlayingState = PLAYING_STATE_NONE;
@@ -352,18 +352,18 @@ public:
 };
 
 bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
-    bool result = pMoviePlayer->quitting == false;
-    if (result) {
+    bool bresult = pMoviePlayer->quitting == false;
+    if (bresult) {
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
-        bool frameReady = BinkWait(pBink) == 0;
-        if (frameReady) {
-            int32_t skipped = Decompress_frame(pBink, pTextureSet, true);
-            if (skipped)
-                uiNumFramesSkipped += skipped;
+        bool bframeReady = BinkWait(pBink) == 0;
+        if (bframeReady) {
+            int32_t droppedFrames = Decompress_frame(pBink, pTextureSet, true);
+            if (droppedFrames)
+                uiNumFramesSkipped += droppedFrames;
             BinkNextFrame(pBink);
-            uiFrameCount += skipped + 1;
+            uiFrameCount += droppedFrames + 1;
         }
-        if (ePlayingState == Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND || frameReady) {
+        if (ePlayingState == Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND || bframeReady) {
             if (!abLetterBoxed && BSGraphics_gState_bLetterbox) {
                 NiColorA viewPort(BSShaderManager_kFramebufferViewport, BSShaderManager_kFramebufferViewport_m_right, BSShaderManager_kFramebufferViewport_m_top, BSShaderManager_kFramebufferViewport_m_bottom);
                 BSGraphics_State_SetCameraViewPort(&BSGraphics_gState, &viewPort, 0.0f, 1.0f);
@@ -380,11 +380,11 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
                 BSGraphics_Renderer_End(&BSGraphics_gRenderer);
         }
         BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
-        result = uiFrameCount < pBink->Frames || abLoop;
+        bresult = uiFrameCount < pBink->Frames || abLoop;
         if (ePlayingState != Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND)
             Sleep(1);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_Movie_Update
 
@@ -1106,22 +1106,22 @@ void Blit_RAD_3D_image_pow2(BINKTEXTURESET *rad_image) {
   if (!pVertexShader_2)
     CreateShaders();
   BSGraphics_Renderer_SetShaders(&BSGraphics_gRenderer, pVertexShader_2, 0, 0, pPixelShader);
-  unsigned index = 0;
+  unsigned uicurShape = 0;
   for (unsigned y = 0; y < rad_image->textures_down; ++y) {
-    for (unsigned col = 0; col < rad_image->textures_across; ++col) {
-      rad_image->drawTile(textures, index);
+    for (unsigned x = 0; x < rad_image->textures_across; ++x) {
+      rad_image->drawTile(textures, uicurShape);
     }
     if (rad_image->remnant_width) {
-      rad_image->drawTile(textures, index);
+      rad_image->drawTile(textures, uicurShape);
     }
   }
   if (rad_image->remnant_height) {
-    for (unsigned col = 0; col < rad_image->textures_across; ++col) {
-      rad_image->drawTile(textures, index);
+    for (unsigned x = 0; x < rad_image->textures_across; ++x) {
+      rad_image->drawTile(textures, uicurShape);
     }
     if (rad_image->remnant_width) {
       bindTexture(0, *textures);
-      rad_image->drawGeometry(index);
+      rad_image->drawGeometry(uicurShape);
     }
   }
   currentState().setMode(2);
@@ -1186,10 +1186,10 @@ uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* image, bool aCopyAll)
         uint32_t src_h = row < image->textures_down ? tile : image->remnant_height;
 
         image->texture_count = frame + 1;
-        bool succeeded = BinkCopyToBufferRect(bink, buffer.MappedResource_pData, buffer.MappedResource_RowPitch, bink->Height,
+        bool skipped = BinkCopyToBufferRect(bink, buffer.MappedResource_pData, buffer.MappedResource_RowPitch, bink->Height,
                                               zero, zero, srcX, srcY, srcW, src_h, flags) != 0;
         BSGraphics_Renderer_UnmapTexture(&BSGraphics_gRenderer, image->d3d_textures[image->texture_count - 1]);
-        if (!succeeded)
+        if (!skipped)
             continue;
         return droppedFrames;
     }
@@ -1224,11 +1224,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape(RefArray* array, RefCounted* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(item);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x142486bc0  bscore/bsautolock.h:99

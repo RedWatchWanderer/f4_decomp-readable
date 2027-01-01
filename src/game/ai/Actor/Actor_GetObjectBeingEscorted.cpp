@@ -155,7 +155,7 @@ public:
 // The shared Actor layout omits this method. The first argument is the actor.
 // src: PC_PDB_2019 0x140d8de20
 TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
-  TESBoundObject *result = 0;
+  TESBoundObject *ptargetObj = 0;
   unsigned refID = 0;
   if (actor->pCurrentProcess &&
       actor->pCurrentProcess->CurrentPackage.pPackage) {
@@ -169,14 +169,14 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
         // reference.
         if (TESObjectREFR *ref =
                 TargetPointer(AIProcess_GetActorPackageThatIsRunning(actor->pCurrentProcess)->hTarget)) {
-          result = ref->data.pObjectReference;
+          ptargetObj = ref->data.pObjectReference;
           refID = ref->iFormID;
         }
         break;
       }
       case TargetObject:
         if (PackageTarget_GetTargObject(target) && PackageTarget_GetTargObject(target)->IsBoundObject())
-          result = PackageTarget_GetTargObject(target);
+          ptargetObj = PackageTarget_GetTargObject(target);
         break;
       case PTT_TYPE:
         if (actor->pInventoryList) {
@@ -196,12 +196,12 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
                 BGSInventoryItem::GetScratchItem(), func};
             TESContainer_ForEachContainerObject_lambda_92c00fa0(container, visitor);
           }
-          result = func.pFoundObj;
+          ptargetObj = func.pFoundObj;
         }
         break;
       }
-      if (result) {
-        FindItem findIt = {result, refID, false};
+      if (ptargetObj) {
+        FindItem findIt = {ptargetObj, refID, false};
         BGSInventoryList *inventory = actor->pInventoryList;
         if (inventory) {
           ReadGuard guard(inventory->RWLock);
@@ -241,9 +241,9 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
           if (apuiRefID)
             *apuiRefID = refID;
         } else
-          result = 0;
+          ptargetObj = 0;
       }
     }
   }
-  return result;
+  return ptargetObj;
 }

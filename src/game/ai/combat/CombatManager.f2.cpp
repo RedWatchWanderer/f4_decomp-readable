@@ -749,9 +749,9 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
     uiNextGroupID = 1;
     pPlayer_2->SetCombatMusicPlaying(false);
     for (uint32_t i = 0; i < CombatGroups.GetSize(); ++i) {
-        CombatGroup* pGroup = CombatGroups.GetAt(i);
-        if (pGroup)
-            pGroup->StopCombat();
+        CombatGroup* pgroup = CombatGroups.GetAt(i);
+        if (pgroup)
+            pgroup->StopCombat();
     }
     ClearData();
     InitializeData();

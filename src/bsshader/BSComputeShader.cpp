@@ -267,7 +267,7 @@ unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
     BSIOStreamTraits_Read(&input->spStream, &uinumds, sizeof(uinumds));
     BSIOStreamTraits_Read(&input->spStream, &uinumps, sizeof(uinumps));
     BSIOStreamTraits_Read(&input->spStream, &uinumcs, sizeof(uinumcs));
-    for (unsigned i = 0; i < uinumcs; ++i) {
+    for (unsigned uic = 0; uic < uinumcs; ++uic) {
       BSGraphics_ComputeShader *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, input);
       if (!record)
         continue;

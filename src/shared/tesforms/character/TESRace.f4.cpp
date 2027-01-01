@@ -774,10 +774,10 @@ public:
 // src: PC_PDB_2019 0x140604b60
 bool TESRace::RemoveFacialBoneRegion(unsigned int auiID)
 {
-    bool bRemoved = false;
-    for (unsigned int uiSex = 0; !bRemoved && uiSex < 2; ++uiSex)
+    bool bremoved = false;
+    for (unsigned int i = 0; !bremoved && i < 2; ++i)
     {
-        FaceRelatedData* pData = pFaceRelatedData[uiSex];
+        FaceRelatedData* pData = pFaceRelatedData[i];
         if (pData && pData->pFacialBoneRegionsA)
         {
             BSTArray<BGSFacialBoneRegion*>& rRegions = *pData->pFacialBoneRegionsA;
@@ -785,16 +785,16 @@ bool TESRace::RemoveFacialBoneRegion(unsigned int auiID)
             BSContainer::ForEachResult eResult = BSContainer::Continue;
             while (it != rRegions.end() && eResult == BSContainer::Continue)
             {
-                bRemoved = (*it)->uiID == auiID;
-                eResult = bRemoved ? BSContainer::Stop : BSContainer::Continue;
-                if (bRemoved)
+                bremoved = (*it)->uiID == auiID;
+                eResult = bremoved ? BSContainer::Stop : BSContainer::Continue;
+                if (bremoved)
                     it = rRegions.RemoveAt(it);
                 else
                     ++it;
             }
         }
     }
-    return bRemoved;
+    return bremoved;
 }
 }   // namespace ns_TESRace_RemoveFacialBoneRegion
 
@@ -981,13 +981,13 @@ bool TESRace::ImportBodyMorphBoneModifiers(SEX aeSex, bool aClearIfNotFound) {
       pBodyMorphData[aeSex] = new (Allocate<BodyMorphData>()) BodyMorphData;
     for (unsigned i = 0; i < kdata.size(); ++i) {
       Json::Value &entry = kdata[i];
-      float minY = entry["miny"].asFloat();
-      float minZ = entry["minz"].asFloat();
-      float maxY = entry["maxy"].asFloat();
-      float maxZ = entry["maxz"].asFloat();
+      float fminy = entry["miny"].asFloat();
+      float fminz = entry["minz"].asFloat();
+      float fmaxy = entry["maxy"].asFloat();
+      float fmaxz = entry["maxz"].asFloat();
       BSFixedString cbone(entry["bone"].asCString());
       Modifier *modifier =
-          new (Allocate<Modifier>()) Modifier(minY, minZ, maxY, maxZ);
+          new (Allocate<Modifier>()) Modifier(fminy, fminz, fmaxy, fmaxz);
       pBodyMorphData[aeSex]->BoneModifiers.table.Set(cbone, modifier);
     }
     imported = true;
@@ -1300,8 +1300,8 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
         TESRace_lambda_310336ca_operator_call(&fnClearMap);
 
     bool bImported = false;
-    for (unsigned region = 0; region < 3; ++region) {
-        GetBodyMorphBoneBaseScalesFilename(aeSex, region, cfile, sizeof(cfile));
+    for (unsigned i = 0; i < 3; ++i) {
+        GetBodyMorphBoneBaseScalesFilename(aeSex, i, cfile, sizeof(cfile));
         Json::Value kdata(Json::nullValue);
         if (ReadJSONFile(cfile, kdata)) {
             if (!bCleared) {
@@ -1312,8 +1312,8 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
                 void* memory = MemoryManager::GetSingleton().Allocate(sizeof(BodyMorphData), 0, false);
                 pBodyMorphData[aeSex] = memory ? new (memory) BodyMorphData : 0;
             }
-            for (unsigned bone = 0; bone < kdata.size(); ++bone) {
-                const Json::Value& kentry = kdata[bone];
+            for (unsigned j = 0; j < kdata.size(); ++j) {
+                const Json::Value& kentry = kdata[j];
                 BSFixedString cbone(kentry["Name"].asCString());
                 BoneBaseScales* pScales;
                 if (!pBodyMorphData[aeSex]->BoneBaseScalesMap.GetAt(cbone, pScales)) {
@@ -1322,9 +1322,9 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
                     pBodyMorphData[aeSex]->BoneBaseScalesMap.SetAt(cbone, pScales);
                 }
                 const Json::Value& kscale = kentry["Scale"];
-                pScales->Scales[region].x = 1.0f;
-                pScales->Scales[region].y = kscale["y"].asFloat();
-                pScales->Scales[region].z = kscale["z"].asFloat();
+                pScales->Scales[i].x = 1.0f;
+                pScales->Scales[i].y = kscale["y"].asFloat();
+                pScales->Scales[i].z = kscale["z"].asFloat();
             }
             bImported = true;
         } else {
@@ -1600,26 +1600,26 @@ bool TESRace::ReadFacialBoneRegions(SEX aeSex) {
         pregion->cAssociatedMorphGroupName = kregion["AssociatedMorphGroup"].asCString();
       if (kregion.isMember("AssociatedTintGroup")) {
         const char *pgroup = kregion["AssociatedTintGroup"].asCString();
-        for (unsigned k = 0; k < 26; ++k) {
-          if (_stricmp(pgroup, GetFaceTintCategoryName(k)) == 0) {
-            pregion->AssociatedTintSlot = k;
+        for (unsigned s = 0; s < 26; ++s) {
+          if (_stricmp(pgroup, GetFaceTintCategoryName(s)) == 0) {
+            pregion->AssociatedTintSlot = s;
             break;
           }
         }
       }
       if (kregion.isMember("AssociatedHeadPartType")) {
         const char *ptype = kregion["AssociatedHeadPartType"].asCString();
-        for (unsigned k = 0; k < BGSHeadPart::HEAD_PART_TYPE_COUNT; ++k) {
-          if (_stricmp(ptype, BGSHeadPart::QHeadPartTypeName(static_cast<BGSHeadPart::HeadPartType>(k))) == 0) {
-            pregion->eAssociatedHeadPartType = k;
+        for (unsigned n = 0; n < BGSHeadPart::HEAD_PART_TYPE_COUNT; ++n) {
+          if (_stricmp(ptype, BGSHeadPart::QHeadPartTypeName(static_cast<BGSHeadPart::HeadPartType>(n))) == 0) {
+            pregion->eAssociatedHeadPartType = n;
             break;
           }
         }
       }
       if (kregion.isMember("AssociatedMorphSliders")) {
         const Json::Value &ksliders = kregion["AssociatedMorphSliders"];
-        for (unsigned k = 0; k < ksliders.size(); ++k) {
-          unsigned uislider = ksliders[k].asUInt();
+        for (unsigned n = 0; n < ksliders.size(); ++n) {
+          unsigned uislider = ksliders[n].asUInt();
           ArrayAdd(pregion->AssociatedMorphSlidersA, uislider);
         }
       }
@@ -1775,14 +1775,14 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 
     uint32_t uiattackCount = 0;
     for (uint32_t i = 0; i < attackArray.GetSize(); ++i) {
-        InteractionUtils::InteractionCombatData& rData = attackArray[i];
+        InteractionUtils::InteractionCombatData& attackAnim = attackArray[i];
         NiPointer<BGSAttackData> spattackData;
-        if (spAttackDataMap->FindAttackData(rData.strAttackEvent, spattackData)
+        if (spAttackDataMap->FindAttackData(attackAnim.strAttackEvent, spattackData)
             && !(0.0f >= spattackData->fDamageMult)
             && !(static_cast<uint8_t>(spattackData->uiFlags >> 2) & 1)
             && !(static_cast<uint8_t>(spattackData->uiFlags >> 1) & 1)) {
-            float fattackLength = rData.ClipData.pClipInfo->fDuration;
-            rData.ClipData.GetEventTime(FixedStrings_strAttackWinStart, fattackLength);
+            float fattackLength = attackAnim.ClipData.pClipInfo->fDuration;
+            attackAnim.ClipData.GetEventTime(FixedStrings_strAttackWinStart, fattackLength);
             ftotalAttackTime += fattackLength;
             ++uiattackCount;
         }

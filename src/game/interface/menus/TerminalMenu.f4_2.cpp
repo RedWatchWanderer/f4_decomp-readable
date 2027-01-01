@@ -293,17 +293,17 @@ struct TerminalMenu
 
 void TerminalMenu::UpdateBackButtonText()
 {
-    bool value;
+    bool bbuttonSaysBack;
     unsigned int mode = this->eMode;
     if (mode < 4 || mode > 5)
-        value = HistoryA_iSize != 0;
+        bbuttonSaysBack = HistoryA_iSize != 0;
     else
-        value = true;
+        bbuttonSaysBack = true;
 
     BSUIMessageData::SendUIStringBoolMessage(BSFixedString("TerminalMenuButtons"),
                                              UIMT_USER_EVENT,
                                              BSFixedString("SetExitButtonText"),
-                                             value);
+                                             bbuttonSaysBack);
 }
 }   // namespace ns_TerminalMenu_UpdateBackButtonText
 
@@ -921,11 +921,11 @@ public:
 
 // src: PC_PDB_2019 0x140bc9fe0
 void TerminalMenu::SetDisplayImage(const BSFixedString &arstrFilePath) {
-  bool bLoaded = false;
+  bool bok = false;
   if (arstrFilePath.QLength()) {
     if (arstrFilePath.QLength() > 3 &&
         !_stricmp("PNG", arstrFilePath + (arstrFilePath.QLength() - 3))) {
-      bLoaded = DisplayImage.LoadPNG(arstrFilePath);
+      bok = DisplayImage.LoadPNG(arstrFilePath);
     } else {
       NiPointer<NiTexture> sptexture;
       if (BSTextureDB_Demand(arstrFilePath.QString(), sptexture, true, false, 0,
@@ -934,16 +934,16 @@ void TerminalMenu::SetDisplayImage(const BSFixedString &arstrFilePath) {
         if (!sptexture->m_kName.QLength())
           sptexture->m_kName = arstrFilePath;
         DisplayImage.SetTexture(sptexture);
-        bLoaded = true;
+        bok = true;
       }
     }
-    if (bLoaded) {
+    if (bok) {
       Value param;
       param.SetString(DisplayImage.GetTextureName());
       MenuObj.Invoke("LoadDisplayImage", &param, 1);
     }
   }
-  SetElementVisibility(ELEMENT_DISPLAY_IMAGE, bLoaded);
+  SetElementVisibility(ELEMENT_DISPLAY_IMAGE, bok);
 }
 }   // namespace ns_TerminalMenu_SetDisplayImage
 
@@ -1513,18 +1513,18 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
     unsigned int length = arString.sLen == 0xFFFF ? (unsigned int)strlen(arString.pString) : arString.sLen;
     MemoryManager::AutoScrapBuffer buf((size_t)length + 1, 8);
     const char* source = arString.pString ? arString.pString : "";
-    char* dest = buf.pPtr;
+    char* ptarget = buf.pPtr;
     if (source)
     {
         const char* p = source;
         while (p && *p)
         {
             if (*p != '\r')
-                *dest++ = *p;
+                *ptarget++ = *p;
             p++;
         }
     }
-    *dest = '\0';
+    *ptarget = '\0';
     arString.Set(buf.pPtr, 0);
 }
 }   // namespace ns_TerminalMenuUtils_StripCarriageReturns
@@ -1932,7 +1932,7 @@ namespace HackingGame
             (TerminalMenuUtils_spTerminalRef->GetFormID() & 1) != 0);
         ChooseGameWords();
 
-        unsigned __int64 uiSeed = reinterpret_cast<unsigned __int64>(static_cast<TESObjectREFR*>(TerminalMenuUtils_spTerminalRef));
+        unsigned __int64 uimemloc = reinterpret_cast<unsigned __int64>(static_cast<TESObjectREFR*>(TerminalMenuUtils_spTerminalRef));
         char strSmallBuffer[2] = { ' ', 0 };
         char strLargeBuffer[2] = { ' ', 0 };
         char tempChar[2] = "";
@@ -1948,8 +1948,8 @@ namespace HackingGame
             for (unsigned int uiRow = 0; uiRow < 16; ++uiRow)
             {
                 BSStaticStringT<21>& rPiece = pColPiece[uiRow * 2];
-                MakeHexString<21>(uiSeed, rPiece);
-                uiSeed += 12;
+                MakeHexString<21>(uimemloc, rPiece);
+                uimemloc += 12;
                 rPiece += strSmallBuffer;
 
                 for (unsigned int uiChar = 0; uiChar < 12; ++uiChar)
@@ -2518,12 +2518,12 @@ void ParseDictionaryFile() {
       allWordsA.Add(BSFixedStringCS(word));
   }
   HeapSort(allWordsA);
-  unsigned bucket = 0;
+  unsigned icurIndex = 0;
   for (unsigned i = 0; i < allWordsA.GetSize(); ++i) {
-    size_t len = allWordsA[i].QLength();
-    if (!HackingGame_AllWordsMap.size || len != GetBucket(bucket).GetID())
-      bucket = BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(&HackingGame_AllWordsMap, len);
-    BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(&GetBucket(bucket).DataA, allWordsA[i]);
+    size_t ithisWordLength = allWordsA[i].QLength();
+    if (!HackingGame_AllWordsMap.size || ithisWordLength != GetBucket(icurIndex).GetID())
+      icurIndex = BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(&HackingGame_AllWordsMap, ithisWordLength);
+    BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(&GetBucket(icurIndex).DataA, allWordsA[i]);
   }
 }
 } // namespace HackingGame
@@ -2599,7 +2599,7 @@ void Update(unsigned __int64 auiTime) {
       }
     } else if (HackingGame_ucFlags & 2) {
       unsigned previous = HackingGame_uiCurWordIndex;
-      int iselectionIndexMain, runover = -1;
+      int iselectionIndexMain, iselectionIndexRunover = -1;
       const char *presponseText;
       HackingGame_UpdateSelectionData();
       if (HackingGame_uiCurWordIndex >= HackingGame_GameWordMap_iSize || previous != HackingGame_uiCurWordIndex) {
@@ -2626,7 +2626,7 @@ void Update(unsigned __int64 auiTime) {
                 cselectionRunover[i - count] =
                     BSFixedStringCS_QString(&HackingGame_GameWordMap[HackingGame_uiCurWordIndex].text)[i];
             }
-            runover = HackingGame_ConvertCharIndex(next);
+            iselectionIndexRunover = HackingGame_ConvertCharIndex(next);
           }
           UIUtils_PlayMenuSound_char("UITerminalCharMultiple");
         } else {
@@ -2645,7 +2645,7 @@ void Update(unsigned __int64 auiTime) {
           }
           presponseText = cselectionMain;
         }
-        HackingGame_SetHighlight(iselectionIndexMain, cselectionMain, runover, cselectionRunover);
+        HackingGame_SetHighlight(iselectionIndexMain, cselectionMain, iselectionIndexRunover, cselectionRunover);
         TerminalMenu_SetResponseText(HackingGame_pmenu, presponseText, 5000);
       }
       HackingGame_ucFlags &= ~2;
@@ -3302,18 +3302,18 @@ public:
 void Unknown_Heap::ArrayBuildHeap_HackingGame(uint32_t auiStart, uint32_t auiEnd)
 {
     uint32_t hole = auiStart;
-    uint32_t child = auiStart * 2 + 1;
+    uint32_t uichildIndex = auiStart * 2 + 1;
     HackingGame_WordMapping start(entries[auiStart]);
-    while (child < auiEnd) {
-        if (child + 1 < auiEnd && entries[child].uiPosition - entries[child + 1].uiPosition < 0) {
-            ++child;
+    while (uichildIndex < auiEnd) {
+        if (uichildIndex + 1 < auiEnd && entries[uichildIndex].uiPosition - entries[uichildIndex + 1].uiPosition < 0) {
+            ++uichildIndex;
         }
-        if (entries[child].uiPosition - start.uiPosition < 0) {
+        if (entries[uichildIndex].uiPosition - start.uiPosition < 0) {
             break;
         }
-        entries[hole] = entries[child];
-        hole = child;
-        child = child * 2 + 1;
+        entries[hole] = entries[uichildIndex];
+        hole = uichildIndex;
+        uichildIndex = uichildIndex * 2 + 1;
     }
     entries[hole] = start;
 }
@@ -3519,12 +3519,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_8ca1b96e(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_8ca1b96e(pcontainer, &pair);
         }
     }
 }
@@ -3577,12 +3577,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_4ef44d26(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_4ef44d26(pcontainer, &pair);
         }
     }
 }

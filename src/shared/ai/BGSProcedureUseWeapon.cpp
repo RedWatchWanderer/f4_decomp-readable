@@ -864,8 +864,8 @@ public:
 // src: PC_PDB_2019 0x140711460
 void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& arContext) const
 {
-    Actor& rActor = arContext.QActor();  // Q14: the processing actor, kept for the bytes (the PDB lists no such local)
-    if (!rActor.pCurrentProcess)
+    Actor& ractor = arContext.QActor();  // Q14: the processing actor, kept for the bytes (the PDB lists no such local)
+    if (!ractor.pCurrentProcess)
         return;
 
     BGSProcedureUseWeaponExecState& rexecState = static_cast<BGSProcedureUseWeaponExecState&>(arContext.rExecState);
@@ -877,7 +877,7 @@ void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& arContext) const
         return;
     }
 
-    if (rexecState.pLocation && !rexecState.pLocation->IsInSameSpaceAs(&rActor))
+    if (rexecState.pLocation && !rexecState.pLocation->IsInSameSpaceAs(&ractor))
     {
         if (!rexecState.pTravelExecState)
         {
@@ -2196,15 +2196,15 @@ int BSTArray_Add_NiPointer_BGSAttackData(Object* aP0, Object2* aP1, float apArg1
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = aP0;
-    int result = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->m10, 0x10);
-    if (result != -1)
+    int iindex = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->m10, 0x10);
+    if (iindex != -1)
     {
         NiRefObject* value4 = aP1->m0;
         if (value4 != 0)
         {
             _InterlockedIncrement((long*)&value4->m_uiRefCount);
         }
-        Object4* sub = (Object4*)((uint8_t*)aP0->m8 + ((uint64_t)(uint32_t)result << 4));
+        Object4* sub = (Object4*)((uint8_t*)aP0->m8 + ((uint64_t)(uint32_t)iindex << 4));
         if (sub != 0)
         {
             sub->m0 = value4;
@@ -2232,7 +2232,7 @@ int BSTArray_Add_NiPointer_BGSAttackData(Object* aP0, Object2* aP1, float apArg1
             value7->DeleteThis();
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NiPointer_BGSAttackData
 
@@ -2260,9 +2260,9 @@ struct BSFixedString
 
 int Find_lambda_462fdddb(BSTArray* arArray, BSFixedString* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (uint32_t index = aiStartIndex; index < count; ++index)
+    for (uint32_t index = aiStartIndex; index < isize; ++index)
     {
         if (result != -1)
             break;
@@ -2370,13 +2370,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_186ccedc
 
@@ -3738,11 +3738,11 @@ void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>:
 {
     typedef BSTTuple<NiPointer<BGSAttackData>, float> Item;
     const unsigned remaining = size - aiIndex - aiHowMany;
-    const unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     Item* item = static_cast<Item*>(data) + aiIndex;
     for (unsigned int i = 0; i < aiHowMany; ++i)
         item[i].~Item();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(Item));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(Item));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSAttackData

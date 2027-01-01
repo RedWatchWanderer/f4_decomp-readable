@@ -353,7 +353,7 @@ bool BSScript::Internal::VirtualMachine::BindNativeMethod(IFunction* apFunction)
         pobjType = new ObjectTypeInfo(sobjName);
         kObjectTypeMap.table.SetAt(sobjName, pobjType);
     }
-    bool bound = pobjType->BindNativeFunction(apFunction, rkErrorLogger);
+    bool bsuccess = pobjType->BindNativeFunction(apFunction, rkErrorLogger);
     kTypeInfoLock.Unlock();
-    return bound;
+    return bsuccess;
 }

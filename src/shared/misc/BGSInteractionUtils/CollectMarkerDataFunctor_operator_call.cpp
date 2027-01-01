@@ -1055,13 +1055,13 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
                                                                 const BSFurnitureMarker& arMarkerC)
 {
     EVENT_COLLECT_FILTER filter;
-    TESFurniture* pFurniture = (rInteractionRef.data.pObjectReference && rInteractionRef.IsFurniture())
+    TESFurniture* pfurniture = (rInteractionRef.data.pObjectReference && rInteractionRef.IsFurniture())
                                    ? (TESFurniture*)rInteractionRef.data.pObjectReference
                                    : (TESFurniture*)0;
     bool bQueryMarker = true;
-    if (pFurniture)
+    if (pfurniture)
     {
-        BGSKeyword* pcheckMarkerKeyword = pFurniture->GetMarkerActorMustHaveKeyword(aiIndex);
+        BGSKeyword* pcheckMarkerKeyword = pfurniture->GetMarkerActorMustHaveKeyword(aiIndex);
         if (pcheckMarkerKeyword && !rInteractingRef.HasKeyword(pcheckMarkerKeyword, (const TBO_InstanceData*)0))
         {
             bQueryMarker = false;
@@ -1069,10 +1069,10 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
         else
         {
             int iFoundIndex = -1;
-            for (unsigned int i = 0; i < pFurniture->GetMarkers().size && iFoundIndex == -1; ++i)
+            for (unsigned int i = 0; i < pfurniture->GetMarkers().size && iFoundIndex == -1; ++i)
             {
-                BGSKeyword* pMarkerKeyword = pFurniture->GetMarkerActorMustHaveKeyword(i);
-                if (rInteractingRef.HasKeyword(pMarkerKeyword, (const TBO_InstanceData*)0))
+                BGSKeyword* pmarkerKeyword = pfurniture->GetMarkerActorMustHaveKeyword(i);
+                if (rInteractingRef.HasKeyword(pmarkerKeyword, (const TBO_InstanceData*)0))
                 {
                     iFoundIndex = (int)i;
                 }
@@ -1112,7 +1112,7 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
                                                  &rInteractingRef, rInteractionRef, &filter, markerData);
     }
 
-    InteractionUtils::MarkerData* pMarkerData = (InteractionUtils::MarkerData*)0;
+    InteractionUtils::MarkerData* pdata = (InteractionUtils::MarkerData*)0;
 
     for (unsigned int i = 0; i < markerData.size; ++i)
     {
@@ -1179,13 +1179,13 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
                 continue;
             }
         }
-        if (!pMarkerData)
+        if (!pdata)
         {
-            pMarkerData = &rMarkerDataA[rMarkerDataA.Add()];
-            pMarkerData->EntriesA.SetAllocSize(markerData.size - i);
-            pMarkerData->iMarkerId = aiIndex;
+            pdata = &rMarkerDataA[rMarkerDataA.Add()];
+            pdata->EntriesA.SetAllocSize(markerData.size - i);
+            pdata->iMarkerId = aiIndex;
         }
-        pMarkerData->EntriesA.Add(entry);
+        pdata->EntriesA.Add(entry);
     }
 
     return BSContainer::kContinue;

@@ -136,16 +136,16 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
     if (pstartactor != nullptr)
     {
         AIProcess* pstartprocess = pstartactor->pCurrentProcess;
-        AIProcess* pTalkProcess = pTalkActor->pCurrentProcess;
+        AIProcess* ptalkprocess = pTalkActor->pCurrentProcess;
         if (((ActorVtableHead*)pTalkActor)->vtable->GetCurrentScene(pTalkActor) == nullptr)
         {
-            HighProcessData* pTalkData = pTalkProcess->pHigh;
+            HighProcessData* pTalkData = ptalkprocess->pHigh;
             if (pTalkData == nullptr || pTalkData->uiRandomEventID == 0xffffffffu)
             {
                 unsigned int iFormFlags = pTalkActor->iFormFlags;
                 if (!TestFlag<11>(iFormFlags) && !TestFlag<5>(iFormFlags) &&
                     pTalkActor != pstartactor && pTalkActor != pPlayer_2 &&
-                    AIProcess_ComputeCanInitiateDialogueWithNPC(pTalkProcess, pTalkActor, pstartactor, false) &&
+                    AIProcess_ComputeCanInitiateDialogueWithNPC(ptalkprocess, pTalkActor, pstartactor, false) &&
                     AIProcess_ComputeCanInitiateDialogueWithNPC(pstartprocess, pstartactor, pTalkActor, false))
                 {
                     const IAIWorldLocation* psandloc =
@@ -184,24 +184,24 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
                         }
                         void* pManager = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
                         unsigned int idi = BGSStoryEventManager_AddEvent(pManager, BGSDialogueEvent_uiIndex, &actordialogueevent);
-                        if (pTalkProcess->pHigh != nullptr)
-                            pTalkProcess->pHigh->uiRandomEventID = idi;
+                        if (ptalkprocess->pHigh != nullptr)
+                            ptalkprocess->pHigh->uiRandomEventID = idi;
                         if (pstartprocess->pHigh != nullptr)
                             pstartprocess->pHigh->uiRandomEventID = idi;
                         pstartactor->uiFlags |= 0x10;
                         if (pstartprocess->pHigh != nullptr)
                             pstartprocess->pHigh->bStartedDialogue = true;
                         pTalkActor->uiFlags |= 0x10;
-                        if (pTalkProcess->pHigh != nullptr)
-                            pTalkProcess->pHigh->bStartedDialogue = false;
+                        if (ptalkprocess->pHigh != nullptr)
+                            ptalkprocess->pHigh->bStartedDialogue = false;
                         hDialogTarget = ahActor;
                         if (pstartprocess->pHigh != nullptr)
                             pstartprocess->pHigh->hDialogTarget = hDialogTarget;
                         BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hStartHandle;
                         BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* pActorHandle =
                             Actor_GetActorHandle(this->pStartActor, &hStartHandle);
-                        if (pTalkProcess->pHigh != nullptr)
-                            pTalkProcess->pHigh->hDialogTarget.iBits = pActorHandle->iBits;
+                        if (ptalkprocess->pHigh != nullptr)
+                            ptalkprocess->pHigh->hDialogTarget.iBits = pActorHandle->iBits;
                         eresult = BSContainer::kContinue;
                     }
                 }

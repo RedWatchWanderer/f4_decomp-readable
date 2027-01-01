@@ -64,23 +64,23 @@ void TESRegionDataObjects::BlendInto(TESRegionData const *apRegionData,
       GetObjects()->Clear();
       apRegionData->GetObjects()->Copy(GetObjects());
     } else {
-      TESRegionObjectList *combined = new TESRegionObjectList(true);
+      TESRegionObjectList *pnewObjectList = new TESRegionObjectList(true);
       int own = cPriority, other = apRegionData->cPriority;
       float ownWeight = float(own * own) + float((100 - own) * other);
       float otherWeight = float((100 - other) * own + other * other);
       TESRegionData_SetPriority(this, static_cast<unsigned char>(
                               floorf((ownWeight + otherWeight) * 0.005f)));
       if (cPriority >= apRegionData->cPriority) {
-        GetObjects()->Copy(combined);
-        apRegionData->GetObjects()->Copy(combined);
+        GetObjects()->Copy(pnewObjectList);
+        apRegionData->GetObjects()->Copy(pnewObjectList);
       } else {
-        apRegionData->GetObjects()->Copy(combined);
-        GetObjects()->Copy(combined);
+        apRegionData->GetObjects()->Copy(pnewObjectList);
+        GetObjects()->Copy(pnewObjectList);
       }
       GetObjects()->Clear();
-      combined->Copy(GetObjects());
-      combined->Clear();
-      delete combined;
+      pnewObjectList->Copy(GetObjects());
+      pnewObjectList->Clear();
+      delete pnewObjectList;
     }
   }
 }

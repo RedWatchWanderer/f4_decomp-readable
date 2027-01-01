@@ -436,38 +436,38 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
       NiPointer<TESObjectREFR> spRef(pRef);
 
       TESWorldSpace *pWorldSpace = 0;
-      TESObjectCELL *pCell;
+      TESObjectCELL *ptargetCell;
       HavokToWorld(targetLocation, pickData.npResult.m_position);
       if (pRef) {
-        pCell = pRef->pParentCell;
+        ptargetCell = pRef->pParentCell;
         pWorldSpace = TESObjectREFR_GetWorldSpace(pRef);
       } else if (!TESObjectREFR_GetInterior(this)) {
         pWorldSpace = TESObjectREFR_GetWorldSpace(this);
         if (pWorldSpace)
-          pCell = pWorldSpace->GetCellFromWorldCoord(targetLocation);
+          ptargetCell = pWorldSpace->GetCellFromWorldCoord(targetLocation);
         else
-          pCell = pParentCell;
+          ptargetCell = pParentCell;
       } else
-        pCell = pParentCell;
+        ptargetCell = pParentCell;
       NiPoint3 navmeshLocation(targetLocation);
       ScopedPathingCell spcell;
       FindTriangleForLocationFilterCheckDeltaZ triFilter(180.0f, 64.0f);
-      if (BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(pCell, spcell) &&
+      if (BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(ptargetCell, spcell) &&
           BSTSingletonSDMBase_pinstanceS_Pathing->FindClosestPointOnNavmesh(spcell, targetLocation, triFilter, navmeshLocation))
         targetLocation = navmeshLocation;
       bool bValid = true;
       if (bValidateTravelCommand.uValue.b) {
-        float fRadius = Actor_GetRadius(pActor);
-        ScopedLocation destination = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetLocation, pCell, pWorldSpace);
+        float flongestCCExtent = Actor_GetRadius(pActor);
+        ScopedLocation destination = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetLocation, ptargetCell, pWorldSpace);
         BSPathing *pPathing = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-        if (!pPathing->CheckSphere(destination, fRadius, Actor_GetTraversalFlags(pActor))) {
+        if (!pPathing->CheckSphere(destination, flongestCCExtent, Actor_GetTraversalFlags(pActor))) {
           BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
           closePointRequest.ActorAttributes.ucTraversalFlags = Actor_GetTraversalFlags(pActor);
           closePointRequest.Start.SetLocation(destination);
           closePointRequest.fMinDistance = 0.01f;
           BSPathingLocation_operator_assign(&closePointRequest.MinDistLoc, destination);
-          closePointRequest.ActorAttributes.fRadius = fRadius;
-          closePointRequest.fMaxDistance = fMaxCommandTravelShiftMult.uValue.f * fRadius;
+          closePointRequest.ActorAttributes.fRadius = flongestCCExtent;
+          closePointRequest.fMaxDistance = fMaxCommandTravelShiftMult.uValue.f * flongestCCExtent;
           closePointRequest.bPreferredTrisOnly = false;
           closePointRequest.bStochastic = true;
           NiPoint3 dest(NiPoint3_ZERO);
@@ -482,10 +482,10 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
         TESBoundObject *pMarker = static_cast<TESBoundObject *>(
             BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[BGSDefaultObjectManager::kCommandMarker]);
         if (!pMarker) {
-          NEW_REFR_DATA refData(pXMarker, targetLocation, data.Angle, pCell, pWorldSpace);
+          NEW_REFR_DATA refData(pXMarker, targetLocation, data.Angle, ptargetCell, pWorldSpace);
           hCommandWaitMarker = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         } else {
-          NEW_REFR_DATA refData(pMarker, targetLocation, data.Angle, pCell, pWorldSpace);
+          NEW_REFR_DATA refData(pMarker, targetLocation, data.Angle, ptargetCell, pWorldSpace);
           hCommandWaitMarker = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         }
       }

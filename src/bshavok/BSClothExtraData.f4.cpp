@@ -770,7 +770,7 @@ bool BSClothExtraData::CreateInstance(NiAVObject &arCloth3d,
                                       NiAVObject *apRoot3d) {
   HeapScope scope;
   if (!ClothInstanceA.count.size) {
-    for (auto cloth : ClothDataA) {
+    for (auto pclothData : ClothDataA) {
       NiQuaternion rotation;
       NiQuaternion_FromRotation(&rotation, arRootTransf.m_Rotate);
       hkQsTransformf clothTransf;
@@ -788,11 +788,11 @@ bool BSClothExtraData::CreateInstance(NiAVObject &arCloth3d,
       hkRotationf_set(&options.m_transform.getRotation(), clothTransf.m_rotation);
       options.m_transform.setTranslation(clothTransf.m_translation);
       bool enabled = true;
-      for (int i = 0; i < cloth->count && enabled; ++i)
-        enabled = cloth->simCloths[i] && cloth->simCloths[i]->m_simClothPoses_m_size;
+      for (int i = 0; i < pclothData->count && enabled; ++i)
+        enabled = pclothData->simCloths[i] && pclothData->simCloths[i]->m_simClothPoses_m_size;
       options.m_setPose = enabled;
       options.m_poseIndex = 0;
-      hclClothInstance *inst = hclClothData_createInstance(cloth, &options);
+      hclClothInstance *inst = hclClothData_createInstance(pclothData, &options);
       InstantiationOutput bufferInstOut;
       InstantiationInput bufferInstInput;
       BSClothUtils_BSInstantiationInput_ctor(&bufferInstInput, apRoot3d, &SkeletonSet, inst,
@@ -965,18 +965,18 @@ void BSClothExtraData::SetWorld(hclBSWorld* apWorld)
             apWorld->AddClothInstances(ClothInstanceA);
             for (BSTArrayIterator<hkRefPtr<hclClothInstance>> iter = ClothInstanceA.begin(), iterEnd = ClothInstanceA.end(); iter != iterEnd; ++iter)
             {
-                hclClothInstance* pInstance = (*iter).val();
+                hclClothInstance* pcloth = (*iter).val();
                 unsigned int uiState = 0;
-                if (pInstance->m_transformSets.getSize() > 0)
+                if (pcloth->m_transformSets.getSize() > 0)
                 {
-                    BSClothUtils::BSTransformSet* pSet = static_cast<BSClothUtils::BSTransformSet*>(pInstance->m_transformSets[0]);
+                    BSClothUtils::BSTransformSet* pSet = static_cast<BSClothUtils::BSTransformSet*>(pcloth->m_transformSets[0]);
                     if (pSet->QClothSupportsLOD())
                         uiState = pSet->AnimateStateIndex;
                 }
-                pInstance->setCurrentState(uiState);
-                for (int i = 0; i < pInstance->m_transformSets.getSize(); ++i)
+                pcloth->setCurrentState(uiState);
+                for (int i = 0; i < pcloth->m_transformSets.getSize(); ++i)
                 {
-                    BSClothUtils::BSTransformSet* pSet = static_cast<BSClothUtils::BSTransformSet*>(pInstance->m_transformSets[i]);
+                    BSClothUtils::BSTransformSet* pSet = static_cast<BSClothUtils::BSTransformSet*>(pcloth->m_transformSets[i]);
                     pSet->ResetPrediction();
                     pSet->TransitionToSimulateStage = -1;
                 }

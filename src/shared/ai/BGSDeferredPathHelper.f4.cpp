@@ -143,7 +143,7 @@ bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPoin
 {
     BSPathingLocation oldStart(arspRequest->Start.Location);
     BSPathingLocation newStart(arspRequest->Start.Location);
-    bool bResult;
+    bool bsucceeded;
     if (abForceBuild || (afPredictionLookAheadTime > 0.0f && arActor.CalculatePredictedPathLocation(afPredictionLookAheadTime, newStart))) {
         BSPathingRequest* pRequest = arspRequest.pObject;
         const unsigned char uiClientData = pRequest->Start.Location.uiClientData;
@@ -154,8 +154,8 @@ bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPoin
         if (GetPathManager()->BuildPath(arspRequest, spMessageQueue, true)) {
             bWaitingForPathResult = true;
             spRequest = arspRequest.pObject;
-            bResult = true;
-            return bResult;
+            bsucceeded = true;
+            return bsucceeded;
         }
     }
     {
@@ -163,9 +163,9 @@ bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPoin
         const unsigned char uiClientData = pRequest->Start.Location.uiClientData;
         pRequest->Start.Location = oldStart;
         pRequest->Start.Location.uiClientData = uiClientData;
-        bResult = arActor.SetPathfindingGoal(arspRequest);
+        bsucceeded = arActor.SetPathfindingGoal(arspRequest);
     }
-    return bResult;
+    return bsucceeded;
 }
 }   // namespace ns_BGSDeferredPathHelper_BuildDeferredPath
 

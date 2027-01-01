@@ -722,29 +722,29 @@ void BSShaderUtil::RenderSceneDeferred(
         plight->TestFrustumCull(aCuller);
         if (plight->usFrustumCull != 0xFF)
         {
-            unsigned int uiPass = (plight->kShape == BSLight::BSL_SHAPE_CONE) ? 0x400 : 0x4;
+            unsigned int uitech = (plight->kShape == BSLight::BSL_SHAPE_CONE) ? 0x400 : 0x4;
             if (plight->bAttenuationOnly)
             {
-                uiPass |= 0x800;
+                uitech |= 0x800;
             }
             else if (plight->bSpecular)
             {
-                uiPass |= 0x200;
+                uitech |= 0x200;
             }
             if (plight->bIgnoreRoughness)
             {
-                uiPass |= 0x4000;
+                uitech |= 0x4000;
             }
             if (plight->bIgnoreRim)
             {
-                uiPass |= 0x8000;
+                uitech |= 0x8000;
             }
             if (plight->spGoboTexture != 0)
             {
-                uiPass |= 0x1000;
+                uitech |= 0x1000;
             }
 
-            BSRenderPass temppass(BSDFLightShader_pInstance, 0, plight->QRenderGeometry(), uiPass, 1, &plight);
+            BSRenderPass temppass(BSDFLightShader_pInstance, 0, plight->QRenderGeometry(), uitech, 1, &plight);
             temppass.ucLODMode = 0;
             temppass.uiPassEnum |= 0x100;
 
@@ -771,9 +771,9 @@ void BSShaderUtil::RenderSceneDeferred(
                 pshape->m_kWorld.m_fScale = plight->spLight->m_kSpec.r;
                 pshape->m_kWorld.m_Rotate = NiMatrix3_IDENTITY;
                 SetAlphaBlendMode(BSGraphics::ALPHA_BLEND_MODE_ONE_ONE);
-                BSShaderProperty::RenderPassArray* pPasses =
+                BSShaderProperty::RenderPassArray* passlist =
                     static_cast<BSShaderProperty*>(pshape->spProperties[1].operator NiProperty*())->GetRenderPasses(pshape, 0xFF, apAccumulator);
-                BSBatchRenderer::RenderPassImmediately(pPasses->pPassList, pPasses->pPassList->uiPassEnum, false);
+                BSBatchRenderer::RenderPassImmediately(passlist->pPassList, passlist->pPassList->uiPassEnum, false);
             }
         }
 
@@ -785,9 +785,9 @@ void BSShaderUtil::RenderSceneDeferred(
         SetAlphaBlendMode(BSGraphics::ALPHA_BLEND_MODE_DISABLED);
     }
 
-    for (unsigned int i = 0; i < apSSN->GetShadowLightCount(); ++i)
+    for (unsigned int uilight = 0; uilight < apSSN->GetShadowLightCount(); ++uilight)
     {
-        BSLight* plight = ShadowSceneNode_GetShadowLight(apSSN, i);
+        BSLight* plight = ShadowSceneNode_GetShadowLight(apSSN, uilight);
         BSShadowLight* pShadowLight = static_cast<BSShadowLight*>(plight);
         if (!(plight->spLight->m_uFlags & 1) && pShadowLight->UpdateCamerasI(apCamera))
         {
@@ -812,45 +812,45 @@ void BSShaderUtil::RenderSceneDeferred(
 
         if (pShadowLight->pShadowMapData[0].iShadowMap != -1)
         {
-        unsigned int uiPass;
+        unsigned int uilighttype;
         BSGeometry* pGeom;
         if (pShadowLight->GetIsDualParabolicLight())
         {
-            uiPass = 0x8;
+            uilighttype = 0x8;
             pGeom = static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->spSphereShape;
         }
         else if (pShadowLight->GetIsParabolicLight())
         {
-            uiPass = 0x10;
+            uilighttype = 0x10;
             pGeom = static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->spSphereShape;
         }
         else
         {
-            uiPass = 0x20;
+            uilighttype = 0x20;
             pGeom = plight->QRenderGeometry();
         }
 
         if (plight->bAttenuationOnly)
         {
-            uiPass |= 0x800;
+            uilighttype |= 0x800;
         }
         else if (plight->bSpecular)
         {
-            uiPass |= 0x200;
+            uilighttype |= 0x200;
         }
         if (plight->bIgnoreRoughness)
         {
-            uiPass |= 0x4000;
+            uilighttype |= 0x4000;
         }
         if (plight->bIgnoreRim)
         {
-            uiPass |= 0x8000;
+            uilighttype |= 0x8000;
         }
         if (plight->spGoboTexture != 0)
         {
-            uiPass |= 0x1000;
+            uilighttype |= 0x1000;
         }
-        uiPass |= BSDFLightShaderCommonFeatures::ConvertFilterSettingToFeature(BSDFLightShader_uiNonOrthoFilter);
+        uilighttype |= BSDFLightShaderCommonFeatures::ConvertFilterSettingToFeature(BSDFLightShader_uiNonOrthoFilter);
 
         SetDepthStencilDepthMode(BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TESTGREATEREQUAL);
         BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 33, BSGraphics::SRTM_NO_CLEAR);
@@ -862,7 +862,7 @@ void BSShaderUtil::RenderSceneDeferred(
         BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
         BSGraphics::gRenderer.Flush();
 
-        BSRenderPass temppass(BSDFLightShader_pInstance, 0, pGeom, uiPass, 1, &plight);
+        BSRenderPass temppass(BSDFLightShader_pInstance, 0, pGeom, uilighttype, 1, &plight);
         temppass.ucLODMode = 0;
         temppass.uiPassEnum |= 0x100;
 
@@ -897,9 +897,9 @@ void BSShaderUtil::RenderSceneDeferred(
                 pGeom->m_kWorld.m_fScale = plight->spLight->m_kSpec.r;
                 pGeom->m_kWorld.m_Rotate = NiMatrix3_IDENTITY;
             }
-            BSShaderProperty::RenderPassArray* pPasses =
+            BSShaderProperty::RenderPassArray* passlist =
                 static_cast<BSShaderProperty*>(pGeom->spProperties[1].operator NiProperty*())->GetRenderPasses(pGeom, 0xFF, apAccumulator);
-            BSBatchRenderer::RenderPassImmediately(pPasses->pPassList, pPasses->pPassList->uiPassEnum, false);
+            BSBatchRenderer::RenderPassImmediately(passlist->pPassList, passlist->pPassList->uiPassEnum, false);
         }
         }
     }

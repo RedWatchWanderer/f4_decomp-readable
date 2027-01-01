@@ -101,38 +101,38 @@ public:
 
 hkbNode* GraphInspectionInactiveHelper(const hkbContext& arContext, hkbNode& arNode, const hkbNodeType& arNodeType, bool abInitiallyInactive)
 {
-    hkbNode* result = 0;
+    hkbNode* pnode = 0;
     int type = arNodeType;
     if (type == 1) {
-        result = static_cast<hkbNodeWithRoot&>(arNode).m_root;
+        pnode = static_cast<hkbNodeWithRoot&>(arNode).m_root;
     } else if (type == 6) {
-        result = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
+        pnode = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
     } else if (type == 8) {
-        result = FindClipInStateMachine(arNode, arContext, abInitiallyInactive, -1);
+        pnode = FindClipInStateMachine(arNode, arContext, abInitiallyInactive, -1);
     } else if (type == 5) {
         if (!abInitiallyInactive) BShkbUtils::CopyVariablesToMembersToNode(arNode, arContext);
         hkbNodeWithList& l = static_cast<hkbNodeWithList&>(arNode);
         int idx = l.m_selected;
         int last = l.m_numItems - 1;
         if (idx > last) idx = last; else if (idx < 0) idx = 0;
-        result = l.m_items[idx];
+        pnode = l.m_items[idx];
     } else if (type == 2) {
-        result = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
-        if (!abInitiallyInactive && result) BShkbUtils::CopyVariablesToMembersToNode(*result, arContext);
+        pnode = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
+        if (!abInitiallyInactive && pnode) BShkbUtils::CopyVariablesToMembersToNode(*pnode, arContext);
     } else if (type == 0x10) {
-        result = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
+        pnode = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
     } else if (type == 0x12) {
-        result = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
+        pnode = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
     } else if (type == 0x14) {
-        result = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
+        pnode = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
     } else if (type == 0x16) {
-        result = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
+        pnode = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
     } else if (arNode.getMaxNumChildren(0) == 1) {
         hkLocalArray<hkbNodeChildInfo> childInfos(1);
         hkbNode::ChildrenInfo childInfo;
         childInfo.m_childInfos = &childInfos;
         arNode.getChildren(0, childInfo);
-        if (childInfo.m_childInfos->getSize() > 0) result = (*childInfo.m_childInfos)[0].m_node;
+        if (childInfo.m_childInfos->getSize() > 0) pnode = (*childInfo.m_childInfos)[0].m_node;
     }
-    return result;
+    return pnode;
 }

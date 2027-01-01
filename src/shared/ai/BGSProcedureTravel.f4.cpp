@@ -932,12 +932,12 @@ public:
 // src: PC_PDB_2019 0x140704470
 void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool abRideHorse)
 {
-    Actor* pActor = arContext.rParams.pActor;
+    Actor* ractor = arContext.rParams.pActor;
     bNewPackage = false;
-    if (!pActor->pCurrentProcess || !AIProcess_GetPackageThatIsRunning_2(pActor->pCurrentProcess) || Actor_IsWaitingOnPath(pActor))
+    if (!ractor->pCurrentProcess || !AIProcess_GetPackageThatIsRunning_2(ractor->pCurrentProcess) || Actor_IsWaitingOnPath(ractor))
         return;
 
-    unsigned int flightState = (pActor->ActorState::uiUnknown08 >> 14) & 7;
+    unsigned int flightState = (ractor->ActorState::uiUnknown08 >> 14) & 7;
     if (flightState != 0 && flightState != 5)
     {
         ProcessNonHighFlight(arContext);
@@ -948,39 +948,39 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
     if (spRequest.pPtr && PathingRequest_GetClassType() == PathingRequestFly_GetClassType())
         spRequest = 0;
 
-    bAtDestination = pDestination->IsRefAt(pActor);
+    bAtDestination = pDestination->IsRefAt(ractor);
     if (bAtDestination)
     {
-        if (Actor_IsPathing(pActor))
-            pActor->StopMoving(1.0f);
+        if (Actor_IsPathing(ractor))
+            ractor->StopMoving(1.0f);
         arContext.SetNodeSucceeded();
         return;
     }
 
-    float fRadius = pDestination->GetRadius();
-    bool bNotPathing = !Actor_IsPathing(pActor);
+    float fradius = pDestination->GetRadius();
+    bool bNotPathing = !Actor_IsPathing(ractor);
     if (BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
         return;
 
     if (!bAtDestination)
     {
-        if (bNotPathing && !pActor->IsImmobile())
+        if (bNotPathing && !ractor->IsImmobile())
         {
             AutoMemContext kContext(static_cast<MEM_CONTEXT>(0x4a), false, 0, 0);
             spRequest = new PathingRequest;
-            pActor->BuildRequest(spRequest, pDestination->UnknownVirtual38(), pDestination->GetParentCell(),
-                pDestination->GetWorldSpace(), fRadius, 0, false);
+            ractor->BuildRequest(spRequest, pDestination->UnknownVirtual38(), pDestination->GetParentCell(),
+                pDestination->GetWorldSpace(), fradius, 0, false);
             PathingRequest* pRequest = spRequest.pPtr;
             bool bSoftRadius = GetUseSoftRadius();
             pRequest->Goal.uiRadiusFlags &= ~3;
             pRequest->Goal.uiRadiusFlags |= bSoftRadius ? 1 : 2;
-            pActor->SetPathfindingGoal(spRequest);
+            ractor->SetPathfindingGoal(spRequest);
         }
     }
     else
     {
         if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading)
-            pActor->SetHeading(pDestination->GetOrientation());
+            ractor->SetHeading(pDestination->GetOrientation());
         arContext.SetNodeSucceeded();
     }
 }

@@ -139,15 +139,15 @@ public:
 void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDITION_PARAM_TYPE aeParamType)
 {
     if (!apOwner || !apFuncData) return;
-    const uint32_t uiCount = GetParamCount(*apFuncData);
-    TESFile* pFile = apOwner->GetFile(-1);
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    const uint32_t iparamcount = GetParamCount(*apFuncData);
+    TESFile* pownerFile = apOwner->GetFile(-1);
+    for (uint32_t i = 0; i < iparamcount; ++i) {
         uint32_t formID;
         if (GetParamIsTESForm(*apFuncData, i)) {
             if (!GetParamDataIsRemapped(*apFuncData, i, aeParamType)) {
                 formID = (uint32_t)(uintptr_t)GetParameter(*apFuncData, i);
                 if (formID) {
-                    TESForm::AddCompileIndex(formID, pFile);
+                    TESForm::AddCompileIndex(formID, pownerFile);
                     SetParameter(*apFuncData, i, TESForm::GetFormByNumericID(formID));
                     if (GetParameter(*apFuncData, i)) {
                         if (scriptParameterDefs[scriptFunctions_2[apFuncData->iFunction].pParameters[i].eParamType].eType == 0xb) {
@@ -165,7 +165,7 @@ void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDIT
             }
         } else if (scriptFunctions_2[apFuncData->iFunction].pParameters[i].eParamType == 0x43) {
             formID = (uint32_t)(uintptr_t)GetParameter(*apFuncData, i);
-            TESForm::AddCompileIndex(formID, pFile);
+            TESForm::AddCompileIndex(formID, pownerFile);
             SetParameter(*apFuncData, i, (void*)(uintptr_t)formID);
         }
     }
@@ -285,28 +285,28 @@ public:
 // src: PC_PDB_2019 0x14072d830
 void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyToFuncData)
 {
-    uint32_t uiCount = GetParamCount(arCopyToFuncData);
-    if (uiCount > 2) uiCount = 2;
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    uint32_t uiparams = GetParamCount(arCopyToFuncData);
+    if (uiparams > 2) uiparams = 2;
+    for (uint32_t i = 0; i < uiparams; ++i) {
         if (GetParamIsString(arCopyToFuncData, i)) {
-            BSFixedString* pString = (BSFixedString*)arCopyToFuncData.pParam[i];
-            if (pString) {
-                pString->BSFixedString_dtor();
-                GetMemoryManager().Deallocate(pString, false);
+            BSFixedString* pstring = (BSFixedString*)arCopyToFuncData.pParam[i];
+            if (pstring) {
+                pstring->BSFixedString_dtor();
+                GetMemoryManager().Deallocate(pstring, false);
             }
             arCopyToFuncData.pParam[i] = 0;
         }
     }
 
     arCopyToFuncData.iFunction = arFuncData.iFunction;
-    uiCount = GetParamCount(arCopyToFuncData);
-    if (uiCount > 2) uiCount = 2;
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    uiparams = GetParamCount(arCopyToFuncData);
+    if (uiparams > 2) uiparams = 2;
+    for (uint32_t i = 0; i < uiparams; ++i) {
         if (GetParamIsString(arFuncData, i)) {
-            const BSFixedString* pString = (const BSFixedString*)arFuncData.pParam[i];
-            if (pString) {
+            const BSFixedString* pstring = (const BSFixedString*)arFuncData.pParam[i];
+            if (pstring) {
                 void* pMemory = GetMemoryManager().Allocate(sizeof(BSFixedString), 0, false);
-                arCopyToFuncData.pParam[i] = pMemory ? ((BSFixedString*)pMemory)->BSFixedString_ctor_2(*pString) : 0;
+                arCopyToFuncData.pParam[i] = pMemory ? ((BSFixedString*)pMemory)->BSFixedString_ctor_2(*pstring) : 0;
             } else {
                 arCopyToFuncData.pParam[i] = 0;
             }

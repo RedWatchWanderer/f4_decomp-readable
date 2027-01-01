@@ -1611,11 +1611,11 @@ template <>
 void CombatBlackboard::Remove<AITimeStamp>(const CombatBlackboardKey<AITimeStamp>& arKey)
 {
     BSAutoWriteLock lock(&Lock);
-    uint32_t uiOffset;
-    if (Map.m_table.GetAt(&arKey, uiOffset)) {
-        if (!(uiOffset & 0xf0000000)) {
-            arKey.Destroy(Stack.GetData(uiOffset));
-            Map.m_table.SetAt(&arKey, uiOffset | 0xf0000000);
+    uint32_t uioffset;
+    if (Map.m_table.GetAt(&arKey, uioffset)) {
+        if (!(uioffset & 0xf0000000)) {
+            arKey.Destroy(Stack.GetData(uioffset));
+            Map.m_table.SetAt(&arKey, uioffset | 0xf0000000);
         }
     }
     lock.Release();

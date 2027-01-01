@@ -201,25 +201,25 @@ void BSBehaviorGraphSwapSingleton::UpdateForManager(const BSAnimationGraphManage
     for (BShkbAnimationGraph* pGraph : graphToUpdateForA) {
         BSSpinLock* pRelinkLock = nullptr;
         if (pGraph && pGraph->pSwapData) {
-            BShkbAnimationGraphSwapData* pSwapData = pGraph->pSwapData;
+            BShkbAnimationGraphSwapData* pswapData = pGraph->pSwapData;
             {
-                BSAutoLock<BSSpinLock> kLock(*pSwapData->pInstanceDataLock);
+                BSAutoLock<BSSpinLock> kLock(*pswapData->pInstanceDataLock);
                 bool bChanged = false;
-                for (unsigned int i = 0; i < pSwapData->SubBehaviorA.size; ++i) {
-                    if (static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].IsInUse() && static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].bWaitingForRemove) {
-                        bChanged = TryRemoveBehaviorGraphSwap(*pGraph, *pSwapData, i) != 0 || bChanged;
-                    } else if (static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].IsInUse() && !static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i].pSharedData) {
-                        bChanged = RetrieveAndSetupSharedData(*pGraph, i + 1, static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[i], pSwapData->spSwapStateMachineClone.val(),
-                                                              pSwapData->spLocalBehavior.val(), static_cast<IO_TASK_PRIORITY>(7)) ||
+                for (unsigned int i = 0; i < pswapData->SubBehaviorA.size; ++i) {
+                    if (static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[i].IsInUse() && static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[i].bWaitingForRemove) {
+                        bChanged = TryRemoveBehaviorGraphSwap(*pGraph, *pswapData, i) != 0 || bChanged;
+                    } else if (static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[i].IsInUse() && !static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[i].pSharedData) {
+                        bChanged = RetrieveAndSetupSharedData(*pGraph, i + 1, static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[i], pswapData->spSwapStateMachineClone.val(),
+                                                              pswapData->spLocalBehavior.val(), static_cast<IO_TASK_PRIORITY>(7)) ||
                                    bChanged;
                     }
                 }
-                if (bChanged && pSwapData->spLocalBehavior.val())
-                    pRelinkLock = pSwapData->pInstanceDataLock;
+                if (bChanged && pswapData->spLocalBehavior.val())
+                    pRelinkLock = pswapData->pInstanceDataLock;
             }
             if (pRelinkLock) {
                 BSAutoLock<BSSpinLock> kRelinkLock(pRelinkLock);
-                RelinkGlobalTransitions(*pGraph, *pSwapData, pSwapData->spSwapStateMachineClone);
+                RelinkGlobalTransitions(*pGraph, *pswapData, pswapData->spSwapStateMachineClone);
             }
         }
     }

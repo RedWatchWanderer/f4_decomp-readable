@@ -132,14 +132,14 @@ extern ViewCasterData* ViewCasterBase_GetViewCasterDataRef(ViewCasterBase* self)
 // src: PC_PDB_2019 0x1409de020
 void LocalFn(ViewCasterBase* self, GrabObjectData* arOutData) {
     ScopedReadLock guard(&self->ViewCasterLock);
-    ViewCasterData* p = ViewCasterBase_GetViewCasterDataRef(self);
+    ViewCasterData* rdata = ViewCasterBase_GetViewCasterDataRef(self);
     const NiPoint3& src = self->PickContactPoint_hasValue ? self->pt50 : NiPoint3_ZERO;
     arOutData->PickContactPoint.x = src.x;
     arOutData->PickContactPoint.y = src.y;
     arOutData->PickContactPoint.z = src.z;
-    arOutData->hActivatePickRef = p->hActivatePickRef;
-    arOutData->pAVObject = p->pAVObject;
-    arOutData->pShapeCastAVObject = p->pShapeCastAVObject;
+    arOutData->hActivatePickRef = rdata->hActivatePickRef;
+    arOutData->pAVObject = rdata->pAVObject;
+    arOutData->pShapeCastAVObject = rdata->pShapeCastAVObject;
 }
 }   // namespace ns_ViewCasterBase_GetGrabObjectData
 

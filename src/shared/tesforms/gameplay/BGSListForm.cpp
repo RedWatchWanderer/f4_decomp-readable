@@ -455,13 +455,13 @@ public:
 
 bool BGSListForm::ContainsOnlyType(uint32_t aeType) const
 {
-    bool result = !ArrayOfForms.empty();
+    bool bretval = !ArrayOfForms.empty();
     for (TESForm* form : ArrayOfForms) {
-        result = form->formType == aeType;
-        if (!result)
+        bretval = form->formType == aeType;
+        if (!bretval)
             break;
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_BGSListForm_ContainsOnlyType
 
@@ -863,20 +863,20 @@ struct BGSListForm {
 
 TESForm* BGSListForm::FindItemAtIndex(uint32_t auiIndex)
 {
-    TESForm* form = 0;
-    uint32_t count = 0;
+    TESForm* pform = 0;
+    uint32_t uitempFormASize = 0;
     if (pScriptAddedTempFormA) {
-        count = pScriptAddedTempFormA->size();
-        if (auiIndex < count) {
-            form = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[auiIndex]);
-            if (form)
-                return form;
+        uitempFormASize = pScriptAddedTempFormA->size();
+        if (auiIndex < uitempFormASize) {
+            pform = TESForm_GetFormByNumericID((*pScriptAddedTempFormA)[auiIndex]);
+            if (pform)
+                return pform;
         }
     }
-    auiIndex -= count;
+    auiIndex -= uitempFormASize;
     if (auiIndex < ArrayOfForms.size())
-        form = ArrayOfForms[auiIndex];
-    return form;
+        pform = ArrayOfForms[auiIndex];
+    return pform;
 }
 }   // namespace ns_BGSListForm_FindItemAtIndex
 

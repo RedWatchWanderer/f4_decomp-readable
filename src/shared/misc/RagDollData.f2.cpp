@@ -192,7 +192,7 @@ struct WorldLock {
 // src: PC_PDB_2019 0x1401e3550
 bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
   unsigned ibone = 0;
-  bool bUpdated = true;
+  bool bsuccess = true;
   if (apRef && Get3DOf(apRef) && iBoneCount) {
     NiAVObject *pav = Get3DOf(apRef);
     NiNode *pnode = pav ? AsNode(pav) : 0;
@@ -201,7 +201,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
     WorldLock lock(world);
     if (apRef->AsActor())
       RagDollData_UpdateBip01NodeFromRagdollData(this, apRef);
-    bUpdated = RagDollData_UpdateNodeFromRagDollData(this, pnode, ibone);
+    bsuccess = RagDollData_UpdateNodeFromRagDollData(this, pnode, ibone);
     NiMatrix3 rot;
     TESObjectREFR_GetOrientation(apRef, rot);
     if (pav) {
@@ -214,7 +214,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
         NiAVObject_Update(pav, UpdateData);
       }
     }
-    if (!bUpdated)
+    if (!bsuccess)
       bhkWorld_SetMotion((NiAVObject *)pnode, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
     if (apRef->animationHolder.HasAnimationGraphManager()) {
       RagdollFlag syncTransfFunc = {false};
@@ -243,7 +243,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
       }
     }
   }
-  return ibone == iBoneCount && bUpdated;
+  return ibone == iBoneCount && bsuccess;
 }
 }   // namespace ns_RagDollData_UpdateReferenceFromData
 

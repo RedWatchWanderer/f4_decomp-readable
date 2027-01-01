@@ -148,8 +148,8 @@ void JobListManager_SetLoading(bool abTF)
     }
 
     MenuManager* menus = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-    bool held = menus->messageLock.owningThread == GetCurrentThreadId();
-    if (held) {
+    bool brelock = menus->messageLock.owningThread == GetCurrentThreadId();
+    if (brelock) {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->messageLock.Unlock();
     }
     JobListState* jobs = BSTSingletonSDMBase_pinstanceS_JobListManager;
@@ -157,7 +157,7 @@ void JobListManager_SetLoading(bool abTF)
         jobs->state = 0;
         WaitForSingleObjectEx(jobs->idleEvent, 0xffffffff, 0);
     }
-    if (held) {
+    if (brelock) {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->messageLock.Lock();
     }
 }
@@ -1400,7 +1400,7 @@ extern uint64_t pPlayer_2;
 
 bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
-    bool result;
+    bool bplayerCloth;
     if (!(apTransformSet == 0)) {
         const uint32_t value121 = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
         if (!(value121 == 0xffffffffu)) {
@@ -1408,14 +1408,14 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
             const uint64_t value351 = pPlayer_2;
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value231 + (static_cast<uint64_t>(value121) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);
-            result = value351 == callResult461;
+            bplayerCloth = value351 == callResult461;
         } else {
-            result = static_cast<bool>(0);
+            bplayerCloth = static_cast<bool>(0);
         }
     } else {
-        result = static_cast<bool>(0);
+        bplayerCloth = static_cast<bool>(0);
     }
-    return result;
+    return bplayerCloth;
 }
 }   // namespace ns_JobListManager_PlayerClothFilter
 
@@ -1540,9 +1540,9 @@ void BuildClothJobs(BSJobs::JobList* apJobList) {
     ThreadAllocContext allocContext;
     allocContext.Enter(0x3a);
 
-    TESObjectCELL* pCell = pPlayer_2->pParentCell;
-    if (pCell) {
-        bhkWorld* pworld = pCell->GetHavokWorld();
+    TESObjectCELL* pcell = pPlayer_2->pParentCell;
+    if (pcell) {
+        bhkWorld* pworld = pcell->GetHavokWorld();
         if (pworld) {
             Sky* pSky = Sky::GetInstance();
             if (pSky) {
@@ -1761,11 +1761,11 @@ void BSResource_EntryBucketQueue_Process_lambda_8478b32b(BSResource_EntryBucketQ
     } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1774,20 +1774,20 @@ void BSResource_EntryBucketQueue_Process_lambda_8478b32b(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        BSResource_Entry* first = slot->pHead;
+        BSResource_Entry* first = bucket->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->pHead = first->pNext;
+            bucket->pHead = first->pNext;
             first->pNext = 0;
             found = true;
-            if (!slot->pHead)
-                slot->ppTail = &slot->pHead;
+            if (!bucket->pHead)
+                bucket->ppTail = &bucket->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->Lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(aFunctor->__this, node, index);
@@ -2256,9 +2256,9 @@ uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add(KeywordPoin
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(amValue);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add
 
@@ -2272,15 +2272,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140cbfce0  bscore/BSTArray.inl:731

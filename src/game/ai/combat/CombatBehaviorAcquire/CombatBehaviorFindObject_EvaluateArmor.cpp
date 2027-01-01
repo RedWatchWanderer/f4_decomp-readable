@@ -597,8 +597,8 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
 
         if (afDistanceSquared <= fRange * fRange)
         {
-            InteractionUtils::MarkerNode* pEntry = markerArray.QBuffer()->EntryPoints.QBuffer();
-            const CombatAcquireObject armorObject = MakeArmorObject(*apArmorRef, *pEntry);
+            InteractionUtils::MarkerNode* entryPoint = markerArray.QBuffer()->EntryPoints.QBuffer();
+            const CombatAcquireObject armorObject = MakeArmorObject(*apArmorRef, *entryPoint);
             BSTArray_Add_CombatBehaviorFindObject(&ObjectArray, armorObject, batteryItem, fScore);
         }
     }

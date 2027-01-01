@@ -97,15 +97,15 @@ namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x1406649f0
 float CalculateItemValue(float value, float valueModifier) {
     float minimum;
-    float spread;
+    float fhealthRange;
     if (ExtraHealth_HealthPrefixData && ExtraHealth_HealthPrefixData_5_pHealthGS) {
         minimum = ExtraHealth_HealthPrefixData->uValue.f;
-        spread = ExtraHealth_HealthPrefixData_5_pHealthGS->uValue.f - minimum;
+        fhealthRange = ExtraHealth_HealthPrefixData_5_pHealthGS->uValue.f - minimum;
     } else {
         minimum = 1.0f;
-        spread = 0.0f;
+        fhealthRange = 0.0f;
     }
-    const float fhealthMax = spread + minimum;
+    const float fhealthMax = fhealthRange + minimum;
 
     NiPointer<Actor> resolved;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(nsCalculateItemValue_hBarterRef, resolved);

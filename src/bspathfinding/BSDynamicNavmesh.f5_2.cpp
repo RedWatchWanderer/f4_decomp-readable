@@ -273,21 +273,21 @@ namespace
             fCellY -= real_3f800000;
 
             unsigned short usTriangleCount = static_cast<unsigned short>(spNavmesh->GetTriangleCount());
-            for (unsigned short usTriangleIndex = 0; usTriangleIndex < usTriangleCount; ++usTriangleIndex)
+            for (unsigned short triIndex = 0; triIndex < usTriangleCount; ++triIndex)
             {
-                BSNavmeshTriangle* pTriangle = &spNavmesh->Triangles[usTriangleIndex];
+                BSNavmeshTriangle* pTriangle = &spNavmesh->Triangles[triIndex];
                 if (!pTriangle || pTriangle->GetFlag(5))
                     continue;
 
-                for (unsigned int uiVertexIndex = 0; uiVertexIndex < 3; ++uiVertexIndex)
+                for (unsigned int vertNumber = 0; vertNumber < 3; ++vertNumber)
                 {
-                    BSNavmeshVertex* pVertex = &spNavmesh->Vertices[pTriangle->Vertices[uiVertexIndex]];
-                    if (pVertex &&
-                        (pVertex->Location.x > fMaxX || pVertex->Location.x < fCellX ||
-                         pVertex->Location.y > fMaxY || pVertex->Location.y < fCellY ||
-                         pVertex->Location.z > FLT_MAX || pVertex->Location.z < -FLT_MAX))
+                    BSNavmeshVertex* pvert = &spNavmesh->Vertices[pTriangle->Vertices[vertNumber]];
+                    if (pvert &&
+                        (pvert->Location.x > fMaxX || pvert->Location.x < fCellX ||
+                         pvert->Location.y > fMaxY || pvert->Location.y < fCellY ||
+                         pvert->Location.z > FLT_MAX || pvert->Location.z < -FLT_MAX))
                     {
-                        DisableTriangle(spNavmesh, usTriangleIndex);
+                        DisableTriangle(spNavmesh, triIndex);
                         break;
                     }
                 }

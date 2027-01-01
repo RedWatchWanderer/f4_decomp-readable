@@ -363,17 +363,17 @@ public:
 // src: PC_PDB_2019 0x1408bfe00
 bool CombatPositionMap::CheckLOF(Actor *apActor,
                                      const NiPoint3 &arLocation) const {
-  bool available = true;
+  bool bresult = true;
   CombatPosition position;
   float actorRadius = Actor_GetRadius(apActor);
   position.Location = arLocation;
   position.fRadius = actorRadius + fCombatPositionRadiusBuffer.Float();
   CombatMathUtilities::Capsule actorCapsule, actorLOF;
   CombatMathUtilities::CreateCapsule(apActor, arLocation, actorCapsule, 0.0f);
-  bool hasLOF = CreateLOF(apActor, arLocation, actorLOF);
+  bool bhasLOF = CreateLOF(apActor, arLocation, actorLOF);
   BSAutoReadLock guard(Lock);
   PositionIterator it = Map.begin();
-  while (available && it != Map.end()) {
+  while (bresult && it != Map.end()) {
     CombatPositionMap_Key positionKey;
     CombatPosition reservedPosition;
     it.Get(positionKey, reservedPosition);
@@ -391,22 +391,22 @@ bool CombatPositionMap::CheckLOF(Actor *apActor,
       overlap.distanceSquared = dx * dx + dy * dy + dz * dz;
       overlap.combinedRadius = reservedPosition.fRadius + position.fRadius;
       if (!(overlap.distanceSquared >= overlap.combinedRadius * overlap.combinedRadius))
-        available = false;
+        bresult = false;
       else {
         CombatMathUtilities::Capsule reservedActorCapsule;
         CombatMathUtilities::CreateCapsule(other, reservedPosition.Location, reservedActorCapsule, 0.0f);
-        if (hasLOF && CombatMathUtilities_CheckIntersection_Capsule(actorLOF, reservedActorCapsule))
-          available = false;
+        if (bhasLOF && CombatMathUtilities_CheckIntersection_Capsule(actorLOF, reservedActorCapsule))
+          bresult = false;
         else {
           CombatMathUtilities::Capsule reservedActorLOF;
           if (CreateLOF(other, reservedPosition.Location, reservedActorLOF) &&
               CombatMathUtilities_CheckIntersection_Capsule(reservedActorLOF, actorCapsule))
-            available = false;
+            bresult = false;
         }
       }
     }
   }
-  return available;
+  return bresult;
 }
 }   // namespace ns_CombatPositionMap_CheckLOF
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -513,7 +513,7 @@ public:
 bool CombatPositionMap::HasReservedPosition(Actor* apActor, POSITION aePosition) const
 {
     bool bResult = false;
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
     BSPointerHandle<Actor> hactor = apActor->GetActorHandle();
     if (aePosition < POSITION_COUNT) {
         bResult = Map.Find(Key(hactor, aePosition)) != 0;
@@ -778,7 +778,7 @@ public:
 // src: PC_PDB_2019 0x1408c08d0
 void CombatPositionMap::UnreservePosition(BSPointerHandle<Actor> ahActor, POSITION aePosition)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
     if (aePosition < POSITION_COUNT) {
         Map.Remove(Key(ahActor, aePosition));
     } else {
@@ -1700,16 +1700,16 @@ bool Table::SetAt(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* ent
     bool result = false;
     if (entries)
     {
-        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entry = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)auiHashValue) << 5));
-        if (!entry->pNext)
+        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* phead = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)auiHashValue) << 5));
+        if (!phead->pNext)
         {
-            new (entry) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, sentinel);
+            new (phead) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, sentinel);
             --freeCount;
             result = true;
         }
         else
         {
-            BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* cur = entry;
+            BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* cur = phead;
             do
             {
                 if (cur->key.First == aKey.First && cur->key.Second == aKey.Second)
@@ -1727,22 +1727,22 @@ bool Table::SetAt(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* ent
                 if (freeEntry)
                 {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, *(uint64_t*)&entry->key, 0);
-                    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* home = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)existingHash) << 5));
-                    if (entry == home)
+                    BSCRC32_GenerateCRC_uint64(&existingHash, *(uint64_t*)&phead->key, 0);
+                    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pcoll = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)existingHash) << 5));
+                    if (phead == pcoll)
                     {
-                        new (freeEntry) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     }
                     else
                     {
-                        while (home->pNext != entry)
+                        while (pcoll->pNext != phead)
                         {
-                            home = home->pNext;
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition), entry, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition), phead, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, sentinel);
                     }
                     result = true;
                 }

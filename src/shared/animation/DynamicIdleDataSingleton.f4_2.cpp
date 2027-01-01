@@ -135,13 +135,13 @@ bool DynamicIdleDataSingletonHelper::GetFilePath(const char *apDirectory, TESObj
                                                  BSStaticStringT<260> &arOutPath) const {
   BSAutoReadLock lock((BSReadWriteLock *)DataLock);
   BSResource::ID sdir(apDirectory);
-  bool result = false;
-  FileArray *pFiles = 0;
-  if (DirectoryToFileLookup.get(sdir.uiDir, pFiles) && pFiles && pFiles->size) {
-    BSScrapArray<BSFixedString> randomAnimA(pFiles->size);
-    BSTArray_ForEach_DynamicIdleDataSingletonHelper(pFiles, CollectNames(randomAnimA));
-    result = DynamicIdleDataSingleton_GetRandomFileName(arActor, randomAnimA, arOutPath);
+  bool breturnVal = false;
+  FileArray *pfileA = 0;
+  if (DirectoryToFileLookup.get(sdir.uiDir, pfileA) && pfileA && pfileA->size) {
+    BSScrapArray<BSFixedString> randomAnimA(pfileA->size);
+    BSTArray_ForEach_DynamicIdleDataSingletonHelper(pfileA, CollectNames(randomAnimA));
+    breturnVal = DynamicIdleDataSingleton_GetRandomFileName(arActor, randomAnimA, arOutPath);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&arOutPath, ".hkx");
   }
-  return result;
+  return breturnVal;
 }

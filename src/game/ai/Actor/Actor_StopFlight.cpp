@@ -206,16 +206,16 @@ void StopFlight(Actor *actor, bool abImmediate) {
   BSTSmartPointer<BSPathingRequest> sprequest;
   Actor_GetCurrentActorMover(actor)->GetCurrentRequest(sprequest);
   if (sprequest && sprequest->GetType() == PathingRequestFlyLand_GetClassType()) {
-    PathingRequestFlyLand *landing =
+    PathingRequestFlyLand *pflyRequest =
         static_cast<PathingRequestFlyLand *>(sprequest.pObject);
-    if (landing->pLandAction)
-      actionData.AnimEvent = landing->pLandAction->AnimEventName;
+    if (pflyRequest->pLandAction)
+      actionData.AnimEvent = pflyRequest->pLandAction->AnimEventName;
     PathingRequestFlyLand *current =
         static_cast<PathingRequestFlyLand *>(sprequest.pObject);
     float heading = (current->Goal.Location.uiClientData & 12) == 4
                         ? current->Goal.Heading()
                         : self.data.Angle.z;
-    Actor_SetupGraphTweener(actor, landing->TargetLocation, NiPoint3(0, 0, heading));
+    Actor_SetupGraphTweener(actor, pflyRequest->TargetLocation, NiPoint3(0, 0, heading));
     AIProcess *pprocess = self.pCurrentProcess;
     if (pprocess) {
       const ObjectHandle *ref = AIProcess_GetCurrentFurniture(pprocess, &handle);
@@ -224,9 +224,9 @@ void StopFlight(Actor *actor, bool abImmediate) {
       TESObjectREFR *furniture = spfurniture.m_pObject;
       if (furniture) {
         AIProcess_SetupAnimationForSitSleep(pprocess, self, furniture);
-        if ((landing->Goal.Location.uiClientData & 12) == 4) {
-          TESObjectREFR_SetAngleOnReference(actor, NiPoint3(0, 0, landing->Goal.Heading()));
-          TESObjectREFR_SetLocationOnReference(actor, landing->Goal.Location.Location);
+        if ((pflyRequest->Goal.Location.uiClientData & 12) == 4) {
+          TESObjectREFR_SetAngleOnReference(actor, NiPoint3(0, 0, pflyRequest->Goal.Heading()));
+          TESObjectREFR_SetLocationOnReference(actor, pflyRequest->Goal.Location.Location);
         }
       }
     }

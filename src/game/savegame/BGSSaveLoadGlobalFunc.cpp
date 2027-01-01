@@ -27,20 +27,20 @@ extern "C" Cls* ListChildren(Cls* self, void* arg)
 {
     self->pString = nullptr;
     self->size = 0;
-    Src* src = reinterpret_cast<Src*>(
+    Src* proot = reinterpret_cast<Src*>(
         reinterpret_cast<NiAVObject*>(arg)->IsNode());
-    if (src != nullptr && 0 < src->count) {
+    if (proot != nullptr && 0 < proot->count) {
         uint32_t i = 0;
         do {
-            void* item = src->items[i];
-            if (item != nullptr) {
+            void* pchild = proot->items[i];
+            if (pchild != nullptr) {
                 BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, "- ");
-                const char* s = BSFixedString_QString(reinterpret_cast<uint8_t*>(item) + 0x10);
+                const char* s = BSFixedString_QString(reinterpret_cast<uint8_t*>(pchild) + 0x10);
                 BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, s);
                 BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(self, "\n");
             }
             ++i;
-        } while (i < src->count);
+        } while (i < proot->count);
     }
     return self;
 }

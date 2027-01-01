@@ -215,15 +215,15 @@ void HandleAddInventoryItem(Actor &arWearer, TESBoundObject *apObj,
         ObjectHandle removed;
         arWearer.methods->RemoveItem(&arWearer, &removed, data);
       }
-      float health = aspExtra.pPtr ? ExtraDataList_GetHealthPerc(aspExtra.pPtr) : -1.0f;
+      float fbatteryHealth = aspExtra.pPtr ? ExtraDataList_GetHealthPerc(aspExtra.pPtr) : -1.0f;
       float fullCharge = PowerArmor_fNewBatteryCapacity_uValue_str;
       const ActorValueInfo &newBattery = *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY;
       arWearer.valueOwner.SetActorValue(newBattery, fullCharge);
       Actor_DeleteModifiers(&arWearer, *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY);
-      if (health >= 0.0f) {
+      if (fbatteryHealth >= 0.0f) {
         float charge = PowerArmor_fNewBatteryCapacity_uValue_str;
         const ActorValueInfo &battery = *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY;
-        arWearer.valueOwner.ModActorValue(2, battery, charge * health - charge);
+        arWearer.valueOwner.ModActorValue(2, battery, charge * fbatteryHealth - charge);
       }
       PowerArmor_AddRemoveBatteryMod(arWearer, true);
     }

@@ -279,14 +279,14 @@ void BSLagBoneController::Update(NiUpdateData& arUpdateData)
     float fDelta = fTime - fLastTime;
     if (fDelta > 0.0f)
     {
-        NiAVObject* pTarget = m_pkTarget;
-        if (pTarget && pTarget->m_pkParent)
+        NiAVObject* pav = m_pkTarget;
+        if (pav && pav->m_pkParent)
         {
-            NiTransform parentWorldT = pTarget->m_pkParent->m_kWorld;
-            NiTransform targetWorldT = pTarget->m_kWorld;
+            NiTransform parentWorldT = pav->m_pkParent->m_kWorld;
+            NiTransform targetWorldT = pav->m_kWorld;
             NiPoint3 kDiff;
             {
-                NiTransform local = pTarget->m_kLocal;
+                NiTransform local = pav->m_kLocal;
                 local.m_Translate = LocalPosition;
                 NiTransform destTargetWorldT = parentWorldT * local;
                 kDiff = destTargetWorldT.m_Translate - targetWorldT.m_Translate;
@@ -296,22 +296,22 @@ void BSLagBoneController::Update(NiUpdateData& arUpdateData)
                 bool bdoLin = fLinVelocity > 0.0f;
                 if (bdoLin)
                 {
-                    float fStep = fLinVelocity * fDelta;
-                    float fSqrDist = kDiff * kDiff;
-                    if (fStep * fStep <= fSqrDist)
+                    float fvel = fLinVelocity * fDelta;
+                    float fsqrLen = kDiff * kDiff;
+                    if (fvel * fvel <= fsqrLen)
                     {
                         float fMax = fMaxDistance;
-                        if (fSqrDist > fMax * fMax)
+                        if (fsqrLen > fMax * fMax)
                         {
-                            float fDist = sqrtf(fSqrDist);
+                            float fDist = sqrtf(fsqrLen);
                             float fOver = fDist - fMax;
                             float fInv = 1.0f / fDist;
                             NiPoint3 kExcess = kDiff * fInv * fOver;
-                            kDiff = kExcess + (kDiff - kExcess) * fStep;
+                            kDiff = kExcess + (kDiff - kExcess) * fvel;
                         }
                         else
                         {
-                            kDiff *= fStep;
+                            kDiff *= fvel;
                         }
                     }
                     targetWorldT.m_Translate += kDiff;
@@ -320,22 +320,22 @@ void BSLagBoneController::Update(NiUpdateData& arUpdateData)
                 parentWorldT.Invert(parentInvT);
                 NiTransform targetLocalT = parentInvT * targetWorldT;
                 if (bdoLin)
-                    pTarget->m_kLocal.m_Translate = targetLocalT.m_Translate;
+                    pav->m_kLocal.m_Translate = targetLocalT.m_Translate;
                 if (fRotVelocity > 0.0f)
                 {
                     NiQuaternion localRot;
                     localRot.FromRotation(targetLocalT.m_Rotate);
                     localRot.Normalize();
-                    float t = fDelta * fRotVelocity;
-                    if (t > 1.0f)
-                        t = 1.0f;
-                    else if (t < 0.0f)
-                        t = 0.0f;
+                    float fperc = fDelta * fRotVelocity;
+                    if (fperc > 1.0f)
+                        fperc = 1.0f;
+                    else if (fperc < 0.0f)
+                        fperc = 0.0f;
                     NiQuaternion finalRot;
-                    finalRot.Slerp(t, localRot, LocalRotation);
+                    finalRot.Slerp(fperc, localRot, LocalRotation);
                     NiMatrix3 mat;
                     finalRot.ToRotation(mat);
-                    pTarget->m_kLocal.m_Rotate = mat;
+                    pav->m_kLocal.m_Rotate = mat;
                 }
             }
         }

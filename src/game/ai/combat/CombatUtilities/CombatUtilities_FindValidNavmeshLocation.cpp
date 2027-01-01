@@ -405,7 +405,7 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
 
     float fExpandedRadiusSquared = afRadius * 2.0f;
     fExpandedRadiusSquared *= fExpandedRadiusSquared;
-    float fRadiusSquared = afRadius * afRadius;
+    float fradiusSquared = afRadius * afRadius;
 
     BSScrapArray<BSFastNavmeshEdgeHandle> edgeArray(32);
     BSScrapArray<BSTTuple<BSFastNavmeshEdgeHandle, float> > expandedEdgeArray(32);
@@ -424,22 +424,22 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
             {
                 BSNavmeshEdgeVertices edgeVertices = pEdges[i].pNavmesh->GetEdgeVertices(pEdges[i].usTriangle, iEdge);
                 CombatMathUtilities::LineSegment edgeSegment(*edgeVertices.pVertex0, *edgeVertices.pVertex1);
-                float fDistanceSquared = CombatMathUtilities::CalculateXYDistanceSquared(edgeSegment, location.Location);
-                if (fDistanceSquared < fRadiusSquared)
+                float fedgeDistanceSquared = CombatMathUtilities::CalculateXYDistanceSquared(edgeSegment, location.Location);
+                if (fedgeDistanceSquared < fradiusSquared)
                 {
                     BSFastNavmeshEdgeHandle matchingEdge;
                     if (!GetMatchingEdge(BSFastNavmeshEdgeHandle(edge, iEdge), aucTraversalFlags, matchingEdge))
                     {
-                        edgeDistanceArray.Add(edgeSegment, fDistanceSquared);
+                        edgeDistanceArray.Add(edgeSegment, fedgeDistanceSquared);
                     }
                     else
                     {
                         AddUnique(edgeArray, matchingEdge, FindEdgeFunctor());
                     }
                 }
-                else if (fDistanceSquared < fExpandedRadiusSquared)
+                else if (fedgeDistanceSquared < fExpandedRadiusSquared)
                 {
-                    expandedEdgeArray.Add(BSFastNavmeshEdgeHandle(edge, iEdge), fDistanceSquared);
+                    expandedEdgeArray.Add(BSFastNavmeshEdgeHandle(edge, iEdge), fedgeDistanceSquared);
                 }
             }
         }
@@ -479,8 +479,8 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
             {
                 BSNavmeshEdgeVertices edgeVertices = pEdges[i].pNavmesh->GetEdgeVertices(pEdges[i].usTriangle, iEdge);
                 CombatMathUtilities::LineSegment edgeSegment(*edgeVertices.pVertex0, *edgeVertices.pVertex1);
-                float fDistanceSquared = CombatMathUtilities::CalculateXYDistanceSquared(edgeSegment, location.Location);
-                if (fDistanceSquared < fExpandedRadiusSquared)
+                float fedgeDistanceSquared = CombatMathUtilities::CalculateXYDistanceSquared(edgeSegment, location.Location);
+                if (fedgeDistanceSquared < fExpandedRadiusSquared)
                 {
                     BSFastNavmeshEdgeHandle matchingEdge;
                     if (GetMatchingEdge(BSFastNavmeshEdgeHandle(edge, iEdge), aucTraversalFlags, matchingEdge))
@@ -489,7 +489,7 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
                     }
                     else
                     {
-                        BSTTuple<CombatMathUtilities::LineSegment, float> edgeDistance(edgeSegment, fDistanceSquared);
+                        BSTTuple<CombatMathUtilities::LineSegment, float> edgeDistance(edgeSegment, fedgeDistanceSquared);
                         edgeDistanceArray.Add(edgeDistance);
                     }
                 }
@@ -497,11 +497,11 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
         }
     }
 
-    float fPreviousAngle = -FLT_MAX;
-    float fAngleLimit = DEG_180_CombatUtilities;
-    bool bResult = true;
+    float foffsetAngleCenter = -FLT_MAX;
+    float foffsetAngleWidth = DEG_180_CombatUtilities;
+    bool bresult = true;
     NiPoint3 currentLocation = arLocation.Location;
-    while (bResult && edgeDistanceArray.size != 0)
+    while (bresult && edgeDistanceArray.size != 0)
     {
         unsigned int uiClosest = 0;
         float fClosestDistanceSquared = FLT_MAX;
@@ -523,9 +523,9 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
         edgeVector = !IsZeroXY(edgeVector) ? NiPoint3(edgeVector.x / edgeVector.XYLength(), edgeVector.y / edgeVector.XYLength(), 0.0f / edgeVector.XYLength()) : closestSegment.Vector.UnitCross(-NiPoint3::UNIT_Z);
         float fAngle = edgeVector.GetZAngleFromVector();
 
-        float fOffsetAngle = (fPreviousAngle >= 0.0f) ? GetAngleDelta(fPreviousAngle, fAngle) : 0.0f;
+        float fOffsetAngle = (foffsetAngleCenter >= 0.0f) ? GetAngleDelta(foffsetAngleCenter, fAngle) : 0.0f;
 
-        float fHalfAngleLimit = fAngleLimit * 0.5f;
+        float fHalfAngleLimit = foffsetAngleWidth * 0.5f;
         if (fabsf(fOffsetAngle) <= fHalfAngleLimit)
         {
             currentLocation += edgeVector * fOffsetDistance;
@@ -534,7 +534,7 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
         {
             float fintersection = 0.0f;
             float fignore = 0.0f;
-            float fTargetAngle = (fOffsetAngle > 0.0f) ? fHalfAngleLimit + fPreviousAngle : fPreviousAngle - fHalfAngleLimit;
+            float fTargetAngle = (fOffsetAngle > 0.0f) ? fHalfAngleLimit + foffsetAngleCenter : foffsetAngleCenter - fHalfAngleLimit;
             CombatMathUtilities::LineSegment offsetAngleSegment(currentLocation, currentLocation + NiPoint3(sinf(fTargetAngle), cosf(fTargetAngle), 0.0f) * (fCombatPathingFindValidNavmeshLocationBuffer.Float() + afRadius));
             CombatMathUtilities::LineSegment offsetEdgeSegment;
             offsetEdgeSegment.Start = closestSegment.Start + ((fClosestPosition > 0.0f && fClosestPosition < 1.0f) ? edgeVector : closestSegment.Vector.UnitCross(-NiPoint3::UNIT_Z)) * (fCombatPathingFindValidNavmeshLocationOffset.Float() + afRadius);
@@ -551,7 +551,7 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
             }
             if (bIntersects)
             {
-                fAngle = fPreviousAngle;
+                fAngle = foffsetAngleCenter;
                 // Q14: the intersection built from the start and the step in separate statements
                 NiPoint3 startLocation = offsetAngleSegment.Start;
                 NiPoint3 step = offsetAngleSegment.Vector * fintersection;
@@ -562,15 +562,15 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
                 // the way moved so far, as a segment, for its squared length
                 CombatMathUtilities::LineSegment offsetSegment(arLocation.Location, currentLocation);
                 float fMaxDistance = fCombatPathingFindValidNavmeshLocationBuffer.Float() + afRadius;
-                bResult = offsetSegment.fSquaredLength <= fMaxDistance * fMaxDistance;
+                bresult = offsetSegment.fSquaredLength <= fMaxDistance * fMaxDistance;
             }
             else
             {
-                bResult = false;
+                bresult = false;
             }
         }
         edgeDistanceArray.RemoveFast(uiClosest, 1);
-        if (bResult && edgeDistanceArray.size != 0)
+        if (bresult && edgeDistanceArray.size != 0)
         {
             float fNearestDistanceSquared = FLT_MAX;
             for (BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float> > it = edgeDistanceArray.begin(), itEnd = edgeDistanceArray.end(); it != itEnd; ++it)
@@ -580,23 +580,23 @@ bool CombatUtilities::FindValidNavmeshLocation(BSPathingLocation& arLocation, fl
                 fNearestDistanceSquared = (fNearestDistanceSquared < fDistanceSquared) ? fNearestDistanceSquared : fDistanceSquared;
             }
 
-            if (fNearestDistanceSquared >= fRadiusSquared)
+            if (fNearestDistanceSquared >= fradiusSquared)
             {
                 edgeDistanceArray.Clear(true);
             }
-            else if (fPreviousAngle != fAngle)
+            else if (foffsetAngleCenter != fAngle)
             {
-                fAngleLimit = (fPreviousAngle >= 0.0f) ? fAngleLimit - fabsf(fOffsetAngle) - 0.0001f : DEG_180_CombatUtilities;
-                fPreviousAngle = (fPreviousAngle >= 0.0f) ? fPreviousAngle + fOffsetAngle * 0.5f : fAngle;
-                bResult = fAngleLimit > 0.0f;
+                foffsetAngleWidth = (foffsetAngleCenter >= 0.0f) ? foffsetAngleWidth - fabsf(fOffsetAngle) - 0.0001f : DEG_180_CombatUtilities;
+                foffsetAngleCenter = (foffsetAngleCenter >= 0.0f) ? foffsetAngleCenter + fOffsetAngle * 0.5f : fAngle;
+                bresult = foffsetAngleWidth > 0.0f;
             }
         }
     }
 
-    if (bResult)
+    if (bresult)
     {
         arValidLocation = BSPathingLocation(currentLocation, arLocation);
-        bResult = arValidLocation.ResolveNavMeshLocation(filter);
+        bresult = arValidLocation.ResolveNavMeshLocation(filter);
     }
-    return bResult;
+    return bresult;
 }

@@ -1079,8 +1079,8 @@ template<class T, class F, class A, class V>
 // src: PC_PDB_2019 0x140a0b360
 unsigned Find(const BSTArray<T, A>& arArray, const V& arValue, unsigned aiStartIndex, const F& arFunctor) {
     unsigned found = ~0u;
-    const unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    const unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == ~0u; ++i) {
         if (arFunctor(arArray[i], arValue))
             found = i;
     }
@@ -2021,15 +2021,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add
 
@@ -2056,12 +2056,12 @@ uint32_t BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add(ScrapPointerArray* 
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add
 
@@ -2466,13 +2466,13 @@ static inline SlotEntry* GetSlotEntries(SlotArrayHeader* header)
 
 void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint32_t index, uint32_t count)
 {
-    SlotEntry* entry = GetSlotEntries(header) + index;
+    SlotEntry* ploc = GetSlotEntries(header) + index;
     for (uint32_t i = 0; i < count; ++i)
     {
-        RefCounted* object = entry->object;
+        RefCounted* object = ploc->object;
         if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
             object->unk00(1);
-        ++entry;
+        ++ploc;
     }
 }
 

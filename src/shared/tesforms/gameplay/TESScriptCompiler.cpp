@@ -551,9 +551,9 @@ uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t
     BSStringT_char_1_DynamicMemoryManagementPol_Set(compileData.m10, str, 0);
 done:
     compileData.input = (void *)(*(uint64_t*)((uint8_t*)saved + 0x38));
-    uint8_t result = ScriptCompiler_Compile(self, saved, &compileData);
+    uint8_t bret = ScriptCompiler_Compile(self, saved, &compileData);
     ScriptCompileData_dtor(&compileData);
-    return result;
+    return bret;
 }
 }   // namespace ns_ScriptCompiler_CompilePartialScript
 
@@ -896,10 +896,10 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
     for (short index = 0; index < parameterCount; ++index)
     {
-        bool lookForVariable = scriptParameterDefs[apParameters[index].eParamType].lookForVariable;
+        bool bLookForVariable = scriptParameterDefs[apParameters[index].eParamType].lookForVariable;
         SCRIPT_WORD currentWord;
-        int length = ScriptCompiler_GetNextWord(apCompileData, &currentWord, line->pLine, &line->uiOffset, lookForVariable, false);
-        if (!length)
+        int size = ScriptCompiler_GetNextWord(apCompileData, &currentWord, line->pLine, &line->uiOffset, bLookForVariable, false);
+        if (!size)
         {
             if (!apParameters[index].bOptional)
             {
@@ -910,7 +910,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             return true;
         }
 
-        if (!lookForVariable && (currentWord.uiRefObjectIndex || currentWord.cVariableType))
+        if (!bLookForVariable && (currentWord.uiRefObjectIndex || currentWord.cVariableType))
         {
             ScriptCompiler_ScriptError(apCompileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!",
                           apParameters[index].pParamName);
@@ -980,8 +980,8 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 case 26:
                     if (!currentWord.uiVariableID)
                     {
-                        TESObjectREFR* reference = dynamic_cast<TESObjectREFR*>(currentWord.pForm);
-                        if (!reference)
+                        TESObjectREFR* pRef = dynamic_cast<TESObjectREFR*>(currentWord.pForm);
+                        if (!pRef)
                         {
                             char cleanedLine[0x200];
                             CopySafeText(cleanedLine, currentWord.pText);
@@ -994,7 +994,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         switch (apParameters[index].eParamType)
                         {
                         case 26:
-                            if (!TESObjectREFR_HasContainer(reference))
+                            if (!TESObjectREFR_HasContainer(pRef))
                             {
                                 char cleanedLine[0x200];
                                 CopySafeText(cleanedLine, currentWord.pText);
@@ -1007,7 +1007,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             break;
 
                         case 24:
-                            if (reference->data_pObjectReference != pMapMarker)
+                            if (pRef->data_pObjectReference != pMapMarker)
                             {
                                 char cleanedLine[0x200];
                                 CopySafeText(cleanedLine, currentWord.pText);
@@ -1019,7 +1019,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             break;
 
                         case 6:
-                            if (!AsActor(reference))
+                            if (!AsActor(pRef))
                             {
                                 char cleanedLine[0x200];
                                 CopySafeText(cleanedLine, currentWord.pText);
@@ -1047,8 +1047,8 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 9: {
-                    TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>(currentWord.pForm);
-                    if (!currentWord.uiVariableID && (!cell || !cell->IsInterior()))
+                    TESObjectCELL* pCell = dynamic_cast<TESObjectCELL*>(currentWord.pForm);
+                    if (!currentWord.uiVariableID && (!pCell || !pCell->IsInterior()))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
@@ -1629,10 +1629,10 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             switch (apParameters[index].eParamType)
             {
             case 0:
-                *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = static_cast<unsigned short>(length);
+                *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = static_cast<unsigned short>(size);
                 line->uiOutputSize += 2;
-                memcpy(&line->pOutput[line->uiOutputSize], currentWord.pText, length);
-                line->uiOutputSize += length;
+                memcpy(&line->pOutput[line->uiOutputSize], currentWord.pText, size);
+                line->uiOutputSize += size;
                 break;
 
             case 1:
@@ -1788,8 +1788,8 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             case 87: {
                 BSFixedString propname;
                 BSFixedString_ctor_char(&propname, currentWord.pText);
-                int entryType = BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(&propname);
-                if (!entryType)
+                int etype = BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(&propname);
+                if (!etype)
                 {
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Furniture Entry Type '%s' for parameter %s.\r\nCompiled script not saved!",
@@ -1798,7 +1798,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) =
-                    static_cast<unsigned short>(entryType);
+                    static_cast<unsigned short>(etype);
                 line->uiOutputSize += 2;
                 BSFixedString_dtor(&propname);
             }
@@ -1826,27 +1826,27 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             break;
 
             case 63: {
-                TESQuest* quest = apCompileData->pCurrentScript ? apCompileData->pCurrentScript->GetOwnerQuest() : nullptr;
-                if (!quest)
+                TESQuest* pquest = apCompileData->pCurrentScript ? apCompileData->pCurrentScript->GetOwnerQuest() : nullptr;
+                if (!pquest)
                 {
                     ScriptCompiler_ScriptError(apCompileData, "No owner quest on script for parameter %s.\r\nCompiled script not saved!",
                                   apParameters[index].pParamName);
                     return false;
                 }
                 BSFixedString aliasName;
-                BGSBaseAlias* alias = TESQuest_GetAlias_BSFixedString(quest, BSFixedString_ctor_char(&aliasName, currentWord.pText));
+                BGSBaseAlias* palias = TESQuest_GetAlias_BSFixedString(pquest, BSFixedString_ctor_char(&aliasName, currentWord.pText));
                 BSFixedString_dtor(&aliasName);
-                if (!alias)
+                if (!palias)
                 {
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Alias '%s' for parameter %s in owner quest '%s'.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName, quest->GetFormEditorID());
+                                  cleanedLine, apParameters[index].pParamName, pquest->GetFormEditorID());
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) =
-                    static_cast<unsigned short>(alias->uiAliasID);
+                    static_cast<unsigned short>(palias->uiAliasID);
                 line->uiOutputSize += 2;
             }
             break;
@@ -1854,8 +1854,8 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
             case 41: {
                 BSFixedString currFixedString;
                 BSFixedString_ctor_char(&currFixedString, currentWord.pText);
-                uint32_t stat = 0;
-                if (!MiscStatManager_GetValue(&currFixedString, &stat))
+                uint32_t icurrValue = 0;
+                if (!MiscStatManager_GetValue(&currFixedString, &icurrValue))
                 {
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.pText);
@@ -1864,9 +1864,9 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     BSFixedString_dtor(&currFixedString);
                     return false;
                 }
-                uint32_t statHash = 0;
-                BSCRC32_GenerateCRC_char_ForceCaseMode(&statHash, BSFixedString_QString(&currFixedString), BSCRC32::FORCE_CASE_NONE, 0);
-                *reinterpret_cast<uint32_t*>(&line->pOutput[line->uiOutputSize]) = statHash;
+                uint32_t uistatID = 0;
+                BSCRC32_GenerateCRC_char_ForceCaseMode(&uistatID, BSFixedString_QString(&currFixedString), BSCRC32::FORCE_CASE_NONE, 0);
+                *reinterpret_cast<uint32_t*>(&line->pOutput[line->uiOutputSize]) = uistatID;
                 line->uiOutputSize += 4;
                 BSFixedString_dtor(&currFixedString);
             }
@@ -2785,11 +2785,11 @@ bool ScriptCompiler::VerifyBlocks(ScriptCompileData* apCompileData)
 {
     bool bInsideBlock = false;
     for (BSSimpleList<ScriptLine*>* pList = &apCompileData->listLines; pList && (pList->m_pkNext || pList->m_item); pList = pList->m_pkNext) {
-        ScriptLine* line = pList->m_item;
-        switch (line->statement) {
+        ScriptLine* pCurrentLine = pList->m_item;
+        switch (pCurrentLine->statement) {
         case 0x10:
             if (bInsideBlock) {
-                apCompileData->uiLastLineNumber = line->lineNumber;
+                apCompileData->uiLastLineNumber = pCurrentLine->lineNumber;
                 ScriptError(apCompileData, "Nested begin/end blocks are not allowed.");
                 return false;
             }
@@ -2797,7 +2797,7 @@ bool ScriptCompiler::VerifyBlocks(ScriptCompileData* apCompileData)
             break;
         case 0x11:
             if (!bInsideBlock) {
-                apCompileData->uiLastLineNumber = line->lineNumber;
+                apCompileData->uiLastLineNumber = pCurrentLine->lineNumber;
                 ScriptError(apCompileData, "End without matching Begin.");
                 return false;
             }
@@ -2811,7 +2811,7 @@ bool ScriptCompiler::VerifyBlocks(ScriptCompileData* apCompileData)
             break;
         default:
             if (!bInsideBlock) {
-                apCompileData->uiLastLineNumber = line->lineNumber;
+                apCompileData->uiLastLineNumber = pCurrentLine->lineNumber;
                 ScriptError(apCompileData, "All script commands must be inside a begin/end block.");
                 return false;
             }

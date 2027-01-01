@@ -244,8 +244,8 @@ bool BSNavmeshSearch::GetNodeConnections(const Node *apNode,
       apNode->pParentAStarNode ? static_cast<const BSFastNavmeshTriHandle &>(
                                      apNode->pParentAStarNode->NodeData)
                                : BSFastNavmeshTriHandle(0, 0xffff);
-  for (int edge = 0; edge < 3; ++edge) {
-    traversalData.hFromTriAndEdge.iEdgeIndex = edge;
+  for (int i = 0; i < 3; ++i) {
+    traversalData.hFromTriAndEdge.iEdgeIndex = i;
     if (!BSNavmesh::GetMatchingTri(traversalData.hFromTriAndEdge,
                                    traversalData.hToTri) ||
         parent == traversalData.hToTri)

@@ -265,12 +265,12 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
         const IdleHandle& handle = GetIdleHandle(uiindex, animationFilename);
         if (!spbindingWithTrigger && graph && graph->GetEventMap())
         {
-            BShkbHkxDB::hkxDBData* data = handle.GetData();
-            hkRootLevelContainer* container = data ? data->QContainer() : nullptr;
-            if (container)
+            BShkbHkxDB::hkxDBData* phkxDbData = handle.GetData();
+            hkRootLevelContainer* prootContainer = phkxDbData ? phkxDbData->QContainer() : nullptr;
+            if (prootContainer)
             {
                 hkaAnimationBinding* pbinding = 0;
-                BShkbUtils::RetrieveBindingFromContainer(*container, pbinding, animationFilename.QString());
+                BShkbUtils::RetrieveBindingFromContainer(*prootContainer, pbinding, animationFilename.QString());
                 if (pbinding)
                 {
                     spbindingWithTrigger.setAndDontIncrementRefCount(new hkbAnimationBindingWithTriggers());
@@ -286,11 +286,11 @@ hkbAnimationBindingWithTriggers* AnimationFileManagerSingleton::GetBindingForDyn
         {
             hkbBehaviorGraph* root = arContext.m_rootBehavior ? arContext.m_rootBehavior
                                                               : arContext.m_character->m_behaviorGraph.val();
-            hkbNode* node = root->getNodeTemplate(&arClipGen);
-            if (node)
+            hkbNode* ptemplate = root->getNodeTemplate(&arClipGen);
+            if (ptemplate)
             {
                 arClipGen.m_animationName = animationFilename.QString();
-                AttachBindingAndTemplate(uiindex, spbindingWithTrigger, *node);
+                AttachBindingAndTemplate(uiindex, spbindingWithTrigger, *ptemplate);
             }
         }
     }

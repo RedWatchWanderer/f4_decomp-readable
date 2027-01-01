@@ -274,48 +274,48 @@ bool BSScript::StackFrame::SaveFrame(BSStorage& arkStorage, const IVMSaveLoadInt
 {
     char serrorText[1024];
 
-    bool bResult = arkStorage.WriteInl<unsigned int>(uiSize) == BSStorageDefs::kSuccess;
+    bool bretVal = arkStorage.WriteInl<unsigned int>(uiSize) == BSStorageDefs::kSuccess;
     bool bisStatic = pOwningFunction->GetIsStatic();
-    unsigned char ucFlags = 0;
+    unsigned char ucflags = 0;
     if (bisStatic)
-        ucFlags |= 1;
+        ucflags |= 1;
     if (bInstructionsValid)
-        ucFlags |= 2;
-    bResult = bResult && arkStorage.WriteInl<unsigned char>(ucFlags) == BSStorageDefs::kSuccess
+        ucflags |= 2;
+    bretVal = bretVal && arkStorage.WriteInl<unsigned char>(ucflags) == BSStorageDefs::kSuccess
         && arkStorage.WriteInl<unsigned char>(static_cast<unsigned char>(pOwningFunction->GetFunctionType())) == BSStorageDefs::kSuccess;
 
     const Internal::WritableStringTable& kTable = akSaveLoadInterface.GetWritableStringTable();
-    bResult = bResult && kTable.WriteString(arkStorage, pOwningObjectType->sName)
+    bretVal = bretVal && kTable.WriteString(arkStorage, pOwningObjectType->sName)
         && kTable.WriteString(arkStorage, pOwningFunction->GetObjectTypeName())
         && kTable.WriteString(arkStorage, pOwningFunction->GetName());
 
     if (!bisStatic && pOwningFunction->GetFunctionType() == IFunction::kNormal)
-        bResult = bResult && kTable.WriteString(arkStorage, pOwningFunction->GetStateName());
+        bretVal = bretVal && kTable.WriteString(arkStorage, pOwningFunction->GetStateName());
 
-    if (bResult)
+    if (bretVal)
     {
         UnlinkedTypes::Function kunlinkedFunction;
-        bResult = BuildUnlinkedFunction(pOwningFunction, pOwningObjectType, akVM, kunlinkedFunction);
-        if (bResult)
-            bResult = arkStorage.WriteInl<unsigned char>(3) == BSStorageDefs::kSuccess
+        bretVal = BuildUnlinkedFunction(pOwningFunction, pOwningObjectType, akVM, kunlinkedFunction);
+        if (bretVal)
+            bretVal = arkStorage.WriteInl<unsigned char>(3) == BSStorageDefs::kSuccess
                 && arkStorage.Write<unsigned char>(9) == BSStorageDefs::kSuccess
                 && kunlinkedFunction.WriteToStorage(kTable, arkStorage);
     }
 
-    unsigned int uiInstruction = uiIP;
+    unsigned int uiinstructionNumber = uiIP;
     if (!pOwningFunction->GetIsNative())
-        uiInstruction = static_cast<Internal::ScriptFunction*>(pOwningFunction.pPtr)->kInstructions.GetInstructionNumberForOffset(uiIP);
-    bResult = bResult && arkStorage.WriteInl<unsigned int>(uiInstruction) == BSStorageDefs::kSuccess
+        uiinstructionNumber = static_cast<Internal::ScriptFunction*>(pOwningFunction.pPtr)->kInstructions.GetInstructionNumberForOffset(uiIP);
+    bretVal = bretVal && arkStorage.WriteInl<unsigned int>(uiinstructionNumber) == BSStorageDefs::kSuccess
         && kSelf.WriteVariable(arkStorage, akSaveLoadInterface);
 
     unsigned int uiPageHint = rkParent.GetPageForFrame(this);
-    for (unsigned int i = 0; i < uiSize && bResult; ++i)
-        bResult = rkParent.GetStackFrameVariable(this, i, uiPageHint).WriteVariable(arkStorage, akSaveLoadInterface);
+    for (unsigned int uicurVar = 0; uicurVar < uiSize && bretVal; ++uicurVar)
+        bretVal = rkParent.GetStackFrameVariable(this, uicurVar, uiPageHint).WriteVariable(arkStorage, akSaveLoadInterface);
 
-    if (!bResult)
+    if (!bretVal)
     {
         FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write stack frame %u in stack %u to save", auiFrameIndex, auiStackID);
         akVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
     }
-    return bResult;
+    return bretVal;
 }

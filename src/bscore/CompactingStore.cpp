@@ -1059,15 +1059,15 @@ void Store::CompactingStore_Store_RequestStepMerge()
     {
         _mm_mfence();
         CurrentThread = GetCurrentThreadId();
-        FreeBlock* node = pNextMerge;
-        if (!node)
-            node = pCurrentFree;
-        if (node)
+        FreeBlock* pcurrMerge = pNextMerge;
+        if (!pcurrMerge)
+            pcurrMerge = pCurrentFree;
+        if (pcurrMerge)
         {
-            CompactingStore_Store_MergeFrom(node);
-            node = node->pRight;
+            CompactingStore_Store_MergeFrom(pcurrMerge);
+            pcurrMerge = pcurrMerge->pRight;
         }
-        pNextMerge = node;
+        pNextMerge = pcurrMerge;
         CompactingStore_Store_TryDecommit();
         CurrentThread = 0;
         _mm_mfence();
@@ -1418,24 +1418,24 @@ void Store::CompactingStore_Store_TryDecommit()
     uint64_t uilastSizeFlags = *block;
     if (uilastSizeFlags & 1)
         return;
-    uint64_t end = (pAllocEnd + 0xffff) & 0xffff0000ULL;
-    if (end > pStoreBlockMin)
+    uint64_t uiendDecommit = (pAllocEnd + 0xffff) & 0xffff0000ULL;
+    if (uiendDecommit > pStoreBlockMin)
         return;
     uint64_t uiaddr = (uint64_t)block + 0x18;
     uint64_t uistartDecommit = pAllocEndMin;
     uint64_t aligned = (uiaddr + 0xffff) & 0xffff0000ULL;
     if (aligned > uistartDecommit)
         uistartDecommit = aligned;
-    if (uistartDecommit >= uiaddr && uistartDecommit < end)
+    if (uistartDecommit >= uiaddr && uistartDecommit < uiendDecommit)
     {
-        uint64_t length = end - uistartDecommit;
-        if (length != 0)
+        uint64_t uisizeDecommit = uiendDecommit - uistartDecommit;
+        if (uisizeDecommit != 0)
         {
             CompactingStore_Store_RemoveFreeBlock(block, uilastSizeFlags);
-            uiFree -= length;
-            uilastSizeFlags -= length;
+            uiFree -= uisizeDecommit;
+            uilastSizeFlags -= uisizeDecommit;
             pAllocEnd = uistartDecommit;
-            VirtualFree((void*)uistartDecommit, length, 0x4000);
+            VirtualFree((void*)uistartDecommit, uisizeDecommit, 0x4000);
             *block = uilastSizeFlags;
             CompactingStore_Store_InsertFreeBlock(block, uilastSizeFlags);
         }
@@ -1597,19 +1597,19 @@ struct FreeBins {
 void __fastcall LocalFn(FreeBins* self, FreeNode* node, unsigned long long size) {
     unsigned long long idx = (size + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
-    FreeNode** headPtr = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;
-    FreeNode* head = *headPtr;
+    FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;
+    FreeNode* head = *plist;
     if (head) {
         node->pRight = head;
-        node->pLeft = (*headPtr)->pLeft;
-        (*headPtr)->pLeft->pRight = node;
-        (*headPtr)->pLeft = node;
-        *headPtr = node;
+        node->pLeft = (*plist)->pLeft;
+        (*plist)->pLeft->pRight = node;
+        (*plist)->pLeft = node;
+        *plist = node;
         ++self->uiNumFreeBlocks;
     } else {
         node->pLeft = node;
         node->pRight = node;
-        *headPtr = node;
+        *plist = node;
         ++self->uiNumFreeBlocks;
     }
 }
@@ -1796,24 +1796,24 @@ class Store : public IMemoryStoreBase {
 // src: PC_PDB_2019 0x141b187a0
 size_t Store::MergeFrom(FreeBlock* apFreeBlock)
 {
-    size_t size = apFreeBlock->uiSize;
+    size_t uiresult = apFreeBlock->uiSize;
     FreeBlock* last = apFreeBlock;
-    FreeBlock* adjacent = apFreeBlock->Advance(size);
-    size_t length;
-    if (adjacent < pAllocEnd && !((length = adjacent->uiSize) & 1)) {
-        RemoveFree(apFreeBlock, size);
+    FreeBlock* adjacent = apFreeBlock->Advance(uiresult);
+    size_t uinextSizeFlags;
+    if (adjacent < pAllocEnd && !((uinextSizeFlags = adjacent->uiSize) & 1)) {
+        RemoveFree(apFreeBlock, uiresult);
         do {
             last = adjacent;
-            RemoveFree(adjacent, length);
-            size += length;
-            adjacent = adjacent->Advance(length);
-        } while (adjacent < pAllocEnd && !((length = adjacent->uiSize) & 1));
-        apFreeBlock->uiSize = size;
-        AddFree(apFreeBlock, size);
+            RemoveFree(adjacent, uinextSizeFlags);
+            uiresult += uinextSizeFlags;
+            adjacent = adjacent->Advance(uinextSizeFlags);
+        } while (adjacent < pAllocEnd && !((uinextSizeFlags = adjacent->uiSize) & 1));
+        apFreeBlock->uiSize = uiresult;
+        AddFree(apFreeBlock, uiresult);
     }
     if (last == pLastBlock)
         pLastBlock = apFreeBlock;
-    return size;
+    return uiresult;
 }
 }
 }   // namespace ns_CompactingStore_Store_MergeFrom
@@ -1951,7 +1951,7 @@ uint64_t Store::PushFree(FreeBlock*& arpFreeBlock, bool abAllowAlignPad)
     FreeBlock* pBlock = arpFreeBlock;
     uint64_t uiSize = pBlock->uiSize;
     unsigned int uiPasses = abAllowAlignPad + 1;
-    uint64_t uiHeader = 0;
+    uint64_t uiresultSizeFlags = 0;
     bool bAlignPad = false;
     for (;;)
     {
@@ -1962,15 +1962,15 @@ uint64_t Store::PushFree(FreeBlock*& arpFreeBlock, bool abAllowAlignPad)
             do
             {
                 bContinue = false;
-                uiHeader = pNext->uiSize;
-                if (uiHeader & 1)
+                uiresultSizeFlags = pNext->uiSize;
+                if (uiresultSizeFlags & 1)
                 {
-                    StoreBlock* pStoreBlock = static_cast<AllocatedBlock*>(pNext)->pUnknown08;
+                    StoreBlock* powner = static_cast<AllocatedBlock*>(pNext)->pUnknown08;
                     uint64_t uiRemaining = uiSize;
-                    unsigned int uiFlags = pStoreBlock->uiUnknown08 & 0x7f800000;
-                    unsigned int uiAlignMask = uiFlags >> 23;
-                    unsigned int uiAlign = uiAlignMask + 1;
-                    AllocatedBlock* pNewHeader = (AllocatedBlock*)(((uint64_t)pBlock + sizeof(AllocatedBlock) + uiAlignMask) & (0 - uiAlign)) - 1;
+                    unsigned int uiaccessFlags = powner->uiUnknown08 & 0x7f800000;
+                    unsigned int uialignPadMask = uiaccessFlags >> 23;
+                    unsigned int uiAlign = uialignPadMask + 1;
+                    AllocatedBlock* pNewHeader = (AllocatedBlock*)(((uint64_t)pBlock + sizeof(AllocatedBlock) + uialignPadMask) & (0 - uiAlign)) - 1;
                     uint64_t uiNewSize = (char*)pNewHeader - (char*)pBlock;
                     bool bFits;
                     if (bAlignPad)
@@ -1994,7 +1994,7 @@ uint64_t Store::PushFree(FreeBlock*& arpFreeBlock, bool abAllowAlignPad)
                     {
                         bFits = uiNewSize == 0;
                     }
-                    if (bFits && _InterlockedCompareExchange((long*)&pStoreBlock->uiUnknown08, uiFlags | 0x80000000, uiFlags) == (long)uiFlags)
+                    if (bFits && _InterlockedCompareExchange((long*)&powner->uiUnknown08, uiaccessFlags | 0x80000000, uiaccessFlags) == (long)uiaccessFlags)
                     {
                         FreeBlock* pNewBlock = 0;
                         char* pNewData = (char*)pNewHeader + sizeof(AllocatedBlock);
@@ -2007,16 +2007,16 @@ uint64_t Store::PushFree(FreeBlock*& arpFreeBlock, bool abAllowAlignPad)
                             uiSize = uiRemaining;
                         }
                         _mm_mfence();
-                        ExecuteMove(pNewData, static_cast<AllocatedBlock*>(pNext) + 1, uiHeader);
-                        uint64_t uiBlockSize = uiHeader & ~3u;
-                        pNewHeader->pUnknown08 = pStoreBlock;
-                        pNewHeader->uiSize = uiHeader;
-                        pStoreBlock->pUnknown00 = pNewData;
+                        ExecuteMove(pNewData, static_cast<AllocatedBlock*>(pNext) + 1, uiresultSizeFlags);
+                        uint64_t uiBlockSize = uiresultSizeFlags & ~3u;
+                        pNewHeader->pUnknown08 = powner;
+                        pNewHeader->uiSize = uiresultSizeFlags;
+                        powner->pUnknown00 = pNewData;
                         pBlock = (FreeBlock*)((char*)pNewHeader + uiBlockSize);
                         pBlock->uiSize = uiSize;
                         InsertFreeBlock(pBlock, uiSize);
                         _mm_mfence();
-                        pStoreBlock->uiUnknown08 = uiFlags;
+                        powner->uiUnknown08 = uiaccessFlags;
                         if (pNext == pLastBlock)
                             pLastBlock = pBlock;
                         if (uiNewSize > uiSize)
@@ -2028,18 +2028,18 @@ uint64_t Store::PushFree(FreeBlock*& arpFreeBlock, bool abAllowAlignPad)
                         {
                             bContinue = true;
                             pNext = (BlockHeader*)((char*)pBlock + uiSize);
-                            uiHeader = 0;
+                            uiresultSizeFlags = 0;
                         }
                     }
                 }
             } while (pNext < pAllocEnd && bContinue);
         }
-        if (--uiPasses == 0 || !(uiHeader & 1))
+        if (--uiPasses == 0 || !(uiresultSizeFlags & 1))
             break;
         bAlignPad = true;
     }
     arpFreeBlock = pBlock;
-    return uiHeader;
+    return uiresultSizeFlags;
 }
 } // namespace CompactingStore
 }   // namespace ns_CompactingStore_Store_PushFree
@@ -2112,7 +2112,7 @@ namespace CompactingStore
         unsigned int uiFreeSize = static_cast<unsigned int>(pFree->uiSize & BLOCK_SIZE_MASK);
         BlockHeader* pNext = reinterpret_cast<BlockHeader*>(reinterpret_cast<char*>(pFree) + uiFreeSize);
         BlockHeader* pBlock = NextBlock(pNext, pNext->uiSize);
-        BlockHeader* pFound = 0;
+        BlockHeader* pnextFree = 0;
         unsigned __int64 uiFoundSize = 0;
 
         if (pBlock < pAllocEnd)
@@ -2122,20 +2122,20 @@ namespace CompactingStore
                 unsigned __int64 uiHeader = pBlock->uiSize;
                 if (uiHeader & BLOCK_ALLOCATED)
                 {
-                    StoreBlock* pOwner = static_cast<AllocatedBlock*>(pBlock)->pOwner;
-                    unsigned int uiAccess = pOwner->uiAccessFlags & ACCESS_ALIGN_MASK;
-                    unsigned int uiAlign = uiAccess >> ACCESS_ALIGN_SHIFT;
+                    StoreBlock* powner = static_cast<AllocatedBlock*>(pBlock)->pOwner;
+                    unsigned int uiaccessFlags = powner->uiAccessFlags & ACCESS_ALIGN_MASK;
+                    unsigned int uialignPadMask = uiaccessFlags >> ACCESS_ALIGN_SHIFT;
                     AllocatedBlock* pMoved = reinterpret_cast<AllocatedBlock*>(
-                        ((reinterpret_cast<unsigned __int64>(reinterpret_cast<AllocatedBlock*>(pFree) + 1) + uiAlign) &
-                         (0xFFFFFFFF - uiAlign)) -
+                        ((reinterpret_cast<unsigned __int64>(reinterpret_cast<AllocatedBlock*>(pFree) + 1) + uialignPadMask) &
+                         (0xFFFFFFFF - uialignPadMask)) -
                         sizeof(AllocatedBlock));
                     if (pMoved == static_cast<BlockHeader*>(pFree))
                     {
                         unsigned int uiRemaining = uiFreeSize - (static_cast<unsigned int>(uiHeader) & BLOCK_SIZE_MASK);
                         if (uiRemaining <= uiFreeSize && (uiRemaining == 0 || uiRemaining >= sizeof(FreeBlock)) &&
                             static_cast<unsigned int>(_InterlockedCompareExchange(
-                                (&pOwner->uiAccessFlags),
-                                static_cast<long>(uiAccess | ACCESS_LOCKED), static_cast<long>(uiAccess))) == uiAccess)
+                                (&powner->uiAccessFlags),
+                                static_cast<long>(uiaccessFlags | ACCESS_LOCKED), static_cast<long>(uiaccessFlags))) == uiaccessFlags)
                         {
                             void* pDest = pMoved + 1;
                             RemoveFreeBlock(pFree, uiFreeSize);
@@ -2157,13 +2157,13 @@ namespace CompactingStore
                                 memmove_s(pDest, uiDataSize, static_cast<AllocatedBlock*>(pBlock) + 1, uiDataSize);
                             }
                             pMoved->uiSize = uiHeader;
-                            pMoved->pOwner = pOwner;
-                            pOwner->pAddress = pDest;
+                            pMoved->pOwner = powner;
+                            powner->pAddress = pDest;
 
                             pBlock->uiSize = uiBlockSize;
                             InsertFreeBlock(pBlock, uiBlockSize);
                             _mm_mfence();
-                            pOwner->uiAccessFlags = uiAccess;
+                            powner->uiAccessFlags = uiaccessFlags;
 
                             if (uiRemaining)
                             {
@@ -2174,7 +2174,7 @@ namespace CompactingStore
                                 unsigned __int64 uiPushSize = PushFree(ppushFree, false);
                                 if (ppushFree != pFree)
                                 {
-                                    pFound = ppushFree;
+                                    pnextFree = ppushFree;
                                     uiFoundSize = uiPushSize;
                                     pFree = 0;
                                 }
@@ -2183,17 +2183,17 @@ namespace CompactingStore
                             {
                                 pFree = 0;
                             }
-                            if (pBlock < pFound)
+                            if (pBlock < pnextFree)
                             {
-                                pFound = pBlock;
+                                pnextFree = pBlock;
                                 uiFoundSize = uiBlockSize;
                             }
                         }
                     }
                 }
-                else if (!pFound)
+                else if (!pnextFree)
                 {
-                    pFound = pBlock;
+                    pnextFree = pBlock;
                     uiFoundSize = uiHeader;
                 }
                 pBlock = NextBlock(pBlock, uiHeader);
@@ -2201,12 +2201,12 @@ namespace CompactingStore
 
             if (!uiFreeSize)
             {
-                while (!pFound && pBlock < pAllocEnd)
+                while (!pnextFree && pBlock < pAllocEnd)
                 {
                     unsigned __int64 uiHeader = pBlock->uiSize;
                     if (!(uiHeader & BLOCK_ALLOCATED))
                     {
-                        pFound = pBlock;
+                        pnextFree = pBlock;
                         uiFoundSize = uiHeader;
                     }
                     else
@@ -2216,7 +2216,7 @@ namespace CompactingStore
                 }
             }
         }
-        arpFreeBlock = static_cast<FreeBlock*>(pFound);
+        arpFreeBlock = static_cast<FreeBlock*>(pnextFree);
         return uiFoundSize;
     }
 }
@@ -2424,8 +2424,8 @@ struct Store
 // Whether the block after this one is the end of the heap, or passes the check.
 bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* apBlock)
 {
-    BlockHeader* next = reinterpret_cast<BlockHeader*>(reinterpret_cast<uint8_t*>(apBlock) + (apBlock->sizeAndFlags & ~3u));
-    if (next == pAllocEnd || CompactingStore_Store_QBlockIsValid(next))
+    BlockHeader* pnext = reinterpret_cast<BlockHeader*>(reinterpret_cast<uint8_t*>(apBlock) + (apBlock->sizeAndFlags & ~3u));
+    if (pnext == pAllocEnd || CompactingStore_Store_QBlockIsValid(pnext))
         return true;
     return false;
 }
@@ -2647,17 +2647,17 @@ namespace CompactingStore
 
 void CompactingStore::ExecuteMove(void* apDest, void* apSrc, unsigned __int64 auiSizeFlags)
 {
-    size_t uiSize = (auiSizeFlags & ~3u) - 0x10;
+    size_t uimoveCount = (auiSizeFlags & ~3u) - 0x10;
     if (auiSizeFlags & 2)
     {
-        size_t uiPayload = uiSize - 8;
-        MoveCallback* pcallback = *(MoveCallback**)((char*)apSrc + uiPayload);
-        pcallback->Move(apDest, apSrc, uiPayload);
-        *(MoveCallback**)((char*)apDest + uiPayload) = pcallback;
+        size_t uioffset = uimoveCount - 8;
+        MoveCallback* pcallback = *(MoveCallback**)((char*)apSrc + uioffset);
+        pcallback->Move(apDest, apSrc, uioffset);
+        *(MoveCallback**)((char*)apDest + uioffset) = pcallback;
     }
     else
     {
-        memmove_s(apDest, uiSize, apSrc, uiSize);
+        memmove_s(apDest, uimoveCount, apSrc, uimoveCount);
     }
 }
 }   // namespace ns_CompactingStore_ExecuteMove
@@ -3099,9 +3099,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }

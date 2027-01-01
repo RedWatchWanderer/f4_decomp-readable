@@ -65,13 +65,13 @@ public:
 // src: PC_PDB_2019 0x141c4ad00
 NiAnimationKey* NiBezFloatKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiBezFloatKey* pkBezKeys = new NiBezFloatKey[uiNumKeys];
+    NiBezFloatKey* pkBezFloatKeys = new NiBezFloatKey[uiNumKeys];
     for (unsigned int ui = 0; ui < uiNumKeys; ui++) {
-        pkBezKeys[ui].LoadBinary(stream);
-        NiStreamLoadBinary(stream, pkBezKeys[ui].m_fInTan);
-        NiStreamLoadBinary(stream, pkBezKeys[ui].m_fOutTan);
+        pkBezFloatKeys[ui].LoadBinary(stream);
+        NiStreamLoadBinary(stream, pkBezFloatKeys[ui].m_fInTan);
+        NiStreamLoadBinary(stream, pkBezFloatKeys[ui].m_fOutTan);
     }
-    return pkBezKeys;
+    return pkBezFloatKeys;
 }
 }   // namespace ns_NiBezFloatKey_CreateFromStream
 

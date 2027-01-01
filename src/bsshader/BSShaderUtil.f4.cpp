@@ -170,11 +170,11 @@ void BSShaderUtil::AccumulateScene(NiCamera* apCamera, NiAVObject* apScene, BSCu
         } else {
         BSCullingGroup kculler(abFadeNodeOnVisible);
         kculler.StartAdding(apCamera);
-        NiAccumulator* pAcc = aCuller.spAccumulator;
-        BSShaderAccumulator* pShaderAcc = 0;
-        if (pAcc && pAcc->GetRTTI() == &BSShaderAccumulator_ms_RTTI)
-            pShaderAcc = (BSShaderAccumulator*)pAcc;
-        if (pShaderAcc && pShaderAcc->eRenderMode == BSShaderManager::BSSM_RENDER_OCCLUSION_MAP) {
+        NiAccumulator* paccum = aCuller.spAccumulator;
+        BSShaderAccumulator* pbssaccum = 0;
+        if (paccum && paccum->GetRTTI() == &BSShaderAccumulator_ms_RTTI)
+            pbssaccum = (BSShaderAccumulator*)paccum;
+        if (pbssaccum && pbssaccum->eRenderMode == BSShaderManager::BSSM_RENDER_OCCLUSION_MAP) {
             NiFrustumPlanes ktempplanes;
             ktempplanes.Set(*apCamera);
             ktempplanes.m_akCullingPlanes[0] = ktempplanes.m_akCullingPlanes[1];
@@ -184,20 +184,20 @@ void BSShaderUtil::AccumulateScene(NiCamera* apCamera, NiAVObject* apScene, BSCu
         }
         if (aCuller.m_bCustomCullPlanes)
             kculler.SetClipPlanes(aCuller.m_kCustomCullPlanes);
-        NiNode* pNode = apScene->IsNode();
-        if (pNode) {
-            for (unsigned int i = 0; i < pNode->GetArrayCount(); i++) {
-                NiAVObject* pChild = pNode->GetAt(i);
-                if (pChild && !pChild->GetAppCulled())
-                    kculler.Add(pChild, pChild->GetWorldBound(), 0);
+        NiNode* pnode = apScene->IsNode();
+        if (pnode) {
+            for (unsigned int ichild = 0; ichild < pnode->GetArrayCount(); ichild++) {
+                NiAVObject* paddobj = pnode->GetAt(ichild);
+                if (paddobj && !paddobj->GetAppCulled())
+                    kculler.Add(paddobj, paddobj->GetWorldBound(), 0);
             }
         } else {
             kculler.Add(apScene, apScene->GetWorldBound(), 0);
         }
         kculler.Process(false);
-        if (pShaderAcc) {
-            pShaderAcc->m_pkCamera = apCamera;
-            kculler.AccumulatePasses(pShaderAcc);
+        if (pbssaccum) {
+            pbssaccum->m_pkCamera = apCamera;
+            kculler.AccumulatePasses(pbssaccum);
         }
         kculler.Cleanup(true, true);
         }
@@ -308,23 +308,23 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
 {
     MemoryManager::AutoScrapBuffer tribuff(
         ellipsoidSegments * (ellipsoidSegments + 1) * 3 * 3 * sizeof(unsigned short), 8);
-    unsigned short* indices = static_cast<unsigned short*>(tribuff.pPtr);
+    unsigned short* ptrilist = static_cast<unsigned short*>(tribuff.pPtr);
     MemoryManager::AutoScrapBuffer vertbuff(
         ellipsoidSegments * (ellipsoidSegments - 1) * 6 * sizeof(NiPoint3), 8);
-    NiPoint3* points = static_cast<NiPoint3*>(vertbuff.pPtr);
+    NiPoint3* pVertex = static_cast<NiPoint3*>(vertbuff.pPtr);
 
     const float step = 3.14159265359f / ellipsoidSegments;
-    float ringCos = cosf(step);
-    float previousCos = ringCos;
-    float ringSin = sinf(step);
-    float previousSin = ringSin;
-    float scale = 1.0f / ringCos;
+    float z1 = cosf(step);
+    float previousCos = z1;
+    float r1 = sinf(step);
+    float previousSin = r1;
+    float scale = 1.0f / z1;
     NiPoint3 radius(aRadius.x * scale, aRadius.y * scale, aRadius.z * scale);
 
     int triangles = 0;
     for (int i = ellipsoidSegments; i > 0; --i)
     {
-        NiPoint3* face = points + triangles * 3;
+        NiPoint3* face = pVertex + triangles * 3;
         face[0] = NiPoint3(0, 0, radius.z);
         face[2] = ringPoint(i, previousSin, previousCos, radius);
         face[1] = ringPoint(i - 1, previousSin, previousCos, radius);
@@ -333,39 +333,39 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
 
     for (int ring = 1; ring < ellipsoidSegments - 1; ++ring)
     {
-        previousCos = ringCos;
-        ringCos = cosf((ring + 1) * step);
-        previousSin = ringSin;
-        ringSin = sinf((ring + 1) * step);
-        const float lowerZ = ringCos * radius.z;
+        previousCos = z1;
+        z1 = cosf((ring + 1) * step);
+        previousSin = r1;
+        r1 = sinf((ring + 1) * step);
+        const float lowerZ = z1 * radius.z;
         const float upperZ = previousCos * radius.z;
         for (int i = 0; i < ellipsoidSegments; ++i)
         {
             const float angle = i * (6.28318530718f / ellipsoidSegments);
             const float cosine = cosf(angle);
             NiPoint3 lower;
-            lower.x = cosine * ringSin * radius.x;
+            lower.x = cosine * r1 * radius.x;
             const float sine = sinf(angle);
-            lower.y = sine * ringSin * radius.y;
+            lower.y = sine * r1 * radius.y;
             lower.z = lowerZ;
             const NiPoint3 upper(cosine * previousSin * radius.x, sine * previousSin * radius.y, upperZ);
-            points[triangles * 3] = lower;
-            points[triangles * 3 + 2] = upper;
+            pVertex[triangles * 3] = lower;
+            pVertex[triangles * 3 + 2] = upper;
 
             const float nextAngle = (i + 1) * (6.28318530718f / ellipsoidSegments);
             const float nextCosine = cosf(nextAngle);
             NiPoint3 nextLower;
-            nextLower.x = nextCosine * ringSin * radius.x;
+            nextLower.x = nextCosine * r1 * radius.x;
             const float nextSine = sinf(nextAngle);
-            nextLower.y = nextSine * ringSin * radius.y;
+            nextLower.y = nextSine * r1 * radius.y;
             nextLower.z = lowerZ;
             const NiPoint3 nextUpper(nextCosine * previousSin * radius.x, nextSine * previousSin * radius.y,
                                      upperZ);
-            points[triangles * 3 + 1] = nextLower;
+            pVertex[triangles * 3 + 1] = nextLower;
             ++triangles;
-            points[triangles * 3] = nextUpper;
-            points[triangles * 3 + 2] = nextLower;
-            points[triangles * 3 + 1] = upper;
+            pVertex[triangles * 3] = nextUpper;
+            pVertex[triangles * 3 + 2] = nextLower;
+            pVertex[triangles * 3 + 1] = upper;
             ++triangles;
         }
     }
@@ -373,33 +373,33 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     const ptrdiff_t firstBottomTriangle = triangles;
     for (int i = 0; i < ellipsoidSegments; ++i)
     {
-        NiPoint3* face = points + (firstBottomTriangle + i) * 3;
+        NiPoint3* face = pVertex + (firstBottomTriangle + i) * 3;
         face[0] = NiPoint3(0, 0, -radius.z);
-        face[2] = ringPoint(i - 1, ringSin, ringCos, radius);
-        face[1] = ringPoint(i, ringSin, ringCos, radius);
+        face[2] = ringPoint(i - 1, r1, z1, radius);
+        face[1] = ringPoint(i, r1, z1, radius);
         ++triangles;
     }
 
     const int vertices = triangles * 3;
     for (int i = 0; i < vertices; ++i)
-        indices[i] = static_cast<unsigned short>(i);
-    BSTriShape* ptrishape = BSGraphics::Utility::CreateTriShape(triangles, indices, vertices, points, 0, 0, 0, 0,
+        ptrilist[i] = static_cast<unsigned short>(i);
+    BSTriShape* ptrishape = BSGraphics::Utility::CreateTriShape(triangles, ptrilist, vertices, pVertex, 0, 0, 0, 0,
                                                            0, 0, 0, 0, 0, 0, 0, false);
-    NiAlphaProperty* alpha =
+    NiAlphaProperty* palph =
         static_cast<NiAlphaProperty*>(MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
-    if (alpha)
+    if (palph)
     {
-        NiObjectNET_ctor(alpha);
-        alpha->methods = &NiAlphaProperty_vftable;
-        alpha->flags = NiTFlags<unsigned short, NiProperty>(0xec);
-        alpha->threshold = 0;
+        NiObjectNET_ctor(palph);
+        palph->methods = &NiAlphaProperty_vftable;
+        palph->flags = NiTFlags<unsigned short, NiProperty>(0xec);
+        palph->threshold = 0;
     }
     else
-        alpha = 0;
-    alpha->flags.flags |= 1;
-    alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
-    alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, alpha);
+        palph = 0;
+    palph->flags.flags |= 1;
+    palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
+    palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
+    ptrishape->methods->attach(ptrishape, palph);
     void* storage = MemoryManager::Instance().Allocate(0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     property->SetFlag(3, true);
@@ -784,52 +784,52 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
                                 bool abKeepTexture) {
   if (!apGeom)
     return;
-  BSShaderProperty *shader = apGeom->shader.ptr;
-  NiBinaryExtraData *extra = NiObjectNET_GetExtraData(apGeom, UndoTintExtraTag);
-  if (!extra) {
-    if (shader)
-      shader->inc();
-    extra = new (allocateObject(sizeof(NiBinaryExtraData)))
-        NiBinaryExtraData(shader);
-    NiObjectNET_AddExtraData_BSFixedString(apGeom, UndoTintExtraTag, extra);
-    BSShaderProperty *replacement;
-    if (abKeepTexture && shader) {
-      replacement = new (operator_new(sizeof(BSEffectShaderProperty)))
+  BSShaderProperty *pprop = apGeom->shader.ptr;
+  NiBinaryExtraData *pundoextra = NiObjectNET_GetExtraData(apGeom, UndoTintExtraTag);
+  if (!pundoextra) {
+    if (pprop)
+      pprop->inc();
+    pundoextra = new (allocateObject(sizeof(NiBinaryExtraData)))
+        NiBinaryExtraData(pprop);
+    NiObjectNET_AddExtraData_BSFixedString(apGeom, UndoTintExtraTag, pundoextra);
+    BSShaderProperty *pnewprop;
+    if (abKeepTexture && pprop) {
+      pnewprop = new (operator_new(sizeof(BSEffectShaderProperty)))
           BSEffectShaderProperty;
-      BSShaderProperty_SetFlag(replacement, 31, true);
-      BSShaderProperty_SetFlag(replacement, 32, true);
+      BSShaderProperty_SetFlag(pnewprop, 31, true);
+      BSShaderProperty_SetFlag(pnewprop, 32, true);
       BSEffectShaderMaterial mat;
       mat.kBaseColor = arColor;
-      mat.spBaseTexture = shader->methods->getTexture(shader);
+      mat.spBaseTexture = pprop->methods->getTexture(pprop);
       char buf[256];
       BSsprintf_char_uint64(buf, sizeof(buf), "tex%p", mat.spBaseTexture.ptr);
       mat.strTextureFilename = BSFixedString(buf);
-      BSShaderProperty_SetMaterial(replacement, &mat, false);
+      BSShaderProperty_SetMaterial(pnewprop, &mat, false);
     } else {
-      replacement = new (allocateObject(sizeof(BSLightingShaderProperty)))
+      pnewprop = new (allocateObject(sizeof(BSLightingShaderProperty)))
           BSLightingShaderProperty;
-      if (!replacement->material->uiUniqueCode)
-        BSShaderProperty_SetMaterial(replacement, replacement->material, true);
-      BSLightingShaderMaterialBase *material = replacement->material;
+      if (!pnewprop->material->uiUniqueCode)
+        BSShaderProperty_SetMaterial(pnewprop, pnewprop->material, true);
+      BSLightingShaderMaterialBase *material = pnewprop->material;
       material->spDiffuseTexture = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
       material->spNormalTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
       material->spSmoothnessSpecMaskTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject.ptr;
-      *static_cast<BSLightingShaderProperty *>(replacement)->pEmitColor =
+      *static_cast<BSLightingShaderProperty *>(pnewprop)->pEmitColor =
           arColor.rgb();
     }
-    apGeom->shader = replacement;
-  } else if (shader) {
-    if (shader->methods->getRTTI(shader) == BSEffectShaderProperty_ms_RTTI) {
-      BSShaderProperty *source = extra->m_pcBinaryData;
+    apGeom->shader = pnewprop;
+  } else if (pprop) {
+    if (pprop->methods->getRTTI(pprop) == BSEffectShaderProperty_ms_RTTI) {
+      BSShaderProperty *source = pundoextra->m_pcBinaryData;
       BSEffectShaderMaterial mat;
       mat.kBaseColor = arColor;
       mat.spBaseTexture = source->methods->getTexture(source);
       char buf[256];
       BSsprintf_char_uint64(buf, sizeof(buf), "tex%p", mat.spBaseTexture.ptr);
       mat.strTextureFilename = BSFixedString(buf);
-      BSShaderProperty_SetMaterial(shader, &mat, false);
-    } else if (shader->methods->getRTTI(shader) == BSLightingShaderProperty_ms_RTTI)
-      *static_cast<BSLightingShaderProperty *>(shader)->pEmitColor =
+      BSShaderProperty_SetMaterial(pprop, &mat, false);
+    } else if (pprop->methods->getRTTI(pprop) == BSLightingShaderProperty_ms_RTTI)
+      *static_cast<BSLightingShaderProperty *>(pprop)->pEmitColor =
           arColor.rgb();
   }
 }
@@ -893,23 +893,23 @@ public:
 // src: PC_PDB_2019 0x142822560
 void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject* apObject)
 {
-    BSGeometry* geometry = apObject->IsGeometry();
-    if (geometry && !geometry->shaderProperty)
+    BSGeometry* pgeom = apObject->IsGeometry();
+    if (pgeom && !pgeom->shaderProperty)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x88, 0, false);
         BSEffectShaderProperty* pshaderProperty = memory ? new (memory) BSEffectShaderProperty() : 0;
-        geometry->AttachProperty((NiShadeProperty*)pshaderProperty);
+        pgeom->AttachProperty((NiShadeProperty*)pshaderProperty);
     }
-    NiNode* node = apObject->IsNode();
-    if (node)
+    NiNode* pnode = apObject->IsNode();
+    if (pnode)
     {
-        for (uint32_t i = 0; i < node->childCount; ++i)
+        for (uint32_t i = 0; i < pnode->childCount; ++i)
         {
-            NiAVObject* child = node->children[i];
-            if (child)
-                AddNoLightingPropertyRecurse(child);
+            NiAVObject* pchild = pnode->children[i];
+            if (pchild)
+                AddNoLightingPropertyRecurse(pchild);
         }
     }
 }

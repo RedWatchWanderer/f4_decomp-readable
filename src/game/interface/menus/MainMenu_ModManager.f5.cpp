@@ -110,7 +110,7 @@ extern float fModLimitVisibilityThreshold_uValue_str;          // a .data float 
 // src: PC_PDB_2019 0x140b659a0
 void ModManager::ShowPlatformModLimit(Scaleform::GFx::Value* apCategoryObject)
 {
-    bool bLimitExist = false;
+    bool shouldShowLimit = false;
     if (apCategoryObject)
     {
         double dModCount;
@@ -120,17 +120,17 @@ void ModManager::ShowPlatformModLimit(Scaleform::GFx::Value* apCategoryObject)
             dModCount = static_cast<double>(ModManagerPluginUtility::GetNumberOfModsInDataFolder());
 
         if (bModShowDownloadInsteadOfInstallLimit_uValue_str)
-            bLimitExist = true;
+            shouldShowLimit = true;
         else
-            bLimitExist = dModCount / 4294967295.0 >= fModLimitVisibilityThreshold_uValue_str;   // the count over the constant 4294967295.0; fast math multiplies by its reciprocal
+            shouldShowLimit = dModCount / 4294967295.0 >= fModLimitVisibilityThreshold_uValue_str;   // the count over the constant 4294967295.0; fast math multiplies by its reciprocal
 
-        if (bLimitExist)
+        if (shouldShowLimit)
         {
             apCategoryObject->SetMember("modCount", Scaleform::GFx::Value(dModCount));
             apCategoryObject->SetMember("modLimit", Scaleform::GFx::Value(4294967295.0));
         }
     }
-    apCategoryObject->SetMember("modLimitExist", Scaleform::GFx::Value(bLimitExist));
+    apCategoryObject->SetMember("modLimitExist", Scaleform::GFx::Value(shouldShowLimit));
 }
 }   // namespace ns_ModManager_ShowPlatformModLimit
 
@@ -759,7 +759,7 @@ extern "C" const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(BNetRes
 void ModManager::HandleAsyncCallbackResults() {
     ModManager_AsyncLogLock.LockForWrite();
 
-    unsigned pendingDownloads = 0;
+    unsigned calculatedEffectiveDownloads = 0;
     for (auto it = ModManager_AsyncRequestLog.begin(); it != ModManager_AsyncRequestLog.end();) {
         AsyncModRequest* request = *it;
         bool removeRequest = false;
@@ -774,7 +774,7 @@ void ModManager::HandleAsyncCallbackResults() {
             if (request->_Type == Download && !dataObj.IsUndefined()) {
                 auto* download = static_cast<DownloadModRequest*>(request);
                 if (request->_Result == InProgress) {
-                    ++pendingDownloads;
+                    ++calculatedEffectiveDownloads;
                     Value prevProgress;
                     dataObj.GetMember("downloadProgress", &prevProgress);
                     const unsigned newProgress = Clamp(static_cast<unsigned>(std::floor(
@@ -788,23 +788,23 @@ void ModManager::HandleAsyncCallbackResults() {
                     BSFixedString strmanifestName;
                     ModManagerPluginUtility::GetManifestFilepath(dataObj, strmanifestName);
                     BSSystemFile::DeleteFileA(strmanifestName.QString());
-                    BTar::Result extractResult = BTar::Success;
+                    BTar::Result extractionSuccess = BTar::Success;
                     {
                         BSSystemFileStorage sourceFile(download->GetArchivePath(), BSSystemFile::ReadOnly, BSSystemFile::OpenExisting);
                         BSSystemFileStorage manifestFile(strmanifestName.QString(), BSSystemFile::WriteOnly, BSSystemFile::CreateAlways);
                         if (sourceFile.IsGood() && manifestFile.IsGood()) {
                             BSFilePath strExtractPath;
                             strExtractPath.SPrintF("%s%s", BSGameDataSystemUtility::QInstance().GetDataPath(), SettingString(sModsInstallDirectory));
-                            extractResult = BTar::Extract(sourceFile, strExtractPath.c_str(), nullptr, &manifestFile);
+                            extractionSuccess = BTar::Extract(sourceFile, strExtractPath.c_str(), nullptr, &manifestFile);
                         }
                     }
                     BSSystemFile::DeleteFileA(download->GetArchivePath());
-                    if (extractResult != BTar::Success) {
+                    if (extractionSuccess != BTar::Success) {
                         Value undefinedVal;
                         dataObj.SetMember("downloadProgress", undefinedVal);
                         DoDeleteMod(dataObj);
                         ModManager_ManagerObj.Invoke("onDataObjectChange", nullptr, &dataObj, 1);
-                        switch (extractResult) {
+                        switch (extractionSuccess) {
                         case BTar::InvalidArchive:
                         case BTar::InvalidMember:
                             ShowDetailsPageError("$DetailsPageError_ExtractInvalidMod");
@@ -1020,16 +1020,16 @@ void ModManager::HandleAsyncCallbackResults() {
                         break;
                     }
                     auto* search = static_cast<CategorySearchRequest*>(request);
-                    const unsigned category = search->category;
+                    const unsigned queryCategory = search->category;
                     Value categoryObj, entryArray, currModObj, isLoadedVal;
-                    ModManager_ModsCategoryArray.GetElement(category, &categoryObj);
+                    ModManager_ModsCategoryArray.GetElement(queryCategory, &categoryObj);
                     categoryObj.GetMember("loaded", &isLoadedVal);
                     categoryObj.GetMember("entries", &entryArray);
                     bool updateCategory = entryArray.GetArraySize() || (isLoadedVal.IsBool() && isLoadedVal.GetBool());
                     entryArray.RemoveElements(0, -1);
                     AddDataEntries(search->entries, entryArray);
                     categoryObj.SetMember("loaded", Value(true));
-                    switch (category) {
+                    switch (queryCategory) {
                     case 1: {
                         Value searchCategoryVal;
                         searchCategoryVal.SetInt(entryArray.GetArraySize() ? 1 : -1);
@@ -1150,9 +1150,9 @@ void ModManager::HandleAsyncCallbackResults() {
                                 modDataObj.GetMember("text", &titleVal);
                                 requiredModNameArray.PushBack(titleVal);
                             } else {
-                                GetDependencyRequest* pdlReq = new GetDependencyRequest(FetchDependency,
+                                GetDependencyRequest* pnewRequest = new GetDependencyRequest(FetchDependency,
                                     BSBethesdaPlatform::QInstance()->GetUGCAsync(modId.GetString(), GetUGCCallbackFn), content, modId.GetString());
-                                AddAsyncRequest_NoCreate(pdlReq);
+                                AddAsyncRequest_NoCreate(pnewRequest);
                             }
                         }
                         dataObj.SetMember("requiredModNames", requiredModNameArray);
@@ -1367,7 +1367,7 @@ void ModManager::HandleAsyncCallbackResults() {
             ++it;
         }
     }
-    ModManager_NumEffectiveDownloadsG = pendingDownloads;
+    ModManager_NumEffectiveDownloadsG = calculatedEffectiveDownloads;
     for (auto it = ModManager_PendingRequests.begin(), end = ModManager_PendingRequests.end(); it != end; ++it) {
         ModManager_AsyncRequestLog.Add(*it);
     }

@@ -62,16 +62,16 @@ bool RemoveMessagesOfType<BSScrapArrayAllocator>(
     unsigned int auiMessageType,
     BSTArray<OptWarpToMessage, BSScrapArrayAllocator>& arWarpMessages) {
     bool bRemoved = false;
-    for (uint32_t i = 0; i < aspMessagesA.size(); ++i) {
-        MovementMessage* pMessage = aspMessagesA[i].get();
+    for (uint32_t ui = 0; ui < aspMessagesA.size(); ++ui) {
+        MovementMessage* pMessage = aspMessagesA[ui].get();
         if (pMessage && pMessage->GetType() == auiMessageType) {
-            aspMessagesA.Remove(i, 1);
+            aspMessagesA.Remove(ui, 1);
             for (uint32_t j = 0; j < arWarpMessages.size(); ++j) {
-                if (arWarpMessages[j].uiIndex > i) {
+                if (arWarpMessages[j].uiIndex > ui) {
                     --arWarpMessages[j].uiIndex;
                 }
             }
-            --i;
+            --ui;
             bRemoved = true;
         }
     }

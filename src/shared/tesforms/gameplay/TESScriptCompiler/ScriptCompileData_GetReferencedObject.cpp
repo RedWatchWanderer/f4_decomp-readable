@@ -138,36 +138,36 @@ bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abA
         return true;
     }
 
-    SCRIPT_REFERENCED_OBJECT* pRefObj = new SCRIPT_REFERENCED_OBJECT;
+    SCRIPT_REFERENCED_OBJECT* pRefObject = new SCRIPT_REFERENCED_OBJECT;
     bool bSuccess;
     // Q14: The ordered comparison preserves the second flag check.
     if (abAddRefVariable <= false)
     {
         if (_stricmp(apCurrentWord->pText, "Player") == 0)
         {
-            pRefObj->pForm = pPlayer_2;
+            pRefObject->pForm = pPlayer_2;
         }
         else
         {
             TESForm* pForm = TESForm_GetFormByEditorID_char(apCurrentWord->pText);
-            pRefObj->pForm = pForm;
+            pRefObject->pForm = pForm;
             if (pForm && pForm->cFormType == GMST_ID)
             {
-                pRefObj->pForm = nullptr;
+                pRefObject->pForm = nullptr;
                 pForm = nullptr;
             }
             if (!pForm)
             {
                 char* pstop = nullptr;
                 unsigned int uiFormID = static_cast<unsigned int>(_strtoui64(apCurrentWord->pText, &pstop, 16));
-                if (!uiFormID || !pstop || *pstop || !(pRefObj->pForm = TESForm::GetFormByNumericID(uiFormID)))
+                if (!uiFormID || !pstop || *pstop || !(pRefObject->pForm = TESForm::GetFormByNumericID(uiFormID)))
                 {
                     pForm = TESForm_GetFormByEditorID_char(apCurrentWord->pText);
                     if (pForm)
-                        pRefObj->pForm = pForm;
+                        pRefObject->pForm = pForm;
                     else if (!abAllowUnknownRef)
                     {
-                        delete pRefObj;
+                        delete pRefObject;
                         bSuccess = false;
                         goto Complete;
                     }
@@ -177,16 +177,16 @@ bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abA
     }
     if (abAddRefVariable)
     {
-        pRefObj->pForm = nullptr;
-        pRefObj->uiVariableID = apCurrentWord->uiVariableID;
+        pRefObject->pForm = nullptr;
+        pRefObject->uiVariableID = apCurrentWord->uiVariableID;
     }
     else
     {
-        apCurrentWord->pForm = pRefObj->pForm;
-        pRefObj->uiVariableID = 0;
+        apCurrentWord->pForm = pRefObject->pForm;
+        pRefObject->uiVariableID = 0;
     }
 
-    pRefObj->cEditorID.Set(apCurrentWord->pText);
+    pRefObject->cEditorID.Set(apCurrentWord->pText);
     ++header.refObjectCount;
 
     BSSimpleList<SCRIPT_REFERENCED_OBJECT*>* pTail = &listRefObjects;
@@ -194,12 +194,12 @@ bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abA
         pTail = pTail->m_pkNext;
     if (pTail->m_item)
     {
-        const BSSimpleList<SCRIPT_REFERENCED_OBJECT*> entry = {pRefObj, nullptr};
+        const BSSimpleList<SCRIPT_REFERENCED_OBJECT*> entry = {pRefObject, nullptr};
         pTail->m_pkNext = new BSSimpleList<SCRIPT_REFERENCED_OBJECT*>(entry);
     }
     else
     {
-        pTail->m_item = pRefObj;
+        pTail->m_item = pRefObject;
     }
     // Q14: Set the result before copying the count into the word.
     bSuccess = true;

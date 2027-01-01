@@ -491,60 +491,60 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
 {
     const NiPoint3* thisAxis = m_wBasis;
     const NiPoint3* boxAxis = box.m_wBasis;
-    const float* thisExtent = m_wExtent;
-    const float* boxExtent = box.m_wExtent;
+    const float* extA = m_wExtent;
+    const float* extB = box.m_wExtent;
 
-    float r0, r1, rsum, u0, endDistance;
+    float r0, r1, rsum, u0, u1;
 
     // Kept for the edge-pair axes: the dot product of every pair of axes, and the offset of the centres along
     // this box's axes at the start and at the end of the step.
     float C[3][3];
     float d0[3], d1[3];
 
-    NiPoint3 centerOffset = box.m_wCenter - m_wCenter;
-    NiPoint3 relativeVelocity = box.m_pRoot->GetVelocity() - m_pRoot->GetVelocity();
+    NiPoint3 D = box.m_wCenter - m_wCenter;
+    NiPoint3 V = box.m_pRoot->GetVelocity() - m_pRoot->GetVelocity();
 
     float dt = m_pRoot->GetDeltaTime();
 
-    int type = kAxisNone, direction = 0;
-    float crossingTime, latestTime = 0.0f;
+    int type = kAxisNone, side = 0;
+    float crossingTime, tmax = 0.0f;
 
     // This box's first axis.
     C[0][0] = thisAxis[0] * boxAxis[0];
     C[0][1] = thisAxis[0] * boxAxis[1];
     C[0][2] = thisAxis[0] * boxAxis[2];
-    u0 = d0[0] = thisAxis[0] * centerOffset;
-    endDistance = d1[0] = d0[0] + dt * (relativeVelocity * thisAxis[0]);
-    r0 = NiAbs(thisExtent[0]);
-    r1 = NiAbs(boxExtent[0] * C[0][0]) + NiAbs(boxExtent[1] * C[0][1]) +
-        NiAbs(boxExtent[2] * C[0][2]);
+    u0 = d0[0] = thisAxis[0] * D;
+    u1 = d1[0] = d0[0] + dt * (V * thisAxis[0]);
+    r0 = NiAbs(extA[0]);
+    r1 = NiAbs(extB[0] * C[0][0]) + NiAbs(extB[1] * C[0][1]) +
+        NiAbs(extB[2] * C[0][2]);
     rsum = r0 + r1;
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisThis0;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisThis0;
-            direction = -1;
+            side = -1;
         }
     }
 
@@ -553,38 +553,38 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     C[1][1] = thisAxis[1] * boxAxis[1];
     C[1][2] = thisAxis[1] * boxAxis[2];
     // As in the game, the tests of the second and third axes still use the first axis's two distances.
-    d0[1] = thisAxis[1] * centerOffset;
-    d1[1] = d0[1] + dt * (thisAxis[1] * relativeVelocity);
-    r0 = NiAbs(thisExtent[1]);
-    r1 = NiAbs(boxExtent[0] * C[1][0]) + NiAbs(boxExtent[1] * C[1][1]) +
-        NiAbs(boxExtent[2] * C[1][2]);
+    d0[1] = thisAxis[1] * D;
+    d1[1] = d0[1] + dt * (thisAxis[1] * V);
+    r0 = NiAbs(extA[1]);
+    r1 = NiAbs(extB[0] * C[1][0]) + NiAbs(extB[1] * C[1][1]) +
+        NiAbs(extB[2] * C[1][2]);
     rsum = r0 + r1;
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisThis1;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisThis1;
-            direction = -1;
+            side = -1;
         }
     }
 
@@ -592,470 +592,470 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     C[2][0] = thisAxis[2] * boxAxis[0];
     C[2][1] = thisAxis[2] * boxAxis[1];
     C[2][2] = thisAxis[2] * boxAxis[2];
-    d0[2] = thisAxis[2] * centerOffset;
-    d1[2] = d0[2] + dt * (thisAxis[2] * relativeVelocity);
-    r0 = NiAbs(thisExtent[2]);
-    r1 = NiAbs(boxExtent[0] * C[2][0]) + NiAbs(boxExtent[1] * C[2][1]) +
-        NiAbs(boxExtent[2] * C[2][2]);
+    d0[2] = thisAxis[2] * D;
+    d1[2] = d0[2] + dt * (thisAxis[2] * V);
+    r0 = NiAbs(extA[2]);
+    r1 = NiAbs(extB[0] * C[2][0]) + NiAbs(extB[1] * C[2][1]) +
+        NiAbs(extB[2] * C[2][2]);
     rsum = r0 + r1;
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisThis2;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisThis2;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The other box's first axis.
-    r0 = NiAbs(thisExtent[0] * C[0][0]) + NiAbs(thisExtent[1] * C[1][0]) +
-        NiAbs(thisExtent[2] * C[2][0]);
-    r1 = NiAbs(boxExtent[0]);
+    r0 = NiAbs(extA[0] * C[0][0]) + NiAbs(extA[1] * C[1][0]) +
+        NiAbs(extA[2] * C[2][0]);
+    r1 = NiAbs(extB[0]);
     rsum = r0 + r1;
-    u0 = boxAxis[0] * centerOffset;
-    endDistance = u0 + dt * (boxAxis[0] * relativeVelocity);
+    u0 = boxAxis[0] * D;
+    u1 = u0 + dt * (boxAxis[0] * V);
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisBox0;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisBox0;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The other box's second axis.
-    r0 = NiAbs(thisExtent[0] * C[0][1]) + NiAbs(thisExtent[1] * C[1][1]) +
-        NiAbs(thisExtent[2] * C[2][1]);
-    r1 = NiAbs(boxExtent[1]);
+    r0 = NiAbs(extA[0] * C[0][1]) + NiAbs(extA[1] * C[1][1]) +
+        NiAbs(extA[2] * C[2][1]);
+    r1 = NiAbs(extB[1]);
     rsum = r0 + r1;
-    u0 = boxAxis[1] * centerOffset;
-    endDistance = u0 + dt * (boxAxis[1] * relativeVelocity);
+    u0 = boxAxis[1] * D;
+    u1 = u0 + dt * (boxAxis[1] * V);
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisBox1;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisBox1;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The other box's third axis.
-    r0 = NiAbs(thisExtent[0] * C[0][2]) + NiAbs(thisExtent[1] * C[1][2]) +
-        NiAbs(thisExtent[2] * C[2][2]);
-    r1 = NiAbs(boxExtent[2]);
+    r0 = NiAbs(extA[0] * C[0][2]) + NiAbs(extA[1] * C[1][2]) +
+        NiAbs(extA[2] * C[2][2]);
+    r1 = NiAbs(extB[2]);
     rsum = r0 + r1;
-    u0 = boxAxis[2] * centerOffset;
-    endDistance = u0 + dt * (boxAxis[2] * relativeVelocity);
+    u0 = boxAxis[2] * D;
+    u1 = u0 + dt * (boxAxis[2] * V);
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisBox2;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisBox2;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's first axis and the other's first.
-    r0 = NiAbs(thisExtent[1] * C[2][0]) + NiAbs(thisExtent[2] * C[1][0]);
-    r1 = NiAbs(boxExtent[1] * C[0][2]) + NiAbs(boxExtent[2] * C[0][1]);
+    r0 = NiAbs(extA[1] * C[2][0]) + NiAbs(extA[2] * C[1][0]);
+    r1 = NiAbs(extB[1] * C[0][2]) + NiAbs(extB[2] * C[0][1]);
     rsum = r0 + r1;
     u0 = d0[2] * C[1][0] - d0[1] * C[2][0];
-    endDistance = d1[2] * C[1][0] - d1[1] * C[2][0];
+    u1 = d1[2] * C[1][0] - d1[1] * C[2][0];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge00;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge00;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's first axis and the other's second.
-    r0 = NiAbs(thisExtent[1] * C[2][1]) + NiAbs(thisExtent[2] * C[1][1]);
-    r1 = NiAbs(boxExtent[0] * C[0][2]) + NiAbs(boxExtent[2] * C[0][0]);
+    r0 = NiAbs(extA[1] * C[2][1]) + NiAbs(extA[2] * C[1][1]);
+    r1 = NiAbs(extB[0] * C[0][2]) + NiAbs(extB[2] * C[0][0]);
     rsum = r0 + r1;
     u0 = d0[2] * C[1][1] - d0[1] * C[2][1];
-    endDistance = d1[2] * C[1][1] - d1[1] * C[2][1];
+    u1 = d1[2] * C[1][1] - d1[1] * C[2][1];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge01;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge01;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's first axis and the other's third.
-    r0 = NiAbs(thisExtent[1] * C[2][2]) + NiAbs(thisExtent[2] * C[1][2]);
-    r1 = NiAbs(boxExtent[0] * C[0][1]) + NiAbs(boxExtent[1] * C[0][0]);
+    r0 = NiAbs(extA[1] * C[2][2]) + NiAbs(extA[2] * C[1][2]);
+    r1 = NiAbs(extB[0] * C[0][1]) + NiAbs(extB[1] * C[0][0]);
     rsum = r0 + r1;
     u0 = d0[2] * C[1][2] - d0[1] * C[2][2];
-    endDistance = d1[2] * C[1][2] - d1[1] * C[2][2];
+    u1 = d1[2] * C[1][2] - d1[1] * C[2][2];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge02;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge02;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's second axis and the other's first.
-    r0 = NiAbs(thisExtent[0] * C[2][0]) + NiAbs(thisExtent[2] * C[0][0]);
-    r1 = NiAbs(boxExtent[1] * C[1][2]) + NiAbs(boxExtent[2] * C[1][1]);
+    r0 = NiAbs(extA[0] * C[2][0]) + NiAbs(extA[2] * C[0][0]);
+    r1 = NiAbs(extB[1] * C[1][2]) + NiAbs(extB[2] * C[1][1]);
     rsum = r0 + r1;
     u0 = d0[0] * C[2][0] - d0[2] * C[0][0];
-    endDistance = d1[0] * C[2][0] - d1[2] * C[0][0];
+    u1 = d1[0] * C[2][0] - d1[2] * C[0][0];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge10;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge10;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's second axis and the other's second.
-    r0 = NiAbs(thisExtent[0] * C[2][1]) + NiAbs(thisExtent[2] * C[0][1]);
-    r1 = NiAbs(boxExtent[0] * C[1][2]) + NiAbs(boxExtent[2] * C[1][0]);
+    r0 = NiAbs(extA[0] * C[2][1]) + NiAbs(extA[2] * C[0][1]);
+    r1 = NiAbs(extB[0] * C[1][2]) + NiAbs(extB[2] * C[1][0]);
     rsum = r0 + r1;
     u0 = d0[0] * C[2][1] - d0[2] * C[0][1];
-    endDistance = d1[0] * C[2][1] - d1[2] * C[0][1];
+    u1 = d1[0] * C[2][1] - d1[2] * C[0][1];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge11;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge11;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's second axis and the other's third.
-    r0 = NiAbs(thisExtent[0] * C[2][2]) + NiAbs(thisExtent[2] * C[0][2]);
-    r1 = NiAbs(boxExtent[0] * C[1][1]) + NiAbs(boxExtent[1] * C[1][0]);
+    r0 = NiAbs(extA[0] * C[2][2]) + NiAbs(extA[2] * C[0][2]);
+    r1 = NiAbs(extB[0] * C[1][1]) + NiAbs(extB[1] * C[1][0]);
     rsum = r0 + r1;
     u0 = d0[0] * C[2][2] - d0[2] * C[0][2];
-    endDistance = d1[0] * C[2][2] - d1[2] * C[0][2];
+    u1 = d1[0] * C[2][2] - d1[2] * C[0][2];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge12;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge12;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's third axis and the other's first.
-    r0 = NiAbs(thisExtent[0] * C[1][0]) + NiAbs(thisExtent[1] * C[0][0]);
-    r1 = NiAbs(boxExtent[1] * C[2][2]) + NiAbs(boxExtent[2] * C[2][1]);
+    r0 = NiAbs(extA[0] * C[1][0]) + NiAbs(extA[1] * C[0][0]);
+    r1 = NiAbs(extB[1] * C[2][2]) + NiAbs(extB[2] * C[2][1]);
     rsum = r0 + r1;
     u0 = d0[1] * C[0][0] - d0[0] * C[1][0];
-    endDistance = d1[1] * C[0][0] - d1[0] * C[1][0];
+    u1 = d1[1] * C[0][0] - d1[0] * C[1][0];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge20;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge20;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's third axis and the other's second.
-    r0 = NiAbs(thisExtent[0] * C[1][1]) + NiAbs(thisExtent[1] * C[0][1]);
-    r1 = NiAbs(boxExtent[0] * C[2][2]) + NiAbs(boxExtent[2] * C[2][0]);
+    r0 = NiAbs(extA[0] * C[1][1]) + NiAbs(extA[1] * C[0][1]);
+    r1 = NiAbs(extB[0] * C[2][2]) + NiAbs(extB[2] * C[2][0]);
     rsum = r0 + r1;
     u0 = d0[1] * C[0][1] - d0[0] * C[1][1];
-    endDistance = d1[1] * C[0][1] - d1[0] * C[1][1];
+    u1 = d1[1] * C[0][1] - d1[0] * C[1][1];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge21;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge21;
-            direction = -1;
+            side = -1;
         }
     }
 
     // The cross product of this box's third axis and the other's third.
-    r0 = NiAbs(thisExtent[0] * C[1][2]) + NiAbs(thisExtent[1] * C[0][2]);
-    r1 = NiAbs(boxExtent[0] * C[2][1]) + NiAbs(boxExtent[1] * C[2][0]);
+    r0 = NiAbs(extA[0] * C[1][2]) + NiAbs(extA[1] * C[0][2]);
+    r1 = NiAbs(extB[0] * C[2][1]) + NiAbs(extB[1] * C[2][0]);
     rsum = r0 + r1;
     u0 = d0[1] * C[0][2] - d0[0] * C[1][2];
-    endDistance = d1[1] * C[0][2] - d1[0] * C[1][2];
+    u1 = d1[1] * C[0][2] - d1[0] * C[1][2];
     if (u0 > rsum)
     {
-        if (endDistance > rsum)
+        if (u1 > rsum)
         {
             return 0;
         }
-        crossingTime = dt * (rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge22;
-            direction = +1;
+            side = +1;
         }
     }
     else if (u0 < -rsum)
     {
-        if (endDistance < -rsum)
+        if (u1 < -rsum)
         {
             return 0;
         }
-        crossingTime = dt * (-rsum - u0) / (endDistance - u0);
-        if (crossingTime > latestTime)
+        crossingTime = dt * (-rsum - u0) / (u1 - u0);
+        if (crossingTime > tmax)
         {
-            latestTime = crossingTime;
+            tmax = crossingTime;
             type = kAxisEdge22;
-            direction = -1;
+            side = -1;
         }
     }
 
-    t = latestTime;
+    t = tmax;
 
     // The point of contact.
     const float tolerance = 1e-06f;
     int i, j;
-    float x[3], y[3], ad, bd, denominator, tmp;
+    float x[3], y[3], ad, bd, div, tmp;
     NiPoint3 offsetAtContact;
     const NiPoint3& thisVelocity = m_pRoot->GetVelocity();
     const NiPoint3& boxVelocity = box.m_pRoot->GetVelocity();
@@ -1072,11 +1072,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         {
             if (C[i][j] > 0.0f)
             {
-                y[j] = -direction * boxExtent[j];
+                y[j] = -side * extB[j];
             }
             else if (C[i][j] < 0.0f)
             {
-                y[j] = direction * boxExtent[j];
+                y[j] = side * extB[j];
             }
             else
             {
@@ -1096,11 +1096,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         {
             if (C[i][j] > 0.0f)
             {
-                x[i] = direction * thisExtent[i];
+                x[i] = side * extA[i];
             }
             else if (C[i][j] < 0.0f)
             {
-                x[i] = -direction * thisExtent[i];
+                x[i] = -side * extA[i];
             }
             else
             {
@@ -1114,11 +1114,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[2][0] > 0.0f)
         {
-            x[1] = -direction * thisExtent[1];
+            x[1] = -side * extA[1];
         }
         else if (C[2][0] < 0.0f)
         {
-            x[1] = direction * thisExtent[1];
+            x[1] = side * extA[1];
         }
         else
         {
@@ -1126,11 +1126,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][0] > 0.0f)
         {
-            x[2] = direction * thisExtent[2];
+            x[2] = side * extA[2];
         }
         else if (C[1][0] < 0.0f)
         {
-            x[2] = -direction * thisExtent[2];
+            x[2] = -side * extA[2];
         }
         else
         {
@@ -1138,11 +1138,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][2] > 0.0f)
         {
-            y[1] = -direction * boxExtent[1];
+            y[1] = -side * extB[1];
         }
         else if (C[0][2] < 0.0f)
         {
-            y[1] = direction * boxExtent[1];
+            y[1] = side * extB[1];
         }
         else
         {
@@ -1150,24 +1150,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][1] > 0.0f)
         {
-            y[2] = direction * boxExtent[2];
+            y[2] = side * extB[2];
         }
         else if (C[0][1] < 0.0f)
         {
-            y[2] = -direction * boxExtent[2];
+            y[2] = -side * extB[2];
         }
         else
         {
             y[2] = 0.0f;
         }
-        denominator = 1.0f - C[0][0] * C[0][0];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[0][0] * C[0][0];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[0] * offsetAtContact;
             bd = boxAxis[0] * offsetAtContact;
             tmp = C[1][0] * x[1] + C[2][0] * x[2] - bd;
-            x[0] = (ad + C[0][0] * tmp + C[0][1] * y[1] + C[0][2] * y[2]) / denominator;
+            x[0] = (ad + C[0][0] * tmp + C[0][1] * y[1] + C[0][2] * y[2]) / div;
         }
         else
         {
@@ -1180,11 +1180,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[2][1] > 0.0f)
         {
-            x[1] = -direction * thisExtent[1];
+            x[1] = -side * extA[1];
         }
         else if (C[2][1] < 0.0f)
         {
-            x[1] = direction * thisExtent[1];
+            x[1] = side * extA[1];
         }
         else
         {
@@ -1192,11 +1192,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][1] > 0.0f)
         {
-            x[2] = direction * thisExtent[2];
+            x[2] = side * extA[2];
         }
         else if (C[1][1] < 0.0f)
         {
-            x[2] = -direction * thisExtent[2];
+            x[2] = -side * extA[2];
         }
         else
         {
@@ -1204,11 +1204,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][2] > 0.0f)
         {
-            y[0] = direction * boxExtent[0];
+            y[0] = side * extB[0];
         }
         else if (C[0][2] < 0.0f)
         {
-            y[0] = -direction * boxExtent[0];
+            y[0] = -side * extB[0];
         }
         else
         {
@@ -1216,24 +1216,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][0] > 0.0f)
         {
-            y[2] = -direction * boxExtent[2];
+            y[2] = -side * extB[2];
         }
         else if (C[0][0] < 0.0f)
         {
-            y[2] = direction * boxExtent[2];
+            y[2] = side * extB[2];
         }
         else
         {
             y[2] = 0.0f;
         }
-        denominator = 1.0f - C[0][1] * C[0][1];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[0][1] * C[0][1];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[0] * offsetAtContact;
             bd = boxAxis[1] * offsetAtContact;
             tmp = C[1][1] * x[1] + C[2][1] * x[2] - bd;
-            x[0] = (ad + C[0][1] * tmp + C[0][0] * y[0] + C[0][2] * y[2]) / denominator;
+            x[0] = (ad + C[0][1] * tmp + C[0][0] * y[0] + C[0][2] * y[2]) / div;
         }
         else
         {
@@ -1246,11 +1246,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[2][2] > 0.0f)
         {
-            x[1] = -direction * thisExtent[1];
+            x[1] = -side * extA[1];
         }
         else if (C[2][2] < 0.0f)
         {
-            x[1] = direction * thisExtent[1];
+            x[1] = side * extA[1];
         }
         else
         {
@@ -1258,11 +1258,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][2] > 0.0f)
         {
-            x[2] = direction * thisExtent[2];
+            x[2] = side * extA[2];
         }
         else if (C[1][2] < 0.0f)
         {
-            x[2] = -direction * thisExtent[2];
+            x[2] = -side * extA[2];
         }
         else
         {
@@ -1270,11 +1270,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][1] > 0.0f)
         {
-            y[0] = -direction * boxExtent[0];
+            y[0] = -side * extB[0];
         }
         else if (C[0][1] < 0.0f)
         {
-            y[0] = direction * boxExtent[0];
+            y[0] = side * extB[0];
         }
         else
         {
@@ -1282,24 +1282,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][0] > 0.0f)
         {
-            y[1] = direction * boxExtent[1];
+            y[1] = side * extB[1];
         }
         else if (C[0][0] < 0.0f)
         {
-            y[1] = -direction * boxExtent[1];
+            y[1] = -side * extB[1];
         }
         else
         {
             y[1] = 0.0f;
         }
-        denominator = 1.0f - C[0][2] * C[0][2];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[0][2] * C[0][2];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[0] * offsetAtContact;
             bd = boxAxis[2] * offsetAtContact;
             tmp = C[1][2] * x[1] + C[2][2] * x[2] - bd;
-            x[0] = (ad + C[0][2] * tmp + C[0][0] * y[0] + C[0][1] * y[1]) / denominator;
+            x[0] = (ad + C[0][2] * tmp + C[0][0] * y[0] + C[0][1] * y[1]) / div;
         }
         else
         {
@@ -1312,11 +1312,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[2][0] > 0.0f)
         {
-            x[0] = direction * thisExtent[0];
+            x[0] = side * extA[0];
         }
         else if (C[2][0] < 0.0f)
         {
-            x[0] = -direction * thisExtent[0];
+            x[0] = -side * extA[0];
         }
         else
         {
@@ -1324,11 +1324,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][0] > 0.0f)
         {
-            x[2] = -direction * thisExtent[2];
+            x[2] = -side * extA[2];
         }
         else if (C[0][0] < 0.0f)
         {
-            x[2] = direction * thisExtent[2];
+            x[2] = side * extA[2];
         }
         else
         {
@@ -1336,11 +1336,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][2] > 0.0f)
         {
-            y[1] = -direction * boxExtent[1];
+            y[1] = -side * extB[1];
         }
         else if (C[1][2] < 0.0f)
         {
-            y[1] = direction * boxExtent[1];
+            y[1] = side * extB[1];
         }
         else
         {
@@ -1348,24 +1348,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][1] > 0.0f)
         {
-            y[2] = direction * boxExtent[2];
+            y[2] = side * extB[2];
         }
         else if (C[1][1] < 0.0f)
         {
-            y[2] = -direction * boxExtent[2];
+            y[2] = -side * extB[2];
         }
         else
         {
             y[2] = 0.0f;
         }
-        denominator = 1.0f - C[1][0] * C[1][0];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[1][0] * C[1][0];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[1] * offsetAtContact;
             bd = boxAxis[0] * offsetAtContact;
             tmp = C[0][0] * x[0] + C[2][0] * x[2] - bd;
-            x[1] = (ad + C[1][0] * tmp + C[1][1] * y[1] + C[1][2] * y[2]) / denominator;
+            x[1] = (ad + C[1][0] * tmp + C[1][1] * y[1] + C[1][2] * y[2]) / div;
         }
         else
         {
@@ -1378,11 +1378,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[2][1] > 0.0f)
         {
-            x[0] = direction * thisExtent[0];
+            x[0] = side * extA[0];
         }
         else if (C[2][1] < 0.0f)
         {
-            x[0] = -direction * thisExtent[0];
+            x[0] = -side * extA[0];
         }
         else
         {
@@ -1390,11 +1390,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][1] > 0.0f)
         {
-            x[2] = -direction * thisExtent[2];
+            x[2] = -side * extA[2];
         }
         else if (C[0][1] < 0.0f)
         {
-            x[2] = direction * thisExtent[2];
+            x[2] = side * extA[2];
         }
         else
         {
@@ -1402,11 +1402,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][2] > 0.0f)
         {
-            y[0] = direction * boxExtent[0];
+            y[0] = side * extB[0];
         }
         else if (C[1][2] < 0.0f)
         {
-            y[0] = -direction * boxExtent[0];
+            y[0] = -side * extB[0];
         }
         else
         {
@@ -1414,24 +1414,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][0] > 0.0f)
         {
-            y[2] = -direction * boxExtent[2];
+            y[2] = -side * extB[2];
         }
         else if (C[1][0] < 0.0f)
         {
-            y[2] = direction * boxExtent[2];
+            y[2] = side * extB[2];
         }
         else
         {
             y[2] = 0.0f;
         }
-        denominator = 1.0f - C[1][1] * C[1][1];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[1][1] * C[1][1];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[1] * offsetAtContact;
             bd = boxAxis[1] * offsetAtContact;
             tmp = C[0][1] * x[0] + C[2][1] * x[2] - bd;
-            x[1] = (ad + C[1][1] * tmp + C[1][0] * y[0] + C[1][2] * y[2]) / denominator;
+            x[1] = (ad + C[1][1] * tmp + C[1][0] * y[0] + C[1][2] * y[2]) / div;
         }
         else
         {
@@ -1444,11 +1444,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[2][2] > 0.0f)
         {
-            x[0] = direction * thisExtent[0];
+            x[0] = side * extA[0];
         }
         else if (C[2][2] < 0.0f)
         {
-            x[0] = -direction * thisExtent[0];
+            x[0] = -side * extA[0];
         }
         else
         {
@@ -1456,11 +1456,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][2] > 0.0f)
         {
-            x[2] = -direction * thisExtent[2];
+            x[2] = -side * extA[2];
         }
         else if (C[0][2] < 0.0f)
         {
-            x[2] = direction * thisExtent[2];
+            x[2] = side * extA[2];
         }
         else
         {
@@ -1468,11 +1468,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][1] > 0.0f)
         {
-            y[0] = -direction * boxExtent[0];
+            y[0] = -side * extB[0];
         }
         else if (C[1][1] < 0.0f)
         {
-            y[0] = direction * boxExtent[0];
+            y[0] = side * extB[0];
         }
         else
         {
@@ -1480,24 +1480,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[1][0] > 0.0f)
         {
-            y[1] = direction * boxExtent[1];
+            y[1] = side * extB[1];
         }
         else if (C[1][0] < 0.0f)
         {
-            y[1] = -direction * boxExtent[1];
+            y[1] = -side * extB[1];
         }
         else
         {
             y[1] = 0.0f;
         }
-        denominator = 1.0f - C[1][2] * C[1][2];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[1][2] * C[1][2];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[1] * offsetAtContact;
             bd = boxAxis[2] * offsetAtContact;
             tmp = C[0][2] * x[0] + C[2][2] * x[2] - bd;
-            x[1] = (ad + C[1][2] * tmp + C[1][0] * y[0] + C[1][1] * y[1]) / denominator;
+            x[1] = (ad + C[1][2] * tmp + C[1][0] * y[0] + C[1][1] * y[1]) / div;
         }
         else
         {
@@ -1510,11 +1510,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[1][0] > 0.0f)
         {
-            x[0] = -direction * thisExtent[0];
+            x[0] = -side * extA[0];
         }
         else if (C[1][0] < 0.0f)
         {
-            x[0] = direction * thisExtent[0];
+            x[0] = side * extA[0];
         }
         else
         {
@@ -1522,11 +1522,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][0] > 0.0f)
         {
-            x[1] = direction * thisExtent[1];
+            x[1] = side * extA[1];
         }
         else if (C[0][0] < 0.0f)
         {
-            x[1] = -direction * thisExtent[1];
+            x[1] = -side * extA[1];
         }
         else
         {
@@ -1534,11 +1534,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[2][2] > 0.0f)
         {
-            y[1] = -direction * boxExtent[1];
+            y[1] = -side * extB[1];
         }
         else if (C[2][2] < 0.0f)
         {
-            y[1] = direction * boxExtent[1];
+            y[1] = side * extB[1];
         }
         else
         {
@@ -1546,24 +1546,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[2][1] > 0.0f)
         {
-            y[2] = direction * boxExtent[2];
+            y[2] = side * extB[2];
         }
         else if (C[2][1] < 0.0f)
         {
-            y[2] = -direction * boxExtent[2];
+            y[2] = -side * extB[2];
         }
         else
         {
             y[2] = 0.0f;
         }
-        denominator = 1.0f - C[2][0] * C[2][0];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[2][0] * C[2][0];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[2] * offsetAtContact;
             bd = boxAxis[0] * offsetAtContact;
             tmp = C[0][0] * x[0] + C[1][0] * x[1] - bd;
-            x[2] = (ad + C[2][0] * tmp + C[2][1] * y[1] + C[2][2] * y[2]) / denominator;
+            x[2] = (ad + C[2][0] * tmp + C[2][1] * y[1] + C[2][2] * y[2]) / div;
         }
         else
         {
@@ -1576,11 +1576,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[1][1] > 0.0f)
         {
-            x[0] = -direction * thisExtent[0];
+            x[0] = -side * extA[0];
         }
         else if (C[1][1] < 0.0f)
         {
-            x[0] = direction * thisExtent[0];
+            x[0] = side * extA[0];
         }
         else
         {
@@ -1588,11 +1588,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][1] > 0.0f)
         {
-            x[1] = direction * thisExtent[1];
+            x[1] = side * extA[1];
         }
         else if (C[0][1] < 0.0f)
         {
-            x[1] = -direction * thisExtent[1];
+            x[1] = -side * extA[1];
         }
         else
         {
@@ -1600,11 +1600,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[2][2] > 0.0f)
         {
-            y[0] = direction * boxExtent[0];
+            y[0] = side * extB[0];
         }
         else if (C[2][2] < 0.0f)
         {
-            y[0] = -direction * boxExtent[0];
+            y[0] = -side * extB[0];
         }
         else
         {
@@ -1612,24 +1612,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[2][0] > 0.0f)
         {
-            y[2] = -direction * boxExtent[2];
+            y[2] = -side * extB[2];
         }
         else if (C[2][0] < 0.0f)
         {
-            y[2] = direction * boxExtent[2];
+            y[2] = side * extB[2];
         }
         else
         {
             y[2] = 0.0f;
         }
-        denominator = 1.0f - C[2][1] * C[2][1];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[2][1] * C[2][1];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[2] * offsetAtContact;
             bd = boxAxis[1] * offsetAtContact;
             tmp = C[0][1] * x[0] + C[1][1] * x[1] - bd;
-            x[2] = (ad + C[2][1] * tmp + C[2][0] * y[0] + C[2][2] * y[2]) / denominator;
+            x[2] = (ad + C[2][1] * tmp + C[2][0] * y[0] + C[2][2] * y[2]) / div;
         }
         else
         {
@@ -1642,11 +1642,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
     {
         if (C[1][2] > 0.0f)
         {
-            x[0] = -direction * thisExtent[0];
+            x[0] = -side * extA[0];
         }
         else if (C[1][2] < 0.0f)
         {
-            x[0] = direction * thisExtent[0];
+            x[0] = side * extA[0];
         }
         else
         {
@@ -1654,11 +1654,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[0][2] > 0.0f)
         {
-            x[1] = direction * thisExtent[1];
+            x[1] = side * extA[1];
         }
         else if (C[0][2] < 0.0f)
         {
-            x[1] = -direction * thisExtent[1];
+            x[1] = -side * extA[1];
         }
         else
         {
@@ -1666,11 +1666,11 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[2][1] > 0.0f)
         {
-            y[0] = -direction * boxExtent[0];
+            y[0] = -side * extB[0];
         }
         else if (C[2][1] < 0.0f)
         {
-            y[0] = direction * boxExtent[0];
+            y[0] = side * extB[0];
         }
         else
         {
@@ -1678,24 +1678,24 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
         }
         if (C[2][0] > 0.0f)
         {
-            y[1] = direction * boxExtent[1];
+            y[1] = side * extB[1];
         }
         else if (C[2][0] < 0.0f)
         {
-            y[1] = -direction * boxExtent[1];
+            y[1] = -side * extB[1];
         }
         else
         {
             y[1] = 0.0f;
         }
-        denominator = 1.0f - C[2][2] * C[2][2];
-        if (NiAbs(denominator) > tolerance)
+        div = 1.0f - C[2][2] * C[2][2];
+        if (NiAbs(div) > tolerance)
         {
-            offsetAtContact = centerOffset + t * relativeVelocity;
+            offsetAtContact = D + t * V;
             ad = thisAxis[2] * offsetAtContact;
             bd = boxAxis[2] * offsetAtContact;
             tmp = C[0][2] * x[0] + C[1][2] * x[1] - bd;
-            x[2] = (ad + C[2][2] * tmp + C[2][0] * y[0] + C[2][1] * y[1]) / denominator;
+            x[2] = (ad + C[2][2] * tmp + C[2][0] * y[0] + C[2][1] * y[1]) / div;
         }
         else
         {

@@ -293,24 +293,24 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             extra = (extra > 0.0f) ? extra : 0.0f;
 
             float distSq = CombatUtilities::CalculateDistanceSquared(pactor, ptarget);
-            float pathDist = 0.0f;
+            float fdistanceDelta = 0.0f;
             if (distSq >= fDistance * fDistance)
-                pathDist = apPath->GetPathDistance();
+                fdistanceDelta = apPath->GetPathDistance();
 
             float denom = fCombatFollowTargetMatchSpeedTime_uValue_str;
             float speedA = CombatPath::CalculateSpeed(pactor, apPath->eSpeed);
             float speedB = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_RUN);
-            float speed = pathDist / denom + extra;
+            float speed = fdistanceDelta / denom + extra;
             if (speed <= speedA)
                 speedA = (speed < speedB) ? speedB : speed;
             apPath->SetSpeed(speedA);
 
-            if (pathDist < (Flags.TestBit(1) ? fCombatFollowTargetMatchAimDistanceMax_uValue_str : fCombatFollowTargetMatchAimDistanceMin_uValue_str))
+            if (fdistanceDelta < (Flags.TestBit(1) ? fCombatFollowTargetMatchAimDistanceMax_uValue_str : fCombatFollowTargetMatchAimDistanceMin_uValue_str))
                 Flags.SetFlag(2);
             else
                 Flags.ClearFlag(2);
 
-            if (pathDist < (Flags.TestBit(2) ? fCombatFollowTargetMatchStanceDistanceMax_uValue_str : fCombatFollowTargetMatchStanceDistanceMin_uValue_str))
+            if (fdistanceDelta < (Flags.TestBit(2) ? fCombatFollowTargetMatchStanceDistanceMax_uValue_str : fCombatFollowTargetMatchStanceDistanceMin_uValue_str))
                 Flags.SetFlag(4);
             else
                 Flags.ClearFlag(4);

@@ -218,15 +218,15 @@ extern int TESPackage_GetObjectTypeFromForm(TESForm *);
 
 // src: PC_PDB_2019 0x14070ede0
 void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
-    Actor *actor = arContext.rParams->pActor;
-    if (!actor->pCurrentProcess) return;
+    Actor *ractor = arContext.rParams->pActor;
+    if (!ractor->pCurrentProcess) return;
     BGSProcedureUseWeaponExecState &rexecState = *arContext.rExecState;
     if (rexecState.pWeaponObject || rexecState.uiWeaponType) return;
-    BGSPackageDataList &data = *arContext.rParams->pData;
+    BGSPackageDataList &ppackData = *arContext.rParams->pData;
     AllocateLocation(arContext, 0, rexecState.pLocation);
-    AITargetContext targContext(actor, arContext.rParams->pPackage);
-    IAITarget *pattackItem = static_cast<BGSPackageDataTarget *>(Parameters.GetParam(2, data));
-    rexecState.hAttacker = actor->GetHandle();
+    AITargetContext targContext(ractor, arContext.rParams->pPackage);
+    IAITarget *pattackItem = static_cast<BGSPackageDataTarget *>(Parameters.GetParam(2, ppackData));
+    rexecState.hAttacker = ractor->GetHandle();
     rexecState.hAttackTarget = pattackItem->GetTargetHandle(targContext);
     NiPointer<TESObjectREFR> spattackTarget;
     RefManager::GetSmartPointer(rexecState.hAttackTarget, spattackTarget);
@@ -237,7 +237,7 @@ void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
     }
     if (!rexecState.pWeaponObject && !rexecState.uiWeaponType) {
         TESForm *weapon = 0;
-        PackageTarget *ptargetWeapon = Parameters.GetParam(1, data)->target;
+        PackageTarget *ptargetWeapon = Parameters.GetParam(1, ppackData)->target;
         switch (ptargetWeapon->GetTargType()) {
         case PTT_OBJECT:
         {
@@ -252,13 +252,13 @@ void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
         case PTT_SELF: {
             BSPointerHandleSmartPointer<RefManager> spweaponRef(ptargetWeapon->GetTargReference());
             if (spweaponRef) {
-                BGSEquipIndex weaponEquipIndex = actor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>());
-                weapon = actor->GetCurrentWeapon(weaponEquipIndex).pObject;
+                BGSEquipIndex weaponEquipIndex = ractor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>());
+                weapon = ractor->GetCurrentWeapon(weaponEquipIndex).pObject;
             }
             break;
         }
         default: {
-            AITargetContext targetContext(actor, arContext.rParams->pPackage);
+            AITargetContext targetContext(ractor, arContext.rParams->pPackage);
             BSPointerHandleSmartPointer<RefManager> spweaponRef(ptargetWeapon->GetRef(targetContext));
             if (spweaponRef) weapon = spweaponRef->pBaseObject;
         }

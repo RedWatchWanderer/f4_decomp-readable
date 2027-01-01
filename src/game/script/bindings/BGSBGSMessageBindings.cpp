@@ -1255,9 +1255,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSMessage_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument);
+    void* self = BSScript_TypeTraits_BGSMessage_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -1416,9 +1416,9 @@ bool CallStub(
     Variable& arRetValue)
 {
     bool ok = true;
-    void* obj = BSScript_TypeTraits_BGSMessage_ExtractFromVariable(&arSelf, apVM);
-    if (obj) {
-        apStub(apVM, auiStackID, obj, p1, p2, p3, p4, p5, p6);
+    void* self = BSScript_TypeTraits_BGSMessage_ExtractFromVariable(&arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2, p3, p4, p5, p6);
     } else {
         ok = false;
     }

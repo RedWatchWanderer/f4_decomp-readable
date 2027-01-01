@@ -307,7 +307,7 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                                 BSCullingGroup& aUmbraCullingGroup, GroupArray& aRoomAndPortalGroups, bool abExcludeRoomsAndPortals) {
     MemoryContext context(0x19);
     ShadowSceneNode* pShadowSceneNode = BSShaderManager_St;
-    BSPortalGraphEntry* pEntry = apCullingProcess->pPortalGraphEntry;
+    BSPortalGraphEntry* ppgentry = apCullingProcess->pPortalGraphEntry;
     BSCullingGroup* pGroups = static_cast<BSCullingGroup*>(aRoomAndPortalGroups.pBuffer);
     if (pGroups) {
         unsigned uiGroups = aRoomAndPortalGroups.size;
@@ -331,11 +331,11 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                 if (pNode2) {
                     NiAVObject* pSub = pNode2->GetAt(0);
                     if (pSub && !pSub->GetAppCulled()) {
-                        NiNode* pSubNode = pSub->IsNode();
-                        if (pSubNode) {
-                            AddVisibleChild(pSubNode, 0, aNonShadowCullingGroup);
-                            AddVisibleChild(pSubNode, 1, aNonShadowCullingGroup);
-                            AddVisibleChild(pSubNode, 2, aCullingGroup);
+                        NiNode* pvarobjnode = pSub->IsNode();
+                        if (pvarobjnode) {
+                            AddVisibleChild(pvarobjnode, 0, aNonShadowCullingGroup);
+                            AddVisibleChild(pvarobjnode, 1, aNonShadowCullingGroup);
+                            AddVisibleChild(pvarobjnode, 2, aCullingGroup);
                         }
                     }
                     AddVisibleChild(pNode2, 1, aNonShadowCullingGroup);
@@ -343,9 +343,9 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                 }
             }
         }
-        bool bVisibleUnboundSpace = pEntry->bVisibleUnboundSpace;
+        bool bVisibleUnboundSpace = ppgentry->bVisibleUnboundSpace;
         NiNode* pRoot = pShadowSceneNode->GetAt(3)->IsNode();
-        BSPortalGraph* pPortalGraph = pEntry->pPortalGraph;
+        BSPortalGraph* pPortalGraph = ppgentry->pPortalGraph;
         SetGroupsAllocSize(aRoomAndPortalGroups, pPortalGraph->lMultiBoundRoomList.size * 10);
         if (bVisibleUnboundSpace) {
             if (!DrawWorld_pInterior) {
@@ -371,27 +371,27 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                                 continue;
                             if (DrawWorld_bFixedWorld && j == 2)
                                 continue;
-                            NiNode* pSubNode = pSub->IsNode();
-                            if (pSubNode) {
-                                if (pSubNode->GetAppCulled())
+                            NiNode* pchnode = pSub->IsNode();
+                            if (pchnode) {
+                                if (pchnode->GetAppCulled())
                                     continue;
-                                unsigned k = 0;
+                                unsigned inodeiter = 0;
                                 if (j == 3 || j == 9) {
-                                    for (; k < pSubNode->GetArrayCount(); ++k) {
-                                        NiAVObject* pObj = pSubNode->m_kChildren.GetAt(k);
-                                        if (!pObj || pObj->GetAppCulled())
+                                    for (; inodeiter < pchnode->GetArrayCount(); ++inodeiter) {
+                                        NiAVObject* paddobj = pchnode->m_kChildren.GetAt(inodeiter);
+                                        if (!paddobj || paddobj->GetAppCulled())
                                             continue;
-                                        if (j == 3 && pObj->GetRTTI() == &NiNode_ms_RTTI) {
-                                            AddChildren(static_cast<NiNode*>(pObj), aCullingGroup);
+                                        if (j == 3 && paddobj->GetRTTI() == &NiNode_ms_RTTI) {
+                                            AddChildren(static_cast<NiNode*>(paddobj), aCullingGroup);
                                         } else
-                                            aCullingGroup.Add(pObj, pObj->m_kWorldBound, 0);
+                                            aCullingGroup.Add(paddobj, paddobj->m_kWorldBound, 0);
                                     }
                                 } else if (j == 2) {
                                     if (!bShadowsOnly) {
-                                        for (; k < pSubNode->GetArrayCount(); ++k) {
-                                            NiAVObject* pObj = pSubNode->m_kChildren.GetAt(k);
-                                            if (pObj && !pObj->GetAppCulled())
-                                                aNonShadowCullingGroup.Add(pObj, pObj->m_kWorldBound, 0);
+                                        for (; inodeiter < pchnode->GetArrayCount(); ++inodeiter) {
+                                            NiAVObject* paddobj = pchnode->m_kChildren.GetAt(inodeiter);
+                                            if (paddobj && !paddobj->GetAppCulled())
+                                                aNonShadowCullingGroup.Add(paddobj, paddobj->m_kWorldBound, 0);
                                         }
                                     }
                                 }
@@ -412,38 +412,38 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                             continue;
                         if (i == 0 || i == 1 || i == 4)
                             continue;
-                        NiNode* pNode = pChild->IsNode();
-                        if (!pNode || pNode->GetAppCulled())
+                        NiNode* pchnode = pChild->IsNode();
+                        if (!pchnode || pchnode->GetAppCulled())
                             continue;
                         unsigned k = 0;
                         if (i == 3 || i == 9) {
-                            for (; k < pNode->GetArrayCount(); ++k) {
-                                NiAVObject* pObj = pNode->m_kChildren.GetAt(k);
-                                if (!pObj || pObj->GetAppCulled())
+                            for (; k < pchnode->GetArrayCount(); ++k) {
+                                NiAVObject* paddobj = pchnode->m_kChildren.GetAt(k);
+                                if (!paddobj || paddobj->GetAppCulled())
                                     continue;
-                                if (i == 3 && pObj->GetRTTI() == &NiNode_ms_RTTI) {
-                                    AddChildren(static_cast<NiNode*>(pObj), aCullingGroup);
+                                if (i == 3 && paddobj->GetRTTI() == &NiNode_ms_RTTI) {
+                                    AddChildren(static_cast<NiNode*>(paddobj), aCullingGroup);
                                 } else
-                                    aCullingGroup.Add(pObj, pObj->m_kWorldBound, 0);
+                                    aCullingGroup.Add(paddobj, paddobj->m_kWorldBound, 0);
                             }
                         } else if (i != 2) {
                             // Only the room branch remains once we set aside the non-shadow children.
                             if (i != 7)
                                 continue;
-                            for (; k < pNode->GetArrayCount(); ++k) {
-                                NiAVObject* pObj = pNode->m_kChildren.GetAt(k);
-                                BSMultiBoundNode* pMultiBound = pObj->IsMultiBoundNode();
-                                if (pMultiBound && pMultiBound->GetMultiBoundRoom()) {
+                            for (; k < pchnode->GetArrayCount(); ++k) {
+                                NiAVObject* pObj = pchnode->m_kChildren.GetAt(k);
+                                BSMultiBoundNode* pmbnode = pObj->IsMultiBoundNode();
+                                if (pmbnode && pmbnode->GetMultiBoundRoom()) {
                                     if (!abExcludeRoomsAndPortals) {
-                                        BSMultiBoundRoom* pRoom = pMultiBound->GetMultiBoundRoom();
+                                        BSMultiBoundRoom* pRoom = pmbnode->GetMultiBoundRoom();
                                         BSCullingGroup& group = AddGroup(aRoomAndPortalGroups);
                                         group.StartAdding(apCullingProcess->m_pkCamera);
                                         group.bCallFadeNodeOnVisible = true;
-                                        group.SetCompoundFrustum(pEntry->GetVisibilityFromMap(pRoom));
+                                        group.SetCompoundFrustum(ppgentry->GetVisibilityFromMap(pRoom));
                                         for (unsigned m = 0; m < pRoom->GetArrayCount(); ++m) {
-                                            NiAVObject* pLeaf = pRoom->m_kChildren.GetAt(m);
-                                            if (pLeaf && !pLeaf->GetAppCulled())
-                                                group.Add(pLeaf, pLeaf->m_kWorldBound, 0);
+                                            NiAVObject* pchobj = pRoom->m_kChildren.GetAt(m);
+                                            if (pchobj && !pchobj->GetAppCulled())
+                                                group.Add(pchobj, pchobj->m_kWorldBound, 0);
                                         }
                                     }
                                 } else if (!pObj->GetAppCulled())
@@ -451,10 +451,10 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                             }
                         } else {
                             if (!bShadowsOnly) {
-                                for (; k < pNode->GetArrayCount(); ++k) {
-                                    NiAVObject* pObj = pNode->m_kChildren.GetAt(k);
-                                    if (pObj && !pObj->GetAppCulled())
-                                        aNonShadowCullingGroup.Add(pObj, pObj->m_kWorldBound, 0);
+                                for (; k < pchnode->GetArrayCount(); ++k) {
+                                    NiAVObject* paddobj = pchnode->m_kChildren.GetAt(k);
+                                    if (paddobj && !paddobj->GetAppCulled())
+                                        aNonShadowCullingGroup.Add(paddobj, paddobj->m_kWorldBound, 0);
                                 }
                             }
                         }
@@ -464,15 +464,15 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
         } else if (!bShadowsOnly)
             aNonShadowCullingGroup.Add(DrawWorld_pWaterRoot, DrawWorld_pWaterRoot->m_kWorldBound, 0);
 
-        if (!BSShaderManager_St->pBSPortalGraph || !BSShaderManager_St->pBSPortalGraph->IsCompatibleEntry(pEntry)) {
+        if (!BSShaderManager_St->pBSPortalGraph || !BSShaderManager_St->pBSPortalGraph->IsCompatibleEntry(ppgentry)) {
             pPortalGraph = BSShaderManager_St->pBSPortalGraph;
-            pEntry->SetPortalGraph(pPortalGraph);
-            pEntry->uiWorldID = pPortalGraph ? pPortalGraph->uiWorldID : 0;
-            pEntry->ClearVisibility();
+            ppgentry->SetPortalGraph(pPortalGraph);
+            ppgentry->uiWorldID = pPortalGraph ? pPortalGraph->uiWorldID : 0;
+            ppgentry->ClearVisibility();
         }
-        if (pEntry->bEnableAccumulation && !BSPreCulledObjects::QEnabled()) {
+        if (ppgentry->bEnableAccumulation && !BSPreCulledObjects::QEnabled()) {
             RoomArray* pRooms;
-            if (pPortalGraph && (pRooms = &pEntry->lMultiBoundRoomAccumList)) {
+            if (pPortalGraph && (pRooms = &ppgentry->lMultiBoundRoomAccumList)) {
                 RoomArray::iterator it = pRooms->begin(), last = pRooms->end();
                 for (; it != last; ++it) {
                     RoomPtr spRoom(*it);
@@ -482,7 +482,7 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                         BSCullingGroup& group = AddGroup(aRoomAndPortalGroups);
                         group.StartAdding(apCullingProcess->m_pkCamera);
                         group.bCallFadeNodeOnVisible = true;
-                        group.SetCompoundFrustum(pEntry->GetVisibilityFromMap(spRoom));
+                        group.SetCompoundFrustum(ppgentry->GetVisibilityFromMap(spRoom));
                         for (unsigned m = 0; m < spRoom->GetArrayCount(); ++m) {
                             NiAVObject* pLeaf = spRoom->m_kChildren.GetAt(m);
                             if (pLeaf && !pLeaf->GetAppCulled())
@@ -494,17 +494,17 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                         while (pos) {
                             BSPortal* pPortal = spRoom->kPortalList.GetNext(pos);
                             if (pPortal && apCullingProcess->AddShared(pPortal->spSharedGeometry)) {
-                                BSPortalSharedNode* pShared = pPortal->spSharedGeometry;
-                                if (pShared) {
+                                BSPortalSharedNode* spnode = pPortal->spSharedGeometry;
+                                if (spnode) {
                                     BSCompoundFrustum* pfrustum = BSShaderManager_St->BuildSharedCompoundFrustum(apCullingProcess, pPortal);
                                     if (pfrustum) {
                                         BSCullingGroup& group = AddGroup(aRoomAndPortalGroups);
                                         group.StartAdding(apCullingProcess->m_pkCamera);
                                         group.bCallFadeNodeOnVisible = true;
                                         group.SetCompoundFrustum(pfrustum);
-                                        pEntry->AddVisibilityToMap(pPortal->spSharedGeometry, pfrustum);
-                                        for (unsigned m = 0; m < pShared->GetArrayCount(); ++m) {
-                                            NiAVObject* pLeaf = pShared->m_kChildren.GetAt(m);
+                                        ppgentry->AddVisibilityToMap(pPortal->spSharedGeometry, pfrustum);
+                                        for (unsigned m = 0; m < spnode->GetArrayCount(); ++m) {
+                                            NiAVObject* pLeaf = spnode->m_kChildren.GetAt(m);
                                             if (pLeaf && !pLeaf->GetAppCulled())
                                                 group.Add(pLeaf, pLeaf->m_kWorldBound, 0);
                                         }
@@ -520,14 +520,14 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
                 while (pos) {
                     BSPortal* pPortal = pPortalGraph->lPortalList.GetNext(pos);
                     if (pPortal && apCullingProcess->AddShared(pPortal->spSharedGeometry)) {
-                        BSPortalSharedNode* pShared = pPortal->spSharedGeometry;
-                        if (pShared) {
+                        BSPortalSharedNode* spnode = pPortal->spSharedGeometry;
+                        if (spnode) {
                             BSCullingGroup& group = AddGroup(aRoomAndPortalGroups);
                             group.StartAdding(apCullingProcess->m_pkCamera);
                             group.bCallFadeNodeOnVisible = true;
-                            group.SetCompoundFrustum(pEntry->GetVisibilityFromMap(pShared));
-                            for (unsigned m = 0; m < pShared->GetArrayCount(); ++m) {
-                                NiAVObject* pLeaf = pShared->m_kChildren.GetAt(m);
+                            group.SetCompoundFrustum(ppgentry->GetVisibilityFromMap(spnode));
+                            for (unsigned m = 0; m < spnode->GetArrayCount(); ++m) {
+                                NiAVObject* pLeaf = spnode->m_kChildren.GetAt(m);
                                 if (pLeaf && !pLeaf->GetAppCulled())
                                     group.Add(pLeaf, pLeaf->m_kWorldBound, 0);
                             }
@@ -799,7 +799,7 @@ void MainAccum() {
     DrawWorld_pDrawWorldGeomListCullProc0->ClearCollectedGeometry();
     DrawWorld_pDrawWorldGeomListCullProc1->ClearCollectedGeometry();
     DrawWorld_p1stPerson->SetEnabled(true);
-    BSPortalGraphEntry *pentry = DrawWorld_pDrawWorldGeomListCullProc0->pPortalGraphEntry;
+    BSPortalGraphEntry *ppgentry = DrawWorld_pDrawWorldGeomListCullProc0->pPortalGraphEntry;
     DrawWorld_spDrawWorldAccum->m_pkCamera = DrawWorld_pVisCamera;
     BSGraphics_gState.SetCameraData(DrawWorld_pVisCamera, false, 0.0f, 1.0f);
     BSShaderManager_spCamera = DrawWorld_pVisCamera;
@@ -808,7 +808,7 @@ void MainAccum() {
     bool bforlocalshadowsonly = BSPreCulledObjects::QEnabled() && BSShaderManager_St->usPreCulledCount > 0;
 
     DrawWorld_kCullingGroup[3].StartAdding(DrawWorld_pVisCamera);
-    BSCompoundFrustum *pfrustum = pentry->QCompoundFrustum();
+    BSCompoundFrustum *pfrustum = ppgentry->QCompoundFrustum();
     DrawWorld_kCullingGroup[3].bActive = true;
     DrawWorld_kCullingGroup[3].SetCompoundFrustum(pfrustum);
     DrawWorld_kCullingGroup[0].StartAdding(DrawWorld_pVisCamera);
@@ -823,7 +823,7 @@ void MainAccum() {
     DrawWorld_LandscapeCullFunc();
 
     if (!BSPreCulledObjects::QEnabled() || bforlocalshadowsonly) {
-        BSPortalGraph *pgraph = pentry->pPortalGraph;
+        BSPortalGraph *pgraph = ppgentry->pPortalGraph;
         BSCullingGroup &rcullingGroup = DrawWorld_kRoomAndPortalGroups[DrawWorld_kRoomAndPortalGroups.AddDefault()];
         rcullingGroup.StartAdding(DrawWorld_pDrawWorldGeomListCullProc0->m_pkCamera);
         rcullingGroup.bActive = true;
@@ -850,8 +850,8 @@ void MainAccum() {
         }
     }
 
-    bool bbatch = CullingJob_QBatchEnabled();
-    if (bbatch) {
+    bool bbatchCull = CullingJob_QBatchEnabled();
+    if (bbatchCull) {
         CullingJob::BeginBatch();
         if (BSPreCulledObjects::QEnabled())
             CullingJob::AddGroupToBatch(&DrawWorld_kCullingGroup[3], false, false, DrawWorld_spDrawWorldAccum, 0, 0);
@@ -863,9 +863,9 @@ void MainAccum() {
                 CullingJob::AddGroupToBatch(&*pgroup, false, false, DrawWorld_spDrawWorldAccum, 0, 0);
         }
         if (DrawWorld_b1stPersonEnable) {
-            FirstPersonAccumulator *pactive = DrawWorld_p1stPerson->GetActive();
-            if (pactive) {
-                pactive->SetEnabled(false);
+            FirstPersonAccumulator *p1stnode = DrawWorld_p1stPerson->GetActive();
+            if (p1stnode) {
+                p1stnode->SetEnabled(false);
                 Add1stPersonGeomToCuller();
                 CullingJob::AddGroupToBatch(&DrawWorld_kCullingGroup[2], false, false, DrawWorld_spDraw1stPersonAccum, 0, 0);
             }
@@ -910,7 +910,7 @@ void MainAccum() {
     DrawWorld_pDrawWorldGeomListCullProc0->pCompoundFrustum = 0;
     BSShaderUtil::AccumulateSceneArray(DrawWorld_pVisCamera, DrawWorld_kAccumNonShadowA, *DrawWorld_pDrawWorldGeomListCullProc0, false);
 
-    if (bbatch) {
+    if (bbatchCull) {
         CullingJob_WaitBatch();
         DrawWorld_kCullingGroup[3].bActive = false;
         DrawWorld_kCullingGroup[0].bActive = false;
@@ -923,16 +923,16 @@ void MainAccum() {
         DrawWorld_kCullingGroup[2].Cleanup(true, true);
         DrawWorld_p1stPerson->SetEnabled(true);
     } else if (DrawWorld_b1stPersonEnable) {
-        FirstPersonAccumulator *paccumulator = DrawWorld_p1stPerson;
-        FirstPersonAccumulator *pactive = paccumulator->GetActive();
-        paccumulator->SetEnabled(false);
-        if (pactive) {
+        FirstPersonAccumulator *p1stperson = DrawWorld_p1stPerson;
+        FirstPersonAccumulator *p1stnode = p1stperson->GetActive();
+        p1stperson->SetEnabled(false);
+        if (p1stnode) {
             Add1stPersonGeomToCuller();
             DrawWorld_kCullingGroup[2].Process(false);
             DrawWorld_kCullingGroup[2].AccumulatePasses(DrawWorld_spDraw1stPersonAccum);
             DrawWorld_kCullingGroup[2].Cleanup(true, true);
         }
-        paccumulator->SetEnabled(true);
+        p1stperson->SetEnabled(true);
     }
 }
 } // namespace DrawWorld
@@ -1503,21 +1503,21 @@ void DrawWorld::RenderDeferredDecals(BSScrapArray<BSDeferredDecal::BSDFDecal*>& 
     rState.SetPSTextureAddressMode(1, 0);
     rState.SetPSTextureFilterMode(1, 0);
     BSGraphics::RendererShadowState::QInstance().SetDepthStencilDepthMode(1);
-    unsigned int uiFirstDecal = 0;
+    unsigned int idx = 0;
     pshader->uiCurrentTechniqueID = 0;
 
     for (unsigned int uiGroup = 0; uiGroup < auiInstanceGroupCount; ++uiGroup)
     {
-        BSDeferredDecal::BSDFDecal* pdecal = arVisibleDecals[uiFirstDecal];
+        BSDeferredDecal::BSDFDecal* pdecal = arVisibleDecals[idx];
         bool bUseNormalTexture = pdecal->UseNormalTexture();
         BSGraphics::Context* pContext = BSGraphics_pCurContext;
         unsigned int uiStencilRef = pdecal->uiStencilRef;
         BSGraphics::RendererShadowState* pDecalState = pContext ? &pContext->ShadowState : &BSGraphics_pDefaultContext->ShadowState;
         pDecalState->SetDepthStencilStencilMode(21, uiStencilRef);
-        pshader->SetupDecalGeometry(pdecal, uiFirstDecal, bUseNormalTexture);
+        pshader->SetupDecalGeometry(pdecal, idx, bUseNormalTexture);
         unsigned int uiInstances = rInstancesPerGroup[uiGroup];
         BSGraphics::Renderer::QInstance().DrawInstancedTriShape(pUnitBox->GetRendererData(), 0, pUnitBox->GetTriangleCount(), uiInstances, pUnitBox->GetVertexDesc(), nullptr);
-        uiFirstDecal += uiInstances;
+        idx += uiInstances;
     }
 
     BSGraphics::Renderer::QInstance().VSSetStructuredBufferSR(8, nullptr);
@@ -1671,11 +1671,11 @@ void DrawWorld::DeferredDecals()
     unsigned int uiInstanceGroupCount = 0;
 
     const DecalView* pView = DrawWorld_pCamera;
-    NiPoint3 kPos = pView->kViewPosition;
+    NiPoint3 kLoc = pView->kViewPosition;
     NiPoint3 kDVector = pView->kViewDir;
     NiPoint3 kPoint = kDVector;
     kPoint *= pView->fNearDistance;
-    kPoint += kPos;
+    kPoint += kLoc;
     NiPlane nearClipPlane(kDVector, kPoint);
 
     lambda_013b46da927b473b7e31c8b1de839da0 processDecal = {nearClipPlane, rVisibleDecals, uiInstanceGroupCount};
@@ -1801,7 +1801,7 @@ void Imagespace()
     AutoMemContext memoryContext(kImageSpaceMemoryContext);
     BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(0, BSGraphics::kRestoreTarget, 0, false);
     BSShaderManager_spCamera = DrawWorld_pCamera;
-    const NiRect<float> viewport = DrawWorld_pCamera->GetViewPort();
+    const NiRect<float> oldvp = DrawWorld_pCamera->GetViewPort();
 
     if (ImageSpaceManager_bEOFEnabled) {
         ImageSpaceManager_pInstance->RenderEffectRange(0, 13, 1, 1);
@@ -1814,18 +1814,18 @@ void Imagespace()
         DrawWorld_Interface3DRenderFn(1);
         ImageSpaceManager::Gamma(1, DrawWorld_iDestination, false);
     }
-    DrawWorld_pCamera->SetViewPort(viewport);
+    DrawWorld_pCamera->SetViewPort(oldvp);
 
     if (DrawWorld_bScreenSplatter) {
-        BSCullingProcess* culling = DrawWorld_pCullingProcess;
-        culling->SetCullMode(BSCullingProcess::kAllPass);
+        BSCullingProcess* apCuller = DrawWorld_pCullingProcess;
+        apCuller->SetCullMode(BSCullingProcess::kAllPass);
         BSBloodSplatterShader::ComputeScreenSpaceLightLoc(DrawWorld_pCamera);
-        culling->SetCamera(DrawWorld_pScreenSplatterCamera);
-        culling->SetAccumulator(DrawWorld_spScreenSplatterAccum);
-        BSShaderUtil::AccumulateScene(DrawWorld_pScreenSplatterCamera, DrawWorld_pScreenSplatterRoot, *culling, false);
+        apCuller->SetCamera(DrawWorld_pScreenSplatterCamera);
+        apCuller->SetAccumulator(DrawWorld_spScreenSplatterAccum);
+        BSShaderUtil::AccumulateScene(DrawWorld_pScreenSplatterCamera, DrawWorld_pScreenSplatterRoot, *apCuller, false);
         BSShaderUtil::RenderScene(DrawWorld_pScreenSplatterCamera, DrawWorld_spScreenSplatterAccum, false);
-        culling->SetAccumulator(nullptr);
-        culling->SetCullMode(BSCullingProcess::kNormal);
+        apCuller->SetAccumulator(nullptr);
+        apCuller->SetCullMode(BSCullingProcess::kNormal);
     }
 }
 }

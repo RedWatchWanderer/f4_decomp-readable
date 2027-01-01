@@ -1944,8 +1944,8 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                 if (pForm && pForm->IsReference())
                 {
                     TESObjectREFRHelper* pRef = static_cast<TESObjectREFRHelper*>(static_cast<TESObjectREFR*>(pForm));
-                    TESObjectCELL* pCell = pRef->GetParentCell();
-                    if (pCell && tes->IsCellLoaded(pCell, false) &&
+                    TESObjectCELL* pparentCell = pRef->GetParentCell();
+                    if (pparentCell && tes->IsCellLoaded(pparentCell, false) &&
                         !ModelLoader::QInstance()->IsReferenceQueued(pRef))
                     {
                         const char* pModel = pRef->TESObjectREFR_GetModel();
@@ -1955,7 +1955,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                             if (loadedRefModelMap.GetAt(pRef->TESObjectREFR_GetHandle(), pOldModel) && pOldModel != pModel)
                             {
                                 pRef->Set3D(0, true);
-                                ModelLoader::QInstance()->QueueReference(pRef, tes->GetCellPriority(pCell, 0), false);
+                                ModelLoader::QInstance()->QueueReference(pRef, tes->GetCellPriority(pparentCell, 0), false);
                             }
                         }
                     }
@@ -1985,19 +1985,19 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
 
                     if (!bReloadCells)
                     {
-                        TESObjectCELL* pCell = pRef->GetParentCell();
+                        TESObjectCELL* pparentCell = pRef->GetParentCell();
                         if (static_cast<TESFormHelper*>(pForm)->GetDisabledOrDeleted())
                         {
-                            if (pCell && tes->IsCellLoaded(pCell, false) && pRef->Get3D())
+                            if (pparentCell && tes->IsCellLoaded(pparentCell, false) && pRef->Get3D())
                                 pRef->Set3D(0, true);
                         }
-                        else if (pCell && tes->IsCellLoaded(pCell, false) && !pRef->Get3D() &&
+                        else if (pparentCell && tes->IsCellLoaded(pparentCell, false) && !pRef->Get3D() &&
                                  !ModelLoader::QInstance()->IsReferenceQueued(pRef))
                         {
-                            if (pCell->GetAttached())
+                            if (pparentCell->GetAttached())
                             {
                                 pRef->TESObjectREFR_AttachSound(true);
-                                ModelLoader::QInstance()->QueueReference(pRef, tes->GetCellPriority(pCell, 0), false);
+                                ModelLoader::QInstance()->QueueReference(pRef, tes->GetCellPriority(pparentCell, 0), false);
                             }
                         }
                     }

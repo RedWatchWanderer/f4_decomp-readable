@@ -519,10 +519,10 @@ void DrawWorld_UpdateWater()
 {
     if (DrawWorld_bWaterEnable) {
         char* manager = static_cast<char*>(BSShaderManager_St[0]);
-        char saved = manager[0x225];
+        char bwasLightUpdateDisabled = manager[0x225];
         manager[0x225] = 1;
         DrawWorld_UpdateWaterFunc(DrawWorld_pDrawWorldGeomListCullProc0);
-        manager[0x225] = saved;
+        manager[0x225] = bwasLightUpdateDisabled;
     }
 }
 }   // namespace ns_DrawWorld_UpdateWater
@@ -687,13 +687,13 @@ void Add1stPersonGeomToCuller();
 }
 // src: PC_PDB_2019 0x14284ef70
 void DrawWorld::Add1stPersonGeomToCuller() {
-  NiNode *root = DrawWorld_p1stPerson->IsNode();
-  if (root) {
+  NiNode *p1stnode = DrawWorld_p1stPerson->IsNode();
+  if (p1stnode) {
     DrawWorld_k1stPersonCullingGroup.StartAdding(DrawWorld_sp1stPersonCamera);
     DrawWorld_k1stPersonCullingGroup.bCallFadeNodeOnVisible = true;
-    unsigned count = root->m_kChildren.m_usSize;
-    for (unsigned i = 0; i < count; ++i) {
-      NiAVObject *child = root->m_kChildren.GetAt(i).Get();
+    unsigned uichildcount = p1stnode->m_kChildren.m_usSize;
+    for (unsigned i = 0; i < uichildcount; ++i) {
+      NiAVObject *child = p1stnode->m_kChildren.GetAt(i).Get();
       if (child)
         DrawWorld_k1stPersonCullingGroup.Add(child, child->m_kWorldBound, 0);
     }
@@ -799,11 +799,11 @@ namespace DrawWorld
         float farPlane = 10000.0f;
         if (!(cameraDistance > farPlane))
             farPlane = cameraDistance;
-        NiDirectionalLight* sun = DrawWorld_pShadowSceneNode->sunLight->light;
+        NiDirectionalLight* pdirlight = DrawWorld_pShadowSceneNode->sunLight->light;
         BSPrecomputedVisibility::MultiCellVisibilityData* visibility = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
         visibility->DoQuery(DrawWorld_pVisCamera, BSPreCulledObjects::QPreCulledShadowIDs(),
                             BSPreCulledObjects::QPreCulledObjects(), DrawWorld_bShadows,
-                            sun->worldDirection, farPlane, BSPreCulledObjects::QPreCulledRainIDs(),
+                            pdirlight->worldDirection, farPlane, BSPreCulledObjects::QPreCulledRainIDs(),
                             BSPreCulledObjects::QPreCulledShadowObjects(), DrawWorld_bRainOcclusion,
                             DrawWorld_kRainDirection, DrawWorld_fRainDistance, BSPreCulledObjects_QPreCulledRainIDs(), BSPreCulledObjects_QPreCulledRainObjects());
     }
@@ -1817,7 +1817,7 @@ public:
 
 void DrawWorld::NvidiaHBAO() {
     uint32_t uiAORT = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(BSGraphics_gRenderTargetManager, 0x25);
-    uint32_t uiDepthRT = BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(BSGraphics_gRenderTargetManager, 1);
+    uint32_t iDSRT = BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(BSGraphics_gRenderTargetManager, 1);
     uint32_t uiNormalRT = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(BSGraphics_gRenderTargetManager, 0x1B);
 
     RenderContext* pCtx = BSGraphics_pCurContext;
@@ -1838,7 +1838,7 @@ void DrawWorld::NvidiaHBAO() {
     _mm_storeu_ps(&Input.DepthData.ProjectionMatrix.Data[12], kProj.r3);
     Input.DepthData.ProjectionMatrix_Layout = 0;
     Input.DepthData.MetersToViewSpaceUnits = 69.99124908447266f;
-    Input.DepthData.pFullResDepthTextureSRV = BSGraphics_gRenderer.kDepthTargets[uiDepthRT].pSRV;
+    Input.DepthData.pFullResDepthTextureSRV = BSGraphics_gRenderer.kDepthTargets[iDSRT].pSRV;
 
     Matrix4 kId;
     kId.r0 = _mm_set_ps(0.0f, 0.0f, 0.0f, 1.0f);
@@ -3835,15 +3835,15 @@ unsigned int FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal*, int(BSDefer
         --end;
         while (start != end)
         {
-            unsigned int middle = start + ((end - start) >> 1);
-            if (arFunctor(arValue, arArray[middle]) < 0)
+            unsigned int uimid = start + ((end - start) >> 1);
+            if (arFunctor(arValue, arArray[uimid]) < 0)
             {
-                if (middle <= start)
+                if (uimid <= start)
                     break;
-                end = middle - 1;
+                end = uimid - 1;
             }
             else
-                start = middle + 1;
+                start = uimid + 1;
         }
         if (arFunctor(arValue, arArray[start]) < 0)
             return start;
@@ -4339,25 +4339,25 @@ namespace BSVisit
     template <class Functor>
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Functor& visitor)
     {
-        BSVisitControl result = kContinue;
+        BSVisitControl econtrol = kContinue;
         if (apAVObject) {
             BSGeometry* geometry = apAVObject->IsGeometry();
             if (geometry) {
-                result = visitor(geometry);
+                econtrol = visitor(geometry);
             } else {
-                NiNode* node = apAVObject->IsNode();
-                if (node) {
-                    uint32_t count = node->childrenSize;
-                    for (uint32_t i = 0; i < count; ++i) {
-                        if (result == kStop)
+                NiNode* pnode = apAVObject->IsNode();
+                if (pnode) {
+                    uint32_t icount = pnode->childrenSize;
+                    for (uint32_t i = 0; i < icount; ++i) {
+                        if (econtrol == kStop)
                             break;
-                        NiAVObject* child = node->children[i];
-                        result = TraverseScenegraphGeometries(child, visitor);
+                        NiAVObject* child = pnode->children[i];
+                        econtrol = TraverseScenegraphGeometries(child, visitor);
                     }
                 }
             }
         }
-        return result;
+        return econtrol;
     }
 
     template BSVisitControl TraverseScenegraphGeometries<DrawWorldGeometryFunctor>(NiAVObject* object, const DrawWorldGeometryFunctor& visitor);
@@ -4565,26 +4565,26 @@ enum BSVisitControl { kContinue = 0, kStop = 1 };
 
 template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
 {
-    BSVisitControl eResult = kContinue;
+    BSVisitControl econtrol = kContinue;
     if (apAVObject)
     {
         BSGeometry* pGeometry = apAVObject->IsGeometry();
         if (pGeometry)
         {
-            eResult = visitor(pGeometry);
+            econtrol = visitor(pGeometry);
         }
         else
         {
-            NiNode* pNode = apAVObject->IsNode();
-            if (pNode)
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode)
             {
-                unsigned int uiCount = pNode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < uiCount && eResult != kStop; ++i)
-                    eResult = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
+                unsigned int icount = pnode->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+                    econtrol = TraverseScenegraphGeometries(pnode->m_kChildren.GetAt(i), visitor);
             }
         }
     }
-    return eResult;
+    return econtrol;
 }
 }
 
@@ -5117,14 +5117,14 @@ struct ScrapArray {
 uint32_t BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Add
 
@@ -5138,12 +5138,12 @@ uint32_t AppendDefaultAlignedEntryOfSize170(uint8_t* fields) {
     const void* callback[] = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, fields};
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x8);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(
+    uint32_t iindex = entries->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x170);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructDefaultItems_BSCullingGroup(fields, index, 1);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructDefaultItems_BSCullingGroup(fields, iindex, 1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
@@ -5384,9 +5384,9 @@ template<>
 // src: PC_PDB_2019 0x142859450
 void BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    BSCullingGroup* next = static_cast<BSCullingGroup*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~BSCullingGroup();
+    BSCullingGroup* ploc = static_cast<BSCullingGroup*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~BSCullingGroup();
 }
 }   // namespace ns_BSTArray_DestructItems_BSCullingGroup
 
@@ -5449,15 +5449,15 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, void* const& aValue)
 {
     ScrapArrayAllocatorFunctor allocator(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
                                   array->capacity, aiIndex, sizeof(void*));
-    if (inserted)
+    if (bres)
     {
         void** slot = static_cast<void**>(array->items) + aiIndex;
         if (slot)
             *slot = aValue;
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Insert
 
@@ -5707,18 +5707,18 @@ struct Renderer {
 // Binds a texture to a slot, marking the slot dirty when the resource or address mode changes.
 void Renderer::BSGraphics_Renderer_SetCSTexture(uint32_t auiStage, Texture* apTexture)
 {
-    void* resource = apTexture ? apTexture->resource : nullptr;
+    void* psrview = apTexture ? apTexture->resource : nullptr;
     RendererContext* context = BSGraphics_pCurContext;
-    RendererState* state = context ? &context->state : &BSGraphics_pDefaultContext->state;
-    if (state->textures[auiStage] != resource) {
-        state->textures[auiStage] = resource;
+    RendererState* rshadowState = context ? &context->state : &BSGraphics_pDefaultContext->state;
+    if (rshadowState->textures[auiStage] != psrview) {
+        rshadowState->textures[auiStage] = psrview;
         uint32_t bit = 1 << auiStage;
-        state->dirtyTextures |= bit;
+        rshadowState->dirtyTextures |= bit;
         if (apTexture) {
             uint32_t mode = apTexture->addressMode;
-            if (state->addressModes[auiStage] != mode) {
-                state->addressModes[auiStage] = mode;
-                state->dirtyAddressModes |= bit;
+            if (rshadowState->addressModes[auiStage] != mode) {
+                rshadowState->addressModes[auiStage] = mode;
+                rshadowState->dirtyAddressModes |= bit;
             }
         }
     }

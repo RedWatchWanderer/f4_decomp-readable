@@ -124,8 +124,8 @@ int LoadBinary(NiStream& arStream, hkArray<hkVector4f, hkContainerHeapAllocator>
     arArray.clearAndDeallocate();
     arArray.setSize(static_cast<int>(ielements));
     int bytes = static_cast<int>(ielements * sizeof(hkVector4f));
-    for (unsigned int index = 0; index < ielements; ++index)
-        arStream.m_pkIstr->ReadBytes(&arArray[index], sizeof(hkVector4f));
+    for (unsigned int I = 0; I < ielements; ++I)
+        arStream.m_pkIstr->ReadBytes(&arArray[I], sizeof(hkVector4f));
     scope.Leave();
     return bytes;
 }
@@ -341,7 +341,7 @@ namespace bhkStream { int SaveBinary(NiStream& arStream, hknpShape const* apShap
 
 int bhkStream::SaveBinary(NiStream& arStream, hknpShape const* apShape) throw()
 {
-    int bytesWritten = 0;
+    int itotalSize = 0;
     int isize;
 
     // Q14: isize is cleared at the start of each branch (the compiler merges the two stores ahead of the test); a single
@@ -360,17 +360,17 @@ int bhkStream::SaveBinary(NiStream& arStream, hknpShape const* apShape) throw()
 
         isize = tempPackfileBuffer.getSize();
         arStream.m_pkOstr->Save(&isize, sizeof(isize));
-        bytesWritten += sizeof(isize);
+        itotalSize += sizeof(isize);
         if (isize) {
             arStream.m_pkOstr->Save(tempPackfileBuffer.begin(), isize);
-            bytesWritten += isize;
+            itotalSize += isize;
         }
     } else {
         isize = 0;
         arStream.m_pkOstr->Save(&isize, sizeof(isize));
-        bytesWritten += sizeof(isize);
+        itotalSize += sizeof(isize);
     }
-    return bytesWritten;
+    return itotalSize;
 }
 }   // namespace ns_bhkStream_SaveBinary_hknpShape
 

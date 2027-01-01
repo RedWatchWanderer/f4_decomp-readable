@@ -536,10 +536,10 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
         BipedPointer spbiped1st(GetBiped(true));
         if (bshouldLoad1st && spbiped1st && spbiped1st != spbiped3rd)
             spbiped1st->ForEachBipedObject(loadObjectsFunctor);
-        NiAVObject* p3D = GetCurrent3D();
-        if (p3D) {
+        NiAVObject* p3d = GetCurrent3D();
+        if (p3d) {
             NiUpdateData updateData(0.0f, 3);
-            p3D->UpdateSelected(updateData);
+            p3d->UpdateSelected(updateData);
         }
     }
     return true;

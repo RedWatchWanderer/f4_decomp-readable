@@ -62,12 +62,12 @@ int bhkStream::LoadBinary(NiStream& arStream, hkArray<unsigned int, hkContainerH
     NiStreamLoadBinary(arStream, ielements);
     arArray.clearAndDeallocate();
     arArray.setSize(ielements);
-    int iBytes = ielements * sizeof(unsigned int);
-    for (int i = 0; i < ielements; ++i)
+    int isize = ielements * sizeof(unsigned int);
+    for (int I = 0; I < ielements; ++I)
     {
-        NiStreamLoadBinary(arStream, arArray[i]);
+        NiStreamLoadBinary(arStream, arArray[I]);
     }
-    return iBytes;
+    return isize;
 }
 }   // namespace ns_bhkStream_LoadBinary_uint
 
@@ -548,11 +548,11 @@ namespace bhkStream
         unsigned int uiResult;
         if (uisizeOfPackfile != 0)
         {
-            hkLocalBuffer<char> buf(uisizeOfPackfile);
-            arStream.m_pkIstr->Read(buf.begin(), uisizeOfPackfile);
+            hkLocalBuffer<char> tempPackfileBuffer(uisizeOfPackfile);
+            arStream.m_pkIstr->Read(tempPackfileBuffer.begin(), uisizeOfPackfile);
             hkSerializeUtil::ErrorDetails err;
             hkRefPtr<hkObjectResource> res;
-            res.setAndDontIncrementRefCount(hkSerializeUtil::loadOnHeap(buf.begin(), uisizeOfPackfile, &err));
+            res.setAndDontIncrementRefCount(hkSerializeUtil::loadOnHeap(tempPackfileBuffer.begin(), uisizeOfPackfile, &err));
             if (res)
             {
                 arpData = res->stealContentsPointer(arClass.getName(), hkSingleton_hkBuiltinTypeRegistry_s_instance->getLoadedObjectRegistry());

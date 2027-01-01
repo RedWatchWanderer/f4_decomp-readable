@@ -91,9 +91,9 @@ namespace NVFlex {
 void Initialize() {
     if (bNVFlexEnable_uValue_str == true) {
         EnterCriticalSection(NVFlex_critSec);
-        int result = flexInit(90, NVFlex_errorCallback, -1);
-        if (result) {
-            printf("Error (%d), could not initialize flex\n", result);
+        int err = flexInit(90, NVFlex_errorCallback, -1);
+        if (err) {
+            printf("Error (%d), could not initialize flex\n", err);
             NVFlex_disabled = true;
         } else {
             if (!BSTSingletonSDMBase_pinstanceS_NVFlex)
@@ -428,12 +428,12 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
     if (!pTemplate)
         return;
     TESAmmo* pAmmo = Actor_GetCurrentAmmo(&actor, equipIndex);
-    BGSProjectile* pProjectile = TESObjectWEAP_GetProjectile(weapon.pObject, pAmmo, weapon.spInstanceData);
-    if (pTemplate->formId && pProjectile->iFormID != pTemplate->formId)
+    BGSProjectile* pprojectile = TESObjectWEAP_GetProjectile(weapon.pObject, pAmmo, weapon.spInstanceData);
+    if (pTemplate->formId && pprojectile->iFormID != pTemplate->formId)
         return;
 
     ProjectileLaunchData launchData;
-    launchData.pProjectileBase = pProjectile;
+    launchData.pProjectileBase = pprojectile;
     launchData.pShooter = &actor;
     launchData.pShooterCombatController = actor.pCombatController;
     BGSObjectInstance_operator_assign(&launchData.fromWeapon, weapon);
@@ -443,7 +443,7 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
     launchData.pIgnoreRef = 0;
     if (Projectile_SetOriginAndDirection(launchData)) {
         const float fPitch = -launchData.fXAngle;
-        const float fSpeed = pProjectile->Data_fSpeed;
+        const float fSpeed = pprojectile->Data_fSpeed;
         const float fHorizontal = cosf(fPitch) * fSpeed;
         const NiPoint3 kVelocity(sinf(launchData.fZAngle) * fHorizontal, cosf(launchData.fZAngle) * fHorizontal, sinf(fPitch) * fSpeed);
         DebrisSpawn e = { launchData.pParentCell, pTemplate->creature, launchData.origin, kVelocity };
@@ -562,8 +562,8 @@ void SpawnExplosion(TESObjectCELL* cell, BGSExplosion* expBase, BGSObjectInstanc
 {
     if (!bNVFlexEnable_uValue_str || NVFlex_disabled)
         return;
-    float force = expBase->Data_fForce;
-    if (!(force > 0.0f))
+    float strength = expBase->Data_fForce;
+    if (!(strength > 0.0f))
         return;
     {
         {
@@ -579,7 +579,7 @@ void SpawnExplosion(TESObjectCELL* cell, BGSExplosion* expBase, BGSObjectInstanc
             e.weapName = name;
             e.position = position;
             e.radius = radius;
-            e.strength = force;
+            e.strength = strength;
             e.bias = bias;
             e.lifetime = lifetime;
             EnterCriticalSection(NVFlex_spawnCritSec);
@@ -722,9 +722,9 @@ void ProcessDebrisEvents() {
     float z = offset.z;
     z += event.hitLoc.z;
     NiPoint3 loc(event.hitLoc.x + offset.x, event.hitLoc.y + offset.y, z);
-    int count = int(event.force) > 1 ? int(event.force) : 1;
+    int numShots = int(event.force) > 1 ? int(event.force) : 1;
     (*NVFlex_sims)->beginAddDebris(event.cell);
-    for (int i = 0; i < count; ++i) {
+    for (int i = 0; i < numShots; ++i) {
       DebrisTemplate *debris = GetDebris(
           event.nifName, event.matName, event.collideeName, event.decalSize);
       if (debris) {
@@ -811,9 +811,9 @@ void ProcessCreatureEvents() {
     if (!creature)
       return;
     NiPoint3 origin = event.pos;
-    int count = BSRandom_Int_2(creature->countMin, creature->countMax);
+    int numPieces = BSRandom_Int_2(creature->countMin, creature->countMax);
     NVFlex_Simulation_beginAddDebris(*NVFlex_sims, event.cell);
-    for (int i = 0; i < count; ++i) {
+    for (int j = 0; j < numPieces; ++j) {
       DebrisTemplate *debris = NVFlex_GetDebrisFromType(creature->debrisType);
       if (debris) {
         NiPoint3 pos = NVFlex_NiPoint3Neg10To10(origin);

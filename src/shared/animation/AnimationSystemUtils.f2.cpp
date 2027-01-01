@@ -65,43 +65,43 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
                                   const BSFixedString &arEventName,
                                   float &arfTime, float &arfCurrentTime,
                                   bool abRelativeToCurrent) {
-  float fEventTime = FLT_MAX;
-  float fCurrentTime = 0.0f;
-  for (unsigned int i = 0; i < arClipData.size(); ++i) {
+  float minTime = FLT_MAX;
+  float curTime = 0.0f;
+  for (unsigned int ui = 0; ui < arClipData.size(); ++ui) {
     float timeOfClipGeneratorEvent;
     float timeOfBoundAnimationEvent;
     const BoundAnimationData *pBound;
-    if (arClipData[i].pClip && (pBound = arClipData[i].pBound) != 0) {
+    if (arClipData[ui].pClip && (pBound = arClipData[ui].pBound) != 0) {
       timeOfClipGeneratorEvent = FLT_MAX;
       timeOfBoundAnimationEvent = FLT_MAX;
       const UtilsClipData *pClipData = arClipData.pBuffer;
-      bool bClipEvent = pClipData[i].pClip->GetClipGeneratorEvent(
+      bool foundClipEvent = pClipData[ui].pClip->GetClipGeneratorEvent(
           arEventName, pBound->fDuration, timeOfClipGeneratorEvent);
-      bool bBoundEvent = arClipData[i].pBound->GetBoundAnimationEvent(
+      bool bBoundEvent = arClipData[ui].pBound->GetBoundAnimationEvent(
           arEventName, timeOfBoundAnimationEvent);
-      if (bClipEvent || bBoundEvent) {
+      if (foundClipEvent || bBoundEvent) {
         float fTime = timeOfClipGeneratorEvent < timeOfBoundAnimationEvent
                           ? timeOfClipGeneratorEvent
                           : timeOfBoundAnimationEvent;
-        float fSpeed = arClipData[i].fSpeed;
+        float fSpeed = arClipData[ui].fSpeed;
         if (fSpeed > FLT_EPSILON) {
           fTime /= fSpeed;
         } else if (fSpeed < -FLT_EPSILON) {
-          fTime = fTime / fSpeed + (arClipData[i].pBound->fDuration -
-                                    arClipData[i].pClip->fOffset) /
+          fTime = fTime / fSpeed + (arClipData[ui].pBound->fDuration -
+                                    arClipData[ui].pClip->fOffset) /
                                        fabsf(fSpeed);
         }
-        if (fTime < fEventTime) {
-          fCurrentTime = arClipData[i].fCurrentTime;
-          fEventTime = fTime;
+        if (fTime < minTime) {
+          curTime = arClipData[ui].fCurrentTime;
+          minTime = fTime;
         }
       }
     }
   }
-  if (fEventTime == FLT_MAX)
+  if (minTime == FLT_MAX)
     return false;
-  arfTime = fEventTime - (abRelativeToCurrent ? fCurrentTime : 0.0f);
-  arfCurrentTime = fCurrentTime;
+  arfTime = minTime - (abRelativeToCurrent ? curTime : 0.0f);
+  arfCurrentTime = curTime;
   return true;
 }
 } // namespace AnimationSystemUtils
@@ -253,7 +253,7 @@ extern bool AnimationClipDataSingleton_GetClipInformation(AnimationClipDataSingl
 namespace AnimationSystemUtils {
 // src: PC_PDB_2019 0x1408002e0
 float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
-  float duration = 0;
+  float fretVal = 0;
   BSAnimationGraphManager *spgraphManager = 0;
   arObjectToCheck.holder.methods->get(&arObjectToCheck.holder, spgraphManager);
   if (spgraphManager) {
@@ -271,8 +271,8 @@ float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
           float speed = fabsf(entry.playbackSpeed);
           if (speed > FLT_EPSILON)
             length /= speed;
-          if (!(duration > length))
-            duration = length;
+          if (!(fretVal > length))
+            fretVal = length;
         }
       }
     }
@@ -281,7 +281,7 @@ float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
   BSAnimationGraphManager *held = spgraphManager;
   if (held && !_InterlockedDecrement(&held->uiRefCount))
     delete held;
-  return duration;
+  return fretVal;
 }
 } // namespace AnimationSystemUtils
 }   // namespace ns_AnimationSystemUtils_GetAnimationMaxDuration
@@ -383,8 +383,8 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
     if (arClipData.size == 1 && arClipData[0].pClipData && arClipData[0].pAnimData)
     {
         const UtilsClipData& clip = arClipData[0];
-        const BSTInterpolatorData<NiPoint3>& keys = clip.pAnimData->translations;
-        float nextSq = SquaredLength(keys.GetEnd()) * clip.fMotionWeight * clip.fMotionWeight;
+        const BSTInterpolatorData<NiPoint3>& rclipInterpolatorData = clip.pAnimData->translations;
+        float nextSq = SquaredLength(rclipInterpolatorData.GetEnd()) * clip.fMotionWeight * clip.fMotionWeight;
         if (distance < 0.0f)
         {
             distance += sqrtf(nextSq);
@@ -394,15 +394,15 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
         const float distanceSq = distance * distance;
         if (distanceSq <= nextSq)
         {
-            int lower = keys.IsZeroBased() ? -1 : 0;
-            for (int i = (int)keys.QSize() - 2; i >= lower && !bresult; --i)
+            int iendIndex = rclipInterpolatorData.IsZeroBased() ? -1 : 0;
+            for (int i = (int)rclipInterpolatorData.QSize() - 2; i >= iendIndex && !bresult; --i)
             {
-                float sq = i >= 0 ? SquaredLength(keys.GetItemData()[i]) * clip.fMotionWeight * clip.fMotionWeight : 0.0f;
+                float sq = i >= 0 ? SquaredLength(rclipInterpolatorData.GetItemData()[i]) * clip.fMotionWeight * clip.fMotionWeight : 0.0f;
                 if (sq <= distanceSq)
                 {
-                    float time = i >= 0 ? BSUtilities_ConvertHalfToFloat(keys.GetTimeData()[i]) : 0.0f;
+                    float time = i >= 0 ? BSUtilities_ConvertHalfToFloat(rclipInterpolatorData.GetTimeData()[i]) : 0.0f;
                     float previous = sqrtf(sq);
-                    float nextTime = BSUtilities_ConvertHalfToFloat(keys.GetTimeData()[i + 1]);
+                    float nextTime = BSUtilities_ConvertHalfToFloat(rclipInterpolatorData.GetTimeData()[i + 1]);
                     float fraction = (distance - previous) / (sqrtf(nextSq) - previous);
                     arfTime = clip.LocalTime(time + (nextTime - time) * fraction);
                     bresult = true;
@@ -440,12 +440,12 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
                         best = i;
                     }
                 }
-                const UtilsClipData& clip = arClipData[best];
-                const BSTInterpolatorData<NiPoint3>& keys = clip.pAnimData->translations;
-                int lower = keys.IsZeroBased() ? -1 : 0;
-                for (int i = (int)keys.QSize() - 2; i >= lower && !bresult; --i)
+                const UtilsClipData& rprimaryClipData = arClipData[best];
+                const BSTInterpolatorData<NiPoint3>& rprimaryClipInterpolatorData = rprimaryClipData.pAnimData->translations;
+                int iendIndex = rprimaryClipInterpolatorData.IsZeroBased() ? -1 : 0;
+                for (int i = (int)rprimaryClipInterpolatorData.QSize() - 2; i >= iendIndex && !bresult; --i)
                 {
-                    float time = i >= 0 ? clip.LocalTime(BSUtilities_ConvertHalfToFloat(keys.GetTimeData()[i])) : 0.0f;
+                    float time = i >= 0 ? rprimaryClipData.LocalTime(BSUtilities_ConvertHalfToFloat(rprimaryClipInterpolatorData.GetTimeData()[i])) : 0.0f;
                     GetTranslationFromClipData(arClipData, time, translation);
                     float sq = SquaredLength(translation);
                     if (sq <= distanceSq)
@@ -607,7 +607,7 @@ bool CalculateSpeedAdjustToSyncAnimationCycles(float afRequestedSpeedC, float af
         float phase = fmodf(travel / arCurrentSyncInfoC.fTimeMultiplier + arCurrentSyncInfoC.fCurrentTime,
                             arCurrentSyncInfoC.fDuration);
         const BSFixedString eventToCheckForC(SyncPointEventNames[arClosestSyncC]);
-        float closest = FLT_MAX;
+        float fbestTimeToEvent = FLT_MAX;
         for (SyncPointArena::Iterator it = arCurrentSyncInfoC.SyncPointA.begin();
              it != arCurrentSyncInfoC.SyncPointA.end(); ++it) {
             if ((*it).name.pData == eventToCheckForC.pData) {
@@ -617,12 +617,12 @@ bool CalculateSpeedAdjustToSyncAnimationCycles(float afRequestedSpeedC, float af
                 delta -= phase;
                 if (fabsf(delta) > arCurrentSyncInfoC.fDuration * 0.5f)
                     delta -= delta / fabsf(delta) * arCurrentSyncInfoC.fDuration;
-                if (fabsf(delta) < fabsf(closest))
-                    closest = delta;
+                if (fabsf(delta) < fabsf(fbestTimeToEvent))
+                    fbestTimeToEvent = delta;
             }
         }
-        if (closest != FLT_MAX) {
-            arfReturnedSpeedDelta = afCurrentDistToAnimC / (travel + closest) - afRequestedSpeedC;
+        if (fbestTimeToEvent != FLT_MAX) {
+            arfReturnedSpeedDelta = afCurrentDistToAnimC / (travel + fbestTimeToEvent) - afRequestedSpeedC;
             float required = arfReturnedSpeedDelta;
             float limit = fMaxVelocityChangePercentS_uValue_str * afRequestedSpeedC;
             float low = -fMaxVelocityChangePercentS_uValue_str * afRequestedSpeedC;

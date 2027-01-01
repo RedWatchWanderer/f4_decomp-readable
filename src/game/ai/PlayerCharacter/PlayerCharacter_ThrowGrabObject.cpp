@@ -178,11 +178,11 @@ void PlayerCharacter::ThrowGrabObject(float aStrength) {
   if (!grab || !bPlayerGrabThrowEnable_uValue_str)
     return;
   TESObjectCELL *cell = grab->pParentCell;
-  bhkWorld *pphysicsWorld = cell ? cell->GetbhkWorld() : 0;
-  WorldAccess access(pphysicsWorld);
-  if (!pphysicsWorld)
+  bhkWorld *pbhkWorld = cell ? cell->GetbhkWorld() : 0;
+  WorldAccess access(pbhkWorld);
+  if (!pbhkWorld)
     return;
-  hknpBSWorld *world = pphysicsWorld->spWorldNP.val();
+  hknpBSWorld *world = pbhkWorld->spWorldNP.val();
   if (world) {
     float speed = fPlayerGrabThrowStrengthMult_uValue_str * aStrength;
     speed = (speed < fPlayerGrabThrowImpulseMax_uValue_str ? speed : fPlayerGrabThrowImpulseMax_uValue_str) + fPlayerGrabThrowImpulseBase_uValue_str;

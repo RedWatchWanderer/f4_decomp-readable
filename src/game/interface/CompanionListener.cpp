@@ -111,7 +111,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     uint8_t *v4;
     bool v5;
     char v6;
-    uint32_t CVar7;
+    uint32_t ecommandType;
     uint8_t *tESForm;
     uint8_t *v9;
     uint8_t *v10;
@@ -140,8 +140,8 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
 LAB:
     BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent((uint8_t *)(self + 0x18),&home_18);
     if (self[0x20] != (uint8_t)0x0) {
-        CVar7 = ((uint32_t)(((PlayerCharacter *)(pPlayer_2))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
-        v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(CVar7), (TESObjectREFR *)(v4))));
+        ecommandType = ((uint32_t)(((PlayerCharacter *)(pPlayer_2))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
+        v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(ecommandType), (TESObjectREFR *)(v4))));
         *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;
     }
     if (v4 != (uint8_t *)0x0) {
@@ -924,15 +924,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add
 

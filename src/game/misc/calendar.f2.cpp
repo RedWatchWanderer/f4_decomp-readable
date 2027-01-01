@@ -258,9 +258,9 @@ void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float afValu
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, afValue);
-    unsigned short day = Date_GetDayOfTheWeek(&date);
-    if (day < 7)
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSDay[day]->value, 0);
+    unsigned short sweekday = Date_GetDayOfTheWeek(&date);
+    if (sweekday < 7)
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSDay[sweekday]->value, 0);
     Date_dtor(&date);
   } else if (token.pData == MonthWordSubTag) {
     PackedDate date;

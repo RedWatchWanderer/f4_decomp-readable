@@ -420,20 +420,20 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(
 
     for (unsigned int i = 0; i < AvoidActorsA.size; ++i)
     {
-        AvoidActorInfo& rInfo = AvoidActorsA[i];
-        bool bAvoid = aspRequest->QActorAvoidanceParameters().ShouldAvoidActor(MyID, pathPriority, rInfo.iActorID, rInfo.Priority);
+        AvoidActorInfo& rinfo = AvoidActorsA[i];
+        bool bAvoid = aspRequest->QActorAvoidanceParameters().ShouldAvoidActor(MyID, pathPriority, rinfo.iActorID, rinfo.Priority);
         // Moving actors can be handled by velocity obstacles instead of fixed nodes.
-        bool bMoving = pMovementState->GetUseVelocityObstacles() && !(rInfo.fMovementSpeed < real_40a00000);
+        bool bMoving = pMovementState->GetUseVelocityObstacles() && !(rinfo.fMovementSpeed < real_40a00000);
         if (bAvoid && !bMoving)
         {
-            pAvoidNodes->Add(BSPathingAvoidNode(rInfo.CurrentLocation, fAvoidNodeRadiusAddSC_uValue_str + rInfo.fActorRadius, fAvoidNodeCostSC_uValue_str, 2));
-            rInfo.AvoidNodeLocation = rInfo.CurrentLocation;
+            pAvoidNodes->Add(BSPathingAvoidNode(rinfo.CurrentLocation, fAvoidNodeRadiusAddSC_uValue_str + rinfo.fActorRadius, fAvoidNodeCostSC_uValue_str, 2));
+            rinfo.AvoidNodeLocation = rinfo.CurrentLocation;
         }
         else
         {
-            rInfo.AvoidNodeLocation = NiPoint3_INFINITY_POINT3;
+            rinfo.AvoidNodeLocation = NiPoint3_INFINITY_POINT3;
         }
-        rInfo.bTriggerRepath = false;
+        rinfo.bTriggerRepath = false;
     }
 }
 }   // namespace ns_MovementAgentActorAvoider_AddRestrictionsForRepath
@@ -626,11 +626,11 @@ bool MovementAgentActorAvoider::GetSphereObstacles(BSTObjectArena<VelocityObstac
 {
     arMovingSphereObstacles.Clear(false);
     if (spRequest) {
-        float fRadius = pMovementState->DoGetMovementRadius();
+        float fmyRadius = pMovementState->DoGetMovementRadius();
         for (uint32_t i = 0; i < AvoidActorsA.GetSize(); ++i) {
             if (spRequest->QActorAvoidanceParameters().ShouldAvoidActor(MyID, Priority, AvoidActorsA[i].uiID, AvoidActorsA[i].Priority)) {
                 VelocityObstacle::ObstacleMovingSphere robstacle;
-                if (VelocityObstacle::Utilities::BuildVOForMovingSphere(fRadius, AvoidActorsA[i].kPosition, AvoidActorsA[i].fRadius, AvoidActorsA[i].kDirection * AvoidActorsA[i].fSpeed, robstacle))
+                if (VelocityObstacle::Utilities::BuildVOForMovingSphere(fmyRadius, AvoidActorsA[i].kPosition, AvoidActorsA[i].fRadius, AvoidActorsA[i].kDirection * AvoidActorsA[i].fSpeed, robstacle))
                     arMovingSphereObstacles.Add(robstacle);
             }
         }
@@ -750,9 +750,9 @@ bool BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::CopyTo<AvoidActorInfo, BSS
     }
 
     uint32_t uiIndex = 0;
-    const uint32_t uiDestSize = arDestArray.size;
+    const uint32_t originalSize = arDestArray.size;
     for (auto& rItem : *this) {
-        if (uiIndex < uiDestSize)
+        if (uiIndex < originalSize)
             arDestArray[uiIndex++] = rItem;
         else
             arDestArray.Add(rItem);

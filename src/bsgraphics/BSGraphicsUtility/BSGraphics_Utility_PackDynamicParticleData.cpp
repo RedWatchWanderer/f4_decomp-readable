@@ -358,7 +358,7 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
     using namespace DirectX;
 
     NiParticlesData* pkData = apGeom->m_spModelData;
-    NiParticleInfo* pkInfo = static_cast<NiPSysData*>(pkData)->m_pkParticleInfo;
+    NiParticleInfo* pinfo = static_cast<NiPSysData*>(pkData)->m_pkParticleInfo;
 
     BSGraphics::RendererShadowState* pkState = GetRendererShadowState();
     // Q14: Read the XYZ lanes as points. Initialize the pointer array with pkDir before binding
@@ -372,18 +372,18 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
         pkDir = apDirs[j];
         kRot.MultiplyTranspose(*pkDir, akModel[j]);
     }
-    XMVECTOR kUp = XMVectorSet(akModel[0].x, akModel[0].y, akModel[0].z, 0.0f);
-    XMVECTOR kRight = XMVectorSet(akModel[1].x, akModel[1].y, akModel[1].z, 0.0f);
-    XMVECTOR kModelNormal = XMVector3Cross(kRight, kUp);
-    float fAspect = pkData->fAspectRatio;
-    XMVECTOR kScaledUp = XMVectorScale(kUp, 1.0f / fAspect);
+    XMVECTOR kcamUp = XMVectorSet(akModel[0].x, akModel[0].y, akModel[0].z, 0.0f);
+    XMVECTOR kcamRight = XMVectorSet(akModel[1].x, akModel[1].y, akModel[1].z, 0.0f);
+    XMVECTOR kModelNormal = XMVector3Cross(kcamRight, kcamUp);
+    float faspect = pkData->fAspectRatio;
+    XMVECTOR kScaledUp = XMVectorScale(kcamUp, 1.0f / faspect);
 
     // Q14: Read the camera position through a second state lookup and cache the streams in load order.
     NiPoint3 kCamPos = GetRendererShadowState()->PosAdjust;
     NiPoint3* pkPositions = pkData->pPositions;
     float* pfRotations = pkData->m_pfRotationAngles;
-    NiColorA* pkColors = pkData->pColors;
-    float* pfRadii = pkData->m_pfRadii;
+    NiColorA* pkC = pkData->pColors;
+    float* pfR = pkData->m_pfRadii;
 
     // Q14: ParticleAttributes and its getters are ours. Read both pointers in the constructor
     // before sorting and use the same snapshot in both loops.
@@ -406,7 +406,7 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
     NiParticlesData::SortData sorter(auiNumVertices, viewdir);
     sorter.Sort(auiNumVertices, pkPositions);
 
-    ParticleVertex* pkDest = static_cast<ParticleVertex*>(apDest);
+    ParticleVertex* pverts = static_cast<ParticleVertex*>(apDest);
     // Q14: Bind each position just after the sorted index, before reading color and size.
     if (pfRotations)
     {
@@ -414,121 +414,121 @@ void BSGraphics::Utility::PackDynamicParticleData(unsigned int auiNumVertices, N
         {
             unsigned int uiIndex = sorter.usRenderOrderA[i];
             const NiPoint3& kPosition = pkPositions[uiIndex];
-            const NiColorA& kColor = pkColors ? pkColors[uiIndex] : NiColorA_WHITE;
-            float fRadius = pfRadii[uiIndex];
-            float fSize = attributes.GetSizes()[uiIndex];
+            const NiColorA& pcolor = pkC ? pkC[uiIndex] : NiColorA_WHITE;
+            float fradius = pfR[uiIndex];
+            float fsize = attributes.GetSizes()[uiIndex];
             float fRotation = pfRotations[uiIndex];
             unsigned int uiTexture = attributes.GetTextures() ? attributes.GetTextures()[uiIndex] : 0;
 
-            float fAlpha =
+            float falpha =
                 apGeom->ComputeParticleDistanceFadeSettings(kCamPos, WorldPosition(apGeom->m_kWorld, kPosition)) *
-                kColor.a;
-            unsigned int uiColor = PackColor(kColor, fAlpha);
-            float fScale = fSize * fRadius * (fAlpha > 0.05f ? 1.0f : 0.0f);
+                pcolor.a;
+            unsigned int uiColor = PackColor(pcolor, falpha);
+            float fSize = fsize * fradius * (falpha > 0.05f ? 1.0f : 0.0f);
 
             if (pkData->flagBytes.high & 1)
             {
-                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
-                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kUp), kUp),
-                                                      XMVectorMultiply(XMVector3Dot(vel, kRight), kRight));
+                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pinfo[uiIndex].m_kVelocity));
+                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kcamUp), kcamUp),
+                                                      XMVectorMultiply(XMVector3Dot(vel, kcamRight), kcamRight));
                 float fSpeed = XMVectorGetX(XMVector3Length(kPlaneVelocity));
                 float fSpeed2 = pkData->fSpeedToAspectSpeed2;
                 float fSpeed1 = pkData->fSpeedToAspectSpeed1;
                 fSpeed = ClampFloat(fSpeed, fSpeed1, fSpeed2);
                 float fAspect2 = pkData->fSpeedToAspectAspect2;
-                fAspect = ((fSpeed - fSpeed1) / (fSpeed2 - fSpeed1)) * (fAspect2 - pkData->fAspectRatio) +
+                faspect = ((fSpeed - fSpeed1) / (fSpeed2 - fSpeed1)) * (fAspect2 - pkData->fAspectRatio) +
                           pkData->fAspectRatio;
-                kScaledUp = XMVectorScale(kUp, 1.0f / fAspect);
+                kScaledUp = XMVectorScale(kcamUp, 1.0f / faspect);
             }
 
             XMVECTOR kQuat = XMQuaternionRotationNormal(XMVector3Normalize(XMVectorNegate(kModelNormal)), fRotation);
             // Q14: Rotate both axes before scaling either one.
-            XMVECTOR kRotatedUp = XMVector3Rotate(kScaledUp, kQuat);
-            XMVECTOR kRotatedRight = XMVector3Rotate(kRight, kQuat);
-            XMVECTOR kCornerUp = XMVectorScale(kRotatedUp, fScale);
-            XMVECTOR kCornerRight = XMVectorScale(kRotatedRight, fScale);
-            XMVECTOR kPlus = XMVectorAdd(kCornerRight, kCornerUp);
-            XMVECTOR kMinus = XMVectorSubtract(kCornerUp, kCornerRight);
+            XMVECTOR rotup = XMVector3Rotate(kScaledUp, kQuat);
+            XMVECTOR kRotatedRight = XMVector3Rotate(kcamRight, kQuat);
+            XMVECTOR kCornerUp = XMVectorScale(rotup, fSize);
+            XMVECTOR kCornerRight = XMVectorScale(kRotatedRight, fSize);
+            XMVECTOR kV0 = XMVectorAdd(kCornerRight, kCornerUp);
+            XMVECTOR kV1 = XMVectorSubtract(kCornerUp, kCornerRight);
 
             NiPoint3 adjustpos = kPosition - posadjust;
             XMVECTOR kPos = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&adjustpos));
-            XMVECTOR kCorner0 = XMVectorSubtract(kPos, kPlus);
-            XMVECTOR kCorner1 = XMVectorSubtract(kPos, kMinus);
-            XMVECTOR kCorner2 = XMVectorAdd(kPos, kPlus);
-            XMVECTOR kCorner3 = XMVectorAdd(kPos, kMinus);
-            float fAge = pkInfo[uiIndex].m_fAge / pkInfo[uiIndex].m_fLifeSpan;
+            XMVECTOR kCorner00 = XMVectorSubtract(kPos, kV0);
+            XMVECTOR kCorner01 = XMVectorSubtract(kPos, kV1);
+            XMVECTOR kCorner10 = XMVectorAdd(kPos, kV0);
+            XMVECTOR kCorner11 = XMVectorAdd(kPos, kV1);
+            float fAge = pinfo[uiIndex].m_fAge / pinfo[uiIndex].m_fLifeSpan;
 
-            pkDest[0].AddVertex(kCorner0, uiColor, uiTexture, fAge);
-            pkDest[1].AddVertex(kCorner1, uiColor, uiTexture, fAge);
-            pkDest[2].AddVertex(kCorner2, uiColor, uiTexture, fAge);
-            pkDest[3].AddVertex(kCorner3, uiColor, uiTexture, fAge);
-            pkDest += 4;
+            pverts[0].AddVertex(kCorner00, uiColor, uiTexture, fAge);
+            pverts[1].AddVertex(kCorner01, uiColor, uiTexture, fAge);
+            pverts[2].AddVertex(kCorner10, uiColor, uiTexture, fAge);
+            pverts[3].AddVertex(kCorner11, uiColor, uiTexture, fAge);
+            pverts += 4;
         }
     }
     else
     {
-        XMVECTOR kMinusAxis = XMVectorSubtract(kUp, kRight);
-        XMVECTOR kPlusAxis = XMVectorAdd(kRight, kUp);
+        XMVECTOR kMinusAxis = XMVectorSubtract(kcamUp, kcamRight);
+        XMVECTOR kModelTopRight = XMVectorAdd(kcamRight, kcamUp);
         for (unsigned int i = 0; i < auiNumVertices; ++i)
         {
             unsigned int uiIndex = sorter.usRenderOrderA[i];
             const NiPoint3& kPosition = pkPositions[uiIndex];
-            const NiColorA& kColor = pkColors ? pkColors[uiIndex] : NiColorA_WHITE;
-            float fRadius = pfRadii[uiIndex];
-            float fSize = attributes.GetSizes()[uiIndex];
+            const NiColorA& kColor = pkC ? pkC[uiIndex] : NiColorA_WHITE;
+            float fradius = pfR[uiIndex];
+            float fsize = attributes.GetSizes()[uiIndex];
             unsigned int uiTexture = attributes.GetTextures() ? attributes.GetTextures()[uiIndex] : 0;
 
-            float fAlpha =
+            float falpha =
                 apGeom->ComputeParticleDistanceFadeSettings(kCamPos, WorldPosition(apGeom->m_kWorld, kPosition)) *
                 kColor.a;
-            unsigned int uiColor = PackColor(kColor, fAlpha);
+            unsigned int uiColor = PackColor(kColor, falpha);
 
             bool bSpeedToAspect = (pkData->flagBytes.high & 1) != 0;
             if (bSpeedToAspect)
             {
-                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
-                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kUp), kUp),
-                                                      XMVectorMultiply(XMVector3Dot(vel, kRight), kRight));
+                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pinfo[uiIndex].m_kVelocity));
+                XMVECTOR kPlaneVelocity = XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kcamUp), kcamUp),
+                                                      XMVectorMultiply(XMVector3Dot(vel, kcamRight), kcamRight));
                 float fSpeed = XMVectorGetX(XMVector3Length(kPlaneVelocity));
                 float fSpeed2 = pkData->fSpeedToAspectSpeed2;
                 float fSpeed1 = pkData->fSpeedToAspectSpeed1;
                 fSpeed = ClampFloat(fSpeed, fSpeed1, fSpeed2);
                 float fAspect2 = pkData->fSpeedToAspectAspect2;
-                fAspect = ((fSpeed - fSpeed1) / (fSpeed2 - fSpeed1)) * (fAspect2 - pkData->fAspectRatio) +
+                faspect = ((fSpeed - fSpeed1) / (fSpeed2 - fSpeed1)) * (fAspect2 - pkData->fAspectRatio) +
                           pkData->fAspectRatio;
             }
             bool bVelocityAligned = (pkData->flagBytes.low & 1) != 0;
             if (bVelocityAligned)
             {
-                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pkInfo[uiIndex].m_kVelocity));
-                kUp = XMVector3Normalize(XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kUp), kUp),
-                                                     XMVectorMultiply(XMVector3Dot(vel, kRight), kRight)));
-                kRight = XMVector3Cross(kUp, kModelNormal);
+                XMVECTOR vel = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&pinfo[uiIndex].m_kVelocity));
+                kcamUp = XMVector3Normalize(XMVectorAdd(XMVectorMultiply(XMVector3Dot(vel, kcamUp), kcamUp),
+                                                     XMVectorMultiply(XMVector3Dot(vel, kcamRight), kcamRight)));
+                kcamRight = XMVector3Cross(kcamUp, kModelNormal);
             }
             if (bSpeedToAspect || bVelocityAligned)
             {
-                XMVECTOR kScaled = XMVectorScale(kUp, 1.0f / fAspect);
-                kMinusAxis = XMVectorSubtract(kScaled, kRight);
-                kPlusAxis = XMVectorAdd(kScaled, kRight);
+                XMVECTOR kScaled = XMVectorScale(kcamUp, 1.0f / faspect);
+                kMinusAxis = XMVectorSubtract(kScaled, kcamRight);
+                kModelTopRight = XMVectorAdd(kScaled, kcamRight);
             }
 
-            float fScale = fSize * fRadius;
-            XMVECTOR kPlus = XMVectorScale(kPlusAxis, fScale);
-            XMVECTOR kMinus = XMVectorScale(kMinusAxis, fScale);
+            float fSize = fsize * fradius;
+            XMVECTOR kV0 = XMVectorScale(kModelTopRight, fSize);
+            XMVECTOR kV1 = XMVectorScale(kMinusAxis, fSize);
 
             NiPoint3 adjustpos = kPosition - posadjust;
             XMVECTOR kPos = XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&adjustpos));
-            XMVECTOR kCorner0 = XMVectorSubtract(kPos, kPlus);
-            XMVECTOR kCorner1 = XMVectorSubtract(kPos, kMinus);
-            XMVECTOR kCorner2 = XMVectorAdd(kPos, kPlus);
-            XMVECTOR kCorner3 = XMVectorAdd(kPos, kMinus);
-            float fAge = pkInfo[uiIndex].m_fAge / pkInfo[uiIndex].m_fLifeSpan;
+            XMVECTOR kCorner00 = XMVectorSubtract(kPos, kV0);
+            XMVECTOR kCorner01 = XMVectorSubtract(kPos, kV1);
+            XMVECTOR kCorner10 = XMVectorAdd(kPos, kV0);
+            XMVECTOR kCorner11 = XMVectorAdd(kPos, kV1);
+            float fAge = pinfo[uiIndex].m_fAge / pinfo[uiIndex].m_fLifeSpan;
 
-            pkDest[0].AddVertex(kCorner0, uiColor, uiTexture, fAge);
-            pkDest[1].AddVertex(kCorner1, uiColor, uiTexture, fAge);
-            pkDest[2].AddVertex(kCorner2, uiColor, uiTexture, fAge);
-            pkDest[3].AddVertex(kCorner3, uiColor, uiTexture, fAge);
-            pkDest += 4;
+            pverts[0].AddVertex(kCorner00, uiColor, uiTexture, fAge);
+            pverts[1].AddVertex(kCorner01, uiColor, uiTexture, fAge);
+            pverts[2].AddVertex(kCorner10, uiColor, uiTexture, fAge);
+            pverts[3].AddVertex(kCorner11, uiColor, uiTexture, fAge);
+            pverts += 4;
         }
     }
 }

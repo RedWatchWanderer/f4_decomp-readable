@@ -346,9 +346,9 @@ void BGSLocalizedStringIL::LoadChunk(TESFile& arFile)
     else if (arFile.m_actualChunkSize)
     {
         MemoryManager::AutoScrapBuffer buf(arFile.m_actualChunkSize, 8);
-        char* pString = static_cast<char*>(buf.pPtr);
-        arFile.GetChunkData(pString);
-        StringData << pString;
+        char* pbuf = static_cast<char*>(buf.pPtr);
+        arFile.GetChunkData(pbuf);
+        StringData << pbuf;
     }
 }
 }   // namespace ns_BGSLocalizedStringIL_LoadChunk
@@ -587,11 +587,11 @@ namespace
             const unsigned int uiTagLength = 13;
             unsigned int uiSize = static_cast<unsigned int>(strlen(apNewText)) + uiTagLength + 1;
             MemoryManager::AutoScrapBuffer buf(uiSize, 8);
-            char* pBuffer = static_cast<char*>(buf.pBuffer);
+            char* pbuf = static_cast<char*>(buf.pBuffer);
             const char* pTaggedText = arDest.QString();
-            strncpy_s(pBuffer, uiTagLength + 1, pTaggedText, uiTagLength);
-            strcpy_s(pBuffer + uiTagLength, uiSize - uiTagLength, apNewText);
-            arDest << pBuffer;
+            strncpy_s(pbuf, uiTagLength + 1, pTaggedText, uiTagLength);
+            strcpy_s(pbuf + uiTagLength, uiSize - uiTagLength, apNewText);
+            arDest << pbuf;
         }
         else if (!*apNewText)
             arDest = BSFixedStringCS::QEmptyString();
@@ -630,9 +630,9 @@ int ExtractID(const char* text);
 bool TagifyString(BSFixedStringCS* arString, uint32_t auiID)
 {
     bool result = true;
-    unsigned int size = arString->QLength() + 14;
-    MemoryManager::AutoScrapBuffer buf(size, 8);
-    char* text = (char*)buf.pPtr;
+    unsigned int uimaxBufSize = arString->QLength() + 14;
+    MemoryManager::AutoScrapBuffer buf(uimaxBufSize, 8);
+    char* pbuf = (char*)buf.pPtr;
 
     const char* current = arString->QString();
     bool hasID = false;
@@ -645,12 +645,12 @@ bool TagifyString(BSFixedStringCS* arString, uint32_t auiID)
             strncpy_s(shortCopy, arString->QString(), sizeof(shortCopy) - 1);
             result = false;
         } else {
-            FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString() + 13);
-            AssignStringHandle(&arString->pData, text);
+            FormatTextBuffer(pbuf, uimaxBufSize, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString() + 13);
+            AssignStringHandle(&arString->pData, pbuf);
         }
     } else {
-        FormatTextBuffer(text, size, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString());
-        AssignStringHandle(&arString->pData, text);
+        FormatTextBuffer(pbuf, uimaxBufSize, "%s%08X%c%s", "<ID=", auiID, '>', arString->QString());
+        AssignStringHandle(&arString->pData, pbuf);
     }
     return result;
 }
@@ -1059,39 +1059,39 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                 unsigned uistrSize = 0;
                 uint64_t ui64read = 0;
                 StreamGuard guard(StreamLock);
-                bool success;
+                bool bsuccess;
                 BSResource::Stream* const seekStream = spStream.pPtr;
                 const unsigned offset = uiStringBlockOffset + pEntryArray[index].uiOffset;
                 if (seekStream->DoSeek(offset, BSResource::SM_SET, &ui64read) == BSResource::EC_NONE) {
                     BSResource::Stream* stream = spStream.pPtr;
-                    success = !(stream->uiFlags & 1) &&
+                    bsuccess = !(stream->uiFlags & 1) &&
                               stream->DoRead(&uistrSize, sizeof(uistrSize), &ui64read) == BSResource::EC_NONE &&
                               ui64read == sizeof(uistrSize);
                 } else {
-                    success = false;
+                    bsuccess = false;
                 }
                 uistrSize = uistrSize > 1 ? uistrSize : 1;
                 if (bReconstructIDTags_uValue_str)
                     uistrSize += 13;
                 if (uistrSize > 1) {
                     result = ScrapStringBuffer(uistrSize);
-                    char* text = result.Buffer.pPtr;
+                    char* pbuf = result.Buffer.pPtr;
                     if (bReconstructIDTags_uValue_str) {
-                        BSsprintf(text, uistrSize, "%s%08X%c%s", pTagPrefixC, auiID, '>', "");
-                        text += 13;
+                        BSsprintf(pbuf, uistrSize, "%s%08X%c%s", pTagPrefixC, auiID, '>', "");
+                        pbuf += 13;
                         uistrSize -= 13;
                     }
                     uint64_t size = uistrSize;
-                    if (success) {
+                    if (bsuccess) {
                         BSResource::Stream* stream = spStream.pPtr;
-                        success = !(stream->uiFlags & 1) &&
-                                  stream->DoRead(text, size, &ui64read) == BSResource::EC_NONE &&
+                        bsuccess = !(stream->uiFlags & 1) &&
+                                  stream->DoRead(pbuf, size, &ui64read) == BSResource::EC_NONE &&
                                   ui64read == size;
                     }
                 } else {
                     result = ScrapStringBuffer(1, "");
                 }
-                if (!success)
+                if (!bsuccess)
                     result = ErrorScrapString();
             }
         } else {
@@ -1284,10 +1284,10 @@ void StringFileInfo::ResolveID(unsigned int auiID, BSFixedStringCS& arString)
             if (uistrsize > 1)
             {
                 MemoryManager::AutoScrapBuffer buf(uistrsize, 8);
-                char* pBuffer = static_cast<char*>(buf.pPtr);
+                char* pbuf = static_cast<char*>(buf.pPtr);
                 const unsigned __int64 uiLength = uistrsize;   // Q14: the length widened into a local before the read
-                bOK = bOK && pStream->Read(pBuffer, uiLength, ui64read);
-                arString << pBuffer;
+                bOK = bOK && pStream->Read(pbuf, uiLength, ui64read);
+                arString << pbuf;
             }
             else
             {

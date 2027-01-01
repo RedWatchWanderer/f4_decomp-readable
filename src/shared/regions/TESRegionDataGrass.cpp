@@ -181,8 +181,8 @@ TESRegionDataGrass* TESRegionDataGrass_Copy(const TESRegionDataGrass& source)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    TESRegionDataGrass* data = static_cast<TESRegionDataGrass*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESRegionDataGrass), 0, false));
-    return data ? CopyGrassData(data, source) : 0;
+    TESRegionDataGrass* pdata = static_cast<TESRegionDataGrass*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESRegionDataGrass), 0, false));
+    return pdata ? CopyGrassData(pdata, source) : 0;
 }
 }   // namespace ns_TESRegionDataGrass_Copy
 

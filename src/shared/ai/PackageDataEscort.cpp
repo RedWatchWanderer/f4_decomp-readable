@@ -282,9 +282,9 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->iFollowPackRadius, 4, 4);
 
-    uint8_t hasExtra = 0;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasExtra, 1, 1);
-    if (hasExtra)
+    uint8_t bhasLocation = 0;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
+    if (bhasLocation)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

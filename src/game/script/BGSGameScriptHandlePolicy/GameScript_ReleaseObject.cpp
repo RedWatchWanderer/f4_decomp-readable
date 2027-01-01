@@ -183,27 +183,27 @@ namespace GameScript
 // src: PC_PDB_2019 0x1412e5180
 bool ReleaseObject(unsigned __int64 auiHandle)
 {
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM(BSTSingletonSDMBase_pinstanceS_GameVM->impVM);
-    TESObjectREFR* pRef = static_cast<TESObjectREFR*>(spVM->GetObjectHandlePolicy().GetObjectForHandle(0x40, auiHandle));   // 0x40: the reference form type
-    bool bReleased = pRef != 0;
-    if (bReleased)
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm(BSTSingletonSDMBase_pinstanceS_GameVM->impVM);
+    TESObjectREFR* pRef = static_cast<TESObjectREFR*>(pvm->GetObjectHandlePolicy().GetObjectForHandle(0x40, auiHandle));   // 0x40: the reference form type
+    bool remove = pRef != 0;
+    if (remove)
     {
         if (!QFormFlag21(pRef))
             BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference(pRef, TESForm_GetFormByNumericID(0x28A), false);
         else
-            bReleased = false;
+            remove = false;
     }
     else
     {
-        BSInputEnableLayer* pLayer = static_cast<BSInputEnableLayer*>(spVM->GetObjectHandlePolicy().GetObjectForHandle(0xA4, auiHandle));   // 0xA4: the input layer handle type
-        bReleased = true;
-        if (pLayer)
+        BSInputEnableLayer* pinputLayer = static_cast<BSInputEnableLayer*>(pvm->GetObjectHandlePolicy().GetObjectForHandle(0xA4, auiHandle));   // 0xA4: the input layer handle type
+        remove = true;
+        if (pinputLayer)
         {
-            const unsigned int uiIndex = FindIndexInArray(GameScript_kPersistedInputLayers, &GameScript_FindInputLayerByID, pLayer->uiLayerID);
+            const unsigned int uiIndex = FindIndexInArray(GameScript_kPersistedInputLayers, &GameScript_FindInputLayerByID, pinputLayer->uiLayerID);
             if (uiIndex < GameScript_kPersistedInputLayers.size)
                 BSTArray_Remove_BSInputEnableLayer(GameScript_kPersistedInputLayers, uiIndex, 1);
         }
     }
-    return bReleased;
+    return remove;
 }
 }

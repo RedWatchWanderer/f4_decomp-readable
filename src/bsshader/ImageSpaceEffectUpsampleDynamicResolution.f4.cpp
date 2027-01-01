@@ -168,10 +168,10 @@ void ImageSpaceEffectUpsampleDynamicResolution::Render(BSTriShape* apGeometry, I
     BorrowTextures(apParam);
     ImageSpaceEffect_ApplyEffectTextures(this, 0);
     UpdateParams(apParam);
-    ImageSpaceEffectParam* param = pEffectParamList_m_pBase[0];
-    SetRenderStates(param);
-    pEffectList_m_pBase[0]->Render(apGeometry, param);
-    RestoreRenderStates(param);
+    ImageSpaceEffectParam* pparam = pEffectParamList_m_pBase[0];
+    SetRenderStates(pparam);
+    pEffectList_m_pBase[0]->Render(apGeometry, pparam);
+    RestoreRenderStates(pparam);
     ReturnTextures();
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Render

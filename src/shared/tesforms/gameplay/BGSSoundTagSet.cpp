@@ -855,13 +855,13 @@ void BSFixedString_operator_shl(TagMapTESFileHelper* target, const uint8_t* data
 // header into the target and hands the remaining bytes to the target loader.
 void TagMapTESFileHelper::Load(TESFile& arFile)
 {
-    uint32_t size = arFile.m_actualChunkSize;
+    uint32_t uichunkSize = arFile.m_actualChunkSize;
     ScrapBuffer buf;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&buf, size, 8);
-    uint8_t* data = buf.pPtr;
-    TESFile_GetChunkData_uint(&arFile, data, size);
-    memcpy_s(&uiDescriptorFormID, 4, data, 4);
-    BSFixedString_operator_shl(this, data + 4);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&buf, uichunkSize, 8);
+    uint8_t* pbuf = buf.pPtr;
+    TESFile_GetChunkData_uint(&arFile, pbuf, uichunkSize);
+    memcpy_s(&uiDescriptorFormID, 4, pbuf, 4);
+    BSFixedString_operator_shl(this, pbuf + 4);
     MemoryManager_AutoScrapBuffer_dtor(&buf);
 }
 }   // namespace ns_BGSSoundTagSet_TagMapTESFileHelper_Load
@@ -1074,18 +1074,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_BGSSoundDescriptorForm(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1161,16 +1161,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BGSSoundDescriptorFo
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_BGSSoundDescriptorForm_ptr* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_BSFixedString_BGSSoundDescriptorForm_ptr* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSFixedString_BGSSoundDescriptorForm(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_BGSSoundDescriptorForm_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_BGSSoundDescriptorForm_ptr));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BSFixedString_BGSSoundDescriptorForm(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -1781,21 +1781,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSoundTagSet_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagSet_2
 
@@ -2184,22 +2184,22 @@ template <>
 void BSTScatterTable<uint64_t, uint64_t, FormPairRehashMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
     Entry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(Entry),
+            static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         Entry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->pNext = nullptr;
             ++cur;
         }

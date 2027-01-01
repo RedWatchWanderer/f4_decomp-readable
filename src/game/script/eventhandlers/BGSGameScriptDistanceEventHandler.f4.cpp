@@ -411,16 +411,16 @@ bool GameScript::DistanceEventHandler::LoadGame(const BSScript::IVMSaveLoadInter
     AutoMemContext kContext(kScriptContext);
     BSAutoLock<BSSpinLock> kLocker(DistanceLock);
     uint32_t uiNumEvents = 0;
-    bool bResult = aStorage.LoadData(uiNumEvents) == BSStorageDefs::kSuccess;
-    for (uint32_t i = 0; i < uiNumEvents && bResult; ++i) {
+    bool retVal = aStorage.LoadData(uiNumEvents) == BSStorageDefs::kSuccess;
+    for (uint32_t curEvent = 0; curEvent < uiNumEvents && retVal; ++curEvent) {
         BSTSmartPointer<Internal::DistanceEventData> spdata;
-        bResult = Internal::DistanceEventData::LoadAndCreate(aStorage, aSaveLoadInterface, aHandleReaderWriter, *pVM, spdata);
+        retVal = Internal::DistanceEventData::LoadAndCreate(aStorage, aSaveLoadInterface, aHandleReaderWriter, *pVM, spdata);
         if (spdata)
             DistanceEventA.Add(spdata);
         else
             arDataValid = false;
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_DistanceEventHandler_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -627,7 +627,7 @@ namespace GameScript
     // src: PC_PDB_2019 0x14147ad70
     void DistanceEventHandler::ForceReleaseObject(uint64_t aObject)
     {
-        BSAutoLock<BSSpinLock> kLock(DistanceLock);
+        BSAutoLock<BSSpinLock> autoLock(DistanceLock);
         ReleaseObjectFunctor kFunctor = { aObject };
         DistanceEventA.ConditionalRemove(kFunctor, false);
     }
@@ -1443,9 +1443,9 @@ bool DistanceEventData::GetObjectA(unsigned __int64 ahObj, const BSScript::IObje
     arpReference = static_cast<TESObjectREFR*>(aHandlePolicy.GetObjectForHandle(0x40, ahObj));
     if (!arpReference) {
         BGSRefAlias* palias = static_cast<BGSRefAlias*>(aHandlePolicy.GetObjectForHandle(0xa1, ahObj));
-        TESQuest* pQuest = palias ? palias->GetOwningQuest() : 0;
-        if (pQuest) {
-            NiPointer<TESObjectREFR> spRef = LookupRefByHandle(pQuest->GetAliasedRef(palias->uiAliasID));
+        TESQuest* pquest = palias ? palias->GetOwningQuest() : 0;
+        if (pquest) {
+            NiPointer<TESObjectREFR> spRef = LookupRefByHandle(pquest->GetAliasedRef(palias->uiAliasID));
             arpReference = spRef;
             return arpReference != 0;
         }

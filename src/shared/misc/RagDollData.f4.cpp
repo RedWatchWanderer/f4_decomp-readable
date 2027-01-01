@@ -76,8 +76,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::HasRagdo
     TagScope tag(0x73);
     BSAutoLock<BSSpinLock> guard(slUpdateLock);
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t index = 0; index < spGraphA.count.size && result == BSContainer::kContinue; ++index) {
-        result = arFunctor(spGraphA.GetData()[index]);
+    for (uint32_t uigraph = 0; uigraph < spGraphA.count.size && result == BSContainer::kContinue; ++uigraph) {
+        result = arFunctor(spGraphA.GetData()[uigraph]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor
@@ -132,8 +132,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
     {
         AutoLock guard(&slUpdateLock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_InitRagdollFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
+        for (uint32_t uigraph = 0; uigraph < spGraphA.base.size && result == 1; ++uigraph)
+            result = RagdollSystemUtils_InitRagdollFunctor_operator_call(arFunctor, &spGraphA.begin()[uigraph]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor
@@ -188,8 +188,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
     {
         AutoLock guard(&slUpdateLock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
+        for (uint32_t uigraph = 0; uigraph < spGraphA.base.size && result == 1; ++uigraph)
+            result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(arFunctor, &spGraphA.begin()[uigraph]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor

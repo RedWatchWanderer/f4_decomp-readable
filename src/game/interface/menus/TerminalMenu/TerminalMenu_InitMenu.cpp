@@ -212,18 +212,18 @@ static __forceinline void SetHolotape(BGSNote *note) {
 void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
   if (eMode != 0)
     return;
-  BGSSoundDescriptorForm *form = BGSAudio_GetSoundDescriptor_char("UITerminalCharScrollLP");
-  if (form) {
-    BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hCharScrollLoop, *form, 0, 0, 0);
+  BGSSoundDescriptorForm *psndDesc = BGSAudio_GetSoundDescriptor_char("UITerminalCharScrollLP");
+  if (psndDesc) {
+    BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hCharScrollLoop, *psndDesc, 0, 0, 0);
   }
   BSSoundHandle_IsValid(&hCharScrollLoop);
   if (RefHandleUIData *prefHandleData =
           dynamic_cast<RefHandleUIData *>(apShowMessageData)) {
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(prefHandleData->hRef, TerminalMenuUtils_spTerminalRef);
-  } else if (TESFormUIData *data =
+  } else if (TESFormUIData *pformData =
                  dynamic_cast<TESFormUIData *>(apShowMessageData)) {
-    if (data->form && data->form->cFormType == TERM_ID)
-      TerminalMenuUtils_pDefaultTerminalObj = static_cast<BGSTerminal *>(data->form);
+    if (pformData->form && pformData->form->cFormType == TERM_ID)
+      TerminalMenuUtils_pDefaultTerminalObj = static_cast<BGSTerminal *>(pformData->form);
   }
   BGSTerminal *terminal = 0;
   if (TerminalMenuUtils_spTerminalRef)

@@ -596,8 +596,8 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
 
     IDLE_REPLAY_DELAY delay;
 
-    Actor* pActor = arData.spRef ? arData.spRef->IsActor() : 0;   // Q14: the actor the action acts on, kept for the bytes (the PDB lists no such local)
-    if (!pActor)
+    Actor* pactor = arData.spRef ? arData.spRef->IsActor() : 0;   // Q14: the actor the action acts on, kept for the bytes (the PDB lists no such local)
+    if (!pactor)
         return;
 
     if (abAnimGraphStarted)
@@ -610,7 +610,7 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
             {
                 delay.pIdleForm = pIdle;
                 delay.fDelay = fDelay;
-                pActor->GetReplayDelayArray()->Add(delay);
+                pactor->GetReplayDelayArray()->Add(delay);
             }
         }
 
@@ -619,79 +619,79 @@ void SetStatesAfterAction(BGSActionData& arData, bool abAnimGraphStarted)
             BGSEquipIndex equipIndex(arData.ActionData.uiData);   // Q14: the equip index carried through the attack-state calls, kept for the bytes (the PDB lists no such local)
             NiPointer<BGSAttackData> spattackData;
 
-            if (pActor->pCurrentProcess->FindAttackData(pActor, arData.AnimEvent, spattackData))
+            if (pactor->pCurrentProcess->FindAttackData(pactor, arData.AnimEvent, spattackData))
             {
-                pActor->StartMeleeAttack(equipIndex, spattackData);
+                pactor->StartMeleeAttack(equipIndex, spattackData);
             }
             else if (_strnicmp(arData.AnimEvent.QString(), "pa_Kill", 7) == 0)
             {
-                pActor->SetAttackState(equipIndex, ATTACK_STATE_DRAW);
+                pactor->SetAttackState(equipIndex, ATTACK_STATE_DRAW);
 
                 Actor* ptarget = arData.spTargetRef ? arData.spTargetRef->IsActor() : 0;   // Q14: the kill-move target as an actor, kept for the bytes (the PDB lists no such local)
                 if (ptarget)
                 {
-                    pActor->StartKillMove(0);
-                    ptarget->StartKillMove(pActor);
+                    pactor->StartKillMove(0);
+                    ptarget->StartKillMove(pactor);
                 }
             }
             else if (arData.AnimEvent.pData == fsBowAttackStart.pData)
             {
-                pActor->SetAttackState(equipIndex, ATTACK_STATE_BOW_DRAW);
+                pactor->SetAttackState(equipIndex, ATTACK_STATE_BOW_DRAW);
             }
             else if (arData.AnimEvent.pData == fspa_KillingBlow.pData)
             {
-                pActor->SetAttackState(equipIndex, ATTACK_STATE_DRAW);
+                pactor->SetAttackState(equipIndex, ATTACK_STATE_DRAW);
             }
             else if (arData.AnimEvent.pData == fsAttackRelease.pData)
             {
-                ATTACK_STATE_ENUM attackState = pActor->GetAttackState(equipIndex);   // Q14: the current attack state, kept for the bytes (the PDB lists no such local)
+                ATTACK_STATE_ENUM attackState = pactor->GetAttackState(equipIndex);   // Q14: the current attack state, kept for the bytes (the PDB lists no such local)
                 if (attackState == ATTACK_STATE_BOW_DRAWN)
-                    pActor->SetAttackState(equipIndex, static_cast<ATTACK_STATE_ENUM>(attackState + 1));
+                    pactor->SetAttackState(equipIndex, static_cast<ATTACK_STATE_ENUM>(attackState + 1));
             }
             else if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_FIRESINGLE) ||
                      arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_THROW) ||
                      arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_FIRECHARGEHOLD))
             {
-                ATTACK_STATE_ENUM attackState = pActor->GetAttackState(equipIndex);   // Q14: the current attack state, kept for the bytes (the PDB lists no such local)
+                ATTACK_STATE_ENUM attackState = pactor->GetAttackState(equipIndex);   // Q14: the current attack state, kept for the bytes (the PDB lists no such local)
                 if (attackState == ATTACK_STATE_FIRED)
-                    pActor->SetAttackState(equipIndex, static_cast<ATTACK_STATE_ENUM>(attackState - 2));
+                    pactor->SetAttackState(equipIndex, static_cast<ATTACK_STATE_ENUM>(attackState - 2));
             }
             else if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_JUMP))
             {
-                pActor->SetGraphVariable(FixedStrings_strSyncJumpState, 1);
+                pactor->SetGraphVariable(FixedStrings_strSyncJumpState, 1);
             }
             else if (arData.QAction() == JetpackUtils::GetActionJetpack())
             {
-                pActor->SetGraphVariable(FixedStrings_strSyncJumpState, 3);
+                pactor->SetGraphVariable(FixedStrings_strSyncJumpState, 3);
             }
         }
     }
 
     if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_LEFTATTACK) &&
-            arData.AnimEvent.pData == fsblockStart.pData && pActor->GetCurrentShield().QObject())
+            arData.AnimEvent.pData == fsblockStart.pData && pactor->GetCurrentShield().QObject())
     {
         BGSEquipIndex equipIndex(arData.ActionData.uiData);   // Q14: the equip index carried through the weapon calls, kept for the bytes (the PDB lists no such local)
-        TESObjectWEAP* pweap = pActor->GetCurrentWeapon(equipIndex).QObject();   // Q14: the weapon in hand for the blocking test, kept for the bytes (the PDB lists no such local)
-        ATTACK_STATE_ENUM attackState = pActor->GetAttackState(equipIndex);
+        TESObjectWEAP* pweap = pactor->GetCurrentWeapon(equipIndex).QObject();   // Q14: the weapon in hand for the blocking test, kept for the bytes (the PDB lists no such local)
+        ATTACK_STATE_ENUM eattackState = pactor->GetAttackState(equipIndex);
 
-        if (!(pActor == TESObjectREFR_pPlayerRefr && pweap && pweap->QWeaponType() == WEAPON_BOW &&
-                attackState != ATTACK_STATE_NONE &&
-                pActor->GetActionPoints() <= 0.0f))
-            pActor->SetWantBlocking(true);
+        if (!(pactor == TESObjectREFR_pPlayerRefr && pweap && pweap->QWeaponType() == WEAPON_BOW &&
+                eattackState != ATTACK_STATE_NONE &&
+                pactor->GetActionPoints() <= 0.0f))
+            pactor->SetWantBlocking(true);
     }
     else if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_LEFTRELEASE) &&
              arData.AnimEvent.pData == fsblockStop.pData)
     {
-        pActor->SetWantBlocking(false);
+        pactor->SetWantBlocking(false);
     }
     else if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_SPRINT_START) &&
              arData.iResult != -1)
     {
-        pActor->SetWantSprinting(true);
+        pactor->SetWantSprinting(true);
     }
     else if (arData.QAction() == BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_SPRINT_STOP))
     {
-        pActor->SetWantSprinting(false);
+        pactor->SetWantSprinting(false);
     }
 }
 

@@ -1594,20 +1594,20 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hScriptRef, &spscriptNPCRef);
     TESObjectREFR* target = spscriptNPCRef.m_pObject;
 
-    void* intermediate = nullptr;
+    void* pNPCAssignedWS = nullptr;
     if (target != nullptr)
     {
-        intermediate = Workshop_GetWorkshop(target);
+        pNPCAssignedWS = Workshop_GetWorkshop(target);
     }
     else
     {
-        intermediate = nullptr;
+        pNPCAssignedWS = nullptr;
     }
 
     void* pNPCAssignedWSLoc = nullptr;
-    if (intermediate != nullptr && TESObjectREFR_GetCurrentLocation(intermediate) != nullptr)
+    if (pNPCAssignedWS != nullptr && TESObjectREFR_GetCurrentLocation(pNPCAssignedWS) != nullptr)
     {
-        pNPCAssignedWSLoc = BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(intermediate), (void*)Workshop_WorkshopLocationLinkKeyword_pForm);
+        pNPCAssignedWSLoc = BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(pNPCAssignedWS), (void*)Workshop_WorkshopLocationLinkKeyword_pForm);
     }
 
     CallArgs_3710 lambda;
@@ -1758,13 +1758,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_Workshop_CaravanMenu(RefObject* other)
 {
-    RefObject* old = object;
-    if (other != old) {
+    RefObject* ptmp = object;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }

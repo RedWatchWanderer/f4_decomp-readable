@@ -158,18 +158,18 @@ public:
 // src: PC_PDB_2019 0x1428be880
 bool BSOrderedNode::IsEqual(NiObject* pkObject)
 {
-    bool bEqual = NiNode::IsEqual(pkObject);
-    if (bEqual)
+    bool bres = NiNode::IsEqual(pkObject);
+    if (bres)
     {
         BSOrderedNode* pkNode = (BSOrderedNode*)pkObject;
         if (bHasStaticBound != pkNode->bHasStaticBound)
-            bEqual = false;
+            bres = false;
         else if (bHasStaticBound)
-            bEqual = StaticBound == pkNode->StaticBound;
+            bres = StaticBound == pkNode->StaticBound;
         else
-            bEqual = true;
+            bres = true;
     }
-    return bEqual;
+    return bres;
 }
 }   // namespace ns_BSOrderedNode_IsEqual
 

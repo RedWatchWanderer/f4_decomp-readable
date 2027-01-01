@@ -804,7 +804,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
 
     unsigned int uiRemaining = auiCount;
     BSScrapArray<TESForm*>::iterator it = scrapRemoveA.begin();
-    Actor* pActor = apContainer ? ((apContainer->cFormType == ACHR_ID) ? static_cast<Actor*>(apContainer) : 0) : 0;
+    Actor* pactor = apContainer ? ((apContainer->cFormType == ACHR_ID) ? static_cast<Actor*>(apContainer) : 0) : 0;
 
     while (it != scrapRemoveA.end() && uiRemaining)
     {
@@ -821,16 +821,16 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
                 TESObjectMISC* pMisc = (pItem->cFormType == kMisc) ? static_cast<TESObjectMISC*>(pItem) : 0;
                 if (pMisc)
                 {
-                    int iYield = 0;
+                    int numComponents = 0;
                     BGSTypedFormValuePair::FormValues* pVals = pMisc->components;
                     for (const BGSComponent* pComp : scrapComponents)
                     {
-                        iYield += static_cast<int>(BGSTypedFormValuePair::GetFormValue(pVals, pComp));
+                        numComponents += static_cast<int>(BGSTypedFormValuePair::GetFormValue(pVals, pComp));
                     }
-                    unsigned int uiAvail = GetItemCount(apContainer, pItem, false, apVM, auiStackID) * static_cast<unsigned int>(iYield);
+                    unsigned int uiAvail = GetItemCount(apContainer, pItem, false, apVM, auiStackID) * static_cast<unsigned int>(numComponents);
                     unsigned int uiConsume = uiRemaining < uiAvail ? uiRemaining : uiAvail;
                     uiRemaining -= uiConsume;
-                    uiToRemove = static_cast<unsigned int>(ceilf(static_cast<float>(uiConsume) / static_cast<float>(iYield)));
+                    uiToRemove = static_cast<unsigned int>(ceilf(static_cast<float>(uiConsume) / static_cast<float>(numComponents)));
                 }
                 else
                 {
@@ -847,23 +847,23 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
             }
         }
 
-        if (pActor)
+        if (pactor)
         {
             unsigned int uiequippedStackIdx = 0xFFFFFFFFu;
-            bool bWearing = pActor->WearingObject(pItem, &uiequippedStackIdx);
-            if (bWearing)
+            bool bequipped = pactor->WearingObject(pItem, &uiequippedStackIdx);
+            if (bequipped)
             {
                 if (apContainer)
                     apContainer->SetEquipStateLocked(pItem, false);
-                pActor->Dispel(pItem, true);
+                pactor->Dispel(pItem, true);
             }
             if (uiToRemove)
             {
                 TESObjectREFR::RemoveItemData data(pItem, uiToRemove, static_cast<ITEM_REMOVE_REASON>(apDestContainer ? 4 : 0), uiequippedStackIdx, apDestContainer, 0, 0);
-                pActor->RemoveItem(data);
-                if (pActor != TESObjectREFR_pPlayerRefr && bWearing && pActor->Get3D() && TESObjectREFR_IsCellLoaded(pActor) && pActor->pCurrentProcess && ActorUtils::ShouldRedressForObject(*pActor, *pItem))
+                pactor->RemoveItem(data);
+                if (pactor != TESObjectREFR_pPlayerRefr && bequipped && pactor->Get3D() && TESObjectREFR_IsCellLoaded(pactor) && pactor->pCurrentProcess && ActorUtils::ShouldRedressForObject(*pactor, *pItem))
                 {
-                    pActor->ReDressIfNeeded(false);
+                    pactor->ReDressIfNeeded(false);
                 }
             }
         }

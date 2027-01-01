@@ -200,12 +200,12 @@ bool BroadcastEventManager::LoadGame(
     const BSScript::IVirtualMachine &aVM) {
   BSAutoLock<BSSpinLock> lock(EventLock);
   unsigned eventCount = 0;
-  bool success = !aStorage.ReadValue(eventCount);
+  bool retVal = !aStorage.ReadValue(eventCount);
   unsigned long long objectID = 0;
   BSScript::ObjectPtr spobject;
-  for (unsigned i = 0; i < eventCount && success; ++i) {
-    success = !aStorage.ReadValue(objectID);
-    if (success) {
+  for (unsigned i = 0; i < eventCount && retVal; ++i) {
+    retVal = !aStorage.ReadValue(objectID);
+    if (retVal) {
       if (aSaveLoadInterface.methods->ResolveObject(&aSaveLoadInterface,
                                                     objectID, spobject)) {
         if (!WantsEvents.Contains(spobject))
@@ -218,7 +218,7 @@ bool BroadcastEventManager::LoadGame(
       }
     }
   }
-  return success;
+  return retVal;
 }
 } // namespace Internal
 } // namespace GameScript

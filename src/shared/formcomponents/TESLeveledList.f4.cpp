@@ -88,47 +88,47 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
                                               ContainerItemExtra *apExtra) {
   MemoryScope memory;
   unsigned char pos = 0;
-  LEVELED_OBJECT *old = pLeveledListA;
-  LEVELED_OBJECT *replacement = 0;
-  if (old) {
+  LEVELED_OBJECT *poldList = pLeveledListA;
+  LEVELED_OBJECT *pnewList = 0;
+  if (poldList) {
     for (; pos < ucBaseListCount; ++pos) {
-      if (old[pos].sLevel > asLevel)
+      if (poldList[pos].sLevel > asLevel)
         break;
-      if (!old[pos].pForm) {
-        replacement = old;
+      if (!poldList[pos].pForm) {
+        pnewList = poldList;
         break;
       }
     }
   }
-  if (!replacement)
-    replacement = new LEVELED_OBJECT[ucBaseListCount + 1];
-  LEVELED_OBJECT *pnew = &replacement[pos];
+  if (!pnewList)
+    pnewList = new LEVELED_OBJECT[ucBaseListCount + 1];
+  LEVELED_OBJECT *pnew = &pnewList[pos];
   pnew->pForm = apForm;
   pnew->sLevel = asLevel;
   pnew->sCount = asCount;
   pnew->pItemExtra = apExtra;
   pnew->cChanceNone = acChanceNone;
-  if (replacement != old) {
+  if (pnewList != poldList) {
     if (pos)
-      memcpy_s(replacement, (ucBaseListCount + 1) * sizeof(LEVELED_OBJECT), old,
+      memcpy_s(pnewList, (ucBaseListCount + 1) * sizeof(LEVELED_OBJECT), poldList,
                pos * sizeof(LEVELED_OBJECT));
     if (pos < ucBaseListCount)
-      memcpy_s(pnew + 1, (ucBaseListCount + 1) * sizeof(LEVELED_OBJECT), old + pos,
+      memcpy_s(pnew + 1, (ucBaseListCount + 1) * sizeof(LEVELED_OBJECT), poldList + pos,
                (ucBaseListCount - pos) * sizeof(LEVELED_OBJECT));
     for (unsigned i = 0; i < ucScriptListCount; ++i) {
-      unsigned index =
+      unsigned uioldindex =
           static_cast<unsigned>((reinterpret_cast<size_t>(pScriptAddedListA[i]) -
-                                 reinterpret_cast<size_t>(old)) /
+                                 reinterpret_cast<size_t>(poldList)) /
                                 sizeof(LEVELED_OBJECT));
-      if (index >= pos)
-        ++index;
-      pScriptAddedListA[i] = replacement + index;
+      if (uioldindex >= pos)
+        ++uioldindex;
+      pScriptAddedListA[i] = pnewList + uioldindex;
     }
-    memset(old, 0, ucBaseListCount * sizeof(LEVELED_OBJECT));
+    memset(poldList, 0, ucBaseListCount * sizeof(LEVELED_OBJECT));
     ++ucBaseListCount;
-    pLeveledListA = replacement;
-    if (old)
-      old->LEVELED_OBJECT_vector_deleting_dtor(3);
+    pLeveledListA = pnewList;
+    if (poldList)
+      poldList->LEVELED_OBJECT_vector_deleting_dtor(3);
   }
   memory.restore();
   return pnew;
@@ -244,15 +244,15 @@ public:
 // src: PC_PDB_2019 0x14015c690
 void TESLeveledList::RemoveArrayIndices(const BSScrapArray<uint8_t>& arIndices)
 {
-    uint8_t newCount = ucBaseListCount - static_cast<uint8_t>(arIndices.size());
-    if (newCount < ucBaseListCount) {
-        LEVELED_OBJECT* newLists = 0;
-        if (newCount) {
-            newLists = new LEVELED_OBJECT[newCount];
+    uint8_t ucnewSize = ucBaseListCount - static_cast<uint8_t>(arIndices.size());
+    if (ucnewSize < ucBaseListCount) {
+        LEVELED_OBJECT* pnewList = 0;
+        if (ucnewSize) {
+            pnewList = new LEVELED_OBJECT[ucnewSize];
             uint32_t keptCount = 0;
             for (uint8_t i = 0; i < ucBaseListCount; ++i) {
                 if (arIndices.Find(i) == BSScrapArray<uint8_t>::kNotFound) {
-                    LEVELED_OBJECT& kept = newLists[keptCount++];
+                    LEVELED_OBJECT& kept = pnewList[keptCount++];
                     LEVELED_OBJECT& old = pLeveledListA[i];
                     kept.pForm = old.pForm;
                     kept.sCount = old.sCount;
@@ -264,8 +264,8 @@ void TESLeveledList::RemoveArrayIndices(const BSScrapArray<uint8_t>& arIndices)
             }
         }
         delete[] pLeveledListA;
-        pLeveledListA = newLists;
-        ucBaseListCount = newCount;
+        pLeveledListA = pnewList;
+        ucBaseListCount = ucnewSize;
     }
 }
 }   // namespace ns_TESLeveledList_RemoveArrayIndices
@@ -571,7 +571,7 @@ public:
 // src: PC_PDB_2019 0x14015c940
 TESLeveledList* TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arCont, TESBoundObject* apObject, int aiCount, const ContainerItemExtra* apExtra, const INSTANCE_FILTER* apInstanceFilter, const char* apOverrideName)
 {
-    TESLeveledList* pResult = 0;
+    TESLeveledList* pretLevList = 0;
     bool bFound = false;
     for (uint32_t i = 0; i < arCont.QSize(); ++i)
     {
@@ -600,9 +600,9 @@ TESLeveledList* TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arC
             temp.ExtraData.Copy(apExtra);
         arCont.Add(temp);
         if (apObject->cFormType == WEAP_ID)
-            pResult = static_cast<TESObjectWEAP*>(apObject)->WeaponData.pNPCAddAmmoList;
+            pretLevList = static_cast<TESObjectWEAP*>(apObject)->WeaponData.pNPCAddAmmoList;
     }
-    return pResult;
+    return pretLevList;
 }
 }   // namespace ns_TESLeveledList_AddCalcedObject
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -709,16 +709,16 @@ private:
 void TESLeveledList::CopyComponent(BaseFormComponent* apCopyFC) {
     AutoMemContext memoryContext(LeveledListContext);
 
-    TESLeveledList* source = dynamic_cast<TESLeveledList*>(apCopyFC);
-    if (source) {
+    TESLeveledList* pcopy = dynamic_cast<TESLeveledList*>(apCopyFC);
+    if (pcopy) {
         FreeLeveledList();
-        if ((ucBaseListCount = source->ucBaseListCount) != 0) {
+        if ((ucBaseListCount = pcopy->ucBaseListCount) != 0) {
             LEVELED_OBJECT* entries = new LEVELED_OBJECT[ucBaseListCount];
             pLeveledListA = entries;
-            const LEVELED_OBJECT* sourceEntries = source->pLeveledListA;
-            for (unsigned char index = 0; index < ucBaseListCount; ++index) {
-                LEVELED_OBJECT& entry = entries[index];
-                const LEVELED_OBJECT& sourceEntry = sourceEntries[index];
+            const LEVELED_OBJECT* sourceEntries = pcopy->pLeveledListA;
+            for (unsigned char uc = 0; uc < ucBaseListCount; ++uc) {
+                LEVELED_OBJECT& entry = entries[uc];
+                const LEVELED_OBJECT& sourceEntry = sourceEntries[uc];
                 entry.pForm = sourceEntry.pForm;
                 entry.sCount = sourceEntry.sCount;
                 entry.sLevel = sourceEntry.sLevel;
@@ -733,25 +733,25 @@ void TESLeveledList::CopyComponent(BaseFormComponent* apCopyFC) {
             }
         }
 
-        pChanceGlobal = source->pChanceGlobal;
-        cChanceNone = source->GetChanceNone();
-        if (source->cLLFlags & CalcFromAllLevels) {
+        pChanceGlobal = pcopy->pChanceGlobal;
+        cChanceNone = pcopy->GetChanceNone();
+        if (pcopy->cLLFlags & CalcFromAllLevels) {
             cLLFlags |= CalcFromAllLevels;
         } else {
             cLLFlags &= ~CalcFromAllLevels;
         }
-        if (source->GetCalcForEachItemInCount()) {
+        if (pcopy->GetCalcForEachItemInCount()) {
             cLLFlags |= CalcForEachItemInCount;
         } else {
             cLLFlags &= ~CalcForEachItemInCount;
         }
-        if (source->cLLFlags & UseAll) {
+        if (pcopy->cLLFlags & UseAll) {
             cLLFlags |= UseAll;
         } else {
             cLLFlags &= ~UseAll;
         }
-        SetSpecialGlobal(source->GetSpecialGlobal());
-        cMaxUseAllCount = source->cMaxUseAllCount;
+        SetSpecialGlobal(pcopy->GetSpecialGlobal());
+        cMaxUseAllCount = pcopy->cMaxUseAllCount;
     }
 }
 }   // namespace ns_TESLeveledList_CopyComponent
@@ -1084,20 +1084,20 @@ void TESLeveledList::InitComponent(TESForm* apOwner)
         }
     }
 
-    TESGlobal* pSpecialGlobal = GetSpecialGlobalInline();
-    if (pSpecialGlobal)
+    TESGlobal* pglob = GetSpecialGlobalInline();
+    if (pglob)
     {
-        uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pSpecialGlobal));
+        uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pglob));
         if (uitempint && apOwner)
         {
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
-            pSpecialGlobal = dynamic_cast<TESGlobal*>(TESForm::GetFormByNumericID(uitempint));
-            if (!pSpecialGlobal)
+            pglob = dynamic_cast<TESGlobal*>(TESForm::GetFormByNumericID(uitempint));
+            if (!pglob)
             {
                 apOwner->GetFormEditorIDLength();
             }
         }
-        SetSpecialGlobal(pSpecialGlobal);
+        SetSpecialGlobal(pglob);
     }
 }
 }   // namespace ns_TESLeveledList_InitComponent
@@ -1148,32 +1148,32 @@ public:
 // src: PC_PDB_2019 0x14015d1e0
 void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
     MemoryScope context;
-    unsigned char count = ucBaseListCount - ucScriptListCount;
+    unsigned char ucnewSize = ucBaseListCount - ucScriptListCount;
     LEVELED_OBJECT *replacement = 0;
-    if (count != ucBaseListCount) {
-        if (count) {
-            replacement = new LEVELED_OBJECT[count];
+    if (ucnewSize != ucBaseListCount) {
+        if (ucnewSize) {
+            replacement = new LEVELED_OBJECT[ucnewSize];
             LEVELED_OBJECT *dest = replacement;
-            for (unsigned char i = 0; i < ucBaseListCount; ++i) {
-                bool found = false;
-                LEVELED_OBJECT *entry = &pLeveledListA[i];
-                for (unsigned j = 0; j < ucScriptListCount && !found; ++j)
-                    found = entry == pScriptAddedListA[j];
-                if (!found) {
+            for (unsigned char uc = 0; uc < ucBaseListCount; ++uc) {
+                bool bfound = false;
+                LEVELED_OBJECT *obj = &pLeveledListA[uc];
+                for (unsigned uj = 0; uj < ucScriptListCount && !bfound; ++uj)
+                    bfound = obj == pScriptAddedListA[uj];
+                if (!bfound) {
                     LEVELED_OBJECT &slot = *dest++;
-                    slot.pForm = entry->pForm;
-                    slot.sCount = entry->sCount;
-                    slot.sLevel = entry->sLevel;
-                    slot.cChanceNone = entry->cChanceNone;
-                    slot.pItemExtra = entry->pItemExtra;
-                    entry->pItemExtra = 0;
+                    slot.pForm = obj->pForm;
+                    slot.sCount = obj->sCount;
+                    slot.sLevel = obj->sLevel;
+                    slot.cChanceNone = obj->cChanceNone;
+                    slot.pItemExtra = obj->pItemExtra;
+                    obj->pItemExtra = 0;
                 }
             }
         }
         if (pLeveledListA)
             LEVELED_OBJECT_vector_deleting_dtor(pLeveledListA, 3);
         pLeveledListA = replacement;
-        ucBaseListCount = count;
+        ucBaseListCount = ucnewSize;
     }
     ucScriptListCount = 0;
     LEVELED_OBJECT **scriptEntries = pScriptAddedListA;
@@ -1405,10 +1405,10 @@ void TESLeveledList::CalculateCurrentForm(
     asOutCount = 0;
     apOutExtra = 0;
 
-    unsigned char ucChanceNone = GetChanceNone();
-    if (ucChanceNone > 0) {
+    unsigned char chancenone = GetChanceNone();
+    if (chancenone > 0) {
         int iRoll = BSRandom::UnsignedInt(0, 100);
-        if (iRoll < ucChanceNone) {
+        if (iRoll < chancenone) {
             return;
         }
     }
@@ -1436,13 +1436,13 @@ void TESLeveledList::CalculateCurrentForm(
         }
     }
 
-    int iMinLevel = iMaxLevel;
+    int iminlevel = iMaxLevel;
     if ((GetCalcAllBelow() && aeAllBelowForce == LL_ALL_BELOW_DEFAULT) || aeAllBelowForce == LL_ALL_BELOW_FORCE) {
         int iMaxDiff = GetMaxLevelDifference();
         if (iMaxDiff) {
-            iMinLevel = asLevel - iMaxDiff;
+            iminlevel = asLevel - iMaxDiff;
         } else {
-            iMinLevel = -1;
+            iminlevel = -1;
         }
     }
 
@@ -1451,19 +1451,19 @@ void TESLeveledList::CalculateCurrentForm(
     bool bDone = false;
     int iLastLevel = 0;
     bool bFoundRange = false;
-    unsigned char ucChoices = 1;
+    unsigned char ucvalidcount = 1;
 
     LEVELED_OBJECT* pList = pLeveledListA;
     if (pList) {
-        for (unsigned char i = 0; i < ucBaseListCount && !bDone; ++i) {
-            int iEntryLevel = pList[i].sLevel;
+        for (unsigned char uc = 0; uc < ucBaseListCount && !bDone; ++uc) {
+            int iEntryLevel = pList[uc].sLevel;
             if (iEntryLevel > iMaxLevel) {
                 if (bShiftUp) {
-                    if (iMinLevel == iMaxLevel) {
-                        ucChoices = 1;
+                    if (iminlevel == iMaxLevel) {
+                        ucvalidcount = 1;
                         iLastLevel = 0;
                         uiFirstIndex = static_cast<unsigned int>(-1);
-                        iMinLevel = iEntryLevel;
+                        iminlevel = iEntryLevel;
                     }
                     iMaxLevel = iEntryLevel;
                     bShiftUp = false;
@@ -1473,14 +1473,14 @@ void TESLeveledList::CalculateCurrentForm(
             }
             if (!bDone) {
                 if (iEntryLevel > iLastLevel && (iLastLevel == 0 || !bFoundRange)) {
-                    if (iEntryLevel >= iMinLevel) {
+                    if (iEntryLevel >= iminlevel) {
                         bFoundRange = true;
                     }
-                    ucChoices = 1;
-                    uiFirstIndex = i;
+                    ucvalidcount = 1;
+                    uiFirstIndex = uc;
                     iLastLevel = iEntryLevel;
                 } else {
-                    ++ucChoices;
+                    ++ucvalidcount;
                 }
             }
         }
@@ -1488,20 +1488,20 @@ void TESLeveledList::CalculateCurrentForm(
 
     INSTANCE_FILTER outInstanceFilter(arOutInstanceFilter);
     if (uiFirstIndex <= QMaxListIndex()) {
-        unsigned int uiPick = uiFirstIndex + BSRandom::UnsignedInt(0, ucChoices);
-        if (pList[uiPick].cChanceNone) {
-            if (BSRandom::UnsignedInt(0, 100) <= pList[uiPick].cChanceNone) {
+        unsigned int uiitem = uiFirstIndex + BSRandom::UnsignedInt(0, ucvalidcount);
+        if (pList[uiitem].cChanceNone) {
+            if (BSRandom::UnsignedInt(0, 100) <= pList[uiitem].cChanceNone) {
                 return;
             }
         }
 
-        TESForm* pForm = pList[uiPick].pForm;
-        unsigned short usCount = pList[uiPick].sCount;
+        TESForm* pForm = pList[uiitem].pForm;
+        unsigned short usCount = pList[uiitem].sCount;
         AddKeywordChancesToInstanceFilter(outInstanceFilter);
         outInstanceFilter.uiLevelOverride = iMaxLevel;
-        ContainerItemExtra* pExtra = pList[uiPick].pItemExtra;
+        ContainerItemExtra* pExtra = pList[uiitem].pItemExtra;
 
-        TESLeveledList* pSubList = GetFormAsLeveledList(pList[uiPick].pForm);
+        TESLeveledList* pSubList = GetFormAsLeveledList(pList[uiitem].pForm);
         if (pSubList && abRecurse) {
             TESForm* psubform = 0;
             unsigned short ussubcount = 0;

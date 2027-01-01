@@ -417,9 +417,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, void* f
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* p2, void* p3, uint32_t p4, uint32_t p5, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2, p3, p4, p5);
+    void* self = BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3, p4, p5);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {

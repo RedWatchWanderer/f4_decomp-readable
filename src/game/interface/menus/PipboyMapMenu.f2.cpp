@@ -188,11 +188,11 @@ void RenderCompanionLocalMap() throw()
         if (TESCamera_GetCameraRoot(&nsPipboy_LocalMap_pCompanionMapRenderer->camera, spcameraRoot)) {
             if (spcameraRoot.m_pObject->m_kLocal_m_Translate == NiPoint3_ZERO)
                 nsPipboy_LocalMap_pCompanionMapRenderer->camera.Update();
-            NiCamera* camera = nsPipboy_LocalMap_pCompanionMapRenderer->camera.camera;
-            NiFrustum currFrustum = camera->frustum;
-            NiPoint3 right = camera->right;
-            NiPoint3 center = camera->translate;
-            NiPoint3 up = camera->up;
+            NiCamera* pRenderCamera = nsPipboy_LocalMap_pCompanionMapRenderer->camera.camera;
+            NiFrustum currFrustum = pRenderCamera->frustum;
+            NiPoint3 right = pRenderCamera->right;
+            NiPoint3 center = pRenderCamera->translate;
+            NiPoint3 up = pRenderCamera->up;
             nsPipboy_LocalMap_cachedCompanionTopLeftExtends = center + right * currFrustum.m_fLeft + up * currFrustum.m_fTop;
             nsPipboy_LocalMap_cachedCompanionTopRightExtends = center + right * currFrustum.m_fRight + up * currFrustum.m_fTop;
             nsPipboy_LocalMap_cachedCompanionBottomLeftExtends = center + right * currFrustum.m_fLeft + up * currFrustum.m_fBottom;

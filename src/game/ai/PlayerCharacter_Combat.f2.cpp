@@ -399,8 +399,8 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
     const ActorStateFlags2 &st = state2;
     if (st.nGunState != 6 && st.nGunState != 8) {
         if (holder.GetGraphVariableImpl(0x18, &bgunDown) && CoverData.bGunBlocked != bgunDown) {
-            float thresh = CoverData.bGunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
-            if (CoverData.fBlockedTimer >= thresh || afUpdateTime == 0.0f) {
+            float ftime = CoverData.bGunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
+            if (CoverData.fBlockedTimer >= ftime || afUpdateTime == 0.0f) {
                 Actor_ChangeGunState(this, CoverData.bGunBlocked ? GUN_STATE_DOWN : GUN_STATE_NONE);
                 PlayCoverSound(!CoverData.bGunBlocked);
             }
@@ -661,30 +661,30 @@ bool PlayerCharacter::CanEnterIronSights() {
             __m128 sum = _mm_add_ps(this->data_Location.Load(), offset.Load());
             NiPoint3 checkMovementLocation(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
             float buffer = fPlayerCoverPeekBufferDistance.uValue.f;
-            float total = (float)uicount * fPlayerCoverPeekIntervalDistance.uValue.f + buffer;
-            float leftMax = CalculatePickHitFraction(checkMovementLocation, sideways * total, false) * total - buffer;
+            float fdistance = (float)uicount * fPlayerCoverPeekIntervalDistance.uValue.f + buffer;
+            float fmaxDistanceRight = CalculatePickHitFraction(checkMovementLocation, sideways * fdistance, false) * fdistance - buffer;
             float rightBuffer = fPlayerCoverPeekBufferDistance.uValue.f;
-            float fmaxDistanceLeft = CalculatePickHitFraction(checkMovementLocation, -sideways * total, false) * total - rightBuffer;
-            NiPoint3 far = NiPoint3_ZERO;
+            float fmaxDistanceLeft = CalculatePickHitFraction(checkMovementLocation, -sideways * fdistance, false) * fdistance - rightBuffer;
+            NiPoint3 fireOffset = NiPoint3_ZERO;
             for (unsigned i = 1; i <= uicount; ++i) {
                 if (CoverData.ePeekState > 1)
                     break;
                 float dist = (float)i * fPlayerCoverPeekIntervalDistance.uValue.f;
                 NiPoint3 step = sideways * dist;
-                far = sideways * (fPlayerCoverPeekBufferDistance.uValue.f + dist);
-                if (!(dist > leftMax) && CalculatePickHitFraction(location + step, vector, true) >= 1.0f &&
-                    CalculatePickHitFraction(location + far, vector, true) >= 1.0f) {
+                fireOffset = sideways * (fPlayerCoverPeekBufferDistance.uValue.f + dist);
+                if (!(dist > fmaxDistanceRight) && CalculatePickHitFraction(location + step, vector, true) >= 1.0f &&
+                    CalculatePickHitFraction(location + fireOffset, vector, true) >= 1.0f) {
                     CoverData.ePeekState = 3;
                 } else if (!(dist > fmaxDistanceLeft) && CalculatePickHitFraction(location - step, vector, true) >= 1.0f &&
-                           CalculatePickHitFraction(location - far, vector, true) >= 1.0f) {
+                           CalculatePickHitFraction(location - fireOffset, vector, true) >= 1.0f) {
                     CoverData.ePeekState = 2;
                 }
             }
             if (CoverData.ePeekState != 0) {
                 CoverData.CoverLocation = this->data_Location;
                 CoverData.PeekLocation = CoverData.ePeekState == 1 ? CoverData.CoverLocation
-                                       : CoverData.ePeekState == 3 ? far + CoverData.CoverLocation
-                                                                  : CoverData.CoverLocation - far;
+                                       : CoverData.ePeekState == 3 ? fireOffset + CoverData.CoverLocation
+                                                                  : CoverData.CoverLocation - fireOffset;
                 CoverData.fPeekTimer = -FLT_MAX;
             } else {
                 bResult = false;

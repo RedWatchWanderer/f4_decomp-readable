@@ -474,23 +474,23 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
         return;
 
     NiPoint3 direction = NiPoint3::UNIT_Z;
-    float fRadius = arParams.fThickness * 0.5f;
+    float fradiusC = arParams.fThickness * 0.5f;
     bool bAnimated = arParams.fWindSensibility > 0.0f;
-    float fLength = arCurve.QApproximateLength();
-    float fSegmentLength = arParams.fSegmentLength > 0.0f ? arParams.fSegmentLength : BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct_uValue_str * fLength;
-    float fSegments = fLength / fSegmentLength;
+    float fcurveLengthC = arCurve.QApproximateLength();
+    float fSegmentLength = arParams.fSegmentLength > 0.0f ? arParams.fSegmentLength : BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct_uValue_str * fcurveLengthC;
+    float fSegments = fcurveLengthC / fSegmentLength;
     unsigned short usSegments = static_cast<unsigned short>(fSegments);
     if (arParams.fSegmentLengthMult > 1.0f)
         usSegments = static_cast<unsigned short>(logf((fSegments + 1.0f) * arParams.fSegmentLengthMult - fSegments) /
                                                  logf(arParams.fSegmentLengthMult));
-    NiPoint3 delta = arParams.EndPos - arParams.StartPos;
+    NiPoint3 directionVectorC = arParams.EndPos - arParams.StartPos;
     // Q14: the squared length as its ground part plus the height
-    float fSqrLength = delta.SqrXYLength() + delta.z * delta.z;
-    float fDeltaLength = delta.Length();
+    float fSqrLength = directionVectorC.SqrXYLength() + directionVectorC.z * directionVectorC.z;
+    float directionVectorLengthC = directionVectorC.Length();
     if (usSegments < 8)
     {
         usSegments = 8;
-        fSegmentLength = fLength * 0.125f;
+        fSegmentLength = fcurveLengthC * 0.125f;
     }
 
     NiPoint3 curPos = arParams.StartPos;
@@ -500,8 +500,8 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
     BSScrapArray<float> pdistancesA;
     BSScrapArray<NiPoint3> pnormsA;
     BSScrapArray<unsigned short> ptriIndicesA;
-    unsigned short usRingSize = arParams.usNumSlices + 1;
-    unsigned short usNumVerts = static_cast<unsigned short>((usSegments + 1) * usRingSize);
+    unsigned short usnumVertsPerSegmentEndC = arParams.usNumSlices + 1;
+    unsigned short usNumVerts = static_cast<unsigned short>((usSegments + 1) * usnumVertsPerSegmentEndC);
     pvertsA.SetAllocSize(usNumVerts);
     pnormsA.SetAllocSize(usNumVerts);
     pdistancesA.SetAllocSize(usNumVerts);
@@ -510,7 +510,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
     do
     {
         NiPoint3 prevPos = curPos;
-        if (fDistance + 0.001f >= fLength)
+        if (fDistance + 0.001f >= fcurveLengthC)
         {
             curPos = arParams.EndPos;
             bDone = true;
@@ -544,7 +544,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
             _mm_store_ps(curOrientation.m_pEntry[1].m_pt, DirectX::g_XMIdentityR1);
             _mm_store_ps(curOrientation.m_pEntry[2].m_pt, DirectX::g_XMIdentityR2);
         }
-        AddSegment(pvertsA, pnormsA, ptriIndicesA, arParams.usNumSlices, fRadius, fSegLength, prevPos, curPos,
+        AddSegment(pvertsA, pnormsA, ptriIndicesA, arParams.usNumSlices, fradiusC, fSegLength, prevPos, curPos,
                    curOrientation);
     } while (!bDone);
 
@@ -592,7 +592,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
         float fMaxDistance = -FLT_MAX;
         for (unsigned short i = 0; i < iNumVerts; ++i)
         {
-            float fT = (pvertsA[i] - arParams.StartPos).Dot(delta) / fSqrLength;
+            float fT = (pvertsA[i] - arParams.StartPos).Dot(directionVectorC) / fSqrLength;
             if (fT > 1.0f)
                 fT = 1.0f;
             else if (fT < 0.0f)
@@ -600,9 +600,9 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
             if (!arParams.bEndDetached)
             {
                 NiPoint3 curvePos = arCurve.GetPosition(fT);
-                NiPoint3 offset = curvePos.Cross(delta);
+                NiPoint3 offset = curvePos.Cross(directionVectorC);
                 // Q14: the length is written out
-                fT = sqrtf(offset.x * offset.x + offset.y * offset.y + offset.z * offset.z) / fDeltaLength;
+                fT = sqrtf(offset.x * offset.x + offset.y * offset.y + offset.z * offset.z) / directionVectorLengthC;
             }
             vertexColor.a = fT;
             colors.m_pData[i] = vertexColor;
@@ -615,7 +615,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
         for (unsigned int i = 0; i < ptriIndicesA.size; ++i)
             pIndices[i] = ptriIndicesA[i];
 
-        float fRange = fMaxDistance - fMinDistance;
+        float distanceSpanC = fMaxDistance - fMinDistance;
         float fScale = arParams.fSlack * arParams.fWindSensibility / arParams.fThickness;
         for (unsigned short i = 0; i < iNumVerts; ++i)
         {
@@ -624,7 +624,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
             texCoords.x = 0.0f;
             if (i > arParams.usNumSlices)
             {
-                div_t ring = div(i, usRingSize);
+                div_t ring = div(i, usnumVertsPerSegmentEndC);
                 if (arParams.bScaleTextureCoords)
                     texCoords.x = static_cast<float>(static_cast<unsigned short>(ring.quot)) / static_cast<float>(usSegments);
                 else
@@ -642,7 +642,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
             }
             else
             {
-                colors.m_pData[i].a = (colors.m_pData[i].a - fMinDistance) * fScale / fRange;
+                colors.m_pData[i].a = (colors.m_pData[i].a - fMinDistance) * fScale / distanceSpanC;
             }
             norms.m_pData[i] = pnormsA[i];
         }
@@ -658,15 +658,15 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
             NiPoint3& binormal = pBinormals[i];
             NiPoint3 nextPos;
             NiPoint3 lastPos;
-            if (i >= usRingSize)
+            if (i >= usnumVertsPerSegmentEndC)
             {
                 nextPos = verts.m_pData[i];
-                lastPos = verts.m_pData[i - usRingSize];
+                lastPos = verts.m_pData[i - usnumVertsPerSegmentEndC];
             }
             else
             {
                 lastPos = verts.m_pData[i];
-                nextPos = verts.m_pData[i + usRingSize];
+                nextPos = verts.m_pData[i + usnumVertsPerSegmentEndC];
             }
             // Q14: the direction from the top of the function is used again for the edge
             direction = nextPos - lastPos;
@@ -710,16 +710,16 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
         {
             if (!pShader->pMaterial->uiUniqueCode)
                 pShader->SetMaterial(pShader->pMaterial, true);
-            BSLightingShaderMaterialBase* pMaterial = static_cast<BSLightingShaderMaterialBase*>(pShader->pMaterial);
+            BSLightingShaderMaterialBase* pmat = static_cast<BSLightingShaderMaterialBase*>(pShader->pMaterial);
             if (apTextureSet)
             {
-                pMaterial->spTextureSet = apTextureSet;
+                pmat->spTextureSet = apTextureSet;
                 pShader->LoadTextureSet(0);
             }
             else
             {
-                pMaterial->spDiffuseTexture = BSGraphics_gState_pDefaultSplineMap_m_pObject;
-                pMaterial->spNormalTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+                pmat->spDiffuseTexture = BSGraphics_gState_pDefaultSplineMap_m_pObject;
+                pmat->spNormalTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
             }
             NiPoint2 texCoordScaleC(arParams.fNumTiles, 1.0f);
             pShader->pMaterial->kTexCoordScale[0] = texCoordScaleC;

@@ -316,11 +316,11 @@ bool WaterPathPathingNodeGenerator::AddPathingNode(const BSFastNavmeshEdgeLocati
     }
 
     // Q14: Apply the modifier to the last node after both plane references are set.
-    const bool modified = WaterNodeAndTangentModifyFunctor(PlaneOrigin, PlaneNormal).ModifyLast(*this);
-    if (!modified) {
+    const bool bret = WaterNodeAndTangentModifyFunctor(PlaneOrigin, PlaneNormal).ModifyLast(*this);
+    if (!bret) {
         rOutNodes->RemoveLast();
     }
-    return modified;
+    return bret;
 }
 }   // namespace ns_WaterPathPathingNodeGenerator_AddPathingNode
 
@@ -503,10 +503,10 @@ unsigned int BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Add(con
 {
     unsigned int uiCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(BSFastNavmeshEdgeLocation));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<const BSFastNavmeshEdgeLocation&>(uiIndex, 1, aValue);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(BSFastNavmeshEdgeLocation));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<const BSFastNavmeshEdgeLocation&>(iindex, 1, aValue);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add

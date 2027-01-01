@@ -282,10 +282,10 @@ void TESObjectREFR::LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPoi
     TESRace* pRace = pNPC->pFormRace;
     pBiped->InitNaked(pRace, pNPC->GetSkin(), pNPC->IsFemale() ? SEX_FEMALE : SEX_MALE);
     SetBiped3DLoading(1);
-    TESObjectARMO* pSkin = pNPC->GetSkin();
+    TESObjectARMO* pskin = pNPC->GetSkin();
     for (unsigned int i = 0; i < arObjectArray.size; ++i)
     {
-        if (pSkin != arObjectArray[i].pObject)
+        if (pskin != arObjectArray[i].pObject)
             pNPC->InitWornObject(aspBipedAnim, arObjectArray[i]);
     }
     FixDisplayedHeadParts(0, false, true);

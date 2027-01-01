@@ -586,8 +586,8 @@ void BGSLoadedReferenceCollection::GatherObjects(FindObjectIterator& arIterator,
     NiPointer<TESObjectREFR> spactivatingRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arIterator.hActivatingRef, spactivatingRef);
     MapArray mapArray(3);
-    LoadedReferenceMap* pTypeMap = GetFormTypeMap(arIterator.eFormType);
-    mapArray.Add(pTypeMap ? pTypeMap : &ItemsMap);
+    LoadedReferenceMap* pformTypemap = GetFormTypeMap(arIterator.eFormType);
+    mapArray.Add(pformTypemap ? pformTypemap : &ItemsMap);
     if (auiFindFlags & 1)
         mapArray.Add(&ContainersMap);
     if (auiFindFlags & 6)
@@ -753,14 +753,14 @@ struct WeightedSlotArray {
 
 // Constructs count slots from start onwards, each holding id, object and weight.
 void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t start, uint32_t count, const layout::BSPointerHandle_TESObjectREFR* id, ObjectRecord object, float weight) {
-    WeightedSlot* slot = array->pBuffer + start;
+    WeightedSlot* ploc = array->pBuffer + start;
     if (count) {
         size_t remaining = count;
         do {
-            if (slot) {
-                new (slot) WeightedSlot(id->iBits, object, weight);
+            if (ploc) {
+                new (ploc) WeightedSlot(id->iBits, object, weight);
             }
-            ++slot;
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -816,12 +816,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_FindObjectIterator(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_c66ea436(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_c66ea436(pcontainer, &pair);
         }
     }
 }
@@ -883,16 +883,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;

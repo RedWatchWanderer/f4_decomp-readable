@@ -266,7 +266,7 @@ public:
 bool CombatPositionMap::CheckPosition(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, float afActorRadius, const NiPoint3& arLocation) const
 {
     bool bResult = true;
-    CombatPosition checkPosition(arLocation, fCombatPositionRadiusBuffer.Float() + afActorRadius);
+    CombatPosition position(arLocation, fCombatPositionRadiusBuffer.Float() + afActorRadius);
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
     BSTHashMap<Key, CombatPosition, BSTDefaultScatterTable>::ConstIterator iter = Map.begin();
     while (bResult && iter != Map.end())
@@ -276,7 +276,7 @@ bool CombatPositionMap::CheckPosition(BSPointerHandle<Actor, BSUntypedPointerHan
         Map.GetNext(iter, positionKey, reservedPosition);
         if (positionKey.QActor() != ahActor)
         {
-            if (reservedPosition.CheckOverlap(checkPosition))
+            if (reservedPosition.CheckOverlap(position))
             {
                 bResult = false;
             }
@@ -453,7 +453,7 @@ public:
 // src: PC_PDB_2019 0x1408c0200
 bool CombatPositionMap::CheckAllyLOF(Actor *apActor,
                                      const NiPoint3 &arLocation) const {
-  bool available = true;
+  bool bresult = true;
   CombatPosition position;
   float actorRadius = Actor_GetRadius(apActor);
   position.Location = arLocation;
@@ -462,7 +462,7 @@ bool CombatPositionMap::CheckAllyLOF(Actor *apActor,
   CombatMathUtilities::CreateCapsule(apActor, arLocation, actorCapsule, 0.0f);
   BSAutoReadLock guard(Lock);
   PositionIterator it = Map.begin();
-  while (available && it != Map.end()) {
+  while (bresult && it != Map.end()) {
     Key positionKey;
     CombatPosition reservedPosition;
     it.Get(positionKey, reservedPosition);
@@ -480,14 +480,14 @@ bool CombatPositionMap::CheckAllyLOF(Actor *apActor,
       overlap.distanceSquared = dx * dx + dy * dy + dz * dz;
       overlap.combinedRadius = reservedPosition.fRadius + position.fRadius;
       if (overlap.distanceSquared < overlap.combinedRadius * overlap.combinedRadius)
-        available = false;
+        bresult = false;
       else if (CreateLOF(other, reservedPosition.Location,
                          reservedActorLOF) &&
                CombatMathUtilities_CheckIntersection_Capsule(reservedActorLOF, actorCapsule))
-        available = false;
+        bresult = false;
     }
   }
-  return available;
+  return bresult;
 }
 }   // namespace ns_CombatPositionMap_CheckAllyLOF
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

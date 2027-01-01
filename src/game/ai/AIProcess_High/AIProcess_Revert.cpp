@@ -990,9 +990,9 @@ void AIProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 
             pMiddleHigh->EquippedItems.Clear(true);
             pMiddleHigh->RunOncePackage.Revert(apLoadGameBuffer);
-            Actor* pActor = apLoadGameBuffer->GetActor();
-            if (pActor)
-                SetSitSleepState(pActor, SIT_SLEEP_NORMAL);
+            Actor* pactor = apLoadGameBuffer->GetActor();
+            if (pactor)
+                SetSitSleepState(pactor, SIT_SLEEP_NORMAL);
             pMiddleHigh->hCurrentFurniture.iBits = 0;
             pMiddleHigh->hOccupiedFurniture.iBits = 0;
             pMiddleHigh->CurrentFurnitureSubgraphID.ulIdentifier = 0;
@@ -1052,8 +1052,8 @@ void AIProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
             pMiddleHigh->ActiveEffects.Revert(apLoadGameBuffer);
             MiddleHighUtil::ClearDeferredHideLimbs(*pMiddleHigh);
             RemoveAllQueuedItems();
-            if (pActor && apLoadGameBuffer->GetRevertOnly())
-                ClearKnockState(*pActor, false);
+            if (pactor && apLoadGameBuffer->GetRevertOnly())
+                ClearKnockState(*pactor, false);
             pMiddleHigh->fBleedoutRate = 0.0f;
             pMiddleHigh->fBleedoutTimer = 0.0f;
             pMiddleHigh->fBleedoutMaxHealth = 0.0f;

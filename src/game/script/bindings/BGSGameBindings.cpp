@@ -1189,7 +1189,7 @@ inline void ReleaseItems(ActorArray& actors, uint32_t count)
 Actor* st_Game_FindRandomActor(void* apVM, unsigned int auiStackID, void* arg0,
                                float arg1, float arg2, float arg3, float arg4)
 {
-    Actor* found = 0;
+    Actor* pret = 0;
     ActorArray actors;
     actors.allocator.pScrapHeap = 0;
     actors.allocator.pBuffer = 0;
@@ -1204,7 +1204,7 @@ Actor* st_Game_FindRandomActor(void* apVM, unsigned int auiStackID, void* arg0,
 
     if (actors.base.size) {
         uint32_t index = BSRandom_UnsignedInt_uint(actors.base.size);
-        found = ((Actor**)actors.allocator.pBuffer)[index];
+        pret = ((Actor**)actors.allocator.pBuffer)[index];
     }
 
     if (actors.allocator.pBuffer) {
@@ -1213,7 +1213,7 @@ Actor* st_Game_FindRandomActor(void* apVM, unsigned int auiStackID, void* arg0,
         actors.base.size = 0;
     }
     BSTArrayBase_dtor(&actors.base);
-    return found;
+    return pret;
 }
 }   // namespace ns_GameScript_st_Game_FindRandomActor
 
@@ -5229,8 +5229,8 @@ int BGSGameBindings_lambda_94d793a7_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && BGSGameBindings_lambda_94d793a7_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && BGSGameBindings_lambda_94d793a7_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -11053,9 +11053,9 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtua
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    A1 arg1 = 0 < arStackFrame.uiSize ? UnpackInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : A1();
+    A1 p1 = 0 < arStackFrame.uiSize ? UnpackInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : A1();
     Callback function = pStub;
-    R value = function(arVM, auiStackID, 0, arg1);
+    R value = function(arVM, auiStackID, 0, p1);
     Variable packed = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(value, arVM);
     std::swap(arRetVal.type, packed.type);
     std::swap(packed.value.raw, arRetVal.value.raw);
@@ -11102,18 +11102,18 @@ struct BSScript_NativeFunction1 {
 bool BSScript_NativeFunction1::BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSGameBindings(VirtualMachine* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
-    BSFixedString* arg;
+    BSFixedString* p1;
     if (arStackFrame->uiSize > 0) {
-        arg = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint));
+        p1 = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint));
     } else {
-        arg = &BSFixedString_QEmptyString_empty;
+        p1 = &BSFixedString_QEmptyString_empty;
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
     }
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSGameBindings(arSelf, pStub, arg, arVM, auiStackID, arRetVal);
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSGameBindings(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSGameBindings
 

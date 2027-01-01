@@ -267,27 +267,27 @@ bool BSScript::Internal::IFuncCallQuery::WriteQuery(
     BSScrapArray<Variable> kargs;
     const WritableStringTable& stringTable = akSaveLoadInterface.GetWritableStringTable();
 
-    bool success = GetCallInfo(ecallType, pobjType, sfuncName, kself, kargs);
-    success = success && arkStorage.Write(static_cast<uint8_t>(ecallType)) == BSStorageDefs::kSuccess;
+    bool bretVal = GetCallInfo(ecallType, pobjType, sfuncName, kself, kargs);
+    bretVal = bretVal && arkStorage.Write(static_cast<uint8_t>(ecallType)) == BSStorageDefs::kSuccess;
 
     if (pobjType)
-        success = success && stringTable.WriteString(arkStorage, pobjType->name);
+        bretVal = bretVal && stringTable.WriteString(arkStorage, pobjType->name);
     else
-        success = success && stringTable.WriteString(arkStorage, BSFixedString::QEmptyString());
+        bretVal = bretVal && stringTable.WriteString(arkStorage, BSFixedString::QEmptyString());
 
-    success = success && stringTable.WriteString(arkStorage, sfuncName);
-    success = success && kself.WriteVariable(arkStorage, akSaveLoadInterface);
-    success = success && arkStorage.Write(kargs.GetSize()) == BSStorageDefs::kSuccess;
+    bretVal = bretVal && stringTable.WriteString(arkStorage, sfuncName);
+    bretVal = bretVal && kself.WriteVariable(arkStorage, akSaveLoadInterface);
+    bretVal = bretVal && arkStorage.Write(kargs.GetSize()) == BSStorageDefs::kSuccess;
 
-    for (uint32_t index = 0; index < kargs.GetSize() && success; ++index)
-        success = kargs[index].WriteVariable(arkStorage, akSaveLoadInterface);
+    for (uint32_t uicurArg = 0; uicurArg < kargs.GetSize() && bretVal; ++uicurArg)
+        bretVal = kargs[uicurArg].WriteVariable(arkStorage, akSaveLoadInterface);
 
     // Q14: Release query temporaries explicitly in reverse construction order.
     kargs.Destroy();
     kself.Destroy();
     BSFixedString_dtor(&sfuncName);
     pobjType.Release();
-    return success;
+    return bretVal;
 }
 }   // namespace ns_BSScript_Internal_IFuncCallQuery_WriteQuery
 

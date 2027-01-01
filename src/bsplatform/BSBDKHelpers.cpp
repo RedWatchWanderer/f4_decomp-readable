@@ -2831,13 +2831,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* cur = entry;
+            BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -2850,18 +2850,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResu
                 BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* freeEntry = BSTScatterTableKernel_GetNewEntry_bnet(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult), entry, sizeof(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult), phead, sizeof(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2901,13 +2901,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* cur = entry;
+            BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -2921,18 +2921,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry_BSPlatform_BNetResult_char_p
                 BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr), entry, sizeof(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr), phead, sizeof(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4860,21 +4860,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
@@ -4897,21 +4897,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* res = 0;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2
 
@@ -5255,16 +5255,16 @@ void BSTScatterTableBase_Rehash_bnet(void* self)
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(self, *reinterpret_cast<void**>(base + 0x3018), hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bnet
@@ -5314,8 +5314,8 @@ void BSTScatterTableBase_Rehash_BSPlatform_324(BSTScatterTableBase* table)
     }
     if (old)
     {
-        uint32_t count = oldCapacity;
-        while (count--)
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize--)
         {
             if (old->pNext)
             {

@@ -181,7 +181,7 @@ void BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_ReleaseAllSubGra
         {
             if (arAnimationGraph.pSwapData->SubBehaviorA_pBuffer[i].IsActive())
             {
-                for (uint32_t j = 1; j < arAnimationGraph.pSwapData->SubBehaviorA_pBuffer[i].pending; ++j)
+                for (uint32_t uj = 1; uj < arAnimationGraph.pSwapData->SubBehaviorA_pBuffer[i].pending; ++uj)
                     BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->BSSubBehaviorGraphSingleton_RemoveSubGraph(&arAnimationGraph.pSwapData->SubBehaviorA_pBuffer[i]);
                 arAnimationGraph.pSwapData->SubBehaviorA_pBuffer[i].started = 1;
                 if (!(TryRemoveBehaviorGraphSwap(&arAnimationGraph, arAnimationGraph.pSwapData, i) & 2))
@@ -284,24 +284,24 @@ struct BSBehaviorGraphSwapSingleton
 bool BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_GetSubGraphID(const BShkbAnimationGraph& arAnimationGraph, const QueryKey* auiRootSubGraph,
     QueryResult* arIdentifier)
 {
-    BShkbAnimationGraphSwapData* registry = arAnimationGraph.pSwapData;
+    BShkbAnimationGraphSwapData* pswapData = arAnimationGraph.pSwapData;
     bool breturnVal = false;
-    if (registry)
+    if (pswapData)
     {
         SpinLockScope scope;
-        scope.Enter(registry->rInstanceDataLock);
-        const uint32_t count = registry->SubBehaviorA_iSize;
+        scope.Enter(pswapData->rInstanceDataLock);
+        const uint32_t count = pswapData->SubBehaviorA_iSize;
         uint32_t match = uint32_t(-1);
         for (uint32_t index = 0; index < count && match == uint32_t(-1); ++index)
         {
-            if (BehaviorGraphSwapDataRootGraphComparisonFunctor(registry->At(index), auiRootSubGraph))
+            if (BehaviorGraphSwapDataRootGraphComparisonFunctor(pswapData->At(index), auiRootSubGraph))
             {
                 match = index;
             }
         }
         if (match != uint32_t(-1))
         {
-            breturnVal = BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(registry->At(match), arIdentifier);
+            breturnVal = BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(pswapData->At(match), arIdentifier);
         }
         scope.Leave();
     }
@@ -341,7 +341,7 @@ bool BSBehaviorGraphSwapSingleton::PerformQueuedGlobalTransitionRelink(BShkbAnim
     BShkbAnimationGraphSwapData* pswapData = arAnimationGraph.pSwapData;
     if (pswapData)
     {
-        BSAutoLock<BSSpinLock> lock(*pswapData->rInstanceDataLock);
+        BSAutoLock<BSSpinLock> relinkLock(*pswapData->rInstanceDataLock);
         RelinkGlobalTransitions(&arAnimationGraph, pswapData, &pswapData->spSwapStateMachineClone);
         bResult = true;
     }
@@ -560,7 +560,7 @@ hkbSymbolIdMap* BSBehaviorGraphSwapSingleton::GetEventSymbolMapHelper(const hkbB
             BShkbAnimationGraphSwapData* pSwapData = panimationGraph->pSwapData;
             if (pSwapData)
             {
-                BSAutoLock<BSSpinLock> lock(pSwapData->rInstanceDataLock);
+                BSAutoLock<BSSpinLock> subBehaviorLock(pSwapData->rInstanceDataLock);
                 const unsigned int uiCount = pSwapData->SubBehaviorA.size;
                 bool bFound = false;
                 for (unsigned int i = 0; !bFound && i < uiCount; ++i)
@@ -896,8 +896,8 @@ int SubGraphEventSymbolMap::getInternal(int aiExternalID) const
         return -1;
     }
 
-    const int eventId = found->eventId;
-    if (eventId < 0) {
+    const int isubgraphExternalID = found->eventId;
+    if (isubgraphExternalID < 0) {
         return -1;
     }
 
@@ -905,7 +905,7 @@ int SubGraphEventSymbolMap::getInternal(int aiExternalID) const
     if (eventIdMap == nullptr) {
         return found->eventId;
     }
-    return eventIdMap->getInternal(eventId);
+    return eventIdMap->getInternal(isubgraphExternalID);
 }
 }
 }   // namespace ns_SubGraphEventSymbolMap_getInternal
@@ -1037,35 +1037,35 @@ void BehaviorGraphSwapData_Clear(void*);
 
 unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGraph, BShkbAnimationGraphSwapData& arSwapData, unsigned int auiIndex)
 {
-    unsigned int result = 0;
+    unsigned int uireturnVal = 0;
 
     if (arSwapData.SubBehaviorA[auiIndex].m41 != 0)
     {
         void* pState = *(void**)((uint8_t*)&arAnimationGraph + 0x280);
         if (pState == 0 || *(int32_t*)((uint8_t*)pState + 0x14) == 0)
         {
-            void* pBehaviorGraph = *(void**)((uint8_t*)&arAnimationGraph + 0x248);
-            bool bRemove;
-            Object4* pNodeClone;
+            void* prootBehavior = *(void**)((uint8_t*)&arAnimationGraph + 0x248);
+            bool bfreeToRemove;
+            Object4* pclone;
 
-            if (pBehaviorGraph != 0 && arSwapData.SubBehaviorA[auiIndex].m8 != 0 && arSwapData.SubBehaviorA[auiIndex].m8->mC0 != 0)
+            if (prootBehavior != 0 && arSwapData.SubBehaviorA[auiIndex].m8 != 0 && arSwapData.SubBehaviorA[auiIndex].m8->mC0 != 0)
             {
-                pNodeClone = hkbBehaviorGraph_getNodeClone(pBehaviorGraph, arSwapData.SubBehaviorA[auiIndex].m8->mC0);
+                pclone = hkbBehaviorGraph_getNodeClone(prootBehavior, arSwapData.SubBehaviorA[auiIndex].m8->mC0);
             }
             else
             {
-                pNodeClone = 0;
+                pclone = 0;
             }
 
-            bRemove = pNodeClone == 0;
-            if (bRemove)
+            bfreeToRemove = pclone == 0;
+            if (bfreeToRemove)
             {
                 if (arSwapData.spSwapStateMachineClone != 0 &&
-                    pBehaviorGraph != 0 &&
+                    prootBehavior != 0 &&
                     arSwapData.SubBehaviorA[auiIndex].m8 != 0 &&
                     arSwapData.SubBehaviorA[auiIndex].m8->mC0 != 0)
                 {
-                    void* pglobalTransitionData = hkbBehaviorGraph_getGlobalTransitionData(pBehaviorGraph);
+                    void* pglobalTransitionData = hkbBehaviorGraph_getGlobalTransitionData(prootBehavior);
                     if (pglobalTransitionData != 0)
                     {
                         void* pTemplateStateMachine = BSBehaviorGraphSwapUtils_GetTemplateStateMachine();
@@ -1077,14 +1077,14 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
                         if (stateMapIndex != -1)
                         {
                             void* pStates = *(void**)((uint8_t*)pglobalTransitionData + 0x10);
-                            int stateIndex = *(int32_t*)((uint8_t*)pStates + (int64_t)stateMapIndex * 0x30 + 0x28);
+                            int iswapParentStateMachineIndex = *(int32_t*)((uint8_t*)pStates + (int64_t)stateMapIndex * 0x30 + 0x28);
 
-                            if (stateIndex != -1)
+                            if (iswapParentStateMachineIndex != -1)
                             {
-                                void* pStateInfo = *(void**)((uint8_t*)pStates + (int64_t)stateIndex * 0x30);
+                                void* pStateInfo = *(void**)((uint8_t*)pStates + (int64_t)iswapParentStateMachineIndex * 0x30);
                                 if (pStateInfo != 0)
                                 {
-                                    Object4* pStateClone = hkbBehaviorGraph_getNodeClone(pBehaviorGraph, pStateInfo);
+                                    Object4* pStateClone = hkbBehaviorGraph_getNodeClone(prootBehavior, pStateInfo);
                                     if (pStateClone != 0 &&
                                         *(int32_t*)(pStateClone + 0xf8) > 0 &&
                                         arSwapData.SubBehaviorA[auiIndex].m8->mC0->mC0 != 0)
@@ -1098,13 +1098,13 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
                                             do
                                             {
                                                 hkbStateMachine::ActiveTransitionInfo activeTransitionInfo = *pTransition;
-                                                if (bRemove && (((arSwapData.SubBehaviorA[auiIndex].m8->mC0->mC0->m40) ^ (uint16_t)(activeTransitionInfo.field10 >> 32)) & 0xfe00) != 0)
+                                                if (bfreeToRemove && (((arSwapData.SubBehaviorA[auiIndex].m8->mC0->mC0->m40) ^ (uint16_t)(activeTransitionInfo.field10 >> 32)) & 0xfe00) != 0)
                                                 {
-                                                    bRemove = true;
+                                                    bfreeToRemove = true;
                                                 }
                                                 else
                                                 {
-                                                    bRemove = false;
+                                                    bfreeToRemove = false;
                                                 }
 
                                                 hkbStateMachine_ActiveTransitionInfo_dtor(&activeTransitionInfo);
@@ -1118,19 +1118,19 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
                     }
                 }
 
-                if (bRemove)
+                if (bfreeToRemove)
                 {
                     if (arSwapData.spSwapStateMachineClone != 0 &&
                         arSwapData.SubBehaviorA[auiIndex].m8 != 0)
                     {
                         hkbStateMachine_removeState(arSwapData.spSwapStateMachineClone, (int)(auiIndex + 1));
-                        result = 1;
+                        uireturnVal = 1;
                     }
 
                     if (arSwapData.spSwapStateMachineClone == 0)
                     {
                         BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(&arSwapData, auiIndex, 1);
-                        result |= 2;
+                        uireturnVal |= 2;
                     }
                     else
                     {
@@ -1141,7 +1141,7 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
         }
     }
 
-    return result;
+    return uireturnVal;
 }
 }   // namespace ns_TryRemoveBehaviorGraphSwap
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1295,8 +1295,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
 {
     if (apStateMachineCloneC)
     {
-        int cur = 1;
-        if (apStateMachineCloneC->m_states_m_size > cur)
+        int i = 1;
+        if (apStateMachineCloneC->m_states_m_size > i)
         {
             __int64 cur2 = 8;
             int value6;
@@ -1315,8 +1315,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
                     value6 = value4;
                 }
                 cur2 = cur2 + 8;
-                cur = cur + 1;
-            } while ((cur) < apStateMachineCloneC->m_states_m_size);
+                i = i + 1;
+            } while ((i) < apStateMachineCloneC->m_states_m_size);
         }
     }
     else
@@ -5260,9 +5260,9 @@ void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectAren
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -5330,9 +5330,9 @@ void BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Clear(BSTObj
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -5857,26 +5857,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2
 
@@ -6541,7 +6541,7 @@ bool QueueWithOverflow::Pop(TransitionPtr &arItem) {
     if (ItemQueue.Pop(arItem)) {
         popped = true;
     } else {
-        BSAutoLock<BSSpinLock> guard(OverflowLock);
+        BSAutoLock<BSSpinLock> autoLock(OverflowLock);
         if (OverflowA.Size) {
             arItem = *OverflowA.pCurrHeadPos;
             BSTObjectArena_ClearFront_hkRefPtr(&OverflowA, true);
@@ -6917,10 +6917,10 @@ void* PoolAlloc(BSTObjectArena* pool)
             pool->pCurrHeadPos = pallocAddr;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x8;
-    return result;
+    pool->pCurrAddPos = presult + 0x8;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_hkRefPtr
 

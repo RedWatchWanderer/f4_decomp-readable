@@ -323,27 +323,27 @@ void BSScript::Internal::CodeTasklet::HandleStructCreate(BSBitReader& arArgStrea
     bot.ptarget = 0;
     bool bisSelf;
     bool bisState;
-    bool bSet = GetVarForArgument(destStructArg, bisSelf, bisState, bot.ptarget);
+    bool bsuccess = GetVarForArgument(destStructArg, bisSelf, bisState, bot.ptarget);
     Variable newStructVar;
-    if (bSet) {
+    if (bsuccess) {
         if (bot.ptarget != 0) {
             bot.structType = bot.ptarget->VarType;
-            StructTypeInfo* pkStructTypeInfo = bot.structType.GetStructTypeInfo();
-            if (pkStructTypeInfo) {
+            StructTypeInfo* pstructTypeInfo = bot.structType.GetStructTypeInfo();
+            if (pstructTypeInfo) {
                 ::BSTSmartPointer<Struct> pnewStruct;
-                if (rkVM->CreateStruct(pkStructTypeInfo->sName, pnewStruct) && pnewStruct.pPtr != 0) {
-                    bSet = true;
+                if (rkVM->CreateStruct(pstructTypeInfo->sName, pnewStruct) && pnewStruct.pPtr != 0) {
+                    bsuccess = true;
                     newStructVar.AssignTypeAndClear(bot.structType, *reinterpret_cast<Variable*>(&bot.kTemp));
                     newStructVar.FromStruct(pnewStruct);
                 } else {
-                    bSet = false;
+                    bsuccess = false;
                 }
             } else {
                 POST_ERR_THIS_142776D80(bot.kMsg, bot.pCap, BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_vftable);
                 return;
             }
         }
-        if (bSet) {
+        if (bsuccess) {
             bot.sf3.Init();
             bot.sf2.Init();
             bot.sf1.Init();

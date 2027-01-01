@@ -310,17 +310,17 @@ void getHullEdges2d(BSTArray<NiPoint3> &pts, BSTArray<int> &edges) {
   BSTArray<int> growList;
   growList.Push(0);
   growList.Push(1);
-  int count = static_cast<int>(pts.size);
-  for (int i = 2; i < count; ++i)
+  int n = static_cast<int>(pts.size);
+  for (int i = 2; i < n; ++i)
     GrowHull(growList, pts, i);
   edges.SetSize(growList.size);
   for (unsigned i = 0; i < growList.size; ++i)
     edges[i] = static_cast<int>(pts[growList[i]].z);
   // Walk back along the other side, omitting the shared endpoints.
   growList.Clear();
-  growList.Push(count - 1);
-  growList.Push(count - 2);
-  for (int i = count - 3; i >= 0; --i)
+  growList.Push(n - 1);
+  growList.Push(n - 2);
+  for (int i = n - 3; i >= 0; --i)
     GrowHull(growList, pts, i);
   for (unsigned i = 1; i < growList.size - 1; ++i)
     edges.Push(static_cast<int>(pts[growList[i]].z));

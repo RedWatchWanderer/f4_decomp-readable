@@ -291,15 +291,15 @@ BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAV
             BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(pAnimNode, kVisitor);
         }
     }
-    else if (BSTriShape* pTriShape = ap3D->IsTriShape())
+    else if (BSTriShape* pshape = ap3D->IsTriShape())
     {
-        if (pTriShape->ucType == 5)
+        if (pshape->ucType == 5)
         {
-            __this->AddLODTriShape(reinterpret_cast<BSMeshLODTriShape*>(pTriShape), abPreserveMarkers, 0);
+            __this->AddLODTriShape(reinterpret_cast<BSMeshLODTriShape*>(pshape), abPreserveMarkers, 0);
         }
         else
         {
-            __this->AddTriShape(pTriShape, abPreserveMarkers, 0, pTriShape->TriangleCount, 0, 0, 0);
+            __this->AddTriShape(pshape, abPreserveMarkers, 0, pshape->TriangleCount, 0, 0, 0);
         }
         ++uitotal;
     }
@@ -613,11 +613,11 @@ template <>
 bool MeshOffsetsTree::InsertEntry(Node *&arpNode, const void *const &arKey, const unsigned short &arValue,
                           unsigned short &arPreviousValue, bool abRequireUnique)
 {
-    Node *oldRoot = arpNode;
+    Node *pnode = arpNode;
     EntryAccum accum;
     unsigned uiheightModified = 0;
     PreviousValueInvokedDetect<unsigned short> pvhid(arPreviousValue);
-    bool inserted = BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(this, oldRoot, uiheightModified, &accum,
+    bool bresult = BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(this, pnode, uiheightModified, &accum,
                                   arKey, arValue, &pvhid, abRequireUnique);
     if (uiheightModified) {
         Node *root = pAvailNodes;
@@ -628,13 +628,13 @@ bool MeshOffsetsTree::InsertEntry(Node *&arpNode, const void *const &arKey, cons
             uiAllocatedSize += 4;
         }
         root->size = 1;
-        root->children[0] = oldRoot;
+        root->children[0] = pnode;
         root->keys[0] = accum.entry;
         root->children[1] = accum.right;
         arpNode = root;
     }
     uiActiveEntry += pvhid.countAdded;
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc
 
@@ -676,17 +676,17 @@ bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDete
                    BSTBTreePolicy_EntryAccum &arAccum, const Key &arKey, const Value &arValue,
                    BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->uiUsedEntries;
-  unsigned first = 0, last = count;
-  if (count) {
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, last = uiused;
+  if (uiused) {
     do {
-      unsigned mid = (first + last) / 2;
+      unsigned mid = (uileft + last) / 2;
       if (arKey <= apNode->Entries[mid].pKey)
         last = mid;
       else
-        first = mid + 1;
-    } while (first < last);
-    if (last < count && apNode->Entries[last].pKey == arKey) {
+        uileft = mid + 1;
+    } while (uileft < last);
+    if (last < uiused && apNode->Entries[last].pKey == arKey) {
       *arPreviousValue.rHandler = apNode->Entries[last].usValue;
       arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
@@ -707,13 +707,13 @@ bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDete
     accum.Entry.usValue = arValue;
     aruiHeightModified = 1;
   }
-  if (count < 4) {
-    BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(apNode, last, count);
+  if (uiused < 4) {
+    BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(apNode, last, uiused);
     putEntry(apNode, last, accum);
-    apNode->uiUsedEntries = count + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
   } else {
-    BSTBTreePolicy_Node *right = BSTBTreePolicy_NewNode_MeshOffsetsEntry(tree);
+    BSTBTreePolicy_Node *pnewNode = BSTBTreePolicy_NewNode_MeshOffsetsEntry(tree);
     if (last < 2) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(&arAccum, apNode, 1);
       unsigned move = 1 - last;
@@ -725,26 +725,26 @@ bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDete
                   bytes);
       }
       putEntry(apNode, last, accum);
-      memcpy_s(right->Entries, 2 * sizeof(MeshOffsetsEntry), apNode->Entries + 2,
+      memcpy_s(pnewNode->Entries, 2 * sizeof(MeshOffsetsEntry), apNode->Entries + 2,
                2 * sizeof(MeshOffsetsEntry));
-      memcpy_s(right->pNodes + 1, 2 * sizeof(BSTBTreePolicy_Node *), apNode->pNodes + 3,
+      memcpy_s(pnewNode->pNodes + 1, 2 * sizeof(BSTBTreePolicy_Node *), apNode->pNodes + 3,
                2 * sizeof(BSTBTreePolicy_Node *));
     } else {
       unsigned distance = last - 2;
       if (distance) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(&arAccum, apNode, 2);
-        BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(right, 0, apNode, 3, distance - 1);
-        putEntry(right, distance - 1, accum);
+        BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(pnewNode, 0, apNode, 3, distance - 1);
+        putEntry(pnewNode, distance - 1, accum);
         index = distance;
       } else
         arAccum = accum;
       if (index < 2)
-        BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(right, index, apNode, 2 + index, 2 - index);
+        BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(pnewNode, index, apNode, 2 + index, 2 - index);
     }
     apNode->uiUsedEntries = 2;
-    right->uiUsedEntries = 2;
-    right->pNodes[0] = arAccum.pNode;
-    arAccum.pNode = right;
+    pnewNode->uiUsedEntries = 2;
+    pnewNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = pnewNode;
   }
   return true;
 }
@@ -806,16 +806,16 @@ bool BSTriShapeScrapTree::InsertEntry(
     Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
     const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
-  const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  const unsigned uiused = apNode->size;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->keys[hi].key == arKey) {
+  if (hi < uiused && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.countAdded = 0;
       return true;
@@ -825,20 +825,20 @@ bool BSTriShapeScrapTree::InsertEntry(
   }
   EntryAccum accum;
   accum.right = 0;
-  Node *child = apNode->children[hi];
-  if (child) {
-    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+  Node *pnextNode = apNode->children[hi];
+  if (pnextNode) {
+    bool ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.entry.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < Capacity) {
-    apNode->BSTBTreePolicy_ShiftRight_BSTriShape(hi, size);
+  if (uiused < Capacity) {
+    apNode->BSTBTreePolicy_ShiftRight_BSTriShape(hi, uiused);
     new (apNode->keys + hi) Entry(accum.entry);
     apNode->children[hi + 1] = accum.right;
-    apNode->size = size + 1;
+    apNode->size = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -918,15 +918,15 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
 bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *arpNode;
+    Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int status = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (status != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         Node* n = self->pAvailNodes;
         if (n != 0) {
             self->pAvailNodes = n->f30;
@@ -935,13 +935,13 @@ bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(BSTBTreePolicy* self, Nod
             self->uiAllocatedSize += 6;
         }
         n->uiUsedEntries = 1;
-        n->f30 = cur;
+        n->f30 = pnode;
         n->f00 = accum.Entry;
         n->f38 = accum.pNode;
         *arpNode = n;
     }
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet
 
@@ -1038,16 +1038,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1078,16 +1078,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BSGraphics_TriShape(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;

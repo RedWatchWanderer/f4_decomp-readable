@@ -459,9 +459,9 @@ bool BSTArray_CopyTo_CREATURE_SOUND(const Unknown_Array* source, Unknown_Array* 
         arDestArray->BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {
@@ -660,7 +660,7 @@ static inline void ConstructItems(LocalQuaternion* apItems, unsigned int auiCoun
 
 bool BSTArray_CREATURE_SOUND::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (pData)
@@ -673,7 +673,7 @@ bool BSTArray_CREATURE_SOUND::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetS
         unsigned int uiOldSize = iSize;
         if (aiNewSize == uiOldSize)
         {
-            bResult = true;
+            bres = true;
         }
         else
         {
@@ -682,13 +682,13 @@ bool BSTArray_CREATURE_SOUND::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetS
             {
                 if (uiOldCapacity == 0)
                 {
-                    bResult = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
+                    bres = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
                 }
                 else
                 {
-                    bResult = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
+                    bres = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
                 }
-                if (bResult)
+                if (bres)
                 {
                     ConstructItems((LocalQuaternion*)pData + iSize, aiNewSize - iSize);
                 }
@@ -699,11 +699,11 @@ bool BSTArray_CREATURE_SOUND::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetS
             }
         }
     }
-    if (bResult)
+    if (bres)
     {
         iSize = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize
 

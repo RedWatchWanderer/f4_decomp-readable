@@ -596,13 +596,13 @@ public:
 bool CombatTargetMap::CanReserveTarget(unsigned int auiTargetID, BSPointerHandle<Actor> ahActor, const CombatTargetLocationAngle& arAngle) const
 {
     BSAutoReadLock kLocker(&kLock);
-    bool bResult;
+    bool bresult;
     CombatTargetReservation* pReservation;
     if (kReservationMap.GetAt(auiTargetID, pReservation))
-        bResult = pReservation->CanReserveTarget(ahActor, arAngle);
+        bresult = pReservation->CanReserveTarget(ahActor, arAngle);
     else
-        bResult = true;
-    return bResult;
+        bresult = true;
+    return bresult;
 }
 }   // namespace ns_CombatTargetMap_CanReserveTarget
 
@@ -946,15 +946,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindTargetLocation(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindTargetLocation
 

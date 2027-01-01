@@ -572,14 +572,14 @@ void CodeTasklet::CompleteFunctionCall(BSBitReader& arCallInstruction)
 
     int32_t op = static_cast<int32_t>(arCallInstruction.ReadBits(6));
     ByteCode::Argument returnArg;
-    uint64_t skipArgs = 0;
+    uint64_t uinumFunctionParams = 0;
 
     bool hasRet = true;
     switch (op) {
     case 0x17:
     case 0x18:
     case 0x19:
-        skipArgs = arCallInstruction.Read(9);
+        uinumFunctionParams = arCallInstruction.Read(9);
         ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
         if (op == 0x17 || op == 0x19) {
             ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
@@ -594,7 +594,7 @@ void CodeTasklet::CompleteFunctionCall(BSBitReader& arCallInstruction)
             ByteCode::Argument::ReadBitStream(returnArg, arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
         } else {
             hasRet = false;
-            skipArgs = 1;
+            uinumFunctionParams = 1;
         }
         break;
     default: {
@@ -609,7 +609,7 @@ void CodeTasklet::CompleteFunctionCall(BSBitReader& arCallInstruction)
         SetVariable(returnArg, Variable(*reinterpret_cast<const Variable*>(pStack->kReturnValue)));
     }
 
-    for (uint32_t i = 0; i < skipArgs; ++i) {
+    for (uint32_t uiparam = 0; uiparam < uinumFunctionParams; ++uiparam) {
         ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
     }
 }
@@ -816,19 +816,19 @@ void CodeTasklet::HandleIAdd(BSBitReader& akArgStream)
     ByteCode::Argument srcArg1;
     ByteCode::Argument srcArg2;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
 
-    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
         if (TypeInfo(TypeInfo::kInt) == ksource1.VarType && TypeInfo(TypeInfo::kInt) == ksource2.VarType) {
-            int32_t a = ksource1.GetInt();
+            int32_t ivalue1 = ksource1.GetInt();
             int32_t b = ksource2.GetInt();
-            SetVariable(destArg, MakeIntVar(a + b));
+            SetVariable(destArg, MakeIntVar(ivalue1 + b));
         } else {
             char serrorText[1024];
             FormatError(pStack, "Cannot do integer addition on non-integers", ErrorLogger::kError, serrorText, sizeof(serrorText));
@@ -1047,15 +1047,15 @@ void CodeTasklet::HandleFAdd(BSBitReader& akArgStream)
     ByteCode::Argument srcArg1;
     ByteCode::Argument srcArg2;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
 
-    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
         if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
             float a = ksource1.GetFloat();
             float b = ksource2.GetFloat();
@@ -1318,13 +1318,13 @@ private:
 void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* akArgStream)
 {
     ByteCode::BinaryOperands srcArg1;
-    bool decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.destination, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0;
-    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.left, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && decoded;
-    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.right, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && decoded;
+    bool bargsValid = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.destination, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0;
+    bargsValid = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.left, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.right, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
-    if (decoded && BSScript_Internal_CodeTasklet_ConvertArgument(this, &srcArg1.left, &ksource1) &&
+    if (bargsValid && BSScript_Internal_CodeTasklet_ConvertArgument(this, &srcArg1.left, &ksource1) &&
         BSScript_Internal_CodeTasklet_ConvertArgument(this, &srcArg1.right, &ksource2)) {
         if (TypeInfo(TypeInfo::Integer).bits == ksource1.type.bits &&
             TypeInfo(TypeInfo::Integer).bits == ksource2.type.bits) {
@@ -1552,19 +1552,19 @@ void CodeTasklet::HandleFSubtract(BSBitReader& akArgStream)
     ByteCode::Argument srcArg1;
     ByteCode::Argument srcArg2;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
 
-    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
         if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
-            float a = ksource1.GetFloat();
+            float fvalue1 = ksource1.GetFloat();
             float b = ksource2.GetFloat();
-            SetVariable(destArg, MakeFloatVar(a - b));
+            SetVariable(destArg, MakeFloatVar(fvalue1 - b));
         } else {
             char serrorText[1024];
             FormatError(pStack, "Cannot do float subtraction on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
@@ -1783,15 +1783,15 @@ void CodeTasklet::HandleIMultiply(BSBitReader& akArgStream)
     ByteCode::Argument srcArg1;
     ByteCode::Argument srcArg2;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
 
-    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
         if (TypeInfo(TypeInfo::kInt) == ksource1.VarType && TypeInfo(TypeInfo::kInt) == ksource2.VarType) {
             int32_t a = ksource1.GetInt();
             int32_t b = ksource2.GetInt();
@@ -2014,15 +2014,15 @@ void CodeTasklet::HandleFMultiply(BSBitReader& akArgStream)
     ByteCode::Argument srcArg1;
     ByteCode::Argument srcArg2;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
 
-    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
         if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
             float a = ksource1.GetFloat();
             float b = ksource2.GetFloat();
@@ -2193,26 +2193,26 @@ class CodeTasklet {
 // src: PC_PDB_2019 0x142770810
 void CodeTasklet::HandleIDivide(BSBitReader &akArgStream) {
   ByteCode::Argument destArg, srcArg1, srcArg2;
-  bool ok = true;
-  ok = ByteCode::Argument::ReadBitStream(
+  bool bargsValid = true;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
+       bargsValid;
   Variable ksource1, ksource2;
-  if (ok && ConvertArgument(srcArg1, ksource1) &&
+  if (bargsValid && ConvertArgument(srcArg1, ksource1) &&
       ConvertArgument(srcArg2, ksource2)) {
 
     if (TypeInfo(TypeInfo::Integer) == ksource1.VarType &&
         TypeInfo(TypeInfo::Integer) == ksource2.VarType) {
-      int dividend = ksource1.GetInt();
-      int divisor = ksource2.GetInt();
-      if (divisor) {
-        SetVariable(destArg, Variable(TypeInfo::Integer, dividend / divisor),
+      int ivalue1 = ksource1.GetInt();
+      int ivalue2 = ksource2.GetInt();
+      if (ivalue2) {
+        SetVariable(destArg, Variable(TypeInfo::Integer, ivalue1 / ivalue2),
                     false);
       } else {
         char serrorText[1024];
@@ -2441,24 +2441,24 @@ void CodeTasklet::HandleFDivide(BSBitReader& akArgStream)
     ByteCode::Argument srcArg1;
     ByteCode::Argument srcArg2;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
 
-    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
         if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
             float a = ksource1.GetFloat();
-            float b = ksource2.GetFloat();
-            if (!(abs_f(b) >= 0.0001f)) {
+            float fvalue2 = ksource2.GetFloat();
+            if (!(abs_f(fvalue2) >= 0.0001f)) {
                 char serrorText[1024];
                 FormatError(pStack, "Cannot divide by zero", ErrorLogger::kError, serrorText, sizeof(serrorText));
                 rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
             } else {
-                SetVariable(destArg, MakeFloatVar(a / b));
+                SetVariable(destArg, MakeFloatVar(a / fvalue2));
             }
         } else {
             char serrorText[1024];
@@ -2626,26 +2626,26 @@ class CodeTasklet {
 // src: PC_PDB_2019 0x142770f00
 void CodeTasklet::HandleIMod(BSBitReader &akArgStream) {
   ByteCode::Argument destArg, srcArg1, srcArg2;
-  bool ok = true;
-  ok = ByteCode::Argument::ReadBitStream(
+  bool bargsValid = true;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
+       bargsValid;
   Variable ksource1, ksource2;
-  if (ok && ConvertArgument(srcArg1, ksource1) &&
+  if (bargsValid && ConvertArgument(srcArg1, ksource1) &&
       ConvertArgument(srcArg2, ksource2)) {
 
     if (TypeInfo(TypeInfo::Integer) == ksource1.VarType &&
         TypeInfo(TypeInfo::Integer) == ksource2.VarType) {
-      int dividend = ksource1.GetInt();
-      int divisor = ksource2.GetInt();
-      if (divisor) {
-        SetVariable(destArg, Variable(TypeInfo::Integer, dividend % divisor),
+      int ivalue1 = ksource1.GetInt();
+      int ivalue2 = ksource2.GetInt();
+      if (ivalue2) {
+        SetVariable(destArg, Variable(TypeInfo::Integer, ivalue1 % ivalue2),
                     false);
       } else {
         char serrorText[1024];
@@ -2871,13 +2871,13 @@ void CodeTasklet::HandleNot(BSBitReader& akArgStream)
     ByteCode::Argument destArg;
     ByteCode::Argument srcArg;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource;
 
-    if (ok && ConvertArgument(srcArg, ksource)) {
+    if (bargsValid && ConvertArgument(srcArg, ksource)) {
         SetVariable(destArg, MakeBoolVar(!IsTrue(ksource)));
     }
 }
@@ -3094,13 +3094,13 @@ void CodeTasklet::HandleINegate(BSBitReader& akArgStream)
     ByteCode::Argument destArg;
     ByteCode::Argument srcArg;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource;
 
-    if (ok && ConvertArgument(srcArg, ksource)) {
+    if (bargsValid && ConvertArgument(srcArg, ksource)) {
         if (TypeInfo(TypeInfo::kInt) != ksource.VarType) {
             char serrorText[1024];
             FormatError(pStack, "Cannot do integer negation on a non-integer", ErrorLogger::kError, serrorText, sizeof(serrorText));
@@ -3324,20 +3324,20 @@ void CodeTasklet::HandleFNegate(BSBitReader& akArgStream)
     ByteCode::Argument destArg;
     ByteCode::Argument srcArg;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource;
 
-    if (ok && ConvertArgument(srcArg, ksource)) {
+    if (bargsValid && ConvertArgument(srcArg, ksource)) {
         if (TypeInfo(TypeInfo::kFloat) != ksource.VarType) {
             char serrorText[1024];
             FormatError(pStack, "Cannot do float negation on a non-float", ErrorLogger::kError, serrorText, sizeof(serrorText));
             rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         } else {
-            float a = ksource.GetFloat();
-            SetVariable(destArg, MakeFloatVar(-a));
+            float fvalue = ksource.GetFloat();
+            SetVariable(destArg, MakeFloatVar(-fvalue));
         }
     }
 }
@@ -3502,9 +3502,9 @@ void BSScript::Internal::CodeTasklet::HandleCast(BSBitReader& akArgStream)
 {
     ScrapArgs args;
 
-    bool bDest = (ByteCode::Argument::ReadBitStream(args.destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(args.destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
     bool bSrc = (ByteCode::Argument::ReadBitStream(args.srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    if (bSrc && bDest) {
+    if (bSrc && bargsValid) {
         Variable ksource;
         if (ConvertArgument(args.srcArg, ksource)) {
             CastAndSetVariable(args.destArg, ksource);
@@ -3739,12 +3739,12 @@ void CodeTasklet::HandleIs(BSBitReader& akArgStream)
     ByteCode::Argument srcArg;
     ByteCode::Argument typeArg;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(typeArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(typeArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
-    if (ok) {
+    if (bargsValid) {
         bool result = false;
         Variable ksource;
         if (ConvertArgument(srcArg, ksource)) {
@@ -4293,13 +4293,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareLT(BSBitReader& akArgStream)
     ByteCode::Argument destArg;
     ScrapArgs args;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
-    if (bRead && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
         if (ksource2.VarType != ksource1.VarType) {
             if (TypeInfo(TypeInfo::kNone) == ksource1.VarType || TypeInfo(TypeInfo::kNone) == ksource2.VarType) {
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
@@ -4540,13 +4540,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareLTE(BSBitReader& akArgStream)
     ByteCode::Argument destArg;
     ScrapArgs args;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
-    if (bRead && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
         if (ksource2.VarType != ksource1.VarType) {
             if (TypeInfo(TypeInfo::kNone) == ksource1.VarType || TypeInfo(TypeInfo::kNone) == ksource2.VarType) {
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
@@ -4787,13 +4787,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareGT(BSBitReader& akArgStream)
     ByteCode::Argument destArg;
     ScrapArgs args;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
-    if (bRead && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
         if (ksource2.VarType != ksource1.VarType) {
             if (TypeInfo(TypeInfo::kNone) == ksource1.VarType || TypeInfo(TypeInfo::kNone) == ksource2.VarType) {
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
@@ -5034,13 +5034,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareGTE(BSBitReader& akArgStream)
     ByteCode::Argument destArg;
     ScrapArgs args;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
-    bRead = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
+    bargsValid = (ByteCode::Argument::ReadBitStream(args.srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
-    if (bRead && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(args.srcArg1, ksource1) && ConvertArgument(args.srcArg2, ksource2)) {
         if (ksource2.VarType != ksource1.VarType) {
             if (TypeInfo(TypeInfo::kNone) == ksource1.VarType || TypeInfo(TypeInfo::kNone) == ksource2.VarType) {
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
@@ -5304,10 +5304,10 @@ static __forceinline Variable MakeBoolVar(bool v) {
 void CodeTasklet::HandleJumpT(BSBitReader& akArgStream)
 {
     ByteCode::Argument srcArg;
-    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount);
+    bool bargsValid = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount);
     uint64_t target = akArgStream.ReadBits(ubJumpBitCount);
     Variable ksource;
-    if (ok && ConvertArgument(srcArg, ksource) && IsTrue(ksource)) {
+    if (bargsValid && ConvertArgument(srcArg, ksource) && IsTrue(ksource)) {
         akArgStream = BSBitReader(pInstructionDataStart, target);
     }
 }
@@ -5544,10 +5544,10 @@ static __forceinline Variable MakeBoolVar(bool v) {
 void CodeTasklet::HandleJumpF(BSBitReader& akArgStream)
 {
     ByteCode::Argument srcArg;
-    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount);
+    bool bargsValid = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount);
     uint64_t target = akArgStream.ReadBits(ubJumpBitCount);
     Variable ksource;
-    if (ok && ConvertArgument(srcArg, ksource) && !IsTrue(ksource)) {
+    if (bargsValid && ConvertArgument(srcArg, ksource) && !IsTrue(ksource)) {
         akArgStream = BSBitReader(pInstructionDataStart, target);
     }
 }
@@ -5679,8 +5679,8 @@ namespace BSScript
         // src: PC_PDB_2019 0x1427738c0
         bool CodeTasklet::HandleCall(BSBitReader& akArgStream)
         {
-            unsigned int uiCallIP = akArgStream.GetBitPosition(pInstructionDataStart) - 6;
-            pTopFrame->uiIP = uiCallIP;
+            unsigned int uicallInstruction = akArgStream.GetBitPosition(pInstructionDataStart) - 6;
+            pTopFrame->uiIP = uicallInstruction;
             // Q14: the status is widened into a 64-bit local and switched on as 32 bits again. The widening makes the
             // copy out of eax a real zero-extension (mov ebx,eax) instead of a plain register copy, which leaves eax
             // free at the release of the temporary smart pointer: VC2012 then releases with or eax,-1 / lock xadd /
@@ -5692,7 +5692,7 @@ namespace BSScript
                 SetupFromStack(akArgStream);
                 break;
             case VirtualMachine::kFunctionCallComplete:
-                akArgStream.SetBitPosition(pInstructionDataStart, uiCallIP);
+                akArgStream.SetBitPosition(pInstructionDataStart, uicallInstruction);
                 CompleteFunctionCall(akArgStream);
                 break;
             case VirtualMachine::kFunctionCallWaiting:
@@ -6051,25 +6051,25 @@ void CodeTasklet::HandleStrCat(BSBitReader& akArgStream)
     ByteCode::Argument srcArg1;
     ByteCode::Argument srcArg2;
 
-    bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    bool bargsValid = true;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable ksource1;
     Variable ksource2;
 
-    if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
+    if (bargsValid && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
         if (TypeInfo(TypeInfo::kString) == ksource1.VarType && TypeInfo(TypeInfo::kString) == ksource2.VarType) {
-            const BSFixedString& s1 = ksource1.AsStringReference();
-            const BSFixedString& s2 = ksource2.AsStringReference();
-            uint32_t len1 = s1.QLength();
-            uint32_t len2 = s2.QLength();
-            MemoryManager::AutoScrapBuffer tempString(len1 + len2 + 1, 8);
-            char* serrorText = static_cast<char*>(tempString.pPtr);
-            strcpy_s(serrorText, len1 + 1, s1.QString());
-            strcpy_s(serrorText + len1, len2 + 1, s2.QString());
-            BSFixedString sresult(serrorText);
+            const BSFixedString& svalue1 = ksource1.AsStringReference();
+            const BSFixedString& svalue2 = ksource2.AsStringReference();
+            uint32_t uilength1 = svalue1.QLength();
+            uint32_t len2 = svalue2.QLength();
+            MemoryManager::AutoScrapBuffer tempString(uilength1 + len2 + 1, 8);
+            char* pbuffer = static_cast<char*>(tempString.pPtr);
+            strcpy_s(pbuffer, uilength1 + 1, svalue1.QString());
+            strcpy_s(pbuffer + uilength1, len2 + 1, svalue2.QString());
+            BSFixedString sresult(pbuffer);
             SetVariable(destArg, MakeStringVar(sresult));
         } else {
             char serrorText[1024];
@@ -6401,27 +6401,27 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
                                         bool abReverseFind) {
   ByteCode::Argument arrayArg, destArg, structVarNameArg, elementToFindArg,
       startIndexArg;
-  bool ok = true;
-  ok = ByteCode::Argument::ReadBitStream(
+  bool bargsValid = true;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(
            destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(structVarNameArg, arArgStream,
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(structVarNameArg, arArgStream,
                                          ubLocalVarBitCount,
                                          ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(elementToFindArg, arArgStream,
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(elementToFindArg, arArgStream,
                                          ubLocalVarBitCount,
                                          ubMemberVarBitCount) &&
-       ok;
-  ok = ByteCode::Argument::ReadBitStream(startIndexArg, arArgStream,
+       bargsValid;
+  bargsValid = ByteCode::Argument::ReadBitStream(startIndexArg, arArgStream,
                                          ubLocalVarBitCount,
                                          ubMemberVarBitCount) &&
-       ok;
+       bargsValid;
   Variable structVarNameVar, elementToFindVar, startIndexVar;
-  if (ok && ConvertArgument(structVarNameArg, structVarNameVar) &&
+  if (bargsValid && ConvertArgument(structVarNameArg, structVarNameVar) &&
       ConvertArgument(elementToFindArg, elementToFindVar) &&
       ConvertArgument(startIndexArg, startIndexVar)) {
     if (TypeInfo(TypeInfo::String) != structVarNameVar.VarType) {
@@ -6744,8 +6744,8 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 	{
 		BSFixedString svarName;
 		TypeInfo::RawType edestRawType = aDestType.GetRawType();
-		TypeInfo::RawType eSourceType = aSourceType.GetRawType();
-		if (eSourceType != TypeInfo::NONE
+		TypeInfo::RawType esourceRawType = aSourceType.GetRawType();
+		if (esourceRawType != TypeInfo::NONE
 			|| (!aDestType.IsArray() && edestRawType != TypeInfo::OBJECT && edestRawType != TypeInfo::STRUCT))
 		{
 			if (aDestArgument.kType == ByteCode::Argument::kLocalVar)
@@ -6786,7 +6786,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 			}
 		}
 
-		if (eSourceType == TypeInfo::NONE)
+		if (esourceRawType == TypeInfo::NONE)
 		{
 			if (!aDestType.IsArray() && edestRawType != TypeInfo::OBJECT && edestRawType != TypeInfo::STRUCT)
 			{
@@ -6988,7 +6988,7 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
     bool isSelf = false;
     bool isState = false;
 
-    bool bSuccess = GetVarForArgument(aDestArgument, isSelf, isState, ptarget);
+    bool success = GetVarForArgument(aDestArgument, isSelf, isState, ptarget);
     Variable* pVar = ptarget;
     Variable* pOrigVar = ptarget;
 
@@ -6997,14 +6997,14 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
         rPreFunc(*pVar);
     }
 
-    if (bSuccess && pVar && aGetDestVar.HasTarget()) {
+    if (success && pVar && aGetDestVar.HasTarget()) {
         pVar = aGetDestVar(*pVar);
-        bSuccess = (pVar != 0);
+        success = (pVar != 0);
     }
 
     if (isSelf) {
         rkErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_vftable, TaskletClosure(this), ErrorLogger::kError);
-        bSuccess = false;
+        success = false;
     } else if (isState) {
         const BSTSmartPointer<Object>& rObj = pTopFrame->kSelf.AsObjectReference();
         if (rObj.pPointer) {
@@ -7012,15 +7012,15 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
                 rObj.pPointer->currentState = aNewValue.AsStringReference();
             } else {
                 rkErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_vftable, TaskletClosure(this), ErrorLogger::kError);
-                bSuccess = false;
+                success = false;
             }
         }
     }
 
-    if (bSuccess && pVar) {
+    if (success && pVar) {
         bool bSetToNone = false;
-        bSuccess = ValidateType(aDestArgument, pVar->VarType, aNewValue.VarType, aAssignNoneOnMismatch, bSetToNone);
-        if (bSuccess) {
+        success = ValidateType(aDestArgument, pVar->VarType, aNewValue.VarType, aAssignNoneOnMismatch, bSetToNone);
+        if (success) {
             if (bSetToNone || aNewValue.IsNone()) {
                 pVar->SetToNone();
             } else {
@@ -7033,7 +7033,7 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
         aUnlockFunc(*pOrigVar);
     }
 
-    return bSuccess;
+    return success;
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet
 
@@ -7229,12 +7229,12 @@ bool CodeTasklet::CastAndSetVariable(
     const Variable& akNewValue) {
     Variable* ktarget = 0;
     bool bisState;
-    bool bSuccess;
+    bool bsuccess;
     bool bWasSelf;
     {
         bool bisSelf = false;
         bisState = false;
-        bSuccess = GetVarForArgument(arDestArgument, bisSelf, bisState, ktarget);
+        bsuccess = GetVarForArgument(arDestArgument, bisSelf, bisState, ktarget);
         bWasSelf = bisSelf;
     }
     if (bWasSelf) {
@@ -7246,7 +7246,7 @@ bool CodeTasklet::CastAndSetVariable(
             serrorText,
             sizeof(serrorText));
         rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
-        bSuccess = false;
+        bsuccess = false;
     } else {
         if (bisState) {
             const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& spSelf = pTopFrame->kSelf.AsObjectReference();
@@ -7258,13 +7258,13 @@ bool CodeTasklet::CastAndSetVariable(
             }
         }
 
-        if (bSuccess && ktarget) {
+        if (bsuccess && ktarget) {
             Variable& rTarget = *ktarget;
             rTarget = CastVariable(rTarget.VarType, akNewValue, false);
         }
     }
 
-    return bSuccess;
+    return bsuccess;
 }
 
 }  // namespace Internal
@@ -7408,17 +7408,17 @@ public:
 // src: PC_PDB_2019 0x142778980
 bool CodeTasklet::VarIsType(const TypeInfo& aTargetType, const Variable& aSource) const
 {
-    bool bResult = aSource.VarType.uData.uiRaw == aTargetType.uData.uiRaw;
-    if (!bResult) {
+    bool bretVal = aSource.VarType.uData.uiRaw == aTargetType.uData.uiRaw;
+    if (!bretVal) {
         TypeInfo::RawType eSourceType = aSource.VarType.GetRawType();
         if (eSourceType == TypeInfo::kVar) {
-            bResult = VarIsType(aTargetType, aSource.AsVar());
+            bretVal = VarIsType(aTargetType, aSource.AsVar());
         } else if (aSource.VarType.IsArray() && aTargetType.IsArray()) {
             BSTSmartPointer<Array> spArray(aSource.AsArrayReference());
             if (spArray.pPtr) {
                 spArray.pPtr->ElementsLock.Lock();
                 if (spArray.pPtr->ElementsA.QSize() > 0) {
-                    bResult = true;
+                    bretVal = true;
                     TypeInfo elementType = aTargetType;
                     if (elementType.IsArray()) {
                         if (elementType.uData.eRawType >= TypeInfo::kComplexBase)
@@ -7430,37 +7430,37 @@ bool CodeTasklet::VarIsType(const TypeInfo& aTargetType, const Variable& aSource
                             elementType.uData.eRawType = eElementRawType;
                         }
                     }
-                    for (uint32_t i = 0; bResult && i < spArray.pPtr->ElementsA.QSize(); ++i)
-                        bResult = VarIsType(elementType, spArray.pPtr->ElementsA[i]);
+                    for (uint32_t uicurElement = 0; bretVal && uicurElement < spArray.pPtr->ElementsA.QSize(); ++uicurElement)
+                        bretVal = VarIsType(elementType, spArray.pPtr->ElementsA[uicurElement]);
                 }
                 spArray.pPtr->ElementsLock.Unlock();
             }
         } else if (aTargetType.GetRawType() == TypeInfo::kObject) {
-            bResult = eSourceType == TypeInfo::kNone;
-            if (!bResult && eSourceType == TypeInfo::kObject) {
+            bretVal = eSourceType == TypeInfo::kNone;
+            if (!bretVal && eSourceType == TypeInfo::kObject) {
                 BSTSmartPointer<ObjectTypeInfo> ptargetObjType(aTargetType.GetObjectTypeInfo());
                 const BSTSmartPointer<Object>& pobj = aSource.AsObjectReference();
                 if (pobj.pPtr) {
-                    bResult = rkVM.CanCastObject(ptargetObjType, pobj);
+                    bretVal = rkVM.CanCastObject(ptargetObjType, pobj);
                 } else {
                     BSTSmartPointer<ObjectTypeInfo> spSourceType(aSource.VarType.GetObjectTypeInfo());
                     BSTSmartPointer<ObjectTypeInfo> spCurrent(spSourceType);
-                    while (!bResult && spCurrent.pPtr) {
-                        bResult = spCurrent.pPtr == ptargetObjType.pPtr;
+                    while (!bretVal && spCurrent.pPtr) {
+                        bretVal = spCurrent.pPtr == ptargetObjType.pPtr;
                         spCurrent = spCurrent.pPtr->pParentTypeInfo;
                     }
                     spCurrent = ptargetObjType;
-                    while (!bResult && spCurrent.pPtr) {
-                        bResult = spCurrent.pPtr == spSourceType.pPtr;
+                    while (!bretVal && spCurrent.pPtr) {
+                        bretVal = spCurrent.pPtr == spSourceType.pPtr;
                         spCurrent = spCurrent.pPtr->pParentTypeInfo;
                     }
                 }
             }
         } else if (aTargetType.GetRawType() == TypeInfo::kStruct) {
-            bResult = eSourceType == TypeInfo::kNone;
+            bretVal = eSourceType == TypeInfo::kNone;
         }
     }
-    return bResult;
+    return bretVal;
 }
 
 }
@@ -8007,16 +8007,16 @@ bool CodeTasklet::IsTrue(const Variable& aVariable) const
         result = (aVariable.AsStructReference().ptr != 0);
         break;
     case TypeInfo::kString: {
-        const BSFixedString& str = aVariable.AsStringReference();
-        result = (str != BSFixedString::QEmptyString());
+        const BSFixedString& stemp = aVariable.AsStringReference();
+        result = (stemp != BSFixedString::QEmptyString());
         break;
     }
     case TypeInfo::kInt:
         result = (aVariable.GetInt() != 0);
         break;
     case TypeInfo::kFloat: {
-        float f = aVariable.GetFloat();
-        result = (abs_f(f) >= 0.0001f);
+        float ftemp = aVariable.GetFloat();
+        result = (abs_f(ftemp) >= 0.0001f);
         break;
     }
     case TypeInfo::kBool:
@@ -8180,15 +8180,15 @@ int CodeTasklet::FindArrayElementImpl(
       if (aReverseFind && aStartIndex == -1)
         aStartIndex = aspArray->size() - 1;
       if (aStartIndex >= 0 && static_cast<unsigned>(aStartIndex) < aspArray->size()) {
-        int iindex = aStartIndex;
+        int curElement = aStartIndex;
         while (iresult < 0 &&
-               (aReverseFind ? iindex >= 0 : static_cast<unsigned>(iindex) < aspArray->size())) {
-          if (aIsTarget((*aspArray)[iindex]))
-            iresult = iindex;
+               (aReverseFind ? curElement >= 0 : static_cast<unsigned>(curElement) < aspArray->size())) {
+          if (aIsTarget((*aspArray)[curElement]))
+            iresult = curElement;
           if (aReverseFind)
-            --iindex;
+            --curElement;
           else
-            ++iindex;
+            ++curElement;
         }
       } else {
         ErrorLogger &logger = rkErrorLogger;
@@ -9414,10 +9414,10 @@ private:
 template <>
 bool BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Insert(unsigned int aiIndex, BSScript::Variable&& amValue)
 {
-    bool result = InsertUninitialized(aiIndex);
-    if (result)
+    bool bres = InsertUninitialized(aiIndex);
+    if (bres)
         new (static_cast<BSScript::Variable*>(QBuffer()) + aiIndex) BSScript::Variable(std::move(amValue));
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Insert
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

@@ -64,20 +64,20 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument &arOutArgument,
                                                  unsigned auiMemberVarBits) {
   bool success = true;
   Type type = static_cast<Type>(arSource.Read(4));
-  Type previous = arOutArgument.kType;
+  Type eoldType = arOutArgument.kType;
   arOutArgument.kType = type;
 
   if (IsString(type)) {
     BitWord uitempFixedStringStorage = arSource.Read(62) << 2;
     const BSFixedString &value =
         reinterpret_cast<const BSFixedString &>(uitempFixedStringStorage);
-    if (IsString(previous))
+    if (IsString(eoldType))
       reinterpret_cast<BSFixedString *>(arOutArgument.cValBuffer)
           ->BSFixedString_operator_assign(value);
     else
       ::new (arOutArgument.cValBuffer) BSFixedString(value);
   } else {
-    if (IsString(previous))
+    if (IsString(eoldType))
       reinterpret_cast<BSFixedString *>(arOutArgument.cValBuffer)
           ->~BSFixedString();
     unsigned &value = *reinterpret_cast<unsigned *>(arOutArgument.cValBuffer);
@@ -85,21 +85,21 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument &arOutArgument,
     case None:
       break;
     case Integer: {
-      unsigned magnitude = static_cast<unsigned>(arSource.BSBitReader_Read(6));
-      if (!(magnitude & 32)) {
-        magnitude += static_cast<unsigned>(arSource.BSBitReader_Read(9) << 5);
-        if (!(magnitude & 8192))
-          magnitude += static_cast<unsigned>(arSource.BSBitReader_Read(19) << 13);
+      unsigned uival = static_cast<unsigned>(arSource.BSBitReader_Read(6));
+      if (!(uival & 32)) {
+        uival += static_cast<unsigned>(arSource.BSBitReader_Read(9) << 5);
+        if (!(uival & 8192))
+          uival += static_cast<unsigned>(arSource.BSBitReader_Read(19) << 13);
         else
-          magnitude &= 8191;
+          uival &= 8191;
       } else
-        magnitude &= 31;
-      int result;
-      if (magnitude & 1)
-        result = -1 - ((unsigned)magnitude >> 1);
+        uival &= 31;
+      int ival;
+      if (uival & 1)
+        ival = -1 - ((unsigned)uival >> 1);
       else
-        result = (unsigned)magnitude >> 1;
-      value = result;
+        ival = (unsigned)uival >> 1;
+      value = ival;
       break;
     }
     case Float:

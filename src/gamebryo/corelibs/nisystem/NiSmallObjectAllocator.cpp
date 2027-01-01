@@ -166,41 +166,41 @@ public:
 // src: PC_PDB_2019 0x141b414e0
 NiFixedAllocator::Chunk* NiFixedAllocator::VicinityFind(void* p)
 {
-    Chunk* pkLower = m_pkDeallocChunk;
-    Chunk* pkUpper = m_pkDeallocChunk + 1;
-    Chunk* pkLowerBound = m_pkChunks;
-    Chunk* pkUpperBound = m_pkChunks + m_stNumChunks;
-    size_t stLength = m_ucNumBlocks * m_stBlockSize;
+    Chunk* lo = m_pkDeallocChunk;
+    Chunk* hi = m_pkDeallocChunk + 1;
+    Chunk* loBound = m_pkChunks;
+    Chunk* hiBound = m_pkChunks + m_stNumChunks;
+    size_t stChunkLength = m_ucNumBlocks * m_stBlockSize;
 
-    if (pkUpper == pkUpperBound)
-        pkUpper = 0;
+    if (hi == hiBound)
+        hi = 0;
 
     for (;;)
     {
-        if (pkLower)
+        if (lo)
         {
-            if (pkLower->HasBlock(p, stLength))
-                return pkLower;
-            if (pkLower == pkLowerBound)
+            if (lo->HasBlock(p, stChunkLength))
+                return lo;
+            if (lo == loBound)
             {
-                pkLower = 0;
-                if (0 == pkUpper)
+                lo = 0;
+                if (0 == hi)
                     break;
             }
             else
             {
-                --pkLower;
+                --lo;
             }
         }
 
-        if (pkUpper)
+        if (hi)
         {
-            if (pkUpper->HasBlock(p, stLength))
-                return pkUpper;
-            if (++pkUpper == pkUpperBound)
+            if (hi->HasBlock(p, stChunkLength))
+                return hi;
+            if (++hi == hiBound)
             {
-                pkUpper = 0;
-                if (0 == pkLower)
+                hi = 0;
+                if (0 == lo)
                     break;
             }
         }
@@ -401,24 +401,24 @@ extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllo
         rbx += 0x68;
     } while (edi >= 0);
 
-    uint64_t r8 = 1;
+    uint64_t st = 1;
     uint8_t* rcx = reinterpret_cast<uint8_t*>(self) + 0x20;
     do {
         *reinterpret_cast<void**>(rcx - 8) = nullptr;
-        uint64_t rax = 0x6400ULL / r8;
+        uint64_t rax = 0x6400ULL / st;
         *reinterpret_cast<void**>(rcx) = nullptr;
         *reinterpret_cast<void**>(rcx - 0x10) = nullptr;
         *reinterpret_cast<void**>(rcx + 8) = nullptr;
-        *reinterpret_cast<uint64_t*>(rcx - 0x20) = r8;
+        *reinterpret_cast<uint64_t*>(rcx - 0x20) = st;
         if (rax > 0xff) {
             rax = 0xff;
         } else if (rax == 0) {
-            rax = r8 * 8;
+            rax = st * 8;
         }
-        ++r8;
+        ++st;
         *(rcx - 0x18) = static_cast<uint8_t>(rax);
         rcx += 0x68;
-    } while (r8 <= 0x100);
+    } while (st <= 0x100);
 
     return self;
 }

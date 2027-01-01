@@ -577,8 +577,8 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
                 }
             }
             if (!ptargetAVObj) {
-                ACTOR_LOS_LOCATION eLocation = RequestLOSLocation(pactor, DETECTION_PRIORITY_3);
-                targetPos = pactor->CalculateLOSLocation(eLocation);
+                ACTOR_LOS_LOCATION elosLoc = RequestLOSLocation(pactor, DETECTION_PRIORITY_3);
+                targetPos = pactor->CalculateLOSLocation(elosLoc);
             }
             kDiff = (ptargetAVObj ? ptargetAVObj->m_kWorld.m_Translate : targetPos) - startPos;
         }
@@ -618,27 +618,27 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
             if (spvatsTargetRef && apProjectile && apProjectile->GetProjectileBase()->GetGravity() > 0.0f) {
                 if (apProjectile->cFormType == PGRE_ID) {
                     float fMinSpeed = sqrtf(fDist * CombatUtilities_fWorldGravity);
-                    float fMaxSpeed = apProjectile->GetSpeed() * 1.25f;
-                    float fSpeedMult = 0.0f;
-                    for (int i = 1; fSpeedMult == 0.0f && i < 2; ++i) {
-                        for (float fSpeed = fMinSpeed; fSpeedMult == 0.0f && fSpeed <= fMaxSpeed; fSpeed += (fMaxSpeed - fMinSpeed) * 0.1f) {
+                    float fhighSpeed = apProjectile->GetSpeed() * 1.25f;
+                    float fspeedMult = 0.0f;
+                    for (int i = 1; fspeedMult == 0.0f && i < 2; ++i) {
+                        for (float fspeed = fMinSpeed; fspeedMult == 0.0f && fspeed <= fhighSpeed; fspeed += (fhighSpeed - fMinSpeed) * 0.1f) {
                             kDiff.z += 10.0f;
                             NiPoint3 targetedPoint = CombatUtilities::GetProjectedPointForTarget(
                                 startPos,
                                 startPos + kDiff,
                                 NiPoint3::ZERO,
-                                fSpeed,
+                                fspeed,
                                 CombatUtilities_fWorldGravity,
                                 false);
                             TESObjectREFR* phitRef = 0;
-                            if (!CombatUtilities::CalculateProjectileLOS(pPlayer, apProjectile->GetProjectileBase(), fSpeed, startPos, targetedPoint, 0, &phitRef, 0) ||
+                            if (!CombatUtilities::CalculateProjectileLOS(pPlayer, apProjectile->GetProjectileBase(), fspeed, startPos, targetedPoint, 0, &phitRef, 0) ||
                                 phitRef == spvatsTargetRef) {
-                                fSpeedMult = fSpeed / apProjectile->GetSpeed();
+                                fspeedMult = fspeed / apProjectile->GetSpeed();
                             }
                         }
                     }
-                    if (fSpeedMult != 0.0f)
-                        apProjectile->fSpeedMult = fSpeedMult;
+                    if (fspeedMult != 0.0f)
+                        apProjectile->fSpeedMult = fspeedMult;
                 }
                 if (bHasStartAngles) {
                     fHeadingAngle = kdirection.GetZAngleFromVector();
@@ -687,24 +687,24 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
               fLookingDelta = 0.0f;
           }
 
-          float fMaxTurn;
+          float fmaxDegreeDelta;
           if (!bSpell && (!GetCurrentWeapon().QObject() ||
                           GetCurrentWeapon()->IsMeleeWeapon())) {
-              fMaxTurn = fAutoAimMaxDegreesMelee.Float();
+              fmaxDegreeDelta = fAutoAimMaxDegreesMelee.Float();
           } else if (spvatsTargetRef) {
-              fMaxTurn = fAutoAimMaxDegreesVATS.Float();
+              fmaxDegreeDelta = fAutoAimMaxDegreesVATS.Float();
           } else {
               if (PlayerCamera::QInstance()->GetIsIn3rdPerson())
-                  fMaxTurn = fAutoAimMaxDegrees3rdPerson.Float();
+                  fmaxDegreeDelta = fAutoAimMaxDegrees3rdPerson.Float();
               else
-                  fMaxTurn = fAutoAimMaxDegrees.Float();
+                  fmaxDegreeDelta = fAutoAimMaxDegrees.Float();
           }
-          fMaxTurn *= DEG_1_PlayerCharacter_Combat;
+          fmaxDegreeDelta *= DEG_1_PlayerCharacter_Combat;
 
-          if (fHeadingDelta > fMaxTurn) fHeadingDelta = fMaxTurn;
-          else if (fHeadingDelta < -fMaxTurn) fHeadingDelta = -fMaxTurn;
-          if (fLookingDelta > fMaxTurn) fLookingDelta = fMaxTurn;
-          else if (fLookingDelta < -fMaxTurn) fLookingDelta = -fMaxTurn;
+          if (fHeadingDelta > fmaxDegreeDelta) fHeadingDelta = fmaxDegreeDelta;
+          else if (fHeadingDelta < -fmaxDegreeDelta) fHeadingDelta = -fmaxDegreeDelta;
+          if (fLookingDelta > fmaxDegreeDelta) fLookingDelta = fmaxDegreeDelta;
+          else if (fLookingDelta < -fmaxDegreeDelta) fLookingDelta = -fmaxDegreeDelta;
 
           if (!bSpell && fLookingDelta > 0.0f && GetCurrentAmmo())
               fLookingDelta = 0.0f;

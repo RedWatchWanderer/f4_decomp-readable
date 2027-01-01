@@ -140,8 +140,8 @@ void ActorPackage::ActorPackage_Clear(void* arActor)
     Context cleanUpContext;
     cleanUpContext.rActor = arActor;
     cleanUpContext.rActorPackage = this;
-    void* item = pData ? pData->GetProcedureExecState() : 0;
-    ActorPackage_ClearPackage(this, item, &cleanUpContext);
+    void* pexecState = pData ? pData->GetProcedureExecState() : 0;
+    ActorPackage_ClearPackage(this, pexecState, &cleanUpContext);
     if (pData)
         pData->ClearProcedureExecState();
     BSSpinLock_Lock(&PackageLock, 0);
@@ -361,8 +361,8 @@ void ClearPayload(){BSSpinLock_Lock(&PackageLock,0);ActorPackageData* p=pData;if
 };
 inline bool HasId(unsigned id){return id!=0;}
 void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
- ActorPackage_NullOut();unsigned ipackageID=0;bool error=apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&ipackageID);
- if(HasId(ipackageID)||error){bool unresolved=false;
+ ActorPackage_NullOut();unsigned ipackageID=0;bool bforcedToZero=apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&ipackageID);
+ if(HasId(ipackageID)||bforcedToZero){bool unresolved=false;
  if(BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_IsFormIDCreated(ipackageID)){
  signed char kind=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
  if(kind!=-1){pPackage=TESPackage_CreatePackage(kind);pSaveLoadGame->BGSSaveLoadGame_AddChangedFormID(ipackageID,pPackage->id);pPackage->Load(apLoadGameBuffer);_InterlockedIncrement(&pPackage->refs);}
@@ -373,7 +373,7 @@ void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
  else{ActorPackageData* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,pPackage);p->Load(&loadBuffer);}ActorPackage_SetPackageData(0);}}
  else {BSSpinLock_Lock(&PackageLock,0);ActorPackageData* p=pData;if(p){pData=0;delete p;}PackageLock.Unlock();}
  apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iCurrentProcedureIndex,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fPackageStartTime,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iModifiedPackageFlag,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iModifiedInterruptFlag,2,2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ucActorPackageFlags,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ucPreferredSpeed,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);
- if(unresolved)ucActorPackageFlags|=1;if(error)ActorPackage_NullOut();
+ if(unresolved)ucActorPackageFlags|=1;if(bforcedToZero)ActorPackage_NullOut();
  }
 }
 }   // namespace ns_ActorPackage_LoadGame
@@ -692,10 +692,10 @@ void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* apOldExecS
         if (pPlayer_2 && pPackage == pPlayer_2->pCurrentPackage)
             pPlayer_2->pCurrentPackage = 0;
         if (pPackage->DecRefCount() == 0 && pPackage->GetIsCreated()) {
-            TESPackage* p = pPackage;
+            TESPackage* pdelPack = pPackage;
             pPackage = 0;
-            if (p)
-                delete p;
+            if (pdelPack)
+                delete pdelPack;
         }
     }
     pPackage = 0;
@@ -718,11 +718,11 @@ extern "C" void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(self);
     BSSpinLock_Lock(lock, 0);
-    void* old = self->pData;
-    if (apNewData != old) {
+    void* pdelete = self->pData;
+    if (apNewData != pdelete) {
         self->pData = apNewData;
-        if (old != nullptr) {
-            delete reinterpret_cast<ActorPackageData*>(old);
+        if (pdelete != nullptr) {
+            delete reinterpret_cast<ActorPackageData*>(pdelete);
         }
     }
     long count = self->PackageLock_uiLockCount;

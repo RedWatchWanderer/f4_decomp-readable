@@ -239,10 +239,10 @@ extern "C" void BGSEntryPointFunction_MultiplyValueFunction(TESObjectREFR* apPer
             return;
         }
     }
-    float* rax2 = *reinterpret_cast<float**>(r9);
+    float* pvalue = *reinterpret_cast<float**>(r9);
     float xmm0 = rbx->unk18;
-    xmm0 = xmm0 * *rax2;
-    *rax2 = xmm0;
+    xmm0 = xmm0 * *pvalue;
+    *pvalue = xmm0;
     SendPerkEntryRun(rbx, 0, apPerkOwner);
 }
 }   // namespace ns_BGSEntryPointFunction_MultiplyValueFunction
@@ -282,9 +282,9 @@ void BGSEntryPointFunction_AddRangeToValueFunction(TESObjectREFR* apPerkOwner, i
             return;
     }
 
-    float* target = apFunctionArgument[0];
-    float sum = BSRandom_Float(apData->unk18, apData->unk1c) + *target;
-    *target = sum;
+    float* pvalue = apFunctionArgument[0];
+    float sum = BSRandom_Float(apData->unk18, apData->unk1c) + *pvalue;
+    *pvalue = sum;
     SendPerkEntryRun(apData, 0, apPerkOwner);
 }
 }   // namespace ns_BGSEntryPointFunction_AddRangeToValueFunction
@@ -346,15 +346,15 @@ void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner
     Holder* h = (Holder*)apData;
     if (h && h->GetType() != 8)
         return;
-    float* pValue = (float*)apFunctionArgument[0];
+    float* pvalue = (float*)apFunctionArgument[0];
     TESObjectREFR* actor = 0;
     if (apPerkOwner && apPerkOwner->cFormType == 0x41)
         actor = apPerkOwner;
-    float mult = h->fMult;
-    ActorValueInfo* av = h->pActorValue;
-    if (actor && av)
+    float fmult = h->fMult;
+    ActorValueInfo* pinfo = h->pActorValue;
+    if (actor && pinfo)
     {
-        *pValue += actor->actorValueOwner.GetValue(av) * mult;
+        *pvalue += actor->actorValueOwner.GetValue(pinfo) * fmult;
         h->Run(0, (TargetObj*)apPerkOwner);
     }
 }
@@ -441,12 +441,12 @@ void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32
     if (source != nullptr && source->cFormType == 0x41)
         matched = source;
 
-    const float scale = context->scale20;
-    void* guard = context->guard18;
+    const float fmult = context->scale20;
+    void* pinfo = context->guard18;
 
-    if (matched != nullptr && guard != nullptr)
+    if (matched != nullptr && pinfo != nullptr)
     {
-        const float value = matched->scalePart.slot1(guard) * scale;
+        const float value = matched->scalePart.slot1(pinfo) * fmult;
         *static_cast<float*>(first) = value;
         SendPerkEntryRun(context, nullptr, source);
     }
@@ -538,16 +538,16 @@ void BGSEntryPointFunction::MultiplyActorValueMultFunction(TESObjectREFR* apPerk
     if (pEntry && pEntry->GetType() != 8)
         return;
 
-    float* pfValue = static_cast<float*>(apFunctionArgument[0]);
+    float* pvalue = static_cast<float*>(apFunctionArgument[0]);
     TESObjectREFR* pActor = 0;
     if (apPerkOwner && apPerkOwner->cFormType == ACHR_ID)
         pActor = apPerkOwner;
 
-    float fMultiplier = pEntry->fMultiplier;
-    ActorValueInfo* pInfo = pEntry->pActorValueInfo;
-    if (pActor && pInfo)
+    float fmult = pEntry->fMultiplier;
+    ActorValueInfo* pinfo = pEntry->pActorValueInfo;
+    if (pActor && pinfo)
     {
-        *pfValue = pActor->GetValue(pInfo) * fMultiplier * *pfValue;
+        *pvalue = pActor->GetValue(pinfo) * fmult * *pvalue;
         SendPerkEntryRun(pEntry, 0, apPerkOwner);
     }
 }
@@ -612,12 +612,12 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
     TESObjectREFR* actor = 0;
     if (apPerkOwner && apPerkOwner->cFormType == 0x41)
         actor = apPerkOwner;
-    float mult = holder->fMult;
-    const ActorValueInfo* av = holder->pActorValue;
-    if (actor && av)
+    float fmult = holder->fMult;
+    const ActorValueInfo* pinfo = holder->pActorValue;
+    if (actor && pinfo)
     {
-        float value = actor->avOwner.GetValue(av);
-        *pValue = (value * mult + 1.0f) * *pValue;
+        float value = actor->avOwner.GetValue(pinfo);
+        *pValue = (value * fmult + 1.0f) * *pValue;
         holder->Run(0, (TargetObj*)apPerkOwner);
     }
 }
@@ -656,10 +656,10 @@ extern "C" void BGSEntryPointFunction_AbsoluteValueFunction(TESObjectREFR* apPer
             return;
         }
     }
-    float* f = static_cast<float*>(apFunctionArgument[0]);
-    __m128 v = _mm_load_ss(f);
+    float* pvalue = static_cast<float*>(apFunctionArgument[0]);
+    __m128 v = _mm_load_ss(pvalue);
     v = _mm_and_ps(v, xmm_7fffffff7fffffff7fffffff7fffffff);
-    _mm_store_ss(f, v);
+    _mm_store_ss(pvalue, v);
 }
 }   // namespace ns_BGSEntryPointFunction_AbsoluteValueFunction
 
@@ -772,7 +772,7 @@ void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner
         return;
     BSTArray<BGSEntryPointFunctionDataActivateChoice*, BSTSmallArrayHeapAllocator<32> >* pArray = (BSTArray<BGSEntryPointFunctionDataActivateChoice*, BSTSmallArrayHeapAllocator<32> >*)apFunctionArgument[0];
     TESObjectREFR* pTarget = (TESObjectREFR*)apFunctionArgument[1];
-    float* pResult = (float*)apFunctionArgument[2];
+    float* pfreplaceDefault = (float*)apFunctionArgument[2];
     BGSEntryPointFunctionDataActivateChoice* pfunctionData = pData;
     if (!pArray || !pData)
         return;
@@ -784,8 +784,8 @@ void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner
         pArray->Add(pfunctionData);
     }
     bool bSetResult = (pData->usFlags & 2) != 0;
-    if (bSetResult && pResult)
-        *pResult = 1.0f;
+    if (bSetResult && pfreplaceDefault)
+        *pfreplaceDefault = 1.0f;
 }
 }   // namespace ns_BGSEntryPointFunction_AddActivateChoiceFunction
 
@@ -868,8 +868,8 @@ void BGSEntryPointFunction_SetTextFunction(void* handler, int32_t kind, uint8_t 
             }
         }
         if (!source || source->GetKind() == 7) {
-            MessageTarget* target = args[0];
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(target, GetTextAfterLocalizationId(Name(source)), 0);
+            MessageTarget* pstring = args[0];
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(pstring, GetTextAfterLocalizationId(Name(source)), 0);
         }
     }
 }
@@ -1374,9 +1374,9 @@ uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* so
     uint8_t result = retVal;
     if (retVal)
     {
-        uint32_t value = 0;
-        TESFile_GetChunkData_uint(source, &value, 4);
-        object->unknown018 = value;
+        uint32_t ileveledListID = 0;
+        TESFile_GetChunkData_uint(source, &ileveledListID, 4);
+        object->unknown018 = ileveledListID;
     }
     return result;
 }
@@ -1427,9 +1427,9 @@ uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* sour
     uint8_t result = retVal;
     if (retVal)
     {
-        uint32_t value = 0;
-        TESFile_GetChunkData_uint(source, &value, 4);
-        object->unknown018 = value;
+        uint32_t ispellID = 0;
+        TESFile_GetChunkData_uint(source, &ispellID, 4);
+        object->unknown018 = ispellID;
     }
     return result;
 }
@@ -1504,14 +1504,14 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBoo
 {
     if (reference)
     {
-        Actor* actor = reference->cFormType == 0x41 ? reference : NULL;
-        if (actor && apPerkEntry)
+        Actor* pactor = reference->cFormType == 0x41 ? reference : NULL;
+        if (pactor && apPerkEntry)
         {
             Arguments visitor;
-            visitor.pOwner = actor;
+            visitor.pOwner = pactor;
             visitor.eEntryPoint = apPerkEntry->value;
             LocalNiPointer found;
-            if (actor->lookup.Find(&found))
+            if (pactor->lookup.Find(&found))
             {
                 BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(found.object, &visitor);
             }
@@ -1842,10 +1842,10 @@ extern "C" void TESObjectREFR_Events_SendPerkEntryRun(uint32_t id, uint16_t inde
 
 void BGSEntryPointFunctionData::Run(TESObjectREFR* apTarget, TESObjectREFR* apPerkOwner)
 {
-    uint16_t idx = ID;
-    BGSPerk* o = pParent;
-    if (idx != 0xffff && o) {
-        TESObjectREFR_Events_SendPerkEntryRun(o->iFormID, idx, apTarget, apPerkOwner);
+    uint16_t perkEntryID = ID;
+    BGSPerk* pparentPerk = pParent;
+    if (perkEntryID != 0xffff && pparentPerk) {
+        TESObjectREFR_Events_SendPerkEntryRun(pparentPerk->iFormID, perkEntryID, apTarget, apPerkOwner);
     }
 }
 }   // namespace ns_SendPerkEntryRun
@@ -2518,13 +2518,13 @@ uint32_t BSTArray_Add_BGSEntryPointFunctionDataActivateChoice(SmallPointerArray*
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSEntryPointFunctionDataActivateChoice
 

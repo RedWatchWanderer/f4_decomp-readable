@@ -145,8 +145,8 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
   char *ifptr = m_Infix;
   *input++ = ')';
   *input = 0;
-  char *output = m_Postfix;
-  *output = 0;
+  char *pfptr = m_Postfix;
+  *pfptr = 0;
   bool bPrevWasValue = false;
 
   unsigned count;
@@ -173,11 +173,11 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
           }
           EXPRESSION_OPERATORS eOperator = m_charStack.pop();
           while (eOperator != OpenGroup) {
-            *output++ = ' ';
+            *pfptr++ = ' ';
             const char *op = scriptOperators[eOperator].spelling;
-            size_t size = strlen(op);
-            memcpy(output, op, size);
-            output += size;
+            size_t iLen = strlen(op);
+            memcpy(pfptr, op, iLen);
+            pfptr += iLen;
             eOperator = m_charStack.pop();
           }
           break;
@@ -196,11 +196,11 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
                 m_charStack.push(eOperator);
                 break;
               }
-              *output++ = ' ';
+              *pfptr++ = ' ';
               const char *op = scriptOperators[eOperator].spelling;
-              size_t size = strlen(op);
-              memcpy(output, op, size);
-              output += size;
+              size_t iLen = strlen(op);
+              memcpy(pfptr, op, iLen);
+              pfptr += iLen;
             }
           }
           if (m_charStack.full()) {
@@ -211,9 +211,9 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
           break;
         }
       } else {
-        *output++ = ' ';
-        memcpy(output, token, count);
-        output += count;
+        *pfptr++ = ' ';
+        memcpy(pfptr, token, count);
+        pfptr += count;
       }
     } else {
       current = eNewOperator;
@@ -223,12 +223,12 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
     else if (current >= LogicalAnd && current <= Negate)
       bPrevWasValue = false;
   } while (count);
-  *output = 0;
+  *pfptr = 0;
   if (!m_charStack.empty()) {
     m_ExpressionError = ERROR_EXPRESSION_SYNTAX;
     return 0;
   }
-  auiSize = static_cast<unsigned>(output - m_Postfix);
+  auiSize = static_cast<unsigned>(pfptr - m_Postfix);
   return m_Postfix;
 }
 }   // namespace ns_CExpression_InfixToPostfix
@@ -297,36 +297,36 @@ private:
 // src: PC_PDB_2019 0x1404c4d40
 unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSION_OPERATORS& aeOperator, bool abEndian, char** apScriptData)
 {
-    char* pInput = *appInput;
-    char* pToken = apToken;
+    char* tmp = *appInput;
+    char* tok = apToken;
     bool bOperatorAllowed = true;
     aeOperator = EO_OPERAND;
 
-    while (*pInput && *pInput < '!')
+    while (*tmp && *tmp < '!')
     {
-        ++pInput;
+        ++tmp;
         if (abEndian && apScriptData)
             ++*apScriptData;
     }
 
-    while (*pInput)
+    while (*tmp)
     {
-        char ch = *pInput;
-        unsigned short stmp1Endian = *reinterpret_cast<const unsigned short*>(pInput + 1);
+        char ch = *tmp;
+        unsigned short stmp1Endian = *reinterpret_cast<const unsigned short*>(tmp + 1);
         if (ch == 'X' && ((stmp1Endian >= 0x1000 && stmp1Endian <= 0x1331) || (stmp1Endian >= 0x100 && stmp1Endian <= 0x308)))
         {
-            short sLength = *reinterpret_cast<const short*>(pInput + 3) + 5;
-            memcpy(pToken, pInput, sLength);
-            pToken += sLength;
-            pInput += sLength;
+            short sSize = *reinterpret_cast<const short*>(tmp + 3) + 5;
+            memcpy(tok, tmp, sSize);
+            tok += sSize;
+            tmp += sSize;
             break;
         }
         else if (ch == 'G' || ch == 'Z' || ch == 'f' || ch == 'l' || ch == 'r' || ch == 's')
         {
             for (int i = 0; i < 3; ++i)
-                pToken[i] = pInput[i];
-            pToken += 3;
-            pInput += 3;
+                tok[i] = tmp[i];
+            tok += 3;
+            tmp += 3;
             if (ch != 'r')
                 break;
             bOperatorAllowed = false;
@@ -334,29 +334,29 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
         else if (ch == 'n')
         {
             // Q14: this 5-byte copy is written out; the indexed loop used for the other copies gives other byte registers here.
-            *pToken++ = *pInput++;
-            *pToken++ = *pInput++;
-            *pToken++ = *pInput++;
-            *pToken++ = *pInput++;
-            *pToken++ = *pInput++;
+            *tok++ = *tmp++;
+            *tok++ = *tmp++;
+            *tok++ = *tmp++;
+            *tok++ = *tmp++;
+            *tok++ = *tmp++;
             break;
         }
         else if (ch == 'z')
         {
             for (int i = 0; i < 9; ++i)
-                pToken[i] = pInput[i];
-            pToken += 9;
-            pInput += 9;
+                tok[i] = tmp[i];
+            tok += 9;
+            tmp += 9;
             break;
         }
         else if (ch == '"')
         {
-            ++pInput;
-            *pToken++ = '"';
-            while (*pInput && *pInput != '"')
-                *pToken++ = *pInput++;
-            if (*pInput == '"')
-                *pToken++ = *pInput++;
+            ++tmp;
+            *tok++ = '"';
+            while (*tmp && *tmp != '"')
+                *tok++ = *tmp++;
+            if (*tmp == '"')
+                *tok++ = *tmp++;
             break;
         }
         else if (ch == ' ' || ch == '\t')
@@ -367,33 +367,33 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
         {
             bool bPartial = false;
             bool bMatch = true;
-            unsigned int uiOperator = 0;
-            for (; uiOperator < EO_COUNT; ++uiOperator)
+            unsigned int n = 0;
+            for (; n < EO_COUNT; ++n)
             {
-                const char* pSpelling = scriptOperators[uiOperator].pSpelling;
+                const char* pop = scriptOperators[n].pSpelling;
                 bMatch = true;
-                for (unsigned int j = 0; *pSpelling; ++j)
+                for (unsigned int j = 0; *pop; ++j)
                 {
-                    if (*pSpelling != pInput[j])
+                    if (*pop != tmp[j])
                     {
                         bMatch = false;
                         break;
                     }
-                    ++pSpelling;
+                    ++pop;
                     bPartial = true;
                 }
                 if (bMatch)
                     break;
             }
-            aeOperator = (EXPRESSION_OPERATORS)uiOperator;
+            aeOperator = (EXPRESSION_OPERATORS)n;
             if (bMatch)
             {
                 if (bOperatorAllowed)
                 {
-                    for (const char* pSpelling = scriptOperators[aeOperator].pSpelling; *pSpelling; ++pSpelling)
+                    for (const char* pop = scriptOperators[aeOperator].pSpelling; *pop; ++pop)
                     {
-                        *pToken++ = *pSpelling;
-                        ++pInput;
+                        *tok++ = *pop;
+                        ++tmp;
                     }
                 }
                 else
@@ -404,15 +404,15 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
             }
             if (bPartial)
                 m_ExpressionError = EE_BAD_OPERATOR;
-            *pToken++ = ch;
+            *tok++ = ch;
             bOperatorAllowed = false;
-            ++pInput;
+            ++tmp;
         }
     }
 
-    *pToken = '\0';
-    *appInput = pInput;
-    return (unsigned int)(pToken - apToken);
+    *tok = '\0';
+    *appInput = tmp;
+    return (unsigned int)(tok - apToken);
 }
 }   // namespace ns_CExpression_GetNextToken
 

@@ -637,29 +637,29 @@ extern DerivedRegionCache TESRegionList_pCachedData[];
 // src: PC_PDB_2019 0x140292930
 TESRegionData* TESRegionList::GetDerivedData(REGION_DATA_ID aeFind, TESRegionPoint* apPoint,
                                              const TESWorldSpace* apWorldSpace) {
-    TESRegionData* highest = 0;
-    TESRegionData* result = 0;
+    TESRegionData* phighestOverride = 0;
+    TESRegionData* pderived = 0;
     unsigned short priority = 0;
-    bool overriding = false;
+    bool bfoundOverride = false;
     ListIterator<TESRegion*> current = {this};
     TESRegionList* regions = new TESRegionList(false);
     for (; current && *current; ++current) {
-        TESRegion* region = *current;
-        if (region->TestFlag(5) || (apWorldSpace && apWorldSpace != region->pWorldSpace))
+        TESRegion* pregion = *current;
+        if (pregion->TestFlag(5) || (apWorldSpace && apWorldSpace != pregion->pWorldSpace))
             continue;
-        TESRegionData* data = region->pDataList->Find(aeFind);
+        TESRegionData* data = pregion->pDataList->Find(aeFind);
         if (!data || data->bIgnore)
             continue;
         if (apPoint) {
-            ListIterator<TESRegionPointList*> area = {region->pPointLists};
+            ListIterator<TESRegionPointList*> area = {pregion->pPointLists};
             for (; area && *area; ++area) {
                 if ((*area)->IsInsideRegion(apPoint)) {
-                    regions->Add(region);
+                    regions->Add(pregion);
                     break;
                 }
             }
         } else {
-            regions->Add(region);
+            regions->Add(pregion);
         }
     }
 
@@ -667,17 +667,17 @@ TESRegionData* TESRegionList::GetDerivedData(REGION_DATA_ID aeFind, TESRegionPoi
         SameRegions(TESRegionList_pCachedData[aeFind].regions, regions)) {
         ClearRegionNodes(*regions);
         delete regions;
-        result = TESRegionList_pCachedData[aeFind].data;
+        pderived = TESRegionList_pCachedData[aeFind].data;
     } else {
-        TESRegionData* oldData = TESRegionList_pCachedData[aeFind].data;
-        if (oldData) {
+        TESRegionData* pdataDelete = TESRegionList_pCachedData[aeFind].data;
+        if (pdataDelete) {
             TESRegionList_pCachedData[aeFind].data = 0;
-            delete oldData;
+            delete pdataDelete;
         }
-        TESRegionList* oldRegions = TESRegionList_pCachedData[aeFind].regions;
-        if (oldRegions) {
+        TESRegionList* plistDelete = TESRegionList_pCachedData[aeFind].regions;
+        if (plistDelete) {
             TESRegionList_pCachedData[aeFind].regions = 0;
-            delete oldRegions;
+            delete plistDelete;
         }
 
         ListIterator<TESRegion*> it = {regions};
@@ -688,34 +688,34 @@ TESRegionData* TESRegionList::GetDerivedData(REGION_DATA_ID aeFind, TESRegionPoi
                 continue;
             }
             if (data->bOverride) {
-                overriding = true;
-                if (result) {
-                    delete result;
-                    result = 0;
+                bfoundOverride = true;
+                if (pderived) {
+                    delete pderived;
+                    pderived = 0;
                 }
                 if (data->cPriority > priority) {
-                    highest = data;
+                    phighestOverride = data;
                     priority = data->cPriority;
                 }
-            } else if (!overriding) {
-                if (result) {
+            } else if (!bfoundOverride) {
+                if (pderived) {
                     unsigned int count = 0;
                     for (RegionNode* item = regions; item; item = item->m_pkNext)
                         if (item->m_item)
                             ++count;
-                    result->BlendInto(data, count);
+                    pderived->BlendInto(data, count);
                 } else {
-                    result = data->Copy();
+                    pderived = data->Copy();
                 }
             }
             ++it;
         }
 
-        if (overriding)
-            result = highest->Copy();
-        if (result) {
+        if (bfoundOverride)
+            pderived = phighestOverride->Copy();
+        if (pderived) {
             delete TESRegionList_pCachedData[aeFind].data;
-            TESRegionList_pCachedData[aeFind].data = result;
+            TESRegionList_pCachedData[aeFind].data = pderived;
             if (TESRegionList_pCachedData[aeFind].regions) {
                 ClearRegionNodes<RegionNode>(*TESRegionList_pCachedData[aeFind].regions);
                 delete TESRegionList_pCachedData[aeFind].regions;
@@ -729,7 +729,7 @@ TESRegionData* TESRegionList::GetDerivedData(REGION_DATA_ID aeFind, TESRegionPoi
             delete regions;
         }
     }
-    return result;
+    return pderived;
 }
 }   // namespace ns_TESRegionList_GetDerivedData_TESRegionPoint
 

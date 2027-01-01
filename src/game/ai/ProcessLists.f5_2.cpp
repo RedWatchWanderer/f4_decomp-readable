@@ -223,7 +223,7 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
     fRemoveExcessDeadTimer -= afDeltaTime;
     if (fRemoveExcessDeadTimer > 0)
         return;
-    unsigned numDead = 0, numActors = 0;
+    unsigned numDead = 0, iactorCount = 0;
     ActorList deadActors;
 
     for (auto hactor : HighActorHandleArray) {
@@ -232,14 +232,14 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
         Actor *actor = spactor;
 
         if (actor && !HasFlag(actor->iFormFlags, 21)) {
-            ++numActors;
+            ++iactorCount;
             if (actor->nLifeState == 2) {
-                AIProcess *process = actor->pCurrentProcess;
-                if (process && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH && AIProcess_GetFadeState(process) == AIProcess::FADE_NORMAL &&
+                AIProcess *pprocess = actor->pCurrentProcess;
+                if (pprocess && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH && AIProcess_GetFadeState(pprocess) == AIProcess::FADE_NORMAL &&
                     !TESObjectREFR_GetQuestObject(actor) && !TESObjectREFR_HasQuestObject(actor) &&
                     !HasFlag(Actor_GetNPC(actor)->actorData_iActorBaseFlags, 5) &&
                     !ExtraDataList_HasExtra(actor->spExtraList.pPtr, EXTRA_ALIAS_INSTANCE_ARRAY) && !TESObjectREFR_GetEditorDead(actor) &&
-                    AIProcess_GetGreetingTimer(process) < 0 && !Actor_GetNPC(actor)->pTerminal && !HasChildren(actor)) {
+                    AIProcess_GetGreetingTimer(pprocess) < 0 && !Actor_GetNPC(actor)->pTerminal && !HasChildren(actor)) {
                     ++numDead;
                     deadActors.Append(actor);
                 }
@@ -247,7 +247,7 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
         }
     }
     bool aggressive = Main_iSceneIsComplex != 0;
-    if (numActors < 25)
+    if (iactorCount < 25)
         aggressive = false;
     fRemoveExcessDeadTimer = aggressive ? fRemoveExcessDeadComplexTime_uValue_str : fRemoveExcessDeadTime_uValue_str;
     unsigned maxDead = aggressive ? iRemoveExcessDeadComplexCount_uValue_str : iRemoveExcessDeadCount_uValue_str;
@@ -255,7 +255,7 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
     if (aggressive)
         maxActors = iRemoveExcessDeadComplexTotalActorCount_uValue_str;
     // Both exits clear the chain before destroying the head.
-    if (numDead < maxDead || numActors < maxActors) {
+    if (numDead < maxDead || iactorCount < maxActors) {
         deadActors.Clear();
         BSSimpleList_Actor_dtor(&deadActors);
         return;
@@ -668,11 +668,11 @@ int ProcessLists::DistanceListCompareFn(const BSPointerHandle<Actor>& ahCompare1
     if (spact1 && spact2)
     {
         float fDist1 = spact1->GetDistanceSqFromReference(pPlayer_2, false, false, true);
-        float fDist2 = spact2->GetDistanceSqFromReference(pPlayer_2, false, false, true);
-        if (fDist1 < fDist2)
+        float fdist2 = spact2->GetDistanceSqFromReference(pPlayer_2, false, false, true);
+        if (fDist1 < fdist2)
             iResult = -1;
         else
-            iResult = fDist1 > fDist2;
+            iResult = fDist1 > fdist2;
     }
     return iResult;
 }
@@ -865,7 +865,7 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
   if (eAction == kNoAction)
     return;
   int subtype = 0;
-  Actor *speaker = 0;
+  Actor *ptalk = 0;
   ActorHandle combat;
   combat.iBits = pPlayer_2->hCurrentCombatTarget.iBits;
   NiPointer<Actor> spcombatTarget;
@@ -874,15 +874,15 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
   if (eAction == PLAYER_ACTION_IRON_SIGHTS) {
     subtype = 109;
     if (sppickref.m_pObject) {
-      speaker =
+      ptalk =
           sppickref.m_pObject->cFormType == ACHR_ID ? static_cast<Actor *>(sppickref.m_pObject) : 0;
-      if (!speaker || SitSleep(speaker) == 7 || !GetFlag(speaker, 13) ||
-          (Methods(speaker).IsTalking(speaker) && AIProcess_GetGreetingFlag(speaker->pCurrentProcess) &&
-           Actor_RequestDetectionLevel(speaker, pPlayer_2, DETECTION_PRIORITY_NORMAL) <= 0) ||
-          Actor_ShouldSkipFallOutBehavior(speaker, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) ||
-          TESObjectREFR_GetDistanceSqFromReference(speaker, pPlayer_2, false, false, true) > 160000.0f ||
-          Methods(speaker).IsDead(speaker, false) || Methods(speaker).IsInCombat(speaker))
-        speaker = 0;
+      if (!ptalk || SitSleep(ptalk) == 7 || !GetFlag(ptalk, 13) ||
+          (Methods(ptalk).IsTalking(ptalk) && AIProcess_GetGreetingFlag(ptalk->pCurrentProcess) &&
+           Actor_RequestDetectionLevel(ptalk, pPlayer_2, DETECTION_PRIORITY_NORMAL) <= 0) ||
+          Actor_ShouldSkipFallOutBehavior(ptalk, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) ||
+          TESObjectREFR_GetDistanceSqFromReference(ptalk, pPlayer_2, false, false, true) > 160000.0f ||
+          Methods(ptalk).IsDead(ptalk, false) || Methods(ptalk).IsInCombat(ptalk))
+        ptalk = 0;
     }
   } else if (!apObject || sppickref.m_pObject == apObject || eAction == PLAYER_ACTION_KNOCKING_OVER_OBJECTS) {
     ActorHandle closeToPlayerA[10];
@@ -894,15 +894,15 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
       if (!actor)
         continue;
       float distanceSquared = TESObjectREFR_GetDistanceSqFromReference(actor, pPlayer_2, false, false, true);
-      if (fPlayerActionCommentTimer <= 0 && !speaker) {
+      if (fPlayerActionCommentTimer <= 0 && !ptalk) {
         if (eAction == PLAYER_ACTION_Z_KEY_OBJECT || eAction == PLAYER_ACTION_KNOCKING_OVER_OBJECTS) {
           if (apObject && TESObjectREFR_IsAnOwner(apObject, actor, true, false) &&
               fPlayerKnockObjectCommentTimer <= 0) {
             fPlayerKnockObjectCommentTimer = fCommentOnPlayerKnockingThings_uValue_str;
-            speaker = actor;
+            ptalk = actor;
           }
         } else
-          speaker = actor;
+          ptalk = actor;
         switch (eAction) {
         case PLAYER_ACTION_SWING_MELEE_WEAPON: subtype = 89; break;
         case PLAYER_ACTION_SHOOT_BOW: subtype = 90; break;
@@ -924,11 +924,11 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
           if (distanceSquared < fTriggerAvoidPlayerDistance_uValue_str * fTriggerAvoidPlayerDistance_uValue_str &&
               Actor_RequestLOS(actor, pPlayer_2, DETECTION_PRIORITY_NORMAL) && !Actor_IsRunningRunOnce(actor) &&
               (!Actor_GetMoving(actor) || Actor_InitiateAvoidPackage(actor, pPlayer_2, 1.f))) {
-            AIProcess *process = actor->pCurrentProcess;
-            AIProcess_SetPlayerActionReactionType(process, eAction);
-            AIProcess_SetPickNewIdle(process, true);
-            AIProcess_SetupSpecialIdle(process, *actor, DO_ACTION_IDLE, 0, true, 0);
-            AIProcess_SetPlayerActionReactionType(process, kNoAction);
+            AIProcess *pprocess = actor->pCurrentProcess;
+            AIProcess_SetPlayerActionReactionType(pprocess, eAction);
+            AIProcess_SetPickNewIdle(pprocess, true);
+            AIProcess_SetupSpecialIdle(pprocess, *actor, DO_ACTION_IDLE, 0, true, 0);
+            AIProcess_SetPlayerActionReactionType(pprocess, kNoAction);
           }
           break;
         }
@@ -937,10 +937,10 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
   }
   if (fPlayerActionCommentTimer <= 0 && eAction == PLAYER_ACTION_SWING_MELEE_WEAPON)
     PlayerCharacter_RemovePlayerAction(pPlayer_2, eAction, 0);
-  if (speaker) {
-    TESTopicInfo *pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, subtype, speaker, pPlayer_2, 0, 0, 0);
+  if (ptalk) {
+    TESTopicInfo *pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, subtype, ptalk, pPlayer_2, 0, 0, 0);
     if (pinfo)
-      Actor_StartGreetingPlayer(speaker, pinfo, false);
+      Actor_StartGreetingPlayer(ptalk, pinfo, false);
     fPlayerActionCommentTimer = fCommentOnPlayerActionsTimer_uValue_str;
   }
 }

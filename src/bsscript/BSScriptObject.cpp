@@ -968,7 +968,7 @@ struct Walker {
 
 int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRefs, uint32_t auiRecursionLeft)
 {
-    int total = 0;
+    int uirefsToRef = 0;
     if ((self->enabled & 1) && auiRecursionLeft != 0) {
         if (self == auiRef || self->tag == BSScript_Object_pHandlePolicy->EmptyHandle()) {
             int n = BSScript_ObjectTypeInfo_GetVariableCount(self->source);
@@ -976,13 +976,13 @@ int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRe
                 uint64_t remaining = (uint32_t)n;
                 WorkItem* item = self->items;
                 do {
-                    total += BSScript_Variable_CountRefsToRef(item, auiRef, arCountedRefs, auiRecursionLeft - 1);
+                    uirefsToRef += BSScript_Variable_CountRefsToRef(item, auiRef, arCountedRefs, auiRecursionLeft - 1);
                     ++item;
                 } while (--remaining != 0);
             }
         }
     }
-    return total;
+    return uirefsToRef;
 }
 
 // @f4 0x1426ed720  bsscript/BSScriptObject.cpp:723

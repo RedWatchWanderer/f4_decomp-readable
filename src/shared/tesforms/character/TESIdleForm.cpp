@@ -102,7 +102,7 @@ void TESIdleForm_dtor(uint8_t* self)
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint32_t v2;
+    uint32_t i;
     uint32_t v3;
     uint64_t v4;
     uint64_t t0;
@@ -150,18 +150,18 @@ void TESIdleForm_dtor(uint8_t* self)
     if ((t6 != (uint64_t)0)) {
         t7 = *(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x14);
         if ((t7 != 0)) {
-            v2 = 0;
+            i = 0;
             do {
                 t8 = *(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles;
                 if ((t8 != (uint64_t)0)) {
-                    formAt = NiFormArray_GetFormAt((uint8_t*)t8, v2);
+                    formAt = NiFormArray_GetFormAt((uint8_t*)t8, i);
                     if (((uint64_t)formAt != (uint64_t)0)) {
                         *(uint64_t*)(formAt + 0x38) = (uint64_t)0;
                         ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)((uint64_t*)(formAt))[0]))(formAt, 1);
                     }
                 }
-                v2 = (v2 + 1);
-            } while ((v2 < t7));
+                i = (i + 1);
+            } while ((i < t7));
             v3 = t7;
         } else {
             v3 = 0;
@@ -935,7 +935,7 @@ void TESIdleForm::FixNextIdles(NiFormArray* apArray)
 		unsigned int izerocount = 0;
 		unsigned int iindex = 0xffffffff;
 		unsigned int inextindex = 0xffffffff;
-		TESIdleForm* next = 0;
+		TESIdleForm* pnextidle = 0;
 		unsigned int isize = array->m_uiSize;
 
 		for (unsigned int i = 0; i < isize; ++i) {
@@ -946,8 +946,8 @@ void TESIdleForm::FixNextIdles(NiFormArray* apArray)
 				if (pidle == self) {
 					iindex = i;
 				} else if (pidle->pPrevIdle == self) {
-					if (!next) {
-						next = pidle;
+					if (!pnextidle) {
+						pnextidle = pidle;
 						inextindex = i;
 					} else {
 						self->GetFormDetailedString(tempstring, 0x200);
@@ -973,9 +973,9 @@ void TESIdleForm::FixNextIdles(NiFormArray* apArray)
 			++izerocount;
 		}
 		iindex -= izerocount;
-		array->InsertFormAt(iindex + 1, next);
+		array->InsertFormAt(iindex + 1, pnextidle);
 		array->Compact();
-		self = next;
+		self = pnextidle;
 	}
 }
 }   // namespace ns_TESIdleForm_FixNextIdles
@@ -1033,21 +1033,21 @@ bool TESIdleForm::CheckParents(NiFormArray* apParentArray)
         bretval = false;
     }
 
-    unsigned int index = apParentArray->GetIndexForForm(this);
-    if (index == -1) {
+    unsigned int iindex = apParentArray->GetIndexForForm(this);
+    if (iindex == -1) {
         DebugName(this, tempstring, 0x200);
         bretval = false;
     }
 
     if (pPrevIdle) {
-        if (index != 0) {
+        if (iindex != 0) {
             TESForm** forms = (TESForm**)apParentArray->m_pBase;
-            if (forms[index - 1] == pPrevIdle)
+            if (forms[iindex - 1] == pPrevIdle)
                 goto afterPrev;
         }
         DebugName(this, tempstring, 0x200);
         TESForm** forms = (TESForm**)apParentArray->m_pBase;
-        pPrevIdle = (TESIdleForm*)forms[index - 1];
+        pPrevIdle = (TESIdleForm*)forms[iindex - 1];
         bretval = false;
     }
 afterPrev:
@@ -1231,7 +1231,7 @@ struct Cls_30 {
 
 extern "C" void* TESIdleForm_GetChildIdleToPlay(TESIdleForm* self, void* arParamData, void* apReplayDelayA)
 {
-    void* result = nullptr;
+    void* pgoodChild = nullptr;
     void* p = self->pChildIdles;
     if (p != nullptr) {
         uint32_t count = static_cast<Cls_30*>(p)->count;
@@ -1242,8 +1242,8 @@ extern "C" void* TESIdleForm_GetChildIdleToPlay(TESIdleForm* self, void* arParam
                 if (q != nullptr) {
                     void* r = NiFormArray_GetFormAt(q, i);
                     if (r != nullptr) {
-                        result = TESIdleForm_GetIdleToPlay(r, arParamData, apReplayDelayA);
-                        if (result != nullptr) {
+                        pgoodChild = TESIdleForm_GetIdleToPlay(r, arParamData, apReplayDelayA);
+                        if (pgoodChild != nullptr) {
                             break;
                         }
                     }
@@ -1252,7 +1252,7 @@ extern "C" void* TESIdleForm_GetChildIdleToPlay(TESIdleForm* self, void* arParam
             } while (i < count);
         }
     }
-    return result;
+    return pgoodChild;
 }
 }   // namespace ns_TESIdleForm_GetChildIdleToPlay
 
@@ -1282,8 +1282,8 @@ bool TESIdleForm::CheckConditions(TESObjectREFR* apActionRef, TESObjectREFR* apT
     {
         if (abRecurseUp && pParentIdle)
         {
-            bool bResult = pParentIdle->CheckConditions(apActionRef, apTargetRef, abRecurseUp);
-            return bResult;
+            bool bretval = pParentIdle->CheckConditions(apActionRef, apTargetRef, abRecurseUp);
+            return bretval;
         }
 
         return true;
@@ -1659,22 +1659,22 @@ __forceinline void A9820Remove(NiFormArray* table, uint32_t index)
 void TESIdleForm_DetachFromParent(A9820Object* object)
 {
     if (object->data_cFlags & 1) {
-        NiFormArray* table = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, object);
-        const uint32_t iindex = NiFormArray_GetIndexForForm(table, object);
+        NiFormArray* ploosearray = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, object);
+        const uint32_t iindex = NiFormArray_GetIndexForForm(ploosearray, object);
         if (iindex != 0xFFFFFFFF) {
-            A9820Remove(table, iindex);
+            A9820Remove(ploosearray, iindex);
         }
         object->data_cFlags &= ~1;
         return;
     }
     TESIdleForm* holder = object->pParentIdle;
     if (holder) {
-        NiFormArray* table = holder->pChildIdles;
-        const uint32_t iindex = NiFormArray_GetIndexForForm(table, object);
+        NiFormArray* pparentarray = holder->pChildIdles;
+        const uint32_t iindex = NiFormArray_GetIndexForForm(pparentarray, object);
         if (iindex != 0xFFFFFFFF) {
-            A9820Remove(table, iindex);
+            A9820Remove(pparentarray, iindex);
             object->pParentIdle = NULL;
-            A9820Object* pnextidle = table->m_pBase[iindex];
+            A9820Object* pnextidle = pparentarray->m_pBase[iindex];
             if (pnextidle) {
                 pnextidle->pPrevIdle = object->pPrevIdle;
                 object->pPrevIdle = NULL;

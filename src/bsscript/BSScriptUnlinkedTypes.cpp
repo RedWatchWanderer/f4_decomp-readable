@@ -539,8 +539,8 @@ void BSScript::UnlinkedTypes::InstructionStream::LookupVariables(
     unsigned int maxMemberIndex = 0;
 
     for (; pargBlock; pargBlock = pargBlock->pNext) {
-        for (unsigned int index = 0; index < pargBlock->uiNumUsed; ++index) {
-            ByteCode::Argument& argument = pargBlock->pArgumentsA[index];
+        for (unsigned int uiarg = 0; uiarg < pargBlock->uiNumUsed; ++uiarg) {
+            ByteCode::Argument& argument = pargBlock->pArgumentsA[uiarg];
             if (argument.kType != ByteCode::Argument::kVariable)
                 continue;
 
@@ -1149,14 +1149,14 @@ void InstructionStream::AddArgument(const ByteCode::Argument& arArgument)
     ScopedMemoryContext scope(0x15);
     if (!pCurrent || pCurrent->uiCount == 32)
     {
-        ArgumentSeqElem* elem = (ArgumentSeqElem*)pScrapHeap->Allocate(sizeof(ArgumentSeqElem), 8);
-        elem->pNext = 0;
-        elem->pArguments = (ByteCode::Argument*)elem->storage;
-        elem->uiCount = 0;
-        elem->pPrev = pCurrent;
-        *ppTail = elem;
-        ppTail = &elem->pNext;
-        pCurrent = elem;
+        ArgumentSeqElem* pnewElem = (ArgumentSeqElem*)pScrapHeap->Allocate(sizeof(ArgumentSeqElem), 8);
+        pnewElem->pNext = 0;
+        pnewElem->pArguments = (ByteCode::Argument*)pnewElem->storage;
+        pnewElem->uiCount = 0;
+        pnewElem->pPrev = pCurrent;
+        *ppTail = pnewElem;
+        ppTail = &pnewElem->pNext;
+        pCurrent = pnewElem;
     }
     if (!pHead)
         pHead = pCurrent;
@@ -1263,44 +1263,44 @@ struct InstructionBuilder
 
 void InstructionBuilder::RevertAllArguments()
 {
-    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* block = rBuilder->pCurrent;
-    if (!block)
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pcurrElem = rBuilder->pCurrent;
+    if (!pcurrElem)
         return;
 
     rBuilder->uiNumArguments -= uiNumArguments;
-    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* exhausted = 0;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pfreeElem = 0;
     while (uiNumArguments)
     {
-        if (exhausted)
+        if (pfreeElem)
         {
-            block = exhausted->pPrev;
-            block->pNext = 0;
-            rBuilder->ppTail = &block->pNext;
-            ScrapHeap_Deallocate(rBuilder->pScrapHeap, exhausted);
-            rBuilder->pCurrent = block;
+            pcurrElem = pfreeElem->pPrev;
+            pcurrElem->pNext = 0;
+            rBuilder->ppTail = &pcurrElem->pNext;
+            ScrapHeap_Deallocate(rBuilder->pScrapHeap, pfreeElem);
+            rBuilder->pCurrent = pcurrElem;
         }
 
-        uint32_t removeCount = uiNumArguments;
-        uint32_t oldCount = block->uiNumUsed;
-        if (removeCount >= oldCount)
+        uint32_t uinumdestruct = uiNumArguments;
+        uint32_t oldCount = pcurrElem->uiNumUsed;
+        if (uinumdestruct >= oldCount)
         {
-            exhausted = block;
-            removeCount = oldCount;
+            pfreeElem = pcurrElem;
+            uinumdestruct = oldCount;
         }
 
-        BSScript_ByteCode_Argument* pcurrArg = block->pArgumentsA + (oldCount - 1);
-        block->uiNumUsed = oldCount - removeCount;
-        uiNumArguments -= removeCount;
-        if (removeCount)
+        BSScript_ByteCode_Argument* pcurrArg = pcurrElem->pArgumentsA + (oldCount - 1);
+        pcurrElem->uiNumUsed = oldCount - uinumdestruct;
+        uiNumArguments -= uinumdestruct;
+        if (uinumdestruct)
         {
             do
             {
                 const uint32_t type = pcurrArg->kType;
-                --removeCount;
+                --uinumdestruct;
                 if (type - 1 <= 1 || type == 8)
                     BSFixedString_dtor(pcurrArg->cValBuffer);
                 --pcurrArg;
-            } while (removeCount);
+            } while (uinumdestruct);
         }
     }
 }
@@ -1582,8 +1582,8 @@ bool Function::BSScript_UnlinkedTypes_Function_SignatureMatches(const Function& 
     FixedStringDefault sname;
     FixedStringDefault b;
     FixedStringDefault stypeB;
-    for (uint32_t i = 0; equal && i < ArgumentNamesA_iSize; ++i)
-        equal = equal && ArgumentTypesA_pBuffer[i] == other.ArgumentTypesA_pBuffer[i];
+    for (uint32_t uicurParam = 0; equal && uicurParam < ArgumentNamesA_iSize; ++uicurParam)
+        equal = equal && ArgumentTypesA_pBuffer[uicurParam] == other.ArgumentTypesA_pBuffer[uicurParam];
     return equal;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_SignatureMatches
@@ -1653,12 +1653,12 @@ void Function::AddToStringTable(void* arStringTable)
 
     if (bNative == 0)
     {
-        for (uint32_t i = 0; i < LocalNamesA.iSize; i++)
+        for (uint32_t uicurLocal = 0; uicurLocal < LocalNamesA.iSize; uicurLocal++)
         {
             BSFixedString_ctor(&sname);
             BSFixedString_ctor(&stype);
-            BSFixedString_operator_assign(&sname, &LocalNamesA.pBuffer[i]);
-            BSFixedString_operator_assign(&stype, &LocalTypesA.pBuffer[i]);
+            BSFixedString_operator_assign(&sname, &LocalNamesA.pBuffer[uicurLocal]);
+            BSFixedString_operator_assign(&stype, &LocalTypesA.pBuffer[uicurLocal]);
             BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &sname);
             BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &stype);
             BSFixedString_dtor(&stype);
@@ -3435,18 +3435,18 @@ void BSTScatterTableBase_KillTable_lambda_aa2e6866(BSTScatterTableBase<OuterTrai
 {
     typedef BSTScatterTableBase<OuterTraits>::EntryType EntryType;
 
-    EntryType* pEntry = arTable.pTable;
-    if (pEntry)
+    EntryType* pentry = arTable.pTable;
+    if (pentry)
     {
-        unsigned int uiCount = arTable.uiSize;
-        while (uiCount--)
+        unsigned int uisize = arTable.uiSize;
+        while (uisize--)
         {
-            if (pEntry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(pEntry->QKey(), pEntry->QValue());
-                pEntry->~EntryType();
+                aFunctor(pentry->QKey(), pentry->QValue());
+                pentry->~EntryType();
             }
-            ++pEntry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -3985,16 +3985,16 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValue
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -7097,15 +7097,15 @@ struct BitWriter
 
 void BSBitWriter_Poke(BitWriter* writer, uint64_t value, uint64_t bitCount)
 {
-    uint64_t mask = (1ULL << bitCount) - 1;
-    value &= mask;
+    uint64_t uimask = (1ULL << bitCount) - 1;
+    value &= uimask;
     uint64_t* words = writer->pPtr;
     uint64_t shift = writer->uiBitOffset;
-    words[0] = (words[0] & ~(mask << shift)) | (value << shift);
+    words[0] = (words[0] & ~(uimask << shift)) | (value << shift);
     if (writer->uiBitOffset + bitCount > 64)
     {
-        uint64_t remaining = 64 - writer->uiBitOffset;
-        writer->pPtr[1] = (writer->pPtr[1] & ~(mask >> remaining)) | (value >> remaining);
+        uint64_t uibitsWritten = 64 - writer->uiBitOffset;
+        writer->pPtr[1] = (writer->pPtr[1] & ~(uimask >> uibitsWritten)) | (value >> uibitsWritten);
     }
 }
 
@@ -7151,26 +7151,26 @@ public:
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator()
 {
     uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry_unsigned_int_unsigned_int* oldEntries = pTable;
-    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* poldTable = pTable;
+    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
     BSTScatterTableEntry_unsigned_int_unsigned_int* newEntries =
-        static_cast<BSTScatterTableEntry_unsigned_int_unsigned_int*>(pThreadScrapHeap->ScrapHeap_Allocate(newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), 0x10));
-    uiSize = newCapacity;
-    uiFree = newCapacity;
+        static_cast<BSTScatterTableEntry_unsigned_int_unsigned_int*>(pThreadScrapHeap->ScrapHeap_Allocate(uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), 0x10));
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCapacity;
+    uiLastFree = uinewsize;
     if (newEntries)
     {
         BSTScatterTableEntry_unsigned_int_unsigned_int* entry = newEntries;
-        for (uint32_t count = newCapacity; count; --count)
+        for (uint32_t count = uinewsize; count; --count)
         {
             entry->pNext = 0;
             ++entry;
         }
     }
-    if (oldEntries)
+    if (poldTable)
     {
-        BSTScatterTableEntry_unsigned_int_unsigned_int* entry = oldEntries;
+        BSTScatterTableEntry_unsigned_int_unsigned_int* entry = poldTable;
         while (uioldsize--)
         {
             if (entry->pNext)
@@ -7181,7 +7181,7 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAl
             }
             ++entry;
         }
-        pThreadScrapHeap->ScrapHeap_Deallocate(oldEntries);
+        pThreadScrapHeap->ScrapHeap_Deallocate(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator

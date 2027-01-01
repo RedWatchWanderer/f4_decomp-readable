@@ -1091,7 +1091,7 @@ private:
 void BGSInventoryList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
     TESForm* const savedForm = apSaveGameBuffer->GetForm();
-    const BGSChangeFlags savedChangeFlags = apSaveGameBuffer->Header.changeFlags;
+    const BGSChangeFlags ichangeFlags = apSaveGameBuffer->Header.changeFlags;
     const BGSChangeFlags inventoryChangeFlags = {0x400};
     apSaveGameBuffer->Header.changeFlags = inventoryChangeFlags;
     apSaveGameBuffer->pForm = nullptr;
@@ -1107,7 +1107,7 @@ void BGSInventoryList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
     // Q14: Restore the form and its change flags in separate assignments.
     apSaveGameBuffer->pForm = savedForm;
-    apSaveGameBuffer->Header.changeFlags = savedChangeFlags;
+    apSaveGameBuffer->Header.changeFlags = ichangeFlags;
 }
 }   // namespace ns_BGSInventoryList_SaveGame
 
@@ -1310,7 +1310,7 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObjec
     unsigned int v1010;
     __int64 formComponent;
     __int64 v1024;
-    unsigned int v1025;
+    unsigned int i;
     unsigned int v1026;
     __int64 v1027;
     __int64 v1028;
@@ -1364,7 +1364,7 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObjec
         if (formComponent != (__int64)0) {
             if ((int)*(int*)((char*)(formComponent) + 24) != (int)0) {
                 v1024 = (unsigned int)((unsigned int)0);
-                v1025 = (unsigned int)((unsigned int)(v1024));
+                i = (unsigned int)((unsigned int)(v1024));
                 if ((int)*(int*)((char*)(v1007)) <= (int)((unsigned int)(v1024))) goto LCopy;
                 v1026 = (unsigned int)((unsigned int)(v1024) + (unsigned int)1);
                 do {
@@ -1399,8 +1399,8 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObjec
                     v1109 = (__int64)(v1073);
                     v1110 = (unsigned int)(v1026);
                     BGSInventoryList_AddItem_ExtraDataList((__int64)(v1108), (__int64)(v1107), (int)((int)(v1110)), (__int64)(v1109), (unsigned short)((unsigned short)(v1024)));
-                    v1025 = (unsigned int)(v1025 + (unsigned int)1);
-                } while ((int)(v1025) < (int)*(int*)((char*)(v1007)));
+                    i = (unsigned int)(i + (unsigned int)1);
+                } while ((int)(i) < (int)*(int*)((char*)(v1007)));
                 v1125 = (unsigned int)(v1026);
                 LocalL:;
                 { ret_p2 = (int)((int)(v1125)); goto exit_p2; }
@@ -2207,17 +2207,17 @@ unsigned int BSTArray_Add_BSTTuple_uint_BSScrapArrayAllocator(Object* apThis, un
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = (unsigned int)aP0;
 	v1->u4 = (unsigned int)aP1;
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_uint_BSScrapArrayAllocator
 
@@ -2304,12 +2304,12 @@ struct SlotArrayOwner
 
 void BSTArray_ConstructItems_ExtraDataList(SlotArrayOwner* owner, uint32_t index, uint32_t count, void* source, void* context, uint32_t flags)
 {
-    Slot16* slot = &owner->pBuffer[index];
+    Slot16* ploc = &owner->pBuffer[index];
     for (uint32_t i = 0; i < count; ++i)
     {
-        if (slot != 0)
-            BGSInventoryItem_ctor_ExtraDataList(slot, source, context, flags);
-        ++slot;
+        if (ploc != 0)
+            BGSInventoryItem_ctor_ExtraDataList(ploc, source, context, flags);
+        ++ploc;
     }
 }
 
@@ -2335,15 +2335,15 @@ void BGSInventoryItem_Stack_dtor(InventoryStack* stack);
 void BSTArray_ConstructItems_BGSInventoryList(BSTArray_BGSInventoryItem* inventory, uint32_t aiStartIndex, uint32_t aiCount,
                    InventoryForm* aP0, InventoryStack* aP1)
 {
-    InventoryItem* item = inventory->pBuffer + aiStartIndex;
+    InventoryItem* ploc = inventory->pBuffer + aiStartIndex;
     if (aiCount)
     {
         size_t remaining = aiCount;
         do
         {
-            if (item)
-                BGSInventoryItem_ctor_Stack(item, aP0, aP1);
-            ++item;
+            if (ploc)
+                BGSInventoryItem_ctor_Stack(ploc, aP0, aP1);
+            ++ploc;
         } while (--remaining);
     }
     return BGSInventoryItem_Stack_dtor(aP1);
@@ -4212,13 +4212,13 @@ struct EquippedStack367b5fb1 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_367b5fb1<EquippedStack367b5fb1>(EquippedStack367b5fb1& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    Stack* stack = spStackData;
-    while (result == BSContainer::kContinue && stack) {
-        result = functor(*stack);
-        stack = stack->spNextStack;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    Stack* pstack = spStackData;
+    while (eresult == BSContainer::kContinue && pstack) {
+        eresult = functor(*pstack);
+        pstack = pstack->spNextStack;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_367b5fb1
 
@@ -4793,11 +4793,11 @@ struct BSTEventSinkBGSInventoryListEvent_EventPtrArray : BSTArrayHeapAllocator, 
 uint32_t BSTEventSinkBGSInventoryListEvent_EventPtrArray::BSTArray_Add_BGSInventoryListEvent(BSTEventSinkBGSInventoryListEvent_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSInventoryListEvent_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSInventoryListEvent_Event**>(data)[index]) BSTEventSinkBGSInventoryListEvent_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSInventoryListEvent_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSInventoryListEvent_Event**>(data)[iindex]) BSTEventSinkBGSInventoryListEvent_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSInventoryListEvent
 
@@ -4824,12 +4824,12 @@ uint32_t BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add(ScrapPointerA
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add
 
@@ -5011,15 +5011,15 @@ AlchemyItem* GetAppliedPoison(const ExtraDataList* list);
 
 bool ProcessWeaponStrikeMagicFunctor_CompareData(ProcessWeaponStrikeMagicFunctor* self, Stack* arStack)
 {
-    bool result = false;
+    bool bremovePoisonFromThisStack = false;
     if (!self->pEnchantmentOUT)
         self->pEnchantmentOUT = ExtraDataList_GetEnchantment(arStack->spExtra);
     if (!self->pPoisonOUT) {
         self->pPoisonOUT = GetAppliedPoison(arStack->spExtra);
         if (self->pPoisonOUT)
-            result = true;
+            bremovePoisonFromThisStack = true;
     }
-    return result;
+    return bremovePoisonFromThisStack;
 }
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_CompareData
 
@@ -5107,21 +5107,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &table[hash & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = key;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 
 // @f4 0x1401b0b50  bscore/BSTArray.inl:1478
@@ -5484,13 +5484,13 @@ public:
 // the block into place and shrinks the array.
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_RemoveFast(ItemArray* self, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t tail = self->base.size - aiIndex - aiHowMany;
-    uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+    uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
     Item* item = static_cast<Item*>(self->allocator.data) + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i) {
         BGSInventoryItem_dtor(item);
         ++item;
     }
-    self->base.MoveItems(self->allocator.data, aiIndex, self->base.size - moveCount, moveCount, sizeof(Item));
+    self->base.MoveItems(self->allocator.data, aiIndex, self->base.size - iitemsToMove, iitemsToMove, sizeof(Item));
     self->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_RemoveFast

@@ -132,8 +132,8 @@ int ObstacleTaskData::SortOperationsFunction(const ObstacleTaskNavMeshOperation&
                 if (spMesh)
                 {
                     unsigned int uiIndex1 = spMesh->GetUndoDataIndexForObstacle(apOp1.spObstacle);
-                    unsigned int uiIndex2 = spMesh->GetUndoDataIndexForObstacle(apOp2.spObstacle);
-                    iRetVal = uiIndex2 - uiIndex1;
+                    unsigned int iindex2 = spMesh->GetUndoDataIndexForObstacle(apOp2.spObstacle);
+                    iRetVal = iindex2 - uiIndex1;
                 }
             }
             break;
@@ -149,12 +149,12 @@ int ObstacleTaskData::SortOperationsFunction(const ObstacleTaskNavMeshOperation&
     {
         NiPoint3A kExtents1 = apOp1.spObstacle->BoxMax - apOp1.spObstacle->BoxMin;
         NiPoint3A kExtents2 = apOp2.spObstacle->BoxMax - apOp2.spObstacle->BoxMin;
-        float fVol1 = kExtents1.x * kExtents1.y * kExtents1.z;
+        float fvolume1 = kExtents1.x * kExtents1.y * kExtents1.z;
         float fvolume2 = kExtents2.y * kExtents2.x * kExtents2.z;
 
-        if (fVol1 < fvolume2)
+        if (fvolume1 < fvolume2)
             iRetVal = 1;
-        else if (fVol1 > fvolume2)
+        else if (fvolume1 > fvolume2)
             iRetVal = -1;
         else
             iRetVal = 0;

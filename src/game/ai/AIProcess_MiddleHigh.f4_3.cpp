@@ -398,10 +398,10 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
             TESActionData actionData(ActionInput::PRIORITY_2, &apActor->AsReference(),
                                      kDOM.pActionGetUp, spcurrentFurniture, ActionInput::Data(0.0f));
 
-            TESFurniture* pFurniture = spcurrentFurniture->GetFurniture();
-            if (pFurniture)
+            TESFurniture* pfurniture = spcurrentFurniture->GetFurniture();
+            if (pfurniture)
             {
-                const BSFurnitureMarker* pMarker = pFurniture->GetMarker(pMiddleHigh->uiCurrentFurnitureMarkerID);
+                const BSFurnitureMarker* pMarker = pfurniture->GetMarker(pMiddleHigh->uiCurrentFurnitureMarkerID);
                 if (apActor->GetVisualsRace() && pMarker)
                 {
                     const TESIdleForm* pIdle = InteractionUtils::SelectGetUpIdle(
@@ -429,8 +429,8 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
 
             if (!actionData.DoIt())
             {
-                TESFurniture* pCurrent = spcurrentFurniture->GetFurniture();
-                if (pCurrent && pCurrent->IsSpecial())
+                TESFurniture* pfurn = spcurrentFurniture->GetFurniture();
+                if (pfurn && pfurn->IsSpecial())
                     apActor->StopInteractingQuick(true, true, true);
                 else
                     apActor->StopInteractingQuick(true, true, true);

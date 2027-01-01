@@ -312,16 +312,16 @@ void MenuTopicManager::TryToInterruptDialogueLine(DIALOGUE_SUBTYPE esubtype) {
             if (pPlayer_2->IsTalking()) {
                 pPlayer_2->FadeCurrentDialogue();
             } else {
-                Actor* actor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.ptr) : 0;
-                if (actor && (!actor->pCurrentProcess || AIProcess_GetDonotInterruptAnimation(actor->pCurrentProcess))) {
-                    if (actor->pCurrentProcess)
-                        AIProcess_QueueDialogueInterrupt(actor->pCurrentProcess, true);
+                Actor* pact = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.ptr) : 0;
+                if (pact && (!pact->pCurrentProcess || AIProcess_GetDonotInterruptAnimation(pact->pCurrentProcess))) {
+                    if (pact->pCurrentProcess)
+                        AIProcess_QueueDialogueInterrupt(pact->pCurrentProcess, true);
                 } else {
                     if (!(BSRandom::Float(0.0f, 100.0f) > fAIRandomChancePlayerInterrupt_uValue_str))
                         pPlayer_2->pCurrentProcess->ProcessGreet(pPlayer_2, kMiscDialogue, esubtype, spref, 0, false, false, false, false);
                     spref->FadeCurrentDialogue();
-                    if (actor && actor->pCurrentProcess)
-                        AIProcess_QueueDialogueInterrupt(actor->pCurrentProcess, false);
+                    if (pact && pact->pCurrentProcess)
+                        AIProcess_QueueDialogueInterrupt(pact->pCurrentProcess, false);
                 }
             }
         }
@@ -686,24 +686,24 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSpeaker, spSpeaker);
     }
 
-    DIALOGUE_SUBTYPE eSubtype = (DIALOGUE_SUBTYPE)0x73;
+    DIALOGUE_SUBTYPE esubtype = (DIALOGUE_SUBTYPE)0x73;
     switch (aType) {
     case SAPR_POSITIVE:
-        eSubtype = (DIALOGUE_SUBTYPE)0x71;
+        esubtype = (DIALOGUE_SUBTYPE)0x71;
         break;
     case SAPR_NEGATIVE:
-        eSubtype = (DIALOGUE_SUBTYPE)0x72;
+        esubtype = (DIALOGUE_SUBTYPE)0x72;
         break;
     case SAPR_NEUTRAL:
-        eSubtype = (DIALOGUE_SUBTYPE)0x73;
+        esubtype = (DIALOGUE_SUBTYPE)0x73;
         break;
     case SAPR_QUESTION:
-        eSubtype = (DIALOGUE_SUBTYPE)0x74;
+        esubtype = (DIALOGUE_SUBTYPE)0x74;
         break;
     }
 
     if (!bAllowInput) {
-        TryToInterruptDialogueLine(eSubtype);
+        TryToInterruptDialogueLine(esubtype);
     } else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bAllowInput) {
         pPlayer_2->SetLastDialogueInput(aType);
         RefVirtualResult* pResult = pPlayer_2->GetCurrentScene();
@@ -717,7 +717,7 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
         }
         bAllowInput = false;
     } else {
-        pPlayer_2->currentProcess->ProcessGreet(pPlayer_2, (DIALOGUE_TYPE)DT_MISCELLANEOUS, eSubtype, spref, nullptr, false, false, false, false);
+        pPlayer_2->currentProcess->ProcessGreet(pPlayer_2, (DIALOGUE_TYPE)DT_MISCELLANEOUS, esubtype, spref, nullptr, false, false, false, false);
     }
 }
 }   // namespace ns_MenuTopicManager_OnMenuButtonPress
@@ -1237,23 +1237,23 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
     spspeaker->SetDialoguewithPlayer(false, false, 0);
     pPlayer_2->pCurrentProcess->ClearDialogHeadTrackTarget(pPlayer_2, false);
 
-    Actor* pActor = 0;
+    Actor* pact = 0;
     if (apRef)
-        pActor = (apRef->cFormType == ACHR_ID) ? static_cast<Actor*>(apRef) : 0;
-    if (!pActor)
-        pActor = (spspeaker->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spspeaker)) : 0;
+        pact = (apRef->cFormType == ACHR_ID) ? static_cast<Actor*>(apRef) : 0;
+    if (!pact)
+        pact = (spspeaker->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spspeaker)) : 0;
 
-    if (!static_cast<bool>((pSaveLoadGame->iGlobalFlags >> 1) & 1) && pActor && pActor->pCurrentProcess && !static_cast<bool>((pActor->iFormFlags >> 11) & 1)
-        && !static_cast<bool>((pActor->iFormFlags >> 5) & 1))
+    if (!static_cast<bool>((pSaveLoadGame->iGlobalFlags >> 1) & 1) && pact && pact->pCurrentProcess && !static_cast<bool>((pact->iFormFlags >> 11) & 1)
+        && !static_cast<bool>((pact->iFormFlags >> 5) & 1))
     {
-        pActor->m_uFlags &= ~0x1000;
-        pActor->ResetGreetingTimer();
-        pActor->ForceDetect(pPlayer_2, false, -1.0f);
-        if (!pActor->IsInCombat() && !static_cast<bool>((pActor->uiMoreFlags >> 4) & 1) && pActor->pCurrentProcess->CheckforNewPackage(pActor, true))
+        pact->m_uFlags &= ~0x1000;
+        pact->ResetGreetingTimer();
+        pact->ForceDetect(pPlayer_2, false, -1.0f);
+        if (!pact->IsInCombat() && !static_cast<bool>((pact->uiMoreFlags >> 4) & 1) && pact->pCurrentProcess->CheckforNewPackage(pact, true))
         {
-            pActor->pCurrentProcess->ClearCurrentDataforProcess(pActor);
-            if (!pActor->IsInSittingSleepingState(false) || !pActor->pCurrentProcess->GetSandboxLocation())
-                pActor->pCurrentProcess->SetProcedureEvalTimer(0.0f);
+            pact->pCurrentProcess->ClearCurrentDataforProcess(pact);
+            if (!pact->IsInSittingSleepingState(false) || !pact->pCurrentProcess->GetSandboxLocation())
+                pact->pCurrentProcess->SetProcedureEvalTimer(0.0f);
         }
     }
 

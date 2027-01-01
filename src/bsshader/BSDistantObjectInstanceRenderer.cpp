@@ -531,14 +531,14 @@ public:
 void BSDistantObjectInstanceRenderer::ShowAllForBlock(unsigned auiHandle) {
   InstanceBlock *pblock = GetBlock(auiHandle);
   if (pblock) {
-    unsigned uiCount = pblock->uiInstanceCount;
-    unsigned *pVisible = static_cast<unsigned *>(ScrapHeap_Allocate(
-        MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
-    for (unsigned i = 0; i < uiCount; ++i)
-      pVisible[i] = i;
-    BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pblock->pVisibility, pVisible,
-                  sizeof(unsigned), uiCount);
-    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pVisible);
+    unsigned uicount = pblock->uiInstanceCount;
+    unsigned *pvis = static_cast<unsigned *>(ScrapHeap_Allocate(
+        MemoryManager::Instance().GetThreadScrapHeap(), uicount * sizeof(unsigned), 8));
+    for (unsigned i = 0; i < uicount; ++i)
+      pvis[i] = i;
+    BSGraphics_Renderer_WriteToStructuredBuffer(&BSGraphics_gRenderer, pblock->pVisibility, pvis,
+                  sizeof(unsigned), uicount);
+    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pvis);
     pblock->uiActiveInstanceCount = pblock->uiInstanceCount;
     pblock->State = 1;
   }
@@ -1007,9 +1007,9 @@ template<> template<>
 void BSTArray<Element, BSTArrayHeapAllocator>::ConstructItems<const Element&>(
     unsigned aiStartIndex, unsigned aiCount, const Element& aP0)
 {
-    Element* next = static_cast<Element*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Element(aP0);
+    Element* ploc = static_cast<Element*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Element(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSDistantObjectInstanceRenderer
 

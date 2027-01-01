@@ -547,13 +547,13 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* apFile)
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
 
-    int32_t chunk = TESFile_GetTESChunk(apFile);
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
 
     typedef void (*ReadComponent)(TESObjectDOOR*, TESFile*);
     typedef void (*SetEditorID)(TESObjectDOOR*, const char*);
     typedef void* (*GetObjectTemplate)(TESObjectDOOR*);
-    while (chunk) {
-        switch (chunk) {
+    while (chunkid) {
+        switch (chunkid) {
         case kVMAD:
             TESForm_LoadVMData(this, apFile);
             break;
@@ -668,7 +668,7 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
 
     allocation.Leave();
@@ -767,17 +767,17 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
 
         DoorTeleport* ptele = TESObjectREFR_GetTeleport(apItemActivated);
         ExtraLock* extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
-        REFR_LOCK* lock;
+        REFR_LOCK* plock;
         if (extraLock) {
             extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
-            lock = extraLock->pLock;
+            plock = extraLock->pLock;
         } else {
-            lock = TESObjectREFR_GetLock(apItemActivated);
+            plock = TESObjectREFR_GetLock(apItemActivated);
         }
 
-        bool blocked = lock != 0 && (lock->cFlags & 1) != 0
+        bool blocked = plock != 0 && (plock->cFlags & 1) != 0
             && !TESObjectDOOR_CanActorIgnoreLock(apItemActivated, pPlayer_2, true, true);
-        int lockLevel = lock ? REFR_LOCK_GetLockLevel(lock, apItemActivated) : 9;
+        int elevel = plock ? REFR_LOCK_GetLockLevel(plock, apItemActivated) : 9;
 
         if (ptele) {
             if ((door->cFlags & 0x40) == 0) {
@@ -787,16 +787,16 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
                     BSFixedStringCS_operator_assign(&teleName, DoorTeleportData_GetTeleportCellMapName(ptele));
 
                 if (blocked) {
-                    if (REFR_LOCK_IsInaccessible(lockLevel)) {
-                        const char* label = pLockLevelNames[lockLevel]->label;
+                    if (REFR_LOCK_IsInaccessible(elevel)) {
+                        const char* label = pLockLevelNames[elevel]->label;
                         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n[%s]",
                             BGSLocalizedString_QString((const BSFixedString *)(&teleName)), label);
                     } else {
                         const char* lockText;
-                        if (lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->iFormID, true))
-                            lockText = BGSLocalizedString_QString(&lock->pKey->strFullName);
+                        if (plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->iFormID, true))
+                            lockText = BGSLocalizedString_QString(&plock->pKey->strFullName);
                         else
-                            lockText = pLockLevelNames[lockLevel]->label;
+                            lockText = pLockLevelNames[elevel]->label;
                         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s\n[%s]",
                             BGSLocalizedString_QString((const BSFixedString *)(&teleName)), sUnlock_uValue_str, lockText);
                     }
@@ -807,21 +807,21 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
                 BSFixedStringCS_dtor(&teleName);
             }
         } else {
-            uint32_t kind = BGSOpenCloseForm_GetOpenState(apItemActivated);
+            uint32_t estate = BGSOpenCloseForm_GetOpenState(apItemActivated);
             if (blocked) {
-                if (REFR_LOCK_IsInaccessible(lockLevel)) {
-                    const char* label = pLockLevelNames[lockLevel]->label;
+                if (REFR_LOCK_IsInaccessible(elevel)) {
+                    const char* label = pLockLevelNames[elevel]->label;
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n[%s]", TESObjectREFR_GetDisplayFullName(apItemActivated), label);
                 } else {
                     const char* lockText;
-                    if (lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->iFormID, true))
-                        lockText = BGSLocalizedString_QString(&lock->pKey->strFullName);
+                    if (plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->iFormID, true))
+                        lockText = BGSLocalizedString_QString(&plock->pKey->strFullName);
                     else
-                        lockText = pLockLevelNames[lockLevel]->label;
+                        lockText = pLockLevelNames[elevel]->label;
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s\n[%s]", TESObjectREFR_GetDisplayFullName(apItemActivated), sUnlock_uValue_str, lockText);
                 }
             } else {
-                uint32_t adjustedKind = kind - 1;
+                uint32_t adjustedKind = estate - 1;
                 if (adjustedKind > 1) {
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arstrResultString, "%s\n%s", TESObjectREFR_GetDisplayFullName(apItemActivated), popentext);
                 } else {
@@ -1080,14 +1080,14 @@ void TESObjectDOOR::HandlePlayerTeleport(
         BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent =
             ConstructEventSource(&BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->source);
       NotifyQuickContainer(&BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->source, event);
-      DoorTeleportData *teleport = spdoorref->GetTeleport();
-      if (teleport) {
-        TESObjectCELL *ptelcell = teleport->GetTeleportCell();
-        TESWorldSpace *world = teleport->GetTeleportWorldSpace();
+      DoorTeleportData *pTel = spdoorref->GetTeleport();
+      if (pTel) {
+        TESObjectCELL *ptelcell = pTel->GetTeleportCell();
+        TESWorldSpace *world = pTel->GetTeleportWorldSpace();
         PLAYER_TARGET_LOC loc;
         loc.bIsValid = true;
-        loc.Location = teleport->GetTeleportPosition();
-        loc.Angle = teleport->GetTeleportRotation();
+        loc.Location = pTel->GetTeleportPosition();
+        loc.Angle = pTel->GetTeleportRotation();
         loc.bResetWeather = false;
         loc.pfnArrivalFunc = DoorTeleportPlayerArrivalCallback;
         loc.iArrivalFuncData = reinterpret_cast<__int64>(spdoorref);
@@ -1096,7 +1096,7 @@ void TESObjectDOOR::HandlePlayerTeleport(
           BSTSingletonSDMBase_pinstanceS_ProcessLists->enteringInterior = true;
         } else
           loc.pWorld = world;
-        unsigned char flags = teleport->cFlags;
+        unsigned char flags = pTel->cFlags;
         bool prevent = (flags & 2) != 0, sky = (flags & 4) != 0;
         loc.bSkyTransition = sky;
         loc.bPreventLoadMenu = prevent;
@@ -1185,7 +1185,7 @@ public:
 COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apItemActivated,
                                                        float afMoralityMult) const {
     COMMAND_REFUSAL_TYPE eUseItem = CommandAccepted;
-    DoorTeleportData* teleport = apItemActivated->GetTeleport();
+    DoorTeleportData* pTel = apItemActivated->GetTeleport();
     REFR_LOCK* pLock = apItemActivated->GetLock();
     if (apActor->pRace->Data.GetFlag(20)) {
         eUseItem = CannotUseDoor;
@@ -1210,7 +1210,7 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
         eUseItem = CannotUseDoor;
         apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
-    } else if (teleport) {
+    } else if (pTel) {
         eUseItem = RefuseTeleport;
         apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
@@ -2271,21 +2271,21 @@ TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform& arOutDelta,
                                                 const TESObjectREFR& arLinkedDoor) {
     DoorTeleportData* ptel = TESObjectREFR_GetTeleport(&arLinkedDoor);
     TESObjectCELL* cell = ptel ? ptel->pTransitionCell : 0;
-    TESObjectREFR* door = 0;
+    TESObjectREFR* ptransdoor = 0;
     if (cell) {
         TESObject* object = reinterpret_cast<TESObject*>(arLinkedDoor.data.pObjectReference);
-        door = cell->GetFirstRefr(object, true);
-        if (door) {
-            arOutDelta.m_Translate = arLinkedDoor.data.Location - door->data.Location;
+        ptransdoor = cell->GetFirstRefr(object, true);
+        if (ptransdoor) {
+            arOutDelta.m_Translate = arLinkedDoor.data.Location - ptransdoor->data.Location;
             NiMatrix3 rot, rotinv, rotparent;
-            TESObjectREFR_GetOrientation(door, rot);
+            TESObjectREFR_GetOrientation(ptransdoor, rot);
             rot.Inverse(rotinv);
             TESObjectREFR_GetOrientation(&arLinkedDoor, rotparent);
             arOutDelta.m_Rotate = Multiply(rotparent, rotinv);
-            arOutDelta.m_fScale = TESObjectREFR_GetScale(&arLinkedDoor) * (1.0f / TESObjectREFR_GetScale(door));
+            arOutDelta.m_fScale = TESObjectREFR_GetScale(&arLinkedDoor) * (1.0f / TESObjectREFR_GetScale(ptransdoor));
         }
     }
-    return door;
+    return ptransdoor;
 }
 }
 }   // namespace ns_FindTransitionCellDeltaTransform
@@ -2473,9 +2473,9 @@ namespace {
 bool ShouldRefMoveWithTransCell(TESObjectREFR& arRef)
 {
     TESObjectREFR* actor = arRef.formType == 0x41 ? &arRef : 0;
-    bool isActor = actor != 0;
-    if (isActor)
-        return isActor;
+    bool bmove = actor != 0;
+    if (bmove)
+        return bmove;
     TESForm* base = arRef.pBaseForm;
     if (!TESContainer::ContainerCanHoldType((ENUM_FORM_ID)base->formType) || arRef.pBaseForm->formType == 0x22) {
         if (!arRef.Get3D())
@@ -4102,26 +4102,26 @@ int TESObjectDOOR_lambda_1c064025_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = TESObjectDOOR_lambda_1c064025_operator_call(visitor, pcolObj);
+            econtrol = TESObjectDOOR_lambda_1c064025_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1c064025
 
@@ -5207,11 +5207,11 @@ struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(data)[index]) BSTEventSinkAutoLoadDoorRolloverEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(data)[iindex]) BSTEventSinkAutoLoadDoorRolloverEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent
 
@@ -5228,11 +5228,11 @@ struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkClearQuickContainerEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkClearQuickContainerEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkClearQuickContainerEvent**>(data)[index]) BSTEventSinkClearQuickContainerEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkClearQuickContainerEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkClearQuickContainerEvent**>(data)[iindex]) BSTEventSinkClearQuickContainerEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add
 
@@ -5249,11 +5249,11 @@ struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 uint32_t BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add(BSTEventSinkDoorLockpick_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkDoorLockpick_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkDoorLockpick_Event**>(data)[index]) BSTEventSinkDoorLockpick_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkDoorLockpick_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkDoorLockpick_Event**>(data)[iindex]) BSTEventSinkDoorLockpick_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add
 

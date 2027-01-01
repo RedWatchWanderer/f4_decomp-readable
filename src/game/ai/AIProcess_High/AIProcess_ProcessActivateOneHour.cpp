@@ -182,8 +182,8 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
 {
     if (process->pHigh)
     {
-        TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(process);
-        if (pPackage)
+        TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(process);
+        if (pPack)
         {
             Actor_IsPathingComplete(apActor);
             NiPointer<TESObjectREFR> sptarget;
@@ -203,18 +203,18 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                 TESObjectREFR *target = sptarget.m_pObject;
                 if (IsDead(target, true) && !process->pAcquireObject)
                 {
-                    pPackage->SetNeverRun(target, true);
+                    pPack->SetNeverRun(target, true);
                     return false;
                 }
                 bool deleted = HasFlag(target->iFormFlags, 5);
                 if (deleted || HasFlag(target->iFormFlags, 11))
                 {
                     if (HasFlag(target->iFormFlags, 5))
-                        pPackage->SetNeverRun(target, true);
+                        pPack->SetNeverRun(target, true);
                     AIProcess_AddToProcedureIndexRunning(process, apActor, 1);
                     return false;
                 }
-                if (pPackage->cPackType == PTYPE_AMBUSH && !pPackage->IsTargetAtLocation(apActor, 300))
+                if (pPack->cPackType == PTYPE_AMBUSH && !pPack->IsTargetAtLocation(apActor, 300))
                     AIProcess_AddToProcedureIndexRunning(process, apActor, -1);
                 DoorTeleportData *teleport = TESObjectREFR_GetTeleport(target);
                 if (teleport)
@@ -227,7 +227,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                         goto far1; // The actor must approach the target first.
                     goto near1;    // Continue at the shared activation test.
                 }
-                else if (pPackage->IsActorAtRefTarget(apActor, false))
+                else if (pPack->IsActorAtRefTarget(apActor, false))
                     goto near1; // Continue at the shared activation test.
             far1: {
                 if (Actor_DidPathingFail(apActor))
@@ -240,7 +240,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                 else
                     dest = TESObjectREFR_GetLinkedDoorTeleportPosition(target);
                 TESObjectCELL *cell = sptarget.m_pObject->pParentCell;
-                float radius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
+                float radius = pPack->GetPackageRadiusActorToRefTarget(apActor, false);
                 Actor_SetPathfindingGoal_NiPoint3(apActor, dest, cell, TESObjectREFR_GetWorldSpace(target), radius, 0);
                 if (Actor_GetCurrentProcessType(apActor) != PROCESS_TYPE_HIGH)
                     return false;
@@ -254,11 +254,11 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                         goto done; // Leave the activation scope and release the target.
                     goto near1;    // Continue at the shared activation test.
                 }
-                else if (!pPackage->IsActorAtRefTarget(apActor, false))
+                else if (!pPack->IsActorAtRefTarget(apActor, false))
                     goto done; // Leave the activation scope and release the target.
             }
             near1: {
-                if (Actor_DidPathingFail(apActor) && HasFlag(pPackage->iPackFlags, 2))
+                if (Actor_DidPathingFail(apActor) && HasFlag(pPack->iPackFlags, 2))
                     goto done; // Leave the activation scope and release the target.
                 Actor *targetActor = AsActor(target);
                 if (!targetActor)
@@ -275,7 +275,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                         AIProcess_ClearTarget(process);
                         if (process->iNumberItemsActivate >= 1)
                             goto done; // Leave the activation scope and release the target.
-                        if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC && pPackage->iDuration == 0)
+                        if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC && pPack->iDuration == 0)
                             AIProcess_AddToProcedureIndexRunning(process, apActor, 2);
                         else
                             AIProcess_AddToProcedureIndexRunning(process, apActor, 1);
@@ -325,7 +325,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
     }
     else if (process->pMiddleHigh)
     {
-        TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(process);
+        TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(process);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(process->hTarget, sptarget);
         if (!sptarget.m_pObject)
@@ -337,7 +337,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
         TESObjectREFR *target = sptarget.m_pObject;
         if (target && !HasFlag(target->iFormFlags, 5))
         {
-            if (pPackage->cPackType == PTYPE_AMBUSH && !pPackage->IsTargetAtLocation(apActor, 300))
+            if (ppack->cPackType == PTYPE_AMBUSH && !ppack->IsTargetAtLocation(apActor, 300))
                 AIProcess_AddToProcedureIndexRunning(process, apActor, -1);
             DoorTeleportData *teleport = TESObjectREFR_GetTeleport(sptarget.m_pObject);
             if (teleport)

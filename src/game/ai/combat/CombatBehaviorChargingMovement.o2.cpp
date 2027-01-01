@@ -889,11 +889,11 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorChargePast(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorChargePast
 
@@ -933,11 +933,11 @@ extern uint32_t CombatEventT_CombatActorHitEvent_uiEventID;  // the event's id
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorContextChargingMovement_CombatActorHitEvent(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject10* object = static_cast<EventObject10*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatActorHitEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatActorHitEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorContextChargingMovement_CombatActorHitEvent
 
@@ -967,11 +967,11 @@ extern WorkRange* CombatPtr_ctor_CombatBehaviorThread(WorkRange* range, CombatBe
 extern void CombatEventSource_Unregister(WorkQueue* queue, uint32_t category, const WorkRange* range);
 
 void CombatBehaviorEventSink_dtor_CombatMeleeAttackEvent(uintptr_t handle) {
-    CombatBehaviorThread* context = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
     const uintptr_t index = handle ? handle - 0x11 : 0;
-    WorkQueue* queue = context->pController->pCombatController;
+    WorkQueue* queue = pthread->pController->pCombatController;
     WorkRange range;
-    const WorkRange* packed = CombatPtr_ctor_CombatBehaviorThread(&range, context, index);
+    const WorkRange* packed = CombatPtr_ctor_CombatBehaviorThread(&range, pthread, index);
     CombatEventSource_Unregister(queue, CombatEventT_CombatMeleeAttackEvent_uiEventID, packed);
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatMeleeAttackEvent
@@ -1012,11 +1012,11 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorFlipDynamicObject(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorFlipDynamicObject
 
@@ -1056,11 +1056,11 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorSideswipe(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorSideswipe
 
@@ -1100,11 +1100,11 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorSprintAway(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorSprintAway
 
@@ -1144,11 +1144,11 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorWithdraw(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatNonSupportContactEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorWithdraw
 
@@ -3319,14 +3319,14 @@ struct RefCounted
 
 RefCounted** BSTSmartPointer_operator_assign_CombatBehaviorChargingMovement(RefCounted** apThis, RefCounted* apObject)
 {
-	RefCounted* pOld = *apThis;
-	if (apObject != pOld)
+	RefCounted* ptmp = *apThis;
+	if (apObject != ptmp)
 	{
 		if (apObject)
 			_InterlockedIncrement(&apObject->uiRefCount);
 		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			delete pOld;
+		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+			delete ptmp;
 	}
 	return apThis;
 }
@@ -9086,11 +9086,11 @@ struct InlineObjectArray {
 uint32_t BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_24(InlineObjectArray* self, ArrayObject* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> > allocator(&self->storage);
-    uint32_t index = self->base.AddUninitialized(allocator, self->storage.capacityAndStorage & 0x7fffffffu,
+    uint32_t iindex = self->base.AddUninitialized(allocator, self->storage.capacityAndStorage & 0x7fffffffu,
                                                  sizeof(aValue));
-    if (index != UINT32_MAX)
-        new (self->storage.Data() + index) ArrayObject*(aValue);
-    return index;
+    if (iindex != UINT32_MAX)
+        new (self->storage.Data() + iindex) ArrayObject*(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AStarNode_CombatNavmeshSearchNode
 
@@ -9143,11 +9143,11 @@ void BSTArray_ConstructItems_CombatNavmeshSearchNode(HeapArrayParts* array, uint
 uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayParts* array, const ArrayItem28& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x28);
-    if (index != 0xffffffff) {
-        BSTArray_ConstructItems_CombatNavmeshSearchNode(array, index, 1, value);
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x28);
+    if (iindex != 0xffffffff) {
+        BSTArray_ConstructItems_CombatNavmeshSearchNode(array, iindex, 1, value);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140868db0  bspathfinding/astarsearch.h:372
@@ -11005,9 +11005,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail) {
-            Page* nxt = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
-            pAvail = nxt;
+            pAvail = pnext;
         }
     }
 }

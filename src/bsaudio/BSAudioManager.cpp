@@ -889,13 +889,13 @@ public:
 
 // src: PC_PDB_2019 0x141ac95d0
 bool BSAudioManager::SyncedPlaybackManager::HandleStop(BSGameSound& arSound) {
-    unsigned int uiID = arSound.uiSoundID;
-    SyncFamily* pFamily = FindFamily(uiID);
+    unsigned int uisoundID = arSound.uiSoundID;
+    SyncFamily* pFamily = FindFamily(uisoundID);
     bool bResult = false;
     if (pFamily) {
         int iIndex = -1;
         for (unsigned int i = 0; i < pFamily->iSize && iIndex == -1; ++i) {
-            if ((*pFamily)[i] == uiID)
+            if ((*pFamily)[i] == uisoundID)
                 iIndex = i;
         }
         bool bFailed = false;
@@ -3089,10 +3089,10 @@ extern "C" void BSAudioManager_ComposeMessage(BSAudioManager* self, int aMsg, ui
 {
     if ((self->unk20c & 1) != 0 || (uint32_t)(aMsg - 1) <= 1U) {
         BSSpinLock_Lock(&MessageSpinLock, 0);
-        void* cmd = BSAudioManager_AcquireMessage(self, aMsg, aID, aIntData, apPointerData, apAVOjbData, arVector);
+        void* pmsg = BSAudioManager_AcquireMessage(self, aMsg, aID, aIntData, apPointerData, apAVOjbData, arVector);
         int32_t idx = *reinterpret_cast<int32_t*>(self);
         void* list = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + idx * 8 + 8);
-        SoundMessageList_AddTail(list, cmd);
+        SoundMessageList_AddTail(list, pmsg);
         long val = MessageSpinLock_uiLockCount;
         long next = val - 1;
         if (next == 0) {
@@ -5273,10 +5273,10 @@ public:
 
 BSContainer::ForEachResult lambda_f892e5bfafb70d9bfaa1786740dfff0c::operator()(unsigned int auiGSID) const
 {
-    BSGameSound* pSound = 0;
-    if (__this->SoundMap.GetAt(auiGSID, pSound) && pSound->QPositionSet())
+    BSGameSound* pgameSound = 0;
+    if (__this->SoundMap.GetAt(auiGSID, pgameSound) && pgameSound->QPositionSet())
     {
-        fdist = pSound->GetLastDistanceToListener();
+        fdist = pgameSound->GetLastDistanceToListener();
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -5287,7 +5287,7 @@ BSContainer::ForEachResult lambda_f892e5bfafb70d9bfaa1786740dfff0c::operator()(u
 namespace ns_IsPossibleMultiMessage {
 bool IsPossibleMultiMessage(int aeMsg)
 {
-    bool valid = false;
+    bool bretval = false;
     switch (aeMsg)
     {
     case MMUTE:
@@ -5314,12 +5314,12 @@ bool IsPossibleMultiMessage(int aeMsg)
     case MSET_OUTPUT_MODEL:
     case MSET_EFFECT_CHAIN:
     case MSET_REVERB_INDEX:
-        valid = true;
+        bretval = true;
         break;
     default:
         break;
     }
-    return valid;
+    return bretval;
 }
 }   // namespace ns_IsPossibleMultiMessage
 
@@ -5896,29 +5896,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsi
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->Value;
-                    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* next = entry->pNext;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->Value;
+                    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->pNext = table->pTerminator;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -5948,29 +5948,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsi
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->Value;
-                    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* next = entry->pNext;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->Value;
+                    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->pNext = table->pTerminator;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -6007,39 +6007,39 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(HandleMap* map, BSTSc
     bool removed = false;
     if (apTable)
     {
-        BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* entry = apTable + ((map->capacity - 1) & auiHashValue);
-        if (entry->pNext)
+        BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* pentry = apTable + ((map->capacity - 1) & auiHashValue);
+        if (pentry->pNext)
         {
             BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* previous = 0;
             do
             {
-                if (entry->Key == arKey)
+                if (pentry->Key == arKey)
                 {
                     removed = true;
-                    arFunctor.Store(entry->Value);
-                    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* next = entry->pNext;
-                    if (next == map->chainEnd)
+                    arFunctor.Store(pentry->Value);
+                    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* pfree = pentry->pNext;
+                    if (pfree == map->chainEnd)
                     {
                         if (previous)
                         {
                             previous->pNext = map->chainEnd;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     }
                     else
                     {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pfree));
+                        pfree->pNext = 0;
                     }
                     ++map->freeCount;
                 }
                 else
                 {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != map->chainEnd);
+            } while (!removed && pentry != map->chainEnd);
         }
     }
     return removed;
@@ -6108,31 +6108,31 @@ struct RmTable {
 bool RmTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const uint32_t& arKey, OutFunctor& arFunctor) {
     bool removed = false;
     if (apTable) {
-        RmEntry* cur = &apTable[auiHashValue & (uiSize - 1)];
-        if (cur->pNext) {
+        RmEntry* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
             uint32_t k = arKey;
-            RmEntry* prev = 0;
+            RmEntry* pprev = 0;
             do {
-                if (cur->Key == k) {
-                    *arFunctor.pValueStore = cur->Value;
-                    RmEntry* next = cur->pNext;
+                if (pentry->Key == k) {
+                    *arFunctor.pValueStore = pentry->Value;
+                    RmEntry* pfree = pentry->pNext;
                     removed = true;
-                    if (next == pTerminator) {
-                        if (prev) {
-                            prev->pNext = pTerminator;
+                    if (pfree == pTerminator) {
+                        if (pprev) {
+                            pprev->pNext = pTerminator;
                         }
-                        cur->DestroyEntry();
+                        pentry->DestroyEntry();
                     } else {
-                        cur->DestroyEntry();
-                        memcpy_s(cur, sizeof(RmEntry), next, sizeof(RmEntry));
-                        next->pNext = 0;
+                        pentry->DestroyEntry();
+                        memcpy_s(pentry, sizeof(RmEntry), pfree, sizeof(RmEntry));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != pTerminator);
+            } while (!removed && pentry != pTerminator);
         }
     }
     return removed;
@@ -6201,25 +6201,25 @@ bool RmTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const
         RmEntry* cur = &apTable[auiHashValue & (uiSize - 1)];
         if (cur->pNext) {
             uint32_t k = arKey;
-            RmEntry* prev = 0;
+            RmEntry* pprev = 0;
             do {
                 if (cur->Key == k) {
                     *arFunctor.pValueStore = cur->Value;
-                    RmEntry* next = cur->pNext;
+                    RmEntry* pfree = cur->pNext;
                     removed = true;
-                    if (next == pTerminator) {
-                        if (prev) {
-                            prev->pNext = pTerminator;
+                    if (pfree == pTerminator) {
+                        if (pprev) {
+                            pprev->pNext = pTerminator;
                         }
                         BSTScatterTableKernel_DestructEntry_VolumeFadeDesc(cur);
                     } else {
                         BSTScatterTableKernel_DestructEntry_VolumeFadeDesc(cur);
-                        memcpy_s(cur, sizeof(RmEntry), next, sizeof(RmEntry));
-                        next->pNext = 0;
+                        memcpy_s(cur, sizeof(RmEntry), pfree, sizeof(RmEntry));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
+                    pprev = cur;
                     cur = cur->pNext;
                 }
             } while (!removed && cur != pTerminator);
@@ -6297,30 +6297,30 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* apTable, uint32_t auiHashValue, const uint32_t* arKey, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* prev = 0;
+        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* pprev = 0;
             do {
-                if (cur->Key == *arKey) {
-                    *arFunctor->pValueStore = cur->Value;
-                    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* next = cur->pNext;
+                if (pentry->Key == *arKey) {
+                    *arFunctor->pValueStore = pentry->Value;
+                    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
+                    if (pfree == sentinel) {
+                        if (pprev) {
+                            pprev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
+                        pentry->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
                     } else {
-                        cur->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), next, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), pfree, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -6350,28 +6350,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* previous = 0;
+        BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -6401,28 +6401,28 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            ScatterTableEntry* previous = 0;
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            ScatterTableEntry* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    ScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    ScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -6458,21 +6458,21 @@ bool Table::ConditionalRemoveAt(Entry* apTable, uint32_t auiHashValue, const uin
     bool bresult = false;
     if (apTable) {
         uint32_t mask = uiSize - 1;
-        Entry* cur = &apTable[auiHashValue & mask];
-        if (cur->pNext) {
+        Entry* pentry = &apTable[auiHashValue & mask];
+        if (pentry->pNext) {
             uint32_t k = arKey;
             Entry* prev = 0;
             do {
-                if (cur->Key == k) {
+                if (pentry->Key == k) {
                     bresult = true;
-                    Entry* next = cur->pNext;
+                    Entry* pfree = pentry->pNext;
                     Entry* sentinel_val = pTerminator;
-                    if (next == sentinel_val) {
+                    if (pfree == sentinel_val) {
                         if (prev) {
                             prev->pNext = sentinel_val;
                         }
-                        cur->pNext = 0;
-                        void* val = cur->Value;
+                        pentry->pNext = 0;
+                        void* val = pentry->Value;
                         if (val) {
                             long* ref = reinterpret_cast<long*>(val);
                             if (_InterlockedDecrement(ref) == 0) {
@@ -6480,23 +6480,23 @@ bool Table::ConditionalRemoveAt(Entry* apTable, uint32_t auiHashValue, const uin
                             }
                         }
                     } else {
-                        cur->pNext = 0;
-                        void* val = cur->Value;
+                        pentry->pNext = 0;
+                        void* val = pentry->Value;
                         if (val) {
                             long* ref = reinterpret_cast<long*>(val);
                             if (_InterlockedDecrement(ref) == 0) {
                                 SyncedSeekInfo_scalar_deleting_dtor(val, 1);
                             }
                         }
-                        memcpy_s(cur, sizeof(Entry), next, sizeof(Entry));
-                        next->pNext = 0;
+                        memcpy_s(pentry, sizeof(Entry), pfree, sizeof(Entry));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && cur != pTerminator);
+            } while (!bresult && pentry != pTerminator);
         }
     }
     return bresult;
@@ -6526,29 +6526,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_NiAVObjec
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* prev = 0;
+        BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
-                    BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* next = entry->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* pfree = pentry->pNext;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->pNext = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->pNext = table->sentinel;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr), next, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr), pfree, sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -6578,28 +6578,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_NiAVObject_pt
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* previous = 0;
+        BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -9814,16 +9814,16 @@ bool BSGameSoundScrapTree::InsertEntry(
     Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
     const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
-  const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  const unsigned uiused = apNode->size;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->keys[hi].key == arKey) {
+  if (hi < uiused && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.countAdded = 0;
       return true;
@@ -9833,20 +9833,20 @@ bool BSGameSoundScrapTree::InsertEntry(
   }
   EntryAccum accum;
   accum.right = 0;
-  Node *child = apNode->children[hi];
-  if (child) {
-    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+  Node *pnextNode = apNode->children[hi];
+  if (pnextNode) {
+    bool ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.entry.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < Capacity) {
-    apNode->BSTBTreePolicy_ShiftRight_BSGameSound(hi, size);
+  if (uiused < Capacity) {
+    apNode->BSTBTreePolicy_ShiftRight_BSGameSound(hi, uiused);
     new (apNode->keys + hi) Entry(accum.entry);
     apNode->children[hi + 1] = accum.right;
-    apNode->size = size + 1;
+    apNode->size = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -9926,15 +9926,15 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
 bool BSTBTreePolicy_InsertEntry_BSGameSound_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *arpNode;
+    Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int status = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BSGameSound_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (status != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_BSGameSound_PreviousValueInvokedDetect(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         Node* n = self->pAvailNodes;
         if (n != 0) {
             self->pAvailNodes = n->f30;
@@ -9943,13 +9943,13 @@ bool BSTBTreePolicy_InsertEntry_BSGameSound_BSTScrapSet(BSTBTreePolicy* self, No
             self->uiAllocatedSize += 6;
         }
         n->uiUsedEntries = 1;
-        n->f30 = cur;
+        n->f30 = pnode;
         n->f00 = accum.Entry;
         n->f38 = accum.pNode;
         *arpNode = n;
     }
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSGameSound_BSTScrapSet
 
@@ -10148,16 +10148,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_uint_BSGameSound(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -10188,16 +10188,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_uint_BSMultisound(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -10228,16 +10228,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_uint_BSSoundInfo(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -10326,16 +10326,16 @@ struct RefCounted {
 
 extern "C" void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
 {
-    Entry* entry = static_cast<Entry*>(self->pTable);
-    if (entry != nullptr) {
+    Entry* pentry = static_cast<Entry*>(self->pTable);
+    if (pentry != nullptr) {
         uint32_t uisize = self->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* ref = entry->unk08;
-                    entry->unk10 = nullptr;
+                if (pentry->unk10 != nullptr) {
+                    aFunctor(pentry, &pentry->unk08);
+                    void* ref = pentry->unk08;
+                    pentry->unk10 = nullptr;
                     if (ref != nullptr) {
                         if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
                             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -10345,7 +10345,7 @@ extern "C" void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(Cls* self,
                         }
                     }
                 }
-                entry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(entry) + 0x18);
+                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
             } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
@@ -10394,16 +10394,16 @@ struct RefCounted {
 
 extern "C" void BSTScatterTableBase_KillTable_VolumeFadeDesc(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
 {
-    Entry* entry = static_cast<Entry*>(self->pTable);
-    if (entry != nullptr) {
+    Entry* pentry = static_cast<Entry*>(self->pTable);
+    if (pentry != nullptr) {
         uint32_t uisize = self->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* ref = entry->unk08;
-                    entry->unk10 = nullptr;
+                if (pentry->unk10 != nullptr) {
+                    aFunctor(pentry, &pentry->unk08);
+                    void* ref = pentry->unk08;
+                    pentry->unk10 = nullptr;
                     if (ref != nullptr) {
                         if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
                             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -10413,7 +10413,7 @@ extern "C" void BSTScatterTableBase_KillTable_VolumeFadeDesc(Cls* self, void (*a
                         }
                     }
                 }
-                entry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(entry) + 0x18);
+                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
             } while (uisize != 0);
         }
         if (abFreeMemory != 0) {
@@ -10561,10 +10561,10 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_BSISoundCategory(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     Entry* pentry = table->entries;
     if (pentry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (pentry->pNext) {
                     aFunctor(pentry, &pentry->Value);
                     SharedBlock* shared = pentry->Value;
@@ -10577,7 +10577,7 @@ void BSTScatterTableBase_KillTable_BSISoundCategory(EntryTable* table, EntryCall
                     }
                 }
                 ++pentry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -10661,16 +10661,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_NiAVObject_BSISoundOutputModel(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -10832,18 +10832,18 @@ typedef void (__fastcall *FadeFunctor)(const BSISoundCategoryUtils::FadeType* pK
 
 void BSTScatterTableBase_KillTable_BSISoundCategoryUtils(FadeTable* table, FadeFunctor aFunctor, bool abFreeMemory)
 {
-    FadeEntry* pEntry = table->pTable;
-    if (pEntry != nullptr)
+    FadeEntry* pentry = table->pTable;
+    if (pentry != nullptr)
     {
         unsigned int i = table->uiSize;
-        for (; i != 0; ++pEntry)
+        for (; i != 0; ++pentry)
         {
             --i;
-            if (pEntry->pNext != nullptr)
+            if (pentry->pNext != nullptr)
             {
-                aFunctor(&pEntry->Key, &pEntry->Value);
-                CategoryFadeDesc* pPtr = pEntry->Value.pPtr;
-                pEntry->pNext = nullptr;
+                aFunctor(&pentry->Key, &pentry->Value);
+                CategoryFadeDesc* pPtr = pentry->Value.pPtr;
+                pentry->pNext = nullptr;
                 if (pPtr != nullptr && _InterlockedDecrement(&pPtr->uiRefCount) == 0)
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
@@ -11044,10 +11044,10 @@ struct BSTScatterTableBase {
 
 // Frees every block and empties the map; frees the slot table too when release is set.
 uint32_t BSTScatterTableBase_KillTable_BSSoundInfo_BSContainer(BSTScatterTableBase* map, void* aFunctor, bool abFreeMemory) {
-    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* slots = map->pTable;
-    if (slots) {
+    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* pentry = map->pTable;
+    if (pentry) {
         uint32_t uisize = map->uiSize;
-        BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* slot = slots;
+        BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* slot = pentry;
         while (uisize--) {
             if (slot->pNext) {
                 void* block = slot->Value;
@@ -11149,16 +11149,16 @@ bool BSTScatterTableKernel_SetAt_BSGameSound_NoOpPreviousValueFunctor(BSTScatter
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -11230,16 +11230,16 @@ bool BSTScatterTableKernel_SetAt_BSMultisound_NoOpPreviousValueFunctor(BSTScatte
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -11311,16 +11311,16 @@ bool BSTScatterTableKernel_SetAt_BSSoundInfo_NoOpPreviousValueFunctor(BSTScatter
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -11364,14 +11364,14 @@ struct Table {
 bool Table::Insert(Entry* entries, uint32_t auiHashValue, const Key& aKey, const Val& aValue) {
     bool inserted = false;
     if (entries) {
-        Entry* slot = &entries[(uiSize - 1) & auiHashValue];
+        Entry* phead = &entries[(uiSize - 1) & auiHashValue];
         Key k = aKey;
-        if (!slot->pNext) {
-            FillEntry(slot, k, aValue, pTerminator);
+        if (!phead->pNext) {
+            FillEntry(phead, k, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            Entry* cur = slot;
+            Entry* cur = phead;
             bool found = false;
             do {
                 if (cur->key == k) {
@@ -11387,19 +11387,19 @@ bool Table::Insert(Entry* entries, uint32_t auiHashValue, const Key& aKey, const
                 Entry* spare = BSTScatterTableKernel_GetNewEntry_SndCallbackEntry(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
                     Entry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        FillEntry(spare, aKey, aValue, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        FillEntry(spare, aKey, aValue, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         Entry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(Entry), slot, sizeof(Entry));
+                        memcpy_s(spare, sizeof(Entry), phead, sizeof(Entry));
                         prev->pNext = spare;
-                        FillEntry(slot, aKey, aValue, pTerminator);
+                        FillEntry(phead, aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }
@@ -11474,13 +11474,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -11494,18 +11494,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CategoryChangeCrossfade(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -11569,13 +11569,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -11588,18 +11588,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SyncedSeekInfo(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -11674,13 +11674,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -11694,18 +11694,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_VolumeFadeDesc(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -11773,13 +11773,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_NiAVObject* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* cur = entry;
+            BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -11793,18 +11793,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject*
                 BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPointer_NiAVObject(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), entry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), phead, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -11852,13 +11852,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     BSTSmartPointer_operator_assign_BSAudioManager(&cur->Value, aValue);
@@ -11871,18 +11871,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSISoundCategory(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -11953,16 +11953,16 @@ bool BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_NoOpPreviousValueFunc
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BSISoundOutputModel_ptr_float* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_BSISoundOutputModel_ptr_float* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -12003,13 +12003,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -12023,22 +12023,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSISoundOutputModel(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -12113,13 +12113,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -12133,18 +12133,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSISoundCategoryUtils(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -15574,16 +15574,16 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 SharedBlock** BSTSmartPointer_operator_assign_BSAudioManager(SharedBlock** self, SharedBlock** aRhs)
 {
     SharedBlock* block = *aRhs;
-    SharedBlock* previous = *self;
-    if (block != previous) {
+    SharedBlock* ptmp = *self;
+    if (block != ptmp) {
         if (block)
             _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
         *self = block;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
-            BSTScatterTableBase_KillTable_BSISoundCategoryUtils(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
+        if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
+            BSTScatterTableBase_KillTable_BSISoundCategoryUtils(ptmp->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, 0);
         }
     }
     return self;
@@ -15622,18 +15622,18 @@ void BSTScatterTableBase_KillTable_BSISoundCategoryUtils(SharedPayload* payload,
 
 SharedPointer* BSTSmartPointer_operator_assign_BSAudioManager_2(SharedPointer* pointer, SharedContents* apRhs)
 {
-    SharedContents* previous = pointer->pPtr;
-    if (apRhs != previous)
+    SharedContents* ptmp = pointer->pPtr;
+    if (apRhs != ptmp)
     {
         if (apRhs)
             _InterlockedIncrement(&apRhs->references);
         pointer->pPtr = apRhs;
-        if (previous && !_InterlockedDecrement(&previous->references))
+        if (ptmp && !_InterlockedDecrement(&ptmp->references))
         {
-            BSTScatterTableBase_KillTable_BSISoundCategoryUtils(previous->GetPayload(), BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
+            BSTScatterTableBase_KillTable_BSISoundCategoryUtils(ptmp->GetPayload(), BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
         }
     }
     return pointer;
@@ -15657,16 +15657,16 @@ void SyncedSeekInfo_scalar_deleting_dtor(RefObject* object, int decrement);
 RefPointer* BSTSmartPointer_operator_assign_SyncedSeekInfo_BSTSmartPointerIntrusiveRefCount_BSAudioManager(RefPointer* target, RefPointer* aRhs)
 {
     RefObject* newPointer = aRhs->pPtr;
-    RefObject* oldPointer = target->pPtr;
-    if (newPointer != oldPointer)
+    RefObject* ptmp = target->pPtr;
+    if (newPointer != ptmp)
     {
         if (newPointer != NULL)
             _InterlockedIncrement(&newPointer->uiRefCount);
         target->pPtr = newPointer;
-        if (oldPointer != NULL)
+        if (ptmp != NULL)
         {
-            if (_InterlockedDecrement(&oldPointer->uiRefCount) == 0)
-                SyncedSeekInfo_scalar_deleting_dtor(oldPointer, 1);
+            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+                SyncedSeekInfo_scalar_deleting_dtor(ptmp, 1);
         }
     }
     return target;
@@ -15683,15 +15683,15 @@ struct RefPtr {
 
 RefPtr* BSTSmartPointer_operator_assign_SyncedSeekInfo_BSTSmartPointerIntrusiveRefCount_BSAudioManager_2(RefPtr* self, void* apRhs)
 {
-    void* rcx = self->pPtr;
-    if (apRhs != rcx) {
+    void* ptmp = self->pPtr;
+    if (apRhs != ptmp) {
         if (apRhs != 0) {
             _InterlockedIncrement((long*)apRhs);
         }
         self->pPtr = apRhs;
-        if (rcx != 0) {
-            if (_InterlockedDecrement((long*)rcx) == 0) {
-                SyncedSeekInfo_scalar_deleting_dtor(rcx, 1);
+        if (ptmp != 0) {
+            if (_InterlockedDecrement((long*)ptmp) == 0) {
+                SyncedSeekInfo_scalar_deleting_dtor(ptmp, 1);
             }
         }
     }
@@ -17170,11 +17170,11 @@ struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray : BSTArrayHeapAl
 uint32_t BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray::Add(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent**>(data)[index]) BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent**>(data)[iindex]) BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSAudioUtil
 
@@ -17191,11 +17191,11 @@ struct BSTSmallArrayUint2PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTSmallArrayUint2PtrArray::Add(BSTSmallArrayUint2* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTSmallArrayUint2*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTSmallArrayUint2**>(data)[index]) BSTSmallArrayUint2*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTSmallArrayUint2*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTSmallArrayUint2**>(data)[iindex]) BSTSmallArrayUint2*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_Add
 
@@ -17231,13 +17231,13 @@ uint32_t BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArra
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add
 
@@ -17264,12 +17264,12 @@ uint32_t BSTArray_BSGameSound_BSScrapArrayAllocator_Add(ScrapPointerArray* array
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_Add
 
@@ -17330,17 +17330,17 @@ uint32_t BSTArray<T, Allocator>::Add(T&& amValue)
     HeapAllocatorFunctor arFunctor;
     arFunctor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     arFunctor.allocator = this;
-    uint32_t index = base.AddUninitialized(
+    uint32_t iindex = base.AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(arFunctor), allocSize, sizeof(T));
     arFunctor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
-    T* element = &pBuffer[index];
-    if (element != nullptr)
+    T* ploc = &pBuffer[iindex];
+    if (ploc != nullptr)
     {
-        element->uiHash = amValue.uiHash;
-        element->uiSource = amValue.uiSource;
-        BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(&element->WaitingA, &amValue.WaitingA);
+        ploc->uiHash = amValue.uiHash;
+        ploc->uiSource = amValue.uiSource;
+        BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(&ploc->WaitingA, &amValue.WaitingA);
     }
-    return index;
+    return iindex;
 }
 
 template class BSTArray<PendingAudioIO, BSTArrayHeapAllocator>;
@@ -18311,9 +18311,9 @@ void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* next = list->pAvail->pNext;
+            BSTObjectArena_BSGameSound_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }

@@ -383,9 +383,9 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
 {
     bool ok = true;
     TESForm_LoadForm(apFile);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 'DNBO':
             LoadBounds(apFile);
             break;
@@ -486,7 +486,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return ok;
 }
@@ -1252,24 +1252,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2
 

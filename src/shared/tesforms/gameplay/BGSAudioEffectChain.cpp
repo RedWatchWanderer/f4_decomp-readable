@@ -1003,11 +1003,11 @@ struct BSIAudioEffectParametersPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSIAudioEffectParametersPtrArray::BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add(BSIAudioEffectParameters* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSIAudioEffectParameters*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSIAudioEffectParameters**>(data)[index]) BSIAudioEffectParameters*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSIAudioEffectParameters*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSIAudioEffectParameters**>(data)[iindex]) BSIAudioEffectParameters*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add
 
@@ -1189,25 +1189,25 @@ struct EntryTable
 
 BSTScatterTableEntry* EntryTable::BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const
 {
-    BSTScatterTableEntry* found = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable)
     {
         const size_t bucket = static_cast<size_t>(capacity - 1) & static_cast<size_t>(aHashValue);
-        BSTScatterTableEntry* entry = apTable + bucket;
-        if (entry && entry->pNext)
+        BSTScatterTableEntry* pentry = apTable + bucket;
+        if (pentry && pentry->pNext)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    found = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != chainEnd);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != chainEnd);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2
 

@@ -555,24 +555,24 @@ bool TESForm_FormIDMatchesWithoutIndex(const TESForm* apForm, unsigned int aiFor
 
 bool BGSDialogueBranch_BelongsInGroup(BGSDialogueBranch* self, FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
-    bool result = false;
+    bool bretval = false;
     if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString)
     {
         TESForm* quest = self->pQuest;
         if (quest)
         {
             if (abAllowParentGroups)
-                result = quest->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
-            if (!result)
+                bretval = quest->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
+            if (!bretval)
             {
                 if (apGroupFORM->iFormID == 10 && TESForm_FormIDMatchesWithoutIndex(quest, apGroupFORM->flags))
-                    result = true;
+                    bretval = true;
                 else if (apGroupFORM->iFormID == 0 && apGroupFORM->flags == formEnumString_119_iFormString)
-                    result = true;
+                    bretval = true;
             }
         }
     }
-    return result;
+    return bretval;
 }
 }   // namespace ns_BGSDialogueBranch_BelongsInGroup
 

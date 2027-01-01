@@ -185,23 +185,23 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
   if (current && current->PackData.cPackType == PTYPE_ALARM) {
     AlarmPackage *package = static_cast<AlarmPackage *>(current);
     bool bFactionAlarm = false;
-    Actor *speaker = 0;
+    Actor *pCriminal = 0;
     if (package->pPackTarg) {
       Handle handle;
       Handle *result = PackageTarget_GetTargReference(package->pPackTarg, &handle);
       RefPointer sptarget;
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(*result, sptarget);
-      speaker = static_cast<Actor *>(sptarget.m_pObject);
+      pCriminal = static_cast<Actor *>(sptarget.m_pObject);
     }
-    if (speaker == pPlayer && pPlayer->iJailSentence > 0)
+    if (pCriminal == pPlayer && pPlayer->iJailSentence > 0)
       PlayerCharacter_SetEscaping(pPlayer, true, false);
-    if (speaker && speaker->pCurrentProcess) {
-      if (AIProcess_GetEndAlarm(speaker->pCurrentProcess)) {
+    if (pCriminal && pCriminal->pCurrentProcess) {
+      if (AIProcess_GetEndAlarm(pCriminal->pCurrentProcess)) {
         Actor_StopAlarmOnActor(apActor);
         return;
       }
     }
-    if (speaker == pPlayer && !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x40))
+    if (pCriminal == pPlayer && !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x40))
       Actor_StopMoving(apActor, 1.0f);
     bool bAttack = false;
     if (Actor_IsInSittingSleepingState(apActor, false)) {
@@ -222,22 +222,22 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
     if (!HasFlag(apActor, 30)) {
       bool bAllowWarn = true;
 
-      for (BSSimpleList<Crime *> *node = &package->Crimes; node;) {
-        Crime *crime = node->m_item;
-        if (!crime)
+      for (BSSimpleList<Crime *> *plist = &package->Crimes; plist;) {
+        Crime *pcrime = plist->m_item;
+        if (!pcrime)
           break;
         RefPointer spcrimeRef;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(crime->GetRefHandle(), spcrimeRef);
-        if (!crime->bguardrespond)
-          TaskQueueInterface_pInstance->QueueCallForHelp(apActor, crime);
-        if (crime->bguardrespond) {
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pcrime->GetRefHandle(), spcrimeRef);
+        if (!pcrime->bguardrespond)
+          TaskQueueInterface_pInstance->QueueCallForHelp(apActor, pcrime);
+        if (pcrime->bguardrespond) {
           bAllowWarn = false;
         } else {
           ActorPointer spcrimeAct;
-          BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(crime->GetActorHandle(), spcrimeAct);
-          int type = crime->ecrime;
+          BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(pcrime->GetActorHandle(), spcrimeAct);
+          int type = pcrime->ecrime;
           if (static_cast<unsigned>(type) <= 1 && spcrimeAct.m_pObject == pPlayer) {
-            TESForm *form = crime->pOwnership;
+            TESForm *form = pcrime->pOwnership;
             TESFaction *faction = 0;
             if (form && form->cFormType == FACT_ID)
               faction = static_cast<TESFaction *>(form);
@@ -248,33 +248,33 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
           }
         }
         if (!bAttack) {
-          if (crime->ecrime > PackageNS::CRIME_TYPE_TRESPASS) {
+          if (pcrime->ecrime > PackageNS::CRIME_TYPE_TRESPASS) {
             if (spcrimeRef.m_pObject == apActor)
               bAttack = true;
-          } else if (Actor_GetShouldAttackActor(apActor, speaker, -1)) {
+          } else if (Actor_GetShouldAttackActor(apActor, pCriminal, -1)) {
             bAttack = true;
           }
         }
-        node = node->m_pkNext;
+        plist = plist->m_pkNext;
       }
 
       if (bAttack) {
         Actor_EndInterruptPackage(apActor, false);
-        AIProcess_EnterCombat(process, apActor, speaker, 0);
+        AIProcess_EnterCombat(process, apActor, pCriminal, 0);
         return;
       } else if (bAllowWarn) {
         if (bFactionAlarm) {
-          if (speaker && HasFlag(speaker, 15)) {
+          if (pCriminal && HasFlag(pCriminal, 15)) {
             Actor_EndInterruptPackage(apActor, false);
             Actor_SetAngryAtPlayer(apActor, true);
-            AIProcess_EnterCombat(process, apActor, speaker, 0);
+            AIProcess_EnterCombat(process, apActor, pCriminal, 0);
             return;
           } else {
             AIProcess_AddToProcedureIndexRunning(process, apActor, 3);
           }
-        } else if (speaker && IsTrespassing(speaker)) {
+        } else if (pCriminal && IsTrespassing(pCriminal)) {
           Actor_EndInterruptPackage(apActor, false);
-          TrespassPackage *ptrespack = speaker->spExtraList.pPtr->GetTrespassPackage();
+          TrespassPackage *ptrespack = pCriminal->spExtraList.pPtr->GetTrespassPackage();
           if (ptrespack)
             ptrespack->ModWarning(0);
           Actor_InitiateTresPassPackage(apActor, ptrespack);
@@ -283,10 +283,10 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
         }
       } else {
         TESPackage *extra = apActor->spExtraList.pPtr->GetPackageExtra();
-        if (speaker != pPlayer && !(extra && extra->PackData.cPackType == PTYPE_SLEEP &&
+        if (pCriminal != pPlayer && !(extra && extra->PackData.cPackType == PTYPE_SLEEP &&
                                     extra->IsActorAtLocation(apActor, false, -1.0f, false))) {
           AIProcess_AddToProcedureIndexRunning(process, apActor, 4);
-        } else if (speaker == pPlayer && IsTrespassing(speaker)) {
+        } else if (pCriminal == pPlayer && IsTrespassing(pCriminal)) {
           Handle targetHandle = hPlayer_2;
           AIProcess_SetTarget(process, apActor, &targetHandle);
           AIProcess_ProcessFollow(process, apActor, false, -1, false);

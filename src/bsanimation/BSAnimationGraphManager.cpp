@@ -689,17 +689,17 @@ bool BSAnimationGraphManager::QueryAnimations(float afDeltaTime, BSTObjectArena<
 {
     BSSpinLock* lock = const_cast<BSSpinLock*>(&slUpdateLock);
     lock->Lock();
-    uint32_t index = aiGraphIndexToCheck;
+    uint32_t uiindexToCheck = aiGraphIndexToCheck;
     if (aiGraphIndexToCheck < 0)
-        index = uiActiveGraph;
+        uiindexToCheck = uiActiveGraph;
     bool result = false;
-    if (index < spGraphA.iSize) {
+    if (uiindexToCheck < spGraphA.iSize) {
         BShkbAnimationGraph* const* graphs;
         if (spGraphA.capacity & 0x80000000)
             graphs = spGraphA.data.local;
         else
             graphs = spGraphA.data.heap;
-        BShkbAnimationGraph* graph = graphs[index];
+        BShkbAnimationGraph* graph = graphs[uiindexToCheck];
         result = graph->QueryAnimationsImpl(afDeltaTime, arAnimationsA);
     }
     if (lock)
@@ -1299,12 +1299,12 @@ bool BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph>, BSTObjectArenaScrapAll
     }
     else if (arDestArray.InitialReserve(Size))
     {
-        unsigned int uiIndex = 0;
-        const unsigned int uiDestSize = arDestArray.QSize();
+        unsigned int index = 0;
+        const unsigned int originalSize = arDestArray.QSize();
         for (auto& rItem : *this)
         {
-            if (uiIndex < uiDestSize)
-                arDestArray[uiIndex++] = rItem;
+            if (index < originalSize)
+                arDestArray[index++] = rItem;
             else
                 arDestArray.Add(rItem);
         }
@@ -1348,10 +1348,10 @@ uint32_t EntryArray::Find_BSAnimationGraphChannel(SearchContext* arValue, uint32
     const uint32_t isize = count;
     const uint32_t missing = uint32_t(-1);
     uint32_t iretIndex = missing;
-    for (uint32_t index = aiStartIndex; index < isize && iretIndex == missing; ++index)
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == missing; ++i)
     {
-        if (arFunctor(entries[index], arValue))
-            iretIndex = index;
+        if (arFunctor(entries[i], arValue))
+            iretIndex = i;
     }
     return iretIndex;
 }
@@ -2090,17 +2090,17 @@ struct BSTSmartPointer_BShkbAnimationGraph {
 BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_BShkbAnimationGraph::BSTSmartPointer_operator_assign_BSAnimationGraphManager(const BSTSmartPointer_BShkbAnimationGraph& aRhs)
 {
     BShkbAnimationGraph* newObject = aRhs.pPtr;
-    BShkbAnimationGraph* oldObject = pPtr;
-    if (newObject != oldObject)
+    BShkbAnimationGraph* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2938,12 +2938,12 @@ struct InlineArr {
 
 void target(InlineArr* self, uint32_t aiStartIndex, uint32_t aiCount) {
     SmartPtr* base = (self->flags & 0x80000000u) ? (SmartPtr*)self->inlineBuf : self->ptr;
-    SmartPtr* it = base + aiStartIndex;
+    SmartPtr* ploc = base + aiStartIndex;
     if (aiCount) {
         uint64_t n = aiCount;
         do {
-            it->~SmartPtr();
-            ++it;
+            ploc->~SmartPtr();
+            ++ploc;
         } while (--n);
     }
 }
@@ -2986,21 +2986,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &table[hash & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = key;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 
 // @f4 0x14160d0d0  bscore/BSTScatterTable.h:1133
@@ -3721,7 +3721,7 @@ void BSTArray_DestructItems_BShkbAnimationGraph_8(BSTArray* array, uint32_t firs
 
 bool BSTArray_SetSize_BShkbAnimationGraph(BSTArray* array, uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         RefObject** items = array->GetItems();
         if (items) {
@@ -3739,16 +3739,16 @@ bool BSTArray_SetSize_BShkbAnimationGraph(BSTArray* array, uint32_t aiNewSize)
             array->iSize = 0;
         }
     } else if (aiNewSize == array->iSize) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = array->capacity & 0x7FFFFFFF;
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = BSTSmallArrayHeapAllocatorCore_Allocate(array, aiNewSize, 8, 8);
+                bres = BSTSmallArrayHeapAllocatorCore_Allocate(array, aiNewSize, 8, 8);
             } else {
-                result = BSTSmallArrayHeapAllocatorCore_Reallocate(array, aiNewSize, array->iSize, 0, 0, 8, 8);
+                bres = BSTSmallArrayHeapAllocatorCore_Reallocate(array, aiNewSize, array->iSize, 0, 0, 8, 8);
             }
-            if (result) {
+            if (bres) {
                 BSTArray_ConstructDefaultItems_BShkbAnimationGraph(array, array->iSize, aiNewSize - array->iSize);
             }
         } else if (aiNewSize < array->iSize) {
@@ -3757,10 +3757,10 @@ bool BSTArray_SetSize_BShkbAnimationGraph(BSTArray* array, uint32_t aiNewSize)
             BSTArray_ConstructDefaultItems_BShkbAnimationGraph(array, array->iSize, aiNewSize - array->iSize);
         }
     }
-    if (result) {
+    if (bres) {
         array->iSize = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BShkbAnimationGraph
 

@@ -621,15 +621,15 @@ void ScriptLocals::SetVariable(uint32_t auiID, float value)
     BSSimpleList_SCRIPT_LOCAL_ptr* pList = m_pLocalList;
     while (pList)
     {
-        SCRIPT_LOCAL* entry = pList->m_item;
-        if (!entry)
+        SCRIPT_LOCAL* pLocal = pList->m_item;
+        if (!pLocal)
         {
             return;
         }
         pList = pList->m_pkNext;
-        if (entry->uiID == auiID)
+        if (pLocal->uiID == auiID)
         {
-            entry->fValue = value;
+            pLocal->fValue = value;
             InvalidateValueCache(this, auiID);
             return;
         }
@@ -674,8 +674,8 @@ float ScriptLocals::GetVariable(uint32_t auiID, const Script* apScript) const {
     }
 
     if (!pVar) {
-        for (const BSSimpleList_SCRIPT_LOCAL_ptr* pNode = m_pLocalList; pNode && (pNode->m_pkNext || pNode->m_item); pNode = pNode->m_pkNext) {
-            ScriptVariable* pCur = pNode->m_item;
+        for (const BSSimpleList_SCRIPT_LOCAL_ptr* plist = m_pLocalList; plist && (plist->m_pkNext || plist->m_item); plist = plist->m_pkNext) {
+            ScriptVariable* pCur = plist->m_item;
             if (pCur->uiID == auiID) {
                 pVar = pCur;
                 break;
@@ -833,8 +833,8 @@ public:
 // src: PC_PDB_2019 0x1404e1320
 void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    const uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < count; ++i) {
+    const uint32_t isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < isaveGameCount; ++i) {
         float fvalue = 0.0f;
         uint32_t ivarID = 0;
         apLoadGameBuffer->LoadDataEndian(&ivarID, 4, 4);
@@ -1538,14 +1538,14 @@ void    BSStringT_char_1_DynamicMemoryManagementPol_Set(void* name, const char* 
 
 bool Script::Load(TESFile* pFile)
 {
-    ScriptVariable* local = 0;
+    ScriptVariable* pNewVariable = 0;
     if (TESFile_GetTESForm(pFile) != SCPT_ID)
         return false;
     TESForm_LoadForm(this, pFile);
-    int32_t chunk = TESFile_GetTESChunk(pFile);
-    while (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(pFile);
+    while (chunkid) {
         {
-            switch (chunk) {
+            switch (chunkid) {
             case 'DNBO':
                 LoadBounds(pFile);
                 break;
@@ -1580,11 +1580,11 @@ bool Script::Load(TESFile* pFile)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     ScriptVariable* mem = (ScriptVariable*)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
                     if (mem)
-                        local = ScriptVariable_ctor_TESScriptVariable(mem);
+                        pNewVariable = ScriptVariable_ctor_TESScriptVariable(mem);
                     else
-                        local = 0;
-                    ScriptVariable_Load(local, pFile);
-                    if (local) {
+                        pNewVariable = 0;
+                    ScriptVariable_Load(pNewVariable, pFile);
+                    if (pNewVariable) {
                     ListNode* node = &listVariables;
                     while (node->next)
                         node = node->next;
@@ -1593,14 +1593,14 @@ bool Script::Load(TESFile* pFile)
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         ListNode* added = (ListNode*)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
                         if (added) {
-                            added->item = local;
+                            added->item = pNewVariable;
                             added->next = 0;
                         } else {
                             added = 0;
                         }
                         node->next = added;
                     } else {
-                        node->item = local;
+                        node->item = pNewVariable;
                     }
                     }
                 }
@@ -1635,21 +1635,21 @@ bool Script::Load(TESFile* pFile)
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    SCRIPT_REFERENCED_OBJECT* ref = (SCRIPT_REFERENCED_OBJECT*)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
-                    if (ref) {
-                        ref->cEditorID_pString = 0;
-                        ref->unk08 = 0;
-                        ref->pForm = 0;
-                        ref->uiVariableID = 0;
+                    SCRIPT_REFERENCED_OBJECT* pNewItem = (SCRIPT_REFERENCED_OBJECT*)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+                    if (pNewItem) {
+                        pNewItem->cEditorID_pString = 0;
+                        pNewItem->unk08 = 0;
+                        pNewItem->pForm = 0;
+                        pNewItem->uiVariableID = 0;
                     } else {
-                        ref = 0;
+                        pNewItem = 0;
                     }
                     uint32_t value;
                     TESFile_GetChunkData_uint(pFile, &value, 4);
-                    if (chunk == 'ORCS')
-                        ref->pForm = value;
+                    if (chunkid == 'ORCS')
+                        pNewItem->pForm = value;
                     else
-                        ref->uiVariableID = value;
+                        pNewItem->uiVariableID = value;
                     ListNode* node = &listRefObjects;
                     while (node->next)
                         node = node->next;
@@ -1658,14 +1658,14 @@ bool Script::Load(TESFile* pFile)
                             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         ListNode* added = (ListNode*)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
                         if (added) {
-                            added->item = ref;
+                            added->item = pNewItem;
                             added->next = 0;
                         } else {
                             added = 0;
                         }
                         node->next = added;
                     } else {
-                        node->item = ref;
+                        node->item = pNewItem;
                     }
                 }
                 break;
@@ -1676,12 +1676,12 @@ bool Script::Load(TESFile* pFile)
                 TESFile_GetChunkData_uint(pFile, m_header, 0x14);
                 break;
             case 'RVCS':
-                if (local) {
+                if (pNewVariable) {
                     AutoScrapBuffer buffer;
                     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, pFile->m_actualChunkSize, 8);
                     char* text = buffer.pPtr;
                     TESFile_GetChunkData_uint(pFile, text, 0x200);
-                    BSStringT_char_1_DynamicMemoryManagementPol_Set(local->name, text, 0);
+                    BSStringT_char_1_DynamicMemoryManagementPol_Set(pNewVariable->name, text, 0);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 }
                 break;
@@ -1689,7 +1689,7 @@ bool Script::Load(TESFile* pFile)
         }
         if (!TESFile_NextChunk(pFile))
             break;
-        chunk = TESFile_GetTESChunk(pFile);
+        chunkid = TESFile_GetTESChunk(pFile);
     }
     return true;
 }
@@ -1825,9 +1825,9 @@ public:
 ScriptLocals* Script::CloneLocals()
 {
     MemoryContextScope scope(0x14);
-    ScriptLocals* pLocals = new ScriptLocals;
-    pLocals->Init(this, CreateLocalList());
-    return pLocals;
+    ScriptLocals* sl = new ScriptLocals;
+    sl->Init(this, CreateLocalList());
+    return sl;
 }
 }   // namespace ns_Script_CloneLocals
 
@@ -1892,8 +1892,8 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
     BSSimpleList<ScriptVariable*>* pVariables = &listVariables;
     if (pVariables != nullptr) {
         do {
-            ScriptVariable* pVariable = pVariables->m_item;
-            if (pVariable == nullptr)
+            ScriptVariable* pVar = pVariables->m_item;
+            if (pVar == nullptr)
                 break;
             pVariables = pVariables->m_pkNext;
 
@@ -1902,9 +1902,9 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
             void* pLocalMem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (unsigned)sizeof(SCRIPT_LOCAL), 0, false);
             if (pLocalMem != nullptr) {
                 SCRIPT_LOCAL* pLocal = (SCRIPT_LOCAL*)pLocalMem;
-                pLocal->bIsInteger = pVariable->data.bIsInteger;
-                pLocal->uiID = pVariable->data.uiID;
-                pLocal->fValue = pVariable->data.fValue;
+                pLocal->bIsInteger = pVar->data.bIsInteger;
+                pLocal->uiID = pVar->data.uiID;
+                pLocal->fValue = pVar->data.fValue;
 
                 BSSimpleList<SCRIPT_LOCAL*>* pLast = pList;
                 while (pLast->m_pkNext != nullptr)
@@ -2474,23 +2474,23 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
     if (!apParameters)
         return false;
 
-    short paramCount = *(short*)(apCompiledParams + auiOffset);
+    short sActualParamCount = *(short*)(apCompiledParams + auiOffset);
     auiOffset += 2;
 
     va_list argList;
     va_start(argList, apScriptLocals);
 
-    for (short n = 0; n < paramCount; ++n)
+    for (short n = 0; n < sActualParamCount; ++n)
     {
         if (scriptParameterDefs[apParameters[n].eParamType].isReference)
         {
             if (apCompiledParams[auiOffset++] != 0x72)
                 return false;
 
-            short referenceIndex = *(short*)(apCompiledParams + auiOffset);
+            short sRefObjectIndex = *(short*)(apCompiledParams + auiOffset);
             auiOffset += 2;
 
-            SCRIPT_REFERENCED_OBJECT* referencedObject = apScript->GetReferencedObject(referenceIndex, apScriptLocals);
+            SCRIPT_REFERENCED_OBJECT* referencedObject = apScript->GetReferencedObject(sRefObjectIndex, apScriptLocals);
 
             if (apScript->GetIsCompiled() && referencedObject && referencedObject->pForm)
             {
@@ -3841,35 +3841,35 @@ struct Script {
 void Script::RunDelayedScriptActionsOnReferences() {
   EnterCriticalSection(&Script_ScriptRefListCrit);
   while (Script_ReferencesToEnable.m_pkNext || Script_ReferencesToEnable.m_item) {
-    TESObjectREFR *ref = Script_ReferencesToEnable.m_item;
+    TESObjectREFR *pref = Script_ReferencesToEnable.m_item;
     popFront(Script_ReferencesToEnable);
-    TESObjectREFR_Enable(ref, true);
+    TESObjectREFR_Enable(pref, true);
   }
   while (Script_ReferencesToDisable.m_pkNext || Script_ReferencesToDisable.m_item) {
-    TESObjectREFR *ref = Script_ReferencesToDisable.m_item;
+    TESObjectREFR *pref = Script_ReferencesToDisable.m_item;
     popFront(Script_ReferencesToDisable);
-    ref->methods->disable(ref);
+    pref->methods->disable(pref);
   }
   for (ReferenceList *plist = &Script_ReferencesToFadeDisable; plist;) {
     ReferenceList *pnext = plist->m_pkNext;
     if (!pnext && !plist->m_item)
       break;
-    TESObjectREFR *ref = plist->m_item;
-    SceneState *scene = ref->methods->get3D(ref);
+    TESObjectREFR *pref = plist->m_item;
+    SceneState *scene = pref->methods->get3D(pref);
     if (!scene || !scene->testFlag(14) ||
         !(scene = scene->methods->getRoot(scene)) ||
         (!scene->testFlag(15) && BSFadeNode_bFadeEnabled && scene->fade <= 0.0f)) {
-      ref->methods->disable(ref);
-      removeReference(Script_ReferencesToFadeDisable, ref);
+      pref->methods->disable(pref);
+      removeReference(Script_ReferencesToFadeDisable, pref);
       pnext = plist != &Script_ReferencesToFadeDisable ? pnext : &Script_ReferencesToFadeDisable;
     }
     plist = pnext;
   }
   while (Script_ReferencesToDelete.m_pkNext || Script_ReferencesToDelete.m_item) {
-    TESObjectREFR *ref = Script_ReferencesToDelete.m_item;
+    TESObjectREFR *pref = Script_ReferencesToDelete.m_item;
     popFront(Script_ReferencesToDelete);
     unsigned handle;
-    DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(ref, &handle));
+    DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(pref, &handle));
   }
   LeaveCriticalSection(&Script_ScriptRefListCrit);
 }

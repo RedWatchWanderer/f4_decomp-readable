@@ -141,17 +141,17 @@ bool BShkbUtils::GraphInspectionFromNode(const BShkbUtils::GraphInspectionConfig
                                          hkbContext& arContext,
                                          hkbNode& arNode)
 {
-    hkbBehaviorGraph* pRootBehavior = arContext.m_rootBehavior;
-    if (pRootBehavior == nullptr)
-        pRootBehavior = arContext.m_character->m_behaviorGraph;
+    hkbBehaviorGraph* pgraph = arContext.m_rootBehavior;
+    if (pgraph == nullptr)
+        pgraph = arContext.m_character->m_behaviorGraph;
 
     bool breturnVal = false;
-    if (pRootBehavior != nullptr)
+    if (pgraph != nullptr)
     {
         bool bShouldInspect = arConfig.bInitiallyInactive;
         if (!bShouldInspect)
         {
-            if (pRootBehavior == &arNode ? (bool)pRootBehavior->m_isActive : pRootBehavior->isActive(&arNode))
+            if (pgraph == &arNode ? (bool)pgraph->m_isActive : pgraph->isActive(&arNode))
                 bShouldInspect = true;
         }
         if (bShouldInspect)

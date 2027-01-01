@@ -79,16 +79,16 @@ void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
         }
     }
     self->m_pkOwner = NiStream_GetObjectFromLinkID(src);
-    uint16_t i = 0;
+    uint16_t us = 0;
     if (src->m_BSStreamHeader_uiVersion - 0x16 <= 6) {
         NiStream_GetObjectFromLinkID(src);
         self->spAnimNotesA = 0;
-        self->usNumNotes = i;
+        self->usNumNotes = us;
     }
-    if (src->m_BSStreamHeader_uiVersion > 0x1c && i < self->usNumNotes) {
+    if (src->m_BSStreamHeader_uiVersion > 0x1c && us < self->usNumNotes) {
         do {
             SeqRefObj* item = NiStream_GetObjectFromLinkID(src);
-            SeqRefObj** slot = &self->spAnimNotesA[i];
+            SeqRefObj** slot = &self->spAnimNotesA[us];
             SeqRefObj* cur = *slot;
             if (cur != item) {
                 if (item) _InterlockedIncrement((long*)&item->refCount);
@@ -98,8 +98,8 @@ void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
                     if (remaining == 0) cur->DeleteThis();
                 }
             }
-            ++i;
-        } while (i < self->usNumNotes);
+            ++us;
+        } while (us < self->usNumNotes);
     }
 }
 
@@ -237,8 +237,8 @@ bool NiControllerSequence::RegisterStreamables(NiStream& kStream)
     kStream.RegisterFixedString(m_kName);
     kStream.RegisterFixedString(m_kAccumRootName);
 
-    for (uint16_t i = 0; i < usNumNotes; ++i) {
-        spAnimNotesA[i]->RegisterStreamables(kStream);
+    for (uint16_t us = 0; us < usNumNotes; ++us) {
+        spAnimNotesA[us]->RegisterStreamables(kStream);
     }
 
     return true;
@@ -340,8 +340,8 @@ void NiControllerSequence::SaveBinary(NiStream& kStream)
     kStream.SaveLink(m_pkOwner);
     NiStream_SaveFixedString(kStream, m_kAccumRootName);
     kStream.m_pkOstr->Write(usNumNotes);
-    for (uint16_t i = 0; i < usNumNotes; ++i)
-        kStream.SaveLink(spAnimNotesA[i]);
+    for (uint16_t us = 0; us < usNumNotes; ++us)
+        kStream.SaveLink(spAnimNotesA[us]);
 }
 }   // namespace ns_NiControllerSequence_SaveBinary
 

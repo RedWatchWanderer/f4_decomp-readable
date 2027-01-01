@@ -985,15 +985,15 @@ bool CombatPath::GetPathDistance(float &arfPathDistance) const {
     CombatHandlePtr_Actor spactor(hActor);
     BSTSmartPointer<BSPathingRequest> sprequest(GetRequest());
     if (spactor.Get()) {
-      IMovementQueryPathingState *state = static_cast<IMovementQueryPathingState *>(
+      IMovementQueryPathingState *pqueryPathingState = static_cast<IMovementQueryPathingState *>(
           spactor.Get()->QMovementControllerNPC()->GetInterface(&IMovementQueryPathingState_TypeString));
-      if (state && state->IsRequestProcessing(sprequest) == 2) {
+      if (pqueryPathingState && pqueryPathingState->IsRequestProcessing(sprequest) == 2) {
         BSTSmartPointer<BSPathingSolution> sppath(0);
         IMovementQueryPathFollowing *pqueryPathFollowing = static_cast<IMovementQueryPathFollowing *>(
             spactor.Get()->QMovementControllerNPC()->GetInterface(&IMovementQueryPathFollowing_TypeString));
         if (pqueryPathFollowing && pqueryPathFollowing->GetPathDistance(arfPathDistance)) {
           success = true;
-        } else if (state->GetCurrentPath(sppath)) {
+        } else if (pqueryPathingState->GetCurrentPath(sppath)) {
           NiPoint3 closestPoint(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
           float fclosestPathParameter = 0.0f;
           BSPathingSolution_FindClosestPointOnPath(sppath.pPtr, spactor.Get()->data.Location, 0.0f, fclosestPathParameter,
@@ -2760,12 +2760,12 @@ void CombatPath::BuildRequest(CombatFlagsT<__int64> aParameters)
     CombatHandlePtr<Actor> spactor(hActor);
     if (spactor)
     {
-        BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest(CreateRequest());
-        spRequest->SetTraversalFlags(spactor->GetTraversalFlags());
-        spRequest->Flags.Flags |= static_cast<int>(aParameters.Flags) & 0xFFFF0000;
-        spRequest->SetOrigin(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spactor));
+        BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest(CreateRequest());
+        sprequest->SetTraversalFlags(spactor->GetTraversalFlags());
+        sprequest->Flags.Flags |= static_cast<int>(aParameters.Flags) & 0xFFFF0000;
+        sprequest->SetOrigin(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spactor));
         // The actor attributes are set up through the request's accessor (QActorAttributes returns a reference).
-        BSPathingActorAttributes& rAttributes = spRequest->QActorAttributes();
+        BSPathingActorAttributes& rAttributes = sprequest->QActorAttributes();
         rAttributes.fRadius = (spactor->nFlyState != 0 && spactor->nFlyState != 5) ? spactor->GetFlightRadius() : spactor->GetPathingRadius();
         rAttributes.fHeight = spactor->GetHeight();
         rAttributes.fFloatHeight = spactor->GetFloatHeight();
@@ -2775,33 +2775,33 @@ void CombatPath::BuildRequest(CombatFlagsT<__int64> aParameters)
         else
             rAttributes.ucTraversalFlags &= ~2;
         rAttributes.ucTraversalFlags |= 0x20;
-        spRequest->SearchParameters.uiFlags &= 0xFFFE;
-        spRequest->SetActorAvoidanceParametersAllActors();
+        sprequest->SearchParameters.uiFlags &= 0xFFFE;
+        sprequest->SetActorAvoidanceParametersAllActors();
         rAttributes.uiData &= ~0x400u;
-        spRequest->Goal.Location.uiClientData &= ~2;
-        spRequest->Goal.Location.uiClientData |= 1;
-        spRequest->SearchParameters.uiFlags |= 0x40;
+        sprequest->Goal.Location.uiClientData &= ~2;
+        sprequest->Goal.Location.uiClientData |= 1;
+        sprequest->SearchParameters.uiFlags |= 0x40;
         float fRadius = spactor->GetRadius();
-        spRequest->Goal.fGoalRadius = fRadius > 0.0f ? fRadius : real_7f7fffff;
-        spRequest->fTargetHeight = fCombatPathingDefaultTargetHeight_uValue_str;
-        spRequest->SetActor(hActor);
+        sprequest->Goal.fGoalRadius = fRadius > 0.0f ? fRadius : real_7f7fffff;
+        sprequest->fTargetHeight = fCombatPathingDefaultTargetHeight_uValue_str;
+        sprequest->SetActor(hActor);
         if (spactor->MovementState.GetCurrentSpeed() > fCombatPathingInitialHeadingSpeedThreshold_uValue_str)
         {
-            spRequest->Start.fInitialPathHeading = spactor->MovementState.GetMovementHeading();
-            spRequest->Start.Location.uiClientData &= ~2;
-            spRequest->Start.Location.uiClientData |= 1;
+            sprequest->Start.fInitialPathHeading = spactor->MovementState.GetMovementHeading();
+            sprequest->Start.Location.uiClientData &= ~2;
+            sprequest->Start.Location.uiClientData |= 1;
         }
         if ((rAttributes.uiData & 0xC) != 8)
         {
-            BSTSmartPointer<PathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData(new PathingLockData(hActor, true));
-            spRequest->SetActorLockData(spLockData);
+            BSTSmartPointer<PathingLockData, BSTSmartPointerIntrusiveRefCount> splockData(new PathingLockData(hActor, true));
+            sprequest->SetActorLockData(splockData);
         }
         SetSpeed((SPEED)(aParameters.Flags & 7));
         SetupDestination();
         SetupRequest();
         if (spactor->pCombatController)
         {
-            if (!spactor->pCombatController->SetupPath(this) || !spactor->pCombatController->SetupPathingRequest(spRequest.pPtr))
+            if (!spactor->pCombatController->SetupPath(this) || !spactor->pCombatController->SetupPathingRequest(sprequest.pPtr))
                 SetState((STATE)6);
         }
     }
@@ -3672,11 +3672,11 @@ bool CombatPath::StartQueuedPath()
     CombatHandlePtr<Actor> spactor(hActor);
     if (spactor)
     {
-        IMovementSetGoal* pSetGoal = static_cast<IMovementSetGoal*>(
+        IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(
             spactor->QMovementControllerNPC()->GetInterface(IMovementSetGoal_TypeString));
-        if (pSetGoal && BSTSingletonSDMBase_pinstanceS_CombatPathManager->GetPath(this, sprequest, sppath))
+        if (psetGoal && BSTSingletonSDMBase_pinstanceS_CombatPathManager->GetPath(this, sprequest, sppath))
         {
-            pSetGoal->SetPath(sppath, sprequest);
+            psetGoal->SetPath(sppath, sprequest);
             StartPath();
             bResult = eState != ::CombatPath::FAILED;
         }
@@ -5914,12 +5914,12 @@ uint32_t Unknown_Array::BSTArray_Add_CombatPathingLocationWeightedGoal(BSPathing
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(CombatPathingLocationWeightedGoal));
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(CombatPathingLocationWeightedGoal));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        Construct(static_cast<CombatPathingLocationWeightedGoal*>(allocator.data) + index, aP0, aP1, aP2);
+    if (iindex != 0xffffffff) {
+        Construct(static_cast<CombatPathingLocationWeightedGoal*>(allocator.data) + iindex, aP0, aP1, aP2);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatPathingLocationWeightedGoal
 

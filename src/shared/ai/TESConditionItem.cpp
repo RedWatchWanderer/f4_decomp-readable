@@ -709,14 +709,14 @@ public:
 
 // src: reasoned from the script command range and condition-item layout
 void TESConditionItem::SetFunction(int aiFunc) {
-    int index = aiFunc;
+    int ifunc = aiFunc;
     if (aiFunc >= FunctionBase && aiFunc <= LastFunction)
-        index = aiFunc - FunctionBase;
+        ifunc = aiFunc - FunctionBase;
     else if (aiFunc >= 0 && aiFunc <= LastFunction - FunctionBase)
         aiFunc += FunctionBase;
-    if (index < 0 || index > LastFunction - FunctionBase) return;
+    if (ifunc < 0 || ifunc > LastFunction - FunctionBase) return;
     memset(&data.functionData, 0, sizeof(data.functionData));
-    data.functionData.function = static_cast<unsigned short>(index);
+    data.functionData.function = static_cast<unsigned short>(ifunc);
     switch (aiFunc) {
     case FUNCTION_GET_DISTANCE:
         data.SetComparison(4, 100.0f);

@@ -1015,19 +1015,19 @@ bool Actor::MoveToSafePoint(bool abForceMove)
         && (nFlyState == 0 || nFlyState == 5) && !DoesFloat() && !(pRace ? pRace->GetFlag9() : (unsigned char)0))
     {
         {
-        TESPackage* pPackage = 0;
+        TESPackage* ppack = 0;
         bool bBlocked = false;
         if (pCurrentProcess)
         {
-            pPackage = pCurrentProcess->CurrentPackage.pPackage;
-            if (pPackage && pPackage->pPackLoc && pPackage->IsActorAtLocation(this, 0, -1.0f, false))
+            ppack = pCurrentProcess->CurrentPackage.pPackage;
+            if (ppack && ppack->pPackLoc && ppack->IsActorAtLocation(this, 0, -1.0f, false))
             {
-                if (pPackage->PackData_cPackType == 6 && pPackage->GetLocationReference(this))
+                if (ppack->PackData_cPackType == 6 && ppack->GetLocationReference(this))
                 {
-                    if (pPackage->GetLocationReference(this)->data.pObjectReference->IsHeadingMarker())
+                    if (ppack->GetLocationReference(this)->data.pObjectReference->IsHeadingMarker())
                         bBlocked = true;
                 }
-                if (!bBlocked && pPackage->pPackLoc->GetLocType() == PACK_LOC_TYPE_3 && pPackage->GetLocationRadius(this) == 0)
+                if (!bBlocked && ppack->pPackLoc->GetLocType() == PACK_LOC_TYPE_3 && ppack->GetLocationRadius(this) == 0)
                     bBlocked = true;
             }
         }
@@ -1036,7 +1036,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
         NiPoint3 originalPt(data.Location);
         NiPoint3 dest = originalPt;
         float fVisitDistance = 0.0f;
-        float fHeading = GetHeading();
+        float fheading = GetHeading();
         BGSVisitProceduresInitActorLocation initActorLocationVisitor;
         bool bMoved = false;
         if (DetectMalformedPath(dest))
@@ -1048,7 +1048,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                 bMenuOpen = true;
             else
                 bMenuOpen = UI::QInstance()->GetMenuOpen(InterfaceStrings::QFaderMenu());
-            if (bMenuOpen && !(pPackage && pPackage->GetLoadIntoFurniture() && !IsInCombat()))
+            if (bMenuOpen && !(ppack && ppack->GetLoadIntoFurniture() && !IsInCombat()))
             {
                 BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> currentRequest;
                 if (GetCurrentActorMover()->GetCurrentRequest(currentRequest))
@@ -1063,12 +1063,12 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                         Pathing::QInstance()->BuildPath(sprequest, sppath);
                         if (sppath.pPtr && sppath->IsValid() && sppath->count > 1)
                         {
-                            float fDetailedLength = sppath->ComputeDetailedPathLength();
+                            float detailedPathLength = sppath->ComputeDetailedPathLength();
                             float fDistance = LengthA(SubToVector(sppath->GetLastPoint()->point, data.Location));
-                            if (fDetailedLength > fDistance)
+                            if (detailedPathLength > fDistance)
                             {
                                 float fOutDistance;
-                                sppath->ComputeApproxLocationForDistance(0.0f, fDetailedLength - fDistance, fOutDistance, dest);
+                                sppath->ComputeApproxLocationForDistance(0.0f, detailedPathLength - fDistance, fOutDistance, dest);
                             }
                             else
                             {
@@ -1081,16 +1081,16 @@ bool Actor::MoveToSafePoint(bool abForceMove)
             }
         }
         bool bUsedVisit = false;
-        if (pPackage && !bMoved)
+        if (ppack && !bMoved)
         {
             {
-                bool bVisitFlag;
-                int iPackageType = pPackage->PackData_cPackType;
-                ActorPackage* pRunningPackage = AIProcess_GetActorPackageThatIsRunning(pCurrentProcess);
-                if (pRunningPackage && iPackageType == 0x12)
+                bool bpreferred;
+                int iPackageType = ppack->PackData_cPackType;
+                ActorPackage* pactorPack = AIProcess_GetActorPackageThatIsRunning(pCurrentProcess);
+                if (pactorPack && iPackageType == 0x12)
                 {
                     GetWorldspace();
-                    AIProcess_VisitProcedureTree(pCurrentProcess, *this, *pRunningPackage, initActorLocationVisitor, appTimer_fDelta, true, false, true);
+                    AIProcess_VisitProcedureTree(pCurrentProcess, *this, *pactorPack, initActorLocationVisitor, appTimer_fDelta, true, false, true);
                     if (!initActorLocationVisitor.bAllowMovingToSafePos)
                         goto CleanupVisitor;
                     IAIWorldLocation* plocation = initActorLocationVisitor.pInitialLocation;
@@ -1101,50 +1101,50 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                             if (plocation->IsRefAt(this))
                             {
                                 dest = *plocation->GetLocationCoord();
-                                void* pA = plocation->GetParentCell();
-                                void* pB = plocation->GetWorldSpace();
-                                bVisitFlag = initActorLocationVisitor.bPreferredTrisOnly;
-                                if (pA || pB)
+                                void* pintcell = plocation->GetParentCell();
+                                void* pworld = plocation->GetWorldSpace();
+                                bpreferred = initActorLocationVisitor.bPreferredTrisOnly;
+                                if (pintcell || pworld)
                                 {
                                     float fResultDistance = plocation->unknown058();
                                     fVisitDistance = fResultDistance > 5000.0f ? 5000.0f : fResultDistance;
                                 }
                             }
                             else
-                                bVisitFlag = false;
+                                bpreferred = false;
                         }
                         else
-                            bVisitFlag = false;
+                            bpreferred = false;
                     }
                     else
-                        bVisitFlag = false;
+                        bpreferred = false;
                     if (plocation && plocation->GetPathingShouldOrientAtEnd())
-                        fHeading = plocation->GetOrientation();
+                        fheading = plocation->GetOrientation();
                     {
-                        if (fVisitDistance > 0.0f || bVisitFlag)
+                        if (fVisitDistance > 0.0f || bpreferred)
                         {
                             bUsedVisit = true;
-                            BSPathingLocation outLoc = Pathing::QInstance()->MakePathingLocation(dest, GetParentCell(), GetWorldspace());
+                            BSPathingLocation actorLoc = Pathing::QInstance()->MakePathingLocation(dest, GetParentCell(), GetWorldspace());
                             FindTriangleForLocationTraversableFilter filter(GetTraversalFlags(), 0.0f, 64.0f);
                             if (plocation)
                             {
                                 filter.unknown00c = plocation->GetHeight();
                                 filter.unknown008 = FLT_MAX;
                             }
-                            bool bResolved = outLoc.ResolveToClosestNavmeshAndTriangle(filter);
+                            bool bpointFound = actorLoc.ResolveToClosestNavmeshAndTriangle(filter);
                             float fMaxDistance = NiMin(fVisitDistance * 0.5f, SAFE_POINT_SEARCH_RADIUS);
-                            if (bResolved)
+                            if (bpointFound)
                             {
                                 bool bRaceFlag6 = ((pRace->Data_iFlags >> 6) & 1) != 0;  // held across the close point calls (3789 bytes with it, 3773 without)
                                 {
                                     BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
                                     closePointRequest.ActorAttributes_ucTraversalFlags = GetTraversalFlags();
-                                    closePointRequest.unknown010.SetKeepClientData(outLoc);
+                                    closePointRequest.unknown010.SetKeepClientData(actorLoc);
                                     closePointRequest.fMinDistance = fMaxDistance;
-                                    closePointRequest.unknown148 = outLoc;
+                                    closePointRequest.unknown148 = actorLoc;
                                     closePointRequest.unknown17c = fVisitDistance;
-                                    closePointRequest.unknown180 = bVisitFlag;
-                                    closePointRequest.NonPreferredTrisOnly = bVisitFlag ? false : closePointRequest.NonPreferredTrisOnly;
+                                    closePointRequest.unknown180 = bpreferred;
+                                    closePointRequest.NonPreferredTrisOnly = bpreferred ? false : closePointRequest.NonPreferredTrisOnly;
                                     if (((unsigned char)(pRace->Data_iFlags >> 8) & 1) == 0 && bRaceFlag6)
                                         closePointRequest.ActorAttributes_ucTraversalFlags |= 2;
                                     else
@@ -1154,18 +1154,18 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                                         BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount> spClose(&closePointRequest);
                                         Pathing::QInstance()->FindClosePointViaNavMesh(spClose, &dest);
                                     }
-                                    if (bVisitFlag || bRaceFlag6)
+                                    if (bpreferred || bRaceFlag6)
                                     {
-                                        float fSqrDistance = SqrDistance(dest, outLoc.Location);
+                                        float fSqrDistance = SqrDistance(dest, actorLoc.Location);
                                         const float fVisitDistanceSq = fVisitDistance * fVisitDistance;
                                         // Q14: Retry when clamping to the visit radius shortens the move.
                                         if (fSqrDistance > (fSqrDistance < fVisitDistanceSq ? fSqrDistance : fVisitDistanceSq))
                                         {
                                             BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest2;
                                             closePointRequest2.ActorAttributes_ucTraversalFlags = GetTraversalFlags();
-                                            closePointRequest2.unknown010.SetKeepClientData(outLoc);
+                                            closePointRequest2.unknown010.SetKeepClientData(actorLoc);
                                             closePointRequest2.fMinDistance = fMaxDistance;
-                                            closePointRequest2.unknown148 = outLoc;
+                                            closePointRequest2.unknown148 = actorLoc;
                                             closePointRequest2.unknown17c = fVisitDistance;
                                             closePointRequest2.unknown180 = false;
                                             closePointRequest2.bStochastic = true;
@@ -1175,9 +1175,9 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                                             }
                                         }
                                     }
-                                    float fFinalSqrDistance = SqrDistance(dest, outLoc.Location);
+                                    float fFinalSqrDistance = SqrDistance(dest, actorLoc.Location);
                                     if (fFinalSqrDistance > fVisitDistance * fVisitDistance)
-                                        dest = outLoc.Location;
+                                        dest = actorLoc.Location;
                                 }
                             }
                         }
@@ -1204,7 +1204,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                 ActorHandleArray::QInstance()->ForEachHighActor(addAvoidNodes);
             }
             float fOtherRadius = 0.0f;
-            float fOwnRadius = DoGetMovementRadius();
+            float fmyRadius = DoGetMovementRadius();
             if (pPlayer_2->pParentCell)
             {
                 fOtherRadius = pPlayer_2->DoGetMovementRadius();
@@ -1214,24 +1214,24 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     if (pPlayer_2->GetMount(spmount) && spmount)
                         fOtherRadius = spmount->DoGetMovementRadius();
                 }
-                BSTArray_Add_BSPathingAvoidNode_NiPoint3(&avoidNodeArray, pPlayer_2->data.Location, fOwnRadius + fOtherRadius, fOtherRadius);
+                BSTArray_Add_BSPathingAvoidNode_NiPoint3(&avoidNodeArray, pPlayer_2->data.Location, fmyRadius + fOtherRadius, fOtherRadius);
             }
             if (!actorLoc.ResolveNavMeshInfo())
             {
                 FindTriangleForLocationFilterCheckDeltaZ ignoreZFilter;
                 actorLoc.ResolveToClosestNavmeshAndTriangle(ignoreZFilter);
             }
-            BSPathingLocation actorLoc2;
+            BSPathingLocation outLoc;
             NavMeshSearchFitSphere fitSphere;
-            if (fitSphere.FindClosestLocationForSphere(actorLoc, 512.0f, fOwnRadius, actorLoc2, &avoidNodeArray, GetTraversalFlags(), true))
+            if (fitSphere.FindClosestLocationForSphere(actorLoc, 512.0f, fmyRadius, outLoc, &avoidNodeArray, GetTraversalFlags(), true))
             {
-                dest.x = actorLoc2.Location.x;
-                dest.y = actorLoc2.Location.y;
-                dest.z = actorLoc2.Location.z;
+                dest.x = outLoc.Location.x;
+                dest.y = outLoc.Location.y;
+                dest.z = outLoc.Location.z;
             }
         }
         SetLocationOnReference(dest);
-        TaskQueueInterface_pInstance->QueueActorSetPosition(this, pParentCell, dest, fHeading, false, false);
+        TaskQueueInterface_pInstance->QueueActorSetPosition(this, pParentCell, dest, fheading, false, false);
         bResult = true;
     CleanupVisitor:;
         }
@@ -1245,10 +1245,10 @@ bool Actor::MoveToSafePoint(bool abForceMove)
             BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spcell;
             if (Pathing::QInstance()->GetPathingCell(originalPt, GetParentCell(), GetWorldspace(), spcell) && Pathing::QInstance()->FindClosestPointOnNavmesh(spcell, originalPt, closestPoint))
             {
-                float fHeight = GetFloatHeight();
-                if (originalPt.z - closestPoint.z < fHeight)
+                float floatHeight = GetFloatHeight();
+                if (originalPt.z - closestPoint.z < floatHeight)
                 {
-                    closestPoint.z += fHeight;
+                    closestPoint.z += floatHeight;
                     SetPosition(closestPoint, true);
                 }
             }

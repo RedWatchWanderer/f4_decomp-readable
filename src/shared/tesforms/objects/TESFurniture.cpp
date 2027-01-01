@@ -931,7 +931,7 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
 
   bool value1;
 
-  uint32_t index;
+  uint32_t i;
 
   int64_t index2;
 
@@ -941,7 +941,7 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
 
   value1 = false;
 
-  index = 0;
+  i = 0;
 
   if (((fields::TESFurniture *)self)->EntryPointDataArray_iSize != 0) {
 
@@ -963,11 +963,11 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
 
       }
 
-      index = index + 1;
+      i = i + 1;
 
       index2 = index2 + 8;
 
-    } while (index < ((fields::TESFurniture *)self)->EntryPointDataArray_iSize);
+    } while (i < ((fields::TESFurniture *)self)->EntryPointDataArray_iSize);
 
   }
 
@@ -1181,7 +1181,7 @@ inline Reference* ResolveCandidate(ReferenceHandle candidateHandle)
 
 bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, Reference* subject, ReferenceSource* source)
 {
-    bool matched = false;
+    bool bresult = false;
     const Candidates& candidates = group->MarkersArray;
     if (candidates.count > 1)
     {
@@ -1189,31 +1189,31 @@ bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, 
         bool hasMatchingCandidate = false;
         for (uint32_t i = 0; i < candidates.count; ++i)
         {
-            if (matched)
+            if (bresult)
             {
                 break;
             }
 
-            Condition* condition = candidates.entries[i].condition;
+            Condition* pkeyword = candidates.entries[i].condition;
             ReferenceHandle handle;
             Reference* candidateReference = ResolveCandidate(*TESObjectREFR_GetMarkerUser(source, &handle, i, false));
             if (candidateReference && candidateReference != subject)
             {
-                if (condition)
+                if (pkeyword)
                 {
                     hasOtherCondition = true;
-                    matched = hasMatchingCandidate;
+                    bresult = hasMatchingCandidate;
                 }
             }
-            else if (condition)
+            else if (pkeyword)
             {
-                hasMatchingCandidate = subject->evaluator.HasKeyword(condition, 0);
-                matched = hasMatchingCandidate;
+                hasMatchingCandidate = subject->evaluator.HasKeyword(pkeyword, 0);
+                bresult = hasMatchingCandidate;
             }
             else
             {
                 hasMatchingCandidate = true;
-                matched = hasOtherCondition;
+                bresult = hasOtherCondition;
             }
             if (candidateReference)
             {
@@ -1221,7 +1221,7 @@ bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, 
             }
         }
     }
-    return matched;
+    return bresult;
 }
 
 // @f4 0x140316910  shared/tesforms/objects/TESFurniture.cpp:1434
@@ -1456,11 +1456,11 @@ void TESFurniture_SetupSpecial(int64_t self)
 
 {
   int64_t instance;
-  char value2;
+  char bval;
 
   instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  value2 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
-  if (value2 != '\0') {
+  bval = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
+  if (bval != '\0') {
     ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags | 0x20000000;
     return;
   }
@@ -2241,29 +2241,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_TESFurnit
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* prev = 0;
+        BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
-                    BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* next = entry->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* pfree = pentry->pNext;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->pNext = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->pNext = table->sentinel;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr), next, sizeof(BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr), pfree, sizeof(BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2730,13 +2730,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOp
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -2750,22 +2750,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOp
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESFurniture(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -3802,9 +3802,9 @@ uint32_t CharArrayScrap::Add(char&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(char));
-    new (&static_cast<char*>(data)[index]) char(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(char));
+    new (&static_cast<char*>(data)[iindex]) char(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_TESFurniture
 
@@ -3818,15 +3818,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140319550  bscore/BSTArray.inl:731
@@ -4247,21 +4247,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2
 
@@ -4475,10 +4475,10 @@ template <>
 const char* Bridge<TESFurniture::InstanceData>::GetPropertyDisplayName(unsigned int auiIndex) const
 {
     const PropertyEntry& property = BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[auiIndex];
-    const char* text = property.displayName ? property.displayName->uValue.str : nullptr;
-    const char* result = text;
-    if (text) {
-        if (!text[0])
+    const char* pdisplayname = property.displayName ? property.displayName->uValue.str : nullptr;
+    const char* result = pdisplayname;
+    if (pdisplayname) {
+        if (!pdisplayname[0])
             result = nullptr;
     }
     return result;
@@ -4796,8 +4796,8 @@ void Cls::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetu
     f18.iSize = 0;
     functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool ok = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (ok && aiInitialSize != 0) {
+    bool bres = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
+    if (bres && aiInitialSize != 0) {
         f18.iSize = aiInitialSize;
     }
 }
@@ -4842,15 +4842,15 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_char_BSScrapArrayAllocator_Insert(ByteArray* array, uint32_t aiIndex, const uint8_t* aValue)
 {
     ScrapArrayAllocatorFunctor allocator(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
                                   array->capacity, aiIndex, 1);
-    if (inserted)
+    if (bres)
     {
         uint8_t* slot = static_cast<uint8_t*>(array->items) + aiIndex;
         if (slot)
             *slot = *aValue;
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Insert
 
@@ -5483,24 +5483,24 @@ void BSTScatterTableBase_Rehash_TESFurniture(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

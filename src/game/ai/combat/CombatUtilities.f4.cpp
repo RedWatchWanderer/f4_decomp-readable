@@ -177,7 +177,7 @@ public:
 
 // src: PC_PDB_2019 0x1410af8c0
 float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *apProjectile, const BGSObjectInstance &arItem) {
-  float fSpeed = apProjectile->fSpeed;
+  float fprojectileSpeed = apProjectile->fSpeed;
   BGSObjectInstanceT<TESObjectWEAP> weapon(arItem.pObject && arItem.pObject->cFormType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(arItem) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
   if (weapon.pObject && static_cast<TESObjectWEAP *>(weapon.pObject)->eWeaponType == 7) {
     ActorValueInfo *pInfo = ActorValue::QInstance().pProjectileSpeedValue;
@@ -185,11 +185,11 @@ float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *a
     if (!(fmult > 0.0f))
       fmult = 1.0f;
     float fWeaponSpeed = weapon.spInstanceData ? weapon.spInstanceData->fSpeed : static_cast<TESObjectWEAP *>(weapon.pObject)->fSpeed;
-    fSpeed *= CombatFormulas::GetArrowWeaponSpeedMult(fWeaponSpeed * fmult);
+    fprojectileSpeed *= CombatFormulas::GetArrowWeaponSpeedMult(fWeaponSpeed * fmult);
   }
   if ((apProjectile->Data_iFlags & 0x7f0000) == 0x40000 || (apProjectile->Data_iFlags & 0x7f0000) == 0x80000)
-    fSpeed = FLT_MAX;
-  return fSpeed;
+    fprojectileSpeed = FLT_MAX;
+  return fprojectileSpeed;
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileSpeed
 
@@ -372,9 +372,9 @@ bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarg
     bool bresult = false;  // Q14: holds the outcome across the pick, kept for the bytes (the PDB lists no such local)
     if (aiCollisionLayer == -1)
         aiCollisionLayer = 41;
-    Actor* targetActor = apTarget ? (apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0) : 0;  // Q14: the target as an actor, kept for the bytes
+    Actor* ptargetActor = apTarget ? (apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0) : 0;  // Q14: the target as an actor, kept for the bytes
     CFilter icolFilter = apAttacker ? apAttacker->GetCollisionFilter() :
-        (targetActor ? targetActor->GetCollisionFilter() : CFilter());
+        (ptargetActor ? ptargetActor->GetCollisionFilter() : CFilter());
     SpecificItemCollector collector(icolFilter);
     bhkPickData pickData;
     pickData.pnpCollector = &collector;
@@ -478,8 +478,8 @@ public:
 bool CombatUtilities::IsActorUsingUnarmed(Actor* apActor)
 {
     BGSObjectInstanceT<TESObjectWEAP> kUnarmed = apActor->GetUnarmedWeapon();
-    BGSEquipSlot* pSlot = static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pObject);
-    return pSlot && apActor->QCurrentProcess() && apActor->QCurrentProcess()->GetEquippedItem(pSlot).pObject == 0;
+    BGSEquipSlot* punarmedEquipSlot = static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pObject);
+    return punarmedEquipSlot && apActor->QCurrentProcess() && apActor->QCurrentProcess()->GetEquippedItem(punarmedEquipSlot).pObject == 0;
 }
 }   // namespace ns_CombatUtilities_IsActorUsingUnarmed
 
@@ -706,12 +706,12 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
   if (!pItem)
     return CombatFormulas_CalcWeaponDamagePerSecond(apAttacker, apTarget,
                          BGSObjectInstanceT<TESObjectWEAP>(0, 0), 0);
-  MagicItem *pMagicItem = 0;
+  MagicItem *pmagic = 0;
   switch (pItem->GetFormType()) {
   case ENCH_ID:
   case SPEL_ID:
   case SCRL_ID:
-    pMagicItem = static_cast<MagicItem *>(pItem);
+    pmagic = static_cast<MagicItem *>(pItem);
     break;
   case WEAP_ID: {
     BGSObjectInstanceT<TESObjectWEAP> weapon(
@@ -725,7 +725,7 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
                     ->pAmmo
               : pWeapon->weaponData.pAmmo;
     if (pWeapon->eType == WEAPON_STAFF) {
-      pMagicItem = pWeapon->pFormEnchanting;
+      pmagic = pWeapon->pFormEnchanting;
     } else {
       TESAmmo *pAmmo =
           apSecondaryItem && apSecondaryItem->cFormType == AMMO_ID
@@ -737,17 +737,17 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
   }
   case SHOU_ID: {
     TESShout *pShout = static_cast<TESShout *>(pItem);
-    pMagicItem = pShout->Variations[TESShout_GetHighestVariation(pShout)].pSpell;
+    pmagic = pShout->Variations[TESShout_GetHighestVariation(pShout)].pSpell;
     break;
   }
   }
-  if (pMagicItem) {
+  if (pmagic) {
     HealthDamageFunctor functor(reinterpret_cast<TESObjectREFR *>(apAttacker));
-    MagicItem_Traverse(pMagicItem, functor);
+    MagicItem_Traverse(pmagic, functor);
     if (functor.result.damage > 0.0f) {
       fDPS = functor.result.damage;
-      if (pMagicItem->GetCastingType() == 1)
-        fDPS /= pMagicItem->GetChargeTime() + 1.0f;
+      if (pmagic->GetCastingType() == 1)
+        fDPS /= pmagic->GetChargeTime() + 1.0f;
     }
   }
   return fDPS;
@@ -916,10 +916,10 @@ bool CalculateLOSInternal(Actor *apActor, const NiPoint3 &arStartLocation,
   pickData.npCastQuery.m_filterData.m_collisionFilterInfo = group << 16;
   pickData.SetStartEnd(arStartLocation, arEndLocation);
   pickData.CustomCollideLayers = auiLayerFlags;
-  NiAVObject *hit = tes_2->Pick(pickData);
-  if (hit) {
+  NiAVObject *pobjHit = tes_2->Pick(pickData);
+  if (pobjHit) {
     if (apRefHit)
-      *apRefHit = TESObjectREFR::FindReferenceFor3D(hit);
+      *apRefHit = TESObjectREFR::FindReferenceFor3D(pobjHit);
     if (apHitLocation) {
       NiPoint3 d = arEndLocation - arStartLocation;
       *apHitLocation = arStartLocation + (d * pickData.GetHitFraction());
@@ -927,7 +927,7 @@ bool CalculateLOSInternal(Actor *apActor, const NiPoint3 &arStartLocation,
     if (apDistanceFraction)
       *apDistanceFraction = pickData.GetHitFraction();
   }
-  return !hit;
+  return !pobjHit;
 }
 }   // namespace ns_CalculateLOSInternal
 #pragma pop_macro("g_vectorfConstants")
@@ -1161,10 +1161,10 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilte
             uint8_t tail[0x08];
         } intersectionEdgeLocation;
 
-        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation(*arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
+        bool bresult = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation(*arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
         const char* text = BSNavmesh_QNavmeshInfo(intersectionEdgeLocation.data);
         BSPathingLocation_operator_assign(arIntersection, BSPathingLocation_ctor_ushort(&intersectionEdgeLocation.source, text, intersectionEdgeLocation.count));
-        return found;
+        return bresult;
     }
     BSPathingLocation_operator_assign(arIntersection, *arStartLocation);
     return false;
@@ -1211,10 +1211,10 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilte
             uint8_t tail[0x08];
         } intersectionEdgeLocation;
 
-        bool found = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation(*arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
+        bool bresult = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation(*arStartLocation, arEndLocation, &intersectionEdgeLocation, arFilter);
         const char* text = BSNavmesh_QNavmeshInfo(intersectionEdgeLocation.data);
         BSPathingLocation_operator_assign(arIntersection, BSPathingLocation_ctor_ushort(&intersectionEdgeLocation.source, text, intersectionEdgeLocation.count));
-        return found;
+        return bresult;
     }
     BSPathingLocation_operator_assign(arIntersection, *arStartLocation);
     return false;
@@ -1261,7 +1261,7 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     if (kAvoidNodes.size())
     {
-        BSAutoLock<BSSpinLock> kLocker(Lock);
+        BSAutoLock<BSSpinLock> theLock(Lock);
         MapVisitor<F> kVisitor = { &eresult, &arFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_89419d57(kVisitor);
     }
@@ -1323,11 +1323,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_287b762c(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(parray, arFunctor);
     }
     else
     {
@@ -1389,11 +1389,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_3a5c52fb(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb(parray, arFunctor);
     }
     else
     {
@@ -1455,11 +1455,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_584bb344(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344(parray, arFunctor);
     }
     else
     {
@@ -1614,11 +1614,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_a25b16e5(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(parray, arFunctor);
     }
     else
     {
@@ -1770,11 +1770,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_dc037346(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346(parray, arFunctor);
     }
     else
     {
@@ -1836,11 +1836,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(C
 uint32_t AIProcess_ForEachEquippedItem_CheckMagicFunctor(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(parray, arFunctor);
     }
     else
     {

@@ -114,7 +114,7 @@ namespace Workshop {
 // src: PC_PDB_2019 0x14020aae0
 void CenterPlacementItem(const ContextData &arContext, NiPoint3 &arItemLoc, float &arfItemZRot,
                          float afRotationDelta) {
-    float relativeAngle = arfItemZRot - arContext.fZAngle;
+    float fcontextRelativeAngle = arfItemZRot - arContext.fZAngle;
     NiMatrix3 boundRotation;
     boundRotation.FromEulerAnglesZXY(arfItemZRot, 0, 0);
     NiPoint3 offset = boundRotation * Workshop_ItemBoundOffset;
@@ -142,7 +142,7 @@ void CenterPlacementItem(const ContextData &arContext, NiPoint3 &arItemLoc, floa
     finalTransf.m_Translate.x = NiPoint3::ZERO.x;
     finalTransf.m_Translate.y = NiPoint3::ZERO.y;
     finalTransf.m_Translate.z = NiPoint3::ZERO.z;
-    finalTransf.m_Rotate.FromEulerAnglesZXY(relativeAngle, 0, 0);
+    finalTransf.m_Rotate.FromEulerAnglesZXY(fcontextRelativeAngle, 0, 0);
     finalTransf.m_fScale = 1.0f;
     AssignTransform(finalTransf, loadTransform(Compose(Compose(Compose(offsetTransfInv, rotTransf), offsetTransf),
                                                        finalTransf)));

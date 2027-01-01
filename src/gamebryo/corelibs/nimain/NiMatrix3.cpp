@@ -428,10 +428,10 @@ struct NiMatrix3 {
 void NiMatrix3::FromEulerAnglesYZX(float fYAngle, float fZAngle, float fXAngle)
 {
     DirectX::XMMATRIX X = DirectX::XMMatrixRotationX(-fXAngle);
-    DirectX::XMMATRIX aroundY = DirectX::XMMatrixRotationY(-fYAngle);
+    DirectX::XMMATRIX Y = DirectX::XMMatrixRotationY(-fYAngle);
     DirectX::XMMATRIX Z = DirectX::XMMatrixRotationZ(-fZAngle);
     X *= Z;
-    X = X * aroundY;
+    X = X * Y;
     *this = NiMatrix3(X);
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesYZX
@@ -744,7 +744,7 @@ void NiMatrix3_EigenSolveSymmetric(const Matrix3x4* src, void* afEigenvalue, Mat
 {
     MatrixScratch scratch;
     Matrix3x4 kMat = *src;
-    bool flip = NiMatrix3_Tridiagonal(&kMat, afEigenvalue, &scratch);
+    bool bReflection = NiMatrix3_Tridiagonal(&kMat, afEigenvalue, &scratch);
 
     akEigenvector->m00 = kMat.m00;
     akEigenvector->m10 = kMat.m10;
@@ -752,7 +752,7 @@ void NiMatrix3_EigenSolveSymmetric(const Matrix3x4* src, void* afEigenvalue, Mat
     akEigenvector->m01 = kMat.m01;
     akEigenvector->m11 = kMat.m11;
     akEigenvector->m21 = kMat.m21;
-    if (flip) {
+    if (bReflection) {
         akEigenvector->m02 = -kMat.m02;
         akEigenvector->m12 = -kMat.m12;
         akEigenvector->m22 = -kMat.m22;

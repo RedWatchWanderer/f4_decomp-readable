@@ -455,16 +455,16 @@ void MovementStateFollowPath::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
     IMovementControllerRegisterInterface* pRegister = pRegisterInterface;
     if (pRegister)
     {
-        const IMovementQueryTweener* pTweener = static_cast<const IMovementQueryTweener*>(
+        const IMovementQueryTweener* pqueryTweener = static_cast<const IMovementQueryTweener*>(
             pRegister->GetMutableInterface(IMovementQueryTweener_TypeString));
-        if (pTweener)
+        if (pqueryTweener)
         {
             NiMatrix3 actorRot;
             MovementUtils::ComputeRotationFromEulerAngles(baseEulerAngles.z, baseEulerAngles.x, baseEulerAngles.y, actorRot);
 
             NiTransform tweenerXForm;
             tweenerXForm.m_fScale = 1.0f;
-            pTweener->GetTransform(tweenerXForm);
+            pqueryTweener->GetTransform(tweenerXForm);
 
             // the actor's rotation with the tween's rotation undone
             NiMatrix3 transposed;
@@ -718,14 +718,14 @@ void MovementStateFollowPath::DoGetMovementRotation(NiPoint3 &arRetMovementRotat
   NiPoint3 actorMovementRotEuler;
   reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
   if (pRegisterInterface) {
-    IMovementQueryTweener *pTweener = pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString);
-    if (pTweener) {
+    IMovementQueryTweener *pqueryTweener = pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString);
+    if (pqueryTweener) {
       NiMatrix3 untweenedMovementRot;
       NiMatrix3 actorMovementRot;
       IMovementState_GetRotation(pMovementState, actorMovementRot);
       NiTransform tweenerXForm;
       tweenerXForm.m_fScale = 1.0f;
-      pTweener->GetTransform(tweenerXForm);
+      pqueryTweener->GetTransform(tweenerXForm);
       untweenedMovementRot = multiply(actorMovementRot, tweenerXForm.m_Rotate);
       untweenedMovementRot.ToEulerAnglesZXY(arRetMovementRotation.z, arRetMovementRotation.x, arRetMovementRotation.y);
       return;

@@ -992,12 +992,12 @@ public:
 bool ValueModifierEffect::CheckCustomSkillUseConditions() const
 {
     bool result = true;
-    Actor* targetActor = pTarget->GetTargetAsActor();
+    Actor* ptargetActor = pTarget->GetTargetAsActor();
     if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av270
         || pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().avA8) {
-        result = targetActor->vtbl->CanUseSkill(targetActor);
+        result = ptargetActor->vtbl->CanUseSkill(ptargetActor);
     } else if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().av280) {
-        result = targetActor->GetSkillFlag();
+        result = ptargetActor->GetSkillFlag();
     }
     return result;
 }

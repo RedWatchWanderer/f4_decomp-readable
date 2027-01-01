@@ -114,28 +114,28 @@ namespace BSResource
             }
             else
             {
-                __int64 target = 0;
+                __int64 newOffset = 0;
                 __int64 size = UncompressedSize;
                 switch (aeWhence)
                 {
                 case kSeekBegin:
-                    target = aOffset;
+                    newOffset = aOffset;
                     break;
                 case kSeekCurrent:
-                    target = CurrentRelativeOffset + aOffset;
+                    newOffset = CurrentRelativeOffset + aOffset;
                     break;
                 case kSeekEnd:
-                    target = CurrentRelativeOffset + size + aOffset;
+                    newOffset = CurrentRelativeOffset + size + aOffset;
                     break;
                 }
 
-                if (target < 0)
-                    target = 0;
-                else if (target > size)
-                    target = size;
+                if (newOffset < 0)
+                    newOffset = 0;
+                else if (newOffset > size)
+                    newOffset = size;
 
-                arPos = target;
-                CurrentRelativeOffset = static_cast<unsigned int>(target);
+                arPos = newOffset;
+                CurrentRelativeOffset = static_cast<unsigned int>(newOffset);
             }
 
             return err;

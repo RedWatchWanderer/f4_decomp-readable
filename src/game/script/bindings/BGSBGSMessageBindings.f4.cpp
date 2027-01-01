@@ -241,11 +241,11 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
     if (apSelf->Flags & 1) {
         BSScrapArray<BSString> kbuttonText;
         bool needDefault = true;   // Q14: whether the default button is still needed, kept for the bytes (the PDB lists no such local)
-        for (BSSimpleList<MESSAGEBOX_BUTTON*>* node = &apSelf->ButtonList; node; node = node->m_pkNext) {
-            if (!node->m_item)
+        for (BSSimpleList<MESSAGEBOX_BUTTON*>* plist = &apSelf->ButtonList; plist; plist = plist->m_pkNext) {
+            if (!plist->m_item)
                 break;
-            if (node->m_item->conditions.IsTrue(pPlayer_2, 0)) {
-                kbuttonText.Add(node->m_item->text.QString());
+            if (plist->m_item->conditions.IsTrue(pPlayer_2, 0)) {
+                kbuttonText.Add(plist->m_item->text.QString());
                 needDefault = false;
             } else {
                 kbuttonText.Add(" ");

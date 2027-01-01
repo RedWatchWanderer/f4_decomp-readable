@@ -306,7 +306,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
     }
   }
 
-  bool result = false;
+  bool bresult = false;
   if (pfile) {
     bool ignoreMissingContent = abIgnoreMissingContent;
     if (!bDisplayMissingContentDialogue_uValue_str)
@@ -314,8 +314,8 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
     if (BGSSaveLoadFile_Open(pfile)) {
       if (BGSSaveLoadManager_LoadGameHeader(this, pfile, true)) {
         BSScrapStringArray missingfilesA;
-        result = BGSSaveLoadGame_LoadGame(pSaveLoadGame, pfile, ignoreMissingContent, &missingfilesA);
-        if (result) {
+        bresult = BGSSaveLoadGame_LoadGame(pSaveLoadGame, pfile, ignoreMissingContent, &missingfilesA);
+        if (bresult) {
           SavefileMetadata nameParser;
           SavefileMetadata_FillDataFromFileName(&nameParser, pfile->pSaveFileName);
           BGSSaveLoadManager_SetCurrentPlayerID(this, nameParser.GetPlayerID());
@@ -351,7 +351,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
             MemoryManager_Deallocate(MemoryManager::GetSingleton(), ptext, false);
         }
       } else {
-        result = false;
+        bresult = false;
       }
     }
     if (pfile != pSaveLoadFile) {
@@ -363,7 +363,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
     }
   }
 
-  if (result) {
+  if (bresult) {
     if (auiOutputStats) {
       char pfullPath[MAX_PATH];
       BGSSaveLoadManager_GetFullPath(this, apFileName, pfullPath, false);
@@ -389,7 +389,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
       BGSSaveLoadManager_SetMostRecentSaveGame(this, pfileNameCopy, aiDeviceID);
     }
   }
-  return result;
+  return bresult;
 }
 }   // namespace ns_BGSSaveLoadManager_DoLoadGame
 
@@ -675,37 +675,37 @@ void BGSSaveLoadManager::ConvertSaveGames() {
         char poldSavePath[MAX_PATH], pnewSavePath[MAX_PATH];
         BSsprintf_char_uint64(poldSavePath, sizeof(poldSavePath), "XBoxSaves\\%s",
                       data.cFileName);
-        BSFile *input =
+        BSFile *pfile =
             new BSFile(poldSavePath, NiFile::ReadOnly, 0x200000, false);
-        input->Open(false, false);
+        pfile->Open(false, false);
         BSsprintf_char_uint64(pnewSavePath, sizeof(pnewSavePath), "%s%s",
                       psavesDirectory, data.cFileName);
-        size_t length = strlen(pnewSavePath);
-        strcpy_s(pnewSavePath + length - 4, sizeof(pnewSavePath) + 4 - length,
+        size_t ilength = strlen(pnewSavePath);
+        strcpy_s(pnewSavePath + ilength - 4, sizeof(pnewSavePath) + 4 - ilength,
                  ".fos");
-        BSFile *output =
+        BSFile *pnewFile =
             new BSFile(pnewSavePath, NiFile::WriteOnly, 0x200000, false);
-        output->Open(false, false);
+        pnewFile->Open(false, false);
         void *buffer =
             MemoryManager_Allocate(MemoryManager::GetSingleton(), 0xaa000, 0, false);
         size_t remaining = data.nFileSizeLow;
-        input->Seek(0xd000, NiFile_ms_iSeekSet);
+        pfile->Seek(0xd000, NiFile_ms_iSeekSet);
         remaining -= 0xd000;
         bool first = true;
         while (remaining) {
           unsigned bytes = 0xaa000;
           if (first)
             bytes -= 0x1000;
-          size_t n = input->Read(buffer, bytes);
+          size_t n = pfile->Read(buffer, bytes);
           if (n)
-            output->Write(buffer, n);
-          unsigned skip = first ? 0x4000 : 0x2000;
-          input->Seek(skip, NiFile_ms_iSeekCur);
-          remaining -= n + skip;
+            pnewFile->Write(buffer, n);
+          unsigned ibytesToSkip = first ? 0x4000 : 0x2000;
+          pfile->Seek(ibytesToSkip, NiFile_ms_iSeekCur);
+          remaining -= n + ibytesToSkip;
           first = false;
         }
-        delete output;
-        delete input;
+        delete pnewFile;
+        delete pfile;
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), buffer, false);
         DeleteFileA(poldSavePath);
       }

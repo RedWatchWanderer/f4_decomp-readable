@@ -493,12 +493,12 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
     const unsigned int advanceWhenInvalid = abInterateindex;
     bool pathingFailed;
     bool stationary;
-    unsigned int sitSleepState = GetSitSleepState(GetActorState(*apActor));
-    if (sitSleepState != 3 && sitSleepState != 0)
+    unsigned int esitSleepState = GetSitSleepState(GetActorState(*apActor));
+    if (esitSleepState != 3 && esitSleepState != 0)
         return false;
 
     TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
-    TESPackage *packageExtra = ExtraDataList_GetPackageExtra(apActor->spExtraList.pPtr);
+    TESPackage *peditorpack = ExtraDataList_GetPackageExtra(apActor->spExtraList.pPtr);
     float minimumRotation;
     RefHandlePtr sptarget;
     ReferenceHandles::GetSmartPointer(hTarget, sptarget);
@@ -533,9 +533,9 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         {
             if (TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, apActor, false, false, true) >
                     640000.0f &&
-                Actor_IsPathingComplete(pPlayer_2) && packageExtra != nullptr)
+                Actor_IsPathingComplete(pPlayer_2) && peditorpack != nullptr)
             {
-                if (TESObjectREFR_GetDistanceSqFromPoint(apActor, packageExtra->GetLocationCoord(apActor)) > 360000.0f)
+                if (TESObjectREFR_GetDistanceSqFromPoint(apActor, peditorpack->GetLocationCoord(apActor)) > 360000.0f)
                 {
                     Actor_EndInterruptPackage(apActor, false);
                     return false;
@@ -545,7 +545,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
     }
 
     TESObjectREFR *locationRef = package->GetLocationReference(apActor);
-    if ((locationRef && TESObjectREFR_IsFurniture(locationRef)) || sitSleepState == 3)
+    if ((locationRef && TESObjectREFR_IsFurniture(locationRef)) || esitSleepState == 3)
     {
         const TESForm *object = reinterpret_cast<const TESForm *>(target->data.pObjectReference);
         if (object->IsHeadingMarker() || target->data.pObjectReference == reinterpret_cast<void *>(pXMarker))
@@ -555,7 +555,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         }
     }
     {
-        DoorTeleportData *teleport = TESObjectREFR_GetTeleport(target);
+        DoorTeleportData *pTel = TESObjectREFR_GetTeleport(target);
         bool moveMode = false;
         float packageRadius = package->GetPackageRadiusActorToRefTarget(apActor, false);
         bool isFurniture = TESObjectREFR_IsFurniture(target);
@@ -565,13 +565,13 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         {
             RefHandlePtr spfurn;
             ReferenceHandles::GetSmartPointer(pMiddleHigh->hCurrentFurniture, spfurn);
-            if (spfurn && spfurn != target && (sitSleepState == 3 || sitSleepState == 7))
+            if (spfurn && spfurn != target && (esitSleepState == 3 || esitSleepState == 7))
                 Queries(apActor)->InitiateGetUpPackage(apActor);
             else
                 spfurn = sptarget;
-            if (sitSleepState != 0)
+            if (esitSleepState != 0)
                 moveMode = true;
-            if (spfurn != nullptr && sitSleepState == 0)
+            if (spfurn != nullptr && esitSleepState == 0)
             {
                 if (TESObjectREFR_GetMarkerUsed(target, pMiddleHigh->markerIndex, true) && !Actor_IsPathingComplete(apActor))
                 {
@@ -610,7 +610,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                 }
             }
         }
-        if (teleport != nullptr)
+        if (pTel != nullptr)
         {
             NiPoint3 *door = TESObjectREFR_GetLinkedDoorTeleportPosition(target);
             const NiPoint3 delta = *door - apActor->data.Location;
@@ -652,7 +652,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             if (Actor_IsPathingComplete(apActor) ||
                 distance > (fAIMoveDistanceToRecalcFollowPath_uValue_str < packageRadius * 0.75f ? fAIMoveDistanceToRecalcFollowPath_uValue_str : packageRadius * 0.75f))
             {
-                if (teleport)
+                if (pTel)
                 {
                     TESObjectCELL *cell = target->pParentCell;
                     TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
@@ -713,9 +713,9 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         const TESForm *object = reinterpret_cast<const TESForm *>(target->data.pObjectReference);
         if (object->IsHeadingMarker() && !Actor_DidPathingFail(apActor))
             Actor_RequestRotate(apActor, target->data.Angle.z, DEG_TO_RAD_AIProcess_High * fHeadingMarkerAngleTolerance_uValue_str);
-        else if (target != apActor && AsActor(target) != nullptr && sitSleepState != 3)
+        else if (target != apActor && AsActor(target) != nullptr && esitSleepState != 3)
         {
-            if (sitSleepState == 7)
+            if (esitSleepState == 7)
             {
                 Queries(apActor)->InitiateGetUpPackage(apActor);
                 return true;
@@ -791,7 +791,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             }
             if (TESObjectREFR_IsFurniture(target))
             {
-                if (sitSleepState == 3 || sitSleepState == 7)
+                if (esitSleepState == 3 || esitSleepState == 7)
                 {
                     AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
                     EndProcedureAction(this, package);
@@ -909,7 +909,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         {
             if (TESObjectREFR_IsFurniture(target))
             {
-                if (sitSleepState == 3 || sitSleepState == 7)
+                if (esitSleepState == 3 || esitSleepState == 7)
                 {
                     SetByteBitAtDEMask1(reinterpret_cast<unsigned char *>(this), true);
                     return true;

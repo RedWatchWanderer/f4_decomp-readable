@@ -159,19 +159,19 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arLeftCorner, const NiPoint
                                      float afUpwardHeight, float afDownwardHeight,
                                      const NiColorA* apLeftColor, const NiColorA* apRightColor)
 {
-    NiPoint3 kForward = (arLeftCorner - arRightCorner).Cross(NiPoint3(0.0f, 0.0f, 1.0f));
-    kForward.z = 0.0f;
+    NiPoint3 perpVector = (arLeftCorner - arRightCorner).Cross(NiPoint3(0.0f, 0.0f, 1.0f));
+    perpVector.z = 0.0f;
     // Q14: addition order for length computation in unitization
-    float fLength = sqrtf(kForward.y * kForward.y + kForward.x * kForward.x);
+    float fLength = sqrtf(perpVector.y * perpVector.y + perpVector.x * perpVector.x);
     if (fLength > 1e-06f) {
         float fRecip = 1.0f / fLength;
-        kForward *= fRecip;
+        perpVector *= fRecip;
     } else {
-        kForward = NiPoint3(0.0f, 0.0f, 0.0f);
+        perpVector = NiPoint3(0.0f, 0.0f, 0.0f);
     }
 
-    NiPoint3 forwardDepthVector = kForward * afForwardDepth;
-    NiPoint3 backwardDepthVector = -afBackwardDepth * kForward;
+    NiPoint3 forwardDepthVector = perpVector * afForwardDepth;
+    NiPoint3 backwardDepthVector = -afBackwardDepth * perpVector;
     NiPoint3 kUpOffset(0.0f, 0.0f, afUpwardHeight);
     NiPoint3 downwardHeightVector(0.0f, 0.0f, -afDownwardHeight);
 

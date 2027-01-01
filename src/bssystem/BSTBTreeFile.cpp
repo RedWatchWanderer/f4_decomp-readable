@@ -38,11 +38,11 @@ void BSBTreeFile_PageFile_dtor(PageFile* thisPtr)
         params.uiLogicalSize = thisPtr->uiLogicalSize;
         params.uiPageSize = thisPtr->uiPageSize;
         params.uiPageShift = thisPtr->uiPageShift;
-        long long transferred;
-        ErrorCode status = BSSystemFile_DoSeek(thisPtr, 0, BSSystemFile::SM_SET, &transferred);
+        long long ul;
+        ErrorCode status = BSSystemFile_DoSeek(thisPtr, 0, BSSystemFile::SM_SET, &ul);
         thisPtr->File.uiFlags = (thisPtr->File.uiFlags & 0x80000000) | status;
         if (status == EC_NONE) {
-            ErrorCode writeStatus = BSSystemFile_DoWrite(thisPtr, &params, 16, &transferred);
+            ErrorCode writeStatus = BSSystemFile_DoWrite(thisPtr, &params, 16, &ul);
             thisPtr->File.uiFlags = (thisPtr->File.uiFlags & 0x80000000) | writeStatus;
         }
     }
@@ -200,11 +200,11 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
 {
     uint32_t uiactualPageCount = (count * 3) >> 1;
-    uint32_t size = 1;
-    uint32_t steps = 31;
-    while (size < uiactualPageCount && steps-- != 0)
-        size += size;
-    return size;
+    uint32_t uitabSize = 1;
+    uint32_t ui = 31;
+    while (uitabSize < uiactualPageCount && ui-- != 0)
+        uitabSize += uitabSize;
+    return uitabSize;
 }
 
 // @f4 0x141b595c0  bssystem/BSTBTreeFile.cpp:267
@@ -308,22 +308,22 @@ bool PageInfoTable::AcquireInfo(PageInfo *&arpPage, unsigned __int64 auiPageInde
                                 unsigned __int64 auiToAcquireIfCached) {
   PageInfo *pInfo = 0;
   const unsigned invalidIndex = ~0u;
-  unsigned freeIndex = invalidIndex;
-  unsigned count = uiTableSize;
-  const unsigned mask = uiTableSize - 1;
-  unsigned index = static_cast<unsigned>(auiPageIndex) & mask;
+  unsigned uiinsertPoint = invalidIndex;
+  unsigned uicount = uiTableSize;
+  const unsigned uimask = uiTableSize - 1;
+  unsigned index = static_cast<unsigned>(auiPageIndex) & uimask;
   bool bDone = false;
   bool bSuccess = false;
 
   do {
     PageInfo *const &pEntry = ppTable[index];
     if (!pEntry) {
-      if (freeIndex == invalidIndex)
-        freeIndex = index;
+      if (uiinsertPoint == invalidIndex)
+        uiinsertPoint = index;
       bDone = true;
     } else if (pEntry == reinterpret_cast<PageInfo *>(&uiPageCacheTombstone)) {
-      if (freeIndex == invalidIndex)
-        freeIndex = index;
+      if (uiinsertPoint == invalidIndex)
+        uiinsertPoint = index;
     } else if (pEntry->uiData == auiPageIndex) {
       pInfo = pEntry;
       if (pInfo->uiFlags & PageInfo::kOnLRU) {
@@ -337,15 +337,15 @@ bool PageInfoTable::AcquireInfo(PageInfo *&arpPage, unsigned __int64 auiPageInde
       aruiDirtyIndex = 0;
       bDone = bSuccess;
     }
-    index = (index * 5 + 1) & mask;
-  } while (--count && !bDone);
+    index = (index * 5 + 1) & uimask;
+  } while (--uicount && !bDone);
 
   if (!pInfo) {
     pInfo = GetPage(aruiDirtyIndex);
     if (pInfo) {
       pInfo->uiFlags = PageInfo::kActive | 1;
       pInfo->uiData = static_cast<unsigned>(auiPageIndex);
-      ppTable[freeIndex] = pInfo;
+      ppTable[uiinsertPoint] = pInfo;
       ++uiActiveCount;
       aruiCached = 0;
       bSuccess = true;
@@ -408,8 +408,8 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
     bool bResult = false;
     if (pPage)
     {
-        unsigned int uiSize = uiTableSize;
-        unsigned int uiMask = uiSize - 1;
+        unsigned int uicount = uiTableSize;
+        unsigned int uiMask = uicount - 1;
         unsigned int uiIndex = (unsigned int)auiPageIndex & uiMask;
         do
         {
@@ -426,8 +426,8 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
             {
                 uiIndex = (uiIndex * 5 + 1) & uiMask;
             }
-            --uiSize;
-        } while (uiSize && !bResult);
+            --uicount;
+        } while (uicount && !bResult);
     }
     arpPage = pPage;
     return bResult;
@@ -594,48 +594,48 @@ void BSBTreeFile::PageInfoTable::RemoveUnusedDirtyPages(PageInfo const*& arpHead
         {
             PageInfo** tail = &output;
             output = 0;
-            uint32_t runPairs = 0;
+            uint32_t uimerges = 0;
             while (pl != 0)
             {
                 PageInfo* rightRun = pl;
 
-                uint32_t leftCount = 0;
-                uint32_t rightCount = width;
+                uint32_t uipsize = 0;
+                uint32_t uiqsize = width;
                 uint32_t steps = width;
-                ++runPairs;
+                ++uimerges;
                 do
                 {
                     rightRun = rightRun->pLeft;
-                    ++leftCount;
+                    ++uipsize;
                     --steps;
                 } while (steps != 0 && rightRun != 0);
 
-                while (leftCount || (rightCount && rightRun))
+                while (uipsize || (uiqsize && rightRun))
                 {
                     PageInfo* node;
-                    if (!leftCount)
+                    if (!uipsize)
                     {
                         node = rightRun;
                         rightRun = rightRun->pLeft;
-                        --rightCount;
+                        --uiqsize;
                     }
-                    else if (!rightCount || !rightRun)
+                    else if (!uiqsize || !rightRun)
                     {
                         node = pl;
                         pl = pl->pLeft;
-                        --leftCount;
+                        --uipsize;
                     }
                     else if (pl->uiData < rightRun->uiData)
                     {
                         node = pl;
                         pl = pl->pLeft;
-                        --leftCount;
+                        --uipsize;
                     }
                     else
                     {
                         node = rightRun;
                         rightRun = rightRun->pLeft;
-                        --rightCount;
+                        --uiqsize;
                     }
                     *tail = node;
                     tail = &node->pLeft;
@@ -644,7 +644,7 @@ void BSBTreeFile::PageInfoTable::RemoveUnusedDirtyPages(PageInfo const*& arpHead
             }
             width += width;
             *tail = 0;
-            if (runPairs == 1)
+            if (uimerges == 1)
                 break;
             pl = output;
         }
@@ -794,18 +794,18 @@ extern "C" unsigned char uiPageCacheTombstone[];
 // Removes the key from the open-addressed table.  src: reasoned name
 void BSBTreeFile_PageInfoTable_RemoveFromTable(PageInfoTable* self, PageInfo* apPage)
 {
-    uint32_t mask = self->uiTableSize - 1;
-    uint32_t index = apPage->uiData & mask;
+    uint32_t uimask = self->uiTableSize - 1;
+    uint32_t uiindex = apPage->uiData & uimask;
     bool removed = false;
 
     do {
-        if (self->ppTable[index] == apPage) {
-            self->ppTable[index] = uiPageCacheTombstone;
+        if (self->ppTable[uiindex] == apPage) {
+            self->ppTable[uiindex] = uiPageCacheTombstone;
             --self->uiActiveCount;
             removed = true;
         }
 
-        index = (index * 5 + 1) & mask;
+        uiindex = (uiindex * 5 + 1) & uimask;
     } while (!removed);
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_RemoveFromTable
@@ -880,11 +880,11 @@ bool MemoryPager::AllocatePage(void*& arpPage, uint64_t& aruiPageIndex) {
     AllocationContextScope kScope;
     kScope.Enter(9);
     MemoryManager* pManager = GetMemoryManager();
-    void* pPage = MemoryManager_Allocate(pManager, uiPageSize, 0x80, true);
-    arpPage = pPage;
-    aruiPageIndex = reinterpret_cast<uint64_t>(pPage);
+    void* ppage = MemoryManager_Allocate(pManager, uiPageSize, 0x80, true);
+    arpPage = ppage;
+    aruiPageIndex = reinterpret_cast<uint64_t>(ppage);
     kScope.Leave();
-    return pPage != 0;
+    return ppage != 0;
 }
 }   // namespace ns_BSBTreeFile_MemoryPager_AllocatePage
 

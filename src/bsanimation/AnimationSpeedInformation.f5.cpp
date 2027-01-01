@@ -156,21 +156,21 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
       unsigned lower = unsigned(previous) % count;
       bool lowerClose = AreDirectionsCloseEnough(afDirectionC, entries[lower].first);
       float upperDirection = entries[upper].first;
-      bool upperClose = AreDirectionsCloseEnough(afDirectionC, upperDirection);
-      if (lowerClose && upperClose) {
+      bool ballowUseUpperC = AreDirectionsCloseEnough(afDirectionC, upperDirection);
+      if (lowerClose && ballowUseUpperC) {
         float fdirectionDiff = upperDirection - entries[lower].first;
         wrapPositive(fdirectionDiff, period);
         float offset = afDirectionC - entries[lower].first;
         wrapPositive(offset, period);
-        float weight = fdirectionDiff > 1.192092896e-07f ? offset / fdirectionDiff : 1.0f;
+        float fupperSpeedPercentageC = fdirectionDiff > 1.192092896e-07f ? offset / fdirectionDiff : 1.0f;
         arDirectionalSpeed.fRequestedSpeed =
             entries[lower].second.fRequestedSpeed +
-            (entries[upper].second.fRequestedSpeed - entries[lower].second.fRequestedSpeed) * weight;
+            (entries[upper].second.fRequestedSpeed - entries[lower].second.fRequestedSpeed) * fupperSpeedPercentageC;
         found = true;
       } else if (lowerClose) {
         arDirectionalSpeed = entries[lower].second;
         found = true;
-      } else if (upperClose) {
+      } else if (ballowUseUpperC) {
         arDirectionalSpeed = entries[upper].second;
         found = true;
       }

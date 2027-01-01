@@ -499,14 +499,14 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
     uint32_t uidstVertSize = VertexSize(&arShape);
     uint32_t uivertSizeIncrease = b32bitPositions ? 8 : 0;
     uint32_t uivertSize = uidstVertSize - uivertSizeIncrease;
-    uint8_t* pvb_current = (uint8_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * uidstVertSize);
-    uint16_t* pib_current = (uint16_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalPrims * 3 * 2);
+    uint8_t* pvb = (uint8_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * uidstVertSize);
+    uint16_t* pib = (uint16_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalPrims * 3 * 2);
     uint32_t uitotalIndexCount = 0;
     {
         MeshOffsetsTree mesh_offsets;
         uint16_t usindexOffset = 0;
-        uint8_t* vertexOut = pvb_current;
-        uint16_t* indexOut = pib_current;
+        uint8_t* vertexOut = pvb;
+        uint16_t* indexOut = pib;
         for (uint32_t l = 0; l < 3; ++l) {
             ForEach1(PackVisitor(&l, &mesh_offsets, &usindexOffset, &uivertSize, &uidstVertSize, &b32bitPositions, &vertexOut, &uivertSizeIncrease, &uitotalIndexCount, &indexOut));
         }
@@ -514,25 +514,25 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
 
     NiPoint3* ppos = (NiPoint3*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * 3 * 4);
     NiPoint3* pnbt = (NiPoint3*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * 9 * 4);
-    uint8_t* src = pvb_current + uivertSizeIncrease;
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].x, 12, (const uint16_t*)src, uidstVertSize, uiTotalVerts);
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].y, 12, (const uint16_t*)(src + 2), uidstVertSize, uiTotalVerts);
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].z, 12, (const uint16_t*)(src + 4), uidstVertSize, uiTotalVerts);
-    DirectX::PackedVector::XMConvertHalfToFloatStream(&pnbt[2 * uiTotalVerts].x, 12, (const uint16_t*)(src + 6), uidstVertSize, uiTotalVerts);
+    uint8_t* psrc = pvb + uivertSizeIncrease;
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].x, 12, (const uint16_t*)psrc, uidstVertSize, uiTotalVerts);
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].y, 12, (const uint16_t*)(psrc + 2), uidstVertSize, uiTotalVerts);
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&ppos[0].z, 12, (const uint16_t*)(psrc + 4), uidstVertSize, uiTotalVerts);
+    DirectX::PackedVector::XMConvertHalfToFloatStream(&pnbt[2 * uiTotalVerts].x, 12, (const uint16_t*)(psrc + 6), uidstVertSize, uiTotalVerts);
 
     if (desc & 0x200800000000000ULL) {
         uint32_t n = arShape.GetVertexAttributeOffset(3);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].x, 3, pvb_current + n, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].y, 3, pvb_current + n + 1, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].z, 3, pvb_current + n + 2, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].y, 3, pvb_current + n + 3, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].x, 3, pvb + n, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].y, 3, pvb + n + 1, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[0].z, 3, pvb + n + 2, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].y, 3, pvb + n + 3, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
     }
     if (desc & 0x401000000000000ULL) {
         uint32_t t = arShape.GetVertexAttributeOffset(4);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].x, 3, pvb_current + t, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].y, 3, pvb_current + t + 1, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].z, 3, pvb_current + t + 2, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
-        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].z, 3, pvb_current + t + 3, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].x, 3, pvb + t, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].y, 3, pvb + t + 1, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[uiTotalVerts].z, 3, pvb + t + 2, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
+        BSGraphics::Utility::ConvertUByteToFloatStream(&pnbt[2 * uiTotalVerts].z, 3, pvb + t + 3, uidstVertSize, uiTotalVerts, -1.0f, 1.0f, 0);
     }
 
     BSShaderProperty* psp = arShape.shaderProperty;
@@ -542,10 +542,10 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         doColorRemap = true;
         if (desc & 0x802000000000000ULL) {
             uint32_t c = arShape.GetVertexAttributeOffset(5);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].r, 4, pvb_current + c, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].g, 4, pvb_current + c + 1, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].b, 4, pvb_current + c + 2, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
-            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].a, 4, pvb_current + c + 3, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].r, 4, pvb + c, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].g, 4, pvb + c + 1, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].b, 4, pvb + c + 2, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
+            BSGraphics::Utility::ConvertUByteToFloatStream(&pcolors[0].a, 4, pvb + c + 3, uidstVertSize, uiTotalVerts, 0.0f, 1.0f, 0);
         } else {
             for (uint32_t i = 0; i < uiTotalVerts; ++i)
                 pcolors[i] = NiColorA_WHITE;
@@ -581,33 +581,33 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         ppos[i] -= b.center;
 
     if (b32bitPositions) {
-        NiPoint3* bitangents = &pnbt[2 * uiTotalVerts];
-        uint8_t* out = pvb_current;
+        NiPoint3* ptan = &pnbt[2 * uiTotalVerts];
+        uint8_t* pdest = pvb;
         for (uint32_t i = 0; i < uiTotalVerts; ++i) {
-            float* f = (float*)out;
+            float* f = (float*)pdest;
             NiPoint3& p = ppos[i];
             f[0] = p.x;
             f[1] = p.y;
             f[2] = p.z;
-            f[3] = bitangents[i].x;
-            out += uidstVertSize;
+            f[3] = ptan[i].x;
+            pdest += uidstVertSize;
         }
     } else {
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)pvb_current, uivertSize, &ppos[0].x, 12, uiTotalVerts);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 2), uivertSize, &ppos[0].y, 12, uiTotalVerts);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 4), uivertSize, &ppos[0].z, 12, uiTotalVerts);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb_current + 6), uivertSize, &pnbt[2 * uiTotalVerts].x, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)pvb, uivertSize, &ppos[0].x, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb + 2), uivertSize, &ppos[0].y, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb + 4), uivertSize, &ppos[0].z, 12, uiTotalVerts);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pvb + 6), uivertSize, &pnbt[2 * uiTotalVerts].x, 12, uiTotalVerts);
     }
 
     if (desc & 0x200800000000000ULL) {
-        uint8_t* n = pvb_current + AttributeOffset(desc, 14);
+        uint8_t* n = pvb + AttributeOffset(desc, 14);
         BSGraphics::Utility::ConvertFloatToUByteStream(n, uidstVertSize, &pnbt[0].x, 12, uiTotalVerts, -1.0f, 1.0f, 0);
         BSGraphics::Utility::ConvertFloatToUByteStream(n + 1, uidstVertSize, &pnbt[0].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
         BSGraphics::Utility::ConvertFloatToUByteStream(n + 2, uidstVertSize, &pnbt[0].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
         BSGraphics::Utility::ConvertFloatToUByteStream(n + 3, uidstVertSize, &pnbt[2 * uiTotalVerts].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
     }
     if (desc & 0x401000000000000ULL) {
-        uint8_t* t = pvb_current + AttributeOffset(desc, 18);
+        uint8_t* t = pvb + AttributeOffset(desc, 18);
         BSGraphics::Utility::ConvertFloatToUByteStream(t, uidstVertSize, &pnbt[uiTotalVerts].x, 12, uiTotalVerts, -1.0f, 1.0f, 0);
         BSGraphics::Utility::ConvertFloatToUByteStream(t + 1, uidstVertSize, &pnbt[uiTotalVerts].y, 12, uiTotalVerts, -1.0f, 1.0f, 0);
         BSGraphics::Utility::ConvertFloatToUByteStream(t + 2, uidstVertSize, &pnbt[uiTotalVerts].z, 12, uiTotalVerts, -1.0f, 1.0f, 0);
@@ -615,7 +615,7 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
     }
     if (doColorRemap) {
         if (desc & 0x802000000000000ULL) {
-            uint8_t* c = pvb_current + AttributeOffset(desc, 22);
+            uint8_t* c = pvb + AttributeOffset(desc, 22);
             BSGraphics::Utility::ConvertFloatToUByteStream(c, uidstVertSize, &pcolors[0].r, 16, uiTotalVerts, 0.0f, 1.0f, 0);
             BSGraphics::Utility::ConvertFloatToUByteStream(c + 1, uidstVertSize, &pcolors[0].g, 16, uiTotalVerts, 0.0f, 1.0f, 0);
             BSGraphics::Utility::ConvertFloatToUByteStream(c + 2, uidstVertSize, &pcolors[0].b, 16, uiTotalVerts, 0.0f, 1.0f, 0);
@@ -623,20 +623,20 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
         } else {
             uidstVertSize += 4;
             uint8_t* withColor = (uint8_t*)BSMeshCombinerUtility::TryScrapAlloc(uiTotalVerts * uidstVertSize);
-            desc = BSGraphics::Utility::InsertVertexColors(pvb_current, desc, uiTotalVerts, pcolors, withColor);
-            BSMeshCombinerUtility::TryScrapFree(pvb_current);
-            pvb_current = withColor;
+            desc = BSGraphics::Utility::InsertVertexColors(pvb, desc, uiTotalVerts, pcolors, withColor);
+            BSMeshCombinerUtility::TryScrapFree(pvb);
+            pvb = withColor;
             psp->SetFlag(0x25, true);
         }
     }
 
     uint32_t uitotalSize = uiTotalVerts * uidstVertSize;
-    BSGraphics::TriShape* data = BSGraphics::gRenderer.CreateTriShape(uitotalSize, pvb_current, desc, pib_current, uitotalIndexCount);
+    BSGraphics::TriShape* data = BSGraphics::gRenderer.CreateTriShape(uitotalSize, pvb, desc, pib, uitotalIndexCount);
     arShape.TriangleCount = uiTotalPrims;
     BSMeshCombinerUtility::TryScrapFree(ppos);
     BSMeshCombinerUtility::TryScrapFree(pnbt);
-    BSMeshCombinerUtility::TryScrapFree(pvb_current);
-    BSMeshCombinerUtility::TryScrapFree(pib_current);
+    BSMeshCombinerUtility::TryScrapFree(pvb);
+    BSMeshCombinerUtility::TryScrapFree(pib);
     BSMeshCombinerUtility::TryScrapFree(pcolors);
     if (doColorRemap && psp->QShader() == 8) {
         if (psp->material->uiUniqueCode == 0)
@@ -1043,7 +1043,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
 
     const unsigned initialVertexSize = vertexSize;
     unsigned int uitotalIndices = 0;
-    unsigned int uishapeCount = 0;
+    unsigned int shapeCount = 0;
     unsigned int uitotalTris = 0;
     unsigned int uitotalVerts = 0;
     unsigned int bestIndexAlignment = BSPackedCombinedGeomDataExtra_CalculateBestIndexAlignment(this);
@@ -1055,12 +1055,12 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
                 uitotalVerts += pshape->uiNumVerts;
             unsigned int uitris = pshape->uiLODTris[uilod];
             if (uitris) {
-                const unsigned int uiinstances = pshape->instances->size;
+                const unsigned int numGeom = pshape->instances->size;
                 const unsigned int padded = ((uitris - 1) / bestIndexAlignment + 1) * bestIndexAlignment;
-                const unsigned int uialigned = padded * uiinstances;
-                uishapeCount += uiinstances;
+                const unsigned int uialigned = padded * numGeom;
+                shapeCount += numGeom;
                 uilodTris += uialigned;
-                uitotalIndices += padded * 3 * uiinstances;
+                uitotalIndices += padded * 3 * numGeom;
             }
         }
         uitotalTris += uilodTris;
@@ -1081,7 +1081,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
     MeshOffsetsTree meshOffsets;
 
     if (apFadeNode)
-        apFadeNode->MergedGeomBounds.SetAllocSize(uishapeCount);
+        apFadeNode->MergedGeomBounds.SetAllocSize(shapeCount);
 
     NiBound mergedObjectBounds;
     mergedObjectBounds.m_kCenter = NiPoint3_ZERO;
@@ -1092,7 +1092,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
                    (pproperty->GetFlag(0x10) || pproperty->GetFlag(0x20));
 
     BSMergeInstancedTriShape::ShapeData *pshapeDatas = static_cast<BSMergeInstancedTriShape::ShapeData *>(
-        BSMeshCombinerUtility_TryScrapAlloc(uishapeCount * sizeof(BSMergeInstancedTriShape::ShapeData)));
+        BSMeshCombinerUtility_TryScrapAlloc(shapeCount * sizeof(BSMergeInstancedTriShape::ShapeData)));
     unsigned int currentShapeIndex = 0;
     unsigned short *pCurrentShapeId = pshapeIds;
     for (unsigned int lodIndex = 0; lodIndex < 3; ++lodIndex) {
@@ -1114,7 +1114,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
         DataMap.ForEach(functor, ShapeDataA);
     }
 
-    for (unsigned int uishape = 0; uishape < uishapeCount; ++uishape)
+    for (unsigned int uishape = 0; uishape < shapeCount; ++uishape)
         pshapeDatas[uishape].Transform.m_Translate -= mergedObjectBounds.m_kCenter;
 
     if (doColor && !HasAttribute(uidesc, 6)) {
@@ -1131,7 +1131,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
         BSGraphics_Renderer_CreateTriShape_uint_ushort(BSGraphics_gRenderer, uitotalSize, pvertexBuffer, uidesc, pindexBuffer, uitotalIndices);
     arShape.VertexCount = static_cast<unsigned short>(uitotalVerts);
     arShape.TriangleCount = uitotalTris;
-    BSMergeInstancedTriShape_SetupShapeDataBuffer(&arShape, pshapeDatas, uishapeCount);
+    BSMergeInstancedTriShape_SetupShapeDataBuffer(&arShape, pshapeDatas, shapeCount);
     BSMergeInstancedTriShape_SetupShapeIdLookupTable(&arShape, pshapeIds, uishapeIdSize);
     BSMeshCombinerUtility_TryScrapFree(pvertexBuffer);
     BSMeshCombinerUtility_TryScrapFree(pindexBuffer);

@@ -45,15 +45,15 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
-    if (obj) {
-        NiObjectNET_ctor(obj);
-        obj->vtbl = NiShadeProperty_vftable;
+    Obj* pkObject = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    if (pkObject) {
+        NiObjectNET_ctor(pkObject);
+        pkObject->vtbl = NiShadeProperty_vftable;
     } else {
-        obj = 0;
+        pkObject = 0;
     }
-    NiProperty_CopyMembers(self, obj, kCloning);
-    return obj;
+    NiProperty_CopyMembers(self, pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiShadeProperty_CreateClone
 

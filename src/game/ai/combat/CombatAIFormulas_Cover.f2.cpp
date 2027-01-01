@@ -25,14 +25,14 @@ void CombatAIFormulas_CalcActiveOptimalRanges(Actor* source, void* context, Comb
 void CombatAIFormulas_CalcActiveCoverRanges(Actor* source, void* arTargetLocation, CombatRange& arCoverRange)
 {
     if (source->pCombatController) {
-        CombatRange values = {0.0f, 0.0f};
-        CombatAIFormulas_CalcActiveOptimalRanges(source, arTargetLocation, &values);
+        CombatRange optimalRange = {0.0f, 0.0f};
+        CombatAIFormulas_CalcActiveOptimalRanges(source, arTargetLocation, &optimalRange);
         float limit = source->pCombatController->pCombatInventory->fMaxRange;
-        float upper = values.fMaxRange * fCombatCoverActiveRangeMultMax_uValue_str + fCombatCoverActiveRangeOffsetMax_uValue_str;
+        float upper = optimalRange.fMaxRange * fCombatCoverActiveRangeMultMax_uValue_str + fCombatCoverActiveRangeOffsetMax_uValue_str;
         upper = upper > 0.0f ? upper : 0.0f;
         upper = upper < limit ? upper : limit;
         arCoverRange.fMaxRange = upper;
-        float lower = values.fMinRange * fCombatCoverActiveRangeMultMin_uValue_str + fCombatCoverActiveRangeOffsetMin_uValue_str;
+        float lower = optimalRange.fMinRange * fCombatCoverActiveRangeMultMin_uValue_str + fCombatCoverActiveRangeOffsetMin_uValue_str;
         lower = lower > fCombatCoverMinimumActiveRange_uValue_str ? lower : fCombatCoverMinimumActiveRange_uValue_str;
         lower = lower < upper ? lower : upper;
         arCoverRange.fMinRange = lower;
@@ -71,11 +71,11 @@ struct Scored
 
 float Scored::CombatAIFormulas_CalcCoverBlindFireChance()
 {
-    float result = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcDefensiveMultOffset(), fCombatCoverBlindFireChanceMin_uValue_str, fCombatCoverBlindFireChanceMid_uValue_str, fCombatCoverBlindFireChanceMax_uValue_str);
+    float fchance = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcDefensiveMultOffset(), fCombatCoverBlindFireChanceMin_uValue_str, fCombatCoverBlindFireChanceMid_uValue_str, fCombatCoverBlindFireChanceMax_uValue_str);
     if (pCombatController) {
         AITimeStamp stamp = pCombatController->pCombatState->fLastAttackedTimeStamp;
         if (AITimer_fTimer - stamp.fTimeStamp < fCombatCoverBlindFireChanceBonusLastAttackedTime_uValue_str)
-            result *= fCombatCoverBlindFireChanceBonusMult_uValue_str;
+            fchance *= fCombatCoverBlindFireChanceBonusMult_uValue_str;
     }
-    return result;
+    return fchance;
 }

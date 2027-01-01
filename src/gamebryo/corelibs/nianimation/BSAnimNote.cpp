@@ -379,14 +379,14 @@ bool NiObject_RegisterStreamables(BSAnimNotes* notes, NiStream& stream);  // NiO
 // base object, then each note while every registration so far has succeeded.
 bool RegisterStreamables(BSAnimNotes* notes, NiStream& arStream)
 {
-    bool result = true;
+    bool bret = true;
     if (!NiObject_RegisterStreamables(notes, arStream)) {
-        result = false;
+        bret = false;
     }
-    for (int i = 0; i < notes->usNumNotes && result; ++i) {
-        result = notes->NoteA[i]->RegisterStreamables(arStream);
+    for (int i = 0; i < notes->usNumNotes && bret; ++i) {
+        bret = notes->NoteA[i]->RegisterStreamables(arStream);
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_BSAnimNotes_RegisterStreamables
 

@@ -154,12 +154,12 @@ void UpdateActiveSnapshot()
 		highestPrioritySnap = ((const SnapQueueItem*)TESAudio_SnapQueue.data)[0];
 		bHasHighestPriority = true;
 	}
-	const bool bIsEmpty = !bHasHighestPriority;
-	const BGSSoundCategorySnapshot* highestPrioritySnapshot = bIsEmpty ? 0 : highestPrioritySnap.pSnapForm;
-	float fTransitionTime = bIsEmpty ? TESAudio_UpdateActiveSnapshot_data : highestPrioritySnap.fTransitionSecs;
+	const bool bqueueEmpty = !bHasHighestPriority;
+	const BGSSoundCategorySnapshot* pdesiredSnap = bqueueEmpty ? 0 : highestPrioritySnap.pSnapForm;
+	float fTransitionTime = bqueueEmpty ? TESAudio_UpdateActiveSnapshot_data : highestPrioritySnap.fTransitionSecs;
 
-	if (TESAudio_pCurrentSnapshot != highestPrioritySnapshot)
-		TESAudio_TransitionActiveSnapshot(highestPrioritySnapshot, fTransitionTime);
+	if (TESAudio_pCurrentSnapshot != pdesiredSnap)
+		TESAudio_TransitionActiveSnapshot(pdesiredSnap, fTransitionTime);
 
 	if (TESAudio_uiSnapTransitionEnd != 0 && now > TESAudio_uiSnapTransitionLastUpdate) {
 		if (now >= TESAudio_uiSnapTransitionEnd) {

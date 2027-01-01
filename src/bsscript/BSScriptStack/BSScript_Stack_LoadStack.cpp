@@ -214,74 +214,74 @@ bool Stack::LoadStack(const BSStorage& arkStorage, IVMSaveLoadInterface& akSaveL
 {
     MemoryContextScope kScope(0x12);
     unsigned char ucValue = 0;
-    bool bResult = arkStorage.ReadData(ucValue) && ucValue < 9;
+    bool bretVal = arkStorage.ReadData(ucValue) && ucValue < 9;
     eState = static_cast<State>(ucValue);
-    bResult = bResult && arkStorage.ReadData(ucValue) && ucValue < 3;
+    bretVal = bretVal && arkStorage.ReadData(ucValue) && ucValue < 3;
     eFreezeState = static_cast<FreezeState>(ucValue);
-    bResult = bResult && kReturnValue.ReadVariable(arkStorage, akSaveLoadInterface, arkVM, arbDataValid);
+    bretVal = bretVal && kReturnValue.ReadVariable(arkStorage, akSaveLoadInterface, arkVM, arbDataValid);
     unsigned char ucFlags = 0;
-    bResult = bResult && arkStorage.ReadData(ucFlags) && arkStorage.ReadData(ucValue) && ucValue < 3;
+    bretVal = bretVal && arkStorage.ReadData(ucFlags) && arkStorage.ReadData(ucValue) && ucValue < 3;
     eStackType = static_cast<StackType>(ucValue);
     if (ucFlags & 1) {
         unsigned int uiNextStackID = 0;
-        bResult = bResult && arkStorage.ReadData(uiNextStackID);
+        bretVal = bretVal && arkStorage.ReadData(uiNextStackID);
         arbDataValid = akSaveLoadInterface.GetStackForSaveID(uiNextStackID, kNextStack) && arbDataValid;
     } else {
         kNextStack.Reset();
     }
     unsigned __int64 uiObjectID;
-    if (bResult && akStackCallbackSaveInterface.LoadStackCallback(arkStorage, arbDataValid, kCallback) && arkStorage.Read(sizeof(uiObjectID), reinterpret_cast<char*>(&uiObjectID)) == BSStorageDefs::kSuccess) {
-        bResult = true;
+    if (bretVal && akStackCallbackSaveInterface.LoadStackCallback(arkStorage, arbDataValid, kCallback) && arkStorage.Read(sizeof(uiObjectID), reinterpret_cast<char*>(&uiObjectID)) == BSStorageDefs::kSuccess) {
+        bretVal = true;
         if (uiObjectID) {
             arbDataValid = akSaveLoadInterface.GetObjectForSaveID(uiObjectID, kObjToUnbind) && arbDataValid;
         }
     } else {
-        bResult = false;
+        bretVal = false;
     }
     unsigned int uiFrameCount = 0;
-    bResult = bResult && arkStorage.ReadData(uiFrameCount);
+    bretVal = bretVal && arkStorage.ReadData(uiFrameCount);
     unsigned int uiPageHint = 0;
-    for (unsigned int i = 0; i < uiFrameCount && bResult; ++i) {
-        bResult = arkStorage.ReadValue(uiPageHint);
-        if (bResult) {
-            bResult = PushBlankFrame(uiPageHint, true) == kPushSuccess;
-            StackFrame* pFrame = pTop;
-            if (bResult && pFrame) {
+    for (unsigned int uicurFrame = 0; uicurFrame < uiFrameCount && bretVal; ++uicurFrame) {
+        bretVal = arkStorage.ReadValue(uiPageHint);
+        if (bretVal) {
+            bretVal = PushBlankFrame(uiPageHint, true) == kPushSuccess;
+            StackFrame* pframe = pTop;
+            if (bretVal && pframe) {
                 bool bframeValid = true;
                 StackHolder kThis;
                 kThis.pPtr = this;
                 _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount));
-                bResult = pFrame->LoadFrame(arkStorage, akSaveLoadInterface, arkVM, *reinterpret_cast<const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>*>(&kThis), i, bframeValid);
+                bretVal = pframe->LoadFrame(arkStorage, akSaveLoadInterface, arkVM, *reinterpret_cast<const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>*>(&kThis), uicurFrame, bframeValid);
                 if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
                     delete this;
                 }
-                if (!bResult || !bframeValid) {
+                if (!bretVal || !bframeValid) {
                     char serrorText[1024];
-                    FormatTextBuffer(serrorText, 1024, "Failed to load frame %u data for stack %u from save game", i, uiStackID);
+                    FormatTextBuffer(serrorText, 1024, "Failed to load frame %u data for stack %u from save game", uicurFrame, uiStackID);
                     arkVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
                     arbDataValid = false;
                 }
             } else {
                 char serrorText[1024];
-                FormatTextBuffer(serrorText, 1024, "Failed to create and put frame %u data for stack %u", i, uiStackID);
+                FormatTextBuffer(serrorText, 1024, "Failed to create and put frame %u data for stack %u", uicurFrame, uiStackID);
                 arkVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
             }
         } else {
             char serrorText[1024];
-            FormatTextBuffer(serrorText, 1024, "Failed read frame %u size for stack %u from save game", i, uiStackID);
+            FormatTextBuffer(serrorText, 1024, "Failed read frame %u size for stack %u from save game", uicurFrame, uiStackID);
             arkVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
         }
     }
-    if (bResult && (ucFlags & 2)) {
+    if (bretVal && (ucFlags & 2)) {
         if (akSaveLoadInterface.CreateTasklet(this, pOwningTasklet) && pOwningTasklet) {
-            bResult = pOwningTasklet->LoadTasklet(arkStorage, arkVM);
+            bretVal = pOwningTasklet->LoadTasklet(arkStorage, arkVM);
         } else {
-            bResult = false;
+            bretVal = false;
             char serrorText[1024];
             FormatTextBuffer(serrorText, 1024, "Failed to create and set up tasklet for stack %u while loading from save game", uiStackID);
             arkVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
         }
     }
-    return bResult;
+    return bretVal;
 }
 }

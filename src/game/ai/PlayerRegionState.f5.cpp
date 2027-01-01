@@ -138,72 +138,72 @@ void PlayerRegionState::DetermineRegionStateFromLocation(TESObjectCELL &arCell, 
     arTargetData.pLastKnownRegionMusic = 0;
     float flowX, flowY;
     arCell.GetWorldXandY(flowX, flowY);
-    float highX = CELL_WIDTH_FLOAT + flowX, highY = CELL_WIDTH_FLOAT + flowY;
-    TESRegionPoint sw(flowX, flowY), nw(flowX, highY), se(highX, flowY), ne(highX, highY);
+    float fhighX = CELL_WIDTH_FLOAT + flowX, fhighY = CELL_WIDTH_FLOAT + flowY;
+    TESRegionPoint sw(flowX, flowY), nw(flowX, fhighY), se(fhighX, flowY), ne(fhighX, fhighY);
     TESRegionPoint testPoint(arCoordinates);
     arTargetData.OcclusionAccuracy = BSPrecomputedVisibility_QDefaultAccurateOcclusionThreshold();
     arTargetData.LODMult = 1.0f;
-    TESRegionDataSound *overridingSound = 0;
+    TESRegionDataSound *psoundOverrideRegion = 0;
     TESRegionList *list = arCell.GetRegionList(true);
     if (!list)
         return;
-    for (BSSimpleList<TESRegion *> *entry = list; entry && entry->m_item; entry = entry->m_pkNext) {
-        TESRegion *region = entry->m_item;
-        if (region->IsDeleted() || (region->pWorldSpace && region->pWorldSpace != arCell.GetWorldSpace()))
+    for (BSSimpleList<TESRegion *> *pcurrentNode = list; pcurrentNode && pcurrentNode->m_item; pcurrentNode = pcurrentNode->m_pkNext) {
+        TESRegion *pcurrentRegion = pcurrentNode->m_item;
+        if (pcurrentRegion->IsDeleted() || (pcurrentRegion->pWorldSpace && pcurrentRegion->pWorldSpace != arCell.GetWorldSpace()))
             continue;
-        BoundList *areas = region->pPointLists;
+        BoundList *areas = pcurrentRegion->pPointLists;
         if (!areas || (!areas->m_pkNext && !areas->m_item))
             continue;
         bool inside = false;
         for (BoundList *area = areas; !inside && area && area->m_item; area = area->m_pkNext) {
-            TESRegionPointList *bounds = area->m_item;
-            float accuracy = region->OcclusionAccuracy;
+            TESRegionPointList *pRPL = area->m_item;
+            float accuracy = pcurrentRegion->OcclusionAccuracy;
             arTargetData.OcclusionAccuracy =
                 arTargetData.OcclusionAccuracy > accuracy ? arTargetData.OcclusionAccuracy : accuracy;
-            float lod = region->LODDistanceModifier != 0.0f ? region->LODDistanceModifier : 1.0f;
+            float lod = pcurrentRegion->LODDistanceModifier != 0.0f ? pcurrentRegion->LODDistanceModifier : 1.0f;
             arTargetData.LODMult = arTargetData.LODMult < lod ? arTargetData.LODMult : lod;
-            if (!bounds->IsInsideRegion(&testPoint))
+            if (!pRPL->IsInsideRegion(&testPoint))
                 continue;
-            TESRegionDataSound *sound = static_cast<TESRegionDataSound *>(region->pDataList->Find(kSound));
+            TESRegionDataSound *sound = static_cast<TESRegionDataSound *>(pcurrentRegion->pDataList->Find(kSound));
             if (sound) {
                 if (sound->bOverride &&
-                    (!overridingSound ||
-                     (overridingSound != sound && overridingSound->cPriority < sound->cPriority))) {
+                    (!psoundOverrideRegion ||
+                     (psoundOverrideRegion != sound && psoundOverrideRegion->cPriority < sound->cPriority))) {
                     arTargetData.RegionSoundsA.Clear();
-                    overridingSound = sound;
+                    psoundOverrideRegion = sound;
                     if (sound->pMusicType)
                         arTargetData.pLastKnownRegionMusic = sound->pMusicType;
                 }
-                if (!overridingSound || overridingSound == sound) {
+                if (!psoundOverrideRegion || psoundOverrideRegion == sound) {
                     arTargetData.RegionSoundsA.Reserve(arTargetData.RegionSoundsA.size + sound->SoundsA.size);
-                    for (TESRegionSound *entrySound : sound->SoundsA)
-                        arTargetData.RegionSoundsA.Add(entrySound);
+                    for (TESRegionSound *i : sound->SoundsA)
+                        arTargetData.RegionSoundsA.Add(i);
                     BGSMusicType *music = sound->pMusicType;
                     if (music && (!arTargetData.pLastKnownRegionMusic ||
                                   music->ucPriority < arTargetData.pLastKnownRegionMusic->ucPriority))
                         arTargetData.pLastKnownRegionMusic = music;
                 }
             }
-            if (region->IsBorder()) {
+            if (pcurrentRegion->IsBorder()) {
                 arTargetData.bLastTestInBorderRegion = true;
-                if (bounds->IsInsideRegion(&sw) && bounds->IsInsideRegion(&nw) &&
-                    bounds->IsInsideRegion(&se) && bounds->IsInsideRegion(&ne))
+                if (pRPL->IsInsideRegion(&sw) && pRPL->IsInsideRegion(&nw) &&
+                    pRPL->IsInsideRegion(&se) && pRPL->IsInsideRegion(&ne))
                     arTargetData.bPlayerCellFullyBorderContained = true;
             }
-            TESRegionData *weather = region->pDataList->Find(kWeather);
+            TESRegionData *weather = pcurrentRegion->pDataList->Find(kWeather);
             TESRegion *old = arTargetData.pLastKnownWeatherRegion;
             if (old) {
                 TESRegionData *oldWeather = old->pDataList->Find(kWeather);
                 if (weather && (!oldWeather || (weather->bOverride && !oldWeather->bOverride) ||
                                 (weather->bOverride == oldWeather->bOverride &&
                                  weather->cPriority > oldWeather->cPriority)))
-                    arTargetData.pLastKnownWeatherRegion = region;
+                    arTargetData.pLastKnownWeatherRegion = pcurrentRegion;
             } else if (weather)
-                arTargetData.pLastKnownWeatherRegion = region;
+                arTargetData.pLastKnownWeatherRegion = pcurrentRegion;
             inside = true;
         }
-        if (region->IsBorder())
-            arTargetData.BorderRegions.Add(region);
+        if (pcurrentRegion->IsBorder())
+            arTargetData.BorderRegions.Add(pcurrentRegion);
     }
 }
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

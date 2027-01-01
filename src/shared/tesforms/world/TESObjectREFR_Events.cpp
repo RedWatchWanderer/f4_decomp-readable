@@ -335,20 +335,20 @@ extern IEventCallbackFactory* pHead;
 
 // REFREventCallbacks_IEventCallbackFactory_UnregisterFactory: unlink target from the intrusive list rooted at pHead.
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(IEventCallbackFactory* apFactory) {
-    IEventCallbackFactory* prev = pHead;
-    IEventCallbackFactory* cur = prev;
-    if (prev == nullptr) return;
+    IEventCallbackFactory* pprevFactory = pHead;
+    IEventCallbackFactory* cur = pprevFactory;
+    if (pprevFactory == nullptr) return;
 
     while (cur != nullptr) {
         if (cur == apFactory) {
             if (cur == pHead) {
                 pHead = cur->GetNext();
             } else {
-                prev->SetNext(cur->GetNext());
+                pprevFactory->SetNext(cur->GetNext());
             }
             return;
         }
-        prev = cur;
+        pprevFactory = cur;
         cur = cur->GetNext();
     }
 }

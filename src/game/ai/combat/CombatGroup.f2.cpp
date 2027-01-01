@@ -528,11 +528,11 @@ DETECTION_PRIORITY CombatGroup::UpdateDetection(Actor* apMember, Actor* apTarget
                     CombatState_UpdateDetection(pCombatController->pCombatState, apTarget, apDetectionState);
                     ePriority = apTarget == (Actor*)TESObjectREFR_pPlayerRefr ? DETECTION_PRIORITY_CRITICAL : DETECTION_PRIORITY_HIGH;
                 } else if (apTarget != (Actor*)TESObjectREFR_pPlayerRefr && hmember.iBits != pTarget->hDetectingMember.iBits) {
-                    const float fDistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apMember, apTarget);
-                    if (fDistanceSquared >
+                    const float fdistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apMember, apTarget);
+                    if (fdistanceSquared >
                         fCombatDetectionLowPriorityDistance.uValue.f * fCombatDetectionLowPriorityDistance.uValue.f)
                         ePriority = DETECTION_PRIORITY_LOW;
-                    else if (fDistanceSquared > fCombatDetectionVeryLowPriorityDistance.uValue.f *
+                    else if (fdistanceSquared > fCombatDetectionVeryLowPriorityDistance.uValue.f *
                                                     fCombatDetectionVeryLowPriorityDistance.uValue.f)
                         ePriority = DETECTION_PRIORITY_VERY_LOW;
                 }
@@ -1191,11 +1191,11 @@ static inline void ReleaseActor(Actor* apActor) throw()
 // src: PC_PDB_2019 0x14102a0c0
 Actor* CombatGroup::FindClosestMemberToLocation(BGSWorldLocation const& arWorldLoc, Actor* apIgnoreMember, float afMaxDistance) const
 {
-    float fMaxDistanceSquared;
+    float fclosestMemberRadiusSquared;
     if (afMaxDistance == FLT_MAX)
-        fMaxDistanceSquared = FLT_MAX;
+        fclosestMemberRadiusSquared = FLT_MAX;
     else
-        fMaxDistanceSquared = afMaxDistance * afMaxDistance;
+        fclosestMemberRadiusSquared = afMaxDistance * afMaxDistance;
 
     Actor* pClosest = 0;
     unsigned int uiCount = MemberArray.size;
@@ -1210,8 +1210,8 @@ Actor* CombatGroup::FindClosestMemberToLocation(BGSWorldLocation const& arWorldL
             if (pMember != apIgnoreMember && pMember != pPlayer_2 && pMember->IsInActiveCombat()) {
                 BGSWorldLocation memberWorldLoc = pMember->GetWorldLocation();
                 float fDistance = arWorldLoc.GetDistanceSquared(memberWorldLoc);
-                if (fDistance < fMaxDistanceSquared) {
-                    fMaxDistanceSquared = fDistance;
+                if (fDistance < fclosestMemberRadiusSquared) {
+                    fclosestMemberRadiusSquared = fDistance;
                     pClosest = pMember;
                 }
                 ReleaseActor(pMember);
@@ -1529,25 +1529,25 @@ TESObjectREFR *CombatGroup::FindSearchDoor(Actor *apMember,
                                            float afMaxDistance) const {
   if (apMember->pRace->TestFlag(20))
     return 0;
-  CombatController *controller = apMember->pCombatController;
+  CombatController *pcombatController = apMember->pCombatController;
   BGSWorldLocation memberWorldLoc = apMember->GetWorldLocation();
-  float closest = afMaxDistance * afMaxDistance;
+  float fclosestDoorDistanceSquared = afMaxDistance * afMaxDistance;
   TESObjectREFR *result = 0;
-  bool highProcess = Actor_GetProcessLevel(apMember) == PROCESS_TYPE_HIGH;
+  bool bhighProcess = Actor_GetProcessLevel(apMember) == PROCESS_TYPE_HIGH;
   for (unsigned i = 0; i < SearchTeleportDoors.size; ++i) {
-    const CombatSearchDoor &door = SearchTeleportDoors[i];
+    const CombatSearchDoor &searchDoor = SearchTeleportDoors[i];
     NiPointer<TESObjectREFR> spdoor;
-    RefHandles::GetSmartPointer(door.hDoor, spdoor);
+    RefHandles::GetSmartPointer(searchDoor.hDoor, spdoor);
     NiPointer<TESObjectREFR> splinkedDoor;
-    RefHandles::GetSmartPointer(door.hLinkedDoor, splinkedDoor);
+    RefHandles::GetSmartPointer(searchDoor.hLinkedDoor, splinkedDoor);
     bool haveDoors = spdoor.ptr && splinkedDoor.ptr;
     if (!haveDoors)
       continue;
-    if (door.ucFailedAttempts <= iCombatSearchDoorFailureMax_uValue_str && !door.bReserved &&
-        !door.bInvestigated) {
+    if (searchDoor.ucFailedAttempts <= iCombatSearchDoorFailureMax_uValue_str && !searchDoor.bReserved &&
+        !searchDoor.bInvestigated) {
       DoorTeleportData *teleport = spdoor->GetTeleport();
       if (teleport) {
-        bool canSearch = highProcess;
+        bool canSearch = bhighProcess;
         if (!canSearch) {
           BGSWorldLocation teleportWorldLoc;
           teleport->GetTeleportWorldLocation(teleportWorldLoc);
@@ -1557,13 +1557,13 @@ TESObjectREFR *CombatGroup::FindSearchDoor(Actor *apMember,
         if (canSearch) {
           BGSWorldLocation doorWorldLoc = spdoor->GetWorldLocation();
           bool reachable =
-              !controller ||
-              controller->pCombatState->CheckMovement(doorWorldLoc);
+              !pcombatController ||
+              pcombatController->pCombatState->CheckMovement(doorWorldLoc);
           if (reachable) {
             float distance = memberWorldLoc.GetDistanceSquared(doorWorldLoc);
-            if (distance < closest) {
+            if (distance < fclosestDoorDistanceSquared) {
               result = spdoor.ptr;
-              closest = distance;
+              fclosestDoorDistanceSquared = distance;
             } else {
               continue;
             }
@@ -1888,14 +1888,14 @@ void CombatGroup::UpdateTargets()
 {
     uint32_t uitargetCount = TargetArray.size;
     for (uint32_t i = 0; i < uitargetCount; ++i) {
-        CombatTarget* target = static_cast<CombatTarget*>(TargetArray.data) + i;
-        if (CombatGroup_CheckRemoveCombatTarget(this, target)) {
+        CombatTarget* pcombatTarget = static_cast<CombatTarget*>(TargetArray.data) + i;
+        if (CombatGroup_CheckRemoveCombatTarget(this, pcombatTarget)) {
             if (uitargetCount == 1) {
                 CombatHandlePtr sptarget;
                 BGSWorldLocation result;
                 BGSWorldLocation targetLocation;
                 sptarget.spObject.m_pObject = nullptr;
-                uint32_t handle = target->hActor.iBits;
+                uint32_t handle = pcombatTarget->hActor.iBits;
                 BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &sptarget.spObject);
                 Actor* member = sptarget.spObject.m_pObject;
                 sptarget.pObject = member;
@@ -1906,8 +1906,8 @@ void CombatGroup::UpdateTargets()
                     || (closest = CombatGroup_FindClosestMemberToLocation(this, TESObjectREFR_GetWorldLocation(pPlayer_2, &targetLocation), nullptr,
                                                 1000000.0f)) != nullptr) {
                     // A target detected or attacked at least once gets the engaged dialogue topic.
-                    int nEngaged = -FLT_MAX != target->fLastDetectedTimeStamp.fTimeStamp
-                                || -FLT_MAX != target->fLastAttackTimeStamp.fTimeStamp;
+                    int nEngaged = -FLT_MAX != pcombatTarget->fLastDetectedTimeStamp.fTimeStamp
+                                || -FLT_MAX != pcombatTarget->fLastAttackTimeStamp.fTimeStamp;
                     char bEngaged = nEngaged;
                     int aiDialogueTopic = bEngaged ? 72 : 68;
                     CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, closest, member, 5, aiDialogueTopic, true, -1.0f);
@@ -2062,7 +2062,7 @@ extern SettingT<GameSettingCollection>
 void CombatGroup::UpdateStealthPoints() {
   if (!StealthPointUpdateTimer.IsExpired())
     return;
-  float elapsed = StealthPointUpdateTimer.IsSet()
+  float ftime = StealthPointUpdateTimer.IsSet()
                       ? StealthPointUpdateTimer.Elapsed()
                       : 0.1f;
   unsigned count = TargetArray.size;
@@ -2082,7 +2082,7 @@ void CombatGroup::UpdateStealthPoints() {
                             fCombatStealthPointDrainSoundMult.uValue.f);
       floor = Min(floor, pcombatTarget->fStealthPoints);
       pcombatTarget->fStealthPoints =
-          Max(pcombatTarget->fStealthPoints - fstealthPointDrainRate * elapsed, floor);
+          Max(pcombatTarget->fStealthPoints - fstealthPointDrainRate * ftime, floor);
     } else if (pcombatTarget->Flags.has(17) &&
                pcombatTarget->fStealthPoints <
                    fCombatStealthPointMax.uValue.f) {
@@ -2095,20 +2095,20 @@ void CombatGroup::UpdateStealthPoints() {
       float attenuation = pclosestMember ? AiFormulas_CalculateDetectionDistanceAttenuation(targetActor, pclosestMember) : 0.0f;
       CombatTarget &target = *pcombatTarget;
       const float detected = target.fLastDetectedTimeStamp;
-      float factor = detected != -FLT_MAX
+      float fregenMult = detected != -FLT_MAX
                          ? fCombatStealthPointRegenLostMult.uValue.f
                      : target.fLastAttackTimeStamp != -FLT_MAX
                          ? fCombatStealthPointRegenHostileMult.uValue.f
                          : fCombatStealthPointRegenAlertMult.uValue.f;
-      float rate = Max((1.0f - attenuation) * factor,
+      float fregenRate = Max((1.0f - attenuation) * fregenMult,
                        fCombatStealthPointRegenMin.uValue.f);
       float maximum = fCombatStealthPointMax.uValue.f;
       float current = target.fStealthPoints;
-      float deficit = maximum - current;
-      float regenTime = maximum / rate;
+      float fremainingStealthPoints = maximum - current;
+      float regenTime = maximum / fregenRate;
       unsigned index = 0;
       CombatTarget **targetLocation = &pcombatTarget;
-      bool searching =
+      bool bhasSearchLocation =
           Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(&SearchLocations, index, 0, &targetLocation) != ~0u;
       float delay = detected != -FLT_MAX
                         ? fCombatStealthPointRegenLostDelayTime.uValue.f
@@ -2117,24 +2117,24 @@ void CombatGroup::UpdateStealthPoints() {
                                 AITimer_fTimer - target.fLastKnownTimeStamp);
       float fattackRemainingDelayTime = fCombatStealthPointRegenAttackedDelayTime.uValue.f -
                      (AITimer_fTimer - target.fLastAttackTimeStamp);
-      float event = fCombatStealthPointRegenDetectedEventDelayTime.uValue.f -
+      float fdetectedEventRemainingDelayTime = fCombatStealthPointRegenDetectedEventDelayTime.uValue.f -
                     (AITimer_fTimer - target.fLastDetectedEventTimeStamp);
-      if (!(known > fattackRemainingDelayTime && known > event))
-        delay = event > fattackRemainingDelayTime
+      if (!(known > fattackRemainingDelayTime && known > fdetectedEventRemainingDelayTime))
+        delay = fdetectedEventRemainingDelayTime > fattackRemainingDelayTime
                     ? fCombatStealthPointRegenDetectedEventDelayTime.uValue.f
                     : fCombatStealthPointRegenAttackedDelayTime.uValue.f;
-      float felapsedDelayTime = delay - Max(Max(known, fattackRemainingDelayTime), event);
+      float felapsedDelayTime = delay - Max(Max(known, fattackRemainingDelayTime), fdetectedEventRemainingDelayTime);
       float totalDelay =
-          (searching ? fCombatStealthPointRegenSearchLocationDelayTime.uValue.f
+          (bhasSearchLocation ? fCombatStealthPointRegenSearchLocationDelayTime.uValue.f
                      : 0.0f) +
           delay;
       if (felapsedDelayTime < totalDelay + regenTime) {
-        float b = (totalDelay - felapsedDelayTime) * rate + deficit;
-        rate =
-            Max((sqrtf(4.0f * felapsedDelayTime * rate * deficit + b * b) - b) / (felapsedDelayTime * 2.0f),
+        float b = (totalDelay - felapsedDelayTime) * fregenRate + fremainingStealthPoints;
+        fregenRate =
+            Max((sqrtf(4.0f * felapsedDelayTime * fregenRate * fremainingStealthPoints + b * b) - b) / (felapsedDelayTime * 2.0f),
                 0.0f);
       }
-      target.fStealthPoints = Min(current + rate * elapsed, maximum);
+      target.fStealthPoints = Min(current + fregenRate * ftime, maximum);
     }
   }
   StealthPointUpdateTimer.fStartTime = AITimer_fTimer;
@@ -2275,13 +2275,13 @@ unsigned int Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int
                            unsigned int aiStartIndex,
                            const CombatSearchLocationFunctor& arFunctor)
 {
-    unsigned int uiResult = 0xffffffffu;
-    for (unsigned int i = aiStartIndex; i < arArray.BSTArrayBase::size && uiResult == 0xffffffffu; ++i)
+    unsigned int iretIndex = 0xffffffffu;
+    for (unsigned int i = aiStartIndex; i < arArray.BSTArrayBase::size && iretIndex == 0xffffffffu; ++i)
     {
         const CombatSearchLocation* pData = static_cast<const CombatSearchLocation*>(arArray.BSTArrayHeapAllocator::data);
         if (arFunctor(pData[i], arValue))
-            uiResult = i;
+            iretIndex = i;
     }
-    return uiResult;
+    return iretIndex;
 }
 }   // namespace ns_Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int

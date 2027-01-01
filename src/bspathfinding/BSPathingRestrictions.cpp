@@ -75,14 +75,14 @@ void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(Cou
 // returns the holder.
 Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions(Counted** holder, Counted* apObject)
 {
-    Counted* old = *holder;
-    if (old != apObject) {
+    Counted* ptmp = *holder;
+    if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         *holder = apObject;
-        if (old) {
-            BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(old);
+        if (ptmp) {
+            BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(ptmp);
         }
     }
     return holder;

@@ -257,16 +257,16 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
       if (BGSOpenCloseForm::IsOpenCloseForm(data.pObjectReference) &&
           !GetBit(pSaveLoadGame->iGlobalFlags, 1)) {
         spExtraList.pPtr->GetAction(OPEN_BY_DEFAULT);
-        bool originalOpen = TESObjectREFR_GetOriginalOpenByDefaultState(this);
-        bool open = originalOpen != HasOpenStateChange();
+        bool bopenByDefault = TESObjectREFR_GetOriginalOpenByDefaultState(this);
+        bool bopen = bopenByDefault != HasOpenStateChange();
         bool snapInitial = Get3D() && GetBit(sInGameFormFlags, 2) &&
                            spExtraList.pPtr->HasExtra(EXTRA_ATTACH_REF_CHILDREN);
         if (snapInitial) {
-          bdooranimset = BGSOpenCloseForm::SetOpenState(this, originalOpen, true);
+          bdooranimset = BGSOpenCloseForm::SetOpenState(this, bopenByDefault, true);
           TESObjectREFR_StoreRefAttachNodeInitialPosition(this);
         }
-        if (!snapInitial || open != originalOpen)
-          bdooranimset = BGSOpenCloseForm::SetOpenState(this, open, true);
+        if (!snapInitial || bopen != bopenByDefault)
+          bdooranimset = BGSOpenCloseForm::SetOpenState(this, bopen, true);
       }
       NiControllerSequence *idle =
           pmanager->GetSequenceByName(BSFixedString(animGroupInfo));
@@ -288,20 +288,20 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
         if (IsAnimated())
           TESObjectCELL::QueueAnimatedRefOperation(this, false);
       } else {
-        float time = 0;
+        float ftime = 0;
         if (idle && !idle->m_eCycleType) {
           idle->Activate(0, false, 1, 0, 0, false);
           idle->m_fOffset = -FLT_MAX;
-          time = idle->m_fBeginKeyTime;
+          ftime = idle->m_fBeginKeyTime;
         }
         if (pdefaultSeq2) {
           pdefaultSeq2->Activate(0, false, 1, 0, 0, false);
           pdefaultSeq2->m_fOffset = -FLT_MAX;
-          time = pdefaultSeq2->m_fBeginKeyTime;
+          ftime = pdefaultSeq2->m_fBeginKeyTime;
         }
         if (GetRandomAnim())
-          time += (BSRandom::UnsignedInt(~0u) % 1000) * 0.01f;
-        UpdateData.Set(fCellAppTime + time, 1);
+          ftime += (BSRandom::UnsignedInt(~0u) % 1000) * 0.01f;
+        UpdateData.Set(fCellAppTime + ftime, 1);
         arNodeForAnim.Update(UpdateData);
       }
     } else {

@@ -135,10 +135,10 @@ void ScriptLocals::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         SCRIPT_LOCAL* plocal = plist->m_item;
         if (plocal && 0.0f != plocal->fValue) {
             if (IsReferenceVariable(plocal->uiID)) {
-                const uint32_t formID = *(uint32_t*)&plocal->fValue;
+                const uint32_t irefID = *(uint32_t*)&plocal->fValue;
                 const uint32_t ivarID = plocal->uiID | 0x80000000;
                 apSaveGameBuffer->Write(ivarID);
-                apSaveGameBuffer->SaveFormID(formID, 0);
+                apSaveGameBuffer->SaveFormID(irefID, 0);
             } else {
                 apSaveGameBuffer->Write(plocal->uiID);
                 apSaveGameBuffer->Write(plocal->fValue);

@@ -250,33 +250,33 @@ bool BSDistantTreeShader::SetupTechnique(unsigned int auiCurrentPass)
         BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
 
     float* pfogNearColor = BSGraphics::VSConstant(ppertechniqueVS, 0x13);
-    float* pFogFarColor = BSGraphics::VSConstant(ppertechniqueVS, 0x14);
-    float* pFogParam = BSGraphics::VSConstant(ppertechniqueVS, 0x12);
+    float* pfogFarColor = BSGraphics::VSConstant(ppertechniqueVS, 0x14);
+    float* pfogParam = BSGraphics::VSConstant(ppertechniqueVS, 0x12);
     if (pbsfog) {
         float ffar = pbsfog->fEndDistance;
-        float fStart = pbsfog->fStartDistance;
+        float fnear = pbsfog->fStartDistance;
         float fpower = pbsfog->fPower;
         float fMax = pbsfog->fClamp;
-        if (ffar == 0.0f && fStart == 0.0f) {
-            BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(500000.0f, 0.0f, fpower, 0.0f));
+        if (ffar == 0.0f && fnear == 0.0f) {
+            BSGraphics::Utility::CopyNiColorAToFloat(pfogParam, NiColorA(500000.0f, 0.0f, fpower, 0.0f));
             BSGraphics::Utility::CopyNiColorAToFloat(pfogNearColor, NiColorA_BLACK);
-            BSGraphics::Utility::CopyNiColorAToFloat(pFogFarColor, NiColorA_BLACK);
+            BSGraphics::Utility::CopyNiColorAToFloat(pfogFarColor, NiColorA_BLACK);
         } else {
-            float finvfar_near = 1.0f / (ffar - fStart);
-            BSGraphics::Utility::CopyNiColorAToFloat(pFogParam, NiColorA(finvfar_near * fStart, finvfar_near, fpower, fMax));
+            float finvfar_near = 1.0f / (ffar - fnear);
+            BSGraphics::Utility::CopyNiColorAToFloat(pfogParam, NiColorA(finvfar_near * fnear, finvfar_near, fpower, fMax));
             BSGraphics::Utility::CopyNiColorToFloat(pfogNearColor, NiColor(pbsfog->m_kNearColor.r, pbsfog->m_kNearColor.g, pbsfog->m_kNearColor.b));
-            { const NiColor& kF = pbsfog->m_kFarColor; BSGraphics::Utility::CopyNiColorAToFloat(pFogFarColor, NiColorA(kF.r, kF.g, kF.b, 1.0f)); }
+            { const NiColor& kF = pbsfog->m_kFarColor; BSGraphics::Utility::CopyNiColorAToFloat(pfogFarColor, NiColorA(kF.r, kF.g, kF.b, 1.0f)); }
         }
     }
 
     NiDirectionalLight* pLight = BSShaderManager_St->pSun->pLight;
-    float* pDiffuse = BSGraphics::PSConstant(ppertechniquePS, 1);
+    float* pambientColor = BSGraphics::PSConstant(ppertechniquePS, 1);
     float* pAmbient = BSGraphics::PSConstant(ppertechniquePS, 0);
     float* pdiffuseDir = BSGraphics::VSConstant(ppertechniqueVS, 0x15);
     if (pLight) {
         NiPoint3 kDir = pLight->kWorldDir;
         kDir.Unitize();
-        { NiColor kD = pLight->kDiffuse; BSGraphics::Utility::CopyNiColorToFloat(pDiffuse, NiColor(kD.r, kD.g, kD.b)); }
+        { NiColor kD = pLight->kDiffuse; BSGraphics::Utility::CopyNiColorToFloat(pambientColor, NiColor(kD.r, kD.g, kD.b)); }
         { NiColor kA = pLight->kAmbient; BSGraphics::Utility::CopyNiColorAToFloat(pAmbient, NiColorA(kA.r, kA.g, kA.b, 1.0f)); }
         BSGraphics::Utility::CopyNiColorAToFloat(pdiffuseDir, NiColorA(-kDir.x, -kDir.y, -kDir.z, 1.0f));
     }

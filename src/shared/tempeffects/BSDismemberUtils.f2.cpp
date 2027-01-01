@@ -133,16 +133,16 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
         reuseEdge(apMeatCapData, i, arV1, arV2, eV1, face);
         reuseEdge(apMeatCapData, i, arV2, arV0, eV2, face);
     }
-    float u = FLT_MAX, fisect1 = FLT_MAX, fisect2 = FLT_MAX;
+    float fisect0 = FLT_MAX, fisect1 = FLT_MAX, fisect2 = FLT_MAX;
     if (eV0.uiMyIndex == 0xffff)
-        u = BSDismember_EdgePlaneIntersect(cutplane, arV0, arV1, eV0);
+        fisect0 = BSDismember_EdgePlaneIntersect(cutplane, arV0, arV1, eV0);
     if (eV1.uiMyIndex == 0xffff)
         fisect1 = BSDismember_EdgePlaneIntersect(cutplane, arV1, arV2, eV1);
     if (eV2.uiMyIndex == 0xffff)
         fisect2 = BSDismember_EdgePlaneIntersect(cutplane, arV2, arV0, eV2);
     for (VertexIndex i = 0; i < apMeatCapData.edgeCount; ++i) {
         const float epsilon = 0.01f;
-        reusePosition(apMeatCapData, i, eV0, u, epsilon, arV0, arV1, arV2);
+        reusePosition(apMeatCapData, i, eV0, fisect0, epsilon, arV0, arV1, arV2);
         reusePosition(apMeatCapData, i, eV1, fisect1, epsilon, arV0, arV1, arV2);
         reusePosition(apMeatCapData, i, eV2, fisect2, epsilon, arV0, arV1, arV2);
     }
@@ -150,11 +150,11 @@ void BSDismember_DoFacePlaneCut(const __m128 &arCutPos, const __m128 &arCutNorma
     BSDismember_StoreTriData(eV0, arV1, eV1, apMeatCapData, 4);
     BSDismember_StoreTriData(eV2, eV1, arV2, apMeatCapData, 4);
     BSDismember_StoreTriData(eV0, eV1, eV2, apMeatCapData, 4);
-    if (u != FLT_MAX) {
+    if (fisect0 != FLT_MAX) {
         apMeatCapData.edges[apMeatCapData.edgeCount].low = lower(arV0.uiOriginalIndex, arV1.uiOriginalIndex);
         apMeatCapData.edges[apMeatCapData.edgeCount].high = higher(arV0.uiOriginalIndex, arV1.uiOriginalIndex);
         apMeatCapData.edges[apMeatCapData.edgeCount].vertex = eV0.uiMyIndex;
-        if (u >= 0 && u <= 1) {
+        if (fisect0 >= 0 && fisect0 <= 1) {
             apMeatCapData.edges[apMeatCapData.edgeCount].faces[apMeatCapData.edges[apMeatCapData.edgeCount].count] = faceOf(arV0, arV1, arV2);
             ++apMeatCapData.edges[apMeatCapData.edgeCount].count;
         }

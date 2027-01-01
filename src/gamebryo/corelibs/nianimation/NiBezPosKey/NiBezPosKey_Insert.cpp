@@ -121,23 +121,23 @@ protected:
 // computed again.
 bool NiBezPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiBezPosKey* oldKeys = static_cast<NiBezPosKey*>(pkKeys);
+    NiBezPosKey* pkBezPosKeys = static_cast<NiBezPosKey*>(pkKeys);
 
     unsigned int uiInsertAt;
-    if (OkayToInsert(fTime, oldKeys, uiNumKeys, uiInsertAt, sizeof(NiBezPosKey)))
+    if (OkayToInsert(fTime, pkBezPosKeys, uiNumKeys, uiInsertAt, sizeof(NiBezPosKey)))
     {
-        NiBezPosKey* newKeys = new NiBezPosKey[uiNumKeys + 1];
+        NiBezPosKey* pkNewKeys = new NiBezPosKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiBezPosKey);
-        memcpy_s(newKeys, uiDestSize, oldKeys, uiInsertAt * sizeof(NiBezPosKey));
+        memcpy_s(pkNewKeys, uiDestSize, pkBezPosKeys, uiInsertAt * sizeof(NiBezPosKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiBezPosKey);
-            memcpy_s(&newKeys[uiInsertAt + 1], uiDestSize, &oldKeys[uiInsertAt], uiDestSize);
+            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkBezPosKeys[uiInsertAt], uiDestSize);
         }
 
-        NiPoint3 kPt = GenInterpDefault(fTime, oldKeys, BEZKEY, uiNumKeys, sizeof(NiBezPosKey));
+        NiPoint3 kPt = GenInterpDefault(fTime, pkBezPosKeys, BEZKEY, uiNumKeys, sizeof(NiBezPosKey));
 
-        NiBezPosKey* newKey = &newKeys[uiInsertAt];
+        NiBezPosKey* newKey = &pkNewKeys[uiInsertAt];
         newKey->m_fTime = fTime;
         newKey->m_Pos = kPt;
         newKey->m_InTan = NiPoint3_ZERO;
@@ -146,36 +146,36 @@ bool NiBezPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiN
         if (uiInsertAt != 0 && uiInsertAt != uiNumKeys)
         {
             // between two keys: fit the tangents, one coordinate at a time
-            NiBezPosKey* lastKey = &newKeys[uiInsertAt - 1];
-            NiPoint3 lastValue = lastKey->GetPos();
-            float lastTime = lastKey->GetTime();
-            NiPoint3 kLastOut = lastKey->GetOutTan();
+            NiBezPosKey* pkLastKey = &pkNewKeys[uiInsertAt - 1];
+            NiPoint3 kLastValue = pkLastKey->GetPos();
+            float fLastTime = pkLastKey->GetTime();
+            NiPoint3 kLastOut = pkLastKey->GetOutTan();
 
             NiPoint3 currentValue = newKey->GetPos();
             float currentTime = newKey->GetTime();
             NiPoint3 kCurrentIn, kCurrentOut;
 
-            NiBezPosKey* nextKey = &newKeys[uiInsertAt + 1];
-            NiPoint3 nextValue = nextKey->GetPos();
-            float nextTime = nextKey->GetTime();
-            NiPoint3 kNextIn = nextKey->GetInTan();
+            NiBezPosKey* pkNextKey = &pkNewKeys[uiInsertAt + 1];
+            NiPoint3 kNextValue = pkNextKey->GetPos();
+            float fNextTime = pkNextKey->GetTime();
+            NiPoint3 kNextIn = pkNextKey->GetInTan();
 
-            NiInterpScalar::AdjustBezier(lastValue.x, lastTime, kLastOut.x, nextValue.x, nextTime, kNextIn.x,
+            NiInterpScalar::AdjustBezier(kLastValue.x, fLastTime, kLastOut.x, kNextValue.x, fNextTime, kNextIn.x,
                                          currentTime, currentValue.x, kCurrentIn.x, kCurrentOut.x);
-            NiInterpScalar::AdjustBezier(lastValue.y, lastTime, kLastOut.y, nextValue.y, nextTime, kNextIn.y,
+            NiInterpScalar::AdjustBezier(kLastValue.y, fLastTime, kLastOut.y, kNextValue.y, fNextTime, kNextIn.y,
                                          currentTime, currentValue.y, kCurrentIn.y, kCurrentOut.y);
-            NiInterpScalar::AdjustBezier(lastValue.z, lastTime, kLastOut.z, nextValue.z, nextTime, kNextIn.z,
+            NiInterpScalar::AdjustBezier(kLastValue.z, fLastTime, kLastOut.z, kNextValue.z, fNextTime, kNextIn.z,
                                          currentTime, currentValue.z, kCurrentIn.z, kCurrentOut.z);
 
-            lastKey->SetOutTan(kLastOut);
+            pkLastKey->SetOutTan(kLastOut);
             newKey->SetInTan(kCurrentIn);
             newKey->SetOutTan(kCurrentOut);
-            nextKey->SetInTan(kNextIn);
+            pkNextKey->SetInTan(kNextIn);
         }
 
         uiNumKeys++;
-        delete[] oldKeys;
-        pkKeys = newKeys;
+        delete[] pkBezPosKeys;
+        pkKeys = pkNewKeys;
         FillDerivedVals(pkKeys, uiNumKeys, sizeof(NiBezPosKey));
         return true;
     }

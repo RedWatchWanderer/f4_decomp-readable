@@ -174,16 +174,16 @@ void BSTArrayHeapAllocator_Deallocate(uint8_t *);
 void LoadedAreaBound_dtor(uint8_t *self)
 {
     struct { uint32_t v; } w_v1;
-    uint32_t index;
+    uint32_t i;
 
     *(uint8_t ***)self = (uint8_t **)(&LoadedAreaBound_vftable);
     w_v1.v = etMemContextS;
-    index = 0;
+    i = 0;
     etMemContextS = 0x32;
     do {
-        ((LoadedAreaBound *)(self))->ClearBound(index);
-        index = index + 1;
-    } while (index < 6);
+        ((LoadedAreaBound *)(self))->ClearBound(i);
+        i = i + 1;
+    } while (i < 6);
     if (LoadedAreaBound_HitListS != 0) {
         BSTArrayHeapAllocator_Deallocate((uint8_t *)&LoadedAreaBound_HitListS);
         LoadedAreaBound_HitListS_iSize = 0;
@@ -214,14 +214,14 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void LoadedAreaBound_Clear(int64_t self)
 
 {
-  uint32_t index;
+  uint32_t i;
 
   *(uint64_t *)&((fields::LoadedAreaBound *)self)->pCurrentCell = 0;
-  index = 0;
+  i = 0;
   do {
-    LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(index));
-    index = index + 1;
-  } while (index < 6);
+    LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(i));
+    i = i + 1;
+  } while (i < 6);
   LoadedAreaBound_MaxExtent = NiPoint3_ZERO;
   LoadedAreaBound_MaxExtent_y = NiPoint3_ZERO_y;
   LoadedAreaBound_MaxExtent_z = NiPoint3_ZERO_z;
@@ -1356,17 +1356,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy*, BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy*), bool abFreeMemory)
 {
-    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1413,13 +1413,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, sentinel);
+        BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* cur = entry;
+            BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* cur = phead;
             do {
                 if (cur->Item == *aKey) {
                     result = true;
@@ -1431,18 +1431,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyVal
                 BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Item, 0);
-                    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Item, 0);
+                    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy), entry, sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy), phead, sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -2099,19 +2099,19 @@ void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Table_BSTScatter
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries = (BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries = (BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

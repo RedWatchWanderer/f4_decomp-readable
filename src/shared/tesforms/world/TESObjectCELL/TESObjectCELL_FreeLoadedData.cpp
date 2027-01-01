@@ -821,25 +821,25 @@ void TESObjectCELL::FreeLoadedData()
         while (iter != iterEnd)
         {
             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href = BSUntypedPointerHandle_21_5_hNull;
-            NiPointer<BSMultiBoundNode> spNode;
+            NiPointer<BSMultiBoundNode> spnode;
             if (iter.pCurr)
             {
                 href = iter.pCurr->QKey();
-                spNode = iter.pCurr->QValue();
+                spnode = iter.pCurr->QValue();
             }
             ++iter;
 
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(href);
-            if (spref && spNode && spNode->spMultiBound->GetRefCount() == 2)
+            if (spref && spnode && spnode->spMultiBound->GetRefCount() == 2)
                 spref->FreeMultiBound();
         }
 
         if (pLoadedData)
         {
-            for (const NiPointer<NiNode>& spNode : pLoadedData->AttachedTransitionCellA)
+            for (const NiPointer<NiNode>& spnode : pLoadedData->AttachedTransitionCellA)
             {
-                if (spNode)
-                    BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(spNode);
+                if (spnode)
+                    BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(spnode);
             }
         }
         if (pLoadedData->spCell3D)

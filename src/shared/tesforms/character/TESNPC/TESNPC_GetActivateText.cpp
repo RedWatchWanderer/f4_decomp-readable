@@ -624,39 +624,39 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
                              BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString) {
   bool bretVal = false;
   if (apItemActivated) {
-    Actor *actor = apItemActivated->cFormType == ACHR_ID
+    Actor *pactor = apItemActivated->cFormType == ACHR_ID
                        ? static_cast<Actor *>(apItemActivated)
                        : 0;
-    if (actor) {
-      BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcommander(actor->GetCommandingActor());
-      if (spcommander.m_pObject && !actor->IsMount()) {
+    if (pactor) {
+      BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcommander(pactor->GetCommandingActor());
+      if (spcommander.m_pObject && !pactor->IsMount()) {
         if (FixedStrings::FixedStrings_strEnglish == sLanguage.uValue.str)
-          arstrResultString.SPrintF("%s's %s", actor->GetDisplayFullName(),
+          arstrResultString.SPrintF("%s's %s", pactor->GetDisplayFullName(),
                                     spcommander.m_pObject->GetDisplayFullName());
         else
           arstrResultString.SPrintF("%s - %s",
                                     spcommander.m_pObject->GetDisplayFullName(),
-                                    actor->GetDisplayFullName());
+                                    pactor->GetDisplayFullName());
         bretVal = true;
       }
     }
     NiPointer<TESObjectREFR> spdroppedWeapon, spdroppedShieldTorchStaff;
-    if (actor) {
-      actor->spExtraList->GetDroppedWeapon(spdroppedWeapon, 0);
-      actor->spExtraList->GetDroppedShieldTorchStaff(spdroppedShieldTorchStaff);
+    if (pactor) {
+      pactor->spExtraList->GetDroppedWeapon(spdroppedWeapon, 0);
+      pactor->spExtraList->GetDroppedShieldTorchStaff(spdroppedShieldTorchStaff);
     }
-    bool canSearch = !actor || actor->IsDead(true);
+    bool canSearch = !pactor || pactor->IsDead(true);
     bool empty = canSearch &&
                  !apItemActivated->GetInventoryCount(false, false) &&
                  !spdroppedWeapon.m_pObject && !spdroppedShieldTorchStaff.m_pObject;
     bool command = pPlayer_2->GetActorDoingPlayerCommand() &&
-                   pPlayer_2->GetActorDoingPlayerCommand() != actor &&
-                   actor && !actor->IsDead(false) &&
-                   !pPlayer_2->ObjectCloseEnoughToPickUp(actor);
+                   pPlayer_2->GetActorDoingPlayerCommand() != pactor &&
+                   pactor && !pactor->IsDead(false) &&
+                   !pPlayer_2->ObjectCloseEnoughToPickUp(pactor);
     if (!bretVal) {
       bretVal = true;
-      if (actor && actor->GetCurrentScene() &&
-          actor->GetCurrentScene()->QPlayerDialogueScene())
+      if (pactor && pactor->GetCurrentScene() &&
+          pactor->GetCurrentScene()->QPlayerDialogueScene())
         bretVal = false;
       else if (command)
         arstrResultString.SPrintF(
@@ -668,21 +668,21 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
       else if (canSearch)
         arstrResultString.SPrintF(
             "%s\n%s", apItemActivated->GetDisplayFullName(), sSearch.uValue.str);
-      else if (actor && actor->IsMount() &&
-               pPlayer_2->SeatAvailableOnMount(actor)) {
+      else if (pactor && pactor->IsMount() &&
+               pPlayer_2->SeatAvailableOnMount(pactor)) {
         const char *verb =
-            actor->IsCrimeToActivate() ? sSteal.uValue.str : sRide.uValue.str;
+            pactor->IsCrimeToActivate() ? sSteal.uValue.str : sRide.uValue.str;
         arstrResultString.SPrintF("%s\n%s",
                                   apItemActivated->GetDisplayFullName(), verb);
-      } else if (actor && !actor->IsMount() && pPlayer_2->IsSneaking() &&
-                 !actor->QNotShowOnStealthMeter() && actor->GetAllowPickpocket())
+      } else if (pactor && !pactor->IsMount() && pPlayer_2->IsSneaking() &&
+                 !pactor->QNotShowOnStealthMeter() && pactor->GetAllowPickpocket())
         arstrResultString.SPrintF(
             "%s\n%s", apItemActivated->GetDisplayFullName(), sPickpocket.uValue.str);
-      else if (actor && !actor->IsMount() &&
-               (!pPlayer_2->IsSneaking() || actor->QNotShowOnStealthMeter()) &&
-               actor->CanTalk() &&
-               (actor->nLifeState != ACTOR_LIFE_STATE_ESSENTIAL_DOWN ||
-                actor->CanEssentialDownSpeak())) {
+      else if (pactor && !pactor->IsMount() &&
+               (!pPlayer_2->IsSneaking() || pactor->QNotShowOnStealthMeter()) &&
+               pactor->CanTalk() &&
+               (pactor->nLifeState != ACTOR_LIFE_STATE_ESSENTIAL_DOWN ||
+                pactor->CanEssentialDownSpeak())) {
         BGSLocalizedString altText;
         const char *verb = GetActivateOverrideText(altText)
                                ? altText.QString()

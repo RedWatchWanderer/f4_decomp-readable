@@ -885,11 +885,11 @@ struct BSTEventSinkHoursPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkHoursPassed_EventPtrArray::Add(BSTEventSinkHoursPassed_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHoursPassed_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHoursPassed_Event**>(data)[index]) BSTEventSinkHoursPassed_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHoursPassed_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkHoursPassed_Event**>(data)[iindex]) BSTEventSinkHoursPassed_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_Add
 

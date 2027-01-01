@@ -453,10 +453,10 @@ bool VirtualMachine::AttemptStackThaw(Stack* apStack)
         const BSTSmartPointer<Object>& spObj = apStack->pTop->kSelf.AsObjectReference();
         MemoryContextScope scope(0x13);
         if (!spObj.pPtr || spObj.pPtr->TryLock(apStack)) {
-            CodeTasklet* pTask = apStack->pOwningTasklet;
-            if (pTask) {
-                pTask->eResumeReason = ::BSScript::Internal::CodeTasklet_ResumeReason::RETRY_INSTRUCTION;
-                PushTask(pTask);
+            CodeTasklet* ptasklet = apStack->pOwningTasklet;
+            if (ptasklet) {
+                ptasklet->eResumeReason = ::BSScript::Internal::CodeTasklet_ResumeReason::RETRY_INSTRUCTION;
+                PushTask(ptasklet);
                 apStack->eFreezeState = ::BSScript::Stack_FreezeState::FREEZE_UNFROZEN;
             } else {
                 char serrorString[1024];

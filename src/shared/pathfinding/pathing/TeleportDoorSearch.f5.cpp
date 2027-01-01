@@ -261,27 +261,27 @@ public:
 // src: PC_PDB_2019 0x14077cb60
 bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRetNodes) {
   DoorList doorList;
-  const float radius = fMaxDist - apNode->fCost;
+  const float distLeft = fMaxDist - apNode->fCost;
   const NiPoint3 &startPt = apNode->pParentAStarNode ? apNode->ParentLink.DoorTeleportLocation : StartLocation.Location;
   if (apNode->NodeData.bWorldSpace) {
     TESWorldSpace *space = apNode->NodeData.pWorldSpace;
     if (fMaxDist != 0.0f)
-      space->FindTeleportDoorsForLocation(startPt, radius, doorList);
+      space->FindTeleportDoorsForLocation(startPt, distLeft, doorList);
     else
       space->BuildTeleportDoorList(doorList);
   } else {
     TESObjectCELL *cell = apNode->NodeData.pInteriorCell;
     if (fMaxDist != 0.0f)
-      cell->FindTeleportDoorsForLocation(startPt, radius, doorList);
+      cell->FindTeleportDoorsForLocation(startPt, distLeft, doorList);
     else
       cell->BuildTeleportDoorList(doorList);
   }
 
   if (DoorLockDisposition == BSPathing::IgnoreLocks || DoorLockDisposition == BSPathing::DOOR_LOCK_DISPOSITION_RADIO || pLockData) {
-    for (TESObjectREFR *door : doorList) {
-      if (static_cast<unsigned char>(door->iFormFlags >> 11) & 1)
+    for (TESObjectREFR *pdoor : doorList) {
+      if (static_cast<unsigned char>(pdoor->iFormFlags >> 11) & 1)
         continue;
-      DoorTeleportData *teleport = TESObjectREFR_GetTeleport(door);
+      DoorTeleportData *teleport = TESObjectREFR_GetTeleport(pdoor);
       TESWorldSpace *world = teleport->GetTeleportWorldSpace();
       TESObjectCELL *cell = world ? 0 : teleport->GetTeleportCell();
       switch (Restrictions) {
@@ -295,24 +295,24 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
         break;
       }
 
-      float penalty;
+      float fdoorAdditionalCost;
       {
         CanOpenLock canOpenLock = {this};
-        penalty = 0.0f;
+        fdoorAdditionalCost = 0.0f;
         switch (DoorLockDisposition) {
         case BSPathing::CheckLocks:
-          if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, door->GetFormID()))
+          if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, pdoor->GetFormID()))
             continue;
           break;
         case BSPathing::PenalizeLocks:
-          if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, door->GetFormID()))
-            penalty = fMinimalUsePathingCostSC_uValue_str;
+          if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, pdoor->GetFormID()))
+            fdoorAdditionalCost = fMinimalUsePathingCostSC_uValue_str;
           break;
         }
       }
-      if (DoorLockDisposition != BSPathing::DOOR_LOCK_DISPOSITION_RADIO && TESObjectREFR_GetMinUseDoor(door))
-        penalty = fMinimalUsePathingCostSC_uValue_str;
-      float cost = apNode->fCost + TESObjectREFR_GetDistanceFromPoint(door, startPt) + penalty;
+      if (DoorLockDisposition != BSPathing::DOOR_LOCK_DISPOSITION_RADIO && TESObjectREFR_GetMinUseDoor(pdoor))
+        fdoorAdditionalCost = fMinimalUsePathingCostSC_uValue_str;
+      float cost = apNode->fCost + TESObjectREFR_GetDistanceFromPoint(pdoor, startPt) + fdoorAdditionalCost;
       unsigned __int64 key = world ? reinterpret_cast<unsigned __int64>(world) : reinterpret_cast<unsigned __int64>(cell);
       Node *pnode;
       switch (GetOrCreateAStarNode(key, cost, pnode)) {
@@ -329,7 +329,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
         pnode->fHeuristic = 1.0f;
         // Both new and cheaper connections use this door.
       case ASTAR_MUST_SET_LINKDATA:
-        pnode->ParentLink.pDoor = door;
+        pnode->ParentLink.pDoor = pdoor;
         {
           NiPoint3 &position = pnode->ParentLink.DoorTeleportLocation;
           position = teleport->GetTeleportPosition();

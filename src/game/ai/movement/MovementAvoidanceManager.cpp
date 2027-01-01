@@ -900,8 +900,8 @@ uint32_t BSTArray_Add_IMovementAvoidanceManager(AvoidanceStorage* self, const IM
 {
     uint32_t capacity = self->m_uiCapacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(self);
-    uint32_t index = self->m_base.AddUninitialized(allocator, capacity, 0x30);
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = self->m_base.AddUninitialized(allocator, capacity, 0x30);
+    if (iindex != 0xFFFFFFFF)
     {
         IMovementAvoidanceManager_AvoidanceData copy;
         copy.Location_x = aP0->Location_x;
@@ -915,9 +915,9 @@ uint32_t BSTArray_Add_IMovementAvoidanceManager(AvoidanceStorage* self, const IM
         copy.ActorID = aP0->ActorID;
         copy.ActorRadius = aP0->ActorRadius;
         copy.MovementSpeed = aP0->MovementSpeed;
-        ConstructWeightedAvoidanceRecords(self, index, 1, copy, aP1);
+        ConstructWeightedAvoidanceRecords(self, iindex, 1, copy, aP1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_IMovementAvoidanceManager_AvoidanceData
 
@@ -1151,9 +1151,9 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_IMovementAvoidanceManager(Unknown_HeapA
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 arDestArray[index++] = item;
             } else {
                 Unknown_Functor functor;
@@ -1620,20 +1620,20 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
         }
         MovementStateVirtuals* actorState = reinterpret_cast<MovementStateVirtuals*>(static_cast<ActorState*>(actor));
         uint32_t actorID = actorState->DoGetNumericID();
-        float radius = actorState->DoGetMovementRadius();
-        float height = actorState->DoGetMovementHeight();
+        float actorRadiusC = actorState->DoGetMovementRadius();
+        float actorHeightC = actorState->DoGetMovementHeight();
         float speed = actorState->DoGetMovementSpeed();
         AvoidanceData& data = static_cast<AvoidanceData*>(rOutArray->allocator.data)[index];
         data.ActorID = actorID;
         data.Location.x = actor->data.Location.x;
         data.Location.y = actor->data.Location.y;
         (&data.Location.z)[0] = actor->data.Location.z;
-        data.ActorRadius = radius;
+        data.ActorRadius = actorRadiusC;
         data.MovementSpeed = speed;
         IMovementState_GetDirectionVector(actor, &data.MovementDirection, true);
         MovementAvoidancePriority* priority = &data.Priority;
         AvoidanceManagerVirtuals* manager = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
-        manager->GetAvoidancePriority(actorID, height, speed, priority);
+        manager->GetAvoidancePriority(actorID, actorHeightC, speed, priority);
         if (Actor_IsQuadruped(actor) != 0)
             data.ActorRadius = ActorUtils_GetActorBoundLocation(actor, &data.Location);
         bool isPlayer = ahActor.iBits == hPlayer_2;
@@ -1642,7 +1642,7 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
         {
             float oldRadius = data.ActorRadius;
             data.ActorRadius *= fActorAvoidanceDialogRadiusMult_uValue_str;
-            float expansion = data.ActorRadius - oldRadius;
+            float offsetDistance = data.ActorRadius - oldRadius;
             __declspec(align(16)) NiPoint3A offsetVector;
             offsetVector = NiPoint3::ZERO;
             if (!isPlayer)
@@ -1670,7 +1670,7 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
                 _mm_store_ps(&offsetVector.x, NormalizeDirection(_mm_load_ps(&offsetVector.x)));
             }
             __declspec(align(16)) NiPoint3A scaledTemp;
-            _mm_store_ps(&scaledTemp.x, _mm_mul_ps(_mm_load_ps(&offsetVector.x), _mm_set1_ps(expansion)));
+            _mm_store_ps(&scaledTemp.x, _mm_mul_ps(_mm_load_ps(&offsetVector.x), _mm_set1_ps(offsetDistance)));
             NiPoint3 newLocation;
             newLocation.x = data.Location.x + scaledTemp.x;
             newLocation.y = data.Location.y + scaledTemp.y;
@@ -1679,7 +1679,7 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
             data.Location.z = newLocation.z;
             data.Location.y = newLocation.y;
             priority->iPriority = 0xFFFFFFFFu;
-            priority->iTieBreaker = (uint32_t)(__int64)height;
+            priority->iTieBreaker = (uint32_t)(__int64)actorHeightC;
         }
         HandleObject* actorHandle = reinterpret_cast<HandleObject*>(static_cast<BSHandleRefObject*>(actor));
         if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&actorHandle->refCount), -1) - 1) & 0x3ff) == 0)
@@ -1827,11 +1827,11 @@ uint32_t InsertHeapArrayValueOfSize2C(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x2c);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_IMovementAvoidanceManager(fields, index, 1, aValue);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x2c);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_IMovementAvoidanceManager(fields, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_IMovementAvoidanceManager
 
@@ -2081,7 +2081,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (GetData())
@@ -2092,7 +2092,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     }
     else if (aiNewSize == size)
     {
-        bResult = true;
+        bres = true;
     }
     else
     {
@@ -2100,10 +2100,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
         if (aiNewSize > uiCapacity)
         {
             if (uiCapacity == 0)
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
             else
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-            if (bResult)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            if (bres)
                 ConstructItems(size, aiNewSize - size);
         }
         else if (aiNewSize < size)
@@ -2115,9 +2115,9 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             ConstructItems(size, aiNewSize - size);
         }
     }
-    if (bResult)
+    if (bres)
         size = aiNewSize;
-    return bResult;
+    return bres;
 }
 
 template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize);

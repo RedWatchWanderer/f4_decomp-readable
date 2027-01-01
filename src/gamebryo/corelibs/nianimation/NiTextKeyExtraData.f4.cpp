@@ -83,10 +83,10 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* pDest, NiCloningProcess
     if (m_uiNumKeys > 0 && GetRTTI() == &NiTextKeyExtraData_ms_RTTI)
     {
         pDest->m_pKeys = new NiTextKey[m_uiNumKeys];
-        for (unsigned int i = 0; i < m_uiNumKeys; ++i)
+        for (unsigned int uiI = 0; uiI < m_uiNumKeys; ++uiI)
         {
-            pDest->m_pKeys[i].m_fTime = m_pKeys[i].m_fTime;
-            pDest->m_pKeys[i].SetText(m_pKeys[i].m_kText);
+            pDest->m_pKeys[uiI].m_fTime = m_pKeys[uiI].m_fTime;
+            pDest->m_pKeys[uiI].SetText(m_pKeys[uiI].m_kText);
         }
     }
     else
@@ -297,8 +297,8 @@ void NiTextKeyExtraData::LoadBinary(NiStream& stream)
     stream.m_pkIstr->Read(&uiCount, sizeof(uiCount));
     if (uiCount) {
         NiTextKey* pTextKeys = new NiTextKey[uiCount];
-        for (uint32_t i = 0; i < uiCount; ++i) {
-            pTextKeys[i].LoadBinary(stream);
+        for (uint32_t uiI = 0; uiI < uiCount; ++uiI) {
+            pTextKeys[uiI].LoadBinary(stream);
         }
         m_pKeys = pTextKeys;
         m_uiNumKeys = uiCount;

@@ -365,25 +365,25 @@ public:
 bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoint3& arStartLocation,
                                                NiPoint3& arEndLocation, float afMinDistance)
 {
-    Actor* pActor = AsActor(apRef);
-    PathingLocation startPathingLocation((pActor && pActor->data.Location == arStartLocation)
-                                             ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor)
+    Actor* pactor = AsActor(apRef);
+    PathingLocation startPathingLocation((pactor && pactor->data.Location == arStartLocation)
+                                             ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pactor)
                                              : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(arStartLocation, apRef));
     __declspec(align(16)) NiPoint3A moveVector;
     moveVector = arEndLocation - arStartLocation;
     moveVector.z = 0.0f;
     Unitize(moveVector);
-    float fradius1 = NiMax(pActor ? Actor_GetForwardLength(pActor) : TESObjectREFR_GetModelBoundSize(apRef), fCombatPathingStraightPathRadiusMin_uValue_str);
-    float fWidth = NiMax(pActor ? Actor_GetWidth(pActor) * 0.5f : fradius1, fCombatPathingStraightPathRadiusMin_uValue_str);
-    bool bResult = false;
+    float fradius1 = NiMax(pactor ? Actor_GetForwardLength(pactor) : TESObjectREFR_GetModelBoundSize(apRef), fCombatPathingStraightPathRadiusMin_uValue_str);
+    float fradius2 = NiMax(pactor ? Actor_GetWidth(pactor) * 0.5f : fradius1, fCombatPathingStraightPathRadiusMin_uValue_str);
+    bool bresult = false;
     __declspec(align(16)) NiPoint3A extendedEndLocation = Add(Scale(moveVector, fradius1), arEndLocation);
-    FindTriangleForLocationTraversableFilter filter(pActor ? Actor_GetTraversalFlags(pActor) : 3,
-                                                    (pActor && IsFlyer(pActor)) ? FLT_MAX : 180.0f, 64.0f);
+    FindTriangleForLocationTraversableFilter filter(pactor ? Actor_GetTraversalFlags(pactor) : 3,
+                                                    (pactor && IsFlyer(pactor)) ? FLT_MAX : 180.0f, 64.0f);
     BSFastNavmeshTriLocation startTriangleLocation;
     if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&startPathingLocation.value, filter) && BSPathingLocation_GetFastNavMeshTriLocation(&startPathingLocation.value, startTriangleLocation) &&
         IsWithinHeight(startPathingLocation.value, filter.fMaxDistAbove)) {
         if (!(startTriangleLocation.navmesh->Triangles_pBuffer[startTriangleLocation.triangle].ucTraversalFlags & 4) ||
-            (pActor && (Actor_FightsInWater(pActor) || Actor_GoesOverWater(pActor)))) {
+            (pactor && (Actor_FightsInWater(pactor) || Actor_GoesOverWater(pactor)))) {
             float fminDistanceSquared = afMinDistance < 0.0f ? real_7f7fffff
                                    : afMinDistance > 0.0f ? (fradius1 + afMinDistance) * (fradius1 + afMinDistance)
                                                           : 0.0f;
@@ -397,7 +397,7 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
                 vec = arEndLocation - arStartLocation;
                 vec = Cross(vec, NiPoint3::UNIT_Z);
                 Unitize(vec);
-                vec = Scale(vec, fWidth);
+                vec = Scale(vec, fradius2);
                 __declspec(align(16)) NiPoint3A startOffset = Scale(Scale(moveVector, fradius1), fCombatPathingStraightPathSideStartOffsetMult_uValue_str);
                 __declspec(align(16)) NiPoint3A endOffset = Scale(Scale(moveVector, fradius1), fCombatPathingStraightPathSideEndOffsetMult_uValue_str);
                 PathingLocation startPathingLocationLeft =
@@ -416,17 +416,17 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
                         if (fdistanceSquared < real_7f7fffff)
                             arEndLocation = Add(Scale(moveVector, NiMax(sqrtf(fdistanceSquared) - fradius1, 0.0f)), arStartLocation);
                         PathingLocation intersection2;
-                        bResult = CombatNavmeshUtilities::CheckNavmeshLineOfSight(intersection.value, arEndLocation, intersection2.value);
-                        if (!bResult)
-                            bResult = CombatNavmeshUtilities::CheckNavmeshLineOfSight(startPathingLocation.value, arEndLocation, intersection2.value);
+                        bresult = CombatNavmeshUtilities::CheckNavmeshLineOfSight(intersection.value, arEndLocation, intersection2.value);
+                        if (!bresult)
+                            bresult = CombatNavmeshUtilities::CheckNavmeshLineOfSight(startPathingLocation.value, arEndLocation, intersection2.value);
                         arEndLocation = intersection2.value.Location;
-                        arEndLocation.z += pActor ? Actor_GetFloatHeight(pActor) : 0.0f;
+                        arEndLocation.z += pactor ? Actor_GetFloatHeight(pactor) : 0.0f;
                     }
                 }
             }
         }
     } else {
-        bResult = true;
+        bresult = true;
     }
-    return bResult;
+    return bresult;
 }

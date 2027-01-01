@@ -184,10 +184,10 @@ bool Script::MessageFunction(const SCRIPT_PARAMETER *apParameters,
   unsigned length = messtext.length() * 3 / 2;
   length = length > 1024 ? length : 1024;
   MemoryManager::AutoScrapBuffer messageBoxStringBuffer(length + 1, 8);
-  char *msgtext = static_cast<char *>(messageBoxStringBuffer.pPtr);
+  char *pmessageBoxString = static_cast<char *>(messageBoxStringBuffer.pPtr);
   if (!BuildMessageBoxStringFromParameters(
           apParameters, apCompiledParams, apRefObject, apContainer, apScript,
-          apScriptLocals, afReturnValue, auiOffset, messtext.c_str(), msgtext,
+          apScriptLocals, afReturnValue, auiOffset, messtext.c_str(), pmessageBoxString,
           length))
     return false;
   Script_m_cButtonValue = -1;
@@ -215,10 +215,10 @@ bool Script::MessageFunction(const SCRIPT_PARAMETER *apParameters,
   if (pmessage->Flags & 1) {
     IMessageBoxCallback *callback =
         new DefaultMessageBoxCallback(Script_HandleMessageMenu);
-    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", msgtext, callback, kScriptWarning, buttons[0],
+    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", pmessageBoxString, callback, kScriptWarning, buttons[0],
                           buttons[1], buttons[2], 0, false);
-  } else if (msgtext && *msgtext)
-    SendHUDMessage::ShowHUDMessage(msgtext, 0, true, true);
+  } else if (pmessageBoxString && *pmessageBoxString)
+    SendHUDMessage::ShowHUDMessage(pmessageBoxString, 0, true, true);
   return true;
 }
 }   // namespace ns_Script_MessageFunction
@@ -1966,9 +1966,9 @@ bool Script::DisableFunction(const SCRIPT_PARAMETER *apParameters, const char *a
         if (iFade > 0) {
             NiAVObject *pav = apRefObject->Get3D();
             if (pav && pav->GetAppCulled()) {
-                BSFadeNode *pFadeNode = pav->IsFadeNode();
-                if (pFadeNode)
-                    pFadeNode->cFadeState = 9;
+                BSFadeNode *pfade = pav->IsFadeNode();
+                if (pfade)
+                    pfade->cFadeState = 9;
             }
         }
         AddPendingDisabledReference(apRefObject, iFade != 0);
@@ -2551,11 +2551,11 @@ public:
 // src: PC_PDB_2019 0x1404fcc20
 bool Script::PickIdleFunction(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    Actor* pActor = dynamic_cast<Actor*>(apRefObject);
-    if (pActor && pActor->pCurrentProcess)
+    Actor* pactor = dynamic_cast<Actor*>(apRefObject);
+    if (pactor && pactor->pCurrentProcess)
     {
-        SmartPtr sptarget = GetHandleReference(pActor->pCurrentProcess->GetTarget());
-        BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(pActor, sptarget, 0);
+        SmartPtr sptarget = GetHandleReference(pactor->pCurrentProcess->GetTarget());
+        BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(pactor, sptarget, 0);
     }
     return true;
 }
@@ -3486,11 +3486,11 @@ bool Script::PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters,
             if (!spplaceatref)
                 spplaceatref = apRefObject;
 
-            TESObjectCELL* pcell = spplaceatref->pParentCell;
-            if (pcell && !pcell->IsInterior())
-                pcell = 0;
+            TESObjectCELL* pint = spplaceatref->pParentCell;
+            if (pint && !pint->IsInterior())
+                pint = 0;
 
-            NEW_REFR_DATA refData(spplaceatref->data.location, spplaceatref->data.angle, pActor->data.pObjectReference, pcell,
+            NEW_REFR_DATA refData(spplaceatref->data.location, spplaceatref->data.angle, pActor->data.pObjectReference, pint,
                                   spplaceatref->GetWorldspace(), pActor);
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
             ScriptUtil_LastCreatedReferenceArray.Add(pActor->GetHandle());
@@ -3607,11 +3607,11 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
 {
     char animPathA[512] = "";
     char eventNameA[512];
-    bool ok = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
+    bool bret = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                             apScriptLocals, eventNameA, animPathA);
     if (!apRefObject)
         apRefObject = pPlayer_2;
-    if (ok && apRefObject) {
+    if (bret && apRefObject) {
         if (!animPathA[0]) {
             if (!apRefObject->SendEvent(BSFixedString(eventNameA)))
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The event was not processed by the graph.");
@@ -3626,7 +3626,7 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
             }
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_Script_SendAnimEvent
 
@@ -3721,11 +3721,11 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
     char varValOpt1A[64] = "0";
     char varValOpt2A[64] = "0";
     char varValOpt3A[64] = "0";
-    bool ok = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
+    bool bret = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                             apScriptLocals, varNameA, varValA, varValOpt1A, varValOpt2A, varValOpt3A);
     if (!apRefObject)
         apRefObject = pPlayer_2;
-    if (ok && apRefObject) {
+    if (bret && apRefObject) {
         BSTSmartPointer_BSAnimationGraphManager spmgr;
         spmgr.pPtr = 0;
         if (apRefObject->holder.methods->get(&apRefObject->holder, spmgr)) {
@@ -3743,7 +3743,7 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
             }
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_Script_SetAnimGraphVariable
 
@@ -4162,7 +4162,7 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
                                            Script* apScript, ScriptLocals* apScriptLocals, float& arReturnValue,
                                            unsigned int& arOffset)
 {
-    bool bResult = true;
+    bool bresult = true;
     char pstring[260];
     if (ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer, apScript,
                         apScriptLocals, pstring))
@@ -4172,10 +4172,10 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
             ConditionCheckParams kdata;
             ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
             BSFixedString param(pstring);
-            bResult = GetGraphVariableFloatConditionFunction(kdata, &param, 0, arReturnValue);
+            bresult = GetGraphVariableFloatConditionFunction(kdata, &param, 0, arReturnValue);
         }
 
-        if (Script_m_bSystemOutput && bResult)
+        if (Script_m_bSystemOutput && bresult)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableFloat >> %0.2f", arReturnValue);
         else if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableFloat: Variable '%s' was not found for ref %s %08X", pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
@@ -4183,9 +4183,9 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
     }
     else
     {
-        bResult = false;
+        bresult = false;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_Script_GetGraphVariableFloatFunction
 
@@ -4228,9 +4228,9 @@ struct Actor : TESForm {
 // Interrupts the form's casting: actors directly, other references through their caster extra data.
 bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TESForm* apRefObject) {
     if (apRefObject) {
-        Actor* actor = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : 0;
-        if (actor) {
-            actor->InterruptCast(0);
+        Actor* pact = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : 0;
+        if (pact) {
+            pact->InterruptCast(0);
             return true;
         }
         ExtraDataList* list = apRefObject->spExtraList;
@@ -4337,13 +4337,13 @@ public:
 // src: PC_PDB_2019 0x1405112d0
 bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& arResult, uint32_t& auiOffset)
 {
-    bool bResult = true;
+    bool bretval = true;
     *(uint32_t*)&arResult = 0;
     uint32_t uialiasID = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID))
-        bResult = false;
+        bretval = false;
     uint32_t uiFormID = 0;
-    if (bResult)
+    if (bretval)
     {
         TESQuest* pQuest = Script_pScopeQuest;
         if (pQuest)
@@ -4359,7 +4359,7 @@ bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const c
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetAliasedRef >> (%08x)", uiFormID);
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_Script_GetAliasedRefFunction
 
@@ -4583,17 +4583,17 @@ public:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFunctor>(DisplayInventoryFunctor& arFunctor) const
 {
-    const Stack* pStack = spStackData.pPtr;
+    const Stack* pstack = spStackData.pPtr;
     // Q14: a loop-carried end flag keeps the loop head-tested, as in the game's code.
     bool bDone = false;
     while (!bDone)
     {
-        if (!pStack)
+        if (!pstack)
         {
             bDone = true;
             break;
         }
-        ExtraOutfitItem* pOutfit = pStack->spExtra->GetOutfitItem();
+        ExtraOutfitItem* pOutfit = pstack->spExtra->GetOutfitItem();
         arFunctor.OutfitString.Set(BSFixedString::QEmptyString().QString(), 0);
         if (pOutfit)
         {
@@ -4608,7 +4608,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFu
                 arFunctor.OutfitString.SPrintF(" - Outfit 'MISSING (%08X)'", pOutfit->iID);
             }
         }
-        pStack = pStack->spNextStack;
+        pstack = pstack->spNextStack;
     }
     return BSContainer::kContinue;
 }
@@ -4661,12 +4661,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_DisplayInventoryFunctor(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_f9c45120(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_f9c45120(pcontainer, &pair);
         }
     }
 }
@@ -4719,12 +4719,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_GatherDataFunctor(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_79ff84d7(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_79ff84d7(pcontainer, &pair);
         }
     }
 }
@@ -4862,8 +4862,8 @@ int DisplayInventoryFunctor_operator_call(DisplayInventoryFunctor *report, BGSIn
           .print(entry, prefix, pplayable, pequipped);
       TESObjectARMO *armor = static_cast<TESObjectARMO *>(entry->pObject);
       if (armor && report->iFlags > 0) {
-        for (unsigned i = 0; i < armor->modelArray.size; ++i) {
-          TESForm *part = armor->modelArray[i].addon;
+        for (unsigned m = 0; m < armor->modelArray.size; ++m) {
+          TESForm *part = armor->modelArray[m].addon;
           if (part) {
             const char *id = part->methods->editorIDLength(part)
                                  ? part->methods->editorID(part)

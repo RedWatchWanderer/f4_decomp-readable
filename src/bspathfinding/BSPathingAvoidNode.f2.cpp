@@ -132,7 +132,7 @@ static __forceinline NiPoint3 ClosestPoint(const BSPathingAvoidNode &rNode, cons
 // src: PC_PDB_2019 0x1425197c0
 float BSPathingAvoidNodeArray::ComputeCenter(const NiPoint3 &arStartPoint, NiPoint3 &arCenter) const {
     arCenter = NiPoint3::ZERO;
-    float fTotalCost = 0.0f;
+    float ftotalAvoidMult = 0.0f;
     float fTotalRadius = 0.0f;
     const unsigned int uiSize = size;
     if (uiSize) {
@@ -144,10 +144,10 @@ float BSPathingAvoidNodeArray::ComputeCenter(const NiPoint3 &arStartPoint, NiPoi
             point = ClosestPoint(rNode, arStartPoint, point);
             NiPoint3 addend = point * fCost;
             arCenter += addend;
-            fTotalCost += fWeight;
+            ftotalAvoidMult += fWeight;
             fTotalRadius += rNode.fRadius;
         }
-        const float fInverse = 1.0f / fTotalCost;
+        const float fInverse = 1.0f / ftotalAvoidMult;
         arCenter *= fInverse;
     }
     return fTotalRadius;

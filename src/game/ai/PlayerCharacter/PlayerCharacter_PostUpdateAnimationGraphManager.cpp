@@ -448,15 +448,15 @@ void PlayerCharacter::PostUpdateAnimationGraphManager(const BSTSmartPointer<BSAn
 
     NiNode* p1stNode = sp1stPerson3D; // Q14: the first-person node, kept for the bytes (inlined into the find call the function is still 350 B but 110 bytes differ; the PDB lists no such local)
     NiAVObject* p3d = Get3D(false); // Q14: the third-person object, kept for the bytes (inlined into the find call the function is still 350 B but 122 bytes differ; the PDB lists no such local)
-    BSFlattenedBoneTree* pTree1 = BSFlattenedBoneTree::Find(p1stNode, 1); // the first-person bone tree, a call result used again (the PDB lists no such local)
+    BSFlattenedBoneTree* p1stBoneTree = BSFlattenedBoneTree::Find(p1stNode, 1); // the first-person bone tree, a call result used again (the PDB lists no such local)
     BSFlattenedBoneTree* pTree2 = BSFlattenedBoneTree::Find(p3d, 1); // the third-person bone tree, a call result used again (the PDB lists no such local)
-    if (!pTree1 || !pTree2) return;
+    if (!p1stBoneTree || !pTree2) return;
 
-    for (unsigned int uiBoneMapIndex = 0; uiBoneMapIndex < BoneMapping1stTo3rdA.QSize(); ++uiBoneMapIndex) // the bone mapping index, the loop counter (the PDB lists no such local)
+    for (unsigned int i = 0; i < BoneMapping1stTo3rdA.QSize(); ++i) // the bone mapping index, the loop counter (the PDB lists no such local)
     {
-        int iSourceBone = BoneMapping1stTo3rdA[uiBoneMapIndex].First; // the source bone index, read once from the mapping (the PDB lists no such local)
-        const NiTransform& kSrcLocal = pTree1->GetBoneLocalTransform(iSourceBone); // the source local transform, read by the three setter calls below (the PDB lists no such local)
-        int iDestBone = BoneMapping1stTo3rdA[uiBoneMapIndex].Second; // the destination bone index, used by the three setter calls (the PDB lists no such local)
+        int iSourceBone = BoneMapping1stTo3rdA[i].First; // the source bone index, read once from the mapping (the PDB lists no such local)
+        const NiTransform& kSrcLocal = p1stBoneTree->GetBoneLocalTransform(iSourceBone); // the source local transform, read by the three setter calls below (the PDB lists no such local)
+        int iDestBone = BoneMapping1stTo3rdA[i].Second; // the destination bone index, used by the three setter calls (the PDB lists no such local)
         pTree2->SetBoneTranslate(iDestBone, kSrcLocal.m_Translate.x, kSrcLocal.m_Translate.y, kSrcLocal.m_Translate.z);
         pTree2->SetBoneScale(iDestBone, kSrcLocal.m_fScale);
         pTree2->SetBoneRotate(iDestBone, kSrcLocal.m_Rotate);

@@ -325,9 +325,9 @@ namespace
         AngleSinCos arcAngleIncrement(arArc.Dir == AD_CCW ? fArccastAngleIncC : -fArccastAngleIncC);
         AngleSinCos currentGoalAngle = arArc.Start + arcAngleIncrement;
         NiPoint3 currentCenter = arSphere.Center;
-        float fRadius = arSphere.fRadius;
+        float fsphereRadius = arSphere.fRadius;
         // Q14: the goal is built before the start location (store order)
-        NiPoint3 currentGoalLoc = currentCenter + currentGoalAngle.ComputePoint3(fRadius);
+        NiPoint3 currentGoalLoc = currentCenter + currentGoalAngle.ComputePoint3(fsphereRadius);
         BSFastNavmeshEdgeLocation currentStartLocation(arEntryLocation.pNavMesh, arEntryLocation.usTriangle, -1, arEntryLocation.Location);
         BSFastNavmeshEdgeLocation currentEndLocation;
         unsigned int uiAngleCount = 0;
@@ -353,16 +353,16 @@ namespace
             }
             else
             {
-                NiPoint3 goalDiff = currentGoalLoc - currentEndLocation.Location;
-                if (goalDiff.SqrXYLength() > fEpsilonSqr)
-                    currentCenter += goalDiff;
+                NiPoint3 goalDelta = currentGoalLoc - currentEndLocation.Location;
+                if (goalDelta.SqrXYLength() > fEpsilonSqr)
+                    currentCenter += goalDelta;
 
                 currentStartLocation = currentEndLocation;
                 ++uiAngleCount;
                 currentGoalAngle = currentGoalAngle + arcAngleIncrement;
                 // Q14: copy then add (register order of the goal update)
                 currentGoalLoc = currentCenter;
-                currentGoalLoc += currentGoalAngle.ComputePoint3(fRadius);
+                currentGoalLoc += currentGoalAngle.ComputePoint3(fsphereRadius);
             }
         }
 
@@ -376,7 +376,7 @@ namespace
         else
         {
             const PathSmootherActorWidthCast& rActorWidthCast = arRayCheckFunctor.rActorWidthCast;
-            NiPoint3 lastGoalLoc = currentCenter + arArc.End.ComputePoint3(fRadius);
+            NiPoint3 lastGoalLoc = currentCenter + arArc.End.ComputePoint3(fsphereRadius);
             currentStartLocation.iEdgeIndex = -1;
             // Q14: the last cast's result is taken over after the filter is released
             bool bLastCastResult;

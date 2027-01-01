@@ -573,9 +573,9 @@ bool BuildFleePath(const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntr
     BSPathSmootherRayCastParams smoothingParams;
     aspRequest->GetSmoothingParameters(smoothingParams);
     PathSmootherRayCastUseTrianglePath useTrianglePathFunctor(nodes, smoothingParams);
-    bool bSmoothResult = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->PiecewiseSmoothPath(*aspRequest.pPtr, *aspSolution.pPtr, useTrianglePathFunctor,
+    bool bcanFit = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->PiecewiseSmoothPath(*aspRequest.pPtr, *aspSolution.pPtr, useTrianglePathFunctor,
                                             startLocation, endLocation, nodes, links);  // Q14: the smoothing result, kept for the bytes (the PDB lists no such local)
-    if (bSmoothResult &&
+    if (bcanFit &&
         (aspRequest->Start.Location.uiClientData & BSPathingStart::START_TANGENT_MASK) ==
             BSPathingStart::START_TANGENT_SET &&
         aspSolution->CurrentPathingNodes.size > 2)
@@ -592,15 +592,15 @@ bool BuildFleePath(const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntr
                                                                              aspRequest->ActorAttributes.fRadius);
             pFirstNode->Tangent = tangent;
         }
-        return bSmoothResult;
+        return bcanFit;
     }
     // Q14: the tangent path returns on its own and the incomplete-path store is a separate test of the result:
     // an if/else with two returns re-materialises the false result, one shared return moves it to another register
-    if (!bSmoothResult)
+    if (!bcanFit)
     {
         aspSolution->bIncompletePath = aspSolution->CurrentPathingNodes.size >= 2;
     }
-    return bSmoothResult;
+    return bcanFit;
 }
 }
 }   // namespace ns_PathBuilderFlee_BuildFleePath

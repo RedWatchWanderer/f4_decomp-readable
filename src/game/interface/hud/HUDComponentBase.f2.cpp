@@ -35,12 +35,12 @@ void HUDComponentBase_UpdateDisplayObject(HUDComponentBase* object)
     if (state - 2 <= 1)
     {
         Solver displayUpdater;
-        float base = appTimer_fRealTimeDelta * object->fFadePerSecond;
+        float fadePerFrame = appTimer_fRealTimeDelta * object->fFadePerSecond;
         bool bFadingIn = (state == 2);
-        float signedValue = (bFadingIn ? 1.0f : -1.0f) * base;
+        float signedValue = (bFadingIn ? 1.0f : -1.0f) * fadePerFrame;
         BSGFxDisplayObjectScopedUpdate_ctor(&displayUpdater, object);
-        float result = BSGFxDisplayObjectScopedUpdate_ModifyAlpha(&displayUpdater, signedValue);
-        if (signedValue > 0.0f ? result == 100.0f : result == 0.0f)
+        float resultAlpha = BSGFxDisplayObjectScopedUpdate_ModifyAlpha(&displayUpdater, signedValue);
+        if (signedValue > 0.0f ? resultAlpha == 100.0f : resultAlpha == 0.0f)
             object->eFadeState = bFadingIn ? 0 : 1;
         BSGFxDisplayObjectScopedUpdate_dtor(&displayUpdater);
     }

@@ -236,8 +236,8 @@ bool Actor::InitiateProceduralFlightCrashLanding()
     bool result = false;
     AIProcess_Access* pprocess = reinterpret_cast<AIProcess_Access*>(pCurrentProcess);
     if (pprocess) {
-        TESPackage* context = AIProcess_GetPackageThatIsRunning_2(pprocess);
-        if (pprocess->ucProcessLevel <= 1 && context && !TestFlagBit(context->PackData_iPackageSpecificFlags, 13)) {
+        TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pprocess);
+        if (pprocess->ucProcessLevel <= 1 && ppack && !TestFlagBit(ppack->PackData_iPackageSpecificFlags, 13)) {
             result = true;
 
     NiPoint3 dest = pPlayer_2->pos;

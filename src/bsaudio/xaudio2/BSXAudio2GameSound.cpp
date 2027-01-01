@@ -475,9 +475,9 @@ private:
 // src: PC_PDB_2019 0x141afbb60
 bool BSXAudio2GameSound::Update()
 {
-    const uint64_t now = GetTickCount64();
-    if (now - uiLastPositionUpdate >= 66) {
-        uiLastPositionUpdate = now;
+    const uint64_t uicurrentTime = GetTickCount64();
+    if (uicurrentTime - uiLastPositionUpdate >= 66) {
+        uiLastPositionUpdate = uicurrentTime;
         UpdateEmitterPosition();
         XAUDIO2_VOICE_STATE state;
         pSourceVoice->GetState(&state);
@@ -609,9 +609,9 @@ void BSXAudio2GameSound::SeekInSamples(uint32_t auiSamples) {
 
     if (soundFlags.alternateLoop || soundFlags.loopWithTail) {
         uint32_t loopStart = 0;
-        uint32_t loopEnd = 0;
-        dataSource->GetLoopPoints(loopStart, loopEnd);
-        playbackFlags = auiSamples >= loopEnd ? playbackFlags | kPastLoopEnd
+        uint32_t uiloopEnd = 0;
+        dataSource->GetLoopPoints(loopStart, uiloopEnd);
+        playbackFlags = auiSamples >= uiloopEnd ? playbackFlags | kPastLoopEnd
                                           : playbackFlags & ~static_cast<uint32_t>(kPastLoopEnd);
     }
 
@@ -2140,16 +2140,16 @@ bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviou
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_float* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_float* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -2581,17 +2581,17 @@ struct SmartPointer {
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSAudioDataSrcBase_BSXAudio2GameSound(const SmartPointer& other)
 {
     RefCounted* newObject = other.pPtr;
-    RefCounted* oldObject = pPtr;
-    if (newObject != oldObject)
+    RefCounted* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2902,9 +2902,9 @@ void BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena
     arena->tailLink = &arena->head;
     if (abFreeMemory) {
     while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
+        ArenaPage* pnext = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+        arena->freePages = pnext;
     }
     }
 }
@@ -3616,25 +3616,25 @@ uint32_t* BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t id, int flag) throw();
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator()
 {
     uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry_unsigned_int_float* oldEntries = pTable;
-    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
-    BSTScatterTableEntry_unsigned_int_float* newEntries = (BSTScatterTableEntry_unsigned_int_float*)ScrapHeap_Allocate(pThreadScrapHeap, (size_t)newCapacity << 4, 0x10);
-    uiSize = newCapacity;
-    uiFree = newCapacity;
+    BSTScatterTableEntry_unsigned_int_float* poldTable = pTable;
+    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
+    BSTScatterTableEntry_unsigned_int_float* newEntries = (BSTScatterTableEntry_unsigned_int_float*)ScrapHeap_Allocate(pThreadScrapHeap, (size_t)uinewsize << 4, 0x10);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCapacity;
-    if (newEntries && newCapacity)
+    uiLastFree = uinewsize;
+    if (newEntries && uinewsize)
     {
         BSTScatterTableEntry_unsigned_int_float* e = newEntries;
-        for (uint32_t i = newCapacity; i != 0; --i)
+        for (uint32_t i = uinewsize; i != 0; --i)
         {
             e->pNext = 0;
             ++e;
         }
     }
-    if (oldEntries)
+    if (poldTable)
     {
-        BSTScatterTableEntry_unsigned_int_float* e = oldEntries;
+        BSTScatterTableEntry_unsigned_int_float* e = poldTable;
         while (uioldsize != 0)
         {
             --uioldsize;
@@ -3646,7 +3646,7 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_uint_float_BSTScatterTableS
             }
             ++e;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator

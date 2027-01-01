@@ -131,12 +131,12 @@ struct lambda_98c64b435ef062dc6877ba5f1b28b06c
 // src: PC_PDB_2019 0x140e87890
 BSContainer::ForEachResult lambda_98c64b435ef062dc6877ba5f1b28b06c::operator()(const EquippedItem& arEquippedWeapon) const
 {
-    for (NiAVObject* pRoot : actor3DA)
+    for (NiAVObject* p3d : actor3DA)
     {
-        if (pRoot)
+        if (p3d)
         {
             const TESRace* pRace = arActor.pRace;   // Q14: the race read into a local (an inline Actor::GetRace() gives the same bytes; reading rActor.pRace in the call puts it in rcx, 2 rows)
-            NiAVObject* pweaponBone = BSUtilities::GetObjectByName(pRoot, ActorUtils::GetWeaponBoneName(*pRace, arEquippedWeapon.EquipIndex), true, true);
+            NiAVObject* pweaponBone = BSUtilities::GetObjectByName(p3d, ActorUtils::GetWeaponBoneName(*pRace, arEquippedWeapon.EquipIndex), true, true);
             if (pweaponBone && pweaponBone->GetAppCulled() != abCullStateToSet)
             {
                 pweaponBone->SetAppCulled(abCullStateToSet);

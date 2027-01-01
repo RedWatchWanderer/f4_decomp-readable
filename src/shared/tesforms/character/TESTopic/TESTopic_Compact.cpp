@@ -66,13 +66,13 @@ void TESTopic::Compact(bool abForceReallocate)
 {
     const unsigned invalidIndex = ~0u;
     unsigned firstFree = invalidIndex;
-    unsigned count = 0;
+    unsigned uiactiveInfoCount = 0;
     for (unsigned i = 0; i < uiNumTopicInfos && firstFree == invalidIndex; ++i)
     {
         if (!pTopicInfosA[i])
             firstFree = i;
         else
-            ++count;
+            ++uiactiveInfoCount;
     }
     if (firstFree != invalidIndex)
     {
@@ -82,20 +82,20 @@ void TESTopic::Compact(bool abForceReallocate)
             if (info)
             {
                 pTopicInfosA[firstFree++] = info;
-                ++count;
+                ++uiactiveInfoCount;
             }
         }
-        uiNumTopicInfos = count;
-        abForceReallocate |= count <= uiTopicInfoAllocSize / 2;
+        uiNumTopicInfos = uiactiveInfoCount;
+        abForceReallocate |= uiactiveInfoCount <= uiTopicInfoAllocSize / 2;
     }
-    if (abForceReallocate && count < uiTopicInfoAllocSize)
+    if (abForceReallocate && uiactiveInfoCount < uiTopicInfoAllocSize)
     {
-        uiTopicInfoAllocSize = count;
+        uiTopicInfoAllocSize = uiactiveInfoCount;
         TESTopicInfo** pnewInfoA = 0;
-        if (count)
+        if (uiactiveInfoCount)
         {
-            pnewInfoA = new TESTopicInfo*[count];
-            for (unsigned i = 0; i < count; ++i)
+            pnewInfoA = new TESTopicInfo*[uiactiveInfoCount];
+            for (unsigned i = 0; i < uiactiveInfoCount; ++i)
                 pnewInfoA[i] = pTopicInfosA[i];
         }
         delete[] pTopicInfosA;

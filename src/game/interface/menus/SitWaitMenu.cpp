@@ -338,8 +338,8 @@ private:
 // src: PC_PDB_2019 0x1412b0310
 void SitWaitMenu::UpdateSitWaitVisibility()
 {
-    bool visible = !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(OverridingMenusA) || BSTSingletonSDMBase_pinstanceS_UIMessageQueue->HasMessage(OverridingMenusA, UI_MESSAGE_SHOW) || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening);
-    SetMenuCanBeVisible(visible);
+    bool bnewVisible = !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(OverridingMenusA) || BSTSingletonSDMBase_pinstanceS_UIMessageQueue->HasMessage(OverridingMenusA, UI_MESSAGE_SHOW) || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening);
+    SetMenuCanBeVisible(bnewVisible);
 }
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibility
 

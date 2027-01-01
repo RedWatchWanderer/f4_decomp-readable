@@ -641,7 +641,7 @@ static inline bool ContainsSentinel(ListNode* node, ListNode* sentinel)
 void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
 {
     ListNode* const sentinel = &DebugTextExtraData_ms_RTTI;
-    uint16_t index = 0;
+    uint16_t a = 0;
 
     for (;;) {
         PrintDataArray* array = (PrintDataArray*)apTarget->pExtra;
@@ -653,18 +653,18 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(array->lock);
             count = array->count;
         }
-        if (index >= (uint16_t)count)
+        if (a >= (uint16_t)count)
             return;
 
         PrintData* data;
         PrintDataArray* current = (PrintDataArray*)apTarget->pExtra;
         if (current) {
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(current->lock);
-            data = (PrintData*)current->items[index];
+            data = (PrintData*)current->items[a];
         } else {
             data = 0;
         }
-        ++index;
+        ++a;
         if (!data)
             continue;
 
@@ -812,12 +812,12 @@ DebugTextExtraData* DebugText_GetFloatingText(NiNode* apTarget, const void* sear
     if (!apTarget)
         return 0;
 
-    uint16_t index = 0;
+    uint16_t a = 0;
     DebugTextExtraData* result = 0;
-    while (index < static_cast<uint16_t>(apTarget->ChildCount()))
+    while (a < static_cast<uint16_t>(apTarget->ChildCount()))
     {
-        DebugTextExtraData* child = apTarget->ChildAt(index);
-        ++index;
+        DebugTextExtraData* child = apTarget->ChildAt(a);
+        ++a;
         if (child && child->IsType(&DebugTextExtraData_ms_RTTI))
         {
             *aiOldCenter = child->iOldCenter;
@@ -1038,11 +1038,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add
 

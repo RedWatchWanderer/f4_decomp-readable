@@ -792,13 +792,13 @@ bool ObjectBindPolicy::BoundInfoChanged(unsigned __int64 auiCObjHandle, const BS
     BSScrapArray<BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> > kcurInfo;
     GetBoundInfoDiff(auiCObjHandle, kcurInfo);
 
-    bool bSame = kcurInfo.size == knewScripts.QSize();
-    for (unsigned int uiIndex = 0; bSame && uiIndex < kcurInfo.size; ++uiIndex)
+    bool bareIdentical = kcurInfo.size == knewScripts.QSize();
+    for (unsigned int uiIndex = 0; bareIdentical && uiIndex < kcurInfo.size; ++uiIndex)
     {
         const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount>& rpCur = kcurInfo[uiIndex];
-        bSame = knewScripts.GetAt(rpCur->sType, ptemp) && ptemp && (*ptemp == *rpCur) &&
+        bareIdentical = knewScripts.GetAt(rpCur->sType, ptemp) && ptemp && (*ptemp == *rpCur) &&
                 (ptemp->eDiffType == rpCur->eDiffType);
     }
-    return !bSame;
+    return !bareIdentical;
 }
 }

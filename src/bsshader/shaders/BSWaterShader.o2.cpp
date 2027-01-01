@@ -1050,18 +1050,18 @@ protected:
 // src: PC_PDB_2019 0x14288d100
 void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
 {
-    unsigned int kind = BSWaterShaderUniqueFeatures::GetUniqueFeature(uiCurrentTechniqueID);
-    unsigned int technique = uiCurrentTechniqueID;
+    unsigned int uiuniqueFeature = BSWaterShaderUniqueFeatures::GetUniqueFeature(uiCurrentTechniqueID);
+    unsigned int uitechniqueID = uiCurrentTechniqueID;
     bool hasPixelShader = true;
-    bool stencilPass = false;
-    if ((technique & 0x800) && !(technique & 0x1000))
+    bool hasStencilPixelShader = false;
+    if ((uitechniqueID & 0x800) && !(uitechniqueID & 0x1000))
         hasPixelShader = false;
-    if (kind == 9 || kind == 10)
-        stencilPass = true;
+    if (uiuniqueFeature == 9 || uiuniqueFeature == 10)
+        hasStencilPixelShader = true;
 
     const NiTransform& transform = apCurrentPass->pGeometry->GetWorldTransform();
-    BSWaterShaderProperty* pproperty = static_cast<BSWaterShaderProperty*>(apCurrentPass->GetShaderProperty());
-    BSWaterShaderMaterial* pmaterial = pproperty->QWaterShaderMaterial();
+    BSWaterShaderProperty* pprop = static_cast<BSWaterShaderProperty*>(apCurrentPass->GetShaderProperty());
+    BSWaterShaderMaterial* pmat = pprop->QWaterShaderMaterial();
 
     BSGraphics::ConstantGroup* pvertexGroup =
         BSGraphics::gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
@@ -1073,21 +1073,21 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
     if (BSShader_pCurrentVertexShader->ConstantTable[1] != 0xFF)
         GeometrySetupConstantWorld(pvertexGroup, transform);
 
-    if (hasPixelShader && !stencilPass) {
+    if (hasPixelShader && !hasStencilPixelShader) {
         if (BSShader_pCurrentPixelShader->ConstantTable[0] != 0xFF)
             GeometrySetupConstantTextureProj(ppixelGroup, transform);
 
         if (BSShader_pCurrentPixelShader->ConstantTable[10] != 0xFF) {
             // the water plane, with the eye's distance to it
-            NiPoint3 normal = pproperty->kWaterPlane.GetNormal();  // Q14: the plane normal copy, kept for the bytes (the PDB lists no such local). Omitting this pair gave 5435 bytes and 338 differing rows versus 5447 and 258 in the earlier control.
+            NiPoint3 normal = pprop->kWaterPlane.GetNormal();  // Q14: the plane normal copy, kept for the bytes (the PDB lists no such local). Omitting this pair gave 5435 bytes and 338 differing rows versus 5447 and 258 in the earlier control.
             const NiPoint3& viewEye = BSShaderManager::GetCurrentAccumulator()->QEyePosition();
             NiPoint3 eye; // Q14: ordered eye copy, 5447 bytes and 249 differing rows. Direct distance gives 5447 and 258.
             eye.y = viewEye.y;
             eye.x = viewEye.x;
             eye.z = viewEye.z;
-            float distance = pproperty->kWaterPlane.Distance(eye);  // Q14: the eye distance to the plane, kept for the bytes (the PDB lists no such local). Measured with the normal above.
+            float feyetoplanedist = pprop->kWaterPlane.Distance(eye);  // Q14: the eye distance to the plane, kept for the bytes (the PDB lists no such local). Measured with the normal above.
             reinterpret_cast<NiPoint4*>(BSGraphics::gRenderer.GetShaderConstantPointer(BSShader_pCurrentPixelShader, ppixelGroup, 10, 1))->Set(
-                normal.x, normal.y, normal.z, distance);
+                normal.x, normal.y, normal.z, feyetoplanedist);
         }
 
         if (BSShader_pCurrentPixelShader->ConstantTable[11] != 0xFF) {
@@ -1099,7 +1099,7 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
             pprojection[1] = projectionY;
         }
 
-        unsigned int techniqueLights = BSWaterShaderUniqueFeatures::GetNumSpecularLights(technique);
+        unsigned int techniqueLights = BSWaterShaderUniqueFeatures::GetNumSpecularLights(uitechniqueID);
         unsigned int lightCount = apCurrentPass->QNumLights();
         if (techniqueLights < lightCount)
             lightCount = techniqueLights;
@@ -1128,10 +1128,10 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
 
     if (BSShader_pCurrentVertexShader->ConstantTable[3] != 0xFF) {
         float* pvertexColor = BSGraphics::gRenderer.GetShaderConstantPointer(BSShader_pCurrentVertexShader, pvertexGroup, 3, 1);
-        *pvertexColor = pproperty->GetWaterFlag(8) ? 1.0f : 0.0f;
+        *pvertexColor = pprop->GetWaterFlag(8) ? 1.0f : 0.0f;
     }
 
-    if (hasPixelShader && !stencilPass) {
+    if (hasPixelShader && !hasStencilPixelShader) {
         BSGraphics::gRenderer.FlushConstantGroup(pvertexGroup, ppixelGroup);
         BSGraphics::gRenderer.ApplyConstantGroupVSPS(pvertexGroup, ppixelGroup, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     } else {
@@ -1141,10 +1141,10 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
         BSGraphics::gRenderer.ApplyConstantGroupVS(pvertexGroup, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     }
 
-    if (kind == 10) {
+    if (uiuniqueFeature == 10) {
         BSGraphics::gRenderer.DepthStencilStateSetDepthMode(BSGraphics::DEPTH_STENCIL_DEPTH_MODE_DISABLED);
-        if (BSWaterShaderUniqueFeatures::GetNumSpecularLights(technique) == 0) {
-            switch (pproperty->iStencilMask) {
+        if (BSWaterShaderUniqueFeatures::GetNumSpecularLights(uitechniqueID) == 0) {
+            switch (pprop->iStencilMask) {
             case 0x02:
                 BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
                     BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_EQUAL_INCREMENT_RM00000010, 0xFF);
@@ -1175,47 +1175,47 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
                 break;
             }
         }
-    } else if (kind == 9) {
-        switch (pproperty->iStencilMask) {
+    } else if (uiuniqueFeature == 9) {
+        switch (pprop->iStencilMask) {
         case 0x01:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00000001, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00000001, pprop->iStencilMask);
             break;
         case 0x02:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00000010, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00000010, pprop->iStencilMask);
             break;
         case 0x04:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00000100, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00000100, pprop->iStencilMask);
             break;
         case 0x08:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00001000, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00001000, pprop->iStencilMask);
             break;
         case 0x10:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00010000, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00010000, pprop->iStencilMask);
             break;
         case 0x20:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00100000, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM00100000, pprop->iStencilMask);
             break;
         case 0x40:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM01000000, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM01000000, pprop->iStencilMask);
             break;
         case 0x80:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
-                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM10000000, pproperty->iStencilMask);
+                BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE_WM10000000, pprop->iStencilMask);
             break;
         default:
             BSGraphics::gRenderer.DepthStencilStateSetStencilMode(BSGraphics::DEPTH_STENCIL_STENCIL_MODE_DISABLED, 0xFF);
             break;
         }
-    } else if (technique & 4) {
-        if (technique & 0x40) {
-            switch (pproperty->iStencilMask) {
+    } else if (uitechniqueID & 4) {
+        if (uitechniqueID & 0x40) {
+            switch (pprop->iStencilMask) {
             case 0x02:
                 BSGraphics::gRenderer.DepthStencilStateSetStencilMode(
                     BSGraphics::DEPTH_STENCIL_STENCIL_MODE_ENABLED_EQUAL_KEEP_RM00000010, 0xFF);
@@ -1251,15 +1251,15 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
         }
     }
 
-    if (technique & 4) {
-        if (pmaterial->bUseDefaultReflectionTexture) {
+    if (uitechniqueID & 4) {
+        if (pmat->bUseDefaultReflectionTexture) {
             BSGraphics::gRenderer.SetTexture(3, QBSGraphicsTexture(BSGraphics_gState.pDefaultReflectionCubeMap));
             BSGraphics::gRenderer.SetTextureMode(3, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
                 BSGraphics::TEXTURE_FILTER_MODE_BILERP);
         } else {
             // Q14: separate mode calls kept for the bytes. Sharing one after the branches gives 5447 bytes instead of 5327.
-            if (pmaterial->QStaticReflectionTexture()) {
-                BSGraphics::gRenderer.SetTexture(3, pmaterial->QStaticReflectionTexture()->QRendererTexture());
+            if (pmat->QStaticReflectionTexture()) {
+                BSGraphics::gRenderer.SetTexture(3, pmat->QStaticReflectionTexture()->QRendererTexture());
                 BSGraphics::gRenderer.SetTextureMode(3, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
                     BSGraphics::TEXTURE_FILTER_MODE_BILERP);
             } else {
@@ -1267,7 +1267,7 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
                 BSGraphics::gRenderer.SetTextureMode(3, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
                     BSGraphics::TEXTURE_FILTER_MODE_BILERP);
             }
-            if (technique & 0x200) {
+            if (uitechniqueID & 0x200) {
                 BSGraphics_gRenderTargetManager.SetTextureRenderTarget(9, 5, false);
                 BSGraphics_gRenderTargetManager.SetTextureRenderTarget(10, 7, false);
                 BSGraphics::gRenderer.SetTextureMode(9, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
@@ -1278,36 +1278,36 @@ void BSWaterShader::SetupGeometry(BSRenderPass* apCurrentPass)
         }
     }
 
-    if (technique & 8) {
+    if (uitechniqueID & 8) {
         BSGraphics_gRenderTargetManager.SetTextureRenderTarget(1, 13, false);
         BSGraphics::gRenderer.SetTextureMode(1, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
             BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     }
 
-    bool refractionOnly = !(technique & 4) && (technique & 0x200);  // Q14: the refraction-only flag, kept for the bytes (the PDB lists no such local). In the earlier control the inline test gave 5439 bytes and 266 differing rows versus 5447 and 258.
-    if ((technique & 0x90) || kind == 9 || kind == 10 || refractionOnly) {
+    bool refractionOnly = !(uitechniqueID & 4) && (uitechniqueID & 0x200);  // Q14: the refraction-only flag, kept for the bytes (the PDB lists no such local). In the earlier control the inline test gave 5439 bytes and 266 differing rows versus 5447 and 258.
+    if ((uitechniqueID & 0x90) || uiuniqueFeature == 9 || uiuniqueFeature == 10 || refractionOnly) {
         BSGraphics_gRenderTargetManager.SetTextureDepth(7, 1);
         BSGraphics::gRenderer.SetTextureMode(7, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
             BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
 
-    if ((technique & 0x200) || (technique & 8)) {
+    if ((uitechniqueID & 0x200) || (uitechniqueID & 8)) {
         BSGraphics_gRenderTargetManager.SetTextureRenderTarget(11, 30, false);
         BSGraphics::gRenderer.SetTextureMode(11, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
             BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
 
-    if (technique & 0x40) {
+    if (uitechniqueID & 0x40) {
         BSGraphics_gRenderTargetManager.SetTextureRenderTarget(2, ImageSpaceEffectWaterDisplacement_uiCurrDestRenderTarget, false);
         BSGraphics::gRenderer.SetTextureMode(2, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T,
             BSGraphics::TEXTURE_FILTER_MODE_ANISO);
     }
 
-    BSGraphics::gRenderer.SetTexture(4, QBSGraphicsTexture(pmaterial->spNormalMap01));
+    BSGraphics::gRenderer.SetTexture(4, QBSGraphicsTexture(pmat->spNormalMap01));
     BSGraphics::gRenderer.SetTextureMode(4, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
-    BSGraphics::gRenderer.SetTexture(5, QBSGraphicsTexture(pmaterial->spNormalMap02));
+    BSGraphics::gRenderer.SetTexture(5, QBSGraphicsTexture(pmat->spNormalMap02));
     BSGraphics::gRenderer.SetTextureMode(5, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
-    BSGraphics::gRenderer.SetTexture(6, QBSGraphicsTexture(pmaterial->spNormalMap03));
+    BSGraphics::gRenderer.SetTexture(6, QBSGraphicsTexture(pmat->spNormalMap03));
     BSGraphics::gRenderer.SetTextureMode(6, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
 }
 }   // namespace ns_BSWaterShader_SetupGeometry

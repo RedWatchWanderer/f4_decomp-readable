@@ -226,15 +226,15 @@ void BGSTerrainNode::UpdateWaterVisibility(NiNode* apWaterNode)
         for (uint32_t i = 0; i < uiChildCount; ++i) {
             BSGeometrySegmentData* psegmentData = apWaterNode->m_kChildren.GetAt(i)->IsGeometry()->GetSegmentData();
             uint32_t uiNumSegments = psegmentData->GetNumSegments();
-            for (uint32_t j = 0; j < uiNumSegments; ++j) {
-                TESObjectCELL* pcell = cellCache[j];
-                bool benabled = psegmentData->GetSegmentEnabled(j, 0xff);
-                if (!psegmentData->GetSegmentEmpty(j, 0xff) && tes_2->IsCellLoaded(pcell, true)
-                    && BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->IsCellVisibilityActive(pcell->iFormID)) {
+            for (uint32_t segment = 0; segment < uiNumSegments; ++segment) {
+                TESObjectCELL* pcellC = cellCache[segment];
+                bool benabled = psegmentData->GetSegmentEnabled(segment, 0xff);
+                if (!psegmentData->GetSegmentEmpty(segment, 0xff) && tes_2->IsCellLoaded(pcellC, true)
+                    && BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->IsCellVisibilityActive(pcellC->iFormID)) {
                     if (benabled)
-                        psegmentData->DisableSegment(j, 0xff, false);
+                        psegmentData->DisableSegment(segment, 0xff, false);
                 } else if (!benabled) {
-                    psegmentData->EnableSegment(j, 0xff, false);
+                    psegmentData->EnableSegment(segment, 0xff, false);
                 }
             }
             psegmentData->UpdateDrawData();
@@ -338,8 +338,8 @@ void BGSTerrainNode::BuildCellCache(BSScrapArray<TESObjectCELL*>& arCellCache) c
 {
     unsigned int level = (uiNodeState >> 21) & 0x3fc;
     TESWorldSpace* worldSpace = TES_GetWorldSpace(tes_2);
-    short baseY = sBaseCellY;
-    short baseX = sBaseCellX;
+    short baseYC = sBaseCellY;
+    short baseXC = sBaseCellX;
     BSScrapArray<TESObjectCELL*> cellCache;
     {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&cellCache.allocator);
@@ -349,8 +349,8 @@ void BGSTerrainNode::BuildCellCache(BSScrapArray<TESObjectCELL*>& arCellCache) c
     for (unsigned int i = 0; i < count; ++i) {
         const div_t& d = div((int)i, (int)level);
         CellCoord coord;
-        coord.x = baseX + d.quot;
-        coord.y = baseY + d.rem;
+        coord.x = baseXC + d.quot;
+        coord.y = baseYC + d.rem;
         TESObjectCELL* cell = GetCell(worldSpace, coord.x, coord.y);
         unsigned int cap = cellCache.allocator.capacity;
         BSTArrayBase* base = &cellCache.base;

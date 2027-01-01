@@ -395,46 +395,46 @@ inline float Square(float range) { return range * range; }
 bool CombatMagicCasterWard::CheckForHostileTarget(
     const CombatController *apCombatController, bool abAlreadyCast) const
     throw() {
-  ActorHandle attacker = apCombatController->hAttacker;
+  ActorHandle hattacker = apCombatController->hAttacker;
   CombatHandlePtr_Actor spattacker(
-      ActorSource(apCombatController->spCachedAttacker, attacker));
+      ActorSource(apCombatController->spCachedAttacker, hattacker));
   const NiPoint3 &position = spattacker->data.Location;
-  CombatGroup *group = apCombatController->pCombatGroup;
-  bool hostile = false;
-  for (unsigned i = 0; i < group->TargetArray.size && !hostile; ++i) {
-    CombatHandlePtr_Actor sptarget(group->TargetArray[i].hActor);
-    if (sptarget && (sptarget->hCurrentCombatTarget.iBits == attacker.iBits ||
+  CombatGroup *pcombatGroup = apCombatController->pCombatGroup;
+  bool bresult = false;
+  for (unsigned i = 0; i < pcombatGroup->TargetArray.size && !bresult; ++i) {
+    CombatHandlePtr_Actor sptarget(pcombatGroup->TargetArray[i].hActor);
+    if (sptarget && (sptarget->hCurrentCombatTarget.iBits == hattacker.iBits ||
                      sptarget == TESObjectREFR_pPlayerRefr)) {
-      float distanceSquared =
+      float fdistanceSquared =
           CombatUtilities::CalculateDistanceSquared(sptarget, position);
-      if (distanceSquared <= fCombatMaximumProjectileRange_uValue_str * fCombatMaximumProjectileRange_uValue_str &&
+      if (fdistanceSquared <= fCombatMaximumProjectileRange_uValue_str * fCombatMaximumProjectileRange_uValue_str &&
           spattacker->IsPointInAimCone(sptarget->data.Location, DEG_90_CombatMagicCaster)) {
         if (sptarget->IsMeleeAttacking() &&
             (abAlreadyCast || sptarget->nMeleeAttackState == 1) &&
             CombatUtilities::IsTargetWithinStrikeAngle(
                 sptarget, spattacker, sptarget->GetCurrentAttackData(), 1.0f, 0,
                 false) &&
-            distanceSquared < Square(CombatUtilities_CalculateMeleeAttackRange(sptarget, spattacker))) {
-          hostile = true;
+            fdistanceSquared < Square(CombatUtilities_CalculateMeleeAttackRange(sptarget, spattacker))) {
+          bresult = true;
         } else if (sptarget->IsRangedAttacking(BGSEquipIndex_INVALID) &&
                    (abAlreadyCast || IsStartingRangedAttack(sptarget)) &&
                    CombatUtilities::CheckFiringArc(
                        sptarget->data.Location, position, sptarget->GetAimHeading(),
                        DEG_1_CombatMagicCaster * fCombatRangedBowProjectileFiringArc_uValue_str)) {
-          hostile = true;
+          bresult = true;
         } else if (sptarget->IsCasting(0) &&
                    CombatUtilities::CheckFiringArc(
                        sptarget->data.Location, position, sptarget->GetAimHeading(),
                        fCombatMagicProjectileFiringArc_uValue_str * DEG_1_CombatMagicCaster)) {
-          CheckForHostileCasterFunctor functor = {distanceSquared,
+          CheckForHostileCasterFunctor functor = {fdistanceSquared,
                                                   abAlreadyCast, false};
           sptarget->ForEachMagicCaster(functor);
-          hostile = functor.bHostileCaster;
+          bresult = functor.bHostileCaster;
         }
       }
     }
   }
-  return hostile;
+  return bresult;
 }
 }   // namespace ns_CombatMagicCasterWard_CheckForHostileTarget
 

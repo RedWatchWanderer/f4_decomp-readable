@@ -43,9 +43,9 @@ void BGSModelMaterialSwap::CopyComponent(BaseFormComponent* apCopyFC)
 {
     AutoMemContext context(0x62);
     TESModel::CopyComponent(apCopyFC);
-    BGSModelMaterialSwap* pOther = dynamic_cast<BGSModelMaterialSwap*>(apCopyFC);
-    if (pOther) {
-        fColorRemappingIndex = pOther->fColorRemappingIndex;
+    BGSModelMaterialSwap* pcopy = dynamic_cast<BGSModelMaterialSwap*>(apCopyFC);
+    if (pcopy) {
+        fColorRemappingIndex = pcopy->fColorRemappingIndex;
     }
 }
 }   // namespace ns_BGSModelMaterialSwap_CopyComponent

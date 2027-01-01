@@ -47,8 +47,8 @@ unsigned int BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry(unsigned int au
     }
     size_t idx = entry;
     float* p = (float*)((char*)spSharedData->pPerSegmentSharedData + (idx * 5 + 1) * 8);
-    for (unsigned int i = 0; i < 8; i++) {
-        if (FLT_MAX == p[i]) return i;
+    for (unsigned int j = 0; j < 8; j++) {
+        if (FLT_MAX == p[j]) return j;
     }
     return 0xFFFFFFFF;
 }
@@ -164,18 +164,18 @@ template<class T, class Alloc, unsigned N>
 template<class F>
 BSContainer::ForEachResult BSTObjectArena<T, Alloc, N>::ForEach(const F& aFunctor) const
 {
-    Page* page = pHead;
-    T* pos = reinterpret_cast<T*>(pCurrHeadPos);
-    T* end = page->items + N;
+    Page* pcurr = pHead;
+    T* pobj = reinterpret_cast<T*>(pCurrHeadPos);
+    T* pend = pcurr->items + N;
     unsigned remaining = Size;
     while (remaining--) {
-        if (aFunctor(*pos) == BSContainer::Stop)
+        if (aFunctor(*pobj) == BSContainer::Stop)
             return BSContainer::Stop;
-        if (++pos >= end) {
-            page = page->pNext;
-            if (page) {
-                pos = page->items;
-                end = page->items + N;
+        if (++pobj >= pend) {
+            pcurr = pcurr->pNext;
+            if (pcurr) {
+                pobj = pcurr->items;
+                pend = pcurr->items + N;
             }
         }
     }

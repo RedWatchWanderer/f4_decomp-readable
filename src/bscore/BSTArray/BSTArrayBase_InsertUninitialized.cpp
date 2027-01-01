@@ -6,7 +6,7 @@
 bool BSTArrayBase::InsertUninitialized(const IAllocatorFunctor& arFunctor, void* apBuffer,
                                        uint32_t auiAllocSize, uint32_t auiIndex, uint32_t auiElemSize)
 {
-    bool inserted;
+    bool bres;
     if (auiIndex == size)
     {
         uint32_t index = size;
@@ -31,15 +31,15 @@ bool BSTArrayBase::InsertUninitialized(const IAllocatorFunctor& arFunctor, void*
                 index = size - 1;
             }
         }
-        inserted = index != UINT32_MAX;
+        bres = index != UINT32_MAX;
     }
     else
     {
         if (size == auiAllocSize)
         {
-            inserted = arFunctor.Reallocate(size + 1, auiIndex, 1, size - auiIndex, auiElemSize);
-            if (!inserted)
-                return inserted;
+            bres = arFunctor.Reallocate(size + 1, auiIndex, 1, size - auiIndex, auiElemSize);
+            if (!bres)
+                return bres;
         }
         else
         {
@@ -47,9 +47,9 @@ bool BSTArrayBase::InsertUninitialized(const IAllocatorFunctor& arFunctor, void*
             const uint32_t bytes = (size - auiIndex) * auiElemSize;
             memmove_s(buffer + (auiIndex + 1) * auiElemSize, bytes,
                       buffer + auiIndex * auiElemSize, bytes);
-            inserted = true;
+            bres = true;
         }
         ++size;
     }
-    return inserted;
+    return bres;
 }

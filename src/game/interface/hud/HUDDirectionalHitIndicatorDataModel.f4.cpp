@@ -654,13 +654,13 @@ public:
 template <>
 BSEventNotifyControl BSTValueEventSource<DirectionalHitIndicatorResultEvent>::ProcessEvent(const BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >*) {
     BSAutoLock<BSSpinLock> kLocker(DataLock);
-    BSTValueEventSink<DirectionalHitIndicatorResultEvent>& rSink = arEvent.rValueEventSink;
+    BSTValueEventSink<DirectionalHitIndicatorResultEvent>& rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
         BSTValueEvent<DirectionalHitIndicatorResultEvent> kEvent(OptionalValue.Value());
-        rSink.ProcessEvent(kEvent, 0);
+        rsink.ProcessEvent(kEvent, 0);
     } else {
         BSTValueEvent<DirectionalHitIndicatorResultEvent> kEvent;
-        rSink.ProcessEvent(kEvent, 0);
+        rsink.ProcessEvent(kEvent, 0);
     }
     return BSEventNotifyControl_Continue;
 }

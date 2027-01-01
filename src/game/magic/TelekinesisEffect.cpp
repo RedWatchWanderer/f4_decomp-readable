@@ -443,19 +443,19 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
         hknpWorld* pWorld = pPlayer_2->GetParentCell()->GetbhkWorld()->spWorldNP;
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pWorld->getBody(arSpringAction->iBodyId));
         if (pcolObj) {
-            float fValue = static_cast<bool>((rEffect.uiFlags >> 12) & 1) ? fMagicTelekinesisDualCastDamageMult_uValue_str : fMagicTelekinesisDamageMult_uValue_str;
-            BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x18, pPlayer_2, &fValue);
-            TESHavokUtilities::SetTelekinesisObject(pcolObj, fValue);
+            float fdamageMult = static_cast<bool>((rEffect.uiFlags >> 12) & 1) ? fMagicTelekinesisDualCastDamageMult_uValue_str : fMagicTelekinesisDamageMult_uValue_str;
+            BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x18, pPlayer_2, &fdamageMult);
+            TESHavokUtilities::SetTelekinesisObject(pcolObj, fdamageMult);
             if (rEffect.bThrow) {
                 const float fMinMass = bhkCharacterController_fMinHurtfulMass;
                 if (!(pcolObj->GetMass() >= fMinMass))
                     TESHavokUtilities::PushTemporaryMass(pcolObj, bhkCharacterController_fMinHurtfulMass);
-                NiMatrix3 kRotation;
-                kRotation.FromEulerAnglesZXY(pPlayer_2->kAngle.z, pPlayer_2->kAngle.x, pPlayer_2->kAngle.y);
+                NiMatrix3 rot;
+                rot.FromEulerAnglesZXY(pPlayer_2->kAngle.z, pPlayer_2->kAngle.x, pPlayer_2->kAngle.y);
                 const float fScale = fMagicTelekinesisThrow_uValue_str + rEffect.fForce;
                 float afDir[3];
                 for (int i = 0; i < 3; ++i)
-                    afDir[i] = kRotation.m_pEntry[1][i] * fScale;
+                    afDir[i] = rot.m_pEntry[1][i] * fScale;
                 if (static_cast<bool>((rEffect.uiFlags >> 12) & 1)) {
                     for (int i = 0; i < 3; ++i)
                         afDir[i] *= fMagicTelekinesisDualCastThrowMult_uValue_str;
@@ -468,9 +468,9 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
                 pcolObj->SetLinearVelocity(hkVector4f::getZero());
                 pcolObj->SetAngularVelocity(hkVector4f::getZero());
                 pcolObj->ApplyLinearImpulse(impulseHK);
-                BGSSoundDescriptorForm* pSound = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pTelekinesisReleaseSound;
-                if (pSound)
-                    pPlayer_2->PlayASound(*pSound, true);
+                BGSSoundDescriptorForm* psoundform = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pTelekinesisReleaseSound;
+                if (psoundform)
+                    pPlayer_2->PlayASound(*psoundform, true);
             }
             else
                 pcolObj->SetLinearVelocity(hkVector4f::getZero());

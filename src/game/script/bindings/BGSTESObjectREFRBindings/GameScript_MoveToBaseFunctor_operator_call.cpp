@@ -95,10 +95,10 @@ public:
 BSScript::Variable MoveToBaseFunctor::operator()() {
   BSScript::Variable kResult;
   TESForm *pformOrContainer = TESForm_GetFormByNumericID(uiObjectID);
-  TESObjectREFR *pobj = pformOrContainer ? pformOrContainer->IsReference() : 0;
-  if (pobj) {
+  TESObjectREFR *prefOrContainer = pformOrContainer ? pformOrContainer->IsReference() : 0;
+  if (prefOrContainer) {
     RefSmartPointer spinWorldRef;
-    GameScript_DropRefIfNecessary(*pobj, usUniqueID, spinWorldRef);
+    GameScript_DropRefIfNecessary(*prefOrContainer, usUniqueID, spinWorldRef);
     TESObjectREFR *pWorld = spinWorldRef.ptr;
     if (pWorld) {
       // The drop transfers one reference when it returns a world object.

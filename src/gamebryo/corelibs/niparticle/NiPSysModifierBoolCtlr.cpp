@@ -122,14 +122,14 @@ struct NiPSysModifierBoolCtlr {
 
 extern "C" void* NiPSysModifierBoolCtlr_CreatePoseInterpolator(NiPSysModifierBoolCtlr* self)
 {
-    uint8_t local;
-    reinterpret_cast<void(*)(NiPSysModifierBoolCtlr*, uint8_t*)>(self->vtable[0x41])(self, &local);
+    uint8_t bValue;
+    reinterpret_cast<void(*)(NiPSysModifierBoolCtlr*, uint8_t*)>(self->vtable[0x41])(self, &bValue);
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
     if (mem != nullptr) {
-        return NiBoolInterpolator_ctor_bool(mem, local);
+        return NiBoolInterpolator_ctor_bool(mem, bValue);
     }
     return nullptr;
 }

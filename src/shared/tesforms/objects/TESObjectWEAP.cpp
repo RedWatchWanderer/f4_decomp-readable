@@ -1396,15 +1396,15 @@ void TESObjectWEAP_InstanceData_PostAttach3D(void* self, NiAVObject* ap3D, TESOb
 	TBO_InstanceData_PostAttach3D(self);
 	if (ap3D)
 	{
-		Node* node = ap3D->IsNode();
-		if (node && TESObjectWEAP_AutomaticWeaponCombinationS)
+		Node* pcurNode = ap3D->IsNode();
+		if (pcurNode && TESObjectWEAP_AutomaticWeaponCombinationS)
 		{
-			if (node->IsNode())
+			if (pcurNode->IsNode())
 			{
 				NiNode* spnodeToCombine = 0;
 				Visitor findNodeToCombine;
 				findNodeToCombine.spnodeToCombine = &spnodeToCombine;
-				BSVisit_TraverseScenegraphNodes_lambda_addf6805(node, &findNodeToCombine);
+				BSVisit_TraverseScenegraphNodes_lambda_addf6805(pcurNode, &findNodeToCombine);
 				BSGraphics_Utility_CombineIntoCombinedTriShapes(spnodeToCombine, true, 0, 0);
 				spnodeToCombine->m_uFlags &= 0xffffffffbfffffffULL;
 				NiNode* p = spnodeToCombine;
@@ -5609,14 +5609,14 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
         return;
     }
     Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
-    Cls* src = res->ptr98;
-    if (src != nullptr) {
-        arData->unk00 = src->unk00;
-        arData->unk08 = src->unk08;
-        arData->unk10 = src->unk10;
-        arData->unk18 = src->unk18;
-        arData->unk20 = src->unk20;
-        arData->unk28 = src->unk28;
+    Cls* porigranged = res->ptr98;
+    if (porigranged != nullptr) {
+        arData->unk00 = porigranged->unk00;
+        arData->unk08 = porigranged->unk08;
+        arData->unk10 = porigranged->unk10;
+        arData->unk18 = porigranged->unk18;
+        arData->unk20 = porigranged->unk20;
+        arData->unk28 = porigranged->unk28;
     }
 }
 }   // namespace ns_WeaponProperties_GetOriginalRangedData
@@ -5805,9 +5805,9 @@ void SetWeaponZoomDataCameraOffsetXProperty(TBO_InstanceData* arData, const BGSM
     Data data;
     if (apObj && apObj->zoomData)
         BGSZoomData_Data_operator_assign(&data, &apObj->zoomData->ZoomData);
-    float baseValue = data.CameraOffset_x;
-    BGSZoomData* zoomData = WeaponProperties_GetOrCreateZoomData(arData);
-    zoomData->ZoomData.CameraOffset_x = BGSMod_Property_Mod_StepValue_float(arMod, zoomData->ZoomData.CameraOffset_x, baseValue, acRank);
+    float fbaseval = data.CameraOffset_x;
+    BGSZoomData* pzd = WeaponProperties_GetOrCreateZoomData(arData);
+    pzd->ZoomData.CameraOffset_x = BGSMod_Property_Mod_StepValue_float(arMod, pzd->ZoomData.CameraOffset_x, fbaseval, acRank);
 }
 }   // namespace ns_WeaponProperties_ModZDCameraOffsetX
 
@@ -5931,9 +5931,9 @@ void WeaponProperties_ModZDCameraOffsetY(ScaleTarget* arData, ScaleModifier* arM
     ScaleBlock data;
     if (apObj && apObj->pSource)
         data = apObj->pSource->block;
-    float scale = data.fValue;
-    BGSZoomData* entry = WeaponProperties_GetOrCreateZoomData(arData);
-    entry->ZoomData_CameraOffset_y = BGSMod_Property_Mod_StepValue_float(arMod, entry->ZoomData_CameraOffset_y, scale, acRank);
+    float fbaseval = data.fValue;
+    BGSZoomData* pzd = WeaponProperties_GetOrCreateZoomData(arData);
+    pzd->ZoomData_CameraOffset_y = BGSMod_Property_Mod_StepValue_float(arMod, pzd->ZoomData_CameraOffset_y, fbaseval, acRank);
 }
 }   // namespace ns_WeaponProperties_ModZDCameraOffsetY
 
@@ -6056,9 +6056,9 @@ void SetWeaponZoomDataCameraOffsetZProperty(TBO_InstanceData* arData, const BGSM
     Data data;
     if (apObj && apObj->zoomData)
         BGSZoomData_Data_operator_assign(&data, &apObj->zoomData->ZoomData);
-    float baseValue = data.CameraOffset_z;
-    BGSZoomData* zoomData = WeaponProperties_GetOrCreateZoomData(arData);
-    zoomData->ZoomData.CameraOffset_z = BGSMod_Property_Mod_StepValue_float(arMod, zoomData->ZoomData.CameraOffset_z, baseValue, acRank);
+    float fbaseval = data.CameraOffset_z;
+    BGSZoomData* pzd = WeaponProperties_GetOrCreateZoomData(arData);
+    pzd->ZoomData.CameraOffset_z = BGSMod_Property_Mod_StepValue_float(arMod, pzd->ZoomData.CameraOffset_z, fbaseval, acRank);
 }
 }   // namespace ns_WeaponProperties_ModZDCameraOffsetZ
 
@@ -6656,12 +6656,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // the property table): mods the speed, using the base object's own speed for multiplied mods.
 void WeaponProperties_ModfSpeed(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseSpeed;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseSpeed = apObj->GetBaseInstanceData()->fSpeed;
+        basedata = apObj->GetBaseInstanceData()->fSpeed;
     else
-        baseSpeed = 0.0f;
-    arData->fSpeed = BGSMod_Property_Mod_StepValue_float(arMod, arData->fSpeed, baseSpeed, acRank);
+        basedata = 0.0f;
+    arData->fSpeed = BGSMod_Property_Mod_StepValue_float(arMod, arData->fSpeed, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfSpeed
 
@@ -6813,12 +6813,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponReloadSpeedProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fReloadSpeed;
+        basedata = apObj->GetBaseInstanceData()->fReloadSpeed;
     else
-        baseObjectValue = 0.0f;
-    arData->fReloadSpeed = BGSMod_Property_Mod_StepValue_float(arMod, arData->fReloadSpeed, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fReloadSpeed = BGSMod_Property_Mod_StepValue_float(arMod, arData->fReloadSpeed, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfReloadSpeed
 
@@ -6970,12 +6970,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // the property table): mods the reach, using the base object's own reach for multiplied mods.
 void WeaponProperties_ModfReach(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseReach;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseReach = apObj->GetBaseInstanceData()->fReach;
+        basedata = apObj->GetBaseInstanceData()->fReach;
     else
-        baseReach = 0.0f;
-    arData->fReach = BGSMod_Property_Mod_StepValue_float(arMod, arData->fReach, baseReach, acRank);
+        basedata = 0.0f;
+    arData->fReach = BGSMod_Property_Mod_StepValue_float(arMod, arData->fReach, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfReach
 
@@ -7127,12 +7127,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // the property table): mods the minimum range, using the base object's own minimum range for multiplied mods.
 void WeaponProperties_ModfMinRange(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseMinRange;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseMinRange = apObj->GetBaseInstanceData()->fMinRange;
+        basedata = apObj->GetBaseInstanceData()->fMinRange;
     else
-        baseMinRange = 0.0f;
-    arData->fMinRange = BGSMod_Property_Mod_StepValue_float(arMod, arData->fMinRange, baseMinRange, acRank);
+        basedata = 0.0f;
+    arData->fMinRange = BGSMod_Property_Mod_StepValue_float(arMod, arData->fMinRange, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfMinRange
 
@@ -7284,12 +7284,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // the property table): mods the maximum range, using the base object's own maximum range for multiplied mods.
 void WeaponProperties_ModfMaxRange(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseMaxRange;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseMaxRange = apObj->GetBaseInstanceData()->fMaxRange;
+        basedata = apObj->GetBaseInstanceData()->fMaxRange;
     else
-        baseMaxRange = 0.0f;
-    arData->fMaxRange = BGSMod_Property_Mod_StepValue_float(arMod, arData->fMaxRange, baseMaxRange, acRank);
+        basedata = 0.0f;
+    arData->fMaxRange = BGSMod_Property_Mod_StepValue_float(arMod, arData->fMaxRange, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfMaxRange
 
@@ -7441,12 +7441,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponAttackDelaySecProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fAttackDelaySec;
+        basedata = apObj->GetBaseInstanceData()->fAttackDelaySec;
     else
-        baseObjectValue = 0.0f;
-    arData->fAttackDelaySec = BGSMod_Property_Mod_StepValue_float(arMod, arData->fAttackDelaySec, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fAttackDelaySec = BGSMod_Property_Mod_StepValue_float(arMod, arData->fAttackDelaySec, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfAttackDelaySec
 
@@ -7641,12 +7641,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponOutOfRangeDamageMultProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fOutOfRangeDamageMult;
+        basedata = apObj->GetBaseInstanceData()->fOutOfRangeDamageMult;
     else
-        baseObjectValue = 0.0f;
-    arData->fOutOfRangeDamageMult = BGSMod_Property_Mod_StepValue_float(arMod, arData->fOutOfRangeDamageMult, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fOutOfRangeDamageMult = BGSMod_Property_Mod_StepValue_float(arMod, arData->fOutOfRangeDamageMult, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfOutOfRangeDamageMult
 
@@ -7798,12 +7798,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponSecondaryDamageProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fSecondaryDamage;
+        basedata = apObj->GetBaseInstanceData()->fSecondaryDamage;
     else
-        baseObjectValue = 0.0f;
-    arData->fSecondaryDamage = BGSMod_Property_Mod_StepValue_float(arMod, arData->fSecondaryDamage, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fSecondaryDamage = BGSMod_Property_Mod_StepValue_float(arMod, arData->fSecondaryDamage, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfSecondaryDamage
 
@@ -7902,10 +7902,10 @@ float BGSMod_Property_Mod_StepValue_float(const PropertyModifier* modifier, floa
 void WeaponProperties_ModfCriticalChargeBonus(InstanceData* arData, const PropertyModifier* arMod,
                    const TESBoundObject* apObj, uint8_t acRank)
 {
-    const float baseBonus = apObj && apObj->GetBaseInstance()
+    const float basedata = apObj && apObj->GetBaseInstance()
         ? apObj->GetBaseInstance()->fCriticalChargeBonus : 0.0f;
     arData->fCriticalChargeBonus =
-        BGSMod_Property_Mod_StepValue_float(arMod, arData->fCriticalChargeBonus, baseBonus, acRank);
+        BGSMod_Property_Mod_StepValue_float(arMod, arData->fCriticalChargeBonus, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfCriticalChargeBonus
 
@@ -8307,12 +8307,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponCriticalDamageMultProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fCriticalDamageMult;
+        basedata = apObj->GetBaseInstanceData()->fCriticalDamageMult;
     else
-        baseObjectValue = 0.0f;
-    arData->fCriticalDamageMult = BGSMod_Property_Mod_StepValue_float(arMod, arData->fCriticalDamageMult, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fCriticalDamageMult = BGSMod_Property_Mod_StepValue_float(arMod, arData->fCriticalDamageMult, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfCriticalDamageMult
 
@@ -9156,13 +9156,13 @@ uint16_t BGSMod_Property_Mod_StepValue_int(void* target, uint16_t first, uint32_
 
 void WeaponProperties_ModusAttackDamage(InstanceData* arData, void* arMod, TESBoundObject* apObj, uint8_t acRank)
 {
-    uint32_t sourceValue;
+    uint32_t ibasedata;
     if (apObj && apObj->GetBaseInstanceData())
-        sourceValue = apObj->GetBaseInstanceData()->usAttackDamage;
+        ibasedata = apObj->GetBaseInstanceData()->usAttackDamage;
     else
-        sourceValue = 0;
+        ibasedata = 0;
 
-    arData->usAttackDamage = BGSMod_Property_Mod_StepValue_int(arMod, arData->usAttackDamage, sourceValue, acRank);
+    arData->usAttackDamage = BGSMod_Property_Mod_StepValue_int(arMod, arData->usAttackDamage, ibasedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModusAttackDamage
 
@@ -9344,12 +9344,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponWeightProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fWeight;
+        basedata = apObj->GetBaseInstanceData()->fWeight;
     else
-        baseObjectValue = 0.0f;
-    arData->fWeight = BGSMod_Property_Mod_StepValue_float(arMod, arData->fWeight, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fWeight = BGSMod_Property_Mod_StepValue_float(arMod, arData->fWeight, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfWeight
 
@@ -10780,8 +10780,8 @@ void SetWeaponZoomDataFOVMultProperty(TBO_InstanceData* arData, const BGSModProp
     Data zoomorigdata;
     if (apObj && apObj->zoomData)
         BGSZoomData_Data_operator_assign(&zoomorigdata, &apObj->zoomData->ZoomData);
-    BGSZoomData* zoomData = WeaponProperties_GetOrCreateZoomData(arData);
-    zoomData->ZoomData.fFOVMult = BGSMod_Property_Mod_StepValue_float(arMod, zoomData->ZoomData.fFOVMult, zoomorigdata.fFOVMult, acRank);
+    BGSZoomData* pzd = WeaponProperties_GetOrCreateZoomData(arData);
+    pzd->ZoomData.fFOVMult = BGSMod_Property_Mod_StepValue_float(arMod, pzd->ZoomData.fFOVMult, zoomorigdata.fFOVMult, acRank);
 }
 }   // namespace ns_WeaponProperties_ModZDfFOVMult
 
@@ -12334,12 +12334,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponSoundLevelMultProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fSoundLevelMult;
+        basedata = apObj->GetBaseInstanceData()->fSoundLevelMult;
     else
-        baseObjectValue = 0.0f;
-    arData->fSoundLevelMult = BGSMod_Property_Mod_StepValue_float(arMod, arData->fSoundLevelMult, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fSoundLevelMult = BGSMod_Property_Mod_StepValue_float(arMod, arData->fSoundLevelMult, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfSoundLevelMult
 
@@ -12564,12 +12564,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponAttackActionPointCostProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fAttackActionPointCost;
+        basedata = apObj->GetBaseInstanceData()->fAttackActionPointCost;
     else
-        baseObjectValue = 0.0f;
-    arData->fAttackActionPointCost = BGSMod_Property_Mod_StepValue_float(arMod, arData->fAttackActionPointCost, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fAttackActionPointCost = BGSMod_Property_Mod_StepValue_float(arMod, arData->fAttackActionPointCost, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfAttackActionPointCost
 
@@ -12721,12 +12721,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponFullPowerSecondsProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fFullPowerSeconds;
+        basedata = apObj->GetBaseInstanceData()->fFullPowerSeconds;
     else
-        baseObjectValue = 0.0f;
-    arData->fFullPowerSeconds = BGSMod_Property_Mod_StepValue_float(arMod, arData->fFullPowerSeconds, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fFullPowerSeconds = BGSMod_Property_Mod_StepValue_float(arMod, arData->fFullPowerSeconds, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfFullPowerSeconds
 
@@ -12878,12 +12878,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponMinPowerPerShotProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fMinPowerPerShot;
+        basedata = apObj->GetBaseInstanceData()->fMinPowerPerShot;
     else
-        baseObjectValue = 0.0f;
-    arData->fMinPowerPerShot = BGSMod_Property_Mod_StepValue_float(arMod, arData->fMinPowerPerShot, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fMinPowerPerShot = BGSMod_Property_Mod_StepValue_float(arMod, arData->fMinPowerPerShot, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfMinPowerPerShot
 
@@ -13165,12 +13165,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
 void SetWeaponColorRemappingIndexProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseObjectValue;
+    float basedata;
     if (apObj && apObj->GetBaseInstanceData())
-        baseObjectValue = apObj->GetBaseInstanceData()->fColorRemappingIndex;
+        basedata = apObj->GetBaseInstanceData()->fColorRemappingIndex;
     else
-        baseObjectValue = 0.0f;
-    arData->fColorRemappingIndex = BGSMod_Property_Mod_StepValue_float(arMod, arData->fColorRemappingIndex, baseObjectValue, acRank);
+        basedata = 0.0f;
+    arData->fColorRemappingIndex = BGSMod_Property_Mod_StepValue_float(arMod, arData->fColorRemappingIndex, basedata, acRank);
 }
 }   // namespace ns_WeaponProperties_ModfColorRemappingIndex
 
@@ -14663,14 +14663,14 @@ public:
 template <class T, class Alloc>
 template <class U>
 unsigned int BSTArray<T, Alloc>::Add(U* aP0) {
-    uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<Alloc>(&allocator),
+    uint32_t iindex = base.AddUninitialized(BSTArrayAllocatorFunctor<Alloc>(&allocator),
                                            allocator.capacity, sizeof(T));
-    if (index != static_cast<uint32_t>(-1)) {
-        T* p = &static_cast<T*>(allocator.data)[index];
+    if (iindex != static_cast<uint32_t>(-1)) {
+        T* p = &static_cast<T*>(allocator.data)[iindex];
         if (p)
             *p = aP0;
     }
-    return index;
+    return iindex;
 }
 
 // src: PC_PDB_2019 0x140354bd0
@@ -14708,15 +14708,15 @@ uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESRace(KeywordForm
     arFunctor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     arFunctor.allocator = this_;
     uint32_t uiAllocSize = this_->capacity;
-    uint32_t index = this_->AddUninitialized(
+    uint32_t iindex = this_->AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(arFunctor), uiAllocSize, 8);
-    if (index != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         IKeywordFormBase const** slot =
-            reinterpret_cast<IKeywordFormBase const**>(this_->data) + index;
+            reinterpret_cast<IKeywordFormBase const**>(this_->data) + iindex;
         if (slot != nullptr)
             *slot = aP0;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESRace
 
@@ -14824,31 +14824,31 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, OutFunctor& out) {
     bool removed = false;
     if (entries) {
-        ScatterEntry* cur = &entries[hash & (uiSize - 1)];
-        if (cur->pNext) {
+        ScatterEntry* pentry = &entries[hash & (uiSize - 1)];
+        if (pentry->pNext) {
             uint32_t k = key;
             ScatterEntry* prev = 0;
             do {
-                if (cur->Key == k) {
+                if (pentry->Key == k) {
                     removed = true;
-                    *out.pValueStore = cur->Value;
-                    ScatterEntry* next = cur->pNext;
-                    if (next == pTerminator) {
+                    *out.pValueStore = pentry->Value;
+                    ScatterEntry* pfree = pentry->pNext;
+                    if (pfree == pTerminator) {
                         if (prev) {
                             prev->pNext = pTerminator;
                         }
-                        cur->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        cur->pNext = 0;
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(ScatterEntry), pfree, sizeof(ScatterEntry));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != pTerminator);
+            } while (!removed && pentry != pTerminator);
         }
     }
     return removed;
@@ -15419,17 +15419,17 @@ __forceinline BSContainer::ForEachResult FindNamedBone::operator()(int child) co
 
 // src: PC_PDB_2019 0x140355610
 template<> BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, const FindNamedBone& arFunctor) const {
-    const FlattenedBone& parent = pBoneA[aBoneIndex];
-    int count = parent.uiChildCount;
+    const FlattenedBone& rbone = pBoneA[aBoneIndex];
+    int childCount = rbone.uiChildCount;
     BSContainer::ForEachResult result = BSContainer::Continue;
-    if (count) {
-        short child = parent.iFirstChild;
-        for (int i = 0; i < count; ++i) {
-            const FlattenedBone& bone = pBoneA[child];
-            result = arFunctor(child);
+    if (childCount) {
+        short childIndex = rbone.iFirstChild;
+        for (int i = 0; i < childCount; ++i) {
+            const FlattenedBone& rchild = pBoneA[childIndex];
+            result = arFunctor(childIndex);
             if (result == BSContainer::Stop)
                 break;
-            child = bone.iNextSibling;
+            childIndex = rchild.iNextSibling;
         }
     }
     return result;
@@ -15624,8 +15624,8 @@ int TESObjectWEAP_lambda_17f8f1b3_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && TESObjectWEAP_lambda_17f8f1b3_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && TESObjectWEAP_lambda_17f8f1b3_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -15679,8 +15679,8 @@ int TESObjectWEAP_lambda_8cecbd2a_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && TESObjectWEAP_lambda_8cecbd2a_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && TESObjectWEAP_lambda_8cecbd2a_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -16016,10 +16016,10 @@ int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(TESLeveledList* t
 
 int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(TESLeveledList* tree, int** arFunc)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < tree->ucBaseListCount; i++)
     {
-        if (result != 1)
+        if (eresult != 1)
         {
             break;
         }
@@ -16029,15 +16029,15 @@ int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(TESLeveledList* t
             TESLeveledList* plist = TESLeveledList_GetFormAsLeveledList(item);
             if (plist)
             {
-                result = TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(plist, arFunc);
+                eresult = TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(plist, arFunc);
             }
             else
             {
-                result = (tree->pLeveledListA[i].pForm->iFormID != **arFunc) ? 1 : 0;
+                eresult = (tree->pLeveledListA[i].pForm->iFormID != **arFunc) ? 1 : 0;
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf
 
@@ -16273,16 +16273,16 @@ BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod<WeaponModHasFor
     const WeaponModHasFormFunctor& arFunctor) {
     BGSMod::Property::Mod* pMods;
     unsigned int uicount = GetBuffer<BGSMod::Property::Mod>(1, pMods);
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eres = BSContainer::FER_CONTINUE;
     unsigned int i = 0;
-    while (eResult == BSContainer::FER_CONTINUE) {
+    while (eres == BSContainer::FER_CONTINUE) {
         if (i >= uicount) {
             break;
         }
-        eResult = arFunctor(pMods[i]);
+        eres = arFunctor(pMods[i]);
         ++i;
     }
-    return eResult;
+    return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_fb832080
 
@@ -16496,16 +16496,16 @@ bool SubgraphScrapTree::InsertEntry(
     Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
     const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
-  const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  const unsigned uiused = apNode->size;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->keys[hi].key == arKey) {
+  if (hi < uiused && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.countAdded = 0;
       return true;
@@ -16513,22 +16513,22 @@ bool SubgraphScrapTree::InsertEntry(
     arPreviousValue.countAdded = 0;
     return false;
   }
-  Node *child = apNode->children[hi];
+  Node *pnextNode = apNode->children[hi];
   EntryAccum accum;
   accum.right = 0;
-  if (child) {
-    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+  if (pnextNode) {
+    bool ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.entry.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < Capacity) {
-    apNode->BSTBTreePolicy_ShiftRight_SubgraphIdentifier(hi, size);
+  if (uiused < Capacity) {
+    apNode->BSTBTreePolicy_ShiftRight_SubgraphIdentifier(hi, uiused);
     new (apNode->keys + hi) Entry(accum.entry);
     apNode->children[hi + 1] = accum.right;
-    apNode->size = size + 1;
+    apNode->size = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -16839,16 +16839,16 @@ bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(BST
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -18440,15 +18440,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add
 
@@ -18469,13 +18469,13 @@ template <class T>
 uint32_t ScrapArray<T>::BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const T& aValue )
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor( this );
-    uint32_t idx = BSTArrayBase_AddUninitialized( &base, &functor, capacity, sizeof( T ) );
-    if ( idx != static_cast<uint32_t>( -1 ) )
+    uint32_t iindex = BSTArrayBase_AddUninitialized( &base, &functor, capacity, sizeof( T ) );
+    if ( iindex != static_cast<uint32_t>( -1 ) )
     {
         T* entries = static_cast<T*>( data );
-        new ( &entries[idx] ) T( aValue );
+        new ( &entries[iindex] ) T( aValue );
     }
-    return idx;
+    return iindex;
 }
 
 template struct ScrapArray<uint64_t>;

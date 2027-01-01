@@ -386,7 +386,7 @@ public:
 // src: PC_PDB_2019 0x1411960d0
 bool CombatBehaviorContextSearch::FindSearchLocation(CombatSearchLocation& arSearchLocation)
 {
-    bool bFound = false;
+    bool bresult = false;
     if (AITimer_fTimer - CheckInterruptTimer.fStartTime >= CheckInterruptTimer.fTargetTime) {
         CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
         CombatGroup* pGroup = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup;
@@ -395,13 +395,13 @@ bool CombatBehaviorContextSearch::FindSearchLocation(CombatSearchLocation& arSea
             fMinTime = CheckInterruptTimer.fStartTime - fCombatSearchCheckInterruptDelayTime_uValue_str;
         else
             fMinTime = fCurrentSearchStartTimeStamp.fTimeStamp;
-        bFound = pGroup->FindSearchLocation(spattacker.GetPointer(), uiCurrentSearchPriority, arSearchLocation,
+        bresult = pGroup->FindSearchLocation(spattacker.GetPointer(), uiCurrentSearchPriority, arSearchLocation,
             fMinTime, AITimer_fTimer - fCombatSearchCheckInterruptDelayTime_uValue_str);
         float fUpdateTime = fCombatSearchCheckInterruptUpdateTime_uValue_str;
         CheckInterruptTimer.fStartTime = AITimer_fTimer;
         CheckInterruptTimer.fTargetTime = fUpdateTime;
     }
-    return bFound;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextSearch_FindSearchLocation
 
@@ -2184,9 +2184,9 @@ void CombatPathingGoalPolicySearch::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer
     apSaveGameBuffer->SaveFormID(spActor, 0);
   }
   const BSTArray<NiPoint3, BSTArrayHeapAllocator> *pArray = &IgnoreLocationArray;
-  unsigned uiCount = pArray ? IgnoreLocationArray.size : 0;
-  apSaveGameBuffer->SaveVariableSizedValue(uiCount);
-  for (unsigned i = 0; i < uiCount; ++i)
+  unsigned saveGameArrayCount = pArray ? IgnoreLocationArray.size : 0;
+  apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+  for (unsigned i = 0; i < saveGameArrayCount; ++i)
     apSaveGameBuffer->SaveData(&pArray->entries()[i], sizeof(NiPoint3));
   apSaveGameBuffer->SaveData(&SearchLocation, sizeof(NiPoint3));
 }
@@ -4131,15 +4131,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyInvestigateLocation(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyInvestigateLocation()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyInvestigateLocation
 
@@ -4219,15 +4219,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicySearch(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicySearch()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 
 
@@ -4309,15 +4309,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicySearchWander(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicySearchWander()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 
 

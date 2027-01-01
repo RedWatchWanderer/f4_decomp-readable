@@ -37,13 +37,13 @@ void BSDFTiledLighting_AddLight(unsigned int uiType, const Vec3* aPosition, floa
 	uint32_t lane = BSDFTiledLighting_uiBuffer;
 	uint32_t& count = BSDFTiledLighting_uiNumLights[lane];
 	uint32_t index = count;
-	Record* r = &BSDFTiledLighting_pLightDataList[lane][index];
-	r->flags = uiType == 0;
-	r->a = *aPosition;
-	r->value = afRadius;
-	r->b = *aColor;
-	r->c = *aAttenuation;
-	r->flags |= (abIgnoreRoughness ? 2 : 0) | (abIgnoreRim ? 4 : 0) | (abAttenuationOnly ? 8 : 0) | (abSpecular ? 0x10 : 0);
+	Record* pdata = &BSDFTiledLighting_pLightDataList[lane][index];
+	pdata->flags = uiType == 0;
+	pdata->a = *aPosition;
+	pdata->value = afRadius;
+	pdata->b = *aColor;
+	pdata->c = *aAttenuation;
+	pdata->flags |= (abIgnoreRoughness ? 2 : 0) | (abIgnoreRim ? 4 : 0) | (abAttenuationOnly ? 8 : 0) | (abSpecular ? 0x10 : 0);
 	++count;
 }
 

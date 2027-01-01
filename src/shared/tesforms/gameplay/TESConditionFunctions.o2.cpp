@@ -127,7 +127,7 @@ static inline void Release(ObjectTypeInfo* p)
 
 bool ScriptIsOrExtends(BSTSmartPointer_BSScript_ObjectTypeInfo* apObjType, BSFixedString* asParentScript)
 {
-    bool found = false;
+    bool bretVal = false;
     ObjectTypeInfo* node = apObjType->pPtr;
     if (node)
         _InterlockedIncrement(&node->uiRefCount);
@@ -140,7 +140,7 @@ bool ScriptIsOrExtends(BSTSmartPointer_BSScript_ObjectTypeInfo* apObjType, BSFix
         }
         else
         {
-            found = node->sName == reinterpret_cast<uint64_t>(asParentScript->pData);
+            bretVal = node->sName == reinterpret_cast<uint64_t>(asParentScript->pData);
             ObjectTypeInfo* next = node->pParentTypeInfo;
             if (next != node)
             {
@@ -150,14 +150,14 @@ bool ScriptIsOrExtends(BSTSmartPointer_BSScript_ObjectTypeInfo* apObjType, BSFix
                     _InterlockedIncrement(&next->uiRefCount);
                 Release(old);
             }
-            if (found)
+            if (bretVal)
             {
                 Release(node);
                 done = true;
             }
         }
     }
-    return found;
+    return bretVal;
 }
 }   // namespace ns_ScriptIsOrExtends
 
@@ -243,7 +243,7 @@ namespace {
 // src: PC_PDB_2019 0x1404db040
 bool CompareRefFilteredEditorLocations(TESObjectREFR* apRef, TESObjectREFR* apCompRef, BGSKeyword* apFilter)
 {
-    bool result = false;
+    bool bretval = false;
     if (apRef && apCompRef) {
         LocalTESObjectREFR* ref = (LocalTESObjectREFR*)apRef;
         BGSLocation* refLocation = ref->vtable->GetEditorLocation(apRef);
@@ -254,12 +254,12 @@ bool CompareRefFilteredEditorLocations(TESObjectREFR* apRef, TESObjectREFR* apCo
                 BGSLocation* compLocation = compRef->vtable->GetEditorLocation(apCompRef);
                 if (compLocation) {
                     BGSLocation* compFound = BGSLocation_FindLocationWithKeyword(compLocation, apFilter);
-                    result = refFound == compFound;
+                    bretval = refFound == compFound;
                 }
             }
         }
     }
-    return result;
+    return bretval;
 }
 
 }
@@ -734,9 +734,9 @@ struct SearchArray
 
 int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
-    uint32_t count = object->count;
+    uint32_t isize = object->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; startIndex < isize; ++startIndex)
     {
         if (result != -1)
             break;
@@ -1260,12 +1260,12 @@ int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t
     if (lock)
         BSSpinLock_Lock(lock, 0);
 
-    EntryArray* entries = AIProcess_GetEquippedItemArray(owner);
+    EntryArray* parray = AIProcess_GetEquippedItemArray(owner);
     int32_t result;
-    if (entries)
+    if (parray)
     {
         const EntryCondition condition = { aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(entries, condition);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(parray, condition);
     }
 
     else
@@ -1414,8 +1414,8 @@ void BGSListForm::ForEachInList(CheckIfItemIsEquippedFunctor* arFunc)
     TESForm** it = begin();
     TESForm** last = end();
     for (; it != last; ++it) {
-        TESForm* e = *it;
-        if (e->IsBoundObject() && TESObjectREFR_WearingObject(arFunc->rRef, e, 0)) {
+        TESForm* pform = *it;
+        if (pform->IsBoundObject() && TESObjectREFR_WearingObject(arFunc->rRef, pform, 0)) {
             arFunc->fReturn = 1.0f;
             break;
         }
@@ -2173,17 +2173,17 @@ struct SmartPointer {
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_TESConditionFunctions(const SmartPointer& other)
 {
     RefCounted* newObject = other.pPtr;
-    RefCounted* oldObject = pPtr;
-    if (newObject != oldObject)
+    RefCounted* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2307,23 +2307,23 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
     char v2;
     uint32_t v3;
     int64_t *v4;
-    uint64_t v5;
+    uint64_t hcurAlias;
     char *v6;
     uint8_t *home_8;
 
     if (*(int64_t *)(arRefAlias + 0x10) == *(int64_t *)(a1 + 8)) {
         v4 = (int64_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)(a1 + 0x20) + 0x198))(*(int64_t **)(a1 + 0x20));
-        v5 = (*(uint64_t (**)(int64_t *, uint64_t, int64_t))(*v4 + 0x38))(v4,0xa1,arRefAlias);
+        hcurAlias = (*(uint64_t (**)(int64_t *, uint64_t, int64_t))(*v4 + 0x38))(v4,0xa1,arRefAlias);
         v3 = ((BSFixedString *)((uint8_t *)(a1 + 0x18)))->QLength();
         if (v3 != 0) {
-            v1 = FindAndConvertPapyrusVariableValue(v5,a1 + 0x10,a1 + 0x18,*(uint64_t *)(a1 + 0x20), a1 + 0x28);
+            v1 = FindAndConvertPapyrusVariableValue(hcurAlias,a1 + 0x10,a1 + 0x18,*(uint64_t *)(a1 + 0x20), a1 + 0x28);
             *(uint8_t *)(a1 + 0x2c) = v1;
         }
         else {
             v4 = *(int64_t **)(a1 + 0x20);
             home_8 = (uint8_t *)0x0;
             v6 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(a1 + 0x10) + 0x10)))->QString()));
-            v2 = (*(char (**)(int64_t *, uint64_t, char *, bool, uint8_t * *, uint8_t))(*v4 + 0xf8))(v4,v5,v6,true,&home_8,0);
+            v2 = (*(char (**)(int64_t *, uint64_t, char *, bool, uint8_t * *, uint8_t))(*v4 + 0xf8))(v4,hcurAlias,v6,true,&home_8,0);
             self = home_8;
             *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == (uint8_t *)0x0) ? 0 : v1);
             if ((home_8 != (uint8_t *)0x0) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {

@@ -152,10 +152,10 @@ namespace BGSWaterCollisionManager
             return;
         }
 
-        float splashForce = absZVel * fSplashSoundVelocityMult_uValue_str + mass;
+        float fsize = absZVel * fSplashSoundVelocityMult_uValue_str + mass;
         if (zVel > 0.0f)
         {
-            splashForce *= fSplashSoundOutMult_uValue_str;
+            fsize *= fSplashSoundOutMult_uValue_str;
         }
 
         const hkVector4f& pos = apPhysicsWorld->getBodyPosition(aBodyId);
@@ -171,7 +171,7 @@ namespace BGSWaterCollisionManager
         }
 
         location.z = afWaterHeight;
-        TaskQueueInterface_pInstance->QueueWaterSplashEffects(splashForce, location);
+        TaskQueueInterface_pInstance->QueueWaterSplashEffects(fsize, location);
         TaskQueueInterface_pInstance->QueueAddRipple(0.01f, location);
         fSplashTimer = fSplashSoundTimer_uValue_str;
     }

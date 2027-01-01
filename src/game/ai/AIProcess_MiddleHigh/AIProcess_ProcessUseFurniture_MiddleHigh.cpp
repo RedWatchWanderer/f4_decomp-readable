@@ -109,8 +109,8 @@ bool AIProcess_ProcessUseFurniture_MiddleHigh(AIProcess* this_, Actor* apActor, 
     if (pFurniture != nullptr)
     {
         // furniture the actor may sleep on wants SIT_SLEEP_IS_SLEEPING, anything else SIT_SLEEP_IS_SITTING
-        bool bCanSleepOn = TESFurniture_CanSitOn(reinterpret_cast<TESFurniture*>(pFurniture->data.pObjectReference));
-        SIT_SLEEP_STATE eWantedState = bCanSleepOn ? SIT_SLEEP_IS_SITTING : SIT_SLEEP_IS_SLEEPING;
+        bool bsit = TESFurniture_CanSitOn(reinterpret_cast<TESFurniture*>(pFurniture->data.pObjectReference));
+        SIT_SLEEP_STATE eWantedState = bsit ? SIT_SLEEP_IS_SITTING : SIT_SLEEP_IS_SLEEPING;
         if (esitSleepState != eWantedState)
         {
             if (this_->hTarget.iBits == 0)

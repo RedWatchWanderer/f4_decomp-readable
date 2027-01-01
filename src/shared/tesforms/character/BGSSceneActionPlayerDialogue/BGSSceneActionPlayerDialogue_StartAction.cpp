@@ -719,13 +719,13 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
     if (ePlayerInput == SAPR_NONE)
         iFlags &= 0xfdffffff;
 
-    TESQuest* pQuest = apParentScene->pParentQuest;
+    TESQuest* pquest = apParentScene->pParentQuest;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(
-        pQuest->GetAliasedRef(iActorID));
+        pquest->GetAliasedRef(iActorID));
 
     if (spref)
     {
-        Actor* pActor = spref->cFormType == 'A' ? static_cast<Actor*>(spref.getPtr()) : 0;
+        Actor* pactor = spref->cFormType == 'A' ? static_cast<Actor*>(spref.getPtr()) : 0;
 
         if (spref->IsDead(true) || ((unsigned char)(spref->iFormFlags >> 11) & 1) || ((unsigned char)(spref->iFormFlags >> 5) & 1))
         {
@@ -733,15 +733,15 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
             return;
         }
 
-        if (pActor)
+        if (pactor)
         {
-            if (pActor->GetCommandingActor() != BSUntypedPointerHandle_21_5_hNull)
+            if (pactor->GetCommandingActor() != BSUntypedPointerHandle_21_5_hNull)
             {
                 EndAction(apParentScene);
                 return;
             }
 
-            AIProcess* pProcess = pActor->pCurrentProcess;
+            AIProcess* pProcess = pactor->pCurrentProcess;
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spfurniture(
                 pProcess->GetCurrentFurniture());
 
@@ -749,24 +749,24 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
             {
                 TESFurniture* pFurniture = static_cast<TESFurniture*>(spfurniture->data.pObjectReference);
                 if (pFurniture->QMustExitToTalk() &&
-                    (pActor->IsInSittingSleepingState(false) || pActor->IsTryingToEnterFurniture()) &&
-                    !pActor->IsTryingToEnterFurniture())
+                    (pactor->IsInSittingSleepingState(false) || pactor->IsTryingToEnterFurniture()) &&
+                    !pactor->IsTryingToEnterFurniture())
                 {
-                    pActor->InitiateGetUpPackage();
+                    pactor->InitiateGetUpPackage();
                 }
             }
 
             pPlayer_2->bSceneActionActive = true;
 
-            if (pActor->IsDead(true) || ((unsigned char)(pActor->iFormFlags >> 11) & 1) || ((unsigned char)(pActor->iFormFlags >> 5) & 1) ||
-                !pActor->pCurrentProcess)
+            if (pactor->IsDead(true) || ((unsigned char)(pactor->iFormFlags >> 11) & 1) || ((unsigned char)(pactor->iFormFlags >> 5) & 1) ||
+                !pactor->pCurrentProcess)
             {
                 EndAction(apParentScene);
             }
-            else if (pActor == TESObjectREFR_pPlayerRefr)
+            else if (pactor == TESObjectREFR_pPlayerRefr)
             {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sphead(
-                    pQuest->GetAliasedRef(iDialogueTarget));
+                    pquest->GetAliasedRef(iDialogueTarget));
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spitem(
                     pPlayer_2->GetDialogueItemTarget());
 
@@ -781,7 +781,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
 
                 if (sphead)
                 {
-                    pProcess->SetScriptHeadTrackTarget(pActor, sphead);
+                    pProcess->SetScriptHeadTrackTarget(pactor, sphead);
 
                     Actor* pDialogueActor = sphead->cFormType == 'A' ? static_cast<Actor*>(sphead.getPtr()) : 0;
 
@@ -810,20 +810,20 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
             {
                 pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
                 pPlayer_2->pCurrentProcess->SetScriptHeadTrackTarget(pPlayer_2, spref);
-                pProcess->SetScriptHeadTrackTarget(pActor, pPlayer_2);
-                pActor->SetSceneRotationHeadTrack(QFaceHeadTrackTarget(apParentScene));
+                pProcess->SetScriptHeadTrackTarget(pactor, pPlayer_2);
+                pactor->SetSceneRotationHeadTrack(QFaceHeadTrackTarget(apParentScene));
             }
 
             if (((unsigned char)(iFlags >> 17) & 1) != 0)
             {
-                pProcess->SetScriptHeadTrackTarget(pActor, pPlayer_2);
+                pProcess->SetScriptHeadTrackTarget(pactor, pPlayer_2);
 
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sphead(
-                    pQuest->GetAliasedRef(iDialogueTarget));
+                    pquest->GetAliasedRef(iDialogueTarget));
                 if (sphead)
-                    pActor->SetDialogueItemTarget(sphead->GetHandle());
+                    pactor->SetDialogueItemTarget(sphead->GetHandle());
                 else
-                    pActor->SetDialogueItemTarget(hPlayer_2);
+                    pactor->SetDialogueItemTarget(hPlayer_2);
 
                 if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
                 {
@@ -831,7 +831,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                                                     ? apParentScene->pTemplateScene->QPlayerDialogueScene()
                                                     : ((unsigned char)(apParentScene->uiFlags >> 5) & 1) != 0;
                     if (bPlayerDialogueScene)
-                        pActor->SetDialoguewithPlayer(true, false, 0);
+                        pactor->SetDialoguewithPlayer(true, false, 0);
                 }
 
                 if (!QFaceHeadTrackTarget(apParentScene))
@@ -843,15 +843,15 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                 {
                     iHeadTargetValue = BSRandom::Int(0, iHeadTrackTargetA.QSize());
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sphead(
-                        pQuest->GetAliasedRef(iHeadTrackTargetA[iHeadTargetValue]));
+                        pquest->GetAliasedRef(iHeadTrackTargetA[iHeadTargetValue]));
 
                     if (sphead)
                     {
-                        pProcess->SetScriptHeadTrackTarget(pActor, sphead);
+                        pProcess->SetScriptHeadTrackTarget(pactor, sphead);
                         Actor* pHeadActor = sphead->cFormType == 'A' ? static_cast<Actor*>(sphead.getPtr()) : 0;
                         if (pHeadActor)
                         {
-                            pActor->SetDialogueItemTarget(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(pHeadActor));
+                            pactor->SetDialogueItemTarget(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(pHeadActor));
                         }
                         fHeadTrackChangeTimer =
                             CombatFormulas::GetRandomBetween(fAISwitchHeadtrackTargetTimerMin.Float(), fAISwitchHeadtrackTargetTimerMax.Float());
@@ -860,14 +860,14 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                     }
                     else
                     {
-                        pProcess->ClearScriptHeadTrackTarget(pActor);
+                        pProcess->ClearScriptHeadTrackTarget(pactor);
                         if (!QFaceHeadTrackTarget(apParentScene))
                             apParentScene->bShouldNotRotateToTrack = false;
                     }
                 }
                 else
                 {
-                    pProcess->ClearScriptHeadTrackTarget(pActor);
+                    pProcess->ClearScriptHeadTrackTarget(pactor);
                     if (!QFaceHeadTrackTarget(apParentScene))
                         apParentScene->bShouldNotRotateToTrack = false;
                 }
@@ -878,15 +878,15 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
         {
             if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
             {
-                if (pActor)
-                    pActor->SetDialoguewithPlayer(true, false, 0);
+                if (pactor)
+                    pactor->SetDialoguewithPlayer(true, false, 0);
                 else
                     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->Initialize(spref, true, 0, false);
             }
             else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue() != spref)
             {
-                if (pActor)
-                    pActor->pCurrentProcess->SetTalkingtoPC(true);
+                if (pactor)
+                    pactor->pCurrentProcess->SetTalkingtoPC(true);
                 if (pPlayer_2->Is3rdPersonVisible())
                     pPlayer_2->StartDialogueRotation(spref, false);
             }

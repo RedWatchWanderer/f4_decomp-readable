@@ -51,15 +51,15 @@ bool CombatState::IsLocationUnreachable(const BGSWorldLocation& arWorldLocation,
     else
         afRadius *= afRadius;
 
-    for (uint32_t index = 0; index < History().count; ++index)
+    for (uint32_t i = 0; i < History().count; ++i)
     {
-        TimedPoint& point = History().points[index];
-        if (AITimer_fTimer - point.time > 10.0f)
+        TimedPoint& unreachableLocation = History().points[i];
+        if (AITimer_fTimer - unreachableLocation.time > 10.0f)
         {
-            History().RemoveUnordered(index);
-            --index;
+            History().RemoveUnordered(i);
+            --i;
         }
-        else if (!(BGSWorldLocation_GetDistanceSquared(&point.position, &arWorldLocation) >= afRadius))
+        else if (!(BGSWorldLocation_GetDistanceSquared(&unreachableLocation.position, &arWorldLocation) >= afRadius))
             return true;
     }
     return false;

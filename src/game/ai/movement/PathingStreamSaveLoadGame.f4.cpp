@@ -64,10 +64,10 @@ public:
     template <class P0, class P1> unsigned int Add(P0 aP0, P1 aP1)
     {
         BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        unsigned int uiIndex = AddUninitialized(kFunctor, capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-            ConstructItem(uiIndex, aP0, aP1);
-        return uiIndex;
+        unsigned int iindex = AddUninitialized(kFunctor, capacity, sizeof(T));
+        if (iindex != 0xFFFFFFFF)
+            ConstructItem(iindex, aP0, aP1);
+        return iindex;
     }
 };
 
@@ -207,9 +207,9 @@ template<> template<>
 // src: PC_PDB_2019 0x140f40730
 void BSTArray<IdleEntry, BSScrapArrayAllocator>::ConstructItems<IMovementPlayIdleResult*, IdleResultPtr>(
     unsigned aiStartIndex, unsigned aiCount, IMovementPlayIdleResult* aP0, IdleResultPtr aP1) {
-    IdleEntry* next = static_cast<IdleEntry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) IdleEntry(aP0, aP1);
+    IdleEntry* ploc = static_cast<IdleEntry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) IdleEntry(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementPlayIdleResult
 

@@ -432,12 +432,12 @@ void CombatApproachTargetPathController::Update(CombatPath* apPath)
             bool bSprinting = false;
             if (bSprint && eSpeed == CombatPath::SPEED_SPRINT && bCombatPathSprinting_uValue_str)
             {
-                float fRange = CombatUtilities_CalculatePrimaryAttackRange(spactor.spObject, sptarget.spObject);
-                fRange += CombatUtilities::IsActorMovingAway(sptarget.spObject, spactor.spObject) ? fCombatApproachTargetSprintStopMovingRange_uValue_str : fCombatApproachTargetSprintStopRange_uValue_str;
-                fRange -= spactor.spObject->QMovementControllerNPC().pPtr->GetSprinting() ? fCombatApproachTargetSprintBufferDistance_uValue_str : 0.0f;
-                if (!(fRange > 0.0f))
-                    fRange = 0.0f;
-                bSprinting = fPathingDistSq > fRange * fRange;
+                float fattackRange = CombatUtilities_CalculatePrimaryAttackRange(spactor.spObject, sptarget.spObject);
+                fattackRange += CombatUtilities::IsActorMovingAway(sptarget.spObject, spactor.spObject) ? fCombatApproachTargetSprintStopMovingRange_uValue_str : fCombatApproachTargetSprintStopRange_uValue_str;
+                fattackRange -= spactor.spObject->QMovementControllerNPC().pPtr->GetSprinting() ? fCombatApproachTargetSprintBufferDistance_uValue_str : 0.0f;
+                if (!(fattackRange > 0.0f))
+                    fattackRange = 0.0f;
+                bSprinting = fPathingDistSq > fattackRange * fattackRange;
             }
             spactor.spObject->QMovementControllerNPC().pPtr->SetSprinting(bSprinting);
 

@@ -200,7 +200,7 @@ bool ActorEquipManager::EquipObject(Actor *apActor, const BGSObjectInstance &arO
     unsigned int auiNumber, const BGSEquipSlot *apSlot, bool abQueueEquip, bool abForceEquip, bool abPlaySounds,
     bool abApplyNow, bool abLocked)
 {
-    bool bEquipped = true;
+    bool bresult = true;
     if (apActor != nullptr && arObject.pObject != nullptr)
     {
         if (apActor == TESObjectREFR_pPlayerRefr && (arObject.pObject == SuperStimpakObject_pForm || arObject.pObject == StimpakObject_pForm))
@@ -232,9 +232,9 @@ bool ActorEquipManager::EquipObject(Actor *apActor, const BGSObjectInstance &arO
         if (abForceEquip || !UseObject(apActor, object, params))
         {
             EquipLock.Lock();
-            bEquipped = Equip(apActor, object, params);
+            bresult = Equip(apActor, object, params);
             EquipLock.Unlock();
-            if (bEquipped && abLocked)
+            if (bresult && abLocked)
             {
                 BGSInventoryList *pInventoryList = apActor->pInventoryList;
                 if (pInventoryList != nullptr)
@@ -247,7 +247,7 @@ bool ActorEquipManager::EquipObject(Actor *apActor, const BGSObjectInstance &arO
         }
         else
         {
-            bEquipped = false;
+            bresult = false;
         }
         ActorEquipManagerEvent::Event event;
         event.ChangeType = ActorEquipManagerEvent::Equip;
@@ -256,5 +256,5 @@ bool ActorEquipManager::EquipObject(Actor *apActor, const BGSObjectInstance &arO
         event.pActorAffected = apActor;
         BSTEventSource_ActorEquipManagerEvent_Event_Notify(&eventSource, event);
     }
-    return bEquipped;
+    return bresult;
 }

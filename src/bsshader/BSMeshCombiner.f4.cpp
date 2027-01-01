@@ -84,38 +84,38 @@ static inline unsigned Milliseconds() {
 }
 // src: PC_PDB_2019 0x14283b6a0
 NiNode *BSMeshCombiner::DoCombine(const char *apDebugRefname) {
-    unsigned __int64 u0 = Milliseconds();
-    unsigned inputCount = 0, outputCount = 0;
+    unsigned __int64 ulstart = Milliseconds();
+    unsigned uiinputs = 0, outputCount = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NiNode *root = new (MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 16, true)) NiNode(0);
+    NiNode *presult = new (MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 16, true)) NiNode(0);
     if (entries.size) {
         for (const DescEntry &entry : entries) {
             BSTriShape *shape = BSMeshCombinerUtility_QComputeShaderEnabledS() ? CombineSameFormatGPU(entry) : CombineSameFormat(entry);
             if (shape) {
                 if (shape->ucType == 5)
-                    root->m_uFlags |= 0x1000;
-                root->dispatch->AttachChild(root, shape, true);
+                    presult->m_uFlags |= 0x1000;
+                presult->dispatch->AttachChild(presult, shape, true);
                 for (const auto &group : entry.shapes)
-                    inputCount += group.size;
+                    uiinputs += group.size;
                 ++outputCount;
             }
         }
         for (BSTriShape *marker : markers)
-            root->dispatch->AttachChild(root, marker, true);
-        NiUpdateData update;
-        NiAVObject_Update(root, update);
+            presult->dispatch->AttachChild(presult, marker, true);
+        NiUpdateData u0;
+        NiAVObject_Update(presult, u0);
         ++uiCallsRunningTotal;
-        uiInputsRunningTotal += inputCount;
+        uiInputsRunningTotal += uiinputs;
         uiOutputsRunningTotal += outputCount;
-        BSCoreMessage_DebugString("BSMeshCombiner: %s - %u inputs => %u outputs, %u editor markers.  Total this session: %u inputs, %u outputs, %u calls.", apDebugRefname ? apDebugRefname : "unnamed object", inputCount, outputCount, markers.size, uiInputsRunningTotal, uiOutputsRunningTotal, uiCallsRunningTotal);
+        BSCoreMessage_DebugString("BSMeshCombiner: %s - %u inputs => %u outputs, %u editor markers.  Total this session: %u inputs, %u outputs, %u calls.", apDebugRefname ? apDebugRefname : "unnamed object", uiinputs, outputCount, markers.size, uiInputsRunningTotal, uiOutputsRunningTotal, uiCallsRunningTotal);
     } else {
         BSCoreMessage_Warning_WARNING_TYPES(WARN_MODELS, "Ref %s static collection aggregation result in empty geometry.", apDebugRefname);
     }
-    unsigned __int64 elapsed = static_cast<unsigned __int64>(Milliseconds()) - u0;
+    unsigned __int64 elapsed = static_cast<unsigned __int64>(Milliseconds()) - ulstart;
     ulTotalTime += elapsed;
     BSCoreMessage_DebugString("BSMeshCombiner: Ref %s took %u ms to combine. Total time this session: %u.", apDebugRefname, static_cast<unsigned>(elapsed), static_cast<unsigned>(ulTotalTime));
-    return root;
+    return presult;
 }
 }   // namespace ns_BSMeshCombiner_DoCombine
 
@@ -596,16 +596,16 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
 
     uint32_t stride = (uint32_t)(newDesc << 2) & 0x3c;
     uint32_t sourceStride = (uint32_t)(desc << 2) & 0x3c;
-    BSShaderProperty* property = (BSShaderProperty*)firstShape->spProperties[1];
+    BSShaderProperty* psp = (BSShaderProperty*)firstShape->spProperties[1];
     bool useAlpha;
-    if ((property->ulFlags & 0x10) > 0 && !bGenerateExtra && property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
+    if ((psp->ulFlags & 0x10) > 0 && !bGenerateExtra && psp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
         useAlpha = true;
         if (!(newDesc & 0x802000000000000ull)) {
             uint64_t withColor = (newDesc & ~0xF000000ull) | ((uint64_t)stride << 22);
             stride += 4;
             newDesc = (withColor & ~0xFull) | ((uint64_t)stride >> 0x2) | 0x2000000000000ull;
         }
-        property->SetFlag(0x25, true);
+        psp->SetFlag(0x25, true);
     } else {
         useAlpha = false;
     }
@@ -617,7 +617,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
             indexTotal += list[i].triangleCount * 3;
     }
 
-    bool oldState = BSGraphics::EnableBypassHeap(true);
+    bool bprevHeapFlag = BSGraphics::EnableBypassHeap(true);
     BSGraphics::StructuredBuffer* pshapeId = fullPrecision ? 0 : BSGraphics_gRenderer.CreateStructuredBuffer(4, vertexTotal, true, false, 0, false, false);
     BSGraphics::IndexBuffer* indexBuffer = BSGraphics_gRenderer.CreateIndexBuffer(((indexTotal + 1) & ~1u) + 2, 0);
     BSGraphics_gRenderer.CreateBufferUAV(indexBuffer);
@@ -627,10 +627,10 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     BSGraphics::WaitBufferUntilReady((BSGraphics::Buffer*)vertexBuffer, false);
     BSGraphics::WaitBufferUntilReady((BSGraphics::Buffer*)indexBuffer, false);
     BSGraphics::WaitStructuredBufferUntilReady(pshapeId, false);
-    BSGraphics::EnableBypassHeap(oldState);
+    BSGraphics::EnableBypassHeap(bprevHeapFlag);
 
     uint32_t itemCount = Entry.shapes[0].size + Entry.shapes[1].size + Entry.shapes[2].size;
-    BSMergeInstancedTriShape_ShapeData* items = new BSMergeInstancedTriShape_ShapeData[itemCount];
+    BSMergeInstancedTriShape_ShapeData* psshapeDatas = new BSMergeInstancedTriShape_ShapeData[itemCount];
 
     NiBound bnd;
     bnd.m_kCenter = NiPoint3::ZERO;
@@ -657,34 +657,34 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
                     BSTriShape* pshape = list[i].shape;
                     BSShaderMaterial* material = ((BSShaderProperty*)pshape->spProperties[1])->pMaterial;
                     if (useAlpha && material->GetType() == 2)
-                        items[item].LookUpScale = material->fAlpha;
+                        psshapeDatas[item].LookUpScale = material->fAlpha;
                     else
-                        items[item].LookUpScale = 1.0f;
+                        psshapeDatas[item].LookUpScale = 1.0f;
                     BSGraphics::TriShape* data = pshape->pRendererData;
                     uint16_t uicurrentIndexOffset = 0;
                     bool inserted = mesh_offsets.SetAt(pshape, usindexOffset, uicurrentIndexOffset);
                     if (inserted) {
-                        items[item].Transform = pshape->m_kWorld;
+                        psshapeDatas[item].Transform = pshape->m_kWorld;
                         NiPoint3 newCenter;
                         NiBound& rb = pshape->kModelBound;
-                        NiPoint3_TransformPoint(&rb.m_kCenter, &items[item].Transform, &newCenter);
+                        NiPoint3_TransformPoint(&rb.m_kCenter, &psshapeDatas[item].Transform, &newCenter);
                         NiBound transformedBound;
                         transformedBound.m_kCenter = newCenter;
                         transformedBound.m_fRadius = rb.m_fRadius;
                         bnd.Merge(&transformedBound);
-                        uint32_t count = pshape->VertexCount;
+                        uint32_t uiverts = pshape->VertexCount;
                         BSGraphics::VertexBuffer* srcVB = data->pVB;
                         BSMeshCombinerUtility::VBCopyConstantBuffer constantBuffer;
                         constantBuffer.DstDescOffset = destOffset;
                         constantBuffer.DstDescSize = (int32_t)stride;
                         constantBuffer.SrcDescSize = (uint32_t)sourceStride;
-                        constantBuffer.VertCount = count;
+                        constantBuffer.VertCount = uiverts;
                         constantBuffer.VertexOffset = usindexOffset;
                         constantBuffer.ShapeId = item;
                         BSMeshCombinerUtility::CopyVertexBuffer(srcVB, vertexBuffer, constantBuffer, pshapeId);
                         uicurrentIndexOffset = usindexOffset;
-                        usindexOffset += count;
-                        destOffset += count * (uint32_t)stride;
+                        usindexOffset += uiverts;
+                        destOffset += uiverts * (uint32_t)stride;
                     }
                     uint32_t indexCount = list[i].triangleCount * 3;
                     BSGraphics_gRenderer.CreateBufferSR(data->pIB);
@@ -708,7 +708,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     }
     }
     BSMeshCombinerUtility::VertexBufferCSData vbData;
-    vbData.pShapeDatas = items;
+    vbData.pShapeDatas = psshapeDatas;
     vbData.pShapeIds = pshapeId;
     vbData.pVertexBuffer = vertexBuffer;
     vbData.pBoundingElement = &bnd;
@@ -737,16 +737,16 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     }
     pshape->kModelBound.m_fRadius = bnd.m_fRadius;
     pshape->m_kLocal_m_Translate = bnd.m_kCenter;
-    delete[] items;
+    delete[] psshapeDatas;
 
     if (useAlpha) {
-        BSShaderMaterial* material = property->pMaterial->unknownVirtual008();
-        material->CopyMembers(property->pMaterial);
+        BSShaderMaterial* material = psp->pMaterial->unknownVirtual008();
+        material->CopyMembers(psp->pMaterial);
         material->fAlpha = 1.0f;
-        property->SetMaterial(material, false);
+        psp->SetMaterial(material, false);
         material->unknown000(1);
     }
-    NiObject* clone = NiObject_Clone(property);
+    NiObject* clone = NiObject_Clone(psp);
     if (clone)
         clone->AttachProperty(pshape);
     BSShaderProperty* old = (BSShaderProperty*)pshape->spProperties[1];
@@ -814,9 +814,9 @@ template<>
 // src: PC_PDB_2019 0x142840d60
 void BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    BSMeshCombiner::DescEntry* next = static_cast<BSMeshCombiner::DescEntry*>(allocator.data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSMeshCombiner::DescEntry;
+    BSMeshCombiner::DescEntry* ploc = static_cast<BSMeshCombiner::DescEntry*>(allocator.data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSMeshCombiner::DescEntry;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSMeshCombiner
 

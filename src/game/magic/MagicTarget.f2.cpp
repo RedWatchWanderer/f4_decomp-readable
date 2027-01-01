@@ -128,32 +128,32 @@ bool MagicTarget::CheckAddiction(AlchemyItem *apSpell) throw() {
   float faddictionChance;
   if (!apSpell || !apSpell->GetAddiction(faddictionChance) || !faddictionChance)
     return false;
-  Actor *actor = MagicTargetIsActor() ? static_cast<Actor *>(this) : 0;
-  if (!actor)
+  Actor *pactor = MagicTargetIsActor() ? static_cast<Actor *>(this) : 0;
+  if (!pactor)
     return false;
   EffectItem *pusageMonitor = apSpell->GetUsageMonitorEffect();
   if (pusageMonitor) {
-    float magnitude = GetUsageMonitorEffectMagnitude(apSpell);
-    if (magnitude <= fAddictionUsageMonitorThreshold_uValue_str)
+    float fusageMonitor = GetUsageMonitorEffectMagnitude(apSpell);
+    if (fusageMonitor <= fAddictionUsageMonitorThreshold_uValue_str)
       return false;
-    faddictionChance = (magnitude - fAddictionUsageMonitorThreshold_uValue_str) * 0.01f;
+    faddictionChance = (fusageMonitor - fAddictionUsageMonitorThreshold_uValue_str) * 0.01f;
   }
   BGSObjectInstance spellInstance(apSpell, 0);
-  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModAddictionChance, actor,
+  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModAddictionChance, pactor,
                                   &spellInstance, &faddictionChance);
   int idieRoll = BSRandom::UnsignedInt(~0u) % 100;
   if (faddictionChance * 100.0f <= idieRoll) {
     EvaluateSpellConditions();
     return false;
   }
-  bool notify = actor == TESObjectREFR_pPlayerRefr && !actor->IsAddicted(apSpell);
+  bool notify = pactor == TESObjectREFR_pPlayerRefr && !pactor->IsAddicted(apSpell);
   if (pusageMonitor)
     Dispel(pusageMonitor, apSpell, 0, false);
-  MagicCaster *pcaster = actor->GetCaster(3);
+  MagicCaster *pcaster = pactor->GetCaster(3);
   if (pcaster)
     pcaster->CastAddiction(apSpell->pAddictionItem, false);
   TaskQueueInterface *queue = TaskQueueInterface_pInstance;
-  queue->QueueSetDisplacementSpell(actor->GetActorHandle(), apSpell);
+  queue->QueueSetDisplacementSpell(pactor->GetActorHandle(), apSpell);
   if (notify) {
     PlayerAddicted::NotifyOfPlayerAddicted(apSpell);
     ImageSpaceModifierInstanceForm::Trigger(

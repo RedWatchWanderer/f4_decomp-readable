@@ -127,7 +127,7 @@ extern float fCombatPathingPreferredAreaExitCost_uValue_str, fCombatPathingPrefe
 float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &policy, const PathNodeLocation &arStartLocation, const PathNodeLocation &arEndLocation,
                     const PathTriangle &, float afDistance)
 {
-    float cost = afDistance;
+    float fcost = afDistance;
     const AvoidanceAreas *pavoidNodeArray = policy.areas();
     if (pavoidNodeArray)
     {
@@ -141,16 +141,16 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
             PathInterval fintersectionMults;
             CombatMathUtilities_CalculateIntersection_Line_Sphere(movementSegment, avoidNodeSphere, fintersectionMults.start, fintersectionMults.end);
             const PathPoint direction(movementSegment.Vector);
-            float weight = area.weight;
+            float favoidNodeCost = area.weight;
             bool blocked = false;
-            if (weight < real_7f7fffff && area.type == 2)
+            if (favoidNodeCost < real_7f7fffff && area.type == 2)
             {
                 if (policy.blocksSpecialAreas())
                     blocked = true;
                 else
-                    weight = 1.0f;
+                    favoidNodeCost = 1.0f;
             }
-            else if (weight == real_7f7fffff)
+            else if (favoidNodeCost == real_7f7fffff)
                 blocked = true;
             if (blocked)
             {
@@ -160,7 +160,7 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
                     if ((direction.x * offset.x + direction.y * offset.y) < 0.0f)
                     {
                         blocked = false;
-                        weight = 1.0f;
+                        favoidNodeCost = 1.0f;
                     }
                 }
                 else if (!policy.reverse && fintersectionMults.start <= 0.0f)
@@ -168,12 +168,12 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
                     if ((direction.x * offset.x + direction.y * offset.y) > 0.0f)
                     {
                         blocked = false;
-                        weight = 1.0f;
+                        favoidNodeCost = 1.0f;
                     }
                 }
                 if (blocked)
                 {
-                    cost = real_7f7fffff;
+                    fcost = real_7f7fffff;
                     break;
                 }
             }
@@ -183,19 +183,19 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
             const PathPoint last = movementSegment.at(fintersectionMults.end) - avoidNodeSphere.Center;
             float angle = first.dot(last) / (avoidNodeSphere.fRadius * avoidNodeSphere.fRadius);
             angle = angle > -1.0f ? (angle < 1.0f ? acosf(angle) : 0.0f) : 3.14159265358979323846f;
-            const float arc = avoidNodeSphere.fRadius * angle;
+            const float farcLength = avoidNodeSphere.fRadius * angle;
             const float fintersectionPercent =
                 (fintersectionMults.end < 1.0f ? fintersectionMults.end : 1.0f) - (fintersectionMults.start > 0.0f ? fintersectionMults.start : 0.0f);
-            const float detour = fintersectionPercent / (fintersectionMults.end - fintersectionMults.start) * arc - fintersectionPercent * afDistance;
-            cost += (detour > 0.0f ? detour : 0.0f) * weight;
+            const float detour = fintersectionPercent / (fintersectionMults.end - fintersectionMults.start) * farcLength - fintersectionPercent * afDistance;
+            fcost += (detour > 0.0f ? detour : 0.0f) * favoidNodeCost;
         }
     }
-    if (cost < real_7f7fffff)
+    if (fcost < real_7f7fffff)
     {
         if (arStartLocation.hasTraversalFlag() && !arEndLocation.hasTraversalFlag())
-            cost += fCombatPathingPreferredAreaExitCost_uValue_str;
+            fcost += fCombatPathingPreferredAreaExitCost_uValue_str;
         else if (arEndLocation.hasTraversalFlag())
-            cost *= fCombatPathingPreferredAreaCostMult_uValue_str;
+            fcost *= fCombatPathingPreferredAreaCostMult_uValue_str;
     }
-    return cost;
+    return fcost;
 }

@@ -386,10 +386,10 @@ bool AttachAshPileFunctor::GameScript_AttachAshPileFunctor_SaveImpl(ConditionLis
     BSPointerHandleSmartPointer sptargetActor = { 0 };
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&targetHandle, sptargetActor);
     BSPointerHandleSmartPointer held = sptargetActor;
-    uint32_t targetID = 0;
+    uint32_t formID = 0;
     if (held.m_pObject)
-        targetID = held.m_pObject->iFormID;
-    bool first = GameScript_WriteFormIDToSave(arStorage, targetID);
+        formID = held.m_pObject->iFormID;
+    bool first = GameScript_WriteFormIDToSave(arStorage, formID);
     uint32_t otherID = 0;
     if (pAshObject)
         otherID = pAshObject->iFormID;
@@ -539,13 +539,13 @@ bool __fastcall ResurrectFunctor::LoadImpl(void* aStorage, unsigned int, bool* a
 
     if (retVal && formID != 0)
     {
-        TESForm* form = TESForm_GetFormByNumericID(formID);
+        TESForm* pform = TESForm_GetFormByNumericID(formID);
         bool isActor;
-        if (form != nullptr && form->cFormType == ACHR_ID)
+        if (pform != nullptr && pform->cFormType == ACHR_ID)
         {
             isActor = true;
             BSPointerHandle handle;
-            this->hTargetActor.iBits = Actor_GetActorHandle(form, &handle)->iBits;
+            this->hTargetActor.iBits = Actor_GetActorHandle(pform, &handle)->iBits;
         }
         else
         {
@@ -1008,15 +1008,15 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Actor* apSelf)
 {
-    AIProcess* value1 = apSelf->pCurrentProcess;
-    if (value1 == 0) {
+    AIProcess* process = apSelf->pCurrentProcess;
+    if (process == 0) {
         return;
     }
-    const uint64_t callResult1 = AIProcess_GetArrested(value1);
+    const uint64_t callResult1 = AIProcess_GetArrested(process);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    AIProcess_SetArrested(value1, 0);
+    AIProcess_SetArrested(process, 0);
     Actor_EvaluatePackage(apSelf, 0, 0);
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_StopCombatandAlarmonActor(value5, apSelf, 1);
@@ -1175,19 +1175,19 @@ void mem_Actor_Dismember(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
 {
     if (apSelf->GetCurrentProcess())
     {
-        int iLimb;
-        for (iLimb = 0; iLimb < BGSBodyPartDefs::kLimb_Count; ++iLimb)
+        int elimb;
+        for (elimb = 0; elimb < BGSBodyPartDefs::kLimb_Count; ++elimb)
         {
-            if (operator_eq_char_BSFixedString(pLimbEnumNames[iLimb], arg1))
+            if (operator_eq_char_BSFixedString(pLimbEnumNames[elimb], arg1))
             {
                 BGSBodyPartData* pbodyPartData = Actor_GetBodyPartData(apSelf);
-                if (pbodyPartData && BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, (BGSBodyPartDefs::LIMB_ENUM)iLimb))
+                if (pbodyPartData && BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, (BGSBodyPartDefs::LIMB_ENUM)elimb))
                 {
                     HitData hitData;
                     HitData_ctor(&hitData);
                     HitData_InitializeHitData_float(&hitData, 0, 0, 0.0f);
                     hitData.Flags() |= 0x20;
-                    hitData.Limb() = iLimb;
+                    hitData.Limb() = elimb;
                     if (arg2)
                         hitData.Flags() |= 0x80;
                     else if (arg3)
@@ -1198,7 +1198,7 @@ void mem_Actor_Dismember(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
                 break;
             }
         }
-        if (iLimb == BGSBodyPartDefs::kLimb_Count)
+        if (elimb == BGSBodyPartDefs::kLimb_Count)
         {
             char smessageBuffer[256];
             BSsprintf_char_uint64(smessageBuffer, sizeof(smessageBuffer), "Cannot find limb '%s' to be dismembered.", arg1.QString());
@@ -1223,10 +1223,10 @@ uint8_t ExtraDataList_GetQuickkeyIndex(ExtraDataList*);
 uint32_t BGSActorBindings_lambda_7c024ea4_operator_call(lambda_7c024ea4* self, layout::BGSInventoryItem_Stack* arStack)
 {
     ExtraDataList* value1 = arStack->spExtra.pPtr;
-    uint8_t result2 = ExtraDataList_GetQuickkeyIndex(value1);
+    uint8_t cindex = ExtraDataList_GetQuickkeyIndex(value1);
     char* value3 = self->copenHotkey;
     uint8_t value4 = *value3;
-    if (result2 == value4) {
+    if (cindex == value4) {
         *value3 = 0xFF;
     }
     char* value5 = self->copenHotkey;
@@ -1570,13 +1570,13 @@ int32_t GameScript_mem_Actor_GetEquippedItemType(VirtualMachine* apVM, uint32_t 
         void* pequipSlot = TESObjectREFR_GetEquipSlot(apSelf, arg1);
         if (pequipSlot != 0) {
             BGSObjectInstance handle;
-            Item* object = AIProcess_GetEquippedItem(apSelf->pCurrentProcess, &handle, pequipSlot)->pObject;
+            Item* pequippedItem = AIProcess_GetEquippedItem(apSelf->pCurrentProcess, &handle, pequipSlot)->pObject;
             TBO_InstanceData* block = handle.spInstanceData;
             if (block != 0 && _InterlockedDecrement(&block->uiRefCount) == 0) {
                 block->DeleteThis(1);
             }
-            if (object != 0) {
-                return BGSEquipType_GetEquipTypeID(object);
+            if (pequippedItem != 0) {
+                return BGSEquipType_GetEquipTypeID(pequippedItem);
             }
             return 0;
         }
@@ -1984,8 +1984,8 @@ bool IsBleedingOut(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 {
     const unsigned int essentialDownState = 7;
     const unsigned int bleedoutState = 8;
-    const unsigned int lifeState = apSelf->nLifeState;
-    return lifeState == essentialDownState || lifeState == bleedoutState;
+    const unsigned int estate = apSelf->nLifeState;
+    return estate == essentialDownState || estate == bleedoutState;
 }
 
 }
@@ -2629,12 +2629,12 @@ extern int BGSRelationship_iNumericValueForRelationShip[];
 // Papyrus native: returns the relationship rank between the actor and akOther.
 int GameScript_mem_Actor_GetRelationshipRank(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, Actor* arg1)
 {
-    int rank = 4;
+    int elevel = 4;
     if (arg1 != 0) {
         void* pselfNPC = Actor_GetActorBase(apSelf);
         void* potherNPC = Actor_GetActorBase(arg1);
         if (pselfNPC != 0 && potherNPC != 0) {
-            rank = BGSRelationship_GetRelationshipLevel_TESNPC(pselfNPC, potherNPC);
+            elevel = BGSRelationship_GetRelationshipLevel_TESNPC(pselfNPC, potherNPC);
         }
     } else {
         CachedErrorMessageImpl errorMessage;
@@ -2646,7 +2646,7 @@ int GameScript_mem_Actor_GetRelationshipRank(IVirtualMachine* apVM, unsigned int
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
     }
-    return BGSRelationship_iNumericValueForRelationShip[rank];
+    return BGSRelationship_iNumericValueForRelationShip[elevel];
 }
 }   // namespace ns_GameScript_mem_Actor_GetRelationshipRank
 
@@ -2881,10 +2881,10 @@ struct Actor
 
 bool GameScript_mem_Actor_IsInCell(BSScript::Logger* apVM, uint32_t auiStackID, Actor* apSelf, Cell* arg1)
 {
-    bool result = false;
+    bool binCell = false;
     if (arg1)
     {
-        result = apSelf->pParentCell == arg1;
+        binCell = apSelf->pParentCell == arg1;
     }
     else
     {
@@ -2893,7 +2893,7 @@ bool GameScript_mem_Actor_IsInCell(BSScript::Logger* apVM, uint32_t auiStackID, 
         BSFixedString_dtor(&msg.text);
         BSScript_ICachedErrorMessage_dtor(&msg);
     }
-    return result;
+    return binCell;
 }
 }   // namespace ns_GameScript_mem_Actor_IsInCell
 
@@ -2982,11 +2982,11 @@ bool MoveToPackLocFunctor::LoadImpl(const BSStorage& aStorage, uint32_t, bool& a
     if (formID)
     {
         bool bFound;
-        TESForm* form = TESForm::GetFormByNumericID(formID);
-        if (form && form->cFormType == 0x41)
+        TESForm* pform = TESForm::GetFormByNumericID(formID);
+        if (pform && pform->cFormType == 0x41)
         {
             bFound = true;
-            hkActorToMove = static_cast<Actor*>(form)->GetActorHandle();
+            hkActorToMove = static_cast<Actor*>(pform)->GetActorHandle();
         }
         else
             bFound = false;
@@ -3273,8 +3273,8 @@ void GameScript_mem_Actor_SetAllowFlying(VirtualMachine* apVM, unsigned int auiS
     uint32_t mode = (apSelf->field_130 >> 14) & 7;
     bool hidden = ((apSelf->iFormFlags >> 11) & 1) != 0;
     if (mode != 0 && mode != 5 && !hidden && !Actor_IsInActiveCombat(apSelf)) {
-        void* worldSpace = TESObjectREFR_GetWorldSpace(apSelf);
-        if (worldSpace != 0 && worldSpace == TESObjectREFR_GetWorldSpace(pPlayer_2)) {
+        void* pworldspace = TESObjectREFR_GetWorldSpace(apSelf);
+        if (pworldspace != 0 && pworldspace == TESObjectREFR_GetWorldSpace(pPlayer_2)) {
             void* pclosestLandingZone = Actor_FindClosestLandingZone(apSelf, &pPlayer_2->field_d0, true, arg2);
             if (pclosestLandingZone != 0 || arg3) {
                 Actor_InitiateLandingPackage(apSelf, pclosestLandingZone, arg3, false, false, false);
@@ -3975,9 +3975,9 @@ uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 
 uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
-    AIProcess* value101 = apSelf->pCurrentProcess;
-    if (!(value101 == 0)) {
-        return AIProcess_SetAvoidPlayer(value101, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
+    AIProcess* pproc = apSelf->pCurrentProcess;
+    if (!(pproc == 0)) {
+        return AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
     } else {
         const uint64_t callResult561 = GameScript_LogFormError_TESForm(reinterpret_cast<uint64_t>(apSelf), reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
         return callResult561;
@@ -4190,7 +4190,7 @@ bool GameScript_mem_Actor_SnapIntoInteraction(ScriptVM* apVM, uint32_t auiStackI
     if (!apSelf->Get3D())
         GameScript_LogFormError_TESForm(apSelf, "Cannot call SnapIntoInteraction on actors without 3D", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 
-    bool snapped = false;
+    bool bresult = false;
     if (Actor_ShouldBeRagdolled(apSelf))
     {
         GameScript_LogFormError_TESForm(apSelf, "An actor that wants to be ragdolled should not SnapIntoInteraction", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
@@ -4200,9 +4200,9 @@ bool GameScript_mem_Actor_SnapIntoInteraction(ScriptVM* apVM, uint32_t auiStackI
         if (!arg1->Get3D())
             GameScript_LogFormError_TESForm(arg1, "Cannot SnapIntoInteraction into an object without 3D", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         else
-            snapped = ActorUtils_SnapIntoInteraction(apSelf, arg1);
+            bresult = ActorUtils_SnapIntoInteraction(apSelf, arg1);
     }
-    return snapped;
+    return bresult;
 }
 }   // namespace ns_GameScript_mem_Actor_SnapIntoInteraction
 
@@ -8144,9 +8144,9 @@ Variable BSScript_Internal_CreateVarFromValue_SpellItem(const void* form, IVirtu
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         BSTSmartPointer_BSScript_Object pnewObj;
         pnewObj.pPtr = NULL;
-        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x19, form);
+        uint64_t hobjHandle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x19, form);
         const char* className = BSFixedString_QString(&typeInfo->sName);
-        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+        if (!arVM->FindBoundObject(hobjHandle, className, false, pnewObj, false)
             && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_SpellItem(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
@@ -8366,14 +8366,14 @@ struct BSTSmartPointer_BSScript_Object {
 
 void __fastcall BSTSmartPointer_BSScript_Object::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
     ObjectTypeInfo* sp = 0;
-    uint32_t id = 0;
+    uint32_t uitargetTypeID = 0;
     if (pPtr->pType) {
         sp = pPtr->pType;
         _InterlockedIncrement(&sp->uiRefCount);
     }
-    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &uitargetTypeID)) {
         void* val = akHandlePolicy->GetHandleForObject(0x19, akCObj);
-        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -8865,16 +8865,16 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 void BSScript_Internal_BindCObject_TESObjectWEAP(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
-    int id = 0;
+    int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x2b, akCObj);
-        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
@@ -8941,14 +8941,14 @@ struct BSTSmartPointer_BSScript_Object {
 
 void __fastcall BSTSmartPointer_BSScript_Object::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
     ObjectTypeInfo* sp = 0;
-    uint32_t id = 0;
+    uint32_t uitargetTypeID = 0;
     if (pPtr->pType) {
         sp = pPtr->pType;
         _InterlockedIncrement(&sp->uiRefCount);
     }
-    if (arVM->GetTypeIDForScriptObject(sp->data, &id)) {
+    if (arVM->GetTypeIDForScriptObject(sp->data, &uitargetTypeID)) {
         void* val = akHandlePolicy->GetHandleForObject(0x1d, akCObj);
-        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -9610,10 +9610,10 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_8d3d776e(Inventory
     }
 
     if (!abSkipIfOriginalContainer) {
-        InventoryTemplate* defaults = TESObjectREFR_HasContainer(this);
-        if (defaults) {
+        InventoryTemplate* pcontainer = TESObjectREFR_HasContainer(this);
+        if (pcontainer) {
             TemplateVisitor fallback = { BGSInventoryItem_GetScratchItem(), arFunctor };
-            TESContainer_ForEachContainerObject_lambda_16c8da74(defaults, &fallback);
+            TESContainer_ForEachContainerObject_lambda_16c8da74(pcontainer, &fallback);
         }
     }
 }
@@ -9644,7 +9644,7 @@ extern uint8_t ExtraDataList_GetQuickkeyIndex(void* item);
 int BGSInventoryItem_ForEachStack_lambda_7c024ea4(BGSInventoryItem* object, SearchKey* arFunctor)
 {
     Stack* pstack = object->spStackData;
-    int result = 1;
+    int eresult = 1;
     do
     {
         if (pstack == NULL)
@@ -9653,9 +9653,9 @@ int BGSInventoryItem_ForEachStack_lambda_7c024ea4(BGSInventoryItem* object, Sear
         if (value == *arFunctor->copenHotkey)
             *arFunctor->copenHotkey = 0xff;
         pstack = pstack->spNextStack;
-        result = (*arFunctor->copenHotkey != 0xff);
-    } while (result == 1);
-    return result;
+        eresult = (*arFunctor->copenHotkey != 0xff);
+    } while (eresult == 1);
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_7c024ea4
 
@@ -9712,12 +9712,12 @@ struct CombatGroup
 uint32_t CombatGroup::CombatGroup_ForEachTargetT_lambda_55c84e4c(ReferenceVisitor* arFunctor, Actor* apIgnoreTarget)
 {
     uint32_t status = 1;
-    for (uint32_t index = 0; index < TargetArray_iSize; ++index)
+    for (uint32_t i = 0; i < TargetArray_iSize; ++i)
     {
         if (status != 1)
             break;
 
-        const ReferenceHandle handle = TargetArray_pBuffer[index].hActor;
+        const ReferenceHandle handle = TargetArray_pBuffer[i].hActor;
         CombatHandlePtr_Actor sptarget;
         sptarget.spObject = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &sptarget.spObject);
@@ -13332,9 +13332,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -13434,9 +13434,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_TESObjectREFR
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -13461,9 +13461,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -13564,9 +13564,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_BSFixedString_float(Ite
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -13591,9 +13591,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, void* f
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, bool p2, bool p3, bool p4, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2, p3, p4);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3, p4);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -13632,9 +13632,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, uint3
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, uint32_t p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -13682,9 +13682,9 @@ void BSScript_Variable_Cleanup(BSScript_Variable* value);                       
 bool InvokeEntryHandlerAndResetResult(void* arSelf, TypedValueHandler apStub, float p1, float p2, void* apVM, uint32_t auiStackID, BSScript_Variable* arRetValue)
 {
     bool found = true;
-    void* entry = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (entry) {
-        apStub(apVM, auiStackID, entry, p1, p2);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2);
     } else {
         found = false;
     }
@@ -13727,9 +13727,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, float f
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, float p1, bool p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -13768,9 +13768,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -13870,9 +13870,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_int(ItemSource* arSelf,
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -13933,9 +13933,9 @@ inline void Swap(T& left, T& right)
 bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings(Context* arSelf, Callback apStub, void* p1, bool p2, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    void* entry = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (entry) {
-        apStub(apVM, auiStackID, entry, p1, p2);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2);
     } else {
         found = false;
     }
@@ -14032,9 +14032,9 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_BGSHeadPart(ItemSource* arSel
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2, p3);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -14059,9 +14059,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -14136,9 +14136,9 @@ inline void Swap(T& left, T& right)
 bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_BGSOutfit(Context* arSelf, Callback apStub, void* p1, bool p2, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    void* entry = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (entry) {
-        apStub(apVM, auiStackID, entry, p1, p2);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2);
     } else {
         found = false;
     }
@@ -14174,9 +14174,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -14251,9 +14251,9 @@ inline void Swap(T& left, T& right)
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSPerk(Context* arSelf, Callback apStub, void* p1, bool p2, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    void* entry = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (entry) {
-        apStub(apVM, auiStackID, entry, p1, p2);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2);
     } else {
         found = false;
     }
@@ -14311,9 +14311,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTextureSet(const Variable*
     ScriptArguments* p1, ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
-    ScriptObject* target = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (target)
-        apStub(apVM, auiStackID, target, p1);
+    ScriptObject* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         invoked = false;
 
@@ -14352,9 +14352,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -14454,9 +14454,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_0(ItemSource*
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -14481,9 +14481,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -14522,9 +14522,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -14624,9 +14624,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESFaction_int(ItemSour
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -14651,9 +14651,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -14753,9 +14753,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESForm_int(ItemSource* arSel
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -14841,9 +14841,9 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_Actor_TESForm(ItemSource* arS
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2, p3);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -14868,9 +14868,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -14945,9 +14945,9 @@ inline void Swap(T& left, T& right)
 bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESObjectREFR_bool(Context* arSelf, Callback apStub, void* p1, bool p2, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    void* entry = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (entry) {
-        apStub(apVM, auiStackID, entry, p1, p2);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2);
     } else {
         found = false;
     }
@@ -14983,9 +14983,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -15085,9 +15085,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -15173,9 +15173,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -15200,9 +15200,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, bool fi
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, bool p1, bool p2, bool p3, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2, p3);
+    void* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -15621,11 +15621,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSAction(Variable_14139e0e0&
 	Param1_14139e280* p1, Param2_14139e280* p2,
 	VirtualMachine_14139e280* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
-	Actor* pSelf = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
+	Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, pSelf, p1, p2));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, self, p1, p2));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -15717,11 +15717,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSAssociationType(Variable_1
 	Param1_14139e350* p1, Param2_14139e350* p2,
 	VirtualMachine_14139e350* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
-	Actor* pSelf = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
+	Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, pSelf, p1, p2));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, self, p1, p2));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -16450,11 +16450,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESIdleForm(Variable_14139e0e
 	Param1_14139eab0* p1, Param2_14139eab0* p2,
 	VirtualMachine_14139eab0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
-	Actor* pSelf = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
+	Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
-	if (pSelf) {
+	if (self) {
 		bSuccess = true;
-		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, pSelf, p1, p2));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM), auiStackID, self, p1, p2));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

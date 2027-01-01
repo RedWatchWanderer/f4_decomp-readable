@@ -744,11 +744,11 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
 
                     BSPathingSolution::ReserveNodes(aspSolution->CurrentPathingNodes, positionsA.size + 3);
                     aspSolution->AddNode(aspRequest->Start.Location, NiPoint3_ZERO);
-                    for (unsigned int k = 0; k < positionsA.size; ++k) {
+                    for (unsigned int j = 0; j < positionsA.size; ++j) {
                         const NiPoint3 *positions = static_cast<NiPoint3 *>(positionsA.data);
                         BSPathingLocation waypoint;
                         aspSolution->AddNode(*BSPathingLocation_ctor_BSTSmartPointer(
-                            &waypoint, positions[k], BSPathingLocation_GetCell(&aspRequest->Start.Location)), NiPoint3_ZERO);
+                            &waypoint, positions[j], BSPathingLocation_GetCell(&aspRequest->Start.Location)), NiPoint3_ZERO);
                         BSPathingLocation_dtor(&waypoint);
                     }
                     aspSolution->AddNode(aspRequest->Goal.Location, NiPoint3_ZERO);
@@ -1306,7 +1306,7 @@ bool PathBuilderFlight::BuildFlightTakeOffPath(
         for (unsigned int i = 0; i < actionInfoA.QSize() && !bFound; ++i)
         {
             NiPoint3 kOffset = rot * actionInfoA[i].Offset;
-            bool bValid = true;
+            bool btenable = true;
             if (i < actionInfoA.QSize() - 1)
             {
                 NiPoint3 kDir = kOffset;
@@ -1314,10 +1314,10 @@ bool PathBuilderFlight::BuildFlightTakeOffPath(
                 float fDist = fRadius;
                 if (eAction == DEFAULT_OBJECT_ACTION_FLY_START)
                     fDist = (kDir.z != 0.0f) ? (fRadius * 2.0f / fabs(kDir.z)) : fRadius;
-                bValid = ValidateVector(*aspRequest.pPtr, aspRequest->Start.Location.Location + kDir * fDist,
+                btenable = ValidateVector(*aspRequest.pPtr, aspRequest->Start.Location.Location + kDir * fDist,
                                         aspRequest->Start.Location.Location + kOffset, fRadius);
             }
-            if (bValid)
+            if (btenable)
             {
                 aspRequest->pTakeOffAction = actionInfoA[i].pAction;
                 bFound = true;

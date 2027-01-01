@@ -245,23 +245,23 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
   float cost = arNode->NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *parent = arNode->pParentAStarNode ? arNode->pParentAStarNode : arNode;
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *previousNode = arNode->pParentAStarNode ? arNode->pParentAStarNode : arNode;
     // Tunnel pricing tests the default-constructed edge's triangle index.
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(candidatePoint.distanceSquared(parent->NodeData.position));
-    float segment =
-        search->policy.price(parent->NodeData, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
-      goalNode.distance = parent->NodeData.distance + length;
+        sqrtf(candidatePoint.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        search->policy.price(previousNode->NodeData, goalNode, segmentKey, length);
+    if (fgoalCost < real_7f7fffff) {
+      goalNode.distance = previousNode->NodeData.distance + length;
       ++goalNode.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(goalNode);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
-      node->pParentAStarNode = parent;
+      node->pParentAStarNode = previousNode;
       node->ParentLink = arNode->ParentLink;
       result = node;
     }
@@ -410,22 +410,22 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
   float cost = arNode->NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *parent = arNode->parent ? arNode->parent : arNode;
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *previousNode = arNode->parent ? arNode->parent : arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(candidatePoint.distanceSquared(parent->NodeData.position));
-    float segment =
-        CombatPathingSearchPolicyFlank_CalculateCost(*search, parent->NodeData, goalNode, segmentKey, length);
-    if (segment < FLT_MAX) {
-      goalNode.distance = parent->NodeData.distance + length;
+        sqrtf(candidatePoint.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        CombatPathingSearchPolicyFlank_CalculateCost(*search, previousNode->NodeData, goalNode, segmentKey, length);
+    if (fgoalCost < FLT_MAX) {
+      goalNode.distance = previousNode->NodeData.distance + length;
       ++goalNode.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(goalNode);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
-      node->parent = parent;
+      node->parent = previousNode;
       node->ParentLink = arNode->ParentLink;
       result = node;
     }
@@ -572,23 +572,23 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
   float cost = arNode->NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *parent = arNode->pParentAStarNode ? arNode->pParentAStarNode : arNode;
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *previousNode = arNode->pParentAStarNode ? arNode->pParentAStarNode : arNode;
     // Tunnel pricing tests the default-constructed edge's triangle index.
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(candidatePoint.distanceSquared(parent->NodeData.position));
-    float segment =
-        search->policy.price(parent->NodeData, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
-      goalNode.distance = parent->NodeData.distance + length;
+        sqrtf(candidatePoint.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        search->policy.price(previousNode->NodeData, goalNode, segmentKey, length);
+    if (fgoalCost < real_7f7fffff) {
+      goalNode.distance = previousNode->NodeData.distance + length;
       ++goalNode.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(goalNode);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
-      node->pParentAStarNode = parent;
+      node->pParentAStarNode = previousNode;
       node->ParentLink = arNode->ParentLink;
       result = node;
     }
@@ -736,22 +736,22 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
   float cost = arNode->NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *parent = arNode->parent ? arNode->parent : arNode;
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *previousNode = arNode->parent ? arNode->parent : arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(candidatePoint.distanceSquared(parent->NodeData.position));
-    float segment =
-        CombatPathingSearchPolicyFlank_CalculateCost(*search, parent->NodeData, goalNode, segmentKey, length);
-    if (segment < FLT_MAX) {
-      goalNode.distance = parent->NodeData.distance + length;
+        sqrtf(candidatePoint.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        CombatPathingSearchPolicyFlank_CalculateCost(*search, previousNode->NodeData, goalNode, segmentKey, length);
+    if (fgoalCost < FLT_MAX) {
+      goalNode.distance = previousNode->NodeData.distance + length;
       ++goalNode.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(goalNode);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
-      node->parent = parent;
+      node->parent = previousNode;
       node->ParentLink = arNode->ParentLink;
       result = node;
     }
@@ -898,23 +898,23 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
   float cost = arNode->NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *parent = arNode->pParentAStarNode ? arNode->pParentAStarNode : arNode;
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *previousNode = arNode->pParentAStarNode ? arNode->pParentAStarNode : arNode;
     // Tunnel pricing tests the default-constructed edge's triangle index.
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(candidatePoint.distanceSquared(parent->NodeData.position));
-    float segment =
-        search->policy.price(parent->NodeData, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
-      goalNode.distance = parent->NodeData.distance + length;
+        sqrtf(candidatePoint.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        search->policy.price(previousNode->NodeData, goalNode, segmentKey, length);
+    if (fgoalCost < real_7f7fffff) {
+      goalNode.distance = previousNode->NodeData.distance + length;
       ++goalNode.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(goalNode);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
-      node->pParentAStarNode = parent;
+      node->pParentAStarNode = previousNode;
       node->ParentLink = arNode->ParentLink;
       result = node;
     }
@@ -1059,22 +1059,22 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
   float cost = arNode->NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= real_7f7fffff;
   if (cost < real_7f7fffff) {
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *parent = arNode->parent ? arNode->parent : arNode;
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *previousNode = arNode->parent ? arNode->parent : arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(candidatePoint.distanceSquared(parent->NodeData.position));
-    float segment =
-        CombatPathingSearchPolicyStandard_CalculateCost(*search, parent->NodeData, goalNode, segmentKey, length);
-    if (segment < FLT_MAX) {
-      goalNode.distance = parent->NodeData.distance + length;
+        sqrtf(candidatePoint.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        CombatPathingSearchPolicyStandard_CalculateCost(*search, previousNode->NodeData, goalNode, segmentKey, length);
+    if (fgoalCost < FLT_MAX) {
+      goalNode.distance = previousNode->NodeData.distance + length;
       ++goalNode.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(goalNode);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
-      node->parent = parent;
+      node->parent = previousNode;
       node->ParentLink = arNode->ParentLink;
       result = node;
     }
@@ -1221,8 +1221,8 @@ static inline float GetDistance(const NiPoint3 &a, const NiPoint3 &b)
 template <>
 CombatAStarNode *CombatNavmeshSearchT<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract> >::AddNode(const CombatNavmeshSearchNode &arNode, const BSFastNavmeshEdgeHandle &arLink, CombatAStarNode *apParentNode, float afCostMult)
 {
-    const CombatNavmeshSearchNode &kParent = apParentNode->NodeData;
-    float fCost = CalculateCost(kParent, arNode, arLink, GetDistance(kParent.position, arNode.position));
+    const CombatNavmeshSearchNode &parentNode = apParentNode->NodeData;
+    float fCost = CalculateCost(parentNode, arNode, arLink, GetDistance(parentNode.position, arNode.position));
     if (fCost > 1073741824.0f)
         fCost = 1073741824.0f;
     else if (fCost < 0.0f)
@@ -1553,8 +1553,8 @@ static inline float GetDistance(const NiPoint3 &a, const NiPoint3 &b)
 template <>
 CombatAStarNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank> >::AddNode(const CombatNavmeshSearchNode &arNode, const BSFastNavmeshEdgeHandle &arLink, CombatAStarNode *apParentNode, float afCostMult)
 {
-    const CombatNavmeshSearchNode &kParent = apParentNode->NodeData;
-    float fCost = CalculateCost(kParent, arNode, arLink, GetDistance(kParent.position, arNode.position));
+    const CombatNavmeshSearchNode &parentNode = apParentNode->NodeData;
+    float fCost = CalculateCost(parentNode, arNode, arLink, GetDistance(parentNode.position, arNode.position));
     if (fCost > 1073741824.0f)
         fCost = 1073741824.0f;
     else if (fCost < 0.0f)
@@ -4894,9 +4894,9 @@ bool CombatNavmeshSearchT<
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -5232,9 +5232,9 @@ bool CombatNavmeshSearchT<
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -5573,9 +5573,9 @@ bool CombatNavmeshSearchT<
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -5912,9 +5912,9 @@ bool CombatNavmeshSearchT<
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -6246,9 +6246,9 @@ bool CombatNavmeshSearchT<
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -6571,9 +6571,9 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant,
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -7523,12 +7523,12 @@ static inline uint32_t Find(Array<Item24>* arr, uint16_t val) {
 // src: RTTI
 template <class T0, class T1>
 int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
-    int ret = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyDistract(this);
+    int eresult = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyDistract(this);
     if (this->bTunneled) {
-        Array<Item24>* p190 = &this->a190;
+        Array<Item24>* linkArray = &this->a190;
         Array<Item40>* p178 = &this->a178;
         void* p1a8 = this->a1a8;
-        uint32_t idx = Find(p190, 0xffff);
+        uint32_t idx = Find(linkArray, 0xffff);
         if (idx < (uint32_t)-1) {
             Item40* arr = p178->data_ptr();
             BSNavmesh* mesh = arr[idx].mesh;
@@ -7558,7 +7558,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
                     tmp2.mesh = (*p178)[0].mesh;
                     tmp2.u08 = 0xffff;
                     tmp2.iEdgeIndex = 0xffff;
-                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(p190, 0, &tmp2);
+                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(linkArray, 0, &tmp2);
                 }
                 BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, p178->data_ptr());
                 idx = 1;
@@ -7570,7 +7570,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
             BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, elem);
         }
     }
-    return ret;
+    return eresult;
 }
 
 template int CombatNavmeshSearchTunnel<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>::UpdateSearchTunnel();
@@ -7666,12 +7666,12 @@ static inline uint32_t Find(Array<Item24>* arr, uint16_t val) {
 // src: RTTI
 template <class T0, class T1>
 int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
-    int ret = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlank(this);
+    int eresult = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlank(this);
     if (this->bTunneled) {
-        Array<Item24>* p190 = &this->a190;
+        Array<Item24>* linkArray = &this->a190;
         Array<Item40>* p178 = &this->a178;
         void* p1a8 = this->a1a8;
-        uint32_t idx = Find(p190, 0xffff);
+        uint32_t idx = Find(linkArray, 0xffff);
         if (idx < (uint32_t)-1) {
             Item40* arr = p178->data_ptr();
             BSNavmesh* mesh = arr[idx].mesh;
@@ -7701,7 +7701,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
                     tmp2.mesh = (*p178)[0].mesh;
                     tmp2.u08 = 0xffff;
                     tmp2.iEdgeIndex = 0xffff;
-                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(p190, 0, &tmp2);
+                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(linkArray, 0, &tmp2);
                 }
                 BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, p178->data_ptr());
                 idx = 1;
@@ -7713,7 +7713,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
             BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, elem);
         }
     }
-    return ret;
+    return eresult;
 }
 
 template int CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>::UpdateSearchTunnel();
@@ -7808,12 +7808,12 @@ static inline uint32_t Find(Array<Item24>* arr, uint16_t val) {
 // src: RTTI
 template <class T0, class T1>
 int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
-    int ret = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlankDistant(this);
+    int eresult = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlankDistant(this);
     if (this->bTunneled) {
-        Array<Item24>* p190 = &this->a190;
+        Array<Item24>* linkArray = &this->a190;
         Array<Item40>* p178 = &this->a178;
         void* p1a8 = this->a1a8;
-        uint32_t idx = Find(p190, 0xffff);
+        uint32_t idx = Find(linkArray, 0xffff);
         if (idx < (uint32_t)-1) {
             Item40* arr = p178->data_ptr();
             BSNavmesh* mesh = arr[idx].mesh;
@@ -7843,7 +7843,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
                     tmp2.mesh = (*p178)[0].mesh;
                     tmp2.u08 = 0xffff;
                     tmp2.iEdgeIndex = 0xffff;
-                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(p190, 0, &tmp2);
+                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(linkArray, 0, &tmp2);
                 }
                 BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, p178->data_ptr());
                 idx = 1;
@@ -7855,7 +7855,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
             BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, elem);
         }
     }
-    return ret;
+    return eresult;
 }
 
 template int CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>::UpdateSearchTunnel();

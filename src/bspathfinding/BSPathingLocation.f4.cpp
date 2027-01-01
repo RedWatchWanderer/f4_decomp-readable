@@ -269,8 +269,8 @@ class BSPathingLocation {
 
 // src: PC_PDB_2019 0x14248b5b0
 bool BSPathingLocation::AreAllMeshesReachable() const {
-  bool result = pNavMesh != 0;
-  if (!result && pNavMeshes && pNavMeshes->size) {
+  bool bresult = pNavMesh != 0;
+  if (!bresult && pNavMeshes && pNavMeshes->size) {
     const unsigned short count =
         static_cast<Mesh *>(pNavMeshes->data)[0]->adjacentCount();
     ReachableList reachableMeshes(pNavMeshes->size);
@@ -303,8 +303,8 @@ bool BSPathingLocation::AreAllMeshesReachable() const {
         }
       } while (changed);
     }
-    result = reachableMeshes.list.size == pNavMeshes->size;
+    bresult = reachableMeshes.list.size == pNavMeshes->size;
   }
-  return result;
+  return bresult;
 }
 }   // namespace ns_BSPathingLocation_AreAllMeshesReachable

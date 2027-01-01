@@ -379,8 +379,8 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
         pSPECIALInfo = 0;
         unsigned SPECIALValue = 0;
         BGSPerk_GetSPECIALForPerk(prootPerk, pSPECIALInfo, SPECIALValue);
-        bool invalidIndex = UIUtils_GetSPECIALIndex(pSPECIALInfo) == ~0u;
-        basePerk = SPECIALValue == 0 && !invalidIndex;
+        bool bisMagazinePerk = UIUtils_GetSPECIALIndex(pSPECIALInfo) == ~0u;
+        basePerk = SPECIALValue == 0 && !bisMagazinePerk;
         PipboyObject_CreateMember_BSFixedStringCS(rperkChainObject, PipboyPerksData_PerkChainNameKeySC, BSFixedStringCS(PipboyPerksData_GetPerkChainName(prootPerk)));
         PipboyObject_CreateMember_unsigned_int(rperkChainObject, PipboyPerksData_PerkChainMaxRankKeySC, maxPerkRank);
     }
@@ -392,12 +392,12 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
     PipboyArray& rperksArray = PipboyObject_CreateMember_PipboyArray(rperkChainObject, PipboyPerksData_PerkChainPerksKeySC);
     const BGSPerk* current = prootPerk;
     for (unsigned rank = 0; rank < rankCount && current; ++rank) {
-        PipboyObject& entry = PipboyArray_CreateElement_PipboyObject(&rperksArray);
+        PipboyObject& rperkObject = PipboyArray_CreateElement_PipboyObject(&rperksArray);
         BSStringT_char_1 description;
         TESDescription_GetDescription(&current->description, &description, 0);
-        PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(&entry, PipboyPerksData_PerkDescriptionKeySC,
+        PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(&rperkObject, PipboyPerksData_PerkDescriptionKeySC,
                       BSStringT_char_1(description.pString ? description.pString : ""));
-        appendPerk(data->PerksArray, &entry, false);
+        appendPerk(data->PerksArray, &rperkObject, false);
         if (current->pNextPerk)
             current = current->pNextPerk;
     }

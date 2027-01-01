@@ -412,10 +412,10 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
         bool locked;
         // Release the previous receiver before resolving a member on the new one.
         {
-            StackFrame *frame = apStack->pTop;
+            StackFrame *pprevFrame = apStack->pTop;
             Variable kprevSelf;
-            if (frame)
-                kprevSelf.Assign(frame->kSelf);
+            if (pprevFrame)
+                kprevSelf.Assign(pprevFrame->kSelf);
             Object *previous = kprevSelf.AsObjectReference().pPtr;
             Stack *stack = apStack;
             locked = false;
@@ -520,15 +520,15 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                                 logger.PostCachedError(message, ErrorLogger::ERR_WARNING);
                             }
                         }
-                        Stack::PushResult pushed = apStack->PushFrame(pfunc, pobjType, kself, kargs);
-                        if (pushed == Stack::OutOfMemory) {
+                        Stack::PushResult epushResult = apStack->PushFrame(pfunc, pobjType, kself, kargs);
+                        if (epushResult == Stack::OutOfMemory) {
                             if (SuspendStack(apStack, apQuery)) {
                                 apStack->SetState(Stack::WaitingOnMemory, *this);
                                 if (locked && pself.pPtr)
                                     pself.pPtr->UnlockForRunning(apStack);
                             } else
                                 fail = true;
-                        } else if (pushed == Stack::PushFailed) {
+                        } else if (epushResult == Stack::PushFailed) {
                             {
                                 ObjectError context = {pobjType, sfuncName, apStack};
                                 ErrorLogger &logger = rkErrorLogger;

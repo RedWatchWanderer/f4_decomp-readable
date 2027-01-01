@@ -467,12 +467,12 @@ public:
 // a living actor can while the player's gun is sighted, if the activate perk entry point offers a choice for it.
 bool PlayerCharacter::CanActivateAtADistance(TESObjectREFR* apPickRef)
 {
-    Actor* pickActor = apPickRef ? apPickRef->IsActor() : 0;
-    if (pickActor)
+    Actor* pactor = apPickRef ? apPickRef->IsActor() : 0;
+    if (pactor)
     {
-        if (pickActor->GetCanDoFavor(true))
+        if (pactor->GetCanDoFavor(true))
             return true;
-        if (!pickActor->IsDead(true) && QGunSighted())
+        if (!pactor->IsDead(true) && QGunSighted())
         {
             BSTSmallArray<BGSEntryPointFunctionDataActivateChoice*, 4> ActivateChoiceListA;
             float fskipDefault = 0.0f;

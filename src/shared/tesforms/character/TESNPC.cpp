@@ -917,13 +917,13 @@ private:
 // src: PC_PDB_2019 0x1405b1850
 void TESNPC::ScaleFaceBones(BSSkin::Instance* apSkin) const
 {
-    for (const NiAVObject* pBone : apSkin->BoneA)
+    for (const NiAVObject* pbone : apSkin->BoneA)
     {
-        if (pBone)
+        if (pbone)
         {
-            const char* pName = pBone->m_kName.QString();
+            const char* pName = pbone->m_kName.QString();
             if (pName && BSstristr(pName, "skin_bone") == pName)
-                MorphFaceBone(const_cast<NiAVObject*>(pBone), true);
+                MorphFaceBone(const_cast<NiAVObject*>(pbone), true);
         }
     }
 }
@@ -1402,10 +1402,10 @@ public:
 // src: PC_PDB_2019 0x1405b2d50
 TBO_InstanceData* TESNPC::CreateInstanceData(const TBO_InstanceData* apCopyFrom) const
 {
-    InstanceData* data = new InstanceData(this);
+    InstanceData* pretdata = new InstanceData(this);
     if (apCopyFrom)
-        *data = *(const InstanceData*)apCopyFrom;
-    return data;
+        *pretdata = *(const InstanceData*)apCopyFrom;
+    return pretdata;
 }
 }   // namespace ns_TESNPC_CreateInstanceData
 
@@ -1463,11 +1463,11 @@ void Host_Dispatch(Host* self, void* argument)
     if (BGSSoundTagComponent_LookupTag(self->m_table) != 0)
         return;
 
-    void* object = self->pFormRace;
-    if (!object)
+    void* prace = self->pFormRace;
+    if (!prace)
         return;
 
-    TESRace_GetSoundForTag(object, argument);
+    TESRace_GetSoundForTag(prace, argument);
 }
 
 // @f4 0x1405b2ee0  shared/tesforms/character/TESNPC.cpp:726
@@ -1529,11 +1529,11 @@ public:
 // src: PC_PDB_2019 0x1405b2f30
 void TESNPC::GetBehaviorGraphName(BSFixedString& aOutFileName) const
 {
-    TESRace* race = pFormRace;
-    if (race)
+    TESRace* prace = pFormRace;
+    if (prace)
     {
         SEX sex = ((TESNPC*)this)->GetSex();
-        aOutFileName = BSFixedString(race->pBehaviorGraph[sex].GetModel());
+        aOutFileName = BSFixedString(prace->pBehaviorGraph[sex].GetModel());
     }
 }
 }   // namespace ns_TESNPC_GetBehaviorGraphName
@@ -1958,9 +1958,9 @@ extern "C" void* TESNPC_ComputeSpectatorOverrideInteruptPackage(TESNPC* self, Ac
 {
     void* paliasextra = ExtraDataList_GetExtraAliasInstanceArray(apActor->spExtraList.pPtr);
     if (paliasextra != nullptr) {
-        void* result = ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage(paliasextra, apActor);
-        if (result != nullptr) {
-            return result;
+        void* poverride = ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage(paliasextra, apActor);
+        if (poverride != nullptr) {
+            return poverride;
         }
     }
     return TESNPC_ComputePackage(self, apActor, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1c8));
@@ -4252,17 +4252,17 @@ uint64_t TESNPC_GetHeadPart(int64_t self, int aeType)
     uint64_t u2;
     uint32_t u3;
     uint64_t u4;
-    uint32_t u5;
+    uint32_t i;
 
     u4 = 0;
-    u5 = 0;
+    i = 0;
     do {
-        if (u5 >= (uint32_t)((fields::TESNPC *)self)->uiNumHeadParts) break;
-        u1 = *(uint64_t*)(*(int64_t *)&((fields::TESNPC *)self)->pHeadPartsA + (uint64_t)u5 * 8);
+        if (i >= (uint32_t)((fields::TESNPC *)self)->uiNumHeadParts) break;
+        u1 = *(uint64_t*)(*(int64_t *)&((fields::TESNPC *)self)->pHeadPartsA + (uint64_t)i * 8);
         if (*(int*)(u1 + 0x74) == aeType) {
             u4 = u1;
         }
-        u5 = u5 + 1;
+        i = i + 1;
     } while (u4 == 0);
     if ((*(int64_t *)&((fields::TESNPC *)self)->pOriginalRace != 0) && (self != *(int64_t*)(pPlayer_2 + 0xe0))) {
         u2 = *(uint64_t *)&((fields::TESNPC *)self)->pFormRace;
@@ -4720,14 +4720,14 @@ public:
 // Returns the character's head part of a type, or null.  src: PC_PDB_2019 0x1405b5730
 BGSHeadPart* TESNPC::GetHeadPart(BGSHeadPart::HeadPartType aeType)
 {
-    BGSHeadPart* pPart = nullptr;
-    for (uint32_t i = 0; !pPart && i < uiNumHeadParts; ++i) {
+    BGSHeadPart* pret = nullptr;
+    for (uint32_t i = 0; !pret && i < uiNumHeadParts; ++i) {
         BGSHeadPart* pHeadPart = pHeadPartsA[i];
         if (pHeadPart && pHeadPart->eType == aeType) {
-            pPart = pHeadPart;
+            pret = pHeadPart;
         }
     }
-    return pPart;
+    return pret;
 }
 }   // namespace ns_TESNPC_GetHeadPart_2
 
@@ -5567,26 +5567,26 @@ public:
 void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
                        bool abForceInitDefaultWorn) {
   if (aspBipedAnim && !abForceInitDefaultWorn) {
-    for (unsigned int i = 0; i < 44; ++i) {
-      if (aspBipedAnim->object[i].parent)
+    for (unsigned int n = 0; n < 44; ++n) {
+      if (aspBipedAnim->object[n].parent)
         return;
     }
   }
   Actor *pactor = apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
-  AIProcess *pprocess = pactor ? pactor->GetCurrentProcess() : 0;
-  if (pprocess) {
-    pprocess->Set3DUpdateFlag(RESET_3D_MODEL);
+  AIProcess *pproc = pactor ? pactor->GetCurrentProcess() : 0;
+  if (pproc) {
+    pproc->Set3DUpdateFlag(RESET_3D_MODEL);
     if (pactor) {
-      ExtraDismemberedLimbs *plimbs = pactor->spExtraList->GetDismembermentExtra();
-      if (plimbs && plimbs->DismemberedLimbs_iSize > 0)
-        pprocess->Set3DUpdateFlag(RESET_3D_HEAD);
+      ExtraDismemberedLimbs *pdismemberedlimbsExtra = pactor->spExtraList->GetDismembermentExtra();
+      if (pdismemberedlimbsExtra && pdismemberedlimbsExtra->DismemberedLimbs_iSize > 0)
+        pproc->Set3DUpdateFlag(RESET_3D_HEAD);
     }
   }
   if ((!apRef->TESObjectREFR::Get3D() || abForceInitDefaultWorn) &&
       (ShouldRunInitDefaultWorn(apRef) || abForceInitDefaultWorn)) {
     bool bwearweapon = true;
-    if (pprocess) {
-      ActorPackage *pactorPack = pprocess->GetCachedValues();
+    if (pproc) {
+      ActorPackage *pactorPack = pproc->GetCachedValues();
       if (pactorPack && pactorPack->IsNoWeapon())
         bwearweapon = false;
     }
@@ -5597,9 +5597,9 @@ void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
   apRef->InitWorn(aspBipedAnim);
   if (apRef == TESObjectREFR_pPlayerRefr && !bDisableGearedUp_uValue_str)
     apRef->InitFavorites(aspBipedAnim, WEAP_ID);
-  if (pprocess && pprocess->Get3DUpdateFlag(RESET_3D_HEAD)) {
-    ExtraDismemberedLimbs *plimbs = pactor->spExtraList->GetDismembermentExtra();
-    if (plimbs && plimbs->GetDismemberedLimb(BGSBodyPartDefs::LIMB_HEAD1))
+  if (pproc && pproc->Get3DUpdateFlag(RESET_3D_HEAD)) {
+    ExtraDismemberedLimbs *pextra = pactor->spExtraList->GetDismembermentExtra();
+    if (pextra && pextra->GetDismemberedLimb(BGSBodyPartDefs::LIMB_HEAD1))
       return;
   }
   if (aspBipedAnim.pPtr != pPlayer_2->GetBiped(true).pPtr)
@@ -5739,9 +5739,9 @@ void TESNPC::GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart*>& arScrapH
         ++headParts;
     }
 
-    const TESRace* race = pFormRace;
-    if (race) {
-        const TESRace::FaceRelatedData* faceData = race->pFaceRelatedData[const_cast<TESNPC*>(this)->GetSex()];
+    const TESRace* prace = pFormRace;
+    if (prace) {
+        const TESRace::FaceRelatedData* faceData = prace->pFaceRelatedData[const_cast<TESNPC*>(this)->GetSex()];
         if (faceData && faceData->pHeadPartsA) {
             const BSTArray<BGSHeadPart*>& defaultHeadParts = *faceData->pHeadPartsA;
             const unsigned int count = defaultHeadParts.arrayBase.size;
@@ -6007,8 +6007,8 @@ private:
 
 // src: PC_PDB_2019 0x1405ba1b0
 void TESNPC::RemoveInvalidHeadParts(bool, bool abReplaceWithDefaults, bool abAddRemoveExtraParts) {
-    for (int index = 0; index < uiNumHeadParts; ++index) {
-        BGSHeadPart* headPart = GetHeadPart(index);
+    for (int i = 0; i < uiNumHeadParts; ++i) {
+        BGSHeadPart* headPart = GetHeadPart(i);
         if (!headPart)
             continue;
 
@@ -6017,7 +6017,7 @@ void TESNPC::RemoveInvalidHeadParts(bool, bool abReplaceWithDefaults, bool abAdd
             continue;
 
         RemoveHeadPart(headPart, abAddRemoveExtraParts);
-        --index;
+        --i;
         if (abReplaceWithDefaults && pFormRace && IsSelectedValue(headPart->GetType())) {
             BGSHeadPart::HeadPartType type = headPart->GetType();
             TESRace* npcRace = pFormRace;
@@ -6346,13 +6346,13 @@ public:
 void TESNPC::AutoCalcSkillsAttributes()
 {
     ScopedMemoryContext scope(0x65);
-    NPCAutoCalc::AVWeightPairPool* pool = NPCAutoCalc::GetAVWeightPairPool();
+    NPCAutoCalc::AVWeightPairPool* ppool = NPCAutoCalc::GetAVWeightPairPool();
     TESRace* race = pFormRace;
-    TESClass* npcClass = pCl;
+    TESClass* pclass = pCl;
     iAVDAutoCalcSkillMaxCache = iAVDAutoCalcSkillMaxCache < 0 ? iAVDAutoCalcSkillMax_uValue_str : iAVDAutoCalcSkillMaxCache;
     iAVDSkillStartCache = iAVDSkillStartCache < 0 ? iAVDSkillStart_uValue_str : iAVDSkillStartCache;
-    int level = ActorData.GetLevel() - 1;
-    int levelHealth = (int)(level * (iFormID == 7 ? fPCHealthLevelBonus_uValue_str : fNPCHealthLevelBonus_uValue_str));
+    int ilevel = ActorData.GetLevel() - 1;
+    int levelHealth = (int)(ilevel * (iFormID == 7 ? fPCHealthLevelBonus_uValue_str : fNPCHealthLevelBonus_uValue_str));
 
     int raceHealth = race ? (short)race->PropertySheet.GetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pHealth) : 0;
     data.sAutoCalcHealth = (short)PropertySheet.GetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pHealth) + raceHealth + levelHealth;
@@ -6362,9 +6362,9 @@ void TESNPC::AutoCalcSkillsAttributes()
 
     NPCAutoCalc_AVWeightPairList weightedAttributeList;
     weightedAttributeList.pHead = 0;
-    int iweightedAttributeSum = NPCAutoCalc_Initialize(&weightedAttributeList, pool->Attributes, BSTSingletonImplicit<ActorValue>::QInstance().pHealth, npcClass);
-    iweightedAttributeSum += NPCAutoCalc_Initialize(&weightedAttributeList, pool->Skills, BSTSingletonImplicit<ActorValue>::QInstance().pActionPoints, npcClass);
-    NPCAutoCalc_DistributePoints(this, level, &weightedAttributeList, 3, iweightedAttributeSum, iAVDhmsLevelUp_uValue_str);
+    int iweightedAttributeSum = NPCAutoCalc_Initialize(&weightedAttributeList, ppool->Attributes, BSTSingletonImplicit<ActorValue>::QInstance().pHealth, pclass);
+    iweightedAttributeSum += NPCAutoCalc_Initialize(&weightedAttributeList, ppool->Skills, BSTSingletonImplicit<ActorValue>::QInstance().pActionPoints, pclass);
+    NPCAutoCalc_DistributePoints(this, ilevel, &weightedAttributeList, 3, iweightedAttributeSum, iAVDhmsLevelUp_uValue_str);
 }
 }   // namespace ns_TESNPC_AutoCalcSkillsAttributes
 
@@ -7601,8 +7601,8 @@ void TESNPC::SetTintingData(uint16_t ausID, float afValue, uint32_t auiColor)
     if (!holder) {
         return;
     }
-    void* first = holder->pTintingTemplate;
-    if (!first) {
+    void* pgroups = holder->pTintingTemplate;
+    if (!pgroups) {
         return;
     }
     if (!pTintingData) {
@@ -7613,7 +7613,7 @@ void TESNPC::SetTintingData(uint16_t ausID, float afValue, uint32_t auiColor)
         pTintingData = memory ? new (memory) Entries : NULL;
     }
     if (pTintingData) {
-        BGSCharacterTint_Entries_SetEntryData(pTintingData, first, ausID, afValue, auiColor);
+        BGSCharacterTint_Entries_SetEntryData(pTintingData, pgroups, ausID, afValue, auiColor);
     }
     if (pTintingData && !pTintingData->base.size) {
         BGSCharacterTint_Entries_scalar_deleting_dtor(pTintingData, 1);
@@ -8924,10 +8924,10 @@ extern BSTDefaultScatterTable<const TESNPC*, BSTArray<BGSHeadPart*>*> TESNPC_Alt
 bool TESNPC::QUsingAlternateHeadPartList() const
 {
     if (formID == 7 && pPlayer_2) {
-        BSTArray<BGSHeadPart*>* headParts = 0;
-        TESNPC_AlternateHeadPartListMap_at_8.GetAt(pPlayer_2->GetNPC(), headParts);
+        BSTArray<BGSHeadPart*>* parray = 0;
+        TESNPC_AlternateHeadPartListMap_at_8.GetAt(pPlayer_2->GetNPC(), parray);
         const TESRace* race = pPlayer_2->pCharacterGenRace;
-        return race && race != pRace && headParts;
+        return race && race != pRace && parray;
     }
     return pOriginalRace && pOriginalRace != pRace;
 }
@@ -9203,12 +9203,12 @@ extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** out, 
         return;
     }
     uint32_t id = *reinterpret_cast<uint32_t*>(out);
-    int32_t local = static_cast<int32_t>(id);
+    int32_t uitempint = static_cast<int32_t>(id);
     void* a = TESForm_GetFile(self, -1);
-    TESForm_AddCompileIndex(&local, a);
-    TESForm* result = TESForm_GetFormByNumericID(static_cast<uint32_t>(local));
-    if (result != nullptr && result->cFormType == 0x5E) {
-        *out = result;
+    TESForm_AddCompileIndex(&uitempint, a);
+    TESForm* pform = TESForm_GetFormByNumericID(static_cast<uint32_t>(uitempint));
+    if (pform != nullptr && pform->cFormType == 0x5E) {
+        *out = pform;
         return;
     }
     *out = nullptr;
@@ -9653,9 +9653,9 @@ namespace {
 // src: PC_PDB_2019 0x1405c11c0
 void ModForcedInventory(TESNPC::InstanceData& arData, const BGSMod::Property::Mod& arMod, const TESBoundObject*,
                         unsigned char) {
-    TESForm* form = arMod.Data.pForm;
-    if (form && form->IsBoundObject()) {
-        TESBoundObject* pobject = static_cast<TESBoundObject*>(form);
+    TESForm* pform = arMod.Data.pForm;
+    if (pform && pform->IsBoundObject()) {
+        TESBoundObject* pobject = static_cast<TESBoundObject*>(pform);
         if (!arData.pForcedInventory && arMod.eOp != BGSMod::Property::OP_REM) {
             typedef BSTArray<TESBoundObject*, BSTArrayHeapAllocator> InventoryArray;
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -9681,17 +9681,17 @@ void ModForcedInventory(TESNPC::InstanceData& arData, const BGSMod::Property::Mo
                 arData.pForcedInventory->Clear();
                 // A replacement clears the inventory before adding its new entries.
             case BGSMod::Property::OP_ADD:
-                if (form->ucFormType == FORM_TYPE_LVLI) {
+                if (pform->ucFormType == FORM_TYPE_LVLI) {
                     BSScrapArray<CALCED_OBJECT> calcobjA(16);
                     const uint16_t level = pPlayer_2->GetLevel();
-                    static_cast<TESLevItem*>(form)->CalculateCurrentFormList(
+                    static_cast<TESLevItem*>(pform)->CalculateCurrentFormList(
                         level, 1, calcobjA, DEFAULT, true, nullptr, nullptr);
                     for (const auto& calced : calcobjA) {
                         arData.pForcedInventory->Add(calced.pForm);
                     }
                     calcobjA.Destroy();
                 } else {
-                    arData.pForcedInventory->Add(static_cast<TESBoundObject*>(form));
+                    arData.pForcedInventory->Add(static_cast<TESBoundObject*>(pform));
                 }
                 break;
             }
@@ -9906,8 +9906,8 @@ float BGSMod_Property_Mod_StepValue_float(void* source, float current, float del
 // Recomputes the holder's value from the source and the provider's entry.
 void ModfColorRemappingIndex_TESNPC(InstanceData* arData, void* arMod, TESBoundObject* apObj, bool acRank)
 {
-    float delta = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->fColorRemappingIndex : 0.0f;
-    arData->fColorRemappingIndex = BGSMod_Property_Mod_StepValue_float(arMod, arData->fColorRemappingIndex, delta, acRank);
+    float basedata = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->fColorRemappingIndex : 0.0f;
+    arData->fColorRemappingIndex = BGSMod_Property_Mod_StepValue_float(arMod, arData->fColorRemappingIndex, basedata, acRank);
 }
 }   // namespace ns_ModfColorRemappingIndex_TESNPC
 
@@ -10014,30 +10014,30 @@ struct TESBoundObject {
 
 void* GetComponentsNPC(TESBoundObject* apForm, uint32_t auiType)
 {
-    void* result = 0;
+    void* pcomp = 0;
     if (auiType == 0x544e4343) {
         if (apForm != 0)
-            result = (char*)apForm + 0xd0;
+            pcomp = (char*)apForm + 0xd0;
     }
     else if (auiType == 0x544a424f) {
         return apForm->GetObjectTemplate();
     }
     else if (auiType == 0x41505041) {
-        result = (char*)apForm + 0x220;
+        pcomp = (char*)apForm + 0x220;
     }
     else if (auiType == 0x53525043) {
         if (apForm != 0)
-            result = (char*)apForm + 0x1a0;
+            pcomp = (char*)apForm + 0x1a0;
     }
     else if (auiType == 0x524c4643) {
         if (apForm != 0)
-            result = (char*)apForm + 0x1f8;
+            pcomp = (char*)apForm + 0x1f8;
     }
     else if (auiType == 0x52544e43) {
         if (apForm != 0)
-            result = (char*)apForm + 0x208;
+            pcomp = (char*)apForm + 0x208;
     }
-    return result;
+    return pcomp;
 }
 }   // namespace ns_GetComponentsNPC
 
@@ -10822,10 +10822,10 @@ int TemplateLambda::operator()(ActorForm*& arItem) const
             unsigned int uinumAddons = pamA ? pamA->GetSize() : 0;
             if (uinumAddons != 0) {
                 for (unsigned int i = 0; keepGoing == 1 && i < uinumAddons; ++i) {
-                    TESObjectARMA* form = pamA->pBuffer[i].pArmorAddon;
-                    *punderarmorScales = form->pScaleModifiers[__this->GetSex()];
+                    TESObjectARMA* paddon = pamA->pBuffer[i].pArmorAddon;
+                    *punderarmorScales = paddon->pScaleModifiers[__this->GetSex()];
                     if (*punderarmorScales) {
-                        *punderarmor = form;
+                        *punderarmor = paddon;
                         keepGoing = 0;
                     }
                 }
@@ -11027,11 +11027,11 @@ BSVisit::BSVisitControl TESNPC_lambda_58b78af5_operator_call(ScaleSkinClosure* a
     BSSkin::Instance* pSkin = apGeom->spSkinInstance;
     if (pSkin) {
         bool bFace = apClosure->punderarmorObj == apGeom || apClosure->punderarmorObj == apGeom->m_pkParent;
-        bool bModified = Contains(apClosure->armorObjsToScale, apGeom) ||
+        bool isOverarmor = Contains(apClosure->armorObjsToScale, apGeom) ||
                          Contains(apClosure->armorObjsToScale, apGeom->m_pkParent);
         TESNPC::ScaleSkinBones(pSkin, apClosure->apBoneScaleMap,
-                               bModified ? apClosure->punderarmorScales : 0,
-                               apClosure->buseNeckFatAdjustment && (bModified || bFace) ? &apClosure->kneckFatAdjustment : 0);
+                               isOverarmor ? apClosure->punderarmorScales : 0,
+                               apClosure->buseNeckFatAdjustment && (isOverarmor || bFace) ? &apClosure->kneckFatAdjustment : 0);
     }
     return BSVisit::kContinue;
 }
@@ -12737,30 +12737,30 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_ConditionalRemoveAt_float_Alwa
 {
     bool bRemoved = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_float* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->pNext) {
+        BSTScatterTableEntry_unsigned_int_float* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_unsigned_int_float* pPrev = 0;
             do {
-                if (pEntry->Key == arKey) {
-                    bRemoved = arFunctor(pEntry->Value);
+                if (pentry->Key == arKey) {
+                    bRemoved = arFunctor(pentry->Value);
                     if (bRemoved) {
-                        BSTScatterTableEntry_unsigned_int_float* pNext = pEntry->pNext;
-                        if (pNext == pTerminator) {
+                        BSTScatterTableEntry_unsigned_int_float* pfree = pentry->pNext;
+                        if (pfree == pTerminator) {
                             if (pPrev)
                                 pPrev->pNext = pTerminator;
-                            pEntry->pNext = 0;
+                            pentry->pNext = 0;
                         } else {
-                            pEntry->pNext = 0;
-                            memcpy_s(pEntry, sizeof(*pEntry), pNext, sizeof(*pNext));
-                            pNext->pNext = 0;
+                            pentry->pNext = 0;
+                            memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pfree));
+                            pfree->pNext = 0;
                         }
                         ++uiFree;
                     }
                 } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->pNext;
+                    pPrev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bRemoved && pEntry != pTerminator);
+            } while (!bRemoved && pentry != pTerminator);
         }
     }
     return bRemoved;
@@ -12790,29 +12790,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry* apT
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->Value;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->Value;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->pNext = table->pTerminator;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -12842,29 +12842,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_TESN
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->Value;
-                    BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* next = entry->pNext;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->Value;
+                    BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->pNext = table->pTerminator;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -12899,31 +12899,31 @@ struct BSTScatterTableKernel {
 bool BSTScatterTableKernel::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apTable, uint32_t auiHashValue, const uint32_t& arKey, OutFunctor& arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* cur = &apTable[auiHashValue & (uiSize - 1)];
-        if (cur->pNext) {
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
             uint32_t k = arKey;
-            BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* prev = 0;
+            BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pprev = 0;
             do {
-                if (cur->Key == k) {
+                if (pentry->Key == k) {
                     removed = true;
                     (void)arFunctor;
-                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* next = cur->pNext;
-                    if (next == pTerminator) {
-                        if (prev) {
-                            prev->pNext = pTerminator;
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pfree = pentry->pNext;
+                    if (pfree == pTerminator) {
+                        if (pprev) {
+                            pprev->pNext = pTerminator;
                         }
-                        cur->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        cur->pNext = 0;
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform), next, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform), pfree, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != pTerminator);
+            } while (!removed && pentry != pTerminator);
         }
     }
     return removed;
@@ -12951,29 +12951,29 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_float(ScatterTable* table,
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_TESNPC_ptr_float* entry = &apTable[size_t(table->capacity - 1) & size_t(auiHashValue)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_TESNPC_ptr_float* pentry = &apTable[size_t(table->capacity - 1) & size_t(auiHashValue)];
+        if (pentry->pNext) {
             const void* wanted = arKey;
-            BSTScatterTableEntry_TESNPC_ptr_float* previous = 0;
+            BSTScatterTableEntry_TESNPC_ptr_float* pprev = 0;
             do {
-                if (entry->Key == wanted) {
-                    BSTScatterTableEntry_TESNPC_ptr_float* successor = entry->pNext;
+                if (pentry->Key == wanted) {
+                    BSTScatterTableEntry_TESNPC_ptr_float* pfree = pentry->pNext;
                     removed = true;
-                    if (successor == table->chainEnd) {
-                        if (previous)
-                            previous->pNext = table->chainEnd;
-                        entry->pNext = 0;
+                    if (pfree == table->chainEnd) {
+                        if (pprev)
+                            pprev->pNext = table->chainEnd;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), successor, sizeof(*entry));
-                        successor->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->chainEnd);
+            } while (!removed && pentry != table->chainEnd);
         }
     }
     return removed;
@@ -13224,9 +13224,9 @@ bool Unknown_Array::BSTArray_float_BSTArrayHeapAllocator_CopyTo_float_BSTArrayHe
             }
         }
         uint32_t index = 0;
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         for (auto& item : *this) {
-            if (index < oldSize) {
+            if (index < originalSize) {
                 arDestArray[index++] = item;
             } else {
                 Unknown_Functor functor;
@@ -13342,9 +13342,9 @@ bool BSTArray_CopyTo_TESBoundObject(const Unknown_Array* source, Unknown_Array* 
         arDestArray->BSTArray_TESBoundObject_BSTArrayHeapAllocator_SetSize(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {
@@ -13499,9 +13499,9 @@ struct ObjectArray
 
 int32_t Find_MenuOpenCloseEvent_ArrayEqualFunctor(const ObjectArray* arArray, Object* const& arValue, uint32_t aiStartIndex)
 {
-    const uint32_t count = arArray->count;
+    const uint32_t isize = arArray->count;
     int32_t found = -1;
-    for (uint32_t index = aiStartIndex; index < count && found == -1; ++index)
+    for (uint32_t index = aiStartIndex; index < isize && found == -1; ++index)
     {
         if (arArray->entries[index] == arValue)
             found = static_cast<int32_t>(index);
@@ -13532,10 +13532,10 @@ int32_t Find_BSTEventSink_MenuOpenCloseEvent(BSTArray_BSTEventSink_MenuOpenClose
 
 // @f4 0x1405c5600  bscore/bstarrayalg.h:197
 int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -13721,16 +13721,16 @@ struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6* arObjectArena, const void** arValue)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
     BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6_Page* block = it.block;
     while (current != end) {
         if (*current == *arValue)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->cBuffer + 6) {
             block = block->pNext;
             if (block)
@@ -13787,16 +13787,16 @@ struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6* arObjectArena, const void** arValue)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
     BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6_Page* block = it.block;
     while (current != end) {
         if (*current == *arValue)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->cBuffer + 6) {
             block = block->pNext;
             if (block)
@@ -15258,8 +15258,8 @@ int AddNpcsToListFunctor_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && AddNpcsToListFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
+    for (void* pform : list) {
+        if (pform != nullptr && AddNpcsToListFunctor_operator_call(arFunc, pform) == BSContainer::Stop) {
             break;
         }
     }
@@ -17090,16 +17090,16 @@ bool TESFile_GetChunkDataMap_unsigned_int_float(S8360Loader* loader, uint32_t ae
     const uint32_t count = reinterpret_cast<S8360LoaderData*>(loader)->chunkSize >> 2;
     MemoryManager_AutoScrapBuffer kkeysBuf(count * sizeof(uint32_t));
     MemoryManager_AutoScrapBuffer values(count * sizeof(uint32_t));
-    uint32_t* keyData = kkeysBuf.pPtr;
+    uint32_t* pkeysBuf = kkeysBuf.pPtr;
     uint32_t* valueData = values.pPtr;
     S8360Clear(&owner->map);
-    bool loaded = TESFile_GetChunkData_uint(loader, keyData, count * sizeof(uint32_t));
+    bool loaded = TESFile_GetChunkData_uint(loader, pkeysBuf, count * sizeof(uint32_t));
     if (loaded) {
         TESFile_NextChunk(loader);
         if (TESFile_GetTESChunk(loader) == aeValueChunkID && TESFile_GetChunkData_uint(loader, valueData, count * sizeof(uint32_t))) {
             loaded = true;
             for (uint32_t i = 0; i < count; ++i) {
-                BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableHeapAllocator(&owner->map, &keyData[i], &valueData[i]);
+                BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableHeapAllocator(&owner->map, &pkeysBuf[i], &valueData[i]);
             }
         } else {
             loaded = false;
@@ -17256,16 +17256,16 @@ struct ScrapTree {
 bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValueInvokedDetect(TreeNode *apNode, unsigned &aruiHeightModified,
                               Promotion &arAccum, const Entry &arKey, void *arValue,
                               ExistingValue &arPreviousValue, bool abRequireUnique) {
-  unsigned size = apNode->uiUsedEntries;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    unsigned mid = (lo + hi) >> 1;
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    unsigned mid = (uileft + hi) >> 1;
     if (arKey.key <= apNode->Entries[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->Entries[hi] == arKey) {
+  if (hi < uiused && apNode->Entries[hi] == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.uiUniqueKey = 0;
       return true;
@@ -17275,21 +17275,21 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValue
   }
   Promotion accum;
   accum.pNode = 0;
-  TreeNode *child = apNode->pNodes[hi];
-  if (child) {
+  TreeNode *pnextNode = apNode->pNodes[hi];
+  if (pnextNode) {
     bool ok =
-        BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValueInvokedDetect(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+        BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValueInvokedDetect(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < 6) {
-    apNode->BSTBTreePolicy_ShiftRight_BGSCharacterMorph(hi, size);
+  if (uiused < 6) {
+    apNode->BSTBTreePolicy_ShiftRight_BGSCharacterMorph(hi, uiused);
     new (apNode->Entries + hi) Entry(accum.key);
     apNode->pNodes[hi + 1] = accum.pNode;
-    apNode->uiUsedEntries = size + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -17370,15 +17370,15 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
 bool BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *arpNode;
+    Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int status = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (status != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValueInvokedDetect(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         Node* n = self->pAvailNodes;
         if (n != 0) {
             self->pAvailNodes = n->f30;
@@ -17387,13 +17387,13 @@ bool BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_BSTScrapSet(BSTBTreePoli
             self->uiAllocatedSize += 6;
         }
         n->uiUsedEntries = 1;
-        n->f30 = cur;
+        n->f30 = pnode;
         n->f00 = accum.Entry;
         n->f38 = accum.pNode;
         *arpNode = n;
     }
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_BSTScrapSet
 
@@ -17505,17 +17505,17 @@ struct BSTScatterTableBase
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
 void BSTScatterTableBase::ClearEntries(void (*aFunctor)(BSTScatterTableEntry_unsigned_int_float *, unsigned int *), unsigned char abFreeMemory)
 {
-    BSTScatterTableEntry_unsigned_int_float *node = this->pTable;
+    BSTScatterTableEntry_unsigned_int_float *pentry = this->pTable;
 
-    if (node != 0) {
+    if (pentry != 0) {
         unsigned int uisize = this->uiSize;
         while (uisize != 0) {
             --uisize;
-            if (node->pNext != 0) {
-                aFunctor(node, &node->Value);
-                node->pNext = 0;
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
             }
-            ++node;
+            ++pentry;
         }
 
         if (abFreeMemory) {
@@ -17590,16 +17590,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TESNPC_float(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -17647,15 +17647,15 @@ struct BSTScatterTableBase {
 
 void BSTScatterTableBase_KillTable_TESNPC_BGSHeadPart(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry*, void**), bool abFreeMemory)
 {
-    BSTScatterTableEntry* element = self->pTable;
-    if (element) {
+    BSTScatterTableEntry* pentry = self->pTable;
+    if (pentry) {
         uint32_t uisize = self->uiSize;
         while (uisize--) {
-            if (element->pNext) {
-                aFunctor(element, &element->Value);
-                element->pNext = nullptr;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = nullptr;
             }
-            ++element;
+            ++pentry;
         }
         if (abFreeMemory) {
             void* storage = self->pTable;
@@ -17685,16 +17685,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TESNPC_Actor(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -17740,18 +17740,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BODY_MORPH_REGION(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -18031,32 +18031,32 @@ struct BSTBTreePolicy_Node
 // searching each level; true if a key compares equal, false at a null child.
 bool BSTBTreePolicy_Search_BGSCharacterMorph(BSTBTreePolicy_Node const * apNode, TESObjectREFR * const & arKey, NoOpSearchFunctor & arFunctor)
 {
-    BSTBTreePolicy_Node const * pNode = apNode;
+    BSTBTreePolicy_Node const * pnode = apNode;
     bool bResult = false;
     for (;;)
     {
-        unsigned int uiCount = pNode->uiUsedEntries;
+        unsigned int uiCount = pnode->uiUsedEntries;
         unsigned int uiLow = 0;
-        unsigned int uiHigh = uiCount;
+        unsigned int uiright = uiCount;
         if (uiCount)
         {
             TESObjectREFR * pKey = arKey;
-            while (uiLow < uiHigh)
+            while (uiLow < uiright)
             {
-                unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (pKey <= pNode->Entries[uiMid])
-                    uiHigh = uiMid;
+                unsigned int uiindex = (uiLow + uiright) >> 1;
+                if (pKey <= pnode->Entries[uiindex])
+                    uiright = uiindex;
                 else
-                    uiLow = uiMid + 1;
+                    uiLow = uiindex + 1;
             }
-            if (uiHigh < uiCount && pNode->Entries[uiHigh] == pKey)
+            if (uiright < uiCount && pnode->Entries[uiright] == pKey)
             {
                 bResult = true;
                 break;
             }
         }
-        pNode = pNode->pNodes[uiHigh];
-        if (!pNode)
+        pnode = pnode->pNodes[uiright];
+        if (!pnode)
             break;
     }
     return bResult;
@@ -18095,13 +18095,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue, uint64_t* arPreviousValueHandler) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            entry->Set(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* cur = entry;
+            BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     *arPreviousValueHandler = cur->Value;
@@ -18116,18 +18116,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* entrie
                 BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_TESNPC_Actor(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_TESNPC_ptr_Actor_ptr* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESNPC_ptr_Actor_ptr), entry, sizeof(BSTScatterTableEntry_TESNPC_ptr_Actor_ptr));
-                        home->pNext = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESNPC_ptr_Actor_ptr), phead, sizeof(BSTScatterTableEntry_TESNPC_ptr_Actor_ptr));
+                        pcoll->pNext = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -18198,16 +18198,16 @@ bool BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(BSTScatterTableK
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_float* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_float* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -18279,16 +18279,16 @@ bool BSTScatterTableKernel_SetAt_TESNPC_float_NoOpPreviousValueFunctor(BSTScatte
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESNPC_ptr_float* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_TESNPC_ptr_float* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -18329,13 +18329,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_No
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -18349,22 +18349,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_No
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESNPC_BGSHeadPart(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -18433,16 +18433,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BODY_MORPH_REGION(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BODY_MORPH_REGION(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -18622,21 +18622,21 @@ int TESNPC_lambda_58b78af5_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_58b78af5(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = TESNPC_lambda_58b78af5_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = TESNPC_lambda_58b78af5_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_58b78af5(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_58b78af5(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_58b78af5
 
@@ -20505,8 +20505,8 @@ int TESNPCHelper_MergeHeadPartsFunctor::TESNPCHelper_MergeHeadPartsFunctor_opera
     if (part)
     {
         bool used = (*puiUsedFlags & (1 << part->index)) != 0;
-        bool unselected = !IsSelectedValue(part->index);
-        if (!used || unselected)
+        bool bforceAllowed = !IsSelectedValue(part->index);
+        if (!used || bforceAllowed)
         {
             pHeadPartA->AddUnique(apPart);
             *puiUsedFlags |= 1 << part->index;

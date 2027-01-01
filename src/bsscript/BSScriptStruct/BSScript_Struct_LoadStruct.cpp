@@ -182,11 +182,11 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
     if (headerValid && ReadValue(aStorage, savedCount)) {
         success = true;
         BSTObjectArena<unsigned, BSTObjectArenaScrapAlloc, 32> kvarIndexArray;
-        bool indexValid = false;
+        bool bhasVarArray = false;
         if (apStructToLoad) {
             const BSFixedString& name = apStructToLoad->pType.pPtr->sName;
-            indexValid = aSaveLoadInterface.GetReadableTypeTable()->GetTypeIndexArray(name, kvarIndexArray);
-            if (!indexValid) {
+            bhasVarArray = aSaveLoadInterface.GetReadableTypeTable()->GetTypeIndexArray(name, kvarIndexArray);
+            if (!bhasVarArray) {
                 char serrorText[1024];
                 BSsprintf(serrorText, sizeof(serrorText), "Could not find type %s in the type table in save", apStructToLoad->pType.pPtr->sName.QString());
                 arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_WARNING);
@@ -196,7 +196,7 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
         for (unsigned i = 0; success && i < savedCount; ++i) {
             Variable kvariableRead;
             success = kvariableRead.ReadVariable(aStorage, aSaveLoadInterface, arVM, arbDataValid);
-            if (apStructToLoad && indexValid) {
+            if (apStructToLoad && bhasVarArray) {
                 if (success) {
                     if (it != kvarIndexArray.end()) {
                         unsigned uivarIndex = *it;

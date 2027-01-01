@@ -1547,12 +1547,12 @@ void PipboyPlayerInfoData_UpdateCarryWeightData(PipboyPlayerInfoData* data);    
 uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, const Event* arEvent)
 {
     if (arEvent->hOwner == hPlayer_2) {
-        BGSInventoryItem* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEvent->hItem);
-        if (entry) {
-            if (TESContainer_IsGold(entry->pObject)) {
+        BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEvent->hItem);
+        if (pitem) {
+            if (TESContainer_IsGold(pitem->pObject)) {
                 PipboyPlayerInfoData_UpdateGoldData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
             } else {
-                uint8_t type = entry->pObject->cFormType;
+                uint8_t type = pitem->pObject->cFormType;
                 if (type == 0x2b) {
                     PipboyPlayerInfoData_FillWeaponData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
                 } else if (type == 0x1d) {
@@ -1773,12 +1773,12 @@ int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* arItem)
     Handle* hb = (Handle*)arItem;
     int uiStackID = BGSInventoryItem_GetEquippedStackID(arItem);
     void* pstack = BGSInventoryItem_GetStackAt(arItem, uiStackID);
-    int r = PipboyInventoryData_GetItemIconID(hb->entry, pstack);
+    int iconID = PipboyInventoryData_GetItemIconID(hb->entry, pstack);
     __annotation(L"");
     unsigned char kind = ((const unsigned char*)hb->entry)[0x1a];
-    unsigned char isPlus = (kind == 0x2b);
-    unsigned char* pIsPlus = &isPlus;
-    unsigned int rangeVal = (unsigned int)(r - 0x1e);
+    unsigned char addDamage = (kind == 0x2b);
+    unsigned char* pIsPlus = &addDamage;
+    unsigned int rangeVal = (unsigned int)(iconID - 0x1e);
     if (rangeVal > 0xa && *pIsPlus)
     {
         PipboyInventoryUtils_FillDamageTypeInfo(arItem, pstack, *a);
@@ -1939,12 +1939,12 @@ public:
 uint32_t BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add_int_float(ScrapArray* array, uint32_t aP0, float aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(BSTTuple_unsigned_int_float));
-    if (index != 0xffffffff)
+    uint32_t iindex = array->base.AddUninitialized(functor, array->capacity, sizeof(BSTTuple_unsigned_int_float));
+    if (iindex != 0xffffffff)
     {
-        new (&array->data[index]) BSTTuple_unsigned_int_float(aP0, aP1);
+        new (&array->data[iindex]) BSTTuple_unsigned_int_float(aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add_int_float
 
@@ -3308,15 +3308,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add
 

@@ -683,14 +683,14 @@ void TESModel_QueueAddons(const TESModel& list, QueuedFile* apParent, uint32_t a
 
     (*BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedtex))->defer = false;
     for (uint32_t i = 0; i < list.uiNumAddons; ++i) {
-        BGSAddonNode* model = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, list.pAddonsA[i]);
-        if (model && !(model->Data_cFlags & 2)) {
-            TESModel_QueueTextures(model->model, &queuedtex, auiLoadLevel);
+        BGSAddonNode* paddon = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, list.pAddonsA[i]);
+        if (paddon && !(paddon->Data_cFlags & 2)) {
+            TESModel_QueueTextures(paddon->model, &queuedtex, auiLoadLevel);
             ResourceBatch* modelBatch = *BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(&queuedmodel);
-            TESModelDB_TESQueuedHandles_AddRequest(modelBatch, model->model, &args);
-            TESObjectLIGH* detail = model->pLight;
-            if (detail && BSFixedString_QLength(&detail->kGoboTexture_TextureName)) {
-                void* path = BSFixedString_QString(&detail->kGoboTexture_TextureName);
+            TESModelDB_TESQueuedHandles_AddRequest(modelBatch, paddon->model, &args);
+            TESObjectLIGH* plight = paddon->pLight;
+            if (plight && BSFixedString_QLength(&plight->kGoboTexture_TextureName)) {
+                void* path = BSFixedString_QString(&plight->kGoboTexture_TextureName);
                 BSTextureDB_QueuedHandles_AddRequest_char(*BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedtex), path, true, false, 0, false, false, true);
             }
         }
@@ -1195,11 +1195,11 @@ uint32_t BSResource_IDArrayScrap::Add(const ID& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ID));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<ID*>(data)[index]) ID(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ID));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<ID*>(data)[iindex]) ID(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add
 
@@ -1229,11 +1229,11 @@ uint32_t BSResource_IDArray::Add(const ID& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ID));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<ID*>(data)[index]) ID(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ID));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<ID*>(data)[iindex]) ID(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_TESModel
 

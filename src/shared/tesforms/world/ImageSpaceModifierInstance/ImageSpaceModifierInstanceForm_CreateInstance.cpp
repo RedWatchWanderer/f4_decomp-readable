@@ -87,7 +87,7 @@ public:
 // Creates an ImageSpaceModifierInstanceForm matching the given editor ID.
 // src: PC_PDB_2019 0x140396710
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::CreateInstance(const BSFixedString& arIModName) {
-    ImageSpaceModifierInstanceForm* pResult = nullptr;
+    ImageSpaceModifierInstanceForm* pnewMod = nullptr;
     TESImageSpaceModifier* pFound = nullptr;
     BSTArray<TESForm*>& rArr = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayIMAD;
     TESForm** it = rArr.begin();
@@ -100,10 +100,10 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::CreateInstance(c
                 break;
             }
         }
-        pResult = nullptr;
+        pnewMod = nullptr;
         if (pFound) {
-            pResult = new ImageSpaceModifierInstanceForm(pFound, 1.0f, nullptr);
+            pnewMod = new ImageSpaceModifierInstanceForm(pFound, 1.0f, nullptr);
         }
     }
-    return pResult;
+    return pnewMod;
 }

@@ -1154,19 +1154,19 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
         else
         {
             Actor* pcasterActor = GetCasterAsActor();
-            Object6* effect = MagicItem_GetAVEffect(pcurrentSpell);
-            unsigned int spellType = pcurrentSpell->GetSpellType();
-            bool isShout = spellType == 8;
-            if (pcasterActor && effect && !isShout)
+            Object6* pavEffect = MagicItem_GetAVEffect(pcurrentSpell);
+            unsigned int espellType = pcurrentSpell->GetSpellType();
+            bool bingredient = espellType == 8;
+            if (pcasterActor && pavEffect && !bingredient)
             {
-                TESForm* sound = MagicSystem_GetMagicFailureSound(spellType);
+                TESForm* sound = MagicSystem_GetMagicFailureSound(espellType);
                 if (sound)
                     Actor_PlayASound(pcasterActor, new (&soundHandle) BSSoundHandle, sound, true);
             }
             const char* pfailureReason = MagicSystem_GetCannotCastString(ereason);
             if (pcasterActor && pcasterActor == TESObjectREFR_pPlayerRefr)
             {
-                if (!isShout || pcurrentSpell->IsFood())
+                if (!bingredient || pcurrentSpell->IsFood())
                     SendHUDMessage_ShowHUDMessage(pfailureReason, nullptr, true, true);
             }
             MagicCaster_InterruptCast(reinterpret_cast<CastCaster*>(this), true);
@@ -1267,19 +1267,19 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
     ((SelfCallArgFn)self->unk00[0x11])(self, spell);
     MagicCaster_SetDesiredTarget(self, params->pTarget);
 
-    void* provider = params->pTarget;
+    void* ptarget = params->pTarget;
     if (MagicItem_IsPermanent(params->pSpell))
     {
-        if (provider == 0)
+        if (ptarget == 0)
         {
             VTableObject* targetObject = (VTableObject*)params->pSpell;
             if (((TargetCheckFn)targetObject->unk00[0x6b])(targetObject) != 0)
                 goto failure;
-            provider = ((SelfFetchFn)self->unk00[0xc])(self);
-            if (provider == 0)
+            ptarget = ((SelfFetchFn)self->unk00[0xc])(self);
+            if (ptarget == 0)
                 goto failure;
         }
-        VTableObject* providerObject = (VTableObject*)provider;
+        VTableObject* providerObject = (VTableObject*)ptarget;
         void* pmagicTarget = ((ProviderGetFn)providerObject->unk00[0x7d])(providerObject);
         if (pmagicTarget == 0)
             goto failure;
@@ -1302,7 +1302,7 @@ accepted:
     {
         CompletionFn completion = (CompletionFn)params->pSuccessCallback;
         if (completion != 0)
-            completion(params->pSpell, provider, params->SuccessCallbackPayload);
+            completion(params->pSpell, ptarget, params->SuccessCallbackPayload);
     }
     goto exit;
 failure:
@@ -1479,27 +1479,27 @@ public:
 };
 // src: PC_PDB_2019 0x140c65870
 void MagicCaster::ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, EffectItem *apDominantEffect) {
-  float height = GetHeight(apTargetActor);
-  NiPoint3 target(apTargetActor->data.Location);
-  target.z += height * 0.75f;
-  float power;
+  float fActorHeight = GetHeight(apTargetActor);
+  NiPoint3 targetCenter(apTargetActor->data.Location);
+  targetCenter.z += fActorHeight * 0.75f;
+  float fmagnitude;
   if (apDominantEffect && apDominantEffect->pEffectSetting && apDominantEffect->pEffectSetting->data_pExplosion)
-    power = apDominantEffect->pEffectSetting->data_pExplosion->GetData()->fForce;
+    fmagnitude = apDominantEffect->pEffectSetting->data_pExplosion->GetData()->fForce;
   else
-    power = 0.0f;
-  if (power > fMagicExplosionPowerMax.uValue.f)
-    power = fMagicExplosionPowerMax.uValue.f;
-  if (power > fMagicExplosionPowerMin.uValue.f) {
-    AIProcess_KnockExplosion(apTargetActor->pCurrentProcess, apTargetActor, aSourceLoc, power);
-  } else if (power > 0.0f) {
+    fmagnitude = 0.0f;
+  if (fmagnitude > fMagicExplosionPowerMax.uValue.f)
+    fmagnitude = fMagicExplosionPowerMax.uValue.f;
+  if (fmagnitude > fMagicExplosionPowerMin.uValue.f) {
+    AIProcess_KnockExplosion(apTargetActor->pCurrentProcess, apTargetActor, aSourceLoc, fmagnitude);
+  } else if (fmagnitude > 0.0f) {
     TESObjectREFR *caster = methods->GetCaster(this);
     if (caster) {
-      NiAVObject *root = Methods(caster)->Get3D(caster);
-      if (root) {
+      NiAVObject *pav = Methods(caster)->Get3D(caster);
+      if (pav) {
         PackedTransform t;
-        PackedTransform::inverse(root->world, t);
+        PackedTransform::inverse(pav->world, t);
         t.apply(aSourceLoc);
-        t.apply(target);
+        t.apply(targetCenter);
       }
     }
   }
@@ -1805,9 +1805,9 @@ void* MagicCaster_GetMagicCasterByNumericID()
     MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
     if (pform)
     {
-        MagicCaster_GetMagicCasterByNumericID_Target* target = pform->IsReference();
-        if (target)
-            return target->GetMagicCaster(4);
+        MagicCaster_GetMagicCasterByNumericID_Target* pref = pform->IsReference();
+        if (pref)
+            return pref->GetMagicCaster(4);
     }
     return NULL;
 }
@@ -2845,18 +2845,18 @@ public:
 
 void MagicCaster::PrepareSound(MagicSystem::SoundID aeID, MagicItem* apSpell)
 {
-	MagicItem* pSpell = apSpell ? apSpell : pCurrentSpell;
-	EffectSetting* pavEffect = pSpell ? pSpell->GetAVEffect() : NULL;
-	BGSSoundDescriptorForm* pSound = pavEffect ? pavEffect->GetSound(aeID) : NULL;
+	MagicItem* pspell = apSpell ? apSpell : pCurrentSpell;
+	EffectSetting* pavEffect = pspell ? pspell->GetAVEffect() : NULL;
+	BGSSoundDescriptorForm* psound = pavEffect ? pavEffect->GetSound(aeID) : NULL;
 
 	BSSoundHandle& handle = hSounds[aeID];
 	handle.Release(true);
 
 	TESObjectREFR* pcasterStatsObject = GetCasterRefr();
-	if (pSound && pcasterStatsObject)
+	if (psound && pcasterStatsObject)
 	{
 		float fdist = BSAudioManager_QInstance()->GetListenerDistance(PositionOf(pcasterStatsObject));
-		BSAudioManager_QInstance()->GetSoundHandle(handle, *pSound, fdist, 0, NULL);
+		BSAudioManager_QInstance()->GetSoundHandle(handle, *psound, fdist, 0, NULL);
 		handle.SetObjectToFollow(pcasterStatsObject->Get3D());
 	}
 }
@@ -3789,10 +3789,10 @@ struct KindFilter
 bool KindFilter::Accepts(MagicItem* apItemToCast) const
 {
     if (apItemToCast && MagicItem_IsPermanent(apItemToCast)) {
-        uint32_t kind = apItemToCast->GetSpellType();
-        uint32_t requiredKind = GetRequired();
-        uint32_t excludedKind = GetExcluded();
-        if (kind == requiredKind || (requiredKind == 14 && kind != excludedKind))
+        uint32_t espellType = apItemToCast->GetSpellType();
+        uint32_t eincludeType = GetRequired();
+        uint32_t eexcludeType = GetExcluded();
+        if (espellType == eincludeType || (eincludeType == 14 && espellType != eexcludeType))
             return true;
     }
     return false;
@@ -4033,13 +4033,13 @@ struct Cls {
 extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uint32_t start, void* value)
 {
     uint32_t isize = self->iSize;
-    uint32_t idx = 0xFFFFFFFF;
-    for (uint32_t i = start; i < isize && idx == 0xFFFFFFFF; ++i) {
+    uint32_t iretIndex = 0xFFFFFFFF;
+    for (uint32_t i = start; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
         if (Projectile_FindMatchingProjectileFunctor_operator_call(value, &self->pBuffer[i], key)) {
-            idx = i;
+            iretIndex = i;
         }
     }
-    return idx;
+    return iretIndex;
 }
 
 // @f4 0x140c694d0  bscore/BSTArray.h:676
@@ -4205,15 +4205,15 @@ struct ReleaseSoundFunctor
 
 void ReleaseSoundFunctor::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor()
 {
-    int i = 0;
+    int eid = 0;
     do
     {
         MagicCaster* t = rCaster;
-        SlotEntry* e = t->hSounds_pBuffer + static_cast<uint32_t>(i);
+        SlotEntry* e = t->hSounds_pBuffer + static_cast<uint32_t>(eid);
         if (BSSoundHandle_IsValid(e))
-            BSSoundHandle_Release(t->hSounds_pBuffer + static_cast<uint32_t>(i), 1);
-        ++i;
-    } while (i <= 4);
+            BSSoundHandle_Release(t->hSounds_pBuffer + static_cast<uint32_t>(eid), 1);
+        ++eid;
+    } while (eid <= 4);
 }
 }   // namespace ns_EffectSetting_ForEachCastingSound_ReleaseSoundFunctor
 
@@ -4223,13 +4223,13 @@ uint64_t BSSoundHandle_Stop(uint64_t, uint64_t);
 
 uint64_t EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 {
-    uint32_t loopValue1 = 0;
+    uint32_t eid = 0;
     for (;;) {
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(functor);
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
-        const uint64_t callResult271 = BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(loopValue1) * 8), value191);
-        loopValue1 = (loopValue1 + 1);
-        if (static_cast<int32_t>(loopValue1) <= static_cast<int32_t>(4)) {
+        const uint64_t callResult271 = BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
+        eid = (eid + 1);
+        if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
             continue;
         } else {
             return callResult271;
@@ -4698,13 +4698,13 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 	uint32_t uiHandle = aHandle.uiHandle;
 	if (uiHandle)
 	{
-		uint32_t uiIndex = uiHandle & 0x1fffff;
+		uint32_t iindex = uiHandle & 0x1fffff;
 		uint32_t uiAge = uiHandle & 0x3e00000;
-		HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-		spSmartPointerOut.Set(pEntry->pObject ? static_cast<TESObjectREFR*>(pEntry->pObject) : 0);
-		if ((pEntry->uiHandle & 0x4000000) == 0
-			|| (pEntry->uiHandle & 0x3e00000) != uiAge
-			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != uiIndex)
+		HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
+		spSmartPointerOut.Set(arrayEntry->pObject ? static_cast<TESObjectREFR*>(arrayEntry->pObject) : 0);
+		if ((arrayEntry->uiHandle & 0x4000000) == 0
+			|| (arrayEntry->uiHandle & 0x3e00000) != uiAge
+			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != iindex)
 		{
 			aHandle.uiHandle = 0;
 			spSmartPointerOut = 0;

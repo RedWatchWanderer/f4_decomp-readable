@@ -40,7 +40,7 @@ public:
 template <>
 bool BSTValueEventSource<CurrentRadsDisplayMagnitude>::SetValueIfDifferent(const float& arValue)
 {
-    BSAutoLock<BSSpinLock> guard(DataLock);
+    BSAutoLock<BSSpinLock> locker(DataLock);
     const bool changed = !(OptionalValue == arValue);
     if (changed & changed) {
         OptionalValue = arValue;
@@ -88,7 +88,7 @@ public:
 template <>
 bool BSTValueEventSource<CurrentRadsPercentOfLethal>::SetValueIfDifferent(const float& arValue)
 {
-    BSAutoLock<BSSpinLock> guard(DataLock);
+    BSAutoLock<BSSpinLock> locker(DataLock);
     const bool changed = !(OptionalValue == arValue);
     if (changed & changed) {
         OptionalValue = arValue;

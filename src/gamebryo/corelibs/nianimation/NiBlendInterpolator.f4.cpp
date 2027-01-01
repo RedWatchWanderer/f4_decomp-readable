@@ -84,8 +84,8 @@ void NiBlendInterpolator::LoadBinary(NiStream& kStream)
         kStream.m_pkIstr->Read(m_fHighSumOfWeights);
         kStream.m_pkIstr->Read(m_fNextHighSumOfWeights);
         kStream.m_pkIstr->Read(m_fHighEaseSpinner);
-        for (uint8_t i = 0; i < m_ucArraySize; ++i)
-            NiBlendInterpolator_InterpArrayItem_LoadBinary(&m_pkInterpArray[i], kStream);
+        for (uint8_t uc = 0; uc < m_ucArraySize; ++uc)
+            NiBlendInterpolator_InterpArrayItem_LoadBinary(&m_pkInterpArray[uc], kStream);
         m_pkSingleInterpolator = NiStream_ResolveLinkID(&kStream);
     }
 }

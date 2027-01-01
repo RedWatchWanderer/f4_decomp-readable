@@ -204,12 +204,12 @@ void GetEntry<char>(BSStringPool::Entry*& apResult, const char* apString, bool a
         : HashCaseInsensitive(apString, table, count);
     uint32_t byteLength = count + 1;
 
-    AlignedLock* csBucketPtr;
+    AlignedLock* CRCLock;
     BSStringPool::Entry* pentry = 0;
     {
         Sleeper sleeper;
-        csBucketPtr = &pool->GetLock(csHash);
-        AlignedLock& csBucket = *csBucketPtr;
+        CRCLock = &pool->GetLock(csHash);
+        AlignedLock& csBucket = *CRCLock;
         for (;;)
         {
             csBucket.AcquireRead(sleeper);
@@ -292,7 +292,7 @@ void GetEntry<char>(BSStringPool::Entry*& apResult, const char* apString, bool a
     }
 
     {
-        AlignedLock& csBucket = *csBucketPtr;
+        AlignedLock& csBucket = *CRCLock;
         Sleeper sleeper;
         bool done;
         do

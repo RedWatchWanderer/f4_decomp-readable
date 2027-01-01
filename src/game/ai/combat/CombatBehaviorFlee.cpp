@@ -1064,7 +1064,7 @@ public:
 // src: PC_PDB_2019 0x14113e370
 bool CombatPathingGoalPolicyFlee::IsGoal(const CombatNavmeshSearchNode& arNode)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (CombatPathingGoalPolicyRetreat::IsGoal(arNode))
     {
         if (!(arNode.pNavmesh->Triangles_pBuffer[arNode.usTriangle].ucTraversalFlags & 4) || !(pSearch->spRequest->ActorAttributes_ucTraversalFlags & 1))
@@ -1074,10 +1074,10 @@ bool CombatPathingGoalPolicyFlee::IsGoal(const CombatNavmeshSearchNode& arNode)
             CombatThreatMap* pThreatMap = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
             float fRadius = pRequest->ActorAttributes_fRadius;
             if (!pThreatMap->CheckLocationForThreats(pRequest->hActor, arNode.kLocation, fRadius, fDistance / pRequest->GetSpeed()))
-                bResult = true;
+                bresult = true;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatPathingGoalPolicyFlee_IsGoal
 
@@ -2336,18 +2336,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x100);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA8);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -2355,16 +2355,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCove
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0xC8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x70);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover
 
@@ -2415,18 +2415,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlee(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlee(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlee_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlee_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -2434,16 +2434,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee(Act
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorFlee_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorFlee_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x78);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee
 
@@ -4977,11 +4977,11 @@ BSTTuple<TESObjectREFR*, AITimeStamp> CombatBlackboard::GetValue<BSTTuple<TESObj
     const CombatBlackboardKey<BSTTuple<TESObjectREFR*, AITimeStamp> >& arKey) const
 {
     BSAutoReadLock lock(&Lock);
-    uint32_t uiOffset = 0;
+    uint32_t uioffset = 0;
     char buffer[sizeof(RefTimeStamp)];      // cleared storage for the default value
     memset(buffer, 0, sizeof(buffer));
-    const RefTimeStamp& rvalue = Map.m_table.GetAt(&arKey, uiOffset) && !(uiOffset & 0xf0000000)
-                                    ? *(const RefTimeStamp*)Stack.GetData(uiOffset)
+    const RefTimeStamp& rvalue = Map.m_table.GetAt(&arKey, uioffset) && !(uioffset & 0xf0000000)
+                                    ? *(const RefTimeStamp*)Stack.GetData(uioffset)
                                     : *new (buffer) RefTimeStamp();
     RefTimeStamp value = rvalue;
     lock.Release();
@@ -7990,8 +7990,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee(void* obj
 void CombatStaticBlackboard_dtor_CombatBehaviorContextFlee(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
@@ -14107,10 +14107,10 @@ public:
 template <class T>
 void CombatBehaviorTreeCreateContextNode<T>::Exit(CombatBehaviorThread* apThread) const
 {
-    CombatBehaviorStack::ObjectPtr kPrevious = apThread->Stack.Pop<CombatBehaviorStack::ObjectPtr>();
+    CombatBehaviorStack::ObjectPtr ppreviousContextPtr = apThread->Stack.Pop<CombatBehaviorStack::ObjectPtr>();
     apThread->GetCurrentObject().Get<T>()->Exit();
     apThread->Stack.Deallocate<T>();
-    apThread->ContextPtr = kPrevious;
+    apThread->ContextPtr = ppreviousContextPtr;
 }
 
 // src: PC_PDB_2019 0x141149690

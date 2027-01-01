@@ -2583,7 +2583,7 @@ void WorkshopMenu::UpdateDisplayName() {
     Value displayPath;
     NiPointer<TESObjectREFR> spref;
     RefHandleManager::GetSmartPointer(Workshop_hPlacementItem, spref);
-    bool bneedsRepair = Workshop::ItemNeedsRepair(spref);
+    bool bdestroyed = Workshop::ItemNeedsRepair(spref);
     char path[260] = "\0";
     char delimeter[2] = ";";
     if (Workshop::GetPathTextToWorkshopMenuNode(path, delimeter)) {
@@ -2621,7 +2621,7 @@ void WorkshopMenu::UpdateDisplayName() {
             name = spref ? spref->GetDisplayFullName() : "";
         }
         MenuObj.SetMember("displayName", name);
-    } else if ((pnode && !pnode->pRecipe && !bneedsRepair) || bInEditMode) {
+    } else if ((pnode && !pnode->pRecipe && !bdestroyed) || bInEditMode) {
         name = bInEditMode ? "" : (pkeyword ? TESFullName::GetFullName(pkeyword) : sMisc.uValue.str);
         MenuObj.SetMember("displayName", name);
     } else if (MenuObj.IsDisplayObject()) {
@@ -3840,8 +3840,8 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
     NiPointer<TESObjectREFR> spref;
     RefHandleManager::GetSmartPointer(Workshop_hPlacementItem, spref);
     Workshop::WorkshopMenuNode* pNode = abStringingWire ? &Workshop_WireNode : Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
-    BGSConstructibleObject* pRefRecipe = spref ? Workshop::GetRecipe(*spref) : 0;
-    BGSConstructibleObject* pRecipe = !spref || (pNode->pRecipe && pNode->pRecipe == pRefRecipe) ? pNode->pRecipe : 0;
+    BGSConstructibleObject* pplacementItemRecipe = spref ? Workshop::GetRecipe(*spref) : 0;
+    BGSConstructibleObject* precipe = !spref || (pNode->pRecipe && pNode->pRecipe == pplacementItemRecipe) ? pNode->pRecipe : 0;
 
     NiPointer<TESObjectREFR> spworkshop;
     RefHandleManager::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
@@ -3851,7 +3851,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
     {
         cardType = ICT_LOGIC_GATE;
     }
-    else if (!pRecipe && spref)
+    else if (!precipe && spref)
     {
         scrappable = Workshop::IsReferenceWithinBuildableArea(*spworkshop, *spref) && Workshop::WorkshopCanScrapRef(*spref, false)
             && !Workshop::QNewItemMode();
@@ -3877,18 +3877,18 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         MenuObj.SetMember("requirementsText", QCardText(cardType));
         UpdateDisplayName();
     }
-    else if (cardType != ICT_SCRAP && (pRecipe || bdestroyed))
+    else if (cardType != ICT_SCRAP && (precipe || bdestroyed))
     {
-        if (!pRecipe)
-            pRecipe = Workshop::GetRecipe(*spref);
+        if (!precipe)
+            precipe = Workshop::GetRecipe(*spref);
 
-        if (pRecipe)
+        if (precipe)
         {
             NiPointer<TESObjectREFR> spworkshopsharedcont = Workshop::QSharedWorkshopContainer().get();
             RequirementVisitor kVisitor = { &scrappable, this, &spworkshopsharedcont, &bdestroyed, &spref, &cardType, &entryList };
-            if (pRecipe->pRequiredItemA)
+            if (precipe->pRequiredItemA)
             {
-                const BSTArray<RequiredItem, BSTArrayHeapAllocator>& rItems = *pRecipe->pRequiredItemA;
+                const BSTArray<RequiredItem, BSTArrayHeapAllocator>& rItems = *precipe->pRequiredItemA;
                 for (const RequiredItem *pItem = rItems.begin(), *pEnd = rItems.end(); pItem != pEnd; ++pItem)
                 {
                     if (!WorkshopMenu_lambda_5eb2d4b7_operator_call(&kVisitor, pItem->pComponent, pItem->uiCount))
@@ -3934,8 +3934,8 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             bAssigned = true;
         }
 
-        const bool bRequiresWorker = spref->HasKeyword(WorkShopObject_DO_pForm, 0);
-        obj.SetMember("requiresWorker", bRequiresWorker);
+        const bool brequiresWorker = spref->HasKeyword(WorkShopObject_DO_pForm, 0);
+        obj.SetMember("requiresWorker", brequiresWorker);
         const float fPowerRequired = QActorValue(*spref, &ActorValue::pPowerRequired);
         obj.SetMember("powerRequired", static_cast<unsigned int>(fPowerRequired));
         const bool bPowerRequired = PowerUtils::ItemCanBePowered(*spref);
@@ -3958,7 +3958,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             obj.SetMember("happyCount", static_cast<unsigned int>(fHappiness));
         }
 
-        if (bAssigned || bRequiresWorker || bPowerRequired
+        if (bAssigned || brequiresWorker || bPowerRequired
             || fPowerGenerated + fPowerRequired + fFood + fWater + fSafety + fHappiness > 0.0f)
         {
             MenuObj.SetMember("showIconCard", obj);
@@ -3967,10 +3967,10 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             if (bPowerRequired)
             {
                 pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bPowerWarning);
-                if (bRequiresWorker)
+                if (brequiresWorker)
                     pWorkshopMenuBase->RequiresIcon2->SetToHUDColor(bWorkerWarning);
             }
-            else if (bRequiresWorker)
+            else if (brequiresWorker)
             {
                 pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bWorkerWarning);
             }
@@ -3988,10 +3988,10 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
     UpdateDisplayName();
 
     Value descriptionText;
-    if (pRecipe)
+    if (precipe)
     {
         BSScrapArray<BGSPerk*> perksA;
-        nsWorkshopMenu::CollectPerksFromRecipe(*pRecipe, perksA);
+        nsWorkshopMenu::CollectPerksFromRecipe(*precipe, perksA);
         Value tmpArray;
         pUIMovie->CreateArray(&tmpArray);
         PerkVisitor kVisitor = { this, &tmpArray };
@@ -4003,7 +4003,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         MenuObj.SetMember("perkData", tmpArray);
 
         BSStringT_char_1 tmpString;
-        pRecipe->kDescription.Get(&tmpString, 0);
+        precipe->kDescription.Get(&tmpString, 0);
         descriptionText.SetString(tmpString.QString());
         MenuObj.SetMember("descriptionText", descriptionText);
     }
@@ -4618,10 +4618,10 @@ void WorkshopMenuGeometry::SetGeometryAlpha(const char* apName, float afAlpha)
     NiAVObject* pobj = pGlass->GetObjectByName(BSFixedString(apName));
     if (pobj)
     {
-        BSGeometry* pGeom = pobj->IsNode() ? pobj->IsNode()->m_kChildren_m_pBase[0]->IsGeometry() : pobj->IsGeometry();
-        if (pGeom)
+        BSGeometry* pgeo = pobj->IsNode() ? pobj->IsNode()->m_kChildren_m_pBase[0]->IsGeometry() : pobj->IsGeometry();
+        if (pgeo)
         {
-            BSEffectShaderProperty* psp = dynamic_cast<BSEffectShaderProperty*>(pGeom->pShaderProperty);
+            BSEffectShaderProperty* psp = dynamic_cast<BSEffectShaderProperty*>(pgeo->pShaderProperty);
             if (psp)
             {
                 psp->pMaterial->fAlpha = afAlpha;
@@ -4957,12 +4957,12 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
     Scaleform::GFx::Value perkInfo;
 
     BGSPerk* pFirstRank = 0;
-    for (BGSPerk* pPerk = apPerk; pPerk && pPerk->pNextPerk && !pFirstRank; ) {
+    for (BGSPerk* pcurrentPerk = apPerk; pcurrentPerk && pcurrentPerk->pNextPerk && !pFirstRank; ) {
         // Q14: the game reads this rank's level before stepping to the next rank
-        signed char cLevel = pPerk->data.cLevel;
-        pPerk = pPerk->pNextPerk;
-        if (cLevel > pPerk->data.cLevel)
-            pFirstRank = pPerk;
+        signed char clastLevel = pcurrentPerk->data.cLevel;
+        pcurrentPerk = pcurrentPerk->pNextPerk;
+        if (clastLevel > pcurrentPerk->data.cLevel)
+            pFirstRank = pcurrentPerk;
     }
     if (!pFirstRank)
         pFirstRank = apPerk;

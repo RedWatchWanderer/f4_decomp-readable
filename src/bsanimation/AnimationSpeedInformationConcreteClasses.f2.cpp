@@ -807,9 +807,9 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
     AdjustmentArena& arStateAdjustementToMakeA) const
 {
     AnimationSpeedInformationTypes::GraphSpeedInputResponse response = AnimationSpeedInformationTypes::GraphSpeedInputResponse::eNone;
-    int chosen = -1;
-    int fallback = -1;
-    unsigned int index = 0;
+    int uibinIndex = -1;
+    int uibestIndex = -1;
+    unsigned int ui = 0;
     bool negativeFound = false;
     float bestDelta = FLT_MAX;
 
@@ -820,42 +820,42 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 
         do
         {
-            if (chosen != -1 || negativeFound)
+            if (uibinIndex != -1 || negativeFound)
                 break;
 
-            unsigned int contourIndex = index;
+            unsigned int contourIndex = ui;
             AnimationSpeedContour* contour = ((AnimationSpeedContour**)ContourA.data)[contourIndex];
             if (contour)
             {
-                float delta = AnimationSpeedContour_CompareSpeedToContour(contour, &arRequestedSpeedC, afDirectionC, &arLastStateAdjustementMadeAC);
-                float absDelta = fabsf(delta);
+                float fcompareValue = AnimationSpeedContour_CompareSpeedToContour(contour, &arRequestedSpeedC, afDirectionC, &arLastStateAdjustementMadeAC);
+                float absDelta = fabsf(fcompareValue);
 
                 if (absDelta <= real_3d4ccccd)
                 {
-                    chosen = (int)index;
+                    uibinIndex = (int)ui;
                 }
-                else if (delta < zero && index == 0)
+                else if (fcompareValue < zero && ui == 0)
                 {
-                    chosen = -1;
-                    if (delta >= lowThreshold)
-                        chosen = 0;
+                    uibinIndex = -1;
+                    if (fcompareValue >= lowThreshold)
+                        uibinIndex = 0;
                     negativeFound = true;
                 }
                 else if (absDelta < bestDelta)
                 {
                     bestDelta = absDelta;
-                    fallback = (int)index;
+                    uibestIndex = (int)ui;
                 }
             }
-        } while (++index < ContourA.size);
+        } while (++ui < ContourA.size);
     }
 
-    if (chosen == -1 && fallback != -1)
-        chosen = fallback;
+    if (uibinIndex == -1 && uibestIndex != -1)
+        uibinIndex = uibestIndex;
 
-    if ((unsigned int)chosen < ContourA.size)
+    if ((unsigned int)uibinIndex < ContourA.size)
     {
-        AnimationSpeedContour* contour = ((AnimationSpeedContour**)ContourA.data)[(unsigned int)chosen];
+        AnimationSpeedContour* contour = ((AnimationSpeedContour**)ContourA.data)[(unsigned int)uibinIndex];
         if (contour)
             response = AnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection(contour, &arRequestedSpeedC, afDirectionC, &arLastStateAdjustementMadeAC, &arGraphSpeedInput, &arStateAdjustementToMakeA);
     }

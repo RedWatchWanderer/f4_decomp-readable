@@ -350,13 +350,13 @@ void BGSSceneActionConversationBase::ComputeCurrentHeadtrackTarget(BGSScene* apP
         // Turn the actor's head toward the new target.
         apActor->pCurrentProcess->SetScriptHeadTrackTarget(apActor, sphead);
         // Form type 0x41 is an actor reference.
-        Actor* pHeadActor = sphead->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sphead)) : 0;
-        if (pHeadActor) {
+        Actor* pact = sphead->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sphead)) : 0;
+        if (pact) {
             // An actor target becomes the actor's dialogue target and, unless the action says otherwise, the
             // scene's last target.
-            apActor->hDialogueItemTarget.m_handle = GetActorHandle(pHeadActor).m_handle;
+            apActor->hDialogueItemTarget.m_handle = GetActorHandle(pact).m_handle;
             if (GetSetsLastTarget())
-                apParentScene->SetLastTarget(pHeadActor);
+                apParentScene->SetLastTarget(pact);
         }
     } else {
         // No reference fills the alias: try again on the next update.

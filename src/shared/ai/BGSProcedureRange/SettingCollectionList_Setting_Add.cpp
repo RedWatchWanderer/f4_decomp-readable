@@ -27,14 +27,14 @@ void SettingCollectionList<Setting>::Add(Setting* apSetting)
     MemoryContextScope scope(0x63);
 
     BSSimpleList<Setting*>* list = &SettingsA;
-    BSSimpleList<Setting*>* node = (list->m_pkNext != 0 || list->m_item != 0) ? &SettingsA : 0;
-    while (node != 0)
+    BSSimpleList<Setting*>* pIter = (list->m_pkNext != 0 || list->m_item != 0) ? &SettingsA : 0;
+    while (pIter != 0)
     {
-        const char* k1 = (&node->m_item)[0]->pKey;
+        const char* k1 = (&pIter->m_item)[0]->pKey;
         const char* k2 = (&apSetting->pKey)[0];
         if (_stricmp(k1, k2) == 0)
             return;
-        node = node->m_pkNext;
+        pIter = pIter->m_pkNext;
     }
 
     if (apSetting != 0)

@@ -141,13 +141,13 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
     if (ImageSpaceEffectTemporalAA_HandleSceneChangeS == true) {
         uiTechnique = 4;
     }
-    const uint32_t uiPass = BSGraphics_gState_iCurrentFrameOffset + uiTechnique;
+    const uint32_t currentEffect = BSGraphics_gState_iCurrentFrameOffset + uiTechnique;
 
-    ApplyEffectTextures(uiPass);
+    ApplyEffectTextures(currentEffect);
     SetRenderStates(apParam);
-    ImageSpaceShaderParam* param = kEffectParams.m_pBase[uiPass];
+    ImageSpaceShaderParam* param = kEffectParams.m_pBase[currentEffect];
     SetShaderParam(param);
-    ImageSpaceEffect* shader = kEffects.m_pBase[uiPass];
+    ImageSpaceEffect* peffect = kEffects.m_pBase[currentEffect];
 
     // Under SLI, tell the driver the depth target is rendered this frame.
     NVDX_ObjectHandle nvHandle = nullptr;
@@ -157,15 +157,15 @@ void ImageSpaceEffectTemporalAA::Render(BSTriShape* apGeometry, ImageSpaceEffect
         sliState.version = 0x1001c;
         NvAPI_D3D_GetCurrentSLIState(BSGraphics_gRenderer_Data_pDevice, &sliState);
         if (sliState.numAFRGroups > 1) {
-            const uint32_t rendertargetidx = ImageSpaceTexture_GetRenderTarget(kTextures.GetAt(*kEffectInputs.GetAt(uiPass)));
-            const uint32_t uiPlatform = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, rendertargetidx);
-            BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[uiPlatform].pView->GetResource(&pTAATexture);
+            const uint32_t rendertargetidx = ImageSpaceTexture_GetRenderTarget(kTextures.GetAt(*kEffectInputs.GetAt(currentEffect)));
+            const uint32_t resourceIdx = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, rendertargetidx);
+            BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[resourceIdx].pView->GetResource(&pTAATexture);
             NvAPI_D3D_GetObjectHandleForResource(BSGraphics_gRenderer_Data_pDevice, pTAATexture, &nvHandle);
             NvAPI_D3D_BeginResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 1);
         }
     }
 
-    shader->Render(apGeometry, param);
+    peffect->Render(apGeometry, param);
 
     if (nvHandle) {
         NvAPI_D3D_EndResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 0);

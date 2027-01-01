@@ -869,11 +869,11 @@ void HolotapeMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
     case 4:  // register a sound
         if (params.ArgCount == 1 && params.pArgs[0].IsString())
         {
-            BGSSoundDescriptorForm* pDescriptor = BGSAudio::GetSoundDescriptor(params.pArgs[0].GetString());
-            if (pDescriptor)
+            BGSSoundDescriptorForm* psndDesc = BGSAudio::GetSoundDescriptor(params.pArgs[0].GetString());
+            if (psndDesc)
             {
                 BSSoundHandle sndHandle;
-                BSAudioManager::QInstance().GetSoundHandle(sndHandle, *pDescriptor, 0.0f, 0, 0);
+                BSAudioManager::QInstance().GetSoundHandle(sndHandle, *psndDesc, 0.0f, 0, 0);
                 sndHandle.SetOutputModel(BGSAudio::QUIOutputModel());
                 RegisteredSoundsA.Add(sndHandle);
             }
@@ -918,13 +918,13 @@ void HolotapeMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
     case 11:  // store a new high score
         if (params.ArgCount == 2 && params.pArgs[0].IsString() && params.pArgs[1].IsInt())
         {
-            const int iNewScore = params.pArgs[1].GetInt();
+            const int newScore = params.pArgs[1].GetInt();
             int oldScore = 0;
             MiscStatManager::QueryStat(BSFixedString(params.pArgs[0].GetString()), oldScore);
-            if (iNewScore > oldScore)
+            if (newScore > oldScore)
             {
                 BSFixedString statID(params.pArgs[0].GetString());
-                MiscStatManager::SetStat(MiscStatManager::MST_MINIGAME, statID, statID.QString(), iNewScore, true);
+                MiscStatManager::SetStat(MiscStatManager::MST_MINIGAME, statID, statID.QString(), newScore, true);
                 MiscStatManager::SendStatUpdateEvent(statID);
             }
         }
@@ -1558,12 +1558,12 @@ void TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415(Holder* holder, void* va
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(&owner->inner, value);
     } else if (!skip) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = value;
-            TESContainer_ForEachContainerObject_lambda_34c92a66(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_34c92a66(pcontainer, &pair);
         }
     }
 }

@@ -217,28 +217,28 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, uns
 {
     bool bRemoved = false;
     if (apTable) {
-        entry_type* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-        if (pEntry->pNext) {
-            entry_type* pPrev = 0;
+        entry_type* pentry = &apTable[auiHashValue & (uiCapacity - 1)];
+        if (pentry->pNext) {
+            entry_type* pprev = 0;
             do {
-                if (pEntry->Key == arKey && arFunctor(pEntry->Value)) {
+                if (pentry->Key == arKey && arFunctor(pentry->Value)) {
                     bRemoved = true;
-                    entry_type* pNext = pEntry->pNext;
-                    if (pNext == pSentinel) {
-                        if (pPrev)
-                            pPrev->pNext = pSentinel;
-                        pEntry->~entry_type();
+                    entry_type* pfree = pentry->pNext;
+                    if (pfree == pSentinel) {
+                        if (pprev)
+                            pprev->pNext = pSentinel;
+                        pentry->~entry_type();
                     } else {
-                        pEntry->~entry_type();
-                        memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-                        pNext->pNext = 0;
+                        pentry->~entry_type();
+                        memcpy_s(pentry, sizeof(entry_type), pfree, sizeof(entry_type));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bRemoved && pEntry != pSentinel);
+            } while (!bRemoved && pentry != pSentinel);
         }
     }
     return bRemoved;
@@ -426,15 +426,15 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
 {
     bool bResult = false;
     if (apTable) {
-        BSTScatterTableEntry* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (!pEntry->pNext) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext) {
             BSTScatterTableEntry* pSent = pTerminator;
-            new (&pEntry->pair) HandlePair(aKey, aValue);
-            pEntry->pNext = pSent;
+            new (&phead->pair) HandlePair(aKey, aValue);
+            phead->pNext = pSent;
             --uiFree;
             bResult = true;
         } else {
-            BSTScatterTableEntry* pIter = pEntry;
+            BSTScatterTableEntry* pIter = phead;
             bool bFound = false;
             do {
                 if (pIter->pair.Key == aKey) {
@@ -450,22 +450,22 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BS
                 BSTScatterTableEntry* pFree = BSTScatterTableKernel_GetNewEntry_BSThread(apTable);
                 if (pFree) {
                     unsigned int uiHash;
-                    BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(pEntry->pair.Key), 0);
+                    BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(phead->pair.Key), 0);
                     BSTScatterTableEntry* pHome = &apTable[uiHash & (uiSize - 1)];
-                    if (pEntry == pHome) {
-                        BSTScatterTableEntry* pNext = pEntry->pNext;
+                    if (phead == pHome) {
+                        BSTScatterTableEntry* pNext = phead->pNext;
                         new (&pFree->pair) HandlePair(aKey, aValue);
                         pFree->pNext = pNext;
-                        pEntry->pNext = pFree;
+                        phead->pNext = pFree;
                     } else {
                         BSTScatterTableEntry* pPrev = pHome;
-                        while (pPrev->pNext != pEntry)
+                        while (pPrev->pNext != phead)
                             pPrev = pPrev->pNext;
-                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), pEntry, sizeof(BSTScatterTableEntry));
+                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         pPrev->pNext = pFree;
                         BSTScatterTableEntry* pSent = pTerminator;
-                        new (&pEntry->pair) HandlePair(aKey, aValue);
-                                    pEntry->pNext = pSent;
+                        new (&phead->pair) HandlePair(aKey, aValue);
+                                    phead->pNext = pSent;
                     }
                     bResult = true;
                 }
@@ -1199,16 +1199,16 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSThread()
         } while (remaining);
     }
     if (old && oldCount) {
-        uint32_t remaining = oldCount;
+        uint32_t uioldsize = oldCount;
         do {
-            remaining--;
+            uioldsize--;
             if (old->pNext) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, old->Key, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2(this, pTable, hash, old);
             }
             old++;
-        } while (remaining);
+        } while (uioldsize);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSThread

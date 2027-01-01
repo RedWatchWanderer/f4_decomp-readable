@@ -702,7 +702,7 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
         fBoundSize = 10.0f;
 
     float fPlayerRadius = pPlayer->GetCharController()->GetRadius() * fHk2BSScaleSC_PlayerCharacter;
-    float fDistance = fPlayerDropDistance.Float() * GetScale();
+    float fpickLength = fPlayerDropDistance.Float() * GetScale();
 
     NiPoint3 dir;
     NiPoint3 origin;
@@ -713,7 +713,7 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
     {
         if (fDropAngleMod != 0.0f)
         {
-            float fRatio = fBoundSize * 0.5f / fDistance;
+            float fRatio = fBoundSize * 0.5f / fpickLength;
             if (fRatio > 1.0f)
                 fRatio = 1.0f;
             fDropAngleMod += asinf(fRatio);
@@ -721,7 +721,7 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
         float fAngle = fDropAngleMod;
         extraRot.MakeZRotation(fAngle);
         fLastDropAngleMod = fAngle;
-        float fRatio = fBoundSize * 0.5f / fDistance;
+        float fRatio = fBoundSize * 0.5f / fpickLength;
         if (fRatio > 1.0f)
             fRatio = 1.0f;
         fDropAngleMod = asinf(fRatio) + fAngle;
@@ -733,9 +733,9 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
         extraRot.MakeZRotation(fLastDropAngleMod);
     }
 
-    bool bFound = false;
-    int iCount = abAllowBackupPoint ? 10 : 0;
-    for (int i = 0; !bFound && i <= iCount; ++i)
+    bool bfoundPoint = false;
+    int inumBackups = abAllowBackupPoint ? 10 : 0;
+    for (int i = 0; !bfoundPoint && i <= inumBackups; ++i)
     {
         NiPoint3 testDirection;
         testDirection = extraRot * dir;
@@ -748,20 +748,20 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
             kFlat.z = 0.0f;
             kFlat.Unitize();
             NiMatrix3 backupTestRot;
-            backupTestRot.MakeZRotation(TWOPI_PlayerCharacter / (float)iCount * (float)(i - 1));
+            backupTestRot.MakeZRotation(TWOPI_PlayerCharacter / (float)inumBackups * (float)(i - 1));
             testDirection = backupTestRot * kFlat;
         }
 
-        bhkPickData pd(CFilter(0x2e, pPlayer->GetCollisionFilter().GetGroup(), 0), origin, testDirection, fDistance + fBoundSize);
+        bhkPickData pd(CFilter(0x2e, pPlayer->GetCollisionFilter().GetGroup(), 0), origin, testDirection, fpickLength + fBoundSize);
         bool bHit = pPlayer->GetParentCell()->GetHavokWorld()->PickObject(pd);
         if (bHit)
         {
-            testDirection *= (pd.GetHitFraction() * (fDistance + fBoundSize) - fBoundSize * 0.5f);
+            testDirection *= (pd.GetHitFraction() * (fpickLength + fBoundSize) - fBoundSize * 0.5f);
             aPoint = origin + testDirection;
         }
         else
         {
-            testDirection *= (fBoundSize * 0.5f + fDistance);
+            testDirection *= (fBoundSize * 0.5f + fpickLength);
             aPoint = origin + testDirection;
         }
 
@@ -788,19 +788,19 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
             queryTransf.setTranslation(location);
 
             bhkWorld* pWorld = pParentCell->GetHavokWorld();
-            hknpBSWorld* pWorldNP;
-            if (pWorld && (pWorldNP = pWorld->spWorldNP.val()) != 0)
+            hknpBSWorld* pnpWorld;
+            if (pWorld && (pnpWorld = pWorld->spWorldNP.val()) != 0)
             {
                 bhkWorldLock lock(pWorld, bhkWorldLock::kRead);
-                query.m_filter = pWorldNP->getCollisionFilter();
-                pWorldNP->getClosestPoints(query, queryTransf, &hitCollector);
+                query.m_filter = pnpWorld->getCollisionFilter();
+                pnpWorld->getClosestPoints(query, queryTransf, &hitCollector);
             }
 
-            bFound = !hitCollector.hasHit();
+            bfoundPoint = !hitCollector.hasHit();
         }
     }
 
-    if (!bFound && abAllowBackupPoint)
+    if (!bfoundPoint && abAllowBackupPoint)
     {
         float fHalf = fBoundSize * 0.5f;
         float fOffset = (64.0f < fHalf) ? 64.0f : fHalf;
@@ -810,7 +810,7 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
         return true;
     }
 
-    return bFound;
+    return bfoundPoint;
 }
 
 

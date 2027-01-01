@@ -150,30 +150,30 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
     const hkbContext &arContext, BSRagdollContactListenerModifier &arListener, bool abAttach) {
     BSAutoLock<BSSpinLock> lock(QueueLock);
     if (abAttach) {
-        hkbnpRagdollInterface *interface = BSRagdollUtils_GetNPRagdollInterface(GetRagdollInterface(arContext));
-        if (interface && interface->ragdoll) {
+        hkbnpRagdollInterface *pragdollInterface = BSRagdollUtils_GetNPRagdollInterface(GetRagdollInterface(arContext));
+        if (pragdollInterface && pragdollInterface->ragdoll) {
             unsigned index = BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(&ContactListenerDataA_2);
-            ContactListenerDataA_2[index].ragdoll = interface->ragdoll;
+            ContactListenerDataA_2[index].ragdoll = pragdollInterface->ragdoll;
             ContactListenerDataA_2[index].modifier = &arListener;
             const hkArray<short> &bones = arListener.m_bones->m_boneIndices;
-            int numBones = interface->ragdoll->m_skeleton->m_bones_m_size;
+            int numBones = pragdollInterface->ragdoll->m_skeleton->m_bones_m_size;
             BitField *contacts = &ContactListenerDataA_2[index].contactBones;
             contacts->hkBitFieldBase_trySetSize(0, numBones, 0);
-            hknpBSWorld *world = interface->ragdoll->m_world;
+            hknpBSWorld *world = pragdollInterface->ragdoll->m_world;
             BoneMap *map = 0;
-            const hkArray<hkReferencedObject *> &properties = hkbnpRagdollInterface_getRagdollData(interface)->m_referencedObjects;
+            const hkArray<hkReferencedObject *> &properties = hkbnpRagdollInterface_getRagdollData(pragdollInterface)->m_referencedObjects;
             for (int n = 0; n < properties.getSize() && !map; ++n) {
                 if (properties[n] && properties[n]->getClassType() == &hkbnpRagdollSkeletonRemapDataClass_sInstance)
                     map = static_cast<BoneMap *>(properties[n]);
             }
             for (const short *it = bones.begin(), *end = bones.end(); it != end; ++it) {
-                short bone = *it;
+                short sboneIdx = *it;
                 short mapped;
-                if (map && map->GetAt(bone, mapped))
-                    bone = mapped;
-                hknpBodyId id = interface->ragdoll->GetBody(bone);
+                if (map && map->GetAt(sboneIdx, mapped))
+                    sboneIdx = mapped;
+                hknpBodyId id = pragdollInterface->ragdoll->GetBody(sboneIdx);
                 if (SubscribeToBodyContact_hknpBodyId_hknpBSWorld(id, world))
-                    ContactListenerDataA_2[index].contactBones.Set(bone);
+                    ContactListenerDataA_2[index].contactBones.Set(sboneIdx);
             }
         } else {
             BShkbAnimationGraph *pgraph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);

@@ -136,20 +136,20 @@ TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceIni
     unsigned char ccreatedType = apReferenceInitialData->cCreatedReferenceFlags;
     if (!form) {
         NiPointer<TESObjectREFR> spref;
-        unsigned refType = 0x40;
+        unsigned erefType = 0x40;
         switch (pbound->cFormType) {
-        case 0x2d: refType = 0x41; break;
-        case 0x33: refType = static_cast<BGSProjectile*>(pbound)->GetProjectileRefFormType(); break;
-        case 0x34: refType = 0x49; break;
+        case 0x2d: erefType = 0x41; break;
+        case 0x33: erefType = static_cast<BGSProjectile*>(pbound)->GetProjectileRefFormType(); break;
+        case 0x34: erefType = 0x49; break;
         case 0x5a:
             spref = new Explosion;
             ReferenceHandles::CreateHandle(spref.m_pObject);
             break;
         }
-        if (ccreatedType & 4) refType = 0x1c;
+        if (ccreatedType & 4) erefType = 0x1c;
         if (ccreatedType & 3) {
             if (!spref.m_pObject) {
-                BSPointerHandle<TESObjectREFR> href = TESObjectREFR::CreateReference(static_cast<unsigned char>(refType), true);
+                BSPointerHandle<TESObjectREFR> href = TESObjectREFR::CreateReference(static_cast<unsigned char>(erefType), true);
                 ReferenceHandles::GetSmartPointer(href, spref);
             }
             spref.m_pObject->SetObjectReference(pbound);

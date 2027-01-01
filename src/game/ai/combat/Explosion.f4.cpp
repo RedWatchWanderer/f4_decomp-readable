@@ -837,7 +837,7 @@ static inline ActorCause* CreateActorCause(Actor* apActor) {
 // src: PC_PDB_2019 0x140fab970
 Explosion* Explosion::SpawnExplosion(SpawnExplosionData& arData) {
     AutoMemContext memContext(0x5d);
-    Explosion* pExplosion = NULL;
+    Explosion* pexplosion = NULL;
     if (arData.pExplosionBase && arData.pCell) {
         {
             TESObjectREFR* pOwner = arData.pOwnerRef;
@@ -856,14 +856,14 @@ Explosion* Explosion::SpawnExplosion(SpawnExplosionData& arData) {
             unsigned int uiType = (arData.pExplosionBase->uiFlags >> 7) & 1;
             IExplosionFactory* pFactory = GetExplosionFactory(static_cast<unsigned char>(uiType));
             if (pFactory)
-                pExplosion = pFactory->Create(arData);
+                pexplosion = pFactory->Create(arData);
 
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(pExplosion);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(pexplosion);
         }
 
-        if (pExplosion) {
+        if (pexplosion) {
             NiPointer<TESObjectREFR> spowner;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pExplosion->GetOwner(), spowner);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pexplosion->GetOwner(), spowner);
             if (spowner) {
                 Actor* pActor = (spowner->cFormType == ACHR_ID) ? static_cast<Actor*>(spowner.m_pObject) : NULL;
                 ActorCause* pActorCause = NULL;
@@ -874,21 +874,21 @@ Explosion* Explosion::SpawnExplosion(SpawnExplosionData& arData) {
                     pActorCause = (*reinterpret_cast<GetActorCauseFn* const*>(spowner.m_pObject))[102](spowner);
                 }
                 typedef void (__fastcall* SetActorCauseFn)(Explosion*, ActorCause*);
-                (*reinterpret_cast<SetActorCauseFn* const*>(pExplosion))[101](pExplosion, pActorCause);
+                (*reinterpret_cast<SetActorCauseFn* const*>(pexplosion))[101](pexplosion, pActorCause);
             }
 
-            pExplosion->hExplodedRef = GetRefHandle(arData.pExplodedRef);
+            pexplosion->hExplodedRef = GetRefHandle(arData.pExplodedRef);
 
             if (arData.pExplodedRef && TESObjectREFR_CanBeMoved(arData.pExplodedRef))
                 arData.pExplodedRef->AddChange(4);
 
             typedef void (__fastcall* InitializeFn)(Explosion*);
-            (*reinterpret_cast<InitializeFn* const*>(pExplosion))[198](pExplosion);
-            BSTSingletonSDMBase_pinstanceS_Explosion->Add(pExplosion);
+            (*reinterpret_cast<InitializeFn* const*>(pexplosion))[198](pexplosion);
+            BSTSingletonSDMBase_pinstanceS_Explosion->Add(pexplosion);
         }
     }
 
-    return pExplosion;
+    return pexplosion;
 }
 }   // namespace ns_Explosion_SpawnExplosion
 
@@ -1548,9 +1548,9 @@ void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iactorCauseID, 4, 4);
     self->spActorCause = ActorCause_GetActorCauseByID(iactorCauseID);
 
-    bool hasCaster = true;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasCaster, 1, 1);
-    if (hasCaster) {
+    bool bhasCaster = true;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasCaster, 1, 1);
+    if (bhasCaster) {
         if (!self->pCaster) {
             self->pCaster = new NonActorMagicCaster((TESObjectREFR*)self);
         }
@@ -1670,12 +1670,12 @@ float Explosion::GetDamage()
             pWeapon = source.pObject;
         }
         if (pWeapon) {
-            Actor* pOwner = GetOwnerActor();
-            if (pOwner) {
+            Actor* pownerActor = GetOwnerActor();
+            if (pownerActor) {
                 BGSObjectInstanceT<TESObjectWEAP> weapon(WeaponSource);
                 const ActorValueInfo* pinfo = weapon.GetSkill();
                 if (pinfo && pinfo->eAVType == 2) {
-                    fCalculatedDamage *= CombatFormulas::GetDamageSkillMultiplier(pOwner, pOwner->GetActorValue(*pinfo));
+                    fCalculatedDamage *= CombatFormulas::GetDamageSkillMultiplier(pownerActor, pownerActor->GetActorValue(*pinfo));
                 }
             }
         }
@@ -1949,7 +1949,7 @@ inline BSSimpleList<Explosion::ExplosionTarget*>* InitNode(void* apMemory, Explo
 Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apTargetRef, bool abWeakPoint, bool abMobile, float afHitFromExplosionSqrLen) {
     ScopedMemoryContext kContext(0x5d);
     BSSimpleList<ExplosionTarget*>* pList = &TargetList;
-    BSSimpleList<ExplosionTarget*>* pNode = pList;
+    BSSimpleList<ExplosionTarget*>* ptargets = pList;
     BSPointerHandle<TESObjectREFR> hRef;
     if (apTargetRef && apTargetRef->QRefCount() == 0) {
         hRef.kHandle.uiHandle = BSUntypedPointerHandle_21_5_hNull;
@@ -1957,11 +1957,11 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apTargetRef, boo
         BSPointerHandle<TESObjectREFR> ahTargetRef = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apTargetRef);
         hRef = ahTargetRef;
     }
-    for (; pNode; pNode = pNode->m_pkNext) {
-        if (!pNode->m_pkNext && !pNode->m_item) {
+    for (; ptargets; ptargets = ptargets->m_pkNext) {
+        if (!ptargets->m_pkNext && !ptargets->m_item) {
             break;
         }
-        ExplosionTarget* pTarget = pNode->m_item;
+        ExplosionTarget* pTarget = ptargets->m_item;
         if (pTarget && pTarget->hRef.kHandle.uiHandle == hRef.kHandle.uiHandle) {
             if (abWeakPoint && !pTarget->GetFlag1()) {
                 pTarget->SetFlag1(true);
@@ -2203,17 +2203,17 @@ public:
 void Explosion::ApplyForces()
 {
     bool bPushSourceRefOnly = (static_cast<BGSExplosion*>(pObjectReference)->uiFlags >> 5) & 1;
-    hknpBSWorld* pWorld = pParentCell->GetHavokWorld()->spWorldNP;
+    hknpBSWorld* pphysicsWorld = pParentCell->GetHavokWorld()->spWorldNP;
     if (Collector.hasHit())
     {
-        bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
+        bhkWorldLock lock(pphysicsWorld, bhkWorldLock::kWrite);
         for (int i = 0; i < Collector.getNumHits(); ++i)
         {
             const hknpCollisionResult& kHit = Collector.getHits()[i];
             hknpBodyId kBodyId = kHit.m_hitBodyId;
-            bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pWorld, kBodyId);
-            unsigned int uiLayer = kHit.m_hitCollisionFilterInfo & 0x7f;
-            if (bPushSourceRefOnly || uiLayer == 0x20)
+            bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pphysicsWorld, kBodyId);
+            unsigned int elayer = kHit.m_hitCollisionFilterInfo & 0x7f;
+            if (bPushSourceRefOnly || elayer == 0x20)
             {
                 NiPointer<TESObjectREFR> spRef(TESObjectREFR::FindReferenceFor3D(pcolObj ? pcolObj->GetSceneObject() : 0));
                 if (bPushSourceRefOnly && (!spRef || spRef->GetHandle() != hExplodedRef))
@@ -2226,7 +2226,7 @@ void Explosion::ApplyForces()
                         continue;
                 }
             }
-            if (pcolObj && (!pcolObj->IsBodyStaticOrKeyframed() || uiLayer == 0x14) && uiLayer != 0x1e)
+            if (pcolObj && (!pcolObj->IsBodyStaticOrKeyframed() || elayer == 0x14) && elayer != 0x1e)
                 PushBody(pcolObj);
         }
     }
@@ -2998,7 +2998,7 @@ bool Explosion::CheckInit3D() {
         if (!bInit && pav) {
             uiFlags |= Explosion_Flags::INITIALIZED;
             bInit = true;
-            float fDistance;
+            float fdistance;
             if (BSTSingletonSDMBase_pinstanceS_VATS->eMode != 0) {
                 NiPoint3 cameraLoc;
                 BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraPosition(cameraLoc, true);
@@ -3006,12 +3006,12 @@ bool Explosion::CheckInit3D() {
                 offset.x = cameraLoc.x - data.Location.x;
                 offset.y = cameraLoc.y - data.Location.y;
                 offset.z = cameraLoc.z - data.Location.z;
-                fDistance = offset.Length();
+                fdistance = offset.Length();
             } else {
-                fDistance = (pPlayer_2->data.Location - data.Location).Length();
+                fdistance = (pPlayer_2->data.Location - data.Location).Length();
             }
-            float fPower = CombatFormulas::CalcExplosionPower(fInnerRadius, fOuterRadius, fDistance);
-            if (fPower > fExplosionImageSpaceSwapPower.uValue.f && !GetFlag(4))
+            float fpower = CombatFormulas::CalcExplosionPower(fInnerRadius, fOuterRadius, fdistance);
+            if (fpower > fExplosionImageSpaceSwapPower.uValue.f && !GetFlag(4))
                 ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetExplosionInFace(), 1.0f, 0);
             Init3D();
             if (fAge < f3dLifetime)
@@ -3019,7 +3019,7 @@ bool Explosion::CheckInit3D() {
             InitHavok();
             pav = Get3D();
             if (pav && pParentCell) {
-                pav->SetAppCulled(fPower > fExplosionImageSpaceSwapPower.uValue.f && !GetFlag(4));
+                pav->SetAppCulled(fpower > fExplosionImageSpaceSwapPower.uValue.f && !GetFlag(4));
                 pParentCell->AttachReference3D(this, false, true);
                 if (pav->GetFlag(14)) {
                     BSFadeNode *pfade = pav->IsFadeNode();
@@ -3371,32 +3371,32 @@ static __forceinline void getClosestPoints(hknpCollisionQueryContext *ctx, const
 // src: PC_PDB_2019 0x140fb2ee0
 int lambda_306420c5eee27fd4f6ba5b54c687ec85::operator()(bhkNPCollisionObject *apCollisionObject) const
 {
-    const hknpBody *body = bhkNPCollisionObject_GetBody(apCollisionObject);
-    if (body)
+    const hknpBody *pbody = bhkNPCollisionObject_GetBody(apCollisionObject);
+    if (pbody)
     {
-        CFilter flags(body->m_flags);
+        CFilter flags(pbody->m_flags);
         unsigned type = flags.GetLayer();
         if (type == 8 || type - 0x20 <= 1)
         {
             if (!flags.GetNoCollide())
             {
-                NiNode *node = apCollisionObject->m_pkSceneObject ? apCollisionObject->m_pkSceneObject->IsNode() : 0;
-                int limb = Actor_GetDamageLocation(pactor, node);
-                BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(Actor_GetBodyPartData(pactor), limb);
-                if (part && part->Data_pActorValue)
+                NiNode *pnode = apCollisionObject->m_pkSceneObject ? apCollisionObject->m_pkSceneObject->IsNode() : 0;
+                int limb = Actor_GetDamageLocation(pactor, pnode);
+                BGSBodyPart *pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(Actor_GetBodyPartData(pactor), limb);
+                if (pbodyPart && pbodyPart->Data_pActorValue)
                 {
                     hknpClosestHitCollector collector;
                     hknpCollisionQueryContext context;
                     hknpClosestPointsQuery localQuery(pquerySphere, 0.0f);
                     localQuery.m_filterData.m_collisionFilterInfo = filter.m_info;
                     context.m_dispatcher = pphysicsWorld->m_collisionQueryDispatcher;
-                    getClosestPoints(&context, localQuery, queryTransf, *body, &collector);
+                    getClosestPoints(&context, localQuery, queryTransf, *pbody, &collector);
                     if (collector.m_hasHit)
                     {
                         ExplodedLimb exploded;
                         Explosion *explosion = __this;
                         exploded.eLimb = limb;
-                        exploded.pLimbCondition = part->Data_pActorValue;
+                        exploded.pLimbCondition = pbodyPart->Data_pActorValue;
                         exploded.fDistance = collector.m_hit.getFraction() * fHk2BSScaleSC_Explosion + explosion->fOuterRadius;
                         Explosion_AddLimbTarget(explosion, ptargetEntry, &exploded);
                     }

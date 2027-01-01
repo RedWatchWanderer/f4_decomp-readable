@@ -308,7 +308,7 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
   if (!BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter))
     return;
   MemoryContext context(74);
-  Actor *actor = arContext.rParams->rProcessingActor;
+  Actor *ractor = arContext.rParams->rProcessingActor;
   {
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR,
@@ -328,7 +328,7 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
         RequestPtr request(spPathRequest);
         TESObjectREFR *target = sptarget.m_pObject;
         TESObjectCELL *cell = target->pParentCell;
-        Actor_BuildRequest_TESObjectCELL(actor, &request, target->location, cell,
+        Actor_BuildRequest_TESObjectCELL(ractor, &request, target->location, cell,
                       TESObjectREFR_GetWorldSpace(target),
                       fAIMarkerDestinationRadius.uValue.f, 0, false);
       }
@@ -341,7 +341,7 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
       request->SetAngleToFace(angle, tolerance);
       {
         RequestPtr goal(spPathRequest);
-        Actor_SetPathfindingGoal_BSTSmartPointer(actor, &goal);
+        Actor_SetPathfindingGoal_BSTSmartPointer(ractor, &goal);
       }
       pCurrentIdle = 0;
     }

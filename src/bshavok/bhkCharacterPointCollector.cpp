@@ -514,11 +514,11 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
 
     if (HasAddress(pbhkWorld)) {
         const CFilter filter = arData.spColObj.m_pObject->GetCollisionFilterInfo();
-        const unsigned int layer = filter.uiFilter & 0x7f;
+        const unsigned int elayer = filter.uiFilter & 0x7f;
         // src: modding community collision layer names
         const unsigned int trapLayer = 14;
         const unsigned int cloudTrapLayer = 16;
-        if (layer == trapLayer || layer == cloudTrapLayer) {
+        if (elayer == trapLayer || elayer == cloudTrapLayer) {
             listener = pbhkWorld->pTrapListener;
         }
 
@@ -1037,11 +1037,11 @@ uint32_t InsertAlignedArrayValueOfSize80(uint8_t* fields, const void* value) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 8);
     const void* callback[] = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, fields};
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x80);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_bhkCharacterPointCollector(fields, index, 1, value);
+    uint32_t iindex = entries->AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x80);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_bhkCharacterPointCollector(fields, iindex, 1, value);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x141e1c7f0  bscore/BSTArray.inl:731
@@ -1325,7 +1325,7 @@ public:
 void CollisionArray::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t rest = size - aiIndex - aiHowMany;
-    uint32_t count = (rest < aiHowMany) ? rest : aiHowMany;
+    uint32_t iitemsToMove = (rest < aiHowMany) ? rest : aiHowMany;
 
     CollisionData* pItem = (CollisionData*)data + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i)
@@ -1339,7 +1339,7 @@ void CollisionArray::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
         }
     }
 
-    MoveItems(data, aiIndex, size - count, count, 0x80);
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, 0x80);
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint

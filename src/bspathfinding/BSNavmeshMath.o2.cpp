@@ -680,14 +680,14 @@ bool BSNavmeshMath_CircleLineIntersection(const FlatCircle &, const CircleSegmen
 
 bool BSNavmeshMath_CircleSegmentIntersection(const FlatCircle &circle, const CircleSegment &segment,
                    CircleIntersections &hits) {
-  bool hit = BSNavmeshMath_CircleLineIntersection(circle, segment, hits);
-  if (hit) {
+  bool bret = BSNavmeshMath_CircleLineIntersection(circle, segment, hits);
+  if (bret) {
     CirclePoint delta = segment.Start;
     delta += -circle.Center;
     if (hits.eType == Tangent) {
-      hit = hits.Results[0].fSegmentParam >= -0.001f &&
+      bret = hits.Results[0].fSegmentParam >= -0.001f &&
             !(hits.Results[0].fSegmentParam > 1.001f);
-      if (hit) {
+      if (bret) {
         if (hits.Results[0].fSegmentParam >= 0.001f &&
             !(hits.Results[0].fSegmentParam > 0.999f))
           hits.Results[0].eType = Interior;
@@ -700,7 +700,7 @@ bool BSNavmeshMath_CircleSegmentIntersection(const FlatCircle &circle, const Cir
                    !(hits.Results[0].fSegmentParam > 1.001f);
       bool bsecondGood = hits.Results[1].fSegmentParam >= -0.001f &&
                     !(hits.Results[1].fSegmentParam > 1.001f);
-      hit = first || bsecondGood;
+      bret = first || bsecondGood;
       if (first && bsecondGood) {
         hits.eType = TwoCrossings;
         if (hits.Results[0].fSegmentParam >= 0.001f &&
@@ -738,7 +738,7 @@ bool BSNavmeshMath_CircleSegmentIntersection(const FlatCircle &circle, const Cir
       }
     }
   }
-  return hit;
+  return bret;
 }
 
 // @f4 0x1424c9220  bspathfinding/BSNavmeshMath.cpp:2343

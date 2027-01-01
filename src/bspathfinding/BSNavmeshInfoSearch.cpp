@@ -582,17 +582,17 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSear
                    BSTBTreePolicy_EntryAccum &arAccum, const Key &arKey, const Value &arValue,
                    BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->uiUsedEntries;
-  unsigned first = 0, last = count;
-  if (count) {
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, last = uiused;
+  if (uiused) {
     do {
-      unsigned mid = (first + last) / 2;
+      unsigned mid = (uileft + last) / 2;
       if (arKey <= apNode->Entries[mid].First)
         last = mid;
       else
-        first = mid + 1;
-    } while (first < last);
-    if (last < count && apNode->Entries[last].First == arKey) {
+        uileft = mid + 1;
+    } while (uileft < last);
+    if (last < uiused && apNode->Entries[last].First == arKey) {
       arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
         apNode->Entries[last].Second = arValue;
@@ -612,37 +612,37 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSear
     accum.Entry.Second = arValue;
     aruiHeightModified = 1;
   }
-  if (count < 84) {
-    BSTBTreePolicy_ShiftRight_BSNavmeshInfo(apNode, last, count);
+  if (uiused < 84) {
+    BSTBTreePolicy_ShiftRight_BSNavmeshInfo(apNode, last, uiused);
     putEntry(apNode, last, accum);
-    apNode->uiUsedEntries = count + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
   } else {
-    BSTBTreePolicy_Node *right = BSTBTreePolicy_NewNode_BSNavmeshInfo(tree);
+    BSTBTreePolicy_Node *pnewNode = BSTBTreePolicy_NewNode_BSNavmeshInfo(tree);
     if (last < 42) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(&arAccum, apNode, 41);
       BSTBTreePolicy_ShiftRight_BSNavmeshInfo(apNode, last, 41);
       putEntry(apNode, last, accum);
-      memcpy_s(right->Entries, 42 * sizeof(AStarSearch_MapEntry), apNode->Entries + 42,
+      memcpy_s(pnewNode->Entries, 42 * sizeof(AStarSearch_MapEntry), apNode->Entries + 42,
                42 * sizeof(AStarSearch_MapEntry));
-      memcpy_s(right->pNodes + 1, 42 * sizeof(BSTBTreePolicy_Node *),
+      memcpy_s(pnewNode->pNodes + 1, 42 * sizeof(BSTBTreePolicy_Node *),
                apNode->pNodes + 43, 42 * sizeof(BSTBTreePolicy_Node *));
     } else {
       unsigned distance = last - 42;
       if (distance) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSNavmeshInfo(&arAccum, apNode, 42);
-        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(right, 0, apNode, 43, distance - 1);
-        putEntry(right, distance - 1, accum);
+        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(pnewNode, 0, apNode, 43, distance - 1);
+        putEntry(pnewNode, distance - 1, accum);
         index = distance;
       } else
         arAccum = accum;
       if (index < 42)
-        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(right, index, apNode, 42 + index, 42 - index);
+        BSTBTreePolicy_MoveToNode_BSNavmeshInfo(pnewNode, index, apNode, 42 + index, 42 - index);
     }
     apNode->uiUsedEntries = 42;
-    right->uiUsedEntries = 42;
-    right->pNodes[0] = arAccum.pNode;
-    arAccum.pNode = right;
+    pnewNode->uiUsedEntries = 42;
+    pnewNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = pnewNode;
   }
   return true;
 }
@@ -684,15 +684,15 @@ BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(BSTBTreePolicy* pool, int 
 // Runs a lookup; when it reports new content, takes a block from the free list or allocates one, fills it and stores it in the slot.
 bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(BSTBTreePolicy* pool, BSTBTreePolicy_Node** arpNode, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    BSTBTreePolicy_Node* base = *arpNode;
+    BSTBTreePolicy_Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int count = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(pool, base, &count, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (count != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(pool, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         BSTBTreePolicy_Node* block = pool->pAvailNodes;
         if (block) {
             pool->pAvailNodes = block->next;
@@ -701,14 +701,14 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSear
             pool->uiAllocatedSize += 0x54;
         }
         block->uiUsedEntries = 1;
-        block->next = base;
+        block->next = pnode;
         block->word0 = accum.Entry_First;
         block->word8 = accum.Entry_Second;
         block->word548 = accum.pNode;
         *arpNode = block;
     }
     pool->uiActiveEntry += pvhid.uiUniqueKey;
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2
 
@@ -789,38 +789,38 @@ bool BSTBTreePolicy_Node::Search(const unsigned __int64& arKey, unsigned __int64
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    BSTBTreePolicy_Node* node = this;
+    BSTBTreePolicy_Node* pnode = this;
     unsigned int count;
-    unsigned int low;
-    unsigned int high;
-    unsigned int middle;
+    unsigned int uileft;
+    unsigned int uiright;
+    unsigned int uiindex;
     unsigned __int64 searchKey;
 
     do
     {
-        count = node->uiUsedEntries;
-        low = 0;
-        high = count;
+        count = pnode->uiUsedEntries;
+        uileft = 0;
+        uiright = count;
         if (count != 0)
         {
             searchKey = *key;
             do
             {
-                middle = (low + high) >> 1;
-                if (searchKey <= node->Entries[middle].First)
-                    high = middle;
+                uiindex = (uileft + uiright) >> 1;
+                if (searchKey <= pnode->Entries[uiindex].First)
+                    uiright = uiindex;
                 else
-                    low = middle + 1;
-            } while (low < high);
+                    uileft = uiindex + 1;
+            } while (uileft < uiright);
 
-            if (high < count && node->Entries[high].First == searchKey)
+            if (uiright < count && pnode->Entries[uiright].First == searchKey)
             {
-                **arFunctor = node->Entries[high].Second;
+                **arFunctor = pnode->Entries[uiright].Second;
                 return true;
             }
         }
-        node = node->pNodes[high];
-    } while (node != nullptr);
+        pnode = pnode->pNodes[uiright];
+    } while (pnode != nullptr);
 
     return false;
 }
@@ -2814,10 +2814,10 @@ void* BSTObjectArena_Reserve_BSNavmeshInfo(BSTObjectArena* pool)
             pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = pool->pCurrAddPos;
+    void* presult = pool->pCurrAddPos;
     ++(pool->Size);
-    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 56);
-    return res;
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(presult) + 56);
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSNavmeshInfo
 

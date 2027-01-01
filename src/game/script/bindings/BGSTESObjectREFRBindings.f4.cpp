@@ -1610,12 +1610,12 @@ namespace GameScript
 void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahDestFurniture, TESObjectCELL* apTargetCell,
                   TESWorldSpace* apTargetWorldSpace, const NiPoint3& aTargetPosition, const NiPoint3& aTargetRotation)
 {
-    Actor* pActor = (aObj.cFormType == ACHR_ID) ? static_cast<Actor*>(&aObj) : 0;
-    bool bIsPlayer = (&aObj == TESObjectREFR_pPlayerRefr);
+    Actor* pactorObj = (aObj.cFormType == ACHR_ID) ? static_cast<Actor*>(&aObj) : 0;
+    bool bobjToMoveIsPlayer = (&aObj == TESObjectREFR_pPlayerRefr);
     if (!aObj.Get3D() && aObj.spExtraList->HasType(0x3c))
         aObj.MoveHavokSaveData(aTargetPosition, aTargetRotation);
 
-    if (bIsPlayer)
+    if (bobjToMoveIsPlayer)
     {
         PLAYER_TARGET_LOC loc;
         loc.Location = aTargetPosition;
@@ -1636,17 +1636,17 @@ void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUn
         }
         if (aObj.pParentCell) pPlayer_2->RequestPositionPlayer(loc); else pPlayer_2->RequestPositionPlayer(loc);
     }
-    else if (pActor)
+    else if (pactorObj)
     {
-        pActor->StopInteractingQuick(true, true, true);
-        pActor->ClearPath();
-        if (pActor->QMovementControllerNPC())
+        pactorObj->StopInteractingQuick(true, true, true);
+        pactorObj->ClearPath();
+        if (pactorObj->QMovementControllerNPC())
         {
-            IMovementInterface* pInterface = pActor->QMovementControllerNPC()->GetInterface(IMovementSetWarp_TypeString);
+            IMovementInterface* pInterface = pactorObj->QMovementControllerNPC()->GetInterface(IMovementSetWarp_TypeString);
             if (pInterface)
                 pInterface->ResetStateToIdle();
         }
-        pActor->WarpTo(aTargetPosition, aTargetRotation.z, 0.0f, apTargetCell, apTargetWorldSpace, true, false, true);
+        pactorObj->WarpTo(aTargetPosition, aTargetRotation.z, 0.0f, apTargetCell, apTargetWorldSpace, true, false, true);
     }
     else
     {
@@ -3317,8 +3317,8 @@ BSScript::Variable GameScript::DisableFunctor::operator()()
     NiPointer<TESObjectREFR> spRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
     unsigned int formID = spRef ? spRef->GetFormID() : 0;
-    bool bFading = formID ? GameScript_GetFadeStatus(formID) != 2 : false;
-    if (spRef && !bFading)
+    bool fadeOverridden = formID ? GameScript_GetFadeStatus(formID) != 2 : false;
+    if (spRef && !fadeOverridden)
     {
         if (bFadeOut)
         {
@@ -6805,7 +6805,7 @@ namespace {
 // src: PC_PDB_2019 0x141404b00
 bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVirtualMachine* apVM, unsigned int auiStackID)
 {
-    bool bResult = true;
+    bool bretVal = true;
     bool bQueued = false;
     if (!apSelf->IsDisabled())
     {
@@ -6844,19 +6844,19 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
                     }
                     else
                     {
-                        Actor* pActor = apSelf->cFormType == ACHR_ID ? static_cast<Actor*>(apSelf) : 0;
-                        if (pActor && pActor->GetCurrentProcess())
+                        Actor* pact = apSelf->cFormType == ACHR_ID ? static_cast<Actor*>(apSelf) : 0;
+                        if (pact && pact->GetCurrentProcess())
                         {
-                            if (pActor->kUpdateLock.TryLock())
+                            if (pact->kUpdateLock.TryLock())
                             {
-                                pActor->UpdateProcess(false);
-                                pActor->kUpdateLock.Unlock();
+                                pact->UpdateProcess(false);
+                                pact->kUpdateLock.Unlock();
                             }
                         }
                     }
 
                     BSTSmartPointer<DelayFunctor> spFunctor(new DisableFunctor(*apSelf, abFade, abLatent, apVM, auiStackID));
-                    bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                    bretVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
                     bQueued = true;
                 }
             }
@@ -6877,7 +6877,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
         }
         apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
     }
-    return bResult;
+    return bretVal;
 }
 
 }
@@ -7300,7 +7300,7 @@ namespace {
 // src: PC_PDB_2019 0x141405300
 bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVirtualMachine* apVM, unsigned int auiStackID)
 {
-    bool bResult = true;
+    bool bretVal = true;
     bool bQueued = false;
     if (!apSelf->IsTemporary())
     {
@@ -7334,14 +7334,14 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
                 NiAVObject* pav = apSelf->Get3D();
                 if (pav && pav->GetFadeFlag())
                 {
-                    BSFadeNode* pFadeNode = pav->IsFadeNode();
-                    if (pFadeNode && pFadeNode->cFadeType == 9)
-                        pFadeNode->cFadeType = static_cast<uint8_t>(TES::GetLODMult(static_cast<TESObject*>(apSelf->data.pObjectReference)));
+                    BSFadeNode* pfade = pav->IsFadeNode();
+                    if (pfade && pfade->cFadeType == 9)
+                        pfade->cFadeType = static_cast<uint8_t>(TES::GetLODMult(static_cast<TESObject*>(apSelf->data.pObjectReference)));
                 }
 
                 void* pMemory = ::operator new(sizeof(EnableFunctor));
                 BSTSmartPointer<DelayFunctor> spFunctor(pMemory ? GameScript_EnableFunctor_ctor(pMemory, *apSelf, abFade, abLatent, apVM, auiStackID) : 0);
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                bretVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
                 bQueued = true;
             }
         }
@@ -7361,7 +7361,7 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
         }
         apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
     }
-    return bResult;
+    return bretVal;
 }
 
 }
@@ -8463,16 +8463,16 @@ void* GameScript_mem_ObjectReference_GetLinkedRefChain(void* result, void* apVM,
     BSScrapArray chainA;
     chainA.InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&chainA), maxCount, 8);
 
-    TESObjectREFR* cur = TESObjectREFR_GetLinkedRef(apSelf, arg1);
-    if (cur) {
+    TESObjectREFR* pnext = TESObjectREFR_GetLinkedRef(apSelf, arg1);
+    if (pnext) {
         uint32_t curSize = chainA.size;
     loop_top:
         if (curSize < arg2) {
-            chainA.push_back(cur);
-            cur = TESObjectREFR_GetLinkedRef(cur, arg1);
-            if (cur) {
+            chainA.push_back(pnext);
+            pnext = TESObjectREFR_GetLinkedRef(pnext, arg1);
+            if (pnext) {
                 curSize = chainA.size;
-                if (chainA.GetItemIndex(cur) == -1) {
+                if (chainA.GetItemIndex(pnext) == -1) {
                     goto loop_top;
                 }
             }
@@ -8651,11 +8651,11 @@ BSScript::ArrayWrapper<float> mem_ObjectReference_GetSafePosition(BSScript::IVir
 {
     BSScript::ArrayWrapper<float> kResult(*apVM);
     float fSearchRadius = arg1 > 0.0f ? arg1 : FLT_MAX;
-    float fSphereRadius = arg2 > 0.0f ? arg2 : fFlightLandingSearchRadiusBaseDefault_uValue_str;
+    float safeRadius = arg2 > 0.0f ? arg2 : fFlightLandingSearchRadiusBaseDefault_uValue_str;
     NavMeshSearchFitSphere searchFitSphere;
     BSPathingLocation searchStart = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apSelf);
     BSPathingLocation resultLocation(searchStart);
-    if (searchFitSphere.FindClosestLocationForSphere(searchStart, fSearchRadius, fSphereRadius, resultLocation, 0, 1, false))
+    if (searchFitSphere.FindClosestLocationForSphere(searchStart, fSearchRadius, safeRadius, resultLocation, 0, 1, false))
     {
         BSTArray<float, BSScrapArrayAllocator> positionComponentsA;
         positionComponentsA.push_back(resultLocation.Location.x);
@@ -8880,17 +8880,17 @@ bool DirectLOSToTarget(const TESObjectREFR* apSource, const BSFixedString& arSou
 // src: PC_PDB_2019 0x1414081d0
 bool GameScript_mem_ObjectReference_HasDirectLOS(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, TESObjectREFR* arg1, const BSFixedString& arg2, const BSFixedString& arg3)
 {
-    bool bResult = false;
+    bool bhasLOS = false;
     if (arg1)
     {
         bool btemp = false;
-        bResult = GameScript::DirectLOSToTarget(apSelf, arg2, arg1, arg3, btemp);
+        bhasLOS = GameScript::DirectLOSToTarget(apSelf, arg2, arg1, arg3, btemp);
     }
     else
     {
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot request LOS to a None object"), auiStackID, BSScript::Severity_Error);
     }
-    return bResult;
+    return bhasLOS;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_HasDirectLOS
 
@@ -9731,13 +9731,13 @@ public:
 // src: PC_PDB_2019 0x1414088c0 (GameScript::`anonymous namespace'::mem_ObjectReference_HasNode)
 bool GameScript_mem_ObjectReference_HasNode(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1)
 {
-    bool result = false;
+    bool bretVal = false;
     NiAVObject* p3D = apSelf->Get3D();
     if (p3D)
-        result = BSUtilities::GetObjectByName(p3D, arg1, true, true) != 0;
+        bretVal = BSUtilities::GetObjectByName(p3D, arg1, true, true) != 0;
     else
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check if the reference has a named node because it has no 3D"), auiStackID, 2);
-    return result;
+    return bretVal;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_HasNode
 
@@ -9933,9 +9933,9 @@ extern void MagicCaster_InterruptCast(void* sub, uint32_t a);
 
 // src: PC_PDB_2019 0x141408b00
 void LocalFn(void* apVM, void* auiStackID, Actor* apSelf) {
-    Actor* obj = (apSelf->cFormType == ACHR_ID) ? apSelf : 0;
-    if (obj) {
-        Actor_InterruptCast(obj, 0);
+    Actor* pact = (apSelf->cFormType == ACHR_ID) ? apSelf : 0;
+    if (pact) {
+        Actor_InterruptCast(pact, 0);
         return;
     }
     ExtraDataList* inner = apSelf->spExtraList;
@@ -10340,19 +10340,19 @@ namespace GameScript
         // src: PC_PDB_2019 0x1414097a0
         bool latentMem_ObjectReference_MoveTo(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, RefrOrInventoryObj* apSelf, RefrOrInventoryObj arg1, float arg2, float arg3, float arg4, bool arg5)
         {
-            bool bResult = true;
+            bool bretVal = true;
             bool bFailed = false;
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
-                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                Actor* pactorSelf = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
+                bool bisPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
                 if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
                 }
-                else if (bIsPlayer && pActor->IsDead(false))
+                else if (bisPlayer && pactorSelf->IsDead(false))
                 {
                     apVM->PostErrorToLogger("Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -10388,20 +10388,20 @@ namespace GameScript
                         hDestination = arg1.pRef->GetHandle();
                 }
                 unsigned short usUniqueID = 0;
-                unsigned int uiFormID;
+                unsigned int uirefOrContainer;
                 if (apSelf->pContainer)
                 {
-                    uiFormID = apSelf->pContainer->iFormID;
+                    uirefOrContainer = apSelf->pContainer->iFormID;
                     usUniqueID = apSelf->usUniqueID;
                 }
                 else
                 {
-                    uiFormID = apSelf->pRef->iFormID;
+                    uirefOrContainer = apSelf->pRef->iFormID;
                 }
-                BSTSmartPointer<DelayFunctor> spFunctor(new MoveToFunctor(apVM, auiStackID, uiFormID, usUniqueID, hDestination, NiPoint3(arg2, arg3, arg4), NiPoint3_ZERO, arg5, false));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                BSTSmartPointer<DelayFunctor> spFunctor(new MoveToFunctor(apVM, auiStackID, uirefOrContainer, usUniqueID, hDestination, NiPoint3(arg2, arg3, arg4), NiPoint3_ZERO, arg5, false));
+                bretVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
             }
-            return bResult;
+            return bretVal;
         }
     }
 }
@@ -10665,19 +10665,19 @@ namespace GameScript
         // src: PC_PDB_2019 0x141409a60
         bool latentMem_ObjectReference_MoveToMyEditorLocation(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, RefrOrInventoryObj* apSelf)
         {
-            bool bResult = true;
+            bool retVal = true;
             bool bFailed = false;
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
-                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                Actor* pactorSelf = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
+                bool isPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
                 if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
                 }
-                else if (bIsPlayer && pActor->IsDead(false))
+                else if (isPlayer && pactorSelf->IsDead(false))
                 {
                     apVM->PostErrorToLogger("Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -10697,20 +10697,20 @@ namespace GameScript
             else
             {
                 unsigned short usUniqueID = 0;
-                unsigned int uiFormID;
+                unsigned int refOrContainer;
                 if (apSelf->pContainer)
                 {
-                    uiFormID = apSelf->pContainer->iFormID;
+                    refOrContainer = apSelf->pContainer->iFormID;
                     usUniqueID = apSelf->usUniqueID;
                 }
                 else
                 {
-                    uiFormID = apSelf->pRef->iFormID;
+                    refOrContainer = apSelf->pRef->iFormID;
                 }
-                BSTSmartPointer<DelayFunctor> spFunctor(new MoveToOwnEditorLocFunctor(apVM, auiStackID, uiFormID, usUniqueID));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                BSTSmartPointer<DelayFunctor> spFunctor(new MoveToOwnEditorLocFunctor(apVM, auiStackID, refOrContainer, usUniqueID));
+                retVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
             }
-            return bResult;
+            return retVal;
         }
     }
 }
@@ -10973,19 +10973,19 @@ namespace GameScript
         // src: PC_PDB_2019 0x141409c50
         bool latentMem_ObjectReference_MoveToNearestNavmeshLocation(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, RefrOrInventoryObj* apSelf)
         {
-            bool bResult = true;
+            bool retVal = true;
             bool bFailed = false;
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
-                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                Actor* pactorSelf = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
+                bool isPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
                 if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
                 }
-                else if (bIsPlayer && pActor->IsDead(false))
+                else if (isPlayer && pactorSelf->IsDead(false))
                 {
                     apVM->PostErrorToLogger("Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -11005,20 +11005,20 @@ namespace GameScript
             else
             {
                 unsigned short usUniqueID = 0;
-                unsigned int uiFormID;
+                unsigned int refOrContainer;
                 if (apSelf->pContainer)
                 {
-                    uiFormID = apSelf->pContainer->iFormID;
+                    refOrContainer = apSelf->pContainer->iFormID;
                     usUniqueID = apSelf->usUniqueID;
                 }
                 else
                 {
-                    uiFormID = apSelf->pRef->iFormID;
+                    refOrContainer = apSelf->pRef->iFormID;
                 }
-                BSTSmartPointer<DelayFunctor> spFunctor(new MoveToNearestNavmeshLocFunctor(apVM, auiStackID, uiFormID, usUniqueID));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                BSTSmartPointer<DelayFunctor> spFunctor(new MoveToNearestNavmeshLocFunctor(apVM, auiStackID, refOrContainer, usUniqueID));
+                retVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
             }
-            return bResult;
+            return retVal;
         }
     }
 }
@@ -11904,23 +11904,23 @@ Actor* mem_ObjectReference_PlaceActorAtMe(BSScript::IVirtualMachine* apVM, unsig
             spplaceatref = apSelf->pContainer;
         }
 
-        Actor* pActor = new Actor(true);
+        Actor* pretVal = new Actor(true);
         if (arg3)
-            pActor->SetEncounterZone(arg3);
-        pActor->spExtraList->SetLevCreaModifier(arg2);
-        pActor->AddChange(0x40000000);
-        pActor->SetParentCell(spplaceatref->pParentCell);
-        pActor->SetObjectReference(reinterpret_cast<TESBoundObject*>(arg1));
+            pretVal->SetEncounterZone(arg3);
+        pretVal->spExtraList->SetLevCreaModifier(arg2);
+        pretVal->AddChange(0x40000000);
+        pretVal->SetParentCell(spplaceatref->pParentCell);
+        pretVal->SetObjectReference(reinterpret_cast<TESBoundObject*>(arg1));
         if (arg1->ActorData.GetUsesLeveledTemplate(0xffffffff))
-            arg1->ActorData.CalcTemplateForRef(pActor, false);
+            arg1->ActorData.CalcTemplateForRef(pretVal, false);
 
         TESObjectCELL* pcell = spplaceatref->pParentCell;
         if (pcell && !pcell->IsInterior())
             pcell = 0;
-        NEW_REFR_DATA refData(spplaceatref->data.Location, spplaceatref->data.Angle, pActor->data.pObjectReference, pcell, spplaceatref->GetWorldspace(), pActor);
+        NEW_REFR_DATA refData(spplaceatref->data.Location, spplaceatref->data.Angle, pretVal->data.pObjectReference, pcell, spplaceatref->GetWorldspace(), pretVal);
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
-        pActor->iFormFlags &= ~0x200000;
-        pResult = pActor;
+        pretVal->iFormFlags &= ~0x200000;
+        pResult = pretVal;
     }
     else
     {
@@ -12114,11 +12114,11 @@ void LogFormError(const TESForm* apForm, const char* apMessage, BSScript::IVirtu
 // src: PC_PDB_2019 0x14140b960
 bool mem_ObjectReference_PlayAnimation(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1)
 {
-    bool bResult = false;
+    bool breturn = false;
     if (!(apSelf->cFormType == ACHR_ID ? apSelf : 0))
     {
-        bResult = apSelf->kAnimGraphHolder.NotifyAnimationGraphImpl(arg1);
-        if (!bResult)
+        breturn = apSelf->kAnimGraphHolder.NotifyAnimationGraphImpl(arg1);
+        if (!breturn)
         {
             if (apSelf->eModelState != MODEL_STATE_LOADED)
             {
@@ -12145,7 +12145,7 @@ bool mem_ObjectReference_PlayAnimation(BSScript::IVirtualMachine* apVM, unsigned
     {
         LogFormError(apSelf, "is an Actor, and PlayAnimation should not be used.", apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
-    return bResult;
+    return breturn;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_PlayAnimation
@@ -12377,29 +12377,29 @@ void LogFormError(const TESForm* apForm, const char* apMessage, BSScript::IVirtu
 // src: PC_PDB_2019 0x14140c540
 void mem_ObjectReference_PlayTerrainEffect(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1, const BSFixedString& arg2)
 {
-    BSTerrainEffect* pEffect = new BSTerrainEffect;
-    unsigned int uiGroup;
+    BSTerrainEffect* peffect = new BSTerrainEffect;
+    unsigned int uifilter;
     Actor* pActor = apSelf->AsActor();
     if (pActor)
-        uiGroup = pActor->GetCollisionFilter().GetSystemGroup();
+        uifilter = pActor->GetCollisionFilter().GetSystemGroup();
     else
-        uiGroup = 0;
+        uifilter = 0;
     const char* pModelName = arg1.QString();
-    if (pEffect->SetupTerrainEffect(pModelName, apSelf->GetHandle(), uiGroup))
+    if (peffect->SetupTerrainEffect(pModelName, apSelf->GetHandle(), uifilter))
     {
-        NiPointer<NiAVObject> spNode;
-        NiAVObject* pRoot = pEffect->GetRoot();
+        NiPointer<NiAVObject> spfollowNode;
+        NiAVObject* pRoot = peffect->GetRoot();
         if (pRoot)
         {
-            spNode = BSUtilities::GetObjectByName(pRoot, BSFixedString(arg2), true, true);
-            if (spNode)
-                pEffect->SetFollowNode(spNode);
+            spfollowNode = BSUtilities::GetObjectByName(pRoot, BSFixedString(arg2), true, true);
+            if (spfollowNode)
+                peffect->SetFollowNode(spfollowNode);
         }
-        BSTSingletonSDMBase_pinstanceS_ProcessLists->AddTempEffect(pEffect);
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->AddTempEffect(peffect);
     }
     else
     {
-        delete pEffect;
+        delete peffect;
         LogFormError(apSelf, "Could not set up terrain effect.", apVM, auiStackID, BSScript::ErrorLogger::Severity_Error);
     }
 }
@@ -13853,7 +13853,7 @@ void GameScript_mem_ObjectReference_RemoveMod(BSScript::IVirtualMachine* apVM, u
         TESObjectREFR* ref = apSelf.ref0;
         if (ref) {
             ExtraDataList* extra = ref->spExtraList;
-            TESBoundObject* base = ref->data_pObjectReference;
+            TESBoundObject* pobj = ref->data_pObjectReference;
             BGSObjectInstanceExtra* modExtra = 0;
             {
                 BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> guard(extra->ExtraRWLock);
@@ -13862,7 +13862,7 @@ void GameScript_mem_ObjectReference_RemoveMod(BSScript::IVirtualMachine* apVM, u
             if (modExtra) {
                 if (modExtra->RemoveMod(arg1, 0xff) < static_cast<unsigned int>(-1)) {
                     ref->spExtraList->RemoveExtra(EXTRA_INSTANCE_DATA);
-                    ref->spExtraList->CreateInstanceData(base, true);
+                    ref->spExtraList->CreateInstanceData(pobj, true);
                     GameScript_A0x4e78afc4_Reload3DHelper(ref);
                 } else {
                     GameScript::LogFormError(reinterpret_cast<const TESForm*>(arg1), "could not be found to be removed", apVM, auiStackID, BSScript::ErrorLogger::kError);
@@ -14620,7 +14620,7 @@ namespace GameScript
 // src: PC_PDB_2019 0x14140dfb0
 void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Actor* apActor, TESObjectREFR* apTarget, bool abInsideHead)
 {
-    BGSSoundOutput* pOutput = abInsideHead ? reinterpret_cast<BGSSoundOutput*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[193]) : 0;
+    BGSSoundOutput* pvoiceOutputModel = abInsideHead ? reinterpret_cast<BGSSoundOutput*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[193]) : 0;
     Actor* pactor = (apSelf->cFormType == ACHR_ID) ? static_cast<Actor*>(apSelf) : 0;
     if (pactor)
     {
@@ -14643,7 +14643,7 @@ void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Ac
                 else if (abInsideHead)
                 {
                     BSSoundHandle ksoundHandle;
-                    pactor->VoiceSoundFunctionEx(ksoundHandle, apTopic, pactor, pOutput, false, false, true);
+                    pactor->VoiceSoundFunctionEx(ksoundHandle, apTopic, pactor, pvoiceOutputModel, false, false, true);
                     Actor::SayToCallBack(reinterpret_cast<void*>(static_cast<uintptr_t>(pactor->iFormID)), true);
                     pactor->UpdateSoundCallBack(true);
                     return;
@@ -14677,7 +14677,7 @@ void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Ac
         if (pvoice)
             TESObjectREFR_SetSayToTopicInfo(apSelf, pvoice, 0, 0);
         BSSoundHandle ksoundHandle;
-        apSelf->VoiceSoundFunction(ksoundHandle, apTopic, apActor, pOutput, 0);
+        apSelf->VoiceSoundFunction(ksoundHandle, apTopic, apActor, pvoiceOutputModel, 0);
     }
 }
 } // namespace GameScript
@@ -14945,19 +14945,19 @@ namespace GameScript
         // src: PC_PDB_2019 0x14140e8e0
         bool latentMem_ObjectReference_SetAngle(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, RefrOrInventoryObj* apSelf, float arg1, float arg2, float arg3)
         {
-            bool bResult = true;
+            bool bretVal = true;
             bool bFailed = false;
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
-                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                Actor* pactorSelf = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
+                bool bisPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
                 if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be rotated", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
                 }
-                else if (bIsPlayer && pActor->IsDead(false))
+                else if (bisPlayer && pactorSelf->IsDead(false))
                 {
                     apVM->PostErrorToLogger("Cannot rotate the player because they are dead", auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -14977,23 +14977,23 @@ namespace GameScript
             else
             {
                 unsigned short usUniqueID = 0;
-                unsigned int uiFormID;
+                unsigned int uirefOrContainer;
                 if (apSelf->pContainer)
                 {
-                    uiFormID = apSelf->pContainer->iFormID;
+                    uirefOrContainer = apSelf->pContainer->iFormID;
                     usUniqueID = apSelf->usUniqueID;
                 }
                 else
                 {
-                    uiFormID = apSelf->pRef->iFormID;
+                    uirefOrContainer = apSelf->pRef->iFormID;
                 }
                 float fX = DEG_TO_RAD_BGSTESObjectREFRBindings * arg1;
                 float fY = DEG_TO_RAD_BGSTESObjectREFRBindings * arg2;
                 float fZ = DEG_TO_RAD_BGSTESObjectREFRBindings * arg3;
-                BSTSmartPointer<DelayFunctor> spFunctor(new SetAngleFunctor(apVM, auiStackID, uiFormID, usUniqueID, fX, fY, fZ));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                BSTSmartPointer<DelayFunctor> spFunctor(new SetAngleFunctor(apVM, auiStackID, uirefOrContainer, usUniqueID, fX, fY, fZ));
+                bretVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
             }
-            return bResult;
+            return bretVal;
         }
     }
 }
@@ -15411,19 +15411,19 @@ namespace GameScript
         // src: PC_PDB_2019 0x14140fa40
         bool latentMem_ObjectReference_SetPosition(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, RefrOrInventoryObj* apSelf, float arg1, float arg2, float arg3)
         {
-            bool bResult = true;
+            bool bretVal = true;
             bool bFailed = false;
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
-                bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+                Actor* pactorSelf = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
+                bool bisPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
                 if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
                 }
-                else if (bIsPlayer && pActor->IsDead(false))
+                else if (bisPlayer && pactorSelf->IsDead(false))
                 {
                     apVM->PostErrorToLogger("Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -15443,20 +15443,20 @@ namespace GameScript
             else
             {
                 unsigned short usUniqueID = 0;
-                unsigned int uiFormID;
+                unsigned int uirefOrContainer;
                 if (apSelf->pContainer)
                 {
-                    uiFormID = apSelf->pContainer->iFormID;
+                    uirefOrContainer = apSelf->pContainer->iFormID;
                     usUniqueID = apSelf->usUniqueID;
                 }
                 else
                 {
-                    uiFormID = apSelf->pRef->iFormID;
+                    uirefOrContainer = apSelf->pRef->iFormID;
                 }
-                BSTSmartPointer<DelayFunctor> spFunctor(new SetPositionFunctor(apVM, auiStackID, uiFormID, usUniqueID, arg1, arg2, arg3));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                BSTSmartPointer<DelayFunctor> spFunctor(new SetPositionFunctor(apVM, auiStackID, uirefOrContainer, usUniqueID, arg1, arg2, arg3));
+                bretVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
             }
-            return bResult;
+            return bretVal;
         }
     }
 }
@@ -18115,13 +18115,13 @@ extern BSTArray<GameScript::FadeItem> kItemsFading;
 bool GameScript::SaveTESObjectREFRBindingData(BSStorage& arkStorage)
 {
 	BSAutoLock<BSSpinLock> locker(kFadeStatusLock);
-	uint32_t uiCount = 0;
+	uint32_t uiitemCount = 0;
 	for (FadeItem& item : kItemsFading)
 	{
 		if (item.uiFormID)
-			++uiCount;
+			++uiitemCount;
 	}
-	bool bResult = arkStorage.WriteInlined(uiCount) == BSStorageDefs::kSuccess;
+	bool bResult = arkStorage.WriteInlined(uiitemCount) == BSStorageDefs::kSuccess;
 	for (FadeItem& item : kItemsFading)
 	{
 		if (!bResult)
@@ -18190,11 +18190,11 @@ bool LoadTESObjectREFRBindingData(const BSStorage& akStorage);
 // Reads the saved reference bindings and queues them.  src: PC_PDB_2019 0x141416790
 bool LoadTESObjectREFRBindingData(const BSStorage& akStorage)
 {
-    uint32_t uiCount = 0;
+    uint32_t uicount = 0;
     uint32_t uiReadCount;
     int32_t iError = akStorage.Read(sizeof(uiReadCount), &uiReadCount);
     if (iError == 0) {
-        uiCount = uiReadCount;
+        uicount = uiReadCount;
     }
     bool bResult = iError == 0;
     Unknown_Binding kBinding;
@@ -18202,7 +18202,7 @@ bool LoadTESObjectREFRBindingData(const BSStorage& akStorage)
     kBinding.uiFadeStatus = 0;
     bool kfadeStatus = false;
     BSAutoLock<BSSpinLock> kLock(kFadeStatusLock);
-    for (uint32_t i = 0; i < uiCount && bResult; ++i) {
+    for (uint32_t uicurItem = 0; uicurItem < uicount && bResult; ++uicurItem) {
         bResult = ReadFormIDFromSave(akStorage, kBinding.uiFormID) && LoadValue(akStorage, kfadeStatus);
         kBinding.uiFadeStatus = kfadeStatus;
         Unknown_Functor functor;
@@ -19644,11 +19644,11 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 // src: PC_PDB_2019 0x14141bd70
 void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
     Iter it = begin();
-    int res = 1;
-    while (it != end() && res == 1) {
-        bool remove = false;
-        res = aFunctor(*it.ptr, remove);
-        if (remove) {
+    int eResult = 1;
+    while (it != end() && eResult == 1) {
+        bool bshouldDelete = false;
+        eResult = aFunctor(*it.ptr, bshouldDelete);
+        if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it.ptr - Data());
             if (abRemoveFast) {
                 uint32_t count = 1;
@@ -19833,12 +19833,12 @@ void TESObjectREFR::ForEachInventoryItem(const ReadInventoryObjFunctor* arFuncto
         BSAutoReadLock locker(&inventoryList->RWLock);
         inventoryList->DataA.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4ccff2b4(arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        TESContainer* container = TESObjectREFR_HasContainer();
-        if (container != 0) {
+        TESContainer* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer != 0) {
             ContainerObjectFunctor arFunc;
             arFunc.ritem = BGSInventoryItem_GetScratchItem();
             arFunc.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_2c5b313d(container, &arFunc);
+            TESContainer_ForEachContainerObject_lambda_2c5b313d(pcontainer, &arFunc);
         }
     }
 }
@@ -19891,12 +19891,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e8bbcd97(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_98c64037(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_98c64037(pcontainer, &pair);
         }
     }
 }
@@ -19949,12 +19949,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_c6f33770(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_c6f33770(pcontainer, &pair);
         }
     }
 }
@@ -20007,12 +20007,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e419f8ef(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_455d5a69(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_455d5a69(pcontainer, &pair);
         }
     }
 }
@@ -20065,12 +20065,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_db3841b3(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_db3841b3(pcontainer, &pair);
         }
     }
 }
@@ -20123,12 +20123,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_cc843142(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_cc843142(pcontainer, &pair);
         }
     }
 }
@@ -20181,12 +20181,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ec1a0ce4(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_636e3314(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_636e3314(pcontainer, &pair);
         }
     }
 }
@@ -22954,8 +22954,8 @@ public:
         if (uiCount != 0) {
             BSTSmartPointer<Array> pnewArray;
             if (arVM.CreateArray(QTypeInfo(arVM), uiCount, pnewArray) && pnewArray.get()) {
-                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
-                    pnewArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
+                for (uint32_t uicurElement = 0; uicurElement < arsNewArray.size; ++uicurElement) {
+                    pnewArray->ElementsA[uicurElement] = TypeTraits<T>::CreateVarFromValue(arsNewArray[uicurElement], arVM);
                 }
                 kArrayVar.FromArray(pnewArray);
             }
@@ -23268,8 +23268,8 @@ public:
         if (uiCount != 0) {
             BSTSmartPointer<Array> pnewArray;
             if (arVM.CreateArray(QTypeInfo(arVM), uiCount, pnewArray) && pnewArray.get()) {
-                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
-                    pnewArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
+                for (uint32_t uicurElement = 0; uicurElement < arsNewArray.size; ++uicurElement) {
+                    pnewArray->ElementsA[uicurElement] = TypeTraits<T>::CreateVarFromValue(arsNewArray[uicurElement], arVM);
                 }
                 kArrayVar.FromArray(pnewArray);
             }
@@ -62690,11 +62690,11 @@ bool NativeFunction6<
     const StackFrame& arStackFrame) const {
     unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
     const BSFixedString& p1 = GetStringParam(arStackFrame, uipageHint, 0);
-    float arg1 = GetFloatParam(arStackFrame, uipageHint, 1);
-    float arg2 = GetFloatParam(arStackFrame, uipageHint, 2);
-    float arg3 = GetFloatParam(arStackFrame, uipageHint, 3);
-    float arg4 = GetFloatParam(arStackFrame, uipageHint, 4);
-    bool arg5 = GetBoolParam(arStackFrame, uipageHint, 5);
+    float p2 = GetFloatParam(arStackFrame, uipageHint, 1);
+    float p3 = GetFloatParam(arStackFrame, uipageHint, 2);
+    float p4 = GetFloatParam(arStackFrame, uipageHint, 3);
+    float p5 = GetFloatParam(arStackFrame, uipageHint, 4);
+    bool p6 = GetBoolParam(arStackFrame, uipageHint, 5);
     return StubHandler<
         void,
         const BSFixedString&,
@@ -62708,11 +62708,11 @@ bool NativeFunction6<
         arSelf,
         pStub,
         p1,
-        arg1,
-        arg2,
-        arg3,
-        arg4,
-        arg5,
+        p2,
+        p3,
+        p4,
+        p5,
+        p6,
         &arVM,
         auiStackID,
         arRetVal);
@@ -62956,11 +62956,11 @@ bool NativeFunction6<
     const StackFrame& arStackFrame) const {
     unsigned int uipageHint = arStackFrame.rkParent.GetPageForFrame(&arStackFrame);
     const BSFixedString& p1 = GetStringParam(arStackFrame, uipageHint, 0);
-    float arg1 = GetFloatParam(arStackFrame, uipageHint, 1);
-    float arg2 = GetFloatParam(arStackFrame, uipageHint, 2);
-    float arg3 = GetFloatParam(arStackFrame, uipageHint, 3);
-    bool arg4 = GetBoolParam(arStackFrame, uipageHint, 4);
-    bool arg5 = GetBoolParam(arStackFrame, uipageHint, 5);
+    float p2 = GetFloatParam(arStackFrame, uipageHint, 1);
+    float p3 = GetFloatParam(arStackFrame, uipageHint, 2);
+    float p4 = GetFloatParam(arStackFrame, uipageHint, 3);
+    bool p5 = GetBoolParam(arStackFrame, uipageHint, 4);
+    bool p6 = GetBoolParam(arStackFrame, uipageHint, 5);
     return StubHandler<
         void,
         const BSFixedString&,
@@ -62974,11 +62974,11 @@ bool NativeFunction6<
         arSelf,
         pStub,
         p1,
-        arg1,
-        arg2,
-        arg3,
-        arg4,
-        arg5,
+        p2,
+        p3,
+        p4,
+        p5,
+        p6,
         &arVM,
         auiStackID,
         arRetVal);

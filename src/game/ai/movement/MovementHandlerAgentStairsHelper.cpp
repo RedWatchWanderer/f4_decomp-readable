@@ -310,9 +310,9 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
     bool bonStairs = IsActive();
     if (owner)
     {
-        IMovementSetStaticAvoider* a = (IMovementSetStaticAvoider*)owner->GetInterface(&IMovementSetStaticAvoider_TypeString);
-        if (a)
-            a->SetFlag(!bonStairs);
+        IMovementSetStaticAvoider* psetStaticAvoider = (IMovementSetStaticAvoider*)owner->GetInterface(&IMovementSetStaticAvoider_TypeString);
+        if (psetStaticAvoider)
+            psetStaticAvoider->SetFlag(!bonStairs);
     }
     if (bonStairs)
     {
@@ -322,8 +322,8 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
             (*arUpdateData)->Translation_fSpeed = fminStairSpeed;
         if (owner)
         {
-            IMovementQueryStaticAvoider* b = (IMovementQueryStaticAvoider*)owner->GetInterface(&IMovementQueryStaticAvoider_TypeString);
-            if (b && b->Query())
+            IMovementQueryStaticAvoider* pqueryStaticAvoider = (IMovementQueryStaticAvoider*)owner->GetInterface(&IMovementQueryStaticAvoider_TypeString);
+            if (pqueryStaticAvoider && pqueryStaticAvoider->Query())
             {
                 if (fminStairSpeed > (*arUpdateData)->fPredictedGoalSpeedAtGoal)
                     (*arUpdateData)->fPredictedGoalSpeedAtGoal = fminStairSpeed;

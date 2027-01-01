@@ -687,16 +687,16 @@ struct InstanceDataParserFunc
 const char* InstanceDataParserFunc::GetRelationshipText(const char* apSubTag, const char* apLabel)
 {
     const char* pLabel = 0;
-    TESNPC* pFirst = 0;
+    TESNPC* pnpc1 = 0;
     const BSFixedString subtag(apSubTag);
-    GetNPCForName(subtag, pFirst);
-    TESNPC* pSecond = 0;
+    GetNPCForName(subtag, pnpc1);
+    TESNPC* pnpc2 = 0;
     const BSFixedString label(apLabel);
-    GetNPCForName(label, pSecond);
-    const BGSRelationship* prel = BGSRelationship::GetRelationship(pFirst, pSecond);
+    GetNPCForName(label, pnpc2);
+    const BGSRelationship* prel = BGSRelationship::GetRelationship(pnpc1, pnpc2);
     if (prel)
     {
-        pLabel = prel->pNPC1 == pFirst ? prel->GetParentAssociationLabel() : prel->GetChildAssociationLabel();
+        pLabel = prel->pNPC1 == pnpc1 ? prel->GetParentAssociationLabel() : prel->GetChildAssociationLabel();
     }
     return pLabel;
 }

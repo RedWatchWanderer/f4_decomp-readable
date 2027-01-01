@@ -156,8 +156,8 @@ namespace NonMorphFaceManagement
             UpdateChannelsFromLipFile update(data->lip, data->sound, data->channels,
                 data->channelCount, data->time);
             FaceEmotionalIdles::InstanceData unusedEmotional;
-            bool changed = UpdateChannelsFromLip(update, afDeltaTime, unusedEmotional) == ::BSFaceGenAnimationUtils::ChannelsChanged;
-            if (!changed)
+            bool bchanged = UpdateChannelsFromLip(update, afDeltaTime, unusedEmotional) == ::BSFaceGenAnimationUtils::ChannelsChanged;
+            if (!bchanged)
             {
                 for (unsigned i = 0; i < data->channelCount; ++i)
                 {
@@ -165,19 +165,19 @@ namespace NonMorphFaceManagement
                     {
                         i = data->channelCount;
                         memset(data->channels, 0, data->channelCount * sizeof(float));
-                        changed = true;
+                        bchanged = true;
                     }
                 }
             }
-            if (changed)
+            if (bchanged)
             {
-                const unsigned count = data->channelCount;
-                if (count)
+                const unsigned uicount = data->channelCount;
+                if (uicount)
                 {
                     SetStorage storage;
                     AnimationSystemUtils::SetGraphVariableFunctor<float>& setFunctor = *reinterpret_cast<AnimationSystemUtils::SetGraphVariableFunctor<float>*>(&storage);
                     EachGraphMgrFunctor f = { setFunctor };
-                    for (unsigned i = 0; i < count; ++i)
+                    for (unsigned i = 0; i < uicount; ++i)
                     {
                         new (&setFunctor) AnimationSystemUtils::SetGraphVariableFunctor<float>(data->names[i], data->channels[i]);
                         data->manager->ForEachAnimationGraph(setFunctor);

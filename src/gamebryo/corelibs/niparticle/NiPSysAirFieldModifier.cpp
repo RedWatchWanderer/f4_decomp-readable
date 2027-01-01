@@ -52,15 +52,15 @@ NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiClo
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAirFieldModifier), 0, false);
-	NiPSysAirFieldModifier* clone;
+	NiPSysAirFieldModifier* pkObject;
 	if (memory)
-		clone = NiPSysAirFieldModifier_ctor(memory);
+		pkObject = NiPSysAirFieldModifier_ctor(memory);
 	else
-		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
-	NiPSysAirFieldModifier_SetDirection(clone, &self->m_kDirection);
+		pkObject = 0;
+	NiPSysFieldModifier_CopyMembers(self, pkObject, &kCloning);
+	NiPSysAirFieldModifier_SetDirection(pkObject, &self->m_kDirection);
 	save.Restore();
-	return (NiObject*)clone;
+	return (NiObject*)pkObject;
 }
 }   // namespace ns_NiPSysAirFieldModifier_CreateClone
 

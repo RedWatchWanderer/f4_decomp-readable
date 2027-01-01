@@ -936,7 +936,7 @@ BSClothUtils::BSTransformSet::BSTransformSet(NiAVObject& arRoot3d, const hkaSkel
     hkLocalBuffer<hkQsTransformf> modelPoseA(arSkeleton.m_bones.getSize());
     hkaSkeletonUtils::transformLocalPoseToModelPose(arSkeleton.m_bones.getSize(), arSkeleton.m_parentIndices.begin(), arSkeleton.m_referencePose.begin(), modelPoseA.begin());
 
-    NiNode* pRootNode = arRoot3d.IsNode();
+    NiNode* prootBone = arRoot3d.IsNode();
     hkLocalArray<short> ancestorA(arSkeleton.m_bones.getSize());
     unsigned int iAncestorCount = 0xffffffff;
     int iRootBoneIdx = -1;
@@ -945,10 +945,10 @@ BSClothUtils::BSTransformSet::BSTransformSet(NiAVObject& arRoot3d, const hkaSkel
     {
         // Q14: read the name directly from the skeleton.
         BSFixedString boneNameFs(arSkeleton.m_bones[i].m_name.cString());
-        NiAVObject* pBoneObj = BSUtilities::GetObjectByName(&arRoot3d, boneNameFs, true, false);
-        if (pBoneObj)
+        NiAVObject* pbone = BSUtilities::GetObjectByName(&arRoot3d, boneNameFs, true, false);
+        if (pbone)
         {
-            BoneMap[i] = pBoneObj;
+            BoneMap[i] = pbone;
             ancestorA.clear();
             hkaSkeletonUtils::getAncestors(arSkeleton, static_cast<short>(i), ancestorA);
             if (static_cast<unsigned int>(ancestorA.getSize()) < iAncestorCount)
@@ -956,9 +956,9 @@ BSClothUtils::BSTransformSet::BSTransformSet(NiAVObject& arRoot3d, const hkaSkel
                 iAncestorCount = ancestorA.getSize();
                 iRootBoneIdx = i;
             }
-            if (i == 0 && pBoneObj->IsNode())
+            if (i == 0 && pbone->IsNode())
             {
-                pRootNode = static_cast<NiNode*>(pBoneObj);
+                prootBone = static_cast<NiNode*>(pbone);
             }
         }
         else
@@ -1000,9 +1000,9 @@ BSClothUtils::BSTransformSet::BSTransformSet(NiAVObject& arRoot3d, const hkaSkel
             {
                 spUnparentedClothNode = new NiNode(0);
                 spUnparentedClothNode->SetName(BSFixedString(apClothName));
-                if (pRootNode)
+                if (prootBone)
                 {
-                    pRootNode->AttachChild(spUnparentedClothNode, true);
+                    prootBone->AttachChild(spUnparentedClothNode, true);
                     DeformationBoneChainA.Add(spUnparentedClothNode);
                 }
             }
@@ -1074,9 +1074,9 @@ BSClothUtils::BSTransformSet::BSTransformSet(NiAVObject& arRoot3d, const hkaSkel
     {
         if (TransformsWritten.get(i))
         {
-            const short parentIdx = spSkeleton->m_parentIndices[i];
-            if (parentIdx != -1 && !TransformsWritten.get(parentIdx))
-                TransformsNeededForScaling.set(parentIdx);
+            const short parent = spSkeleton->m_parentIndices[i];
+            if (parent != -1 && !TransformsWritten.get(parent))
+                TransformsNeededForScaling.set(parent);
         }
     }
     TransformsToPredict = TransformsWritten;
@@ -1094,10 +1094,10 @@ BSClothUtils::BSTransformSet::BSTransformSet(NiAVObject& arRoot3d, const hkaSkel
     {
         for (int i = 0; i < pCloth->m_clothData->m_clothStateDatas.getSize(); ++i)
         {
-            const hclClothState* pState = pCloth->m_clothData->m_clothStateDatas[i];
-            if (pState->m_name.cString() && hkString::strCmp(pState->m_name.cString(), "Animate") == 0)
+            const hclClothState* pclothState = pCloth->m_clothData->m_clothStateDatas[i];
+            if (pclothState->m_name.cString() && hkString::strCmp(pclothState->m_name.cString(), "Animate") == 0)
                 AnimateStateIndex = i;
-            else if (pState->m_name.cString() && hkString::strCmp(pState->m_name.cString(), "Simulate") == 0)
+            else if (pclothState->m_name.cString() && hkString::strCmp(pclothState->m_name.cString(), "Simulate") == 0)
                 SimulateStateIndex = i;
         }
     }

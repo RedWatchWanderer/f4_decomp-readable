@@ -591,23 +591,23 @@ bool BGSTerminal::BGSTerminal_Load(TESFile* apFile)
     SetInitialized(false);
 
     if (apFile->m_currentform.sFormVersion < 111) {
-        unsigned int bodyCount = 0;
+        unsigned int uibodyItems = 0;
         unsigned int menuCount = 0;
-        for (int chunk = apFile->GetTESChunk(); chunk; chunk = apFile->GetTESChunk()) {
-            if (chunk == 'TXTB')
-                ++bodyCount;
-            else if (chunk == 'TXTI')
+        for (int esearchChunk = apFile->GetTESChunk(); esearchChunk; esearchChunk = apFile->GetTESChunk()) {
+            if (esearchChunk == 'TXTB')
+                ++uibodyItems;
+            else if (esearchChunk == 'TXTI')
                 ++menuCount;
             if (!apFile->NextChunk())
                 break;
         }
         apFile->TESRewindChunk();
-        BodyTextItemA.SetAllocSize(bodyCount);
+        BodyTextItemA.SetAllocSize(uibodyItems);
         MenuItemA.SetAllocSize(menuCount);
     }
 
-    for (int chunk = apFile->GetTESChunk(); chunk; chunk = apFile->GetTESChunk()) {
-        switch (chunk) {
+    for (int chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case 'ADTC':
             if (loadingMenuItem) {
                 if (!MenuItemA.empty())

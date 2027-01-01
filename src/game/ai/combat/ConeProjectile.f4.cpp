@@ -402,17 +402,17 @@ void ConeProjectile::UpdateImpl(float afDelta)
         }
     }
 
-    NiAVObject* scene = Get3D();
+    NiAVObject* p3d = Get3D();
     Sync3DWithReference(false, !stopped, nullptr);
-    if (scene)
-        scene->UpdateWorldData(nullptr);
+    if (p3d)
+        p3d->UpdateWorldData(nullptr);
 
     CheckExplosion(afDelta);
     CheckEnvironment(afDelta);
 
     if (!(range >= distanceMoved)) {
-        if (scene)
-            scene->SetAppCulled(true);
+        if (p3d)
+            p3d->SetAppCulled(true);
         Kill();
     }
 }
@@ -614,8 +614,8 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* apCollidee, bhkWorld* apWorld, cons
     if (apActor && !bresult)
     {
         NiPoint3 kLocation = apCollidee->data.Location;
-        float fHalfHeight = (apCollidee->GetBoundMax().z - apCollidee->GetBoundMin().z) * 0.5f;
-        kLocation.z += fHalfHeight;
+        float fzDelta = (apCollidee->GetBoundMax().z - apCollidee->GetBoundMin().z) * 0.5f;
+        kLocation.z += fzDelta;
         hkVector4f kEnd;
         ToHkScaled(kLocation, kEnd);
         hkVector4f kStart;
@@ -624,7 +624,7 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* apCollidee, bhkWorld* apWorld, cons
         bresult = DoPick(apCollidee, apWorld, pd);
         if (!bresult)
         {
-            kLocation.z += fHalfHeight;
+            kLocation.z += fzDelta;
             // Q14: the second retry scales through NiPoint3's operator* before the load; the first scales inside the load
             hkVector4f kEnd2;
             ToHkVector(kLocation * fBS2HkScaleSC_ConeProjectile, kEnd2);

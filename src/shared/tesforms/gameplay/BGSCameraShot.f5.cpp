@@ -578,12 +578,12 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                     targetDir = GetLocationOnReference(sptarget) - GetLocationOnReference(spattacker);
                 if (Data.eLocation == CO_TARGET)
                     targetDir = -targetDir;
-                float ftargetPitch = MovementUtils::ComputePitchFromVector(targetDir);
+                float frefrPitch = MovementUtils::ComputePitchFromVector(targetDir);
 
                 AlignedPoint lookAtDir(Virtuals(sptarget)->GetLookingAtLocation() - Virtuals(spattacker)->GetLookingAtLocation());
                 if (Data.eLocation == CO_TARGET)
                     lookAtDir = -lookAtDir;
-                float frefrLookPitchDiff = MovementUtils::ComputePitchFromVector(lookAtDir) - ftargetPitch;
+                float frefrLookPitchDiff = MovementUtils::ComputePitchFromVector(lookAtDir) - frefrPitch;
 
                 // Q14: Write the pitch divisor as a subtraction from zero.
                 float fscale = BSMIN(BSMAX((cameraPos.Length() - fCameraShotPitchAdjustDist.Float()) /
@@ -595,7 +595,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                 BSSpring_SpringState_float_Simulate(&BGSCameraShot_rContext.LocationPitchSpring, frealTimeDeltaSec, frefrLookPitchDiff);
 
                 BGSCameraShot_rContext.fCameraPosYaw = MovementUtils::ComputeHeadingFromVector(targetDir);
-                BGSCameraShot_rContext.fCameraPosPitch = -(ftargetPitch + BGSCameraShot_rContext.LocationPitchSpring.Position);
+                BGSCameraShot_rContext.fCameraPosPitch = -(frefrPitch + BGSCameraShot_rContext.LocationPitchSpring.Position);
             }
             else if (!Virtuals(spattacker)->IsDead(false))
             {
@@ -617,10 +617,10 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
         if (splocationRef && BGSCameraShot_rContext.LocationRadiusSpring.fSpringConstant > 0.0f)
         {
             Actor* pactor = AsActor(splocationRef);
-            AIProcess* pprocess = pactor ? GetCurrentProcess(pactor) : 0;
+            AIProcess* paiProcess = pactor ? GetCurrentProcess(pactor) : 0;
             bhkNPCollisionObject* pposeBound = 0;
-            if (pprocess)
-                pposeBound = AIProcess_GetPoseBound(pprocess);
+            if (paiProcess)
+                pposeBound = AIProcess_GetPoseBound(paiProcess);
             hkAabb aabb;
             if (pposeBound && pposeBound->GetAabb(aabb))
             {
@@ -633,9 +633,9 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
                         RagdollSystemUtils::GetRagdollPoseAABBFunctor funct(aabb);
                         reinterpret_cast<ReferenceBases*>(pactor)->kAnimationHolder.ForEachAnimationGraph(funct);
                     }
-                    hkVector4 halfExtents;
-                    aabb.getHalfExtents(halfExtents);
-                    AlignedPoint extents(DirectX::XMVectorMultiply(halfExtents.getQuad(), vHk2BSScaleSC_BGSCameraShot));
+                    hkVector4 extentsHK;
+                    aabb.getHalfExtents(extentsHK);
+                    AlignedPoint extents(DirectX::XMVectorMultiply(extentsHK.getQuad(), vHk2BSScaleSC_BGSCameraShot));
 
                     AlignedPoint camToTargetRef = GetLocationOnReference(sptargetRef) - (GetLocationOnReference(splocationRef) + cameraPos);
                     camToTargetRef.z = 0.0f;
@@ -660,17 +660,17 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
             }
         }
 
-        TESObjectREFR* plocationRefr = BGSCameraShot_rContext.bReferenceRelative ? TESObjectREFR_FindReferenceFor3D(BGSCameraShot_rContext.spLocationNode) : 0;
-        TESObjectREFR* ptargetRefr = BGSCameraShot_rContext.bReferenceRelative ? TESObjectREFR_FindReferenceFor3D(BGSCameraShot_rContext.spTargetNode) : 0;
+        TESObjectREFR* prefrRelativeLocation = BGSCameraShot_rContext.bReferenceRelative ? TESObjectREFR_FindReferenceFor3D(BGSCameraShot_rContext.spLocationNode) : 0;
+        TESObjectREFR* prefrRelativeTarget = BGSCameraShot_rContext.bReferenceRelative ? TESObjectREFR_FindReferenceFor3D(BGSCameraShot_rContext.spTargetNode) : 0;
 
         if (BGSCameraShot_rContext.spLocationNode)
         {
             BGSCameraShot_rContext.LocationSpring.fSpringConstant = Data.fLocationSpring;
             if (Data.fLocationSpring > 0.0f)
             {
-                if (plocationRefr && BGSCameraShot_rContext.RefrRelativeLocationPos != NiPoint3_INFINITY_POINT3)
+                if (prefrRelativeLocation && BGSCameraShot_rContext.RefrRelativeLocationPos != NiPoint3_INFINITY_POINT3)
                 {
-                    AlignedPoint locationRefrPos = GetLocationOnReference(plocationRefr);
+                    AlignedPoint locationRefrPos = GetLocationOnReference(prefrRelativeLocation);
                     BGSCameraShot_rContext.LocationSpring.Position -= BGSCameraShot_rContext.RefrRelativeLocationPos;
                     // Q14: Build both relative spring targets as aligned points, one coordinate at a time.
                     BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.LocationSpring, frealTimeDeltaSec,
@@ -707,20 +707,20 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
         if (BGSCameraShot_rContext.spTargetNode)
         {
             BGSCameraShot_rContext.TargetSpring.fSpringConstant = Data.fTargetSpring;
-            Actor* ptargetActor = ptargetRefr ? AsActor(ptargetRefr) : 0;
-            if (Data.fTargetSpring > 0.0f && !(ptargetActor && Actor_IsOnMovingObject(ptargetActor, false)))
+            Actor* prefrRelativeTargetActor = prefrRelativeTarget ? AsActor(prefrRelativeTarget) : 0;
+            if (Data.fTargetSpring > 0.0f && !(prefrRelativeTargetActor && Actor_IsOnMovingObject(prefrRelativeTargetActor, false)))
             {
-                if (ptargetRefr)
+                if (prefrRelativeTarget)
                 {
                     if (BGSCameraShot_rContext.TargetRefrPosSpring.Position == NiPoint3_INFINITY_POINT3)
-                        BGSCameraShot_rContext.TargetRefrPosSpring.Position = GetLocationOnReference(ptargetRefr);
+                        BGSCameraShot_rContext.TargetRefrPosSpring.Position = GetLocationOnReference(prefrRelativeTarget);
                     BGSCameraShot_rContext.TargetSpring.Position -= BGSCameraShot_rContext.TargetRefrPosSpring.Position;
-                    const NiPoint3& rorigin = GetLocationOnReference(ptargetRefr);
+                    const NiPoint3& rorigin = GetLocationOnReference(prefrRelativeTarget);
                     const NiPoint3& rtarget = BGSCameraShot_rContext.spTargetNode->GetWorldTranslate();
                     BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetSpring, frealTimeDeltaSec,
                         AlignedPoint(rtarget.x - rorigin.x, rtarget.y - rorigin.y, rtarget.z - rorigin.z));
                     BGSCameraShot_rContext.TargetRefrPosSpring.fSpringConstant = fCameraShotTargetReferencePosSpring.Float();
-                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetRefrPosSpring, frealTimeDeltaSec, GetLocationOnReference(ptargetRefr));
+                    BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.TargetRefrPosSpring, frealTimeDeltaSec, GetLocationOnReference(prefrRelativeTarget));
                     BGSCameraShot_rContext.TargetSpring.Position += BGSCameraShot_rContext.TargetRefrPosSpring.Position;
 
                     if (BGSCameraShot_rContext.fTargetOffscreenBorder > 0.0f)
@@ -766,7 +766,7 @@ void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
         BGSCameraShot_rContext.RotationOffsetSpring.fSpringConstant = fCameraShotRotationOffsetSpring.Float();
         BSSpring_SpringState_NiPoint3_Simulate(&BGSCameraShot_rContext.RotationOffsetSpring, frealTimeDeltaSec, NiPoint3(Data.fRotationOffsetX, Data.fRotationOffsetY, Data.fRotationOffsetZ));
 
-        BGSCameraShot_rContext.RefrRelativeLocationPos = plocationRefr ? GetLocationOnReference(plocationRefr) : NiPoint3_INFINITY_POINT3;
+        BGSCameraShot_rContext.RefrRelativeLocationPos = prefrRelativeLocation ? GetLocationOnReference(prefrRelativeLocation) : NiPoint3_INFINITY_POINT3;
     }
 }
 }   // namespace ns_BGSCameraShot_Update

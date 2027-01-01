@@ -187,21 +187,21 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
         if ((arCuller.m_kPlanes_m_uiActivePlanes & (1u << i)) && p.distance(bound.m_kCenter) <= -bound.radius)
             culled = 255;
     }
-    float fade = fLODDimmer;
+    float fnewLODdim = fLODDimmer;
     if (culled != 255)
-        fade = 1.0f;
+        fnewLODdim = 1.0f;
     if (pnilight && pnilight->m_pkParent && pnilight->m_pkParent->hasFlag(14)) {
-        BSFadeNode *node = pnilight->m_pkParent->IsFadeNode();
-        if (node) {
+        BSFadeNode *pfadenode = pnilight->m_pkParent->IsFadeNode();
+        if (pfadenode) {
             if (culled != 255)
-                node->OnVisibleFrameOnly();
+                pfadenode->OnVisibleFrameOnly();
             BSFadeNode::FadeUpdateData udData = {arCuller.m_pkCamera->m_kWorld.m_Translate,
                                                  arCuller.m_pkCamera->m_fLODAdjust};
-            node->UpdateFadeAmount(node->fFadeAmount, udData);
-            fade = node->fCurrentFade;
+            pfadenode->UpdateFadeAmount(pfadenode->fFadeAmount, udData);
+            fnewLODdim = pfadenode->fCurrentFade;
         }
     }
-    fLODDimmer = fade;
+    fLODDimmer = fnewLODdim;
     usFrustumCull = culled;
     return usFrustumCull;
 }
@@ -368,7 +368,7 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
         return 0;
     NiColor diffuse = light->m_kDiff;
     diffuse *= light->m_fDimmer;
-    float radius = light->m_kSpec.r;
+    float plightRadius = light->m_kSpec.r;
     fLuminance = 1.0f;
     if (bPointLight) {
         float dx = apPoint.x - light->m_kWorld_m_Translate.x;
@@ -378,7 +378,7 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
         squared += dy * dy;
         squared += dz * dz;
         float distance = sqrtf(squared);
-        float factor = powf(Clamp(distance / radius), light->falloff);
+        float factor = powf(Clamp(distance / plightRadius), light->falloff);
         fLuminance = 1.0f - Clamp(light->constantAttenuation + light->linearAttenuation * factor);
         if (fLuminance > 0) {
             if (kShape == ::BSLight::BSL_SHAPE_BOX) {
@@ -718,8 +718,8 @@ void BSLight::UpdateGoboProjection() {
     spCamera = new NiCamera;
     if (bspotlight) {
       float cosine = fSpotParam[1];
-      float angle = (cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f) : 3.14159265f) * 2.0f;
-      SetFrustumFOV(angle, angle, spCamera.ptr, 1.0f, 256.0f);
+      float ffov = (cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f) : 3.14159265f) * 2.0f;
+      SetFrustumFOV(ffov, ffov, spCamera.ptr, 1.0f, 256.0f);
     } else {
       NiFrustum kfrustum;
       kfrustum.m_bOrtho = true;
@@ -838,10 +838,10 @@ void BSLight::CreateConeGeometry() {
     float fMin = fMax < fHalf ? fMax : fHalf;
     float fClamped = DEG_TO_RAD_BSLight > fMin ? DEG_TO_RAD_BSLight : fMin;
     float fTan = tanf(fClamped);
-    float fLength = spLight->kSpec.r;
-    float fRadiusNear = sqrtf(fTan * fTan * 2.0f) * 1.22077f;
-    float fRadiusFar = fRadiusNear * fLength;
-    spGeometry = BSShaderUtil::GenerateCone(fRadiusNear, fRadiusFar, fLength, 18,
+    float ffar = spLight->kSpec.r;
+    float fnearrad = sqrtf(fTan * fTan * 2.0f) * 1.22077f;
+    float ffarrad = fnearrad * ffar;
+    spGeometry = BSShaderUtil::GenerateCone(fnearrad, ffarrad, ffar, 18,
                                             NiColorA_WHITE, false);
     NiBound &rSource = spGeometry->kModelBound;
     NiBound &rDest = spLight->ModelBound;

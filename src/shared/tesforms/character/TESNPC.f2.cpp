@@ -220,9 +220,9 @@ const char* TESNPC::GetMorphNameForSlider(unsigned int auiSliderID, float afVal)
         MorphSlider* pslider = static_cast<MorphSlider*>(ScatterTableFindValue(pFormRace, auiSliderID));
         if (pslider)
         {
-            const char*name = !(afVal < 0.0f) ? pslider->positiveName.QString() : pslider->negativeName.QString();
-            if (name && name[0])
-                return name;
+            const char*pret = !(afVal < 0.0f) ? pslider->positiveName.QString() : pslider->negativeName.QString();
+            if (pret && pret[0])
+                return pret;
 
             if (afVal < 0.0f)
                 return pslider->positiveName.QString();
@@ -483,10 +483,10 @@ public:
 // scaled by the race's height for the NPC's sex (the player's base NPC, form 7, keeps the default scale).
 float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRace)
 {
-    float height = fHeight;
-    float range = fHeightMax - fHeight;
-    if (range != 0.0f)
-        height += BSRandom_Float0To1Seed(arRef.formID) * range;
+    float fheightMult = fHeight;
+    float frange = fHeightMax - fHeight;
+    if (frange != 0.0f)
+        fheightMult += BSRandom_Float0To1Seed(arRef.formID) * frange;
 
     float scale = 1.0f;
     if (formID != 7)
@@ -502,7 +502,7 @@ float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRac
                 scale = 0.0f;
         }
     }
-    return scale * height;
+    return scale * fheightMult;
 }
 }   // namespace ns_TESNPC_GetHeight
 
@@ -605,7 +605,7 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
     else
     {
         unsigned int randSeed = arRef.iFormID;
-        float fTotal = 0.0f;
+        float ftotal = 0.0f;
         if (MorphWeight.x == MorphWeight.y && MorphWeight.x == MorphWeight.z)
         {
             if ((S39_TESNPC & 1) == 0)
@@ -679,37 +679,37 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
             if (MorphWeight.x < FLT_MAX)
             {
                 arkWeight.x = MorphWeight.x;
-                fTotal += MorphWeight.x;
+                ftotal += MorphWeight.x;
             }
             if (MorphWeight.y < FLT_MAX)
             {
                 arkWeight.y = MorphWeight.y;
-                fTotal += MorphWeight.y;
+                ftotal += MorphWeight.y;
             }
             if (MorphWeight.z < FLT_MAX)
             {
                 arkWeight.z = MorphWeight.z;
-                fTotal += MorphWeight.z;
+                ftotal += MorphWeight.z;
             }
 
             if (MorphWeight.x == FLT_MAX)
             {
                 if (MorphWeight.y != FLT_MAX && MorphWeight.z != FLT_MAX)
-                    arkWeight.x = 1.0f - fTotal;
+                    arkWeight.x = 1.0f - ftotal;
                 else
-                    arkWeight.x = BSRandom::Float0To1Seed(randSeed++) * (1.0f - fTotal);
-                fTotal += arkWeight.x;
+                    arkWeight.x = BSRandom::Float0To1Seed(randSeed++) * (1.0f - ftotal);
+                ftotal += arkWeight.x;
             }
             if (MorphWeight.y == FLT_MAX)
             {
                 if (MorphWeight.z == FLT_MAX)
-                    arkWeight.y = BSRandom::Float0To1Seed(randSeed) * (1.0f - fTotal);
+                    arkWeight.y = BSRandom::Float0To1Seed(randSeed) * (1.0f - ftotal);
                 else
-                    arkWeight.y = 1.0f - fTotal;
-                fTotal += arkWeight.y;
+                    arkWeight.y = 1.0f - ftotal;
+                ftotal += arkWeight.y;
             }
             if (MorphWeight.z == FLT_MAX)
-                arkWeight.z = 1.0f - fTotal;
+                arkWeight.z = 1.0f - ftotal;
         }
     }
     return arkWeight;
@@ -1000,15 +1000,15 @@ void NPCAutoCalc::DistributePoints(TESNPC* apActor, int aiLevel, AVWeightPairLis
     if (aiLevel <= 0) return;
     if (aiWeightSum <= 0) return;
 
-    int iPointsPerWeight = (int)std::floor((float)aiLevel / (float)aiWeightSum);
-    aiLevel -= iPointsPerWeight * aiWeightSum;
+    int iweightedDistributionPoints = (int)std::floor((float)aiLevel / (float)aiWeightSum);
+    aiLevel -= iweightedDistributionPoints * aiWeightSum;
 
     if (arList.pHead)
     {
     for (AVWeightPair* pPair = arList.pHead; pPair; pPair = pPair->pNext)
     {
         const ActorValueInfo* pInfo = pPair->pInfo;
-        int iPoints = pPair->iWeight * iPointsPerWeight;
+        int iPoints = pPair->iWeight * iweightedDistributionPoints;
         if (pInfo && iPoints > 0)
         {
             if (pInfo == ActorValue::QInstance().pHEALTH)
@@ -1239,8 +1239,8 @@ unsigned lambda_7ea81543200614987cce10756ce56dcb::operator()(NiAVObject* apObj) 
     if (apObj) {
         const char* cname = BSFixedString_QString(&apObj->m_kName);
         if (cname) {
-            size_t length = strlen(cname);
-            if (length > 5 && !_stricmp(cname + length - 5, "_skin")) {
+            size_t len = strlen(cname);
+            if (len > 5 && !_stricmp(cname + len - 5, "_skin")) {
                 BSFixedString name;
                 BSFixedString_ctor_char(&name, cname);
                 const NiPoint3* value;

@@ -59,12 +59,12 @@ extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
     if (self->pEquipSlot == nullptr || arg == nullptr) {
         return;
     }
-    uint32_t index = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
+    uint32_t uitempint = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
     void* file = TESForm_GetFile(arg, -1);
-    TESForm_AddCompileIndex(&index, file);
-    TESForm* result = TESForm_GetFormByNumericID(index);
-    if (result != nullptr && result->cFormType == 0x7c) {
-        self->pEquipSlot = result;
+    TESForm_AddCompileIndex(&uitempint, file);
+    TESForm* pform = TESForm_GetFormByNumericID(uitempint);
+    if (pform != nullptr && pform->cFormType == 0x7c) {
+        self->pEquipSlot = pform;
         return;
     }
     self->pEquipSlot = nullptr;
@@ -114,35 +114,35 @@ extern "C" {
 
 // src: PC_PDB_2019 0x14013f4c0
 void* fn_14013f4c0(Form_14013f4c0* f) {
-    void* res = 0;
+    void* prettype = 0;
     if (f) {
         switch (f->cFormType) {
         case 0x30:
-            res = (char*)f + 0x148;
+            prettype = (char*)f + 0x148;
             break;
         case 0x21:
-            res = (char*)f + 0x130;
+            prettype = (char*)f + 0x130;
             break;
         case 0x2b:
-            res = (char*)f + 0xf0;
+            prettype = (char*)f + 0xf0;
             break;
         case 0x1d:
-            res = (char*)f + 0x1d0;
+            prettype = (char*)f + 0x1d0;
             break;
         case 0x22:
-            res = (char*)f + 0x100;
+            prettype = (char*)f + 0x100;
             break;
         case 0x7b:
-            res = (char*)f + 0x40;
+            prettype = (char*)f + 0x40;
             break;
         default:
             if (TESFormUtils_IsSpellForm(f)) {
-                res = (char*)f + 0xd0;
+                prettype = (char*)f + 0xd0;
             }
             break;
         }
     }
-    return res;
+    return prettype;
 }
 
 // @f4 0x14013f630  shared/formcomponents/BGSEquipType.cpp:204
@@ -326,8 +326,8 @@ namespace TESFormUtils
 short BGSEquipType::GetEquipTypeID(TESForm* apForm)
 {
     short result = 0;
-    BGSEquipType* equipType = GetFormAsEquipType(apForm);
-    if (apForm && equipType)
+    BGSEquipType* pequipType = GetFormAsEquipType(apForm);
+    if (apForm && pequipType)
     {
         switch (apForm->GetFormType())
         {

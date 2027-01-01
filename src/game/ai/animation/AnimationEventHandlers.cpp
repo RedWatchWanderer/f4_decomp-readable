@@ -3148,9 +3148,9 @@ void AIProcess_SetSitSleepState(Owner* owner, Actor* actor, uint32_t flags);
 
 bool ChairFurnitureExitHandler_executeHandler(void* handler, Actor* arActor)
 {
-	uint32_t mode = arActor->source.DoGetSitSleepState();
+	uint32_t estate = arActor->source.DoGetSitSleepState();
 	FurnitureExitHelper(arActor);
-	if (mode - 1 <= 7) {
+	if (estate - 1 <= 7) {
 		bool result = true;
 		Owner* owner = arActor->pCurrentProcess;
 		if (owner && Actor_GetProcessLevel(arActor) <= 1)
@@ -7809,13 +7809,13 @@ bool IdleFlavorHandler_executeHandler(IdleFlavorHandler* aThis, Actor& arActor, 
     actionData.uiSequenceIndex = 0;
     actionData.uiFlags = 0;
 
-    bool result = BGSAnimationSystemUtils_RunActionOnActor_bool(&arActor, &actionData, false);
+    bool bsuccess = BGSAnimationSystemUtils_RunActionOnActor_bool(&arActor, &actionData, false);
     IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, -1);
     actionData.vftable = (void**)BGSActionData_vftable;
     BSFixedString_dtor(&actionData.TargetAnimEvent);
     BSFixedString_dtor(&actionData.AnimEvent);
     ActionInput_dtor(&actionData);
-    return result;
+    return bsuccess;
 }
 }   // namespace ns_IdleFlavorHandler_executeHandler
 
@@ -8001,18 +8001,18 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
         int iField;
         unsigned short uFadeTime = 0;
         float fvolumePercent = 1.0f;
-        const char* pCur = arPayload.QString();
+        const char* p = arPayload.QString();
         const char* pTok = arPayload.QString();
         iField = 0;
         char ptmpBuf[260];
 
         do {
-            if (pCur == nullptr)
+            if (p == nullptr)
                 break;
 
-            char ch = *pCur++;
-            if ((ch & 0xDF) == 0) {
-                unsigned int uiLen = (unsigned int)(pCur - pTok);
+            char curr = *p++;
+            if ((curr & 0xDF) == 0) {
+                unsigned int uiLen = (unsigned int)(p - pTok);
                 if (uiLen > 0x103)
                     uiLen = 0x103;
                 strncpy_s(ptmpBuf, (size_t)uiLen + 1, pTok, uiLen);
@@ -8024,7 +8024,7 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
                     bfoundParams = true;
                     uFadeTime = (unsigned short)atoi(ptmpBuf);
                 }
-                pTok = pCur;
+                pTok = p;
             }
         } while (!bfoundParams);
 
@@ -8198,9 +8198,9 @@ bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* sel
     BSPointerHandle handleCopy = actorHandle;
     TESObjectREFR* greeter = 0;
     if (BGSSynchronizedAnimationManager_FindSceneCharacters(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, &handleCopy, &sceneCharacterArray)) {
-        for (uint32_t index = 0; index < sceneCharacterArray.base.size; ++index) {
+        for (uint32_t i = 0; i < sceneCharacterArray.base.size; ++i) {
             if (greeter) break;
-            BSPointerHandle& handle = sceneCharacterArray.pBuffer[index];
+            BSPointerHandle& handle = sceneCharacterArray.pBuffer[i];
             if (handle.iBits == actorHandle.iBits) continue;
             TESObjectREFR* spattacker = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &spattacker);
@@ -8410,15 +8410,15 @@ bool StartPCapVoiceHandler::executeHandler(Actor& arActor, const BSFixedString&)
     {
         if (arActor.QVoiceTimer() <= 0.0f)
         {
-            DialogueItem* pGreeting = arActor.QCurrentProcess()->GetGreetingInfo();
-            if (pGreeting)
+            DialogueItem* pitem = arActor.QCurrentProcess()->GetGreetingInfo();
+            if (pitem)
             {
-                DialogueResponse* presponse = pGreeting->GetCurrentResponse();
+                DialogueResponse* presponse = pitem->GetCurrentResponse();
                 if (presponse)
                 {
                     BGSSoundOutput* poutput = 0;
-                    if (pGreeting->QInfo()->QFlag13() || (pGreeting->QInfo()->QInfo30() && pGreeting->QInfo()->QInfo30()->QFlag13()))
-                        poutput = pGreeting->QInfo()->GetSoundOutputModel();
+                    if (pitem->QInfo()->QFlag13() || (pitem->QInfo()->QInfo30() && pitem->QInfo()->QInfo30()->QFlag13()))
+                        poutput = pitem->QInfo()->GetSoundOutputModel();
                     arActor.QCurrentProcess()->StopSoundHandle(static_cast<ACTOR_SOUND_HANDLE>(ACTOR_SOUND_HANDLE_VOICE));
                     arActor.QCurrentProcess()->PlayVoiceFile(presponse, &arActor, poutput, true);
                 }
@@ -8643,10 +8643,10 @@ char KnockdownHandler_executeHandler(KnockdownHandler* aThis, Actor& arActor, co
 {
     if (Actor_CanKnockDown(&arActor, false))
     {
-        AIProcess* currentProcess = arActor.pCurrentProcess;
-        if (currentProcess != nullptr && Actor_GetProcessLevel(&arActor) == PROCESS_TYPE_HIGH)
+        AIProcess* pprocess = arActor.pCurrentProcess;
+        if (pprocess != nullptr && Actor_GetProcessLevel(&arActor) == PROCESS_TYPE_HIGH)
         {
-            AIProcess_KnockExplosion(currentProcess, &arActor, &arActor.data.Location, 0.0f);
+            AIProcess_KnockExplosion(pprocess, &arActor, &arActor.data.Location, 0.0f);
             void* syncManager = (void*)BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
             unsigned __int64 handleOut;
             void* handle = TESObjectREFR_GetHandle(&arActor, &handleOut);
@@ -9030,10 +9030,10 @@ bool ExecuteHandler(PlayerFastEquipSoundHandler* handler, Actor& arActor, const 
     BGSObjectInstanceT_TESObjectWEAP weapon;
     Actor_GetCurrentWeapon(&arActor, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject) {
-        void* sound = weapon.spInstanceData ? weapon.spInstanceData->sound : weapon.pObject->sound;
-        if (sound) {
+        void* psound = weapon.spInstanceData ? weapon.spInstanceData->sound : weapon.pObject->sound;
+        if (psound) {
             TESObjectREFR* view = reinterpret_cast<TESObjectREFR*>(&arActor);
-            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(sound, 0, view->unk0D0, view->Get3D());
+            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(psound, 0, view->unk0D0, view->Get3D());
         }
     }
     FastEquipRefCounted* owner = weapon.spInstanceData;
@@ -10978,11 +10978,11 @@ void BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(BSAn
     hold.Enter(collection->Lock());
 
     uint32_t result = 1;
-    for (uint32_t index = 0; index < collection->Entries().count; ++index)
+    for (uint32_t uigraph = 0; uigraph < collection->Entries().count; ++uigraph)
     {
         if (result != 1)
             break;
-        result = RagdollSystemUtils_EaseInRagdollConstraints_operator_call(arFunctor, collection->Entries().Data()[index]);
+        result = RagdollSystemUtils_EaseInRagdollConstraints_operator_call(arFunctor, collection->Entries().Data()[uigraph]);
     }
 
     hold.Leave();
@@ -11280,10 +11280,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_a3010043(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e(parray, &pair);
     } else {
         result = 1;
     }
@@ -11315,10 +11315,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_fd800ed5(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(parray, &pair);
     } else {
         result = 1;
     }

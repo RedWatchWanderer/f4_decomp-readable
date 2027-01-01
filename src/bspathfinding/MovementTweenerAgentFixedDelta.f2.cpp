@@ -83,8 +83,8 @@ void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
         agent.positionEnd = afEndTime;
         agent.sampleTime = afClipTime;
         agent.elapsed = 0.0f;
-        float inverse = 1.0f / positionDuration;
-        agent.positionCorrection = (arTranslation - arEndVelocity * (afClipTime - afEndTime)) * inverse;
+        float foneOverTime = 1.0f / positionDuration;
+        agent.positionCorrection = (arTranslation - arEndVelocity * (afClipTime - afEndTime)) * foneOverTime;
         agent.position = arStartVelocity;
         agent.velocity = arEndVelocity;
         if (arEndVelocity.LengthSquared() < 0.1f * 0.1f)
@@ -102,8 +102,8 @@ void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
         agent.rotationStart = afStartRotateTime;
         agent.rotationEnd = afEndRotateTime;
         agent.sampleTime = afClipTime;
-        float inverse = 1.0f / rotationDuration;
-        agent.rotationCorrection = (arRotation - arEndRotSpeed * (afClipTime - afEndRotateTime)) * inverse;
+        float foneOverTime = 1.0f / rotationDuration;
+        agent.rotationCorrection = (arRotation - arEndRotSpeed * (afClipTime - afEndRotateTime)) * foneOverTime;
         agent.rotation = arStartRotSpeed;
         agent.angularVelocity = arEndRotSpeed;
         if (agent.angularVelocity.LengthSquared() < fSmallAngleSpeedS_MovementTweenerAgentFixedDelta * fSmallAngleSpeedS_MovementTweenerAgentFixedDelta)

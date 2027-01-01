@@ -298,11 +298,11 @@ namespace bhkStream
         unsigned int uiResult;
         if (uisizeOfPackfile != 0)
         {
-            hkLocalBuffer<char> buf(uisizeOfPackfile);
-            arStream.m_pkIstr->Read(buf.begin(), uisizeOfPackfile);
+            hkLocalBuffer<char> tempPackfileBuffer(uisizeOfPackfile);
+            arStream.m_pkIstr->Read(tempPackfileBuffer.begin(), uisizeOfPackfile);
             hkSerializeUtil::ErrorDetails err;
             hkRefPtr<hkObjectResource> res;
-            res.setAndDontIncrementRefCount(hkSerializeUtil::loadOnHeap(buf.begin(), uisizeOfPackfile, &err));
+            res.setAndDontIncrementRefCount(hkSerializeUtil::loadOnHeap(tempPackfileBuffer.begin(), uisizeOfPackfile, &err));
             if (res)
             {
                 arpRootContainer = res->stealContents<hkRootLevelContainer>();

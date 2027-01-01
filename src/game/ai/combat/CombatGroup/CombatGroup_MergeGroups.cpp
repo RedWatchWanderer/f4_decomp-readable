@@ -209,8 +209,8 @@ public:
 // src: PC_PDB_2019 0x141026dc0
 bool CombatGroup::MergeGroups(CombatGroup* apCombatGroup1, CombatGroup* apCombatGroup2)
 {
-    bool canMerge = CanMergeGroups(apCombatGroup1, apCombatGroup2);
-    if (canMerge) {
+    bool bresult = CanMergeGroups(apCombatGroup1, apCombatGroup2);
+    if (bresult) {
         bool first = apCombatGroup1->MemberArray.size > apCombatGroup2->MemberArray.size ||
             (apCombatGroup1->MemberArray.size == apCombatGroup2->MemberArray.size &&
              AITimer_fTimer - apCombatGroup1->UpdateTimer.fStartTime >
@@ -242,10 +242,10 @@ bool CombatGroup::MergeGroups(CombatGroup* apCombatGroup1, CombatGroup* apCombat
                 } while (++i < oldGroup->SearchLocations.size);
             }
             for (unsigned int j = 0; j < oldGroup->SearchTeleportDoors.size; ++j) {
-                const CombatSearchDoor& door = static_cast<CombatSearchDoor*>(oldGroup->SearchTeleportDoors.data)[j];
+                const CombatSearchDoor& searchDoor = static_cast<CombatSearchDoor*>(oldGroup->SearchTeleportDoors.data)[j];
                 NiPointer<TESObjectREFR> spdoor;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(door.hDoor, spdoor);
-                if (spdoor && !door.disabled && !door.searched)
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(searchDoor.hDoor, spdoor);
+                if (spdoor && !searchDoor.disabled && !searchDoor.searched)
                     pnewGroup->AddSearchDoor(spdoor);
             }
         }
@@ -290,5 +290,5 @@ bool CombatGroup::MergeGroups(CombatGroup* apCombatGroup1, CombatGroup* apCombat
         pnewGroup->NotifyMembers(CombatGroupMergedEvent(pnewGroup, oldGroup));
         oldGroup->RemoveAllMembers();
     }
-    return canMerge;
+    return bresult;
 }

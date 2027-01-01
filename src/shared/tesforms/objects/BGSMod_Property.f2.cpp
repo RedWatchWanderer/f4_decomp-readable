@@ -38,24 +38,24 @@ namespace Property
     // and step first, then the value is compared the way its type says.
     bool Mod::Compare(Mod const& arMod) const
     {
-        bool bDifferent;
+        bool bdiff;
         if (eOp != arMod.eOp || eType != arMod.eType || uiTarget != arMod.uiTarget || sStep != arMod.sStep)
         {
-            bDifferent = true;
+            bdiff = true;
         }
         else
         {
-            bDifferent = false;
+            bdiff = false;
             switch (eType)
             {
             case 3:
             case 4:
-                bDifferent = Data.qwValue != arMod.Data.qwValue;
+                bdiff = Data.qwValue != arMod.Data.qwValue;
                 break;
             case 0:
             case 2:
             case 5:
-                bDifferent = Data.iValue != arMod.Data.iValue;
+                bdiff = Data.iValue != arMod.Data.iValue;
                 break;
             case 1:
             {
@@ -68,15 +68,15 @@ namespace Property
                     bClose = !(fThis - fOther >= 0.001f);
                 else
                     bClose = !(fOther - fThis >= 0.001f);
-                bDifferent = !bClose;
+                bdiff = !bClose;
                 break;
             }
             case 6:
-                bDifferent = Data.iMin != arMod.Data.iMin || Data.fMax != arMod.Data.fMax;
+                bdiff = Data.iMin != arMod.Data.iMin || Data.fMax != arMod.Data.fMax;
                 break;
             }
         }
-        return bDifferent;
+        return bdiff;
     }
 }
 }

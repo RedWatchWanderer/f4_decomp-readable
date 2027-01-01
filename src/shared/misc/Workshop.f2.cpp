@@ -324,10 +324,10 @@ inline Actor* AsActor(TESObjectREFR& arRefr)
 // src: PC_PDB_2019 0x1401f3000
 bool IsResourceObject(TESObjectREFR& arRefr)
 {
-    const int eBaseType = arRefr.GetObjectReference()->GetFormType();
+    const int formType = arRefr.GetObjectReference()->GetFormType();
     if (!arRefr.IsSpline())
     {
-        switch (eBaseType)
+        switch (formType)
         {
         case 0x20:
         case 0x22:
@@ -401,9 +401,9 @@ Ret Workshop_GetNavmeshLayer(TESObjectREFR* apRef)
             }
             return r;
         }
-        int32_t v = BGSOpenCloseForm_GetOpenState(apRef);
-        if (v == 0) return r;
-        switch (v) {
+        int32_t eopenState = BGSOpenCloseForm_GetOpenState(apRef);
+        if (eopenState == 0) return r;
+        switch (eopenState) {
         case 1:
             r.value = true;
             return r;
@@ -433,10 +433,10 @@ extern void* Workshop_WorkshopHideHappinessBarAVObject_pForm;
 
 bool Workshop_ShouldHideHappinessBar(TESObjectREFR& arWorkshop)
 {
-    void* value = Workshop_WorkshopHideHappinessBarAVObject_pForm;
-    if (value != NULL)
+    void* pav = Workshop_WorkshopHideHappinessBarAVObject_pForm;
+    if (pav != NULL)
     {
-        if (arWorkshop.unknown058.GetActorValue(value) != 0.0f)
+        if (arWorkshop.unknown058.GetActorValue(pav) != 0.0f)
         {
             return true;
         }
@@ -1176,19 +1176,19 @@ struct lambda_0c7c8bb89cd00506b9e868a4b338ae87
 // src: PC_PDB_2019 0x1401ffdb0
 unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm, unsigned int auiCount) const
 {
-    unsigned int requiredCount;
+    unsigned int uiadjustedCount;
     if (abRepair) {
         float minimum = 1.0f;
         float scaledCount = static_cast<float>(auiCount) * Workshop_fWorkshopRepairComponentMult_uValue_str;
         if (scaledCount >= minimum)
             minimum = scaledCount;
-        requiredCount = static_cast<unsigned int>(minimum);
+        uiadjustedCount = static_cast<unsigned int>(minimum);
     } else {
-        requiredCount = auiCount;
+        uiadjustedCount = auiCount;
     }
 
     const unsigned int unavailable = 0;
-    if (apForm && requiredCount) {
+    if (apForm && uiadjustedCount) {
         unsigned int uihas = unavailable;
         if (apForm->IsBoundObject()) {
             TESObjectREFR* container = inventory;
@@ -1198,10 +1198,10 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
         if (apForm->cFormType == componentFormType)
             uihas += inventory->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
 
-        if (uihas < requiredCount) {
+        if (uihas < uiadjustedCount) {
             bhasAll = static_cast<unsigned char>(unavailable);
         } else {
-            const float ratio = static_cast<float>(uihas) / static_cast<float>(requiredCount);
+            const float ratio = static_cast<float>(uihas) / static_cast<float>(uiadjustedCount);
             unsigned int affordable = static_cast<unsigned int>(floorf(ratio));
             if (uiminimumBuildCount < affordable)
                 affordable = uiminimumBuildCount;
@@ -1322,15 +1322,15 @@ unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *co
                                                   : 0;
   if (linkType || snapPoint->Name == FixedStrings_strWorkshopSnapPointString) {
     *search->arHasLinks = true;
-    NiNode *root = (*search->owner)->methods->getNode(*search->owner);
+    NiNode *proot = (*search->owner)->methods->getNode(*search->owner);
     TESObjectREFR *form = *search->apRef;
     MarkerActor *actor = form->cFormType == MarkerActor::FormType
                              ? static_cast<MarkerActor *>(form)
                              : 0;
     NiPoint3 snapLocationWS;
-    if (actor && root) {
+    if (actor && proot) {
       NiNode *parent =
-          BSConnectPoint_Parent_FindParent(snapPoint, root, BSFixedString_QString(&snapPoint->ParentName), 0);
+          BSConnectPoint_Parent_FindParent(snapPoint, proot, BSFixedString_QString(&snapPoint->ParentName), 0);
       if (parent)
         snapLocationWS = parent->m_kWorld.NiTransform_operator_mul_NiPoint3(snapPoint->Pos);
     } else
@@ -1428,8 +1428,8 @@ bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& arSpline, Path* arE
     float ratio = 1.0f;
     if (squaredLimit != 0.0f)
         ratio = 1.0f - (squaredLimit - squaredLength) / squaredLimit;
-    float scale = (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * ratio + fWorkshopSplineMinSlack_uValue_str;
-    ExtraDataList_SetBendableSplineInfo(arSpline.spExtraList, 0, &scale, &halfExtents3, 0);
+    float fslack = (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * ratio + fWorkshopSplineMinSlack_uValue_str;
+    ExtraDataList_SetBendableSplineInfo(arSpline.spExtraList, 0, &fslack, &halfExtents3, 0);
     TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &arSpline, true, 0);
     arSpline.AddChange(0x80000000);
     return !(linker && Workshop_CheckSplineIntersections(linker, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
@@ -1461,14 +1461,14 @@ extern Setting* CanBePoweredAV_pForm;
 
 bool PowerUtils_ItemCanBePowered(TESObjectREFR* arRefr)
 {
-    bool matched = arRefr->condition.Test(CanBePowered_pForm, false);
-    if (!matched && CanBePoweredAV_pForm)
+    bool result = arRefr->condition.Test(CanBePowered_pForm, false);
+    if (!result && CanBePoweredAV_pForm)
     {
         if (arRefr->value.GetActorValue(CanBePoweredAV_pForm) != 0.0f)
             return true;
         return false;
     }
-    return matched;
+    return result;
 }
 }   // namespace ns_PowerUtils_ItemCanBePowered
 
@@ -1979,10 +1979,10 @@ extern void* WorkshopStacksWhenSnappedAV_pForm;
 
 bool Workshop_ItemStacksWhenSnapped(TESObjectREFR& arRef)
 {
-    void* value = WorkshopStacksWhenSnappedAV_pForm;
-    if (value != NULL)
+    void* pactorValue = WorkshopStacksWhenSnappedAV_pForm;
+    if (pactorValue != NULL)
     {
-        if (arRef.unknown058.GetActorValue(value) != 0.0f)
+        if (arRef.unknown058.GetActorValue(pactorValue) != 0.0f)
         {
             return true;
         }
@@ -2121,8 +2121,8 @@ namespace Workshop {
 // src: PC_PDB_2019 0x140209c20
 void SnapToTransform(const NiTransform &arSnapTransf, NiPoint3 &arCurTransl,
                      NiPoint3 &arCurEulerRot, bool abZeroOutTranslZ) {
-  float xy = positiveStep(Workshop_fSnapHorizontalUnits_uValue_str), z = positiveStep(Workshop_fSnapVerticalUnits_uValue_str),
-        angle = positiveStep(Workshop_fSnapRotationDegrees_uValue_str);
+  float xy = positiveStep(Workshop_fSnapHorizontalUnits_uValue_str), fsnapVerticalUnits = positiveStep(Workshop_fSnapVerticalUnits_uValue_str),
+        fsnapRotationDegrees = positiveStep(Workshop_fSnapRotationDegrees_uValue_str);
   NiTransform snapTransfInv;
   snapTransfInv.m_fScale = 1.f;
   NiTransform itemTransf;
@@ -2136,7 +2136,7 @@ void SnapToTransform(const NiTransform &arSnapTransf, NiPoint3 &arCurTransl,
   itemTransfLS.m_Translate.x = roundStep(itemTransfLS.m_Translate.x / xy) * xy;
   itemTransfLS.m_Translate.y = roundStep(itemTransfLS.m_Translate.y / xy) * xy;
   itemTransfLS.m_Translate.z =
-      abZeroOutTranslZ ? 0.f : roundStep(itemTransfLS.m_Translate.z / z) * z;
+      abZeroOutTranslZ ? 0.f : roundStep(itemTransfLS.m_Translate.z / fsnapVerticalUnits) * fsnapVerticalUnits;
   NiPoint3 itemEulerAngLS;
   itemTransfLS.m_Rotate.ToEulerAnglesZXY(itemEulerAngLS.z, itemEulerAngLS.x,
                                          itemEulerAngLS.y);
@@ -2148,7 +2148,7 @@ void SnapToTransform(const NiTransform &arSnapTransf, NiPoint3 &arCurTransl,
       rotation = fmodf(rotation, period) + period;
   }
   itemEulerAngLS.z =
-      roundStep(RAD_TO_DEG_Workshop * rotation / angle) * angle * DEG_TO_RAD_Workshop;
+      roundStep(RAD_TO_DEG_Workshop * rotation / fsnapRotationDegrees) * fsnapRotationDegrees * DEG_TO_RAD_Workshop;
   itemTransfLS.m_Rotate.FromEulerAnglesZXY(itemEulerAngLS.z, itemEulerAngLS.x,
                                            itemEulerAngLS.y);
   NiTransform itemSnapWS = arSnapTransf * itemTransfLS;
@@ -2344,13 +2344,13 @@ struct Context
 
 int Workshop_lambda_fda6ddcd_operator_call(Context* ctx, void* arInfo)
 {
-    float value = ctx->arTurret->target.GetValue();
-    if (value != 0.0f)
+    float fbase = ctx->arTurret->target.GetValue();
+    if (fbase != 0.0f)
     {
         if (*ctx->destroyed)
-            ctx->arTurret->target.Subtract(2, arInfo, -value);
+            ctx->arTurret->target.Subtract(2, arInfo, -fbase);
         else
-            ctx->arTurret->target.Add(arInfo, value);
+            ctx->arTurret->target.Add(arInfo, fbase);
     }
     return BSContainer::Continue;
 }
@@ -2398,11 +2398,11 @@ int ResetDamageVisitor::Workshop_lambda_73807de3_operator_call(const ActorValueI
 {
     float fbase = arReference.GetActorValueOwner().GetBaseActorValue(arInfo);
     if (fbase != 0.0f) {
-        float damage = arReference.GetActorValueOwner().GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo);
-        if (aDestroyed && damage == 0.0f) {
+        float currentDamage = arReference.GetActorValueOwner().GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo);
+        if (aDestroyed && currentDamage == 0.0f) {
             arReference.GetActorValueOwner().ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, arInfo, -fbase);
-        } else if (aRepaired && damage < 0.0f) {
-            arReference.GetActorValueOwner().RestoreActorValue(arInfo, 1.0f - damage);
+        } else if (aRepaired && currentDamage < 0.0f) {
+            arReference.GetActorValueOwner().RestoreActorValue(arInfo, 1.0f - currentDamage);
         }
     }
     return BSContainer::Continue;
@@ -3310,10 +3310,10 @@ bool NiMatrix3::Inverse(NiMatrix3& inv) const {
     inv.m_pEntry[2].x = m_pEntry[1].x * m_pEntry[2].y - m_pEntry[1].y * m_pEntry[2].x;
     inv.m_pEntry[2].y = m_pEntry[0].y * m_pEntry[2].x - m_pEntry[0].x * m_pEntry[2].y;
     inv.m_pEntry[2].z = m_pEntry[0].x * m_pEntry[1].y - m_pEntry[0].y * m_pEntry[1].x;
-    float determinant = m_pEntry[0].x * inv.m_pEntry[0].x + m_pEntry[0].y * inv.m_pEntry[1].x + m_pEntry[0].z * inv.m_pEntry[2].x;
-    if (fabsf(determinant) <= 1.0e-6f)
+    float fDet = m_pEntry[0].x * inv.m_pEntry[0].x + m_pEntry[0].y * inv.m_pEntry[1].x + m_pEntry[0].z * inv.m_pEntry[2].x;
+    if (fabsf(fDet) <= 1.0e-6f)
         return false;
-    float scale = 1.0f / determinant;
+    float scale = 1.0f / fDet;
     for (int row = 0; row < 3; ++row)
         inv.m_pEntry[row].Scale3(scale);
     return true;

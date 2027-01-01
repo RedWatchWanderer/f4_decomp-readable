@@ -1476,8 +1476,8 @@ bool PlayerCharacter::UseLeftSideDialogueCameras() const
                 if (pactor)
                 {
                     if (pactor == pprimary) uiPrimaryIndex = uiActorIndex;
-                    unsigned short usHits = 0;
-                    const float fcheckDist = fDialogueCameraCollisionCheckDist.uValue.f;
+                    unsigned short hitAngles = 0;
+                    const float fdistance = fDialogueCameraCollisionCheckDist.uValue.f;
                     NiPoint3 origin = pactor->data.Location;
                     origin.z += pactor->GetEyeLevel();
                     NiPoint3 direction = NiPoint3::ZERO;
@@ -1492,12 +1492,12 @@ bool PlayerCharacter::UseLeftSideDialogueCameras() const
                         rot.FromEulerAnglesXYZ(0.0f, 0.0f, DEG_45_PlayerCharacter);
                         for (unsigned short i = 0; i < 8; ++i)
                         {
-                            bhkPickData pd(CFilter(L_LOS), origin, direction, fcheckDist);
+                            bhkPickData pd(CFilter(L_LOS), origin, direction, fdistance);
                             pworld->PickObject(pd);
-                            if (pd.HasHit()) usHits |= 1 << i;
+                            if (pd.HasHit()) hitAngles |= 1 << i;
                             direction = rot * direction;
                         }
-                        ihitArray[uiActorIndex++] = usHits;
+                        ihitArray[uiActorIndex++] = hitAngles;
                     }
                 }
             }

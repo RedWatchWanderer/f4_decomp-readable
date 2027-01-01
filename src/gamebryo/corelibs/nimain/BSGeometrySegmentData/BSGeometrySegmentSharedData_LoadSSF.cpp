@@ -213,9 +213,9 @@ void BSGeometrySegmentSharedData::LoadSSF(const BSFixedString& arSSFValueName, c
     Json::Value::Members members = root.getMemberNames();
     for (const auto& name : members)
     {
-        const char* key = name.c_str();
-        const Json::Value& rbranch = root[key];
-        BSFixedString geomName(key);
+        const char* pmemberName = name.c_str();
+        const Json::Value& rbranch = root[pmemberName];
+        BSFixedString geomName(pmemberName);
         if (geomName == arSSFValueName)
         {
             SegmentsEnabledData.ReadFromJson(rbranch);

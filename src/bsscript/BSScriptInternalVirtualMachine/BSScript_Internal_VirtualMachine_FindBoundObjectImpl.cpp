@@ -262,7 +262,7 @@ namespace BSScript
                                                  bool abAllowConst, bool abMatchExactType,
                                                  BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& arAttachedObj) const
         {
-            bool result = false;
+            bool bfound = false;
             if (arAttachedObj.pPtr)
             {
                 Object* pold = arAttachedObj.pPtr;
@@ -290,7 +290,7 @@ namespace BSScript
                     pobj->IncRef();
                     arAttachedObj.pPtr = pobj;
                 }
-                result = arAttachedObj.pPtr != 0;
+                bfound = arAttachedObj.pPtr != 0;
             }
             else
             {
@@ -302,7 +302,7 @@ namespace BSScript
                         delete pprevious;
                 }
             }
-            return result;
+            return bfound;
         }
     }
 }

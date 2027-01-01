@@ -283,10 +283,10 @@ bool BGSMessage::Load(TESFile* apFile)
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
     MESSAGEBOX_BUTTON* button = 0;
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
         {
-            switch (chunk) {
+            switch (chunkid) {
             case 'DIDE':
                 {
                     ContextSave context(0x62);
@@ -382,7 +382,7 @@ bool BGSMessage::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -394,7 +394,7 @@ namespace ns_BGSMessage_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned field8,fieldc,iFormFlags,iFormID;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (iFormFlags>>3)&1;}};class TESQuest:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
 struct Part{void* pHead;void TESCondition_InitItem(TESForm*);};struct MESSAGEBOX_BUTTON{void* Text;Part Conditions;};struct BSSimpleList_MESSAGEBOX_BUTTON_ptr{MESSAGEBOX_BUTTON* m_item;BSSimpleList_MESSAGEBOX_BUTTON_ptr* m_pkNext;};
 struct BGSMessage:TESForm{void* field18;void* field20;void* strFullName;void* field30;void* field38;void* field40;BGSMenuIcon* pIcon;TESQuest* pOwnerQuest;BSSimpleList_MESSAGEBOX_BUTTON_ptr ButtonList;void BGSMessage_InitItemImpl();};
-void BGSMessage::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned itempInt=(unsigned)(size_t)pIcon;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));pIcon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)pOwnerQuest;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));pOwnerQuest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(itempInt));}BSSimpleList_MESSAGEBOX_BUTTON_ptr* n=&ButtonList;while(n){if(!n->m_pkNext&&!n->m_item)break;MESSAGEBOX_BUTTON* value=n->m_item;n=n->m_pkNext;value->Conditions.TESCondition_InitItem(this);}SetInitialized(true);}
+void BGSMessage::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned itempInt=(unsigned)(size_t)pIcon;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));pIcon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)pOwnerQuest;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));pOwnerQuest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(itempInt));}BSSimpleList_MESSAGEBOX_BUTTON_ptr* plist=&ButtonList;while(plist){if(!plist->m_pkNext&&!plist->m_item)break;MESSAGEBOX_BUTTON* value=plist->m_item;plist=plist->m_pkNext;value->Conditions.TESCondition_InitItem(this);}SetInitialized(true);}
 }   // namespace ns_BGSMessage_InitItemImpl
 
 // @f4 0x1404b5410  shared/tesforms/gameplay/BGSMessage.cpp:76

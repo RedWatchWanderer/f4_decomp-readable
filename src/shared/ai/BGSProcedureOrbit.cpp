@@ -223,12 +223,12 @@ struct BGSProcedureOrbit {
 
 // Starts the mover if needed and queues the equipment change.
 void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext& arContext) {
-    Inner* inner = arContext.rExecState;
-    if (inner->mover && inner->mover->IsActive()) {
+    Inner* rexecState = arContext.rExecState;
+    if (rexecState->mover && rexecState->mover->IsActive()) {
         return;
     }
-    BGSProcedureBase_AllocateLocation(&arContext, 0, &inner->mover);
-    if (inner->mover && inner->mover->IsActive()) {
+    BGSProcedureBase_AllocateLocation(&arContext, 0, &rexecState->mover);
+    if (rexecState->mover && rexecState->mover->IsActive()) {
         Actor* ractor = arContext.rParams->rProcessingActor;
         int32_t state = Actor_GetProcessLevel(ractor);
         if (state != 2 && state != 3) {
@@ -781,29 +781,29 @@ extern void *BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntru
 // src: PC_PDB_2019 0x1406eab80
 void BGSProcedureOrbit::ProcessLow(BGSProcessContext &arContext) const
     throw() {
-  Actor *actor = arContext.rParams->rProcessingActor;
-  OrbitState *state = arContext.rExecState;
-  if (!actor->pCurrentProcess)
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  OrbitState *rexecState = arContext.rExecState;
+  if (!ractor->pCurrentProcess)
     return;
   InitExecState(arContext);
-  if (!actor->Actor_DoesFly())
+  if (!ractor->Actor_DoesFly())
     return;
-  if ((actor->state & 0x1c000) == 0x8000) {
+  if ((ractor->state & 0x1c000) == 0x8000) {
     bool needsPath = true;
-    if (state->request.ptr) {
-      RequestPtr<MovementControllerNPC> controller(actor->QMovementControllerNPC());
+    if (rexecState->request.ptr) {
+      RequestPtr<MovementControllerNPC> controller(ractor->QMovementControllerNPC());
       if (controller) {
-        IMovementQueryPathingState *pathing =
+        IMovementQueryPathingState *pqueryPathingState =
             controller.ptr->GetInterface(&IMovementQueryPathingState_TypeString);
-        if (pathing) {
+        if (pqueryPathingState) {
           RequestPtr<BSPathingRequest> current;
-          pathing->GetCurrentRequest(current);
-          if (current.ptr && state->request.ptr == current.ptr) {
-            if (pathing->GoalReached(current) == 1) {
+          pqueryPathingState->GetCurrentRequest(current);
+          if (current.ptr && rexecState->request.ptr == current.ptr) {
+            if (pqueryPathingState->GoalReached(current) == 1) {
               needsPath = false;
               arContext.SetNodeSucceeded();
             } else
-              needsPath = pathing->GoalFailed(current) == 1;
+              needsPath = pqueryPathingState->GoalFailed(current) == 1;
           }
         }
       }
@@ -813,31 +813,31 @@ void BGSProcedureOrbit::ProcessLow(BGSProcessContext &arContext) const
     ScopedMemoryTag tag;
     IPackageData *maxData = Parameters.GetParam(2, arContext.Data());
     IPackageData *minData = Parameters.GetParam(1, arContext.Data());
-    float hi = maxData ? maxData->GetValue() : 3500.0f;
+    float fouterRadius = maxData ? maxData->GetValue() : 3500.0f;
     float lo = minData ? minData->GetValue() : 3000.0f;
-    if (lo > hi) {
-      float t = hi;
-      hi = lo;
+    if (lo > fouterRadius) {
+      float t = fouterRadius;
+      fouterRadius = lo;
       lo = t;
     }
-    IAIWorldLocation *location = state->location;
-    if (location) {
-      const NiPoint3 &center = location->GetLocation();
+    IAIWorldLocation *ploc = rexecState->location;
+    if (ploc) {
+      const NiPoint3 &center = ploc->GetLocation();
       NiPoint3 centerPos = {center.x, center.y, center.z};
-      float fgoalRadius = BSRandom::Float(lo, hi);
+      float fgoalRadius = BSRandom::Float(lo, fouterRadius);
       IPackageData *height = Parameters.GetParam(3, arContext.Data());
       centerPos.z += height ? height->GetValue() : 1000.0f;
       RequestPtr<PathingRequestFly> sprequest(new (operator_new(
           sizeof(PathingRequestFly))) PathingRequestFly());
-      sprequest.ptr->actor = actor->TESObjectREFR_GetHandle();
-      actor->BuildRequest(sprequest, centerPos, location->GetCell(),
-                           location->GetWorldSpace(), fgoalRadius, 0, false);
-      if (actor->SetPathfindingGoal(sprequest))
-        BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(&state->request, sprequest.ptr);
+      sprequest.ptr->actor = ractor->TESObjectREFR_GetHandle();
+      ractor->BuildRequest(sprequest, centerPos, ploc->GetCell(),
+                           ploc->GetWorldSpace(), fgoalRadius, 0, false);
+      if (ractor->SetPathfindingGoal(sprequest))
+        BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(&rexecState->request, sprequest.ptr);
     } else
       arContext.BGSProcessContext_SetNodeFailed();
   } else
-    actor->SetFlyState(FLY_STATE_CRUISING);
+    ractor->SetFlyState(FLY_STATE_CRUISING);
 }
 }   // namespace ns_BGSProcedureOrbit_ProcessLow
 
@@ -1560,12 +1560,12 @@ struct RefCounted
 RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyOrbit(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
-	RefCounted* pOld = *apThis;
+	RefCounted* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 

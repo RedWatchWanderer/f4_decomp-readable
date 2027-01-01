@@ -528,9 +528,9 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
         }
 
         // In command mode a teammate that cannot be told to heal is activatable only if the second test passes.
-        const bool bCommandTarget = (IsTeammateFlag(*pact) || Actor_GetCanDoFavor(pact, false)) &&
+        const bool teammateUnderWater = (IsTeammateFlag(*pact) || Actor_GetCanDoFavor(pact, false)) &&
                                     IsCommandState(*pact);
-        if (IsCommandState(*pPlayer_2) || bCommandTarget)
+        if (IsCommandState(*pPlayer_2) || teammateUnderWater)
         {
             if (IsTeammateFlag(*pact) && !ActorUtils::PlayerCanCommandHealTarget(*pact))
                 bCanActivate = ActorUtils::PlayerCanCommandHealTarget(*pact);
@@ -560,9 +560,9 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
         displacementVec.y = _mm_cvtss_f32(_mm_shuffle_ps(kDelta, kDelta, 0x55));
         displacementVec.z = _mm_cvtss_f32(_mm_shuffle_ps(kDelta, kDelta, 0xaa));
 
-        float fViewAngle = BSTSingletonSDMBase_pinstanceS_PlayerCamera->fCameraHeading;
+        float fCompassDirection = BSTSingletonSDMBase_pinstanceS_PlayerCamera->fCameraHeading;
         if (pPlayer_2->pParentCell)
-            fViewAngle += pPlayer_2->pParentCell->GetNorthRotation();
+            fCompassDirection += pPlayer_2->pParentCell->GetNorthRotation();
 
         if ((displacementVec.x != 0.0f) || (displacementVec.y != 0.0f))
         {
@@ -570,7 +570,7 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
             if (pPlayer_2->pParentCell)
                 fRefAngle += pPlayer_2->pParentCell->GetNorthRotation();
 
-            const float fAngle = ClampAngle(-DEG_180_ViewCaster, fRefAngle - fViewAngle, DEG_180_ViewCaster);
+            const float fAngle = ClampAngle(-DEG_180_ViewCaster, fRefAngle - fCompassDirection, DEG_180_ViewCaster);
             if (fabsf(fAngle) > fMaxActivateHeadingDiff_G_uValue_str)
                 goto Fail;
         }
@@ -578,8 +578,8 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
 
     // The rest depends on the type of the base object.
     const TESBoundObject* pBaseObject = apRef->data.pObjectReference;
-    const ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(pBaseObject->cFormType);
-    switch (eFormType)
+    const ENUM_FORM_ID formID = static_cast<ENUM_FORM_ID>(pBaseObject->cFormType);
+    switch (formID)
     {
     case FORM_ID_LIGHT:
         bResult = ((pBaseObject->unk154 >> 1) & 1) != 0;
@@ -598,7 +598,7 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
             else
                 bResult = !TESObjectREFR_HasUsersOtherThan(apRef, pPlayer_2, false);
 
-            if (bResult && eFormType == FORM_ID_TERMINAL)
+            if (bResult && formID == FORM_ID_TERMINAL)
                 bResult = IsTerminalUsable(apRef);
         }
         break;

@@ -253,9 +253,9 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
   RequestPtr sprequest;
   Actor_GetCurrentPathingRequest(&arActor, &sprequest);
   if (sprequest.pPtr && sprequest.pPtr->GetType() == PathingRequestFlyAction_GetClassType()) {
-    PathingRequestFlyAction *request =
+    PathingRequestFlyAction *pflyActionRequest =
         static_cast<PathingRequestFlyAction *>(sprequest.pPtr);
-    BSPointerHandleSmartPointer<RefManager> sptarget(request->hTarget);
+    BSPointerHandleSmartPointer<RefManager> sptarget(pflyActionRequest->hTarget);
     TESObjectREFR *target = sptarget;
     if (target) {
       NiAVObject *rootA = TESObjectREFR_Get3D(&arActor);
@@ -265,19 +265,19 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
       bhkNPCollisionObject *collisionA = attachA ? bhkNPCollisionObject_GetbhkNPCollisionObject(attachA) : 0;
       bhkWorld *world =
           arActor.pParentCell ? TESObjectCELL_GetbhkWorld(arActor.pParentCell) : 0;
-      Actor *actorB =
+      Actor *ptargetActor =
           target->cFormType == ACHR_ID ? static_cast<Actor *>(target) : 0;
-      NiAVObject *pattachNodeB = actorB ? Actor_GetNodeFromBodyPart(actorB, BGSBodyPartDefs::LIMB_FLY_GRAB) : 0;
+      NiAVObject *pattachNodeB = ptargetActor ? Actor_GetNodeFromBodyPart(ptargetActor, BGSBodyPartDefs::LIMB_FLY_GRAB) : 0;
       bhkNPCollisionObject *collisionB = pattachNodeB ? bhkNPCollisionObject_GetbhkNPCollisionObject(pattachNodeB) : 0;
       if (!collisionB) {
         collisionB = rootB ? bhkUtilFunctions_FindFirstCollisionObject(rootB) : 0;
         pattachNodeB = collisionB ? collisionB->m_pkSceneObject : 0;
       }
       if (attachA && pattachNodeB && collisionA && collisionB && world) {
-        if (abAdd && actorB) {
-          if (Actor_IsDeferredKill(actorB))
-            Actor_EndDeferredKill(actorB, false);
-          Actor_Kill(actorB, &arActor, 0.f, true, true);
+        if (abAdd && ptargetActor) {
+          if (Actor_IsDeferredKill(ptargetActor))
+            Actor_EndDeferredKill(ptargetActor, false);
+          Actor_Kill(ptargetActor, &arActor, 0.f, true, true);
         }
         NiPoint3 constraintOffsetA(NiPoint3_ZERO.x, NiPoint3_ZERO.y,
                                    NiPoint3_ZERO.z);
@@ -286,7 +286,7 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
         IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(&arActor.graphManager, FixedStrings_strConstraintOffset, constraintOffsetA);
         TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface_pInstance, 0, &arActor, target, attachA, pattachNodeB,
                       constraintOffsetA, constraintOffsetB,
-                      request->uiTargetCollisionGroup,
+                      pflyActionRequest->uiTargetCollisionGroup,
                       abAdd ? 0.0001f : fConstraintTargetDynamicMassScaleInv, abAdd);
       }
     }

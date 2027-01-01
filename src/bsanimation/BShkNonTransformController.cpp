@@ -79,29 +79,29 @@ bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const cha
 {
     dest[0] = 0;
 
-    bool result = sourceLength < 0x7f;
-    if (result)
+    bool bres = sourceLength < 0x7f;
+    if (bres)
     {
-        char buffer[0x80];
+        char ctempA[0x80];
         size_t copyLength = sourceLength;
-        strncpy_s(buffer, copyLength + 1, source, copyLength);
-        buffer[copyLength] = 0;
+        strncpy_s(ctempA, copyLength + 1, source, copyLength);
+        ctempA[copyLength] = 0;
 
-        size_t start;
-        size_t end;
-        result = BSStringUtilities_FindStrippedEnds(buffer, &start, &end);
-        if (result)
+        size_t uistart;
+        size_t uiend;
+        bres = BSStringUtilities_FindStrippedEnds(ctempA, &uistart, &uiend);
+        if (bres)
         {
-            size_t length = end - start + 1;
-            result = length < destSize - 1;
-            if (result)
+            size_t uisrcSize = uiend - uistart + 1;
+            bres = uisrcSize < destSize - 1;
+            if (bres)
             {
-                strncpy_s(dest, length + 1, buffer + start, length);
-                dest[length] = 0;
+                strncpy_s(dest, uisrcSize + 1, ctempA + uistart, uisrcSize);
+                dest[uisrcSize] = 0;
             }
         }
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x1416e6a60  bsanimation/BShkNonTransformController.cpp:55
@@ -340,21 +340,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &table[hash & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = key;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 
 // @f4 0x1416e6d90  bscore/BSTScatterTable.h:1133

@@ -264,14 +264,14 @@ BSTempEffectDebris::BSTempEffectDebris(
   if (!sp3D.m_pObject || !pCell)
     return;
   if (b1stPerson) {
-    BSFadeNode *fade = sp3D->IsFadeNode();
-    if (fade) {
-      fade->fCurrentFade = 1;
-      fade->fPreviousMaxA = 1;
-      fade->fCurrentDecalFade = 1;
-      fade->m_uFlags.Set(15);
-      fade->m_uFlags.Set(37);
-      fade->fCurrentFade = 1;
+    BSFadeNode *pfadeNode = sp3D->IsFadeNode();
+    if (pfadeNode) {
+      pfadeNode->fCurrentFade = 1;
+      pfadeNode->fPreviousMaxA = 1;
+      pfadeNode->fCurrentDecalFade = 1;
+      pfadeNode->m_uFlags.Set(15);
+      pfadeNode->m_uFlags.Set(37);
+      pfadeNode->fCurrentFade = 1;
     }
   } else {
     NiNode *root = pCell->Get3D();
@@ -446,9 +446,9 @@ bool __fastcall BSTempEffectDebris_Update(BSTempEffectDebris* a_this, float afTi
             NiAVObject* p3d = a_this->Get3D();
             if (p3d != nullptr)
             {
-                NiNode* pNode = p3d->IsNode();
-                if (pNode != nullptr)
-                    BSShaderUtil_SetMaterialAlpha(pNode, ftimer / fDebrisFadeTime_uValue_str, true);
+                NiNode* pnode = p3d->IsNode();
+                if (pnode != nullptr)
+                    BSShaderUtil_SetMaterialAlpha(pnode, ftimer / fDebrisFadeTime_uValue_str, true);
             }
         }
     }

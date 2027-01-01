@@ -138,7 +138,7 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
         return;
     MemoryContext context;
     if (spFireNode) {
-        NiTransform transform;
+        NiTransform ktrans;
         if (apParentRef == pPlayer_2 && !MethodsOf(pPlayer_2)->Is3rdPersonVisible(pPlayer_2)) {
             NiNode *root = MethodsOf(pPlayer_2)->GetView3D(pPlayer_2, true);
             NiTransform kplayerInvTransform;
@@ -153,9 +153,9 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
                     TaskQueueInterface_pInstance->QueueNodeAttach(spAVObject, root, true, false);
                 }
             }
-            CopyTransform(transform, kplayerInvTransform * spFireNode->m_kWorld);
+            CopyTransform(ktrans, kplayerInvTransform * spFireNode->m_kWorld);
         } else {
-            CopyTransform(transform, spFireNode->m_kWorld);
+            CopyTransform(ktrans, spFireNode->m_kWorld);
             NiNode *node = apParentRef->pParentCell->DynamicNode();
             if (node && node != spAVObject->m_pkParent) {
                 BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(spAVObject);
@@ -163,7 +163,7 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
             }
         }
         NiAVObject *object = spAVObject;
-        CopyTransform(object->m_kLocal, transform);
+        CopyTransform(object->m_kLocal, ktrans);
         if (abUpdateWorld) {
             NiUpdateData UpdateData;
             object->methods->UpdateTransforms(object, UpdateData);

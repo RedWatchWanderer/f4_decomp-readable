@@ -375,15 +375,15 @@ bool TESObjectARMA::UseModel(TESRace* apRace)
     if (pFormRace == apRace)
         return true;
 
-    uint32_t index = 0;
+    uint32_t i = 0;
     if (AdditionalRaces.iSize != 0) {
         TESRace** race = AdditionalRaces.pBuffer;
         do {
             if (*race == apRace)
                 return true;
-            ++index;
+            ++i;
             ++race;
-        } while (index < AdditionalRaces.iSize);
+        } while (i < AdditionalRaces.iSize);
     }
 
     bool result = false;
@@ -486,9 +486,9 @@ void TESObjectARMA::InitItemImpl() {
     unsigned itmpID =
         static_cast<unsigned>(reinterpret_cast<uintptr_t>(pFootstepSet));
     AddCompileIndex(itmpID, GetFile(-1));
-    TESForm *set = TESForm_GetFormByNumericID(itmpID);
-    if (set && set->cFormType == 0x73)
-      pFootstepSet = static_cast<BGSFootstepSet *>(set);
+    TESForm *ptmpForm = TESForm_GetFormByNumericID(itmpID);
+    if (ptmpForm && ptmpForm->cFormType == 0x73)
+      pFootstepSet = static_cast<BGSFootstepSet *>(ptmpForm);
   }
   {
     uiid = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pArtObject));
@@ -862,24 +862,24 @@ public:
 
 // src: PC_PDB_2019 0x14032ee10
 void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, const BSTSmartPointer<BipedAnim> &aspBiped, SEX aeSex) {
-    bool bFirstPerson = aspBiped == pPlayer_2->GetBiped(true);
+    bool b1stPerson = aspBiped == pPlayer_2->GetBiped(true);
     if (aeSex == FEMALE) {
-        if (bFirstPerson && !bipedModel1stPerson[FEMALE].cModel.QLength()) {
+        if (b1stPerson && !bipedModel1stPerson[FEMALE].cModel.QLength()) {
             if (bipedModel1stPerson[MALE].cModel.QLength())
                 aeSex = MALE;
             else
-                bFirstPerson = false;
+                b1stPerson = false;
         }
-        if (!bFirstPerson && !bipedModel[FEMALE].cModel.QLength())
+        if (!b1stPerson && !bipedModel[FEMALE].cModel.QLength())
             aeSex = MALE;
     }
-    if (bFirstPerson && aeSex == MALE && !bipedModel1stPerson[MALE].cModel.QLength())
-        bFirstPerson = false;
+    if (b1stPerson && aeSex == MALE && !bipedModel1stPerson[MALE].cModel.QLength())
+        b1stPerson = false;
 
     bool bFacebones = false;
-    BGSTextureSet *pSkinTexture = pSkinTexturesA[aeSex];
+    BGSTextureSet *ptexture = pSkinTexturesA[aeSex];
     TESModel *pModel;
-    if (!bFirstPerson) {
+    if (!b1stPerson) {
         {
             ObjectRefHandle hrequester = aspBiped->ActorRef;
             NiPointer<TESObjectREFR> sprequester;
@@ -896,7 +896,7 @@ void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor,
     } else {
         pModel = &bipedModel1stPerson[aeSex];
     }
-    aspBiped->SetBipedPart(arArmor, this, pModel, pSkinTexture);
+    aspBiped->SetBipedPart(arArmor, this, pModel, ptexture);
 }
 }   // namespace ns_TESObjectARMA_AddToBiped
 
@@ -945,21 +945,21 @@ TESModel* TESObjectARMA::GetBipedTESModel(TESForm* apObj, TESObjectREFR* apRef) 
     }
 
     TESNPC* pownerNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
-    int32_t eSex = pownerNPC ? TESActorBase_GetSex(pownerNPC) : 0;
+    int32_t esex = pownerNPC ? TESActorBase_GetSex(pownerNPC) : 0;
 
     TESObjectREFR* pActor = (apRef->cFormType == ACHR_ID) ? apRef : 0;
     if (pActor && apRef->IsFacebones()) {
-        TESModel* pModel = TESObjectARMA_GetFacebonesTESModel(pbipedModel, eSex);
+        TESModel* pModel = TESObjectARMA_GetFacebonesTESModel(pbipedModel, esex);
         if (pModel) {
             return pModel;
         }
     }
 
-    if (eSex == 1 && !BSFixedString_QLength(&pbipedModel->bipedModel[1].cModel)) {
-        eSex = 0;
+    if (esex == 1 && !BSFixedString_QLength(&pbipedModel->bipedModel[1].cModel)) {
+        esex = 0;
     }
 
-    return &pbipedModel->bipedModel[eSex];
+    return &pbipedModel->bipedModel[esex];
 }
 }   // namespace ns_TESObjectARMA_GetBipedTESModel_TESForm
 
@@ -1205,7 +1205,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         return;
 
     char faceBonesFile[260] = {0};
-    bool exists = model->cFlags & 1;
+    bool hasFaceBones = model->cFlags & 1;
     if (aSearchResources)
     {
         BSStaticStringT_260 fullFaceBonesPath;
@@ -1215,10 +1215,10 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         const char* pathText = fullFaceBonesPath.pString;
         if (pathText == 0) pathText = "";
         BSResource::IEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-        exists = db->ExistsIn(BSResource::ID(pathText));
+        hasFaceBones = db->ExistsIn(BSResource::ID(pathText));
     }
 
-    if (exists != false)
+    if (hasFaceBones != false)
     {
         if (!faceBonesFile[0])
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
@@ -1378,8 +1378,8 @@ bool TESObjectARMA::ImportBoneScaleModifiers(SEX aeSex, bool aClearIfNotFound) {
     if (ReadJSONFile(cbuf, kroot) && kroot.size()) {
       delete pScaleModifiers[aeSex];
       pScaleModifiers[aeSex] = new ScaleMap;
-      unsigned count = kroot.size();
-      for (unsigned i = 0; i < count; ++i) {
+      unsigned uisize = kroot.size();
+      for (unsigned i = 0; i < uisize; ++i) {
         const Json::Value &entry = kroot[i];
         BSFixedString cbone(entry["Name"].asCString());
         const Json::Value &scale = entry["Scale"];
@@ -1922,9 +1922,9 @@ uint32_t BSTArray_TESRace_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, 
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x140330430  bscore/BSTArray.inl:731
@@ -2190,24 +2190,24 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

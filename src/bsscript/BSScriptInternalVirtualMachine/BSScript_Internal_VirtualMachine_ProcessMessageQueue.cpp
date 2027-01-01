@@ -714,15 +714,15 @@ void BSScript::Internal::VirtualMachine::ProcessMessageQueue(float afTimeBudget,
     }
 
     BSScript::Internal::FunctionMessage kmsg;
-    bool bHasFunctionMessage;
+    bool bcontinue;
 
     {
         BSAutoLock<BSSpinLock> autoLock(kFuncQueueLock);
         aruiWaitingFunctionMessagesCount = uiWaitingFunctionMessages;
-        bHasFunctionMessage = PopNextFunctionMessage(kmsg);
+        bcontinue = PopNextFunctionMessage(kmsg);
     }
 
-    while (bHasFunctionMessage)
+    while (bcontinue)
     {
         switch (kmsg.eType)
         {
@@ -738,11 +738,11 @@ void BSScript::Internal::VirtualMachine::ProcessMessageQueue(float afTimeBudget,
             break;
         }
 
-        bHasFunctionMessage = BSPrecisionTimer::GetTimer() - iStartTime <= iBudgetTime;
-        if (bHasFunctionMessage)
+        bcontinue = BSPrecisionTimer::GetTimer() - iStartTime <= iBudgetTime;
+        if (bcontinue)
         {
             BSAutoLock<BSSpinLock> autoLock(kFuncQueueLock);
-            bHasFunctionMessage = PopNextFunctionMessage(kmsg);
+            bcontinue = PopNextFunctionMessage(kmsg);
         }
     }
 }

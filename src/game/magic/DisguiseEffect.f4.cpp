@@ -591,9 +591,9 @@ void ProcessLists::ForHighProcessArray<DisguiseEffect::InitiatePlayerDetectionFu
     // answers true, so no test is left, but the flag and this way of updating it are what give the game's code
     // (the same form matches the instance of this template at 0x1413bc0c0).
     bool bContinue = true;
-    for (uint32_t uiIndex = 0; uiIndex < HighActorHandleArray.size && bContinue; ++uiIndex)
+    for (uint32_t j = 0; j < HighActorHandleArray.size && bContinue; ++j)
     {
-        ActorHandle hActor = static_cast<const ActorHandle*>(HighActorHandleArray.data)[uiIndex];
+        ActorHandle hActor = static_cast<const ActorHandle*>(HighActorHandleArray.data)[j];
         NiPointer<Actor> spActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spActor);
         bContinue = !spActor || aVisitor(spActor);

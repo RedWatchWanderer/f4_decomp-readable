@@ -128,13 +128,13 @@ public:
 
 bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedString const& arDynamicIdleNameC, IMovementSelectIdle::MOVEMENT_IDLE_TYPE const& arMovementType, IdleMovementData& arResultData) const
 {
-    bool result = false;
+    bool breturnVal = false;
     TESForm* form = TESForm::GetFormByNumericID(aIdleFormIDC);
     TESIdleForm* idle = (form && form->cFormType == 0x51) ? (TESIdleForm*)form : 0;
     BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator> interactionData(32);
     if (idle && InteractionUtils_GetInteractionDataForIdle(pActor, *idle, arDynamicIdleNameC, interactionData) && interactionData.size)
-        result = MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(pActor, (InteractionUtils::InteractionData*)interactionData.QBuffer(), arResultData, arMovementType != IMovementSelectIdle::kPrimary);
-    return result;
+        breturnVal = MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(pActor, (InteractionUtils::InteractionData*)interactionData.QBuffer(), arResultData, arMovementType != IMovementSelectIdle::kPrimary);
+    return breturnVal;
 }
 }   // namespace ns_MovementControllerNPC_RetrieveIdleData
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -270,9 +270,9 @@ bool MovementControllerNPC::GetSprinting() const {
         atexit(atexit_IMovementSetSprinting_QClassType_typeString);
     }
     bool bResult = false;
-    const IMovementSetSprinting* sprinting = static_cast<const IMovementSetSprinting*>(GetInterface(IMovementSetSprinting_QClassType_typeString));
-    if (sprinting) {
-        bResult = sprinting->GetSprinting();
+    const IMovementSetSprinting* psetSprinting = static_cast<const IMovementSetSprinting*>(GetInterface(IMovementSetSprinting_QClassType_typeString));
+    if (psetSprinting) {
+        bResult = psetSprinting->GetSprinting();
     }
     return bResult;
 }
@@ -1000,10 +1000,10 @@ public:
 
 bool MovementControllerNPC::HasNewPathMessage() const
 {
-    BSAutoLock<BSSpinLock> lock(MessageLock);
+    BSAutoLock<BSSpinLock> autoLock(MessageLock);
     bool bFound = false;
-    for (uint32_t i = 0; !bFound && i < spMessagesA.size; ++i) {
-        MovementMessage* pMessage = spMessagesA[i].pObject;
+    for (uint32_t ui = 0; !bFound && ui < spMessagesA.size; ++ui) {
+        MovementMessage* pMessage = spMessagesA[ui].pObject;
         bFound = pMessage && pMessage->GetType() == MovementMessageNewPath::GetClassType();
     }
     return bFound;
@@ -1108,9 +1108,9 @@ void BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>::ConstructItems<
     unsigned aiStartIndex, unsigned aiCount, const BSPathingLocation& aP0,
     const NiPoint3& aP1, unsigned aP2)
 {
-    OptWarpToMessage* next = static_cast<OptWarpToMessage*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) OptWarpToMessage(aP0, aP1, aP2);
+    OptWarpToMessage* ploc = static_cast<OptWarpToMessage*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) OptWarpToMessage(aP0, aP1, aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_OptWarpToMessage_BSPathingLocation
 

@@ -146,11 +146,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = node->GetChildren();
-            if (group) {
-                unsigned int count = group->childCount;
-                for (; index < count && result != 1; ++index) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[index]);
+            TraversalChildren* pnode = node->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
+                for (; index < icount && result != 1; ++index) {
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[index]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(child, visitor);
                 }
             }
@@ -220,13 +220,13 @@ namespace BSVisit
         if (apAVObject) {
             econtrol = visitor(apAVObject);
             if (econtrol == Continue) {
-                if (NiNode* node = apAVObject->IsNode()) {
-                    const unsigned int icount = node->m_kChildren.m_usSize;
+                if (NiNode* pnode = apAVObject->IsNode()) {
+                    const unsigned int icount = pnode->m_kChildren.m_usSize;
                     for (unsigned int i = 0; i < icount; ++i) {
                         if (econtrol == Stop) {
                             break;
                         }
-                        NiAVObject* childObject = node->m_kChildren.m_pBase[i];
+                        NiAVObject* childObject = pnode->m_kChildren.m_pBase[i];
                         econtrol = TraverseScenegraphAVObjects(childObject, visitor);
                     }
                 }
@@ -265,26 +265,26 @@ int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(Context* context, Node* n
 int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* context)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
         Node* pcolObj = node->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, pcolObj);
+            econtrol = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, context);
+            Node* pnode = node->vtable->getOwner(node);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, context);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x140e8b320  Havok/common/base/container/array/hkArrayUtil.inl:15
@@ -1301,17 +1301,17 @@ struct BSTSmartPointer_IAnimationStanceData {
 BSTSmartPointer_IAnimationStanceData* BSTSmartPointer_IAnimationStanceData::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh(const BSTSmartPointer_IAnimationStanceData& aRhs)
 {
     IAnimationStanceData* newObject = aRhs.pPtr;
-    IAnimationStanceData* oldObject = pPtr;
-    if (newObject != oldObject)
+    IAnimationStanceData* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -1329,13 +1329,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -1359,17 +1359,17 @@ struct BSTSmartPointer_bhkRagdollPenetrationUtil {
 BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetrationUtil::BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh(const BSTSmartPointer_bhkRagdollPenetrationUtil& aRhs)
 {
     bhkRagdollPenetrationUtil* newObject = aRhs.pPtr;
-    bhkRagdollPenetrationUtil* oldObject = pPtr;
-    if (newObject != oldObject)
+    bhkRagdollPenetrationUtil* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -1989,15 +1989,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorInventoryEvent_BSTArrayHeapAllocator_Add
 
@@ -2012,15 +2012,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Add
 
@@ -2489,9 +2489,9 @@ void BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Clear(BSTObject
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -2559,9 +2559,9 @@ void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Clear(BSTObje
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -3206,11 +3206,11 @@ template<>
 void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::RemoveFast(unsigned aiIndex, unsigned aiHowMany)
 {
     unsigned remaining = size - aiIndex - aiHowMany;
-    unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     SubGraphIdleRootData* first = static_cast<SubGraphIdleRootData*>(data) + aiIndex;
     for (unsigned i = 0; i < aiHowMany; ++i)
         first[i].~SubGraphIdleRootData();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(SubGraphIdleRootData));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(SubGraphIdleRootData));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_RemoveFast_uint
@@ -3353,10 +3353,10 @@ void* BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32_Reserve(BST
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x20;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32_Reserve
 
@@ -3453,24 +3453,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetSize
 

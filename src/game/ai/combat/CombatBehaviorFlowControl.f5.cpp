@@ -106,28 +106,28 @@ unsigned int WeightedRandomChildSelector::SelectChild(const CombatBehaviorTreeNo
     float ftotalWeight = 0.0f;
     for (unsigned int i = 0; i < apNode->uiChildCount; ++i) {
         if (!(uiSelectedChildren & (1 << i))) {
-            const CombatBehaviorTreeValueNode<float>* pChild =
+            const CombatBehaviorTreeValueNode<float>* pchild =
                 static_cast<const CombatBehaviorTreeValueNode<float>*>(apNode->pChildArray[i]);
-            float weight = pChild->GetValue();
-            if (weight > 0.0f) {
-                childWeightArray.Add(BSTTuple<unsigned int, float>(i, weight));
-                ftotalWeight += weight;
+            float fweight = pchild->GetValue();
+            if (fweight > 0.0f) {
+                childWeightArray.Add(BSTTuple<unsigned int, float>(i, fweight));
+                ftotalWeight += fweight;
             }
         }
     }
-    unsigned int selectedChild = (unsigned int)-1;
+    unsigned int uiselectedChild = (unsigned int)-1;
     if (ftotalWeight > 0.0f) {
         float roll = BSRandom::Float(0.0f, ftotalWeight);
         for (BSScrapArray<BSTTuple<unsigned int, float> >::iterator it = childWeightArray.begin(), last = childWeightArray.end(); it != last; ++it) {
             roll -= it->second;
             if (roll < 0.0f) {
-                selectedChild = it->first;
-                uiSelectedChildren |= 1 << selectedChild;
+                uiselectedChild = it->first;
+                uiSelectedChildren |= 1 << uiselectedChild;
                 break;
             }
         }
     }
-    return selectedChild;
+    return uiselectedChild;
 }
 }   // namespace ns_WeightedRandomChildSelector_SelectChild
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

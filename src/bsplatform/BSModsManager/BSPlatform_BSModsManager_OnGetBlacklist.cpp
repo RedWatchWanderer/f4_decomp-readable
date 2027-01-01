@@ -208,30 +208,30 @@ void BSPlatform::BSModsManager::OnGetBlacklist(unsigned __int64 aOperationId,
     BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
     if (prequestBase)
     {
-        BSAsyncRequest<BlacklistCallback>* asyncRequest =
+        BSAsyncRequest<BlacklistCallback>* prequest =
             dynamic_cast<BSAsyncRequest<BlacklistCallback>*>(prequestBase);
-        if (asyncRequest)
+        if (prequest)
         {
-            BNetResult result = GetBNetResult(aeErrorCode);
+            BNetResult eresult = GetBNetResult(aeErrorCode);
             Blacklist blacklist;
-            if (aspResult.get() != nullptr && result == BNET_RESULT_SUCCESS)
+            if (aspResult.get() != nullptr && eresult == BNET_RESULT_SUCCESS)
             {
-                const BlacklistEntry* entry = aspResult->begin();
-                const auto* inlineStorage = entry->GetInlineStorage();
-                while (entry != aspResult->end())
+                const BlacklistEntry* it = aspResult->begin();
+                const auto* inlineStorage = it->GetInlineStorage();
+                while (it != aspResult->end())
                 {
-                    const char* name = entry->c_str(inlineStorage);
+                    const char* name = it->c_str(inlineStorage);
                     if (name != nullptr && *name != '\0')
                     {
-                        blacklist.Add(entry->c_str(inlineStorage));
+                        blacklist.Add(it->c_str(inlineStorage));
                     }
-                    ++entry;
+                    ++it;
                     inlineStorage = BlacklistEntry::NextInlineStorage(*inlineStorage);
                 }
             }
-            if (asyncRequest->m_callback)
+            if (prequest->m_callback)
             {
-                asyncRequest->m_callback(result, aOperationId, blacklist);
+                prequest->m_callback(eresult, aOperationId, blacklist);
             }
         }
         pParent->DeleteRequest(aOperationId);

@@ -328,16 +328,16 @@ struct ProcBase {
 };
 
 extern "C" void BGSProcedureGuard_InitExecState(const ProcBase* self, ProcessCtx* ctx) {
-    ProcData* data = ctx->rExecState;
-    if (data->loc10 && data->loc10->IsValid()) {
+    ProcData* rexecState = ctx->rExecState;
+    if (rexecState->loc10 && rexecState->loc10->IsValid()) {
         return;
     }
 
-    BGSProcedureBase_AllocateLocation(self, ctx, 0, (void**)&data->loc10);
-    if (data->loc10) {
-        WorldLoc* loc1 = data->loc10->Clone();
-        WorldLoc* loc2 = data->loc10->Clone();
-        float r1 = data->loc10->GetRadius();
+    BGSProcedureBase_AllocateLocation(self, ctx, 0, (void**)&rexecState->loc10);
+    if (rexecState->loc10) {
+        WorldLoc* pwarnOnlyArea = rexecState->loc10->Clone();
+        WorldLoc* pattackImmediatelyArea = rexecState->loc10->Clone();
+        float r1 = rexecState->loc10->GetRadius();
 
         FloatParam* fp2 = (FloatParam*)BGSProcedureBase_ParameterArray_GetParam_2(&self->arr8, 2, ctx->GetPkg());
         if (fp2) {
@@ -346,14 +346,14 @@ extern "C" void BGSProcedureGuard_InitExecState(const ProcBase* self, ProcessCtx
         FloatParam* fp3 = (FloatParam*)BGSProcedureBase_ParameterArray_GetParam_2(&self->arr8, 3, ctx->GetPkg());
         float r2 = fp3 ? fp3->value : 0.0f;
 
-        loc1->SetRadius(r1);
-        loc2->SetRadius(r2);
-        data->loc8 = loc1;
-        data->loc18 = loc2;
+        pwarnOnlyArea->SetRadius(r1);
+        pattackImmediatelyArea->SetRadius(r2);
+        rexecState->loc8 = pwarnOnlyArea;
+        rexecState->loc18 = pattackImmediatelyArea;
 
-        BGSProcedureBase_AllocateLocation(self, ctx, 4, (void**)&data->loc20);
-        if (!data->loc20) {
-            data->loc20 = data->loc10;
+        BGSProcedureBase_AllocateLocation(self, ctx, 4, (void**)&rexecState->loc20);
+        if (!rexecState->loc20) {
+            rexecState->loc20 = rexecState->loc10;
         }
     } else {
         BGSProcessContext_SetNodeFailed(ctx);
@@ -1770,17 +1770,17 @@ public:
 bool BGSProcedureGuardExecState::CheckGuardWarnTargets(BGSProcessContext& arContext, BGSListForm& arFormList) const
 {
     bool bResult = false;
-    const IAIWorldLocation* pArea = pWarnAndAttackArea;
-    if (pArea)
+    const IAIWorldLocation* pguardedArea = pWarnAndAttackArea;
+    if (pguardedArea)
     {
-        LocalSmartPtr spguardedRef = GetSmartPointer(pArea->GetRefHandle());
+        LocalSmartPtr spguardedRef = GetSmartPointer(pguardedArea->GetRefHandle());
         if (spguardedRef.pPtr)
         {
             bResult = arFormList.GetItemIndex((TESForm*)spguardedRef.pPtr) >= 0 || arFormList.GetItemIndex(spguardedRef.pPtr->pBaseForm) >= 0;
             spguardedRef.pPtr->kHandleRef.DecRefCount();
         }
         else
-            bResult = arFormList.GetItemIndex(pArea->GetParentCell()) >= 0;
+            bResult = arFormList.GetItemIndex(pguardedArea->GetParentCell()) >= 0;
     }
     return bResult;
 }

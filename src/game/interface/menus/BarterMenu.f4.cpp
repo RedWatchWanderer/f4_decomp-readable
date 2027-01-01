@@ -1104,13 +1104,13 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hVendorActor, found);
             spvendorActor = static_cast<NiPointer<Actor>&&>(found);
         }
-        const char* name;
+        const char* pname;
         TESNPC* pnpc;
-        if (!spvendorActor.pObject || !(pnpc = spvendorActor.pObject->GetNPC()) || !(name = pnpc->GetShortName()) || !*name) {
-            name = spvendorActor.pObject->GetDisplayFullName();
+        if (!spvendorActor.pObject || !(pnpc = spvendorActor.pObject->GetNPC()) || !(pname = pnpc->GetShortName()) || !*pname) {
+            pname = spvendorActor.pObject->GetDisplayFullName();
         }
         {
-            Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(name), Scaleform::GFx::Value(0u) };
+            Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(pname), Scaleform::GFx::Value(0u) };
             menuObj.Invoke("SetContainerInfo", 0, params, 2);
             hVendorChestRef.iHandle = hVendorActor.iHandle;
             spvendorActor.pObject->CalculateCurrentVendorFaction();
@@ -1301,11 +1301,11 @@ void BarterMenu::ConfirmInvestment()
     Scaleform::GFx::Value result;
     menuObj.GetMember("canInvest", &result);
     if (result.GetBool()) {
-        unsigned int caps = GetInvestableCaps();
-        if (caps) {
+        unsigned int numCaps = GetInvestableCaps();
+        if (numCaps) {
             char message[0x104];
-            FormatTextBuffer(message, 0x104, sInvestConfirm.uValue.str, caps);
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", message, new nsBarterMenu::ConfirmInvestmentCallback(this, caps),
+            FormatTextBuffer(message, 0x104, sInvestConfirm.uValue.str, numCaps);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", message, new nsBarterMenu::ConfirmInvestmentCallback(this, numCaps),
                 kWarning_Barter, "$OK", "$Cancel", 0, 0, false);
             SetMessageBoxMode(true);
         }
@@ -1990,11 +1990,11 @@ unsigned int BarterMenu::GetInvestableCaps() const
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::INVEST_IN_VENDOR, pPlayer_2, &vendorInstance, &maxCaps);
 
         // what the vendor already holds from the player's investments comes off the perk's total
-        const float fRemaining = maxCaps - spvendorContainer->QExtra().GetExtraInvestedGold();
+        const float delta = maxCaps - spvendorContainer->QExtra().GetExtraInvestedGold();
 
         // the player can invest it only with that many caps at hand
-        if (fRemaining > 0.0f && pPlayer_2->GetGoldAmount() >= fRemaining)
-            uiInvestable = static_cast<unsigned int>(fRemaining);
+        if (delta > 0.0f && pPlayer_2->GetGoldAmount() >= delta)
+            uiInvestable = static_cast<unsigned int>(delta);
     }
     return uiInvestable;
 }

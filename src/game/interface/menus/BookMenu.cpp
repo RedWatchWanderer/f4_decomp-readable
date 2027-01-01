@@ -908,26 +908,26 @@ protected:
 void BookMenu::GetIMGTagFilename(char* astrBookText, unsigned int auiStrLength, unsigned int auiTagOffset, char* astrFilename)
 {
     unsigned int uifirstQuoteIndex = auiTagOffset + 9;
-    unsigned int uiNameEnd = 0;
+    unsigned int uisecondQuoteIndex = 0;
 
     if (uifirstQuoteIndex < auiStrLength)
     {
-        for (unsigned int uiScan = uifirstQuoteIndex + 1; uiNameEnd == 0 && uiScan < auiStrLength; ++uiScan)
+        for (unsigned int uicurrChar = uifirstQuoteIndex + 1; uisecondQuoteIndex == 0 && uicurrChar < auiStrLength; ++uicurrChar)
         {
-            if (astrBookText[uiScan] == '\'' || astrBookText[uiScan] == '"')
-                uiNameEnd = uiScan;
+            if (astrBookText[uicurrChar] == '\'' || astrBookText[uicurrChar] == '"')
+                uisecondQuoteIndex = uicurrChar;
         }
 
-        if (uiNameEnd != 0)
+        if (uisecondQuoteIndex != 0)
         {
-            for (unsigned int uiScan = uifirstQuoteIndex + 7; uiScan <= uiNameEnd; ++uiScan)
-                astrBookText[uiScan] = (char)BSTSingletonImplicit<BSResource::RemapTable>::QInstance().RemapChar(astrBookText[uiScan]);
+            for (unsigned int uicurrChar = uifirstQuoteIndex + 7; uicurrChar <= uisecondQuoteIndex; ++uicurrChar)
+                astrBookText[uicurrChar] = (char)BSTSingletonImplicit<BSResource::RemapTable>::QInstance().RemapChar(astrBookText[uicurrChar]);
 
             if (BSstristr(astrBookText + uifirstQuoteIndex, "img://"))
                 uifirstQuoteIndex += 6;
 
-            if (uiNameEnd > uifirstQuoteIndex + 1)
-                strncpy_s(astrFilename, uiNameEnd - uifirstQuoteIndex - 1 + sizeof(char), astrBookText + uifirstQuoteIndex + 1, uiNameEnd - uifirstQuoteIndex - 1);
+            if (uisecondQuoteIndex > uifirstQuoteIndex + 1)
+                strncpy_s(astrFilename, uisecondQuoteIndex - uifirstQuoteIndex - 1 + sizeof(char), astrBookText + uifirstQuoteIndex + 1, uisecondQuoteIndex - uifirstQuoteIndex - 1);
         }
     }
 }
@@ -1469,12 +1469,12 @@ struct ItemArray
 
 void BSTArray_ConstructDefaultItems_BSScaleformExternalTexture(ItemArray* array, uint32_t index, uint32_t count)
 {
-    Item* item = &array->pBuffer[index];
+    Item* ploc = &array->pBuffer[index];
     for (uint32_t i = 0; i < count; ++i)
     {
-        if (item != 0)
-            BSScaleformExternalTexture_ctor(item);
-        ++item;
+        if (ploc != 0)
+            BSScaleformExternalTexture_ctor(ploc);
+        ++ploc;
     }
 }
 

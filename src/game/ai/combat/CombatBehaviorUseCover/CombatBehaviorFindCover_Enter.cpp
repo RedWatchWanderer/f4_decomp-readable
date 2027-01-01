@@ -335,27 +335,27 @@ void CombatBehaviorFindCover::Enter() {
   ActorRef sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
 
   const NiPoint3 &target = CurrentController()->GetState()->GetTargetLocation();
-  float distance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, target));
+  float ftargetDistance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, target));
   CombatRange coverRange, maximumCoverRange;
   CombatAIFormulas::CalcCoverRanges(spattacker.pObject, target, coverRange);
   float maxRange = CurrentController()->pCombatInventory->fMaxRange;
-  if (maxRange >= distance)
-    maxRange = distance;
+  if (maxRange >= ftargetDistance)
+    maxRange = ftargetDistance;
   if (maxRange <= coverRange.fMaxRange)
     maxRange = coverRange.fMaxRange;
   maximumCoverRange.fMaxRange = maxRange;
   maximumCoverRange.fMinRange = coverRange.fMinRange;
-  float optimal =
+  float ftargetRangeCheck =
       fCombatCoverRangeOptimalRangeOffset_uValue_str + CurrentController()->pCombatInventory->fOptimalMaxRange;
-  if (distance < optimal) {
-    coverRange.Limit(optimal);
-    maximumCoverRange.fMaxRange = maxRange >= optimal ? optimal : maxRange;
+  if (ftargetDistance < ftargetRangeCheck) {
+    coverRange.Limit(ftargetRangeCheck);
+    maximumCoverRange.fMaxRange = maxRange >= ftargetRangeCheck ? ftargetRangeCheck : maxRange;
     if (maximumCoverRange.fMinRange >= maximumCoverRange.fMaxRange)
       maximumCoverRange.fMinRange = maximumCoverRange.fMaxRange;
   }
-  if (distance < coverRange.fMaxRange - fCombatCoverRangeTargetDistanceMin_uValue_str) {
+  if (ftargetDistance < coverRange.fMaxRange - fCombatCoverRangeTargetDistanceMin_uValue_str) {
     float upper =
-        distance + (CombatBehaviorController_pCurrentThread->GetContext().GetObject<CombatBehaviorContextCover>()->CheckSuppressiveFireAvailable()
+        ftargetDistance + (CombatBehaviorController_pCurrentThread->GetContext().GetObject<CombatBehaviorContextCover>()->CheckSuppressiveFireAvailable()
                         ? fCombatCoverRangeTargetDistanceMax_uValue_str
                         : fCombatCoverRangeTargetDistanceMin_uValue_str);
     coverRange.Limit(upper);
@@ -369,11 +369,11 @@ void CombatBehaviorFindCover::Enter() {
     spCoverSearchResult = new (AllocateObject<CombatCoverSearchResult>())
         CombatCoverSearchResult(spCoverSearch.ptr);
     CombatPathingGoalPolicyFindCover coverGoal(spCoverSearch.ptr);
-    float radius =
+    float fcoverSearchRadius =
         fSearchRadius > 0 ? fSearchRadius : CombatAIFormulas::CalcCoverSearchDistance(spattacker.pObject);
     spPath = CombatPathUtilities::CreateGenericPath(spattacker.pObject, coverGoal, 5);
-    CombatPath_SetSearchRadius(spPath.ptr, radius);
-    CombatPath_SetSearchDistance(spPath.ptr, fCombatCoverSearchDistanceMult_uValue_str * radius);
+    CombatPath_SetSearchRadius(spPath.ptr, fcoverSearchRadius);
+    CombatPath_SetSearchDistance(spPath.ptr, fCombatCoverSearchDistanceMult_uValue_str * fcoverSearchRadius);
     HalfSpace searchArea(NiPoint3(target), target - spattacker.pObject->data.Location);
     GenericShape shape(searchArea);
     spPath.ptr->GetPathingRequest()->AddSearchArea(shape, 0, false);

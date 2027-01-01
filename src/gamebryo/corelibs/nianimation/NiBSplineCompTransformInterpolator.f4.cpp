@@ -98,16 +98,16 @@ NiObject* NiBSplineCompTransformInterpolator::CreateClone(NiCloningProcess& kClo
 {
     AutoMemContext context(kAnimationController);
 
-    NiBSplineCompTransformInterpolator* clone = new NiBSplineCompTransformInterpolator;
-    NiBSplineTransformInterpolator::CopyMembers(clone, kCloning);
+    NiBSplineCompTransformInterpolator* pkObject = new NiBSplineCompTransformInterpolator;
+    NiBSplineTransformInterpolator::CopyMembers(pkObject, kCloning);
 
-    clone->m_afCompScalars[0] = m_afCompScalars[0];
-    clone->m_afCompScalars[1] = m_afCompScalars[1];
-    clone->m_afCompScalars[2] = m_afCompScalars[2];
-    clone->m_afCompScalars[3] = m_afCompScalars[3];
-    clone->m_afCompScalars[4] = m_afCompScalars[4];
-    clone->m_afCompScalars[5] = m_afCompScalars[5];
-    return clone;
+    pkObject->m_afCompScalars[0] = m_afCompScalars[0];
+    pkObject->m_afCompScalars[1] = m_afCompScalars[1];
+    pkObject->m_afCompScalars[2] = m_afCompScalars[2];
+    pkObject->m_afCompScalars[3] = m_afCompScalars[3];
+    pkObject->m_afCompScalars[4] = m_afCompScalars[4];
+    pkObject->m_afCompScalars[5] = m_afCompScalars[5];
+    return pkObject;
 }
 }   // namespace ns_NiBSplineCompTransformInterpolator_CreateClone
 

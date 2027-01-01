@@ -128,10 +128,10 @@ void MovementAgentPathFollowerFlight::NextCurve(
   controlPoints.Append(arMovementLocation);
   if (!uiCurPathNodeIndex)
     uiCurPathNodeIndex = 1;
-  unsigned count = 8 - controlPoints.size;
+  unsigned uicount = 8 - controlPoints.size;
 
   for (unsigned i = 0;
-       i < count && uiCurPathNodeIndex < spPath->CurrentPathingNodes.size;
+       i < uicount && uiCurPathNodeIndex < spPath->CurrentPathingNodes.size;
        ++i) {
     const NiPoint3 &point =
         spPath->CurrentPathingNodes[uiCurPathNodeIndex].Location.Point;
@@ -284,8 +284,8 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
         spRequest->spDefaultParameters=spmovementParameters;
     }
     IMovementState *state=pMovementState;
-    float distance=state->DenormalizeSpeed(spRequest->spDefaultParameters.ptr->GetMaxSpeed())*arUpdateData.fTimeDelta;
-    if (distance>0 && uiCurPathNodeIndex<spPath->VirtualPathingNodes_iSize-1) {
+    float fdelta=state->DenormalizeSpeed(spRequest->spDefaultParameters.ptr->GetMaxSpeed())*arUpdateData.fTimeDelta;
+    if (fdelta>0 && uiCurPathNodeIndex<spPath->VirtualPathingNodes_iSize-1) {
         NiPoint3 loc,eulerAngles;
         pMovementState->methods->GetPosition(pMovementState,loc);
         pMovementState->methods->GetRotation(pMovementState,eulerAngles);
@@ -295,29 +295,29 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
             const NiPoint3 next=(*spPath)[uiCurPathNodeIndex+1].location.Location;
             dir=next-loc;
             length=dir.Unitize();
-            if(distance>length) {
+            if(fdelta>length) {
                 loc=next;
                 ++uiCurPathNodeIndex;
-                distance-=length;
+                fdelta-=length;
                 if(uiCurPathNodeIndex==spPath->VirtualPathingNodes_iSize-1) {
                     State.ePathFollowerState=::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
                     break;
                 }
             } else {
-                loc+=dir*distance;
+                loc+=dir*fdelta;
                 break;
             }
-        } while(distance>0);
+        } while(fdelta>0);
         if(length>0.1f) {
             eulerAngles.z=MovementUtils_ComputeHeadingFromVector(dir);
             eulerAngles.x=MovementUtils_ComputePitchFromVector(dir);
         }
         if(pRegisterInterface) {
-            IMovementMessageInterface *receiver=pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString);
-            if(receiver) {
+            IMovementMessageInterface *pmessageInterface=pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString);
+            if(pmessageInterface) {
                 Ref<MovementMessage> message=new MovementMessageWarpToLocation(
                     BSPathingLocation(loc,(*spPath)[uiCurPathNodeIndex].location.GetCell()),eulerAngles);
-                receiver->SendMessage(Ref<MovementMessage>(message));
+                pmessageInterface->SendMessage(Ref<MovementMessage>(message));
             }
         }
     }

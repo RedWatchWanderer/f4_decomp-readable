@@ -965,9 +965,9 @@ namespace GameScript {
                 uifoundStackID, apDestContainer, 0, 0);
             removedHandle = apContainer->RemoveItem(removeData);
         } else {
-            bool removed = apContainer->RemoveInventoryRef(apItem, apDestContainer, false);
+            bool bitemRemoved = apContainer->RemoveInventoryRef(apItem, apDestContainer, false);
             removedHandle = apItem->GetHandle();
-            if (!removed) {
+            if (!bitemRemoved) {
                 return;
             }
         }
@@ -1484,18 +1484,18 @@ namespace GameScript
 BSScript::ArrayWrapper<BGSLocationRefType*> mem_ObjectReference_GetLocRefTypes(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf)
 {
     BSScript::ArrayWrapper<BGSLocationRefType*> kResult(*apVM);
-    const BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>* pArray = apSelf->GetLocRefTypeArray();
-    if (pArray)
+    const BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>* plrtA = apSelf->GetLocRefTypeArray();
+    if (plrtA)
     {
-        kResult.ReplaceArray(*pArray, *apVM);
+        kResult.ReplaceArray(*plrtA, *apVM);
     }
     else
     {
-        BGSLocationRefType* pBaseType = apSelf->GetBaseLocationRefType();
-        if (pBaseType)
+        BGSLocationRefType* plrt = apSelf->GetBaseLocationRefType();
+        if (plrt)
         {
             BSTArray<BGSLocationRefType*, BSScrapArrayAllocator> tempA(1);
-            tempA.push_back(pBaseType);
+            tempA.push_back(plrt);
             kResult.ReplaceArray(tempA, *apVM);
         }
     }

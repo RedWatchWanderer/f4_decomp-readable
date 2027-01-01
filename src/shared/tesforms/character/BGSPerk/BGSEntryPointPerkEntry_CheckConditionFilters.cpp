@@ -436,13 +436,13 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
     if (aiNumFilterForms != Data.cNumConditions)
         return false;
 
-    bool bResult = true;
+    bool bconditionsOK = true;
     BSTArray<ExtraInstanceData, BSScrapArrayAllocator> extraInstanceDataA;
     extraInstanceDataA.SetSize(aiNumFilterForms);
-    unsigned int uiExtraIndex = 0;
+    unsigned int uiextraInstanceDataIndex = 0;
     {
         BSAutoLock<BSSpinLock> autoLock(ConditionLock);
-        for (unsigned int i = 0; i < aiNumFilterForms && bResult; ++i)
+        for (unsigned int i = 0; i < aiNumFilterForms && bconditionsOK; ++i)
         {
             TESForm* pForm = apFilterForms[i] ? apFilterForms[i]->pObject : 0;
             TESObjectREFR* pReference = 0;
@@ -457,15 +457,15 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
                         spTempConditionsRefG->SetTemporary();
                     }
                     spTempConditionsRefG->SetObjectReference(static_cast<TESBoundObject*>(pForm));
-                    extraInstanceDataA[uiExtraIndex].spData = apFilterForms[i]->spInstanceData;
-                    extraInstanceDataA[uiExtraIndex].pBase = static_cast<const TESBoundObject*>(pForm);
+                    extraInstanceDataA[uiextraInstanceDataIndex].spData = apFilterForms[i]->spInstanceData;
+                    extraInstanceDataA[uiextraInstanceDataIndex].pBase = static_cast<const TESBoundObject*>(pForm);
                     ExtraInstanceData* pExtraData = static_cast<ExtraInstanceData*>(extraInstanceDataA.QBuffer());
                     {
                         ExtraDataList* pExtraList = spTempConditionsRefG->spExtraList.pPtr;
                         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoExtraLock(pExtraList->ExtraRWLock);
-                        pExtraList->ExtraData.AddExtra(&pExtraData[uiExtraIndex]);
+                        pExtraList->ExtraData.AddExtra(&pExtraData[uiextraInstanceDataIndex]);
                     }
-                    ++uiExtraIndex;
+                    ++uiextraInstanceDataIndex;
                     pReference = spTempConditionsRefG;
                 }
                 else
@@ -473,7 +473,7 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
             }
             Script::ClearCachedValues();
             arConditionParams.pActionRef = pReference;
-            bResult = pConditionsArray[i].IsTrue(arConditionParams);
+            bconditionsOK = pConditionsArray[i].IsTrue(arConditionParams);
             if (spTempConditionsRefG)
             {
                 ExtraDataList* pExtraList = spTempConditionsRefG->spExtraList.pPtr;
@@ -482,5 +482,5 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
             }
         }
     }
-    return bResult;
+    return bconditionsOK;
 }

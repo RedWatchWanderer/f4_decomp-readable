@@ -550,9 +550,9 @@ bool TESObjectREFR::SetMarkerUsed(unsigned int aiMarkerIndex, Actor& arActor, bo
     }
     if (bResult && &arActor != TESObjectREFR_pPlayerRefr && !abVal && bWasUsed)
     {
-        ExtraReservedMarkers* pReserved = static_cast<ExtraReservedMarkers*>(spExtraList->GetExtraData(EXTRA_RESERVEDMARKERS));
-        if (pReserved)
-            pReserved->SetMarkerReserved(aiMarkerIndex, &arActor, false);
+        ExtraReservedMarkers* pextraReserved = static_cast<ExtraReservedMarkers*>(spExtraList->GetExtraData(EXTRA_RESERVEDMARKERS));
+        if (pextraReserved)
+            pextraReserved->SetMarkerReserved(aiMarkerIndex, &arActor, false);
     }
     return bResult;
 }
@@ -721,21 +721,21 @@ bool TESObjectREFR::SetMarkerReserved(unsigned int aiMarkerIndex, Actor* apActor
     }
     if (bResult)
     {
-        ExtraReservedMarkers* pReserved = static_cast<ExtraReservedMarkers*>(spExtraList->GetByType(0x7e));
-        if (abVal && !pReserved)
+        ExtraReservedMarkers* pextra = static_cast<ExtraReservedMarkers*>(spExtraList->GetByType(0x7e));
+        if (abVal && !pextra)
         {
-            pReserved = new ExtraReservedMarkers;
-            spExtraList->AddExtra(pReserved);
+            pextra = new ExtraReservedMarkers;
+            spExtraList->AddExtra(pextra);
         }
-        if (pReserved)
+        if (pextra)
         {
             if (!abAllowOverwriting)
             {
-                NiPointer<Actor> spprevUser = LookupActorByHandle(pReserved->GetMarkerReserver(aiMarkerIndex));
+                NiPointer<Actor> spprevUser = LookupActorByHandle(pextra->GetMarkerReserver(aiMarkerIndex));
                 bResult = !(spprevUser && spprevUser != apActor);
             }
             if (bResult)
-                pReserved->SetMarkerReserved(aiMarkerIndex, apActor, abVal);
+                pextra->SetMarkerReserved(aiMarkerIndex, apActor, abVal);
         }
     }
     return bResult;
@@ -787,11 +787,11 @@ void TESObjectREFR_SetMarkerUsed(TESObjectREFR* self, int32_t idx, void* arg2, b
 int32_t TESObjectREFR::SetFirstFreeMarkerUsed(void* arActor, bool abIgnoreReservations) {
     AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(spExtraList + 0x20));
     AddChange(0x80000000u);
-    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(this, arActor, abIgnoreReservations);
-    if (idx != -1) {
-        TESObjectREFR_SetMarkerUsed(this, idx, arActor, true, true);
+    int32_t uiindex = TESObjectREFR_GetFirstFreeMarkerIndex(this, arActor, abIgnoreReservations);
+    if (uiindex != -1) {
+        TESObjectREFR_SetMarkerUsed(this, uiindex, arActor, true, true);
     }
-    return idx;
+    return uiindex;
 }
 }   // namespace ns_TESObjectREFR_SetFirstFreeMarkerUsed
 
@@ -841,11 +841,11 @@ void TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, int32_t idx, void* arg
 int32_t TESObjectREFR::SetFirstFreeMarkerReserved(Actor* apActor, bool abIgnoreReservations) {
     AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(spExtraList + 0x20));
     AddChange(0x80000000u);
-    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(this, apActor, abIgnoreReservations);
-    if (idx != -1) {
-        TESObjectREFR_SetMarkerReserved(this, idx, apActor, true, false);
+    int32_t uiindex = TESObjectREFR_GetFirstFreeMarkerIndex(this, apActor, abIgnoreReservations);
+    if (uiindex != -1) {
+        TESObjectREFR_SetMarkerReserved(this, uiindex, apActor, true, false);
     }
-    return idx;
+    return uiindex;
 }
 }   // namespace ns_TESObjectREFR_SetFirstFreeMarkerReserved
 
@@ -2004,13 +2004,13 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   }
   if (freeItem)
     goto done;
-  ExtraOwnership *ownership;
+  ExtraOwnership *pownerData;
   {
     ExtraDataList *list = spExtraList;
     ExtraReadLock guard(list->lock);
-    ownership = static_cast<ExtraOwnership *>(list->base.GetExtraData(EXTRA_OWNERSHIP));
+    pownerData = static_cast<ExtraOwnership *>(list->base.GetExtraData(EXTRA_OWNERSHIP));
   }
-  if (!ownership && pParentCell) {
+  if (!pownerData && pParentCell) {
     TESBoundObject *base = data.objectReference;
     if (base && (base->cFormType == Furniture || base->cFormType == Terminal)) {
       BGSKeyword *keyword = PowerArmor_GetFurnitureKeyword();
@@ -2018,42 +2018,42 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
         goto done;
     }
     if (data.objectReference->cFormType != Activator)
-      ownership = static_cast<ExtraOwnership *>(
+      pownerData = static_cast<ExtraOwnership *>(
           ExtraDataList_GetExtraData(pParentCell->spExtraList, EXTRA_OWNERSHIP));
   }
-  if (ownership) {
-    if (ownership->ownerRefID) {
+  if (pownerData) {
+    if (pownerData->ownerRefID) {
       if (apTestOwner)
-        result = ownership->ownerRefID == apTestOwner->iFormID;
-    } else if (ownership->owner && apTestOwner) {
-      TESForm *owner = ownership->owner;
-      if (owner == apTestOwner->GetOriginalObjectReference())
+        result = pownerData->ownerRefID == apTestOwner->iFormID;
+    } else if (pownerData->owner && apTestOwner) {
+      TESForm *pownership = pownerData->owner;
+      if (pownership == apTestOwner->GetOriginalObjectReference())
         goto owned;
-      TESFaction *faction =
-          owner->cFormType == Faction ? static_cast<TESFaction *>(owner) : 0;
+      TESFaction *pfac =
+          pownership->cFormType == Faction ? static_cast<TESFaction *>(pownership) : 0;
       if (abUseFaction) {
-        result = faction && apTestOwner->IsInFaction(faction);
+        result = pfac && apTestOwner->IsInFaction(pfac);
         if (result) {
-          int rank = spExtraList->GetRank();
-          if (apTestOwner->GetFactionRank(faction,
-                                          apTestOwner == TESObjectREFR_pPlayerRefr) < rank)
+          int irank = spExtraList->GetRank();
+          if (apTestOwner->GetFactionRank(pfac,
+                                          apTestOwner == TESObjectREFR_pPlayerRefr) < irank)
             result = false;
         }
       }
       if (!result &&
           (apTestOwner == pPlayer_2->GetActorDoingPlayerCommand() ||
            apTestOwner->IsPlayerTeammate())) {
-        if (owner == pPlayer_2->GetNPC())
+        if (pownership == pPlayer_2->GetNPC())
           goto owned;
         else {
           PlayerCharacter *player = pPlayer_2;
-          if (player->IsFriendAnOwner(owner, GetValue()))
+          if (player->IsFriendAnOwner(pownership, GetValue()))
             goto owned;
         }
       }
-      if (!result && apTestOwner == TESObjectREFR_pPlayerRefr && faction) {
+      if (!result && apTestOwner == TESObjectREFR_pPlayerRefr && pfac) {
         PlayerCharacter *player = pPlayer_2;
-        result = player->IsFriendAnOwner(owner, GetValue());
+        result = player->IsFriendAnOwner(pownership, GetValue());
       }
     }
   }
@@ -3004,11 +3004,11 @@ void TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive() {
       if (spref->IsDisabled() != bDisabled) {
         spref->SetDisabled(bDisabled);
         if (!bDisabled) {
-          Actor *pActor =
+          Actor *pactor =
               spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
-          if (pActor && !pActor->pCurrentProcess) {
-            pActor->pCurrentProcess = new AIProcess;
-            pActor->ChangeProcessLevel(pActor->GetDesiredProcessLevel());
+          if (pactor && !pactor->pCurrentProcess) {
+            pactor->pCurrentProcess = new AIProcess;
+            pactor->ChangeProcessLevel(pactor->GetDesiredProcessLevel());
           }
         }
         spref->UpdateEnableStateChildrenFlagsRecursive();
@@ -3198,12 +3198,12 @@ void TESObjectREFR::AttachToParentRef3D()
     spExtraList.pPtr->GetAttachRef(spattach);
     if (spattach && spattach->Get3D() && Get3D())
     {
-        NiAVObject* pAttachObject = BSUtilities::GetObjectByName(spattach->Get3D(), FixedStrings_strRefAttachNode, true, true);
-        NiNode* pAttachNode = pAttachObject ? pAttachObject->IsNode() : 0;
+        NiAVObject* pattachobj = BSUtilities::GetObjectByName(spattach->Get3D(), FixedStrings_strRefAttachNode, true, true);
+        NiNode* pattachnode = pattachobj ? pattachobj->IsNode() : 0;
 
         if (bUseAttachRefController.uValue.b)
         {
-            CreateAttachRefController(spattach, pAttachNode, this);
+            CreateAttachRefController(spattach, pattachnode, this);
             bool bHasPhysics = pLoadedData ? (pLoadedData->usFlags & 1) != 0 : false;   // flag meaning is a guess
             if (bHasPhysics)
             {
@@ -3234,7 +3234,7 @@ void TESObjectREFR::AttachToParentRef3D()
         }
         else
         {
-            AttachRef3DToParent3D(spattach, pAttachNode, this, Get3D());
+            AttachRef3DToParent3D(spattach, pattachnode, this, Get3D());
             NiAVObject* pAttach3D = spattach->Get3D();
             NiUpdateData ud;
             pAttach3D->Update(ud);
@@ -3534,9 +3534,9 @@ BSContainer::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(unsigned 
     }
 
     if (pActor) {
-        BGSKeyword* keyword = pFurnitureRef->GetFurniture()->GetMarkerActorMustHaveKeyword(aiIndex);
-        if (keyword) {
-            if (pActor->GetKeywordForm().HasKeyword(keyword, nullptr)) {
+        BGSKeyword* pkey = pFurnitureRef->GetFurniture()->GetMarkerActorMustHaveKeyword(aiIndex);
+        if (pkey) {
+            if (pActor->GetKeywordForm().HasKeyword(pkey, nullptr)) {
                 result = BSContainer::kStop;
                 uiFirstFreeMarker = aiIndex;
             }

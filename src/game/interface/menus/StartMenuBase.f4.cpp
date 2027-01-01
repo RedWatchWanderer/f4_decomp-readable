@@ -937,19 +937,19 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         break;
     case 20:
         if (params.ArgCount == 2 && params.pArgs[0].IsUInt() && params.pArgs[1].IsBool()) {
-            bool enabled = params.pArgs[1].GetBool();
+            bool backgroundVisible = params.pArgs[1].GetBool();
             switch (params.pArgs[0].GetUInt()) {
             case 0:
-                pMainPanelBackground->SetBackgroundEnabled(enabled);
+                pMainPanelBackground->SetBackgroundEnabled(backgroundVisible);
                 break;
             case 1:
-                pLoadPanelBackground->SetBackgroundEnabled(enabled);
+                pLoadPanelBackground->SetBackgroundEnabled(backgroundVisible);
                 break;
             case 2:
-                pHelpPanelBackground->SetBackgroundEnabled(enabled);
+                pHelpPanelBackground->SetBackgroundEnabled(backgroundVisible);
                 break;
             case 3:
-                pHelpListBackground->SetBackgroundEnabled(enabled);
+                pHelpListBackground->SetBackgroundEnabled(backgroundVisible);
                 break;
             }
         }

@@ -364,13 +364,13 @@ namespace GameScript
         if (arMap.GetAt(arKeyToFind, spObject))
         {
             // Q14: whether the registration list is null or has no script left, one flag kept for the bytes
-            bool bEmpty = !spObject;
-            if (!bEmpty)
+            bool bcleanup = !spObject;
+            if (!bcleanup)
             {
                 aFunctor(spObject);
-                bEmpty = spObject->QEmpty();
+                bcleanup = spObject->QEmpty();
             }
-            if (bEmpty)
+            if (bcleanup)
                 arMap.Remove(arKeyToFind);
         }
     }

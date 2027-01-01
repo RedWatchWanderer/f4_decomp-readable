@@ -316,9 +316,9 @@ bool CombatPathBuilder::FindCloseEdges(BSPathingLocation& arLocation, float afRa
         }
     }
 
-    const bool found = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindClosestEdges(arLocation, spRequest.pPtr->navmeshFlags, 10,
+    const bool bresult = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindClosestEdges(arLocation, spRequest.pPtr->navmeshFlags, 10,
         potentialNavmeshArray, afRadius, arEdgeArray);
-    return found;
+    return bresult;
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

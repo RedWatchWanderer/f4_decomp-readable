@@ -197,7 +197,7 @@ public:
 
 void MovementPlannerAgentDirectControl::UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta&, MovementPlannerAgentReturnDataSmallDelta& aRetData)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
     aRetData.SetTranslation(TargetVector);
     if (!CanIgnoreFaceTarget())
     {

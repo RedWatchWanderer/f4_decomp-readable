@@ -3785,13 +3785,13 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
         NiPoint3 rayStart = rStartLocation->location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -3808,14 +3808,14 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -4397,10 +4397,10 @@ bool BSTArray<Shape, ShapeAllocator>::CopyTo<Shape, ShapeAllocator>(BSTArray<Sha
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<ShapeAllocator>(&arDestArray), uiCapacity, size, sizeof(Shape)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -4476,18 +4476,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0xF8);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA0);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -4495,16 +4495,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered(Actor*
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x68);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone_Actor(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered
 
@@ -5074,10 +5074,10 @@ public:
     bool PrependTo(BSTArray<T2, Allocator2>& arDestArray) const
     {
         bool bResult = false;
-        const uint32_t uiDestSize = arDestArray.size;
-        if (arDestArray.SetSize(uiDestSize + size))
+        const uint32_t uioldSize = arDestArray.size;
+        if (arDestArray.SetSize(uioldSize + size))
         {
-            arDestArray.MoveItems(arDestArray.GetData(), size, 0, uiDestSize, sizeof(T2));
+            arDestArray.MoveItems(arDestArray.GetData(), size, 0, uioldSize, sizeof(T2));
             uint32_t uiIndex = 0;
             for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
                 arDestArray.GetData()[uiIndex++] = *it;
@@ -5151,9 +5151,9 @@ struct EntryOwner {
 
 // Grows out by this object's entries, shifts out's old entries up and copies this object's entries in front.
 bool EntryOwner::BSTArray_PrependTo(EntryArray& arDestArray) {
-    uint32_t count = arDestArray.size;
-    if (arDestArray.BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetSize(entries.size + count)) {
-        arDestArray.MoveItems(arDestArray.data, entries.size, 0, count, sizeof(Entry));
+    uint32_t uioldSize = arDestArray.size;
+    if (arDestArray.BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetSize(entries.size + uioldSize)) {
+        arDestArray.MoveItems(arDestArray.data, entries.size, 0, uioldSize, sizeof(Entry));
         uint32_t index = 0;
         for (Entry& entry : entries) {
             static_cast<Entry*>(arDestArray.data)[index++] = entry;
@@ -8966,11 +8966,11 @@ void BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator(Scrap
 uint32_t BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Add(ScrapArrayParts* array, const CombatNavmeshSearchNode& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x28);
-    if (index != 0xffffffff) {
-        BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator(array, index, 1, aValue);
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x28);
+    if (iindex != 0xffffffff) {
+        BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator(array, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Add
 
@@ -9016,11 +9016,11 @@ uint32_t GenericShapeArray::Add(const CombatMathUtilities::GenericShape& aValue)
 
 	BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320> > functor(this);
 
-	const uint32_t index = AddUninitialized(functor, cap, 0xA0);
-	if (index != static_cast<uint32_t>(-1)) {
-		BSTArray_ConstructItems_CombatMathUtilities_GenericShape(this, index, 1, aValue);
+	const uint32_t iindex = AddUninitialized(functor, cap, 0xA0);
+	if (iindex != static_cast<uint32_t>(-1)) {
+		BSTArray_ConstructItems_CombatMathUtilities_GenericShape(this, iindex, 1, aValue);
 	}
-	return index;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_GenericShape_320
 
@@ -15187,24 +15187,24 @@ struct BSFastNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSFastNavmeshEdgeHandleArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize
 
@@ -15238,31 +15238,31 @@ struct BSTArray_CombatNavmeshSearchNode : public BSTArrayHeapAllocator {
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x1408beb70
 bool BSTArray_CombatNavmeshSearchNode::SetSize(uint32_t aiNewSize) {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             iSize = 0;
         }
     } else if (aiNewSize == iSize) {
-        bResult = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
             } else {
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
             }
-            if (bResult) {
+            if (bres) {
                 ConstructRange(iSize, aiNewSize - iSize);
             }
         } else if (aiNewSize >= iSize) {
             ConstructRange(iSize, aiNewSize - iSize);
         }
     }
-    if (bResult) {
+    if (bres) {
         iSize = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetSize
 
@@ -15615,12 +15615,12 @@ inline bool HasAttached(CombatNavmeshSearchT* owner)
 // checker accepts the owner, tells the listener and returns true.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* owner)
 {
-    bool has = HasAttached(owner);
-    if (!has && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
+    bool bresult = HasAttached(owner);
+    if (!bresult && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
         CombatCoverSearch_StartedSearch(owner->spCoverSearch);
-        has = true;
+        bresult = true;
     }
-    return has;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel
 
@@ -15665,12 +15665,12 @@ inline bool HasAttached(CombatNavmeshSearchT* owner)
 // checker accepts the owner, tells the listener and returns true.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingSearchPolicyCovered(CombatNavmeshSearchT* owner)
 {
-    bool has = HasAttached(owner);
-    if (!has && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
+    bool bresult = HasAttached(owner);
+    if (!bresult && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
         CombatCoverSearch_StartedSearch(owner->spCoverSearch);
-        has = true;
+        bresult = true;
     }
-    return has;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingSearchPolicyCovered
 
@@ -15715,12 +15715,12 @@ inline bool HasAttached(CombatNavmeshSearchT* owner)
 // checker accepts the owner, tells the listener and returns true.
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard(CombatNavmeshSearchT* owner)
 {
-    bool has = HasAttached(owner);
-    if (!has && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
+    bool bresult = HasAttached(owner);
+    if (!bresult && owner->spRequest->StartSearch(reinterpret_cast<AttachOwner*>(owner))) {
         CombatCoverSearch_StartedSearch(owner->spCoverSearch);
-        has = true;
+        bresult = true;
     }
-    return has;
+    return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard
 

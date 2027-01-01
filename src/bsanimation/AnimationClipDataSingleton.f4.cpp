@@ -364,9 +364,9 @@ AnimationClipDataSingleton::AnimationClipDataSingleton()
 
             dataFile.GetLine(readData, 1024, '\n');
             BSStringUtilities::Rstrip(readData);
-            unsigned int uiSubgraphCount = atoi(readData);
-            mSubgraphData.ReserveImpl(uiSubgraphCount);
-            for (unsigned int i = 0; i < uiSubgraphCount; ++i)
+            unsigned int subgraphDataCount = atoi(readData);
+            mSubgraphData.ReserveImpl(subgraphDataCount);
+            for (unsigned int i = 0; i < subgraphDataCount; ++i)
             {
                 dataFile.GetLine(readData, 1024, '\n');
                 SubgraphIdentifier subgraphID(_strtoui64(readData, 0, 10));
@@ -1163,12 +1163,12 @@ bool AnimationClipDataSingleton::AddBoundAnimationDataHelper(const BSFixedString
         {
             BSReadLocker kLocker(&ClipDataSingletonLock);
             BSTScatterTableEntry<BSFixedString, BoundAnimationData*>* pEntry = mAnimationOffsetData.Find(arAnimationPathC);
-            BoundAnimationData* pData = 0;
+            BoundAnimationData* pboundData = 0;
             if (pEntry)
-                pData = pEntry->value;
-            if (pData) {
-                pData->IncRef();
-                spExisting.pPtr = pData;
+                pboundData = pEntry->value;
+            if (pboundData) {
+                pboundData->IncRef();
+                spExisting.pPtr = pboundData;
             }
 
         }
@@ -1453,30 +1453,30 @@ ClipGeneratorData *ClipGeneratorData::Create(
     const BSFixedString &arBoundAnimationName,
     const BSTScrapHashMap<BSFixedString, BSTTuple<float, bool> > &arEvents, float aSpeed,
     float aCropStart, bool aMirrored, bool aDynamic) {
-  unsigned int uiCount = arEvents.size();
-  unsigned int uiSize = sizeof(ClipGeneratorData) + uiCount * sizeof(ClipEvent);
-  void *pMem = MemoryManager::GetSingleton()->Allocate(uiSize, 0, false);
+  unsigned int eventCount = arEvents.size();
+  unsigned int uiSize = sizeof(ClipGeneratorData) + eventCount * sizeof(ClipEvent);
+  void *pbuffer = MemoryManager::GetSingleton()->Allocate(uiSize, 0, false);
   ClipGeneratorData *pResult = 0;
-  if (pMem) {
-    ClipGeneratorData *pData = static_cast<ClipGeneratorData *>(pMem);
+  if (pbuffer) {
+    ClipGeneratorData *pData = static_cast<ClipGeneratorData *>(pbuffer);
     new (&pData->BoundAnimationName) BSFixedString();
     pData->Speed = aSpeed;
     pData->CropStartTime = aCropStart;
     pData->BoundAnimationName = arBoundAnimationName;
-    pData->EventCount = static_cast<unsigned char>(uiCount);
+    pData->EventCount = static_cast<unsigned char>(eventCount);
     pData->Mirrored = aMirrored;
     pData->Dynamic = aDynamic;
-    ClipEvent *pEvent = pData->GetEvents();
+    ClipEvent *pevent = pData->GetEvents();
     BSFixedString eventName;
     BSTTuple<float, bool> eventInfo(3.402823466e+38f, false);
     for (BSTScrapHashMap<BSFixedString, BSTTuple<float, bool> >::const_iterator iter =
              arEvents.begin(), iterEnd = arEvents.end();
-         iter != iterEnd; ++iter, ++pEvent) {
+         iter != iterEnd; ++iter, ++pevent) {
       if (&*iter) {
         eventName = iter->first;
         eventInfo = iter->second;
       }
-      new (pEvent) ClipEvent(eventName, eventInfo);
+      new (pevent) ClipEvent(eventName, eventInfo);
     }
     pResult = pData;
   }
@@ -1578,10 +1578,10 @@ BoundAnimationData* BoundAnimationData::Create(
             static_cast<unsigned char>(uiEventCount),
             abShouldBoundAnimationsAddToSingletonC);
 
-        Event* pDest = reinterpret_cast<Event*>(pResult + 1);
+        Event* pevent = reinterpret_cast<Event*>(pResult + 1);
         BSScrapArray<BSTTuple<float, BSFixedString> >::Range r = arEventAC.GetRange();
-        for (const BSTTuple<float, BSFixedString>* pIt = r.first; pIt != r.last; ++pIt, ++pDest) {
-            new (pDest) Event(pIt->second, pIt->first);
+        for (const BSTTuple<float, BSFixedString>* pIt = r.first; pIt != r.last; ++pIt, ++pevent) {
+            new (pevent) Event(pIt->second, pIt->first);
         }
     }
     return pResult;

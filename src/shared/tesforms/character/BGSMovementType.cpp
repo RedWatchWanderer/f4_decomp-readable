@@ -373,10 +373,10 @@ bool BGSMovementType::Load(TESFile* apFile)
             LoadVMData(apFile);
             break;
         case CHUNK_MNAM: {
-            char buffer[0x104];
-            apFile->GetChunkData(buffer, sizeof(buffer));
+            char ptemp[0x104];
+            apFile->GetChunkData(ptemp, sizeof(ptemp));
             BSFixedString name;
-            MovementTypeData_TypeName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
+            MovementTypeData_TypeName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(ptemp));
             name.BSFixedString_dtor();
             MovementTypeData_TypeName.QLength();
             break;
@@ -878,30 +878,30 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_BSFixedString
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        entry->Key.~BSFixedString();
+                        pentry->pNext = 0;
+                        pentry->Key.~BSFixedString();
                     } else {
-                        entry->pNext = 0;
-                        entry->Key.~BSFixedString();
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        pentry->Key.~BSFixedString();
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -980,18 +980,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BGSMovementType(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -1539,20 +1539,20 @@ inline BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* SlotFor(const BST
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* BSTScatterTableKernel_GetAt_BGSMovementType_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* result = NULL;
+    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    result = entry;
+                if (pentry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType_2
 
@@ -1924,22 +1924,22 @@ template <>
 void BSTScatterTable<uint64_t, uint64_t, WorldCellTertiaryMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
     Entry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(Entry),
+            static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         Entry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->pNext = nullptr;
             ++cur;
         }

@@ -618,30 +618,30 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_BSFixedString
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        entry->Key.~BSFixedString();
+                        pentry->pNext = 0;
+                        pentry->Key.~BSFixedString();
                     } else {
-                        entry->pNext = 0;
-                        entry->Key.~BSFixedString();
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        pentry->Key.~BSFixedString();
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -827,7 +827,7 @@ struct BoneMapCompareFunc
 int BoneMapCompareFunc::operator()(const uint64_t& arObjName, uint64_t apObj)
 {
     BSTDefaultScatterTable_BSFixedString_NiAVObject_ptr* table = &rmBoneNames->table;
-    int result = 1;
+    int eresult = 1;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, arObjName, 0);
     HashEntry* found = Find(table, table->pTable, hash, &arObjName);
@@ -837,8 +837,8 @@ int BoneMapCompareFunc::operator()(const uint64_t& arObjName, uint64_t apObj)
         v = found->value;
     bIsEqual = ok && v == apObj;
     if (!bIsEqual)
-        result = 0;
-    return result;
+        eresult = 0;
+    return eresult;
 }
 }   // namespace ns_BoneMapCompareFunc_operator_call
 

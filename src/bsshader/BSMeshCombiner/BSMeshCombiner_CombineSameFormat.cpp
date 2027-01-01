@@ -994,7 +994,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
     BSMeshCombinerUtility::AutoBuffer ibab(uitotalPrims * 3 * sizeof(short));
     unsigned int plodLevels[3] = { 0 };
     unsigned short usindexOffset = 0;
-    unsigned int uitotalIndices = 0;
+    unsigned int uitotalIndexCount = 0;
     unsigned short* pindexWrite = static_cast<unsigned short*>(ibab.QPtr());
     {
         BSTBTree<const void*, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, false> mesh_offsets;
@@ -1006,20 +1006,20 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
             for (unsigned int j = 0; j < rshapes.QSize(); j++)
             {
                 BSTriShape* pshape = rshapes[j].spShape;
-                BSGraphics::TriShapeDataAccess* paccess = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, pshape->QRendererData(), true);
-                const unsigned char* psourceVerts = static_cast<const unsigned char*>(paccess->pData);
+                BSGraphics::TriShapeDataAccess* pdata = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, pshape->QRendererData(), true);
+                const unsigned char* psourceVerts = static_cast<const unsigned char*>(pdata->pData);
                 const unsigned short* psourceIndices =
-                    paccess->pQuery ? reinterpret_cast<const unsigned short*>(psourceVerts + paccess->uiVBSize)
-                                    : paccess->pIndices;
+                    pdata->pQuery ? reinterpret_cast<const unsigned short*>(psourceVerts + pdata->uiVBSize)
+                                    : pdata->pIndices;
                 unsigned short uicurrentIndexOffset = 0;
                 if (mesh_offsets.SetAtIfNotPresent(pshape, usindexOffset, uicurrentIndexOffset))
                 {
-                    const unsigned int uinumVerts = pshape->VertexCount;
-                    const unsigned int uioldBytes = uinumVerts * uioldVertexSize;
-                    const unsigned int uinewBytes = uinewVertexSize * uinumVerts;
+                    const unsigned int uiverts = pshape->VertexCount;
+                    const unsigned int uisrcdataSize = uiverts * uioldVertexSize;
+                    const unsigned int uinewBytes = uinewVertexSize * uiverts;
                     if (bwiden)
                     {
-                        for (unsigned int k = 0; k < uinumVerts; k++)
+                        for (unsigned int k = 0; k < uiverts; k++)
                         {
                             memcpy_s(pvertexWrite + ((size_t)(k * uinewVertexSize) + uipositionOffset), uioldVertexSize,
                                      psourceVerts + k * uioldVertexSize, uioldVertexSize);
@@ -1027,21 +1027,21 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
                     }
                     else
                     {
-                        memcpy_s(pvertexWrite, uioldBytes, psourceVerts, uioldBytes);
+                        memcpy_s(pvertexWrite, uisrcdataSize, psourceVerts, uisrcdataSize);
                     }
                     pvertexWrite += uinewBytes;
                     uicurrentIndexOffset = usindexOffset;
-                    usindexOffset += uinumVerts;
+                    usindexOffset += uiverts;
                 }
 
                 const unsigned int uinumIndices = rshapes[j].uiPrimCount * 3;
-                uitotalIndices += uinumIndices;
-                const unsigned int uiindexBytes = uinumIndices * 2;
-                memcpy_s(pindexWrite, uiindexBytes, psourceIndices + rshapes[j].uiOffset, uiindexBytes);
+                uitotalIndexCount += uinumIndices;
+                const unsigned int uiindexDataSize = uinumIndices * 2;
+                memcpy_s(pindexWrite, uiindexDataSize, psourceIndices + rshapes[j].uiOffset, uiindexDataSize);
                 for (unsigned int k = 0; k < uinumIndices; k++)
                     pindexWrite[k] += uicurrentIndexOffset;
                 pindexWrite += uinumIndices;
-                BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
+                BSGraphics_gRenderer.ReleaseTriShapeDataAccess(pdata);
                 plodLevels[i] += rshapes[j].uiPrimCount;
             }
         }
@@ -1049,10 +1049,10 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
 
     // unpack positions (and the bitangent's x that rides with them), normals, tangents and colours to floats
     BSMeshCombinerUtility::AutoBuffer positionab(uitotalVerts * sizeof(NiPoint3));
-    BSMeshCombinerUtility::AutoBuffer normalab(uitotalVerts * 3 * sizeof(NiPoint3));
+    BSMeshCombinerUtility::AutoBuffer nbtab(uitotalVerts * 3 * sizeof(NiPoint3));
     NiPoint3* ppositions = static_cast<NiPoint3*>(positionab.QPtr());
     const unsigned char* ppositionData = static_cast<const unsigned char*>(vbab.QPtr()) + uipositionOffset;
-    NiPoint3* pnormals = static_cast<NiPoint3*>(normalab.QPtr());
+    NiPoint3* pnormals = static_cast<NiPoint3*>(nbtab.QPtr());
     DirectX::PackedVector::XMConvertHalfToFloatStream(
         &ppositions->x, sizeof(NiPoint3), reinterpret_cast<const DirectX::PackedVector::HALF*>(ppositionData),
         uinewVertexSize, uitotalVerts);
@@ -1092,13 +1092,13 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
                                                        uitotalVerts, -1.0f, 1.0f, nullptr);
     }
 
-    BSShaderProperty* pshaderProperty = pfirstShape->QShaderProperty();
+    BSShaderProperty* psp = pfirstShape->QShaderProperty();
     BSMeshCombinerUtility::AutoBuffer colorab(uitotalVerts * sizeof(NiColorA));
 
     NiColorA* pcolors = static_cast<NiColorA*>(colorab.QPtr());
     // vertex colours are baked only for a lighting shader whose property has them switched on (flag 4)
     const bool bvertexColors =
-        pshaderProperty->GetFlag(4) && !bGenerateExtra && pshaderProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI;
+        psp->GetFlag(4) && !bGenerateExtra && psp->GetRTTI() == &BSLightingShaderProperty_ms_RTTI;
     if (bvertexColors)
     {
         if (BSGeometry::HasVertexAttribute(ulnewdesc, 5))
@@ -1121,7 +1121,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
     }
 
     // move every distinct shape's vertices into world space with its own transform
-    unsigned int uivertexIndex = 0;
+    unsigned int uivertOffset = 0;
     added.Clear(false);
     for (unsigned int i = 0; i < 3; i++)
     {
@@ -1131,7 +1131,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
             BSTriShape* pshape = rshapes[j].spShape;
             if (added.AddElementUnique(pshape))
             {
-                const unsigned int uinumVerts = pshape->VertexCount;
+                const unsigned int uiverts = pshape->VertexCount;
                 NiTransform trans(rshapes[j].spShape->GetWorldTransform());
                 BSShaderMaterial* pmaterial = rshapes[j].spShape->QShaderProperty()->pMaterial;
                 BSLightingShaderMaterialBase* plightingMaterial = nullptr;
@@ -1140,22 +1140,22 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
                     if (pmaterial->GetType() == 2)
                         plightingMaterial = static_cast<BSLightingShaderMaterialBase*>(pmaterial);
                 }
-                for (unsigned int k = 0; k < uinumVerts; k++)
+                for (unsigned int k = 0; k < uiverts; k++)
                 {
                     NiPoint3 newPos;
-                    NiPoint3_TransformPoint(&ppositions[uivertexIndex + k], trans, newPos);
-                    ppositions[uivertexIndex + k] = newPos;
-                    pnormals[uivertexIndex + k] = trans.m_Rotate * pnormals[uivertexIndex + k];
-                    pnormals[uivertexIndex + k + uitotalVerts] = trans.m_Rotate * pnormals[uivertexIndex + k + uitotalVerts];
-                    pnormals[uivertexIndex + k + uitotalVerts * 2] = trans.m_Rotate * pnormals[uivertexIndex + k + uitotalVerts * 2];
+                    NiPoint3_TransformPoint(&ppositions[uivertOffset + k], trans, newPos);
+                    ppositions[uivertOffset + k] = newPos;
+                    pnormals[uivertOffset + k] = trans.m_Rotate * pnormals[uivertOffset + k];
+                    pnormals[uivertOffset + k + uitotalVerts] = trans.m_Rotate * pnormals[uivertOffset + k + uitotalVerts];
+                    pnormals[uivertOffset + k + uitotalVerts * 2] = trans.m_Rotate * pnormals[uivertOffset + k + uitotalVerts * 2];
                     if (plightingMaterial)
                     {
-                        pcolors[uivertexIndex + k].r *= plightingMaterial->fLookupScale;
-                        pcolors[uivertexIndex + k].g *= plightingMaterial->fLookupScale;
-                        pcolors[uivertexIndex + k].b *= plightingMaterial->fLookupScale;
+                        pcolors[uivertOffset + k].r *= plightingMaterial->fLookupScale;
+                        pcolors[uivertOffset + k].g *= plightingMaterial->fLookupScale;
+                        pcolors[uivertOffset + k].b *= plightingMaterial->fLookupScale;
                     }
                 }
-                uivertexIndex += uinumVerts;
+                uivertOffset += uiverts;
             }
         }
     }
@@ -1241,13 +1241,13 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
                                                                 ulnewdesc, uitotalVerts, pcolors,
                                                                 static_cast<unsigned char*>(newvbab.QPtr()));
             vbab = std::move(newvbab);
-            pshaderProperty->SetFlag(37, true);
+            psp->SetFlag(37, true);
         }
     }
 
     unsigned int uitotalSize = uidataSize;
     BSGraphics::TriShape* ptriShape = BSGraphics_gRenderer.CreateTriShape(
-        uitotalSize, pvertexData, ulnewdesc, static_cast<unsigned short*>(ibab.QPtr()), uitotalIndices);
+        uitotalSize, pvertexData, ulnewdesc, static_cast<unsigned short*>(ibab.QPtr()), uitotalIndexCount);
 
     BSTriShape* pnewShape;
     if (plodLevels[1] == 0 && plodLevels[2] == 0)
@@ -1259,13 +1259,13 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
     pnewShape->SetTranslate(b.GetCenter());
     if (bvertexColors)
     {
-        BSShaderMaterial* pmaterial = pshaderProperty->pMaterial->Create();
-        pmaterial->CopyMembers(pshaderProperty->pMaterial);
+        BSShaderMaterial* pmaterial = psp->pMaterial->Create();
+        pmaterial->CopyMembers(psp->pMaterial);
         static_cast<BSLightingShaderMaterialBase*>(pmaterial)->fLookupScale = 1.0f;
-        pshaderProperty->SetMaterial(pmaterial, false);
+        psp->SetMaterial(pmaterial, false);
         delete pmaterial;
     }
-    BSShaderProperty* pnewProperty = static_cast<BSShaderProperty*>(pshaderProperty->Clone());
+    BSShaderProperty* pnewProperty = static_cast<BSShaderProperty*>(psp->Clone());
     if (pnewProperty)
         pnewProperty->SetupGeometry(pnewShape);
     pnewShape->spProperties[1] = pnewProperty;

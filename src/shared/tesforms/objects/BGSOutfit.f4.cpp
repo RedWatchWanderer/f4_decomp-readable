@@ -410,8 +410,8 @@ bool BGSOutfit::Load(TESFile* apFile)
     Unknown_ContextScope contextScope(0x62);
     LoadForm(apFile);
     SetInitialized(false);
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        switch (eChunk) {
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case CHUNK_OBND:
             LoadObjectBound(apFile);
             break;
@@ -544,8 +544,8 @@ private:
 void BGSOutfit::InitItemImpl() {
     AutoMemContext memoryContext(kFormMemoryContext);
     if (!IsInitialized()) {
-        for (uint32_t index = 0; index < OutfitItemA.size; ++index) {
-            uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(OutfitItemA[index]));
+        for (uint32_t i = 0; i < OutfitItemA.size; ++i) {
+            uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(OutfitItemA[i]));
             TESFile* file = GetFile(-1);
             AddCompileIndex(uitempint, file);
             TESForm* item = GetFormByNumericID(uitempint);
@@ -553,14 +553,14 @@ void BGSOutfit::InitItemImpl() {
                 switch (item->GetFormType()) {
                 case kFormTypeArmor:
                 case kFormTypeLeveledItem:
-                    OutfitItemA[index] = item;
+                    OutfitItemA[i] = item;
                     continue;
                 default:
                     break;
                 }
             }
-            OutfitItemA.Remove(index);
-            --index;
+            OutfitItemA.Remove(i);
+            --i;
         }
         SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
     }

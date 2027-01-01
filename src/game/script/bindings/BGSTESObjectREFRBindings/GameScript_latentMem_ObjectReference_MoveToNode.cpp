@@ -177,31 +177,31 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
                                           RefrOrInventoryObj *apSelf, TESObjectREFR *arg1,
                                           const BSFixedString &arg2,
                                           const BSFixedString &arg3) {
-  bool result = true;
-  TESObjectREFR *reference = apSelf->pRef;
-  if (reference) {
-    Actor *actor = reference->cFormType == ACHR_ID ? static_cast<Actor *>(reference) : 0;
-    bool isPlayer = reference == TESObjectREFR_pPlayerRefr;
-    if (TESObjectREFR_CanBeMoved(reference) && reference->data.pObjectReference->cFormType != EXPL_ID) {
-      if (isPlayer && Methods(actor)->IsDead(actor, false)) {
+  bool bretVal = true;
+  TESObjectREFR *prefToMove = apSelf->pRef;
+  if (prefToMove) {
+    Actor *pactorSelf = prefToMove->cFormType == ACHR_ID ? static_cast<Actor *>(prefToMove) : 0;
+    bool bisPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
+    if (TESObjectREFR_CanBeMoved(prefToMove) && prefToMove->data.pObjectReference->cFormType != EXPL_ID) {
+      if (bisPlayer && Methods(pactorSelf)->IsDead(pactorSelf, false)) {
         BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint(apVM, "Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
       } else if (arg1) {
         NiAVObject *targetRoot = Methods(arg1)->Get3D(arg1);
         if (targetRoot) {
-          NiAVObject *ptemp = BSUtilities_GetObjectByName(targetRoot, arg2, true, true);
-          if (ptemp) {
-            NiAVObject *sourceNode = 0;
-            NiAVObject *sourceRoot = Methods(reference)->Get3D(reference);
+          NiAVObject *pmoveto = BSUtilities_GetObjectByName(targetRoot, arg2, true, true);
+          if (pmoveto) {
+            NiAVObject *pmatchnode = 0;
+            NiAVObject *sourceRoot = Methods(prefToMove)->Get3D(prefToMove);
             if (arg3.QLength()) {
               if (sourceRoot) {
-                sourceNode = BSUtilities_GetObjectByName(sourceRoot, arg3, true, true);
-                if (!sourceNode) {
-                  char message[260];
-                  BSsprintf_char_uint64(message, sizeof(message),
+                pmatchnode = BSUtilities_GetObjectByName(sourceRoot, arg3, true, true);
+                if (!pmatchnode) {
+                  char ptemp[260];
+                  BSsprintf_char_uint64(ptemp, sizeof(ptemp),
                                 "cannot be moved with a matching node because "
                                 "its 3D has no node named '%s'",
                                 arg3.QString());
-                  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, message, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+                  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, ptemp, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
                   // A missing named source node completes the latent call.
                   goto complete;
                 }
@@ -212,12 +212,12 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
                 goto complete;
               }
             }
-            NiTransform correctedWorldTransform = targetRoot->m_kWorld * ptemp->m_kLocal;
-            NiPoint3 position = correctedWorldTransform.m_Translate;
+            NiTransform correctedWorldTransform = targetRoot->m_kWorld * pmoveto->m_kLocal;
+            NiPoint3 coord = correctedWorldTransform.m_Translate;
             NiPoint3 rotate;
             correctedWorldTransform.m_Rotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
-            if (sourceNode) {
-              NiPoint3 matchcoord = sourceNode->m_kWorld.m_Translate;
+            if (pmatchnode) {
+              NiPoint3 matchcoord = pmatchnode->m_kWorld.m_Translate;
               NiTransform selftrans;
               selftrans.m_fScale = 1.0f;
               const PackedTransform &packed =
@@ -250,16 +250,16 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
               offset = _mm_move_ss(offset, reciprocal);
               _mm_store_ps(&inv.m_Translate.x, _mm_shuffle_ps(offset, offset, 0x27));
               NiPoint3_TransformPoint(&matchcoord, inv, matchcoord);
-              position -= matchcoord;
+              coord -= matchcoord;
             }
-            result = QueueMove(apVM, auiStackID, apSelf, reference, arg1, position, rotate);
+            bretVal = QueueMove(apVM, auiStackID, apSelf, prefToMove, arg1, coord, rotate);
             // Queuing bypasses the immediate latent return.
             goto done;
           }
-          char message[260];
-          BSsprintf_char_uint64(message, sizeof(message), "does not have a node named '%s'",
+          char ptemp[260];
+          BSsprintf_char_uint64(ptemp, sizeof(ptemp), "does not have a node named '%s'",
                         arg2.QString());
-          GameScript_LogFormError_TESForm(arg1, message, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+          GameScript_LogFormError_TESForm(arg1, ptemp, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         } else
           GameScript_LogFormError_TESForm(arg1, "does not have any 3d and so cannot be moved to", apVM, auiStackID,
                         BSScript::ErrorLogger::ERR_ERROR);
@@ -274,6 +274,6 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
 complete:
   apVM->ReturnFromLatent(auiStackID, NoneVariable());
 done:
-  return result;
+  return bretVal;
 }
 } // namespace GameScript

@@ -159,17 +159,17 @@ struct BSTArrayHeapAllocator {
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint32_t aiMinNewSize, uint32_t aiElemSize)
 {
-    uint32_t cap = 4;
-    if (aiMinNewSize > cap) {
-        cap = aiMinNewSize;
+    uint32_t inewSize = 4;
+    if (aiMinNewSize > inewSize) {
+        inewSize = aiMinNewSize;
     }
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, cap * aiElemSize, 0, false);
+    void* ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, inewSize * aiElemSize, 0, false);
     self->pBuffer = ptr;
     if (ptr != nullptr) {
-        self->iAllocSize = cap;
+        self->iAllocSize = inewSize;
     }
     return ptr != nullptr;
 }
@@ -441,23 +441,23 @@ bool BSTAlignedScrapArrayAllocatorBase_Allocate(BSTAlignedScrapArrayAllocatorBas
 
   int64_t allocate;
 
-  uint32_t value2;
+  uint32_t inewSize;
 
-  value2 = 4;
+  inewSize = 4;
 
   if (4 < aiMinNewSize) {
 
-    value2 = aiMinNewSize;
+    inewSize = aiMinNewSize;
 
   }
 
-  allocate = ScrapHeap_Allocate((uint64_t)(self->pScrapHeap),(uint64_t)(value2 * aiElemSize),(uint64_t)(aucAlignment));
+  allocate = ScrapHeap_Allocate((uint64_t)(self->pScrapHeap),(uint64_t)(inewSize * aiElemSize),(uint64_t)(aucAlignment));
 
   self->pBuffer = reinterpret_cast<void*>(allocate);
 
   if (allocate != 0) {
 
-    self->iAllocSize = value2;
+    self->iAllocSize = inewSize;
 
   }
 

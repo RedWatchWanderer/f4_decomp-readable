@@ -169,17 +169,17 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const cha
 
 bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
 {
-    char buffer[0x110];
-    char* out = buffer;
+    char normalizedPath[0x110];
+    char* out = normalizedPath;
     const char* p = path;
-    bool ok = true;
+    bool bvalid = true;
     char c = *p;
 
     if (c != 0)
     {
         do
         {
-            if (!ok)
+            if (!bvalid)
                 break;
 
             if (c == '.')
@@ -194,11 +194,11 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
                     char c2 = p[2];
                     if (c2 == '\\' || c2 == '/')
                     {
-                        ok = out > buffer;
-                        if (ok)
+                        bvalid = out > normalizedPath;
+                        if (bvalid)
                         {
                             --out;
-                            while (out > buffer)
+                            while (out > normalizedPath)
                             {
                                 char prev = out[-1];
                                 if (prev == '\\' || prev == '/')
@@ -239,16 +239,16 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
             c = *p;
         } while (c != 0);
 
-        if (!ok)
+        if (!bvalid)
         {
             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, "", 0);
-            return ok;
+            return bvalid;
         }
     }
 
     *out = 0;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, buffer, 0);
-    return ok;
+    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, normalizedPath, 0);
+    return bvalid;
 }
 
 // @f4 0x141b45e10  bssystem/FilePathUtilities.cpp:30
@@ -385,27 +385,27 @@ typedef BSTObjectArena<BSTTuple<const char*, size_t>, BSTObjectArenaScrapAlloc, 
 bool MakePathIntoArray(const char* apFilePath, PathArena& arFilePathA)
 {
     bool added = false;
-    const char* start = apFilePath;
-    const char* next = start;
+    const char* plastStart = apFilePath;
+    const char* next = plastStart;
     do {
-        start = next;
-        const char* slash = strchr(start, '/');
-        next = strchr(start, '\\');
-        if (slash) {
+        plastStart = next;
+        const char* pfirstForwardSlash = strchr(plastStart, '/');
+        next = strchr(plastStart, '\\');
+        if (pfirstForwardSlash) {
             if (!next)
-                next = slash;
+                next = pfirstForwardSlash;
             else
-                next = slash < next ? slash : next;
+                next = pfirstForwardSlash < next ? pfirstForwardSlash : next;
         }
         if (!next)
             break;
-        arFilePathA.Add(start, size_t(next - start));
+        arFilePathA.Add(plastStart, size_t(next - plastStart));
         added = true;
         ++next;
     } while (next);
-    size_t length = strlen(start);
-    if (length) {
-        arFilePathA.Add(start, length);
+    size_t len = strlen(plastStart);
+    if (len) {
+        arFilePathA.Add(plastStart, len);
         return true;
     }
     return added;
@@ -687,9 +687,9 @@ void BSTObjectArena_Clear_char(BSTObjectArena* arena, bool abFreeMemory)
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -859,9 +859,9 @@ void* BSTObjectArena_Reserve_char(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x10;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_char

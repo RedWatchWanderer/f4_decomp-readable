@@ -75,7 +75,7 @@ void AIProcess::UpdateDeferredHideDismemberedLimbs(Actor* apActor, float afDelta
 {
     if (pMiddleHigh)
     {
-        float fMaxWait = (BSTSingletonSDMBase_pinstanceS_VATS->GetMode() == VATS::VATS_PLAYBACK) ? fExplodeLimbRemovalDelayVATS_uValue_str : fExplodeLimbRemovalDelay_uValue_str;
+        float ftimer = (BSTSingletonSDMBase_pinstanceS_VATS->GetMode() == VATS::VATS_PLAYBACK) ? fExplodeLimbRemovalDelayVATS_uValue_str : fExplodeLimbRemovalDelay_uValue_str;
         DeferredHideLimb* pPrevious = 0;
         DeferredHideLimb* pCurrent = pMiddleHigh->pHeadDeferredHideLimb;
         while (pCurrent)
@@ -86,7 +86,7 @@ void AIProcess::UpdateDeferredHideDismemberedLimbs(Actor* apActor, float afDelta
                 (pLimb->spReplacementLimb && pLimb->spReplacementLimb->GetRefCount() <= 1))
                 bRemove = true;
             pLimb->fDismemberTimer += afDeltaTime;
-            if (!bRemove && pLimb->fDismemberTimer > fMaxWait)
+            if (!bRemove && pLimb->fDismemberTimer > ftimer)
             {
                 apActor->HideDismemberedLimb(pLimb->eLimbIndex, pLimb->spDismemberedLimbRoot,
                                              pLimb->spReplacementLimb, pLimb->bExplosion);

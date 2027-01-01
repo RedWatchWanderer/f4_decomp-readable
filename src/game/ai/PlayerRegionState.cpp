@@ -355,9 +355,9 @@ bool BSTArray_CopyTo_TESRegionSound(const Unknown_Array* source, Unknown_Array* 
         arDestArray->BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {
@@ -521,18 +521,18 @@ uint32_t BSTArray_TESRegion_BSTArrayHeapAllocator_Add(RegionArray* pArray, TESRe
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = pArray;
 
-    uint32_t index = pArray->base.AddUninitialized(
+    uint32_t iindex = pArray->base.AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor),
         pArray->allocator.capacity, sizeof(TESRegion*));
 
-    if (index != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         TESRegion** dest = reinterpret_cast<TESRegion**>(
-            reinterpret_cast<char*>(pArray->allocator.data) + index * sizeof(TESRegion*));
+            reinterpret_cast<char*>(pArray->allocator.data) + iindex * sizeof(TESRegion*));
         if (dest != nullptr) {
             *dest = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_Add
 
@@ -568,24 +568,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize
 

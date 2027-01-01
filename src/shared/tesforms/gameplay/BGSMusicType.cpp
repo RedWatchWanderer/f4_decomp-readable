@@ -787,7 +787,7 @@ void BGSMusicType::InitItemImpl() {
     if (!IsInitialized()) {
         uint32_t tmpID = 0;
         uint32_t retained = 0;
-        uint32_t discarded = 0;
+        uint32_t uibadTracks = 0;
         MusicTrackEntry* entry = nullptr;
         MusicTrackEntry* end;
         if (tracks.size)
@@ -805,11 +805,11 @@ void BGSMusicType::InitItemImpl() {
                 tracks[retained].track = track;
                 ++retained;
             } else {
-                ++discarded;
+                ++uibadTracks;
             }
         }
-        if (discarded)
-            tracks.Remove(retained, discarded);
+        if (uibadTracks)
+            tracks.Remove(retained, uibadTracks);
         SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
     }
 }
@@ -1414,24 +1414,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize
 

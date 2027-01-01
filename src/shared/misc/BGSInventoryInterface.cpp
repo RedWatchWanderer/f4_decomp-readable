@@ -315,17 +315,17 @@ int32_t BGSInventoryItem_GetStealValue(InventoryEntry* entry, InventoryItem* ite
 int32_t BGSInventoryInterface_GetStealValue(Inventory* inventory, const InventoryHandle& arHandleID, uint32_t auiStackID,
                      TESObjectREFR* apContainerRef, int aiAmountToTake, bool abDefaultStolen)
 {
-    int32_t result = 0;
+    int32_t uival = 0;
     if (apContainerRef)
     {
         InventoryEntry* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
         if (pitem)
         {
             InventoryItem* powner = apContainerRef->AsItem() ? reinterpret_cast<InventoryItem*>(apContainerRef) : TESObjectREFR_GetOwner(apContainerRef);
-            result = BGSInventoryItem_GetStealValue(pitem, powner, auiStackID, aiAmountToTake, abDefaultStolen);
+            uival = BGSInventoryItem_GetStealValue(pitem, powner, auiStackID, aiAmountToTake, abDefaultStolen);
         }
     }
-    return result;
+    return uival;
 }
 }   // namespace ns_BGSInventoryInterface_GetStealValue
 
@@ -1415,16 +1415,16 @@ int FindFirstGreaterEqualSorted_BGSInventoryInterface(BSTArray_BGSInventoryInter
     int low = 0;
     int high = count - 1;
     while (low <= high && foundIndex == -1) {
-        uint32_t mid = low + ((high - low) >> 1);
+        uint32_t imid = low + ((high - low) >> 1);
         uint32_t searchKey = *arValue;
-        uint32_t entryKey = arArray->pBuffer[mid].uiHandleID;
+        uint32_t entryKey = arArray->pBuffer[imid].uiHandleID;
         int compare = (searchKey < entryKey) ? -1 : (int)(searchKey > entryKey);
         if (compare > 0) {
-            low = mid + 1;
+            low = imid + 1;
         } else if (compare < 0) {
-            high = mid - 1;
+            high = imid - 1;
         } else {
-            foundIndex = mid;
+            foundIndex = imid;
             *arbFoundExact = true;
         }
     }
@@ -1504,10 +1504,10 @@ struct BGSInventoryItem {
 // Finds the first form the checker accepts and records its index; 0 when found.
 uint32_t BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_e2efda42(SearchContext* arFunctor) {
     uint32_t result = 1;
-    for (Stack* node = spStackData; result == 1 && node; node = node->spNextStack) {
+    for (Stack* pstack = spStackData; result == 1 && pstack; pstack = pstack->spNextStack) {
         bool accepted = false;
-        if (!ExtraDataList_GetExtraFlag(node->spExtra, 0x20)) {
-            TESForm* form = node->spExtra;
+        if (!ExtraDataList_GetExtraFlag(pstack->spExtra, 0x20)) {
+            TESForm* form = pstack->spExtra;
             void* filter = FeaturedItem_DO_pForm;
             accepted = (*arFunctor->pbaseKeywords)->checker.HasKeyword(filter, ExtraDataList_GetInstanceData(form));
         }
@@ -1585,11 +1585,11 @@ struct BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray : BSTArrayHea
 uint32_t BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray::BSTArray_Add_FavoriteChangedEvent(BSTEventSinkInventoryInterface_FavoriteChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInventoryInterface_FavoriteChangedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkInventoryInterface_FavoriteChangedEvent**>(data)[index]) BSTEventSinkInventoryInterface_FavoriteChangedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInventoryInterface_FavoriteChangedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkInventoryInterface_FavoriteChangedEvent**>(data)[iindex]) BSTEventSinkInventoryInterface_FavoriteChangedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_FavoriteChangedEvent
 

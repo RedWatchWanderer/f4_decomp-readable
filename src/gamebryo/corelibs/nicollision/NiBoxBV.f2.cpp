@@ -2838,13 +2838,13 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // the edges from the first corner (the third is filled in when needed), their normal, and the first corner seen
     // from the box's centre
     NiPoint3 D;
-    NiPoint3 edges[3];
+    NiPoint3 E[3];
     NiPoint3 normal;
-    edges[0] = kVert1;
-    edges[0] -= kVert0;
-    edges[1] = kVert2;
-    edges[1] -= kVert0;
-    normal = CrossProduct(edges[0], edges[1]);
+    E[0] = kVert1;
+    E[0] -= kVert0;
+    E[1] = kVert2;
+    E[1] -= kVert0;
+    normal = CrossProduct(E[0], E[1]);
     D = kVert0;
     D -= box.GetCenter();
 
@@ -2856,36 +2856,36 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     int axisIndex;
 
     // the triangle's normal
-    float axisNormal[3];
-    axisNormal[0] = A[0].Dot(normal);
-    axisNormal[1] = A[1].Dot(normal);
-    axisNormal[2] = A[2].Dot(normal);
-    float radius = (extA[0] * NiAbs(axisNormal[0])) + (extA[1] * NiAbs(axisNormal[1])) + (extA[2] * NiAbs(axisNormal[2]));
+    float AN[3];
+    AN[0] = A[0].Dot(normal);
+    AN[1] = A[1].Dot(normal);
+    AN[2] = A[2].Dot(normal);
+    float R = (extA[0] * NiAbs(AN[0])) + (extA[1] * NiAbs(AN[1])) + (extA[2] * NiAbs(AN[2]));
     float NdD = normal.Dot(D);
     {
-        float crossing, NdW;
-        if ((NdD) > (radius))
+        float tmp, NdW;
+        if ((NdD) > (R))
         {
             NdW = (normal).Dot(W);
-            if ((NdD) + ((fTime) * NdW) > (radius))
+            if ((NdD) + ((fTime) * NdW) > (R))
                 return false;
-            crossing = ((radius) - (NdD)) / NdW;
-            if (crossing > (fIntrTime))
+            tmp = ((R) - (NdD)) / NdW;
+            if (tmp > (fIntrTime))
             {
-                (fIntrTime) = crossing;
+                (fIntrTime) = tmp;
                 (uiType) = (1);
                 (iSide) = 1;
             }
         }
-        else if ((NdD) < -(radius))
+        else if ((NdD) < -(R))
         {
             NdW = (normal).Dot(W);
-            if ((NdD) + ((fTime) * NdW) < -(radius))
+            if ((NdD) + ((fTime) * NdW) < -(R))
                 return false;
-            crossing = -((radius) + (NdD)) / NdW;
-            if (crossing > (fIntrTime))
+            tmp = -((R) + (NdD)) / NdW;
+            if (tmp > (fIntrTime))
             {
-                (fIntrTime) = crossing;
+                (fIntrTime) = tmp;
                 (uiType) = (1);
                 (iSide) = -1;
             }
@@ -2899,11 +2899,11 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     for (axisIndex = 0; axisIndex < 3; axisIndex++)
     {
         AD[axisIndex] = A[axisIndex].Dot(D);
-        AE[axisIndex][0] = A[axisIndex].Dot(edges[0]);
-        AE[axisIndex][1] = A[axisIndex].Dot(edges[1]);
+        AE[axisIndex][0] = A[axisIndex].Dot(E[0]);
+        AE[axisIndex][1] = A[axisIndex].Dot(E[1]);
         float AidW = A[axisIndex].Dot(W);
         {
-            float crossing;
+            float tmp;
             if ((AD[axisIndex]) > (extA[axisIndex]))
             {
                 float lowest;
@@ -2913,10 +2913,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     {
                         if ((AD[axisIndex]) + ((fTime) * (AidW)) > (extA[axisIndex]))
                             return false;
-                        crossing = ((extA[axisIndex]) - (AD[axisIndex])) / (AidW);
-                        if (crossing > (fIntrTime))
+                        tmp = ((extA[axisIndex]) - (AD[axisIndex])) / (AidW);
+                        if (tmp > (fIntrTime))
                         {
-                            (fIntrTime) = crossing;
+                            (fIntrTime) = tmp;
                             (uiType) = (axisIndex + 2);
                             (uiExtr) = 0;
                             (iSide) = 1;
@@ -2929,10 +2929,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                         {
                             if (lowest + ((fTime) * (AidW)) > (extA[axisIndex]))
                                 return false;
-                            crossing = ((extA[axisIndex]) - lowest) / (AidW);
-                            if (crossing > (fIntrTime))
+                            tmp = ((extA[axisIndex]) - lowest) / (AidW);
+                            if (tmp > (fIntrTime))
                             {
-                                (fIntrTime) = crossing;
+                                (fIntrTime) = tmp;
                                 (uiType) = (axisIndex + 2);
                                 (uiExtr) = 2;
                                 (iSide) = 1;
@@ -2947,10 +2947,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     {
                         if (lowest + ((fTime) * (AidW)) > (extA[axisIndex]))
                             return false;
-                        crossing = ((extA[axisIndex]) - lowest) / (AidW);
-                        if (crossing > (fIntrTime))
+                        tmp = ((extA[axisIndex]) - lowest) / (AidW);
+                        if (tmp > (fIntrTime))
                         {
-                            (fIntrTime) = crossing;
+                            (fIntrTime) = tmp;
                             (uiType) = (axisIndex + 2);
                             (uiExtr) = 2;
                             (iSide) = 1;
@@ -2964,10 +2964,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     {
                         if (lowest + ((fTime) * (AidW)) > (extA[axisIndex]))
                             return false;
-                        crossing = ((extA[axisIndex]) - lowest) / (AidW);
-                        if (crossing > (fIntrTime))
+                        tmp = ((extA[axisIndex]) - lowest) / (AidW);
+                        if (tmp > (fIntrTime))
                         {
-                            (fIntrTime) = crossing;
+                            (fIntrTime) = tmp;
                             (uiType) = (axisIndex + 2);
                             (uiExtr) = 1;
                             (iSide) = 1;
@@ -2984,10 +2984,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     {
                         if ((AD[axisIndex]) + ((fTime) * (AidW)) < -(extA[axisIndex]))
                             return false;
-                        crossing = -((extA[axisIndex]) + (AD[axisIndex])) / (AidW);
-                        if (crossing > (fIntrTime))
+                        tmp = -((extA[axisIndex]) + (AD[axisIndex])) / (AidW);
+                        if (tmp > (fIntrTime))
                         {
-                            (fIntrTime) = crossing;
+                            (fIntrTime) = tmp;
                             (uiType) = (axisIndex + 2);
                             (uiExtr) = 0;
                             (iSide) = -1;
@@ -3000,10 +3000,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                         {
                             if (highest + ((fTime) * (AidW)) < -(extA[axisIndex]))
                                 return false;
-                            crossing = -((extA[axisIndex]) + highest) / (AidW);
-                            if (crossing > (fIntrTime))
+                            tmp = -((extA[axisIndex]) + highest) / (AidW);
+                            if (tmp > (fIntrTime))
                             {
-                                (fIntrTime) = crossing;
+                                (fIntrTime) = tmp;
                                 (uiType) = (axisIndex + 2);
                                 (uiExtr) = 2;
                                 (iSide) = -1;
@@ -3018,10 +3018,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     {
                         if (highest + ((fTime) * (AidW)) < -(extA[axisIndex]))
                             return false;
-                        crossing = -((extA[axisIndex]) + highest) / (AidW);
-                        if (crossing > (fIntrTime))
+                        tmp = -((extA[axisIndex]) + highest) / (AidW);
+                        if (tmp > (fIntrTime))
                         {
-                            (fIntrTime) = crossing;
+                            (fIntrTime) = tmp;
                             (uiType) = (axisIndex + 2);
                             (uiExtr) = 2;
                             (iSide) = -1;
@@ -3035,10 +3035,10 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     {
                         if (highest + ((fTime) * (AidW)) < -(extA[axisIndex]))
                             return false;
-                        crossing = -((extA[axisIndex]) + highest) / (AidW);
-                        if (crossing > (fIntrTime))
+                        tmp = -((extA[axisIndex]) + highest) / (AidW);
+                        if (tmp > (fIntrTime))
                         {
-                            (fIntrTime) = crossing;
+                            (fIntrTime) = tmp;
                             (uiType) = (axisIndex + 2);
                             (uiExtr) = 1;
                             (iSide) = -1;
@@ -3051,22 +3051,22 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's first axis crossed with edge 0
     NiPoint3 cross00;
-    cross00 = CrossProduct(A[0], edges[0]);
+    cross00 = CrossProduct(A[0], E[0]);
     float A0xE0dD = cross00.Dot(D);
     float A0xE0dW = cross00.Dot(W);
-    radius = (extA[1] * NiAbs(AE[2][0])) + (extA[2] * NiAbs(AE[1][0]));
+    R = (extA[1] * NiAbs(AE[2][0])) + (extA[2] * NiAbs(AE[1][0]));
     {
-        float crossing;
-        if ((A0xE0dD) > (radius))
+        float tmp;
+        if ((A0xE0dD) > (R))
         {
-            if ((axisNormal[0]) >= 0.0f)
+            if ((AN[0]) >= 0.0f)
             {
-                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) > (radius))
+                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) > (R))
                     return false;
-                crossing = ((radius) - (A0xE0dD)) / (A0xE0dW);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A0xE0dD)) / (A0xE0dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (5);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3074,15 +3074,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (A0xE0dD) + (axisNormal[0]);
-                if (lowest > (radius))
+                float lowest = (A0xE0dD) + (AN[0]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (A0xE0dW)) > (radius))
+                    if (lowest + ((fTime) * (A0xE0dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (A0xE0dW);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A0xE0dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (5);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3090,16 +3090,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((A0xE0dD) < -(radius))
+        else if ((A0xE0dD) < -(R))
         {
-            if ((axisNormal[0]) <= 0.0f)
+            if ((AN[0]) <= 0.0f)
             {
-                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) < -(radius))
+                if ((A0xE0dD) + ((fTime) * (A0xE0dW)) < -(R))
                     return false;
-                crossing = -((radius) + (A0xE0dD)) / (A0xE0dW);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A0xE0dD)) / (A0xE0dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (5);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3107,15 +3107,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (A0xE0dD) + (axisNormal[0]);
-                if (highest < -(radius))
+                float highest = (A0xE0dD) + (AN[0]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (A0xE0dW)) < -(radius))
+                    if (highest + ((fTime) * (A0xE0dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (A0xE0dW);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A0xE0dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (5);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3127,22 +3127,22 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's first axis crossed with edge 1
     NiPoint3 cross01;
-    cross01 = CrossProduct(A[0], edges[1]);
-    float cross01Offset = cross01.Dot(D);
-    float cross01Velocity = cross01.Dot(W);
-    radius = (extA[1] * NiAbs(AE[2][1])) + (extA[2] * NiAbs(AE[1][1]));
+    cross01 = CrossProduct(A[0], E[1]);
+    float A0xE1dD = cross01.Dot(D);
+    float A0xE1dW = cross01.Dot(W);
+    R = (extA[1] * NiAbs(AE[2][1])) + (extA[2] * NiAbs(AE[1][1]));
     {
-        float crossing;
-        if ((cross01Offset) > (radius))
+        float tmp;
+        if ((A0xE1dD) > (R))
         {
-            if ((-axisNormal[0]) >= 0.0f)
+            if ((-AN[0]) >= 0.0f)
             {
-                if ((cross01Offset) + ((fTime) * (cross01Velocity)) > (radius))
+                if ((A0xE1dD) + ((fTime) * (A0xE1dW)) > (R))
                     return false;
-                crossing = ((radius) - (cross01Offset)) / (cross01Velocity);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A0xE1dD)) / (A0xE1dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (6);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3150,15 +3150,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (cross01Offset) + (-axisNormal[0]);
-                if (lowest > (radius))
+                float lowest = (A0xE1dD) + (-AN[0]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (cross01Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A0xE1dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (cross01Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A0xE1dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (6);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3166,16 +3166,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((cross01Offset) < -(radius))
+        else if ((A0xE1dD) < -(R))
         {
-            if ((-axisNormal[0]) <= 0.0f)
+            if ((-AN[0]) <= 0.0f)
             {
-                if ((cross01Offset) + ((fTime) * (cross01Velocity)) < -(radius))
+                if ((A0xE1dD) + ((fTime) * (A0xE1dW)) < -(R))
                     return false;
-                crossing = -((radius) + (cross01Offset)) / (cross01Velocity);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A0xE1dD)) / (A0xE1dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (6);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3183,15 +3183,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (cross01Offset) + (-axisNormal[0]);
-                if (highest < -(radius))
+                float highest = (A0xE1dD) + (-AN[0]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (cross01Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A0xE1dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (cross01Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A0xE1dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (6);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3204,21 +3204,21 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     // the box's first axis crossed with the third edge (edge 1 minus edge 0)
     AE[1][2] = AE[1][1] - AE[1][0];
     AE[2][2] = AE[2][1] - AE[2][0];
-    float cross02Offset = cross01Offset - A0xE0dD;
-    float cross02Velocity = cross01Velocity - A0xE0dW;
-    radius = (extA[1] * NiAbs(AE[2][2])) + (extA[2] * NiAbs(AE[1][2]));
+    float A0xE2dD = A0xE1dD - A0xE0dD;
+    float A0xE2dW = A0xE1dW - A0xE0dW;
+    R = (extA[1] * NiAbs(AE[2][2])) + (extA[2] * NiAbs(AE[1][2]));
     {
-        float crossing;
-        if ((cross02Offset) > (radius))
+        float tmp;
+        if ((A0xE2dD) > (R))
         {
-            if ((-axisNormal[0]) >= 0.0f)
+            if ((-AN[0]) >= 0.0f)
             {
-                if ((cross02Offset) + ((fTime) * (cross02Velocity)) > (radius))
+                if ((A0xE2dD) + ((fTime) * (A0xE2dW)) > (R))
                     return false;
-                crossing = ((radius) - (cross02Offset)) / (cross02Velocity);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A0xE2dD)) / (A0xE2dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (7);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3226,15 +3226,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (cross02Offset) + (-axisNormal[0]);
-                if (lowest > (radius))
+                float lowest = (A0xE2dD) + (-AN[0]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (cross02Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A0xE2dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (cross02Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A0xE2dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (7);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3242,16 +3242,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((cross02Offset) < -(radius))
+        else if ((A0xE2dD) < -(R))
         {
-            if ((-axisNormal[0]) <= 0.0f)
+            if ((-AN[0]) <= 0.0f)
             {
-                if ((cross02Offset) + ((fTime) * (cross02Velocity)) < -(radius))
+                if ((A0xE2dD) + ((fTime) * (A0xE2dW)) < -(R))
                     return false;
-                crossing = -((radius) + (cross02Offset)) / (cross02Velocity);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A0xE2dD)) / (A0xE2dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (7);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3259,15 +3259,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (cross02Offset) + (-axisNormal[0]);
-                if (highest < -(radius))
+                float highest = (A0xE2dD) + (-AN[0]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (cross02Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A0xE2dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (cross02Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A0xE2dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (7);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3279,22 +3279,22 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's second axis crossed with edge 0
     NiPoint3 cross10;
-    cross10 = CrossProduct(A[1], edges[0]);
+    cross10 = CrossProduct(A[1], E[0]);
     float A1xE0dD = cross10.Dot(D);
     float A1xE0dW = cross10.Dot(W);
-    radius = (extA[0] * NiAbs(AE[2][0])) + (extA[2] * NiAbs(AE[0][0]));
+    R = (extA[0] * NiAbs(AE[2][0])) + (extA[2] * NiAbs(AE[0][0]));
     {
-        float crossing;
-        if ((A1xE0dD) > (radius))
+        float tmp;
+        if ((A1xE0dD) > (R))
         {
-            if ((axisNormal[1]) >= 0.0f)
+            if ((AN[1]) >= 0.0f)
             {
-                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) > (radius))
+                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) > (R))
                     return false;
-                crossing = ((radius) - (A1xE0dD)) / (A1xE0dW);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A1xE0dD)) / (A1xE0dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (8);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3302,15 +3302,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (A1xE0dD) + (axisNormal[1]);
-                if (lowest > (radius))
+                float lowest = (A1xE0dD) + (AN[1]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (A1xE0dW)) > (radius))
+                    if (lowest + ((fTime) * (A1xE0dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (A1xE0dW);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A1xE0dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (8);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3318,16 +3318,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((A1xE0dD) < -(radius))
+        else if ((A1xE0dD) < -(R))
         {
-            if ((axisNormal[1]) <= 0.0f)
+            if ((AN[1]) <= 0.0f)
             {
-                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) < -(radius))
+                if ((A1xE0dD) + ((fTime) * (A1xE0dW)) < -(R))
                     return false;
-                crossing = -((radius) + (A1xE0dD)) / (A1xE0dW);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A1xE0dD)) / (A1xE0dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (8);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3335,15 +3335,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (A1xE0dD) + (axisNormal[1]);
-                if (highest < -(radius))
+                float highest = (A1xE0dD) + (AN[1]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (A1xE0dW)) < -(radius))
+                    if (highest + ((fTime) * (A1xE0dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (A1xE0dW);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A1xE0dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (8);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3355,22 +3355,22 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's second axis crossed with edge 1
     NiPoint3 cross11;
-    cross11 = CrossProduct(A[1], edges[1]);
-    float cross11Offset = cross11.Dot(D);
-    float cross11Velocity = cross11.Dot(W);
-    radius = (extA[0] * NiAbs(AE[2][1])) + (extA[2] * NiAbs(AE[0][1]));
+    cross11 = CrossProduct(A[1], E[1]);
+    float A1xE1dD = cross11.Dot(D);
+    float A1xE1dW = cross11.Dot(W);
+    R = (extA[0] * NiAbs(AE[2][1])) + (extA[2] * NiAbs(AE[0][1]));
     {
-        float crossing;
-        if ((cross11Offset) > (radius))
+        float tmp;
+        if ((A1xE1dD) > (R))
         {
-            if ((-axisNormal[1]) >= 0.0f)
+            if ((-AN[1]) >= 0.0f)
             {
-                if ((cross11Offset) + ((fTime) * (cross11Velocity)) > (radius))
+                if ((A1xE1dD) + ((fTime) * (A1xE1dW)) > (R))
                     return false;
-                crossing = ((radius) - (cross11Offset)) / (cross11Velocity);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A1xE1dD)) / (A1xE1dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (9);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3378,15 +3378,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (cross11Offset) + (-axisNormal[1]);
-                if (lowest > (radius))
+                float lowest = (A1xE1dD) + (-AN[1]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (cross11Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A1xE1dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (cross11Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A1xE1dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (9);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3394,16 +3394,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((cross11Offset) < -(radius))
+        else if ((A1xE1dD) < -(R))
         {
-            if ((-axisNormal[1]) <= 0.0f)
+            if ((-AN[1]) <= 0.0f)
             {
-                if ((cross11Offset) + ((fTime) * (cross11Velocity)) < -(radius))
+                if ((A1xE1dD) + ((fTime) * (A1xE1dW)) < -(R))
                     return false;
-                crossing = -((radius) + (cross11Offset)) / (cross11Velocity);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A1xE1dD)) / (A1xE1dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (9);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3411,15 +3411,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (cross11Offset) + (-axisNormal[1]);
-                if (highest < -(radius))
+                float highest = (A1xE1dD) + (-AN[1]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (cross11Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A1xE1dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (cross11Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A1xE1dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (9);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3431,21 +3431,21 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's second axis crossed with the third edge (edge 1 minus edge 0)
     AE[0][2] = AE[0][1] - AE[0][0];
-    float cross12Offset = cross11Offset - A1xE0dD;
-    float cross12Velocity = cross11Velocity - A1xE0dW;
-    radius = (extA[0] * NiAbs(AE[2][2])) + (extA[2] * NiAbs(AE[0][2]));
+    float A1xE2dD = A1xE1dD - A1xE0dD;
+    float A1xE2dW = A1xE1dW - A1xE0dW;
+    R = (extA[0] * NiAbs(AE[2][2])) + (extA[2] * NiAbs(AE[0][2]));
     {
-        float crossing;
-        if ((cross12Offset) > (radius))
+        float tmp;
+        if ((A1xE2dD) > (R))
         {
-            if ((-axisNormal[1]) >= 0.0f)
+            if ((-AN[1]) >= 0.0f)
             {
-                if ((cross12Offset) + ((fTime) * (cross12Velocity)) > (radius))
+                if ((A1xE2dD) + ((fTime) * (A1xE2dW)) > (R))
                     return false;
-                crossing = ((radius) - (cross12Offset)) / (cross12Velocity);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A1xE2dD)) / (A1xE2dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (10);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3453,15 +3453,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (cross12Offset) + (-axisNormal[1]);
-                if (lowest > (radius))
+                float lowest = (A1xE2dD) + (-AN[1]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (cross12Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A1xE2dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (cross12Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A1xE2dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (10);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3469,16 +3469,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((cross12Offset) < -(radius))
+        else if ((A1xE2dD) < -(R))
         {
-            if ((-axisNormal[1]) <= 0.0f)
+            if ((-AN[1]) <= 0.0f)
             {
-                if ((cross12Offset) + ((fTime) * (cross12Velocity)) < -(radius))
+                if ((A1xE2dD) + ((fTime) * (A1xE2dW)) < -(R))
                     return false;
-                crossing = -((radius) + (cross12Offset)) / (cross12Velocity);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A1xE2dD)) / (A1xE2dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (10);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3486,15 +3486,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (cross12Offset) + (-axisNormal[1]);
-                if (highest < -(radius))
+                float highest = (A1xE2dD) + (-AN[1]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (cross12Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A1xE2dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (cross12Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A1xE2dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (10);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3506,22 +3506,22 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's third axis crossed with edge 0
     NiPoint3 cross20;
-    cross20 = CrossProduct(A[2], edges[0]);
+    cross20 = CrossProduct(A[2], E[0]);
     float A2xE0dD = cross20.Dot(D);
-    float cross20Velocity = cross20.Dot(W);
-    radius = (extA[0] * NiAbs(AE[1][0])) + (extA[1] * NiAbs(AE[0][0]));
+    float A2xE0dW = cross20.Dot(W);
+    R = (extA[0] * NiAbs(AE[1][0])) + (extA[1] * NiAbs(AE[0][0]));
     {
-        float crossing;
-        if ((A2xE0dD) > (radius))
+        float tmp;
+        if ((A2xE0dD) > (R))
         {
-            if ((axisNormal[2]) >= 0.0f)
+            if ((AN[2]) >= 0.0f)
             {
-                if ((A2xE0dD) + ((fTime) * (cross20Velocity)) > (radius))
+                if ((A2xE0dD) + ((fTime) * (A2xE0dW)) > (R))
                     return false;
-                crossing = ((radius) - (A2xE0dD)) / (cross20Velocity);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A2xE0dD)) / (A2xE0dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (11);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3529,15 +3529,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (A2xE0dD) + (axisNormal[2]);
-                if (lowest > (radius))
+                float lowest = (A2xE0dD) + (AN[2]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (cross20Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A2xE0dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (cross20Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A2xE0dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (11);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3545,16 +3545,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((A2xE0dD) < -(radius))
+        else if ((A2xE0dD) < -(R))
         {
-            if ((axisNormal[2]) <= 0.0f)
+            if ((AN[2]) <= 0.0f)
             {
-                if ((A2xE0dD) + ((fTime) * (cross20Velocity)) < -(radius))
+                if ((A2xE0dD) + ((fTime) * (A2xE0dW)) < -(R))
                     return false;
-                crossing = -((radius) + (A2xE0dD)) / (cross20Velocity);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A2xE0dD)) / (A2xE0dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (11);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3562,15 +3562,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (A2xE0dD) + (axisNormal[2]);
-                if (highest < -(radius))
+                float highest = (A2xE0dD) + (AN[2]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (cross20Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A2xE0dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (cross20Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A2xE0dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (11);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3582,22 +3582,22 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
     // the box's third axis crossed with edge 1
     NiPoint3 cross21;
-    cross21 = CrossProduct(A[2], edges[1]);
-    float cross21Offset = cross21.Dot(D);
-    float cross21Velocity = cross21.Dot(W);
-    radius = (extA[0] * NiAbs(AE[1][1])) + (extA[1] * NiAbs(AE[0][1]));
+    cross21 = CrossProduct(A[2], E[1]);
+    float A2xE1dD = cross21.Dot(D);
+    float A2xE1dW = cross21.Dot(W);
+    R = (extA[0] * NiAbs(AE[1][1])) + (extA[1] * NiAbs(AE[0][1]));
     {
-        float crossing;
-        if ((cross21Offset) > (radius))
+        float tmp;
+        if ((A2xE1dD) > (R))
         {
-            if ((-axisNormal[2]) >= 0.0f)
+            if ((-AN[2]) >= 0.0f)
             {
-                if ((cross21Offset) + ((fTime) * (cross21Velocity)) > (radius))
+                if ((A2xE1dD) + ((fTime) * (A2xE1dW)) > (R))
                     return false;
-                crossing = ((radius) - (cross21Offset)) / (cross21Velocity);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A2xE1dD)) / (A2xE1dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (12);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3605,15 +3605,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (cross21Offset) + (-axisNormal[2]);
-                if (lowest > (radius))
+                float lowest = (A2xE1dD) + (-AN[2]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (cross21Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A2xE1dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (cross21Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A2xE1dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (12);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3621,16 +3621,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((cross21Offset) < -(radius))
+        else if ((A2xE1dD) < -(R))
         {
-            if ((-axisNormal[2]) <= 0.0f)
+            if ((-AN[2]) <= 0.0f)
             {
-                if ((cross21Offset) + ((fTime) * (cross21Velocity)) < -(radius))
+                if ((A2xE1dD) + ((fTime) * (A2xE1dW)) < -(R))
                     return false;
-                crossing = -((radius) + (cross21Offset)) / (cross21Velocity);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A2xE1dD)) / (A2xE1dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (12);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3638,15 +3638,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (cross21Offset) + (-axisNormal[2]);
-                if (highest < -(radius))
+                float highest = (A2xE1dD) + (-AN[2]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (cross21Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A2xE1dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (cross21Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A2xE1dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (12);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3657,21 +3657,21 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // the box's third axis crossed with the third edge (edge 1 minus edge 0)
-    float cross22Offset = cross21Offset - A2xE0dD;
-    float cross22Velocity = cross21Velocity - cross20Velocity;
-    radius = (extA[0] * NiAbs(AE[1][2])) + (extA[1] * NiAbs(AE[0][2]));
+    float A2xE2dD = A2xE1dD - A2xE0dD;
+    float A2xE2dW = A2xE1dW - A2xE0dW;
+    R = (extA[0] * NiAbs(AE[1][2])) + (extA[1] * NiAbs(AE[0][2]));
     {
-        float crossing;
-        if ((cross22Offset) > (radius))
+        float tmp;
+        if ((A2xE2dD) > (R))
         {
-            if ((-axisNormal[2]) >= 0.0f)
+            if ((-AN[2]) >= 0.0f)
             {
-                if ((cross22Offset) + ((fTime) * (cross22Velocity)) > (radius))
+                if ((A2xE2dD) + ((fTime) * (A2xE2dW)) > (R))
                     return false;
-                crossing = ((radius) - (cross22Offset)) / (cross22Velocity);
-                if (crossing > (fIntrTime))
+                tmp = ((R) - (A2xE2dD)) / (A2xE2dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (13);
                     (uiExtr) = 0;
                     (iSide) = 1;
@@ -3679,15 +3679,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float lowest = (cross22Offset) + (-axisNormal[2]);
-                if (lowest > (radius))
+                float lowest = (A2xE2dD) + (-AN[2]);
+                if (lowest > (R))
                 {
-                    if (lowest + ((fTime) * (cross22Velocity)) > (radius))
+                    if (lowest + ((fTime) * (A2xE2dW)) > (R))
                         return false;
-                    crossing = ((radius) - lowest) / (cross22Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = ((R) - lowest) / (A2xE2dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (13);
                         (uiExtr) = 1;
                         (iSide) = 1;
@@ -3695,16 +3695,16 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                 }
             }
         }
-        else if ((cross22Offset) < -(radius))
+        else if ((A2xE2dD) < -(R))
         {
-            if ((-axisNormal[2]) <= 0.0f)
+            if ((-AN[2]) <= 0.0f)
             {
-                if ((cross22Offset) + ((fTime) * (cross22Velocity)) < -(radius))
+                if ((A2xE2dD) + ((fTime) * (A2xE2dW)) < -(R))
                     return false;
-                crossing = -((radius) + (cross22Offset)) / (cross22Velocity);
-                if (crossing > (fIntrTime))
+                tmp = -((R) + (A2xE2dD)) / (A2xE2dW);
+                if (tmp > (fIntrTime))
                 {
-                    (fIntrTime) = crossing;
+                    (fIntrTime) = tmp;
                     (uiType) = (13);
                     (uiExtr) = 0;
                     (iSide) = -1;
@@ -3712,15 +3712,15 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             }
             else
             {
-                float highest = (cross22Offset) + (-axisNormal[2]);
-                if (highest < -(radius))
+                float highest = (A2xE2dD) + (-AN[2]);
+                if (highest < -(R))
                 {
-                    if (highest + ((fTime) * (cross22Velocity)) < -(radius))
+                    if (highest + ((fTime) * (A2xE2dW)) < -(R))
                         return false;
-                    crossing = -((radius) + highest) / (cross22Velocity);
-                    if (crossing > (fIntrTime))
+                    tmp = -((R) + highest) / (A2xE2dW);
+                    if (tmp > (fIntrTime))
                     {
-                        (fIntrTime) = crossing;
+                        (fIntrTime) = tmp;
                         (uiType) = (13);
                         (uiExtr) = 1;
                         (iSide) = -1;
@@ -3755,25 +3755,25 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         case 1:  // the triangle's normal: a corner of the box
         {
             {
-                if ((axisNormal[0]) > 0.0f)
+                if ((AN[0]) > 0.0f)
                     (coefficient[0]) = (iSide) * (extA[0]);
-                else if ((axisNormal[0]) < 0.0f)
+                else if ((AN[0]) < 0.0f)
                     (coefficient[0]) = -(iSide) * (extA[0]);
                 else
                     (coefficient[0]) = 0.0f;
             }
             {
-                if ((axisNormal[1]) > 0.0f)
+                if ((AN[1]) > 0.0f)
                     (coefficient[1]) = (iSide) * (extA[1]);
-                else if ((axisNormal[1]) < 0.0f)
+                else if ((AN[1]) < 0.0f)
                     (coefficient[1]) = -(iSide) * (extA[1]);
                 else
                     (coefficient[1]) = 0.0f;
             }
             {
-                if ((axisNormal[2]) > 0.0f)
+                if ((AN[2]) > 0.0f)
                     (coefficient[2]) = (iSide) * (extA[2]);
-                else if ((axisNormal[2]) < 0.0f)
+                else if ((AN[2]) < 0.0f)
                     (coefficient[2]) = -(iSide) * (extA[2]);
                 else
                     (coefficient[2]) = 0.0f;
@@ -3811,14 +3811,14 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
             {
                 kIntrPt = kV1;
                 kIntrPt *= fIntrTime;
-                kIntrPt += edges[0];
+                kIntrPt += E[0];
                 kIntrPt += kVert0;
             }
             else
             {
                 kIntrPt = kV1;
                 kIntrPt *= fIntrTime;
-                kIntrPt += edges[1];
+                kIntrPt += E[1];
                 kIntrPt += kVert0;
             }
             break;
@@ -3842,7 +3842,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[2]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[0] = CrossProduct(D, edges[0]);
+            offsetCross[0] = CrossProduct(D, E[0]);
             offsetCrossDot[0] = cross00.Dot(offsetCross[0]);
             crossDot[0][0] = cross00.Dot(cross00);
             crossDot[1][0] = cross00.Dot(cross10);
@@ -3890,7 +3890,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[2]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[1] = CrossProduct(D, edges[1]);
+            offsetCross[1] = CrossProduct(D, E[1]);
             offsetCrossDot[1] = cross01.Dot(offsetCross[1]);
             crossDot[0][1] = cross01.Dot(cross01);
             crossDot[1][1] = cross01.Dot(cross11);
@@ -3921,11 +3921,11 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         }
         case 7:  // the box's first axis crossed with edge 2: an edge of each
         {
-            edges[2] = edges[1];
-            edges[2] -= edges[0];
-            cross02 = CrossProduct(A[0], edges[2]);
-            cross12 = CrossProduct(A[1], edges[2]);
-            cross22 = CrossProduct(A[2], edges[2]);
+            E[2] = E[1];
+            E[2] -= E[0];
+            cross02 = CrossProduct(A[0], E[2]);
+            cross12 = CrossProduct(A[1], E[2]);
+            cross22 = CrossProduct(A[2], E[2]);
 
             {
                 if ((AE[2][2]) > 0.0f)
@@ -3944,7 +3944,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[2]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[2] = CrossProduct(D, edges[2]);
+            offsetCross[2] = CrossProduct(D, E[2]);
             offsetCrossDot[2] = cross02.Dot(offsetCross[2]);
             crossDot[0][2] = cross02.Dot(cross02);
             crossDot[1][2] = cross02.Dot(cross12);
@@ -3992,7 +3992,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[2]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[0] = CrossProduct(D, edges[0]);
+            offsetCross[0] = CrossProduct(D, E[0]);
             offsetCrossDot[0] = cross10.Dot(offsetCross[0]);
             crossDot[0][0] = cross10.Dot(cross00);
             crossDot[1][0] = cross10.Dot(cross10);
@@ -4040,7 +4040,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[2]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[1] = CrossProduct(D, edges[1]);
+            offsetCross[1] = CrossProduct(D, E[1]);
             offsetCrossDot[1] = cross11.Dot(offsetCross[1]);
             crossDot[0][1] = cross11.Dot(cross01);
             crossDot[1][1] = cross11.Dot(cross11);
@@ -4071,11 +4071,11 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         }
         case 10:  // the box's second axis crossed with edge 2: an edge of each
         {
-            edges[2] = edges[1];
-            edges[2] -= edges[0];
-            cross02 = CrossProduct(A[0], edges[2]);
-            cross12 = CrossProduct(A[1], edges[2]);
-            cross22 = CrossProduct(A[2], edges[2]);
+            E[2] = E[1];
+            E[2] -= E[0];
+            cross02 = CrossProduct(A[0], E[2]);
+            cross12 = CrossProduct(A[1], E[2]);
+            cross22 = CrossProduct(A[2], E[2]);
 
             {
                 if ((AE[2][2]) > 0.0f)
@@ -4094,7 +4094,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[2]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[2] = CrossProduct(D, edges[2]);
+            offsetCross[2] = CrossProduct(D, E[2]);
             offsetCrossDot[2] = cross12.Dot(offsetCross[2]);
             crossDot[0][2] = cross12.Dot(cross02);
             crossDot[1][2] = cross12.Dot(cross12);
@@ -4142,7 +4142,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[1]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[0] = CrossProduct(D, edges[0]);
+            offsetCross[0] = CrossProduct(D, E[0]);
             offsetCrossDot[0] = cross20.Dot(offsetCross[0]);
             crossDot[0][0] = cross20.Dot(cross00);
             crossDot[1][0] = cross20.Dot(cross10);
@@ -4190,7 +4190,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[1]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[1] = CrossProduct(D, edges[1]);
+            offsetCross[1] = CrossProduct(D, E[1]);
             offsetCrossDot[1] = cross21.Dot(offsetCross[1]);
             crossDot[0][1] = cross21.Dot(cross01);
             crossDot[1][1] = cross21.Dot(cross11);
@@ -4221,11 +4221,11 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
         }
         case 13:  // the box's third axis crossed with edge 2: an edge of each
         {
-            edges[2] = edges[1];
-            edges[2] -= edges[0];
-            cross02 = CrossProduct(A[0], edges[2]);
-            cross12 = CrossProduct(A[1], edges[2]);
-            cross22 = CrossProduct(A[2], edges[2]);
+            E[2] = E[1];
+            E[2] -= E[0];
+            cross02 = CrossProduct(A[0], E[2]);
+            cross12 = CrossProduct(A[1], E[2]);
+            cross22 = CrossProduct(A[2], E[2]);
 
             {
                 if ((AE[1][2]) > 0.0f)
@@ -4244,7 +4244,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
                     (coefficient[1]) = 0.0f;
             }
             D += (W * fIntrTime);
-            offsetCross[2] = CrossProduct(D, edges[2]);
+            offsetCross[2] = CrossProduct(D, E[2]);
             offsetCrossDot[2] = cross22.Dot(offsetCross[2]);
             crossDot[0][2] = cross22.Dot(cross02);
             crossDot[1][2] = cross22.Dot(cross12);

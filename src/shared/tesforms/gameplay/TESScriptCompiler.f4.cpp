@@ -161,53 +161,53 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
     } else {
         text = 0;
     }
-    int count = 0;
+    int iVarCount = 0;
     while (text && *text) {
         if (*text == '%') {
             if (text[1] == '%')
                 text++;
             else
-                count++;
+                iVarCount++;
         }
         text++;
     }
-    if (count >= 10) {
+    if (iVarCount >= 10) {
         ScriptCompiler_ScriptError(apCompileData, "Max variables of %d exceeded.", 10);
         return false;
     }
-    *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(count);
+    *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(iVarCount);
     apScriptLine->uiOutputSize += 2;
-    for (int i = 0; i < count; i++) {
-        SCRIPT_WORD word;
-        size = ScriptCompiler_GetNextWord(apCompileData, &word, apScriptLine->pLine, apScriptLine->uiOffset, true, false);
+    for (int i = 0; i < iVarCount; i++) {
+        SCRIPT_WORD currentWord;
+        size = ScriptCompiler_GetNextWord(apCompileData, &currentWord, apScriptLine->pLine, apScriptLine->uiOffset, true, false);
         if (!size) {
-            ScriptCompiler_ScriptError(apCompileData, "Too few variables in MessageBox parameters; expected %d, found %d.", count, i);
+            ScriptCompiler_ScriptError(apCompileData, "Too few variables in MessageBox parameters; expected %d, found %d.", iVarCount, i);
             return false;
         }
-        if (!word.cVariableType) {
-            ScriptCompiler_ScriptError(apCompileData, "Unknown variable '%s' in MessageBox parameters.", DiagnosticName(word.pText).text);
+        if (!currentWord.cVariableType) {
+            ScriptCompiler_ScriptError(apCompileData, "Unknown variable '%s' in MessageBox parameters.", DiagnosticName(currentWord.pText).text);
             return false;
         }
-        if (word.uiRefObjectIndex > 0) {
-            if (word.cVariableType == 'G') {
-                apScriptLine->pOutput[apScriptLine->uiOutputSize] = word.cVariableType;
+        if (currentWord.uiRefObjectIndex > 0) {
+            if (currentWord.cVariableType == 'G') {
+                apScriptLine->pOutput[apScriptLine->uiOutputSize] = currentWord.cVariableType;
                 apScriptLine->uiOutputSize++;
             } else {
                 apScriptLine->pOutput[apScriptLine->uiOutputSize] = 'r';
                 apScriptLine->uiOutputSize++;
             }
-            *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(word.uiRefObjectIndex);
+            *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(currentWord.uiRefObjectIndex);
             apScriptLine->uiOutputSize += 2;
         }
-        if (word.cVariableType != 'G') {
-            if (word.uiVariableID > 0) {
-                apScriptLine->pOutput[apScriptLine->uiOutputSize] = word.cVariableType;
+        if (currentWord.cVariableType != 'G') {
+            if (currentWord.uiVariableID > 0) {
+                apScriptLine->pOutput[apScriptLine->uiOutputSize] = currentWord.cVariableType;
                 apScriptLine->uiOutputSize++;
-                *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(word.uiVariableID);
+                *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(currentWord.uiVariableID);
                 apScriptLine->uiOutputSize += 2;
             } else {
                 ScriptCompiler_ScriptError(apCompileData, "Unknown compiler error in MessageBoxCompile.  Failed to parse variable '%s'.",
-                              DiagnosticName(word.pText).text);
+                              DiagnosticName(currentWord.pText).text);
                 return false;
             }
         }
@@ -233,7 +233,7 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
                 apScriptLine->uiOutputSize += size;
             }
         } else {
-            int duration = 0;
+            int iSeconds = 0;
             SCRIPT_WORD word;
             size = ScriptCompiler_GetNextWord(apCompileData, &word, apScriptLine->pLine, apScriptLine->uiOffset, false, false);
             if (size > 0) {
@@ -241,9 +241,9 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
                     ScriptCompiler_ScriptError(apCompileData, "Message time must be an integer.\r\nCompiled script not saved!");
                     return false;
                 }
-                duration = atol(word.pText);
+                iSeconds = atol(word.pText);
             }
-            *reinterpret_cast<int *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = duration;
+            *reinterpret_cast<int *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = iSeconds;
             apScriptLine->uiOutputSize += 4;
         }
     }
@@ -408,10 +408,10 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
   switch (apScriptLine->sExpression) {
   case 0x10:
     if (GetNextWord(apCompileData, &scriptWord, apScriptLine->pLine, apScriptLine->uiOffset, false, false)) {
-      int i;
+      int n;
       bool bFound = false;
-      for (i = 0; i < 36; ++i) {
-        if (!_stricmp(scriptBlocks[i].pFunctionName, scriptWord.pText) || !_stricmp(scriptBlocks[i].pShortName, scriptWord.pText)) {
+      for (n = 0; n < 36; ++n) {
+        if (!_stricmp(scriptBlocks[n].pFunctionName, scriptWord.pText) || !_stricmp(scriptBlocks[n].pShortName, scriptWord.pText)) {
           bFound = true;
           break;
         }
@@ -420,7 +420,7 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
         ScriptError(apCompileData, "Syntax Error.  Invalid block type in 'begin' command.");
         return false;
       }
-      *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = scriptBlocks[i].usOutput;
+      *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = scriptBlocks[n].usOutput;
       apScriptLine->uiOutputSize += 2;
       if (CountBlockLines(apCompileData, apScriptLine) == -1) {
         ScriptError(apCompileData, "Mismatched begin/end block.");
@@ -429,7 +429,7 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
       *reinterpret_cast<unsigned int *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = 0x55555555;
       ibeginEndJumpOffset = apScriptLine->uiOutputSize + apCompileData->uiOutputOffset;
       apScriptLine->uiOutputSize += 4;
-      SCRIPT_FUNCTION *pFunctionDef = &scriptBlocks[i];
+      SCRIPT_FUNCTION *pFunctionDef = &scriptBlocks[n];
       if (pFunctionDef) {
         if (pFunctionDef->bReferenceFunction && apCompileData->bIsQuestScript) {
           ScriptError(apCompileData, "Invalid block type for quest script.");
@@ -437,13 +437,13 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
         }
         SCRIPT_PARAMETER *pParameterDef = pFunctionDef->pParameters;
         if (pParameterDef) {
-          SCRIPT_COMPILE_FUNCTION pCompileFunction = pFunctionDef->pCompileFunction;
+          SCRIPT_COMPILE_FUNCTION pCompile = pFunctionDef->pCompileFunction;
           unsigned short usParamCount = pFunctionDef->sParamCount;
           SCRIPT_LINE tempLine;
           strcpy_s(tempLine.pLine, 512, apScriptLine->pLine + apScriptLine->uiOffset);
           tempLine.uiLineNumber = apScriptLine->uiLineNumber;
           tempLine.uiOutputSize = 0;
-          if (!pCompileFunction(usParamCount, pParameterDef, &tempLine, apCompileData))
+          if (!pCompile(usParamCount, pParameterDef, &tempLine, apCompileData))
             return false;
           memcpy(&apScriptLine->pOutput[apScriptLine->uiOutputSize], tempLine.pOutput, tempLine.uiOutputSize);
           apScriptLine->uiOutputSize += tempLine.uiOutputSize;
@@ -478,22 +478,22 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
         ScriptError(apCompileData, "Invalid variable name '%s'.\r\nCompiled script not saved!", CleanLine(pName, expLine));
         return false;
       }
-      ScriptVariable *pVariable = new ScriptVariable;
-      pVariable->bIsInteger = apScriptLine->sExpression != 0x14 && apScriptLine->sExpression != 0x1f;
-      pVariable->Name.Set(scriptWord.pText, 0);
-      if (!apScript->FindVariable(pVariable->Name.c_str(), &pVariable->uiID)) {
+      ScriptVariable *pNewVariable = new ScriptVariable;
+      pNewVariable->bIsInteger = apScriptLine->sExpression != 0x14 && apScriptLine->sExpression != 0x1f;
+      pNewVariable->Name.Set(scriptWord.pText, 0);
+      if (!apScript->FindVariable(pNewVariable->Name.c_str(), &pNewVariable->uiID)) {
         apCompileData->header_m_uiLastID++;
-        pVariable->uiID = apCompileData->header_m_uiLastID;
+        pNewVariable->uiID = apCompileData->header_m_uiLastID;
       }
       BSSimpleList<ScriptVariable *> *pNode = &apCompileData->listVariables;
       while (pNode->m_pkNext)
         pNode = pNode->m_pkNext;
       if (pNode->m_item)
-        pNode->m_pkNext = new VariableNode(pVariable);
+        pNode->m_pkNext = new VariableNode(pNewVariable);
       else
-        pNode->m_item = pVariable;
+        pNode->m_item = pNewVariable;
       if (apScriptLine->sExpression == 0x1f) {
-        scriptWord.uiVariableID = pVariable->uiID;
+        scriptWord.uiVariableID = pNewVariable->uiID;
         apCompileData->GetReferencedObject(&scriptWord, true, false);
       }
     } else {
@@ -584,12 +584,12 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
       ScriptError(apCompileData, expressionErrors[ce.m_ExpressionError]);
       return false;
     }
-    int iLines = CountIfLines(apCompileData, apScriptLine);
-    if (iLines == -1) {
+    int lines = CountIfLines(apCompileData, apScriptLine);
+    if (lines == -1) {
       ScriptError(apCompileData, "Mismatched if/then/else block.");
       return false;
     }
-    *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(iLines);
+    *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(lines);
     apScriptLine->uiOutputSize += 2;
     *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(uiSize);
     apScriptLine->uiOutputSize += 2;
@@ -598,12 +598,12 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
     break;
   }
   case 0x17: {
-    int iLines = CountIfLines(apCompileData, apScriptLine);
-    if (iLines == -1) {
+    int lines = CountIfLines(apCompileData, apScriptLine);
+    if (lines == -1) {
       ScriptError(apCompileData, "Mismatched if/then/else block.");
       return false;
     }
-    *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(iLines);
+    *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = static_cast<unsigned short>(lines);
     apScriptLine->uiOutputSize += 2;
     break;
   }
@@ -630,8 +630,8 @@ bool ScriptCompiler::CompileLine(Script *apScript, ScriptCompileData *apCompileD
       }
     }
     if (pFunction->pParameters) {
-      SCRIPT_COMPILE_FUNCTION pCompileFunction = pFunction->pCompileFunction;
-      if (!pCompileFunction(pFunction->sParamCount, pFunction->pParameters, apScriptLine, apCompileData))
+      SCRIPT_COMPILE_FUNCTION pCompile = pFunction->pCompileFunction;
+      if (!pCompile(pFunction->sParamCount, pFunction->pParameters, apScriptLine, apCompileData))
         return false;
     }
     break;

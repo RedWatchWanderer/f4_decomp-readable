@@ -224,8 +224,8 @@ void BSScript::Stack::DumpVarsPointingAtObjToLog(const char *apLinePrefix,
   for (; pcurFrame; ++curFrameIndex, pcurFrame = pcurFrame->pPreviousFrame) {
     curVarIndex = -1;
     pcurFrame->kSelf.DumpToLogIfObjIs(arLogger, matches, describe);
-    int count = pcurFrame->uiSize;
-    for (curVarIndex = 0; curVarIndex < count; ++curVarIndex) {
+    int varCount = pcurFrame->uiSize;
+    for (curVarIndex = 0; curVarIndex < varCount; ++curVarIndex) {
       const BSTThreadScrapFunction<void(BSFixedString &)> &nameGenerator =
           describe;
       const BSTThreadScrapFunction<bool(const Object &)> &predicate = matches;

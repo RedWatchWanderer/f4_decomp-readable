@@ -1515,21 +1515,21 @@ struct TESQuest
 bool TESQuest::GetHasStage(unsigned short ausIndex)
 {
     const StageHashTable* pHead = &kTable;
-    unsigned int uiEntry = pHead->pEntries[pHead->uiMask & ausIndex];
-    if ((uiEntry & 0xFFFF0000) != 0xFFFF0000)
+    unsigned int uichain = pHead->pEntries[pHead->uiMask & ausIndex];
+    if ((uichain & 0xFFFF0000) != 0xFFFF0000)
     {
-        unsigned int uiCur = uiEntry;
+        unsigned int uiCur = uichain;
         bool bfound;
         do
         {
-            bfound = m_listStages_pBuffer[(unsigned __int64)uiEntry >> 16]->usIndex == ausIndex;
-            if (bfound || (uiEntry & 0xFFFF) == 0xFFFF)
+            bfound = m_listStages_pBuffer[(unsigned __int64)uichain >> 16]->usIndex == ausIndex;
+            if (bfound || (uichain & 0xFFFF) == 0xFFFF)
             {
                 break;
             }
             const StageHashTable& rTable = kTable;
-            uiEntry = rTable.pEntries[uiCur & 0xFFFF];
-            uiCur = uiEntry;
+            uichain = rTable.pEntries[uiCur & 0xFFFF];
+            uiCur = uichain;
         } while (true);
         return bfound;
     }
@@ -2000,28 +2000,28 @@ public:
 // src: PC_PDB_2019 0x1405d6230
 void TESQuest::GetObjectiveORBlock(BSTObjectArena<BGSQuestObjective*, BSTObjectArenaScrapAlloc, 32>& arArray, BGSQuestObjective* apObjective)
 {
-    const unsigned int uiIndex = apObjective->usIndex;
+    const unsigned int uiindex = apObjective->usIndex;
     unsigned int uiStart = m_listObjectives.iSize;
-    unsigned int uiSlot = ObjectiveTable.QFirstSlot(uiIndex);
+    unsigned int uiSlot = ObjectiveTable.QFirstSlot(uiindex);
     if ((uiSlot & 0xffff0000) != 0xffff0000)
     {
-        bool bFound = m_listObjectives[uiSlot >> 16]->usIndex == uiIndex;
+        bool bFound = m_listObjectives[uiSlot >> 16]->usIndex == uiindex;
         const ObjectiveScatterTable& rTable = ObjectiveTable;
         while (!bFound)
         {
             if ((uiSlot & 0xffff) == 0xffff)
                 break;
             uiSlot = rTable.QNextSlot(uiSlot);
-            bFound = m_listObjectives[uiSlot >> 16]->usIndex == uiIndex;
+            bFound = m_listObjectives[uiSlot >> 16]->usIndex == uiindex;
         }
         if (bFound)
             uiStart = uiSlot >> 16;
     }
     if (uiStart < m_listObjectives.iSize)
     {
-        unsigned int uiEnd = uiStart + 1;
-        while (uiEnd < m_listObjectives.iSize && m_listObjectives[uiEnd]->IsORWithPrevious())
-            ++uiEnd;
+        unsigned int uiend = uiStart + 1;
+        while (uiend < m_listObjectives.iSize && m_listObjectives[uiend]->IsORWithPrevious())
+            ++uiend;
         while (uiStart > 0 && m_listObjectives[uiStart]->IsORWithPrevious())
             --uiStart;
         do
@@ -2029,7 +2029,7 @@ void TESQuest::GetObjectiveORBlock(BSTObjectArena<BGSQuestObjective*, BSTObjectA
             BGSQuestObjective** ppObjectives = m_listObjectives.pBuffer;
             arArray.push_back(ppObjectives[uiStart]);
             ++uiStart;
-        } while (uiStart < uiEnd);
+        } while (uiStart < uiend);
     }
 }
 }   // namespace ns_TESQuest_GetObjectiveORBlock
@@ -2619,25 +2619,25 @@ static const uint16_t kUnknown_Conflict = 0x1000;
 // Collects the targets of the entries and sets the conflict flag when two of them clash.
 void TESQuest::TESQuest_CheckForRepeatConditions()
 {
-    bool conflict = false;
+    bool brepeat = false;
     Unknown_Array knownconditionsA;
-    uint32_t count = pAliasesA_iSize;
+    uint32_t uicount = pAliasesA_iSize;
     uint32_t uicondcount = 0;
-    for (uint32_t i = 0; i < count && !conflict; ++i) {
+    for (uint32_t i = 0; i < uicount && !brepeat; ++i) {
         Unknown_Entry* entry = pAliasesA_pBuffer[i];
         if (entry && (entry->QType()->unk00 == BGSRefAlias_Type || entry->QType()->unk00 == BGSRefAlias_CollType)) {
             if (entry->eFillType == 0 && entry->target) {
-                for (uint32_t j = 0; j < uicondcount && !conflict; ++j) {
-                    conflict = !TESCondition_Compare(entry->target, knownconditionsA.Data()[j]);
+                for (uint32_t j = 0; j < uicondcount && !brepeat; ++j) {
+                    brepeat = !TESCondition_Compare(entry->target, knownconditionsA.Data()[j]);
                 }
-                if (!conflict) {
+                if (!brepeat) {
                     knownconditionsA.Push(entry->target);
                     ++uicondcount;
                 }
             }
         }
     }
-    if (conflict) {
+    if (brepeat) {
         data_usFlags |= kUnknown_Conflict;
     } else {
         data_usFlags &= ~kUnknown_Conflict;
@@ -2776,12 +2776,12 @@ void TESQuest::TESQuest_RunStartUpStage()
     TESQuestStage** last = m_listStages_iSize == 0 ? 0 : m_listStages_pBuffer + m_listStages_iSize;
     for (; it != last; ++it)
     {
-        TESQuestStage* child = *it;
-        if (child->m_Data_ucFlags & 2)
+        TESQuestStage* pstage = *it;
+        if (pstage->m_Data_ucFlags & 2)
         {
-            TESQuestStage_SetDone(child, this, 0);
-            if (child->m_Data_usIndex > usCurrentStage)
-                usCurrentStage = child->m_Data_usIndex;
+            TESQuestStage_SetDone(pstage, this, 0);
+            if (pstage->m_Data_usIndex > usCurrentStage)
+                usCurrentStage = pstage->m_Data_usIndex;
             any = true;
         }
     }
@@ -2844,12 +2844,12 @@ void TESQuest::RunShutDownStage()
     TESQuestStage** last = end();
     for (; it != last; ++it)
     {
-        TESQuestStage* stage = *it;
-        if (stage->m_Data_ucFlags & 4)
+        TESQuestStage* pstage = *it;
+        if (pstage->m_Data_ucFlags & 4)
         {
-            stage->SetDone(this, false);
-            if (stage->m_Data_usIndex > usCurrentStage)
-                usCurrentStage = stage->m_Data_usIndex;
+            pstage->SetDone(this, false);
+            if (pstage->m_Data_usIndex > usCurrentStage)
+                usCurrentStage = pstage->m_Data_usIndex;
             changed = true;
         }
     }
@@ -3070,27 +3070,27 @@ bool TESQuest::SetStage(unsigned short ausIndex)
 {
     if (uiQuestFlags & 1)
     {
-        unsigned int uiSlot = StageTable.QFirstSlot(ausIndex);
-        if ((uiSlot & 0xffff0000) != 0xffff0000)
+        unsigned int uichain = StageTable.QFirstSlot(ausIndex);
+        if ((uichain & 0xffff0000) != 0xffff0000)
         {
-            bool bFound = m_listStages[uiSlot >> 16]->usIndex == ausIndex;
+            bool bFound = m_listStages[uichain >> 16]->usIndex == ausIndex;
             const StageScatterTable& rTable = StageTable;
             while (!bFound)
             {
-                if ((uiSlot & 0xffff) == 0xffff)
+                if ((uichain & 0xffff) == 0xffff)
                     break;
-                uiSlot = rTable.QNextSlot(uiSlot);
-                bFound = m_listStages[uiSlot >> 16]->usIndex == ausIndex;
+                uichain = rTable.QNextSlot(uichain);
+                bFound = m_listStages[uichain >> 16]->usIndex == ausIndex;
             }
             if (bFound)
             {
-                const bool bDone = m_listStages[uiSlot >> 16]->SetDone(this, false);
+                const bool bretval = m_listStages[uichain >> 16]->SetDone(this, false);
                 if (ausIndex > usCurrentStage)
                     usCurrentStage = ausIndex;
                 AddChange(0x80000000);
                 TESQuestEvent::Event kEvent = { 2, this };
                 TESQuestEvent::QEventSource().Notify(kEvent);
-                return bDone;
+                return bretval;
             }
         }
     }
@@ -3124,17 +3124,17 @@ struct TESQuest {
 // src: reasoned name
 bool TESQuest::IsStageDone(uint16_t ausIndex)
 {
-    uint32_t entry = StageTable_pTableA[ausIndex & StageTable_uiMask];
-    if ((entry & 0xffff0000) != 0xffff0000) {
+    uint32_t uichain = StageTable_pTableA[ausIndex & StageTable_uiMask];
+    if ((uichain & 0xffff0000) != 0xffff0000) {
         Entry** objects = m_listStages_pBuffer;
 
-        bool bfound = objects[entry >> 16]->key == ausIndex;
-        while (!bfound && (entry & 0xffff) != 0xffff) {
-            entry = StageTable_pTableA[entry & 0xffff];
-            bfound = objects[entry >> 16]->key == ausIndex;
+        bool bfound = objects[uichain >> 16]->key == ausIndex;
+        while (!bfound && (uichain & 0xffff) != 0xffff) {
+            uichain = StageTable_pTableA[uichain & 0xffff];
+            bfound = objects[uichain >> 16]->key == ausIndex;
         }
 
-        if (bfound && (objects[entry >> 16]->flags & 1) != 0)
+        if (bfound && (objects[uichain >> 16]->flags & 1) != 0)
             return true;
     }
 
@@ -3159,13 +3159,13 @@ void BSSimpleList_TESQuestStageItem_RemoveAll(List*,bool,bool);
 // src: PC_PDB_2019 0x1405d7420
 void TESQuest::GetQuestLog(List*out,TESQuest*apQuest,bool abShowCompleted,bool abNewestFirst,bool abShowAll){if(!out)return;
  while(out->m_pkNext){List*next=out->m_pkNext->m_pkNext;out->m_pkNext->m_pkNext=0;List*node=out->m_pkNext;if(node){BSSimpleList_TESQuestStageItem_RemoveAll(node,false,false);Free(node);}out->m_pkNext=next;}out->m_item=0;
- BSTScrapSet_TESQuest_ptr foundList;List*it=&pPlayer_2->questLog;
- while(it){TESQuestStageItem*item=it->m_item;if(!item)break;TESQuest*owner=item->m_pOwner;it=it->m_pkNext;
+ BSTScrapSet_TESQuest_ptr foundList;List*pList=&pPlayer_2->questLog;
+ while(pList){TESQuestStageItem*pItem=pList->m_item;if(!pItem)break;TESQuest*owner=pItem->m_pOwner;pList=pList->m_pkNext;
  if(!owner)continue;
- bool include = !apQuest ? ((abShowCompleted==((owner->flags>>1)&1)||abShowAll) && !foundList.BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_BSTScrapSet(&owner,&owner)) : owner==apQuest; if(!include)continue;
- if(!item->m_bHasLogEntry)continue;
- if(abNewestFirst){List*last=out;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item)last->m_pkNext=new Node(item);else last->m_item=item;}
- else{if(out->m_item){List*node=new Node(out->m_item);node->m_pkNext=out->m_pkNext;out->m_pkNext=node;}out->m_item=item;}
+ bool bDisplay = !apQuest ? ((abShowCompleted==((owner->flags>>1)&1)||abShowAll) && !foundList.BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_BSTScrapSet(&owner,&owner)) : owner==apQuest; if(!bDisplay)continue;
+ if(!pItem->m_bHasLogEntry)continue;
+ if(abNewestFirst){List*last=out;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item)last->m_pkNext=new Node(pItem);else last->m_item=pItem;}
+ else{if(out->m_item){List*node=new Node(out->m_item);node->m_pkNext=out->m_pkNext;out->m_pkNext=node;}out->m_item=pItem;}
  }
  foundList.BSTBTreePolicy_dtor_TESQuest();
 }
@@ -4569,9 +4569,9 @@ struct SearchContext
 
 SearchElement* TESQuest_GetAlias_BSFixedString(SearchContext* context, BSFixedString* key)
 {
-    uint32_t count = context->pAliasesA_iSize;
+    uint32_t icount = context->pAliasesA_iSize;
     uint32_t index = 0;
-    if (count == 0)
+    if (icount == 0)
         return 0;
 
     SearchElement** elements = context->pAliasesA_pBuffer;
@@ -4583,7 +4583,7 @@ SearchElement* TESQuest_GetAlias_BSFixedString(SearchContext* context, BSFixedSt
             return elements[index];
         ++index;
         ++cursor;
-    } while (index < count);
+    } while (index < icount);
 
     return 0;
 }
@@ -5561,25 +5561,25 @@ public:
 // src: PC_PDB_2019 0x1405dbc10
 bool TESQuest::CanRefBeAlias(TESObjectREFR* apRef, bool abAllowDead, bool abAllowDisabled, bool abAllowReserved, bool abAllowDestroyed)
 {
-    bool bResult = true;
+    bool bretval = true;
     if (!apRef || apRef->IsDeleted()) {
-        bResult = false;
+        bretval = false;
     } else if (!abAllowReserved && IsFormReserved(apRef->GetFormID())) {
-        bResult = false;
+        bretval = false;
     } else {
         if (!abAllowDead) {
-            Actor* pActor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;   // src: reasoned (form type 0x41, actor)
-            if (pActor && pActor->IsDead(false)) {
-                if (!pActor->GetRefRespawns() || !pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false))
-                    bResult = false;
+            Actor* pactor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;   // src: reasoned (form type 0x41, actor)
+            if (pactor && pactor->IsDead(false)) {
+                if (!pactor->GetRefRespawns() || !pactor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false))
+                    bretval = false;
             }
         }
-        if (bResult && !abAllowDisabled)
-            bResult = !apRef->IsDisabled();
-        if (bResult && !abAllowDestroyed)
-            bResult = !apRef->IsDestroyed();
+        if (bretval && !abAllowDisabled)
+            bretval = !apRef->IsDisabled();
+        if (bretval && !abAllowDestroyed)
+            bretval = !apRef->IsDestroyed();
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_TESQuest_CanRefBeAlias_TESObjectREFR
 
@@ -5977,11 +5977,11 @@ public:
 BGSLocation* TESQuest::TESQuest_GetAliasedLoc(unsigned int aiAliasID) const
 {
     BSReadLocker guard(const_cast<BSReadWriteLock*>(&AliasAccessLock));
-    BGSLocation* result = 0;
+    BGSLocation* pretloc = 0;
     LocPair* found = pAliasedLocMap.Find(aiAliasID);
     if (found)
-        result = found->value;
-    return result;
+        pretloc = found->value;
+    return pretloc;
 }
 }   // namespace ns_TESQuest_GetAliasedLoc
 
@@ -6285,13 +6285,13 @@ struct TESQuest
 BGSQuestInstanceText* TESQuest::GetInstanceData(uint32_t auiInstanceID)
 {
     BGSQuestInstanceText* found = 0;
-    for (uint32_t index = 0; index < InstanceDataA_iSize; ++index)
+    for (uint32_t i = 0; i < InstanceDataA_iSize; ++i)
     {
         if (found)
         {
             break;
         }
-        BGSQuestInstanceText* entry = InstanceDataA_pBuffer[index];
+        BGSQuestInstanceText* entry = InstanceDataA_pBuffer[i];
         if (entry && entry->uiID == auiInstanceID)
         {
             found = entry;
@@ -6859,15 +6859,15 @@ bool TESQuest::GetAllMatchingInfos(GetAllMatchingInfosFunctor& arMatcher)
                         break;
                 }
             }
-            TESTopic* pFirst = pHello;
+            TESTopic* pfirst = pHello;
             TESTopic* pSecond = pGreeting;
             if (pGreeting && (!pHello || (float)pGreeting->ucPriority > (float)pHello->ucPriority)) {
-                pFirst = pGreeting;
+                pfirst = pGreeting;
                 pSecond = pHello;
             }
-            if (pFirst) {
-                arMatcher.eSubtype = (DIALOGUE_SUBTYPE)pFirst->usSubtype;
-                if (arMatcher(pFirst) == BSContainer::kContinue && pSecond) {
+            if (pfirst) {
+                arMatcher.eSubtype = (DIALOGUE_SUBTYPE)pfirst->usSubtype;
+                if (arMatcher(pfirst) == BSContainer::kContinue && pSecond) {
                     arMatcher.eSubtype = (DIALOGUE_SUBTYPE)pSecond->usSubtype;
                     arMatcher(pSecond);
                 }
@@ -8977,13 +8977,13 @@ inline bool E0600Bit(uint32_t flags, int bit)
 void TESQuest::ClearAliasArray()
 {
     while (pAliasesA.base.size) {
-        BGSBaseAlias* item = static_cast<BGSBaseAlias**>(pAliasesA.allocator.data)[0];
+        BGSBaseAlias* palias = static_cast<BGSBaseAlias**>(pAliasesA.allocator.data)[0];
         pAliasesA.RemoveFirst();
-        if (item) {
+        if (palias) {
             if (!E0600Bit(iFormFlags, 3)) {
-                item->Shutdown();
+                palias->Shutdown();
             }
-            delete item;
+            delete palias;
         }
     }
     if (AliasesTable_pTableA != &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
@@ -9058,11 +9058,11 @@ public:
 // src: PC_PDB_2019 0x1405e0740
 void TESQuest::CollectInstanceData()
 {
-    BGSQuestInstanceText* pInstance = BGSQuestInstanceText::CreateInstanceData(this, uiCurrentInstanceID + 1);
-    if (pInstance)
+    BGSQuestInstanceText* ptextdata = BGSQuestInstanceText::CreateInstanceData(this, uiCurrentInstanceID + 1);
+    if (ptextdata)
     {
         uiCurrentInstanceID++;
-        InstanceDataA.Add(pInstance);
+        InstanceDataA.Add(ptextdata);
         SetFormFlags(0x8000000);
     }
 }
@@ -10099,17 +10099,17 @@ extern bool TESCondition_Compare(void* object, void* value);
 
 Object* FindCacheForConditions(void* apConditions)
 {
-    Object* result = 0;
+    Object* pretdata = 0;
     if (apConditions != 0) {
         uint32_t count = ConditionCacheA_iSize;
-        for (uint32_t index = 0; index < count; ++index) {
-            if (result != 0)
+        for (uint32_t i = 0; i < count; ++i) {
+            if (pretdata != 0)
                 break;
-            if (!TESCondition_Compare(apConditions, ConditionCacheA[index]->pConditions))
-                result = ConditionCacheA[index];
+            if (!TESCondition_Compare(apConditions, ConditionCacheA[i]->pConditions))
+                pretdata = ConditionCacheA[i];
         }
     }
-    return result;
+    return pretdata;
 }
 }   // namespace ns_FindCacheForConditions
 
@@ -10560,9 +10560,9 @@ extern void TESQuest_LoadAllChildDataFromFile(TESQuest* e, void* arg2, void* fie
 int TESQuest_lambda_f9d9086a_operator_call(S* self, void* apFile)
 {
     for (unsigned t = 0; t < self->queststoloadA->iSize; ++t) {
-        TESQuest* e = self->queststoloadA->pBuffer[t];
-        TESQuest_LoadAllChildDataFromFile(e, apFile, self->loadedformsA);
-        e->data_usFlags |= 0x8000;
+        TESQuest* pquest = self->queststoloadA->pBuffer[t];
+        TESQuest_LoadAllChildDataFromFile(pquest, apFile, self->loadedformsA);
+        pquest->data_usFlags |= 0x8000;
     }
     return BSContainer::Continue;
 }
@@ -11567,10 +11567,10 @@ uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSLocAlias(PointerArra
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSLocAlias
 
@@ -11588,10 +11588,10 @@ uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefAlias(PointerArra
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefAlias
 
@@ -11609,10 +11609,10 @@ uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefCollectionAlias(P
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefCollectionAlias
 
@@ -12440,29 +12440,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsi
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->Value;
-                    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* next = entry->pNext;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->Value;
+                    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pfree = pentry->pNext;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->pNext = table->pTerminator;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -12486,29 +12486,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTabl
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->next) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (pentry->key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->value;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->next = table->pTerminator;
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    previous = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -12537,28 +12537,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_unsigned_int* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_int_unsigned_int* previous = 0;
+        BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_unsigned_int* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_int_unsigned_int* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_int_unsigned_int* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -12587,29 +12587,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -12638,17 +12638,17 @@ struct FillOwner {
 // Fills `count` consecutive elements starting at `index` with copies of `*value`.
 void BSTArray_ConstructItems_BGSLocationReferenceIDArray(FillOwner* self, uint32_t index, uint32_t count, const FillElem32* value)
 {
-    FillElem32* p = self->pBuffer + index;
+    FillElem32* ploc = self->pBuffer + index;
     if (count == 0) {
         return;
     }
     uint64_t n = count;
     do {
-        if (p != NULL) {
-            p->pLocation = value->pLocation;
-            BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(&p->tail, &value->tail);
+        if (ploc != NULL) {
+            ploc->pLocation = value->pLocation;
+            BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(&ploc->tail, &value->tail);
         }
-        ++p;
+        ++ploc;
     } while (--n != 0);
 }
 
@@ -12730,10 +12730,10 @@ bool BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::CopyTo<UNLOADED_NPC_DAT
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(UNLOADED_NPC_DATA)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -13045,15 +13045,15 @@ struct BSTArray_BGSInstancedQuestObjective {
 extern "C" uint32_t Find_BGSInstancedQuestObjective_ArrayEqualFunctor(BSTArray_BGSInstancedQuestObjective* arArray, void* arValue, uint32_t aiStartIndex)
 {
     uint32_t isize = arArray->iSize;
-    uint32_t idx = 0xFFFFFFFF;
+    uint32_t iretIndex = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
-    while (i < isize && idx == 0xFFFFFFFF) {
+    while (i < isize && iretIndex == 0xFFFFFFFF) {
         if (BGSInstancedQuestObjective_operator_eq(static_cast<uint8_t*>(arArray->pBuffer) + (static_cast<uint64_t>(i) << 4), arValue)) {
-            idx = i;
+            iretIndex = i;
         }
         ++i;
     }
-    return idx;
+    return iretIndex;
 }
 }   // namespace ns_Find_BGSInstancedQuestObjective_ArrayEqualFunctor
 
@@ -13811,16 +13811,16 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0(ReloadInfosLambda& functor)
 {
-    ForEachResult eResult = kContinue;
+    ForEachResult result = kContinue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
-        eResult = functor(*it);
-        if (eResult != kContinue)
+        result = functor(*it);
+        if (result != kContinue)
             break;
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0
 
@@ -14106,16 +14106,16 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0(ReloadInfosLambda& functor)
 {
-    ForEachResult eResult = kContinue;
+    ForEachResult result = kContinue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
-        eResult = functor(*it);
-        if (eResult != kContinue)
+        result = functor(*it);
+        if (result != kContinue)
             break;
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0
 
@@ -14840,16 +14840,16 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026(ReloadInfosLambda& functor)
 {
-    ForEachResult eResult = kContinue;
+    ForEachResult result = kContinue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
-        eResult = functor(*it);
-        if (eResult != kContinue)
+        result = functor(*it);
+        if (result != kContinue)
             break;
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026
 
@@ -14991,16 +14991,16 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2(ReloadInfosLambda& functor)
 {
-    ForEachResult eResult = kContinue;
+    ForEachResult result = kContinue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
-        eResult = functor(*it);
-        if (eResult != kContinue)
+        result = functor(*it);
+        if (result != kContinue)
             break;
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2
 
@@ -15678,19 +15678,19 @@ struct FindAliasedRef {
 template <>
 void TESQuest::ForEachAliasedRef(const FindAliasedRef& arFunc) const
 {
-    uint32_t handleIndex = 0;
+    uint32_t uj = 0;
     int keepGoing = 1;
     for (uint32_t aliasIndex = 0; aliasIndex < pAliasesA.size && keepGoing == 1; ++aliasIndex) {
         const BSTSmallArray<ObjectRefHandle, 1>* handles = &hAliasedHandlesA.GetData()[aliasIndex];
-        handleIndex = 0;
-        for (; handleIndex < handles->elements.size && keepGoing == 1; ++handleIndex) {
+        uj = 0;
+        for (; uj < handles->elements.size && keepGoing == 1; ++uj) {
             const ObjectRefHandle* data = (handles->capacity & 0x80000000u)
                                               ? reinterpret_cast<const ObjectRefHandle*>(handles->inlineData)
                                               : handles->heapData;
             TESObjectREFR* object;
             {
                 NiPointer<TESObjectREFR> lookup;
-                ObjectRefHandle handle = data[handleIndex];
+                ObjectRefHandle handle = data[uj];
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, lookup);
                 object = lookup.get();
             }
@@ -15901,12 +15901,12 @@ BSContainer::ForEachResult TESQuest_lambda_aef0cb91_operator_call(UnkVisitor* vi
 void TESQuest_ForEachAliasedRef_lambda_aef0cb91(TESQuest* owner, UnkVisitor* arFunc)
 {
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    for (uint32_t i = 0; i < owner->pAliasesA.size && eresult == BSContainer::kContinue; ++i) {
-        uint32_t id = static_cast<UnkEntry**>(owner->pAliasesA.data)[i]->id;
-        BSTSmallArray<uint32_t, 2>& handles = static_cast<BSTSmallArray<uint32_t, 2>*>(owner->hAliasedHandlesA.data)[i];
-        for (uint32_t j = 0; j < handles.size && eresult == BSContainer::kContinue; ++j) {
-            uint32_t handle = handles[j];
-            eresult = TESQuest_lambda_aef0cb91_operator_call(arFunc, id, &handle);
+    for (uint32_t ui = 0; ui < owner->pAliasesA.size && eresult == BSContainer::kContinue; ++ui) {
+        uint32_t uiid = static_cast<UnkEntry**>(owner->pAliasesA.data)[ui]->id;
+        BSTSmallArray<uint32_t, 2>& handles = static_cast<BSTSmallArray<uint32_t, 2>*>(owner->hAliasedHandlesA.data)[ui];
+        for (uint32_t uj = 0; uj < handles.size && eresult == BSContainer::kContinue; ++uj) {
+            uint32_t handle = handles[uj];
+            eresult = TESQuest_lambda_aef0cb91_operator_call(arFunc, uiid, &handle);
         }
     }
 }
@@ -16055,10 +16055,10 @@ void TESQuest::ForEachAliasedRef(const F& arFunc) const
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (uint32_t uiAlias = 0; uiAlias < pAliasesA.GetSize() && eResult == BSContainer::kContinue; uiAlias++) {
         // Q14: the alias ID is read before the handles of the alias are bound, as the compiled order shows
-        uint32_t uiAliasID = pAliasesA[uiAlias]->uiAliasID;
+        uint32_t uiid = pAliasesA[uiAlias]->uiAliasID;
         const BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1>& handles = hAliasedHandlesA[uiAlias];
         for (uint32_t uiRef = 0; uiRef < handles.GetSize() && eResult == BSContainer::kContinue; uiRef++)
-            eResult = arFunc(uiAliasID, handles[uiRef]);
+            eResult = arFunc(uiid, handles[uiRef]);
     }
 }
 
@@ -16081,10 +16081,10 @@ int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* 
 
 int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(GridCellArray* grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
-    int ok = 1;
-    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
+    int eresult = 1;
+    for (unsigned int x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -16095,11 +16095,11 @@ int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(GridCellArra
                         continue;
                     apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pcell, *arFunctor);
+                eresult = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pcell, *arFunctor);
             }
         }
     }
-    return ok;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc
 
@@ -16277,9 +16277,9 @@ TESWorldSpace::ForEachFixedPersistentRef(CheckRefAgainstConditionsFunc &aFunc,
   } else
     y = istarty;
   ForEachResult result = Continue;
-  for (int x = istartx; x < iendx && result == Continue; ++x, y = istarty) {
+  for (int ix = istartx; ix < iendx && result == Continue; ++ix, y = istarty) {
     for (; y < iendy && result == Continue; ++y) {
-      unsigned key = (unsigned(x) << 16) | static_cast<unsigned short>(y);
+      unsigned key = (unsigned(ix) << 16) | static_cast<unsigned short>(y);
       RefArray *refs = 0;
       if (FixedPersistentRefMap.Get(key, refs) && refs) {
         result = Continue;
@@ -16398,8 +16398,8 @@ int CheckUnloadedRefsFunctor_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && CheckUnloadedRefsFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
+    for (void* pform : list) {
+        if (pform != nullptr && CheckUnloadedRefsFunctor_operator_call(arFunc, pform) == BSContainer::Stop) {
             break;
         }
     }
@@ -16424,8 +16424,8 @@ int GetAllGoodLocationsFunctor_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && GetAllGoodLocationsFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
+    for (void* pform : list) {
+        if (pform != nullptr && GetAllGoodLocationsFunctor_operator_call(arFunc, pform) == BSContainer::Stop) {
             break;
         }
     }
@@ -16604,8 +16604,8 @@ int TESQuest_lambda_9b9616e6_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && TESQuest_lambda_9b9616e6_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && TESQuest_lambda_9b9616e6_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -18184,19 +18184,19 @@ extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
-    int iResult;
+    int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
-        iResult = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pInterior, arFunc);
+        result = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(pGridCellA, arFunc);
-        if (iResult == 1) {
+        result = GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(pGridCellA, arFunc);
+        if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
-                iResult = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pskyCell, arFunc);
+                result = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pskyCell, arFunc);
         }
     }
-    return iResult;
+    return result;
 }
 }   // namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_CheckRefAgainstConditionsFunc
 
@@ -18599,8 +18599,8 @@ template <>
 BSContainer::ForEachResult BGSLocation::ForEachSpecialRef<FindUnloadedDataForSpecialRefVisitor>(FindUnloadedDataForSpecialRefVisitor& aVisitor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    const unsigned int uiCount = SpecialRefsA.size;
-    for (unsigned int i = 0; i < uiCount && eResult == BSContainer::Continue; ++i)
+    const unsigned int uicount = SpecialRefsA.size;
+    for (unsigned int i = 0; i < uicount && eResult == BSContainer::Continue; ++i)
         eResult = aVisitor(SpecialRefsA[i].Data);
     if (eResult == BSContainer::Continue)
     {
@@ -19600,16 +19600,16 @@ struct ScrapTree {
 bool ScrapTree::BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(TreeNode *apNode, unsigned &aruiHeightModified,
                               Promotion &arAccum, const Entry &arKey, void *arValue,
                               ExistingValue &arPreviousValue, bool abRequireUnique) {
-  unsigned size = apNode->uiUsedEntries;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    unsigned mid = (lo + hi) >> 1;
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    unsigned mid = (uileft + hi) >> 1;
     if (arKey.key <= apNode->Entries[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->Entries[hi] == arKey) {
+  if (hi < uiused && apNode->Entries[hi] == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.uiUniqueKey = 0;
       return true;
@@ -19619,21 +19619,21 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(T
   }
   Promotion accum;
   accum.pNode = 0;
-  TreeNode *child = apNode->pNodes[hi];
-  if (child) {
+  TreeNode *pnextNode = apNode->pNodes[hi];
+  if (pnextNode) {
     bool ok =
-        BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+        BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < 6) {
-    apNode->BSTBTreePolicy_ShiftRight_TESQuest(hi, size);
+  if (uiused < 6) {
+    apNode->BSTBTreePolicy_ShiftRight_TESQuest(hi, uiused);
     new (apNode->Entries + hi) Entry(accum.key);
     apNode->pNodes[hi + 1] = accum.pNode;
-    apNode->uiUsedEntries = size + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -19714,15 +19714,15 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
 bool BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *arpNode;
+    Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int status = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (status != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         Node* n = self->pAvailNodes;
         if (n != 0) {
             self->pAvailNodes = n->f30;
@@ -19731,13 +19731,13 @@ bool BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet(BSTBTreePolicy* self, Node*
             self->uiAllocatedSize += 6;
         }
         n->uiUsedEntries = 1;
-        n->f30 = cur;
+        n->f30 = pnode;
         n->f00 = accum.Entry;
         n->f38 = accum.pNode;
         *arpNode = n;
     }
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet
 
@@ -20059,16 +20059,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BGSDialogueBranch(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -20099,16 +20099,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TESQuest_TESFile(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -20310,13 +20310,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TES
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -20330,22 +20330,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TES
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSDialogueBranch(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -20385,13 +20385,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPrev
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -20405,22 +20405,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPrev
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -20448,13 +20448,13 @@ bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashT
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, key, value);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* entry = bucket;
+            HashEntry* entry = phead;
             bool found = false;
             do {
                 if (entry->key == *key) {
@@ -20468,18 +20468,18 @@ bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashT
             if (!found) {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESQuest_TESFile(table, entries);
                 if (freeEntry) {
-                    uint32_t homeIndex = uint32_t(bucket->key >> 3) & (table->capacity - 1);
-                    HashEntry* home = &entries[homeIndex];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
-                        bucket->next = freeEntry;
+                    uint32_t homeIndex = uint32_t(phead->key >> 3) & (table->capacity - 1);
+                    HashEntry* pcoll = &entries[homeIndex];
+                    if (phead == pcoll) {
+                        Fill(freeEntry, phead->next, key, value);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+                        pcoll->next = freeEntry;
+                        Fill(phead, table->chainEnd, key, value);
                     }
                     inserted = true;
                 }
@@ -20703,13 +20703,13 @@ void UpdateCurrentTargetsUtil(BSTArray<T, A>& arTargetArray, const BSTArray<BGSI
             arTargetArray.size = 0;
         return;
     }
-    for (BGSQuestObjective* pObjective : arQuestObjectives)
+    for (BGSQuestObjective* pobjective : arQuestObjectives)
     {
-        BGSInstancedQuestObjective matchItem(pObjective, apQuest->uiCurrentInstanceID);
+        BGSInstancedQuestObjective matchItem(pobjective, apQuest->uiCurrentInstanceID);
         if (FindIndexOf(arPlayerObjectives, matchItem) != 0xFFFFFFFF)
         {
-            TargetsUpdater<T, A> updater = { &arTargetArray, apQuest, pObjective, abRepath };
-            pObjective->VisitTargets(updater);
+            TargetsUpdater<T, A> updater = { &arTargetArray, apQuest, pobjective, abRepath };
+            pobjective->VisitTargets(updater);
         }
     }
 }
@@ -20829,13 +20829,13 @@ void UpdateCurrentTargetsUtil(BSTArray<T, A>& arTargetArray, const BSTArray<BGSI
             arTargetArray.size = 0;
         return;
     }
-    for (BGSQuestObjective* pObjective : arQuestObjectives)
+    for (BGSQuestObjective* pobjective : arQuestObjectives)
     {
-        BGSInstancedQuestObjective matchItem(pObjective, apQuest->uiCurrentInstanceID);
+        BGSInstancedQuestObjective matchItem(pobjective, apQuest->uiCurrentInstanceID);
         if (FindIndexOf(arPlayerObjectives, matchItem) != 0xFFFFFFFF)
         {
-            TargetsUpdater<T, A> updater = { &arTargetArray, apQuest, pObjective, abRepath };
-            pObjective->VisitTargets(updater);
+            TargetsUpdater<T, A> updater = { &arTargetArray, apQuest, pobjective, abRepath };
+            pobjective->VisitTargets(updater);
         }
     }
 }

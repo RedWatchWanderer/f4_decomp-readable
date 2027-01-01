@@ -183,11 +183,11 @@ class NiPathInterpolator : public NiKeyBasedInterpolator {
 void NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int ui2, float fNormTime, NiMatrix3 &kRefFrame) {
     NiMatrix3 kTm = NiMatrix3_IDENTITY;
 
-    unsigned int uiNumKeys;
-    NiAnimationKey::KeyType eType;
+    unsigned int uiNumPathKeys;
+    NiAnimationKey::KeyType ePathType;
     unsigned char ucSize;
-    NiPosKey *pkKeys = GetPathData(uiNumKeys, eType, ucSize);
-    if (uiNumKeys < 2) {
+    NiPosKey *pkKeys = GetPathData(uiNumPathKeys, ePathType, ucSize);
+    if (uiNumPathKeys < 2) {
         kRefFrame = kTm;
         return;
     }
@@ -195,53 +195,53 @@ void NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int ui2, float 
     NiPoint3 kNormal, kBinormal;
     float fCurvature;
     // Q14: the two blend weights declared ahead of fCurvature1
-    float fA0, fW1;
+    float fA0, fA1;
     NiPoint3 kTangent, kNormal1, kTmpTan;
     float fCurvature1;
 
     if (GetAllowFlip()) {
-        NiPosKey::CoordinateFrame(fNormTime, pkKeys->GetKeyAt(ui1, ucSize), pkKeys->GetKeyAt(ui2, ucSize), eType,
+        NiPosKey::CoordinateFrame(fNormTime, pkKeys->GetKeyAt(ui1, ucSize), pkKeys->GetKeyAt(ui2, ucSize), ePathType,
                                   kTangent, kNormal, kBinormal, fCurvature);
 
         if (m_fSmoothing != 0.0f) {
             if (fNormTime >= 1.0f - m_fSmoothing) {
                 // Q14: the wrapped index assigned on both arms
-                unsigned int uiNext;
-                if (!GetOpenCurve() && ui2 == uiNumKeys - 1)
-                    uiNext = 0;
+                unsigned int ui2a;
+                if (!GetOpenCurve() && ui2 == uiNumPathKeys - 1)
+                    ui2a = 0;
                 else
-                    uiNext = ui2;
-                if (uiNext < uiNumKeys - 1) {
+                    ui2a = ui2;
+                if (ui2a < uiNumPathKeys - 1) {
                     fA0 = (1.0f - fNormTime + m_fSmoothing) / (2.0f * m_fSmoothing);
-                    fW1 = 1.0f - fA0;
+                    fA1 = 1.0f - fA0;
                     NiPosKey::CoordinateFrame(1.0f - m_fSmoothing, pkKeys->GetKeyAt(ui1, ucSize),
-                                              pkKeys->GetKeyAt(ui2, ucSize), eType, kTmpTan, kNormal, kBinormal,
+                                              pkKeys->GetKeyAt(ui2, ucSize), ePathType, kTmpTan, kNormal, kBinormal,
                                               fCurvature);
-                    NiPosKey::CoordinateFrame(m_fSmoothing, pkKeys->GetKeyAt(uiNext, ucSize),
-                                              pkKeys->GetKeyAt(uiNext + 1, ucSize), eType, kTmpTan, kNormal1, kBinormal,
+                    NiPosKey::CoordinateFrame(m_fSmoothing, pkKeys->GetKeyAt(ui2a, ucSize),
+                                              pkKeys->GetKeyAt(ui2a + 1, ucSize), ePathType, kTmpTan, kNormal1, kBinormal,
                                               fCurvature1);
-                    kNormal = kNormal * fA0 + kNormal1 * fW1;
+                    kNormal = kNormal * fA0 + kNormal1 * fA1;
                     kNormal.Unitize();
                     // Q14: the curvature blended before the binormal
-                    fCurvature = fA0 * fCurvature + fW1 * fCurvature1;
+                    fCurvature = fA0 * fCurvature + fA1 * fCurvature1;
                     kBinormal = kTangent.Cross(kNormal);
                 }
             } else if (fNormTime <= m_fSmoothing) {
-                unsigned int uiPrev = ui1;
-                if (!GetOpenCurve() && uiPrev == 0)
-                    uiPrev = uiNumKeys - 1;
-                if (uiPrev >= 1) {
-                    fW1 = (m_fSmoothing - fNormTime) / (2.0f * m_fSmoothing);
-                    fA0 = 1.0f - fW1;
+                unsigned int ui1a = ui1;
+                if (!GetOpenCurve() && ui1a == 0)
+                    ui1a = uiNumPathKeys - 1;
+                if (ui1a >= 1) {
+                    fA1 = (m_fSmoothing - fNormTime) / (2.0f * m_fSmoothing);
+                    fA0 = 1.0f - fA1;
                     NiPosKey::CoordinateFrame(m_fSmoothing, pkKeys->GetKeyAt(ui1, ucSize),
-                                              pkKeys->GetKeyAt(ui2, ucSize), eType, kTmpTan, kNormal, kBinormal,
+                                              pkKeys->GetKeyAt(ui2, ucSize), ePathType, kTmpTan, kNormal, kBinormal,
                                               fCurvature);
-                    NiPosKey::CoordinateFrame(1.0f - m_fSmoothing, pkKeys->GetKeyAt(uiPrev - 1, ucSize),
-                                              pkKeys->GetKeyAt(uiPrev, ucSize), eType, kTmpTan, kNormal1, kBinormal,
+                    NiPosKey::CoordinateFrame(1.0f - m_fSmoothing, pkKeys->GetKeyAt(ui1a - 1, ucSize),
+                                              pkKeys->GetKeyAt(ui1a, ucSize), ePathType, kTmpTan, kNormal1, kBinormal,
                                               fCurvature1);
-                    kNormal = kNormal * fA0 + kNormal1 * fW1;
+                    kNormal = kNormal * fA0 + kNormal1 * fA1;
                     kNormal.Unitize();
-                    fCurvature = fA0 * fCurvature + fW1 * fCurvature1;
+                    fCurvature = fA0 * fCurvature + fA1 * fCurvature1;
                     kBinormal = kTangent.Cross(kNormal);
                 }
             }
@@ -251,7 +251,7 @@ void NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int ui2, float 
         SetCol(kTm, 1, -kNormal);
         SetCol(kTm, 2, -kBinormal);
     } else {
-        NiPosKey::CoordinateFrame(fNormTime, pkKeys->GetKeyAt(ui1, ucSize), pkKeys->GetKeyAt(ui2, ucSize), eType,
+        NiPosKey::CoordinateFrame(fNormTime, pkKeys->GetKeyAt(ui1, ucSize), pkKeys->GetKeyAt(ui2, ucSize), ePathType,
                                   kTangent, kNormal, kBinormal, fCurvature);
         SetCol(kTm, 0, kTangent);
         NiPoint3 kNorm = NiPoint3::UNIT_Z.UnitCross(kTangent);
@@ -299,12 +299,12 @@ void NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int ui2, float 
         } else {
             s_fFourOverPi = s_fFourOverPi_NiPathInterpolator;
         }
-        float fBankAngle = m_eBankDir * m_fMaxBankAngle;
+        float fBankAmt = m_eBankDir * m_fMaxBankAngle;
         if (fCurvature < m_fMaxCurvature) {
-            fBankAngle *= s_fFourOverPi * atanf(fCurvature / m_fMaxCurvature);
+            fBankAmt *= s_fFourOverPi * atanf(fCurvature / m_fMaxCurvature);
         }
         NiMatrix3 kBankMat;
-        MakeRotation(kBankMat, fBankAngle, kTangent);
+        MakeRotation(kBankMat, fBankAmt, kTangent);
         kTm = kTm * kBankMat;
     }
 

@@ -2505,12 +2505,12 @@ void GameScript_GetFromMapCallAndClear_lambda_12aeae8b(Owner* arMap, const uint6
     ListRef list;
     uint32_t h[3];
     if (GetFromMap(map, arKeyToFind, list, h[0])) {
-        bool empty = (list.ptr == 0);
-        if (!empty) {
+        bool bcleanup = (list.ptr == 0);
+        if (!bcleanup) {
             RemoveObject(list.ptr->objects, *aFunctor->apObject, h[1]);
-            empty = list.ptr->objects.IsEmpty();
+            bcleanup = list.ptr->objects.IsEmpty();
         }
-        if (empty) {
+        if (bcleanup) {
             BSCRC32::GenerateCRC(h[2], *arKeyToFind, 0);
             AlwaysMatchFunctor match;
             BSTScatterTableKernel_ConditionalRemoveAt_EventRegistrationObjectList(map, map->entries, h[2], arKeyToFind, match);
@@ -2635,12 +2635,12 @@ void GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(Owner* arMap, const uint6
     ListRef list;
     uint32_t h[3];
     if (GetFromMap(map, arKeyToFind, list, h[0])) {
-        bool empty = (list.ptr == 0);
-        if (!empty) {
+        bool bcleanup = (list.ptr == 0);
+        if (!bcleanup) {
             RemoveObject(list.ptr->objects, *aFunctor->apObject, h[1]);
-            empty = list.ptr->objects.IsEmpty();
+            bcleanup = list.ptr->objects.IsEmpty();
         }
-        if (empty) {
+        if (bcleanup) {
             BSCRC32::GenerateCRC(h[2], *arKeyToFind, 0);
             AlwaysMatchFunctor match;
             BSTScatterTableKernel_ConditionalRemoveAt_EventRegistrationObjectList(map, map->entries, h[2], arKeyToFind, match);
@@ -3039,22 +3039,22 @@ bool GameScript_LoadMap_EventRegistrationObjectList(ListMap& aMapToLoad, const L
     const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool& arDataValid)
 {
     uint32_t uiCount = 0;
-    bool bResult = aStorage.Read(uiCount) == BSStorageDefs::kErrorNone;
+    bool retVal = aStorage.Read(uiCount) == BSStorageDefs::kErrorNone;
     aMapToLoad.Reserve(uiCount);
     BSFixedString key;
-    for (uint32_t i = 0; bResult && i < uiCount; ++i) {
+    for (uint32_t i = 0; retVal && i < uiCount; ++i) {
         bool entryValid = true;
-        bResult = aLoadKeyFunctor(key);
-        if (bResult) {
+        retVal = aLoadKeyFunctor(key);
+        if (retVal) {
             GameScript::Internal::EventRegistrationObjectList* pnewValue = new GameScript::Internal::EventRegistrationObjectList;
             ListPtr spnewValue(pnewValue);
-            bResult = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
-            if (bResult && entryValid && !pnewValue->RegistrationSet.QEmpty())
+            retVal = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (retVal && entryValid && !pnewValue->RegistrationSet.QEmpty())
                 aMapToLoad.SetAt(key, spnewValue);
         }
         arDataValid = arDataValid && entryValid;
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_LoadMap_EventRegistrationObjectList
 
@@ -3282,13 +3282,13 @@ void UnregisterForAllEvents(const ObjectPtr& apObject, const BSFixedString& arMe
         BSTSmartPointer<List> spList;
         if (arMap.GetAt(arMenuName, spList))
         {
-            bool bremove = !spList;
-            if (!bremove)
+            bool bcleanup = !spList;
+            if (!bcleanup)
             {
                 spList->RemoveAllRegistrations(apObject);
-                bremove = spList->IsEmpty();
+                bcleanup = spList->IsEmpty();
             }
-            if (bremove)
+            if (bcleanup)
                 arMap.Remove(arMenuName);
         }
     }

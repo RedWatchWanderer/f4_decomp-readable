@@ -115,8 +115,8 @@ Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyC
         }
     }
 
-    float fNextTime = GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime == 0.0f ? fKeyboardRepeatDelay_G_uValue_str : fKeyboardRepeatRate_G_uValue_str + GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime;
-    if (fNextTime > apEvent->fHeldDownSecs)
+    float fnextRepeatTime = GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime == 0.0f ? fKeyboardRepeatDelay_G_uValue_str : fKeyboardRepeatRate_G_uValue_str + GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime;
+    if (fnextRepeatTime > apEvent->fHeldDownSecs)
         return nullptr;
 
     Scaleform::GFx::KeyEvent* pEvent =
@@ -477,15 +477,15 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
   }
   if (apEvent->Released()) {
     if (!bButtonHoldDebounce && bPressRegistered) {
-      Actor *commanded = pPlayer_2->GetActorDoingPlayerCommand();
-      if (commanded) {
+      Actor *pactor = pPlayer_2->GetActorDoingPlayerCommand();
+      if (pactor) {
         if (pPlayer_2->pCurrentProcess->QCommandType() != COMMAND_TYPE(9)) {
-          commanded->SetCommandState(false, false);
-          if (commanded->pCurrentProcess &&
-              !commanded->pCurrentProcess->GetCommandPackage()) {
+          pactor->SetCommandState(false, false);
+          if (pactor->pCurrentProcess &&
+              !pactor->pCurrentProcess->GetCommandPackage()) {
             pPlayer_2->pCurrentProcess->QueueDialogueToSay(
                 pPlayer_2, DIALOGUE_TYPE(1), DIALOGUE_SUBTYPE(11), 0,
-                commanded);
+                pactor);
           }
         }
         apEvent->handled = InputEvent::kStop;

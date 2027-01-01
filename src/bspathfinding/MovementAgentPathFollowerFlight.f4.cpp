@@ -312,16 +312,16 @@ bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateA
     if (state == 1 && path && path->CurrentPathingNodes_iSize > 0)
     {
         IMovementState* owner = *(IMovementState**)((char*)this - 0x30);
-        float desired = owner->DoGetCurrentSpeed() * afTime + base;
-        float limit = segment.BSBezierCurve_QApproximateLength();
-        if (!(desired >= limit))
+        float ftotalDistance = owner->DoGetCurrentSpeed() * afTime + base;
+        float fcurveLength = segment.BSBezierCurve_QApproximateLength();
+        if (!(ftotalDistance >= fcurveLength))
         {
-            segment.BSBezierCurve_GetPositionAtDistance(desired, arRetPoint);
+            segment.BSBezierCurve_GetPositionAtDistance(ftotalDistance, arRetPoint);
         }
         else
         {
             float fignore = 0.0f;
-            BSPathingSolution_ComputeApproxLocationForDistance(path, (float)(numPoints - 1), desired - limit, &fignore, arRetPoint);
+            BSPathingSolution_ComputeApproxLocationForDistance(path, (float)(numPoints - 1), ftotalDistance - fcurveLength, &fignore, arRetPoint);
         }
         result = true;
     }

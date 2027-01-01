@@ -1269,32 +1269,32 @@ void DialogueCameraState::SetCameraLocationAndTarget(
     TESObjectREFR *apTargetRef) {
   NiAVObject *pprimary3d =
       apLocationRef ? apLocationRef->methods->get3D(apLocationRef, false) : 0;
-  NiAVObject *pprimaryTorso = 0, *locationHead = 0;
+  NiAVObject *pprimaryTorso = 0, *pprimaryHead = 0;
   if (pprimary3d && apLocationRef) {
-    Actor *actor = apLocationRef->asActor();
-    if (actor) {
-      pprimaryTorso = ActorUtils_GetBodyPart3D_Actor(*actor, Torso, false, true);
-      locationHead = ActorUtils_GetBodyPart3D_Actor(*actor, Head1, false, true);
+    Actor *pprimaryActor = apLocationRef->asActor();
+    if (pprimaryActor) {
+      pprimaryTorso = ActorUtils_GetBodyPart3D_Actor(*pprimaryActor, Torso, false, true);
+      pprimaryHead = ActorUtils_GetBodyPart3D_Actor(*pprimaryActor, Head1, false, true);
     }
   }
   NiAVObject *ptarget3d =
       apTargetRef ? apTargetRef->methods->get3D(apTargetRef, false) : 0;
-  NiAVObject *ptargetTorso = 0, *targetHead = 0;
+  NiAVObject *ptargetTorso = 0, *ptargetHead = 0;
   if (ptarget3d) {
-    Actor *actor = apTargetRef ? apTargetRef->asActor() : 0;
-    if (actor) {
-      ptargetTorso = ActorUtils_GetBodyPart3D_Actor(*actor, Torso, false, true);
-      targetHead = ActorUtils_GetBodyPart3D_Actor(*actor, Head1, false, true);
-      if (!targetHead)
-        targetHead = ActorUtils_GetBodyPart3D_Actor(*actor, Eye, false, true);
-      if (!targetHead)
-        targetHead = ActorUtils_GetBodyPart3D_Actor(*actor, Head2, false, true);
-      if (!targetHead)
-        targetHead = ActorUtils_GetBodyPart3D_Actor(*actor, LookAt, false, true);
-      if (!targetHead)
-        targetHead = ptargetTorso;
+    Actor *ptargetActor = apTargetRef ? apTargetRef->asActor() : 0;
+    if (ptargetActor) {
+      ptargetTorso = ActorUtils_GetBodyPart3D_Actor(*ptargetActor, Torso, false, true);
+      ptargetHead = ActorUtils_GetBodyPart3D_Actor(*ptargetActor, Head1, false, true);
+      if (!ptargetHead)
+        ptargetHead = ActorUtils_GetBodyPart3D_Actor(*ptargetActor, Eye, false, true);
+      if (!ptargetHead)
+        ptargetHead = ActorUtils_GetBodyPart3D_Actor(*ptargetActor, Head2, false, true);
+      if (!ptargetHead)
+        ptargetHead = ActorUtils_GetBodyPart3D_Actor(*ptargetActor, LookAt, false, true);
+      if (!ptargetHead)
+        ptargetHead = ptargetTorso;
     } else {
-      targetHead = ptargetTorso =
+      ptargetHead = ptargetTorso =
           BSUtilities_GetObjectByName(ptarget3d, FixedStrings_strLookAtNode, true, true);
     }
   }
@@ -1312,8 +1312,8 @@ void DialogueCameraState::SetCameraLocationAndTarget(
       BGSCameraShot_SetCameraLocation(apCamera, ptargetTorso);
     else if (ptarget3d)
       BGSCameraShot_SetCameraLocation(apCamera, ptarget3d);
-    else if (locationHead)
-      BGSCameraShot_SetCameraLocation(apCamera, locationHead);
+    else if (pprimaryHead)
+      BGSCameraShot_SetCameraLocation(apCamera, pprimaryHead);
     else if (pprimary3d)
       BGSCameraShot_SetCameraLocation(apCamera, pprimary3d);
     else
@@ -1322,16 +1322,16 @@ void DialogueCameraState::SetCameraLocationAndTarget(
   }
   switch (apCamera->Data_eTarget) {
   case 0:
-    if (locationHead)
-      BGSCameraShot_SetCameraTarget(apCamera, locationHead);
+    if (pprimaryHead)
+      BGSCameraShot_SetCameraTarget(apCamera, pprimaryHead);
     else if (pprimary3d)
       BGSCameraShot_SetCameraTarget(apCamera, pprimary3d);
     else
       BGSCameraShot_SetCameraLocationRef(apCamera, apLocationRef);
     break;
   case 2:
-    if (targetHead)
-      BGSCameraShot_SetCameraTarget(apCamera, targetHead);
+    if (ptargetHead)
+      BGSCameraShot_SetCameraTarget(apCamera, ptargetHead);
     else if (ptarget3d)
       BGSCameraShot_SetCameraTarget(apCamera, ptarget3d);
     else if (apTargetRef)
@@ -1425,64 +1425,64 @@ bool DialogueCameraState::UseNextCamera()
 
     CameraShotList* head = pCameraList;
     const CAMERA_SHOT_DATA shotAction = eDialogueNewCameraAction;
-    BGSCameraShot* lastShot = pLastCameraA[shotAction];
-    CameraShotList* entry = head;
+    BGSCameraShot* plastCamera = pLastCameraA[shotAction];
+    CameraShotList* plist = head;
     BGSCameraShot* nextShot = nullptr;
     bool switched = false;
-    if (lastShot) {
-        while (entry) {
-            if (entry->m_item == lastShot) {
-                entry = entry->m_pkNext;
-                if (!entry) {
-                    entry = head->m_pkNext;
+    if (plastCamera) {
+        while (plist) {
+            if (plist->m_item == plastCamera) {
+                plist = plist->m_pkNext;
+                if (!plist) {
+                    plist = head->m_pkNext;
                 }
-                if (entry) {
-                    nextShot = entry->m_item;
+                if (plist) {
+                    nextShot = plist->m_item;
                     if (nextShot && nextShot->Data_eCameraAction > shotAction) {
                         nextShot = nullptr;
-                        entry = head;
+                        plist = head;
                     }
                 }
                 goto skipUnavailableShots;
             }
-            entry = entry->m_pkNext;
+            plist = plist->m_pkNext;
         }
         pCamera = nullptr;
     }
 
 skipUnavailableShots:
-    while (entry && nextShot &&
+    while (plist && nextShot &&
            (nextShot->Data_eCameraAction != eDialogueNewCameraAction || !nextShot->Conditions.IsTrue(spDialoguePrimary, spDialogueTarget))) {
-        entry = entry->m_pkNext;
-        if (entry) {
-            nextShot = entry->m_item;
+        plist = plist->m_pkNext;
+        if (plist) {
+            nextShot = plist->m_item;
         } else {
-            entry = pCameraList;
+            plist = pCameraList;
             nextShot = nullptr;
         }
     }
 
-    if (!entry) {
-        entry = pCameraList;
+    if (!plist) {
+        plist = pCameraList;
     }
-    if (entry) {
-        BGSCameraShot* selectedShot;
+    if (plist) {
+        BGSCameraShot* pnewCamera;
         do {
-            selectedShot = entry->m_item;
-            if (selectedShot && selectedShot->Data_eCameraAction == eDialogueNewCameraAction &&
-                selectedShot->Conditions.IsTrue(spDialoguePrimary, spDialogueTarget)) {
+            pnewCamera = plist->m_item;
+            if (pnewCamera && pnewCamera->Data_eCameraAction == eDialogueNewCameraAction &&
+                pnewCamera->Conditions.IsTrue(spDialoguePrimary, spDialogueTarget)) {
                 break;
             }
-            entry = entry->m_pkNext;
-            selectedShot = nullptr;
-        } while (entry);
+            plist = plist->m_pkNext;
+            pnewCamera = nullptr;
+        } while (plist);
 
-        if (selectedShot || (nextShot && nextShot->Data_eCameraAction == eDialogueNewCameraAction)) {
+        if (pnewCamera || (nextShot && nextShot->Data_eCameraAction == eDialogueNewCameraAction)) {
             if (pCamera) {
                 pCamera->FreeCamera();
                 pCamera = nullptr;
             }
-            pCamera = selectedShot ? selectedShot : nextShot;
+            pCamera = pnewCamera ? pnewCamera : nextShot;
             if (pCamera) {
                 if (pCamera->Data_fMinTime > fCameraMinTimer) {
                     fCameraMinTimer = pCamera->Data_fMinTime;
@@ -1502,7 +1502,7 @@ skipUnavailableShots:
     if (!pCamera || pCamera->Data_eCameraAction != eDialogueNewCameraAction) {
         BGSCameraPath* defaultPath = FailSafeCameraPath_DO_pForm;
         BGSCameraPath* savedPath = pCameraPath;
-        CameraShotList* savedList = pCameraList;
+        CameraShotList* pholdCameraList = pCameraList;
         if (pCamera) {
             pCamera->FreeCamera();
         }
@@ -1519,7 +1519,7 @@ skipUnavailableShots:
             if (UseNextCamera()) {
                 pCamera->FreeCamera();
                 pCameraPath = savedPath;
-                pCameraList = savedList;
+                pCameraList = pholdCameraList;
                 switched = true;
             }
             btryFailSafe = true;

@@ -996,14 +996,14 @@ protected:
 
 // src: PC_PDB_2019 0x1406d4220
 void BGSProcedureFlee::ProcessHigh(BGSProcessContext &arContext) const {
-  Actor *pactor = arContext.rParams->rProcessingActor;
-  if (pactor->pCurrentProcess) {
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  if (ractor->pCurrentProcess) {
     BGSProcedureFleeExecState *rexecState = static_cast<BGSProcedureFleeExecState *>(arContext.rExecState);
     UpdateExecState(arContext);
-    unsigned int eSitSleepState = pactor->DoGetSitSleepState();
-    if (pactor->IsInSittingSleepingState(false)) {
-      pactor->InitiateGetUpPackage();
-    } else if (rexecState->pLocation && rexecState->pLocation->IsValid() && !rexecState->pLocation->IsAt(pactor)) {
+    unsigned int furnState = ractor->DoGetSitSleepState();
+    if (ractor->IsInSittingSleepingState(false)) {
+      ractor->InitiateGetUpPackage();
+    } else if (rexecState->pLocation && rexecState->pLocation->IsValid() && !rexecState->pLocation->IsAt(ractor)) {
       if (!rexecState->pTravelExecState) {
         IProcedureTreeExecState *pstate = 0;
         FactoryEntry *pentry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSTypedItem_TypeName_BGSProcedureTravelExecState);
@@ -1018,7 +1018,7 @@ void BGSProcedureFlee::ProcessHigh(BGSProcessContext &arContext) const {
         bool bRideHorse = pparam ? pparam->bData : false;
         rexecState->pTravelExecState->Process(arContext, bRideHorse);
       }
-    } else if (!eSitSleepState) {
+    } else if (!furnState) {
       BGSPackageDataBool *pparam = static_cast<BGSPackageDataBool *>(Params.BGSProcedureBase_ParameterArray_GetParam_2(6, arContext.GetDataList()));
       bool bRideHorse = pparam ? pparam->bData : false;
       rexecState->ProcessHigh(arContext, bRideHorse);
@@ -2290,10 +2290,10 @@ bool BGSProcedureFleeExecState::FindTeleportDoor(Actor* apActor, TESObjectREFR* 
     }
 
     hTeleportDoor = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(spstaticTeleportDoor_BGSProcedureFlee);
-    bool found = spstaticTeleportDoor_BGSProcedureFlee != 0;
+    bool bfoundDoor = spstaticTeleportDoor_BGSProcedureFlee != 0;
     pcombatActor_BGSProcedureFlee = 0;
     spstaticTeleportDoor_BGSProcedureFlee = 0;
-    return found;
+    return bfoundDoor;
 }
 }   // namespace ns_BGSProcedureFleeExecState_FindTeleportDoor
 
@@ -2590,7 +2590,7 @@ bool TrySetReferenceTarget(TESObjectREFR* reference, TESObjectREFR* aiFilterData
         return false;
     }
 
-    int filterResult = 0;
+    int eUseItem = 0;
     if (!aiFilterData) {
         return false;
     }
@@ -2599,15 +2599,15 @@ bool TrySetReferenceTarget(TESObjectREFR* reference, TESObjectREFR* aiFilterData
     }
 
     float radius = pcombatActor_BGSProcedureFlee && TESObjectREFR_GetInterior(pcombatActor_BGSProcedureFlee) ? 128.0f : 800.0f;
-    float targetDistanceSquared = TESObjectREFR_GetDistanceSqFromReference(reference, aiFilterData, false, false, true);
-    float playerDistanceSquared = TESObjectREFR_GetDistanceSqFromReference(reference, pcombatActor_BGSProcedureFlee, false, false, true);
-    if (!(playerDistanceSquared > radius * radius || playerDistanceSquared > targetDistanceSquared)) {
+    float fourDistFromDoorSq = TESObjectREFR_GetDistanceSqFromReference(reference, aiFilterData, false, false, true);
+    float fcombatActorDistFromDoorSq = TESObjectREFR_GetDistanceSqFromReference(reference, pcombatActor_BGSProcedureFlee, false, false, true);
+    if (!(fcombatActorDistFromDoorSq > radius * radius || fcombatActorDistFromDoorSq > fourDistFromDoorSq)) {
         return false;
     }
 
-    REFR_LOCK* restrictions = TESObjectREFR_GetLock(reference);
-    if (restrictions && (restrictions->cFlags & 1) && !TESObjectREFR_IsAnOwner(reference, aiFilterData, true, false)) {
-        if (!restrictions->pKey || !Actor_HasObjects(aiFilterData, restrictions->pKey, 0, 1, 0, &filterResult)) {
+    REFR_LOCK* pLock = TESObjectREFR_GetLock(reference);
+    if (pLock && (pLock->cFlags & 1) && !TESObjectREFR_IsAnOwner(reference, aiFilterData, true, false)) {
+        if (!pLock->pKey || !Actor_HasObjects(aiFilterData, pLock->pKey, 0, 1, 0, &eUseItem)) {
             return false;
         }
     }
@@ -3040,14 +3040,14 @@ struct SharedPointer
 SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(SharedPointer* destination, SharedPointer* aRhs)
 {
     BSPathingRequest* newObject = aRhs->object;
-    BSPathingRequest* oldObject = destination->object;
+    BSPathingRequest* ptmp = destination->object;
     if (newObject)
         _InterlockedIncrement(&newObject->uiRefCount);
     destination->object = newObject;
-    if (oldObject)
+    if (ptmp)
     {
-        if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
-            delete oldObject;
+        if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            delete ptmp;
     }
     return destination;
 }
@@ -3064,12 +3064,12 @@ struct BSPathingRequest
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
-	BSPathingRequest* pOld = *apThis;
+	BSPathingRequest* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee
@@ -3130,10 +3130,10 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt32EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt32EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = BGSProcedureFlee_lambda_fd6042d7_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = BGSProcedureFlee_lambda_fd6042d7_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -3329,14 +3329,14 @@ struct RefCounted {
 extern "C" RefCounted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BGSProcedureFlee(RefCounted** self, RefCounted** arPtr)
 {
     RefCounted* incoming = *arPtr;
-    RefCounted* current = *self;
-    if (current != incoming) {
+    RefCounted* ptmp = *self;
+    if (ptmp != incoming) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->m_uiRefCount);
         }
         *self = incoming;
-        if (current != nullptr) {
-            BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(current);
+        if (ptmp != nullptr) {
+            BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(ptmp);
         }
     }
     return self;

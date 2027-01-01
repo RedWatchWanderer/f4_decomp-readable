@@ -84,8 +84,8 @@ template<class Visitor>
 BSContainer::ForEachResult IterateNode(const BSTBTreePolicy_Node* apNode, const Visitor& arFunctor)
 {
     BSContainer::ForEachResult state = BSContainer::Continue;
-    uint32_t remaining = apNode->uiUsedEntries;
-    switch (remaining) {
+    uint32_t uientry = apNode->uiUsedEntries;
+    switch (uientry) {
     case 0:
         return state;
     default: {
@@ -102,7 +102,7 @@ BSContainer::ForEachResult IterateNode(const BSTBTreePolicy_Node* apNode, const 
                 return state;
             ++child;
             ++keyCursor;
-        } while (--remaining);
+        } while (--uientry);
         if (*child)
             state = IterateNode(*child, arFunctor);
     }

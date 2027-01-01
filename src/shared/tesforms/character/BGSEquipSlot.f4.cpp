@@ -361,8 +361,8 @@ bool BGSEquipSlot::Load(TESFile* apFile)
     bool bResult = false;
     if (apFile && apFile->GetTESForm() == EQUP_ID) {
         LoadForm(apFile);
-        for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-            switch (eChunk) {
+        for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+            switch (chunkid) {
             case CHUNK_OBND:
                 LoadObjectBound(apFile);
                 break;
@@ -396,12 +396,12 @@ bool BGSEquipSlot::Load(TESFile* apFile)
                 apFile->GetChunkData(&uiFlags, sizeof(uiFlags));
                 break;
             case CHUNK_PNAM: {
-                uint32_t uiCount = apFile->m_actualChunkSize / sizeof(uint32_t);
-                if (uiCount) {
-                    uint32_t* buffer = static_cast<uint32_t*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiCount * sizeof(uint32_t), 8));
-                    apFile->GetChunkData(buffer, uiCount * sizeof(uint32_t));
-                    ParentSlotA.BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize(uiCount);
-                    for (uint32_t i = 0; i < uiCount; ++i) {
+                uint32_t uicount = apFile->m_actualChunkSize / sizeof(uint32_t);
+                if (uicount) {
+                    uint32_t* buffer = static_cast<uint32_t*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uicount * sizeof(uint32_t), 8));
+                    apFile->GetChunkData(buffer, uicount * sizeof(uint32_t));
+                    ParentSlotA.BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize(uicount);
+                    for (uint32_t i = 0; i < uicount; ++i) {
                         ParentSlotA[i] = reinterpret_cast<BGSEquipSlot*>(static_cast<uintptr_t>(buffer[i]));
                     }
                     MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(buffer);
@@ -493,8 +493,8 @@ public:
 void BGSEquipSlot::InitItemImpl() {
   MemoryContext kContext;
   if (!GetInitialized()) {
-    unsigned int uiCount = ParentSlotA.size;
-    for (unsigned int i = 0; i < uiCount; ++i) {
+    unsigned int uicount = ParentSlotA.size;
+    for (unsigned int i = 0; i < uicount; ++i) {
       unsigned int uitempint = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(ParentSlotA[i]));
       AddCompileIndex(uitempint, GetFile(-1));
       TESForm *pForm = GetFormByNumericID(uitempint);
@@ -503,7 +503,7 @@ void BGSEquipSlot::InitItemImpl() {
       } else {
         ParentSlotA.erase(i);
         --i;
-        --uiCount;
+        --uicount;
       }
     }
     unsigned int uiid = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(pConditionActorValue));

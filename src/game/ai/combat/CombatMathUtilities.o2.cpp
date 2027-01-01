@@ -1230,9 +1230,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -1240,7 +1240,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -1344,9 +1344,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -1354,7 +1354,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -1458,9 +1458,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -1468,7 +1468,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -1572,9 +1572,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -1582,7 +1582,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -1686,9 +1686,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -1696,7 +1696,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -1800,9 +1800,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -1810,7 +1810,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -1914,9 +1914,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -1924,7 +1924,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2028,9 +2028,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2038,7 +2038,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2142,9 +2142,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2152,7 +2152,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2256,9 +2256,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2266,7 +2266,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2370,9 +2370,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2380,7 +2380,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2484,9 +2484,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2494,7 +2494,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2598,9 +2598,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2608,7 +2608,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2712,9 +2712,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2722,7 +2722,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2826,9 +2826,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2836,7 +2836,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -2940,9 +2940,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -2950,7 +2950,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3054,9 +3054,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3064,7 +3064,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3168,9 +3168,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3178,7 +3178,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3282,9 +3282,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3292,7 +3292,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3396,9 +3396,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3406,7 +3406,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3510,9 +3510,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3520,7 +3520,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3624,9 +3624,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3634,7 +3634,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3738,9 +3738,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3748,7 +3748,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3852,9 +3852,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3862,7 +3862,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -3966,9 +3966,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -3976,7 +3976,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4080,9 +4080,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4090,7 +4090,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4194,9 +4194,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4204,7 +4204,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4308,9 +4308,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4318,7 +4318,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4422,9 +4422,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4432,7 +4432,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4536,9 +4536,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4546,7 +4546,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4650,9 +4650,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4660,7 +4660,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4764,9 +4764,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4774,7 +4774,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4878,9 +4878,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -4888,7 +4888,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -4992,9 +4992,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5002,7 +5002,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5106,9 +5106,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5116,7 +5116,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5220,9 +5220,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5230,7 +5230,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5334,9 +5334,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5344,7 +5344,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5448,9 +5448,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5458,7 +5458,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5562,9 +5562,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5572,7 +5572,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5676,9 +5676,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5686,7 +5686,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5790,9 +5790,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5800,7 +5800,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -5904,9 +5904,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -5914,7 +5914,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6018,9 +6018,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6028,7 +6028,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6132,9 +6132,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6142,7 +6142,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6246,9 +6246,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6256,7 +6256,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6360,9 +6360,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6370,7 +6370,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6474,9 +6474,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6484,7 +6484,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6588,9 +6588,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6598,7 +6598,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6702,9 +6702,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6712,7 +6712,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6816,9 +6816,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6826,7 +6826,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -6930,9 +6930,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -6940,7 +6940,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7044,9 +7044,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7054,7 +7054,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7158,9 +7158,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7168,7 +7168,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7272,9 +7272,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7282,7 +7282,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7386,9 +7386,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7396,7 +7396,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7500,9 +7500,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7510,7 +7510,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7614,9 +7614,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7624,7 +7624,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7728,9 +7728,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7738,7 +7738,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7842,9 +7842,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7852,7 +7852,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -7956,9 +7956,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -7966,7 +7966,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8070,9 +8070,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8080,7 +8080,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8184,9 +8184,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8194,7 +8194,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8298,9 +8298,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8308,7 +8308,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8412,9 +8412,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8422,7 +8422,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8526,9 +8526,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8536,7 +8536,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8640,9 +8640,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8650,7 +8650,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8754,9 +8754,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8764,7 +8764,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8868,9 +8868,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8878,7 +8878,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -8982,9 +8982,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -8992,7 +8992,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9096,9 +9096,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9106,7 +9106,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9210,9 +9210,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9220,7 +9220,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9324,9 +9324,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9334,7 +9334,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9438,9 +9438,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9448,7 +9448,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9552,9 +9552,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9562,7 +9562,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9666,9 +9666,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9676,7 +9676,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9780,9 +9780,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9790,7 +9790,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -9894,9 +9894,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -9904,7 +9904,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10008,9 +10008,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10018,7 +10018,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10122,9 +10122,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10132,7 +10132,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10236,9 +10236,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10246,7 +10246,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10350,9 +10350,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10360,7 +10360,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10464,9 +10464,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10474,7 +10474,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10578,9 +10578,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10588,7 +10588,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10692,9 +10692,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10702,7 +10702,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10806,9 +10806,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10816,7 +10816,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -10920,9 +10920,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -10930,7 +10930,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11034,9 +11034,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11044,7 +11044,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11148,9 +11148,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11158,7 +11158,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11262,9 +11262,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11272,7 +11272,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11376,9 +11376,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11386,7 +11386,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11490,9 +11490,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11500,7 +11500,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11604,9 +11604,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11614,7 +11614,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11718,9 +11718,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11728,7 +11728,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11832,9 +11832,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11842,7 +11842,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -11946,9 +11946,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -11956,7 +11956,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12060,9 +12060,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12070,7 +12070,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12174,9 +12174,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12184,7 +12184,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12288,9 +12288,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12298,7 +12298,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12402,9 +12402,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12412,7 +12412,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12516,9 +12516,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12526,7 +12526,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12630,9 +12630,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12640,7 +12640,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12744,9 +12744,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12754,7 +12754,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12858,9 +12858,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12868,7 +12868,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -12972,9 +12972,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -12982,7 +12982,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13086,9 +13086,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13096,7 +13096,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13200,9 +13200,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13210,7 +13210,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13314,9 +13314,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13324,7 +13324,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13428,9 +13428,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13438,7 +13438,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13542,9 +13542,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13552,7 +13552,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13656,9 +13656,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13666,7 +13666,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13770,9 +13770,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13780,7 +13780,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13884,9 +13884,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -13894,7 +13894,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -13998,9 +13998,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14008,7 +14008,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14112,9 +14112,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14122,7 +14122,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14226,9 +14226,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14236,7 +14236,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14340,9 +14340,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14350,7 +14350,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14454,9 +14454,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14464,7 +14464,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14568,9 +14568,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14578,7 +14578,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14682,9 +14682,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14692,7 +14692,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14796,9 +14796,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14806,7 +14806,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -14910,9 +14910,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -14920,7 +14920,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15024,9 +15024,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15034,7 +15034,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15138,9 +15138,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15148,7 +15148,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15252,9 +15252,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15262,7 +15262,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15366,9 +15366,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15376,7 +15376,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15480,9 +15480,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15490,7 +15490,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15594,9 +15594,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15604,7 +15604,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15708,9 +15708,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15718,7 +15718,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15822,9 +15822,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15832,7 +15832,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -15936,9 +15936,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -15946,7 +15946,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16050,9 +16050,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -16060,7 +16060,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16164,9 +16164,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -16174,7 +16174,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16278,9 +16278,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -16288,7 +16288,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16392,9 +16392,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -16402,7 +16402,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16506,9 +16506,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -16516,7 +16516,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16620,9 +16620,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -16630,7 +16630,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16734,9 +16734,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -16744,7 +16744,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -16871,9 +16871,9 @@ bool CheckIntersection<SweptShape<AABB>, SweptShape<Point> >(const SweptShape<AA
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 sup1 = arShape1.Support(dir);
     NiPoint3 sup2 = arShape2.Support(-dir);
@@ -16882,7 +16882,7 @@ bool CheckIntersection<SweptShape<AABB>, SweptShape<Point> >(const SweptShape<AA
       result = 0;
     else if (UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -17138,9 +17138,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17148,7 +17148,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -17252,9 +17252,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17262,7 +17262,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -17366,9 +17366,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17376,7 +17376,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -17480,9 +17480,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17490,7 +17490,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -17594,9 +17594,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17604,7 +17604,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -17708,9 +17708,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17718,7 +17718,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -17822,9 +17822,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17832,7 +17832,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -17936,9 +17936,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -17946,7 +17946,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18050,9 +18050,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18060,7 +18060,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18164,9 +18164,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18174,7 +18174,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18278,9 +18278,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18288,7 +18288,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18392,9 +18392,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18402,7 +18402,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18506,9 +18506,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18516,7 +18516,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18620,9 +18620,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18630,7 +18630,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18734,9 +18734,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_7(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18744,7 +18744,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18848,9 +18848,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18858,7 +18858,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -18962,9 +18962,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -18972,7 +18972,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19076,9 +19076,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19086,7 +19086,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19190,9 +19190,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19200,7 +19200,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19304,9 +19304,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19314,7 +19314,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19418,9 +19418,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19428,7 +19428,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19532,9 +19532,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19542,7 +19542,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19646,9 +19646,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19656,7 +19656,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19760,9 +19760,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19770,7 +19770,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19874,9 +19874,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19884,7 +19884,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -19988,9 +19988,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -19998,7 +19998,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20102,9 +20102,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20112,7 +20112,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20216,9 +20216,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20226,7 +20226,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20330,9 +20330,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20340,7 +20340,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20444,9 +20444,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20454,7 +20454,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20558,9 +20558,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20568,7 +20568,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20672,9 +20672,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20682,7 +20682,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20786,9 +20786,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20796,7 +20796,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -20900,9 +20900,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -20910,7 +20910,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21014,9 +21014,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21024,7 +21024,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21128,9 +21128,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21138,7 +21138,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21242,9 +21242,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21252,7 +21252,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21356,9 +21356,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21366,7 +21366,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21470,9 +21470,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21480,7 +21480,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21584,9 +21584,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21594,7 +21594,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21698,9 +21698,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_6(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21708,7 +21708,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21812,9 +21812,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21822,7 +21822,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -21926,9 +21926,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_4(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -21936,7 +21936,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -22040,9 +22040,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -22050,7 +22050,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -22154,9 +22154,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -22164,7 +22164,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -22268,9 +22268,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -22278,7 +22278,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -22382,9 +22382,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -22392,7 +22392,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();
@@ -22496,9 +22496,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
         dir.z = z;
     }
     char result = -1;
-    uint32_t step = 0;
+    uint32_t uiiterations = 0;
     while (result == -1) {
-        if (step >= 20)
+        if (uiiterations >= 20)
             break;
         simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(&support, arShape1, arShape2, &dir));
         NiPoint3& last = simplex.Back();
@@ -22506,7 +22506,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
             result = 0;
         else if (CombatMathUtilities_UpdateSimplex(&simplex, &dir))
             result = 1;
-        ++step;
+        ++uiiterations;
     }
     bool hit = result == 1;
     simplex.Release();

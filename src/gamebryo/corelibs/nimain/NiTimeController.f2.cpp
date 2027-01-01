@@ -99,23 +99,23 @@ float NiTimeController::ComputeScaledTime(float time) {
 
     switch (cycle) {
     case Loop: {
-      float duration = high - low;
-      if (duration != 0.0f) {
-        fScaledTime = low + fmodf(fScaledTime - low, duration);
+      float fSpan = high - low;
+      if (fSpan != 0.0f) {
+        fScaledTime = low + fmodf(fScaledTime - low, fSpan);
         if (fScaledTime < low)
-          fScaledTime += duration;
+          fScaledTime += fSpan;
       } else
         fScaledTime = low;
       break;
     }
     case Reverse: {
-      float duration = high - low;
-      if (duration != 0.0f) {
-        float fDoubleSpan = 2.0f * duration;
+      float fSpan = high - low;
+      if (fSpan != 0.0f) {
+        float fDoubleSpan = 2.0f * fSpan;
         delta = fmodf(fScaledTime, fDoubleSpan);
         if (delta < 0.0f)
           delta += fDoubleSpan;
-        fScaledTime = delta > duration ? (fDoubleSpan - delta) + low : low + delta;
+        fScaledTime = delta > fSpan ? (fDoubleSpan - delta) + low : low + delta;
       } else
         fScaledTime = low;
       break;

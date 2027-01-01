@@ -405,12 +405,12 @@ bool CompareArrays(const BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocat
                    const BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>& arOtherArray,
                    const ArrayEqualFunctor<HUDExplosiveIndicatorData, HUDExplosiveIndicatorData>& arFunctor)
 {
-    bool equal = false;
+    bool bsame = false;
     if (arOtherArray.size == arArray.size) {
-        equal = true;
-        for (unsigned i = 0; i < arArray.size && equal; ++i)
-            equal = arFunctor(arArray[i], arOtherArray[i]);
+        bsame = true;
+        for (unsigned i = 0; i < arArray.size && bsame; ++i)
+            bsame = arFunctor(arArray[i], arOtherArray[i]);
     }
-    return equal;
+    return bsame;
 }
 }   // namespace ns_CompareArrays_HUDExplosiveIndicatorData

@@ -95,15 +95,15 @@ void bhkWorld::BuildClothJobsForStep(BSJobs::JobList* apJobList, bool (*apFilter
     hkMonitorStream* pStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     MonitorTimer(pStream, "TtbhkWorld::BuildClothJobsForStep");
     if (apJobList) {
-        for (unsigned int iIteration = 0; iIteration < bhkWorld_uiNumClothStepsS; ++iIteration) {
+        for (unsigned int ui = 0; ui < bhkWorld_uiNumClothStepsS; ++ui) {
             for (int i = 0; i < BSClothJobs_ClothJobA_m_size; ++i) {
                 ClothInstance* pInstance = BSClothJobs_ClothJobA[i].pInstance;
-                BSClothUtils::BSTransformSet* pSet = pInstance->TransformSets.m_size ? pInstance->TransformSets.m_data[0] : nullptr;
-                if (!apFilter || apFilter(pSet)) {
+                BSClothUtils::BSTransformSet* ptransformSet = pInstance->TransformSets.m_size ? pInstance->TransformSets.m_data[0] : nullptr;
+                if (!apFilter || apFilter(ptransformSet)) {
                     apJobList->AddJob(BSClothJobs::SolveClothJob, (void*)(int64_t)i, nullptr);
                 }
             }
-            if (iIteration < bhkWorld_uiNumClothStepsS - 1) {
+            if (ui < bhkWorld_uiNumClothStepsS - 1) {
                 apJobList->InsertSyncPoint(BSJobs::SYNC_FENCE);
                 apJobList->InsertSyncPoint(BSJobs::SYNC_BARRIER);
             }

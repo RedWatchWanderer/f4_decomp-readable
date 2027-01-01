@@ -368,21 +368,21 @@ void CombatBehaviorAdvance::Enter() {
   controller = CurrentController();
   CombatRange advanceRanges;
   CombatAIFormulas_CalcAdvanceRanges(attacker, target, advanceRanges);
-  const float reach = controller->GetOptimalMinRange();
+  const float foptimalRange = controller->GetOptimalMinRange();
   spTargetLocationSearch =
       new (AllocateObject<CombatTargetLocationSearch>())
-          CombatTargetLocationSearch(attacker, target, advanceRanges.GetMin() + reach);
+          CombatTargetLocationSearch(attacker, target, advanceRanges.GetMin() + foptimalRange);
   spTargetLocationSearchResult = new (AllocateObject<CombatTargetLocationSearchResult>())
       CombatTargetLocationSearchResult(spTargetLocationSearch);
-  CombatPathDestinationActor destination(target, advanceRanges.GetMin() + reach);
+  CombatPathDestinationActor destination(target, advanceRanges.GetMin() + foptimalRange);
   spPath = CreateCombatPath(
       attacker, CombatPathingGoalPolicyFindTargetLocation(spTargetLocationSearch), destination,
       CombatPathingSearchPolicyStandard(), 0x20002);
 
   void *memory = AllocateObject<CombatApproachTargetPathController>();
   spPath->AddPathController(new (memory) CombatApproachTargetPathController(
-      CurrentController()->GetTargetHandle(), advanceRanges.GetMin() + reach,
-      advanceRanges.GetMax() + reach));
+      CurrentController()->GetTargetHandle(), advanceRanges.GetMin() + foptimalRange,
+      advanceRanges.GetMax() + foptimalRange));
   CombatPath *path = spPath;
   const float interval = fCombatAdvancePathRetryTime_uValue_str;
   path->RetryTimer.fStartTime = AITimer_fTimer;

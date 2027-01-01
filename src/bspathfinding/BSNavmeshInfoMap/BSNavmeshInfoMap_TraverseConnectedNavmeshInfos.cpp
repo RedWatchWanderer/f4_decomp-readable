@@ -200,29 +200,29 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(const BSNavmeshInfo& arStar
     BSScrapList<const BSNavmeshInfo*> pending;
     pending.PushBack(&arStartInfo);
     while (!pending.IsEmpty()) {
-        const BSNavmeshInfo* pinfo = pending.Front();
+        const BSNavmeshInfo* rinfo = pending.Front();
         pending.PopFront();
-        for (unsigned short i = 0; i < pinfo->GetConnectionCount(); ++i) {
-            const BSNavmeshInfo* pconnected = GetNavmeshInfo(pinfo->GetConnection(i));
+        for (unsigned short i = 0; i < rinfo->GetConnectionCount(); ++i) {
+            const BSNavmeshInfo* pconnected = GetNavmeshInfo(rinfo->GetConnection(i));
             if (pconnected) {
-                if (arVisitor.TraversePortal(pinfo, pconnected, i >= arStartInfo.usPreferredStartIndex) == 1)
+                if (arVisitor.TraversePortal(rinfo, pconnected, i >= arStartInfo.usPreferredStartIndex) == 1)
                     pending.PushBack(pconnected);
             } else {
                 char navmeshInfoBuffer[260];
-                pinfo->PrintDebugText(navmeshInfoBuffer, 260);
+                rinfo->PrintDebugText(navmeshInfoBuffer, 260);
             }
         }
-        for (unsigned short door = 0; door < pinfo->usConnectedDoorCount; ++door) {
-            BSTSmartPointer<BSPathingDoor> spdoor(pinfo->pConnectedDoorsA[door]);
+        for (unsigned short door = 0; door < rinfo->usConnectedDoorCount; ++door) {
+            BSTSmartPointer<BSPathingDoor> spdoor(rinfo->pConnectedDoorsA[door]);
             bool bduplicate = false;
             for (unsigned short other = 0; other < door && !bduplicate; ++other) {
-                if (IsSameDoor(pinfo->pConnectedDoorsA[other], spdoor))
+                if (IsSameDoor(rinfo->pConnectedDoorsA[other], spdoor))
                     bduplicate = true;
             }
             if (bduplicate) {
                 char navmeshInfoBuffer[260];
                 char doorBuffer[260];
-                pinfo->PrintDebugText(navmeshInfoBuffer, 260);
+                rinfo->PrintDebugText(navmeshInfoBuffer, 260);
                 PrintDoorDebugText(spdoor, doorBuffer, 260);
             } else {
                 BSTSmartPointer<BSPathingDoor> spmatchingDoor;
@@ -230,16 +230,16 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(const BSNavmeshInfo& arStar
                 BSPathingLocation_ctor(&matchingDoorLoc);
                 if (spdoor && spdoor->GetLocation(matchingDoorLoc) &&
                     spdoor->GetMatchingDoor(spmatchingDoor) && BSPathingLocation_ResolveNavMeshInfoOnly(&matchingDoorLoc)) {
-                    const BSNavmeshInfo* pconnected = BSPathingLocation_GetBestNavMeshInfo(&matchingDoorLoc);
-                    if (pconnected) {
-                        if (arVisitor.TraverseDoor(pinfo, spdoor, spmatchingDoor, pconnected) == 1)
-                            pending.PushBack(pconnected);
+                    const BSNavmeshInfo* pmatchingNavmeshInfo = BSPathingLocation_GetBestNavMeshInfo(&matchingDoorLoc);
+                    if (pmatchingNavmeshInfo) {
+                        if (arVisitor.TraverseDoor(rinfo, spdoor, spmatchingDoor, pmatchingNavmeshInfo) == 1)
+                            pending.PushBack(pmatchingNavmeshInfo);
                     }
                 } else {
                     char navmeshInfoBuffer[260];
                     char doorBuffer[260];
                     char matchingDoorBuffer[260];
-                    pinfo->PrintDebugText(navmeshInfoBuffer, 260);
+                    rinfo->PrintDebugText(navmeshInfoBuffer, 260);
                     PrintDoorDebugText(spdoor, doorBuffer, 260);
                     PrintDoorDebugText(spmatchingDoor, matchingDoorBuffer, 260);
                 }

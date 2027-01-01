@@ -392,14 +392,14 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier *apMod) {
     return;
   InstanceList *head = &tes_2->modifiers;
   while (head) {
-    ImageSpaceModifierInstance *instance = head->m_item.ptr;
-    if (instance && instance->methods->GetInstanceForm(instance) &&
-        instance->methods->GetInstanceForm(instance)->pImageSpaceMod == apMod) {
-      _InterlockedIncrement(&instance->refCount);
+    ImageSpaceModifierInstance *pinstance = head->m_item.ptr;
+    if (pinstance && pinstance->methods->GetInstanceForm(pinstance) &&
+        pinstance->methods->GetInstanceForm(pinstance)->pImageSpaceMod == apMod) {
+      _InterlockedIncrement(&pinstance->refCount);
       InstanceList *next = head->m_pkNext;
       if (next || head->m_item.ptr) {
         InstanceList *node = head, *prev = head;
-        while (node && node->m_item.ptr != instance) {
+        while (node && node->m_item.ptr != pinstance) {
           prev = node;
           node = node->m_pkNext;
         }
@@ -429,7 +429,7 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier *apMod) {
           }
         }
       }
-      instance->Release();
+      pinstance->Release();
     } else
       head = head->m_pkNext;
   }
@@ -1061,27 +1061,27 @@ ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float afDis
                                              int aMode, float afStrength,
                                              float afDuration) {
   AllocationContext scope(31);
-  ImageSpaceModifierInstanceDOF *result =
+  ImageSpaceModifierInstanceDOF *pinstance =
       new ImageSpaceModifierInstanceDOF(afStrength, afDuration);
-  if (result) {
-    result->kData.mode = float(aMode);
-    result->kData.strength = afStrength;
-    result->kData.focus.set(Point2(afDistance, afRange));
-    result->kData.nearRange = afVignetteRadius;
-    result->kData.farRange = afVignetteStrength;
-    _InterlockedIncrement(&result->m_uiRefCount);
+  if (pinstance) {
+    pinstance->kData.mode = float(aMode);
+    pinstance->kData.strength = afStrength;
+    pinstance->kData.focus.set(Point2(afDistance, afRange));
+    pinstance->kData.nearRange = afVignetteRadius;
+    pinstance->kData.farRange = afVignetteStrength;
+    _InterlockedIncrement(&pinstance->m_uiRefCount);
     ModifierList *tail = &tes_2->modifiers;
     tail = tail->last();
     if (tail->item)
-      tail->next = new ModifierList(result);
+      tail->next = new ModifierList(pinstance);
     else {
-      _InterlockedIncrement(&result->m_uiRefCount);
-      tail->item = result;
+      _InterlockedIncrement(&pinstance->m_uiRefCount);
+      tail->item = pinstance;
     }
-    result->release();
+    pinstance->release();
   }
   scope.restore();
-  return result;
+  return pinstance;
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_Trigger
 
@@ -1321,10 +1321,10 @@ extern TES* tes_2;
 ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStrength, float afRampup,
         float afStart, float afRampdown, float afDownStart, const NiPoint2& aCenter, float afDuration) {
     MemoryContext scope(31);
-    ImageSpaceModifierInstanceRB* instance = new ImageSpaceModifierInstanceRB(afStrength, afRampup, afStart,
+    ImageSpaceModifierInstanceRB* pinstance = new ImageSpaceModifierInstanceRB(afStrength, afRampup, afStart,
         afRampdown, afDownStart, aCenter, afDuration);
-    if (instance) {
-        InstanceList entry = {instance, 0};
+    if (pinstance) {
+        InstanceList entry = {pinstance, 0};
         InstanceList* tail = &tes_2->modifiers;
         while (tail->m_pkNext) tail = tail->m_pkNext;
         if (tail->m_item.ptr)
@@ -1332,7 +1332,7 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStre
         else
             tail->m_item = entry.m_item;
     }
-    return instance;
+    return pinstance;
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiPoint2
 

@@ -421,9 +421,9 @@ public:
 bool TESObject_ReplaceModel(TESObject* self)
 {
     ContextSave save(100);
-    void* target = self->GetTarget(0);
+    void* pData3D = self->GetTarget(0);
     NiUpdateData UpdateData;
-    ProcessForwardableRequest(target, &UpdateData);
+    ProcessForwardableRequest(pData3D, &UpdateData);
     save.Restore();
     return true;
 }
@@ -1873,10 +1873,10 @@ Mesh* TESModelDB_ExistsIn(const char* path);
 
 Mesh* TESBoundObject_GetLODObjectExists(TESForm* form)
 {
-    const char* modelPath = TESModel_GetModel_TESForm(form);
+    const char* pworldFilename = TESModel_GetModel_TESForm(form);
     char pnewFileName[260];
     strcpy_s(pnewFileName, sizeof(pnewFileName), "Data\\Meshes\\");
-    strcat_s(pnewFileName, sizeof(pnewFileName), modelPath);
+    strcat_s(pnewFileName, sizeof(pnewFileName), pworldFilename);
 
     const size_t pathLength = strlen(pnewFileName);
     strcpy_s(pnewFileName + pathLength - 4, sizeof(pnewFileName) - pathLength, "_lod.NIF");

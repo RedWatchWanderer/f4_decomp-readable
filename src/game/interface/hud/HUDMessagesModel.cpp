@@ -263,8 +263,8 @@ BSEventNotifyControl HUDMessagesModel::ProcessEvent(
 
     if (!PlayerCharacter_ScopedInventoryChangeMessageContext_IsMessageSuppressed())
     {
-        bool bAdded = (arEvent.eChangeType == HUDInventoryChangeMessageEvent::kItemAdded);
-        const char* pSuffix = bAdded ? sAddItemtoInventory_uValue_str : sRemoveItemfromInventory_uValue_str;
+        bool added = (arEvent.eChangeType == HUDInventoryChangeMessageEvent::kItemAdded);
+        const char* pSuffix = added ? sAddItemtoInventory_uValue_str : sRemoveItemfromInventory_uValue_str;
         const char* pName = arEvent.FullDisplayName.QString();
 
         BSStaticStringT_260 messageString;
@@ -287,7 +287,7 @@ BSEventNotifyControl HUDMessagesModel::ProcessEvent(
         if (!PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed())
         {
             InventoryAudioHandler* pHandler = pPlayer_2;
-            ((PlayInventorySoundFn)pHandler->vtable[0xc6])(pHandler, arEvent.pBoundObject, bAdded, 0);
+            ((PlayInventorySoundFn)pHandler->vtable[0xc6])(pHandler, arEvent.pBoundObject, added, 0);
         }
     }
 
@@ -655,36 +655,36 @@ struct SearchContext {
 
 uint32_t BSTObjectArena_ForEach_ThrottleMessageData(BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* queue, SearchContext* aFunctor)
 {
-    uint32_t result = 1;
-    BSTObjectArena_Page* chunk = queue->pHead;
+    uint32_t eresult = 1;
+    BSTObjectArena_Page* pcurr = queue->pHead;
     uint32_t uinumObj = queue->Size;
-    Object* cursor = queue->pCurrHeadPos;
-    Object* bufferEnd = chunk->cBuffer + 8;
+    Object* pobj = queue->pCurrHeadPos;
+    Object* pend = pcurr->cBuffer + 8;
 
     while (uinumObj != 0)
     {
         --uinumObj;
-        if (result != 1)
+        if (eresult != 1)
             break;
 
         void* needle = *aFunctor->arMessageText;
-        bool equal = cursor->value == needle;
+        bool equal = pobj->value == needle;
         *aFunctor->isThrottled = equal;
-        result = (*aFunctor->isThrottled == 0);
+        eresult = (*aFunctor->isThrottled == 0);
 
-        ++cursor;
-        if (cursor >= bufferEnd)
+        ++pobj;
+        if (pobj >= pend)
         {
-            chunk = chunk->pNext;
-            if (chunk != 0)
+            pcurr = pcurr->pNext;
+            if (pcurr != 0)
             {
-                cursor = chunk->cBuffer;
-                bufferEnd = chunk->cBuffer + 8;
+                pobj = pcurr->cBuffer;
+                pend = pcurr->cBuffer + 8;
             }
         }
     }
 
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_8eb1f9c2
 
@@ -2240,15 +2240,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_HUDInventoryChangeMessageEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_HUDInventoryChangeMessageEvent
 
@@ -2263,15 +2263,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_ShowHUDMessageEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowHUDMessageEvent_BSTArrayHeapAllocator_Add
 
@@ -4200,10 +4200,10 @@ void* BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve(BSTOb
             pool->pCurrHeadPos = block;
         }
     }
-    char* item = pool->pCurrAddPos;
+    char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = item + 0x18;
-    return item;
+    pool->pCurrAddPos = presult + 0x18;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve
 
@@ -4256,10 +4256,10 @@ void* BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve(BSTOb
             pool->pCurrHeadPos = block;
         }
     }
-    char* item = pool->pCurrAddPos;
+    char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = item + 0x18;
-    return item;
+    pool->pCurrAddPos = presult + 0x18;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve
 

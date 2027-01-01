@@ -1144,9 +1144,9 @@ template<> template<>
 // src: PC_PDB_2019 0x140b7c160
 void BSTArray<Button, BSTSmallArrayHeapAllocator<128> >::ConstructItems<const Button&>(
     unsigned aiStartIndex, unsigned aiCount, const Button& aP0) {
-    Button* next = static_cast<Button*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Button(aP0);
+    Button* ploc = static_cast<Button*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Button(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_MultiActivateManager
 

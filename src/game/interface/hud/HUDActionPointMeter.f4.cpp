@@ -386,8 +386,8 @@ class HUDActorValueMeterBase { protected: virtual bool ProcessHUDMessage(const H
 class HUDActionPointMeter : public HUDActorValueMeterBase { virtual bool ProcessHUDMessage(const HUDDataBase&); };
 // src: PC_PDB_2019 0x140a037a0
 bool HUDActionPointMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase) {
-    bool handled=HUDActorValueMeterBase::ProcessHUDMessage(arHUDDataBase);
-    if(!handled && arHUDDataBase.eClassType==2) {
+    bool bretVal=HUDActorValueMeterBase::ProcessHUDMessage(arHUDDataBase);
+    if(!bretVal && arHUDDataBase.eClassType==2) {
         Scaleform::GFx::Value gfxsegmentArray;
         display.GetParentMovie().CreateArray(&gfxsegmentArray);
         const SegmentData& segments=static_cast<const SegmentData&>(arHUDDataBase);
@@ -396,9 +396,9 @@ bool HUDActionPointMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase) {
             gfxsegmentArray.PushBack(gfxdata);
         }
         display.Invoke("AddSegments",0,&gfxsegmentArray,1);
-        handled=true;
+        bretVal=true;
     }
-    return handled;
+    return bretVal;
 }
 }   // namespace ns_HUDActionPointMeter_ProcessHUDMessage
 

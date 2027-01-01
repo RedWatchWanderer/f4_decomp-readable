@@ -448,8 +448,8 @@ bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data*
 
     buffer.reader.pLoc = buffer.storage.BufferA;
     buffer.reader.usVersion = subrecord.m_currentform_sFormVersion;
-    bool loaded = TESFile_GetChunkData_uint(file, buffer.storage.BufferA, buffer.storage.uiSize);
-    if (loaded)
+    bool bres = TESFile_GetChunkData_uint(file, buffer.storage.BufferA, buffer.storage.uiSize);
+    if (bres)
     {
         int32_t base = 0;
         uint32_t length = 0;
@@ -460,7 +460,7 @@ bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data*
     }
 
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return loaded;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data
 

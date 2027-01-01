@@ -1939,21 +1939,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1414ac9b0
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -1973,20 +1973,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSAnimationDBData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BSAnimationDBData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -2138,21 +2138,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1414acca0
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -2172,20 +2172,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSAnimationDBData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BSAnimationDBData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -2248,14 +2248,14 @@ ErrorCode EntryDBBase::QueueToStreamer(char const* apNameText, Entry* apEntry, u
 {
     Streamer& streamer = EStreamer;
     CArgs cargs(arUserArgs, BSFixedString(apNameText));
-    const unsigned int lowerPriority = aPriority ? aPriority - 1 : 0;
-    ErrorCode result = kStreamed;
+    const unsigned int popPriority = aPriority ? aPriority - 1 : 0;
+    ErrorCode eresult = kStreamed;
 
     if (!BSResource_Streamer_Request_BSAnimationDBData(&streamer, apEntry, aPriority, &cargs)) {
         for (;;) {
-            if (!BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(this, lowerPriority, true)) {
+            if (!BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(this, popPriority, true)) {
                 BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(this, apEntry, &cargs, false);
-                result = (apEntry->Ctrl & 0x70000000) != 0x30000000 ? kLoad : kNone;
+                eresult = (apEntry->Ctrl & 0x70000000) != 0x30000000 ? kLoad : kNone;
                 break;
             }
             if (!BSResource_Streamer_Request_BSAnimationDBData(&streamer, apEntry, aPriority, &cargs))
@@ -2263,7 +2263,7 @@ ErrorCode EntryDBBase::QueueToStreamer(char const* apNameText, Entry* apEntry, u
             break;
         }
     }
-    return result;
+    return eresult;
 }
 
 } // namespace BSResource

@@ -583,12 +583,12 @@ public:
 
 void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
 {
-    Actor& actor = arContext.QActor();
-    BGSProcedureHeadtrackExecState& execState = static_cast<BGSProcedureHeadtrackExecState&>(arContext.QExecState());
-    AIProcess* pproc = actor.pCurrentProcess;
+    Actor& ractor = arContext.QActor();
+    BGSProcedureHeadtrackExecState& rexecState = static_cast<BGSProcedureHeadtrackExecState&>(arContext.QExecState());
+    AIProcess* pproc = ractor.pCurrentProcess;
     if (!pproc)
         return;
-    const PROCESS_TYPE level = actor.GetProcessLevel();
+    const PROCESS_TYPE level = ractor.GetProcessLevel();
     if (level != PROCESS_TYPE_HIGH && level != PROCESS_TYPE_MIDDLE_HIGH)
         return;
 
@@ -596,10 +596,10 @@ void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
     if (!ptargetData)
         return;
 
-    const bool bInitialized = execState.bInitialized;
-    execState.bInitialized = true;
-    const float fRemainingTime = execState.TimeToPickNewTarget.RemainingTime();
-    AITargetContext targContext(actor, arContext.QQuest());
+    const bool bInitialized = rexecState.bInitialized;
+    rexecState.bInitialized = true;
+    const float fRemainingTime = rexecState.TimeToPickNewTarget.RemainingTime();
+    AITargetContext targContext(ractor, arContext.QQuest());
     if (fRemainingTime <= 0.0f)
     {
         const BGSPackageDataFloat* minTime = static_cast<const BGSPackageDataFloat*>(Parameters.GetParam(2, arContext.QPackageData()));
@@ -612,7 +612,7 @@ void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
             fMaxTime = 0.0f;
         if (fMinTime > 0.0f || fMaxTime > 0.0f)
         {
-            execState.TimeToPickNewTarget.SetRemainingTime(BSRandom::Float(fMinTime, fMaxTime));
+            rexecState.TimeToPickNewTarget.SetRemainingTime(BSRandom::Float(fMinTime, fMaxTime));
             if (bInitialized)
             {
                 do
@@ -627,18 +627,18 @@ void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(ptargetData->GetRefOrContainer(targContext));
     if (sptarget)
     {
-        pproc->SetProcedureHeadTrackTarget(&actor, sptarget);
+        pproc->SetProcedureHeadTrackTarget(&ractor, sptarget);
         const BGSPackageDataBool* rotate = static_cast<const BGSPackageDataBool*>(Parameters.GetParam(4, arContext.QPackageData()));
         const bool bRotate = rotate ? rotate->QData() : false;
         const BGSPackageDataBool* sceneRotation = static_cast<const BGSPackageDataBool*>(Parameters.GetParam(1, arContext.QPackageData()));
         const bool bSceneRotation = sceneRotation ? sceneRotation->QData() : false;
         if (bRotate)
         {
-            if (!actor.IsPathing())
+            if (!ractor.IsPathing())
             {
                 const float fTolerance = fDefaultAngleTolerance.uValue.f * DEG_TO_RAD_BGSProcedureHeadtrack;
-                NiPoint3 toTarget = sptarget->data.Location - actor.GetLocationOnActor();
-                float fAngle = toTarget.GetZAngleFromVector() - actor.GetHeading();
+                NiPoint3 toTarget = sptarget->data.Location - ractor.GetLocationOnActor();
+                float fAngle = toTarget.GetZAngleFromVector() - ractor.GetHeading();
                 if (fAngle != 0.0f)
                 {
                     if (fAngle < 0.0f)
@@ -656,12 +656,12 @@ void BGSProcedureHeadtrack::Process(BGSProcessContext& arContext) const
                 if (fabs(fAngle) < fTolerance)
                     arContext.SetNodeSucceeded();
                 else
-                    actor.RequestRotate(sptarget->data.Location, fTolerance);
+                    ractor.RequestRotate(sptarget->data.Location, fTolerance);
             }
         }
         else if (bSceneRotation)
         {
-            actor.SetSceneRotationHeadTrack(true);
+            ractor.SetSceneRotationHeadTrack(true);
         }
     }
     else

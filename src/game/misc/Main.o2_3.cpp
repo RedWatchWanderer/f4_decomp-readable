@@ -401,9 +401,9 @@ bool Main_StartUp()
         threads = 4;
     }
     iNumHWThreads_uValue_str = threads;
-    void* wnd = FindWindowA(pAppClassName, 0);
-    if (wnd) {
-        SetForegroundWindow(wnd);
+    void* hFindWnd = FindWindowA(pAppClassName, 0);
+    if (hFindWnd) {
+        SetForegroundWindow(hFindWnd);
         return false;
     }
     FillUserNameGlobal(pAppClassName);
@@ -466,7 +466,7 @@ bool Main_StartUp()
     BSSystemUtility_QInstance();
     BSGameDataSystemUtility_QInstance()->FindAndRegisterDLC(bAutoloadDLC_uValue_str);
     BSResource_SetAllowRuntimeStreamCreation(bInvalidateOlderFiles_uValue_str);
-    int jobs = iMaxJobThreads_uValue_str;
+    int uimaxThreads = iMaxJobThreads_uValue_str;
     TESModelDB_InitSDM();
     BSStaticTriShapeDB_InitSDM();
     BSFaceGenDB_InitSDM();
@@ -600,7 +600,7 @@ bool Main_StartUp()
     etMemContextS = saved;
     BSJobs_SetCallback(HavokSystem_HavokStackFunc);
     BSJobs_SetThreadEntryCallback(ThreadEntryFunc);
-    BSJobs_InitSystem(0, 0, jobs);
+    BSJobs_InitSystem(0, 0, uimaxThreads);
     BSTextureArray_InitSDM();
     BSShaderSDM_InitSDM();
     BSCullingGroup_InitSDM();
@@ -684,13 +684,13 @@ bool Main_StartUp()
     appMain->bOnIdle = true;
     bool windowed = bSkipStreamInstall_uValue_str;
     BSGameStreamUtility_QInstance()->Setup(windowed, 0, 0, 0, 0, false, false);
-    bool ready = BSGameStreamUtility_QInstance()->doGetAllGameDataAvailable();
-    pMoviePlayer->StreamingInstallComplete = ready;
-    if (!Main_bGameDataLoaded && ready) {
+    bool dataAvailable = BSGameStreamUtility_QInstance()->doGetAllGameDataAvailable();
+    pMoviePlayer->StreamingInstallComplete = dataAvailable;
+    if (!Main_bGameDataLoaded && dataAvailable) {
         InitGameDataThread_Start();
     }
     if (startGame) {
-        if (ready) {
+        if (dataAvailable) {
             MainMenu_OpenMainMenu(true);
         } else {
             StreamingInstallMenu_OpenStreamingInstallMenu();
@@ -904,7 +904,7 @@ void Main::Swap()
     uint32_t surface = 0;
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, surface + 3, surface, false);
 
-    bool queued = MenuControls_IsScreenshotQueued(BSTSingletonSDMBase_pinstanceS_MenuControls);
+    bool bscreenshot = MenuControls_IsScreenshotQueued(BSTSingletonSDMBase_pinstanceS_MenuControls);
     if (Main_bGameSystemsShouldUpdate && pPlayer_2 && pPlayer_2->vtable->unk460(pPlayer_2) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -952,7 +952,7 @@ void Main::Swap()
         UI_EndRender(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
     }
 
-    if (queued)
+    if (bscreenshot)
     {
         ImageSpaceManager_Copy(0, 0x3f);
         uint32_t mode = 3;
@@ -1348,15 +1348,15 @@ void Main::OnIdle()
             }
             else
             {
-                TESObjectCELL* cell = pPlayer_2->pParentCell;
-                if (cell && cell != plastchecked && !(cell->cellFlags & 1))
+                TESObjectCELL* pcell = pPlayer_2->pParentCell;
+                if (pcell && pcell != plastchecked && !(pcell->cellFlags & 1))
                 {
-                    if (!TESObjectCELL_HasLoadedCombinedObjects(cell) || (!BSPreCulledObjects_QTempDisabled() && !BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, cell->iFormID)))
+                    if (!TESObjectCELL_HasLoadedCombinedObjects(pcell) || (!BSPreCulledObjects_QTempDisabled() && !BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, pcell->iFormID)))
                     {
                         bwaitingonfreezeframe = true;
                         bFreezeFrameForced = true;
                     }
-                    plastchecked = cell;
+                    plastchecked = pcell;
                 }
             }
         }

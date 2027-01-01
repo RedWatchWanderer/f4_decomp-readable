@@ -1331,7 +1331,7 @@ private:
 // src: PC_PDB_2019 0x1424a7c30
 void PathManagerImpl::CancelCurrentPathsAndPause() throw()
 {
-    BSAutoLock<BSSpinLock> kUpdateLock(UpdateSpinLock);
+    BSAutoLock<BSSpinLock> lock(UpdateSpinLock);
 
     Server.bOpen = false;
     SetEvent(Server.HaveWork);
@@ -1340,7 +1340,7 @@ void PathManagerImpl::CancelCurrentPathsAndPause() throw()
     ProcessTaskletMessages();
 
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kMapLock(RequestDataMapLock);
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> locker(RequestDataMapLock);
         ClearDataMapFunctor kFunctor;
         RequestToTaskletDataMap.KillTable(kFunctor, false);
     }
@@ -1645,30 +1645,30 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
+                        pentry->pNext = 0;
+                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
                     } else {
-                        entry->pNext = 0;
-                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -1714,14 +1714,14 @@ struct BSTArray_BSPathingNode_BSScrapArrayAllocator
 
 void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator(BSTArray_BSPathingNode_BSScrapArrayAllocator* array, uint32_t aiStartIndex, uint32_t aiCount, const BSPathingNode& aP0)
 {
-    BSPathingNode* destination = array->pBuffer + aiStartIndex;
+    BSPathingNode* ploc = array->pBuffer + aiStartIndex;
     if (aiCount != 0)
     {
         size_t remaining = aiCount;
         do
         {
-            new (destination) BSPathingNode(aP0);
-            ++destination;
+            new (ploc) BSPathingNode(aP0);
+            ++ploc;
         }
         while (--remaining != 0);
     }
@@ -1858,10 +1858,10 @@ bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::CopyTo<BSPathingNode, BSScr
             || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arDestArray), uiCapacity, size, sizeof(BSPathingNode)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (const BSPathingNode& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                 {
                     BSPathingNode& rDest = arDestArray[uiIndex++];
                     BSPathingLocation_operator_assign(&rDest.Location, &rItem.Location);
@@ -2368,18 +2368,18 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, void** value);
 
 int BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = map->buckets;
-    if (entry != 0) {
+    BSTScatterTableEntry* pentry = map->buckets;
+    if (pentry != 0) {
         uint32_t uisize = map->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry, &entry->Value);
-                    entry->pNext = 0;
-                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
+                if (pentry->pNext != 0) {
+                    aFunctor(pentry, &pentry->Value);
+                    pentry->pNext = 0;
+                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2433,18 +2433,18 @@ struct HashMap {
 
 int BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = map->buckets;
-    if (entry != 0) {
+    BSTScatterTableEntry* pentry = map->buckets;
+    if (pentry != 0) {
         uint32_t uisize = map->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext != 0) {
-                    ClearDataMapFunctor_operator_call(aFunctor, entry->Key, &entry->Value);
-                    entry->pNext = 0;
-                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->Value);
+                if (pentry->pNext != 0) {
+                    ClearDataMapFunctor_operator_call(aFunctor, pentry->Key, &pentry->Value);
+                    pentry->pNext = 0;
+                    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pentry->Value);
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2530,13 +2530,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_PathingTaskData* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -2550,18 +2550,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PathingTaskData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

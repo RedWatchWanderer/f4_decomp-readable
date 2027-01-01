@@ -113,13 +113,13 @@ void ExtraDataList::RemoveRunOnceDayPackage(TESPackage* apPackage)
     ExtraRunOncePacks* pExtra = static_cast<ExtraRunOncePacks*>(ExtraDataList_GetExtraData(this, kExtraData_RunOncePacks));
     if (pExtra) {
         for (BSSimpleList<RunOncePackage*>* plist = pExtra->pPackages; plist; plist = plist->m_pkNext) {
-            RunOncePackage* pRunOnce = plist->m_item;
-            if (!pRunOnce)
+            RunOncePackage* pRun = plist->m_item;
+            if (!pRun)
                 return;
-            if (pRunOnce->pPackage == apPackage) {
+            if (pRun->pPackage == apPackage) {
                 ScopedMemoryContext context(94);
-                RemoveItem(pExtra->pPackages, pRunOnce);
-                delete pRunOnce;
+                RemoveItem(pExtra->pPackages, pRun);
+                delete pRun;
                 return;
             }
         }
@@ -419,8 +419,8 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
         if (!pNode->m_pkNext && !pNode->m_item) {
             break;
         }
-        REF_ACTIVATE_DATA* pData = pNode->m_item;
-        if (pData->hActivateRef == hRef) {
+        REF_ACTIVATE_DATA* pdata = pNode->m_item;
+        if (pdata->hActivateRef == hRef) {
             BSSimpleList<REF_ACTIVATE_DATA*>* pNext = pNode->m_pkNext;
             if (pNext) {
                 pNode->m_pkNext = pNext->m_pkNext;
@@ -431,7 +431,7 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
             } else {
                 pNode->m_item = nullptr;
             }
-            FreeDefaultAlignedAllocation(pData);
+            FreeDefaultAlignedAllocation(pdata);
             break;
         }
     }

@@ -516,10 +516,10 @@ void TESObjectREFR::InitHavokForWaterfall()
 {
     if (!GetParentCell())
         return;
-    NiAVObject* p3D = Get3D();
-    if (!p3D)
+    NiAVObject* p3d = Get3D();
+    if (!p3d)
         return;
-    CurrentPlaneCollector visitor(p3D);
+    CurrentPlaneCollector visitor(p3d);
     BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(visitor.GetRoot(), visitor);
     if (visitor.empty())
         return;
@@ -530,24 +530,24 @@ void TESObjectREFR::InitHavokForWaterfall()
     update.RenderObjects = 0;
     update.FadeNodeDepth = 0;
     Get3D()->Update(update);
-    bhkWorld* pWorld = GetParentCell()->GetbhkWorld();
-    if (!pWorld)
+    bhkWorld* pw = GetParentCell()->GetbhkWorld();
+    if (!pw)
         return;
     bhkNPCollisionObject* pcolObj = 0;
     BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(Get3D(), CollisionObjectCapture(pcolObj));
     if (!pcolObj)
         return;
-    BGSWaterCollisionManager::bhkWaterfall* pWaterfall;
+    BGSWaterCollisionManager::bhkWaterfall* pwaterfall;
     {
-        WorldAccessGuard guard(pWorld);
-        pcolObj->AddToWorld(*pWorld);
+        WorldAccessGuard guard(pw);
+        pcolObj->AddToWorld(*pw);
         CFilter bodyFilter = pcolObj->GetCollisionFilterInfo();
         bodyFilter.SetSystemGroup(0);
         bodyFilter.SetSubSystemFlag(17);
         pcolObj->SetCollisionFilterInfo(bodyFilter);
-        pWaterfall = new BGSWaterCollisionManager::bhkWaterfall(pcolObj);
-        GetExtraList()->SetWater(pWaterfall);
-        GetParentCell()->AddWaterObject(*pWaterfall);
+        pwaterfall = new BGSWaterCollisionManager::bhkWaterfall(pcolObj);
+        GetExtraList()->SetWater(pwaterfall);
+        GetParentCell()->AddWaterObject(*pwaterfall);
     }
     __m128 angular4;
     NiPoint3 linear3 = NiPoint3::ZERO;
@@ -558,22 +558,22 @@ void TESObjectREFR::InitHavokForWaterfall()
     GetExtraList()->GetWaterCurrentZoneAngularVelocity(angular3);
     SetQuadXYZ(angular4, angular3.x, angular3.y, angular3.z);
     SetQuadW(angular4, 1.0f);
-    BSCurrent::ActionArray* pActionArray = GetExtraList()->GetWaterCurrentActionArray(false, 0x400);
-    if (!pActionArray || pActionArray->GetCount() != visitor.QSize())
+    BSCurrent::ActionArray* parray = GetExtraList()->GetWaterCurrentActionArray(false, 0x400);
+    if (!parray || parray->GetCount() != visitor.QSize())
     {
-        if (pActionArray)
+        if (parray)
             GetExtraList()->ClearWaterCurrentActionArray();
-        pActionArray = GetExtraList()->GetWaterCurrentActionArray(true, visitor.QSize() * 4);
-        for (unsigned int uiIndex = 0; uiIndex < visitor.QSize(); ++uiIndex)
+        parray = GetExtraList()->GetWaterCurrentActionArray(true, visitor.QSize() * 4);
+        for (unsigned int i = 0; i < visitor.QSize(); ++i)
         {
-            NiAVObject* pPlane = visitor[uiIndex];
-            pPlane->SetAppCulled(true);
-            BSTriShape* pTriShape = pPlane->IsTriShape();
+            NiAVObject* pplane = visitor[i];
+            pplane->SetAppCulled(true);
+            BSTriShape* pTriShape = pplane->IsTriShape();
             if (!pTriShape)
             {
-                NiNode* pNode = pPlane->IsNode();
-                NiAVObject* pChild = pNode ? pNode->GetAt(0) : 0;
-                pTriShape = pChild ? pChild->IsTriShape() : 0;
+                NiNode* pNode = pplane->IsNode();
+                NiAVObject* pnodeChild = pNode ? pNode->GetAt(0) : 0;
+                pTriShape = pnodeChild ? pnodeChild->IsTriShape() : 0;
             }
             if (pTriShape)
             {
@@ -607,11 +607,11 @@ void TESObjectREFR::InitHavokForWaterfall()
                 v1.m128_f32[1] = kDirection.v.y;
                 v1.m128_f32[2] = kDirection.v.z;
                 v1.m128_f32[3] = ScaleToHavok(pTriShape->GetWorldBound().GetRadius());
-                pActionArray->Add(linear4, angular4, v0, v1, BSCurrent::Action::PLANE);
+                parray->Add(linear4, angular4, v0, v1, BSCurrent::Action::PLANE);
             }
         }
     }
-    pWaterfall->SetCurrent(pActionArray);
+    pwaterfall->SetCurrent(parray);
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

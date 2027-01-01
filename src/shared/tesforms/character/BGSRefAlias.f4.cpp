@@ -1028,20 +1028,20 @@ void BGSRefAlias::RemoveFromRef(ObjectRefHandle ahRef) const {
                                   HandleManager>::GetSmartPointer(ahRef, spref);
   if (spref) {
     if (spref->extraList->IsInAlias(this)) {
-      Actor *actor =
+      Actor *pact =
           spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
-      if (actor) {
-        actor->EvaluatePackage(false, false);
+      if (pact) {
+        pact->EvaluatePackage(false, false);
         Factions *factions = 0;
         AllFactionArraysMap.Lookup(this, factions);
         if (factions)
           for (unsigned i = 0; i < factions->size; ++i)
-            actor->SetFactionRank((*factions)[i], -1);
+            pact->SetFactionRank((*factions)[i], -1);
         Spells *spells = 0;
         AllSpellArraysMap.Lookup(this, spells);
         if (spells)
           for (unsigned i = 0; i < spells->size; ++i)
-            actor->RemoveSpell((*spells)[i]);
+            pact->RemoveSpell((*spells)[i]);
       }
       BGSMessage *message = 0;
       AllDisplayNamesMap.Lookup(this, message);

@@ -38,11 +38,11 @@ void TESContainer::FreeObjectList()
     uint8_t *self = (uint8_t *)this;
     uint8_t *v2;
     uint8_t *this_00;
-    uint32_t v3;
+    uint32_t i;
 
     MemoryContextScope ctx0(0x62);
-    for (v3 = 0; v3 < *(uint32_t *)(self + 0x10); v3 = v3 + 1) {
-        v2 = *(uint8_t **)(*(int64_t *)(self + 8) + (uint64_t)v3 * 8);
+    for (i = 0; i < *(uint32_t *)(self + 0x10); i = i + 1) {
+        v2 = *(uint8_t **)(*(int64_t *)(self + 8) + (uint64_t)i * 8);
         if (v2 != (uint8_t *)0x0) {
             this_00 = *(uint8_t **)((int64_t)v2 + 0x10);
             if (this_00 != (uint8_t *)0x0) {

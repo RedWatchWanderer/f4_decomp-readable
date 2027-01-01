@@ -165,11 +165,11 @@ void lambda_47fb9cba502debe7eadb015ef20a4823::operator()(BSFixedString& arMessag
     char buffer[1024];
     __this.spObject.pPtr->CastToString(buffer, 1024, false);
 
-    BSScript::IObjectHandlePolicy& rPolicy = aVM.GetObjectHandlePolicy();
+    BSScript::IObjectHandlePolicy& handlePolicy = aVM.GetObjectHandlePolicy();
     BSFixedString objString1;
     BSFixedString objString2;
-    rPolicy.ConvertHandleToString(__this.uiObjectA, objString1);
-    rPolicy.ConvertHandleToString(__this.uiObjectB, objString2);
+    handlePolicy.ConvertHandleToString(__this.uiObjectA, objString1);
+    handlePolicy.ConvertHandleToString(__this.uiObjectB, objString2);
 
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> objectName;
     const float fDistance = sqrtf(__this.fDistanceSquared);

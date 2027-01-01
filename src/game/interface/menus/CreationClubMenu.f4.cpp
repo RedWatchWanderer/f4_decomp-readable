@@ -531,14 +531,14 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& arManifestFile, BSScr
         }
         if (error)
             break;
-        const char* slash = strrchr(stringHolder.QString(), '/');
+        const char* pfilename = strrchr(stringHolder.QString(), '/');
         const char* pext = strrchr(stringHolder.QString(), '.');
-        if (!slash)
-            slash = strrchr(stringHolder.QString(), '\\');
-        if (pext && *pext && slash && *slash &&
+        if (!pfilename)
+            pfilename = strrchr(stringHolder.QString(), '\\');
+        if (pext && *pext && pfilename && *pfilename &&
             (!_stricmp(pext, ".esm") ||
              !_stricmp(pext, ".esp") || !_stricmp(pext, ".esl")))
-            aPluginFiles.Add(BSFixedString(slash + 1));
+            aPluginFiles.Add(BSFixedString(pfilename + 1));
     }
 }
 }
@@ -724,7 +724,7 @@ namespace ModManagerPluginUtility {
 // src: PC_PDB_2019 0x140b4b390
 void DeleteFilesUsingManifest(const char* strManifestFilename)
 {
-    BSSystemFile::ErrorCode eDeleteResult = BSSystemFile::kSuccess;
+    BSSystemFile::ErrorCode deleteErrorCode = BSSystemFile::kSuccess;
     BSSystemFileStorage manifestFile(strManifestFilename, BSSystemFile::kAccessRead, BSSystemFile::kOpenDefault);
     if (manifestFile.IsGood()) {
         BSFixedString strpath;
@@ -739,29 +739,29 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
             if (eReadResult != BSStorageDefs::kSuccess)
                 break;
 
-            const char* pSlash = strrchr(strpath.QString(), '/');
+            const char* pfilename = strrchr(strpath.QString(), '/');
             const char* pext = strrchr(strpath.QString(), '.');
-            if (!pSlash)
-                pSlash = strrchr(strpath.QString(), '\\');
+            if (!pfilename)
+                pfilename = strrchr(strpath.QString(), '\\');
 
-            if (pext && *pext && pSlash && *pSlash) {
+            if (pext && *pext && pfilename && *pfilename) {
                 if (!_stricmp(pext, ".esm") || !_stricmp(pext, ".esp") || !_stricmp(pext, ".esl")) {
-                    TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pSlash + 1);
-                    if (pFile) {
-                        pFile->SetChecked(false);
-                        pFile->CloseTES(true);
-                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->RemoveListFile(pFile);
+                    TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename + 1);
+                    if (pfile) {
+                        pfile->SetChecked(false);
+                        pfile->CloseTES(true);
+                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->RemoveListFile(pfile);
                     }
                 } else if (!_stricmp(pext, ".ba2")) {
-                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseRegisteredArchive(pSlash + 1);
+                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseRegisteredArchive(pfilename + 1);
                 }
             }
 
             BSGameDataSystemUtility& gameDataUtility = BSGameDataSystemUtility::QInstance();
             strFilename.SPrintF("%s%s", gameDataUtility.cDataPath, strpath.QString());
             if (FileFinder_pFinder->Exist(strFilename, 0, 1, 0xFFFFFFFF))
-                eDeleteResult = BSSystemFile::DeleteFileA(strFilename);
-        } while (eDeleteResult == BSSystemFile::kSuccess);
+                deleteErrorCode = BSSystemFile::DeleteFileA(strFilename);
+        } while (deleteErrorCode == BSSystemFile::kSuccess);
     }
 }
 
@@ -2519,11 +2519,11 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
   char strTitle[260];
   memset(strTitle, 0, sizeof(strTitle));
   strcpy_s(strTitle, sizeof(strTitle), arModInfo.sTitle.c_str());
-  char* pPlatformTag = BSstristr(strTitle, " [PS4]");
-  if (!pPlatformTag)
-    pPlatformTag = BSstristr(strTitle, " [XB1]");
-  if (pPlatformTag)
-    *pPlatformTag = 0;
+  char* pconsoleTagLoc = BSstristr(strTitle, " [PS4]");
+  if (!pconsoleTagLoc)
+    pconsoleTagLoc = BSstristr(strTitle, " [XB1]");
+  if (pconsoleTagLoc)
+    *pconsoleTagLoc = 0;
   newObject.SetMember("IsBundle", Value(arModInfo.bIsBundle));
   UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, strTitle);
   newObject.SetMember("text", newValue);
@@ -3753,11 +3753,11 @@ void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
     Scaleform::GFx::Value thumbnailSizeVal;
     if (arDataObj.GetMember("contentId", &contentIdVal) && arDataObj.GetMember("thumbnailURL", &thumbnailURLVal)
         && arDataObj.GetMember("thumbnailSize", &thumbnailSizeVal)) {
-        DownloadedTextureData* texture;
+        DownloadedTextureData* psearchThumb;
         if (arDataObj.GetMember("imageTextureName", &imageNameVal)
-            && (texture = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
-            ++texture->_UserCount;
-            texture->_Usage = DownloadedTextureData::U_LOADING;
+            && (psearchThumb = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
+            ++psearchThumb->_UserCount;
+            psearchThumb->_Usage = DownloadedTextureData::U_LOADING;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
             DownloadImageRequest* pnewImageReq = new DownloadImageRequest(contentIdVal.GetString());
@@ -4041,13 +4041,13 @@ void CreationClub::LoadGalleryImage(Scaleform::GFx::Value& arDataObj, const char
             psearchThumb->_Usage = DownloadedTextureData::U_LOADING;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
-            DownloadImageRequest* request = new DownloadImageRequest(kDownloadGalleryImage, astrContentId);
-            request->textureName.Set(imageNameVal.GetString(), 0);
-            request->size = (unsigned int)imageSizeVal.GetNumber();
-            request->buffer = new unsigned char[request->size];
-            request->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(imageURLVal.GetString(), request->buffer, request->size,
+            DownloadImageRequest* pnewImageReq = new DownloadImageRequest(kDownloadGalleryImage, astrContentId);
+            pnewImageReq->textureName.Set(imageNameVal.GetString(), 0);
+            pnewImageReq->size = (unsigned int)imageSizeVal.GetNumber();
+            pnewImageReq->buffer = new unsigned char[pnewImageReq->size];
+            pnewImageReq->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(imageURLVal.GetString(), pnewImageReq->buffer, pnewImageReq->size,
                 StandardBnetCallbackFn);
-            AddAsyncRequest_NoCreate(request);
+            AddAsyncRequest_NoCreate(pnewImageReq);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1.0));
         }
     }
@@ -5363,8 +5363,8 @@ void CreationClub::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEnt
     categoryObj.GetMember("entries", &entryArray);
     arModEntry.GetMember("contentId", &matchContentIdObj);
     uint32_t foundIdx = (uint32_t)-1;
-    uint32_t count = entryArray.GetArraySize();
-    for (uint32_t modIdx = 0; foundIdx == (uint32_t)-1 && modIdx < count; ++modIdx) {
+    uint32_t numEntries = entryArray.GetArraySize();
+    for (uint32_t modIdx = 0; foundIdx == (uint32_t)-1 && modIdx < numEntries; ++modIdx) {
         entryArray.GetElement(modIdx, &entryObj);
         entryObj.GetMember("contentId", &currContentIdObj);
         if (currContentIdObj.GetString() == matchContentIdObj.GetString()) {
@@ -6105,12 +6105,12 @@ struct ManifestVisitor {
 int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* apFilePath) const
 {
     Scaleform::GFx::Value modDataObj;
-    const char* name = strrchr(apFilePath, '/') + 1;
-    const char* dash = strchr(name, '-');
-    const char* extension = strrchr(apFilePath, '.');
+    const char* pfilename = strrchr(apFilePath, '/') + 1;
+    const char* pdash = strchr(pfilename, '-');
+    const char* pext = strrchr(apFilePath, '.');
     buffer[0] = '\0';
-    if (dash && extension && _stricmp(extension, ".manifest") == 0) {
-        CopyString(buffer, name, dash - name);
+    if (pdash && pext && _stricmp(pext, ".manifest") == 0) {
+        CopyString(buffer, pfilename, pdash - pfilename);
         if (!CreationClub_CreationDataMap.FindMember(buffer, &modDataObj)) {
             CreationCallback callback;
             callback.vtable = std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
@@ -6134,7 +6134,7 @@ int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* 
                 }
                 CreationClub_AddAsyncRequest_NoCreate(request);
                 if (request) {
-                    CopyString(buffer, dash + 1, extension - dash - 1);
+                    CopyString(buffer, pdash + 1, pext - pdash - 1);
                     request->creationId = atoi(buffer);
                 }
             }
@@ -6862,15 +6862,15 @@ namespace CreationClub {
 bool CreationClub::WaitingOnAsyncTask(ASYNC_REQUEST_TYPE aType)
 {
     CreationClub_AsyncLogLock.LockForRead();
-    bool found = false;
-    for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_AsyncRequestLog.begin(); !found && it != CreationClub_AsyncRequestLog.end(); ++it) {
-        found = *it && (*it)->type == aType;
+    bool typeFound = false;
+    for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_AsyncRequestLog.begin(); !typeFound && it != CreationClub_AsyncRequestLog.end(); ++it) {
+        typeFound = *it && (*it)->type == aType;
     }
-    for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_PendingRequests.begin(); !found && it != CreationClub_PendingRequests.end(); ++it) {
-        found = *it && (*it)->type == aType;
+    for (BSTArray<AsyncModRequest*>::iterator it = CreationClub_PendingRequests.begin(); !typeFound && it != CreationClub_PendingRequests.end(); ++it) {
+        typeFound = *it && (*it)->type == aType;
     }
     CreationClub_AsyncLogLock.UnlockRead();
-    return found;
+    return typeFound;
 }
 }   // namespace ns_CreationClub_WaitingOnAsyncTask
 #pragma pop_macro("SF_INLINE")

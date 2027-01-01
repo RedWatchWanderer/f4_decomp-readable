@@ -903,7 +903,7 @@ public:
 void BGSSaveLoadStatsMap::OutputStats()
 {
     BGSSaveFormBuffer saveFormBuffer;
-    SizeTracker totalSize;
+    SizeTracker totalSizeTracker;
     char pstring[1000];
     BSsprintf(pstring, sizeof(pstring), "  %-8s %-11s %-8s %3s %-40s  %s\r\n\r\n",
         "Form ID", "Size", "Flags", "Ver", "Name", "Changes");
@@ -912,12 +912,12 @@ void BGSSaveLoadStatsMap::OutputStats()
     void* pos = GetFirstPos();
     while (pos)
     {
-        SizeTracker formSize;
-        ENUM_FORM_ID eFormType;
+        SizeTracker formTypeSizeTracker;
+        ENUM_FORM_ID eformType;
         BSSimpleList<SavedFormData*>* pList;
-        GetNext(pos, eFormType, pList);
+        GetNext(pos, eformType, pList);
 
-        BSsprintf(pstring, sizeof(pstring), "%ss:\r\n\r\n", formEnumString_[eFormType].pFormString);
+        BSsprintf(pstring, sizeof(pstring), "%ss:\r\n\r\n", formEnumString_[eformType].pFormString);
         WriteFile(pstring);
 
         BSTArray<BGSChangeFlagStats, BSTArrayHeapAllocator> changeFlagStatsArray(33);
@@ -928,22 +928,22 @@ void BGSSaveLoadStatsMap::OutputStats()
 
         while (pList)
         {
-            SavedFormData* pSavedFormData = pList->m_item;
-            if (pSavedFormData)
+            SavedFormData* pformData = pList->m_item;
+            if (pformData)
             {
                 char ptempString[1000];
                 char ptempString2[1000];
                 char pname[1000];
                 char pchangeString[1000] = "";
 
-                unsigned int uiBaseSize = 0;
-                if (pSavedFormData->pForm)
+                unsigned int ibaseSize = 0;
+                if (pformData->pForm)
                 {
-                    SaveForm(pSavedFormData->pForm, BGSChangeFlags(0), &saveFormBuffer);
-                    uiBaseSize = saveFormBuffer.GetBufferPosition();
+                    SaveForm(pformData->pForm, BGSChangeFlags(0), &saveFormBuffer);
+                    ibaseSize = saveFormBuffer.GetBufferPosition();
 
-                    TESObjectREFR* pref = pSavedFormData->pForm->IsReference();
-                    if (uiBaseSize)
+                    TESObjectREFR* pref = pformData->pForm->IsReference();
+                    if (ibaseSize)
                     {
                         BSstrcpy(pname, sizeof(pname), "Base");
                         Actor* pActor = pref ? FormIsActor(pref) : 0;
@@ -969,9 +969,9 @@ void BGSSaveLoadStatsMap::OutputStats()
                             }
                         }
                         changeFlagStatsArray[0].uiCount++;
-                        changeFlagStatsArray[0].uiSize += uiBaseSize;
+                        changeFlagStatsArray[0].uiSize += ibaseSize;
 
-                        BSsprintf(ptempString, sizeof(ptempString), "%s(%u)", pname, uiBaseSize);
+                        BSsprintf(ptempString, sizeof(ptempString), "%s(%u)", pname, ibaseSize);
                         BSsprintf(ptempString2, sizeof(ptempString2), "%-25s", ptempString);
                         BSstrcat(pchangeString, sizeof(pchangeString), ptempString2);
                     }
@@ -981,8 +981,8 @@ void BGSSaveLoadStatsMap::OutputStats()
                         BGSSaveLoadBaseObjectStats baseObjectStats(pref->GetOriginalObjectReference());
                         baseObjectStatsMap.GetAt(baseObjectStats.pBaseObject, baseObjectStats);
                         baseObjectStats.uiCount++;
-                        baseObjectStats.uiSize += pSavedFormData->iSize;
-                        baseObjectStats.iChangeFlags.AddFlags(pSavedFormData->iChangeFlags);
+                        baseObjectStats.uiSize += pformData->iSize;
+                        baseObjectStats.iChangeFlags.AddFlags(pformData->iChangeFlags);
                         baseObjectStatsMap.SetAt(baseObjectStats.pBaseObject, baseObjectStats);
                     }
                 }
@@ -990,15 +990,15 @@ void BGSSaveLoadStatsMap::OutputStats()
                 for (unsigned int i = 0; i < 32; ++i)
                 {
                     int iFlag = 1 << i;
-                    if (pSavedFormData->iChangeFlags.CheckFlags(iFlag))
+                    if (pformData->iChangeFlags.CheckFlags(iFlag))
                     {
-                        BSstrcpy(pname, sizeof(pname), BGSChangeFlags::GetFlagName(iFlag, static_cast<unsigned int>(eFormType), true));
-                        if (pSavedFormData->pForm)
+                        BSstrcpy(pname, sizeof(pname), BGSChangeFlags::GetFlagName(iFlag, static_cast<unsigned int>(eformType), true));
+                        if (pformData->pForm)
                         {
-                            SaveForm(pSavedFormData->pForm, BGSChangeFlags(iFlag), &saveFormBuffer);
-                            BSsprintf(ptempString, sizeof(ptempString), "%s(%u)", pname, saveFormBuffer.GetBufferPosition() - uiBaseSize);
+                            SaveForm(pformData->pForm, BGSChangeFlags(iFlag), &saveFormBuffer);
+                            BSsprintf(ptempString, sizeof(ptempString), "%s(%u)", pname, saveFormBuffer.GetBufferPosition() - ibaseSize);
                             changeFlagStatsArray[i + 1].uiCount++;
-                            changeFlagStatsArray[i + 1].uiSize += saveFormBuffer.GetBufferPosition() - uiBaseSize;
+                            changeFlagStatsArray[i + 1].uiSize += saveFormBuffer.GetBufferPosition() - ibaseSize;
                         }
                         else
                         {
@@ -1010,42 +1010,42 @@ void BGSSaveLoadStatsMap::OutputStats()
                 }
 
                 BSstrcpy(pname, sizeof(pname), "");
-                pSavedFormData->GetFormName(pname, sizeof(pname));
+                pformData->GetFormName(pname, sizeof(pname));
                 BSsprintf(pstring, sizeof(pstring), "  %08X %5u/%-5u %08X %3u %-40s- %s\r\n",
-                    pSavedFormData->iFormID,
-                    pSavedFormData->GetTotalCompressedSize(),
-                    pSavedFormData->GetTotalSize(),
-                    static_cast<int>(pSavedFormData->iChangeFlags),
-                    pSavedFormData->cVersion,
+                    pformData->iFormID,
+                    pformData->GetTotalCompressedSize(),
+                    pformData->GetTotalSize(),
+                    static_cast<int>(pformData->iChangeFlags),
+                    pformData->cVersion,
                     pname, pchangeString);
                 WriteFile(pstring);
 
-                formSize.AddSize(pSavedFormData->iSize, pSavedFormData->uiCompressedSize, pSavedFormData->iOverhead, pSavedFormData->iDebugOverhead);
-                totalSize.AddSize(pSavedFormData->iSize, pSavedFormData->uiCompressedSize, pSavedFormData->iOverhead, pSavedFormData->iDebugOverhead);
+                formTypeSizeTracker.AddSize(pformData->iSize, pformData->uiCompressedSize, pformData->iOverhead, pformData->iDebugOverhead);
+                totalSizeTracker.AddSize(pformData->iSize, pformData->uiCompressedSize, pformData->iOverhead, pformData->iDebugOverhead);
             }
             pList = pList->m_pkNext;
         }
 
         BSsprintf(pstring, sizeof(pstring),
             "\r\nTotal %s Count: %u  Total %s Size: %u/%u - Data: %u/%u Overhead: %u Debug: %u Min %s Size: %u  Max %s Size: %u  Average %s Size: %.2f\r\n\r\n",
-            formEnumString_[eFormType].pFormString, formSize.iCount,
-            formEnumString_[eFormType].pFormString, formSize.GetTotalCompressedSize(), formSize.GetTotalSize(),
-            formSize.iTotalCompressedSize, formSize.iTotalDataSize, formSize.iTotalOverhead, formSize.iTotalDebugOverhead,
-            formEnumString_[eFormType].pFormString, formSize.iMinSize,
-            formEnumString_[eFormType].pFormString, formSize.iMaxSize,
-            formEnumString_[eFormType].pFormString, formSize.GetAverageSize());
+            formEnumString_[eformType].pFormString, formTypeSizeTracker.iCount,
+            formEnumString_[eformType].pFormString, formTypeSizeTracker.GetTotalCompressedSize(), formTypeSizeTracker.GetTotalSize(),
+            formTypeSizeTracker.iTotalCompressedSize, formTypeSizeTracker.iTotalDataSize, formTypeSizeTracker.iTotalOverhead, formTypeSizeTracker.iTotalDebugOverhead,
+            formEnumString_[eformType].pFormString, formTypeSizeTracker.iMinSize,
+            formEnumString_[eformType].pFormString, formTypeSizeTracker.iMaxSize,
+            formEnumString_[eformType].pFormString, formTypeSizeTracker.GetAverageSize());
         WriteFile(pstring);
 
         QuickSort(changeFlagStatsArray);
 
-        BSsprintf(pstring, sizeof(pstring), "%s Change Flag Data:\r\n\r\n", formEnumString_[eFormType].pFormString);
+        BSsprintf(pstring, sizeof(pstring), "%s Change Flag Data:\r\n\r\n", formEnumString_[eformType].pFormString);
         WriteFile(pstring);
         for (unsigned int i = 0; i < 33; ++i)
         {
             if (changeFlagStatsArray[i].uiCount > 0)
             {
                 BSsprintf(pstring, sizeof(pstring), "%-60s %10u %8u %8.2f\r\n",
-                    changeFlagStatsArray[i].uiFlag ? BGSChangeFlags::GetFlagName(changeFlagStatsArray[i].uiFlag, static_cast<unsigned int>(eFormType), false) : "BASE",
+                    changeFlagStatsArray[i].uiFlag ? BGSChangeFlags::GetFlagName(changeFlagStatsArray[i].uiFlag, static_cast<unsigned int>(eformType), false) : "BASE",
                     changeFlagStatsArray[i].uiSize,
                     changeFlagStatsArray[i].uiCount,
                     static_cast<float>(changeFlagStatsArray[i].uiSize) / static_cast<float>(changeFlagStatsArray[i].uiCount));
@@ -1068,7 +1068,7 @@ void BGSSaveLoadStatsMap::OutputStats()
 
             QuickSort(baseObjectStatsArray);
 
-            BSsprintf(pstring, sizeof(pstring), "%s Base Object Data:\r\n\r\n", formEnumString_[eFormType].pFormString);
+            BSsprintf(pstring, sizeof(pstring), "%s Base Object Data:\r\n\r\n", formEnumString_[eformType].pFormString);
             WriteFile(pstring);
             for (unsigned int i = 0; i < baseObjectStatsArray.size; ++i)
             {
@@ -1086,7 +1086,7 @@ void BGSSaveLoadStatsMap::OutputStats()
                     int iFlag = 1 << j;
                     if (baseObjectStatsArray[i].iChangeFlags.CheckFlags(iFlag))
                     {
-                        BSsprintf(pname, sizeof(pname), "%-20s", BGSChangeFlags::GetFlagName(iFlag, static_cast<unsigned int>(eFormType), true));
+                        BSsprintf(pname, sizeof(pname), "%-20s", BGSChangeFlags::GetFlagName(iFlag, static_cast<unsigned int>(eformType), true));
                         BSstrcat(pstring, sizeof(pstring), pname);
                     }
                 }
@@ -1099,9 +1099,9 @@ void BGSSaveLoadStatsMap::OutputStats()
 
     BSsprintf(pstring, sizeof(pstring),
         "\r\nTotal Form Count: %u  Total Form Size: %u/%u - Data: %u/%u Overhead: %u Debug: %u  Min Form Size: %u  Max Form Size: %u  Average Form Size: %.2f\r\n\r\n",
-        totalSize.iCount, totalSize.GetTotalCompressedSize(), totalSize.GetTotalSize(),
-        totalSize.iTotalCompressedSize, totalSize.iTotalDataSize, totalSize.iTotalOverhead, totalSize.iTotalDebugOverhead,
-        totalSize.iMinSize, totalSize.iMaxSize, totalSize.GetAverageSize());
+        totalSizeTracker.iCount, totalSizeTracker.GetTotalCompressedSize(), totalSizeTracker.GetTotalSize(),
+        totalSizeTracker.iTotalCompressedSize, totalSizeTracker.iTotalDataSize, totalSizeTracker.iTotalOverhead, totalSizeTracker.iTotalDebugOverhead,
+        totalSizeTracker.iMinSize, totalSizeTracker.iMaxSize, totalSizeTracker.GetAverageSize());
     WriteFile(pstring);
 
     SizeTracker miscSize;
@@ -1109,12 +1109,12 @@ void BGSSaveLoadStatsMap::OutputStats()
     BSSimpleList<MiscSaveStat*>* pMiscNode = &MiscSaveStats;
     while (pMiscNode)
     {
-        MiscSaveStat* pMiscStat = pMiscNode->m_item;
-        if (pMiscStat)
+        MiscSaveStat* pmiscStat = pMiscNode->m_item;
+        if (pmiscStat)
         {
-            BSsprintf(pstring, sizeof(pstring), "  %8u      %s\r\n", pMiscStat->GetTotalSize(), pMiscStat->pName);
+            BSsprintf(pstring, sizeof(pstring), "  %8u      %s\r\n", pmiscStat->GetTotalSize(), pmiscStat->pName);
             WriteFile(pstring);
-            miscSize.AddSize(pMiscStat->iSize, 0, 0, pMiscStat->iDebugOverhead);
+            miscSize.AddSize(pmiscStat->iSize, 0, 0, pmiscStat->iDebugOverhead);
         }
         pMiscNode = pMiscNode->m_pkNext;
     }
@@ -1132,13 +1132,13 @@ void BGSSaveLoadStatsMap::OutputStats()
         WriteFile("\r\n\r\nSave Game History:\r\n\r\n");
     for (unsigned int i = 0; i < uiHistoryCount; ++i)
     {
-        const char* pNote = pHistory->GetNote(i);
+        const char* pnote = pHistory->GetNote(i);
         int iIndentChange = 0;
-        if (BSstrnicmp(pNote, "***", 3) == 0)
+        if (BSstrnicmp(pnote, "***", 3) == 0)
         {
             iIndentChange = 1;
         }
-        else if (BSstrnicmp(pNote, "---", 3) == 0)
+        else if (BSstrnicmp(pnote, "---", 3) == 0)
         {
             iIndentChange = -1;
             --iindentLevel;
@@ -1146,8 +1146,8 @@ void BGSSaveLoadStatsMap::OutputStats()
         for (int j = 0; j < iindentLevel; ++j)
             WriteFile("  ");
         if (iIndentChange)
-            pNote += 3;
-        WriteFile(pNote);
+            pnote += 3;
+        WriteFile(pnote);
         WriteFile("\r\n");
         if (iIndentChange == 1)
             ++iindentLevel;

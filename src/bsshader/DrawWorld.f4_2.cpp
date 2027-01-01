@@ -149,9 +149,9 @@ void DrawWorld::Init()
 
     DrawWorld_pDrawWorldGeomListCullProc0 = new BSGeometryListCullingProcess(0);
     DrawWorld_pDrawWorldGeomListCullProc1 = new BSGeometryListCullingProcess(0);
-    BSPortalGraphEntry* pEntry = new BSPortalGraphEntry;
-    DrawWorld_pDrawWorldGeomListCullProc0->pPortalGraphEntry = pEntry;
-    DrawWorld_pDrawWorldGeomListCullProc1->pPortalGraphEntry = pEntry;
+    BSPortalGraphEntry* ppgentry = new BSPortalGraphEntry;
+    DrawWorld_pDrawWorldGeomListCullProc0->pPortalGraphEntry = ppgentry;
+    DrawWorld_pDrawWorldGeomListCullProc1->pPortalGraphEntry = ppgentry;
     DrawWorld_pDrawWorldGeomListCullProc0->m_bCameraRelatedUpdates = true;
     DrawWorld_pDrawWorldGeomListCullProc1->m_bCameraRelatedUpdates = true;
     DrawWorld_pDrawWorldGeomListCullProc0->bUpdateAccumulateFlag = true;

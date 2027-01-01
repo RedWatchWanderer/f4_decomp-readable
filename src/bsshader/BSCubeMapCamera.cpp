@@ -626,9 +626,9 @@ template<>
 // src: PC_PDB_2019 0x14288bad0
 void BSTArray<BSCullingGroup, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    BSCullingGroup* next = static_cast<BSCullingGroup*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~BSCullingGroup();
+    BSCullingGroup* ploc = static_cast<BSCullingGroup*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~BSCullingGroup();
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_DestructItems
 
@@ -683,12 +683,12 @@ bool ScrapArray::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(uint
 {
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x170);
-    if (ok && aiInitialSize) {
+    bool bres = BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x170);
+    if (bres && aiInitialSize) {
         BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(this, 0, aiInitialSize);
         base.size = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup
 

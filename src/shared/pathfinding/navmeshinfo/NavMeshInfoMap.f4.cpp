@@ -252,7 +252,7 @@ private:
 // src: PC_PDB_2019 0x14074f3c0
 void NavMeshInfoMap::ForEach(IVisitor& arVisitor)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(meshInfosLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoReadLock(meshInfosLock);
     BSContainer::ForEachResult result = BSContainer::kContinue;
     auto it = meshInfos.begin();
     while (it != meshInfos.end() && result == BSContainer::kContinue) {
@@ -817,18 +817,18 @@ public:
 void NavMeshInfoMap::DeleteNavMeshInfo(unsigned auiNavMeshID) {
   MemoryContext context;
   WriteGuard guard(&MapLock);
-  NavMeshInfo *info;
-  if (InfoMap.Lookup(auiNavMeshID, info)) {
-    if (info->spCell)
-      NavMeshInfoMap_RemoveInfoFromCellKeyMap(this, info);
+  NavMeshInfo *pinfo;
+  if (InfoMap.Lookup(auiNavMeshID, pinfo)) {
+    if (pinfo->spCell)
+      NavMeshInfoMap_RemoveInfoFromCellKeyMap(this, pinfo);
     bool altered = false;
     MeshPtr mesh;
-    if (info->GetNavMesh(mesh)) {
+    if (pinfo->GetNavMesh(mesh)) {
       TESFile *pfile = TESForm_GetFile(mesh.ptr, 0);
       if (pfile && TESFile_GetMaster(pfile))
         altered = true;
     }
-    delete info;
+    delete pinfo;
     {
       unsigned crc;
       BSCRC32_GenerateCRC_2(crc, auiNavMeshID, 0);
@@ -1408,7 +1408,7 @@ class NavMeshInfoMap {
 void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
   MemoryContext context;
   TESObjectCELL *interior = PathingCell_GetInteriorCell(apNavMeshInfo->spCell);
-  unsigned cell = interior ? interior->iFormID : apNavMeshInfo->spCell->cellKey;
+  unsigned icellKey = interior ? interior->iFormID : apNavMeshInfo->spCell->cellKey;
   PathingCell *pparentCell = apNavMeshInfo->spCell;
   if (!pparentCell)
     return;
@@ -1416,12 +1416,12 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
   if (PathingCell_GetInteriorCell(pparentCell))
     world = 0;
   else {
-    TESWorldSpace *space = PathingCell_GetWorldSpace(pparentCell);
-    if (!space)
+    TESWorldSpace *pworldSpace = PathingCell_GetWorldSpace(pparentCell);
+    if (!pworldSpace)
       return;
-    world = space->iFormID;
+    world = pworldSpace->iFormID;
   }
-  CellKey key = (CellKey(world) << 32) | cell;
+  CellKey key = (CellKey(world) << 32) | icellKey;
   CellKeyMap &map = CKNavMeshInfoMap;
   Entry *e = [&]() -> Entry * {
     Entry *cursor = map.bucket(key);

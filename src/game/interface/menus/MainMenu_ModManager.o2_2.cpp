@@ -363,13 +363,13 @@ struct ManifestSearch {
 };
 // src: PC_PDB_2019 0x140b74330
 unsigned MainMenu_ModManager_lambda_9caea990_operator_call(ManifestSearch *search, const char *apFilePath) throw() {
-  const char *name = strrchr(apFilePath, '/') + 1;
-  const char *suffix = strrchr(apFilePath, '-');
+  const char *pfilename = strrchr(apFilePath, '/') + 1;
+  const char *pdash = strrchr(apFilePath, '-');
   const char *pext = strrchr(apFilePath, '.');
   if (pext && !_stricmp(pext, ".manifest")) {
     Value modDataObj;
-    size_t length = suffix - name;
-    strncpy_s(search->modName, length + 1, name, length);
+    size_t length = pdash - pfilename;
+    strncpy_s(search->modName, length + 1, pfilename, length);
     if (!ModManager_ModsDataMap.GetMember(search->modName, &modDataObj) &&
         !ModManager_BlacklistedMods.GetMember(search->modName, &modDataObj)) {
       BSSystemFileStorage manifestFile(apFilePath, 0, 0);

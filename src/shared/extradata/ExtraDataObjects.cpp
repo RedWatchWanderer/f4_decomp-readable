@@ -319,8 +319,8 @@ extern "C" {
 void SetEntryFlagByType(void* owner, uint32_t aeLimb, uint8_t abRemoved)
 {
     uint8_t* object = static_cast<uint8_t*>(owner);
-    for (uint32_t index = 0; index < *reinterpret_cast<uint32_t*>(object + 0x30); ++index) {
-        uint8_t* entry = (*reinterpret_cast<uint8_t***>(object + 0x20))[index];
+    for (uint32_t i = 0; i < *reinterpret_cast<uint32_t*>(object + 0x30); ++i) {
+        uint8_t* entry = (*reinterpret_cast<uint8_t***>(object + 0x20))[i];
         if (entry && entry[0x24] == aeLimb) {
             entry[0x27] = abRemoved;
         }
@@ -3054,7 +3054,7 @@ extern float AITimer_fTimer;
 bool ExtraReservedMarkers::GetMarkerReserved(unsigned int auiMarkerIndex) const
 {
     bool result = false;
-    unsigned int index = 0;
+    unsigned int i = 0;
     unsigned int count = ReservedMarkerArray.iSize;
     if (count != 0)
     {
@@ -3067,9 +3067,9 @@ bool ExtraReservedMarkers::GetMarkerReserved(unsigned int auiMarkerIndex) const
                     result = true;
                 break;
             }
-            ++index;
+            ++i;
             ++marker;
-        } while (index < count);
+        } while (i < count);
     }
     return result;
 }
@@ -4192,10 +4192,10 @@ Result* ExtraLinkedRef::ExtraLinkedRef_GetReferenceFromData(const LinkedRef* arD
         if (!(first && owner == first) && !(second && owner == second))
             return arData->pREFR;
     }
-    uint32_t formID = arData->resultFormID;
-    if (formID)
+    uint32_t uirefID = arData->resultFormID;
+    if (uirefID)
     {
-        TESForm* form = TESForm_GetFormByNumericID(formID);
+        TESForm* form = TESForm_GetFormByNumericID(uirefID);
         if (form)
             return form->IsReference();
     }
@@ -4749,8 +4749,8 @@ bool HaveArrayContentsChanged(const void* left, const void* right)
     if (count != reinterpret_cast<const BSTArrayBase*>(rightBytes + 0x28)->size)
         return true;
 
-    uint32_t index = 0;
-    if (index < count) {
+    uint32_t i = 0;
+    if (i < count) {
         const uint32_t* leftItem = static_cast<const uint32_t*>(
             reinterpret_cast<const BSTArrayHeapAllocator*>(leftBytes + 0x18)->data);
         const uint32_t* rightItem = static_cast<const uint32_t*>(
@@ -4759,10 +4759,10 @@ bool HaveArrayContentsChanged(const void* left, const void* right)
         do {
             if (*leftItem != *rightItem)
                 return true;
-            ++index;
+            ++i;
             ++leftItem;
             ++rightItem;
-        } while (index < count);
+        } while (i < count);
     }
 
     return false;
@@ -5021,9 +5021,9 @@ void ExtraWaterLightRefs_Copy(PackageDataList* list, const PackageDataList* apCo
     if (list->type == apCopy->type)
     {
         ExtraWaterLightRefs_ClearReferenceData(list);
-        for (const PackageDataNode* node = &apCopy->head; node && node->HasData(); node = node->next)
+        for (const PackageDataNode* plist = &apCopy->head; plist && plist->HasData(); plist = plist->next)
         {
-            ExtraWaterLightRefs_AddReference(list, node->data);
+            ExtraWaterLightRefs_AddReference(list, plist->data);
         }
     }
     context.Leave();
@@ -5270,8 +5270,8 @@ void ExtraFormList::ExtraLitWaterRefs_Copy(const ExtraFormList* apCopy)
 	AllocContext context(0x5E);
 	if (type == apCopy->type) {
 		ExtraLitWaterRefs_ClearReferenceData();
-		for (const BSSimpleList<ListedForm*>* node = &apCopy->forms; node && (node->m_pkNext || node->m_item); node = node->m_pkNext)
-			ExtraLitWaterRefs_AddReference(node->m_item);
+		for (const BSSimpleList<ListedForm*>* plist = &apCopy->forms; plist && (plist->m_pkNext || plist->m_item); plist = plist->m_pkNext)
+			ExtraLitWaterRefs_AddReference(plist->m_item);
 	}
 	context.Restore();
 }
@@ -7029,17 +7029,17 @@ bool ExtraFactionChanges::ExtraFactionChanges_SetFactionRank(TESFaction* apFacti
         current = FactionChangesA_pBuffer;
         end = current + size;
     }
-    bool found = false;
+    bool bfound = false;
     for (; current != end; ++current)
     {
-        found = current->key == apFaction;
-        if (found)
+        bfound = current->key == apFaction;
+        if (bfound)
         {
             current->enabled = aiRank;
             break;
         }
     }
-    return found;
+    return bfound;
 }
 }   // namespace ns_ExtraFactionChanges_SetFactionRank
 
@@ -7160,15 +7160,15 @@ bool ExtraFactionChanges::GetFactionRank(const TESFaction* apFaction, int* ariRa
         it = FactionChangesA_pBuffer;
         end = FactionChangesA_pBuffer + FactionChangesA_iSize;
     }
-    bool found = false;
+    bool bfound = false;
     for (; it != end; ++it) {
-        found = (apFaction == it->pFaction);
-        if (found) {
+        bfound = (apFaction == it->pFaction);
+        if (bfound) {
             *ariRank = it->cRank;
             break;
         }
     }
-    return found;
+    return bfound;
 }
 }   // namespace ns_ExtraFactionChanges_GetFactionRank
 
@@ -8151,10 +8151,10 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
 {
     for (uint32_t i = 0; i < Guards_iSize; ++i)
     {
-        const ExtraGuardedRefData_GuardInfo& update = storage.Guards_pBuffer[i];
-        if (update.iGuardActiveTimeStamp - appTimer_uiLastTime < 500 || update.bOldStyleGuardPackage)
+        const ExtraGuardedRefData_GuardInfo& info = storage.Guards_pBuffer[i];
+        if (info.iGuardActiveTimeStamp - appTimer_uiLastTime < 500 || info.bOldStyleGuardPackage)
         {
-            TESObjectREFR* form = TESForm_GetFormByNumericID(update.GuardFormID);
+            TESObjectREFR* form = TESForm_GetFormByNumericID(info.GuardFormID);
             if (form)
             {
                 TESObjectREFR* pref = form->vtable->AsReference(form);
@@ -8164,7 +8164,7 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
                     Actor* actor = pref->cFormType == actorFormType ? static_cast<Actor*>(pref) : 0;
                     if (actor && actor->state)
                     {
-                        AIProcess_NotifyGuardAboutActivation(actor->state, actor, apActionRef, apObject, update.bOldStyleGuardPackage);
+                        AIProcess_NotifyGuardAboutActivation(actor->state, actor, apActionRef, apObject, info.bOldStyleGuardPackage);
                     }
                 }
             }
@@ -9553,14 +9553,14 @@ struct ExtraAliasInstanceArray : BSExtraData
 bool ExtraAliasInstanceArray::HasQuestObject() const
 {
     BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&AliasArrayLock));
-    bool result = false;
+    bool bresult = false;
     BGSRefAliasInstanceData* last = end();
-    for (BGSRefAliasInstanceData* it = begin(); it != last && !result; ++it)
+    for (BGSRefAliasInstanceData* it = begin(); it != last && !bresult; ++it)
     {
         if (it->pAlias)
-            result = ((it->pAlias->uiFlags >> 2) & 1) != 0;
+            bresult = ((it->pAlias->uiFlags >> 2) & 1) != 0;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_ExtraAliasInstanceArray_HasQuestObject
 
@@ -9662,15 +9662,15 @@ public:
 bool ExtraAliasInstanceArray::HasNonStartsEnabledAlias() const
 {
     BSAutoReadLock lock(&AliasArrayLock);
-    bool found = false;
+    bool bresult = false;
     const BGSRefAliasInstanceData* end = pAliasArrayA.end();
-    for (const BGSRefAliasInstanceData* it = pAliasArrayA.begin(); it != end && !found; ++it) {
+    for (const BGSRefAliasInstanceData* it = pAliasArrayA.begin(); it != end && !bresult; ++it) {
         if (it->pAlias) {
             const TESQuest* quest = it->pAlias->pOwningQuest;
-            found = quest && !quest->IsStartGameEnabled();
+            bresult = quest && !quest->IsStartGameEnabled();
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_ExtraAliasInstanceArray_HasNonStartsEnabledAlias
 
@@ -9739,13 +9739,13 @@ public:
 bool ExtraAliasInstanceArray::IsEssential() const
 {
     BSAutoReadLock lock(&AliasArrayLock);
-    bool found = false;
+    bool bresult = false;
     const BGSRefAliasInstanceData* end = pAliasArrayA.end();
-    for (const BGSRefAliasInstanceData* it = pAliasArrayA.begin(); it != end && !found; ++it) {
+    for (const BGSRefAliasInstanceData* it = pAliasArrayA.begin(); it != end && !bresult; ++it) {
         if (it->pAlias)
-            found = it->pAlias->IsEssential();
+            bresult = it->pAlias->IsEssential();
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_ExtraAliasInstanceArray_IsEssential
 
@@ -9796,15 +9796,15 @@ struct ExtraAliasInstanceArray : BSExtraData
 // src: PC_PDB_2019 0x1400c0300
 bool ExtraAliasInstanceArray::IsProtected() const
 {
-    bool result = false;
+    bool bresult = false;
     BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&AliasArrayLock));
     BGSRefAliasInstanceData* last = end();
-    for (BGSRefAliasInstanceData* it = begin(); it != last && !result; ++it)
+    for (BGSRefAliasInstanceData* it = begin(); it != last && !bresult; ++it)
     {
         if (it->pAlias)
-            result = ((it->pAlias->uiFlags >> 10) & 1) != 0;
+            bresult = ((it->pAlias->uiFlags >> 10) & 1) != 0;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_ExtraAliasInstanceArray_IsProtected
 
@@ -9846,7 +9846,7 @@ public:
 // src: PC_PDB_2019 0x1400c03a0
 unsigned int ExtraAliasInstanceArray::GetAliasID(TESQuest* apQuest) const {
     unsigned int result = 0xFFFFFFFFu;
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(AliasArrayLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autolock(AliasArrayLock);
 
     const BGSRefAliasInstanceData* end = pAliasArrayA.end();
     for (const BGSRefAliasInstanceData* iter = pAliasArrayA.begin(); iter != end && result == 0xFFFFFFFFu; ++iter) {
@@ -13127,12 +13127,12 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdependentManager;
 
     if (arRef.m_graphManagerHolder.GetAnimationGraphManager(spselfManager)) {
-        unsigned int i = 0;
+        unsigned int ui = 0;
         if (DependentManagerA_iSize > 0) {
             do {
                 NiPointer<TESObjectREFR> spdependentRefr;
                 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
-                    DependentManagerA[i].handle;
+                    DependentManagerA[ui].handle;
                 spdependentRefr.m_pObject = 0;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
                 RefrRef refr = { spdependentRefr.m_pObject };
@@ -13141,8 +13141,8 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
                         spselfManager.pPtr->RemoveDependentManager(spdependentManager);
                     releaseRefr(refr.p);
                 }
-                ++i;
-            } while (i < DependentManagerA_iSize);
+                ++ui;
+            } while (ui < DependentManagerA_iSize);
         }
     }
 }
@@ -13218,13 +13218,13 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
 
     if (holder.provider.GetAnimationGraphManagerImpl(spselfManager))
     {
-        uint32_t index = 0;
-        if (index < DependentManagerA_iSize)
+        uint32_t ui = 0;
+        if (ui < DependentManagerA_iSize)
         {
             do
             {
                 spdependentRefr.m_pObject = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[index], spdependentRefr.m_pObject);
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[ui], spdependentRefr.m_pObject);
                 ReferenceObject* refr = spdependentRefr.m_pObject;
                 if (refr != 0)
                 {
@@ -13241,8 +13241,8 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
                         handleRef->DeleteThis();
                     }
                 }
-                ++index;
-            } while (index < DependentManagerA_iSize);
+                ++ui;
+            } while (ui < DependentManagerA_iSize);
         }
     }
 
@@ -15079,8 +15079,8 @@ public:
 // src: PC_PDB_2019 0x1400c6600
 void ExtraAnimSounds::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    const uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < uicount; ++i) {
+    const uint32_t saveGameMapCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < saveGameMapCount; ++i) {
         BSFixedString soundKey;
         soundKey.BSFixedString_ctor();
         SoundDataPointer spdata;
@@ -15848,17 +15848,17 @@ extern "C" int atexit(void (*fn)());
 bool ExtraObjectBreakable::DamageBodyHealth(float afDamageAmount, const TESObjectREFR& arRefr, NiAVObject& arBody3d)
 {
     NiCollisionObject* object = arBody3d.m_spCollisionObject;
-    bhkNPCollisionObject* collision;
+    bhkNPCollisionObject* pbodyColObj;
     if (object)
-        collision = object->vtbl->asNP(object);
+        pbodyColObj = object->vtbl->asNP(object);
     else
-        collision = nullptr;
+        pbodyColObj = nullptr;
 
     bool bbreak = false;
     NiAVObject* root = arRefr.vtbl->get3D(&arRefr);
     NiAVObject* destruction = root->vtbl->find(root, DestructionNodeNameSC);
 
-    if (collision && destruction)
+    if (pbodyColObj && destruction)
     {
         uint32_t uicolObjIdx = 0;
         DamageVisitor visitor;
@@ -15871,7 +15871,7 @@ bool ExtraObjectBreakable::DamageBodyHealth(float afDamageAmount, const TESObjec
 
         if (bbreak)
         {
-            BreakOffBody(*collision);
+            BreakOffBody(*pbodyColObj);
 
             if (!(S74_ExtraDataObjects & 1))
             {
@@ -15935,9 +15935,9 @@ struct ExtraObjectBreakable {
 // Saves the record's float values with their count.
 void ExtraObjectBreakable::ExtraObjectBreakable_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     const BSTArray_float* array = &BodyHealthA;
-    uint32_t count = array ? BodyHealthA.iSize : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t saveGameArrayCount = array ? BodyHealthA.iSize : 0;
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         apSaveGameBuffer->WriteFloat(array->pBuffer[i]);
     }
 }
@@ -16423,10 +16423,10 @@ void ExtraObjectBreakable::Revert(TESObjectREFR &arRefr) throw() {
   BodyHealthA.clear();
   NiAVObject *prefr3d = arRefr.Get3D();
   if (prefr3d) {
-    NiAVObject *root = prefr3d->GetObjectByName(DestructionNodeNameSC);
+    NiAVObject *pdestructionNode = prefr3d->GetObjectByName(DestructionNodeNameSC);
     hkLocalArray<hknpBodyId> bodyA(BodyHealthA.size);
     hknpBSWorld *pphysicsWorld = 0;
-    BSVisit_TraverseScenegraphNPCollision_lambda_e8289b39(root, CollectBodies(pphysicsWorld, bodyA));
+    BSVisit_TraverseScenegraphNPCollision_lambda_e8289b39(pdestructionNode, CollectBodies(pphysicsWorld, bodyA));
     if (bodyA.getSize() && pphysicsWorld) {
       WorldLock lock(pphysicsWorld);
       hknpBSWorld_detachBodies(pphysicsWorld, bodyA.begin(), bodyA.getSize(), 2);
@@ -16492,10 +16492,10 @@ void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 bool ValidateAndProcessEntries(void* self, void* owner)
 {
     bool bvalidBreakableData = true;
-    void* source = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
+    void* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
-    BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(source, context);
+    BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(pdestructionNode, context);
 
     if (bvalidBreakableData && *reinterpret_cast<const uint32_t*>(
                      static_cast<const uint8_t*>(self) + 0x28) != 0) {
@@ -16674,9 +16674,9 @@ public:
 
 void ExtraIgnoredAttractKeywords::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    unsigned int uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-    IgnoredKeywordsA.SetSize(uiCount);
-    for (unsigned int i = 0; i < uiCount; ++i)
+    unsigned int saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+    IgnoredKeywordsA.SetSize(saveGameArrayCount);
+    for (unsigned int i = 0; i < saveGameArrayCount; ++i)
     {
         const BGSKeyword*& rpKeyword = IgnoredKeywordsA[i];
         unsigned int uiFormID = 0;

@@ -880,7 +880,7 @@ void CombatBehaviorSideswipe::Enter()
     }
 
     const float foptimalRange = CombatBehaviorAccessors::GetActorContext()->pCombatInventory->fOptimalMinRange;
-    const float fChargeDistance = CombatAIFormulas_CalcChargeDistance(spattacker.pObject, sptarget.pObject) + foptimalRange;
+    const float fchargeDistance = CombatAIFormulas_CalcChargeDistance(spattacker.pObject, sptarget.pObject) + foptimalRange;
 
     void* const pSearchStorage =
         MemoryManager::GetSingleton().Allocate(sizeof(CombatTargetLocationSearch), 0, false);
@@ -907,7 +907,7 @@ void CombatBehaviorSideswipe::Enter()
         MemoryManager::GetSingleton().Allocate(sizeof(CombatChargingSearchData), 0, false);
     spSearchData = pSearchDataStorage != 0
         ? new (pSearchDataStorage) CombatChargingSearchData(
-              fChargeDistance, foptimalRange, uiConsecutiveSideswipePathFailures > uiCombatChargingRepathThresholdGoDirect_uValue_str,
+              fchargeDistance, foptimalRange, uiConsecutiveSideswipePathFailures > uiCombatChargingRepathThresholdGoDirect_uValue_str,
               bIsSideChosen, bSidePreference)
         : 0;
 

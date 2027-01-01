@@ -415,9 +415,9 @@ bool InteractionUtils::SphereCast(const NiPoint3& arStartNiPtC, const NiPoint3& 
             else
                 start += dir;
         }
-        float fZOffset = fFurnitureCurbHeightPerc_uValue_str * afActorHeight + afActorDiameter;
-        start.z += fZOffset;
-        end.z += fZOffset;
+        float zMod = fFurnitureCurbHeightPerc_uValue_str * afActorHeight + afActorDiameter;
+        start.z += zMod;
+        end.z += zMod;
 
         __declspec(align(16)) hkUint8 shapeBuffer[0x100];
         hknpSphereShape* pShape = new (shapeBuffer) hknpSphereShape(hkVector4f::getConstant<HK_QUADREAL_0>(),
@@ -438,11 +438,11 @@ bool InteractionUtils::SphereCast(const NiPoint3& arStartNiPtC, const NiPoint3& 
 
         hknpShapeCastQuery shapeCastQuery(*pShape, startHk, endHk);
 
-        TESObjectCELL* pCell = arInteractionRefC.pParentCell;
-        bhkWorld* pworld = pCell ? pCell->GetHavokWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pHavokWorld;
+        TESObjectCELL* pcell = arInteractionRefC.pParentCell;
+        bhkWorld* pworld = pcell ? pcell->GetHavokWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pHavokWorld;
         if (pworld) {
-            hknpBSWorld* pHkWorld = pworld->spWorldNP;
-            if (pHkWorld) {
+            hknpBSWorld* phkWorld = pworld->spWorldNP;
+            if (phkWorld) {
                 hknpBSCustomCollisionFilter customFilter(0xb5c02650eULL);
                 shapeCastQuery.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
                 shapeCastQuery.m_filter = &customFilter;
@@ -453,17 +453,17 @@ bool InteractionUtils::SphereCast(const NiPoint3& arStartNiPtC, const NiPoint3& 
                     WorldReadLocker locker(pworld);
                     hkRotationf rot;
                     rot.setIdentity();
-                    pHkWorld->castShape(shapeCastQuery, rot, &col, 0);
+                    phkWorld->castShape(shapeCastQuery, rot, &col, 0);
                 }
 
                 if (col.getNumHits()) {
                     col.sortHits();
-                    int i = 0;
+                    int ipoint = 0;
                     NiPointer<TESObjectREFR> spHitRef;
                     ptrdiff_t hitOff = 0;
-                    for (; !bHit && i < col.getNumHits(); ++i, hitOff += sizeof(hknpCollisionResult)) {
+                    for (; !bHit && ipoint < col.getNumHits(); ++ipoint, hitOff += sizeof(hknpCollisionResult)) {
                         const hknpCollisionResult* pHit = (const hknpCollisionResult*)((const char*)col.getHits() + hitOff);
-                        NiAVObject* pav = bhkUtilFunctions::GetAVObjectFromBodyID(*pHkWorld, pHit->m_hitBodyInfo.m_bodyId);
+                        NiAVObject* pav = bhkUtilFunctions::GetAVObjectFromBodyID(*phkWorld, pHit->m_hitBodyInfo.m_bodyId);
                         if (pav) {
                             spHitRef = TESObjectREFR::FindReferenceFor3D(pav);
                             if (spHitRef != &arInteractionRefC &&

@@ -422,11 +422,11 @@ public:
 // src: PC_PDB_2019 0x140181900
 void BGSDecalManager::ProcessQueuedSkinnedDecals()
 {
-	unsigned int uiCount = 2;
+	unsigned int remainingTimeSliceCount = 2;
 	PendingSkinnedDecal decal;
-	while (uiCount && PendingSkinnedDecalAttachQueue.TryPop(decal))
+	while (remainingTimeSliceCount && PendingSkinnedDecalAttachQueue.TryPop(decal))
 	{
-		--uiCount;
+		--remainingTimeSliceCount;
 		if (decal.spTargetGeom->GetRefCount() > 1)
 		{
 			decal.spTempEffect->DecalProjection();
@@ -678,47 +678,47 @@ void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
     RemoveAllDecals();
     uint32_t uidecalsCount = apLoadGameBuffer->LoadVariableSizedValue();
     for (uint32_t i = 0; i < uidecalsCount; ++i) {
-        BSTempEffectScreenSpaceDecal* pEffect = new BSTempEffectScreenSpaceDecal;
-        pEffect->LoadGame(apLoadGameBuffer);
-        if (pEffect->pDecal) {
-            uint16_t usIndex = pEffect->pDecal->usLightIndex;
+        BSTempEffectScreenSpaceDecal* pdecal = new BSTempEffectScreenSpaceDecal;
+        pdecal->LoadGame(apLoadGameBuffer);
+        if (pdecal->pDecal) {
+            uint16_t usIndex = pdecal->pDecal->usLightIndex;
             if (usIndex) {
-                if (pEffect->pDecal->pGeometry) {
+                if (pdecal->pDecal->pGeometry) {
                     uint16_t stencilRef = usIndex;
-                    UpdateDecalLighting(*pEffect->pDecal->pGeometry, stencilRef);
-                    pEffect->pDecal->usLightIndex = stencilRef;
+                    UpdateDecalLighting(*pdecal->pDecal->pGeometry, stencilRef);
+                    pdecal->pDecal->usLightIndex = stencilRef;
                 } else {
-                    pEffect->pDecal->usLightIndex = 1;
+                    pdecal->pDecal->usLightIndex = 1;
                 }
             }
-            BSFadeNode* pparent = BSFadeNode::FindParentFadeNode(pEffect->GetGeometry());
+            BSFadeNode* pparent = BSFadeNode::FindParentFadeNode(pdecal->GetGeometry());
             if (pparent) {
                 pparent->IncRefCount();
                 pparent->m_uFlags &= ~0x40000000ull;
             }
-            kDecalA.push_back(pEffect);
+            kDecalA.push_back(pdecal);
             if (pparent)
                 pparent->DecRefCount();
         } else {
-            delete pEffect;
+            delete pdecal;
         }
     }
-    uint32_t nodeCountTotal = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t j = 0; j < nodeCountTotal; ++j) {
+    uint32_t uidecalNodesCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t j = 0; j < uidecalNodesCount; ++j) {
         bool skinned = false;
         apLoadGameBuffer->LoadDataEndian(&skinned, 1, 1);
-        NiAVObject* pObject = 0;
-        BSLoadGameAVObject(apLoadGameBuffer, pObject, true, true);
+        NiAVObject* pparent = 0;
+        BSLoadGameAVObject(apLoadGameBuffer, pparent, true, true);
         uint32_t nodeCount = 0;
         apLoadGameBuffer->LoadDataEndian(&nodeCount, 4, 4);
-        if (pObject) {
-            NiNode* parentNode = pObject->IsNode();
+        if (pparent) {
+            NiNode* parentNode = pparent->IsNode();
             if (parentNode) {
-                BGSDecalNode* pDecalNode = CreateDecalNode(parentNode, skinned);
+                BGSDecalNode* node = CreateDecalNode(parentNode, skinned);
                 for (uint32_t i = 0; i < nodeCount; ++i) {
-                    NiNode* pChild = new NiNode(0);
-                    pChild->SetName(FixedStrings_strSkinnedDecalNode);
-                    pDecalNode->AttachChild(pChild, true);
+                    NiNode* child = new NiNode(0);
+                    child->SetName(FixedStrings_strSkinnedDecalNode);
+                    node->AttachChild(child, true);
                     ++uiSkinnedDecalCount;
                 }
             }
@@ -1235,8 +1235,8 @@ inline NiMatrix3 MulMatrix3(const NiMatrix3& arA, const NiMatrix3& arB)
 // src: PC_PDB_2019 0x140182e10
 void BGSDecalEmitter::Update()
 {
-	BGSTextureSet* pTexSet = pDecalImpactData ? pDecalImpactData->pDecalTextureSet : 0;
-	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiCount > 0 || !pTexSet)
+	BGSTextureSet* ptexset = pDecalImpactData ? pDecalImpactData->pDecalTextureSet : 0;
+	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiCount > 0 || !ptexset)
 		return;
 	if (spParticleData->pParentCell && spParticleData->spParticleObject && iDecalsToEmit > 0 && pDecalImpactData &&
 		spParticleData->fAge <= spParticleData->fLifetime)
@@ -1313,7 +1313,7 @@ void BGSDecalEmitter::Update()
 				data.pSurfaceNormal = hitnormal;
 				data.cSubTex = (pDecalImpactData->DData.cFlags & 8) ? 0xff : static_cast<unsigned char>(iSubTex);
 				data.spAVObj = 0;
-				data.pTexSet = pTexSet;
+				data.pTexSet = ptexset;
 				data.pTexSet2 = pDecalImpactData->pDecalTextureSet2;
 				data.bParallaxOcclusionShadows = pDecalImpactData->DData.cFlags & 1;
 				data.fParallaxOcclusionScale = pDecalImpactData->DData.fParallaxScale;
@@ -1465,13 +1465,13 @@ BSContainer::ForEachResult DecalRemoveFunctor::BGSDecalManager_lambda_b048149b_o
 {
     if (peffect && peffect->GetRTTI() == &BSTempEffectScreenSpaceDecal_ms_RTTI)
     {
-        BSDFDecal* decal = peffect->spDecal;
-        if (decal && !decal->spDynamicObject)
+        BSDFDecal* pProjectedDecal = peffect->spDecal;
+        if (pProjectedDecal && !pProjectedDecal->spDynamicObject)
         {
             BSMultiBoundOBB decalObb(
-                decal->kOrigin,
-                NiPoint3(decal->fDecalWidth * 0.5f, decal->fDecalHeight * 0.5f, decal->fDecalDepth * 0.5f),
-                decal->kProjection);
+                pProjectedDecal->kOrigin,
+                NiPoint3(pProjectedDecal->fDecalWidth * 0.5f, pProjectedDecal->fDecalHeight * 0.5f, pProjectedDecal->fDecalDepth * 0.5f),
+                pProjectedDecal->kProjection);
 
             BSMultiBoundShape::BSMBIntersectResult res;
             if (pMultiBound)
@@ -2767,13 +2767,13 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
     bool isValidDecal;
     apLoadGameBuffer->Read(isValidDecal);
     if (isValidDecal) {
-        bool hasCell = cell != 0;
+        bool isValidDecalAtLoad = cell != 0;
         apLoadGameBuffer->LoadData(&projection,sizeof(projection));
         apLoadGameBuffer->LoadData(&origin,sizeof(origin));
-        NiPointer<NiAVObject> object;
+        NiPointer<NiAVObject> spdynamicObject;
         NiAVObject *node = 0;
         BSLoadGameAVObject(apLoadGameBuffer,node,true,true);
-        object = node;
+        spdynamicObject = node;
         apLoadGameBuffer->Read(decalWidth);
         apLoadGameBuffer->Read(decalHeight);
         apLoadGameBuffer->Read(decalDepth);
@@ -2792,9 +2792,9 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
         apLoadGameBuffer->Read(parralaxOcclusionShadows);
         apLoadGameBuffer->Read(parallaxOcclusionScale);
         apLoadGameBuffer->Read(parallaxOcclusionMaxSteps);
-        if (hasCell) {
+        if (isValidDecalAtLoad) {
             spDecal = new BSDeferredDecal::BSDFDecal(origin,projection,decalWidth,decalHeight,decalDepth,
-                htextureHandles,subTex,stencilRef,object.m_pObject,parallaxOcclusionScale,
+                htextureHandles,subTex,stencilRef,spdynamicObject.m_pObject,parallaxOcclusionScale,
                 parralaxOcclusionShadows,parallaxOcclusionMaxSteps);
             spDecal->fAlpha = alpha;
             spDecal->bMultiplicative = multiplicative;

@@ -1540,7 +1540,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     if (!Get3D() || !bAutoAimEnabled)
         return;
 
-    Actor* pBestActor = 0;
+    Actor* pbestActor = 0;
     if (bAutoAimSighted)
     {
         afMaxDistanceOverride = fAutoAimSightedMaxDistance.uValue.f;
@@ -1548,7 +1548,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     }
     float fpickDistance = afMaxDistanceOverride > 0.0f ? afMaxDistanceOverride : fAutoAimMaxDistance.uValue.f;
     float fBestDistanceSq = fpickDistance * fpickDistance;
-    NiCamera* pCamera = Main_spWorldRoot->spCamera;
+    NiCamera* pcamera = Main_spWorldRoot->spCamera;
     float fScreenPercentage = abScreenPercentageOverride ? fAutoAimScreenPercentageOverride.uValue.f : fAutoAimScreenPercentage.uValue.f;
     float fBestX = 1.0f;
     float fBestY = 1.0f;
@@ -1581,11 +1581,11 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
                 testBound.m_kCenter.z += rLocation.z;
                 NiPoint3 npcMinY;
                 NiPoint3 npcMaxY;
-                pCamera->ScreenSpaceBoundBound(testBound, npcMinY, npcMaxY, 1e-05f);
+                pcamera->ScreenSpaceBoundBound(testBound, npcMinY, npcMaxY, 1e-05f);
                 testBound.m_fRadius = sptestActor->GetBoundMax().x;
                 NiPoint3 npcMinX;
                 NiPoint3 npcMaxX;
-                pCamera->ScreenSpaceBoundBound(testBound, npcMinX, npcMaxX, 1e-05f);
+                pcamera->ScreenSpaceBoundBound(testBound, npcMinX, npcMaxX, 1e-05f);
                 if (bAutoAimBasedOnDistance.uValue.b || fabsf(npcMaxX.x + npcMinX.x) < fBestX || fabsf(npcMaxY.y + npcMinY.y) < fBestY)
                 {
                     if (sptestActor->GetCanDoFavor(true) && sptestActor != GetActorDoingPlayerCommand())
@@ -1604,7 +1604,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
                             || BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker) == sptestActor->GetHandle()
                             || (bSpecialProjectile && !sptestActor->QFlag26())))
                     {
-                        pBestActor = sptestActor;
+                        pbestActor = sptestActor;
                         if (bAutoAimBasedOnDistance.uValue.b)
                         {
                             fBestDistanceSq = fDistanceSq;
@@ -1620,11 +1620,11 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
         }
     }
 
-    hCurrentCombatTarget = CreateActorHandle(pBestActor);
+    hCurrentCombatTarget = CreateActorHandle(pbestActor);
 
     bhkPickData pickData;
-    SpecificItemCollector collector(pBestActor);
-    if (pBestActor)
+    SpecificItemCollector collector(pbestActor);
+    if (pbestActor)
     {
         pickData.eCollectorType = bhkPickData::COLLECTOR_CLOSEST;
         pickData.pnpCollector = &collector;
@@ -1654,7 +1654,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     }
     else
     {
-        const NiMatrix3 worldRot = GetWorldRotate(*pCamera);
+        const NiMatrix3 worldRot = GetWorldRotate(*pcamera);
         NiMatrix3 cameraRot = GetZeroMatrix();
         cameraRot = worldRot;
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraPosition(origPoint, true);
@@ -1685,8 +1685,8 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     {
         const hknpBody* pBody = pickData.GetBody();
         TESObjectCELL* pBodyCell = pParentCell;
-        bhkWorld* pBodyWorld = pBodyCell ? pBodyCell->GetHavokWorld() : 0;
-        if (pBody && pBodyWorld && (pBody->m_collisionFilterInfo & 0x7f) == 30)
+        bhkWorld* pphysicsWorld = pBodyCell ? pBodyCell->GetHavokWorld() : 0;
+        if (pBody && pphysicsWorld && (pBody->m_collisionFilterInfo & 0x7f) == 30)
         {
             AlignedPoint3A kDirection = pickEnd - origPoint;
             float fDistance = UnitizePoint(kDirection);
@@ -1702,14 +1702,14 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
             }
         }
     }
-    bool bWeaponReady = spPickedRef && spPickedRef == pBestActor && QWeapon().pObject
+    bool bWeaponReady = spPickedRef && spPickedRef == pbestActor && QWeapon().pObject
         && static_cast<unsigned int>(QWeapon().pObject->WeaponData_eType + 1) > 7;
     if (bWeaponReady)
         bAutoAimWeaponReady = true;
     else
         bAutoAimWeaponReady = false;
 
-    const BSUntypedPointerHandle<21, 5> hAutoAim = pBestActor ? pBestActor->GetHandle() : BSUntypedPointerHandle_21_5_hNull;
+    const BSUntypedPointerHandle<21, 5> hAutoAim = pbestActor ? pbestActor->GetHandle() : BSUntypedPointerHandle_21_5_hNull;
     hAutoAimActor.SetValueIfDifferent(hAutoAim.iBits);
 
     if (spPickedRef)

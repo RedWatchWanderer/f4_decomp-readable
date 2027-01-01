@@ -130,13 +130,13 @@ bool GetActiveSyncInfo(const hkbCharacter& arCharacter, const BSTArray<BSFixedSt
     if (prootBehavior) {
         const hkbGenerator* prootNodeClone = static_cast<hkbGenerator*>(prootBehavior->getNodeClone(prootBehavior->m_rootGenerator));
         if (prootNodeClone) {
-            const hkbGeneratorSyncInfo& sync = *prootNodeClone->m_syncInfo;
-            if (sync.m_duration != 0.0f) {
-                arfCurrentTime = sync.m_localTime;
-                arfDuration = sync.m_duration;
-                arfTimeMultiplier = sync.m_nativePlaybackSpeed;
-                for (int i = 0; i < sync.m_numSyncPoints; ++i) {
-                    const hkbGeneratorSyncInfo::SyncPoint& point = sync.m_syncPoints[i];
+            const hkbGeneratorSyncInfo& rsyncInfo = *prootNodeClone->m_syncInfo;
+            if (rsyncInfo.m_duration != 0.0f) {
+                arfCurrentTime = rsyncInfo.m_localTime;
+                arfDuration = rsyncInfo.m_duration;
+                arfTimeMultiplier = rsyncInfo.m_nativePlaybackSpeed;
+                for (int i = 0; i < rsyncInfo.m_numSyncPoints; ++i) {
+                    const hkbGeneratorSyncInfo::SyncPoint& point = rsyncInfo.m_syncPoints[i];
                     if (point.m_id >= 0 && static_cast<unsigned int>(point.m_id) < arEventNamesAC.size)
                         arSyncPointA.Add<const BSFixedString&, float>(arEventNamesAC[point.m_id], point.m_time);
                 }

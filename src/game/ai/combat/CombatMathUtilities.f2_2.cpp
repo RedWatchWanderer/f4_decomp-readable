@@ -1520,9 +1520,9 @@ bool CheckIntersection<SweptShape<SweptShape<Capsule> >, Point>(const SweptShape
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = SupportLoop(arShape1, dir);
     NiPoint3 opposite = CalculateSupport(arShape2, -dir);
@@ -1531,7 +1531,7 @@ bool CheckIntersection<SweptShape<SweptShape<Capsule> >, Point>(const SweptShape
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -1682,9 +1682,9 @@ bool CheckIntersection<AABB, Capsule>(const AABB &arShape1,
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 boxPoint = arShape1.Support(dir);
     simplex.Push(boxPoint - Support(arShape2, -dir));
@@ -1692,7 +1692,7 @@ bool CheckIntersection<AABB, Capsule>(const AABB &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -1877,9 +1877,9 @@ bool CheckIntersection<Box, Capsule>(const Box &arShape1,
   }
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = CalculateSupport(arShape1, dir);
     NiPoint3 opposite = Support(arShape2, -dir);
@@ -1888,7 +1888,7 @@ bool CheckIntersection<Box, Capsule>(const Box &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -2061,9 +2061,9 @@ bool CheckIntersection<Capsule, SweptShape<Point> >(const Capsule &arShape1,
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = Support(arShape1, dir);
     NiPoint3 opposite = CalculateSupport(arShape2, -dir);
@@ -2072,7 +2072,7 @@ bool CheckIntersection<Capsule, SweptShape<Point> >(const Capsule &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -2440,9 +2440,9 @@ bool CheckIntersection<Capsule, Box>(const Capsule &arShape1,
   }
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = Support(arShape1, dir);
     NiPoint3 opposite = CalculateSupport(arShape2, -dir);
@@ -2451,7 +2451,7 @@ bool CheckIntersection<Capsule, Box>(const Capsule &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -2637,9 +2637,9 @@ bool CheckIntersection<Capsule, Cone>(const Capsule &arShape1,
   }
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = Support(arShape1, dir);
     NiPoint3 opposite = CalculateSupport(arShape2, -dir);
@@ -2648,7 +2648,7 @@ bool CheckIntersection<Capsule, Cone>(const Capsule &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -2862,9 +2862,9 @@ bool CheckIntersection<Capsule, HalfSpace>(const Capsule &arShape1,
   }
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = Support(arShape1, dir);
     NiPoint3 opposite = CalculateSupport(arShape2, -dir);
@@ -2873,7 +2873,7 @@ bool CheckIntersection<Capsule, HalfSpace>(const Capsule &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -3059,9 +3059,9 @@ bool CheckIntersection<Cone, Capsule>(const Cone &arShape1,
   }
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = CalculateSupport(arShape1, dir);
     NiPoint3 opposite = Support(arShape2, -dir);
@@ -3070,7 +3070,7 @@ bool CheckIntersection<Cone, Capsule>(const Cone &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -3284,9 +3284,9 @@ bool CheckIntersection<HalfSpace, Capsule>(const HalfSpace &arShape1,
   }
   NiPoint3 dir = -simplex.Back();
   char result = -1;
-  unsigned int i = 0;
+  unsigned int uiiterations = 0;
   do {
-    if (i >= 20)
+    if (uiiterations >= 20)
       break;
     NiPoint3 point = CalculateSupport(arShape1, dir);
     NiPoint3 opposite = Support(arShape2, -dir);
@@ -3295,7 +3295,7 @@ bool CheckIntersection<HalfSpace, Capsule>(const HalfSpace &arShape1,
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
-    ++i;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }

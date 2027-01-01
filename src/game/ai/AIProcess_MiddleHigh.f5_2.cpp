@@ -537,12 +537,12 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation
             {
                 NiPoint3 targetLocation;
                 pcontroller->GetPosition(targetLocation);
-                NiPoint3 dir = targetLocation - aSourceLocation;
-                dir.z = 0.0f;
-                dir.Unitize();
+                NiPoint3 direction = targetLocation - aSourceLocation;
+                direction.z = 0.0f;
+                direction.Unitize();
                 float fScale = afMagnitude / fMagicExplosionPowerMax.Float();
-                dir *= fMagicExplosionIncorporealMult.Float() * fScale;
-                NiPoint3A vel(dir);
+                direction *= fMagicExplosionIncorporealMult.Float() * fScale;
+                NiPoint3A vel(direction);
                 pcontroller->SetVelocityModifier(vel, fMagicExplosionIncorporealTime.Float() * fScale);
             }
             return;

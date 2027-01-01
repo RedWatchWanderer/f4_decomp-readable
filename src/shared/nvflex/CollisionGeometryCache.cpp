@@ -790,29 +790,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1346,14 +1346,14 @@ struct BSTScatterTableKernel {
 bool BSTScatterTableKernel::Insert(BSTScatterTableEntry* entries, uint32_t auiHashValue, const Key& aKey, const Val& aValue) {
     bool inserted = false;
     if (entries) {
-        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
+        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
         Key k = aKey;
-        if (!slot->pNext) {
-            FillEntry(slot, k, aValue, pTerminator);
+        if (!phead->pNext) {
+            FillEntry(phead, k, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* cur = slot;
+            BSTScatterTableEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->key == k) {
@@ -1369,19 +1369,19 @@ bool BSTScatterTableKernel::Insert(BSTScatterTableEntry* entries, uint32_t auiHa
                 BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_CachedShape(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, phead->key, 0);
                     BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        FillEntry(spare, aKey, aValue, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        FillEntry(spare, aKey, aValue, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         BSTScatterTableEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         prev->pNext = spare;
-                        FillEntry(slot, aKey, aValue, pTerminator);
+                        FillEntry(phead, aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }
@@ -1421,13 +1421,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CollisionGeometryCache(
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -1441,22 +1441,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CollisionGeometryCache(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ShapeRef(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1527,16 +1527,16 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(BSTScatterT
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_hknpBodyId_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_hknpBodyId_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -3709,21 +3709,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_CollisionGeometryCache_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CollisionGeometryCache_2
 
@@ -4218,24 +4218,24 @@ void BSTScatterTableBase_Rehash_CachedShape(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -4279,24 +4279,24 @@ void BSTScatterTableBase_Rehash_ShapeRef(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -4340,24 +4340,24 @@ void BSTScatterTableBase_Rehash_hknpBodyId_uint(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -4800,7 +4800,7 @@ bool NVFlex_PinnedArrayAllocator_Reallocate(EntryArray* array, uint32_t capacity
 
 bool BSTArray_int_NVFlex_PinnedArrayAllocator_SetSize(EntryArray* array, uint32_t aiNewSize)
 {
-    bool resized = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (array->entries)
@@ -4808,24 +4808,24 @@ bool BSTArray_int_NVFlex_PinnedArrayAllocator_SetSize(EntryArray* array, uint32_
     }
     else if (aiNewSize == array->size)
     {
-        resized = true;
+        bres = true;
         goto commit;
     }
     else if (aiNewSize > array->capacity)
     {
         if (array->capacity == 0)
-            resized = NVFlex_PinnedArrayAllocator_Allocate(array, aiNewSize, sizeof(*array->entries));
+            bres = NVFlex_PinnedArrayAllocator_Allocate(array, aiNewSize, sizeof(*array->entries));
         else
-            resized = NVFlex_PinnedArrayAllocator_Reallocate(array, aiNewSize, array->size, 0, 0, sizeof(*array->entries));
+            bres = NVFlex_PinnedArrayAllocator_Reallocate(array, aiNewSize, array->size, 0, 0, sizeof(*array->entries));
     }
 
-    if (resized)
+    if (bres)
     {
     commit:
         array->size = aiNewSize;
     }
 
-    return resized;
+    return bres;
 }
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_SetSize
 
@@ -4838,24 +4838,24 @@ extern bool NVFlex_PinnedArrayAllocator_Reallocate(RecordArrayStorage* array, un
 // src: reasoned name; resizes storage for sixteen-byte records while retaining its allocation.
 bool ResizeSixteenByteRecordArray(RecordArrayStorage* array, unsigned int aiNewSize)
 {
-    bool success = true;
+    bool bres = true;
     if (!aiNewSize) {
         if (array->allocator.data)
             array->base.size = 0;
     } else {
         if (aiNewSize == array->base.size) {
-            success = true;
+            bres = true;
         }
         else if (aiNewSize > array->allocator.capacity) {
         if (!array->allocator.capacity)
-            success = NVFlex_PinnedArrayAllocator_Allocate(array, aiNewSize, 16);
+            bres = NVFlex_PinnedArrayAllocator_Allocate(array, aiNewSize, 16);
         else
-            success = NVFlex_PinnedArrayAllocator_Reallocate(array, aiNewSize, array->base.size, 0, 0, 16);
+            bres = NVFlex_PinnedArrayAllocator_Reallocate(array, aiNewSize, array->base.size, 0, 0, 16);
     }
     }
-    if (success)
+    if (bres)
         array->base.size = aiNewSize;
-    return success;
+    return bres;
 }
 }   // namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_SetSize
 
@@ -4876,24 +4876,24 @@ struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool NVFlex_CollisionObjectInfoArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_SetSize
 
@@ -4948,7 +4948,7 @@ static inline void ConstructItems(LocalQuaternion* apItems, unsigned int auiCoun
 
 bool BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator::BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (pData)
@@ -4961,7 +4961,7 @@ bool BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator::BSTArray_NVFlex_Qua
         unsigned int uiOldSize = iSize;
         if (aiNewSize == uiOldSize)
         {
-            bResult = true;
+            bres = true;
         }
         else
         {
@@ -4970,13 +4970,13 @@ bool BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator::BSTArray_NVFlex_Qua
             {
                 if (uiOldCapacity == 0)
                 {
-                    bResult = NVFlex_PinnedArrayAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
+                    bres = NVFlex_PinnedArrayAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
                 }
                 else
                 {
-                    bResult = NVFlex_PinnedArrayAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
+                    bres = NVFlex_PinnedArrayAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
                 }
-                if (bResult)
+                if (bres)
                 {
                     ConstructItems((LocalQuaternion*)pData + iSize, aiNewSize - iSize);
                 }
@@ -4987,11 +4987,11 @@ bool BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator::BSTArray_NVFlex_Qua
             }
         }
     }
-    if (bResult)
+    if (bres)
     {
         iSize = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_SetSize
 
@@ -5010,7 +5010,7 @@ bool NVFlex_PinnedArrayAllocator_Reallocate(BSTArray_NiPoint4_NVFlex_PinnedArray
 
 bool BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_SetSize(BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator* a, uint32_t aiNewSize)
 {
-	bool ok = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		if (a->pBuffer)
 			a->iSize = 0;
@@ -5018,21 +5018,21 @@ bool BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_SetSize(BSTArray_NiPoint4_NVF
 	else {
 		uint32_t size = a->iSize;
 		if (aiNewSize == size) {
-			ok = true;
+			bres = true;
 		}
 		else {
 			uint32_t capacity = a->uiAllocSize;
 			if (aiNewSize > capacity) {
 				if (capacity == 0)
-					ok = NVFlex_PinnedArrayAllocator_Allocate(a, aiNewSize, 0x10);
+					bres = NVFlex_PinnedArrayAllocator_Allocate(a, aiNewSize, 0x10);
 				else
-					ok = NVFlex_PinnedArrayAllocator_Reallocate(a, aiNewSize, size, 0, 0, 0x10);
+					bres = NVFlex_PinnedArrayAllocator_Reallocate(a, aiNewSize, size, 0, 0, 0x10);
 			}
 		}
 	}
-	if (ok)
+	if (bres)
 		a->iSize = aiNewSize;
-	return ok;
+	return bres;
 }
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_SetSize
 

@@ -642,20 +642,20 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, BSTSmartPointer<BSPathi
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spController(Actor_QMovementControllerNPC(pActor));
     if (spController)
     {
-        IMovementQueryPathingState* pQueryPathingState = static_cast<IMovementQueryPathingState*>(spController->GetInterface(IMovementQueryPathingState_TypeString));
-        if (pQueryPathingState)
+        IMovementQueryPathingState* pqueryState = static_cast<IMovementQueryPathingState*>(spController->GetInterface(IMovementQueryPathingState_TypeString));
+        if (pqueryState)
         {
             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurrentRequest;
-            pQueryPathingState->GetCurrentRequest(spcurrentRequest);
+            pqueryState->GetCurrentRequest(spcurrentRequest);
             if (spcurrentRequest && spcurrentRequest == arRequest)
             {
-                bComplete = (pQueryPathingState->DidRequestComplete(arRequest) == IMovementQueryPathingState::REQUEST_QUERY_TRUE);
+                bComplete = (pqueryState->DidRequestComplete(arRequest) == IMovementQueryPathingState::REQUEST_QUERY_TRUE);
             }
             else
             {
                 bComplete = false;
-                IMovementSetGoal* pSetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
-                if (pSetGoal)
+                IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
+                if (psetGoal)
                 {
                     if (afAngleTolerance == 1.17549435e-38f)
                     {
@@ -674,7 +674,7 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, BSTSmartPointer<BSPathi
                         afAngleTolerance,
                         afAngleTolerance);
                     spRotateRequest->Goal.SetFaceTarget(faceTarget);
-                    pSetGoal->SetGoal(spRotateRequest);
+                    psetGoal->SetGoal(spRotateRequest);
                 }
             }
         }
@@ -981,20 +981,20 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, BSTSmartPointer<BSPat
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pQueryPathingState = static_cast<IMovementQueryPathingState*>(spController->GetInterface(IMovementQueryPathingState_TypeString));
-        if (pQueryPathingState)
+        IMovementQueryPathingState* pqueryState = static_cast<IMovementQueryPathingState*>(spController->GetInterface(IMovementQueryPathingState_TypeString));
+        if (pqueryState)
         {
             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurrentRequest;
-            pQueryPathingState->GetCurrentRequest(spcurrentRequest);
+            pqueryState->GetCurrentRequest(spcurrentRequest);
             if (spcurrentRequest && spcurrentRequest == arRequest)
             {
-                bComplete = (pQueryPathingState->DidRequestComplete(arRequest) == IMovementQueryPathingState::REQUEST_QUERY_TRUE);
+                bComplete = (pqueryState->DidRequestComplete(arRequest) == IMovementQueryPathingState::REQUEST_QUERY_TRUE);
             }
             else
             {
                 bComplete = false;
-                IMovementSetGoal* pSetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
-                if (pSetGoal)
+                IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
+                if (psetGoal)
                 {
                     if (afAngleTolerance == 1.17549435e-38f)
                     {
@@ -1013,7 +1013,7 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, BSTSmartPointer<BSPat
                         afAngleTolerance,
                         afAngleTolerance);
                     spRotateRequest->Goal.SetFaceTarget(faceTarget);
-                    pSetGoal->SetGoal(spRotateRequest);
+                    psetGoal->SetGoal(spRotateRequest);
                 }
             }
         }
@@ -1542,9 +1542,9 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
     Actor& arActor, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest,
     bool abPreferWalkingExits)
 {
-    AIProcess* const pProcess = arActor.pCurrentProcess;
+    AIProcess* const pproc = arActor.pCurrentProcess;
     BSPointerHandle_TESObjectREFR hOccupied;
-    BSPointerHandle_TESObjectREFR hFurniture(pProcess ? BSPointerHandle_TESObjectREFR(*AIProcess_GetOccupiedFurniture(pProcess, &hOccupied)) :
+    BSPointerHandle_TESObjectREFR hFurniture(pproc ? BSPointerHandle_TESObjectREFR(*AIProcess_GetOccupiedFurniture(pproc, &hOccupied)) :
                                           BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull));
     NiPointer<TESObjectREFR> spfurniture;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hFurniture, spfurniture);
@@ -1559,10 +1559,10 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
     float fbackupAngle = 0.0f;
     NiPoint3 backupPoint(NiPoint3::ZERO);
     TESFurniture* pFurniture;
-    const BSFurnitureMarker* pMarker;
+    const BSFurnitureMarker* pcurrentMarker;
     if (spfurniture->IsFurniture() && (pFurniture = spfurniture->baseFurniture) != 0 &&
-        (pMarker = pFurniture->GetMarker(AIProcess_GetOccupiedFurnitureMarkerID(pProcess))) != 0) {
-        EVENT_COLLECT_FILTER filter(pMarker->AllowedAnimations);
+        (pcurrentMarker = pFurniture->GetMarker(AIProcess_GetOccupiedFurnitureMarkerID(pproc))) != 0) {
+        EVENT_COLLECT_FILTER filter(pcurrentMarker->AllowedAnimations);
         {
         NiTransform furnXForm;
         furnXForm.m_Rotate.MakeZRotation(spfurniture->angle.z);
@@ -1587,8 +1587,8 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
             }
             for (unsigned i = 0; i < exitData.size; ++i) {
                 NiTransform markerXForm;
-                markerXForm.m_Translate = pMarker->Position;
-                markerXForm.m_Rotate.MakeZRotation(pMarker->Heading);
+                markerXForm.m_Translate = pcurrentMarker->Position;
+                markerXForm.m_Rotate.MakeZRotation(pcurrentMarker->Heading);
                 markerXForm.m_fScale = 1.0f;
                 float fendTime = 0.0f;
                 NiPoint3 endPoint(NiPoint3::ZERO);
@@ -1631,7 +1631,7 @@ void ActorMover::AddFurnitureExitOptionalPathStarts(
                 }
                 if (!spfurniture->keywords.HasKeyword(InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword(), 0)) {
                     // Q14: the point is converted to its unaligned type before it is assigned
-                    startPt = NiPoint3(furnXForm * pMarker->Position);
+                    startPt = NiPoint3(furnXForm * pcurrentMarker->Position);
                     if (InteractionUtils::SphereCast(startPt, endPointXForm.m_Translate, false, *spfurniture,
                             arActor.GetActorWidthOrRefDiameter(), 0.0f, false, 0, false))
                         continue;

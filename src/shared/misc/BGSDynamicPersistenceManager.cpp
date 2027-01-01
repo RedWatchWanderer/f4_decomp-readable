@@ -124,10 +124,10 @@ void BGSDynamicPersistenceManager_PromoteReferences(void* context, void* a, void
 
 void QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* owner)
 {
-    uint8_t saved = 1;
+    uint8_t boldstate = 1;
     if (BSResource_IEntryDB_QIsPrimaryLoadingThread())
     {
-        saved = BSResource_IEntryDB_bPrimaryLoadingThreadActive;
+        boldstate = BSResource_IEntryDB_bPrimaryLoadingThreadActive;
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 0;
     }
 
@@ -135,7 +135,7 @@ void QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* owner)
 
     bool stillSet = BSResource_IEntryDB_QIsPrimaryLoadingThread();
     uint8_t current = BSResource_IEntryDB_bPrimaryLoadingThreadActive;
-    BSResource_IEntryDB_bPrimaryLoadingThreadActive = stillSet ? saved : current;
+    BSResource_IEntryDB_bPrimaryLoadingThreadActive = stillSet ? boldstate : current;
 }
 }   // namespace ns_QueuedPromoteReferencesTask_Run
 
@@ -1293,16 +1293,16 @@ bool UInt32ScrapTree::InsertEntry(
     Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
     const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
-  const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  const unsigned uiused = apNode->size;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->keys[hi].key == arKey) {
+  if (hi < uiused && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.countAdded = 0;
       return true;
@@ -1312,20 +1312,20 @@ bool UInt32ScrapTree::InsertEntry(
   }
   EntryAccum accum;
   accum.right = 0;
-  Node *child = apNode->children[hi];
-  if (child) {
-    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+  Node *pnextNode = apNode->children[hi];
+  if (pnextNode) {
+    bool ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.entry.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < Capacity) {
-    apNode->BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry(hi, size);
+  if (uiused < Capacity) {
+    apNode->BSTBTreePolicy_ShiftRight_BSTScrapSet_Entry(hi, uiused);
     new (apNode->keys + hi) Entry(accum.entry);
     apNode->children[hi + 1] = accum.right;
-    apNode->size = size + 1;
+    apNode->size = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -1415,11 +1415,11 @@ template <>
 bool UIntTree::InsertEntry(Node *&arpNode, const unsigned &arKey, const unsigned &arValue,
                           NoOpFunctor &arPreviousValue, bool abRequireUnique)
 {
-    Node *oldRoot = arpNode;
+    Node *pnode = arpNode;
     EntryAccum accum;
     unsigned uiheightModified = 0;
     PreviousValueInvokedDetect<NoOpFunctor> pvhid(arPreviousValue);
-    bool inserted = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(this, oldRoot, uiheightModified, &accum,
+    bool bresult = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(this, pnode, uiheightModified, &accum,
                                   arKey, arValue, &pvhid, abRequireUnique);
     if (uiheightModified) {
         Node *root = pAvailNodes;
@@ -1430,13 +1430,13 @@ bool UIntTree::InsertEntry(Node *&arpNode, const unsigned &arKey, const unsigned
             uiAllocatedSize += 8;
         }
         root->size = 1;
-        root->children[0] = oldRoot;
+        root->children[0] = pnode;
         root->keys[0] = accum.entry;
         root->children[1] = accum.right;
         arpNode = root;
     }
     uiActiveEntry += pvhid.countAdded;
-    return inserted;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint_BSTScrapSet
 
@@ -2185,11 +2185,11 @@ uint32_t UnloadedRefDataArray::Add(const UnloadedRefData& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(UnloadedRefData));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<UnloadedRefData*>(data)[index]) UnloadedRefData(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(UnloadedRefData));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<UnloadedRefData*>(data)[iindex]) UnloadedRefData(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add
 
@@ -2677,9 +2677,9 @@ void BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Clear(ObjectAren
     arena->tailLink = &arena->head;
     if (abFreeMemory) {
     while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
+        ArenaPage* pnext = arena->freePages->next;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+        arena->freePages = pnext;
     }
     }
 }
@@ -3044,11 +3044,11 @@ void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::Re
 {
     typedef NiPointer<QueuedPromoteReferencesTask> Item;
     const unsigned remaining = size - aiIndex - aiHowMany;
-    const unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     Item* item = static_cast<Item*>(data) + aiIndex;
     for (unsigned int i = 0; i < aiHowMany; ++i)
         item[i].~Item();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(Item));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(Item));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_QueuedPromoteReferencesTask

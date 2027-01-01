@@ -922,11 +922,11 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
     hLinkedDoor.handle.iBits = BSUntypedPointerHandle_21_5_hNull;
 
     TESForm_AddCompileIndex(tempID, TESForm_GetFile(apOwner, -1));
-    TESObjectREFR* linkedDoor = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(tempID));
-    if (!linkedDoor || !linkedDoor->data_pObjectReference)
+    TESObjectREFR* plinkedDoor = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(tempID));
+    if (!plinkedDoor || !plinkedDoor->data_pObjectReference)
         return false;
 
-    switch (linkedDoor->data_pObjectReference->cFormType)
+    switch (plinkedDoor->data_pObjectReference->cFormType)
     {
     case kDoorFormType:
     {
@@ -966,7 +966,7 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
             rotation.z = NiPoint3_ZERO_z;
         }
 
-        hLinkedDoor = linkedDoor->GetHandle();
+        hLinkedDoor = plinkedDoor->GetHandle();
         return true;
     }
     default:

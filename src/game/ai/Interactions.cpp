@@ -549,7 +549,7 @@ unsigned MountInteraction_SyncWithMount(MountInteraction* request, const ScenePo
 // src: PC_PDB_2019 0x140e93ea0
 unsigned MountInteraction::MountInteraction_SyncImpl()
 {
-    unsigned result = 2;
+    unsigned estatus = 2;
     ScenePointer spactor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&subject, &spactor);
     ScenePointer spmount;
@@ -561,18 +561,18 @@ unsigned MountInteraction::MountInteraction_SyncImpl()
             {
                 BSTSmartPointer_SyncQueueObj queued(this);
                 ProcessLists_AddToSyncQueue(BSTSingletonSDMBase_pinstanceS_ProcessLists, &queued);
-                result = 1;
-                queued.Release(result);
+                estatus = 1;
+                queued.Release(estatus);
             }
             else
             {
-                result = MountInteraction_SyncWithMount(this, &spactor, &spmount);
+                estatus = MountInteraction_SyncWithMount(this, &spactor, &spmount);
             }
         }
         spmount.Release();
         spactor.m_pObject->reference.Release();
     }
-    return result;
+    return estatus;
 }
 }   // namespace ns_MountInteraction_SyncImpl
 
@@ -1031,11 +1031,11 @@ struct RefArray {
 unsigned int BSTArray_Add_int_ActorCopyGraphVariableChannel(RefArray* array, BSTAnimationGraphDataChannel* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_int_ActorCopyGraphVariableChannel
 
@@ -1065,11 +1065,11 @@ struct RefArray {
 unsigned int BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableChannel(RefArray* array, BSTAnimationGraphDataChannel* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableChannel
 

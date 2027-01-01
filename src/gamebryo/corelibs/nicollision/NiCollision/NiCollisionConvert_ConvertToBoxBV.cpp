@@ -100,9 +100,9 @@ namespace NiCollisionConvert
         NiBox kBox;
         kBox.CreateFromData(usQuantity, pkVertex);
 
-        NiBoxBV* boxVolume = new NiBoxBV;
-        boxVolume->SetBox(kBox);
+        NiBoxBV* pkBoxBV = new NiBoxBV;
+        pkBoxBV->SetBox(kBox);
 
-        return boxVolume;
+        return pkBoxBV;
     }
 }

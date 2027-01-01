@@ -130,8 +130,8 @@ bool Script::StartPapyrusStackRootProfile(const SCRIPT_PARAMETER* apParameters, 
     if (ParseParameters(apParameters, apCompiledParams, aOffset, apRefObject, apContainer, apScript,
                         apScriptLocals, pscriptName, &pform))
     {
-        GameScript::Profiler* pProfiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
-        if (pProfiler)
+        GameScript::Profiler* pprofiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
+        if (pprofiler)
         {
             BSFixedString scriptName(pscriptName);
             // Q14: Merged length query preserves rax/rcx allocation for the GameVM/spVM load pair.
@@ -139,11 +139,11 @@ bool Script::StartPapyrusStackRootProfile(const SCRIPT_PARAMETER* apParameters, 
             {
                 BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
                 // Q14: Merged policy query allows the compiler to hoist the vtable load before the pform branch.
-                BSScript::IObjectHandlePolicy& rPolicy =
+                BSScript::IObjectHandlePolicy& handlePolicy =
                     pform ? spVM->GetObjectHandlePolicy() : spVM->GetObjectHandlePolicy();
-                uint64_t uiHandle = pform ? rPolicy.GetHandleForObject(pform->cFormType, pform)
-                                          : rPolicy.EmptyHandle();
-                pProfiler->RegisterStackRootForProfile(scriptName, uiHandle);
+                uint64_t handle = pform ? handlePolicy.GetHandleForObject(pform->cFormType, pform)
+                                          : handlePolicy.EmptyHandle();
+                pprofiler->RegisterStackRootForProfile(scriptName, handle);
                 return true;
             }
             else

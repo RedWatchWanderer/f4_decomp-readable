@@ -795,9 +795,9 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     PACKAGE_OBJECT_TYPE eunused = POTYPE_NONE;
     DoorTeleportData* ptelData = apItemActivated->GetTeleport();
     REFR_LOCK* plock = apItemActivated->GetLock();
-    Actor* pactor = 0;
+    Actor* pactionActor = 0;
     if (apActionRef)
-        pactor = apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0;
+        pactionActor = apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0;
     if (!ptelData && RandomTeleports_iSize > 0)
     {
         TESObjectREFR* pteldoor = FindRandomTeleportTarget(apItemActivated, apActionRef);
@@ -813,21 +813,21 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     }
     ExtraLock* pextralock = apItemActivated->GetExtraLock();
     AIProcess* pprocess = 0;
-    if (pactor)
+    if (pactionActor)
     {
-        pprocess = pactor->pCurrentProcess;
+        pprocess = pactionActor->pCurrentProcess;
         if (!pprocess)
             return false;
-        if ((pprocess->GetCurrentFurniture().iBits != 0 && pactor->DoGetSitSleepState() != 0)
-            || (pactor->IsOnMount() && ptelData && (pactor != TESObjectREFR_pPlayerRefr || !BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(pPlayer_2->QCommandTarget()))))
+        if ((pprocess->GetCurrentFurniture().iBits != 0 && pactionActor->DoGetSitSleepState() != 0)
+            || (pactionActor->IsOnMount() && ptelData && (pactionActor != TESObjectREFR_pPlayerRefr || !BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(pPlayer_2->QCommandTarget()))))
             return false;
-        if (pactor == TESObjectREFR_pPlayerRefr)
-            pactor->pCurrentProcess->ProcessGreet(pactor, DT_MISCELLANEOUS, DST_MISC_PLAYER_ACTIVATE_DOOR, apItemActivated, 0, false, false, false, false);
-        if (plock && plock->IsLocked() && !CanActorIgnoreLock(apItemActivated, pactor, true, true))
+        if (pactionActor == TESObjectREFR_pPlayerRefr)
+            pactionActor->pCurrentProcess->ProcessGreet(pactionActor, DT_MISCELLANEOUS, DST_MISC_PLAYER_ACTIVATE_DOOR, apItemActivated, 0, false, false, false, false);
+        if (plock && plock->IsLocked() && !CanActorIgnoreLock(apItemActivated, pactionActor, true, true))
         {
-            if (plock->pKey && pactor->HasObjects(plock->pKey, POTYPE_NONE, 1, 0, eunused))
+            if (plock->pKey && pactionActor->HasObjects(plock->pKey, POTYPE_NONE, 1, 0, eunused))
             {
-                if (pactor == TESObjectREFR_pPlayerRefr)
+                if (pactionActor == TESObjectREFR_pPlayerRefr)
                 {
                     if (pextralock)
                     {
@@ -844,15 +844,15 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             }
             else
             {
-                bool bunlocked = pactor->HasObjects(pLockpick, POTYPE_NONE, 1, 0, eunused);
-                if (pactor == TESObjectREFR_pPlayerRefr)
+                bool bunlocked = pactionActor->HasObjects(pLockpick, POTYPE_NONE, 1, 0, eunused);
+                if (pactionActor == TESObjectREFR_pPlayerRefr)
                     bunlocked = pPlayer_2->TryUnlockObject(apItemActivated, false);
                 if (!bunlocked)
                     return false;
                 if (pextralock)
                 {
                     if (apItemActivated->GetOwner())
-                        pactor->TrespassAlarm(apItemActivated, apItemActivated->GetOwner(), -1);
+                        pactionActor->TrespassAlarm(apItemActivated, apItemActivated->GetOwner(), -1);
                     pextralock->pLock->SetLocked(false);
                     apItemActivated->AddLockChange();
                 }
@@ -864,11 +864,11 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         pextralock->pLock->SetLocked(false);
         apItemActivated->AddLockChange();
     }
-    if (!pactor || pactor == TESObjectREFR_pPlayerRefr || !ptelData || !ptelData->pTransitionCell)
+    if (!pactionActor || pactionActor == TESObjectREFR_pPlayerRefr || !ptelData || !ptelData->pTransitionCell)
         BGSOpenCloseForm::HandleActivate(apItemActivated, apActionRef);
-    if (!ptelData || !pactor)
+    if (!ptelData || !pactionActor)
     {
-        if (pactor == pPlayer_2)
+        if (pactionActor == pPlayer_2)
         {
             BSTGlobalEvent::Notify(PickRefStateChangedEvent());
             if (pPlayer_2->iEscaping)
@@ -876,20 +876,20 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         }
         return true;
     }
-    if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pactor) || pprocess->GetFadeState() == AIProcess::FADE_TELEPORT_OUT
+    if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pactionActor) || pprocess->GetFadeState() == AIProcess::FADE_TELEPORT_OUT
         || (pprocess->GetFadeState() == AIProcess::FADE_OUT && (cFlags & 2)))
     {
         TESObjectCELL* ptelcell = ptelData->GetTeleportCell();
         TESWorldSpace* ptelworld = ptelData->GetTeleportWorldSpace();
-        if (pactor == TESObjectREFR_pPlayerRefr)
+        if (pactionActor == TESObjectREFR_pPlayerRefr)
             return true;
         NiPoint3 teleportLocation = ptelData->GetTeleportPosition();
-        pactor->AdjustTeleportLocationForFollowers(ptelcell, ptelworld, ptelData->GetTeleportRotation().z, teleportLocation);
-        pactor->SetPosition(teleportLocation, true);
-        pactor->spExtraList->AddBadPositionExtra();
-        pactor->m_uFlags &= ~0x2000;
-        if (pactor->IsEscortingPlayer())
-            pactor->ClearPath();
+        pactionActor->AdjustTeleportLocationForFollowers(ptelcell, ptelworld, ptelData->GetTeleportRotation().z, teleportLocation);
+        pactionActor->SetPosition(teleportLocation, true);
+        pactionActor->spExtraList->AddBadPositionExtra();
+        pactionActor->m_uFlags &= ~0x2000;
+        if (pactionActor->IsEscortingPlayer())
+            pactionActor->ClearPath();
         if (ptelcell && tes_2->IsCellLoaded(ptelcell, false))
         {
             apActionRef->SetAngleOnReferenceZ(ptelData->GetTeleportRotation().z);
@@ -900,7 +900,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     }
     if (pOpenSound)
     {
-        if (pactor == pPlayer_2)
+        if (pactionActor == pPlayer_2)
             UIUtils::PlayMenuSound(pOpenSound, true);
         else if (apItemActivated->Get3D())
         {
@@ -917,7 +917,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             }
         }
     }
-    if (pactor == pPlayer_2 && ptelData->pTransitionCell)
+    if (pactionActor == pPlayer_2 && ptelData->pTransitionCell)
     {
         if (pPlayer_2->pParentCell == ptelData->pTransitionCell)
         {
@@ -961,7 +961,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         else
             AttachTransitionCell(*apItemActivated);
     }
-    else if (pactor == pPlayer_2 && (ptelData->cFlags & 4))
+    else if (pactionActor == pPlayer_2 && (ptelData->cFlags & 4))
     {
         NiPointer<TESObjectREFR> spotherdoor;
         if (cFlags & 2)
@@ -1005,9 +1005,9 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
             BGSOpenCloseForm::SetOpenState(apItemActivated, false, true);
         }
     }
-    else if (pactor != pPlayer_2 && !Actor_GetProcessLevel(pactor) && !pprocess->GetFadeState())
-        pprocess->FadeOut(pactor, apItemActivated, true);
-    if (pactor == pPlayer_2)
+    else if (pactionActor != pPlayer_2 && !Actor_GetProcessLevel(pactionActor) && !pprocess->GetFadeState())
+        pprocess->FadeOut(pactionActor, apItemActivated, true);
+    if (pactionActor == pPlayer_2)
     {
         if (pPlayer_2->iEscaping)
             pPlayer_2->SetEscaping(false, true);
@@ -1735,9 +1735,9 @@ void TESObjectDOOR::PlayerPullFollower() {
       if (spfollower->IsInCombat())
         spfollower->StopCombat();
       spfollower->StopMoving(1.0f);
-      AIProcess *process = spfollower->currentProcess;
-      if (process)
-        process->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
+      AIProcess *pproc = spfollower->currentProcess;
+      if (pproc)
+        pproc->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
     }
   }
 }
@@ -2339,21 +2339,21 @@ struct UpdateGeometryFunctor {
 // src: PC_PDB_2019 0x14033e510
 void TESObjectDOOR::AttachTransitionCell(TESObjectREFR& arDoorRef)
 {
-    DoorTeleportData* pteleport = arDoorRef.GetTeleport();
-    TESObjectCELL* ptransdoor = pteleport ? pteleport->GetTransitionCell() : nullptr;
-    if (!ptransdoor)
+    DoorTeleportData* ptel = arDoorRef.GetTeleport();
+    TESObjectCELL* pcell = ptel ? ptel->GetTransitionCell() : nullptr;
+    if (!pcell)
         return;
 
-    if (tes_2->pInteriorCell != ptransdoor) {
-        if (!tes_2->IsCellLoaded(ptransdoor, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(ptransdoor, true)) {
-            tes_2->PreloadInterior(ptransdoor);
+    if (tes_2->pInteriorCell != pcell) {
+        if (!tes_2->IsCellLoaded(pcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcell, true)) {
+            tes_2->PreloadInterior(pcell);
             pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
         }
     } else {
-        TESObjectCELL* pcell = arDoorRef.pParentCell;
-        if (!pcell || !tes_2->IsCellLoaded(pcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcell, true)) {
-            if (pcell && pcell->IsInterior()) {
-                tes_2->PreloadInterior(pcell);
+        TESObjectCELL* ptargetcell = arDoorRef.pParentCell;
+        if (!ptargetcell || !tes_2->IsCellLoaded(ptargetcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(ptargetcell, true)) {
+            if (ptargetcell && ptargetcell->IsInterior()) {
+                tes_2->PreloadInterior(ptargetcell);
                 pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
             } else if (TESWorldSpace* pworld = arDoorRef.GetWorldSpace()) {
                 tes_2->PreloadWorld(pworld, static_cast<int>(FloorCoordinate(arDoorRef.data.Location.x)) >> 12,
@@ -2372,14 +2372,14 @@ void TESObjectDOOR::AttachTransitionCell(TESObjectREFR& arDoorRef)
     BSsprintf(pname, sizeof(pname), "TransitionCell%08X", arDoorRef.iFormID);
     BSFixedString name(pname);
     NiNode* pnode = nullptr;
-    BSPortalGraph* pportalGraph = arDoorRef.pParentCell->GetPortalGraph();
+    BSPortalGraph* pgraph = arDoorRef.pParentCell->GetPortalGraph();
     pnode = arDoorRef.pParentCell->GetAttachedTransitionCell(name);
     bool bnewnode = false;
     NiUpdateData ud;
     if (!pnode) {
         pnode = new NiNode(0);
         NiObjectNET_SetName(pnode, name);
-        pportalGraph->AttachAlwaysRenderChild(pnode);
+        pgraph->AttachAlwaysRenderChild(pnode);
         NiTransform reftrans;
         trans->GetTransform(reftrans);
         NiTransform newtrans;
@@ -2396,13 +2396,13 @@ void TESObjectDOOR::AttachTransitionCell(TESObjectREFR& arDoorRef)
     }
 
     bhkWorld* phkworld = arDoorRef.pParentCell->GetbhkWorld();
-    ptransdoor->ForEachReference(AttachReferenceFunctor(deltatrans, trans, arDoorRef, bnewnode, pnode, ud, phkworld));
+    pcell->ForEachReference(AttachReferenceFunctor(deltatrans, trans, arDoorRef, bnewnode, pnode, ud, phkworld));
 
     if (bnewnode) {
         // Q14: the node and the world are read once, into their own variables, before the loop.
         bhkWorld* pworld = phkworld;
         NiNode* pparent = pnode;
-        LOADED_CELL_DATA* ploaded = ptransdoor->pLoadedData;
+        LOADED_CELL_DATA* ploaded = pcell->pLoadedData;
         if (ploaded) {
             // Q14: a one-element array keeps the iterator in memory, as the game's code does (its twin
             // DetachCombinedObjectArt 0x1403b42e0 does the same).
@@ -2602,8 +2602,8 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
             }
 
             DispatchArg arg;
-            DispatchResult* result = (DispatchResult*)NiObjectNET_GetOrCreateExtraData_lambda_8cce1953(arsp3d.m_pObject, &BSXFlags_TagS, &arg);
-            result->flags |= 1;
+            DispatchResult* pflags = (DispatchResult*)NiObjectNET_GetOrCreateExtraData_lambda_8cce1953(arsp3d.m_pObject, &BSXFlags_TagS, &arg);
+            pflags->flags |= 1;
         }
         else if (controller)
         {
@@ -2879,19 +2879,19 @@ TESObjectREFR* TESObjectDOOR::FindRandomTeleportTarget(TESObjectREFR* apStartDoo
         if (pSpace)
         {
             BSScrapArray<bool> checked(RandomTeleports.size);
-            for (uint32_t i = 0; i < checked.size; ++i)
-                checked[i] = false;
-            uint32_t uiCount = RandomTeleports.size;
+            for (uint32_t ui = 0; ui < checked.size; ++ui)
+                checked[ui] = false;
+            uint32_t icount = RandomTeleports.size;
             uint32_t uiIndex = (uint32_t)-1;
-            uint32_t uiTries = 0;
+            uint32_t ifailures = 0;
             uint32_t uiBackupIndex = (uint32_t)-1;
             uint32_t uiLastSpace = pPlayer_2->GetLastSpaceForDoor(this);
-            while (uiTries < uiCount && !pTarget)
+            while (ifailures < icount && !pTarget)
             {
-                ++uiTries;
-                uiIndex = BSRandom::UnsignedInt((uint32_t)-1) % uiCount;
+                ++ifailures;
+                uiIndex = BSRandom::UnsignedInt((uint32_t)-1) % icount;
                 while (checked[uiIndex])
-                    uiIndex = BSRandom::UnsignedInt((uint32_t)-1) % uiCount;
+                    uiIndex = BSRandom::UnsignedInt((uint32_t)-1) % icount;
                 pTarget = TESObjectCELL::PickRandomTeleportDoorInSpace(RandomTeleports[uiIndex], pSpace, &pbackup);
                 if (pbackup && uiBackupIndex == (uint32_t)-1)
                     uiBackupIndex = uiIndex;

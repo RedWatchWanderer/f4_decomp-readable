@@ -202,9 +202,9 @@ BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
     uint32_t uicurChild = 0;
     while (eResult == BSContainer::FER_CONTINUE && uicurChild < m_kChildren_m_usSize)
     {
-        NiAVObject* pChild = m_kChildren_m_pBase[uicurChild];
-        if (pChild)
-            eResult = aFunctor(pChild);
+        NiAVObject* pchild = m_kChildren_m_pBase[uicurChild];
+        if (pchild)
+            eResult = aFunctor(pchild);
         ++uicurChild;
     }
     return eResult;

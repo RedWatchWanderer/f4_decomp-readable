@@ -812,8 +812,8 @@ void ModManager::SetLoadedPlugins(bool abRefreshData)
     Scaleform::GFx::Value pluginNameVal;
     BSTArray<TESFile*, BSTArrayHeapAllocator> modfileA;
     uint32_t pluginArraySize = ModManager_LibraryPluginArray.GetArraySize();
-    for (uint32_t i = 0; i < pluginArraySize; ++i) {
-        ModManager_LibraryPluginArray.GetElement(i, &pluginDataEntry);
+    for (uint32_t pluginCt = 0; pluginCt < pluginArraySize; ++pluginCt) {
+        ModManager_LibraryPluginArray.GetElement(pluginCt, &pluginDataEntry);
         pluginDataEntry.GetMember("filename", &pluginNameVal);
         TESFile* modfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginNameVal.GetString());
         if (modfile) {
@@ -1374,11 +1374,11 @@ void UninstallBlacklistedMods() {
       }
     }
     Value pluginDataEntry, dataModObj, pluginNameVal, isInstalledVal;
-    unsigned count = ModManager_LibraryPluginArray.GetType() == ::Scaleform::GFx::Value::VT_Array
+    unsigned pluginArraySize = ModManager_LibraryPluginArray.GetType() == ::Scaleform::GFx::Value::VT_Array
                          ? Scaleform_GFx_Value_ObjectInterface_GetArraySize(ModManager_LibraryPluginArray.pObjectInterface,
                                          ModManager_LibraryPluginArray.mValue.pData)
                          : 0;
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < pluginArraySize; ++i) {
       Scaleform_GFx_Value_ObjectInterface_GetElement(ModManager_LibraryPluginArray.pObjectInterface, ModManager_LibraryPluginArray.mValue.pData,
                     i, &pluginDataEntry);
       pluginDataEntry.GetMember("filename", &pluginNameVal);
@@ -1803,13 +1803,13 @@ struct ManifestScan {
 uint32_t MainMenu_ModManager_lambda_aab07fd1_operator_call(ManifestScan* scan, const char* apFilePath)
 {
     Scaleform::GFx::Value modDataObj;
-    const char* fileName = strrchr(apFilePath, '/') + 1;
+    const char* pfilename = strrchr(apFilePath, '/') + 1;
     const char* pdash = strrchr(apFilePath, '-');
     const char* pext = strrchr(apFilePath, '.');
     memset(scan->modName, 0, 260);
     if (pdash && pext && !_stricmp(pext, ".manifest")) {
-        size_t length = pdash - fileName;
-        strncpy_s(scan->modName, length + 1, fileName, length);
+        size_t length = pdash - pfilename;
+        strncpy_s(scan->modName, length + 1, pfilename, length);
         if (ModManager_ModsDataMap.GetMember(scan->modName, &modDataObj) ||
             ModManager_BlacklistedMods.GetMember(scan->modName, &modDataObj)) {
             BSSystemFileStorage manifestFile(apFilePath, BSSystemFile::kAccessRead, BSSystemFile::kOpenDefault);

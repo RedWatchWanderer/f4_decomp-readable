@@ -649,7 +649,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
 {
     Provider* provider = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     uint8_t flag = (uint8_t)abSprint;
-    void* selected = provider->entries[flag ? -1 : 0];
+    void* paction = provider->entries[flag ? -1 : 0];
 
     void* spactor = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hActor, &spactor);
@@ -662,7 +662,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
             Data input = {0.0f};
             TESActionData actionData;
 
-            ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, selected, 0, input);
+            ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, paction, 0, input);
             BSFixedString_ctor(&actionData.name1);
             BSFixedString_ctor(&actionData.TargetAnimEvent);
 

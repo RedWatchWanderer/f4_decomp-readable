@@ -147,18 +147,18 @@ extern void BSResource_EntryBucketQueue_Process_lambda_7921a9f8(EntryDatabaseBas
 // src: PC_PDB_2019 0x140d0b250
 unsigned MemoryManager_ProcessMemoryProblemImpl(MemoryManagerFields* manager, IMemoryHeap*, int aiMemoryPass, bool* apbAllowSystemAllocs)
 {
-    bool mainThread;
+    bool bmainthread;
     if (appMain) {
-        mainThread = GetCurrentThreadId() == appMain->iThreadID;
+        bmainthread = GetCurrentThreadId() == appMain->iThreadID;
     } else {
-        mainThread = true;
+        bmainthread = true;
         aiMemoryPass = 6;
     }
 
     switch (aiMemoryPass) {
     case 0:
         ioutofmempasses = 0;
-        if (mainThread)
+        if (bmainthread)
             tes_2->CleanUpUnusedTextures(false);
         break;
     case 2:
@@ -167,7 +167,7 @@ unsigned MemoryManager_ProcessMemoryProblemImpl(MemoryManagerFields* manager, IM
         break;
     case 5: {
         BGSCombinedCellGeometryDB::PurgeCache(true);
-        if (!mainThread)
+        if (!bmainthread)
             break;
         bool wasDisabled = (BGSSaveLoadGame_iThreadSpecificFlags & 1) == 0;
         BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
@@ -242,7 +242,7 @@ unsigned MemoryManager_ProcessMemoryProblemImpl(MemoryManagerFields* manager, IM
     case 7:
         MemoryManager_CleanPools(&MemoryManager::Instance());
         MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), false);
-        if (!mainThread) {
+        if (!bmainthread) {
             manager->iMainThreadMemoryProblemPassSignal = 5;
             if (ioutofmempasses < 5000) {
                 Sleep(1);
@@ -550,11 +550,11 @@ void BSResource_EntryBucketQueue_Process_lambda_5244bc72(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -563,12 +563,12 @@ void BSResource_EntryBucketQueue_Process_lambda_5244bc72(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -693,11 +693,11 @@ void BSResource_EntryBucketQueue_Process_lambda_9cdad771(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -706,12 +706,12 @@ void BSResource_EntryBucketQueue_Process_lambda_9cdad771(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -767,11 +767,11 @@ void BSResource_EntryBucketQueue_Process_lambda_b4a8d88a(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -780,12 +780,12 @@ void BSResource_EntryBucketQueue_Process_lambda_b4a8d88a(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -841,11 +841,11 @@ void BSResource_EntryBucketQueue_Process_lambda_d9da564e(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -854,12 +854,12 @@ void BSResource_EntryBucketQueue_Process_lambda_d9da564e(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }

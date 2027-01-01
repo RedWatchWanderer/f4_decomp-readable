@@ -79,12 +79,12 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::SyncWithMount(const NiPointer<Ac
     SYNC_STATUS eStatus = SYNC_FAILED;
     if (arspActor && arspMount) {
         NiAVObject* pmount3d = modelVirtuals(arspMount).Get3D(arspMount);
-        NiAVObject* actorModel = modelVirtuals(arspActor).Get3DForView(arspActor, false);
-        if (pmount3d && actorModel) {
+        NiAVObject* pactor3d = modelVirtuals(arspActor).Get3DForView(arspActor, false);
+        if (pmount3d && pactor3d) {
             CFilter filter;
-            unsigned int group = Actor_GetCollisionFilter(arspMount, &filter)->GetSystemGroup();
-            if (group && IsHavokLoaded(*arspActor))
-                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(actorModel, L_BIPED_NO_CC, group);
+            unsigned int uigroup = Actor_GetCollisionFilter(arspMount, &filter)->GetSystemGroup();
+            if (uigroup && IsHavokLoaded(*arspActor))
+                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(pactor3d, L_BIPED_NO_CC, uigroup);
 
             if (!pSeatKeyword) {
                 BGSKeyword* seat = DetermineSeatKeyword(*arspActor, *arspMount);

@@ -468,7 +468,7 @@ void BSFaceGenManager::QueueCustomizationTexturesForNPC(TESNPC* apNPC, NiAVObjec
 
     if (BSFaceGenManager_bForceCustomizationIsBlocking || !PendingCustomizationQueue.Push(data))
     {
-        BSAutoLock<BSNonReentrantSpinLock> autoLock(PendingCustomizationOverflowLock);
+        BSAutoLock<BSNonReentrantSpinLock> l(PendingCustomizationOverflowLock);
         PendingCustomizationData* pOverflowData =
             static_cast<PendingCustomizationData*>(PendingCustomizationOverflowA.Reserve());
         if (pOverflowData)

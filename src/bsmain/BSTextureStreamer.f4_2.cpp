@@ -268,9 +268,9 @@ Manager::~Manager() {
     SetEvent(HasWork.hEvent);
     while (bThreadActive == true) Sleep(16);
   }
-  for (unsigned i = 0; i < Tr.DataFileA.size; ++i) {
+  for (unsigned ui = 0; ui < Tr.DataFileA.size; ++ui) {
     BSTSmartPointer<BSResource::Stream> stream;
-    if (Tr.GetStream(i, stream)) stream->Close();
+    if (Tr.GetStream(ui, stream)) stream->Close();
   }
   pThreadZStream->Uninitialize();
   void *buffer = pThreadShadowBuffer;

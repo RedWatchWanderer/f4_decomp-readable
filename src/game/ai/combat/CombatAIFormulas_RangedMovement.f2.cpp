@@ -33,14 +33,14 @@ extern "C" {
 void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTargetLocation, CombatRange& arOptimalRange)
 {
     CombatAIFormulas_CalcActiveOptimalRanges(apActor, arTargetLocation, arOptimalRange);
-    float rangeDifference = arOptimalRange.fMaxRange - arOptimalRange.fMinRange;
+    float frangeSize = arOptimalRange.fMaxRange - arOptimalRange.fMinRange;
     float foffensiveMultOffset = CombatAIFormulas_CalcOffensiveMultOffset(apActor);
-    float minRangeOffsetMult = CombatAIFormulas_Interpolate_3(foffensiveMultOffset, fCombatOptimalMinRangeOffsetMultMin_uValue_str, fCombatOptimalMinRangeOffsetMultMid_uValue_str, fCombatOptimalMinRangeOffsetMultMax_uValue_str);
-    float maxRangeOffsetMult = CombatAIFormulas_Interpolate_3(foffensiveMultOffset, fCombatOptimalMaxRangeOffsetMultMin_uValue_str, fCombatOptimalMaxRangeOffsetMultMid_uValue_str, fCombatOptimalMaxRangeOffsetMultMax_uValue_str);
+    float fminOffsetMult = CombatAIFormulas_Interpolate_3(foffensiveMultOffset, fCombatOptimalMinRangeOffsetMultMin_uValue_str, fCombatOptimalMinRangeOffsetMultMid_uValue_str, fCombatOptimalMinRangeOffsetMultMax_uValue_str);
+    float fmaxOffsetMult = CombatAIFormulas_Interpolate_3(foffensiveMultOffset, fCombatOptimalMaxRangeOffsetMultMin_uValue_str, fCombatOptimalMaxRangeOffsetMultMid_uValue_str, fCombatOptimalMaxRangeOffsetMultMax_uValue_str);
     float maxRangeOffsetMin = fCombatOptimalMaxRangeOffsetMin_uValue_str;
     float minRange = arOptimalRange.fMinRange;
     float maxRange = arOptimalRange.fMaxRange;
-    float maxRangeOffset = maxRangeOffsetMult * rangeDifference;
+    float maxRangeOffset = fmaxOffsetMult * frangeSize;
     if (maxRangeOffset > maxRangeOffsetMin)
     {
     }
@@ -54,7 +54,7 @@ void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTarge
         adjustedMaxRange = minRange;
     arOptimalRange.fMaxRange = adjustedMaxRange;
     float minRangeOffsetMin = fCombatOptimalMinRangeOffsetMin_uValue_str;
-    float minRangeOffset = minRangeOffsetMult * rangeDifference;
+    float minRangeOffset = fminOffsetMult * frangeSize;
     if (minRangeOffset > minRangeOffsetMin)
     {
     }

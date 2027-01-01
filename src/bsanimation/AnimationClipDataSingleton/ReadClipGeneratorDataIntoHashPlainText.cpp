@@ -500,12 +500,12 @@ void ReadClipGeneratorDataIntoHashPlainText(unsigned int aVersion,
         BSStringUtilities::Rstrip(boundAnimName);
 
         BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
-        float speed = static_cast<float>(atof(readData));
+        float fspeedMult = static_cast<float>(atof(readData));
         BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
-        float cropStart = static_cast<float>(atof(readData));
+        float fstartCropTime = static_cast<float>(atof(readData));
         BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
         BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
-        bool mirrored = atoi(readData) > 0;
+        bool bmirrored = atoi(readData) > 0;
         bool dynamic = false;
         if (aVersion > 1) {
             BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
@@ -521,11 +521,11 @@ void ReadClipGeneratorDataIntoHashPlainText(unsigned int aVersion,
             for (unsigned int j = 0; j < uinumEvents; ++j) {
                 BSResourceNiBinaryStream_GetLine(&arGeneratorDataFile, readData, 1024, '\n');
                 BSStringUtilities::Rstrip(readData);
-                char* colon = strchr(readData, ':');
-                if (colon) {
-                    *colon = ' ';
-                    float time = static_cast<float>(atof(colon));
-                    *colon = '\0';
+                char* pcolon = strchr(readData, ':');
+                if (pcolon) {
+                    *pcolon = ' ';
+                    float time = static_cast<float>(atof(pcolon));
+                    *pcolon = '\0';
                     BSFixedString fixedEventString;
                     BSFixedString_ctor_char(&fixedEventString, readData);
                     if (!eventsMap.Find(entries, fixedEventString)) {
@@ -543,7 +543,7 @@ void ReadClipGeneratorDataIntoHashPlainText(unsigned int aVersion,
         // Both real temporary constructions belong to the Setup full expression.
         SetupInfoInHash(*BSFixedString_ctor_char(&generatorString, generatorName),
                       *BSFixedString_ctor_char(&boundString, boundAnimName),
-                      eventsMap, speed, cropStart, mirrored, dynamic,
+                      eventsMap, fspeedMult, fstartCropTime, bmirrored, dynamic,
                       arClipGeneratorData);
         BSFixedString_dtor(&generatorString);
         BSFixedString_dtor(&boundString);

@@ -76,11 +76,11 @@ struct WeightedEntries {
 };
 
 bool CompareArrays_HUDDirectionalHitIndicatorData(const WeightedEntries& arArray, const WeightedEntries& arOtherArray) {
-    bool equal = false;
+    bool bsame = false;
     if (arOtherArray.count == arArray.count) {
-        equal = true;
-        for (unsigned i = 0; i < arArray.count && equal; ++i)
-            equal = arArray.entries[i] == arOtherArray.entries[i];
+        bsame = true;
+        for (unsigned i = 0; i < arArray.count && bsame; ++i)
+            bsame = arArray.entries[i] == arOtherArray.entries[i];
     }
-    return equal;
+    return bsame;
 }

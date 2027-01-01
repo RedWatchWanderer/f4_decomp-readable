@@ -415,24 +415,24 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes()
         Unknown_Array<Unknown_AvoidNode> tempAvoidNodeArray(32);
         Unknown_Array<const BSNavmesh*> pathMeshes(32);
         for (uint32_t i = 0; i < rTriangles.size; ++i) {
-            const BSNavmesh* mesh = rTriangles[i].pNavMesh;
-            if (i == 0 || mesh != pathMeshes[pathMeshes.size - 1]) {
-                if (pathMeshes.GetItemIndex(mesh) == (uint32_t)-1) {
+            const BSNavmesh* pmesh = rTriangles[i].pNavMesh;
+            if (i == 0 || pmesh != pathMeshes[pathMeshes.size - 1]) {
+                if (pathMeshes.GetItemIndex(pmesh) == (uint32_t)-1) {
                     tempAvoidNodeArray.Clear();
-                    const BSNavmeshInfo* info = mesh->QNavmeshInfo();
+                    const BSNavmeshInfo* info = pmesh->QNavmeshInfo();
                     if (info) {
                         BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS->GetStaticAvoidNodes(info, tempAvoidNodeArray);
                         for (uint32_t j = 0; j < tempAvoidNodeArray.size; ++j) {
                             const Unknown_AvoidNode& node = tempAvoidNodeArray[j];
-                            BSPathSmootherPOV* pov = new (MemoryManager::ScrapAlloc(sizeof(BSPathSmootherPOV), 8)) BSPathSmootherPOV;
-                            pov->eType = BSPathSmootherPOV::POV_STATIC_AVOID_NODE;
-                            pov->SphereData.Center = node.SphereData.Center;
-                            pov->SphereData.fRadius = rRequest.ActorAttributes.fRadius + node.SphereData.fRadius;
-                            AvoidNodePOVs.Add(pov);
+                            BSPathSmootherPOV* pstaticPOV = new (MemoryManager::ScrapAlloc(sizeof(BSPathSmootherPOV), 8)) BSPathSmootherPOV;
+                            pstaticPOV->eType = BSPathSmootherPOV::POV_STATIC_AVOID_NODE;
+                            pstaticPOV->SphereData.Center = node.SphereData.Center;
+                            pstaticPOV->SphereData.fRadius = rRequest.ActorAttributes.fRadius + node.SphereData.fRadius;
+                            AvoidNodePOVs.Add(pstaticPOV);
                         }
                     }
                 }
-                pathMeshes.Add(mesh);
+                pathMeshes.Add(pmesh);
             }
         }
     }

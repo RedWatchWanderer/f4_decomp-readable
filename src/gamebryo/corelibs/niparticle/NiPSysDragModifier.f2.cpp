@@ -174,12 +174,12 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
         NiPoint3 kDir = kDragToPSys.m_Rotate * m_kDragAxis;
         kDir.Unitize();
         float fDirLenSq = kDir.Dot(kDir);
-        float fSpan = m_fFalloff - m_fRange;
-        for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
-            NiPoint3 kDelta = apVerts[i];
+        float fRangeDifference = m_fFalloff - m_fRange;
+        for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
+            NiPoint3 kDelta = apVerts[us];
             kDelta -= kDragToPSys.m_Translate;
-            NiParticleInfo &kInfo = pkData->m_pkParticleInfo[i];
-            float fTimeDelta = fTime - kInfo.m_fLastUpdate;
+            NiParticleInfo &pkCurrentParticle = pkData->m_pkParticleInfo[us];
+            float fTimeDelta = fTime - pkCurrentParticle.m_fLastUpdate;
             float fDist = kDelta.Length();
             float fPercentage = m_fPercentage;
             if (fTimeDelta < 0.0f)
@@ -188,9 +188,9 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
             if (fDist > m_fRange) {
                 if (fDist >= m_fFalloff)
                     continue;
-                fPercentage *= 1.0f - (fDist - m_fRange) / fSpan;
+                fPercentage *= 1.0f - (fDist - m_fRange) / fRangeDifference;
             }
-            const NiPoint3 &kVelocity = kInfo.m_kVelocity;
+            const NiPoint3 &kVelocity = pkCurrentParticle.m_kVelocity;
             const float fVy = kVelocity.y;
             const float &fVx = kVelocity.x;
             float fDot = NiPoint3(fVx, kVelocity.y, kVelocity.z).Dot(kDir);
@@ -198,11 +198,11 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
             if (fTimeDelta > 1.0f) {
                 float fScale = -1.0f / fDirLenSq * fDot;
                 NiPoint3 kChange = kDir * fScale;
-                kInfo.m_kVelocity = NiPoint3(fVx + kChange.x, fVy + kChange.y, kVelocity.z + kChange.z);
+                pkCurrentParticle.m_kVelocity = NiPoint3(fVx + kChange.x, fVy + kChange.y, kVelocity.z + kChange.z);
             } else {
                 float fScale = -(fDot / fDirLenSq * fTimeDelta);
                 NiPoint3 kChange = kDir * fScale;
-                kInfo.m_kVelocity = NiPoint3(fVx + kChange.x, fVy + kChange.y, kVelocity.z + kChange.z);
+                pkCurrentParticle.m_kVelocity = NiPoint3(fVx + kChange.x, fVy + kChange.y, kVelocity.z + kChange.z);
             }
         }
     }

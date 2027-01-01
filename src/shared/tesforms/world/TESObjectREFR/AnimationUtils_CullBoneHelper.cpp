@@ -333,8 +333,8 @@ bool CullBoneHelper(TESObjectREFR &arRefrToCullFor, const BSFixedString &arBoneN
     BSFlattenedBoneRef boneRef;
     if (BSFlattenedBoneTree::GetBoneByName(refr3DA[i], arBoneName, boneRef) &&
         boneRef.iBone < 0) {
-      NiAVObject *object = boneRef.spBaseObj;
-      NiPointer<NiAVObject> parent(object->m_parent);
+      NiAVObject *pbone = boneRef.spBaseObj;
+      NiPointer<NiAVObject> parent(pbone->m_parent);
       bool found = false;
       while (parent && !found) {
         found |= parentBoneA.IsInArray(parent);
@@ -342,14 +342,14 @@ bool CullBoneHelper(TESObjectREFR &arRefrToCullFor, const BSFixedString &arBoneN
           arParentBoneName = parent->m_name;
         parent = parent->m_parent;
       }
-      object->SetAppCulled(abCull);
+      pbone->SetAppCulled(abCull);
       culled = true;
-      if (object->IsNode()) {
-        NiNode *node = object->IsNode();
+      if (pbone->IsNode()) {
+        NiNode *node = pbone->IsNode();
         if (node->freeIndex > 0) {
-          NiAVObject *child = node->children[0];
-          if (child && child->IsLight())
-            child->SetAppCulled(abCull);
+          NiAVObject *pchild = node->children[0];
+          if (pchild && pchild->IsLight())
+            pchild->SetAppCulled(abCull);
         }
       }
     }

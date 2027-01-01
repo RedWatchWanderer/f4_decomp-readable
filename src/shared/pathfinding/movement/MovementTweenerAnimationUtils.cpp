@@ -199,14 +199,14 @@ void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC
         *arfOutTweenRotateEnd = *arfOutTweenEnd;
     }
 
-    float scale = 0.0f;
-    bool found = AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &AnimationSystemUtils_QAllowRotationEvent()->TagC, &scale, 0);
+    float fallowRotationTime = 0.0f;
+    bool found = AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &AnimationSystemUtils_QAllowRotationEvent()->TagC, &fallowRotationTime, 0);
     *arbUsesAllowRotation = found;
     if (found)
     {
-        AnimationSystemUtils_GetTranslationFromClipData(arClipDataC, scale, arTranslationUntilAllowRotation);
-        AnimationSystemUtils_GetVelocityFromClipData(arClipDataC, scale, arVelocityAtAllowRotation);
-        AnimationSystemUtils_GetRotSpeedFromClipData(arClipDataC, scale, arRotSpeedAtAllowRotation);
+        AnimationSystemUtils_GetTranslationFromClipData(arClipDataC, fallowRotationTime, arTranslationUntilAllowRotation);
+        AnimationSystemUtils_GetVelocityFromClipData(arClipDataC, fallowRotationTime, arVelocityAtAllowRotation);
+        AnimationSystemUtils_GetRotSpeedFromClipData(arClipDataC, fallowRotationTime, arRotSpeedAtAllowRotation);
     }
 
     if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strSyncFootLeftEvent, &arSyncAnimTimes[0], 0))

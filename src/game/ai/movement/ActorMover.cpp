@@ -342,10 +342,10 @@ uint8_t ActorMover_SetRequestAndPath(ActorMover* mover, void* aspRequest, void* 
         _InterlockedIncrement((long*)&controller->pPtr->uiRefCount);
         if (movement2)
         {
-            IMovementSetGoal* pathObj = movement->GetInterface(&IMovementSetGoal_TypeString);
-            if (pathObj)
+            IMovementSetGoal* psetGoal = movement->GetInterface(&IMovementSetGoal_TypeString);
+            if (psetGoal)
             {
-                pathObj->SetRequestAndPath(aspPath, aspRequest);
+                psetGoal->SetRequestAndPath(aspPath, aspRequest);
                 result = 1;
             }
             if (_InterlockedDecrement((long*)&movement->uiRefCount) == 0)
@@ -518,8 +518,8 @@ void ActorMover::StopMoving(float afDecelerationMult)
                 goto releaseController;
         }
 
-        IMovementSetGoal* pGoal = (IMovementSetGoal*)pControllerRef->GetInterface_2(IMovementSetGoal_TypeString);
-        if (pGoal)
+        IMovementSetGoal* psetGoal = (IMovementSetGoal*)pControllerRef->GetInterface_2(IMovementSetGoal_TypeString);
+        if (psetGoal)
         {
             PathingRequestStopMoving* pRequest;
             if (PathingRequestStopMoving* pRawRequest = (PathingRequestStopMoving*)MemoryManager::Instance().Allocate(0x140, 0, false))
@@ -578,7 +578,7 @@ void ActorMover::StopMoving(float afDecelerationMult)
             BSPathingRequestPtr spGoalRequest;
             spGoalRequest.pPtr = pRequest;
             _InterlockedIncrement(&spGoalRequest.pPtr->uiRefCount);
-            pGoal->SetGoal(&spGoalRequest);
+            psetGoal->SetGoal(&spGoalRequest);
             BSPathingRequest* pGoalRelease = spGoalRequest.pPtr;
             if (pGoalRelease)
             {
@@ -642,9 +642,9 @@ void ActorMover::ClearPath()
         _InterlockedIncrement(&pPtr->uiRefCount);
     MovementControllerNPC* pSecond = pHolder->pPtr;
     if (pSecond) {
-        IMovementSetGoal* pGoal = pSecond->GetInterface_2(IMovementSetGoal_TypeString);
-        if (pGoal != nullptr)
-            pGoal->ClearGoal();
+        IMovementSetGoal* psetGoal = pSecond->GetInterface_2(IMovementSetGoal_TypeString);
+        if (psetGoal != nullptr)
+            psetGoal->ClearGoal();
         if (_InterlockedDecrement(&pSecond->uiRefCount) == 0)
             delete pSecond;
     }
@@ -1028,9 +1028,9 @@ bool ActorMover::IsRequestCompleteResend(BSTSmartPointer<BSPathingRequest, BSTSm
             {
                 result = false;
                 out = false;
-                RefObj* setter = ((MovementControllerAI*)manager)->GetInterface(&IMovementSetGoal_TypeString);
-                if (setter)
-                    setter->unk08(&arRequest);
+                RefObj* psetGoal = ((MovementControllerAI*)manager)->GetInterface(&IMovementSetGoal_TypeString);
+                if (psetGoal)
+                    psetGoal->unk08(&arRequest);
             }
 
             if (sprequest)
@@ -1328,11 +1328,11 @@ bool ActorMover::IsStopping() const {
     bool stopping = false;
     MovementControllerNPC* controller = pActor->QMovementControllerNPC().Acquire();
     if (controller) {
-        const IMovementQueryPathingState* pathingState =
+        const IMovementQueryPathingState* pqueryPathingState =
             reinterpret_cast<const IMovementQueryPathingState*>(controller->GetInterface(IMovementQueryPathingState_TypeString));
-        if (pathingState && pathingState->IsPathing()) {
+        if (pqueryPathingState && pqueryPathingState->IsPathing()) {
             BSPathingRequest* sprequest = 0;
-            pathingState->GetCurrentRequest(sprequest);
+            pqueryPathingState->GetCurrentRequest(sprequest);
             stopping = sprequest && sprequest->GetType() == PathingRequestStopMoving_GetClassType();
             BSPathingRequest* request = sprequest;
             if (request && request->DecRef() == 0) {
@@ -1486,12 +1486,12 @@ bool ActorMover::GetCurrentSolution(BSTSmartPointer<BSPathingSolution>& arspRetP
         _InterlockedIncrement(&src.pPtr->refCount);
     if (controller) {
 
-    IMovementQueryPathingState* provider = controller->GetInterface(IMovementQueryPathingState_TypeString);
-    if (provider)
+    IMovementQueryPathingState* pqueryPathingState = controller->GetInterface(IMovementQueryPathingState_TypeString);
+    if (pqueryPathingState)
     {
         BSTSmartPointer<BSPathingSolution> spsolution;
         spsolution.pPtr = nullptr;
-        if (provider->GetSolution(spsolution))
+        if (pqueryPathingState->GetSolution(spsolution))
         {
             BSPathingSolution* previous = arspRetPathingSolution.pPtr;
             if (spsolution.pPtr != previous)
@@ -2009,12 +2009,12 @@ struct RefCounted
 RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
-	RefCounted* pOld = *apThis;
+	RefCounted* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 
@@ -2107,16 +2107,16 @@ bool BSTScatterTableKernel_SetAt_ActorMover(BSTScatterTableKernel* table, BSTSca
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -3428,16 +3428,16 @@ void BSTScatterTableBase_Rehash_IMovementParameters(layout::BSTScatterTableBase_
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_ActorMover_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IMovementParameters

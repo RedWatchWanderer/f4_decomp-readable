@@ -692,8 +692,8 @@ struct BSUtilities {
 // src: PC_PDB_2019 0x140fa5860
 float BeamProjectile::FindBeamLength(NiAVObject* __formal)
 {
-    float length = fBaseModelLength;
-    if (!(length > 0.0f)) {
+    float flength = fBaseModelLength;
+    if (!(flength > 0.0f)) {
         if (!(S2_BeamProjectile & 1)) {
             S2_BeamProjectile |= 1;
             BSFixedString_ctor_char(&stbeamEnd, "BeamEnd");
@@ -701,13 +701,13 @@ float BeamProjectile::FindBeamLength(NiAVObject* __formal)
         }
         GetModelVTable* vt = *(GetModelVTable**)this;
         NiAVObject* model = vt->pfnGetModel(this);
-        NiAVObject* beamEnd = BSUtilities::GetObjectByName(model, stbeamEnd, true, true);
-        if (beamEnd) {
-            length = *(float*)((uint8_t*)beamEnd + 0x64);
-            fBaseModelLength = length;
+        NiAVObject* pbeamEnd = BSUtilities::GetObjectByName(model, stbeamEnd, true, true);
+        if (pbeamEnd) {
+            flength = *(float*)((uint8_t*)pbeamEnd + 0x64);
+            fBaseModelLength = flength;
         }
     }
-    return length;
+    return flength;
 }
 }   // namespace ns_BeamProjectile_FindBeamLength
 
@@ -1037,8 +1037,8 @@ struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 int Find_BSProceduralGeomEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
+    uint32_t isize = arr->count;
+    for (uint32_t i = start; i < isize && result == -1; ++i) {
         if (((void**)arr->data)[i] == *(void**)key)
             result = i;
     }
@@ -1197,15 +1197,15 @@ BSVisitControl TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFu
         }
         else
         {
-            NiNode* node = apAVObject->IsNode();
-            if (node)
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode)
             {
-                unsigned int icount = node->m_kChildren_count;
+                unsigned int icount = pnode->m_kChildren_count;
                 for (unsigned int i = 0; i < icount; ++i)
                 {
                     if (econtrol == kSkip)
                         break;
-                    NiAVObject* child = node->m_kChildren_data[i];
+                    NiAVObject* child = pnode->m_kChildren_data[i];
                     econtrol = TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFunc>(child, visitor);
                 }
             }
@@ -1281,9 +1281,9 @@ BSVisitControl TraverseScenegraphNodes(NiAVObject* ap3D, UnregisterBeamSinkVisit
             }
             uint16_t usCount = pnode->m_usFirstFree;
             for (uint32_t i = 0; i < usCount && econtrol != kStop; ++i) {
-                NiAVObject* pChild = pnode->m_pBase[i];
-                if (pChild) {
-                    econtrol = TraverseScenegraphNodes(pChild, visitor);
+                NiAVObject* pthing = pnode->m_pBase[i];
+                if (pthing) {
+                    econtrol = TraverseScenegraphNodes(pthing, visitor);
                 }
             }
         }
@@ -1330,7 +1330,7 @@ struct Child {
 
 int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* ap3D, Context** visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (ap3D) {
         Node* pnode = ap3D->IsNode();
         if (pnode) {
@@ -1341,14 +1341,14 @@ int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* ap3D, Co
             }
             uint16_t count = pnode->childCount;
             for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 if (pnode->children[i])
-                    result = BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor((Node*)pnode->children[i], visitor);
+                    econtrol = BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor((Node*)pnode->children[i], visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor
 
@@ -1909,11 +1909,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Add
 

@@ -319,7 +319,7 @@ void UpdatePickNodes(Actor *actor) {
     if (!actor->pLoadedData || !(actor->pLoadedData->GetPickFlags() & 1))
         return;
     ExtraPickNodes *pickNodes = static_cast<ExtraPickNodes *>(actor->spExtraList.pPtr->GetByType(0xcc));
-    float maxDistanceSq = fFXPickMaxDistance_uValue_str * fFXPickMaxDistance_uValue_str;
+    float fmaxDistSq = fFXPickMaxDistance_uValue_str * fFXPickMaxDistance_uValue_str;
     unsigned index = 0;
     NiAVObject *camera = Main_spWorldRoot->GetAt(0);
     NiPoint3 cameraPos = camera ? camera->m_kWorld.m_Translate : Actor_GetLocationOnActor(pPlayer_2);
@@ -327,19 +327,19 @@ void UpdatePickNodes(Actor *actor) {
         for (NiAVObject *node : pickNodes->nodes) {
             NiPoint3 direction = NiPoint3(0.0f, 1.0f, 0.0f) * node->m_kWorld.m_Rotate;
             float length = pickNodes->lengths[index];
-            NiPoint3 start(node->m_kWorld.m_Translate);
+            NiPoint3 pickOrigin(node->m_kWorld.m_Translate);
             direction.Unitize();
             bhkPickData pd;
-            pd.SetStartDirection(start, direction, length);
+            pd.SetStartDirection(pickOrigin, direction, length);
             if (GetCharController(actor))
                 pd.SetFilter(GetCharController(actor)->GetCollisionFilterInfo());
             bool hit = false;
-            float hitFraction = 1.0f;
+            float fhitFraction = 1.0f;
             NiMatrix3 hitRot(NiMatrix3_IDENTITY);
-            if (TESObjectREFR_GetDistanceSqFromPoint(actor, cameraPos) < maxDistanceSq && actor->pParentCell) {
+            if (TESObjectREFR_GetDistanceSqFromPoint(actor, cameraPos) < fmaxDistSq && actor->pParentCell) {
                 if (bhkWorld_PickObject(TESObjectCELL_GetbhkWorld(actor->pParentCell), pd)) {
                     pd.SortAllCollectorHits();
-                    hitFraction = pd.GetHitFraction(pd.npResult);
+                    fhitFraction = pd.GetHitFraction(pd.npResult);
                     hit = pd.GetHitSystemGroup() == 2;
                     __declspec(align(16)) NiPoint3A hitNormal(pd.npResult.m_normal.m_quad);
                     BSUtilities_GetRotationZToVectorTranspose(hitNormal, hitRot);
@@ -348,9 +348,9 @@ void UpdatePickNodes(Actor *actor) {
             BSAnimationGraphManager *spanimGraphManager = 0;
             if (GetAnimationGraphManager(actor, spanimGraphManager)) {
                 char varName[32];
-                const char *nodeName = node->m_kName.QString();
-                int nodeIndex = strtol(nodeName + strlen(FXPickBoneBaseName.QString()), 0, 10);
-                float fraction = 1.0f - hitFraction;
+                const char *pparentName = node->m_kName.QString();
+                int nodeIndex = strtol(pparentName + strlen(FXPickBoneBaseName.QString()), 0, 10);
+                float finverseFraction = 1.0f - fhitFraction;
 
                 bool update;
                 if (pickNodes->hitTypes[index] != hit) {
@@ -364,21 +364,21 @@ void UpdatePickNodes(Actor *actor) {
                     update = true;
                 } else {
                     float old = pickNodes->hitFractions[index];
-                    update = fabsf(old - fraction) > 0.05f ||
-                             (old != fraction && (fraction == 0.0f || fraction == 1.0f));
+                    update = fabsf(old - finverseFraction) > 0.05f ||
+                             (old != finverseFraction && (finverseFraction == 0.0f || finverseFraction == 1.0f));
                 }
                 if (update) {
                     if (hit)
                         BSsprintf_char_uint64(varName, sizeof(varName), "%s%02d", FXPickBoneVariableType.QString(), nodeIndex);
                     else
                         BSsprintf_char_uint64(varName, sizeof(varName), "%s%02d", FXPickBoneVariableName.QString(), nodeIndex);
-                    SetSubGraphFloatVariableFunctor setVariableFraction(BSFixedString(varName), fraction);
+                    SetSubGraphFloatVariableFunctor setVariableFraction(BSFixedString(varName), finverseFraction);
                     BSAnimationGraphManager_ForEachSubGraphManager_Actor(spanimGraphManager, setVariableFraction);
-                    pickNodes->hitFractions[index] = fraction;
+                    pickNodes->hitFractions[index] = finverseFraction;
                 }
             }
             if (NiNode *fadeNode = node->GetAsFadeNode()) {
-                NiPoint3 hitPoint(0.0f, hitFraction * pickNodes->lengths[index], 0.0f);
+                NiPoint3 hitPoint(0.0f, fhitFraction * pickNodes->lengths[index], 0.0f);
                 PickNodeTransformFunctor functor = {&hitPoint, &hitRot};
                 NiNode_ForEachChild_lambda_16f6f5d8(fadeNode, functor);
             }

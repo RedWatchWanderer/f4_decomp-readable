@@ -403,9 +403,9 @@ void BSGeometryConstructor::TransformVertices(BSScrapArray<NiPoint3>& arVertexAr
         }
     }
 
-    const NiPoint3 kCenterOffset = arCenter - pParentNode->m_kLocal.m_Translate;
+    const NiPoint3 offset = arCenter - pParentNode->m_kLocal.m_Translate;
     for (uint32_t i = 0; i < arVertexArray.size; ++i)
-        static_cast<NiPoint3*>(arVertexArray.QBuffer())[i] += kCenterOffset;
+        static_cast<NiPoint3*>(arVertexArray.QBuffer())[i] += offset;
 }
 }   // namespace ns_BSGeometryConstructor_TransformVertices_BSScrapArray
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

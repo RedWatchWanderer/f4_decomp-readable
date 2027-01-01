@@ -202,27 +202,27 @@ protected:
 
 bool NiStepPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiStepPosKey* pkOldKeys = (NiStepPosKey*)pkKeys;
+    NiStepPosKey* pkStepPosKeys = (NiStepPosKey*)pkKeys;
     unsigned int uiInsertAt;
-    if (OkayToInsert(fTime, pkOldKeys, uiNumKeys, uiInsertAt, sizeof(NiStepPosKey)))
+    if (OkayToInsert(fTime, pkStepPosKeys, uiNumKeys, uiInsertAt, sizeof(NiStepPosKey)))
     {
         NiStepPosKey* pkNewKeys = new NiStepPosKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiStepPosKey);
-        NiMemcpy(pkNewKeys, uiDestSize, pkOldKeys, uiInsertAt * sizeof(NiStepPosKey));
+        NiMemcpy(pkNewKeys, uiDestSize, pkStepPosKeys, uiInsertAt * sizeof(NiStepPosKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiStepPosKey);
-            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkOldKeys[uiInsertAt], uiDestSize);
+            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkStepPosKeys[uiInsertAt], uiDestSize);
         }
 
-        NiPoint3 kPt = GenInterpDefault(fTime, pkOldKeys, STEPKEY, uiNumKeys, sizeof(NiStepPosKey));
+        NiPoint3 kPt = GenInterpDefault(fTime, pkStepPosKeys, STEPKEY, uiNumKeys, sizeof(NiStepPosKey));
 
         NiStepPosKey* pkNewKey = &pkNewKeys[uiInsertAt];
         pkNewKey->m_fTime = fTime;
         pkNewKey->SetPos(kPt);
 
         uiNumKeys++;
-        delete[] pkOldKeys;
+        delete[] pkStepPosKeys;
         pkKeys = pkNewKeys;
         return true;
     }

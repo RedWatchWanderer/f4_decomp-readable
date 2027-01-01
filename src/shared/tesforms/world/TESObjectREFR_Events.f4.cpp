@@ -1807,23 +1807,23 @@ private:
 // src: PC_PDB_2019 0x1404666e0
 BSStorageDefs::ErrorCode BSStorage::ReadString(BSFixedStringCS& arkValue, bool abUseShortStrLen) const
 {
-    unsigned int length = 0;
+    unsigned int uistrLen = 0;
     BSStorageDefs::ErrorCode result;
     if (abUseShortStrLen) {
         unsigned short shortLength = 0;
         result = ReadValue(shortLength);
-        length = shortLength;
+        uistrLen = shortLength;
     } else {
-        result = ReadValue(length);
+        result = ReadValue(uistrLen);
     }
 
     if (result == BSStorageDefs::kSuccess) {
-        if (length) {
-            MemoryManager::AutoScrapBuffer buffer(length + 1, 8);
-            char* pbuffer = static_cast<char*>(buffer.GetBuffer());
-            result = Read(length, reinterpret_cast<unsigned char*>(pbuffer));
-            pbuffer[length] = '\0';
-            arkValue << pbuffer;
+        if (uistrLen) {
+            MemoryManager::AutoScrapBuffer pbuffer(uistrLen + 1, 8);
+            char* sbuffer = static_cast<char*>(pbuffer.GetBuffer());
+            result = Read(uistrLen, reinterpret_cast<unsigned char*>(sbuffer));
+            sbuffer[uistrLen] = '\0';
+            arkValue << sbuffer;
         } else {
             arkValue = BSFixedStringCS::QEmptyString();
         }

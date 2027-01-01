@@ -144,16 +144,16 @@ void DialogueCameraState::UpdateCamera() {
       NiPoint3 casterOrigin;
       CopyPoint(casterOrigin, translation);
       if (pCamera) {
-        NiAVObject *target = BGSCameraShot_GetLocationNode(pCamera);
-        if (target) {
-          TESObjectREFR *pcamREFR = TESObjectREFR::FindReferenceFor3D(target);
+        NiAVObject *pcamLocObj = BGSCameraShot_GetLocationNode(pCamera);
+        if (pcamLocObj) {
+          TESObjectREFR *pcamREFR = TESObjectREFR::FindReferenceFor3D(pcamLocObj);
           if (pcamREFR) {
-            Actor *actor = pcamREFR->cFormType == ACHR_ID ? static_cast<Actor *>(pcamREFR) : 0;
-            if (actor) {
+            Actor *ptargetActor = pcamREFR->cFormType == ACHR_ID ? static_cast<Actor *>(pcamREFR) : 0;
+            if (ptargetActor) {
               CopyPoint(casterOrigin, pcamREFR->location);
-              casterOrigin.z += actor->GetEyeLevel();
+              casterOrigin.z += ptargetActor->GetEyeLevel();
             } else {
-              CopyPoint(casterOrigin, target->m_kWorld.m_Translate);
+              CopyPoint(casterOrigin, pcamLocObj->m_kWorld.m_Translate);
             }
             Actor *pcollideActor;
             if (static_cast<PlayerCamera *>(TESCameraState::rCamera)

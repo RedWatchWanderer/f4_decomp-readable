@@ -1833,35 +1833,35 @@ void ExamineMenu::Call(const Scaleform::GFx::FunctionHandler::Params& arParams)
                 const char* pNewName;
                 if (arParams.ArgCount > 0 && arParams.pArgs[0].IsString() && (pNewName = arParams.pArgs[0].GetString()) != 0 && *pNewName)
                 {
-                    const size_t uiLength = strlen(arParams.pArgs[0].GetString());
-                    MemoryManager::AutoScrapBuffer nameBuf(uiLength + 1, 8);
-                    char* pSource = static_cast<char*>(nameBuf.pPtr);
-                    strcpy_s(pSource, uiLength + 1, arParams.pArgs[0].GetString());
-                    MemoryManager::AutoScrapBuffer cleanedNameBuf(uiLength + 1, 8);
+                    const size_t length = strlen(arParams.pArgs[0].GetString());
+                    MemoryManager::AutoScrapBuffer nameBuf(length + 1, 8);
+                    char* pnameBuf = static_cast<char*>(nameBuf.pPtr);
+                    strcpy_s(pnameBuf, length + 1, arParams.pArgs[0].GetString());
+                    MemoryManager::AutoScrapBuffer cleanedNameBuf(length + 1, 8);
                     // Q14: the cleaned text is written back into the first buffer, as the game does
-                    char* pDest = static_cast<char*>(nameBuf.pPtr);
+                    char* pcleanedNameBuf = static_cast<char*>(nameBuf.pPtr);
                      bool bInTag = false;
                     unsigned int uiDest = 0;
-                    for (unsigned int i = 0; i < uiLength; ++i)
+                    for (unsigned int i = 0; i < length; ++i)
                     {
                         if (bInTag)
                         {
-                            if (pSource[i] == '>')
+                            if (pnameBuf[i] == '>')
                                 bInTag = false;
                         }
-                        else if (pSource[i] == '<')
+                        else if (pnameBuf[i] == '<')
                         {
                             bInTag = true;
                         }
                         else
                         {
-                            pDest[uiDest] = pSource[i];
+                            pcleanedNameBuf[uiDest] = pnameBuf[i];
                             ++uiDest;
                         }
                     }
-                    pDest[uiDest] = 0;
-                    if (pDest && *pDest)
-                        RenameCurrent(pDest);
+                    pcleanedNameBuf[uiDest] = 0;
+                    if (pcleanedNameBuf && *pcleanedNameBuf)
+                        RenameCurrent(pcleanedNameBuf);
                 }
                 bTextEntry = false;
                 BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(false);
@@ -2217,16 +2217,16 @@ void ExamineMenu_ShowInspectMenu(BSPointerHandle_TESObjectREFR* ahOwner, void* a
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-        Object* object = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
-        object->formId = ahOwner->iBits;
-        InventoryInterface_Handle_operator_assign((uint32_t*)&object->handle, ahItem);
-        object->flag3 = aForFeaturedItem;
-        object->value = aStackID;
-        object->flag1 = 1;
-        object->flag2 = aSingleItemOnly;
-        object->flag4 = aShowFeaturedItemMessage;
+        Object* pparams = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
+        pparams->formId = ahOwner->iBits;
+        InventoryInterface_Handle_operator_assign((uint32_t*)&pparams->handle, ahItem);
+        pparams->flag3 = aForFeaturedItem;
+        pparams->value = aStackID;
+        pparams->flag1 = 1;
+        pparams->flag2 = aSingleItemOnly;
+        pparams->flag4 = aShowFeaturedItemMessage;
         void* context = InterfaceStrings_QExamineMenu();
-        BSUIMessageData_SendUIPtrMessage(context, UIMT_SHOW, object);
+        BSUIMessageData_SendUIPtrMessage(context, UIMT_SHOW, pparams);
     }
 }
 }   // namespace ns_ExamineMenu_ShowInspectMenu
@@ -2440,21 +2440,21 @@ UI_MESSAGE_RESULTS ExamineMenu::ProcessMessage(UIMessage& arMessage)
     WorkbenchMenuBase::ProcessMessage(arMessage);
     if (!bQueueHide && !bHiding && arMessage.eType == kMessage_Show) {
         IUIMessageData* messageData = arMessage.QData();
-        ExamineMenuInitData* initData = messageData ? static_cast<ExamineMenuMessageData*>(messageData)->initData : 0;
-        InventorySource = initData ? initData->inventorySource : pPlayer_2->GetHandle();
-        InspectMode = initData ? initData->inspectMode : false;
-        InspectingFeaturedItem = initData ? initData->inspectingFeaturedItem : false;
-        InspectingSingleItem = initData ? initData->inspectingSingleItem : false;
-        ShowFeaturedItemMessage = initData ? initData->showFeaturedItemMessage : false;
+        ExamineMenuInitData* pparams = messageData ? static_cast<ExamineMenuMessageData*>(messageData)->initData : 0;
+        InventorySource = pparams ? pparams->inventorySource : pPlayer_2->GetHandle();
+        InspectMode = pparams ? pparams->inspectMode : false;
+        InspectingFeaturedItem = pparams ? pparams->inspectingFeaturedItem : false;
+        InspectingSingleItem = pparams ? pparams->inspectingSingleItem : false;
+        ShowFeaturedItemMessage = pparams ? pparams->showFeaturedItemMessage : false;
         if (InspectMode) {
             menuFlags |= 1;
         }
-        if (initData) {
-            hModItem = initData->modItem;
+        if (pparams) {
+            hModItem = pparams->modItem;
         } else {
             hModItem = InventoryInterface_Handle_INVALID_HANDLE;
         }
-        ModStack = initData ? initData->modStack : 0;
+        ModStack = pparams ? pparams->modStack : 0;
         menuObj.SetMember("language", Scaleform::GFx::Value(sLanguage.uValue.str));
     }
     return kMessageResult_PassOn;
@@ -3057,11 +3057,11 @@ void ExamineMenu::ShowCurrent3D() {
         BGSObjectInstanceExtra_CreateBaseInstanceData(extra, modded->pObject, spcurrentExtra);
       unsigned id = spcurrentExtra.pPtr ? spcurrentExtra.pPtr->usIndex
                                        : armor->data.usIndex;
-      ModelArray *addons = &armor->ModelArrayData;
-      if (addons && addons->size) {
+      ModelArray *parmorModelA = &armor->ModelArrayData;
+      if (parmorModelA && parmorModelA->size) {
         unsigned index = ~0u;
-        for (unsigned i = 0; i < addons->size; ++i) {
-          if ((*addons)[i].usIndex == id)
+        for (unsigned i = 0; i < parmorModelA->size; ++i) {
+          if ((*parmorModelA)[i].usIndex == id)
             index = i;
         }
         if (index == ~0u) {
@@ -3074,7 +3074,7 @@ void ExamineMenu::ShowCurrent3D() {
           index = 0;
         }
         BSModelDB::ArgsType args;
-        TESObjectARMA *addon = (*addons)[index].pArmorAddon;
+        TESObjectARMA *addon = (*parmorModelA)[index].pArmorAddon;
         const char *model = TESObjectARMA_GetBipedModel(addon, Actor_GetSex(pPlayer_2));
         BSModelDB_Request(model, hattachPointSource3D, args, 1);
       }
@@ -3087,9 +3087,9 @@ void ExamineMenu::ShowCurrent3D() {
   const bool validItem = item && item->pObject;
   if (validItem) {
     if (InspectingFeaturedItem && ShowFeaturedItemMessage) {
-      BGSMessage *message = BGSFeaturedItemMessage_GetFeaturedItemMessage(item->pObject);
-      if (message)
-        TESDescription_GetDescription(&message->description, description, 0);
+      BGSMessage *pmessage = BGSFeaturedItemMessage_GetFeaturedItemMessage(item->pObject);
+      if (pmessage)
+        TESDescription_GetDescription(&pmessage->description, description, 0);
     }
     if (!description.Length()) {
       LegendaryMod *plegendaryMod = ExtraDataList_GetLegendaryMod(item->GetExtraDataAt(0));
@@ -3512,14 +3512,14 @@ void ExamineMenu::FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& a
     BGSAttachParentArray* parray = TESForm_GetFormComponent_2(apObj, ATTACH_PARENT_ARRAY_COMPONENT);
     if (parray)
         parray->kKeywords.ForEachKeyword(lambda);
-    BGSObjectInstanceExtra* pextra = unresolved_vfunc_38();
-    if (pextra)
+    BGSObjectInstanceExtra* pmodextra = unresolved_vfunc_38();
+    if (pmodextra)
     {
         bool bfound = false;
         ModKeywordLambda keywordLambda = { &parray, &lambda };
         ModDataLambda dataLambda = { &bfound, &keywordLambda };
         ModIndexLambda indexLambda = { &dataLambda };
-        pextra->ForEachModIndexData(indexLambda);
+        pmodextra->ForEachModIndexData(indexLambda);
     }
 
     if (pKeyword && bHighlightStoredItem)
@@ -3993,8 +3993,8 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
   } else if (pmodextra) {
     BSTSmartPointer_TBO_InstanceData spdata;
     BGSObjectInstanceExtra_CreateBaseInstanceData(pmodextra, apObject, spdata);
-    unsigned count = pbridge->methods->GetCount(pbridge);
-    for (unsigned i = 0; i < count; ++i) {
+    unsigned uicount = pbridge->methods->GetCount(pbridge);
+    for (unsigned i = 0; i < uicount; ++i) {
       BGSMod_Filter_Value kvalue;
       kvalue.eOP = 0xff;
       kvalue.uValue.p = 0;
@@ -4007,14 +4007,14 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
       modInfo.Second.fMultBy = FLT_MAX;
       modInfo.Second.bMult = false;
       modInfo.First.Set(methods->GetName(pbridge, i), 0);
-      float scale = pbridge->methods->GetScale(pbridge, i);
+      float fscale = pbridge->methods->GetScale(pbridge, i);
       int type = kvalue.eOP;
       switch (type) {
       case 0:
-        modInfo.Second.fValue = kvalue.uValue.f * scale;
+        modInfo.Second.fValue = kvalue.uValue.f * fscale;
         break;
       case 1:
-        modInfo.Second.fValue = (float)kvalue.uValue.i * scale;
+        modInfo.Second.fValue = (float)kvalue.uValue.i * fscale;
         break;
       case 2:
         modInfo.Second.Value.Set(kvalue.uValue.s, 0);
@@ -4697,10 +4697,10 @@ void* LocalFn(ExamineMenu* self) {
     }
     void** pp = self->ModdedInventoryItem_pObject ? &self->ModdedInventoryItem_pObject : 0;
     if (pp) {
-        ExtraDataList* inner = BGSInventoryItem_GetExtraDataAt(pp, 0);
-        if (inner) {
-            ScopedReadLock guard(&inner->ExtraRWLock);
-            return BaseExtraList_GetExtraData(inner->ExtraData, EXTRA_OBJECTINSTANCE);
+        ExtraDataList* pextra = BGSInventoryItem_GetExtraDataAt(pp, 0);
+        if (pextra) {
+            ScopedReadLock guard(&pextra->ExtraRWLock);
+            return BaseExtraList_GetExtraData(pextra->ExtraData, EXTRA_OBJECTINSTANCE);
         }
     }
     return 0;
@@ -5081,12 +5081,12 @@ void ExamineMenu::HighlightWeaponPart()
             } else {
                 pSelected = nullptr;
             }
-            for (uint32_t i = 0; i < SlotObjects.base.size; ++i) {
-                NiNode* pNode = SlotObjects[i].first->IsNode();
+            for (uint32_t uiindex = 0; uiindex < SlotObjects.base.size; ++uiindex) {
+                NiNode* pNode = SlotObjects[uiindex].first->IsNode();
                 if (pNode && pNode == pSelected) {
                     RecursiveWeaponTree(pSelected);
                 } else {
-                    VatsEffectControl_EffectOccluders.Add(NiPointer<NiAVObject>(SlotObjects[i].first));
+                    VatsEffectControl_EffectOccluders.Add(NiPointer<NiAVObject>(SlotObjects[uiindex].first));
                     RecursiveWeaponTreeReparentedOnly(pNode, pSelected, false);
                 }
             }
@@ -5230,18 +5230,18 @@ protected:
 // out and nodes whose names start with "P-".  src: PC_PDB_2019 0x140b1cc90
 void ExamineMenu::RecursiveWeaponTree(NiNode* apNode)
 {
-    for (unsigned int i = 0; i < apNode->GetArrayCount(); ++i) {
-        NiAVObject* child = apNode->GetAt(i);
-        if (child) {
-            NiNode* node = child->IsNode();
-            if (!child->GetExtraData(BSConnectPoint_ChildOrigin_TagS)) {
-                bool isPartNode = node && strlen(node->GetName().QString()) > 2 && node->GetName().QString()[0] == 'P' &&
-                                  node->GetName().QString()[1] == '-';
-                if (!node) {
-                    BSTSmartPointer<VatsEffectTarget> sptarget(new VatsEffectTarget(child));
+    for (unsigned int uiindex = 0; uiindex < apNode->GetArrayCount(); ++uiindex) {
+        NiAVObject* pobj = apNode->GetAt(uiindex);
+        if (pobj) {
+            NiNode* pobjAsNode = pobj->IsNode();
+            if (!pobj->GetExtraData(BSConnectPoint_ChildOrigin_TagS)) {
+                bool isPartNode = pobjAsNode && strlen(pobjAsNode->GetName().QString()) > 2 && pobjAsNode->GetName().QString()[0] == 'P' &&
+                                  pobjAsNode->GetName().QString()[1] == '-';
+                if (!pobjAsNode) {
+                    BSTSmartPointer<VatsEffectTarget> sptarget(new VatsEffectTarget(pobj));
                     VatsEffectControl::AddTarget(sptarget);
                 } else if (!isPartNode) {
-                    RecursiveWeaponTree(node);
+                    RecursiveWeaponTree(pobjAsNode);
                 }
             }
         }
@@ -5455,22 +5455,22 @@ void ExamineMenu::RecursiveWeaponTreeReparentedOnly(NiNode* apNode, NiNode* apDe
         bool bFound = aFoundOrigin;
         NiAVObject* pobj = apNode->m_kChildren.m_pBase[i];
         if (pobj) {
-            NiNode* pChildNode = pobj->IsNode();
-            Unknown_ParentExtra* pExtra = static_cast<Unknown_ParentExtra*>(pobj->GetExtraData(BSConnectPoint_ChildOrigin_TagS));
-            if (pExtra && pExtra->pParent == apDesiredParent) {
+            NiNode* pobjAsNode = pobj->IsNode();
+            Unknown_ParentExtra* origin = static_cast<Unknown_ParentExtra*>(pobj->GetExtraData(BSConnectPoint_ChildOrigin_TagS));
+            if (origin && origin->pParent == apDesiredParent) {
                 bFound = true;
             }
-            bool bIsPart = pChildNode && strlen(pChildNode->m_kName.QString()) > 2 && pChildNode->m_kName.QString()[0] == 'P'
-                && pChildNode->m_kName.QString()[1] == '-';
+            bool bIsPart = pobjAsNode && strlen(pobjAsNode->m_kName.QString()) > 2 && pobjAsNode->m_kName.QString()[0] == 'P'
+                && pobjAsNode->m_kName.QString()[1] == '-';
             if (bFound) {
                 BSTSmartPointer_VatsEffectTarget sptarget(new VatsEffectTarget(pobj));
                 VatsEffectControl::AddTarget(sptarget);
                 return;
             }
-            if (!pChildNode) {
+            if (!pobjAsNode) {
                 VatsEffectControl_EffectOccluders.Add(NiPointer<NiAVObject>(pobj));
             } else if (!bIsPart) {
-                RecursiveWeaponTreeReparentedOnly(pChildNode, apDesiredParent, false);
+                RecursiveWeaponTreeReparentedOnly(pobjAsNode, apDesiredParent, false);
             }
         }
     }
@@ -5661,23 +5661,23 @@ public:
 void ExamineMenu::CreateModdedInventoryItem()
 {
     const InventoryUserUIInterfaceEntry& entry = InvInterface.GetEntry(GetSelectedIndex());
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
-    if (item) {
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
+    if (pitem) {
         void* memory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraDataList), 0, false);
-        ExtraDataList* extra = memory ? new (memory) ExtraDataList : 0;
-        if (item->GetExtraDataAt(entry.GetFirstStack())) {
-            extra->CopyList(item->GetExtraDataAt(entry.GetFirstStack()));
+        ExtraDataList* plist = memory ? new (memory) ExtraDataList : 0;
+        if (pitem->GetExtraDataAt(entry.GetFirstStack())) {
+            plist->CopyList(pitem->GetExtraDataAt(entry.GetFirstStack()));
         }
         unsigned int count = 0;
-        if (item->pObject && item->pObject->formType == kAMMO) {
+        if (pitem->pObject && pitem->pObject->formType == kAMMO) {
             count = 0;
             _lambda_2b82c6cd2b376296f24f961b4c377aaf_ lambda = { count };
             entry.ForEachEntryStack(lambda);
         } else {
             count = 1;
         }
-        ModdedInventoryItem.Set(item->pObject, count,
-            extra ? extra : const_cast<ExtraDataList*>(item->GetExtraDataAt(entry.GetFirstStack())));
+        ModdedInventoryItem.Set(pitem->pObject, count,
+            plist ? plist : const_cast<ExtraDataList*>(pitem->GetExtraDataAt(entry.GetFirstStack())));
     } else {
         ModdedInventoryItem.Set(0, 0, spExtraDataList.pPtr);
     }
@@ -6196,8 +6196,8 @@ void ExamineMenu::ItemSelect(const Scaleform::GFx::FunctionHandler::Params& arPa
             selectedItem.SetMember("usedCount", usedCount);
             selectedItem.SetMember("invCount", invCount);
             categoryObj.SetMember("accountedFor", componentCount);
-            TESForm* pComponentForm = TESForm::GetFormByNumericID(formID.GetUInt());
-            PlayCraftingUseSound(pComponentForm, false);
+            TESForm* pcomponent = TESForm::GetFormByNumericID(formID.GetUInt());
+            PlayCraftingUseSound(pcomponent, false);
         }
     }
 
@@ -7365,10 +7365,10 @@ void ExamineMenu::BuildWeaponScrappingArray() {
     RecipeSearch search = {item, found, id};
     ScrappableItemsMap.visit(search);
     if (found) {
-      TESForm *form = TESForm_GetFormByNumericID(id);
-      if (form && form->cFormType == COBJ_ID) {
+      TESForm *pform = TESForm_GetFormByNumericID(id);
+      if (pform && pform->cFormType == COBJ_ID) {
         RecipeVisitor recipe = {addtolocalscrapfunc};
-        BGSTypedFormValuePair_ForEachPair_lambda_c6aa9396(&recipe, static_cast<Recipe *>(form)->components);
+        BGSTypedFormValuePair_ForEachPair_lambda_c6aa9396(&recipe, static_cast<Recipe *>(pform)->components);
       }
     }
   }
@@ -8984,24 +8984,24 @@ int KeywordNodeClosure::ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeywo
 		if (__this->ShouldShowModSlot(aKeyword))
 		{
 			BSFixedString kName;
-			NiAVObject* pNode = spRoot->GetObjectByName(*BSFixedString_ctor_char(&kName, nodeName));
+			NiAVObject* pobj = spRoot->GetObjectByName(*BSFixedString_ctor_char(&kName, nodeName));
 			BSFixedString_dtor(&kName);
-			if (pNode)
+			if (pobj)
 			{
 				if (strlen(aKeyword->GetDisplayName()))
 				{
-					__this->SlotObjects.InsertSorted<NodeKeywordLess>(NodeKeyword(pNode, aKeyword), sortedInsertFunctor);
+					__this->SlotObjects.InsertSorted<NodeKeywordLess>(NodeKeyword(pobj, aKeyword), sortedInsertFunctor);
 				}
 			}
 			else
 			{
-				NiNode* pNewNode = new NiNode(0);
+				NiNode* pnode = new NiNode(0);
 				TaskQueueInterface* pQueue = TaskQueueInterface_pInstance;
-				pQueue->QueueNodeAttach(pNewNode, spRoot->IsNode(), true, false);
+				pQueue->QueueNodeAttach(pnode, spRoot->IsNode(), true, false);
 				BSFixedString kNewName;
-				NiObjectNET_SetName_2(pNewNode, *BSFixedString_ctor_char(&kNewName, nodeName));
+				NiObjectNET_SetName_2(pnode, *BSFixedString_ctor_char(&kNewName, nodeName));
 				BSFixedString_dtor(&kNewName);
-				__this->SlotObjects.InsertSorted<NodeKeywordLess>(NodeKeyword(pNewNode, aKeyword), sortedInsertFunctor);
+				__this->SlotObjects.InsertSorted<NodeKeywordLess>(NodeKeyword(pnode, aKeyword), sortedInsertFunctor);
 			}
 		}
 	}
@@ -9506,13 +9506,13 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &tmpObj, 0, 0, 0);
     nullMod.SetBoolean(pmod->keywords.BGSTypedKeywordValueArray_4_HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->nullModKeyword));
     tmpObj.Set("nullMod", nullMod);
-    uint8_t rank = entry->cRank;
+    uint8_t crank = entry->cRank;
     char ptemp[260];
     memset(ptemp, 0, sizeof(ptemp));
-    if (rank > 1 && !nullMod.GetBool())
+    if (crank > 1 && !nullMod.GetBool())
     {
         BGSPerk* form = pmod;
-        const char* rankText = menu->GetRankText(rank);
+        const char* rankText = menu->GetRankText(crank);
         FormatTextBuffer(ptemp, sizeof(ptemp), "%s %s", form->fullName.GetFullName(), rankText);
     }
     else
@@ -9555,7 +9555,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     }
     }
     {
-        Value rankValue((uint32_t)rank);
+        Value rankValue((uint32_t)crank);
         tmpObj.Set("rank", rankValue);
     }
     BSStringT_char_1 modDescription;
@@ -9589,7 +9589,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     {
         LinkVisitor linkVisitor;
         linkVisitor.pmod = &pmod;
-        linkVisitor.crank = &rank;
+        linkVisitor.crank = &crank;
         linkVisitor.apObj = entry;
         linkVisitor.iselectedIndex = selectIndex;
         linkVisitor.iindex = count;
@@ -10492,12 +10492,12 @@ int ExamineFunctor::operator()(const BGSInventoryItem_Stack& arg) const {
     int result = 1;
     ExtraDataList* pextraData = arg.spExtra;
     if (pextraData) {
-        BSExtraData* data;
+        BSExtraData* pthisExtra;
         {
             BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(pextraData->ExtraRWLock);
-            data = pextraData->list.GetExtraData(0x35);
+            pthisExtra = pextraData->list.GetExtraData(0x35);
         }
-        if (data && *pextra && !(*pextra)->Compare(data)) {
+        if (pthisExtra && *pextra && !(*pextra)->Compare(pthisExtra)) {
             __this->hModItem = *rcurrEntry;
             __this->ModStack = *stackID;
             result = 0;
@@ -12689,12 +12689,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_826a0cd1(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_826a0cd1(pcontainer, &pair);
         }
     }
 }
@@ -12748,12 +12748,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_fad52c7d(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_fad52c7d(pcontainer, &pair);
         }
     }
 }
@@ -12807,12 +12807,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_17bbcc4d(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_17bbcc4d(pcontainer, &pair);
         }
     }
 }
@@ -12866,12 +12866,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_57f086bd(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_57f086bd(pcontainer, &pair);
         }
     }
 }
@@ -12925,12 +12925,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_e5f0aa51(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_e5f0aa51(pcontainer, &pair);
         }
     }
 }
@@ -13043,12 +13043,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_56d307b5(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_56d307b5(pcontainer, &pair);
         }
     }
 }
@@ -13795,16 +13795,16 @@ namespace
           CategoryList(aCategoryList),
           ComponentsEntryList(aComponentsEntryList)
     {
-        for (uint32_t i = 0; i < CategoryList.GetArraySize(); ++i)
+        for (uint32_t uiindex = 0; uiindex < CategoryList.GetArraySize(); ++uiindex)
         {
             Scaleform::GFx::Value accountedFor;
             Scaleform::GFx::Value currObj;
-            CategoryList.GetElement(i, &currObj);
+            CategoryList.GetElement(uiindex, &currObj);
             accountedFor.SetUInt(0);
             currObj.SetMember("accountedFor", accountedFor);
-            CategoryList.SetElement(i, currObj);
+            CategoryList.SetElement(uiindex, currObj);
             Scaleform::GFx::Value currComponent;
-            ComponentsEntryList.GetElement(i, &currComponent);
+            ComponentsEntryList.GetElement(uiindex, &currComponent);
             currComponent.SetMember("accountedFor", accountedFor);
         }
     }
@@ -14059,12 +14059,12 @@ BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &ar
   if (!arItem.pObject || ExtraDataList_HasQuestObjectAlias(BGSInventoryItem_GetStackAt(&arItem, 0)->spExtra.pPtr))
     return BSContainer::Continue;
   unsigned count = 0;
-  TESObjectMISC *misc = arItem.pObject && arItem.pObject->cFormType == 35
+  TESObjectMISC *pmisc = arItem.pObject && arItem.pObject->cFormType == 35
                             ? static_cast<TESObjectMISC *>(arItem.pObject)
                             : 0;
   TESForm *ingredient = component && component->cFormType == 8 ? component : 0;
-  if (misc && ingredient) {
-    unsigned amount = BGSTypedFormValuePair_GetFormValue(misc->componentData, ingredient);
+  if (pmisc && ingredient) {
+    unsigned amount = BGSTypedFormValuePair_GetFormValue(pmisc->componentData, ingredient);
     if (amount) {
       arItem.sumCount(count);
       count *= amount;

@@ -346,10 +346,10 @@ protected:
 
 // src: PC_PDB_2019 0x140027860
 void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
-  BGSProcedureStayAwayExecState *pState = arContext.rExecState;
+  BGSProcedureStayAwayExecState *rexecState = arContext.rExecState;
   Actor &rProcessingActor = *arContext.rParams->rProcessingActor;
   BGSPackageDataList &ppackData = *arContext.rParams->PackageData;
-  if (pState->uiAvoidedCount == 0) {
+  if (rexecState->uiAvoidedCount == 0) {
     TargetData *pTarget =
         static_cast<TargetData *>(Parameters.GetParam(0, ppackData));
     if (pTarget) {
@@ -359,9 +359,9 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
         BSTArrayIterator<ObjectListItem> iter = pList->Begin();
         BSTArrayConstIterator<ObjectListItem> end = pList->End();
         for (; iter.pCurrent != end.pCurrent; ++iter.pCurrent)
-          pState->AddAvoidedRef(iter.pCurrent->GetTarget(targContext));
+          rexecState->AddAvoidedRef(iter.pCurrent->GetTarget(targContext));
       } else {
-        pState->AddAvoidedRef(pTarget->GetTarget(targContext));
+        rexecState->AddAvoidedRef(pTarget->GetTarget(targContext));
       }
     }
   }
@@ -369,12 +369,12 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
       static_cast<FloatData *>(Parameters.GetParam(2, ppackData));
   IntData *pData3 = static_cast<IntData *>(Parameters.GetParam(3, ppackData));
   IntData *pData1 = static_cast<IntData *>(Parameters.GetParam(1, ppackData));
-  pState->fData14 =
+  rexecState->fData14 =
       pDistance->value > fAIDistanceRadiusMinLocation_uValue_str ? pDistance->value : fAIDistanceRadiusMinLocation_uValue_str;
-  pState->iData18 = pData3->value;
-  pState->iData10 = pData1->value;
-  pState->bData38 = GetBool(arContext, 4);
-  pState->bData39 = GetBool(arContext, 5);
+  rexecState->iData18 = pData3->value;
+  rexecState->iData10 = pData1->value;
+  rexecState->bData38 = GetBool(arContext, 4);
+  rexecState->bData39 = GetBool(arContext, 5);
 }
 }   // namespace ns_BGSProcedureStayAway_UpdateExecState
 
@@ -1904,10 +1904,10 @@ unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPa
 {
     unsigned int currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int index = AddUninitialized(functor, currentCapacity, sizeof(BSPathingAvoidNode));
-    if (index != 0xFFFFFFFF)
-        new (static_cast<BSPathingAvoidNode*>(data) + index) BSPathingAvoidNode(aValue);
-    return index;
+    unsigned int iindex = AddUninitialized(functor, currentCapacity, sizeof(BSPathingAvoidNode));
+    if (iindex != 0xFFFFFFFF)
+        new (static_cast<BSPathingAvoidNode*>(data) + iindex) BSPathingAvoidNode(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway
 
@@ -2359,27 +2359,27 @@ static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
 }
 
 bool __fastcall Array::Resize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
         }
-        if (ok) {
+        if (bres) {
             ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BGSProcedureStayAway
 

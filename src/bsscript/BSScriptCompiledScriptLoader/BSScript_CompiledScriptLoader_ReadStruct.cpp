@@ -672,14 +672,14 @@ bool BSScript::CompiledScriptLoader::ReadStruct(const BSFixedString& asObjName, 
         bResult = false;
     }
 
-    unsigned short uiVariableCount = 0;
+    unsigned short usvarCount = 0;
     if (bResult)
     {
         // Q14: Direct Read call avoids two extra inline-wrapper frame keys so the mask/hash operand sort at +0x06f8 matches the original.
         __declspec(align(8)) unsigned short kTmp;
         if (pScriptStore->Read(sizeof(unsigned short), &kTmp) == 0)
         {
-            uiVariableCount = kTmp;
+            usvarCount = kTmp;
         }
         else
         {
@@ -688,11 +688,11 @@ bool BSScript::CompiledScriptLoader::ReadStruct(const BSFixedString& asObjName, 
         }
     }
 
-    VariableMap variables(uiVariableCount);
+    VariableMap variables(usvarCount);
     InitialValueMap initialValueMap;
-    DocStringMap docStrings(uiVariableCount);
+    DocStringMap docStrings(usvarCount);
 
-    for (unsigned int uiIndex = 0; bResult && uiIndex < uiVariableCount; ++uiIndex)
+    for (unsigned int uiIndex = 0; bResult && uiIndex < usvarCount; ++uiIndex)
     {
         BSFixedString sname;
         UnlinkedTypes::ObjVariable objVar;

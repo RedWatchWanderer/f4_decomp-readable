@@ -304,13 +304,13 @@ void ExtraDataList::SetNorthRotation(float afVal)
 {
     MemoryContextTracker tracker(0x5e);
     if (afVal != 0.0f) {
-        ExtraNorthRotation* pExtra = static_cast<ExtraNorthRotation*>(GetExtraData(kNorthRotation));
-        if (pExtra) {
-            pExtra->fNorthRot = afVal;
+        ExtraNorthRotation* pextra = static_cast<ExtraNorthRotation*>(GetExtraData(kNorthRotation));
+        if (pextra) {
+            pextra->fNorthRot = afVal;
         } else {
-            pExtra = new ExtraNorthRotation();
-            pExtra->fNorthRot = afVal;
-            AddExtra(pExtra);
+            pextra = new ExtraNorthRotation();
+            pextra->fNorthRot = afVal;
+            AddExtra(pextra);
         }
     } else {
         RemoveExtra(kNorthRotation);

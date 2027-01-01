@@ -144,65 +144,65 @@ namespace BSScript
 // src: PC_PDB_2019 0x1426f6ab0
 bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arErrorLogger)
 {
-    bool bSuccess = true;
+    bool bsuccess = true;
     char serrorText[0x400];
     if (!apFunction)
     {
         FormatTextBuffer(serrorText, sizeof(serrorText), "error: Cannot bind a nullptr function to type %s.",
                          sName.QString());
         PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-        bSuccess = false;
+        bsuccess = false;
     }
     else
     {
         MemoryContextScope kScope(0x15);
-        const BSFixedString& sObjectName = apFunction->GetObjectName();
-        const BSFixedString& sStateName = apFunction->GetStateName();
-        const BSFixedString& sFunctionName = apFunction->GetName();
-        bool bEmptyState = sStateName.pData == sEmptyStateNameC_BSScriptObjectTypeInfo.pData;
+        const BSFixedString& sobjName = apFunction->GetObjectName();
+        const BSFixedString& sstateName = apFunction->GetStateName();
+        const BSFixedString& sfuncName = apFunction->GetName();
+        bool bisEmptyState = sstateName.pData == sEmptyStateNameC_BSScriptObjectTypeInfo.pData;
         bool bStatic = apFunction->IsStatic();
-        if (!(sObjectName.pData == sName.pData))
+        if (!(sobjName.pData == sName.pData))
         {
             FormatTextBuffer(serrorText, sizeof(serrorText),
                              "error: Attempting to bind function %s of type %s to mismatched type %s. "
                              "Function will not be bound.",
-                             sFunctionName.QString(), sObjectName.QString(), sName.QString());
+                             sfuncName.QString(), sobjName.QString(), sName.QString());
             PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-            bSuccess = false;
+            bsuccess = false;
         }
         else if (!apFunction->IsNative())
         {
             FormatTextBuffer(
                 serrorText, sizeof(serrorText),
                 "error: Attempting to bind a non-native function %s to type %s. Function will not be bound.",
-                sFunctionName.QString(), sName.QString());
+                sfuncName.QString(), sName.QString());
             PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-            bSuccess = false;
+            bsuccess = false;
         }
         if (eLinkedValid >= 2 && eLinkedValid <= 3)
         {
             if (bStatic)
             {
-                IFunctionPtr* pFound = BSScript_ObjectTypeInfo_FindLinkedStaticFunction(this, sFunctionName.QString());
-                if (bSuccess)
+                IFunctionPtr* pFound = BSScript_ObjectTypeInfo_FindLinkedStaticFunction(this, sfuncName.QString());
+                if (bsuccess)
                 {
                     if (!pFound)
                     {
                         FormatTextBuffer(serrorText, sizeof(serrorText),
                                          "error: Native static function %s could find no matching static "
                                          "function on linked type %s. Function will not be bound.",
-                                         sFunctionName.QString(), sName.QString());
+                                         sfuncName.QString(), sName.QString());
                         PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-                        bSuccess = false;
+                        bsuccess = false;
                     }
                     else if (!BSScript_SignaturesMatch(apFunction, pFound->pPtr))
                     {
                         FormatTextBuffer(serrorText, sizeof(serrorText),
                                          "error: Native static function %s does not match existing signature "
                                          "on linked type %s. Function will not be bound.",
-                                         sFunctionName.QString(), sName.QString());
+                                         sfuncName.QString(), sName.QString());
                         PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-                        bSuccess = false;
+                        bsuccess = false;
                     }
                     else
                     {
@@ -210,28 +210,28 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                     }
                 }
             }
-            else if (bEmptyState)
+            else if (bisEmptyState)
             {
-                IFunctionPtr* pFound = BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo(this, sFunctionName.QString());
-                if (bSuccess)
+                IFunctionPtr* pFound = BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo(this, sfuncName.QString());
+                if (bsuccess)
                 {
                     if (!pFound)
                     {
                         FormatTextBuffer(serrorText, sizeof(serrorText),
                                          "error: Native function %s in empty state could find no matching "
                                          "function on linked type %s. Function will not be bound.",
-                                         sFunctionName.QString(), sName.QString());
+                                         sfuncName.QString(), sName.QString());
                         PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-                        bSuccess = false;
+                        bsuccess = false;
                     }
                     else if (!BSScript_SignaturesMatch(apFunction, pFound->pPtr))
                     {
                         FormatTextBuffer(serrorText, sizeof(serrorText),
                                          "error: Native function %s in empty state does not match existing "
                                          "signature on linked type %s. Function will not be bound.",
-                                         sFunctionName.QString(), sName.QString());
+                                         sfuncName.QString(), sName.QString());
                         PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-                        bSuccess = false;
+                        bsuccess = false;
                     }
                     else
                     {
@@ -241,33 +241,33 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
             }
             else
             {
-                const NamedStateInfo* pState = BSScript_ObjectTypeInfo_FindLinkedState(this, sStateName.QString());
-                if (pState)
+                const NamedStateInfo* pstate = BSScript_ObjectTypeInfo_FindLinkedState(this, sstateName.QString());
+                if (pstate)
                 {
-                    const char* name = sFunctionName.QString();
+                    const char* name = sfuncName.QString();
                     const IFunctionPtr* base = reinterpret_cast<const IFunctionPtr*>(
-                        reinterpret_cast<const char*>(pState) + pState->uiMemberFunctionOffset);
-                    unsigned count = pState->uiMemberFunctionCount;
+                        reinterpret_cast<const char*>(pstate) + pstate->uiMemberFunctionOffset);
+                    unsigned count = pstate->uiMemberFunctionCount;
                     const IFunctionPtr* pFound = BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(this, base, count, name);
-                    if (bSuccess)
+                    if (bsuccess)
                     {
                         if (!pFound)
                         {
                             FormatTextBuffer(serrorText, sizeof(serrorText),
                                              "error: Native function %s in state %s could find no matching "
                                              "function in linked type %s. Function will not be bound.",
-                                             sFunctionName.QString(), sStateName.QString(), sName.QString());
+                                             sfuncName.QString(), sstateName.QString(), sName.QString());
                             PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-                            bSuccess = false;
+                            bsuccess = false;
                         }
                         else if (!BSScript_SignaturesMatch(apFunction, pFound->pPtr))
                         {
                             FormatTextBuffer(serrorText, sizeof(serrorText),
                                              "error: Native function %s in state %s does not match existing "
                                              "signature on linked type %s. Function will not be bound.",
-                                             sFunctionName.QString(), sStateName.QString(), sName.QString());
+                                             sfuncName.QString(), sstateName.QString(), sName.QString());
                             PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-                            bSuccess = false;
+                            bsuccess = false;
                         }
                         else
                         {
@@ -275,36 +275,36 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                         }
                     }
                 }
-                else if (bSuccess)
+                else if (bsuccess)
                 {
                     FormatTextBuffer(serrorText, sizeof(serrorText),
                                      "error: Native function %s could find no state %s on linked type %s. "
                                      "Function will not be bound.",
-                                     sFunctionName.QString(), sStateName.QString(), sName.QString());
+                                     sfuncName.QString(), sstateName.QString(), sName.QString());
                     PostMessage(arErrorLogger, serrorText, ErrorLogger::ERR_ERROR);
-                    bSuccess = false;
+                    bsuccess = false;
                 }
             }
         }
         else if (eLinkedValid == 0)
         {
             bool bFound = false;
-            for (FunctionNode* pNode = pData; pNode && bSuccess && !bFound; pNode = pNode->pNext)
+            for (FunctionNode* pfunc = pData; pfunc && bsuccess && !bFound; pfunc = pfunc->pNext)
             {
-                if (pNode->spFunction.pPtr->GetName().pData != sFunctionName.pData)
+                if (pfunc->spFunction.pPtr->GetName().pData != sfuncName.pData)
                     continue;
-                IFunction* existing = pNode->spFunction.pPtr;
+                IFunction* existing = pfunc->spFunction.pPtr;
                 bool isStatic = apFunction->IsStatic();
                 if (existing->IsStatic() == isStatic &&
                     (apFunction->IsStatic() ||
-                     pNode->spFunction.pPtr->GetStateName().pData == sStateName.pData))
+                     pfunc->spFunction.pPtr->GetStateName().pData == sstateName.pData))
                 {
-                    if (BSScript_SignaturesMatch(pNode->spFunction.pPtr, apFunction))
+                    if (BSScript_SignaturesMatch(pfunc->spFunction.pPtr, apFunction))
                     {
                         char swarningText[0x400];
                         FormatTextBuffer(swarningText, sizeof(swarningText),
                                          "warning: Replacing native function %s on unlinked object %s.",
-                                         sFunctionName.QString(), sName.QString());
+                                         sfuncName.QString(), sName.QString());
                         PostMessage(arErrorLogger, swarningText, ErrorLogger::ERR_WARNING);
                     }
                     else
@@ -313,21 +313,21 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                         FormatTextBuffer(swarningText, sizeof(swarningText),
                                          "warning: Replacing native function %s on unlinked object %s, and "
                                          "the signature is changing.",
-                                         sFunctionName.QString(), sName.QString());
+                                         sfuncName.QString(), sName.QString());
                         PostMessage(arErrorLogger, swarningText, ErrorLogger::ERR_WARNING);
                     }
-                    BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(&pNode->spFunction, apFunction);
+                    BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(&pfunc->spFunction, apFunction);
                     bFound = true;
                 }
             }
-            if (bSuccess && !bFound)
+            if (bsuccess && !bFound)
                 pData = new FunctionNode(pData, apFunction);
         }
         else
         {
-            bSuccess = false;
+            bsuccess = false;
         }
     }
-    return bSuccess;
+    return bsuccess;
 }
 } // namespace BSScript

@@ -610,9 +610,9 @@ void BGSRelationship::InitItemImpl()
         if (pAssocType) {
             uint32_t uitempint = (uint32_t)(uintptr_t)pAssocType;
             AddCompileIndex(uitempint, GetFile(-1));
-            TESForm* form = TESForm_GetFormByNumericID(uitempint);
-            if (form && form->cFormType == 0x7f)
-                pAssocType = (BGSAssociationType*)form;
+            TESForm* pform = TESForm_GetFormByNumericID(uitempint);
+            if (pform && pform->cFormType == 0x7f)
+                pAssocType = (BGSAssociationType*)pform;
             else
                 pAssocType = 0;
         }
@@ -882,15 +882,15 @@ extern "C" void* RelationshipValue;
 
 extern "C" uint32_t BGSRelationship_GetRelationshipLevelValue()
 {
-    uint32_t saved = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(RelationshipValue_4) + 8);
+    uint32_t ivalue = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(RelationshipValue_4) + 8);
     void* result = BGSRelationship_GetRelationship();
     if (result != nullptr) {
-        uint32_t index = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x38);
-        index &= 0x7FFFFFFFU;
-        void* entry = reinterpret_cast<void**>(&RelationshipValue)[index];
+        uint32_t elevel = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x38);
+        elevel &= 0x7FFFFFFFU;
+        void* entry = reinterpret_cast<void**>(&RelationshipValue)[elevel];
         return *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(entry) + 8);
     }
-    return saved;
+    return ivalue;
 }
 
 // @f4 0x140588ca0  shared/tesforms/character/BGSRelationship.cpp:634
@@ -1313,29 +1313,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1416,13 +1416,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPre
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -1436,22 +1436,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPre
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSRelationship(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1745,20 +1745,20 @@ inline BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* SlotFor(const 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* result = NULL;
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2
 
@@ -2114,22 +2114,22 @@ template <>
 void BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
     Entry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(Entry),
+            static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         Entry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->pNext = nullptr;
             ++cur;
         }

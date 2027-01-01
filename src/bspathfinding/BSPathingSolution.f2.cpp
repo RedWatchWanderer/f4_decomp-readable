@@ -70,7 +70,7 @@ public:
 // src: PC_PDB_2019 0x14249cbd0
 float BSPathingSolution::ComputeVirtualPathLength(unsigned int aiFirstNode, unsigned int aiLastNode) const
 {
-	float fLength = 0.0f;
+	float ftotalLength = 0.0f;
 	for (unsigned int i = aiFirstNode + 1; i <= aiLastNode; ++i)
 	{
 		const BSVirtualPathingNode& plastNode = VirtualPathingNodes[i - 1];
@@ -79,10 +79,10 @@ float BSPathingSolution::ComputeVirtualPathLength(unsigned int aiFirstNode, unsi
 			const BSVirtualPathingNode& kCur = VirtualPathingNodes[i];
 			float fDX = kCur.x - plastNode.x;
 			float fDY = kCur.y - plastNode.y;
-			fLength += sqrtf(fDX * fDX + fDY * fDY);
+			ftotalLength += sqrtf(fDX * fDX + fDY * fDY);
 		}
 	}
-	return fLength;
+	return ftotalLength;
 }
 }   // namespace ns_BSPathingSolution_ComputeVirtualPathLength_uint
 
@@ -360,12 +360,12 @@ float BSPathingSolution::GetSplineParametersFromPercentage(float afPathPercent, 
     uint32_t uiNodeCount = CurrentPathingNodes.GetSize();
     float fLength = 0.0f;
     for (uint32_t i = 0; i < uiNodeCount - 1; ++i) {
-        float fSegmentLength = GetSegmentLength(i);
-        float fNewLength = fSegmentLength + fLength;
+        float fsplineLength = GetSegmentLength(i);
+        float fNewLength = fsplineLength + fLength;
         if (fNewLength >= distTraveled) {
             ariOutNodeIndex = i;
-            if (fSegmentLength != 0.0f)
-                fParameter = (distTraveled - fLength) / fSegmentLength;
+            if (fsplineLength != 0.0f)
+                fParameter = (distTraveled - fLength) / fsplineLength;
             else
                 fParameter = 0.0f;
             goto Done;
@@ -485,31 +485,31 @@ void BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentParamete
         return;
     }
 
-    int iNode = (int)afCurrentParameter;
-    unsigned int uiNextNode = iNode + 1;
-    const BSPathingNode* pStartNode = &CurrentPathingNodes[iNode];
+    int inodeIndex = (int)afCurrentParameter;
+    unsigned int uiNextNode = inodeIndex + 1;
+    const BSPathingNode* pnode1 = &CurrentPathingNodes[inodeIndex];
     const BSPathingNode* pEndNode = &CurrentPathingNodes[uiNextNode];
-    afCurrentParameter -= (float)iNode;
+    afCurrentParameter -= (float)inodeIndex;
     BSPathingSpline spline;
-    spline.SetKeys(pStartNode->Location, pStartNode->Tangent, pEndNode->Location, pEndNode->Tangent, false);
-    float fLength = spline.ApproxLength(afCurrentParameter, 1.0f, 2);
-    while (iNode < (int)(CurrentPathingNodes.size - 2) && fLength < afDistanceTraveled) {
-        afDistanceTraveled -= fLength;
-        ++iNode;
+    spline.SetKeys(pnode1->Location, pnode1->Tangent, pEndNode->Location, pEndNode->Tangent, false);
+    float fsplineDist = spline.ApproxLength(afCurrentParameter, 1.0f, 2);
+    while (inodeIndex < (int)(CurrentPathingNodes.size - 2) && fsplineDist < afDistanceTraveled) {
+        afDistanceTraveled -= fsplineDist;
+        ++inodeIndex;
         ++uiNextNode;
-        pStartNode = pEndNode;
+        pnode1 = pEndNode;
         pEndNode = &CurrentPathingNodes[uiNextNode];
-        spline.SetKeys(pStartNode->Location, pStartNode->Tangent, pEndNode->Location, pEndNode->Tangent, false);
+        spline.SetKeys(pnode1->Location, pnode1->Tangent, pEndNode->Location, pEndNode->Tangent, false);
         afCurrentParameter = 0.0f;
-        fLength = spline.ApproxLength(afCurrentParameter, 1.0f, 2);
+        fsplineDist = spline.ApproxLength(afCurrentParameter, 1.0f, 2);
     }
 
-    if (fLength > afDistanceTraveled) {
+    if (fsplineDist > afDistanceTraveled) {
         if (spline.FindPointOnSpline(afCurrentParameter, afDistanceTraveled, true, arfNewParameter, arRetPoint, 10.0f)) {
-            arfNewParameter = (float)iNode + arfNewParameter;
+            arfNewParameter = (float)inodeIndex + arfNewParameter;
         } else {
             arRetPoint = pEndNode->Location;
-            arfNewParameter = (float)(iNode + 1);
+            arfNewParameter = (float)(inodeIndex + 1);
         }
     } else {
         arRetPoint = GetLastNode()->Location;
@@ -602,29 +602,29 @@ bool BSPathingSolution::BSPathingSolution_FindPointOnVirtualPath(float afCurrent
         break;
     } else if (second <= 0)
       break;
-    PathNode &start = at(first), &end = at(second);
+    PathNode &start = at(first), &nextPathingLoc = at(second);
     BSTSmartPointer_BSPathingCell *left = start.BSPathingLocation_GetCell();
     if (left)
       left->retain();
-    BSTSmartPointer_BSPathingCell *const &surface = end.BSPathingLocation_GetCell();
+    BSTSmartPointer_BSPathingCell *const &surface = nextPathingLoc.BSPathingLocation_GetCell();
     BSTSmartPointer_BSPathingCell *spnextCell = surface;
     if (surface)
       surface->retain();
     if (left && spnextCell && left->pPtr->connected(left, spnextCell)) {
       const NiPoint3 &origin = start.Location;
-      const NiPoint3 &finish = end.Location;
+      const NiPoint3 &finish = nextPathingLoc.Location;
       NiPoint3 delta = finish - origin;
       if (!abForward)
         delta.scale(-1.0f);
       float remaining = delta.length() * (1.0f - fraction);
       if (remaining > afDist) {
-        float t = fraction + afDist / remaining;
-        NiPoint3 outLoc = {origin.x + delta.x * t, origin.y + delta.y * t,
-                           origin.z + delta.z * t};
+        float foutPercent = fraction + afDist / remaining;
+        NiPoint3 outLoc = {origin.x + delta.x * foutPercent, origin.y + delta.y * foutPercent,
+                           origin.z + delta.z * foutPercent};
         BSPathingLocation result;
         BSPathingLocation_operator_assign(&arOutLocation, *BSPathingLocation_ctor_NiPoint3(&result, outLoc, start));
         BSPathingLocation_dtor(&result);
-        arfOutNewParameter = float(first) + t;
+        arfOutNewParameter = float(first) + foutPercent;
         found = true;
       } else
         afDist -= remaining;
@@ -948,33 +948,33 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path,
     unsigned initial = static_cast<unsigned>(start);
     if (initial + 1 < inodeCount) {
         unsigned key = initial;
-        float local = start - static_cast<float>(key);
-        float bestParameter = 0.0f;
+        float fstartParam = start - static_cast<float>(key);
+        float fsmallestParameter = 0.0f;
         NiPoint3 bestPoint = NiPoint3_INFINITY_POINT3;
-        float bestDistance = FLT_MAX;
-        bool searching = true;
-        for (; key + 1 < inodeCount && searching; ++key) {
+        float fminDistance = FLT_MAX;
+        bool bcontinue = true;
+        for (; key + 1 < inodeCount && bcontinue; ++key) {
             BSPathingSpline spline;
             const CurveKnot& a = path->CurrentPathingNodes_pBuffer[key];
             const CurveKnot& b = path->CurrentPathingNodes_pBuffer[key + 1];
             BSPathingSpline_SetKeys_NiPoint3(spline, a.position, a.tangent, b.position, b.tangent, false);
             float fparam = 0.0f;
-            float distance = 0.0f;
+            float flength = 0.0f;
             NiPoint3 point;
-            BSPathingSpline_FindClosestPointOnSpline(&spline, arFunctor, &arPoint, local, 10, fparam, point, distance);
-            if (distance <= bestDistance) {
-                bestDistance = distance;
-                bestParameter = static_cast<float>(key) + fparam;
-                if (bestParameter > static_cast<float>(inodeCount - 1))
-                    bestParameter = static_cast<float>(inodeCount - 1);
-                else if (bestParameter < 0.0f)
-                    bestParameter = 0.0f;
+            BSPathingSpline_FindClosestPointOnSpline(&spline, arFunctor, &arPoint, fstartParam, 10, fparam, point, flength);
+            if (flength <= fminDistance) {
+                fminDistance = flength;
+                fsmallestParameter = static_cast<float>(key) + fparam;
+                if (fsmallestParameter > static_cast<float>(inodeCount - 1))
+                    fsmallestParameter = static_cast<float>(inodeCount - 1);
+                else if (fsmallestParameter < 0.0f)
+                    fsmallestParameter = 0.0f;
                 bestPoint = point;
-                searching = distance >= real_41200000;
+                bcontinue = flength >= real_41200000;
             }
-            local = 0.0f;
+            fstartParam = 0.0f;
         }
-        arfReturnParameter = bestParameter;
+        arfReturnParameter = fsmallestParameter;
         arReturnPoint = bestPoint;
     } else if (inodeCount) {
         arfReturnParameter = static_cast<float>(inodeCount - 1);
@@ -1007,17 +1007,17 @@ typedef bool (*CurveTest)(void *, const NiPoint3 &, const NiPoint3 &, NiPoint3 &
 
 void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline *path, CurveTest arFunctor, void *arPoint, float afStartParam,
                    unsigned segments, float &arfReturnParameter, NiPoint3 &arReturnPoint, float &arfReturnDistance) {
-    float bestParameter = -1.0f;
+    float fsmallestParameter = -1.0f;
     float fsmallestDistance = FLT_MAX;
     NiPoint3 closestPoint = path->origin;
     if (segments < 1) segments = 1;
     else if (segments > 1000) segments = 1000;
-    float step = 1.0f / segments;
-    unsigned first = static_cast<unsigned>(afStartParam / step);
+    float fparamIncrement = 1.0f / segments;
+    unsigned first = static_cast<unsigned>(afStartParam / fparamIncrement);
     NiPoint3 lastPoint;
     BSPathingSpline_Interpolate(path, afStartParam, lastPoint);
-    float fnextParam = (first + 1.0f) * step;
-    float span = fnextParam - afStartParam;
+    float fnextParam = (first + 1.0f) * fparamIncrement;
+    float fdeltaParam = fnextParam - afStartParam;
     for (unsigned i = first; i < segments; ++i) {
         NiPoint3 newPoint;
         path->evaluate(fnextParam, newPoint);
@@ -1025,19 +1025,19 @@ void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline *path, Curve
         float fpercent = 0.0f, hitDistance = 0.0f;
         if (arFunctor(arPoint, lastPoint, newPoint, pointOnSegment, hitDistance, fpercent) && hitDistance <= fsmallestDistance) {
             fsmallestDistance = hitDistance;
-            bestParameter = afStartParam + fpercent * span;
-            if (bestParameter > 1.0f) bestParameter = 1.0f;
-            else if (bestParameter < 0.0f) bestParameter = 0.0f;
+            fsmallestParameter = afStartParam + fpercent * fdeltaParam;
+            if (fsmallestParameter > 1.0f) fsmallestParameter = 1.0f;
+            else if (fsmallestParameter < 0.0f) fsmallestParameter = 0.0f;
             closestPoint = pointOnSegment;
         }
         lastPoint = newPoint;
         afStartParam = fnextParam;
-        span = step;
-        fnextParam += step;
+        fdeltaParam = fparamIncrement;
+        fnextParam += fparamIncrement;
         if (fnextParam > 1.0f) fnextParam = 1.0f;
         else if (fnextParam < 0.0f) fnextParam = 0.0f;
     }
-    arfReturnParameter = bestParameter;
+    arfReturnParameter = fsmallestParameter;
     arReturnPoint = closestPoint;
     arfReturnDistance = fsmallestDistance;
 }

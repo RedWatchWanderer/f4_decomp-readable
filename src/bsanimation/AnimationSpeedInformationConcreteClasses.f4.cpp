@@ -336,8 +336,8 @@ bool BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, B
     BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>(
     BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>& arDestArray) const
 {
-    const uint32_t needed = size + arDestArray.size;
-    const bool reserved = arDestArray.capacity >= needed || arDestArray.SetAllocSize(needed);
+    const uint32_t totalSize = size + arDestArray.size;
+    const bool reserved = arDestArray.capacity >= totalSize || arDestArray.SetAllocSize(totalSize);
     if (reserved) {
         for (const auto& item : *this)
             arDestArray.Add(item);

@@ -276,21 +276,21 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
     TmpWeatherEntry *tmpArray = new TmpWeatherEntry[count];
     TESFile_GetChunkData_uint(apFile, tmpArray, count * sizeof(TmpWeatherEntry));
     for (unsigned i = 0; i < count; ++i) {
-      TESWeather *weather = reinterpret_cast<TESWeather *>(
+      TESWeather *pweather = reinterpret_cast<TESWeather *>(
           static_cast<uintptr_t>(tmpArray[i].uiNumericID));
       unsigned uitempint =
-          static_cast<unsigned>(reinterpret_cast<uintptr_t>(weather));
+          static_cast<unsigned>(reinterpret_cast<uintptr_t>(pweather));
       if (uitempint) {
         TESForm_AddCompileIndex(uitempint, TESForm_GetFile(pForm, -1));
-        weather = dynamic_cast<TESWeather *>(TESForm_GetFormByNumericID(uitempint));
+        pweather = dynamic_cast<TESWeather *>(TESForm_GetFormByNumericID(uitempint));
       }
-      if (weather) {
-        TESGlobal *global = reinterpret_cast<TESGlobal *>(
+      if (pweather) {
+        TESGlobal *pglobal = reinterpret_cast<TESGlobal *>(
             static_cast<uintptr_t>(tmpArray[i].uiGlobalID));
-        uitempint = static_cast<unsigned>(reinterpret_cast<uintptr_t>(global));
+        uitempint = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pglobal));
         if (uitempint) {
           TESForm_AddCompileIndex(uitempint, TESForm_GetFile(pForm, -1));
-          global = dynamic_cast<TESGlobal *>(TESForm_GetFormByNumericID(uitempint));
+          pglobal = dynamic_cast<TESGlobal *>(TESForm_GetFormByNumericID(uitempint));
         }
         WeatherEntry *entry = new WeatherEntry;
         if (entry) {
@@ -309,9 +309,9 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
             apWeatherList->m_item = entry;
           }
         }
-        apWeatherList->m_item->pWeather = weather;
+        apWeatherList->m_item->pWeather = pweather;
         apWeatherList->m_item->uiChance = tmpArray[i].uiChance;
-        apWeatherList->m_item->pChanceVar = global;
+        apWeatherList->m_item->pChanceVar = pglobal;
       }
     }
     BSSimpleList_WeatherEntry_Sort(apWeatherList, TESWeatherList_SortCompare);
@@ -532,19 +532,19 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
 
     void* pBuffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&pBuffer, (count + 1) * sizeof(WeatherEntry*), 8);
-    WeatherEntry** pArray = (WeatherEntry**)pBuffer;
+    WeatherEntry** parray = (WeatherEntry**)pBuffer;
 
-    if (!pArray) {
+    if (!parray) {
         BSSimpleList_WeatherEntry_BubbleSort(apList, apCompareFn);
     } else {
         pNode = apList;
         __int64 i = 0;
         while (i < count) {
-            pArray[i++] = pNode->m_item;
+            parray[i++] = pNode->m_item;
             pNode = pNode->m_pkNext;
         }
 
-        BSSimpleList_WeatherEntry_ShellSort(apList, pArray, apCompareFn, count);
+        BSSimpleList_WeatherEntry_ShellSort(apList, parray, apCompareFn, count);
 
         while (apList->m_pkNext) {
             WeatherList* pNext = apList->m_pkNext->m_pkNext;
@@ -560,7 +560,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
         }
 
         apList->m_item = nullptr;
-        WeatherList* pPrev = nullptr;
+        WeatherList* pkPrev = nullptr;
         pNode = apList;
         for (i = 0; i < count; ++i) {
             if (i > 0) {
@@ -570,16 +570,16 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
                 if (!pNode) {
                     pNode = nullptr;
                 } else {
-                    pNode->m_item = pArray[i];
+                    pNode->m_item = parray[i];
                     pNode->m_pkNext = nullptr;
                 }
             } else {
-                pNode->m_item = pArray[i];
+                pNode->m_item = parray[i];
                 pNode->m_pkNext = nullptr;
             }
-            if (pPrev)
-                pPrev->m_pkNext = pNode;
-            pPrev = pNode;
+            if (pkPrev)
+                pkPrev->m_pkNext = pNode;
+            pkPrev = pNode;
         }
     }
 

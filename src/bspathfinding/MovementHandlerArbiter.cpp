@@ -477,12 +477,12 @@ struct MovementHandlerArbiter {
 };
 
 bool MovementHandlerArbiter_RemoveAgent(MovementHandlerArbiter* obj, MovementAgent** aspAgent) {
-    bool ok = false;
+    bool bret = false;
     MovementAgent* p = *aspAgent;
     if (p) {
         void* key = p->GetPipelineStageInterface(obj->GetPipelineStage());
-        ok = (key != 0);
-        if (ok) {
+        bret = (key != 0);
+        if (bret) {
             uint32_t size = obj->base.size;
             int32_t idx = -1;
             for (uint32_t i = 0; i < size && idx == -1; ++i) {
@@ -500,7 +500,7 @@ bool MovementHandlerArbiter_RemoveAgent(MovementHandlerArbiter* obj, MovementAge
             }
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_MovementHandlerArbiter_RemoveAgent
 
@@ -897,14 +897,14 @@ unsigned Find<IMovementHandlerAgent*, AgentPredicate, BSTArrayHeapAllocator, BSF
     const BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator>& arArray, const BSFixedString& arValue,
     unsigned aiStartIndex, AgentPredicate& arFunctor)
 {
-    unsigned found = ~0u;
+    unsigned iretIndex = ~0u;
     unsigned isize = arArray.size;
-    for (unsigned i = aiStartIndex; i < isize && found == ~0u; ++i) {
+    for (unsigned i = aiStartIndex; i < isize && iretIndex == ~0u; ++i) {
         IMovementHandlerAgent* const* entries = static_cast<IMovementHandlerAgent* const*>(arArray.data);
         if (arFunctor(entries[i], arValue))
-            found = i;
+            iretIndex = i;
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_IMovementHandlerAgent_BSFixedString
 
@@ -1686,11 +1686,11 @@ struct IMovementHandlerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t IMovementHandlerAgentPtrArray::Add(IMovementHandlerAgent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(IMovementHandlerAgent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<IMovementHandlerAgent**>(data)[index]) IMovementHandlerAgent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(IMovementHandlerAgent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<IMovementHandlerAgent**>(data)[iindex]) IMovementHandlerAgent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Add
 
@@ -2034,16 +2034,16 @@ void BSTScatterTableBase_Rehash_MovementArbiter(void* self)
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(self, *reinterpret_cast<void**>(base + 0x318), hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 

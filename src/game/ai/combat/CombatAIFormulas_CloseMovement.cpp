@@ -363,11 +363,11 @@ float CombatUtilities_CalculateAttackRange(Actor* apTarget, Actor* apActor);
 // src: PC_PDB_2019 0x14123c080
 void CombatAIFormulas::CalcAdvanceRanges(Actor* apActor, Actor* apTarget, CombatRange& arRange)
 {
-    float fOffensiveMult = CalcModifiedOffensiveMult(apActor);
+    float foffensiveMult = CalcModifiedOffensiveMult(apActor);
     float fdefensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor);
     if (CombatUtilities::IsTargetIncapacitated(apTarget))
         fdefensiveMult *= fCombatAdvanceRadiusStaggerMult.uValue.f;
-    float fmultDiff = fdefensiveMult - fOffensiveMult;
+    float fmultDiff = fdefensiveMult - foffensiveMult;
 
     float fMinRange = Interpolate(fmultDiff, fCombatAdvanceInnerRadiusMin.uValue.f,
         fCombatAdvanceInnerRadiusMid.uValue.f, fCombatAdvanceInnerRadiusMax.uValue.f);
@@ -663,10 +663,10 @@ float MapRangeClamped(float value, float a, float b, float c, float d);
 
 float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
 {
-    float scale = Actor_GetDamagePerSecond(this, target);
+    float fdps = Actor_GetDamagePerSecond(this, target);
     Context* ctx = BSTSingletonImplicit_ActorValue_QInstance();
     float value = target->source.GetValue(ctx->pHEALTH);
-    return MapRangeClamped(value / scale, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
+    return MapRangeClamped(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
 
 // @f4 0x14123c540  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:225

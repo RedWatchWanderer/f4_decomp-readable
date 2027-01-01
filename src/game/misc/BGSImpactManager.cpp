@@ -411,18 +411,18 @@ void BGSImpactManager_ImpactDebugDataManager::Add(TESForm* apInitiatingForm, TES
     DebugDataLock.Lock();
     if (bDebugEnabled && eCurrentLogLevel >= aeItemLogLevel) {
         const char* s1 = apInitiatingForm ? apInitiatingForm->GetFormEditorID() : pNotSetStringC;
-        const char* s2 = apImpactedMat ? BSFixedString_QString((char*)apImpactedMat + 0x60) : pNotSetStringC;
-        const char* s3 = apImpactDataSet ? apImpactDataSet->GetFormEditorID() : pNotSetStringC;
-        const char* s4 = apImpactData ? apImpactData->GetFormEditorID() : pNotSetStringC;
+        const char* pmaterial2Name = apImpactedMat ? BSFixedString_QString((char*)apImpactedMat + 0x60) : pNotSetStringC;
+        const char* pImpactDataSetName = apImpactDataSet ? apImpactDataSet->GetFormEditorID() : pNotSetStringC;
+        const char* pImpactDataName = apImpactData ? apImpactData->GetFormEditorID() : pNotSetStringC;
         const char* def = pNotSetStringC;
         if (!s1) s1 = def;
-        if (!s2) s2 = def;
-        if (!s3) s3 = def;
-        if (!s4) s4 = def;
+        if (!pmaterial2Name) pmaterial2Name = def;
+        if (!pImpactDataSetName) pImpactDataSetName = def;
+        if (!pImpactDataName) pImpactDataName = def;
         DebugData_pBuffer[uiTrackerIndex].pMaterial1 = s1;
-        DebugData_pBuffer[uiTrackerIndex].pMaterial2 = s2;
-        DebugData_pBuffer[uiTrackerIndex].pImpactDataSet = s3;
-        DebugData_pBuffer[uiTrackerIndex].pImpactData = s4;
+        DebugData_pBuffer[uiTrackerIndex].pMaterial2 = pmaterial2Name;
+        DebugData_pBuffer[uiTrackerIndex].pImpactDataSet = pImpactDataSetName;
+        DebugData_pBuffer[uiTrackerIndex].pImpactData = pImpactDataName;
         ++uiTrackerIndex;
         if (uiTrackerIndex >= DebugData_iSize) {
             uiTrackerIndex = 0;
@@ -611,9 +611,9 @@ struct MovementStateVtable {
 // src: PC_PDB_2019 0x140d1ba00
 unsigned int DetermineMovementMode(const ActorMovement& arActor)
 {
-    unsigned int result = 0;
+    unsigned int uireturnValue = 0;
     if (ActorState_DoGetMoveModeBits((const uint8_t*)&arActor + 0x128, 0x400))
-        return result + 4;
+        return uireturnValue + 4;
     if ((((const ActorStateMovement*)((const uint8_t*)&arActor + 0x128))->uiFlags & 0x3800) == 0x800)
         return 3;
     MovementStateVtable* vtable = *(MovementStateVtable**)&arActor.vtable;
@@ -622,8 +622,8 @@ unsigned int DetermineMovementMode(const ActorMovement& arActor)
     float frunPercent;
     float fwalkPercent;
     if (IMovementState_GetCurrentWalkRunPercent((const uint8_t*)&arActor + 0x128, fwalkPercent, frunPercent))
-        result = frunPercent >= 0.5f;
-    return result;
+        uireturnValue = frunPercent >= 0.5f;
+    return uireturnValue;
 }
 
 // @f4 0x140d1bae0  game/misc/BGSImpactManager.cpp:103
@@ -849,12 +849,12 @@ bool PlayCollisionSound(const BGSMaterialType& arMType1, BGSMaterialType& arMTyp
     BGSImpactDataSet* pSet = arMType1.pHavokImpactDataSet;
     if (pSet)
     {
-        BGSImpactData* pData = pSet->GetImpactData(&arMType2);
-        if (pData)
+        BGSImpactData* pimpactdata = pSet->GetImpactData(&arMType2);
+        if (pimpactdata)
         {
-            bool bplaySound2 = pData->pSound1 && !(fCollisionSoundHeavyThreshold_uValue_str > arEvt.fVelocity);
+            bool bplaySound2 = pimpactdata->pSound1 && !(fCollisionSoundHeavyThreshold_uValue_str > arEvt.fVelocity);
             BGSImpactManager::ImpactSoundData soundData;
-            soundData.rImpactData = pData;
+            soundData.rImpactData = pimpactdata;
             soundData.rLocation = &arEvt.Location;
             soundData.pObjectToFollow = 0;
             soundData.pSoundHandle1 = 0;
@@ -1671,14 +1671,14 @@ struct ScrapArray {
 uint32_t BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *element;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140d1cab0  bscore/BSTArray.inl:602

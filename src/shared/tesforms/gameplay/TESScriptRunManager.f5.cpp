@@ -250,27 +250,27 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
     uint32_t uiCurrentOffset = auiDataOffset;
     const char* pCompiledData = apScript->m_data;
     if (aeExp == SCRIPT_OUTPUT_FLOW_BEGIN) {
-        int blockID = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
+        int eBlockType = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
         uiCurrentOffset += 2;
-        if (blockID < 0 || blockID >= kScriptBlockCount)
+        if (eBlockType < 0 || eBlockType >= kScriptBlockCount)
             return false;
-        int skipSize = *reinterpret_cast<const int*>(pCompiledData + uiCurrentOffset);
+        int ibeginEndJumpDelta = *reinterpret_cast<const int*>(pCompiledData + uiCurrentOffset);
         uiCurrentOffset += 4;
-        const SCRIPT_PARAMETER* blockParams = scriptBlocks[blockID].pParameters;
-        ExecuteFunction_t* blockExecute = scriptBlocks[blockID].pExecuteFunction;
+        const SCRIPT_PARAMETER* pParameterDef = scriptBlocks[eBlockType].pParameters;
+        ExecuteFunction_t* pExecute = scriptBlocks[eBlockType].pExecuteFunction;
         if (abEndian) {
-            if (blockParams && aiLineSize)
-                Script_ParseParameters(blockParams, pCompiledData, &uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
+            if (pParameterDef && aiLineSize)
+                Script_ParseParameters(pParameterDef, pCompiledData, &uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
                               runner->m_currentVars);
         } else {
-            if (scriptBlocks[blockID].bReferenceFunction && !apFunctionOwner)
+            if (scriptBlocks[eBlockType].bReferenceFunction && !apFunctionOwner)
                 return false;
             float result;
-            if (!blockExecute || !blockExecute(blockParams, pCompiledData, apFunctionOwner, runner->m_currentContainer, apScript,
+            if (!pExecute || !pExecute(pParameterDef, pCompiledData, apFunctionOwner, runner->m_currentContainer, apScript,
                                                runner->m_currentVars, result, uiCurrentOffset))
                 return false;
             if (!result || abActionInit)
-                aiLineSize += skipSize;
+                aiLineSize += ibeginEndJumpDelta;
         }
     } else if (!abActionInit) {
         switch (aeExp) {
@@ -278,23 +278,23 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
         case SCRIPT_OUTPUT_FLOW_END:
             break;
         case SCRIPT_OUTPUT_FLOW_SET: {
-            char varType = pCompiledData[uiCurrentOffset];
+            char cType = pCompiledData[uiCurrentOffset];
             uiCurrentOffset++;
             short variableID = 0;
             ScriptLocals* currentVars = runner->m_currentVars;
-            SCRIPT_REFERENCED_OBJECT* referencedObject = 0;
-            switch (varType) {
+            SCRIPT_REFERENCED_OBJECT* pRefObj = 0;
+            switch (cType) {
             case 'G':
             case 'r': {
-                short referenceID = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
+                short sRefObjectIndex = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
                 uiCurrentOffset += 2;
-                if (varType == 'r') {
-                    varType = pCompiledData[uiCurrentOffset];
+                if (cType == 'r') {
+                    cType = pCompiledData[uiCurrentOffset];
                     uiCurrentOffset++;
                 }
-                referencedObject = Script_GetReferencedObject(apScript, referenceID, runner->m_currentVars);
+                pRefObj = Script_GetReferencedObject(apScript, sRefObjectIndex, runner->m_currentVars);
                 if (!abEndian) {
-                    if (varType != 'r' && referencedObject && referencedObject->pForm) {
+                    if (cType != 'r' && pRefObj && pRefObj->pForm) {
                         if (!currentVars)
                             return false;
                     } else
@@ -302,7 +302,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 }
             } break;
             }
-            switch (varType) {
+            switch (cType) {
             case 'G':
                 break;
             default:
@@ -310,43 +310,43 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 uiCurrentOffset += 2;
                 break;
             }
-            short expressionSize = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
+            short sSize = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
             uiCurrentOffset += 2;
             CExpression expression;
-            float value = CExpression_Eval(&expression, pCompiledData + uiCurrentOffset, apFunctionOwner, runner->m_currentContainer,
-                                        apScript, runner->m_currentVars, expressionSize, abEndian);
-            uiCurrentOffset += expressionSize;
+            float val = CExpression_Eval(&expression, pCompiledData + uiCurrentOffset, apFunctionOwner, runner->m_currentContainer,
+                                        apScript, runner->m_currentVars, sSize, abEndian);
+            uiCurrentOffset += sSize;
             if (expression.m_ExpressionError) {
                 apScript->m_header.dataSize = 0;
                 return false;
             }
             if (!abEndian) {
-                if (varType == 'G') {
-                    if (referencedObject && referencedObject->pForm)
-                        static_cast<TESGlobal*>(referencedObject->pForm)->value = value;
+                if (cType == 'G') {
+                    if (pRefObj && pRefObj->pForm)
+                        static_cast<TESGlobal*>(pRefObj->pForm)->value = val;
                     else {
                         return false;
                     }
                 } else {
                     if (currentVars) {
-                        switch (varType) {
+                        switch (cType) {
                         case 'f':
                         case 'l':
                         case 's':
-                            ScriptLocals_SetVariable(currentVars, variableID, value);
+                            ScriptLocals_SetVariable(currentVars, variableID, val);
                             break;
                         }
-                        if ((referencedObject && referencedObject->pForm) || apFunctionOwner) {
-                            TESObjectREFR* changedReference = 0;
-                            if (referencedObject) {
-                                if (referencedObject->pForm)
-                                    changedReference = referencedObject->pForm->IsReference();
+                        if ((pRefObj && pRefObj->pForm) || apFunctionOwner) {
+                            TESObjectREFR* pref = 0;
+                            if (pRefObj) {
+                                if (pRefObj->pForm)
+                                    pref = pRefObj->pForm->IsReference();
                             } else
-                                changedReference = apFunctionOwner;
-                            if (changedReference && !changedReference->IsTemporary()) {
-                                TESObjectCELL* cell = changedReference->pParentCell;
+                                pref = apFunctionOwner;
+                            if (pref && !pref->IsTemporary()) {
+                                TESObjectCELL* cell = pref->pParentCell;
                                 if (!cell || cell->cCellState != kCellStateAttached)
-                                    changedReference->AddChange(kChangeScriptVariables);
+                                    pref->AddChange(kChangeScriptVariables);
                             }
                         }
                     } else {
@@ -363,17 +363,17 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
         case SCRIPT_OUTPUT_FLOW_ELSEIF: {
             short skipCount = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
             uiCurrentOffset += 2;
-            short conditionSize = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
+            short uiSize = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
             uiCurrentOffset += 2;
             CExpression condition;
             if (abEndian) {
                 CExpression_Eval(&condition, pCompiledData + uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
-                              runner->m_currentVars, conditionSize, abEndian);
+                              runner->m_currentVars, uiSize, abEndian);
                 runner->m_ifFlags[runner->m_ifNested] |= kScriptIfConditionPassedFlag;
             } else {
                 if (!(runner->m_ifFlags[runner->m_ifNested] & kScriptIfConditionPassedFlag) &&
                     CExpression_Eval(&condition, pCompiledData + uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
-                                  runner->m_currentVars, conditionSize, abEndian))
+                                  runner->m_currentVars, uiSize, abEndian))
                     runner->m_ifFlags[runner->m_ifNested] |= kScriptIfConditionPassedFlag;
                 else
                     aiSkipLines += skipCount;
@@ -384,16 +384,16 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 runner->m_expError = condition.m_ExpressionError;
                 return false;
             }
-            uiCurrentOffset += conditionSize;
+            uiCurrentOffset += uiSize;
             break;
         }
         case SCRIPT_OUTPUT_FLOW_ELSE: {
-            short skipCount = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
+            short iBlockLines = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
             uiCurrentOffset += 2;
             if (!(runner->m_ifFlags[runner->m_ifNested] & kScriptIfConditionPassedFlag))
                 runner->m_ifFlags[runner->m_ifNested] |= kScriptIfConditionPassedFlag;
             else if (!abEndian)
-                aiSkipLines += skipCount;
+                aiSkipLines += iBlockLines;
             break;
         }
         case SCRIPT_OUTPUT_FLOW_ENDIF:
@@ -415,7 +415,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                                apScript->GetFormEditorID());
                 return false;
             }
-            const SCRIPT_PARAMETER* blockParams = function->pParameters;
+            const SCRIPT_PARAMETER* pParameterDef = function->pParameters;
             if (function->bReferenceFunction && !apFunctionOwner && !abEndian) {
                 BSStringT_char_1 message;
                 FormatBSString(&message, "Script '%s', line %u: Function '%s' requires a reference.",
@@ -423,8 +423,8 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 return false;
             }
             if (abEndian) {
-                if (blockParams && aiLineSize) {
-                    Script_ParseParameters(blockParams, pCompiledData, &uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
+                if (pParameterDef && aiLineSize) {
+                    Script_ParseParameters(pParameterDef, pCompiledData, &uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
                                   runner->m_currentVars);
                     if (aeExp == SCRIPT_OUTPUT_FUNCTION_MESSAGE) {
                         short valueCount = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
@@ -437,11 +437,11 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                     }
                 }
             } else {
-                ExecuteFunction_t* blockExecute = function->pExecuteFunction;
+                ExecuteFunction_t* pExecute = function->pExecuteFunction;
                 if (function->bInvalidatesCellList)
                     runner->m_bStopObjectScriptExecution = true;
                 float result;
-                if (!blockExecute || !blockExecute(blockParams, pCompiledData, apFunctionOwner, runner->m_currentContainer,
+                if (!pExecute || !pExecute(pParameterDef, pCompiledData, apFunctionOwner, runner->m_currentContainer,
                                                    apScript, runner->m_currentVars, result, uiCurrentOffset))
                     return false;
             }

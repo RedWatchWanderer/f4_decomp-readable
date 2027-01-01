@@ -185,10 +185,10 @@ void BSDistantTreeShader::SetupGeometry(BSRenderPass* apCurrentPass) {
     }
 
     uint8_t ucOffset = BSShader_pCurrentVertexShader->ucConstantOffsets[17];
-    XMMATRIX* pDest = reinterpret_cast<XMMATRIX*>((ucOffset != 0xff) ? (kGroup.pData + ucOffset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp);
+    XMMATRIX* mat = reinterpret_cast<XMMATRIX*>((ucOffset != 0xff) ? (kGroup.pData + ucOffset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp);
     BSGraphics::Context* pContext = BSGraphics::BSGraphics_pCurContext;
     BSGraphics::RendererShadowState* pState = pContext ? &pContext->kCurrentState : &BSGraphics::BSGraphics_pDefaultContext->kCurrentState;
-    *pDest = XMMatrixMultiplyTranspose(kobjmat, pState->kViewProj);
+    *mat = XMMatrixMultiplyTranspose(kobjmat, pState->kViewProj);
 
     BSGraphics::CheckCurrentThread();
     if (kGroup.pBuffer)

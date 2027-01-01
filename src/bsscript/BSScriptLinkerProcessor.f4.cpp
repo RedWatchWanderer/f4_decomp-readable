@@ -542,7 +542,7 @@ bool BSScript::LinkerProcessor::ConvertVariableType(const BSFixedString& asType,
     else
     {
         BSFixedString sobjTypeName(selementTypeName);
-        bool bIsStructType = StringIsStructType(asType.QString(), sobjTypeName);
+        bool bisStruct = StringIsStructType(asType.QString(), sobjTypeName);
 
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
         BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> pstructType;
@@ -554,13 +554,13 @@ bool BSScript::LinkerProcessor::ConvertVariableType(const BSFixedString& asType,
             rClassMap.SetAt(sobjTypeName, pobjType);
             ProcessQueueA.Add(sobjTypeName);
 
-            if (bIsStructType)
+            if (bisStruct)
             {
                 pstructType = new StructTypeInfo(selementTypeName, pobjType);
                 rStructMap.SetAt(selementTypeName, pstructType);
             }
         }
-        else if (bIsStructType)
+        else if (bisStruct)
         {
             rStructMap.GetAt(selementTypeName, pstructType);
             if (!pstructType)
@@ -581,7 +581,7 @@ bool BSScript::LinkerProcessor::ConvertVariableType(const BSFixedString& asType,
 
         if (bResult)
         {
-            if (bIsStructType)
+            if (bisStruct)
                 arType = TypeInfo(pstructType, bisArray);
             else
                 arType = TypeInfo(pobjType, bisArray);
@@ -1004,16 +1004,16 @@ bool BSScript::LinkerProcessor::ConvertObjectVariables(BSScript::UnlinkedTypes::
     aUnlinkedClass.Variables.ForEach(varFunctor);
 
     ObjectTypeInfo* pparent = arLinkerOutput.pParentTypeInfo;
-    uint32_t uiParentVarCount = pparent ? pparent->GetVariableCount() : 0;
-    arLinkerOutput.VariableOrder.Reserve(uiParentVarCount + aUnlinkedClass.Variables.size());
+    uint32_t uiparentVarCount = pparent ? pparent->GetVariableCount() : 0;
+    arLinkerOutput.VariableOrder.Reserve(uiparentVarCount + aUnlinkedClass.Variables.size());
     if (pparent) {
         pparent->GetVariableHash(arLinkerOutput.VariableOrder, true);
     }
 
     ArrayQuickSort(variableOrderA, [](const BSFixedString&, const BSFixedString&) -> bool { return false; });
 
-    for (uint32_t i = 0; i < variableOrderA.size; ++i) {
-        arLinkerOutput.VariableOrder.SetAt(variableOrderA[i], i + uiParentVarCount);
+    for (uint32_t ui = 0; ui < variableOrderA.size; ++ui) {
+        arLinkerOutput.VariableOrder.SetAt(variableOrderA[ui], ui + uiparentVarCount);
     }
 
     return bvarsValid;
@@ -1228,17 +1228,17 @@ bool BSScript::LinkerProcessor::InheritedFunctionMatch(
     bool bMatch = false;
 
     BSTSmartPointer<IFunction> potherFunc;
-    BSTSmartPointer<ObjectTypeInfo> pParent;
+    BSTSmartPointer<ObjectTypeInfo> pparent;
     if (aObjectTypeInfo.GetStateFunction(sEmptyStateNameC_BSScriptLinkerProcessor, aFunc.GetName(), potherFunc, true))
     {
         bFound = true;
         bMatch = potherFunc && FunctionSignaturesMatch(aFunc, *potherFunc);
     }
 
-    pParent = aObjectTypeInfo.pParentTypeInfo;
-    if (!bFound && pParent)
+    pparent = aObjectTypeInfo.pParentTypeInfo;
+    if (!bFound && pparent)
     {
-        bFound = bMatch = InheritedFunctionMatch(aFunc, *pParent, abMustExist);
+        bFound = bMatch = InheritedFunctionMatch(aFunc, *pparent, abMustExist);
     }
 
     if (abMustExist)
@@ -2339,13 +2339,13 @@ public:
 template <>
 void FunctionTable::BSTScatterTableBase_KillTable_lambda_0ab67797<BSScript::LinkStateFunctionsClosure>(BSScript::LinkStateFunctionsClosure& aFunctor, bool abFreeMemory) {
     if (pEntries) {
-        BSTScatterTableEntry* pEntry = pEntries;
-        for (unsigned int uisize = uiCapacity; uisize != 0; ++pEntry) {
+        BSTScatterTableEntry* pentry = pEntries;
+        for (unsigned int uisize = uiCapacity; uisize != 0; ++pentry) {
             --uisize;
-            if (pEntry->pNext) {
-                aFunctor(pEntry->Key, pEntry->Value);
-                pEntry->pNext = 0;
-                pEntry->Key.~BSFixedString();
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+                pentry->Key.~BSFixedString();
             }
         }
         if (abFreeMemory) {

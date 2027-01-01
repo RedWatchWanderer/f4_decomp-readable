@@ -809,22 +809,22 @@ bool VatsMenuObj::MousePickTarget() {
   pCamera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosX, BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY, origin, dir,
                            (float)BSGraphics_gState_uiBackBufferWidth, (float)BSGraphics_gState_uiBackBufferHeight);
   dir.Unitize();
-  float bestZ = 3.402823466e+38f;
-  unsigned int bestIndex = (unsigned int)-1;
+  float currentClosestZ = 3.402823466e+38f;
+  unsigned int uinewTargetHeadingIndex = (unsigned int)-1;
   for (unsigned int i = 0; i < TargetsA.size; ++i) {
     NiAVObject *pRagDoll = TargetsA[TargetsByHeadingA[i].uiTargetIndex]->GetCurrent3D();
     float pickLength = 10000.0f;
     if (Projectile::PickSceneGraph(pRagDoll, origin, dir, pickLength, false)) {
       float screenZ, screenX, screenY;
       pCamera->WorldPtToScreenPt3(pRagDoll->m_kWorld.m_Translate, screenX, screenY, screenZ, 1e-5f);
-      if (screenZ < bestZ) {
-        bestZ = screenZ;
-        bestIndex = i;
+      if (screenZ < currentClosestZ) {
+        currentClosestZ = screenZ;
+        uinewTargetHeadingIndex = i;
       }
     }
   }
-  if (bestIndex != (unsigned int)-1 && bestIndex != uiHeadingTargetIndex) {
-    SelectTarget(bestIndex);
+  if (uinewTargetHeadingIndex != (unsigned int)-1 && uinewTargetHeadingIndex != uiHeadingTargetIndex) {
+    SelectTarget(uinewTargetHeadingIndex);
     return true;
   }
   return false;
@@ -898,7 +898,7 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
                            static_cast<float>(BSGraphics_gState_uiBackBufferWidth),
                            static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
   float best = -FLT_MAX;
-  unsigned selected = ~0u;
+  unsigned uipartIndex = ~0u;
   for (unsigned i = 0; i < TargetBodyPartsA.size; ++i) {
     const int topEdge = static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u);
     NiAVObject *node = TargetBodyPartsA[i].spPartObj;
@@ -909,28 +909,28 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
       float screenX, screenY, screenZ;
       camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenY > 1.0f) {
-        selected = i;
+        uipartIndex = i;
         break;
       }
     } else if (icursorY >= screenHeightC - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
       camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenY < 0.0f) {
-        selected = i;
+        uipartIndex = i;
         break;
       }
     } else if (icursorX < static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
       camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenX < 0.0f) {
-        selected = i;
+        uipartIndex = i;
         break;
       }
     } else if (icursorX >= width - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
       camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenX > 1.0f) {
-        selected = i;
+        uipartIndex = i;
         break;
       }
     } else {
@@ -939,12 +939,12 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
       float alignment = dir.Dot(worldTrans);
       if (alignment > fVATSMouseLimbPickMinimumPrecision.Float() && alignment > best) {
         best = alignment;
-        selected = i;
+        uipartIndex = i;
       }
     }
   }
-  if (selected != ~0u && selected != uiSelectedPartIndex) {
-    SelectPart(selected);
+  if (uipartIndex != ~0u && uipartIndex != uiSelectedPartIndex) {
+    SelectPart(uipartIndex);
     VatsEffectControl_ScreenEffects_fBurstState = fVatsEffectBurstIntensity_uValue_str;
     VatsEffectControl_ScreenEffects_fBurstFadeRate = fVatsEffectBurstFadeRate_uValue_str;
   }
@@ -1017,10 +1017,10 @@ static inline float viewAngle(float cosine)
 int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigned auiIndex1,
                                                                          unsigned auiIndex2) const
 {
-    Actor* a = asActor(__this->GetTarget(auiIndex1));
-    Actor* b = asActor(__this->GetTarget(auiIndex2));
-    int priorityA = a && !Actor_GetHostileToActor(a, pPlayer_2) ? 1 : 0;
-    int priorityB = b && !Actor_GetHostileToActor(b, pPlayer_2) ? 1 : 0;
+    Actor* pactor1 = asActor(__this->GetTarget(auiIndex1));
+    Actor* pactor2 = asActor(__this->GetTarget(auiIndex2));
+    int priorityA = pactor1 && !Actor_GetHostileToActor(pactor1, pPlayer_2) ? 1 : 0;
+    int priorityB = pactor2 && !Actor_GetHostileToActor(pactor2, pPlayer_2) ? 1 : 0;
     int isortVal = priorityA - priorityB;
     if (!isortVal)
     {
@@ -1039,14 +1039,14 @@ int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigne
             return -1;
 
         float ftarget1Dist = deltaA.Length();
-        float lengthB = deltaB.Length();
+        float ftarget2Dist = deltaB.Length();
         float angleA = ftarget1Dist > 0.0f ? viewAngle(forwardA / ftarget1Dist) : 3.14159265358979323846f;
-        float angleB = lengthB > 0.0f ? viewAngle(ftarget2Dot / lengthB) : 3.14159265358979323846f;
-        float cost = (fVATSInitialTargetAngleWeight.Float() * angleA + 1.0f) * ftarget1Dist -
-                     (fVATSInitialTargetAngleWeight.Float() * angleB + 1.0f) * lengthB;
-        if (cost < 0.0f)
+        float angleB = ftarget2Dist > 0.0f ? viewAngle(ftarget2Dot / ftarget2Dist) : 3.14159265358979323846f;
+        float fdistAngleDiff = (fVATSInitialTargetAngleWeight.Float() * angleA + 1.0f) * ftarget1Dist -
+                     (fVATSInitialTargetAngleWeight.Float() * angleB + 1.0f) * ftarget2Dist;
+        if (fdistAngleDiff < 0.0f)
             return -1;
-        return cost > 0.0f ? 1 : 0;
+        return fdistAngleDiff > 0.0f ? 1 : 0;
     }
     return isortVal;
 }

@@ -130,10 +130,10 @@ bool VisitHighProcesses::operator()(ActorHandle& ahActor)
     ActorHandleManager::GetSmartPointer(ahActor, spActor);
     if (spActor && spActor->pCurrentProcess)
     {
-        AIProcess* pProcess = spActor->pCurrentProcess;
-        if (GetDialogueTarget(pProcess)== hSpeaker.iBits)
+        AIProcess* pprocess = spActor->pCurrentProcess;
+        if (GetDialogueTarget(pprocess)== hSpeaker.iBits)
         {
-            const ActorHandle hPartner(GetDialoguePartner(pProcess));
+            const ActorHandle hPartner(GetDialoguePartner(pprocess));
             NiPointer<Actor> sptarget;
             ActorHandleManager::GetSmartPointer(hPartner, sptarget);
             if (sptarget && sptarget->pCurrentProcess)
@@ -173,11 +173,11 @@ bool VisitHighProcesses::operator()(ActorHandle& ahActor)
                 if (sptarget->pCurrentProcess->pHigh)
                     sptarget->pCurrentProcess->pHigh->hRandomDialogueTarget.iBits = 0xffffffff;
             }
-            if (pProcess->pHigh)
-                pProcess->pHigh->hRandomDialogueTarget.iBits = 0xffffffff;
+            if (pprocess->pHigh)
+                pprocess->pHigh->hRandomDialogueTarget.iBits = 0xffffffff;
             float fTimer = CombatFormulas::GetRandomBetween(fAISocialTimerForConversationsMin_uValue_str, fAISocialTimerForConversationsMax_uValue_str);
-            if (pProcess->pHigh)
-                pProcess->pHigh->fRandomDialogueTimer = fTimer;
+            if (pprocess->pHigh)
+                pprocess->pHigh->fRandomDialogueTimer = fTimer;
             bContinue = false;
         }
     }

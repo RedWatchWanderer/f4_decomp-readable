@@ -212,7 +212,7 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
   bound.radius = 0.0f;
   nsInventory3DManager::CalcWorldBound(spItemModel, bound);
   Renderer *p3DRenderer = Renderer::GetByName(str3DRendererName);
-  NiCamera *pCamera = p3DRenderer->spCamera_NativeAspect;
+  NiCamera *pcamera = p3DRenderer->spCamera_NativeAspect;
   float fRadius;
 
   if (index == notFound) {
@@ -221,7 +221,7 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
       pModel->IncRefCount();
     NiAVObject *retained = pModel;
     fRadius = bound.radius;
-    BSTArray_Add_LoadedInventoryModel(&models, apItemBase, apModelObj, &retained, fRadius, aHash, pCamera);
+    BSTArray_Add_LoadedInventoryModel(&models, apItemBase, apModelObj, &retained, fRadius, aHash, pcamera);
   } else {
     fRadius = bound.radius;
   }

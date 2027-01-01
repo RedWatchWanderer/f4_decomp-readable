@@ -344,28 +344,28 @@ protected:
 void BGSGamebryoSequenceGeneratorHolderSingleton::RetrieveEventsFromSequence(const BShkbAnimationGraph& arhkbAnimationGraph, const NiControllerSequence& arSequence, hkArray<BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>& arEventA)
 {
     const BShkbHkxDB::ProjectDBData* pProjectDBData = arhkbAnimationGraph.pProjectDBData;
-    const NiTextKeyExtraData* pTextKeys = arSequence.m_spTextKeys;
+    const NiTextKeyExtraData* ptextKeys = arSequence.m_spTextKeys;
     // The game null-checks the map address itself after offsetting the project data pointer.
     const BSTHashMap<BSFixedString, int>* pEventMap = pProjectDBData ? &pProjectDBData->eventNameToID : 0;
-    if (pEventMap && pTextKeys) {
-        unsigned int uiNumKeys = pTextKeys->m_uiNumKeys;
-        const NiTextKey* pKeys = pTextKeys->m_pKeys;
-        if (pKeys) {
-            for (unsigned int i = 0; i < uiNumKeys; ++i) {
-                BSFixedString textToCompare(pKeys[i].m_kText);
+    if (pEventMap && ptextKeys) {
+        unsigned int uinumKeys = ptextKeys->m_uiNumKeys;
+        const NiTextKey* pkeys = ptextKeys->m_pKeys;
+        if (pkeys) {
+            for (unsigned int i = 0; i < uinumKeys; ++i) {
+                BSFixedString textToCompare(pkeys[i].m_kText);
                 int iEventID;
                 if (pEventMap->GetAt(textToCompare, iEventID)) {
-                    arEventA.pushBack(BGSGamebryoSequenceTrigger(pKeys[i].m_fTime, iEventID));
+                    arEventA.pushBack(BGSGamebryoSequenceTrigger(pkeys[i].m_fTime, iEventID));
                 } else {
-                    const char* pSplit = strchr(pKeys[i].m_kText.QString(), '.');
+                    const char* pSplit = strchr(pkeys[i].m_kText.QString(), '.');
                     if (pSplit) {
                         char eventName[260];  // MAX_PATH: the game's frame reserves 0x110 bytes for it
-                        size_t uiLength = pSplit - pKeys[i].m_kText.QString();
-                        strncpy_s(eventName, uiLength + 1, pKeys[i].m_kText.QString(), uiLength);
-                        eventName[pSplit - pKeys[i].m_kText.QString()] = '\0';
+                        size_t uiLength = pSplit - pkeys[i].m_kText.QString();
+                        strncpy_s(eventName, uiLength + 1, pkeys[i].m_kText.QString(), uiLength);
+                        eventName[pSplit - pkeys[i].m_kText.QString()] = '\0';
                         BSFixedString splitToCompare(eventName);
                         if (pEventMap->GetAt(splitToCompare, iEventID)) {
-                            arEventA.pushBack(BGSGamebryoSequenceTrigger(pKeys[i].m_fTime, iEventID, pSplit + 1));
+                            arEventA.pushBack(BGSGamebryoSequenceTrigger(pkeys[i].m_fTime, iEventID, pSplit + 1));
                         }
                     }
                 }

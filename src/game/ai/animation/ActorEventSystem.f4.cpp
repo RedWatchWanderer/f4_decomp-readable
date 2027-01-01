@@ -472,7 +472,7 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
             ResponsePointer spbackupResponse;
             char* pcontext = 0;
             unsigned __int64 uiPosition;
-            unsigned int uiFileSize = responseDataFile.GetSize();
+            unsigned int size = responseDataFile.GetSize();
             int iLen;
 
             do
@@ -537,7 +537,7 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
                         }
                     }
                 }
-            } while (static_cast<unsigned int>(uiPosition) + static_cast<unsigned int>(iLen) < uiFileSize);
+            } while (static_cast<unsigned int>(uiPosition) + static_cast<unsigned int>(iLen) < size);
 
             ResponseObject* pNewResponse = new ResponseObject(mtempMap);
             if (pNewResponse != 0)
@@ -1085,7 +1085,7 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
             ResponsePointer spbackupResponse;
             char* pcontext = 0;
             unsigned int uiPosition;
-            unsigned int uiFileSize = responseDataFile.GetSize();
+            unsigned int size = responseDataFile.GetSize();
             int iLen;
 
             do
@@ -1098,9 +1098,9 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
                     char* pKeyToken = strtok_s(cmyBufferA, " : ", &pcontext);
                     if (pKeyToken != 0)
                     {
-                        char* pValueToken = strtok_s(0, "\n", &pcontext);
+                        char* pmyValue = strtok_s(0, "\n", &pcontext);
                         BSFixedString skey(pKeyToken);
-                        BSFixedString svalue(BSStringUtilities::Rstrip(pValueToken + 2));
+                        BSFixedString svalue(BSStringUtilities::Rstrip(pmyValue + 2));
                         if (skey == "BackupResponse")
                         {
                             arFunctor(svalue, spbackupResponse);
@@ -1150,7 +1150,7 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
                         }
                     }
                 }
-            } while (uiPosition + iLen < uiFileSize);
+            } while (uiPosition + iLen < size);
 
             ResponseObject* pNewResponse = new ResponseObject(mtempMap.QCount(), mtempMap);
             if (pNewResponse != 0)

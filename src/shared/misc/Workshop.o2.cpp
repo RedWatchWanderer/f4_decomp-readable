@@ -2329,10 +2329,10 @@ hknpWorkshopIntersectCollector::hknpWorkshopIntersectCollector(const hknpBSWorld
     : hknpAnyHitCollector(&Workshop_hknpWorkshopIntersectCollector_vftable), pPhysicsWorld(&arWorld), bSinkable(aSinkable), IgnoreSplineIntersections(false) {
     for (ReferenceArena::Iterator it = arSkipRefsA.begin(), last = arSkipRefsA.end();
          it.value != last.value; it.advance()) {
-        TESObjectREFR *ref = *it.value;
-        if (ref) {
-            if (ref->IsSpline()) IgnoreSplineIntersections = true;
-            if (ref->Get3D()) BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(ref->Get3D(), this);
+        TESObjectREFR *pitem = *it.value;
+        if (pitem) {
+            if (pitem->IsSpline()) IgnoreSplineIntersections = true;
+            if (pitem->Get3D()) BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(pitem->Get3D(), this);
         }
     }
     if (apIgnoreBodiesA) {
@@ -6207,16 +6207,16 @@ struct BSTSmartPointer_BSConnectPoint_Parent
 BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_BSConnectPoint_Parent::BSTSmartPointer_operator_assign_Workshop(NamedData** aRhs)
 {
     NamedData* newObj = *aRhs;
-    NamedData* old = pPtr;
-    if (newObj != old)
+    NamedData* ptmp = pPtr;
+    if (newObj != ptmp)
     {
         if (newObj)
             _InterlockedIncrement(&newObj->uiRefCount);
         pPtr = newObj;
-        if (old)
+        if (ptmp)
         {
-            if (_InterlockedDecrement(&old->uiRefCount) == 0)
-                delete old;
+            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+                delete ptmp;
         }
     }
     return this;
@@ -6241,17 +6241,17 @@ static inline void HeapFree(void* ptr) {
 }
 
 void** BSTSmartPointer_operator_assign_Workshop_2(layout::BSTSmartPointer_Parent* self, long* apRhs) {
-    layout::BSConnectPoint_Parent* old = self->pPtr;
-    if (apRhs != reinterpret_cast<long*>(old)) {
+    layout::BSConnectPoint_Parent* ptmp = self->pPtr;
+    if (apRhs != reinterpret_cast<long*>(ptmp)) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(apRhs);
         }
         self->pPtr = reinterpret_cast<layout::BSConnectPoint_Parent*>(apRhs);
-        if (old != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(old)) == 0) {
-            layout::BSConnectPoint_Parent* p = old;
+        if (ptmp != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(ptmp)) == 0) {
+            layout::BSConnectPoint_Parent* p = ptmp;
             BSFixedString_dtor(&p->Name);
             BSFixedString_dtor(&p->ParentName);
-            HeapFree(reinterpret_cast<long*>(old));
+            HeapFree(reinterpret_cast<long*>(ptmp));
         }
     }
     return reinterpret_cast<void**>(self);
@@ -9071,12 +9071,12 @@ struct SmallArray {
 uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add
 
@@ -9097,9 +9097,9 @@ uint32_t BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_Add(KeywordPoin
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(amValue);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_Add
 
@@ -9116,11 +9116,11 @@ struct Workshop_MatchingConnectPointPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t Workshop_MatchingConnectPointPtrArray::BSTArray_Workshop_MatchingConnectPoint_BSTArrayHeapAllocator_Add(Workshop_MatchingConnectPoint* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(Workshop_MatchingConnectPoint*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<Workshop_MatchingConnectPoint**>(data)[index]) Workshop_MatchingConnectPoint*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(Workshop_MatchingConnectPoint*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<Workshop_MatchingConnectPoint**>(data)[iindex]) Workshop_MatchingConnectPoint*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Workshop_MatchingConnectPoint_BSTArrayHeapAllocator_Add
 
@@ -9137,11 +9137,11 @@ struct BSTEventSinkWorkshop_BuildableAreaEventPtrArray : BSTArrayHeapAllocator, 
 uint32_t BSTEventSinkWorkshop_BuildableAreaEventPtrArray::BSTArray_Add_BuildableAreaEvent(BSTEventSinkWorkshop_BuildableAreaEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_BuildableAreaEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(data)[index]) BSTEventSinkWorkshop_BuildableAreaEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_BuildableAreaEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_BuildableAreaEvent**>(data)[iindex]) BSTEventSinkWorkshop_BuildableAreaEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BuildableAreaEvent
 
@@ -9158,11 +9158,11 @@ struct BSTEventSinkWorkshop_ItemDestroyedEventPtrArray : BSTArrayHeapAllocator, 
 uint32_t BSTEventSinkWorkshop_ItemDestroyedEventPtrArray::BSTArray_Add_ItemDestroyedEvent(BSTEventSinkWorkshop_ItemDestroyedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemDestroyedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(data)[index]) BSTEventSinkWorkshop_ItemDestroyedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemDestroyedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_ItemDestroyedEvent**>(data)[iindex]) BSTEventSinkWorkshop_ItemDestroyedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ItemDestroyedEvent
 
@@ -9179,11 +9179,11 @@ struct BSTEventSinkWorkshop_ItemGrabbedEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkWorkshop_ItemGrabbedEventPtrArray::BSTArray_Add_ItemGrabbedEvent(BSTEventSinkWorkshop_ItemGrabbedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemGrabbedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(data)[index]) BSTEventSinkWorkshop_ItemGrabbedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemGrabbedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_ItemGrabbedEvent**>(data)[iindex]) BSTEventSinkWorkshop_ItemGrabbedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ItemGrabbedEvent
 
@@ -9200,11 +9200,11 @@ struct BSTEventSinkWorkshop_ItemMovedEventPtrArray : BSTArrayHeapAllocator, BSTA
 uint32_t BSTEventSinkWorkshop_ItemMovedEventPtrArray::BSTArray_BSTEventSink_Workshop_ItemMovedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkWorkshop_ItemMovedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemMovedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(data)[index]) BSTEventSinkWorkshop_ItemMovedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemMovedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_ItemMovedEvent**>(data)[iindex]) BSTEventSinkWorkshop_ItemMovedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_Workshop_ItemMovedEvent_BSTArrayHeapAllocator_Add
 
@@ -9221,11 +9221,11 @@ struct BSTEventSinkWorkshop_ItemPlacedEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkWorkshop_ItemPlacedEventPtrArray::BSTArray_BSTEventSink_Workshop_ItemPlacedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkWorkshop_ItemPlacedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemPlacedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(data)[index]) BSTEventSinkWorkshop_ItemPlacedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemPlacedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_ItemPlacedEvent**>(data)[iindex]) BSTEventSinkWorkshop_ItemPlacedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_Workshop_ItemPlacedEvent_BSTArrayHeapAllocator_Add
 
@@ -9242,11 +9242,11 @@ struct BSTEventSinkWorkshop_ItemRepairedEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkWorkshop_ItemRepairedEventPtrArray::BSTArray_Add_ItemRepairedEvent(BSTEventSinkWorkshop_ItemRepairedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemRepairedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(data)[index]) BSTEventSinkWorkshop_ItemRepairedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemRepairedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_ItemRepairedEvent**>(data)[iindex]) BSTEventSinkWorkshop_ItemRepairedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ItemRepairedEvent
 
@@ -9263,11 +9263,11 @@ struct BSTEventSinkWorkshop_ItemScrappedEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkWorkshop_ItemScrappedEventPtrArray::BSTArray_Add_ItemScrappedEvent(BSTEventSinkWorkshop_ItemScrappedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemScrappedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(data)[index]) BSTEventSinkWorkshop_ItemScrappedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_ItemScrappedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_ItemScrappedEvent**>(data)[iindex]) BSTEventSinkWorkshop_ItemScrappedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ItemScrappedEvent
 
@@ -9284,11 +9284,11 @@ struct BSTEventSinkPickRefUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 uint32_t BSTEventSinkPickRefUpdateEventPtrArray::BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_Add(BSTEventSinkPickRefUpdateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPickRefUpdateEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPickRefUpdateEvent**>(data)[index]) BSTEventSinkPickRefUpdateEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPickRefUpdateEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkPickRefUpdateEvent**>(data)[iindex]) BSTEventSinkPickRefUpdateEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_Add
 
@@ -9305,11 +9305,11 @@ struct BSTEventSinkWorkshop_PlacementStatusEventPtrArray : BSTArrayHeapAllocator
 uint32_t BSTEventSinkWorkshop_PlacementStatusEventPtrArray::BSTArray_Add_PlacementStatusEvent(BSTEventSinkWorkshop_PlacementStatusEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_PlacementStatusEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(data)[index]) BSTEventSinkWorkshop_PlacementStatusEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_PlacementStatusEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_PlacementStatusEvent**>(data)[iindex]) BSTEventSinkWorkshop_PlacementStatusEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_PlacementStatusEvent
 
@@ -9326,11 +9326,11 @@ struct BSTEventSinkWorkshop_PowerOffEventPtrArray : BSTArrayHeapAllocator, BSTAr
 uint32_t BSTEventSinkWorkshop_PowerOffEventPtrArray::BSTArray_BSTEventSink_Workshop_PowerOffEvent_BSTArrayHeapAllocator_Add(BSTEventSinkWorkshop_PowerOffEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_PowerOffEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(data)[index]) BSTEventSinkWorkshop_PowerOffEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_PowerOffEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_PowerOffEvent**>(data)[iindex]) BSTEventSinkWorkshop_PowerOffEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_Workshop_PowerOffEvent_BSTArrayHeapAllocator_Add
 
@@ -9347,11 +9347,11 @@ struct BSTEventSinkWorkshop_PowerOnEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkWorkshop_PowerOnEventPtrArray::BSTArray_BSTEventSink_Workshop_PowerOnEvent_BSTArrayHeapAllocator_Add(BSTEventSinkWorkshop_PowerOnEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_PowerOnEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(data)[index]) BSTEventSinkWorkshop_PowerOnEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_PowerOnEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_PowerOnEvent**>(data)[iindex]) BSTEventSinkWorkshop_PowerOnEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_Workshop_PowerOnEvent_BSTArrayHeapAllocator_Add
 
@@ -9368,11 +9368,11 @@ struct BSTEventSinkWorkshop_WorkshopModeEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkWorkshop_WorkshopModeEventPtrArray::BSTArray_Add_WorkshopModeEvent(BSTEventSinkWorkshop_WorkshopModeEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_WorkshopModeEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(data)[index]) BSTEventSinkWorkshop_WorkshopModeEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshop_WorkshopModeEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshop_WorkshopModeEvent**>(data)[iindex]) BSTEventSinkWorkshop_WorkshopModeEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_WorkshopModeEvent
 
@@ -9389,11 +9389,11 @@ struct PowerUtils_PowerGridPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t PowerUtils_PowerGridPtrArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Add(PowerUtils_PowerGrid* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(PowerUtils_PowerGrid*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<PowerUtils_PowerGrid**>(data)[index]) PowerUtils_PowerGrid*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(PowerUtils_PowerGrid*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<PowerUtils_PowerGrid**>(data)[iindex]) PowerUtils_PowerGrid*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_Add
 
@@ -9420,12 +9420,12 @@ uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(ScrapPointerArray* arr
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add
 
@@ -9439,15 +9439,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x14023ecf0  bscore/BSTArray.inl:584
@@ -9463,11 +9463,11 @@ struct BhkNPCollisionObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BhkNPCollisionObjectPtrArray::BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_Add_Workshop(BhkNPCollisionObject* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BhkNPCollisionObject*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BhkNPCollisionObject**>(data)[index]) BhkNPCollisionObject*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BhkNPCollisionObject*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BhkNPCollisionObject**>(data)[iindex]) BhkNPCollisionObject*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_Add_Workshop
 
@@ -9514,14 +9514,14 @@ struct ScrapArray {
 uint32_t BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_Add
 
@@ -9602,11 +9602,11 @@ uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::Add(co
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandle_TESObjectREFR));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSPointerHandle_TESObjectREFR*>(data)[index]) BSPointerHandle_TESObjectREFR(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandle_TESObjectREFR));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSPointerHandle_TESObjectREFR*>(data)[iindex]) BSPointerHandle_TESObjectREFR(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_Workshop
 
@@ -10637,7 +10637,7 @@ extern "C" {
 // src: PC_PDB_2019 0x1402401c0
 bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot, const GridConnection& arConnection) const
 {
-    bool bResult = false;
+    bool result = false;
 
     if (this->InputsOnly && arConnection.uiConnector != 0)
     {
@@ -10675,30 +10675,30 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
                     refObject->DeleteThis();
             }
 
-            bResult = (linkTypeA == 1);
+            result = (linkTypeA == 1);
         }
         goto done;
     }
 
     if (this->WiredOnly)
     {
-        bResult = (arConnection.uiConnector != 0);
-        if (!bResult)
+        result = (arConnection.uiConnector != 0);
+        if (!result)
         {
             const TESObjectREFR* proot = TESForm_GetFormByNumericID(aRoot);
             if (proot != nullptr && PowerUtils_TransmitsPowerWhenSnapped(proot))
             {
                 const TESObjectREFR* pconnection = TESForm_GetFormByNumericID(arConnection.uiConnection);
-                bResult = (pconnection != nullptr && PowerUtils_TransmitsPowerWhenSnapped(pconnection));
+                result = (pconnection != nullptr && PowerUtils_TransmitsPowerWhenSnapped(pconnection));
             }
         }
         goto done;
     }
 
-    bResult = true;
+    result = true;
 
 done:
-    return bResult;
+    return result;
 }
 }   // namespace ns_PowerUtils_TraverseConnectionsOptions_CheckConnection
 
@@ -11520,9 +11520,9 @@ void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear_Workshop(BST
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -11590,9 +11590,9 @@ void BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Clear(BSTOb
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -11677,9 +11677,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
     if (abFreeMemory) {
         while (pAvail != nullptr) {
-            Page* nextFree = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = nextFree;
+            pAvail = pnext;
         }
     }
 }
@@ -11751,9 +11751,9 @@ void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -12840,21 +12840,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSet_PowerUtils_Workshop_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSet_PowerUtils_Workshop_2
 
@@ -12870,21 +12870,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2
 
@@ -13652,9 +13652,9 @@ float* HK2NI_NiTransform(float* arNiTran, const __m128* arhkTran)
     _mm_store_ps(arNiTran + 4, _mm_and_ps(arhkTran[1], _mm_castsi128_ps(DirectX_g_XMMask3)));
     _mm_store_ps(arNiTran + 8, _mm_and_ps(arhkTran[2], _mm_castsi128_ps(DirectX_g_XMMask3)));
 
-    __m128 keepW = _mm_and_ps(_mm_load_ps(arNiTran + 12), _mm_castsi128_ps(DirectX_g_XMMaskW));
-    __m128 scaled = _mm_mul_ps(arhkTran[3], vHk2BSScaleSC_Workshop);
-    _mm_store_ps(arNiTran + 12, _mm_castsi128_ps(_mm_or_si128(_mm_castps_si128(keepW), _mm_castps_si128(scaled))));
+    __m128 v0 = _mm_and_ps(_mm_load_ps(arNiTran + 12), _mm_castsi128_ps(DirectX_g_XMMaskW));
+    __m128 v1 = _mm_mul_ps(arhkTran[3], vHk2BSScaleSC_Workshop);
+    _mm_store_ps(arNiTran + 12, _mm_castsi128_ps(_mm_or_si128(_mm_castps_si128(v0), _mm_castps_si128(v1))));
     return arNiTran;
 }
 }   // namespace ns_HK2NI_NiTransform
@@ -13714,28 +13714,28 @@ void BSTBTreePolicy::BSTBTreePolicy_HandleUnderflow_TESObjectREFR(BSTBTreePolicy
                                   unsigned &aruiHeightModified, unsigned auiIndex) {
     if (auiIndex < apParent->uiUsedEntries) {
         BSTBTreePolicy_Node *right = apParent->pNodes[auiIndex + 1];
-        unsigned transfer = (right->uiUsedEntries - 2) / 2;
+        unsigned uiavail = (right->uiUsedEntries - 2) / 2;
         apUnderflow->copy(2, apParent, auiIndex, 1);
         apUnderflow->pNodes[3] = right->pNodes[0];
-        if (transfer) {
-            unsigned remain = right->uiUsedEntries - transfer;
-            if (transfer - 1) {
-                memcpy_s(apUnderflow->Entries + 3, (transfer - 1) * sizeof(TreeKey),
-                         right->Entries, (transfer - 1) * sizeof(TreeKey));
-                memcpy_s(apUnderflow->pNodes + 4, (transfer - 1) * sizeof(BSTBTreePolicy_Node *),
-                         right->pNodes + 1, (transfer - 1) * sizeof(BSTBTreePolicy_Node *));
+        if (uiavail) {
+            unsigned uiremain = right->uiUsedEntries - uiavail;
+            if (uiavail - 1) {
+                memcpy_s(apUnderflow->Entries + 3, (uiavail - 1) * sizeof(TreeKey),
+                         right->Entries, (uiavail - 1) * sizeof(TreeKey));
+                memcpy_s(apUnderflow->pNodes + 4, (uiavail - 1) * sizeof(BSTBTreePolicy_Node *),
+                         right->pNodes + 1, (uiavail - 1) * sizeof(BSTBTreePolicy_Node *));
             }
-            apParent->copy(auiIndex, right, transfer - 1, 1);
+            apParent->copy(auiIndex, right, uiavail - 1, 1);
             right->pNodes[0] = apParent->pNodes[auiIndex + 1];
             apParent->pNodes[auiIndex + 1] = right;
-            if (remain) {
-                memmove_s(right->Entries, remain * sizeof(TreeKey),
-                         right->Entries + transfer, remain * sizeof(TreeKey));
-                memmove_s(right->pNodes + 1, remain * sizeof(BSTBTreePolicy_Node *),
-                         right->pNodes + 1 + transfer, remain * sizeof(BSTBTreePolicy_Node *));
+            if (uiremain) {
+                memmove_s(right->Entries, uiremain * sizeof(TreeKey),
+                         right->Entries + uiavail, uiremain * sizeof(TreeKey));
+                memmove_s(right->pNodes + 1, uiremain * sizeof(BSTBTreePolicy_Node *),
+                         right->pNodes + 1 + uiavail, uiremain * sizeof(BSTBTreePolicy_Node *));
             }
-            right->uiUsedEntries = remain;
-            apUnderflow->uiUsedEntries = transfer + 2;
+            right->uiUsedEntries = uiremain;
+            apUnderflow->uiUsedEntries = uiavail + 2;
             aruiHeightModified = 0;
         } else {
             unsigned count = apParent->uiUsedEntries - 1;
@@ -13759,22 +13759,22 @@ void BSTBTreePolicy::BSTBTreePolicy_HandleUnderflow_TESObjectREFR(BSTBTreePolicy
         unsigned count = left->uiUsedEntries;
         unsigned transfer = (count - 2) / 2;
         if (transfer) {
-            unsigned remain = count - transfer;
+            unsigned uiremain = count - transfer;
             apUnderflow->move(transfer, 0, 2);
             apUnderflow->copy(transfer - 1, apParent, auiIndex, 1);
             apUnderflow->pNodes[transfer] = apUnderflow->pNodes[0];
-            unsigned firstMoved = remain + 1;
+            unsigned firstMoved = uiremain + 1;
             if (transfer - 1) {
                 memcpy_s(apUnderflow->Entries, (transfer - 1) * sizeof(TreeKey),
                          left->Entries + firstMoved, (transfer - 1) * sizeof(TreeKey));
                 memcpy_s(apUnderflow->pNodes + 1, (transfer - 1) * sizeof(BSTBTreePolicy_Node *),
                          left->pNodes + 1 + firstMoved, (transfer - 1) * sizeof(BSTBTreePolicy_Node *));
             }
-            apParent->copy(auiIndex, left, remain, 1);
+            apParent->copy(auiIndex, left, uiremain, 1);
             apUnderflow->pNodes[0] = apParent->pNodes[auiIndex + 1];
             apParent->pNodes[auiIndex + 1] = apUnderflow;
             apUnderflow->uiUsedEntries = transfer + 2;
-            left->uiUsedEntries = remain;
+            left->uiUsedEntries = uiremain;
             aruiHeightModified = 0;
         } else {
             apParent->pNodes[auiIndex + 1] = apUnderflow->pNodes[0];
@@ -13885,14 +13885,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (grown) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
+    if (bres) {
         void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
             *element = *aValue;
         }
     }
-    return grown;
+    return bres;
 }
 }   // namespace ns_BSTArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator_Insert
 
@@ -13915,11 +13915,11 @@ struct BSTArrayInt {
 bool BSTArray_Insert_Workshop(BSTArrayInt* array, uint32_t aiIndex, const int* amValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->heap);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
-    if (inserted) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
+    if (bres) {
         new (&array->Items()[aiIndex]) int(*amValue);
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_Workshop
 
@@ -14406,9 +14406,9 @@ namespace PowerUtils
         apLoadGameBuffer->LoadDataEndian(&fCapacity, 4, 4);
         apLoadGameBuffer->LoadDataEndian(&fLoad, 4, 4);
         if (apLoadGameBuffer->GetVersion() >= 0x37) {
-            uint32_t formIDCount = apLoadGameBuffer->LoadVariableSizedValue();
-            CurrentlyPoweredA.SetSize(formIDCount);
-            for (uint32_t i = 0; i < formIDCount; ++i) {
+            uint32_t saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+            CurrentlyPoweredA.SetSize(saveGameArrayCount);
+            for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
                 apLoadGameBuffer->LoadFormID(static_cast<uint32_t*>(CurrentlyPoweredA.data)[i]);
             }
         }

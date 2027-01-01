@@ -138,16 +138,16 @@ static const uint32_t kUnknown_StatContext = 0x57;
 // src: PC_PDB_2019 0x1401e1660
 bool AddStatPriv(uint32_t aeType, const BSFixedString& astrID, const char* apDisplayName, int aiValue, bool abShowIfZero, bool abSetIfPresent)
 {
-    bool notFound = true;
-    for (uint32_t i = 0; i < MiscStatsA.size && notFound; ++i) {
+    bool bcreateNew = true;
+    for (uint32_t i = 0; i < MiscStatsA.size && bcreateNew; ++i) {
         if (MiscStatsA[i].strID == astrID) {
-            notFound = false;
+            bcreateNew = false;
             if (abSetIfPresent) {
                 MiscStatsA[i].iValue = aiValue;
             }
         }
     }
-    if (notFound) {
+    if (bcreateNew) {
         Unknown_ContextScope scope(kUnknown_StatContext);
         MiscStat tobeAdded;
         tobeAdded.eType = aeType;
@@ -157,6 +157,6 @@ bool AddStatPriv(uint32_t aeType, const BSFixedString& astrID, const char* apDis
         tobeAdded.bShowIfZero = abShowIfZero;
         MiscStatsA.Add(tobeAdded);
     }
-    return !notFound;
+    return !bcreateNew;
 }
 }   // namespace ns_AddStatPriv

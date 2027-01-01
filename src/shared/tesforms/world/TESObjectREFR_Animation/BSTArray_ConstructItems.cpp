@@ -35,7 +35,7 @@ template<> template<>
 void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<const BSStaticStringT<260>&>(
     unsigned aiStartIndex, unsigned aiCount, const BSStaticStringT<260>& aP0)
 {
-    BSStaticStringT<260>* next = static_cast<BSStaticStringT<260>*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSStaticStringT<260>(aP0);
+    BSStaticStringT<260>* ploc = static_cast<BSStaticStringT<260>*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSStaticStringT<260>(aP0);
 }

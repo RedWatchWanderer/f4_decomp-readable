@@ -739,33 +739,33 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
         arCell.GetDataXandY(icellx, icelly);
         const int igrassx = icellx / 12;
         const int igrassy = icelly / 12;
-        const int istep = iGrassEvalRadius * 2;
+        const int uistride = iGrassEvalRadius * 2;
         TESObjectLAND *pland = arCell.GetLand();
         BSTArray<CellGrassData *, BSTArrayHeapAllocator> *pgrassdata = arCell.spExtraList->GetGrassHandleArray(true);
         TESGrassAreaParam pparam[16];
-        const int iseed = icellx * icelly;
+        const int seed = icellx * icelly;
         for (unsigned uiquad = 0; uiquad < 4; ++uiquad) {
           if (*abCancel)
             break;
           if (arCell.GetLand() && !arCell.GetLand()->ShouldQuadBeCulled(uiquad, true) &&
               arCell.GetLand()->GetGeometry(uiquad)) {
-            for (int ix = iGrassEvalRadius; ix < 16; ix += istep) {
+            for (int ixvert = iGrassEvalRadius; ixvert < 16; ixvert += uistride) {
               if (*abCancel)
                 break;
-              for (int iy = iGrassEvalRadius; iy < 16; iy += istep) {
+              for (int iyvert = iGrassEvalRadius; iyvert < 16; iyvert += uistride) {
                 if (*abCancel)
                   break;
-                const int ivert = iy * 17 + ix;
+                const int ivert = iyvert * 17 + ixvert;
                 NiPoint3 centcoord;
                 pland->GetVertexLocation(uiquad, ivert, 0, 0, centcoord);
                 centcoord.x -= static_cast<float>(uiEvalChunkRadius);
                 centcoord.y -= static_cast<float>(uiEvalChunkRadius);
                 centcoord.z = 0.0f;
-                const int icount = pland->GetGrassParameters(uiquad, ivert, pparam, 16);
-                for (int i = 0; i < icount; ++i) {
+                const int uiparamcount = pland->GetGrassParameters(uiquad, ivert, pparam, 16);
+                for (int j = 0; j < uiparamcount; ++j) {
                   BSFixedString grassName;
                   unsigned __int64 uitypekey;
-                  BSInstanceTriShape *pshape = LoadGrassType(&pparam[i], igrassx, igrassy, uitypekey, grassName);
+                  BSInstanceTriShape *pshape = LoadGrassType(&pparam[j], igrassx, igrassy, uitypekey, grassName);
                   if (pshape) {
                     if (!pshape->IsQueued())
                       pshape->BeginQueue(NUM_FLOATS_PER_INSTANCE);
@@ -783,15 +783,15 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                     params.iBlock = uiquad;
                     params.pLand = pland;
                     params.pCoord = &centcoord;
-                    params.pGrassParam = &pparam[i];
-                    params.pfDensityA = &pparam[i].Area;
+                    params.pGrassParam = &pparam[j];
+                    params.pfDensityA = &pparam[j].Area;
                     params.fHeightLimit = 0.0f;
                     params.eWaterState = 8;
                     params.fCellWaterHeight = arCell.GetExteriorWaterHeight();
                     params.uiMinSlope = 0;
                     params.uiMaxSlope = 0;
-                    params.RandomSeed = iseed;
-                    TESGrass *pgrass = TESForm_GetFormByNumericID(pparam[i].iGrassID);
+                    params.RandomSeed = seed;
+                    TESGrass *pgrass = TESForm_GetFormByNumericID(pparam[j].iGrassID);
                     if (pgrass) {
                       unsigned short distance = pgrass->vtable->GetDistanceFromWaterLevel(pgrass);
                       const TESGrass::Virtuals *water = pgrass->vtable;
@@ -802,9 +802,9 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                       params.uiMinSlope = slope->GetMinSlope(pgrass);
                       params.uiMaxSlope = pgrass->vtable->GetMaxSlope(pgrass);
                     }
-                    unsigned uihandle = CreateGrass(params);
-                    if (uihandle)
-                      pshape->UpdateInstance(uihandle, pInstanceData);
+                    unsigned uicount = CreateGrass(params);
+                    if (uicount)
+                      pshape->UpdateInstance(uicount, pInstanceData);
                   }
                 }
               }
@@ -830,9 +830,9 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
               for (unsigned i = 0; i < pgrassdata->size; ++i) {
                 const char *pname = At(*pgrassdata, i)->GrassModelKey.QString() + 7;
                 unsigned uimodelfilenamelen = static_cast<unsigned>(strlen(pname)) + 1;
-                BSMultiStreamInstanceTriShape *pshape =
+                BSMultiStreamInstanceTriShape *ptrishape =
                     static_cast<BSMultiStreamInstanceTriShape *>(At(*pgrassdata, i)->pTriShape.operator->());
-                BSShaderProperty *pproperty = pshape->spShaderProperty;
+                BSShaderProperty *pproperty = ptrishape->spShaderProperty;
                 os.traits.Write(&uimodelfilenamelen, 4);
                 os.traits.Write(pname, uimodelfilenamelen);
                 float fwaveperiod = pproperty->fWavePeriod;
@@ -843,7 +843,7 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                 os.Put<bool>((pproperty->ulFlags & 0x40000000000ui64) > 0);
                 os.Put<unsigned>(GetSize(At(*pgrassdata, i)->HandleA));
                 for (unsigned j = 0; j < At(*pgrassdata, i)->HandleA.size; ++j)
-                  pshape->SaveGroup(At(At(*pgrassdata, i)->HandleA, j), &os, NUM_FLOATS_PER_INSTANCE, false);
+                  ptrishape->SaveGroup(At(At(*pgrassdata, i)->HandleA, j), &os, NUM_FLOATS_PER_INSTANCE, false);
               }
             }
           }
@@ -1123,35 +1123,35 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL &arCell) {
         ExtraDataList_GetGrassHandleArray(arCell.spExtraList.pPtr, false);
     if (records) {
         for (unsigned i = 0; i < records->size; ++i) {
-            CellGrassData *record = static_cast<CellGrassData **>(records->data)[i];
+            CellGrassData *pcelldata = static_cast<CellGrassData **>(records->data)[i];
             GrassType *ptype = 0;
-            if (GrassTypeMap.get(record->uiGrassTypeKey, &ptype)) {
-                BSMultiStreamInstanceTriShape *shape = ptype->pTriShape;
-                if (shape) {
-                    for (unsigned j = 0; j < record->HandleA.size; ++j)
-                        shape->removeHandle(static_cast<unsigned *>(record->HandleA.data)[j]);
-                    if (!shape->instanceCount) {
+            if (GrassTypeMap.get(pcelldata->uiGrassTypeKey, &ptype)) {
+                BSMultiStreamInstanceTriShape *ptrishape = ptype->pTriShape;
+                if (ptrishape) {
+                    for (unsigned j = 0; j < pcelldata->HandleA.size; ++j)
+                        ptrishape->removeHandle(static_cast<unsigned *>(pcelldata->HandleA.data)[j]);
+                    if (!ptrishape->instanceCount) {
                         {
                             BSAutoLock<BSNonReentrantSpinLock, QueueLockPolicy> guard(
                                 AttachQueueLock);
-                            spGrassNode->DetachChild(shape);
-                            for (unsigned j = 0; j < AttachQueue.size; ++j) {
+                            spGrassNode->DetachChild(ptrishape);
+                            for (unsigned k = 0; k < AttachQueue.size; ++k) {
                                 if (static_cast<NiPointer<BSInstanceTriShape> *>(
-                                        AttachQueue.data)[j] == shape) {
-                                    eraseSwap(AttachQueue, j);
-                                    --j; // Recheck the element moved in from the end.
+                                        AttachQueue.data)[k] == ptrishape) {
+                                    eraseSwap(AttachQueue, k);
+                                    --k; // Recheck the element moved in from the end.
                                 }
                             }
                         }
-                        BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue(shape);
-                        GrassTypeMap.remove(record->uiGrassTypeKey, &ptype);
+                        BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue(ptrishape);
+                        GrassTypeMap.remove(pcelldata->uiGrassTypeKey, &ptype);
                         delete ptype;
                     }
                 }
             }
-            BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray(&record->HandleA);
-            CellGrassData_dtor(record);
-            freeGrassMemory(record);
+            BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray(&pcelldata->HandleA);
+            CellGrassData_dtor(pcelldata);
+            freeGrassMemory(pcelldata);
         }
         ExtraDataList_ClearGrassHandleArray(arCell.spExtraList.pPtr);
     }
@@ -2138,10 +2138,10 @@ int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(BSResource_EntryDBBase* own
     new (&search->NameText) BSFixedString(*interned);
     ((BSFixedString*)&nameStorage)->~BSFixedString();
 
-    uint32_t index = aPriority != 0 ? aPriority - 1 : 0;
-    int result = 6;
+    uint32_t popPriority = aPriority != 0 ? aPriority - 1 : 0;
+    int eresult = 6;
     if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, apEntry, aPriority, search)) {
-        while (BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(owner, index, true)) {
+        while (BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(owner, popPriority, true)) {
             if (!BSResource_Streamer_Request_NiNode(&owner->extraDataList, apEntry, aPriority, search)) {
                 continue;
             }
@@ -2149,12 +2149,12 @@ int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(BSResource_EntryDBBase* own
         }
 
         BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(owner, apEntry, search, false);
-        result = (apEntry->Ctrl & 0x70000000) != 0x30000000;
+        eresult = (apEntry->Ctrl & 0x70000000) != 0x30000000;
     }
 
 found:
     ((BSFixedString*)&search->NameText)->~BSFixedString();
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSModelDB
 

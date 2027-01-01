@@ -122,26 +122,26 @@ void Simulation::step(float dt, bool smoothReset) {
     float stepTime = simDt < minStep ? minStep : simDt;
     updateForceFields(stepTime);
     updateCollisionGeometryCache(stepTime);
-    unsigned count = rigidRotations.size;
-    if (bInterpolated && count) {
-      BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(&rigidRotationsPrev, count);
-      BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&rigidTranslationsPrev, count);
+    unsigned numRigidBodies = rigidRotations.size;
+    if (bInterpolated && numRigidBodies) {
+      BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(&rigidRotationsPrev, numRigidBodies);
+      BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&rigidTranslationsPrev, numRigidBodies);
       memcpy(rigidRotationsPrev.data, rigidRotations.data,
-             count * sizeof(Quaternion));
+             numRigidBodies * sizeof(Quaternion));
       memcpy(rigidTranslationsPrev.data, rigidTranslations.data,
-             count * sizeof(NiPoint3));
+             numRigidBodies * sizeof(NiPoint3));
     } else {
       rigidRotationsPrev.clear();
       rigidTranslationsPrev.clear();
     }
     tick(stepTime);
-    if (bInterpolated && count) {
-      BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(&rigidRotationsNext, count);
-      BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&rigidTranslationsNext, count);
+    if (bInterpolated && numRigidBodies) {
+      BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(&rigidRotationsNext, numRigidBodies);
+      BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&rigidTranslationsNext, numRigidBodies);
       memcpy(rigidRotationsNext.data, rigidRotations.data,
-             count * sizeof(Quaternion));
+             numRigidBodies * sizeof(Quaternion));
       memcpy(rigidTranslationsNext.data, rigidTranslations.data,
-             count * sizeof(NiPoint3));
+             numRigidBodies * sizeof(NiPoint3));
     } else {
       rigidRotationsNext.clear();
       rigidTranslationsNext.clear();
@@ -152,14 +152,14 @@ void Simulation::step(float dt, bool smoothReset) {
     tickCount += simDt;
     if (tickCount > interval)
       tickCount = tickCount - interval;
-    float alpha = tickCount * 100.0f;
+    float percent = tickCount * 100.0f;
     for (unsigned i = 0; i < rigidTranslationsPrev.size; ++i) {
       rigidTranslations[i] =
           rigidTranslationsPrev[i] +
-          (rigidTranslationsNext[i] - rigidTranslationsPrev[i]) * alpha;
+          (rigidTranslationsNext[i] - rigidTranslationsPrev[i]) * percent;
       rigidRotations[i] =
           rigidRotationsPrev[i] +
-          (rigidRotationsNext[i] - rigidRotationsPrev[i]) * alpha;
+          (rigidRotationsNext[i] - rigidRotationsPrev[i]) * percent;
     }
   }
 }
@@ -565,24 +565,24 @@ void Simulation::updateInstances(float dt)
 {
     renderer.m_pObject->BeginUpdateDebris(0);
 
-    float killRadiusSquared = killRadius * killRadius;   // Q14: the squared kill radius, kept for the bytes (the PDB lists no such local)
-    int threshold = static_cast<int>(static_cast<float>(maxParticles) * 0.9f);   // Q14: the active-particle ceiling for keeping instances, kept for the bytes (the PDB lists no such local)
-    NiPoint3 center = pPlayer_2->unknown700;   // Q14: the player position copied out before the loop, kept for the bytes (the PDB lists no such local)
-    unsigned int kept = 0;
+    float maxDistSq = killRadius * killRadius;   // Q14: the squared kill radius, kept for the bytes (the PDB lists no such local)
+    int maxActiveParticles = static_cast<int>(static_cast<float>(maxParticles) * 0.9f);   // Q14: the active-particle ceiling for keeping instances, kept for the bytes (the PDB lists no such local)
+    NiPoint3 playerPos = pPlayer_2->unknown700;   // Q14: the player position copied out before the loop, kept for the bytes (the PDB lists no such local)
+    unsigned int compactIdx = 0;
     unsigned int keptNext = 0;
 
     for (unsigned int i = 0; i < instances.size; ++i)
     {
-        if (numActive <= threshold)
+        if (numActive <= maxActiveParticles)
         {
             if ((instances[i].lifetime -= dt) > 0.0f)
             {
-                float dx = instances[i].translation.x - center.x;   // Q14: the offset components from the player, kept for the bytes (the PDB lists no such local)
-                float dy = instances[i].translation.y - center.y;
-                float dz = instances[i].translation.z - center.z;
-                if (dx * dx + dy * dy + dz * dz <= killRadiusSquared)
+                float dx = instances[i].translation.x - playerPos.x;   // Q14: the offset components from the player, kept for the bytes (the PDB lists no such local)
+                float dy = instances[i].translation.y - playerPos.y;
+                float dz = instances[i].translation.z - playerPos.z;
+                if (dx * dx + dy * dy + dz * dz <= maxDistSq)
                 {
-                    NiPoint3 translation = rigidTranslations[i];   // Q14: the rigid translation for this instance, kept for the bytes (the PDB lists no such local)
+                    NiPoint3 newTranslation = rigidTranslations[i];   // Q14: the rigid translation for this instance, kept for the bytes (the PDB lists no such local)
                     NiQuaternion newRotation(rigidRotations[i].w, rigidRotations[i].x, rigidRotations[i].y, rigidRotations[i].z);
                     NiAVObject* node = instances[i].node.m_pObject;   // Q14: the instance's render node, kept for the bytes (the PDB lists no such local)
                     NiPoint3 oldPos = node->m_kLocal.m_Translate;   // Q14: the node's previous position, kept for the bytes (the PDB lists no such local)
@@ -590,9 +590,9 @@ void Simulation::updateInstances(float dt)
                     newRotation.ToRotation(newRotationMat);
                     Instance& inst = instances[i];   // Q14: the current instance, kept for the bytes (the PDB lists no such local)
 
-                    float ox = oldPos.x - translation.x;   // Q14: the movement components from the previous position, kept for the bytes (the PDB lists no such local)
-                    float oy = oldPos.y - translation.y;
-                    float oz = oldPos.z - translation.z;
+                    float ox = oldPos.x - newTranslation.x;   // Q14: the movement components from the previous position, kept for the bytes (the PDB lists no such local)
+                    float oy = oldPos.y - newTranslation.y;
+                    float oz = oldPos.z - newTranslation.z;
                     // Q14: the movement tolerance 0.005 is written as a literal and the matrix test as WithinTolerance on the rows.
                     if (sqrtf(ox * ox + oy * oy + oz * oz) <= 0.005f && WithinTolerance(node->m_kLocal.m_Rotate.m_pEntry[0].m_pt, newRotationMat.m_pEntry[0].m_pt, 0.005f))
                         ++inst.sleepCounter;
@@ -601,19 +601,19 @@ void Simulation::updateInstances(float dt)
 
                     if (inst.sleepCounter < 5)
                     {
-                        inst.translation = translation;
+                        inst.translation = newTranslation;
                         // Q14: the rotation is stored through a temporary quaternion, so its four loads come first.
                         inst.rotation = Quaternion(newRotation.m_fX, newRotation.m_fY, newRotation.m_fZ, newRotation.m_fW);
-                        inst.node.m_pObject->SetLocalTranslate(translation);
+                        inst.node.m_pObject->SetLocalTranslate(newTranslation);
                         inst.node.m_pObject->SetLocalRotate(newRotationMat);
                         NiUpdateData updateData;
                         inst.node.m_pObject->UpdateTransformAndBounds(updateData);
                     }
 
                     // Q14: the history arrays are compacted only when the instance itself moved.
-                    if (i != kept)
+                    if (i != compactIdx)
                     {
-                        instances[kept] = instances[i];
+                        instances[compactIdx] = instances[i];
                         if (i < rigidRotationsPrev.size)
                         {
                             rigidRotationsPrev[keptNext] = rigidRotationsPrev[i];
@@ -624,7 +624,7 @@ void Simulation::updateInstances(float dt)
                     }
                     if (i < rigidRotationsPrev.size)
                         ++keptNext;
-                    ++kept;
+                    ++compactIdx;
                     continue;
                 }
             }
@@ -637,7 +637,7 @@ void Simulation::updateInstances(float dt)
     rigidTranslationsPrev.SetSize(keptNext);
     rigidRotationsNext.SetSize(keptNext);
     rigidTranslationsNext.SetSize(keptNext);
-    instances.SetSize(kept);
+    instances.SetSize(compactIdx);
     renderer.m_pObject->EndUpdateDebris(0);
 }
 

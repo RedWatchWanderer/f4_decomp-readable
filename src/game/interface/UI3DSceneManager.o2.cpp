@@ -102,11 +102,11 @@ uint32_t ImageSpaceModifierInstanceNiPtrArray::Add(const NiPointer<ImageSpaceMod
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<ImageSpaceModifierInstance>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<ImageSpaceModifierInstance>*>(data)[index]) NiPointer<ImageSpaceModifierInstance>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<ImageSpaceModifierInstance>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<ImageSpaceModifierInstance>*>(data)[iindex]) NiPointer<ImageSpaceModifierInstance>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add
 

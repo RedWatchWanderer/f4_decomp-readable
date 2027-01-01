@@ -677,11 +677,11 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
     }
 
     NiAVObject* actor3D = actor->TESObjectREFR::Get3D();
-    NiAVObject* dismemberObj = BSUtilities::GetObjectByName(actor3D, FixedStrings_strLimbNodeName, true, true);
-    NiNode* pseveredNode = dismemberObj ? dismemberObj->IsNode() : 0;
-    bhkWorld* world = actor->parentCell->GetHavokWorld();
+    NiAVObject* pseveredRoot = BSUtilities::GetObjectByName(actor3D, FixedStrings_strLimbNodeName, true, true);
+    NiNode* pseveredNode = pseveredRoot ? pseveredRoot->IsNode() : 0;
+    bhkWorld* phw = actor->parentCell->GetHavokWorld();
 
-    bool isHomerun = (arInput.eDismemberCause == 6);
+    bool bforceDecapitate = (arInput.eDismemberCause == 6);
 
     if (pseveredNode == 0) {
         pseveredNode = new NiNode(0);
@@ -702,7 +702,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
 
     if (!aspPrevLimb && arInput.spDismemberBone->childrenData && arInput.spDismemberBone->childrenSize &&
         actor->HasCollision()) {
-        RemoveCollisionFromChildren(world, *arInput.spDismemberBone, arInput.eLimb);
+        RemoveCollisionFromChildren(phw, *arInput.spDismemberBone, arInput.eLimb);
     }
 
     if (aspLimb != 0) {
@@ -737,9 +737,9 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         }
 
         if (!actor->HasAddon()) {
-            bool hasAddon = TESObjectREFR::HasAddonFlags(aspLimb->IsNode());
+            bool bhasAddonFlags = TESObjectREFR::HasAddonFlags(aspLimb->IsNode());
             if (actor->loadedData) {
-                if (hasAddon) {
+                if (bhasAddonFlags) {
                     actor->loadedData->iFlags |= 2;
                 } else {
                     actor->loadedData->iFlags &= ~2;
@@ -748,12 +748,12 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         }
 
         if (!aspPrevLimb) {
-            BSPhysicsWorldLock worldLock(world);
+            BSPhysicsWorldLock worldLock(phw);
 
             bhkUtilFunctions::SetLayerAndSync(aspLimb, kColLayer_Unidentified, true);
             bhkWorld::SetDismemberedLimb(aspLimb, true, true);
             actor->AddChange(4);
-            world->AddObjects(aspLimb, true, false, 0, true, 0);
+            phw->AddObjects(aspLimb, true, false, 0, true, 0);
             bhkWorld::SetMotion(aspLimb, hknpMotionPropertiesId::kPreset_Dynamic, true, true, true);
 
             if (!arInput.bAlreadyDismembered) {
@@ -761,7 +761,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
                 NiPoint3A direction(NiPoint3::ZERO);
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(actor->GetKillerHandle(), spkiller);
 
-                if (isHomerun && spkiller && spkiller->GetWeaponMovement(BGSEquipIndex_DEFAULT, direction)) {
+                if (bforceDecapitate && spkiller && spkiller->GetWeaponMovement(BGSEquipIndex_DEFAULT, direction)) {
                     direction.z += fCombatDismemberedHomeRunHeadLift_uValue_str;
                     NiPoint3 velocity;
                     velocity = direction * fCombatDismemberedHomeRunHeadVelocity_uValue_str;
@@ -772,14 +772,14 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
                 }
             }
 
-            bhkUtilFunctions::SyncInstanceTo3d(*aspLimb, world);
+            bhkUtilFunctions::SyncInstanceTo3d(*aspLimb, phw);
         }
     }
 
     arInput.spDismemberBone->SetAppCulled(true);
 
     if (actor->HasCollision() &&
-        RemoveCollisionFromChildren(world, *arInput.spDismemberBone, arInput.eLimb)) {
+        RemoveCollisionFromChildren(phw, *arInput.spDismemberBone, arInput.eLimb)) {
         IAnimationGraphManagerHolder_Retarget3D(&actor->animGraphHolder, false);
     }
 
@@ -820,9 +820,9 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         AVVisitor avVisitor = {};
         BSVisit_TraverseScenegraphAVObjects_lambda_ff083842(arInput.spModelRoot, &avVisitor);
 
-        BSPhysicsWorldLock worldLock(world);
+        BSPhysicsWorldLock worldLock(phw);
         unsigned int headGroup = 0;
         BSVisit_TraverseScenegraphNPCollision_lambda_39606f33(arInput.spModelRoot, HeadGroupFunctor(headGroup));
-        BSVisit_TraverseScenegraphNPCollision_lambda_8108fa60(dismemberObj, HeadGroupFunctor(headGroup));
+        BSVisit_TraverseScenegraphNPCollision_lambda_8108fa60(pseveredRoot, HeadGroupFunctor(headGroup));
     }
 }

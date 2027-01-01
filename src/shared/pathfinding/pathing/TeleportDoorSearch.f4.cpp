@@ -69,12 +69,12 @@ struct TeleportDoorSearchClosure
 
 bool TeleportDoorSearchClosure::TeleportDoorSearch_lambda_61c32295_operator_call(uint32_t aID) const
 {
-    bool bResult = false;
+    bool canOpen = false;
     if (__this->pLockData)
     {
         BSPathfindingTemporary<PathingDoor> pathingDoor(aID);
         BSTSmartPointer<PathingDoor> sppathingDoor(&pathingDoor);
-        bResult = __this->pLockData->CanTraverse(sppathingDoor);
+        canOpen = __this->pLockData->CanTraverse(sppathingDoor);
     }
-    return bResult;
+    return canOpen;
 }

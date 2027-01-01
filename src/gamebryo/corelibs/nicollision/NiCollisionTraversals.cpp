@@ -278,7 +278,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
 
     Node*  p = pkObj;
     void*  f = p->m_spCollisionObject;
-    unsigned int i = 0;
+    unsigned int uiI = 0;
 
     if (f) {
         NiCollisionData_CreateWorldVertices(f);
@@ -294,13 +294,13 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
 
     void* q = p->IsNode();
     if (q) {
-        if (i < p->count) {
+        if (uiI < p->count) {
             do {
-                Node* e = p->arr[i];
-                if (e)
-                    NiCollisionTraversals_CreateWorldVertices(e);
-                ++i;
-            } while (i < p->count);
+                Node* pkChild = p->arr[uiI];
+                if (pkChild)
+                    NiCollisionTraversals_CreateWorldVertices(pkChild);
+                ++uiI;
+            } while (uiI < p->count);
         }
     }
 }
@@ -391,23 +391,23 @@ void NiCollisionTraversals_UpdateWorldData(Target* pkRoot)
 {
     if (!pkRoot)
         return;
-    void* hp = pkRoot->m_spCollisionObject;
+    void* pkData = pkRoot->m_spCollisionObject;
     uint32_t i = 0;
-    if (hp) {
+    if (pkData) {
         NiUpdateData UpdateData;
         UpdateData.fTime = 0.0f;
         UpdateData.pCamera = 0;
         UpdateData.b = 0;
         UpdateData.FadeNodeDepth = 0;
         typedef void (*Fn)(void*, NiUpdateData*);
-        (*(Fn*)(*(uint8_t**)hp + 0x148))(hp, &UpdateData);
+        (*(Fn*)(*(uint8_t**)pkData + 0x148))(pkData, &UpdateData);
     }
     void* r = ((NiAVObject *)pkRoot)->IsNode();
     if (r) {
         for (; i < pkRoot->count; i++) {
-            Target* item = pkRoot->items[i];
-            if (item)
-                NiCollisionTraversals_UpdateWorldData(item);
+            Target* pkChild = pkRoot->items[i];
+            if (pkChild)
+                NiCollisionTraversals_UpdateWorldData(pkChild);
         }
     }
 }
@@ -3436,17 +3436,17 @@ struct BSTSmartPointer_NiCollisionTraversals_IFindIntersections {
 BSTSmartPointer_NiCollisionTraversals_IFindIntersections* BSTSmartPointer_NiCollisionTraversals_IFindIntersections::BSTSmartPointer_operator_assign_NiCollisionTraversals(const BSTSmartPointer_NiCollisionTraversals_IFindIntersections& aRhs)
 {
     IFindIntersections* newObject = aRhs.pPtr;
-    IFindIntersections* oldObject = pPtr;
-    if (newObject != oldObject)
+    IFindIntersections* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -3566,9 +3566,9 @@ struct CountedArray {
 
 uint32_t BSTArray_Add_NiCollisionTraversals(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        Counted** slot = &static_cast<Counted**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
             if (*aValue) {
@@ -3576,7 +3576,7 @@ uint32_t BSTArray_Add_NiCollisionTraversals(CountedArray* array, Counted** aValu
             }
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NiCollisionTraversals
 

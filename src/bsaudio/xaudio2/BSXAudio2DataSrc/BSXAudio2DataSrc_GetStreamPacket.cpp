@@ -101,17 +101,17 @@ BSXAudio2DataSrc::StreamPacket* BSXAudio2DataSrc::GetStreamPacket()
     MemoryContextScope kContext(0x31);
     BSAutoLock<BSSpinLock> kLock(PacketLock);
 
-    StreamPacket* pPacket;
+    StreamPacket* ppacket;
     if (PacketPool.size == 0)
     {
-        pPacket = new StreamPacket();
+        ppacket = new StreamPacket();
     }
     else
     {
-        pPacket = static_cast<StreamPacket**>(PacketPool.QBuffer())[PacketPool.size - 1];
+        ppacket = static_cast<StreamPacket**>(PacketPool.QBuffer())[PacketPool.size - 1];
         --PacketPool.size;
-        if (pPacket)
-            ::new (pPacket) StreamPacket();   // a reused packet is constructed afresh
+        if (ppacket)
+            ::new (ppacket) StreamPacket();   // a reused packet is constructed afresh
     }
-    return pPacket;
+    return ppacket;
 }

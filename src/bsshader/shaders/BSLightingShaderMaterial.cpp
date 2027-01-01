@@ -571,13 +571,13 @@ struct BSLightingShaderMaterial {
 
 uint32_t BSLightingShaderMaterial::BSLightingShaderMaterialBase_GetTextures(MaterialTexture** apTextures) const
 {
-    uint32_t count = 0;
+    uint32_t uisize = 0;
     for (unsigned i = 0; i < 4; ++i) {
         if (textures[i]) {
-            apTextures[count++] = textures[i];
+            apTextures[uisize++] = textures[i];
         }
     }
-    return count;
+    return uisize;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_GetTextures
 

@@ -303,7 +303,7 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
         return true;
 
     TESBoundObject* prefbound = apRef->pObjectReference;
-    ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(prefbound->cFormType);
+    ENUM_FORM_ID erefid = static_cast<ENUM_FORM_ID>(prefbound->cFormType);
     bool bMatches = false;
     bool bIsActor = (apRef->cFormType == ACHR_ID ? apRef : 0) != 0;
     if (!pFilter->pProcess)
@@ -328,7 +328,7 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
             bMatches = true;
     }
 
-    switch (eFormType)
+    switch (erefid)
     {
     case 0x1e:
         if (static_cast<TESObjectBOOK*>(prefbound)->cBookFlags & 2)
@@ -361,7 +361,7 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
             break;
         // fall through
     default:
-        if (eFormType != 0x1f)
+        if (erefid != 0x1f)
             return false;
         break;
     }

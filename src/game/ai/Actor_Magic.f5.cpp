@@ -341,11 +341,11 @@ void Actor::UpdateAlpha()
         return SetRefraction(true, static_cast<ExtraRefractionProperty*>(GetRefractionPropertyExtraData(QExtraList()))->fRefraction);
     }
 
-    float fInvisible = 1.0f - QActorValueOwner()->GetActorValue(BSTSingletonImplicit<ActorValue>::QInstance().QInvisibility()) * 0.01f;
-    if (fInvisible < 0.0f)
-        fInvisible = 0.0f;
-    else if (fInvisible > 1.0f)
-        fInvisible = 1.0f;
+    float fchameleon = 1.0f - QActorValueOwner()->GetActorValue(BSTSingletonImplicit<ActorValue>::QInstance().QInvisibility()) * 0.01f;
+    if (fchameleon < 0.0f)
+        fchameleon = 0.0f;
+    else if (fchameleon > 1.0f)
+        fchameleon = 1.0f;
 
     float fFade = 1.0f;
     float fextra = 1.0f;
@@ -358,7 +358,7 @@ void Actor::UpdateAlpha()
         }
         fFade = QCurrentProcess()->GetFadeAlpha();
     }
-    SetAlpha(fFade * fInvisible * fextra + fBase);
+    SetAlpha(fFade * fchameleon * fextra + fBase);
     if (fBase == 2.0f)
         QCurrentProcess()->SetAlphaMult(fextra);
 }

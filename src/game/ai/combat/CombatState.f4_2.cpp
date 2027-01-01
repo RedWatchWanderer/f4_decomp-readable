@@ -143,9 +143,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];
@@ -299,9 +299,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];

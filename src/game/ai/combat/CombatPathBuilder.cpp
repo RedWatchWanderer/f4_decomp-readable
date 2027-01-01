@@ -767,15 +767,15 @@ public:
 
 void CombatRayCastPath::CombatRayCastPath_CopyToPath(PathNodeTarget*& arspPath)
 {
-	int32_t count = PathNodeArray.size;
-	if (count) {
+	int32_t icount = PathNodeArray.size;
+	if (icount) {
 		if (!((StartLocation_uiFlags & 2) > 0)) {
 			if ((EndLocation_uiFlags & 2) > 0)
-				--count;
-			for (int32_t i = 0; i < count; ++i)
+				--icount;
+			for (int32_t i = 0; i < icount; ++i)
 				arspPath->nodes.Add(PathNodeArray[i]);
 		} else {
-			for (int32_t i = count - 2; i >= 0; --i)
+			for (int32_t i = icount - 2; i >= 0; --i)
 				arspPath->nodes.Add(PathNodeArray[i]);
 		}
 	}
@@ -1606,9 +1606,9 @@ void CombatPathBuilder::SetupPath(const BSPathingRequest& arRequest, BSPathingSo
     if (arRequest.ActorAttributes.ucTraversalFlags & 8)
         arPath.SmoothHeights(&arRequest);
 
-    bool bAdjustedStart = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->AdjustPathStartTangent(arRequest, arPath);
+    bool blockStartTangent = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->AdjustPathStartTangent(arRequest, arPath);
     bool bAdjustedEnd = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->AdjustPathEndTangent(arRequest, arPath);
-    BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->ComputePathTangents(arPath, bAdjustedStart, bAdjustedEnd);
+    BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->ComputePathTangents(arPath, blockStartTangent, bAdjustedEnd);
 }
 }   // namespace ns_CombatPathBuilder_SetupPath
 
@@ -4083,12 +4083,12 @@ struct BSPathingRequest
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
-	BSPathingRequest* pOld = *apThis;
+	BSPathingRequest* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest
@@ -4503,13 +4503,13 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
         NiPoint3 rayStart = rStartLocation->location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -4526,14 +4526,14 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -4785,9 +4785,9 @@ template <> template <>
 // src: PC_PDB_2019 0x1411e8f00
 void BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >::ConstructItems<const BSNavmeshInfo*, NiPoint3, DoorPointer>(unsigned aiStartIndex, unsigned aiCount, const BSNavmeshInfo* aP0, NiPoint3 aP1, DoorPointer aP2)
 {
-    BSVirtualPathingNode* next = static_cast<BSVirtualPathingNode*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSVirtualPathingNode(aP0, aP1, aP2);
+    BSVirtualPathingNode* ploc = static_cast<BSVirtualPathingNode*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSVirtualPathingNode(aP0, aP1, aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingDoor
 
@@ -4904,10 +4904,10 @@ bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::CopyTo<BSFastNavm
         const uint32_t uiCapacity = arDestArray.capacity;
         if (uiCapacity >= size ||
             arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSFastNavmeshEdgeHandle))) {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = *it;
                 else
                     arDestArray.Add(*it);
@@ -4991,11 +4991,11 @@ bool BSTArray<BSNavmeshEdgeLocation, BSScrapArrayAllocator>::CopyTo<BSNavmeshEdg
         const uint32_t uiCapacity = arDestArray.capacity;
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSNavmeshEdgeLocation)))
         {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -5138,10 +5138,10 @@ bool BSTArray<BSPathingNode, BSScrapArrayAllocator>::CopyTo<BSPathingNode, BSTAr
             || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSPathingNode)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (const BSPathingNode& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -5284,10 +5284,10 @@ bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::CopyTo<BSPathingNode, BSTAr
             || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSPathingNode)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (const BSPathingNode& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -6828,14 +6828,14 @@ struct CombatNavmeshSearch
 
 CombatNavmeshSearch** BSTSmartPointer_operator_assign_CombatNavmeshSearch(CombatNavmeshSearch** apThis, CombatNavmeshSearch* apRhs)
 {
-	CombatNavmeshSearch* pOld = *apThis;
-	if (apRhs != pOld)
+	CombatNavmeshSearch* ptmp = *apThis;
+	if (apRhs != ptmp)
 	{
 		if (apRhs)
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			delete pOld;
+		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+			delete ptmp;
 	}
 	return apThis;
 }
@@ -6860,17 +6860,17 @@ struct BSTSmartPointer_CombatPathingRequest {
 BSTSmartPointer_CombatPathingRequest* BSTSmartPointer_CombatPathingRequest::BSTSmartPointer_operator_assign_CombatPathBuilder(const BSTSmartPointer_CombatPathingRequest& aRhs)
 {
     CombatPathingRequest* newObject = aRhs.pPtr;
-    CombatPathingRequest* oldObject = pPtr;
-    if (newObject != oldObject)
+    CombatPathingRequest* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -7194,11 +7194,11 @@ unsigned int BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::Add(const B
 {
     unsigned int uiCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(BSNavmeshEdgeLocation));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<const BSNavmeshEdgeLocation&>(uiIndex, 1, aValue);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(BSNavmeshEdgeLocation));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<const BSNavmeshEdgeLocation&>(iindex, 1, aValue);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Add
 
@@ -7916,12 +7916,12 @@ struct BSPathingNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void BSPathingNodeArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathingNode* item = &static_cast<BSPathingNode*>(data)[aiStartIndex];
+    BSPathingNode* ploc = &static_cast<BSPathingNode*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->BSPathingNode_ctor();
+        if (ploc) {
+            ploc->BSPathingNode_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ConstructDefaultItems
@@ -8585,14 +8585,14 @@ template<>
 void BSTArray<NavmeshPtr, BSScrapArrayAllocator>::RemoveFast(unsigned aiIndex, unsigned aiHowMany)
 {
     const unsigned remaining = size - aiIndex - aiHowMany;
-    const unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     NavmeshPtr* item = static_cast<NavmeshPtr*>(pBuffer) + aiIndex;
     for (unsigned i = 0; i < aiHowMany; ++i) {
         BSNavmesh* object = item[i].ptr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             delete object;
     }
-    MoveItems(pBuffer, aiIndex, size - moved, moved, sizeof(NavmeshPtr));
+    MoveItems(pBuffer, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NavmeshPtr));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_uint
@@ -8671,24 +8671,24 @@ struct BSNavmeshEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSNavmeshEdgeLocationArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 40  /* sizeof(BSNavmeshEdgeLocation) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 40  /* sizeof(BSNavmeshEdgeLocation) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 40  /* sizeof(BSNavmeshEdgeLocation) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 40  /* sizeof(BSNavmeshEdgeLocation) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_SetSize
 

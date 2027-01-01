@@ -156,10 +156,10 @@ uint64_t* BSTObjectArena::BSTObjectArena_Reserve_Object()
         if (!pCurrHeadPos)
             pCurrHeadPos = block;
     }
-    uint64_t* slot = pCurrAddPos;
+    uint64_t* presult = pCurrAddPos;
     ++Size;
-    pCurrAddPos = slot + 1;
-    return slot;
+    pCurrAddPos = presult + 1;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_Object
 

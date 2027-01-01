@@ -1255,14 +1255,14 @@ bool AnimationSystemUtils::GetDynamicAnimationFilenameForSubgraphOnly(
             BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> animationFilePathA;
             if (BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(arRaceIDC, arIdentifierC, unusedGraphName, animationFilePathA)) {
                 const char* pPath = arFilepathWithSymbolsC.QString();
-                const char* pFileName = &pPath[DynamicIdleDataSingleton::QSubgraphString().QLength()] + 2;
+                const char* panimFilename = &pPath[DynamicIdleDataSingleton::QSubgraphString().QLength()] + 2;
                 for (const BSFixedString& animationPath : animationFilePathA) {
                     if (arMatchedFilePath.QLength())
                         break;
                     const char* pAnimationPath = animationPath.QString();
                     BSStaticStringT<260> testHKXAnimPath;
                     testHKXAnimPath.Set(pAnimationPath, 0);
-                    FilePathUtilities::Join(testHKXAnimPath, pFileName, testHKXAnimPath);
+                    FilePathUtilities::Join(testHKXAnimPath, panimFilename, testHKXAnimPath);
                     if (testHKXAnimPath.QLength() && AnimationSystemUtils::IsFileInHkxDB(testHKXAnimPath)) {
                         arMatchedFilePath = testHKXAnimPath;
                         bFound = true;

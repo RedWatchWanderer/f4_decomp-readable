@@ -1124,9 +1124,9 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
 
         NiAVObject* p3D = apRef->Get3D();
         p3D->SetAppCulled(!bshow);
-        BSFadeNode* pFade = p3D->IsFadeNode();
-        if (pFade)
-            pFade->m_uFlags.Set(0x8000000000000ULL);
+        BSFadeNode* pfadenode = p3D->IsFadeNode();
+        if (pfadenode)
+            pfadenode->m_uFlags.Set(0x8000000000000ULL);
     }
 
     if (apRef->IsWater())
@@ -1151,17 +1151,17 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
         {
             if (!apRef->pExtraList->GetRoom())
             {
-                ObjectRefHandle hRef = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apRef);
-                if (!TESObjectREFR::GetMultiBoundRoom(hRef))
+                ObjectRefHandle hbad = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apRef);
+                if (!TESObjectREFR::GetMultiBoundRoom(hbad))
                 {
                     NiPoint3 kangle(apRef->Angle);
                     BGSPrimitive* pPrim = apRef->pExtraList->GetPrimitive();
-                    BSMultiBoundShape* pShape = pPrim->MakeMultiBoundShape(kangle);
-                    BSMultiBoundRoom* pRoom = new BSMultiBoundRoom();
+                    BSMultiBoundShape* pshape = pPrim->MakeMultiBoundShape(kangle);
+                    BSMultiBoundRoom* proom2 = new BSMultiBoundRoom();
                     BSMultiBound* pBound = new BSMultiBound();
-                    pRoom->SetMultiBound(pBound);
-                    pBound->SetShape(pShape);
-                    apRef->pExtraList->SetRoom(pRoom);
+                    proom2->SetMultiBound(pBound);
+                    pBound->SetShape(pshape);
+                    apRef->pExtraList->SetRoom(proom2);
                 }
             }
             if (!apRef->GetFormFlag14())
@@ -1180,16 +1180,16 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
             BGSPrimitive* pPrim = apRef->pExtraList->GetPrimitive();
             if (pPrim && pPrim->eType == 3)
             {
-                BSPortal* pPortal = static_cast<BGSPrimitivePlane*>(pPrim)->MakePortal();
-                if (pPortal)
+                BSPortal* pportal = static_cast<BGSPrimitivePlane*>(pPrim)->MakePortal();
+                if (pportal)
                 {
-                    pPortal->SetCenter(apRef->Location);
+                    pportal->SetCenter(apRef->Location);
                     NiMatrix3 rot;
-                    pPortal->SetRotation(apRef->GetOrientation(rot));
-                    apRef->pExtraList->SetPortal(pPortal);
-                    BSPortalSharedNode* pSharedNode = new BSPortalSharedNode(pPortal);
+                    pportal->SetRotation(apRef->GetOrientation(rot));
+                    apRef->pExtraList->SetPortal(pportal);
+                    BSPortalSharedNode* pSharedNode = new BSPortalSharedNode(pportal);
                     NiObjectNET_SetName_2(pSharedNode, BSFixedString("Portal Shared Geometry"));
-                    BSPortal_SetSharedGeometryNode(pPortal, pSharedNode);
+                    BSPortal_SetSharedGeometryNode(pportal, pSharedNode);
                     GetPortalGraph()->spPortalNodeRoot->AttachChild(pSharedNode, true);
                     PortalLinkedRefData* pLinked = apRef->pExtraList->GetPortalLinkedRefData();
                     if (pLinked)
@@ -1207,7 +1207,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                                 if (pRoom)
                                 {
                                     PortalListNode* pNode = static_cast<PortalListNode*>(pRoom->kPortalList_m_kAllocator.Allocate());
-                                    pNode->m_element = pPortal;
+                                    pNode->m_element = pportal;
                                     pNode->m_pkNext = nullptr;
                                     pNode->m_pkPrev = pRoom->kPortalList_m_pkTail;
                                     if (pRoom->kPortalList_m_pkTail)
@@ -1217,14 +1217,14 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                                     ++pRoom->kPortalList_m_kAllocator.m_uiCount;
                                     pRoom->kPortalList_m_pkTail = pNode;
                                     if (i == 0)
-                                        pPortal->pRoom0 = pRoom;
+                                        pportal->pRoom0 = pRoom;
                                     else
-                                        pPortal->pRoom1 = pRoom;
+                                        pportal->pRoom1 = pRoom;
                                 }
                             }
                             else
                             {
-                                GetPortalGraph()->AddPortal(pPortal);
+                                GetPortalGraph()->AddPortal(pportal);
                             }
                         }
                     }
@@ -1411,13 +1411,13 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
             NiAVObject* pThird = pPlayer->Get3D(false);
             if (pThird->GetFlag14())
             {
-                BSFadeNode* pFade = pThird->IsFadeNode();
-                if (pFade)
+                BSFadeNode* pfadenode = pThird->IsFadeNode();
+                if (pfadenode)
                 {
-                    pFade->fPreviousMaxA = 1.0f;
-                    pFade->fCurrentDecalFade = 1.0f;
-                    pFade->fCurrentFade = 1.0f;
-                    pFade->m_uFlags.Set(0x2000000000ULL);
+                    pfadenode->fPreviousMaxA = 1.0f;
+                    pfadenode->fCurrentDecalFade = 1.0f;
+                    pfadenode->fCurrentFade = 1.0f;
+                    pfadenode->m_uFlags.Set(0x2000000000ULL);
                 }
             }
             spattach->AttachChild(pPlayer->Get3D(true), true);
@@ -1436,19 +1436,19 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
             NiAVObject* pRef3D = apRef->TESObjectREFR::Get3D();
             if (pRef3D->GetFlag14())
             {
-                BSFadeNode* pFade = pRef3D->IsFadeNode();
-                if (pFade)
+                BSFadeNode* pfadenode = pRef3D->IsFadeNode();
+                if (pfadenode)
                 {
                     if (apRef->GetFullLODRef())
-                        pFade->eMultType = 10;
+                        pfadenode->eMultType = 10;
                     bool bFlag = GetFormFlag13();
-                    ConfigureFadeNodeRange(*pFade, bFlag ? TESObjectCELL_fSkyCellRefProcessDistanceMult_uValue_str : static_cast<float>(uGridsToLoad_uValue_str), bFlag);
+                    ConfigureFadeNodeRange(*pfadenode, bFlag ? TESObjectCELL_fSkyCellRefProcessDistanceMult_uValue_str : static_cast<float>(uGridsToLoad_uValue_str), bFlag);
                     if (!AsActor(apRef))
                     {
-                        if (2048.0f < pFade->fRadius || apRef->GetVisibleDistant())
-                            pFade->eMultType = 6;
-                        else if (pFade->eMultType == 6 && (sCellFlags & 1) != 0)
-                            pFade->eMultType = 1;
+                        if (2048.0f < pfadenode->fRadius || apRef->GetVisibleDistant())
+                            pfadenode->eMultType = 6;
+                        else if (pfadenode->eMultType == 6 && (sCellFlags & 1) != 0)
+                            pfadenode->eMultType = 1;
                     }
                 }
             }

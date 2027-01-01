@@ -104,34 +104,34 @@ void AimModel::CalculateFireVecs(
     return;
   float maxRadius = 0, minRadius = 0;
   GetFireConeRadiusExtents(maxRadius, minRadius);
-  float radius =
+  float fcofRadius =
       ((maxRadius - minRadius) * fFireConeSize + minRadius) * afConeRadiusMult;
   unsigned count = arCalculatedVectors.size;
-  float minDistSq = radius * 3.14159274f * radius * 0.25f / count;
+  float minDistSq = fcofRadius * 3.14159274f * fcofRadius * 0.25f / count;
   BSScrapArray<NiPoint2> generatedSamples(count);
-  for (unsigned attempt = 0;
-       attempt < 10 && generatedSamples.size < arCalculatedVectors.size;
-       ++attempt) {
+  for (unsigned uisampleIter = 0;
+       uisampleIter < 10 && generatedSamples.size < arCalculatedVectors.size;
+       ++uisampleIter) {
     NiPoint2 sample;
     sample.x = BSRandom::Float(0, TWOPI_AimModel);
-    sample.y = BSRandom::Float(0, radius);
-    bool fits = true;
+    sample.y = BSRandom::Float(0, fcofRadius);
+    bool bvalidSample = true;
     unsigned i = 0;
     if (i < generatedSamples.size) {
       const NiPoint2 *cursor = &generatedSamples[0];
       do {
-        if (!fits)
+        if (!bvalidSample)
           break;
         const NiPoint2 &prev = *cursor;
         float r = prev.y;
         float angle = AngleDifference(sample.x, prev.x);
-        fits = r * r + sample.y * sample.y -
+        bvalidSample = r * r + sample.y * sample.y -
                    sample.y * 2.0f * r * cosf(angle) >=
                minDistSq;
         ++cursor;
       } while (++i < generatedSamples.size);
     }
-    if (fits)
+    if (bvalidSample)
       generatedSamples.Push(sample);
   }
   for (unsigned i = 0; i < arCalculatedVectors.size; ++i) {
@@ -141,7 +141,7 @@ void AimModel::CalculateFireVecs(
       sample.y = generatedSamples[i].y;
     } else {
       sample.x = BSRandom::Float(0, TWOPI_AimModel);
-      sample.y = BSRandom::Float(0, radius);
+      sample.y = BSRandom::Float(0, fcofRadius);
     }
     NiMatrix3 fireVecRot, baseVecRot;
     fireVecRot.FromEulerAnglesZYX(0, sample.x, sample.y);

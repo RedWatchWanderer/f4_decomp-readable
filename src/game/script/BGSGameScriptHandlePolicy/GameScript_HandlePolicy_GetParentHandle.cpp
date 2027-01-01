@@ -95,10 +95,10 @@ unsigned __int64 GameScript::HandlePolicy::GetParentHandle(unsigned __int64 ahCh
     }
     else if (static_cast<unsigned short>(ahChildHandle >> 48) == 2)
     {
-        ActiveEffect* pEffect = static_cast<ActiveEffect*>(GetObjectForHandle(0xa3, ahChildHandle));
-        if (pEffect && pEffect->QEffectSetting())
+        ActiveEffect* peffect = static_cast<ActiveEffect*>(GetObjectForHandle(0xa3, ahChildHandle));
+        if (peffect && peffect->QEffectSetting())
         {
-            EffectSetting* pSetting = pEffect->QEffectSetting();
+            EffectSetting* pSetting = peffect->QEffectSetting();
             hparentObj = static_cast<unsigned __int64>(pSetting->iFormID) | 0xffff00000000ULL;
         }
     }

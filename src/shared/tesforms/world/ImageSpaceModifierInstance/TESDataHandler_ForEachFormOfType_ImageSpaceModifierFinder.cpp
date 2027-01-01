@@ -118,8 +118,8 @@ public:
         TESForm** ppIter = rForms.begin();
         TESForm** ppEnd = rForms.end();
         for (; ppIter != ppEnd; ++ppIter) {
-            TESForm* pForm = *ppIter;
-            if (pForm && !arFunc(pForm)) {
+            TESForm* pform = *ppIter;
+            if (pform && !arFunc(pform)) {
                 break;
             }
         }

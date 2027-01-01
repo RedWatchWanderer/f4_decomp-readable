@@ -1411,8 +1411,8 @@ unsigned __int64 OpenContainer(TESObjectREFR* apThis)
 	v2 = (unsigned __int64)apThis->data_pObjectReference;
 	if (apThis->data_pObjectReference->cFormType == 0x1f)
 	{
-	unsigned int openState = BGSOpenCloseForm_GetOpenState();
-	unsigned int v0 = (unsigned int)openState - 3;
+	unsigned int currentOpenState = BGSOpenCloseForm_GetOpenState();
+	unsigned int v0 = (unsigned int)currentOpenState - 3;
 	if ((v0))
 	{
 	if ((v0 - 1))
@@ -5083,12 +5083,12 @@ struct Callback
 
 uint32_t Callback::operator()(const ContainerObject* item) const
 {
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     if (item) {
         ritem->Set(item->pObj, item->i_count);
-        result = arFunctor->Evaluate(ritem);
+        eresult = arFunctor->Evaluate(ritem);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_c6d52081_operator_call
 
@@ -5123,17 +5123,17 @@ struct SmallElementArray78 : public BSTSmallArrayHeapAllocator<0x78>, public BST
 // same count and equal elements in order.
 bool UIUtils_ArraysEqual_InventoryItemDisplayData(const SmallElementArray78* arLHS, const SmallElementArray78* arRHS)
 {
-    bool equal = arLHS->size == arRHS->size;
-    for (uint32_t i = 0; equal && i < arLHS->size; ++i) {
+    bool areEqual = arLHS->size == arRHS->size;
+    for (uint32_t i = 0; areEqual && i < arLHS->size; ++i) {
         const CompareElement18* theirs = (arRHS->capacityAndFlag & 0x80000000)
                                              ? reinterpret_cast<const CompareElement18*>(arRHS->inlineData)
                                              : static_cast<const CompareElement18*>(arRHS->heapData);
         const CompareElement18* ours = (arLHS->capacityAndFlag & 0x80000000)
                                            ? reinterpret_cast<const CompareElement18*>(arLHS->inlineData)
                                            : static_cast<const CompareElement18*>(arLHS->heapData);
-        equal = InventoryItemDisplayData_operator_eq(&ours[i], &theirs[i]);
+        areEqual = InventoryItemDisplayData_operator_eq(&ours[i], &theirs[i]);
     }
-    return equal;
+    return areEqual;
 }
 }   // namespace ns_UIUtils_ArraysEqual_InventoryItemDisplayData
 
@@ -5314,9 +5314,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x140a97340
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<StackEntry, BSScrapArrayAllocator>::ConstructItems<const StackEntry&>(
@@ -5369,9 +5369,9 @@ template <>
 void InventoryArray::ConstructItems<const InventoryItemDisplayData&>(
     unsigned aiStartIndex, unsigned aiCount, const InventoryItemDisplayData& aP0)
 {
-    InventoryItemDisplayData* next = static_cast<InventoryItemDisplayData*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) InventoryItemDisplayData(aP0);
+    InventoryItemDisplayData* ploc = static_cast<InventoryItemDisplayData*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) InventoryItemDisplayData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_InventoryItemDisplayData
 
@@ -5418,9 +5418,9 @@ template<> template<>
 void BSTArray<InventoryUserUIInterfaceEntry>::ConstructItems<const InventoryUserUIInterfaceEntry&>(
     unsigned aiStartIndex, unsigned aiCount, const InventoryUserUIInterfaceEntry& aP0)
 {
-    InventoryUserUIInterfaceEntry* next = static_cast<InventoryUserUIInterfaceEntry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) InventoryUserUIInterfaceEntry(aP0);
+    InventoryUserUIInterfaceEntry* ploc = static_cast<InventoryUserUIInterfaceEntry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) InventoryUserUIInterfaceEntry(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_InventoryUserUIInterfaceEntry
 
@@ -5532,10 +5532,10 @@ bool BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120> >::CopyT
         if (uiCapacity >= size ||
             arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120> >(&arDestArray),
                                       uiCapacity, size, sizeof(InventoryItemDisplayData))) {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (auto& rItem : *this) {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -6036,14 +6036,14 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
         int low = 0;
         int high = arArray.size - 1;
         while (low <= high && found == 0xffffffffu) {
-            int mid = low + ((high - low) >> 1);
-            int comparison = arFunctor(arValue, arArray[mid]);
+            int imid = low + ((high - low) >> 1);
+            int comparison = arFunctor(arValue, arArray[imid]);
             if (comparison < 0)
-                high = mid - 1;
+                high = imid - 1;
             else if (comparison > 0)
-                low = mid + 1;
+                low = imid + 1;
             else {
-                found = mid;
+                found = imid;
                 arbFoundExact = true;
             }
         }
@@ -6169,16 +6169,16 @@ unsigned int FindFirstGreaterEqualSorted(
         uiResult = 0;
     } else {
         int iLow = 0;
-        int iHigh = static_cast<int>(arArray.size) - 1;
-        while (iLow <= iHigh && iFoundIndex == -1) {
-            int iMid = iLow + ((iHigh - iLow) >> 1);
-            int iCmp = arFunctor(arValue, arArray[static_cast<uint32_t>(iMid)]);
+        int iback = static_cast<int>(arArray.size) - 1;
+        while (iLow <= iback && iFoundIndex == -1) {
+            int imid = iLow + ((iback - iLow) >> 1);
+            int iCmp = arFunctor(arValue, arArray[static_cast<uint32_t>(imid)]);
             if (iCmp > 0) {
-                iLow = iMid + 1;
+                iLow = imid + 1;
             } else if (iCmp < 0) {
-                iHigh = iMid - 1;
+                iback = imid - 1;
             } else {
-                iFoundIndex = iMid;
+                iFoundIndex = imid;
                 arbFoundExact = true;
             }
         }
@@ -6460,13 +6460,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_8fb24c64(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_8fb24c64
 
@@ -6521,12 +6521,12 @@ struct ContainerBatteryVisitor {
 template<>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerBatteryVisitor>(const ContainerBatteryVisitor& arFunc) {
  using namespace BSContainer;
- ForEachResult result=kContinue;
+ ForEachResult eresult=kContinue;
  for(unsigned int i=0;i<uiNumContainerObjects;++i) {
-  result=arFunc(pContainerObjectsA[i]);
-  if(result!=kContinue)i=uiNumContainerObjects;
+  eresult=arFunc(pContainerObjectsA[i]);
+  if(eresult!=kContinue)i=uiNumContainerObjects;
  }
- return result;
+ return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_c6d52081
 
@@ -6594,17 +6594,17 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 
 void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* thisPtr, const DropItemFunc* arFunc)
 {
-    DroppedItemList* dropped = ExtraDataList_GetDroppedItemList(thisPtr);
-    if (dropped != nullptr)
+    DroppedItemList* plist = ExtraDataList_GetDroppedItemList(thisPtr);
+    if (plist != nullptr)
     {
         BSPointerHandle_TESObjectREFR href;
         BSPointerHandleSmartPointer spref;
-        while (dropped != nullptr)
+        while (plist != nullptr)
         {
-            if (dropped->m_item.iBits == 0)
+            if (plist->m_item.iBits == 0)
                 break;
 
-            href.iBits = dropped->m_item.iBits;
+            href.iBits = plist->m_item.iBits;
             spref.m_pObject = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&href.iBits, &spref);
             TESObjectREFR* object = spref.m_pObject;
@@ -6625,18 +6625,18 @@ void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* thisPtr, const DropI
                     }
                 }
 
-                dropped = dropped->m_pkNext;
+                plist = plist->m_pkNext;
                 BSHandleRefObject* refObject = &object->handleRefObject;
                 if ((_InterlockedDecrement(&refObject->m_uiRefCount) & 0x3ff) == 0)
                     refObject->DeleteThis();
             }
             else
             {
-                DroppedItemList* next = dropped->m_pkNext;
+                DroppedItemList* next = plist->m_pkNext;
                 if (next != nullptr)
                 {
-                    dropped->m_pkNext = next->m_pkNext;
-                    dropped->m_item.iBits = next->m_item.iBits;
+                    plist->m_pkNext = next->m_pkNext;
+                    plist->m_item.iBits = next->m_item.iBits;
                     next->m_pkNext = nullptr;
                     BSSimpleList_RemoveAll(next, nullptr, nullptr);
                     if (MemoryManager_Instance_uiinitFence != 2)
@@ -6645,7 +6645,7 @@ void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* thisPtr, const DropI
                 }
                 else
                 {
-                    dropped->m_item.iBits = 0;
+                    plist->m_item.iBits = 0;
                 }
             }
         }
@@ -11660,17 +11660,17 @@ struct BSTSmartPointer_IMultiActivateUser {
 BSTSmartPointer_IMultiActivateUser* BSTSmartPointer_IMultiActivateUser::BSTSmartPointer_operator_assign_HUDQuickContainerDataModel(const BSTSmartPointer_IMultiActivateUser& aRhs)
 {
     IMultiActivateUser* newObject = aRhs.pPtr;
-    IMultiActivateUser* oldObject = pPtr;
-    if (newObject != oldObject)
+    IMultiActivateUser* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -15295,15 +15295,15 @@ uint32_t BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add(SmallArray* pT
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
     functor.allocator = pThis;
 
-    uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o0 & 0x7FFFFFFF, 2);
-    if (idx != 0xFFFFFFFF) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o0 & 0x7FFFFFFF, 2);
+    if (iindex != 0xFFFFFFFF) {
         uint16_t* pData = (pThis->m_o0 & 0x80000000) ? (uint16_t*)&pThis->m_o8 : pThis->m_o8;
-        uint16_t* pElem = pData + idx;
+        uint16_t* pElem = pData + iindex;
         if (pElem) {
             *pElem = *aValue;
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add
 
@@ -15318,15 +15318,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_InvInterfaceStateChangeEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_InvInterfaceStateChangeEvent
 
@@ -15341,15 +15341,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_OpenContainerMenuEventData(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_OpenContainerMenuEventData
 
@@ -15364,15 +15364,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BlockPipboyOpeningEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BlockPipboyOpeningEvent
 
@@ -15387,15 +15387,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_IsPipboyActiveEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_IsPipboyActiveEvent
 
@@ -15410,15 +15410,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_RolloverSuppressedEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_RolloverSuppressedEvent
 
@@ -15433,15 +15433,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_BlockPipboyOpeningEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlockPipboyOpeningEvent_BSTArrayHeapAllocator_Add
 
@@ -15456,15 +15456,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_IsPipboyActiveEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_IsPipboyActiveEvent_BSTArrayHeapAllocator_Add
 
@@ -15479,15 +15479,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Add
 
@@ -15502,15 +15502,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_QuickContainerStateRequiresUpdate(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_QuickContainerStateRequiresUpdate
 
@@ -15525,15 +15525,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_RolloverSuppressedEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_RolloverSuppressedEvent_BSTArrayHeapAllocator_Add
 
@@ -15562,9 +15562,9 @@ uint32_t BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_HUDQui
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + index) void*(amValue);
-    return index;
+    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + iindex) void*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_HUDQuickContainerDataModel
 
@@ -15627,12 +15627,12 @@ uint32_t Unknown_Array::BSTArray_Add_Stack_4(const BSTTuple& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(BSTTuple));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(BSTTuple));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        new (static_cast<BSTTuple*>(pBuffer) + index) BSTTuple(aValue);
+    if (iindex != 0xffffffff) {
+        new (static_cast<BSTTuple*>(pBuffer) + iindex) BSTTuple(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_Stack_4
 
@@ -15653,15 +15653,15 @@ uint32_t __fastcall BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
     functor.m_o8 = pThis;
     uint32_t cap = *reinterpret_cast<uint32_t*>(pThis) & 0x7fffffffu;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x80, &functor, cap, 0x18);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x80, &functor, cap, 0x18);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     uint8_t* base = (*reinterpret_cast<uint32_t*>(pThis) & 0x80000000u)
         ? (static_cast<uint8_t*>(pThis) + 8)
         : *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pThis) + 8);
-    uint8_t* elem = base + static_cast<uint64_t>(idx) * 0x18;
+    uint8_t* elem = base + static_cast<uint64_t>(iindex) * 0x18;
     if (elem) {
         InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(elem, amValue);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Add_HUDQuickContainerDataModel

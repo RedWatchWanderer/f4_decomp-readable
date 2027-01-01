@@ -254,10 +254,10 @@ bool TESFile::TESFile_CreateTES(const char* ppath, char* pfilename, uint32_t acc
     MakeTempName(szFilename, ppath, pfilename);
     if (!m_pFile)
     {
-        bool removed = true;
+        bool tryfile = true;
         if (FileFinder_pFinder && FileFinder_Exist(FileFinder_pFinder, szFilename, 0, 0, -1))
-            removed = BSSystemFile_DeleteFileA(szFilename) == BSSystemFile::EC_NONE;
-        if (!removed)
+            tryfile = BSSystemFile_DeleteFileA(szFilename) == BSSystemFile::EC_NONE;
+        if (!tryfile)
         {
             m_lastError = TES_ERROR_CREATE_FAILURE;
         }
@@ -415,10 +415,10 @@ extern "C" uint32_t TESFile_GetTempOffsetForCell(const TESFile* self, TESObjectC
 {
     BSTArray_TESFile_InteriorCellOffsetDataStruct* table = self->pInteriorCellOffsetData;
     uint32_t result = 0;
-    uint32_t count = table->iSize;
+    uint32_t uicount = table->iSize;
     uint32_t i = 0;
     do {
-        if (i >= count) {
+        if (i >= uicount) {
             break;
         }
         TESFile_InteriorCellOffsetDataStruct* entry = &table->pBuffer[i];
@@ -455,17 +455,17 @@ extern "C" uint32_t TESFile_GetInteriorOffsetForCell(const TESFile* self, TESObj
 {
     BSTArray_TESFile_InteriorCellOffsetDataStruct* table = self->pInteriorCellOffsetData;
     uint32_t r8d = 0;
-    uint32_t r10d = table->iSize;
-    uint32_t ecx = r8d;
+    uint32_t uicount = table->iSize;
+    uint32_t i = r8d;
     do {
-        if (ecx >= r10d) {
+        if (i >= uicount) {
             break;
         }
-        TESFile_InteriorCellOffsetDataStruct* r9 = &table->pBuffer[ecx];
+        TESFile_InteriorCellOffsetDataStruct* r9 = &table->pBuffer[i];
         if (r9->uiCellID == apCell->iFormID) {
             r8d = r9->uiInteriorOffset;
         }
-        ++ecx;
+        ++i;
     } while (r8d == 0);
     return r8d;
 }
@@ -1232,8 +1232,8 @@ void TESFile::OpenGroup(FORM* apGroupData)
     ScopedMemoryContext scope(0x61);
     if (apGroupData)
     {
-        FORM_GROUP* entry = (FORM_GROUP*)LocalAllocate(sizeof(FORM_GROUP));
-        if (entry)
+        FORM_GROUP* pgroup = (FORM_GROUP*)LocalAllocate(sizeof(FORM_GROUP));
+        if (pgroup)
         {
             if (m_grouplist_m_item)
             {
@@ -1241,14 +1241,14 @@ void TESFile::OpenGroup(FORM* apGroupData)
                 BSSimpleList_FORM_GROUP_ptr* link = memory ? new (memory) BSSimpleList_FORM_GROUP_ptr(m_grouplist_m_item) : 0;
                 link->m_pkNext = m_grouplist_m_pkNext;
                 m_grouplist_m_pkNext = link;
-                m_grouplist_m_item = entry;
+                m_grouplist_m_item = pgroup;
             }
             else
             {
-                m_grouplist_m_item = entry;
+                m_grouplist_m_item = pgroup;
             }
         }
-        entry->GroupData = *apGroupData;
+        pgroup->GroupData = *apGroupData;
     }
 }
 }   // namespace ns_TESFile_OpenGroup
@@ -1305,8 +1305,8 @@ void TESFile::CloseGroup()
     AllocationContext scope;
     scope.Enter(0x61);
 
-    void* removed = m_grouplist.m_item;
-    if (removed)
+    void* pgroup = m_grouplist.m_item;
+    if (pgroup)
     {
         BSSimpleList_FORM_GROUP_ptr* next = m_grouplist.m_pkNext;
         if (next)
@@ -1321,7 +1321,7 @@ void TESFile::CloseGroup()
         {
             m_grouplist.m_item = 0;
         }
-        ReleaseAllocation(removed);
+        ReleaseAllocation(pgroup);
     }
 
     scope.Leave();
@@ -1927,12 +1927,12 @@ bool TESFile::NextForm(bool abSkipIgnored)
         pDecompressedFormBuffer = nullptr;
         iDecompressedFormBufferSize = 0;
     }
-    bool bResult = TESFile_GetNextForm(this);
-    while (bResult && abSkipIgnored && m_currentform.form != formEnumString_2_iFormString && m_currentform.form != formEnumString_89_iFormString
+    bool bresult = TESFile_GetNextForm(this);
+    while (bresult && abSkipIgnored && m_currentform.form != formEnumString_2_iFormString && m_currentform.form != formEnumString_89_iFormString
            && (m_currentform.flags & 0x1000)) {
-        bResult = SkipToNextOffset();
+        bresult = SkipToNextOffset();
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_TESFile_NextForm
 
@@ -2688,8 +2688,8 @@ bool TESFile::GetChunkData(void* apData, uint32_t auiMaxSize)
             }
         } else {
             uint32_t offset = m_formoffset + 6;
-            const char* source = GetDecompressedBuffer() + offset;
-            memcpy(apData, source, readSize);
+            const char* pbuff = GetDecompressedBuffer() + offset;
+            memcpy(apData, pbuff, readSize);
             m_chunkoffset = readSize;
         }
         char chunkName[5];
@@ -3751,11 +3751,11 @@ void TESFile_DeleteFileList(BSSimpleList<TESFile*>* apFileList)
 {
     MemoryContextScope scope(0x56);
     if (!BSSimpleList_TESFile_IsEmpty(apFileList)) do {
-        TESFile* f = apFileList->m_item;
+        TESFile* pfile = apFileList->m_item;
         MemoryContextScope inner(0x61);
-        if (f) {
-            f->~TESFile();
-            TESFile::operator delete(f);
+        if (pfile) {
+            pfile->~TESFile();
+            TESFile::operator delete(pfile);
         }
         inner.Restore();
         BSSimpleList<TESFile*>* n = apFileList->m_pkNext;
@@ -5071,28 +5071,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* previous = 0;
+        BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -5352,16 +5352,16 @@ bool BSTScatterTableKernel_SetAt_TESFile_NoOpPreviousValueFunctor(BSTScatterTabl
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_TESFile_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_TESFile_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -5433,16 +5433,16 @@ bool BSTScatterTableKernel_SetAt_ENUM_FORM_ID_NoOpPreviousValueFunctor(BSTScatte
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_ENUM_FORM_ID* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -6303,11 +6303,11 @@ uint32_t TESFile_InteriorCellOffsetDataStructArray::Add(const InteriorCellOffset
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InteriorCellOffsetDataStruct));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<InteriorCellOffsetDataStruct*>(data)[index]) InteriorCellOffsetDataStruct(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InteriorCellOffsetDataStruct));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<InteriorCellOffsetDataStruct*>(data)[iindex]) InteriorCellOffsetDataStruct(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add
 
@@ -6761,21 +6761,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_TESFile_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_TESFile_2(BSTScatterTableEntry_unsigned_int_TESFile_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_TESFile_ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_TESFile_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_TESFile_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_TESFile_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESFile_2
 
@@ -7355,24 +7355,24 @@ void BSTScatterTableBase_Rehash_uint_TESFile(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -7416,24 +7416,24 @@ void BSTScatterTableBase_Rehash_uint_ENUM_FORM_ID(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);

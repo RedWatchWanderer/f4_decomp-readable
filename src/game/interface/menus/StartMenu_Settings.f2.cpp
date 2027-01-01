@@ -131,9 +131,9 @@ void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* arOptio
     OptionList optionObj;
     optionObj.option.pObjectInterface = nullptr;
     optionObj.option.Type = Value::Undefined;
-    uint32_t difficulty = StartMenuBase_GetMenuDifficultyLevel(menu);
+    uint32_t curDifficulty = StartMenuBase_GetMenuDifficultyLevel(menu);
     optionObj.Get(arOptionArray, 0, 0);
-    optionObj.Set("value", difficulty);
+    optionObj.Set("value", curDifficulty);
     optionObj.Set("defaultVal", 2.0);
     optionObj.Set("guideText", bStroud_uValue_str ? "$SettingDifficultyGuideText_HC" : "$SettingDifficultyGuideText");
     optionObj.Set("difficultyUpdate", true);
@@ -155,27 +155,27 @@ void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* arOptio
     optionObj.Set("value", bGamepadEnable_G_uValue_str ? 1.0 : 0.0);
     optionObj.Set("defaultVal", 1.0);
 
-    bool allowSaving = difficulty != 6;
+    bool allowAutosaveOptions = curDifficulty != 6;
     optionObj.Read(arOptionArray, 5);
-    if (allowSaving) {
+    if (allowAutosaveOptions) {
         optionObj.Set("ID", 5u);
         optionObj.Set("value", bSaveOnRest_uValue_str ? 1.0 : 0.0);
         optionObj.Set("defaultVal", 1.0);
     }
     optionObj.Read(arOptionArray, 6);
-    if (allowSaving) {
+    if (allowAutosaveOptions) {
         optionObj.Set("ID", 6u);
         optionObj.Set("value", bSaveOnWait_uValue_str ? 1.0 : 0.0);
         optionObj.Set("defaultVal", 1.0);
     }
     optionObj.Read(arOptionArray, 7);
-    if (allowSaving) {
+    if (allowAutosaveOptions) {
         optionObj.Set("ID", 7u);
         optionObj.Set("value", bSaveOnTravel_uValue_str ? 1.0 : 0.0);
         optionObj.Set("defaultVal", 1.0);
     }
     optionObj.Read(arOptionArray, 8);
-    if (allowSaving) {
+    if (allowAutosaveOptions) {
         optionObj.Set("ID", 8u);
         if (!bSaveOnPause_uValue_str) optionObj.Set("value", 6.0);
         else if (fAutosaveEveryXMins_uValue_str == 5.0f) optionObj.Set("value", 0.0);

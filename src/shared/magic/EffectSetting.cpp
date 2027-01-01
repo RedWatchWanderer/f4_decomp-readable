@@ -382,9 +382,9 @@ bool EffectSetting::Load(TESFile* apFile)
     if (TESFile_GetTESForm(apFile) != MGEF_ID)
         return false;
     LoadForm(apFile);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t echunkid = TESFile_GetTESChunk(apFile);
+    while (echunkid) {
+        switch (echunkid) {
         case 'DAMV':
             LoadVMData(apFile);
             break;
@@ -516,7 +516,7 @@ bool EffectSetting::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        echunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -1078,7 +1078,7 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
 {
     BSSimpleList* node;
     BSSimpleList* next;
-    void* item;
+    void* psetting;
     void* mem;
     BSSimpleList* newNode;
     const BSSimpleList* list = arCounterEffects;
@@ -1102,8 +1102,8 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
     iNumCounterEffects = 0;
 
     for (; list != nullptr; list = list->m_pkNext) {
-        item = list->m_item;
-        if (item == nullptr)
+        psetting = list->m_item;
+        if (psetting == nullptr)
             break;
         if (counterEffects.m_item != nullptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1120,7 +1120,7 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
             newNode->m_pkNext = counterEffects.m_pkNext;
             counterEffects.m_pkNext = newNode;
         }
-        counterEffects.m_item = item;
+        counterEffects.m_item = psetting;
         ++iNumCounterEffects;
     }
 }
@@ -1306,12 +1306,12 @@ void SetValueAndApplyFlags(layout::EffectSetting* object, uint32_t value)
     layout::EffectSetting* bytes = object;
     bytes->data.eArchetype = value;
 
-    uint32_t flags = 0;
+    uint32_t earchetypeOverrideFlags = 0;
     uint32_t earchetypeDisabledFlags = 0;
-    EffectArchetypes_GetEffectSettingFlags(value, &flags, &earchetypeDisabledFlags);
+    EffectArchetypes_GetEffectSettingFlags(value, &earchetypeOverrideFlags, &earchetypeDisabledFlags);
 
-    if (flags != 0) {
-        bytes->data.iFlags |= flags;
+    if (earchetypeOverrideFlags != 0) {
+        bytes->data.iFlags |= earchetypeOverrideFlags;
     }
 }
 }   // namespace ns_EffectSetting_SetEffectArchetype
@@ -1431,7 +1431,7 @@ struct EffectSetting {
 extern "C" void* EffectSetting_GetSound(const EffectSetting* self, uint32_t aeID)
 {
     uint32_t count = self->EffectSounds_iSize;
-    void* result = nullptr;
+    void* psound = nullptr;
     uint32_t i = 0;
     do {
         if (i >= count) {
@@ -1439,11 +1439,11 @@ extern "C" void* EffectSetting_GetSound(const EffectSetting* self, uint32_t aeID
         }
         uint64_t idx = static_cast<uint64_t>(i) + static_cast<uint64_t>(i);
         if (*reinterpret_cast<uint32_t*>(self->EffectSounds_pBuffer + idx * 8) == aeID) {
-            result = *reinterpret_cast<void**>(self->EffectSounds_pBuffer + idx * 8 + 8);
+            psound = *reinterpret_cast<void**>(self->EffectSounds_pBuffer + idx * 8 + 8);
         }
         ++i;
-    } while (result == nullptr);
-    return result;
+    } while (psound == nullptr);
+    return psound;
 }
 }   // namespace ns_EffectSetting_GetSound
 
@@ -1491,21 +1491,21 @@ void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* array, 
 // src: PC_PDB_2019 0x14006fe10
 void EffectSetting::SetSound(MagicSystem::SoundID aeID, BGSSoundDescriptorForm* apSound)
 {
-    uint32_t i = 0;
+    uint32_t iindex = 0;
     bool found = false;
-    while (!found && i < EffectSounds.size) {
-        if (EffectSounds.begin()[i].id == aeID)
+    while (!found && iindex < EffectSounds.size) {
+        if (EffectSounds.begin()[iindex].id == aeID)
             found = true;
         else
-            ++i;
+            ++iindex;
     }
     if (apSound) {
         if (found)
-            EffectSounds.begin()[i].sound = apSound;
+            EffectSounds.begin()[iindex].sound = apSound;
         else
             BSTArray_Add_EffectSetting(&EffectSounds, aeID, apSound);
     } else if (found) {
-        BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(&EffectSounds, i, 1);
+        BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(&EffectSounds, iindex, 1);
     }
 }
 }   // namespace ns_EffectSetting_SetSound
@@ -2476,8 +2476,8 @@ bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* f
 
     streamer.reader.pLoc = streamer.storage.BufferA;
     streamer.reader.usVersion = subrecord.m_currentform_sFormVersion;
-    bool loaded = TESFile_GetChunkData_uint(file, streamer.storage.BufferA, subrecord.m_actualChunkSize);
-    if (loaded)
+    bool bres = TESFile_GetChunkData_uint(file, streamer.storage.BufferA, subrecord.m_actualChunkSize);
+    if (bres)
     {
         for (uint32_t index = 0; index < auiCount; ++index)
         {
@@ -2489,7 +2489,7 @@ bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* f
     }
 
     BSStreamer_ScrapAllocator_Free(&streamer);
-    return loaded;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair
 

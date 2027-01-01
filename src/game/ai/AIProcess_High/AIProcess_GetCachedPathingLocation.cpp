@@ -106,20 +106,20 @@ bool AIProcess::GetCachedPathingLocation(const Actor& arActor, BSPathingLocation
         BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spcell;
         NiPoint2 triangleRange;
         float fzdiff;
-        const NiPoint3& rLocation = arActor.data.Location;
+        const NiPoint3& location = arActor.data.Location;
         const NiPoint3& cachedLocation = pHigh->CachedPathingLocation.Location;
         // The cache is stale when the actor moved in x/y, moved more than 8 units in z, or the navmesh was replaced.
-        bool needToResolveLocation = cachedLocation.x != rLocation.x
-            || cachedLocation.y != rLocation.y
-            || fabsf(cachedLocation.z - rLocation.z) > 8.0f
+        bool needToResolveLocation = cachedLocation.x != location.x
+            || cachedLocation.y != location.y
+            || fabsf(cachedLocation.z - location.z) > 8.0f
             || pHigh->CachedPathingLocation.pNavMesh == nullptr
             || pHigh->CachedPathingLocation.pNavMesh->pNavMesh != pHigh->pCachedPathingLocationNavmesh;
         bool bZRangeFailed = false;
         if (!needToResolveLocation)
         {
             if (!BSPathingLocation_GetNavMeshZRange(&pHigh->CachedPathingLocation, &triangleRange)
-                || rLocation.z < triangleRange.x - 64.0f
-                || rLocation.z > triangleRange.y)
+                || location.z < triangleRange.x - 64.0f
+                || location.z > triangleRange.y)
             {
                 needToResolveLocation = true;
                 bZRangeFailed = true;
@@ -140,11 +140,11 @@ bool AIProcess::GetCachedPathingLocation(const Actor& arActor, BSPathingLocation
                 unsigned __int16 usTriangle = pHigh->CachedPathingLocation.usTriangle;
                 if (usTriangle < spMesh.pPtr->Triangles.size
                     && !static_cast<const BSNavmeshTriangle*>(spMesh.pPtr->Triangles.data)[usTriangle].IsFlagSet(5)
-                    && BSNavmesh_IsPointInsideTriangle(spMesh.pPtr, usTriangle, &rLocation, &fzdiff))
+                    && BSNavmesh_IsPointInsideTriangle(spMesh.pPtr, usTriangle, &location, &fzdiff))
                 {
                     if (fzdiff <= 0.0f && fzdiff >= -64.0f)
                     {
-                        pHigh->CachedPathingLocation.Location = rLocation;
+                        pHigh->CachedPathingLocation.Location = location;
                         goto ReleaseMesh;
                     }
                 }
@@ -155,7 +155,7 @@ bool AIProcess::GetCachedPathingLocation(const Actor& arActor, BSPathingLocation
                 spcell.pPtr = nullptr;
                 Pathing_GetPathingCell_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &arActor, &spcell);
                 BSPathingLocation newLocation;
-                const BSPathingLocation* pNewLocation = BSPathingLocation_ctor_BSTSmartPointer(&newLocation, &rLocation, &spcell);
+                const BSPathingLocation* pNewLocation = BSPathingLocation_ctor_BSTSmartPointer(&newLocation, &location, &spcell);
                 BSPathingLocation_operator_assign(&pHigh->CachedPathingLocation, pNewLocation);
                 BSPathingLocation_dtor(&newLocation);
                 if (TESObjectREFR_GetRelevantWaterHeight(&arActor) > arActor.data.Location.z)

@@ -265,18 +265,18 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
     pMovementState->DoGetEulerAngles(eulerAngles);
 
     IMovementParameters* pParameters = pRegisterInterface->GetInterface(IMovementQueryDeltas_TypeString);
-    float fSpeed = pParameters ? pParameters->GetMaxSpeed() : 0.0f;
+    float fspeed = pParameters ? pParameters->GetMaxSpeed() : 0.0f;
 
-    float fRadius = fSpeed * fAvoidanceTimeDeltaSC_uValue_str;
-    fRadius = fRadius > fMaxAvoidanceRadiusSC_uValue_str ? fMaxAvoidanceRadiusSC_uValue_str : (fRadius < fMinAvoidanceRadiusSC_uValue_str ? fMinAvoidanceRadiusSC_uValue_str : fRadius);
-    fRadius += 0.5f * pMovementState->GetMovementLength();
+    float favoidanceRadius = fspeed * fAvoidanceTimeDeltaSC_uValue_str;
+    favoidanceRadius = favoidanceRadius > fMaxAvoidanceRadiusSC_uValue_str ? fMaxAvoidanceRadiusSC_uValue_str : (favoidanceRadius < fMinAvoidanceRadiusSC_uValue_str ? fMinAvoidanceRadiusSC_uValue_str : favoidanceRadius);
+    favoidanceRadius += 0.5f * pMovementState->GetMovementLength();
     unsigned int auiMaxCount = 0x20;
     if (auiMaxCount > iMaxActorsToAvoidSC_uValue_str)
         auiMaxCount = iMaxActorsToAvoidSC_uValue_str;
 
     IMovementAvoidanceManager::AvoidanceData avoidActorsA[32];
 
-    unsigned int auiCount = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->GetNClosestActorsWithinRangeOfPoint(actorLocation, fRadius, avoidActorsA, auiMaxCount);
+    unsigned int auiCount = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->GetNClosestActorsWithinRangeOfPoint(actorLocation, favoidanceRadius, avoidActorsA, auiMaxCount);
 
     unsigned int auiOldSize = AvoidActorsA.size;  // Q14: the live array's size for the reserve call, kept for the bytes (the PDB lists no such local)
     BSTArray<AvoidActorInfo, BSScrapArrayAllocator> oldArrayCopy;
@@ -302,9 +302,9 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
                     if (FindAvoidInfoByNumericID(pOldBuffer[j], avoidActorsA[i].ActorID))
                         iFound = static_cast<int>(j);
                 }
-                bool bNew = iFound == -1;
+                bool bnewActorC = iFound == -1;
                 AvoidActorInfo* pInfo;
-                if (bNew)
+                if (bnewActorC)
                 {
                     unsigned int index = AvoidActorsA.AddUninitialized();
                     pInfo = &AvoidActorsA[index];
@@ -327,23 +327,23 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
                 pInfo->fMovementSpeed = pData->MovementSpeed;
                 pInfo->Priority = avoidActorsA[i].Priority;
 
-                bool bFar = fMinSpeed <= pInfo->fMovementSpeed;
-                bool bUseOld = bNew || (fMinSpeed <= oldArrayCopy[static_cast<unsigned int>(iFound)].fMovementSpeed);
+                bool bactorMoving = fMinSpeed <= pInfo->fMovementSpeed;
+                bool bUseOld = bnewActorC || (fMinSpeed <= oldArrayCopy[static_cast<unsigned int>(iFound)].fMovementSpeed);
                 if (pMovementState->GetUseVelocityObstacles())
                 {
                     if (bUseOld)
                     {
-                        if (!bFar)
+                        if (!bactorMoving)
                             pInfo->bTriggerRepath = IsActorOverlappingPath(*pInfo);
                     }
-                    else if (bFar)
+                    else if (bactorMoving)
                     {
                         pInfo->bTriggerRepath = pInfo->AvoidNodeLocation != NiPoint3_INFINITY_POINT3;
                     }
                 }
                 else
                 {
-                    pInfo->bTriggerRepath = (bUseOld != bFar) || (fMaxTimeSizeAvoidNodeSC_uValue_str < pInfo->fTimeSinceLastCheck);
+                    pInfo->bTriggerRepath = (bUseOld != bactorMoving) || (fMaxTimeSizeAvoidNodeSC_uValue_str < pInfo->fTimeSinceLastCheck);
                     if (pInfo->bTriggerRepath)
                         pInfo->bTriggerRepath = IsActorOverlappingPath(*pInfo);
                     if (pInfo->bTriggerRepath)

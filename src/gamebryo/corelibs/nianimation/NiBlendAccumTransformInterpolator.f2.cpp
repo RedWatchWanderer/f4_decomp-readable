@@ -785,74 +785,74 @@ static_assert(sizeof(NiBlendAccumTransformInterpolator) == 120, "blend layout");
 void NiBlendAccumTransformInterpolator::CalculateValue(unsigned char index, float time, NiObjectNET* pkInterpTarget)
 {
     NiInterpolator* const pkInterpolator = m_pkInterpArray[index].m_spInterpolator;
-    AccumArrayItem& item = m_pkAccumArray[index];
-    if (pkInterpolator && time != item.m_fLastTime)
+    AccumArrayItem& kAccumItem = m_pkAccumArray[index];
+    if (pkInterpolator && time != kAccumItem.m_fLastTime)
     {
         const float invalid = real_ff7fffff;
-        if (m_bReset || item.m_kLastValue.IsInvalid(invalid))
+        if (m_bReset || kAccumItem.m_kLastValue.IsInvalid(invalid))
         {
-            Sample(pkInterpolator, time, pkInterpTarget, item.m_kLastValue);
+            Sample(pkInterpolator, time, pkInterpTarget, kAccumItem.m_kLastValue);
             NiQuaternion chosen = NiQuaternion_IDENTITY;
             if (invalid != m_kAccumulatedTransformValue.m_kRotate.components[1])
                 chosen = m_kAccumulatedTransformValue.m_kRotate;
             NiQuaternion kInvLast = NiQuaternion_IDENTITY;
-            if (item.m_kLastValue.m_kRotate.components[1] != invalid)
-                CopyRotation(kInvLast, NiQuaternion::UnitInverse(item.m_kLastValue.m_kRotate));
+            if (kAccumItem.m_kLastValue.m_kRotate.components[1] != invalid)
+                CopyRotation(kInvLast, NiQuaternion::UnitInverse(kAccumItem.m_kLastValue.m_kRotate));
             {
                 NiQuaternion product(chosen);
                 CopyRotation(kInvLast, product *= kInvLast);
             }
-            kInvLast.ToRotation(item.m_kRefFrame);
+            kInvLast.ToRotation(kAccumItem.m_kRefFrame);
         }
 
-        if (!(time >= item.m_fLastTime) && !m_bReset)
+        if (!(time >= kAccumItem.m_fLastTime) && !m_bReset)
         {
-            float beginTime, endTime;
-            pkInterpolator->GetActiveTimeRange(beginTime, endTime, true);
-            NiQuatTransform endPose;
-            Sample(pkInterpolator, endTime, pkInterpTarget, endPose);
+            float fBeginTime, fEndTime;
+            pkInterpolator->GetActiveTimeRange(fBeginTime, fEndTime, true);
+            NiQuatTransform kEndTransform;
+            Sample(pkInterpolator, fEndTime, pkInterpTarget, kEndTransform);
             NiQuatTransform kBeginTransform;
-            Sample(pkInterpolator, beginTime, pkInterpTarget, kBeginTransform);
+            Sample(pkInterpolator, fBeginTime, pkInterpTarget, kBeginTransform);
             NiQuatTransform kNowTransform;
             Sample(pkInterpolator, time, pkInterpTarget, kNowTransform);
             NiQuatTransform kInvLast;
-            item.m_kLastValue.Invert(kInvLast);
-            item.m_kDeltaValue = kInvLast * endPose;
-            if (item.m_kDeltaValue.GetTranslate().x != invalid)
-                item.m_kDeltaValue.SetTranslate(item.m_kRefFrame * item.m_kDeltaValue.GetTranslate());
-            SetFrame(m_kAccumulatedTransformValue, kBeginTransform, item.m_kRefFrame, invalid);
+            kAccumItem.m_kLastValue.Invert(kInvLast);
+            kAccumItem.m_kDeltaValue = kInvLast * kEndTransform;
+            if (kAccumItem.m_kDeltaValue.GetTranslate().x != invalid)
+                kAccumItem.m_kDeltaValue.SetTranslate(kAccumItem.m_kRefFrame * kAccumItem.m_kDeltaValue.GetTranslate());
+            SetFrame(m_kAccumulatedTransformValue, kBeginTransform, kAccumItem.m_kRefFrame, invalid);
             kBeginTransform.Invert(kInvLast);
-            item.m_kLastValue = kInvLast * kNowTransform;
+            kAccumItem.m_kLastValue = kInvLast * kNowTransform;
             {
-                const NiPoint3& point = item.m_kLastValue.GetTranslate();
+                const NiPoint3& point = kAccumItem.m_kLastValue.GetTranslate();
                 if (point.x != invalid)
-                    item.m_kLastValue.SetTranslate(item.m_kRefFrame * point);
+                    kAccumItem.m_kLastValue.SetTranslate(kAccumItem.m_kRefFrame * point);
             }
-            item.m_kDeltaValue = item.m_kDeltaValue * item.m_kLastValue;
-            item.m_kLastValue = kNowTransform;
+            kAccumItem.m_kDeltaValue = kAccumItem.m_kDeltaValue * kAccumItem.m_kLastValue;
+            kAccumItem.m_kLastValue = kNowTransform;
         }
         else
         {
             NiQuatTransform kNowTransform;
             Sample(pkInterpolator, time, pkInterpTarget, kNowTransform);
             NiQuatTransform kInvLast;
-            item.m_kLastValue.Invert(kInvLast);
-            item.m_kDeltaValue = kInvLast * kNowTransform;
-            if (item.m_kDeltaValue.GetTranslate().x != invalid)
-                item.m_kDeltaValue.SetTranslate(item.m_kRefFrame * item.m_kDeltaValue.GetTranslate());
-            item.m_kLastValue = kNowTransform;
+            kAccumItem.m_kLastValue.Invert(kInvLast);
+            kAccumItem.m_kDeltaValue = kInvLast * kNowTransform;
+            if (kAccumItem.m_kDeltaValue.GetTranslate().x != invalid)
+                kAccumItem.m_kDeltaValue.SetTranslate(kAccumItem.m_kRefFrame * kAccumItem.m_kDeltaValue.GetTranslate());
+            kAccumItem.m_kLastValue = kNowTransform;
         }
         m_bReset = false;
     }
     else
     {
-        NiQuatTransform& pose = item.m_kDeltaValue;
+        NiQuatTransform& pose = kAccumItem.m_kDeltaValue;
         pose.m_kTranslate = NiPoint3_ZERO;
         for (unsigned int i = 0; i < 4; ++i)
             memcpy(&pose.m_kRotate.components[i], &NiQuaternion_IDENTITY.components[i], sizeof(float));
         pose.m_fScale = 1.0f;
     }
-    item.m_fLastTime = time;
+    kAccumItem.m_fLastTime = time;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_CalculateValue
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

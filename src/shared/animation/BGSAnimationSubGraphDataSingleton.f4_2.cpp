@@ -283,9 +283,9 @@ void BSTArray<SubGraphData, BSTArrayHeapAllocator>::ConstructItems<const Role&, 
     unsigned aiStartIndex, unsigned aiCount, const Role& aP0, const Keywords& aP1, const Keywords& aP2,
     const BSFixedString& aP3, const AnimationPaths& aP4)
 {
-    SubGraphData* next = static_cast<SubGraphData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) SubGraphData(aP0, aP1, aP2, aP3, aP4);
+    SubGraphData* ploc = static_cast<SubGraphData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) SubGraphData(aP0, aP1, aP2, aP3, aP4);
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSAnimationSubGraphDataSingleton
 

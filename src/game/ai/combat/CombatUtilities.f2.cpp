@@ -1769,7 +1769,7 @@ bool CombatUtilities::CheckNavmeshLocation(
       !arLocation.GetFastNavMeshTriLocation(location))
     return false;
   bool valid = true;
-  float radiusSquared = afRadius * afRadius;
+  float fradiusSquared = afRadius * afRadius;
   BSScrapArray<BSFastNavmeshEdgeHandle> edgeArray(32);
   edgeArray.PushBack(BSFastNavmeshEdgeHandle(location, -1));
   for (unsigned i = 0; i < edgeArray.size; ++i) {
@@ -1788,7 +1788,7 @@ bool CombatUtilities::CheckNavmeshLocation(
         distanceSquared = CombatMathUtilities::CalculateXYDistanceSquared(
             segment, location.Location);
       }
-      if (distanceSquared < radiusSquared) {
+      if (distanceSquared < fradiusSquared) {
         BSFastNavmeshEdgeHandle tested(current, edge), neighbor;
         const EDGE_EXTRA_INFO_TYPE type = BSNavmesh::GetEdgeType(tested);
         if (type != 1 && type != 2 &&
@@ -2164,9 +2164,9 @@ float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 con
             locationVec.y = arLocation.y - apRef->position.y;
             locationVec.z = arLocation.z - apRef->position.z;
             float fvelocityAngle = velocity.GetUnclampedZAngleFromVector();
-            float locationAngle = (locationVec.x == 0.0f && locationVec.y == 0.0f)
+            float flocationAngle = (locationVec.x == 0.0f && locationVec.y == 0.0f)
                 ? fvelocityAngle : locationVec.GetUnclampedZAngleFromVector();
-            float delta = GetAngleDelta(locationAngle, fvelocityAngle);
+            float delta = GetAngleDelta(flocationAngle, fvelocityAngle);
             fangle = delta < 0.0f ? -delta : delta;
         }
     }
@@ -2299,7 +2299,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
                                           CombatRange &arRange,
                                           TESForm *apSecondaryItem) throw() {
   arRange = CombatRange_ZERO;
-  BGSProjectile *projectile = 0;
+  BGSProjectile *pprojectile = 0;
   float speed = 0.f;
   TESForm *item = arItem.pObject;
   if (!item)
@@ -2320,14 +2320,14 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
         TESAmmo *ammo = apSecondaryItem && apSecondaryItem->cFormType == kAMMO
                             ? reinterpret_cast<TESAmmo *>(apSecondaryItem)
                             : 0;
-        projectile = TESObjectWEAP_GetProjectile(weapon.object(), ammo, weapon.data());
+        pprojectile = TESObjectWEAP_GetProjectile(weapon.object(), ammo, weapon.data());
         float mult =
             weapon.object()->WeaponData.eType == 7
                 ? (weapon.data()
                        ? CombatFormulas_GetArrowWeaponSpeedMult(weapon.data()->fSpeed)
                        : CombatFormulas_GetArrowWeaponSpeedMult(weapon.object()->WeaponData.fSpeed))
                 : 1.f;
-        speed = projectile ? mult * projectile->Data_fSpeed : 0.f;
+        speed = pprojectile ? mult * pprojectile->Data_fSpeed : 0.f;
         if ((weapon.data()
                  ? weapon.data()->fOutOfRangeDamageMult
                  : weapon.object()->WeaponData.fOutOfRangeDamageMult) <= 0.f)
@@ -2351,7 +2351,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
       MagicItem *magic = reinterpret_cast<MagicItem *>(item);
       switch (magic->methods->GetDelivery(magic)) {
       case 2:
-        projectile = MagicItem_GetAVEffect(magic)->data_pProjectileBase;
+        pprojectile = MagicItem_GetAVEffect(magic)->data_pProjectileBase;
         break;
       case 3:
       case 4:
@@ -2369,21 +2369,21 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
       break;
     }
     }
-  if (projectile) {
-    float range = CombatUtilities_GetProjectileMaximumRange(projectile, speed);
+  if (pprojectile) {
+    float range = CombatUtilities_GetProjectileMaximumRange(pprojectile, speed);
     arRange.fMaxRange = arRange.fMaxRange > 0 && arRange.fMaxRange < range
                             ? arRange.fMaxRange
                             : range;
     float adjusted =
-        ((projectile->Data_iFlags & 0x7f0000) == 0x20000 ? fCombatProjectileGrenadeMaxRangeMult_uValue_str
+        ((pprojectile->Data_iFlags & 0x7f0000) == 0x20000 ? fCombatProjectileGrenadeMaxRangeMult_uValue_str
                                                    : fCombatProjectileMaxRangeMult_uValue_str) *
         arRange.fMaxRange;
     arRange.fMaxRange = adjusted < fCombatMaximumProjectileRange_uValue_str ? adjusted : fCombatMaximumProjectileRange_uValue_str;
     float minRange = arRange.fMaxRange > fCombatRangedDistance_uValue_str ? fCombatRangedMinimumRange_uValue_str : 0.f;
     arRange.fMinRange =
         arRange.fMinRange > minRange ? arRange.fMinRange : minRange;
-    if (projectile->Data_pExplosionType) {
-      float radius = projectile->Data_pExplosionType->Data_fOuterRadius;
+    if (pprojectile->Data_pExplosionType) {
+      float radius = pprojectile->Data_pExplosionType->Data_fOuterRadius;
       minRange = arRange.fMinRange > radius ? arRange.fMinRange : radius;
       arRange.fMinRange =
           minRange < arRange.fMaxRange ? minRange : arRange.fMaxRange;
@@ -2411,23 +2411,23 @@ extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, v
 {
     void* local = nullptr;
     CombatUtilities_CalculateItemRanges(arAttacker, b, &local);
-    float result;
+    float faccurateRange;
     void* rax = *b;
     if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x2b) {
         uint8_t v = *(reinterpret_cast<uint8_t*>(rax) + 0x2cf);
         uint8_t d = static_cast<uint8_t>(v - 7);
         if ((d & 0xfd) == 0) {
-            result = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
+            faccurateRange = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
             goto done;
         }
     }
-    result = FLT_MAX;
+    faccurateRange = FLT_MAX;
 done:
     float xmm1 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(&local) + 4);
-    if (xmm1 < result) {
-        result = xmm1;
+    if (xmm1 < faccurateRange) {
+        faccurateRange = xmm1;
     }
-    return result;
+    return faccurateRange;
 }
 }   // namespace ns_CombatUtilities_CalculateItemAccurateRange
 

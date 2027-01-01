@@ -34,8 +34,8 @@ DebrisTemplate* GetDebris(const char* nifName, const BSFixedString& matName, con
     if (idx == 0x19)
         return 0;
 
-    uint32_t count = NVFlex_debrisTemplates[idx].mCount;
-    if (count == 0)
+    uint32_t numTemplates = NVFlex_debrisTemplates[idx].mCount;
+    if (numTemplates == 0)
         return 0;
 
     float maxWeight = 1.0f;
@@ -47,14 +47,14 @@ DebrisTemplate* GetDebris(const char* nifName, const BSFixedString& matName, con
     float r = BSRandom_Float(0.0f, maxWeight);
     DebrisList* arr = &NVFlex_debrisTemplates[idx];
     uint32_t i = 0;
-    for (; i < count; ++i)
+    for (; i < numTemplates; ++i)
     {
         r -= arr->mData[i]->frequency;
         if (r < 0.0f)
             break;
     }
-    if (i == count)
-        i = count - 1;
+    if (i == numTemplates)
+        i = numTemplates - 1;
     return arr->mData[i];
 }
 
@@ -105,20 +105,20 @@ DebrisTemplate* GetDebrisFromType(DebrisType type)
     if (type == DebrisType_Count)
         return 0;
 
-    unsigned int count = NVFlex_debrisTemplates[type].count;
-    if (!count)
+    unsigned int numTemplates = NVFlex_debrisTemplates[type].count;
+    if (!numTemplates)
         return 0;
 
     float chance = BSRandom::Float(0.0f, 1.0f);
     unsigned int index = 0;
-    for (; index < count; ++index)
+    for (; index < numTemplates; ++index)
     {
         chance -= NVFlex_debrisTemplates[type].templates[index]->frequency;
         if (0.0f > chance)
             break;
     }
-    if (index == count)
-        index = count - 1;
+    if (index == numTemplates)
+        index = numTemplates - 1;
     return NVFlex_debrisTemplates[type].templates[index];
 }
 

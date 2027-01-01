@@ -1863,9 +1863,9 @@ struct CombatBehaviorStack
 // Pops the top entry: destroys it and moves the top back by its padded size.
 void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorContextBlock()
 {
-    uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee()->nameLength + 3) & ~3u) + 0x70;
-    CombatBehaviorContextMelee_dtor(pBuffer + (uiSize - size));
-    uiSize -= (size + 3) & ~3u;
+    uint32_t uiobjectSize = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee()->nameLength + 3) & ~3u) + 0x70;
+    CombatBehaviorContextMelee_dtor(pBuffer + (uiSize - uiobjectSize));
+    uiSize -= (uiobjectSize + 3) & ~3u;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextBlock
 

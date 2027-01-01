@@ -2888,13 +2888,13 @@ namespace hkcdSimdTreeUtils {
                 hkIntVector zero;
                 zero.setZero();
                 if ((unsigned long long)stackSize >= 2) {
-                    const hkcdSimdTree::Node& n0 = nodes[top[-2]];
+                    const hkcdSimdTree::Node& node0 = nodes[top[-2]];
                     const hkcdSimdTree::Node& node1 = nodes[top[-1]];
 
                     hkIntVector sh0;
                     hkVector4fComparison isInt0;
-                    decodeNodeData(n0.m_data, zero, sh0, isInt0);
-                    hkVector4fComparison ov0 = aabb.overlaps_aabb_1v4(n0);
+                    decodeNodeData(node0.m_data, zero, sh0, isInt0);
+                    hkVector4fComparison ov0 = aabb.overlaps_aabb_1v4(node0);
                     hkVector4fComparison ovInt0, ovLeaf0;
                     splitOverlap(ov0, isInt0, ovInt0, ovLeaf0);
                     hkIntVector intIds0;

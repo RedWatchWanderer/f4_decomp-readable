@@ -602,10 +602,10 @@ struct Item48SmallArray
 
 void Item48SmallArray::FillItems(uint32_t aiStartIndex, uint32_t aiCount, Item48 aP0)
 {
-    Item48* item = GetData() + aiStartIndex;
+    Item48* ploc = GetData() + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        ::new (item) Item48(aP0);
-        ++item;
+        ::new (ploc) Item48(aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_576
@@ -681,9 +681,9 @@ template <> template <>
 // src: PC_PDB_2019 0x142557190
 void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::ConstructItems<BSPathingLocation, ActionPointer>(unsigned aiStartIndex, unsigned aiCount, BSPathingLocation aP0, ActionPointer aP1)
 {
-    BSPathingNode* next = static_cast<BSPathingNode*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSPathingNode(aP0, aP1);
+    BSPathingNode* ploc = static_cast<BSPathingNode*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSPathingNode(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_MovementMessage
 
@@ -818,10 +818,10 @@ bool BSTArray<T, BSTSmallArrayHeapAllocator<N> >::CopyTo(BSTArray<T2, Allocator2
         const uint32_t uiCapacity = arDestArray.capacity;
         if (uiCapacity >= size ||
             arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<Allocator2>(&arDestArray), uiCapacity, size, sizeof(T2))) {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t uiIndex = 0;
             for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = *it;
                 else
                     arDestArray.Add(*it);

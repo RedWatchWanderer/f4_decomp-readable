@@ -218,8 +218,8 @@ void FaceEmotionalIdles::ReadFromFilename(const char* fileName)
             uint32_t size = stream->totalSize;
             pRawData = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
             size = stream->totalSize;
-            uint64_t bytesRead = 0;
-            if (!(stream->flags & 1) && stream->DoRead(pRawData, size, bytesRead) == BSResource::kNone) {
+            uint64_t totalRead = 0;
+            if (!(stream->flags & 1) && stream->DoRead(pRawData, size, totalRead) == BSResource::kNone) {
                 if (SetupStateMachineData_uchar_uint(pRawData, stream->totalSize)) {
                     delete[] pRawData;
                 }

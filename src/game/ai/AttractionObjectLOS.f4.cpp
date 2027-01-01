@@ -601,8 +601,8 @@ void AttractionObjectLOSManager::ProcessAttractionObjectLOSQueue() {
                 hkVector4f hkdestination = ToHavok(destination);
                 pickRes.SetStartEnd(hkorigin, hkdestination);
                 NiAVObject *phit = tes_2->Pick(pickRes);
-                TESObjectREFR *pref = phit ? TESObjectREFR::FindReferenceFor3D(phit) : 0;
-                bool bresult = pref == sptarget || !phit;
+                TESObjectREFR *phitref = phit ? TESObjectREFR::FindReferenceFor3D(phit) : 0;
+                bool bresult = phitref == sptarget || !phit;
                 pentry->bVisible = bresult;
                 if (bresult)
                     pentry->fExpiration = fAttractionObjectRememberVisible.uValue.f + AITimer_fTimer;

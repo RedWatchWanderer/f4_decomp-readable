@@ -802,23 +802,23 @@ bool GatherPreloadAnimations(const TESRace& arRaceC, const TESObjectREFR& arActo
 
             EVENT_COLLECT_FILTER filter;
 
-            bool bCollected = CollectQualifyingIdlesForBehaviors(rootDataA, arRaceC.GetFormID(), DO_ACTION_LARGE_MOVEMENT_DELTA, &arActorC, 0, &filter,
+            bool bfoundAnims = CollectQualifyingIdlesForBehaviors(rootDataA, arRaceC.GetFormID(), DO_ACTION_LARGE_MOVEMENT_DELTA, &arActorC, 0, &filter,
                                                                  false, largeMovementDeltaIdleA);
 
             NiPointer<TESObjectREFR> pTempRefr(new TESObjectREFR);
             pTempRefr->SetTemporary();
 
             pTempRefr->SetObjectReference(StimpakObject_pForm);
-            bCollected |= CollectQualifyingIdlesForBehaviors(rootDataA, arRaceC.GetFormID(), DO_ACTION_ACTIVATE, &arActorC, pTempRefr, &filter, false,
+            bfoundAnims |= CollectQualifyingIdlesForBehaviors(rootDataA, arRaceC.GetFormID(), DO_ACTION_ACTIVATE, &arActorC, pTempRefr, &filter, false,
                                                              largeMovementDeltaIdleA);
 
             pTempRefr->SetObjectReference(StealthBoyObject_pForm);
-            bCollected |= CollectQualifyingIdlesForBehaviors(rootDataA, arRaceC.GetFormID(), DO_ACTION_ACTIVATE, &arActorC, pTempRefr, &filter, false,
+            bfoundAnims |= CollectQualifyingIdlesForBehaviors(rootDataA, arRaceC.GetFormID(), DO_ACTION_ACTIVATE, &arActorC, pTempRefr, &filter, false,
                                                              largeMovementDeltaIdleA);
 
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(pTempRefr->GetHandle());
 
-            if (bCollected)
+            if (bfoundAnims)
             {
                 for (CollectQualifyingIdlesHelperData& rIdleData : largeMovementDeltaIdleA)
                 {

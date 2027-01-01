@@ -229,7 +229,7 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     __int64 v1013;
     float v1014;
     float v_lh1;
-    unsigned int v1015;
+    unsigned int i;
     __int64 v1016;
     __int64 v1017;
     __int64 v1018;
@@ -268,11 +268,11 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)(v1011));
     v1012 = (float)(v1014);
     LocalL:;
-    v1015 = (unsigned int)((unsigned int)(v1009));
+    i = (unsigned int)((unsigned int)(v1009));
     if ((unsigned int)*(int*)((char*)((__int64)(self)) + 40) > v1011) {
         do {
             v1016 = (__int64)(*(__int64*)((char*)(v1013) + 24));
-            v1017 = (unsigned int)(v1015);
+            v1017 = (unsigned int)(i);
             v1018 = (__int64)(*(__int64*)((char*)(v1016) + (v1017)*8));
             if (v1018 != (__int64)0) {
                 v1019 = (__int64)(*(__int64*)((char*)(v1018) + 40));
@@ -326,8 +326,8 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
                 v_lh1 = (float)(v1012);
                 BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples((__int64)(v1069), (__int64)(v1068));
             }
-            v1015 = (unsigned int)(v1015 + (unsigned int)1);
-        } while (v1015 < (unsigned int)*(int*)((char*)(v1013) + 40));
+            i = (unsigned int)(i + (unsigned int)1);
+        } while (i < (unsigned int)*(int*)((char*)(v1013) + 40));
     }
     LCopy:;
     return;

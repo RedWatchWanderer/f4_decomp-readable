@@ -3851,18 +3851,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x150);
-			made = memory ? (CombatPath*)CombatPath_InvestigateLocation_ctor((CombatPathGeneric*)memory, apActor, arRequest, (const CombatPathDestinationLocation*)arDestination, (void*)aParameters.Flags) : 0;
+			ppath = memory ? (CombatPath*)CombatPath_InvestigateLocation_ctor((CombatPathGeneric*)memory, apActor, arRequest, (const CombatPathDestinationLocation*)arDestination, (void*)aParameters.Flags) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xF8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorSearch_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -3870,16 +3870,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestig
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x118);
-			made = memory ? CombatPathT_ctor_CombatBehaviorSearch_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xC0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorSearch_15(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_15(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation
 
@@ -3932,18 +3932,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x140);
-			made = memory ? CombatPathT_ctor_CombatBehaviorSearch(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xE8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorSearch_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -3951,16 +3951,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch(A
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatBehaviorSearch_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorSearch_17(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_17(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch
 
@@ -14844,8 +14844,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(void* o
 void CombatStaticBlackboard_dtor_CombatBehaviorContextSearch(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            CombatStaticBlackboardMemberBase* pmember = static_cast<CombatStaticBlackboardMemberBase**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            CombatStaticBlackboardMemberBase* pmember = static_cast<CombatStaticBlackboardMemberBase**>(children->allocator.data)[i];
             pmember->Visit(static_cast<char*>(object) + pmember->uiOffset);
         }
     }

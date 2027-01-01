@@ -72,11 +72,11 @@ struct CombatEventHandler {
 void CombatEventHandler::DropAllRunningData() {
     TLSAutoTag tag(0x12);
     {
-        BSAutoLock<BSSpinLock> guard(HitLock);
+        BSAutoLock<BSSpinLock> autoLock(HitLock);
         BSTScatterTableBase_KillTable_HitRegistrationList(m_38, BSTScatterTableKernel_NoOpFunctor_HitRegistrationList, false);
     }
     {
-        BSAutoLock<BSSpinLock> guard(MagicEffectApplyLock);
+        BSAutoLock<BSSpinLock> autoLock(MagicEffectApplyLock);
         BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(m_70, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList, false);
     }
     {
@@ -170,22 +170,22 @@ bool CombatEventHandler::GameScript_CombatEventHandler_SaveGame(Unknown_Arg* aSa
     handleSave.aHandleReaderWriter = aHandleReaderWriter;
     handleSave.arStorage = arStorage;
     uint64_t handleSort;
-    bool result;
+    bool bretVal;
     {
         Locker locker(&HitLock);
-        result = list30.GameScript_SaveMap_HitRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
+        bretVal = list30.GameScript_SaveMap_HitRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
     }
-    if (result) {
+    if (bretVal) {
         {
             Locker locker(&MagicEffectApplyLock);
-            result = list68.GameScript_SaveMap_MagicEffectApplyRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
+            bretVal = list68.GameScript_SaveMap_MagicEffectApplyRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
         }
-        if (result) {
+        if (bretVal) {
             Locker locker(&RadiationDamageLock);
-            result = listA0.GameScript_SaveMap_RadiationDamageRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
+            bretVal = listA0.GameScript_SaveMap_RadiationDamageRegistrationList(&handleSort, &handleSave, aSaveLoadInterface, aHandleReaderWriter, arStorage);
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_GameScript_CombatEventHandler_SaveGame
 
@@ -231,20 +231,20 @@ bool GameScript_CombatEventHandler::TargetFunc(void* aSaveLoadInterface, void* a
     Pair handleLoad;
     handleLoad.aHandleReaderWriter = aHandleReaderWriter;
     handleLoad.aStorage = aStorage;
-    bool ok;
+    bool bretVal;
     {
         LockGuard g1(&HitLock);
-        ok = GameScript_LoadMap_HitRegistrationList(HitEvents, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
+        bretVal = GameScript_LoadMap_HitRegistrationList(HitEvents, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
     }
-    if (ok) {
+    if (bretVal) {
         LockGuard g2(&MagicEffectApplyLock);
-        ok = GameScript_LoadMap_MagicEffectApplyRegistrationList(MagicEffectApplyEvents, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
+        bretVal = GameScript_LoadMap_MagicEffectApplyRegistrationList(MagicEffectApplyEvents, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
     }
-    if (ok && aLoadVersion >= 4) {
+    if (bretVal && aLoadVersion >= 4) {
         LockGuard g3(&RadiationDamageLock);
-        ok = GameScript_LoadMap_RadiationDamageRegistrationList(RadiationDamageEvents, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
+        bretVal = GameScript_LoadMap_RadiationDamageRegistrationList(RadiationDamageEvents, &handleLoad, aSaveLoadInterface, aHandleReaderWriter, aStorage, arDataValid);
     }
-    return ok;
+    return bretVal;
 }
 }   // namespace ns_GameScript_CombatEventHandler_LoadGame
 
@@ -1439,8 +1439,8 @@ namespace GameScript
             }
             else
             {
-                const TESObjectREFR* pRef = apFormToCheck->AsReference();
-                if (pRef)
+                const TESObjectREFR* pref = apFormToCheck->AsReference();
+                if (pref)
                 {
                     uint32_t ehandleType = 0;
                     if (aHandlePolicy.GetHandleType(ahFormToCheckAgainst, ehandleType))
@@ -1448,20 +1448,20 @@ namespace GameScript
                         if (ehandleType == 0xa1)
                         {
                             const BGSRefAlias* pAlias = static_cast<const BGSRefAlias*>(aHandlePolicy.GetObjectForHandle(0xa1, ahFormToCheckAgainst));
-                            TESQuest* pQuest = pAlias ? pAlias->GetOwningQuest() : 0;
-                            if (pQuest)
+                            TESQuest* pquest = pAlias ? pAlias->GetOwningQuest() : 0;
+                            if (pquest)
                             {
-                                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > paliasedObj(pQuest->GetAliasedRef(pAlias->uiAliasID));
+                                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > paliasedObj(pquest->GetAliasedRef(pAlias->uiAliasID));
                                 if (paliasedObj)
-                                    bretVal = paliasedObj->uiFormID == pRef->uiFormID;
+                                    bretVal = paliasedObj->uiFormID == pref->uiFormID;
                             }
                         }
                         else if (ehandleType == 0xa5)
                         {
                             const BGSRefCollectionAlias* pCollection = static_cast<const BGSRefCollectionAlias*>(aHandlePolicy.GetObjectForHandle(0xa5, ahFormToCheckAgainst));
-                            TESQuest* pQuest = pCollection ? pCollection->GetOwningQuest() : 0;
-                            if (pQuest)
-                                bretVal = pQuest->FindRefInCollectionAlias(*pCollection, *TESForm::GetFormByNumericID(pRef->uiFormID)->AsReference()) != 0xffffffff;
+                            TESQuest* pquest = pCollection ? pCollection->GetOwningQuest() : 0;
+                            if (pquest)
+                                bretVal = pquest->FindRefInCollectionAlias(*pCollection, *TESForm::GetFormByNumericID(pref->uiFormID)->AsReference()) != 0xffffffff;
                         }
                     }
                 }
@@ -1925,18 +1925,18 @@ public:
 };
 
 void MagicEffectApplyFilterSet::RemoveFilter(uint64_t ahCasterFilter, const TESForm* apEffectFilter, bool abMatchFilter) {
-    MagicEffectApplyFilter kTarget;
-    kTarget.hCasterFilter = ahCasterFilter;
-    kTarget.uiEffectFormID = apEffectFilter ? apEffectFilter->iFormID : 0;
-    kTarget.bMatchFilter = abMatchFilter;
+    MagicEffectApplyFilter filterToRemove;
+    filterToRemove.hCasterFilter = ahCasterFilter;
+    filterToRemove.uiEffectFormID = apEffectFilter ? apEffectFilter->iFormID : 0;
+    filterToRemove.bMatchFilter = abMatchFilter;
 
     BSTArray<MagicEffectApplyFilter>::iterator kIter = Filters.begin();
     ForEachResult eResult = kContinue;
 
     while (kIter != Filters.end() && eResult == kContinue) {
-        bool bMatch = kIter->hCasterFilter == kTarget.hCasterFilter &&
-                      kIter->uiEffectFormID == kTarget.uiEffectFormID &&
-                      kIter->bMatchFilter == kTarget.bMatchFilter;
+        bool bMatch = kIter->hCasterFilter == filterToRemove.hCasterFilter &&
+                      kIter->uiEffectFormID == filterToRemove.uiEffectFormID &&
+                      kIter->bMatchFilter == filterToRemove.bMatchFilter;
         eResult = bMatch ? kAbort : kContinue;
         if (bMatch) {
             kIter = Filters.erase(kIter);
@@ -4893,21 +4893,21 @@ struct HitFilterArray : public BSTArray<HitFilter>
 // src: reasoned 0x1412f46a0 (no symbol: a BSTArray ConditionalRemove instance; the type names are PC_PDB_2019)
 void HitFilterArray::BSTArray_ConditionalRemove_lambda_20562221(const EqualHitFilterFinder& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<HitFilter> it = begin();
+    BSTArrayIterator<HitFilter> curr = begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_20562221
@@ -5031,21 +5031,21 @@ struct HitFilterArray : public BSTArray<HitFilter>
 // src: reasoned 0x1412f48a0 (no symbol: a BSTArray ConditionalRemove instance; the type names are PC_PDB_2019)
 void HitFilterArray::BSTArray_ConditionalRemove_lambda_e57b1db8(const ObjectHitFilterMatcher& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<HitFilter> it = begin();
+    BSTArrayIterator<HitFilter> curr = begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_e57b1db8
@@ -5301,10 +5301,10 @@ public:
 void LocalBSTArray<Entry>::BSTArray_ConditionalRemove_lambda_bcbb4052(const RemoveFunctor& aFunctor, bool abRemoveFast)
 {
     iterator it = begin();
-    int eContinue = 1;
-    while (it != end() && eContinue == 1)
+    int eResult = 1;
+    while (it != end() && eResult == 1)
     {
-        if (aFunctor(*it, eContinue))
+        if (aFunctor(*it, eResult))
         {
             if (abRemoveFast)
             {
@@ -5918,12 +5918,12 @@ void GetFromMapCallAndClear(
   BSTSmartPointer<Internal::HitRegistrationList, BSTSmartPointerIntrusiveRefCount>
       pvalue;
   if (arMap.GetValue(arKeyToFind, pvalue)) {
-    bool bRemove = !pvalue;
-    if (!bRemove) {
+    bool bcleanup = !pvalue;
+    if (!bcleanup) {
       aFunctor(pvalue);
-      bRemove = pvalue->QEmpty();
+      bcleanup = pvalue->QEmpty();
     }
-    if (bRemove)
+    if (bcleanup)
       arMap.RemoveAt(arKeyToFind);
   }
 }
@@ -6198,12 +6198,12 @@ void GetFromMapCallAndClear(
   BSTSmartPointer<Internal::MagicEffectApplyRegistrationList, BSTSmartPointerIntrusiveRefCount>
       pvalue;
   if (arMap.GetValue(arKeyToFind, pvalue)) {
-    bool bRemove = !pvalue;
-    if (!bRemove) {
+    bool bcleanup = !pvalue;
+    if (!bcleanup) {
       aFunctor(pvalue);
-      bRemove = pvalue->QEmpty();
+      bcleanup = pvalue->QEmpty();
     }
-    if (bRemove)
+    if (bcleanup)
       arMap.RemoveAt(arKeyToFind);
   }
 }
@@ -6326,12 +6326,12 @@ void GameScript_GetFromMapCallAndClear_lambda_dea6f23c(Owner* arMap, const uint6
     ListRef list;
     uint32_t h[3];
     if (GetFromMap(map, arKeyToFind, list, h[0])) {
-        bool empty = (list.ptr == 0);
-        if (!empty) {
+        bool bcleanup = (list.ptr == 0);
+        if (!bcleanup) {
             RemoveObject(list.ptr->objects, *aFunctor->apObject, h[1]);
-            empty = list.ptr->objects.IsEmpty();
+            bcleanup = list.ptr->objects.IsEmpty();
         }
-        if (empty) {
+        if (bcleanup) {
             BSCRC32::GenerateCRC(h[2], *arKeyToFind, 0);
             AlwaysMatchFunctor match;
             BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList(map, map->entries, h[2], arKeyToFind, match);
@@ -6608,12 +6608,12 @@ void GetFromMapCallAndClear(
   BSTSmartPointer<Internal::RadiationDamageRegistrationList, BSTSmartPointerIntrusiveRefCount>
       pvalue;
   if (arMap.GetValue(arKeyToFind, pvalue)) {
-    bool bRemove = !pvalue;
-    if (!bRemove) {
+    bool bcleanup = !pvalue;
+    if (!bcleanup) {
       aFunctor(pvalue);
-      bRemove = pvalue->QEmpty();
+      bcleanup = pvalue->QEmpty();
     }
-    if (bRemove)
+    if (bcleanup)
       arMap.RemoveAt(arKeyToFind);
   }
 }
@@ -8495,22 +8495,22 @@ bool GameScript_LoadMap_HitRegistrationList(BSTHashMap<unsigned __int64, ListPtr
     bool& arDataValid)
 {
     uint32_t valueCount = 0;
-    bool bResult = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
+    bool retVal = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
     aMapToLoad.Reserve(valueCount);
     unsigned __int64 key;
-    for (uint32_t i = 0; bResult && i < valueCount; ++i) {
+    for (uint32_t i = 0; retVal && i < valueCount; ++i) {
         bool entryValid = true;
-        bResult = aLoadKeyFunctor(key);
-        if (bResult) {
+        retVal = aLoadKeyFunctor(key);
+        if (retVal) {
             GameScript::Internal::HitRegistrationList* pnewValue = new GameScript::Internal::HitRegistrationList;
             ListPtr spnewValue(pnewValue);
-            bResult = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
-            if (bResult && entryValid && !pnewValue->RegistrationMap.QEmpty())
+            retVal = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (retVal && entryValid && !pnewValue->RegistrationMap.QEmpty())
                 aMapToLoad.SetAt(key, spnewValue);
         }
         arDataValid = arDataValid && entryValid;
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_LoadMap_HitRegistrationList
 
@@ -8898,22 +8898,22 @@ bool GameScript_LoadMap_MagicEffectApplyRegistrationList(BSTHashMap<unsigned __i
     bool& arDataValid)
 {
     uint32_t valueCount = 0;
-    bool bResult = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
+    bool retVal = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
     aMapToLoad.Reserve(valueCount);
     unsigned __int64 key;
-    for (uint32_t i = 0; bResult && i < valueCount; ++i) {
+    for (uint32_t i = 0; retVal && i < valueCount; ++i) {
         bool entryValid = true;
-        bResult = aLoadKeyFunctor(key);
-        if (bResult) {
+        retVal = aLoadKeyFunctor(key);
+        if (retVal) {
             GameScript::Internal::MagicEffectApplyRegistrationList* pnewValue = new GameScript::Internal::MagicEffectApplyRegistrationList;
             ListPtr spnewValue(pnewValue);
-            bResult = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
-            if (bResult && entryValid && !pnewValue->RegistrationMap.QEmpty())
+            retVal = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (retVal && entryValid && !pnewValue->RegistrationMap.QEmpty())
                 aMapToLoad.SetAt(key, spnewValue);
         }
         arDataValid = arDataValid && entryValid;
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_LoadMap_MagicEffectApplyRegistrationList
 
@@ -9195,13 +9195,13 @@ void GameScript_UnregisterForAllEvents_HitRegistrationList(const BSTSmartPointer
 		BSTSmartPointer<GameScript::Internal::HitRegistrationList> spList;
 		if (arMap.kTable.GetAt(ahTarget, spList))
 		{
-			bool bRemove = !spList;
-			if (!bRemove)
+			bool bcleanup = !spList;
+			if (!bcleanup)
 			{
 				spList->RemoveAllRegistrations(apObject);
-				bRemove = spList->IsEmpty();
+				bcleanup = spList->IsEmpty();
 			}
-			if (bRemove)
+			if (bcleanup)
 				arMap.kTable.Remove(ahTarget);
 		}
 	}
@@ -9491,13 +9491,13 @@ void GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(const BS
 		BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList> spList;
 		if (arMap.kTable.GetAt(ahTarget, spList))
 		{
-			bool bRemove = !spList;
-			if (!bRemove)
+			bool bcleanup = !spList;
+			if (!bcleanup)
 			{
 				spList->RemoveAllRegistrations(apObject);
-				bRemove = spList->IsEmpty();
+				bcleanup = spList->IsEmpty();
 			}
-			if (bRemove)
+			if (bcleanup)
 				arMap.kTable.Remove(ahTarget);
 		}
 	}
@@ -9787,13 +9787,13 @@ void GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList(const BST
 		BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList> spList;
 		if (arMap.kTable.GetAt(ahTarget, spList))
 		{
-			bool bRemove = !spList;
-			if (!bRemove)
+			bool bcleanup = !spList;
+			if (!bcleanup)
 			{
 				spList->RemoveAllRegistrations(apObject);
-				bRemove = spList->IsEmpty();
+				bcleanup = spList->IsEmpty();
 			}
-			if (bRemove)
+			if (bcleanup)
 				arMap.kTable.Remove(ahTarget);
 		}
 	}

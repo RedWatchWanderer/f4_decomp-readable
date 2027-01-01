@@ -545,14 +545,14 @@ void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(SaveWriter* apFile) const
 {
     const uint32_t icount = iCurrentIndex - 1;
     SaveGameDataToFileFunction(apFile, &icount, sizeof(icount));
-    for (uint32_t id = 1; id < iCurrentIndex; ++id)
+    for (uint32_t i = 1; i < iCurrentIndex; ++i)
     {
         uint32_t mappedId;
-        if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id))
-            mappedId = id;
+        if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, i))
+            mappedId = i;
         else
         {
-            if (!FindMappedId(id, mappedId))
+            if (!FindMappedId(i, mappedId))
                 mappedId = 0;
         }
         WriteId(apFile, mappedId);

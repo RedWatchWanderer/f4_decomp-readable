@@ -191,12 +191,12 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
   if (!percent)
     return false;
   const char *keys = percent->m_pkKeys;
-  unsigned count = percent->m_uiNumKeys;
+  unsigned uiNumPctKeys = percent->m_uiNumKeys;
   int type = percent->m_eType;
   unsigned char stride = percent->m_ucKeySize;
   if (!keys || !path || !path->m_pkKeys)
     return false;
-  float fPct = NiFloatKey_GenInterp(sampleTime, keys, type, count, lastIndex, stride);
+  float fPct = NiFloatKey_GenInterp(sampleTime, keys, type, uiNumPctKeys, lastIndex, stride);
   unsigned ui1, second;
   struct Sample {
     float fraction;

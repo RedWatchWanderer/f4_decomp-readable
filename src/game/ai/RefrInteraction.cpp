@@ -796,8 +796,8 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
             pprocess->ReleaseFurnitureSubGraphs(*apActor, true, false);
         }
         NiPointer<TESObjectREFR> sptarget(ObjectRefHandle(arspInteraction.ptr->hTargetRefr));
-        BGSAction *action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[138];
-        TESActionData actionData(ActionInput::Normal, apActor, action, sptarget.ptr, 0.0f);
+        BGSAction *paction = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[138];
+        TESActionData actionData(ActionInput::Normal, apActor, paction, sptarget.ptr, 0.0f);
         bool started;
         RefrInteraction *interaction;
         SYNC_STATUS status = SYNC_FAILED;
@@ -810,7 +810,7 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
             if (abInstant && status == SYNC_DONE)
                 interaction->BeginInteractionFinalizeImpl();
             started = true;
-            TESActionData targetActionData(ActionInput::Normal, sptarget.ptr, action, apActor, 0.0f);
+            TESActionData targetActionData(ActionInput::Normal, sptarget.ptr, paction, apActor, 0.0f);
             targetActionData.DoIt();
         } else
             started = false;
@@ -2238,12 +2238,12 @@ struct EntryCollection {
 
 void TESObjectREFR_ForEachInteraction_lambda_e333792d(void* owner, void* aFunc)
 {
-    void* entries = TESObjectREFR_GetInteractionExtra(owner);
-    if (entries)
+    void* pinteractionExtra = TESObjectREFR_GetInteractionExtra(owner);
+    if (pinteractionExtra)
     {
         BSSpinLock* lock = &ExtraInteraction_Lock;
         BSSpinLock_Lock(lock, 0);
-        BSTArray_ForEach_lambda_e333792d(&((EntryCollection*)entries)->entries, &aFunc);
+        BSTArray_ForEach_lambda_e333792d(&((EntryCollection*)pinteractionExtra)->entries, &aFunc);
 
         long count = (long)lock->lockCount;
         long next = count - 1;
@@ -2407,21 +2407,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_RefrInteraction_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction_2
 

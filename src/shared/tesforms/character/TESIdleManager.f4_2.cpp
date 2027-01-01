@@ -432,10 +432,10 @@ bool TESIdleManager::GetIdleAnimRootOverrides(const TESObjectREFR& arRefr, BSScr
     BSScrapArray<BSFixedString> idleOverrideA(16);
     bool result = false;
     if (arRefr.GetBehaviorRootNameOverrides(idleOverrideA)) {
-        for (uint32_t i = 0; i < idleOverrideA.size; ++i) {
-            IDLE_ANIM_ROOT* root = GetIdleAnimRoot(idleOverrideA[i].QString());
-            if (root) {
-                result = arOverrideA.GetItemIndex(root) != 0xffffffff || arOverrideA.Add(root) != 0xffffffff || result;
+        for (uint32_t ui = 0; ui < idleOverrideA.size; ++ui) {
+            IDLE_ANIM_ROOT* proot = GetIdleAnimRoot(idleOverrideA[ui].QString());
+            if (proot) {
+                result = arOverrideA.GetItemIndex(proot) != 0xffffffff || arOverrideA.Add(proot) != 0xffffffff || result;
             }
         }
     }
@@ -562,12 +562,12 @@ bool TESIdleManager::HasAction(const TESObjectREFR* apActionRef, const BGSAction
     bool hasAction = false;
     IdleAnimRootArray overrideA(0x10);
     TESIdleManager_GetIdleAnimRootOverrides(this, apActionRef, &overrideA);
-    for (uint32_t i = 0; i < overrideA.size; ++i)
+    for (uint32_t ui = 0; ui < overrideA.size; ++ui)
     {
         if (hasAction)
             break;
 
-        IDLE_ANIM_ROOT* pRoot = overrideA[i];
+        IDLE_ANIM_ROOT* pRoot = overrideA[ui];
         hasAction = pRoot != nullptr && NiFormArray_GetFormAt(&pRoot->ActionAnimA, apAction->uiIndex) != nullptr;
     }
     return hasAction;

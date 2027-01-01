@@ -155,11 +155,11 @@ void GridCellArray::AttachAllLand3D()
         AutoMemContext memContext(MC_LAND, true, 0, 0);
         uint32_t idim = length;
         for (uint32_t ix = 0; ix < idim; ++ix) {
-            for (uint32_t y = 0; y < idim; ++y) {
-                GridCell* gridCell = Get(ix, y);
-                if (gridCell && gridCell->pCell) {
-                    gridCell->pCell->GetLand()->Attach3D(true);
-                    gridCell->pCell->SetupCellHfCollision();
+            for (uint32_t iy = 0; iy < idim; ++iy) {
+                GridCell* pgc = Get(ix, iy);
+                if (pgc && pgc->pCell) {
+                    pgc->pCell->GetLand()->Attach3D(true);
+                    pgc->pCell->SetupCellHfCollision();
                 }
             }
         }

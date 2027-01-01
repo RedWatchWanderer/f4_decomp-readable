@@ -104,7 +104,7 @@ struct NiObject
 void* NiObject::Clone()
 {
     RequestData kCloning;
-    void* result = CreateClone(kCloning);
+    void* pClone = CreateClone(kCloning);
     ProcessClone(kCloning);
-    return result;
+    return pClone;
 }

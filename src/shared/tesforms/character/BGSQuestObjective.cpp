@@ -291,17 +291,17 @@ void BGSLocalizedString_LoadChunk(Target* target, Reader* reader);
 
 void BGSQuestObjective_Load(Target* target, Reader* reader)
 {
-    uint32_t tag = TESFile_GetTESChunk(reader);
-    if (tag == 0)
+    uint32_t chunkid = TESFile_GetTESChunk(reader);
+    if (chunkid == 0)
         return;
 
     for (;;) {
-        switch (tag) {
+        switch (chunkid) {
         case 0x4A424F51u:
             if (reader->m_actualChunkSize == 4) {
-                uint32_t buffer = 0;
-                TESFile_GetChunkData_uint(reader, &buffer, 4);
-                target->usIndex = (uint16_t)buffer;
+                uint32_t itemp = 0;
+                TESFile_GetChunkData_uint(reader, &itemp, 4);
+                target->usIndex = (uint16_t)itemp;
             } else {
                 TESFile_GetChunkData_uint(reader, &target->usIndex, 2);
             }
@@ -315,8 +315,8 @@ void BGSQuestObjective_Load(Target* target, Reader* reader)
         }
         if (!TESFile_NextChunk(reader))
             return;
-        tag = TESFile_GetTESChunk(reader);
-        if (tag == 0)
+        chunkid = TESFile_GetTESChunk(reader);
+        if (chunkid == 0)
             return;
     }
 }
@@ -1084,8 +1084,8 @@ uint32_t Find_ObjectiveState_Event_ArrayEqualFunctor(const ReferenceArray* refer
 {
     const uint32_t missing = uint32_t(-1);
     uint32_t result = missing;
-    const uint32_t count = references->size;
-    for (uint32_t index = first; index < count && result == missing; ++index)
+    const uint32_t isize = references->size;
+    for (uint32_t index = first; index < isize && result == missing; ++index)
     {
         if (references->entries[index] == target)
         {
@@ -1117,10 +1117,10 @@ int32_t Find_BSTEventSink_ObjectiveState_Event(BSTArray_BSTEventSink_ObjectiveSt
 
 // @f4 0x1405781d0  bscore/bstarrayalg.h:197
 int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -1863,15 +1863,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add
 
@@ -1898,12 +1898,12 @@ uint32_t BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add(ScrapPointerArray* ar
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add
 
@@ -1918,15 +1918,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Add
 
@@ -2120,9 +2120,9 @@ void BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clear(BSTObjec
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }

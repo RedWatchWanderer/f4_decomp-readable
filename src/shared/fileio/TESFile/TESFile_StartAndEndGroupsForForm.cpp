@@ -73,13 +73,13 @@ void TESFile::StartAndEndGroupsForForm(TESForm* apForm) {
     }
 
     FORM_GROUP* pstopgroup = 0;
-    BSSimpleList<FORM_GROUP*>* pNode = &m_grouplist;
-    while (pNode) {
-        FORM_GROUP* pGroup = pNode->m_item;
+    BSSimpleList<FORM_GROUP*>* pgrouplist = &m_grouplist;
+    while (pgrouplist) {
+        FORM_GROUP* pGroup = pgrouplist->m_item;
         if (pGroup && !apForm->BelongsInGroup(&pGroup->GroupData, true, true)) {
             pstopgroup = pGroup;
         }
-        pNode = pNode->m_pkNext;
+        pgrouplist = pgrouplist->m_pkNext;
     }
 
     if (pstopgroup) {

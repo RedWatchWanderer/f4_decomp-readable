@@ -87,10 +87,10 @@ void ExtraDataList::SetCollisionData(CollisionData* apCollisionData)
     if (apCollisionData) {
         ExtraCollisionData* pExtra = static_cast<ExtraCollisionData*>(ExtraDataList_GetExtraData(this, kExtraData_CollisionData));
         if (pExtra) {
-            CollisionData* pOld = pExtra->pCollisionData;
-            if (pOld != apCollisionData) {
+            CollisionData* old = pExtra->pCollisionData;
+            if (old != apCollisionData) {
                 pExtra->pCollisionData = apCollisionData;
-                FreeDefaultAlignedAllocation(pOld);
+                FreeDefaultAlignedAllocation(old);
             }
         } else {
             AddExtra(new ExtraCollisionData(apCollisionData));

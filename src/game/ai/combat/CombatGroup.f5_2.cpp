@@ -350,8 +350,8 @@ void CombatGroup::UpdateSearch()
             }
             else
             {
-                const uint32_t targetCount = TargetArray.size;
-                for (uint32_t i = 0; i < targetCount; ++i)
+                const uint32_t uitargetCount = TargetArray.size;
+                for (uint32_t i = 0; i < uitargetCount; ++i)
                 {
                     if (!((CombatTarget*)TargetArray.data)[i].Flags.TestBit(17))
                     {

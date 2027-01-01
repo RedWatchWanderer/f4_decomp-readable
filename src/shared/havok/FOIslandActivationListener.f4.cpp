@@ -92,21 +92,21 @@ void FOIslandActivationListener::onBodyActivationEvent(const hknpEventHandlerInp
     }
 
     bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBody(body);
-    TESObjectREFR* pRef = pcolObj ? TESObjectREFR_FindReferenceFor3D(pcolObj->m_pkSceneObject) : 0;
+    TESObjectREFR* prefr = pcolObj ? TESObjectREFR_FindReferenceFor3D(pcolObj->m_pkSceneObject) : 0;
     NiPointer<TESObjectREFR> spattach;
-    if (pRef) {
-        ExtraDataList_GetAttachRef(pRef->spExtraList, spattach);
+    if (prefr) {
+        ExtraDataList_GetAttachRef(prefr->spExtraList, spattach);
         if (spattach) {
-            pRef = spattach;
+            prefr = spattach;
         }
     }
 
     if (arEventIn.m_activate) {
-        if (pRef) {
-            FOIslandActivationListener_ReferenceActivated(*pRef, true);
+        if (prefr) {
+            FOIslandActivationListener_ReferenceActivated(*prefr, true);
         }
     } else {
-        FOIslandActivationListener_ReferenceDeactivated(pRef, body);
+        FOIslandActivationListener_ReferenceDeactivated(prefr, body);
     }
 }
 }   // namespace ns_FOIslandActivationListener_onBodyActivationEvent
@@ -210,12 +210,12 @@ void onBodyRemovedSignal(hknpWorld* world, hknpBodyId bodyId);
 void RemoveFromWorld(bhkWorld* apWorld)
 {
     if (apWorld) {
-        hknpBSWorld* worldNP = apWorld->GetWorldNP();
-        if (worldNP) {
-            const bhkWorldLock lock(worldNP);
-            worldNP->getEventSignal(hknpEventType::BODY_ACTIVATION).unsubscribe(onBodyActivationEvent);
-            worldNP->accessSignals().m_bodyAdded.unsubscribe(onBodyAddedSignal);
-            worldNP->accessSignals().m_bodyRemoved.unsubscribe(onBodyRemovedSignal);
+        hknpBSWorld* pphysicsWorld = apWorld->GetWorldNP();
+        if (pphysicsWorld) {
+            const bhkWorldLock lock(pphysicsWorld);
+            pphysicsWorld->getEventSignal(hknpEventType::BODY_ACTIVATION).unsubscribe(onBodyActivationEvent);
+            pphysicsWorld->accessSignals().m_bodyAdded.unsubscribe(onBodyAddedSignal);
+            pphysicsWorld->accessSignals().m_bodyRemoved.unsubscribe(onBodyRemovedSignal);
         }
     }
 }
@@ -527,11 +527,11 @@ void onBodyRemovedSignal(hknpWorld* world, hknpBodyId aBodyId)
     if (body.isActive()) {
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(body);
         TESObjectREFR* prefr = pcolObj ? TESObjectREFR::FindReferenceFor3D(pcolObj->GetTarget()) : nullptr;
-        NiPointer<TESObjectREFR> attachRef;
+        NiPointer<TESObjectREFR> spattach;
         if (prefr) {
-            prefr->GetExtraDataList()->GetAttachRef(attachRef);
-            if (attachRef.get()) {
-                prefr = attachRef.get();
+            prefr->GetExtraDataList()->GetAttachRef(spattach);
+            if (spattach.get()) {
+                prefr = spattach.get();
             }
         }
         ReferenceDeactivated(prefr, body);

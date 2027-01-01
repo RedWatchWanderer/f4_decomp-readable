@@ -106,11 +106,11 @@ BSScript::Internal::ScriptFunction::ScriptFunction(CreationParameters& akParams)
     if (count) {
         uiLineNumberCount = count;
         pLineNumbersA = new unsigned short[count];
-        for (unsigned i = 0; i < uiLineNumberCount; i++) {
-            unsigned v = akParams.kLineNumbers.pBuffer[i];
+        for (unsigned uiinst = 0; uiinst < uiLineNumberCount; uiinst++) {
+            unsigned v = akParams.kLineNumbers.pBuffer[uiinst];
             unsigned short clamped = 0xffff;
             clamped = v < clamped ? (unsigned short)v : clamped;
-            pLineNumbersA[i] = clamped;
+            pLineNumbersA[uiinst] = clamped;
         }
     } else {
         uiLineNumberCount = 0;

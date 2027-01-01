@@ -645,11 +645,11 @@ public:
 
 unsigned int RenderTargetManager::QCurrentRenderTargetWidth() const
 {
-    RendererShadowState* state = GetCurrentShadowState();
-    if (state->iRenderTarget >= 0)
-        return pRenderTargetDataA[state->iRenderTarget].uiWidth;
-    if (state->iDepthStencil > 0)
-        return pDepthStencilTargetDataA[state->iDepthStencil].uiWidth;
+    RendererShadowState* rshadowState = GetCurrentShadowState();
+    if (rshadowState->iRenderTarget >= 0)
+        return pRenderTargetDataA[rshadowState->iRenderTarget].uiWidth;
+    if (rshadowState->iDepthStencil > 0)
+        return pDepthStencilTargetDataA[rshadowState->iDepthStencil].uiWidth;
     return 0;
 }
 
@@ -723,11 +723,11 @@ public:
 
 unsigned int RenderTargetManager::QCurrentRenderTargetHeight() const
 {
-    RendererShadowState* state = GetCurrentShadowState();
-    if (state->iRenderTarget >= 0)
-        return pRenderTargetDataA[state->iRenderTarget].uiHeight;
-    if (state->iDepthStencil > 0)
-        return pDepthStencilTargetDataA[state->iDepthStencil].uiHeight;
+    RendererShadowState* rshadowState = GetCurrentShadowState();
+    if (rshadowState->iRenderTarget >= 0)
+        return pRenderTargetDataA[rshadowState->iRenderTarget].uiHeight;
+    if (rshadowState->iDepthStencil > 0)
+        return pDepthStencilTargetDataA[rshadowState->iDepthStencil].uiHeight;
     return 0;
 }
 
@@ -1126,13 +1126,13 @@ public:
 uint32_t BSGraphics::RenderTargetManager::QCurrentCubeMapRenderTargetWidth() const
 {
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    return pCubeMapRenderTargetDataA[state->currentCubeMapRenderTarget].uiWidth;
+    return pCubeMapRenderTargetDataA[rshadowState->currentCubeMapRenderTarget].uiWidth;
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTargetWidth
 
@@ -1426,13 +1426,13 @@ public:
 uint32_t BSGraphics::RenderTargetManager::QCurrentCubeMapRenderTargetHeight() const
 {
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    return pCubeMapRenderTargetDataA[state->currentCubeMapRenderTarget].uiHeight;
+    return pCubeMapRenderTargetDataA[rshadowState->currentCubeMapRenderTarget].uiHeight;
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTargetHeight
 
@@ -1557,14 +1557,14 @@ public:
 
 void RenderTargetManager::SetCurrentRenderTarget(int aIndex, int aRenderTarget, SetRenderTargetMode aMode)
 {
-    RendererShadowState* state = GetCurrentShadowState();
-    state->iCubeMapRenderTarget = -1;
+    RendererShadowState* rshadowState = GetCurrentShadowState();
+    rshadowState->iCubeMapRenderTarget = -1;
     if (aIndex == 0)
-        state->iRenderTarget = aRenderTarget;
-    int id = -1;
+        rshadowState->iRenderTarget = aRenderTarget;
+    int target = -1;
     if (aRenderTarget != -1)
-        id = RenderTargetIdA[aRenderTarget];
-    BSGraphics_gRenderer.SetRenderTarget(*state, aIndex, id, aMode);
+        target = RenderTargetIdA[aRenderTarget];
+    BSGraphics_gRenderer.SetRenderTarget(*rshadowState, aIndex, target, aMode);
 }
 
 }   // namespace BSGraphics
@@ -1860,19 +1860,19 @@ public:
 void BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget(int aDepthStencilTarget, SetRenderTargetMode aMode, int aSlice, bool abUseHTILE)
 {
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    state->currentDepthStencilTarget = aDepthStencilTarget;
+    rshadowState->currentDepthStencilTarget = aDepthStencilTarget;
     int platformTarget = DepthStencilTargetIdA[aDepthStencilTarget];
-    if (state->depthStencilTarget != platformTarget || state->depthStencilTargetMode != aMode || aMode != SRTM_RESTORE || state->depthStencilSlice != aSlice) {
-        state->stateUpdateFlags |= 1;
-        state->depthStencilTarget = platformTarget;
-        state->depthStencilTargetMode = aMode;
-        state->depthStencilSlice = aSlice;
+    if (rshadowState->depthStencilTarget != platformTarget || rshadowState->depthStencilTargetMode != aMode || aMode != SRTM_RESTORE || rshadowState->depthStencilSlice != aSlice) {
+        rshadowState->stateUpdateFlags |= 1;
+        rshadowState->depthStencilTarget = platformTarget;
+        rshadowState->depthStencilTargetMode = aMode;
+        rshadowState->depthStencilSlice = aSlice;
     }
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget
@@ -2252,21 +2252,21 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 void BSGraphics::RenderTargetManager::SetCurrentCubeMapRenderTarget(int aRenderTarget, SetRenderTargetMode aMode, int aView)
 {
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    state->CurrentCubeMapRenderTargetIndex = aRenderTarget;
+    rshadowState->CurrentCubeMapRenderTargetIndex = aRenderTarget;
     int target = aRenderTarget == -1 ? -1 : CubeMapRenderTargetIdA[aRenderTarget];
-    if (state->iCubeMapRenderTarget != target || state->eSetCubeMapRenderTargetMode != aMode || state->iCubeMapRenderTargetView != aView) {
-        state->uiDirty |= 1;
-        state->iCubeMapRenderTarget = target;
-        state->iCubeMapRenderTargetView = aView;
-        state->eSetCubeMapRenderTargetMode = aMode;
+    if (rshadowState->iCubeMapRenderTarget != target || rshadowState->eSetCubeMapRenderTargetMode != aMode || rshadowState->iCubeMapRenderTargetView != aView) {
+        rshadowState->uiDirty |= 1;
+        rshadowState->iCubeMapRenderTarget = target;
+        rshadowState->iCubeMapRenderTargetView = aView;
+        rshadowState->eSetCubeMapRenderTargetMode = aMode;
     }
-    BSGraphics_gRenderer.UpdateViewPort(*state, 0, 0, false);
+    BSGraphics_gRenderer.UpdateViewPort(*rshadowState, 0, 0, false);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget
 
@@ -2645,13 +2645,13 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 void BSGraphics::RenderTargetManager::SetCurrentViewportCustomDimensions(uint32_t aiWidth, uint32_t aiHeight)
 {
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    BSGraphics_gRenderer.UpdateViewPort(*state, aiWidth, aiHeight, false);
+    BSGraphics_gRenderer.UpdateViewPort(*rshadowState, aiWidth, aiHeight, false);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportCustomDimensions
 
@@ -3030,13 +3030,13 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 void BSGraphics::RenderTargetManager::SetCurrentViewportDefault()
 {
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    BSGraphics_gRenderer.UpdateViewPort(*state, 0, 0, !bUseDynamicResolutionViewportAsDefaultViewport);
+    BSGraphics_gRenderer.UpdateViewPort(*rshadowState, 0, 0, !bUseDynamicResolutionViewportAsDefaultViewport);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportDefault
 
@@ -3059,8 +3059,8 @@ void BSGraphics_Renderer_UpdateViewPort(void* a, void* state, uint64_t b, uint64
 
 void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions()
 {
-    RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, &s, 0, 0, true);
+    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, &rshadowState, 0, 0, true);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions
 
@@ -8605,14 +8605,14 @@ void RenderTargetManager::DestroyRenderTargets()
         {
         case Persistency::Pooled:
         {
-            TTargetHandles<CubeMapRenderTargetProperties>* handles = CubeMapRenderTargetA[index];
-            auto target = handles->targets.begin();
-            const auto end = handles->targets.end();
+            TTargetHandles<CubeMapRenderTargetProperties>* phandles = CubeMapRenderTargetA[index];
+            auto target = phandles->targets.begin();
+            const auto end = phandles->targets.end();
             auto* node = target.GetNode();
             auto* last = end.GetNode();
             for (; node != last; node = node->pNext)
                 BSGraphics_gRenderer.DestroyCubeMapRenderTarget(node->Data->id);
-            handles->targets.Clear();
+            phandles->targets.Clear();
             break;
         }
         case Persistency::Persistent:
@@ -11065,20 +11065,20 @@ namespace BSGraphics
     // src: PC_PDB_2019 0x141d34b80
     void Renderer::SetCSTextureDepthStencil(unsigned int auiStage, int aiDepthStencilTarget)
     {
-        ID3D11ShaderResourceView* texture = Data.pDepthStencilTargetsA[aiDepthStencilTarget].pSRViewDepth;
+        ID3D11ShaderResourceView* psrview = Data.pDepthStencilTargetsA[aiDepthStencilTarget].pSRViewDepth;
         RenderThreadData* threadData = BSGraphics_pCurContext;
-        RenderThreadState& state = threadData ? threadData->state : BSGraphics_pDefaultContext->state;
-        if (state.computeDepthStencil[auiStage] != texture)
+        RenderThreadState& rshadowState = threadData ? threadData->state : BSGraphics_pDefaultContext->state;
+        if (rshadowState.computeDepthStencil[auiStage] != psrview)
         {
-            state.computeDepthStencil[auiStage] = texture;
-            state.dirtyFlags |= 1;
-            state.needsUpdate = true;
+            rshadowState.computeDepthStencil[auiStage] = psrview;
+            rshadowState.dirtyFlags |= 1;
+            rshadowState.needsUpdate = true;
             const uint32_t stageMask = 1u << auiStage;
-            state.computeDepthStencilDirty |= stageMask;
-            if (state.computeDepthStencilCount[auiStage] != 0)
+            rshadowState.computeDepthStencilDirty |= stageMask;
+            if (rshadowState.computeDepthStencilCount[auiStage] != 0)
             {
-                state.computeDepthStencilCount[auiStage] = 0;
-                state.computeDepthStencilCountsDirty |= stageMask;
+                rshadowState.computeDepthStencilCount[auiStage] = 0;
+                rshadowState.computeDepthStencilCountsDirty |= stageMask;
             }
         }
     }
@@ -12517,16 +12517,16 @@ struct Renderer {
 // dirty and resetting its sampler mode.
 void Renderer::BSGraphics_Renderer_SetCSTextureRenderTarget(uint32_t auiStage, uint32_t aiRenderTarget, bool abCopy)
 {
-    void* texture = abCopy ? entries[aiRenderTarget].alternate : entries[aiRenderTarget].texture;
+    void* psrview = abCopy ? entries[aiRenderTarget].alternate : entries[aiRenderTarget].texture;
     RenderContext* context = BSGraphics_pCurContext;
-    ShadowState* state = context ? &context->state : &BSGraphics_pDefaultContext->state;
-    if (state->textures[auiStage] != texture) {
-        state->textures[auiStage] = texture;
+    ShadowState* rshadowState = context ? &context->state : &BSGraphics_pDefaultContext->state;
+    if (rshadowState->textures[auiStage] != psrview) {
+        rshadowState->textures[auiStage] = psrview;
         uint32_t mask = 1u << auiStage;
-        state->textureDirty |= mask;
-        if (state->samplerModes[auiStage] != 0) {
-            state->samplerModes[auiStage] = 0;
-            state->samplerDirty |= mask;
+        rshadowState->textureDirty |= mask;
+        if (rshadowState->samplerModes[auiStage] != 0) {
+            rshadowState->samplerModes[auiStage] = 0;
+            rshadowState->samplerDirty |= mask;
         }
     }
 }
@@ -12594,15 +12594,15 @@ void Renderer::SetCSUnorderedAccessTarget(uint32_t auiIndex, int auiTarget)
         value = *(uint64_t*)(this + (int64_t)auiTarget * 48 + 0xa90);
     }
     Context* ctx = BSGraphics_pCurContext;
-    Inner* in;
+    Inner* rshadowState;
     if (ctx != 0) {
-        in = (Inner*)((uint8_t*)ctx + 0x1b70);
+        rshadowState = (Inner*)((uint8_t*)ctx + 0x1b70);
     } else {
-        in = (Inner*)((uint8_t*)BSGraphics_pDefaultContext + 0x1b70);
+        rshadowState = (Inner*)((uint8_t*)BSGraphics_pDefaultContext + 0x1b70);
     }
-    if (in->slots[auiIndex] != value) {
-        in->slots[auiIndex] = value;
-        in->flags |= (1u << auiIndex);
+    if (rshadowState->slots[auiIndex] != value) {
+        rshadowState->slots[auiIndex] = value;
+        rshadowState->flags |= (1u << auiIndex);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_SetCSUnorderedAccessTarget
@@ -12933,22 +12933,22 @@ protected:
 // src: PC_PDB_2019 0x141d34ff0
 void Renderer::SetTextureDepth(uint32_t auiStage, int aiDepthStencilTarget)
 {
-    void* view = depthStencilTargets[aiDepthStencilTarget].depthResourceView;
+    void* psrview = depthStencilTargets[aiDepthStencilTarget].depthResourceView;
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    if (state->psTexture[auiStage] != view) {
-        state->psTexture[auiStage] = view;
-        state->stateUpdateFlags |= 1;
-        state->depthTextureBound = true;
-        state->psResourceModifiedBits |= 1 << auiStage;
-        if (state->psTextureMinLodMode[auiStage] != 0) {
-            state->psTextureMinLodMode[auiStage] = 0;
-            state->psSamplerModifiedBits |= 1 << auiStage;
+    if (rshadowState->psTexture[auiStage] != psrview) {
+        rshadowState->psTexture[auiStage] = psrview;
+        rshadowState->stateUpdateFlags |= 1;
+        rshadowState->depthTextureBound = true;
+        rshadowState->psResourceModifiedBits |= 1 << auiStage;
+        if (rshadowState->psTextureMinLodMode[auiStage] != 0) {
+            rshadowState->psTextureMinLodMode[auiStage] = 0;
+            rshadowState->psSamplerModifiedBits |= 1 << auiStage;
         }
     }
 }
@@ -15819,20 +15819,20 @@ protected:
 // src: PC_PDB_2019 0x141d35160
 void Renderer::SetTextureRenderTarget(uint32_t auiStage, int aiRenderTarget, bool abCopy)
 {
-    void* view = abCopy ? renderTargets[aiRenderTarget].copyResourceView : renderTargets[aiRenderTarget].resourceView;
+    void* psrview = abCopy ? renderTargets[aiRenderTarget].copyResourceView : renderTargets[aiRenderTarget].resourceView;
     RenderThreadContext* context = BSGraphics_pCurContext;
-    RendererShadowState* state;
+    RendererShadowState* rshadowState;
     if (context) {
-        state = &context->shadowState;
+        rshadowState = &context->shadowState;
     } else {
-        state = &BSGraphics_pDefaultContext->shadowState;
+        rshadowState = &BSGraphics_pDefaultContext->shadowState;
     }
-    if (state->psTexture[auiStage] != view) {
-        state->psTexture[auiStage] = view;
-        state->psResourceModifiedBits |= 1 << auiStage;
-        if (state->psTextureMinLodMode[auiStage] != 0) {
-            state->psTextureMinLodMode[auiStage] = 0;
-            state->psSamplerModifiedBits |= 1 << auiStage;
+    if (rshadowState->psTexture[auiStage] != psrview) {
+        rshadowState->psTexture[auiStage] = psrview;
+        rshadowState->psResourceModifiedBits |= 1 << auiStage;
+        if (rshadowState->psTextureMinLodMode[auiStage] != 0) {
+            rshadowState->psTextureMinLodMode[auiStage] = 0;
+            rshadowState->psSamplerModifiedBits |= 1 << auiStage;
         }
     }
 }
@@ -15877,18 +15877,18 @@ public:
 // src: PC_PDB_2019 0x141d35200
 void Renderer::SetTextureStencil(uint32_t auiStage, int aiDepthStencilTarget)
 {
-    void* resource = targets[aiDepthStencilTarget].surface;
-    RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    if (s.resources[auiStage] != resource)
+    void* psrview = targets[aiDepthStencilTarget].surface;
+    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    if (rshadowState.resources[auiStage] != psrview)
     {
-        s.resources[auiStage] = resource;
-        s.flags |= 1;
-        s.dirty = 1;
-        s.dirtyMask |= 1u << auiStage;
-        if (s.values[auiStage] != 0)
+        rshadowState.resources[auiStage] = psrview;
+        rshadowState.flags |= 1;
+        rshadowState.dirty = 1;
+        rshadowState.dirtyMask |= 1u << auiStage;
+        if (rshadowState.values[auiStage] != 0)
         {
-            s.values[auiStage] = 0;
-            s.dirtyMask2 |= 1u << auiStage;
+            rshadowState.values[auiStage] = 0;
+            rshadowState.dirtyMask2 |= 1u << auiStage;
         }
     }
 }
@@ -16247,17 +16247,17 @@ extern "C" void* BSGraphics_pDefaultContext;
 
 void BSGraphics::Renderer::SetVSTextureDepthStencil(unsigned int auiStage, int aiDepthStencilTarget)
 {
-    void* pTarget = m_targets[aiDepthStencilTarget].pTarget;
-    void* pFinal;
+    void* psrview = m_targets[aiDepthStencilTarget].pTarget;
+    void* rshadowState;
     if (BSGraphics_pCurContext)
-        pFinal = (void*)((char*)BSGraphics_pCurContext + 0x1b70);
+        rshadowState = (void*)((char*)BSGraphics_pCurContext + 0x1b70);
     else
-        pFinal = (void*)((char*)BSGraphics_pDefaultContext + 0x1b70);
-    RenderState* pState = (RenderState*)pFinal;
+        rshadowState = (void*)((char*)BSGraphics_pDefaultContext + 0x1b70);
+    RenderState* pState = (RenderState*)rshadowState;
 
-    if (pState->m_pStencil[auiStage] != pTarget)
+    if (pState->m_pStencil[auiStage] != psrview)
     {
-        pState->m_pStencil[auiStage] = pTarget;
+        pState->m_pStencil[auiStage] = psrview;
         pState->m_flags0 |= 1u;
         pState->m_byte28 = 1;
         uint32_t mask = 1u << auiStage;
@@ -16674,16 +16674,16 @@ extern Context* BSGraphics_pDefaultContext;
 
 void Renderer::SetVSTextureRenderTarget(uint32_t auiStage, int aiRenderTarget, bool abCopy)
 {
-    void* resource = abCopy ? slots[aiRenderTarget].second : slots[aiRenderTarget].first;
-    RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    if (s.resources[auiStage] != resource)
+    void* psrview = abCopy ? slots[aiRenderTarget].second : slots[aiRenderTarget].first;
+    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    if (rshadowState.resources[auiStage] != psrview)
     {
-        s.resources[auiStage] = resource;
-        s.dirtyMask |= 1u << auiStage;
-        if (s.values[auiStage] != 0)
+        rshadowState.resources[auiStage] = psrview;
+        rshadowState.dirtyMask |= 1u << auiStage;
+        if (rshadowState.values[auiStage] != 0)
         {
-            s.values[auiStage] = 0;
-            s.dirtyMask2 |= 1u << auiStage;
+            rshadowState.values[auiStage] = 0;
+            rshadowState.dirtyMask2 |= 1u << auiStage;
         }
     }
 }

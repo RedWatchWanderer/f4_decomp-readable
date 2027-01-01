@@ -274,13 +274,13 @@ public:
 
 // src: PC_PDB_2019 0x1408c4be0
 bool ShapeCollection::CheckIntersection(const Shape& arShape) const {
-    bool bResult = true;
-    for (unsigned int i = 0; i < ShapeArray.GetSize() && bResult; ++i) {
+    bool bresult = true;
+    for (unsigned int i = 0; i < ShapeArray.GetSize() && bresult; ++i) {
         const GenericShape& shape = ShapeArray[i];
         const bool bIntersects = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.ucType][arShape.ucType](shape, arShape);
-        bResult = bIntersects != ShapeArray[i].Flags.IsBitSet(1);
+        bresult = bIntersects != ShapeArray[i].Flags.IsBitSet(1);
     }
-    return bResult;
+    return bresult;
 }
 
 } // namespace CombatMathUtilities
@@ -318,16 +318,16 @@ struct ShapeCollection {
 
 // Whether any condition (respecting its negate bit) passes for the query.
 bool ShapeCollection::CombatMathUtilities_ShapeCollection_CheckIntersectionAny(Shape* arShape) {
-    bool result = false;
+    bool bresult = false;
     for (uint32_t i = 0; i < ShapeArray_iSize; ++i) {
-        if (result) {
+        if (bresult) {
             break;
         }
         ConditionEntry* entry = &((capacityAndFlags & 0x80000000) ? reinterpret_cast<ConditionEntry*>(&heap) : heap)[i];
         bool passed = CombatMathUtilities_pCheckIntersectionFunctionArray[entry->type][arShape->ucType](entry, arShape);
-        result = passed != ((capacityAndFlags & 0x80000000) ? reinterpret_cast<ConditionEntry*>(&heap) : heap)[i].negate;
+        bresult = passed != ((capacityAndFlags & 0x80000000) ? reinterpret_cast<ConditionEntry*>(&heap) : heap)[i].negate;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatMathUtilities_ShapeCollection_CheckIntersectionAny
 
@@ -1518,8 +1518,8 @@ extern void CombatMathUtilities_Save_Shape(void* writer, Entry* entry);
 
 void CombatMathUtilities_Save_ShapeCollection(BGSSaveGameBuffer* apSaveGameBuffer, ShapeCollection* arShapeCollection) {
     BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, arShapeCollection->ShapeArray_iSize);
-    for (uint32_t index = 0; index < arShapeCollection->ShapeArray_iSize; index++) {
-        Entry* entry = arShapeCollection->Get(index);
+    for (uint32_t i = 0; i < arShapeCollection->ShapeArray_iSize; i++) {
+        Entry* entry = arShapeCollection->Get(i);
         CombatMathUtilities_Save_Shape(apSaveGameBuffer, entry);
     }
 }
@@ -1607,8 +1607,8 @@ void Load(BGSLoadGameBuffer* apLoadGameBuffer, ShapeCollection& arShapeCollectio
 void Load(BGSLoadGameBuffer* apLoadGameBuffer, ShapeCollection& arShapeCollection)
 {
     arShapeCollection.ShapeArray.Clear();
-    uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < uicount; ++i) {
         GenericShape shape;
         Load(apLoadGameBuffer, shape.GetShape());
         Unknown_Array& shapes = arShapeCollection.ShapeArray;
@@ -2037,7 +2037,7 @@ void CreateRandomShape(GenericShape &arShape);
 
 // src: PC_PDB_2019 0x1408cd290
 void CombatMathUtilities::CreateRandomShape(CombatMathUtilities::GenericShape &arShape) {
-  unsigned int uiType = BSRandom::UnsignedInt(8);
+  unsigned int uishapeType = BSRandom::UnsignedInt(8);
   bool bsweptShape = !(BSRandom::Float0To1() > 0.5f);
   // The box constructor takes references to the endpoints.
   const NiPoint3 kStart(BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f));
@@ -2045,32 +2045,32 @@ void CombatMathUtilities::CreateRandomShape(CombatMathUtilities::GenericShape &a
   const NiPoint3 kEnd(BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f), BSRandom::Float(-100.0f, 100.0f));
   NiPoint3 randomPoint2(kEnd);
   NiPoint3 randomVector1(BSRandom::Float(-50.0f, 50.0f), BSRandom::Float(-50.0f, 50.0f), BSRandom::Float(-50.0f, 50.0f));
-  float fRadius1 = BSRandom::Float(1.0f, 33.0f);
-  float fRadius2 = BSRandom::Float(0.0f, 33.0f);
-  switch (uiType) {
+  float frandomRadius1 = BSRandom::Float(1.0f, 33.0f);
+  float frandomRadius2 = BSRandom::Float(0.0f, 33.0f);
+  switch (uishapeType) {
   case 1:
-    arShape = bsweptShape ? GenericShape(SweptShape<Sphere>(Sphere(kStart, fRadius1), randomVector1, false))
-                     : GenericShape(Sphere(kStart, fRadius1));
+    arShape = bsweptShape ? GenericShape(SweptShape<Sphere>(Sphere(kStart, frandomRadius1), randomVector1, false))
+                     : GenericShape(Sphere(kStart, frandomRadius1));
     break;
   case 2:
-    arShape = bsweptShape ? GenericShape(SweptShape<Capsule>(Capsule(LineSegment::FromEndpoints(kStart, kEnd), fRadius1), randomVector1, false))
-                     : GenericShape(Capsule(kStart, kEnd, fRadius1));
+    arShape = bsweptShape ? GenericShape(SweptShape<Capsule>(Capsule(LineSegment::FromEndpoints(kStart, kEnd), frandomRadius1), randomVector1, false))
+                     : GenericShape(Capsule(kStart, kEnd, frandomRadius1));
     break;
   case 3:
-    arShape = bsweptShape ? GenericShape(SweptShape<Cone>(Cone(LineSegment(kStart, kEnd), fRadius1, fRadius2), randomVector1, false))
-                     : GenericShape(Cone(kStart, kEnd, fRadius1, fRadius2));
+    arShape = bsweptShape ? GenericShape(SweptShape<Cone>(Cone(LineSegment(kStart, kEnd), frandomRadius1, frandomRadius2), randomVector1, false))
+                     : GenericShape(Cone(kStart, kEnd, frandomRadius1, frandomRadius2));
     break;
   case 4:
-    arShape = bsweptShape ? GenericShape(SweptShape<Cylinder>(Cylinder(LineSegment::FromEndpoints(kStart, kEnd), fRadius1), randomVector1, false))
-                     : GenericShape(Cone(kStart, kEnd, fRadius1, fRadius1));
+    arShape = bsweptShape ? GenericShape(SweptShape<Cylinder>(Cylinder(LineSegment::FromEndpoints(kStart, kEnd), frandomRadius1), randomVector1, false))
+                     : GenericShape(Cone(kStart, kEnd, frandomRadius1, frandomRadius1));
     break;
   case 5:
     arShape = bsweptShape ? GenericShape(SweptShape<AABB>(AABB(NiPoint3(!(kStart.x >= kEnd.x) ? kStart.x : kEnd.x, !(kStart.y >= kEnd.y) ? kStart.y : kEnd.y, !(kStart.z >= kEnd.z) ? kStart.z : kEnd.z), NiPoint3(kStart.x > kEnd.x ? kStart.x : kEnd.x, kStart.y > kEnd.y ? kStart.y : kEnd.y, kStart.z > kEnd.z ? kStart.z : kEnd.z)), randomVector1, false))
                      : GenericShape(AABB(NiPoint3(!(kStart.x >= kEnd.x) ? kStart.x : kEnd.x, !(kStart.y >= kEnd.y) ? kStart.y : kEnd.y, !(kStart.z >= kEnd.z) ? kStart.z : kEnd.z), NiPoint3(kStart.x > kEnd.x ? kStart.x : kEnd.x, kStart.y > kEnd.y ? kStart.y : kEnd.y, kStart.z > kEnd.z ? kStart.z : kEnd.z)));
     break;
   case 6:
-    arShape = bsweptShape ? GenericShape(SweptShape<Box>(Box(randomPoint1, randomPoint2, fRadius1, fRadius2), randomVector1, false))
-                     : GenericShape(Box(randomPoint1, randomPoint2, fRadius1, fRadius2));
+    arShape = bsweptShape ? GenericShape(SweptShape<Box>(Box(randomPoint1, randomPoint2, frandomRadius1, frandomRadius2), randomVector1, false))
+                     : GenericShape(Box(randomPoint1, randomPoint2, frandomRadius1, frandomRadius2));
     break;
   case 7: {
     const NiPoint3 point(kStart), normal(kEnd), sweep(randomVector1);

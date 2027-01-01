@@ -373,8 +373,8 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
     AIProcess_SetHeadTrackChangeTimer(self->pCurrentProcess, AIProcess_GetHeadTrackChangeTimer(self->pCurrentProcess) - afDelta);
 
     ObjectRefHandle htTarget = BSUntypedPointerHandle_21_5_hNull;
-    BGSScene* pScene = Virtuals(self)->GetCurrentScene(self);
-    if (!(pPlayer_2->byCharGenFlag & 4) && pScene) {
+    BGSScene* pscene = Virtuals(self)->GetCurrentScene(self);
+    if (!(pPlayer_2->byCharGenFlag & 4) && pscene) {
         const int eType = AIProcess_GetCurrentHeadTrackType(self->pCurrentProcess);
         if (eType == 4) {
             ObjectRefHandle htScript;
@@ -432,24 +432,24 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
             Flags(self) |= 1 << 21;
         if ((self->nVisFlags & 7) != 7)
             Flags(self) &= ~(1 << 21);
-        BSFaceGenAnimationData* pFaceData = AIProcess_GetFaceAnimationData(self->pCurrentProcess, *self);
+        BSFaceGenAnimationData* pfaceAnim = AIProcess_GetFaceAnimationData(self->pCurrentProcess, *self);
         const float fDistance = GetHeadTrackDistance(self);
-        if (pFaceData && TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, self, false, false, true) > fDistance * fDistance) {
+        if (pfaceAnim && TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, self, false, false, true) > fDistance * fDistance) {
             ClearLookAt(self);
         } else {
             NiPointer<TESObjectREFR> sphtTarget;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(htTarget, sphtTarget);
-            Actor* pTargetActor = sphtTarget ? AsActor(sphtTarget) : 0;
-            if (pTargetActor && Virtuals(pTargetActor)->IsDead(pTargetActor, true) &&
-                !Virtuals(pTargetActor)->Get3D(pTargetActor)) {
-                AIProcess_RemoveHeadTrackTarget(self->pCurrentProcess, self, pTargetActor);
+            Actor* pactortarget = sphtTarget ? AsActor(sphtTarget) : 0;
+            if (pactortarget && Virtuals(pactortarget)->IsDead(pactortarget, true) &&
+                !Virtuals(pactortarget)->Get3D(pactortarget)) {
+                AIProcess_RemoveHeadTrackTarget(self->pCurrentProcess, self, pactortarget);
                 sphtTarget = 0;
             }
             // The aligned point starts at a 16-byte boundary in the frame.
             __declspec(align(16)) NiPoint3A htTargetLoc(NiPoint3::ZERO);
-            bool bHasTarget = false;
+            bool blookAtSomething = false;
             if (self->pCombatController && Actor_IsInActiveCombat(self)) {
-                bHasTarget = CombatController_GetViewLocation(self->pCombatController, htTargetLoc);
+                blookAtSomething = CombatController_GetViewLocation(self->pCombatController, htTargetLoc);
                 sphtTarget = 0;
             } else {
                 if (self != TESObjectREFR_pPlayerRefr && self->fUpdateTargetTimer <= 0.0f) {
@@ -490,33 +490,33 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                 if (uiLifeState - 1 <= 4 || uiLifeState >= 8)
                     bDead = true;
                 const bool bSkipTarget = bDisableHeadTracking_uValue_str ? true : bDead;
-                TESBoundObject* pBaseObject = sphtTarget ? sphtTarget->data.pObjectReference : 0;
+                TESBoundObject* pboundObj = sphtTarget ? sphtTarget->data.pObjectReference : 0;
                 if (!bSkipTarget && sphtTarget && sphtTarget != self &&
-                    !(pBaseObject && reinterpret_cast<TESForm*>(pBaseObject)->cFormType == DOOR_ID)) {
-                    if (pTargetActor) {
+                    !(pboundObj && reinterpret_cast<TESForm*>(pboundObj)->cFormType == DOOR_ID)) {
+                    if (pactortarget) {
                         NiPoint3 lookingAt;
-                        htTargetLoc = *Virtuals(pTargetActor)->GetLookingAtLocation(pTargetActor, &lookingAt);
+                        htTargetLoc = *Virtuals(pactortarget)->GetLookingAtLocation(pactortarget, &lookingAt);
                     } else {
                         NiAVObjectView* plookAtNode = TESObjectREFR_GetLookAtNode(sphtTarget);
                         if (plookAtNode)
                             htTargetLoc = plookAtNode->m_kWorld_m_Translate;
                     }
-                    bHasTarget = GetRace(self)->AllowsHeadTracking();
+                    blookAtSomething = GetRace(self)->AllowsHeadTracking();
                 }
             }
-            if (!bHasTarget) {
+            if (!blookAtSomething) {
                 const float timeAhead = fPathLookAtPointTimeSC.Float();
                 const float maxDistance = fMaxPathLookAtPointDistSC.Float();
                 IMovementState* pMovementState = self;
                 const float movement = (*reinterpret_cast<const IMovementStateVirtuals* const*>(pMovementState))
                                            ->DoGetMovementLength(pMovementState);
-                bHasTarget = Actor_ComputePathLookAtPoint(self, fMinPathLookAtPointDistSC.Float() + movement, maxDistance,
+                blookAtSomething = Actor_ComputePathLookAtPoint(self, fMinPathLookAtPointDistSC.Float() + movement, maxDistance,
                                            timeAhead, htTargetLoc);
             }
             UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-            const bool bLooksMenu = UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QLooksMenu());
-            if (bHasTarget && (self != TESObjectREFR_pPlayerRefr || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) ||
-                               Virtuals(self)->GetCurrentScene(self) || bLooksMenu)) {
+            const bool isInLooksMenu = UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QLooksMenu());
+            if (blookAtSomething && (self != TESObjectREFR_pPlayerRefr || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) ||
+                               Virtuals(self)->GetCurrentScene(self) || isInLooksMenu)) {
                 if (IsFlagSet(Flags(self), 22)) {
                     bool boutOfRange = false;
                     if (GetRace(self)->AllowsHeadTracking()) {
@@ -527,10 +527,10 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                                                         pMovementController))
                                                        ->GetInterfaceByName(pMovementController, IMovementQueryState_TypeString);
                                 if (pqueryState) {
-                                    BSPathingFaceTarget* pFaceTarget =
+                                    BSPathingFaceTarget* faceTarget =
                                         (*reinterpret_cast<const MovementInterfaceVirtuals* const*>(pqueryState))
                                             ->GetFaceTarget(pqueryState);
-                                    boutOfRange = !BSPathingFaceTarget_IsWithinTolerance(pFaceTarget, *self);
+                                    boutOfRange = !BSPathingFaceTarget_IsWithinTolerance(faceTarget, *self);
                                 }
                             }
                             if (!boutOfRange) {

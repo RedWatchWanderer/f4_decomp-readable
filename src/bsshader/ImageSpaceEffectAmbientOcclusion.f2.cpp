@@ -62,20 +62,20 @@ bool ComputeAOBlurKernel(float afSigma) {
     return false;
 
   BlurKernel.resize(width);
-  float sum = 0.0f;
+  float fsum = 0.0f;
   float upper = 3.0f * afSigma;
   float lower = -upper;
   for (unsigned i = 0; i < width; ++i) {
-    float t = static_cast<float>(i) / (width - 1);
-    double x = lower + t * (upper - lower);
+    float fpos = static_cast<float>(i) / (width - 1);
+    double x = lower + fpos * (upper - lower);
     double deviation = afSigma;
     float weight =
         static_cast<float>(exp(-(x * x / (2.0 * deviation * deviation))) /
                            sqrt((2.0 * 3.1415927f) * deviation * deviation));
     BlurKernel[i] = weight;
-    sum += weight;
+    fsum += weight;
   }
   for (float &weight : BlurKernel)
-    weight /= sum;
+    weight /= fsum;
   return true;
 }

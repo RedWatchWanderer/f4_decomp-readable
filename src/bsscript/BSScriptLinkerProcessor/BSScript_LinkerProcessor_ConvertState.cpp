@@ -420,10 +420,10 @@ bool BSScript::LinkerProcessor::ConvertState(UnlinkedTypes::Object& aUnlinkedCla
             bfuncsValid = false;
         }
 
-        UnlinkedFunctionMap* pstate = 0;
-        if (aUnlinkedClass.States.GetAtImpl(asStateName, pstate) && pstate)
+        UnlinkedFunctionMap* psourceState = 0;
+        if (aUnlinkedClass.States.GetAtImpl(asStateName, psourceState) && psourceState)
         {
-            stateToConvert = pstate;
+            stateToConvert = psourceState;
         }
         else
         {

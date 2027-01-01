@@ -200,8 +200,8 @@ void BSGraphics_CreateAlphaBlendStateObjects()
                 break;
             }
 
-            for (UINT writeMask = 0; writeMask < 13; ++writeMask) {
-                switch (writeMask) {
+            for (UINT k = 0; k < 13; ++k) {
+                switch (k) {
                 case 0: SetWriteMasks(desc, 0); break;
                 case 2: SetWriteMasks(desc, 15); break;
                 case 1: SetWriteMasks(desc, 7); break;
@@ -217,15 +217,15 @@ void BSGraphics_CreateAlphaBlendStateObjects()
                 case 12:
                     desc.IndependentBlendEnable = true;
                     SetWriteMasks(desc, 7);
-                    desc.RenderTarget[writeMask - 9].RenderTargetWriteMask = 8;
+                    desc.RenderTarget[k - 9].RenderTargetWriteMask = 8;
                     break;
                 default:
                     DebugBreak();
                     break;
                 }
 
-                BSGraphics_pData->device->CreateBlendState(&desc, &BSGraphics_AlphaBlendStateObject[mode][j][writeMask]);
-                if (writeMask >= 9 && writeMask <= 12)
+                BSGraphics_pData->device->CreateBlendState(&desc, &BSGraphics_AlphaBlendStateObject[mode][j][k]);
+                if (k >= 9 && k <= 12)
                     desc.IndependentBlendEnable = false;
             }
         }
@@ -412,9 +412,9 @@ void BSGraphics_CreateDepthStencilStateObjects()
             break;
         }
 
-        for (UINT stencilMode = 0; stencilMode < 39; ++stencilMode) {
+        for (UINT j = 0; j < 39; ++j) {
             desc.StencilReadMask = 0xff;
-            switch (stencilMode) {
+            switch (j) {
             case 0:
                 desc.StencilEnable = false;
                 desc.StencilWriteMask = 0;
@@ -755,7 +755,7 @@ void BSGraphics_CreateDepthStencilStateObjects()
                 break;
             }
 
-            BSGraphics_pData->device->CreateDepthStencilState(&desc, &BSGraphics_DepthStencilStateObject[i][stencilMode]);
+            BSGraphics_pData->device->CreateDepthStencilState(&desc, &BSGraphics_DepthStencilStateObject[i][j]);
         }
     }
 
@@ -1045,8 +1045,8 @@ void BSGraphics_CreateRasterStateObjects() {
         DebugBreak();
         break;
       }
-      for (unsigned b = 0; b < 9; ++b) {
-        switch (b) {
+      for (unsigned k = 0; k < 9; ++k) {
+        switch (k) {
         case 0:
           desc.DepthBias = 0;
           desc.SlopeScaledDepthBias = 0;
@@ -1095,7 +1095,7 @@ void BSGraphics_CreateRasterStateObjects() {
           }
           Device *device = BSGraphics_pData->device;
           device->methods->createRasterizerState(device, &desc,
-                                                 &BSGraphics_RasterStateObject[i][j][b][l]);
+                                                 &BSGraphics_RasterStateObject[i][j][k][l]);
         }
       }
     }

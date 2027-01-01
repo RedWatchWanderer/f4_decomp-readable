@@ -466,9 +466,9 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
             ID3D11Texture2D* pscaleformBaseTex = 0;
             if (arTexture.QGamebryoTexture())
             {
-                BSGraphics::Texture* rendererTexture = arTexture.QGamebryoTexture()->pRendererTexture;
-                if (rendererTexture)
-                    pscaleformBaseTex = BSGraphics_gRenderer.GetScaleformTextureType(rendererTexture);
+                BSGraphics::Texture* pbsTexture = arTexture.QGamebryoTexture()->pRendererTexture;
+                if (pbsTexture)
+                    pscaleformBaseTex = BSGraphics_gRenderer.GetScaleformTextureType(pbsTexture);
             }
             else if (arTexture.uiRenderTarget)
             {
@@ -555,30 +555,30 @@ bool RmScatterTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const 
     (void)matchFn;
     bool bresult = false;
     if (entries) {
-        RmEntry* cur = &entries[hash & (capacity - 1)];
-        if (cur->pNext) {
+        RmEntry* pentry = &entries[hash & (capacity - 1)];
+        if (pentry->pNext) {
             uint32_t k = key;
-            RmEntry* prev = 0;
+            RmEntry* pprev = 0;
             do {
-                if (cur->key == k) {
+                if (pentry->key == k) {
                     bresult = true;
-                    RmEntry* next = cur->pNext;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
+                    RmEntry* pfree = pentry->pNext;
+                    if (pfree == sentinel) {
+                        if (pprev) {
+                            pprev->pNext = sentinel;
                         }
-                        cur->DestroyEntry();
+                        pentry->DestroyEntry();
                     } else {
-                        cur->DestroyEntry();
-                        memcpy_s(cur, sizeof(RmEntry), next, sizeof(RmEntry));
-                        next->pNext = 0;
+                        pentry->DestroyEntry();
+                        memcpy_s(pentry, sizeof(RmEntry), pfree, sizeof(RmEntry));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && cur != sentinel);
+            } while (!bresult && pentry != sentinel);
         }
     }
     return bresult;
@@ -719,23 +719,23 @@ extern "C" void MemoryManager_Deallocate(void* a, void* b, bool c);
 // src: PC_PDB_2019 0x1422e6160
 void BSTScatterTableBase_KillTable_BSScaleformImageLoader(BSTScatterTableBase* self, void (*aFunctor)(unsigned int&, void*&), unsigned char abFreeMemory)
 {
-    BSTScatterTableEntry* p = self->pTable;
+    BSTScatterTableEntry* pentry = self->pTable;
     unsigned int zero = 0;
     unsigned char doFree = abFreeMemory;
-    if (p) {
+    if (pentry) {
         unsigned int uisize = self->uiSize;
         if (uisize) {
             do {
                 --uisize;
-                if (p->pNext) {
-                    aFunctor(p->Key, p->Value_spScaleformTexture);
-                    void** pl = &p->pNext;
-                    void** pv = &p->Value_spScaleformTexture;
+                if (pentry->pNext) {
+                    aFunctor(pentry->Key, pentry->Value_spScaleformTexture);
+                    void** pl = &pentry->pNext;
+                    void** pv = &pentry->Value_spScaleformTexture;
                     *pl = 0;
                     if (*pv)
                         Scaleform_RefCountImpl_Release(*pv);
                 }
-                p = (BSTScatterTableEntry*)((char*)p + 0x28);
+                pentry = (BSTScatterTableEntry*)((char*)pentry + 0x28);
             } while (uisize);
         }
         if (doFree) {
@@ -812,13 +812,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const TextureEntry* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value.Assign(*aValue);
@@ -831,18 +831,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -1507,20 +1507,20 @@ typedef BSTScatterTableTraits<unsigned int, BSScaleformImageLoader::TextureEntry
 template <>
 const BSTScatterTableKernel<TexTraits>::Entry* BSTScatterTableKernel<TexTraits>::GetAt(const Entry* apTable, unsigned int aHashValue, const unsigned int& aKey) const
 {
-	const Entry* pResult = 0;
+	const Entry* presult = 0;
 	if (apTable) {
-		const Entry* pEntry = apTable + ((uiSize - 1) & aHashValue);
-		if (pEntry && pEntry->next) {
+		const Entry* pentry = apTable + ((uiSize - 1) & aHashValue);
+		if (pentry && pentry->next) {
 			do {
-				if (pEntry->key == aKey) {
-					pResult = pEntry;
+				if (pentry->key == aKey) {
+					presult = pentry;
 					break;
 				}
-				pEntry = pEntry->next;
-			} while (pEntry && pEntry != pTerminator);
+				pentry = pentry->next;
+			} while (pentry && pentry != pTerminator);
 		}
 	}
-	return pResult;
+	return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScaleformImageLoader_2
 
@@ -1693,19 +1693,19 @@ void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

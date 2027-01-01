@@ -263,7 +263,7 @@ void BGSObjectInstanceExtra::AddMod(const Mod &arNewMod,
                                     unsigned char aucRank,
                                     bool abRemoveInvalidMods) {
   MemoryContext context(0x5e);
-  BGSKeyword *attachPoint = arNewMod.GetAttachPoint();
+  BGSKeyword *pkw = arNewMod.GetAttachPoint();
   if (pValues && abRemoveInvalidMods) {
     const ObjectIndexData *mods;
     unsigned count = GetMods(mods);
@@ -274,7 +274,7 @@ void BGSObjectInstanceExtra::AddMod(const Mod &arNewMod,
       TESForm *form = TESForm_GetFormByNumericID(entry.uiObjectID);
       const Mod *mod =
           form && form->cFormType == OMOD_ID ? static_cast<const Mod *>(form) : 0;
-      if (mod && mod->GetAttachPoint() == attachPoint &&
+      if (mod && mod->GetAttachPoint() == pkw &&
           ucAttachIndex == entry.ucIndex && !mod->HasFlag(7)) {
         RemoveMod(mod, entry.ucIndex);
         if (pValues) {
@@ -291,23 +291,23 @@ void BGSObjectInstanceExtra::AddMod(const Mod &arNewMod,
     unsigned count = GetMods(mods);
     const unsigned newCount = count + 1;
     unsigned bytes = newCount * sizeof(ObjectIndexData);
-    ModBuffer *next = new ModBuffer(bytes);
-    ObjectIndexData *data = next->AllocateMods(bytes);
+    ModBuffer *pnewvalues = new ModBuffer(bytes);
+    ObjectIndexData *data = pnewvalues->AllocateMods(bytes);
     memcpy_s(data, bytes, mods, count * sizeof(ObjectIndexData));
     data[newCount - 1].ucRank = aucRank;
     data[newCount - 1].ucIndex = ucAttachIndex;
     data[newCount - 1].uiObjectID = arNewMod.GetFormID();
     data[newCount - 1].bDisabled = 0;
     delete pValues;
-    pValues = next;
+    pValues = pnewvalues;
   } else {
-    ModBuffer *next = new ModBuffer;
-    ObjectIndexData *data = next->AllocateMods(sizeof(ObjectIndexData));
+    ModBuffer *pnewvalues = new ModBuffer;
+    ObjectIndexData *data = pnewvalues->AllocateMods(sizeof(ObjectIndexData));
     data->ucRank = aucRank;
     data->ucIndex = ucAttachIndex;
     data->uiObjectID = arNewMod.GetFormID();
     data->bDisabled = 0;
-    pValues = next;
+    pValues = pnewvalues;
   }
 }
 }   // namespace ns_BGSObjectInstanceExtra_AddMod
@@ -402,7 +402,7 @@ unsigned int BGSObjectInstanceExtra::RemoveMod(const BGSMod::Attachment::Mod* ap
         if (bfound)
         {
             const BGSMod::ObjectIndexData* pIndexData;
-            unsigned int uicount;
+            unsigned int uimodcount;
             const char* pdata = pValues->pBuffer;
             if (pdata)
             {
@@ -416,7 +416,7 @@ unsigned int BGSObjectInstanceExtra::RemoveMod(const BGSMod::Attachment::Mod* ap
                         if (uctype == 0)
                         {
                             pIndexData = reinterpret_cast<const BGSMod::ObjectIndexData*>(pdata + uioffset);
-                            uicount = (*pheader & 0xffffff) / sizeof(BGSMod::ObjectIndexData);
+                            uimodcount = (*pheader & 0xffffff) / sizeof(BGSMod::ObjectIndexData);
                             goto copyMods;
                         }
                         if (uctype == 0xff)
@@ -426,17 +426,17 @@ unsigned int BGSObjectInstanceExtra::RemoveMod(const BGSMod::Attachment::Mod* ap
                 }
             }
             pIndexData = 0;
-            uicount = 0;
+            uimodcount = 0;
 
         copyMods:
-            unsigned int uinewcount = uicount - 1;
-            unsigned int uinewsize = uinewcount * sizeof(BGSMod::ObjectIndexData);
+            unsigned int uinewmodcount = uimodcount - 1;
+            unsigned int uinewsize = uinewmodcount * sizeof(BGSMod::ObjectIndexData);
             BSTDataBuffer<1, BSDataBufferHeapAllocator>* pnewvalues = 0;
             if (uinewsize)
             {
                 pnewvalues = new BSTDataBuffer<1, BSDataBufferHeapAllocator>(uinewsize);
                 char* pNewBuffer = pnewvalues->_AllocateBlock(0, uinewsize);
-                if (uinewcount)
+                if (uinewmodcount)
                 {
                     char* pdest = pNewBuffer;
                     if (uimodindex)
@@ -444,16 +444,16 @@ unsigned int BGSObjectInstanceExtra::RemoveMod(const BGSMod::Attachment::Mod* ap
                         memcpy_s(pdest, uinewsize, pIndexData, uimodindex * sizeof(BGSMod::ObjectIndexData));
                         pdest += uimodindex * sizeof(BGSMod::ObjectIndexData);
                     }
-                    if (uimodindex < uinewcount)
+                    if (uimodindex < uinewmodcount)
                         memcpy_s(pdest,
                                  uinewsize - uimodindex * sizeof(BGSMod::ObjectIndexData), &pIndexData[uimodindex + 1],
-                                 (uinewcount - uimodindex) * sizeof(BGSMod::ObjectIndexData));
+                                 (uinewmodcount - uimodindex) * sizeof(BGSMod::ObjectIndexData));
                 }
             }
 
             delete const_cast<BSTDataBuffer<1, BSDataBufferHeapAllocator>*>(pValues);
             pValues = pnewvalues;
-            return uinewcount;
+            return uinewmodcount;
         }
         return -1;
     }
@@ -853,23 +853,23 @@ struct AttachModFunctor
 bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::Attachment::Mod& arNewMod, unsigned int uiAttachIndex, unsigned int auiRank)
 {
     TESBoundObject* pobj = arRef.pObjectReference;
-    BGSObjectInstanceExtra* pinstanceExtra = (BGSObjectInstanceExtra*)arRef.spExtraList->GetByType(0x35);
-    if (!pinstanceExtra)
+    BGSObjectInstanceExtra* pmodextra = (BGSObjectInstanceExtra*)arRef.spExtraList->GetByType(0x35);
+    if (!pmodextra)
     {
-        pinstanceExtra = new BGSObjectInstanceExtra;
-        arRef.spExtraList->AddExtra(pinstanceExtra);
+        pmodextra = new BGSObjectInstanceExtra;
+        arRef.spExtraList->AddExtra(pmodextra);
     }
     {
         BSAutoWriteLock lock(&arRef.spExtraList->ExtraRWLock);
-        pinstanceExtra->AddMod(arNewMod, (uint8_t)uiAttachIndex, (uint8_t)auiRank, true);
-        pinstanceExtra->RemoveInvalidMods(pobj->GetFormComponent<BGSAttachParentArray>());
+        pmodextra->AddMod(arNewMod, (uint8_t)uiAttachIndex, (uint8_t)auiRank, true);
+        pmodextra->RemoveInvalidMods(pobj->GetFormComponent<BGSAttachParentArray>());
     }
     bool battached = false;
     AttachModFunctor functor;
     functor.pbAttached = &battached;
     functor.pMod = &arNewMod;
     AttachModFunctor* pfunctor = &functor;
-    pinstanceExtra->BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(&pfunctor);
+    pmodextra->BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(&pfunctor);
     arRef.spExtraList->RemoveExtra(EXTRA_INSTANCE_DATA);
     arRef.spExtraList->CreateInstanceData(pobj, true);
     Actor* pactor = arRef.cFormType == ACHR_ID ? (Actor*)&arRef : 0;
@@ -1081,7 +1081,7 @@ inline void UnlockWord(uint32_t& word) {
 // src: PC_PDB_2019 0x140043ea0
 bool ExtraDataList::RemoveExtra(uint8_t acType)
 {
-    BSAutoWriteLock lock(ExtraRWLock);
+    BSAutoWriteLock l(ExtraRWLock);
     return ExtraData.RemoveExtra(acType);
 }
 #pragma pop_macro("ENGINE_LOCKS_H")

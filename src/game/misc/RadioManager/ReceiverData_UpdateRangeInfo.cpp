@@ -284,11 +284,11 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
       dataChanged = true;
     } else {
       const TESWorldSpace *transWorld = TESObjectREFR_GetWorldSpace(sptransRef),
-                          *rcvrWorld = TESObjectREFR_GetWorldSpace(sprcvrRef);
+                          *prcvrWorld = TESObjectREFR_GetWorldSpace(sprcvrRef);
       unsigned transParent = transWorld ? transWorld->GetFormID() : 0;
       if (!transParent && sptransRef->pParentCell)
         transParent = sptransRef->pParentCell->GetFormID();
-      unsigned rcvrParent = rcvrWorld ? rcvrWorld->GetFormID() : 0;
+      unsigned rcvrParent = prcvrWorld ? prcvrWorld->GetFormID() : 0;
       if (!rcvrParent && sprcvrRef->pParentCell)
         rcvrParent = sprcvrRef->pParentCell->GetFormID();
 

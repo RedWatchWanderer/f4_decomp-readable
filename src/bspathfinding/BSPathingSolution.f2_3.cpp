@@ -24,19 +24,19 @@ public: bool ComputeLocationFromParameter(float,NiPoint3A&) const;
 // src: PC_PDB_2019 0x14249dde0
 bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParameter,NiPoint3A& arOutLoc) const {
     unsigned last = nodeCount.size - 1;
-    int index = static_cast<int>(afCurrentSplineParameter);
-    float fraction = afCurrentSplineParameter - index;
-    bool bret = index >= 0;
+    int currentnode = static_cast<int>(afCurrentSplineParameter);
+    float fremainder = afCurrentSplineParameter - currentnode;
+    bool bret = currentnode >= 0;
     if (bret) {
-        if (index < static_cast<int>(last)) {
+        if (currentnode < static_cast<int>(last)) {
             BSPathingSpline spline;
-            const BSPathingNode& a = node(index);
-            const BSPathingNode& b = node(index+1);
+            const BSPathingNode& a = node(currentnode);
+            const BSPathingNode& b = node(currentnode+1);
             spline.SetKeys(a.position,a.tangent,b.position,b.tangent,false);
-            spline.Interpolate(fraction,arOutLoc);
+            spline.Interpolate(fremainder,arOutLoc);
         } else {
             arOutLoc.Set(node(last).position);
-            bret = index == static_cast<int>(last) && fraction == 0.0f;
+            bret = currentnode == static_cast<int>(last) && fremainder == 0.0f;
         }
     } else arOutLoc.Set(node(last).position);
     return bret;

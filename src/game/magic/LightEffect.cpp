@@ -453,11 +453,11 @@ void LightEffect_Finish(LightEffect* apThis)
 	unsigned __int64 u582 = apThis->pTarget;
 	if (u582)
 	{
-	Result1* targetAsActor = MagicTarget_GetTargetAsActor(u582);
-	Result1* v1 = targetAsActor;
+	Result1* ptargetActor = MagicTarget_GetTargetAsActor(u582);
+	Result1* v1 = ptargetActor;
 	if (v1)
 	{
-	LightEffect_AttachBestLightEffect(&targetAsActor->k110);
+	LightEffect_AttachBestLightEffect(&ptargetActor->k110);
 	}
 	}
 	unsigned int r3 = apThis->pSpell->GetDelivery();
@@ -924,11 +924,11 @@ extern "C" void* FindAttachNode(void* arEffect, void* apRoot)
     visitor.bAllAttached = 1;
     visitor.pNode = 0;
     ActiveEffect_ForEachHitEffect(arEffect, &visitor);
-    void* result = 0;
+    void* presult = 0;
     if (visitor.bAllAttached != 0) {
-        result = reinterpret_cast<void*>(visitor.pNode);
+        presult = reinterpret_cast<void*>(visitor.pNode);
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_FindAttachNode
 

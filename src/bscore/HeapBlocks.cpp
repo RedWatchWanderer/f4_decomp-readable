@@ -127,16 +127,16 @@ void HeapBlockFreeHead::TreeInsert(HeapBlockFreeHead*& arpTreeRoot, HeapBlock* a
 
     if (~pparent->uiParentPtrAndBlackBit & 1) {
         for (;;) {
-            HeapBlockFreeHead* grandparent = reinterpret_cast<HeapBlockFreeHead*>(pparent->uiParentPtrAndBlackBit & ~1ULL);
+            HeapBlockFreeHead* pgrandparent = reinterpret_cast<HeapBlockFreeHead*>(pparent->uiParentPtrAndBlackBit & ~1ULL);
             bool done;
-            if (pparent == grandparent->pLeftChild) {
+            if (pparent == pgrandparent->pLeftChild) {
                 typedef TaggedRBNode_141b1ffe0 Node;
                 done = FixupTaggedRBInsertLeft_141b1ffe0(reinterpret_cast<Node*&>(arpTreeRoot),
-                    reinterpret_cast<Node*&>(headForFixup), reinterpret_cast<Node*&>(parentForFixup), reinterpret_cast<Node*>(grandparent));
+                    reinterpret_cast<Node*&>(headForFixup), reinterpret_cast<Node*&>(parentForFixup), reinterpret_cast<Node*>(pgrandparent));
             } else {
                 typedef TaggedRBNode_141b20130 Node;
                 done = FixupTaggedRBInsertRight_141b20130(reinterpret_cast<Node*&>(arpTreeRoot),
-                    reinterpret_cast<Node*&>(headForFixup), reinterpret_cast<Node*&>(parentForFixup), reinterpret_cast<Node*>(grandparent));
+                    reinterpret_cast<Node*&>(headForFixup), reinterpret_cast<Node*&>(parentForFixup), reinterpret_cast<Node*>(pgrandparent));
             }
             if (done)
                 break;
@@ -195,14 +195,14 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
     return;
   }
   HeapBlockFreeHead *block = static_cast<HeapBlockFreeHead *>(entry);
-  HeapBlockFreeHead **rootSlot = block->ppRoot;
+  HeapBlockFreeHead **pptreeRoot = block->ppRoot;
   if (block->pNextFree) {
-    ReplaceTreeNode(rootSlot, block, static_cast<HeapBlockFreeHead *>(block->pNextFree));
+    ReplaceTreeNode(pptreeRoot, block, static_cast<HeapBlockFreeHead *>(block->pNextFree));
     block->unlink();
     return;
   }
   if (block->FreeOrUsed) {
-    ReplaceTreeNode(rootSlot, block, static_cast<HeapBlockFreeHead *>(block->FreeOrUsed));
+    ReplaceTreeNode(pptreeRoot, block, static_cast<HeapBlockFreeHead *>(block->FreeOrUsed));
     block->unlink();
     return;
   }
@@ -231,7 +231,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
       else
         parent->pRightChild = child;
     } else
-      *rootSlot = child;
+      *pptreeRoot = child;
   } else {
     left->parent(replacement);
     replacement->pLeftChild = left;
@@ -252,7 +252,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
       else
         oldParent->pRightChild = replacement;
     } else
-      *rootSlot = replacement;
+      *pptreeRoot = replacement;
     replacement->parent(oldParent);
     bool wasBlack = replacement->black();
     replacement->color(removedBlack);
@@ -263,11 +263,11 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
     // The fixup updates both cursors. On completion only the child needs
     // recoloring.
     bool done = false;
-    while (!done && child != *rootSlot && (!child || child->black())) {
+    while (!done && child != *pptreeRoot && (!child || child->black())) {
       if (child == parent->pLeftChild)
-        done = RebalanceAfterRemove_LeftRight(rootSlot, nextChild, pparent);
+        done = RebalanceAfterRemove_LeftRight(pptreeRoot, nextChild, pparent);
       else
-        done = RebalanceAfterRemove_RightLeft(rootSlot, nextChild, pparent);
+        done = RebalanceAfterRemove_RightLeft(pptreeRoot, nextChild, pparent);
       if (done)
         child = nextChild;
       else {
@@ -465,17 +465,17 @@ HeapBlockFreeHead* Iterate_RightLeft(HeapBlockFreeHead* apNode)
             return child;
         }
 
-        HeapBlockFreeHead* parent = apNode->GetParent();
-        while (parent && result == 0)
+        HeapBlockFreeHead* pparent = apNode->GetParent();
+        while (pparent && result == 0)
         {
-            if (parent->pRightChild == apNode)
+            if (pparent->pRightChild == apNode)
             {
-                result = parent;
+                result = pparent;
             }
             else
             {
-                apNode = parent;
-                parent = parent->GetParent();
+                apNode = pparent;
+                pparent = pparent->GetParent();
             }
         }
     }
@@ -793,10 +793,10 @@ static inline void RotateOuter(HeapBlockFreeHead*& root, HeapBlockFreeHead* node
 
 // src: reasoned name (intrusive red-black tree insert fixup, left case)
 bool FixupTaggedRBInsertLeft_141b1ffe0(HeapBlockFreeHead*& arpTreeRoot, HeapBlockFreeHead*& apNode, HeapBlockFreeHead*& apParent, HeapBlockFreeHead* apGrandparent) {
-    HeapBlockFreeHead* uncle = apGrandparent->pRightChild;
-    if (uncle != 0 && uncle->IsRed()) {
+    HeapBlockFreeHead* puncle = apGrandparent->pRightChild;
+    if (puncle != 0 && puncle->IsRed()) {
         apParent->uiParentPtrAndBlackBit |= 1;
-        uncle->uiParentPtrAndBlackBit |= 1;
+        puncle->uiParentPtrAndBlackBit |= 1;
         apParent = apGrandparent->GetParent();
         if (apParent == 0) {
             return true;

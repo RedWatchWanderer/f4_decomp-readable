@@ -298,27 +298,27 @@ void ExtraDismemberedLimbs::Dismember(TESObjectREFR *apRef,
   MemoryContextScope context(0x5e);
   if (!(sLimbs & (1 << aeLimb))) {
     sLimbs |= 1 << aeLimb;
-    DismemberedLimb *plimb = new DismemberedLimb;
-    unsigned index = DismemberedLimbs.Add(plimb);
-    plimb->SeverRoot = arSeverRoot;
-    plimb->eLimb = static_cast<unsigned char>(aeLimb);
-    plimb->bExploded = abExplodedLimb;
-    plimb->fOffset = afOffset;
-    plimb->bHidden = false;
+    DismemberedLimb *pdismemberedLimb = new DismemberedLimb;
+    unsigned index = DismemberedLimbs.Add(pdismemberedLimb);
+    pdismemberedLimb->SeverRoot = arSeverRoot;
+    pdismemberedLimb->eLimb = static_cast<unsigned char>(aeLimb);
+    pdismemberedLimb->bExploded = abExplodedLimb;
+    pdismemberedLimb->fOffset = afOffset;
+    pdismemberedLimb->bHidden = false;
     if (abExplodedLimb) {
-      plimb->bHidden = true;
+      pdismemberedLimb->bHidden = true;
     } else if (apRef) {
       Actor *pactor =
           apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
       if (pactor && apRef != reinterpret_cast<TESObjectREFR *>(pPlayer_2)) {
-        BipedAnim_BuildObjectArray(*pactor->GetBiped(), plimb->Objects);
+        BipedAnim_BuildObjectArray(*pactor->GetBiped(), pdismemberedLimb->Objects);
         if (index) {
           for (int i = index - 1; i >= 0; --i) {
             DismemberedLimb *pother = DismemberedLimbs[i];
             if (!pother->bHidden) {
-              if (CompareArrays_BGSObjectInstance(pother->Objects, plimb->Objects)) {
-                plimb->bHidden = true;
-                BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(&plimb->Objects, true);
+              if (CompareArrays_BGSObjectInstance(pother->Objects, pdismemberedLimb->Objects)) {
+                pdismemberedLimb->bHidden = true;
+                BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(&pdismemberedLimb->Objects, true);
               }
               break;
             }
@@ -672,10 +672,10 @@ void ExtraActivateRef::Copy(BSExtraData* apCopy) {
 
         BSSimpleList<REF_ACTIVATE_DATA*>* plist = &pCopy->ParentList;
         while (plist && !IsActivateListEmpty(plist)) {
-            REF_ACTIVATE_DATA* pSrc = plist->m_item;
+            REF_ACTIVATE_DATA* pdata = plist->m_item;
             plist = plist->m_pkNext;
             REF_ACTIVATE_DATA* pNew = new REF_ACTIVATE_DATA();
-            *pNew = *pSrc;
+            *pNew = *pdata;
             AddHeadActivateList(ParentList, pNew);
         }
 
@@ -1047,7 +1047,7 @@ public:
 // src: PC_PDB_2019 0x1400c58a0
 void ExtraKeywords::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(KeywordLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(KeywordLock);
     Unknown_ScrapArray<const BGSKeyword*> overrideKeywords(Overrides.base.size);
     Unknown_ScrapArray<bool> overrideValues(Overrides.base.size);
     for (uint32_t i = 0; i < Overrides.base.size; ++i) {

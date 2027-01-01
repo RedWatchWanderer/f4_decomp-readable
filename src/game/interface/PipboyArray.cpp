@@ -80,12 +80,12 @@ extern "C" void PipboyArray_Clear(PipboyArray* self)
     uint32_t i = 0;
     if (self->Elements_iSize > 0) {
         do {
-            void* item = self->Elements_pBuffer[i];
-            int v = PipboyValue_GetId(item);
+            void* pelement = self->Elements_pBuffer[i];
+            int v = PipboyValue_GetId(pelement);
             PipboyArray_RecordRemovedElement(self, v);
-            if (item != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(item);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(item, 1);
+            if (pelement != nullptr) {
+                void** vtbl = *reinterpret_cast<void***>(pelement);
+                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(pelement, 1);
             }
             ++i;
         } while (i < self->Elements_iSize);
@@ -993,15 +993,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_PipboyValue_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140c04e10  bscore/BSTArray.inl:731
@@ -1080,14 +1080,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (grown) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
+    if (bres) {
         void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
             *element = *aValue;
         }
     }
-    return grown;
+    return bres;
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert
 

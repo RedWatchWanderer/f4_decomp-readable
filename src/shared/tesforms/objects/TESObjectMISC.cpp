@@ -377,9 +377,9 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
 {
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 0x43444f4d:
             {
                 float fval = 0;
@@ -484,12 +484,12 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             BGSKeywordForm_Load(keywords, apFile);
             break;
         default:
-            LoadUnknownChunk(apFile, chunk);
+            LoadUnknownChunk(apFile, chunkid);
             break;
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -1543,16 +1543,16 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -2039,21 +2039,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2
 
@@ -2365,21 +2365,21 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod() {
     uint32_t           oldCapacity = capacity;
     ScatterTableEntry* poldTable  = entries;
-    uint32_t           newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
         MemoryManager::GetSingleton(),
-        static_cast<size_t>(newCapacity) * sizeof(ScatterTableEntry),
+        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
         0,
         false));
-    capacity  = newCapacity;
-    freeCount = newCapacity;
+    capacity  = uinewsize;
+    freeCount = uinewsize;
     entries   = newEntries;
-    lastFree  = newCapacity;
+    lastFree  = uinewsize;
 
     if (newEntries) {
         ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

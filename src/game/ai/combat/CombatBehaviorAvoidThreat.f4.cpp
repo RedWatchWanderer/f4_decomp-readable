@@ -270,8 +270,8 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldEvade() const {
   CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
   float fEvadeChance = CombatAIFormulas::CalcEvadeChance(spattacker);
   if (!(BSRandom::Float0To1() > fEvadeChance)) {
-    unsigned uiType = spThreat->GetClassTypeNT();
-    if ((uiType == CombatThreatProjectile::GetClassTypeStatic() || uiType == CombatThreatLOF::GetClassTypeStatic()) &&
+    unsigned uithreatType = spThreat->GetClassTypeNT();
+    if ((uithreatType == CombatThreatProjectile::GetClassTypeStatic() || uithreatType == CombatThreatLOF::GetClassTypeStatic()) &&
         Actor_IsPathing(spattacker) && (spattacker->flyState == 0 || spattacker->flyState == 5) &&
         !Actor_IsStartingMeleeAttack(spattacker) && !CombatUtilities::IsTargetIncapacitated(spattacker) &&
         !CombatCoverActorUtilities::IsActorUsingCover(*spattacker)) {
@@ -1512,25 +1512,25 @@ void CombatBehaviorAvoidThreatCover::Enter()
     CombatHandlePtr<Actor> spattacker(GetAttackerProxy());
     Actor* pattacker = spattacker.pObject;
 
-    CombatCoverLocation* pCoverLocation = CombatCoverActorUtilities::GetCoverLocation(*pattacker);
+    CombatCoverLocation* pcoverLocation = CombatCoverActorUtilities::GetCoverLocation(*pattacker);
     CombatBehaviorContextAvoidThreat& rContext = GetContext();
-    if (rContext.spThreat.m_pObject && pCoverLocation)
+    if (rContext.spThreat.m_pObject && pcoverLocation)
     {
         NiPoint3 impactLocation = NiPoint3_ZERO;
-        const NiPoint3 kThreatDirection = -pCoverLocation->CoverEdge.Normal;
+        const NiPoint3 kThreatDirection = -pcoverLocation->CoverEdge.Normal;
         const float fThreatZAngle = NiPoint3_GetZAngleFromVector(&kThreatDirection);
         if (CombatUtilities::CalculateProjectileTrajectory(
                 rContext.spThreat->ThreatLocation, rContext.spThreat->CachedLinearVelocity,
-                rContext.spThreat->fGravity, pCoverLocation->CoverEdge.VertexArray[0],
+                rContext.spThreat->fGravity, pcoverLocation->CoverEdge.VertexArray[0],
                 fThreatZAngle, impactLocation))
         {
-            const bool bBlocked = pCoverLocation->CoverEdge.CheckLocationBlocked(impactLocation);
-            if (bBlocked && rContext.spThreat->GetClassType() == CombatThreatProjectile_GetClassType())
+            const bool bblocked = pcoverLocation->CoverEdge.CheckLocationBlocked(impactLocation);
+            if (bblocked && rContext.spThreat->GetClassType() == CombatThreatProjectile_GetClassType())
             {
                 CombatBehaviorThread::GetCurrentThread()->Ascend();
                 return;
             }
-            if (bBlocked == (rContext.spThreat->GetClassType() == CombatThreatExplosion_GetClassType()))
+            if (bblocked == (rContext.spThreat->GetClassType() == CombatThreatExplosion_GetClassType()))
             {
                 const bool bhiding = pattacker->State.IsHidingBehindCover();
                 if (bhiding || CombatCoverActorUtilities::DodgeBehindCover(*pattacker))
@@ -2073,15 +2073,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat
 

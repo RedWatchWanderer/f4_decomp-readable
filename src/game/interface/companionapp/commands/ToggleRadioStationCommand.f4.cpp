@@ -138,13 +138,13 @@ extern BSFixedString PipboyRadioData_StationFrequencyKeySC, PipboyRadioData_Stat
 // src: PC_PDB_2019 0x1409fbb40
 const PipboyCommandResult *ToggleRadioStationCommand::DoExecute() {
     const PipboyObject *station = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->RadioData.GetRadioStation(uiRadioStationId);
-    float frequency = station->get<PipboyScalar<float> >(PipboyRadioData_StationFrequencyKeySC)->value;
+    float ffrequency = station->get<PipboyScalar<float> >(PipboyRadioData_StationFrequencyKeySC)->value;
     bool active = station->get<PipboyScalar<bool> >(PipboyRadioData_StationActiveKeySC)->value;
     if (active) {
         RadioManager::EnablePlayerRadio(false, true);
     } else {
         RadioManager::EnablePlayerRadio(true, true);
-        BSTSingletonSDMBase_pinstanceS_PipboyManager->fFrequency = frequency;
+        BSTSingletonSDMBase_pinstanceS_PipboyManager->fFrequency = ffrequency;
         pPlayer_2->StopHolotape(0);
     }
     return new PipboyCommandResult(uiCommandId, true, false);

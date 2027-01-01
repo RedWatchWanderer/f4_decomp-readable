@@ -101,16 +101,16 @@ void BSLight::AddLightToRoomAndPortals(BSPortalGraphEntry *apPortalGraphEntry,
   }
   auto pos = apRoom->kPortalList.m_pkHead;
   while (pos) {
-    BSPortal *portal = apRoom->kPortalList.GetNext(pos);
-    if (portal) {
+    BSPortal *pportal = apRoom->kPortalList.GetNext(pos);
+    if (pportal) {
       if (abAddVisibility &&
-          apPortalGraphEntry->GetVisibilityFromMap(portal->spSharedGeometry)) {
-        BSPortalSharedNode *geometry = portal->spSharedGeometry;
+          apPortalGraphEntry->GetVisibilityFromMap(pportal->spSharedGeometry)) {
+        BSPortalSharedNode *geometry = pportal->spSharedGeometry;
         apPortalGraphEntry->AddVisibilityToMap(geometry,
                                                BSCompoundFrustum::Allocate());
-      } else if (portal->spSharedGeometry->kLights.Find(this) == ~0u) {
-        portal->spSharedGeometry->kLights.Add(this);
-        kPortals.Add(portal);
+      } else if (pportal->spSharedGeometry->kLights.Find(this) == ~0u) {
+        pportal->spSharedGeometry->kLights.Add(this);
+        kPortals.Add(pportal);
       }
     }
   }

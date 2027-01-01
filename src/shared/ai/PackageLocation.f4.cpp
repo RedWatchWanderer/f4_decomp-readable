@@ -169,15 +169,15 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         break;
     }
     case PLT_CURRLOC: {
-        TESObjectREFR* ref = arContext.rUser;
-        Actor* actor = ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
+        TESObjectREFR* ruser = arContext.rUser;
+        Actor* actor = ruser->cFormType == ACHR_ID ? static_cast<Actor*>(ruser) : 0;
         if (actor)
             Actor_RememberPackageStartLocation(actor);
         float rad = (float)GetRadius();
         float radius = rad > fAIDistanceRadiusMinLocation_uValue_str ? rad : fAIDistanceRadiusMinLocation_uValue_str;
-        TESWorldSpace* ws = TESObjectREFR_GetPackageStartLocationWorld(ref);
-        TESObjectCELL* cell = TESObjectREFR_GetPackageStartLocationInteriorCell(ref);
-        result = BGSAIWorldLocationPointRadius_Allocate_2(TESObjectREFR_GetPackageStartLocationCoord(ref), cell, ws, radius);
+        TESWorldSpace* ws = TESObjectREFR_GetPackageStartLocationWorld(ruser);
+        TESObjectCELL* cell = TESObjectREFR_GetPackageStartLocationInteriorCell(ruser);
+        result = BGSAIWorldLocationPointRadius_Allocate_2(TESObjectREFR_GetPackageStartLocationCoord(ruser), cell, ws, radius);
         break;
     }
     case PLT_EDITORLOC: {
@@ -804,9 +804,9 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         if (eLocType == PLT_REFERENCE)
             hRef = iRefHandle;
         SmartPtr spref(&hRef);
-        TESObjectCELL* cell = spref.m_pObject ? spref.m_pObject->pParentCell : 0;
+        TESObjectCELL* pparentCell = spref.m_pObject ? spref.m_pObject->pParentCell : 0;
         const char* refName = "(none)";
-        const char* cellName = cell ? cell->GetFormEditorID() : refName;
+        const char* cellName = pparentCell ? pparentCell->GetFormEditorID() : refName;
         if (spref.m_pObject)
             refName = spref.m_pObject->GetFormEditorID();
         FormatBSString(&aString, "'%s' in '%s' radius %u", refName, cellName, GetRadius());
@@ -846,9 +846,9 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
     case PLT_REF_COLLECTION: {
         const char* aliasName = "<error! non-quest pkg>";
         if (pparentForm && pparentForm->cFormType == 0x52) {
-            TESQuest* quest = static_cast<TESPackage*>(pparentForm)->pQuest;
-            if (quest) {
-                BGSBaseAlias* palias = TESQuest_GetAlias_uint(quest, uiAliasID);
+            TESQuest* pownerQuest = static_cast<TESPackage*>(pparentForm)->pQuest;
+            if (pownerQuest) {
+                BGSBaseAlias* palias = TESQuest_GetAlias_uint(pownerQuest, uiAliasID);
                 aliasName = palias ? BSFixedString_QString(palias->NamePtr()) : "<NONE>";
             }
         }
@@ -863,9 +863,9 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
     case PLT_PACK_DATA_TARGET: {
         const char* targetName = "<Target>";
         if (pparentForm && pparentForm->cFormType == 0x52) {
-            TESCustomPackageData* custom = TESPackage_GetCustomPackageData(static_cast<TESPackage*>(pparentForm));
-            if (custom) {
-                const char* name = TESCustomPackageData_GetName(custom, BGSPackageDataList_GetByUID(reinterpret_cast<BGSPackageDataList*>(custom->Data_pDataA), uiPackDataUID));
+            TESCustomPackageData* pcustomData = TESPackage_GetCustomPackageData(static_cast<TESPackage*>(pparentForm));
+            if (pcustomData) {
+                const char* name = TESCustomPackageData_GetName(pcustomData, BGSPackageDataList_GetByUID(reinterpret_cast<BGSPackageDataList*>(pcustomData->Data_pDataA), uiPackDataUID));
                 targetName = name ? name : "<NONE>";
             }
         }

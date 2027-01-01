@@ -557,8 +557,8 @@ struct ExtraDataList
 
 extern "C" void PowerArmor_HandleAddWornItem(Actor& arWearer, TESObjectARMO* arArmor, ExtraDataList* arExtra)
 {
-    void* handle = GetPowerArmorConditionProtectedByArmor(&arWearer);
-    if (!handle)
+    void* pconditionToModify = GetPowerArmorConditionProtectedByArmor(&arWearer);
+    if (!pconditionToModify)
         return;
 
     BGSKeywordForm* inner = &arArmor->inner;
@@ -578,12 +578,12 @@ extern "C" void PowerArmor_HandleAddWornItem(Actor& arWearer, TESObjectARMO* arA
         else
             value = 100.0f;
         value2 = value;
-        arWearer.target.SetActorValue(handle, value2);
+        arWearer.target.SetActorValue(pconditionToModify, value2);
     }
     else
     {
         value2 = 0.0f;
-        arWearer.target.SetActorValue(handle, value2);
+        arWearer.target.SetActorValue(pconditionToModify, value2);
     }
 }
 }   // namespace ns_PowerArmor_HandleAddWornItem
@@ -1208,8 +1208,8 @@ void InitiatePowerArmorEnter(Actor& arWearer, TESObjectREFR& arArmorFurniture, b
 
     if (!instant)
     {
-        int processLevel = Actor_GetProcessLevel(wearer);
-        if (PowerArmor_bPreloadPAEnter_uValue_str != (uint8_t)instant && processLevel == 0 && TESObjectREFR_IsCellAttached(wearer))
+        int currentProcessLevel = Actor_GetProcessLevel(wearer);
+        if (PowerArmor_bPreloadPAEnter_uValue_str != (uint8_t)instant && currentProcessLevel == 0 && TESObjectREFR_IsCellAttached(wearer))
         {
             TESObjectARMO* armor = PowerArmor_GetPowerArmorArmorObject(wearer, false);
             if (armor != 0)
@@ -1413,9 +1413,9 @@ void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
 void PowerArmor_PlaySoundAtPlayer(BGSSoundDescriptorForm* apArg1)
 {
-    BSSoundHandle tmp;
-    tmp.iSoundID = 0xffffffff;
-    tmp.bAssumeSuccess = 0x0; tmp.eState = 0x0;
+    BSSoundHandle hsound;
+    hsound.iSoundID = 0xffffffff;
+    hsound.bAssumeSuccess = 0x0; hsound.eState = 0x0;
     void* value;
     if (apArg1 != 0)
     {
@@ -1426,13 +1426,13 @@ void PowerArmor_PlaySoundAtPlayer(BGSSoundDescriptorForm* apArg1)
         value = 0;
     }
     void* result = BSAudioManager_QInstance(apArg1);
-    BSAudioManager_GetSoundHandle(result, &tmp, value, 0.0f, 0x10, 0);
+    BSAudioManager_GetSoundHandle(result, &hsound, value, 0.0f, 0x10, 0);
     unsigned char result3 = pPlayer_2->Is3rdPersonVisible();
     if (result3 != 0)
     {
-        BSSoundHandle_SetPosition(&tmp, &pPlayer_2->md0);
+        BSSoundHandle_SetPosition(&hsound, &pPlayer_2->md0);
     }
-    BSSoundHandle_Play(&tmp);
+    BSSoundHandle_Play(&hsound);
 }
 }   // namespace ns_PowerArmor_PlaySoundAtPlayer
 
@@ -3560,13 +3560,13 @@ Data* GetEquippedObjectExtra() throw();
 
 Result* GetEquippedObjectInstanceExtra()
 {
-    Data* d = GetEquippedObjectExtra();
-    if (d)
+    Data* pextra = GetEquippedObjectExtra();
+    if (pextra)
     {
         Result* result;
         {
-            BSAutoWriteLock guard(&d->lock);
-            result = d->inner.BaseExtraList_GetExtraData(EXTRA_OBJECTINSTANCE);
+            BSAutoWriteLock guard(&pextra->lock);
+            result = pextra->inner.BaseExtraList_GetExtraData(EXTRA_OBJECTINSTANCE);
         }
         return result;
     }
@@ -5000,11 +5000,11 @@ struct VisitOwner {
 // Compares the visited object with the state.  src: reasoned name
 int MatchObject(VisitState* self, BGSInventoryItem* arItem)
 {
-    TESBoundObject* object = arItem->pObject;
-    if (object == NULL)
+    TESBoundObject* pobj = arItem->pObject;
+    if (pobj == NULL)
         return BSContainer::Continue;
 
-    if (object->cFormType == 0x1d) {
+    if (pobj->cFormType == 0x1d) {
         TableOwner* owner = ((VisitOwner*)arItem->spStackData)->owner;
         void* found;
         {
@@ -5016,8 +5016,8 @@ int MatchObject(VisitState* self, BGSInventoryItem* arItem)
 
         if (TESObjectARMO_Protects(arItem->pObject, *self->pheadCondition, NULL))
             *self->bhelmetInFurniture = 1;
-    } else if (PowerArmor_IsPowerArmorBattery(object)) {
-        void* pcoreMod = GetModConstructedByObject(object);
+    } else if (PowerArmor_IsPowerArmorBattery(pobj)) {
+        void* pcoreMod = GetModConstructedByObject(pobj);
         if (pcoreMod != NULL)
             BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection(pcoreMod, self->queuedModel, self->args, self->arWearer == TESObjectREFR_pPlayerRefr);
     }
@@ -5107,9 +5107,9 @@ namespace
             argstype.cFlags = (argstype.cFlags & 0xc0) | 0x2c;
 
             BSResource_RHandleType handle;
-            const char* modelName = arModel.GetModel();
+            const char* pmodelName = arModel.GetModel();
             handle.pEntry = nullptr;
-            if (BSModelDB_Demand_BSResource(modelName, &handle, &argstype) == BSResource::EC_NONE)
+            if (BSModelDB_Demand_BSResource(pmodelName, &handle, &argstype) == BSResource::EC_NONE)
             {
                 bResult = true;
                 ModelEntry* pEntry = handle.pEntry;
@@ -5636,16 +5636,16 @@ void RemoveArmorFromBiped(uint64_t arArmor, layout::BSTSmartPointer_BipedAnim* a
     if (value61 == 0) {
         return;
     } else {
-        uint32_t loopValue1 = 0;
+        uint32_t i = 0;
         for (;;) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arArmor + 0x1e0);
-            const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arArmor + 0x1e0)->FillsBipedSlot(loopValue1);
+            const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arArmor + 0x1e0)->FillsBipedSlot(i);
             if (!(static_cast<uint8_t>(callResult421) == 0)) {
                 BipedAnim* value491 = arspBiped->pPtr;
-                BipedAnim_RemovePart_BIPED_OBJECT(value491, loopValue1, 1);
+                BipedAnim_RemovePart_BIPED_OBJECT(value491, i, 1);
             }
-            loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < 0x2c) {
+            i = (i + 1);
+            if (i < 0x2c) {
                 continue;
             } else {
                 return;
@@ -6710,9 +6710,9 @@ unsigned int Lambda::PowerArmor_lambda_37ec90b4_operator_call(const Stack& arSta
     }
     if (*parmor)
     {
-        Handler* handler = &(*parmor)->handler;
-        if (handler)
-            handler->BSTArray_ForEach_QueueAddonsFunctor(functor);
+        Handler* parmorModelA = &(*parmor)->handler;
+        if (parmorModelA)
+            parmorModelA->BSTArray_ForEach_QueueAddonsFunctor(functor);
     }
     return BSContainer::Continue;
 }
@@ -6776,9 +6776,9 @@ unsigned int Lambda::PowerArmor_lambda_08bf08a3_operator_call(const Stack& arSta
     }
     if (*parmor)
     {
-        Handler* handler = &(*parmor)->handler;
-        if (handler)
-            handler->BSTArray_ForEach_SetAddonTextureDegradeFunctor(functor);
+        Handler* parmorModelA = &(*parmor)->handler;
+        if (parmorModelA)
+            parmorModelA->BSTArray_ForEach_SetAddonTextureDegradeFunctor(functor);
     }
     return BSContainer::Continue;
 }
@@ -7309,12 +7309,12 @@ struct BSTArray_BGSInventoryItem
 
 void BSTArray_ConstructItems_BGSInventoryItem_PowerArmor(BSTArray_BGSInventoryItem* array, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Slot* slot = &array->pBuffer[aiStartIndex];
+    Slot* ploc = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (slot != 0)
-            BGSInventoryItem_ctor(slot, aP0);
-        ++slot;
+        if (ploc != 0)
+            BGSInventoryItem_ctor(ploc, aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInventoryItem_PowerArmor
@@ -7334,22 +7334,22 @@ struct BSTArray_BGSInventoryItem {
 
 void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(BSTArray_BGSInventoryItem* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-    Item16* item = &owner->pBuffer[aiStartIndex];
+    Item16* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i) {
-        if (item != 0) {
-            BGSInventoryItem_ctor_Stack(item, aP0, aP1);
+        if (ploc != 0) {
+            BGSInventoryItem_ctor_Stack(ploc, aP0, aP1);
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor
 
 // @f4 0x1409d7620  bscore/bstarrayalg.h:197
 int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -10419,9 +10419,9 @@ public:
 ForEachResult NiNode::NiNode_ForEachChild_lambda_0c6a0be4(const CollectModGeometryFunctor& aFunctor) const
 {
     ForEachResult eResult = FER_CONTINUE;
-    for (unsigned int i = 0; eResult == FER_CONTINUE && i < m_kChildren.GetSize(); ++i)
+    for (unsigned int uicurChild = 0; eResult == FER_CONTINUE && uicurChild < m_kChildren.GetSize(); ++uicurChild)
     {
-        NiPointer<NiAVObject> spChild = m_kChildren.GetAt(i);
+        NiPointer<NiAVObject> spChild = m_kChildren.GetAt(uicurChild);
         if (spChild)
             eResult = aFunctor(spChild);
     }
@@ -10993,11 +10993,11 @@ struct TESContainer
 VisitStatus TESContainer::ForEachContainerObject(EntryVisitor* arFunc)
 {
     VisitStatus status = Continue;
-    for (uint32_t index = 0; index < uiNumContainerObjects; ++index)
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
-        status = EntryVisitor::Visit(pContainerObjectsA[index], arFunc);
+        status = EntryVisitor::Visit(pContainerObjectsA[i], arFunc);
         if (status != Continue)
-            index = uiNumContainerObjects;
+            i = uiNumContainerObjects;
     }
     return status;
 }
@@ -11122,14 +11122,14 @@ struct TESContainer
 // Points the cursor at each entry's node in turn and runs the visitor on it until the visitor stops.
 int TESContainer::TESContainer_ForEachContainerObject_lambda_79eb443c(VisitClosure& arFunc)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
-        result = arFunc(pContainerObjectsA[i]);
-        if (result != 1)
+        eresult = arFunc(pContainerObjectsA[i]);
+        if (eresult != 1)
             i = uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_79eb443c
 
@@ -11182,13 +11182,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_126c710e(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_126c710e
 
@@ -12049,11 +12049,11 @@ public:
 
 void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_0676c622(int aeType, Lambda& arFunc)
 {
-    for (LocalTESForm* pForm : kFormArrays[aeType])
+    for (LocalTESForm* pform : kFormArrays[aeType])
     {
         ForEachResult eResult = kContinue;
-        if (pForm)
-            eResult = arFunc(pForm);
+        if (pform)
+            eResult = arFunc(pform);
         if (eResult == kStop)
             break;
     }
@@ -12493,21 +12493,21 @@ void TESDataHandler::ForEachFormOfType(int aeType, Context* arFunc)
 
 
     for (Element** current = begin; current != end; ++current) {
-        Element* element = *current;
-        if (element == 0)
+        Element* pform = *current;
+        if (pform == 0)
             continue;
 
         uint32_t code = arFunc->aeType->code;
-        if (code != 10 && element->kind != code)
+        if (code != 10 && pform->kind != code)
             continue;
-        if ((bool)((element->flags >> 1) & 1))
+        if ((bool)((pform->flags >> 1) & 1))
             continue;
 
         Source* source = arFunc->arFunctor;
         uint32_t position = *source->i;
         float value = source->fPreModifiedConditionValues->pBuffer[position];
         if (!(value > 0.0f))
-            source->arActor->sub58.ModActorValue(2, element, value - 1.0f);
+            source->arActor->sub58.ModActorValue(2, pform, value - 1.0f);
         ++*source->i;
     }
 }
@@ -12631,12 +12631,12 @@ void TESObjectREFR::ForEachInventoryItem(const SwitchToPowerArmorItemFunctor* ar
             BSReadWriteLock_UnlockRead(pRWLock);
         }
     } else if (!abSkipIfOriginalContainer) {
-        TESContainer* pContainer = TESObjectREFR_HasContainer(this);
-        if (pContainer != nullptr) {
+        TESContainer* pcontainer = TESObjectREFR_HasContainer(this);
+        if (pcontainer != nullptr) {
             ContainerItemFunctor arFunc;
             arFunc.ritem = BGSInventoryItem_GetScratchItem();
             arFunc.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_c8ab5a56(pContainer, &arFunc);
+            TESContainer_ForEachContainerObject_lambda_c8ab5a56(pcontainer, &arFunc);
         }
     }
 }
@@ -13668,8 +13668,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonQueuer>(const ReequipAddonQueuer& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
-        result = arFunctor(*stack);
+    for (const Stack* pstack = spStackData.GetPtr(); result == BSContainer::Continue && pstack; pstack = pstack->QNext())
+        result = arFunctor(*pstack);
     return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_37ec90b4
@@ -13943,8 +13943,8 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonDegradeSet
     const ReequipAddonDegradeSetter& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
-        result = arFunctor(*stack);
+    for (const Stack* pstack = spStackData.GetPtr(); result == BSContainer::Continue && pstack; pstack = pstack->QNext())
+        result = arFunctor(*pstack);
     return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_08bf08a3
@@ -14983,14 +14983,14 @@ struct ScrapArray {
 uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add
 
@@ -15020,13 +15020,13 @@ unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
+	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = amValue->u0;
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor
 
@@ -15451,24 +15451,24 @@ struct FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool FloatArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(float) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(float) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(float) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(float) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize
 

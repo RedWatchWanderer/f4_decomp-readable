@@ -786,10 +786,10 @@ bool Script::DamageActorValueFunction(
                 fMod = -fabsf(fMod);
             }
 
-            float fPrev = apRefObject->GetValue(*pinfo);
+            float fprevValue = apRefObject->GetValue(*pinfo);
             apRefObject->ModValue(2, *pinfo, fMod);
 
-            if (pinfo->eAVType != 5 || fPrev <= 0.0f || apRefObject->GetValue(*pinfo) > 0.0f || !pactor) {
+            if (pinfo->eAVType != 5 || fprevValue <= 0.0f || apRefObject->GetValue(*pinfo) > 0.0f || !pactor) {
                 return true;
             }
             ActorValueInfo* pIgnoreAV = ActorValue::QInstance().pIgnoreCrippledLimbs;
@@ -803,8 +803,8 @@ bool Script::DamageActorValueFunction(
                 pactor->Stagger(STAGGER_EXTRA_LARGE, BGSDefaultObjectManager::QInstance().pStaggerAction, 0);
             }
 
-            BGSBodyPartData* pBodyPartData = pactor->GetBodyPartData();
-            pBodyPartData->ForEachBodyPart(CrippleLimbFunctor(pactor, pinfo));
+            BGSBodyPartData* pbodyPartData = pactor->GetBodyPartData();
+            pbodyPartData->ForEachBodyPart(CrippleLimbFunctor(pactor, pinfo));
         } else if (Script_m_bSystemOutput) {
             ConsoleLog* pConsole = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             pConsole->PrintLine("Actor Value '%s' cannot be modified in scripts or the console.", pinfo->GetFormEditorID());
@@ -1356,13 +1356,13 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Travel %f units", fSegmentLength);
 
             TESObjectREFR* pDoorRef = teleportPath.Doors[uiDoorIndex].pDoorRef;
-            DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(pDoorRef);
+            DoorTeleportData* ptel = TESObjectREFR_GetTeleport(pDoorRef);
             BSStringT<char, -1, DynamicMemoryManagementPol> flagtext;
             if (TESObjectREFR_GetLock(pDoorRef) != NULL && (TESObjectREFR_GetLock(pDoorRef)->cFlags & 1) != 0)
                 flagtext += "-Locked";
             NiPointer<TESObjectREFR> splinkedDoor;
             // Q14: the linked-door handle is passed as a temporary copy, as the listing shows.
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(pTeleport->hLinkedDoor), splinkedDoor);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(ptel->hLinkedDoor), splinkedDoor);
             if (((unsigned char)(pDoorRef->iFormFlags >> 11) & 1) != 0 || (splinkedDoor != NULL && ((unsigned char)(splinkedDoor->iFormFlags >> 11) & 1) != 0))
                 flagtext += "-Disabled";
             if (TESObjectREFR_GetMinUseDoor(pDoorRef) || TESObjectREFR_GetMinUseDoor(splinkedDoor))
@@ -1514,8 +1514,8 @@ bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, co
         do {
             ImageSpaceRef current(plist->m_item);
             if (current.item) {
-                MatchResult* result = current.item->getKey();
-                if (result && result->key == pmod) {
+                MatchResult* pformInstance = current.item->getKey();
+                if (pformInstance && pformInstance->key == pmod) {
                     afReturnValue = 1.0f;
                     break;
                 }
@@ -2246,16 +2246,16 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
             NiPoint3 kRot = arRotation;
             NiPoint3 pointArray[9];
             pointArray[0] = kCenter;
-            float angle = BSRandom::Float0To1() * DEG_45_TESScriptFunctions;
+            float ang = BSRandom::Float0To1() * DEG_45_TESScriptFunctions;
             NiPoint3* p = &pointArray[1];
             for (int i = 0; i < 8; ++i) {
                 NiPoint3* cur = p++;
                 NiPoint3 dir;
-                dir.x = cosf(angle);
-                dir.y = sinf(angle);
+                dir.x = cosf(ang);
+                dir.y = sinf(ang);
                 dir.z = 0.0f;
                 dir *= 100.0f;
-                angle += DEG_45_TESScriptFunctions;
+                ang += DEG_45_TESScriptFunctions;
                 *cur = kCenter + dir;
             }
 

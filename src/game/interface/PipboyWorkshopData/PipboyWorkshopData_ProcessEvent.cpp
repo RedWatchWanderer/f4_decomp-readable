@@ -171,33 +171,33 @@ class PipboyWorkshopData : public PipboyDataGroup,
 BSEventNotifyControl
 PipboyWorkshopData::ProcessEvent(const ChangedEvent &arEvent,
                                  BSTEventSource<ChangedEvent> *) {
-  TESObjectREFR *workshop = arEvent.pOwnerOfValue;
-  if (workshop) {
-    unsigned id = workshop->iFormID;
-    PipboyObject *entry;
-    if (GetWorkshopEntry(id, entry) && entry) {
-      const ActorValueInfo *info = &arEvent.rActorValue;
-      const char *name = info->GetActorValueName();
+  TESObjectREFR *pworkshop = arEvent.pOwnerOfValue;
+  if (pworkshop) {
+    unsigned id = pworkshop->iFormID;
+    PipboyObject *pworkshopEntryToUpdate;
+    if (GetWorkshopEntry(id, pworkshopEntryToUpdate) && pworkshopEntryToUpdate) {
+      const ActorValueInfo *ractorValueInfo = &arEvent.rActorValue;
+      const char *name = ractorValueInfo->GetActorValueName();
       GetValueFunction getValue = 0;
-      unsigned value;
+      unsigned actorValue;
       if (GetValueFunctions.Get(BSFixedStringCS(name), getValue))
-        value = getValue(*workshop);
+        actorValue = getValue(*pworkshop);
       else
-        value = static_cast<int>(workshop->actorValues.GetActorValue(*info));
-      if (info == BSTSingletonImplicit_ActorValue_QInstance().workshopPlayerOwned) {
-        PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryData(entry, PipboyWorkshopData_OwnedKeySC)->SetValue(value != 0);
+        actorValue = static_cast<int>(pworkshop->actorValues.GetActorValue(*ractorValueInfo));
+      if (ractorValueInfo == BSTSingletonImplicit_ActorValue_QInstance().workshopPlayerOwned) {
+        PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryData(pworkshopEntryToUpdate, PipboyWorkshopData_OwnedKeySC)->SetValue(actorValue != 0);
       } else {
-        PipboyArray *items = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(entry, PipboyWorkshopData_WorkshopDataListKeySC);
+        PipboyArray *items = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(pworkshopEntryToUpdate, PipboyWorkshopData_WorkshopDataListKeySC);
         unsigned count = items->GetSize();
         BSFixedStringCS workshopItemName;
         PipboyObject *item = 0;
-        for (unsigned i = 0; i < count && workshopItemName != name; ++i) {
-          item = items->GetObject(i);
+        for (unsigned searchIndex = 0; searchIndex < count && workshopItemName != name; ++searchIndex) {
+          item = items->GetObject(searchIndex);
           workshopItemName = PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(item, PipboyWorkshopData_TextKeySC)->GetValue();
         }
         if (workshopItemName == name && item) {
-          PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(item, PipboyWorkshopData_ValueKeySC)->SetValue(value);
-          UpdateWorkshopRatings(*entry, *workshop);
+          PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(item, PipboyWorkshopData_ValueKeySC)->SetValue(actorValue);
+          UpdateWorkshopRatings(*pworkshopEntryToUpdate, *pworkshop);
         }
       }
     }

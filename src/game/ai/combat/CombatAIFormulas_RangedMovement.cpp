@@ -136,10 +136,10 @@ bool Actor_IsPointInAimCone(Target* target, void* position, float radius) throw(
 
 float Actor::CombatAIFormulas_CalcStrafeChance(Target* apTarget)
 {
-    float a = 0.0f;
+    float fmaxAimHeadingLeft = 0.0f;
     float fmaxAimHeadingRight = 0.0f;
     float fchance = 0.0f;
-    if (IMovementState_CanStrafe(&field128) || (Actor_GetMaximumAimHeadingAngles(this, &a, &fmaxAimHeadingRight) && a >= DEG_90_CombatAIFormulas_RangedMovement && fmaxAimHeadingRight >= DEG_90_CombatAIFormulas_RangedMovement))
+    if (IMovementState_CanStrafe(&field128) || (Actor_GetMaximumAimHeadingAngles(this, &fmaxAimHeadingLeft, &fmaxAimHeadingRight) && fmaxAimHeadingLeft >= DEG_90_CombatAIFormulas_RangedMovement && fmaxAimHeadingRight >= DEG_90_CombatAIFormulas_RangedMovement))
     {
         fchance = LerpByFactor(Actor_GetCombatStyle(this)->LongRangeData_fStrafeMult, fCombatStrafeChanceMin_uValue_str, fCombatStrafeChanceMax_uValue_str);
         if (Actor_IsPointInAimCone(apTarget, data_Location, DEG_1_CombatAIFormulas_RangedMovement * fCombatStrafeChanceTargetAimCone_uValue_str))

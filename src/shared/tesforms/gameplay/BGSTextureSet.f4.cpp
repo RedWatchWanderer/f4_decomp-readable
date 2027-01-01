@@ -587,18 +587,18 @@ public:
 BSShaderTextureSet* BGSTextureSet::CreateShaderTextureSet()
 {
     MemoryContextScope context(0x62);
-    BSShaderTextureSet* textureSet = new BSShaderTextureSet();
+    BSShaderTextureSet* ptexset = new BSShaderTextureSet();
     for (int i = 0; i < BSShaderProperty::kTotal; ++i) {
         BSShaderProperty::TextureTypeEnum type = static_cast<BSShaderProperty::TextureTypeEnum>(i);
-        const char* filename = GetTextureFilename(type);
-        if (filename && filename[0]) {
+        const char* pfilename = GetTextureFilename(type);
+        if (pfilename && pfilename[0]) {
             char pfullfilename[260];
             strcpy_s(pfullfilename, sizeof(pfullfilename), "Data\\Textures\\");
-            strcat_s(pfullfilename, sizeof(pfullfilename), filename);
-            textureSet->SetTextureFilename(type, pfullfilename);
+            strcat_s(pfullfilename, sizeof(pfullfilename), pfilename);
+            ptexset->SetTextureFilename(type, pfullfilename);
         }
     }
-    return textureSet;
+    return ptexset;
 }
 }   // namespace ns_BGSTextureSet_CreateShaderTextureSet
 
@@ -678,12 +678,12 @@ public:
 void BGSTextureSet::GetTexture(int aiType, NiPointer<NiTexture>& aspTexture, bool abSRGB) const
 {
     aspTexture = abSRGB ? BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject : BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    const char* texturePath = GetTexturePath(aiType);
-    if (texturePath && *texturePath)
+    const char* ptexfile = GetTexturePath(aiType);
+    if (ptexfile && *ptexfile)
     {
         char pfilename[260];
         strcpy_s(pfilename, 260, "Data\\Textures\\");
-        strcat_s(pfilename, 260, texturePath);
+        strcat_s(pfilename, 260, ptexfile);
         NiPointer<NiTexture> ptex;
         BSShaderManager::GetTexture(pfilename, true, ptex, false, abSRGB, bAllowDegrade);
         aspTexture = ptex;

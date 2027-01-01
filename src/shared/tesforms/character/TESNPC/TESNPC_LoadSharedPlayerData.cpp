@@ -338,14 +338,14 @@ void BSTScatterTableKernel_NoOpFunctor_uint_float(const unsigned int& arKey, con
 // src: PC_PDB_2019 0x1405bd020
 void TESNPC::LoadSharedPlayerData(const BSStreamer::BGSFormStreamer& arStreamer)
 {
-    bool bFlag;
-    arStreamer.Streamer.Read(bFlag);
-    kActorBaseData.SetFlag(1, bFlag, true);
+    bool bfemale;
+    arStreamer.Streamer.Read(bfemale);
+    kActorBaseData.SetFlag(1, bfemale, true);
     AddChange(0x1000000);
 
-    bool bHasHeadData;
-    arStreamer.Streamer.Read(bHasHeadData);
-    if (bHasHeadData)
+    bool bloadheadData;
+    arStreamer.Streamer.Read(bloadheadData);
+    if (bloadheadData)
     {
         if (!pHeadRelatedData)
             pHeadRelatedData = new HeadRelatedData;

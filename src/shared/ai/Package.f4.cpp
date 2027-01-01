@@ -1112,9 +1112,9 @@ void* GetTypedExtraForm74(const void* apRef);
 // src: PC_PDB_2019 0x14071a150
 TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
 {
-    PackageLocation* pLocation = pPackLoc;
+    PackageLocation* ploc = pPackLoc;
     TESWorldSpace* pretworld = 0;
-    if (!pLocation || pLocation->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
+    if (!ploc || ploc->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
         // Without a location, or near the package start: the worldspace kept as the actor's package start
         // location, else the worldspace the actor is in.
         if (apActor) {
@@ -1125,19 +1125,19 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
     } else {
         // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
         // function compiles to different code, 8 bytes shorter.
-        switch (pLocation->GetLocType()) {
+        switch (ploc->GetLocType()) {
         case PACK_LOC_IN_CELL:
             // The location's object is the cell.
             // Q14: this case returns at once; assigning to pretworld and leaving the switch like the other cases
             // compiles to different code, 4 bytes longer (the interior test and the worldspace load that the two
             // cell cases share then stand in this case, not in the editor location cell case).
-            if (pLocation->PackageLocation_GetLocCell())
-                return static_cast<TESObjectCELL*>(pLocation->PackageLocation_GetLocCell())->GetExteriorWorldSpace();
+            if (ploc->PackageLocation_GetLocCell())
+                return static_cast<TESObjectCELL*>(ploc->PackageLocation_GetLocCell())->GetExteriorWorldSpace();
             break;
         case PACK_LOC_NEAR_REFERENCE:
             // The worldspace of the location's reference.
-            if (pLocation->GetLocReference())
-                pretworld = pLocation->GetLocReference()->GetWorldSpace();
+            if (ploc->GetLocReference())
+                pretworld = ploc->GetLocReference()->GetWorldSpace();
             break;
         case PACK_LOC_NEAR_LINKED_REFERENCE:
             // The worldspace of the actor's linked reference.
@@ -1535,8 +1535,8 @@ void* GetTypedExtraForm74(const void* apRef);
 TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
 {
     TESWorldSpace* pWorld = 0;
-    PackageLocation* pLocation = GetPackageSecondLocation();
-    if (!pLocation || pLocation->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
+    PackageLocation* ploc = GetPackageSecondLocation();
+    if (!ploc || ploc->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
         // Without a second location, or near the package start: the worldspace kept as the actor's package start
         // location.
         if (apActor)
@@ -1544,19 +1544,19 @@ TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
     } else {
         // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
         // function compiles to different code, 8 bytes shorter.
-        switch (pLocation->GetLocType()) {
+        switch (ploc->GetLocType()) {
         case PACK_LOC_IN_CELL:
             // The location's object is the cell.
             // Q14: this case leaves with a return of the result where the other cases break; with a break here the
             // code is as long but ordered differently (the interior test and the worldspace load that the two cell
             // cases share then stand in this case, not in the editor location cell case).
-            if (pLocation->PackageLocation_GetLocCell())
-                pWorld = static_cast<TESObjectCELL*>(pLocation->PackageLocation_GetLocCell())->GetExteriorWorldSpace();
+            if (ploc->PackageLocation_GetLocCell())
+                pWorld = static_cast<TESObjectCELL*>(ploc->PackageLocation_GetLocCell())->GetExteriorWorldSpace();
             return pWorld;
         case PACK_LOC_NEAR_REFERENCE:
             // The worldspace of the location's reference.
-            if (pLocation->GetLocReference())
-                pWorld = pLocation->GetLocReference()->GetWorldSpace();
+            if (ploc->GetLocReference())
+                pWorld = ploc->GetLocReference()->GetWorldSpace();
             break;
         case PACK_LOC_NEAR_LINKED_REFERENCE:
             // The worldspace of the actor's linked reference.

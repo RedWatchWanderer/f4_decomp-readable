@@ -82,7 +82,7 @@ extern SettingT<GameSettingCollection> fAIMarkerDestinationRadius;
 // src: PC_PDB_2019 0x1406a31d0
 bool BGSAIWorldLocationUtils::IsRefAtLocationRef(TESObjectREFR& arTestRef, TESObjectREFR& arLocRef, float afRadius)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (TESObjectREFR_Util::ExistInSameSpace(&arTestRef, &arLocRef, true)) {
         float fMaxHeight = fAIMinLocationHeight.uValue.f;
         if (afRadius > fMaxHeight)
@@ -101,10 +101,10 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationRef(TESObjectREFR& arTestRef, TESOb
         if (NiAbs(arTestRef.data.Location.z - arLocRef.data.Location.z) <= fMaxHeight) {
             float dx = arTestRef.data.Location.x - arLocRef.data.Location.x;
             float dy = arTestRef.data.Location.y - arLocRef.data.Location.y;
-            bResult = dx * dx + dy * dy <= afRadius * afRadius;
+            bresult = dx * dx + dy * dy <= afRadius * afRadius;
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationRef
 
@@ -226,7 +226,7 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationPoint(
     TESWorldSpace* apLocWorldSpace,
     float afRadius)
 {
-    bool bResult = false;
+    bool bresult = false;
     TESObjectCELL* prefCell = arTestRef.pParentCell;
     if (apLocCell && !apLocCell->IsInteriorCell()) {
         apLocCell = 0;
@@ -251,9 +251,9 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationPoint(
             float fY = arTestRef.data.Location.y;
             float fSq = (fY - arLocPoint.y) * (fY - arLocPoint.y);
             fSq += (fX - arLocPoint.x) * (fX - arLocPoint.x);
-            bResult = (fSq <= fradiusSqr);
+            bresult = (fSq <= fradiusSqr);
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationPoint

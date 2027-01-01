@@ -213,10 +213,10 @@ int Array::AddUnique_BSPathingDoor(void** item)
 
 // @f4 0x14074d3f0  bscore/bstarrayalg.h:197
 int32_t Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -311,13 +311,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_NavMeshInfo(RefObject* other)
 {
-    RefObject* old = object;
-    if (other != old) {
+    RefObject* ptmp = object;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -385,10 +385,10 @@ struct EntryPointerScrapArray : BSScrapArrayAllocator {
 uint32_t EntryPointerScrapArray::BSTArray_Add_NavMeshInfo(const BSTSmartPointer_BSPathingDoor& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(BSTSmartPointer_BSPathingDoor));
-    if (index != 0xFFFFFFFF)
-        new (&static_cast<BSTSmartPointer_BSPathingDoor*>(data)[index]) BSTSmartPointer_BSPathingDoor(aValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(BSTSmartPointer_BSPathingDoor));
+    if (iindex != 0xFFFFFFFF)
+        new (&static_cast<BSTSmartPointer_BSPathingDoor*>(data)[iindex]) BSTSmartPointer_BSPathingDoor(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NavMeshInfo
 
@@ -433,14 +433,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, const uint32_t* aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    bool ok = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(uint32_t));
-    if (ok)
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(uint32_t));
+    if (bres)
     {
         uint32_t* slot = &array->data[aiIndex];
         if (slot)
             *slot = *aValue;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_NavMeshInfo
 

@@ -47,12 +47,12 @@ extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 struct BGSForcedLocRefType { char pad[8]; void* pForcedType; };
 void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* apForm)
 {
-    uint32_t v = *(uint32_t*)((uint8_t*)self + 8);
-    if (!v || !apForm)
+    uint32_t uitempint = *(uint32_t*)((uint8_t*)self + 8);
+    if (!uitempint || !apForm)
         return;
     uint64_t a = TESForm_GetFile(apForm, -1);
-    TESForm_AddCompileIndex(&v, a);
-    TESForm* f = TESForm_GetFormByNumericID(v);
+    TESForm_AddCompileIndex(&uitempint, a);
+    TESForm* f = TESForm_GetFormByNumericID(uitempint);
     self->pForcedType = dynamic_cast<BGSLocationRefType*>(f);
 }
 }   // namespace ns_BGSForcedLocRefType_InitComponent

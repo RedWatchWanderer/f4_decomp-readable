@@ -500,9 +500,9 @@ Item* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(ItemSource* 
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item);
+    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -588,9 +588,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -677,9 +677,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());

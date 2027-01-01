@@ -278,7 +278,7 @@ namespace CameraCaster
 {
     bool CastRay(bhkWorld* apWorld, const NiPoint3& arFrom, NiPoint3& arTo)
     {
-        bool bHit = false;
+        bool result = false;
         if (apWorld)
         {
             hkVector4f fromHk;
@@ -293,22 +293,22 @@ namespace CameraCaster
             toHk(3) = 0.0f;
             hknpRayCastQuery rayCastQuery(fromHk, toHk);
 
-            unsigned __int64 collideAgainstLayers = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA[39] & 0xfffffffdbfffffffui64;
+            unsigned __int64 bitfield = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA[39] & 0xfffffffdbfffffffui64;
 
             hknpBSCustomCollisionFilter customFilter;
-            customFilter.CollideAgainstLayers = collideAgainstLayers;
+            customFilter.CollideAgainstLayers = bitfield;
             customFilter.CustomFilter.uiFilter = 0x90000;
             rayCastQuery.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
             rayCastQuery.m_filter = &customFilter;
 
             AllocationTagScope tagScope(0x33);
-            bhkAutoWorldMark worldMark(apWorld, 0);
+            bhkAutoWorldMark mark(apWorld, 0);
 
             hknpClosestHitCollector col;
             apWorld->spWorldNP->castRay(rayCastQuery, &col);
 
-            bHit = col.hasHit();
-            if (bHit)
+            result = col.hasHit();
+            if (result)
             {
                 float x = col.m_hit.m_position.getComponent(0).getReal();
                 arTo.x = x * fHk2BSScaleSC;
@@ -318,7 +318,7 @@ namespace CameraCaster
                 arTo.z = z * fHk2BSScaleSC;
             }
         }
-        return bHit;
+        return result;
     }
 }
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")

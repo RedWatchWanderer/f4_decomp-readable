@@ -109,12 +109,12 @@ struct FillItemAndCheck {
 // Returns 1 to go on and 0 once the object that is looked for has been filled in.
 uint32_t FillItemAndCheck::TESScriptFunctions_lambda_79ff84d7_operator_call(const ContainerObject* apContObj) const
 {
-    uint32_t result = 1;
+    uint32_t eresult = 1;
     if (apContObj) {
         Fill(*ritem, *apContObj);
-        result = Check(*ritem, *arFunctor);
+        eresult = Check(*ritem, *arFunctor);
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call
 
@@ -153,10 +153,10 @@ uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESBoundObject(PointerArray*
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_TESBoundObject
 
@@ -633,12 +633,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(B
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = SetAnimationGraphVarFunctor_operator_call(*arFunctor, *slot);
@@ -780,12 +780,12 @@ struct InventoryVisitor
 VisitResult TESContainer_ForEachContainerObject_lambda_79ff84d7(const TESContainer* inventory, InventoryVisitor* arFunc)
 {
     VisitResult result = Continue;
-    for (uint32_t index = 0; index < inventory->uiNumContainerObjects; ++index)
+    for (uint32_t i = 0; i < inventory->uiNumContainerObjects; ++i)
     {
-        ContainerObject* entry = inventory->pContainerObjectsA[index];
+        ContainerObject* entry = inventory->pContainerObjectsA[i];
         result = arFunc->Visit(entry);
         if (result != Continue)
-            index = inventory->uiNumContainerObjects;
+            i = inventory->uiNumContainerObjects;
     }
     return result;
 }
@@ -830,13 +830,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_d01d8ca1(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_d01d8ca1
 
@@ -889,13 +889,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_f9c45120(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_f9c45120
 
@@ -1024,9 +1024,9 @@ void BGSListForm::BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainer
     TESForm** it = ArrayOfForms.size == 0 ? 0 : ArrayOfForms.Items();
     TESForm** end = ArrayOfForms.size == 0 ? 0 : ArrayOfForms.Items() + ArrayOfForms.size;
     for (; it != end; ++it) {
-        TESForm* form = *it;
-        if (form->IsBoundObject()) {
-            TESLeveledList_AddCalcedObject(arFunc.rTempCont, form, arFunc.iCount, false, 0, 0);
+        TESForm* pform = *it;
+        if (pform->IsBoundObject()) {
+            TESLeveledList_AddCalcedObject(arFunc.rTempCont, pform, arFunc.iCount, false, 0, 0);
         }
     }
 }
@@ -1111,9 +1111,9 @@ void BGSListForm_ForEachInList_AddToRemoveAFunctor(const BGSListForm* list, AddT
     Form** end = list->ArrayOfForms.GetIterator(count, count);
     for (; iterator != end; ++iterator)
     {
-        Form* form = *iterator;
-        if (form->IsAccepted())
-            AppendForm(arFunc->rRemoveA, form);
+        Form* pform = *iterator;
+        if (pform->IsAccepted())
+            AppendForm(arFunc->rRemoveA, pform);
     }
 }
 }   // namespace ns_BGSListForm_ForEachInList_AddToRemoveAFunctor
@@ -1264,26 +1264,26 @@ int TESScriptFunctions_lambda_059e7a10_operator_call(Context* context, Node* nod
 int BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = TESScriptFunctions_lambda_059e7a10_operator_call(visitor, pcolObj);
+            econtrol = TESScriptFunctions_lambda_059e7a10_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10
 
@@ -2947,7 +2947,7 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
 {
     __int64 ptr;
     __int64 ptr2;
-    unsigned int cursor;
+    unsigned int i;
     __int64 index;
     __int64 cursor2;
     if (apNode != 0) {
@@ -2955,19 +2955,19 @@ int GraphVarTypeQuery_Visit(GraphVarTypeQuery* obj, __int64 apNode)
         if (ptr != 0) {
             ptr2 = *(__int64*)(ptr + 0x68);
             if (ptr2 != 0) {
-                cursor = 0;
-                if (*(int*)(ptr2 + 0x38) > (int)cursor) {
-                    index = cursor;
-                    cursor2 = cursor;
+                i = 0;
+                if (*(int*)(ptr2 + 0x38) > (int)i) {
+                    index = i;
+                    cursor2 = i;
                     again:
                     if (obj->TypeInfo == -1) {
                         if ((unsigned int)((Callback)imp_stricmp)(*(__int64*)(cursor2 + *(__int64*)(ptr2 + 0x30)) & -2, reinterpret_cast<__int64>(obj->pVarName)) == 0) {
                             obj->TypeInfo = (unsigned int)*((char*)*(__int64*)((char*)*(__int64*)(apNode + 0xc8) + 0x20) + index + 4);
                         }
-                        ++cursor;
+                        ++i;
                         cursor2 += 8;
                         index += 6;
-                        if ((int)cursor < *(int*)(ptr2 + 0x38)) goto again;
+                        if ((int)i < *(int*)(ptr2 + 0x38)) goto again;
                     }
                     return BSAnimGraphVisit::Stop;
                 }

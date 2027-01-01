@@ -1630,13 +1630,13 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
         }
         else
         {
-            const int iPackageType = pPackage->GetPackageType();
+            const int epackType = pPackage->GetPackageType();
             if (GetPackageIdleDone())
                 return;
 
-            const bool bUseFurniture = iPackageType != PACKAGE_SANDBOX && iPackageType != PACKAGE_WANDER;
+            const bool bactivateFurniture = epackType != PACKAGE_SANDBOX && epackType != PACKAGE_WANDER;
             bool bSecondLoc = false;
-            if (iPackageType == PACKAGE_FOLLOW)
+            if (epackType == PACKAGE_FOLLOW)
             {
                 if (TESPackage_GetFollowPackageData(pPackage)->pTarget)
                 {
@@ -1648,7 +1648,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     AddToProcedureIndexRunning(apActor, 1);
                 }
             }
-            else if (iPackageType == PACKAGE_DIALOGUE || iPackageType == PACKAGE_SEARCH_FOR_ATTACKER)
+            else if (epackType == PACKAGE_DIALOGUE || epackType == PACKAGE_SEARCH_FOR_ATTACKER)
             {
                 if (!pPackage->GetPackageLocation() || (pPackage->GetLocationReference(apActor) == apActor && pPackage->GetPackageLocation()->GetLocType() != PACK_LOC_NEAR_EDITOR))
                 {
@@ -1660,11 +1660,11 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
             if (!bSecondLoc)
                 bSecondLoc = abSecondLoc;
 
-            float fDistanceSq;
+            float fcurrentdistanceSq;
             if (bSecondLoc)
-                fDistanceSq = apActor->GetDistanceSqFromPoint(pPackage->GetSecondLocationCoord(apActor));
+                fcurrentdistanceSq = apActor->GetDistanceSqFromPoint(pPackage->GetSecondLocationCoord(apActor));
             else
-                fDistanceSq = apActor->GetDistanceSqFromPoint(pPackage->GetLocationCoord(apActor));
+                fcurrentdistanceSq = apActor->GetDistanceSqFromPoint(pPackage->GetLocationCoord(apActor));
 
             ObjectRefPtr pRef;
             ObjectRefPtr spgeneric(hGenericLocation);
@@ -1684,14 +1684,14 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
             bool bAtLocation = pPackage->IsActorAtLocation(apActor, false, fUnspecifiedRadius, false);
 
             ObjectRefPtr spcurrentFurniture(pMiddleHigh->hCurrentFurniture);
-            const SIT_SLEEP_STATE eSitSleepState = apActor->GetSitSleepState();
+            const SIT_SLEEP_STATE esitSleepState = apActor->GetSitSleepState();
             bool bDone = false;
 
-            if (bUseFurniture)
+            if (bactivateFurniture)
             {
                 if (pRef && pRef->IsFurniture())
                 {
-                    if ((spcurrentFurniture == pRef && eSitSleepState == SITTING) || eSitSleepState == SLEEPING)
+                    if ((spcurrentFurniture == pRef && esitSleepState == SITTING) || esitSleepState == SLEEPING)
                     {
                         if (pPackage->IsMustComplete() && !pPackage->pPackTarg)
                             pHigh->fPackageEvalTimer = 0.0f;
@@ -1701,7 +1701,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         AddToProcedureIndexRunning(apActor, 1);
                         return;
                     }
-                    if (eSitSleepState == NORMAL && bNotPathing && apActor != GetPlayer() && spcurrentFurniture)
+                    if (esitSleepState == NORMAL && bNotPathing && apActor != GetPlayer() && spcurrentFurniture)
                     {
                         if (spcurrentFurniture->GetMarkerUsed(AIProcess_GetFurnitureMarkerID(this), true))
                         {
@@ -1712,7 +1712,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                             return;
                         }
                     }
-                    if (spcurrentFurniture && pRef != spcurrentFurniture && eSitSleepState == SITTING)
+                    if (spcurrentFurniture && pRef != spcurrentFurniture && esitSleepState == SITTING)
                     {
                         apActor->InitiateGetUpPackage();
                         return;
@@ -1771,8 +1771,8 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                             PathingRequestPtr spRequest(new PathingRequest());
                                             Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->FurniturePathPoint, spcurrentFurniture->GetParentCell(),
                                                 spcurrentFurniture->GetWorldSpace(), fAIMarkerDestinationRadius_uValue_str, 0, false);
-                                            const float fAngleTolerance = DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str;
-                                            spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, fAngleTolerance);
+                                            const float ffurnitureAngleToleranceC = DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str;
+                                            spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, ffurnitureAngleToleranceC);
                                             spRequest->ClearAllowPartialPath();
                                             if (apActor == TESObjectREFR_pPlayerRefr)
                                             {
@@ -1791,9 +1791,9 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                                     ExtraFollower* pFollowers = GetPlayer()->spExtraList->GetFollowerExtra();
                                                     if (pFollowers)
                                                     {
-                                                        for (unsigned int i = 0; i < pFollowers->GetFollowerCount(); ++i)
+                                                        for (unsigned int idx = 0; idx < pFollowers->GetFollowerCount(); ++idx)
                                                         {
-                                                            ActorPtr spactor(pFollowers->GetFollower(i).hActor);
+                                                            ActorPtr spactor(pFollowers->GetFollower(idx).hActor);
                                                             if (spactor)
                                                                 spRequest->SetActorAvoidanceParametersIgnoreOneActor(spactor->GetFormID());
                                                         }
@@ -1830,7 +1830,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                                         Rotate(offsetMatrix, NiPoint3(0.0f, 75.0f, 0.0f), kOffset);
                                                         __declspec(align(16)) NiPoint3A kPoint;
                                                         kPoint = entryPoint + kOffset;
-                                                        BSPathingFaceTarget faceTarget(BSPathingFaceTarget::FACE_TARGET_POINT, kPoint, 0.0f, fAngleTolerance, fAngleTolerance);
+                                                        BSPathingFaceTarget faceTarget(BSPathingFaceTarget::FACE_TARGET_POINT, kPoint, 0.0f, ffurnitureAngleToleranceC, ffurnitureAngleToleranceC);
                                                         pPlanner->SetFaceTarget(faceTarget, 1.0f, 1.0f);
                                                     }
                                                 }
@@ -1845,7 +1845,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                 else if (Actor_GetCommandState(apActor) && static_cast<int>(apActor->nWeaponState) < 3)
                                 {
                                     AddToProcedureIndexRunning(apActor, 1);
-                                    if (eSitSleepState == NORMAL)
+                                    if (esitSleepState == NORMAL)
                                         ClearFurniture(*apActor, SIT_SLEEP_COUNT);
                                     bDone = true;
                                 }
@@ -1861,7 +1861,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                     {
                                         if (abInterateindex)
                                             AddToProcedureIndexRunning(apActor, 1);
-                                        if (eSitSleepState == NORMAL)
+                                        if (esitSleepState == NORMAL)
                                             ClearFurniture(*apActor, SIT_SLEEP_COUNT);
                                     }
                                     bDone = true;
@@ -1870,7 +1870,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                 {
                                     if (abInterateindex)
                                         AddToProcedureIndexRunning(apActor, 1);
-                                    if (eSitSleepState == NORMAL)
+                                    if (esitSleepState == NORMAL)
                                         ClearFurniture(*apActor, SIT_SLEEP_COUNT);
                                     bDone = true;
                                 }
@@ -1884,7 +1884,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
 
                         if (!bDone)
                         {
-                            if (eSitSleepState != NORMAL)
+                            if (esitSleepState != NORMAL)
                             {
                                 bAtLocation = true;
                             }
@@ -1987,7 +1987,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     apActor->InitiateGetUpPackage();
                     return;
                 }
-                if (bUseFurniture && pRef && pRef->IsFurniture() && bAtLocation)
+                if (bactivateFurniture && pRef && pRef->IsFurniture() && bAtLocation)
                 {
                     if (!spcurrentFurniture)
                     {
@@ -2000,7 +2000,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         TESObjectCELL* pActorCell = apActor->GetParentCell();
                         if (!pActorCell || !pActorCell->IsInterior() || pActorCell == spcurrentFurniture->GetParentCell())
                         {
-                            if (eSitSleepState != SITTING && eSitSleepState != SLEEPING)
+                            if (esitSleepState != SITTING && esitSleepState != SLEEPING)
                             {
                                 if (pMiddleHigh->iAnimActionSuccess == 0)
                                 {
@@ -2030,7 +2030,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         if ((pRef && pRef->GetBaseForm()->IsHeadingMarker()) ||
                             (pPackage->GetPackageLocation() && pPackage->GetPackageLocation()->GetLocType() == PACK_LOC_NEAR_EDITOR))
                         {
-                            if (!apActor->DidPathingFail() && eSitSleepState == NORMAL && (!pHigh || !pHigh->bForceRotate))
+                            if (!apActor->DidPathingFail() && esitSleepState == NORMAL && (!pHigh || !pHigh->bForceRotate))
                             {
                                 if (pRef)
                                     apActor->RequestRotate(pRef->data.Angle.z, fHeadingMarkerAngleTolerance_uValue_str * DEG_TO_RAD_AIProcess_High);
@@ -2052,8 +2052,8 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         apActor->SetRunOnceExtraPackage(pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                     }
 
-                    ActorPackage* pActorPackage = CurrentPackage.pPackage ? &CurrentPackage : 0;
-                    if (!pMiddleHigh->bDoneClothesChange && pActorPackage && IsModifiedPackageFlagSet(*pActorPackage, 21))
+                    ActorPackage* pactorPack = CurrentPackage.pPackage ? &CurrentPackage : 0;
+                    if (!pMiddleHigh->bDoneClothesChange && pactorPack && IsModifiedPackageFlagSet(*pactorPack, 21))
                     {
                         pMiddleHigh->bDoneClothesChange = true;
                         BSScrapArray<EquippedItem> itemArray;
@@ -2119,7 +2119,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         return;
                     }
                 }
-                else if (eSitSleepState == NORMAL)
+                else if (esitSleepState == NORMAL)
                 {
                     NiPoint3 goalLocation = NiPoint3::ZERO;
                     if (bSecondLoc)
@@ -2184,8 +2184,8 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     }
                     spRequest->SetGoalLoose();
 
-                    ActorPackage* pActorPackage = GetActorPackageThatIsRunning();
-                    if (pActorPackage && IsModifiedPackageFlagSet(*pActorPackage, 13))
+                    ActorPackage* pactorPack = GetActorPackageThatIsRunning();
+                    if (pactorPack && IsModifiedPackageFlagSet(*pactorPack, 13))
                     {
                         IMovementParametersPtr spparameters;
                         Actor_MakeMovementParametersRun(apActor, spparameters);
@@ -2210,7 +2210,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
 
             if (!bAtLocation)
             {
-                if (eSitSleepState == NORMAL && !apActor->IsPathing())
+                if (esitSleepState == NORMAL && !apActor->IsPathing())
                 {
                     NiPointer<Actor> splocactor;
                     if (pPackage->GetPackageLocation())
@@ -2231,7 +2231,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         kMoved.y = pMiddleHigh->lastSeenPosition.y - rTargetLocation.y;
                         kMoved.z = pMiddleHigh->lastSeenPosition.z - rTargetLocation.z;
                         if (SqrLength(kMoved) > fAIMoveDistanceToRecalcFollowPath_uValue_str * fAIMoveDistanceToRecalcFollowPath_uValue_str ||
-                            (fDistanceSq > fRadius * fRadius && bNotPathing))
+                            (fcurrentdistanceSq > fRadius * fRadius && bNotPathing))
                         {
                             PathingRequestPtr spRequest(new PathingRequest());
                             Actor_BuildRequest_TESObjectCELL(apActor, spRequest, rTargetLocation, splocactor->GetParentCell(), splocactor->GetWorldSpace(), fRadius, 0, false);
@@ -2246,10 +2246,10 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     if (apActor != GetPlayer())
                     {
                         int iMoveMode;
-                        ActorPackage* pActorPackage = GetActorPackageThatIsRunning();
-                        if (pActorPackage && IsModifiedPackageFlagSet(*pActorPackage, 13))
+                        ActorPackage* pactorPack = GetActorPackageThatIsRunning();
+                        if (pactorPack && IsModifiedPackageFlagSet(*pactorPack, 13))
                         {
-                            const unsigned char ucPreferredSpeed = pActorPackage->ucPreferredSpeed;
+                            const unsigned char ucPreferredSpeed = pactorPack->ucPreferredSpeed;
                             const unsigned char ucMaxSpeed = TESPackage_QMaxSpeed(pPackage);
                             iMoveMode = apActor->GetMoveModeForMaxSpeed(ucPreferredSpeed < ucMaxSpeed ? ucMaxSpeed : ucPreferredSpeed);
                         }
@@ -2258,8 +2258,8 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                             bool bPatrol = false;
                             if (CurrentPackage.pPackage && CurrentPackage.pPackage->GetPackageType() == PACKAGE_TRESPASS)
                                 bPatrol = true;
-                            const float fRadiusSq = fRadius * fRadius;
-                            iMoveMode = CalculateMoveMode(apActor, fDistanceSq, fRadiusSq, fRadiusSq * 4.0f, bPatrol, true);
+                            const float fdistsq = fRadius * fRadius;
+                            iMoveMode = CalculateMoveMode(apActor, fcurrentdistanceSq, fdistsq, fdistsq * 4.0f, bPatrol, true);
                         }
                         else
                         {
@@ -2268,9 +2268,9 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         SetActorsAnimation(apActor, iMoveMode, false);
                         // The place the actor walks to; on furniture that is its entry point
                         // Q14: nothing in this function reads it afterwards
-                        NiPoint3 goalLocation = pPackage->GetLocationCoord(apActor);
+                        NiPoint3 entryPoint = pPackage->GetLocationCoord(apActor);
                         if (pRef && pRef->IsFurniture())
-                            goalLocation = pMiddleHigh->FurniturePathPoint;
+                            entryPoint = pMiddleHigh->FurniturePathPoint;
                     }
                     else if (!pRef || !pRef->IsFurniture())
                     {

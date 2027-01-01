@@ -1197,12 +1197,12 @@ struct Array : BSScrapArrayAllocator, BSTArrayBase
 uint32_t Array::BSTArray_SpellItem_BSScrapArrayAllocator_Add(void* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(void*));
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(void*));
+    if (iindex != 0xFFFFFFFF)
     {
-        new (&static_cast<void**>(data)[index]) void*(aValue);
+        new (&static_cast<void**>(data)[iindex]) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_Add
 
@@ -1229,12 +1229,12 @@ uint32_t BSTArray_TESLevSpell_BSScrapArrayAllocator_Add(ScrapPointerArray* array
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Add
 
@@ -1248,14 +1248,14 @@ struct ScrapArray {
 uint32_t BSTArray_TESShout_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *element;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140168de0  bscore/BSTArray.inl:731

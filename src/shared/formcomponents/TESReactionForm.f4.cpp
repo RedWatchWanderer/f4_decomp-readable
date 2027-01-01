@@ -91,8 +91,8 @@ void TESReactionForm::SetReaction(TESForm *apForm, int aiReaction) {
   MemoryContext scope(0x62);
   if (!apForm)
     return;
-  for (ReactionList *iter = &m_reactionList; iter && iter->m_item; iter = iter->m_pkNext) {
-    GROUP_REACTION *fr = iter->m_item;
+  for (ReactionList *pList = &m_reactionList; pList && pList->m_item; pList = pList->m_pkNext) {
+    GROUP_REACTION *fr = pList->m_item;
     if (fr->pForm == apForm) {
       GROUP_REACTION *old = fr;
       if (aiReaction == 0 && fr->iFightReaction == 0) {

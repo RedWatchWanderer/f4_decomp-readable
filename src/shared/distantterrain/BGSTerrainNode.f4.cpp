@@ -280,20 +280,20 @@ void BGSTerrainNode::Update(const NiPoint3& aViewPos, TESObjectCELL* apCurrentCe
 
     CheckIntersectsLoadedRange();
 
-    unsigned int uiChildUpdate = 0;
-    bool bVisStrict;
-    bool bVisLoose;
+    unsigned int uirecurse = 0;
+    bool bnodeVisibleLoose;
+    bool bnodeVisibleStrict;
     if (apCurrentCell) {
-        bVisStrict = CheckNodeVisible(apCurrentCell, false);
-        bVisLoose = CheckNodeVisible(apCurrentCell, true);
+        bnodeVisibleLoose = CheckNodeVisible(apCurrentCell, false);
+        bnodeVisibleStrict = CheckNodeVisible(apCurrentCell, true);
     } else {
-        bVisStrict = true;
-        bVisLoose = true;
+        bnodeVisibleLoose = true;
+        bnodeVisibleStrict = true;
     }
 
     if (aeUpdateWhat == 0x20) {
         if (GetStateBit(14)) {
-            UpdateBlocks(aViewPos, bVisLoose, bVisStrict, false, true);
+            UpdateBlocks(aViewPos, bnodeVisibleStrict, bnodeVisibleLoose, false, true);
         }
         return;
     }
@@ -305,29 +305,29 @@ void BGSTerrainNode::Update(const NiPoint3& aViewPos, TESObjectCELL* apCurrentCe
                 pBlock->UpdateToggles();
             }
         }
-        uiChildUpdate = 0x80;
+        uirecurse = 0x80;
     } else {
         if (pManager->bLockedLOD) {
-            bVisStrict = true;
-            bVisLoose = true;
+            bnodeVisibleLoose = true;
+            bnodeVisibleStrict = true;
         }
 
         unsigned int uiUpdateTerrain = aeUpdateWhat & 1;
         if (uiUpdateTerrain) {
-            if (UpdateTerrain(aViewPos, bVisLoose, bVisStrict)) {
-                uiChildUpdate = 1;
+            if (UpdateTerrain(aViewPos, bnodeVisibleStrict, bnodeVisibleLoose)) {
+                uirecurse = 1;
             }
         }
 
         bool bUpdateBlocks = (aeUpdateWhat & 2) != 0;
         bool bUpdateVis = (aeUpdateWhat & 0x20) != 0;
         if (bUpdateBlocks || bUpdateVis) {
-            if (UpdateBlocks(aViewPos, bVisLoose, bVisStrict, bUpdateBlocks, bUpdateVis)) {
+            if (UpdateBlocks(aViewPos, bnodeVisibleStrict, bnodeVisibleLoose, bUpdateBlocks, bUpdateVis)) {
                 if (bUpdateBlocks) {
-                    uiChildUpdate |= 2;
+                    uirecurse |= 2;
                 }
                 if (bUpdateVis) {
-                    uiChildUpdate |= 0x20;
+                    uirecurse |= 0x20;
                 }
             }
         }
@@ -339,31 +339,31 @@ void BGSTerrainNode::Update(const NiPoint3& aViewPos, TESObjectCELL* apCurrentCe
                     pBlock->UpdateToggles();
                 }
             }
-            uiChildUpdate |= 0x80;
+            uirecurse |= 0x80;
         }
 
         if (aeUpdateWhat & 4) {
-            if (UpdateTrees(aViewPos, bVisLoose, bVisStrict)) {
-                uiChildUpdate |= 4;
+            if (UpdateTrees(aViewPos, bnodeVisibleStrict, bnodeVisibleLoose)) {
+                uirecurse |= 4;
             }
         }
 
         if ((aeUpdateWhat & 0x40) && !uiUpdateTerrain) {
-            uiChildUpdate |= 0x40;
+            uirecurse |= 0x40;
             if (GetStateBit(2) && GetLevel() == pManager->iMinLevel) {
-                NiNode* pWater = ChunkHandle.Get()->spWaterNode;
-                if (pWater) {
-                    UpdateWaterVisibility(pWater);
+                NiNode* pwaterNode = ChunkHandle.Get()->spWaterNode;
+                if (pwaterNode) {
+                    UpdateWaterVisibility(pwaterNode);
                 }
             }
         }
     }
 
-    if (uiChildUpdate) {
+    if (uirecurse) {
         for (int i = 0; i < 4; ++i) {
             BGSTerrainNode* pChild = GetChild(i);
             if (pChild) {
-                pChild->Update(aViewPos, apCurrentCell, uiChildUpdate);
+                pChild->Update(aViewPos, apCurrentCell, uirecurse);
             }
         }
     }
@@ -536,7 +536,7 @@ bool BGSTerrainNode::UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVis
 {
     ScopedMemoryContext kContext(0x52);
     bool bSplit = false;
-    const unsigned int uiLevel = GetLevel();
+    const unsigned int uilevel = GetLevel();
 
     if (GetStateBit(4)) {
         return false;
@@ -559,23 +559,23 @@ bool BGSTerrainNode::UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVis
 
     if (GetStateBit(0) || ShouldSplitTerrain(aViewPosition)) {
         bSplit = true;
-    } else if (uiLevel <= 32 && !ChunkHandle.pEntry) {
+    } else if (uilevel <= 32 && !ChunkHandle.pEntry) {
         BGSTerrainManager_pUpdateManager->RequestExistence(this, LAND);
     }
 
     if (GetStateBit(2)) {
-        BGSTerrainChunk* pChunk = ChunkHandle.Get();
-        NiNode* pWaterNode = pChunk->spWaterNode;
-        if (pWaterNode && uiLevel == pManager->iMinLevel) {
+        BGSTerrainChunk* pchunk = ChunkHandle.Get();
+        NiNode* pWaterNode = pchunk->spWaterNode;
+        if (pWaterNode && uilevel == pManager->iMinLevel) {
             UpdateWaterVisibility(pWaterNode);
         }
         if (abNodeVisibleStrict) {
-            if (!pChunk->spLandMesh || pChunk->spLandMesh->GetAppCulled()) {
-                pChunk->Show();
+            if (!pchunk->spLandMesh || pchunk->spLandMesh->GetAppCulled()) {
+                pchunk->Show();
             }
         } else {
-            if (pChunk->spLandMesh && !pChunk->spLandMesh->GetAppCulled()) {
-                pChunk->Hide();
+            if (pchunk->spLandMesh && !pchunk->spLandMesh->GetAppCulled()) {
+                pchunk->Hide();
             }
         }
     }
@@ -731,9 +731,9 @@ bool BGSTerrainNode::UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisi
             return false;
         }
 
-        const bool bSplitState = GetStateBit(0);
-        const bool bShouldSplit = ShouldSplitObjects(aViewPosition);
-        if (bSplitState || bShouldSplit) {
+        const bool bforceSplit = GetStateBit(0);
+        const bool bshouldSplit = ShouldSplitObjects(aViewPosition);
+        if (bforceSplit || bshouldSplit) {
             bSplit = true;
         } else if (GetLevel() <= 32 && !BlockHandle.pEntry) {
             BGSTerrainManager_pUpdateManager->RequestExistence(this, CONTENT_OBJECTS);
@@ -822,10 +822,10 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
                                  bool abNodeVisibleLoose) {
   MemoryContext context(83);
   unsigned initialState = uiNodeState;
-  unsigned level = (initialState >> 21) & 0x3fc;
+  unsigned uilevel = (initialState >> 21) & 0x3fc;
   bool recurse = false;
   bool inRange = BGSTerrainNode_GetRangeSq(this, aViewPosition) < BGSTerrainNode_Settings_fTreeLoadDistanceSq;
-  if (level == (unsigned)pManager->iTreeLevel) {
+  if (uilevel == (unsigned)pManager->iTreeLevel) {
     if (!abNodeVisibleLoose) {
       if (TreeHandle) {
         if (!(initialState & 1))
@@ -843,7 +843,7 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
     }
     if (!flag(initialState, 11) && inRange) {
       if (!TreeHandle) {
-        if (BGSBttDB_Request(&TreeHandle, this, level, sBaseCellX, sBaseCellY) !=
+        if (BGSBttDB_Request(&TreeHandle, this, uilevel, sBaseCellX, sBaseCellY) !=
             BSResource::EC_BUSY) {
           uiNodeState &= ~0x600;
           uiNodeState |= 0x800;
@@ -877,7 +877,7 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
           BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(queue, &cache);
       }
     }
-  } else if (level > (unsigned)pManager->iTreeLevel) {
+  } else if (uilevel > (unsigned)pManager->iTreeLevel) {
     if (inRange)
       recurse = true;
     else if (flag(initialState, 10)) {
@@ -1104,15 +1104,15 @@ void BGSTerrainNode::UpdateBlockVisibility() {
       BSSubIndexTriShape *mesh = pblock->GetMesh(i);
       BSGeometrySegmentData *segments = mesh->methods->GetSegmentData(mesh);
       unsigned count = segments->bIgnoreSegments ? 1 : segments->uiNumSegments;
-      for (unsigned j = 0; j < count; ++j) {
-        TESObjectCELL *cell = cellCache[j];
-        bool enabled = segments->GetSegmentEnabled(j, 255);
-        if (cell && !segments->GetSegmentEmpty(j, 255) &&
-            (force || cell->QReadyToHideLOD()) && cell->cCellState == TESObjectCELL::CS_ATTACHED) {
+      for (unsigned isegment = 0; isegment < count; ++isegment) {
+        TESObjectCELL *pcellC = cellCache[isegment];
+        bool enabled = segments->GetSegmentEnabled(isegment, 255);
+        if (pcellC && !segments->GetSegmentEmpty(isegment, 255) &&
+            (force || pcellC->QReadyToHideLOD()) && pcellC->cCellState == TESObjectCELL::CS_ATTACHED) {
           if (enabled)
-            segments->DisableSegment(j, 255, false);
+            segments->DisableSegment(isegment, 255, false);
         } else if (!enabled) {
-          segments->EnableSegment(j, 255, false);
+          segments->EnableSegment(isegment, 255, false);
         }
       }
       segments->UpdateDrawData();

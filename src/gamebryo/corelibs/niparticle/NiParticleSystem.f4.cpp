@@ -260,8 +260,8 @@ public:
 void NiParticleSystem::LinkObject(NiStream &kStream)
 {
     NiParticles_LinkObject(this, kStream);
-    unsigned uiSize = NiStream_GetNumberOfLinkIDs(&kStream);
-    for (unsigned i = 0; i < uiSize; i++) {
+    unsigned uiNumModifiers = NiStream_GetNumberOfLinkIDs(&kStream);
+    for (unsigned i = 0; i < uiNumModifiers; i++) {
         NiPSysModifier *pkModifier = static_cast<NiPSysModifier *>(NiStream_GetObjectFromLinkID(&kStream));
         NiTListItem_NiPointer_NiPSysModifier *pos = m_pkHead;
         if (!pos) {
@@ -539,15 +539,15 @@ public:
 // src: PC_PDB_2019 0x141c579f0
 void NiParticleSystem::AddModifier(NiPSysModifier* pkModifier)
 {
-    ModifierList::Node* pos = m_kModifierList.head;
-    if (!pos)
+    ModifierList::Node* kIter = m_kModifierList.head;
+    if (!kIter)
         m_kModifierList.AddHead(pkModifier);
     else
     {
-        while (pos && pos->m_element->m_uiOrder <= pkModifier->m_uiOrder)
-            pos = pos->m_pkNext;
-        if (pos)
-            m_kModifierList.InsertBefore(pos, pkModifier);
+        while (kIter && kIter->m_element->m_uiOrder <= pkModifier->m_uiOrder)
+            kIter = kIter->m_pkNext;
+        if (kIter)
+            m_kModifierList.InsertBefore(kIter, pkModifier);
         else
             m_kModifierList.AddTail(pkModifier);
     }

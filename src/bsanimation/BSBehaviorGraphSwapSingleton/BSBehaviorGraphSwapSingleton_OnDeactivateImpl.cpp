@@ -76,31 +76,31 @@ void BSBehaviorGraphSwapSingleton::OnDeactivateImpl(const hkbContext& arContext,
         if (panimationGraph == nullptr)
             return;
 
-        BShkbAnimationGraphSwapData* pSwapData = panimationGraph->pSwapData;
-        if (pSwapData != nullptr)
+        BShkbAnimationGraphSwapData* pswapData = panimationGraph->pSwapData;
+        if (pswapData != nullptr)
         {
-            BSAutoLock<BSSpinLock> kLock(*pSwapData->rInstanceDataLock);
+            BSAutoLock<BSSpinLock> subBehaviorLock(*pswapData->rInstanceDataLock);
 
-            for (uint32_t uiIndex = 0; uiIndex < pSwapData->SubBehaviorA.size; )
+            for (uint32_t ui = 0; ui < pswapData->SubBehaviorA.size; )
             {
-                if (pSwapData->spSwapStateMachineClone.val() != nullptr)
-                    hkbStateMachine_removeState(pSwapData->spSwapStateMachineClone.val(), uiIndex + 1);
+                if (pswapData->spSwapStateMachineClone.val() != nullptr)
+                    hkbStateMachine_removeState(pswapData->spSwapStateMachineClone.val(), ui + 1);
 
-                if (static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[uiIndex].IsInUse())
+                if (static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[ui].IsInUse())
                 {
-                    if (!static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[uiIndex].IsInUse() ||
-                        !static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data)[uiIndex].bWaitingForRemove ||
-                        !TryRemoveBehaviorGraphSwap(panimationGraph, pSwapData, uiIndex))
+                    if (!static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[ui].IsInUse() ||
+                        !static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data)[ui].bWaitingForRemove ||
+                        !TryRemoveBehaviorGraphSwap(panimationGraph, pswapData, ui))
                     {
-                        ++uiIndex;
+                        ++ui;
                         continue;
                     }
                 }
 
-                BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(&pSwapData->SubBehaviorA, uiIndex, 1);
+                BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(&pswapData->SubBehaviorA, ui, 1);
             }
 
-            pSwapData->spSwapStateMachineClone = nullptr;
+            pswapData->spSwapStateMachineClone = nullptr;
         }
     }
 

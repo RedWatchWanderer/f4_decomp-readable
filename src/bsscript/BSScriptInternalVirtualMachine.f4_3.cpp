@@ -271,7 +271,7 @@ bool BSScript::Internal::VirtualMachine::LoadPendingLatentReturns(BSStorage cons
     bool bSuccess = aStorage.Read(uiCount);
     AutoMemoryContext kMemContext(0x12);
 
-    for (uint32_t i = 0; bSuccess && i < uiCount; ++i) {
+    for (uint32_t curReturn = 0; bSuccess && curReturn < uiCount; ++curReturn) {
         uint32_t uiStackID = 0;
         bool bReadID = aStorage.Read(uiStackID);
         Variable latentReturnVal;

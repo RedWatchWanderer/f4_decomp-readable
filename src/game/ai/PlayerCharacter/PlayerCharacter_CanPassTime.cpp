@@ -616,17 +616,17 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMessage, bool aAllowWaitWhileJumping)
 {
     TESFurniture* pfurn = 0;
-    bool bCanPassTime;
+    bool bsuccess;
     if (apBedRef && apBedRef->IsFurniture() && (pfurn = static_cast<TESFurniture*>(apBedRef->data.pObjectReference), apBedRef->HasKeyword(CantWaitKeyword_DO_pForm, 0)))
     {
-        bCanPassTime = false;
+        bsuccess = false;
     }
     else
     {
-        bCanPassTime = false;
+        bsuccess = false;
 
-    AIProcess* pProcess;
-    TESForm* pOwner;
+    AIProcess* pprocess;
+    TESForm* pownership;
     if (pParentCell->GetCantWaitHere() || DoGetMoveModeBits(0x400) || (byCharGenFlag & PlayerCharacter_CHAR_GEN_DISABLE_FLAGS::CGDF_DISABLE_WAIT))
     {
         if (abShowFailureMessage)
@@ -683,43 +683,43 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
     }
 
     else if (!pfurn)
-        bCanPassTime = true;
+        bsuccess = true;
     else if (!pfurn->CanSitOn() && !pfurn->CanSleepOn())
         ;
-    else if ((pProcess = pPlayer_2->pCurrentProcess) && pProcess->GetOccupiedFurniture() == apBedRef->GetHandle())
-        bCanPassTime = true;
+    else if ((pprocess = pPlayer_2->pCurrentProcess) && pprocess->GetOccupiedFurniture() == apBedRef->GetHandle())
+        bsuccess = true;
     else if (!apBedRef->HasFreeMarker(true))
         SendHUDMessage::ShowHUDMessage(sObjectInUse_uValue_str, "UIMenuCancel", true, true);
     else if (!apBedRef->GetOwner() || apBedRef->IsAnOwner(this, true, false) || !apBedRef->IsCrimeToActivate())
-        bCanPassTime = true;
+        bsuccess = true;
     else
     {
         BGSLocation* plocation = GetCurrentLocation();
         if (plocation)
         {
-            bCanPassTime = plocation->bCleared;
+            bsuccess = plocation->bCleared;
         }
         else
         {
-            pOwner = apBedRef->GetOwner();
+            pownership = apBedRef->GetOwner();
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spact =
                 BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle_21_5_hNull);
-            if (pOwner->cFormType == FACT_ID)
+            if (pownership->cFormType == FACT_ID)
             {
-                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESFaction*>(pOwner), false, false));
+                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESFaction*>(pownership), false, false));
                 if (!spact)
-                    bCanPassTime = true;
+                    bsuccess = true;
             }
             else
             {
-                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESNPC*>(pOwner), false));
+                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESNPC*>(pownership), false));
                 if (spact && spact->IsDead(true))
-                    bCanPassTime = true;
+                    bsuccess = true;
             }
         }
-        if (!bCanPassTime && abShowFailureMessage)
+        if (!bsuccess && abShowFailureMessage)
             SendHUDMessage::ShowHUDMessage(sNoSleepInOwnedBed_uValue_str, "UIMenuCancel", true, true);
     }
     }
-    return bCanPassTime;
+    return bsuccess;
 }

@@ -207,15 +207,15 @@ bool PathBuilderLOS_BuildLOSPath(PathTargetRef*, BSTSmartPointer_BSPathingSoluti
 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* target, BSTSmartPointer_BSPathingSolution* aspRetSolution) throw()
 {
-    bool result;
+    bool bret;
     if (target->value && target->value->GetType() == PathingRequestLOS_GetClassType()) {
         PathTargetRef copy(*target);
-        result = PathBuilderLOS_BuildLOSPath(&copy, aspRetSolution);
+        bret = PathBuilderLOS_BuildLOSPath(&copy, aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution->~BSTSmartPointer_BSPathingSolution();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS
 

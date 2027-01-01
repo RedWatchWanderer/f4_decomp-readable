@@ -930,13 +930,13 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 	uint32_t uiHandle = aHandle.uiHandle;
 	if (uiHandle)
 	{
-		uint32_t uiIndex = uiHandle & 0x1fffff;
+		uint32_t iindex = uiHandle & 0x1fffff;
 		uint32_t uiAge = uiHandle & 0x3e00000;
-		HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-		spSmartPointerOut.Set(pEntry->pObject ? static_cast<TESObjectREFR*>(pEntry->pObject) : 0);
-		if ((pEntry->uiHandle & 0x4000000) == 0
-			|| (pEntry->uiHandle & 0x3e00000) != uiAge
-			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != uiIndex)
+		HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
+		spSmartPointerOut.Set(arrayEntry->pObject ? static_cast<TESObjectREFR*>(arrayEntry->pObject) : 0);
+		if ((arrayEntry->uiHandle & 0x4000000) == 0
+			|| (arrayEntry->uiHandle & 0x3e00000) != uiAge
+			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != iindex)
 		{
 			aHandle.uiHandle = 0;
 			spSmartPointerOut = 0;

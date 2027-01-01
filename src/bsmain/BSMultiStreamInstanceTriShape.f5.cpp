@@ -170,11 +170,11 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(
   }
   _mm_mfence();
 
-  unsigned index = GroupsA.Find(0);
-  if (index == -1) {
-    index = GroupsA.Append(group);
+  unsigned uiaddIndex = GroupsA.Find(0);
+  if (uiaddIndex == -1) {
+    uiaddIndex = GroupsA.Append(group);
   } else {
-    GroupsA.entries()[index] = group;
+    GroupsA.entries()[uiaddIndex] = group;
   }
   m_uFlags |= 0x800;
   worldScale = 1.0f;
@@ -183,5 +183,5 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(
   _mm_mfence();
   _InterlockedExchange(reinterpret_cast<long *>(&BSMultiStreamInstanceTriShape_AddGroupLock.uiLock), 0);
   ++uiActiveGroupCount;
-  return index;
+  return uiaddIndex;
 }

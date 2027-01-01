@@ -1151,13 +1151,13 @@ public:
 
 // src: PC_PDB_2019 0x140331650
 TBO_InstanceData* TESObjectARMO::CreateInstanceData(const TBO_InstanceData* apCopyFrom) const {
-    InstanceData* pNewData = new InstanceData();
+    InstanceData* pretdata = new InstanceData();
     if (apCopyFrom) {
-        *pNewData = *static_cast<const InstanceData*>(apCopyFrom);
+        *pretdata = *static_cast<const InstanceData*>(apCopyFrom);
     } else {
-        *pNewData = data;
+        *pretdata = data;
     }
-    return pNewData;
+    return pretdata;
 }
 }   // namespace ns_TESObjectARMO_CreateInstanceData
 
@@ -1998,32 +1998,32 @@ struct BGSObjectInstanceT_TESObjectARMO {
 
 void TESObjectARMO_AddToBiped(BGSObjectInstanceT_TESObjectARMO* arArmor, TESRace* apRace, void* aspBiped, uint32_t aeSex, uint16_t auiIndex)
 {
-    Table* table = &arArmor->pObject->table;
-    uint16_t maxCode = 0;
+    Table* pmodelArray = &arArmor->pObject->table;
+    uint16_t uihighestIndex = 0;
 
-    for (uint32_t i = 0; i < table->count; ++i)
+    for (uint32_t i = 0; i < pmodelArray->count; ++i)
     {
         const EntryView& kEntries = EntryView(arArmor->pObject->table);
         Object* object = kEntries[i].object;
         if (object && TESObjectARMA_UseModel(object, apRace))
         {
-            uint16_t code = table->items[i].code;
-            if (code <= auiIndex && code > maxCode)
-                maxCode = code;
+            uint16_t code = pmodelArray->items[i].code;
+            if (code <= auiIndex && code > uihighestIndex)
+                uihighestIndex = code;
             if (code == 0 || code == auiIndex)
-                TESObjectARMA_AddToBiped(table->items[i].object, arArmor, aspBiped, aeSex);
+                TESObjectARMA_AddToBiped(pmodelArray->items[i].object, arArmor, aspBiped, aeSex);
         }
     }
 
-    if (maxCode == 0 || maxCode == auiIndex)
+    if (uihighestIndex == 0 || uihighestIndex == auiIndex)
         return;
 
-    for (uint32_t i = 0; i < table->count; ++i)
+    for (uint32_t i = 0; i < pmodelArray->count; ++i)
     {
         const EntryView& kEntries = EntryView(arArmor->pObject->table);
         Object* object = kEntries[i].object;
-        if (object && TESObjectARMA_UseModel(object, apRace) && table->items[i].code == maxCode)
-            TESObjectARMA_AddToBiped(table->items[i].object, arArmor, aspBiped, aeSex);
+        if (object && TESObjectARMA_UseModel(object, apRace) && pmodelArray->items[i].code == uihighestIndex)
+            TESObjectARMA_AddToBiped(pmodelArray->items[i].object, arArmor, aspBiped, aeSex);
     }
 }
 }   // namespace ns_TESObjectARMO_AddToBiped
@@ -2172,16 +2172,16 @@ bool TESObjectARMA_UseModel(void* item, void* arg);
 
 bool TESObjectARMO::UseArmor(TESRace* apRace)
 {
-    bool found = false;
-    for (uint32_t i = 0; i < ModelArray_iSize && !found; ++i) {
+    bool bret = false;
+    for (uint32_t i = 0; i < ModelArray_iSize && !bret; ++i) {
         void* item = ModelArray_pBuffer[i].pArmorAddon;
         if (item != 0 && TESObjectARMA_UseModel(item, apRace)) {
-            found = true;
+            bret = true;
         } else {
-            found = false;
+            bret = false;
         }
     }
-    return found;
+    return bret;
 }
 }   // namespace ns_TESObjectARMO_UseArmor
 
@@ -2955,8 +2955,8 @@ uint32_t BGSMod_Property_Mod_StepValue_int(void* table, uint32_t oldHandle, uint
 // src: reasoned name (replaces the owner's handle with the one the source links to, or none)
 void UpdateLinkedHandle(TESObjectARMO_InstanceData* arData, void* arMod, TESBoundObject* apObj, bool acRank)
 {
-    uint32_t newHandle = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->uiValue : 0;
-    arData->uiValue = BGSMod_Property_Mod_StepValue_int(arMod, arData->uiValue, newHandle, acRank);
+    uint32_t ibasedata = apObj && apObj->GetBaseInstanceData() ? apObj->GetBaseInstanceData()->uiValue : 0;
+    arData->uiValue = BGSMod_Property_Mod_StepValue_int(arMod, arData->uiValue, ibasedata, acRank);
 }
 }   // namespace ns_ModuiValue
 
@@ -3019,8 +3019,8 @@ int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t
 void ModuiHealth(InstanceData* arData, const ValueModifier* arMod, TESBoundObject* apObj,
     uint8_t acRank)
 {
-    int32_t sourceValue = apObj && apObj->GetValueData() ? apObj->GetValueData()->uiHealth : 0;
-    arData->uiHealth = BGSMod_Property_Mod_StepValue_int(arMod, arData->uiHealth, sourceValue, acRank);
+    int32_t ibasedata = apObj && apObj->GetValueData() ? apObj->GetValueData()->uiHealth : 0;
+    arData->uiHealth = BGSMod_Property_Mod_StepValue_int(arMod, arData->uiHealth, ibasedata, acRank);
 }
 }   // namespace ns_ModuiHealth
 
@@ -3697,19 +3697,19 @@ struct ArmorModPriorityCollector {
 
 BSContainer::ForEachResult ArmorModPriorityCollector::operator()(const BGSMod::Attachment::Mod& mod, unsigned int) const
 {
-    const char priority = mod.QPriority();
-    unsigned int i = 0;
-    while (i < priorities.size) {
-        char existing = priorities[i];
-        if (existing == priority)
-            i = UINT32_MAX;
-        else if (existing > priority)
+    const char cnewpri = mod.QPriority();
+    unsigned int uiindex = 0;
+    while (uiindex < priorities.size) {
+        char existing = priorities[uiindex];
+        if (existing == cnewpri)
+            uiindex = UINT32_MAX;
+        else if (existing > cnewpri)
             break;
         else
-            ++i;
+            ++uiindex;
     }
-    if (i != UINT32_MAX)
-        priorities.Insert(i, priority);
+    if (uiindex != UINT32_MAX)
+        priorities.Insert(uiindex, cnewpri);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectARMO_lambda_60d6435b_operator_call
@@ -4042,9 +4042,9 @@ bool BSTArray_CopyTo_BGSMaterialSwap(const Unknown_Array* source, Unknown_Array*
         arDestArray->BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {
@@ -4156,9 +4156,9 @@ bool BSTArray_CopyTo_EnchantmentItem(const Unknown_Array* source, Unknown_Array*
         arDestArray->BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {
@@ -5033,9 +5033,9 @@ uint32_t TESObjectARMO_ArmorAddonArray::Add(TESObjectARMO_ArmorAddon&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
+    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[iindex]) TESObjectARMO_ArmorAddon(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add
 
@@ -5487,10 +5487,10 @@ template <>
 const char* Bridge<TESFurniture::InstanceData>::GetPropertyDisplayName(unsigned int auiIndex) const
 {
     const PropertyEntry& property = BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[auiIndex];
-    const char* text = property.displayName ? property.displayName->uValue.str : nullptr;
-    const char* result = text;
-    if (text) {
-        if (!text[0])
+    const char* pdisplayname = property.displayName ? property.displayName->uValue.str : nullptr;
+    const char* result = pdisplayname;
+    if (pdisplayname) {
+        if (!pdisplayname[0])
             result = nullptr;
     }
     return result;
@@ -5772,24 +5772,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize
 
@@ -5807,24 +5807,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize
 

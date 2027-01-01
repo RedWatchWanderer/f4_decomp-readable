@@ -824,10 +824,10 @@ template <>
 void BSTArray<ReferenceHandle, BSTArrayHeapAllocator>::ConditionalRemove(
     const StopAtReference& aFunctor, bool /* abRemoveFast */)
 {
-    auto it = begin();
+    auto curr = begin();
     RemoveResult result = Keep;
-    for (; it != end() && result == Keep; ++it) {
-        result = aFunctor(*it);
+    for (; curr != end() && result == Keep; ++curr) {
+        result = aFunctor(*curr);
     }
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_78559810

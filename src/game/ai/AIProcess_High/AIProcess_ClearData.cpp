@@ -213,11 +213,11 @@ void AIProcess::ClearData()
 
     while (!ObjectList.IsEmpty())
     {
-        ObjectstoAcquire* pItem = ObjectList.m_item;
-        if (pItem)
+        ObjectstoAcquire* pobj = ObjectList.m_item;
+        if (pobj)
         {
-            ObjectList.Remove(pItem, 0, 0);
-            delete pItem;
+            ObjectList.Remove(pobj, 0, 0);
+            delete pobj;
         }
     }
 

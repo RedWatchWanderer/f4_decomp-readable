@@ -1354,13 +1354,13 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool abPositionPlayer)
 
     if (abPositionPlayer)
     {
-        TESObjectCELL* pCell = 0;
+        TESObjectCELL* pcell = 0;
         TESWorldSpace* pWorld = 0;
         ENUM_FORM_ID eLocationType = (ENUM_FORM_ID)pLastKnownGoodLocation->cFormType;
         switch (eLocationType)
         {
         case CellFormType:
-            pCell = (TESObjectCELL*)pLastKnownGoodLocation;
+            pcell = (TESObjectCELL*)pLastKnownGoodLocation;
             break;
         case WorldSpaceFormType:
             pWorld = (TESWorldSpace*)pLastKnownGoodLocation;
@@ -1372,8 +1372,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool abPositionPlayer)
         loc.Angle = data.angle;
         if (pWorld)
             loc.pWorldSpace = pWorld;
-        else if (pCell && pCell->IsInterior())
-            loc.pInterior = pCell;
+        else if (pcell && pcell->IsInterior())
+            loc.pInterior = pcell;
         kQueuedTargetLoc = loc;
         return;
     }
@@ -1387,26 +1387,26 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool abPositionPlayer)
         LastKnownGoodPosition.z = spactorToMove->data.location.z;
     spactorToMove->SetPosition(LastKnownGoodPosition, true);
 
-    TESObjectCELL* pCell = 0;
+    TESObjectCELL* pcell = 0;
     if (pLastKnownGoodLocation)
     {
         ENUM_FORM_ID eType = (ENUM_FORM_ID)pLastKnownGoodLocation->cFormType;
         if (eType == CellFormType)
-            pCell = (TESObjectCELL*)pLastKnownGoodLocation;
+            pcell = (TESObjectCELL*)pLastKnownGoodLocation;
         else if (eType == WorldSpaceFormType)
         {
             float fFloorX = (float)(int)LastKnownGoodPosition.x;
             short sCellX = (short)((int)(LastKnownGoodPosition.x - fFloorX >= 0.0f ? fFloorX : fFloorX - 1.0f) >> 12);
             float fFloorY = (float)(int)LastKnownGoodPosition.y;
             short sCellY = (short)((int)(LastKnownGoodPosition.y - fFloorY >= 0.0f ? fFloorY : fFloorY - 1.0f) >> 12);
-            pCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(sCellX, sCellY, (TESWorldSpace*)pLastKnownGoodLocation, false);
+            pcell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(sCellX, sCellY, (TESWorldSpace*)pLastKnownGoodLocation, false);
         }
     }
-    if (pCell && pCell != spactorToMove->pParentCell)
+    if (pcell && pcell != spactorToMove->pParentCell)
     {
-        pCell->AddReference(spactorToMove, false);
+        pcell->AddReference(spactorToMove, false);
         if (spactorToMove != this)
-            pCell->AddReference(this, false);
+            pcell->AddReference(this, false);
     }
 
     NiAVObject* p3D = spactorToMove->Get3D(false);
@@ -1644,11 +1644,11 @@ template <class Functor>
 void BSAnimationGraphManager::ForEachAnimationGraph(Functor& arFunctor)
 {
     MemoryContextScope context(0x73);
-    BSAutoLock<BSSpinLock> locker(slUpdateLock);
+    BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; i < spGraphA_iSize && result == BSContainer::kContinue; ++i) {
+    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::kContinue; ++uigraph) {
         BShkbAnimationGraph* const* graphs = (spGraphCapacity & 0x80000000) ? &spGraphData : (BShkbAnimationGraph* const*)spGraphData;
-        result = arFunctor(graphs[i]);
+        result = arFunctor(graphs[uigraph]);
     }
 }
 
@@ -1889,10 +1889,10 @@ template <class Functor>
 void BSAnimationGraphManager::ForEachAnimationGraph(Functor& arFunctor)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x73), false, 0, 0);
-    BSAutoLock<BSSpinLock> kLock(slUpdateLock);
+    BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; i < spGraphA.size && eResult == BSContainer::kContinue; ++i) {
-        eResult = arFunctor(spGraphA[i]);
+    for (uint32_t uigraph = 0; uigraph < spGraphA.size && eResult == BSContainer::kContinue; ++uigraph) {
+        eResult = arFunctor(spGraphA[uigraph]);
     }
 }
 

@@ -266,9 +266,9 @@ void BSParabolicCullingProcess::Process(NiAVObject *apObject) {
       if (frustum->bSkipViewFrustum) {
         if (BSCompoundFrustum_Process_NiAVObject(frustum, apObject)) BSParabolicCullingProcess_DoParabolicCulling(this, apObject);
       } else {
-        unsigned state = BSParabolicCullingProcess_TestParabolicCulling(this, apObject->m_kWorldBound);
-        if (state && BSCompoundFrustum_Process_NiAVObject(frustum, apObject)) {
-          uiAppendState = state;
+        unsigned uivisres = BSParabolicCullingProcess_TestParabolicCulling(this, apObject->m_kWorldBound);
+        if (uivisres && BSCompoundFrustum_Process_NiAVObject(frustum, apObject)) {
+          uiAppendState = uivisres;
           apObject->methods->OnVisible(apObject, this);
           if (bUpdateAccumulateFlag) apObject->accumulated(true);
         } else if (bUpdateAccumulateFlag) apObject->accumulated(false);

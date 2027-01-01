@@ -1086,8 +1086,8 @@ public:
 bool WorkbenchMenuBase::GenerateBestRecipe(RecipeComponentArray* apRequiredItemA, const BGSInventoryList& arList,
     BSScrapArray<BSTTuple<TESBoundObject*, unsigned int> >& arOutItemA)
 {
-    bool result = BGSConstructibleObject::ListHasRequiredItems(apRequiredItemA, arList, &arOutItemA, false);
-    if (result) {
+    bool bhasRequired = BGSConstructibleObject::ListHasRequiredItems(apRequiredItemA, arList, &arOutItemA, false);
+    if (bhasRequired) {
         BGSInventoryList temp(0, BSUntypedPointerHandle_21_5_hNull);
         BSTTuple<TESBoundObject*, unsigned int>* it = arOutItemA.begin();
         BSTTuple<TESBoundObject*, unsigned int>* last = arOutItemA.end();
@@ -1100,9 +1100,9 @@ bool WorkbenchMenuBase::GenerateBestRecipe(RecipeComponentArray* apRequiredItemA
             arOutItemA.Deallocate();
             arOutItemA.size = 0;
         }
-        result = BGSConstructibleObject::ListHasRequiredItems(apRequiredItemA, temp, &arOutItemA, false);
+        bhasRequired = BGSConstructibleObject::ListHasRequiredItems(apRequiredItemA, temp, &arOutItemA, false);
     }
-    return result;
+    return bhasRequired;
 }
 }   // namespace ns_WorkbenchMenuBase_GenerateBestRecipe
 
@@ -1189,14 +1189,14 @@ static bool HasWorkbenchKeyword(WorkbenchMenuBase* apMenu, TESForm* apForm)
 void WorkbenchMenuBase::SendAlchemyTutorialEvent(bool abEntering)
 {
     TESForm* form = WorkbenchCookingKeyword_DO_pForm;
-    const char* chosen = nullptr;
+    const char* ptutorialEventName = nullptr;
     if (form && HasWorkbenchKeyword(this, form)) {
-        chosen = abEntering ? "OnEnterCookingWorkbench" : "OnExitCookingWorkbench";
+        ptutorialEventName = abEntering ? "OnEnterCookingWorkbench" : "OnExitCookingWorkbench";
     } else if ((form = WorkbenchChemlabKeyword_DO_pForm) && HasWorkbenchKeyword(this, form)) {
-        chosen = abEntering ? "OnEnterChemWorkbench" : "OnExitChemWorkbench";
+        ptutorialEventName = abEntering ? "OnEnterChemWorkbench" : "OnExitChemWorkbench";
     }
-    if (chosen) {
-        SendTutorialEvent(BSFixedString(chosen));
+    if (ptutorialEventName) {
+        SendTutorialEvent(BSFixedString(ptutorialEventName));
     }
 }
 }   // namespace ns_WorkbenchMenuBase_SendAlchemyTutorialEvent
@@ -1510,26 +1510,26 @@ void WorkbenchMenuBase::ModChoiceData::FillPerkRankInfo()
             BGSPerk* pPerk = static_cast<BGSPerk*>(pItem->pParam1);
             if (pPerk)
             {
-                BGSPerk* pFirstRank = 0;
-                BGSPerk* pCurrent = pPerk;
-                while (KeepSearchingFirstRank(pCurrent, pFirstRank))
+                BGSPerk* plowestRankPerk = 0;
+                BGSPerk* pcurrentPerk = pPerk;
+                while (KeepSearchingFirstRank(pcurrentPerk, plowestRankPerk))
                 {
-                    const char cLevel = pCurrent->cLevel;
-                    pCurrent = pCurrent->pNextPerk;
-                    if (cLevel > pCurrent->cLevel)
-                        pFirstRank = pCurrent;
+                    const char clastLevel = pcurrentPerk->cLevel;
+                    pcurrentPerk = pcurrentPerk->pNextPerk;
+                    if (clastLevel > pcurrentPerk->cLevel)
+                        plowestRankPerk = pcurrentPerk;
                 }
-                if (!pFirstRank)
-                    pFirstRank = pPerk;
+                if (!plowestRankPerk)
+                    plowestRankPerk = pPerk;
                 // Q14: the walk pointer set before the rank count (the other order moves the count's register load)
-                BGSPerk* pRankPerk = pFirstRank;
-                uint32_t uiRank = 1;
-                while (pRankPerk && pRankPerk->pNextPerk && pRankPerk != pPerk)
+                BGSPerk* pcurr = plowestRankPerk;
+                uint32_t uirank = 1;
+                while (pcurr && pcurr->pNextPerk && pcurr != pPerk)
                 {
-                    ++uiRank;
-                    pRankPerk = pRankPerk->pNextPerk;
+                    ++uirank;
+                    pcurr = pcurr->pNextPerk;
                 }
-                RequiredPerksA.Emplace(pFirstRank, uiRank);
+                RequiredPerksA.Emplace(plowestRankPerk, uirank);
             }
         }
     }

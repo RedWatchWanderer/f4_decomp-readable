@@ -422,7 +422,7 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
     for (int i = 0; i < 4; ++i)
         bboxSegmentValid[i] = GetSegmentLengthSqr(boxSegments[i]) >= fMinSegmentLengthSqr;
 
-    float fObstacleHeight = spObstacle->BoxMax.z - spObstacle->BoxMin.z;
+    float fboxHeight = spObstacle->BoxMax.z - spObstacle->BoxMin.z;
     unsigned int uiTriangleCount = arNavmesh.Triangles.GetSize() - pUndoData->iFirstAddedTriangleIndex + OverlappedTriangles.GetSize();
     unsigned short usCoverEdgeIndex = 0;
 
@@ -452,8 +452,8 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                 unsigned short usStartVertex = pTriangle->Vertices[static_cast<unsigned int>((usEdge + 1) % 3)];
                 unsigned short usEndVertex = pTriangle->Vertices[usEdge];
                 const Segment& segment = boxSegments[i];
-                float fStart = segment.GetPosition(arNavmesh.Vertices[usStartVertex].Location, fObstacleHeight);
-                float fEnd = segment.GetPosition(arNavmesh.Vertices[usEndVertex].Location, fObstacleHeight);
+                float fStart = segment.GetPosition(arNavmesh.Vertices[usStartVertex].Location, fboxHeight);
+                float fEnd = segment.GetPosition(arNavmesh.Vertices[usEndVertex].Location, fboxHeight);
                 if (fStart >= 0.0f && fEnd > fStart)
                 {
                     CoverEdgeSegment coverEdgeSegment = { usTriangle, usEdge, usStartVertex, usEndVertex, fStart, fEnd };
@@ -474,32 +474,32 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
             }
 
             unsigned int uiGroupStart = 0;
-            float fSegmentLength = sqrtf(GetSegmentLengthSqr(boxSegments[i]));
+            float fboxSegmentLength = sqrtf(GetSegmentLengthSqr(boxSegments[i]));
             NiPoint3 obstacleLeftVertex = arNavmesh.Vertices[coverEdgeSegmentArray[uiGroupStart].usStartVertex].Location;
             for (unsigned int uiSegment = 0; uiSegment < coverEdgeSegmentArray.GetSize(); ++uiSegment)
             {
-                CoverEdgeSegment& current = coverEdgeSegmentArray[uiSegment];
+                CoverEdgeSegment& currentSegment = coverEdgeSegmentArray[uiSegment];
                 bool bEndRun = true;
                 if (uiSegment < coverEdgeSegmentArray.GetSize() - 1)
                 {
                     CoverEdgeSegment& next = coverEdgeSegmentArray[uiSegment + 1];
-                    if (fabsf(current.fEnd - next.fStart) <= real_38d1b717)
+                    if (fabsf(currentSegment.fEnd - next.fStart) <= real_38d1b717)
                     {
                         bEndRun = false;
                         if (uiSegment > uiGroupStart)
                             bEndRun = IsOffLine(obstacleLeftVertex, arNavmesh.Vertices[next.usEndVertex].Location,
-                                                arNavmesh.Vertices[current.usEndVertex].Location);
+                                                arNavmesh.Vertices[currentSegment.usEndVertex].Location);
                     }
                 }
                 if (!bEndRun)
                     continue;
 
                 CoverEdgeSegment& first = coverEdgeSegmentArray[uiGroupStart];
-                float fRunLength = (current.fEnd - first.fStart) * fSegmentLength;
-                if (fSegmentLength > 0.0f)
+                float fRunLength = (currentSegment.fEnd - first.fStart) * fboxSegmentLength;
+                if (fboxSegmentLength > 0.0f)
                 {
-                    float fRunStart = fSegmentLength * first.fStart;
-                    const NiPoint3& obstacleRightVertex = arNavmesh.Vertices[current.usEndVertex].Location;
+                    float fstartDistance = fboxSegmentLength * first.fStart;
+                    const NiPoint3& obstacleRightVertex = arNavmesh.Vertices[currentSegment.usEndVertex].Location;
                     unsigned short usNewCoverEdge = arNavmesh.QCoverEdgeCount();
                     if (usObstacleCoverEdges > 0)
                     {
@@ -509,10 +509,10 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                         {
                             BSNavmeshCoverEdge coverEdge = spObstacle->spCoverData->QCoverEdge(uiCoverEdge);
                             float fEdgeStart = coverEdge.usVertex0 * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT;
-                            float fT0 = (fEdgeStart * fSegmentLength - fRunStart) / fRunLength;
-                            if (!(fT0 > 0.0f))
-                                fT0 = 0.0f;
-                            float fT1 = (fSegmentLength * (coverEdge.usVertex1 * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT) - fRunStart) / fRunLength;
+                            float fnewPositionLeft = (fEdgeStart * fboxSegmentLength - fstartDistance) / fRunLength;
+                            if (!(fnewPositionLeft > 0.0f))
+                                fnewPositionLeft = 0.0f;
+                            float fT1 = (fboxSegmentLength * (coverEdge.usVertex1 * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT) - fstartDistance) / fRunLength;
                             if (fT1 >= 1.0f)
                                 fT1 = 1.0f;
                             if (coverEdge.usVertex1 * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT < first.fStart)
@@ -527,11 +527,11 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                             }
                             else
                             {
-                                coverEdge.usVertex0 = BSNavmeshCoverEdge::GetVertexPositionIndex(fT0);
+                                coverEdge.usVertex0 = BSNavmeshCoverEdge::GetVertexPositionIndex(fnewPositionLeft);
                             }
-                            if (coverEdge.usVertex1 * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT >= current.fEnd)
+                            if (coverEdge.usVertex1 * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT >= currentSegment.fEnd)
                             {
-                                coverEdge.usVertex1 = current.usEndVertex;
+                                coverEdge.usVertex1 = currentSegment.usEndVertex;
                                 bDone = true;
                             }
                             else
@@ -540,7 +540,7 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                             }
 
                             NiPoint3 kEdgeStart;
-                            RunPoint(obstacleLeftVertex, obstacleRightVertex, fT0, kEdgeStart);
+                            RunPoint(obstacleLeftVertex, obstacleRightVertex, fnewPositionLeft, kEdgeStart);
                             NiPoint3 kEdgeEnd;
                             RunPoint(obstacleLeftVertex, obstacleRightVertex, fT1, kEdgeEnd);
                             NiPoint3 kStartClosest;
@@ -551,9 +551,9 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                             float fEndZ = kEndClosest.z;
                             float fEndHeight = fEndZ - kEdgeEnd.z;
                             float fStartHeight = fStartZ - kEdgeStart.z;
-                            float fHeight = (static_cast<unsigned char>(coverEdge.uiData) & BSNavmeshCoverEdgeBase_HEIGHT_MASK) * spObstacle->SourceScale +
+                            float fheight = (static_cast<unsigned char>(coverEdge.uiData) & BSNavmeshCoverEdgeBase_HEIGHT_MASK) * spObstacle->SourceScale +
                                             (fStartHeight < fEndHeight ? fStartHeight : fEndHeight);
-                            coverEdge.SetHeight(GetClampedCoverHeight(fHeight));
+                            coverEdge.SetHeight(GetClampedCoverHeight(fheight));
                             coverEdge.SetConnectionData((coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) > 0 && !bFirst,
                                                         (coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) > 0 && !bDone, 0, 0, true);
                             arNavmesh.AddCoverEdge(coverEdge);
@@ -562,23 +562,23 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
                     else
                     {
                         const NiPoint3& kLeft = arNavmesh.Vertices[first.usStartVertex].Location;
-                        const NiPoint3& segmentRightVertex = arNavmesh.Vertices[current.usEndVertex].Location;
+                        const NiPoint3& segmentRightVertex = arNavmesh.Vertices[currentSegment.usEndVertex].Location;
                         NiPoint3 kLeftClosest;
                         NiPoint3 kRightClosest;
                         boxSegments[i].GetClosestPoint(kLeft, kLeftClosest);
                         boxSegments[i].GetClosestPoint(segmentRightVertex, kRightClosest);
                         float fRightZ = segmentRightVertex.z;
                         float fLeftZ = kLeft.z;
-                        float fMaxZ = fLeftZ > fRightZ ? fLeftZ : fRightZ;
+                        float fnavmeshZ = fLeftZ > fRightZ ? fLeftZ : fRightZ;
                         float fRightHeight = kRightClosest.z - segmentRightVertex.z;
                         float fLeftHeight = kLeftClosest.z - kLeft.z;
-                        float fHeight = spObstacle->aabbMax.z - spObstacle->aabbMin.z - fMaxZ +
+                        float fheight = spObstacle->aabbMax.z - spObstacle->aabbMin.z - fnavmeshZ +
                                         (fLeftHeight < fRightHeight ? fLeftHeight : fRightHeight);
-                        BSNavmeshCoverEdge coverEdge(first.usStartVertex, current.usEndVertex);
-                        coverEdge.SetHeight(GetClampedCoverHeight(fHeight));
+                        BSNavmeshCoverEdge coverEdge(first.usStartVertex, currentSegment.usEndVertex);
+                        coverEdge.SetHeight(GetClampedCoverHeight(fheight));
                         coverEdge.SetConnectionData(false, false, 0, 0, true);
                         coverEdge.SetLOSDistance(fabsf(first.fStart) <= real_38d1b717 ? 1.0f : 0.0f,
-                                                 fabsf(current.fEnd - 1.0f) <= real_38d1b717 ? 1.0f : 0.0f);
+                                                 fabsf(currentSegment.fEnd - 1.0f) <= real_38d1b717 ? 1.0f : 0.0f);
                         usNewCoverEdge = arNavmesh.AddCoverEdge(coverEdge);
                     }
                     for (unsigned int uiMember = uiGroupStart; uiMember <= uiSegment; ++uiMember)

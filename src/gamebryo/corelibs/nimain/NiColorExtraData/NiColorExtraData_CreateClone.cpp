@@ -91,8 +91,8 @@ public:
 NiObject* NiColorExtraData::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x3c), false, 0, 0);
-    NiColorExtraData* pkClone = new NiColorExtraData;
-    CopyMembers(pkClone, kCloning);
-    pkClone->m_kColorA = m_kColorA;
-    return pkClone;
+    NiColorExtraData* pkObject = new NiColorExtraData;
+    CopyMembers(pkObject, kCloning);
+    pkObject->m_kColorA = m_kColorA;
+    return pkObject;
 }

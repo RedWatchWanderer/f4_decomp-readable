@@ -2653,36 +2653,36 @@ CombatPathingRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyInve
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    CombatPathingRequest* request =
+    CombatPathingRequest* pnewRequest =
         static_cast<CombatPathingRequest*>(MemoryManager_Instance_cbuffer.Allocate(0x1C0, 0, false));
 
-    if (request != NULL)
+    if (pnewRequest != NULL)
     {
-        CombatPathingRequest_ctor(request);
-        request->vtable = reinterpret_cast<RequestVtable*>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyInvestigateLocation);
-        request->field168 = 0;
-        request->field170 = 0;
-        request->field178 = 0;
-        request->field1A8 = 0;
-        request->field1B0 = 0;
-        request->field1B8 = 0x10000;
-        request->field1BC = 0;
+        CombatPathingRequest_ctor(pnewRequest);
+        pnewRequest->vtable = reinterpret_cast<RequestVtable*>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyInvestigateLocation);
+        pnewRequest->field168 = 0;
+        pnewRequest->field170 = 0;
+        pnewRequest->field178 = 0;
+        pnewRequest->field1A8 = 0;
+        pnewRequest->field1B0 = 0;
+        pnewRequest->field1B8 = 0x10000;
+        pnewRequest->field1BC = 0;
     }
     else
     {
-        request = NULL;
+        pnewRequest = NULL;
     }
 
     CombatPathingRequest* current = self->spRequest;
-    current->vtable->init(current, request);
+    current->vtable->init(current, pnewRequest);
 
     current = self->spRequest;
-    if (request != current)
+    if (pnewRequest != current)
     {
-        if (request != NULL)
-            _InterlockedIncrement(&request->uiRefCount);
+        if (pnewRequest != NULL)
+            _InterlockedIncrement(&pnewRequest->uiRefCount);
 
-        self->spRequest = request;
+        self->spRequest = pnewRequest;
 
         if (current != NULL && _InterlockedDecrement(&current->uiRefCount) == 0)
             current->vtable->destroy(current, 1);
@@ -5466,10 +5466,10 @@ public:
 template <class T>
 void CombatBehaviorTreeCreateContextNode<T>::Exit(CombatBehaviorThread* apThread) const
 {
-    CombatBehaviorStack::ObjectPtr kPrevious = apThread->Stack.Pop<CombatBehaviorStack::ObjectPtr>();
+    CombatBehaviorStack::ObjectPtr ppreviousContextPtr = apThread->Stack.Pop<CombatBehaviorStack::ObjectPtr>();
     apThread->GetCurrentObject().Get<T>()->Exit();
     apThread->Stack.Deallocate<T>();
-    apThread->ContextPtr = kPrevious;
+    apThread->ContextPtr = ppreviousContextPtr;
 }
 
 // src: PC_PDB_2019 0x1411ae210
@@ -7469,11 +7469,11 @@ struct BSNavmesh
 
 uint32_t BSNavmesh::BSNavmesh_GetNeighborCount(uint16_t apTriangle)
 {
-    uint8_t count = 0;
+    uint8_t cretValue = 0;
     const uint16_t* p = Triangles_pBuffer[apTriangle].Triangles;
     for (uint64_t n = 3; n != 0; --n, ++p)
-        if (*p != 0xffff) ++count;
-    return count;
+        if (*p != 0xffff) ++cretValue;
+    return cretValue;
 }
 }   // namespace ns_BSNavmesh_GetNeighborCount
 
@@ -13258,7 +13258,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch(void* 
 {
     void* arg1 = this;
     uint64_t memberName;
-    ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(arg1);
+    ShapeList* memberArray = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextSearch(arg1);
     uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
@@ -13267,27 +13267,27 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch(void* 
         BSFixedString_ctor(&memberName);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
-        uint32_t n = list->count;
+        uint32_t n = memberArray->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
+            if (cmpslot(memberArray->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
-        void* item;
+        void* pmember;
         if (index != 0xffffffff)
-            item = *(void**)((char*)list->data + (uint64_t)index*8);
+            pmember = *(void**)((char*)memberArray->data + (uint64_t)index*8);
         else
-            item = nullptr;
+            pmember = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
-        if (item) {
-            void** vt = *(void***)item;
-            uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
+        uint32_t uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t uisaveGameBufferPosition = ((ShapeOwner*)apLoadGameBuffer)->value;
+        if (pmember) {
+            void** vt = *(void***)pmember;
+            uintptr_t off = *(uint32_t*)((char*)pmember + 0x10) + (uintptr_t)arg1;
+            ((void(*)(void*, void*, uintptr_t))vt[7])(pmember, apLoadGameBuffer, off);
         }
-        uint32_t total = oldVal + newVal;
+        uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
         if (((ShapeOwner*)apLoadGameBuffer)->value < total)
             ((ShapeOwner*)apLoadGameBuffer)->value = total;
 

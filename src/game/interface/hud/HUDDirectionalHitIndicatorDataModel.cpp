@@ -243,14 +243,14 @@ BSEventNotifyControl HUDDirectionalHitIndicatorDataModel::ProcessEvent(const TES
         const TESObjectREFR* player = pPlayer_2;
         if (arEvent.GetTarget() == player && arEvent.GetCause()) {
             TESObjectREFR* cause = arEvent.GetCause();
-            Actor* actor = cause->formType == TESForm::kActorReference ? static_cast<Actor*>(cause) : 0;
-            if (actor && actor != pPlayer_2 && arEvent.bUsesHitData && !(arEvent.HitData_fHealthDamage <= 0.0f)) {
+            Actor* pactor = cause->formType == TESForm::kActorReference ? static_cast<Actor*>(cause) : 0;
+            if (pactor && pactor != pPlayer_2 && arEvent.bUsesHitData && !(arEvent.HitData_fHealthDamage <= 0.0f)) {
                 float screenX = 0.0f;
                 float screenY = 0.0f;
-                const NiPoint3& position = actor->GetLocationOnActor();
+                const NiPoint3& position = pactor->GetLocationOnActor();
                 if (!Main_WorldRootCamera()->WorldPtToScreenPt(position, screenX, screenY, 0.00001f)) {
                     const uint64_t time = appTimer_uiLastTime;
-                    const DirectionalHit hit(actor->GetActorHandle(), time);
+                    const DirectionalHit hit(pactor->GetActorHandle(), time);
                     pendingHits.Add(hit);
                 }
             }
@@ -473,10 +473,10 @@ bool BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUD
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(HUDDirectionalHitIndicatorData)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -2024,14 +2024,14 @@ uint32_t BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add(BSTArray_B
     HeapAllocatorFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
-    uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (index != 0xFFFFFFFFu)
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
+    if (iindex != 0xFFFFFFFFu)
     {
-        BSTEventSink** dest = &array->pBuffer[index];
+        BSTEventSink** dest = &array->pBuffer[iindex];
         if (dest != nullptr)
             *dest = *aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add
 
@@ -2046,15 +2046,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
@@ -2069,15 +2069,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent
 
@@ -2143,11 +2143,11 @@ uint32_t HUDDirectionalHitIndicatorDataArray::Add(const HUDDirectionalHitIndicat
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HUDDirectionalHitIndicatorData));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<HUDDirectionalHitIndicatorData*>(data)[index]) HUDDirectionalHitIndicatorData(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HUDDirectionalHitIndicatorData));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<HUDDirectionalHitIndicatorData*>(data)[iindex]) HUDDirectionalHitIndicatorData(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add
 

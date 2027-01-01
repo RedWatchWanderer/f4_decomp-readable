@@ -97,9 +97,9 @@ void MagicCaster::SendCastingDetectionEvent(MagicItem* apSpell)
         BGSObjectInstance spellInstance(apSpell, 0);
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpellCastingSound, pcasterActor, &spellInstance, &fsendEvent);
         if (fsendEvent != 0.0f) {
-            EffectSetting* effect = apSpell->GetAVEffect();
-            if (effect) {
-                const int level = AiFormulas::GetSoundLevelValue(effect->data_eCastingSoundLevel, 1.0f);
+            EffectSetting* pavEffect = apSpell->GetAVEffect();
+            if (pavEffect) {
+                const int level = AiFormulas::GetSoundLevelValue(pavEffect->data_eCastingSoundLevel, 1.0f);
                 pcasterActor->pCurrentProcess->SetActorsDetectionEvent(pcasterActor, pcasterActor->position, level, pcasterActor);
                 pcasterActor->SetActionSoundValue(level);
             }

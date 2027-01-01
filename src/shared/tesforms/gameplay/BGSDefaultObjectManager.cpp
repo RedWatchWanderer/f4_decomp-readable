@@ -179,12 +179,12 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
     ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         if (chunk == CHUNK_DNAM) {
-            const uint32_t size = apFile->m_actualChunkSize;
-            const uint32_t count = size / sizeof(DefaultObjectEntry);
-            DefaultObjectEntry* pEntries = (DefaultObjectEntry*)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
-            apFile->GetChunkData(pEntries, size);
+            const uint32_t uifilesize = apFile->m_actualChunkSize;
+            const uint32_t count = uifilesize / sizeof(DefaultObjectEntry);
+            DefaultObjectEntry* pdataarray = (DefaultObjectEntry*)GetMemoryManager().GetThreadScrapHeap()->Allocate(uifilesize, 8);
+            apFile->GetChunkData(pdataarray, uifilesize);
             for (uint32_t i = 0; i < count; ++i) {
-                const uint32_t key = pEntries[i].uniqueID;
+                const uint32_t key = pdataarray[i].uniqueID;
                 uint32_t index = i;
                 if (key) {
                     if (pDefaultObjectData[index].uniqueID != key) {
@@ -201,13 +201,13 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
                         } while (j < DEFAULT_OBJECT_COUNT);
                     }
                     if (index != DEFAULT_OBJECT_COUNT) {
-                        TESForm::AddCompileIndex(pEntries[i].formID, apFile);
-                        pObjectArray[index] = (TESForm*)(uintptr_t)pEntries[i].formID;
+                        TESForm::AddCompileIndex(pdataarray[i].formID, apFile);
+                        pObjectArray[index] = (TESForm*)(uintptr_t)pdataarray[i].formID;
                         pObjectInitArray[index] = false;
                     }
                 }
             }
-            GetMemoryManager().GetThreadScrapHeap()->Deallocate(pEntries);
+            GetMemoryManager().GetThreadScrapHeap()->Deallocate(pdataarray);
         }
         if (!apFile->NextChunk())
             break;
@@ -663,17 +663,17 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 // Appends a pointer to the array; returns its index, or UINT32_MAX when no slot could be added.
 uint32_t BSTArray_Add_DefaultObjectsReadyEvent(ItemArray* array, Item* const& aValue)
 {
-    uint32_t index = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity,
+    uint32_t iindex = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity,
                                              sizeof(Item*));
-    if (index != UINT32_MAX)
+    if (iindex != UINT32_MAX)
     {
-        Item** slot = static_cast<Item**>(array->data) + index;
+        Item** slot = static_cast<Item**>(array->data) + iindex;
         if (slot)
         {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_DefaultObjectsReadyEvent
 

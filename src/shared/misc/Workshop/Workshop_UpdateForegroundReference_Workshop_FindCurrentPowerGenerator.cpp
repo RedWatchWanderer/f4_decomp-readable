@@ -641,8 +641,8 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
         return;
     }
 
-    bhkWorld* pWorld = arContext.pParentCell->GetbhkWorld(); // the physics world, held across the calls below
-    if (!pWorld || !pWorld->spWorldNP.val())
+    bhkWorld* pphysicsWorld = arContext.pParentCell->GetbhkWorld(); // the physics world, held across the calls below
+    if (!pphysicsWorld || !pphysicsWorld->spWorldNP.val())
     {
         return;
     }
@@ -667,8 +667,8 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
     hkdir.m_quad.m128_f32[3] = 0.0f;
 
 
-    hkVector4f hkendpoint; // Q14: the cast endpoint, kept for the bytes (the PDB lists no such local)
-    hkendpoint.setAddMul(hkorigin, hkdir, hkSimdFloat32(fcastLen * fBS2HkScaleSC_Workshop));
+    hkVector4f hkto; // Q14: the cast endpoint, kept for the bytes (the PDB lists no such local)
+    hkto.setAddMul(hkorigin, hkdir, hkSimdFloat32(fcastLen * fBS2HkScaleSC_Workshop));
 
     unsigned char shapeBuffer[256];
     hknpSphereShape* pSphere = hknpSphereShape::createInPlace(g_vectorfConstants_2_m128_f32_0, 0.1f, shapeBuffer, sizeof(shapeBuffer));
@@ -681,7 +681,7 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
     query.m_body = 0;
     query.m_startTolerance = 0.0f;
     query.m_hitTolerance = 0.0f;
-    query.m_ray.setEndPoints(hkorigin, hkendpoint, hkSimdFloat32(1.0f));
+    query.m_ray.setEndPoints(hkorigin, hkto, hkSimdFloat32(1.0f));
 
     if (Workshop_UpdateForegroundReference_enavCutLayer_FindCurrentPowerGenerator == 0)
     {
@@ -702,8 +702,8 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
     query.m_filter = &customFilter;
 
     {
-        bhkWorldReadLock kLock(pWorld);
-        pWorld->spWorldNP.val()->castShape(query, rot, &collector, 0);
+        bhkWorldReadLock kLock(pphysicsWorld);
+        pphysicsWorld->spWorldNP.val()->castShape(query, rot, &collector, 0);
     }
 
     NiPoint3 hitLocation;
@@ -722,7 +722,7 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
             bStop = aLineOfSight && (filterA.uiFilter & 0xFFFF0000) == 0x70000 && (filterA.uiFilter & 0x7F) != 0xF;
             if (!bStop && (filterA.uiFilter & 0x7F) != 0xC)
             {
-                TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP.val(), arHit.m_hitBodyInfo.m_bodyId);
+                TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pphysicsWorld->spWorldNP.val(), arHit.m_hitBodyInfo.m_bodyId);
                 if (aLineOfSight && !pref && ((filterA.uiFilter & 0x7F) == 0xD || (filterA.uiFilter & 0x7F) == 1))
                 {
                     bStop = true;

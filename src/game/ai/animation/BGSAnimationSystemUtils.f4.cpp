@@ -647,21 +647,21 @@ namespace BGSAnimationSystemUtils
 void BGSAnimationSystemUtils::SaveUnrecoverableSubgraphsForActor(const Actor& arActorC, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     AIProcess* pprocess = arActorC.pCurrentProcess;
-    const TESRace* pRace = arActorC.GetVisualsRace();
+    const TESRace* pvisualsRace = arActorC.GetVisualsRace();
     BehaviorRootArena activeButReleasedBehaviorRootA;
     BehaviorRootArena loadedButToBeReplacedBehaviorRootA;
-    if (pRace && pprocess) {
+    if (pvisualsRace && pprocess) {
         pprocess->GetActiveButReleasedRootData(activeButReleasedBehaviorRootA);
         pprocess->GetLoadedButToBeReplacedRootData(loadedButToBeReplacedBehaviorRootA);
     }
 
     uint32_t numActiveButReleasedSubgraph = activeButReleasedBehaviorRootA.Size;
     apSaveGameBuffer->SaveData(&numActiveButReleasedSubgraph, 1, 0);
-    BSTObjectArena_ForEach_lambda_338fdea3(activeButReleasedBehaviorRootA, SaveSubgraphsFunctor(apSaveGameBuffer, pRace));
+    BSTObjectArena_ForEach_lambda_338fdea3(activeButReleasedBehaviorRootA, SaveSubgraphsFunctor(apSaveGameBuffer, pvisualsRace));
 
     uint32_t numLoadedToBeReplacedSubgraph = loadedButToBeReplacedBehaviorRootA.Size;
     apSaveGameBuffer->SaveData(&numLoadedToBeReplacedSubgraph, 1, 0);
-    BSTObjectArena_ForEach_lambda_d31be99f(loadedButToBeReplacedBehaviorRootA, SaveSubgraphsFunctor(apSaveGameBuffer, pRace));
+    BSTObjectArena_ForEach_lambda_d31be99f(loadedButToBeReplacedBehaviorRootA, SaveSubgraphsFunctor(apSaveGameBuffer, pvisualsRace));
 }
 }   // namespace ns_BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor
 
@@ -819,16 +819,16 @@ void Actor::LoadGame(BGSLoadGameBuffer* buffer)
     uint32_t numActiveButReleasedSubgraph = 0;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &numActiveButReleasedSubgraph, 4, 4);
     BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 activeButReleasedSubgraphA;
-    for (uint32_t i = 0; i < numActiveButReleasedSubgraph; ++i) {
+    for (uint32_t subgraph = 0; subgraph < numActiveButReleasedSubgraph; ++subgraph) {
         SubGraphData loadedData;
         BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.GraphName);
-        uint32_t nameCount = 0;
-        BGSLoadGameBuffer_LoadDataEndian(buffer, &nameCount, 4, 4);
-        BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&loadedData.names, nameCount);
+        uint32_t numAnimationPaths = 0;
+        BGSLoadGameBuffer_LoadDataEndian(buffer, &numAnimationPaths, 4, 4);
+        BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&loadedData.names, numAnimationPaths);
         bool valid = true;
-        for (uint32_t j = 0; j < nameCount; ++j) {
-            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.names.Items()[j]);
-            valid = valid && BSFixedString_QLength(&loadedData.names.Items()[j]) != 0;
+        for (uint32_t animpath = 0; animpath < numAnimationPaths; ++animpath) {
+            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.names.Items()[animpath]);
+            valid = valid && BSFixedString_QLength(&loadedData.names.Items()[animpath]) != 0;
         }
         BGSLoadGameBuffer_LoadDataEndian(buffer, &loadedData.bFirst, 1, 1);
         if (BSFixedString_QLength(&loadedData.GraphName) && loadedData.names.size && valid)
@@ -838,19 +838,19 @@ void Actor::LoadGame(BGSLoadGameBuffer* buffer)
     BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 loadedButToBeReplacedBehaviorRootA;
     if (buffer->GetVersion() >= 0x27) {
         BGSLoadGameBuffer_LoadDataEndian(buffer, &numloadedButToBeReplacedSubgraph, 4, 4);
-        for (uint32_t i = 0; i < numloadedButToBeReplacedSubgraph; ++i) {
+        for (uint32_t subgraph = 0; subgraph < numloadedButToBeReplacedSubgraph; ++subgraph) {
             SubGraphData loadedData;
             uint32_t role = 0;
             BGSLoadGameBuffer_LoadDataEndian(buffer, &role, 4, 4);
             loadedData.eRole = role;
             BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.GraphName);
-            uint32_t nameCount = 0;
-            BGSLoadGameBuffer_LoadDataEndian(buffer, &nameCount, 4, 4);
-            BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&loadedData.names, nameCount);
+            uint32_t numAnimationPaths = 0;
+            BGSLoadGameBuffer_LoadDataEndian(buffer, &numAnimationPaths, 4, 4);
+            BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&loadedData.names, numAnimationPaths);
             bool valid = true;
-            for (uint32_t j = 0; j < nameCount; ++j) {
-                BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.names.Items()[j]);
-                valid = valid && BSFixedString_QLength(&loadedData.names.Items()[j]) != 0;
+            for (uint32_t animpath = 0; animpath < numAnimationPaths; ++animpath) {
+                BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.names.Items()[animpath]);
+                valid = valid && BSFixedString_QLength(&loadedData.names.Items()[animpath]) != 0;
             }
             BGSLoadGameBuffer_LoadDataEndian(buffer, &loadedData.bFirst, 1, 1);
             if (BSFixedString_QLength(&loadedData.GraphName) && loadedData.names.size && valid)
@@ -1870,17 +1870,17 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
             BSFixedString animFilePath(arActionData.pTargetIdle ? arActionData.pTargetIdle->AnimFileName
                                                                 : BSFixedString::QEmptyString());
             BSStringT<char, 260, FixedLengthMemoryManagementPol> animOutPath(animFilePath.QString());
-            const BGSKeyword* pKeyword1 =
+            const BGSKeyword* parchetype =
                 ActorUtils::GetKeywordForType(arActor, BGSKeyword::AnimArchetype);
-            const BGSKeyword* pKeyword2 =
+            const BGSKeyword* pflavor =
                 ActorUtils::GetKeywordForType(arActor, BGSKeyword::AnimFlavor);
             BSScrapArray<BSFixedString> animationPathA;
             GetDynamicIdleFullFilePath(
                 animFilePath,
                 arActor,
                 animOutPath,
-                pKeyword1,
-                pKeyword2,
+                parchetype,
+                pflavor,
                 abAllowActiveButReleasedRoots,
                 animationPathA,
                 -1,
@@ -2315,10 +2315,10 @@ bool BGSAnimationSystemUtils::InitializeActorInstant(Actor& arActor, bool abUpda
         BSAnimationUpdateData updateData(0.0001f);
         arActor.UpdateAnimationGraphManager(updateData);
 
-        NiAVObject* p3D = arActor.Get3D();
-        if (abUpdate3d && bretVal && p3D && (!p3D->IsCulled() || arActor.IsForceUpdate())) {
+        NiAVObject* p3d = arActor.Get3D();
+        if (abUpdate3d && bretVal && p3d && (!p3d->IsCulled() || arActor.IsForceUpdate())) {
             NiUpdateData niUpdateData(0x303);
-            p3D->UpdateSelected(niUpdateData);
+            p3d->UpdateSelected(niUpdateData);
         }
 
         IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor, FixedStrings_strWeaponDrawnSyncState, 0);
@@ -2895,15 +2895,15 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
     using namespace DynamicIdleDataSingleton;
     bool found = false;
     if (arsDirectory.QLength()) {
-        const char *directory = arsDirectory.QString();
-        const char *endDir = directory + arsDirectory.QLength();
-        const char *symbol = strchr(directory, QReplaceSymbol());
+        const char *pcur = arsDirectory.QString();
+        const char *endDir = pcur + arsDirectory.QLength();
+        const char *symbol = strchr(pcur, QReplaceSymbol());
         Path sparseDirectory;
         bool usedArchetype = false;
         bool morePaths = false;
-        while (symbol && directory < endDir) {
+        while (symbol && pcur < endDir) {
             char pbuffer[260] = {0};
-            strncpy_s(pbuffer, symbol - directory + 1, directory, symbol - directory);
+            strncpy_s(pbuffer, symbol - pcur + 1, pcur, symbol - pcur);
             Path preString(pbuffer);
             sparseDirectory += preString.c_str();
             Path skeyword;
@@ -2953,18 +2953,18 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
                 found = true;
             }
             sparseDirectory += skeyword.c_str();
-            directory = symbol + skip;
-            symbol = strchr(directory, QReplaceSymbol());
+            pcur = symbol + skip;
+            symbol = strchr(pcur, QReplaceSymbol());
         }
-        if (directory < endDir) {
+        if (pcur < endDir) {
             Path tail;
-            tail.Set(directory, endDir - directory);
+            tail.Set(pcur, endDir - pcur);
             sparseDirectory += tail.c_str();
         }
         Path normalizedPath;
         FilePathUtilities::NormPath(sparseDirectory.c_str(), normalizedPath, true);
-        const char *wildcard = strchr(normalizedPath.c_str(), QWildcardSymbol());
-        if (wildcard) {
+        const char *pwildcardSymbol = strchr(normalizedPath.c_str(), QWildcardSymbol());
+        if (pwildcardSymbol) {
             found = false;
             Path sdir, swildCard;
             PathArray randomAnimA(6);
@@ -2974,9 +2974,9 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
                 if (abAltAnimSearch) {
                     if (apRandomAnimA)
                         GetWildcardFilePath(fsdir, *apRandomAnimA, swildCard,
-                                            wildcard - normalizedPath.c_str() - sdir.Length());
+                                            pwildcardSymbol - normalizedPath.c_str() - sdir.Length());
                 } else if (GetWildcardFilePath(fsdir, randomAnimA, swildCard,
-                                               wildcard - normalizedPath.c_str() - sdir.Length()) &&
+                                               pwildcardSymbol - normalizedPath.c_str() - sdir.Length()) &&
                            morePaths) {
                     sdir += "alt_";
                     sdir += swildCard.c_str();
@@ -3157,20 +3157,20 @@ struct BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 {
 // BSTObjectArena<BGSBehaviorRootData,BSTObjectArenaScrapAlloc,32>::ForEach<lambda_338fdea3...>, as a plain function.
 // src: PC_PDB_2019 0x140f95530
 BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 *self, const SaveRootDataFunctor &aFunctor) {
-  BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32::Page *pPage = self->pHead;
-  unsigned int uiRemaining = self->Size;
+  BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32::Page *pcurr = self->pHead;
+  unsigned int uinumObj = self->Size;
   char *pPos = self->pCurrHeadPos;
-  char *pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
-  while (uiRemaining) {
-    --uiRemaining;
+  char *pPageEnd = pcurr->cBuffer + sizeof(pcurr->cBuffer);
+  while (uinumObj) {
+    --uinumObj;
     if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::kStop)
       return BSContainer::kStop;
     pPos += sizeof(BGSBehaviorRootData);
     if (pPos >= pPageEnd) {
-      pPage = pPage->pNext;
-      if (pPage) {
-        pPos = pPage->cBuffer;
-        pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
+      pcurr = pcurr->pNext;
+      if (pcurr) {
+        pPos = pcurr->cBuffer;
+        pPageEnd = pcurr->cBuffer + sizeof(pcurr->cBuffer);
       }
     }
   }
@@ -3322,20 +3322,20 @@ struct BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 {
 // BSTObjectArena<BGSBehaviorRootData,BSTObjectArenaScrapAlloc,32>::ForEach<lambda_d31be99f...>, as a plain function.
 // src: PC_PDB_2019 0x140f958b0
 BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_d31be99f(const BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 *self, const SaveRootDataFunctor &aFunctor) {
-  BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32::Page *pPage = self->pHead;
-  unsigned int uiRemaining = self->Size;
+  BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32::Page *pcurr = self->pHead;
+  unsigned int uinumObj = self->Size;
   char *pPos = self->pCurrHeadPos;
-  char *pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
-  while (uiRemaining) {
-    --uiRemaining;
+  char *pPageEnd = pcurr->cBuffer + sizeof(pcurr->cBuffer);
+  while (uinumObj) {
+    --uinumObj;
     if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::kStop)
       return BSContainer::kStop;
     pPos += sizeof(BGSBehaviorRootData);
     if (pPos >= pPageEnd) {
-      pPage = pPage->pNext;
-      if (pPage) {
-        pPos = pPage->cBuffer;
-        pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
+      pcurr = pcurr->pNext;
+      if (pcurr) {
+        pPos = pcurr->cBuffer;
+        pPageEnd = pcurr->cBuffer + sizeof(pcurr->cBuffer);
       }
     }
   }

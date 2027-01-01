@@ -204,11 +204,11 @@ public:
 void NiStream::RemoveObject(NiObject* pkObject)
 {
     unsigned int uiSize = m_kTopObjects.GetSize();
-    for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
+    for (unsigned int i = 0; i < uiSize; ++i)
     {
-        if (pkObject == m_kTopObjects.GetAt(uiIndex).m_pObject) // Q14: operand order
+        if (pkObject == m_kTopObjects.GetAt(i).m_pObject) // Q14: operand order
         {
-            m_kTopObjects.RemoveAt(uiIndex);
+            m_kTopObjects.RemoveAt(i);
             break;
         }
     }
@@ -337,15 +337,15 @@ bool NiStream::Load(const char* pcFileName)
     }
 
     std::unique_ptr<NiFile> file(NiFile_GetFile(pcLocalName, NiFile::READ_ONLY, 32768));
-    bool bLoaded = false;
+    bool bresult = false;
     if (file && *file) {
-        bLoaded = Load(file.get());
+        bresult = Load(file.get());
     } else {
         m_uiLastError = 1;
         strcpy_s(m_acLastErrorMessage, sizeof(m_acLastErrorMessage), "Cannot open file.");
     }
 
-    return bLoaded;
+    return bresult;
 }
 }   // namespace ns_NiStream_Load_char
 
@@ -376,10 +376,10 @@ struct Provider {
 
 bool NiStream_Save_uint64(Provider* provider, void** result, uint64_t* value) {
     Guard g;
-    bool ok = provider->Save(&g.q);
+    bool bResult = provider->Save(&g.q);
     *value = g.q.m_uiEnd;
     *result = NiMemStream_Str(&g.q);
-    return ok;
+    return bResult;
 }
 
 // @f4 0x141bb9a50  gamebryo/corelibs/nimain/NiStream.cpp:1542
@@ -1024,8 +1024,8 @@ bool NiStream::LoadObject()
     char aucRTTI[256];
     LoadRTTIString(aucRTTI);
 
-    CreateFunction pfnFunc;
-    if (!NiStream_ms_pkLoaders->GetAt(aucRTTI, pfnFunc))
+    CreateFunction pfnCreate;
+    if (!NiStream_ms_pkLoaders->GetAt(aucRTTI, pfnCreate))
     {
         m_uiLastError = NO_CREATE_FUNCTION;
         strcpy_s(m_acLastErrorMessage, 260, aucRTTI);
@@ -1033,7 +1033,7 @@ bool NiStream::LoadObject()
         return false;
     }
 
-    NiObject* pkObject = pfnFunc();
+    NiObject* pkObject = pfnCreate();
     m_kObjects.Add(pkObject);
     pkObject->LoadBinary(*this);
     return true;
@@ -1638,16 +1638,16 @@ bool NiStream::LoadFixedStringTable()
     unsigned int uiMaxStringSize;
     NiStreamLoadBinary(*m_pkIstr, uiMaxStringSize);
     MemoryManager::AutoScrapBuffer buffer(uiMaxStringSize + 1, 8);
-    char* pcBuffer = (char*)buffer.GetPtr();
+    char* pcString = (char*)buffer.GetPtr();
 
     for (unsigned short us = 0; us < uiStringCount; us++)
     {
         unsigned int uiLength = 0;
         NiStreamLoadBinary(*m_pkIstr, uiLength);
         if (uiLength)
-            m_pkIstr->Read(pcBuffer, uiLength);
-        pcBuffer[uiLength] = 0;
-        m_kFixedStrings.SetAt(us, BSFixedString(pcBuffer));
+            m_pkIstr->Read(pcString, uiLength);
+        pcString[uiLength] = 0;
+        m_kFixedStrings.SetAt(us, BSFixedString(pcString));
     }
     return true;
 }

@@ -194,7 +194,7 @@ void Workshop::ProcessExitWorkshop(const ContextData& arContext, bool aAllowReen
         }
     }
 
-    bool bWasThirdPerson = Workshop_bEnabled;
+    bool bwasrunning = Workshop_bEnabled;
     Workshop_bEditMode = true;
     Workshop_bEnabled = false;
     WorkshopMenu::HideWorkshopMenu(aAllowReentry);
@@ -243,7 +243,7 @@ void Workshop::ProcessExitWorkshop(const ContextData& arContext, bool aAllowReen
         break;
     }
     DropUnsupportedItems(arContext);
-    if (bWasThirdPerson && !Workshop_bFirstPerson) {
+    if (bwasrunning && !Workshop_bFirstPerson) {
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->Force3rdPerson();
     }
 

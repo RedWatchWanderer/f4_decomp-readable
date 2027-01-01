@@ -217,7 +217,7 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
     uint32_t morphIndex = 0;
     for (; morphIndex < uinumMorphs; ++morphIndex)
     {
-        WrinkleWeightData* result = 0;
+        WrinkleWeightData* pdata = 0;
         const FffTriDiffMorphS* diff = rTri->GetDiffMorph(access, morphIndex);
 
         BSStaticStringT<260> strDir, strFile;
@@ -253,14 +253,14 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
 
             BSVisit::TraverseScenegraphGeometries(pn, processExtractWrinkleData);
 
-            uint32_t writeCount = uirle ? (uilast - uirle + 1) : uilast;
+            uint32_t uisize = uirle ? (uilast - uirle + 1) : uilast;
             if (uilast) {
-                result = new WrinkleWeightData;
-                result->uiStartVertex = uirle;
-                result->uiNumVerts = writeCount;
-                result->pfData = new WrinkleWeight[writeCount];
-                size_t bytes = sizeof(WrinkleWeight) * writeCount;
-                memcpy_s(result->pfData, bytes, childBuffer + uirle, bytes);
+                pdata = new WrinkleWeightData;
+                pdata->uiStartVertex = uirle;
+                pdata->uiNumVerts = uisize;
+                pdata->pfData = new WrinkleWeight[uisize];
+                size_t bytes = sizeof(WrinkleWeight) * uisize;
+                memcpy_s(pdata->pfData, bytes, childBuffer + uirle, bytes);
             }
 
             pScrapHeap->Deallocate(childBuffer);
@@ -271,7 +271,7 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
         for (uint8_t k = 0; k < 0x36 && found == 0xff; ++k)
             if (BSFaceGenMorphData_Morphs[k].name == diff->label.pData) found = k;
         if (found != 0xff)
-            pWrinkleWeightData[found] = result;
+            pWrinkleWeightData[found] = pdata;
     }
 
 }

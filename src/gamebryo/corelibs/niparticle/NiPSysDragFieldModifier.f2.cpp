@@ -226,23 +226,23 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
     inverse = target.inverse();
     NiTransform relative;
     relative = inverse * field;
-    for (unsigned short i = 0; i < pkData.activeCount; ++i) {
-        NiParticleInfo &particle = pkData.particles[i];
-        float delta = fTime - particle.m_fLastUpdate;
+    for (unsigned short us = 0; us < pkData.activeCount; ++us) {
+        NiParticleInfo &pkCurrentParticle = pkData.particles[us];
+        float delta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
         float fReduction = delta * modifier.magnitude;
         if (fReduction == 0.0f)
             continue;
-        if (relative.translation.displacementTo(apVerts[i]).lengthSquared() <=
+        if (relative.translation.displacementTo(apVerts[us]).lengthSquared() <=
             modifier.maximumDistanceSquared) {
             if (fReduction < 1.0f) {
                 float factor = 1.0f - fReduction;
-                NiPoint3 slowed(particle.m_kVelocity.x * factor, particle.m_kVelocity.y * factor,
-                                particle.m_kVelocity.z * factor);
-                particle.m_kVelocity = slowed;
+                NiPoint3 slowed(pkCurrentParticle.m_kVelocity.x * factor, pkCurrentParticle.m_kVelocity.y * factor,
+                                pkCurrentParticle.m_kVelocity.z * factor);
+                pkCurrentParticle.m_kVelocity = slowed;
             } else {
-                particle.m_kVelocity = NiPoint3_ZERO;
+                pkCurrentParticle.m_kVelocity = NiPoint3_ZERO;
             }
         }
     }

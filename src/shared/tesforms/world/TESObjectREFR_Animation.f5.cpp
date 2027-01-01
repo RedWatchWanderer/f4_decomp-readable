@@ -334,44 +334,44 @@ namespace
 bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
 {
     bool bDone = false;
-    bool bReverse = false;
+    bool blooped = false;
 
     if (apSeq != nullptr && apSeq->m_eState == ::NiControllerSequence::ANIMATING)
     {
-        NiAVObject* pkObject = apRef != nullptr ? apRef->Get3D() : nullptr;
-        float fStartTime = apSeq->m_fStartTime;
+        NiAVObject* pref3d = apRef != nullptr ? apRef->Get3D() : nullptr;
+        float fstartTime = apSeq->m_fStartTime;
         float fInvalidTime = -FLT_MAX;
-        float fLastScaledTime = apSeq->m_fLastScaledTime;
+        float fstopTime = apSeq->m_fLastScaledTime;
 
-        if (fStartTime != fInvalidTime && fLastScaledTime != fInvalidTime && fStartTime != fLastScaledTime && pkObject != nullptr)
+        if (fstartTime != fInvalidTime && fstopTime != fInvalidTime && fstartTime != fstopTime && pref3d != nullptr)
         {
-            bReverse = fStartTime > fLastScaledTime;
+            blooped = fstartTime > fstopTime;
 
             NiTextKeyExtraData* pkTextKeys = apSeq->m_spTextKeys;
-            unsigned int uiNumKeys = 0;
+            unsigned int inumKeys = 0;
             NiTextKey* pkKeys;
             if (pkTextKeys != nullptr)
             {
-                uiNumKeys = pkTextKeys->m_uiNumKeys;
+                inumKeys = pkTextKeys->m_uiNumKeys;
                 pkKeys = pkTextKeys->m_pKeys;
             }
             else
             {
                 pkKeys = nullptr;
             }
-            for (unsigned int uiKey = 0; uiKey < uiNumKeys; ++uiKey)
+            for (unsigned int uiKey = 0; uiKey < inumKeys; ++uiKey)
             {
                 float fKeyTime = pkKeys[uiKey].m_fTime;
                 const BSFixedString& kText = pkKeys[uiKey].m_kText;
 
-                if (bReverse)
+                if (blooped)
                 {
-                    if (fKeyTime <= fStartTime && fKeyTime > fLastScaledTime)
+                    if (fKeyTime <= fstartTime && fKeyTime > fstopTime)
                         continue;
                 }
                 else
                 {
-                    if (fKeyTime < fStartTime || fKeyTime >= fLastScaledTime)
+                    if (fKeyTime < fstartTime || fKeyTime >= fstopTime)
                         continue;
                 }
 
@@ -380,11 +380,11 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
                 if (_strnicmp(kText.QString(), "Sound: ", PlaySoundNoteLen) != 0)
                     continue;
 
-                uint64_t uiBufferSize = kText.QLength() + 1 - PlaySoundNoteLen;
-                MemoryManager::AutoScrapBuffer tempBuf(uiBufferSize, 8);
+                uint64_t bufSize = kText.QLength() + 1 - PlaySoundNoteLen;
+                MemoryManager::AutoScrapBuffer tempBuf(bufSize, 8);
                 char* pcBuffer = static_cast<char*>(tempBuf.pPtr);
                 const char* pcText = kText.QString();
-                strcpy_s(pcBuffer, uiBufferSize, pcText + PlaySoundNoteLen);
+                strcpy_s(pcBuffer, bufSize, pcText + PlaySoundNoteLen);
 
                 char* ptokContext = nullptr;
                 char* pcSoundName = strtok_s(pcBuffer, " \t\r\n", &ptokContext);
@@ -397,16 +397,16 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
                 BGSSoundDescriptorForm* pkDescriptor = BGSAudio::GetSoundDescriptor(pcSoundName);
                 if (pkDescriptor != nullptr)
                 {
-                    NiAVObject* pkFoundObject = pcNodeName != nullptr ? pkObject->GetObjectByName(BSFixedString(pcNodeName)) : pkObject->GetObjectByName(FixedStrings_strAttachSound);
+                    NiAVObject* pkFoundObject = pcNodeName != nullptr ? pref3d->GetObjectByName(BSFixedString(pcNodeName)) : pref3d->GetObjectByName(FixedStrings_strAttachSound);
 
                     if (pkFoundObject == nullptr)
-                        pkFoundObject = pkObject;
+                        pkFoundObject = pref3d;
 
                     if (TESAudio::SoundDistanceTest(*pkDescriptor, *apRef, &pkFoundObject->m_kWorld_m_Translate))
                     {
                         pkFoundObject->m_uFlags |= 0x2000000000000ULL;
-                        if (pkFoundObject != pkObject)
-                            pkObject->m_uFlags |= 0x2000000000000ULL;
+                        if (pkFoundObject != pref3d)
+                            pref3d->m_uFlags |= 0x2000000000000ULL;
 
                         BSSoundHandle soundHand;
                         float fDistance = BSAudioManager_QInstance()->GetListenerDistance(pkFoundObject->m_kWorld_m_Translate);

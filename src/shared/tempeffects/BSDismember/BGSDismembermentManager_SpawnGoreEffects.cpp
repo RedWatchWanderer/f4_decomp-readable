@@ -544,12 +544,12 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
     hRef.iBits = arInput.hActor.iBits;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spactorhandle);
-    Actor* pActor = spactorhandle->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorhandle)) : 0;
+    Actor* pactor = spactorhandle->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorhandle)) : 0;
     // Q14: the reference's own 3D, called directly
-    NiAVObject* p3D = pActor->TESObjectREFR::Get3D();
-    BGSBodyPartData* pbodyPartData = pActor->GetBodyPartData();
+    NiAVObject* p3D = pactor->TESObjectREFR::Get3D();
+    BGSBodyPartData* pbodyPartData = pactor->GetBodyPartData();
     BGSBodyPart* pBodyPart = pbodyPartData ? pbodyPartData->GetBodyPart(arInput.eLimb) : 0;
-    TESRace* pRace = pActor->unknown488();
+    TESRace* prace = pactor->unknown488();
     NiAVObject* pGoreNode = 0;
     if (pBodyPart)
         pGoreNode = p3D->GetObjectByName(pBodyPart->GoreObjectName);
@@ -565,37 +565,37 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
     goreTransform.m_fScale = 1.0f;
     _mm_store_ps(&goreTransform.m_Translate.x, _mm_load_ps(&NiTransform_IDENTITY.m_Translate.x));
     if (pBodyPart && pGoreNode)
-        pActor->SetupDismembermentGoreTransform(*pBodyPart, *pGoreNode, arInput.fCutOffset, goreTransform);
+        pactor->SetupDismembermentGoreTransform(*pBodyPart, *pGoreNode, arInput.fCutOffset, goreTransform);
 
     if (!arInput.bExplode)
     {
         if (aspLimb)
         {
-            NiAVObject* pWeapon = BSUtilities::GetObjectByName(aspLimb, FixedStrings_strWeapon, true, true);
-            if (pWeapon && pWeapon != aspLimb && pWeapon->m_pkParent && !pActor->unknown510()->pBiped->bWeaponSkinned)
-                pWeapon->m_pkParent->DetachChild(pWeapon);
+            NiAVObject* pweaponObject = BSUtilities::GetObjectByName(aspLimb, FixedStrings_strWeapon, true, true);
+            if (pweaponObject && pweaponObject != aspLimb && pweaponObject->m_pkParent && !pactor->unknown510()->pBiped->bWeaponSkinned)
+                pweaponObject->m_pkParent->DetachChild(pweaponObject);
 
             if (!arInput.bAlreadyDismembered && arInput.bSpawnEffects && pBodyPart && pGoreNode)
             {
-                BGSDebris* pDebris = pRace->GetDismemberGenericDebris(pBodyPart);
-                unsigned char ucDebrisCount = pRace->GetDismemberGenericDebrisCount(pBodyPart);
-                BGSExplosion* pExplosion = pRace->GetDismemberExplosion(pBodyPart);
+                BGSDebris* pDebris = prace->GetDismemberGenericDebris(pBodyPart);
+                unsigned char debrisCount = prace->GetDismemberGenericDebrisCount(pBodyPart);
+                BGSExplosion* pExplosion = prace->GetDismemberExplosion(pBodyPart);
                 if (pExplosion)
                 {
                     SpawnExplosionData data;
                     data.pExplosionBase = pExplosion;
-                    data.pCell = pActor->pParentCell;
+                    data.pCell = pactor->pParentCell;
                     data.Origin = goreTransform.m_Translate;
                     data.Rotation = goreTransform.m_Rotate;
                     Explosion::SpawnExplosion(data);
                 }
-                if (pDebris && ucDebrisCount > 0)
+                if (pDebris && debrisCount > 0)
                 {
-                    float fDebrisScale = pRace->GetDismemberGenericDebrisScale(pBodyPart);
-                    pDebris->SpawnDebris(pActor->GetParentCell(), goreTransform.m_Translate, ucDebrisCount, pActor->GetScale() * fDebrisScale, pActor);
+                    float debrisScale = prace->GetDismemberGenericDebrisScale(pBodyPart);
+                    pDebris->SpawnDebris(pactor->GetParentCell(), goreTransform.m_Translate, debrisCount, pactor->GetScale() * debrisScale, pactor);
                 }
             }
-            pActor->pCurrentProcess->StoreDismemberedLimbNode(arInput.eLimb, aspLimb ? aspLimb : aspPrevLimb);
+            pactor->pCurrentProcess->StoreDismemberedLimbNode(arInput.eLimb, aspLimb ? aspLimb : aspPrevLimb);
         }
     }
     else if (pGoreNode)
@@ -603,25 +603,25 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
         if (aspLimb)
             NiObjectGarbage::Add(NiPointer<NiRefObject>(aspLimb));
         if (arInput.bSpawnEffects)
-            pActor->ExplodeLimb(arInput.eLimb, pGoreNode, goreTransform);
-        pActor->SpawnExplosionSpecialDebris3D(arInput.eLimb, pGoreNode, aspLimb);
+            pactor->ExplodeLimb(arInput.eLimb, pGoreNode, goreTransform);
+        pactor->SpawnExplosionSpecialDebris3D(arInput.eLimb, pGoreNode, aspLimb);
     }
 
-    if (!arInput.bAlreadyDismembered && arInput.bSpawnEffects && pBodyPart && pActor->HasBlood())
+    if (!arInput.bAlreadyDismembered && arInput.bSpawnEffects && pBodyPart && pactor->HasBlood())
     {
-        BGSMaterialType* pMaterial = pActor->GetBloodImpactMaterial(arInput.eLimb);
-        BGSImpactDataSet* pImpactDataSet = !arInput.bExplode && aspLimb ? pRace->GetDismemberImpactDataSet(pBodyPart) : pRace->GetExplosionImpactDataSet(pBodyPart);
-        BGSImpactData* pImpactData = pImpactDataSet ? pImpactDataSet->GetImpactData(pMaterial) : 0;
-        TESModel* pModel = pImpactData;
-        int iDecalCount = !arInput.bExplode && aspLimb ? pRace->GetDismemberDecalCount(pBodyPart) : pRace->GetExplosionDecalCount(pBodyPart);
-        if (pModel && pModel->cModel.QLength() && pActor->eCriticalStage == ACS_NONE && pGoreNode)
+        BGSMaterialType* pbloodMaterial = pactor->GetBloodImpactMaterial(arInput.eLimb);
+        BGSImpactDataSet* pimpactDataSet = !arInput.bExplode && aspLimb ? prace->GetDismemberImpactDataSet(pBodyPart) : prace->GetExplosionImpactDataSet(pBodyPart);
+        BGSImpactData* pImpactData = pimpactDataSet ? pimpactDataSet->GetImpactData(pbloodMaterial) : 0;
+        TESModel* pbloodModel = pImpactData;
+        int iDecalCount = !arInput.bExplode && aspLimb ? prace->GetDismemberDecalCount(pBodyPart) : prace->GetExplosionDecalCount(pBodyPart);
+        if (pbloodModel && pbloodModel->cModel.QLength() && pactor->eCriticalStage == ACS_NONE && pGoreNode)
         {
             if (arInput.bBodyBloodSpray)
             {
                 NiMatrix3 particleRot;
                 particleRot.MakeYRotation(-DEG_90_BSDismember);
                 particleRot = pGoreNode->m_kWorld.m_Rotate * particleRot;
-                BSTempEffectParticle* pParticle = BSTempEffectParticle::Spawn(pActor->GetParentCell(), 1.0f, pModel->GetModel(), particleRot, goreTransform.m_Translate, pActor->GetScale(), 7, pGoreNode);
+                BSTempEffectParticle* pParticle = BSTempEffectParticle::Spawn(pactor->GetParentCell(), 1.0f, pbloodModel->GetModel(), particleRot, goreTransform.m_Translate, pactor->GetScale(), 7, pGoreNode);
                 if (pParticle && pImpactData->pDecalTextureSet)
                 {
                     pParticle->SetDecalImpactData(pImpactData);
@@ -634,7 +634,7 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
                 NiMatrix3 particleRot;
                 particleRot.MakeYRotation(DEG_90_BSDismember);
                 particleRot = pGoreNode->m_kWorld.m_Rotate * particleRot;
-                BSTempEffectParticle* pParticle = BSTempEffectParticle::Spawn(pActor->GetParentCell(), 1.0f, pModel->GetModel(), particleRot, goreTransform.m_Translate, pActor->GetScale(), 7, pLimb);
+                BSTempEffectParticle* pParticle = BSTempEffectParticle::Spawn(pactor->GetParentCell(), 1.0f, pbloodModel->GetModel(), particleRot, goreTransform.m_Translate, pactor->GetScale(), 7, pLimb);
                 if (pParticle && pImpactData->pDecalTextureSet)
                 {
                     pParticle->SetDecalImpactData(pImpactData);

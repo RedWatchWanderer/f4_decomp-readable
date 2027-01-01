@@ -89,8 +89,8 @@ namespace {
 // src: PC_PDB_2019 0x140d40eb0
 void PreloadCellAtLocation(const NiPoint3& arLocation, BSScrapArray<CellCoord>& aOutCoordsA)
 {
-    const uint32_t uiMaxCells = iPreloadPlayerFlyMountPathCellsMax_uValue_str;
-    if (aOutCoordsA.size >= uiMaxCells)
+    const uint32_t maxCellsToPreload = iPreloadPlayerFlyMountPathCellsMax_uValue_str;
+    if (aOutCoordsA.size >= maxCellsToPreload)
         return;
 
     float fY = Floor(arLocation.y);
@@ -103,18 +103,18 @@ void PreloadCellAtLocation(const NiPoint3& arLocation, BSScrapArray<CellCoord>& 
     int32_t iGridWidth = iPreloadPlayerFlyMountPathCellsGridSize_uValue_str;
     if (iGridWidth > 1)
     {
-        int32_t iStartX = iCellX - 1;
+        int32_t startX = iCellX - 1;
         int32_t iStartY = iCellY - 1;
-        for (int32_t iX = iStartX; iX < iStartX + iGridWidth; ++iX)
+        for (int32_t x = startX; x < startX + iGridWidth; ++x)
         {
-            if (aOutCoordsA.size >= uiMaxCells)
+            if (aOutCoordsA.size >= maxCellsToPreload)
                 break;
-            for (int32_t iY = iStartY; iY < iStartY + iGridWidth; ++iY)
+            for (int32_t y = iStartY; y < iStartY + iGridWidth; ++y)
             {
-                if (aOutCoordsA.size >= uiMaxCells)
+                if (aOutCoordsA.size >= maxCellsToPreload)
                     break;
-                if (!tes_2->GetGridCellCell(iX, iY) && aOutCoordsA.Find(CellCoord(iX, iY)) == uint32_t(-1))
-                    aOutCoordsA.Add(CellCoord(iX, iY));
+                if (!tes_2->GetGridCellCell(x, y) && aOutCoordsA.Find(CellCoord(x, y)) == uint32_t(-1))
+                    aOutCoordsA.Add(CellCoord(x, y));
             }
         }
     }

@@ -384,9 +384,9 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
         bhkMultithreadedSystem* pMTSystem = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
         bhkMultithreadedSystem_AcquireMTResources(pMTSystem, bhkVisualDebugger_QIsActive());
         unsigned uiSteps = bhkWorld_uiNumPhysicsStepsS;
-        float fDelta = bhkWorld_fStepTimeS;
+        float fstepTime = bhkWorld_fStepTimeS;
         float fTotal = bhkWorld_fPhysicsUpdateTimeS;
-        float fStepped = static_cast<float>(uiSteps) * fDelta;
+        float fStepped = static_cast<float>(uiSteps) * fstepTime;
         bhkWorld_fPhysicsUpdateRemainderS += fTotal - fStepped;
         bhkWorld_ScaleSolverInfo(this);
         unsigned numThreads = bhkMultithreadedSystem_QMaxNumHavokJobThreads(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem);
@@ -396,7 +396,7 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
         TheadLocalColObjDeferredReleaseA.SetSize(numThreads + 1);
 
         StepInput stepInput;
-        stepInput.m_deltaTime = fDelta;
+        stepInput.m_deltaTime = fstepTime;
         stepInput.m_stepLocalStreamAllocator = pStepLocalAlloc;
         stepInput.m_numSpuThreads = 0;
         stepInput.m_numCpuThreads = numThreads + 1;
@@ -426,16 +426,16 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
         SolveStep solve = { pworld, &pcollideData };
         do {
             ++uiStep;
-            float fFraction = Clamp(static_cast<float>(uiStep) * fDelta / fTotal, 0.0f, 1.0f);
+            float fFraction = Clamp(static_cast<float>(uiStep) * fstepTime / fTotal, 0.0f, 1.0f);
             {
                 hkMonitorStream& stream = hkMonitorStream::getInstance();
                 stream.timer("TtPhysicsStepListeners-BeforeAnyPhysicsStep");
                 {
                     BSAutoReadLock listenerLock(StepListenerALock);
                     for (unsigned i = 0; i < StepListenerA.size; ++i) {
-                        StepListenerA[i]->BeforeAnyPhysicsStepTasks(numThreads, taskGraph, fFraction, fDelta);
+                        StepListenerA[i]->BeforeAnyPhysicsStepTasks(numThreads, taskGraph, fFraction, fstepTime);
                         StepHelper_lambda_eb280a05(taskGraph, pJobList, numThreads, true, BeforeAnyStep());
-                        StepListenerA[i]->BeforeAnyPhysicsStep(fFraction, fDelta);
+                        StepListenerA[i]->BeforeAnyPhysicsStep(fFraction, fstepTime);
                     }
                 }
                 stream.timer("Et");
@@ -454,9 +454,9 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 {
                     BSAutoReadLock listenerLock(StepListenerALock);
                     for (unsigned i = 0; i < StepListenerA.size; ++i) {
-                        StepListenerA[i]->BetweenPhysicsCollideAndSolveTasks(numThreads, taskGraph, pcollideData, fFraction, fDelta);
+                        StepListenerA[i]->BetweenPhysicsCollideAndSolveTasks(numThreads, taskGraph, pcollideData, fFraction, fstepTime);
                         StepHelper_lambda_b42a698c(taskGraph, pJobList, numThreads, true, BetweenCollideAndSolveStep());
-                        StepListenerA[i]->BetweenPhysicsCollideAndSolve(pcollideData, fFraction, fDelta);
+                        StepListenerA[i]->BetweenPhysicsCollideAndSolve(pcollideData, fFraction, fstepTime);
                     }
                 }
                 stream.timer("Et");
@@ -473,9 +473,9 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 {
                     BSAutoReadLock listenerLock(StepListenerALock);
                     for (unsigned i = 0; i < StepListenerA.size; ++i) {
-                        StepListenerA[i]->AfterAnyPhysicsStepTasks(numThreads, taskGraph, fFraction, fDelta);
+                        StepListenerA[i]->AfterAnyPhysicsStepTasks(numThreads, taskGraph, fFraction, fstepTime);
                         StepHelper_lambda_a931b903(taskGraph, pJobList, numThreads, true, AfterAnyStep());
-                        StepListenerA[i]->AfterAnyPhysicsStep(fFraction, fDelta);
+                        StepListenerA[i]->AfterAnyPhysicsStep(fFraction, fstepTime);
                     }
                 }
                 stream.timer("Et");

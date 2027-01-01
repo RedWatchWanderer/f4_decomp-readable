@@ -192,8 +192,8 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
     if (!MustSnap && MustSnapAVObject_pForm)
         MustSnap = arPlacementItem.GetActorValue(*MustSnapAVObject_pForm) != 0;
 
-    NiAVObject *root = ReferenceMethods(arPlacementItem).Get3D(&arPlacementItem);
-    if (!root)
+    NiAVObject *p3d = ReferenceMethods(arPlacementItem).Get3D(&arPlacementItem);
+    if (!p3d)
         return;
     NiPoint3 korigin, maxPoint;
     korigin.z = arPlacementItem.data.Location.z;
@@ -220,14 +220,14 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
     }
 
     BodyArena scrapBodyA;
-    bhkUtilFunctions_GatherNPCollisionObjects(root, scrapBodyA);
+    bhkUtilFunctions_GatherNPCollisionObjects(p3d, scrapBodyA);
     CreateDropProxy(scrapBodyA, ClampUp, ZOffset, DropProxyA);
     DropProxyExtents.setEmpty();
     for (hknpShape **it = First(DropProxyA), **end = Last(DropProxyA); it != end; ++it) {
         if (*it) {
-            hkAabb box;
-            (*it)->vtable->GetAabb(*it, g_vectorfConstants_29_m128_f32_0, box);
-            DropProxyExtents.includeAabb(box);
+            hkAabb shapeAabb;
+            (*it)->vtable->GetAabb(*it, g_vectorfConstants_29_m128_f32_0, shapeAabb);
+            DropProxyExtents.includeAabb(shapeAabb);
         }
     }
     BSTObjectArena_CopyTo_bhkNPCollisionObject(&scrapBodyA, BodyA);
@@ -237,14 +237,14 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
         unsigned index = 0;
         bool found = false;
         for (bhkNPCollisionObject **it = First(BodyA), **end = Last(BodyA); it != end; ++it) {
-            bhkNPCollisionObject *body = *it;
-            if (TESObjectREFR_FindReferenceFor3D(body->m_pkSceneObject) == &arPlacementItem) {
+            bhkNPCollisionObject *pbody = *it;
+            if (TESObjectREFR_FindReferenceFor3D(pbody->m_pkSceneObject) == &arPlacementItem) {
                 found = true;
-                hkAabb box;
-                if (bhkNPCollisionObject_GetAabb(body, box)) {
-                    hkVector4 extent;
-                    extent.setSub(box.m_max, box.m_min);
-                    float height = extent.getComponent<2>().getReal();
+                hkAabb aabb;
+                if (bhkNPCollisionObject_GetAabb(pbody, aabb)) {
+                    hkVector4 aabbExt;
+                    aabbExt.setSub(aabb.m_max, aabb.m_min);
+                    float height = aabbExt.getComponent<2>().getReal();
                     if (height < lowest) {
                         lowest = height;
                         DropProxyIndex = index;
@@ -267,10 +267,10 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
         float yz = extent.y < extent.z ? extent.y : extent.z;
         smallest = (extent.x < yz ? extent.x : yz) * fBS2HkScaleSC_Workshop;
     } else if (BodyA.size) {
-        hkAabb box;
-        bhkNPCollisionObject_GetAabb(static_cast<bhkNPCollisionObject **>(BodyA.QBuffer())[0], box);
+        hkAabb aabb;
+        bhkNPCollisionObject_GetAabb(static_cast<bhkNPCollisionObject **>(BodyA.QBuffer())[0], aabb);
         hkVector4 extent;
-        extent.setSub(box.m_max, box.m_min);
+        extent.setSub(aabb.m_max, aabb.m_min);
         smallest = extent.horizontalMin<3>().getReal();
     }
     if (smallest < IntersectTolerance) {

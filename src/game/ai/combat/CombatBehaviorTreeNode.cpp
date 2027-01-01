@@ -738,10 +738,10 @@ uint32_t ResolveCombatBehaviorLink(const void *node, CombatBehaviorThread* apThr
   CombatBehaviorThread* data = apThread;
   CombatBehaviorController* context = data->pController;
   void *table = context->pCombatController;
-  CombatBehaviorTree* entry = CombatController_GetBehaviorTree(
+  CombatBehaviorTree* ptree = CombatController_GetBehaviorTree(
       table, static_cast<const uint8_t *>(node) + 0x28);
-  if (entry) {
-    void *linkedNode = entry->pRoot;
+  if (ptree) {
+    void *linkedNode = ptree->pRoot;
     if (linkedNode)
       return CombatBehaviorThread_Descend_CombatBehaviorTreeNode(apThread, linkedNode);
   }

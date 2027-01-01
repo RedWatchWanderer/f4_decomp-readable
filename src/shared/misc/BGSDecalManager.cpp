@@ -510,25 +510,25 @@ private:
 // src: PC_PDB_2019 0x1401817b0
 void BGSDecalManager::InitializeSkinnedDecal(DECAL_CREATION_DATA& arDecalData)
 {
-    BSTriShape* pShape = arDecalData.spAVObj->IsTriShape();
-    BSShaderProperty* pprop = pShape ? pShape->GetShaderProperty() : 0;
+    BSTriShape* pgeom = arDecalData.spAVObj->IsTriShape();
+    BSShaderProperty* pprop = pgeom ? pgeom->GetShaderProperty() : 0;
     // Q14: inline GetFadeNode() in the ternary preserves the unthreaded null check before the FindBGSDecalNode guard.
     NiNode* pRoot = pprop ? pprop->GetFadeNode() : 0;
-    BGSDecalNode* pDecalNode = 0;
+    BGSDecalNode* pdecalnode = 0;
     if (pRoot)
-        pDecalNode = FindBGSDecalNode(pRoot, true);
-    if (!pDecalNode)
-        pDecalNode = CreateDecalNode(pRoot, true);
+        pdecalnode = FindBGSDecalNode(pRoot, true);
+    if (!pdecalnode)
+        pdecalnode = CreateDecalNode(pRoot, true);
 
-    if (pDecalNode->m_kChildren.GetEffectiveSize() >= BGSDecalManager_iMaxSkinDecalPerActor.uValue.u)
+    if (pdecalnode->m_kChildren.GetEffectiveSize() >= BGSDecalManager_iMaxSkinDecalPerActor.uValue.u)
     {
         unsigned int creationTime;
-        pDecalNode->FadeSkinnedDecalAtIndex(pDecalNode->GetOldestSkinnedDecalCreationFrameIndex(creationTime));
+        pdecalnode->FadeSkinnedDecalAtIndex(pdecalnode->GetOldestSkinnedDecalCreationFrameIndex(creationTime));
     }
 
     const uint32_t uiPreviousContext = etMemContextS;
     etMemContextS = 0x21;
-    InitializeSkinnedDecal(arDecalData, pDecalNode, pShape);
+    InitializeSkinnedDecal(arDecalData, pdecalnode, pgeom);
     etMemContextS = uiPreviousContext;
 }
 
@@ -702,16 +702,16 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* apRoot, bool abSkinnedNod
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 384, 16, true);
-    BGSDecalNode* node;
+    BGSDecalNode* pdecalnode;
     if (memory)
     {
-        node = BGSDecalNode_ctor(memory, apRoot, abSkinnedNode);
-        if (node)
-            node->IncRefCount();
+        pdecalnode = BGSDecalNode_ctor(memory, apRoot, abSkinnedNode);
+        if (pdecalnode)
+            pdecalnode->IncRefCount();
     }
     else
     {
-        node = nullptr;
+        pdecalnode = nullptr;
     }
 
     uint8_t* array = (uint8_t*)&DecalNodeA;
@@ -722,15 +722,15 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* apRoot, bool abSkinnedNod
     BGSDecalNode** slot = (BGSDecalNode**)(*(uint8_t**)array + (size_t)index * 8);
     if (slot)
     {
-        *slot = node;
-        if (node)
-            node->IncRefCount();
-        *slot = node;
+        *slot = pdecalnode;
+        if (pdecalnode)
+            pdecalnode->IncRefCount();
+        *slot = pdecalnode;
     }
-    if (node)
-        node->DecRefCount();
+    if (pdecalnode)
+        pdecalnode->DecRefCount();
 
-    return node;
+    return pdecalnode;
 }
 }   // namespace ns_BGSDecalManager_CreateDecalNode
 
@@ -904,7 +904,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
     __int64 v1024;
     unsigned char v1025;
     __int64 v1039;
-    unsigned int v1053;
+    unsigned int i;
     __int64 v1054;
     __int64 v1055;
     __int64 v1056;
@@ -953,11 +953,11 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
       } else {
           v1039 = (__int64)(v1009);
           BGSDecalManager_RemoveAllPermanentDecals((__int64)(v1039));
-          v1053 = (unsigned int)((unsigned int)(v1007));
+          i = (unsigned int)((unsigned int)(v1007));
           if ((unsigned int)*(int*)((char*)(v1009) + 8616) > (unsigned int)(v1007)) {
               do {
                   v1054 = (__int64)(*(__int64*)((char*)(v1009) + 8600));
-                  v1055 = (unsigned int)(v1053);
+                  v1055 = (unsigned int)(i);
                   v1056 = (__int64)(*(__int64*)((char*)(v1054) + (v1055)*8));
                   if (v1056 != (__int64)0) {
                       v1057 = (__int64)(*(__int64*)((char*)(v1056) + 40));
@@ -987,8 +987,8 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                           }
                       }
                   }
-                  v1053 = (unsigned int)(v1053 + (unsigned int)1);
-              } while (v1053 < (unsigned int)*(int*)((char*)(v1009) + 8616));
+                  i = (unsigned int)(i + (unsigned int)1);
+              } while (i < (unsigned int)*(int*)((char*)(v1009) + 8616));
           }
           v1119 = (__int64)(*(__int64*)((char*)(v1009) + 8600));
           if (v1119 != (__int64)0) {
@@ -1172,7 +1172,7 @@ struct BGSDecalManager {
 };
 
 void BGSDecalManager::FadeOldestSkinnedDecal() {
-    Item* best = 0;
+    Item* oldestDecalNode = 0;
     int bestValue = 0;
     uint32_t bestKey = 0xffffffff;
     Item** it = begin();
@@ -1181,13 +1181,13 @@ void BGSDecalManager::FadeOldestSkinnedDecal() {
         uint32_t creationFrame = 0xffffffff;
         int value = BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex(*it, &creationFrame);
         if (creationFrame < bestKey) {
-            best = *it;
+            oldestDecalNode = *it;
             bestKey = creationFrame;
             bestValue = value;
         }
     }
-    if (best)
-        BGSDecalNode_FadeSkinnedDecalAtIndex(best, bestValue);
+    if (oldestDecalNode)
+        BGSDecalNode_FadeSkinnedDecalAtIndex(oldestDecalNode, bestValue);
 }
 }   // namespace ns_BGSDecalManager_FadeOldestSkinnedDecal
 
@@ -2807,11 +2807,11 @@ struct RefArray {
 unsigned int BSTArray_Add_BSTempEffect(RefArray* array, BSTempEffectScreenSpaceDecal* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTempEffect
 
@@ -3154,11 +3154,11 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* apAVObject, Tr
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_DoAddDecal(child, visitor);
                 }
             }
@@ -3241,23 +3241,23 @@ int BGSDecalManager_lambda_09e6c714_operator_call(void* context, Unknown_Leaf* l
 // Visits every leaf under object; stops as soon as a visit returns 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Unknown_Leaf* pgeom = apAVObject->IsGeometry();
         if (pgeom) {
-            result = BGSDecalManager_lambda_09e6c714_operator_call(visitor, pgeom);
+            econtrol = BGSDecalManager_lambda_09e6c714_operator_call(visitor, pgeom);
         } else {
-            Unknown_Node* node = apAVObject->IsNode();
-            if (node) {
-                unsigned int icount = node->unk132;
-                for (unsigned int i = 0; i < icount && result != 1; ++i) {
-                    NiAVObject* child = node->unk128[i];
-                    result = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, visitor);
+            Unknown_Node* pnode = apAVObject->IsNode();
+            if (pnode) {
+                unsigned int icount = pnode->unk132;
+                for (unsigned int i = 0; i < icount && econtrol != 1; ++i) {
+                    NiAVObject* child = pnode->unk128[i];
+                    econtrol = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_09e6c714
 
@@ -3293,21 +3293,21 @@ int BGSDecalManager_lambda_25264f67_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = BGSDecalManager_lambda_25264f67_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = BGSDecalManager_lambda_25264f67_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_25264f67(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_25264f67(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_25264f67
 
@@ -5278,15 +5278,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add
 
@@ -5325,17 +5325,17 @@ unsigned int BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add(BSTArray_
     DecalArrayAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
-    unsigned int index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
     goto checkSlot;
 checkSlot:
-    if (NiPointer_BGSDecalNode* ploc = &array->pBuffer[index]) {
+    if (NiPointer_BGSDecalNode* ploc = &array->pBuffer[iindex]) {
         ploc->m_pObject = amValue->m_pObject;
         BGSDecalNode* object = amValue->m_pObject;
         if (object)
             _InterlockedIncrement(&object->m_uiRefCount);
         ploc->m_pObject = object;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add
 
@@ -8060,11 +8060,11 @@ void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::RemoveFast(unsign
 {
     typedef NiPointer<BGSDecalNode> Item;
     const unsigned remaining = size - aiIndex - aiHowMany;
-    const unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     Item* item = static_cast<Item*>(data) + aiIndex;
     for (unsigned int i = 0; i < aiHowMany; ++i)
         item[i].~Item();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(Item));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(Item));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_uint
@@ -8154,11 +8154,11 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::RemoveFast(unsign
 {
     typedef NiPointer<BSTempEffect> Item;
     const unsigned remaining = size - aiIndex - aiHowMany;
-    const unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     Item* item = static_cast<Item*>(data) + aiIndex;
     for (unsigned int i = 0; i < aiHowMany; ++i)
         item[i].~Item();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(Item));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(Item));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast_uint
@@ -8261,12 +8261,12 @@ void BSTempEffectScreenSpaceDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer)
       apSaveGameBuffer->SaveData(&dir, 4);
       apSaveGameBuffer->SaveData(&file, 4);
       apSaveGameBuffer->SaveData(&ext, 4);
-      NiTexture *validTexture = info->textures[i]->texture;
+      NiTexture *ptexture = info->textures[i]->texture;
       unsigned loadLevel = NiTexture_QLoadLevel();
       apSaveGameBuffer->SaveData(&loadLevel, 4);
-      bool isSRGB = (validTexture->flags >> 1) & 1;
+      bool isSRGB = (ptexture->flags >> 1) & 1;
       apSaveGameBuffer->SaveData(&isSRGB, 1);
-      bool isCubeMap = BSGraphics_Renderer_IsTextureCubeMap(BSGraphics_gRenderer, validTexture);
+      bool isCubeMap = BSGraphics_Renderer_IsTextureCubeMap(BSGraphics_gRenderer, ptexture);
       apSaveGameBuffer->SaveData(&isCubeMap, 1);
     }
   }

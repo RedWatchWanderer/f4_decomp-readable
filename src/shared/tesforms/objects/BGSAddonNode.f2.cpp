@@ -151,10 +151,10 @@ void BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds() {
     }
   }
   for (unsigned i = 0; i < inRange.size; ++i) {
-    ScoredEntry &score = inRange.items()[i];
-    SoundEntry *entry = score.entry;
+    ScoredEntry &rsentry = inRange.items()[i];
+    SoundEntry *entry = rsentry.entry;
     if (!entry->playing && i < 20) {
-      float distance = sqrtf(score.distanceSq);
+      float distance = sqrtf(rsentry.distanceSq);
       BSSoundHandle &handle = entry->extra->SoundHandle;
       NiAVObject *node = entry->node;
       const BSISoundDescriptor *descriptor =
@@ -163,10 +163,10 @@ void BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds() {
       BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), handle, descriptor, distance, 16, 0);
       BSSoundHandle_SetObjectToFollow(&handle, node);
       BSSoundHandle_Play(&handle);
-      score.entry->playing = true;
+      rsentry.entry->playing = true;
     } else if (i >= 20 && entry->playing) {
       BSSoundHandle_Stop(&entry->extra->SoundHandle);
-      score.entry->playing = false;
+      rsentry.entry->playing = false;
     }
   }
   for (ArrayIterator<SoundEntry *>

@@ -139,16 +139,16 @@ public:
 bool TimerEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arDataValid)
 {
     AutoMemContext kMemContext(0x12);
-    unsigned int uiCurrentTime = rGameVM.GetCurrentVMTime();
+    unsigned int curTime = rGameVM.GetCurrentVMTime();
     unsigned int uiMenuModeTime = rGameVM.GetCurrentVMMenuModeTime();
     unsigned int uiGameTime = rGameVM.GetCurrentVMGameTime();
     bool bResult;
     {
-        BSAutoLock<BSSpinLock> kLock(WaitTimerLock);
+        BSAutoLock<BSSpinLock> autoLock(WaitTimerLock);
         unsigned int uiCount = 0;
         bResult = ReadValue(aStorage, uiCount);
         for (unsigned int i = 0; i < uiCount && bResult; ++i)
-            bResult = LoadWaitingTimer(aStorage, uiCurrentTime, 86400000, WaitingTimers);
+            bResult = LoadWaitingTimer(aStorage, curTime, 86400000, WaitingTimers);
         if (bResult) {
             bResult = ReadValue(aStorage, uiCount);
             for (unsigned int i = 0; i < uiCount && bResult; ++i)
@@ -165,7 +165,7 @@ bool TimerEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface& aSaveLoad
         unsigned int uiCount = 0;
         bResult = ReadValue(aStorage, uiCount);
         for (unsigned int i = 0; i < uiCount && bResult; ++i)
-            bResult = LoadTimer(aStorage, aSaveLoadInterface, uiCurrentTime, 86400000, TimerQueue, arDataValid);
+            bResult = LoadTimer(aStorage, aSaveLoadInterface, curTime, 86400000, TimerQueue, arDataValid);
         TimerLock.Unlock();
     }
     if (bResult) {

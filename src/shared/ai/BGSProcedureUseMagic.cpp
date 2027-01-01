@@ -576,8 +576,8 @@ protected:
 
 // src: PC_PDB_2019 0x14070cc60
 void BGSProcedureUseMagic::ProcessLow(BGSProcessContext &arContext) const {
-  Actor *pActor = arContext.rParams->rProcessingActor;
-  if (!pActor->pCurrentProcess)
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  if (!ractor->pCurrentProcess)
     return;
   BGSProcedureUseMagicExecState *rexecState = arContext.rExecState;
   IAIWorldLocation *plocation = rexecState->pLocation;
@@ -586,7 +586,7 @@ void BGSProcedureUseMagic::ProcessLow(BGSProcessContext &arContext) const {
     plocation = rexecState->pLocation;
   }
   if (plocation && plocation->IsValid()) {
-    if (!plocation->IsInSameSpaceAs(pActor)) {
+    if (!plocation->IsInSameSpaceAs(ractor)) {
       if (!rexecState->pTravelExecState) {
         IProcedureTreeExecState *state = 0;
         Entry<ExecStateCreator> *it = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSTypedItem_TypeName_BGSProcedureTravelExecState);
@@ -1977,19 +1977,19 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(Procedure*
 
 uint32_t BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b6486154(const ProcedureList* procedures, const ProcedureVisitor* functor)
 {
-    uint32_t status = 1;
+    uint32_t result = 1;
     const uint32_t count = procedures->count;
     Procedure** current = procedures->Iterator(0, count);
     Procedure** end = procedures->Iterator(count, count);
     for (; current != end; ++current)
     {
-        status = BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(*current, functor->arCheckSlotFunctor, functor->arFunctor);
-        if (status != 1)
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(*current, functor->arCheckSlotFunctor, functor->arFunctor);
+        if (result != 1)
         {
             break;
         }
     }
-    return status;
+    return result;
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b6486154
 
@@ -2157,13 +2157,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_53eb7f7a(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_53eb7f7a
 

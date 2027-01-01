@@ -138,10 +138,10 @@ void BGSSaveLoadHistory::AddNoteVarArgs(const char* apNote, char* aVarList)
         return;
     }
     char ptempString[1024];
-    int length = vsprintf(ptempString, apNote, aVarList);
-    if (length > 0) {
-        char* note = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
-        strcpy_s(note, length + 1, ptempString);
+    int isize = vsprintf(ptempString, apNote, aVarList);
+    if (isize > 0) {
+        char* note = static_cast<char*>(MemoryManager::GetSingleton().Allocate(isize + 1, 0, false));
+        strcpy_s(note, isize + 1, ptempString);
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
         uint32_t index = notes.AddUninitialized(functor, allocator.capacity, sizeof(char*));
         if (index != 0xFFFFFFFF) {
@@ -176,8 +176,8 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
     uint8_t * a1 = (uint8_t *)apFile;
     uint64_t *v1;
     uint32_t addUninitialized;
-    char *v3;
-    uint32_t v4;
+    char *pstring;
+    uint32_t i;
     uint32_t icount;
     struct { uint8_t **f0; uint8_t *f1; } m_s58;
     uint8_t loadBuffer[48];
@@ -191,14 +191,14 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
         m_s58.f1 = self;
         BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
     }
-    for (v4 = 0; v4 < icount; v4 = v4 + 1) {
-        v3 = ((BGSLoadGameBuffer *)(loadBuffer))->LoadStringA((char *)0x0);
+    for (i = 0; i < icount; i = i + 1) {
+        pstring = ((BGSLoadGameBuffer *)(loadBuffer))->LoadStringA((char *)0x0);
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0, acc_8_1((uint8_t *)(self)),8);
         m_s58.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
         if ((addUninitialized != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v1 != (uint64_t *)0x0)) {
-            *v1 = (uint64_t)(v3);
+            *v1 = (uint64_t)(pstring);
         }
     }
     BGSLoadGameBuffer_dtor(loadBuffer);
@@ -499,15 +499,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_char_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BGSSaveLoadHistory
 

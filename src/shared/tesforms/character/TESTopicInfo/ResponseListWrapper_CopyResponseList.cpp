@@ -60,31 +60,31 @@ void ResponseListWrapper::CopyResponseList(TESResponse* apHead)
 {
     ClearResponseList();
 
-    TESResponse* pPrevious = 0;
+    TESResponse* pprev = 0;
     while (apHead)
     {
         MemoryContext context(87);
 
-        TESResponse* pCopy = new TESResponse;
-        pCopy->Copy(apHead);
+        TESResponse* pnewResponse = new TESResponse;
+        pnewResponse->Copy(apHead);
 
-        if (pPrevious)
+        if (pprev)
         {
-            pPrevious->pNext = pCopy;
+            pprev->pNext = pnewResponse;
         }
         else if (!pHead)
         {
-            pHead = pCopy;
+            pHead = pnewResponse;
         }
         else
         {
             TESResponse* pTail = pHead;
             while (pTail->pNext)
                 pTail = pTail->pNext;
-            pTail->pNext = pCopy;
+            pTail->pNext = pnewResponse;
         }
 
-        pPrevious = pCopy;
+        pprev = pnewResponse;
         apHead = apHead->pNext;
     }
 }

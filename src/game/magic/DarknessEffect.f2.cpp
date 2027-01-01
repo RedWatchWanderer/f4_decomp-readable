@@ -181,12 +181,12 @@ void DarknessEffect_Start(DarknessEffect* effect)
     TESObjectREFR* actor = effect->pTarget ? MagicTarget_GetTargetAsActor(effect->pTarget) : 0;
     ValueModifierEffect_Start(effect);
     if (actor && actor->Get3D()) {
-        float value = 1.0f - actor->values.GetFormComponentType(effect->pWhichActorValue) * 0.01f;
-        if (value < 0.0f) {
-            value = 0.0f;
-        } else if (value > 1.0f) {
-            value = 1.0f;
+        float fnewDarkness = 1.0f - actor->values.GetFormComponentType(effect->pWhichActorValue) * 0.01f;
+        if (fnewDarkness < 0.0f) {
+            fnewDarkness = 0.0f;
+        } else if (fnewDarkness > 1.0f) {
+            fnewDarkness = 1.0f;
         }
-        BSShaderManager_RecursiveSetForcedDarkness(actor->Get3D(), value);
+        BSShaderManager_RecursiveSetForcedDarkness(actor->Get3D(), fnewDarkness);
     }
 }

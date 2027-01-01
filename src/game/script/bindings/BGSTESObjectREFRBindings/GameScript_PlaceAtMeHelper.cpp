@@ -199,14 +199,14 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
             if (item.object) {
                 while (item.count > 0 && auiCount > 0) {
                     if (item.object->cFormType == kAmmo) {
-                        unsigned count = unsigned(item.count) < auiCount ? item.count : auiCount;
+                        unsigned uiammocount = unsigned(item.count) < auiCount ? item.count : auiCount;
                         ExtraOwner extra(new (MemoryManager::Instance().Allocate(
                             sizeof(ExtraDataList), 0, false)) ExtraDataList);
-                        extra.pPtr->SetCount(short(count < 32767 ? count : 32767));
+                        extra.pPtr->SetCount(short(uiammocount < 32767 ? uiammocount : 32767));
                         NEW_REFR_DATA refData(aPos, aRot, item.object, apCell, apWorld,
                                               extra.pPtr, 0, abForcePersist, abInitiallyDisable);
                         handle = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
-                        auiCount -= count;
+                        auiCount -= uiammocount;
                         item.count = 0;
                     } else {
                         NEW_REFR_DATA refData(aPos, aRot, item.object, apCell, apWorld,

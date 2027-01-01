@@ -64,10 +64,10 @@ public:
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
-    BSEffectShaderPropertyFloatController* clone = new BSEffectShaderPropertyFloatController;
-    NiFloatInterpController_CopyMembers(this, clone, kCloning);
-    clone->controlledVariable = controlledVariable;
-    return clone;
+    BSEffectShaderPropertyFloatController* pkObject = new BSEffectShaderPropertyFloatController;
+    NiFloatInterpController_CopyMembers(this, pkObject, kCloning);
+    pkObject->controlledVariable = controlledVariable;
+    return pkObject;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_CreateClone
 

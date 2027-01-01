@@ -727,10 +727,10 @@ void BSTransformSet::Teleport(const hkQsTransformf &arWorldDelta,
     hkMatrix4f worldDelta;
     worldDelta.set(arWorldDelta);
     for (int i = 0; i < pCloth->m_simClothInstances.getSize(); ++i) {
-      hclSimClothInstance *sim = pCloth->m_simClothInstances[i];
-      if (sim && sim->m_simClothData &&
-          sim->getSimulationInfo().m_transferMotionEnabled) {
-        int idx = sim->m_simClothData->m_transferMotionData.m_transformIndex;
+      hclSimClothInstance *psimClothInstance = pCloth->m_simClothInstances[i];
+      if (psimClothInstance && psimClothInstance->m_simClothData &&
+          psimClothInstance->getSimulationInfo().m_transferMotionEnabled) {
+        int idx = psimClothInstance->m_simClothData->m_transferMotionData.m_transformIndex;
         hkMatrix4f transferMotionMatrix = m_transforms[idx];
         m_transforms[idx].setMul(worldDelta, transferMotionMatrix);
       }
@@ -892,17 +892,17 @@ void BSTransformSet::ScaleSkinBones(
         SkinBoneScalesBase.size = 0;
     }
 
-    for (uint32_t i = 0; i < BoneMap_iSize; ++i)
+    for (uint32_t ui = 0; ui < BoneMap_iSize; ++ui)
     {
-        SkinBoneScalesIndices[i] = 0xffff;
+        SkinBoneScalesIndices[ui] = 0xffff;
 
-        NiAVObject* pBone = BoneMap_pBuffer[i];
-        if (pBone && arTransformScaleInterested.get(static_cast<int>(i)))
+        NiAVObject* pBone = BoneMap_pBuffer[ui];
+        if (pBone && arTransformScaleInterested.get(static_cast<int>(ui)))
         {
             NiPoint3 scale;
             if (arBoneScaleMap.GetAt(pBone->m_kName, scale))
             {
-                SkinBoneScalesIndices[i] = BSTArray_NiPoint3A_BSTArrayHeapAllocator_Add_NiPoint3(&SkinBoneScalesAllocator, scale);
+                SkinBoneScalesIndices[ui] = BSTArray_NiPoint3A_BSTArrayHeapAllocator_Add_NiPoint3(&SkinBoneScalesAllocator, scale);
             }
         }
     }
@@ -1300,8 +1300,8 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
     }
 
     ++uiStepCounter;
-    hkVector4f simulationOffset;
-    NI2HKNS(SimulationOffset, simulationOffset);
+    hkVector4f hksimulationOffset;
+    NI2HKNS(SimulationOffset, hksimulationOffset);
     if (uiStepCounter == 1)
     {
         hkQsTransformf newRootTransform;
@@ -1326,12 +1326,12 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
             {
                 hkQsTransformf oldTransform;
                 oldTransform.m_rotation = PreviousRootTransform.m_rotation;
-                oldTransform.m_translation.setSub(PreviousRootTransform.m_translation, simulationOffset);
+                oldTransform.m_translation.setSub(PreviousRootTransform.m_translation, hksimulationOffset);
                 oldTransform.m_scale = hkVector4f::getConstant<HK_QUADREAL_1>();
 
                 hkQsTransformf newTransform;
                 newTransform.m_rotation = newRootTransform.m_rotation;
-                newTransform.m_translation.setSub(newRootTransform.m_translation, simulationOffset);
+                newTransform.m_translation.setSub(newRootTransform.m_translation, hksimulationOffset);
                 newTransform.m_scale = hkVector4f::getConstant<HK_QUADREAL_1>();
 
                 hkQsTransformf boneTransf;
@@ -1363,7 +1363,7 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
                 else
                 {
                     applyPose(FrameTransforms[i], newRootTransform, ReferencePoseFromRoot[i]);
-                    FrameTransforms[i].m_translation.sub(simulationOffset);
+                    FrameTransforms[i].m_translation.sub(hksimulationOffset);
                 }
 
                 FrameTransforms[i].m_scale = hkVector4f::getConstant<HK_QUADREAL_1>();
@@ -1675,10 +1675,10 @@ bool FindNamedObjectVisitor::BSClothUtils_lambda_ab125ee5_operator_call(SceneObj
         StringExtraData* pcachedNameExtraData = NiObjectNET_GetExtraData(apGeom, &CachedNameExtraDataNameSC);
         if (pcachedNameExtraData)
             BSFixedString_operator_assign(&geometryName, &pcachedNameExtraData->value);
-        size_t wantedLength = strlen(*apName);
-        if (strncmp(*apName, BSFixedString_QString(&geometryName), wantedLength) == 0)
+        size_t uinameLen = strlen(*apName);
+        if (strncmp(*apName, BSFixedString_QString(&geometryName), uinameLen) == 0)
         {
-            if (wantedLength == strlen(BSFixedString_QString(&geometryName)))
+            if (uinameLen == strlen(BSFixedString_QString(&geometryName)))
                 *pshapeOwner = apGeom;
             else
                 *pshapeOwner = apGeom->parent;
@@ -1851,17 +1851,17 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     if (apTriShape)
     {
 
-    uint32_t count = apTriShape->VertexCount;
+    uint32_t uivertcount = apTriShape->VertexCount;
     uint64_t ullvertexDesc = BSGeometry_GetVertexDesc(apTriShape);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    float* positions = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 12, 8);
+    float* positions = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
     float* normals;
     if (ullvertexDesc & 0x200800000000000)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        normals = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 12, 8);
+        normals = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
     }
     else
         normals = 0;
@@ -1870,55 +1870,55 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        tangents = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 12, 8);
+        tangents = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
     }
     else
         tangents = 0;
-    float* bitangents = (normals && tangents) ? (float*)ScrapHeap_Allocate(MemoryManager_Instance()->GetThreadScrapHeap(), (uint64_t)count * 12, 8) : 0;
+    float* bitangents = (normals && tangents) ? (float*)ScrapHeap_Allocate(MemoryManager_Instance()->GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8) : 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    float* uvs = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 8, 8);
-    TriShapeDataAccess* lock = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->pRendererData, true);
-    uint8_t* pvertices = lock->pData;
+    float* uvs = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 8, 8);
+    TriShapeDataAccess* pdata = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->pRendererData, true);
+    uint8_t* pvertices = pdata->pData;
     uint8_t* indices;
-    if (lock->pQuery)
-        indices = pvertices + lock->uiVBSize;
+    if (pdata->pQuery)
+        indices = pvertices + pdata->uiVBSize;
     else
-        indices = lock->pIndices;
+        indices = pdata->pIndices;
 
     uint32_t stride = (uint32_t)(apTriShape->uiVertexDesc << 2) & 0x3c;
-    uint32_t flags = 1;
-    DirectX_PackedVector_XMConvertHalfToFloatStream(positions, 12, pvertices, stride, count);
-    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 1, 12, pvertices + 2, stride, count);
-    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 2, 12, pvertices + 4, stride, count);
+    uint32_t uidynamicflags = 1;
+    DirectX_PackedVector_XMConvertHalfToFloatStream(positions, 12, pvertices, stride, uivertcount);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 1, 12, pvertices + 2, stride, uivertcount);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(positions + 2, 12, pvertices + 4, stride, uivertcount);
     if (bitangents)
-        DirectX_PackedVector_XMConvertHalfToFloatStream(bitangents, 12, pvertices + 6, stride, count);
+        DirectX_PackedVector_XMConvertHalfToFloatStream(bitangents, 12, pvertices + 6, stride, uivertcount);
     uint32_t uvOffset = (uint32_t)(apTriShape->uiVertexDesc >> 6) & 0x3c;
-    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs, 8, pvertices + uvOffset, stride, count);
-    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs + 1, 8, pvertices + uvOffset + 2, stride, count);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs, 8, pvertices + uvOffset, stride, uivertcount);
+    DirectX_PackedVector_XMConvertHalfToFloatStream(uvs + 1, 8, pvertices + uvOffset + 2, stride, uivertcount);
 
     if (normals)
     {
         uint32_t normalOffset = (uint32_t)(apTriShape->uiVertexDesc >> 14) & 0x3c;
-        flags |= 8;
-        BSGraphics_Utility_ConvertUByteToFloatStream(normals, 3, pvertices + normalOffset, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 1, 3, pvertices + normalOffset + 1, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 2, 3, pvertices + normalOffset + 2, stride, count, -1.0f, 1.0f, 0);
+        uidynamicflags |= 8;
+        BSGraphics_Utility_ConvertUByteToFloatStream(normals, 3, pvertices + normalOffset, stride, uivertcount, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 1, 3, pvertices + normalOffset + 1, stride, uivertcount, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(normals + 2, 3, pvertices + normalOffset + 2, stride, uivertcount, -1.0f, 1.0f, 0);
         if (bitangents)
-            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 1, 3, pvertices + normalOffset + 3, stride, count, -1.0f, 1.0f, 0);
+            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 1, 3, pvertices + normalOffset + 3, stride, uivertcount, -1.0f, 1.0f, 0);
     }
     if (tangents)
     {
         uint32_t tangentOffset = (uint32_t)(apTriShape->uiVertexDesc >> 18) & 0x3c;
-        flags |= 0x10;
-        BSGraphics_Utility_ConvertUByteToFloatStream(tangents, 3, pvertices + tangentOffset, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 1, 3, pvertices + tangentOffset + 1, stride, count, -1.0f, 1.0f, 0);
-        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 2, 3, pvertices + tangentOffset + 2, stride, count, -1.0f, 1.0f, 0);
+        uidynamicflags |= 0x10;
+        BSGraphics_Utility_ConvertUByteToFloatStream(tangents, 3, pvertices + tangentOffset, stride, uivertcount, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 1, 3, pvertices + tangentOffset + 1, stride, uivertcount, -1.0f, 1.0f, 0);
+        BSGraphics_Utility_ConvertUByteToFloatStream(tangents + 2, 3, pvertices + tangentOffset + 2, stride, uivertcount, -1.0f, 1.0f, 0);
         if (bitangents)
-            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 2, 3, pvertices + tangentOffset + 3, stride, count, -1.0f, 1.0f, 0);
+            BSGraphics_Utility_ConvertUByteToFloatStream(bitangents + 2, 3, pvertices + tangentOffset + 3, stride, uivertcount, -1.0f, 1.0f, 0);
     }
 
-    BSGeometry* shape = BSGraphics_Utility_CreateDynamicTriShape(flags, apTriShape->TriangleCount, indices, count, positions, uvs, 0,
+    BSGeometry* shape = BSGraphics_Utility_CreateDynamicTriShape(uidynamicflags, apTriShape->TriangleCount, indices, uivertcount, positions, uvs, 0,
         normals, tangents, bitangents, 0, 0, 0, 0, 0, 0);
     BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors(shape, positions, normals, tangents, bitangents, 0, false);
     if (shape && apTriShape->m_pkParent)
@@ -1950,7 +1950,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
         if (_InterlockedDecrement(&apTriShape->refCount) == 0)
             apTriShape->DeleteThis();
     }
-    BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, lock);
+    BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, pdata);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), positions);
@@ -4371,10 +4371,10 @@ void* PoolAlloc(Pool* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x28;
-    return result;
+    pool->pCurrAddPos = presult + 0x28;
+    return presult;
 }
 
 // @f4 0x141db3000  bscore/BSTArray.inl:380
@@ -5177,16 +5177,16 @@ void BSClothUtils::BSTriShapeBuffer::fillInitialBuffers() {
                     stride, uivertcount, -1.0f, 1.0f, 0);
   }
   if (pNormalBuffer) {
-    for (unsigned i = 0; i < numNormals; ++i)
-      pNormalBuffer[i] = DirectX::XMVector3Normalize(pNormalBuffer[i]);
+    for (unsigned ui = 0; ui < numNormals; ++ui)
+      pNormalBuffer[ui] = DirectX::XMVector3Normalize(pNormalBuffer[ui]);
   }
   if (pBiNormalBuffer) {
-    for (unsigned i = 0; i < numBiNormals; ++i)
-      pBiNormalBuffer[i] = DirectX::XMVector3Normalize(pBiNormalBuffer[i]);
+    for (unsigned ui = 0; ui < numBiNormals; ++ui)
+      pBiNormalBuffer[ui] = DirectX::XMVector3Normalize(pBiNormalBuffer[ui]);
   }
   if (pTangentBuffer) {
-    for (unsigned i = 0; i < numTangents; ++i)
-      pTangentBuffer[i] = DirectX::XMVector3Normalize(pTangentBuffer[i]);
+    for (unsigned ui = 0; ui < numTangents; ++ui)
+      pTangentBuffer[ui] = DirectX::XMVector3Normalize(pTangentBuffer[ui]);
   }
   BSDynamicTriShape_UnlockDynamicData(pbsdynamicTriShape);
 }

@@ -87,7 +87,7 @@ public:
 NiObject* BSRotAccumTransfInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x74);
-    BSRotAccumTransfInterpolator* pkClone = new BSRotAccumTransfInterpolator;
-    CopyMembers(pkClone, kCloning);
-    return pkClone;
+    BSRotAccumTransfInterpolator* pkObject = new BSRotAccumTransfInterpolator;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }

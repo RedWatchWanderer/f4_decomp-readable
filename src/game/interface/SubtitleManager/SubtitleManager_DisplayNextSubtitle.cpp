@@ -191,29 +191,29 @@ bool SubtitleManager::DisplayNextSubtitle()
     bool bResult = true;
     if (SubtitlePriorityArray.size) {
         bool bFound = false;
-        for (uint32_t i = 0; !bFound && i < SubtitlePriorityArray.size; ++i) {
-            SubtitleInfo& info = SubtitlePriorityArray[i];
+        for (uint32_t subtitleCt = 0; !bFound && subtitleCt < SubtitlePriorityArray.size; ++subtitleCt) {
+            SubtitleInfo& rinfo = SubtitlePriorityArray[subtitleCt];
             NiPointer<TESObjectREFR> spspeaker;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(info.hSpeaker, spspeaker);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rinfo.hSpeaker, spspeaker);
             if (spspeaker) {
-                if (info.ePriority == 3 || info.fDistFromPlayer <= fMaxSubtitleDistance_G_uValue_str * fMaxSubtitleDistance_G_uValue_str) {
+                if (rinfo.ePriority == 3 || rinfo.fDistFromPlayer <= fMaxSubtitleDistance_G_uValue_str * fMaxSubtitleDistance_G_uValue_str) {
                     bFound = true;
-                    if (SubtitlePriorityArray[i].hSpeaker != hCurrentSpeaker) {
+                    if (SubtitlePriorityArray[subtitleCt].hSpeaker != hCurrentSpeaker) {
                         if ((BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDialogueOpen && bDialogueSubtitles_G_uValue_str) || (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDialogueOpen && bGeneralSubtitles_G_uValue_str)) {
 
                             const char* pName;
-                            if (info.pTopicInfo && info.pTopicInfo->GetSpeaker()) {
-                                pName = info.pTopicInfo->GetSpeaker()->fullName.GetFullName();
+                            if (rinfo.pTopicInfo && rinfo.pTopicInfo->GetSpeaker()) {
+                                pName = rinfo.pTopicInfo->GetSpeaker()->fullName.GetFullName();
                             } else if (AsActor(spspeaker) && !GetTextDisplayDataExtraData(spspeaker->pExtraList)) {
                                 TESNPC* pNPC = (TESNPC*)AsActor(spspeaker)->GetActorBase();
                                 pName = pNPC ? pNPC->GetShortName() : 0;
                             } else {
                                 pName = spspeaker->GetDisplayFullName();
                             }
-                            HUDSubtitleDisplayData newSubtitleDisplayData(pName, info.strSubtitleText);
+                            HUDSubtitleDisplayData newSubtitleDisplayData(pName, rinfo.strSubtitleText);
                             SubtitleDisplayData.SetValueIfDifferent(newSubtitleDisplayData);
                         }
-                        hCurrentSpeaker = info.hSpeaker;
+                        hCurrentSpeaker = rinfo.hSpeaker;
                     }
                 }
             }

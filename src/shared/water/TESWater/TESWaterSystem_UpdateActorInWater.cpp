@@ -215,19 +215,19 @@ void TESWaterSystem::UpdateActorInWater(BSPointerHandle<Actor> ahActor, bool abA
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spact);
     if (spact && abAdd)
     {
-        NiPoint3 kPlayerPos = pPlayer_2->data.Location;
-        NiPoint3 kActorPos = spact->data.Location;
+        NiPoint3 playerpos = pPlayer_2->data.Location;
+        NiPoint3 actorpos = spact->data.Location;
         WadingWaterData* pdata = 0;
         if (!WadingWaterMap.GetAt(ahActor, pdata))
         {
             pdata = new WadingWaterData;
-            pdata->fLastPosition = kActorPos;
+            pdata->fLastPosition = actorpos;
             WadingWaterMap.SetAt(ahActor, pdata);
         }
         fTimeSinceLastRipplePlaced = 0.0f;
-        NiPoint3 kDelta = kActorPos - kPlayerPos;
-        NiPoint3 kLastDelta = pdata->fLastPosition - kPlayerPos;
-        pdata->fLastPosition = kActorPos;
+        NiPoint3 kDelta = actorpos - playerpos;
+        NiPoint3 kLastDelta = pdata->fLastPosition - playerpos;
+        pdata->fLastPosition = actorpos;
         pdata->fDisplaceOffset.x = (kDelta.x - -512.0f) * (1.0f / 1024.0f) - 0.5f;
         pdata->fDisplaceOffset.y = (kDelta.y - -512.0f) * (1.0f / 1024.0f) - 0.5f;
         pdata->fLastDisplaceOffset.x = (kLastDelta.x - -512.0f) * (1.0f / 1024.0f) - 0.5f;

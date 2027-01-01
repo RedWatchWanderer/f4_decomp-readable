@@ -199,9 +199,9 @@ bool BSLight::FrustumFrustumIntersection(const NiCamera* apCamera1, NiCamera* ap
     NiFrustumPlanes pfrustplanes;
     NiPoint3* pfrustpoints = 0;
 
-    for (int i = 0; i < 2; i++)
+    for (int ifrust = 0; ifrust < 2; ifrust++)
     {
-        switch (i)
+        switch (ifrust)
         {
         case 0:
             pfrustpoints = kFrust1Points;
@@ -229,9 +229,9 @@ bool BSLight::FrustumFrustumIntersection(const NiCamera* apCamera1, NiCamera* ap
     }
 
     // An edge of one frustum that crosses a plane of the other within the bounds of the remaining planes.
-    for (int i = 0; i < 2; i++)
+    for (int ifrust = 0; ifrust < 2; ifrust++)
     {
-        switch (i)
+        switch (ifrust)
         {
         case 0:
             pfrustpoints = kFrust1Points;

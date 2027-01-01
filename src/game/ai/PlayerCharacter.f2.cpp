@@ -220,14 +220,14 @@ public:
 // src: PC_PDB_2019 0x140ea2360
 void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
 {
-    TESObjectREFR* pSpeaker = apRef;
-    if (pSpeaker == nullptr)
-        pSpeaker = (TESObjectREFR*)MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
+    TESObjectREFR* pspeaker = apRef;
+    if (pspeaker == nullptr)
+        pspeaker = (TESObjectREFR*)MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
 
-    if (!bPlayDialogueRotationsS_uValue_str || pSpeaker == nullptr || pSpeaker == TESObjectREFR_pPlayerRefr)
+    if (!bPlayDialogueRotationsS_uValue_str || pspeaker == nullptr || pspeaker == TESObjectREFR_pPlayerRefr)
         return;
 
-    TESObjectREFR* pDialogueActor = pSpeaker->cFormType == ACHR_ID ? pSpeaker : nullptr;
+    TESObjectREFR* pDialogueActor = pspeaker->cFormType == ACHR_ID ? pspeaker : nullptr;
 
     if (pDialogueActor == nullptr && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
         return;
@@ -236,7 +236,7 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
         return;
 
     if (!abForce && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen
-        && Actor_IsPointInAimCone(pPlayer_2, &pSpeaker->data.Location, DEG_45_PlayerCharacter))
+        && Actor_IsPointInAimCone(pPlayer_2, &pspeaker->data.Location, DEG_45_PlayerCharacter))
         return;
 
     NiPoint3 kLookAt;
@@ -247,7 +247,7 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
     fY = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen ? this->data.Location.y : fY;
     fX = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen ? this->data.Location.x : fX;
 
-    NiPoint3* pSpeakerLookAt = ((PlayerCharacter*)pSpeaker)->LookingAt(&kLookAt);
+    NiPoint3* pSpeakerLookAt = ((PlayerCharacter*)pspeaker)->LookingAt(&kLookAt);
     __declspec(align(16)) NiPoint3 speakerToPlayerVec(pSpeakerLookAt->x - fX, pSpeakerLookAt->y - fY, pSpeakerLookAt->z - fZ);
 
     float fLooking = Actor_GetLooking(this);
@@ -290,7 +290,7 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
             targetRotation.x = fZAngle;
         }
 
-        TESObjectREFR* pFurniture = pSpeaker->cFormType == ACHR_ID ? pSpeaker : nullptr;
+        TESObjectREFR* pFurniture = pspeaker->cFormType == ACHR_ID ? pspeaker : nullptr;
         if (pFurniture != nullptr && GetSitSleepState(&((PlayerCharacter*)pFurniture)->kActorState) != 0)
             fPitch += fDialogueRotationPitchOffsetFurniture_uValue_str;
         else
@@ -548,8 +548,8 @@ bool PlayerCharacter::IsStandingOnFurniture()
     if (pcon)
     {
         bhkNPCollisionObject* pcol = bhkCharacterController_GetSupportBody(pcon);
-        NiAVObject* sceneObject = pcol ? pcol->m_pkSceneObject : 0;
-        TESObjectREFR* reference = TESObjectREFR_FindReferenceFor3D(sceneObject);
+        NiAVObject* pav = pcol ? pcol->m_pkSceneObject : 0;
+        TESObjectREFR* reference = TESObjectREFR_FindReferenceFor3D(pav);
         if (reference)
         {
             reference->handleRefObject.addRef();
@@ -928,9 +928,9 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
   float sceneFOV = pPlayer_2->GetCurrentScene()
                        ? pPlayer_2->GetCurrentScene()->GetMaxDialogueFOV(frate)
                        : 0.0f;
-  float defaultFOV = BSSceneGraph_fDefaultWorldFOV.uValue.f;
+  float fdefaultfov = BSSceneGraph_fDefaultWorldFOV.uValue.f;
   if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QFirstPerson())
-    defaultFOV = BSSceneGraph_fDefault1stPersonFOV.uValue.f;
+    fdefaultfov = BSSceneGraph_fDefault1stPersonFOV.uValue.f;
   if (sceneFOV != 0.0f) {
     targetFOV = sceneFOV;
     if (frate > 0.0f)
@@ -952,15 +952,15 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
       return false;
     }
   } else {
-    if (fov != defaultFOV) {
-      if (fov < defaultFOV) {
+    if (fov != fdefaultfov) {
+      if (fov < fdefaultfov) {
         fov += fDialogueCameraChangeRate;
-        if (fov > defaultFOV)
-          fov = defaultFOV;
+        if (fov > fdefaultfov)
+          fov = fdefaultfov;
       } else {
         fov -= fDialogueCameraChangeRate;
-        if (fov < defaultFOV)
-          fov = defaultFOV;
+        if (fov < fdefaultfov)
+          fov = fdefaultfov;
       }
       BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV = fov;
       return false;
@@ -1657,8 +1657,8 @@ void PlayerCharacter::UpdateControllerSprint()
                 direction = fmodf(direction - -pi, twoPi) + pi;
         }
 
-        const ActorValueInfo& actionCost = GetActionCostActorValue();
-        const bool hasActionPoints = actorValueOwner.GetActorValue(actionCost) > 0.0f;
+        const ActorValueInfo& rinfo = GetActionCostActorValue();
+        const bool hasActionPoints = actorValueOwner.GetActorValue(rinfo) > 0.0f;
         bSprintToggled = bSprintToggled && canSprint && !spactor->IsOverEncumbered() &&
                          !(static_cast<float>(fabs(direction)) >=
                            fSprintStopDirectionThresholdDegrees_G.uValue.f * DEG_TO_RAD_PlayerCharacter) &&
@@ -1802,14 +1802,14 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
 
     if (!((uiGunState - 6) & 0xFFFFFFFD))
     {
-        float fFOVScale;
+        float ffovRatio;
         if (fDefaultFOV_uValue_str > 0.0f)
-            fFOVScale = fIronSightsFOVRotateMult_uValue_str * Main_spWorldRoot->CurrentFOV() / fDefaultFOV_uValue_str;
+            ffovRatio = fIronSightsFOVRotateMult_uValue_str * Main_spWorldRoot->CurrentFOV() / fDefaultFOV_uValue_str;
         else
-            fFOVScale = 1.0f;
+            ffovRatio = 1.0f;
 
-        float fPitchRatio = fIronSightsPitchSpeedRatio_uValue_str * fFOVScale;
-        arInOutData.RotationSpeed.z = fFOVScale * arInOutData.RotationSpeed.z;
+        float fPitchRatio = fIronSightsPitchSpeedRatio_uValue_str * ffovRatio;
+        arInOutData.RotationSpeed.z = ffovRatio * arInOutData.RotationSpeed.z;
         arInOutData.RotationSpeed.x = fPitchRatio * arInOutData.RotationSpeed.x;
     }
     else
@@ -1851,11 +1851,11 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
         TESCameraState *pState = BSTSingletonSDMBase_pinstanceS_PlayerCamera->CurrentState();
         if (pState != nullptr)
             _InterlockedIncrement(pState->RefCount());
-        float fCameraAngleZ = pState->AngleZ();
+        float fcamYaw = pState->AngleZ();
         if (_InterlockedDecrement(pState->RefCount()) == 0)
             delete pState;
 
-        float fAngleZ = fCameraAngleZ - fObjectAngleZ;
+        float fAngleZ = fcamYaw - fObjectAngleZ;
         if (fAngleZ > 3.1415927f)
             fAngleZ = fmodf(fAngleZ - -3.1415927f, 6.2831855f) - 3.1415927f;
         else if (fAngleZ < -3.1415927f)
@@ -2221,11 +2221,11 @@ bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) 
 
     float currentSpeedC = DoGetMovementSpeed();
     TESRace* prace = GetVisualRace();
-    BGSMovementType* pMovementType = prace ? prace->GetBaseMovementType(BGSMovementType::BASE_MOVE_DEFAULT) : 0;
-    if (pMovementType)
+    BGSMovementType* pdefaultMoveType = prace ? prace->GetBaseMovementType(BGSMovementType::BASE_MOVE_DEFAULT) : 0;
+    if (pdefaultMoveType)
     {
-        arAcceleration = pMovementType->MovementTypeData_DefaultData.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN] / dampenAccelerationTime;
-        float fMaxSpeed = pMovementType->MovementTypeData_DefaultData.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
+        arAcceleration = pdefaultMoveType->MovementTypeData_DefaultData.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN] / dampenAccelerationTime;
+        float fMaxSpeed = pdefaultMoveType->MovementTypeData_DefaultData.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
         arDeceleration = (fMaxSpeed > currentSpeedC ? fMaxSpeed : currentSpeedC) / dampenDecelerationTime;
     }
     else
@@ -2304,15 +2304,15 @@ void FireLowHealthIMod(float afHealthPct)
     }
 
     if (pLowHealthIMod) {
-        float value = fLowHealthIModStrengthMax_uValue_str;
+        float fimodStrength = fLowHealthIModStrengthMax_uValue_str;
         if (shouldFlerp) {
             if (afHealthPct > fPlayerHealthHeartbeatSlow_uValue_str)
                 afHealthPct = fPlayerHealthHeartbeatSlow_uValue_str;
             else if (afHealthPct < fPlayerHealthHeartbeatFast_uValue_str)
                 afHealthPct = fPlayerHealthHeartbeatFast_uValue_str;
-            value = (afHealthPct - fPlayerHealthHeartbeatSlow_uValue_str) * ratio + fLowHealthIModStrengthMin_uValue_str;
+            fimodStrength = (afHealthPct - fPlayerHealthHeartbeatSlow_uValue_str) * ratio + fLowHealthIModStrengthMin_uValue_str;
         }
-        ImageSpaceModifierInstanceForm::Trigger(pLowHealthIMod, value, 0);
+        ImageSpaceModifierInstanceForm::Trigger(pLowHealthIMod, fimodStrength, 0);
     }
 }
 }   // namespace ns_FireLowHealthIMod

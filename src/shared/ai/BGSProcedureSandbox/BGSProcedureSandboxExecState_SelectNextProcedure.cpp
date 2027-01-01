@@ -343,7 +343,7 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
         isandboxProceduresProbabilities[5] = ucProcedureWeight[5];
         isandboxProceduresProbabilities[6] = ucProcedureWeight[6];
     }
-    int iTotal = 0;
+    int idifferentTargetProb = 0;
     int isameTargetProb = 0;
     unsigned int uiSize = PotentialTargets.QSize();
     for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
@@ -354,9 +354,9 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
     if (!(fRadius > 0.0f))
         fRadius = fSandBoxSearchRadius.Float();
     TESWorldSpace* pWorldSpace = pCell != 0 ? pCell->GetWorldSpace() : arActor.GetWorldspace();
-    bool bUseIdleMarker = eProcedure == BGSSandbox::PROCEDURE_USE_IDLE_MARKER;
-    float fMinMarkerDistSq = fSandBoxInterMarkerMinDist.Float() * fSandBoxInterMarkerMinDist.Float();
-    float fRadiusSq = fRadius * fRadius;
+    bool bleavingIdle = eProcedure == BGSSandbox::PROCEDURE_USE_IDLE_MARKER;
+    float fidleToIdleDistSqr = fSandBoxInterMarkerMinDist.Float() * fSandBoxInterMarkerMinDist.Float();
+    float fsearchDistSqr = fRadius * fRadius;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spcurrentTarget(hCurrentTargetObject);
     for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
     {
@@ -382,15 +382,15 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
         }
         if (sptarget)
         {
-            TESObjectCELL* pTargetCell = sptarget->pParentCell;
-            if (pCell != 0 && pTargetCell != 0 && (pCell->IsInterior() || pTargetCell->IsInterior()))
+            TESObjectCELL* ptargetCell = sptarget->pParentCell;
+            if (pCell != 0 && ptargetCell != 0 && (pCell->IsInterior() || ptargetCell->IsInterior()))
             {
-                if (pCell != pTargetCell)
+                if (pCell != ptargetCell)
                     continue;
             }
             else
             {
-                TESWorldSpace* pTargetWorldSpace = pTargetCell != 0 ? pTargetCell->GetWorldSpace() : sptarget->GetWorldspace();
+                TESWorldSpace* pTargetWorldSpace = ptargetCell != 0 ? ptargetCell->GetWorldSpace() : sptarget->GetWorldspace();
                 if (pWorldSpace != pTargetWorldSpace)
                     continue;
             }
@@ -398,12 +398,12 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
             __declspec(align(16)) NiPoint3A kOrigin(kLocation);
             __declspec(align(16)) NiPoint3A kDelta;
             _mm_store_ps(&kDelta.x, _mm_sub_ps(_mm_load_ps(&sptarget->data.Location.x), _mm_load_ps(&kOrigin.x)));
-            if (SqrLength(kDelta) > fRadiusSq)
+            if (SqrLength(kDelta) > fsearchDistSqr)
             {
                 rTarget.SetCachedScore(0);
                 continue;
             }
-            if (bUseIdleMarker && rTarget.eProcedure == BGSSandbox::PROCEDURE_USE_IDLE_MARKER && !(arActor.GetDistanceSqFromReference(sptarget, false, false, true) >= fMinMarkerDistSq))
+            if (bleavingIdle && rTarget.eProcedure == BGSSandbox::PROCEDURE_USE_IDLE_MARKER && !(arActor.GetDistanceSqFromReference(sptarget, false, false, true) >= fidleToIdleDistSqr))
             {
                 rTarget.SetCachedScore(0);
                 continue;
@@ -419,9 +419,9 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
             {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spplayer;
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hPlayer_2, spplayer);
-                float fDistance = sptarget->GetDistanceFromReference(spplayer, false, false);
-                if (fDistance >= fSceneFillerMinDistFromPlayer.Float() && !(fDistance > fSceneFillerMaxDistFromPlayer.Float()))
-                    iScore += (int)(fSceneFillerMaxDistFromPlayer.Float() + fSceneFillerMinDistFromPlayer.Float() - fDistance);
+                float fdist = sptarget->GetDistanceFromReference(spplayer, false, false);
+                if (fdist >= fSceneFillerMinDistFromPlayer.Float() && !(fdist > fSceneFillerMaxDistFromPlayer.Float()))
+                    iScore += (int)(fSceneFillerMaxDistFromPlayer.Float() + fSceneFillerMinDistFromPlayer.Float() - fdist);
                 else
                     rTarget.SetCachedScore(0);
             }
@@ -430,9 +430,9 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
         if (sptarget && sptarget == spcurrentTarget)
             isameTargetProb += iScore;
         else
-            iTotal += iScore;
+            idifferentTargetProb += iScore;
     }
-    if (iTotal > 0 && eState != BGSSandbox::STATE_MOVING)
+    if (idifferentTargetProb > 0 && eState != BGSSandbox::STATE_MOVING)
     {
         for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
         {
@@ -446,27 +446,27 @@ unsigned int BGSProcedureSandboxExecState::SelectNextProcedure(Actor& arActor) c
                     // the non-furniture case and the furniture case each drop the cached score themselves
                     if (!sptarget->IsFurniture())
                     {
-                        iTotal -= iScore;
+                        idifferentTargetProb -= iScore;
                         rTarget.SetCachedScore(0);
                     }
                     else if ((PotentialFurnitures[rTarget.iFurnitureIndex].uiCurrentPathToMarkerID == cCurrentTargetMarker ||
                               PotentialFurnitures[rTarget.iFurnitureIndex].uiCurrentPathToMarkerID == 0xffffffff) &&
                              rTarget.eProcedure != BGSSandbox::PROCEDURE_EAT_SITTING)
                     {
-                        iTotal -= iScore;
+                        idifferentTargetProb -= iScore;
                         rTarget.SetCachedScore(0);
                     }
                 }
             }
         }
     }
-    if (isameTargetProb + iTotal != 0)
+    if (isameTargetProb + idifferentTargetProb != 0)
     {
-        int iRandom = BSRandom::Int(0, isameTargetProb + iTotal);
+        int irandom = BSRandom::Int(0, isameTargetProb + idifferentTargetProb);
         for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
         {
-            iRandom -= PotentialTargets[uiIndex].iCachedScore;
-            if (iRandom < 0)
+            irandom -= PotentialTargets[uiIndex].iCachedScore;
+            if (irandom < 0)
             {
                 uiResult = uiIndex;
                 uiIndex = uiSize;

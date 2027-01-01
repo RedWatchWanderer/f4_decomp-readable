@@ -1393,9 +1393,9 @@ void LoadQuestArrayHelper(BGSLoadGameBuffer* apLoadGameBuffer, Unknown_Array& ar
         for (uint32_t i = 0; i < uicount; ++i) {
             uint32_t uiformID = 0;
             apLoadGameBuffer->LoadFormID(uiformID);
-            TESQuest* quest = dynamic_cast<TESQuest*>(TESForm::GetFormByNumericID(uiformID));
-            if (quest) {
-                arTarget.Add(quest);
+            TESQuest* pquest = dynamic_cast<TESQuest*>(TESForm::GetFormByNumericID(uiformID));
+            if (pquest) {
+                arTarget.Add(pquest);
             }
         }
     }
@@ -1567,17 +1567,17 @@ struct BSTArray_TESQuest_ptr
 void ArrayBuildHeap_TESQuest(BSTArray_TESQuest_ptr* self, uint32_t auiStart, uint32_t auiEnd, Compare arFunctor)
 {
     HeapItem* value = self->pBuffer[auiStart];
-    uint32_t child = auiStart * 2 + 1;
-    while (child < auiEnd)
+    uint32_t uichildIndex = auiStart * 2 + 1;
+    while (uichildIndex < auiEnd)
     {
-        uint32_t right = child + 1;
-        if (right < auiEnd && arFunctor(&self->pBuffer[child], &self->pBuffer[right]) < 0)
-            child = right;
-        if (arFunctor(&self->pBuffer[child], &value) < 0)
+        uint32_t right = uichildIndex + 1;
+        if (right < auiEnd && arFunctor(&self->pBuffer[uichildIndex], &self->pBuffer[right]) < 0)
+            uichildIndex = right;
+        if (arFunctor(&self->pBuffer[uichildIndex], &value) < 0)
             break;
-        self->pBuffer[auiStart] = self->pBuffer[child];
-        auiStart = child;
-        child = auiStart * 2 + 1;
+        self->pBuffer[auiStart] = self->pBuffer[uichildIndex];
+        auiStart = uichildIndex;
+        uichildIndex = auiStart * 2 + 1;
     }
     self->pBuffer[auiStart] = value;
 }
@@ -1830,10 +1830,10 @@ void UInt64Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt64EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt64EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = BGSStoryTeller_lambda_a8a72435_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = BGSStoryTeller_lambda_a8a72435_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -1871,9 +1871,9 @@ struct BSTTuple_unsigned_int_unsigned_int
 
 int Find_BSTTuple_ArrayEqualFunctor(BSTArray_BSTTuple_unsigned_int_unsigned_int* arArray, BSTTuple_unsigned_int_unsigned_int* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int found = -1;
-    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < isize; ++aiStartIndex, ++index)
     {
         if (found != -1)
             break;

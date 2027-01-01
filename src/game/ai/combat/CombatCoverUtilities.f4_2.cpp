@@ -231,9 +231,9 @@ public:
 // src: PC_PDB_2019 0x14100a0f0
 bool CombatCoverSearchData::CheckAim(const ActorStance& arStance, float afHeading, const NiPoint3& arAttackLocation) const
 {
-    bool bResult = true;
+    bool bresult = true;
     if (spAimController)
-        bResult = spAimController->CheckExactAim(arStance, arAttackLocation, NiPoint3(0.0f, 0.0f, afHeading), ThreatAimLocation);
+        bresult = spAimController->CheckExactAim(arStance, arAttackLocation, NiPoint3(0.0f, 0.0f, afHeading), ThreatAimLocation);
     else if (Flags.IsSet(1)) {
         CombatHandlePtr<Actor> spactor(hActor);
         Actor* pActor = spactor;
@@ -245,12 +245,12 @@ bool CombatCoverSearchData::CheckAim(const ActorStance& arStance, float afHeadin
                      NiPoint3(0.0f, 0.0f, afHeading), ThreatAimLocation, aimLocation)) ||
                 (Flags.IsSet(4) &&
                  pActor->GetStanceLocation(ACTOR_STANCE_LOCATION_0, arStance, arAttackLocation, NiPoint3(0.0f, 0.0f, afHeading), aimLocation))) {
-                bResult = CombatUtilities::CalculateExactLOS(pActor, CombatHandlePtr<Actor>(pActor->hCurrentCombatTarget),
+                bresult = CombatUtilities::CalculateExactLOS(pActor, CombatHandlePtr<Actor>(pActor->hCurrentCombatTarget),
                     aimLocation, ThreatAimLocation, -1);
             }
         }
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatCoverSearchData_CheckAim
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -136,13 +136,13 @@ struct BGSReferenceEffect {
 // Papyrus VisualEffect.Stop.
 void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, BGSReferenceEffect* apSelf, TESObjectREFR* arg1) {
     if (arg1) {
-        void* art = apSelf->tData_pArtObject;
-        void* shader = apSelf->tData_pEffectShader;
-        if (art) {
-            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, art);
+        void* part = apSelf->tData_pArtObject;
+        void* pshader = apSelf->tData_pEffectShader;
+        if (part) {
+            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, part);
         }
-        if (shader) {
-            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, shader);
+        if (pshader) {
+            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg1, pshader);
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot stop a visual effect on a None object");

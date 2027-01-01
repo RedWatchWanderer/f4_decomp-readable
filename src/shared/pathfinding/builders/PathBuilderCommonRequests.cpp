@@ -462,14 +462,14 @@ template <>
 bool AutoRegisterPathBuilderFactory<PathingRequest, PathBuilderPathingRequest>::BuildPath(
     const BSTSmartPointer<BSPathingRequest>& aspRequest,
     BSTSmartPointer<BSPathingSolution> aspRetSolution) const throw() {
-    bool builtPath;
+    bool bret;
     if (aspRequest.get() && aspRequest.get()->GetType() == PathingRequest_GetClassType()) {
-        BSTSmartPointer<PathingRequest> request(static_cast<PathingRequest*>(aspRequest.get()));
-        builtPath = PathBuilderPathingRequest::BuildPath(request, aspRetSolution);
+        BSTSmartPointer<PathingRequest> spreq(static_cast<PathingRequest*>(aspRequest.get()));
+        bret = PathBuilderPathingRequest::BuildPath(spreq, aspRetSolution);
     } else {
-        builtPath = false;
+        bret = false;
     }
-    return builtPath;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequest
 

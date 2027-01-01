@@ -345,15 +345,15 @@ struct GroupedItemList {
 // src: reasoned name (walks the items in order, opening and closing each group around the items it spans)
 void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* list, GroupedItemVisitor* visitor)
 {
-    uint32_t group = 0;
-    for (uint32_t i = 0; i < list->itemCount.size; ++i) {
-        if (group < list->groupCount.size && i == static_cast<uint32_t*>(list->groupBegin.data)[group]) {
-            visitor->StartGroupingAlphas(static_cast<void**>(list->groups.data)[group], static_cast<uint8_t*>(list->groupFlags.data)[group]);
+    uint32_t uicurAlphaGroup = 0;
+    for (uint32_t igeom = 0; igeom < list->itemCount.size; ++igeom) {
+        if (uicurAlphaGroup < list->groupCount.size && igeom == static_cast<uint32_t*>(list->groupBegin.data)[uicurAlphaGroup]) {
+            visitor->StartGroupingAlphas(static_cast<void**>(list->groups.data)[uicurAlphaGroup], static_cast<uint8_t*>(list->groupFlags.data)[uicurAlphaGroup]);
         }
-        visitor->RegisterObject(static_cast<void**>(list->items.data)[i]);
-        if (group < list->groupCount.size && i == static_cast<uint32_t*>(list->groupEnd.data)[group]) {
+        visitor->RegisterObject(static_cast<void**>(list->items.data)[igeom]);
+        if (uicurAlphaGroup < list->groupCount.size && igeom == static_cast<uint32_t*>(list->groupEnd.data)[uicurAlphaGroup]) {
             visitor->StopGroupingAlphas();
-            ++group;
+            ++uicurAlphaGroup;
         }
     }
 }
@@ -395,14 +395,14 @@ struct BSGeometryListCullingProcess
 
 void BSGeometryListCullingProcess::CullCollectedGeometry(BSCullingProcess* apCuller) const
 {
-    unsigned int n = pObjectA.iSize;
-    if (n)
+    unsigned int uigeomAsize = pObjectA.iSize;
+    if (uigeomAsize)
     {
         Culler* c = (Culler*)apCuller;
         NiAVObject* first = pObjectA.pBuffer[0];
         void* p = c->field18;
         c->vptr->processFirst(apCuller, p, first, 0);
-        for (unsigned int i = 1; i < n; ++i)
+        for (unsigned int i = 1; i < uigeomAsize; ++i)
         {
             Culler* cv = (Culler*)apCuller;
             NiAVObject* obj = pObjectA.pBuffer[i];
@@ -475,10 +475,10 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry(PointerArray* 
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry
 
@@ -498,9 +498,9 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometryListCullingProc
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x142978200  bscore/BSTArray.inl:584
@@ -516,11 +516,11 @@ struct NiBoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t NiBoundPtrArray::Add(NiBound* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(NiBound*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiBound**>(data)[index]) NiBound*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(NiBound*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiBound**>(data)[iindex]) NiBound*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Add
 

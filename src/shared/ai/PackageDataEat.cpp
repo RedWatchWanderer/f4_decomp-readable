@@ -61,19 +61,19 @@ inline void* AllocateRecord(size_t size)
 // Copies the eat-package record of the source into this holder, replacing any record held.
 void PackageHolder::TESEatPackageData_Copy(TESPackageData* apCopy)
 {
-    TESEatPackageData* eat = dynamic_cast<TESEatPackageData*>(apCopy);
-    if (eat)
+    TESEatPackageData* pcopy = dynamic_cast<TESEatPackageData*>(apCopy);
+    if (pcopy)
     {
         if (record)
         {
             delete record;
             record = 0;
         }
-        if (eat->record)
+        if (pcopy->record)
         {
             void* memory = AllocateRecord(0x20);
             record = memory ? PackageLocation_ctor(memory) : 0;
-            PackageLocation_Copy(record, eat->record, 0);
+            PackageLocation_Copy(record, pcopy->record, 0);
         }
     }
 }

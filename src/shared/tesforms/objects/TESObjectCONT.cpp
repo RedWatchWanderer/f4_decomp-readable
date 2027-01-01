@@ -387,9 +387,9 @@ bool TESObjectCONT::Load(TESFile* apFile)
         return false;
     TESForm_LoadForm(apFile);
     TESForm_SetInitialized(0);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 'CMAD':
         case 'DTSD':
         case 'TSED':
@@ -535,7 +535,7 @@ bool TESObjectCONT::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -667,11 +667,11 @@ bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* apItemActiva
     if (form != TESObjectREFR_pPlayerRefr && TESObjectREFR_IsAnOwner(apItemActivated, actor, true, true)) {
         return true;
     }
-    uint32_t result = 0;
-    if (pLock->pKey && Actor_HasObjects(actor, pLock->pKey, 0, 1, 0, &result)) {
+    uint32_t euseItem = 0;
+    if (pLock->pKey && Actor_HasObjects(actor, pLock->pKey, 0, 1, 0, &euseItem)) {
         return true;
     }
-    if (abAllowLockpicking && Actor_HasObjects(actor, pLockpick, 0, 1, 0, &result)) {
+    if (abAllowLockpicking && Actor_HasObjects(actor, pLockpick, 0, 1, 0, &euseItem)) {
         return true;
     }
     return false;
@@ -748,8 +748,8 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
                         ? TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)->pLock
                         : TESObjectREFR_GetLock(apItemActivated);
   bool blocked = plock && plock->IsLocked();
-  int level = plock ? REFR_LOCK_GetLockLevel(plock, apItemActivated) : 9;
-  bool empty = TESObjectREFR_GetInventoryCount(apItemActivated, false, false) == 0;
+  int elevel = plock ? REFR_LOCK_GetLockLevel(plock, apItemActivated) : 9;
+  bool bempty = TESObjectREFR_GetInventoryCount(apItemActivated, false, false) == 0;
   bool bstealFrom = TESObjectREFR_IsCrimeToActivate(apItemActivated);
   bool command = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) &&
                  !PlayerCharacter_ObjectCloseEnoughToPickUp(pPlayer_2, apItemActivated) && !blocked &&
@@ -760,21 +760,21 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
   if (powner &&
       (static_cast<unsigned char>(static_cast<unsigned>(Data.cFlags) >> 2) &
        1)) {
-    const char *ownerMarker = strstr(sContainerActivate_uValue_str, "[$OWNER]");
+    const char *pownerTagPos = strstr(sContainerActivate_uValue_str, "[$OWNER]");
     const char *pcontTagPos = strstr(sContainerActivate_uValue_str, "[$CONTAINER]");
-    size_t length = strlen(sContainerActivate_uValue_str);
+    size_t isourceLen = strlen(sContainerActivate_uValue_str);
     unsigned itargetIdx = 0;
     for (const char *psourcePos = sContainerActivate_uValue_str;
-         size_t(psourcePos - sContainerActivate_uValue_str) < length;) {
-      if (psourcePos == ownerMarker) {
-        const char *name = TESFullName_GetFullName_TESForm(powner);
-        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, name);
-        itargetIdx += static_cast<unsigned>(strlen(name));
+         size_t(psourcePos - sContainerActivate_uValue_str) < isourceLen;) {
+      if (psourcePos == pownerTagPos) {
+        const char *preplacementText = TESFullName_GetFullName_TESForm(powner);
+        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, preplacementText);
+        itargetIdx += static_cast<unsigned>(strlen(preplacementText));
         psourcePos += 8;
       } else if (psourcePos == pcontTagPos) {
-        const char *name = TESObjectREFR_GetDisplayFullName(apItemActivated);
-        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, name);
-        itargetIdx += static_cast<unsigned>(strlen(name));
+        const char *preplacementText = TESObjectREFR_GetDisplayFullName(apItemActivated);
+        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, preplacementText);
+        itargetIdx += static_cast<unsigned>(strlen(preplacementText));
         psourcePos += 12;
       } else
         buffer[itargetIdx++] = *psourcePos++;
@@ -790,14 +790,14 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
     arstrResultString.SPrintF("%s\n%s", ptargetString, sUnlock_uValue_str);
   else
     arstrResultString.SPrintF("%s\n%s", ptargetString, sSearch_uValue_str);
-  if (empty)
+  if (bempty)
     arstrResultString.SPrintF("%s\n%s", arstrResultString.c_str(),
                               sEmpty_uValue_str);
   else if (blocked) {
     const char *description =
         plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->iFormID, true)
             ? BGSLocalizedString_QString(&plock->pKey->strFullName)
-            : pLockLevelNames[level]->uValue.str;
+            : pLockLevelNames[elevel]->uValue.str;
     arstrResultString.SPrintF("%s\n[%s]", arstrResultString.c_str(),
                               description);
   }
@@ -932,16 +932,16 @@ enum COMPONENT_ID
 BaseFormComponent* GetComponentsCONT(TESForm* apForm, unsigned int auiType)
 {
     TESObjectCONT* const item = static_cast<TESObjectCONT*>(apForm);
-    BaseFormComponent* component = 0;
+    BaseFormComponent* pcomp = 0;
     if (auiType == COMPONENT_ID_CCNT)
-        component = static_cast<TESContainer*>(item);
+        pcomp = static_cast<TESContainer*>(item);
     else if (auiType == COMPONENT_ID_CFLR)
-        component = static_cast<BGSForcedLocRefType*>(item);
+        pcomp = static_cast<BGSForcedLocRefType*>(item);
     else if (auiType == COMPONENT_ID_CNTR)
-        component = static_cast<BGSNativeTerminalForm*>(item);
+        pcomp = static_cast<BGSNativeTerminalForm*>(item);
     else if (auiType == COMPONENT_ID_CPRS)
-        component = static_cast<BGSPropertySheet*>(item);
-    return component;
+        pcomp = static_cast<BGSPropertySheet*>(item);
+    return pcomp;
 }
 }   // namespace ns_GetComponentsCONT
 

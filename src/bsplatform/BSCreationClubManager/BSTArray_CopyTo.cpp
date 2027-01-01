@@ -79,13 +79,13 @@ bool BSTArray<unsigned int, BSTArrayHeapAllocator>::CopyTo<unsigned int, BSTArra
         if (!arDestArray.Reserve(size))
             return false;
 
-        uint32_t oldSize = arDestArray.size;
+        uint32_t originalSize = arDestArray.size;
         uint32_t index = 0;
         BNetPlatformConstIter itObj = begin();
         BNetPlatformConstIter lastObj = end();
         for (Iter it(itObj.p), last(lastObj.p); it != last; ++it)
         {
-            if (index < oldSize)
+            if (index < originalSize)
             {
                 arDestArray[index] = *it;
                 ++index;

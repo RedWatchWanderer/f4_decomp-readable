@@ -412,9 +412,9 @@ bool BSTTupleActorFloatArray::BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocato
     unsigned int uiAllocSize = this->capacity;
     void* pBuffer = this->data;
     ScrapAllocatorFunctor arFunctor(this);
-    bool result = BSTArrayBase_InsertUninitialized(this, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),
+    bool bres = BSTArrayBase_InsertUninitialized(this, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),
                                 pBuffer, uiAllocSize, aiIndex, 0x10u);
-    if (result)
+    if (bres)
     {
         BSTTuple_Actor_ptr_float* slot = (BSTTuple_Actor_ptr_float*)this->data + aiIndex;
         if (slot != nullptr)
@@ -423,7 +423,7 @@ bool BSTTupleActorFloatArray::BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocato
             slot->Second = aValue.Second;
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert
 
@@ -588,19 +588,19 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSPointerHandle_Actor(Tabl
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -651,11 +651,11 @@ void BSTArray<CombatMember, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIn
 {
     typedef CombatMember Item;
     const unsigned remaining = size - aiIndex - aiHowMany;
-    const unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     Item* item = static_cast<Item*>(data) + aiIndex;
     for (unsigned int i = 0; i < aiHowMany; ++i)
         item[i].~Item();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(Item));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(Item));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_RemoveFast
@@ -821,10 +821,10 @@ void* BSTObjectArena_Reserve_BSTTuple3(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0xc;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSTTuple3
 
@@ -865,10 +865,10 @@ void* BSTObjectArena_Reserve_CombatMember(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x10;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_CombatMember
 

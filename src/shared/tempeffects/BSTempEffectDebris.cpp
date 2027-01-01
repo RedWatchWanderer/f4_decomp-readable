@@ -309,30 +309,30 @@ public:
 void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
 {
     NiAVObject* proot = Get3D();
-    NiAVObject* pObject = proot;
+    NiAVObject* pav = proot;
     if (!proot)
         return;
 
 
     BSFadeNode* pFadeNode = proot->GetSelectiveUpdate() ? proot->IsFadeNode() : 0;
     if (pFadeNode) {
-        pObject = pFadeNode->GetAt(0);
+        pav = pFadeNode->GetAt(0);
     } else {
         NiNode* pNode = proot->IsNode();
         if (!bhkNPCollisionObject::GetbhkNPCollisionObject(proot) && pNode && pNode->usChildSize != 0) {
             NiAVObject* pChild = pNode->pChildren[0];
             if (pChild) {
-                pObject = pChild;
+                pav = pChild;
                 if (!bhkNPCollisionObject::GetbhkNPCollisionObject(pChild)) {
                     pChild = pNode->GetAt(1);
                     if (pChild)
-                        pObject = pChild;
+                        pav = pChild;
                 }
             }
         }
     }
 
-    if (!pObject || !pCell)
+    if (!pav || !pCell)
         return;
 
     bhkWorld* pw = pCell->GetHavokWorld();
@@ -340,10 +340,10 @@ void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
         return;
 
     WorldLock lock(pw);
-    pw->AddObjectsAndMoveController(pObject, proot);
+    pw->AddObjectsAndMoveController(pav, proot);
     Actor* pActor = apSourceRef ? apSourceRef->AsActor() : 0;
     if (pActor)
-        bhkWorld::SetCollisionGroup(pObject, pActor->GetCollisionFilter().GetSystemGroup(), true, true);
+        bhkWorld::SetCollisionGroup(pav, pActor->GetCollisionFilter().GetSystemGroup(), true, true);
 }
 }   // namespace ns_BSTempEffectDebris_InitHavok
 

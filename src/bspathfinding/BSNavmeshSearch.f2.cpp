@@ -144,7 +144,7 @@ bool BSNavmeshSearch::BuildNodePath(const BSFastNavmeshTriLocation &arStartNode,
     AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(this);
     StartNode = arStartNode;
     GoalNode = arGoalNode;
-    float maxDistance = 0.0f;
+    float fmaxDistance = 0.0f;
     const float dx = StartNode.Location.x - GoalNode.Location.x;
     const float dy = StartNode.Location.y - GoalNode.Location.y;
     const float dz = StartNode.Location.z - GoalNode.Location.z;
@@ -152,19 +152,19 @@ bool BSNavmeshSearch::BuildNodePath(const BSFastNavmeshTriLocation &arStartNode,
     squared += dy * dy;
     squared += dz * dz;
     float distance = sqrtf(squared);
-    if (distance > maxDistance)
-        maxDistance = distance;
+    if (distance > fmaxDistance)
+        fmaxDistance = distance;
     AddStartNode(StartNode.Key(), StartNode, distance);
     if (apOptionalStartsArray) {
         for (unsigned i = 0; i < apOptionalStartsArray->GetSize(); ++i) {
             const BSFastNavmeshTriLocation &start = (*apOptionalStartsArray)[i];
             distance = start.Location.DistanceTo(GoalNode.Location);
             AddStartNode(start.Key(), (*apOptionalStartsArray)[i], distance);
-            if (distance > maxDistance)
-                maxDistance = distance;
+            if (distance > fmaxDistance)
+                fmaxDistance = distance;
         }
     }
-    float fitness = maxDistance * fMaxFitnessMultiplierSC_uValue_str;
+    float fitness = fmaxDistance * fMaxFitnessMultiplierSC_uValue_str;
     pFilters = &arFilters;
     fMaxFitness = fitness;
     bIsRunningInTasklet = BSPathManagerUtils_QIsTaskletThread();

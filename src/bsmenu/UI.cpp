@@ -1550,7 +1550,7 @@ void UI::UpdateMenuMode(const BSFixedString& aMenuName, bool abFlag)
     if (pMenu) {
         const bool bPausesGame = (pMenu->uiMenuFlags & 1) > 0;
         if (bPausesGame != abFlag) {
-            const uint32_t uiOldMenuMode = uiMenuMode;
+            const uint32_t uiprevMenuMode = uiMenuMode;
             if (abFlag) {
                 pMenu->uiMenuFlags |= 1;
                 ++uiMenuMode;
@@ -1561,7 +1561,7 @@ void UI::UpdateMenuMode(const BSFixedString& aMenuName, bool abFlag)
                 BSTEventSource_MenuModeCounterChangedEvent_Notify((__int64)&kMenuModeCounterChangeSource, (__int64)&MenuModeCounterChangedEvent(aMenuName, false));
             }
             bool bEnteringMenuMode;
-            if (uiOldMenuMode == 0) {
+            if (uiprevMenuMode == 0) {
                 uint32_t uiCurMenuMode = [&]() -> uint32_t {
                     if (abFlag) {
                         return uiMenuMode;
@@ -3225,24 +3225,24 @@ unsigned int FindFirstGreaterThanSorted<Scaleform::Ptr<IMenu>, IMenuCompare, BST
     unsigned int uiResult = 0xFFFFFFFF;
     unsigned int uiSize = arArray.QSize();
     if (uiSize != 0) {
-        unsigned int uiLow = 0;
-        unsigned int uiHigh = uiSize - 1;
-        while (uiLow != uiHigh) {
-            unsigned int uiMid = uiLow + ((uiHigh - uiLow) >> 1);
-            if (arFunctor(arValue, arArray[uiMid]) < 0) {
-                if (uiMid <= uiLow)
+        unsigned int uifront = 0;
+        unsigned int uiback = uiSize - 1;
+        while (uifront != uiback) {
+            unsigned int uimid = uifront + ((uiback - uifront) >> 1);
+            if (arFunctor(arValue, arArray[uimid]) < 0) {
+                if (uimid <= uifront)
                     break;
-                uiHigh = uiMid - 1;
+                uiback = uimid - 1;
             } else {
-                uiLow = uiMid + 1;
+                uifront = uimid + 1;
             }
         }
-        if (arFunctor(arValue, arArray[uiLow]) < 0) {
-            uiResult = uiLow;
-        } else if (uiLow == arArray.QSize() - 1) {
+        if (arFunctor(arValue, arArray[uifront]) < 0) {
+            uiResult = uifront;
+        } else if (uifront == arArray.QSize() - 1) {
             uiResult = 0xFFFFFFFF;
         } else {
-            uiResult = uiLow + 1;
+            uiResult = uifront + 1;
         }
     }
     return uiResult;
@@ -3781,9 +3781,9 @@ void Scaleform_RefCountImpl_Release(void*);
 
 void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
-    Object2* pTable = (Object2*)apArg1->pTable;
+    Object2* pentry = (Object2*)apArg1->pTable;
     void* zero = nullptr;
-    if (pTable != nullptr)
+    if (pentry != nullptr)
     {
         uint32_t uisize = (uint32_t)apArg1->uiSize;
         if (uisize != 0)
@@ -3791,17 +3791,17 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void
             do
             {
                 --uisize;
-                if (pTable->m20 != zero)
+                if (pentry->m20 != zero)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pTable, (uint8_t*)pTable + 8);
-                    (&pTable->m20)[0] = zero;
-                    if (pTable->m8 != nullptr)
+                    ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
+                    (&pentry->m20)[0] = zero;
+                    if (pentry->m8 != nullptr)
                     {
-                        Scaleform_RefCountImpl_Release(pTable->m8);
+                        Scaleform_RefCountImpl_Release(pentry->m8);
                     }
-                    BSFixedString_dtor(pTable);
+                    BSFixedString_dtor(pentry);
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x28);
+                pentry = (Object2*)((uint8_t*)pentry + 0x28);
             } while (uisize != 0);
         }
         if (abFreeMemory != 0)
@@ -5310,9 +5310,9 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apTh
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -5357,9 +5357,9 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -5790,26 +5790,26 @@ struct LookupTable
 // Looks up keyPtr in the table, returning the matching bucket or null.
 LookupNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI_2(LookupTable* table, LookupNode* buckets, uint32_t hash, uint64_t* keyPtr)
 {
-    LookupNode* found = nullptr;
+    LookupNode* presult = nullptr;
     if (buckets)
     {
         uint32_t index = (table->uiSize - 1) & hash;
-        LookupNode* node = &buckets[index];
-        if (node && node->pNext != found)
+        LookupNode* pentry = &buckets[index];
+        if (pentry && pentry->pNext != presult)
         {
             uint64_t key = *keyPtr;
             do
             {
-                if (node->Key == key)
+                if (pentry->Key == key)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->pNext;
-            } while (node && node != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 
 // @f4 0x1420489e0  bscore/BSTScatterTable.h:1133
@@ -6045,10 +6045,10 @@ template <>
 bool BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::Insert(unsigned int aiIndex, const Scaleform::Ptr<IMenu>& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    bool inserted = BSTArrayBase_InsertUninitialized(&base, functor, this->data, this->capacity, aiIndex, sizeof(Scaleform::Ptr<IMenu>));
-    if (inserted)
+    bool bres = BSTArrayBase_InsertUninitialized(&base, functor, this->data, this->capacity, aiIndex, sizeof(Scaleform::Ptr<IMenu>));
+    if (bres)
         new (static_cast<Scaleform::Ptr<IMenu>*>(this->data) + aiIndex) Scaleform::Ptr<IMenu>(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Insert
 
@@ -6844,19 +6844,19 @@ void BSTScatterTableBase_Rehash_UIMenuEntry(Table_BSTScatterTableBase_Rehash_UIM
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_BSFixedString_UIMenuEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries = (BSTScatterTableEntry_BSFixedString_UIMenuEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries = (BSTScatterTableEntry_BSFixedString_UIMenuEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -7107,7 +7107,7 @@ void Scaleform_RefCountImpl_Release(void* object);
 void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray_Scaleform_Ptr_IMenu* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t tail = array->iSize - aiIndex - aiHowMany;
-    uint32_t moved = tail < aiHowMany ? tail : aiHowMany;
+    uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
     void** item = array->pBuffer + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i)
     {
@@ -7116,8 +7116,8 @@ void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray
             Scaleform_RefCountImpl_Release(object);
         ++item;
     }
-    uint32_t source = array->iSize - moved;
-    ((BSTArrayBase*)&array->iSize)->MoveItems(array->pBuffer, aiIndex, source, moved, sizeof(void*));
+    uint32_t source = array->iSize - iitemsToMove;
+    ((BSTArrayBase*)&array->iSize)->MoveItems(array->pBuffer, aiIndex, source, iitemsToMove, sizeof(void*));
     array->iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint

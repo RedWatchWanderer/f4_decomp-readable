@@ -92,22 +92,22 @@ FleePackage::FleePackage(TESObjectREFR* apActor, TESObjectCELL* pcell, TESObject
     PackData.flags |= 6;
     bEvaluatePoint = true;
     if (apActor) {
-        PackageLocation* location = new PackageLocation;
+        PackageLocation* ploc = new PackageLocation;
         if (!pcell && !apRef) {
-            location->SetLocReference(apActor);
+            ploc->SetLocReference(apActor);
             bEvaluatePoint = true;
         } else {
             if (apRef)
-                location->SetLocReference(apRef);
+                ploc->SetLocReference(apRef);
             else
-                PackageLocation_SetLocCell(location, pcell);
+                PackageLocation_SetLocCell(ploc, pcell);
             bEvaluatePoint = false;
         }
-        SetPackageLocation(location);
-        delete location;
-        PackageTarget* target = new PackageTarget;
-        SetPackageTarget(target);
-        delete target;
+        SetPackageLocation(ploc);
+        delete ploc;
+        PackageTarget* pnew = new PackageTarget;
+        SetPackageTarget(pnew);
+        delete pnew;
         ePROCEDURE_TYPE = PACKAGE_PROCEDURE_FLEE;
         pPackTarg->SetTargType(kReference);
         pPackTarg->SetTargReference(apActor);
@@ -754,27 +754,27 @@ public:
 
 // src: PC_PDB_2019 0x140f54900
 bool FleePackage::ShouldShutDown() {
-  bool shutDown = AvoidRefsA.size == 0;
+  bool bresult = AvoidRefsA.size == 0;
   if (AvoidRefsA.size == 1) {
     NiPointer<TESObjectREFR> spref;
     RefManager::GetSmartPointer(*static_cast<RefHandle *>(AvoidRefsA.data),
                                 spref);
     if (bCombatMode) {
       if (spref.m_pObject) {
-        Actor *actor =
+        Actor *pact =
             spref.m_pObject->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0;
-        shutDown =
-            actor == TESObjectREFR_pPlayerRefr &&
-            !(*reinterpret_cast<ActorMethods **>(actor))->IsInCombat(actor);
+        bresult =
+            pact == TESObjectREFR_pPlayerRefr &&
+            !(*reinterpret_cast<ActorMethods **>(pact))->IsInCombat(pact);
       } else
-        shutDown = true;
+        bresult = true;
     } else {
       NiPointer<TESObjectREFR> spfleeTo;
       RefManager::GetSmartPointer(hRefFleeTo, spfleeTo);
-      shutDown = spref.m_pObject == spfleeTo.m_pObject;
+      bresult = spref.m_pObject == spfleeTo.m_pObject;
     }
   }
-  return shutDown;
+  return bresult;
 }
 }   // namespace ns_FleePackage_ShouldShutDown
 
@@ -806,19 +806,19 @@ extern Reference_FleePackage_EvaluateReferenceforTeleportDoor* spstaticTeleportD
 extern Query_Pathing_MakePathingLocation_Actor* BSTSingletonSDMBase_pinstanceS_Pathing;
 bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_EvaluateReferenceforTeleportDoor* reference, Reference_FleePackage_EvaluateReferenceforTeleportDoor* other) {
     if(!reference || reference->Disabled() || reference->Deleted() || reference->Persistent()) return false;
-    int status=0;
+    int eUseItem=0;
     if(!other) return false;
     if(reference->base==pJailMarker) return false;
     if(!reference->TESObjectREFR_GetTeleport()) return false;
     float limit=pcombatActor_FleePackage && pcombatActor_FleePackage->TESObjectREFR_GetInterior()?128.0f:800.0f;
-    float distance=reference->TESObjectREFR_GetDistanceSqFromReference(other,0,0,true);
-    float playerDistance=reference->TESObjectREFR_GetDistanceSqFromReference(pcombatActor_FleePackage,0,0,true);
-    if(playerDistance>limit*limit || playerDistance>distance) {
-        Link_TESObjectREFR_GetLock* link=reference->TESObjectREFR_GetLock();
-        if(link && (link->cFlags&1) && !reference->TESObjectREFR_IsAnOwner(other,true,0)) {
-            Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination=link->pKey;
+    float fourDistFromDoorSq=reference->TESObjectREFR_GetDistanceSqFromReference(other,0,0,true);
+    float fcombatActorDistFromDoorSq=reference->TESObjectREFR_GetDistanceSqFromReference(pcombatActor_FleePackage,0,0,true);
+    if(fcombatActorDistFromDoorSq>limit*limit || fcombatActorDistFromDoorSq>fourDistFromDoorSq) {
+        Link_TESObjectREFR_GetLock* pLock=reference->TESObjectREFR_GetLock();
+        if(pLock && (pLock->cFlags&1) && !reference->TESObjectREFR_IsAnOwner(other,true,0)) {
+            Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination=pLock->pKey;
             if(!destination) return false;
-            if(!other->Actor_HasObjects(destination,POTYPE_NONE,1,0,&status)) return false;
+            if(!other->Actor_HasObjects(destination,POTYPE_NONE,1,0,&eUseItem)) return false;
         }
         Location_BSPathingLocation_dtor target;
         BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_MakePathingLocation_Actor(&target,other);

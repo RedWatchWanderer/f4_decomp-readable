@@ -921,17 +921,17 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t a
             BSTScatterTableEntry* prev = 0;
             do {
                 if (cur->Key.pData == arKey->pData) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                    BSTScatterTableEntry* pfree = cur->pNext;
                     removed = true;
-                    if (next == sentinel) {
+                    if (pfree == sentinel) {
                         if (prev) {
                             prev->pNext = sentinel;
                         }
                         cur->~BSTScatterTableEntry();
                     } else {
                         cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
@@ -1039,16 +1039,16 @@ template <class Functor>
 void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     if (entries) {
-        entry_type* entry = entries;
+        entry_type* pentry = entries;
         uint32_t uisize = capacity;
         while (uisize) {
             --uisize;
-            if (entry->next) {
-                aFunctor(entry->key, entry->value);
-                entry->next = 0;
-                entry->~entry_type();
+            if (pentry->next) {
+                aFunctor(pentry->key, pentry->value);
+                pentry->next = 0;
+                pentry->~entry_type();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             allocator.Deallocate(entries);

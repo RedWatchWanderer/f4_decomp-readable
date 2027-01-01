@@ -330,7 +330,7 @@ void CombatBehaviorAvoidThreat::Enter() {
     CombatController *state = CurrentController();
     ActorRef spattacker(ActorSource(state->spCachedAttacker, ActorHandle(state->hAttacker)));
 
-    bool bFailed = false;
+    bool brepath = false;
     bool bStop = false;
     if (Actor_HasActivePath(spattacker.pObject)) {
       CombatController *cc = CurrentController();
@@ -339,21 +339,21 @@ void CombatBehaviorAvoidThreat::Enter() {
 
       if (Actor_GetCurrentPathfindingGoal_NiPoint3(spattacker.pObject, currentDestination) &&
           NearDestination(sptarget.pObject, currentDestination, fCombatAvoidThreatPathingTargetDistance_uValue_str)) {
-        bFailed = true;
+        brepath = true;
       } else {
         NiPoint3 anticipatedLocation;
         CombatUtilities_CalculateAnticipatedLocation(spattacker.pObject, fCombatAvoidThreatPathingAnticipateTime_uValue_str, anticipatedLocation);
         if (!(CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, spattacker.pObject, anticipatedLocation, 0.0f,
                             fCombatAvoidThreatPathingAnticipateTime_uValue_str, 0) > 0.0f)) {
-          bFailed = true;
+          brepath = true;
         } else if (!(CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, spattacker.pObject, spattacker.pObject->data.Location,
                                    0.0f, fCombatAvoidThreatPathingAnticipateTime_uValue_str, 0) > 0.0f)) {
           bStop = true;
         }
       }
     }
-    if (bFailed || bStop) {
-      if (bFailed)
+    if (brepath || bStop) {
+      if (brepath)
         Actor_ForceRepath(spattacker.pObject);
       else
         Actor_StopMoving(spattacker.pObject, 1.0f);
@@ -364,7 +364,7 @@ void CombatBehaviorAvoidThreat::Enter() {
               : 0;
       CombatController_AddCombatObject(CurrentController(), glance);
       CombatBehaviorThread *activeThread = CombatBehaviorController_pCurrentThread;
-      activeThread->SetFailed(bFailed);
+      activeThread->SetFailed(brepath);
       activeThread->Ascend();
     } else {
       CombatPath *newPath;

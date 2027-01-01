@@ -389,16 +389,16 @@ extern void BoundAnimationData_GetTranslationAtTime(BoundAnimationData*, float, 
 bool AnimationSystemUtils_GetAnimationTranslation(const MotionBlend* arClipData, NiPoint3& arTranslate) {
     arTranslate = NiPoint3_ZERO;
     bool contributed = false;
-    for (unsigned i = 0; i < arClipData->count; ++i) {
-        if (!(arClipData->entries[i].fMotionWeight <= 0.0f) && arClipData->entries[i].pAnimData && arClipData->entries[i].pClipData) {
-            NiPoint3 endpoint = !(arClipData->entries[i].fPlaybackSpeed < 0) ? arClipData->entries[i].pAnimData->Translation.last() : NiPoint3_ZERO;
+    for (unsigned iclip = 0; iclip < arClipData->count; ++iclip) {
+        if (!(arClipData->entries[iclip].fMotionWeight <= 0.0f) && arClipData->entries[iclip].pAnimData && arClipData->entries[iclip].pClipData) {
+            NiPoint3 endpoint = !(arClipData->entries[iclip].fPlaybackSpeed < 0) ? arClipData->entries[iclip].pAnimData->Translation.last() : NiPoint3_ZERO;
             NiPoint3 nipstart = NiPoint3_ZERO;
-            float rate = arClipData->entries[i].fPlaybackSpeed;
-            float time = rate > 0 ? rate * 0.0f + arClipData->entries[i].pClipData->CropStartTime
-                                  : rate * 0.0f + arClipData->entries[i].pAnimData->Duration - arClipData->entries[i].pClipData->CropStartTime;
-            BoundAnimationData_GetTranslationAtTime(arClipData->entries[i].pAnimData, time, nipstart);
-            NiPoint3 delta = (endpoint - nipstart) * arClipData->entries[i].fMotionWeight;
-            if (arClipData->entries[i].pClipData->Mirrored)
+            float rate = arClipData->entries[iclip].fPlaybackSpeed;
+            float time = rate > 0 ? rate * 0.0f + arClipData->entries[iclip].pClipData->CropStartTime
+                                  : rate * 0.0f + arClipData->entries[iclip].pAnimData->Duration - arClipData->entries[iclip].pClipData->CropStartTime;
+            BoundAnimationData_GetTranslationAtTime(arClipData->entries[iclip].pAnimData, time, nipstart);
+            NiPoint3 delta = (endpoint - nipstart) * arClipData->entries[iclip].fMotionWeight;
+            if (arClipData->entries[iclip].pClipData->Mirrored)
                 delta.x = -delta.x;
             arTranslate += delta;
             contributed = true;
@@ -577,13 +577,13 @@ void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* arClipDataC
             afTime = duration;
         else if (!(afTime >= sampleInterval))
             afTime = sampleInterval;
-        float previousTime = afTime - sampleInterval;
-        for (unsigned i = 0; i < arClipDataC->count; ++i) {
-            if (arClipDataC->entries[i].pAnimData && arClipDataC->entries[i].pClipData) {
+        float animBeforeTime = afTime - sampleInterval;
+        for (unsigned ui = 0; ui < arClipDataC->count; ++ui) {
+            if (arClipDataC->entries[ui].pAnimData && arClipDataC->entries[ui].pClipData) {
                 NiPoint3 transBefore = NiPoint3_ZERO;
                 NiPoint3 transAfter = NiPoint3_ZERO;
-                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[i].pAnimData, sampleTime(arClipDataC->entries[i], previousTime), transBefore);
-                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[i].pAnimData, sampleTime(arClipDataC->entries[i], afTime), transAfter);
+                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[ui].pAnimData, sampleTime(arClipDataC->entries[ui], animBeforeTime), transBefore);
+                BoundAnimationData_GetTranslationAtTime(arClipDataC->entries[ui].pAnimData, sampleTime(arClipDataC->entries[ui], afTime), transAfter);
                 arOut = (transAfter - transBefore) * (1.0f / sampleInterval);
             }
         }
@@ -660,10 +660,10 @@ void GetRotSpeedFromClipData(const BSScrapArray_AnimationSystemUtils_UtilsClipDa
         else if (!(afTime >= 0.03333f))
             afTime = 0.03333f;
 
-        const float elapsed = afTime - 0.03333f;
+        const float animBeforeTime = afTime - 0.03333f;
 
-        for (uint32_t i = 0; i < arClipDataC->iSize; ++i) {
-            uint64_t slot = 32ULL * i;
+        for (uint32_t ui = 0; ui < arClipDataC->iSize; ++ui) {
+            uint64_t slot = 32ULL * ui;
             BoundAnimationData* pBound = *(BoundAnimationData**)((uint8_t*)arClipDataC->pBuffer + slot + 8);
             if (pBound == nullptr || *(uint64_t*)((uint8_t*)arClipDataC->pBuffer + slot) == 0)
                 continue;
@@ -680,9 +680,9 @@ void GetRotSpeedFromClipData(const BSScrapArray_AnimationSystemUtils_UtilsClipDa
             AnimationData* spAnimation = *(AnimationData**)((uint8_t*)arClipDataC->pBuffer + slot);
             float beforeTime = speed;
             if (speed > 0.0f)
-                beforeTime = beforeTime * elapsed + spAnimation->startTime;
+                beforeTime = beforeTime * animBeforeTime + spAnimation->startTime;
             else
-                beforeTime = (beforeTime * elapsed + pBound->Duration) - spAnimation->startTime;
+                beforeTime = (beforeTime * animBeforeTime + pBound->Duration) - spAnimation->startTime;
             BoundAnimationData_GetRotationAtTime(pBound, beforeTime, &quatBefore);
 
             uint8_t* pBufferAfter = (uint8_t*)arClipDataC->pBuffer;
@@ -2678,12 +2678,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = SubBehaviorLoadedQueryFunctor_operator_call(*arFunctor, *slot);
@@ -2785,9 +2785,9 @@ public:
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
     BSTFormArray& forms = formArrays[aeType];
-    for (TESForm* form : forms) {
-        if (form) {
-            WeaponUtils_FillWeaponAnimationTimes(form);
+    for (TESForm* pform : forms) {
+        if (pform) {
+            WeaponUtils_FillWeaponAnimationTimes(pform);
         }
     }
 }
@@ -2832,28 +2832,28 @@ bool AnimationClipDataSingleton_QueueSubgraphAndOffsetData(Database* database, F
 // Returns 1 to continue, or the first other value a subtree returned.
 int BSTBTreePolicy_IterateNode_SubgraphIdentifier(BSTBTreePolicy_Node* apNode, KeyVisitor* arFunctor)
 {
-    uint32_t count = apNode->uiUsedEntries;
-    if (count)
+    uint32_t uientry = apNode->uiUsedEntries;
+    if (uientry)
     {
-        BSTBTreePolicy_Node** child = apNode->pNodes;
+        BSTBTreePolicy_Node** ppcurr = apNode->pNodes;
         FormKey* key = apNode->Entries;
         do
         {
-            if (*child)
+            if (*ppcurr)
             {
-                int result = BSTBTreePolicy_IterateNode_SubgraphIdentifier(*child, arFunctor);
+                int result = BSTBTreePolicy_IterateNode_SubgraphIdentifier(*ppcurr, arFunctor);
                 if (result != 1)
                     return result;
             }
             MatchState* state = arFunctor->rFunctor;
             if (!AnimationClipDataSingleton_ContainsSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, key))
                 *state->bqueuedSomething = AnimationClipDataSingleton_QueueSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, key, spQueuedAnimationTextData) || *state->bqueuedSomething;
-            ++child;
+            ++ppcurr;
             ++key;
-        } while (--count);
+        } while (--uientry);
         int result = 1;
-        if (*child)
-            result = BSTBTreePolicy_IterateNode_SubgraphIdentifier(*child, arFunctor);
+        if (*ppcurr)
+            result = BSTBTreePolicy_IterateNode_SubgraphIdentifier(*ppcurr, arFunctor);
         return result;
     }
     return BSContainer::Continue;
@@ -2895,11 +2895,11 @@ void BSResource_EntryBucketQueue_Process_lambda_16c84ab0(BSResource_EntryBucketQ
     } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -2908,20 +2908,20 @@ void BSResource_EntryBucketQueue_Process_lambda_16c84ab0(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        BSResource_Entry* first = slot->pHead;
+        BSResource_Entry* first = bucket->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->pHead = first->pNext;
+            bucket->pHead = first->pNext;
             first->pNext = 0;
             found = true;
-            if (!slot->pHead)
-                slot->ppTail = &slot->pHead;
+            if (!bucket->pHead)
+                bucket->ppTail = &bucket->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->Lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(aFunctor->target, node, index);
@@ -3824,22 +3824,22 @@ extern int32_t BSBehaviorGraphSwapSingleton_IsSubGraphLoaded(void* mgr, void* ar
 
 uint32_t SubBehaviorLoadedQueryFunctor_operator_call(SmallArr* arr, void* arAnimGraph) {
     bool done = false;
-    for (uint32_t i = 0; i < arr->base.size && !done; ++i) {
+    for (uint32_t ui = 0; ui < arr->base.size && !done; ++ui) {
         uint64_t* d = (arr->capacity & 0x80000000) ? arr->local : arr->heap;
-        int32_t res = BSBehaviorGraphSwapSingleton_IsSubGraphLoaded(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, arAnimGraph, &d[i], &arr->ePriorityC);
-        done = (res != 0);
-        if (res == 2) {
+        int32_t eresponse = BSBehaviorGraphSwapSingleton_IsSubGraphLoaded(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, arAnimGraph, &d[ui], &arr->ePriorityC);
+        done = (eresponse != 0);
+        if (eresponse == 2) {
             uint32_t size = arr->base.size;
             uint32_t count = 1;
-            uint32_t rem = size - i - 1;
+            uint32_t rem = size - ui - 1;
             if (rem < count) {
                 count = rem;
             }
             uint32_t src = size - count;
             uint64_t* d2 = (arr->capacity & 0x80000000) ? arr->local : arr->heap;
-            arr->base.MoveItems(d2, i, src, count, sizeof(uint64_t));
+            arr->base.MoveItems(d2, ui, src, count, sizeof(uint64_t));
             arr->base.size--;
-        } else if (res == 1) {
+        } else if (eresponse == 1) {
             arr->bLoaded = 0;
         }
     }
@@ -4321,9 +4321,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }

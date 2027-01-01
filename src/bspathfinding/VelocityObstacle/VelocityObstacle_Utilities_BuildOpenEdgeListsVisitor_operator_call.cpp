@@ -203,32 +203,32 @@ BSContainer::ForEachResult BuildOpenEdgeListsVisitor::operator()(BSNavmesh* apMe
         if (BSNavmeshMath::DoCircleAndSegmentIntersect(Center, fRadius, v0, v1)) {
             if (!bFacingOnly || BSNavmeshMath::IsPointLeft(v0, v1, Center)) {
                 BSFastNavmeshVertHandle vert0(apMesh, ivert0);   // src: reasoned (the edge's first vertex handle)
-                BSFastNavmeshVertHandle vert1(apMesh, ivert1);   // src: reasoned (the edge's second vertex handle)
+                BSFastNavmeshVertHandle hvert1(apMesh, ivert1);   // src: reasoned (the edge's second vertex handle)
                 uint32_t iEnd = (uint32_t)-1;   // src: reasoned (the list that ends at vert0)
                 for (uint32_t i = 0; i < rEdgeLists.size && iEnd == (uint32_t)-1; ++i) {
                     BSScrapArray<BSFastNavmeshVertHandle>* pList = rEdgeLists[i];   // src: reasoned
                     if ((*pList)[pList->size - 1] == vert0)
                         iEnd = i;
                 }
-                uint32_t iStart = (uint32_t)-1;   // src: reasoned (the list that starts at vert1)
-                for (uint32_t i = 0; i < rEdgeLists.size && iStart == (uint32_t)-1; ++i) {
-                    if ((*rEdgeLists[i])[0] == vert1)
-                        iStart = i;
+                uint32_t isecondVertListIndex = (uint32_t)-1;   // src: reasoned (the list that starts at hvert1)
+                for (uint32_t i = 0; i < rEdgeLists.size && isecondVertListIndex == (uint32_t)-1; ++i) {
+                    if ((*rEdgeLists[i])[0] == hvert1)
+                        isecondVertListIndex = i;
                 }
                 if (iEnd != (uint32_t)-1) {
-                    if (iStart != (uint32_t)-1) {
-                        rEdgeLists[iStart]->AppendTo(*rEdgeLists[iEnd]);
-                        delete rEdgeLists[iStart];
-                        rEdgeLists.RemoveFast(iStart);
+                    if (isecondVertListIndex != (uint32_t)-1) {
+                        rEdgeLists[isecondVertListIndex]->AppendTo(*rEdgeLists[iEnd]);
+                        delete rEdgeLists[isecondVertListIndex];
+                        rEdgeLists.RemoveFast(isecondVertListIndex);
                     } else {
-                        rEdgeLists[iEnd]->Add(vert1);
+                        rEdgeLists[iEnd]->Add(hvert1);
                     }
-                } else if (iStart != (uint32_t)-1) {
-                    rEdgeLists[iStart]->Insert(0, BSFastNavmeshVertHandle(apMesh, ivert0));   // Q14: a fresh handle here (not vert0) gives the game's r12/r13 choice for the two vertex numbers
+                } else if (isecondVertListIndex != (uint32_t)-1) {
+                    rEdgeLists[isecondVertListIndex]->Insert(0, BSFastNavmeshVertHandle(apMesh, ivert0));   // Q14: a fresh handle here (not vert0) gives the game's r12/r13 choice for the two vertex numbers
                 } else {
                     BSScrapArray<BSFastNavmeshVertHandle>* pList = new BSScrapArray<BSFastNavmeshVertHandle>(32);   // src: reasoned
                     pList->Add(vert0);
-                    pList->Add(vert1);
+                    pList->Add(hvert1);
                     rEdgeLists.Add(pList);
                 }
             }

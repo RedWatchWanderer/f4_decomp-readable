@@ -356,9 +356,9 @@ extern float DEG_TO_RAD_ThirdPersonState;
 void ThirdPersonState::UpdateOffsets()
 {
     if (fCurrentZoomOffset != fTargetZoomOffset) {
-        const float fSpeed = bIronSights ? f3rdPersonAimDollySpeed_uValue_str : fMouseWheelZoomSpeed_G_uValue_str;
+        const float fzoomSpeed = bIronSights ? f3rdPersonAimDollySpeed_uValue_str : fMouseWheelZoomSpeed_G_uValue_str;
         const float fFrameTime = appTimer_fDelta;
-        const float fdelta = fFrameTime * fSpeed * BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
+        const float fdelta = fFrameTime * fzoomSpeed * BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
         if (fabsf(fdelta) > fabsf(fTargetZoomOffset - fCurrentZoomOffset))
             fCurrentZoomOffset = fTargetZoomOffset;
         else if (fTargetZoomOffset < fCurrentZoomOffset)
@@ -400,8 +400,8 @@ void ThirdPersonState::UpdateOffsets()
     }
 
     if (CurrentShoulderOffset != TargetShoulderOffset) {
-        float fSpeed = bIronSights ? f3rdPersonAimDollySpeed_uValue_str : fShoulderDollySpeed_G_uValue_str;
-        NiPoint3 deltaVec = (TargetShoulderOffset - CurrentShoulderOffset) * fSpeed * appTimer_fDelta;
+        float fdollySpeed = bIronSights ? f3rdPersonAimDollySpeed_uValue_str : fShoulderDollySpeed_G_uValue_str;
+        NiPoint3 deltaVec = (TargetShoulderOffset - CurrentShoulderOffset) * fdollySpeed * appTimer_fDelta;
         NiPoint3 kDiff = TargetShoulderOffset - CurrentShoulderOffset;
         if (deltaVec.x * deltaVec.x + deltaVec.y * deltaVec.y + deltaVec.z * deltaVec.z > kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z)
             CurrentShoulderOffset = TargetShoulderOffset;

@@ -183,9 +183,9 @@ struct BSThreadStagesManager {
 
 extern "C" bool BSThreadStagesManager_Test(const BSThreadStagesManager* self, uint32_t auiThread, uint32_t auiStage)
 {
-    BSThreadStages* inner = self->pElements[auiThread];
-    if (inner != nullptr) {
-        void* handle = inner->pElements[auiStage];
+    BSThreadStages* pse = self->pElements[auiThread];
+    if (pse != nullptr) {
+        void* handle = pse->pElements[auiStage];
         return WaitForSingleObject(handle, 0) == 0;
     }
     return true;

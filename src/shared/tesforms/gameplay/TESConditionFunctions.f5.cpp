@@ -254,10 +254,10 @@ public:
 bool Script::IsPlayerInConversationConditionFunction(ConditionCheckParams &arData, void *, void *,
                                                      float &afReturnValue) {
   afReturnValue = 0.0f;
-  BGSScene *pScene = arData.pActionRef->QCurrentScene();
-  if (pScene) {
-    RefSmartPointer spspeaker(pScene->GetLastSpeaker());
-    RefSmartPointer splistener(pScene->GetLastTarget());
+  BGSScene *pscene = arData.pActionRef->QCurrentScene();
+  if (pscene) {
+    RefSmartPointer spspeaker(pscene->GetLastSpeaker());
+    RefSmartPointer splistener(pscene->GetLastTarget());
 
     if (spspeaker && splistener && (PlayerCharacter::GetSingleton() == spspeaker || PlayerCharacter::GetSingleton() == splistener)) {
       afReturnValue = 1.0f;

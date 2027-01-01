@@ -515,7 +515,7 @@ bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
     const bool bPlayerDyingOrDead = pPlayer_2 &&
         (pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DYING ||
          pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
-    const bool bWorkshopEnabled = Workshop::QEnabled();
+    const bool inWorkbench = Workshop::QEnabled();
     bool bHasQuickContainerEvent = false;
     {
         BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData quickContainerEvent =
@@ -523,7 +523,7 @@ bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
         bHasQuickContainerEvent = quickContainerEvent.OptionalValue.QHasValue();
     }
 
-    return bCanHandleEvent && !bPlayerDyingOrDead && !bWorkshopEnabled && !bHasQuickContainerEvent &&
+    return bCanHandleEvent && !bPlayerDyingOrDead && !inWorkbench && !bHasQuickContainerEvent &&
         (apEvent->QUserEvent() == UserEvents::QQuickkeys() ||
          apEvent->QUserEvent() == UserEvents::QQuickkeyUp() ||
          apEvent->QUserEvent() == UserEvents::QQuickkeyDown() ||
@@ -677,7 +677,7 @@ public:
 bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
     const PipboyObject* quickkeyEntry = GetQuickkeyInvEntry(aQuickkeyIndex);
-    bool equipped = false;
+    bool success = false;
     if (quickkeyEntry) {
         const unsigned int currentQuickkey = GetCurrentWeaponQuickkey();
         if (currentQuickkey <= kQuickkeyCount - 1) {
@@ -687,7 +687,7 @@ bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
 
         const unsigned int handleID = quickkeyEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
         const PipboyArray* stacks = quickkeyEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
-        const unsigned int stackIndex = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
+        const unsigned int uistackID = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
         const TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
         const bool bstimpak = object == SuperStimpakObject_pForm || object == StimpakObject_pForm;
         if (!AllowStimpakUse) {
@@ -707,14 +707,14 @@ bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
         }
         {
             const InventoryInterface::Handle handle(handleID);
-            equipped = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, stackIndex, nullptr, false, false);
+            success = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, uistackID, nullptr, false, false);
         }
         PlayerCharacter* player = pPlayer_2;
         if (AIProcess* process = player->currentProcess)
             process->Update3dModel(player, true);
     }
 done:
-    return equipped;
+    return success;
 }
 }   // namespace ns_FavoritesManager_UseQuickkeyItem
 
@@ -865,14 +865,14 @@ void FavoritesManager::QueueBufferedGeometry(int aStoredSlot) {
   if (quickkeyEntry) {
     unsigned handleID = quickkeyEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->value;
     const PipboyArray *stackIDs = quickkeyEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
-    unsigned stackID = static_cast<const PipboyPrimitiveValue<unsigned int> *>(stackIDs->Elements[0])->value;
-    TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
-    if (object && object->cFormType == 43) {
-      TBO_InstanceData *instance = pPlayer_2->GetInventoryItemInstanceData(object, stackID);
+    unsigned uistackID = static_cast<const PipboyPrimitiveValue<unsigned int> *>(stackIDs->Elements[0])->value;
+    TESBoundObject *pcurrentObj = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
+    if (pcurrentObj && pcurrentObj->cFormType == 43) {
+      TBO_InstanceData *instance = pPlayer_2->GetInventoryItemInstanceData(pcurrentObj, uistackID);
       spBufferedFavGeometryA[aStoredSlot] = new QueuedFile(IO_TASK_PRIORITY_DEFAULT, 0, true);
       BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(
           IO_TASK_PRIORITY_DEFAULT, spBufferedFavGeometryA[aStoredSlot]);
-      object->preloadable.QueueModelsImpl(queued, IO_TASK_PRIORITY_DEFAULT, spBufferedFavGeometryA[aStoredSlot],
+      pcurrentObj->preloadable.QueueModelsImpl(queued, IO_TASK_PRIORITY_DEFAULT, spBufferedFavGeometryA[aStoredSlot],
                                           instance);
     }
   }
@@ -2256,12 +2256,12 @@ UI_MESSAGE_RESULTS FavoritesMenu::ProcessMessage(UIMessage& arMessage)
     case UI_MESSAGE_SHOW: {
         Scaleform::GFx::Value favCross;
         MenuObj.GetMember("Cross_mc", &favCross);
-        for (uint32_t i = 0; i < 12; ++i) {
+        for (uint32_t entryIdx = 0; entryIdx < 12; ++entryIdx) {
             Scaleform::GFx::Value entryClip;
-            Scaleform::GFx::Value entryIdxVal(i);
+            Scaleform::GFx::Value entryIdxVal(entryIdx);
             favCross.Invoke("GetEntryClip", &entryClip, &entryIdxVal, 1);
             if (entryClip.IsDisplayObject()) {
-                std::unique_ptr<BSGFxShaderFXTarget>& rTarget = FavEntryClipTargets[i];
+                std::unique_ptr<BSGFxShaderFXTarget>& rTarget = FavEntryClipTargets[entryIdx];
                 rTarget = std::unique_ptr<BSGFxShaderFXTarget>(new BSGFxShaderFXTarget(entryClip));
                 ShaderFXObjectsA.Add(rTarget.get());
             }
@@ -2772,12 +2772,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_11cf885d(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_11cf885d(pcontainer, &pair);
         }
     }
 }

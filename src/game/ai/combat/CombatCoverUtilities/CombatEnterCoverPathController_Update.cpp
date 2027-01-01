@@ -932,8 +932,8 @@ void CombatEnterCoverPathController::Update(CombatPath* apPath)
         }
         else
         {
-            float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(spactor, spCoverLocation->QCurrentCoverLocation());
-            if (fDistanceSquared < fEnterCoverDistance * fEnterCoverDistance)
+            float fdistanceSquared = CombatUtilities::CalculateDistanceSquared(spactor, spCoverLocation->QCurrentCoverLocation());
+            if (fdistanceSquared < fEnterCoverDistance * fEnterCoverDistance)
             {
                 ActorState* pActorState = spactor; // Q14: the actor's state, kept for the bytes (the PDB lists no such local); 805 B with it (exact), 808 B without it with 618 bytes differing
                 float fSpeedFactor = pActorState->GetStance() >= STANCE_COVER_VERY_LOW && pActorState->GetStance() <= STANCE_COVER_HIGH ? fCombatCoverEnterDistanceSpeedMultMax_uValue_str : fCombatCoverEnterDistanceSpeedMultMin_uValue_str;
@@ -941,7 +941,7 @@ void CombatEnterCoverPathController::Update(CombatPath* apPath)
                 float fEnterSpeed = pActorState->DoGetCurrentSpeed() * fSpeedFactor;
                 if (fEnterSpeed <= fMinEnterDistance)
                     fEnterSpeed = fMinEnterDistance;
-                if (fDistanceSquared < fEnterSpeed * fEnterSpeed)
+                if (fdistanceSquared < fEnterSpeed * fEnterSpeed)
                 {
                     if (spDisableAimController)
                         spDisableAimController = 0;
@@ -949,7 +949,7 @@ void CombatEnterCoverPathController::Update(CombatPath* apPath)
                 }
             }
             else if (spCoverLocation->HasCoverStance() && !(spactor->GetStance() >= STANCE_COVER_VERY_LOW && spactor->GetStance() <= STANCE_COVER_HIGH) &&
-                fDistanceSquared > fCoverSprintDistanceMin * fCoverSprintDistanceMin && fDistanceSquared < fCoverSprintDistanceMax * fCoverSprintDistanceMax)
+                fdistanceSquared > fCoverSprintDistanceMin * fCoverSprintDistanceMin && fdistanceSquared < fCoverSprintDistanceMax * fCoverSprintDistanceMax)
             {
                 IMovementSetSprinting* pquery = spactor->QMovementControllerNPC()->GetInterface<IMovementSetSprinting>();
                 if (pquery && pquery->CanSprint())

@@ -93,7 +93,7 @@ namespace
 template <class Functor>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(Functor& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
 
     const Stack* pstack = spStackData.get();
     do
@@ -101,10 +101,10 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(Functor& arFunctor) co
         if (pstack == NULL)
             break;
 
-        eResult = arFunctor(*pstack);
+        eresult = arFunctor(*pstack);
         pstack = pstack->spNextStack;
-    } while (eResult == BSContainer::kContinue);
-    return eResult;
+    } while (eresult == BSContainer::kContinue);
+    return eresult;
 }
 
 template BSContainer::ForEachResult BGSInventoryItem::ForEachStack<HealthiestBatteryCollector>(HealthiestBatteryCollector& arFunctor) const;

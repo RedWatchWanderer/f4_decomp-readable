@@ -50,20 +50,20 @@ public:
 // src: PC_PDB_2019 0x140ce50b0
 bool BGSSaveLoadGlobalData::LoadGlobalData(uint32_t auiGlobalDataType, BGSSaveLoadFile* apFile) {
     LoadStorageWrapper kstorage(*apFile);
-    bool loaded = false;
+    bool bretVal = false;
     switch (auiGlobalDataType) {
     case 9:
-        loaded = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->LoadGame(kstorage);
+        bretVal = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->LoadGame(kstorage);
         break;
     case 1001:
         BSTSingletonSDMBase_pinstanceS_GameVM->LoadGame(kstorage);
-        loaded = true;
+        bretVal = true;
         break;
     default:
         SaveGameWarning("Unknown global data type %u in LoadGlobalData()", auiGlobalDataType);
         break;
     }
-    return loaded;
+    return bretVal;
 }
 }   // namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile_2
 

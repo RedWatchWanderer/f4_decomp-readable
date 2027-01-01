@@ -140,11 +140,11 @@ BSMultiBoundShape* BGSPrimitiveBox::MakeMultiBoundShape(const NiPoint3& akAngle)
         bRotated = true;
     if (bRotated)
     {
-        BSMultiBoundOBB* pOBB = new BSMultiBoundOBB(NiPoint3_ZERO, Radii, NiMatrix3_IDENTITY);
+        BSMultiBoundOBB* pshape = new BSMultiBoundOBB(NiPoint3_ZERO, Radii, NiMatrix3_IDENTITY);
         NiMatrix3 mat;
         mat.FromEulerAnglesXYZ(akAngle.x, akAngle.y, akAngle.z);
-        pOBB->kAxis = mat;
-        return pOBB;
+        pshape->kAxis = mat;
+        return pshape;
     }
     return new BSMultiBoundAABB(NiPoint3_ZERO, Radii);
 }

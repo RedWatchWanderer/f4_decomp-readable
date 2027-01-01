@@ -340,13 +340,13 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
     MemoryContextTracker kTracker(0x65);
     NiPointer<TESObjectREFR> sparmorFurniture;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hArmorFurniture, sparmorFurniture);
-    PROCESS_TYPE eprocessType = aProcessTypeOverride;
-    if (eprocessType == PROCESS_TYPE_NONE)
-        eprocessType = Actor_GetProcessLevel(&arWearer);
+    PROCESS_TYPE processLevel = aProcessTypeOverride;
+    if (processLevel == PROCESS_TYPE_NONE)
+        processLevel = Actor_GetProcessLevel(&arWearer);
     if (sparmorFurniture)
     {
         arWearer.spExtraList.pPtr->SetPowerArmorState(6);
-        if (arWearer.pCurrentProcess && arWearer.pCurrentProcess->GetOccupiedFurniture().iBits == BSUntypedPointerHandle_21_5_hNull && eprocessType == PROCESS_TYPE_HIGH)
+        if (arWearer.pCurrentProcess && arWearer.pCurrentProcess->GetOccupiedFurniture().iBits == BSUntypedPointerHandle_21_5_hNull && processLevel == PROCESS_TYPE_HIGH)
         {
             Actor_DisableCollision(&arWearer);
             NiPointer<Actor> spcameraTarget;
@@ -381,7 +381,7 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
         arWearer.SetActorValue(rbatteryValue, 0.0f);
         Actor_DeleteModifiers(&arWearer, *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY);
 
-        if (eprocessType > PROCESS_TYPE_HIGH)
+        if (processLevel > PROCESS_TYPE_HIGH)
         {
             arWearer.spExtraList.pPtr->AddBadPositionExtra();
             FinalizePowerArmorExit(arWearer);

@@ -220,8 +220,8 @@ void NavMesh::InitItemImpl()
     {
         const BSNavmeshCoverEdge& coverEdge = QCoverEdge(i);
         uint16_t vertexA = (coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) ? 0xffff : coverEdge.usVertexA;
-        uint16_t vertexB = (coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) ? 0xffff : coverEdge.usVertexB;
-        valid = (vertexA < Vertices.size || vertexA == 0xffff) && (vertexB < Vertices.size || vertexB == 0xffff);
+        uint16_t usrightVertexIndex = (coverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) ? 0xffff : coverEdge.usVertexB;
+        valid = (vertexA < Vertices.size || vertexA == 0xffff) && (usrightVertexIndex < Vertices.size || usrightVertexIndex == 0xffff);
     }
 
     for (uint16_t i = 0; i < Triangles.size && valid; ++i)
@@ -345,15 +345,15 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
 
     unsigned chunkSize = apFile->m_actualChunkSize;
     MemoryManager::AutoScrapBuffer autoBuffer(chunkSize, 8);
-    char *pointer = static_cast<char *>(autoBuffer.pPtr);
-    apFile->GetChunkData(pointer, chunkSize);
-    char *end = pointer + chunkSize;
-    while (pointer < end) {
-        unsigned formID = *reinterpret_cast<unsigned *>(pointer);
-        pointer += sizeof(formID);
+    char *pcurrent = static_cast<char *>(autoBuffer.pPtr);
+    apFile->GetChunkData(pcurrent, chunkSize);
+    char *pend = pcurrent + chunkSize;
+    while (pcurrent < pend) {
+        unsigned formID = *reinterpret_cast<unsigned *>(pcurrent);
+        pcurrent += sizeof(formID);
         TESForm_AddCompileIndex(formID, apFile);
-        unsigned short count = *reinterpret_cast<unsigned short *>(pointer);
-        pointer += sizeof(count);
+        unsigned short count = *reinterpret_cast<unsigned short *>(pcurrent);
+        pcurrent += sizeof(count);
         void *memory = MemoryManager::Instance().Allocate(sizeof(UShortArray), 0, false);
         UShortArray *array = memory ? new (memory) UShortArray : 0;
         unsigned hash = PrecutTable::Hash(formID);
@@ -408,8 +408,8 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
         if (count) {
             Resize(*array, count);
             unsigned bytes = count * 2u;
-            memcpy_s(array->data, bytes, pointer, bytes);
-            pointer += bytes;
+            memcpy_s(array->data, bytes, pcurrent, bytes);
+            pcurrent += bytes;
         }
     }
 }

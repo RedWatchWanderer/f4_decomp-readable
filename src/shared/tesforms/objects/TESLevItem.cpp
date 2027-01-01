@@ -529,9 +529,9 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
         if (plastload_TESLevItem) {
           MemoryContext context(0x62);
           void *memory = MemoryManager::Instance().Allocate(sizeof(ContainerItemExtra), 0, false);
-          ContainerItemExtra *extra = memory ? new (memory) ContainerItemExtra : 0;
-          ContainerItemExtra_Load(extra, apFile);
-          plastload_TESLevItem->pItemExtra = extra;
+          ContainerItemExtra *pextra = memory ? new (memory) ContainerItemExtra : 0;
+          ContainerItemExtra_Load(pextra, apFile);
+          plastload_TESLevItem->pItemExtra = pextra;
         }
         break;
       }
@@ -660,30 +660,30 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_TESLevItem_pt
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        BSFixedStringCS_dtor(&entry->Value);
+                        pentry->pNext = 0;
+                        BSFixedStringCS_dtor(&pentry->Value);
                     } else {
-                        entry->pNext = 0;
-                        BSFixedStringCS_dtor(&entry->Value);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        BSFixedStringCS_dtor(&pentry->Value);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -846,16 +846,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString*
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_TESLevItem(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString), entry, sizeof(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_TESLevItem(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -1288,21 +1288,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_TESLevItem_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESLevItem_2
 
@@ -1530,24 +1530,24 @@ void BSTScatterTableBase_Rehash_TESLevItem_BGSLocalizedString(unsigned char* tab
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

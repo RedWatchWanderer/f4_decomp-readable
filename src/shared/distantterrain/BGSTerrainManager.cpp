@@ -179,15 +179,15 @@ void BGSTerrainManager::BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t&
     point.z = 0.0f;
     if (!pRootNode)
         return;
-    CellObject* object = pRootNode->BGSTerrainNode_GetNodeForPoint(point, iMaxLevel);
-    if (!object)
+    CellObject* pnode = pRootNode->BGSTerrainNode_GetNodeForPoint(point, iMaxLevel);
+    if (!pnode)
         return;
     BSSpinLock* spinLock = &ImmediateUpdateLock;
     BSSpinLock_Lock(spinLock, 0);
     bool found = false;
     for (uint32_t i = 0; i < ImmediateUpdates.size; ++i)
     {
-        if (static_cast<CellObject**>(ImmediateUpdates.data)[i] == object)
+        if (static_cast<CellObject**>(ImmediateUpdates.data)[i] == pnode)
             found = true;
     }
     if (!found)
@@ -196,8 +196,8 @@ void BGSTerrainManager::BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t&
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array);
         uint32_t index = array.AddUninitialized(functor, array.capacity, sizeof(CellObject*));
         if (index != 0xFFFFFFFF)
-            new (static_cast<CellObject**>(array.data) + index) CellObject*(object);
-        object->uiNodeState |= 0x1000;
+            new (static_cast<CellObject**>(array.data) + index) CellObject*(pnode);
+        pnode->uiNodeState |= 0x1000;
     }
     spinLock->Unlock();
 }
@@ -1840,11 +1840,11 @@ void BSResource_EntryBucketQueue_Process_lambda_bfd1e5af(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1853,12 +1853,12 @@ void BSResource_EntryBucketQueue_Process_lambda_bfd1e5af(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -1914,11 +1914,11 @@ void BSResource_EntryBucketQueue_Process_lambda_bfe0b102(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1927,12 +1927,12 @@ void BSResource_EntryBucketQueue_Process_lambda_bfe0b102(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -1988,11 +1988,11 @@ void BSResource_EntryBucketQueue_Process_lambda_ea97aef0(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -2001,12 +2001,12 @@ void BSResource_EntryBucketQueue_Process_lambda_ea97aef0(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -2238,15 +2238,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Add
 

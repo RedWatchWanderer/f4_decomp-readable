@@ -566,9 +566,9 @@ struct BGSPackageDataRefOLD {
 
 extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
 {
-    void* obj = TESForm_GetFormByNumericID(self->field10);
-    if (obj != nullptr) {
-        TESObjectREFR* pref = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<TESForm*>(obj)->IsReference());
+    void* pform = TESForm_GetFormByNumericID(self->field10);
+    if (pform != nullptr) {
+        TESObjectREFR* pref = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<TESForm*>(pform)->IsReference());
         if (pref != nullptr) {
             if ((pref->m_uiRefCount & 0x3FF) != 0) {
                 uint32_t out;
@@ -1683,8 +1683,8 @@ public:
 // src: PC_PDB_2019 0x1406aa280
 void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile)
 {
-    uint32_t eChunk = TESFile_GetTESChunk(apFile);
-    if (eChunk == 0x41445450)
+    uint32_t echunkID = TESFile_GetTESChunk(apFile);
+    if (echunkID == 0x41445450)
     {
         PACK_TARG_FILE_ALT PTData;
         memset(&PTData, 0, sizeof(PTData));
@@ -1694,7 +1694,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile)
         *Pointer = *PackageTarget_ctor_PACK_TARG_FILE_ALT(&kTemp, &PTData);
         PackageTarget_dtor(&kTemp);
     }
-    else if (eChunk == 0x54445450)
+    else if (echunkID == 0x54445450)
     {
         PACK_TARG_FILE PTData;
         memset(&PTData, 0, sizeof(PTData));
@@ -1774,8 +1774,8 @@ void UnitTestBGSPackageDataFactory() {
   PackageDataList.BGSPackageDataList_ctor();
   ValueInterface *value = 0;
   BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataRefTypeName_2, value);
-  ReferenceValue *reference = static_cast<ReferenceValue *>(value);
-  PackageDataList.BGSPackageDataList_Add(static_cast<ValueInterface *>(reference), 255);
+  ReferenceValue *plocData = static_cast<ReferenceValue *>(value);
+  PackageDataList.BGSPackageDataList_Add(static_cast<ValueInterface *>(plocData), 255);
   ValueInterface *integer = 0;
   BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataIntTypeName, integer);
   PackageDataList.BGSPackageDataList_Add(integer, 255);
@@ -5237,8 +5237,8 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTyp
     if (pvalidSource == nullptr) {
         return;
     }
-    void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pvalidSource) + 0x10);
-    if (rsi == nullptr) {
+    void* psourcePtr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pvalidSource) + 0x10);
+    if (psourcePtr == nullptr) {
         return;
     }
     void* rdi = self->Pointer;
@@ -5258,7 +5258,7 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTyp
         rbx = PackageTarget_ctor(rax);
     }
     self->Pointer = rbx;
-    PackageTarget_Copy(rbx, rsi);
+    PackageTarget_Copy(rbx, psourcePtr);
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTypeName
 
@@ -5302,13 +5302,13 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
     if (pvalidSource != 0)
     {
         void* value10 = 0;
-        void* value11 = pvalidSource->Pointer;
-        if (value11 != 0)
+        void* psourcePtr = pvalidSource->Pointer;
+        if (psourcePtr != 0)
         {
-            void* value4 = value11;
+            void* value4 = psourcePtr;
             if (apArg1->m10 != 0)
             {
-                void* value2 = value11;
+                void* value2 = psourcePtr;
                 apArg1->m10->vf0(0 + 1);
                 value4 = value2;
             }
@@ -5326,7 +5326,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
             apArg1->m10 = (PackageLocation*)value8;
             PackageLocation_Copy(value8, value4, 0);
             value10 = value8;
-            value11 = value4;
+            psourcePtr = value4;
         }
         value12 = value10;
     }
@@ -6540,16 +6540,16 @@ void BSTScatterTableBase_Rehash_IPackageData(void* self)
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(self, *reinterpret_cast<void**>(base + 0x1818), hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IPackageData

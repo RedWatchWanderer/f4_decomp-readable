@@ -412,9 +412,9 @@ bool TESLevSpell::Load(TESFile* apFile)
                     if (plastload_TESLevSpell)
                     {
                         AutoMemContext memContext(MC_GAME_FORMS, false, __FILE__, __LINE__);
-                        ContainerItemExtra* pExtra = new ContainerItemExtra;
-                        pExtra->Load(apFile);
-                        plastload_TESLevSpell->pItemExtra = pExtra;
+                        ContainerItemExtra* pextra = new ContainerItemExtra;
+                        pextra->Load(apFile);
+                        plastload_TESLevSpell->pItemExtra = pextra;
                     }
                     break;
                 }

@@ -701,8 +701,8 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
         float farea = static_cast<float>(apDominantEffect->GetArea()) * fUnitsPerFoot;
         if (farea > 0.0f)
         {
-            float fHalf = farea * 0.5f;
-            NiPoint3 kExtent(fHalf, fHalf, fHalf);
+            float fareahalf = farea * 0.5f;
+            NiPoint3 kExtent(fareahalf, fareahalf, fareahalf);
             hkAabb aabb;
             // Q14: the lower corner as the negated extent plus the source location
             NI2HK(-kExtent + arSourceLoc, aabb.m_min);
@@ -718,12 +718,12 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
                 MagicSystem::CastingType eCastingType = apDominantEffect->GetCastingType();
                 MagicSystem::Delivery eDelivery = apDominantEffect->GetDelivery();
                 float fBaseCost = apDominantEffect->pEffectSetting->data.fBaseCost;
-                float fCost = MagicFormulas::GetMagicEffectCost(fBaseCost, apDominantEffect->GetArea(), apDominantEffect->GetDuration(), apDominantEffect->GetMagnitude(), eDelivery == MagicSystem::AIMED, eCastingType == MagicSystem::CONCENTRATION);
+                float fspellCost = MagicFormulas::GetMagicEffectCost(fBaseCost, apDominantEffect->GetArea(), apDominantEffect->GetDuration(), apDominantEffect->GetMagnitude(), eDelivery == MagicSystem::AIMED, eCastingType == MagicSystem::CONCENTRATION);
                 for (int i = 0; i < collector.m_hits.getSize(); ++i)
-                    ExplodeHitBody(&collector.getHits()[i], apCell->GetHavokWorld(), arSourceLoc, apDominantEffect, fCost);
+                    ExplodeHitBody(&collector.getHits()[i], apCell->GetHavokWorld(), arSourceLoc, apDominantEffect, fspellCost);
             }
 
-            Actor* pCaster = GetCasterAsActor();
+            Actor* pcasterActor = GetCasterAsActor();
             for (uint32_t i = 0; i < arTargetList.size; ++i)
             {
                 TESObjectREFR* pRef = arTargetList[i];
@@ -731,12 +731,12 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
                 if (pActor)
                 {
                     NiPointer<Actor> spActor(pActor);
-                    if (pActor != pCaster && pActor->Get3D() && !(pActor->GetDistanceSqFromPoint(arSourceLoc) > farea * farea) && !pActor->IsDead(false) && !pActor->GetGhost() && CheckWillKill(pActor, apSpell))
+                    if (pActor != pcasterActor && pActor->Get3D() && !(pActor->GetDistanceSqFromPoint(arSourceLoc) > farea * farea) && !pActor->IsDead(false) && !pActor->GetGhost() && CheckWillKill(pActor, apSpell))
                         ExplodeActor(pActor, arSourceLoc, apDominantEffect);
                 }
             }
 
-            if (pPlayer_2 && pPlayer_2 != pCaster && pPlayer_2->Get3D() && !(pPlayer_2->GetDistanceFromPoint(arSourceLoc) > farea * farea) && !pPlayer_2->IsDead(false) && !pPlayer_2->GetGhost() && CheckWillKill(pPlayer_2, apSpell))
+            if (pPlayer_2 && pPlayer_2 != pcasterActor && pPlayer_2->Get3D() && !(pPlayer_2->GetDistanceFromPoint(arSourceLoc) > farea * farea) && !pPlayer_2->IsDead(false) && !pPlayer_2->GetGhost() && CheckWillKill(pPlayer_2, apSpell))
                 ExplodeActor(pPlayer_2, arSourceLoc, apDominantEffect);
         }
     }

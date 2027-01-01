@@ -748,17 +748,17 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj
 {
     uint32_t cap = self->iAllocSize;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    uint32_t idx = self->array.AddUninitialized(f, cap, 8);
-    if (idx != 0xFFFFFFFFu) {
+    uint32_t iindex = self->array.AddUninitialized(f, cap, 8);
+    if (iindex != 0xFFFFFFFFu) {
         void* data = self->pBuffer;
-        void** slot = (void**)((char*)data + (uint64_t)idx * 8);
+        void** slot = (void**)((char*)data + (uint64_t)iindex * 8);
         if (slot) {
             *slot = obj;
             if (obj)
                 _InterlockedIncrement((long*)((char*)obj + 8));
         }
     }
-    return idx;
+    return iindex;
 }
 
 // @f4 0x14005cf10  bscore/BSTArray.inl:629
@@ -788,9 +788,9 @@ extern "C" void BSTArray_ConstructItems_hknpShape(ArrayContainer* container, uin
 uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(ArrayContainer* container, hkReferencedObject** aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&container->allocator);
-    uint32_t index = container->array.AddUninitialized(functor, container->allocator.capacity, 8);
+    uint32_t iindex = container->array.AddUninitialized(functor, container->allocator.capacity, 8);
 
-    if (index != 0xFFFFFFFFu) {
+    if (iindex != 0xFFFFFFFFu) {
         hkReferencedObject* object = *aP0;
         if (object != nullptr) {
             if (object->refCount.memSizeAndFlags != 0) {
@@ -803,7 +803,7 @@ uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShap
             }
         }
         hkReferencedObject* stored = *aP0;
-        BSTArray_ConstructItems_hknpShape(container, index, 1, &stored);
+        BSTArray_ConstructItems_hknpShape(container, iindex, 1, &stored);
     }
 
     hkReferencedObject* oldObject = *aP0;
@@ -820,7 +820,7 @@ uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShap
         }
     }
     *aP0 = nullptr;
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape
 

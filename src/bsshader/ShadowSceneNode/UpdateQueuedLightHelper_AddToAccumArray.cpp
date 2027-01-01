@@ -678,21 +678,21 @@ void UpdateQueuedLightHelper(ShadowSceneNode* apSSNode, BSLight* apSSLight, BSTA
             NiTListIterator kPos = spRoom->kPortalList.GetHeadPos();
             while (kPos)
             {
-                BSPortal* pPortal = spRoom->kPortalList.GetNext(kPos);
-                if (!pPortal)
+                BSPortal* pportal = spRoom->kPortalList.GetNext(kPos);
+                if (!pportal)
                     continue;
 
-                if (Find(pPortal->spSharedGeometry->kLights, apSSLight) == 0xFFFFFFFF)
-                    pPortal->spSharedGeometry->kLights.Add(apSSLight);
-                if (Find(apSSLight->kPortals, pPortal) == 0xFFFFFFFF)
-                    apSSLight->kPortals.Add(pPortal);
-                BSPortalSharedNode* pSharedNode = pPortal->spSharedGeometry;
+                if (Find(pportal->spSharedGeometry->kLights, apSSLight) == 0xFFFFFFFF)
+                    pportal->spSharedGeometry->kLights.Add(apSSLight);
+                if (Find(apSSLight->kPortals, pportal) == 0xFFFFFFFF)
+                    apSSLight->kPortals.Add(pportal);
+                BSPortalSharedNode* pSharedNode = pportal->spSharedGeometry;
                 if (Find(*apAccumA, pSharedNode) == 0xFFFFFFFF)
                     apAccumA->Add(pSharedNode);
 
-                BSCompoundFrustum* pfrustum = BSShaderManager_St->BuildSharedCompoundFrustum(pCullingProcess, pPortal);
+                BSCompoundFrustum* pfrustum = BSShaderManager_St->BuildSharedCompoundFrustum(pCullingProcess, pportal);
                 if (pfrustum)
-                    pCullingProcess->pPortalGraphEntry->SetVisibility(pPortal->spSharedGeometry, pfrustum);
+                    pCullingProcess->pPortalGraphEntry->SetVisibility(pportal->spSharedGeometry, pfrustum);
             }
         }
 
@@ -721,9 +721,9 @@ void UpdateQueuedLightHelper(ShadowSceneNode* apSSNode, BSLight* apSSLight, BSTA
 
         for (unsigned int j = 0; j < apSSNode->pBSPortalGraph->GetAlwaysRenderArrayCount(); ++j)
         {
-            NiAVObject* pObject = apSSNode->pBSPortalGraph->GetAlwaysRenderAt(j);
-            if (pObject)
-                apAccumA->Add(pObject);
+            NiAVObject* pchild = apSSNode->pBSPortalGraph->GetAlwaysRenderAt(j);
+            if (pchild)
+                apAccumA->Add(pchild);
         }
     }
     else
@@ -734,12 +734,12 @@ void UpdateQueuedLightHelper(ShadowSceneNode* apSSNode, BSLight* apSSLight, BSTA
         {
             for (; i < apSSNode->m_kChildren.GetSize(); ++i)
             {
-                NiAVObject* pChild = apSSNode->m_kChildren.GetAt(i);
-                if (pChild)
+                NiAVObject* pchild = apSSNode->m_kChildren.GetAt(i);
+                if (pchild)
                 {
-                    NiNode* pNode = pChild->IsNode();
-                    if (pNode)
-                        AddToAccumArray(apAccumA, pNode, apSSLight, pCullingProcess, abActiveOnly);
+                    NiNode* node = pchild->IsNode();
+                    if (node)
+                        AddToAccumArray(apAccumA, node, apSSLight, pCullingProcess, abActiveOnly);
                 }
             }
         }

@@ -1451,31 +1451,31 @@ void Actor::MoveHavok(bool abForceRec)
         return;
     // Q14: the controller is marked as not sharing memory with the thread lock flag, so the scale read
     // is scheduled after the flag's address computation
-    bhkCharacterController* __restrict pcharController = pCurrentProcess->GetCharController();
-    if (!pcharController)
+    bhkCharacterController* __restrict pcon = pCurrentProcess->GetCharController();
+    if (!pcon)
         return;
 
     const bool bragdoll = ShouldBeRagdolled();
     const bool bsitSleepNormal = GetSitSleepState() == SIT_SLEEP_STATE_NORMAL;
     TESObjectCELL* pcell = pParentCell;
     bhkWorld* pworld = pcell ? pcell->GetHavokWorld() : 0;
-    const bool bworldChanged = pworld != pcharController->GetbhkWorld();
-    if (bworldChanged)
+    const bool bchangingWorlds = pworld != pcon->GetbhkWorld();
+    if (bchangingWorlds)
     {
         hclBSWorld* pclothWorld = pworld ? pworld->GetClothWorld() : 0;
         BSScrapArray<NiAVObject*> avObjA(2);
         Get3D(avObjA);
         for (BSScrapArray<NiAVObject*>::iterator it = avObjA.begin(), end = avObjA.end(); it != end; ++it)
         {
-            NiAVObject* pobject = *it;
+            NiAVObject* p3d = *it;
             ClothWorldVisitor visitor = { pclothWorld };
-            if (pobject)
+            if (p3d)
             {
-                BSClothExtraData* pclothData = static_cast<BSClothExtraData*>(pobject->GetExtraData(BSClothExtraData_ExtraDataStr));
+                BSClothExtraData* pclothData = static_cast<BSClothExtraData*>(p3d->GetExtraData(BSClothExtraData_ExtraDataStr));
                 if (pclothData)
                     pclothData->SetWorld(visitor.pnewClothWorld);
                 BSVisit::BSVisitControl econtrol = BSVisit::BSVISIT_CONTINUE;
-                NiNode* pnode = pobject->IsNode();
+                NiNode* pnode = p3d->IsNode();
                 if (pnode)
                 {
                     const unsigned int uicount = pnode->GetArrayCount();
@@ -1485,12 +1485,12 @@ void Actor::MoveHavok(bool abForceRec)
             }
         }
 
-        pcharController->eWantState = GetCCWantState(*this);
+        pcon->eWantState = GetCCWantState(*this);
         const float fwaterHeight = pcell ? pcell->GetExteriorWaterHeight() : -FLT_MAX;
-        pcharController->fWaterHeight = fwaterHeight * fBS2HkScaleSC_Actor;
+        pcon->fWaterHeight = fwaterHeight * fBS2HkScaleSC_Actor;
 
         bhkWorldWriteLock lock(pworld);
-        pcharController->SetWorld(!bragdoll ? pworld : 0);
+        pcon->SetWorld(!bragdoll ? pworld : 0);
         NiQuaternion nq;
         nq.FromAngleAxisZ(-data.Angle.z);
         hkQuaternionf rot;
@@ -1498,14 +1498,14 @@ void Actor::MoveHavok(bool abForceRec)
         rot.m_vec.m_quad.m128_f32[0] = nq.m_fX;
         rot.m_vec.m_quad.m128_f32[1] = nq.m_fY;
         rot.m_vec.m_quad.m128_f32[3] = nq.m_fW;
-        pcharController->ApplyRotation(rot, true);
-        pcharController->SetPosition(data.Location);
+        pcon->ApplyRotation(rot, true);
+        pcon->SetPosition(data.Location);
         if (!bsitSleepNormal)
         {
-            CFilter filter = pcharController->GetCollisionFilterInfo();
+            CFilter filter = pcon->GetCollisionFilterInfo();
             if (filter.GetLayer() == L_CHARCONTROLLER)
                 filter.SetNoCollideWithCharController();
-            pcharController->SetCollisionFilterInfo(filter);
+            pcon->SetCollisionFilterInfo(filter);
         }
     }
 
@@ -1518,7 +1518,7 @@ void Actor::MoveHavok(bool abForceRec)
 
     bool bmoveBodies = false;
     NiAVObject* pav = TESObjectREFR::Get3D();
-    pcharController->SetSceneObject(pav);
+    pcon->SetSceneObject(pav);
     if (pCurrentProcess && pCurrentProcess->GetPoseBound())
         pCurrentProcess->GetPoseBound()->SetSceneObject(pav);
 
@@ -1531,8 +1531,8 @@ void Actor::MoveHavok(bool abForceRec)
         bhkWorldWriteLock lock(pworld);
         pCurrentProcess->GetPoseBound()->VSlot045(pworld);
         const unsigned int uigroup = GetCharControllerFilter(this).GetSystemGroup();
-        const CFilter poseFilter(COL_LAYER_TRANSPARENT_WALL, uigroup);
-        pCurrentProcess->GetPoseBound()->SetCollisionFilterInfo(poseFilter);
+        const CFilter poseBoundFilter(COL_LAYER_TRANSPARENT_WALL, uigroup);
+        pCurrentProcess->GetPoseBound()->SetCollisionFilterInfo(poseBoundFilter);
         CollisionGroupVisitor groupVisitor = { pworld, uigroup };
         BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(pav, groupVisitor);
 
@@ -1545,10 +1545,10 @@ void Actor::MoveHavok(bool abForceRec)
 
         if (!bsitSleepNormal)
         {
-            CFilter filter = pcharController->GetCollisionFilterInfo();
+            CFilter filter = pcon->GetCollisionFilterInfo();
             if (filter.GetLayer() == L_CHARCONTROLLER)
                 filter.SetNoCollideWithCharController();
-            pcharController->SetCollisionFilterInfo(filter);
+            pcon->SetCollisionFilterInfo(filter);
             bhkWorld::SetMotion(pav, hknpMotionPropertiesId::KEYFRAMED, true, true, true);
             pCurrentProcess->GetPoseBound()->VSlot045(pworld);
             KeyframedVisitor keyframedVisitor = { pworld };
@@ -1562,7 +1562,7 @@ void Actor::MoveHavok(bool abForceRec)
             BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(pav, ragdollVisitor);
         }
 
-        if (!bmoveBodies && (!bworldChanged || !bhasWorld))
+        if (!bmoveBodies && (!bchangingWorlds || !bhasWorld))
         {
             BGSBodyPartDefs::LIMB_ENUM elimb = BGSBodyPartDefs::LIMB_18;
             NiAVObject* pobject = ActorUtils::GetBodyPart3D(*this, elimb, false, false);

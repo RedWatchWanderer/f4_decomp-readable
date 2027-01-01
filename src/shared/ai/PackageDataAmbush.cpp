@@ -53,9 +53,9 @@ Object3* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
 {
-    Object3* result = (Object3*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESAmbushPackageData_RTTI_Type_Descriptor, 0));
+    Object3* pcopy = (Object3*)(RTDynamicCast(apCopy, 0, TESPackageData_RTTI_Type_Descriptor, TESAmbushPackageData_RTTI_Type_Descriptor, 0));
     void* value9 = 0;
-    if (result != 0)
+    if (pcopy != 0)
     {
         if (apArg1->m8 != 0)
         {
@@ -63,7 +63,7 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
             apArg1->m8 = 0;
         }
         void* value8 = 0;
-        if (result->m8 != 0)
+        if (pcopy->m8 != 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -77,7 +77,7 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
                 value6 = result5;
             }
             apArg1->m8 = (PackageLocation*)value6;
-            PackageLocation_Copy(value6, result->m8, 0);
+            PackageLocation_Copy(value6, pcopy->m8, 0);
             value8 = value6;
         }
         value9 = value8;

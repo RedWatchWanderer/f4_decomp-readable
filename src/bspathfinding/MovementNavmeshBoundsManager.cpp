@@ -399,14 +399,14 @@ struct PointerArray
 uint32_t PointerArray::BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const SmartPointer* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
-    uint32_t index = base.AddUninitialized(functor, iAllocSize, 8);
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, iAllocSize, 8);
+    if (iindex != 0xffffffff)
     {
-        SmartPointer* slot = &pBuffer[index];
+        SmartPointer* slot = &pBuffer[iindex];
         if (slot)
             new (slot) SmartPointer(*item);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1425325a0  bscore/BSTArray.inl:731

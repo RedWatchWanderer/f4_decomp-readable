@@ -364,12 +364,12 @@ private:
 // src: PC_PDB_2019 0x141e173f0
 bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCharCon, unsigned int aiSupportIdx, const hkVector4f& arContact, hkVector4f& arPos)
 {
-	bool bResult = false;
-	bhkWorld* pWorld = arCharCon.GetWorldImpl();
-	if (pWorld)
+	bool bres = false;
+	bhkWorld* pw = arCharCon.GetWorldImpl();
+	if (pw)
 	{
 		bhkPickData pickRes;
-		hknpBSQuadOrientationCollector collector(*pWorld, bhkCharacterController_fMoveLimitMass);
+		hknpBSQuadOrientationCollector collector(*pw, bhkCharacterController_fMoveLimitMass);
 		pickRes.SetClosestCollector(&collector);
 
 		arPos = SupportQueryPosA_WS[aiSupportIdx];
@@ -387,37 +387,37 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 			hkVector4fComparison yMask;
 			yMask.set<hkVector4ComparisonMask::MASK_Y>();
 
-			float fDeltaX;
+			float fmX;
 			float fDeltaY;
 			if (arPos.getComponent(0) > supportComponent(otherPos.m_quad, xMask))
 			{
 				fDeltaY = arPos.getComponent(1) - supportComponent(otherPos.m_quad, yMask);
-				fDeltaX = arPos.getComponent(0) - supportComponent(otherPos.m_quad, xMask);
+				fmX = arPos.getComponent(0) - supportComponent(otherPos.m_quad, xMask);
 			}
 			else if (arPos.getComponent(0) < supportComponent(otherPos.m_quad, xMask))
 			{
 				fDeltaY = supportComponent(otherPos.m_quad, yMask) - arPos.getComponent(1);
-				fDeltaX = supportComponent(otherPos.m_quad, xMask) - arPos.getComponent(0);
+				fmX = supportComponent(otherPos.m_quad, xMask) - arPos.getComponent(0);
 			}
 			else if (arPos.getComponent(1) > supportComponent(otherPos.m_quad, yMask))
 			{
 				fDeltaY = arPos.getComponent(1) - supportComponent(otherPos.m_quad, yMask);
-				fDeltaX = arPos.getComponent(0) - supportComponent(otherPos.m_quad, xMask);
+				fmX = arPos.getComponent(0) - supportComponent(otherPos.m_quad, xMask);
 			}
 			else
 			{
 				fDeltaY = supportComponent(otherPos.m_quad, yMask) - arPos.getComponent(1);
-				fDeltaX = supportComponent(otherPos.m_quad, xMask) - arPos.getComponent(0);
+				fmX = supportComponent(otherPos.m_quad, xMask) - arPos.getComponent(0);
 			}
 
-			float fSlope;
-			if (fDeltaX != 0.0f)
-				fSlope = fDeltaY / fDeltaX;
+			float fM;
+			if (fmX != 0.0f)
+				fM = fDeltaY / fmX;
 			else
-				fSlope = 0.0f;
+				fM = 0.0f;
 			float fPerpSlope;
 			if (fDeltaY != 0.0f)
-				fPerpSlope = -(fDeltaX / fDeltaY);
+				fPerpSlope = -(fmX / fDeltaY);
 			else
 				fPerpSlope = 0.0f;
 			float fPosX;
@@ -425,26 +425,26 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 			float fContactX = arContact.getComponent(0);
 			float fPosY = arPos.getComponent(1);
 			float fContactY = arContact.getComponent(1);
-			float fSlopeDiff = fPerpSlope - fSlope;
-			float fContactSlopeTerm = -(fSlope * fContactX);
+			float fSlopeDiff = fPerpSlope - fM;
+			float fContactSlopeTerm = -(fM * fContactX);
 			float fX = (fSlopeDiff != 0.0f) ? (fContactSlopeTerm + fContactY + fPerpSlope * fPosX - fPosY) / fSlopeDiff : 0.0f;
-			float fY = fSlope * fX - fSlope * fContactX + fContactY;
+			float fY = fM * fX - fM * fContactX + fContactY;
 
 			hkVector4f newCast;
 			newCast.set(fX, fY, arPos.getComponent(2));
 			arPos.setXYZ(newCast);
 		}
 
-		hkVector4f castStart;
-		castStart = arPos;
+		hkVector4f start;
+		start = arPos;
 		hkTransformf curTransf;
 		arCharCon.GetTransformImpl(curTransf);
 		hkVector4f castDir;
 		castDir.setRotatedDir(curTransf.getRotation(), hkVector4f::getConstant<HK_QUADREAL_0010>());
 		float fCastLength = (arCharCon.Context.getState() == hknpCharacterState::HKNP_CHARACTER_STATE_5) ? -0.3f : -2.5f;
-		hkVector4f castEnd;
-		castEnd.setAddMul(castStart, castDir, fCastLength);
-		pickRes.npCastQuery.setStartEnd(castStart, castEnd);
+		hkVector4f end;
+		end.setAddMul(start, castDir, fCastLength);
+		pickRes.npCastQuery.setStartEnd(start, end);
 
 		CFilter iflt = arCharCon.GetCollisionFilterInfo();
 		pickRes.npCastQuery.m_filterData.m_collisionFilterInfo = iflt.uiFilter;
@@ -452,15 +452,15 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 		bool bQueriesDisabled = (arCharCon.iFlags >> 18) & 1;
 		if (!bQueriesDisabled)
 		{
-			bResult = pWorld->PickObject(pickRes);
-			if (bResult)
+			bres = pw->PickObject(pickRes);
+			if (bres)
 			{
 				arPos = collector.m_hit.m_position;
 				arPos.addMul(castDir, arCharCon.GetKeepDistanceImpl());
 			}
 		}
 	}
-	return bResult;
+	return bres;
 }
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")

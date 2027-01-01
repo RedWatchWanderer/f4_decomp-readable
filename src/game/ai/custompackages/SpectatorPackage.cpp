@@ -1050,18 +1050,18 @@ public:
 void SpectatorPackage::Copy(TESForm* apCopy)
 {
     TESForm::Copy(apCopy);
-    SpectatorPackage* pOther = dynamic_cast<SpectatorPackage*>(apCopy);
-    if (pOther) {
-        iLastPathRequestTime = pOther->iLastPathRequestTime;
-        fTimer = pOther->fTimer;
-        fConversationTimer = pOther->fConversationTimer;
-        fEventRadius = pOther->fEventRadius;
-        EventCenter = pOther->EventCenter;
-        bFlagCompleted = pOther->bFlagCompleted;
-        int isize = pOther->ThreatInfoList.iSize;
+    SpectatorPackage* pcopy = dynamic_cast<SpectatorPackage*>(apCopy);
+    if (pcopy) {
+        iLastPathRequestTime = pcopy->iLastPathRequestTime;
+        fTimer = pcopy->fTimer;
+        fConversationTimer = pcopy->fConversationTimer;
+        fEventRadius = pcopy->fEventRadius;
+        EventCenter = pcopy->EventCenter;
+        bFlagCompleted = pcopy->bFlagCompleted;
+        int isize = pcopy->ThreatInfoList.iSize;
         ThreatInfoList.SetSize(isize);
         for (int i = 0; i < isize; ++i) {
-            ThreatInfoList[i] = (*pOther).ThreatInfoList[i];
+            ThreatInfoList[i] = (*pcopy).ThreatInfoList[i];
         }
     }
 }
@@ -1113,8 +1113,8 @@ bool SpectatorPackage_IsActorWithinThreatArea(PositionedObject* object, TESObjec
     point.z = object->z;
 
     float fendDist = fAISpectatorShutdownDistance_uValue_str;
-    float distanceSq = TESObjectREFR_GetDistanceSqFromPoint(refr, point);
-    return fendDist * fendDist * real_40800000 > distanceSq;
+    float fdistSqFromEventCenter = TESObjectREFR_GetDistanceSqFromPoint(refr, point);
+    return fendDist * fendDist * real_40800000 > fdistSqFromEventCenter;
 }
 
 // @f4 0x140f59fe0  game/ai/custompackages/SpectatorPackage.cpp:756
@@ -1360,15 +1360,15 @@ private:
 // src: PC_PDB_2019 0x140f5a2d0
 BSPathingAvoidNodeArray* SpectatorPackage::CreateAvoidNodeArray() const {
     AutoMemContext context(MEM_CONTEXT_PATHING);
-    BSPathingAvoidNodeArray* nodes = new BSPathingAvoidNodeArray;
+    BSPathingAvoidNodeArray* pavoidNodeArray = new BSPathingAvoidNodeArray;
 
-    const int threatCount = static_cast<int>(ThreatInfoList.size);
-    for (int index = 0; index < threatCount; ++index) {
-        const SpectatorThreatInfo& threat = ThreatInfoList[index];
-        const uint32_t nodeIndex = nodes->AddUninitialized();
-        threat.GetAvoidNode((*nodes)[nodeIndex]);
+    const int isize = static_cast<int>(ThreatInfoList.size);
+    for (int index = 0; index < isize; ++index) {
+        const SpectatorThreatInfo& scanInfo = ThreatInfoList[index];
+        const uint32_t nodeIndex = pavoidNodeArray->AddUninitialized();
+        scanInfo.GetAvoidNode((*pavoidNodeArray)[nodeIndex]);
     }
-    return nodes;
+    return pavoidNodeArray;
 }
 }   // namespace ns_SpectatorPackage_CreateAvoidNodeArray
 
@@ -1435,12 +1435,12 @@ void SpectatorPackage::CreateThreatArray(BSScrapArray<Actor*>& aArray) {
         aArray.size = 0;
     }
 
-    uint32_t count = ThreatInfoList.size;
+    uint32_t isize = ThreatInfoList.size;
     uint32_t cap = aArray.capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&aArray);
-    BSTArrayBase_SetAllocSize(&aArray, functor, cap, count > cap ? count : cap, sizeof(Actor*));
+    BSTArrayBase_SetAllocSize(&aArray, functor, cap, isize > cap ? isize : cap, sizeof(Actor*));
 
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < isize; ++i) {
         NiPtr spsource = GetSmartPtr(static_cast<SpectatorThreatInfo*>(ThreatInfoList.data)[i].handle);
         if (spsource.m_pObject != 0) {
             _InterlockedIncrement(&spsource.m_pObject->refBase.m_uiRefCount);
@@ -1603,9 +1603,9 @@ void SpectatorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     apSaveGameBuffer->Write(bFlagCompleted);
     apSaveGameBuffer->Write(EventCenter);
     const BSTArray<SpectatorThreatInfo>* threats = &ThreatInfoList;
-    const uint32_t count = threats ? ThreatInfoList.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i)
+    const uint32_t saveGameArrayCount = threats ? ThreatInfoList.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         (*threats)[i].SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_SpectatorPackage_SaveGame
@@ -1666,10 +1666,10 @@ void SpectatorPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&fEventRadius, sizeof(fEventRadius), sizeof(fEventRadius));
     apLoadGameBuffer->LoadDataEndian(&bFlagCompleted, sizeof(bFlagCompleted), sizeof(bFlagCompleted));
     apLoadGameBuffer->LoadDataEndian(&EventCenter, sizeof(EventCenter), sizeof(float));
-    const uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
+    const uint32_t saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
     BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>& threats = ThreatInfoList;
-    threats.SetSize(uiCount);
-    for (uint32_t i = 0; i < uiCount; ++i)
+    threats.SetSize(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         threats[i].LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_SpectatorPackage_LoadGame
@@ -2161,12 +2161,12 @@ extern "C" bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(
     self->iSize = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
-    bool ok = BSTArrayBase_InitialReserve(&self->iSize, &functor, maxCount, 0x40);
-    if (ok && aiInitialSize != 0) {
+    bool bres = BSTArrayBase_InitialReserve(&self->iSize, &functor, maxCount, 0x40);
+    if (bres && aiInitialSize != 0) {
         BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(self, 0, aiInitialSize);
         self->iSize = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup
 
@@ -2194,9 +2194,9 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, u
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
     uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
+    uint32_t iitemsToMove = (tail < count) ? tail : count;
     BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(self, index, count);
-    base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x40);
+    base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - iitemsToMove, iitemsToMove, 0x40);
     base->size -= count;
 }
 
@@ -2386,7 +2386,7 @@ public:
 
 bool BSTArray_SpectatorThreatInfo::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (pBuffer)
@@ -2410,15 +2410,15 @@ bool BSTArray_SpectatorThreatInfo::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllo
         uint32_t cur = iSize;
         if (aiNewSize == cur)
         {
-            ok = true;
+            bres = true;
         }
         else if (aiNewSize > iAllocSize)
         {
             if (iAllocSize == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SpectatorThreatInfo));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SpectatorThreatInfo));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(SpectatorThreatInfo));
-            if (ok)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(SpectatorThreatInfo));
+            if (bres)
                 BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(iSize, aiNewSize - iSize);
         }
         else if (aiNewSize < cur)
@@ -2430,9 +2430,9 @@ bool BSTArray_SpectatorThreatInfo::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllo
             BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(cur, aiNewSize - cur);
         }
     }
-    if (ok)
+    if (bres)
         iSize = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize
 

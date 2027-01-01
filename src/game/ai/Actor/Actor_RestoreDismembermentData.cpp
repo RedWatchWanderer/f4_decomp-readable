@@ -202,35 +202,35 @@ void RestoreDismembermentData(Actor *actor) {
     ActorMethods *const *methods = reinterpret_cast<ActorMethods *const *>(actor);
     if (actor == pPlayer_2 || !(*methods)->get3D(actor))
         return;
-    ExtraDismemberedLimbs *extra = ExtraDataList_GetDismembermentExtra(actor->spExtraList.pPtr);
-    BGSBodyPartData *parts = Actor_GetBodyPartData(actor);
-    if (!extra || !parts)
+    ExtraDismemberedLimbs *plimbExtra = ExtraDataList_GetDismembermentExtra(actor->spExtraList.pPtr);
+    BGSBodyPartData *pbodyPartData = Actor_GetBodyPartData(actor);
+    if (!plimbExtra || !pbodyPartData)
         return;
-    bool explodedTorso = extra->GetExplodedTorso();
-    for (unsigned i = 0; i < extra->DismemberedLimbs.size; ++i) {
-        DismemberedLimb *limb = static_cast<DismemberedLimb **>(extra->DismemberedLimbs.data)[i];
+    bool explodedTorso = plimbExtra->GetExplodedTorso();
+    for (unsigned i = 0; i < plimbExtra->DismemberedLimbs.size; ++i) {
+        DismemberedLimb *limb = static_cast<DismemberedLimb **>(plimbExtra->DismemberedLimbs.data)[i];
         BGSBodyPartDefs::LIMB_ENUM type = static_cast<BGSBodyPartDefs::LIMB_ENUM>(limb->cLimb);
-        BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, type);
+        BGSBodyPart *pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, type);
         NiAVObject *root = (*methods)->get3D(actor);
-        NiAVObject *bone = BSUtilities_GetObjectByName(root, limb->DismemberRoot, true, true);
-        if (!bone || !bone->AsNode() || (extra->AppliedTo3D & (1u << type)))
+        NiAVObject *plimbRoot = BSUtilities_GetObjectByName(root, limb->DismemberRoot, true, true);
+        if (!plimbRoot || !plimbRoot->AsNode() || (plimbExtra->AppliedTo3D & (1u << type)))
             continue;
-        (*reinterpret_cast<SceneMethods **>(bone))->setAppCulled(bone, false);
+        (*reinterpret_cast<SceneMethods **>(plimbRoot))->setAppCulled(plimbRoot, false);
         NiTransform referencePoseTransform;
         referencePoseTransform.m_fScale = 1.0f;
-        BSDismember_GetReferencePoseForBone_Actor(actor, bone->m_kName, referencePoseTransform);
+        BSDismember_GetReferencePoseForBone_Actor(actor, plimbRoot->m_kName, referencePoseTransform);
         BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(actor);
         ChunkQueue queuedBodyParts;
         BGSDismembermentManager *manager = BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
         ActorHandle handle;
         manager->GatherQueuedBodyPartsForDismemberment(Actor_GetActorHandle(actor, handle), queuedBodyParts);
-        if (part && !queuedBodyParts.Contains(part->Data.cType)) {
+        if (pbodyPart && !queuedBodyParts.Contains(pbodyPart->Data.cType)) {
             DISMEMBERMENT_CREATION_DATA data;
             data.spModelRoot = static_cast<NiNode *>(TESObjectREFR_Get3D(actor));
-            data.spDismemberBone = static_cast<NiNode *>(bone);
+            data.spDismemberBone = static_cast<NiNode *>(plimbRoot);
 
             data.fCutOffset = limb->fOffset;
-            data.pDismemberLocation = part->Data.pActorValue;
+            data.pDismemberLocation = pbodyPart->Data.pActorValue;
             data.bNoBodyStump = explodedTorso;
             data.eLimb = type;
             for (int n = 0; n < 3; ++n) {
@@ -248,22 +248,22 @@ void RestoreDismembermentData(Actor *actor) {
             data.bBloodyMess = false;
             data.bExplode = limb->bLimbExploded;
             data.bAlreadyDismembered = true;
-            data.bModelSwapDismemberment = ((part->Data.cFlags & 0x10) != 0) || part->Data.cType == 0;
+            data.bModelSwapDismemberment = ((pbodyPart->Data.cFlags & 0x10) != 0) || pbodyPart->Data.cType == 0;
             {
                 BGSObjectInstance object(0, 0);
                 data.DismemberObject = object;
             }
             data.eDismemberCause = BGSBodyPartDefs::CAUSE_OF_DEATH_NONE;
             data.hActor = CreateHandle(actor);
-            data.fCutRadius = part->GetCutRadius();
-            data.uiSeg = part->Data.cGeometrySegmentIndex;
+            data.fCutRadius = pbodyPart->GetCutRadius();
+            data.uiSeg = pbodyPart->Data.cGeometrySegmentIndex;
             const BGSTextureSet *cap =
-                TESRace_GetMeatCapTextureSet(actor->pRace, static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data.cType));
+                TESRace_GetMeatCapTextureSet(actor->pRace, static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data.cType));
             data.spDismemberTexSet = cap ? BGSTextureSet_CreateShaderTextureSet(cap) : 0;
             const BGSTextureSet *collar =
-                TESRace_GetMeatCollarTextureSet(actor->pRace, static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data.cType));
+                TESRace_GetMeatCollarTextureSet(actor->pRace, static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data.cType));
             data.spMeatCollarTexSet = collar ? BGSTextureSet_CreateShaderTextureSet(collar) : 0;
-            data.fTessellationFactor = part->GetTessellation();
+            data.fTessellationFactor = pbodyPart->GetTessellation();
             if (data.fTessellationFactor > 32.0f)
                 data.fTessellationFactor = 32.0f;
             else if (data.fTessellationFactor < 1.0f)

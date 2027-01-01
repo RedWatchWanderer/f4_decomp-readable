@@ -945,14 +945,14 @@ void CreateDropProxy(const DropBodyArena& arDropBodyA, bool abCastUpward, float 
 
                 hkVector4f aabbExt;
                 aabbExt.setSub(aabb.m_max, aabb.m_min);
-                const float fCellX = aabbExt(0) > 0.25f ? 0.25f : aabbExt(0);
+                const float fgridUnitSizeX = aabbExt(0) > 0.25f ? 0.25f : aabbExt(0);
                 const float fCellY = aabbExt(1) > 0.25f ? 0.25f : aabbExt(1);
-                const unsigned int uiNumX = (unsigned int)(aabbExt(0) / fCellX) + 1;
+                const unsigned int uiNumX = (unsigned int)(aabbExt(0) / fgridUnitSizeX) + 1;
                 const unsigned int uiNumY = (unsigned int)(aabbExt(1) / fCellY) + 1;
-                const float fRadius = (fCellX < fCellY ? fCellX : fCellY) * 0.5f;
+                const float fcastSphereRad = (fgridUnitSizeX < fCellY ? fgridUnitSizeX : fCellY) * 0.5f;
 
                 hkRefPtr<hknpSphereShape> spSphere;
-                spSphere.setAndDontIncrementRefCount(hknpSphereShape::createSphereShape(hkVector4f::getZero(), fRadius));
+                spSphere.setAndDontIncrementRefCount(hknpSphereShape::createSphereShape(hkVector4f::getZero(), fcastSphereRad));
                 hkLocalArray<hknpShapeInstance> shapeInstanceA(uiNumX * uiNumY);
 
                 hkRotationf rot;
@@ -965,12 +965,12 @@ void CreateDropProxy(const DropBodyArena& arDropBodyA, bool abCastUpward, float 
                 {
                     for (unsigned int j = 0; j < uiNumY; ++j)
                     {
-                        const float fX = uigridX * fCellX + aabb.m_min(0) + fRadius;
-                        const float fY = j * fCellY + aabb.m_min(1) + fRadius;
+                        const float fX = uigridX * fgridUnitSizeX + aabb.m_min(0) + fcastSphereRad;
+                        const float fY = j * fCellY + aabb.m_min(1) + fcastSphereRad;
                         hkVector4f castStart;
-                        castStart.set(fX, fY, aabb.m_min(2) - fRadius * 4.0f, 0.0f);
+                        castStart.set(fX, fY, aabb.m_min(2) - fcastSphereRad * 4.0f, 0.0f);
                         hkVector4f castEnd;
-                        castEnd.set(fX, fY, aabb.m_max(2) + fRadius * 4.0f, 0.0f);
+                        castEnd.set(fX, fY, aabb.m_max(2) + fcastSphereRad * 4.0f, 0.0f);
 
                         hknpShapeCastQuery query(*spSphere, abCastUpward ? castEnd : castStart, abCastUpward ? castStart : castEnd);
                         query.m_filterData.m_collisionFilterInfo = pBody->GetCollisionFilterInfo().filter;

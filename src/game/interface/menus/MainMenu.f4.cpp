@@ -358,13 +358,13 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
         break;
     case kHide: {
         ShowGamerTagAndIcon(false);
-        uint16_t fadeTime = uMainMenuMusicFadeTimeMS_uValue_str;
-        nsMainMenu_hMainMenuMusicHandle.FadeOutAndRelease(fadeTime);
+        uint16_t musicFadeMS = uMainMenuMusicFadeTimeMS_uValue_str;
+        nsMainMenu_hMainMenuMusicHandle.FadeOutAndRelease(musicFadeMS);
         if (eMainMenuExitCondition == 1) {
             BGSSoundCategory_BGSAudio_QMasterSoundCategory* pcat = BGSAudio_QMasterSoundCategory();
             if (pcat) {
                 BSSoundCategoryHandle catHndl(pcat->AsCategory());
-                catHndl.Pause(false, fadeTime + 1000);
+                catHndl.Pause(false, musicFadeMS + 1000);
             }
         }
         if (arMessage.QData() && arMessage.QData()->FixedString == InterfaceStrings::QClosingAllMenus())
@@ -412,14 +412,14 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
         break;
     case kUserEvent:
         if (arMessage.QData()) {
-            BSUIMessageData* data = arMessage.QData();
-            if (data->FixedString == MainMenu_UserSignEventFS) {
+            BSUIMessageData* pdata = arMessage.QData();
+            if (pdata->FixedString == MainMenu_UserSignEventFS) {
                 bool unchanged = !HasModPluginOrderChanged();
                 if (ShouldUpdateModManager())
                     AttemptCloseModManager();
                 if (unchanged)
                     BSSystemUtility::QInstance().BSSystemUtility_SetNoUserWarningCallback_(std_function_void_void(std_Func_impl_vftable_lambda_c4414c9f));
-                if (data->bData) {
+                if (pdata->bData) {
                     BSSaveDataSystemUtility::QInstance().ValidateUserAsync(MainMenu_UserValidatedCB);
                 } else {
                     BSTSingletonSDMBase_pinstanceS_BSPlatform->HandleFirstPartyUserSignedOut();
@@ -429,11 +429,11 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                         queue->AddMessage(InterfaceStrings::QCreationClubMenu(), kHide);
                     }
                 }
-            } else if (data->FixedString == MainMenu_ValidateUserFinishedFS) {
+            } else if (pdata->FixedString == MainMenu_ValidateUserFinishedFS) {
                 if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->bInitialized)
                     BSTSingletonSDMBase_pinstanceS_BSPlatform->Initialize(false, 0);
                 BSTSingletonSDMBase_pinstanceS_BSPlatform->GetBlacklistAsync(StartMenuBase::InitialGetBlacklistCallback);
-                if (data->bData) {
+                if (pdata->bData) {
                     BSTSingletonSDMBase_pinstanceS_BSPlatform->HandleFirstPartyUserSignedIn();
                 } else if (BSSystemUtility::QInstance().bUserSignedIn) {
                     nsMainMenu_MenuReadyForInput = true;
@@ -448,7 +448,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                     uiMovie.Invoke("ReturnToMainState");
                     ShowEngagementPrompt();
                 }
-            } else if (data->FixedString == MainMenu_LoadSaveListFinishedFS) {
+            } else if (pdata->FixedString == MainMenu_LoadSaveListFinishedFS) {
                 uiMovie.Invoke("InitMenu");
                 OnMenuInit();
                 nsMainMenu_MenuReadyForInput = true;
@@ -459,7 +459,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                     BSSystemUtility::QInstance().AuthenticateUser();
                     LoginFunctions::OnLoginFinished();
                 }
-            } else if (data->FixedString == MainMenu_RefreshUserNameAndIconFS) {
+            } else if (pdata->FixedString == MainMenu_RefreshUserNameAndIconFS) {
                 ShowGamerTagAndIcon(BSSystemUtility::QInstance().GetUserSignedIn());
             }
         }
@@ -2371,7 +2371,7 @@ struct LoginCallbackLambda {
 void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFormal) const {
     (void)apFormal;
     if (aeResult == BSPlatform::kBNetSuccess) {
-        bool allMatched = true;
+        bool allAccepted = true;
         for (uint32_t i = 0; i < LoginFunctions_LegalDocsA.size; ++i) {
             if (aiLegalDocIndex == LoginFunctions_LegalDocsA[i].id) {
                 LoginFunctions_DocsAcceptedA[i] = true;
@@ -2379,13 +2379,13 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
         }
 
         for (uint32_t i = 0; i < LoginFunctions_DocsAcceptedA.size; ++i) {
-            if (!allMatched) {
+            if (!allAccepted) {
                 return;
             }
-            allMatched = LoginFunctions_DocsAcceptedA[i];
+            allAccepted = LoginFunctions_DocsAcceptedA[i];
         }
 
-        if (!allMatched) {
+        if (!allAccepted) {
             return;
         }
 
@@ -2751,16 +2751,16 @@ void Split<BSString, BSTArrayHeapAllocator>(const char* apString, const char* ap
 {
     uint32_t uiLen = (uint32_t)strlen(apString) + 1;
     MemoryManager::AutoScrapBuffer buff(uiLen, 8);
-    char* pBuffer = static_cast<char*>(buff.pPtr);
-    strcpy_s(pBuffer, uiLen, apString);
+    char* pctempSplitStringAS = static_cast<char*>(buff.pPtr);
+    strcpy_s(pctempSplitStringAS, uiLen, apString);
     arSplitStrings.Clear(true);
 
     if (abAllowEmptyFields && uiLen > 1 && apSplitOn && *apString == *apSplitOn)
         arSplitStrings.Add(BSString(""));
 
     char* ptokContext = 0;
-    for (char* pToken = strtok_s(pBuffer, apSplitOn, &ptokContext); pToken; pToken = strtok_s(0, apSplitOn, &ptokContext)) {
-        arSplitStrings.Add(BSString(pToken));
+    for (char* pcharSplitOn = strtok_s(pctempSplitStringAS, apSplitOn, &ptokContext); pcharSplitOn; pcharSplitOn = strtok_s(0, apSplitOn, &ptokContext)) {
+        arSplitStrings.Add(BSString(pcharSplitOn));
         if (abAllowEmptyFields) {
             for (; *ptokContext && strchr(apSplitOn, *ptokContext); ++ptokContext) {
                 *ptokContext = 0;

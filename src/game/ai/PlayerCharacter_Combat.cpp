@@ -2130,11 +2130,11 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
                                                          &fhitFraction);
     }
 
-    Actor* hitActor = nullptr;
+    Actor* phitActor = nullptr;
     if (phitRef && phitRef->formType == kActorReference) {
-        hitActor = static_cast<Actor*>(phitRef);
+        phitActor = static_cast<Actor*>(phitRef);
     }
-    if (bresult || !hitActor || (!hitActor->IsDead(false) && !hitActor->GetHostileToActor(pPlayer_2))) {
+    if (bresult || !phitActor || (!phitActor->IsDead(false) && !phitActor->GetHostileToActor(pPlayer_2))) {
         result = fhitFraction;
     }
     return result;

@@ -62,9 +62,9 @@ struct FffTriFileDataS {
 void* FffTriFileDataS::AccessDMVBuffer(void* arAccessor, uint32_t auiIndex)
 {
     FffTriDiffMorphS* entries = diffMorphList_iSize ? diffMorphList_pBuffer : 0;
-    FffTriDiffMorphS* entry = entries + auiIndex;
-    if (entry && entry->vtxDelta_iSize) {
-        return entry->vtxDelta_pBuffer;
+    FffTriDiffMorphS* pm = entries + auiIndex;
+    if (pm && pm->vtxDelta_iSize) {
+        return pm->vtxDelta_pBuffer;
     }
     return 0;
 }
@@ -92,9 +92,9 @@ struct FffTriFileDataS {
 uint16_t* FffTriFileDataS::AccessDMRunBuffer(void* arAccessor, uint32_t auiIndex)
 {
     FffTriDiffMorphS* entries = diffMorphList_iSize ? diffMorphList_pBuffer : 0;
-    FffTriDiffMorphS* entry = entries + auiIndex;
-    if (entry && entry->vtxDelta_iSize && entry->vtxDelta_pBuffer) {
-        return entry->vtxDelta_pBuffer + entry->uiVertCount * 3;
+    FffTriDiffMorphS* pm = entries + auiIndex;
+    if (pm && pm->vtxDelta_iSize && pm->vtxDelta_pBuffer) {
+        return pm->vtxDelta_pBuffer + pm->uiVertCount * 3;
     }
     return 0;
 }
@@ -135,9 +135,9 @@ unsigned int FffTriFileDataS::GetDMVertexCount(unsigned int auiIndex) const
     unsigned int result = 0;
     const FffTriDiffMorphS* records = diffMorphList_iSize != 0 ? diffMorphList_pBuffer : 0;
     uint64_t vertexIndex = auiIndex;
-    const FffTriDiffMorphS* record = records + vertexIndex;
-    if (record != 0)
-        result = record->uiVertCount;
+    const FffTriDiffMorphS* pm = records + vertexIndex;
+    if (pm != 0)
+        result = pm->uiVertCount;
     return result;
 }
 }   // namespace ns_FffTriFileDataS_GetDMVertexCount
@@ -164,9 +164,9 @@ uint32_t FffTriFileDataS::GetDMRunCount(uint32_t auiIndex)
     Accessor mAccess;
     uint32_t result = 0;
     FffTriDiffMorphS* data = diffMorphList.iSize ? diffMorphList.pBuffer : 0;
-    FffTriDiffMorphS* p = (FffTriDiffMorphS*)((uint8_t*)data + (uint64_t)auiIndex * 0x38);
-    if (p)
-        result = p->uiRunCount;
+    FffTriDiffMorphS* pm = (FffTriDiffMorphS*)((uint8_t*)data + (uint64_t)auiIndex * 0x38);
+    if (pm)
+        result = pm->uiRunCount;
     return result;
 }
 }   // namespace ns_FffTriFileDataS_GetDMRunCount
@@ -206,9 +206,9 @@ uint32_t FffTriFileDataS::FffTriFileDataS_GetDMDestVertexCount(uint32_t auiIndex
     TableLock mAccess;
     CompactingStore_Accessor_ctor(&mAccess);
     uint32_t value = 0;
-    FffTriDiffMorphS* entry = (diffMorphList_iSize ? diffMorphList_pBuffer : NULL) + auiIndex;
-    if (entry)
-        value = entry->uiDestVertCount;
+    FffTriDiffMorphS* pm = (diffMorphList_iSize ? diffMorphList_pBuffer : NULL) + auiIndex;
+    if (pm)
+        value = pm->uiDestVertCount;
     CompactingStore_Accessor_dtor(&mAccess);
     return value;
 }
@@ -245,11 +245,11 @@ float FffTriFileDataS::GetDMScale(uint32_t auiIndex)
     CompactingStore_Accessor_ctor(&mAccess);
 
     FffTriDiffMorphS* base = diffMorphList_iSize != 0 ? diffMorphList_pBuffer : 0;
-    FffTriDiffMorphS* entry = base + auiIndex;
+    FffTriDiffMorphS* pm = base + auiIndex;
 
     float result;
-    if (entry != 0)
-        result = entry->fScale;
+    if (pm != 0)
+        result = pm->fScale;
     else
         result = 0.0f;
 
@@ -361,9 +361,9 @@ struct FffTriFileDataS {
 void* FffTriFileDataS::AccessSMVBuffer(void* arAccessor, uint32_t auiIndex)
 {
     FffTriStatMorphS* entries = statMorphList_iSize ? statMorphList_pBuffer : 0;
-    FffTriStatMorphS* entry = entries + auiIndex;
-    if (entry && entry->vtxIdxList_iSize) {
-        return entry->vtxIdxList_pBuffer;
+    FffTriStatMorphS* pm = entries + auiIndex;
+    if (pm && pm->vtxIdxList_iSize) {
+        return pm->vtxIdxList_pBuffer;
     }
     return 0;
 }
@@ -412,9 +412,9 @@ uint32_t FffTriFileDataS::FffTriFileDataS_GetSMVertexCount(uint32_t auiIndex)
 {
     ScopedLock mAccess;
     uint32_t value = 0;
-    FffTriStatMorphS* entry = &(statMorphList_iSize ? statMorphList_pBuffer : 0)[auiIndex];
-    if (entry)
-        value = entry->vtxIdxList_iSize;
+    FffTriStatMorphS* pm = &(statMorphList_iSize ? statMorphList_pBuffer : 0)[auiIndex];
+    if (pm)
+        value = pm->vtxIdxList_iSize;
     return value;
 }
 }   // namespace ns_FffTriFileDataS_GetSMVertexCount
@@ -540,8 +540,8 @@ const BSFixedString& FffTriFileDataS::GetSMName(unsigned int auiIndex) const
     CompactingStore::Accessor mAccess;
     const FffTriStatMorphS* base = statMorphList.uiCount ? statMorphList.pData : 0;
     // The caller supplies a valid index or asks for slot zero of an empty list.
-    const FffTriStatMorphS* entry = base + auiIndex;
-    return entry ? entry->name : BSShaderDataEmptyPath();
+    const FffTriStatMorphS* pm = base + auiIndex;
+    return pm ? pm->name : BSShaderDataEmptyPath();
 }
 }   // namespace ns_FffTriFileDataS_GetSMName
 
@@ -838,8 +838,8 @@ bool fffReadTriFile(FutBinaryFileC& file, FffTriFileDataS& triData, unsigned aui
             BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize(&triData.AdditionalVertA, count);
             CompactingStore::Accessor access;
             FR2Vect3TC<float>* output = triData.AdditionalVertA.access(access);
-            for (unsigned nn = 0; nn < triData.AdditionalVertA.size; ++nn, ++first)
-                output[nn] = vtxList[first];
+            for (unsigned I = 0; I < triData.AdditionalVertA.size; ++I, ++first)
+                output[I] = vtxList[first];
         }
     }
     return true;
@@ -1445,12 +1445,12 @@ public:
 		BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this) + sizeof(A));
 		base->size = 0;
 		unsigned int requested = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-		bool reserved = Reserve(base, requested);
-		if (reserved && aiInitialSize != 0)
+		bool bres = Reserve(base, requested);
+		if (bres && aiInitialSize != 0)
 		{
 			base->size = aiInitialSize;
 		}
-		return reserved;
+		return bres;
 	}
 };
 
@@ -1494,12 +1494,12 @@ public:
 		BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this) + sizeof(A));
 		base->size = 0;
 		unsigned int requested = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-		bool reserved = Reserve(base, requested);
-		if (reserved && aiInitialSize != 0)
+		bool bres = Reserve(base, requested);
+		if (bres && aiInitialSize != 0)
 		{
 			base->size = aiInitialSize;
 		}
-		return reserved;
+		return bres;
 	}
 };
 
@@ -1528,25 +1528,25 @@ public:
 // Sets the number of items, growing the block when needed; returns false when it cannot grow.
 bool WordArray::BSTArray_short_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         clear();
     }
     else if (aiNewSize == size)
     {
-        result = true;
+        bres = true;
     }
     else if (aiNewSize > capacity)
     {
         if (capacity == 0)
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint16_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint16_t));
         else
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint16_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint16_t));
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_SetSize
 
@@ -1594,18 +1594,18 @@ static inline void ZeroElements(Element* item, uint32_t difference)
 // src: reasoned name
 bool SetElementCount(ElementArray* self, uint32_t count)
 {
-    bool result = true;
+    bool bres = true;
     if (count == 0) {
         if (self->pBuffer)
             self->iSize = 0;
     } else if (count == self->iSize) {
-        result = true;
+        bres = true;
     } else if (count > self->capacity) {
         if (self->capacity == 0)
-            result = BSScrapArrayAllocator_Allocate(self, count, sizeof(Element));
+            bres = BSScrapArrayAllocator_Allocate(self, count, sizeof(Element));
         else
-            result = BSScrapArrayAllocator_Reallocate(self, count, self->iSize, 0, 0, sizeof(Element));
-        if (!result)
+            bres = BSScrapArrayAllocator_Reallocate(self, count, self->iSize, 0, 0, sizeof(Element));
+        if (!bres)
             goto finish;
         ZeroElements(&self->pBuffer[self->iSize], count - self->iSize);
     } else if (count >= self->iSize) {
@@ -1613,7 +1613,7 @@ bool SetElementCount(ElementArray* self, uint32_t count)
     }
     self->iSize = count;
 finish:
-    return result;
+    return bres;
 }
 
 // @f4 0x1429366b0  bscore/BSTArray.inl:380
@@ -1649,31 +1649,31 @@ struct BSTArray_FR2Vect3TC_float : public BSTArrayHeapAllocator {
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x1429366b0
 bool BSTArray_FR2Vect3TC_float::SetSize(uint32_t aiNewSize) {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             iSize = 0;
         }
     } else if (aiNewSize == iSize) {
-        bResult = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
             } else {
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
             }
-            if (bResult) {
+            if (bres) {
                 ConstructRange(iSize, aiNewSize - iSize);
             }
         } else if (aiNewSize >= iSize) {
             ConstructRange(iSize, aiNewSize - iSize);
         }
     }
-    if (bResult) {
+    if (bres) {
         iSize = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize
 

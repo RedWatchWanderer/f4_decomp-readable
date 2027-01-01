@@ -514,8 +514,8 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object>& apScriptOb
     else if ((aCObj.usUniqueID ? aCObj.pFormOrContainer->UnknownVirtual32() : 0) && aCObj.usUniqueID)
     {
         unsigned int uitargetTypeID = 0;
-        BSTSmartPointer<BSScript::ObjectTypeInfo> spType(apScriptObj->pType);
-        if (arVM.GetTypeIDForScriptObject(spType->sName, uitargetTypeID))
+        BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType(apScriptObj->pType);
+        if (arVM.GetTypeIDForScriptObject(pobjType->sName, uitargetTypeID))
         {
             HandlePolicy& rHandlePolicy = BSTSingletonSDMBase_pinstanceS_GameVM->kHandlePolicy;
             unsigned __int64 uiHandle = GameScript_HandlePolicy_GetHandleForInventoryID(aCObj.usUniqueID,

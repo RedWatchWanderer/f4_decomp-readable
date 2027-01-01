@@ -110,13 +110,13 @@ struct ICachedErrorMessage {
 void GameScript_Logger_PostErrorImpl(Logger* self, ICachedErrorMessage* aErrMsg,
                    int32_t aeSeverity)
 {
-    void* pResource = self->GetResource();
-    if (pResource != NULL)
+    void* plogToUse = self->GetResource();
+    if (plogToUse != NULL)
     {
         NameHolder serrorMsg;
         BSFixedString_ctor(&serrorMsg);
         aErrMsg->GetErrorMsg(&serrorMsg);
-        BSLog_WriteEntry(pResource, BSFixedString_QString(&serrorMsg), false);
+        BSLog_WriteEntry(plogToUse, BSFixedString_QString(&serrorMsg), false);
         ((BSFixedString*)&serrorMsg)->~BSFixedString();
     }
 

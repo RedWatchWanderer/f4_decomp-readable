@@ -234,10 +234,10 @@ bool NavMesh::Load(TESFile *apFile) {
         LoadPrecutMap(apFile, Precuts);
         break;
       case 'MNVN': {
-        unsigned size = apFile->m_actualChunkSize;
-        MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
+        unsigned uisize = apFile->m_actualChunkSize;
+        MemoryManager::AutoScrapBuffer autoBuffer(uisize, 8);
         char *buffer = static_cast<char *>(autoBuffer.pPtr);
-        apFile->GetChunkData(buffer, size);
+        apFile->GetChunkData(buffer, uisize);
         PathingStreamMasterFileRead readHelper(buffer, apFile);
         Read(readHelper);
         break;

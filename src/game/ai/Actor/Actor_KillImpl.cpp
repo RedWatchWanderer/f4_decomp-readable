@@ -717,8 +717,8 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             if (bAggressor || Actor_ShouldAttackWithoutCrime(this, apAttacker)) Flags() &= ~4u;
             else if (Actor_GetCrimeTrackingFaction(this)) Flags() |= 4;
             if (playerAttacker) {
-                unsigned rel = Actor_GetFactionFightReaction(this, pPlayer_2);
-                if ((rel == 2 || rel == 3) && HasBit(Member<unsigned>(this, 0x10), 0x100000u)) Flags() &= ~4u;
+                unsigned ereaction = Actor_GetFactionFightReaction(this, pPlayer_2);
+                if ((ereaction == 2 || ereaction == 3) && HasBit(Member<unsigned>(this, 0x10), 0x100000u)) Flags() &= ~4u;
             }
         }
         unsigned handle;
@@ -740,15 +740,15 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             BSTEventSource_ActorKill_Event_Notify(ActorKill_QEventSource(), &killActorEvent);
             if (playerAttacker && HasBit(Flags(), 4u)) PlayerCharacter_SetIsAMurderer(pPlayer_2);
             if (!playerVictim && (!HasBit(Flags(), 1u << 26) || playerAttacker)) {
-                float damage = CurrentProcess() ? Member<float>(CurrentProcess(), 0xa0) : 0;
+                float fplayerDamage = CurrentProcess() ? Member<float>(CurrentProcess(), 0xa0) : 0;
                 void* syncMgr = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 unsigned victimHandle, sourceHandle;
                 unsigned* source = TESObjectREFR_GetHandle(originalAttacker, &sourceHandle);
                 if (BGSSynchronizedAnimationManager_AreReferencesInSameScene(syncMgr, TESObjectREFR_GetHandle(this, &victimHandle), source)) {
                     void* stat = Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8);
-                    damage += AVOwner()->GetActorValue(stat);
+                    fplayerDamage += AVOwner()->GetActorValue(stat);
                 }
-                if (proxy || (damage > 0 && GamePlayFormulas_ShouldRewardExperienceForKill(damage, AVOwner()->GetBaseActorValue(Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8))))) {
+                if (proxy || (fplayerDamage > 0 && GamePlayFormulas_ShouldRewardExperienceForKill(fplayerDamage, AVOwner()->GetBaseActorValue(Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8))))) {
                     short level = TESNPC_GetXPValue(Member<void*>(this, 0xe0), ExtraDataList_GetInstanceData(Member<void*>(this, 0x100)));
                     float freward = GamePlayFormulas_GetExperienceReward(GamePlayFormulas::EA_KILL_NPC, PlayerCharacter_GetDifficultyLevel(pPlayer_2), static_cast<float>(level));
                     if (originalAttacker == TESObjectREFR_pPlayerRefr) {
@@ -865,8 +865,8 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             ? SOUND_LEVEL_SNEAK_KILL : SOUND_LEVEL_KILL;
         Member<unsigned>(this, 0x39c) = AiFormulas::GetSoundLevelValue(killVolume, real_3f800000);
         Member<float>(this, 0x3a0) = fActorAlertSoundTimer_uValue_str;
-        void* handler = GetHandler();
-        if (handler) CombatGroup_NotifyMemberKilled(handler, this, apAttacker);
+        void* pcombatGroup = GetHandler();
+        if (pcombatGroup) CombatGroup_NotifyMemberKilled(pcombatGroup, this, apAttacker);
         Update();
         if (!wasDown) Actor_AddDeathItems(this);
         if (CurrentProcess() && Actor_CanBeDisarmed(this)) {
@@ -1058,9 +1058,9 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         BGSSynchronizedAnimationManager_RemoveScenesContainingReference(syncMgr, TESObjectREFR_GetHandle(this, &handle));
     }
     Actor_ClearFurnitureReservation(this);
-    void* slots = Actor_GetBodyPartData(this);
-    if (slots) {
-        void** entries = &Member<void*>(slots, 0x58);
+    void* pbodyPartData = Actor_GetBodyPartData(this);
+    if (pbodyPartData) {
+        void** entries = &Member<void*>(pbodyPartData, 0x58);
         for (unsigned i = 0; i < 26; ++i)
             if (entries[i]) BGSBodyPart_RemoveOnCrippleArtObject(entries[i], this);
     }

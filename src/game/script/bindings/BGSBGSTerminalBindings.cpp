@@ -393,9 +393,9 @@ extern int atexit_atonexit(void (*callback)());
 bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal(void* arSelf, void (*apStub)(void*, unsigned int, void*), void* apVM, unsigned int auiStackID, Variable* arRetValue)
 {
     bool done = true;
-    void* found = BSScript_TypeTraits_BGSTerminal_ExtractFromVariable(arSelf, apVM);
-    if (found)
-        apStub(apVM, auiStackID, found);
+    void* self = BSScript_TypeTraits_BGSTerminal_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         done = false;
 

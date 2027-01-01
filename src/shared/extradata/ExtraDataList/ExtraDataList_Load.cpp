@@ -1026,18 +1026,18 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         ExtraLock* extra = static_cast<ExtraLock*>(GetByType(EXTRA_LOCK));
         struct LockRecord { unsigned level, keyFormId; unsigned char flags; unsigned trailingData; } filedata;
         apFile->GetChunkData(&filedata, sizeof(filedata));
-        REFR_LOCK* lock;
+        REFR_LOCK* plock;
         if (!extra) {
-            lock = new REFR_LOCK();
-            extra = new ExtraLock(lock);
+            plock = new REFR_LOCK();
+            extra = new ExtraLock(plock);
             ExtraDataList_AddExtra(this, extra);
         } else {
-            lock = extra->pLock;
+            plock = extra->pLock;
         }
-        lock->cBaseLevel = static_cast<unsigned char>(filedata.level);
-        lock->pKey = reinterpret_cast<TESKey*>(static_cast<uintptr_t>(filedata.keyFormId));
-        lock->cFlags = filedata.flags;
-        lock->SetLocked(true);
+        plock->cBaseLevel = static_cast<unsigned char>(filedata.level);
+        plock->pKey = reinterpret_cast<TESKey*>(static_cast<uintptr_t>(filedata.keyFormId));
+        plock->cFlags = filedata.flags;
+        plock->SetLocked(true);
         break;
     }
     case FTOK('X','S','P','C'):
@@ -1198,24 +1198,24 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         if (wordCount == 0)
             break;
         MemoryManager::AutoScrapBuffer scrapBuffer(byteCount, 8);
-        const unsigned* words = static_cast<const unsigned*>(scrapBuffer.pPtr);
+        const unsigned* pintA = static_cast<const unsigned*>(scrapBuffer.pPtr);
         apFile->GetChunkData(scrapBuffer.pPtr, wordCount * sizeof(unsigned));
 
         ExtraCombinedRefs* refs = static_cast<ExtraCombinedRefs*>(GetByType(EXTRA_CELL_COMBINEDREFS));
         if (!refs) {
-            refs = new ExtraCombinedRefs(words[1], words[0]);
+            refs = new ExtraCombinedRefs(pintA[1], pintA[0]);
             ExtraDataList_AddExtra(this, refs);
         } else {
             refs->Clear();
         }
-        if (words[0]) {
-            for (unsigned index = 0; index < words[0]; ++index)
-                refs->m_combinedRefs.Add(words[static_cast<uint64_t>(index) + 2]);
+        if (pintA[0]) {
+            for (unsigned index = 0; index < pintA[0]; ++index)
+                refs->m_combinedRefs.Add(pintA[static_cast<uint64_t>(index) + 2]);
         }
-        if (words[1]) {
-            const unsigned* linkedRefs = words + (static_cast<uint64_t>(words[0]) + 2);
+        if (pintA[1]) {
+            const unsigned* linkedRefs = pintA + (static_cast<uint64_t>(pintA[0]) + 2);
             const unsigned short version = apFile->GetFormVersion();
-            for (unsigned index = 0; index < words[1];) {
+            for (unsigned index = 0; index < pintA[1];) {
                 unsigned formId = linkedRefs[index++];
                 TESForm_AddCompileIndex(formId, apFile);
                 unsigned flags = 0;
@@ -1389,10 +1389,10 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         __m128* currents = static_cast<__m128*>(scrapBuffer.pPtr);
         apFile->GetChunkData(currents, static_cast<unsigned>(currentCount * sizeof(__m128)));
         const float* components = reinterpret_cast<const float*>(static_cast<__m128*>(currents));
-        bool hasCurrent = false;
-        for (unsigned index = 0; !hasCurrent && index < currentCount * 4; ++index)
-            hasCurrent = !IsNearZero(components[index]);
-        if (hasCurrent) {
+        bool bkeep = false;
+        for (unsigned index = 0; !bkeep && index < currentCount * 4; ++index)
+            bkeep = !IsNearZero(components[index]);
+        if (bkeep) {
             ExtraWaterData* water = static_cast<ExtraWaterData*>(GetByType(EXTRA_WATER_DATA));
             if (!water) {
                 water = new ExtraWaterData(nullptr);
@@ -1422,12 +1422,12 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             apFile->GetChunkData(&uiid, sizeof(uiid));
             SetOwnershipFormID(uiid, false);
         } else {
-            ExtraOwnership* ownership = static_cast<ExtraOwnership*>(GetByType(EXTRA_OWNERSHIP));
-            if (!ownership) {
-                ownership = new ExtraOwnership();
-                ExtraDataList_AddExtra(this, ownership);
+            ExtraOwnership* pownership = static_cast<ExtraOwnership*>(GetByType(EXTRA_OWNERSHIP));
+            if (!pownership) {
+                pownership = new ExtraOwnership();
+                ExtraDataList_AddExtra(this, pownership);
             }
-            ownership->Load(apFile);
+            pownership->Load(apFile);
         }
         break;
     }
@@ -1540,15 +1540,15 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         } else {
             struct LinkedReferenceRecord { unsigned keywordId, referenceId; } record;
             apFile->GetChunkData(&record, sizeof(record));
-            BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(record.keywordId));
-            unsigned keywordId = static_cast<unsigned>(reinterpret_cast<uintptr_t>(keyword));
+            BGSKeyword* pkeyword = reinterpret_cast<BGSKeyword*>(static_cast<uintptr_t>(record.keywordId));
+            unsigned keywordId = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pkeyword));
             if (keywordId && apOwner) {
                 TESForm_AddCompileIndex(keywordId, TESForm_GetFile(apOwner, -1));
-                keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(keywordId));
-                if (!keyword)
+                pkeyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(keywordId));
+                if (!pkeyword)
                     break;
             }
-            AttachLinkedReference(this, reinterpret_cast<void*>(static_cast<uintptr_t>(record.referenceId)), keyword, true);
+            AttachLinkedReference(this, reinterpret_cast<void*>(static_cast<uintptr_t>(record.referenceId)), pkeyword, true);
         }
         break;
     }
@@ -1573,11 +1573,11 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','R','M','R'):
     {
-        RoomRefData* roomData = new RoomRefData();
+        RoomRefData* pnewRefData = new RoomRefData();
         unsigned uiloaddata = 0;
         unsigned formId = 0;
         apFile->GetChunkData(&uiloaddata, sizeof(uiloaddata));
-        roomData->cMaster = static_cast<unsigned char>(uiloaddata >> 16);
+        pnewRefData->cMaster = static_cast<unsigned char>(uiloaddata >> 16);
         uiloaddata = static_cast<unsigned short>(uiloaddata);
         const bool hasLightingTemplate = (uiloaddata & 0x4000) != 0;
         const bool hasImageSpace = (uiloaddata & 0x8000) != 0;
@@ -1585,12 +1585,12 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         if (hasImageSpace) {
             apFile->NextChunk();
             apFile->GetChunkData(&formId, sizeof(formId));
-            roomData->pLightingTemplate = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
+            pnewRefData->pLightingTemplate = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
         }
         if (hasLightingTemplate) {
             apFile->NextChunk();
             apFile->GetChunkData(&formId, sizeof(formId));
-            roomData->pImageSpace = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
+            pnewRefData->pImageSpace = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
         }
         for (unsigned index = 0; index < uiloaddata; ++index) {
             apFile->NextChunk();
@@ -1599,10 +1599,10 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             } else {
                 apFile->GetChunkData(&formId, sizeof(formId));
                 if (formId)
-                    roomData->AddLinkedRoom(RefHandle(formId));
+                    pnewRefData->AddLinkedRoom(RefHandle(formId));
             }
         }
-        SetRoomLinkedRefData(roomData);
+        SetRoomLinkedRefData(pnewRefData);
         break;
     }
     case FTOK('X','H','O','R'):

@@ -439,9 +439,9 @@ public:
 
 // src: PC_PDB_2019 0x141cc00e0
 bool BSRangeNode::SetCurrent(unsigned char acVal) {
-    const bool bVisible = !GetAppCulled();
+    const bool boldEnabled = !GetAppCulled();
     const bool bEnabled = acVal >= cMin && acVal <= cMax;
-    if (bVisible != bEnabled) {
+    if (boldEnabled != bEnabled) {
         SetAppCulled(!bEnabled);
         if (BSRangeNode_pVisibilityChangedCB) {
             BSRangeNode_pVisibilityChangedCB(this, bEnabled);

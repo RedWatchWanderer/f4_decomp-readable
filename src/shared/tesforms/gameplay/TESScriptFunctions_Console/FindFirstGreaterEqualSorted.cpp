@@ -25,16 +25,16 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     if (arArray.size == 0) {
         iFound = iLow;
     } else {
-        int iHigh = static_cast<int>(arArray.size) - 1;
-        while (iLow <= iHigh && iFound == -1) {
-            const unsigned int uiMid = ((iHigh - iLow) >> 1) + iLow;
-            const int iResult = arFunctor(arValue, arArray[uiMid]);
+        int iback = static_cast<int>(arArray.size) - 1;
+        while (iLow <= iback && iFound == -1) {
+            const unsigned int imid = ((iback - iLow) >> 1) + iLow;
+            const int iResult = arFunctor(arValue, arArray[imid]);
             if (iResult > 0) {
-                iLow = uiMid + 1;
+                iLow = imid + 1;
             } else if (iResult < 0) {
-                iHigh = uiMid - 1;
+                iback = imid - 1;
             } else {
-                iFound = uiMid;
+                iFound = imid;
                 arbFoundExact = true;
             }
         }

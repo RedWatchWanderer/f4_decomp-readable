@@ -642,9 +642,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x1412e9610
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<ObjectPtr, BSTArrayHeapAllocator>::ConstructItems<const ObjectPtr&>(
@@ -882,14 +882,14 @@ template <>
 BSContainer::ForEachResult ScriptObjectArray::ForEach<lambda_54439b4d1d3f6dc4c3608b3e9e7cfa5a>(
     const lambda_54439b4d1d3f6dc4c3608b3e9e7cfa5a& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
-        eResult = functor(*it);
-        if (eResult != BSContainer::kContinue) {
+        result = functor(*it);
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_54439b4d
 
@@ -1330,14 +1330,14 @@ class PtrArray : public BSTArrayHeapAllocator, public BSTArrayBase
 uint32_t BSTArray_Add_BGSGameScriptBroadcastEventMgr(PtrArray* self, const BSTSmartPointer_BSScript_Object* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
-    uint32_t index = self->AddUninitialized(functor, self->capacity, 8);
-    if (index != (uint32_t)-1)
+    uint32_t iindex = self->AddUninitialized(functor, self->capacity, 8);
+    if (iindex != (uint32_t)-1)
     {
-        BSTSmartPointer_BSScript_Object* slot = (BSTSmartPointer_BSScript_Object*)((char*)self->data + (size_t)index * 8);
+        BSTSmartPointer_BSScript_Object* slot = (BSTSmartPointer_BSScript_Object*)((char*)self->data + (size_t)iindex * 8);
         if (slot)
             *slot = *aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSGameScriptBroadcastEventMgr
 
@@ -1571,9 +1571,9 @@ void BSTArray_RemoveFast_BSScript_Object(BSTArray* self, uint32_t aiIndex, uint3
     BSTArray* raw = self;
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
-    uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
+    uint32_t iitemsToMove = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_BSScript_Object(self, aiIndex, aiHowMany);
-    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x8);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - iitemsToMove, iitemsToMove, 0x8);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSScript_Object

@@ -112,13 +112,13 @@ namespace GameScript
 // src: PC_PDB_2019 0x14134b960
 void GameScript::WaitingOnQuestStageItemScripts::ClearWait(unsigned int auiStackID)
 {
-    bool bFound = false;
-    for (unsigned int uiIndex = 0; uiIndex < kScripts.QSize() && !bFound; ++uiIndex)
+    bool bdone = false;
+    for (unsigned int uicurItem = 0; uicurItem < kScripts.QSize() && !bdone; ++uicurItem)
     {
-        bFound = kScripts[uiIndex].uiStackID == auiStackID;
-        if (bFound)
+        bdone = kScripts[uicurItem].uiStackID == auiStackID;
+        if (bdone)
         {
-            kScripts.RemoveAt(uiIndex);
+            kScripts.RemoveAt(uicurItem);
         }
     }
 }

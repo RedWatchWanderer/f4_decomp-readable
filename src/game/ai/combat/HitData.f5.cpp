@@ -395,8 +395,8 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
     // A bash needs no weapon; any other attack uses the given weapon, else the aggressor's unarmed weapon, else the
     // default unarmed weapon.
 
-    const bool bBashing = apAggressor != nullptr ? Actor_IsBashing(apAggressor) : false;
-    if (bBashing)
+    const bool bbashing = apAggressor != nullptr ? Actor_IsBashing(apAggressor) : false;
+    if (bbashing)
     {
         SetFlag(kBashing, true);
         if (apTarget != nullptr && (apTarget->nMeleeAttackState - 1) <= 1)
@@ -424,7 +424,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
     if (Weapon.pObject != nullptr)
     {
         float fWeaponHealthPct = 1.0f;
-        float fRangeMult = 1.0f;
+        float fweaponDamageMult = 1.0f;
 
         if (!GetFlag(kSkipDamageCalc))
         {
@@ -442,7 +442,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
             {
                 AlignedPoint kDelta;
                 _mm_store_ps(&kDelta.x, _mm_sub_ps(_mm_load_ps(&apTarget->data.Location.x), _mm_load_ps(&apAggressor->data.Location.x)));
-                fRangeMult = CombatFormulas_CalcWeaponRangeDamageMult(apAggressor, Weapon, Length3(_mm_load_ps(&kDelta.x)));
+                fweaponDamageMult = CombatFormulas_CalcWeaponRangeDamageMult(apAggressor, Weapon, Length3(_mm_load_ps(&kDelta.x)));
             }
         }
 
@@ -454,7 +454,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
                 : nullptr;
         }
 
-        fHealthDamage = CombatFormulas_CalcWeaponDamage_TESAmmo(apAggressor, pInstanceData, pAmmo, fWeaponHealthPct, fRangeMult);
+        fHealthDamage = CombatFormulas_CalcWeaponDamage_TESAmmo(apAggressor, pInstanceData, pAmmo, fWeaponHealthPct, fweaponDamageMult);
 
         bool bBashEntryPointApplied = false;
         if (abMeleeAttack && static_cast<TESObjectWEAP*>(Weapon.pObject)->WeaponData.eType == WEAPON_GUN)
@@ -472,7 +472,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
         {
             const float fBaseHealthDamage = fHealthDamage;
             const float fBasePhysicalDamage = fPhysicalDamage;
-            HitData_CollectDamage(this, Weapon, fRangeMult);
+            HitData_CollectDamage(this, Weapon, fweaponDamageMult);
             const float fCriticalMult = fCriticalDamageMult - 1.0f;
             fCriticalHealthDamage += (fHealthDamage - fBaseHealthDamage) * fCriticalMult;
             fCriticalPhysicalDamage += (fPhysicalDamage - fBasePhysicalDamage) * fCriticalMult;
@@ -497,7 +497,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
             }
         }
     }
-    else if (bBashing)
+    else if (bbashing)
     {
         // A bash with no weapon: the shield decides the damage when one is held.
         BGSObjectInstanceT<TESObjectARMO> shield;
@@ -1367,7 +1367,7 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
         Projectile::ImpactData *pImpactData = apProjectile ? apProjectile->GetImpactData(sptarget) : 0;
         bool bPick = !spVATSCommand && !apProjectile;
         bool bMelee = false;
-        bool bPlayerAggressor = spaggressor && spaggressor->IsPlayer();
+        bool bplayerAggressor = spaggressor && spaggressor->IsPlayer();
         if (spVATSCommand)
         {
             BGSBodyPartDefs::LIMB_ENUM eLimb = spVATSCommand->eLimb;
@@ -1406,17 +1406,17 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
             }
             else if (AIProcess *pProcess = sptarget->pCurrentProcess)
             {
-                NiNode *pNode = pProcess->GetDamageNode(eDamageLimb);
-                if (pNode)
+                NiNode *pdamageLimbNode = pProcess->GetDamageNode(eDamageLimb);
+                if (pdamageLimbNode)
                 {
-                    ImpactData.kLocation = pNode->m_kWorld.m_Translate;
-                    ImpactData.SetCollisionObject(bhkUtilFunctions::FindFirstCollisionObject(pNode));
+                    ImpactData.kLocation = pdamageLimbNode->m_kWorld.m_Translate;
+                    ImpactData.SetCollisionObject(bhkUtilFunctions::FindFirstCollisionObject(pdamageLimbNode));
                 }
                 else if (bMelee)
                 {
-                    NiPoint3 kLocation = sptarget->data.Location;
-                    kLocation.z += sptarget->GetHeight() * 0.5f;
-                    ImpactData.kLocation = kLocation;
+                    NiPoint3 loc = sptarget->data.Location;
+                    loc.z += sptarget->GetHeight() * 0.5f;
+                    ImpactData.kLocation = loc;
                 }
             }
             if (apProjectile)
@@ -1438,27 +1438,27 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
         {
             BSWeightedRandom<BGSBodyPart *, 26> bodyPartChooser;
             NiAVObject *pTarget3D = sptarget->Get3D(false);
-            NiAVObject *pAggressor3D = spaggressor ? spaggressor->Get3D(false) : 0;
-            if (pTarget3D && pAggressor3D)
+            NiAVObject *paggressor3D = spaggressor ? spaggressor->Get3D(false) : 0;
+            if (pTarget3D && paggressor3D)
             {
                 NiPoint3 aggressorPos;
-                aggressorPos.x = pAggressor3D->m_kWorldBound.m_kCenter.x;
-                aggressorPos.y = pAggressor3D->m_kWorldBound.m_kCenter.y;
-                aggressorPos.z = pAggressor3D->m_kWorldBound.m_kCenter.z;
+                aggressorPos.x = paggressor3D->m_kWorldBound.m_kCenter.x;
+                aggressorPos.y = paggressor3D->m_kWorldBound.m_kCenter.y;
+                aggressorPos.z = paggressor3D->m_kWorldBound.m_kCenter.z;
                 bool bLocationSet = false;
                 NiPoint3 targetPos;
                 targetPos.x = pTarget3D->m_kWorldBound.m_kCenter.x;
                 targetPos.y = pTarget3D->m_kWorldBound.m_kCenter.y;
                 targetPos.z = pTarget3D->m_kWorldBound.m_kCenter.z;
-                NiAVObject *pPicked = 0;
-                if (bPlayerAggressor)
+                NiAVObject *phitObject = 0;
+                if (bplayerAggressor)
                 {
                     NiPoint3 origin;
                     NiPoint3 direction;
                     spaggressor->GetEyeVector(origin, direction, false);
                     float fpickLength = 512.0f;
-                    pPicked = Projectile::PickSceneGraph(pTarget3D, origin, direction, fpickLength, false);
-                    if (pPicked)
+                    phitObject = Projectile::PickSceneGraph(pTarget3D, origin, direction, fpickLength, false);
+                    if (phitObject)
                     {
                         bLocationSet = true;
                         ImpactData.kLocation = origin + direction * fpickLength;
@@ -1474,7 +1474,7 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
                     direction.Unitize();
                     ImpactData.kLocation = direction * 32.0f + targetPos;
                 }
-                if (!pPicked)
+                if (!phitObject)
                 {
                     NiPoint3 pos = spaggressor->GetWeaponPosition(EquipIndex);
                     hkVector4f hkPos; // Q14: the scaled position written component by component
@@ -1485,22 +1485,22 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
                     hkSphere hitSphere;
                     hitSphere.m_pos.setXYZ(hkPos);
                     hitSphere.m_pos(3) = 200.0f;
-                    pPicked = TESHavokUtilities::GetClosestBipedAVObject(pTarget3D, hitSphere, false);
+                    phitObject = TESHavokUtilities::GetClosestBipedAVObject(pTarget3D, hitSphere, false);
                 }
-                if (pPicked)
+                if (phitObject)
                 {
-                    NiNode *pNode = pPicked->IsNode();
+                    NiNode *pNode = phitObject->IsNode();
                     BGSBodyPartDefs::LIMB_ENUM eHitLimb; // Q14: one call per branch for the node or its parent
                     if (pNode)
                         eHitLimb = sptarget->GetDamageLocation(pNode);
                     else
-                        eHitLimb = sptarget->GetDamageLocation(pPicked->m_pkParent);
+                        eHitLimb = sptarget->GetDamageLocation(phitObject->m_pkParent);
                     if (eHitLimb != BGSBodyPartDefs::kLimb_Invalid && pbodyPartData)
                     {
-                        BGSBodyPart *pHitPart = pbodyPartData->GetBodyPart(eHitLimb);
+                        BGSBodyPart *ppossibleHit = pbodyPartData->GetBodyPart(eHitLimb);
                         // Q14: bMelee is always false in this branch; the original still tests it
-                        if (pHitPart && !(spVATSCommand ? bMelee : false))
-                            bodyPartChooser.AddResult(pHitPart, pHitPart->Data.cToHitChance);
+                        if (ppossibleHit && !(spVATSCommand ? bMelee : false))
+                            bodyPartChooser.AddResult(ppossibleHit, ppossibleHit->Data.cToHitChance);
                     }
                     pPart = bodyPartChooser.PickResult();
                     eDamageLimb = pPart ? pPart->GetPartType() : BGSBodyPartDefs::kLimb_Invalid;
@@ -1512,7 +1512,7 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
             if (eDamageLimb == BGSBodyPartDefs::kLimb_Invalid)
                 eDamageLimb = pPart->GetPartType();
             fTargetedLimbDamage = CombatFormulas::CalcTargetedLimbDamage(*sptarget, *pPart, fPhysicalDamage, pDamageTypesA);
-            if (sptarget->IsPlayer() || bPlayerAggressor)
+            if (sptarget->IsPlayer() || bplayerAggressor)
                 fTargetedLimbDamage = sptarget->DifficultyLevelAdjustHealthModifier(fTargetedLimbDamage);
             if (IsFlagSet(kFlag_15))
             {

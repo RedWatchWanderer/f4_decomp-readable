@@ -166,8 +166,8 @@ extern float fCombatCoverSearchDistanceMin_uValue_str;
 
 float CombatAIFormulas_CalcCoverSearchDistance()
 {
-    TESCombatStyle* callResult41 = Actor_GetCombatStyle();
-    const float fbaseMult = callResult41->CoverData.fCoverSearchDistanceMult;
+    TESCombatStyle* pcombatStyle = Actor_GetCombatStyle();
+    const float fbaseMult = pcombatStyle->CoverData.fCoverSearchDistanceMult;
     if (!(fbaseMult > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return 0.0f;
     } else {

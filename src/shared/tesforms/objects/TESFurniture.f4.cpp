@@ -717,9 +717,9 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
 {
     if (apActionRef != nullptr)
     {
-        Actor *pActor =
+        Actor *pactionActor =
             apActionRef->cFormType == kFormTypeActorReference ? static_cast<Actor *>(apActionRef) : nullptr;
-        if (pActor != nullptr)
+        if (pactionActor != nullptr)
         {
 
             TESObjectREFR *apTarget = apItemActivated;
@@ -727,7 +727,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
             bool bResult = false;
             bool bStartCamera;
 
-            if (pActor == pPlayer_2 && QInteractionState(pActor) == 0)
+            if (pactionActor == pPlayer_2 && QInteractionState(pactionActor) == 0)
             {
                 if (IsWorkbench(apTarget))
                 {
@@ -762,18 +762,18 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                     }
                 }
                 else if (KeywordFunctionSlot(&keywordForm)(&keywordForm, PowerArmor_GetFurnitureKeyword(), nullptr) &&
-                         TESObjectREFR_HasUsersOtherThan(apTarget, pActor, false))
+                         TESObjectREFR_HasUsersOtherThan(apTarget, pactionActor, false))
                 {
                     goto done;
                 }
             }
 
-            if (pActor == TESObjectREFR_pPlayerRefr)
-                AIProcess_ProcessGreet_DIALOGUE_TYPE(pActor->pCurrentProcess, pActor, DT_MISCELLANEOUS, DST_MISC_PLAYER_ACTIVATE_FURNITURE, apTarget, nullptr, false, false,
+            if (pactionActor == TESObjectREFR_pPlayerRefr)
+                AIProcess_ProcessGreet_DIALOGUE_TYPE(pactionActor->pCurrentProcess, pactionActor, DT_MISCELLANEOUS, DST_MISC_PLAYER_ACTIVATE_FURNITURE, apTarget, nullptr, false, false,
                               false, false);
 
             bStartCamera = false;
-            if (QInteractionState(pActor) == 0 && pActor == TESObjectREFR_pPlayerRefr)
+            if (QInteractionState(pactionActor) == 0 && pactionActor == TESObjectREFR_pPlayerRefr)
             {
                 if ((iFurnFlags & 0x80000000u) > 0)
                 {
@@ -817,11 +817,11 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                     {
                         if (apTarget != nullptr)
                         {
-                            BGSAction *pAction = reinterpret_cast<BGSAction *>(
+                            BGSAction *paction = reinterpret_cast<BGSAction *>(
                                 BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance()
                                     .pObjectArray[kDefaultObjectActionActivate]);
 
-                            BGSActionData actionData(ActionInput::kPriorityTry, apTarget, pAction, nullptr,
+                            BGSActionData actionData(ActionInput::kPriorityTry, apTarget, paction, nullptr,
                                                       0.0f);
 
                             BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(&actionData);
@@ -832,9 +832,9 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                     }
                 }
             }
-            else if ((pActor->nInteractingState & 3) != 0)
+            else if ((pactionActor->nInteractingState & 3) != 0)
             {
-                if (pActor == TESObjectREFR_pPlayerRefr)
+                if (pactionActor == TESObjectREFR_pPlayerRefr)
                 {
                     bStartCamera = true;
                     pPlayer_2->fSitHeadingDelta = 0.0f;
@@ -850,7 +850,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                         apTarget = spoccupiedFurniture;
                 }
 
-                NotifyFurnitureLeft(pActor);
+                NotifyFurnitureLeft(pactionActor);
             }
 
             if (bStartCamera)
@@ -2357,7 +2357,7 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<FurniturePropert
   for (unsigned i = 0; i < priorityA.size;) {
     char cpri = static_cast<const char *>(priorityA.data)[i++];
     efilter = abInOpOrder ? Property::Set : Property::All;
-    for (unsigned pass = 0; pass < 3;) {
+    for (unsigned uipass = 0; uipass < 3;) {
       if (apObject && cpri == 0) {
         for (const Template::Item *pitem = BGSObjectInstanceExtra_GetItem(this, *apObject); pitem; pitem = BGSMod_Template_Item_GetParentItem(pitem)) {
           pitem->properties.ForEachPropertyMod(propvisitor);
@@ -2367,12 +2367,12 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<FurniturePropert
       ForEachAttachmentIndexAndRank(visit, false);
       if (!abInOpOrder)
         break;
-      ++pass;
-      if (pass == 1 && !bfoundmul)
-        ++pass;
-      if (pass == 1)
+      ++uipass;
+      if (uipass == 1 && !bfoundmul)
+        ++uipass;
+      if (uipass == 1)
         efilter = Property::Multiply;
-      else if (pass == 2) {
+      else if (uipass == 2) {
         if (!bfoundadd)
           break;
         efilter = Property::Add;

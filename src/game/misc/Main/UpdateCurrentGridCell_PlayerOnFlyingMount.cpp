@@ -187,44 +187,44 @@ namespace {
         if (bUsePlayerFlyMountCellUpdateLogic.uValue.b && Actor_IsOnFlyingMount_(pPlayer) == true) {
             NiPointer<Actor> spflyingMount;
             Actor_GetMount_(pPlayer, spflyingMount);
-            const IMovementQueryPathFollowing* query =
+            const IMovementQueryPathFollowing* pqueryPathFollowing =
                 Actor_QMovementControllerNPC_(spflyingMount).pPtr->GetInterface(IMovementQueryPathFollowing_TypeString);
             PathRequest sppathingRequest;
-            if (query) {
-                query->GetPathingRequest(sppathingRequest);
+            if (pqueryPathFollowing) {
+                pqueryPathFollowing->GetPathingRequest(sppathingRequest);
                 if (sppathingRequest && (sppathingRequest->GetType() == PathingRequestFly_Type_PathingRequestFly_GetClassType() ||
                                 sppathingRequest->GetType() == PathingRequestFlyLand_Type_PathingRequestFlyLand_GetClassType() ||
                                 sppathingRequest->GetType() == PathingRequestFlyOrbit_Type_PathingRequestFlyOrbit_GetClassType() ||
                                 sppathingRequest->GetType() == PathingRequestFlyHover_Type_PathingRequestFlyHover_GetClassType())) {
                     PathSolution sppathingSolution;
-                    query->GetPathingSolution(sppathingSolution);
+                    pqueryPathFollowing->GetPathingSolution(sppathingSolution);
                     if (sppathingSolution && sppathingSolution->nodes.size > 0) {
-                        unsigned int type = sppathingRequest->GetType();
+                        unsigned int requestType = sppathingRequest->GetType();
                         // Orbit requests use the center of the circle instead of their end point.
                         AlignedPoint gridCenterTarget;
-                        gridCenterTarget = type == PathingRequestFlyOrbit_Type_PathingRequestFlyOrbit_GetClassType() ?
+                        gridCenterTarget = requestType == PathingRequestFlyOrbit_Type_PathingRequestFlyOrbit_GetClassType() ?
                             static_cast<const PathingRequestFlyOrbit*>(sppathingRequest.pPtr)->center : sppathingRequest->goal.Location;
                         bool useCustomGridCenter = bUsePlayerFlyMountCellUpdateCustomGridCenter.uValue.b == true &&
-                            (type == PathingRequestFlyOrbit_Type_PathingRequestFlyOrbit_GetClassType() ||
-                             type == PathingRequestFlyLand_Type_PathingRequestFlyLand_GetClassType() ||
-                             type == PathingRequestFlyHover_Type_PathingRequestFlyHover_GetClassType()) &&
+                            (requestType == PathingRequestFlyOrbit_Type_PathingRequestFlyOrbit_GetClassType() ||
+                             requestType == PathingRequestFlyLand_Type_PathingRequestFlyLand_GetClassType() ||
+                             requestType == PathingRequestFlyHover_Type_PathingRequestFlyHover_GetClassType()) &&
                             XYDistance(gridCenterTarget - static_cast<const AlignedPoint&>(spflyingMount->data.Location)) <= (uGridsToLoad.uValue.u / 2) * 4096;
 
-                        TESObjectCELL* next = 0;
+                        TESObjectCELL* pnextCellOnPath = 0;
                         if (!useCustomGridCenter) {
                             if (bUsePlayerFlyMountCellNextCellQueue.uValue.b == true) {
                                 // Keep the current node as the center and queue the first different cell.
-                                unsigned int index = query->FindLastCloserNode();
+                                unsigned int index = pqueryPathFollowing->FindLastCloserNode();
                                 const BSPathingNode& current = sppathingSolution->GetNode(index);
-                                TESObjectCELL* cell = tes->GetCellForPoint(current.location.Location);
-                                if (!cell)
-                                    cell = pPlayer->pParentCell;
-                                for (++index; index < sppathingSolution->nodes.size && !next; ++index) {
+                                TESObjectCELL* pcellAtLastNodeLoc = tes->GetCellForPoint(current.location.Location);
+                                if (!pcellAtLastNodeLoc)
+                                    pcellAtLastNodeLoc = pPlayer->pParentCell;
+                                for (++index; index < sppathingSolution->nodes.size && !pnextCellOnPath; ++index) {
                                     TESObjectCELL* pcellAtNodeLoc = tes->GetCellForPoint(sppathingSolution->GetNode(index).location.Location);
-                                    if (pcellAtNodeLoc && pcellAtNodeLoc != cell)
-                                        next = pcellAtNodeLoc;
+                                    if (pcellAtNodeLoc && pcellAtNodeLoc != pcellAtLastNodeLoc)
+                                        pnextCellOnPath = pcellAtNodeLoc;
                                 }
-                                if (next)
+                                if (pnextCellOnPath)
                                     gridCenterTarget = current.location.Location;
                                 else
                                     gridCenterTarget = static_cast<const AlignedPoint&>(pPlayer->data.Location);
@@ -249,14 +249,14 @@ namespace {
                         } else {
                             center = gridCenterTarget;
                         }
-                        tes->UpdateCurrentGridCell(center, true, next);
+                        tes->UpdateCurrentGridCell(center, true, pnextCellOnPath);
                         updated = true;
                     }
 
                     TESObjectCELL* currentCell = tes->GetCurrentCell();
                     bool preload = sppathingSolution.pPtr != pPlayer->lastPreloadPath || pPlayer->lastPreloadCell != currentCell;
                     if (bPreloadPlayerFlyMountPathCells.uValue.b == true && preload == true) {
-                        PreloadCellsOnPath(query, sppathingSolution, sppathingRequest, TESObjectREFR_GetWorldSpace_(pPlayer));
+                        PreloadCellsOnPath(pqueryPathFollowing, sppathingSolution, sppathingRequest, TESObjectREFR_GetWorldSpace_(pPlayer));
                         pPlayer->lastPreloadPath = sppathingSolution.pPtr;
                         pPlayer->lastPreloadCell = currentCell;
                     }

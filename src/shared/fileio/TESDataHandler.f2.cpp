@@ -113,13 +113,13 @@ ObjectRefHandle TESDataHandler::CreateReferenceInLoadedArea(TESBoundObject* apOb
                 apObject->UnClone3D(0);
                 fbound = apObject->GetBoundSize();
             }
-            float distance = fbound * 2.5f + 60.0f;
-            if (distance > 0.0f) {
-                if (distance > 2048.0f) distance = 2048.0f;
+            float fdistance = fbound * 2.5f + 60.0f;
+            if (fdistance > 0.0f) {
+                if (fdistance > 2048.0f) fdistance = 2048.0f;
                 if (!apAddPrimitive) {
                     if (apObject->cFormType != LIGH_ID) {
                         NiPoint3_Unitize(&dir);
-                        loc += dir * distance;
+                        loc += dir * fdistance;
                     }
                     dir = NiPoint3_ZERO;
                 }
@@ -131,9 +131,9 @@ ObjectRefHandle TESDataHandler::CreateReferenceInLoadedArea(TESBoundObject* apOb
             }
         }
         TESWorldSpace* world = tes_2->GetWorldSpace();
-        TESObjectCELL* interior = tes_2->pInteriorCell;
-        if (interior) world = 0;
-        NEW_REFR_DATA refData(loc, dir, apObject, interior, world, apAddPrimitive, apAdditionalData);
+        TESObjectCELL* pinterior = tes_2->pInteriorCell;
+        if (pinterior) world = 0;
+        NEW_REFR_DATA refData(loc, dir, apObject, pinterior, world, apAddPrimitive, apAdditionalData);
         result = CreateReferenceAtLocation(refData);
     }
     return result;

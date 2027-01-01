@@ -157,9 +157,9 @@ template <>
 void BSTArray<VelocityObstacle::ObstaclePolygon, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
     typedef VelocityObstacle::ObstaclePolygon Item;
-    Item* next = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Item;
+    Item* ploc = static_cast<Item*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Item;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator
 
@@ -208,8 +208,8 @@ template <>
 void BSTArray<VelocityObstacle::ObstaclePolygon, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
     typedef VelocityObstacle::ObstaclePolygon Item;
-    Item* next = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Item;
+    Item* ploc = static_cast<Item*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Item;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle

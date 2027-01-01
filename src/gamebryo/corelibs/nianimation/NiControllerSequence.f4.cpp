@@ -291,19 +291,19 @@ public:
 };
 // src: PC_PDB_2019 0x141c13f50
 void NiControllerSequence::SetArraySize(unsigned uiNewArraySize) {
-  InterpArrayItem *items = new InterpArrayItem[uiNewArraySize];
-  IDTag *tags = new IDTag[uiNewArraySize];
+  InterpArrayItem *pkNewInterpArray = new InterpArrayItem[uiNewArraySize];
+  IDTag *pkNewIDTagArray = new IDTag[uiNewArraySize];
   for (unsigned i = 0; i < uiNewArraySize; ++i) {
     if (i < m_uiArraySize) {
-      items[i].NiControllerSequence_InterpArrayItem_operator_assign(m_pkInterpArray[i]);
-      tags[i] = m_pkIDTagArray[i];
+      pkNewInterpArray[i].NiControllerSequence_InterpArrayItem_operator_assign(m_pkInterpArray[i]);
+      pkNewIDTagArray[i] = m_pkIDTagArray[i];
     }
   }
   delete[] m_pkInterpArray;
   delete[] m_pkIDTagArray;
   m_uiArraySize = uiNewArraySize;
-  m_pkInterpArray = items;
-  m_pkIDTagArray = tags;
+  m_pkInterpArray = pkNewInterpArray;
+  m_pkIDTagArray = pkNewIDTagArray;
 }
 }   // namespace ns_NiControllerSequence_SetArraySize
 
@@ -691,8 +691,8 @@ public:
 // src: PC_PDB_2019 0x141c16ab0
 void NiControllerSequence::CopySequenceMembers(NiControllerSequence *pDest,
                                                NiCloningProcess &kCloning) {
-  for (unsigned i = 0; i < pDest->m_uiArraySize; ++i)
-    pDest->remove(i);
+  for (unsigned ui = 0; ui < pDest->m_uiArraySize; ++ui)
+    pDest->remove(ui);
   delete[] pDest->m_pkInterpArray;
   delete[] pDest->m_pkIDTagArray;
   CopyMembers(pDest, kCloning);
@@ -868,32 +868,32 @@ void NiControllerSequence::SetPriority(unsigned int aiIndex, NiAVObject* apRoot)
     if (aiIndex >= m_uiArraySize)
         return;
 
-    int priority = 0;
+    int ipri = 0;
     if (!apRoot)
         apRoot = m_pkAccumRoot;
     if (apRoot)
     {
-        const char* pcName = m_pkIDTagArray[aiIndex].GetAVObjectName().QString();
-        if (pcName)
+        const char* pname = m_pkIDTagArray[aiIndex].GetAVObjectName().QString();
+        if (pname)
         {
-            NiAVObject* pkObject = apRoot->GetObjectByName(BSFixedString(pcName));
-            if (pkObject)
+            NiAVObject* pobj = apRoot->GetObjectByName(BSFixedString(pname));
+            if (pobj)
             {
-                NiStringExtraData* pkUserProps = static_cast<NiStringExtraData*>(pkObject->GetExtraData(BSFixedString("UPB")));
-                if (!pkUserProps && (NiObject::IsKindOf(&BSGeometry_ms_RTTI, pkObject) || !_stricmp(pcName + 6, "NonAccum")))
+                NiStringExtraData* ped = static_cast<NiStringExtraData*>(pobj->GetExtraData(BSFixedString("UPB")));
+                if (!ped && (NiObject::IsKindOf(&BSGeometry_ms_RTTI, pobj) || !_stricmp(pname + 6, "NonAccum")))
                 {
-                    NiNode* pkParent = pkObject->GetParent();
+                    NiNode* pkParent = pobj->GetParent();
                     if (pkParent)
-                        pkUserProps = static_cast<NiStringExtraData*>(pkParent->GetExtraData(BSFixedString("UPB")));
+                        ped = static_cast<NiStringExtraData*>(pkParent->GetExtraData(BSFixedString("UPB")));
                 }
-                if (pkUserProps)
+                if (ped)
                 {
-                    const char* pstr = pkUserProps->GetValue().QString();
+                    const char* pstr = ped->GetValue().QString();
                     if (pstr)
                     {
                         const char* pcPriority = strstr(pstr, "BSPriority#");
                         if (pcPriority)
-                            priority = strtol(pcPriority + 11, NULL, 10);
+                            ipri = strtol(pcPriority + 11, NULL, 10);
                     }
                 }
             }
@@ -901,7 +901,7 @@ void NiControllerSequence::SetPriority(unsigned int aiIndex, NiAVObject* apRoot)
     }
 
     if (m_pkInterpArray[aiIndex].m_ucPriority == 0xff)
-        m_pkInterpArray[aiIndex].m_ucPriority = (unsigned char)priority;
+        m_pkInterpArray[aiIndex].m_ucPriority = (unsigned char)ipri;
 }
 }   // namespace ns_NiControllerSequence_SetPriority
 
@@ -1112,19 +1112,19 @@ void NiControllerSequence::SortByBlendInterpolator()
     for (unsigned int uiIndex = 0; uiIndex < m_uiArraySize; uiIndex++)
     {
         // the held item's sort key, kept apart from the held copy
-        NiBlendInterpolator* blendInterp = m_pkInterpArray[uiIndex].m_pkBlendInterp;
+        NiBlendInterpolator* pkCurInterp = m_pkInterpArray[uiIndex].m_pkBlendInterp;
         InterpArrayItem kTempItem = m_pkInterpArray[uiIndex];
         IDTag kTempIDTag = m_pkIDTagArray[uiIndex];
         for (unsigned int earlier = 0; earlier < uiIndex; earlier++)
         {
-            if (m_pkInterpArray[earlier].m_pkBlendInterp > blendInterp)
+            if (m_pkInterpArray[earlier].m_pkBlendInterp > pkCurInterp)
             {
                 // the earlier item moves up, the held one takes its place, and the moved one is held next
                 m_pkInterpArray[uiIndex] = m_pkInterpArray[earlier];
                 m_pkIDTagArray[uiIndex] = m_pkIDTagArray[earlier];
                 m_pkInterpArray[earlier] = kTempItem;
                 m_pkIDTagArray[earlier] = kTempIDTag;
-                blendInterp = m_pkInterpArray[uiIndex].m_pkBlendInterp;
+                pkCurInterp = m_pkInterpArray[uiIndex].m_pkBlendInterp;
                 kTempItem = m_pkInterpArray[uiIndex];
                 kTempIDTag = m_pkIDTagArray[uiIndex];
             }
@@ -1208,20 +1208,20 @@ protected:
 bool NiControllerSequence::ReallocateArrays() {
   if (!m_uiArrayGrowBy)
     return false;
-  unsigned newSize = m_uiArraySize + m_uiArrayGrowBy;
-  InterpArrayItem *items = new InterpArrayItem[newSize];
-  IDTag *tags = new IDTag[newSize];
-  for (unsigned i = 0; i < newSize; ++i) {
+  unsigned uiNewArraySize = m_uiArraySize + m_uiArrayGrowBy;
+  InterpArrayItem *pkNewInterpArray = new InterpArrayItem[uiNewArraySize];
+  IDTag *pkNewIDTagArray = new IDTag[uiNewArraySize];
+  for (unsigned i = 0; i < uiNewArraySize; ++i) {
     if (i < m_uiArraySize) {
-      items[i] = m_pkInterpArray[i];
-      tags[i] = m_pkIDTagArray[i];
+      pkNewInterpArray[i] = m_pkInterpArray[i];
+      pkNewIDTagArray[i] = m_pkIDTagArray[i];
     }
   }
   delete[] m_pkInterpArray;
   delete[] m_pkIDTagArray;
-  m_uiArraySize = newSize;
-  m_pkInterpArray = items;
-  m_pkIDTagArray = tags;
+  m_uiArraySize = uiNewArraySize;
+  m_pkInterpArray = pkNewInterpArray;
+  m_pkIDTagArray = pkNewIDTagArray;
   return true;
 }
 }   // namespace ns_NiControllerSequence_ReallocateArrays

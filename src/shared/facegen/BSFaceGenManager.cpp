@@ -1683,8 +1683,8 @@ struct Lambda {
 // src: PC_PDB_2019 0x14067b830
 bool BSFaceGenManager_lambda_dbaf74d6_operator_call(Lambda* self, BSFaceGenManager::PendingCustomizationData& arData)
 {
-    bool result = self->__this->source.Pop();
-    if (!result) {
+    bool bresult = self->__this->source.Pop();
+    if (!bresult) {
         Guard guard(self->__this->PendingCustomizationOverflowLock);
         if (self->__this->PendingCustomizationOverflowA.Size != 0) {
             arData = *self->__this->PendingCustomizationOverflowA.pCurrHeadPos;
@@ -1710,10 +1710,10 @@ bool BSFaceGenManager_lambda_dbaf74d6_operator_call(Lambda* self, BSFaceGenManag
                 queue.pAvail = old;
             }
             --queue.Size;
-            result = true;
+            bresult = true;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSFaceGenManager_lambda_dbaf74d6_operator_call
 
@@ -1762,18 +1762,18 @@ void CreateHeadHelper(TESNPC* apNPC, NiPointer_BSFaceGenNiNode* arspFaceNode, vo
     if (((uint8_t)(flags >> 1) & 1) == 0)
         return;
 
-    bool enabled = BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
+    bool bpreprocessed = BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
     TESNPC* object = TESNPC_GetRootFaceNPC(apNPC);
-    int32_t state = reinterpret_cast<int32_t (*)(TESNPC*)>(&TESNPC_GetAlternateHeadPartListSize)(object);
+    int32_t uialtSize = reinterpret_cast<int32_t (*)(TESNPC*)>(&TESNPC_GetAlternateHeadPartListSize)(object);
 
-    if (enabled)
+    if (bpreprocessed)
     {
-        if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && state == 0)
+        if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && uialtSize == 0)
         {
             if (BSFaceGenUtils_BuildHeadNodeForNPC(object, arspFaceNode, arOutHandle))
                 return;
         }
-        if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && state == 0)
+        if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && uialtSize == 0)
         {
             BSFaceGenNiNode* temp = arspFaceNode->m_pObject;
             if (temp != 0)
@@ -2179,11 +2179,11 @@ void BSResource_EntryBucketQueue_Process_lambda_6a6bb7de(BSResource_EntryBucketQ
     } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -2192,20 +2192,20 @@ void BSResource_EntryBucketQueue_Process_lambda_6a6bb7de(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        BSResource_Entry* first = slot->pHead;
+        BSResource_Entry* first = bucket->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->pHead = first->pNext;
+            bucket->pHead = first->pNext;
             first->pNext = 0;
             found = true;
-            if (!slot->pHead)
-                slot->ppTail = &slot->pHead;
+            if (!bucket->pHead)
+                bucket->ppTail = &bucket->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->Lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_TRI(aFunctor->target, node, index);
@@ -2239,34 +2239,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(Group* self, lambda_43311f41* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_BSTSmartPointer((char*)BSTSingletonSDMBase_pinstanceS_TRI + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -2403,21 +2403,21 @@ int BSFaceGenManager_lambda_32f222b5_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = BSFaceGenManager_lambda_32f222b5_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = BSFaceGenManager_lambda_32f222b5_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_32f222b5
 
@@ -3003,16 +3003,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 BSTSmartPointer_BSFaceGenUtils_FaceGenData* BSTSmartPointer_operator_assign_BSFaceGenManager(BSTSmartPointer_BSFaceGenUtils_FaceGenData* handle, BSTSmartPointer_BSFaceGenUtils_FaceGenData* aRhs)
 {
     BSFaceGenUtils_FaceGenData* incoming = aRhs->pPtr;
-    BSFaceGenUtils_FaceGenData* previous = handle->pPtr;
-    if (incoming != previous) {
+    BSFaceGenUtils_FaceGenData* ptmp = handle->pPtr;
+    if (incoming != ptmp) {
         if (incoming)
             _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
         handle->pPtr = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
-            BSFaceGenUtils_FaceGenData_dtor(previous);
+        if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
+            BSFaceGenUtils_FaceGenData_dtor(ptmp);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
         }
     }
     return handle;
@@ -4346,11 +4346,11 @@ bool BSGeometry_HasVertexAttribute(uint64_t auiVertexDesc, uint32_t aiAttrib)
 int32_t BSTLocklessQueue_LocklessQueueSize(int32_t a, int32_t b, int32_t size)
 {
     int32_t mask = size - 1;
-    int32_t from = a & mask;
-    int32_t to = b & mask;
-    if (to >= from)
-        return to - from;
-    return to - from + size;
+    int32_t istart = a & mask;
+    int32_t iend = b & mask;
+    if (iend >= istart)
+        return iend - istart;
+    return iend - istart + size;
 }
 
 // @f4 0x14067e1c0  gamebryo/corelibs/nimain/nitconvertingstrideiterator.h:170
@@ -4718,10 +4718,10 @@ void* BSTObjectArena::BSTObjectArena_Reserve_BSFaceGenManager()
             pCurrHeadPos = b;
         }
     }
-    void* cur = pCurrAddPos;
+    void* presult = pCurrAddPos;
     Size++;
-    pCurrAddPos = (char*)cur + 0x38;
-    return cur;
+    pCurrAddPos = (char*)presult + 0x38;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSFaceGenManager
 

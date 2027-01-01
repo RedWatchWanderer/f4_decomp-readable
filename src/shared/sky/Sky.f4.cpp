@@ -273,7 +273,7 @@ void Sky::PerformWeatherStateOp(WeatherStateOperation aeOperation)
         if (pHeld && uibufferSize)
         {
             // Loading sets the mode directly; it is put back so that SetMode sees the change.
-            SKY_MODE eOldMode = eMode;
+            SKY_MODE esaveMode = eMode;
             TempLoadGameBuffer tempLoadBuffer;
             tempLoadBuffer.CopyBuffer(pHeld, uibufferSize);
             LoadGame(&tempLoadBuffer);
@@ -311,7 +311,7 @@ void Sky::PerformWeatherStateOp(WeatherStateOperation aeOperation)
                 uiFlags &= ~SKY_FLAG_BIT22;
             }
             SKY_MODE eLoadedMode = eMode;
-            eMode = eOldMode;
+            eMode = esaveMode;
             SetMode(eLoadedMode);
         }
         break;
@@ -727,13 +727,13 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
 {
     MemoryContextScope kContext(0x5a);
 
-    bool bMoonsCulled = false;
+    bool bcullMoons = false;
     if (!BSTSingletonSDMBase_pinstanceS_TESWaterSystem[0xb0])
     {
         if (fWindowReflectionTimer >= fSecondsBetweenWindowUpdate.uValue.f || !bdoneUpdating)
         {
             fWindowReflectionTimer = 0.0f;
-            const SKY_MODE eOldMode = eMode;
+            const SKY_MODE oldmode = eMode;
             if (tes_2 && tes_2->pInteriorCell)
             {
                 eMode = SM_FULL;
@@ -749,19 +749,19 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
                 }
                 if (spMoonsRoot)
                 {
-                    bMoonsCulled = spMoonsRoot->GetAppCulled();
+                    bcullMoons = spMoonsRoot->GetAppCulled();
                     spMoonsRoot->SetAppCulled(true);
                 }
-                NiColor kClearColor = SkyColor[8] * 0.5f;
-                BSGraphics_gRenderer.SetClearColor(kClearColor.r, kClearColor.g, kClearColor.b, 1.0f);
+                NiColor horizon = SkyColor[8] * 0.5f;
+                BSGraphics_gRenderer.SetClearColor(horizon.r, horizon.g, horizon.b, 1.0f);
             }
             if (tes_2 && tes_2->pInteriorCell)
             {
-                eMode = eOldMode;
+                eMode = oldmode;
                 Update(0.0f);
                 if (spMoonsRoot)
                 {
-                    spMoonsRoot->SetAppCulled(bMoonsCulled);
+                    spMoonsRoot->SetAppCulled(bcullMoons);
                 }
                 BSGraphics_gRenderer.RestorePreviousClearColor();
             }
@@ -1512,10 +1512,10 @@ void Sky::ReloadAllTextures()
         BSSkyShaderProperty* pProperty = pMasser->spShadowMesh->GetShaderProperty();
         NiPointer<NiTexture> spTex;
         BSShaderManager::GetTexture("Textures\\Sky\\MoonShadow.dds", true, spTex, false, true, false);
-        NiTexture* pTexture = spTex;   // Q14: read once; the game tests the same value for the property and the flag
-        if (pTexture)
-            pProperty->spBaseTexture = pTexture;
-        pMasser->spShadowMesh->SetDisplayObject(pTexture != 0);
+        NiTexture* ptex = spTex;   // Q14: read once; the game tests the same value for the property and the flag
+        if (ptex)
+            pProperty->spBaseTexture = ptex;
+        pMasser->spShadowMesh->SetDisplayObject(ptex != 0);
         pMasser->eUpdateMoonTexture = Moon::US_INITIALIZE;
     }
 
@@ -1524,10 +1524,10 @@ void Sky::ReloadAllTextures()
         BSSkyShaderProperty* pProperty = pSecunda->spShadowMesh->GetShaderProperty();
         NiPointer<NiTexture> spTex;
         BSShaderManager::GetTexture("Textures\\Sky\\MoonShadow.dds", true, spTex, false, true, false);
-        NiTexture* pTexture = spTex;   // Q14: as for Masser
-        if (pTexture)
-            pProperty->spBaseTexture = pTexture;
-        pSecunda->spShadowMesh->SetDisplayObject(pTexture != 0);
+        NiTexture* ptex = spTex;   // Q14: as for Masser
+        if (ptex)
+            pProperty->spBaseTexture = ptex;
+        pSecunda->spShadowMesh->SetDisplayObject(ptex != 0);
         pSecunda->eUpdateMoonTexture = Moon::US_INITIALIZE;
     }
 
@@ -1537,11 +1537,11 @@ void Sky::ReloadAllTextures()
         BSString strfilename;
         NiPointer<NiTexture> spTex;
         NiTexture* pTexture = spTex;
-        TESTexture* pSkyTexture = &pCurrentClimate->txSkyObjects[0];
-        if (pSkyTexture && pSkyTexture->TextureName.QLength())
+        TESTexture* ptestexture = &pCurrentClimate->txSkyObjects[0];
+        if (ptestexture && ptestexture->TextureName.QLength())
         {
-            strfilename.Set(pSkyTexture->GetDefaultPath());
-            strfilename += pSkyTexture->TextureName.QString();
+            strfilename.Set(ptestexture->GetDefaultPath());
+            strfilename += ptestexture->TextureName.QString();
             BSShaderManager::GetTexture(strfilename, true, spTex, false, true, false);
             pTexture = spTex;
             if (pTexture)
@@ -1550,11 +1550,11 @@ void Sky::ReloadAllTextures()
         pSun->spSunBaseNode->SetDisplayObject(pTexture != 0);
 
         pProperty = pSun->spSunGlare->GetShaderProperty();
-        pSkyTexture = &pCurrentClimate->txSkyObjects[1];
-        if (pSkyTexture && pSkyTexture->TextureName.QLength())
+        ptestexture = &pCurrentClimate->txSkyObjects[1];
+        if (ptestexture && ptestexture->TextureName.QLength())
         {
-            strfilename.Set(pSkyTexture->GetDefaultPath());
-            strfilename += pSkyTexture->TextureName.QString();
+            strfilename.Set(ptestexture->GetDefaultPath());
+            strfilename += ptestexture->TextureName.QString();
             NiPointer<NiTexture> spTex2;
             BSShaderManager::GetTexture(strfilename, true, spTex2, false, true, false);
             // Q14: the glare texture in its own local, handed on to pTexture after SetTexture (assigning pTexture

@@ -138,16 +138,16 @@ extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
 void bhkCharRigidBodyController::InitPhysicsSystemImpl(const bhkCharacterControllerCinfo& arInfo) throw() {
   const bhkCharRigidBodyControllerCinfo& info = static_cast<const bhkCharRigidBodyControllerCinfo&>(arInfo);
   hknpPhysicsSystemData* pdata = new hknpPhysicsSystemData();
-  hknpBodyCinfo& body = pdata->m_bodyCinfos.expandOne();
-  body.m_shape = GetShape();
-  body.m_materialId = hknpMaterialId(pdata->m_materials.getSize());
-  body.m_collisionFilterInfo = info.iColFilter;
-  body.m_flags.orWith(CHARACTER_BODY_FLAG);
-  body.m_reservedBodyId = 0x7fffffff;
-  body.m_qualityId = hknpBodyQualityId(16);
-  body.m_position = info.position;
-  body.m_orientation = info.orientation;
-  body.m_motionId = hknpMotionId(pdata->m_motionCinfos.getSize());
+  hknpBodyCinfo& bodyCinfo = pdata->m_bodyCinfos.expandOne();
+  bodyCinfo.m_shape = GetShape();
+  bodyCinfo.m_materialId = hknpMaterialId(pdata->m_materials.getSize());
+  bodyCinfo.m_collisionFilterInfo = info.iColFilter;
+  bodyCinfo.m_flags.orWith(CHARACTER_BODY_FLAG);
+  bodyCinfo.m_reservedBodyId = 0x7fffffff;
+  bodyCinfo.m_qualityId = hknpBodyQualityId(16);
+  bodyCinfo.m_position = info.position;
+  bodyCinfo.m_orientation = info.orientation;
+  bodyCinfo.m_motionId = hknpMotionId(pdata->m_motionCinfos.getSize());
   hknpMaterial& material = pdata->m_materials.expandOne();
   material.m_dynamicFriction.set<true>(info.dynamicFriction);
   material.m_staticFriction.set<true>(info.staticFriction);
@@ -157,16 +157,16 @@ void bhkCharRigidBodyController::InitPhysicsSystemImpl(const bhkCharacterControl
   material.m_massChangerCategory = 2;
   material.m_massChangerHeavyObjectFactor.setOne();
   hknpMotionCinfo& motionCinfo = pdata->m_motionCinfos.expandOne();
-  motionCinfo.initializeWithMass(&body, 1, info.mass);
+  motionCinfo.initializeWithMass(&bodyCinfo, 1, info.mass);
   motionCinfo.m_inverseInertiaLocal.setZero();
   motionCinfo.m_motionPropertiesId = hknpMotionPropertiesId(0xffff);
   if (info.bImmobile) {
     motionCinfo.m_motionPropertiesId = hknpMotionPropertiesId(0);
-    hknpMotionProperties& prop = pdata->m_motionProperties.expandOne();
-    prop.setPreset(0, 9.81f, 1.0f);
-    prop.m_flags = 0;
+    hknpMotionProperties& motionProperties = pdata->m_motionProperties.expandOne();
+    motionProperties.setPreset(0, 9.81f, 1.0f);
+    motionProperties.m_flags = 0;
   }
-  pdata->m_referencedObjects.pushBack(body.m_shape);
+  pdata->m_referencedObjects.pushBack(bodyCinfo.m_shape);
   bhkPhysicsSystem* system = new bhkPhysicsSystem(*pdata);
   bhkPhysicsSystem* previous = spSystem;
   if (previous != system) {

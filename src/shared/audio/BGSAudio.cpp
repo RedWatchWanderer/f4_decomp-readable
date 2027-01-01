@@ -797,15 +797,15 @@ void UpdateSidechainCompression(float level);
 void BGSAudio::UpdateSidechainCompression(float afLevel)
 {
     const unsigned __int64 now = GetTickCount64();
-    const unsigned __int64 elapsed = now - uiSidechainLastUpdate;
+    const unsigned __int64 uideltaMS = now - uiSidechainLastUpdate;
     const float target = Min(Max((afLevel - fSidechainThresholdMinAmp) / (fSidechainThresholdMaxAmp - fSidechainThresholdMinAmp), 0.0f), 1.0f);
     const float current = fSidechainTransitionPct;
     if (target > current) {
-        const float value = (float)elapsed * fSidechainAttackDeltaPerMS + current;
-        fSidechainTransitionPct = !(value >= target) ? value : target;
+        const float fnewPct = (float)uideltaMS * fSidechainAttackDeltaPerMS + current;
+        fSidechainTransitionPct = !(fnewPct >= target) ? fnewPct : target;
         UpdateCategoryCompressionLevels();
     } else if (!(target >= current)) {
-        const float value = current - (float)elapsed * fSidechainReleaseDeltaPerMS;
+        const float value = current - (float)uideltaMS * fSidechainReleaseDeltaPerMS;
         fSidechainTransitionPct = value > 0.0f ? value : 0.0f;
         UpdateCategoryCompressionLevels();
     }
@@ -2156,9 +2156,9 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
         }
     }
     uint32_t i = 0;
-    uint32_t count = arDestArray.base.size;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : *this) {
-        if (i < count) {
+        if (i < originalSize) {
             arDestArray.Data()[i++] = item;
         } else {
             arDestArray.Push(item);
@@ -2282,9 +2282,9 @@ struct KeyHolder
 
 int Find_KeywordStringSearchNode(Array* arArray, KeyHolder* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < isize; ++aiStartIndex, ++index)
     {
         if (result != -1)
             break;
@@ -2319,10 +2319,10 @@ struct BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator
 
 int Find_lambda_b790ada6(BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
     uint32_t index = aiStartIndex;
-    for (; index < count; ++index)
+    for (; index < isize; ++index)
     {
         if (result != -1)
             break;
@@ -3063,15 +3063,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Add
 

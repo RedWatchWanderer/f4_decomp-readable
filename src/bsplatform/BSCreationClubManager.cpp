@@ -566,9 +566,9 @@ void BSCreationClubManager::OnGetPurchasedCreationsList(uint64_t aOperationId,
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
     BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
     if (prequest) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (result == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
+      if (eresult == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
         for (bnet::UgcContent* it = aupResult.get()->items.get()->begin(); it != aupResult.get()->items.get()->end(); ++it)
         {
           if (!it->flag)
@@ -576,7 +576,7 @@ void BSCreationClubManager::OnGetPurchasedCreationsList(uint64_t aOperationId,
         }
       }
       if (prequest->callback)
-        prequest->callback(result, aOperationId, creationsList);
+        prequest->callback(eresult, aOperationId, creationsList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -725,16 +725,16 @@ void BSCreationClubManager::OnGetFeaturedCreationsList(uint64_t aOperationId,
   BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
   if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
-    if (pTypedRequest) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (result == BNETRESULT_OK && aupResult.get()) {
+      if (eresult == BNETRESULT_OK && aupResult.get()) {
         for (bnet::UgcContent* it = aupResult.get()->begin(); it != aupResult.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, creationsList);
+      if (prequest->callback)
+        prequest->callback(eresult, aOperationId, creationsList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -890,16 +890,16 @@ void BSCreationClubManager::OnSearchCreations(uint64_t aOperationId,
   BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
   if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
-    if (pTypedRequest) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (result == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
+      if (eresult == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
         for (bnet::UgcContent* it = aupResult.get()->items.get()->begin(); it != aupResult.get()->items.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, creationsList);
+      if (prequest->callback)
+        prequest->callback(eresult, aOperationId, creationsList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -1246,16 +1246,16 @@ void BSCreationClubManager::OnGetCreationsListFromVccsEntitlements(uint64_t aOpe
   BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
   if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
-    if (pTypedRequest) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (result == BNETRESULT_OK && aupResult.get()) {
+      if (eresult == BNETRESULT_OK && aupResult.get()) {
         for (bnet::UgcContent* it = aupResult.get()->begin(); it != aupResult.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, creationsList);
+      if (prequest->callback)
+        prequest->callback(eresult, aOperationId, creationsList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -1374,22 +1374,22 @@ void BSPlatform::BSCreationClubManager::OnGetVccsCatalogItemEntitlementList(
   if (BSAsyncRequestBase *prequestBase = pParent->GetRequest(aOperationId)) {
     if (BSAsyncRequest<EntitlementCallback> *request =
             dynamic_cast<BSAsyncRequest<EntitlementCallback> *>(prequestBase)) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       EntitlementIds entitlementIdList;
-      if (result == BNET_RESULT_OK && aupResult.pObject) {
+      if (eresult == BNET_RESULT_OK && aupResult.pObject) {
         const bnet::VCCS::Catalog::Item &item = *aupResult.pObject;
         const size_t count = item.entitlements.size;
         const bnet::VCCS::Catalog::Entitlement *begin = item.entitlements.begin();
         for (const bnet::VCCS::Catalog::Entitlement *it = begin; it != begin + count; ++it) {
           if (!it->type) {
-            unsigned id = atoi(it->identifier.c_str());
-            if (id)
-              entitlementIdList.Add(id);
+            unsigned entitlementId = atoi(it->identifier.c_str());
+            if (entitlementId)
+              entitlementIdList.Add(entitlementId);
           }
         }
       }
       if (request->callback)
-        request->callback(result, aOperationId, entitlementIdList);
+        request->callback(eresult, aOperationId, entitlementIdList);
     }
     pParent->DeleteRequest(aOperationId);
   }
@@ -1746,16 +1746,16 @@ void BSCreationClubManager::OnGetAuthoredCreationsList(uint64_t aOperationId,
   BSAsyncRequestBase* prequestBase = pParent->GetRequest(aOperationId);
   if (prequestBase) {
     typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Callback;
-    BSAsyncRequest<Callback>* pTypedRequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
-    if (pTypedRequest) {
-      BNetResult result = GetBNetResult(aeErrorCode);
+    BSAsyncRequest<Callback>* prequest = dynamic_cast<BSAsyncRequest<Callback>*>(prequestBase);
+    if (prequest) {
+      BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (result == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
+      if (eresult == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
         for (bnet::UgcContent* it = aupResult.get()->items.get()->begin(); it != aupResult.get()->items.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
-      if (pTypedRequest->callback)
-        pTypedRequest->callback(result, aOperationId, creationsList);
+      if (prequest->callback)
+        prequest->callback(eresult, aOperationId, creationsList);
     }
     pParent->DeleteRequest(aOperationId);
   }

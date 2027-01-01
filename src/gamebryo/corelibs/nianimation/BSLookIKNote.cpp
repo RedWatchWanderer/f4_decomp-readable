@@ -214,11 +214,11 @@ private:
 // src: PC_PDB_2019 0x141c48e20
 NiObject* BSLookIKNote::CreateClone(NiCloningProcess& arCloneData)
 {
-    BSLookIKNote* clone = new BSLookIKNote;
-    BSAnimNote::CopyMembers(clone, arCloneData);
-    clone->fGain = fGain;
-    clone->eState = eState;
-    return clone;
+    BSLookIKNote* pkCtlr = new BSLookIKNote;
+    BSAnimNote::CopyMembers(pkCtlr, arCloneData);
+    pkCtlr->fGain = fGain;
+    pkCtlr->eState = eState;
+    return pkCtlr;
 }
 }   // namespace ns_BSLookIKNote_CreateClone
 

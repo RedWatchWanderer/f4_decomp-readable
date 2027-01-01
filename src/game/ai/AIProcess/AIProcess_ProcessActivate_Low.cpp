@@ -353,7 +353,7 @@ public:
 // src: PC_PDB_2019 0x140e2fb40
 bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
 {
-    TESPackage* pPackage = CurrentPackage.pPackage;
+    TESPackage* pPack = CurrentPackage.pPackage;
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     if (!sptarget || TestFlagBit(sptarget->iFormFlags, 5)) {
@@ -366,10 +366,10 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
         goto fail;
     }
 
-    PackageTarget* ptarg = pPackage->pPackTarg;
+    PackageTarget* ptarg = pPack->pPackTarg;
     if (ptarg->GetTargType() == PACK_TARG_TYPE_REF || ptarg->GetTargType() == PTT_LINKEDREF)
         iNumberItemsActivate = 0;
-    if (pPackage->PackData.cPackType == PTYPE_AMBUSH && !pPackage->IsActorAtLocation(apActor, false, 300.0f, false))
+    if (pPack->PackData.cPackType == PTYPE_AMBUSH && !pPack->IsActorAtLocation(apActor, false, 300.0f, false))
         AddToProcedureIndexRunning(apActor, -2);
 
     float fRadius = CurrentPackage.pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
@@ -382,7 +382,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
             bProcessChanged = true;
     }
     if (!bProcessChanged) {
-    if (!pPackage->unresolved_vfunc_76(apActor, false))
+    if (!pPack->unresolved_vfunc_76(apActor, false))
         goto fail;
 
     if (abInterateindex) {
@@ -449,7 +449,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
         TESObjectREFR_ActivateRef(sptarget, apActor, 0, 1, false, false, false);
         return true;
     }
-    if (pPackage->PackData.cPackType == PTYPE_ESCORT) {
+    if (pPack->PackData.cPackType == PTYPE_ESCORT) {
         apActor->pCurrentProcess->AddToProcedureIndexRunning(apActor, 2);
         return true;
     }

@@ -143,14 +143,14 @@ void AIProcess::ProcessUseIdleMarker_High(Actor *apActor, TESObjectREFR *apRef)
     } else if (Actor_IsPathing(apActor)) {
         TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(this);
         float fcurrentDistanceSq = TESObjectREFR_GetDistanceSqFromReference(apActor, apRef, false, false, true);
-        int mode = 65;
+        int emoveMode = 65;
         bool bcouldRun = fcurrentDistanceSq > 4096.0f;
         if (bcouldRun) {
-            float radius = TESPackage_GetPackageRadiusActorToLocation(pPack, apActor, false);
-            radius *= radius;
-            mode = AIProcess_CalculateMoveMode(this, apActor, fcurrentDistanceSq, radius, radius * 4.0f, false, false);
+            float fdistanceSq = TESPackage_GetPackageRadiusActorToLocation(pPack, apActor, false);
+            fdistanceSq *= fdistanceSq;
+            emoveMode = AIProcess_CalculateMoveMode(this, apActor, fcurrentDistanceSq, fdistanceSq, fdistanceSq * 4.0f, false, false);
         }
-        AIProcess_SetActorsAnimation(this, apActor, mode, bcouldRun);
+        AIProcess_SetActorsAnimation(this, apActor, emoveMode, bcouldRun);
     } else {
         NiPoint3 goalDelta = sptarget->location - apActor->location;
         if (goalDelta.x * goalDelta.x + goalDelta.y * goalDelta.y > 100.0f || fabsf(goalDelta.z) > 100.0f) {

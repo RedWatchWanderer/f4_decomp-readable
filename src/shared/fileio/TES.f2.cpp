@@ -300,10 +300,10 @@ void TES::HandleQueuedLoadedAreaShift()
             }
             iCurrentQueuedX = iCurrentGridX;
             iCurrentQueuedY = iCurrentGridY;
-            BGSLocation* pLocation = 0;
+            BGSLocation* ploadlocation = 0;
             if (pWorldSpace)
-                pLocation = pWorldSpace->GetLocationForWorldCoord(QueuedGridShiftPosition);
-            ShowLoadingMenu(pLocation, false, false);
+                ploadlocation = pWorldSpace->GetLocationForWorldCoord(QueuedGridShiftPosition);
+            ShowLoadingMenu(ploadlocation, false, false);
             BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->Pause();
             IOManager* pIOManager = pIOManager_2;
             bool bIOPaused;
@@ -327,13 +327,13 @@ void TES::HandleQueuedLoadedAreaShift()
             }
             iCurrentQueuedX = iX;
             iCurrentQueuedY = iY;
-            int iDeltaX = iX - iCurrentGridX;
+            int ideltaX = iX - iCurrentGridX;
             iCurrentGridX = iX;
             int iDeltaY = iY - iCurrentGridY;
             iCurrentGridY = iY;
             BSShaderManager_St_kOldGridArrayCenter_x = BSShaderManager_St_kGridArrayCenter_x;
             BSShaderManager_St_kGridArrayCenter_x = NiPoint2((float(iCurrentGridX) + 0.5f) * 4096.0f, (float(iCurrentGridY) + 0.5f) * 4096.0f);
-            if ((BSShaderManager_St_kOldGridArrayCenter_x.x == NiPoint2_ZERO.x && BSShaderManager_St_kOldGridArrayCenter_y == NiPoint2_ZERO_y) || abs(iDeltaX) > 1 || abs(iDeltaY) > 1)
+            if ((BSShaderManager_St_kOldGridArrayCenter_x.x == NiPoint2_ZERO.x && BSShaderManager_St_kOldGridArrayCenter_y == NiPoint2_ZERO_y) || abs(ideltaX) > 1 || abs(iDeltaY) > 1)
                 BSShaderManager_St_kOldGridArrayCenter_x = BSShaderManager_St_kGridArrayCenter_x;
             TES_bLODFadeInProgress = true;
             BSShaderManager_St_kfGriddArrayLerpStart = BSShaderManager_St_fTimerValues_5;
@@ -366,17 +366,17 @@ void TES::HandleQueuedLoadedAreaShift()
                     bPersistencePaused = true;
                     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->Pause();
                 }
-                if (abs(iDeltaX) > 1 || abs(iDeltaY) > 1)
+                if (abs(ideltaX) > 1 || abs(iDeltaY) > 1)
                     InitModelsToLoad(MODEL_COUNT_TYPE(0));
                 GridArrayLoad();
                 if (BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pFirst) {
                     int iOldY = iCurrentGridY - iDeltaY;
-                    int iOldX = iCurrentGridX - iDeltaX;
+                    int ioldcellx = iCurrentGridX - ideltaX;
                     int iRadius = BGSGrassManager_iGrassCellRadius;
-                    for (int iCellY = iOldY - iRadius; iCellY <= iRadius + iOldY; ++iCellY) {
-                        for (int iCellX = iOldX - iRadius; iCellX <= iRadius + iOldX; ++iCellX) {
-                            if (abs(iCellY - iCurrentGridY) > iRadius || abs(iCellX - iCurrentGridX) > iRadius) {
-                                TESObjectCELL* pCell = GetGridCellCell(iCellX, iCellY);
+                    for (int j = iOldY - iRadius; j <= iRadius + iOldY; ++j) {
+                        for (int i = ioldcellx - iRadius; i <= iRadius + ioldcellx; ++i) {
+                            if (abs(j - iCurrentGridY) > iRadius || abs(i - iCurrentGridX) > iRadius) {
+                                TESObjectCELL* pCell = GetGridCellCell(i, j);
                                 if (pCell)
                                     BSTSingletonSDMBase_pinstanceS_BGSGrassManager->RemoveCellGrass(*pCell);
                             }
@@ -756,18 +756,18 @@ struct TES {
 };
 bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
                    const NiPoint3 &astop, NiPoint3 &acollisionPoint, float stepSize) {
-  NiPoint3 step = astop - astart;
-  float length = step.normalize();
+  NiPoint3 delta = astop - astart;
+  float length = delta.normalize();
   acollisionPoint.x = astart.x;
   acollisionPoint.y = astart.y;
   acollisionPoint.z = astart.z;
   int icount = int(length / stepSize);
-  step *= stepSize;
-  float elevation;
-  for (int i = 0; i < icount; ++i) {
+  delta *= stepSize;
+  float fheight;
+  for (int n = 0; n < icount; ++n) {
     int x = TES::coordinate(acollisionPoint.x);
     int y = TES::coordinate(acollisionPoint.y);
-    elevation = real_c5000000;
+    fheight = real_c5000000;
     TESObjectCELL *cell = world.cellAtGrid(x, y);
     if (!cell)
       return false;
@@ -779,21 +779,21 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
     case AttachQueued:
     case Attaching:
     case Attached:
-      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), acollisionPoint, elevation);
+      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), acollisionPoint, fheight);
       break;
     }
     if (!found)
       return false;
-    if (elevation >= acollisionPoint.z) {
-      acollisionPoint -= step;
+    if (fheight >= acollisionPoint.z) {
+      acollisionPoint -= delta;
       return true;
     }
-    acollisionPoint += step;
+    acollisionPoint += delta;
   }
-  acollisionPoint -= step;
+  acollisionPoint -= delta;
   int x = TES::coordinate(astop.x);
   int y = TES::coordinate(astop.y);
-  elevation = -2048.0f;
+  fheight = -2048.0f;
   TESObjectCELL *cell = world.cellAtGrid(x, y);
   bool found = false;
   if (cell) {
@@ -804,13 +804,13 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
     case AttachQueued:
     case Attaching:
     case Attached:
-      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), astop, elevation);
+      found = TESObjectLAND_GetLandHeight_NiPoint3(TESObjectCELL_GetLand(cell), astop, fheight);
       break;
     }
   }
   if (!found)
     return false;
-  if (elevation >= astop.z)
+  if (fheight >= astop.z)
     return true;
   return false;
 }
@@ -2325,10 +2325,10 @@ template<> BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet<FindCl
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (aspRef.m_pObject)
     {
-        bool hasAll = true;
-        for (unsigned int i = 0; i < rKeywords.QSize() && hasAll; ++i)
-            hasAll = aspRef->HasKeyword(rKeywords[i], 0);
-        if (hasAll)
+        bool bhasall = true;
+        for (unsigned int i = 0; i < rKeywords.QSize() && bhasall; ++i)
+            bhasall = aspRef->HasKeyword(rKeywords[i], 0);
+        if (bhasall)
             eResult = rFunc(aspRef);
     }
     return eResult;

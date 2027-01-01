@@ -398,18 +398,18 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
         if (bAllow) {
             ballowAcquire = true;
             TESObjectREFR &rUser = arTargContext.rUser;
-            Actor *pActor = rUser.cFormType == ACHR_ID ? static_cast<Actor *>(&rUser) : 0;   // kFormType ACHR
-            if (pActor) {
-                Actor *pTarget = spref->cFormType == 0x41 ? static_cast<Actor *>(static_cast<TESObjectREFR *>(spref)) : 0;
-                if (pTarget && !pTarget->IsDead(false)) {
-                    ballowAcquire = pActor->GetShouldAttackActor(pTarget, -1);
+            Actor *pself = rUser.cFormType == ACHR_ID ? static_cast<Actor *>(&rUser) : 0;   // kFormType ACHR
+            if (pself) {
+                Actor *pthem = spref->cFormType == 0x41 ? static_cast<Actor *>(static_cast<TESObjectREFR *>(spref)) : 0;
+                if (pthem && !pthem->IsDead(false)) {
+                    ballowAcquire = pself->GetShouldAttackActor(pthem, -1);
                 } else if (spref->GetHasOwner()) {
-                    TESActorBase *pBase = pActor->GetActorBase();
-                    const ExtraDataList *pExtraList = pActor->spExtraList.pPtr;   // Q14: the list is read into a local before the call
-                    ExtraFactionChanges *pChanges = static_cast<ExtraFactionChanges *>(GetFactionChangesExtraData(pExtraList));
+                    TESActorBase *pBase = pself->GetActorBase();
+                    const ExtraDataList *pExtraList = pself->spExtraList.pPtr;   // Q14: the list is read into a local before the call
+                    ExtraFactionChanges *pmyExtraList = static_cast<ExtraFactionChanges *>(GetFactionChangesExtraData(pExtraList));
                     BSTSmallArray<TESFaction *, 128> myfactionsA;
-                    if (pChanges)
-                        FactionUtil::IntegrateFactionArrays(myfactionsA, pBase->FactionsA, pChanges->FactionChangesA);
+                    if (pmyExtraList)
+                        FactionUtil::IntegrateFactionArrays(myfactionsA, pBase->FactionsA, pmyExtraList->FactionChangesA);
                     else
                         FactionUtil::CopyFactionArray(myfactionsA, pBase->FactionsA);
                     const TESActorBase *pOwnerBase = TESObjectREFR_GetOwnerAsNPC(spref);
@@ -418,8 +418,8 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
                             if (!ballowAcquire)
                                 break;
                             for (const FACTION_RANK &arRank : pOwnerBase->FactionsA) {
-                                int iRelation = static_cast<int>(pFaction->reaction.GetFactionCombatRelation(arRank.faction));
-                                if (iRelation == 2 || iRelation == 3) {
+                                int ereaction = static_cast<int>(pFaction->reaction.GetFactionCombatRelation(arRank.faction));
+                                if (ereaction == 2 || ereaction == 3) {
                                     ballowAcquire = false;
                                     break;
                                 }
@@ -427,11 +427,11 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
                             }
                         }
                     } else {
-                        TESFaction *pOwnerFaction = TESObjectREFR_GetOwnerAsFaction(spref);
-                        if (pOwnerFaction) {
+                        TESFaction *pownerFaction = TESObjectREFR_GetOwnerAsFaction(spref);
+                        if (pownerFaction) {
                             for (TESFaction *pFaction : myfactionsA) {
-                                int iRelation = static_cast<int>(pFaction->reaction.GetFactionCombatRelation(pOwnerFaction));
-                                ballowAcquire = !(iRelation == 2 || iRelation == 3);
+                                int ereaction = static_cast<int>(pFaction->reaction.GetFactionCombatRelation(pownerFaction));
+                                ballowAcquire = !(ereaction == 2 || ereaction == 3);
                                 if (!ballowAcquire)
                                     break;
                             }
@@ -444,9 +444,9 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
             hAcquireRef = hRef;
             pAcquireObject = arAcquireItem.GetObjectA(arTargContext);
             uiAcquireType = acquireType;
-            PackageTarget *pTarget = TargetWrapper.Pointer;
-            pTarget->SetTargType(static_cast<PACK_TARG_TYPE>(0));
-            pTarget->SetTargReference(hRef);
+            PackageTarget *ppackTarget = TargetWrapper.Pointer;
+            ppackTarget->SetTargType(static_cast<PACK_TARG_TYPE>(0));
+            ppackTarget->SetTargReference(hRef);
         }
     }
     return ballowAcquire;

@@ -81,32 +81,32 @@ protected:
 // keys' derived values are computed again.
 bool NiTCBFloatKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiTCBFloatKey* oldKeys = static_cast<NiTCBFloatKey*>(pkKeys);
+    NiTCBFloatKey* pkTCBFloatKeys = static_cast<NiTCBFloatKey*>(pkKeys);
 
     unsigned int uiInsertAt = 0;
-    if (OkayToInsert(fTime, oldKeys, uiNumKeys, uiInsertAt, sizeof(NiTCBFloatKey)))
+    if (OkayToInsert(fTime, pkTCBFloatKeys, uiNumKeys, uiInsertAt, sizeof(NiTCBFloatKey)))
     {
-        NiTCBFloatKey* newKeys = new NiTCBFloatKey[uiNumKeys + 1];
+        NiTCBFloatKey* pkNewKeys = new NiTCBFloatKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiTCBFloatKey);
-        memcpy_s(newKeys, uiDestSize, oldKeys, uiInsertAt * sizeof(NiTCBFloatKey));
+        memcpy_s(pkNewKeys, uiDestSize, pkTCBFloatKeys, uiInsertAt * sizeof(NiTCBFloatKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiTCBFloatKey);
-            memcpy_s(&newKeys[uiInsertAt + 1], uiDestSize, &oldKeys[uiInsertAt], uiDestSize);
+            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkTCBFloatKeys[uiInsertAt], uiDestSize);
         }
 
-        float value = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, sizeof(NiTCBFloatKey));
+        float f = GenInterpDefault(fTime, pkTCBFloatKeys, TCBKEY, uiNumKeys, sizeof(NiTCBFloatKey));
 
-        NiTCBFloatKey* newKey = &newKeys[uiInsertAt];
-        newKey->m_fTime = fTime;
-        newKey->m_fValue = value;
-        newKey->m_fTension = 0.0f;
-        newKey->m_fContinuity = 0.0f;
-        newKey->m_fBias = 0.0f;
+        NiTCBFloatKey* pkNewKey = &pkNewKeys[uiInsertAt];
+        pkNewKey->m_fTime = fTime;
+        pkNewKey->m_fValue = f;
+        pkNewKey->m_fTension = 0.0f;
+        pkNewKey->m_fContinuity = 0.0f;
+        pkNewKey->m_fBias = 0.0f;
 
         uiNumKeys++;
-        delete[] oldKeys;
-        pkKeys = newKeys;
+        delete[] pkTCBFloatKeys;
+        pkKeys = pkNewKeys;
         FillDerivedVals(pkKeys, uiNumKeys, sizeof(NiTCBFloatKey));
         return true;
     }

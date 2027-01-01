@@ -146,10 +146,10 @@ Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apCopyFC)
 {
-    Object* result = (Object*)(RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
-    if (result != 0)
+    Object* pCopy = (Object*)(RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
+    if (pCopy != 0)
     {
-        void* result2 = BSFixedString_QString(&result->m10);
+        void* result2 = BSFixedString_QString(&pCopy->m10);
         int value3 = etMemContextS;
         etMemContextS = 0x62;
         BSFixedString_operator_shl(&apArg1->Icon_TextureName, result2);

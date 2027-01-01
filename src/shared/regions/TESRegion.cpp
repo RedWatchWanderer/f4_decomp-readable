@@ -506,8 +506,8 @@ void TESRegion::ClearData()
         pDataList->Clear();
     if (pPointLists)
     {
-        TESRegionPointList* item = pPointLists->m_item;
-        while (item)
+        TESRegionPointList* pcurrentPointList = pPointLists->m_item;
+        while (pcurrentPointList)
         {
             PointListNode* list = pPointLists;
             PointListNode* next = list->m_pkNext;
@@ -523,9 +523,9 @@ void TESRegion::ClearData()
             {
                 list->m_item = 0;
             }
-            if (item)
-                delete item;
-            item = pPointLists->m_item;
+            if (pcurrentPointList)
+                delete pcurrentPointList;
+            pcurrentPointList = pPointLists->m_item;
         }
     }
 }

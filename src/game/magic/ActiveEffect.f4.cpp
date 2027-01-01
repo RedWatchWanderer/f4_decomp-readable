@@ -440,8 +440,8 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   pTarget = MagicTarget_GetMagicTargetByNumericID(itargetID);
   pDisplacementSpell = apLoadGameBuffer->LoadForm<MagicItem>();
   pSource = apLoadGameBuffer->LoadForm<TESBoundObject>();
-  unsigned count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-  for (unsigned i = 0; i < count; ++i) {
+  unsigned isaveGameCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+  for (unsigned i = 0; i < isaveGameCount; ++i) {
     unsigned char chitEffectType = 0;
     apLoadGameBuffer->Read(chitEffectType);
     ReferenceEffect *effect = 0;

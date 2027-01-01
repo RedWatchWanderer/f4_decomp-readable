@@ -92,9 +92,9 @@ void TESModel::LoadModelChunk(TESModel* apModel, TESFile* apFile)
     case CHUNK_PNAM:
     {
         MemoryManager::AutoScrapBuffer buff(apFile->m_actualChunkSize, 8);
-        char* data = (char*)buff.Get();
-        apFile->GetChunkData(data);
-        apModel->SetModel(data);
+        char* pmessage = (char*)buff.Get();
+        apFile->GetChunkData(pmessage);
+        apModel->SetModel(pmessage);
         break;
     }
     case CHUNK_MODT:
@@ -398,11 +398,11 @@ public:
 void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& arQueuedTask, uint32_t auiLoadLevel) const
 {
     if (uiNumTextures) {
-        uint32_t uiFirstSRGB = uiNumTextures - uiNumTexturesSRGB;
-        for (uint32_t i = 0; i < uiFirstSRGB; ++i) {
+        uint32_t uinormalcount = uiNumTextures - uiNumTexturesSRGB;
+        for (uint32_t i = 0; i < uinormalcount; ++i) {
             arQueuedTask->AddRequest(pTexturesA[i], true, false, auiLoadLevel, false, false, true);
         }
-        for (uint32_t i = uiFirstSRGB; i < uiNumTextures; ++i) {
+        for (uint32_t i = uinormalcount; i < uiNumTextures; ++i) {
             arQueuedTask->AddRequest(pTexturesA[i], true, false, auiLoadLevel, false, true, true);
         }
     }
@@ -519,7 +519,7 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(Unknown_Arra
         uint32_t uicountcount = pHeader[0];
         uint32_t uiNumMaterials = 0;
         uint32_t uitexcount = uicountcount > 0 ? pHeader[1] : 0;
-        uint32_t uiNumAddOns = uicountcount > 1 ? pHeader[2] : 0;
+        uint32_t uiaddoncount = uicountcount > 1 ? pHeader[2] : 0;
         aruiNumTexturesSRGB = static_cast<unsigned char>(uicountcount > 2 ? pHeader[3] : 0);
         if (uicountcount > 3) {
             uiNumMaterials = pHeader[4];
@@ -536,14 +536,14 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(Unknown_Arra
             }
             pData = reinterpret_cast<const uint32_t*>(pTextures + uitexcount);
         }
-        if (uiNumAddOns) {
-            if (arAddOnsA.base.size + uiNumAddOns > arAddOnsA.allocator.capacity) {
-                arAddOnsA.SetAllocSize(arAddOnsA.base.size + uiNumAddOns);
+        if (uiaddoncount) {
+            if (arAddOnsA.base.size + uiaddoncount > arAddOnsA.allocator.capacity) {
+                arAddOnsA.SetAllocSize(arAddOnsA.base.size + uiaddoncount);
             }
-            for (uint32_t i = 0; i < uiNumAddOns; ++i) {
+            for (uint32_t i = 0; i < uiaddoncount; ++i) {
                 arAddOnsA.Add(pData[i]);
             }
-            pData += uiNumAddOns;
+            pData += uiaddoncount;
         }
         if (uiNumMaterials) {
             if (arMaterialA.base.size + uiNumMaterials > arMaterialA.allocator.capacity) {
@@ -667,7 +667,7 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSTArrayHeapAllocator(Unknown_Arra
         uint32_t uicountcount = pHeader[0];
         uint32_t uiNumMaterials = 0;
         uint32_t uitexcount = uicountcount > 0 ? pHeader[1] : 0;
-        uint32_t uiNumAddOns = uicountcount > 1 ? pHeader[2] : 0;
+        uint32_t uiaddoncount = uicountcount > 1 ? pHeader[2] : 0;
         aruiNumTexturesSRGB = static_cast<unsigned char>(uicountcount > 2 ? pHeader[3] : 0);
         if (uicountcount > 3) {
             uiNumMaterials = pHeader[4];
@@ -684,14 +684,14 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSTArrayHeapAllocator(Unknown_Arra
             }
             pData = reinterpret_cast<const uint32_t*>(pTextures + uitexcount);
         }
-        if (uiNumAddOns) {
-            if (arAddOnsA.base.size + uiNumAddOns > arAddOnsA.allocator.capacity) {
-                arAddOnsA.SetAllocSize(arAddOnsA.base.size + uiNumAddOns);
+        if (uiaddoncount) {
+            if (arAddOnsA.base.size + uiaddoncount > arAddOnsA.allocator.capacity) {
+                arAddOnsA.SetAllocSize(arAddOnsA.base.size + uiaddoncount);
             }
-            for (uint32_t i = 0; i < uiNumAddOns; ++i) {
+            for (uint32_t i = 0; i < uiaddoncount; ++i) {
                 arAddOnsA.Add(pData[i]);
             }
-            pData += uiNumAddOns;
+            pData += uiaddoncount;
         }
         if (uiNumMaterials) {
             if (arMaterialA.base.size + uiNumMaterials > arMaterialA.allocator.capacity) {

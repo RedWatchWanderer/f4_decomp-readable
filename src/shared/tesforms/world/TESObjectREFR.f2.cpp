@@ -209,12 +209,12 @@ extern unsigned __int64 BSSoundHandle_GetDuration(BSSoundHandle const *self);
 
 // src: PC_PDB_2019 0x1403eebb0
 void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
-  ExtraSayToTopicInfo *info = ExtraDataList_GetSayToExtra(spExtraList);
-  if (info) {
-    if (info->bVoicePaused)
+  ExtraSayToTopicInfo *psayextra = ExtraDataList_GetSayToExtra(spExtraList);
+  if (psayextra) {
+    if (psayextra->bVoicePaused)
       return;
     TESObjectREFR_TalkingSequenceUpdate(this);
-    if (info->bVoiceDone) {
+    if (psayextra->bVoiceDone) {
       TESObjectREFR_TalkingSequenceStop(this);
       BSPointerHandle_TESObjectREFR hhandle;
       if (!(m_uiRefCount & 0x3ff)) {
@@ -224,22 +224,22 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(created, this);
         hhandle = created;
       }
-      DialogueItem *item = ExtraDataList_GetExtraSayToTopicDialogueItem(spExtraList);
-      if (item && DialogueItem_GetCurrentResponse(item)) {
-        if (DialogueItem_GetCurrentResponse(item)) {
-          info->bVoiceDone = false;
+      DialogueItem *pitem = ExtraDataList_GetExtraSayToTopicDialogueItem(spExtraList);
+      if (pitem && DialogueItem_GetCurrentResponse(pitem)) {
+        if (DialogueItem_GetCurrentResponse(pitem)) {
+          psayextra->bVoiceDone = false;
           SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this);
           BSSoundHandle handle;
-          TESObjectREFR_VoiceSoundFunction(this, handle, 0, 0, info->pSoundOutput,
-                        info->pCategory);
+          TESObjectREFR_VoiceSoundFunction(this, handle, 0, 0, psayextra->pSoundOutput,
+                        psayextra->pCategory);
         }
       } else {
         if (abEndSceneAction)
           TESObjectREFR_SetSceneDialogueActionsComplete(this);
-        if (item) {
-          DialogueItem_RunResult(item, TIRS_END, false);
-          if (item->pInfo && item->pInfo->TestFlag(6) && GetCurrentScene()) {
-            TESTopic *topic = item->pTopic;
+        if (pitem) {
+          DialogueItem_RunResult(pitem, TIRS_END, false);
+          if (pitem->pInfo && pitem->pInfo->TestFlag(6) && GetCurrentScene()) {
+            TESTopic *topic = pitem->pTopic;
             BGSScene *scene = GetCurrentScene();
             if (scene == TESTopic_GetSceneforTopic(topic))
               GetCurrentScene()->m_uFlags |= 0x100000;
@@ -252,30 +252,30 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker == hhandle.iBits)
           MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0);
       }
-    } else if (info->fVoiceTimer >= 0.0f) {
-      info->fVoiceTimer -= appTimer_fDelta;
-      if (info->fVoiceTimer < 0.0f) {
-        info->bVoiceDone = true;
+    } else if (psayextra->fVoiceTimer >= 0.0f) {
+      psayextra->fVoiceTimer -= appTimer_fDelta;
+      if (psayextra->fVoiceTimer < 0.0f) {
+        psayextra->bVoiceDone = true;
         SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this);
-        DialogueItem_RunStartSceneOnEndResult(info->pItem);
+        DialogueItem_RunStartSceneOnEndResult(psayextra->pItem);
         AIProcess_SetTarget(pPlayer_2->pCurrentProcess, pPlayer_2,
                       BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull));
         if (this == MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) &&
-            (!info->pItem || DialogueItem_QOnLastResponse(info->pItem)))
+            (!psayextra->pItem || DialogueItem_QOnLastResponse(psayextra->pItem)))
           MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, true);
       }
-    } else if ((BSSoundHandle_IsReady(&info->SoundHandle) &&
-                info->fVoiceTimer == -1.0f) ||
-               !BSSoundHandle_IsValid(&info->SoundHandle)) {
+    } else if ((BSSoundHandle_IsReady(&psayextra->SoundHandle) &&
+                psayextra->fVoiceTimer == -1.0f) ||
+               !BSSoundHandle_IsValid(&psayextra->SoundHandle)) {
       float soundDurationSecs =
-          static_cast<float>(BSSoundHandle_GetDuration(&info->SoundHandle)) * 0.001f;
+          static_cast<float>(BSSoundHandle_GetDuration(&psayextra->SoundHandle)) * 0.001f;
       if (soundDurationSecs <= 0)
-        info->fVoiceTimer = 4.0f;
+        psayextra->fVoiceTimer = 4.0f;
       else {
         float adjustedTime = fGameplayVoiceFilePadding.uValue.f + soundDurationSecs;
-        info->fVoiceTimer = adjustedTime > 4.0f ? adjustedTime : 4.0f;
+        psayextra->fVoiceTimer = adjustedTime > 4.0f ? adjustedTime : 4.0f;
       }
-      info->fVoiceLengthTotal = info->fVoiceTimer;
+      psayextra->fVoiceLengthTotal = psayextra->fVoiceTimer;
     }
   } else {
     MenuTopicManager *menu = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -912,12 +912,12 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
     }
   } else
     UpdateSoundCallBack(true);
-  float fraction = 0.8f;
+  float fpercent = 0.8f;
   bool defaultPercent = true;
   if (pvoice && DialogueItem_GetCurrentResponse(pvoice)) {
-    unsigned short percent = DialogueItem_GetCurrentResponse(pvoice)->uiPercent;
-    if (percent) {
-      fraction = percent * 0.01f;
+    unsigned short ipercent = DialogueItem_GetCurrentResponse(pvoice)->uiPercent;
+    if (ipercent) {
+      fpercent = ipercent * 0.01f;
       defaultPercent = false;
     }
   }
@@ -929,7 +929,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
           (!IsTalking() || (psayextra->fVoiceTimer > 0.0f &&
                             psayextra->fVoiceTimer <
                                 psayextra->fVoiceLengthTotal -
-                                    psayextra->fVoiceLengthTotal * fraction)))))) &&
+                                    psayextra->fVoiceLengthTotal * fpercent)))))) &&
       (!pvoice || !defaultPercent || pvoice->bCanSkip || DialogueItem_QOnLastResponse(pvoice))) {
     MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, true);
     if (pvoice)
@@ -1463,10 +1463,10 @@ void TESObjectREFR::SetStartingPosition(const NiPoint3& aposition)
 {
     StartLocationScope scope;
 
-    const NiPoint3* pLocation = &aposition;
+    const NiPoint3* arloc = &aposition;
     if (NiPoint3_ZERO == aposition.x && NiPoint3_ZERO_y == aposition.y && NiPoint3_ZERO_z == aposition.z)
     {
-        pLocation = &data.Location;
+        arloc = &data.Location;
     }
 
     BGSLocation* apLocation;
@@ -1491,7 +1491,7 @@ void TESObjectREFR::SetStartingPosition(const NiPoint3& aposition)
         }
     }
 
-    ExtraDataList_SetStartingLocation(spExtraList, this, pLocation, &data.Angle, apLocation);
+    ExtraDataList_SetStartingLocation(spExtraList, this, arloc, &data.Angle, apLocation);
 
     etMemContextS = scope.saved;
 }
@@ -2072,10 +2072,10 @@ void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const 
         float fflatLength = halfExtents.Length() * 2.0f;
         if (fflatLength > 0.0f) {
             float fA = (fBendableSplineSagPct_uValue_str * fflatLength * arParams.fSlack) / (fflatLength * fflatLength);
-            for (float fX = 0.0f; fX <= fflatLength; fX += 0.1f) {
-                float fY0 = fA * fX * fX;
-                float fNextX = fX + 0.1f;
-                float fY1 = fA * fNextX * fNextX;
+            for (float fx = 0.0f; fx <= fflatLength; fx += 0.1f) {
+                float fY0 = fA * fx * fx;
+                float fnext = fx + 0.1f;
+                float fY1 = fA * fnext * fnext;
                 float dy = fY1 - fY0;
                 fsplineLength += sqrtf(dy * dy + 0.1f * 0.1f);
             }
@@ -2534,37 +2534,37 @@ COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
     if (ownedByOther && IsAnOwner(pPlayer_2, true, false))
         ownedByOther = false;
     const ActorValueInfo& moralityValue = *BSTSingletonImplicit<ActorValue>::QInstance().pMORALITY;
-    float morality = apActor->actorValues.GetActorValue(moralityValue);
-    Actor* target = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
-    if (target) {
-        if (target->TestFlag(1) || target == apActor || apActor->IsInCombatWithActor(target) ||
-            target->GetShouldAttackActor(pPlayer_2, -1))
+    float fmorality = apActor->actorValues.GetActorValue(moralityValue);
+    Actor* pact = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
+    if (pact) {
+        if (pact->TestFlag(1) || pact == apActor || apActor->IsInCombatWithActor(pact) ||
+            pact->GetShouldAttackActor(pPlayer_2, -1))
             goto done;
-        int reaction = apActor->GetFactionFightReaction(target);
+        int reaction = apActor->GetFactionFightReaction(pact);
         if (reaction > 1) {
             apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
             result = RefuseCommand;
             apActor->pCurrentProcess->SetPCapLineFired(false);
             goto checkCarry;
-        } else if (morality == 1.0f) {
-            int relationship = BGSRelationship::GetRelationshipLevel(apActor->GetNPC(), target->GetNPC());
-            if (reaction == 1 || relationship > 4)
-                morality = 0.0f;
+        } else if (fmorality == 1.0f) {
+            int elevel = BGSRelationship::GetRelationshipLevel(apActor->GetNPC(), pact->GetNPC());
+            if (reaction == 1 || elevel > 4)
+                fmorality = 0.0f;
         }
     } else if (spExtraList->HasQuestObjectAlias() || HasQuestObject()) {
         result = RefuseCommand;
         goto done;
     }
-    result = pObjectReference->methods->CalculateDoFavor(pObjectReference, apActor, ownedByOther, this, morality);
+    result = pObjectReference->methods->CalculateDoFavor(pObjectReference, apActor, ownedByOther, this, fmorality);
 checkCarry:
-    if (result && target && target->pCurrentProcess && target->pCurrentProcess->QCommandType() == COMMAND_RETRIEVE) {
+    if (result && pact && pact->pCurrentProcess && pact->pCurrentProcess->QCommandType() == COMMAND_RETRIEVE) {
         BGSKeyword* keyword = DogmeatKeyword_pForm;
         if (!keyword) goto done;
         TBO_InstanceData* instance = spExtraList->GetInstanceData();
         if (keywords.HasKeyword(keyword, instance)) goto done;
         const ActorValueInfo& carryWeight = *BSTSingletonImplicit<ActorValue>::QInstance().pCARRY_WEIGHT;
-        float capacity = target->actorValues.GetActorValue(carryWeight);
-        result = target->GetWeightInContainer() >= capacity ? AllowCommand : result;
+        float capacity = pact->actorValues.GetActorValue(carryWeight);
+        result = pact->GetWeightInContainer() >= capacity ? AllowCommand : result;
     }
 done:
     return result;
@@ -3024,8 +3024,8 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
         return;
     }
 
-    NiAVObject* pObject = apCollision->m_pkSceneObject;
-    TESObjectREFR* pRef = TESObjectREFR_FindReferenceFor3D(pObject);
+    NiAVObject* pav = apCollision->m_pkSceneObject;
+    TESObjectREFR* pRef = TESObjectREFR_FindReferenceFor3D(pav);
     if (!pRef)
         return;
     pRef->handleRef.IncRefCount();
@@ -3033,10 +3033,10 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
     if (aiChanged & 1) {
         TESObjectCELL* prefcell = pRef->pParentCell;
         if (prefcell) {
-            const NiPoint3 newPos(pObject->m_kWorld.m_Translate);
+            const NiPoint3 newloc(pav->m_kWorld.m_Translate);
             bool bReset = true;
-            if (_finite(newPos.x) && _finite(newPos.y) && _finite(newPos.z) && !_isnan(newPos.x) &&
-                !_isnan(newPos.y) && !_isnan(newPos.z)) {
+            if (_finite(newloc.x) && _finite(newloc.y) && _finite(newloc.z) && !_isnan(newloc.x) &&
+                !_isnan(newloc.y) && !_isnan(newloc.z)) {
                 bReset = false;
                 bool bFell = false;
                 if (prefcell->IsInterior()) {
@@ -3044,17 +3044,17 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                     if (pstatic3D) {
                         NiBound bound = pstatic3D->m_kWorldBound;
                         if (bound.m_kCenter != NiPoint3_ZERO &&
-                            bound.m_kCenter.z - pObject->m_kWorld.m_Translate.z > bound.radius) {
+                            bound.m_kCenter.z - pav->m_kWorld.m_Translate.z > bound.radius) {
                             bReset = true;
                             if (bound.m_kCenter.z - pRef->GetLookingAtLocation().z > bound.radius)
                                 bFell = true;
                         }
                     }
-                } else if (prefcell->GetLand() && prefcell->GetHideLand(newPos) < 2) {
-                    float fMinZ = prefcell->GetLand()->GetMinMaxLandHeight().x - 4096.0f;
-                    if (fMinZ > pObject->m_kWorld.m_Translate.z) {
+                } else if (prefcell->GetLand() && prefcell->GetHideLand(newloc) < 2) {
+                    float fminHeight = prefcell->GetLand()->GetMinMaxLandHeight().x - 4096.0f;
+                    if (fminHeight > pav->m_kWorld.m_Translate.z) {
                         bReset = true;
-                        if (fMinZ > pRef->GetLookingAtLocation().z)
+                        if (fminHeight > pRef->GetLookingAtLocation().z)
                             bFell = true;
                     }
                 }
@@ -3083,7 +3083,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
         prevloc.x = oldloc.x;
         prevloc.y = oldloc.y;
         bool bAllow = SetThreadAllowChanges(false);
-        TESObjectREFR_SetLocationOnReference(pRef, pObject->m_kWorld.m_Translate);
+        TESObjectREFR_SetLocationOnReference(pRef, pav->m_kWorld.m_Translate);
         SetThreadAllowChanges(bAllow);
 
         if (pRef->TestLoadedFlag(15))
@@ -3117,7 +3117,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                     bool bAllowChanges = SetThreadAllowChanges(false);
                     TESObjectREFR_SetLocationOnReference(pRef, oldloc);
                     pSaveLoadGame->SetThreadAllowChanges(bAllowChanges);
-                    pObject->m_kLocal.m_Translate = prevloc;
+                    pav->m_kLocal.m_Translate = prevloc;
                 } else {
                     TESObjectREFR_MoveRefToNewSpace(pRef, 0, pWorld);
                     if (!AsActor(pRef) && pRef->Get3D() && !pRef->TestLoadedFlag(5) && !pRef->TestLoadedFlag(13)) {
@@ -3132,7 +3132,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
 
     if (aiChanged & 2) {
         NiPoint3 rot;
-        pObject->m_kWorld.m_Rotate.ToEulerAnglesXYZ(rot.x, rot.y, rot.z);
+        pav->m_kWorld.m_Rotate.ToEulerAnglesXYZ(rot.x, rot.y, rot.z);
         bool bAllow = SetThreadAllowChanges(false);
         TESObjectREFR_SetAngleOnReference(pRef, rot);
         SetThreadAllowChanges(bAllow);

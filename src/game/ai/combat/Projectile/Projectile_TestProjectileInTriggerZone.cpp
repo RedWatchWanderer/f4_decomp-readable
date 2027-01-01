@@ -183,19 +183,19 @@ bool Projectile::TestProjectileInTriggerZone() {
   bool result = false;
   if (projectile->hasTriggerFlag() && projectile->cModel.QLength() &&
       pParentCell) {
-    bhkWorld *world = pParentCell->GetbhkWorld();
-    if (world) {
+    bhkWorld *pworld = pParentCell->GetbhkWorld();
+    if (pworld) {
       const NiPoint3A lo = minCorner(data.Location, NiPoint3_UNIT_ALL);
       const NiPoint3A hi = maxCorner(data.Location, NiPoint3_UNIT_ALL);
       hkAabb aabb;
       physicsPoint(lo, aabb.m_min);
       physicsPoint(hi, aabb.m_max);
-      WorldReadLock lock(world);
+      WorldReadLock lock(pworld);
       hknpAllHitsCollector collector;
       hknpAabbQuery query;
       query.m_aabb = aabb;
-      query.m_filter = world->spWorldNP->getCollisionFilter();
-      world->spWorldNP->queryAabb(query, &collector);
+      query.m_filter = pworld->spWorldNP->getCollisionFilter();
+      pworld->spWorldNP->queryAabb(query, &collector);
       for (int i = 0; !result && i < collector.m_hits.getSize(); ++i) {
         unsigned layer =
             collector.m_hits[i].m_hitBodyInfo.m_shapeCollisionFilterInfo & 127;

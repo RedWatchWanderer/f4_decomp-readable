@@ -196,8 +196,8 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
                            float particleSpacingScale) {
   BSModelDB_DBTraits_ArgsType argstype;
   BSResource_RHandleType hmodel;
-  int error = BSModelDB_Demand_BSResource(path, &hmodel, &argstype);
-  if (!error) {
+  int errorCode = BSModelDB_Demand_BSResource(path, &hmodel, &argstype);
+  if (!errorCode) {
     NiAVObject *mesh = hmodel.pEntry->model;
     FlexExtAsset *asset =
         NVFlex_ConvertMeshToFlexAsset(mesh, scale, particleSpacingScale, path);
@@ -214,19 +214,19 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
     return debris;
   } else {
     printf("%s:", path);
-    if (error == 1)
+    if (errorCode == 1)
       printf("EC_NOT_EXIST\n");
-    else if (error == 2)
+    else if (errorCode == 2)
       printf("EC_INVALID_PATH\n");
-    else if (error == 3)
+    else if (errorCode == 3)
       printf("EC_FILE_ERROR\n");
-    else if (error == 4)
+    else if (errorCode == 4)
       printf("EC_INVALID_TYPE\n");
-    else if (error == 5)
+    else if (errorCode == 5)
       printf("EC_MEMORY_ERROR\n");
-    else if (error == 7)
+    else if (errorCode == 7)
       printf("EC_INVALID_PARAM\n");
-    else if (error == 8)
+    else if (errorCode == 8)
       printf("EC_UNSUPPORTED\n");
     else
       printf("POOP ERROR\n");

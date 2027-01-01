@@ -327,12 +327,12 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
         TESForm* pform = TESForm_GetFormByNumericID(uiItemFormID);
         if (pform)
         {
-            TESObjectREFR* pitemRef = pform->IsReference();
+            TESObjectREFR* pref = pform->IsReference();
             unsigned short uupdate3DModel = 0;
             Actor* pactor = pcontainer->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(pcontainer)) : 0;
             BGSObjectInstance pcurrentWeapon(0, 0);
-            if (pitemRef)
-                pform = pitemRef->data.pObjectReference;
+            if (pref)
+                pform = pref->data.pObjectReference;
             if (pactor && static_cast<int>(pactor->GetWeaponState()) >= 3 && (pform->cFormType == 0x2b || pform->cFormType == 0x2c))
             {
                 uupdate3DModel = pactor->pCurrentProcess->GetAll3DUpdateFlags();
@@ -340,22 +340,22 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
             }
             if (usUniqueID)
             {
-                if (pitemRef)
+                if (pref)
                 {
                     if (iCount != 1)
                         pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
-                    GameScript_AddInventoryRefItem(pcontainer, pitemRef, usUniqueID, bSilent, uiStackID, pVM);
+                    GameScript_AddInventoryRefItem(pcontainer, pref, usUniqueID, bSilent, uiStackID, pVM);
                 }
                 else
                 {
                     GameScript_AddNonRefItem(pcontainer, pform, iCount, bSilent, uiStackID, pVM);
                 }
             }
-            else if (pitemRef)
+            else if (pref)
             {
                 if (iCount != 1)
                     pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
-                GameScript_AddRefItem(pcontainer, pitemRef, bSilent, uiStackID, pVM);
+                GameScript_AddRefItem(pcontainer, pref, bSilent, uiStackID, pVM);
             }
             else
             {

@@ -692,9 +692,9 @@ void CombatPathBuilderCovered::BuildPathStep()
     }
 
     float fAngle = pRequest->Parameters_fActorHeading;
-    bool bAngleSet = fAngle < FLT_MAX;
+    bool buseActorHeading = fAngle < FLT_MAX;
     float fFactor;
-    if (bAngleSet)
+    if (buseActorHeading)
     {
         fFactor = fCombatCoveredPathAdvanceCheckDistance.uValue.f;
     }
@@ -815,14 +815,14 @@ void CombatPathBuilderCovered::BuildPathStep()
 
                 pRequest->spCoverSearch_m_pObject->ClearSearchData();
 
-                float fOutputMin = (bAngleSet && i - 1 == 0) ? fCombatCoveredPathCoverSearchRadiusStartMin.uValue.f : fCombatCoveredPathCoverSearchRadiusStartMax.uValue.f;
-                float fMapValue = (fPathVar - fLengthSoFar) - fOutputMin;
+                float fsearchRadiusStart = (buseActorHeading && i - 1 == 0) ? fCombatCoveredPathCoverSearchRadiusStartMin.uValue.f : fCombatCoveredPathCoverSearchRadiusStartMax.uValue.f;
+                float fMapValue = (fPathVar - fLengthSoFar) - fsearchRadiusStart;
                 if (!(fMapValue > 0.0f))
                     fMapValue = 0.0f;
                 fMapValue += fLengthSoFar;
                 if (!(fMapValue < fRemainingLength))
                     fMapValue = fRemainingLength;
-                float fMapResult1 = MapRangeClamped(fMapValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fOutputMin, fCombatCoveredPathCoverSearchRadius.uValue.f);
+                float fMapResult1 = MapRangeClamped(fMapValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fsearchRadiusStart, fCombatCoveredPathCoverSearchRadius.uValue.f);
 
                 float fEndRadius = fCombatCoveredPathCoverSearchRadiusEnd.uValue.f;
                 float fAdjust = MaxV(fSearchVar - fEndRadius, 0.0f);
@@ -830,17 +830,17 @@ void CombatPathBuilderCovered::BuildPathStep()
                 fBeforeSegment += fAdjust;
                 if (!(fEndValue < fBeforeSegment))
                     fEndValue = fBeforeSegment;
-                float fMapResult2 = MapRangeClamped(fEndValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fEndRadius, fCombatCoveredPathCoverSearchRadius.uValue.f);
+                float fcoverSearchRadiusEnd = MapRangeClamped(fEndValue, 0.0f, fCombatCoveredPathCoverSearchRadiusTaperDistance.uValue.f, fEndRadius, fCombatCoveredPathCoverSearchRadius.uValue.f);
 
                 CombatMathUtilities::GenericShape genericShape;
                 CombatMathUtilities::Cone pathSearchArea(
                     startLocation.Location - fCombatCoveredPathSearchStartDistance.uValue.f * rSegment.first,
                     endLocation.Location,
                     fMapResult1,
-                    fMapResult2);
+                    fcoverSearchRadiusEnd);
                 float fRadiusOffset = fCombatCoveredPathPathSearchRadiusOffset.uValue.f;
                 pathSearchArea.fRadius1 = fRadiusOffset + fMapResult1;
-                pathSearchArea.fRadius2 = fRadiusOffset + fMapResult2;
+                pathSearchArea.fRadius2 = fRadiusOffset + fcoverSearchRadiusEnd;
                 memcpy_s(&genericShape, sizeof(genericShape), &pathSearchArea, sizeof(pathSearchArea));
                 pRequest->AddSearchArea(genericShape, usCoveredPathShapeIDConst, true);
 
@@ -849,7 +849,7 @@ void CombatPathBuilderCovered::BuildPathStep()
 
                 CombatPathingSearchArea* pSearchArea = new CombatPathingSearchArea();
 
-                pSearchArea->unknown010.AddShape<CombatMathUtilities::Cone>(CombatMathUtilities::Cone(kConeOrigin, kConeEnd, fMapResult1, fMapResult2));
+                pSearchArea->unknown010.AddShape<CombatMathUtilities::Cone>(CombatMathUtilities::Cone(kConeOrigin, kConeEnd, fMapResult1, fcoverSearchRadiusEnd));
 
                 pSearchArea->unknown010.AddShape<CombatMathUtilities::Sphere>(CombatMathUtilities::Sphere(pathLocationArray[0].Location, fFactor), 0, CombatFlagsT<char>(1));
 

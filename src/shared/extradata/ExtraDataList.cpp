@@ -567,28 +567,28 @@ BSExtraData* BaseExtraList::BaseExtraList_UnlinkExtra(uint8_t acType)
 {
     AllocationContext context;
     context.Enter(0x5e);
-    BSExtraData* removed = 0;
-    BSExtraData** link = &pHead;
-    for (BSExtraData* record = *link; record && !removed; record = *link)
+    BSExtraData* presult = 0;
+    BSExtraData** ppiter = &pHead;
+    for (BSExtraData* pwork = *ppiter; pwork && !presult; pwork = *ppiter)
     {
-        if (record->cEtype == acType)
+        if (pwork->cEtype == acType)
         {
-            if (&record->pNext == ppTail)
+            if (&pwork->pNext == ppTail)
             {
-                ppTail = link;
+                ppTail = ppiter;
             }
-            *link = record->pNext;
-            removed = record;
-            record->pNext = 0;
+            *ppiter = pwork->pNext;
+            presult = pwork;
+            pwork->pNext = 0;
             ClearType(acType);
         }
         else
         {
-            link = &record->pNext;
+            ppiter = &pwork->pNext;
         }
     }
     context.Leave();
-    return removed;
+    return presult;
 }
 }   // namespace ns_BaseExtraList_UnlinkExtra
 
@@ -646,22 +646,22 @@ struct BaseExtraList {
 BSExtraData* BaseExtraList::GetExtraData(uint8_t acType)
 {
     uint8_t* bits = pFlags;
-    BSExtraData* found = nullptr;
+    BSExtraData* pretval = nullptr;
     uint8_t wanted = acType;
     BaseExtraList* holder = this;
-    if (!bits) return found;
+    if (!bits) return pretval;
     uint32_t idx = acType;
     uint32_t byte = idx >> 3;
-    if (byte >= 0x1b) return found;
+    if (byte >= 0x1b) return pretval;
     bool present = (bits[byte] & (1u << (idx & 7))) != 0;
     bool* p = &present;
-    if (!*p) return found;
-    BSExtraData* node = holder->pHead;
-    for (; node; node = node->pNext) {
-        if (found) break;
-        if (node->cEtype == wanted) found = node;
+    if (!*p) return pretval;
+    BSExtraData* pwork = holder->pHead;
+    for (; pwork; pwork = pwork->pNext) {
+        if (pretval) break;
+        if (pwork->cEtype == wanted) pretval = pwork;
     }
-    return found;
+    return pretval;
 }
 }   // namespace ns_BaseExtraList_GetExtraData
 
@@ -772,9 +772,9 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
 {
 
-  uint8_t value1;
+  uint8_t bretval;
 
-  value1 = 1;
+  bretval = 1;
 
   if (apExtra != 0) {
 
@@ -838,13 +838,13 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
     case 0xd4:
 
-      value1 = 0;
+      bretval = 0;
 
     }
 
   }
 
-  return value1;
+  return bretval;
 
 }
 }   // namespace ns_ExtraDataList_IsCopyableExtra
@@ -1580,10 +1580,10 @@ extern "C" void ExtraDataList_SetHealthPerc(void* owner, float scale);
 void ScaleVolumeByUseCount(void* owner, void* apObj, float afHealth)
 {
     void* object = ExtraDataList_GetInstanceData(owner);
-    uint32_t count = TESHealthForm_GetFormHealth(apObj, object);
+    uint32_t uihealth = TESHealthForm_GetFormHealth(apObj, object);
 
-    if (count != 0) {
-        float scale = afHealth / (float)count;
+    if (uihealth != 0) {
+        float scale = afHealth / (float)uihealth;
         ExtraDataList_SetHealthPerc(owner, scale);
     }
 }
@@ -3703,13 +3703,13 @@ void ExtraDataList::SetFromAlias(TESQuest* apQuest, uint32_t auiAliasID)
 {
 	AllocContext context(0x5E);
 	if (apQuest) {
-		ExtraFromAlias* extra = static_cast<ExtraFromAlias*>(GetByType(EXTRA_FROMALIAS));
-		if (!extra) {
-			extra = new ExtraFromAlias();
-			ExtraDataList_AddExtra(extra);
+		ExtraFromAlias* pextra = static_cast<ExtraFromAlias*>(GetByType(EXTRA_FROMALIAS));
+		if (!pextra) {
+			pextra = new ExtraFromAlias();
+			ExtraDataList_AddExtra(pextra);
 		}
-		extra->alias = apQuest;
-		extra->aliasID = auiAliasID;
+		pextra->alias = apQuest;
+		pextra->aliasID = auiAliasID;
 	} else {
 		ExtraDataList_RemoveExtra_uchar(EXTRA_FROMALIAS);
 	}
@@ -4195,9 +4195,9 @@ void* ResolveType41FormFromExtraData(const void* owner)
     if (extra) {
         const uint32_t formID = *reinterpret_cast<const uint32_t*>(extra + 0x20);
         if (formID) {
-            TESForm* form = TESForm_GetFormByNumericID(formID);
-            if (form && form->cFormType == 0x41)
-                result = form;
+            TESForm* pownerForm = TESForm_GetFormByNumericID(formID);
+            if (pownerForm && pownerForm->cFormType == 0x41)
+                result = pownerForm;
         }
     }
     return result;
@@ -4986,11 +4986,11 @@ uint8_t LookupByKey(void* form, void* apPackage)
     if (!table)
         return 0xff;
     for (Node* node = table->head; node != NULL; node = node->next) {
-        Entry* entry = node->entry;
-        if (!entry)
+        Entry* pRun = node->entry;
+        if (!pRun)
             return 0xff;
-        if (entry->key == apPackage)
-            return entry->value;
+        if (pRun->key == apPackage)
+            return pRun->value;
     }
     return 0xff;
 }
@@ -5097,22 +5097,22 @@ void ExtraDataList::CheckRemoveRunOnceDayPackage(char acday)
     RunOnceList* node = extra->packs;
     while (node)
     {
-        RunOncePackage* runOnce = node->m_item;
-        if (!runOnce)
+        RunOncePackage* pRun = node->m_item;
+        if (!pRun)
         {
             break;
         }
         bool bpastDay = false;
-        TESPackage* package = runOnce->package;
-        if (package)
+        TESPackage* ppack = pRun->package;
+        if (ppack)
         {
-            const int32_t hour = package->schedule.hour;
-            if (package->schedule.PackageSchedule_GetPackageStartTime() + static_cast<float>(hour) >= 21.0f)
+            const int32_t hour = ppack->schedule.hour;
+            if (ppack->schedule.PackageSchedule_GetPackageStartTime() + static_cast<float>(hour) >= 21.0f)
             {
                 bpastDay = true;
             }
         }
-        if (runOnce->day == acday && !bpastDay)
+        if (pRun->day == acday && !bpastDay)
         {
             node = node->m_pkNext;
         }
@@ -5124,7 +5124,7 @@ void ExtraDataList::CheckRemoveRunOnceDayPackage(char acday)
             {
                 RunOnceList* found = list;
                 RunOnceList* previous = list;
-                while (found && found->m_item != runOnce)
+                while (found && found->m_item != pRun)
                 {
                     previous = found;
                     found = found->m_pkNext;
@@ -5153,7 +5153,7 @@ void ExtraDataList::CheckRemoveRunOnceDayPackage(char acday)
                     }
                 }
             }
-            FreeMemory(runOnce);
+            FreeMemory(pRun);
             node = extra->packs;
         }
     }
@@ -5308,8 +5308,8 @@ uint32_t* ExtraDataList_GetEnableStateParent(GameForm* form, uint32_t* __restric
         *out = id;
         if (id == BSUntypedPointerHandle_21_5_hNull) {
             if (ExtraDataList_HasExtra(form, EXTRA_MISSING_REF_IDS)) {
-                GameForm* secondary = ExtraDataList_GetExtraData(form, EXTRA_MISSING_REF_IDS);
-                ReferenceResolver* resolver = TESForm_GetFormByNumericID(secondary->sourceId);
+                GameForm* pmissing = ExtraDataList_GetExtraData(form, EXTRA_MISSING_REF_IDS);
+                ReferenceResolver* resolver = TESForm_GetFormByNumericID(pmissing->sourceId);
                 if (resolver) {
                     void* pref = resolver->vtable->resolveReference(resolver);
                     if (pref) {
@@ -5591,8 +5591,8 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
             Object7* value16 = (Object7*)&result3->m18;
             if (result5 != 0)
             {
-                Object4* result6 = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xb3));
-                TESForm* result7 = TESForm_GetFormByNumericID(result6->m34);
+                Object4* pmissing = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xb3));
+                TESForm* result7 = TESForm_GetFormByNumericID(pmissing->m34);
                 void* value10 = 0;
                 if (result7 != 0)
                 {
@@ -5843,21 +5843,21 @@ void ExtraDataList_AddDroppedItem(ExtraDataList* aList, TESObjectREFR* apItem)
     Marker marker;
 
     if (apItem != nullptr) {
-        ExtraDroppedItemList* extra = (ExtraDroppedItemList*)ExtraDataList_GetExtraData(aList, 0x39);
-        if (extra == nullptr) {
+        ExtraDroppedItemList* pextra = (ExtraDroppedItemList*)ExtraDataList_GetExtraData(aList, 0x39);
+        if (pextra == nullptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
             if (memory)
-                extra = (ExtraDroppedItemList*)ExtraDroppedItemList_ctor(memory);
+                pextra = (ExtraDroppedItemList*)ExtraDroppedItemList_ctor(memory);
             else
-                extra = nullptr;
-            ExtraDataList_AddExtra(aList, extra);
+                pextra = nullptr;
+            ExtraDataList_AddExtra(aList, pextra);
         }
 
         BSPointerHandle_TESObjectREFR handle;
         BSPointerHandle_TESObjectREFR* pHandle = TESObjectREFR_GetHandle(apItem, &handle);
-        BSSimpleList<BSPointerHandle_TESObjectREFR>* pList = &extra->DroppedItemList;
+        BSSimpleList<BSPointerHandle_TESObjectREFR>* pList = &pextra->DroppedItemList;
 
         for (BSSimpleList<BSPointerHandle_TESObjectREFR>* pNode = pList; pNode != nullptr; pNode = pNode->m_pkNext) {
             if (pNode->m_item.iBits == pHandle->iBits)
@@ -7414,13 +7414,13 @@ static __forceinline BSSimpleList<REF_ACTIVATE_DATA*>* MakeNode(void* memory, RE
 // src: PC_PDB_2019 0x14008e820
 REF_ACTIVATE_DATA* ExtraDataList::GetActivateData(TESObjectREFR* apRef)
 {
-    REF_ACTIVATE_DATA* pData = 0;
+    REF_ACTIVATE_DATA* pretdata = 0;
     if (apRef)
     {
         ExtraActivateRef* pExtra = (ExtraActivateRef*)GetByType(EXTRA_ACTIVATE_REF);
         if (pExtra)
-            pData = pExtra->GetData(apRef);
-        if (!pData && HasExtra(EXTRA_MISSING_REF_IDS))
+            pretdata = pExtra->GetData(apRef);
+        if (!pretdata && HasExtra(EXTRA_MISSING_REF_IDS))
         {
             ScopedMemoryContext scope(0x5e);
             float fDelay = 0.0f;
@@ -7439,9 +7439,9 @@ REF_ACTIVATE_DATA* ExtraDataList::GetActivateData(TESObjectREFR* apRef)
             }
             if (bFound)
             {
-                pData = new REF_ACTIVATE_DATA;
-                pData->hActivateRef = apRef->GetHandle();
-                pData->fActivateDelay = fDelay;
+                pretdata = new REF_ACTIVATE_DATA;
+                pretdata->hActivateRef = apRef->GetHandle();
+                pretdata->fActivateDelay = fDelay;
                 if (!pExtra)
                 {
                     pExtra = new ExtraActivateRef;
@@ -7457,11 +7457,11 @@ REF_ACTIVATE_DATA* ExtraDataList::GetActivateData(TESObjectREFR* apRef)
                     node->m_pkNext = head->m_pkNext;
                     head->m_pkNext = node;
                 }
-                head->m_item = pData;
+                head->m_item = pretdata;
             }
         }
     }
-    return pData;
+    return pretdata;
 }
 }   // namespace ns_ExtraDataList_GetActivateData
 
@@ -7617,20 +7617,20 @@ void ExtraDataList::AddActivateRefChild(TESObjectREFR* apChild)
             pextra = new ExtraActivateRefChildren;
             AddExtra(pextra);
         }
-        bool bFound = false;
+        bool bfound = false;
         ObjectRefHandle hchild = apChild->GetHandle();
         BSSimpleList<ActivateRefChild*>* head = &pextra->ChildList;
         BSSimpleList<ActivateRefChild*>* node = head;
-        while (node && (node->m_pkNext || node->m_item) && !bFound)
+        while (node && (node->m_pkNext || node->m_item) && !bfound)
         {
             if (node->m_item->hChild.uiHandle == hchild.uiHandle)
-                bFound = true;
+                bfound = true;
             node = node->m_pkNext;
         }
-        if (!bFound)
+        if (!bfound)
         {
-            ActivateRefChild* pChild = new ActivateRefChild;
-            pChild->hChild = hchild;
+            ActivateRefChild* ptemp = new ActivateRefChild;
+            ptemp->hChild = hchild;
             if (head->m_item)
             {
                 void* memory = MemoryManagerAllocate(0x10);
@@ -7638,7 +7638,7 @@ void ExtraDataList::AddActivateRefChild(TESObjectREFR* apChild)
                 newNode->m_pkNext = head->m_pkNext;
                 head->m_pkNext = newNode;
             }
-            head->m_item = pChild;
+            head->m_item = ptemp;
         }
     }
 }
@@ -9294,11 +9294,11 @@ void ExtraDataList::RemoveAllReflectedByRefs()
     ExtraReflectedBy* pExtra = static_cast<ExtraReflectedBy*>(ExtraDataList_GetExtraData(this, 0x62));
     if (pExtra)
     {
-        ReflectedByArray* pArray = &pExtra->aRefs;
-        if (pArray && pArray->data != 0)
+        ReflectedByArray* prefs = &pExtra->aRefs;
+        if (prefs && prefs->data != 0)
         {
-            BSTArrayHeapAllocator_Deallocate(pArray);
-            pArray->size = 0;
+            BSTArrayHeapAllocator_Deallocate(prefs);
+            prefs->size = 0;
         }
     }
 
@@ -9402,10 +9402,10 @@ struct MemoryContext {
 void ExtraDataList::SetWaterLightRef(TESObjectREFR *apRef, bool bValue) {
   TESObjectREFR *entry = apRef;
   MemoryContext context(94);
-  ExtraWaterLightRefs *extra =
+  ExtraWaterLightRefs *pextra =
       static_cast<ExtraWaterLightRefs *>(ExtraDataList_GetExtraData(EXTRA_WATER_LIGHT_REFS));
-  if (extra) {
-    WaterLights *preflist = &extra->lights;
+  if (pextra) {
+    WaterLights *preflist = &pextra->lights;
     if (bValue) {
       if (!preflist->contains(entry)) {
         WaterLights *head = preflist;
@@ -9426,9 +9426,9 @@ void ExtraDataList::SetWaterLightRef(TESObjectREFR *apRef, bool bValue) {
     }
   } else if (bValue) {
     ensureMemoryManager();
-    extra = new ExtraWaterLightRefs;
-    AddExtra(extra);
-    WaterLights *head = &extra->lights;
+    pextra = new ExtraWaterLightRefs;
+    AddExtra(pextra);
+    WaterLights *head = &pextra->lights;
     if (entry) {
       if (head->m_item) {
         ensureMemoryManager();
@@ -9486,20 +9486,20 @@ void ExtraDataList::RemoveAllLitWaterRefs()
 
     BSExtraData* const extra = GetByType(EXTRA_LIT_WATER_REFS);
     if (extra) {
-        WaterRefList* const list = &extra->refs;
-        if (list) {
-            while (list->m_pkNext) {
-                WaterRefList* const next = list->m_pkNext->m_pkNext;
-                list->m_pkNext->m_pkNext = 0;
-                if (WaterRefList* const node = list->m_pkNext) {
+        WaterRefList* const plist = &extra->refs;
+        if (plist) {
+            while (plist->m_pkNext) {
+                WaterRefList* const next = plist->m_pkNext->m_pkNext;
+                plist->m_pkNext->m_pkNext = 0;
+                if (WaterRefList* const node = plist->m_pkNext) {
                     BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, node, false);
                 }
-                list->m_pkNext = next;
+                plist->m_pkNext = next;
             }
-            list->m_item = 0;
+            plist->m_item = 0;
         }
     }
     etMemContextS = saved.value;
@@ -10359,24 +10359,24 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
             AllocationContextScope scope;
             scope.Enter(0x5e);
 
-            BSSimpleList_Crime_ptr* node = pextra->pCrime;
-            while (node)
+            BSSimpleList_Crime_ptr* plist = pextra->pCrime;
+            while (plist)
             {
-                Crime* crime = node->m_item;
-                if (!crime)
+                Crime* pcrime = plist->m_item;
+                if (!pcrime)
                     break;
                 if (apActor)
                 {
-                    if (apActor->pCurrentProcess && AIProcess_GetCrimeReaction(apActor->pCurrentProcess) == crime)
+                    if (apActor->pCurrentProcess && AIProcess_GetCrimeReaction(apActor->pCurrentProcess) == pcrime)
                         AIProcess_SetCrimeReaction(apActor->pCurrentProcess, 0);
                     uint32_t handle;
                     if ((apActor->m_uiRefCount & 0x3ff) == 0)
                         handle = BSUntypedPointerHandle_21_5_hNull;
                     else
                         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&handle, apActor);
-                    Crime_RemoveActorKnowList(crime, &handle);
+                    Crime_RemoveActorKnowList(pcrime, &handle);
                 }
-                node = node->m_pkNext;
+                plist = plist->m_pkNext;
             }
 
             BSSimpleList_Crime_ptr* head = pextra->pCrime;
@@ -11657,12 +11657,12 @@ void ForwardResolvedObject(void* receiver, void* apRef)
     ResolveObject* slots = *static_cast<ResolveObject**>(apRef);
     uint8_t* object = slots[0x5F0 / sizeof(ResolveObject)](apRef);
     if (object) {
-        void* selected;
+        void* pworld;
         if ((object[0x40] & 1) != 0 ||
-            (selected = *reinterpret_cast<void**>(object + 0xC8)) == 0) {
-            selected = object;
+            (pworld = *reinterpret_cast<void**>(object + 0xC8)) == 0) {
+            pworld = object;
         }
-        ExtraDataList_SetStartingWorldOrCell(receiver, selected);
+        ExtraDataList_SetStartingWorldOrCell(receiver, pworld);
     }
 }
 }   // namespace ns_ExtraDataList_SetStartingWorldOrCellForRef
@@ -11762,16 +11762,16 @@ void ExtraDataList::ToggleAction(int aeType)
     result = (Object*)(ExtraDataList_GetExtraData(this, 0xd));
     if (result != 0)
     {
-        int value2;
+        int newAction;
         if ((aeType & result->m18) != 0)
         {
-            value2 = ~aeType & result->m18;
+            newAction = ~aeType & result->m18;
         }
         else
         {
-            value2 = aeType | result->m18;
+            newAction = aeType | result->m18;
         }
-        if (value2 == 1 && result->m20 == 0)
+        if (newAction == 1 && result->m20 == 0)
         {
             result2 = BSReadWriteLock_LockForWrite(ExtraRWLock);
             result3 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->cEtype));
@@ -11787,7 +11787,7 @@ void ExtraDataList::ToggleAction(int aeType)
             return;
         }
         value6 = result->m18;
-        result->m18 = (unsigned char)value2;
+        result->m18 = (unsigned char)newAction;
         return;
     }
     void* value15;
@@ -12840,14 +12840,14 @@ public:
 void ExtraDataList::SetAlphaCutoff(uint8_t aucCutoff, uint8_t aucOriginalCutoff)
 {
     MemoryContextScope context(0x5E);
-    ExtraAlphaCutoff* extra = static_cast<ExtraAlphaCutoff*>(ExtraDataList_GetExtraData(EXTRA_ALPHA_CUTOFF));
-    if (!extra)
+    ExtraAlphaCutoff* pextra = static_cast<ExtraAlphaCutoff*>(ExtraDataList_GetExtraData(EXTRA_ALPHA_CUTOFF));
+    if (!pextra)
     {
-        extra = new ExtraAlphaCutoff;
-        ExtraDataList_AddExtra(extra);
+        pextra = new ExtraAlphaCutoff;
+        ExtraDataList_AddExtra(pextra);
     }
-    extra->cutoff = aucCutoff;
-    extra->enabled = aucOriginalCutoff;
+    pextra->cutoff = aucCutoff;
+    pextra->enabled = aucOriginalCutoff;
 }
 }   // namespace ns_ExtraDataList_SetAlphaCutoff
 
@@ -13499,17 +13499,17 @@ void ExtraDataList::SetWaterEnvMap(const char* apName)
 {
     if (apName && *apName)
     {
-        NameExtra* extra = (NameExtra*)GetByType(EXTRA_CELL_WATER_ENV_MAP);
-        if (!extra)
+        NameExtra* pdata = (NameExtra*)GetByType(EXTRA_CELL_WATER_ENV_MAP);
+        if (!pdata)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x28, 0, false);
-            extra = memory ? ExtraCellWaterEnvMap_ctor(memory) : 0;
-            ExtraDataList_AddExtra(this, extra);
+            pdata = memory ? ExtraCellWaterEnvMap_ctor(memory) : 0;
+            ExtraDataList_AddExtra(this, pdata);
         }
         ScopedMemoryContext scope(0x62);
-        extra->name = apName;
+        pdata->name = apName;
     }
     else
     {

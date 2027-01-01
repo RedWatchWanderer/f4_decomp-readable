@@ -289,20 +289,20 @@ SpawnHazardEffect::SpawnHazardEffect(Actor* apCaster, MagicItem* apSpell, Effect
     if (!apCaster)
         return;
 
-    ActorCause* cause = (*(ActorVtable**)apCaster)->GetActorCause(apCaster);
-    if (!cause) {
+    ActorCause* pcause = (*(ActorVtable**)apCaster)->GetActorCause(apCaster);
+    if (!pcause) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
-        cause = memory ? ActorCause_ctor_Actor(memory, apCaster) : 0;
-        (*(ActorVtable**)apCaster)->SetActorCause(apCaster, cause);
+        pcause = memory ? ActorCause_ctor_Actor(memory, apCaster) : 0;
+        (*(ActorVtable**)apCaster)->SetActorCause(apCaster, pcause);
     }
 
     ActorCause* oldCause = spActorCause;
-    if (oldCause != cause) {
-        if (cause)
-            _InterlockedIncrement(&cause->iRefCount);
-        spActorCause = cause;
+    if (oldCause != pcause) {
+        if (pcause)
+            _InterlockedIncrement(&pcause->iRefCount);
+        spActorCause = pcause;
         if (oldCause)
             ActorCause_DecRefCount(oldCause);
     }

@@ -89,15 +89,15 @@ NiOBBLeaf::NiOBBLeaf(NiOBBRoot* pRoot, const unsigned short* pTriList, const NiP
     akAxis[0].Unitize();
     akAxis[1] = kV2;
     akAxis[1] -= kV0;
-    float fProj = akAxis[0] * akAxis[1];
-    NiPoint3 kProj = akAxis[0];
-    kProj *= fProj;
-    akAxis[1] -= kProj;
+    float proj = akAxis[0] * akAxis[1];
+    NiPoint3 scratch = akAxis[0];
+    scratch *= proj;
+    akAxis[1] -= scratch;
     akAxis[1].Unitize();
     akAxis[2] = akAxis[0].Cross(akAxis[1]);
 
-    NiPoint3 kMin(0.0f, 0.0f, 0.0f);
-    NiPoint3 kMax(0.0f, 0.0f, 0.0f);
+    NiPoint3 lower(0.0f, 0.0f, 0.0f);
+    NiPoint3 upper(0.0f, 0.0f, 0.0f);
     NiPoint3 kDiff;
     {
         kDiff = kV0;
@@ -105,9 +105,9 @@ NiOBBLeaf::NiOBBLeaf(NiOBBRoot* pRoot, const unsigned short* pTriList, const NiP
         float fX = akAxis[0] * kDiff;
         float fY = akAxis[1] * kDiff;
         float fZ = akAxis[2] * kDiff;
-        if (fX < kMin.x) kMin.x = fX; else if (fX > kMax.x) kMax.x = fX;
-        if (fY < kMin.y) kMin.y = fY; else if (fY > kMax.y) kMax.y = fY;
-        if (fZ < kMin.z) kMin.z = fZ; else if (fZ > kMax.z) kMax.z = fZ;
+        if (fX < lower.x) lower.x = fX; else if (fX > upper.x) upper.x = fX;
+        if (fY < lower.y) lower.y = fY; else if (fY > upper.y) upper.y = fY;
+        if (fZ < lower.z) lower.z = fZ; else if (fZ > upper.z) upper.z = fZ;
     }
     {
         kDiff = kV1;
@@ -115,9 +115,9 @@ NiOBBLeaf::NiOBBLeaf(NiOBBRoot* pRoot, const unsigned short* pTriList, const NiP
         float fX = akAxis[0] * kDiff;
         float fY = akAxis[1] * kDiff;
         float fZ = akAxis[2] * kDiff;
-        if (fX < kMin.x) kMin.x = fX; else if (fX > kMax.x) kMax.x = fX;
-        if (fY < kMin.y) kMin.y = fY; else if (fY > kMax.y) kMax.y = fY;
-        if (fZ < kMin.z) kMin.z = fZ; else if (fZ > kMax.z) kMax.z = fZ;
+        if (fX < lower.x) lower.x = fX; else if (fX > upper.x) upper.x = fX;
+        if (fY < lower.y) lower.y = fY; else if (fY > upper.y) upper.y = fY;
+        if (fZ < lower.z) lower.z = fZ; else if (fZ > upper.z) upper.z = fZ;
     }
     {
         kDiff = kV2;
@@ -125,27 +125,27 @@ NiOBBLeaf::NiOBBLeaf(NiOBBRoot* pRoot, const unsigned short* pTriList, const NiP
         float fX = akAxis[0] * kDiff;
         float fY = akAxis[1] * kDiff;
         float fZ = akAxis[2] * kDiff;
-        if (fX < kMin.x) kMin.x = fX; else if (fX > kMax.x) kMax.x = fX;
-        if (fY < kMin.y) kMin.y = fY; else if (fY > kMax.y) kMax.y = fY;
-        if (fZ < kMin.z) kMin.z = fZ; else if (fZ > kMax.z) kMax.z = fZ;
+        if (fX < lower.x) lower.x = fX; else if (fX > upper.x) upper.x = fX;
+        if (fY < lower.y) lower.y = fY; else if (fY > upper.y) upper.y = fY;
+        if (fZ < lower.z) lower.z = fZ; else if (fZ > upper.z) upper.z = fZ;
     }
-    NiPoint3 kRadius = kMax;
-    kRadius -= kMin;
+    NiPoint3 kRadius = upper;
+    kRadius -= lower;
     kRadius *= 0.5f;
     extent[0] = kRadius.x;
     extent[1] = kRadius.y;
     extent[2] = kRadius.z;
-    NiPoint3 kMid = kMax;
-    kMid += kMin;
-    kMid *= 0.5f;
-    kProj = akAxis[1];
-    kProj *= kMid.y;
+    NiPoint3 delta = upper;
+    delta += lower;
+    delta *= 0.5f;
+    scratch = akAxis[1];
+    scratch *= delta.y;
     kCenter = akAxis[0];
-    kCenter *= kMid.x;
-    kCenter += kProj;
-    kProj = akAxis[2];
-    kProj *= kMid.z;
-    kCenter += kProj;
+    kCenter *= delta.x;
+    kCenter += scratch;
+    scratch = akAxis[2];
+    scratch *= delta.z;
+    kCenter += scratch;
 
     NiTransform I;
     // Q14: NiTransform default constructor 0x14001f640, not declared by the shared header.

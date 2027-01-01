@@ -196,20 +196,20 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::CreateObject()
     if (MemoryManager_Instance_uiinitFence != 2u)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    NiFloatsExtraDataController* object =
+    NiFloatsExtraDataController* pkObject =
         (NiFloatsExtraDataController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x70u, 0u, false);
-    if (object != nullptr)
+    if (pkObject != nullptr)
     {
-        NiExtraDataController_ctor(object);
-        object->m_vftable = NiFloatsExtraDataController_vftable;
-        object->m_iFloatsExtraDataIndex = -1;
-        BSFixedString_ctor_char(&object->m_kCtlrID, nullptr);
+        NiExtraDataController_ctor(pkObject);
+        pkObject->m_vftable = NiFloatsExtraDataController_vftable;
+        pkObject->m_iFloatsExtraDataIndex = -1;
+        BSFixedString_ctor_char(&pkObject->m_kCtlrID, nullptr);
         etMemContextS = scope.saved;
-        return object;
+        return pkObject;
     }
 
     etMemContextS = scope.saved;
-    return object;
+    return pkObject;
 }
 }   // namespace ns_NiFloatsExtraDataController_CreateObject
 

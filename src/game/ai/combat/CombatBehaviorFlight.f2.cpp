@@ -262,10 +262,10 @@ void CombatBehaviorDiveBomb::Enter() throw() {
       UnitVector(spattacker.pObject->Location - NiPoint3A(targetLocation));
   NiPoint3 side = Cross(unit, NiPoint3_UNIT_Z);
   float range = CurrentController()->pCombatInventory->fOptimalMinRange;
-  float spread = range * fCombatDiveBombOffsetPercent_uValue_str;
-  targetLocation += side * BSRandom::Float(-spread, spread);
+  float foffsetDistance = range * fCombatDiveBombOffsetPercent_uValue_str;
+  targetLocation += side * BSRandom::Float(-foffsetDistance, foffsetDistance);
   spPath = CombatPathUtilities::CreatePath(spattacker.pObject, targetLocation,
-                                           range - spread, CombatFlagsT_int64(5));
+                                           range - foffsetDistance, CombatFlagsT_int64(5));
   spPath->AddPathController(
       new DiveBombPathController(ActorHandle(CurrentController()->hTarget)));
   spPath->Start();
@@ -712,8 +712,8 @@ void CombatBehaviorGroundAttack::Update()
         else
         {
             Actor* const pattacker = spattacker.pObject;
-            const unsigned int nFlyState = pattacker->State.nFlyState;
-            if (nFlyState == FLY_STATE_NONE)
+            const unsigned int eflyState = pattacker->State.nFlyState;
+            if (eflyState == FLY_STATE_NONE)
             {
                 if (!pattacker->HasRequestedFlight())
                 {
@@ -721,7 +721,7 @@ void CombatBehaviorGroundAttack::Update()
                     WaitTimer.Reset(CombatAIFormulas::CalcGroundAttackTime(spattacker.pObject));
                 }
             }
-            else if (nFlyState == FLY_STATE_CRUISING)
+            else if (eflyState == FLY_STATE_CRUISING)
             {
                 CombatBehaviorThread::GetCurrentThread()->Ascend();
             }
@@ -741,14 +741,14 @@ void CombatBehaviorGroundAttack::Update()
             Actor* const ptarget = CombatBehaviorAccessors::GetTarget(sptarget);
 
             Actor* const pattacker = spattacker.pObject;
-            const CombatInventory* const pInventory =
+            const CombatInventory* const pinventory =
                 CombatBehaviorAccessors::GetCombatController()->pCombatInventory;
-            const float fMaxRange = pInventory->fMaxRange;
+            const float fMaxRange = pinventory->fMaxRange;
             if (CombatUtilities::CalculateDistanceSquared(pattacker, ptarget) >=
                 fMaxRange * fMaxRange)
             {
                 spPath = CombatPathUtilities::CreatePath(pattacker, ptarget,
-                                                        pInventory->fOptimalMinRange, 5);
+                                                        pinventory->fOptimalMinRange, 5);
                 BSPathingRequest* const pRequest = spPath->GetRequest();
                 pRequest->bAllowRotation = 0;
                 pRequest->bAllowPartialPath = 1;

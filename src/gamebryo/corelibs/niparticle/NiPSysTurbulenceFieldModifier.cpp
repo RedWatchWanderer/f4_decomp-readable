@@ -644,16 +644,16 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
   inverse = target.inverse();
   NiTransform relative;
   relative = inverse * field;
-  for (unsigned short i = 0; i < pkData.activeCount; ++i) {
-    NiParticleInfo &particle = pkData.particles[i];
-    if (relative.translation.displacementTo(apVerts[i]).lengthSquared() >
+  for (unsigned short us = 0; us < pkData.activeCount; ++us) {
+    NiParticleInfo &pkCurrentParticle = pkData.particles[us];
+    if (relative.translation.displacementTo(apVerts[us]).lengthSquared() >
         modifier.maximumDistanceSquared)
       continue;
     NiPoint3 kDeltaV;
     kDeltaV.x = BSRandom_Float(-1.0f, 1.0f);
     kDeltaV.y = BSRandom_Float(-1.0f, 1.0f);
     kDeltaV.z = BSRandom_Float(-1.0f, 1.0f);
-    particle.m_kVelocity = particle.m_kVelocity + kDeltaV * modifier.magnitude;
+    pkCurrentParticle.m_kVelocity = pkCurrentParticle.m_kVelocity + kDeltaV * modifier.magnitude;
   }
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation

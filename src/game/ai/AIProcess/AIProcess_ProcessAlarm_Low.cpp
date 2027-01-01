@@ -122,8 +122,8 @@ extern NiPointer<PlayerCharacter> pPlayer;
 // The package lookup and the alarm flag use the process as the receiver.
 // src: PC_PDB_2019 0x140e302e0
 void ProcessAlarm_Low(AIProcess *process, Actor *apActor) {
-  AlarmPackage *alarm = dynamic_cast<AlarmPackage *>(process->CurrentPackage.pPackage);
-  if (alarm) {
+  AlarmPackage *ppack = dynamic_cast<AlarmPackage *>(process->CurrentPackage.pPackage);
+  if (ppack) {
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(process->hTarget, sptarget);
     Actor *target = 0;
@@ -136,7 +136,7 @@ void ProcessAlarm_Low(AIProcess *process, Actor *apActor) {
       NiPointer<Actor> spactor;
       if (!HasFlag(apActor, 30)) {
         bool attack = false;
-        BSSimpleList<Crime *> *plist = &alarm->Crimes;
+        BSSimpleList<Crime *> *plist = &ppack->Crimes;
         while (plist && plist->m_item && !attack) {
           Crime *pcrime = plist->m_item;
           const Handle targetHandle = pcrime->hCrimetarget;

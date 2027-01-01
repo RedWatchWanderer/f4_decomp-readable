@@ -199,9 +199,9 @@ bool BSNavmesh::AddTrianglesToGrid(unsigned short ausFirstTriangleIndex, unsigne
 {
     AutoMemContext memContext(MC_NM_DATA, false, __FILE__, __LINE__);
 
-    for (unsigned int uiTriangleIndex = ausFirstTriangleIndex; uiTriangleIndex <= ausLastTriangleIndex; ++uiTriangleIndex)
+    for (unsigned int t = ausFirstTriangleIndex; t <= ausLastTriangleIndex; ++t)
     {
-        const unsigned short usTriangleIndex = static_cast<unsigned short>(uiTriangleIndex); // Q14: the cast triangle index, kept for the bytes (1070 B with it and the reference below, 1064 B with the cast written inline and no reference; the PDB lists no such local)
+        const unsigned short usTriangleIndex = static_cast<unsigned short>(t); // Q14: the cast triangle index, kept for the bytes (1070 B with it and the reference below, 1064 B with the cast written inline and no reference; the PDB lists no such local)
         const BSNavmeshTriangle& triangle = Triangles[usTriangleIndex]; // Q14: the triangle reference, declared before the bounds, kept for the bytes (1070 B with it and the cast index, 1064 B without both; the PDB lists no such local)
         NiPoint3 boundsMin = { FLT_MAX, FLT_MAX, FLT_MAX };
         NiPoint3 boundsMax = { -FLT_MAX, -FLT_MAX, -FLT_MAX };
@@ -225,13 +225,13 @@ bool BSNavmesh::AddTrianglesToGrid(unsigned short ausFirstTriangleIndex, unsigne
         MeshGrid.GetGridRowAndColumn(boundsMin, &uiRowMin, &uiColMin);
         MeshGrid.GetGridRowAndColumn(boundsMax, &uiRowMax, &uiColMax);
 
-        for (unsigned int uiRow = uiRowMin; uiRow <= uiRowMax; ++uiRow)
+        for (unsigned int i = uiRowMin; i <= uiRowMax; ++i)
         {
             for (unsigned int uiCol = uiColMin; uiCol <= uiColMax; ++uiCol)
             {
-                BSTArray<unsigned short, BSTArrayHeapAllocator>* pCell = MeshGrid.GetTriangleArray(uiCol, uiRow);
-                if (pCell)
-                    pCell->Add(static_cast<unsigned short>(uiTriangleIndex));
+                BSTArray<unsigned short, BSTArrayHeapAllocator>* pcellarray = MeshGrid.GetTriangleArray(uiCol, i);
+                if (pcellarray)
+                    pcellarray->Add(static_cast<unsigned short>(t));
             }
         }
     }

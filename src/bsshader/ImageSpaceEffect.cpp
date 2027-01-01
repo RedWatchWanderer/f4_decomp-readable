@@ -182,8 +182,8 @@ void ImageSpaceEffect::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apP
     RenderMarkerGuard guard;
     unsigned int i;
     __int64 v9;
-    ImageSpaceEffectParam* effectParam;
-    ImageSpaceEffect* effect;
+    ImageSpaceEffectParam* pparam;
+    ImageSpaceEffect* peffect;
 
     this->vftable->BorrowTextures(this, apParam);
     ImageSpaceEffect_AcquireRenderTargets(this);
@@ -194,16 +194,16 @@ void ImageSpaceEffect::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apP
         this->vftable->UpdateParams(this, apParam);
 
         v9 = i;
-        effectParam = this->pEffectParamList.m_pBase[v9];
-        this->vftable->SetRenderStates(this, effectParam);
+        pparam = this->pEffectParamList.m_pBase[v9];
+        this->vftable->SetRenderStates(this, pparam);
 
-        effect = this->pEffectList.m_pBase[v9];
-        if (!effect->bIsComputeShader)
-            effect->vftable->Render(effect, apGeometry, effectParam);
+        peffect = this->pEffectList.m_pBase[v9];
+        if (!peffect->bIsComputeShader)
+            peffect->vftable->Render(peffect, apGeometry, pparam);
         else
-            effect->vftable->Dispatch(effect, effectParam, false, 0, nullptr);
+            peffect->vftable->Dispatch(peffect, pparam, false, 0, nullptr);
 
-        this->vftable->RestoreRenderStates(this, effectParam);
+        this->vftable->RestoreRenderStates(this, pparam);
     }
 
     ImageSpaceEffect_ReleaseRenderTargets(this);

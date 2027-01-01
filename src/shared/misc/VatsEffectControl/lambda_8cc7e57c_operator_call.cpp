@@ -120,18 +120,18 @@ int SegmentLightingVisitor::VatsEffectControl_lambda_8cc7e57c_operator_call(cons
         BSGeometrySegmentFlagData newMask;
         newMask = effectTarget->Parts;
 
-        const uint32_t segmentCount = aspSegment->GetSegmentCount();
-        for (uint32_t segment = 0; segment < segmentCount; ++segment)
+        const uint32_t uisegCount = aspSegment->GetSegmentCount();
+        for (uint32_t segment = 0; segment < uisegCount; ++segment)
         {
             const uint8_t segmentByte = static_cast<uint8_t>(segment);
             const uint32_t segmentID = (uint32_t(segmentByte) << 16) | 0xff00;
-            const uint32_t subSegmentCount = aspSegment->GetSubSegmentCount(segment);
-            if (subSegmentCount != 0)
+            const uint32_t uisubsegCount = aspSegment->GetSubSegmentCount(segment);
+            if (uisubsegCount != 0)
             {
                 const bool restoreBone = BSGeometrySegmentFlagData_SegmentBoneDisabledC != newMask.GetSegmentBoneName(segmentID);
                 newMask.SetSegmentBoneName(segmentID, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 
-                for (uint32_t subSegment = 0; subSegment < subSegmentCount; ++subSegment)
+                for (uint32_t subSegment = 0; subSegment < uisubsegCount; ++subSegment)
                 {
                     const uint32_t subSegmentID =
                         ((uint32_t(segmentByte) << 8) | static_cast<uint8_t>(subSegment)) << 8;

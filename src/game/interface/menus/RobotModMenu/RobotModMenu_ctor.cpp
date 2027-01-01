@@ -1205,10 +1205,10 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
         if (!bBaseBotBuilt)
             menuObj.SetMember("alternateButtonText", Scaleform::GFx::Value("$BuildBaseBot"));
         menuObj.SetMember("showScrapButton", Scaleform::GFx::Value(false));
-        BGSKeyword* pkeyword = NoWorkbenchRename_DO_pForm;
-        if (pkeyword) {
+        BGSKeyword* noWorkbenchRename = NoWorkbenchRename_DO_pForm;
+        if (noWorkbenchRename) {
             TBO_InstanceData* pdata = probot->extraList->GetInstanceData();
-            if (probot->HasKeyword(pkeyword, pdata))
+            if (probot->HasKeyword(noWorkbenchRename, pdata))
                 menuObj.SetMember("allowRename", Scaleform::GFx::Value(false));
         }
         Scaleform::GFx::Value name("$CATEGORIES");
@@ -1223,9 +1223,9 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
     BGSListForm* pmodPrefixList = RobotWorkBench_ModIndexPrefixLists_pForm;
     if (pmodPrefixList && KeywordAndIndexIntoDefaultObj.empty()) {
         for (unsigned int ui = 0; ui < pmodPrefixList->QSizeOfArray(); ++ui) {
-            const TESForm* pform = pmodPrefixList->GetItemAtIndex(ui);
-            if (pform && pform->formType == 0x5e && static_cast<const BGSListForm*>(pform)->QSizeOfArray()) {
-                const TESForm* pattachKeyword = static_cast<const BGSListForm*>(pform)->GetItemAtIndex(0);
+            const TESForm* plistItem = pmodPrefixList->GetItemAtIndex(ui);
+            if (plistItem && plistItem->formType == 0x5e && static_cast<const BGSListForm*>(plistItem)->QSizeOfArray()) {
+                const TESForm* pattachKeyword = static_cast<const BGSListForm*>(plistItem)->GetItemAtIndex(0);
                 if (pattachKeyword->formType == 4)
                     KeywordAndIndexIntoDefaultObj.SetAt(reinterpret_cast<const BGSKeyword*>(pattachKeyword), ui);
             }

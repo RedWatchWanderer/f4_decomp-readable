@@ -208,13 +208,13 @@ void ExtraDataList::SetMultiBound(BSMultiBound* apBound)
 {
     ScopedMemoryContext context(94);
     if (apBound) {
-        ExtraMultiBound* pExtra = static_cast<ExtraMultiBound*>(ExtraDataList_GetExtraData(this, kExtraData_MultiBound));
-        if (pExtra) {
-            pExtra->spMultiBound = apBound;
+        ExtraMultiBound* pextra = static_cast<ExtraMultiBound*>(ExtraDataList_GetExtraData(this, kExtraData_MultiBound));
+        if (pextra) {
+            pextra->spMultiBound = apBound;
         } else {
-            pExtra = new ExtraMultiBound();
-            pExtra->spMultiBound = apBound;
-            AddExtra(pExtra);
+            pextra = new ExtraMultiBound();
+            pextra->spMultiBound = apBound;
+            AddExtra(pextra);
         }
     } else {
         RemoveExtra(kExtraData_MultiBound);
@@ -396,13 +396,13 @@ void ExtraDataList::SetPortal(BSPortal* apPortal)
 {
     ScopedMemoryContext context(94);
     if (apPortal) {
-        ExtraPortal* pExtra = static_cast<ExtraPortal*>(ExtraDataList_GetExtraData(this, kExtraData_Portal));
-        if (pExtra) {
-            pExtra->spPortal = apPortal;
+        ExtraPortal* pextra = static_cast<ExtraPortal*>(ExtraDataList_GetExtraData(this, kExtraData_Portal));
+        if (pextra) {
+            pextra->spPortal = apPortal;
         } else {
-            pExtra = new ExtraPortal();
-            pExtra->spPortal = apPortal;
-            AddExtra(pExtra);
+            pextra = new ExtraPortal();
+            pextra->spPortal = apPortal;
+            AddExtra(pextra);
         }
     } else {
         RemoveExtra(kExtraData_Portal);
@@ -516,13 +516,13 @@ void ExtraDataList::SetRoom(BSMultiBoundRoom* apRoom)
 {
     ScopedMemoryContext context(94);
     if (apRoom) {
-        ExtraRoom* pExtra = static_cast<ExtraRoom*>(ExtraDataList_GetExtraData(this, kExtraData_Room));
-        if (pExtra) {
-            pExtra->spRoom = apRoom;
+        ExtraRoom* pextra = static_cast<ExtraRoom*>(ExtraDataList_GetExtraData(this, kExtraData_Room));
+        if (pextra) {
+            pextra->spRoom = apRoom;
         } else {
-            pExtra = new ExtraRoom();
-            pExtra->spRoom = apRoom;
-            AddExtra(pExtra);
+            pextra = new ExtraRoom();
+            pextra->spRoom = apRoom;
+            AddExtra(pextra);
         }
     } else {
         RemoveExtra(kExtraData_Room);

@@ -231,12 +231,12 @@ bool bhkUtilFunctions::RemovePhysicsSubSystemFromWorld(NiAVObject& ar3d)
     bool bResult = false;
     bhkNPCollisionObject* pCollisionObj = pFound;
     if (pCollisionObj) {
-        bhkPhysicsSystem* pSystem = pCollisionObj->spSystem;
-        if (pSystem) {
-            hkLocalArray<hknpBodyId> bodyIdA(bhkPhysicsSystem_GetNumBodies(pSystem));
+        bhkPhysicsSystem* psystem = pCollisionObj->spSystem;
+        if (psystem) {
+            hkLocalArray<hknpBodyId> bodyIdA(bhkPhysicsSystem_GetNumBodies(psystem));
             CollectBodiesClosure kCollectClosure;
             kCollectClosure.bodyIdA = &bodyIdA;
-            kCollectClosure.psystem = pSystem;
+            kCollectClosure.psystem = psystem;
             BSVisit_TraverseScenegraphNPCollision_lambda_f19d660e(ar3d, kCollectClosure);
 
             if (bodyIdA.getSize() != 0) {
@@ -757,18 +757,18 @@ bool CanAddToCombinedShape(const hknpShape* apShape);
 // src: PC_PDB_2019 0x141d8c7c0
 bool bhkUtilFunctions::CanAddToCombinedShape(const hknpShape* apShape)
 {
-    bool bResult = true;
+    bool canAddShape = true;
     if (apShape) {
         switch (apShape->getType()) {
         case 5: {
             hknpShapeKey shapeKey = 0xffffffff;
             for (int numKeys = apShape->getNextShapeKeys(&shapeKey, 1, 0xffffffff, &hknpShapeKeyIteratorState());
-                 numKeys && shapeKey != 0xffffffff && bResult;
+                 numKeys && shapeKey != 0xffffffff && canAddShape;
                  numKeys = apShape->getNextShapeKeys(&shapeKey, 1, shapeKey, &hknpShapeKeyIteratorState())) {
                 hknpShapeCollectorWithInplaceTriangle collector;
                 collector.reset(hkTransformf::getIdentity(), 10);
                 apShape->getLeafShapes(&shapeKey, 1, &collector);
-                bResult = CanAddToCombinedShape(collector.getShape(0));
+                canAddShape = CanAddToCombinedShape(collector.getShape(0));
             }
             break;
         }
@@ -777,26 +777,26 @@ bool bhkUtilFunctions::CanAddToCombinedShape(const hknpShape* apShape)
             hkLocalArray<hknpShapeInstanceId> instanceIds(16);
             const hknpCompoundShape* compound = static_cast<const hknpCompoundShape*>(apShape);
             compound->getAllInstanceIds(instanceIds);
-            for (int i = 0; i < instanceIds.getSize() && bResult; ++i) {
-                bResult = CanAddToCombinedShape(compound->getInstanceShape(instanceIds[i]));
+            for (int i = 0; i < instanceIds.getSize() && canAddShape; ++i) {
+                canAddShape = CanAddToCombinedShape(compound->getInstanceShape(instanceIds[i]));
             }
             break;
         }
         case 11:
-            bResult = CanAddToCombinedShape(static_cast<const hknpScaledConvexShapeBase*>(apShape)->m_childShape);
+            canAddShape = CanAddToCombinedShape(static_cast<const hknpScaledConvexShapeBase*>(apShape)->m_childShape);
             break;
         case 0:
         case 2:
         case 3:
         case 4:
-            bResult = apShape->calcSize() <= 0x800;
+            canAddShape = apShape->calcSize() <= 0x800;
             break;
         case 1:
-            bResult = static_cast<const hknpConvexShape*>(apShape)->hknpConvexShape::calcSize() <= 0x800;
+            canAddShape = static_cast<const hknpConvexShape*>(apShape)->hknpConvexShape::calcSize() <= 0x800;
             break;
         }
     }
-    return bResult;
+    return canAddShape;
 }
 }   // namespace ns_bhkUtilFunctions_CanAddToCombinedShape
 #pragma pop_macro("g_vectorfConstants")
@@ -950,13 +950,13 @@ void AttachCollisionObjects(
   BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(apObject, CollectObjects(&collisionObjectsA));
   if (collisionObjectsA.Size > 1) {
     hknpBSWorld *pWorld = bhkNPCollisionObject_AccessWorld(*collisionObjectsA.begin());
-    float totalMass = 0.0f;
+    float finalMass = 0.0f;
     hkLocalArray<hknpBodyId> bodiesToAttach(collisionObjectsA.Size);
     for (auto object = collisionObjectsA.begin(), end = collisionObjectsA.end();
          object != end; ++object)
       if (bhkNPCollisionObject_IsAddedToWorld(*object)) {
         bodiesToAttach.pushBack((*object)->GetBodyId());
-        totalMass += bhkNPCollisionObject_GetMass(*object);
+        finalMass += bhkNPCollisionObject_GetMass(*object);
       }
     if (bodiesToAttach.getSize() > 1) {
       hknpConstraintManager::Iterator it = pWorld->getConstraintIterator();
@@ -971,7 +971,7 @@ void AttachCollisionObjects(
         const hknpBSWorld::Body &body = pWorld->getBody(bodiesToAttach[0]);
         hknpWorld_rebuildMotionMassProperties(pWorld, body.m_motionId, hknpWorld::REBUILD_NOW);
         if (aeAttachCollisionObjectsMassMode == AttachCollisionObjectsMassMode::CombinedMass)
-          hknpBSWorld_setBodyMass(pWorld, bodiesToAttach[0], totalMass);
+          hknpBSWorld_setBodyMass(pWorld, bodiesToAttach[0], finalMass);
       }
     }
   }
@@ -1133,9 +1133,9 @@ void DetachCollisionObjects(
           DetachCollisionObjectsMassMode::RestoreMass) {
         for (auto body = bodiesToDetach.begin(), end = bodiesToDetach.end();
              body != end; ++body) {
-          bhkNPCollisionObject *object = bhkNPCollisionObject_Getbhk_hknpBSWorld(pworld, *body);
-          if (object)
-            bhkNPCollisionObject_SetMass(object, bhkNPCollisionObject_GetMassFromSystemData(object));
+          bhkNPCollisionObject *pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(pworld, *body);
+          if (pcolObj)
+            bhkNPCollisionObject_SetMass(pcolObj, bhkNPCollisionObject_GetMassFromSystemData(pcolObj));
         }
       }
     }
@@ -1220,17 +1220,17 @@ void GatherAttachedAndConstrainedSystemBodies(const hknpBSWorld &arWorld, hknpBo
   GatherConnectedBodies(arWorld, aBodyId, arAttachedAndConstrainedBodies);
   BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, false> processedBodies;
   processedBodies.SetAtImpl(aBodyId, aBodyId);
-  bool bAdded;
+  bool connectedBodiesAdded;
   do {
-    bAdded = false;
-    for (int i = 0; i < arAttachedAndConstrainedBodies.getSize() && !bAdded; ++i) {
+    connectedBodiesAdded = false;
+    for (int i = 0; i < arAttachedAndConstrainedBodies.getSize() && !connectedBodiesAdded; ++i) {
       if (!processedBodies.HasKey(arAttachedAndConstrainedBodies[i])) {
         GatherConnectedBodies(arWorld, arAttachedAndConstrainedBodies[i], arAttachedAndConstrainedBodies);
         processedBodies.SetAtImpl(arAttachedAndConstrainedBodies[i], arAttachedAndConstrainedBodies[i]);
-        bAdded = true;
+        connectedBodiesAdded = true;
       }
     }
-  } while (bAdded);
+  } while (connectedBodiesAdded);
   const int index = arAttachedAndConstrainedBodies.indexOf(aBodyId);
   if (index != -1)
     arAttachedAndConstrainedBodies.removeAt(index);
@@ -1489,21 +1489,21 @@ namespace
         bhkNPCollisionObject* pNPCollisionObject = bhkNPCollisionObject::Getbhk(&arWorld, aBodyId);
         if (!pNPCollisionObject)
             return;
-        bhkPhysicsSystem* pPhysicsSystem = pNPCollisionObject->spSystem.m_pObject;
-        if (!pPhysicsSystem)
+        bhkPhysicsSystem* pphysicsSystem = pNPCollisionObject->spSystem.m_pObject;
+        if (!pphysicsSystem)
             return;
 
         BSTScrapSet<unsigned int> bodyIdxSet;
-        unsigned int uiNumConstraints = pPhysicsSystem->GetNumConstraintCinfo();
+        unsigned int uinumConstraint = pphysicsSystem->GetNumConstraintCinfo();
         bodyIdxSet.AddElement(pNPCollisionObject->QSystemBodyIdx());
 
         bool bChanged;
         do
         {
             bChanged = false;
-            for (unsigned int uiConstraint = 0; uiConstraint < uiNumConstraints; ++uiConstraint)
+            for (unsigned int ui = 0; ui < uinumConstraint; ++ui)
             {
-                const hknpConstraintCinfo& arCinfo = pPhysicsSystem->GetConstraintCinfo(uiConstraint);
+                const hknpConstraintCinfo& arCinfo = pphysicsSystem->GetConstraintCinfo(ui);
                 if (bodyIdxSet.GetIsElement(arCinfo.m_bodyA.value()) && arCinfo.m_bodyB.value() != 0x7fffffff && !bodyIdxSet.GetIsElement(arCinfo.m_bodyB.value()))
                 {
                     bodyIdxSet.AddElement(arCinfo.m_bodyB.value());
@@ -1519,7 +1519,7 @@ namespace
 
         if (bodyIdxSet.QSize() > 1)
         {
-            Lambda lambda = { arConstrainedBodiesA, pPhysicsSystem, aBodyId };
+            Lambda lambda = { arConstrainedBodiesA, pphysicsSystem, aBodyId };
             bodyIdxSet.ForEach(lambda);
         }
     }
@@ -1783,13 +1783,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const MaterialData* aKey, const uint16_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key.FilterInfo == aKey->FilterInfo && cur->Key.MaterialCRC == aKey->MaterialCRC) {
                     cur->Value = *aValue;
@@ -1802,18 +1802,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Mat
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

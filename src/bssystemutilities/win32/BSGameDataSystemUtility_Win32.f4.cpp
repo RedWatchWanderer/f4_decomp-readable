@@ -83,12 +83,12 @@ void BSWin32GameDataSystemUtility::EnumerateDLCPackages(bool aWarnAboutNewDLC) {
   char pdlcFilename[260];
   for (unsigned int i = 0; i < 7; ++i) {
     BSsprintf(psearchPathA, 260, "Data\\%s", GetDLCMasterFile(i));
-    HANDLE hFind = FindFirstFileA(psearchPathA, &findFileData);
-    if (hFind != (HANDLE)-1) {
+    HANDLE hfindData = FindFirstFileA(psearchPathA, &findFileData);
+    if (hfindData != (HANDLE)-1) {
       BSsprintf(pdlcFilename, 260, "Data\\%s", findFileData.cFileName);
       DLCMasterFilesAndPlugins.AddUnique(BSFixedString(pdlcFilename));
     }
-    FindClose(hFind);
+    FindClose(hfindData);
   }
   EnumerateDLCClosure closure = {psearchPathA, &findFileData, pdlcFilename, this};
   for (FixedStringArray::iterator it = DLCMasterFilesAndPlugins.begin(), end = DLCMasterFilesAndPlugins.end(); it != end; ++it)

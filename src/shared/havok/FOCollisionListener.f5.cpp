@@ -217,34 +217,34 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
     hknpContactSolverEvent_calculateContactPointPositions(&evt, input.m_world, &manifold);
     hkVector4f sum;
     sum.setZero();
-    float total = 0;
+    float ftotalImpulseHK = 0;
     for (int i = 0; i < (evt.m_contactSolverType == 1
                              ? int(evt.m_contactJacobian.manifolds[evt.m_manifoldIndex].m_numContactPoints)
                              : int(evt.m_contactJacobian.stream->m_numPoints));
          ++i)
     {
-        float impulse = evt.m_contactImpulses[i];
-        if (impulse > 0)
+        float fpointImpulse = evt.m_contactImpulses[i];
+        if (fpointImpulse > 0)
         {
             sum.m_quad =
-                _mm_add_ps(sum.m_quad, _mm_mul_ps(_mm_set1_ps(impulse), manifold.m_positions[i].m_quad));
-            total += impulse;
+                _mm_add_ps(sum.m_quad, _mm_mul_ps(_mm_set1_ps(fpointImpulse), manifold.m_positions[i].m_quad));
+            ftotalImpulseHK += fpointImpulse;
         }
     }
     __declspec(align(16)) NiPoint3A location;
     _mm_store_ps(&location.x,
-                 _mm_mul_ps(_mm_mul_ps(_mm_set1_ps(1.0f / total), sum.m_quad), vHk2BSScaleSC_FOCollisionListener.m_quad));
+                 _mm_mul_ps(_mm_mul_ps(_mm_set1_ps(1.0f / ftotalImpulseHK), sum.m_quad), vHk2BSScaleSC_FOCollisionListener.m_quad));
     const hknpBody& a = input.m_world->getBody(evt.m_bodyIds[0]);
     const hknpBody& b = input.m_world->getBody(evt.m_bodyIds[1]);
     const hknpMotion& ma = input.m_world->getMotion(a.m_motionId);
     const hknpMotion& mb = input.m_world->getMotion(b.m_motionId);
     float maxVelocity = 0;
     if (!(a.m_flags & 5))
-        maxVelocity = total / ma.getMass().getReal();
+        maxVelocity = ftotalImpulseHK / ma.getMass().getReal();
     if (!(b.m_flags & 5))
     {
         const float speedA = maxVelocity;
-        const float speedB = total / mb.getMass().getReal();
+        const float speedB = ftotalImpulseHK / mb.getMass().getReal();
         maxVelocity = _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&speedA), _mm_load_ss(&speedB)));
     }
     float velocity = fHk2BSScaleSC_FOCollisionListener * maxVelocity;
@@ -265,10 +265,10 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
             return;
         if (a.m_shape && b.m_shape)
         {
-            unsigned keyA = evt.getShapeKey(0);
-            unsigned keyB = evt.getShapeKey(1);
-            unsigned materialA = bhkUtilFunctions_GetMaterialForShape(a.m_shape, keyA);
-            unsigned materialB = bhkUtilFunctions_GetMaterialForShape(b.m_shape, keyB);
+            unsigned iska = evt.getShapeKey(0);
+            unsigned iskb = evt.getShapeKey(1);
+            unsigned materialA = bhkUtilFunctions_GetMaterialForShape(a.m_shape, iska);
+            unsigned materialB = bhkUtilFunctions_GetMaterialForShape(b.m_shape, iskb);
             BGSCollisionSoundEvent impact;
             impact.materialA = materialA;
             impact.materialB = materialB;
@@ -279,11 +279,11 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
             BSTSingletonSDMBase_pinstanceS_BGSImpactManager->sink.Notify(impact, 0);
         }
     }
-    bhkNPCollisionObject* bodyA = bhkNPCollisionObject::Getbhk(a);
-    NiAVObject* nodeA = bodyA ? bodyA->GetTarget() : 0;
-    bhkNPCollisionObject* bodyB = bhkNPCollisionObject::Getbhk(b);
-    NiAVObject* nodeB = bodyB ? bodyB->GetTarget() : 0;
-    NiPointer<TESObjectREFR> refA(0);
+    bhkNPCollisionObject* pcolA = bhkNPCollisionObject::Getbhk(a);
+    NiAVObject* nodeA = pcolA ? pcolA->GetTarget() : 0;
+    bhkNPCollisionObject* pcolB = bhkNPCollisionObject::Getbhk(b);
+    NiAVObject* pavB = pcolB ? pcolB->GetTarget() : 0;
+    NiPointer<TESObjectREFR> sprefA(0);
     NiPointer<TESObjectREFR> refB(0);
     if (nodeA)
     {
@@ -291,12 +291,12 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
         if (obj)
         {
             obj->IncRefCount();
-            refA.m_pObject = obj;
+            sprefA.m_pObject = obj;
         }
     }
-    if (nodeB)
+    if (pavB)
     {
-        TESObjectREFR* obj = TESObjectREFR_FindReferenceFor3D(nodeB);
+        TESObjectREFR* obj = TESObjectREFR_FindReferenceFor3D(pavB);
         if (obj)
         {
             obj->IncRefCount();
@@ -306,14 +306,14 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
     velocity = fabsf(velocity);
     if (velocity >= 500)
     {
-        StoreObjectDamageHelper(velocity, bodyA, bodyB, refA.m_pObject, refB.m_pObject);
-        StoreObjectDamageHelper(velocity, bodyB, bodyA, refB.m_pObject, refA.m_pObject);
+        StoreObjectDamageHelper(velocity, pcolA, pcolB, sprefA.m_pObject, refB.m_pObject);
+        StoreObjectDamageHelper(velocity, pcolB, pcolA, refB.m_pObject, sprefA.m_pObject);
     }
     __declspec(align(16)) NiPoint3A contactNormal;
     _mm_store_ps(&contactNormal.x, manifold.m_normal.m_quad);
-    if (refA.m_pObject && queries(refA.m_pObject)->AsProjectile(refA.m_pObject) &&
-        queries(refA.m_pObject)->IsGrenade(refA.m_pObject))
-        GrenadeProjectile_ReportCollision(static_cast<GrenadeProjectile*>(refA.m_pObject), evt, location, contactNormal);
+    if (sprefA.m_pObject && queries(sprefA.m_pObject)->AsProjectile(sprefA.m_pObject) &&
+        queries(sprefA.m_pObject)->IsGrenade(sprefA.m_pObject))
+        GrenadeProjectile_ReportCollision(static_cast<GrenadeProjectile*>(sprefA.m_pObject), evt, location, contactNormal);
     if (refB.m_pObject && queries(refB.m_pObject)->AsProjectile(refB.m_pObject) &&
         queries(refB.m_pObject)->IsGrenade(refB.m_pObject))
         GrenadeProjectile_ReportCollision(static_cast<GrenadeProjectile*>(refB.m_pObject), evt, location, contactNormal);
@@ -455,17 +455,17 @@ void FOCollisionListener::StoreObjectDamageHelper(float fvelocity, bhkNPCollisio
     if (apRefB && apRefB->GetDamageBlocker())
         return;
 
-    float mass = apBodyB ? bhkNPCollisionObject_GetMass(apBodyB) : 0.0f;
-    if (mass == 0.0f)
-        mass = 10000.0f;
-    const float damage = TESHavokUtilities_GetDamageForImpact(mass, fvelocity);
-    if (damage > 0.0f)
+    float fmass = apBodyB ? bhkNPCollisionObject_GetMass(apBodyB) : 0.0f;
+    if (fmass == 0.0f)
+        fmass = 10000.0f;
+    const float fdamage = TESHavokUtilities_GetDamageForImpact(fmass, fvelocity);
+    if (fdamage > 0.0f)
     {
         ObjectDamageImpactData data;
         data.body.Reset(apBodyA);
         if (apRefB)
             data.cause.Reset(apRefB->GetActorCause());
-        data.damage = damage;
+        data.damage = fdamage;
     }
 }
 }   // namespace ns_FOCollisionListener_StoreObjectDamageHelper

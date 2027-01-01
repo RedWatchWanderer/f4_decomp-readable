@@ -434,10 +434,10 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
         hkVector4f hkv;
         unsigned int triVerts[4];
 
-        unsigned int available = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
+        unsigned int numKeys = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
         // Q14: Initialize the counter after the first shape-key query.
         unsigned int convexNumber = 0;
-        while (available && shapeKey != -1)
+        while (numKeys && shapeKey != -1)
         {
             hknpShapeCollectorWithInplaceTriangle collector;
             collector.key = -1;
@@ -475,7 +475,7 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
             hknpShape *leafShape = collector.shape;
             if (!leafShape && triangleMesh)
             {
-                available = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
+                numKeys = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
                 continue;
             }
             if (leafShape)
@@ -661,7 +661,7 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
                                               rotations, prevPositions, prevRotations, offsets, flags);
                     break;
             }
-            available = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
+            numKeys = shape.getShapeKeys(&shapeKey, 1, shapeKey, hknpShape::GetShapeKeysConfig());
         }
 
         if (!triangleMesh && indices.size > 0)
@@ -1162,7 +1162,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
         }
 
         {
-            float radius = shape->m_convexRadius * scale;
+            float capRadius = shape->m_convexRadius * scale;
             hkStridedVertices vertData;
             hkArray<hkVector4f> planes;
             vertData.m_vertices = s.m_vertices.Data();
@@ -1247,12 +1247,12 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
             if (mesh)
                 getMeshShape(s, mesh, trans, scale, bodyIsInCache, objectInfo, geometries, aabbMins, aabbMaxs, positions, rotations,
                              prevPositions, prevRotations, offsets, flags);
-            if (radius > fBS2HkScaleSC_utility * flexRadius && usedVertIdx.getSize() > 2)
+            if (capRadius > fBS2HkScaleSC_utility * flexRadius && usedVertIdx.getSize() > 2)
             {
                 __m128 origin = outGeom.m_vertices[usedVertIdx[0]].getQuad();
                 __m128 edge = _mm_sub_ps(outGeom.m_vertices[usedVertIdx[1]].getQuad(), origin);
-                float invLength;
-                Basis R = ProjectedBasis(faceNormal, edge, invLength);
+                float xLenInv;
+                Basis R = ProjectedBasis(faceNormal, edge, xLenInv);
                 VertexArray pts2d(usedVertIdx.getSize(), usedVertIdx.getSize());
                 pts2d[0] = NiPoint3_ZERO;
                 pts2d[0].z = static_cast<float>(usedVertIdx[0]);
@@ -1263,8 +1263,8 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
                         _mm_sub_ps(outGeom.m_vertices[usedVertIdx[i]].getQuad(), outGeom.m_vertices[usedVertIdx[0]].getQuad());
                     outMe.setRotatedDir(R, outMe);
                     pts2d[i].x = outMe(0);
-                    float amount = invLength;
-                    pts2d[i].x *= invLength;
+                    float amount = xLenInv;
+                    pts2d[i].x *= xLenInv;
                     float yCoord = _mm_cvtss_f32(_mm_set1_ps(outMe(1)));
                     pts2d[i].y = yCoord;
                     pts2d[i].y *= amount;
@@ -1376,7 +1376,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
                         *currentRotation = q;
                         Quaternion *__restrict previousRotations = static_cast<Quaternion *>(prevRotations.data);
                         previousRotations[index] = q;
-                        g.capsule.radius = radius * (*unitScale);
+                        g.capsule.radius = capRadius * (*unitScale);
                         offsets[index] = static_cast<int>(capsule);
                         geometries[capsule] = g;
                         flags[index] = 1;
@@ -1384,7 +1384,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
                     // Q14: Keep the scale in the low lane for the last two upper-bound components.
                     const __m128 unitLane = _mm_set_ss(units);
                     hkVector4f boundsRadius;
-                    boundsRadius.set(radius, radius, radius, 0.0f);
+                    boundsRadius.set(capRadius, capRadius, capRadius, 0.0f);
                     __m128 padding = boundsRadius.getQuad();
                     // Read both endpoints again after forming the orientation.
                     __m128 lo = _mm_sub_ps(_mm_min_ps(m_a.getQuad(), transformedEnd.getQuad()), padding);
@@ -1547,13 +1547,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* key, const uint32_t* value) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+        ScatterEntry* phead = &entries[hash & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*key, *value, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key.x == key->x && cur->Key.y == key->y && cur->Key.z == key->z) {
                     cur->Value = *value;
@@ -1567,18 +1567,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* k
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPoint3_uint(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry, 0xc, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC(&existingHash, phead, 0xc, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*key, *value, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*key, *value, sentinel);
                     }
                     result = true;
                 }

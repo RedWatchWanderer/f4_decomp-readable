@@ -142,9 +142,9 @@ void TESDataHandler::ForEachFormOfType<lambda_4fc26ab7d95545bebfcdf7fe2144d538>(
     ENUM_FORM_ID aeType,
     const lambda_4fc26ab7d95545bebfcdf7fe2144d538& arFunc)
 {
-    for (TESForm* pForm : pFormArrayA[aeType])
+    for (TESForm* pform : pFormArrayA[aeType])
     {
-        if (pForm && arFunc(pForm) == BSContainer::Stop)
+        if (pform && arFunc(pform) == BSContainer::Stop)
             break;
     }
 }

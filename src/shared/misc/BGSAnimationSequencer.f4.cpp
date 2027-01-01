@@ -397,18 +397,18 @@ BGSActionData* BGSAnimationSequencer::RemoveSequence(const BSFixedString& arEven
 // src: PC_PDB_2019 0x14016af20
 BGSActionData* BGSAnimationSequencer::TriggerNextAnim(const BSAnimationGraphEvent& arEventC, BSTEventSource<BSAnimationGraphEvent>* apSource)
 {
-    BGSActionData* pResult = 0;
+    BGSActionData* pdata = 0;
     BSFixedString animName;
     if (AnimNameFromEndEvent(arEventC.TagC, animName))
     {
         TESObjectREFR* pref = reinterpret_cast<TESObjectREFR*>(arEventC.uiHolderIDC);
         if (pref)
         {
-            BGSAnimationSequencer* pSequencer = pref->GetSequencer();
-            if (pSequencer && pSequencer->QNumSequences()) pResult = pSequencer->RemoveSequence(animName);
+            BGSAnimationSequencer* psequencer = pref->GetSequencer();
+            if (psequencer && psequencer->QNumSequences()) pdata = psequencer->RemoveSequence(animName);
         }
     }
-    return pResult;
+    return pdata;
 }
 }   // namespace ns_BGSAnimationSequencer_TriggerNextAnim
 
@@ -429,12 +429,12 @@ void BSFixedString_operator_assign_2(BSFixedString* out, const BSFixedString& na
 // Gives the name without its "_End" suffix, when it has one.  src: reasoned
 bool BGSAnimationSequencer_AnimNameFromEndEvent(void* arEvent, BSFixedString& arAnimEvent)
 {
-    const char* name = BSFixedString_QString(arEvent);
-    size_t length = strlen(name);
-    if (length > 4 && _stricmp(name + length - 4, "_End") == 0) {
+    const char* pevent = BSFixedString_QString(arEvent);
+    size_t uilen = strlen(pevent);
+    if (uilen > 4 && _stricmp(pevent + uilen - 4, "_End") == 0) {
         char animName[260];
-        size_t count = length - 4;
-        strncpy_s(animName, count + 1, name, count);
+        size_t count = uilen - 4;
+        strncpy_s(animName, count + 1, pevent, count);
         BSFixedString_operator_assign_2(&arAnimEvent, BSFixedString(animName));
         return true;
     }

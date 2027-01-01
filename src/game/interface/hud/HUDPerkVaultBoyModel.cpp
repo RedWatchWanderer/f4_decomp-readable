@@ -2944,15 +2944,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add
 
@@ -2970,12 +2970,12 @@ struct ItemPointerArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t ItemPointerArray::BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ArrayItem* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(ArrayItem*));
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(ArrayItem*));
+    if (iindex != 0xFFFFFFFF)
     {
-        new (static_cast<ArrayItem**>(data) + index) ArrayItem*(aValue);
+        new (static_cast<ArrayItem**>(data) + iindex) ArrayItem*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
@@ -2989,14 +2989,14 @@ struct BSTArrayObject {
 // Appends one 8-byte element, returning its index or the failure value of AddUninitialized.
 uint32_t BSTArray_Add_ShowingVATSCritAnim(BSTArrayObject* self, const uint64_t* item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
-    uint32_t index = self->base.AddUninitialized(functor, self->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        uint64_t* slot = static_cast<uint64_t*>(self->allocator.data) + index;
+    uint32_t iindex = self->base.AddUninitialized(functor, self->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        uint64_t* slot = static_cast<uint64_t*>(self->allocator.data) + iindex;
         if (slot) {
             *slot = *item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140a7e2d0  bscore/BSTArray.inl:584
@@ -3010,15 +3010,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_ShowingDialogueSpeechChallengeAnim(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_ShowingDialogueSpeechChallengeAnim
 
@@ -3033,15 +3033,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Add
 
@@ -5733,10 +5733,10 @@ void* BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(BSTO
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x18;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve
 

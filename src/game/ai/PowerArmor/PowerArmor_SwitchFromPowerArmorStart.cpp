@@ -303,13 +303,13 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
 {
     bool createdFurniture = false;
     ReferenceHandle hArmorFurniture = BSUntypedPointerHandle_21_5_hNull;
-    const unsigned char armorState = ExtraDataList_GetPowerArmorState(arWearer.spExtraList);
+    const unsigned char powerArmorState = ExtraDataList_GetPowerArmorState(arWearer.spExtraList);
     ExtraDataList_GetPowerArmorHandle(arWearer.spExtraList, hArmorFurniture);
     ReferencePointer sparmorFurniture;
     ReferenceHandleManager::GetSmartPointer(hArmorFurniture, sparmorFurniture);
 
     TESObjectREFR*& furniture = sparmorFurniture.m_pObject;
-    if (armorState != 2 || (furniture && furniture->VTable().GetFullyLoaded3D(furniture)))
+    if (powerArmorState != 2 || (furniture && furniture->VTable().GetFullyLoaded3D(furniture)))
         return;
 
     if (&arWearer == TESObjectREFR_pPlayerRefr) {
@@ -324,13 +324,13 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
         __declspec(align(16)) unsigned char creation[sizeof(NEW_REFR_DATA)];
     } requests;
     if (hArmorFurniture.iBits == BSUntypedPointerHandle_21_5_hNull.iBits) {
-        TESFurniture* frame = arWearer.GetNPC() ? arWearer.GetNPC()->GetPowerArmorFurniture() : NULL;
-        if (frame || (frame = GetDefaultFrameFurniture())) {
+        TESFurniture* parmorFurnitureBaseObject = arWearer.GetNPC() ? arWearer.GetNPC()->GetPowerArmorFurniture() : NULL;
+        if (parmorFurnitureBaseObject || (parmorFurnitureBaseObject = GetDefaultFrameFurniture())) {
             const float heading = arWearer.VTable().GetHeading(&arWearer);
             TESObjectCELL* cell = arWearer.pParentCell;
             TESWorldSpace* world = TESObjectREFR_GetWorldSpace(&arWearer);
             NEW_REFR_DATA& refData =
-                *new (requests.creation) NEW_REFR_DATA(arWearer.data.Location, heading, frame, cell, world);
+                *new (requests.creation) NEW_REFR_DATA(arWearer.data.Location, heading, parmorFurnitureBaseObject, cell, world);
             ReferenceHandle result;
             hArmorFurniture = *TESDataHandler_CreateReferenceAtLocation(BSTSingletonSDMBase_pinstanceS_TESDataHandler, &result, refData);
             if (hArmorFurniture.iBits != BSUntypedPointerHandle_21_5_hNull.iBits) {
@@ -359,8 +359,8 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
     MemoryContextScope memoryContext(101);
     if (furniture) {
         TESObjectREFR_SetFirstFreeMarkerReserved(furniture, &arWearer, true);
-        TESObjectARMO* armor = PowerArmor_GetPowerArmorArmorObject(arWearer, false);
-        ExtraDataList* pframeExtra = PowerArmor_GetInventoryObjectFirstStackExtra(arWearer, armor);
+        TESObjectARMO* parmorToUnequip = PowerArmor_GetPowerArmorArmorObject(arWearer, false);
+        ExtraDataList* pframeExtra = PowerArmor_GetInventoryObjectFirstStackExtra(arWearer, parmorToUnequip);
         BGSObjectInstanceExtra* pframeModExtra = pframeExtra ? ExtraDataList_GetExtraData(pframeExtra, EXTRA_OBJECTINSTANCE) : nullptr;
         if (!pframeModExtra || !BGSObjectInstanceExtra_GetNumMods(pframeModExtra, 0)) {
             TESBoundObject* battery = PowerArmor_GetBatteryObject(*furniture);

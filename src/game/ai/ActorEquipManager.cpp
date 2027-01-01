@@ -348,8 +348,8 @@ void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apActor
 	}
 	v1 = desiredEquipSlot;
 	}
-	unsigned int bGSEquipSlot = Actor_GetMagicCastingSource_BGSEquipSlot(apActor, v1);
-	if (apActor->a3e8[(int)((unsigned int)bGSEquipSlot)] != apSpell)
+	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(apActor, v1);
+	if (apActor->a3e8[(int)((unsigned int)esource)] != apSpell)
 	{
 	unsigned __int64 selectedSpellPower = Actor_GetSelectedSpellPower(apActor);
 	if (selectedSpellPower != apSpell)
@@ -608,12 +608,12 @@ ActorEquipManager::CanEquip(Actor &arActor,
                             const InventoryInterface::Handle &arhItem,
                             unsigned auiStackID) {
   CanEquipResult result = kOK;
-  const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
-  if (item) {
-    const BGSInventoryItem::Stack *pstack = item->GetStackAt(auiStackID);
-    if (pstack && item->pObject && item->pObject->GetFormType() != AMMO_ID) {
-      BGSKeywordForm *pbaseKeywords = BGSKeywordForm::GetFormAsKeywordForm(item->pObject);
-      bool inPowerArmor = PowerArmor::QActorInPowerArmor(arActor);
+  const BGSInventoryItem *pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
+  if (pitem) {
+    const BGSInventoryItem::Stack *pstack = pitem->GetStackAt(auiStackID);
+    if (pstack && pitem->pObject && pitem->pObject->GetFormType() != AMMO_ID) {
+      BGSKeywordForm *pbaseKeywords = BGSKeywordForm::GetFormAsKeywordForm(pitem->pObject);
+      bool wearingPowerArmor = PowerArmor::QActorInPowerArmor(arActor);
       if (pstack->IsEquipped())
         result = kEquipped;
       else if (ExtraDataList_IsBroken(pstack->spExtra))
@@ -621,17 +621,17 @@ ActorEquipManager::CanEquip(Actor &arActor,
       else if (&arActor == TESObjectREFR_pPlayerRefr &&
                pstack->HasKeyword(PlayerCannotEquipKeyword_pForm, pbaseKeywords))
         result = kKeyword;
-      TESBoundObject *object = item->pObject;
-      switch (item->pObject->GetFormType()) {
+      TESBoundObject *object = pitem->pObject;
+      switch (pitem->pObject->GetFormType()) {
       case ARMO_ID: {
         TESObjectARMO *armor = FormCast<TESObjectARMO>(object);
         bool bitemIsPowerArmorArmor = pstack->HasKeyword(PowerArmor_GetArmorKeyword(), pbaseKeywords);
-        if (!inPowerArmor) {
+        if (!wearingPowerArmor) {
           if (bitemIsPowerArmorArmor)
             result = kNeedPowerArmor;
         } else if (!bitemIsPowerArmorArmor) {
-          const ActorValueInfo *head = PowerArmor::GetInternalHeadCondition(arActor);
-          if (head && armor->Protects(*head, true))
+          const ActorValueInfo *pheadCondition = PowerArmor::GetInternalHeadCondition(arActor);
+          if (pheadCondition && armor->Protects(*pheadCondition, true))
             result = kOK;
           else
             result = kPowerArmorBlocked;
@@ -649,7 +649,7 @@ ActorEquipManager::CanEquip(Actor &arActor,
         const TESObjectWEAP::InstanceData *pweapdata =
             reinterpret_cast<const TESObjectWEAP::InstanceData *>(
                 weapon->GetBaseInstanceData());
-        if (inPowerArmor && pweapdata && (pweapdata->eType == -1 || pweapdata->eType == 0))
+        if (wearingPowerArmor && pweapdata && (pweapdata->eType == -1 || pweapdata->eType == 0))
           result = kPowerArmorBlocked;
         break;
       }
@@ -878,8 +878,8 @@ const BGSEquipSlot *ActorEquipManager::GetDesiredEquipSlot(Actor *apEquipper, co
         pSlot = static_cast<TESObjectWEAP *>(arItem.pObject)->GetEquipSlot(arItem.spInstanceData);
         break;
     case ARMO: {
-        BIPED_OBJECT ePipboy = TESObjectREFR_GetShieldObject(apEquipper);
-        if (static_cast<TESObjectARMO *>(arItem.pObject)->TestBodyPartByIndex(ePipboy))
+        BIPED_OBJECT eshieldObj = TESObjectREFR_GetShieldObject(apEquipper);
+        if (static_cast<TESObjectARMO *>(arItem.pObject)->TestBodyPartByIndex(eshieldObj))
             pSlot = BGSEquipType::GetEquipSlotForForm(arItem.pObject, arItem.spInstanceData);
         break;
     }
@@ -893,16 +893,16 @@ const BGSEquipSlot *ActorEquipManager::GetDesiredEquipSlot(Actor *apEquipper, co
     case SCRL:
         pSlot = BGSEquipType::GetEquipSlotForForm(arItem.pObject, 0);
         if (pSlot->ParentSlotA.size > 1 && !(pSlot->uiFlags & 1)) {
-            const BGSEquipSlot *pEquipSlot = pSlot;
+            const BGSEquipSlot *pitemSlot = pSlot;
             bool bEmpty = false;
-            for (int i = pEquipSlot->ParentSlotA.size - 1; i >= 0; --i) {
-                pSlot = pEquipSlot->ParentSlotA[i];
+            for (int i = pitemSlot->ParentSlotA.size - 1; i >= 0; --i) {
+                pSlot = pitemSlot->ParentSlotA[i];
                 bEmpty = !apEquipper->pCurrentProcess->GetEquippedItem(pSlot).pObject;
                 if (bEmpty)
                     break;
             }
-            if (!bEmpty || pSlot == pEquipSlot)
-                pSlot = pEquipSlot->ParentSlotA[pEquipSlot->ParentSlotA.size - 1];
+            if (!bEmpty || pSlot == pitemSlot)
+                pSlot = pitemSlot->ParentSlotA[pitemSlot->ParentSlotA.size - 1];
         }
         break;
     }
@@ -1058,7 +1058,7 @@ inline UIMessageQueue* UIMessageQueue::GetSingleton() { return BSTSingletonSDMBa
 // src: PC_PDB_2019 0x140e1d100
 bool ActorEquipManager::UseObject(Actor* apActor, const BGSObjectInstanceT<TESBoundObject>& arObject, ObjectEquipParams&)
 {
-    bool bUsed = false;
+    bool preventItemUse = false;
     if (apActor && !apActor->DoGetMoveModeBits(0x400))
     {
         BGSKeywordForm* pkeywords = BGSKeywordForm::GetFormAsKeywordForm(arObject.pObject);
@@ -1068,23 +1068,23 @@ bool ActorEquipManager::UseObject(Actor* apActor, const BGSObjectInstanceT<TESBo
                 (BSTSingletonSDMBase_pinstanceS_PipboyManager->QPipboyActive() || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->eLoweringReason != 0))
             {
                 BSTSingletonSDMBase_pinstanceS_PipboyManager->pItemAnimOnClose = arObject.pObject;
-                bUsed = StimpakObject_pForm != arObject.pObject;
+                preventItemUse = StimpakObject_pForm != arObject.pObject;
             }
             else
             {
                 AIProcess* pProcess = apActor->pCurrentProcess;
                 if (pProcess)
-                    bUsed = pProcess->FindSpecialIdletoPlay(*apActor, DO_ACTION_ACTIVATE, (TESBoundObject*)arObject.pObject, 0);
+                    preventItemUse = pProcess->FindSpecialIdletoPlay(*apActor, DO_ACTION_ACTIVATE, (TESBoundObject*)arObject.pObject, 0);
             }
 
-            if (bUsed && apActor == TESObjectREFR_pPlayerRefr)
+            if (preventItemUse && apActor == TESObjectREFR_pPlayerRefr)
             {
                 BSTSingletonSDMBase_pinstanceS_PipboyManager->PlayPipboyCloseAnim(false);
                 UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QFavoritesMenu(), UI_MESSAGE_HIDE);
             }
         }
     }
-    return bUsed;
+    return preventItemUse;
 }
 }   // namespace ns_ActorEquipManager_UseObject
 
@@ -1107,7 +1107,7 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
     __int64 v1010;
     __int64 v1011;
     Actor* v1012;
-    unsigned int bGSEquipSlot;
+    unsigned int esource;
     TESForm* v1026;
     Actor* v1027;
     unsigned int v1028;
@@ -1144,10 +1144,10 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, Actor* apEquipper, l
                 if ((unsigned char)v1007->cFormType == (unsigned char)25) {
                     v1011 = (__int64)((__int64)(apSlot));
                     v1012 = v1006;
-                    bGSEquipSlot = (int)Actor_GetMagicCastingSource_BGSEquipSlot((__int64)(v1012), (__int64)(v1011));
+                    esource = (int)Actor_GetMagicCastingSource_BGSEquipSlot((__int64)(v1012), (__int64)(v1011));
                     v1026 = v1009->pObject;
                     v1027 = v1006;
-                    v1028 = (unsigned int)(bGSEquipSlot);
+                    v1028 = (unsigned int)(esource);
                     v1029 = (__int64)(v1010);
                     ActorEquipManager_EquipSpell_MagicSystem((__int64)(v1029), (__int64)(v1027), (__int64)(v1026), (int)((int)(v1028)));
                     goto LCopy;
@@ -1450,8 +1450,8 @@ void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, BGSObjectInstanc
 	unsigned __int64 v0 = arParams->pEquipSlot;
 	if (v0)
 	{
-	unsigned int bGSEquipSlot = Actor_GetMagicCastingSource_BGSEquipSlot(auiArg1, v0);
-	Actor_SetSelectedSpell(auiArg1, (unsigned int)bGSEquipSlot, aObject->pObject);
+	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(auiArg1, v0);
+	Actor_SetSelectedSpell(auiArg1, (unsigned int)esource, aObject->pObject);
 	}
 	}
 	Type2_0* v1 = aObject->pObject;
@@ -3298,14 +3298,14 @@ public:
 template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
-        eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::Continue)
+        eresult = arFunc(pContainerObjectsA[i]);
+        if (eresult != BSContainer::Continue)
             i = uiNumContainerObjects;
     }
-    return eResult;
+    return eresult;
 }
 
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_49ed00ed86db59c26d0ea940226bf5e2>(const lambda_49ed00ed86db59c26d0ea940226bf5e2& arFunc);

@@ -189,12 +189,12 @@ void NiPSysEmitterCtlr::LinkObject(NiStream &kStream)
         data->birthRateType = 0;
         data->birthRateKeySize = 0;
         SetInterpolator(pkFloatInterp, 0);
-        NiBoolInterpolator *active = new NiBoolInterpolator(0);
-        NiBoolInterpolator_ReplaceKeys(active, data->activeKeys, data->activeType, data->activeCount);
+        NiBoolInterpolator *pkBoolInterp = new NiBoolInterpolator(0);
+        NiBoolInterpolator_ReplaceKeys(pkBoolInterp, data->activeKeys, data->activeType, data->activeCount);
         data->activeCount = 0;
         data->activeKeys = 0;
         data->activeKeySize = 0;
-        SetInterpolator(active, 1);
+        SetInterpolator(pkBoolInterp, 1);
         data->Release();
     } else {
         if (!(m_uFlags & 6) && m_fPhase == 0.0f)

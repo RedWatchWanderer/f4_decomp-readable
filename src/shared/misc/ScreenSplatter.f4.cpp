@@ -128,19 +128,19 @@ public:
 // src: PC_PDB_2019 0x1401e4b30
 void ScreenSplatter::Update() {
   if (ScreenSplatter_bEnabled) {
-    const float delta = appTimer_fDelta;
-    const unsigned count = ScreenSplatter_spRoot->children.size;
+    const float felapsedtime = appTimer_fDelta;
+    const unsigned uichildCount = ScreenSplatter_spRoot->children.size;
     BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance().Update();
-    for (unsigned i = 0; i < count; ++i) {
-      NiAVObject *child = ScreenSplatter_spRoot->children.GetAt(i);
-      if (child) {
+    for (unsigned ui = 0; ui < uichildCount; ++ui) {
+      NiAVObject *pchild = ScreenSplatter_spRoot->children.GetAt(ui);
+      if (pchild) {
         BSSplatterExtraData *extra =
-            static_cast<BSSplatterExtraData *>(child->GetExtraData(BSSplatterExtraData_sTag));
-        extra->data.elapsed += delta;
+            static_cast<BSSplatterExtraData *>(pchild->GetExtraData(BSSplatterExtraData_sTag));
+        extra->data.elapsed += felapsedtime;
         if (extra->data.elapsed >= extra->data.duration) {
           ScreenSplatter_uiCount -= extra->data.uiCount;
-          NiPointer<NiRefObject> sp(ScreenSplatter_spRoot->children.GetAt(i).get());
-          ScreenSplatter_spRoot->DetachChildAt(i);
+          NiPointer<NiRefObject> sp(ScreenSplatter_spRoot->children.GetAt(ui).get());
+          ScreenSplatter_spRoot->DetachChildAt(ui);
           NiObjectGarbage::Add(sp);
         } else {
           if (extra->data.elapsed / extra->data.duration >= fBloodSplatterFadeStart_uValue_str) {
@@ -149,18 +149,18 @@ void ScreenSplatter::Update() {
                 1.0f - (extra->data.elapsed - fadeStart) / (extra->data.duration - fadeStart);
           }
           NiUpdateData UpdateData(extra->data.elapsed, 1);
-          child->Update(UpdateData);
+          pchild->Update(UpdateData);
         }
       }
     }
     BSBloodSplatterShader_fFlareOffsetScale = fBloodSplatterFlareOffsetScale_uValue_str;
     BSBloodSplatterShader_fFlareMult = fBloodSplatterFlareMult_uValue_str;
-    float fade = BSBloodSplatterShader_fGlobalAlpha;
-    if (!(fade >= 1.0f)) {
-      fade += delta * 2.5f;
-      if (fade > 1.0f)
-        fade = 1.0f;
-      BSBloodSplatterShader_fGlobalAlpha = fade;
+    float fglobalAlpha = BSBloodSplatterShader_fGlobalAlpha;
+    if (!(fglobalAlpha >= 1.0f)) {
+      fglobalAlpha += felapsedtime * 2.5f;
+      if (fglobalAlpha > 1.0f)
+        fglobalAlpha = 1.0f;
+      BSBloodSplatterShader_fGlobalAlpha = fglobalAlpha;
     }
   }
 }
@@ -569,7 +569,7 @@ public:
 // src: PC_PDB_2019 0x1401e5280
 NiNode* ScreenSplatter::CreateGeometry(unsigned short auiCount)
 {
-    NiNode* pNode = new NiNode;
+    NiNode* pnode = new NiNode;
 
     NiGeometryData::TPtrAllocation<NiPoint3> vertexAlloc = NiGeometryData::AllocateVertices(auiCount * 4, 4, true);
     NiGeometryData::TPtrAllocation<NiPoint2> textureAlloc = NiGeometryData::AllocateTextures(auiCount * 4, 4, true);
@@ -579,9 +579,9 @@ NiNode* ScreenSplatter::CreateGeometry(unsigned short auiCount)
     NiGeometryData::TPtrAllocation<NiPoint2> flareTextureAlloc = NiGeometryData::AllocateTextures(auiCount * 4, 4, true);
     BSTArray<unsigned short, BSTArrayHeapAllocator> pflareIndicesA(auiCount * 6);
 
-    NiPoint3* pVertices = vertexAlloc.m_pData;
+    NiPoint3* pverticesA = vertexAlloc.m_pData;
     NiPoint2* pTextures = textureAlloc.m_pData;
-    NiPoint3* pFlareVertices = flareVertexAlloc.m_pData;
+    NiPoint3* pflareVerticesA = flareVertexAlloc.m_pData;
     NiPoint2* pFlareTextures = flareTextureAlloc.m_pData;
 
     for (unsigned short i = 0; i < auiCount; ++i)
@@ -596,19 +596,19 @@ NiNode* ScreenSplatter::CreateGeometry(unsigned short auiCount)
         float fChance = fBloodSplatterOpacityChance.uValue.f;
         if (!(BSRandom::Float0To1() > fChance))
             fOpacity = fOpacity2;
-        float fU = BSRandom::FloatNeg1To1() > 0.0f ? 0.0f : 0.5f;
+        float fuoffset = BSRandom::FloatNeg1To1() > 0.0f ? 0.0f : 0.5f;
         float fV = BSRandom::FloatNeg1To1() > 0.0f ? 0.0f : 0.5f;
 
         float fFlareSize = fBloodSplatterFlareSize.uValue.f;
-        pVertices[usVertex] = (rotationMatrix * AlignedPoint3A(-fSize, fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
-        pVertices[usVertex + 1] = (rotationMatrix * AlignedPoint3A(fSize, fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
-        pVertices[usVertex + 2] = (rotationMatrix * AlignedPoint3A(-fSize, -fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
-        pVertices[usVertex + 3] = (rotationMatrix * AlignedPoint3A(fSize, -fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pverticesA[usVertex] = (rotationMatrix * AlignedPoint3A(-fSize, fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pverticesA[usVertex + 1] = (rotationMatrix * AlignedPoint3A(fSize, fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pverticesA[usVertex + 2] = (rotationMatrix * AlignedPoint3A(-fSize, -fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pverticesA[usVertex + 3] = (rotationMatrix * AlignedPoint3A(fSize, -fSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
 
-        pFlareVertices[usVertex] = (rotationMatrix * AlignedPoint3A(-fFlareSize, fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
-        pFlareVertices[usVertex + 1] = (rotationMatrix * AlignedPoint3A(fFlareSize, fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
-        pFlareVertices[usVertex + 2] = (rotationMatrix * AlignedPoint3A(-fFlareSize, -fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
-        pFlareVertices[usVertex + 3] = (rotationMatrix * AlignedPoint3A(fFlareSize, -fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pflareVerticesA[usVertex] = (rotationMatrix * AlignedPoint3A(-fFlareSize, fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pflareVerticesA[usVertex + 1] = (rotationMatrix * AlignedPoint3A(fFlareSize, fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pflareVerticesA[usVertex + 2] = (rotationMatrix * AlignedPoint3A(-fFlareSize, -fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
+        pflareVerticesA[usVertex + 3] = (rotationMatrix * AlignedPoint3A(fFlareSize, -fFlareSize, fOpacity)) + AlignedPoint3A(fX, fY, 0.0f);
 
         __declspec(align(4)) NiPoint2 kUV0(0.5f, 0.5f);
         __declspec(align(4)) NiPoint2 kUV1(0.0f, 0.5f);
@@ -618,10 +618,10 @@ NiNode* ScreenSplatter::CreateGeometry(unsigned short auiCount)
         __declspec(align(4)) NiPoint2 kFlareUV1(0.0f, 1.0f);
         __declspec(align(4)) NiPoint2 kFlareUV2(1.0f, 0.0f);
         NiPoint2 kFlareUV3(0.0f, 0.0f);
-        pTextures[usVertex] = OffsetUV(kUV0, fU, fV);
-        pTextures[usVertex + 1] = OffsetUV(kUV1, fU, fV);
-        pTextures[usVertex + 2] = OffsetUV(kUV2, fU, fV);
-        pTextures[usVertex + 3] = OffsetUV(kUV3, fU, fV);
+        pTextures[usVertex] = OffsetUV(kUV0, fuoffset, fV);
+        pTextures[usVertex + 1] = OffsetUV(kUV1, fuoffset, fV);
+        pTextures[usVertex + 2] = OffsetUV(kUV2, fuoffset, fV);
+        pTextures[usVertex + 3] = OffsetUV(kUV3, fuoffset, fV);
         pFlareTextures[usVertex + 3] = kFlareUV3;
         pFlareTextures[usVertex] = kFlareUV0;
         pFlareTextures[usVertex + 1] = kFlareUV1;
@@ -642,28 +642,28 @@ NiNode* ScreenSplatter::CreateGeometry(unsigned short auiCount)
         pflareIndicesA.QBuffer()[uiIndex + 5] = usVertex + 3;
     }
 
-    BSGeometry* pGeometry = IRendererResourceManager_pInstance->CreateTriShape(auiCount * 2, auiCount * 4, pVertices,
+    BSGeometry* pGeometry = IRendererResourceManager_pInstance->CreateTriShape(auiCount * 2, auiCount * 4, pverticesA,
         pTextures, 0, pindicesA.QBuffer());
     BSBloodSplatterShaderProperty* pProperty = new BSBloodSplatterShaderProperty;
     pProperty->spBloodColorTexture = ScreenSplatter_spTextures_1_m_pObject;
     pProperty->spBloodAlphaTexture = ScreenSplatter_spTextures;
     pProperty->SetupGeometry(pGeometry);
     pGeometry->spShaderProperty = pProperty;
-    pNode->AttachChild(pGeometry, true);
+    pnode->AttachChild(pGeometry, true);
 
-    BSGeometry* pFlareGeometry = IRendererResourceManager_pInstance->CreateTriShape(auiCount * 2, auiCount * 4, pFlareVertices,
+    BSGeometry* pFlareGeometry = IRendererResourceManager_pInstance->CreateTriShape(auiCount * 2, auiCount * 4, pflareVerticesA,
         pFlareTextures, 0, pflareIndicesA.QBuffer());
     BSBloodSplatterShaderProperty* pFlareProperty = new BSBloodSplatterShaderProperty;
     pFlareProperty->spFlareColorTexture = ScreenSplatter_spTextures_2_m_pObject;
     pFlareProperty->SetupGeometry(pFlareGeometry);
     pFlareGeometry->spShaderProperty = pFlareProperty;
-    pNode->AttachChild(pFlareGeometry, true);
+    pnode->AttachChild(pFlareGeometry, true);
 
     NiGeometryData::DeallocateVertices(vertexAlloc);
     NiGeometryData::DeallocateTextures(textureAlloc);
     NiGeometryData::DeallocateVertices(flareVertexAlloc);
     NiGeometryData::DeallocateTextures(flareTextureAlloc);
-    return pNode;
+    return pnode;
 }
 }   // namespace ns_ScreenSplatter_CreateGeometry
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

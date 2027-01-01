@@ -410,12 +410,12 @@ void CombatBehaviorGrenadeFlushTarget::Enter()
 {
     bool bresult = false;
     CombatBehaviorContextGrenade& pcontext = GetContext();
-    const CombatState* const pCombatState = CombatBehaviorAccessors::GetCombatState();
+    const CombatState* const pcombatState = CombatBehaviorAccessors::GetCombatState();
 
-    if (pCombatState->bTargetObstructed
+    if (pcombatState->bTargetObstructed
         && pcontext.GetLastThrowTime().ElapsedTime() > fCombatRangedGrenadeFlushTargetDelay_uValue_str
-        && pCombatState->GetTargetLastSeenTime().ElapsedTime() < fCombatRangedGrenadeFlushTargetLastSeenTime_uValue_str
-        && pCombatState->GetTargetLastSeenTime() > pcontext.GetLastThrowTime())
+        && pcombatState->GetTargetLastSeenTime().ElapsedTime() < fCombatRangedGrenadeFlushTargetLastSeenTime_uValue_str
+        && pcombatState->GetTargetLastSeenTime() > pcontext.GetLastThrowTime())
     {
         const float fGroupThrowDelay = fCombatRangedGrenadeFlushTargetGroupDelay_uValue_str;
         if (CombatBehaviorAccessors::GetCombatBlackboard()

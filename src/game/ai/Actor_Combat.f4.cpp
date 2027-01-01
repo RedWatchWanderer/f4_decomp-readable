@@ -257,19 +257,19 @@ extern "C" {
 bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex)
 {
     // One exit: the result stays false unless the weapon, its ammunition and the process all exist.
-    bool loaded = false;
+    bool breloaded = false;
     if (arWeapon.GetObject() && arWeapon.GetAmmo()) {
         AIProcess* pprocess = pCurrentProcess;
         if (pprocess) {
-            TESAmmo* ammo = Actor_GetCurrentAmmo_(this, aEquipIndex);
-            if (!ammo && Actor_EquipAmmo_(this, aEquipIndex))
-                ammo = arWeapon.GetAmmo();
+            TESAmmo* pcurrentAmmo = Actor_GetCurrentAmmo_(this, aEquipIndex);
+            if (!pcurrentAmmo && Actor_EquipAmmo_(this, aEquipIndex))
+                pcurrentAmmo = arWeapon.GetAmmo();
 
             // Charge is tracked per stack. Switch to the fullest stack before calculating the shot count.
             float fmaxAmmoHealth = 0.0f;
-            bool charged = ammo && ammo->charge > 0;
+            bool charged = pcurrentAmmo && pcurrentAmmo->charge > 0;
             if (charged) {
-                if (const BGSInventoryItem* pinvItem = TESObjectREFR_GetInventoryItem_(this, ammo)) {
+                if (const BGSInventoryItem* pinvItem = TESObjectREFR_GetInventoryItem_(this, pcurrentAmmo)) {
                     unsigned int uimaxHealthStackID = 0;
                     unsigned int uicurrentStackID = 0;
                     unsigned int uiequippedStackID = ~0u;
@@ -278,12 +278,12 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
                     if (uiequippedStackID != uimaxHealthStackID) {
                         // Q14: Release each instance before constructing the next one.
                         {
-                            BGSObjectInstance oldStack(ammo, 0);
+                            BGSObjectInstance oldStack(pcurrentAmmo, 0);
                             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(this, oldStack, 1, 0, uiequippedStackID,
                                                          false, false, true, false, 0);
                         }
                         {
-                            BGSObjectInstance newStack(ammo, 0);
+                            BGSObjectInstance newStack(pcurrentAmmo, 0);
                             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(this, newStack, uimaxHealthStackID, 1, 0,
                                                        false, false, true, false, false);
                         }
@@ -293,44 +293,44 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
 
             // A weapon with no capacity limit uses the available inventory count.
             const unsigned int capacity = arWeapon.GetCapacity() ? arWeapon.GetCapacity() : ~0u;
-            unsigned int count = capacity;
+            unsigned int uitotalAmmo = capacity;
             if (Actor_ShouldUseAmmo_(this, arWeapon)) {
                 if (charged) {
                     float fammoHealthMult = 1.0f;
-                    BGSObjectInstance ammoInstance(ammo, 0);
+                    BGSObjectInstance ammoInstance(pcurrentAmmo, 0);
                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyAmmoCharge, this, &ammoInstance, &fammoHealthMult);
-                    count = static_cast<unsigned int>(fammoHealthMult * fmaxAmmoHealth * (ammo ? ammo->charge : 0.0f));
+                    uitotalAmmo = static_cast<unsigned int>(fammoHealthMult * fmaxAmmoHealth * (pcurrentAmmo ? pcurrentAmmo->charge : 0.0f));
                 } else {
-                    count = TESObjectREFR_GetInventoryObjectCount_(this, ammo);
+                    uitotalAmmo = TESObjectREFR_GetInventoryObjectCount_(this, pcurrentAmmo);
                 }
             } else if (capacity == ~0u) {
-                count = TESObjectREFR_GetInventoryObjectCount_(this, ammo);
+                uitotalAmmo = TESObjectREFR_GetInventoryObjectCount_(this, pcurrentAmmo);
             }
 
             if (arWeapon.IsSingleReload()) {
                 const unsigned int next = AIProcess_GetCurrentAmmoCount_(pprocess, aEquipIndex) + 1;
-                count = next < count ? next : count;
-                count = capacity < count ? capacity : count;
+                uitotalAmmo = next < uitotalAmmo ? next : uitotalAmmo;
+                uitotalAmmo = capacity < uitotalAmmo ? capacity : uitotalAmmo;
             } else {
-                count = capacity < count ? capacity : count;
+                uitotalAmmo = capacity < uitotalAmmo ? capacity : uitotalAmmo;
             }
-            AIProcess_SetCurrentAmmoCount_(pprocess, aEquipIndex, count);
-            loaded = count != 0;
+            AIProcess_SetCurrentAmmoCount_(pprocess, aEquipIndex, uitotalAmmo);
+            breloaded = uitotalAmmo != 0;
 
             // Publish the loaded count to the third- and first-person weapon graphs.
         BipedPointer third(GetBiped(this, false));
             BipedPointer first(GetBiped(this, true));
             if (third.pPtr)
-                third.pPtr->SetBipObjectGraphVar(kWeapon, FixedStrings_strWeaponCharge, count);
+                third.pPtr->SetBipObjectGraphVar(kWeapon, FixedStrings_strWeaponCharge, uitotalAmmo);
             if (first.pPtr && first.pPtr != third.pPtr)
-                first.pPtr->SetBipObjectGraphVar(kWeapon, FixedStrings_strWeaponCharge, count);
+                first.pPtr->SetBipObjectGraphVar(kWeapon, FixedStrings_strWeaponCharge, uitotalAmmo);
 
             if (arWeapon.IsSingleReload())
                 ActorSounds::RefreshWeaponIdleSound(*this, arWeapon, aEquipIndex);
 
-            if (!loaded) {
+            if (!breloaded) {
                 {
-                    BGSObjectInstance empty(ammo, 0);
+                    BGSObjectInstance empty(pcurrentAmmo, 0);
                     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(this, empty, 1, 0, ~0u,
                                                  false, false, true, false, 0);
                 }
@@ -340,7 +340,7 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
             }
         }
     }
-    return loaded;
+    return breloaded;
 }
 }   // namespace ns_Actor_ReloadWeapon
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -835,12 +835,12 @@ bool Actor::AreCombatTargetsInCombatantFaction() const
     // Q14: the result is declared before the group is fetched; declared after it, the release on the failing path
     // reads the virtual table into another register.
     bool bResult = false;
-    CombatGroup* pGroup = GetCombatGroup();
-    if (pGroup && pGroup->TargetArray.GetSize()) {
+    CombatGroup* pcombatGroup = GetCombatGroup();
+    if (pcombatGroup && pcombatGroup->TargetArray.GetSize()) {
         bResult = true;
-        for (uint32_t i = 0; i < pGroup->TargetArray.GetSize(); ++i) {
+        for (uint32_t i = 0; i < pcombatGroup->TargetArray.GetSize(); ++i) {
             // A target that is gone is skipped; one outside a combatant faction ends the search.
-            BSScopedHandleRef<Actor> sptarget(LookupActorByHandle(pGroup->TargetArray[i].hTarget));
+            BSScopedHandleRef<Actor> sptarget(LookupActorByHandle(pcombatGroup->TargetArray[i].hTarget));
             if (sptarget && !sptarget->IsOwnerInCombatantFaction()) {
                 bResult = false;
                 break;
@@ -2627,14 +2627,14 @@ extern const NiPointer<BGSAttackData> BGSAttackData_spNull;
 // src: PC_PDB_2019 0x140e014e0
 Actor* Actor::FindMeleeTarget(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) {
     const NiPointer<TESObjectREFR>& forcedTarget = extraList->GetForcedTarget().get();
-    Actor* target = !IsInCombat() && forcedTarget
+    Actor* ptarget = !IsInCombat() && forcedTarget
                         ? (forcedTarget->IsActorReference() ? static_cast<Actor*>(forcedTarget.get()) : nullptr)
                         : ActorUtils::GetSynchronizedAnimationPartner(*this);
-    if (!target) {
+    if (!ptarget) {
         BGSAttackData* attackData = (pCurrentProcess ? pCurrentProcess->GetAttackData() : BGSAttackData_spNull).get();
-        target = CombatUtilities::GetFacingTarget(this, GetAttackReach(arWeapon), attackData);
+        ptarget = CombatUtilities::GetFacingTarget(this, GetAttackReach(arWeapon), attackData);
     }
-    return target;
+    return ptarget;
 }
 }   // namespace ns_Actor_FindMeleeTarget
 
@@ -3492,13 +3492,13 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
   AIProcess *pprocess = pCurrentProcess;
   if (arWeapon.pObject && arWeapon.GetFlag(4))
     bminorcrime = true;
-  bool bAttack;
+  bool bsendalarm;
   CombatGroup *pGroup;
   if (!AIProcess_GetIsAggressor(apAttacker->pCurrentProcess) &&
       (pGroup = GetCombatGroup()) != 0 && CombatGroup_IsTarget(pGroup, apAttacker))
-    bAttack = false;
+    bsendalarm = false;
   else
-    bAttack = true;
+    bsendalarm = true;
   if (!pcombat || !CombatController_IsActoraCombatTarget(pcombat, apAttacker)) {
     if (apAttacker == TESObjectREFR_pPlayerRefr ||
         (this != TESObjectREFR_pPlayerRefr && apAttacker->IsPlayerTeammate() &&
@@ -3541,9 +3541,9 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
             spact = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh((TESNPC *)pOwner, false).get();
           if (spact) {
             Actor_TrespassAlarm(apAttacker, this, pOwner, -1);
-            bAttack = true;
+            bsendalarm = true;
           }
-        } else if (bAttack) {
+        } else if (bsendalarm) {
           Actor_AttackAlarm(this, apAttacker, bminorcrime);
           bAlarmSent = true;
         }
@@ -3553,7 +3553,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
         lifeState != 3 && !(this == TESObjectREFR_pPlayerRefr && Actor_IsOnMount(this)) &&
         !PowerArmor_OccupiedFurnitureIsPowerArmor(*this) && !Actor_IsOnFlyingMount(this))
       Actor_StopInteractingQuick(this, false, true, true);
-    if (bAttack) {
+    if (bsendalarm) {
       if (apAttacker != (Actor *)pPlayer_2 && GetActorFlag(30) &&
           !pcombat && apAttacker->pRace) {
         if (!bAlarmSent)
@@ -3566,7 +3566,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
             if (!IsInCombat() && !Actor_IsFleeing(this) && !bAlarmSent)
               Actor_AttackAlarm(this, apAttacker, bminorcrime);
             else
-              bAttack = true;
+              bsendalarm = true;
           }
           if (!bIgnoreCombat) {
             AIProcess_EnterCombat(pprocess, this, apAttacker, 0);
@@ -3581,11 +3581,11 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
       SetBeenAttacked(true);
     else if (apAttacker->IsInCombat())
       SetBeenAttacked(true);
-    TESActorBase *pBase = Actor_GetActorBase(this);
-    if (pBase && apAttacker == (Actor *)pPlayer_2)
-      TESActorBaseData_SetPCFactionFlags(pBase->GetActorBaseData(), PC_FACTIONFLAG_ATTACK);
+    TESActorBase *pactorbase = Actor_GetActorBase(this);
+    if (pactorbase && apAttacker == (Actor *)pPlayer_2)
+      TESActorBaseData_SetPCFactionFlags(pactorbase->GetActorBaseData(), PC_FACTIONFLAG_ATTACK);
   }
-  if (!bAlarmSent && bAttack && !IsInCombat() &&
+  if (!bAlarmSent && bsendalarm && !IsInCombat() &&
       apAttacker != (Actor *)pPlayer_2)
     Actor_AttackAlarm(this, apAttacker, bminorcrime);
   if (!bIgnoreCombat && pCombatController)
@@ -4449,11 +4449,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(parray, arFunctor);
     }
     else
     {
@@ -4805,8 +4805,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_1460b8cc<FindBestStack>(const FindBestStack& arFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (const Stack* pStack = spStackData; eResult == BSContainer::FER_CONTINUE && pStack; pStack = pStack->spNextStack)
-        eResult = arFunctor(pStack) ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
+    for (const Stack* pstack = spStackData; eResult == BSContainer::FER_CONTINUE && pstack; pstack = pstack->spNextStack)
+        eResult = arFunctor(pstack) ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
     return eResult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_1460b8cc
@@ -5003,15 +5003,15 @@ private:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealthPctFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
     const Stack* pstack = spStackData;
     do {
         if (!pstack)
             break;
-        result = arFunctor(*pstack);
+        eresult = arFunctor(*pstack);
         pstack = pstack->GetNext();
-    } while (result == BSContainer::kContinue);
-    return result;
+    } while (eresult == BSContainer::kContinue);
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor
 
@@ -5148,8 +5148,8 @@ public:
 template <>
 void ProcessLists::ForHighProcessArray<SweepAttackFunctor>(SweepAttackFunctor& aVisitor) const
 {
-    for (uint32_t i = 0; i < HighActorHandleArray.size; ++i) {
-        const ActorHandle& hActor = ArrayAt(HighActorHandleArray, i);
+    for (uint32_t j = 0; j < HighActorHandleArray.size; ++j) {
+        const ActorHandle& hActor = ArrayAt(HighActorHandleArray, j);
         NiPointer<Actor> spActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spActor);
         aVisitor(spActor);

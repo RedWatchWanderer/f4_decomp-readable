@@ -944,7 +944,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
                 float fzeroInputMult = PlayerMagnetismUtil_fZeroInputFalloffSec / fMagnetismZeroInputFalloffSec.Float();
                 ffalloffMult *= (fzeroInputMult > 0.0f ? (fzeroInputMult < 1.0f ? fzeroInputMult : 1.0f) : 0.0f);
 
-                float ftargetMoveYaw = fMagnetismInputRotationTargetMoveYaw.Float();
+                float fmagnetismInputRotationTargetYaw = fMagnetismInputRotationTargetMoveYaw.Float();
                 float fpitchLimit;
                 float fyawLimit;
                 float fmovementLimit;
@@ -965,7 +965,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
                     }
                     else if (bsights)
                     {
-                        ftargetMoveYaw = fMagnetismSightsInputRotationTargetMoveYaw.Float();
+                        fmagnetismInputRotationTargetYaw = fMagnetismSightsInputRotationTargetMoveYaw.Float();
                         fmovementLimit = fMagnetismSightsMovementLimit.Float();
                         fpitchLimit = fMagnetismSightsRotationPitchLimit.Float();
                         fyawLimit = fMagnetismSightsRotationYawLimit.Float();
@@ -1011,7 +1011,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
                     aimingPos = targetFinder.AimingPos;
                     _mm_store_ps(&kcurrentDelta.x, _mm_sub_ps(ptarget->data.Location, _mm_load_ps(&aimingPos.x)));
                     currentTargetDir = kcurrentDelta;
-                    float fheading = MovementUtils::ComputeHeadingOffsetBetweenVectors(prevTargetDir, currentTargetDir) * ftargetMoveYaw;
+                    float fheading = MovementUtils::ComputeHeadingOffsetBetweenVectors(prevTargetDir, currentTargetDir) * fmagnetismInputRotationTargetYaw;
                     float flimit = fMagnetismInputRotationTargetMoveYawLimit.Float();
                     fheading = ClampValue(fheading, -flimit, flimit);
                     result.z += fheading * ffalloffMult;
@@ -1248,15 +1248,15 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
     TESAmmo *weaponAmmo = arWeapon.spInstanceData
         ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.spInstanceData)->pAmmo
         : arWeapon.pObject->WeaponData.pAmmo;
-    bool reloadsWithAmmoRef = TESAmmo_GetReloadsWithAmmoRef(weaponAmmo);
-    if (reloadsWithAmmoRef) {
+    bool breloadsWithAmmoRef = TESAmmo_GetReloadsWithAmmoRef(weaponAmmo);
+    if (breloadsWithAmmoRef) {
       ObjectRefHandle owner;
       BGSInventoryListEvent::Event event(5, TESObjectREFR_GetHandle(this, owner));
       BSTEventSource_BGSInventoryListEvent_Event_Notify(pInventoryList, event);
     }
     TESAmmo *ammo = Actor_GetCurrentAmmo(this, BGSEquipIndex());
     if (aEquipIndex.uiIndex == BGSEquipIndex().uiIndex && uiloadedAmmo == 0 &&
-        !reloadsWithAmmoRef && ammo && ammo->uiHealth == 0) {
+        !breloadsWithAmmoRef && ammo && ammo->uiHealth == 0) {
       float ffillAmmoChance = 0;
       BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::FillAmmo, pPlayer_2, &arWeapon, &ffillAmmoChance);
       float chance = ffillAmmoChance;

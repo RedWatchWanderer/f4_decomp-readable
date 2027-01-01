@@ -280,9 +280,9 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
     if (auiCurrentPass & 0x1c000) {
       changeState(&RenderState::eAlphaBlendMode, 0u, 16);
       if (auiCurrentPass & (1 << 16)) {
-        ShaderVector &shadow = constant(pvertexGroup, BSShader_pCurrentVertexShader->offsets[20], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
-        shadow.x = 1.0f / BSShadowParabolicLight_fCurrentRenderRadius;
-        shadow.y = BSShadowParabolicLight_fCurrentDir;
+        ShaderVector &pparabolaParam = constant(pvertexGroup, BSShader_pCurrentVertexShader->offsets[20], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
+        pparabolaParam.x = 1.0f / BSShadowParabolicLight_fCurrentRenderRadius;
+        pparabolaParam.y = BSShadowParabolicLight_fCurrentDir;
       }
     }
     if ((auiCurrentPass & (1 << 13)) || (auiCurrentPass & (1 << 14))) {
@@ -312,16 +312,16 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
     bindVertex(state, pvertexGroup, 0);
     bindPixel(state, ppixelGroup, 0);
     if (BSShader_pCurrentVertexShader->offsets[17] != 255) {
-      ConstantGroup *material = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::Material);
-      ShaderVector &ptextransform = constant(material, BSShader_pCurrentVertexShader->offsets[17], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
+      ConstantGroup *pvertexmatGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::Material);
+      ShaderVector &ptextransform = constant(pvertexmatGroup, BSShader_pCurrentVertexShader->offsets[17], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
       ptextransform.x = 0;
       ptextransform.y = 0;
       ptextransform.z = 1;
       ptextransform.w = 1;
       BSGraphics::CheckCurrentThread();
-      unmap(material);
+      unmap(pvertexmatGroup);
       BSGraphics::CheckCurrentThread();
-      bindVertex(currentState(), material, 1);
+      bindVertex(currentState(), pvertexmatGroup, 1);
     }
   }
   return bok;
@@ -510,15 +510,15 @@ void BSUtilityShader::SetupMaterial(BSShaderMaterial* apMaterial)
             BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0, apMaterial->GetAddressMode(), 3);
         }
         if (GetFlags() & 0x200) {
-            float* alpha = pixel->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(1), BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
+            float* prefractpower = pixel->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(1), BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
             if (apMaterial->GetFeature() == 1) {
                 BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(apMaterial->GetTexture(0x58)));
                 BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, apMaterial->GetFeatureAddressMode(), 3);
-                *alpha = apMaterial->GetFeatureAlpha();
+                *prefractpower = apMaterial->GetFeatureAlpha();
             } else {
                 BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, 1, BindingOf(apMaterial->GetTexture(0x48)));
                 BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, apMaterial->GetAddressMode(), 3);
-                *alpha = apMaterial->GetAlpha();
+                *prefractpower = apMaterial->GetAlpha();
             }
         }
     }
@@ -775,27 +775,27 @@ void BSUtilityShader::GeometrySetupConstantShadowMap(BSRenderPass* apPass, unsig
     XMFLOAT4X4A kxfer;
     if (!pLight->IsFrustumLight() && !pLight->IsParabolicLight())
     {
-        float* pOut = GetPSConstant(apPixelGroup, 3);
+        float* pmatbase = GetPSConstant(apPixelGroup, 3);
         for (unsigned int imap = 0; imap < pLight->uiShadowMapCount; ++imap)
         {
             unsigned int uiOffset = imap * 12;
             if (apPass->ucExtraParam & (1 << imap))
             {
-                XMVECTOR* pDst = (XMVECTOR*)(pOut + uiOffset);
+                XMVECTOR* pDst = (XMVECTOR*)(pmatbase + uiOffset);
                 pLight->GetProjection(imap, kxfer);
-XMMATRIX kT;
-if (apPass->pGeometry->spSkinInstance) kT = ShadowXfer(kposadjust, LoadXfer(kxfer));
-else kT = ShadowXfer(kposadjust, LoadXfer(kxfer));
-pDst[0] = kT.r[0]; pDst[1] = kT.r[1]; pDst[2] = kT.r[2];
+XMMATRIX kobjtoshadow;
+if (apPass->pGeometry->spSkinInstance) kobjtoshadow = ShadowXfer(kposadjust, LoadXfer(kxfer));
+else kobjtoshadow = ShadowXfer(kposadjust, LoadXfer(kxfer));
+pDst[0] = kobjtoshadow.r[0]; pDst[1] = kobjtoshadow.r[1]; pDst[2] = kobjtoshadow.r[2];
             }
         }
     }
     else
     {
-        XMMATRIX& kOut = *(XMMATRIX*)GetPSConstant(apPixelGroup, 3);
+        XMMATRIX& pmat = *(XMMATRIX*)GetPSConstant(apPixelGroup, 3);
         pLight->GetProjection(0, kxfer);
-if (apPass->pGeometry->spSkinInstance) kOut = ShadowXfer(kposadjust, LoadXfer(kxfer));
-else kOut = ShadowXfer(kposadjust, LoadXfer(kxfer));
+if (apPass->pGeometry->spSkinInstance) pmat = ShadowXfer(kposadjust, LoadXfer(kxfer));
+else pmat = ShadowXfer(kposadjust, LoadXfer(kxfer));
     }
     float* pParams = GetPSConstant(apPixelGroup, 0);
     pParams[1] = pLight->fShadowBias * 0.00025f * BSShadowLight_fDepthBiasScale;

@@ -406,9 +406,9 @@ bool BGSRefAlias::Load(TESFile* apFile)
     TESContainer* pContainer = nullptr;
     BGSOverridePackCollection* pOverridePacks = nullptr;
     KeywordDataArray* pKeywordDataA = nullptr;
-    for (unsigned chunk = apFile->GetTESChunk(); chunk != 'DELA'; chunk = apFile->GetTESChunk()) {
+    for (unsigned chunkid = apFile->GetTESChunk(); chunkid != 'DELA'; chunkid = apFile->GetTESChunk()) {
         // Make sure that the data which the chunk goes to exists.
-        switch (static_cast<int>(chunk)) {
+        switch (static_cast<int>(chunkid)) {
         case 'ALLA':
             BGSRefAlias_AllLinkedAliasAMap_at_8.GetAt(this, pKeywordDataA);
             if (!pKeywordDataA) {
@@ -450,7 +450,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         }
-        switch (static_cast<int>(chunk)) {
+        switch (static_cast<int>(chunkid)) {
         case 'MANF':
             if (apFile->m_actualChunkSize == 4) {
                 apFile->GetChunkData(&uiFlags, sizeof(uiFlags));
@@ -461,9 +461,9 @@ bool BGSRefAlias::Load(TESFile* apFile)
             }
             break;
         case 'DILA': {
-            char temp[0x104];
-            apFile->GetChunkData(temp, sizeof(temp));
-            AliasName = temp;
+            char ptemp[0x104];
+            apFile->GetChunkData(ptemp, sizeof(ptemp));
+            AliasName = ptemp;
             break;
         }
         case 'MANQ':

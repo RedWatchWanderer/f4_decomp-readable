@@ -551,34 +551,34 @@ void hkcdSimdTree::aabbCast<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled
 	TransposedPoint halfExtentsT(aabbHalfExtents);
 	TransposedPoint orgT(ray.m_origin);
 	TransposedPoint invDirT(ray.m_invDirection);
-	hkUint32 stack[UNARY_STACK_SIZE];
-	stack[UNARY_STACK_SIZE - 1] = 0xcf213844u;
-	hkUint32* top = stack;
-	*top++ = root << 1;
+	hkUint32 buffer[UNARY_STACK_SIZE];
+	buffer[UNARY_STACK_SIZE - 1] = 0xcf213844u;
+	hkUint32* stack = buffer;
+	*stack++ = root << 1;
 	hkVector4f maxFractions;
 	maxFractions.setAll(query.getFraction());
 
 	do
 	{
-		hkUint32 nodeData = *--top;
+		hkUint32 nodeData = *--stack;
 		for (;;)
 		{
 			if (false == (nodeData & 1))
 			{
 				const Node& node = m_nodes[nodeData >> 1];
-				hkcdFourAabb inflated;
-				inflated.m_lx.setSub(node.m_lx, halfExtentsT.m_x);
-				inflated.m_hx.setAdd(node.m_hx, halfExtentsT.m_x);
-				inflated.m_ly.setSub(node.m_ly, halfExtentsT.m_y);
-				inflated.m_hy.setAdd(node.m_hy, halfExtentsT.m_y);
-				inflated.m_lz.setSub(node.m_lz, halfExtentsT.m_z);
-				inflated.m_hz.setAdd(node.m_hz, halfExtentsT.m_z);
+				hkcdFourAabb sum;
+				sum.m_lx.setSub(node.m_lx, halfExtentsT.m_x);
+				sum.m_hx.setAdd(node.m_hx, halfExtentsT.m_x);
+				sum.m_ly.setSub(node.m_ly, halfExtentsT.m_y);
+				sum.m_hy.setAdd(node.m_hy, halfExtentsT.m_y);
+				sum.m_lz.setSub(node.m_lz, halfExtentsT.m_z);
+				sum.m_hz.setAdd(node.m_hz, halfExtentsT.m_z);
 				hkVector4f hitFractions;
-				hkVector4fComparison hit = hkcdSimdTreeUtils::rayCastFourAabbs(orgT, invDirT, maxFractions, &inflated, &hitFractions);
+				hkVector4fComparison hit = hkcdSimdTreeUtils::rayCastFourAabbs(orgT, invDirT, maxFractions, &sum, &hitFractions);
 				if (hit.anyIsSet<hkVector4ComparisonMask::MASK_XYZW>())
 				{
 					hitFractions.setSelect(hit, hitFractions, maxFloat);
-					nodeData = hkcdSimdTreeUtils::sortPush(hitFractions, hit.getMask(), top, &node);
+					nodeData = hkcdSimdTreeUtils::sortPush(hitFractions, hit.getMask(), stack, &node);
 					continue;
 				}
 				break;
@@ -597,9 +597,9 @@ void hkcdSimdTree::aabbCast<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled
 			}
 		}
 	}
-	while (top != stack);
+	while (stack != buffer);
 
-	if (stack[UNARY_STACK_SIZE - 1] != 0xcf213844u)
+	if (buffer[UNARY_STACK_SIZE - 1] != 0xcf213844u)
 	{
 		do
 		{

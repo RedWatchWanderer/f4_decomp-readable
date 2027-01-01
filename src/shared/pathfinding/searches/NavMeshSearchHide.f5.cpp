@@ -577,15 +577,15 @@ bool NavMeshSearchHide::BuildNodePath(const BSFastNavmeshTriLocation& arStartNod
     center += pVertices[pTriangle->GetVert(2)].Location;
     startNode.Location = center * 0.333333f;
     float fDistanceToCenter = (startNode.Location - AvoidNodeCenter).Length();
-    float fClampedDistance = fDistanceUpperBound - fDistanceToCenter;
-    if (fClampedDistance > fDistanceUpperBound) {
-        fClampedDistance = fDistanceUpperBound;
-    } else if (fClampedDistance < 0.0f) {
-        fClampedDistance = 0.0f;
+    float fcost = fDistanceUpperBound - fDistanceToCenter;
+    if (fcost > fDistanceUpperBound) {
+        fcost = fDistanceUpperBound;
+    } else if (fcost < 0.0f) {
+        fcost = 0.0f;
     }
 
     uint32_t uiKey = (pNavMesh->QNavmeshID() << 16) | usTriangle;
-    AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* pNode = AddNode(uiKey, startNode, 0.0f, fClampedDistance);
+    AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* pNode = AddNode(uiKey, startNode, 0.0f, fcost);
     if (!pStartAStarNode) {
         pStartAStarNode = pNode;
     }

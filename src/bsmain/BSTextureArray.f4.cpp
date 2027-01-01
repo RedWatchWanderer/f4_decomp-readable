@@ -236,8 +236,8 @@ virtual unsigned StartLoadSlices(LoadDesc *apToLoadA, unsigned auiLoadCount);
 unsigned BSTextureArray::StaticTexture::StartLoadSlices(LoadDesc *apToLoadA, unsigned auiLoadCount) {
   uiLoadCount = auiLoadCount;
   uiFailureCount = auiLoadCount;
-  for (unsigned i = 0; i < auiLoadCount; ++i) {
-    LoadDesc &arToLoad = apToLoadA[i];
+  for (unsigned ui = 0; ui < auiLoadCount; ++ui) {
+    LoadDesc &arToLoad = apToLoadA[ui];
     arToLoad.bSuccess = false;
     if (arToLoad.uiIndex >= uiSliceCount) continue;
     bool looseLoaded = false;
@@ -460,14 +460,14 @@ bool BSTextureArray::StaticTexture::LoadSliceFromDesc(LoadDesc &arToLoad) {
         BSGraphics::Texture *pfirstTex = BSGraphics_gRenderer.CreateTextureFromStream(
             &stream, true, m_bIsSRGB, true);
         if (pfirstTex) {
-          BSGraphics::Texture *array =
+          BSGraphics::Texture *parrayTex =
               uiMipCount != ~0u
                   ? BSGraphics_gRenderer.CreateTextureArrayEmpty(pfirstTex, uiSliceCount,
                                                           uiMipCount)
                   : BSGraphics_gRenderer.CreateTextureArrayEmpty(pfirstTex, uiSliceCount);
-          if (array) {
-            pRendererTexture = array;
-            BSGraphics_gRenderer.AddTextureToArray(pfirstTex, array, arToLoad.uiIndex);
+          if (parrayTex) {
+            pRendererTexture = parrayTex;
+            BSGraphics_gRenderer.AddTextureToArray(pfirstTex, parrayTex, arToLoad.uiIndex);
             BSGraphics_gRenderer.DecRef(pfirstTex);
             arToLoad.bSuccess = looseLoaded = true;
           }
@@ -482,13 +482,13 @@ bool BSTextureArray::StaticTexture::LoadSliceFromDesc(LoadDesc &arToLoad) {
     if (BSTextureStreamer::GetDesc(arToLoad.ID, desc)) {
       BSGraphics::Renderer::SetSRGB(desc.Info, m_bIsSRGB);
       if (!pRendererTexture) {
-        BSGraphics::Texture *array =
+        BSGraphics::Texture *parrayTex =
             uiMipCount != ~0u ? BSGraphics_gRenderer.CreateTextureArrayEmpty(
                                     desc.Info, uiSliceCount, uiMipCount)
                               : BSGraphics_gRenderer.CreateTextureArrayEmpty(
                                     desc.Info, uiSliceCount);
-        if (array)
-          pRendererTexture = array;
+        if (parrayTex)
+          pRendererTexture = parrayTex;
       }
       if (pRendererTexture &&
           desc.Info.uiHeight == pRendererTexture->Header.uiHeight &&
@@ -1038,17 +1038,17 @@ namespace BSTextureArray {
 // src: PC_PDB_2019 0x141ce9ef0
 MasterTexture *MasterTextureDB::Create(const Info &arInfo, unsigned auiRequiredSlices) {
     BSAutoLock<BSSpinLock> lock(Lock);
-    MasterTexture *pMaster = new MasterTexture(arInfo, auiRequiredSlices);
+    MasterTexture *presult = new MasterTexture(arInfo, auiRequiredSlices);
     bool bFound = Tr.CursorGoto(Cursor, arInfo) && Tr.CursorGetAt(Cursor, LocalEntry);
     if (bFound)
-        pMaster->pNext = LocalEntry.pValue;
-    LocalEntry.pValue = pMaster;
+        presult->pNext = LocalEntry.pValue;
+    LocalEntry.pValue = presult;
     LocalEntry.Key = arInfo;
     Entry scratch;
     Tr.CursorInsertAt(Cursor, LocalEntry, scratch, bFound);
     ++uiTotalTextures;
-    PermanentMasterA.Push(pMaster);
-    return pMaster;
+    PermanentMasterA.Push(presult);
+    return presult;
 }
 }
 }   // namespace ns_BSTextureArray_MasterTextureDB_Create

@@ -1257,8 +1257,8 @@ bool TESFile::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(QUEST_TARGE
     BSStreamer_ScrapAllocator_Allocate(&buffer);
     buffer.pLoc = buffer.BufferA;
     buffer.usVersion = m_currentform_sFormVersion;
-    bool loaded = TESFile_GetChunkData_uint(this, buffer.BufferA, buffer.uiSize);
-    if (loaded) {
+    bool bres = TESFile_GetChunkData_uint(this, buffer.BufferA, buffer.uiSize);
+    if (bres) {
         aStruct->uiTargetAlias[0] = buffer.ReadByte();
         aStruct->uiTargetAlias[1] = buffer.ReadByte();
         aStruct->uiTargetAlias[2] = buffer.ReadByte();
@@ -1273,7 +1273,7 @@ bool TESFile::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(QUEST_TARGE
         }
     }
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return loaded;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA
 
@@ -1371,13 +1371,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_QuestPathingRequest(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }

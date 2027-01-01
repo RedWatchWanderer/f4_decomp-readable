@@ -338,12 +338,12 @@ struct BleedoutCameraState : ThirdPersonState {
 };
 // src: RTTI BleedoutCameraState, TESCameraState virtual Update.
 void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState> &) {
-  bool found = false;
-  for (unsigned i = 0; !found && i < 4; ++i) {
-    if (i || RotationMtx == NiMatrix3_IDENTITY) {
+  bool bfoundGoodCamStartPos = false;
+  for (unsigned ui = 0; !bfoundGoodCamStartPos && ui < 4; ++ui) {
+    if (ui || RotationMtx == NiMatrix3_IDENTITY) {
       NiQuaternion newRotation;
       if (!bUseCurrentHeading) {
-        newRotation.FromEulerAnglesXYZ(fPitch, 0.0f, fRandHeading + 90.0f * i);
+        newRotation.FromEulerAnglesXYZ(fPitch, 0.0f, fRandHeading + 90.0f * ui);
       } else {
         NiPointer<Actor> actor;
         float actorHeading = camera->GetCameraTarget(actor)
@@ -354,9 +354,9 @@ void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState> &) {
       }
       newRotation.ToRotation(RotationMtx);
     }
-    found = UpdateTranslation(position, RotationMtx);
+    bfoundGoodCamStartPos = UpdateTranslation(position, RotationMtx);
   }
-  if (found) {
+  if (bfoundGoodCamStartPos) {
     NiPointer<NiNode> spcameraRoot;
     if (camera->TESCamera_GetCameraRoot(spcameraRoot)) {
       spcameraRoot->local.rotate = RotationMtx;

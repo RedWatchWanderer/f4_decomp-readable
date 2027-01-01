@@ -602,7 +602,7 @@ void AIProcess::ProcessSandman(Actor* apActor)
     }
     else
     {
-        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(this);
+        TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hTarget, sptarget);
         if (!sptarget)
@@ -751,8 +751,8 @@ void AIProcess::ProcessSandman(Actor* apActor)
             }
             else if (apActor != PlayerCharacter::GetSingleton())
             {
-                TESWorldSpace* pWorldSpace = pPackage->GetLocationWorld(apActor);
-                apActor->SetPathfindingGoal(pMiddleHigh->FurniturePathPoint, TESPackage_GetLocationCell(pPackage, apActor),
+                TESWorldSpace* pWorldSpace = pPack->GetLocationWorld(apActor);
+                apActor->SetPathfindingGoal(pMiddleHigh->FurniturePathPoint, TESPackage_GetLocationCell(pPack, apActor),
                                             pWorldSpace, 40.0f, 0);
             }
             else

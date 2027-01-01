@@ -314,9 +314,9 @@ template <class T, class Allocator>
 template <class P0, class P1, class P2>
 // src: PC_PDB_2019 0x1407e6790
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0, P1 aP1, P2 aP2) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0, aP1, aP2);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0, aP1, aP2);
 }
 
 template void BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::ConstructItems(

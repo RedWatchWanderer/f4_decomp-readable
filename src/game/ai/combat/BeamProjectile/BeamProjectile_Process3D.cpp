@@ -91,17 +91,17 @@ public:
 
 // src: 0x140fa4fe0 BeamProjectile virtual method symbol
 void BeamProjectile::Process3D() {
-    NiAVObject *node = methods->Get3D(this);
-    if (node) {
+    NiAVObject *pav = methods->Get3D(this);
+    if (pav) {
         NiMatrix3 rotate;
         GetRotation(rotate, 0);
         NiUpdateData UpdateData;
-        node->methods->UpdateWorldData(node, &UpdateData);
+        pav->methods->UpdateWorldData(pav, &UpdateData);
 
         NiMatrix3 relative;
         rotate.Transpose(relative);
         NiMatrix3 world = methods->Get3D(this)->m_kWorld.m_Rotate;
         copyRotation(kFollowOffset.m_Rotate, world * relative);
-        node->methods->SetAppCulled(node, true);
+        pav->methods->SetAppCulled(pav, true);
     }
 }

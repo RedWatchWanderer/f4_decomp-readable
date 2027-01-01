@@ -151,7 +151,7 @@ public:
 };
 // src: PC_PDB_2019 0x141cf3990
 void BSLog::CycleLog() {
-    BSAutoLock<BSSpinLock> guard(kBufferLock);
+    BSAutoLock<BSSpinLock> klock(kBufferLock);
     bool blogCycled = false;
     if (bFileOpen) {
         WriteEntry("Log cycled closed", true);
@@ -235,7 +235,7 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
         unsigned length = static_cast<unsigned>(strlen(asEntry));
         bool addNewline = !length || asEntry[length - 1] != '\n';
         unsigned uioutputSize = length + (addNewline ? 1u : 0u);
-        char *buffer;
+        char *soutput;
         if (bAddTimestamps) {
             time_t now;
             time(&now);
@@ -244,16 +244,16 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
             char stimestamp[260];
             strftime(stimestamp, sizeof(stimestamp), "[%m/%d/%Y - %I:%M:%S%p]", &local);
             uioutputSize += static_cast<unsigned>(strlen(stimestamp)) + 1;
-            unsigned capacity = uioutputSize + 1;
-            buffer = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), capacity, 8));
-            BSsprintf_char_uint64(buffer, capacity, "%s %s%s", stimestamp, asEntry, addNewline ? "\n" : "");
+            unsigned uibufferSize = uioutputSize + 1;
+            soutput = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), uibufferSize, 8));
+            BSsprintf_char_uint64(soutput, uibufferSize, "%s %s%s", stimestamp, asEntry, addNewline ? "\n" : "");
         } else {
-            unsigned capacity = uioutputSize + 1;
-            buffer = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), capacity, 8));
-            BSsprintf_char_uint64(buffer, capacity, "%s%s", asEntry, addNewline ? "\n" : "");
+            unsigned uibufferSize = uioutputSize + 1;
+            soutput = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), uibufferSize, 8));
+            BSsprintf_char_uint64(soutput, uibufferSize, "%s%s", asEntry, addNewline ? "\n" : "");
         }
-        BSLog_WriteData(this, buffer, uioutputSize, abFlush);
-        ScrapHeap_Deallocate(GetThreadScrapHeap(), buffer);
+        BSLog_WriteData(this, soutput, uioutputSize, abFlush);
+        ScrapHeap_Deallocate(GetThreadScrapHeap(), soutput);
     }
     return false;
 }

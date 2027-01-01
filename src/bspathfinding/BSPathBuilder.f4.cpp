@@ -229,7 +229,7 @@ bool BSPathBuilder::BuildPath() {
             destinationWaterHeight, destinationTraversalFlags, 0.0f, maxDrop);
 
         if (spSolution->VirtualPathingNodes_iSize == 0) {
-            const BSNavmeshInfo* originNavmesh = nullptr;
+            const BSNavmeshInfo* pStartMesh = nullptr;
             const BSNavmeshInfo* destinationNavmesh = nullptr;
 
             GetTracker(spRequest).Message("Building New Path");
@@ -240,7 +240,7 @@ bool BSPathBuilder::BuildPath() {
             GetTracker(spRequest).Message("Resolving Navmesh Infos");
 
             if (StartLocation.ResolveNavMeshInfo(originWaterFilter)) {
-                originNavmesh = StartLocation.GetBestNavMeshInfo();
+                pStartMesh = StartLocation.GetBestNavMeshInfo();
             }
             while (!StartLocation.HasNavMeshData() && spRequest->OptionalStartArray.size > 0) {
                 spRequest->Start.SetLocation(spRequest->OptionalStartArray.Back());
@@ -253,7 +253,7 @@ bool BSPathBuilder::BuildPath() {
                 spRequest->OptionalStartArray.PopBack();
 
                 if (StartLocation.ResolveNavMeshInfo(originWaterFilter)) {
-                    originNavmesh = StartLocation.GetBestNavMeshInfo();
+                    pStartMesh = StartLocation.GetBestNavMeshInfo();
                 }
             }
 
@@ -270,7 +270,7 @@ bool BSPathBuilder::BuildPath() {
             GetTracker(destinationRequest).MessageWithPathingLocation(
                 destinationRequest->Goal_Location, "Request Destination: ");
 
-            builtPath = BuildHighLevelPath(originNavmesh, destinationNavmesh) && spSolution->VirtualPathingNodes_iSize > 1;
+            builtPath = BuildHighLevelPath(pStartMesh, destinationNavmesh) && spSolution->VirtualPathingNodes_iSize > 1;
             if (!builtPath) {
                 if (spRequest) {
                     IPathBuilderTracker_Error(&spRequest->GetPathBuilderTracker(), "Cannot build High-level path");
@@ -289,8 +289,8 @@ bool BSPathBuilder::BuildPath() {
 
         if (builtPath || spSolution->bIncompletePath) {
             GetTracker(spRequest).Message("Building Detailed Path");
-            const bool builtDetailedPath = BuildDetailedPath(0);
-            builtPath = builtPath && builtDetailedPath;
+            const bool bdetailedPathBuilt = BuildDetailedPath(0);
+            builtPath = builtPath && bdetailedPathBuilt;
         }
     }
     return builtPath;
@@ -604,11 +604,11 @@ class BSPathBuilder : public IPathBuilder
 bool BSPathBuilder::BuildNavMeshInfoPath(const BSNavmeshInfo* apStartMesh, const BSNavmeshInfo* apGoalMesh)
 {
     BSScrapNavmeshInfoPath infoPath;
-    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;
+    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> splockData;
     if ((spRequest->ActorAttributes.uiData & 0xc) != 8)
-        spLockData = spRequest->ActorAttributes.spLockData;
+        splockData = spRequest->ActorAttributes.spLockData;
     bool bResult = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BuildNavmeshInfoPathUsingPrecomputedPaths(
-        spLockData.get(), StartLocation.Location, apStartMesh, spRequest->Goal.Location.Location, apGoalMesh, infoPath,
+        splockData.get(), StartLocation.Location, apStartMesh, spRequest->Goal.Location.Location, apGoalMesh, infoPath,
         spRequest->ActorAttributes.uiDoorMode == 1 ? BSPathing::DOORS_UNLOCKABLE : BSPathing::DOORS_LOCKED);
 
     if (infoPath.Infos.QSize() >= 2)
@@ -632,10 +632,10 @@ bool BSPathBuilder::BuildNavMeshInfoPath(const BSNavmeshInfo* apStartMesh, const
             }
         }
 
-        bool bValidDoors = true;
+        bool bdoorLocationCheck = true;
         for (unsigned int i = 1; i < infoPath.Infos.QSize() - 1; ++i)
         {
-            if (!bValidDoors)
+            if (!bdoorLocationCheck)
                 break;
             if (infoPath.Doors[i])
             {
@@ -650,7 +650,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(const BSNavmeshInfo* apStartMesh, const
                 else
                 {
                     IPathBuilderTracker_Error(&QPathBuilderTracker(), "Found an invalid Teleport Door location");
-                    bValidDoors = false;
+                    bdoorLocationCheck = false;
                 }
             }
             else if (i < infoPath.Infos.QSize() - 2 || !infoPath.Doors[i - 1])
@@ -659,7 +659,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(const BSNavmeshInfo* apStartMesh, const
             }
         }
 
-        if (!bValidDoors)
+        if (!bdoorLocationCheck)
             bResult = false;
         if (bResult)
             spSolution->VirtualPathingNodes.Add(BSPathingLocation(spRequest->Goal.Location));
@@ -1276,12 +1276,12 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
           }
           ScopedLocation lastLoc(nodes[nodes.GetSize() - 1]);
           if (!bSearchSucceeded) {
-            CHECK_END_LOCATION_RESULT eEnd = CheckEndLocationAgainstHighLevelPath(*spRequest.pPtr, *spSolution.pPtr,
+            CHECK_END_LOCATION_RESULT einRadius = CheckEndLocationAgainstHighLevelPath(*spRequest.pPtr, *spSolution.pPtr,
                                                            aiLastVirtualNodeIndex, lastLoc.Location, real_43800000);
-            if (eEnd == CHECK_END_WITHIN_RADIUS) {
+            if (einRadius == CHECK_END_WITHIN_RADIUS) {
               BSPathingLocation_operator_assign(&smoothingGoalLocation, lastLoc);
               GetTracker().Message("Incomplete triangle path ends within goal radius, will attempt to smooth it");
-            } else if (eEnd == CHECK_END_CLOSE) {
+            } else if (einRadius == CHECK_END_CLOSE) {
               GetTracker().Message("Incomplete triangle path is close to goal radius, will attempt to smooth it");
             } else if (usPass == 0) {
               bAttemptSmoothing = false;
@@ -1650,11 +1650,11 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
                 BSRayCastPath retPath;
                 BSPathingSearchRayCast rayCastSearch(FLT_MAX);
                 RAYCASTPATH_RESULT eResult = RAYCASTPATH_SUCCESS;
-                RAYCASTPATH_RESULT eSearchResult = rayCastSearch.BuildPath(rayCastRequest, retPath);
-                while (eSearchResult == RAYCASTPATH_IN_PROGRESS)
-                    eSearchResult = rayCastSearch.BuildPath(rayCastRequest, retPath);
+                RAYCASTPATH_RESULT res = rayCastSearch.BuildPath(rayCastRequest, retPath);
+                while (res == RAYCASTPATH_IN_PROGRESS)
+                    res = rayCastSearch.BuildPath(rayCastRequest, retPath);
 
-                if (eSearchResult == RAYCASTPATH_SUCCESS)
+                if (res == RAYCASTPATH_SUCCESS)
                     retPath.Nodes.CopyTo(aRetPath);
                 else
                     eResult = RAYCASTPATH_FAILED;

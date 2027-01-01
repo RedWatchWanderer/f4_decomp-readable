@@ -144,9 +144,9 @@ void TutorialMenu::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     unsigned int uipage = 0;
     unsigned int uiNumTutorialsShown = TutorialMenu_TutorialsShownA.GetSize();
     apSaveGameBuffer->SaveData(&uiNumTutorialsShown, sizeof(uiNumTutorialsShown), 0);
-    for (unsigned int i = 0; i < uiNumTutorialsShown; ++i)
+    for (unsigned int uiflag = 0; uiflag < uiNumTutorialsShown; ++uiflag)
     {
-        uipage = TutorialMenu_TutorialsShownA[i];
+        uipage = TutorialMenu_TutorialsShownA[uiflag];
         apSaveGameBuffer->SaveData(&uipage, sizeof(uipage), 0);
     }
 }
@@ -364,15 +364,15 @@ unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<D
     if (arArray.GetSize() != 0) {
         int iHigh = arArray.GetSize() - 1;
         while (iLow <= iHigh && uiFound == (unsigned int)-1) {
-            unsigned int uiMid = iLow + ((iHigh - iLow) >> 1);
-            int iCmp = arFunctor(arValue, arArray[uiMid]);
+            unsigned int imid = iLow + ((iHigh - iLow) >> 1);
+            int iCmp = arFunctor(arValue, arArray[imid]);
             if (iCmp < 0) {
-                iHigh = uiMid - 1;
+                iHigh = imid - 1;
             } else if (iCmp == 0) {
-                uiFound = uiMid;
+                uiFound = imid;
                 arbFoundExact = true;
             } else {
-                iLow = uiMid + 1;
+                iLow = imid + 1;
             }
         }
         if (uiFound != (unsigned int)-1) {
@@ -645,11 +645,11 @@ struct BSTArrayInt {
 bool BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, uint32_t aiIndex, const int* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->heap);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
-    if (inserted) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
+    if (bres) {
         new (&array->Items()[aiIndex]) int(*aValue);
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert
 

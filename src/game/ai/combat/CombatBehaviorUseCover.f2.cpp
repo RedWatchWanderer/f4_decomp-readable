@@ -634,56 +634,56 @@ void CombatBehaviorContextCover::Update()
                 targetLocation.y = NiPoint3_ZERO_y;
                 targetLocation.z = NiPoint3_ZERO_z;
 
-                bool bTargetKnown = GetCombatState()->GetTargetLastSuspectedLocation(targetLocation);
+                bool btargetSuspected = GetCombatState()->GetTargetLastSuspectedLocation(targetLocation);
 
                 ActorStance stance(pAttacker->GetFullStance(), 1);
 
                 BGSEquipIndex equipIndex = pAttacker->GetRangedWeaponEquipIndex();
 
-                float fAttackOffset;
-                if (bTargetKnown && pAttacker->State.IsCrouchedCoverStance())
+                float fcoverAttackOffset;
+                if (btargetSuspected && pAttacker->State.IsCrouchedCoverStance())
                 {
                     float fFireOffset =
                         pAttacker->GetFireLocationHorizontalOffset(equipIndex, stance);
-                    fAttackOffset = CalcAttackOffHelper(
+                    fcoverAttackOffset = CalcAttackOffHelper(
                         spCoverLocation, stance.bMirrored, fabsf(fFireOffset),
                         pAttacker, targetLocation);
                 }
                 else
                 {
-                    fAttackOffset = spCoverLocation->fAttackOffset;
+                    fcoverAttackOffset = spCoverLocation->fAttackOffset;
                 }
 
                 const NiPoint3& rLoc = pAttacker->data.Location;
-                float fCurrentOffset =
+                float fcurrentCoverOffset =
                     spCoverLocation->CoverEdge.GetOffset(rLoc);
                 NiPoint3 attackLocation = spCoverLocation->CoverLocation
                                  + spCoverLocation->CoverEdge.EdgeVector
-                                       * (fAttackOffset - spCoverLocation->fCoverOffset);
-                float fOffsetDelta = fabsf(fAttackOffset - fCurrentOffset);
+                                       * (fcoverAttackOffset - spCoverLocation->fCoverOffset);
+                float fdistance = fabsf(fcoverAttackOffset - fcurrentCoverOffset);
                 const NiPoint3* apLoc[1] = { &rLoc };
                 float fLocationDeltaX = apLoc[0]->x - attackLocation.x;
                 float fLocationDeltaY = apLoc[0]->y - attackLocation.y;
 
-                if (fOffsetDelta > fCombatCoverShuffleDistanceMin_uValue_str
+                if (fdistance > fCombatCoverShuffleDistanceMin_uValue_str
                     || fLocationDeltaX * fLocationDeltaX + fLocationDeltaY * fLocationDeltaY
                            > fCombatCoverShuffleDistanceMin_uValue_str * fCombatCoverShuffleDistanceMin_uValue_str)
                 {
-                    bool bForward = fAttackOffset >= fCurrentOffset;
+                    bool bdirection = fcoverAttackOffset >= fcurrentCoverOffset;
                     CombatAnimation anim(pAttacker, CombatAnimation::COVER_SHUFFLE,
-                                         ActionInput::Data::Make(static_cast<unsigned int>(bForward != stance.bMirrored)));
+                                         ActionInput::Data::Make(static_cast<unsigned int>(bdirection != stance.bMirrored)));
                     bool bAnimOk;
-                    if (fCurrentOffset == fAttackOffset) { if (fCurrentOffset == fOffsetDelta) bAnimOk = anim.Check(); else bAnimOk = anim.Check(); } else bAnimOk = anim.Check();
+                    if (fcurrentCoverOffset == fcoverAttackOffset) { if (fcurrentCoverOffset == fdistance) bAnimOk = anim.Check(); else bAnimOk = anim.Check(); } else bAnimOk = anim.Check();
                     if (bAnimOk)
                     {
-                        if (fOffsetDelta >= fCombatCoverShuffleDistanceMax_uValue_str)
-                            fOffsetDelta = fCombatCoverShuffleDistanceMax_uValue_str;
-                        if (!bForward)
-                            fOffsetDelta = -fOffsetDelta;
+                        if (fdistance >= fCombatCoverShuffleDistanceMax_uValue_str)
+                            fdistance = fCombatCoverShuffleDistanceMax_uValue_str;
+                        if (!bdirection)
+                            fdistance = -fdistance;
 
                         attackLocation = spCoverLocation->CoverLocation
                                          + spCoverLocation->CoverEdge.EdgeVector
-                                               * (fOffsetDelta + fCurrentOffset
+                                               * (fdistance + fcurrentCoverOffset
                                                   - spCoverLocation->fCoverOffset);
 
                         if (CombatUtilities::CheckStraightPathFast(
@@ -1045,7 +1045,7 @@ public:
 // src: PC_PDB_2019 0x1411badf0
 float CombatBehaviorContextCover::CalcCoverAdvanceChance() const
 {
-    float fChance = 0.0f;
+    float fchance = 0.0f;
 
     if (spCoverLocation.m_pObject)
     {
@@ -1075,31 +1075,31 @@ float CombatBehaviorContextCover::CalcCoverAdvanceChance() const
         }
 
         if ((reinterpret_cast<uintptr_t>(this) & 1) != 0)
-            fChance = CombatAIFormulas_CalcCoverAdvanceChance(pattacker);
+            fchance = CombatAIFormulas_CalcCoverAdvanceChance(pattacker);
         else
-            fChance = CombatAIFormulas_CalcCoverAdvanceChance(pattacker);
+            fchance = CombatAIFormulas_CalcCoverAdvanceChance(pattacker);
 
-        if (fChance > 0.0f)
+        if (fchance > 0.0f)
         {
             NiPoint3 targetLocation;
             if (CombatBehaviorAccessors::GetCombatState()->GetTargetLastSuspectedLocation(
                     targetLocation))
             {
-                const CombatInventory* const pInventory =
+                const CombatInventory* const pinventory =
                     CombatBehaviorAccessors::GetCombatInventory();
-                const float fDistanceSquared =
+                const float ftargetDistanceSquared =
                     CombatUtilities::CalculateDistanceSquared(pattacker, targetLocation);
-                const float fDetectionRange = pInventory->fDetectionRange;
+                const float fDetectionRange = pinventory->fDetectionRange;
 
-                if (fDistanceSquared > fDetectionRange * fDetectionRange)
+                if (ftargetDistanceSquared > fDetectionRange * fDetectionRange)
                 {
-                    fChance = 1.0f;
+                    fchance = 1.0f;
                 }
                 else
                 {
-                    const float fOptimalRange = pInventory->fOptimalMinRange;
-                    const float fDistance = sqrtf(fDistanceSquared);
-                    fChance *= CombatAIFormulas::Interpolate(
+                    const float fOptimalRange = pinventory->fOptimalMinRange;
+                    const float fDistance = sqrtf(ftargetDistanceSquared);
+                    fchance *= CombatAIFormulas::Interpolate(
                         fDistance
                             / (fOptimalRange < fDetectionRange ? fOptimalRange : fDetectionRange),
                         fCombatCoverAdvanceOptimalRangeMultMin.uValue.f,
@@ -1110,18 +1110,18 @@ float CombatBehaviorContextCover::CalcCoverAdvanceChance() const
             }
 
             if (bAttackLocationInvalid || ucAttackFromCoverFailedCount > 0)
-                fChance = CombatAIFormulas::Approach(
-                    fChance, 1.0f, fCombatCoverAdvanceInvalidAttackFailedBonus.uValue.f);
+                fchance = CombatAIFormulas::Approach(
+                    fchance, 1.0f, fCombatCoverAdvanceInvalidAttackFailedBonus.uValue.f);
             else if (bAttackLocationThreatened)
-                fChance = CombatAIFormulas::Approach(
-                    fChance, 1.0f, fCombatCoverAdvanceThreatenedBonus.uValue.f);
+                fchance = CombatAIFormulas::Approach(
+                    fchance, 1.0f, fCombatCoverAdvanceThreatenedBonus.uValue.f);
         }
 
         if (pHeldAttacker)
             pHeldAttacker->DecRefCount();
     }
 
-    return fChance;
+    return fchance;
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcCoverAdvanceChance
 
@@ -3579,22 +3579,22 @@ template<> SearchNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCove
   float scale = arNode.NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   float cost = this->heuristic(location) * scale;
   if (cost < real_7f7fffff) {
-    SearchNode *parent = arNode.pParentAStarNode ? arNode.pParentAStarNode : &arNode;
+    SearchNode *previousNode = arNode.pParentAStarNode ? arNode.pParentAStarNode : &arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(location.position.distanceSquared(parent->NodeData.position));
-    float segment =
-        this->price(parent->NodeData, location, segmentKey, length);
-    if (segment < real_7f7fffff) {
-      location.distance = parent->NodeData.distance + length;
+        sqrtf(location.position.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        this->price(previousNode->NodeData, location, segmentKey, length);
+    if (fgoalCost < real_7f7fffff) {
+      location.distance = previousNode->NodeData.distance + length;
       ++location.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       SearchNode *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(this->pool)) SearchNode(location);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(this->openList, node);
-      node->pParentAStarNode = parent;
+      node->pParentAStarNode = previousNode;
       node->ParentLink = arNode.ParentLink;
       goalNode = node;
     }
@@ -3758,22 +3758,22 @@ template<> SearchNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCove
   float scale = arNode.NodeData.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   float cost = this->heuristic(location) * scale;
   if (cost < FLT_MAX) {
-    SearchNode *parent = arNode.pParentAStarNode ? arNode.pParentAStarNode : &arNode;
+    SearchNode *previousNode = arNode.pParentAStarNode ? arNode.pParentAStarNode : &arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
-        sqrtf(location.position.distanceSquared(parent->NodeData.position));
-    float segment =
-        this->price(parent->NodeData, location, segmentKey, length);
-    if (segment < real_7f7fffff) {
-      location.distance = parent->NodeData.distance + length;
+        sqrtf(location.position.distanceSquared(previousNode->NodeData.position));
+    float fgoalCost =
+        this->price(previousNode->NodeData, location, segmentKey, length);
+    if (fgoalCost < real_7f7fffff) {
+      location.distance = previousNode->NodeData.distance + length;
       ++location.depth;
-      float accumulated = parent->fCost;
+      float accumulated = previousNode->fCost;
       SearchNode *node =
           ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(this->pool)) SearchNode(location);
-      node->fCost = accumulated + segment;
+      node->fCost = accumulated + fgoalCost;
       node->fHeuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(this->openList, node);
-      node->pParentAStarNode = parent;
+      node->pParentAStarNode = previousNode;
       node->ParentLink = arNode.ParentLink;
       goalNode = node;
     }
@@ -4954,9 +4954,9 @@ bool CombatNavmeshSearchT<
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -5280,9 +5280,9 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover,
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
       NiPoint3 delta = edgeVertexArray[1] - point;
-      float lengthSq = delta.dot(delta);
+      float fvecSquaredLength = delta.dot(delta);
       float projection = (source.NodeData.position - point).dot(delta) /
-                         (lengthSq > real_38d1b717 ? lengthSq : real_38d1b717);
+                         (fvecSquaredLength > real_38d1b717 ? fvecSquaredLength : real_38d1b717);
       if (projection > 1.f)
         projection = 1.f;
       else if (projection < 0.f)
@@ -5590,9 +5590,9 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSe
     } else if (res == CombatPathingGoalPolicy::RESULT_ALTERNATE) {
         pAlternateGoalNode = apNode;
     } else if (res == CombatPathingGoalPolicy::RESULT_RETRY) {
-        StarNode* pLast = pLastSearchedNode;
-        if (CombatPathingGoalPolicyFindFlankCover::RetryGoal(pLast->NodeData, pLast->fHeuristic)) {
-            SearchQueue.AddNode(pLast);
+        StarNode* goalNode = pLastSearchedNode;
+        if (CombatPathingGoalPolicyFindFlankCover::RetryGoal(goalNode->NodeData, goalNode->fHeuristic)) {
+            SearchQueue.AddNode(goalNode);
         }
     }
     return res == CombatPathingGoalPolicy::RESULT_GOAL;
@@ -5878,9 +5878,9 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSe
     } else if (res == CombatPathingGoalPolicy::RESULT_ALTERNATE) {
         pAlternateGoalNode = apNode;
     } else if (res == CombatPathingGoalPolicy::RESULT_RETRY) {
-        StarNode* pLast = pLastSearchedNode;
-        if (CombatPathingGoalPolicyFindFlankCover::RetryGoal(pLast->NodeData, pLast->fHeuristic)) {
-            SearchQueue.AddNode(pLast);
+        StarNode* goalNode = pLastSearchedNode;
+        if (CombatPathingGoalPolicyFindFlankCover::RetryGoal(goalNode->NodeData, goalNode->fHeuristic)) {
+            SearchQueue.AddNode(goalNode);
         }
     }
     return res == CombatPathingGoalPolicy::RESULT_GOAL;
@@ -5976,12 +5976,12 @@ static inline uint32_t Find(Array<BSFastNavmeshEdgeHandle>* arr, uint16_t val) {
 // src: RTTI
 template <class T0, class T1>
 int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
-    int ret = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindFlankCover(this);
+    int eresult = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindFlankCover(this);
     if (this->bTunneled) {
-        Array<BSFastNavmeshEdgeHandle>* p190 = &this->a190;
+        Array<BSFastNavmeshEdgeHandle>* linkArray = &this->a190;
         Array<CombatNavmeshSearchNode>* p178 = &this->a178;
         void* p1a8 = this->a1a8;
-        uint32_t idx = Find(p190, 0xffff);
+        uint32_t idx = Find(linkArray, 0xffff);
         if (idx < (uint32_t)-1) {
             CombatNavmeshSearchNode* arr = p178->data_ptr();
             BSNavmesh* mesh = arr[idx].mesh;
@@ -6011,7 +6011,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
                     tmp2.mesh = (*p178)[0].mesh;
                     tmp2.u08 = 0xffff;
                     tmp2.iEdgeIndex = 0xffff;
-                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(p190, 0, &tmp2);
+                    BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(linkArray, 0, &tmp2);
                 }
                 BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, p178->data_ptr());
                 idx = 1;
@@ -6023,7 +6023,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
             BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(p1a8, elem);
         }
     }
-    return ret;
+    return eresult;
 }
 
 template int CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::UpdateSearchTunnel();

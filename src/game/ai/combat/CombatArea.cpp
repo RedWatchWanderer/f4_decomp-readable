@@ -1306,12 +1306,12 @@ void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGam
         {
             Object2* sub = (Object2*)&apArg1->me8;
             auto t3 = (uint8_t*)sub->m0;
-            Object3* value7 = (Object3*)(t3 + cur2);
+            Object3* areaData = (Object3*)(t3 + cur2);
             BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, (uint8_t*)sub->m0 + cur2, 4, 4, 0);
-            CombatMathUtilities_Save_Shape(apSaveGameBuffer, &value7->m8);
-            auto t2 = value7->ma8;
+            CombatMathUtilities_Save_Shape(apSaveGameBuffer, &areaData->m8);
+            auto t2 = areaData->ma8;
             BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, t2, 0);
-            tmp2 = value7->mb0;
+            tmp2 = areaData->mb0;
             tmp.m_pObject = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&tmp2, &tmp);
             value13 = (Object4*)tmp.m_pObject;
@@ -1392,13 +1392,13 @@ void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGame
         uint64_t remaining = count;
         do
         {
-            Object2* entry = (Object2*)((uint8_t*)(&apThis->HoldAreaArray_pBuffer)[0] + index);
-            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, entry, 4, 4);
-            CombatMathUtilities_Load_Shape(apLoadGameBuffer, &entry->m8);
+            Object2* areaData = (Object2*)((uint8_t*)(&apThis->HoldAreaArray_pBuffer)[0] + index);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, areaData, 4, 4);
+            CombatMathUtilities_Load_Shape(apLoadGameBuffer, &areaData->m8);
             uint32_t formID = 0;
             BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
-            (&entry->ma8)[0] = TESForm_GetFormByNumericID(formID);
-            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &entry->mb0);
+            (&areaData->ma8)[0] = TESForm_GetFormByNumericID(formID);
+            BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &areaData->mb0);
             index += 0xb8;
             --remaining;
         } while (remaining != 0);
@@ -1813,8 +1813,8 @@ void CombatBlackboard::CombatBlackboard_Add_TESObjectREFR(const GroupKey& arKey,
 {
     LockScope scope;
     scope.Enter(&Lock);
-    BindingGroup* group = CombatBlackboard_GetData_TESObjectREFR(arKey);
-    BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&group->bindings, arData.iBits, arData);
+    BindingGroup* set = CombatBlackboard_GetData_TESObjectREFR(arKey);
+    BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&set->bindings, arData.iBits, arData);
     scope.Leave();
 }
 }   // namespace ns_CombatBlackboard_Add_TESObjectREFR
@@ -2380,9 +2380,9 @@ uint64_t CombatBlackboard::CombatBlackboard_Get_TESObjectREFR(uint64_t arKey)
     uint64_t result = 0;
     Entry* found = 0;
     if (Map.Find(arKey, &found)) {
-        uint32_t val = found->value;
-        if (!(val & 0xf0000000)) {
-            result = Stack_pBuffer + val;
+        uint32_t uioffset = found->value;
+        if (!(uioffset & 0xf0000000)) {
+            result = Stack_pBuffer + uioffset;
         }
     }
     return result;
@@ -2660,12 +2660,12 @@ RefHandleSet& CombatBlackboard::GetData<RefHandleSet>(const CombatBlackboardKey<
     BSAutoWriteLock lock(&Lock);
     uint32_t uiOffset = 0;
     if (!Map.m_table.GetAt(&arKey, uiOffset) || (uiOffset & 0xf0000000)) {
-        const uint32_t uiSize = arKey.GetSize();
-        const CombatBehaviorStack::Handle handle = !(uiOffset & 0xf0000000) ? Stack.Allocate(uiSize)
+        const uint32_t uiobjectSize = arKey.GetSize();
+        const CombatBehaviorStack::Handle handle = !(uiOffset & 0xf0000000) ? Stack.Allocate(uiobjectSize)
                                                                              : CombatBehaviorStack::Handle(&Stack, uiOffset & 0x0fffffff);
         uiOffset = handle.uiOffset;
         void* pdata = handle.GetData();
-        memset(pdata, 0, uiSize);
+        memset(pdata, 0, uiobjectSize);
         arKey.Construct(pdata);
         Map.m_table.SetAt(&arKey, uiOffset);
     }
@@ -2841,8 +2841,8 @@ struct HandleSet
 
 void CombatBlackboardUtilities_LoadObject_CombatArea(void* apLoadGameBuffer, HandleSet& arObject)
 {
-    const uint32_t uiCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    const uint32_t isaveGameCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    for (uint32_t i = 0; i < isaveGameCount; ++i) {
         uint32_t uiFormID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &uiFormID);
         TESObjectREFR* refr = (TESObjectREFR*)__RTDynamicCast(TESForm_GetFormByNumericID(uiFormID), 0, TESForm_RTTI_Type_Descriptor, TESObjectREFR_RTTI_Type_Descriptor, 0);
@@ -5232,14 +5232,14 @@ uint32_t BSTArray_Add_CombatAreaHoldPosition(BSTArray* self, const BSTTuple* amV
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o08 = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o10, &functor, self->iAllocSize, 0xb8);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o10, &functor, self->iAllocSize, 0xb8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    BSTTuple* dst = self->pBuffer + idx;
-    if (dst) {
-        dst->First = amValue->First;
-        CombatAreaHoldPosition_Area_ctor(dst->m_o08, amValue->m_o08);
+    BSTTuple* ploc = self->pBuffer + iindex;
+    if (ploc) {
+        ploc->First = amValue->First;
+        CombatAreaHoldPosition_Area_ctor(ploc->m_o08, amValue->m_o08);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatAreaHoldPosition
 
@@ -5355,9 +5355,9 @@ struct BSTArray
 // Builds new entries in place; called by BSTArray<BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition::Area>>::SetSize when the array grows.
 void BSTArray_ConstructDefaultItems_CombatAreaHoldPosition(BSTArray* areas, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    HoldAreaEntry* entry = areas->pBuffer + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++entry)
-        new (entry) HoldAreaEntry();
+    HoldAreaEntry* ploc = areas->pBuffer + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) HoldAreaEntry();
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatAreaHoldPosition
 

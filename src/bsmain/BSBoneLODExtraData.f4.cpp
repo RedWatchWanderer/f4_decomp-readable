@@ -70,18 +70,18 @@ public:
 void BSBoneLODExtraData_LoadBinary(BSBoneLODExtraData* self, NiStream& stream, void* unused3, void* unused4)
 {
     self->NiExtraData::LoadBinary(stream);
-    uint32_t count;
-    stream.m_pkIstr->ReadBytes(&count, 4);
-    if (count != 0)
+    uint32_t uiboneLODCount;
+    stream.m_pkIstr->ReadBytes(&uiboneLODCount, 4);
+    if (uiboneLODCount != 0)
     {
-        self->bones.BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(count);
+        self->bones.BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(uiboneLODCount);
         uint32_t loadedBoneLOD = 0;
         BSFixedString name("");
-        for (uint32_t i = 0; i < count; ++i)
+        for (uint32_t ui = 0; ui < uiboneLODCount; ++ui)
         {
             stream.m_pkIstr->ReadBytes(&loadedBoneLOD, 4);
             NiStream_LoadFixedString(stream, name);
-            BoneLOD* e = &self->bones.data[i];
+            BoneLOD* e = &self->bones.data[ui];
             e->value = loadedBoneLOD;
             BSFixedString_operator_assign(&e->name, &name);
         }

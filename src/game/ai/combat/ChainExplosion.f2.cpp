@@ -97,7 +97,7 @@ bool ChainExplosion::ProcessTarget(float afDelta)
 {
     uint32_t handle = hCurrentTarget;
     BSPointerHandleSmartPointer sptarget;
-    bool result = false;
+    bool bresult = false;
     sptarget.m_pObject = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &sptarget);
 
@@ -111,7 +111,7 @@ bool ChainExplosion::ProcessTarget(float afDelta)
             if (ChainExplosion_FindNextTarget(this))
             {
                 ChainExplosion_LaunchProjectile(this);
-                result = true;
+                bresult = true;
             }
             goto cleanup;
         }
@@ -120,7 +120,7 @@ bool ChainExplosion::ProcessTarget(float afDelta)
         if (fTimer <= 0.0f)
             bWaiting = false;
         else
-            result = true;
+            bresult = true;
 
     cleanup:
         BSHandleRefObject* ref = reinterpret_cast<BSHandleRefObject*>(reinterpret_cast<uint8_t*>(target.actor) + 0x20);
@@ -128,7 +128,7 @@ bool ChainExplosion::ProcessTarget(float afDelta)
             ref->DeleteThis();
     }
 
-    return result;
+    return bresult;
 }
 }   // namespace ns_ChainExplosion_ProcessTarget
 

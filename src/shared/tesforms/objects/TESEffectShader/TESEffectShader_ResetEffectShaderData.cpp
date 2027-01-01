@@ -89,8 +89,8 @@ extern unsigned BlendModeTranslate[], ZTestTranslate[];
 void TESEffectShader_ResetEffectShaderData(const TESEffectShader& form, BSEffectShaderData& arData, NiAVObject* apObject,
                    NiTexture* apTex, NiTexture* apBlockOutTex, NiTexture* apPaletteTex)
 {
-    unsigned fill = form.Data_uiFillColor1;
-    unsigned edge = form.Data_uiEdgeColor;
+    unsigned ufillColor = form.Data_uiFillColor1;
+    unsigned uedgeColor = form.Data_uiEdgeColor;
     if (apTex)
         setTexture(arData.fillTexture, apTex);
     else
@@ -103,8 +103,8 @@ void TESEffectShader_ResetEffectShaderData(const TESEffectShader& form, BSEffect
         setTexture(arData.spBlockOutTexture, apBlockOutTex);
 
     const float channelScale = 1.0f / 255.0f;
-    arData.fill = NiColorA(red(fill), green(fill), blue(fill), 0.0f) * channelScale;
-    arData.RimColor = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
+    arData.fill = NiColorA(red(ufillColor), green(ufillColor), blue(ufillColor), 0.0f) * channelScale;
+    arData.RimColor = NiColorA(red(uedgeColor), green(uedgeColor), blue(uedgeColor), 0.0f) * channelScale;
     arData.fillLevel = form.fillFadeIn == 0.0f && form.fillHold == 0.0f ? form.fillAlpha : 0.0f;
     arData.fBaseRimAlpha = form.edgeFadeIn == 0.0f && form.edgeHold == 0.0f ? form.edgeAlpha : 0.0f;
     arData.offset.x = 0.0f;
@@ -126,7 +126,7 @@ void TESEffectShader_ResetEffectShaderData(const TESEffectShader& form, BSEffect
     arData.bLighting = form.flag(9);
     arData.bAlpha = form.flag(11);
     if (form.flag(4))
-        arData.RimColor = NiColorA(red(edge) - 255.0f, green(edge) - 255.0f, blue(edge) - 255.0f, 0.0f) * channelScale;
+        arData.RimColor = NiColorA(red(uedgeColor) - 255.0f, green(uedgeColor) - 255.0f, blue(uedgeColor) - 255.0f, 0.0f) * channelScale;
     else
-        arData.RimColor = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
+        arData.RimColor = NiColorA(red(uedgeColor), green(uedgeColor), blue(uedgeColor), 0.0f) * channelScale;
 }

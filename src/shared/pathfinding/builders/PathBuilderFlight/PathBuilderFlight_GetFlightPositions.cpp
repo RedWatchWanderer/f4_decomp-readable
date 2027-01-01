@@ -302,8 +302,8 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
             fmaxTurnSpeed = fFlightPathDefaultTurnSpeed;
         if (fspeed < fStep)
             fspeed = fStep;
-        float fMaxAngle = fStep / fspeed * fmaxTurnSpeed;
-        float fMinAngle = fMaxAngle * 0.25f;
+        float fturnSpeed = fStep / fspeed * fmaxTurnSpeed;
+        float fMinAngle = fturnSpeed * 0.25f;
 
         currentRot.FromEulerAnglesZXY(aMovementAngle.z, aMovementAngle.x, aMovementAngle.y);
         currentDirection = GetForward(currentRot);
@@ -313,11 +313,11 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
         kAwayDir.Unitize();
 
         pathPos = aspRequest->GetStartLocation().Location;
-        NiPoint3 kToGoal = aspRequest->GetGoalPoint() - pathPos;
-        float fDistance = kToGoal.UnitizeGetLength();
+        NiPoint3 pathDir = aspRequest->GetGoalPoint() - pathPos;
+        float fDistance = pathDir.UnitizeGetLength();
 
         unsigned int uiInitialSteps;
-        if (fDistance <= fStep && NiACos(currentDirection * -kAwayDir) > fMaxAngle)
+        if (fDistance <= fStep && NiACos(currentDirection * -kAwayDir) > fturnSpeed)
             uiInitialSteps = 2;
         else
             uiInitialSteps = abApplyInitialDir ? 1 : 0;
@@ -325,29 +325,29 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
         unsigned int uiStep = 0;
         bool bContinue = true;
         bool bApproaching = false;
-        unsigned int uiStuck = 0;
+        unsigned int uipathCirclingDestCount = 0;
         while ((fDistance > fStep * 2.0f || uiStep < uiInitialSteps) && bContinue)
         {
             if (uiStep != 0 || uiInitialSteps == 0)
             {
                 if (uiStep >= uiInitialSteps)
-                    targetDir = kToGoal;
+                    targetDir = pathDir;
                 else
                     targetDir = kAwayDir;
                 float fHeading = MovementUtils::ComputeHeadingOffsetBetweenVectors(currentDirection, targetDir);
                 float fPitch = MovementUtils::ComputePitchOffsetBetweenVectors(currentDirection, targetDir);
                 if (fabsf(fHeading) >= fabsf(fPitch))
                 {
-                    fHeading = NiClamp(fHeading, -fMaxAngle, fMaxAngle);
-                    float fRemaining = fMaxAngle - fabsf(fHeading);
+                    fHeading = NiClamp(fHeading, -fturnSpeed, fturnSpeed);
+                    float fRemaining = fturnSpeed - fabsf(fHeading);
                     if (fRemaining < fMinAngle)
                         fRemaining = fMinAngle;
                     fPitch = NiClamp(fPitch, -fRemaining, fRemaining);
                 }
                 else
                 {
-                    fPitch = NiClamp(fPitch, -fMaxAngle, fMaxAngle);
-                    float fRemaining = fMaxAngle - fabsf(fPitch);
+                    fPitch = NiClamp(fPitch, -fturnSpeed, fturnSpeed);
+                    float fRemaining = fturnSpeed - fabsf(fPitch);
                     if (fRemaining < fMinAngle)
                         fRemaining = fMinAngle;
                     fHeading = NiClamp(fHeading, -fRemaining, fRemaining);
@@ -376,11 +376,11 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
                 bInSpace = spSpace->GetMinHeight(pathPos, afRadius, fminHeight);
             }
             fminHeight += afRadius;
-            bool bBelowMin = fminHeight > pathPos.z;
-            if ((aspRequest->GetUseHeightOffset() && bInSpace) || bBelowMin)
+            bool bposToLowC = fminHeight > pathPos.z;
+            if ((aspRequest->GetUseHeightOffset() && bInSpace) || bposToLowC)
             {
                 pathPos.z = fminHeight;
-                if (aspRequest->GetUseHeightOffset() && !bBelowMin)
+                if (aspRequest->GetUseHeightOffset() && !bposToLowC)
                     pathPos.z += BSRandom::Float(aspRequest->GetHeightOffsetMin(), aspRequest->GetHeightOffsetMax());
                 currentDirection = pathPos - kLastPos;
                 currentDirection.Unitize();
@@ -392,18 +392,18 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
             arPositionsA.Add(pathPos);
 
             float fLastDistance = fDistance;
-            kToGoal = aspRequest->GetGoalPoint() - pathPos;
-            fDistance = kToGoal.UnitizeGetLength();
+            pathDir = aspRequest->GetGoalPoint() - pathPos;
+            fDistance = pathDir.UnitizeGetLength();
             if (uiStep >= uiInitialSteps)
             {
                 if (fDistance < fLastDistance)
                     bApproaching = true;
                 if (bApproaching && fDistance >= fLastDistance)
-                    ++uiStuck;
+                    ++uipathCirclingDestCount;
             }
             if (uiStep <= uiInitialSteps)
                 ++uiStep;
-            if ((uiStep >= uiInitialSteps && kAwayDir * -kToGoal < 0.0f) || uiStuck >= 3)
+            if ((uiStep >= uiInitialSteps && kAwayDir * -pathDir < 0.0f) || uipathCirclingDestCount >= 3)
             {
                 ++uiRetries;
                 bContinue = abRetryOnFailureC;
@@ -419,8 +419,8 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
                         fspeed *= 0.75f;
                         if (fspeed < fStep)
                             fspeed = fStep;
-                        fMaxAngle = fStep / fspeed * fmaxTurnSpeed;
-                        fMinAngle = fMaxAngle * 0.25f;
+                        fturnSpeed = fStep / fspeed * fmaxTurnSpeed;
+                        fMinAngle = fturnSpeed * 0.25f;
                         float fStartPitch = aMovementAngle.x;
                         if (bFlightFavorXYCorrectionOnPathFailure_uValue_str == 1)
                             fStartPitch = 0.0f;
@@ -428,11 +428,11 @@ unsigned int PathBuilderFlight::GetFlightPositions(const BSTSmartPointer<Pathing
                         currentDirection = GetForward(currentRot);
                         currentDirection.Unitize();
                         pathPos = aspRequest->GetStartLocation().Location;
-                        kToGoal = aspRequest->GetGoalPoint() - pathPos;
-                        fDistance = kToGoal.UnitizeGetLength();
+                        pathDir = aspRequest->GetGoalPoint() - pathPos;
+                        fDistance = pathDir.UnitizeGetLength();
                         uiStep = 0;
                         ++uiInitialSteps;
-                        uiStuck = 0;
+                        uipathCirclingDestCount = 0;
                         bApproaching = false;
                     }
                 }

@@ -164,11 +164,11 @@ template <class T, class Allocator>
 template <class P0, class P1>
 unsigned int BSTArray<T, Allocator>::Add(P0 aP0, P1 aP1) {
     BSTArrayAllocatorFunctor<Allocator> functor(this);
-    uint32_t index = AddUninitialized(functor, this->capacity, sizeof(T));
-    if (index != 0xFFFFFFFFu) {
-        ConstructItems(index, 1, aP0, aP1);
+    uint32_t iindex = AddUninitialized(functor, this->capacity, sizeof(T));
+    if (iindex != 0xFFFFFFFFu) {
+        ConstructItems(iindex, 1, aP0, aP1);
     }
-    return index;
+    return iindex;
 }
 
 template unsigned int BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::Add<BSPathingLocation, BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> >(BSPathingLocation, BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>);

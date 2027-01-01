@@ -803,17 +803,17 @@ extern "C" void BSTList_Clear_BSResourceReloadManager(BSTList* self)
 {
     BSTListNode_BSResourceReloadManager_MaterialReloadData* node = self->pList;
     if (node != nullptr) {
-        BSTListNode_BSResourceReloadManager_MaterialReloadData* cur = node->pNext;
-        if (cur != node) {
+        BSTListNode_BSResourceReloadManager_MaterialReloadData* pcurrent = node->pNext;
+        if (pcurrent != node) {
             do {
-                BSTListNode_BSResourceReloadManager_MaterialReloadData* next = cur->pNext;
-                BSFixedString_dtor(&cur->unk10);
+                BSTListNode_BSResourceReloadManager_MaterialReloadData* next = pcurrent->pNext;
+                BSFixedString_dtor(&pcurrent->unk10);
                 if (MemoryManager_Instance_uiinitFence != 2U) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
-                cur = next;
-            } while (cur != self->pList);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, false);
+                pcurrent = next;
+            } while (pcurrent != self->pList);
         }
         BSTListNode_BSResourceReloadManager_MaterialReloadData* head = self->pList;
         head->pPrev = head;

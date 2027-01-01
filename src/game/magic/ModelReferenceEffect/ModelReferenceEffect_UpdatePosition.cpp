@@ -509,7 +509,7 @@ void ModelReferenceEffect::UpdatePosition()
             UpdateParentCell(spArtObject3D);
             if (pkTarget3D)
             {
-                NiPoint3 kSourcePoint; // Q14: keep the source point separate from the two aim endpoints.
+                NiPoint3 position; // Q14: keep the source point separate from the two aim endpoints.
                 bool bUseAimLocation = false;
                 if (pkTargetActor && (ptargethandle->IsDead(false) || pkTargetActor->IsKnockedOut()))
                 {
@@ -533,35 +533,35 @@ void ModelReferenceEffect::UpdatePosition()
                             }
                         }
                     }
-                    kSourcePoint = pkTarget3D->m_kWorld.m_Translate;
+                    position = pkTarget3D->m_kWorld.m_Translate;
                     if (bUseAimLocation)
-                        kSourcePoint.z += -64.0f;
+                        position.z += -64.0f;
                 }
                 else
                 {
                     if (pController && pController->GetUseSourcePosition())
                     {
-                        kSourcePoint = pController->GetSourcePosition();
+                        position = pController->GetSourcePosition();
                     }
                     else
                     {
                         if (ptargethandle->data.pObjectReference &&
                             ptargethandle->data.pObjectReference->cFormType == 0x20)
                         {
-                            kSourcePoint.x = pkTarget3D->m_kWorldBound.m_kCenter.x;
-                            kSourcePoint.y = pkTarget3D->m_kWorldBound.m_kCenter.y;
+                            position.x = pkTarget3D->m_kWorldBound.m_kCenter.x;
+                            position.y = pkTarget3D->m_kWorldBound.m_kCenter.y;
                         }
                         else
                         {
-                            kSourcePoint.x = pkTarget3D->m_kWorld.m_Translate.x;
-                            kSourcePoint.y = pkTarget3D->m_kWorld.m_Translate.y;
+                            position.x = pkTarget3D->m_kWorld.m_Translate.x;
+                            position.y = pkTarget3D->m_kWorld.m_Translate.y;
                         }
-                        kSourcePoint.z = pkTarget3D->m_kWorld.m_Translate.z;
+                        position.z = pkTarget3D->m_kWorld.m_Translate.z;
                     }
                 }
                 if (spArtObject3D)
                 {
-                    spArtObject3D->m_kLocal.m_Translate = kSourcePoint;
+                    spArtObject3D->m_kLocal.m_Translate = position;
                     spArtObject3D->m_kLocal.m_Rotate = pkTarget3D->m_kLocal.m_Rotate;
                 }
             }

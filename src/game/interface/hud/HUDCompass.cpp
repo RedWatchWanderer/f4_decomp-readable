@@ -466,10 +466,10 @@ uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDCompassDirectionMarker(PointerArray
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSGFxShaderFXTarget_HUDCompassDirectionMarker
 
@@ -487,10 +487,10 @@ uint32_t BSTArray_Add_unique_ptr_HUDCompassDirectionMarker(PointerArray* array, 
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_HUDCompassDirectionMarker
 
@@ -522,14 +522,14 @@ struct EntryArray
 uint32_t EntryArray::BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_HUDCompassMarker(ArrayEntry* aP0)
 {
     ArrayAllocatorCall allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
-    uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
-    if (index != uint32_t(-1))
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
+    if (iindex != uint32_t(-1))
     {
-        ArrayEntry** slot = entries + index;
+        ArrayEntry** slot = entries + iindex;
         if (slot)
             *slot = aP0;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_HUDCompassMarker
 
@@ -547,10 +547,10 @@ uint32_t BSTArray_Add_HUDCompassMarker(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_HUDCompassMarker
 
@@ -2403,15 +2403,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_ShowingLongSubtitleEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ShowingLongSubtitleEvent
 
@@ -2426,15 +2426,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_ShowingLongSubtitleEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingLongSubtitleEvent_BSTArrayHeapAllocator_Add
 
@@ -2462,9 +2462,9 @@ uint32_t BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Add(ScrapPointerArray* 
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + index) void*(amValue);
-    return index;
+    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + iindex) void*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Add
 
@@ -2955,9 +2955,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
     if (abFreeMemory) {
         while (pAvail != nullptr) {
-            Page* nextFree = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = nextFree;
+            pAvail = pnext;
         }
     }
 }
@@ -3996,10 +3996,10 @@ void* PoolAlloc(BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x38;
-    return result;
+    pool->pCurrAddPos = presult + 0x38;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve
 

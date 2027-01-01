@@ -2786,22 +2786,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_SayOnceTimeStampStruct() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -2878,22 +2878,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_QuestTargetArray() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -2955,19 +2955,19 @@ void BSTScatterTableBase_Rehash_CrimeGoldStruct(Table_BSTScatterTableBase_Rehash
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* entries = (BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* entries = (BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -3049,22 +3049,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_FriendshipFactionsStruct() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -3141,22 +3141,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_StolenItemValueStruct() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -3234,22 +3234,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_PlayerCharacter() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -3302,7 +3302,7 @@ void  ScrapHeap_Deallocate(void* allocator, void* block);
 void BSTScatterTableBase_Rehash_PlayerCharacter_2(BSTScatterTableBase* table)
 {
     uint32_t uioldsize = table->uiSize;
-    HashBucket* oldBuckets = table->pTable;
+    HashBucket* poldTable = table->pTable;
     uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     void* block = ScrapHeap_Allocate(table->pThreadScrapHeap, newCapacity * sizeof(HashBucket), 0x10);
@@ -3321,17 +3321,17 @@ void BSTScatterTableBase_Rehash_PlayerCharacter_2(BSTScatterTableBase* table)
         }
     }
 
-    if (oldBuckets) {
-        HashBucket* node = oldBuckets;
+    if (poldTable) {
+        HashBucket* pentry = poldTable;
         while (uioldsize--) {
-            if (node->chain) {
+            if (pentry->chain) {
                 uint32_t bucket;
-                BSCRC32_GenerateCRC_2(&bucket, node->hash, 0);
-                BSTScatterTableKernel_SetAt_PlayerCharacter_4(table, table->pTable, bucket, node);
+                BSCRC32_GenerateCRC_2(&bucket, pentry->hash, 0);
+                BSTScatterTableKernel_SetAt_PlayerCharacter_4(table, table->pTable, bucket, pentry);
             }
-            node = (HashBucket*)((char*)node + sizeof(HashBucket));
+            pentry = (HashBucket*)((char*)pentry + sizeof(HashBucket));
         }
-        ScrapHeap_Deallocate(table->pThreadScrapHeap, oldBuckets);
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PlayerCharacter_2
@@ -3987,10 +3987,10 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct(Scatter
     if (pCurr == nullptr)
         goto finish;
 
-    ScatterEntry* pNext = pCurr->pNext;
-    if (pNext != nullptr)
+    ScatterEntry* pfree = pCurr->pNext;
+    if (pfree != nullptr)
     {
-        if (pNext == self->pTerminator)
+        if (pfree == self->pTerminator)
         {
             unsigned int crc;
             BSCRC32_GenerateCRC_2(crc, pCurr->Key, 0);
@@ -4009,18 +4009,18 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct(Scatter
                 }
                 entry->pNext = self->pTerminator;
             }
-            pNext = pCurr;
+            pfree = pCurr;
             ++pCurr;
         }
         else
         {
-            pCurr->Key = pNext->Key;
-            pCurr->Value = pNext->Value;
-            pCurr->pNext = pNext->pNext;
-            if (pNext < pCurr)
+            pCurr->Key = pfree->Key;
+            pCurr->Value = pfree->Value;
+            pCurr->pNext = pfree->pNext;
+            if (pfree < pCurr)
                 ++pCurr;
         }
-        pNext->pNext = nullptr;
+        pfree->pNext = nullptr;
         ++self->uiFree;
     }
 
@@ -5301,15 +5301,15 @@ void BSTAnimationGraphDataChannel::BSTAnimationGraphDataChannel_ResetImpl_Player
 // @f4 0x140ef4440  bscore/BSTScatterTable.h:151
 uint32_t BSTScatterTableKernel_RoundUp_BSPointerHandle(uint32_t count)
 {
-    uint32_t result = 1;
-    uint32_t attempts = result + 30;
-    if (count > result)
+    uint32_t uiresult = 1;
+    uint32_t uicnt = uiresult + 30;
+    if (count > uiresult)
     {
-        while (attempts-- != 0 && (result += result) < count)
+        while (uicnt-- != 0 && (uiresult += uiresult) < count)
         {
         }
     }
-    return result;
+    return uiresult;
 }
 
 // @f4 0x140ef4470  bscore/BSTScatterTable.h:1619
@@ -6165,24 +6165,24 @@ struct UintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool UintArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(uint) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(uint) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize
 
@@ -6200,24 +6200,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize
 
@@ -6235,24 +6235,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize
 
@@ -6362,7 +6362,7 @@ template <>
 bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
     typedef BGSInstancedQuestObjective T;
-    bool bResult = true;
+    bool bres = true;
     if (!aiNewSize)
     {
         if (this->data)
@@ -6373,15 +6373,15 @@ bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::SetSize(unsign
     }
     else if (aiNewSize == size)
     {
-        bResult = true;
+        bres = true;
     }
     else if (aiNewSize > this->capacity)
     {
         if (!this->capacity)
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         else
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        if (bResult)
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+        if (bres)
             ConstructItems(size, aiNewSize - size);
     }
     else if (aiNewSize < size)
@@ -6392,9 +6392,9 @@ bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::SetSize(unsign
     {
         ConstructItems(size, aiNewSize - size);
     }
-    if (bResult)
+    if (bres)
         size = aiNewSize;
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_SetSize
 

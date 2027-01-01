@@ -262,11 +262,11 @@ void TESObjectREFR::TESObjectREFRSync_Add_BSPointerHandle(void* ahSource, NiAVOb
     Target* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahSource, &found);
     Target* target = found;
-    NiAVObject* source = named;
-    if (!source && target)
-        source = target->Get3D();
-    if (source)
-        name = source->IsNode();
+    NiAVObject* psourceAV = named;
+    if (!psourceAV && target)
+        psourceAV = target->Get3D();
+    if (psourceAV)
+        name = psourceAV->IsNode();
     TESObjectREFRSync_Add_NiTransform(target, name, NiTransform_IDENTITY, named == 0);
     if (target)
         target->handle.release();
@@ -367,14 +367,14 @@ bool Add(TESObjectREFR* apTarget, TESObjectREFR* apSource, NiAVObject* apSourceO
     if (!apSource || !apTarget)
         return false;
 
-    NiAVObject* pTarget3D = apTarget->Get3D(false);
-    if (pTarget3D) {
-        bool bsuccess = REFRSyncController::Add(apTarget->GetHandle(), pTarget3D, apSource->GetHandle(), apSourceObject,
+    NiAVObject* ptargetAV = apTarget->Get3D(false);
+    if (ptargetAV) {
+        bool bsuccess = REFRSyncController::Add(apTarget->GetHandle(), ptargetAV, apSource->GetHandle(), apSourceObject,
                                               arOffsetC, abSyncWithRigidBody, true) != 0;
 
-        NiAVObject* pFirstPerson3D = apTarget->Get3D(true);
-        if (pFirstPerson3D && pFirstPerson3D != pTarget3D) {
-            if (bsuccess && REFRSyncController::Add(apTarget->GetHandle(), pFirstPerson3D, apSource->GetHandle(),
+        NiAVObject* ptargetAV2 = apTarget->Get3D(true);
+        if (ptargetAV2 && ptargetAV2 != ptargetAV) {
+            if (bsuccess && REFRSyncController::Add(apTarget->GetHandle(), ptargetAV2, apSource->GetHandle(),
                                                   apSourceObject, arOffsetC, abSyncWithRigidBody, false))
                 return true;
             return false;
@@ -907,18 +907,18 @@ namespace BSVisit
         NiAVObject* apAVObject, BSVisitControl (&visitor)(NiAVObject*))
     {
         BSVisitControl econtrol = Continue;
-        unsigned int index = 0;
+        unsigned int i = 0;
         if (apAVObject) {
             econtrol = visitor(apAVObject);
             if (econtrol == SkipChildren) {
                 econtrol = Continue;
-            } else if (NiNode* node = apAVObject->IsNode()) {
-                const unsigned int icount = node->m_kChildren.m_usSize;
-                for (; index < icount; ++index) {
+            } else if (NiNode* pnode = apAVObject->IsNode()) {
+                const unsigned int icount = pnode->m_kChildren.m_usSize;
+                for (; i < icount; ++i) {
                     if (econtrol == Stop)
                         break;
 
-                    NiAVObject* child = node->m_kChildren.m_pBase[index].m_pObject;
+                    NiAVObject* child = pnode->m_kChildren.m_pBase[i].m_pObject;
                     econtrol = TraverseScenegraphAVObjects(child, visitor);
                 }
             }

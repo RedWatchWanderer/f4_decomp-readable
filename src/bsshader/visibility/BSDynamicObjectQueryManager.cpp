@@ -2142,9 +2142,9 @@ uint32_t ScrapEntryArray::BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrap
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(QueryData));
-    new (static_cast<QueryData*>(data) + index) QueryData(amValue);
-    return index;
+    uint32_t iindex = AddUninitialized(functor, currentCapacity, sizeof(QueryData));
+    new (static_cast<QueryData*>(data) + iindex) QueryData(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add
 
@@ -2311,9 +2311,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail) {
-            Page* nxt = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
-            pAvail = nxt;
+            pAvail = pnext;
         }
     }
 }
@@ -2395,9 +2395,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail) {
-            Page* nxt = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
-            pAvail = nxt;
+            pAvail = pnext;
         }
     }
 }
@@ -2880,10 +2880,10 @@ void* PoolAlloc(BSTObjectArena* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x10;
-    return result;
+    pool->pCurrAddPos = presult + 0x10;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_AddFadeNodeToLightTask
 
@@ -2940,10 +2940,10 @@ void* PoolAlloc(BSTObjectArena* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x8;
-    return result;
+    pool->pCurrAddPos = presult + 0x8;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_RemoveFencedLightsTask
 

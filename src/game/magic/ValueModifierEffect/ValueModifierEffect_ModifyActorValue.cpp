@@ -116,12 +116,12 @@ void ValueModifierEffect::ModifyActorValue(
   if (!apOverrideActorValue)
     apOverrideActorValue = pWhichActorValue;
   bool bprimaryAV = pWhichActorValue == apOverrideActorValue;
-  float before =
+  float fstartAV =
       bprimaryAV ? apActor->GetActorValue(*apOverrideActorValue) : 0.0f;
   bool player = apActor == TESObjectREFR_pPlayerRefr;
   bool radiation =
       ActorValue::QInstance().pRADS == apOverrideActorValue && afModifier > 0;
-  int type = pSpell ? pSpell->methods->GetSpellType(pSpell) : 14;
+  int espellType = pSpell ? pSpell->methods->GetSpellType(pSpell) : 14;
   if (radiation) {
     NiPointer<TESObjectREFR> actor(apActor);
     const ActorValueInfo *ingestion = ActorValue::QInstance().pRAD_INGESTION_RESISTANCE;
@@ -130,13 +130,13 @@ void ValueModifierEffect::ModifyActorValue(
     TESObjectREFR_Events_SendRadiationDamage(actor, ingested);
   }
   if (player && ActiveEffect_QEffectSetting(this)->Recovers() &&
-      (type == 4 ||
-       (type == 6 && pSpell->methods->GetCastingType(pSpell) == 0) ||
-       (type == 7 && !pSpell->methods->IsPoison(pSpell) &&
+      (espellType == 4 ||
+       (espellType == 6 && pSpell->methods->GetCastingType(pSpell) == 0) ||
+       (espellType == 7 && !pSpell->methods->IsPoison(pSpell) &&
         (ActorValue::QInstance().pHEALTH == apOverrideActorValue ||
          apOverrideActorValue->eAVType == 1)))) {
     if (ActorValue::QInstance().pHEALTH == apOverrideActorValue && afModifier < 0) {
-      float after = before + afModifier;
+      float after = fstartAV + afModifier;
       if (after <= 0) {
         const ActorValueInfo &health = *ActorValue::QInstance().pHEALTH;
         apActor->RestoreActorValue(health, 1.0f - after);
@@ -177,5 +177,5 @@ void ValueModifierEffect::ModifyActorValue(
   }
   if (bprimaryAV)
     fLastAVDelta =
-        apActor->GetActorValue(*apOverrideActorValue) - before;
+        apActor->GetActorValue(*apOverrideActorValue) - fstartAV;
 }

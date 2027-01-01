@@ -188,21 +188,21 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* apManager, ImageSpaceEffectP
 
     // the blur effects of each kind are ordered by radius
     int iblurRadius = iRadius - 1;
-    int horizontal = (bHDRPass || bComputeShader) ? ImageSpaceManager::EFFECT_SHADER_BLUR_START
+    int ixshaderstart = (bHDRPass || bComputeShader) ? ImageSpaceManager::EFFECT_SHADER_BLUR_START
                                                   : ImageSpaceManager::EFFECT_SHADER_NONHDR_BLUR_START;
-    int vertical = bBrightPass ? ImageSpaceManager::EFFECT_SHADER_BRIGHTPASS_BLUR_START : horizontal;
+    int iyshaderstart = bBrightPass ? ImageSpaceManager::EFFECT_SHADER_BRIGHTPASS_BLUR_START : ixshaderstart;
     if (bComputeShader)
     {
-        horizontal += ImageSpaceManager::EFFECT_SHADER_CS_H_START - ImageSpaceManager::EFFECT_SHADER_BLUR_START;
-        vertical += bBrightPass ? ImageSpaceManager::EFFECT_SHADER_BRIGHTPASS_CS_V_START -
+        ixshaderstart += ImageSpaceManager::EFFECT_SHADER_CS_H_START - ImageSpaceManager::EFFECT_SHADER_BLUR_START;
+        iyshaderstart += bBrightPass ? ImageSpaceManager::EFFECT_SHADER_BRIGHTPASS_CS_V_START -
                                       ImageSpaceManager::EFFECT_SHADER_BRIGHTPASS_BLUR_START
                                 : ImageSpaceManager::EFFECT_SHADER_CS_V_START -
                                       ImageSpaceManager::EFFECT_SHADER_BLUR_START;
     }
     ImageSpaceManager::ImageSpaceEffectEnum verticalEffect =
-        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(vertical + iblurRadius);
-    ImageSpaceManager::ImageSpaceEffectEnum horizontalEffect =
-        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(horizontal + iblurRadius);
+        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(iyshaderstart + iblurRadius);
+    ImageSpaceManager::ImageSpaceEffectEnum xshader =
+        static_cast<ImageSpaceManager::ImageSpaceEffectEnum>(ixshaderstart + iblurRadius);
 
     ImageSpaceShaderParam* verticalParam = new ImageSpaceShaderParam;
     BSImagespaceShader* verticalShader = static_cast<BSImagespaceShader*>(
@@ -220,7 +220,7 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* apManager, ImageSpaceEffectP
 
     ImageSpaceShaderParam* horizontalParam = new ImageSpaceShaderParam;
     BSImagespaceShader* horizontalShader = static_cast<BSImagespaceShader*>(
-        apManager->GetEffect(horizontalEffect));
+        apManager->GetEffect(xshader));
     horizontalShader->SetDynamicResolution(false);
     horizontalParam->ResizeConstantGroup(horizontalShader->QVertexConstantGroupCount(),
                                          horizontalShader->QPixelConstantGroupCount());

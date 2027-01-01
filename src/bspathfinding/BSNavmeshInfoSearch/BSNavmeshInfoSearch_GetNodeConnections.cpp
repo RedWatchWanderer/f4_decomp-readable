@@ -326,7 +326,7 @@ extern const float real_40400000; // cost multiplier outside the preferred range
 // src: PC_PDB_2019 0x1424fbb00
 bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aRetNodes) {
     const BSNavmeshInfo *pInfo = apNode->NodeData;
-    float fNodeCost = apNode->fCost;
+    float fparentCost = apNode->fCost;
     // Q14: Read dynamic mesh count before the preference clamp to match addition order
     unsigned short dynamicCount = static_cast<unsigned short>(pInfo->AdjacentDynamicMeshesA.size);
     float fPreferred = 1.0f - pInfo->fPreferredPercent;
@@ -344,7 +344,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
         const NiPoint3 &to = pOther == pGoalMesh ? GoalLocation : pOther->ApproxLocation;
         float fMultiplier = i >= pInfo->usPreferredStartIndex ? 1.0f : real_40400000;
         unsigned __int64 key = reinterpret_cast<unsigned __int64>(pOther);
-        float fCost = (to - from).Length() * fPreferred * fMultiplier + fNodeCost;
+        float fCost = (to - from).Length() * fPreferred * fMultiplier + fparentCost;
         Node *pnode;
         switch (GetOrCreateAStarNode(key, fCost, pnode)) {
         case Created:
@@ -399,7 +399,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
                 NiPoint3 fromDoor = to - otherSideDoorLoc.Location;
                 fdoorAdditionalCost += spdoorToCheck->GetTraversalCost();
                 unsigned __int64 key = reinterpret_cast<unsigned __int64>(pOther);
-                float fCost = toDoor.Length() * real_40400000 + fNodeCost + fromDoor.Length() * real_40400000 +
+                float fCost = toDoor.Length() * real_40400000 + fparentCost + fromDoor.Length() * real_40400000 +
                               fdoorAdditionalCost;
                 Node *pnode;
                 switch (GetOrCreateAStarNode(key, fCost, pnode)) {

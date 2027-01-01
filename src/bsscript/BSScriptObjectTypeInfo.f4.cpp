@@ -137,13 +137,13 @@ void ObjectTypeInfo::ConstructObjectMemberVars(Variable* apVars) const
     MemoryContextScope kScope(0x14);
     InitObjectMembersFunctor functor(apVars);
     ForEachVariable(functor, kParentsFirst);
-    for (const ObjectTypeInfo* pType = this; pType && pType->eLinkedValid == kLinkedValid; pType = pType->pParentTypeInfo) {
-        uint32_t uiCount = pType->uiInitialValueCount;
-        if (uiCount) {
-            InitialValue* pIter = pType->GetInitialValueIter();
-            InitialValue* pEnd = pIter + uiCount;
-            for (; pIter != pEnd; ++pIter)
-                apVars[pIter->uiVariableIndex].Assign(pIter->kValue);
+    for (const ObjectTypeInfo* ptype = this; ptype && ptype->eLinkedValid == kLinkedValid; ptype = ptype->pParentTypeInfo) {
+        uint32_t uicount = ptype->uiInitialValueCount;
+        if (uicount) {
+            InitialValue* piv = ptype->GetInitialValueIter();
+            InitialValue* pEnd = piv + uicount;
+            for (; piv != pEnd; ++piv)
+                apVars[piv->uiVariableIndex].Assign(piv->kValue);
         }
     }
 }
@@ -245,24 +245,24 @@ private:
 unsigned int ObjectTypeInfo::GetVariableIndex(const BSFixedString& asName) const
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
-    unsigned int uiIndex = (unsigned int)-1;
-    for (const ObjectTypeInfo* pType = this; pType && pType->eLinkedValid == 3; pType = pType->pParentTypeInfo.pPtr)
+    unsigned int uiresult = (unsigned int)-1;
+    for (const ObjectTypeInfo* pinfo = this; pinfo && pinfo->eLinkedValid == 3; pinfo = pinfo->pParentTypeInfo.pPtr)
     {
         const char* pName = asName.QString();
-        const VariableInfo* pVariable = pType->BinarySearch(pType->GetVariableIter(), pType->uiVariableCount, pName);
+        const VariableInfo* pVariable = pinfo->BinarySearch(pinfo->GetVariableIter(), pinfo->uiVariableCount, pName);
         if (pVariable)
         {
-            unsigned int uiLocalIndex = (unsigned int)(pVariable - pType->GetVariableIter());
+            unsigned int uiLocalIndex = (unsigned int)(pVariable - pinfo->GetVariableIter());
             unsigned int uiParentCount = 0;
-            for (const ObjectTypeInfo* pParent = pType->pParentTypeInfo.pPtr; pParent && pParent->eLinkedValid == 3;
+            for (const ObjectTypeInfo* pParent = pinfo->pParentTypeInfo.pPtr; pParent && pParent->eLinkedValid == 3;
                  pParent = pParent->pParentTypeInfo.pPtr)
             {
                 uiParentCount += pParent->uiVariableCount;
             }
-            uiIndex = uiParentCount + uiLocalIndex;
+            uiresult = uiParentCount + uiLocalIndex;
         }
     }
-    return uiIndex;
+    return uiresult;
 }
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetVariableIndex
@@ -949,21 +949,21 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::NamedStateInfo >(NamedS
     NamedStateInfo* middle = apBase + static_cast<int>(auiCount / 2);
     const char* pivot = BSFixedString_QString(&middle->name);
     BSSwap_BSScript_ObjectTypeInfo_NamedStateInfo(apBase, middle);
-    NamedStateInfo* left = apBase + 1;
-    NamedStateInfo* right = apBase + auiCount - 1;
+    NamedStateInfo* pleft = apBase + 1;
+    NamedStateInfo* pright = apBase + auiCount - 1;
     for (;;) {
-        while (_stricmp(pivot, BSFixedString_QString(&right->name)) < 0)
-            --right;
-        while (left < right && _stricmp(pivot, BSFixedString_QString(&left->name)) > 0)
-            ++left;
-        if (left >= right)
+        while (_stricmp(pivot, BSFixedString_QString(&pright->name)) < 0)
+            --pright;
+        while (pleft < pright && _stricmp(pivot, BSFixedString_QString(&pleft->name)) > 0)
+            ++pleft;
+        if (pleft >= pright)
             break;
-        NamedStateInfo temporary(*right);
-        *right = *left;
-        *left = temporary;
+        NamedStateInfo temporary(*pright);
+        *pright = *pleft;
+        *pleft = temporary;
     }
-    BSSwap_BSScript_ObjectTypeInfo_NamedStateInfo(apBase, right);
-    unsigned partition = static_cast<unsigned>(right - apBase);
+    BSSwap_BSScript_ObjectTypeInfo_NamedStateInfo(apBase, pright);
+    unsigned partition = static_cast<unsigned>(pright - apBase);
     if (partition >= 2)
         QuickSortRecursive(apBase, partition);
     if (auiCount - partition > 2)
@@ -1001,16 +1001,16 @@ template<>
 void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::VariableInfo >(VariableInfo* apBase, unsigned auiCount)
 {
     if (auiCount == 2) {
-        const char* leftName = BSFixedString_QString(&apBase[0].name);
-        const char* rightName = BSFixedString_QString(&apBase[1].name);
-        if (_stricmp(leftName, rightName) > 0)
+        const char* p0 = BSFixedString_QString(&apBase[0].name);
+        const char* p1 = BSFixedString_QString(&apBase[1].name);
+        if (_stricmp(p0, p1) > 0)
             BSSwap_BSScript_ObjectTypeInfo_VariableInfo(apBase, apBase + 1);
         return;
     }
 
-    int midpoint = auiCount / 2;
-    const char* pivot = BSFixedString_QString(&apBase[midpoint].name);
-    BSSwap_BSScript_ObjectTypeInfo_VariableInfo(apBase, &apBase[midpoint]);
+    int uimid = auiCount / 2;
+    const char* pivot = BSFixedString_QString(&apBase[uimid].name);
+    BSSwap_BSScript_ObjectTypeInfo_VariableInfo(apBase, &apBase[uimid]);
     VariableInfo* left = apBase + 1;
     VariableInfo* right = apBase + auiCount - 1;
     for (;;) {
@@ -1126,11 +1126,11 @@ uint32_t BSTArray<BSFixedString, BSScrapArrayAllocator>::Add()
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(data) + index) BSFixedString();
+    if (iindex != 0xFFFFFFFF) {
+        new (static_cast<BSFixedString*>(data) + iindex) BSFixedString();
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BSScriptObjectTypeInfo

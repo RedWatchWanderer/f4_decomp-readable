@@ -137,10 +137,10 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
     m_uiDefaultPoolSize = usMaxNumParticles;
   m_kPools.SetSize(uiNumGenerations);
   for (unsigned int uiLoop = 0; uiLoop < uiNumGenerations; uiLoop++) {
-    NiTObjectArray<NiPointer<NiAVObject> > *pool =
+    NiTObjectArray<NiPointer<NiAVObject> > *pkPool =
         new NiTObjectArray<NiPointer<NiAVObject> >;
-    pool->SetSize(m_uiDefaultPoolSize);
-    m_kPools.SetAt(uiLoop, pool);
+    pkPool->SetSize(m_uiDefaultPoolSize);
+    m_kPools.SetAt(uiLoop, pkPool);
   }
 }
 }   // namespace ns_NiMeshPSysData_ctor_ushort
@@ -530,9 +530,9 @@ public:
 void NiMeshPSysData::SetActiveVertexCount(unsigned short usActive)
 {
     NiPointer<NiAVObject> spremoved;
-    for (unsigned short i = usActive; i < m_usActive; i++)
+    for (unsigned short us = usActive; us < m_usActive; us++)
     {
-        m_spParticleMeshes.m_pObject->DetachChildAt(i, spremoved);
+        m_spParticleMeshes.m_pObject->DetachChildAt(us, spremoved);
         NiObjectGarbage::Add(spremoved);
     }
     m_usActive = usActive <= m_usVertices ? usActive : m_usVertices;

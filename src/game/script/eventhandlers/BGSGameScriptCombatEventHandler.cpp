@@ -635,20 +635,20 @@ namespace GameScript
 bool GameScript::CombatEventHandler::ValidHitCauseFilter(unsigned __int64 ahFilter)
 {
     BSScript::IObjectHandlePolicy& rhandlePolicy = pVM->GetObjectHandlePolicy();
-    bool bValid = ahFilter == rhandlePolicy.EmptyHandle();
-    if (!bValid) {
-        TESForm* pForm = (TESForm*)rhandlePolicy.GetObjectForHandle(0, ahFilter);
-        if (pForm) {
-            int type = pForm->formType;
-            bValid = type == TESForm::kFLST || type == TESForm::kKYWD || type == TESForm::kFACT || pForm->IsBoundObject() ||
-                pForm->IsReference() != 0;
+    bool bretVal = ahFilter == rhandlePolicy.EmptyHandle();
+    if (!bretVal) {
+        TESForm* pform = (TESForm*)rhandlePolicy.GetObjectForHandle(0, ahFilter);
+        if (pform) {
+            int uiformType = pform->formType;
+            bretVal = uiformType == TESForm::kFLST || uiformType == TESForm::kKYWD || uiformType == TESForm::kFACT || pform->IsBoundObject() ||
+                pform->IsReference() != 0;
         } else {
             unsigned int ehandleType = 0;
             if (rhandlePolicy.GetHandleType(ahFilter, ehandleType))
-                bValid = ehandleType == 0xa1 || ehandleType == 0xa5;
+                bretVal = ehandleType == 0xa1 || ehandleType == 0xa5;
         }
     }
-    return bValid;
+    return bretVal;
 }
 }   // namespace ns_GameScript_CombatEventHandler_ValidHitCauseFilter
 
@@ -672,9 +672,9 @@ bool CombatEventHandler::ValidHitSourceFilter(const TESForm* apFilter)
 {
     bool bretVal = apFilter == 0;
     if (!bretVal) {
-        const unsigned int type = apFilter->cFormType;
-        bretVal = type == kFLST || type == kKYWD || type == kENCH || type == kSPEL ||
-                type == kINGR || type == kWEAP || type == kALCH || type == kEXPL;
+        const unsigned int uiformType = apFilter->cFormType;
+        bretVal = uiformType == kFLST || uiformType == kKYWD || uiformType == kENCH || uiformType == kSPEL ||
+                uiformType == kINGR || uiformType == kWEAP || uiformType == kALCH || uiformType == kEXPL;
     }
     return bretVal;
 }
@@ -698,8 +698,8 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidHitProjectileFilter(
 	bool bretVal = !apFilter;
 	if (!bretVal)
 	{
-		int type = apFilter->cFormType;
-		bretVal = type == 0x5E || type == 4 || type == 0x33;
+		int uiformType = apFilter->cFormType;
+		bretVal = uiformType == 0x5E || uiformType == 4 || uiformType == 0x33;
 	}
 	return bretVal;
 }
@@ -1035,23 +1035,23 @@ struct CombatEventHandler
 bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyCasterFilter(uint64_t ahFilter)
 {
     BSScript::IObjectHandlePolicy* rhandlePolicy = pVM->GetObjectHandlePolicy();
-    bool result = ahFilter == rhandlePolicy->EmptyHandle();
-    if (!result)
+    bool bretVal = ahFilter == rhandlePolicy->EmptyHandle();
+    if (!bretVal)
     {
-        TESForm* form = rhandlePolicy->GetObjectForHandle(0, ahFilter);
-        if (form)
+        TESForm* pform = rhandlePolicy->GetObjectForHandle(0, ahFilter);
+        if (pform)
         {
-            uint32_t type = form->formType;
-            result = type == 0x5e || type == 4 || type == 0xe || form->IsBoundObject() || form->Slot50() != 0;
+            uint32_t uiformType = pform->formType;
+            bretVal = uiformType == 0x5e || uiformType == 4 || uiformType == 0xe || pform->IsBoundObject() || pform->Slot50() != 0;
         }
         else
         {
             uint32_t ehandleType = 0;
             if (rhandlePolicy->GetHandleType(ahFilter, ehandleType))
-                result = ehandleType == 0xa1 || ehandleType == 0xa5;
+                bretVal = ehandleType == 0xa1 || ehandleType == 0xa5;
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_GameScript_CombatEventHandler_ValidMagicEffectApplyCasterFilter
 
@@ -1072,8 +1072,8 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyEffe
 	bool bretVal = !apFilter;
 	if (!bretVal)
 	{
-		int type = apFilter->cFormType;
-		bretVal = type == 0x5E || type == 4 || type == 0x15;
+		int uiformType = apFilter->cFormType;
+		bretVal = uiformType == 0x5E || uiformType == 4 || uiformType == 0x15;
 	}
 	return bretVal;
 }
@@ -1510,9 +1510,9 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
             int type = apFormToCheckAgainst->cFormType;
             switch (type) {
             case 4: {
-                MatcherOwner* owner = (MatcherOwner*)aFormToCheck->vtbl->GetData190(aFormToCheck);
-                if (owner) {
-                    bretVal = owner->matcher.vtbl->Matches(&owner->matcher, apFormToCheckAgainst, 0);
+                MatcherOwner* prefr = (MatcherOwner*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                if (prefr) {
+                    bretVal = prefr->matcher.vtbl->Matches(&prefr->matcher, apFormToCheckAgainst, 0);
                     if (bretVal)
                         break;
                 }
@@ -1528,10 +1528,10 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
                 break;
             }
             default: {
-                Process* process = (Process*)aFormToCheck->vtbl->GetData190(aFormToCheck);
-                if (process) {
-                    TESActorBase* pleveledBase = ExtraDataList_GetLevCreaOriginalBase(process->lookup);
-                    if ((pleveledBase && pleveledBase->iFormID == uiformIDToCheckAgainst) || (process->current && process->current->iFormID == uiformIDToCheckAgainst))
+                Process* prefr = (Process*)aFormToCheck->vtbl->GetData190(aFormToCheck);
+                if (prefr) {
+                    TESActorBase* pleveledBase = ExtraDataList_GetLevCreaOriginalBase(prefr->lookup);
+                    if ((pleveledBase && pleveledBase->iFormID == uiformIDToCheckAgainst) || (prefr->current && prefr->current->iFormID == uiformIDToCheckAgainst))
                         bretVal = true;
                     else
                         bretVal = false;
@@ -1574,17 +1574,17 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_cbdd186a(Form* list, V
 // lists when there are any.  src: reasoned name
 bool GameScript_FormPassesFilter_BGSGameScriptCombatEventHandler(Form* apFormToCheck, Form* target)
 {
-    bool ok = (target == NULL);
+    bool bretVal = (target == NULL);
 
-    if (!ok && apFormToCheck != NULL)
+    if (!bretVal && apFormToCheck != NULL)
     {
         if (target->cFormType == 0x5E)
-            BGSListForm_ForEachIDAndItemInList_lambda_cbdd186a(target, VisitContext(&ok, &apFormToCheck));
+            BGSListForm_ForEachIDAndItemInList_lambda_cbdd186a(target, VisitContext(&bretVal, &apFormToCheck));
         else
             return GameScript_SimpleFormPassesFilter(apFormToCheck, target);
     }
 
-    return ok;
+    return bretVal;
 }
 }   // namespace ns_GameScript_FormPassesFilter_BGSGameScriptCombatEventHandler
 
@@ -3967,9 +3967,9 @@ bool BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call(Context* self
     void* captured = 0;
     int rc = self->aStorage->find(8, &found);
     captured = (rc == 0) ? found : captured;
-    bool failed = (rc == 0);
+    bool bretVal = (rc == 0);
 
-    if (failed && !self->aSaveLoadInterface->GetObjectBySaveHandle(captured, arpObj))
+    if (bretVal && !self->aSaveLoadInterface->GetObjectBySaveHandle(captured, arpObj))
     {
         *arKeyValid = false;
 
@@ -3996,7 +3996,7 @@ bool BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call(Context* self
             handler->release(1);
     }
 
-    return failed;
+    return bretVal;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call
 
@@ -4543,9 +4543,9 @@ bool BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call(Context* self
     void* captured = 0;
     int rc = self->aStorage->find(8, &found);
     captured = (rc == 0) ? found : captured;
-    bool failed = (rc == 0);
+    bool bretVal = (rc == 0);
 
-    if (failed && !self->aSaveLoadInterface->GetObjectBySaveHandle(captured, arpObj))
+    if (bretVal && !self->aSaveLoadInterface->GetObjectBySaveHandle(captured, arpObj))
     {
         *arKeyValid = false;
 
@@ -4572,7 +4572,7 @@ bool BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call(Context* self
             handler->release(1);
     }
 
-    return failed;
+    return bretVal;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call
 
@@ -5251,9 +5251,9 @@ bool BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(Context* self
     void* captured = 0;
     int rc = self->aStorage->find(8, &found);
     captured = (rc == 0) ? found : captured;
-    bool failed = (rc == 0);
+    bool bretVal = (rc == 0);
 
-    if (failed && !self->aSaveLoadInterface->GetObjectBySaveHandle(captured, arpObj))
+    if (bretVal && !self->aSaveLoadInterface->GetObjectBySaveHandle(captured, arpObj))
     {
         *arValueValid = false;
 
@@ -5280,7 +5280,7 @@ bool BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(Context* self
             handler->release(1);
     }
 
-    return failed;
+    return bretVal;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call
 
@@ -7202,16 +7202,16 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 void BSScript_Internal_BindCObject_BGSProjectile(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
-    int id = 0;
+    int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x33, akCObj);
-        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
@@ -7554,28 +7554,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Item == *arKey) {
+                if (pentry->Item == *arKey) {
                     bresult = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(pentry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(entry, 0);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(pentry, 0);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -7612,30 +7612,30 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    ScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(&entry->Key);
+                        pentry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(&pentry->Key);
                     } else {
-                        entry->pNext = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(&entry->Key);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(&pentry->Key);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -7672,30 +7672,30 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    ScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(&entry->Key);
+                        pentry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(&pentry->Key);
                     } else {
-                        entry->pNext = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(&entry->Key);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(&pentry->Key);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -7727,28 +7727,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        BSTScatterTableEntry_dtor_HitRegistrationList(entry);
+                        BSTScatterTableEntry_dtor_HitRegistrationList(pentry);
                     } else {
-                        BSTScatterTableEntry_dtor_HitRegistrationList(entry);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        BSTScatterTableEntry_dtor_HitRegistrationList(pentry);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -7780,28 +7780,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(entry);
+                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(pentry);
                     } else {
-                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(entry);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(pentry);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -7833,28 +7833,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(entry);
+                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(pentry);
                     } else {
-                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(entry);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(pentry);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -9444,8 +9444,8 @@ struct List
 uint32_t Find_GameScript_MagicEffectApplyFilter_ArrayEqualFunctor(List* arArray, const Entry* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = ~0u;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && found == ~0u; ++i)
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && found == ~0u; ++i)
     {
         const Entry& entry = arArray->pBuffer[i];
         if (entry.unk00 == arValue->unk00 && entry.unk08 == arValue->unk08 && entry.unk0c == arValue->unk0c)
@@ -12260,21 +12260,21 @@ public:
 void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (pTable) {
-        Unknown_Entry* entry = pTable;
+        Unknown_Entry* pentry = pTable;
         uint32_t uisize = uiSize;
         while (uisize) {
             --uisize;
-            if (entry->pNext) {
-                aFunctor(entry, &entry->Value);
-                entry->pNext = 0;
-                Unknown_Shared* shared = entry->Value.pPtr;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                Unknown_Shared* shared = pentry->Value.pPtr;
                 if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
                     shared->~Unknown_Shared();
                     FreeToEngineHeap(shared);
                 }
-                entry->Key.~BSTSmartPointer_BSScript_Object();
+                pentry->Key.~BSTSmartPointer_BSScript_Object();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             FreeToEngineHeap(pTable);
@@ -12397,21 +12397,21 @@ public:
 void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
     if (pTable) {
-        Unknown_Entry* entry = pTable;
+        Unknown_Entry* pentry = pTable;
         uint32_t uisize = uiSize;
         while (uisize) {
             --uisize;
-            if (entry->pNext) {
-                aFunctor(entry, &entry->Value);
-                entry->pNext = 0;
-                Unknown_Shared* shared = entry->Value.pPtr;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                Unknown_Shared* shared = pentry->Value.pPtr;
                 if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
                     shared->~Unknown_Shared();
                     FreeToEngineHeap(shared);
                 }
-                entry->Key.~BSTSmartPointer_BSScript_Object();
+                pentry->Key.~BSTSmartPointer_BSScript_Object();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             FreeToEngineHeap(pTable);
@@ -12470,10 +12470,10 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_HitRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (pentry->pNext) {
                     aFunctor(pentry, &pentry->Value);
                     GameScript_Internal_HitRegistrationList* shared = pentry->Value;
@@ -12486,7 +12486,7 @@ void BSTScatterTableBase_KillTable_HitRegistrationList(EntryTable* table, EntryC
                     }
                 }
                 ++pentry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -12545,10 +12545,10 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+        uint32_t uisize = table->count;
+        if (uisize != 0) {
             do {
-                --remaining;
+                --uisize;
                 if (pentry->pNext) {
                     aFunctor(pentry, &pentry->Value);
                     GameScript_Internal_MagicEffectApplyRegistrationList* shared = pentry->Value;
@@ -12561,7 +12561,7 @@ void BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(EntryTable* 
                     }
                 }
                 ++pentry;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -12962,17 +12962,17 @@ bool GameScript_LoadMap_RadiationDamageRegistrationList(BSTHashMap<unsigned __in
 {
     unsigned __int64 key;
     uint32_t valueCount = 0;
-    bool bResult = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
+    bool retVal = aStorage.Read(valueCount) == BSStorageDefs::kErrorNone;
     aMapToLoad.Reserve(valueCount);
-    for (uint32_t i = 0; bResult && i < valueCount; ++i) {
+    for (uint32_t i = 0; retVal && i < valueCount; ++i) {
         bool entryValid = true;
-        bResult = aLoadKeyFunctor(key);
-        if (bResult) {
+        retVal = aLoadKeyFunctor(key);
+        if (retVal) {
             GameScript::Internal::RadiationDamageRegistrationList* pnewValue =
                 new GameScript::Internal::RadiationDamageRegistrationList;
             ListPtr spnewValue(pnewValue);
-            bResult = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
-            if (bResult && entryValid && !pnewValue->RegistrationSet.QEmpty())
+            retVal = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
+            if (retVal && entryValid && !pnewValue->RegistrationSet.QEmpty())
                 aMapToLoad.SetAt(key, spnewValue);
             // the map holds its own reference to the new list; drop the one taken for loading
             if (pnewValue && _InterlockedDecrement(reinterpret_cast<long*>(&pnewValue->uiRefCount)) == 0)
@@ -12980,7 +12980,7 @@ bool GameScript_LoadMap_RadiationDamageRegistrationList(BSTHashMap<unsigned __in
         }
         arDataValid = arDataValid && entryValid;
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_LoadMap_RadiationDamageRegistrationList
 
@@ -13165,19 +13165,19 @@ bool GameScript_LoadSet_lambda_85f69012(ScriptObjectSet& aSetToLoad, const Scrip
     unsigned int status;
     const unsigned int count = aStorage.ReadValue<unsigned int>(status);
     ScriptObjectPtr key;
-    bool success = status == 0;
+    bool bretVal = status == 0;
     unsigned long index = 0;
-    while (success) {
+    while (bretVal) {
         if (index >= count)
             break;
-        const bool keyValid = aLoadKeyFunctor.ReadKey(key, success);
-        if (success && keyValid)
+        const bool keyValid = aLoadKeyFunctor.ReadKey(key, bretVal);
+        if (bretVal && keyValid)
             aSetToLoad.table.Insert(key);
         arDataValid = arDataValid && keyValid;
         index++;
     }
     key.Release();
-    return success;
+    return bretVal;
 }
 }   // namespace ns_GameScript_LoadSet_lambda_85f69012
 
@@ -14907,18 +14907,18 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
+                        if (pEntry == pcoll)
                         {
                             ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
                             pEntry->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
+                            while (pcoll->pNext != pEntry)
+                                pcoll = pcoll->pNext;
                             memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
+                            pcoll->pNext = pFree;
                             ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
@@ -14984,13 +14984,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_GameScript_Internal_HitRegistrationList* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(&cur->Value, aValue);
@@ -15003,18 +15003,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HitRegistrationList(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -15062,13 +15062,13 @@ struct ScatterTable {
 bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(&cur->Value, aValue);
@@ -15081,18 +15081,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTS
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MagicEffectApplyRegistrationList(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -15140,13 +15140,13 @@ struct ScatterTable {
 bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(&cur->Value, aValue);
@@ -15159,18 +15159,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTS
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RadiationDamageRegistrationList(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -16965,16 +16965,16 @@ void GameScript_HitFilterSet_scalar_deleting_dtor(RefObject* object, int decreme
 RefPointer* BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler(RefPointer* target, RefPointer* aRhs)
 {
     RefObject* newPointer = aRhs->pPtr;
-    RefObject* oldPointer = target->pPtr;
-    if (newPointer != oldPointer)
+    RefObject* ptmp = target->pPtr;
+    if (newPointer != ptmp)
     {
         if (newPointer != NULL)
             _InterlockedIncrement(&newPointer->uiRefCount);
         target->pPtr = newPointer;
-        if (oldPointer != NULL)
+        if (ptmp != NULL)
         {
-            if (_InterlockedDecrement(&oldPointer->uiRefCount) == 0)
-                GameScript_HitFilterSet_scalar_deleting_dtor(oldPointer, 1);
+            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+                GameScript_HitFilterSet_scalar_deleting_dtor(ptmp, 1);
         }
     }
     return target;
@@ -16991,15 +16991,15 @@ struct RefPtr {
 
 RefPtr* BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(RefPtr* self, void* apRhs)
 {
-    void* rcx = self->pPtr;
-    if (apRhs != rcx) {
+    void* ptmp = self->pPtr;
+    if (apRhs != ptmp) {
         if (apRhs != 0) {
             _InterlockedIncrement((long*)apRhs);
         }
         self->pPtr = apRhs;
-        if (rcx != 0) {
-            if (_InterlockedDecrement((long*)rcx) == 0) {
-                GameScript_HitFilterSet_scalar_deleting_dtor(rcx, 1);
+        if (ptmp != 0) {
+            if (_InterlockedDecrement((long*)ptmp) == 0) {
+                GameScript_HitFilterSet_scalar_deleting_dtor(ptmp, 1);
             }
         }
     }
@@ -17030,16 +17030,16 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 SharedBlock** BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(SharedBlock** self, SharedBlock** aRhs)
 {
     SharedBlock* block = *aRhs;
-    SharedBlock* previous = *self;
-    if (block != previous) {
+    SharedBlock* ptmp = *self;
+    if (block != ptmp) {
         if (block)
             _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
         *self = block;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
-            BSTScatterTableBase_KillTable_HitFilterSet(previous->payload, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
+        if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
+            BSTScatterTableBase_KillTable_HitFilterSet(ptmp->payload, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, 0);
         }
     }
     return self;
@@ -17096,14 +17096,14 @@ public:
 
 CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler_2(GameScript_Internal_HitRegistrationList* apRhs)
 {
-    GameScript_Internal_HitRegistrationList* old = _ptr;
-    if (apRhs != old)
+    GameScript_Internal_HitRegistrationList* ptmp = _ptr;
+    if (apRhs != ptmp)
     {
         if (apRhs)
             _InterlockedIncrement(&apRhs->uiRefCount);
         _ptr = apRhs;
-        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            delete ptmp;
     }
     return *this;
 }
@@ -17130,14 +17130,14 @@ struct CountedBlockPtr
 CountedBlockPtr* CountedBlockPtr::BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_3(const CountedBlockPtr& a_other)
 {
     CountedBlock* incoming = a_other.pPtr;
-    CountedBlock* old = pPtr;
-    if (incoming != old) {
+    CountedBlock* ptmp = pPtr;
+    if (incoming != ptmp) {
         if (incoming) {
             _InterlockedIncrement(&incoming->uiRefCount);
         }
         pPtr = incoming;
-        if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
-            old->GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(1);
+        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+            ptmp->GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(1);
         }
     }
     return this;
@@ -17153,15 +17153,15 @@ struct RefCounted {
 
 extern "C" RefCounted** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(RefCounted** self, RefCounted* apRhs)
 {
-    RefCounted* old = *self;
-    if (apRhs != old) {
+    RefCounted* ptmp = *self;
+    if (apRhs != ptmp) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(&apRhs->uiRefCount);
         }
         *self = apRhs;
-        if (old != nullptr) {
-            if (_InterlockedDecrement(&old->uiRefCount) == 0) {
-                GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(old, 1);
+        if (ptmp != nullptr) {
+            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+                GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(ptmp, 1);
             }
         }
     }
@@ -17192,16 +17192,16 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(SharedBlock** self, SharedBlock** aRhs)
 {
     SharedBlock* block = *aRhs;
-    SharedBlock* previous = *self;
-    if (block != previous) {
+    SharedBlock* ptmp = *self;
+    if (block != ptmp) {
         if (block)
             _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
         *self = block;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
-            BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(previous->payload, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
+        if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
+            BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(ptmp->payload, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, 0);
         }
     }
     return self;
@@ -17258,14 +17258,14 @@ public:
 
 CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_6(GameScript_Internal_MagicEffectApplyRegistrationList* apRhs)
 {
-    GameScript_Internal_MagicEffectApplyRegistrationList* old = _ptr;
-    if (apRhs != old)
+    GameScript_Internal_MagicEffectApplyRegistrationList* ptmp = _ptr;
+    if (apRhs != ptmp)
     {
         if (apRhs)
             _InterlockedIncrement(&apRhs->uiRefCount);
         _ptr = apRhs;
-        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            delete ptmp;
     }
     return *this;
 }
@@ -17294,16 +17294,16 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(SharedBlock** self, SharedBlock** aRhs)
 {
     SharedBlock* block = *aRhs;
-    SharedBlock* previous = *self;
-    if (block != previous) {
+    SharedBlock* ptmp = *self;
+    if (block != ptmp) {
         if (block)
             _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
         *self = block;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
-            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(previous->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+        if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
+            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(ptmp->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, 0);
         }
     }
     return self;
@@ -17360,14 +17360,14 @@ public:
 
 CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_8(GameScript_Internal_RadiationDamageRegistrationList* apRhs)
 {
-    GameScript_Internal_RadiationDamageRegistrationList* old = _ptr;
-    if (apRhs != old)
+    GameScript_Internal_RadiationDamageRegistrationList* ptmp = _ptr;
+    if (apRhs != ptmp)
     {
         if (apRhs)
             _InterlockedIncrement(&apRhs->uiRefCount);
         _ptr = apRhs;
-        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            delete ptmp;
     }
     return *this;
 }
@@ -18590,11 +18590,11 @@ uint32_t GameScript_Anonymous_namespace_HitFilterArray::Add(const HitFilter& aVa
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HitFilter));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<HitFilter*>(data)[index]) HitFilter(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HitFilter));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<HitFilter*>(data)[iindex]) HitFilter(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_Add
 
@@ -19155,20 +19155,20 @@ struct KeyedTable
 
 KeyedEntry* KeyedTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(KeyedEntry* a_entries, uint32_t a_hash, const uint64_t& a_key)
 {
-	KeyedEntry* result = 0;
+	KeyedEntry* presult = 0;
 	if (a_entries) {
-		KeyedEntry* entry = &a_entries[a_hash & (capacity - 1)];
-		if (entry && entry->pNext) {
+		KeyedEntry* pentry = &a_entries[a_hash & (capacity - 1)];
+		if (pentry && pentry->pNext) {
 			do {
-				if (entry->Key == a_key) {
-					result = entry;
+				if (pentry->Key == a_key) {
+					presult = pentry;
 					break;
 				}
-				entry = entry->pNext;
-			} while (entry && entry != pTerminator);
+				pentry = pentry->pNext;
+			} while (pentry && pentry != pTerminator);
 		}
 	}
-	return result;
+	return presult;
 }
 
 // @f4 0x141302510  bscore/BSTScatterTable.h:301
@@ -19192,25 +19192,25 @@ struct ScatterTable
 
 ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(ScatterEntry* apTable, uint32_t aHashValue, const void* const& aKey) const
 {
-    ScatterEntry* found = 0;
+    ScatterEntry* presult = 0;
     if (apTable)
     {
         const size_t mask = capacity - 1;
-        ScatterEntry* entry = apTable + (mask & aHashValue);
-        if (entry && entry->pNext)
+        ScatterEntry* pentry = apTable + (mask & aHashValue);
+        if (pentry && pentry->pNext)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    found = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != endOfChain);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != endOfChain);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4
 
@@ -19226,21 +19226,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4
 
@@ -19256,21 +19256,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5
 
@@ -19286,21 +19286,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6
 

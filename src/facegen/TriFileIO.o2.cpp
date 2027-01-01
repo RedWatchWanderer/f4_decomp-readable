@@ -233,7 +233,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (this->data) {
             const unsigned int uiCount = size;
@@ -242,18 +242,18 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
             this->size = 0;
         }
     } else if (aiNewSize == size) {
-        bResult = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0) bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        else bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        if (bResult) ConstructDefaultItems(size, aiNewSize - size);
+        if (this->capacity == 0) bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+        else bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+        if (bres) ConstructDefaultItems(size, aiNewSize - size);
     } else if (aiNewSize < size) {
         DestructItems(aiNewSize, size - aiNewSize);
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (bResult) size = aiNewSize;
-    return bResult;
+    if (bres) size = aiNewSize;
+    return bres;
 }
 
 template bool BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);
@@ -331,7 +331,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (this->data) {
             {
@@ -345,14 +345,14 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
             this->size = 0;
         }
     } else if (aiNewSize == size) {
-        bResult = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (!bResult) {
+        if (!bres) {
             goto tail_p2;
         }
         ConstructDefaultItems(size, aiNewSize - size);
@@ -363,7 +363,7 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
     }
     size = aiNewSize;
     tail_p2:
-    return bResult;
+    return bres;
 }
 
 template bool BSTArray<FffTriStatMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);

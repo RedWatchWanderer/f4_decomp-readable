@@ -865,16 +865,16 @@ BSContainer::ForEachResult lambda_31ff2ca609117dfbcd029adba8696161::operator()(c
             NiNode* pnode = __this->pCurrentProcess->GetWeaponBone(*__this, __this->GetBiped(false), equipIndex);
             NiPoint3 point(pnode ? pnode->m_kWorld_m_Translate : __this->kLocation);
             NiPoint3 rotate(NiPoint3_ZERO);
-            NiPointer<NiAVObject> spAddOn3D;
+            NiPointer<NiAVObject> sp3d;
             if (pnode) {
                 pnode->m_kWorld_m_Rotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
                 if (pnode->GetArrayCount() > 0)
-                    spAddOn3D = pnode->GetAt(0);
+                    sp3d = pnode->GetAt(0);
             }
             NiPointer<TESObjectREFR> spdropref = __this->DropObject(arEquippedItem.Item, 0, 1, &point, &rotate).get();
             if (spdropref) {
                 TESObjectREFR::SetDroppedItemData(__this, spdropref);
-                spdropref->DropAddOn3DReplacement(spAddOn3D);
+                spdropref->DropAddOn3DReplacement(sp3d);
                 bresult = true;
             }
         }

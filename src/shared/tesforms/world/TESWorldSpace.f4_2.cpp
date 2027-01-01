@@ -1135,22 +1135,22 @@ void TESWorldSpace::FindQualifyingFlightMaxHeightLocationsFromPoint(
         maxX = worldCell(arPointC.x + afRadiusMaxC);
   short minY = worldCell(arPointC.y - afRadiusMaxC),
         maxY = worldCell(arPointC.y + afRadiusMaxC);
-  float ceiling = afHeightMaxC - afEntityRadiusC;
+  float fentityMaxHeightC = afHeightMaxC - afEntityRadiusC;
   for (short x = minX; x <= maxX; ++x) {
     for (short y = minY; y <= maxY; ++y) {
-      TESObjectCELL *cell =
+      TESObjectCELL *pcellC =
           GetCellFromKey((unsigned(x) << 16) | static_cast<unsigned short>(y));
-      if (!cell)
+      if (!pcellC)
         continue;
       BSScrapArray<NiPoint3> locationsA;
-      cell->FindQualifyingMaxHeightLocationsFromPoint(
-          arPointC, afRadiusMinC, afRadiusMaxC, ceiling, locationsA);
+      pcellC->FindQualifyingMaxHeightLocationsFromPoint(
+          arPointC, afRadiusMinC, afRadiusMaxC, fentityMaxHeightC, locationsA);
       for (unsigned i = 0; i < locationsA.size(); ++i) {
         NiPoint3 loc = locationsA[i];
         float fmaxHeight = -3.402823466e38F;
         const NiPoint3 point(loc);
         GetFlightMaxHeightAtPoint(point, afEntityRadiusC, fmaxHeight);
-        if (!(fmaxHeight > ceiling)) {
+        if (!(fmaxHeight > fentityMaxHeightC)) {
           loc.z = fmaxHeight + afEntityRadiusC;
           arLocationsA.append(loc);
         }

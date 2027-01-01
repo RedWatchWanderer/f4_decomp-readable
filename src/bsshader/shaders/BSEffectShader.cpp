@@ -523,8 +523,8 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
         *color = LinearizeColor(pdata->FillColor) * scale;
     }
 
-    NiColorA* __restrict rimColor = &PixelConstant<NiColorA>(apPixelGroup, 2);
-    *rimColor = LinearizeColor(pdata->RimColor);
+    NiColorA* __restrict primColor = &PixelConstant<NiColorA>(apPixelGroup, 2);
+    *primColor = LinearizeColor(pdata->RimColor);
 
     uint8_t worldOffset = BSShader_pCurrentVertexShader->constantOffsets[1];
     if (worldOffset != 0xff) {
@@ -571,10 +571,10 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
         float* alpha = apPixelGroup->pData + BSShader_pCurrentPixelShader->constantOffsets[1];
         if (uiCurrentTechniqueID & 0x20000) {
             if (apAlpha) {
-                float value = static_cast<float>(apAlpha->m_ucAlphaTestRef) * (1.0f / 255.0f) + 0.00392152928f;
+                float falphatestref = static_cast<float>(apAlpha->m_ucAlphaTestRef) * (1.0f / 255.0f) + 0.00392152928f;
                 if (apAlpha->m_ucAlphaTestRef == 4)
-                    value += (1.0f / 255.0f);
-                alpha[0] = value;
+                    falphatestref += (1.0f / 255.0f);
+                alpha[0] = falphatestref;
             }
         } else {
             alpha[0] = 1.0f;
@@ -831,19 +831,19 @@ extern Context* BSGraphics_pDefaultContext;
 void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t auiStage, Texture* apTexture, uint32_t auiMinLOD)
 {
     void* psrview = apTexture ? apTexture->pSRView : 0;
-    RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
-    if (s.pointers[auiStage] != psrview)
+    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    if (rshadowState.pointers[auiStage] != psrview)
     {
-        s.pointers[auiStage] = psrview;
-        s.dirtyA |= 1 << auiStage;
+        rshadowState.pointers[auiStage] = psrview;
+        rshadowState.dirtyA |= 1 << auiStage;
     }
     uint32_t slot = apTexture->uiMinLOD;
     if (slot > auiMinLOD)
         auiMinLOD = slot;
-    if (s.slots[auiStage] != auiMinLOD)
+    if (rshadowState.slots[auiStage] != auiMinLOD)
     {
-        s.slots[auiStage] = auiMinLOD;
-        s.dirtyB |= 1 << auiStage;
+        rshadowState.slots[auiStage] = auiMinLOD;
+        rshadowState.dirtyB |= 1 << auiStage;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_SetTexture_BSEffectShader

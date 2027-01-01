@@ -177,9 +177,9 @@ Item* BSScript_TypeTraits_TESTopic_ExtractFromVariable(ItemSource* source, void*
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESTopic_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item);
+    Item* self = BSScript_TypeTraits_TESTopic_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         found = false;
     Variable empty(EmptyVariable());

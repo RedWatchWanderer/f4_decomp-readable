@@ -931,20 +931,20 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
   RefrHandle htarget = pActivateItem->GetTarget(targContext);
   RefrSmartPointer sptarget(htarget);
 
-  bool bShouldExitPA = ShouldExitPowerArmor(pactor, htarget);
+  bool bshouldExitPowerArmor = ShouldExitPowerArmor(pactor, htarget);
   if (!sptarget ||
     sptarget->IsDeleted() ||
-    (sptarget->IsInitiallyDisabled() && !bShouldExitPA) ||
+    (sptarget->IsInitiallyDisabled() && !bshouldExitPowerArmor) ||
     (sptarget->pObjectReference == pActivateObject && sptarget->IsDead(true)))
   {
     arContext.SetNodeFailed();
   }
-  else if (bShouldExitPA || NeedToExitPowerArmorToUseTarget(pactor, htarget))
+  else if (bshouldExitPowerArmor || NeedToExitPowerArmorToUseTarget(pactor, htarget))
   {
     if (PowerArmor_IsExitLocationClear(*pactor, 0))
     {
       PowerArmor_SwitchFromPowerArmorStart(*pactor);
-      if (bShouldExitPA)
+      if (bshouldExitPowerArmor)
       {
         iNumToActivate = 0;
       }
@@ -975,7 +975,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
 
       AIProcess_SetTarget(pprocess, pactor, htarget);
       bool bAtTarget = false;
-      float fRadius = pLocation->GetRadius();
+      float fdistance = pLocation->GetRadius();
       bool bIsFurniture = TESObjectREFR_IsFurniture(sptarget);
       if (bIsFurniture) {
         if (!pCompletionInfo || pCompletionInfo->eType != 1) {
@@ -1088,7 +1088,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         }
       }
       bool bPathFailed = false;
-      bool bNeedNewPath = true;
+      bool bpathingComplete = true;
       bool bIsPathing = Actor_IsPathing(pactor);
       BGSProcedureTargetContext targContext2(pactor, arContext.rParams.pPackage);
       bool bCurFurnAccepted = (spcurrentFurniture && pActivateItem->IsValidTarget(targContext2, spcurrentFurniture));
@@ -1100,8 +1100,8 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         if ((spRequest.pPtr && spRequest.pPtr == spactorCurrentRequest.pPtr) ||
           (spactorCurrentRequest.pPtr && spactorCurrentRequest.pPtr->GetType() == PathingRequestFlyLand_GetClassType())) {
           bPathFailed = Actor_DidPathingFail(pactor);
-          bNeedNewPath = Actor_IsPathingComplete(pactor);
-          if (bNeedNewPath && !bPathFailed) {
+          bpathingComplete = Actor_IsPathingComplete(pactor);
+          if (bpathingComplete && !bPathFailed) {
             bAtTarget = true;
           } else {
             bAtTarget = false;
@@ -1114,7 +1114,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
       if (!bAtTarget && !bPathFailed) {
         const NiPoint3* plastSeen = AIProcess_GetLastSeenLocation(pprocess);
         float fDist = plastSeen ? ComputeDistance(*plastSeen, sptarget->position) : 0.0f;
-        if (bNeedNewPath || fDist > ((fAIMoveDistanceToRecalcFollowPath_uValue_str < fRadius * 0.75f) ? fAIMoveDistanceToRecalcFollowPath_uValue_str : (fRadius * 0.75f))) {
+        if (bpathingComplete || fDist > ((fAIMoveDistanceToRecalcFollowPath_uValue_str < fdistance * 0.75f) ? fAIMoveDistanceToRecalcFollowPath_uValue_str : (fdistance * 0.75f))) {
           if (TESObjectREFR_IsFurniture(sptarget)) {
             AIProcess_SetFurniture(pprocess, *pactor, GetRefHandle(sptarget));
             bool bInLoc = (!bLocationIsExactForFurniture && pprocess->ucProcessLevel == PROCESS_TYPE_HIGH && pLocation->IsInSameSpaceAs(pactor));
@@ -1164,7 +1164,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               }
             }
           } else {
-            bool bNotDogmeatFetching = !IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate);
+            bool bsoftRadius = !IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate);
             if (sptarget && AsActor(sptarget) &&
               AsActor(sptarget)->actorState.GetSitSleepState() == 3) {
               uint32_t uiFurnitureIndex = AIProcess_GetFurnitureIndex(pprocess);
@@ -1176,7 +1176,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
                 const NiPoint3& entryPos = AIProcess_GetFurnitureEntryPosition(pprocess);
                 Actor_BuildRequest_TESObjectCELL(pactor, spRequest, entryPos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
-                spRequest->goal.SetGoalTypeDynamic(bNotDogmeatFetching);
+                spRequest->goal.SetGoalTypeDynamic(bsoftRadius);
                 float fTol = DEG_TO_RAD_BGSProcedureActivate * fFurnitureMarkerAngleTolerance_uValue_str;
                 spRequest->goal.SetGoalAngle(AIProcess_GetFurnitureEntryAngle(pprocess), fTol, FLT_MIN);
                 spRequest->usFlags &= 0xfffe;
@@ -1186,8 +1186,8 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 TESObjectREFR* ptarget = sptarget;
                 TESObjectCELL* pcell = ptarget->pParentCell;
                 TESWorldSpace* pws = TESObjectREFR_GetWorldSpace(ptarget);
-                Actor_BuildRequest_TESObjectCELL(pactor, spRequest, ptarget->position, pcell, pws, fRadius, 0, false);
-                spRequest->goal.SetGoalTypeDynamic(bNotDogmeatFetching);
+                Actor_BuildRequest_TESObjectCELL(pactor, spRequest, ptarget->position, pcell, pws, fdistance, 0, false);
+                spRequest->goal.SetGoalTypeDynamic(bsoftRadius);
               }
             } else {
               TESObjectREFR* ptarget = sptarget;
@@ -1199,9 +1199,9 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               {
                 AutoMemContext ctx(0x4a);
                 BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
-                Actor_BuildRequest_BSPathingLocation(pactor, spRequest, refPathingLocation, fRadius, 0, false);
+                Actor_BuildRequest_BSPathingLocation(pactor, spRequest, refPathingLocation, fdistance, 0, false);
                 BSPathingGoal_SetPointToFace(&spRequest->goal, sptarget->position, FLT_MIN);
-                spRequest->goal.SetGoalTypeDynamic(bNotDogmeatFetching);
+                spRequest->goal.SetGoalTypeDynamic(bsoftRadius);
                 spRequest->usFlags &= 0xfffe;
               }
             }
@@ -1211,7 +1211,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             return;
           }
           AIProcess_SetLastSeenLocation(pprocess, sptarget->position);
-          if (bNeedNewPath) {
+          if (bpathingComplete) {
             return;
           }
         }
@@ -1312,7 +1312,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                   spRequest->SetStartHeading(IMovementState_GetMovementHeading(&pactor->actorState));
                   BGSDeferredPathHelper_BuildDeferredPath(&DeferredPathHelper, *pactor, spRequest, 1.0f, false);
                 }
-              } else if (bNeedNewPath) {
+              } else if (bpathingComplete) {
                 const IAIWorldLocation* plocation = pLocation;
                 float fLocRad = plocation->GetRadius();
                 TESWorldSpace* pws = plocation->GetWorldSpace();
@@ -1367,17 +1367,17 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                   AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(pprocess, *pactor);
                   Actor_GetCurrentPathingRequest(pactor, spRequest);
                 } else {
-                  uint32_t uiMarker;
+                  uint32_t iindex;
                   if (pprocess->GetCurrentFurniture() == htarget &&
                     sptarget->GetMarkerUser(AIProcess_GetFurnitureMarkerID(pprocess), false) == pactor->GetActorHandle()) {
-                    uiMarker = AIProcess_GetFurnitureMarkerID(pprocess);
+                    iindex = AIProcess_GetFurnitureMarkerID(pprocess);
                   } else {
-                    uiMarker = TESObjectREFR_SetFirstFreeMarkerUsed(sptarget, *arContext.GetActor(), true);
+                    iindex = TESObjectREFR_SetFirstFreeMarkerUsed(sptarget, *arContext.GetActor(), true);
                   }
                   pactor->actorState.DoSetSitSleepState(0);
                   AIProcess_SetFurniture(pprocess, *pactor, htarget);
                   AIProcess_SetTarget(pprocess, pactor, htarget);
-                  pactor->PutActorInChairBedQuick(sptarget, uiMarker);
+                  pactor->PutActorInChairBedQuick(sptarget, iindex);
                 }
               } else if (uiSitSleep == 3 || uiSitSleep == 7) {
                 if (spcurrentFurniture != sptarget) {

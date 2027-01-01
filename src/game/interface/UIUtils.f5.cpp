@@ -116,7 +116,7 @@ bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
   UIUtils_fRefractionOffsetY = 0;
   if (!pscreenTarget || !(BSTSingletonSDMBase_pinstanceS_MenuCursor->count > 0))
     return false;
-  float fov = Main_spWorldRoot->fCurrentFOV;
+  float previousFOV = Main_spWorldRoot->fCurrentFOV;
   BSShaderUtil::SetCameraFOV(Main_spWorldRoot,
                              pickFirstPersonSceneGraph
                                  ? BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetAdjusted1stPersonFOV()
@@ -169,7 +169,7 @@ bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
         UIUtils_fRefractionOffsetY = delta.y * aRefractStrength;
       }
     }
-    BSShaderUtil::SetCameraFOV(Main_spWorldRoot, fov, false, 0, true);
+    BSShaderUtil::SetCameraFOV(Main_spWorldRoot, previousFOV, false, 0, true);
   }
   return UIUtils_bMouseOverScreen;
 }

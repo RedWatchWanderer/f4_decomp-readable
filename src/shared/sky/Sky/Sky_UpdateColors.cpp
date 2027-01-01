@@ -272,25 +272,25 @@ void Sky::UpdateColors() {
                 first = aeTime1;
                 second = aeTime2;
             }
-            float fflash = 0.0f;
+            float fCurrentFlash = 0.0f;
             if (!last) {
                 if (i == 4)
-                    fflash = fWeatherFlashDirectional_uValue_str * fFlash;
+                    fCurrentFlash = fWeatherFlashDirectional_uValue_str * fFlash;
                 else if (i == 3)
-                    fflash = fWeatherFlashAmbient_uValue_str * fFlash;
+                    fCurrentFlash = fWeatherFlashAmbient_uValue_str * fFlash;
             }
-            Sky_SetColor(this, SkyColor[i], &cb, fflash);
+            Sky_SetColor(this, SkyColor[i], &cb, fCurrentFlash);
             if (i == 1 || i == 12 || i == 17 || i == 18) {
-                float fCurrent1 = pCurrentWeather->GetFogColorScale(i, first);
-                float fCurrent2 = pCurrentWeather->GetFogColorScale(i, second);
-                float fLast1 = 0.0f;
-                float fLast2 = 0.0f;
+                float scale0 = pCurrentWeather->GetFogColorScale(i, first);
+                float scale1 = pCurrentWeather->GetFogColorScale(i, second);
+                float scale2 = 0.0f;
+                float scale3 = 0.0f;
                 if (pLastWeather) {
-                    fLast1 = pLastWeather->GetFogColorScale(i, first);
-                    fLast2 = pLastWeather->GetFogColorScale(i, second);
+                    scale2 = pLastWeather->GetFogColorScale(i, first);
+                    scale3 = pLastWeather->GetFogColorScale(i, second);
                 }
-                SkyColor[i] *= weights.currentFirst * fCurrent1 + weights.currentSecond * fCurrent2 +
-                               weights.lastFirst * fLast1 + weights.lastSecond * fLast2;
+                SkyColor[i] *= weights.currentFirst * scale0 + weights.currentSecond * scale1 +
+                               weights.lastFirst * scale2 + weights.lastSecond * scale3;
             }
         }
         if (pClouds) {
@@ -333,11 +333,11 @@ void Sky::UpdateColors() {
                         cb.uiRGBVal[3] = 0;
                     }
                 }
-                float fflash = 0.0f;
+                float fCurrentFlash = 0.0f;
                 if (!pLastWeather && i == 0)
-                    fflash = fFlash;
+                    fCurrentFlash = fFlash;
                 NiColor kcolor;
-                Sky_SetColor(this, kcolor, &cb, fflash);
+                Sky_SetColor(this, kcolor, &cb, fCurrentFlash);
                 pClouds->pColors[i] = kcolor;
                 pClouds->fAlpha[i] = falpha;
             }

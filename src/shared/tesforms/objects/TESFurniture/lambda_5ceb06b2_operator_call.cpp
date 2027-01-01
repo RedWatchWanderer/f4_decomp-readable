@@ -90,25 +90,25 @@ const unsigned int ALREADY_HELD = 0xFFFFFFFF;
 
 BSContainer::ForEachResult ModPriorityCollector::operator()(const BGSMod::Attachment::Mod& arMod, unsigned int) const
 {
-    const char cPriority = arMod.QPriority();
-    unsigned int uiIndex = 0;
-    while (uiIndex < priorityA.size)
+    const char cnewpri = arMod.QPriority();
+    unsigned int uiindex = 0;
+    while (uiindex < priorityA.size)
     {
-        const char cExisting = priorityA[uiIndex];
-        if (cExisting == cPriority)
+        const char cExisting = priorityA[uiindex];
+        if (cExisting == cnewpri)
         {
-            uiIndex = ALREADY_HELD;
+            uiindex = ALREADY_HELD;
         }
-        else if (cExisting > cPriority)
+        else if (cExisting > cnewpri)
         {
             break;
         }
         else
         {
-            ++uiIndex;
+            ++uiindex;
         }
     }
-    if (uiIndex != ALREADY_HELD)
-        priorityA.Insert(uiIndex, cPriority);
+    if (uiindex != ALREADY_HELD)
+        priorityA.Insert(uiindex, cnewpri);
     return BSContainer::Continue;
 }

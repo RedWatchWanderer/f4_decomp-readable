@@ -260,7 +260,7 @@ public:
 // src: PC_PDB_2019 0x141ccb200
 void BSPortalSharedNode::OnVisible(NiCullingProcess& kCuller) {
     if (m_kChildren.GetEffectiveSize() > 0) {
-        BSCompoundFrustum* pOldFrustum = kCuller.pCompoundFrustum;
+        BSCompoundFrustum* pprevcfrustum = kCuller.pCompoundFrustum;
         BSPortalGraphEntry* pEntry = kCuller.pPortalGraphEntry;
         BSCompoundFrustum* pcompoundfrustum = pEntry ? pEntry->GetVisibilityFromMap(this) : 0;
         if (pcompoundfrustum || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_BACK || kCuller.eCullMode == BSGraphics::RASTER_STATE_CULL_MODE_COUNT) {
@@ -269,11 +269,11 @@ void BSPortalSharedNode::OnVisible(NiCullingProcess& kCuller) {
                 pcompoundfrustum->PrethreadOpList();
             const uint32_t isize = m_kChildren.GetSize();
             for (uint32_t i = 0; i < isize; ++i) {
-                NiAVObject* pChild = m_kChildren.GetAt(i);
-                if (pChild)
-                    pChild->Cull(kCuller);
+                NiAVObject* pkChild = m_kChildren.GetAt(i);
+                if (pkChild)
+                    pkChild->Cull(kCuller);
             }
-            kCuller.pCompoundFrustum = pOldFrustum;
+            kCuller.pCompoundFrustum = pprevcfrustum;
         }
     }
 }

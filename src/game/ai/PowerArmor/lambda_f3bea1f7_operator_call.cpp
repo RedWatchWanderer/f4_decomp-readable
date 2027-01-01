@@ -719,12 +719,12 @@ BSContainer::ForEachResult lambda_f3bea1f7320754c139bffade9fbe4700::operator()(c
                                                    : fPowerArmorNPCArmorDamageMultiplier.uValue.f;
 
         const unsigned int uimaxHealth = TESHealthForm::GetFormHealth(parmorObj, arStack.QExtra().GetInstanceData());
-        const float fcurrentHealth = arStack.QExtra().GetHealth(parmorObj);
-        if (fcurrentHealth < farmorDamage)
-            farmorDamage = fcurrentHealth;
+        const float curHealth = arStack.QExtra().GetHealth(parmorObj);
+        if (curHealth < farmorDamage)
+            farmorDamage = curHealth;
 
         const float fnewHealthPerc =
-            static_cast<float>(static_cast<unsigned int>(fcurrentHealth - farmorDamage)) / static_cast<float>(uimaxHealth);
+            static_cast<float>(static_cast<unsigned int>(curHealth - farmorDamage)) / static_cast<float>(uimaxHealth);
 
         BGSInventoryItem::CheckStackIDFunctor findStackFunctor(uistackcount);
         BGSInventoryItem::SetHealthFunctor setHealthFunctor(fnewHealthPerc);
@@ -759,7 +759,7 @@ BSContainer::ForEachResult lambda_f3bea1f7320754c139bffade9fbe4700::operator()(c
         else if (&arHitActor == TESObjectREFR_pPlayerRefr)
         {
             const float fcriticalHealth = fPowerArmorCriticalDamagePercent.uValue.f * 0.01f;
-            if (fcurrentHealth / static_cast<float>(uimaxHealth) > fcriticalHealth && fnewHealthPerc < fcriticalHealth)
+            if (curHealth / static_cast<float>(uimaxHealth) > fcriticalHealth && fnewHealthPerc < fcriticalHealth)
                 UIUtils::PlayMenuSound("UIPowerArmorPartStatusRed");
         }
 

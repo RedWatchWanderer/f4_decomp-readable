@@ -524,7 +524,7 @@ public:
 // src: PC_PDB_2019 0x140a0a8a0
 void HUDActiveEffectsModel::RemoveActiveEffect(const PlayerActiveEffectData& arEffectData)
 {
-    BSAutoLock<BSSpinLock> locker(PlayerActiveEffectsLock);
+    BSAutoLock<BSSpinLock> autoLock(PlayerActiveEffectsLock);
     uint32_t index = Find(PlayerActiveEffectsA, arEffectData, 0, ArrayEqualFunctor<PlayerActiveEffectData, PlayerActiveEffectData>());
     if (index != 0xFFFFFFFF) {
         PlayerActiveEffectsA.RemoveFast(index, 1);

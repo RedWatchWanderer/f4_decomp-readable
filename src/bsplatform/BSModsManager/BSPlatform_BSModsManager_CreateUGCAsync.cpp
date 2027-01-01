@@ -435,7 +435,7 @@ static __forceinline void addPlatform(bnet::Platforms &p, const int &platform) {
 // src: PC_PDB_2019 0x14257ce00
 uint64_t BSModsManager::CreateUGCAsync(const BSUserContent &arContent,
                                       RequestCompletion aCallback) {
-  uint64_t id = uint64_t(-1);
+  uint64_t uirequestId = uint64_t(-1);
   if (pParent && pParent->bInitialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
     ContentPlatforms platforms;
@@ -473,13 +473,13 @@ uint64_t BSModsManager::CreateUGCAsync(const BSUserContent &arContent,
 
     Operation asyncProxy = bnet_Ugc_Create(pAccountManager->GetService(),
                                          ugcCreationInfo, CreateCallback(this));
-    id = asyncProxy.id;
-    if (id != uint64_t(-1)) {
+    uirequestId = asyncProxy.id;
+    if (uirequestId != uint64_t(-1)) {
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
-      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, "bnet::Ugc::Create");
+      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::Create");
     }
   }
-  return id;
+  return uirequestId;
 }

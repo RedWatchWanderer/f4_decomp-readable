@@ -69,8 +69,8 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
     pNode = apNode;
     for (int i = 0; i < 4; i++)
     {
-        TerrainNode* pChild = apNode->pChildren ? &apNode->pChildren[i] : 0;
-        BGSBtrDB_Request(&NewChunks[i], pChild, (pChild->uiNodeState >> 21) & 0x3fc, pChild->sBaseCellX, pChild->sBaseCellY);
+        TerrainNode* pchild = apNode->pChildren ? &apNode->pChildren[i] : 0;
+        BGSBtrDB_Request(&NewChunks[i], pchild, (pchild->uiNodeState >> 21) & 0x3fc, pchild->sBaseCellX, pchild->sBaseCellY);
     }
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_ctor
@@ -236,11 +236,11 @@ public:
 void BGSQueuedTerrainUpgrade::Perform()
 {
     for (unsigned int i = 0; i < 4; ++i) {
-        BGSTerrainNode* child = node->pChildren ? &node->pChildren[i] : 0;
+        BGSTerrainNode* pchild = node->pChildren ? &node->pChildren[i] : 0;
         NewChunks[i].pEntry->Data->Attach();
-        child->ChunkHandle.Take(NewChunks[i]);
-        child->uiNodeState &= ~0x1Au;
-        child->uiNodeState |= 4;
+        pchild->ChunkHandle.Take(NewChunks[i]);
+        pchild->uiNodeState &= ~0x1Au;
+        pchild->uiNodeState |= 4;
     }
     node->UnloadData(BGSTerrainNode::kTerrain);
     BGSTerrainNode* parent = node;
@@ -591,23 +591,23 @@ BGSQueuedObjectUpgrade::BGSQueuedObjectUpgrade(BGSTerrainNode* apNode) : bCancel
     pNode = apNode;
 
     for (uint32_t i = 0; i < 4; ++i) {
-        BGSTerrainNode* child = apNode->pChildren ? apNode->pChildren + i : nullptr;
-        uint32_t state = child->uiNodeState.uiValue;
-        bool requested = child->uiNodeState.bObjectRequested != 0;
+        BGSTerrainNode* pchild = apNode->pChildren ? apNode->pChildren + i : nullptr;
+        uint32_t state = pchild->uiNodeState.uiValue;
+        bool requested = pchild->uiNodeState.bObjectRequested != 0;
         if (requested)
             continue;
-        uint16_t cellX = child->sBaseCellX;
-        uint16_t cellY = child->sBaseCellY;
-        BSResource::ErrorCode result = BGSBtoDB::Request(NewBlocks[i], child,
+        uint16_t cellX = pchild->sBaseCellX;
+        uint16_t cellY = pchild->sBaseCellY;
+        BSResource::ErrorCode eresult = BGSBtoDB::Request(NewBlocks[i], pchild,
                                                          static_cast<int>((state >> 21) & 0x3fc),
                                                          static_cast<short>(cellX),
                                                          static_cast<short>(cellY));
-        bool failed = result != BSResource::kError_Success;
+        bool failed = eresult != BSResource::kError_Success;
         bBlockExists[i] = failed;
         if (failed)
             continue;
-        child->uiNodeState.uiContent = 0;
-        child->uiNodeState.bObjectRequested = 1;
+        pchild->uiNodeState.uiContent = 0;
+        pchild->uiNodeState.bObjectRequested = 1;
     }
 
     if (!bBlockExists[0] && !bBlockExists[1] && !bBlockExists[2] && !bBlockExists[3])
@@ -815,12 +815,12 @@ void BGSQueuedObjectUpgrade::Perform()
     {
         if (NewBlocks[i].IsLoaded())
         {
-            BGSTerrainNode* pChild = pNode->GetChild(i);
+            BGSTerrainNode* pchild = pNode->GetChild(i);
             NewBlocks[i].QEntry()->Data->Attach();
-            NewBlocks[i].MoveTo(pChild->BlockHandle);
-            pChild->uiNodeState &= ~0x160;
-            pChild->uiNodeState |= 0x80;
-            pChild->StartFade(BGSTerrainNode::NODE_STATE_8000);
+            NewBlocks[i].MoveTo(pchild->BlockHandle);
+            pchild->uiNodeState &= ~0x160;
+            pchild->uiNodeState |= 0x80;
+            pchild->StartFade(BGSTerrainNode::NODE_STATE_8000);
         }
     }
     pNode->StartFade(BGSTerrainNode::FADE_OUT_SPLIT);
@@ -1116,26 +1116,26 @@ void TES_InitDistantTextureBlending(void* target);
 void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
 {
     bool changed = false;
-    uint32_t i = 0;
-    while (i < container->base.size)
+    uint32_t uicurUpdate = 0;
+    while (uicurUpdate < container->base.size)
     {
-        Item* item = container->PendingUpdates_pBuffer[i];
-        if (!item->unk18())
+        Item* pupdate = container->PendingUpdates_pBuffer[uicurUpdate];
+        if (!pupdate->unk18())
         {
-            item->unk20();
+            pupdate->unk20();
         }
-        else if (item->unk08())
+        else if (pupdate->unk08())
         {
-            item->unk10();
+            pupdate->unk10();
             changed = true;
         }
         else
         {
-            ++i;
+            ++uicurUpdate;
             continue;
         }
 
-        Item* current = container->PendingUpdates_pBuffer[i];
+        Item* current = container->PendingUpdates_pBuffer[uicurUpdate];
         if (current != 0)
             current->unk00(1);
 
@@ -1147,7 +1147,7 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
         }
         else
         {
-            container->base.MoveItems(container->PendingUpdates_pBuffer, i, i + 1, size - i - 1, 8);
+            container->base.MoveItems(container->PendingUpdates_pBuffer, uicurUpdate, uicurUpdate + 1, size - uicurUpdate - 1, 8);
             --container->base.size;
         }
     }
@@ -1440,14 +1440,14 @@ struct BGSTerrainUpdateManager {
 bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* list, BGSTerrainNode* apNode, uint32_t* eContentType)
 {
     for (uint32_t i = 0; i < list->PendingUpdates_iSize; ++i) {
-        BGSQueuedTerrainUpdate* entry = list->PendingUpdates_pBuffer[i];
-        if (entry->eContentType != *eContentType)
+        BGSQueuedTerrainUpdate* pupdate = list->PendingUpdates_pBuffer[i];
+        if (pupdate->eContentType != *eContentType)
             continue;
-        if (entry->QUpdateType() != 0 && entry->QUpdateType() != 3) {
-            if (entry->pNode == (uint64_t)apNode)
+        if (pupdate->QUpdateType() != 0 && pupdate->QUpdateType() != 3) {
+            if (pupdate->pNode == (uint64_t)apNode)
                 return true;
         } else {
-            uint64_t v = entry->pNode;
+            uint64_t v = pupdate->pNode;
             if (v == (uint64_t)apNode->pParent || v == (uint64_t)apNode)
                 return true;
         }
@@ -1470,10 +1470,10 @@ uint32_t BSTArray_Add_BGSQueuedObjectDowngrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectDowngrade
 
@@ -1491,10 +1491,10 @@ uint32_t BSTArray_Add_BGSQueuedObjectInitialLoad(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectInitialLoad
 
@@ -1512,10 +1512,10 @@ uint32_t BSTArray_Add_BGSQueuedObjectUpgrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectUpgrade
 
@@ -1533,10 +1533,10 @@ uint32_t BSTArray_Add_BGSQueuedTerrainDowngrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainDowngrade
 
@@ -1554,10 +1554,10 @@ uint32_t BSTArray_Add_BGSQueuedTerrainInitialLoad(PointerArray* array, void* aP0
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainInitialLoad
 
@@ -1575,10 +1575,10 @@ uint32_t BSTArray_Add_BGSQueuedTerrainUpgrade(PointerArray* array, void* aP0)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainUpgrade
 
@@ -1629,11 +1629,11 @@ void BSResource_EntryBucketQueue_Process_lambda_54adc901(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1642,12 +1642,12 @@ void BSResource_EntryBucketQueue_Process_lambda_54adc901(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }

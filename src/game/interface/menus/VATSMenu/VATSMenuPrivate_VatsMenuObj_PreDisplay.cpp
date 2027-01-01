@@ -303,9 +303,9 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
     }
     NiPointer<TESObjectREFR> spcurrentTarget;
     GetCurrentTarget(spcurrentTarget);
-    bool bvalidMeleeTarget = true;
+    bool bcanHit = true;
     if (bMeleeAttacking) {
-        bvalidMeleeTarget = false;
+        bcanHit = false;
         if (spcurrentTarget && spcurrentTarget->pParentCell && spcurrentTarget->pParentCell->IsAttached()) {
             NiPoint3 targetPos(spcurrentTarget->data.Location);
             NiPoint3 delta(Actor_GetLocationOnActor(pPlayer_2) - targetPos);
@@ -315,12 +315,12 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                 targetPos.z = fnavmeshZ;
                 PathingLocation playerLoc;
                 PlayerCharacter* pplayer = pPlayer_2;
-                float fradiusSq = fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f * fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f;
+                float cachedDistanceToleranceSqr = fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f * fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f;
                 const NiPoint3& rplayerPos = Actor_GetLocationOnActor(pplayer);
                 Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                 float fdx = rplayerPos.x - pplayer->PathingPosition.x;
                 float fdy = rplayerPos.y - pplayer->PathingPosition.y;
-                if (fdy * fdy + fdx * fdx < fradiusSq)
+                if (fdy * fdy + fdx * fdx < cachedDistanceToleranceSqr)
                     playerLoc = ppathing->MakePathingLocation(pPlayer_2->PathingPosition, pPlayer_2);
                 else
                     playerLoc = ppathing->MakePathingLocation(pPlayer_2);
@@ -328,7 +328,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                 float fpathingDistance = FLT_MAX;
                 if (!BSPathing_ComputeApproximatePathingDistance(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, playerLoc, targetLoc, nullptr, &fpathingDistance, nullptr))
                     fpathingDistance = FLT_MAX;
-                bvalidMeleeTarget = fpathingDistance <= fVATSMeleeMaxDistancePathMult.uValue.f * MeleeMaxStraightLineDist;
+                bcanHit = fpathingDistance <= fVATSMeleeMaxDistancePathMult.uValue.f * MeleeMaxStraightLineDist;
             }
         }
     }
@@ -359,8 +359,8 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
             binRange = fweaponRangeSq > delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         }
         float fchance = -1.0f;
-        if (bvalidMeleeTarget && binRange && spcurrentTarget && rPart.fPercentVisible >= 0.0f && rPart.bRaycastSuccess) {
-            float fadjust = 0.0f;
+        if (bcanHit && binRange && spcurrentTarget && rPart.fPercentVisible >= 0.0f && rPart.bRaycastSuccess) {
+            float fperkChanceToHitMod = 0.0f;
             if (!bMeleeAttacking) {
                 BGSObjectInstanceT<TESObjectWEAP> weapon(
                     pPlayer_2->Calls()->GetCurrentWeapon().pObject
@@ -380,40 +380,40 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                             float fholdAdjust = 0.0f;
                             BGSEntryPoint_HandleEntryPoint(0x6f, pPlayer_2, &weapon, &spcurrentTarget, &fholdAdjust);
                             if (fholdAdjust > 0.0f)
-                                fadjust = fholdAdjust * 0.01f;
+                                fperkChanceToHitMod = fholdAdjust * 0.01f;
                             break;
                         }
                     }
                 }
-                int iattackCount = 0;
+                int ipartSelectionCount = 0;
                 for (BSTSmallArray<ActionInfo, 3>& rqueue : QueuedActions) {
-                    int iprevCount = iattackCount;
-                    for (unsigned int uiAction = 0; uiAction < rqueue.size() && iprevCount == iattackCount;
+                    int iprevCount = ipartSelectionCount;
+                    for (unsigned int uiAction = 0; uiAction < rqueue.size() && iprevCount == ipartSelectionCount;
                          ++uiAction) {
                         ActionInfo& rAction = rqueue[uiAction];
                         if (ActionPoints_IsAttackAction(rAction.eAction) && rAction.spTarget == spcurrentTarget.m_pObject) {
                             if (rAction.pPart == rPart.pPart)
-                                ++iattackCount;
+                                ++ipartSelectionCount;
                             else
-                                iattackCount = 0;
+                                ipartSelectionCount = 0;
                         }
                     }
                 }
-                if (iattackCount > 0) {
+                if (ipartSelectionCount > 0) {
                     float fchanceAdjust = 0.0f;
                     BGSEntryPoint_HandleEntryPoint(0x6d, pPlayer_2, &weapon, &pPlayer_2, &fchanceAdjust);
                     if (fchanceAdjust > 0.0f)
-                        fadjust += fchanceAdjust * 0.01f * static_cast<float>(iattackCount);
+                        fperkChanceToHitMod += fchanceAdjust * 0.01f * static_cast<float>(ipartSelectionCount);
                 }
             }
-            if (rPart.fChanceToHitMod != fadjust) {
-                rPart.fChanceToHitMod = fadjust;
+            if (rPart.fChanceToHitMod != fperkChanceToHitMod) {
+                rPart.fChanceToHitMod = fperkChanceToHitMod;
                 rPart.bChanceUIDirty = true;
             }
             float fvisible = NiMax(fminPartVisibility, rPart.fPercentVisible);
             const BGSBodyPart* pbodyPart = rPart.pPart;
             fchance = CombatFormulas_GetVATSChanceToHit(*spcurrentTarget, pPlayer_2->Calls()->GetCurrentWeapon(), pbodyPart, fvisible) +
-                      fadjust;
+                      fperkChanceToHitMod;
         }
         float fprevChance = rPart.fChanceToHit;
         rPart.fChanceToHit = NiClamp(fchance, 0.0f, 1.0f);

@@ -742,13 +742,13 @@ void CombatInventory::DetermineEquipment() {
     fDetectionRange = CombatAIFormulas::CalcDetectionRange(*spattacker.pObject, *sptarget.pObject);
     fDetectionRange = fDetectionRange > fActorCollisionExtents ? fDetectionRange : fActorCollisionExtents;
     const float rangeModifier = fCombatInventoryAttackRangeModifier_uValue_str;
-    const float threshold = CombatUtilities::CombatUtilities_CalculateAttackRange_(sptarget.pObject, spattacker.pObject) + rangeModifier;
-    bool close = threshold > fEffectiveDistanceMin;
+    const float fmodifiedTargetAttackRange = CombatUtilities::CombatUtilities_CalculateAttackRange_(sptarget.pObject, spattacker.pObject) + rangeModifier;
+    bool binTargetAttackRange = fmodifiedTargetAttackRange > fEffectiveDistanceMin;
     ClearItems(DesiredEquipment.ItemArray);
     DesiredEquipment.Clear();
     ClearItems(CurrentEquipment.ItemArray);
     CurrentEquipment.Clear();
-    CurrentEquipment.fEquipmentMinimumRange = close ? 0 : threshold;
+    CurrentEquipment.fEquipmentMinimumRange = binTargetAttackRange ? 0 : fmodifiedTargetAttackRange;
     SetupDefaultEquipment();
     BudgetList desiredEquipmentResourceManager(spattacker.pObject, this, fCombatInventoryResourceDesiredRequiredMult_uValue_str, fCombatInventoryResourceRegenTime_uValue_str);
     Inventory desiredItemDataMap(ItemDataMap);
@@ -839,23 +839,23 @@ void CombatInventory::DetermineEquipment() {
             AddSecondary(CurrentEquipment, currentItemDataMap, option);
     }
     if (CurrentEquipment.ItemArray.size || DesiredEquipment.ItemArray.size) {
-        const float primaryStart = fActorExtents + DesiredEquipment.fEquipmentMaxRange;
+        const float fdesiredMaxRange = fActorExtents + DesiredEquipment.fEquipmentMaxRange;
         const float dMin = DesiredEquipment.fEquipmentOptimalRange < fCombatInventoryOptimalRangeMultMin_uValue_str ? DesiredEquipment.fEquipmentOptimalRange : fCombatInventoryOptimalRangeMultMin_uValue_str;
         const float scale = fOptimalRangeMult;
         const float dScaled = scale * DesiredEquipment.fEquipmentOptimalRange;
         const float dMax = dScaled > dMin ? dScaled : dMin;
-        float primaryEnd = close ? fActorExtents : fActorExtents;
+        float primaryEnd = binTargetAttackRange ? fActorExtents : fActorExtents;
         primaryEnd += dMax;
-        const float secondaryStart = fActorExtents + CurrentEquipment.fEquipmentMaxRange;
+        const float fcurrentMaxRange = fActorExtents + CurrentEquipment.fEquipmentMaxRange;
         const float cMin = CurrentEquipment.fEquipmentOptimalRange < fCombatInventoryOptimalRangeMultMin_uValue_str ? CurrentEquipment.fEquipmentOptimalRange : fCombatInventoryOptimalRangeMultMin_uValue_str;
         const float cScaled = scale * CurrentEquipment.fEquipmentOptimalRange;
         float secondaryEnd = fActorExtents;
         secondaryEnd += (cScaled > cMin ? cScaled : cMin);
-        fMaxRange = secondaryStart;
+        fMaxRange = fcurrentMaxRange;
         fOptimalMinRange = ClampRange(primaryEnd, fActorCollisionExtents + fCombatInventoryOptimalRangeCollisionOffset_uValue_str);
         fOptimalMaxRange = ClampRange(secondaryEnd, fActorCollisionExtents + fCombatInventoryOptimalRangeCollisionOffset_uValue_str);
-        if (secondaryStart > primaryStart && (close || DesiredOutscoresCurrent(DesiredEquipment, CurrentEquipment, spattacker.pObject))) {
-            fMaxRange = primaryStart;
+        if (fcurrentMaxRange > fdesiredMaxRange && (binTargetAttackRange || DesiredOutscoresCurrent(DesiredEquipment, CurrentEquipment, spattacker.pObject))) {
+            fMaxRange = fdesiredMaxRange;
             fOptimalMaxRange = fOptimalMinRange;
         }
         if (fOptimalMinRange > fOptimalMaxRange)

@@ -335,17 +335,17 @@ void BSScript::Internal::CodeTasklet::HandleArrayAddElements(BSBitReader& arArgS
     __declspec(align(4)) ByteCode::Argument newItemArg;
     __declspec(align(4)) ByteCode::Argument countArg;
 
-    bool bOK;
+    bool bargsValid;
     if (ByteCode::Argument::ReadBitStream(arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount))
-        bOK = true;
+        bargsValid = true;
     else
-        bOK = false;
-    bOK = ByteCode::Argument::ReadBitStream(newItemArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
-    bOK = ByteCode::Argument::ReadBitStream(countArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
+        bargsValid = false;
+    bargsValid = ByteCode::Argument::ReadBitStream(newItemArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(countArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable newItemVar;
     Variable countVar;
-    if (bOK && ConvertArgument(newItemArg, newItemVar) && ConvertArgument(countArg, countVar))
+    if (bargsValid && ConvertArgument(newItemArg, newItemVar) && ConvertArgument(countArg, countVar))
     {
         if (TypeInfo(TypeInfo::INT) != countVar.GetType())
         {

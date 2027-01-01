@@ -462,21 +462,21 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
                    float &arfFireSeconds, float &reload, float &bolt) {
   arfAttackSeconds = arfFireSeconds = reload = bolt = -1.0f;
   if (!(arWeapon->test<unusedInCombat>(0))) {
-    ActorBase *base = 0;
+    ActorBase *pnpc = 0;
     if (!(arWeapon->test<notPlayable>(apInstanceData)))
-      base = TESForm_GetFormByNumericID(7);
+      pnpc = TESForm_GetFormByNumericID(7);
     else {
-      FindWeaponActor search = {&base, arWeapon};
+      FindWeaponActor search = {&pnpc, arWeapon};
       TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NPC__ID, search);
     }
-    if (base) {
+    if (pnpc) {
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       void *memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x490, 16, true);
       Actor *pactorRef = memory ? Actor_ctor(memory, 0) : 0;
       TESForm_SetTemporary(pactorRef);
-      pactorRef->methods->setBase(pactorRef, base);
-      void *data = apInstanceData ? apInstanceData->GetKeywordData() : 0;
+      pactorRef->methods->setBase(pactorRef, pnpc);
+      void *pinstanceKeywords = apInstanceData ? apInstanceData->GetKeywordData() : 0;
       unsigned action;
       if (unsigned(int(arWeapon->WeaponData_eType) + 1) <= 7)
         action = 37;
@@ -485,25 +485,25 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       else
         action = arWeapon->test<automatic>(apInstanceData) ? 116 : 113;
       arfAttackSeconds =
-          WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, action,
+          WeaponUtils_CalculateWeaponAnimationTime(pnpc, pactorRef, arWeapon, pinstanceKeywords, action,
                         "finding length of attack animation", BSFixedString_QEmptyString());
       if (arWeapon->test<chargingAttack>(apInstanceData))
         action = 114;
       arfFireSeconds =
           (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) ||
                   (static_cast<unsigned char>(arWeapon->WeaponData_eType - 10) <= 1)
-              ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, action,
+              ? WeaponUtils_CalculateWeaponAnimationTime(pnpc, pactorRef, arWeapon, pinstanceKeywords, action,
                               "length of fire animation",
                               action == 114 ? BSFixedString_QEmptyString() : &FixedStrings_strWeaponFire)
               : -1.0f;
       reload = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
                        (apInstanceData ? apInstanceData->usAmmoCapacity : arWeapon->WeaponData_usAmmoCapacity)
-                   ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, DO_ACTION_RELOAD,
+                   ? WeaponUtils_CalculateWeaponAnimationTime(pnpc, pactorRef, arWeapon, pinstanceKeywords, DO_ACTION_RELOAD,
                                    "length of reload animation", &FixedStrings_strReloadEnd)
                    : -1.0f;
       bolt = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
                      (arWeapon->test<boltAction>(apInstanceData))
-                 ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, DO_ACTION_BOLT_CHARGE,
+                 ? WeaponUtils_CalculateWeaponAnimationTime(pnpc, pactorRef, arWeapon, pinstanceKeywords, DO_ACTION_BOLT_CHARGE,
                                  "length of bolt charge animation",
                                  BSFixedString_QEmptyString())
                  : -1.0f;

@@ -204,12 +204,12 @@ bool BGSStandardSoundDef::DoResolve(BSISoundDescriptor::Resolution& arResolution
         unsigned char level = (uiFlags >> 24) & 15;
         if (level)
         {
-            float gain = level * (1.0f / 15.0f);
-            if (gain > 1.0f)
-                gain = 1.0f;
-            else if (gain < 0.0f)
-                gain = 0.0f;
-            arResolution.MonitorsA.append(BSAudioMonitor::Request(BGSAudioMonitors_QSmallRumbleMonitor(), gain));
+            float fsmallSend = level * (1.0f / 15.0f);
+            if (fsmallSend > 1.0f)
+                fsmallSend = 1.0f;
+            else if (fsmallSend < 0.0f)
+                fsmallSend = 0.0f;
+            arResolution.MonitorsA.append(BSAudioMonitor::Request(BGSAudioMonitors_QSmallRumbleMonitor(), fsmallSend));
         }
     }
 
@@ -218,12 +218,12 @@ bool BGSStandardSoundDef::DoResolve(BSISoundDescriptor::Resolution& arResolution
         unsigned char level = (uiFlags >> 28) & 15;
         if (level)
         {
-            float gain = level * (1.0f / 15.0f);
-            if (gain > 1.0f)
-                gain = 1.0f;
-            else if (gain < 0.0f)
-                gain = 0.0f;
-            arResolution.MonitorsA.append(BSAudioMonitor::Request(BGSAudioMonitors::QBigRumbleMonitor(), gain));
+            float fbigSend = level * (1.0f / 15.0f);
+            if (fbigSend > 1.0f)
+                fbigSend = 1.0f;
+            else if (fbigSend < 0.0f)
+                fbigSend = 0.0f;
+            arResolution.MonitorsA.append(BSAudioMonitor::Request(BGSAudioMonitors::QBigRumbleMonitor(), fbigSend));
         }
     }
 

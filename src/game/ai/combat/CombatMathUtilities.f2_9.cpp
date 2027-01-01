@@ -176,8 +176,8 @@ void CreateBoundingBox(const BSScrapArray<NiPoint3> &arLocationArray, Box &arBox
     }
   }
 
-  const NiPoint3 diff = arLocationArray[second] - arLocationArray[first];
-  NiPoint3 axis = diff.Cross(NiPoint3::UNIT_Z);
+  const NiPoint3 vec = arLocationArray[second] - arLocationArray[first];
+  NiPoint3 axis = vec.Cross(NiPoint3::UNIT_Z);
   axis.Unitize();
 
   float lo = 0.0f, hi = 0.0f, zlo = 0.0f, zhi = 0.0f;
@@ -192,14 +192,14 @@ void CreateBoundingBox(const BSScrapArray<NiPoint3> &arLocationArray, Box &arBox
 
   const NiPoint3 &p1 = arLocationArray[first];
   const NiPoint3 &p2 = arLocationArray[second];
-  const float mid = (hi + lo) * 0.5f;
+  const float fwidthOffset = (hi + lo) * 0.5f;
   NiPoint3 point1, point2;
   point1.z = zlo;
   point2.z = zlo;
-  point1.x = axis.x * mid + p1.x;
-  point2.x = axis.x * mid + p2.x;
-  point1.y = axis.y * mid + p1.y;
-  point2.y = axis.y * mid + p2.y;
+  point1.x = axis.x * fwidthOffset + p1.x;
+  point2.x = axis.x * fwidthOffset + p2.x;
+  point1.y = axis.y * fwidthOffset + p1.y;
+  point2.y = axis.y * fwidthOffset + p2.y;
   Box box;
   arBox = *CombatMathUtilities_Box_ctor(&box, point1, point2, hi - lo, zhi - zlo);
 }

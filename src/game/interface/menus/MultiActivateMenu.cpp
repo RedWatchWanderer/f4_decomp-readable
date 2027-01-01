@@ -591,7 +591,7 @@ void MultiActivateMenu::HandleEvent(const CursorMoveEvent* event)
             horizontal = 0.0f;
         }
 
-        const float horizontalSpeed = fDialogueMaxCursorLookSpeed.uValue.f * horizontal;
+        const float lerpedLookSpeedX = fDialogueMaxCursorLookSpeed.uValue.f * horizontal;
         const unsigned int screenHeight = BSGraphics_gState_uiScreenHeight;
         const int fixedScreenTopBorderY = static_cast<int>(screenHeight * fDialogueScreenDivider.uValue.f);
         const int fixedScreenLowBorderY = static_cast<int>(screenHeight * fDialogueScreenBottomDivider.uValue.f);
@@ -604,7 +604,7 @@ void MultiActivateMenu::HandleEvent(const CursorMoveEvent* event)
         } else {
             vertical = 0.0f;
         }
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(horizontalSpeed, fDialogueMaxCursorLookSpeed.uValue.f * vertical);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(lerpedLookSpeedX, fDialogueMaxCursorLookSpeed.uValue.f * vertical);
     } else {
         BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(0.0f, 0.0f);
     }
@@ -776,11 +776,11 @@ struct RefArray {
 unsigned int BSTArray_Add_ActivateChoiceListener(RefArray* array, ActivateChoiceListener* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ActivateChoiceListener
 
@@ -806,11 +806,11 @@ struct RefArray {
 unsigned int BSTArray_Add_CompanionListener(RefArray* array, CompanionListener* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CompanionListener
 
@@ -850,14 +850,14 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const BSTSmallArray_MultiActivateM
 {
     uint32_t rightCount = arRHS->iSize;
     bool equal = arLHS->iSize == rightCount;
-    uint32_t index = 0;
+    uint32_t i = 0;
 
-    while (equal && index < arLHS->iSize)
+    while (equal && i < arLHS->iSize)
     {
         const ButtonInfo* rhsData = arRHS->data();
         const ButtonInfo* lhsData = arLHS->data();
-        const ButtonInfo* rhsItem = rhsData + index;
-        const ButtonInfo* lhsItem = lhsData + index;
+        const ButtonInfo* rhsItem = rhsData + i;
+        const ButtonInfo* lhsItem = lhsData + i;
 
         if (lhsItem->unk18 == rhsItem->unk18)
         {
@@ -886,7 +886,7 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const BSTSmallArray_MultiActivateM
         equal = false;
 
     next:
-        ++index;
+        ++i;
     }
 
     return equal;
@@ -983,10 +983,10 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<T2, A2>& arDestArray) const {
         const uint32_t uiCapacity = arDestArray.uiCapacity;
         if (uiCapacity >= size ||
             arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<A2>(&arDestArray), uiCapacity, size, sizeof(T2))) {
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             uint32_t i = 0;
             for (const T& arItem : *this) {
-                if (i < uiDestSize)
+                if (i < originalSize)
                     arDestArray[i++] = arItem;
                 else
                     arDestArray.Add(arItem);
@@ -1896,11 +1896,11 @@ uint32_t BSTArray_Add_MultiActivateManager(void* rcx, void* rdx) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
     functor.alloc = rcx;
-    uint32_t idx = BSTArrayBase_AddUninitialized((char*)rcx + 0x88, &functor, cap, 0x20);
-    if (idx != 0xFFFFFFFFu) {
-        BSTArray_ConstructItems_MultiActivateManager(rcx, idx, 1, rdx);
+    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)rcx + 0x88, &functor, cap, 0x20);
+    if (iindex != 0xFFFFFFFFu) {
+        BSTArray_ConstructItems_MultiActivateManager(rcx, iindex, 1, rdx);
     }
-    return idx;
+    return iindex;
 }
 
 // @f4 0x140b7d360  bscore/BSTArray.inl:731
@@ -2068,10 +2068,10 @@ struct RecordSmallArray
 
 void RecordSmallArray::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Record* item = GetData() + aiStartIndex;
+    Record* ploc = GetData() + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        ::new (item) Record();
-        ++item;
+        ::new (ploc) Record();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_MultiActivateManager

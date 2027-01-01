@@ -608,18 +608,18 @@ bool TESObjectREFR::CheckActivateParentLoop()
         BSSimpleList<REF_ACTIVATE_DATA*>* pIter = pList;
         while (pIter && (pIter->m_pkNext || pIter->m_item))
         {
-            REF_ACTIVATE_DATA* pData = pIter->m_item;
+            REF_ACTIVATE_DATA* pdata = pIter->m_item;
             pIter = pIter->m_pkNext;
             if (IsInitialized())
             {
                 NiPointer<TESObjectREFR> spref;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pData->hActivateRef, spref);
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pdata->hActivateRef, spref);
                 if (spref)
                     todoList.AddHead(spref);
             }
             else
             {
-                TESObjectREFR* pRef = LookupRefByFormID(pData->hActivateRef.iBits);
+                TESObjectREFR* pRef = LookupRefByFormID(pdata->hActivateRef.iBits);
                 if (pRef)
                     todoList.AddHead(pRef);
             }
@@ -643,18 +643,18 @@ bool TESObjectREFR::CheckActivateParentLoop()
                 BSSimpleList<REF_ACTIVATE_DATA*>* pIter = pParentList;
                 while (pIter && (pIter->m_pkNext || pIter->m_item))
                 {
-                    REF_ACTIVATE_DATA* pData = pIter->m_item;
+                    REF_ACTIVATE_DATA* pdata = pIter->m_item;
                     pIter = pIter->m_pkNext;
                     TESObjectREFR* pParent = 0;
                     if (pCurr->IsInitialized())
                     {
                         NiPointer<TESObjectREFR> spref;
-                        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pData->hActivateRef, spref);
+                        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pdata->hActivateRef, spref);
                         pParent = spref;
                     }
                     else
                     {
-                        pParent = LookupRefByFormID(pData->hActivateRef.iBits);
+                        pParent = LookupRefByFormID(pdata->hActivateRef.iBits);
                     }
 
                     if (pParent)

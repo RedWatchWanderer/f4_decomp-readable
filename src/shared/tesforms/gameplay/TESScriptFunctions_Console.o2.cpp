@@ -672,10 +672,10 @@ bool Script::StopPapyrusScriptProfile(const SCRIPT_PARAMETER* apParameters, cons
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                          apScriptLocals, pscriptName))
         return false;
-    GameScript::Profiler* profiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
-    if (profiler)
+    GameScript::Profiler* pprofiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
+    if (pprofiler)
     {
-        profiler->UnregisterScriptForProfile(BSFixedString(pscriptName));
+        pprofiler->UnregisterScriptForProfile(BSFixedString(pscriptName));
     }
     else
     {
@@ -790,15 +790,15 @@ bool Cmd_StartPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, c
         return false;
     }
     if (pform) {
-        PapyrusProfiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-        if (profiler) {
+        PapyrusProfiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+        if (pprofiler) {
             IVirtualMachine* vm = NULL;
             IVirtualMachine* shared = *reinterpret_cast<IVirtualMachine**>(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_GameVM) + 0xB0);
             if (shared) {
                 vm = shared;
                 _InterlockedIncrement(&vm->refCount);
             }
-            GameScript_Profiler_RegisterObjectForProfile(profiler, vm->GetObjectHandlePolicy()->GetHandleForObject(reinterpret_cast<const uint8_t*>(pform)[0x1A], pform));
+            GameScript_Profiler_RegisterObjectForProfile(pprofiler, vm->GetObjectHandlePolicy()->GetHandleForObject(reinterpret_cast<const uint8_t*>(pform)[0x1A], pform));
             if (_InterlockedExchangeAdd(&vm->refCount, -1) - 1 == 0) {
                 delete vm;
             }
@@ -917,15 +917,15 @@ bool Cmd_StopPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, co
         return false;
     }
     if (pform) {
-        PapyrusProfiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
-        if (profiler) {
+        PapyrusProfiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+        if (pprofiler) {
             IVirtualMachine* vm = NULL;
             IVirtualMachine* shared = *reinterpret_cast<IVirtualMachine**>(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_GameVM) + 0xB0);
             if (shared) {
                 vm = shared;
                 _InterlockedIncrement(&vm->refCount);
             }
-            GameScript_Profiler_UnregisterObjectForProfile(profiler, vm->GetObjectHandlePolicy()->GetHandleForObject(reinterpret_cast<const uint8_t*>(pform)[0x1A], pform));
+            GameScript_Profiler_UnregisterObjectForProfile(pprofiler, vm->GetObjectHandlePolicy()->GetHandleForObject(reinterpret_cast<const uint8_t*>(pform)[0x1A], pform));
             if (_InterlockedExchangeAdd(&vm->refCount, -1) - 1 == 0) {
                 delete vm;
             }
@@ -990,10 +990,10 @@ bool Script_TogglePapyrusGlobalProfiler()
     {
         ScriptInterfaceReference reference(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
 
-        const bool enabled = !GameScript_Profiler_IsGlobalProfiling(profiler);
-        GameScript_Profiler_GlobalProfiling(profiler, enabled);
+        const bool benableProfiling = !GameScript_Profiler_IsGlobalProfiling(profiler);
+        GameScript_Profiler_GlobalProfiling(profiler, benableProfiling);
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Papyrus global profiling >> %s",
-            enabled ? "Started" : "Stopped");
+            benableProfiling ? "Started" : "Stopped");
         reference.Release();
 
     }
@@ -1432,16 +1432,16 @@ bool Cmd_ForceDetect_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
                        &iforceLOS)) {
         return false;
     }
-    Actor* actor = AsActor(apRefObject);
+    Actor* pactor = AsActor(apRefObject);
     Actor* targetActor = pref ? AsActor(pref) : NULL;
-    if (actor && targetActor) {
-        Actor_ForceDetect(actor, targetActor, iforceLOS > 0, -1.0f);
+    if (pactor && targetActor) {
+        Actor_ForceDetect(pactor, targetActor, iforceLOS > 0, -1.0f);
         if (Script_m_bSystemOutput) {
-            const uint32_t actorID = FormIDOf(actor);
+            const uint32_t actorID = FormIDOf(pactor);
             const uint32_t targetID = FormIDOf(targetActor);
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->PrintLine("%s (%08X) forced to detect %s (%08X) %s",
-                                   actor->GetFormEditorID(), actorID,
+                                   pactor->GetFormEditorID(), actorID,
                                    targetActor->GetFormEditorID(), targetID,
                                    iforceLOS > 0 ? "with LOS" : "");
         }
@@ -2555,17 +2555,17 @@ void SplitString(const char* asStringToSplit, char asSplitChar, FixedString* ars
         BSFixedString_operator_shl(arsRight, asStringToSplit);
     }
 
-    const char* separator = strchr(asStringToSplit, asSplitChar);
-    if (separator)
+    const char* sseperator = strchr(asStringToSplit, asSplitChar);
+    if (sseperator)
     {
         const uint32_t bytes = static_cast<uint32_t>(strlen(asStringToSplit)) + 1;
         AutoScrapBuffer kbuffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&kbuffer, bytes, 8);
-        char* copy = kbuffer.pPtr;
-        strcpy_s(copy, bytes, asStringToSplit);
-        copy[separator - asStringToSplit] = '\0';
-        BSFixedString_operator_shl(arsLeft, copy);
-        BSFixedString_operator_shl(arsRight, separator + 1);
+        char* sbuffer = kbuffer.pPtr;
+        strcpy_s(sbuffer, bytes, asStringToSplit);
+        sbuffer[sseperator - asStringToSplit] = '\0';
+        BSFixedString_operator_shl(arsLeft, sbuffer);
+        BSFixedString_operator_shl(arsRight, sseperator + 1);
         MemoryManager_AutoScrapBuffer_dtor(&kbuffer);
     }
 }
@@ -2727,16 +2727,16 @@ bool PrintPapyrusVariableToConsole(const ObjectSmartPtr& apObj, const BSTSmartPo
     {
         if (apVM.pPtr->GetVariableValue(apObj, auiVarIndex, &kvar))
         {
-            bool bIsConst = BSScript_ObjectTypeInfo_GetVariableIsConst(apType.pPtr, auiVarIndex, true);
-            TypeInfo varType = kvar.VarType;
+            bool bisConst = BSScript_ObjectTypeInfo_GetVariableIsConst(apType.pPtr, auiVarIndex, true);
+            TypeInfo kvarType = kvar.VarType;
             BSScript_Variable_CastToString(&kvar, sbuffer, 256, true, true);
-            if (varType.IsArray())
+            if (kvarType.IsArray())
             {
                 bIsArray = 1;
             }
             void* pName = BSFixedString_QString(asName);
             const char* pEmpty = "";
-            const char* pConst = bIsConst ? " const" : pEmpty;
+            const char* pConst = bisConst ? " const" : pEmpty;
             const char* pArray = (uint8_t)bIsArray ? "[]" : pEmpty;
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\t\t%s%s%s = %s", pName, pArray, pConst, sbuffer);
             bSuccess = true;
@@ -3318,25 +3318,25 @@ extern __declspec(thread) TESForm* Script_pScopeRef;
 bool CalculateFormFromString(const char* const apString, Script const* const apScript,
                              ScriptLocals const* const apScriptLocals, TESForm*& arpOutForm)
 {
-    bool found = false;
+    bool retVal = false;
     arpOutForm = 0;
     if (apString && apString[0] && _stricmp(apString, "none")) {
         if (_stricmp(apString, "Player") == 0) {
             arpOutForm = pPlayer_2;
-            found = true;
+            retVal = true;
         } else if (_stricmp(apString, "selected") == 0) {
             arpOutForm = Script_pScopeRef;
-            found = true;
+            retVal = true;
         } else {
             arpOutForm = TESForm_GetFormByEditorID_char(apString);
             if (arpOutForm) {
-                found = true;
+                retVal = true;
             } else {
                 char* end = 0;
                 unsigned int formID = strtoul(apString, &end, 16);
                 arpOutForm = TESForm::GetFormByNumericID(formID);
                 if (arpOutForm) {
-                    found = true;
+                    retVal = true;
                 } else {
                     float oldScriptValue = 0.0f;
                     if (apScript && apScriptLocals) {
@@ -3346,16 +3346,16 @@ bool CalculateFormFromString(const char* const apString, Script const* const apS
                             oldScriptValue = apScriptLocals->GetVariable(pendPos, apScript);
                             Script_GetNumericIDFromFloat(&formID, &oldScriptValue);
                             arpOutForm = TESForm::GetFormByNumericID(formID);
-                            found = (arpOutForm != 0);
+                            retVal = (arpOutForm != 0);
                         }
                     }
                 }
             }
         }
     } else {
-        found = true;
+        retVal = true;
     }
-    return found;
+    return retVal;
 }
 }   // namespace ns_CalculateFormFromString
 
@@ -6764,7 +6764,7 @@ bool PrintPapyrusObject_lambda_a804b9fa(BSScript_Object* handle, void* a, void* 
 
 int TESScriptFunctions_Console_lambda_2d6b8ee0_operator_call(Matcher* matcher, BSScript_Object* apObj)
 {
-    bool matches = (*matcher->bfilteringForScript == 0);
+    bool bprintVars = (*matcher->bfilteringForScript == 0);
     if (*matcher->bfilteringForScript != 0 && apObj != 0)
     {
         BSScript_ObjectTypeInfo* block = apObj->pType;
@@ -6773,12 +6773,12 @@ int TESScriptFunctions_Console_lambda_2d6b8ee0_operator_call(Matcher* matcher, B
             _InterlockedIncrement(&block->uiRefCount);
             void* lhs = BSFixedString_QString(matcher->sscriptMatch);
             void* rhs = BSFixedString_QString(&block->sName);
-            matches = WildCard_Match(rhs, lhs, 0);
+            bprintVars = WildCard_Match(rhs, lhs, 0);
             if (_InterlockedDecrement(&block->uiRefCount) == 0)
                 block->vtable[0](block, 1);
         }
     }
-    if (matches)
+    if (bprintVars)
     {
         bool found = PrintPapyrusObject_lambda_a804b9fa(apObj, matcher->apVM, matcher->svarMatch, matcher->printHeaderWrapper);
         *matcher->bprintedObjects = found || *matcher->bprintedObjects;
@@ -6818,7 +6818,7 @@ bool PrintPapyrusObject_lambda_7510b413(BSScript_Object* handle, void* a, void* 
 
 int TESScriptFunctions_Console_lambda_ba9be308_operator_call(Matcher* matcher, BSScript_Object* apObj)
 {
-    bool matches = (*matcher->bfilteringForScript == 0);
+    bool bprintVars = (*matcher->bfilteringForScript == 0);
     if (*matcher->bfilteringForScript != 0 && apObj != 0)
     {
         BSScript_ObjectTypeInfo* block = apObj->pType;
@@ -6827,12 +6827,12 @@ int TESScriptFunctions_Console_lambda_ba9be308_operator_call(Matcher* matcher, B
             _InterlockedIncrement(&block->uiRefCount);
             void* lhs = BSFixedString_QString(matcher->sscriptMatch);
             void* rhs = BSFixedString_QString(&block->sName);
-            matches = WildCard_Match(rhs, lhs, 0);
+            bprintVars = WildCard_Match(rhs, lhs, 0);
             if (_InterlockedDecrement(&block->uiRefCount) == 0)
                 block->vtable[0](block, 1);
         }
     }
-    if (matches)
+    if (bprintVars)
     {
         bool found = PrintPapyrusObject_lambda_7510b413(apObj, matcher->apVM, matcher->svarMatch, matcher->printHeaderWrapper);
         *matcher->bprintedObjects = found || *matcher->bprintedObjects;
@@ -6993,7 +6993,7 @@ bool PrintPapyrusObject_lambda_c2309dff(BSScript_Object* handle, void* a, void* 
 
 int TESScriptFunctions_Console_lambda_e6a7dd07_operator_call(Matcher* matcher, BSScript_Object* apObj)
 {
-    bool matches = (*matcher->bfilteringForScript == 0);
+    bool bprintVars = (*matcher->bfilteringForScript == 0);
     if (*matcher->bfilteringForScript != 0 && apObj != 0)
     {
         BSScript_ObjectTypeInfo* block = apObj->pType;
@@ -7002,12 +7002,12 @@ int TESScriptFunctions_Console_lambda_e6a7dd07_operator_call(Matcher* matcher, B
             _InterlockedIncrement(&block->uiRefCount);
             void* lhs = BSFixedString_QString(matcher->sscriptMatch);
             void* rhs = BSFixedString_QString(&block->sName);
-            matches = WildCard_Match(rhs, lhs, 0);
+            bprintVars = WildCard_Match(rhs, lhs, 0);
             if (_InterlockedDecrement(&block->uiRefCount) == 0)
                 block->vtable[0](block, 1);
         }
     }
-    if (matches)
+    if (bprintVars)
     {
         bool found = PrintPapyrusObject_lambda_c2309dff(apObj, matcher->apVM, matcher->svarMatch, matcher->printHeaderWrapper);
         *matcher->bprintedObjects = found || *matcher->bprintedObjects;
@@ -7047,7 +7047,7 @@ bool PrintPapyrusObject_lambda_6b079597(BSScript_Object* handle, void* a, void* 
 
 int TESScriptFunctions_Console_lambda_4ebcbf81_operator_call(Matcher* matcher, BSScript_Object* apObj)
 {
-    bool matches = (*matcher->bfilteringForScript == 0);
+    bool bprintVars = (*matcher->bfilteringForScript == 0);
     if (*matcher->bfilteringForScript != 0 && apObj != 0)
     {
         BSScript_ObjectTypeInfo* block = apObj->pType;
@@ -7056,12 +7056,12 @@ int TESScriptFunctions_Console_lambda_4ebcbf81_operator_call(Matcher* matcher, B
             _InterlockedIncrement(&block->uiRefCount);
             void* lhs = BSFixedString_QString(matcher->sscriptMatch);
             void* rhs = BSFixedString_QString(&block->sName);
-            matches = WildCard_Match(rhs, lhs, 0);
+            bprintVars = WildCard_Match(rhs, lhs, 0);
             if (_InterlockedDecrement(&block->uiRefCount) == 0)
                 block->vtable[0](block, 1);
         }
     }
-    if (matches)
+    if (bprintVars)
     {
         bool found = PrintPapyrusObject_lambda_6b079597(apObj, matcher->apVM, matcher->svarMatch, matcher->printHeaderWrapper);
         *matcher->bprintedObjects = found || *matcher->bprintedObjects;
@@ -9429,15 +9429,15 @@ void BSScript_Variable_Assign(BSScript::Variable* variable, void* context);
 // Constructs variables in place and sets each from context.
 void BSTArray_ConstructItems_Variable(BSTArray_BSScript_Variable_BSScrapArrayAllocator* array, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    BSScript::Variable* slot = &array->pBuffer[aiStartIndex];
+    BSScript::Variable* ploc = &array->pBuffer[aiStartIndex];
     if (aiCount != 0) {
         uint64_t remaining = aiCount;
         do {
-            if (slot) {
-                new (slot) BSScript::Variable();
-                BSScript_Variable_Assign(slot, aP0);
+            if (ploc) {
+                new (ploc) BSScript::Variable();
+                BSScript_Variable_Assign(ploc, aP0);
             }
-            ++slot;
+            ++ploc;
         } while (--remaining != 0);
     }
 }
@@ -9535,10 +9535,10 @@ bool BSTArray<BSScript::Variable, BSScrapArrayAllocator>::CopyTo<BSScript::Varia
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arDestArray), uiCapacity, size, sizeof(BSScript::Variable)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -10216,15 +10216,15 @@ template <>
 template <>
 BSContainer::ForEachResult LayerArena::ForEach<PrintDisableLayer>(const PrintDisableLayer& aFunctor) const
 {
-    const LayerArena::Page* page = this->pHead;
-    unsigned int remaining = this->Size;
+    const LayerArena::Page* pcurr = this->pHead;
+    unsigned int uinumObj = this->Size;
     const BSInputEnableManager::ActiveDisableLayerInfo* layer =
         reinterpret_cast<const BSInputEnableManager::ActiveDisableLayerInfo*>(this->pCurrHeadPos);
-    const BSInputEnableManager::ActiveDisableLayerInfo* pageEnd = page->elements + 32;
+    const BSInputEnableManager::ActiveDisableLayerInfo* pend = pcurr->elements + 32;
 
-    while (remaining != 0)
+    while (uinumObj != 0)
     {
-        --remaining;
+        --uinumObj;
         if (layer->name.QLength() == 0)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("\tLayer %u: ", layer->index);
         else
@@ -10322,13 +10322,13 @@ BSContainer::ForEachResult LayerArena::ForEach<PrintDisableLayer>(const PrintDis
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(line);
 
         ++layer;
-        if (layer >= pageEnd)
+        if (layer >= pend)
         {
-            page = page->pNext;
-            if (page != 0)
+            pcurr = pcurr->pNext;
+            if (pcurr != 0)
             {
-                layer = page->elements;
-                pageEnd = page->elements + 32;
+                layer = pcurr->elements;
+                pend = pcurr->elements + 32;
             }
         }
     }
@@ -10707,10 +10707,10 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 {
 
 // Joins every name into the context buffer, separated.
 uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::BSTObjectArena_ForEach_lambda_1eb910b8(JoinContext* aFunctor) {
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* block = pHead;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pcurr = pHead;
     uint32_t uinumObj = Size;
     NameString** item = pCurrHeadPos;
-    NameString** blockEnd = reinterpret_cast<NameString**>(&block->pNext);
+    NameString** blockEnd = reinterpret_cast<NameString**>(&pcurr->pNext);
     while (uinumObj) {
         --uinumObj;
         if (!*aFunctor->first) {
@@ -10720,10 +10720,10 @@ uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::BSTObjectAren
         *aFunctor->first = false;
         ++item;
         if (item >= blockEnd) {
-            block = block->pNext;
-            if (block) {
-                item = block->cBuffer;
-                blockEnd = reinterpret_cast<NameString**>(&block->pNext);
+            pcurr = pcurr->pNext;
+            if (pcurr) {
+                item = pcurr->cBuffer;
+                blockEnd = reinterpret_cast<NameString**>(&pcurr->pNext);
             }
         }
     }
@@ -11662,10 +11662,10 @@ int TESObjectCELL_ForEachReference_lambda_0b13e2fc(TESObjectCELL* entry, void* t
 
 int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(GridCellArray* grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
-    int ok = 1;
-    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
+    int eresult = 1;
+    for (unsigned int x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -11676,11 +11676,11 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(GridC
                         continue;
                     apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pcell, *arFunctor);
+                eresult = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pcell, *arFunctor);
             }
         }
     }
-    return ok;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc
 
@@ -11700,10 +11700,10 @@ int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* entry, void* t
 
 int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(GridCellArray* grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
-    int ok = 1;
-    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
+    int eresult = 1;
+    for (unsigned int x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -11714,11 +11714,11 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(GridC
                         continue;
                     apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_lambda_573b1479(pcell, *arFunctor);
+                eresult = TESObjectCELL_ForEachReference_lambda_573b1479(pcell, *arFunctor);
             }
         }
     }
-    return ok;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479
 
@@ -11745,22 +11745,22 @@ int TESObjectCELL_ForEachReference_lambda_a5f6bec2(TESObjectCELL* a_cell, void* 
 
 int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(GridCellArray* a_grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
-    int result = 1;
-    for (unsigned int x = 0; x < a_grid->iDimension && result == 1; ++x) {
-        for (unsigned int y = 0; y < a_grid->iDimension && result == 1; ++y) {
-            TESObjectCELL* cell = *GridCellArray_Get(a_grid, x, y);
-            if (cell && cell->cCellState == 8) {
+    int eresult = 1;
+    for (unsigned int x = 0; x < a_grid->iDimension && eresult == 1; ++x) {
+        for (unsigned int y = 0; y < a_grid->iDimension && eresult == 1; ++y) {
+            TESObjectCELL* pcell = *GridCellArray_Get(a_grid, x, y);
+            if (pcell && pcell->cCellState == 8) {
                 if (apStartCell) {
-                    if (apStartCell != cell) {
+                    if (apStartCell != pcell) {
                         continue;
                     }
                     apStartCell = 0;
                 }
-                result = TESObjectCELL_ForEachReference_lambda_a5f6bec2(cell, *arFunctor);
+                eresult = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pcell, *arFunctor);
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2
 
@@ -12306,8 +12306,8 @@ template <class Func>
 void BGSListForm::ForEachIDAndItemInList(const Func& arFunc) const {
     int keepGoing = 1;
     for (unsigned int i = 0; i < ArrayOfForms.iSize && keepGoing == 1; ++i) {
-        TESForm* form = ArrayOfForms.pBuffer[i];
-        keepGoing = TESScriptFunctions_Console_lambda_b95d244f_operator_call(const_cast<void*>(static_cast<const void*>(&arFunc)), form ? form->iFormID : 0, form);
+        TESForm* pform = ArrayOfForms.pBuffer[i];
+        keepGoing = TESScriptFunctions_Console_lambda_b95d244f_operator_call(const_cast<void*>(static_cast<const void*>(&arFunc)), pform ? pform->iFormID : 0, pform);
     }
     if (pScriptAddedTempFormA && keepGoing == 1) {
         for (unsigned int j = 0; j < pScriptAddedTempFormA->iSize; ++j) {
@@ -12740,11 +12740,11 @@ void Actor::TESObjectREFR_ForEachInventoryItem_lambda_bef55f28(ItemVisitor* arFu
 
     if (!abSkipIfOriginalContainer)
     {
-        InventoryObject* deferred = TESObjectREFR_HasContainer(this);
-        if (deferred)
+        InventoryObject* pcontainer = TESObjectREFR_HasContainer(this);
+        if (pcontainer)
         {
             DeferredVisitor visit = { BGSInventoryItem_GetScratchItem(), arFunctor };
-            TESContainer_ForEachContainerObject_lambda_bbe79b56(deferred, visit);
+            TESContainer_ForEachContainerObject_lambda_bbe79b56(pcontainer, visit);
         }
     }
 }
@@ -12772,19 +12772,19 @@ extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0b13e2fc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
-    int iResult;
+    int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
-        iResult = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pInterior, arFunc);
+        result = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc);
-        if (iResult == 1) {
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc);
+        if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
-                iResult = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pskyCell, arFunc);
+                result = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pskyCell, arFunc);
         }
     }
-    return iResult;
+    return result;
 }
 }   // namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0b13e2fc
 
@@ -12810,19 +12810,19 @@ extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
-    int iResult;
+    int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
-        iResult = TESObjectCELL_ForEachReference_lambda_573b1479(pInterior, arFunc);
+        result = TESObjectCELL_ForEachReference_lambda_573b1479(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc);
-        if (iResult == 1) {
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc);
+        if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
-                iResult = TESObjectCELL_ForEachReference_lambda_573b1479(pskyCell, arFunc);
+                result = TESObjectCELL_ForEachReference_lambda_573b1479(pskyCell, arFunc);
         }
     }
-    return iResult;
+    return result;
 }
 }   // namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_573b1479
 
@@ -12848,19 +12848,19 @@ extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_a5f6bec2(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
-    int iResult;
+    int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
-        iResult = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pInterior, arFunc);
+        result = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc);
-        if (iResult == 1) {
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc);
+        if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
-                iResult = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pskyCell, arFunc);
+                result = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pskyCell, arFunc);
         }
     }
-    return iResult;
+    return result;
 }
 }   // namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_a5f6bec2
 
@@ -13328,22 +13328,22 @@ static inline bool HasStack(const Stack* p) { if (p) return true; return false; 
 
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_370534308edc92bbeaeaa17d993f7d04& arFunctor) const
 {
-    Stack* stack = spStackData;
+    Stack* pstack = spStackData;
     ExtraDataList* held = 0;
-    while (HasStack(stack)) {
-        ExtraDataList* extra = stack->spExtra;
+    while (HasStack(pstack)) {
+        ExtraDataList* extra = pstack->spExtra;
         held = 0;
         if (extra != 0) {
             _InterlockedIncrement(reinterpret_cast<long*>(&extra->uiRefCount));
             held = extra;
         }
-        uint32_t count = stack->uiCount;
+        uint32_t count = pstack->uiCount;
         BSTSmartPointer_ExtraDataList sp;
         sp.pPtr = held;
         if (held != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
         TESObjectREFR_AddInventoryItem(*arFunctor.spplacedref, *arFunctor.arItem, &sp, count, 0, 0, 0);
-        if ((stack->flags & 7) != 0 && *arFunctor.pactor != 0) {
+        if ((pstack->flags & 7) != 0 && *arFunctor.pactor != 0) {
             Instance inst;
             BGSObjectInstance_ctor_TESForm(&inst, (TESForm*)*arFunctor.arItem, 0);
             ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, *arFunctor.pactor, inst, *arFunctor.uistack, 1, 0, false, false, true, false, false);
@@ -13358,7 +13358,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_370534308
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, held, false);
         }
-        stack = stack->spNextStack;
+        pstack = pstack->spNextStack;
     }
     return BSContainer::kContinue;
 }
@@ -13497,31 +13497,31 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
         const BSFixedString* userFlags = static_cast<const BSFixedString*>(pData);
-        const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
-        const VariableInfo* end = variable + variableCount;
-        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && result == BSContainer::kContinue; ++variable) {
+        const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
+        const VariableInfo* pend = pvar + variableCount;
+        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
+        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            result = arFunctor(*variable, flags);
+            econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return result;
+    return econtinue;
 }
 
 }
@@ -13623,31 +13623,31 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
         const BSFixedString* userFlags = static_cast<const BSFixedString*>(pData);
-        const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
-        const VariableInfo* end = variable + variableCount;
-        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && result == BSContainer::kContinue; ++variable) {
+        const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
+        const VariableInfo* pend = pvar + variableCount;
+        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
+        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            result = arFunctor(*variable, flags);
+            econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return result;
+    return econtinue;
 }
 
 }
@@ -13749,31 +13749,31 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
         const BSFixedString* userFlags = static_cast<const BSFixedString*>(pData);
-        const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
-        const VariableInfo* end = variable + variableCount;
-        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && result == BSContainer::kContinue; ++variable) {
+        const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
+        const VariableInfo* pend = pvar + variableCount;
+        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
+        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            result = arFunctor(*variable, flags);
+            econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return result;
+    return econtinue;
 }
 
 }
@@ -14001,31 +14001,31 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
         const BSFixedString* userFlags = static_cast<const BSFixedString*>(pData);
-        const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
-        const VariableInfo* end = variable + variableCount;
-        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && result == BSContainer::kContinue; ++variable) {
+        const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
+        const VariableInfo* pend = pvar + variableCount;
+        BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
+        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            result = arFunctor(*variable, flags);
+            econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return result;
+    return econtinue;
 }
 
 }
@@ -14073,19 +14073,19 @@ struct BSTScatterTableBase
 
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiObjectNET(Callback aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = pTable;
-    if (entry)
+    BSTScatterTableEntry* pentry = pTable;
+    if (pentry)
     {
         uint32_t uisize = uiSize;
         while (uisize)
         {
             --uisize;
-            if (entry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(entry->key, entry->value);
-                entry->pNext = 0;
+                aFunctor(pentry->key, pentry->value);
+                pentry->pNext = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -14140,20 +14140,20 @@ struct BSTScatterTableBase
 
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Callback aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = pTable;
-    if (entry)
+    BSTScatterTableEntry* pentry = pTable;
+    if (pentry)
     {
         uint32_t uisize = uiSize;
         while (uisize)
         {
             --uisize;
-            if (entry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(entry, entry);
-                entry->pNext = 0;
-                entry->Item.~BSFixedString();
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+                pentry->Item.~BSFixedString();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -14397,15 +14397,15 @@ bool PapyrusAliasStringToVar_lambda_cd91c756(const char* const apString, const S
     BGSBaseAlias* palias = 0;
     if (CalculateAliasFromString(apString, apScript, apScriptLocals, palias))
     {
-        bool bResult = GameScript::GameScript_CreateVarFromValue(arVM.GetObjectHandlePolicy().GetHandleForObject(0xa0, palias),
+        bool success = GameScript::GameScript_CreateVarFromValue(arVM.GetObjectHandlePolicy().GetHandleForObject(0xa0, palias),
                                                       aspTargetType, arVM, arVar);
-        if (!bResult)
+        if (!success)
         {
             BSStaticStringT_256 errorBuffer;
             errorBuffer.BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF("%s is not the right type", apString);
             aErrorFunctor(errorBuffer.c_str());
         }
-        return bResult;
+        return success;
     }
     else
     {
@@ -14545,9 +14545,9 @@ bool PapyrusFormStringToVar_lambda_cd91c756(const char* apString, const Script* 
     if (CalculateFormFromString(apString, apScript, apScriptLocals, &pform))
     {
         IObjectHandlePolicy* policy = arVM.GetObjectHandlePolicy();
-        unsigned __int64 handle = policy->GetHandleForObject(0, pform);
-        bool converted = GameScript_CreateVarFromValue(handle, aspTargetType, arVM, arVar);
-        if (!converted)
+        unsigned __int64 objHandle = policy->GetHandleForObject(0, pform);
+        bool success = GameScript_CreateVarFromValue(objHandle, aspTargetType, arVM, arVar);
+        if (!success)
         {
             errorBuffer.pString = nullptr;
             errorBuffer.sLen = 0;
@@ -14562,7 +14562,7 @@ bool PapyrusFormStringToVar_lambda_cd91c756(const char* apString, const Script* 
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Function %s parameter %u failed conversion - %s", functionName,
                           *aErrorFunctor.curParam + 1, message);
         }
-        return converted;
+        return success;
     }
 
     errorBuffer.pString = nullptr;
@@ -15036,11 +15036,11 @@ void BSResource_EntryBucketQueue_Process_lambda_cd91042c(BSResource_EntryBucketQ
     } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -15049,20 +15049,20 @@ void BSResource_EntryBucketQueue_Process_lambda_cd91042c(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        BSResource_Entry* first = slot->pHead;
+        BSResource_Entry* first = bucket->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->pHead = first->pNext;
+            bucket->pHead = first->pNext;
             first->pNext = 0;
             found = true;
-            if (!slot->pHead)
-                slot->ppTail = &slot->pHead;
+            if (!bucket->pHead)
+                bucket->ppTail = &bucket->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->Lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BShkbHkxDB(aFunctor->target, node, index);
@@ -15172,34 +15172,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(Group* self, lambda_02dfc106* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -15476,18 +15476,18 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
+                        if (pEntry == pcoll)
                         {
                             ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
                             pEntry->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
+                            while (pcoll->pNext != pEntry)
+                                pcoll = pcoll->pNext;
                             memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
+                            pcoll->pNext = pFree;
                             ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
@@ -15569,11 +15569,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883(child, visitor);
                 }
             }
@@ -15599,11 +15599,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(child, visitor);
                 }
             }
@@ -15629,11 +15629,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde(child, visitor);
                 }
             }
@@ -15675,21 +15675,21 @@ int TESScriptFunctions_Console_lambda_81119e01_operator_call(void* visitor, Leaf
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_81119e01(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = TESScriptFunctions_Console_lambda_81119e01_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = TESScriptFunctions_Console_lambda_81119e01_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_81119e01(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_81119e01(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_81119e01
 
@@ -15731,23 +15731,23 @@ struct Functor {
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x140546210
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
-    uint32_t res = 0;
+    uint32_t econtrol = 0;
     if (apAVObject) {
         BSGeom* pgeom = apAVObject->IsGeometry();
         if (pgeom) {
-            res = visitor(pgeom);
+            econtrol = visitor(pgeom);
         } else {
-            NiNode* node = apAVObject->IsNode();
-            if (node) {
-                uint32_t icount = node->childrenCount;
-                for (uint32_t i = 0; i < icount && res != 1; ++i) {
-                    NiAVObject* child = node->children[i];
-                    res = Traverse(child, visitor);
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode) {
+                uint32_t icount = pnode->childrenCount;
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i) {
+                    NiAVObject* child = pnode->children[i];
+                    econtrol = Traverse(child, visitor);
                 }
             }
         }
     }
-    return res;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f6eafd25
 
@@ -15877,16 +15877,16 @@ public:
 // (1 when every child was visited).
 uint32_t ChildList::TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TESTopicInfo(ChildFunction function)
 {
-    uint32_t result = 1;
+    uint32_t eres = 1;
     uint32_t i = 0;
     do {
         if (i >= uiNumTopicInfos) {
             break;
         }
-        result = function(pTopicInfosA[i]);
+        eres = function(pTopicInfosA[i]);
         ++i;
-    } while (result == 1);
-    return result;
+    } while (eres == 1);
+    return eres;
 }
 
 // @f4 0x1405464d0  VC/xmemory0:22

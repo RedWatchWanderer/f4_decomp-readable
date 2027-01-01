@@ -402,9 +402,9 @@ void Actor::DropAddOnObjects()
             const uint64_t lowFlags = static_cast<int32_t>(scene.object->m_uFlags);
             if (static_cast<unsigned char>(lowFlags >> 14) & 1)
             {
-                BSFadeNode* fade = scene.object->AsBSFadeNode();
-                if (fade)
-                    BSFadeNode_UpdateGeomArray(fade, ~0u);
+                BSFadeNode* pfadeNode = scene.object->AsBSFadeNode();
+                if (pfadeNode)
+                    BSFadeNode_UpdateGeomArray(pfadeNode, ~0u);
             }
         }
     }

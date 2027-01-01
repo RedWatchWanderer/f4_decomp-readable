@@ -79,12 +79,12 @@ class PipboyMapData {
 
 void PipboyMapData::UpdatePlayerMarkerRotation()
 {
-    TESObjectCELL* cell = pPlayer_2->cell;
-    if (!cell)
+    TESObjectCELL* pparentCell = pPlayer_2->cell;
+    if (!pparentCell)
         return;
 
     float fplayerAngle = BSTSingletonSDMBase_pinstanceS_PlayerCamera->yaw;
-    fplayerAngle += cell->GetNorthRotation();
+    fplayerAngle += pparentCell->GetNorthRotation();
     fplayerAngle *= RAD_TO_DEG_PipboyMapData;
 
     const float fullCircle = 360.0f;

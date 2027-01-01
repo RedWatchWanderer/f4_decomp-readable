@@ -1979,11 +1979,11 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
         // Lead moving bodies and aim at the center of stationary bounds.
         AlignedPoint aimAtPos(spCommand->spAimAtObj->m_kWorld.m_Translate);
         bhkNPCollisionObject* pcollisionObj = bhkNPCollisionObject::GetbhkNPCollisionObject(spCommand->spAimAtObj);
-        const hknpBody* pBody = 0;
+        const hknpBody* pcollisionBody = 0;
         if (pcollisionObj && pcollisionObj->GetBodyId().m_value != 0x7fffffff &&
-            (pBody = pcollisionObj->GetBody()) != 0)
+            (pcollisionBody = pcollisionObj->GetBody()) != 0)
         {
-            if (pBody->ucFlags & 2)
+            if (pcollisionBody->ucFlags & 2)
             {
                 hkVector4f hkcenterOfMass;
                 pcollisionObj->GetCenterOfMassInWorld(hkcenterOfMass);
@@ -2382,9 +2382,9 @@ namespace
             BSScopedHandleRef<Actor> spactor(LookupActorByHandle(member.GetActorHandle()));
             if (spactor)
             {
-                float fdamage = 0.0f;
                 float fdelay = 0.0f;
-                if (!spactor->WouldSpellKill(pPlayer_2, pSpell, bSpellFlag, fdamage, fdelay, true))
+                float fdamage = 0.0f;
+                if (!spactor->WouldSpellKill(pPlayer_2, pSpell, bSpellFlag, fdelay, fdamage, true))
                 {
                     // This member would survive: not all of them would die, so there is no target to pick.
                     // End the loop and stop the walk over the groups.
@@ -2632,7 +2632,7 @@ void VATSCameraContext::GetDynamicCameraTimes(
     const NiPointer<TESObjectREFR>& aspVATSTarget, const NiPointer<Projectile>& aspFirstProjectile,
     const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& aspCommand) {
     float introTime = 0.0f;
-    float dynamicTime = 0.0f;
+    float fdynamicTime = 0.0f;
     float outroTime = 0.0f;
     if (pCamera && spCameraCommand && ActionPoints_IsAttackAction(spCameraCommand->eAction) && aspVATSAttacker.m_pObject &&
         aspCommand.pPtr) {
@@ -2665,12 +2665,12 @@ void VATSCameraContext::GetDynamicCameraTimes(
                     }
                 }
                 if (pNode && pNode->m_item) {
-                    BGSCameraShot* pNext = pNode->m_item;
-                    float shotTime = ScaleByPlayerMult(pNext->Data.fMaxTime, *pNext, aspCommand->bSyncedAnim);
+                    BGSCameraShot* pnextCamera = pNode->m_item;
+                    float shotTime = ScaleByPlayerMult(pnextCamera->Data.fMaxTime, *pnextCamera, aspCommand->bSyncedAnim);
                     shotTime = VATSCameraContext_ScaleByInversePlayerMult(shotTime + fNextHitFrameSec, *pCamera, aspCommand->bSyncedAnim);
                     if (shotTime < 0.0f)
                         shotTime = 0.0f;
-                    introTime = shotTime - pNext->Data.fMaxTime;
+                    introTime = shotTime - pnextCamera->Data.fMaxTime;
                 }
                 fNextHitFrameSec = FLT_MAX;
             } else if (weapon.pObject) {
@@ -2694,16 +2694,16 @@ void VATSCameraContext::GetDynamicCameraTimes(
                         }
                     }
                 }
-                dynamicTime = TESObjectWEAP_GetFireTime(weapon.pObject, weapon.spInstanceData.pPtr);
+                fdynamicTime = TESObjectWEAP_GetFireTime(weapon.pObject, weapon.spInstanceData.pPtr);
                 if (spCameraCommand->ucFireShots > 1) {
-                    float shotsPerSecond = weapon.pObject->GetShotsPerSecond(weapon.spInstanceData.pPtr);
-                    float shotInterval = shotsPerSecond > 0.0f ? 1.0f / shotsPerSecond : 0.0f;
-                    dynamicTime = (float)(spCameraCommand->ucFireShots - 1) * shotInterval + dynamicTime;
-                    dynamicTime += 0.1f;
+                    float fshotsPerSecond = weapon.pObject->GetShotsPerSecond(weapon.spInstanceData.pPtr);
+                    float shotInterval = fshotsPerSecond > 0.0f ? 1.0f / fshotsPerSecond : 0.0f;
+                    fdynamicTime = (float)(spCameraCommand->ucFireShots - 1) * shotInterval + fdynamicTime;
+                    fdynamicTime += 0.1f;
                 }
-                dynamicTime = VATSCameraContext_ScaleByInversePlayerMult(dynamicTime, *pCamera, false);
-                if (!(dynamicTime > fVATSAttackTimeSecMin_uValue_str))
-                    dynamicTime = fVATSAttackTimeSecMin_uValue_str;
+                fdynamicTime = VATSCameraContext_ScaleByInversePlayerMult(fdynamicTime, *pCamera, false);
+                if (!(fdynamicTime > fVATSAttackTimeSecMin_uValue_str))
+                    fdynamicTime = fVATSAttackTimeSecMin_uValue_str;
             }
         } else if (pCamera->Data.eCameraAction == ::BGSCameraShot::CA_FLY) {
             if (aspFirstProjectile.m_pObject && aspVATSTarget.m_pObject && aspCommand->spAimAtObj.m_pObject) {
@@ -2724,14 +2724,14 @@ void VATSCameraContext::GetDynamicCameraTimes(
         } else if (pCamera->Data.eCameraAction == ::BGSCameraShot::CA_HIT) {
             introTime = fVATSCameraHitSec_uValue_str;
         }
-        float remainingTime = pCamera->Data.fMinTime - introTime - dynamicTime;
+        float remainingTime = pCamera->Data.fMinTime - introTime - fdynamicTime;
         if (remainingTime >= 0.0f)
             outroTime = remainingTime;
     }
     if (apfIntroTime)
         *apfIntroTime = introTime;
     if (apfDynamicTime)
-        *apfDynamicTime = dynamicTime;
+        *apfDynamicTime = fdynamicTime;
     if (apfOutroTime)
         *apfOutroTime = outroTime;
 }
@@ -3306,9 +3306,9 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
       }
       NiPoint3 cameraPos;
       PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, cameraPos, true);
-      NiPointer<NiAVObject> spTarget(BGSCameraShot_GetTargetNode(pCamera));
-      if (spTarget) {
-        if (!((spTarget->worldTranslate - cameraPos).Length() > fVATSCameraCutAwayDistance.Float()) &&
+      NiPointer<NiAVObject> spcameraTarget(BGSCameraShot_GetTargetNode(pCamera));
+      if (spcameraTarget) {
+        if (!((spcameraTarget->worldTranslate - cameraPos).Length() > fVATSCameraCutAwayDistance.Float()) &&
             aspCurrentCommand.pPtr->eAction != ActionPoints::ACTION_PLAYER_VATS_DEATH && pCamera->eCamAction != 1) {
           BGSCameraShot_SetEnableFOVChange(false);
           PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);

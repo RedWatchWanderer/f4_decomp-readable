@@ -459,10 +459,10 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     }
                 }
                 if (bAutoEjectHolotapeOnExit) {
-                    RemoveItemData removeData(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer_2);
-                    removeData.StackDataA.Add(0);
+                    RemoveItemData data(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer_2);
+                    data.StackDataA.Add(0);
                     ObjectRefHandle hDropped;
-                    TerminalMenuUtils_spTerminalRef->RemoveItem(&hDropped, &removeData);
+                    TerminalMenuUtils_spTerminalRef->RemoveItem(&hDropped, &data);
                 }
             }
         }
@@ -531,9 +531,9 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
         if (!arMessage.QData())
             break;
         {
-            Scaleform::GFx::Event* pEvent = static_cast<BSUIScaleformData*>(arMessage.QData())->pEvent;
-            if (pEvent->Type == Scaleform::GFx::Event_EventType::KeyDown && eMode == 1 && (HackingGame_ucFlags & 1) && !(HackingGame_ucFlags & 4)) {
-                int iKey = reinterpret_cast<Scaleform::GFx::KeyEvent*>(pEvent)->KeyCode;
+            Scaleform::GFx::Event* pevent = static_cast<BSUIScaleformData*>(arMessage.QData())->pEvent;
+            if (pevent->Type == Scaleform::GFx::Event_EventType::KeyDown && eMode == 1 && (HackingGame_ucFlags & 1) && !(HackingGame_ucFlags & 4)) {
+                int iKey = reinterpret_cast<Scaleform::GFx::KeyEvent*>(pevent)->KeyCode;
                 int eDirection;
                 if (iKey == 0x26)
                     eDirection = 1;
@@ -549,7 +549,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 break;
             }
             if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
-                switch (pEvent->Type) {
+                switch (pevent->Type) {
                 case Scaleform::GFx::Event_EventType::MouseMove:
                 case Scaleform::GFx::Event_EventType::MouseDown:
                 case Scaleform::GFx::Event_EventType::MouseUp:
@@ -558,27 +558,27 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     bool bFirstPerson = false;
                     NiCamera* pCamera = 0;
                     float fRefractStrength = 0.0f;
-                    NiAVObject* pRoot;
+                    NiAVObject* pobj;
                     if (TerminalMenuUtils_spTerminalRef) {
-                        pRoot = TerminalMenuUtils_spTerminalRef->GetCurrent3D();
+                        pobj = TerminalMenuUtils_spTerminalRef->GetCurrent3D();
                         pCamera = Main_spWorldRoot->pCamera;
                     } else if (!PowerArmor_QActorInPowerArmor(*pPlayer_2)) {
-                        pRoot = pPlayer_2->Get3D(true);
+                        pobj = pPlayer_2->Get3D(true);
                         fScreenThickness = fPipboyScreenGlassDepth_uValue_str;
                         fRefractStrength = fPipboyScreenGlassRefractStrength_uValue_str;
                         bFirstPerson = true;
                         pCamera = Main_spWorldRoot->pCamera;
                     } else {
-                        pRoot = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry).m_pObject;
+                        pobj = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry).m_pObject;
                         Interface3D::Renderer* prenderer = Interface3D_Renderer_GetByName(customRendererName);
                         if (prenderer)
                             pCamera = prenderer->spCamera_NativeAspect;
                         fScreenThickness = fPipboyScreenGlassDepth_PowerArmor_uValue_str;
                         fRefractStrength = fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
                     }
-                    NiAVObject* pScreen = BSUtilities_GetObjectByName(pRoot, BSFixedString("Screen:0"), true, true);
-                    if (pScreen && pCamera) {
-                        UIUtils_SetScreenGeometry(pScreen);
+                    NiAVObject* ppipboyScreen = BSUtilities_GetObjectByName(pobj, BSFixedString("Screen:0"), true, true);
+                    if (ppipboyScreen && pCamera) {
+                        UIUtils_SetScreenGeometry(ppipboyScreen);
                         if (UIUtils_PickScreen(pCamera, bFirstPerson, fScreenThickness, fRefractStrength)) {
                             float newY;
                             float newX;
@@ -588,11 +588,11 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                             UIUtils_GetRefractionOffset(refractOffsetX, refractOffsetY);
                             Scaleform::GFx::Viewport viewport;
                             uiMovie->GetViewport(&viewport);
-                            pEvent->x = (refractOffsetX + newX) * static_cast<float>(viewport.BufferWidth);
-                            pEvent->y = (refractOffsetY + newY) * static_cast<float>(viewport.BufferHeight);
-                        } else if (pEvent->Type == Scaleform::GFx::Event_EventType::MouseUp) {
-                            pEvent->x = 1.17549435e-38f;
-                            pEvent->y = 1.17549435e-38f;
+                            pevent->x = (refractOffsetX + newX) * static_cast<float>(viewport.BufferWidth);
+                            pevent->y = (refractOffsetY + newY) * static_cast<float>(viewport.BufferHeight);
+                        } else if (pevent->Type == Scaleform::GFx::Event_EventType::MouseUp) {
+                            pevent->x = 1.17549435e-38f;
+                            pevent->y = 1.17549435e-38f;
                         }
                     }
                     break;

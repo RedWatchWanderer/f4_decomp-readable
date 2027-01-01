@@ -236,15 +236,15 @@ bool NiControllerManager::IsEqual(NiObject* pkObject)
     // The stored sequences are compared slot by slot against the other manager's.
     for (unsigned int ui = 0; ui < m_kSequenceArray.GetSize(); ui++)
     {
-        NiControllerSequence* pkSeq = m_kSequenceArray.GetAt(ui);
-        NiControllerSequence* pkOther = pkManager->m_kSequenceArray.GetAt(ui);
+        NiControllerSequence* pkSequence0 = m_kSequenceArray.GetAt(ui);
+        NiControllerSequence* pkSequence1 = pkManager->m_kSequenceArray.GetAt(ui);
 
-        if (pkSeq && pkOther)
+        if (pkSequence0 && pkSequence1)
         {
-            if (!pkSeq->IsEqual(pkOther))
+            if (!pkSequence0->IsEqual(pkSequence1))
                 return false;
         }
-        else if (pkSeq != pkOther)
+        else if (pkSequence0 != pkSequence1)
         {
             return false;
         }
@@ -2352,9 +2352,9 @@ void NiControllerManager::RemoveSequence(NiControllerSequence* pkSequence, NiPoi
                 if (pkFound == pkSequence)
                     m_kStringMap.erase(kIter);
             }
-            for (unsigned int uj = 0; uj < m_kActiveSequences.GetSize(); uj++) {
-                if (m_kActiveSequences.GetAt(uj) == pkSequence)
-                    m_kActiveSequences.RemoveAt(uj);
+            for (unsigned int seq = 0; seq < m_kActiveSequences.GetSize(); seq++) {
+                if (m_kActiveSequences.GetAt(seq) == pkSequence)
+                    m_kActiveSequences.RemoveAt(seq);
             }
             spSequence->ClearTargets();
             spSequence->SetOwner(0);

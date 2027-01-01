@@ -369,10 +369,10 @@ bool BGSSceneFiller_lambda_d1be4906_helper_func_cdecl(ManagedObject* const& obje
 uint32_t FindArrayElementByFirstWord(const BSTArrayHeapAllocator* allocator,
                                     const uint32_t* key, uint32_t index)
 {
-    const uint32_t size = reinterpret_cast<const BSTArrayBase*>(allocator + 1)->size;
+    const uint32_t isize = reinterpret_cast<const BSTArrayBase*>(allocator + 1)->size;
     uint32_t result = UINT32_MAX;
 
-    for (; index < size && result == UINT32_MAX; ++index)
+    for (; index < isize && result == UINT32_MAX; ++index)
     {
         const uint32_t* words = static_cast<const uint32_t*>(allocator->data);
         if (words[static_cast<size_t>(index) * 3] == *key)

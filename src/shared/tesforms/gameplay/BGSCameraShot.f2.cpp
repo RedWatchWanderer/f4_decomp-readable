@@ -91,9 +91,9 @@ NiPoint3 BGSCameraShot::GetTargetPos() const {
   if (state->target) {
     if (Data_fTargetPercentBetweenActors > 0) {
       position = state->origin->position;
-      NiPoint3 direction = state->target->position - position;
-      float length = direction.normalize();
-      position += direction * length * Data_fTargetPercentBetweenActors * 0.01f;
+      NiPoint3 delta = state->target->position - position;
+      float length = delta.normalize();
+      position += delta * length * Data_fTargetPercentBetweenActors * 0.01f;
     } else if (Data_fTargetSpring > 0)
       position = state->fallback;
     else
@@ -102,9 +102,9 @@ NiPoint3 BGSCameraShot::GetTargetPos() const {
   float fangleX = 0, fangleY = 0, fangleZ = 0;
   if (state->mode == 1 && state->view) {
     View *v = state->view;
-    AlternateView *c = v->count > 0 ? v->views[0] : 0;
-    if (c)
-      c->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
+    AlternateView *pcamera = v->count > 0 ? v->views[0] : 0;
+    if (pcamera)
+      pcamera->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
     else
       v->rotation.NiMatrix3_ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
   }

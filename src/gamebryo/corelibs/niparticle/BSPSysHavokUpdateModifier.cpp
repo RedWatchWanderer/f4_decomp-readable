@@ -585,15 +585,15 @@ class BSPSysHavokUpdateModifier;
 bool Update(BSPSysHavokUpdateModifier* modifier, float afTime, ParticleData* apData)
 {
     for (uint16_t i = 0; i < apData->activeCount; ++i) {
-        ParticleRecord* particle = &apData->particles[i];
-        NiAVObject* mesh = apData->meshes->children[i];
+        ParticleRecord* pcurrentParticle = &apData->particles[i];
+        NiAVObject* pparticleMesh = apData->meshes->children[i];
         NiUpdateData updateData;
-        updateData.fTime = particle->age;
+        updateData.fTime = pcurrentParticle->age;
         updateData.pCamera = 0;
         updateData.flags = 1;
         updateData.FadeNodeDepth = 0;
-        mesh->Update(updateData, 0);
-        particle->lastUpdate = afTime;
+        pparticleMesh->Update(updateData, 0);
+        pcurrentParticle->lastUpdate = afTime;
     }
     return true;
 }

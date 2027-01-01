@@ -476,9 +476,9 @@ struct TESObjectREFR {
 
 // Reads the value for the current context as an integer.
 int32_t TESObjectREFR::Workshop_GetPopulation() {
-    void* context = WorkshopPopulation_DO_pForm;
-    if (context) {
-        return static_cast<int32_t>(source.GetBaseActorValue(context));
+    void* pinfo = WorkshopPopulation_DO_pForm;
+    if (pinfo) {
+        return static_cast<int32_t>(source.GetBaseActorValue(pinfo));
     }
     return 0;
 }
@@ -502,10 +502,10 @@ extern void* WorkshopHappiness_DO_pForm;
 
 int Workshop_GetHappiness(TESObjectREFR* arWorkshop)
 {
-    void* callbackData = WorkshopHappiness_DO_pForm;
-    if (callbackData != NULL)
+    void* pinfo = WorkshopHappiness_DO_pForm;
+    if (pinfo != NULL)
     {
-        return (int)arWorkshop->unknown058.GetFormComponentType(callbackData);
+        return (int)arWorkshop->unknown058.GetFormComponentType(pinfo);
     }
     return 0;
 }
@@ -529,10 +529,10 @@ extern void* WorkshopRatingHappinessTarget_DO_pForm;
 
 int Workshop_GetHappinessRatingTarget(TESObjectREFR* arWorkshop)
 {
-    void* callbackData = WorkshopRatingHappinessTarget_DO_pForm;
-    if (callbackData != NULL)
+    void* pinfo = WorkshopRatingHappinessTarget_DO_pForm;
+    if (pinfo != NULL)
     {
-        return (int)arWorkshop->unknown058.GetFormComponentType(callbackData);
+        return (int)arWorkshop->unknown058.GetFormComponentType(pinfo);
     }
     return 0;
 }
@@ -633,8 +633,8 @@ extern ValueContext* Workshop_WorkshopMissingFoodAVObject_pForm;
 
 int Workshop_GetFoodRating(TESObjectREFR* arWorkshop)
 {
-    ValueContext* context = Workshop_WorkshopMissingFoodAVObject_pForm;
-    float rateValue = context ? arWorkshop->source.GetActorValue(context) : 0.0f;
+    ValueContext* pitemInfo = Workshop_WorkshopMissingFoodAVObject_pForm;
+    float rateValue = pitemInfo ? arWorkshop->source.GetActorValue(pitemInfo) : 0.0f;
     return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetFoodRating
@@ -662,8 +662,8 @@ extern ValueContext* Workshop_WorkshopMissingWaterAVObject_pForm;
 
 int Workshop_GetWaterRating(TESObjectREFR* arWorkshop)
 {
-    ValueContext* context = Workshop_WorkshopMissingWaterAVObject_pForm;
-    float rateValue = context ? arWorkshop->source.GetActorValue(context) : 0.0f;
+    ValueContext* pitemInfo = Workshop_WorkshopMissingWaterAVObject_pForm;
+    float rateValue = pitemInfo ? arWorkshop->source.GetActorValue(pitemInfo) : 0.0f;
     return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetWaterRating
@@ -687,8 +687,8 @@ struct TESObjectREFR {
 
 // Returns -1 when the current value is positive, else 0.
 int32_t TESObjectREFR::Workshop_GetSafetyRating() {
-    void* context = Workshop_WorkshopMissingSafetyAVObject_pForm;
-    float rateValue = context ? source.GetActorValue(context) : 0.0f;
+    void* pitemInfo = Workshop_WorkshopMissingSafetyAVObject_pForm;
+    float rateValue = pitemInfo ? source.GetActorValue(pitemInfo) : 0.0f;
     return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetSafetyRating
@@ -1286,20 +1286,20 @@ public:
 namespace Workshop {
 // src: PC_PDB_2019 0x1401f2e00
 bool IsWorkshopItem(const TESObjectREFR& arRefr) {
-    bool isWorkshop = true;
+    bool result = true;
     const TESObjectREFR* actor = (arRefr.cFormType == 0x41) ? &arRefr : 0;
     if (actor) {
-        isWorkshop = !arRefr.IsDead(true);
+        result = !arRefr.IsDead(true);
     }
-    if (isWorkshop) {
+    if (result) {
         TESObjectREFR* plinkref = ExtraDataList_GetLinkedRef(arRefr.spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
         if (plinkref) {
-            isWorkshop = plinkref->HasKeyword(Workshop_WorkshopKeyword_pForm);
+            result = plinkref->HasKeyword(Workshop_WorkshopKeyword_pForm);
         } else {
-            isWorkshop = false;
+            result = false;
         }
     }
-    return isWorkshop;
+    return result;
 }
 }
 }   // namespace ns_Workshop_IsWorkshopItem
@@ -1668,7 +1668,7 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
     unsigned char v1013;
     unsigned int v1022;
     bool v1053;
-    bool v1050;
+    bool miscItem;
     __int64 v1007;
     __int64 v1008;
 
@@ -1730,12 +1730,12 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
         LsetTrue:;
         v1053 = true;
         Ldone:;
-        v1050 = (*(unsigned char*)((char*)(v1008) + 26) == (unsigned char)35);
+        miscItem = (*(unsigned char*)((char*)(v1008) + 26) == (unsigned char)35);
     } else {
         v1053 = false;
-        v1050 = false;
+        miscItem = false;
     }
-    return GamePlayFormulas_GetAdjustedScrapCount(*(TESForm const*)(v1007), v1006, v1053, v1050);
+    return GamePlayFormulas_GetAdjustedScrapCount(*(TESForm const*)(v1007), v1006, v1053, miscItem);
 }
 }   // namespace ns_Workshop_AdjustScrapComponentCount_TESBoundObject
 
@@ -2724,13 +2724,13 @@ void Workshop_ExtraData_AddDeletedItem_uint(ExtraEntry* entry, uint32_t formID, 
 void Workshop_AddStoredItem(TESObjectREFR* apWorkshop, const TESForm* apItem, uint32_t aCount)
 {
     if (apWorkshop && Workshop_WorkshopKeyword_pForm && apWorkshop->query.HasKeyword(Workshop_WorkshopKeyword_pForm, 0) && apItem) {
-        ExtraEntry* entry = TESObjectREFR_GetExtraData(apWorkshop, 0xbf);
-        if (!entry) {
+        ExtraEntry* pextra = TESObjectREFR_GetExtraData(apWorkshop, 0xbf);
+        if (!pextra) {
             void* memory = AllocateDefaultAlignedBytes(0x58);
-            entry = memory ? Workshop_ExtraData_ctor(memory) : 0;
-            ExtraDataList_AddExtra(apWorkshop->spExtraList, entry);
+            pextra = memory ? Workshop_ExtraData_ctor(memory) : 0;
+            ExtraDataList_AddExtra(apWorkshop->spExtraList, pextra);
         }
-        Workshop_ExtraData_AddDeletedItem_uint(entry, apItem->iFormID, aCount < 1 ? 1 : aCount);
+        Workshop_ExtraData_AddDeletedItem_uint(pextra, apItem->iFormID, aCount < 1 ? 1 : aCount);
     }
 }
 }   // namespace ns_Workshop_AddStoredItem
@@ -3320,10 +3320,10 @@ void ExtraData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         pGrid->SaveGame(apSaveGameBuffer);
     unsigned int uinumDeletedItems = DeletedItemA.size;
     apSaveGameBuffer->SaveData(&uinumDeletedItems, 4, 0);
-    for (DeletedItemInfo* pItem : DeletedItemA)
+    for (DeletedItemInfo* apinfo : DeletedItemA)
     {
-        apSaveGameBuffer->SaveFormID(pItem->uiFormID, 0);
-        apSaveGameBuffer->SaveData(&pItem->uiCount, 4, 0);
+        apSaveGameBuffer->SaveFormID(apinfo->uiFormID, 0);
+        apSaveGameBuffer->SaveData(&apinfo->uiCount, 4, 0);
     }
 }
 }
@@ -3506,7 +3506,7 @@ void ExtraData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (uinumGrids) {
         PowerGridA.SetAllocSize(uinumGrids);
     }
-    for (uint32_t i = 0; i < uinumGrids; ++i) {
+    for (uint32_t ui = 0; ui < uinumGrids; ++ui) {
         PowerUtils::PowerGrid* pgrid = new PowerUtils::PowerGrid;
         pgrid->LoadGame(apLoadGameBuffer);
         PowerGridA.Add(pgrid);
@@ -3516,7 +3516,7 @@ void ExtraData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (uinumDeletedItems) {
         DeletedItemA.SetAllocSize(uinumDeletedItems);
     }
-    for (uint32_t i = 0; i < uinumDeletedItems; ++i) {
+    for (uint32_t ui = 0; ui < uinumDeletedItems; ++ui) {
         uint32_t uiformID = 0;
         uint32_t uicount = 0;
         if (apLoadGameBuffer->GetVersion() >= 66) {
@@ -3922,11 +3922,11 @@ struct Node
 
 void Node::Workshop_WorkshopMenuNode_RenumberWorkshopNodes(uint16_t auiRow)
 {
-    for (uint16_t i = 0; i < ChildA_iSize; ++i)
+    for (uint16_t uiindex = 0; uiindex < ChildA_iSize; ++uiindex)
     {
-        ChildA_pBuffer[i]->Workshop_WorkshopMenuNode_RenumberWorkshopNodes(auiRow + 1);
-        ChildA_pBuffer[i]->uiRow = auiRow;
-        ChildA_pBuffer[i]->uiColumn = i;
+        ChildA_pBuffer[uiindex]->Workshop_WorkshopMenuNode_RenumberWorkshopNodes(auiRow + 1);
+        ChildA_pBuffer[uiindex]->uiRow = auiRow;
+        ChildA_pBuffer[uiindex]->uiColumn = uiindex;
     }
 }
 }   // namespace ns_Workshop_WorkshopMenuNode_RenumberWorkshopNodes
@@ -4105,15 +4105,15 @@ void BSCRC32_GenerateCRC_2(int32_t* value, int32_t arg, int32_t flags);
 // Looks for the expected value in this node's subtree and records the slot of the match.
 bool WorkshopMenuNode::Workshop_WorkshopMenuNode_FindAndSetSelectedNode(uint16_t auiRow, unsigned int auiCRC, uint16_t* auiOUTRow)
 {
-    bool found = false;
-    uint16_t index = 0;
-    while (!found && index < ChildA_iSize)
+    bool selected = false;
+    uint16_t uiindex = 0;
+    while (!selected && uiindex < ChildA_iSize)
     {
         WorkshopMenuNode** list = ChildA_pBuffer;
-        found = list[index]->Workshop_WorkshopMenuNode_FindAndSetSelectedNode(auiRow + 1, auiCRC, auiOUTRow);
-        index = index + 1;
+        selected = list[uiindex]->Workshop_WorkshopMenuNode_FindAndSetSelectedNode(auiRow + 1, auiCRC, auiOUTRow);
+        uiindex = uiindex + 1;
     }
-    if (!found)
+    if (!selected)
     {
         int32_t crc = 0;
         int32_t ownerSize = pForm ? pForm->iFormID : 0;
@@ -6753,18 +6753,18 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
 extern "C" int32_t Workshop_lambda_e0e04721_operator_call(void* self, layout::PowerUtils_GridAdjacencyMapNode* arNode)
 {
-    void* obj = TESForm_GetFormByNumericID(arNode->uiFormID);
-    if (obj != nullptr) {
+    void* prefr = TESForm_GetFormByNumericID(arNode->uiFormID);
+    if (prefr != nullptr) {
         void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
-        uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
+        uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(prefr) + 0x58);
         float result = reinterpret_cast<float(*)(void*, void*)>(vtable[1])(
-            reinterpret_cast<uint8_t*>(obj) + 0x58,
+            reinterpret_cast<uint8_t*>(prefr) + 0x58,
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0x408));
         if (static_cast<int32_t>(result) != 0) {
             void* mgr2 = BSTSingletonImplicit_ActorValue_QInstance();
-            uint64_t* vtable2 = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
+            uint64_t* vtable2 = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(prefr) + 0x58);
             reinterpret_cast<void(*)(void*, void*, float)>(vtable2[9])(
-                reinterpret_cast<uint8_t*>(obj) + 0x58,
+                reinterpret_cast<uint8_t*>(prefr) + 0x58,
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr2) + 0x410),
                 -1.0f);
         }
@@ -6873,16 +6873,16 @@ bool PowerUtils_ItemCanBePowered(TESObjectREFR* provider);
 
 uint32_t TotalsVisitor::Workshop_lambda_8ecb0e8b_operator_call(const uint32_t& arNode)
 {
-    TESObjectREFR* provider = TESForm_GetFormByNumericID(arNode);
-    if (provider && !PowerUtils_ItemInterruptsPower(provider))
+    TESObjectREFR* prefr = TESForm_GetFormByNumericID(arNode);
+    if (prefr && !PowerUtils_ItemInterruptsPower(prefr))
     {
         const SettingKey* primary = BSTSingletonImplicit_ActorValue_QInstance()->keys[SettingCatalog::PrimaryValue];
-        __this->fCapacity += provider->reader.ReadSetting(primary);
+        __this->fCapacity += prefr->reader.ReadSetting(primary);
 
-        if (PowerUtils_ItemCanBePowered(provider))
+        if (PowerUtils_ItemCanBePowered(prefr))
         {
             const SettingKey* secondary = BSTSingletonImplicit_ActorValue_QInstance()->keys[SettingCatalog::SecondaryValue];
-            __this->fLoad += provider->reader.ReadSetting(secondary);
+            __this->fLoad += prefr->reader.ReadSetting(secondary);
         }
     }
     return BSContainer::Continue;
@@ -7912,14 +7912,14 @@ void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
 void SoundUtils_PlaySound(BGSSoundDescriptorForm* apArg1, void* arLocation)
 {
-    BSSoundHandle tmp;
+    BSSoundHandle hsound;
     if (apArg1 != 0)
     {
-        tmp.iSoundID = 0xffffffff;
-        tmp.bAssumeSuccess = 0x0; (&tmp.eState)[0] = 0x0;
-        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance(apArg1, arLocation)), &tmp, &apArg1->m20, 0.0f, 0x10, 0);
-        BSSoundHandle_SetPosition(&tmp, arLocation);
-        BSSoundHandle_Play(&tmp);
+        hsound.iSoundID = 0xffffffff;
+        hsound.bAssumeSuccess = 0x0; (&hsound.eState)[0] = 0x0;
+        BSAudioManager_GetSoundHandle((BSAudioManager_QInstance(apArg1, arLocation)), &hsound, &apArg1->m20, 0.0f, 0x10, 0);
+        BSSoundHandle_SetPosition(&hsound, arLocation);
+        BSSoundHandle_Play(&hsound);
     }
 }
 }   // namespace ns_SoundUtils_PlaySound
@@ -8428,16 +8428,16 @@ void* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR& arRefr)
         end = (Keyword**)keywordA.pBuffer + keywordA.iSize;
     (void)zero;
     for (; begin != end; ++begin) {
-        Keyword* keyword = *begin;
-        if (keyword == nullptr)
+        Keyword* pkeyword = *begin;
+        if (pkeyword == nullptr)
             continue;
         const char* prefix = sTerminalLinkKeywordPrefix_uValue_str;
         unsigned long long length = strlen(prefix);
         const unsigned long long& lengthRef = length;
-        void** kvtable = *(void***)keyword;
-        const char* name = ((const char*(__fastcall*)(Keyword*))kvtable[0x1d0 / 8])(keyword);
+        void** kvtable = *(void***)pkeyword;
+        const char* name = ((const char*(__fastcall*)(Keyword*))kvtable[0x1d0 / 8])(pkeyword);
         if (_strnicmp(name, prefix, lengthRef) == 0) {
-            found = keyword;
+            found = pkeyword;
             break;
         }
     }
@@ -10126,10 +10126,10 @@ void Actor::Workshop_HighlightAssignedReferences()
 {
     if (pPlayer_2->state == BSUntypedPointerHandle_21_5_hNull)
     {
-        TESObjectREFR* target = ExtraDataList_GetLinkedRef(spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
-        if (target)
+        TESObjectREFR* pworkbench = ExtraDataList_GetLinkedRef(spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
+        if (pworkbench)
         {
-            Table* t = target->spExtraList;
+            Table* t = pworkbench->spExtraList;
             Found* found;
             {
                 BSAutoWriteLock guard(&t->ExtraRWLock);
@@ -10186,13 +10186,13 @@ static inline void setDefaultColor() {
 }
 
 void Workshop_ChangeVATSShaderBasedOnNewSelection(WorkshopHighlightController *apCell) {
-    void *target;
+    void *pcreatedobject;
     {
         unsigned uicolumn = 0;
         Workshop_WorkshopMenuNode *pnode = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, &uicolumn);
-        target = pnode && pnode->pRecipe ? pnode->pRecipe->pCreatedItem : 0;
+        pcreatedobject = pnode && pnode->pRecipe ? pnode->pRecipe->pCreatedItem : 0;
     }
-    if (target == pSplineEndpointMarker) {
+    if (pcreatedobject == pSplineEndpointMarker) {
         HighlightMode mode = Wire;
         if (pPlayer_2->contextID != BSUntypedPointerHandle_21_5_hNull)
             mode = Alternate;
@@ -10571,7 +10571,7 @@ static inline void setDefaultColor() {
 // src: PC_PDB_2019 0x14020b0a0
 void Workshop::ToggleEditMode(const ContextData& arContext)
 {
-    bool bWasPlacing = Workshop_bActiveEdit;
+    bool bhadActiveEdit = Workshop_bActiveEdit;
     Workshop_bEditMode = !Workshop_bEditMode;
     CancelActiveEdit(arContext);
     if (Workshop_bEditMode) {
@@ -10606,7 +10606,7 @@ void Workshop::ToggleEditMode(const ContextData& arContext)
         DestroyCurrentItem(arContext, false);
         Workshop_hPlacementItem = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        Workshop_hPlacementItem = !bWasPlacing ? BSUntypedPointerHandle_21_5_hNull : Workshop_hPlacementItem;
+        Workshop_hPlacementItem = !bhadActiveEdit ? BSUntypedPointerHandle_21_5_hNull : Workshop_hPlacementItem;
         CreateNewReference(arContext, false);
     }
 }
@@ -12142,7 +12142,7 @@ extern RateSubject* WorkshopPopulationNoBed_DO_pForm;
 bool Workshop_HasEnoughBeds(TESObjectREFR* arWorkshop)
 {
     ActorValue* service = BSTSingletonImplicit_ActorValue_QInstance();
-    float own = arWorkshop->consumer.GetBaseActorValue(service->pRESOURCE_BED);
+    float fbeds = arWorkshop->consumer.GetBaseActorValue(service->pRESOURCE_BED);
 
     if (WorkshopPopulation_DO_pForm != 0) {
         float fpopulation = arWorkshop->consumer.GetBaseActorValue(WorkshopPopulation_DO_pForm);
@@ -12151,7 +12151,7 @@ bool Workshop_HasEnoughBeds(TESObjectREFR* arWorkshop)
         }
 
         if (fpopulation > 0.0f) {
-            return own >= fpopulation;
+            return fbeds >= fpopulation;
         }
     }
     return true;
@@ -12882,13 +12882,13 @@ bool CanStoreRef(TESObjectREFR &arRef);
 
 // src: PC_PDB_2019 0x140213720
 bool Workshop::CanStoreRef(TESObjectREFR &arRef) {
-  bool bExplosive = IsActiveExplosive(arRef);
+  bool isExploding = IsActiveExplosive(arRef);
   BGSConstructibleObject *precipe = GetRecipe(GetObjectReference(arRef)->iFormID);
   ConditionCheckParams params(pPlayer_2, pPlayer_2, 0);
   bool bScrappable = !precipe || precipe->Conditions.IsTrueForAllButFunction(params, 0x12b3) ||
                      precipe->keywords.HasKeyword(WorkshopAlwaysShowIcon_pForm);
-  bool bDead = arRef.IsDestroyed() || arRef.IsDead(false);
-  return !bExplosive && !bDead && bScrappable &&
+  bool bdamaged = arRef.IsDestroyed() || arRef.IsDead(false);
+  return !isExploding && !bdamaged && bScrappable &&
          (IsInventoryItem(arRef) || Workshop_BuildableItemsMap.Contains(GetObjectReference(arRef)->iFormID) ||
           (arRef.IsSpline() && IsWorkshopItem(arRef)));
 }
@@ -13194,9 +13194,9 @@ void  BSTEventSource_PickRefUpdateEvent_Notify(void* target, Message* message);
 // Sets the value and sends a notification when it changed.
 void Workshop_SetPowerConnectionType(unsigned int aLinkType)
 {
-    int32_t old = Workshop_CurrentPowerConnectionType;
+    int32_t oldType = Workshop_CurrentPowerConnectionType;
     Workshop_CurrentPowerConnectionType = aLinkType;
-    if (aLinkType != old)
+    if (aLinkType != oldType)
     {
         Message tempEvent;
         tempEvent.value = BSUntypedPointerHandle_21_5_hNull;

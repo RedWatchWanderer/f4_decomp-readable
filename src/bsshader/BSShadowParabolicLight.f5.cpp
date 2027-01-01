@@ -583,26 +583,26 @@ bool BSShadowParabolicLight::UpdateCamerasI(const NiCamera* apViewCamera)
     usFrustumCull = 0xFF;
     if (!spLight->GetAppCulled())
     {
-        bool bDualMaps = uiShadowMapCount == 2;
-        NiCamera* pCamera = lShadowMapData[0].spCamera;
+        bool bomni = uiShadowMapCount == 2;
+        NiCamera* pcamera = lShadowMapData[0].spCamera;
         if (bDynamicLight)
         {
-            pCamera->SetTranslate(spLight->GetWorldTranslate());
-            pCamera->SetRotate(spLight->GetWorldRotate());
+            pcamera->SetTranslate(spLight->GetWorldTranslate());
+            pcamera->SetRotate(spLight->GetWorldRotate());
             NiUpdateData kupdata(0.0f, 0);
-            pCamera->Update(kupdata);
+            pcamera->Update(kupdata);
 
             if (uiShadowMapCount == 2)
             {
-                NiCamera* pBackCamera = lShadowMapData[1].spCamera;
-                pBackCamera->SetTranslate(spLight->GetWorldTranslate());
+                NiCamera* pbackcamera = lShadowMapData[1].spCamera;
+                pbackcamera->SetTranslate(spLight->GetWorldTranslate());
                 NiMatrix3 krotate(spLight->GetWorldRotate());
                 NiPoint3 kcol;
                 krotate.GetCol(1, kcol);
                 krotate.SetCol(1, -kcol);
-                pBackCamera->SetRotate(krotate);
+                pbackcamera->SetRotate(krotate);
                 NiUpdateData kbackupdata(0.0f, 0);
-                pBackCamera->Update(kbackupdata);
+                pbackcamera->Update(kbackupdata);
             }
         }
 
@@ -617,7 +617,7 @@ bool BSShadowParabolicLight::UpdateCamerasI(const NiCamera* apViewCamera)
         bool bWithin = kmbsphere.WithinFrustum(kcullproc.GetFrustumPlanes());
         usFrustumCull = bWithin ? 0 : 0xFF;
 
-        float fDimmer = fLODDimmer;
+        float fnewLODdim = fLODDimmer;
         NiBound kbound;
         kbound.SetCenter(spLight->GetWorldTranslate());
         kbound.SetRadius(spLight->GetSpecularColor().r);
@@ -628,40 +628,40 @@ bool BSShadowParabolicLight::UpdateCamerasI(const NiCamera* apViewCamera)
                                  BSShadowLight_fFadeDistanceSquared)
             {
                 NiNode* pParent = spLight->GetParent();
-                BSFadeNode* pFadeNode = pParent ? pParent->IsTopFadeNode() : 0;
-                if (pFadeNode)
+                BSFadeNode* pfadenode = pParent ? pParent->IsTopFadeNode() : 0;
+                if (pfadenode)
                 {
                     if (usFrustumCull != 0xFF)
-                        pFadeNode->OnVisibleFrameOnly();
+                        pfadenode->OnVisibleFrameOnly();
                     BSFadeNode::FadeUpdateData udData(*apViewCamera);
-                    pFadeNode->UpdateFadeAmount(pFadeNode->QFadeAmount(), udData);
-                    fDimmer = pFadeNode->QCurrentFade();
+                    pfadenode->UpdateFadeAmount(pfadenode->QFadeAmount(), udData);
+                    fnewLODdim = pfadenode->QCurrentFade();
                 }
             }
             else
             {
-                fDimmer = 0.0f;
+                fnewLODdim = 0.0f;
                 usFrustumCull = 0xFF;
             }
         }
-        fLODDimmer = fDimmer;
+        fLODDimmer = fnewLODdim;
 
-        unsigned int uiPrimaryRes = BSShadowLight_uiPrimaryResolution;
+        unsigned int uitexresolution = BSShadowLight_uiPrimaryResolution;
         float fDistance = Length(spLight->GetWorldBound().m_kCenter - apViewCamera->GetWorldLocation()) -
                           spLight->GetWorldBound().m_fRadius;
         fDistance /= flocalShadowMapHalveEveryXUnit.uValue.f;
         if (fDistance < 0.0f)
             fDistance = 0.0f;
-        float fPrimaryRes = static_cast<float>(uiPrimaryRes);
+        float fPrimaryRes = static_cast<float>(uitexresolution);
         unsigned int uiRes = static_cast<unsigned int>(fPrimaryRes / powf(2.0f, fDistance));
-        uiRes = NiMax(128u, NiMin(uiPrimaryRes, uiRes));
+        uiRes = NiMax(128u, NiMin(uitexresolution, uiRes));
 
         // the game's code writes these four members in this order, the third one twice
         lShadowMapData[0].kShadowMapRect.m_bottom = 0;
         lShadowMapData[0].kShadowMapRect.m_right = uiRes;
         lShadowMapData[0].kShadowMapRect.m_top = 0;
         lShadowMapData[0].kShadowMapRect.m_top = uiRes;
-        if (bDualMaps)
+        if (bomni)
         {
             lShadowMapData[1].kShadowMapRect.m_bottom = 0;
             lShadowMapData[1].kShadowMapRect.m_right = uiRes;
@@ -669,10 +669,10 @@ bool BSShadowParabolicLight::UpdateCamerasI(const NiCamera* apViewCamera)
             lShadowMapData[1].kShadowMapRect.m_top = uiRes;
         }
 
-        float fPortSize = NiMin(1.0f, static_cast<float>(uiRes) / fPrimaryRes);
-        lShadowMapData[0].spCamera->SetViewPort(NiRect<float>(0.0f, fPortSize, fPortSize, 0.0f));
-        if (bDualMaps)
-            lShadowMapData[1].spCamera->SetViewPort(NiRect<float>(0.0f, fPortSize, fPortSize, 0.0f));
+        float size = NiMin(1.0f, static_cast<float>(uiRes) / fPrimaryRes);
+        lShadowMapData[0].spCamera->SetViewPort(NiRect<float>(0.0f, size, size, 0.0f));
+        if (bomni)
+            lShadowMapData[1].spCamera->SetViewPort(NiRect<float>(0.0f, size, size, 0.0f));
     }
     return usFrustumCull != 0xFF;
 }

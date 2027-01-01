@@ -174,30 +174,30 @@ private:
 // src: shared 1.10.163 symbol map
 void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShkbAnimationGraph>& aspGraphToCacheFor) {
     AutoMemoryContext memoryContext(0x73);
-    BSAutoLock<BSSpinLock> lock(*rLock);
+    BSAutoLock<BSSpinLock> switchAutoLock(*rLock);
     spGraphToCacheFor = aspGraphToCacheFor;
     VariableQuickLookupA.SetSize(NumVarIds);
 
     if (!spGraphToCacheFor.get()) {
         VariableCacheA.Clear(false);
-        for (uint32_t i = 0; i < NumVarIds; ++i) {
-            VariableQuickLookupA[i] = nullptr;
+        for (uint32_t ui = 0; ui < NumVarIds; ++ui) {
+            VariableQuickLookupA[ui] = nullptr;
         }
     } else {
         BSTArray<AnimVariableCacheInfo> oldCache(VariableCacheA.GetCapacity());
         VariableCacheA.Swap(oldCache);
-        for (uint32_t i = 0; i < oldCache.GetSize(); ++i) {
+        for (uint32_t ui = 0; ui < oldCache.GetSize(); ++ui) {
             const AnimVariableCacheInfo* previousEntries = oldCache.GetData();
             BShkbAnimationGraph* activeGraph = spGraphToCacheFor.get();
             hkbVariableValue* pvalue = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
-                ? activeGraph->GetVariableSlot(previousEntries[i].name)
+                ? activeGraph->GetVariableSlot(previousEntries[ui].name)
                 : nullptr;
-            VariableCacheA.Add<const BSFixedString&, hkbVariableValue*>(oldCache[i].name, pvalue);
+            VariableCacheA.Add<const BSFixedString&, hkbVariableValue*>(oldCache[ui].name, pvalue);
         }
-        for (uint32_t i = 0; i < NumVarIds; ++i) {
+        for (uint32_t ui = 0; ui < NumVarIds; ++ui) {
             BShkbAnimationGraph* activeGraph = spGraphToCacheFor.get();
-            const BSFixedString& name = AnimationVariableIDNames[i];
-            VariableQuickLookupA[i] = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
+            const BSFixedString& name = AnimationVariableIDNames[ui];
+            VariableQuickLookupA[ui] = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
                 ? activeGraph->GetVariableSlot(name)
                 : nullptr;
         }

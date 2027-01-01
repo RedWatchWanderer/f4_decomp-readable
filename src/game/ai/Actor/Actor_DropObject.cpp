@@ -506,9 +506,9 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         if (pownerCell && TESObjectCELL_GetOwner(pownerCell)) {
             TESBoundObject* pobject = static_cast<TESBoundObject*>(arObject.pObject);
             InventoryInterface::Handle hitem(GetHandle(), pobject);
-            const TBO_InstanceData* pinstanceData = BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0);
+            const TBO_InstanceData* pdata = BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0);
             float fmaxValue = fValueofItemForNoOwnership.uValue.f;
-            if (!(static_cast<float>(TESValueForm_GetFormValue(arObject.pObject, pinstanceData)) > fmaxValue))
+            if (!(static_cast<float>(TESValueForm_GetFormValue(arObject.pObject, pdata)) > fmaxValue))
                 TESObjectREFR_SetItemOwnership(this, static_cast<TESBoundObject*>(arObject.pObject), 0, pPlayer_2->pObjectReference);
         }
     }
@@ -532,11 +532,11 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         switch (pobject->GetFormType()) {
         case FORM_WEAP: {
             InventoryInterface::Handle hitem(GetHandle(), pobject);
-            const TESObjectWEAP_InstanceData* pinstanceData = static_cast<const TESObjectWEAP_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0));
+            const TESObjectWEAP_InstanceData* pdata = static_cast<const TESObjectWEAP_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0));
             bool bfound = false;
-            if (pinstanceData) {
+            if (pdata) {
                 ActorFlagFunctor functor = { this, &bfound };
-                BGSTypedFormValuePair_ForEachPair_lambda_ca9b9bcf(&functor, pinstanceData->pAttackData);
+                BGSTypedFormValuePair_ForEachPair_lambda_ca9b9bcf(&functor, pdata->pAttackData);
             }
             if (!IsInCombat()) {
                 BGSObjectInstanceT<TESObjectWEAP> bestWeapon = GetBestWeapon(COMBAT_WEAPON_TYPE_ANY, WEAPON_TYPE_NONE, false, 0);
@@ -549,11 +549,11 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         }
         case FORM_ARMO: {
             InventoryInterface::Handle hitem(GetHandle(), pobject);
-            const TESObjectARMO_InstanceData* pinstanceData = static_cast<const TESObjectARMO_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0));
+            const TESObjectARMO_InstanceData* pdata = static_cast<const TESObjectARMO_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0));
             bool bfound = false;
-            if (pinstanceData) {
+            if (pdata) {
                 ActorFlagFunctor functor = { this, &bfound };
-                BGSTypedFormValuePair_ForEachPair_lambda_f97533fe(&functor, pinstanceData->pArmorData);
+                BGSTypedFormValuePair_ForEachPair_lambda_f97533fe(&functor, pdata->pArmorData);
             }
             Actor_ResetArmorRating(this);
             ActorUtils_CalculateDamageTypeResistances(*this);

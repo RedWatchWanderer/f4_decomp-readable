@@ -185,7 +185,7 @@ bool NiLookAtInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQu
     NiAVObject *pkTarget = static_cast<NiAVObject *>(pkInterpTarget);
 
     NiAVObject *pkParent = pkTarget->m_pkParent;
-    NiPoint3 kLookAtTranslate = m_pkLookAt->m_kWorld.m_Translate;
+    NiPoint3 kTargetWorldPos = m_pkLookAt->m_kWorld.m_Translate;
     NiPoint3 kLocalTranslate;
     if (m_aspInterpolators[0]) {
         if (!m_aspInterpolators[0]->UpdateTranslation(fTime, pkInterpTarget, kLocalTranslate)) {
@@ -208,44 +208,44 @@ bool NiLookAtInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQu
     }
 
     NiMatrix3 kRot;
-    NiPoint3 kForward = kLookAtTranslate - kWorldTranslate;
-    if (kForward.Dot(kForward) < 0.001f) {
+    NiPoint3 kAt = kTargetWorldPos - kWorldTranslate;
+    if (kAt.Dot(kAt) < 0.001f) {
         kRot.m_pEntry[0].Set(1.0f, 0.0f, 0.0f, 0.0f);
         kRot.m_pEntry[1].Set(0.0f, 1.0f, 0.0f, 0.0f);
         kRot.m_pEntry[2].Set(0.0f, 0.0f, 1.0f, 0.0f);
     } else {
-        kForward.Unitize();
+        kAt.Unitize();
 
         float fDot;
         NiPoint3 kUp;
-        if ((kForward.z < 1.001f && kForward.z > 0.999f) || (kForward.z > -1.001f && kForward.z < -0.999f)) {
+        if ((kAt.z < 1.001f && kAt.z > 0.999f) || (kAt.z > -1.001f && kAt.z < -0.999f)) {
             kUp = NiPoint3_UNIT_Y;
-            fDot = kForward.y;
+            fDot = kAt.y;
         } else {
             kUp = NiPoint3::UNIT_Z;
-            fDot = kForward.z;
+            fDot = kAt.z;
         }
-        kUp -= kForward * fDot;
+        kUp -= kAt * fDot;
         kUp.Unitize();
         if (!m_uFlags.GetBit(1)) {
-            kForward = -kForward;
+            kAt = -kAt;
         }
-        NiPoint3 kSide = kUp.Cross(kForward);
+        NiPoint3 kSide = kUp.Cross(kAt);
         switch (m_uFlags.GetField(6, 1)) {
         case X:
-            SetRow(kRot.m_pEntry[0], kForward);
+            SetRow(kRot.m_pEntry[0], kAt);
             SetRow(kRot.m_pEntry[1], kUp);
             SetRow(kRot.m_pEntry[2], -kSide);
             break;
         case Y:
             SetRow(kRot.m_pEntry[0], kSide);
-            SetRow(kRot.m_pEntry[1], kForward);
+            SetRow(kRot.m_pEntry[1], kAt);
             SetRow(kRot.m_pEntry[2], -kUp);
             break;
         case Z:
             SetRow(kRot.m_pEntry[0], kSide);
             SetRow(kRot.m_pEntry[1], kUp);
-            SetRow(kRot.m_pEntry[2], kForward);
+            SetRow(kRot.m_pEntry[2], kAt);
             break;
         }
         kRot = kParentWorldRot.TransposeTimes(kRot);
@@ -354,12 +354,12 @@ void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, fl
         if (bound) {
             _InterlockedIncrement(&bound->m_uiRefCount);
 
-            float localMin = 0.0f;
-            float localMax = 0.0f;
-            NiInterpolator_GetActiveTimeRange(bound, &localMin, &localMax, 0);
+            float curBegin = 0.0f;
+            float curEnd = 0.0f;
+            NiInterpolator_GetActiveTimeRange(bound, &curBegin, &curEnd, 0);
 
-            *minimum = MinValue(*minimum, localMin);
-            *maximum = localMax > *maximum ? localMax : *maximum;
+            *minimum = MinValue(*minimum, curBegin);
+            *maximum = curEnd > *maximum ? curEnd : *maximum;
 
             long count0 = _InterlockedDecrement(&bound->m_uiRefCount);
             if (count0 == 0)

@@ -1856,11 +1856,11 @@ void bhkCharacterController::SetWorld(bhkWorld* apWorld)
     if (pOldWorld && pOldWorld != apWorld)
     {
         bWasRegistered = pOldWorld->UnregisterCharacterForNextUpdate(*this);
-        hknpBSWorld* pWorldNP = pOldWorld->spWorldNP;
-        if (pWorldNP)
+        hknpBSWorld* poldPhysicsWorld = pOldWorld->spWorldNP;
+        if (poldPhysicsWorld)
         {
             hknpBodyId bodyId = GetBodyIdImpl();
-            pWorldNP->clearAllPropertiesFromBody(bodyId);
+            poldPhysicsWorld->clearAllPropertiesFromBody(bodyId);
         }
     }
     pOrientationCtrl->SetWorldImpl(apWorld);
@@ -3298,7 +3298,7 @@ struct CheckGoodType {
 
 bool bhkCharacterController_CheckLayerForGoodPos(int aeLayer, const CheckGoodType* arCheckType)
 {
-    bool enabled = true;
+    bool bcheck = true;
     switch (aeLayer) {
     case L_CLUTTER:
     case L_WEAPON:
@@ -3319,7 +3319,7 @@ bool bhkCharacterController_CheckLayerForGoodPos(int aeLayer, const CheckGoodTyp
     case L_DOORDETECTION:
     case L_CONEPROJECTILE:
     case L_CAMERA:
-        enabled = false;
+        bcheck = false;
         break;
     case L_TRIGGER:
     case L_TRAP:
@@ -3327,16 +3327,16 @@ bool bhkCharacterController_CheckLayerForGoodPos(int aeLayer, const CheckGoodTyp
     case L_ACTORZONE:
     case L_PROJECTILEZONE:
     case L_GASTRAP:
-        enabled = arCheckType->bCheckDangerous;
+        bcheck = arCheckType->bCheckDangerous;
         break;
     case L_BIPED:
     case L_CHARCONTROLLER:
     case L_DEADBIP:
     case L_BIPED_NO_CC:
-        enabled = arCheckType->bCheckActors;
+        bcheck = arCheckType->bCheckActors;
         break;
     case L_GROUND:
-        enabled = arCheckType->bCheckGround;
+        bcheck = arCheckType->bCheckGround;
         break;
     case L_STATIC:
     case L_ANIMSTATIC:
@@ -3347,10 +3347,10 @@ bool bhkCharacterController_CheckLayerForGoodPos(int aeLayer, const CheckGoodTyp
     case L_INVISIBLE_WALL:
     case L_TRANSPARENT_SMALL_ANIM:
     case L_STAIRHELPER:
-        enabled = arCheckType->bCheckEnvironment;
+        bcheck = arCheckType->bCheckEnvironment;
         break;
     }
-    return enabled;
+    return bcheck;
 }
 }   // namespace ns_bhkCharacterController_CheckLayerForGoodPos
 
@@ -5177,11 +5177,11 @@ struct ObjectPointerArray {
 uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator(ObjectPointerArray* array, bhkNPCollisionObject* aP0)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.uiAllocSize,
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.uiAllocSize,
                                                   sizeof(NiPointer_bhkNPCollisionObject));
-    if (index != uint32_t(-1))
-        new (array->allocator.pBuffer + index) NiPointer_bhkNPCollisionObject(aP0);
-    return index;
+    if (iindex != uint32_t(-1))
+        new (array->allocator.pBuffer + iindex) NiPointer_bhkNPCollisionObject(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
 
@@ -5262,16 +5262,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_DamageImpactData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -5401,13 +5401,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_DamageImpactData(
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -5421,22 +5421,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_DamageImpactData(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DamageImpactData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -7915,11 +7915,11 @@ public:
     // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
     uint32_t Add(const T& aValue)
     {
-        uint32_t index = AddUninitialized();
-        if (index != 0xFFFFFFFF) {
-            new (&static_cast<T*>(this->data)[index]) T(aValue);
+        uint32_t iindex = AddUninitialized();
+        if (iindex != 0xFFFFFFFF) {
+            new (&static_cast<T*>(this->data)[iindex]) T(aValue);
         }
-        return index;
+        return iindex;
     }
 
     // The rvalue overload. It has no -1 test in the game (0x141ce8f70, 0x1402617d0, 0x141d7a2e0); with no move
@@ -8371,10 +8371,10 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
     hkMonitorStream* const pStream = hkMonitorStream__m_instance.getData();
     if (pStream->m_end < pStream->m_capacityMinus16)
     {
-        hkMonitorStream::TimerCommand* const command = reinterpret_cast<hkMonitorStream::TimerCommand*>(pStream->m_end);
-        command->m_commandAndMonitor = "TtbhkCharacterControllerShapeManager::CreatePencilShape";
-        command->m_time0 = hkUint32(__rdtsc());
-        pStream->m_end = reinterpret_cast<char*>(command + 1);
+        hkMonitorStream::TimerCommand* const h = reinterpret_cast<hkMonitorStream::TimerCommand*>(pStream->m_end);
+        h->m_commandAndMonitor = "TtbhkCharacterControllerShapeManager::CreatePencilShape";
+        h->m_time0 = hkUint32(__rdtsc());
+        pStream->m_end = reinterpret_cast<char*>(h + 1);
     }
 
     // Two lazily initialized offsets, in Havok units and game units.
@@ -8423,12 +8423,12 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
     const int iNumVertices = 20;
     const int iNumIndices = 80;
     const int iNumFaces = 24;
-    const int iSize = hknpConvexPolytopeShape::calcConvexPolytopeShapeSize(
+    const int shapeSize = hknpConvexPolytopeShape::calcConvexPolytopeShapeSize(
         iNumVertices, iNumFaces, iNumIndices, sizeof(hknpConvexPolytopeShape));
-    void* pBuffer = hkMemoryRouter::getInstance().heap().blockAlloc(iSize);
+    void* pBuffer = hkMemoryRouter::getInstance().heap().blockAlloc(shapeSize);
     hknpConvexPolytopeShape* const pShape = new (pBuffer) hknpConvexPolytopeShape(
         iNumVertices, iNumFaces, iNumIndices, 0.05f, sizeof(hknpConvexPolytopeShape));
-    pShape->setMemorySizeAndFlags(iSize);
+    pShape->setMemorySizeAndFlags(shapeSize);
     const float fScale = fBS2HkScaleSC_bhkCharacterController;
     pShape->m_flags = 0x1c3;
     hkRelArray<hkcdVertex>& v = pShape->m_vertices;
@@ -8528,9 +8528,9 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
     }
     for (int i = 0; i < iNumFaces; ++i)
     {
-        const float fAngle = hknpConvexPolytopeShapeUtils::findFaceSupportAngle(
+        const float minEdgeAngle = hknpConvexPolytopeShapeUtils::findFaceSupportAngle(
             faces.begin(), iNumFaces, intIndices, v.begin(), i, pShape->m_planes[i]);
-        faces[i].m_minHalfAngle = hkUint8(hkMath::clamp(int(fAngle * 0.5f * 510.0f * 0.31830987f + 0.5f), 0, 255));
+        faces[i].m_minHalfAngle = hkUint8(hkMath::clamp(int(minEdgeAngle * 0.5f * 510.0f * 0.31830987f + 0.5f), 0, 255));
     }
 
     if (pStream->m_end < pStream->m_capacityMinus16)
@@ -8610,26 +8610,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_bhkCharacterController_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2
 
@@ -9331,14 +9331,14 @@ void BSTScatterTableBase<Traits>::Rehash()
 {
     uint32_t oldCapacity = this->capacity;
     Entry* poldTable = allocator.entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
-    Entry* newEntries = allocator.Allocate(newCapacity);
-    this->capacity = newCapacity;
-    this->free = newCapacity;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
+    Entry* newEntries = allocator.Allocate(uinewsize);
+    this->capacity = uinewsize;
+    this->free = uinewsize;
     allocator.entries = newEntries;
-    this->lastFree = newCapacity;
+    this->lastFree = uinewsize;
     if (newEntries) {
-        for (uint32_t i = newCapacity; i; --i) {
+        for (uint32_t i = uinewsize; i; --i) {
             newEntries->next = 0;
             ++newEntries;
         }

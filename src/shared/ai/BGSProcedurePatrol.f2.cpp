@@ -295,61 +295,61 @@ protected:
 void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
                                           bool abRideHorse,
                                           bool abImperative) const throw() {
-  BGSProcedurePatrolExecState &state = *arContext.rExecState;
-  bool wasPathThrough = state.bPathThroughMarker;
-  state.bPathThroughMarker = false;
-  if (state.pUseIdleMarkerExecState) {
+  BGSProcedurePatrolExecState &rexecState = *arContext.rExecState;
+  bool bprevPathThroughMarker = rexecState.bPathThroughMarker;
+  rexecState.bPathThroughMarker = false;
+  if (rexecState.pUseIdleMarkerExecState) {
     CleanupContext cleanUpContext = {arContext.rParams->rProcessingActor,
                                      arContext.rParams->rActorPackage};
-    state.pUseIdleMarkerExecState->CleanUp(cleanUpContext);
-    IProcedureTreeExecState *old = state.pUseIdleMarkerExecState;
+    rexecState.pUseIdleMarkerExecState->CleanUp(cleanUpContext);
+    IProcedureTreeExecState *old = rexecState.pUseIdleMarkerExecState;
     if (old) {
       const BSFixedString &name = old->GetName();
       StateFactory *factory = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
       if (factory)
         factory->Destroy(old);
     }
-    state.pUseIdleMarkerExecState = 0;
+    rexecState.pUseIdleMarkerExecState = 0;
   }
-  Actor &actor = *arContext.rParams->rProcessingActor;
+  Actor &ractor = *arContext.rParams->rProcessingActor;
   if (BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse))
     return;
-  if (actor.movement.IsFlying() && !actor.movement.IsCruising())
+  if (ractor.movement.IsFlying() && !ractor.movement.IsCruising())
     return;
   if (!abImperative && !BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckPermissionForPathing())
     return;
-  RefHandle href = state.pPatrolData->GetCurrentReference();
+  RefHandle href = rexecState.pPatrolData->GetCurrentReference();
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(href, spref);
   if (spref) {
-    AIProcess *process = actor.pCurrentProcess;
-    if (process) {
-      process->SetTarget(&actor, href);
+    AIProcess *pproc = ractor.pCurrentProcess;
+    if (pproc) {
+      pproc->SetTarget(&ractor, href);
       BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
-      BSTSmartPointer<PathingRequest> &request = state.spPathRequest;
+      BSTSmartPointer<PathingRequest> &request = rexecState.spPathRequest;
       BuildAppropriatePathingRequest(arContext, *spref,
-                                     state.GetPatrolPointRadius(), request);
-      if (!actor.pCurrentProcess->GetCurrentHeadTrackType()) {
+                                     rexecState.GetPatrolPointRadius(), request);
+      if (!ractor.pCurrentProcess->GetCurrentHeadTrackType()) {
         if (spref->pObjectReference->cFormType == 0x31)
           request->Goal.SetHeading(spref->Angle.z,
                                    DEG_TO_RAD_BGSProcedurePatrol * fIdleMarkerAngleTolerance_uValue_str);
         else if (spref->IsHeadingMarkerReference())
           request->Goal.SetHeading(spref->Angle.z);
       }
-      state.bPathThroughMarker =
+      rexecState.bPathThroughMarker =
           ShouldPathThroughReference(arContext, *spref);
-      if (wasPathThrough)
-        request->Start.SetHeading(actor.movement.GetMovementHeading());
-      state.pPatrolData->eState = 2;
-      if (!state.bPathThroughMarker)
+      if (bprevPathThroughMarker)
+        request->Start.SetHeading(ractor.movement.GetMovementHeading());
+      rexecState.pPatrolData->eState = 2;
+      if (!rexecState.bPathThroughMarker)
         request->Goal.fNormalizedSpeedAtGoal = 0;
-      actor.SetPathfindingGoal(request.pPtr);
+      ractor.SetPathfindingGoal(request.pPtr);
       PathingRequest *pathThrough =
-          state.bPathThroughMarker ? request.pPtr : 0;
-      SetDesiredMoveModeAndPathingSpeed_AIProcess(actor, *process, pathThrough,
-                    actor.GetDistanceSqFromReference(spref, false, false, true),
-                    state.GetPatrolPointRadius());
+          rexecState.bPathThroughMarker ? request.pPtr : 0;
+      SetDesiredMoveModeAndPathingSpeed_AIProcess(ractor, *pproc, pathThrough,
+                    ractor.GetDistanceSqFromReference(spref, false, false, true),
+                    rexecState.GetPatrolPointRadius());
     }
   } else {
     arContext.SetNodeFailed();
@@ -936,11 +936,11 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
                                                 float afTimeRemaining) const
     throw() {
   Actor *ractor = arContext.rParams->rProcessingActor;
-  BGSProcedurePatrolExecState *state = arContext.rExecState;
+  BGSProcedurePatrolExecState *rexecState = arContext.rExecState;
   AIProcess *pproc = ractor->pCurrentProcess;
   if (!pproc)
     return 0;
-  ReferenceHandle href = state->pPatrolData->GetCurrentReference();
+  ReferenceHandle href = rexecState->pPatrolData->GetCurrentReference();
   NiPointer<TESObjectREFR> spref;
   ReferenceManager::GetSmartPointer(href, spref);
   if (!spref) {
@@ -955,37 +955,37 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
     return 0;
   }
   int mode = 65;
-  ActorPackage *package = AIProcess_GetActorPackageThatIsRunning(pproc);
-  bool alwaysRun = false;
-  if (package->HasFlag(13)) {
+  ActorPackage *pactorPack = AIProcess_GetActorPackageThatIsRunning(pproc);
+  bool bcouldRun = false;
+  if (pactorPack->HasFlag(13)) {
     float fcurrentDistanceSq = TESObjectREFR_GetDistanceSqFromReference(ractor, spref, false, false, true);
-    alwaysRun = fcurrentDistanceSq > 4096;
-    if (alwaysRun) {
-      float radius = state->GetPatrolPointRadius();
+    bcouldRun = fcurrentDistanceSq > 4096;
+    if (bcouldRun) {
+      float radius = rexecState->GetPatrolPointRadius();
       float shortDist = radius * radius;
       mode = AIProcess_CalculateMoveMode(pproc, ractor, fcurrentDistanceSq, shortDist, shortDist * 4,
                            false, false);
     }
   }
-  AIProcess_SetActorsAnimation(pproc, ractor, mode, alwaysRun);
+  AIProcess_SetActorsAnimation(pproc, ractor, mode, bcouldRun);
   if (teleport) {
-    bool sameSpace = TESObjectREFR_Util_ExistInSameSpace(ractor, spref, true);
+    bool bpathingWithinSameArea = TESObjectREFR_Util_ExistInSameSpace(ractor, spref, true);
     float fspeed = Actor_GetMoveModeSpeed(ractor);
     fspeed = fspeed > 1.f ? fspeed : 1.f;
-    float distance;
-    if (sameSpace) {
+    float fdist;
+    if (bpathingWithinSameArea) {
       NiPoint3 delta = spref->Location - ractor->Location;
-      distance =
+      fdist =
           sqrtf(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z);
     } else {
       PathingLockData actorLockData(ractor->GetActorHandle().QHandle(), true);
       BSPathingLocation start = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ractor);
       BSPathingLocation end = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spref);
-      distance =
+      fdist =
           Pathing_ComputeTeleportDoorPathLength(BSTSingletonSDMBase_pinstanceS_Pathing, start, end, 4096, &actorLockData, 0);
     }
-    if (distance != FLT_MAX) {
-      afTimeRemaining -= distance / fspeed;
+    if (fdist != FLT_MAX) {
+      afTimeRemaining -= fdist / fspeed;
       arContext.AtReference();
       Actor_ClearPath(ractor);
       Actor_WarpActorAndFollowers_TESObjectREFR(ractor, spref, true, false, false);
@@ -1203,10 +1203,10 @@ extern void BGSProcedurePatrol_StartTravelToRefLow(const BGSProcedurePatrol *, B
 float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
                                    bool abRideHorse,
                                    float afTimeRemaining) const {
-  PatrolExecState &state = arContext.rExecState;
+  PatrolExecState &rexecState = arContext.rExecState;
   if (!arContext.rParams.actor->process)
     return 0;
-  RefHandle href = state.data->GetCurrentReference();
+  RefHandle href = rexecState.data->GetCurrentReference();
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(href, spref);
@@ -1216,24 +1216,24 @@ float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
   }
   TESObjectREFR *ref = spref.m_pObject;
   float waitTime = BGSProcedurePatrol_GetWaitTimeForPatrolPoint(this, arContext.GetPackageData(), ref);
-  const float currentTime = state.data->fCurrentTimeAtReference;
+  const float currentTime = rexecState.data->fCurrentTimeAtReference;
   float wait = waitTime - currentTime;
   if (wait < 0)
     wait = 0;
   float remaining = afTimeRemaining - wait;
   if (remaining > 0) {
 
-    if (!PatrolActorPackageData_SetNextReferenceForPatrol(state.data, IsRepeatable(arContext), false)) {
-      state.finished = true;
+    if (!PatrolActorPackageData_SetNextReferenceForPatrol(rexecState.data, IsRepeatable(arContext), false)) {
+      rexecState.finished = true;
       BGSProcessContext_SetNodeSucceeded(&arContext);
       return 0;
     }
-    NiPointer<TESObjectREFR> spnewref(state.data->GetCurrentReference());
+    NiPointer<TESObjectREFR> spnewref(rexecState.data->GetCurrentReference());
     if (spnewref.m_pObject &&
         (spnewref.m_pObject == ref || ref->GetPosition().DistanceSquared(
                                     spnewref.m_pObject->GetPosition()) < 0.001f))
       remaining = 0;
-    RefHandle hnewRef = state.data->GetCurrentReference();
+    RefHandle hnewRef = rexecState.data->GetCurrentReference();
     if (href == hnewRef) {
       PatrolExecState &exec = arContext.rExecState;
       exec.data->fCurrentTimeAtReference = 0;
@@ -1243,7 +1243,7 @@ float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
     } else
       BGSProcedurePatrol_StartTravelToRefLow(this, arContext, abRideHorse);
   } else
-    state.data->fCurrentTimeAtReference = currentTime + afTimeRemaining;
+    rexecState.data->fCurrentTimeAtReference = currentTime + afTimeRemaining;
   return remaining;
 }
 }   // namespace ns_BGSProcedurePatrol_AtRefLow

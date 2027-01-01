@@ -471,12 +471,12 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
             float fGravityScale = fUnsupportedGravMultS_uValue_str;
             const float fHeight = arInput.GetKeepDistanceImpl();
             const float fcastLenToHit = pickData.GetHitFraction() * (fHeight + fCastDepth);
-            const hkSimdFloat32 gravityZ = gravity.getComponent<2>();
-            if (fcastLenToHit >= 0.0f && arInput.StepInfo.m_deltaTime > 0.0f && !gravityZ.equalZero().anyIsSet())
+            const hkSimdFloat32 gravityZComponent = gravity.getComponent<2>();
+            if (fcastLenToHit >= 0.0f && arInput.StepInfo.m_deltaTime > 0.0f && !gravityZComponent.equalZero().anyIsSet())
             {
                 const float fAcceleration =
                     -(fcastLenToHit / (arInput.StepInfo.m_deltaTime * arInput.StepInfo.m_deltaTime));
-                const float fScale = fAcceleration / gravityZ;
+                const float fScale = fAcceleration / gravityZComponent;
                 if (fGravityScale >= fScale)
                     fGravityScale = fScale;
             }
@@ -489,11 +489,11 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
 
     if (arInput.bFakeSupport)
     {
-        const hkVector4f fakeSupportStart = arInput.FakeSupportStart;
+        const hkVector4f supStartLoc = arInput.FakeSupportStart;
         hkVector4f curLoc;
         arInput.GetPositionImpl(curLoc, true);
         hkVector4f delta;
-        delta.setSub(curLoc, fakeSupportStart);
+        delta.setSub(curLoc, supStartLoc);
         if (delta.length<3>().getReal() > fBS2HkScaleSC_bhkCharacterStateOnGround * 64.0f ||
             arInput.eWantState != hknpCharacterState::HK_CHARACTER_USER_STATE_6)
             arInput.bFakeSupport = false;
@@ -547,10 +547,10 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
     }
     arInput.OutVelocity.add(arInput.SurfaceInfo.m_surfaceVelocity);
 
-    const bool bLanded = arInput.eWantState == hknpCharacterState::HK_CHARACTER_JUMPING && !arInput.QFlag(10);
+    const bool bwantJumpButUnable = arInput.eWantState == hknpCharacterState::HK_CHARACTER_JUMPING && !arInput.QFlag(10);
     if (arInput.eWantState != hknpCharacterState::HK_CHARACTER_USER_STATE_6)
         arInput.UpdateState();
-    if (bLanded)
+    if (bwantJumpButUnable)
     {
         arInput.eWantState = hknpCharacterState::HK_CHARACTER_ON_GROUND;
         arInput.UpdateState();

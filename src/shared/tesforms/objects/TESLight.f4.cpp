@@ -754,17 +754,17 @@ class NiLight : public NiAVObject {};
 // src: PC_PDB_2019 0x140322320
 NiLight* FindLight(NiNode* apNode)
 {
-    NiLight* light = 0;
+    NiLight* plight = 0;
     if (!apNode)
         return 0;
-    for (unsigned int i = 0; i < apNode->m_kChildren.m_usSize && !light; ++i)
+    for (unsigned int n = 0; n < apNode->m_kChildren.m_usSize && !plight; ++n)
     {
-        NiAVObject* child = apNode->m_kChildren.m_pBase[i];
+        NiAVObject* child = apNode->m_kChildren.m_pBase[n];
         if (child)
         {
             NiPointer<NiAVObject> keepAlive(child);
             if (child->IsNode())
-                light = FindLight(static_cast<NiNode*>(child));
+                plight = FindLight(static_cast<NiNode*>(child));
             else
             {
                 for (const NiRTTI* type = child->GetRTTI(); type; type = type->m_pkBaseRTTI)
@@ -773,7 +773,7 @@ NiLight* FindLight(NiNode* apNode)
             }
         }
     }
-    return light;
+    return plight;
 }
 }   // namespace ns_FindLight
 

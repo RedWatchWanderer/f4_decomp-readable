@@ -297,21 +297,21 @@ void BSPathingSolution::IterateOverPathTangentAndAcceleration<FindMinimumTurnRad
   PathVector position;
   path.ComputeLocationFromParameter(current, position);
   bool finished = false;
-  float travelled = 0;
-  while (travelled <= distance && !finished) {
+  float fdistance = 0;
+  while (fdistance <= distance && !finished) {
     PathVector first(NiPoint3::ZERO), second(NiPoint3::ZERO);
     path.FindTangentAndAccelerationOnPath(current, first, second);
     float radius = curvatureRadius(first, second);
     if (radius < minimumRadius)
       minimumRadius = radius;
 
-    float next = current + step;
-    unsigned index = static_cast<unsigned>(next);
+    float fnewParameter = current + step;
+    unsigned index = static_cast<unsigned>(fnewParameter);
     unsigned oldIndex = static_cast<unsigned>(current);
     if (oldIndex + 1 == index) {
       NiPoint3 point = path.positionAt(index);
       PathVector knot(point);
-      travelled += distanceBetween(position, knot);
+      fdistance += distanceBetween(position, knot);
       position.x = point.x;
       position.y = point.y;
       position.z = point.z;
@@ -321,12 +321,12 @@ void BSPathingSolution::IterateOverPathTangentAndAcceleration<FindMinimumTurnRad
       if (radius < minimumRadius)
         minimumRadius = radius;
     }
-    finished = next > static_cast<float>(path.length() - 1);
+    finished = fnewParameter > static_cast<float>(path.length() - 1);
     if (!finished) {
-      path.ComputeLocationFromParameter(next, end);
-      travelled += distanceBetween(position, end);
+      path.ComputeLocationFromParameter(fnewParameter, end);
+      fdistance += distanceBetween(position, end);
       position = static_cast<__m128>(end);
-      current = next;
+      current = fnewParameter;
     }
   }
 }

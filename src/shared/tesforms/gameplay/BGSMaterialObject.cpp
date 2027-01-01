@@ -352,11 +352,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty(RefArray* array, NiAlphaProperty* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty
 
@@ -382,11 +382,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty(RefArray* array, NiShadeProperty* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty
 
@@ -991,10 +991,10 @@ uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(BSTA
     HeapAllocatorFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
-    uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (index != 0xFFFFFFFFu)
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
+    if (iindex != 0xFFFFFFFFu)
     {
-        NiPointer_NiProperty* element = &array->pBuffer[index];
+        NiPointer_NiProperty* element = &array->pBuffer[iindex];
         if (element != nullptr)
         {
             element->m_pObject = aValue->m_pObject;
@@ -1006,7 +1006,7 @@ uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(BSTA
             element->m_pObject = obj;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add
 

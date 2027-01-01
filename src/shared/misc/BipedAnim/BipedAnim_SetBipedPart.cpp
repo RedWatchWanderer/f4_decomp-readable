@@ -193,8 +193,8 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
         TESObjectREFR* actor = spactorRef;
         if (apModel && pPlayer->Is1stPersonBiped(spthis))
             firstPerson = true;
-        TESNPC* npc = static_cast<TESNPC*>(actor->data.pObjectReference);
-        SEX sex = npc->GetSex();
+        TESNPC* pnpc = static_cast<TESNPC*>(actor->data.pObjectReference);
+        SEX sex = pnpc->GetSex();
 
         // Remove any conflicting pieces before attaching the new models.
         for (unsigned int i = 0; i < kSlotCount; ++i) {
@@ -204,7 +204,7 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
                 continue;
             if (object[i].Parent.pObject->cFormType == kArmor || object[i].Parent.pObject->cFormType == kLight)
                 RemovePart(object[i].pPart, true);
-            else if (!object[i].pArmorAddon || apArma->GetPriority(sex) > object[i].pArmorAddon->GetPriority(npc->GetSex()))
+            else if (!object[i].pArmorAddon || apArma->GetPriority(sex) > object[i].pArmorAddon->GetPriority(pnpc->GetSex()))
                 RemovePart(slot, true);
         }
 
@@ -212,10 +212,10 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
         bool assignedArmor = false;
         for (unsigned int i = 0; i < kSlotCount; ++i) {
             BIPED_OBJECT slot = static_cast<BIPED_OBJECT>(i);
-            if (!apArma->HasPart(slot) || (firstPerson && !npc->raceForm.pFormRace->firstPersonParts.HasPart(slot)))
+            if (!apArma->HasPart(slot) || (firstPerson && !pnpc->raceForm.pFormRace->firstPersonParts.HasPart(slot)))
                 continue;
             if (object[i].Parent.pObject && (object[i].Parent.pObject->cFormType == ARMA_ID || assignedArmor) &&
-                object[i].pArmorAddon->GetPriority(npc->GetSex()) > apArma->GetPriority(sex))
+                object[i].pArmorAddon->GetPriority(pnpc->GetSex()) > apArma->GetPriority(sex))
                 continue;
             // A priority tie queries texture set zero even when the NPC uses the other priority.
             if (object[i].pArmorAddon && object[i].pArmorAddon != apArma &&

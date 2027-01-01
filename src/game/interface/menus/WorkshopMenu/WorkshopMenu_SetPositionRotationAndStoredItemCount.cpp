@@ -236,11 +236,11 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
          uicolumn <= 9) ||
         (LeftRightGlassAnimationInterpolator[uirow].Finish == 1 && uicolumn >= 2 &&
          uicolumn <= 10)) {
-      BGSPreviewTransform *preview = pboundObj->methods->GetPreviewTransform(pboundObj);
-      BGSTransform *transform = preview ? preview->transform : 0;
+      BGSPreviewTransform *ppreviewTransform = pboundObj->methods->GetPreviewTransform(pboundObj);
+      BGSTransform *ptransform = ppreviewTransform ? ppreviewTransform->transform : 0;
       NiUpdateData updateData;
-      if (transform) {
-        transform->ApplyTo3D(pobj);
+      if (ptransform) {
+        ptransform->ApplyTo3D(pobj);
         pobj->Update(updateData);
         float width = float(BSGraphics_gState_uiBackBufferWidth), height = float(BSGraphics_gState_uiBackBufferHeight);
         NiPoint3 position = static_cast<NiPoint3 *>(Item3DPositions[uirow].data)[uicolumn];
@@ -269,7 +269,7 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         MakeZRotation(addedRot, -afItemRotation);
         pobj->m_kLocal.m_Rotate = multiply(rot, addedRot);
         pobj->Update(updateData);
-        NiPoint3 center = pobj->m_kWorldBound_m_kCenter;
+        NiPoint3 rotationCenter = pobj->m_kWorldBound_m_kCenter;
         const BSConnectPoint::Parents *pconPoints =
             reinterpret_cast<const BSConnectPoint::Parents *>(
                 pobj->GetExtraData(BSConnectPoint_Parents_TagS));
@@ -277,10 +277,10 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
           BSConnectPoint::ParentPtr ppoint = pconPoints->FindMatch(FixedStrings_strRotationPointString, 0);
           if (ppoint.pPtr) {
             AlignedPoint location;
-            center = NiTransform_operator_mul_NiPoint3(&pobj->m_kWorld, location, ppoint.pPtr->kTranslation);
+            rotationCenter = NiTransform_operator_mul_NiPoint3(&pobj->m_kWorld, location, ppoint.pPtr->kTranslation);
           }
         }
-        worldLoc += pobj->m_kWorld.m_Translate - center;
+        worldLoc += pobj->m_kWorld.m_Translate - rotationCenter;
         pobj->m_kLocal.m_Translate = worldLoc;
         return;
       }

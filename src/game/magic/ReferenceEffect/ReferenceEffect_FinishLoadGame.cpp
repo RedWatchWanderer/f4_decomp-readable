@@ -601,10 +601,10 @@ void ReferenceEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     BSTempEffect::FinishLoadGame(apLoadGameBuffer);
 
     float fSavedAge = fAge;
-    bool bSavedFinished = bFinished;
+    bool btempFinished = bFinished;
     Init();
     fAge = fSavedAge;
-    bFinished = bSavedFinished;
+    bFinished = btempFinished;
 
     Update(0.0f);
 

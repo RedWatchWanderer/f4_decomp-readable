@@ -765,7 +765,7 @@ bool QueuedCellAttachManager::DispatchToJobs(void (*apPerformAttachFunc)(TESObje
         ClearImpl();
     }
 
-    bool bDispatched = localQueue.QSize() != 0; // Q14: whether any job was dispatched, kept for the bytes (the PDB lists no such local)
+    bool retVal = localQueue.QSize() != 0; // Q14: whether any job was dispatched, kept for the bytes (the PDB lists no such local)
 #ifdef __clang__
     BSTArrayIterator<std::unique_ptr<QueuedNodeAttaches> > iter = localQueue.begin();
 #else
@@ -777,5 +777,5 @@ bool QueuedCellAttachManager::DispatchToJobs(void (*apPerformAttachFunc)(TESObje
         (*iter)->pAttachFunc = apPerformAttachFunc;
         arJobList.AddJob(&QueuedCellAttachManager::RunCellAttachJob, iter->release(), 0);
     }
-    return bDispatched;
+    return retVal;
 }

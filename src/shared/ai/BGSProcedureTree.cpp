@@ -228,20 +228,20 @@ __forceinline IProcedureTreeItem* L5810Make(BSTFactoryManager* registry, const B
 // load itself; returns it (or NULL).
 IProcedureTreeItem* LoadProcedureTreeItem(L5810Loader* apFile)
 {
-    IProcedureTreeItem* object = NULL;
+    IProcedureTreeItem* pdata = NULL;
     if (TESFile_GetTESChunk(apFile) == ANAM_ID) {
         char ctypeName[260];
         TESFile_GetChunkData_char(apFile, ctypeName);
         TESFile_NextChunk(apFile);
         BSFixedString ctypeNameID;
         BSFixedString_ctor_char(&ctypeNameID, ctypeName);
-        object = L5810Make(BSTSingletonImplicit_QInstance_IProcedureTreeItem(), ctypeNameID);
-        if (object) {
-            object->Load(apFile);
+        pdata = L5810Make(BSTSingletonImplicit_QInstance_IProcedureTreeItem(), ctypeNameID);
+        if (pdata) {
+            pdata->Load(apFile);
         }
         BSFixedString_dtor(&ctypeNameID);
     }
-    return object;
+    return pdata;
 }
 }   // namespace ns_LoadProcedureTreeItem
 
@@ -658,19 +658,19 @@ void BGSProcedureTreeProcedure::Load(TESFile* apFile)
 {
     Conditions.LoadCompact(apFile);
     apFile->NextChunk();
-    IProcedure* pNewProcedure = 0;
+    IProcedure* pproc = 0;
     if (apFile->GetTESChunk() == CHUNK_PNAM) {
         char ctypeName[260];
         apFile->GetChunkData(ctypeName);
         apFile->NextChunk();
         BSFixedString ctypeNameID;
         ctypeNameID.BSFixedString_ctor_char(ctypeName);
-        pNewProcedure = CreateProcedure(ctypeNameID);
-        if (pNewProcedure)
-            pNewProcedure->Load(apFile);
+        pproc = CreateProcedure(ctypeNameID);
+        if (pproc)
+            pproc->Load(apFile);
         ctypeNameID.BSFixedString_dtor();
     }
-    pProcedure = pNewProcedure;
+    pProcedure = pproc;
 }
 }   // namespace ns_BGSProcedureTreeProcedure_Load
 
@@ -1467,9 +1467,9 @@ void BGSProcedureTreeBranch::Load(TESFile* apFile)
         apFile->NextChunk();
         uiFlags = dataStruct.uiFlags;
         for (uint32_t i = 0; i < dataStruct.uiChildrenCount; ++i) {
-            IProcedureTreeItem* pItem = LoadProcedureTreeItem(apFile);
-            if (pItem) {
-                ChildrenA.Add(pItem);
+            IProcedureTreeItem* pitem = LoadProcedureTreeItem(apFile);
+            if (pitem) {
+                ChildrenA.Add(pitem);
             }
         }
     }
@@ -1584,9 +1584,9 @@ struct BGSProcedureTreeBranch
 void BGSProcedureTreeBranch_GetCanSucceed(const BGSProcedureTreeBranch* container)
 {
     uint32_t ichildrenCount = container->ChildrenA_iSize;
-    bool done = false;
-    for (uint32_t i = 0; i < ichildrenCount && !done; ++i)
-        done = container->ChildrenA_pBuffer[i]->GetCanSucceed();
+    bool bresult = false;
+    for (uint32_t i = 0; i < ichildrenCount && !bresult; ++i)
+        bresult = container->ChildrenA_pBuffer[i]->GetCanSucceed();
 }
 }   // namespace ns_BGSProcedureTreeBranch_GetCanSucceed
 
@@ -1671,8 +1671,8 @@ public:
 };
 
 bool BGSProcedureTreeBranch::BGSProcedureTreeBranch_ValidateExecState(const IProcedureTreeExecState& arState) const {
-    bool bSameType = GetExecStateType() == arState.GetType();
-    if (bSameType) {
+    bool bresult = GetExecStateType() == arState.GetType();
+    if (bresult) {
         const BGSProcedureTreeOneChildExecState& rState = static_cast<const BGSProcedureTreeOneChildExecState&>(arState);
         IProcedureTreeExecState* pChildState = rState.pChildState;
         const uint32_t uiChild = rState.GetCurrentChildIndex();
@@ -1682,9 +1682,9 @@ bool BGSProcedureTreeBranch::BGSProcedureTreeBranch_ValidateExecState(const IPro
         if (pChildState) {
             return ChildrenA[uiChild]->ValidateExecState(*pChildState);
         }
-        bSameType = true;
+        bresult = true;
     }
-    return bSameType;
+    return bresult;
 }
 }   // namespace ns_BGSProcedureTreeBranch_ValidateExecState
 
@@ -1731,12 +1731,12 @@ void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visit
 {
     visitor->dispatch->enterGroup(visitor, this);
     const uint32_t ichildrenCount = ChildrenA_iSize;
-    for (uint32_t index = 0; index < ichildrenCount; ++index)
+    for (uint32_t i = 0; i < ichildrenCount; ++i)
     {
         if (visitor->dispatch->shouldStop(visitor))
             break;
 
-        BehaviorNode* child = ChildrenA_pBuffer[index];
+        BehaviorNode* child = ChildrenA_pBuffer[i];
         child->dispatch->visit(child, visitor);
     }
     visitor->dispatch->leaveGroup(visitor, this);
@@ -2065,12 +2065,12 @@ public:
 // src: PC_PDB_2019 0x140706840
 void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
 {
-    const uint32_t uiCount = Children.size;
+    const uint32_t inumChildren = Children.size;
     BGSProcedureTreeSequenceExecState& rExecState = static_cast<BGSProcedureTreeSequenceExecState&>(arContext.rExecState);
     Actor* pActor = arContext.rParams.pActor;
     IProcedureTreeItem* pChild = 0;
-    ActorPackage* pPackage = pActor->pCurrentProcess->GetActorPackageThatIsRunning();
-    TESPackage* pPackageForm = pPackage ? pPackage->pPackage : 0;
+    ActorPackage* poldActorPackage = pActor->pCurrentProcess->GetActorPackageThatIsRunning();
+    TESPackage* pPackageForm = poldActorPackage ? poldActorPackage->pPackage : 0;
     if (rExecState.pChildState && !arContext.rParams.bReevaluate) {
         pChild = Children[rExecState.GetCurrentChildIndex()];
     } else {
@@ -2080,13 +2080,13 @@ void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
         conditionParams.InitFromForm(arContext.rParams.pActorPackage->pPackage);
         conditionParams.pRunningPackageData = arContext.rParams.pTarget;
         conditionParams.pScopeActor = arContext.rParams.pActor;
-        uint32_t uiRemaining = uiCount;
-        uint32_t uiIndex = rExecState.GetCurrentChildIndex();
+        uint32_t uiRemaining = inumChildren;
+        uint32_t iindex = rExecState.GetCurrentChildIndex();
         while (uiRemaining) {
-            IProcedureTreeItem* pItem = Children[uiIndex];
+            IProcedureTreeItem* pItem = Children[iindex];
             if (pItem->CanProcess(arContext) && pItem->Conditions.IsTrue(conditionParams)) {
                 pChild = pItem;
-                rExecState.uiIndex = uiIndex;
+                rExecState.uiIndex = iindex;
                 break;
             }
             if (rExecState.pChildState) {
@@ -2097,17 +2097,17 @@ void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
                 BGSProcedureTreeExecStateFactory::DestroySafe(rExecState.pChildState);
                 rExecState.pChildState = 0;
             }
-            ++uiIndex;
+            ++iindex;
             --uiRemaining;
-            if (uiIndex >= uiCount) {
+            if (iindex >= inumChildren) {
                 if (!(uiFlags & 1))
                     break;
-                uiIndex = 0;
+                iindex = 0;
             }
         }
     }
 
-    bool bReset = false;
+    bool brepeat = false;
     if (pChild) {
         bool bApplyOverrides = arContext.rParams.bReevaluate;
         if (!rExecState.pChildState) {
@@ -2121,17 +2121,17 @@ void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
         pChild->Process(childContext);
         ActorPackage* pnewActorPackage = arContext.rParams.pActor->pCurrentProcess->GetActorPackageThatIsRunning();
         TESPackage* pNewPackageForm = pnewActorPackage ? pnewActorPackage->pPackage : 0;
-        if (pnewActorPackage != pPackage || pNewPackageForm != pPackageForm)
+        if (pnewActorPackage != poldActorPackage || pNewPackageForm != pPackageForm)
             return;
         if (!childContext.bNodeDone)
             return;
         uint32_t uinextIndex = rExecState.GetCurrentChildIndex() + 1;
-        const bool bHasNext = uinextIndex < uiCount;
-        if (!bHasNext) {
-            bReset = (uiFlags & 1) != 0;
+        const bool bcontinue = uinextIndex < inumChildren;
+        if (!bcontinue) {
+            brepeat = (uiFlags & 1) != 0;
             uinextIndex = 0;
         }
-        if (bHasNext || bReset) {
+        if (bcontinue || brepeat) {
             arContext.rParams.pActor->pCurrentProcess->SetSandboxLocation(0);
             rExecState.SetChildState(0, arContext);
             rExecState.uiIndex = uinextIndex;
@@ -2141,9 +2141,9 @@ void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
         rExecState.SetChildState(0, arContext);
         if (!(uiFlags & 1))
             arContext.SetNodeFailed();
-        bReset = true;
+        brepeat = true;
     }
-    if (bReset)
+    if (brepeat)
         rExecState.uiIndex = 0;
 }
 }   // namespace ns_BGSProcedureTreeSequence_Process
@@ -2419,8 +2419,8 @@ void BGSProcedureTreeStacked::Process(BGSProcessContext& arContext) const
     AIProcess* process = arContext.rParams.actor->currentProcess;
     const uint32_t childCount = ChildrenA.size;
     const BGSProcedureTreeNode* child = 0;
-    ActorPackage* startPackage = process->GetActorPackageThatIsRunning();
-    TESPackage* startPackageForm = startPackage ? startPackage->pPackage : 0;
+    ActorPackage* poldActorPackage = process->GetActorPackageThatIsRunning();
+    TESPackage* startPackageForm = poldActorPackage ? poldActorPackage->pPackage : 0;
     if (execState.childState && !arContext.rParams.reevaluate) {
         child = ChildrenA[execState.GetChildIndex()];
     } else {
@@ -2431,11 +2431,11 @@ void BGSProcedureTreeStacked::Process(BGSProcessContext& arContext) const
         conditionParams.pScopeActor = arContext.rParams.actor;
         conditionParams.pRunningPackageData = arContext.rParams.target;
         const uint32_t previousIndex = execState.GetChildIndex();
-        for (uint32_t index = 0; index < childCount && !child; ++index) {
-            const BGSProcedureTreeNode* branch = ChildrenA[index];
+        for (uint32_t ichildIndex = 0; ichildIndex < childCount && !child; ++ichildIndex) {
+            const BGSProcedureTreeNode* branch = ChildrenA[ichildIndex];
             if (branch && branch->CanRun(arContext) && branch->conditions.IsTrue(conditionParams)) {
                 child = branch;
-                execState.childIndex = index;
+                execState.childIndex = ichildIndex;
             }
         }
         if (execState.childState && (previousIndex != execState.GetChildIndex() || !child))
@@ -2443,19 +2443,19 @@ void BGSProcedureTreeStacked::Process(BGSProcessContext& arContext) const
     }
 
     if (child) {
-        bool applyOverrides = arContext.rParams.reevaluate;
+        bool bapplyFlagOverrides = arContext.rParams.reevaluate;
         if (!execState.childState) {
             execState.SetChildState(child->CreateExecState(), arContext);
-            applyOverrides = true;
+            bapplyFlagOverrides = true;
         }
-        if (applyOverrides)
+        if (bapplyFlagOverrides)
             ApplyFlagOverrides(arContext, child);
         IProcedureTreeExecState& childState = *execState.childState;
         BGSProcessContext childContext(arContext.rParams, childState, child->GetSuccessCompletesPackage());
         child->Process(childContext);
-        ActorPackage* endPackage = arContext.rParams.actor->currentProcess->GetActorPackageThatIsRunning();
-        TESPackage* endPackageForm = endPackage ? endPackage->pPackage : 0;
-        if (endPackage == startPackage && endPackageForm == startPackageForm && childContext.bNodeDone) {
+        ActorPackage* pnewActorPackage = arContext.rParams.actor->currentProcess->GetActorPackageThatIsRunning();
+        TESPackage* endPackageForm = pnewActorPackage ? pnewActorPackage->pPackage : 0;
+        if (pnewActorPackage == poldActorPackage && endPackageForm == startPackageForm && childContext.bNodeDone) {
             if (uiFlags & 1) {
                 execState.SetChildState(0, arContext);
                 execState.childIndex = 0;
@@ -2813,8 +2813,8 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
 {
     BGSProcedureTreeSimultaneousExecState* pExecState = static_cast<BGSProcedureTreeSimultaneousExecState*>(arContext.rExecState);
     AIProcess* pProcess = arContext.rParams->rProcessingActor->currentProcess;
-    ActorPackage* pRunningPackage = pProcess->GetActorPackageThatIsRunning();
-    TESPackage* pRunningTESPackage = pRunningPackage ? pRunningPackage->pPackage : 0;
+    ActorPackage* poldActorPackage = pProcess->GetActorPackageThatIsRunning();
+    TESPackage* pRunningTESPackage = poldActorPackage ? poldActorPackage->pPackage : 0;
 
     // Start the children whose conditions now pass and drop the ones whose conditions fail.
     if (!pExecState->kChildren.size || arContext.rParams->bEvaluateConditions) {
@@ -2859,7 +2859,7 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
         }
         ActorPackage* pPackage = arContext.rParams->rProcessingActor->currentProcess->GetActorPackageThatIsRunning();
         TESPackage* pTESPackage = pPackage ? pPackage->pPackage : 0;
-        if (pPackage != pRunningPackage || pTESPackage != pRunningTESPackage) {
+        if (pPackage != poldActorPackage || pTESPackage != pRunningTESPackage) {
             break;
         }
         if (inumChildrenThatNeedToComplete <= 0) {
@@ -2980,12 +2980,12 @@ void BGSProcedureTreeSimultaneous::Load(TESFile* apFile)
 {
     FormTypeScope scope(0x70);
     BGSProcedureTreeBranch::Load(apFile);
-    const CHUNK_ID chunk = apFile->GetTESChunk();
-    if (chunk == CHUNK_PFO2) {
+    const CHUNK_ID echunkID = apFile->GetTESChunk();
+    if (echunkID == CHUNK_PFO2) {
         void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load(apFile);
-    } else if (chunk == CHUNK_PFOR) {
+    } else if (echunkID == CHUNK_PFOR) {
         void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load_DEPRECATED(apFile);
@@ -3064,31 +3064,31 @@ struct BGSProcedureTreeSimultaneous  // src: PDB 1.10.155
 bool BGSProcedureTreeSimultaneous::ValidateExecState(const IProcedureTreeExecState& arState)
 {
     const BSFixedString* stateType = arState.QType();
-    bool valid = QType()->pData == stateType->pData;
-    if (valid)
+    bool bresult = QType()->pData == stateType->pData;
+    if (bresult)
     {
-        unsigned int count = arState.childCount;
-        unsigned int index = 0;
-        if (count != 0)
+        unsigned int inumActiveChildren = arState.childCount;
+        unsigned int iactiveChildIndex = 0;
+        if (inumActiveChildren != 0)
         {
             do
             {
-                if (!valid)
+                if (!bresult)
                     break;
-                const ProcedureChildInfo* info = &arState.children[index];
+                const ProcedureChildInfo* info = &arState.children[iactiveChildIndex];
                 IProcedureTreeExecState* childState = info->pExecState;
                 if (childState != nullptr)
                 {
                     unsigned int childIndex = info->iIndex;
-                    valid = childIndex < ChildrenA_iSize;
-                    if (valid)
-                        valid = ChildrenA_pBuffer[childIndex]->ValidateExecState(childState);
+                    bresult = childIndex < ChildrenA_iSize;
+                    if (bresult)
+                        bresult = ChildrenA_pBuffer[childIndex]->ValidateExecState(childState);
                 }
-                ++index;
-            } while (index < count);
+                ++iactiveChildIndex;
+            } while (iactiveChildIndex < inumActiveChildren);
         }
     }
-    return valid;
+    return bresult;
 }
 }   // namespace ns_BGSProcedureTreeSimultaneous_ValidateExecState
 
@@ -3135,15 +3135,15 @@ public:
 
 bool BGSProcedureTreeSimultaneous::GetCanSucceed()
 {
-    bool result = false;
+    bool bresult = false;
     uint32_t ichildrenCount = ChildrenA_iSize;
     for (uint32_t i = 0; i < ichildrenCount; ++i)
     {
-        if (result)
+        if (bresult)
             break;
-        result = ChildrenA_pBuffer[i]->Process();
+        bresult = ChildrenA_pBuffer[i]->Process();
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_BGSProcedureTreeSimultaneous_GetCanSucceed
 
@@ -3314,8 +3314,8 @@ void BGSProcedureTreeSimultaneousExecState_LoadGame(BGSProcedureTreeSimultaneous
     BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState(&owner->ChildInfoA_pBuffer, saveGameArrayCount);
     for (uint32_t i = 0; i < saveGameArrayCount; i++)
     {
-        Entry* entry = &owner->ChildInfoA_pBuffer[i];
-        BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(entry, apLoadGameBuffer, apCustomData);
+        Entry* child = &owner->ChildInfoA_pBuffer[i];
+        BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(child, apLoadGameBuffer, apCustomData);
     }
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_LoadGame
@@ -3523,8 +3523,8 @@ void BGSProcedureTreeRandom::Process(BGSProcessContext& arContext) const
     Actor* pActor = arContext.rParams.pActor;
     IProcedureTreeExecState* pChildState = rExecState.pChildState;
     bool bAdvanced = false;
-    ActorPackage* pPackage = pActor->pCurrentProcess->GetActorPackageThatIsRunning();
-    TESPackage* pPackageForm = pPackage ? pPackage->pPackage : 0;
+    ActorPackage* poldActorPackage = pActor->pCurrentProcess->GetActorPackageThatIsRunning();
+    TESPackage* pPackageForm = poldActorPackage ? poldActorPackage->pPackage : 0;
     IProcedureTreeItem* pChild;
     if (pChildState && !arContext.rParams.bReevaluate) {
         pChild = Children[rExecState.GetCurrentChildIndex()];
@@ -3554,19 +3554,19 @@ void BGSProcedureTreeRandom::Process(BGSProcessContext& arContext) const
     const bool bFailed = pChild == 0;
     bool bDone = false;
     if (pChild) {
-        bool bApplyOverrides = arContext.rParams.bReevaluate;
+        bool bapplyFlagOverrides = arContext.rParams.bReevaluate;
         if (!pChildState) {
             pChildState = pChild->CreateExecState();
             rExecState.SetChildState(pChildState, arContext);
-            bApplyOverrides = true;
+            bapplyFlagOverrides = true;
         }
-        if (bApplyOverrides)
+        if (bapplyFlagOverrides)
             ApplyFlagOverrides(arContext, pChild);
         BGSProcessContext childContext(arContext.rParams, *pChildState, pChild->GetSuccessCompletesPackage());
         pChild->Process(childContext);
-        ActorPackage* pNewPackage = arContext.rParams.pActor->pCurrentProcess->GetActorPackageThatIsRunning();
-        TESPackage* pNewPackageForm = pNewPackage ? pNewPackage->pPackage : 0;
-        if (pNewPackage != pPackage || pNewPackageForm != pPackageForm)
+        ActorPackage* pnewActorPackage = arContext.rParams.pActor->pCurrentProcess->GetActorPackageThatIsRunning();
+        TESPackage* pNewPackageForm = pnewActorPackage ? pnewActorPackage->pPackage : 0;
+        if (pnewActorPackage != poldActorPackage || pNewPackageForm != pPackageForm)
             return;
         if (childContext.bNodeDone) {
             if (uiFlags & 1) {
@@ -3686,10 +3686,10 @@ struct BGSProcedureTreeRandomExecState {
 
 void BGSProcedureTreeRandomExecState::BGSProcedureTreeRandomExecState_CreateNewPermutation() {
     iPermutationArrayIndex = 0;
-    uint32_t count = iPermutationA.size;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t ipermutationArraySize = iPermutationA.size;
+    for (uint32_t i = 0; i < ipermutationArraySize; ++i)
         iPermutationA[i] = i;
-    for (uint32_t n = count - 1; n > 0; --n) {
+    for (uint32_t n = ipermutationArraySize - 1; n > 0; --n) {
         uint32_t j = BSRandom_Int_2(0, n);
         uint32_t* p = &iPermutationA[n];
         uint32_t tmp = *p;
@@ -4191,8 +4191,8 @@ void ApplyFlagOverrides(BGSProcessContext* holder, IProcedureTreeItem* package)
 {
     BGSProcessParams* inner = holder->rParams;
     ActorPackage* rpack = inner->rActorPackage;
-    Actor* actor = inner->rProcessingActor;
-    AIProcess* pproc = actor->pCurrentProcess;
+    Actor* ractor = inner->rProcessingActor;
+    AIProcess* pproc = ractor->pCurrentProcess;
 
     ActorPackage_ApplyFlagOverrides(rpack, package->GetFlagOverrides());
 
@@ -4204,14 +4204,14 @@ void ApplyFlagOverrides(BGSProcessContext* holder, IProcedureTreeItem* package)
                 rpack->iModifiedPackageFlag |= 0x100000;
         }
 
-        AIProcess_CalculateIgnoreCombatState(pproc, actor, 0);
+        AIProcess_CalculateIgnoreCombatState(pproc, ractor, 0);
 
-        if (!Actor_IsInActiveCombat(actor))
+        if (!Actor_IsInActiveCombat(ractor))
         {
             if (((uint8_t)(rpack->iModifiedPackageFlag >> 13) & 1) && package->GetAllowPreferredSpeed())
-                AIProcess_SetActorsAnimation(pproc, actor, 0x41, true);
-            if (((uint8_t)(rpack->iModifiedPackageFlag >> 21) & 1) && (actor->unk134 & 0xe) == 6)
-                actor->DrawWeaponMagicHands(0);
+                AIProcess_SetActorsAnimation(pproc, ractor, 0x41, true);
+            if (((uint8_t)(rpack->iModifiedPackageFlag >> 21) & 1) && (ractor->unk134 & 0xe) == 6)
+                ractor->DrawWeaponMagicHands(0);
         }
 
         BSPointerHandleSmartPointer spPlayer;
@@ -4224,14 +4224,14 @@ void ApplyFlagOverrides(BGSProcessContext* holder, IProcedureTreeItem* package)
             uint32_t handle1 = hPlayer_2.unk00;
             TaskQueueInterface* queue = TaskQueueInterface_pInstance;
             uint32_t handle2;
-            uint64_t returned = Actor_GetActorHandle(actor, &handle2);
+            uint64_t returned = Actor_GetActorHandle(ractor, &handle2);
             TaskQueueInterface_QueueAddFollower(queue, &handle1, returned, 100.0f);
             uint32_t value = hPlayer_2.unk00;
             AIProcess_SetFollowTarget(pproc, &value);
         }
         else if (package->GetFlagOverrides() && (package->GetFlagOverrides()->flags & 0x10))
         {
-            if (Actor_IsFollowing_2(actor, followed))
+            if (Actor_IsFollowing_2(ractor, followed))
             {
                 uint32_t value = BSUntypedPointerHandle_21_5_hNull;
                 AIProcess_SetFollowTarget(pproc, &value);
@@ -4929,9 +4929,9 @@ uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSProcedureTree(
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x140708db0  shared/ai/BGSProcedureTree.h:117
@@ -5017,20 +5017,20 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureTree_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const BSFixedString* key)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
-        if (entry && entry->pNext) {
+        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == reinterpret_cast<uint64_t>(key->pData)) {
-                    result = entry;
+                if (pentry->Key == reinterpret_cast<uint64_t>(key->pData)) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x140708ea0  bscore/BSTScatterTable.h:1133
@@ -5160,13 +5160,13 @@ bool BSTArray_Insert_BGSProcedureTreeSimultaneousExecState(ElementArray* array, 
     void* data = array->allocator.data;
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(ChildInfo));
-    if (inserted) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(ChildInfo));
+    if (bres) {
         ChildInfo* slot = static_cast<ChildInfo*>(array->allocator.data) + aiIndex;
         if (slot)
             *slot = aValue;
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState
 
@@ -5354,23 +5354,23 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 // when the storage could not grow.
 bool ItemArray::BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
-        result = Grow(aiNewSize);
-        if (result) {
+        bres = Grow(aiNewSize);
+        if (bres) {
             Construct(size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         Construct(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState
 

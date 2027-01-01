@@ -106,8 +106,8 @@ template <class Allocator>
 void BSScript::BoundScript::Create(BSTSmartPointer<BoundScript>& arOutResult, const BSFixedString& asType, DiffType aeDiffType, BSTArray<PropertySetting, Allocator>& arValues)
 {
     ScopedMemoryContext kContext(0x16);
-    const unsigned int uiCount = arValues.size;
-    arOutResult = new (uiCount) BoundScript(asType, aeDiffType, uiCount, uiCount ? static_cast<PropertySetting*>(arValues.Allocator::data) : 0);
+    const unsigned int uicount = arValues.size;
+    arOutResult = new (uicount) BoundScript(asType, aeDiffType, uicount, uicount ? static_cast<PropertySetting*>(arValues.Allocator::data) : 0);
 }
 
 template void BSScript::BoundScript::Create<BSScrapArrayAllocator>(BSTSmartPointer<BoundScript>& arOutResult, const BSFixedString& asType, DiffType aeDiffType, BSTArray<PropertySetting, BSScrapArrayAllocator>& arValues);

@@ -66,10 +66,10 @@ public: // members
 BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
-    BSLightingShaderPropertyUShortController* clone = new BSLightingShaderPropertyUShortController;
-    NiFloatInterpController_CopyMembers(this, clone, kCloning);
-    clone->controlledVariable = controlledVariable;
-    return clone;
+    BSLightingShaderPropertyUShortController* pkObject = new BSLightingShaderPropertyUShortController;
+    NiFloatInterpController_CopyMembers(this, pkObject, kCloning);
+    pkObject->controlledVariable = controlledVariable;
+    return pkObject;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_CreateClone
 

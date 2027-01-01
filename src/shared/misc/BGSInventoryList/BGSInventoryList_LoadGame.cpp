@@ -311,7 +311,7 @@ void BGSInventoryList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         }
     };
 
-    TESForm* pSavedForm = apLoadGameBuffer->GetForm();
+    TESForm* pform = apLoadGameBuffer->GetForm();
     const BGSChangeFlags SavedChangeFlags = apLoadGameBuffer->iChangeFlags;
     const BGSChangeFlags SavedOldChangeFlags = apLoadGameBuffer->iOldChangeFlags;
     const unsigned int iSavedFormID = apLoadGameBuffer->GetFormID();
@@ -333,6 +333,6 @@ void BGSInventoryList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     apLoadGameBuffer->iChangeFlags = SavedChangeFlags;
     apLoadGameBuffer->iOldChangeFlags = SavedOldChangeFlags;
-    apLoadGameBuffer->pForm = pSavedForm;
+    apLoadGameBuffer->pForm = pform;
     apLoadGameBuffer->SetFormID(iSavedFormID);
 }

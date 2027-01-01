@@ -292,12 +292,12 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPath(const BSTSmartPointer<Pat
             }
         }
     }
-    bool bFound = uiBestGoal != 0xffffffff;
-    if (bFound) {
+    bool bret = uiBestGoal != 0xffffffff;
+    if (bret) {
         solutions[uiBestGoal].CopyTo(aspRetSolution.get());
         aspRequest->uiClosestGoal = uiBestGoal;
     }
-    return bFound;
+    return bret;
 }
 }   // namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPath
 
@@ -741,9 +741,9 @@ public:
 		base->size = 0;
 		unsigned int requested = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
 		BSTArrayAllocatorFunctor<A> functor(this);
-		bool reserved;
-		reserved = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
-		if (reserved && aiInitialSize != 0)
+		bool bres;
+		bres = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
+		if (bres && aiInitialSize != 0)
 		{
 			T* items = reinterpret_cast<T*>(data);
 			for (unsigned int i = 0; i < aiInitialSize; ++i)
@@ -752,7 +752,7 @@ public:
 			}
 			base->size = aiInitialSize;
 		}
-		return reserved;
+		return bres;
 	}
 };
 

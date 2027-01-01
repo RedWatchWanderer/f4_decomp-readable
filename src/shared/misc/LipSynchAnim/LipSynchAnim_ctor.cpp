@@ -72,15 +72,15 @@ LipSynchAnim::LipSynchAnim(unsigned int aiNumFrames, int aiStartingFrame, unsign
         ppPhonemes = new float*[iNumFrames];
         if (abHasGestures)
             ppModifiers = new float*[iNumFrames];
-        unsigned int uiRowSize = auiNumPhonemeTargets + (abHasGestures ? 17 : 0);
-        float* pData = new float[iNumFrames * uiRowSize];
-        memset(pData, 0, sizeof(float) * iNumFrames * uiRowSize);
-        for (unsigned int i = 0; i < iNumFrames; ++i) {
-            ppPhonemes[i] = pData;
-            pData += auiNumPhonemeTargets;
+        unsigned int uitotalTargets = auiNumPhonemeTargets + (abHasGestures ? 17 : 0);
+        float* pfloatBuffer = new float[iNumFrames * uitotalTargets];
+        memset(pfloatBuffer, 0, sizeof(float) * iNumFrames * uitotalTargets);
+        for (unsigned int iframe = 0; iframe < iNumFrames; ++iframe) {
+            ppPhonemes[iframe] = pfloatBuffer;
+            pfloatBuffer += auiNumPhonemeTargets;
             if (abHasGestures) {
-                ppModifiers[i] = pData;
-                pData += 17;
+                ppModifiers[iframe] = pfloatBuffer;
+                pfloatBuffer += 17;
             }
         }
     }

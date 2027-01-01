@@ -38,15 +38,15 @@ public:
 // src: PC_PDB_2019 0x140f5a890
 void SpectatorPackage::ComputeCenterPoint()
 {
-    unsigned n = ThreatInfoList.size;
-    if (n == 0)
+    unsigned isize = ThreatInfoList.size;
+    if (isize == 0)
         return;
 
     NiPoint3 high = NiPoint3::ZERO;
     NiPoint3 low = high;
-    int count = 0;
+    int icount = 0;
     int firstThreat = 0;
-    for (int64_t k = 0; k < n; firstThreat++, k++) {
+    for (int64_t k = 0; k < isize; firstThreat++, k++) {
         SpectatorThreatInfo& t = static_cast<SpectatorThreatInfo*>(ThreatInfoList.data)[k];
         if (t.hasSource && t.hasTarget) {
             const NiPoint3& a = t.lastKnownPosSource;
@@ -63,22 +63,22 @@ void SpectatorPackage::ComputeCenterPoint()
             if (low.y >= b.y) low.y = b.y;
             low.z = a.z;
             if (low.z >= b.z) low.z = b.z;
-            count = 2;
+            icount = 2;
             break;
         } else if (t.hasSource) {
             const NiPoint3& a = t.lastKnownPosSource;
             low = high = a;
-            count = 1;
+            icount = 1;
             break;
         } else if (t.hasTarget) {
             const NiPoint3& b = t.lastKnownPosTarget;
             low = high = b;
-            count = 1;
+            icount = 1;
             break;
         }
     }
 
-    for (int64_t j = firstThreat + 1; j < n; j++) {
+    for (int64_t j = firstThreat + 1; j < isize; j++) {
         SpectatorThreatInfo& t = static_cast<SpectatorThreatInfo*>(ThreatInfoList.data)[j];
         if (t.hasSource) {
             if (high.x <= t.radius + t.lastKnownPosSource.x) high.x = t.radius + t.lastKnownPosSource.x;
@@ -87,7 +87,7 @@ void SpectatorPackage::ComputeCenterPoint()
             if (low.x >= t.lastKnownPosSource.x - t.radius) low.x = t.lastKnownPosSource.x - t.radius;
             if (low.y >= t.lastKnownPosSource.y - t.radius) low.y = t.lastKnownPosSource.y - t.radius;
             if (low.z >= t.lastKnownPosSource.z - t.radius) low.z = t.lastKnownPosSource.z - t.radius;
-            count++;
+            icount++;
         }
         if (t.hasTarget) {
             if (high.x <= t.radius + t.lastKnownPosTarget.x) high.x = t.radius + t.lastKnownPosTarget.x;
@@ -96,11 +96,11 @@ void SpectatorPackage::ComputeCenterPoint()
             if (low.x >= t.lastKnownPosTarget.x - t.radius) low.x = t.lastKnownPosTarget.x - t.radius;
             if (low.y >= t.lastKnownPosTarget.y - t.radius) low.y = t.lastKnownPosTarget.y - t.radius;
             if (low.z >= t.lastKnownPosTarget.z - t.radius) low.z = t.lastKnownPosTarget.z - t.radius;
-            count++;
+            icount++;
         }
     }
 
-    if (count == 0) {
+    if (icount == 0) {
         bFlagCompleted = true;
         return;
     }
@@ -110,7 +110,7 @@ void SpectatorPackage::ComputeCenterPoint()
     low *= 0.5f;
     float bestSq = 0.0f;
     float bestRadius = 0.0f;
-    for (int64_t k = 0; k < n; k++) {
+    for (int64_t k = 0; k < isize; k++) {
         SpectatorThreatInfo& t = static_cast<SpectatorThreatInfo*>(ThreatInfoList.data)[k];
         if (t.hasSource || t.hasTarget) {
             if (t.hasSource) {

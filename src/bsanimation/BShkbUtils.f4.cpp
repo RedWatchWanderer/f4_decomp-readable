@@ -926,25 +926,25 @@ void BShkbUtils::SetupBoneLODArray(
     BSBoneLODExtraData* pExtraData = static_cast<BSBoneLODExtraData*>(arGamebryoSkeleton.GetExtraData(BSBoneLODExtraData_TagS));
     if (pExtraData) {
         arLODIndexA.SetAllocSize(pExtraData->BoneLODA.size);
-        for (uint32_t i = 0; i < pExtraData->BoneLODA.size; ++i) {
-            uint16_t usBoneIndex = 0;
-            float fDistance = static_cast<float>(pExtraData->BoneLODA[i].uiDistance);
-            const char* pBoneName = pExtraData->BoneLODA[i].BoneName.QString();
+        for (uint32_t uilodIndex = 0; uilodIndex < pExtraData->BoneLODA.size; ++uilodIndex) {
+            uint16_t uiboneCount = 0;
+            float fdistance = static_cast<float>(pExtraData->BoneLODA[uilodIndex].uiDistance);
+            const char* pBoneName = pExtraData->BoneLODA[uilodIndex].BoneName.QString();
             if (pBoneName) {
-                for (uint16_t j = 0; j < arHavokSkeleton.m_bones.getSize(); ++j) {
-                    if (usBoneIndex) {
+                for (uint16_t ibone = 0; ibone < arHavokSkeleton.m_bones.getSize(); ++ibone) {
+                    if (uiboneCount) {
                         break;
                     }
-                    const char* pName = arHavokSkeleton.m_bones[j].m_name.cString();
+                    const char* pName = arHavokSkeleton.m_bones[ibone].m_name.cString();
                     if (pName && !_stricmp(pBoneName, pName)) {
-                        usBoneIndex = j + 1;
+                        uiboneCount = ibone + 1;
                     }
                 }
             }
-            if (fDistance > 0.0f && usBoneIndex) {
+            if (fdistance > 0.0f && uiboneCount) {
                 uint32_t uiIndex = arLODIndexA.AddUninitialized();
                 if (uiIndex != static_cast<uint32_t>(-1)) {
-                    new (&arLODIndexA[uiIndex]) BSBoneLODSetting(fDistance * fDistance, usBoneIndex, ausHighestIKBoneIndex <= usBoneIndex);
+                    new (&arLODIndexA[uiIndex]) BSBoneLODSetting(fdistance * fdistance, uiboneCount, ausHighestIKBoneIndex <= uiboneCount);
                 }
             }
         }
@@ -1522,13 +1522,13 @@ namespace BShkbUtils
     {
         if (arBindingWithTriggers.m_binding)
         {
-            const hkaAnimation* pAnimation = arBindingWithTriggers.m_binding->m_animation;
-            if (pAnimation)
+            const hkaAnimation* panimation = arBindingWithTriggers.m_binding->m_animation;
+            if (panimation)
             {
-                unsigned int uiTrackCount = static_cast<unsigned int>(pAnimation->m_annotationTracks.getSize());
-                for (unsigned int uiTrack = 0; uiTrack < uiTrackCount; ++uiTrack)
+                unsigned int uinumAnnotationTracks = static_cast<unsigned int>(panimation->m_annotationTracks.getSize());
+                for (unsigned int uiTrack = 0; uiTrack < uinumAnnotationTracks; ++uiTrack)
                 {
-                    const hkaAnnotationTrack& rTrack = pAnimation->m_annotationTracks[uiTrack];
+                    const hkaAnnotationTrack& rTrack = panimation->m_annotationTracks[uiTrack];
                     unsigned int uiAnnotationCount = static_cast<unsigned int>(rTrack.m_annotations.getSize());
                     for (unsigned int uiAnnotation = 0; uiAnnotation < uiAnnotationCount; ++uiAnnotation)
                     {
@@ -1544,25 +1544,25 @@ namespace BShkbUtils
                         }
                         else
                         {
-                            const char* pDot = strchr(rAnnotation.m_text.cString(), '.');
-                            if (pDot)
+                            const char* pperiod = strchr(rAnnotation.m_text.cString(), '.');
+                            if (pperiod)
                             {
                                 char eventNameNoPayload[260];
                                 strncpy_s(
                                     eventNameNoPayload,
-                                    static_cast<size_t>(pDot - rAnnotation.m_text.cString()) + 1,
+                                    static_cast<size_t>(pperiod - rAnnotation.m_text.cString()) + 1,
                                     rAnnotation.m_text.cString(),
-                                    static_cast<size_t>(pDot - rAnnotation.m_text.cString()));
-                                eventNameNoPayload[pDot - rAnnotation.m_text.cString()] = '\0';
+                                    static_cast<size_t>(pperiod - rAnnotation.m_text.cString()));
+                                eventNameNoPayload[pperiod - rAnnotation.m_text.cString()] = '\0';
                                 BSFixedString splitToCompare(eventNameNoPayload);
                                 if (arAnnotationToEventIdMapC.GetAt(splitToCompare, iEventId))
                                 {
-                                    hkRefPtr<hkbStringEventPayload> spPayload;
-                                    spPayload.setAndDontIncrementRefCount(new hkbStringEventPayload());
-                                    spPayload->m_data = pDot + 1;
+                                    hkRefPtr<hkbStringEventPayload> spstringPayload;
+                                    spstringPayload.setAndDontIncrementRefCount(new hkbStringEventPayload());
+                                    spstringPayload->m_data = pperiod + 1;
                                     hkbAnimationBindingWithTriggers::Trigger trigger;
                                     trigger.m_time = rAnnotation.m_time;
-                                    trigger.m_eventId = hkbEventProperty(iEventId, spPayload);
+                                    trigger.m_eventId = hkbEventProperty(iEventId, spstringPayload);
                                     arBindingWithTriggers.m_triggers.pushBack(trigger);
                                 }
                             }
@@ -1841,12 +1841,12 @@ namespace BShkbUtils
 	void SetupStateMachineTemplateMap(hkbNode& arRootToTraverse, BSTHashMap<unsigned short, hkbStateMachine*, BSTDefaultScatterTable>& arIdToStateMachineTemplateMap)
 	{
 		GraphTraverser traverser(4, &arRootToTraverse);
-		for (hkbNode* pNode = traverser.Next(); pNode; pNode = traverser.Next())
+		for (hkbNode* pcurr = traverser.Next(); pcurr; pcurr = traverser.Next())
 		{
-			if (pNode->m_type == HKB_NODE_TYPE_STATE_MACHINE)
+			if (pcurr->m_type == HKB_NODE_TYPE_STATE_MACHINE)
 			{
-				hkbStateMachine& rstateMachine = static_cast<hkbStateMachine&>(*pNode);
-				arIdToStateMachineTemplateMap.Insert(pNode->m_id, &rstateMachine);
+				hkbStateMachine& rstateMachine = static_cast<hkbStateMachine&>(*pcurr);
+				arIdToStateMachineTemplateMap.Insert(pcurr->m_id, &rstateMachine);
 			}
 		}
 	}
@@ -2140,7 +2140,7 @@ namespace
 
 void* BSResourceAssetLoader::loadAsset(const char* apRootPath, const char* apFilename, const hkClass& refClass)
 {
-	void* pResult;  // Q14: the merged result value, kept for the bytes (the PDB lists no such local)
+	void* preturnAsset;  // Q14: the merged result value, kept for the bytes (the PDB lists no such local)
 	typedef BShkbHkxDB::DBTraits::ArgsType LoadArgs;
 	// Q14: separate storage keeps the two requests in distinct stack slots.
 	typedef std::aligned_storage<sizeof(LoadArgs), __alignof(LoadArgs)>::type ArgStorage;
@@ -2183,35 +2183,35 @@ void* BSResourceAssetLoader::loadAsset(const char* apRootPath, const char* apFil
 		AddHandle(handle);
 		if (bIsProjectData)
 		{
-			BShkbHkxDB::ProjectDBData* pProjectData = static_cast<BShkbHkxDB::hkxDBData*>(pLastLoaded->Handle.GetPtr()->Data)->QProjectData();
-			if (pProjectData)
+			BShkbHkxDB::ProjectDBData* pprojectData = static_cast<BShkbHkxDB::hkxDBData*>(pLastLoaded->Handle.GetPtr()->Data)->QProjectData();
+			if (pprojectData)
 			{
 				ReplicateLastLoadedHandle(ProjectHandle);
-				pResult = pProjectData->unknown150;
+				preturnAsset = pprojectData->unknown150;
 			}
 			else
-				pResult = 0;
+				preturnAsset = 0;
 		}
 		else if (refClass.getName() == hkaAnimationBindingClass.getName())
 		{
 			hkaAnimationContainer* pAnimContainer = static_cast<hkaAnimationContainer*>(pContainer->findObjectByType(hkaAnimationContainerClass.getName(), 0));
 			if (pAnimContainer && pAnimContainer->m_bindings_m_size > 0)
-				pResult = pAnimContainer->m_bindings_m_data[0];
+				preturnAsset = pAnimContainer->m_bindings_m_data[0];
 			else
-				pResult = 0;
+				preturnAsset = 0;
 		}
 		else if (refClass.getName() == hkRootLevelContainerClass.getName())
 		{
-			pResult = pContainer;
+			preturnAsset = pContainer;
 		}
 		else
 		{
-			pResult = pContainer->findObjectByType(refClass.getName(), 0);
+			preturnAsset = pContainer->findObjectByType(refClass.getName(), 0);
 		}
 	}
 	else
-		pResult = 0;
-	return pResult;
+		preturnAsset = 0;
+	return preturnAsset;
 }
 }   // namespace ns_BSResourceAssetLoader_loadAsset
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -2355,11 +2355,11 @@ hkbBehaviorGraph *
 LoadBehaviorHelper(const char *apRootDir, const char *apFilename,
                    BSResourceAssetLoader &arResourceAssetLoader,
                    BehaviorArena &arUniqueGraphA) {
-  hkRefPtr<hkbBehaviorGraph> graph;
-  graph.setAndDontIncrementRefCount(arResourceAssetLoader.methods->load(
+  hkRefPtr<hkbBehaviorGraph> spbehavior;
+  spbehavior.setAndDontIncrementRefCount(arResourceAssetLoader.methods->load(
       &arResourceAssetLoader, apRootDir, apFilename, hkbBehaviorGraphClass));
-  if (graph) {
-    LoadedBehavior temp(graph);
+  if (spbehavior) {
+    LoadedBehavior temp(spbehavior);
     int found = -1, index = 0;
     for (BehaviorArena::const_iterator it = arUniqueGraphA.begin(),
                                        end = arUniqueGraphA.end();
@@ -2371,24 +2371,24 @@ LoadBehaviorHelper(const char *apRootDir, const char *apFilename,
     }
     if (found == -1)
       arUniqueGraphA.push(temp);
-    BShkbUtils::GraphTraverser traverser(12, graph->m_rootGenerator);
-    while (graph) {
-      hkbNode *node = traverser.Next();
-      if (!node)
+    BShkbUtils::GraphTraverser traverser(12, spbehavior->m_rootGenerator);
+    while (spbehavior) {
+      hkbNode *pcurr = traverser.Next();
+      if (!pcurr)
         break;
-      if (node->m_type != HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR)
+      if (pcurr->m_type != HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR)
         continue;
-      const char *filename = static_cast<hkbBehaviorReferenceGenerator *>(node)
+      const char *filename = static_cast<hkbBehaviorReferenceGenerator *>(pcurr)
                                  ->m_behaviorName.cString();
       if (filename &&
           !LoadBehaviorHelper(apRootDir, filename, arResourceAssetLoader,
                               arUniqueGraphA)) {
-        graph = 0;
+        spbehavior = 0;
         break;
       }
     }
   }
-  return graph;
+  return spbehavior;
 }
 }   // namespace ns_LoadBehaviorHelper
 
@@ -2461,20 +2461,20 @@ void LoadCharacterData(const char* apRootPath, hkbProjectData& arhkbProjectData,
 {
     MemoryContextScope kScope(0x73);
     BSStaticStringT<260> scharacterPath;
-    hkbProjectStringData* pStringData = arhkbProjectData.m_stringData;
-    FilePathUtilities::Join(apRootPath, pStringData->m_characterPath.cString(), scharacterPath);
-    if (pStringData->m_characterFilenames.getSize() >= 1) {
-        hkbCharacterData* pData = static_cast<hkbCharacterData*>(arResourceAssetLoader.loadAsset(scharacterPath.c_str(), pStringData->m_characterFilenames[0].cString(), hkbCharacterDataClass));
-        if (pData) {
+    hkbProjectStringData* pprojectStringData = arhkbProjectData.m_stringData;
+    FilePathUtilities::Join(apRootPath, pprojectStringData->m_characterPath.cString(), scharacterPath);
+    if (pprojectStringData->m_characterFilenames.getSize() >= 1) {
+        hkbCharacterData* pcharacterData = static_cast<hkbCharacterData*>(arResourceAssetLoader.loadAsset(scharacterPath.c_str(), pprojectStringData->m_characterFilenames[0].cString(), hkbCharacterDataClass));
+        if (pcharacterData) {
             hkbCharacterSetup* pSetup = new hkbCharacterSetup();
-            pSetup->setData(pData);
-            reinterpret_cast<hkReferencedObject*>(pData)->removeReference();
+            pSetup->setData(pcharacterData);
+            reinterpret_cast<hkReferencedObject*>(pcharacterData)->removeReference();
             arhkbCharacter.m_setup = pSetup;
             arhkbCharacter.refreshOutput();
             pSetup->removeReference();
 
             hkArray<hkStringPtr> loadedFilesA;
-            hkbBehaviorLoadingUtils::loadRetargetingSkeletonMappers(arhkbCharacter.m_setup, arResourceAssetLoader, pStringData->m_animationPath.cString(), loadedFilesA);
+            hkbBehaviorLoadingUtils::loadRetargetingSkeletonMappers(arhkbCharacter.m_setup, arResourceAssetLoader, pprojectStringData->m_animationPath.cString(), loadedFilesA);
         }
     }
 }

@@ -101,8 +101,8 @@ IMemoryPagePolicy::AllocationStatus SimpleAllocMemoryPagePolicy::AllocatePage(ui
             bOutOfMemory = bIgnoreMemoryLimit;
             if (BSScript_IMemoryPagePolicy_CreatePage(uiallocSize, &apNewPage)) {
                 uiCurrentMemorySize += uiallocSize;
-                uint32_t excess = uiCurrentMemorySize - uiMaxAllocatedMemoryC;
-                uiMaxAdditionalAllocations = (uiMaxAdditionalAllocations > excess) ? uiMaxAdditionalAllocations : excess;
+                uint32_t uioverflow = uiCurrentMemorySize - uiMaxAllocatedMemoryC;
+                uiMaxAdditionalAllocations = (uiMaxAdditionalAllocations > uioverflow) ? uiMaxAdditionalAllocations : uioverflow;
             } else {
                 status = ALLOC_FAILURE;
                 outOfMem = true;

@@ -88,8 +88,8 @@ bool BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Insert(uint
     const InventoryUserUIInterfaceEntry& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    bool bResult = BSTArrayBase_InsertUninitialized(functor, data, capacity, aiIndex, sizeof(InventoryUserUIInterfaceEntry));
-    if (bResult)
+    bool bres = BSTArrayBase_InsertUninitialized(functor, data, capacity, aiIndex, sizeof(InventoryUserUIInterfaceEntry));
+    if (bres)
         new (&((InventoryUserUIInterfaceEntry*)data)[aiIndex]) InventoryUserUIInterfaceEntry(aValue);
-    return bResult;
+    return bres;
 }

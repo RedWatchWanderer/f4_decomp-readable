@@ -355,9 +355,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -458,9 +458,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(ItemSource* a
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());

@@ -628,8 +628,8 @@ namespace Workshop
         hkdir(2) = arContext.LookDir.z;
         hkdir(3) = 0.0f;
 
-        hkVector4f endPos;
-        endPos.setAddMul(hkorigin, hkdir, hkSimdFloat32(fCastDist * fBS2HkScaleSC_Workshop));
+        hkVector4f hkto;
+        hkto.setAddMul(hkorigin, hkdir, hkSimdFloat32(fCastDist * fBS2HkScaleSC_Workshop));
 
         unsigned char shapeBuffer[256];
         hknpSphereShape* pSphere = hknpSphereShape::createInPlace(
@@ -639,7 +639,7 @@ namespace Workshop
             sizeof(shapeBuffer));
 
         hknpClosestUniqueBodyIdHitCollector collector(hkorigin);
-        hknpShapeCastQuery query(*pSphere, hkorigin, endPos);
+        hknpShapeCastQuery query(*pSphere, hkorigin, hkto);
 
         if (Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook == L_UNIDENTIFIED)
         {
@@ -660,27 +660,27 @@ namespace Workshop
         rot.setIdentity();
 
         {
-            bhkAutoWorldMark lock(pphysicsWorld, bhkAutoWorldMark::Read);
+            bhkAutoWorldMark mark(pphysicsWorld, bhkAutoWorldMark::Read);
             pphysicsWorld->spWorldNP->castShape(query, rot, &collector, 0);
         }
 
-        bool bFound = false;
+        bool found = false;
         bool bBlocked = false;
         if (collector.hasHit())
         {
             collector.sortHits();
-            for (int i = 0; i < collector.getNumHits() && !bFound && !bBlocked; ++i)
+            for (int i = 0; i < collector.getNumHits() && !found && !bBlocked; ++i)
             {
                 const hknpCollisionResult& hit = collector.getHits()[i];
-                CFilter hitFilter(hit.m_hitBodyInfo.m_shapeCollisionFilterInfo);
+                CFilter filterA(hit.m_hitBodyInfo.m_shapeCollisionFilterInfo);
 
-                bBlocked = aLineOfSight && hitFilter.GetGroup() == 7u && hitFilter.GetLayer() != L_NONCOLLIDABLE;
+                bBlocked = aLineOfSight && filterA.GetGroup() == 7u && filterA.GetLayer() != L_NONCOLLIDABLE;
                 if (!bBlocked)
                 {
-                    if (hitFilter.GetLayer() != L_TRIGGER)
+                    if (filterA.GetLayer() != L_TRIGGER)
                     {
                         TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pphysicsWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
-                        if (aLineOfSight && !pref && (hitFilter.GetLayer() == L_TERRAIN || hitFilter.GetLayer() == L_STATIC))
+                        if (aLineOfSight && !pref && (filterA.GetLayer() == L_TERRAIN || filterA.GetLayer() == L_STATIC))
                         {
                             bBlocked = true;
                         }
@@ -701,7 +701,7 @@ namespace Workshop
 
                                 if (!IsInteractionBlocked(*pref) && arFunctor.IsValid(*pref))
                                 {
-                                    bFound = true;
+                                    found = true;
                                     ObjectRefHandle hRef;
                                     arFunctor(*TESObjectREFR_GetHandle(pref, &hRef));
                                 }
@@ -716,7 +716,7 @@ namespace Workshop
             }
         }
 
-        if (!bFound)
+        if (!found)
         {
             arFunctor(BSUntypedPointerHandle_21_5_hNull);
         }

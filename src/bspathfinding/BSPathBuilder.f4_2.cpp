@@ -515,15 +515,15 @@ bool BSPathBuilder::RunNavMeshSearch(
               spRequest->OptionalStartArray_pBuffer[i].Location.Location);
         }
       }
-      bool success = BSNavmeshSearch_BuildNodePath(&navmeshSearch, startNode, goalNode, aNodes,
+      bool bret = BSNavmeshSearch_BuildNodePath(&navmeshSearch, startNode, goalNode, aNodes,
                                    aLinks, standardFilters, &optionalStarts);
-      if (success)
+      if (bret)
         tracker()->Message("A* search succeeded and returned %u triangles",
                            aNodes.GetSize());
       else
         tracker()->Warning("A* search failed and returned %u triangles",
                                  aNodes.GetSize());
-      return success;
+      return bret;
     }
     tracker()->Error(
         "A* search failed because the goal navmesh isn't loaded");

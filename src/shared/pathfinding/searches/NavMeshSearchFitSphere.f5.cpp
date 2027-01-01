@@ -314,11 +314,11 @@ bool NavMeshSearchFitSphere::GetNodeConnections(const Node* apNode, Connections&
         NavmeshPtr spotherMesh;
         uint16_t usotherTri;
         if (apNode->NodeData.handle.mesh->GetMatchingTri(apNode->NodeData.handle.triangle, edge, spotherMesh, usotherTri)) {
-            BSNavmesh* mesh = spotherMesh.pPtr;
-            uint64_t key = MakeUniqueID(mesh, usotherTri);
+            BSNavmesh* potherMesh = spotherMesh.pPtr;
+            uint64_t key = MakeUniqueID(potherMesh, usotherTri);
             if (!apNode->pParentAStarNode || apNode->pParentAStarNode->iKey != key) {
                 const uint8_t options = ucActorTraversalFlags;
-                const uint8_t flags = mesh->Triangle(usotherTri).ucTraversalFlags;
+                const uint8_t flags = potherMesh->Triangle(usotherTri).ucTraversalFlags;
                 const bool allowRestricted = (options & 8) != 0;
                 const bool ground = (flags & 1) != 0;
                 const bool allowGround = (options & 16) == 0;
@@ -326,10 +326,10 @@ bool NavMeshSearchFitSphere::GetNodeConnections(const Node* apNode, Connections&
                 const bool water = (flags & 4) != 0;
                 if (!(((flags & 16) && !allowRestricted) || (ground && !allowGround) ||
                     (water && !allowWater && !allowRestricted))) {
-                    if (mesh != apNode->NodeData.handle.mesh)
+                    if (potherMesh != apNode->NodeData.handle.mesh)
                         RememberMesh(keepMeshesAround, spotherMesh);
 
-                    NiPoint3 point = mesh->GetTriangleCenter(usotherTri);
+                    NiPoint3 point = potherMesh->GetTriangleCenter(usotherTri);
                     float distance = (point - SearchCenter).Length();
                     if (distance < fSearchRadius) {
                         float cost = apNode->fCost + (point - apNode->NodeData.point).Length();
@@ -337,7 +337,7 @@ bool NavMeshSearchFitSphere::GetNodeConnections(const Node* apNode, Connections&
                         Creator create = { arena };
                         switch (GetOrCreateAStarNode(nodes, key, cost, create, pnewNode)) {
                         case CreatedNode:
-                            pnewNode->NodeData = BSFastNavmeshTriLocation(mesh, usotherTri, point);
+                            pnewNode->NodeData = BSFastNavmeshTriLocation(potherMesh, usotherTri, point);
                             pnewNode->fHeuristic = distance;
                             // fall through
                         case UpdatedNode:

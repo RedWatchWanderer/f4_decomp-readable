@@ -1367,10 +1367,10 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
         if (pFile->GetTESChunk() == EDID_ID)
         {
             MemoryManager::AutoScrapBuffer buff(pFile->m_actualChunkSize, 8);
-            char* pKey = static_cast<char*>(buff.pPtr);
-            pFile->GetChunkData(pKey);
+            char* pMessage = static_cast<char*>(buff.pPtr);
+            pFile->GetChunkData(pMessage);
             GameSettingCollectionAccessor::Init();
-            GameSettingCollectionAccessor::GetCollection()->ReadSetting(pFile, pKey);
+            GameSettingCollectionAccessor::GetCollection()->ReadSetting(pFile, pMessage);
         }
         return true;
     }

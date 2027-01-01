@@ -72,23 +72,23 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
         return;
     }
     if (self->pBlockBashImpactDataSet != nullptr) {
-        uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pBlockBashImpactDataSet));
+        uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pBlockBashImpactDataSet));
         void* file = TESForm_GetFile(form, -1);
-        TESForm_AddCompileIndex(&idx, file);
-        void* result = TESForm_GetFormByNumericID(idx);
-        if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x68) {
-            self->pBlockBashImpactDataSet = result;
+        TESForm_AddCompileIndex(&uitempint, file);
+        void* pform = TESForm_GetFormByNumericID(uitempint);
+        if (pform != nullptr && *(reinterpret_cast<uint8_t*>(pform) + 0x1a) == 0x68) {
+            self->pBlockBashImpactDataSet = pform;
         } else {
             self->pBlockBashImpactDataSet = nullptr;
         }
     }
     if (self->pAltBlockMaterialType != nullptr) {
-        uint32_t idx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pAltBlockMaterialType));
+        uint32_t uitempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->pAltBlockMaterialType));
         void* file = TESForm_GetFile(form, -1);
-        TESForm_AddCompileIndex(&idx, file);
-        void* result = TESForm_GetFormByNumericID(idx);
-        if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x66) {
-            self->pAltBlockMaterialType = result;
+        TESForm_AddCompileIndex(&uitempint, file);
+        void* pform = TESForm_GetFormByNumericID(uitempint);
+        if (pform != nullptr && *(reinterpret_cast<uint8_t*>(pform) + 0x1a) == 0x66) {
+            self->pAltBlockMaterialType = pform;
         } else {
             self->pAltBlockMaterialType = nullptr;
         }

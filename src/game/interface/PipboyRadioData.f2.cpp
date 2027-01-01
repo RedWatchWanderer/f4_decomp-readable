@@ -331,13 +331,13 @@ struct PipboyRadioData : PipboyDataGroup, FrequencyDetectionSink, RadioTuningSin
 int32_t PipboyRadioData::ProcessEvent(const PipboyRadioTuningEvent& evt, void*)
 {
     PipboyDataGroup_LockDataGroup(this);
-    for (uint32_t index = 0; index < ReadValue28(reinterpret_cast<const ObjectWithValue28*>(radioStations)); ++index)
+    for (uint32_t i = 0; i < ReadValue28(reinterpret_cast<const ObjectWithValue28*>(radioStations)); ++i)
     {
-        PipboyObject* station = radioStations->elements[index];
+        PipboyObject* station = radioStations->elements[i];
         PipboyFloatValue* frequency = static_cast<PipboyFloatValue*>(station->GetMember(PipboyRadioData_StationFrequencyKeySC));
-        float stationFrequency = frequency->value;
+        float fstationFrequency = frequency->value;
         PipboyBoolValue* active = static_cast<PipboyBoolValue*>(station->GetMember(PipboyRadioData_StationActiveKeySC));
-        bool tuned = !evt.bTemporary && RadioManager::QPlayerRadioEnabled() && stationFrequency == evt.fFrequency;
+        bool tuned = !evt.bTemporary && RadioManager::QPlayerRadioEnabled() && fstationFrequency == evt.fFrequency;
         if (active->value != tuned)
         {
             active->value = tuned;

@@ -158,9 +158,9 @@ void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(void* member
 // Answers whether the count at +0x70 was non-zero, after calling BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear on the member at +0x60 with the flag set.
 bool BSClothExtraData_ReleaseInstances(BSClothExtraData* object)
 {
-    bool had = object->ClothInstanceA.iSize != 0;
+    bool instancesReleased = object->ClothInstanceA.iSize != 0;
     BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(&object->ClothInstanceA, true);
-    return had;
+    return instancesReleased;
 }
 }   // namespace ns_BSClothExtraData_ReleaseInstances
 
@@ -396,50 +396,50 @@ void BSClothExtraData::TeleportToMatchBoneTransform(const BSFixedString &arBoneN
     Iterator it = { arrayBegin(ClothInstanceA) };
     Iterator itEnd = { arrayEnd(ClothInstanceA) };
     for (; it != itEnd; ++it) {
-        hclClothInstance *pCloth = *it;
-        if (pCloth->m_transformSets.getSize() == 0)
+        hclClothInstance *pcloth = *it;
+        if (pcloth->m_transformSets.getSize() == 0)
             continue;
-        BSClothUtils::BSTransformSet *pTransformSet = pCloth->m_transformSets[0];
-        unsigned uiBoneCount = pTransformSet->BoneMap.size;
-        unsigned uiRootIdx = pTransformSet->uiRootIdx;
-        hkaSkeleton *pSkeleton = pTransformSet->spSkeleton;
+        BSClothUtils::BSTransformSet *pclothTransformSet = pcloth->m_transformSets[0];
+        unsigned uiBoneCount = pclothTransformSet->BoneMap.size;
+        unsigned uiRootIdx = pclothTransformSet->uiRootIdx;
+        hkaSkeleton *rskeleton = pclothTransformSet->spSkeleton;
         unsigned uiBone = 0;
         for (; uiBone < uiBoneCount; ++uiBone) {
-            NiAVObject *pBone = pTransformSet->GetBone(uiBone);
+            NiAVObject *pBone = pclothTransformSet->GetBone(uiBone);
             if (pBone && pBone->m_kName.pData == arBoneName.pData)
                 break;
         }
         if (uiBone == uiBoneCount)
             continue;
-        hkQsTransformf rootFromBoneReferencePose = pSkeleton->m_referencePose[uiBone];
+        hkQsTransformf rootFromBoneReferencePose = rskeleton->m_referencePose[uiBone];
         hkQsTransformf rootFromBoneCurrent;
-        NI2HK(pTransformSet->GetBone(uiBone)->m_kLocal, rootFromBoneCurrent);
-        hkInt16 sParent = pSkeleton->m_parentIndices[uiBone];
+        NI2HK(pclothTransformSet->GetBone(uiBone)->m_kLocal, rootFromBoneCurrent);
+        hkInt16 sParent = rskeleton->m_parentIndices[uiBone];
         bool bReachedRoot = true;
         while (sParent != (hkInt16)uiRootIdx) {
-            if (sParent == -1 || !pTransformSet->GetBone(sParent)) {
+            if (sParent == -1 || !pclothTransformSet->GetBone(sParent)) {
                 bReachedRoot = false;
                 break;
             }
-            rootFromBoneReferencePose.setMul(pSkeleton->m_referencePose[sParent], rootFromBoneReferencePose);
+            rootFromBoneReferencePose.setMul(rskeleton->m_referencePose[sParent], rootFromBoneReferencePose);
             hkQsTransformf parentFromCur;
-            NI2HK(pTransformSet->GetBone(sParent)->m_kLocal, parentFromCur);
+            NI2HK(pclothTransformSet->GetBone(sParent)->m_kLocal, parentFromCur);
             rootFromBoneCurrent.setMul(parentFromCur, rootFromBoneCurrent);
-            sParent = pSkeleton->m_parentIndices[sParent];
+            sParent = rskeleton->m_parentIndices[sParent];
         }
         if (!bReachedRoot)
             continue;
         hkQsTransformf rootDelta;
         rootDelta.setMulMulInverse(rootFromBoneCurrent, rootFromBoneReferencePose);
         hkQsTransformf originalTransform;
-        NI2HK(pTransformSet->GetRootTransform(), originalTransform);
+        NI2HK(pclothTransformSet->GetRootTransform(), originalTransform);
         hkQsTransformf newTransform = originalTransform;
         newTransform.setMulEq(rootDelta);
         hkQsTransformf worldDelta;
-        BSClothUtils::Teleport(pCloth, originalTransform, newTransform, 0, &worldDelta);
+        BSClothUtils::Teleport(pcloth, originalTransform, newTransform, 0, &worldDelta);
         worldDelta.setMulMulInverse(newTransform, originalTransform);
-        for (int i = 0; i < pCloth->m_transformSets.getSize(); ++i)
-            pCloth->m_transformSets[i]->TransformUnparentedBones(worldDelta);
+        for (int i = 0; i < pcloth->m_transformSets.getSize(); ++i)
+            pcloth->m_transformSets[i]->TransformUnparentedBones(worldDelta);
     }
     {
         hkMonitorStream &mStream = hkMonitorStream::getInstance();
@@ -570,9 +570,9 @@ struct BSClothExtraData {
 };
 
 void BSClothExtraData::SetTargetLODLevel(uint32_t aeClothLodLevel) {
-    for (ClothInstance* instance : ClothInstanceA) {
-        if (instance->simClothCount > 0) {
-            instance->simCloths[0]->targetLODLevel = aeClothLodLevel;
+    for (ClothInstance* pcloth : ClothInstanceA) {
+        if (pcloth->simClothCount > 0) {
+            pcloth->simCloths[0]->targetLODLevel = aeClothLodLevel;
         }
     }
 }
@@ -625,9 +625,9 @@ void BSClothExtraData::BSClothExtraData_SetSettleOnTransitionToSim(bool abSettle
     NodeGroup** end = ClothInstanceA.Iterator(count, count);
     while (current != end)
     {
-        NodeGroup* group = *current;
-        if (group->nodeCount > 0)
-            group->nodes[0]->enabled = abSettle;
+        NodeGroup* pcloth = *current;
+        if (pcloth->nodeCount > 0)
+            pcloth->nodes[0]->enabled = abSettle;
         ++current;
     }
 }
@@ -694,9 +694,9 @@ void ResourceGroups::BSClothExtraData_GatherDeformationBones(ResourceCollector* 
     ResourceGroup** end = ClothInstanceA.IteratorAt(count, count);
     for (; current != end; ++current)
     {
-        ResourceGroup* group = *current;
-        if (group->resourceCount > 0)
-            BSClothUtils_BSTransformSet_GatherDeformationBones(group->resources[0], collector);
+        ResourceGroup* pcloth = *current;
+        if (pcloth->resourceCount > 0)
+            BSClothUtils_BSTransformSet_GatherDeformationBones(pcloth->resources[0], collector);
     }
 }
 
@@ -1091,9 +1091,9 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<U, A>& arDestArray) const
         result = true;
     } else if (arDestArray.capacity >= size || arDestArray.SetAllocSize(size)) {
         uint32_t index = 0;
-        const uint32_t destSize = arDestArray.size;
+        const uint32_t originalSize = arDestArray.size;
         for (const T& item : *this) {
-            if (index < destSize) {
+            if (index < originalSize) {
                 arDestArray[index++] = item;
             } else {
                 arDestArray.Add(item);
@@ -1502,9 +1502,9 @@ void MemoryManager_Deallocate(void*, void*, int);
 
 void BSTScatterTableBase_KillTable_hkRefPtr(BSTScatterTableBase* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
-    Object2* pTable = (Object2*)apArg1->pTable;
+    Object2* pentry = (Object2*)apArg1->pTable;
     void* zero = nullptr;
-    if (pTable != nullptr)
+    if (pentry != nullptr)
     {
         uint32_t uisize = (uint32_t)apArg1->uiSize;
         if (uisize != 0)
@@ -1512,18 +1512,18 @@ void BSTScatterTableBase_KillTable_hkRefPtr(BSTScatterTableBase* apArg1, void* a
             do
             {
                 --uisize;
-                if (pTable->m8 != zero)
+                if (pentry->m8 != zero)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pTable, pTable);
-                    (&pTable->m8)[0] = zero;
-                    void* value = pTable->m0;
+                    ((void (*)(void*, void*))aFunctor)(pentry, pentry);
+                    (&pentry->m8)[0] = zero;
+                    void* value = pentry->m0;
                     if (value != nullptr)
                     {
                         HkRemoveReference(value);
                     }
-                    pTable->m0 = zero;
+                    pentry->m0 = zero;
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
+                pentry = (Object2*)((uint8_t*)pentry + 0x10);
             } while (uisize != 0);
         }
         if (abFreeMemory != 0)
@@ -1616,16 +1616,16 @@ public:
         bool bResult = false;
         if (apTable)
         {
-            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-            if (!pEntry->pNext)
+            Entry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!phead->pNext)
             {
-                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                 --uiFree;
                 bResult = true;
             }
             else
             {
-                Entry* pCurrent = pEntry;
+                Entry* pCurrent = phead;
                 do
                 {
                     if (pCurrent->key == aKey)
@@ -1641,19 +1641,19 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(phead->key) & (uiCapacity - 1)];
+                        if (phead == pcoll)
                         {
-                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
-                            pEntry->pNext = pFree;
+                            ConstructEntry(pFree, phead->pNext, aKey, aValue);
+                            phead->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
-                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
-                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                            while (pcoll->pNext != phead)
+                                pcoll = pcoll->pNext;
+                            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+                            pcoll->pNext = pFree;
+                            ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
                     }
@@ -2791,9 +2791,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     pCurr = 0; pCurrAddPos = 0; pCurrHeadPos = 0; ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != 0) {
-            BSTObjectArena_Page* next = pAvail->pNext;
+            BSTObjectArena_Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -3149,19 +3149,19 @@ void BSTScatterTableBase_Rehash_hkRefPtr(Table_BSTScatterTableBase_Rehash_hkRefP
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

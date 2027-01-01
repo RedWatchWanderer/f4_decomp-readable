@@ -449,9 +449,9 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
         break;
     }
     case CHUNK_RDMP: {
-        TESRegionDataMap* map = GetMapData(pRegData);
-        if (map)
-            map->TESRegionDataMap_LoadRegionDataMap(file);
+        TESRegionDataMap* pRegDataMap = GetMapData(pRegData);
+        if (pRegDataMap)
+            pRegDataMap->TESRegionDataMap_LoadRegionDataMap(file);
         break;
     }
     case CHUNK_RDGS: {

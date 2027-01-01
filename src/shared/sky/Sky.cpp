@@ -1746,36 +1746,36 @@ void Sky_GetDirectionalAmbientColorsFromTemplate(Sky* state, LightingTemplate* a
                    LightingTemplate* apTemplate1, float afBlend, AmbientColor aColors[][2],
                    AmbientColor& arSpecularTint, float& arSpecularFresnel)
 {
-    for (unsigned channel = 0; channel < 7; ++channel) {
-        unsigned axis = channel >> 1;
-        unsigned side = channel & 1;
-        unsigned isSpecular = channel == 6;
-        AmbientColor& output = isSpecular ? arSpecularTint : aColors[axis][side];
-        const AmbientColor& fallback = isSpecular ? state->current.specular : state->current.directional[axis][side];
+    for (unsigned uicolorIndex = 0; uicolorIndex < 7; ++uicolorIndex) {
+        unsigned uiaxis = uicolorIndex >> 1;
+        unsigned uisign = uicolorIndex & 1;
+        unsigned isSpecular = uicolorIndex == 6;
+        AmbientColor& rresultColor = isSpecular ? arSpecularTint : aColors[uiaxis][uisign];
+        const AmbientColor& rworldSkyColor = isSpecular ? state->current.specular : state->current.directional[uiaxis][uisign];
         if (!apTemplate0 && !state->pExtLightingOverride && !tes_2->cell)
-            output = fallback;
+            rresultColor = rworldSkyColor;
         else {
             unsigned packed = 0;
-            if (apTemplate0) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(apTemplate0, channel);
-            else if (state->pExtLightingOverride) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(state->pExtLightingOverride, channel);
-            else if (tes_2->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes_2->cell, channel);
-            output.setPacked(packed);
+            if (apTemplate0) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(apTemplate0, uicolorIndex);
+            else if (state->pExtLightingOverride) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(state->pExtLightingOverride, uicolorIndex);
+            else if (tes_2->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes_2->cell, uicolorIndex);
+            rresultColor.setPacked(packed);
         }
         if (afBlend > 0 && (apTemplate1 || tes_2->cell || state->usesPrevious())) {
             AmbientColor start;
             unsigned packed = 0;
             if (!(apTemplate1 || tes_2->cell || state->usesPrevious()))
-                start = fallback;
+                start = rworldSkyColor;
             else if (state->usesPrevious()) {
-                if (channel == 6) start = state->previous.specular;
-                else start = state->previous.directional[axis][side];
+                if (uicolorIndex == 6) start = state->previous.specular;
+                else start = state->previous.directional[uiaxis][uisign];
             } else {
-                if (apTemplate1) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(apTemplate1, channel);
-                else if (state->pExtLightingOverride) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(state->pExtLightingOverride, channel);
-                else if (tes_2->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes_2->cell, channel);
+                if (apTemplate1) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(apTemplate1, uicolorIndex);
+                else if (state->pExtLightingOverride) packed = BGSLightingTemplate_GetDataDirectionalAmbientColor(state->pExtLightingOverride, uicolorIndex);
+                else if (tes_2->cell) packed = TESObjectCELL_GetDataDirectionalAmbientColor(tes_2->cell, uicolorIndex);
                 start.setPacked(packed);
             }
-            output = start + (output - start) * afBlend;
+            rresultColor = start + (rresultColor - start) * afBlend;
         }
     }
     arSpecularFresnel = 1.0f;
@@ -3084,9 +3084,9 @@ void Sky::StoreCloudTextures()
 {
     if (pClouds) {
         for (int i = 0; i < pClouds->usNumLayers; ++i) {
-            Unknown_Shader* shader = pClouds->spClouds[i]->shaderProperty;
-            StoredCloudTexturesA.Add(shader->texture80);
-            StoredCloudTexturesA.Add(shader->texture88);
+            Unknown_Shader* pskyprop = pClouds->spClouds[i]->shaderProperty;
+            StoredCloudTexturesA.Add(pskyprop->texture80);
+            StoredCloudTexturesA.Add(pskyprop->texture88);
         }
     }
 }
@@ -3707,9 +3707,9 @@ void Sky::Sky_PreloadWorldMapSkyTextures()
     Sky_Update(0.0f);
     if (pClouds) {
         for (int i = 0; i < pClouds->usNumLayers; ++i) {
-            Unknown_Data* data = pClouds->entries[i]->data;
-            StoredWorldMapCloudTexturesA.Push(data->first);
-            StoredWorldMapCloudTexturesA.Push(data->second);
+            Unknown_Data* pskyprop = pClouds->entries[i]->data;
+            StoredWorldMapCloudTexturesA.Push(pskyprop->first);
+            StoredWorldMapCloudTexturesA.Push(pskyprop->second);
         }
     }
     Sky_PerformWeatherStateOp(::Sky::WSO_RESTORE);
@@ -4069,11 +4069,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_Add_NiTexture(RefArray* array, NiTexture* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_Add_NiTexture
 
@@ -5223,20 +5223,20 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 ScatterEntry24* BSTScatterTableKernel_GetAt_Sky_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
-        if (entry && entry->pNext) {
+        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *key) {
-                    result = entry;
+                if (pentry->Key == *key) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x140657ff0  bscore/BSTScatterTable.h:1133

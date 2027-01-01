@@ -265,16 +265,16 @@ public:
 // src: PC_PDB_2019 0x142845580
 unsigned int BSPackedCombinedGeomDataExtra::CountShapes() const
 {
-    unsigned int uiCount = 0;
+    unsigned int shapeCount = 0;
     for (unsigned int i = 0; i < 3; ++i)
     {
         for (const ShapeData& d : ShapeDataA)
         {
             if (d.uiPrims[i] > 0)
-                uiCount += d.pGeomDataA->iSize;
+                shapeCount += d.pGeomDataA->iSize;
         }
     }
-    return uiCount;
+    return shapeCount;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_CountShapes
 
@@ -325,37 +325,37 @@ public:
 // src: PC_PDB_2019 0x142845600
 unsigned int BSPackedCombinedGeomDataExtra::CalculateBestIndexAlignment() const
 {
-    unsigned int uiTotalWeight = 0;
-    unsigned int uiWeightedAlign = 0;
+    unsigned int shapeCount = 0;
+    unsigned int indexAlignmentSum = 0;
     unsigned int uiMinAlign = 16;
 
     for (unsigned int uiLOD = 0; uiLOD < 3; ++uiLOD) {
         for (const ShapeData& kData : ShapeDataA) {
-            unsigned int uiCount = kData.uiIndexCounts[uiLOD];
-            if (uiCount) {
-                unsigned int uiWeight = kData.pSource->uiIndexCount;
-                uiTotalWeight += uiWeight;
+            unsigned int nbPrimitivesInLod = kData.uiIndexCounts[uiLOD];
+            if (nbPrimitivesInLod) {
+                unsigned int numGeom = kData.pSource->uiIndexCount;
+                shapeCount += numGeom;
                 // Pick the largest alignment that pads no more than the minimum one does.
-                unsigned int uiBaseWaste = ((uiCount - 1) / uiMinAlign + 1) * uiMinAlign - uiCount;
+                unsigned int uiBaseWaste = ((nbPrimitivesInLod - 1) / uiMinAlign + 1) * uiMinAlign - nbPrimitivesInLod;
                 unsigned int uiAlign = uiMinAlign;
                 do {
                     uiAlign *= 2;
-                } while (((uiCount - 1) / uiAlign + 1) * uiAlign - uiCount <= uiBaseWaste);
-                uiWeightedAlign += (uiAlign / 2) * uiWeight;
+                } while (((nbPrimitivesInLod - 1) / uiAlign + 1) * uiAlign - nbPrimitivesInLod <= uiBaseWaste);
+                indexAlignmentSum += (uiAlign / 2) * numGeom;
             }
         }
     }
 
-    unsigned int uiAverage = uiWeightedAlign / uiTotalWeight;
-    unsigned int uiResult = uiMinAlign;
-    if (uiAverage > uiResult) {
+    unsigned int averageAlignment = indexAlignmentSum / shapeCount;
+    unsigned int bestIndexAlignment = uiMinAlign;
+    if (averageAlignment > bestIndexAlignment) {
         do {
-            uiResult *= 2;
-        } while (uiResult < uiAverage);
+            bestIndexAlignment *= 2;
+        } while (bestIndexAlignment < averageAlignment);
     }
-    if (uiResult < 32 && uiTotalPrims > 0x800)
-        uiResult = 32;
-    return uiResult;
+    if (bestIndexAlignment < 32 && uiTotalPrims > 0x800)
+        bestIndexAlignment = 32;
+    return bestIndexAlignment;
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_CalculateBestIndexAlignment
 
@@ -476,8 +476,8 @@ void BSPackedSharedGeometryBuilder_dtor(BSPackedSharedGeometryBuilder *builder) 
     }
     for (GeometryCursor it = builder->begin(), end(builder->endEntry(), 0);
          it.entry != end.entry; it.advance()) {
-      PackedGeometry *geometry = *it.entry;
-      builder->write(geometry->data, geometry->dataSize, written);
+      PackedGeometry *pcurr = *it.entry;
+      builder->write(pcurr->data, pcurr->dataSize, written);
     }
   }
   BSSystemFile_dtor(&builder->OutFile);
@@ -2947,16 +2947,16 @@ bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueF
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -3028,16 +3028,16 @@ bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(BS
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -3423,21 +3423,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2
 
@@ -3626,19 +3626,19 @@ void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -3700,19 +3700,19 @@ void BSTScatterTableBase_Rehash_TriShape(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

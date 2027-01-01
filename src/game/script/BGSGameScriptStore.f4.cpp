@@ -137,26 +137,26 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
   FormatTextBuffer(sfilename, sizeof(sfilename), "%s%s", "Scripts/", "ScriptArchiveOrder.txt");
   BSResource::StreamPtr porderStream;
   if (BSResource_GetOrCreateStream(sfilename, &porderStream, false, 0) == ::BSResource::EC_NONE && porderStream->Open() == 0) {
-    unsigned remaining = porderStream->totalSize;
-    MemoryManager::AutoScrapBuffer kbuffer(remaining, 8);
+    unsigned uiremainingSize = porderStream->totalSize;
+    MemoryManager::AutoScrapBuffer kbuffer(uiremainingSize, 8);
     char *cursor = kbuffer.pPtr;
     unsigned offset = 0;
     bool more = true;
-    while (more && remaining) {
-      size_t actual = 0;
-      more = porderStream->Read(cursor + offset, remaining, actual) == ::BSResource::EC_NONE && actual != 0;
-      remaining -= static_cast<unsigned>(actual);
-      offset += static_cast<unsigned>(actual);
+    while (more && uiremainingSize) {
+      size_t ulbytesRead = 0;
+      more = porderStream->Read(cursor + offset, uiremainingSize, ulbytesRead) == ::BSResource::EC_NONE && ulbytesRead != 0;
+      uiremainingSize -= static_cast<unsigned>(ulbytesRead);
+      offset += static_cast<unsigned>(ulbytesRead);
     }
-    unsigned ulbytesRead = porderStream->totalSize - remaining;
-    unsigned length = 0;
+    unsigned uibufferSize = porderStream->totalSize - uiremainingSize;
+    unsigned uifilenamePos = 0;
     sfilename[0] = 0;
-    for (unsigned i = 0; i < ulbytesRead; ++i, ++cursor) {
-      char ch = *cursor;
-      if (ch != '\r' && ch != '\n' && length < sizeof(sfilename))
-        sfilename[length++] = ch;
+    for (unsigned i = 0; i < uibufferSize; ++i, ++cursor) {
+      char ccurChar = *cursor;
+      if (ccurChar != '\r' && ccurChar != '\n' && uifilenamePos < sizeof(sfilename))
+        sfilename[uifilenamePos++] = ccurChar;
       else {
-        sfilename[length > 259 ? 259 : length] = 0;
+        sfilename[uifilenamePos > 259 ? 259 : uifilenamePos] = 0;
         if (sfilename[0]) {
           {
             BSFixedString name;
@@ -167,11 +167,11 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
             }
           }
           sfilename[0] = 0;
-          length = 0;
+          uifilenamePos = 0;
         }
       }
     }
-    sfilename[length > 259 ? 259 : length] = 0;
+    sfilename[uifilenamePos > 259 ? 259 : uifilenamePos] = 0;
     if (sfilename[0]) {
       BSFixedString name;
       GameScript_ConvertObjPathToName(sfilename, name);

@@ -90,15 +90,15 @@ void BSSpeedSampleStateData::LoadBinary(NiBinaryStream& arStream) {
     arStream.Read(fInputSpeedMax);
     arStream.Read(uinumDirections);
     DirSampleA.SetSize(uinumDirections);
-    for (unsigned row = 0; row < uinumDirections; ++row) {
-        arStream.Read(DirSampleA[row].direction);
+    for (unsigned uidir = 0; uidir < uinumDirections; ++uidir) {
+        arStream.Read(DirSampleA[uidir].direction);
         arStream.Read(uinumSpeedSamples);
-        DirSampleA[row].samples.SetSize(uinumSpeedSamples);
-        for (unsigned i = 0; i < uinumSpeedSamples; ++i) {
-            SpeedSample* speeds = static_cast<SpeedSample*>(DirSampleA[row].samples.data);
-            arStream.Read(speeds[i].input);
-            speeds = static_cast<SpeedSample*>(DirSampleA[row].samples.data);
-            arStream.Read(speeds[i].speed);
+        DirSampleA[uidir].samples.SetSize(uinumSpeedSamples);
+        for (unsigned uispeed = 0; uispeed < uinumSpeedSamples; ++uispeed) {
+            SpeedSample* speeds = static_cast<SpeedSample*>(DirSampleA[uidir].samples.data);
+            arStream.Read(speeds[uispeed].input);
+            speeds = static_cast<SpeedSample*>(DirSampleA[uidir].samples.data);
+            arStream.Read(speeds[uispeed].speed);
         }
     }
 }
@@ -188,15 +188,15 @@ struct BSTArray_BSSpeedSampleStateData_DirectionSampleData
 
 void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_DirectionSampleData* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->pBuffer[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != 0)
+        if (ploc != 0)
         {
-            BSTArrayHeapAllocator_ctor(entry);
-            BSTArrayBase_ctor(&entry->unk10);
+            BSTArrayHeapAllocator_ctor(ploc);
+            BSTArrayBase_ctor(&ploc->unk10);
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSSpeedSampleStateData
@@ -223,7 +223,7 @@ public:
 
 bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data != nullptr)
@@ -253,19 +253,19 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint3
         uint32_t oldSize = size;
         if (aiNewSize == oldSize)
         {
-            result = true;
+            bres = true;
         }
         else if (aiNewSize > capacity)
         {
             if (capacity == 0)
             {
-                result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x20);
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x20);
             }
             else
             {
-                result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, 0x20);
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, 0x20);
             }
-            if (result)
+            if (bres)
             {
                 BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(this, size, aiNewSize - size);
             }
@@ -279,11 +279,11 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint3
             BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(this, oldSize, aiNewSize - oldSize);
         }
     }
-    if (result)
+    if (bres)
     {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSSpeedSampleStateData
 
@@ -313,7 +313,7 @@ private:
 template <>
 bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-    bool success = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -323,16 +323,16 @@ bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
     {
         const uint32_t oldSize = size;
         if (aiNewSize == oldSize)
-            success = true;
+            bres = true;
         else if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                success = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(NiPoint2));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(NiPoint2));
             else
-                success = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(NiPoint2));
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(NiPoint2));
         }
     }
 
-    return CommitSize(aiNewSize, success);
+    return CommitSize(aiNewSize, bres);
 }
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize

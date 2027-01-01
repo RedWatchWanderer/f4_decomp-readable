@@ -194,10 +194,10 @@ unsigned int BSScript::ObjectTypeInfo::GetVariableUserFlags(const BSFixedString&
     unsigned int uiResult = 0;
     if ((eLinkedValid == 3 || (!abCheckValid && eLinkedValid == 2)) && uiVariableUserFlagCount)
     {
-        const VariableInfo* pVariable = FindLinkedVariable(asName.QString());
-        if (pVariable)
+        const VariableInfo* pvar = FindLinkedVariable(asName.QString());
+        if (pvar)
         {
-            unsigned int uiIndex = static_cast<unsigned int>(pVariable - QVariables());
+            unsigned int uiIndex = static_cast<unsigned int>(pvar - QVariables());
             const unsigned __int64* pFlagWords = reinterpret_cast<const unsigned __int64*>(QVariableUserFlags());
             unsigned __int64 uiBit = uiIndex * uiVariableUserFlagCount;
             const unsigned __int64* pWords = pFlagWords + (uiBit >> 6);

@@ -368,13 +368,13 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
     MagicItem *magicItem = static_cast<MagicItem *>(form);
     if (!magicItem || magicItem->cFormType != 0x19)
       magicItem = 0;
-    TESObjectREFR *target = pTarget ? pTarget->GetTargetStatsObject() : 0;
-    if (target && !target->IsDead(true) && magicItem) {
+    TESObjectREFR *pcloakTarget = pTarget ? pTarget->GetTargetStatsObject() : 0;
+    if (pcloakTarget && !pcloakTarget->IsDead(true) && magicItem) {
       Actor *targetActor =
-          target->cFormType == 0x41 ? static_cast<Actor *>(target) : 0;
+          pcloakTarget->cFormType == 0x41 ? static_cast<Actor *>(pcloakTarget) : 0;
       ActorArray ActorsInRange;
       ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-      ProcessLists_GetActorsWithinRangeOfReference(processLists, target, GetMagnitude() * 21.333334f,
+      ProcessLists_GetActorsWithinRangeOfReference(processLists, pcloakTarget, GetMagnitude() * 21.333334f,
                     &ActorsInRange);
       for (unsigned i = 0; i < ActorsInRange.size; ++i) {
         Actor *actor = static_cast<Actor **>(ActorsInRange.data)[i];

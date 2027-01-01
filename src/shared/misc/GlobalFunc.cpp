@@ -809,10 +809,10 @@ NiTimeController* FindFirstNiTimeControllerRecurse(NiAVObject* apObject)
     {
         for (unsigned int i = 0; i < pnode->m_usSize && !ptimeController; ++i)
         {
-            NiAVObject* pChild = pnode->m_kChildren_m_pBase[i];
-            if (pChild)
+            NiAVObject* pchild = pnode->m_kChildren_m_pBase[i];
+            if (pchild)
             {
-                ptimeController = FindFirstNiTimeControllerRecurse(pChild);
+                ptimeController = FindFirstNiTimeControllerRecurse(pchild);
             }
         }
     }
@@ -850,8 +850,8 @@ NiCamera* FindFirstNiCameraRecurse(NiAVObject* apObject) {
  if(pcamera) return pcamera;
  NiNode* pnode=apObject->IsNode();
  if(pnode)for(unsigned int i=0;i<pnode->m_kChildren.m_usSize&&!pcamera;++i) {
-  NiAVObject* child=pnode->m_kChildren.GetAt(i);
-  if(child)pcamera=FindFirstNiCameraRecurse(child);
+  NiAVObject* pchild=pnode->m_kChildren.GetAt(i);
+  if(pchild)pcamera=FindFirstNiCameraRecurse(pchild);
  }
  return pcamera;
 }
@@ -1256,30 +1256,30 @@ struct Container {
 
 extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Container* apGeometry)
 {
-    Obj* obj = apGeometry->unk138;
-    if (obj == nullptr) {
+    Obj* pshaderprop = apGeometry->unk138;
+    if (pshaderprop == nullptr) {
         return BSVisit::Continue;
     }
-    uint8_t al = (reinterpret_cast<uint8_t (*)(void*)>(obj->vtable[0x1d8 / 8]))(obj);
+    uint8_t al = (reinterpret_cast<uint8_t (*)(void*)>(pshaderprop->vtable[0x1d8 / 8]))(pshaderprop);
     if (al == 0) {
         return BSVisit::Continue;
     }
-    BSEffectShaderData* sub = obj->unk50;
+    BSEffectShaderData* sub = pshaderprop->unk50;
     if (sub == nullptr) {
         return BSVisit::Continue;
     }
     if (sub->spBaseTexture != BSGraphics_gState_pDefaultTextureWhite_m_pObject) {
         return BSVisit::Continue;
     }
-    obj->unk2c = 0x7fffffff;
+    pshaderprop->unk2c = 0x7fffffff;
     if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(sub)->refCount) == 0) {
-        BSEffectShaderData* sub2 = obj->unk50;
+        BSEffectShaderData* sub2 = pshaderprop->unk50;
         if (sub2 != nullptr) {
             BSEffectShaderData_scalar_deleting_dtor(sub2, 1);
         }
     }
-    obj->unk50 = nullptr;
-    BSShaderProperty_ClearRenderPasses(obj);
+    pshaderprop->unk50 = nullptr;
+    BSShaderProperty_ClearRenderPasses(pshaderprop);
     return BSVisit::Continue;
 }
 }   // namespace ns_GlobalFunc_lambda_986b3433_operator_call
@@ -1636,9 +1636,9 @@ bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apObje
         NiNode* pnode = apRoot->IsNode();
         if (pnode) {
             for (unsigned int i = 0; i < pnode->m_kChildren.GetSize(); ++i) {
-                bool found = RecurseAndGetObjectIndexInSceneGraph(pnode->m_kChildren.GetAt(i).m_pObject, apObject, ariIndex, abIgnoreDecals, abIgnoreSkinnedDecals);
-                if (found) {
-                    return found;
+                bool bresult = RecurseAndGetObjectIndexInSceneGraph(pnode->m_kChildren.GetAt(i).m_pObject, apObject, ariIndex, abIgnoreDecals, abIgnoreSkinnedDecals);
+                if (bresult) {
+                    return bresult;
                 }
             }
         }
@@ -1714,10 +1714,10 @@ NiAVObject* RecurseAndGetObjectByIndexInSceneGraph(NiAVObject* apRoot, int& ariI
     NiNode* pnode = apRoot->IsNode();
     if (pnode) {
         for (unsigned int i = 0; i < pnode->GetArrayCount(); ++i) {
-            NiAVObject* pResult =
+            NiAVObject* presult =
                 RecurseAndGetObjectByIndexInSceneGraph(pnode->GetAt(i), ariIndex, abIgnoreDecals, abIgnoreSkinnedDecals);
-            if (pResult) {
-                return pResult;
+            if (presult) {
+                return presult;
             }
         }
     }
@@ -1787,9 +1787,9 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apOb
     while (i < pnode->m_kChildren_m_usSize)
     {
         NiAVObject* element = reinterpret_cast<NiAVObject*>(pnode->m_kChildren_m_pBase[i]);
-        bool found = RecurseAndGetGeometryIndexInSceneGraph(element, apObject, ariIndex, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals);
-        if (found)
-            return found;
+        bool bresult = RecurseAndGetGeometryIndexInSceneGraph(element, apObject, ariIndex, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals);
+        if (bresult)
+            return bresult;
         ++i;
     }
     return false;
@@ -1873,10 +1873,10 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject *apRoot, BSShaderProperty
     NiNode *pnode = apRoot->IsNode();
     if (pnode) {
       for (unsigned int i = 0; i < pnode->GetSize(); ++i) {
-        bool bResult = RecurseAndGetGeometryIndexInSceneGraph(pnode->GetAt(i), apShaderProperty, ariIndex, abIgnoreDecals,
+        bool bresult = RecurseAndGetGeometryIndexInSceneGraph(pnode->GetAt(i), apShaderProperty, ariIndex, abIgnoreDecals,
                                                               abRestrictToBlocks, abIgnoreSkinnedDecals);
-        if (bResult)
-          return bResult;
+        if (bresult)
+          return bresult;
       }
     }
     return false;
@@ -1945,9 +1945,9 @@ children:
     if (pnode) {
         for (unsigned i = 0; i < pnode->m_kChildren_m_usSize; ++i) {
             NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-            NiAVObject* found = RecurseAndGetGeometryByIndexInSceneGraph(child, ariIndex, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals);
-            if (found)
-                return found;
+            NiAVObject* presult = RecurseAndGetGeometryByIndexInSceneGraph(child, ariIndex, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals);
+            if (presult)
+                return presult;
         }
     }
     return 0;
@@ -2183,11 +2183,11 @@ int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* apAVO
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(child, visitor);
                 }
             }
@@ -2270,29 +2270,29 @@ typedef int (*GeometryVisitor)(SceneGeometry* a_geometry);
 // Visits every geometry under an object until the visitor returns 1.
 int BSVisit_TraverseScenegraphGeometries_BSGeometry(NiAVObject* apAVObject, GeometryVisitor visitor)
 {
-	int result = 0;
+	int econtrol = 0;
 	if (apAVObject)
 	{
 		SceneGeometry* pgeom = apAVObject->IsGeometry();
 		if (pgeom)
 		{
-			result = visitor(pgeom);
+			econtrol = visitor(pgeom);
 		}
 		else
 		{
-			SceneNode* node = apAVObject->IsNode();
-			if (node)
+			SceneNode* pnode = apAVObject->IsNode();
+			if (pnode)
 			{
-				unsigned int icount = node->m_children.m_size;
-				for (unsigned int i = 0; i < icount && result != 1; ++i)
+				unsigned int icount = pnode->m_children.m_size;
+				for (unsigned int i = 0; i < icount && econtrol != 1; ++i)
 				{
-					NiAVObject* child = node->m_children.m_data[i];
-					result = BSVisit_TraverseScenegraphGeometries_BSGeometry(child, visitor);
+					NiAVObject* child = pnode->m_children.m_data[i];
+					econtrol = BSVisit_TraverseScenegraphGeometries_BSGeometry(child, visitor);
 				}
 			}
 		}
 	}
-	return result;
+	return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_BSGeometry
 
@@ -2328,21 +2328,21 @@ int GlobalFunc_lambda_96f0f7dd_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = GlobalFunc_lambda_96f0f7dd_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = GlobalFunc_lambda_96f0f7dd_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd
 
@@ -2378,21 +2378,21 @@ int GlobalFunc_lambda_986b3433_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* leaf = apAVObject->IsGeometry()) {
-            result = GlobalFunc_lambda_986b3433_operator_call(visitor, leaf);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
+            econtrol = GlobalFunc_lambda_986b3433_operator_call(visitor, leaf);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
+            for (uint32_t i = 0; i < icount; ++i) {
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_986b3433(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_986b3433(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_986b3433
 
@@ -2428,21 +2428,21 @@ int GlobalFunc_lambda_f103ab6d_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = GlobalFunc_lambda_f103ab6d_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = GlobalFunc_lambda_f103ab6d_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d
 

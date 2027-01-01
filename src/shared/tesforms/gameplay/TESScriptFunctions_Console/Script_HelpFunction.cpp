@@ -335,10 +335,10 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
             FormMap* forms = TESForm_pAllForms;
             FormMap::iterator it = forms->begin();
             FormMap::iterator itEnd = forms->end();
-            int formType = 0;
+            int eformTypeMatch = 0;
             TESForm* form = 0;
             if (formTypeString[0])
-                formType = TESForm_GetFormTypeFromString(formTypeString);
+                eformTypeMatch = TESForm_GetFormTypeFromString(formTypeString);
             FormArray matchesA;
             while (it != itEnd) {
                 if (it.entry)
@@ -346,11 +346,11 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 ++it;
                 if (form && form->cFormType != GLOB_ID &&
                     (form->cFormType != CELL_ID || (static_cast<TESObjectCELL*>(form)->sCellFlags & 1)) &&
-                    (!formType || formType == form->cFormType)) {
-                    const char* name = form->GetFormEditorID();
-                    if (!name || !name[0])
-                        name = TESFullName_GetFullName_TESForm(form);
-                    if (name && name[0] && BSstristr(name, helpSearchString))
+                    (!eformTypeMatch || eformTypeMatch == form->cFormType)) {
+                    const char* pcheckstring = form->GetFormEditorID();
+                    if (!pcheckstring || !pcheckstring[0])
+                        pcheckstring = TESFullName_GetFullName_TESForm(form);
+                    if (pcheckstring && pcheckstring[0] && BSstristr(pcheckstring, helpSearchString))
                         matchesA.Add(form);
                 }
             }
@@ -363,7 +363,7 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 log->PrintLine("%s: %s (%08X) '%s'", formString, match->GetFormEditorID(), formID, TESFullName_GetFullName_TESForm(match));
             }
             bool bheaderShown = false;
-            if (formType == 0 || formType == 0x3f) {
+            if (eformTypeMatch == 0 || eformTypeMatch == 0x3f) {
                 CellLookupFunction fn(CellHelpLambda(helpSearchString, &bheaderShown));
                 TESDataHandler_RunCellEditorIDLookUp(BSTSingletonSDMBase_pinstanceS_TESDataHandler, fn, helpSearchString[0] != 0);
             }

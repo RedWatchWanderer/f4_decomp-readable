@@ -188,17 +188,17 @@ struct BSTScatterTableBase {
 // Calls the functor on every entry and destroys it; optionally frees the entry block. The table ends up empty.
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* pEntry = pTable;
-    if (pEntry) {
+    BSTScatterTableEntry* pentry = pTable;
+    if (pentry) {
         uint32_t uisize = uiSize;
         while (uisize) {
             --uisize;
-            if (pEntry->pNext) {
-                aFunctor(pEntry->Key, pEntry->Value);
-                pEntry->pNext = 0;
-                pEntry->~BSTScatterTableEntry();
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+                pentry->~BSTScatterTableEntry();
             }
-            ++pEntry;
+            ++pentry;
         }
         if (abFreeMemory) {
             pThreadScrapHeap->Deallocate(pTable);

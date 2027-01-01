@@ -723,9 +723,9 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
             void* sysDataMem = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(hknpPhysicsSystemData));
             hknpPhysicsSystemData* pcombinedSystemData = sysDataMem ? hknpPhysicsSystemData_ctor_CellHfCollision(sysDataMem) : 0;
 
-            hknpBodyCinfo& cinfo = pcombinedSystemData->m_bodyCinfos.expandOne();
-            cinfo.m_shape = pcombinedShape;
-            cinfo.m_collisionFilterInfo = 1;
+            hknpBodyCinfo& combinedBodyCinfo = pcombinedSystemData->m_bodyCinfos.expandOne();
+            combinedBodyCinfo.m_shape = pcombinedShape;
+            combinedBodyCinfo.m_collisionFilterInfo = 1;
             pcombinedShape->addReference();
             pcombinedSystemData->m_referencedObjects.pushBackRef(pcombinedShape);
             pcombinedShape->removeReference();

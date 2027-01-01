@@ -304,18 +304,18 @@ void ExtraUsedMarkers::SetMarkerUsed(unsigned int auiMarkerIndex, Actor& arActor
 {
     MemoryContextScope scope(0x5e);
 
-    bool bFound = false;
-    for (uint32_t i = 0; !bFound && i < UsedMarkerArray.size; ++i) {
+    bool abfound = false;
+    for (uint32_t i = 0; !abfound && i < UsedMarkerArray.size; ++i) {
         MarkerUsedData& data = UsedMarkerArray[i];
         if (auiMarkerIndex == data.uiMarkerIndex && arActor.GetHandle().handle.handle == data.hActor.handle.handle) {
             if (!abVal) {
                 UsedMarkerArray.RemoveFast(i);
             }
-            bFound = true;
+            abfound = true;
         }
     }
 
-    if (!bFound && abVal) {
+    if (!abfound && abVal) {
         UsedMarkerArray.Add(auiMarkerIndex, &arActor, 0.0f);
     }
 }
@@ -504,8 +504,8 @@ void ExtraRunOncePacks::AddRunOncePack(TESPackage* apPack, bool acDay)
     AllocationTagScope scope(0x5e);
 
     RunOncePackage* entry = 0;
-    for (BSSimpleList_RunOncePackage_ptr* node = pPackageList; node; node = node->m_pkNext) {
-        entry = node->m_item;
+    for (BSSimpleList_RunOncePackage_ptr* plist = pPackageList; plist; plist = plist->m_pkNext) {
+        entry = plist->m_item;
         if (!entry)
             break;
         if (entry->pPackage == apPack)
@@ -861,14 +861,14 @@ bool ExtraActivateRef::CompareImpl(const BSExtraData& arCompare) const
     else
     {
         bresult = false;
-        const BSSimpleList<REF_ACTIVATE_DATA*>* pNode = &ParentList; // Q14: the current list node, kept for the bytes (the PDB lists no such local)
-        while (pNode && (pNode->m_pkNext || pNode->m_item) && !bresult)
+        const BSSimpleList<REF_ACTIVATE_DATA*>* plist = &ParentList; // Q14: the current list node, kept for the bytes (the PDB lists no such local)
+        while (plist && (plist->m_pkNext || plist->m_item) && !bresult)
         {
-            REF_ACTIVATE_DATA* pData = pNode->m_item; // Q14: the current entry, kept for the bytes (the PDB lists no such local)
+            REF_ACTIVATE_DATA* pData = plist->m_item; // Q14: the current entry, kept for the bytes (the PDB lists no such local)
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spdataref(pData->hActivateRef);
             const REF_ACTIVATE_DATA* pFound = rCompare.GetData(spdataref); // Q14: the found entry, kept for the bytes (the PDB lists no such local)
             if (pFound && !memcmp(pFound, pData, sizeof(REF_ACTIVATE_DATA)))
-                pNode = pNode->m_pkNext;
+                plist = plist->m_pkNext;
             else
                 bresult = true;
         }
@@ -1105,11 +1105,11 @@ void ExtraReflectorRefs::InitItem(TESForm* apOwner)
     {
         unsigned int uitempint = RefList[i].uiHandle;
         TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
-        TESObjectREFR* pRef = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(uitempint));
-        if (pRef && TESObjectREFR_GetRefPersists(pRef))
+        TESObjectREFR* pref = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(uitempint));
+        if (pref && TESObjectREFR_GetRefPersists(pref))
         {
-            pRef->spExtraList->SetReflectsRef(static_cast<TESObjectREFR*>(apOwner)->GetHandle(), true);
-            RefList[i] = pRef->GetHandle();
+            pref->spExtraList->SetReflectsRef(static_cast<TESObjectREFR*>(apOwner)->GetHandle(), true);
+            RefList[i] = pref->GetHandle();
         }
         else
         {
@@ -1614,10 +1614,10 @@ void ExtraGuardedRefData::AddGuard(Actor* apActor, unsigned __int64 aiTimestamp,
 {
     MemoryContextScope memoryContext(0x5E);
     unsigned int inumID = apActor->iFormID;
-    unsigned int uiIndex = FindIndexInArray(Guards, &FindGuardByFormIDFunc, inumID);
-    if (uiIndex == 0xFFFFFFFF)
-        uiIndex = AddOneUninitialized(Guards);
-    GuardInfo& rGuard = static_cast<GuardInfo*>(Guards.QBuffer())[uiIndex];
+    unsigned int uiarrayIndex = FindIndexInArray(Guards, &FindGuardByFormIDFunc, inumID);
+    if (uiarrayIndex == 0xFFFFFFFF)
+        uiarrayIndex = AddOneUninitialized(Guards);
+    GuardInfo& rGuard = static_cast<GuardInfo*>(Guards.QBuffer())[uiarrayIndex];
     rGuard.GuardFormID = inumID;
     rGuard.iGuardActiveTimeStamp = aiTimestamp;
     rGuard.bOldStyleGuardPackage = abOldStyleGuardPackage;
@@ -1793,9 +1793,9 @@ ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
     BSSimpleList<SayOnceTopicInfos*>* pList = pListofSaidOnceTopicInfos;
     while (pList && pList->m_item)
     {
-        SayOnceTopicInfos* pInfo = pList->m_item;
+        SayOnceTopicInfos* pinfo = pList->m_item;
         RemoveHead(pList);
-        MemoryManager::GetSingleton().Deallocate(pInfo, false);
+        MemoryManager::GetSingleton().Deallocate(pinfo, false);
     }
 
     DeleteNode(pListofSaidOnceTopicInfos);
@@ -2330,23 +2330,23 @@ public:
 // src: PC_PDB_2019 0x1400bf3e0
 TESPackage* ExtraAliasInstanceArray::FindCurrentPackage(Actor* apActor)
 {
-    TESPackage* pPackage = 0;
+    TESPackage* ppack = 0;
     BSAutoReadLock kLock(&AliasArrayLock);
     const BSTArray<BGSRefAliasInstanceData>::const_iterator itEnd = pAliasArrayA.end();
-    for (BSTArray<BGSRefAliasInstanceData>::const_iterator it = pAliasArrayA.begin(); it != itEnd && !pPackage; ++it)
+    for (BSTArray<BGSRefAliasInstanceData>::const_iterator it = pAliasArrayA.begin(); it != itEnd && !ppack; ++it)
     {
         if (it->pInstancedPackagesA)
         {
             const BSTArray<TESPackage*>::const_iterator itPackageEnd = it->pInstancedPackagesA->end();
-            for (BSTArray<TESPackage*>::const_iterator itPackage = it->pInstancedPackagesA->begin(); itPackage != itPackageEnd && !pPackage; ++itPackage)
+            for (BSTArray<TESPackage*>::const_iterator itPackage = it->pInstancedPackagesA->begin(); itPackage != itPackageEnd && !ppack; ++itPackage)
             {
-                TESPackage* pCandidate = *itPackage;
-                if (pCandidate && pCandidate->QualifyAsCurrentPackage(apActor))
-                    pPackage = pCandidate;
+                TESPackage* pcompare = *itPackage;
+                if (pcompare && pcompare->QualifyAsCurrentPackage(apActor))
+                    ppack = pcompare;
             }
         }
     }
-    return pPackage;
+    return ppack;
 }
 }   // namespace ns_ExtraAliasInstanceArray_FindCurrentPackage
 
@@ -2435,9 +2435,9 @@ void ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(IDebugText* apDebugText
         {
             for (uint32_t i = 0; i < pData->pInstancedPackagesA->size; ++i)
             {
-                TESPackage* pPackage = (*pData->pInstancedPackagesA)[i];
-                if (pPackage)
-                    apDebugText->Print(0, 1, "Pack %s", pPackage->GetFormEditorID());
+                TESPackage* pcompare = (*pData->pInstancedPackagesA)[i];
+                if (pcompare)
+                    apDebugText->Print(0, 1, "Pack %s", pcompare->GetFormEditorID());
             }
         }
     }
@@ -2525,7 +2525,7 @@ public:
 // src: PC_PDB_2019 0x1400bfc80
 void ExtraAliasInstanceArray::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> locker(AliasArrayLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autolock(AliasArrayLock);
 
     uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
     pAliasArrayA.SetSize(uiCount);
@@ -2713,7 +2713,7 @@ public:
 // src: PC_PDB_2019 0x1400bfe00
 void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* apRef)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(AliasArrayLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autolock(AliasArrayLock);
     if (apRef) {
         for (uint32_t i = 0; i < pAliasArrayA.size; ++i) {
             BGSRefAliasInstanceData data = pAliasArrayA[i];
@@ -2802,7 +2802,7 @@ public:
 
 // src: PC_PDB_2019 0x1400bff60
 void ExtraAliasInstanceArray::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(AliasArrayLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autolock(AliasArrayLock);
 
     const BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>* pArray = &pAliasArrayA;
     uint32_t uiCount = pArray ? pAliasArrayA.size() : 0;
@@ -5145,34 +5145,34 @@ void ExtraObjectBreakable::BreakOffBody(bhkNPCollisionObject& arColObj) const
 {
 	AutoMemContext autoMemContext(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
 
-	NiAVObject* pSceneObject = arColObj.m_pkSceneObject;
-	hknpBSWorld* pWorld = arColObj.AccessWorld();
-	bhkWorldLock worldLock(pWorld, bhkWorldLock::kWrite);
+	NiAVObject* pbody3d = arColObj.m_pkSceneObject;
+	hknpBSWorld* pphysicsWorld = arColObj.AccessWorld();
+	bhkWorldLock worldLock(pphysicsWorld, bhkWorldLock::kWrite);
 
 	hkLocalArray<hknpBodyId> attachedBodiesA(BodyHealthA.size);
 
-	const hknpBody* pBody = arColObj.GetBody();
-	if (pBody)
+	const hknpBody* phitBody = arColObj.GetBody();
+	if (phitBody)
 	{
-		const hknpBody* pCurrentBody = pBody;
-		while (pCurrentBody->m_nextAttachedBodyId != pBody->m_id)
+		const hknpBody* pCurrentBody = phitBody;
+		while (pCurrentBody->m_nextAttachedBodyId != phitBody->m_id)
 		{
 			attachedBodiesA.pushBack(pCurrentBody->m_nextAttachedBodyId);
-			pCurrentBody = &pWorld->getBodyUnchecked(pCurrentBody->m_nextAttachedBodyId);
+			pCurrentBody = &pphysicsWorld->getBodyUnchecked(pCurrentBody->m_nextAttachedBodyId);
 		}
 	}
 
 	bool bChanged = false;
-	bool bStaticOrKeyframed = pBody ? (pBody->m_flags & 5) != 0 : false;
+	bool bStaticOrKeyframed = phitBody ? (phitBody->m_flags & 5) != 0 : false;
 
 	if (attachedBodiesA.getSize() != 0)
 	{
 		hkLocalArray<hknpBodyId> attachedChildBodyA(BodyHealthA.size);
 
 		BreakOffBodyLambda lambda = { attachedBodiesA, attachedChildBodyA };
-		BSVisit_TraverseScenegraphNPCollision_lambda_eee3c07a(pSceneObject, lambda);
+		BSVisit_TraverseScenegraphNPCollision_lambda_eee3c07a(pbody3d, lambda);
 
-		attachedChildBodyA.pushBack(pBody->m_id);
+		attachedChildBodyA.pushBack(phitBody->m_id);
 
 		for (hknpBodyId* pAttachedBody = attachedBodiesA.begin(); pAttachedBody != attachedBodiesA.end(); ++pAttachedBody)
 		{
@@ -5180,16 +5180,16 @@ void ExtraObjectBreakable::BreakOffBody(bhkNPCollisionObject& arColObj) const
 			if (attachedChildBodyA.indexOf(bodyId) == -1)
 			{
 				bChanged = true;
-				pWorld->detachBodies(attachedChildBodyA.begin(), attachedChildBodyA.getSize(), attachedChildBodyA.getSize() > 1 ? hknpWorld::KEEP_MASS_PROPERTIES : hknpWorld::REBUILD_MASS_PROPERTIES);
+				pphysicsWorld->detachBodies(attachedChildBodyA.begin(), attachedChildBodyA.getSize(), attachedChildBodyA.getSize() > 1 ? hknpWorld::KEEP_MASS_PROPERTIES : hknpWorld::REBUILD_MASS_PROPERTIES);
 				attachedChildBodyA.popBack();
 
 				if (attachedChildBodyA.getSize() != 0)
 				{
-					bhkUtilFunctions::AttachBodies(*pWorld, pBody->m_id, attachedChildBodyA);
+					bhkUtilFunctions::AttachBodies(*pphysicsWorld, phitBody->m_id, attachedChildBodyA);
 				}
 				else
 				{
-					bhkNPCollisionObject* phitColObj = bhkNPCollisionObject::Getbhk(*pBody);
+					bhkNPCollisionObject* phitColObj = bhkNPCollisionObject::Getbhk(*phitBody);
 					if (phitColObj)
 						phitColObj->SetMass(phitColObj->GetMassFromSystemData());
 				}
@@ -5199,16 +5199,16 @@ void ExtraObjectBreakable::BreakOffBody(bhkNPCollisionObject& arColObj) const
 					hknpBodyId bodyId = *pAttachedBody2;
 					if (attachedChildBodyA.indexOf(bodyId) == -1)
 					{
-						if (bodyId == pBody->m_id)
+						if (bodyId == phitBody->m_id)
 							continue;
 						if (bodyId == hknpBodyId(0x7fffffff))
 							break;
 
-						const hknpBody& body = pWorld->getBodyUnchecked(bodyId);
+						const hknpBody& body = pphysicsWorld->getBodyUnchecked(bodyId);
 						if ((body.m_flags & 5) == 0)
 						{
-							pWorld->rebuildMotionMassProperties(body.m_motionId, hknpWorld::REBUILD_NOW);
-							pWorld->setBodyMass(bodyId, bhkUtilFunctions::ComputeAttachedBodySystemMass(*pWorld, bodyId));
+							pphysicsWorld->rebuildMotionMassProperties(body.m_motionId, hknpWorld::REBUILD_NOW);
+							pphysicsWorld->setBodyMass(bodyId, bhkUtilFunctions::ComputeAttachedBodySystemMass(*pphysicsWorld, bodyId));
 						}
 						break;
 					}
@@ -5218,34 +5218,34 @@ void ExtraObjectBreakable::BreakOffBody(bhkNPCollisionObject& arColObj) const
 		}
 	}
 
-	if (pBody && bStaticOrKeyframed)
+	if (phitBody && bStaticOrKeyframed)
 	{
 		arColObj.SetMotionType(hknpMotionPropertiesId::PRESET_DYNAMIC);
 
 		if (!bChanged && attachedBodiesA.getSize() != 0)
 		{
-			pWorld->detachBodies(attachedBodiesA.begin(), attachedBodiesA.getSize(), hknpWorld::KEEP_MASS_PROPERTIES);
-			bhkUtilFunctions::AttachBodies(*pWorld, pBody->m_id, attachedBodiesA);
+			pphysicsWorld->detachBodies(attachedBodiesA.begin(), attachedBodiesA.getSize(), hknpWorld::KEEP_MASS_PROPERTIES);
+			bhkUtilFunctions::AttachBodies(*pphysicsWorld, phitBody->m_id, attachedBodiesA);
 		}
 		else
 		{
-			pWorld->rebuildMotionMassProperties(pBody->m_motionId, hknpWorld::REBUILD_NOW);
-			pWorld->setBodyMass(pBody->m_id, bhkUtilFunctions::ComputeAttachedBodySystemMass(*pWorld, pBody->m_id));
+			pphysicsWorld->rebuildMotionMassProperties(phitBody->m_motionId, hknpWorld::REBUILD_NOW);
+			pphysicsWorld->setBodyMass(phitBody->m_id, bhkUtilFunctions::ComputeAttachedBodySystemMass(*pphysicsWorld, phitBody->m_id));
 		}
 
-		if (NiNode* pNode = pSceneObject->IsNode())
+		if (NiNode* phitNode = pbody3d->IsNode())
 		{
 			TaskQueueInterface* pTaskQueue = TaskQueueInterface_pInstance; // kept for the bytes: the global is read before the material call; 1682 B with it (exact), 1679 B without
-			pTaskQueue->QueueBreakableParticleFX(bhkUtilFunctions::GetMaterialForShape(pBody->m_shape, -1), *pNode);
+			pTaskQueue->QueueBreakableParticleFX(bhkUtilFunctions::GetMaterialForShape(phitBody->m_shape, -1), *phitNode);
 		}
 
-		if (pWorld)
+		if (pphysicsWorld)
 		{
-			pWorld->rebuildBodyCollisionCaches(pBody->m_id);
+			pphysicsWorld->rebuildBodyCollisionCaches(phitBody->m_id);
 
-			const hknpMotion& motion = pWorld->getMotion(pBody->m_motionId);
+			const hknpMotion& motion = pphysicsWorld->getMotion(phitBody->m_motionId);
 			if (motion.m_motionPropertiesId.m_value == hknpMotionPropertiesId::PRESET_KEYFRAMED)
-				pWorld->accessMotion(pBody->m_motionId).m_motionPropertiesId.m_value = hknpMotionPropertiesId::PRESET_DYNAMIC;
+				pphysicsWorld->accessMotion(phitBody->m_motionId).m_motionPropertiesId.m_value = hknpMotionPropertiesId::PRESET_DYNAMIC;
 		}
 	}
 }
@@ -6288,9 +6288,9 @@ template<>
 void BSTArray<MarkerUsedData, BSTArrayHeapAllocator>::ConstructItems<unsigned, Actor*, float>(
     unsigned aiStartIndex, unsigned aiCount, unsigned aP0, Actor* aP1, float aP2)
 {
-    MarkerUsedData* next = static_cast<MarkerUsedData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) MarkerUsedData(aP0, aP1, aP2);
+    MarkerUsedData* ploc = static_cast<MarkerUsedData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) MarkerUsedData(aP0, aP1, aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_MarkerUsedData
 
@@ -6599,7 +6599,7 @@ struct TextPairParserFunc {
 
 const char* TextPairParserFunc::TextPairParserFunc_operator_call(const char* apTag, const char* apSubTag, const char* apLabel) const
 {
-    const char* result = 0;
+    const char* prettext = 0;
     if (apTag != 0 && apLabel != 0 && !rPairArray.empty()) {
         if ((anonymous_namespace_TextPairParserFunc_operator_local_static_guard & 1) == 0) {
             anonymous_namespace_TextPairParserFunc_operator_local_static_guard |= 1;
@@ -6614,14 +6614,14 @@ const char* TextPairParserFunc::TextPairParserFunc_operator_call(const char* apT
                 if (pair.First == label) {
                     if (pair.Second != 0) {
                         FixedString tmp;
-                        result = pair.Second->GetTextForParsedSubTag(*BSFixedString_ctor_char(&tmp, apSubTag));
+                        prettext = pair.Second->GetTextForParsedSubTag(*BSFixedString_ctor_char(&tmp, apSubTag));
                     }
                     break;
                 }
             }
         }
     }
-    return result;
+    return prettext;
 }
 }   // namespace ns_TextPairParserFunc_operator_call
 

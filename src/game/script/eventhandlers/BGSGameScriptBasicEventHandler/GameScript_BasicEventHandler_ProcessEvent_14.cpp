@@ -641,24 +641,24 @@ namespace GameScript
 BSEventNotifyControl GameScript::BasicEventHandler::ProcessEvent(const TESTrapHitEvent& arEvt, BSTEventSource<TESTrapHitEvent>*) throw()
 {
     TESObjectREFR* pActionRef = arEvt.spActionRef;
-    Actor* pActor = pActionRef->cFormType == 0x41 ? static_cast<Actor*>(pActionRef) : 0;
-    if (pActor && !pActor->IsDead(false))
+    Actor* pactor = pActionRef->cFormType == 0x41 ? static_cast<Actor*>(pActionRef) : 0;
+    if (pactor && !pactor->IsDead(false))
     {
         MemoryContextScope kContext(0x12);
-        uint64_t hTrap = rHandlePolicy.GetHandleForObject(arEvt.spTriggerRef->cFormType, arEvt.spTriggerRef);
+        uint64_t hobjHandle = rHandlePolicy.GetHandleForObject(arEvt.spTriggerRef->cFormType, arEvt.spTriggerRef);
         switch (arEvt.eEventType)
         {
         case TESTrapHitEvent::kStart:
             {
                 TrapHitStartLambda kSendArgs(this, arEvt);
                 ScrapFilterFunction kNoFilter;
-                rGameVM.SendEventToObjectAndRelated(hTrap, sOnTrapHitStartEventC, kSendArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+                rGameVM.SendEventToObjectAndRelated(hobjHandle, sOnTrapHitStartEventC, kSendArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
             }
             break;
         case TESTrapHitEvent::kStop:
             {
                 ScrapFilterFunction kNoFilter;
-                rGameVM.SendEventToObjectAndRelated(hTrap, sOnTrapHitStopEventC, SingleObjectRefrHandleArgument(arEvt.spActionRef, *pVM.pObject), kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+                rGameVM.SendEventToObjectAndRelated(hobjHandle, sOnTrapHitStopEventC, SingleObjectRefrHandleArgument(arEvt.spActionRef, *pVM.pObject), kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
             }
             break;
         }

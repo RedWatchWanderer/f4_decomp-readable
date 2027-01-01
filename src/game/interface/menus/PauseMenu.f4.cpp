@@ -496,9 +496,9 @@ PauseMenu::PauseMenu(const UIMessage&)
         VATSWasEnabled = true;
         VATSDepthTestMask = VatsEffectControl_bDepthTestMask;
     }
-    ImageSpaceEffect* shader = ImageSpaceManager_pInstance->shaders->modMenuShader;
-    ModMenuShaderWasEnabled = shader->IsEnabled();
-    shader->bIsActive = false;
+    ImageSpaceEffect* peffect = ImageSpaceManager_pInstance->shaders->modMenuShader;
+    ModMenuShaderWasEnabled = peffect->IsEnabled();
+    peffect->bIsActive = false;
     ++ImageSpaceManager_pInstance->uiMenusOpened;
     BSGFxObject::make_unique_ptr(pHelpTopicList, MenuObj, "HelpPanel_mc.HelpList_mc");
     shaderFXObjects.push_back(pHelpTopicList.get());
@@ -756,14 +756,14 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
   switch (arMessage.eType) {
   case kUpdate: {
     if (arMessage.QData()) {
-      UIMessageData *data = arMessage.QData();
-      if (data->str == InterfaceStrings_QShowJournal()) {
+      UIMessageData *revent = arMessage.QData();
+      if (revent->str == InterfaceStrings_QShowJournal()) {
         menuObj.Invoke("ShowMenu", 0, 0, 0);
-      } else if (data->str == InterfaceStrings_QJournalSetttingsSaved()) {
+      } else if (revent->str == InterfaceStrings_QJournalSetttingsSaved()) {
         menuObj.Invoke("onSettingsSaved", 0, 0, 0);
-      } else if (data->str == InterfaceStrings_QRefreshMenu()) {
+      } else if (revent->str == InterfaceStrings_QRefreshMenu()) {
         PauseMenu_CheckIfSaveLoadPossible(this);
-      } else if (data->str == InterfaceStrings_QPauseMenuBackOutFromLoadGame()) {
+      } else if (revent->str == InterfaceStrings_QPauseMenuBackOutFromLoadGame()) {
         PauseMenu_OnBackOutFromLoadGame(this, arMessage.QData()->flag);
       } else {
         returnVal = kPassOn;
@@ -798,9 +798,9 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     break;
   }
   case kMessage: {
-    UIMessageData *data = arMessage.QData();
-    if (data) {
-      if (data->str == TogglePauseFS) {
+    UIMessageData *pdata = arMessage.QData();
+    if (pdata) {
+      if (pdata->str == TogglePauseFS) {
         Value params[2];
         Value result;
         params[0].SetString(UserEvents_QCancel().QString());
@@ -810,7 +810,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
           UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
           queue->AddMessage(InterfaceStrings_QPauseMenu(), UIMT_HIDE);
         }
-      } else if (data->str == InterfaceStrings_QMainMenu()) {
+      } else if (pdata->str == InterfaceStrings_QMainMenu()) {
         if (!QuitToMainMenuQueued && bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager &&
             !BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) && !bQuitConfirmed) {
           if (!NoProfileSelected) {
@@ -837,7 +837,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
           PauseMenu_QuitToMainMenu(this);
         }
         bQuitConfirmed = false;
-      } else if (data->str == QQuitToDesktop()) {
+      } else if (pdata->str == QQuitToDesktop()) {
         if (!QuitToDesktopQueued && bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager &&
             !BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) && !bQuitConfirmed) {
           void *storage = operator_new(16);
@@ -854,7 +854,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
           QuitToDesktopQueued = false;
           BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_SAVE_AND_QUIT_TO_DESKTOP);
         }
-      } else if (data->str.QLength() == 0 && !data->flag) {
+      } else if (pdata->str.QLength() == 0 && !pdata->flag) {
         if (StartMenuBase_ShouldUpdateModManager(this))
           StartMenuBase_AttemptCloseModManager(this);
         NoProfileSelected = true;

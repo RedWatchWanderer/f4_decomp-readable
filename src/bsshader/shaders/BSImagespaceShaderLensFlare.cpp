@@ -674,8 +674,8 @@ void BSImagespaceShaderLensFlareVisibility::Render(BSTriShape *apGeometry,
     sliState.version = 0x10000 | sizeof(sliState);
     NvAPI_D3D_GetCurrentSLIState(BSGraphics_gRenderer_Data_pDevice, &sliState);
     if (sliState.numAFRGroups > 1) {
-      unsigned index = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, 65);
-      BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[index].view->GetResource(&pLensFlareVisTexture);
+      unsigned resourceIdx = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, 65);
+      BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[resourceIdx].view->GetResource(&pLensFlareVisTexture);
       NvAPI_D3D_GetObjectHandleForResource(BSGraphics_gRenderer_Data_pDevice, pLensFlareVisTexture,
                                            &nvHandle);
       NvAPI_D3D_BeginResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 2);

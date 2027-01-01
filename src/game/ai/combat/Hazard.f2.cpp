@@ -88,10 +88,10 @@ Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
   MemoryContext context(0x5b);
   Hazard *result = 0;
   if (arSpawnData.pHazard && arSpawnData.pCell) {
-    bool canSpawn = arSpawnData.bMustSpawn;
-    if (!canSpawn)
-      canSpawn = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetSystemTimeClock() - fLastSpawnTime >= 0.1f;
-    if (canSpawn && !PerformRadiusCheck(arSpawnData)) {
+    bool bspawn = arSpawnData.bMustSpawn;
+    if (!bspawn)
+      bspawn = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetSystemTimeClock() - fLastSpawnTime >= 0.1f;
+    if (bspawn && !PerformRadiusCheck(arSpawnData)) {
       BSTSingletonSDMBase_pinstanceS_Hazard->CheckHazardLimit(arSpawnData);
       if (arSpawnData.pHazard)
         result = new Hazard(arSpawnData.pHazard, arSpawnData.pCell,

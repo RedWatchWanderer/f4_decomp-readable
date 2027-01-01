@@ -45,16 +45,16 @@ inline void* AllocatePackageLocation()
 
 void TESUseItemPackageData::Copy(TESPackageData* apCopy)
 {
-    TESUseItemPackageData* useItem = dynamic_cast<TESUseItemPackageData*>(apCopy);
-    if (useItem) {
+    TESUseItemPackageData* pcopy = dynamic_cast<TESUseItemPackageData*>(apCopy);
+    if (pcopy) {
         if (location) {
             delete location;
             location = 0;
         }
-        if (useItem->location) {
+        if (pcopy->location) {
             void* memory = AllocatePackageLocation();
             location = memory ? PackageLocation_ctor(memory) : 0;
-            PackageLocation_Copy(location, useItem->location, 0);
+            PackageLocation_Copy(location, pcopy->location, 0);
         }
     }
 }

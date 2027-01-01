@@ -559,11 +559,11 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& arCloning) {
     static_assert(sizeof(BSTHashMap<NiObject*, NiObject*>) == 0x30, "clone map layout");
     NiPSysModifier::ProcessClone(arCloning);
 
-    NiObject* clone = nullptr;
-    arCloning.m_kCloneMap.GetAt(this, clone);
-    NiObject* boundClone = nullptr;
-    arCloning.m_kCloneMap.GetAt(spBound, boundClone);
-    static_cast<BSPSysRecycleBoundModifier*>(clone)->spBound = static_cast<NiAVObject*>(boundClone);
+    NiObject* pclone = nullptr;
+    arCloning.m_kCloneMap.GetAt(this, pclone);
+    NiObject* pcloneBound = nullptr;
+    arCloning.m_kCloneMap.GetAt(spBound, pcloneBound);
+    static_cast<BSPSysRecycleBoundModifier*>(pclone)->spBound = static_cast<NiAVObject*>(pcloneBound);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_ProcessClone
 

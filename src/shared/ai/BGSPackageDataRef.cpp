@@ -628,15 +628,15 @@ void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, SaveRecord* apFil
 {
     PackageTarget temporary;
 
-    const uint32_t tag = TESFile_GetTESChunk(apFile);
-    if (tag == 'ADTP')
+    const uint32_t echunkID = TESFile_GetTESChunk(apFile);
+    if (echunkID == 'ADTP')
     {
         PACK_TARG_FILE_ALT PTData = {};
         TESFile_GetChunkData_uint(apFile, &PTData, sizeof(PTData));
         TESFile_NextChunk(apFile);
         *reader->Pointer = *PackageTarget_ctor_PACK_TARG_FILE_ALT(&temporary, &PTData);
     }
-    else if (tag == 'TDTP')
+    else if (echunkID == 'TDTP')
     {
         PACK_TARG_FILE PTData = {};
         TESFile_GetChunkData_uint(apFile, &PTData, sizeof(PTData));
@@ -1132,8 +1132,8 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_IAITarget(Cls* self, void* ap
     if (pvalidSource == nullptr) {
         return;
     }
-    void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pvalidSource) + 0x18);
-    if (rsi == nullptr) {
+    void* psourcePtr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pvalidSource) + 0x18);
+    if (psourcePtr == nullptr) {
         return;
     }
     void* rdi = self->unk10;
@@ -1153,7 +1153,7 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_IAITarget(Cls* self, void* ap
         rbx = PackageTarget_ctor(static_cast<uint8_t*>(mem));
     }
     self->unk10 = rbx;
-    PackageTarget_Copy(rbx, rsi);
+    PackageTarget_Copy(rbx, psourcePtr);
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Copy_IAITarget
 

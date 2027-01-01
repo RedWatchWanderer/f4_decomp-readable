@@ -336,30 +336,30 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
     const BSPathSmootherPOVNode &parent = apNode->NodeData;
     const BSPathSmootherPOVLink &parentLink = apNode->ParentLink;
     const BSPathSmootherPOV *pParentPOV = parent.rPOV;
-    bool bStartNode = pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START;
-    bool bGoalNode = arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL;
+    bool bparentNodeIsStart = pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START;
+    bool bthisNodeIsGoal = arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL;
     bool bIgnoreValidator = rRequest.IgnoreValidator();
-    bool bRet = true;
+    bool bres = true;
     if (&arPOV != pParentPOV && (bIgnoreValidator || rRayValidator.ValidateZDelta(*pParentPOV, arPOV))) {
         BSPathSmootherRayCastParams rayCastParams;
         BSPathingRequest_GetSmoothingParameters(&rRequest, rayCastParams);
         PathSmootherActorWidthCast actorCast(rayCastParams, rPreferredRayCast, rRequest.fRadius);
         BSPathSmootherPOVTangent nodeTraversals[2];
         unsigned uiCount = FindValidTangents(parent, parentLink, arPOV, nodeTraversals);
-        bRet = uiCount == 0;
+        bres = uiCount == 0;
         for (unsigned i = 0; i < uiCount; ++i) {
             const BSPathSmootherPOVTangent &tangent = nodeTraversals[i];
-            AngleSinCosArc arcToTangent(bStartNode ? AngleSinCos_AngleSinCos0 : parentLink.EntryAngle, tangent.ExitAngle,
+            AngleSinCosArc arcToTangent(bparentNodeIsStart ? AngleSinCos_AngleSinCos0 : parentLink.EntryAngle, tangent.ExitAngle,
                                         parent.eDir);
             // Q14: Copy the arc before taking the exit angle to preserve the order of the angle products.
             AngleSinCos exitAngle = AngleSinCosArc(arcToTangent).End;
             BSFastNavmeshEdgeLocation parentEntryLocation(parentLink.EntryLocation);
             bool bnodeIsValid = true;
-            if (bStartNode) {
+            if (bparentNodeIsStart) {
                 parentEntryLocation.Set(StartTriLocation);
             }
             BSFastNavmeshEdgeLocation exitLocation(parentEntryLocation);
-            if (!bStartNode) {
+            if (!bparentNodeIsStart) {
                 bnodeIsValid =
                     PathSmootherActorWidthCast_CheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->SphereData, arcToTangent, exitLocation);
                 if (pTracker)
@@ -379,12 +379,12 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                     (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_START_EDGE_HELPER) || (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_GOAL_EDGE_HELPER && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL);
                 bool bIgnoreLeft = bHelper && tangent.eSide == 0;
                 bool bIgnoreRight = bHelper && tangent.eSide == 1;
-                bnodeIsValid = PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&actorCast, exitLocation, entryLoc, entryLocation, bStartNode, bGoalNode,
+                bnodeIsValid = PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&actorCast, exitLocation, entryLoc, entryLocation, bparentNodeIsStart, bthisNodeIsGoal,
                                        bIgnoreLeft, bIgnoreRight, BSPathingRequest_GetLargeCreature(&rRequest), fsegmentCost);
                 if (pTracker)
                     pTracker->AddRayTest(exitLocation.Location, entryLoc, bnodeIsValid);
                 if (bnodeIsValid && rRayValidator.ValidateCastResult(arPOV, entryLocation)) {
-                    bnodeIsValid = bStartNode ||
+                    bnodeIsValid = bparentNodeIsStart ||
                              PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->SphereData, arcToTangent);
                     if (pTracker)
                         pTracker->AddArcTest(pParentPOV->SphereData, arcToTangent, bnodeIsValid);
@@ -412,13 +412,13 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                                 arRetNodes.Add(pnode);
                                 break;
                         }
-                        bRet = true;
+                        bres = true;
                     }
                 }
             }
         }
     }
-    return bRet;
+    return bres;
 }
 }   // namespace ns_BSPathSmootherPOVSearch_CheckAndAddNodeConnection
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -800,14 +800,14 @@ bool FindBestExitAngle(const BSScrapArray<BSFastNavmeshEdgeLocation>& arClosestE
                 validArcs.Add(AngleSinCosArc(invalidArcsA[i].End, invalidArcsA[0].Start, AD_CW));
             }
 
-            AngleSinCos bestDelta(AngleSinCos_AngleSinCos0, AngleSinCos_AngleSinCos0_fSin);
+            AngleSinCos largestArcDelta(AngleSinCos_AngleSinCos0, AngleSinCos_AngleSinCos0_fSin);
             unsigned int uiBestIndex = 0xFFFFFFFF;
             for (unsigned int k = 0; k < validArcs.QSize(); ++k)
             {
                 AngleSinCos delta = validArcs[k].GetCWDelta();
-                if (delta > bestDelta)
+                if (delta > largestArcDelta)
                 {
-                    bestDelta = delta;
+                    largestArcDelta = delta;
                     uiBestIndex = k;
                 }
             }

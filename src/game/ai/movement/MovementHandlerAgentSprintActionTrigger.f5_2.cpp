@@ -288,10 +288,10 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
         const bool bCanSprint = bWantSprinting && !bCrippled;
-        const bool bSprinting = spactor && spactor->DoGetSprinting();
-        if (spactor && (bSprinting || bWantSprinting)) {
+        const bool bsprinting = spactor && spactor->DoGetSprinting();
+        if (spactor && (bsprinting || bWantSprinting)) {
             const bool bCanRun = bCanSprint && spactor->CanRun();
-            if (bSprinting && !bCanRun) {
+            if (bsprinting && !bCanRun) {
                 pThis->DoSprintAction(false);
             } else {
                 bool bStart = false;
@@ -300,14 +300,14 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                     IMovementMotionDrivenControl* pActive =
                         static_cast<IMovementMotionDrivenControl*>(pThis->pRegisterInterface->GetInterface(&IMovementMotionDrivenControl_TypeString));
                     if (pActive && pActive->IsActive()) {
-                        IMovementQueryPathFollowing* pQuery =
+                        IMovementQueryPathFollowing* pfollowPath =
                             static_cast<IMovementQueryPathFollowing*>(pThis->pRegisterInterface->GetInterface(&IMovementQueryPathFollowing_TypeString));
-                        if (pQuery) {
-                            if (!bSprinting) {
+                        if (pfollowPath) {
+                            if (!bsprinting) {
                                 NiPoint3 currentRotationSpeed;
                                 float fsprintSpeed = 0.0f;
                                 pMovementController->DoGetRotationSpeed(currentRotationSpeed);
-                                if (pQuery->GetSprintSpeed(maxSpeeds.Speeds[2][3], currentRotationSpeed.z,
+                                if (pfollowPath->GetSprintSpeed(maxSpeeds.Speeds[2][3], currentRotationSpeed.z,
                                                            arUpdateData.rUpdateData.fSpeedDC, arUpdateData.rUpdateData.fMaxDeceleration,
                                                            maxSpeeds.Speeds[6][3], arUpdateData.rUpdateData.fPredictedGoalPathingDistance, fsprintSpeed) &&
                                     fsprintSpeed >= maxSpeeds.Speeds[2][3]) {
@@ -320,7 +320,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                     pointOnPath = location;
                                     tangentOnPath = NiPoint3::ZERO;
                                     float fDistance = 0.0f;
-                                    if (pQuery->GetPointOnPath(location, fDistance, pointOnPath, tangentOnPath)) {
+                                    if (pfollowPath->GetPointOnPath(location, fDistance, pointOnPath, tangentOnPath)) {
                                         const float fDistSq = SqrLength(pointOnPath - location);
                                         float fdistToPathThresholdSqr = pMovementController->DoGetPathingRadius() * fSprintDistToPathThresholdRadiusMultSC.uValue.f;
                                         fdistToPathThresholdSqr *= fdistToPathThresholdSqr;
@@ -347,7 +347,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                     }
                 }
 
-                if (bSprinting) {
+                if (bsprinting) {
                     if (!bStart)
                         pThis->DoSprintAction(false);
                     const float fSprint = maxSpeeds.Speeds[6][3];

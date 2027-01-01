@@ -417,40 +417,40 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
 
         const unsigned int count = missedPacksA.size;
         for (unsigned int i = 0; i < count; ++i) {
-                TESPackage* pack = missedPacksA[i];
+                TESPackage* pPack = missedPacksA[i];
                 BSPointerHandleSmartPointer<RefHandles> sptargetRef;
-                if (pack->pTarget)
-                    RefHandles::GetSmartPointer(pack->pTarget->GetTargReference(), sptargetRef);
+                if (pPack->pTarget)
+                    RefHandles::GetSmartPointer(pPack->pTarget->GetTargReference(), sptargetRef);
                 SetLowProcessFlag80(false);
-                ConditionCheckParams paramdata(apActor, sptargetRef, pack);
-                if (pack->conditions.IsTrue(paramdata)) {
+                ConditionCheckParams paramdata(apActor, sptargetRef, pPack);
+                if (pPack->conditions.IsTrue(paramdata)) {
                     if (abActionflag)
                         PackageDone(apActor, GetCurrentPackage());
-                    SetCurrentPackage(pack, apActor);
+                    SetCurrentPackage(pPack, apActor);
                     Actor_UnlockLockDoorsProcedure(apActor);
                     if (GetCurrentPackage()) {
                         SetGenericLocation(GetLocationForPackage(apActor, GetCurrentPackage(), false));
                     }
 
-                    switch (pack->type) {
+                    switch (pPack->type) {
                     case kEat:
                     case kSleep:
-                        TESObjectREFR_SetLocationOnReference(apActor, pack->GetLocationCoord(apActor));
-                        cell = TESPackage_GetLocationCell(pack, apActor);
-                        world = pack->GetLocationWorld(apActor);
-                        if (pack->pLocation && pack->pLocation->GetAsInteriorCell(*apActor))
+                        TESObjectREFR_SetLocationOnReference(apActor, pPack->GetLocationCoord(apActor));
+                        cell = TESPackage_GetLocationCell(pPack, apActor);
+                        world = pPack->GetLocationWorld(apActor);
+                        if (pPack->pLocation && pPack->pLocation->GetAsInteriorCell(*apActor))
                             bZMaxFlag = true;
                         else
                             bZMaxFlag = false;
                         break;
                     case kActivate:
-                        if (!pack->pTarget) {
-                            TESObjectREFR_SetLocationOnReference(apActor, pack->GetLocationCoord(apActor));
-                            cell = TESPackage_GetLocationCell(pack, apActor);
-                            world = pack->GetLocationWorld(apActor);
+                        if (!pPack->pTarget) {
+                            TESObjectREFR_SetLocationOnReference(apActor, pPack->GetLocationCoord(apActor));
+                            cell = TESPackage_GetLocationCell(pPack, apActor);
+                            world = pPack->GetLocationWorld(apActor);
                             bZMaxFlag = false;
                         } else {
-                            BSPointerHandleSmartPointer<RefHandles> spref(pack->pTarget->GetTargReference());
+                            BSPointerHandleSmartPointer<RefHandles> spref(pPack->pTarget->GetTargReference());
                             if (spref && !TestFormFlag(spref, 5)) {
                                 TESObjectREFR_SetLocationOnReference(apActor, spref->data.Location);
                                 bZMaxFlag = true;
@@ -459,27 +459,27 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                                 cell = spref->pParentCell;
                                 world = TESObjectREFR_GetWorldSpace(spref);
                             } else {
-                                TESObjectREFR_SetLocationOnReference(apActor, pack->GetLocationCoord(apActor));
-                                cell = TESPackage_GetLocationCell(pack, apActor);
-                                world = pack->GetLocationWorld(apActor);
+                                TESObjectREFR_SetLocationOnReference(apActor, pPack->GetLocationCoord(apActor));
+                                cell = TESPackage_GetLocationCell(pPack, apActor);
+                                world = pPack->GetLocationWorld(apActor);
                                 bZMaxFlag = false;
                             }
                         }
                         break;
                     case kTravel:
                     case kWander:
-                        TESObjectREFR_SetLocationOnReference(apActor, pack->GetLocationCoord(apActor));
-                        cell = TESPackage_GetLocationCell(pack, apActor);
-                        world = pack->GetLocationWorld(apActor);
-                        if (pack->pLocation && pack->pLocation->GetLocReference())
+                        TESObjectREFR_SetLocationOnReference(apActor, pPack->GetLocationCoord(apActor));
+                        cell = TESPackage_GetLocationCell(pPack, apActor);
+                        world = pPack->GetLocationWorld(apActor);
+                        if (pPack->pLocation && pPack->pLocation->GetLocReference())
                             bZMaxFlag = true;
                         else
                             bZMaxFlag = false;
                         break;
                     case kFollow:
-                        if (pack->pTarget && (pack->pTarget->GetTargReference().iBits || PackageTarget_GetTargObject(pack->pTarget)
-                                              || pack->pTarget->GetTargObjectType())) {
-                            BSPointerHandleSmartPointer<RefHandles> spref(pack->pTarget->GetTargReference());
+                        if (pPack->pTarget && (pPack->pTarget->GetTargReference().iBits || PackageTarget_GetTargObject(pPack->pTarget)
+                                              || pPack->pTarget->GetTargObjectType())) {
+                            BSPointerHandleSmartPointer<RefHandles> spref(pPack->pTarget->GetTargReference());
                             if (spref && !TestFormFlag(spref, 5) && spref != pPlayer) {
                                 TESObjectREFR_SetLocationOnReference(apActor, spref->data.Location);
                                 cell = spref->pParentCell;
@@ -492,9 +492,9 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                         ProcessGuard(apActor);
                         break;
                     case kProcedureTree: {
-                        ActorPackage* running = GetActorPackageThatIsRunning();
+                        ActorPackage* pactorPack = GetActorPackageThatIsRunning();
                         BGSVisitProceduresInitActorLocation initActorLocationVisitor;
-                        VisitProcedureTree(*apActor, *running, initActorLocationVisitor,
+                        VisitProcedureTree(*apActor, *pactorPack, initActorLocationVisitor,
                                       appTimer_fDelta, true, false, true);
                         const IAIWorldLocation* location = initActorLocationVisitor.pInitialLocation;
                         const IPackageDataAIWorldLocationHandle* handle = initActorLocationVisitor.pInitialTarget;
@@ -508,7 +508,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                             AIWorldLocationContext locContext;
                             locContext.rUser = apActor;
                             locContext.pData = &packageData->data;
-                            locContext.pQuest = pack->pOwningQuest;
+                            locContext.pQuest = pPack->pOwningQuest;
                             location = handle->AllocateLocation(locContext);
                             TESObjectREFR_SetLocationOnReference(apActor, location->GetLocation());
                             cell = location->GetCell();
@@ -521,9 +521,9 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                     }
 
                     Actor_UnlockLockDoorsProcedure(apActor);
-                    if (pack->GetOncePerDay())
-                        Actor_SetRunOnceExtraPackage(apActor, pack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
-                    if (pack->GetUnlockDoorsAtEnd()) {
+                    if (pPack->GetOncePerDay())
+                        Actor_SetRunOnceExtraPackage(apActor, pPack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
+                    if (pPack->GetUnlockDoorsAtEnd()) {
                         BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(
                             apActor->pParentCell, apActor->data.Location, 5000.0f,
                             apActor->data.Location, 5000.0f, AIProcessUtils::UnLockDoorsatLocation,

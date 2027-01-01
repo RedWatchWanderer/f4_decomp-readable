@@ -239,28 +239,28 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
     aiSlices = 30;
   if (aiStacks > 30)
     aiStacks = 30;
-  unsigned short *pIndices = new unsigned short[aiSlices * (aiStacks + 1) * 3 * 3];
-  int iNumTris = 0;
+  unsigned short *ptrilist = new unsigned short[aiSlices * (aiStacks + 1) * 3 * 3];
+  int itricount = 0;
   int iMaxVerts = aiSlices * (aiStacks * 6 - 6);
-  NiPoint3 *pPositions = new NiPoint3[iMaxVerts];
+  NiPoint3 *pVertex = new NiPoint3[iMaxVerts];
   NiColorA *pColors = new NiColorA[iMaxVerts];
-  float fSliceAngle = 6.2831855f / aiSlices;
+  float fsliceStep = 6.2831855f / aiSlices;
   float fstackStep = 6.2831855f / (aiStacks * 2);
   float fCos = cosf(fstackStep);
   float fSin = sinf(fstackStep);
   afRadius = afRadius * (1.0f / cosf(3.1415927f / aiSlices));
 
   for (int i = aiSlices; i > 0; --i) {
-    NiPoint3 *pFace = pPositions + iNumTris * 3;
+    NiPoint3 *pFace = pVertex + itricount * 3;
     pFace[0] = NiPoint3(0.0f, 0.0f, afRadius);
-    float fAngle = i * fSliceAngle;
+    float fAngle = i * fsliceStep;
     pFace[2] = NiPoint3(cosf(fAngle) * fSin * afRadius, sinf(fAngle) * fSin * afRadius, fCos * afRadius);
-    fAngle = (i - 1) * fSliceAngle;
+    fAngle = (i - 1) * fsliceStep;
     pFace[1] = NiPoint3(cosf(fAngle) * fSin * afRadius, sinf(fAngle) * fSin * afRadius, fCos * afRadius);
-    pColors[iNumTris * 3 + 2] = akSphereColor;
-    pColors[iNumTris * 3 + 1] = akSphereColor;
-    pColors[iNumTris * 3] = akSphereColor;
-    ++iNumTris;
+    pColors[itricount * 3 + 2] = akSphereColor;
+    pColors[itricount * 3 + 1] = akSphereColor;
+    pColors[itricount * 3] = akSphereColor;
+    ++itricount;
   }
 
   for (int iStack = 1; iStack < aiStacks - 1; ++iStack) {
@@ -271,7 +271,7 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
     for (int iSlice = 0; iSlice < aiSlices; ++iSlice) {
       float fUpperZ = fPrevCos * afRadius;
       float fLowerZ = fCos * afRadius;
-      float fAngle = iSlice * fSliceAngle;
+      float fAngle = iSlice * fsliceStep;
       float fCosA = cosf(fAngle);
       NiPoint3 kLower;
       kLower.x = fCosA * fSin * afRadius;
@@ -279,9 +279,9 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
       kLower.y = fSinA * fSin * afRadius;
       kLower.z = fLowerZ;
       NiPoint3 kUpper(fCosA * fPrevSin * afRadius, fSinA * fPrevSin * afRadius, fUpperZ);
-      pPositions[iNumTris * 3] = kLower;
-      pPositions[iNumTris * 3 + 2] = kUpper;
-      float fNextAngle = (iSlice + 1) * fSliceAngle;
+      pVertex[itricount * 3] = kLower;
+      pVertex[itricount * 3 + 2] = kUpper;
+      float fNextAngle = (iSlice + 1) * fsliceStep;
       float fNextCos = cosf(fNextAngle);
       NiPoint3 kNextLower;
       kNextLower.x = fNextCos * fSin * afRadius;
@@ -289,50 +289,50 @@ NiNode *BSShaderUtil::GenerateSphere(float afRadius, NiColorA akSphereColor, NiC
       kNextLower.y = fNextSin * fSin * afRadius;
       kNextLower.z = fLowerZ;
       NiPoint3 kNextUpper(fNextCos * fPrevSin * afRadius, fNextSin * fPrevSin * afRadius, fUpperZ);
-      pPositions[iNumTris * 3 + 1] = kNextLower;
-      pColors[iNumTris * 3 + 2] = akSphereColor;
-      pColors[iNumTris * 3 + 1] = akSphereColor;
-      pColors[iNumTris * 3] = akSphereColor;
-      ++iNumTris;
-      pPositions[iNumTris * 3] = kNextUpper;
-      pPositions[iNumTris * 3 + 2] = kNextLower;
-      pPositions[iNumTris * 3 + 1] = kUpper;
-      pColors[iNumTris * 3 + 2] = akSphereColor;
-      pColors[iNumTris * 3 + 1] = akSphereColor;
-      pColors[iNumTris * 3] = akSphereColor;
-      ++iNumTris;
+      pVertex[itricount * 3 + 1] = kNextLower;
+      pColors[itricount * 3 + 2] = akSphereColor;
+      pColors[itricount * 3 + 1] = akSphereColor;
+      pColors[itricount * 3] = akSphereColor;
+      ++itricount;
+      pVertex[itricount * 3] = kNextUpper;
+      pVertex[itricount * 3 + 2] = kNextLower;
+      pVertex[itricount * 3 + 1] = kUpper;
+      pColors[itricount * 3 + 2] = akSphereColor;
+      pColors[itricount * 3 + 1] = akSphereColor;
+      pColors[itricount * 3] = akSphereColor;
+      ++itricount;
     }
   }
 
   for (int i = 0; i < aiSlices; ++i) {
-    NiPoint3 *pFace = pPositions + iNumTris * 3;
+    NiPoint3 *pFace = pVertex + itricount * 3;
     pFace[0] = NiPoint3(0.0f, 0.0f, -afRadius);
-    float fAngle = (i - 1) * fSliceAngle;
+    float fAngle = (i - 1) * fsliceStep;
     pFace[2] = NiPoint3(cosf(fAngle) * fSin * afRadius, sinf(fAngle) * fSin * afRadius, fCos * afRadius);
-    fAngle = i * fSliceAngle;
+    fAngle = i * fsliceStep;
     pFace[1] = NiPoint3(cosf(fAngle) * fSin * afRadius, sinf(fAngle) * fSin * afRadius, fCos * afRadius);
-    pColors[iNumTris * 3 + 2] = akSphereColor;
-    pColors[iNumTris * 3 + 1] = akSphereColor;
-    pColors[iNumTris * 3] = akSphereColor;
-    ++iNumTris;
+    pColors[itricount * 3 + 2] = akSphereColor;
+    pColors[itricount * 3 + 1] = akSphereColor;
+    pColors[itricount * 3] = akSphereColor;
+    ++itricount;
   }
 
-  int iNumVerts = iNumTris * 3;
+  int iNumVerts = itricount * 3;
   for (int i = 0; i < iNumVerts; ++i)
-    pIndices[i] = (unsigned short)i;
+    ptrilist[i] = (unsigned short)i;
 
   NiNode *pnode = new NiNode(0);
-  BSTriShape *ptrishape = BSGraphics::Utility::CreateTriShape(iNumTris, pIndices, iNumVerts, pPositions, 0, 0, 0, 0, 0,
+  BSTriShape *ptrishape = BSGraphics::Utility::CreateTriShape(itricount, ptrilist, iNumVerts, pVertex, 0, 0, 0, 0, 0,
                                                            pColors, 0, 0, 0, 0, 0, false);
-  delete[] pPositions;
+  delete[] pVertex;
   delete[] pColors;
-  delete[] pIndices;
+  delete[] ptrilist;
 
-  NiAlphaProperty *pAlpha = new NiAlphaProperty;
-  pAlpha->SetAlphaBlending(true);
-  pAlpha->SetSrcBlendMode(NiAlphaProperty::ALPHA_SRCALPHA);
-  pAlpha->SetDestBlendMode(NiAlphaProperty::ALPHA_INVSRCALPHA);
-  ptrishape->AttachProperty(pAlpha);
+  NiAlphaProperty *palph = new NiAlphaProperty;
+  palph->SetAlphaBlending(true);
+  palph->SetSrcBlendMode(NiAlphaProperty::ALPHA_SRCALPHA);
+  palph->SetDestBlendMode(NiAlphaProperty::ALPHA_INVSRCALPHA);
+  ptrishape->AttachProperty(palph);
 
   BSEffectShaderProperty *pshaderProp = new BSEffectShaderProperty;
   pshaderProp->SetFlag(3, true);

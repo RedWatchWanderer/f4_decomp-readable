@@ -705,8 +705,8 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeE
         return hNull;
     }
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hClosest;
-    hClosest.iBits = BSUntypedPointerHandle_21_5_hNull;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahReturn;
+    ahReturn.iBits = BSUntypedPointerHandle_21_5_hNull;
     float fClosestDistSq = FLT_MAX;
     unsigned int uiIndex = 0;
     for (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href : AvoidRefsA)
@@ -720,12 +720,12 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeE
         float fDistSq = spref->GetDistanceSqFromReference(spfromref.getPtr(), false, false, true);
         if (fClosestDistSq > fDistSq)
         {
-            hClosest = href;
+            ahReturn = href;
             fClosestDistSq = fDistSq;
         }
         ++uiIndex;
     }
-    return hClosest;
+    return ahReturn;
 }
 }   // namespace ns_BGSProcedureFleeExecState_GetClosestAvoidedRef
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

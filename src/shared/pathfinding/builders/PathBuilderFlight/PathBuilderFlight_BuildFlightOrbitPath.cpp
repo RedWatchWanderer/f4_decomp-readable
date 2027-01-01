@@ -675,7 +675,7 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
 
     NiMatrix3 rot;
     NiPoint3 orbitPos;
-    float fAverageZ = 0.0f;
+    float faverageHeight = 0.0f;
     for (uint32_t i = 0; i < 8; ++i)
     {
         rot.MakeZRotation((float)i * 0.125f * DEG_360_PathBuilderFlight);
@@ -685,7 +685,7 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
         kOffset = RotatePoint(rot, vecToOrbitCenterXY) * fOrbitRadius;
         orbitPos = orbitCenter + kOffset;
         ValidateFlightPathLocation(*aspRequest, orbitPos, fRadius);
-        fAverageZ += orbitPos.z;
+        faverageHeight += orbitPos.z;
         orbitLocationsA.Add(orbitPos);
 
         NiPoint3 vecToLocation = orbitPos - aspRequest->Start.Location.Location;
@@ -693,13 +693,13 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
         orbitLocationDistancesA.Add(sqrtf(vecToLocation.SqrXYLength()));
     }
 
-    fAverageZ *= 0.125f;
+    faverageHeight *= 0.125f;
     float fMinDistance = fRadius * 3.0f;
     uint32_t uiBestIndex = 0;
     for (uint32_t i = 0; i < orbitLocationsA.QSize(); ++i)
     {
-        if (fAverageZ > orbitLocationsA[i].z)
-            orbitLocationsA[i].z = fAverageZ;
+        if (faverageHeight > orbitLocationsA[i].z)
+            orbitLocationsA[i].z = faverageHeight;
         if (orbitLocationDistancesA[i] > fMinDistance)
             uiBestIndex = i;
     }
@@ -743,7 +743,7 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
         {
             BSScrapArray<NiPoint3> nodePositionsA(32);
             bool bLastTry = aspRequest->iOrbitDirection == 0;
-            bool bFailed;
+            bool bbuilderHadFailures;
             do
             {
                 BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount> spRequestCopy(new PathingRequestFlyOrbit(*aspRequest));
@@ -753,8 +753,8 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
                 {
                     spRequestCopy->SetGoalLocation(BSPathingLocation(orbitLocationsA[uiIndex], spRequestCopy->Start.Location.GetCell()));
                     BSScrapArray<NiPoint3> flightPositionsA(32);
-                    bFailed = GetFlightPositions(spRequestCopy, flightPositionsA, fRadius, movementAngle, uiIndex == uiStartIndex, bLastTry) && !bLastTry;
-                    if (!bFailed)
+                    bbuilderHadFailures = GetFlightPositions(spRequestCopy, flightPositionsA, fRadius, movementAngle, uiIndex == uiStartIndex, bLastTry) && !bLastTry;
+                    if (!bbuilderHadFailures)
                     {
                         for (uint32_t j = 0; j < flightPositionsA.QSize(); ++j)
                             nodePositionsA.Add(flightPositionsA[j]);
@@ -774,14 +774,14 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
                         spRequestCopy->SetStartLocation(spRequestCopy->Goal.Location);
                         uiIndex = NextOrbitIndex(uiIndex, iDirection, orbitLocationsA.QSize());
                     }
-                } while (!bFailed && uiIndex != uiStartIndex);
+                } while (!bbuilderHadFailures && uiIndex != uiStartIndex);
 
-                if (bFailed)
+                if (bbuilderHadFailures)
                 {
                     uiStartIndex = NextOrbitIndex(uiStartIndex, iDirection, orbitLocationsA.QSize());
                     bLastTry = uiStartIndex == uiBestIndex;
                 }
-            } while (bFailed);
+            } while (bbuilderHadFailures);
 
             aspRequest->SetGoalLocation(BSPathingLocation(nodePositionsA[nodePositionsA.QSize() - 1], aspRequest->Start.Location.GetCell()));
             aspSolution->CurrentPathingNodes.SetAllocSize(nodePositionsA.QSize() + 2);

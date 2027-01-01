@@ -216,8 +216,8 @@ struct Object {
 // Resets the value of every entry to 0.01.
 void BSShadowDirectionalLight_ResetShadowMapScale(Object* object)
 {
-    for (uint32_t i = 0; i < object->uiShadowMapCount; ++i) {
-        object->lShadowMapData_pBuffer[i].fUnitsPerTexel = 0.01f;
+    for (uint32_t uimap = 0; uimap < object->uiShadowMapCount; ++uimap) {
+        object->lShadowMapData_pBuffer[uimap].fUnitsPerTexel = 0.01f;
     }
 }
 

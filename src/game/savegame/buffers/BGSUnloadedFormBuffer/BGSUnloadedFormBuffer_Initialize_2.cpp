@@ -100,13 +100,13 @@ void BGSUnloadedFormBuffer::Initialize(char* apBuffer, unsigned int auiBufferSiz
                                        unsigned char aucVersion)
 {
     SIZE_TYPE eSizeType = GetSizeTypeForSize(auiBufferSize);
-    unsigned int uiSizeTypeSize = GetSizeTypeSize(eSizeType);
+    unsigned int uisizeTypeSize = GetSizeTypeSize(eSizeType);
     BGSSaveLoadUtilities::ScrapBuffer<4096> compressedBuffer(auiBufferSize);
     unsigned int uiCompressedSize =
         BGSSaveLoadUtilities::CompressBuffer(apBuffer, auiBufferSize, compressedBuffer, auiBufferSize);
-    unsigned int uiDataSize = uiCompressedSize ? uiCompressedSize : auiBufferSize;
+    unsigned int uidataSize = uiCompressedSize ? uiCompressedSize : auiBufferSize;
 
-    Buffer.AllocateBuffer(2 * uiSizeTypeSize + 2 + uiDataSize);
+    Buffer.AllocateBuffer(2 * uisizeTypeSize + 2 + uidataSize);
 
     char* pBufferCursor = Buffer.pBuffer;
     // Saved form header: form info byte (form type + size type), then the form version byte.
@@ -116,9 +116,9 @@ void BGSUnloadedFormBuffer::Initialize(char* apBuffer, unsigned int auiBufferSiz
     pHeader->kInfo.SetSizeType(eSizeType);
     pHeader->kInfo.SetFormType(aeFormType);
     pBufferCursor += 2;
-    SaveGameSizeToBuffer(pBufferCursor, uiDataSize, eSizeType);
-    pBufferCursor += uiSizeTypeSize;
+    SaveGameSizeToBuffer(pBufferCursor, uidataSize, eSizeType);
+    pBufferCursor += uisizeTypeSize;
     SaveGameSizeToBuffer(pBufferCursor, uiCompressedSize ? auiBufferSize : 0, eSizeType);
-    pBufferCursor += uiSizeTypeSize;
-    memcpy(pBufferCursor, uiCompressedSize ? compressedBuffer : apBuffer, uiDataSize);
+    pBufferCursor += uisizeTypeSize;
+    memcpy(pBufferCursor, uiCompressedSize ? compressedBuffer : apBuffer, uidataSize);
 }

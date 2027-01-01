@@ -755,12 +755,12 @@ void CombatBehaviorCoverAdvance::Enter()
         NiPoint3 targetVec = pattacker->data.Location - NiPoint3A(targetLocation);
         const float ftargetDistanceSquared = targetVec.Dot(targetVec);
 
-        const bool bTargetSuspected = pcombatController->pCombatState->bTargetKnown;
-        const bool bWithinDetectionRange = bTargetSuspected
+        const bool btargetKnown = pcombatController->pCombatState->bTargetKnown;
+        const bool bWithinDetectionRange = btargetKnown
             && ftargetDistanceSquared < pcombatController->pCombatInventory->fDetectionRange
                 * pcombatController->pCombatInventory->fDetectionRange;
 
-        const float fAdvanceRange = bTargetSuspected
+        const float fAdvanceRange = btargetKnown
             ? CombatAIFormulas::Interpolate(fCombatCoverAdvanceOptimalRangeMult.uValue.f,
                                             optimalRange.fMinRange, optimalRange.fMaxRange)
             : fCombatCoverAdvanceMinAdvanceDistanceMin.uValue.f;
@@ -820,12 +820,12 @@ void CombatBehaviorCoverAdvance::Enter()
                                       ftargetDistance * 0.5f
                                           + fCombatCoverAdvanceSearchCenterOffset.uValue.f)));
 
-                if (bTargetSuspected)
+                if (btargetKnown)
                 {
                     CombatHandlePtr<Actor> sptarget(GetCombatController()->GetTarget());
 
-                    const float fTargetHeading = sptarget->GetAimHeading();
-                    float fHeadingDelta = targetVec.GetZAngleFromVector() - fTargetHeading;
+                    const float ftargetAimHeading = sptarget->GetAimHeading();
+                    float fHeadingDelta = targetVec.GetZAngleFromVector() - ftargetAimHeading;
                     float fSearchDirection = 0.0f;
 
                     if (fHeadingDelta != 0.0f)
@@ -861,7 +861,7 @@ void CombatBehaviorCoverAdvance::Enter()
                     if (fHeadingDelta > fTargetAimAngle && fHeadingDelta < DEG_90_CombatBehaviorUseCover)
                     {
                         const float fSearchHeading =
-                            (fTargetAimAngle + DEG_90_CombatBehaviorUseCover) * fSearchDirection + fTargetHeading
+                            (fTargetAimAngle + DEG_90_CombatBehaviorUseCover) * fSearchDirection + ftargetAimHeading
                             + DEG_180_CombatBehaviorUseCover;
 
                         AddPathSearchArea(spPath,

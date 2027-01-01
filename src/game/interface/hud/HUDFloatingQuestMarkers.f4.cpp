@@ -864,10 +864,10 @@ void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerData(const HUDMarkerD
         }
         SetToHUDColor(bShowHUDWarningColor);
     }
-    const float alpha = CompassMarkerData.CalculateFloatingQuestMarkerAlpha();
+    const float falpha = CompassMarkerData.CalculateFloatingQuestMarkerAlpha();
     BSGFxDisplayObjectScopedUpdate displayInfo(*this);
     displayInfo.SetX(CompassMarkerData.MovieCoords.x);
     displayInfo.SetY(CompassMarkerData.MovieCoords.y);
-    displayInfo.SetAlpha(alpha);
+    displayInfo.SetAlpha(falpha);
 }
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerData

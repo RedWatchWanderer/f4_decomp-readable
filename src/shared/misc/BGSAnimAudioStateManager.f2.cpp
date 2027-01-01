@@ -254,17 +254,17 @@ ForEachResult BGSAnimAudioStateManager_lambda_0d39bfce_operator_call::operator()
     if (arspEntry->bActive) {
     bool hasFollowNode = arspEntry->NodeName.QLength() != 0;
     NiAVObject* p3D = rpRef->Get3D();
-    NiAVObject* pNode = hasFollowNode ? BSUtilities::GetObjectByName(p3D, arspEntry->NodeName, true, true) : 0;
+    NiAVObject* pnode3D = hasFollowNode ? BSUtilities::GetObjectByName(p3D, arspEntry->NodeName, true, true) : 0;
     float fDistSq = 0.0f;
     if (rpRef != TESObjectREFR_pPlayerRefr) {
-        const NiPoint3& rPos = pNode ? ((NiAVObjectData*)pNode)->WorldTranslate : rpRef->Location;
+        const NiPoint3& rPos = pnode3D ? ((NiAVObjectData*)pnode3D)->WorldTranslate : rpRef->Location;
         fDistSq = BSAudioManager_QInstance()->GetListenerDistanceSq(rPos);
     }
     if (arspEntry->bPlaying && fDistSq > arspEntry->fMaxDistanceSq) {
         BSSoundHandle_Stop(&arspEntry->Handle);
         arspEntry->bPlaying = false;
     } else if (!arspEntry->bPlaying && !(fDistSq > arspEntry->fMaxDistanceSq)) {
-        NiAVObject* pFollow = hasFollowNode ? pNode : p3D;
+        NiAVObject* pFollow = hasFollowNode ? pnode3D : p3D;
         if (pFollow) {
             BSISoundDescriptor* pDesc = arspEntry->pSound ? &arspEntry->pSound->Descriptor : 0;
             BSAudioManager_QInstance()->GetSoundHandle(arspEntry->Handle, *pDesc, sqrtf(fDistSq), 0x10, 0);

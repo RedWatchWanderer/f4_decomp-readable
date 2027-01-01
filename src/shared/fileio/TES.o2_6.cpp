@@ -58,14 +58,14 @@ static inline float floorFloat_1400fa0a0(float value)
 
 bool TES_GetLandNormal(TES* context, Position_1400fa0a0* aCoord, NiPoint3& aNormal, void* aFaceNormal)
 {
-    int gridX = (int)floorFloat_1400fa0a0(aCoord->x) >> 12;
-    int gridY = (int)floorFloat_1400fa0a0(aCoord->y) >> 12;
+    int icellX = (int)floorFloat_1400fa0a0(aCoord->x) >> 12;
+    int icellY = (int)floorFloat_1400fa0a0(aCoord->y) >> 12;
 
     aNormal.x = NiPoint3_ZERO;
     aNormal.y = NiPoint3_ZERO_y;
     aNormal.z = 1.0f;
 
-    TESObjectCELL* ptestcell = TES_GetGridCellCell(context, gridX, gridY, aFaceNormal);
+    TESObjectCELL* ptestcell = TES_GetGridCellCell(context, icellX, icellY, aFaceNormal);
     if (ptestcell != 0)
     {
         uint32_t kind = ptestcell->cCellState;
@@ -98,8 +98,8 @@ bool TES_GetLandColorAtPosition(void* self, NiPoint3* acoord, void* acolor)
     if (!(frac >= 0.0f)) {
         xf = xf - one;
     }
-    int cellX = (int)xf;
-    cellX = cellX >> 12;
+    int icellX = (int)xf;
+    icellX = icellX >> 12;
 
     float y = acoord->y;
     int yi = (int)y;
@@ -108,10 +108,10 @@ bool TES_GetLandColorAtPosition(void* self, NiPoint3* acoord, void* acolor)
     if (!(yfrac >= 0.0f)) {
         yf = yf - one;
     }
-    int cellY = (int)yf;
-    cellY = cellY >> 12;
+    int icellY = (int)yf;
+    icellY = icellY >> 12;
 
-    TESObjectCELL* ptestcell = TES_GetGridCellCell(self, cellX, cellY);
+    TESObjectCELL* ptestcell = TES_GetGridCellCell(self, icellX, icellY);
     if (ptestcell != 0) {
         int b = ptestcell->cCellState;
         if (b >= 3 && b <= 8) {
@@ -146,8 +146,8 @@ BSGeometry* TES::GetLandGeometry(const NiPoint3& acoord)
     float fracy = fy - ty;
     int iy;
     if (fracy >= 0.0f) iy = (int)ty; else iy = (int)(ty - 1.0f);
-    int cy = iy >> 12;
-    TESObjectCELL* ptestcell = TES_GetGridCellCell(this, cx, cy);
+    int icellY = iy >> 12;
+    TESObjectCELL* ptestcell = TES_GetGridCellCell(this, cx, icellY);
     if (!ptestcell) goto done;
     uint32_t k = ptestcell->cCellState;
     if (k < 3 || k > 8) goto done;
@@ -306,14 +306,14 @@ unsigned int TES::GetMaterialType(const NiPoint3& arCoord)
 
     bhkPickData_ctor_NiPoint3(&pickData, 0x60000, &corners[0], &corners[1]);
 
-    GlobalManager_1400fa880* manager = tes_2;
+    GlobalManager_1400fa880* tes = tes_2;
     pickData.CustomCollideLayers = 0x20006;
 
-    TESObjectCELL* database = manager->database;
+    TESObjectCELL* database = tes->database;
     if (!database)
     {
         uint32_t count = uGridsToLoad_uValue_str >> 1;
-        GridCell* instance = GridCellArray_Get(manager->provider, count, count);
+        GridCell* instance = GridCellArray_Get(tes->provider, count, count);
         database = instance->pCell;
     }
     if (database)

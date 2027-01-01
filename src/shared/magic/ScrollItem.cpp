@@ -168,9 +168,9 @@ void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* apFile, int32_t ch
 	{
 	case 'CDOM':
 		{
-			float remap = 0.0f;
-			TESFile_GetChunkData_uint(apFile, &remap, 4);
-			static_cast<TESModel*>(item)->colorRemapIndex = remap;
+			float fval = 0.0f;
+			TESFile_GetChunkData_uint(apFile, &fval, 4);
+			static_cast<TESModel*>(item)->colorRemapIndex = fval;
 		}
 		break;
 	case 'ATAD':

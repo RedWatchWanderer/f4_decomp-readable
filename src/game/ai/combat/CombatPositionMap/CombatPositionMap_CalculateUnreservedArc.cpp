@@ -249,22 +249,22 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
     if (pReservedActor) {
       if (pReservedActor != pActor && !Actor_IsInCombatWithActor(pActor, pReservedActor)) {
         NiPoint3 reservedPositionTargetVec = reservedPosition.Location - arTargetLocation;
-        float fDistanceSq = reservedPositionTargetVec.SqrXYLength();
+        float freservedPositionTargetDistanceSquared = reservedPositionTargetVec.SqrXYLength();
         if (Dot2(reservedPositionTargetVec, actorTargetVec) > 0.0f) {
           float fReach = reservedPosition.fRadius + fOuterDistance;
-          if (fDistanceSq < fReach * fReach) {
+          if (freservedPositionTargetDistanceSquared < fReach * fReach) {
             NiPoint3 side = actorTargetVec.UnitCross(NiPoint3::UNIT_Z);
             __declspec(align(16)) NiPoint3A actorVec;
             Subtract(actorVec, pActor->data.Location, reservedPosition.Location);
             bool bRight = Dot2(actorVec, side) > 0.0f;
             float fSign = bRight ? 1.0f : -1.0f;
-            float fReservedDistance = sqrtf(fDistanceSq);
-            float fAngle = reservedPositionTargetVec.GetZAngleFromVector() +
-                           reservedPosition.fRadius / fReservedDistance * fSign;
+            float freservedPositionTargetDistance = sqrtf(freservedPositionTargetDistanceSquared);
+            float freservedPositionAngle = reservedPositionTargetVec.GetZAngleFromVector() +
+                           reservedPosition.fRadius / freservedPositionTargetDistance * fSign;
             float fPad =
-                fReservedDistance < fInnerDistance - reservedPosition.fRadius ? fWidthAngle : fRadiusAngle;
+                freservedPositionTargetDistance < fInnerDistance - reservedPosition.fRadius ? fWidthAngle : fRadiusAngle;
             float fUnused;
-            float fArc = AngleDifference(fAngle, factorTargetAngle, fUnused) - fPad;
+            float fArc = AngleDifference(freservedPositionAngle, factorTargetAngle, fUnused) - fPad;
             if (bRight) {
               if (fArc < arfRightAngle)
                 arfRightAngle = fArc;
@@ -285,19 +285,19 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
           NiPoint3 lofTargetVec = reservedLOFLocation - arTargetLocation;
           float fInner = fInnerDistance - fHalfWidth;
           fInner *= fInner;
-          if (fDistanceSq > fInner || lofTargetVec.Dot(lofTargetVec) > fInner) {
+          if (freservedPositionTargetDistanceSquared > fInner || lofTargetVec.Dot(lofTargetVec) > fInner) {
             NiPoint3 lofVec = reservedLOFLocation - reservedPosition.Location;
-            float fLengthSq = lofVec.SqrXYLength();
-            float fInvLengthSq = 1.0f / fLengthSq;
+            float flofVecLengthSquared = lofVec.SqrXYLength();
+            float flofVecLengthSquaredInverse = 1.0f / flofVecLengthSquared;
             NiPoint3 toTarget = -reservedPositionTargetVec;
             float fDot = Dot2(toTarget, lofVec);
             float fSegmentDistanceSq;
             if (fDot < 0.0f)
               fSegmentDistanceSq = (reservedPosition.Location - arTargetLocation).SqrXYLength();
-            else if (fDot > fLengthSq)
+            else if (fDot > flofVecLengthSquared)
               fSegmentDistanceSq = lofTargetVec.SqrXYLength();
             else
-              fSegmentDistanceSq = reservedPositionTargetVec.SqrXYLength() - fDot * fDot * fInvLengthSq;
+              fSegmentDistanceSq = reservedPositionTargetVec.SqrXYLength() - fDot * fDot * flofVecLengthSquaredInverse;
             float fReach = fHalfWidth + fOuterDistance;
             if (fSegmentDistanceSq < fReach * fReach) {
               NiPoint3 side = lofVec.UnitCross(NiPoint3::UNIT_Z);
@@ -310,31 +310,31 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
               offset.y = side.y * fHalfWidth * fSign;
               offset.z = side.z * fHalfWidth * fSign;
               NiPoint3 lofStart = reservedPosition.Location + offset;
-              NiPoint3 startTargetVec = arTargetLocation - lofStart;
+              NiPoint3 reservedPositionOffsetTargetVec = arTargetLocation - lofStart;
               bool bTargetSide = CrossXYDot(reservedPositionTargetVec, NiPoint3::UNIT_Z, lofVec) > 0.0f;
               bool bFar = bTargetSide == blofPerpDirection;
               float fCircle = bFar ? fOuterDistance : fInnerDistance;
-              float fB = Dot2(startTargetVec, lofVec);
-              float fC = startTargetVec.SqrXYLength();
-              float fDisc = (fB * fB * fInvLengthSq - fC + fCircle * fCircle) * fInvLengthSq;
+              float fB = Dot2(reservedPositionOffsetTargetVec, lofVec);
+              float fC = reservedPositionOffsetTargetVec.SqrXYLength();
+              float fDisc = (fB * fB * flofVecLengthSquaredInverse - fC + fCircle * fCircle) * flofVecLengthSquaredInverse;
               if (!(fDisc > 0.0f))
                 fDisc = 0.0f;
-              float fRoot = sqrtf(fDisc);
-              fB *= fInvLengthSq;
-              bool bToward = actorTargetVec.x * lofVec.x + actorTargetVec.y * lofVec.y > 0.0f;
-              bool bLeft = bToward != blofPerpDirection;
-              if (bToward)
-                fB += fRoot;
+              float fdist = sqrtf(fDisc);
+              fB *= flofVecLengthSquaredInverse;
+              bool blofDirection = actorTargetVec.x * lofVec.x + actorTargetVec.y * lofVec.y > 0.0f;
+              bool bangleDirection = blofDirection != blofPerpDirection;
+              if (blofDirection)
+                fB += fdist;
               else
-                fB -= fRoot;
+                fB -= fdist;
               NiPoint3 lofIntersectionVec = lofVec * fB;
               lofIntersectionVec = lofStart + lofIntersectionVec;
               lofIntersectionVec -= arTargetLocation;
               float fSide;
               float fArc = AngleDifference(VectorAngle(lofIntersectionVec, factorTargetAngle), factorTargetAngle, fSide);
               fArc =
-                  (static_cast<int>(bLeft) == static_cast<int>(fSide < 0.0f) ? -1.0f : 1.0f) * fArc - fRadiusAngle;
-              if (!bLeft) {
+                  (static_cast<int>(bangleDirection) == static_cast<int>(fSide < 0.0f) ? -1.0f : 1.0f) * fArc - fRadiusAngle;
+              if (!bangleDirection) {
                 if (fArc < arfRightAngle)
                   arfRightAngle = fArc;
               } else if (fArc < arfLeftAngle)

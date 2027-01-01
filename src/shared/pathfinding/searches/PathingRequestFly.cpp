@@ -263,16 +263,16 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
         uint32_t formID;
         stream.ReadFormID(&formID);
         TESForm* pform = TESForm_GetFormByNumericID(formID);
-        TESObjectREFR* actor = NULL;
+        TESObjectREFR* pRef = NULL;
         if (pform) {
-            actor = PathingFlyAsActor(pform);
+            pRef = PathingFlyAsActor(pform);
         }
         uint32_t handle;
-        if (actor && (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(actor) + 0x28) & 0x3FF) == 0) {
+        if (pRef && (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(pRef) + 0x28) & 0x3FF) == 0) {
             handle = BSUntypedPointerHandle_21_5_hNull;
         } else {
             uint32_t made;
-            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, actor);
+            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, pRef);
             handle = made;
         }
         *reinterpret_cast<uint32_t*>(self + 0x140) = handle;

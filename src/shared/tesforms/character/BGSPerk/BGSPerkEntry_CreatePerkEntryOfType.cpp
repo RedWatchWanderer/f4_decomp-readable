@@ -77,20 +77,20 @@ public:
 
 BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t aePerkEntryType, BGSPerk* apParent)
 {
-    BGSPerkEntry* entry = 0;
+    BGSPerkEntry* pretVal = 0;
     switch (aePerkEntryType)
     {
     case PERK_ENTRY_TYPE_QUEST:
-        entry = new BGSQuestPerkEntry;
+        pretVal = new BGSQuestPerkEntry;
         break;
     case PERK_ENTRY_TYPE_ABILITY:
-        entry = new BGSAbilityPerkEntry;
+        pretVal = new BGSAbilityPerkEntry;
         break;
     case PERK_ENTRY_TYPE_ENTRY_POINT:
-        entry = new BGSEntryPointPerkEntry;
+        pretVal = new BGSEntryPointPerkEntry;
         break;
     }
-    if (entry)
-        entry->Initialize(apParent);
-    return entry;
+    if (pretVal)
+        pretVal->Initialize(apParent);
+    return pretVal;
 }

@@ -357,9 +357,9 @@ void CombatInventory::Init()
     BGSObjectInstanceT<TESObjectWEAP> kUnarmed = static_cast<CombatActor*>(pattacker)->Actor_GetUnarmedWeapon();
     AddItem(kUnarmed);
 
-    BGSEquipSlot* pSlot = OneHandBlockEquipSlot_pForm;
-    if (pSlot && TESRace_QCanUseMeleeWeapons(pattacker->pRace))
-        AddItem(new CombatInventoryItemOneHandedBlock(kUnarmed.pObject, 1.0f, 0.0f), pSlot);
+    BGSEquipSlot* ponehandBlockEquipSlot = OneHandBlockEquipSlot_pForm;
+    if (ponehandBlockEquipSlot && TESRace_QCanUseMeleeWeapons(pattacker->pRace))
+        AddItem(new CombatInventoryItemOneHandedBlock(kUnarmed.pObject, 1.0f, 0.0f), ponehandBlockEquipSlot);
 
     DetermineEquipment();
     Actor_ResetDamagePerSecond(pattacker, 0);

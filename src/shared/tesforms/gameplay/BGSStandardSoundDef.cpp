@@ -786,17 +786,17 @@ uint32_t BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add(IDArray* array, BSReso
     arFunctor.allocator = array;
     arFunctor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
-    uint32_t result = array->base.AddUninitialized(
+    uint32_t iindex = array->base.AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(arFunctor), iAllocSize,
         sizeof(BSResource::ID));
 
-    BSResource::ID* ploc = static_cast<BSResource::ID*>(array->data) + result;
+    BSResource::ID* ploc = static_cast<BSResource::ID*>(array->data) + iindex;
     if (ploc != nullptr) {
         ploc->uiFile = amValue->uiFile;
         ploc->uiExt = amValue->uiExt;
         ploc->uiDir = amValue->uiDir;
     }
-    return result;
+    return iindex;
 }
 
 // @f4 0x1404c2b40  bscore/BSTArray.inl:602

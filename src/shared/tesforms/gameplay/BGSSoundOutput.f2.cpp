@@ -116,14 +116,14 @@ void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Dynami
       key->set(time, level);
     ++value;
   }
-  float finalValue = shape.release[3] * 0.01f;
+  float ffadeOutEndVolume = shape.release[3] * 0.01f;
   float end = shape.releaseEnd;
   if (CurveKey *key = arAttenCurveA.reserveKey())
-    key->set(end, finalValue);
-  if (finalValue > 0.0f && fAbsoluteMaxDistC > shape.releaseEnd) {
+    key->set(end, ffadeOutEndVolume);
+  if (ffadeOutEndVolume > 0.0f && fAbsoluteMaxDistC > shape.releaseEnd) {
     float endTime = fAbsoluteMaxDistC;
     if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
-      key->set(endTime, finalValue);
+      key->set(endTime, ffadeOutEndVolume);
   }
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve

@@ -227,7 +227,7 @@ bool CombatPathBuilderUtilities::SmoothPath(CombatPathBuilder* apBuilder,
                                             const BSScrapArray<BSFastNavmeshEdgeHandle>& arLinkArray,
                                             unsigned int auiStartIndex, unsigned int auiEndIndex)
 {
-    bool bResult = true;
+    bool bresult = true;
     if (auiEndIndex >= auiStartIndex &&
         !static_cast<bool>((static_cast<unsigned int>(apBuilder->spRequest->Flags.Flags) >> 18) & 1) &&
         bCombatPathSmoothing.uValue.b) {
@@ -239,12 +239,12 @@ bool CombatPathBuilderUtilities::SmoothPath(CombatPathBuilder* apBuilder,
         for (unsigned int i = auiStartIndex; i < auiEndIndex; ++i)
             linkArray.Add(arLinkArray[i]);
 
-        bResult = SmoothPath(apBuilder, arNodeArray, nodeArray, linkArray);
+        bresult = SmoothPath(apBuilder, arNodeArray, nodeArray, linkArray);
     } else {
         for (unsigned int i = auiStartIndex; i < auiEndIndex + 1; ++i) {
             BSPathingLocation location(arNodeArray[i]);
             apBuilder->spSolution->CurrentPathingNodes.Add(location, NiPoint3::ZERO);
         }
     }
-    return bResult;
+    return bresult;
 }

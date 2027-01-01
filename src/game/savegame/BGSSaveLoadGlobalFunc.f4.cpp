@@ -258,7 +258,7 @@ bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiAVObject*& aprObj
     {
         unsigned int uiFormID = 0;
         apLoadGameBuffer->LoadFormID(uiFormID);
-        TESObjectREFR* pRef = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uiFormID));
+        TESObjectREFR* pobjectReference = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(uiFormID));
         BSFixedString childName;
         apLoadGameBuffer->LoadStringA(childName);
         int itemCount = 0;
@@ -266,9 +266,9 @@ bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiAVObject*& aprObj
         int index = 0;
         apLoadGameBuffer->LoadDataEndian(&index, 4, 4);
 
-        if (pRef)
+        if (pobjectReference)
         {
-            NiAVObject* p3D = pRef->Get3D();
+            NiAVObject* p3D = pobjectReference->Get3D();
             if (p3D)
             {
                 if (index < 0)
@@ -279,7 +279,7 @@ bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiAVObject*& aprObj
                 {
                     // Find the one child of the root with the saved name, then the saved object under it.
                     bool bUnique = true;
-                    NiAVObject* pFound = 0;
+                    NiAVObject* pfirstChild = 0;
                     NiNode* pNode = p3D->IsNode();
                     if (pNode)
                     {
@@ -288,18 +288,18 @@ bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiAVObject*& aprObj
                             NiAVObject* pChild = pNode->GetAt(i);
                             if (pChild && pChild->m_name == childName)
                             {
-                                if (pFound)
+                                if (pfirstChild)
                                     bUnique = false;
-                                pFound = pChild;
+                                pfirstChild = pChild;
                             }
                         }
                     }
                     if (!bUnique)
                         aprObject = 0;
-                    else if (pFound)
+                    else if (pfirstChild)
                     {
-                        if (GetObjectCountInSceneGraph(pFound, aIgnoreDecal, aIgnoreSkinnedDecal) == itemCount)
-                            aprObject = GetObjectByIndexInSceneGraph(pFound, index, aIgnoreDecal, aIgnoreSkinnedDecal);
+                        if (GetObjectCountInSceneGraph(pfirstChild, aIgnoreDecal, aIgnoreSkinnedDecal) == itemCount)
+                            aprObject = GetObjectByIndexInSceneGraph(pfirstChild, index, aIgnoreDecal, aIgnoreSkinnedDecal);
                         else
                             aprObject = 0;
                     }
@@ -407,39 +407,39 @@ void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer,
       apObject ? TESObjectREFR_FindReferenceFor3D(const_cast<NiAVObject *>(apObject)) : 0;
   bool valid = pobjectReference && ValidReference(pobjectReference);
   int itemCount = -1, index = -1;
-  NiAVObject *first = 0;
-  int rootIndex = pobjectReference ? GetObjectIndexInSceneGraph(pobjectReference->Get3D(), apObject, true, true) : -1;
-  if (rootIndex > 0) {
-    first = const_cast<NiAVObject *>(apObject);
-    NiAVObject *root = pobjectReference->Get3D();
-    while (first) {
-      NiNode *parent = first->m_pkParent;
-      if (parent == root) {
-        SceneName firstName(BSFixedString_QString(&first->m_kName));
-        for (unsigned i = 0; i < parent->m_kChildren_m_usSize; ++i) {
-          NiAVObject *sibling = parent->m_kChildren_m_pBase[i];
-          if (sibling && sibling != first &&
+  NiAVObject *pfirstChild = 0;
+  int fromRootId = pobjectReference ? GetObjectIndexInSceneGraph(pobjectReference->Get3D(), apObject, true, true) : -1;
+  if (fromRootId > 0) {
+    pfirstChild = const_cast<NiAVObject *>(apObject);
+    NiAVObject *p3d = pobjectReference->Get3D();
+    while (pfirstChild) {
+      NiNode *pparent = pfirstChild->m_pkParent;
+      if (pparent == p3d) {
+        SceneName firstName(BSFixedString_QString(&pfirstChild->m_kName));
+        for (unsigned i = 0; i < pparent->m_kChildren_m_usSize; ++i) {
+          NiAVObject *sibling = pparent->m_kChildren_m_pBase[i];
+          if (sibling && sibling != pfirstChild &&
               sibling->m_kName.pData == firstName.pData) {
-            first = 0;
+            pfirstChild = 0;
             break;
           }
         }
         break;
       }
-      first = parent;
+      pfirstChild = pparent;
     }
-    if (first) {
-      itemCount = GetObjectCountInSceneGraph_NiAVObject_bool(first, aIgnoreDecal, aIgnoreSkinnedDecal);
-      index = GetObjectIndexInSceneGraph(first, apObject, aIgnoreDecal, aIgnoreSkinnedDecal);
+    if (pfirstChild) {
+      itemCount = GetObjectCountInSceneGraph_NiAVObject_bool(pfirstChild, aIgnoreDecal, aIgnoreSkinnedDecal);
+      index = GetObjectIndexInSceneGraph(pfirstChild, apObject, aIgnoreDecal, aIgnoreSkinnedDecal);
     }
     valid &= itemCount >= 0 && index >= 0;
   } else {
-    valid &= rootIndex == 0;
+    valid &= fromRootId == 0;
   }
   apSaveGameBuffer->Save(&valid, sizeof(valid), aiUnusuedMetaDataArg);
   if (valid) {
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pobjectReference, aiUnusuedMetaDataArg);
-    SceneName str(first ? BSFixedString_QString(&first->m_kName) : "");
+    SceneName str(pfirstChild ? BSFixedString_QString(&pfirstChild->m_kName) : "");
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&str), aiUnusuedMetaDataArg);
     apSaveGameBuffer->Save(&itemCount, sizeof(itemCount), aiUnusuedMetaDataArg);
     apSaveGameBuffer->Save(&index, sizeof(index), aiUnusuedMetaDataArg);

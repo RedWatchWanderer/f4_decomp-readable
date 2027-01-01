@@ -189,10 +189,10 @@ BSSceneGraph::BSSceneGraph(const char* apSceneGraphName, bool abMenuSceneGraph, 
     BSsprintf(message, 512, "%sRoot Node", apSceneGraphName);
     NiObjectNET_SetName_2(this, BSFixedString(message));
 
-    NiNode* pCameraNode = new (MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true)) NiNode(0);
+    NiNode* pcameraRoot = new (MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true)) NiNode(0);
     BSsprintf(message, 512, "%sRoot CameraNode", apSceneGraphName);
-    NiObjectNET_SetName_2(pCameraNode, BSFixedString(message));
-    NiNode::AttachChild(pCameraNode, true);
+    NiObjectNET_SetName_2(pcameraRoot, BSFixedString(message));
+    NiNode::AttachChild(pcameraRoot, true);
 
     if (apCamera)
     {

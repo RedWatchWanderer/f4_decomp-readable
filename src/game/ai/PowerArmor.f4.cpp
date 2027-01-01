@@ -911,26 +911,26 @@ class TESObjectARMO : public TESBoundObject
 // src: PC_PDB_2019 0x1409cb8b0
 void PowerArmor::ReEquipArmor(Actor& arWearer)
 {
-    TESObjectARMO* pArmor = GetPowerArmorArmorObject(arWearer, false);
+    TESObjectARMO* parmor = GetPowerArmorArmorObject(arWearer, false);
     PACKAGE_OBJECT_TYPE eout;
-    if (arWearer.HasObjects(pArmor, POTYPE_NONE, 1, 0, eout))
+    if (arWearer.HasObjects(parmor, POTYPE_NONE, 1, 0, eout))
     {
-        BSTSmartPointer<ExtraDataList> spExtra;
-        spExtra = const_cast<ExtraDataList*>(GetInventoryObjectFirstStackExtra(arWearer, *pArmor));
-        TESObjectREFR::RemoveItemData data(pArmor, 1);
+        BSTSmartPointer<ExtraDataList> sporiginalFrameExtra;
+        sporiginalFrameExtra = const_cast<ExtraDataList*>(GetInventoryObjectFirstStackExtra(arWearer, *parmor));
+        TESObjectREFR::RemoveItemData data(parmor, 1);
         data.StackDataA.Add(0);
         arWearer.RemoveItem(data);
-        pArmor = GetPowerArmorArmorObject(arWearer, true);
-        spExtra->SetUniqueID(0, 0);
-        arWearer.AddInventoryItem(pArmor, spExtra, 1, 0, 0, 0);
+        parmor = GetPowerArmorArmorObject(arWearer, true);
+        sporiginalFrameExtra->SetUniqueID(0, 0);
+        arWearer.AddInventoryItem(parmor, sporiginalFrameExtra, 1, 0, 0, 0);
         BGSInventoryItem::FindEquippedStackFunctor findEquippedStack;
         BGSInventoryItem::SetFlagFunctor setShouldEquip(BGSInventoryItem::Stack::INV_SHOULD_EQUIP, true);
-        arWearer.FindAndWriteStackDataForInventoryItem(pArmor, findEquippedStack, setShouldEquip, CompareObjectFormTypes, true);
+        arWearer.FindAndWriteStackDataForInventoryItem(parmor, findEquippedStack, setShouldEquip, CompareObjectFormTypes, true);
         {
-            BGSObjectInstance instance(reinterpret_cast<TESForm*>(pArmor), 0);
+            BGSObjectInstance instance(reinterpret_cast<TESForm*>(parmor), 0);
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, instance, 0, 1, 0, false, false, true, false, false);
         }
-        arWearer.SetEquipStateLocked(pArmor, true);
+        arWearer.SetEquipStateLocked(parmor, true);
         arWearer.ForEachInventoryItem(ReEquipArmorItemFunctor(arWearer));
     }
     else
@@ -1074,12 +1074,12 @@ namespace PowerArmor
         if (!pcoreLaunchWeapon)
             return;
 
-        TESAmmo* pAmmo = pcoreLaunchWeapon->pAmmo;
+        TESAmmo* pcoreAmmo = pcoreLaunchWeapon->pAmmo;
         BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, BGSObjectInstanceT<TESObjectWEAP>(pcoreLaunchWeapon),
                                   0, 1, 0, false, false, false, false, false);
         TESObjectWEAP::Fire(BGSObjectInstanceT<TESObjectWEAP>(pcoreLaunchWeapon), &arWearer,
                             arWearer.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(pcoreLaunchWeapon)),
-                            pAmmo, 0);
+                            pcoreAmmo, 0);
 
         const ActorValueInfo& rBattery = *BSTSingletonImplicit<ActorValue>::QInstance().pPowerArmorBattery;
         const ActorValueInfo& rDamageValue = *BSTSingletonImplicit<ActorValue>::QInstance().pPowerArmorBattery;
@@ -4444,29 +4444,29 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
         pPreload = static_cast<ExtraAnimGraphPreload*>(pExtraList->ExtraData.GetExtraData(EXTRA_ANIM_GRAPH_PRELOAD));
     }
 
-    char cState = arWearer.spExtraList.pPtr->GetPowerArmorState();
-    if (cState >= 3 && (int)((arWearer.uiUnknown0C >> 1) & 7) >= 3)
+    char state = arWearer.spExtraList.pPtr->GetPowerArmorState();
+    if (state >= 3 && (int)((arWearer.uiUnknown0C >> 1) & 7) >= 3)
     {
         arWearer.DrawWeaponMagicHands(false);
     }
-    else if (cState >= 3 && static_cast<ActorState&>(arWearer).DoGetAnimationSpeed() > 5.0f)
+    else if (state >= 3 && static_cast<ActorState&>(arWearer).DoGetAnimationSpeed() > 5.0f)
     {
         arWearer.StopMoving(1.0f);
     }
-    else if (cState == 3)
+    else if (state == 3)
     {
         if (sparmorFurniture->UnknownVirtual468())
             SwitchFromPowerArmorFurnitureLoaded(arWearer, kProcessValue4);
     }
-    else if (cState == 5)
+    else if (state == 5)
     {
         if (!pPreload && arWearer.UnknownVirtual468() && arWearer.HasAnimationGraphManager()
             && !(arWearer.uiUnknown0C & 0xC0000)
             && (&arWearer != TESObjectREFR_pPlayerRefr || pPlayer_2->UnknownVirtual470()))
         {
-            AIProcess* pProcess = arWearer.pCurrentProcess;
-            if (pProcess && pProcess->AreInitialSubGraphsLoaded(arWearer, kIOPriority7)
-                && (pProcess->ucProcessLevel >= kProcessMiddleHigh || !pProcess->GetAll3DUpdateFlags()))
+            AIProcess* pproc = arWearer.pCurrentProcess;
+            if (pproc && pproc->AreInitialSubGraphsLoaded(arWearer, kIOPriority7)
+                && (pproc->ucProcessLevel >= kProcessMiddleHigh || !pproc->GetAll3DUpdateFlags()))
             {
                 if (&arWearer == TESObjectREFR_pPlayerRefr || IsExitLocationClear(arWearer, 0))
                 {
@@ -4481,7 +4481,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
             }
         }
     }
-    else if (cState == 4)
+    else if (state == 4)
     {
         if (!pPreload || pPreload->IsFinishedLoading())
         {
@@ -5056,7 +5056,7 @@ void DoActorToFurnitureSwap(Actor &arWearer, TESObjectREFR &arFurniture,
                             PROCESS_TYPE aProcessTypeOverride) {
   PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(
       true, false);
-  int process = aProcessTypeOverride == PROCESS_NONE ? Actor_GetProcessLevel(&arWearer)
+  int wearerProcessLevel = aProcessTypeOverride == PROCESS_NONE ? Actor_GetProcessLevel(&arWearer)
                                                      : aProcessTypeOverride;
   arFurniture.spExtraList->Remove(0x35);
   arWearer.spExtraList->Remove(0xd4);
@@ -5078,7 +5078,7 @@ void DoActorToFurnitureSwap(Actor &arWearer, TESObjectREFR &arFurniture,
   }
   if (TESObjectARMO *armor = PowerArmor_GetPowerArmorArmorObject(arWearer, false)) {
     TransferWornArmorToFurniture(&arFurniture, arWearer, *armor);
-    if (process < 2)
+    if (wearerProcessLevel < 2)
       TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(TaskQueueInterface_pInstance, &arFurniture, false, 0, false, true);
     arWearer.methods()->SetEquipStateLocked(&arWearer, armor, false);
     {
@@ -5092,7 +5092,7 @@ void DoActorToFurnitureSwap(Actor &arWearer, TESObjectREFR &arFurniture,
   }
   ExtraDataList_SetPowerArmorRace(arWearer.spExtraList, 0);
   Actor_ReEquipAll(&arWearer);
-  if (process < 2) {
+  if (wearerProcessLevel < 2) {
     AIProcess_Set3DUpdateFlag(arWearer.pCurrentProcess, RESET_SKELETON | RESET_HAVOK | RESET_KEEP_HEAD);
   }
   PowerArmor_RepositionFurnitureOnExit(arWearer, arFurniture);
@@ -5572,61 +5572,61 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
     if (!phitref || !ExtraDataList_GetPowerArmorRace(phitref->spExtraList.pPtr) || !arEvent.bUsesHitData)
         return BSEventNotifyControl_Continue;
 
-    PowerArmorActor* pActor = phitref->cFormType == ACHR_ID ? static_cast<PowerArmorActor*>(phitref) : nullptr;
-    if (pActor)
+    PowerArmorActor* phitActor = phitref->cFormType == ACHR_ID ? static_cast<PowerArmorActor*>(phitref) : nullptr;
+    if (phitActor)
     {
         NiPointer<TESObjectREFR> spsourceRef;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSource = arEvent.kHitData.hSourceRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSource, spsourceRef);
-        Explosion* pExplosion = spsourceRef.m_pObject ? reinterpret_cast<ExplosionCastable*>(spsourceRef.m_pObject)->IsExplosion() : nullptr;
+        Explosion* pexplosion = spsourceRef.m_pObject ? reinterpret_cast<ExplosionCastable*>(spsourceRef.m_pObject)->IsExplosion() : nullptr;
 
         bPreventsDamage = reinterpret_cast<KeywordFormReader*>(static_cast<IKeywordFormBase*>(phitref))->HasKeyword(PowerArmor_GetPreventArmorDamageKeyword(), nullptr);
 
-        if (pExplosion)
+        if (pexplosion)
         {
-            BGSBodyPartData* pBodyPartData = pActor->Actor_GetBodyPartData();
-            const BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>* pLimbs = pExplosion->GetAffectedLimbArray(pActor);
-            if (pBodyPartData && pLimbs)
+            BGSBodyPartData* pbodyPartData = phitActor->Actor_GetBodyPartData();
+            const BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>* pLimbs = pexplosion->GetAffectedLimbArray(phitActor);
+            if (pbodyPartData && pLimbs)
             {
                 ExplodedLimbIterator kIter(pLimbs->size == 0 ? 0 : static_cast<const Explosion::ExplodedLimb*>(pLimbs->data));
                 ExplodedLimbIterator kEnd(pLimbs->size == 0 ? 0 : static_cast<const Explosion::ExplodedLimb*>(pLimbs->data) + pLimbs->size);
                 for (; kIter != kEnd; ++kIter)
                 {
-                    BGSBodyPart* pBodyPart = pBodyPartData->GetBodyPart((*kIter).eLimb);
-                    BGSBodyPart* pInternalPart = PowerArmor::GetInternalBodyPartForDamage(pActor, pBodyPartData->GetBodyPart((*kIter).eLimb));
-                    if (pInternalPart)
+                    BGSBodyPart* pBodyPart = pbodyPartData->GetBodyPart((*kIter).eLimb);
+                    BGSBodyPart* pinternalBodyPart = PowerArmor::GetInternalBodyPartForDamage(phitActor, pbodyPartData->GetBodyPart((*kIter).eLimb));
+                    if (pinternalBodyPart)
                     {
-                        ActorValueInfo* pActorValue = pInternalPart->Data.pActorValue;
+                        ActorValueInfo* pActorValue = pinternalBodyPart->Data.pActorValue;
                         if (pActorValue && pActorValue->eAVType == ActorValue_AVType::CONDITION)
                         {
                             float fDamage = arEvent.kHitData.fHealthDamage;
                             if (fDamage > 0.0f)
                             {
-                                unsigned char cHealthPercent = pInternalPart->Data.cHealthPercent;
+                                unsigned char cHealthPercent = pinternalBodyPart->Data.cHealthPercent;
                                 ActorValue& rActorValues = BSTSingletonImplicit<ActorValue>::QInstance();
-                                float fBaseHealth = reinterpret_cast<ActorValueReader*>(static_cast<ActorValueOwner*>(pActor))->GetBaseActorValue(*rActorValues.pHealth);
+                                float fBaseHealth = reinterpret_cast<ActorValueReader*>(static_cast<ActorValueOwner*>(phitActor))->GetBaseActorValue(*rActorValues.pHealth);
                                 float fconditionPercent = fDamage / (fBaseHealth * (cHealthPercent * 0.01f)) * 100.0f;
 
                                 TESObjectREFR* pcauseref = arEvent.GetCause();
-                                Actor* pSourceActor = nullptr;
+                                Actor* pcauseActor = nullptr;
                                 if (pcauseref)
-                                    pSourceActor = pcauseref->cFormType == ACHR_ID ? static_cast<Actor*>(pcauseref) : nullptr;
+                                    pcauseActor = pcauseref->cFormType == ACHR_ID ? static_cast<Actor*>(pcauseref) : nullptr;
                                 BGSObjectInstance causeInstance(pcauseref, nullptr);
-                                BGSObjectInstance unarmedInstance(pSourceActor ? static_cast<PowerArmorActor*>(pSourceActor)->Actor_GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon, nullptr));
+                                BGSObjectInstance unarmedInstance(pcauseActor ? static_cast<PowerArmorActor*>(pcauseActor)->Actor_GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon, nullptr));
                                 const BGSObjectInstance* pWeapon = arEvent.kHitData.Weapon.pObject ? &arEvent.kHitData.Weapon : &unarmedInstance;
-                                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_4, pActor, &causeInstance, pWeapon, &fconditionPercent);
-                                if (pSourceActor)
+                                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_4, phitActor, &causeInstance, pWeapon, &fconditionPercent);
+                                if (pcauseActor)
                                 {
-                                    BGSObjectInstance targetInstance(pActor, nullptr);
-                                    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_115, pSourceActor, &targetInstance, pWeapon, &fconditionPercent);
+                                    BGSObjectInstance targetInstance(phitActor, nullptr);
+                                    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_115, pcauseActor, &targetInstance, pWeapon, &fconditionPercent);
                                 }
-                                pActor->Actor_ModActorValue_Actor_ActorValueOwner_2(AVM_DAMAGE, *pActorValue, -fconditionPercent, pSourceActor);
+                                phitActor->Actor_ModActorValue_Actor_ActorValueOwner_2(AVM_DAMAGE, *pActorValue, -fconditionPercent, pcauseActor);
                             }
                         }
                     }
                     else if (!bPreventsDamage)
                     {
-                        DamageExternalLimb(*pActor, arEvent.kHitData, *pBodyPart);
+                        DamageExternalLimb(*phitActor, arEvent.kHitData, *pBodyPart);
                     }
                 }
             }
@@ -5636,13 +5636,13 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
             int eLimb = arEvent.kHitData.eDamageLimb;
             if (eLimb != 17 && eLimb != -1)
             {
-                BGSBodyPartData* pBodyPartData = pActor->Actor_GetBodyPartData();
-                BGSBodyPart* pBodyPart = pBodyPartData ? pBodyPartData->GetBodyPart(eLimb) : nullptr;
-                BGSBodyPart* pInternalPart = PowerArmor::GetInternalBodyPartForDamage(pActor, pBodyPart);
-                if (pInternalPart)
+                BGSBodyPartData* pbodyPartData = phitActor->Actor_GetBodyPartData();
+                BGSBodyPart* pBodyPart = pbodyPartData ? pbodyPartData->GetBodyPart(eLimb) : nullptr;
+                BGSBodyPart* pinternalBodyPart = PowerArmor::GetInternalBodyPartForDamage(phitActor, pBodyPart);
+                if (pinternalBodyPart)
                 {
-                    ActorValueInfo* pActorValue = pInternalPart->Data.pActorValue;
-                    if (pActorValue && pActorValue->eAVType == ActorValue_AVType::CONDITION)
+                    ActorValueInfo* pinternalLimbCondition = pinternalBodyPart->Data.pActorValue;
+                    if (pinternalLimbCondition && pinternalLimbCondition->eAVType == ActorValue_AVType::CONDITION)
                     {
                         float flimbDamage = arEvent.kHitData.fLimbDamage;
                         const BGSObjectInstance& rHitWeapon = arEvent.kHitData.Weapon;
@@ -5653,18 +5653,18 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                         BGSObjectInstance aggressorInstance(pAggressor, nullptr);
                         BGSObjectInstance unarmedInstance(pAggressor ? static_cast<PowerArmorActor*>(pAggressor)->Actor_GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon, nullptr));
                         const BGSObjectInstance* pWeapon = rHitWeapon.pObject ? &rHitWeapon : &unarmedInstance;
-                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_4, pActor, &aggressorInstance, pWeapon, &flimbDamage);
+                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_4, phitActor, &aggressorInstance, pWeapon, &flimbDamage);
                         if (Actor* pAggressorRef = spaggressor.m_pObject)
                         {
-                            BGSObjectInstance targetInstance(pActor, nullptr);
+                            BGSObjectInstance targetInstance(phitActor, nullptr);
                             BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_115, pAggressorRef, &targetInstance, pWeapon, &flimbDamage);
                         }
-                        pActor->Actor_ModActorValue_Actor_ActorValueOwner_2(AVM_DAMAGE, *pActorValue, -flimbDamage, spaggressor.m_pObject);
+                        phitActor->Actor_ModActorValue_Actor_ActorValueOwner_2(AVM_DAMAGE, *pinternalLimbCondition, -flimbDamage, spaggressor.m_pObject);
                     }
                 }
                 else if (pBodyPart && !bPreventsDamage)
                 {
-                    DamageExternalLimb(*pActor, arEvent.kHitData, *pBodyPart);
+                    DamageExternalLimb(*phitActor, arEvent.kHitData, *pBodyPart);
                 }
             }
         }
@@ -5905,8 +5905,8 @@ BSContainer::ForEachResult PowerArmor_lambda_9e61a92d_operator_call(EquipStackVi
     BGSObjectInstance* pInstance = arSelf.rpInstance;
     bool bVisit = true;
     if (pInstance && (pInstance != &arSelf.rIgnoredInstance || arSelf.rpIgnoredStack != &arStack)) {
-        TESObjectARMO* pArmor = arSelf.rpArmor;
-        bVisit = !pArmor->FillsMatchingBipedSlots(pInstance->pObject);
+        TESObjectARMO* parmo = arSelf.rpArmor;
+        bVisit = !parmo->FillsMatchingBipedSlots(pInstance->pObject);
     }
     if (bVisit) {
         BSExtraData* pInstanceExtra = arStack.spExtra->GetByType(EXTRA_OBJECT_INSTANCE);
@@ -6040,14 +6040,14 @@ void HandleBatteryAddedToEnteringActor(
         }
 
         ExtraDataList* pExtra = arspNewArmorExtra.pPtr;
-        BGSObjectInstanceExtra* pObjInst =
+        BGSObjectInstanceExtra* pobjectInstanceExtra =
             static_cast<BGSObjectInstanceExtra*>(pExtra->GetExtraData(EXTRA_OBJECTINSTANCE));
-        if (!pObjInst) {
-            pObjInst = new BGSObjectInstanceExtra();
-            arspNewArmorExtra.pPtr->AddExtra(pObjInst);
+        if (!pobjectInstanceExtra) {
+            pobjectInstanceExtra = new BGSObjectInstanceExtra();
+            arspNewArmorExtra.pPtr->AddExtra(pobjectInstanceExtra);
         }
 
-        pObjInst->AddMod(*pBatteryMod, 0, 1, true);
+        pobjectInstanceExtra->AddMod(*pBatteryMod, 0, 1, true);
     }
 }
 
@@ -6343,12 +6343,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_4ddb5175(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_4ddb5175(pcontainer, &pair);
         }
     }
 }
@@ -6402,12 +6402,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_35866f85(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_35866f85(pcontainer, &pair);
         }
     }
 }
@@ -6579,12 +6579,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_329ee52b(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_329ee52b(pcontainer, &pair);
         }
     }
 }
@@ -6638,12 +6638,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_126c710e(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_126c710e(pcontainer, &pair);
         }
     }
 }
@@ -6697,12 +6697,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_eaddc55d(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_4115239c(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_4115239c(pcontainer, &pair);
         }
     }
 }
@@ -6815,12 +6815,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_79eb443c(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_79eb443c(pcontainer, &pair);
         }
     }
 }

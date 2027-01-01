@@ -117,13 +117,13 @@ bool PlayerRadiationDamageData::IsRadsEffect()
 {
     if (spEffect != 0)
     {
-        EffectSetting* result = ActiveEffect_QEffectSetting(spEffect);
-        void* value2 = result->data_pPrimaryAV;
+        EffectSetting* reffectSetting = ActiveEffect_QEffectSetting(spEffect);
+        void* value2 = reffectSetting->data_pPrimaryAV;
         ActorValue* result2 = BSTSingletonImplicit_ActorValue_QInstance();
         void* value6 = value2;
         if (result2->pRADS != value2)
         {
-            void* value4 = result->data_pSecondaryAV;
+            void* value4 = reffectSetting->data_pSecondaryAV;
             ActorValue* result3 = BSTSingletonImplicit_ActorValue_QInstance();
             if (result3->pRADS != value4)
             {
@@ -208,18 +208,18 @@ struct PlayerRadiationDamageData
 
 float PlayerRadiationDamageData::GetDamageAmount() const
 {
-    float fDamage = 0.0f;
+    float damageAmount = 0.0f;
     if (spEffect) {
         EffectSetting* reffectSetting = spEffect->QEffectSetting();
         float fMagnitude = spEffect->GetMagnitude();
         if (IsRadiationValue(reffectSetting->pPrimaryAV)) {
-            fDamage = fMagnitude;
+            damageAmount = fMagnitude;
         }
         if (IsRadiationValue(reffectSetting->pSecondaryAV)) {
-            fDamage += reffectSetting->GetSecondaryAVWeight() * fMagnitude;
+            damageAmount += reffectSetting->GetSecondaryAVWeight() * fMagnitude;
         }
     }
-    return fDamage;
+    return damageAmount;
 }
 }   // namespace ns_PlayerRadiationDamageData_GetDamageAmount
 
@@ -544,29 +544,29 @@ struct ThresholdFunctor {
 // HUDRadiationModel::InitializeRadSoundTierThreshholds  // src: PDB 1.10.155
 void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
 {
-    const char* setting = (const char*)sRadSoundTierThresholds_uValue_str;
-    if (setting == nullptr)
+    const char* ptoParse = (const char*)sRadSoundTierThresholds_uValue_str;
+    if (ptoParse == nullptr)
         return;
 
-    size_t bufSize = strlen(setting) + 1;
+    size_t bufSize = strlen(ptoParse) + 1;
     if (bufSize <= 1u)
         return;
 
     AutoScrapBuffer buf;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buf, bufSize, 8);
-    char* text = (char*)buf.pPtr;
-    strcpy_s(text, bufSize, setting);
+    char* ptokenizedLine = (char*)buf.pPtr;
+    strcpy_s(ptokenizedLine, bufSize, ptoParse);
 
     char* ptokContext = nullptr;
-    char* token = strtok_s(text, ",", &ptokContext);
-    if (token != nullptr) {
-        while (token != nullptr) {
+    char* pcurToken = strtok_s(ptokenizedLine, ",", &ptokContext);
+    if (pcurToken != nullptr) {
+        while (pcurToken != nullptr) {
             if (self->RadSoundTierThresholds.base.size >= 0x1Au)
                 break;
 
             char* pstopChar = nullptr;
-            float value = (float)strtod(token, &pstopChar);
-            if (value > 0.0f || token != pstopChar) {
+            float value = (float)strtod(pcurToken, &pstopChar);
+            if (value > 0.0f || pcurToken != pstopChar) {
                 unsigned int capacity = self->RadSoundTierThresholds.uiAllocSize;
                 Thresholds* array = &self->RadSoundTierThresholds;
                 ThresholdFunctor functor;
@@ -590,7 +590,7 @@ void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
                 break;
             }
 
-            token = strtok_s(nullptr, ",", &ptokContext);
+            pcurToken = strtok_s(nullptr, ",", &ptokContext);
         }
     }
 
@@ -631,16 +631,16 @@ class HUDRadiationModel {
 // src: PC_PDB_2019 0x140aaad50
 void HUDRadiationModel::UpdateRadsSound()
 {
-    const unsigned int tier = GetTierForRads();
-    if (tier != CurrSoundTier) {
+    const unsigned int soundTier = GetTierForRads();
+    if (soundTier != CurrSoundTier) {
         RadsSoundHndl.FadeOutAndRelease(uRadRadiationSoundFadeMS_uValue_str);
-        if (!tier)
+        if (!soundTier)
             RadsSoundTimer_IsActive = false;
     }
 
-    if (tier != CurrSoundTier || (RadsSoundTimer_IsActive && appTimer_uiLastTime >= RadsSoundTimer_EndTime)) {
-        CurrSoundTier = tier;
-        if (tier && !RadsSoundHndl.IsPaused()) {
+    if (soundTier != CurrSoundTier || (RadsSoundTimer_IsActive && appTimer_uiLastTime >= RadsSoundTimer_EndTime)) {
+        CurrSoundTier = soundTier;
+        if (soundTier && !RadsSoundHndl.IsPaused()) {
             CurrentRadiationSoundString.SPrintF("UIPipboyRadiation%cSD", static_cast<char>('A' + CurrSoundTier - 1));
             const char* name = CurrentRadiationSoundString.c_str();
             BSAudioManager_QInstance()->GetSoundHandleByName(RadsSoundHndl, name, 0.0f, 0x10, nullptr);
@@ -737,17 +737,17 @@ inline void FindTierIndex(const BSTSmallArray<float, 26>& arThresholds, float af
 // src: PC_PDB_2019 0x140aaae80
 unsigned int HUDRadiationModel::GetTierForRads() const
 {
-    unsigned int uiTier = 0;
+    unsigned int tier = 0;
     if (PerFrameRadsDosage.HasValue())
     {
         int iFound;
         FindTierIndex(RadSoundTierThresholds, PerFrameRadsDosage.fValue, iFound);
         if (iFound == -1)
-            uiTier = RadSoundTierThresholds.uiSize + 1;
+            tier = RadSoundTierThresholds.uiSize + 1;
         else
-            uiTier = iFound + 1;
+            tier = iFound + 1;
     }
-    return uiTier;
+    return tier;
 }
 }   // namespace ns_HUDRadiationModel_GetTierForRads
 
@@ -1408,21 +1408,21 @@ template <class T, class Functor, class Allocator>
 unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Functor& arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
 	unsigned int uiLow = aiLowIndex;
-	unsigned int uiHigh = aiHighIndex;
+	unsigned int iright = aiHighIndex;
 	T kTemp;
 	T& kPivot = arArray[aiLowIndex];
 
-	while (uiLow < uiHigh) {
-		while (uiLow < uiHigh && arFunctor(arArray[uiHigh], kPivot) > 0)
-			--uiHigh;
-		while (uiLow < uiHigh && arFunctor(arArray[uiLow], kPivot) <= 0)
+	while (uiLow < iright) {
+		while (uiLow < iright && arFunctor(arArray[iright], kPivot) > 0)
+			--iright;
+		while (uiLow < iright && arFunctor(arArray[uiLow], kPivot) <= 0)
 			++uiLow;
-		if (uiLow < uiHigh) {
-			BSTArrayInternal::SwapElements(&arArray[uiLow], &arArray[uiHigh], &kTemp, sizeof(T));
+		if (uiLow < iright) {
+			BSTArrayInternal::SwapElements(&arArray[uiLow], &arArray[iright], &kTemp, sizeof(T));
 		}
 	}
-	BSTArrayInternal::SwapElements(&arArray[aiLowIndex], &arArray[uiHigh], &kTemp, sizeof(T));
-	return uiHigh;
+	BSTArrayInternal::SwapElements(&arArray[aiLowIndex], &arArray[iright], &kTemp, sizeof(T));
+	return iright;
 }
 
 template unsigned int ArrayPartitionRecursive<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104> >(BSTArray<float, BSTSmallArrayHeapAllocator<104> >&, const ArrayQuickSortFunctor<float>&, unsigned int, unsigned int);
@@ -1619,9 +1619,9 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount(BSTAr
 // @f4 0x140aac540  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 136);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 136);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -3693,12 +3693,12 @@ struct SmallArray {
 uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_104_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x68> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_Add
 
@@ -3713,15 +3713,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_CurrentRadiationSourceCount(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_CurrentRadiationSourceCount
 
@@ -3736,15 +3736,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadiationSourceCount(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_CurrentRadiationSourceCount
 
@@ -3763,10 +3763,10 @@ uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(v
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
     functor.m_o8 = pThis;
     uint32_t cap = *(uint32_t*)pThis & 0x7FFFFFFFU;
-    uint32_t idx = BSTArrayBase_AddUninitialized((char*)pThis + 0x88, &functor, cap, 8);
-    if (idx != 0xFFFFFFFFU) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)pThis + 0x88, &functor, cap, 8);
+    if (iindex != 0xFFFFFFFFU) {
         void** arr = (*(uint32_t*)pThis & 0x80000000U) ? (void**)((char*)pThis + 8) : *(void***)((char*)pThis + 8);
-        void** slot = &arr[idx];
+        void** slot = &arr[iindex];
         if (slot) {
             *slot = aValue->spEffect.pPtr;
             void* obj = aValue->spEffect.pPtr;
@@ -3775,7 +3775,7 @@ uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(v
             }
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add
 
@@ -4457,12 +4457,12 @@ struct InlineArr {
 
 void BSTArray_DestructItems_PlayerRadiationDamageData(InlineArr* self, uint32_t startIdx, uint32_t count) {
     SmartPtr* base = (self->flags & 0x80000000u) ? (SmartPtr*)self->inlineBuf : self->ptr;
-    SmartPtr* it = base + startIdx;
+    SmartPtr* ploc = base + startIdx;
     if (count) {
         uint64_t n = count;
         do {
-            it->~SmartPtr();
-            ++it;
+            ploc->~SmartPtr();
+            ++ploc;
         } while (--n);
     }
 }

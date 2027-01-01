@@ -974,7 +974,7 @@ public:
 // src: PC_PDB_2019 0x141acb3e0
 void BSAudioManager::FadeTo(unsigned auiID, unsigned short ausTargetAttenuation, unsigned short ausMilliseconds,
                             unsigned auiFollowUpAction) {
-  unsigned uiPacked = (ausTargetAttenuation << 16) | ausMilliseconds;
+  unsigned uifadeDesc = (ausTargetAttenuation << 16) | ausMilliseconds;
   float fFollowUp = static_cast<float>(auiFollowUpAction);
   if (uiStateFlags & 1) {
     BSAutoLock<BSSpinLock> locker(MessageSpinLock);
@@ -986,7 +986,7 @@ void BSAudioManager::FadeTo(unsigned auiID, unsigned short ausTargetAttenuation,
     }
     if (msg) {
       msg->payload[1] = 0;
-      msg->payload[0] = uiPacked;
+      msg->payload[0] = uifadeDesc;
       for (unsigned i = 2; i < 5; ++i)
         msg->payload[i] = 0;
       msg->uiID = auiID;
@@ -2415,13 +2415,13 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
                                                const NiPointer<NiAVObject> &arspObj) {
   unsigned soundID = auiSoundID;
   HandleUnRegisterMovingSound(soundID);
-  BSGameSound *sound;
-  if (SoundMap.get(soundID, sound)) {
+  BSGameSound *psound;
+  if (SoundMap.get(soundID, psound)) {
     NiPoint3 loc;
     if (!LocationOverrideMap.get(arspObj.m_pObject, loc))
       loc = arspObj.m_pObject->m_kWorld_m_Translate;
-    if (sound->IsSynchronous()) {
-      sound->SetEmitterPosition(loc);
+    if (psound->IsSynchronous()) {
+      psound->SetEmitterPosition(loc);
     } else {
       BSSoundMessage *msg;
       {
@@ -2437,24 +2437,24 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
         msg->type = SetPosition;
         msg->position = loc;
       }
-      sound->QueueMessage(msg);
+      psound->QueueMessage(msg);
     }
     const BSISoundOutputModel *poverrideModel = 0;
-    BSGameSound::Output *out = sound->pCategory;
+    BSGameSound::Output *out = psound->pCategory;
     if (!out || !out->methods->hasOverride(out)) {
       {
         BSAutoLock<BSSpinLock> guard(OutputOverrideLock);
         OutputOverrideMap.GetOverride(arspObj.m_pObject, poverrideModel);
       }
       if (poverrideModel) {
-        if (sound->IsSynchronous()) {
-          sound->SetOutputModel(poverrideModel);
+        if (psound->IsSynchronous()) {
+          psound->SetOutputModel(poverrideModel);
           soundID = auiSoundID;
         } else {
           soundID = auiSoundID;
           BSSoundMessage *msg = AcquireMessage(
               SetOutput, soundID, 0, const_cast<BSISoundOutputModel *>(poverrideModel), 0, NiPoint3::ZERO);
-          sound->QueueMessage(msg);
+          psound->QueueMessage(msg);
         }
       } else
         soundID = auiSoundID;
@@ -2506,11 +2506,11 @@ BSSoundMessage* BSAudioManager::GetFreeMessage(BSSoundMessage* apInitializer)
 {
     MemoryContextScope context(0x2e);
     BSAutoLock<BSSpinLock> guard(MessageSpinLock);
-    BSSoundMessage* message = pFreeMessages->Pop();
+    BSSoundMessage* preturnMessage = pFreeMessages->Pop();
     if (apInitializer) {
-        *message = *apInitializer;
+        *preturnMessage = *apInitializer;
     }
-    return message;
+    return preturnMessage;
 }
 }   // namespace ns_BSAudioManager_GetFreeMessage
 
@@ -3213,7 +3213,7 @@ void BSAudioManager::ClearCache()
     BSAutoLock<BSSpinLock> lock(CacheSpinLock);
     BSTListIterator<BSGameSound*> iter = CachedSoundList.begin();
     while (iter != CachedSoundList.end()) {
-        BSGameSound* sound = *iter;
+        BSGameSound* psoundToDelete = *iter;
         BSTListNode<BSGameSound*>* node = iter.pNode;
         BSTListNode<BSGameSound*>* next = node->pNext;
         node->pPrev->pNext = next;
@@ -3222,7 +3222,7 @@ void BSAudioManager::ClearCache()
         node->pNext = 0;
         MemoryManager::GetSingleton().Deallocate(node, false);
         iter = BSTListIterator<BSGameSound*>(next);
-        tPlatformInstanceS->ReleaseGameSound(sound);
+        tPlatformInstanceS->ReleaseGameSound(psoundToDelete);
     }
     uiCurrentCacheSize = 0;
 }
@@ -3539,9 +3539,9 @@ void BSAudioManager::GetForwardingList(unsigned int auiSoundID, BSScrapArray<uns
 {
     arListToFill.clear();
     BSAutoReadLock kLock(&MultisoundMapRWLock);
-    BSMultisound* pMultisound;
-    if (MultisoundMap.GetAt(auiSoundID, pMultisound) && pMultisound) {
-        pMultisound->GetForwardingList(auiSoundID, arListToFill);
+    BSMultisound* pmsound;
+    if (MultisoundMap.GetAt(auiSoundID, pmsound) && pmsound) {
+        pmsound->GetForwardingList(auiSoundID, arListToFill);
     }
 }
 }   // namespace ns_BSAudioManager_GetForwardingList
@@ -4343,23 +4343,23 @@ public:
 // src: PDB 1.10.155
 BSContainer::ForEachResult lambda_037b8cc2a7e1f195f0308f289d35efbc::operator()(unsigned int auiKey, const NiPointer<NiAVObject>& arspMapObj, bool& arbRemove) const
 {
-    BSGameSound* pSound = 0;
-    if (__this->SoundMap.GetAt(auiKey, pSound) && pSound)
+    BSGameSound* plookup = 0;
+    if (__this->SoundMap.GetAt(auiKey, plookup) && plookup)
     {
         if (arspMapObj.getPtr())
         {
-            if (pSound->IsPlaying() || pSound->IsInaudible())
+            if (plookup->IsPlaying() || plookup->IsInaudible())
             {
                 NiPoint3 loc;
                 if (__this->LocationOverrideMap.GetAt(arspMapObj.getPtr(), loc))
-                    pSound->SetEmitterPosition(loc);
+                    plookup->SetEmitterPosition(loc);
                 else
-                    pSound->SetEmitterPosition(arspMapObj->GetWorldTranslate());
+                    plookup->SetEmitterPosition(arspMapObj->GetWorldTranslate());
             }
         }
         else
         {
-            __this->FadeTo(pSound->uiSoundID, 4000, uiMillisecondsPerSecondC, 24);
+            __this->FadeTo(plookup->uiSoundID, 4000, uiMillisecondsPerSecondC, 24);
             arbRemove = true;
         }
     }
@@ -4726,19 +4726,19 @@ template <class Functor>
 void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     typedef typename Traits::entry_type Entry;
-    Entry* entry = pTable;
-    if (entry)
+    Entry* pentry = pTable;
+    if (pentry)
     {
-        unsigned remaining = this->uiSize;
-        while (remaining--)
+        unsigned uisize = this->uiSize;
+        while (uisize--)
         {
-            if (entry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(entry->key, entry->value);
-                entry->pNext = 0;
-                entry->~Entry();
+                aFunctor(pentry->key, pentry->value);
+                pentry->pNext = 0;
+                pentry->~Entry();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -4793,13 +4793,13 @@ struct BSTScatterTableKernel {
 bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entries, uint32_t auiHashValue, const void* const* aKey, const NiPoint3* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entry = &entries[auiHashValue & (uiSize - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, pTerminator);
+        BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* phead = &entries[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, pTerminator);
             --uiFree;
             result = true;
         } else {
-            BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* cur = entry;
+            BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -4812,18 +4812,18 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* 
                 BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiPoint3(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, reinterpret_cast<uint64_t>(entry->Key), 0);
-                    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* home = &entries[existingHash & (uiSize - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, reinterpret_cast<uint64_t>(phead->Key), 0);
+                    BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* pcoll = &entries[existingHash & (uiSize - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3), entry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, pTerminator);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3), phead, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_NiAVObject_ptr_NiPoint3(*aKey, *aValue, pTerminator);
                     }
                     result = true;
                 }

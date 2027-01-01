@@ -362,7 +362,7 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
             return;
     }
 
-    float fFleeTimer = pPack->fFleeTimer;
+    float fFleetime = pPack->fFleeTimer;
     ObjectRefHandle hActor = CreateRefHandle(apActor);
     NiPointer<TESObjectREFR> spactor;
     ResolveHandle(pPack->GetClosestAvoidedRef(hActor), spactor);
@@ -370,21 +370,21 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
     if (!spactor) {
         pPack->bFleeSucceeded = true;
         pPack->fFleeTimer += appTimer_fDelta;
-        if (fFleeTimer >= fFleeIsSafeTimer_uValue_str)
+        if (fFleetime >= fFleeIsSafeTimer_uValue_str)
             AddToProcedureIndexRunning(apActor, 1);
         return;
     }
 
-    int iSitSleep = GetSitSleepState(apActor);
-    if (iSitSleep == 3 || iSitSleep == 7) {
+    int esitSleepState = GetSitSleepState(apActor);
+    if (esitSleepState == 3 || esitSleepState == 7) {
         InitiateDoNothingPackage(apActor);
     } else {
-        TESObjectCELL* pCell = apActor->pParentCell;
-        if (pCell) {
+        TESObjectCELL* pcell = apActor->pParentCell;
+        if (pcell) {
             pPack->fFleeTimer -= appTimer_fDelta;
-            float fDistSq = TESObjectREFR_GetDistanceSqFromReference(apActor, spactor, false, false, true);
-            float fFleeDist = (reinterpret_cast<TESObjectCELL_Fields*>(pCell)->sCellFlags & 1) ? fFleeDistanceInterior_uValue_str : fFleeDistanceExterior_uValue_str;
-            if (!(fDistSq >= fFleeDist * fFleeDist) && Actor_IsPathingComplete(apActor)) {
+            float fDistanceSq = TESObjectREFR_GetDistanceSqFromReference(apActor, spactor, false, false, true);
+            float fFleeDist = (reinterpret_cast<TESObjectCELL_Fields*>(pcell)->sCellFlags & 1) ? fFleeDistanceInterior_uValue_str : fFleeDistanceExterior_uValue_str;
+            if (!(fDistanceSq >= fFleeDist * fFleeDist) && Actor_IsPathingComplete(apActor)) {
                 NiPointer<TESObjectREFR> spfleeDest;
                 ObjectRefHandle hDest = pPack->hRefFleeTo;
                 ResolveHandle(hDest, spfleeDest);
@@ -441,7 +441,7 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
             if (Actor_IsPathingComplete(apActor)) {
                 pPack->bFleeSucceeded = true;
                 pPack->fFleeTimer += appTimer_fDelta;
-                if (fFleeTimer >= fFleeIsSafeTimer_uValue_str)
+                if (fFleetime >= fFleeIsSafeTimer_uValue_str)
                     AddToProcedureIndexRunning(apActor, 1);
             }
         }

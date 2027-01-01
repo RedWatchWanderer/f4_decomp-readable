@@ -1653,8 +1653,8 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
                                     BSTEventSource<HolotapePlayEvent> *) {
   ScriptContext context;
   if (arEvt.usHolotapeRefID || arEvt.spHolotapeOriginalRef) {
-    bool hasEffect = arEvt.usHolotapeRefID != 0;
-    if (hasEffect) {
+    bool bhasValidUniqueID = arEvt.usHolotapeRefID != 0;
+    if (bhasValidUniqueID) {
       VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usHolotapeRefID, arEvt.uiHolotapeBaseID);
       Filter filter;
       pVM->SendEvent(effect, sOnHolotapePlayEventC, GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.spTerminal, *pVM),
@@ -1663,7 +1663,7 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
     if (arEvt.spHolotapeOriginalRef) {
       VMHandle handle =
           rHandlePolicy.GetHandle(arEvt.spHolotapeOriginalRef->cFormType, arEvt.spHolotapeOriginalRef);
-      if (hasEffect) {
+      if (bhasValidUniqueID) {
         Filter filter;
         GameVM_SendEventToRelated(&rGameVM, handle, sOnHolotapePlayEventC,
                       GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.spTerminal, *pVM), filter, Callback());
@@ -1903,8 +1903,8 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
                                     BSTEventSource<TESEquipEvent> *) {
   ScriptContext context;
   BSFixedString sactorFuncName(arEvt.bEquipped ? sOnItemEquippedEventC : sOnItemUnequippedEventC);
-  TESForm *refForm = TESForm_GetFormByNumericID(arEvt.uiOriginalRefrFormID);
-  TESObjectREFR *prefr = refForm ? refForm->AsReference() : 0;
+  TESForm *pform = TESForm_GetFormByNumericID(arEvt.uiOriginalRefrFormID);
+  TESObjectREFR *prefr = pform ? pform->AsReference() : 0;
   VMHandle actor = rHandlePolicy.GetHandle(arEvt.hActor.m_pObject->cFormType,
                                            arEvt.hActor.m_pObject);
   TESForm *pbaseObj = TESForm_GetFormByNumericID(arEvt.uiBaseObjectFormID);
@@ -1916,8 +1916,8 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
   }
   if (arEvt.usUniqueID || prefr) {
     BSFixedString sobjFuncName(arEvt.bEquipped ? sOnEquippedEventC : sOnUnequippedEventC);
-    bool hasUniqueID = arEvt.usUniqueID != 0;
-    if (hasUniqueID) {
+    bool bhasValidUniqueID = arEvt.usUniqueID != 0;
+    if (bhasValidUniqueID) {
       VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usUniqueID, arEvt.hActor.m_pObject->iFormID);
       Filter filter;
       pVM->SendEvent(effect, sobjFuncName, GameScript_SingleActorArgument_ctor_NiPointer(arEvt.hActor, *pVM),
@@ -1925,7 +1925,7 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
     }
     if (prefr) {
       VMHandle handle = rHandlePolicy.GetHandle(prefr->cFormType, prefr);
-      if (hasUniqueID) {
+      if (bhasValidUniqueID) {
         Filter filter;
         GameVM_SendEventToRelated(&rGameVM, handle, sobjFuncName,
                       GameScript_SingleActorArgument_ctor_NiPointer(arEvt.hActor, *pVM), filter, Callback());

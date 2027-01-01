@@ -281,15 +281,15 @@ bool LoadGameStringFromFile(Reader* reader, BSFixedString* out)
     {
         if (length != 0)
         {
-            uint64_t n = length;
+            uint64_t expectedLoadSize = length;
             char* buffer;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, n + 1, 8);
-            char* data = buffer;
-            bool read = reader->BGSSaveLoadFile_Read(data, (uint32_t)n) == n;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, expectedLoadSize + 1, 8);
+            char* stringBuffer = buffer;
+            bool read = reader->BGSSaveLoadFile_Read(stringBuffer, (uint32_t)expectedLoadSize) == expectedLoadSize;
             if (read)
             {
-                data[n] = 0;
-                *out = data;
+                stringBuffer[expectedLoadSize] = 0;
+                *out = stringBuffer;
             }
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
             return read;

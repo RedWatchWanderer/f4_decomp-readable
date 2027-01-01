@@ -436,9 +436,9 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                 break;
             default:
                 if ((uint32_t)(chunk - 0x44414900) <= 0xff) {
-                    int32_t slot = chunk & 0x3f;
+                    int32_t iindex = chunk & 0x3f;
                     int32_t layer = (chunk >> 6) & 3;
-                    ppInterpolator[slot][layer].Set(LoadChunk(apFile, &Data_ppuiKeySize[slot][layer], Data_bAnimatable, TESImageSpaceModifier_fOpDefault[layer]));
+                    ppInterpolator[iindex][layer].Set(LoadChunk(apFile, &Data_ppuiKeySize[iindex][layer], Data_bAnimatable, TESImageSpaceModifier_fOpDefault[layer]));
                 }
                 break;
             case 'ETBO':

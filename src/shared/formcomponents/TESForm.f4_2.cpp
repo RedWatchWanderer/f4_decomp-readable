@@ -125,47 +125,47 @@ struct OldFileData
 void BGSTypedFormValuePair::Load(ValueArray*& arpPairs, TESFile* apFile)
 {
     Clear(arpPairs);
-    uint32_t count = apFile->m_actualChunkSize / sizeof(FileData);
+    uint32_t uicount = apFile->m_actualChunkSize / sizeof(FileData);
     if (apFile->m_currentform.sFormVersion >= 0x5E)
     {
-        if (count)
+        if (uicount)
         {
             if (!arpPairs)
             {
                 arpPairs = new ValueArray;
             }
-            arpPairs->SetAllocSize(count);
+            arpPairs->SetAllocSize(uicount);
             MemoryManager::AutoScrapBuffer buff(apFile->m_actualChunkSize, 8);
-            FileData* data = static_cast<FileData*>(buff.GetPtr());
-            apFile->GetChunkData(data, count * sizeof(FileData));
-            for (uint32_t i = 0; i < count; ++i)
+            FileData* pdataA = static_cast<FileData*>(buff.GetPtr());
+            apFile->GetChunkData(pdataA, uicount * sizeof(FileData));
+            for (uint32_t i = 0; i < uicount; ++i)
             {
-                const TESForm* form = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(data[i].formID));
-                if (form)
+                const TESForm* pform = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(pdataA[i].formID));
+                if (pform)
                 {
-                    SetFormValue(arpPairs, form, data[i].value);
+                    SetFormValue(arpPairs, pform, pdataA[i].value);
                 }
             }
         }
     }
     else
     {
-        if (count)
+        if (uicount)
         {
             if (!arpPairs)
             {
                 arpPairs = new ValueArray;
             }
-            arpPairs->SetAllocSize(count);
+            arpPairs->SetAllocSize(uicount);
             MemoryManager::AutoScrapBuffer buff(apFile->m_actualChunkSize, 8);
-            OldFileData* data = static_cast<OldFileData*>(buff.GetPtr());
-            apFile->GetChunkData(data, count * sizeof(OldFileData));
-            for (uint32_t i = 0; i < count; ++i)
+            OldFileData* pdataA = static_cast<OldFileData*>(buff.GetPtr());
+            apFile->GetChunkData(pdataA, uicount * sizeof(OldFileData));
+            for (uint32_t i = 0; i < uicount; ++i)
             {
-                const TESForm* form = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(data[i].formID));
-                if (form)
+                const TESForm* pform = reinterpret_cast<const TESForm*>(static_cast<uintptr_t>(pdataA[i].formID));
+                if (pform)
                 {
-                    SetFormValue(arpPairs, form, data[i].value);
+                    SetFormValue(arpPairs, pform, pdataA[i].value);
                 }
             }
         }

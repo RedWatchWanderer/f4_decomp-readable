@@ -76,18 +76,18 @@ void BSNavmeshGrid::DoGetTriangleDataForAABB<BSScrapArrayAllocator>(
   startY = Clamp(startY);
   startX = Clamp(startX);
   int endX = int(floorf((aLocEnd.x - GridBoundsMin.x) / fColumnSectionLen));
-  int endY = int(floorf((aLocEnd.y - GridBoundsMin.y) / fRowSectionLen));
+  int igoalrow = int(floorf((aLocEnd.y - GridBoundsMin.y) / fRowSectionLen));
   const int rowLimit = LastCell();
-  endY = endY > rowLimit ? rowLimit : endY < 0 ? 0 : endY;
+  igoalrow = igoalrow > rowLimit ? rowLimit : igoalrow < 0 ? 0 : igoalrow;
   endX = Clamp(endX);
-  for (int row = startY; row <= endY; ++row)
-    for (int col = startX; col <= endX; ++col) {
+  for (int row = startY; row <= igoalrow; ++row)
+    for (int j = startX; j <= endX; ++j) {
       const BSTArray<unsigned short, BSTArrayHeapAllocator> &cell =
-          GridData[row * iGridSize + col];
-      for (unsigned i = 0; i < cell.size; ++i) {
+          GridData[row * iGridSize + j];
+      for (unsigned k = 0; k < cell.size; ++k) {
         const unsigned short *items =
             static_cast<const unsigned short *>(cell.data);
-        append(arReturnArray, items[i]);
+        append(arReturnArray, items[k]);
       }
     }
   if (arReturnArray.size) {

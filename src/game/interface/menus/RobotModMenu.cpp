@@ -281,7 +281,7 @@ void UpdateSelectedInventoryEntry(RobotModMenu* menu)
         currentSlotObjectIndex.ReleaseManaged();
     }
 
-    InventoryEntry* selectedEntry = nullptr;
+    InventoryEntry* pnode = nullptr;
     if (menu->uiSlotObjectIndex < menu->SlotObjects.count.size) {
         const InventoryListItem& item =
             static_cast<const InventoryListItem*>(menu->SlotObjects.storage.data)[menu->uiSlotObjectIndex];
@@ -290,10 +290,10 @@ void UpdateSelectedInventoryEntry(RobotModMenu* menu)
 
         const InventoryEntryTable::Entry* entry = menu->entries.Find(item.item, hash);
         if (entry != nullptr)
-            selectedEntry = entry->value;
+            pnode = entry->value;
     }
 
-    BuildABot_pCurrentModNode = selectedEntry;
+    BuildABot_pCurrentModNode = pnode;
     BuildABot_ItemCardUpdateQueued = true;
     inventoryLevel.ReleaseManaged();
 }
@@ -833,11 +833,11 @@ bool RobotModMenu::AddLooseModToModChoiceArray(BGSMod::Attachment::Mod* pmod, un
             index = i;
         }
     }
-    bool added = index == -1;
-    if (added) {
+    bool modValid = index == -1;
+    if (modValid) {
         ExamineMenu::AddLooseModToModChoiceArray(pmod, 0);
     }
-    return added;
+    return modValid;
 }
 }   // namespace ns_RobotModMenu_AddLooseModToModChoiceArray
 
@@ -1372,10 +1372,10 @@ bool GetPrefixForKeywordAndIndex(void* apKeyword, uint8_t acIndex, void* arPrefi
     if (result)
     {
         result = false;
-        uint32_t index = found->index;
-        if (index != 0xffffffffu)
+        uint32_t listIndex = found->index;
+        if (listIndex != 0xffffffffu)
         {
-            Node* plistItem = BGSListForm_GetItemAtIndex_2(RobotWorkBench_ModIndexPrefixLists_pForm, index);
+            Node* plistItem = BGSListForm_GetItemAtIndex_2(RobotWorkBench_ModIndexPrefixLists_pForm, listIndex);
             if (plistItem->cFormType == 0x5e)
             {
                 uint32_t nextIndex = (uint32_t)acIndex + 1;
@@ -1743,14 +1743,14 @@ void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, TESBoundObject*
 
 int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGSInventoryItem* obj2)
 {
-    TESBoundObject* ptr;
+    TESBoundObject* pobj;
     layout::BGSInventoryItem_Stack* ptr2;
     unsigned int value;
     unsigned int modRank;
     RobotModMenu* ptr3;
     __int64 ptr4;
     RobotModMenu* ptr5;
-    ptr = obj2->pObject;
+    pobj = obj2->pObject;
     ptr2 = obj2->spStackData.pPtr;
     value = 0;
     again:
@@ -1760,14 +1760,14 @@ int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGS
         value = modRank;
         if (modRank == 0) goto again;
     }
-    if (ptr->cFormType == 35) {
-        if (((unsigned char)((unsigned int)ptr->iFormFlags >> 7) & 1) != 0) {
+    if (pobj->cFormType == 35) {
+        if (((unsigned char)((unsigned int)pobj->iFormFlags >> 7) & 1) != 0) {
             ptr3 = obj->__this;
             ptr4 = (__int64)(unsigned int)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
-            if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(reinterpret_cast<__int64>(ptr))) {
+            if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(reinterpret_cast<__int64>(pobj))) {
                 ptr5 = obj->__this;
                 if (*(unsigned char*)((char*)((__int64)(unsigned int)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
-                    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<__int64>(ptr5), ptr, 1);
+                    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<__int64>(ptr5), pobj, 1);
                     *(unsigned char*)obj->foundLooseMod = 1;
                 }
             }
@@ -2797,11 +2797,11 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
                                     (Actor*)pPlayer_2, source->unk00,
                                     &damageTypeInstance, 0ULL, &factor);
 
-    float value = (float)amount * (*source->unk08) * factor;
+    float ftypedDamage = (float)amount * (*source->unk08) * factor;
     void* compared = apForm->damageType;
     void* singletonField = ((ActorValue*)&BSTSingletonImplicit<ActorValue>::QInstance())->damageType;
     if (compared == singletonField)
-        value += *source->unk10;
+        ftypedDamage += *source->unk10;
 
     unsigned int damagePos = InventoryUserUIUtils::GetDamageTypePosition((BGSDamageType const*)apForm);
     Group* groups = source->groups;
@@ -2818,7 +2818,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
                 found = i;
         }
         if (found != 0xffffffff)
-            groups[groupIndex].entries[found].value += value;
+            groups[groupIndex].entries[found].value += ftypedDamage;
     }
 
     if (damageTypeInstance.spInstanceData)
@@ -3694,16 +3694,16 @@ struct SegmentedPointerArray {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
         if (*current == *value)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->items + 32) {
             block = block->next;
             if (block)
@@ -3737,9 +3737,9 @@ struct BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char
 
 int Find_lambda_e510a0a6(BSTArray_WorkbenchMenuBase_ModChoiceData* arArray, BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -4388,22 +4388,22 @@ void RobotModMenu_lambda_fcd8abc5_operator_call(void* a, void* b);
 int BSTObjectArena_ForEach_BuildABot(BSTObjectArena* queue, Context* aFunctor)
 {
     uint8_t* chunk = queue->pHead;
-    void** cursor = queue->pCurrHeadPos;
+    void** pobj = queue->pCurrHeadPos;
     uint32_t uinumObj = queue->Size;
     uint8_t* chunkEnd = chunk + 0x100;
 
     while (uinumObj != 0)
     {
         --uinumObj;
-        *aFunctor->pmodNode = *cursor;
+        *aFunctor->pmodNode = *pobj;
         RobotModMenu_lambda_fcd8abc5_operator_call(aFunctor->addSlot, *aFunctor->pkeyword);
-        ++cursor;
-        if ((uint8_t*)cursor >= chunkEnd)
+        ++pobj;
+        if ((uint8_t*)pobj >= chunkEnd)
         {
             chunk = *(uint8_t**)(chunk + 0x100);
             if (chunk != 0)
             {
-                cursor = (void**)chunk;
+                pobj = (void**)chunk;
                 chunkEnd = chunk + 0x100;
             }
         }
@@ -5040,13 +5040,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_95d881d9(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_95d881d9
 
@@ -5099,13 +5099,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_dc8f9f4f(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_dc8f9f4f
 
@@ -5178,14 +5178,14 @@ struct BGSInventoryItem
 // value was 0 (or the list is empty), else 0.
 int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_lambda_24e6f4dc(unsigned int** arFunctor)
 {
-	int result = 1;
+	int eresult = 1;
 	Stack* pstack = spStackData;
-	while (result == 1 && pstack) {
+	while (eresult == 1 && pstack) {
 		**arFunctor = ExtraDataList_GetModRank(pstack->spExtra);
 		pstack = pstack->spNextStack;
-		result = **arFunctor <= 0;
+		eresult = **arFunctor <= 0;
 	}
-	return result;
+	return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_lambda_24e6f4dc
 
@@ -5207,8 +5207,8 @@ int RobotModMenu_lambda_9b253986_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && RobotModMenu_lambda_9b253986_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && RobotModMenu_lambda_9b253986_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -5460,12 +5460,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         return;
     }
     if (!abSkipIfOriginalContainer) {
-        void* allocator = TESObjectREFR_HasContainer();
-        if (allocator) {
+        void* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             ArgPair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_dc8f9f4f(allocator, &pair);
+            TESContainer_ForEachContainerObject_lambda_dc8f9f4f(pcontainer, &pair);
         }
     }
 }
@@ -6344,16 +6344,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BuildABot(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -6384,16 +6384,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BGSKeyword_uint(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -6441,13 +6441,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNo
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -6461,22 +6461,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNo
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BuildABot(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -6547,16 +6547,16 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(BSTScatterT
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -7207,15 +7207,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Add
 
@@ -7244,9 +7244,9 @@ uint32_t BSTTupleUintFloatArrayScrap::Add(BSTTupleUintFloat&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintFloat));
-    new (&static_cast<BSTTupleUintFloat*>(data)[index]) BSTTupleUintFloat(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintFloat));
+    new (&static_cast<BSTTupleUintFloat*>(data)[iindex]) BSTTupleUintFloat(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add
 
@@ -7276,9 +7276,9 @@ uint32_t TESObjectARMO_ArmorAddonArray::BSTArray_BSTTuple_NiAVObject_BGSKeyword_
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
+    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[iindex]) TESObjectARMO_ArmorAddon(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_RobotModMenu
 
@@ -7505,9 +7505,9 @@ void BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear(BSTO
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -7623,21 +7623,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2
 
@@ -7662,25 +7662,25 @@ struct ArenaTable
 BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* BSTScatterTableKernel_GetAt_RobotModMenu_2(const ArenaTable* table, BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* apTable, uint32_t aHashValue,
                           const void* const& aKey)
 {
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* found = 0;
+    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* presult = 0;
     if (apTable)
     {
-        BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* entry = apTable + (static_cast<size_t>(table->capacity - 1) & aHashValue);
-        if (entry && entry->pNext)
+        BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pentry = apTable + (static_cast<size_t>(table->capacity - 1) & aHashValue);
+        if (pentry && pentry->pNext)
         {
             const void* searchKey = aKey;
             do
             {
-                if (entry->Key == searchKey)
+                if (pentry->Key == searchKey)
                 {
-                    found = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->chainEnd);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->chainEnd);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu_2
 
@@ -8062,10 +8062,10 @@ struct BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator
 
 bool BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator::BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Insert(uint32_t aiIndex, const HandleFloat& aValue)
 {
-    bool inserted = InsertUninit(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), pBuffer, uiAllocSize, aiIndex, sizeof(HandleFloat));
-    if (inserted)
+    bool bres = InsertUninit(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), pBuffer, uiAllocSize, aiIndex, sizeof(HandleFloat));
+    if (bres)
         new (&static_cast<HandleFloat*>(pBuffer)[aiIndex]) HandleFloat(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Insert
 
@@ -8100,10 +8100,10 @@ struct UIntFloatArray
 
 bool UIntFloatArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Insert(uint32_t aiIndex, const BSTTuple_unsigned_int_float& aValue)
 {
-    bool inserted = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(BSTTuple_unsigned_int_float));
-    if (inserted)
+    bool bres = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(BSTTuple_unsigned_int_float));
+    if (bres)
         new (&((BSTTuple_unsigned_int_float*)alloc.data)[aiIndex]) BSTTuple_unsigned_int_float(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Insert
 
@@ -8560,22 +8560,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_BuildABot() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -8652,22 +8652,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSKeyword_uint() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

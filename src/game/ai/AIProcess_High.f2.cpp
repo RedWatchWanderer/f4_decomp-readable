@@ -673,10 +673,10 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
   bool success;
   if (tracker->pHigh && dt > 0.0f) {
     success = true;
-    float invTime = 1.0f / dt;
+    float finvDelta = 1.0f / dt;
     float fspeed = sqrtf(sample.ActualWorldDelta.x * sample.ActualWorldDelta.x +
                         sample.ActualWorldDelta.y * sample.ActualWorldDelta.y) *
-                  invTime;
+                  finvDelta;
     if (sample.ActualWorldDelta.x != 0.0f || sample.ActualWorldDelta.y != 0.0f) {
 
       float turn =
@@ -691,8 +691,8 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
           turn = fmodf(turn - lower, period) + pi;
       }
       MotionStep difference = sample.ActualWorldDelta - sample.DesiredWorldDelta;
-      difference.x *= invTime;
-      difference.y *= invTime;
+      difference.x *= finvDelta;
+      difference.y *= finvDelta;
       float fdiffAngle = 0.0f;
       if (sample.ActualWorldDelta.planarSquared() > 0.1f * 0.1f &&
           sample.DesiredWorldDelta.planarSquared() > 0.1f * 0.1f) {
@@ -733,7 +733,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
         out.fSpeed = fspeed;
         out.fDirection = turn + sample.fPreviousDirection;
       } else {
-        out.fSpeed = sample.DesiredWorldDelta.length() * invTime;
+        out.fSpeed = sample.DesiredWorldDelta.length() * finvDelta;
         if (out.fSpeed > fMotionFeedbackMinSpeed_uValue_str) {
           float fzAngle = NiPoint3_GetZAngleFromVector(sample.DesiredWorldDelta);
           if (fzAngle != FLT_MAX)
@@ -892,9 +892,9 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
     TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
     if (!package || !package->pPackTarg) return;
     PackageTarget *ptarg = package->pPackTarg;
-    int type = PackageTarget_GetTargType(ptarg);
-    bool single = type == 0 || type == 3;
-    bool byObject = type == 1;
+    int etype = PackageTarget_GetTargType(ptarg);
+    bool single = etype == 0 || etype == 3;
+    bool bobjTarget = etype == 1;
     EscortActorPackageData *data = static_cast<EscortActorPackageData *>(GetInstanceDataThatIsRunning());
     TESBoundObject *ptype = PackageTarget_GetTargObject(ptarg);
     ActorHandle player = MakeHandle(pPlayer_2);
@@ -903,10 +903,10 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
     bool escortPlayer = node != 0;
     NiPointer<TESObjectREFR> sptarget;
     RefManager::GetSmartPointer(hTarget,sptarget);
-    int needed = single ? 1 : ptarg->GetTargValue();
-    int count = needed;
-    if (byObject) count -= data->GetNumEscortedActorsOfType(apActor,ptype);
-    for (int i=0; i<count; ++i) {
+    int itotalFollowersNeeded = single ? 1 : ptarg->GetTargValue();
+    int inewFollowersNeeded = itotalFollowersNeeded;
+    if (bobjTarget) inewFollowersNeeded -= data->GetNumEscortedActorsOfType(apActor,ptype);
+    for (int i=0; i<inewFollowersNeeded; ++i) {
         SetTarget(apActor,MakeHandle(package->GetEscortTargetForPackage(apActor,true)));
         RefManager::GetSmartPointer(hTarget,sptarget);
         TESObjectREFR *ref = sptarget;
@@ -924,14 +924,14 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
                 EscortActorPackageData *running = static_cast<EscortActorPackageData *>(GetInstanceDataThatIsRunning());
                 ActorHandle hescortedActor = MakeHandle(ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0);
                 running->AddEscortedActor(hescortedActor);
-            } else { escortPlayer = true; --needed; }
+            } else { escortPlayer = true; --itotalFollowersNeeded; }
         }
     }
     if (escortPlayer) SetTarget(apActor,hPlayer_2);
     RefManager::GetSmartPointer(hTarget,sptarget);
-    if (needed > 0) needed -= data->GetNumEscortedActorsOfType(apActor,ptype);
+    if (itotalFollowersNeeded > 0) itotalFollowersNeeded -= data->GetNumEscortedActorsOfType(apActor,ptype);
     float start = (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) ? pMiddleHigh->RunOncePackage : CurrentPackage).fPackageStartTime;
-    if (fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar)-start) >= 0.15f || (sptarget && needed<=0))
+    if (fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar)-start) >= 0.15f || (sptarget && itotalFollowersNeeded<=0))
         AddToProcedureIndexRunning(apActor,1);
     sptarget.release();
 }
@@ -1331,7 +1331,7 @@ namespace
 {
     bool CheckShouldHelp(Actor* apOwner, Actor* apTarget)
     {
-        bool bShouldHelp = false;
+        bool bresult = false;
         if (apTarget->IsInCombat() && !apTarget->IsDead(false) && !apOwner->IsAlarmed()
             && (apOwner->IsInCombatantFaction() || !apTarget->IsInCombatantFaction()
                 || !apTarget->AreCombatTargetsInCombatantFaction()))
@@ -1341,7 +1341,7 @@ namespace
                 if (apOwner->GetCombatGroup() != apTarget->GetCombatGroup()
                     && apTarget->GetCombatGroup()->FindTargetNearLocation(apTarget->GetWorldLocation(), 8192.0f, false))
                 {
-                    bShouldHelp = BSTSingletonSDMBase_pinstanceS_CombatManager->GetWanttoHelpGroup(apOwner, apTarget);
+                    bresult = BSTSingletonSDMBase_pinstanceS_CombatManager->GetWanttoHelpGroup(apOwner, apTarget);
                 }
             }
         }
@@ -1350,9 +1350,9 @@ namespace
             && apTarget->hMyKiller)
         {
             if (apOwner->GetShouldHelp(apTarget))
-                bShouldHelp = true;
+                bresult = true;
         }
-        return bShouldHelp;
+        return bresult;
     }
 }
 }   // namespace ns_CheckShouldHelp
@@ -1540,13 +1540,13 @@ bool CheckShouldAvoid(Actor* apOwner, Actor* apTarget)
             const ActorValueInfo* pAggressionInfo = ActorValue::QInstance().pAggression;
             if (apOwner->GetActorValue(*pAggressionInfo) <= 0.0f
                 && apTarget->GetShouldAttackActor(apOwner, -1)) {
-                float fOwnerStrength = apOwner->CalculateCombatStrength(apTarget);
+                float fownerCombatStrength = apOwner->CalculateCombatStrength(apTarget);
                 float ftargetCombatStrength = apTarget->CalculateCombatStrength(apOwner);
                 if (ftargetCombatStrength == 0.0f)
                     ftargetCombatStrength = 1.0f;
                 const ActorValueInfo* pConfidenceInfo = ActorValue::QInstance().pConfidence;
-                float fConfidence = apOwner->GetActorValue(*pConfidenceInfo);
-                if (fOwnerStrength / ftargetCombatStrength < TESAIForm::GetConfidenceLevel((unsigned char)fConfidence))
+                float fownerConfidence = apOwner->GetActorValue(*pConfidenceInfo);
+                if (fownerCombatStrength / ftargetCombatStrength < TESAIForm::GetConfidenceLevel((unsigned char)fownerConfidence))
                     bresult = true;
             }
         }
@@ -1878,8 +1878,8 @@ unsigned Find<Adjustment, Equal, BSTArrayHeapAllocator, Adjustment>(
     unsigned aiStartIndex, const Equal& arFunctor)
 {
     unsigned found = -1;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == -1; ++i) {
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == -1; ++i) {
         if (arFunctor(static_cast<const Adjustment*>(arArray.data)[i], arValue))
             found = i;
     }

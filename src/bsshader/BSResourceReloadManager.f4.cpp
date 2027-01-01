@@ -481,9 +481,9 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
     return;
   BSTList<NiAVObject *> stack;
   BSTList_NiAVObject_BSTListHeapAllocator_AddFront(&stack, apObject);
-  NiAVObject *obj;
-  while (stack.PopFront(obj)) {
-    NiNode *node = obj->vt->asNode(obj);
+  NiAVObject *pobject;
+  while (stack.PopFront(pobject)) {
+    NiNode *node = pobject->vt->asNode(pobject);
     if (node) {
       for (unsigned i = 0; node && i < node->firstAvailable; ++i) {
         NiAVObject *child = node->children[i];
@@ -493,24 +493,24 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
         }
       }
     } else {
-      BSGeometry *geom = obj->vt->asGeometry(obj);
+      BSGeometry *geom = pobject->vt->asGeometry(pobject);
       if (!geom)
         continue;
-      BSShaderProperty *prop = geom->spProperties[1];
-      if (!prop || !prop->m_kName.QLength())
+      BSShaderProperty *pshaderProperty = geom->spProperties[1];
+      if (!pshaderProperty || !pshaderProperty->m_kName.QLength())
         continue;
       struct {
         char buffer[260];
         const char *name;
       } ctx;
       ctx.name = BSResource::PrepareName(ctx.buffer, sizeof ctx.buffer,
-                                         prop->m_kName.QString(), "materials\\");
+                                         pshaderProperty->m_kName.QString(), "materials\\");
       BSResource::ID materialResID(ctx.name);
       for (auto it = PendingMaterials.begin(); it != PendingMaterials.end();
            ++it) {
         if (materialResID == it->id && it->shader) {
           it->shader->ApplyMaterialData(geom, false);
-          prop->iLastRenderPassState = 0x7fffffff;
+          pshaderProperty->iLastRenderPassState = 0x7fffffff;
         }
       }
     }

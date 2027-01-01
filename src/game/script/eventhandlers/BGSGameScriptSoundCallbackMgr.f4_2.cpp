@@ -191,14 +191,14 @@ bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
   unsigned uiCount;
   const int iError = akStorage.Read(4, (unsigned char *)&uiCount);
   unsigned uiNumSounds = iError == 0 ? uiCount : 0;
-  bool bResult = iError == 0;
-  for (unsigned i = 0; i < uiNumSounds && bResult; ++i) {
+  bool bretVal = iError == 0;
+  for (unsigned uicurItem = 0; uicurItem < uiNumSounds && bretVal; ++uicurItem) {
     unsigned uiSoundID;
-    bResult = akStorage.Read(4, (unsigned char *)&uiSoundID) == 0;
-    if (bResult) {
+    bretVal = akStorage.Read(4, (unsigned char *)&uiSoundID) == 0;
+    if (bretVal) {
       SoundMgrInternal::WaitingOnSoundScripts tempCallbacks;
-      bResult = LoadSuspendedScriptArray(akStorage, tempCallbacks.kScripts);
-      if (bResult) {
+      bretVal = LoadSuspendedScriptArray(akStorage, tempCallbacks.kScripts);
+      if (bretVal) {
         BSScript::Variable kReturn((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
         kReturn.SetBool(false);
         for (unsigned j = 0; j < tempCallbacks.kScripts.size; ++j) {
@@ -209,7 +209,7 @@ bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
       }
     }
   }
-  return bResult;
+  return bretVal;
 }
 }
 }   // namespace ns_GameScript_SoundCallbackMgr_LoadGame

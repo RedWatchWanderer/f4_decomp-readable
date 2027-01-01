@@ -74,7 +74,7 @@ extern float fDetectionNightEyeBonus_uValue_str, fTorchLightLevelInterior_uValue
 bool CalculateDarkEnoughForTorch(Actor* actor) {
     bool dark = false;
     bool keepTorch = false;
-    float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+    float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     const ActorValueInfo& nightEye = *ActorValue::QInstance().pNIGHT_EYE_BONUS;
     float fvalnightvision = actor->GetActorValue(nightEye) > 0.0f ? fDetectionNightEyeBonus_uValue_str : 0.0f;
     if (actor->pParentCell && actor->pParentCell->HasFlag(0)) {
@@ -96,7 +96,7 @@ bool CalculateDarkEnoughForTorch(Actor* actor) {
         }
     } else {
         SkyColor color = tes_2->pSky->ambient;
-        if (hour > 20.0f || !(hour >= 6.0f)) {
+        if (fhour > 20.0f || !(fhour >= 6.0f)) {
             if (!(color.r + color.g + color.b - fvalnightvision >= fTorchLightLevelNight_uValue_str))
                 dark = true;
         } else {

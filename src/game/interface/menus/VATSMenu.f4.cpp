@@ -725,7 +725,7 @@ namespace VATSMenuPrivate
     // src: PC_PDB_2019 0x140bd5720
     unsigned int GetNumVATSRoundsToFire(BGSObjectInstanceT<TESObjectWEAP> aWeapon)
     {
-        unsigned int rounds = 0;
+        unsigned int uinumRounds = 0;
         TESObjectWEAP* weapon = static_cast<TESObjectWEAP*>(aWeapon.object);
         if (weapon)
         {
@@ -734,15 +734,15 @@ namespace VATSMenuPrivate
             if (data ? data->IsAutomatic() : weapon->weaponData.IsAutomatic())
             {
                 if (static_cast<unsigned int>(weapon->weaponData.weaponType + 1) <= 7)
-                    rounds = uVATSNumAutoMeleeHits.uValue.u;
+                    uinumRounds = uVATSNumAutoMeleeHits.uValue.u;
                 else
-                    rounds = weapon->HasKeyword(VATSLongBurstKeyword_pForm, data)
+                    uinumRounds = weapon->HasKeyword(VATSLongBurstKeyword_pForm, data)
                         ? uVATSNumLongBurstShots.uValue.u : uVATSNumAutoShots.uValue.u;
             }
             else
-                rounds = 1;
+                uinumRounds = 1;
         }
-        return rounds;
+        return uinumRounds;
     }
 }
 }   // namespace ns_VATSMenuPrivate_GetNumVATSRoundsToFire
@@ -1504,8 +1504,8 @@ void VatsMenuObj::CollectTargetableParts() {
         lambda_eef387d645cbda73c6cac67e00eaf5b4 collector = {this, brestricted, ptargetActor,
                                                              sptarget3D};
         if (bMeleeAttacking) {
-          if (BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(ppartData, BGSBodyPartDefs::LIMB_HEAD_1))
-            collector(*part);
+          if (BGSBodyPart *pheadPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(ppartData, BGSBodyPartDefs::LIMB_HEAD_1))
+            collector(*pheadPart);
         }
         ppartData->ForEachPart(collector);
       } else {
@@ -1562,8 +1562,8 @@ unsigned int VatsMenuObj::FindNewPartSelection(ArrayIterDirection aeIterDir)
     GetCurrentTarget(sptarget);
     if (sptarget && TargetBodyPartsA_iSize) {
         int iStep = aeIterDir == kForward ? 1 : -1;
-        for (unsigned int i = 1; i < TargetBodyPartsA_iSize && uiNewPart == 0xffffffff; ++i)
-            uiNewPart = WrapIndex(uiSelectedPartIndex + iStep * (int)i, (int)TargetBodyPartsA_iSize);
+        for (unsigned int uioffset = 1; uioffset < TargetBodyPartsA_iSize && uiNewPart == 0xffffffff; ++uioffset)
+            uiNewPart = WrapIndex(uiSelectedPartIndex + iStep * (int)uioffset, (int)TargetBodyPartsA_iSize);
         return uiNewPart;
     }
     return 0xffffffff;
@@ -1683,22 +1683,22 @@ void VatsMenuObj::RefreshActionPointMeter() {
   HUDActionPointData *phudData = storage ? new (storage) HUDActionPointData : 0;
   HUDActionPointData *message = phudData;
   Actor *player = pPlayer_2;
-  float maxAP = player->values.GetPermanentActorValue(Actor_GetActionCostActorValue(player));
+  float ftotalActionPoints = player->values.GetPermanentActorValue(Actor_GetActionCostActorValue(player));
   player = pPlayer_2;
-  float ap = player->values.GetActorValue(Actor_GetActionCostActorValue(player));
-  if (maxAP > 0) {
+  float fremainingActionPoints = player->values.GetActorValue(Actor_GetActionCostActorValue(player));
+  if (ftotalActionPoints > 0) {
     if (eStateIndex != ::VATSMenuPrivate::STATE_PLAYBACK) {
-      for (unsigned i = 0; i < QueuedActions.count.size; ++i) {
-        SmallArray<ActionInfo, 3> &actions = QueuedActions.data()[i];
+      for (unsigned uigroupIndex = 0; uigroupIndex < QueuedActions.count.size; ++uigroupIndex) {
+        SmallArray<ActionInfo, 3> &actions = QueuedActions.data()[uigroupIndex];
         for (unsigned j = 0; j < actions.count.size; ++j) {
-          float width = actions.data()[j].cost * (1.0f / maxAP);
+          float width = actions.data()[j].cost * (1.0f / ftotalActionPoints);
           if (message->SegmentWidths.count.size < 16)
             message->SegmentWidths.PushBack(width);
-          ap -= actions.data()[j].cost;
+          fremainingActionPoints -= actions.data()[j].cost;
         }
       }
     }
-    BSTSingletonSDMBase_pinstanceS_FavoritesManager->canAttack = ap > fVATSAPCostStimpak_uValue_str;
+    BSTSingletonSDMBase_pinstanceS_FavoritesManager->canAttack = fremainingActionPoints > fVATSAPCostStimpak_uValue_str;
   }
   UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
   UIMessageQueue_AddMessage_HUDActionPointData(queue, InterfaceStrings_QHUDMenu(), UIMT_UPDATE, &phudData);
@@ -1961,11 +1961,11 @@ struct ElementArray
 void ElementArray::BSTArray_ConditionalRemove_BSTSmallArray(Visitor* aFunctor, bool abRemoveFast)
 {
     Iterator it = begin();
-    int result = 1;
-    while (it != end() && result == 1)
+    int eResult = 1;
+    while (it != end() && eResult == 1)
     {
         bool bshouldDelete = false;
-        result = VATSMenu_lambda_4f0f5ded_operator_call(aFunctor, it.ptr, &bshouldDelete);
+        eResult = VATSMenu_lambda_4f0f5ded_operator_call(aFunctor, it.ptr, &bshouldDelete);
         if (bshouldDelete)
         {
             int64_t offset;
@@ -2251,8 +2251,8 @@ struct lambda_ad3e34fb834fad1a6d9eb334b1bca9fe {
 // src: PC_PDB_2019 0x140be2440
 void ProcessLists::ForHighProcessArray(lambda_ad3e34fb834fad1a6d9eb334b1bca9fe& aVisitor) const {
     bool bContinue = true;
-    for (uint32_t i = 0; i < HighActorHandleArray.size && bContinue; ++i) {
-        bContinue = aVisitor(static_cast<const ActorHandle*>(HighActorHandleArray.data)[i]);
+    for (uint32_t j = 0; j < HighActorHandleArray.size && bContinue; ++j) {
+        bContinue = aVisitor(static_cast<const ActorHandle*>(HighActorHandleArray.data)[j]);
     }
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_lambda_ad3e34fb

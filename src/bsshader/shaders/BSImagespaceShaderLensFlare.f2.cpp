@@ -124,11 +124,11 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
         lensFlareOrigin = BSImagespaceShaderLensFlare_SunPos + arCamera.m_kWorld.m_Translate;
         NiColorA col = NiColorA_BLACK;
         if (BSImagespaceShaderLensFlare_SunColor_a > 0.0f && arCamera.WorldPtToScreenPt3(lensFlareOrigin, col.r, col.g, col.b, 1.0e-5f)) {
-            NiPoint3 camDir(arCamera.m_kWorld.m_Rotate[0].x, arCamera.m_kWorld.m_Rotate[0].y, arCamera.m_kWorld.m_Rotate[0].z);
-            camDir.Unitize();
+            NiPoint3 worldDir(arCamera.m_kWorld.m_Rotate[0].x, arCamera.m_kWorld.m_Rotate[0].y, arCamera.m_kWorld.m_Rotate[0].z);
+            worldDir.Unitize();
             NiPoint3 sunDir = BSImagespaceShaderLensFlare_SunPos;
             sunDir.Unitize();
-            if (camDir.Dot(sunDir) > 0.0f) {
+            if (worldDir.Dot(sunDir) > 0.0f) {
                 col.b = 1.0f;
                 col.g = 1.0f - col.g;
                 if (BSGraphics_gState_uiFrameCount == SunLastFrame + 1) {
@@ -154,8 +154,8 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
             NiPoint3 lensFlareOrigin = nilight->m_kWorld.m_Translate;
             NiColorA col = NiColorA_BLACK;
             if (arCamera.WorldPtToScreenPt3(lensFlareOrigin, col.r, col.g, col.b, 1.0e-5f)) {
-                NiPoint3 camDir(arCamera.m_kWorld.m_Rotate[0].x, arCamera.m_kWorld.m_Rotate[0].y, arCamera.m_kWorld.m_Rotate[0].z);
-                camDir.Unitize();
+                NiPoint3 worldDir(arCamera.m_kWorld.m_Rotate[0].x, arCamera.m_kWorld.m_Rotate[0].y, arCamera.m_kWorld.m_Rotate[0].z);
+                worldDir.Unitize();
                 NiPoint3 lightVec = lensFlareOrigin - arCamera.m_kWorld.m_Translate;
                 float distance = lightVec.Length();
                 float t = (distance - nilight->m_kSpec_r * flare->FadeDistRadiusScale);
@@ -166,7 +166,7 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
                     t = 1.0f;
                 float fade = 1.0f - t;
                 lightVec.Unitize();
-                if (camDir.Dot(lightVec) > 0.0f && fade > 0.0f) {
+                if (worldDir.Dot(lightVec) > 0.0f && fade > 0.0f) {
                     col.g = 1.0f - col.g;
                     if (BSGraphics_gState_uiFrameCount == light->LensFlareLastFrame + 1) {
                         ++light->LensFlareFrameCount;

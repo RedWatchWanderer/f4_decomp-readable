@@ -31,13 +31,13 @@ float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
     float fmodifiedOffensiveMult = CombatAIFormulas_CalcModifiedOffensiveMult(arActor);
     if (fmodifiedOffensiveMult < fCombatRangedTargetCloseOffsensiveMult_uValue_str)
     {
-        float effectiveMin;
+        float feffectiveDistance;
         if (arActor->pCombatController != nullptr)
-            effectiveMin = arActor->pCombatController->pCombatInventory->fEffectiveDistanceMin;
+            feffectiveDistance = arActor->pCombatController->pCombatInventory->fEffectiveDistanceMin;
         else
-            effectiveMin = FLT_MAX;
+            feffectiveDistance = FLT_MAX;
 
-        float fdistancePercent = CombatAIFormulas_Interpolate_2(effectiveMin, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, 1.0f, 0.0f);
+        float fdistancePercent = CombatAIFormulas_Interpolate_2(feffectiveDistance, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, 1.0f, 0.0f);
         return CombatAIFormulas_Approach(fmodifiedOffensiveMult, fCombatRangedTargetCloseOffsensiveMult_uValue_str, fdistancePercent);
     }
     return fmodifiedOffensiveMult;

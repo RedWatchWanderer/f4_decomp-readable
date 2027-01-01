@@ -101,12 +101,12 @@ struct HelpMessageManager
 void HelpMessageManager::HelpMessageManager_ClearHelpMessages() throw()
 {
     BSAutoLock_141276b50 guard(&HelpMessageArrayLock);
-    for (uint32_t i = 0; i < ActiveArray_iSize; ++i)
+    for (uint32_t iindex = 0; iindex < ActiveArray_iSize; ++iindex)
     {
-        if (ActiveArray_pBuffer[i].bActive)
+        if (ActiveArray_pBuffer[iindex].bActive)
         {
-            ActiveArray_pBuffer[i].bGenerateCompletionEvent = 0;
-            HelpMessageManager_DeactivateMessageIndex(i);
+            ActiveArray_pBuffer[iindex].bGenerateCompletionEvent = 0;
+            HelpMessageManager_DeactivateMessageIndex(iindex);
         }
     }
 }
@@ -404,7 +404,7 @@ public:
 // src: PC_PDB_2019 0x141277320
 void HelpMessageManager::EndCurrentShowing()
 {
-    BSAutoLock<BSSpinLock> guard(HelpMessageArrayLock);
+    BSAutoLock<BSSpinLock> autoLock(HelpMessageArrayLock);
     if (uiCurrentMessageIndex < activeArray.size)
     {
         if (At(uiCurrentMessageIndex)->field2c == 0)
@@ -677,9 +677,9 @@ struct SearchValue
 
 int Find_BGSMessage(BSTArray_HelpMessageManager_Data* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count && result == -1; ++aiStartIndex)
+    for (; aiStartIndex < isize && result == -1; ++aiStartIndex)
     {
         if (arArray->pBuffer[aiStartIndex].pMessageForm == arValue->value)
             result = aiStartIndex;
@@ -691,9 +691,9 @@ int Find_BGSMessage(BSTArray_HelpMessageManager_Data* arArray, SearchValue* arVa
 // @f4 0x141277a60  bscore/bstarrayalg.h:197
 uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 16);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 16);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arr + 0) + i * 64ULL;
         if (*reinterpret_cast<const uint64_t*>(p + 8) == *key) {
             idx = i;
@@ -867,7 +867,7 @@ public:
 template <>
 uint32_t HelpMessageManager::FindDataAndPreventCompletionEvent<BSFixedString>(const BSFixedString& aTargetValue)
 {
-    BSAutoLock<BSSpinLock> kAutoLock(HelpMessageArrayLock);
+    BSAutoLock<BSSpinLock> autoLock(HelpMessageArrayLock);
     uint32_t uiFound = (uint32_t)-1;
     BSTArray<Data, BSTArrayHeapAllocator>& rActiveArray = ActiveArray;
     for (uint32_t uiIndex = 0; uiIndex < rActiveArray.GetSize() && uiFound == (uint32_t)-1; ++uiIndex) {
@@ -1004,11 +1004,11 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x40);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_HelpMessageManager(fields, index, 1, value);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x40);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_HelpMessageManager(fields, iindex, 1, value);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x141277fb0  bscore/BSTArray.inl:731
@@ -1079,9 +1079,9 @@ struct BSTArray_HelpMessageManager_Data
 
 void BSTArray_HelpMessageManager_Data::BSTArray_ConstructDefaultItems_HelpMessageManager(uint32_t aiStartIndex, uint32_t aiCount) throw()
 {
-	HelpMessageManager_Data* e = pBuffer + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++e)
-		new (e) HelpMessageManager_Data();
+	HelpMessageManager_Data* ploc = pBuffer + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
+		new (ploc) HelpMessageManager_Data();
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager
 

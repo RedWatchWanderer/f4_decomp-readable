@@ -2847,24 +2847,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement_2
 
@@ -7381,12 +7381,12 @@ bool BSTArray_Insert_bool(BSTArray* self, uint32_t aiIndex, const BSTTuple_float
     functor.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
     BSTTuple_float_BSTTuple_unsigned_int_bool* p = self->pBuffer;
-    bool result = BSTArrayBase_InsertUninitialized(&self->size, functor, p, self->uiAllocSize, aiIndex, sizeof(BSTTuple_float_BSTTuple_unsigned_int_bool));
-    if (result) {
+    bool bres = BSTArrayBase_InsertUninitialized(&self->size, functor, p, self->uiAllocSize, aiIndex, sizeof(BSTTuple_float_BSTTuple_unsigned_int_bool));
+    if (bres) {
         p = &self->pBuffer[aiIndex];
         new (p) BSTTuple_float_BSTTuple_unsigned_int_bool(aValue);
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_bool
 
@@ -7415,8 +7415,8 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(ScrapEntryArray* array, uint32_t aiIndex, const BSFastNavmeshEdgeHandle* amValue)
 {
     ScrapEntryAllocatorFunctor allocator(&array->allocator);
-    bool added = BSTArrayBase_InsertUninitialized(&array->base, allocator, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(BSFastNavmeshEdgeHandle));
-    if (added)
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, allocator, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(BSFastNavmeshEdgeHandle));
+    if (bres)
     {
         BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)array->allocator.data + aiIndex;
         if (ploc)
@@ -7426,7 +7426,7 @@ bool BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(ScrapEntryArr
             ploc->iEdgeIndex = amValue->iEdgeIndex;
         }
     }
-    return added;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert
 
@@ -7490,8 +7490,8 @@ int BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(BSTArray_Comba
     void* value2 = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned char result = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, value2, value, aiIndex, 0x28);
-    if (result != 0 && ((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8) != 0)
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, value2, value, aiIndex, 0x28);
+    if (bres != 0 && ((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8);
         sub->m0 = amValue->pNavMesh;
@@ -7504,7 +7504,7 @@ int BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(BSTArray_Comba
         sub->m26 = amValue->ucGoalIndex;
         sub->m27 = amValue->Flags_Flags;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert
 
@@ -8024,14 +8024,14 @@ void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(CombatNavmeshSearchT* se
 
 bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self, AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* apNode)
 {
-    uint32_t result = CombatPathingGoalPolicyWithdraw_IsGoal(&self->unk1D0, &apNode->unk08);
-    if (result == 5) {
+    uint32_t eresult = CombatPathingGoalPolicyWithdraw_IsGoal(&self->unk1D0, &apNode->unk08);
+    if (eresult == 5) {
         CombatNavmeshSearch_AddWaypoint(self, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(self);
-    } else if (result == 2) {
+    } else if (eresult == 2) {
         self->pAlternateGoalNode = apNode;
     }
-    return result == 1;
+    return eresult == 1;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
@@ -8057,14 +8057,14 @@ void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(void* a);
 
 bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw(CombatNavmeshSearchT* self, PathRequest* apNode)
 {
-    int status = CombatPathingGoalPolicyWithdraw_IsGoal(&self->field_1d0, &apNode->field_8);
-    if (status == 5) {
+    int eresult = CombatPathingGoalPolicyWithdraw_IsGoal(&self->field_1d0, &apNode->field_8);
+    if (eresult == 5) {
         CombatNavmeshSearch_AddWaypoint(self, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(self);
-    } else if (status == 2) {
+    } else if (eresult == 2) {
         self->pAlternateGoalNode = apNode;
     }
-    return status == 1;
+    return eresult == 1;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
@@ -11713,9 +11713,9 @@ struct BSTScatterTableBase
 
 void BSTScatterTableBase_Rehash_CombatDelegateBase(BSTScatterTableBase* table)
 {
-    unsigned uiSize = table->uiSize;
+    unsigned uioldsize = table->uiSize;
     BSTScatterTableEntry* poldTable = table->pTable;
-    unsigned newSize = uiSize ? 2 * uiSize : 8;
+    unsigned newSize = uioldsize ? 2 * uioldsize : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11739,9 +11739,9 @@ void BSTScatterTableBase_Rehash_CombatDelegateBase(BSTScatterTableBase* table)
 
     if (poldTable != nullptr)
     {
-        for (BSTScatterTableEntry* pentry = poldTable; uiSize != 0; ++pentry)
+        for (BSTScatterTableEntry* pentry = poldTable; uioldsize != 0; ++pentry)
         {
-            --uiSize;
+            --uioldsize;
             if (pentry->pNext != nullptr)
             {
                 unsigned crc;
@@ -11778,9 +11778,9 @@ void BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(InlineTable* t
 
 void InlineTable::BSTScatterTableBase_Rehash_CombatObjectBase_512()
 {
-    uint32_t oldCount = capacity;
+    uint32_t uioldsize = capacity;
     TableEntry* oldEntry = entries;
-    uint32_t newCapacity = oldCount ? oldCount * 2 : 512;
+    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 512;
     TableEntry* newEntries = reinterpret_cast<TableEntry*>(reinterpret_cast<uintptr_t>(this) + offsetof(InlineTable, inlineEntries));
     capacity = newCapacity;
     freeCount = newCapacity;
@@ -11792,11 +11792,11 @@ void InlineTable::BSTScatterTableBase_Rehash_CombatObjectBase_512()
             newEntries->next = 0;
     }
 
-    if (oldEntry && oldCount)
+    if (oldEntry && uioldsize)
     {
         do
         {
-            --oldCount;
+            --uioldsize;
             if (oldEntry->next)
             {
                 uint32_t hash;
@@ -11804,7 +11804,7 @@ void InlineTable::BSTScatterTableBase_Rehash_CombatObjectBase_512()
                 BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(this, entries, hash, oldEntry);
             }
             ++oldEntry;
-        } while (oldCount);
+        } while (uioldsize);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatObjectBase_512
@@ -11847,19 +11847,19 @@ void BSTScatterTableBase_Rehash_BSTTuple_uchar(Table_BSTScatterTableBase_Rehash_
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* entries = (BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* entries = (BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -12324,10 +12324,10 @@ PoolItem* BSTObjectArena::BSTObjectArena_Reserve_CombatNavmeshSearchNode()
         if (!pCurrHeadPos)
             pCurrHeadPos = block;
     }
-    PoolItem* item = pCurrAddPos;
+    PoolItem* presult = pCurrAddPos;
     ++Size;
-    pCurrAddPos = item + 1;
-    return item;
+    pCurrAddPos = presult + 1;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_CombatNavmeshSearchNode
 

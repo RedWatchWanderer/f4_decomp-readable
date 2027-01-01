@@ -146,9 +146,9 @@ private:
 void MovementControllerAI::UpdateLargeDelta(float afTime, MovementHandlerOutputDataLargeDelta& aRetData)
 {
     MovementUpdateDataLargeDelta updateData(afTime);
-    for (uint32_t index = 0; index < spArbitersA.GetSize(); ++index) {
-        if (spArbitersA[index].IsActive())
-            spArbitersA[index]->UpdateLargeDelta(updateData);
+    for (uint32_t i = 0; i < spArbitersA.GetSize(); ++i) {
+        if (spArbitersA[i].IsActive())
+            spArbitersA[i]->UpdateLargeDelta(updateData);
     }
     updateData.HandlerOutputData.events.Swap(aRetData.events);
 }

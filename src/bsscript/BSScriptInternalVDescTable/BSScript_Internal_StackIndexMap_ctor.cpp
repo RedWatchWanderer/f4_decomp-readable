@@ -87,23 +87,23 @@ StackIndexMap::StackIndexMap(const VDescTable& arDesc) : pkSlots(0)
     uiSize = arDesc.usTotalEntries ? NextPowerOfTwo(arDesc.usTotalEntries) : 0;
     if (uiSize)
     {
-        uint32_t uiMask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         pkSlots = (Slot*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiSize * sizeof(Slot), 8);
         for (uint32_t i = 0; i < uiSize; ++i)
             new (&pkSlots[i]) Slot();
-        for (uint32_t i = 0; i < arDesc.usTotalEntries; ++i)
+        for (uint32_t uientry = 0; uientry < arDesc.usTotalEntries; ++uientry)
         {
             uint32_t uiHash;
-            BSCRC32::GenerateCRC(uiHash, BSFixedString_QString(&arDesc.GetEntry(i).First), BSCRC32::FORCE_CASE_UPPER, 0);
-            uiHash &= uiMask;
+            BSCRC32::GenerateCRC(uiHash, BSFixedString_QString(&arDesc.GetEntry(uientry).First), BSCRC32::FORCE_CASE_UPPER, 0);
+            uiHash &= uimask;
             uint32_t uiIndex = uiHash;
             Slot* pSlot = &pkSlots[uiIndex];
             while (pSlot->uiValue != 0x1ffff)
             {
-                uiIndex = (uiIndex + 1) & uiMask;
+                uiIndex = (uiIndex + 1) & uimask;
                 pSlot = &pkSlots[uiIndex];
             }
-            pSlot->uiValue = i;
+            pSlot->uiValue = uientry;
         }
     }
 }

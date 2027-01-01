@@ -585,14 +585,14 @@ struct lambda_676bdbe26358cb721b8ba65552e2eb11
 
 BSContainer::ForEachResult lambda_676bdbe26358cb721b8ba65552e2eb11::operator()(const ActorValueInfo& arInfo) const
 {
-    Modifiers* modifiers = Actor_GetModifiers(&actor, arInfo);
-    if (!modifiers || 0.0f == modifiers->fModifiers[kTemporaryModifier]) {
+    Modifiers* pmodifiers = Actor_GetModifiers(&actor, arInfo);
+    if (!pmodifiers || 0.0f == pmodifiers->fModifiers[kTemporaryModifier]) {
         return BSContainer::kContinue;
     }
 
     if (reinterpret_cast<ActorMagicTargetDispatch&>(actor).HasActorValueEffect(arInfo)) {
         return BSContainer::kContinue;
     }
-    actor.ModActorValue(kTemporaryModifier, arInfo, -modifiers->fModifiers[kTemporaryModifier]);
+    actor.ModActorValue(kTemporaryModifier, arInfo, -pmodifiers->fModifiers[kTemporaryModifier]);
     return BSContainer::kContinue;
 }

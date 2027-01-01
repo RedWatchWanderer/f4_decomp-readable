@@ -227,8 +227,8 @@ bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) c
         if (pWeapon && (unsigned char)(pWeapon->type - 10) <= 1) {
           BGSProjectile *pprojectile = pWeapon->GetProjectile(pWeapon->ammo, 0);
           if (pprojectile && pprojectile->Data_pExplosionType) {
-            Actor *pActor = spcontainer.ptr->cFormType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
-            if (pActor && !pActor->QInvulnerable() && !pActor->currentProcess->GetPlantedExplosive())
+            Actor *pactor = spcontainer.ptr->cFormType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
+            if (pactor && !pactor->QInvulnerable() && !pactor->currentProcess->GetPlantedExplosive())
               bresult = true;
           }
         }
@@ -1352,7 +1352,7 @@ bool nsContainerMenu::ValidFunc::operator()(const BGSInventoryItem& arItem, unsi
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spContainerRef(hInventoryRef);
     // the container reference is an actor when its form type is the PDB's ACHR_ID (0x41); the shared header's TESForm
     // declares no IsActor helper, so the form type is read here
-    Actor* pContainerActor = spContainerRef
+    Actor* pactor = spContainerRef
         ? (spContainerRef->cFormType == 0x41 ? reinterpret_cast<Actor*>(spContainerRef.getPtr()) : 0)
         : 0;
 
@@ -1395,17 +1395,17 @@ bool nsContainerMenu::ValidFunc::operator()(const BGSInventoryItem& arItem, unsi
     case TEAMMATE:
     {
         bValid &= pStack && !pStack->spExtra->HasQuestObjectAlias();
-        if (bValid && pContainerActor && pContainerActor != TESObjectREFR_pPlayerRefr && arItem.QObject()->cFormType == 0x1d)   // ARMO_ID
+        if (bValid && pactor && pactor != TESObjectREFR_pPlayerRefr && arItem.QObject()->cFormType == 0x1d)   // ARMO_ID
         {
             const unsigned int uiEquippedStackID = arItem.GetEquippedStackID();
             if (uiEquippedStackID == auiStackID ||
                 (uiEquippedStackID != 0xffffffff &&
                  !arItem.GetStackAt(uiEquippedStackID)->spExtra->CompareListForUI(*pStack->spExtra)))
             {
-                if (!pContainerActor->HasKeyword(ShowWornItemsKeyword_DO_pForm, 0))
+                if (!pactor->HasKeyword(ShowWornItemsKeyword_DO_pForm, 0))
                 {
                     bValid = !static_cast<TESObjectARMO*>(arItem.QObject())
-                                  ->FillsBipedSlot(pContainerActor->pRace->Data.eBodyObject);
+                                  ->FillsBipedSlot(pactor->pRace->Data.eBodyObject);
                 }
             }
         }

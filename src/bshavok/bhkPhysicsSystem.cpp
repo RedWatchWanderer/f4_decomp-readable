@@ -1015,10 +1015,10 @@ struct BSTArray_hknpMaterialId_BSScrapArrayAllocator {
 
 extern "C" uint32_t Find_hknpMaterialId(BSTArray_hknpMaterialId_BSScrapArrayAllocator* arArray, const uint16_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     uint32_t index = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
-    if (aiStartIndex < count) {
+    if (aiStartIndex < isize) {
         do {
             if (index != 0xFFFFFFFF) {
                 break;
@@ -1027,7 +1027,7 @@ extern "C" uint32_t Find_hknpMaterialId(BSTArray_hknpMaterialId_BSScrapArrayAllo
                 index = i;
             }
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return index;
 }
@@ -1100,10 +1100,10 @@ struct BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator {
 
 extern "C" uint32_t Find_hknpMotionPropertiesId(BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator* arArray, const uint16_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     uint32_t index = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
-    if (aiStartIndex < count) {
+    if (aiStartIndex < isize) {
         do {
             if (index != 0xFFFFFFFF) {
                 break;
@@ -1112,7 +1112,7 @@ extern "C" uint32_t Find_hknpMotionPropertiesId(BSTArray_hknpMotionPropertiesId_
                 index = i;
             }
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return index;
 }
@@ -2120,12 +2120,12 @@ public:
 
 uint32_t BSScrapArrayAllocator::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add(const uint16_t& aValue) {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t idx = base.AddUninitialized(functor, uiAllocSize, sizeof(uint16_t));
-    if (idx != static_cast<uint32_t>(-1)) {
-        uint16_t* p = pBuffer + idx;
+    uint32_t iindex = base.AddUninitialized(functor, uiAllocSize, sizeof(uint16_t));
+    if (iindex != static_cast<uint32_t>(-1)) {
+        uint16_t* p = pBuffer + iindex;
         if (p) *p = aValue;
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add
 
@@ -2144,11 +2144,11 @@ uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSTArr
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionId));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<hknpMotionId*>(data)[index]) hknpMotionId(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionId));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<hknpMotionId*>(data)[iindex]) hknpMotionId(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_Add
 
@@ -2165,11 +2165,11 @@ uint32_t HknpMotionPropertiesIdArrayScrap::Add(const hknpMotionPropertiesId& aVa
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionPropertiesId));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<hknpMotionPropertiesId*>(data)[index]) hknpMotionPropertiesId(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionPropertiesId));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<hknpMotionPropertiesId*>(data)[iindex]) hknpMotionPropertiesId(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Add
 

@@ -347,29 +347,29 @@ void LoadedAreaBound::Update(TESObjectCELL *apCell, GridCellArray *apCellGrid) {
   }
   if (apCell) {
     if (bSameCell && LoadedAreaBound_HitListS.size > 0) {
-      bhkWorld *pCellWorld = apCell->GetbhkWorld();
+      bhkWorld *pbhkWorld = apCell->GetbhkWorld();
       if (!pWorld)
-        pWorld = pCellWorld ? pCellWorld->spWorldNP : 0;
+        pWorld = pbhkWorld ? pbhkWorld->spWorldNP : 0;
       hknpBodyId floorId = LoadedAreaBound_pBoundCollisionsAS[0]->GetBodyId();
       hkLocalArray<hknpBodyId> processedBodies(50);
-      WorldLock lock(pCellWorld);
+      WorldLock lock(pbhkWorld);
       for (unsigned i = 0; i < LoadedAreaBound_HitListS.size; ++i) {
-        hknpBodyId bodyId = LoadedAreaBound_HitListS[i].Body;
-        if (processedBodies.indexOf(bodyId) == -1) {
-          if (pWorld->getBody(bodyId).m_flags & 3) {
-            hknpBody &body = pWorld->accessBody(bodyId);
+        hknpBodyId hitBodyId = LoadedAreaBound_HitListS[i].Body;
+        if (processedBodies.indexOf(hitBodyId) == -1) {
+          if (pWorld->getBody(hitBodyId).m_flags & 3) {
+            hknpBody &body = pWorld->accessBody(hitBodyId);
             if (!(body.m_flags & 5) || (body.m_collisionFilterInfo & 0x7f) == 30) {
               if (pCurrentCell->IsInterior() || floorId == LoadedAreaBound_HitListS[i].Bound) {
-                WarpPhysicsBody(*pWorld, bodyId, processedBodies);
+                WarpPhysicsBody(*pWorld, hitBodyId, processedBodies);
               } else {
                 hkVector4f reflector = ComputeSpeedReflector(LoadedAreaBound_HitListS[i].Bound);
-                hkVector4f reflected = pWorld->getBodyLinearVelocity(bodyId);
+                hkVector4f reflected = pWorld->getBodyLinearVelocity(hitBodyId);
                 reflected.mul(reflector);
-                pWorld->setBodyVelocity(bodyId, reflected, hkVector4f::getZero());
+                pWorld->setBodyVelocity(hitBodyId, reflected, hkVector4f::getZero());
                 bhkNPCollisionObject *pcol = bhkNPCollisionObject::Getbhk(body);
                 if (pcol && (pcol->IsBodyConstrained() || pcol->IsCompoundBody())) {
                   hkLocalArray<hknpBodyId> constrainedBodyIdA(50);
-                  bhkUtilFunctions::GatherAttachedAndConstrainedSystemBodies(*pWorld, bodyId, constrainedBodyIdA);
+                  bhkUtilFunctions::GatherAttachedAndConstrainedSystemBodies(*pWorld, hitBodyId, constrainedBodyIdA);
                   for (hknpBodyId *it = constrainedBodyIdA.begin(), *itEnd = constrainedBodyIdA.end(); it != itEnd; ++it) {
                     hknpBodyId constrainedId = *it;
                     if (pWorld->isBodyAdded(constrainedId)) {
@@ -378,11 +378,11 @@ void LoadedAreaBound::Update(TESObjectCELL *apCell, GridCellArray *apCellGrid) {
                     }
                   }
                 }
-                processedBodies.pushBack(bodyId);
+                processedBodies.pushBack(hitBodyId);
               }
             }
           } else {
-            processedBodies.pushBack(bodyId);
+            processedBodies.pushBack(hitBodyId);
           }
         }
       }

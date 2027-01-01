@@ -139,12 +139,12 @@ bool BSMultisound::Update(float afDistance)
         BSScrapArray<AttenEntry> currentAttenA(uiCount);
         GetSortedAttenArray(currentAttenA, *this, afDistance);
 
-        for (uint32_t i = 0; i < uiCount; ++i)
+        for (uint32_t ui = 0; ui < uiCount; ++ui)
         {
-            BSMultisoundComponent& kComponent = ComponentA[currentAttenA[i].uiIndex];
-            if (i >= 4 || currentAttenA[i].fAtten <= 0.0f)
+            BSMultisoundComponent& kComponent = ComponentA[currentAttenA[ui].uiIndex];
+            if (ui >= 4 || currentAttenA[ui].fAtten <= 0.0f)
             {
-                if (kComponent.bActive && currentAttenA[i].uiIndex != uiMasterIndex)
+                if (kComponent.bActive && currentAttenA[ui].uiIndex != uiMasterIndex)
                 {
                     kComponent.hSound.NonForwardingRelease(true);
                     kComponent.bActive = false;
@@ -158,9 +158,9 @@ bool BSMultisound::Update(float afDistance)
             }
         }
 
-        uint32_t uiBest = currentAttenA[0].uiIndex;
-        if (uiBest != uiMasterIndex && ComponentA.GetBuffer()[uiBest].hSound.IsPlaying())
-            uiMasterIndex = uiBest;
+        uint32_t uiloudestIndex = currentAttenA[0].uiIndex;
+        if (uiloudestIndex != uiMasterIndex && ComponentA.GetBuffer()[uiloudestIndex].hSound.IsPlaying())
+            uiMasterIndex = uiloudestIndex;
     }
     return bPlaying;
 }

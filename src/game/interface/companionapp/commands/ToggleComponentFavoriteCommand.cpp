@@ -127,12 +127,12 @@ void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32
 
 void* ToggleComponentFavoriteCommand_DoValidate(const ToggleComponentFavoriteCommand* request)
 {
-    bool satisfied = request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
+    bool bisValid = request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (memory)
-        return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
+        return PipboyCommandResult_ctor(memory, request->uiId, bisValid, 0);
     return 0;
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_DoValidate

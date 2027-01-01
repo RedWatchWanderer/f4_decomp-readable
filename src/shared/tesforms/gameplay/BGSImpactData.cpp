@@ -346,12 +346,12 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
         return false;
     }
     TESForm_LoadForm(this, apFile);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
     typedef void (*ReadComponent)(BGSImpactData*, TESFile*);
     typedef void (*SetEditorID)(BGSImpactData*, const char*);
     typedef void* (*GetObjectTemplate)(BGSImpactData*);
-    while (chunk) {
-        switch (chunk) {
+    while (chunkid) {
+        switch (chunkid) {
         case kVMAD:
             TESForm_LoadVMData(this, apFile);
             break;
@@ -449,7 +449,7 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
 
     allocation.Leave();

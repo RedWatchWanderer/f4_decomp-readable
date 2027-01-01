@@ -833,8 +833,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                 Scaleform::GFx::Value detailImagesArray, detailImagesData;
                 arDataObj.GetMember("detailedImages", &detailImagesArray);
                 if (detailImagesArray.IsArray()) {
-                    uint32_t count = detailImagesArray.GetArraySize();
-                    for (uint32_t i = 0; i < count; ++i) {
+                    uint32_t numImages = detailImagesArray.GetArraySize();
+                    for (uint32_t i = 0; i < numImages; ++i) {
                         Scaleform::GFx::Value tempVal;
                         detailImagesArray.GetElement(i, &detailImagesData);
                         detailImagesData.GetMember("imageTextureName", &tempVal);

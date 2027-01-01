@@ -169,9 +169,9 @@ extern void TESObjectCELL_ForEachReference_lambda_789b5c97(TESObjectCELL *, cons
 void TESObjectDOOR::HandleCloseFinish(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef) {
   MemoryContext context;
   if (apItemActivated) {
-    DoorTeleportData *teleport = TESObjectREFR_GetTeleport(apItemActivated);
-    if (teleport) {
-      if (teleport->pTransitionCell && apActionRef && apActionRef == pPlayer_2 &&
+    DoorTeleportData *ptel = TESObjectREFR_GetTeleport(apItemActivated);
+    if (ptel) {
+      if (ptel->pTransitionCell && apActionRef && apActionRef == pPlayer_2 &&
           IsRefInTransitionCell(*pPlayer_2, *apItemActivated)) {
         NiTransform inv;
         TESObjectREFR *ptransdoor;
@@ -219,13 +219,13 @@ void TESObjectDOOR::HandleCloseFinish(TESObjectREFR *apItemActivated, TESObjectR
             Copy(playertrans.m_Rotate.m_pEntry[2], rotation.m_pEntry[2]);
             playertrans.m_Rotate.ToEulerAnglesXYZ(loc.Angle.x, loc.Angle.y, loc.Angle.z);
             loc.Angle.x = Actor_GetLooking(pPlayer_2);
-            loc.pInterior = teleport->pTransitionCell;
-            loc.pTransitionTel = teleport;
-            loc.bAllowAutoSave = (teleport->cFlags & 2) == 0;
+            loc.pInterior = ptel->pTransitionCell;
+            loc.pTransitionTel = ptel;
+            loc.bAllowAutoSave = (ptel->cFlags & 2) == 0;
             loc.bPreventLoadMenu = true;
             pPlayer_2->RequestPositionPlayer(loc);
           }
-          RequestTransitionCell(*teleport->pTransitionCell);
+          RequestTransitionCell(*ptel->pTransitionCell);
           {
             TESObjectREFR *linked = apItemActivated;
             TESObjectCELL_ForEachReference_lambda_789b5c97(linked->pParentCell, TransitionContext(apItemActivated, inv, ptransdoor));

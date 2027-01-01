@@ -135,19 +135,19 @@ bool MovementAvoidBoxManager::target(uint32_t id, MovementAvoidBoxQuery* arg, vo
             idx = i;
         }
     }
-    bool add = (idx == -1);
-    if (add) {
-        MovementAvoidBoxOperation e;
-        e.iSenderID = id;
-        BSPathingLocation_ctor_2(e.m_08, arg);
-        e.Query_fRadius = arg->fRadius;
-        e.Query_fHeightOffset = arg->fHeightOffset;
-        e.Query_fZAngle = arg->fZAngle;
-        e.pResult = p4;
-        BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add(ops, &e);
-        BSPathingLocation_dtor(e.m_08);
+    bool bret = (idx == -1);
+    if (bret) {
+        MovementAvoidBoxOperation op;
+        op.iSenderID = id;
+        BSPathingLocation_ctor_2(op.m_08, arg);
+        op.Query_fRadius = arg->fRadius;
+        op.Query_fHeightOffset = arg->fHeightOffset;
+        op.Query_fZAngle = arg->fZAngle;
+        op.pResult = p4;
+        BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add(ops, &op);
+        BSPathingLocation_dtor(op.m_08);
     }
-    return add;
+    return bret;
 }
 }   // namespace ns_MovementAvoidBoxManager_AddOperation
 

@@ -177,61 +177,61 @@ bool Stack::SaveStack(
     const IVirtualMachine& akVM,
     const IStackCallbackSaveInterface& akStackCallbackSaveInterface) const
 {
-    bool bSuccess = (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eState)) == BSStorageDefs::kNone)
+    bool bretVal = (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eState)) == BSStorageDefs::kNone)
                  && (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eFreezeState)) == BSStorageDefs::kNone)
                  && kReturnValue.WriteVariable(arkStorage, akSaveLoadInterface);
 
-    unsigned char ucFlags = 0;
+    unsigned char ucflags = 0;
     if (kNextStack) {
-        ucFlags = 1;
+        ucflags = 1;
     }
     if (pOwningTasklet) {
-        ucFlags |= 2;
+        ucflags |= 2;
     }
 
-    bSuccess = bSuccess && (arkStorage.Write<unsigned char>(ucFlags) == BSStorageDefs::kNone);
-    bSuccess = bSuccess && (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eStackType)) == BSStorageDefs::kNone);
+    bretVal = bretVal && (arkStorage.Write<unsigned char>(ucflags) == BSStorageDefs::kNone);
+    bretVal = bretVal && (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eStackType)) == BSStorageDefs::kNone);
 
     if (kNextStack) {
-        bSuccess = bSuccess && (arkStorage.Write<unsigned int>(kNextStack->uiStackID) == BSStorageDefs::kNone);
+        bretVal = bretVal && (arkStorage.Write<unsigned int>(kNextStack->uiStackID) == BSStorageDefs::kNone);
     }
 
-    bSuccess = bSuccess && akStackCallbackSaveInterface.SaveStackCallback(arkStorage, kCallback);
-    bSuccess = bSuccess && (arkStorage.Write<unsigned __int64>(akSaveLoadInterface.GetSaveHandleForObject(kObjToUnbind.get())) == BSStorageDefs::kNone);
-    bSuccess = bSuccess && (arkStorage.Write<unsigned int>(uiFrames) == BSStorageDefs::kNone);
+    bretVal = bretVal && akStackCallbackSaveInterface.SaveStackCallback(arkStorage, kCallback);
+    bretVal = bretVal && (arkStorage.Write<unsigned __int64>(akSaveLoadInterface.GetSaveHandleForObject(kObjToUnbind.get())) == BSStorageDefs::kNone);
+    bretVal = bretVal && (arkStorage.Write<unsigned int>(uiFrames) == BSStorageDefs::kNone);
 
-    if (bSuccess && uiFrames > 0) {
+    if (bretVal && uiFrames > 0) {
         BSScrapArray<StackFrame*> kframeArray(uiFrames, uiFrames);
-        StackFrame* pCur = pTop;
+        StackFrame* pcurFrame = pTop;
         unsigned int uiIdx = uiFrames - 1;
-        while (pCur && bSuccess) {
-            kframeArray[uiIdx] = pCur;
-            pCur = pCur->pPreviousFrame;
+        while (pcurFrame && bretVal) {
+            kframeArray[uiIdx] = pcurFrame;
+            pcurFrame = pcurFrame->pPreviousFrame;
             if (uiIdx > 0) {
                 --uiIdx;
-            } else if (uiIdx == 0 && pCur) {
+            } else if (uiIdx == 0 && pcurFrame) {
                 char serrorText[1024];
                 BSsprintf(serrorText, sizeof(serrorText), "Internal stack frame count doesn't match actual frame count (internal count too small) in stack %u", uiStackID);
                 akVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
-                bSuccess = false;
+                bretVal = false;
             }
         }
-        if (bSuccess && uiIdx != 0) {
+        if (bretVal && uiIdx != 0) {
             char serrorText[1024];
             BSsprintf(serrorText, sizeof(serrorText), "Internal stack frame count doesn't match actual frame count (internal count too big) in stack %u", uiStackID);
             akVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
-            bSuccess = false;
+            bretVal = false;
         }
-        for (unsigned int i = 0; i < kframeArray.size && bSuccess; ++i) {
-            bSuccess = static_cast<StackFrame**>(kframeArray.data)[i]->SaveFrame(arkStorage, akSaveLoadInterface, akVM, uiStackID, i);
+        for (unsigned int i = 0; i < kframeArray.size && bretVal; ++i) {
+            bretVal = static_cast<StackFrame**>(kframeArray.data)[i]->SaveFrame(arkStorage, akSaveLoadInterface, akVM, uiStackID, i);
         }
     }
 
-    if (bSuccess && pOwningTasklet) {
-        bSuccess = pOwningTasklet->SaveTasklet(arkStorage);
+    if (bretVal && pOwningTasklet) {
+        bretVal = pOwningTasklet->SaveTasklet(arkStorage);
     }
 
-    return bSuccess;
+    return bretVal;
 }
 
 } // namespace BSScript

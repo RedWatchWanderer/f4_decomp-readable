@@ -434,8 +434,8 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(
                            ? static_cast<Actor *>(spmarkerUser.m_pObject)
                            : 0;
         if (actor) {
-          unsigned state = actor->state.GetSitSleepState();
-          if (state == 3 || state == 7)
+          unsigned estate = actor->state.GetSitSleepState();
+          if (estate == 3 || estate == 7)
             apActor->StopInteractingQuick(true, true, true);
         }
       }
@@ -784,42 +784,42 @@ public:
 
 void BGSProcedureSandbox::InitExecState(BGSProcessContext& arContext) const
 {
-    SandboxExecState& state = arContext.rExecState;
-    Actor* actor = arContext.rParams.actor;
-    if (state.location && state.location->IsValid())
+    SandboxExecState& rexecState = arContext.rExecState;
+    Actor* ractor = arContext.rParams.actor;
+    if (rexecState.location && rexecState.location->IsValid())
     {
         return;
     }
 
-    BGSProcedureBase_AllocateLocation(arContext, 0, state.location);
-    if (!state.location || !state.location->IsValid())
+    BGSProcedureBase_AllocateLocation(arContext, 0, rexecState.location);
+    if (!rexecState.location || !rexecState.location->IsValid())
     {
         arContext.BGSProcessContext_SetNodeFailed();
         return;
     }
 
-    state.SetFlag(0x1, params.GetBool(1, arContext, false));
-    state.SetFlag(0x2, params.GetBool(2, arContext, false));
-    state.SetFlag(0x8, params.GetBool(4, arContext, false));
-    state.SetFlag(0x10, params.GetBool(5, arContext, false));
-    state.SetFlag(0x40, params.GetBool(9, arContext, state.GetFlag(0x10)));
-    state.SetFlag(0x20, params.GetBool(6, arContext, false));
-    state.preferPreferredPath = params.GetBool(7, arContext, false);
-    state.energy = params.GetFloat(8, arContext, static_cast<float>(actor->Actor_GetActorBaseEnergyLevel()));
-    state.searchRadius = params.GetFloat(10, arContext, fAIWanderDefaultMinDist_uValue_str);
-    state.joinScenes = params.GetBool(11, arContext, false);
-    state.noIdleChatter = params.GetBool(12, arContext, false);
-    state.useFurniture = params.GetObject(13, arContext);
-    state.minWanderRadius = fabsf(params.GetFloat(14, arContext, fSandboxCylinderTop_uValue_str));
-    state.maxWanderRadius = -fabsf(params.GetFloat(15, arContext, fSandboxCylinderBottom_uValue_str));
+    rexecState.SetFlag(0x1, params.GetBool(1, arContext, false));
+    rexecState.SetFlag(0x2, params.GetBool(2, arContext, false));
+    rexecState.SetFlag(0x8, params.GetBool(4, arContext, false));
+    rexecState.SetFlag(0x10, params.GetBool(5, arContext, false));
+    rexecState.SetFlag(0x40, params.GetBool(9, arContext, rexecState.GetFlag(0x10)));
+    rexecState.SetFlag(0x20, params.GetBool(6, arContext, false));
+    rexecState.preferPreferredPath = params.GetBool(7, arContext, false);
+    rexecState.energy = params.GetFloat(8, arContext, static_cast<float>(ractor->Actor_GetActorBaseEnergyLevel()));
+    rexecState.searchRadius = params.GetFloat(10, arContext, fAIWanderDefaultMinDist_uValue_str);
+    rexecState.joinScenes = params.GetBool(11, arContext, false);
+    rexecState.noIdleChatter = params.GetBool(12, arContext, false);
+    rexecState.useFurniture = params.GetObject(13, arContext);
+    rexecState.minWanderRadius = fabsf(params.GetFloat(14, arContext, fSandboxCylinderTop_uValue_str));
+    rexecState.maxWanderRadius = -fabsf(params.GetFloat(15, arContext, fSandboxCylinderBottom_uValue_str));
 
-    if (state.joinScenes)
+    if (rexecState.joinScenes)
     {
-        BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton->BGSSceneFillerSingleton_RegisterSceneFiller(*actor);
+        BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton->BGSSceneFillerSingleton_RegisterSceneFiller(*ractor);
     }
 
-    state.hasPatrolIdle = false;
-    NiPointer<TESObjectREFR> sploc = GetReferencePointer(state.location->GetReference());
+    rexecState.hasPatrolIdle = false;
+    NiPointer<TESObjectREFR> sploc = GetReferencePointer(rexecState.location->GetReference());
     TESObjectREFR* ref = sploc.m_pObject;
     if (ref)
     {
@@ -829,8 +829,8 @@ void BGSProcedureSandbox::InitExecState(BGSProcessContext& arContext) const
             if (prefData)
             {
                 PatrolIdleTime idle = { AITimer_fTimer + prefData->fTimeAtRef };
-                state.hasPatrolIdle = true;
-                state.patrolIdle = idle;
+                rexecState.hasPatrolIdle = true;
+                rexecState.patrolIdle = idle;
             }
         }
         ref->handleRef.DecRefHandle();

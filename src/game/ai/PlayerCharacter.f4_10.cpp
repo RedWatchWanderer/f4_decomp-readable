@@ -215,15 +215,15 @@ void PlayerCharacter::UpdatePickRef() {
   if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->CanActivateObjects()) {
     rcaster->ResetViewCaster();
   } else if (pworld) {
-    NiCamera *camera = Main_spWorldRoot->spCamera;
+    NiCamera *pcamera = Main_spWorldRoot->spCamera;
     NiPoint3 origin;
-    origin.x = camera->m_kWorld_m_Translate.x;
-    origin.y = camera->m_kWorld_m_Translate.y;
-    origin.z = camera->m_kWorld_m_Translate.z;
+    origin.x = pcamera->m_kWorld_m_Translate.x;
+    origin.y = pcamera->m_kWorld_m_Translate.y;
+    origin.z = pcamera->m_kWorld_m_Translate.z;
     NiPoint3 dir;
-    dir.x = camera->direction.x;
-    dir.y = camera->direction.y;
-    dir.z = camera->direction.z;
+    dir.x = pcamera->direction.x;
+    dir.y = pcamera->direction.y;
+    dir.z = pcamera->direction.z;
     unsigned group = (pLoadedData ? pLoadedData->UsesCollisionGroup() : false)
                          ? GetCollisionFilter().uiFilter >> 16
                          : 6;

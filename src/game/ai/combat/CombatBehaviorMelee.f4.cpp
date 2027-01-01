@@ -532,8 +532,8 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 		fReach = CombatUtilities::GetWeaponReach(spattacker.pObject, weapon);
 	else
 		fReach = apEquippedItem->GetMaxRange();
-	float fSpeed;
-	fSpeedMult = (eType != ATTACK_TYPE_1 && (fSpeed = CombatFormulas::CalcWeaponAnimationSpeed(spattacker.pObject, weapon, EquipIndex)) > 0.0f) ? 1.0f / fSpeed : 1.0f;
+	float fweaponSpeed;
+	fSpeedMult = (eType != ATTACK_TYPE_1 && (fweaponSpeed = CombatFormulas::CalcWeaponAnimationSpeed(spattacker.pObject, weapon, EquipIndex)) > 0.0f) ? 1.0f / fweaponSpeed : 1.0f;
 	if (eType != ATTACK_TYPE_1)
 	{
 		spAimController = new CombatMeleeAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::MEDIUM, fReach + fCombatMeleeTrackTargetDistanceMin_uValue_str, fReach + fCombatMeleeTrackTargetDistanceMax_uValue_str);
@@ -2287,8 +2287,8 @@ public:
 void CombatBehaviorAttack::Update()
 {
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-	uint32_t uiState = spattacker.pObject->uiAttackState;
-	if (uiState == 0 || uiState == 4)
+	uint32_t eattackState = spattacker.pObject->uiAttackState;
+	if (eattackState == 0 || eattackState == 4)
 	{
 		CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextMelee>()->FinishedAttack(pAttackData);
 		CombatBehaviorController_pCurrentThread->Ascend();

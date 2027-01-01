@@ -434,16 +434,16 @@ struct SpecialRefMetaData
 // src: PC_PDB_2019 0x1413aa900
 unsigned int GameScript_mem_Location_GetRefTypeDeadCount(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSLocation* apSelf, BGSLocationRefType* arg1)
 {
-    unsigned int uiResult = 0;
+    unsigned int uiretVal = 0;
     if (arg1)
     {
-        uiResult = apSelf->GetRefTypeFlagValueCount(arg1, SpecialRefMetaData::kDead, true, 0, true);
+        uiretVal = apSelf->GetRefTypeFlagValueCount(arg1, SpecialRefMetaData::kDead, true, 0, true);
     }
     else
     {
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot get a count from a None location ref type"), auiStackID, BSScript::Severity_Error);
     }
-    return uiResult;
+    return uiretVal;
 }
 }   // namespace ns_GameScript_mem_Location_GetRefTypeDeadCount
 
@@ -1106,7 +1106,7 @@ namespace GameScript
         bool mem_Location_HasCommonParent(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSLocation* apSelf,
             BGSLocation* arg1, BGSKeyword* arg2)
         {
-            bool bResult = false;
+            bool bfound = false;
             if (arg1)
             {
                 BSTHashMap<BGSLocation*, bool, BSTDefaultScatterTable> kotherParents;
@@ -1122,12 +1122,12 @@ namespace GameScript
                 if (kotherParents.QSize())
                 {
                     pcurParent = apSelf->pParentLoc;
-                    while (pcurParent && !bResult)
+                    while (pcurParent && !bfound)
                     {
                         pcurParent = pcurParent->FindLocationWithKeyword(arg2);
                         if (!pcurParent)
                             break;
-                        bResult = kotherParents.QContainsKey(pcurParent);
+                        bfound = kotherParents.QContainsKey(pcurParent);
                         pcurParent = pcurParent->pParentLoc;
                     }
                 }
@@ -1138,7 +1138,7 @@ namespace GameScript
                     BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check location against a None location"),
                     auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
-            return bResult;
+            return bfound;
         }
     }
 }
@@ -1899,8 +1899,8 @@ public:
         if (uiCount != 0) {
             BSTSmartPointer<Array> pnewArray;
             if (arVM.CreateArray(QTypeInfo(arVM), uiCount, pnewArray) && pnewArray.get()) {
-                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
-                    pnewArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
+                for (uint32_t uicurElement = 0; uicurElement < arsNewArray.size; ++uicurElement) {
+                    pnewArray->ElementsA[uicurElement] = TypeTraits<T>::CreateVarFromValue(arsNewArray[uicurElement], arVM);
                 }
                 kArrayVar.FromArray(pnewArray);
             }

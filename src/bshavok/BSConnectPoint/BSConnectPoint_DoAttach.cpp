@@ -257,23 +257,23 @@ bool DoAttach(const ConnectData& arData, const Children& arChildren)
                     }
                 }
             }
-            NiControllerManager* from = NiControllerManager::GetNiControllerManager(arData.GetSource());
-            if (from && arData.GetTarget())
+            NiControllerManager* pchildManager = NiControllerManager::GetNiControllerManager(arData.GetSource());
+            if (pchildManager && arData.GetTarget())
             {
                 NiAVObject* root = arData.GetTarget();
                 while (root && root->GetParent())
                     root = root->GetParent();
-                NiControllerManager* to = NiControllerManager::GetNiControllerManager(root);
-                if (!to)
-                    to = new NiControllerManager(root, false);
-                for (unsigned i = 0; i < from->size; ++i)
+                NiControllerManager* prootManager = NiControllerManager::GetNiControllerManager(root);
+                if (!prootManager)
+                    prootManager = new NiControllerManager(root, false);
+                for (unsigned i = 0; i < pchildManager->size; ++i)
                 {
-                    NiControllerSequence* seq = from->m_kSequenceArray_m_pBase[i];
+                    NiControllerSequence* seq = pchildManager->m_kSequenceArray_m_pBase[i];
                     seq->m_pkOwner = 0;
-                    to->AddSequence(seq, seq->m_kName, true);
+                    prootManager->AddSequence(seq, seq->m_kName, true);
                 }
-                if (to->m_spObjectPalette)
-                    RecurseAndAddObjectsToPalette(arData.GetSource(), to->m_spObjectPalette);
+                if (prootManager->m_spObjectPalette)
+                    RecurseAndAddObjectsToPalette(arData.GetSource(), prootManager->m_spObjectPalette);
             }
         }
         ReleaseParent(spparent);

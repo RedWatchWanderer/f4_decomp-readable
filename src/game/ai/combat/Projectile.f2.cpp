@@ -337,18 +337,18 @@ inline float ClampAlpha(float alpha, float low, float high) {
 }
 // src: PC_PDB_2019 0x140fcc3b0
 void Projectile::Update(CELLJobs::AnimatedRefJobData &arData) {
-  float delta = appTimer_fDelta;
+  float fdelta = appTimer_fDelta;
   if (TestFlag(ClearImpacts))
     RemoveImpacts();
   if (!TestFlag(SkipUpdate)) {
     if (Check3DLoaded()) {
       if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1 && !TestFlag(IgnoreVATSTime)) {
         if (hShooter.value == hPlayer_2.value)
-          delta *= BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
+          fdelta *= BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
         else {
           NiPointer<TESObjectREFR> spshooter(ObjectRefHandle(this->hShooter));
           if (spshooter.ptr == BSTSingletonSDMBase_pinstanceS_VATS->spVATSTarget)
-            delta *= BSTSingletonSDMBase_pinstanceS_VATS->GetUpdateMult(spshooter.ptr);
+            fdelta *= BSTSingletonSDMBase_pinstanceS_VATS->GetUpdateMult(spshooter.ptr);
         }
       }
       if (TestFlag(FadeWithAge)) {
@@ -364,18 +364,18 @@ void Projectile::Update(CELLJobs::AnimatedRefJobData &arData) {
             fAlpha = alpha;
             NiAVObject *p3d = Get3D();
             if (p3d && p3d->TestFlag(14)) {
-              BSFadeNode *node = p3d->IsFadeNode();
-              if (node)
-                node->fCurrentFade = fAlpha;
+              BSFadeNode *p3dFadeNode = p3d->IsFadeNode();
+              if (p3dFadeNode)
+                p3dFadeNode->fCurrentFade = fAlpha;
             }
           }
         }
       }
-      BSAnimationUpdateData updateData = {delta, 0,    0,    0,
+      BSAnimationUpdateData updateData = {fdelta, 0,    0,    0,
                                           true,  true, true, true};
       animationGraphHolder.UpdateAnimationGraphManager(updateData);
-      UpdateImpl(delta);
-      fAge += delta;
+      UpdateImpl(fdelta);
+      fAge += fdelta;
       if (spLight && TestFlag(FadeWithAge))
         spLight->m_fDimmer = ClampAlpha(fAlpha, 0.0f, 1.0f);
     }
@@ -672,10 +672,10 @@ inline float NiACos(float fValue)
 // src: PC_PDB_2019 0x140fd0ac0
 bool Projectile::ApplyGravity(const NiPoint3& arMovementVector, float afTimeDelta)
 {
-    float fGravity = GetGravity();
-    if (fGravity != 0.0f)
+    float fgravity = GetGravity();
+    if (fgravity != 0.0f)
     {
-        float fDrop = afTimeDelta * 686.37866f * fGravity;   // the game's gravity constant for this unit
+        float fDrop = afTimeDelta * 686.37866f * fgravity;   // the game's gravity constant for this unit
         float fX = arMovementVector.x;
         float fY = arMovementVector.y;
         float fZ = arMovementVector.z;
@@ -932,10 +932,10 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
     {
     if (apTargetRef != nullptr)
     {
-        Actor *target = apTargetRef->cFormType == ACHR_ID ? (Actor *)apTargetRef : nullptr;
+        Actor *ptargetActor = apTargetRef->cFormType == ACHR_ID ? (Actor *)apTargetRef : nullptr;
 
 
-            if (target != nullptr && this->pSpell->vtable->GetDelivery(this->pSpell) == 2
+            if (ptargetActor != nullptr && this->pSpell->vtable->GetDelivery(this->pSpell) == 2
                 && this->pSpell->vtable->GetCastingType(this->pSpell) == 1)
             {
                 BSPointerHandle_TESObjectREFR aHandle;
@@ -954,26 +954,26 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
                 float fwhen = FLT_MAX;
                 float fdamage = 0.0f;
 
-                bool bkill = Actor_WouldSpellKill(target, shooter, this->pSpell,
+                bool bkill = Actor_WouldSpellKill(ptargetActor, shooter, this->pSpell,
                                                (this->uiFlags >> 28) & 1, &fwhen, &fdamage, false);
 
                 if (fwhen == 0.0f)
                 {
-                    if (target->vtable->IsDead(target, false))
+                    if (ptargetActor->vtable->IsDead(ptargetActor, false))
                     {
-                        Actor_DoWeaponKillForce_float(target, shooter, fdamage, fDeathForceSpellImpactMult_uValue_str,
+                        Actor_DoWeaponKillForce_float(ptargetActor, shooter, fdamage, fDeathForceSpellImpactMult_uValue_str,
                                       &this->MovementDirection, arHitLocation, true, nullptr);
                     }
                     else if (bkill)
                     {
-                        AIProcess *process = target->pCurrentProcess;
-                        if (process != nullptr)
+                        AIProcess *pprocess = ptargetActor->pCurrentProcess;
+                        if (pprocess != nullptr)
                         {
                             float forceMult = fDeathForceSpellImpactMult_uValue_str;
                             float deathForce = CombatFormulas_GetDeathForce(fdamage, true);
-                            AIProcess_SetDeathForce(process, deathForce * forceMult);
+                            AIProcess_SetDeathForce(pprocess, deathForce * forceMult);
 
-                            AIProcess_SetDeathForceDirection(process, &this->MovementDirection);
+                            AIProcess_SetDeathForceDirection(pprocess, &this->MovementDirection);
                         }
                     }
                 }
@@ -1455,10 +1455,10 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
 
   BGSImpactDataSet *pimpactSet = GetImpactDataSet();
   BGSMaterialType *pmaterialType = BGSMaterialType_GetMaterialFromID(aeMaterial);
-  BGSImpactData *pimpact =
+  BGSImpactData *pimpactData =
       (pimpactSet && pmaterialType) ? BGSImpactDataSet_GetImpactData_BGSMaterialType(pimpactSet, pmaterialType) : 0;
 
-  if (pimpact) {
+  if (pimpactData) {
     ActorCause *pcause = GetActorCause();
     BSPointerHandle<Actor> hactorCause =
         pcause ? pcause->GetActor() : BSPointerHandle<Actor>();
@@ -1468,7 +1468,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
       AIProcess *pprocess = spactorCause->pCurrentProcess;
       if (pprocess)
         AIProcess_SetActorsDetectionEvent(pprocess, spactorCause, arContactPoint,
-                      BGSImpactData_GetSoundLevelValue(pimpact), 0);
+                      BGSImpactData_GetSoundLevelValue(pimpactData), 0);
     }
   }
 
@@ -1508,29 +1508,29 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
                   pmaterialType ? pmaterialType->GetName() : BSFixedString_QEmptyString());
   }
 
-  if (!pimpact)
+  if (!pimpactData)
     return;
 
   if (!(uiskip & 10))
-    ApplyDecals(arContactPoint, arContactNormal, aeMaterial, false, pimpact, 0,
+    ApplyDecals(arContactPoint, arContactNormal, aeMaterial, false, pimpactData, 0,
                 false, apImpactInstance);
   float fdecalSize = 0.0f;
 
   if (!(uiskip & 8)) {
-    const char *pfilename = pimpact->GetModel();
+    const char *pfilename = pimpactData->GetModel();
     if (pfilename && *pfilename) {
       bool bbackface = apImpactInstance ? apImpactInstance->bBackface : false;
       NiPoint3A impactEffectVector;
-      BGSImpactData_CalculateOrientationVector(pimpact->eOrient, MovementDirection, arContactNormal,
+      BGSImpactData_CalculateOrientationVector(pimpactData->eOrient, MovementDirection, arContactNormal,
                     bbackface, impactEffectVector);
       NiAVObject *pcollidee3D = apCollidee ? apCollidee->Get3D() : 0;
       if (abRotateToProjectileDirection) {
         NiMatrix3 particleRot;
         BSUtilities_GetRotationZToVectorTranspose(impactEffectVector, particleRot);
-        BSTempEffectParticle_Spawn_NiMatrix3(pParentCell, pimpact->fEffectDuration, pfilename,
+        BSTempEffectParticle_Spawn_NiMatrix3(pParentCell, pimpactData->fEffectDuration, pfilename,
                       particleRot, arContactPoint, 1.0f, 7, pcollidee3D);
       } else {
-        BSTempEffectParticle_Spawn(pParentCell, pimpact->fEffectDuration, pfilename,
+        BSTempEffectParticle_Spawn(pParentCell, pimpactData->fEffectDuration, pfilename,
                       impactEffectVector, arContactPoint, 1.0f, 7, pcollidee3D);
       }
       const BSFixedString &matName =
@@ -1547,14 +1547,14 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   }
 
   if (!(uiskip & 1)) {
-    ImpactSoundData soundData(pimpact, &arContactPoint);
+    ImpactSoundData soundData(pimpactData, &arContactPoint);
     ImpactSoundDebugData debugData;
     BGSImpactManager_PlayImpactDataSounds(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, soundData, debugData);
   }
 
-  if (pimpact->pHazard && pParentCell) {
+  if (pimpactData->pHazard && pParentCell) {
     SpawnData spawnData;
-    spawnData.pHazard = pimpact->pHazard;
+    spawnData.pHazard = pimpactData->pHazard;
     spawnData.pCell = pParentCell;
     spawnData.Location = arContactPoint;
     spawnData.ImpactNormal = arContactNormal;
@@ -1674,12 +1674,12 @@ void Projectile::ComputeCastInfo(bhkWorld const& arWorld, NiPoint3A& arOrigin,
     __declspec(align(16)) NiPoint3A kbroadphaseCenter;
     arWorld.GetOrigin(kbroadphaseCenter);
 
-    hknpBSWorld const* world = arWorld.spWorldNP;
-    if (!world)
+    hknpBSWorld const* pnpw = arWorld.spWorldNP;
+    if (!pnpw)
         return;
 
-    const __m128 kbroadphaseUpperExtent = _mm_mul_ps(world->broadphaseUpperExtent, vHk2BSScaleSC_Projectile);
-    const __m128 kbroadphaseLowerExtent = _mm_mul_ps(world->broadphaseLowerExtent, vHk2BSScaleSC_Projectile);
+    const __m128 kbroadphaseUpperExtent = _mm_mul_ps(pnpw->broadphaseUpperExtent, vHk2BSScaleSC_Projectile);
+    const __m128 kbroadphaseLowerExtent = _mm_mul_ps(pnpw->broadphaseLowerExtent, vHk2BSScaleSC_Projectile);
     const __m128 half = _mm_div_ps(DirectX::g_XMOne.v, _mm_set1_ps(2.0f));
     const __m128 kbroadphaseDiagonal = _mm_mul_ps(half, _mm_sub_ps(kbroadphaseUpperExtent, kbroadphaseLowerExtent));
     const __m128 koriginFromBroadphaseCenter = _mm_sub_ps(arOrigin, kbroadphaseCenter);

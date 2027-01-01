@@ -138,14 +138,14 @@ struct MemoryContext {
 void BGSImpactManager::DoFootstepFX(const BGSImpactData &arImpactData,
                                     Actor &arStepper, const char *apFootTag) {
   MemoryContext context(0x5c);
-  TESObjectCELL *cell = arStepper.pParentCell;
-  const char *model = arImpactData.GetModel();
-  bool visible =
+  TESObjectCELL *pparentCell = arStepper.pParentCell;
+  const char *pparticlePath = arImpactData.GetModel();
+  bool isNotPlayer1stPerson =
       &arStepper != TESObjectREFR_pPlayerRefr || pPlayer_2->bIs3rdPersonModelShown;
-  bool inRange = model && *model && visible &&
+  bool inRange = pparticlePath && *pparticlePath && isNotPlayer1stPerson &&
                  withinParticleDistance(arImpactData, arStepper);
-  if ((arImpactData.pExplosion || inRange) && apFootTag && *apFootTag && cell) {
-    bhkWorld *world = cell->GetHavokWorld();
+  if ((arImpactData.pExplosion || inRange) && apFootTag && *apFootTag && pparentCell) {
+    bhkWorld *pcellBhkWorld = pparentCell->GetHavokWorld();
     NiAVObject *foot;
     if (BSstristr(apFootTag, "left")) {
       BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LeftFoot;
@@ -156,16 +156,16 @@ void BGSImpactManager::DoFootstepFX(const BGSImpactData &arImpactData,
     } else {
       foot = Get3D(arStepper);
     }
-    if (foot && world) {
+    if (foot && pcellBhkWorld) {
       NiPoint3 projDir(0, 0, -1);
       const NiPoint4::NiPoint4Struct &axis =
           foot->m_kWorld.m_Rotate.m_pEntry[2].v;
-      NiPoint3 position = foot->m_kWorld.m_Translate;
-      position += NiPoint3(axis.x, axis.y, axis.z) * 5.0f;
+      NiPoint3 origin = foot->m_kWorld.m_Translate;
+      origin += NiPoint3(axis.x, axis.y, axis.z) * 5.0f;
 
       CFilter filter = {6};
-      bhkPickData pd(filter, position - projDir * 15.0f, projDir, 128.0f);
-      if (world->PickObject(pd) && pd.HasHit()) {
+      bhkPickData pd(filter, origin - projDir * 15.0f, projDir, 128.0f);
+      if (pcellBhkWorld->PickObject(pd) && pd.HasHit()) {
         float nx = normalComponent(pd.normal, hkVector4fComparison_maskToComparison_4_BGSImpactManager);
         float ny = normalComponent(pd.normal, hkVector4fComparison_maskToComparison_8_BGSImpactManager);
         float nz = normalComponent(pd.normal, hkVector4fComparison_maskToComparison_16_BGSImpactManager);
@@ -177,24 +177,24 @@ void BGSImpactManager::DoFootstepFX(const BGSImpactData &arImpactData,
           data.pOwnerRef = &arStepper;
           _mm_store_ps(data.Rotation.m_pEntry[0].m_pt,
                        _mm_load_ps(NiMatrix3_IDENTITY.m_pEntry[0].m_pt));
-          data.pCell = cell;
+          data.pCell = pparentCell;
           data.pSpawnRef = &arStepper;
           _mm_store_ps(data.Rotation.m_pEntry[1].m_pt,
                        _mm_load_ps(NiMatrix3_IDENTITY.m_pEntry[1].m_pt));
-          data.Origin = position;
+          data.Origin = origin;
           _mm_store_ps(data.Rotation.m_pEntry[2].m_pt,
                        _mm_load_ps(NiMatrix3_IDENTITY.m_pEntry[2].m_pt));
           Explosion::SpawnExplosion(data);
         }
-        if (visible) {
+        if (isNotPlayer1stPerson) {
           NiPoint3A normal;
           normal.x = nx;
           normal.y = ny;
           normal.z = nz;
           NiMatrix3 particleRot;
           BSUtilities::GetRotationZToVectorTranspose(normal, particleRot);
-          BSTempEffectParticle::Spawn(cell, arImpactData.Data.fEffectDuration,
-                                      model, particleRot,
+          BSTempEffectParticle::Spawn(pparentCell, arImpactData.Data.fEffectDuration,
+                                      pparticlePath, particleRot,
                                       foot->m_kWorld.m_Translate, 1, 7, 0);
         }
       }

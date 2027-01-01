@@ -187,11 +187,11 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
     float afMinDeadzone, float afMaxDeadzone, float& arfXOut, float& arfYOut)
 {
     float scale = 0.0f;
-    const float magnitude = sqrtf(afXNormalized * afXNormalized + afYNormalized * afYNormalized);
-    if (magnitude > 0.0f)
+    const float fmagnitude = sqrtf(afXNormalized * afXNormalized + afYNormalized * afYNormalized);
+    if (fmagnitude > 0.0f)
     {
-        const float t = (magnitude - afMinDeadzone) / (afMaxDeadzone - afMinDeadzone);
-        scale = Min(Max(t, 0.0f), 1.0f) / magnitude;
+        const float t = (fmagnitude - afMinDeadzone) / (afMaxDeadzone - afMinDeadzone);
+        scale = Min(Max(t, 0.0f), 1.0f) / fmagnitude;
     }
     arfXOut = scale * afXNormalized;
     arfYOut = scale * afYNormalized;

@@ -88,16 +88,16 @@ bool BGSDestructibleObjectForm::CalculateDangerousExplosionResults(
             if (ucHealthPercent != 0)
             {
                 float ftotalTime = 0.0f;
-                DestructibleObjectStage* pPrevStage = nullptr;
+                DestructibleObjectStage* ppreviousStage = nullptr;
                 for (uint32_t i = 0; i < pdata->cNumStages && ftotalTime < afTime; ++i)
                 {
                     DestructibleObjectStage* pstage = pdata->pStagesArray[i];
                     uint8_t ucStagePct = pstage->cHealthPercentage;
                     if (ucStagePct < ucHealthPercent)
                     {
-                        uint32_t uiPctDiff = pPrevStage ? (pPrevStage->cHealthPercentage - ucStagePct) : (ucHealthPercent - ucStagePct);
+                        uint32_t uiPctDiff = ppreviousStage ? (ppreviousStage->cHealthPercentage - ucStagePct) : (ucHealthPercent - ucStagePct);
                         float fdamage = static_cast<float>(pdata->iHealth * uiPctDiff) * 0.01f;
-                        uint32_t uiSelfDPS = pPrevStage ? pPrevStage->iSelfDamagePerSecond : 0;
+                        uint32_t uiSelfDPS = ppreviousStage ? ppreviousStage->iSelfDamagePerSecond : 0;
                         ftotalTime += fdamage / (static_cast<float>(uiSelfDPS) + afDPS);
 
                         BGSExplosion* pExplosion = pstage->pExplosion;
@@ -106,7 +106,7 @@ bool BGSDestructibleObjectForm::CalculateDangerousExplosionResults(
                             arExplosionArray.Add(pExplosion, ftotalTime);
                         }
                     }
-                    pPrevStage = pstage;
+                    ppreviousStage = pstage;
                 }
             }
         }

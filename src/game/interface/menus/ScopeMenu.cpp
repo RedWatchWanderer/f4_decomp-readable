@@ -378,17 +378,17 @@ public:
 UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
   UI_MESSAGE_RESULTS result = kPassOn;
   if (arMessage.Menu.pData == InterfaceStrings_QScopeMenu().pData) {
-    ScopeMessageData *data = arMessage.QData() ? arMessage.QData() : 0;
+    ScopeMessageData *pmessageData = arMessage.QData() ? arMessage.QData() : 0;
     switch (arMessage.eType) {
     case kUpdate:
-      if (!data)
+      if (!pmessageData)
         break;
-      if (data->action == 0 && !IsVATSOpen()) {
+      if (pmessageData->action == 0 && !IsVATSOpen()) {
         if (spFadeCallback)
           ScopeMenuUtil_FadeCallback_Disable(spFadeCallback);
         BSTSmartPointer_operator_assign_ScopeMenuUtil(&spFadeCallback, new FadeCallback(this));
         ScopeMenuUtil_FadeCallback_Transition(spFadeCallback, 1);
-      } else if (data->action == 1 && spFadeCallback) {
+      } else if (pmessageData->action == 1 && spFadeCallback) {
         FadeCallback *callback = spFadeCallback;
         int previous = callback->eState;
         callback->eState = 4;
@@ -405,7 +405,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
                         false, 1);
           BSFadeNode_bMeshLODEnabled = true;
         }
-      } else if (!spFadeCallback && data->action == 1 &&
+      } else if (!spFadeCallback && pmessageData->action == 1 &&
                  !BSTSingletonSDMBase_pinstanceS_VATS->state) {
         UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings_QScopeMenu(), kHide);
@@ -422,7 +422,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       }
       break;
     case kShow:
-      if (data) {
+      if (pmessageData) {
         bWasIn3rdPerson = pPlayer_2->methods->IsThirdPerson(pPlayer_2);
         BGSObjectInstanceT<TESObjectWEAP> weapon =
             pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
@@ -437,7 +437,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
               menuObj.pObjectInterface, menuObj.mValue.pData, 0, "SetOverlay",
               &overlayFrame, 1, objectType == Value::VT_DisplayObject);
         }
-        if (data->action == 2) {
+        if (pmessageData->action == 2) {
           IMenu_SetMenuCanBeVisible(this, true);
           if (!spImageSpaceMod && zoom && zoom->pISMod)
             NiPointer_ImageSpaceModifierInstance_operator_assign(&spImageSpaceMod,
@@ -450,7 +450,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       }
       break;
     case kHide:
-      if (data && data->action == 3)
+      if (pmessageData && pmessageData->action == 3)
         result = kHandled;
       else if (spFadeCallback) {
         if (spFadeCallback->eState == 5) {
@@ -729,21 +729,21 @@ extern BGSDefaultObject IronSightsSoundDefaultOut;   // default scope exit sound
 // src: PC_PDB_2019 0x140bb7aa0 (Game/Interface/Menus/ScopeMenu.cpp)
 void ScopeMenu::PlayIronSightsSound(const TESObjectWEAP& arWeapon, ScopeReason aeReason)
 {
-    BGSDefaultObject* pSound = 0;
-    for (unsigned int i = 0; i < 6 && !pSound; ++i)
+    BGSDefaultObject* pironSightsSound = 0;
+    for (unsigned int i = 0; i < 6 && !pironSightsSound; ++i)
     {
         const BGSKeyword* pKeyword = (const BGSKeyword*)IronSightsSoundData[i].pKeyword->pForm;
         if (arWeapon.AsKeywordFormBase().HasKeyword(pKeyword, 0))
         {
             if (aeReason == kReason_Enter)
-                pSound = IronSightsSoundData[i].pEnterSound;
+                pironSightsSound = IronSightsSoundData[i].pEnterSound;
             else
-                pSound = IronSightsSoundData[i].pExitSound;
+                pironSightsSound = IronSightsSoundData[i].pExitSound;
         }
     }
-    if (!pSound)
-        pSound = aeReason == kReason_Enter ? &IronSightsSoundDefaultIn : &IronSightsSoundDefaultOut;
-    const BGSSoundDescriptorForm* pDescriptor = (const BGSSoundDescriptorForm*)pSound->pForm;
+    if (!pironSightsSound)
+        pironSightsSound = aeReason == kReason_Enter ? &IronSightsSoundDefaultIn : &IronSightsSoundDefaultOut;
+    const BGSSoundDescriptorForm* pDescriptor = (const BGSSoundDescriptorForm*)pironSightsSound->pForm;
     if (pDescriptor)
         UIUtils::PlayMenuSound(pDescriptor, true);
 }
@@ -955,13 +955,13 @@ struct BSTSmartPointer_ScopeMenuUtil_FadeCallback {
 // Takes a reference to the new object and releases the old one.
 BSTSmartPointer_ScopeMenuUtil_FadeCallback* BSTSmartPointer_ScopeMenuUtil_FadeCallback::BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* apRhs)
 {
-    RefObject* old = pPtr;
-    if (apRhs != old) {
+    RefObject* ptmp = pPtr;
+    if (apRhs != ptmp) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
         pPtr = apRhs;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -1240,18 +1240,18 @@ static inline void BSScript_NativeFunction0_Actor_int_HasStub_helper_140bb8340(W
 // src: PC_PDB_2019 0x140bb8340
 void FadeCallback::Transition(int32_t aeTargetState)
 {
-    int32_t previousState = eState;
+    int32_t eprevState = eState;
     eState = aeTargetState;
 
     switch (aeTargetState)
     {
     case 1:
-        if (previousState != 0)
+        if (eprevState != 0)
             bFadeInterrupted = 1;
         {
             BGSObjectInstanceT_TESObjectWEAP weap;
             Actor_GetCurrentWeapon(pPlayer_2, &weap, BGSEquipIndex_DEFAULT);
-            float fade;
+            float ffadeTime;
             if (weap.pObject != 0)
             {
                 float speed;
@@ -1261,15 +1261,15 @@ void FadeCallback::Transition(int32_t aeTargetState)
                     speed = weap.pObject->effect->speed;
                 else
                     speed = TESObjectWEAP_fDefaultSightedTransitionSeconds;
-                fade = speed - 0.1f;
-                if (!(fade > 0.1f))
-                    fade = 0.1f;
+                ffadeTime = speed - 0.1f;
+                if (!(ffadeTime > 0.1f))
+                    ffadeTime = 0.1f;
             }
             else
             {
-                fade = fScopeEnteringFadeInSec_uValue_str;
+                ffadeTime = fScopeEnteringFadeInSec_uValue_str;
             }
-            SendUIMessage_ShowFaderMenu(true, true, fade, true, 0.0f, this, false, 1u);
+            SendUIMessage_ShowFaderMenu(true, true, ffadeTime, true, 0.0f, this, false, 1u);
             BSFadeNode_bMeshLODEnabled = 0;
             if (weap.spInstanceData != 0)
                 BSScript_NativeFunction0_Actor_int_HasStub_helper_140bb8340(weap.spInstanceData);
@@ -1283,9 +1283,9 @@ void FadeCallback::Transition(int32_t aeTargetState)
         return SendHUDMessage_PushHudMode(HUDMode_QScopeMenu());
 
     case 4:
-        if (previousState == 4)
+        if (eprevState == 4)
             break;
-        if (previousState != 3)
+        if (eprevState != 3)
             bFadeInterrupted = 1;
         if (spMenu != 0)
             ScopeMenu_OnExitingFade(spMenu);

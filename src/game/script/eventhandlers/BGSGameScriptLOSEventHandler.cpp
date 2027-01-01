@@ -604,14 +604,14 @@ bool LOSDetectionEventData::Process(void* arPerformedLOSCheck, BSScript::IObject
 {
     TESForm* viewerForm = aHandlePolicy->GetObjectForHandle(0x40, ViewerHandle);
     TESForm* target = aHandlePolicy->GetObjectForHandle(0x40, TargetHandle);
-    Actor* viewer = 0;
+    Actor* pactorViewer = 0;
     if (viewerForm && viewerForm->cFormType == 0x41)
-        viewer = (Actor*)viewerForm;
+        pactorViewer = (Actor*)viewerForm;
     bool retVal = false;
-    if (viewer && target) {
-        bool hasLos = GameScript_DetectionLOSToTarget(viewer, target, arPerformedLOSCheck);
+    if (pactorViewer && target) {
+        bool hasLos = GameScript_DetectionLOSToTarget(pactorViewer, target, arPerformedLOSCheck);
         if ((hasLos && eEventType == 0) || (!hasLos && eEventType == 1)) {
-            aSendEventFunctor(pObject, hasLos, viewer, target);
+            aSendEventFunctor(pObject, hasLos, pactorViewer, target);
             retVal = true;
         }
     }
@@ -3177,14 +3177,14 @@ struct LOSEventData
 
 LOSEventData** BSTSmartPointer_operator_assign_LOSEventData(LOSEventData** apThis, LOSEventData* apRhs)
 {
-	LOSEventData* pOld = *apThis;
-	if (apRhs != pOld)
+	LOSEventData* ptmp = *apThis;
+	if (apRhs != ptmp)
 	{
 		if (apRhs)
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			delete pOld;
+		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+			delete ptmp;
 	}
 	return apThis;
 }
@@ -3760,9 +3760,9 @@ struct CountedArray {
 
 uint32_t BSTArray_Add_LOSEventData(CountedArray* array, Counted** value) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        Counted** slot = &static_cast<Counted**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *value;
             if (*value) {
@@ -3770,7 +3770,7 @@ uint32_t BSTArray_Add_LOSEventData(CountedArray* array, Counted** value) {
             }
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1413355d0  bscore/BSTArray.inl:731

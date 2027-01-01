@@ -272,10 +272,10 @@ bool HandleDetection(ActorKnowledge *apKnowledge) {
         if (killer &&
             (IsInCombatWithActor(spowner, killer) ||
              EnterCombat(spowner->pCurrentProcess, spowner, killer, 0))) {
-          CombatGroup *group =
+          CombatGroup *pcombatGroup =
               ActorMethods::of(spowner).GetCombatGroup(spowner);
-          if (group)
-            NotifyMemberKilled(group, sptarget, killer);
+          if (pcombatGroup)
+            NotifyMemberKilled(pcombatGroup, sptarget, killer);
           continueDetection = false;
         }
       }

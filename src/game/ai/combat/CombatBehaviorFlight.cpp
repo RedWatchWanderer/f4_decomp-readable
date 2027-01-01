@@ -3566,9 +3566,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x141155b80
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<BSPathingGoal, BSScrapArrayAllocator>::ConstructItems<const BSPathingGoal&>(
@@ -11928,8 +11928,8 @@ void DiveBombPathController::Update(CombatPath* path)
     if (actorObject && targetObject)
     {
         uint32_t state = 5;
-        float distance = CombatUtilities::CalculateDistanceSquared(actorObject, targetObject);
-        if (fCombatDiveBombSlowDownDistance_uValue_str * fCombatDiveBombSlowDownDistance_uValue_str > distance)
+        float fdistanceSquared = CombatUtilities::CalculateDistanceSquared(actorObject, targetObject);
+        if (fCombatDiveBombSlowDownDistance_uValue_str * fCombatDiveBombSlowDownDistance_uValue_str > fdistanceSquared)
             state = 1;
         path->SetSpeed(state);
     }

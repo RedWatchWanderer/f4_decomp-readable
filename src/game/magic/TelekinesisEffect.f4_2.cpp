@@ -1369,7 +1369,7 @@ bool TelekinesisEffect::CreateSpring()
     {
         NiAVObject* pav = spref->Get3D();
         bhkNPCollisionObject* pcol = pav ? bhkUtilFunctions::FindFirstCollisionObject(pav) : 0;
-        hknpBSWorld* pWorld = pcol ? bhkNPCollisionObject_GetWorld(pcol) : 0;
+        hknpBSWorld* pmouseWorld = pcol ? bhkNPCollisionObject_GetWorld(pcol) : 0;
 
         hknpAllHitsCollector collector;
         hknpCollisionResult* pInit = collector.m_hits.begin();
@@ -1392,17 +1392,17 @@ bool TelekinesisEffect::CreateSpring()
             pInit->m_hitBodyInfo.m_shapeUserData = 0;
         }
         collector.reset();
-        if (((unsigned char)(uiFlags >> 12) & 1) && pWorld)
+        if (((unsigned char)(uiFlags >> 12) & 1) && pmouseWorld)
         {
             __declspec(align(16)) hkUint8 shapeBuffer[256];
             hknpSphereShape* pSphere = new (shapeBuffer) hknpSphereShape(g_vectorfConstants_2_m128_f32_0, 0.25f);
             pSphere->setMemorySizeAndFlags(0);
             hknpClosestPointsQuery query(*pSphere, 0.0f);
             query.m_filterData.m_collisionFilterInfo = 0x6002d;
-            query.m_filter = pWorld->getCollisionFilter();
+            query.m_filter = pmouseWorld->getCollisionFilter();
             hkTransformf queryTransf;
             if (pcol->GetTransform(queryTransf))
-                pWorld->getClosestPoints(query, queryTransf, &collector);
+                pmouseWorld->getClosestPoints(query, queryTransf, &collector);
         }
 
         pPlayer->DestroyMouseSprings();
@@ -1432,7 +1432,7 @@ bool TelekinesisEffect::CreateSpring()
             pPlayer->fGrabDistance = fholdDistance;
             dir *= fholdDistance;
 
-            if (((unsigned char)(uiFlags >> 12) & 1) && pWorld)
+            if (((unsigned char)(uiFlags >> 12) & 1) && pmouseWorld)
             {
                 int iGrabbed = 1;
                 int i = 0;
@@ -1444,7 +1444,7 @@ bool TelekinesisEffect::CreateSpring()
                         if (iGrabbed >= 4)
                             break;
                         const hknpCollisionResult* pHit = reinterpret_cast<const hknpCollisionResult*>(reinterpret_cast<const hkUint8*>(collector.getHits()) + iOff);
-                        TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pWorld, pHit->m_hitBodyInfo.m_bodyId);
+                        TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pmouseWorld, pHit->m_hitBodyInfo.m_bodyId);
                         if (pRef != spref && MagicUtilities::IsValidTelekinesisRef(pRef)
                             && pPlayer->CreateMouseSpring(pRef, PlayerCharacter::GRABBING_TELEKINESIS, fholdDistance, 0, NiPoint3::ZERO))
                         {

@@ -519,10 +519,10 @@ uint32_t BSTArray<HUDModeType, BSTArrayHeapAllocator>::Add(HUDModeType&& amValue
     ArrayAllocatorFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(HUDModeType));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(HUDModeType));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<HUDModeType*>(data) + index) HUDModeType(amValue);
-    return index;
+    new (static_cast<HUDModeType*>(data) + iindex) HUDModeType(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDModes
 

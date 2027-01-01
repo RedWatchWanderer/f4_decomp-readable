@@ -134,29 +134,29 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const NiPointer_bhkNPCollisionObjectUnlinked* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->Item.m_pObject == arKey->m_pObject) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                if (pentry->Item.m_pObject == arKey->m_pObject) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
+                    if (pfree == sentinel) {
                         if (prev) {
                             prev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry();
+                        pentry->~BSTScatterTableEntry();
                     } else {
-                        cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -302,9 +302,9 @@ void MemoryManager_Deallocate(void*, void*, int);
 
 void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
-    Object2* pTable = (Object2*)apArg1->pTable;
+    Object2* pentry = (Object2*)apArg1->pTable;
     void* zero = nullptr;
-    if (pTable != nullptr)
+    if (pentry != nullptr)
     {
         uint32_t uisize = (uint32_t)apArg1->uiSize;
         if (uisize != 0)
@@ -312,11 +312,11 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableB
             do
             {
                 --uisize;
-                if (pTable->m8 != zero)
+                if (pentry->m8 != zero)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pTable, pTable);
-                    NiRefObject* value = pTable->m0;
-                    pTable->m8 = zero;
+                    ((void (*)(void*, void*))aFunctor)(pentry, pentry);
+                    NiRefObject* value = pentry->m0;
+                    pentry->m8 = zero;
                     if (value != nullptr)
                     {
                         long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
@@ -326,7 +326,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableB
                         }
                     }
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
+                pentry = (Object2*)((uint8_t*)pentry + 0x10);
             } while (uisize != 0);
         }
         if (abFreeMemory != 0)
@@ -522,13 +522,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const NiPointer_bhkNPCollisionObjectUnlinked* aKey) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Item.m_pObject == aKey->m_pObject) {
                     result = true;
@@ -540,18 +540,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item.m_pObject, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item.m_pObject, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }

@@ -79,13 +79,13 @@ TRI::TriData* CreateTRIData(StreamPtr& arspStream, const char* apNameText,
                             const std::string& arID, const TRI::DBTraits::ArgsType& arArgs)
 {
     AutoMemContext context(static_cast<MEM_CONTEXT>(77), false, 0, 0);
-    TRI::TriData* result = 0;
+    TRI::TriData* presult = 0;
     BSResourceFaceGenBinaryFile facegenFile(arID);
     if (facegenFile.openForRead(apNameText, arspStream)) {
         void* memory = MemoryManager::GetSingleton().Allocate(96, 0, false);
-        result = new (memory) TRI::TriData(facegenFile, apNameText, arArgs);
+        presult = new (memory) TRI::TriData(facegenFile, apNameText, arArgs);
     }
-    return result;
+    return presult;
 }
 }
 }

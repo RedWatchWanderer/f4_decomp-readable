@@ -150,7 +150,7 @@ unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& aFile,
                        size_t aOffset, size_t &arRead) {
   unsigned error = 0;
   size_t total = 0, cached = 0, dirty = 0;
-  size_t prefix = size_t(aBasePageOffset) << 24;
+  size_t pageBase = size_t(aBasePageOffset) << 24;
   size_t page = aOffset >> 16;
   aOffset &= 0xffff;
   char *destination = static_cast<char *>(apBuffer);
@@ -162,7 +162,7 @@ unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& aFile,
     FilePageIndex *index = &cache->index;
     PageInfo *entry = 0;
     char *buffer =
-        BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, (prefix | page) + 1, &dirty, &cached, 1)
+        BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, (pageBase | page) + 1, &dirty, &cached, 1)
             ? index->buffer + ((entry - index->entries) << 16)
             : 0;
     size_t slot = (size_t(buffer) - size_t(index->buffer)) >> 16;
@@ -257,22 +257,22 @@ unsigned BSSystemFileStreamer_ReadAtAsync(FileReadService *, FileRequest *, char
 void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
                    unsigned char aBasePageOffset, FileRequest *arID, size_t bytes,
                    size_t offset, unsigned aPriority) {
-  size_t prefix = size_t(aBasePageOffset) << 24;
+  size_t pageBase = size_t(aBasePageOffset) << 24;
   size_t page = offset >> 16;
   size_t limit = size_t(cache->PageCount) << 15;
   unsigned error = 0;
-  size_t existing = 0, dirty = 0;
+  size_t cached = 0, dirty = 0;
   size_t aligned = (bytes + 0xffff) & 0xffff0000U;
-  size_t remaining = aligned < limit ? aligned : limit;
-  while (remaining && !error) {
+  size_t remain = aligned < limit ? aligned : limit;
+  while (remain && !error) {
     FilePageLock lock(cache->Prot);
-    size_t key = (prefix | page) + 1;
+    size_t key = (pageBase | page) + 1;
     FilePageIndex *index = &cache->index;
     PageInfo *entry = 0;
-    char *buffer = BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, key, &dirty, &existing, 1)
+    char *buffer = BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, key, &dirty, &cached, 1)
                        ? index->buffer + ((entry - index->entries) << 16)
                        : 0;
-    if (!existing) {
+    if (!cached) {
       size_t slot = (size_t(buffer) - size_t(index->buffer)) >> 16;
       PageInfo *record = index->entries + slot;
       ptrdiff_t i = record - cache->index.entries;
@@ -293,7 +293,7 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
     BSBTreeFile_PageInfoTable_ReleaseInfo(index, &release);
     lock.release();
     ++page;
-    remaining -= 65536;
+    remain -= 65536;
   }
 }
 }   // namespace ns_BSFile_PageCache_PrefetchAt
@@ -463,14 +463,14 @@ extern "C" Out* BSFile_GetLastSaveTime(Cls* self, Out* out)
         return out;
     }
     uint8_t findData[0x140];
-    void* handle = FindFirstFileA(self->unk6c, findData);
-    if (handle != reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
+    void* hFile = FindFirstFileA(self->unk6c, findData);
+    if (hFile != reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
         uint64_t fileTime = *reinterpret_cast<uint64_t*>(findData + 0x14);
         uint8_t systemTime[0x10];
         FileTimeToSystemTime(&fileTime, systemTime);
         SystemTimeToTzSpecificLocalTime(nullptr, systemTime, out);
     }
-    FindClose(handle);
+    FindClose(hFile);
     return out;
 }
 
@@ -1169,25 +1169,25 @@ public:
 void BSFile::Seek(__int64 aiOffset, int aiWhence)
 {
     unsigned __int64 uiSize = 0;
-    unsigned __int64 uiNewPos;
+    unsigned __int64 ipos;
     if (aiWhence == NiFile_ms_iSeekSet) {
-        uiNewPos = aiOffset;
+        ipos = aiOffset;
         if (m_eMode == READ_ONLY) {
             aiWhence = NiFile_ms_iSeekCur;
             aiOffset -= uiTrueFilePos;
         }
     } else if (aiWhence == NiFile_ms_iSeekCur) {
-        uiNewPos = uiTrueFilePos + aiOffset;
+        ipos = uiTrueFilePos + aiOffset;
     } else if (aiWhence == NiFile_ms_iSeekEnd) {
         uiSize = GetFileSize();
-        uiNewPos = uiSize - aiOffset;
+        ipos = uiSize - aiOffset;
     } else {
-        uiNewPos = uiTrueFilePos;
+        ipos = uiTrueFilePos;
     }
 
-    if (uiNewPos == uiTrueFilePos)
+    if (ipos == uiTrueFilePos)
         return;
-    uiTrueFilePos = uiNewPos;
+    uiTrueFilePos = ipos;
 
     if (!bReadThroughStreamer && !spPageCache) {
         NiFile::Seek(aiOffset, aiWhence);
@@ -1409,22 +1409,22 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
         DiskReadClosure fnDiskRead = { this };
 
         unsigned __int64 uiCopied = 0;
-        unsigned __int64 uiAvailable = uiAuxWritePos - uiAuxReadPos;
-        if (uiBytes > uiAvailable)
+        unsigned __int64 uiAvailBufferBytes = uiAuxWritePos - uiAuxReadPos;
+        if (uiBytes > uiAvailBufferBytes)
         {
-            if (uiAvailable)
+            if (uiAvailBufferBytes)
             {
-                memcpy_s(pBuffer, uiAvailable, m_pAuxBuffer + uiAuxReadPos, uiAvailable);
-                pBuffer = (char*)pBuffer + uiAvailable;
-                uiBytes -= uiAvailable;
-                uiCopied = uiAvailable;
+                memcpy_s(pBuffer, uiAvailBufferBytes, m_pAuxBuffer + uiAuxReadPos, uiAvailBufferBytes);
+                pBuffer = (char*)pBuffer + uiAvailBufferBytes;
+                uiBytes -= uiAvailBufferBytes;
+                uiCopied = uiAvailBufferBytes;
             }
             Flush();
             if (uiBytes > uiIOSize)
             {
-                unsigned __int64 uiResult = uiCopied + BSFile_lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
+                unsigned __int64 result = uiCopied + BSFile_lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
                 Prefetch(uiTrueFilePos, uiIOSize, uiStreamerPriority + 1);
-                return uiResult;
+                return result;
             }
             unsigned __int64 uiRead = BSFile_lambda_3c105f59_operator_call(&fnDiskRead, m_pAuxBuffer, uiIOSize);
             uiBytes = uiRead < uiBytes ? uiRead : uiBytes;
@@ -1796,14 +1796,14 @@ struct LocalBSStringT {
 LocalBSStringT& LocalBSStringT::Append(const wchar_t* apStr) {
     if (apStr) {
         size_t addLen = wcslen(apStr);
-        size_t newLen = static_cast<size_t>(Length()) + addLen;
+        size_t uitotalLen = static_cast<size_t>(Length()) + addLen;
         size_t maxLen = sMaxLen;
-        if (newLen >= maxLen) {
-            BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(this, pString, newLen);
+        if (uitotalLen >= maxLen) {
+            BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(this, pString, uitotalLen);
             maxLen = sMaxLen;
             size_t cap = maxLen - 1;
-            newLen = (newLen < cap) ? newLen : cap;
-            addLen = newLen - Length();
+            uitotalLen = (uitotalLen < cap) ? uitotalLen : cap;
+            addLen = uitotalLen - Length();
         }
         if (pString) {
             uint32_t curLen = Length();
@@ -1815,8 +1815,8 @@ LocalBSStringT& LocalBSStringT::Append(const wchar_t* apStr) {
             } else {
                 memcpy_s(dst, dstSize * sizeof(wchar_t), apStr, addLen * sizeof(wchar_t));
             }
-            pString[newLen] = 0;
-            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pString[uitotalLen] = 0;
+            sLen = static_cast<uint16_t>(uitotalLen <= 0xffff ? uitotalLen : 0xffff);
         } else {
             BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(this, apStr, 0);
         }

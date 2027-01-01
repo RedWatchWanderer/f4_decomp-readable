@@ -3268,11 +3268,11 @@ uint32_t GameScript_Internal_DistanceEventDataPtrArray::Add(const GameScript_Int
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(GameScript_Internal_DistanceEventDataPtr));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<GameScript_Internal_DistanceEventDataPtr*>(data)[index]) GameScript_Internal_DistanceEventDataPtr(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(GameScript_Internal_DistanceEventDataPtr));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<GameScript_Internal_DistanceEventDataPtr*>(data)[iindex]) GameScript_Internal_DistanceEventDataPtr(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_DistanceEventData
 

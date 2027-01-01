@@ -1501,16 +1501,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -1624,16 +1624,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -1747,16 +1747,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -1867,16 +1867,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -1987,16 +1987,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2107,16 +2107,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2230,16 +2230,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2353,16 +2353,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2476,16 +2476,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2599,16 +2599,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2719,16 +2719,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2854,17 +2854,17 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -2986,17 +2986,17 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -3116,17 +3116,17 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const AABB
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -3247,17 +3247,17 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Box 
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -3378,17 +3378,17 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Caps
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -3498,16 +3498,16 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -3632,17 +3632,17 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Half
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -3834,22 +3834,22 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char {
       searching = -1,
       separated = 0,
       intersects = 1
     };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20;
-         ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20;
+         ++uiiterations) {
       const NiPoint3 previous(x, y, z);
       const NiPoint3 direction(-x, -y, -z);
       simplex.push_back(Difference(arShape1, arShape2, direction));
       distance = previous.Length();
       const float projection = previous.Dot(simplex.back()) / distance;
-      lowerBound = lowerBound > projection ? lowerBound : projection;
-      if (distance < 0.01 || distance < lowerBound + distance * 0.0001f) {
+      fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+      if (distance < 0.01 || distance < fdistanceThreshold + distance * 0.0001f) {
         result = separated;
       } else {
         const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -3963,16 +3963,16 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4086,16 +4086,16 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4221,17 +4221,17 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4353,17 +4353,17 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4478,18 +4478,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4608,18 +4608,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4738,18 +4738,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4863,16 +4863,16 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -4990,18 +4990,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -5120,18 +5120,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -5250,18 +5250,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -5380,18 +5380,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -5510,18 +5510,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -5635,16 +5635,16 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -5762,18 +5762,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -5892,18 +5892,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6022,18 +6022,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6152,18 +6152,18 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6279,16 +6279,16 @@ float CalculateDistance(const SweptShape<SweptShape<Box> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6406,18 +6406,18 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6536,18 +6536,18 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6666,18 +6666,18 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6793,16 +6793,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -6921,18 +6921,18 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7043,16 +7043,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7178,17 +7178,17 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7295,16 +7295,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7415,16 +7415,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7540,16 +7540,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7660,16 +7660,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7785,16 +7785,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -7905,16 +7905,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8025,16 +8025,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8150,16 +8150,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8269,16 +8269,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8389,16 +8389,16 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8524,17 +8524,17 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8655,17 +8655,17 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8777,16 +8777,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -8912,17 +8912,17 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9034,16 +9034,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9169,17 +9169,17 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9301,17 +9301,17 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9423,16 +9423,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9548,16 +9548,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9683,17 +9683,17 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9805,16 +9805,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -9932,18 +9932,18 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10059,16 +10059,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10187,18 +10187,18 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10323,17 +10323,17 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1, const AABB
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10448,18 +10448,18 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10575,16 +10575,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10702,18 +10702,18 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10829,16 +10829,16 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -10954,16 +10954,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11082,18 +11082,18 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11212,18 +11212,18 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11339,16 +11339,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11467,18 +11467,18 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11594,16 +11594,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11719,16 +11719,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11847,18 +11847,18 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -11974,16 +11974,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12094,16 +12094,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12214,16 +12214,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12339,16 +12339,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12459,16 +12459,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12579,16 +12579,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12699,16 +12699,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12819,16 +12819,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -12939,16 +12939,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13058,16 +13058,16 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13183,16 +13183,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13303,16 +13303,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13423,16 +13423,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13543,16 +13543,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13663,16 +13663,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13783,16 +13783,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -13903,16 +13903,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14028,16 +14028,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14153,16 +14153,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14273,16 +14273,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14398,16 +14398,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14518,16 +14518,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14643,16 +14643,16 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14777,17 +14777,17 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const AAB
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -14908,17 +14908,17 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Box
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15039,17 +15039,17 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Cap
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15170,17 +15170,17 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Con
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15301,17 +15301,17 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Hal
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15432,17 +15432,17 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15564,17 +15564,17 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15696,17 +15696,17 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15813,16 +15813,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -15938,16 +15938,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16058,16 +16058,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16178,16 +16178,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16298,16 +16298,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16418,16 +16418,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16543,16 +16543,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16668,16 +16668,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16788,16 +16788,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -16908,16 +16908,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17033,16 +17033,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17153,16 +17153,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17273,16 +17273,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17393,16 +17393,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17513,16 +17513,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17633,16 +17633,16 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17758,16 +17758,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -17883,16 +17883,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18003,16 +18003,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18123,16 +18123,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18243,16 +18243,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18368,16 +18368,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18488,16 +18488,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18608,16 +18608,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18728,16 +18728,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18848,16 +18848,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -18968,16 +18968,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19093,16 +19093,16 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19212,16 +19212,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19337,16 +19337,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19456,16 +19456,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19581,16 +19581,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19701,16 +19701,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19821,16 +19821,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -19956,17 +19956,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20078,16 +20078,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20212,17 +20212,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<AABB> 
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20343,17 +20343,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Capsul
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20474,17 +20474,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Cone> 
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20605,17 +20605,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<HalfSp
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20736,17 +20736,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Point>
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20867,17 +20867,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const AABB &arShape2) {
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -20997,17 +20997,17 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const Box &arShape2) {
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21114,16 +21114,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21234,16 +21234,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21354,16 +21354,16 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21479,16 +21479,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21599,16 +21599,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21724,16 +21724,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21843,16 +21843,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -21963,16 +21963,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22083,16 +22083,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22203,16 +22203,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22328,16 +22328,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22462,17 +22462,17 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<AA
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22593,17 +22593,17 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Bo
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22715,16 +22715,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22850,17 +22850,17 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -22981,17 +22981,17 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Po
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23103,16 +23103,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23237,17 +23237,17 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const Box &arShape2
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23359,16 +23359,16 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23493,17 +23493,17 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const HalfSpace &ar
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23623,17 +23623,17 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Cone>
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23755,17 +23755,17 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23872,16 +23872,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -23997,16 +23997,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24116,16 +24116,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24236,16 +24236,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24356,16 +24356,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24476,16 +24476,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24596,16 +24596,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24730,17 +24730,17 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Box> 
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24852,16 +24852,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -24972,16 +24972,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -25106,17 +25106,17 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Point
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -25223,16 +25223,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -25357,17 +25357,17 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Box &arShape2) {
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -25488,17 +25488,17 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Capsule &arShape
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -25618,17 +25618,17 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Cone &arShape2) 
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -25740,16 +25740,16 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -25874,17 +25874,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26006,17 +26006,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26128,16 +26128,16 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26263,17 +26263,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26395,17 +26395,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26526,17 +26526,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26658,17 +26658,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26790,17 +26790,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -26921,17 +26921,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27052,17 +27052,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27184,17 +27184,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27315,17 +27315,17 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char { searching = -1, separated = 0, intersects = 1 };
     IntersectionResult result = searching;
-    for (unsigned iteration = 0; result == searching && iteration < 20; ++iteration) {
+    for (unsigned uiiterations = 0; result == searching && uiiterations < 20; ++uiiterations) {
         const NiPoint3 previous(x, y, z);
         simplex.Add(CalculateSupport(arShape1, arShape2, -previous));
         distance = previous.Length();
         const float projection = previous.Dot(simplex.back()) / distance;
-        lowerBound = lowerBound > projection ? lowerBound : projection;
+        fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
         const float upperBound = previous.Length();
-        if (distance < 0.01 || upperBound < lowerBound + previous.Length() * real_38d1b717) {
+        if (distance < 0.01 || upperBound < fdistanceThreshold + previous.Length() * real_38d1b717) {
             result = separated;
         } else {
             const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27432,16 +27432,16 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27552,16 +27552,16 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27672,16 +27672,16 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27792,16 +27792,16 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -27912,16 +27912,16 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -28031,16 +28031,16 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -28347,16 +28347,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -28467,16 +28467,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -28587,16 +28587,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -28707,16 +28707,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -28832,16 +28832,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -28952,16 +28952,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29071,16 +29071,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29191,16 +29191,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29311,16 +29311,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29436,16 +29436,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29556,16 +29556,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29676,16 +29676,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29796,16 +29796,16 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -29965,7 +29965,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
     float z = initial.z;
     NiPoint3 currentPoint(x, y, z);
     float distance = FLT_MAX;
-    float lowerBound = 0.0f;
+    float fdistanceThreshold = 0.0f;
     enum IntersectionResult : signed char {
       searching = -1,
       separated = 0,
@@ -29983,8 +29983,8 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
       simplex.push_back(first - second);
       distance = previous.Length();
       const float projection = previous.Dot(simplex.back()) / distance;
-      lowerBound = lowerBound > projection ? lowerBound : projection;
-      if (distance < 0.01 || distance < lowerBound + distance * 0.0001f) {
+      fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+      if (distance < 0.01 || distance < fdistanceThreshold + distance * 0.0001f) {
         result = separated;
       } else {
         const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30094,16 +30094,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30219,16 +30219,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30344,16 +30344,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30464,16 +30464,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30584,16 +30584,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30709,16 +30709,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30829,16 +30829,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -30948,16 +30948,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31068,16 +31068,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31193,16 +31193,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31318,16 +31318,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31438,16 +31438,16 @@ float CalculateDistance(const AABB &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31582,9 +31582,9 @@ float CalculateDistance(const Box &arShape1, const Box &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -31596,9 +31596,9 @@ float CalculateDistance(const Box &arShape1, const Box &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31714,16 +31714,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31833,16 +31833,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -31953,16 +31953,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32073,16 +32073,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32193,16 +32193,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32313,16 +32313,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32433,16 +32433,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32553,16 +32553,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32672,16 +32672,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32792,16 +32792,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -32912,16 +32912,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -33032,16 +33032,16 @@ float CalculateDistance(const Box &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -33223,11 +33223,11 @@ float CalculateDistance(const Box &arShape1,
 
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const NiPoint3 direction(-x, -y, -z);
     const NiPoint3 first = CalculateSupport(arShape1, direction);
@@ -33235,8 +33235,8 @@ float CalculateDistance(const Box &arShape1,
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || distance < minimum + distance * 0.0001f)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || distance < fdistanceThreshold + distance * 0.0001f)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -33373,9 +33373,9 @@ float CalculateDistance(const Box &arShape1, const Cone &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -33387,9 +33387,9 @@ float CalculateDistance(const Box &arShape1, const Cone &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -33526,9 +33526,9 @@ float CalculateDistance(const Box &arShape1, const HalfSpace &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -33540,9 +33540,9 @@ float CalculateDistance(const Box &arShape1, const HalfSpace &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -33653,16 +33653,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -33773,16 +33773,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -33892,16 +33892,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34012,16 +34012,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34132,16 +34132,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34252,16 +34252,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34372,16 +34372,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34492,16 +34492,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34617,16 +34617,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34737,16 +34737,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -34862,16 +34862,16 @@ float CalculateDistance(const Capsule &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -35639,9 +35639,9 @@ float CalculateDistance(const Cone &arShape1, const Cone &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -35653,9 +35653,9 @@ float CalculateDistance(const Cone &arShape1, const Cone &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -35766,16 +35766,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -35891,16 +35891,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36011,16 +36011,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36130,16 +36130,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36250,16 +36250,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36375,16 +36375,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36495,16 +36495,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36615,16 +36615,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36735,16 +36735,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36855,16 +36855,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -36974,16 +36974,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -37094,16 +37094,16 @@ float CalculateDistance(const Cone &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -37302,11 +37302,11 @@ float CalculateDistance(const Cone &arShape1,
 
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const NiPoint3 direction(-x, -y, -z);
     const NiPoint3 first = CalculateSupport(arShape1, direction);
@@ -37314,8 +37314,8 @@ float CalculateDistance(const Cone &arShape1,
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || distance < minimum + distance * 0.0001f)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || distance < fdistanceThreshold + distance * 0.0001f)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -37452,9 +37452,9 @@ float CalculateDistance(const Cone &arShape1, const Box &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -37466,9 +37466,9 @@ float CalculateDistance(const Cone &arShape1, const Box &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -37605,9 +37605,9 @@ float CalculateDistance(const Cone &arShape1, const HalfSpace &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -37619,9 +37619,9 @@ float CalculateDistance(const Cone &arShape1, const HalfSpace &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -37756,9 +37756,9 @@ float CalculateDistance(const HalfSpace &arShape1, const HalfSpace &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -37770,9 +37770,9 @@ float CalculateDistance(const HalfSpace &arShape1, const HalfSpace &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -37883,16 +37883,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38008,16 +38008,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38133,16 +38133,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38253,16 +38253,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38378,16 +38378,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38498,16 +38498,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38618,16 +38618,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38738,16 +38738,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38863,16 +38863,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -38983,16 +38983,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -39103,16 +39103,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -39222,16 +39222,16 @@ float CalculateDistance(const HalfSpace &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -39450,11 +39450,11 @@ float CalculateDistance(const HalfSpace &arShape1,
 
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const NiPoint3 direction(-x, -y, -z);
     const NiPoint3 first = CalculateSupport(arShape1, direction);
@@ -39462,8 +39462,8 @@ float CalculateDistance(const HalfSpace &arShape1,
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || distance < minimum + distance * 0.0001f)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || distance < fdistanceThreshold + distance * 0.0001f)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -39600,9 +39600,9 @@ float CalculateDistance(const HalfSpace &arShape1, const Box &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -39614,9 +39614,9 @@ float CalculateDistance(const HalfSpace &arShape1, const Box &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -39753,9 +39753,9 @@ float CalculateDistance(const HalfSpace &arShape1, const Cone &arShape2) {
   float z = initial.z;
   currentPoint = NiPoint3(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
-  for (unsigned iteration = 0; result == Searching && iteration < 20;
-       ++iteration) {
+  float fdistanceThreshold = 0.0f;
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20;
+       ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     const float dx = -previous.x;
     const float dy = -previous.y;
@@ -39767,9 +39767,9 @@ float CalculateDistance(const HalfSpace &arShape1, const Cone &arShape2) {
     simplex.push_back(first - second);
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < minimum + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -39885,16 +39885,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40005,16 +40005,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40125,16 +40125,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40245,16 +40245,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40365,16 +40365,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40484,16 +40484,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40604,16 +40604,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40724,16 +40724,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40849,16 +40849,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -40969,16 +40969,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -41089,16 +41089,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -41209,16 +41209,16 @@ float CalculateDistance(const Point &arShape1,
   float z = initial.z;
   NiPoint3 currentPoint(x, y, z);
   float distance = FLT_MAX;
-  float minimum = 0.0f;
+  float fdistanceThreshold = 0.0f;
   enum Result : signed char { Searching = -1, Separated, Intersecting };
   Result result = Searching;
-  for (unsigned iteration = 0; result == Searching && iteration < 20; ++iteration) {
+  for (unsigned uiiterations = 0; result == Searching && uiiterations < 20; ++uiiterations) {
     const NiPoint3 previous(x, y, z);
     simplex.push_back(CalculateSupport(arShape1, arShape2, -previous));
     distance = previous.Length();
     const float projection = previous.Dot(simplex.back()) / distance;
-    minimum = minimum > projection ? minimum : projection;
-    if (distance < 0.01 || previous.Length() < minimum + previous.Length() * real_38d1b717)
+    fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
+    if (distance < 0.01 || previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);

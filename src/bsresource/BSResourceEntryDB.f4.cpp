@@ -240,7 +240,7 @@ ErrorCode EntryDBBaseUtil::RequestEntryAction(EntryBase* apEntry, RequestAction&
     arResult = NoAction;
     unsigned expected = apEntry->Ctrl.load();
     BSSafeSleep wait;
-    ErrorCode result = NotExist;
+    ErrorCode eresult = NotExist;
     unsigned current = expected;
     unsigned state = expected & EntryBase::stateMask;
 
@@ -258,24 +258,24 @@ ErrorCode EntryDBBaseUtil::RequestEntryAction(EntryBase* apEntry, RequestAction&
                         done = true;
                     }
                     arResult = Load;
-                    result = Busy;
+                    eresult = Busy;
                 }
             } else if (pRootLocation) {
                 unsigned desired = ((expected & EntryBase::payloadMask) + 1) | 0x10000000;
                 current = apEntry->Ctrl.compareExchange(expected, desired);
                 if (current == expected) {
                     arResult = Load;
-                    result = Busy;
+                    eresult = Busy;
                     done = true;
                 }
             } else {
-                result = NotExist;
+                eresult = NotExist;
                 done = true;
             }
         } else if (state == 0x50000000) {
             stream = apEntry->pStream;
             if (!stream.pPtr) {
-                result = NotExist;
+                eresult = NotExist;
                 done = true;
             } else {
                 unsigned desired = ((expected & EntryBase::payloadMask) + 1) | 0x20000000;
@@ -288,20 +288,20 @@ ErrorCode EntryDBBaseUtil::RequestEntryAction(EntryBase* apEntry, RequestAction&
                         done = true;
                     }
                     arResult = Load;
-                    result = Busy;
+                    eresult = Busy;
                 }
             }
         } else if (state == 0x70000000) {
             wait.Wait();
             current = apEntry->Ctrl.load();
         } else {
-            result = state == 0x30000000 || state == 0x40000000 ? Success : Busy;
+            eresult = state == 0x30000000 || state == 0x40000000 ? Success : Busy;
             done = true;
         }
         state = current & EntryBase::stateMask;
         expected = current;
     } while (!done);
-    return result;
+    return eresult;
 }
 
 }

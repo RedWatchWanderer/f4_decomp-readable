@@ -308,28 +308,28 @@ static __forceinline short validateHeldID(const hkbBehaviorGraph& root, const BS
 // src: PC_PDB_2019 0x141732cb0
 bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMachine& arStateMachine,
         BShkbUtils::RecursionParameters& arRecursionParams, BSScrapArray<BShkbUtils::StateRecursionData>&) {
-    hkbBehaviorGraph* behavior = arContext.m_behavior;
+    hkbBehaviorGraph* pgraph = arContext.m_behavior;
     hkbBehaviorGraph* root = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behavior;
     // Transition processing temporarily replaces the active behavior in the caller's context.
     hkbContext& current = const_cast<hkbContext&>(arContext);
     BShkbUtils::SavedStateMachineData stateDataSet;
     BSStaticStringT<260> behaviorStateName;
-    BShkbUtils_CreateBehaviorPrependedName(behavior, arStateMachine.m_name, behaviorStateName);
+    BShkbUtils_CreateBehaviorPrependedName(pgraph, arStateMachine.m_name, behaviorStateName);
     BSFixedString stateName(behaviorStateName.pData ? behaviorStateName.pData : "");
 
-    bool wasTransitioning = arStateMachine.m_activeTransitions.getSize() > 0;
-    if (wasTransitioning)
+    bool bclearOutTransitions = arStateMachine.m_activeTransitions.getSize() > 0;
+    if (bclearOutTransitions)
         hkbStateMachine_endTransition(&arStateMachine, arStateMachine.m_activeTransitions.getSize() - 1, arContext, false);
 
     if (root) {
-        if (behavior && saveData->states->GetAt(stateName, stateDataSet)) {
+        if (pgraph && saveData->states->GetAt(stateName, stateDataSet)) {
             hkbStateMachine* machineTemplate = static_cast<hkbStateMachine*>(hkbBehaviorGraph_getNodeTemplate(root, &arStateMachine));
             bool swapped = machineTemplate == &BSBehaviorGraphSwapUtils_GetTemplateStateMachine();
-            int stateID = swapped ?
+            int iactiveStateIdToSet = swapped ?
                 GetIDFromIdentifier(*root, arStateMachine, stateDataSet.ActiveSubgraphIdentifier, stateDataSet.ActiveStateName) :
                 GetIDFromIDAndName(arStateMachine, stateDataSet.iActiveStateID, stateDataSet.ActiveStateName);
             arStateMachine.m_echoNextUpdate = false;
-            if (stateID != -1) {
+            if (iactiveStateIdToSet != -1) {
                 current.m_eventTriggeredTransition = false;
                 unsigned size = saveData->activeTransitions->size;
                 unsigned end = stateDataSet.usActiveTransitionInfoArrayIndex + stateDataSet.usNumActiveTransitions;
@@ -388,24 +388,24 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                         hkbStateMachine::StateInfo* from = arStateMachine.m_states[hkbStateMachine_getStateIndex(&arStateMachine, fromID)];
                         transitions = from->m_transitions ? &from->m_transitions->m_transitions : 0;
                     }
-                    hkbBehaviorGraph* transitionBehavior = 0;
+                    hkbBehaviorGraph* plocalToStateMachineGraph = 0;
                     if (transitions && source) {
                         ValidateTransitionIndex(*root, *source, *transitions, saved.EventName, prospectiveTransition.m_toStateId,
                                       *eventToID, ref.m_transitionIndex);
                         if (ref.m_transitionIndex >= 0 && ref.m_transitionIndex < transitions->getSize()) {
                             if (saved.bGlobalTransition) {
                                 if (ref.m_stateMachineId != -1) {
-                                    hkbBehaviorGraph::GlobalTransitionData* global = root->m_globalTransitionData;
-                                    if (global) {
-                                        hkbStateMachine* ptemplate = global->m_idToStateMachineTemplateMap.getWithDefault(
+                                    hkbBehaviorGraph::GlobalTransitionData* pdata = root->m_globalTransitionData;
+                                    if (pdata) {
+                                        hkbStateMachine* ptemplate = pdata->m_idToStateMachineTemplateMap.getWithDefault(
                                             static_cast<unsigned short>(ref.m_stateMachineId), 0);
                                         if (ptemplate) {
-                                            int index = global->m_stateMachineTemplateToIndexMap.getWithDefault(ptemplate, -1);
-                                            if (index >= 0 && index < global->m_stateMachineInfos.getSize()) {
-                                                hkbBehaviorGraph::StateMachineInfo* info = &global->m_stateMachineInfos[index];
+                                            int index = pdata->m_stateMachineTemplateToIndexMap.getWithDefault(ptemplate, -1);
+                                            if (index >= 0 && index < pdata->m_stateMachineInfos.getSize()) {
+                                                hkbBehaviorGraph::StateMachineInfo* info = &pdata->m_stateMachineInfos[index];
                                                 if (info) {
                                                     hkbBehaviorGraph_processGlobalTransition(root, arContext, info, ref.m_transitionIndex);
-                                                    transitionBehavior = info->m_behaviorTemplate ?
+                                                    plocalToStateMachineGraph = info->m_behaviorTemplate ?
                                                         static_cast<hkbBehaviorGraph*>(hkbBehaviorGraph_getNodeClone(root, info->m_behaviorTemplate)) : root;
                                                     hadGlobalTransition = true;
                                                 }
@@ -423,11 +423,11 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                     if (count + 1 == arStateMachine.m_activeTransitions.getSize()) {
                         hkbNode* clone = hkbBehaviorGraph_getNodeClone(root, arStateMachine.m_activeTransitions[count].m_transitionEffect);
                         if (clone) {
-                            if (transitionBehavior)
-                                current.m_behavior = transitionBehavior;
+                            if (plocalToStateMachineGraph)
+                                current.m_behavior = plocalToStateMachineGraph;
                             BShkbUtils_CopyVariablesToMembersToNode(*clone, arContext);
-                            if (transitionBehavior)
-                                current.m_behavior = behavior;
+                            if (plocalToStateMachineGraph)
+                                current.m_behavior = pgraph;
                             if (clone->m_type == 0x30) {
                                 hkbBlendingTransitionEffect* blend = static_cast<hkbBlendingTransitionEffect*>(clone);
                                 blend->m_timeInTransition = saved.TimeInTransition;
@@ -443,29 +443,29 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& arContext, hkbStateMac
                         }
                     }
                 }
-                if (arStateMachine.m_currentStateId != stateID) {
-                    BShkbUtils_SetStateOfStateMachine(arContext, arStateMachine, stateID);
-                } else if (arContext.m_eventTriggeredTransition || wasTransitioning) {
+                if (arStateMachine.m_currentStateId != iactiveStateIdToSet) {
+                    BShkbUtils_SetStateOfStateMachine(arContext, arStateMachine, iactiveStateIdToSet);
+                } else if (arContext.m_eventTriggeredTransition || bclearOutTransitions) {
                     hkbBehaviorGraph_requestUpdateActiveNodes(root, arContext, &arStateMachine, true);
                     if (hadGlobalTransition) {
                         ContextCopy context(arContext);
                         updateActiveNodes(root, context.get());
                     }
                 }
-                ApplyIntervalSaveInformation(*behavior, arStateMachine, *saveData->intervals,
+                ApplyIntervalSaveInformation(*pgraph, arStateMachine, *saveData->intervals,
                               stateDataSet.usIntervalTransitionInfoArrayIndex, stateDataSet.usNumIntervalTransitions);
-            } else if (wasTransitioning) {
+            } else if (bclearOutTransitions) {
                 hkbBehaviorGraph_requestUpdateActiveNodes(root, arContext, &arStateMachine, true);
             }
         } else if (hkbBehaviorGraph_getNodeTemplate(root, &arStateMachine) != &BSBehaviorGraphSwapUtils_GetTemplateStateMachine()) {
             BShkbUtils_CopyVariablesToMembersToNode(arStateMachine, arContext);
-            if (behavior && arStateMachine.m_currentStateId != arStateMachine.m_startStateId)
+            if (pgraph && arStateMachine.m_currentStateId != arStateMachine.m_startStateId)
                 BShkbUtils_SetStateOfStateMachine(arContext, arStateMachine, arStateMachine.m_startStateId);
-            else if (wasTransitioning)
+            else if (bclearOutTransitions)
                 hkbBehaviorGraph_requestUpdateActiveNodes(root, arContext, &arStateMachine, true);
         }
     }
-    current.m_behavior = behavior;
+    current.m_behavior = pgraph;
     return false;
 }
 }

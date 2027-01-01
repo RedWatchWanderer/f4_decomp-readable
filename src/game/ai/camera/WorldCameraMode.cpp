@@ -1173,9 +1173,9 @@ void WorldCameraMode::ReturnWorldToNormal()
 
     if (pworld != 0 && TESWorldSpace_GetTerrainManager(pworld, false) != 0)
     {
-        BGSTerrainManager* terrainManager = TESWorldSpace_GetTerrainManager(pworld, false);
-        BGSTerrainManager_SetMapMode(terrainManager, false);
-        BGSTerrainManager_RestoreCullState(terrainManager);
+        BGSTerrainManager* pmanager = TESWorldSpace_GetTerrainManager(pworld, false);
+        BGSTerrainManager_SetMapMode(pmanager, false);
+        BGSTerrainManager_RestoreCullState(pmanager);
     }
 }
 
@@ -1306,10 +1306,10 @@ uint32_t CullCellNodeFunctor_operator_call(Visitor* visitor, TESObjectCELL* occu
 
 uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
-    uint32_t result = 1;
-    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
+    uint32_t eresult = 1;
+    for (uint32_t x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
+        for (uint32_t y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -1320,11 +1320,11 @@ uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* gr
                         continue;
                     apStartCell = 0;
                 }
-                result = CullCellNodeFunctor_operator_call(arFunctor, pcell);
+                eresult = CullCellNodeFunctor_operator_call(arFunctor, pcell);
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_CullCellNodeFunctor
 

@@ -50,10 +50,10 @@ bool BSTArray<NiPoint3, BSScrapArrayAllocator>::CopyTo<NiPoint3, BSTArrayHeapAll
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(NiPoint3)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     { NiPoint3& rDest = arDestArray[uiIndex++]; rDest.x = rItem.x; rDest.y = rItem.y; rDest.z = rItem.z; }
                 else
                     arDestArray.Add(rItem);

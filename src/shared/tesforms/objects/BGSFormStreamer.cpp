@@ -293,11 +293,11 @@ void BGSFormStreamer::ReadHeader()
         char pfilename[260];
         memset(pfilename, 0, sizeof(pfilename));
         Streamer >> pfilename;
-        TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
-        if (!pFile || pFile->GetCompileIndex() == 0xff) {
+        TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
+        if (!pfile || pfile->GetCompileIndex() == 0xff) {
             bMissingFiles = true;
         }
-        Files.FileA.Add(pFile);
+        Files.FileA.Add(pfile);
     }
     if (version >= 2) {
         Streamer >> filecount;
@@ -305,11 +305,11 @@ void BGSFormStreamer::ReadHeader()
             char pfilename[260];
             memset(pfilename, 0, sizeof(pfilename));
             Streamer >> pfilename;
-            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
-            if (!pFile || pFile->GetCompileIndex() == 0xff) {
+            TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
+            if (!pfile || pfile->GetCompileIndex() == 0xff) {
                 bMissingFiles = true;
             }
-            Files.SmallFileA.Add(pFile);
+            Files.SmallFileA.Add(pfile);
         }
     }
 }

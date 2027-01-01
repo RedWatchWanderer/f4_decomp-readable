@@ -133,11 +133,11 @@ void NiMeshPSysData::SetNumGenerations(unsigned int uiNumGenerations)
     else if (uiNumGenerations > uiOldSize)
     {
         m_kPools.SetSize(uiNumGenerations);
-        for (unsigned int i = uiOldSize; i < uiNumGenerations; ++i)
+        for (unsigned int uiLoop = uiOldSize; uiLoop < uiNumGenerations; ++uiLoop)
         {
             Pool* pkPool = new Pool;
             pkPool->SetSize(m_uiDefaultPoolSize);
-            m_kPools.SetAt(i, pkPool);
+            m_kPools.SetAt(uiLoop, pkPool);
         }
     }
 }

@@ -146,9 +146,9 @@ bool BSPathingSolution::ComputeApproxLocationForParameter(float afParameter, BSP
     const unsigned int toIndex = static_cast<unsigned int>(secondIndex);
     const BSVirtualPathingNode& firstNode = VirtualPathingNodes[fromIndex];
     const BSVirtualPathingNode& secondNode = VirtualPathingNodes[toIndex];
-    bool found = BSPathingLocation_GetCell(&firstNode.Location)->pPtr->IsInSameSpace(
+    bool bret = BSPathingLocation_GetCell(&firstNode.Location)->pPtr->IsInSameSpace(
         *BSPathingLocation_GetCell(&secondNode.Location));
-    if (found) {
+    if (bret) {
         // Q14: Keep the manager lookup and cell initialization ordered around the interpolation.
         float fraction = afParameter - static_cast<float>(firstIndex);
         BSPathingCellManager* manager = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
@@ -159,8 +159,8 @@ bool BSPathingSolution::ComputeApproxLocationForParameter(float afParameter, BSP
         PathingCellPtr spcell;
         spcell.pPtr = nullptr;
         const BSVirtualPathingNode& hintNode = VirtualPathingNodes[fromIndex];
-        found = manager->GetPathingCell(resultLoc, *BSPathingLocation_GetCell(&hintNode.Location), spcell);
-        if (found)
+        bret = manager->GetPathingCell(resultLoc, *BSPathingLocation_GetCell(&hintNode.Location), spcell);
+        if (bret)
             BSPathingLocation_SetLocationAndCell(&arRetLocation, resultLoc, spcell);
 
         BSPathingCell* cell = spcell.pPtr;
@@ -168,5 +168,5 @@ bool BSPathingSolution::ComputeApproxLocationForParameter(float afParameter, BSP
             delete cell;
     }
 
-    return found;
+    return bret;
 }

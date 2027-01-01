@@ -429,23 +429,23 @@ void* BSGeometrySegmentData_CreateClone(BSGeometrySegmentData* self, void* kClon
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    BSGeometrySegmentData* other =
+    BSGeometrySegmentData* pkObject =
         (BSGeometrySegmentData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
-    if (other) {
-        NiObject_ctor(other);
-        other->vptr = &BSGeometrySegmentData_vftable;
-        memset(&other->spSharedData_pPtr, 0, sizeof(other->spSharedData_pPtr));
-        other->pSegments = nullptr;
-        other->pSegmentDrawData = nullptr;
-        other->uiSegToZeroMap = 0;
-        BSGeometrySegmentData_Init(other, 0, 0);
+    if (pkObject) {
+        NiObject_ctor(pkObject);
+        pkObject->vptr = &BSGeometrySegmentData_vftable;
+        memset(&pkObject->spSharedData_pPtr, 0, sizeof(pkObject->spSharedData_pPtr));
+        pkObject->pSegments = nullptr;
+        pkObject->pSegmentDrawData = nullptr;
+        pkObject->uiSegToZeroMap = 0;
+        BSGeometrySegmentData_Init(pkObject, 0, 0);
     } else {
-        other = nullptr;
+        pkObject = nullptr;
     }
 
-    NiObject_CopyMembers(self, other, kCloning);
-    BSGeometrySegmentData_CopyFrom(other, self);
-    return other;
+    NiObject_CopyMembers(self, pkObject, kCloning);
+    BSGeometrySegmentData_CopyFrom(pkObject, self);
+    return pkObject;
 }
 }   // namespace ns_BSGeometrySegmentData_CreateClone
 
@@ -562,22 +562,22 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
     }
 
     for (uint32_t uiarrayIndex = 0; uiarrayIndex < uiTotalNumSegments; ++uiarrayIndex) {
-        Segment* pSegment = &pSegments[uiarrayIndex];
+        Segment* rsegment = &pSegments[uiarrayIndex];
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&pSegment->uiStartIndex, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiStartIndex, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&pSegment->uiNumPrimitives, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiNumPrimitives, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&pSegment->uiParentArrayIndex, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiParentArrayIndex, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&pSegment->uiChildCount, 4);
+            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiChildCount, 4);
         }
     }
 
@@ -880,7 +880,7 @@ struct BSGeometrySegmentData {
 
 void BSGeometrySegmentData::AdjustSegmentData(unsigned auiSegmentIndex, unsigned auiSubSegmentIndex, unsigned auiNumPrimitives,
                                           bool abDisableAllOtherSegments) {
-    bool subsegment = auiSubSegmentIndex != 0xff;
+    bool bisChildSegment = auiSubSegmentIndex != 0xff;
     unsigned selected = locate(auiSegmentIndex, auiSubSegmentIndex);
     Segment &entry = pSegments[selected];
     unsigned parent = entry.uiParentArrayIndex;
@@ -903,26 +903,26 @@ void BSGeometrySegmentData::AdjustSegmentData(unsigned auiSegmentIndex, unsigned
         if (parent != ~0u) {
             Segment &owner = pSegments[parent];
             owner.uiNumPrimitives += delta;
-            unsigned end = parent + 1 + owner.uiChildCount;
-            for (unsigned i = selected + 1; i < end; ++i)
+            unsigned uiendArrayIndex = parent + 1 + owner.uiChildCount;
+            for (unsigned i = selected + 1; i < uiendArrayIndex; ++i)
                 pSegments[i].clear();
         }
         if (entry.uiChildCount) {
-            unsigned last = entry.uiStartIndex / 3 + auiNumPrimitives;
-            unsigned begin = selected + 1;
-            unsigned end = begin + entry.uiChildCount;
-            for (unsigned i = begin; i < end; ++i) {
+            unsigned uitargetEndPrimitive = entry.uiStartIndex / 3 + auiNumPrimitives;
+            unsigned uistartArrayIndex = selected + 1;
+            unsigned end = uistartArrayIndex + entry.uiChildCount;
+            for (unsigned i = uistartArrayIndex; i < end; ++i) {
                 Segment &part = pSegments[i];
                 unsigned first = part.uiStartIndex / 3;
                 unsigned stop = first + part.uiNumPrimitives;
-                if (first >= last)
+                if (first >= uitargetEndPrimitive)
                     part.clear();
-                else if (stop > last)
-                    part.uiNumPrimitives = last - first;
+                else if (stop > uitargetEndPrimitive)
+                    part.uiNumPrimitives = uitargetEndPrimitive - first;
             }
         }
-        if (subsegment || auiSegmentIndex < uiNumSegments - 1) {
-            unsigned next = subsegment ? selected + 1 : locate(auiSegmentIndex + 1);
+        if (bisChildSegment || auiSegmentIndex < uiNumSegments - 1) {
+            unsigned next = bisChildSegment ? selected + 1 : locate(auiSegmentIndex + 1);
             for (unsigned i = next; i < uiTotalNumSegments; ++i)
                 pSegments[i].uiStartIndex += indices;
         }
@@ -982,8 +982,8 @@ bool BSGeometrySegmentData::IsValid() const
     if (uiNumSegments < uiTotalNumSegments && !spSharedData) {
         return false;
     }
-    for (uint32_t i = 0; i < uiTotalNumSegments; ++i) {
-        const Segment& segment = pSegments[i];
+    for (uint32_t uiarrayIndex = 0; uiarrayIndex < uiTotalNumSegments; ++uiarrayIndex) {
+        const Segment& segment = pSegments[uiarrayIndex];
         if (segment.uiParentArrayIndex != kNoParent) {
             if (segment.uiParentArrayIndex >= uiTotalNumSegments || segment.uiChildCount != 0) {
                 return false;
@@ -1001,10 +1001,10 @@ bool BSGeometrySegmentData::IsValid() const
                 return false;
             }
         }
-        uint32_t firstChild = i + 1;
+        uint32_t firstChild = uiarrayIndex + 1;
         if (segment.uiChildCount != 0) {
             for (uint32_t child = firstChild; child < firstChild + segment.uiChildCount; ++child) {
-                if (child >= uiTotalNumSegments || pSegments[child].uiParentArrayIndex != i) {
+                if (child >= uiTotalNumSegments || pSegments[child].uiParentArrayIndex != uiarrayIndex) {
                     return false;
                 }
             }
@@ -1148,8 +1148,8 @@ extern "C" uint32_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_1
 void BSGeometrySegmentData::GetSubSegmentIndicesForBone(uint32_t index, void* arBoneName, void* arOutSubSegmentIndices)
 {
     const void* name = BSFixedString_QString(arBoneName);
-    uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, BSCRC32::FORCE_CASE_LOWER, 0);
+    uint32_t uitargetBoneID;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uitargetBoneID, name, BSCRC32::FORCE_CASE_LOWER, 0);
 
     if (index == uiSegToZeroMap)
         index = 0;
@@ -1158,16 +1158,16 @@ void BSGeometrySegmentData::GetSubSegmentIndicesForBone(uint32_t index, void* ar
     if (index < uiNumSegments)
         slot = spSharedData ? spSharedData->pSegmentStarts[index] : index;
 
-    uint32_t first = slot + 1;
-    uint32_t uiendChildArrayIndex = pSegments[slot].uiChildCount + first;
+    uint32_t uistartChildArrayIndex = slot + 1;
+    uint32_t uiendChildArrayIndex = pSegments[slot].uiChildCount + uistartChildArrayIndex;
 
-    for (uint32_t i = first; i < uiendChildArrayIndex; ++i)
+    for (uint32_t uichildArrayIndex = uistartChildArrayIndex; uichildArrayIndex < uiendChildArrayIndex; ++uichildArrayIndex)
     {
-        if (spSharedData->pPerSegmentSharedData[i].uiBoneID == hash)
+        if (spSharedData->pPerSegmentSharedData[uichildArrayIndex].uiBoneID == uitargetBoneID)
         {
             uint32_t* found = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(arOutSubSegmentIndices);
             if (found)
-                *found = i - first;
+                *found = uichildArrayIndex - uistartChildArrayIndex;
         }
     }
 }
@@ -1243,14 +1243,14 @@ void CollectMatchingSubsegments(BSGeometrySegmentData *geometry, unsigned aSegme
   unsigned mapped = ~0u;
   if (index < geometry->uiNumSegments)
     mapped = geometry->spSharedData ? geometry->spSharedData->pSegmentStarts[index] : index;
-  unsigned count = geometry->pSegments[mapped].uiChildCount;
-  for (unsigned i = 0; i < count; ++i) {
-    BSFixedString bone;
-    BSFixedString_ctor_char(&bone,
+  unsigned subsegCount = geometry->pSegments[mapped].uiChildCount;
+  for (unsigned i = 0; i < subsegCount; ++i) {
+    BSFixedString boneName;
+    BSFixedString_ctor_char(&boneName,
                   BSGeometrySegmentFlagData_GetSegmentBoneName(&geometry->spSharedData->names,
                                 ((aSegmentIndex & 255) << 16) | ((i & 255) << 8)));
-    if (bone.pData == arBoneName.pData ||
-        (aAllowDefaultBipedPart && bone.pData == BSGeometrySegmentFlagData_SegmentBoneDefaultC)) {
+    if (boneName.pData == arBoneName.pData ||
+        (aAllowDefaultBipedPart && boneName.pData == BSGeometrySegmentFlagData_SegmentBoneDefaultC)) {
       IndexIter it = arOutSubSegmentIndices->begin();
       IndexIter end = arOutSubSegmentIndices->end();
       bool found = false;
@@ -1282,7 +1282,7 @@ void CollectMatchingSubsegments(BSGeometrySegmentData *geometry, unsigned aSegme
         new (arOutSubSegmentIndices->pCurrAddPos++) unsigned(i);
       }
     }
-    BSFixedString_dtor(&bone);
+    BSFixedString_dtor(&boneName);
   }
 }
 }   // namespace ns_BSGeometrySegmentData_GetSubSegmentIndicesForBoneName
@@ -1423,12 +1423,12 @@ void BSGeometrySegmentData_SetSegmentEmpty(SectionTable* table, uint32_t section
 
     if (section != UINT32_MAX)
     {
-        SectionEntry& entry = table->pSegments[section];
+        SectionEntry& rsegment = table->pSegments[section];
         if (child == wholeSection)
         {
-            table->uiTotalNumPrimitives -= entry.header.uiNumPrimitives;
+            table->uiTotalNumPrimitives -= rsegment.header.uiNumPrimitives;
         }
-        entry.ClearHeader();
+        rsegment.ClearHeader();
         table->bSegmentsChanged = true;
     }
 }
@@ -1531,12 +1531,12 @@ void BSGeometrySegmentData::SetAllSegmentsEmpty(unsigned int auiSegmentIndex)
         return;
     }
 
-    for (unsigned int index = 0; index < uiNumSegments; ++index) {
-        const Segment& segment = pSegments[spSharedData ? spSharedData->pSegmentStarts[index] : index];
+    for (unsigned int i = 0; i < uiNumSegments; ++i) {
+        const Segment& segment = pSegments[spSharedData ? spSharedData->pSegmentStarts[i] : i];
         for (unsigned int subSegmentID = 0; subSegmentID < segment.uiChildCount; ++subSegmentID) {
-            SetSegmentEmpty(index, subSegmentID);
+            SetSegmentEmpty(i, subSegmentID);
         }
-        SetSegmentEmpty(index, WholeSegment);
+        SetSegmentEmpty(i, WholeSegment);
     }
 }
 }   // namespace ns_BSGeometrySegmentData_SetAllSegmentsEmpty
@@ -1652,14 +1652,14 @@ void BSGeometrySegmentData::EnableSegment(uint32_t auiSegmentIndex, uint32_t aui
         if (idx == (uint32_t)-1) {
             return;
         }
-        Segment* s = &pSegments[idx];
-        if (s->ucDisabledCount <= 0) {
+        Segment* rtargetSegment = &pSegments[idx];
+        if (rtargetSegment->ucDisabledCount <= 0) {
             return;
         }
-        s->ucDisabledCount = 0;
+        rtargetSegment->ucDisabledCount = 0;
         bSegmentsChanged = 1;
-        if (s->uiParentArrayIndex != (uint32_t)-1) {
-            uint32_t numSub = pSegments[s->uiParentArrayIndex].uiChildCount;
+        if (rtargetSegment->uiParentArrayIndex != (uint32_t)-1) {
+            uint32_t numSub = pSegments[rtargetSegment->uiParentArrayIndex].uiChildCount;
             for (uint32_t j = 0; j < numSub; ++j) {
                 uint32_t subIdx = getSegIdx(auiSegmentIndex, j);
                 if (subIdx == (uint32_t)-1 || pSegments[subIdx].ucDisabledCount != 0) {
@@ -1669,9 +1669,9 @@ void BSGeometrySegmentData::EnableSegment(uint32_t auiSegmentIndex, uint32_t aui
             abChildrenToo = false;
             auiSubSegmentIndex = 0xff;
         } else {
-            if (abChildrenToo && s->uiParentArrayIndex == (uint32_t)-1 && auiSubSegmentIndex == 0xff) {
-                for (uint32_t j = 0; j < s->uiChildCount; ++j) {
-                    EnableSegment(auiSegmentIndex, j, false);
+            if (abChildrenToo && rtargetSegment->uiParentArrayIndex == (uint32_t)-1 && auiSubSegmentIndex == 0xff) {
+                for (uint32_t uichildIndex = 0; uichildIndex < rtargetSegment->uiChildCount; ++uichildIndex) {
+                    EnableSegment(auiSegmentIndex, uichildIndex, false);
                 }
             }
             return;
@@ -2207,11 +2207,11 @@ unsigned int BSGeometrySegmentData::GetSubSegmentIndex(unsigned int auiSegmentIn
             idx = data->pSegmentStarts[auiSegmentIndex];
         }
 
-        uint32_t start = idx + 1;
-        uint32_t end = start + pSegments[idx].uiChildCount;
-        for (uint32_t i = start; i < end; ++i) {
+        uint32_t uistartChildArrayIndex = idx + 1;
+        uint32_t uiendChildArrayIndex = uistartChildArrayIndex + pSegments[idx].uiChildCount;
+        for (uint32_t i = uistartChildArrayIndex; i < uiendChildArrayIndex; ++i) {
             if (data->pPerSegmentSharedData[i].uiUserIndex == auiUserIndex) {
-                return i - start;
+                return i - uistartChildArrayIndex;
             }
         }
         return 0xff;
@@ -2285,16 +2285,16 @@ unsigned int BSGeometrySegmentData::GetSegmentIDFromTriIndex(unsigned int aTriIn
     const unsigned int noSubSegment = 0xff;
     const unsigned int invalidIndex = static_cast<unsigned int>(-1);
     unsigned int segmentID = 0xffff00;
-    unsigned int subSegmentID = noSubSegment;
+    unsigned int subsegment = noSubSegment;
 
     for (unsigned int segmentIndex = 0; segmentIndex < uiNumSegments; ++segmentIndex) {
         const unsigned int index = spSharedData ? spSharedData->pSegmentStarts[segmentIndex] : segmentIndex;
-        const Segment* segment = &pSegments[index];
-        const unsigned int firstTriangle = segment->uiStartIndex / 3;
-        if (aTriIndex >= firstTriangle && aTriIndex < firstTriangle + segment->uiNumPrimitives) {
+        const Segment* rsegment = &pSegments[index];
+        const unsigned int firstTriangle = rsegment->uiStartIndex / 3;
+        if (aTriIndex >= firstTriangle && aTriIndex < firstTriangle + rsegment->uiNumPrimitives) {
             segmentID = segmentIndex;
-            if (const unsigned int numSubSegments = segment->uiChildCount) {
-                unsigned int subSegment = 0;
+            if (const unsigned int numSubSegments = rsegment->uiChildCount) {
+                unsigned int subsegmentIndex = 0;
                 do {
                     unsigned int index = segmentIndex;
                     if (index == uiSegToZeroMap)
@@ -2303,13 +2303,13 @@ unsigned int BSGeometrySegmentData::GetSegmentIDFromTriIndex(unsigned int aTriIn
                         index = invalidIndex;
                     } else if (spSharedData) {
                         index = spSharedData->pSegmentStarts[index];
-                        if (subSegment != noSubSegment) {
-                            if (pSegments[index].uiChildCount > subSegment)
-                                index = index + 1 + subSegment;
+                        if (subsegmentIndex != noSubSegment) {
+                            if (pSegments[index].uiChildCount > subsegmentIndex)
+                                index = index + 1 + subsegmentIndex;
                             else
                                 index = invalidIndex;
                         }
-                    } else if (subSegment != noSubSegment) {
+                    } else if (subsegmentIndex != noSubSegment) {
                         index = invalidIndex;
                     }
 
@@ -2317,17 +2317,17 @@ unsigned int BSGeometrySegmentData::GetSegmentIDFromTriIndex(unsigned int aTriIn
                         const Segment* child = &pSegments[index];
                         const unsigned int firstTriangle = child->uiStartIndex / 3;
                         if (aTriIndex >= firstTriangle && aTriIndex < firstTriangle + child->uiNumPrimitives) {
-                            subSegmentID = subSegment;
+                            subsegment = subsegmentIndex;
                             break;
                         }
                     }
-                } while (++subSegment < numSubSegments);
+                } while (++subsegmentIndex < numSubSegments);
             }
             break;
         }
     }
 
-    return ((segmentID & 0xff) << 16) | ((subSegmentID & 0xff) << 8);
+    return ((segmentID & 0xff) << 16) | ((subsegment & 0xff) << 8);
 }
 }   // namespace ns_BSGeometrySegmentData_GetSegmentIDFromTriIndex
 
@@ -2760,16 +2760,16 @@ inline void BSGeometrySegmentData::MergeOverlappingDraws()
 // src: reasoned name (adds a triangle range to the draw list)
 void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t auiNumPrimitives)
 {
-    const uint32_t start = auiStartIndex / 3;
-    const uint32_t uinewEndPrimitive = start + auiNumPrimitives;
+    const uint32_t uinewStartPrimitive = auiStartIndex / 3;
+    const uint32_t uinewEndPrimitive = uinewStartPrimitive + auiNumPrimitives;
     if (uiNumDraws != 0) {
         for (uint32_t uidrawIndex = 0; uidrawIndex < uiNumDraws; ++uidrawIndex) {
             DrawData& draw = pSegmentDrawData[uidrawIndex];
             const uint32_t drawStart = draw.uiStartIndex / 3;
             const uint32_t drawEnd = drawStart + draw.uiNumPrimitives;
-            if ((start >= drawStart && start <= drawEnd) || (uinewEndPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) ||
-                (start < drawStart && uinewEndPrimitive > drawEnd)) {
-                if (start >= drawStart && uinewEndPrimitive <= drawEnd) {
+            if ((uinewStartPrimitive >= drawStart && uinewStartPrimitive <= drawEnd) || (uinewEndPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) ||
+                (uinewStartPrimitive < drawStart && uinewEndPrimitive > drawEnd)) {
+                if (uinewStartPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) {
                     return;
                 }
                 const uint32_t firstIndex = draw.uiStartIndex < auiStartIndex ? draw.uiStartIndex : auiStartIndex;
@@ -2876,33 +2876,33 @@ struct BSGeometrySegmentData
 // BSGeometrySegmentData::StoreSegmentState  // src: PDB 1.10.155
 void BSGeometrySegmentData::StoreSegmentState(void* arFlagData)
 {
-    unsigned int v2 = 0;
-    int v3 = -1;
+    unsigned int uisegmentIndex = 0;
+    int itopSegmentIndex = -1;
     int i = 0;
 
-    for (v2 = 0; v2 < uiTotalNumSegments; ++v2)
+    for (uisegmentIndex = 0; uisegmentIndex < uiTotalNumSegments; ++uisegmentIndex)
     {
         unsigned int v8 = 0xFF;
-        if (pSegments[v2].uiParentArrayIndex == 0xFFFFFFFFu)
+        if (pSegments[uisegmentIndex].uiParentArrayIndex == 0xFFFFFFFFu)
         {
             i = 0;
-            ++v3;
+            ++itopSegmentIndex;
         }
         else
         {
             v8 = (unsigned int)i;
             ++i;
         }
-        if (pSegments[v2].uiChildCount == 0)
+        if (pSegments[uisegmentIndex].uiChildCount == 0)
         {
             unsigned int uiSegToZeroMap;
-            if (v3 == 0)
+            if (itopSegmentIndex == 0)
                 uiSegToZeroMap = this->uiSegToZeroMap;
             else
-                uiSegToZeroMap = (unsigned int)v3;
+                uiSegToZeroMap = (unsigned int)itopSegmentIndex;
 
             const unsigned char* boneName =
-                (pSegments[v2].ucDisabledCount == 0) ? BSGeometrySegmentFlagData_SegmentBoneDefaultC : BSGeometrySegmentFlagData_SegmentBoneDisabledC;
+                (pSegments[uisegmentIndex].ucDisabledCount == 0) ? BSGeometrySegmentFlagData_SegmentBoneDefaultC : BSGeometrySegmentFlagData_SegmentBoneDisabledC;
 
             BSGeometrySegmentFlagData_SetSegmentBoneName(arFlagData, ((unsigned char)v8 | ((unsigned int)(unsigned char)uiSegToZeroMap << 8)) << 8, boneName);
         }
@@ -2967,18 +2967,18 @@ void BSGeometrySegmentData::Init(unsigned auiNumSegments,
     pSegments = new Segment[uiTotalNumSegments];
     for (unsigned i = 0; i < uiTotalNumSegments; ++i)
       pSegments[i].ucDisabledCount = true;
-    for (unsigned i = 0; i < uiNumSegments; ++i) {
-      unsigned id = index(i);
+    for (unsigned uiparentSegmentIndex = 0; uiparentSegmentIndex < uiNumSegments; ++uiparentSegmentIndex) {
+      unsigned id = index(uiparentSegmentIndex);
       Segment &s = pSegments[id];
       s.uiParentArrayIndex = ~0u;
       if (spSharedData) {
         unsigned next =
-            i < uiNumSegments - 1 ? index(i + 1) : uiTotalNumSegments;
+            uiparentSegmentIndex < uiNumSegments - 1 ? index(uiparentSegmentIndex + 1) : uiTotalNumSegments;
         unsigned numChildren = next - id - 1;
         s.uiChildCount = numChildren;
         unsigned begin = id + 1;
-        unsigned end = begin + numChildren;
-        for (unsigned j = begin; j < end; ++j) {
+        unsigned uiendArrayIndex = begin + numChildren;
+        for (unsigned j = begin; j < uiendArrayIndex; ++j) {
           Segment &child = pSegments[j];
           child.uiParentArrayIndex = id;
           child.uiChildCount = 0;
@@ -3081,16 +3081,16 @@ void BSGeometrySegmentData::RemoveEmptySubSegments()
         return;
     }
 
-    for (uint32_t segmentIndex = 0; segmentIndex < uiNumSegments; ++segmentIndex) {
-        const uint32_t parentIndex = GetSegmentArrayIndex(segmentIndex);
-        Segment& parent = pSegments[parentIndex];
-        const uint32_t firstSubSegment = parentIndex + 1;
-        const uint32_t endSubSegments = firstSubSegment + parent.uiChildCount;
+    for (uint32_t uisegmentIndex = 0; uisegmentIndex < uiNumSegments; ++uisegmentIndex) {
+        const uint32_t parentIndex = GetSegmentArrayIndex(uisegmentIndex);
+        Segment& rparentSegment = pSegments[parentIndex];
+        const uint32_t uistartChildArrayIndex = parentIndex + 1;
+        const uint32_t endSubSegments = uistartChildArrayIndex + rparentSegment.uiChildCount;
         // Compaction brings the next child to the first slot. Only an empty prefix is removed.
-        for (uint32_t checked = firstSubSegment; checked < endSubSegments; ++checked) {
-            if (pSegments[firstSubSegment].uiNumPrimitives == 0) {
-                --parent.uiChildCount;
-                for (uint32_t nextSegment = segmentIndex + 1; nextSegment < uiNumSegments; ++nextSegment) {
+        for (uint32_t checked = uistartChildArrayIndex; checked < endSubSegments; ++checked) {
+            if (pSegments[uistartChildArrayIndex].uiNumPrimitives == 0) {
+                --rparentSegment.uiChildCount;
+                for (uint32_t nextSegment = uisegmentIndex + 1; nextSegment < uiNumSegments; ++nextSegment) {
                     const uint32_t nextParentIndex = GetSegmentArrayIndex(nextSegment);
                     const uint32_t firstChild = nextParentIndex + 1;
                     const uint32_t endChildren = firstChild + pSegments[nextParentIndex].uiChildCount;
@@ -3100,7 +3100,7 @@ void BSGeometrySegmentData::RemoveEmptySubSegments()
                     --spSharedData->pSegmentStarts[nextSegment];
                 }
 
-                for (uint32_t moved = firstSubSegment; moved < uiTotalNumSegments - 1; ++moved) {
+                for (uint32_t moved = uistartChildArrayIndex; moved < uiTotalNumSegments - 1; ++moved) {
                     const uint32_t source = moved + 1;
                     const Segment& sourceSegment = pSegments[source];
                     Segment& destinationSegment = pSegments[moved];
@@ -3200,8 +3200,8 @@ struct Closure {
 void BSGeometrySegmentData_lambda_dbb55ffc_operator_call(const Closure* closure, unsigned int aSegment)
 {
     const Segment& segment = closure->__this->pSegments[closure->__this->GetIndex(aSegment, 0xFF)];
-    for (unsigned int i = 0; i < segment.uiChildCount; ++i) {
-        closure->__this->Disable(aSegment, i);
+    for (unsigned int j = 0; j < segment.uiChildCount; ++j) {
+        closure->__this->Disable(aSegment, j);
     }
     closure->__this->Disable(aSegment, 0xFF);
 }
@@ -3393,30 +3393,30 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_int_BSFixedString* apTable, uint32_t auiHashValue, const uint32_t* arKey, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSFixedString* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry_unsigned_int_BSFixedString* prev = 0;
+        BSTScatterTableEntry_unsigned_int_BSFixedString* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_BSFixedString* pprev = 0;
             do {
-                if (cur->Key == *arKey) {
-                    *arFunctor->pValueStore = cur->Value;
-                    BSTScatterTableEntry_unsigned_int_BSFixedString* next = cur->pNext;
+                if (pentry->Key == *arKey) {
+                    *arFunctor->pValueStore = pentry->Value;
+                    BSTScatterTableEntry_unsigned_int_BSFixedString* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
+                    if (pfree == sentinel) {
+                        if (pprev) {
+                            pprev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry_unsigned_int_BSFixedString();
+                        pentry->~BSTScatterTableEntry_unsigned_int_BSFixedString();
                     } else {
-                        cur->~BSTScatterTableEntry_unsigned_int_BSFixedString();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString), next, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry_unsigned_int_BSFixedString();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString), pfree, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -5125,10 +5125,10 @@ extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
     }
 
 have_node:
-    void* result = self->pCurrAddPos;
+    void* presult = self->pCurrAddPos;
     ++self->Size;
-    self->pCurrAddPos = (uint8_t*)result + 4;
-    return result;
+    self->pCurrAddPos = (uint8_t*)presult + 4;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 

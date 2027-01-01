@@ -531,9 +531,9 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
                 edgeLengths[0] = (vertPos[1] - vertPos[0]).Length();
                 edgeLengths[1] = (vertPos[2] - vertPos[1]).Length();
                 edgeLengths[2] = (vertPos[0] - vertPos[2]).Length();
-                const float halfPerimeter = (edgeLengths[0] + edgeLengths[1] + edgeLengths[2]) * 0.5f;
-                const float areaSquared = (halfPerimeter - edgeLengths[0]) * halfPerimeter *
-                                          (halfPerimeter - edgeLengths[1]) * (halfPerimeter - edgeLengths[2]);
+                const float s = (edgeLengths[0] + edgeLengths[1] + edgeLengths[2]) * 0.5f;
+                const float areaSquared = (s - edgeLengths[0]) * s *
+                                          (s - edgeLengths[1]) * (s - edgeLengths[2]);
                 if (areaSquared < kMinAreaSquared) {
                     AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
                     hasErrors = true;
@@ -635,20 +635,20 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
     for (unsigned short i = 0; i < Triangles.QSize(); ++i) {
         const BSNavmeshTriangle& triangle = Triangles[i];
         for (unsigned edge = 0; edge < 3; ++edge) {
-            const unsigned short cover = GetCoverIndexForEdge(i, edge);
+            const unsigned short uscoverIndex = GetCoverIndexForEdge(i, edge);
             if (triangle.HasFlag(NAVMESH_COVER_EDGE_HAS_COVER_MASK[edge])) {
                 // Q14: Separate the three repairs so the compiler keeps the mesh base live until it merges them.
-                if (cover == kNoIndex) {
+                if (uscoverIndex == kNoIndex) {
                     RemoveCoverFromEdge(i, edge);
                     hasErrors = true;
-                } else if (cover >= CoverArray.QSize()) {
+                } else if (uscoverIndex >= CoverArray.QSize()) {
                     RemoveCoverFromEdge(i, edge);
                     hasErrors = true;
                 } else if (triangle.Triangles[edge] != kNoIndex) {
                     RemoveCoverFromEdge(i, edge);
                     hasErrors = true;
                 }
-            } else if (cover != kNoIndex) {
+            } else if (uscoverIndex != kNoIndex) {
                 RemoveCoverFromEdge(i, edge);
                 hasErrors = true;
             }

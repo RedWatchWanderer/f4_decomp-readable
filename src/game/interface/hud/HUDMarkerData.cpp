@@ -454,16 +454,16 @@ extern float fQuestMarkerMinSizeDistance_uValue_str;
 float HUDMarkerData_CalculateQuestMarkerDisplayScale(HUDMarkerData* self)
 {
   float value1;
-  float value2;
+  float lerpscale;
 
-  value2 = ((self->fMarkerDisplayDistance - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
+  lerpscale = ((self->fMarkerDisplayDistance - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
           (fQuestMarkerMinPercentSize_uValue_str - fQuestMarkerMaxPercentSize_uValue_str) + fQuestMarkerMaxPercentSize_uValue_str;
-  if (fQuestMarkerMaxPercentSize_uValue_str < value2) {
+  if (fQuestMarkerMaxPercentSize_uValue_str < lerpscale) {
     return fQuestMarkerMaxPercentSize_uValue_str;
   }
   value1 = fQuestMarkerMinPercentSize_uValue_str;
-  if (fQuestMarkerMinPercentSize_uValue_str <= value2) {
-    value1 = value2;
+  if (fQuestMarkerMinPercentSize_uValue_str <= lerpscale) {
+    value1 = lerpscale;
   }
   return value1;
 }

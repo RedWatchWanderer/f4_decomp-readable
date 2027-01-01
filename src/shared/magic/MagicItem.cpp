@@ -1192,12 +1192,12 @@ EffectSetting* MagicItem::MagicItem_GetAVEffect()
     {
         EffectItem* pavEffect = 0;
         int bestAmount = 0x80000000;
-        bool mode2 = Mode() == 2;
+        bool bcheckProjectile = Mode() == 2;
         for (uint32_t i = 0; i < listOfEffects_iSize; ++i)
         {
             int amount = (int)EffectItem_GetCost(listOfEffects_pBuffer[i], 0);
             EffectSetting* p = listOfEffects_pBuffer[i]->pEffectSetting;
-            if (!(p->flags & 1) && amount > bestAmount && (!mode2 || p->data_pProjectileBase != 0))
+            if (!(p->flags & 1) && amount > bestAmount && (!bcheckProjectile || p->data_pProjectileBase != 0))
             {
                 pavEffect = listOfEffects_pBuffer[i];
                 bestAmount = amount;
@@ -1493,40 +1493,40 @@ extern bool MagicItem_HasAreaEffect(MagicItem *);
 extern unsigned BSFixedString_QLength(const BSFixedString *);
 extern int EffectArchetypes_GetAssociatedFormType(int);
 void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisitor) {
-  EffectSetting *main = MagicItem_GetAVEffect(magic);
+  EffectSetting *pavEffectSetting = MagicItem_GetAVEffect(magic);
   unsigned type = magic->methods->getSpellType(magic);
-  bool restricted = type == 1 || type == 4 || type == 10;
+  bool bpermanent = type == 1 || type == 4 || type == 10;
   bool bhasArea = MagicItem_HasAreaEffect(magic);
-  bool aimed = magic->methods->getDelivery(magic) == 2;
-  if (main) {
-    if (main->visual() && BSFixedString_QLength(&main->visual()->path))
-      arVisitor->VisitModel(main->visual());
-    if (!restricted) {
-      if (main->castingArt && BSFixedString_QLength(&main->castingArt->path))
-        arVisitor->VisitModel(main->castingArt);
-      if (aimed && main->projectile)
-        arVisitor->VisitModel(main->projectile);
-      if (bhasArea && main->explosion)
-        arVisitor->VisitModel(main->explosion);
-      if (main->dualCast) {
-        if (aimed && main->dualCast->Data_pProjectile)
-          arVisitor->VisitModel(main->dualCast->Data_pProjectile);
-        if (bhasArea && main->dualCast->explosion)
-          arVisitor->VisitModel(main->dualCast->explosion);
-        if (main->dualCast->hitArt &&
-            BSFixedString_QLength(&main->dualCast->hitArt->path))
-          arVisitor->VisitModel(main->dualCast->hitArt);
+  bool baimed = magic->methods->getDelivery(magic) == 2;
+  if (pavEffectSetting) {
+    if (pavEffectSetting->visual() && BSFixedString_QLength(&pavEffectSetting->visual()->path))
+      arVisitor->VisitModel(pavEffectSetting->visual());
+    if (!bpermanent) {
+      if (pavEffectSetting->castingArt && BSFixedString_QLength(&pavEffectSetting->castingArt->path))
+        arVisitor->VisitModel(pavEffectSetting->castingArt);
+      if (baimed && pavEffectSetting->projectile)
+        arVisitor->VisitModel(pavEffectSetting->projectile);
+      if (bhasArea && pavEffectSetting->explosion)
+        arVisitor->VisitModel(pavEffectSetting->explosion);
+      if (pavEffectSetting->dualCast) {
+        if (baimed && pavEffectSetting->dualCast->Data_pProjectile)
+          arVisitor->VisitModel(pavEffectSetting->dualCast->Data_pProjectile);
+        if (bhasArea && pavEffectSetting->dualCast->explosion)
+          arVisitor->VisitModel(pavEffectSetting->dualCast->explosion);
+        if (pavEffectSetting->dualCast->hitArt &&
+            BSFixedString_QLength(&pavEffectSetting->dualCast->hitArt->path))
+          arVisitor->VisitModel(pavEffectSetting->dualCast->hitArt);
       }
     }
   }
-  if (!restricted)
+  if (!bpermanent)
     for (unsigned i = 0; i < magic->listOfEffects_iSize; ++i) {
-      EffectSetting *e = magic->listOfEffects_pBuffer[i]->pEffectSetting;
-      if (EffectArchetypes_GetAssociatedFormType(e->archetype)) {
-        AssociatedForm *form = e->associatedForm;
-        if (form && e->usesAssociatedModel() && form->type == 0x2b &&
-            BSFixedString_QLength(&form->path))
-          arVisitor->VisitWeapon(form);
+      EffectSetting *pes = magic->listOfEffects_pBuffer[i]->pEffectSetting;
+      if (EffectArchetypes_GetAssociatedFormType(pes->archetype)) {
+        AssociatedForm *pform = pes->associatedForm;
+        if (pform && pes->usesAssociatedModel() && pform->type == 0x2b &&
+            BSFixedString_QLength(&pform->path))
+          arVisitor->VisitWeapon(pform);
       }
     }
 }
@@ -2202,22 +2202,22 @@ float MagicItem::GetCost(Actor* apActor) const
 {
     float resultcost = 0.0f;
 
-    Actor* instance = apActor;
-    int32_t type = GetType();
-    if (type == 2 || type == 3)
-        instance = 0;
+    Actor* pskillActor = apActor;
+    int32_t espellType = GetType();
+    if (espellType == 2 || espellType == 3)
+        pskillActor = 0;
 
     if (GetData()->uiFlags & 1)
     {
         resultcost = (float)GetData()->iCost;
-        AdjustCost(&resultcost, instance);
+        AdjustCost(&resultcost, pskillActor);
     }
     else
     {
         for (uint32_t i = 0; i < listOfEffects.size; ++i)
         {
             if (!listOfEffects[i]->pEffectSetting->flags.noCost)
-                resultcost += GetAdjustedNonnegativeAmount(listOfEffects[i], instance);
+                resultcost += GetAdjustedNonnegativeAmount(listOfEffects[i], pskillActor);
         }
     }
 
@@ -2362,8 +2362,8 @@ public:
 // src: PC_PDB_2019 0x140079130 (Shared/Magic/MagicItem.cpp)
 bool MagicItem::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const
 {
-    bool bResult = BGSKeywordForm::HasKeyword(apKeyword, apData);
-    if (!bResult) {
+    bool bresult = BGSKeywordForm::HasKeyword(apKeyword, apData);
+    if (!bresult) {
         MagicItemFindKeywordFunctor findKeyword(apKeyword);
         MagicItemTraversalFunctor& rVisitor = findKeyword;
         EffectItem* const* pIter = !listOfEffects.size ? 0 : (EffectItem* const*)listOfEffects.data;
@@ -2372,9 +2372,9 @@ bool MagicItem::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* 
             if (rVisitor(*pIter) != BSContainer::kContinue)
                 break;
         }
-        bResult = findKeyword.Found();
+        bresult = findKeyword.Found();
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_MagicItem_HasKeyword
 
@@ -2736,34 +2736,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* self, lambda_3917b636* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, item2, aFunctor->aeNewPriority);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -4114,15 +4114,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_EffectItem_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x14007af00  bscore/BSTArray.inl:731

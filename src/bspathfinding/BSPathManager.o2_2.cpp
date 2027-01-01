@@ -338,11 +338,11 @@ struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSRayCastPathPtrArray::Add(BSRayCastPath* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSRayCastPath*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPath**>(data)[index]) BSRayCastPath*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSRayCastPath*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSRayCastPath**>(data)[iindex]) BSRayCastPath*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Add
 
@@ -359,11 +359,11 @@ struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSRayCastPathRequestPtrArray::Add(BSRayCastPathRequest* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSRayCastPathRequest*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPathRequest**>(data)[index]) BSRayCastPathRequest*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSRayCastPathRequest*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSRayCastPathRequest**>(data)[iindex]) BSRayCastPathRequest*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Add
 
@@ -1066,9 +1066,9 @@ void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRef
     ppTail = &pHead;
     if (abFreeMemory) {
         while (this->pAvail) {
-            Page* next = this->pAvail->pNext;
+            Page* pnext = this->pAvail->pNext;
             this->Deallocate(this->pAvail);
-            this->pAvail = next;
+            this->pAvail = pnext;
         }
     }
 }

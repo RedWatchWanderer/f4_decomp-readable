@@ -1066,13 +1066,13 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                 }
             }
 
-            bool bHasAddons = false;
+            bool bhasAddonFlag = false;
             if (pCurrent3D != nullptr)
             {
-                bHasAddons = TESObjectREFR_HasAddonFlags(pCurrent3D->IsNode());
+                bhasAddonFlag = TESObjectREFR_HasAddonFlags(pCurrent3D->IsNode());
                 if (pLoadedData != nullptr)
                 {
-                    if (bHasAddons)
+                    if (bhasAddonFlag)
                         pLoadedData->iFlags |= 2;
                     else
                         pLoadedData->iFlags &= ~2;
@@ -1124,7 +1124,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                     }
                 }
 
-                if (bHasAddons)
+                if (bhasAddonFlag)
                 {
                     if (!TestFormFlag(7))
                         TESObjectREFR_AddAddonNodes(pCurrent3D);
@@ -1161,8 +1161,8 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                 if (GetRandomAnim())
                 {
-                    float fAmount = (float)(BSRandom_UnsignedInt_uint(0xFFFFFFFF) % 0x3E8) * 0.01f;
-                    TESObjectREFR_RandomizeAddons(sp3D->IsNode(), fAmount);
+                    float fphase = (float)(BSRandom_UnsignedInt_uint(0xFFFFFFFF) % 0x3E8) * 0.01f;
+                    TESObjectREFR_RandomizeAddons(sp3D->IsNode(), fphase);
                 }
 
                 if (pObjectReference->cFormType == WEAP_ID)
@@ -1280,9 +1280,9 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                                 if (sp3D->TestNiFlag(14))
                                 {
-                                    BSFadeNode *pFade = sp3D->IsFadeNode();
-                                    if (pFade != nullptr)
-                                        pFade->fPreviousMaxA = 0.0f;
+                                    BSFadeNode *pfn = sp3D->IsFadeNode();
+                                    if (pfn != nullptr)
+                                        pfn->fPreviousMaxA = 0.0f;
                                 }
                             }
                         }
@@ -1322,23 +1322,23 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
     }
 
     {
-        BSExtraDataByte *pExtra;
+        BSExtraDataByte *palphaTestRef;
         {
             ExtraDataList *pExtraList = spExtraList;
             BSAutoReadLock autoLock(&pExtraList->ExtraRWLock);
-            pExtra = (BSExtraDataByte *)BaseExtraList_GetExtraData(&pExtraList->ExtraData, EXTRA_ALPHA_CUTOFF);
+            palphaTestRef = (BSExtraDataByte *)BaseExtraList_GetExtraData(&pExtraList->ExtraData, EXTRA_ALPHA_CUTOFF);
         }
-        if (pExtra != nullptr)
-            BSShaderUtil_SetEditorAlphaTestRef(sp3D, pExtra->ucValue);
+        if (palphaTestRef != nullptr)
+            BSShaderUtil_SetEditorAlphaTestRef(sp3D, palphaTestRef->ucValue);
     }
 
     if (sp3D != nullptr)
     {
         if (sp3D->TestNiFlag(14))
         {
-            BSFadeNode *pFade = sp3D->IsFadeNode();
-            if (pFade != nullptr && (NiAVObject_ShouldMandatoryUpdate(pFade) || TESObjectREFR_GetHasMandatoryAnimUpdate(this)))
-                pFade->m_uiFlags.value |= 0x10000000ULL;
+            BSFadeNode *pn = sp3D->IsFadeNode();
+            if (pn != nullptr && (NiAVObject_ShouldMandatoryUpdate(pn) || TESObjectREFR_GetHasMandatoryAnimUpdate(this)))
+                pn->m_uiFlags.value |= 0x10000000ULL;
         }
         TESBoundObject *pCollisionObj = data.pObjectReference;
         if (reinterpret_cast<TESForm *>(pCollisionObj) ==
@@ -1371,8 +1371,8 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                 if (fExtent <= fExtentY)
                     fExtent = fExtentY;
             }
-            float fRadius = fExtent * 0.5f * TESObjectREFR_GetScale(this);
-            TESObjectREFR_AttachStaticAvoidNode(this, true, fRadius);
+            float avoidNodeRadius = fExtent * 0.5f * TESObjectREFR_GetScale(this);
+            TESObjectREFR_AttachStaticAvoidNode(this, true, avoidNodeRadius);
         }
     }
 

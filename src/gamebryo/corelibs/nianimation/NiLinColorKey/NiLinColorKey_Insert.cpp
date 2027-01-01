@@ -89,27 +89,27 @@ protected:
 // src: PC_PDB_2019 0x141c4e740
 bool NiLinColorKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiLinColorKey* pkOldKeys = static_cast<NiLinColorKey*>(pkKeys);
+    NiLinColorKey* pkLinColorKeys = static_cast<NiLinColorKey*>(pkKeys);
     unsigned int uiInsertAt;
-    if (NiAnimationKey::OkayToInsert(fTime, pkOldKeys, uiNumKeys, uiInsertAt, sizeof(NiLinColorKey)))
+    if (NiAnimationKey::OkayToInsert(fTime, pkLinColorKeys, uiNumKeys, uiInsertAt, sizeof(NiLinColorKey)))
     {
         NiLinColorKey* pkNewKeys = new NiLinColorKey[uiNumKeys + 1];
 
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiLinColorKey);
-        memcpy_s(pkNewKeys, uiDestSize, pkOldKeys, uiInsertAt * sizeof(NiLinColorKey));
+        memcpy_s(pkNewKeys, uiDestSize, pkLinColorKeys, uiInsertAt * sizeof(NiLinColorKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiLinColorKey);
-            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkOldKeys[uiInsertAt], uiDestSize);
+            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkLinColorKeys[uiInsertAt], uiDestSize);
         }
 
-        NiColorA kColor = NiColorKey::GenInterpDefault(fTime, pkOldKeys, LINKEY, uiNumKeys, sizeof(NiLinColorKey));
+        NiColorA kColor = NiColorKey::GenInterpDefault(fTime, pkLinColorKeys, LINKEY, uiNumKeys, sizeof(NiLinColorKey));
         NiLinColorKey& kNewKey = pkNewKeys[uiInsertAt];
         kNewKey.SetTime(fTime);
         kNewKey.SetColor(kColor);
         uiNumKeys++;
 
-        delete[] pkOldKeys;
+        delete[] pkLinColorKeys;
         pkKeys = pkNewKeys;
         return true;
     }

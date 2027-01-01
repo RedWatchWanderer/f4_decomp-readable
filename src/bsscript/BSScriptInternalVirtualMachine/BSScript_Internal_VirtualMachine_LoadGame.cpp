@@ -633,10 +633,10 @@ namespace BSScript
                         pSuspendArray2->ConditionalRemove(kfunctor, true);
                         pSuspendArray1->ConditionalRemove(kfunctor, true);
 
-                        uint32_t uiDrainCount = (kfunctor.kDeadlockedStacks.size / 2) + 1;
+                        uint32_t uistacksToShift = (kfunctor.kDeadlockedStacks.size / 2) + 1;
                         bool bQueue2Empty = false;
                         bool bQueue1Empty = false;
-                        for (uint32_t i = 0; i < uiDrainCount && (!bQueue2Empty || !bQueue1Empty); ++i) {
+                        for (uint32_t uicurStack = 0; uicurStack < uistacksToShift && (!bQueue2Empty || !bQueue1Empty); ++uicurStack) {
                             SuspendedStack kstack;
                             if (!bQueue1Empty && pSuspendQueue1->Pop(kstack)) {
                                 pSuspendArray1->push_back(kstack);

@@ -288,10 +288,10 @@ void NiPathController::CopyMembers(NiPathController* pkDest, NiCloningProcess& k
 
     if (m_pfPartialLength)
     {
-        unsigned int count = m_spPathData ? m_spPathData->keyCount : 0;
-        size_t bytes = sizeof(float) * count;
+        unsigned int uiNumPathKeys = m_spPathData ? m_spPathData->keyCount : 0;
+        size_t bytes = sizeof(float) * uiNumPathKeys;
         pkDest->m_pfPartialLength = static_cast<float*>(NiMalloc(bytes));
-        memcpy_s(pkDest->m_pfPartialLength, count * static_cast<unsigned int>(sizeof(float)), m_pfPartialLength, bytes);
+        memcpy_s(pkDest->m_pfPartialLength, uiNumPathKeys * static_cast<unsigned int>(sizeof(float)), m_pfPartialLength, bytes);
     }
     pkDest->m_fTotalLength = m_fTotalLength;
 }
@@ -444,12 +444,12 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* k
     {
         NiPosData_141c40680* posData = (NiPosData_141c40680*)data;
         uint32_t uiNumPathKeys = posData->count;
-        void* context = posData->context;
+        void* pkPathKeys = posData->context;
         if (uiNumPathKeys)
         {
             int32_t index = posData->index;
             GetterFunc_141c40680 pfnCF = NiAnimationKey_ms_curves_6[index];
-            object->m_fMaxCurvature = pfnCF(context, uiNumPathKeys);
+            object->m_fMaxCurvature = pfnCF(pkPathKeys, uiNumPathKeys);
         }
     }
 }
@@ -1130,7 +1130,7 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     unsigned int v1078;
     __int64 v1079;
     NiFloatData* v1093;
-    unsigned char v1097;
+    unsigned char ucSize;
     __int64 v1098;
     unsigned int v1099;
     unsigned int v1100;
@@ -1195,16 +1195,16 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     v1010->m_uiLastPctIdx = (int)((unsigned int)(v1007));
     if (v1093 != (__int64)0) {
         v1007 = (unsigned int)(static_cast<int>(v1093->m_uiNumKeys));
-        v1097 = (unsigned int)(v1093->m_ucKeySize);
+        ucSize = (unsigned int)(v1093->m_ucKeySize);
         v1098 = (__int64)(v1093->m_pkKeys);
     } else {
         v1098 = (__int64)(v1007);
-        v1097 = (unsigned char)((unsigned char)0);
+        ucSize = (unsigned char)((unsigned char)0);
     }
     v1099 = (unsigned int)(*(int*)((char*)(v1098)));
     v1100 = (unsigned int)((unsigned int)(v1007) + (unsigned int)(-1));
     *reinterpret_cast<int*>(&v1010->m_fLoKeyTime) = (int)(v1099);
-    v1101 = (unsigned int)((unsigned char)(v1097));
+    v1101 = (unsigned int)((unsigned char)(ucSize));
     v1102 = (unsigned int)(v1100 * v1101);
     v1103 = (unsigned int)(*(int*)((char*)(v1102) + v1098));
     *reinterpret_cast<int*>(&v1010->m_fHiKeyTime) = (int)(v1103);

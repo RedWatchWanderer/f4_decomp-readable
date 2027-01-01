@@ -169,16 +169,16 @@ GrenadeProjectile::GrenadeProjectile(const ProjectileLaunchData& arLaunchData) :
                     fSign = -1.0f;
             }
             NiPoint3 r = axis.UnitCross(up);   // the unitized cross product, scaled by the sign and stored as the first row (the PDB lists no such local)
-            NiPoint3 second(up.y * r.z - up.z * r.y, up.z * r.x - up.x * r.z, up.x * r.y - up.y * r.x);   // the contact normal crossed with the unitized cross product, the second row (the PDB lists no such local)
-            second *= fSign;
+            NiPoint3 vecForward(up.y * r.z - up.z * r.y, up.z * r.x - up.x * r.z, up.x * r.y - up.y * r.x);   // the contact normal crossed with the unitized cross product, the second row (the PDB lists no such local)
+            vecForward *= fSign;
             r *= fSign;
             rot.m_pEntry[0].v.x = r.x;
             rot.m_pEntry[0].v.y = r.y;
             rot.m_pEntry[0].v.z = r.z;
             rot.m_pEntry[0].v.w = 0.0f;
-            rot.m_pEntry[1].v.x = second.x;
-            rot.m_pEntry[1].v.y = second.y;
-            rot.m_pEntry[1].v.z = second.z;
+            rot.m_pEntry[1].v.x = vecForward.x;
+            rot.m_pEntry[1].v.y = vecForward.y;
+            rot.m_pEntry[1].v.z = vecForward.z;
             rot.m_pEntry[1].v.w = 0.0f;
             rot.m_pEntry[2].v.x = up.x;
             rot.m_pEntry[2].v.y = up.y;
@@ -591,11 +591,11 @@ public:
 // src: PC_PDB_2019 0x140fb9e50
 unsigned int GrenadeProjectile::AddImpact(const Projectile::ImpactCreation& arCData)
 {
-    unsigned int uiIndex = (unsigned int)-1;
+    unsigned int uiimpactIndex = (unsigned int)-1;
     if (ImpactsA.size == 0 && IsValidImpact(arCData.pCollidee, arCData.CollisionFilter, this, arCData.CollisionBodyId))
     {
-        uiIndex = Projectile::AddImpact(arCData);
-        if (uiIndex != (unsigned int)-1)
+        uiimpactIndex = Projectile::AddImpact(arCData);
+        if (uiimpactIndex != (unsigned int)-1)
         {
             TESObjectREFR* pCollidee = arCData.pCollidee;
             Actor* pActor = 0;
@@ -651,6 +651,6 @@ unsigned int GrenadeProjectile::AddImpact(const Projectile::ImpactCreation& arCD
             }
         }
     }
-    return uiIndex;
+    return uiimpactIndex;
 }
 }   // namespace ns_GrenadeProjectile_AddImpact

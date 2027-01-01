@@ -62,7 +62,7 @@ public:
 // src: PC_PDB_2019 0x1401abb40
 unsigned int BGSInventoryList::GetCount(const TESBoundObject* apObject) const
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(RWLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RWLock);
     const uint32_t index = FindItemIndex(apObject);
     if (index < DataA.size) {
         return DataA[index].SumStackCounts();

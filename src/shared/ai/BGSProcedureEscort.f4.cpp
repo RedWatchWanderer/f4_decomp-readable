@@ -299,11 +299,11 @@ void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext)
     NiPointer<Actor> spescortedActor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spescortedActor);
     if (spescortedActor && !spescortedActor->IsDisabled()) {
-      AIProcess *pProcess = spescortedActor->currentProcess;
-      if (pProcess) {
-        TESPackage *pescortedActorPack = pProcess->GetPackageThatIsRunning();
+      AIProcess *pescortedActorProc = spescortedActor->currentProcess;
+      if (pescortedActorProc) {
+        TESPackage *pescortedActorPack = pescortedActorProc->GetPackageThatIsRunning();
         if (pescortedActorPack && pescortedActorPack->GetIsCreated() && spescortedActor->IsFollowing(arContext.rActor))
-          pProcess->ClearCurrentPackage(*spescortedActor);
+          pescortedActorProc->ClearCurrentPackage(*spescortedActor);
       }
     }
   }

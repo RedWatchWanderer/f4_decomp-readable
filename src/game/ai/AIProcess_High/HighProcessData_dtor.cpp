@@ -415,8 +415,8 @@ HighProcessData::~HighProcessData()
     delete pTalkIdle;
     pTalkIdle = 0;
     if (pRetrieveTarget) {
-        const TESObjectREFR* pRef = pRetrieveTarget->IsReference();
-        if (pRef)
-            pRef->spExtraList->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(2), false);
+        const TESObjectREFR* prefTarget = pRetrieveTarget->IsReference();
+        if (prefTarget)
+            prefTarget->spExtraList->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(2), false);
     }
 }

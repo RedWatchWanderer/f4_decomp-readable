@@ -370,28 +370,28 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
     }
     if (!bDataAvailableForPicking)
         fade.m_pObject->m_uFlags |= 1ULL << 44;
-    NiPointer<BSTriShape> spnewchild;
+    NiPointer<BSTriShape> pShape;
     if (extra) {
         if (bAllowMergeInstancing_uValue_str && (bMergeInstancingOnAllCombinedMeshes_uValue_str || extra->ShouldUseMergeInstancing())) {
-            BSMergeInstancedTriShape *shape = new BSMergeInstancedTriShape(apTriShape);
+            BSMergeInstancedTriShape *mergedShape = new BSMergeInstancedTriShape(apTriShape);
             if (apTriShape->ucType == 5) {
-                unsigned char *type = &shape->ucType;
+                unsigned char *type = &mergedShape->ucType;
                 *type = 5;
-                NiTFlags<unsigned __int64, NiAVObject> &flags = shape->m_uFlags;
+                NiTFlags<unsigned __int64, NiAVObject> &flags = mergedShape->m_uFlags;
                 flags |= 0x1000;
             }
-            spnewchild = shape;
+            pShape = mergedShape;
             extra->BuildMergeInstancedTriShapeData(
-                *static_cast<BSMergeInstancedTriShape *>(spnewchild.m_pObject), fade.m_pObject);
+                *static_cast<BSMergeInstancedTriShape *>(pShape.m_pObject), fade.m_pObject);
         } else {
-            spnewchild = static_cast<BSTriShape *>(apTriShape->Clone());
-            extra->BuildTriShapeData(*spnewchild.m_pObject, fade.m_pObject);
+            pShape = static_cast<BSTriShape *>(apTriShape->Clone());
+            extra->BuildTriShapeData(*pShape.m_pObject, fade.m_pObject);
         }
     } else {
-        spnewchild = static_cast<BSTriShape *>(apTriShape->Clone());
+        pShape = static_cast<BSTriShape *>(apTriShape->Clone());
     }
-    fade.m_pObject->AttachChild(spnewchild.m_pObject, true);
-    if (spnewchild.m_pObject->GetFlag(12))
+    fade.m_pObject->AttachChild(pShape.m_pObject, true);
+    if (pShape.m_pObject->GetFlag(12))
         fade.m_pObject->m_uFlags |= 0x1000;
     else
         fade.m_pObject->m_uFlags &= ~0x1000ULL;
@@ -400,6 +400,6 @@ void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape
     ConfigureFadeNodeRange(*fade.m_pObject, static_cast<float>(uGridsToLoad_uValue_str), false);
     BGSCombinedCellGeometryDB_LoadTask_StoreClone(this, apTriShape, fade);
     apTriShape->m_uFlags &= ~0x200ULL;
-    PostBuildTriShape(spnewchild.m_pObject, apTriShape, fade.m_pObject);
+    PostBuildTriShape(pShape.m_pObject, apTriShape, fade.m_pObject);
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape

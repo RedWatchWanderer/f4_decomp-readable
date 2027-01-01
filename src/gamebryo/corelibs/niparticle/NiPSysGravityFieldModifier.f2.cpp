@@ -187,10 +187,10 @@ bool NiPSysGravityFieldModifier::Update(float fTime, NiPSysData* pkData, NiPoint
 
     for (unsigned short us = 0; us < pkData->m_usActive; us++)
     {
-        NiParticleInfo& kInfo = pkData->m_pkParticleInfo[us];
-        NiPoint3& kVel = kInfo.m_kVelocity;
+        NiParticleInfo& pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        NiPoint3& kVel = pkCurrentParticle.m_kVelocity;
 
-        float fDelta = fTime - kInfo.m_fLastUpdate;
+        float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (fDelta < 0.0f || fDelta == 0.0f)
             continue;
 
@@ -449,16 +449,16 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
         force = NiPoint3(0.0f, 0.0f, 0.0f);
     }
     force *= modifier.magnitude;
-    for (unsigned short i = 0; i < pkData.activeCount; ++i) {
-        NiParticleInfo &particle = pkData.particles[i];
-        float delta = fTime - particle.m_fLastUpdate;
+    for (unsigned short us = 0; us < pkData.activeCount; ++us) {
+        NiParticleInfo &pkCurrentParticle = pkData.particles[us];
+        float delta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
         if (delta != 0.0f) {
             const NiPoint3 scratch = force * delta;
-            particle.m_kVelocity =
-                NiPoint3(particle.m_kVelocity.x + scratch.x, particle.m_kVelocity.y + scratch.y,
-                         particle.m_kVelocity.z + scratch.z);
+            pkCurrentParticle.m_kVelocity =
+                NiPoint3(pkCurrentParticle.m_kVelocity.x + scratch.x, pkCurrentParticle.m_kVelocity.y + scratch.y,
+                         pkCurrentParticle.m_kVelocity.z + scratch.z);
         }
     }
 }

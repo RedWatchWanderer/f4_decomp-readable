@@ -87,10 +87,10 @@ struct ScopedMemoryCategory {
 bool LoadFormChunks(ChunkedForm* form, TESFile* apFile)
 {
     TESForm_LoadForm(form, apFile);
-    int tag = TESFile_GetTESChunk(apFile);
-    if (tag != 0) {
+    int chunkid = TESFile_GetTESChunk(apFile);
+    if (chunkid != 0) {
         do {
-            switch (tag) {
+            switch (chunkid) {
             case 'DNBO':
                 form->LoadBounds(apFile);
                 break;
@@ -146,7 +146,7 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* apFile)
             case 'MANQ':
                 return true;
             }
-        } while (apFile->NextChunk() && (tag = TESFile_GetTESChunk(apFile)) != 0);
+        } while (apFile->NextChunk() && (chunkid = TESFile_GetTESChunk(apFile)) != 0);
         return true;
     }
     return true;

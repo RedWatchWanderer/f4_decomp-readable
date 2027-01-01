@@ -1036,16 +1036,16 @@ bool GameScript_LoadObjectReferenceHandle(BSStorage* aStorage, BSPointerHandle* 
         if (formID != 0)
         {
             TESForm* pform = TESForm_GetFormByNumericID(formID);
-            bool valid = pform != nullptr;
-            if (valid)
+            bool formValid = pform != nullptr;
+            if (formValid)
             {
-                TESObjectREFR* reference = pform->vtable->IsReference_2(pform);
-                if (reference != nullptr)
-                    arObj->iBits = TESObjectREFR_GetHandle(reference, (BSPointerHandle*)&numericId)->iBits;
+                TESObjectREFR* prefr = pform->vtable->IsReference_2(pform);
+                if (prefr != nullptr)
+                    arObj->iBits = TESObjectREFR_GetHandle(prefr, (BSPointerHandle*)&numericId)->iBits;
                 else
-                    valid = false;
+                    formValid = false;
             }
-            *arDataValid = *arDataValid && valid;
+            *arDataValid = *arDataValid && formValid;
         }
     }
     return readOk;
@@ -1445,9 +1445,9 @@ namespace GameScript {
             NiAVObject* prefr3D = aRefr.Get3D(false);
             if (prefr3D)
             {
-                NiAVObject* pNode = prefr3D->GetObjectByName(asNode);
-                if (pNode)
-                    retVal = pNode->m_kWorld.m_Translate;
+                NiAVObject* pnode3D = prefr3D->GetObjectByName(asNode);
+                if (pnode3D)
+                    retVal = pnode3D->m_kWorld.m_Translate;
             }
         }
         return retVal;

@@ -968,9 +968,9 @@ void CombatCluster::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     CombatObject::SaveGame(apSaveGameBuffer);
 
     const BSTArray<BSPointerHandle<Actor>>* members = &MemberArray;
-    const uint32_t count = members ? MemberArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t index = 0; index < count; ++index) {
+    const uint32_t saveGameArrayCount = members ? MemberArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t index = 0; index < saveGameArrayCount; ++index) {
         __declspec(align(16)) NiPointer<Actor> member;
         BSPointerHandle<Actor> handle = (*members)[index];
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, member);
@@ -1508,9 +1508,9 @@ private:
 // src: PC_PDB_2019 0x1410260c0
 bool CombatGroup::CanAddTarget(Actor* apActor) const
 {
-    const uint32_t count = MemberArray.size;
-    for (uint32_t index = 0; index < count; ++index) {
-        CombatHandlePtr<Actor> spmember(MemberArray[index].hMember);
+    const uint32_t uimemberCount = MemberArray.size;
+    for (uint32_t i = 0; i < uimemberCount; ++i) {
+        CombatHandlePtr<Actor> spmember(MemberArray[i].hMember);
         Actor* member = spmember.get();
         if (member && !member->CanAttackActor(apActor))
             return false;
@@ -1666,25 +1666,25 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
 {
     BSAutoReadAndWriteLock readAndWriteLock(Lock);
     uint32_t uimemberCount = MemberArray.size;
-    Actor* pSplitActor = 0;
-    int iSplitIndex = -1;
+    Actor* pinvalidTargetMember = 0;
+    int uiinvalidTargetMemberIndex = -1;
     for (uint32_t i = 0; i < uimemberCount; ++i) {
-        if (pSplitActor)
+        if (pinvalidTargetMember)
             break;
         CombatHandlePtr<Actor> spmember(MemberArray[i].hActor);
         if (spmember && !spmember->CanAttackActor(&arTarget))
-            pSplitActor = spmember;
+            pinvalidTargetMember = spmember;
         else
-            pSplitActor = 0;
-        iSplitIndex = pSplitActor ? i : -1;
+            pinvalidTargetMember = 0;
+        uiinvalidTargetMemberIndex = pinvalidTargetMember ? i : -1;
     }
 
-    if (pSplitActor && uimemberCount > 1) {
+    if (pinvalidTargetMember && uimemberCount > 1) {
         lambda_22b9f7265fb9ea6b6276507ee0e33a30 kCanAttack = { arTarget };
         if (CombatGroup_ForEachMemberT_lambda_22b9f726(this, kCanAttack, 0) == BSContainer::Stop) {
             SplitMemberArena splitCombatMemberArena;
-            splitCombatMemberArena.Add(pSplitActor, &MemberArray[iSplitIndex]);
-            for (uint32_t i = iSplitIndex + 1; i < uimemberCount; ++i) {
+            splitCombatMemberArena.Add(pinvalidTargetMember, &MemberArray[uiinvalidTargetMemberIndex]);
+            for (uint32_t i = uiinvalidTargetMemberIndex + 1; i < uimemberCount; ++i) {
                 CombatHandlePtr<Actor> spmember(MemberArray[i].hActor);
                 if (spmember && !spmember->CanAttackActor(&arTarget))
                     splitCombatMemberArena.Add(spmember.spObject, &MemberArray[i]);
@@ -1697,7 +1697,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
             return false;
         }
     }
-    return iSplitIndex == -1;
+    return uiinvalidTargetMemberIndex == -1;
 }
 }   // namespace ns_CombatGroup_CheckSplitGroupForTarget
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1998,9 +1998,9 @@ private:
 bool CombatGroup::CanAddMember(Actor* apActor) const
 {
     BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> readLock(Lock);
-    const uint32_t targetCount = TargetArray.size;
-    for (uint32_t index = 0; index < targetCount; ++index) {
-        CombatHandlePtr<Actor> sptarget(TargetArray[index].handle);
+    const uint32_t uitargetCount = TargetArray.size;
+    for (uint32_t i = 0; i < uitargetCount; ++i) {
+        CombatHandlePtr<Actor> sptarget(TargetArray[i].handle);
         if (sptarget.get() && !apActor->CanAttackActor(sptarget.get()))
             return false;
     }
@@ -2096,8 +2096,8 @@ public:
 // src: PC_PDB_2019 0x141028db0
 bool CombatGroup::IsTargetLocationSuspected(Actor& arTarget) const
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(Lock);
-    bool bSuspected = false;
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    bool bresult = false;
     BGSWorldLocation lastSuspectedLocation;
     const CombatTarget* pTarget = GetTarget(&arTarget);
     const bool bHasSuspected = pTarget ? pTarget->IsLocationSuspected() : false;
@@ -2106,10 +2106,10 @@ bool CombatGroup::IsTargetLocationSuspected(Actor& arTarget) const
         if (GetTargetLastSuspectedLocation(&arTarget, lastSuspectedLocation, fCombatDetectionSuspectedAttackTimeLimit_uValue_str))
         {
             const float fMaxDist = fCombatDetectionSuspectedDistanceLimit_uValue_str;
-            bSuspected = CombatUtilities::CalculateDistanceSquared(&arTarget, lastSuspectedLocation) < (fMaxDist * fMaxDist);
+            bresult = CombatUtilities::CalculateDistanceSquared(&arTarget, lastSuspectedLocation) < (fMaxDist * fMaxDist);
         }
     }
-    return bSuspected;
+    return bresult;
 }
 }   // namespace ns_CombatGroup_IsTargetLocationSuspected
 
@@ -2403,8 +2403,8 @@ private:
 // src: PC_PDB_2019 0x14102b110
 float CombatGroup::ComputeMemberHealthPercentage() const
 {
-    float total = 0.0f;
-    uint32_t count = 0;
+    float fhealthPercentage = 0.0f;
+    uint32_t uimemberCount = 0;
     for (uint32_t index = 0; index < MemberArray.size; ++index) {
         CombatHandlePtr<Actor> spmember(MemberArray[index].handle);
         if (Actor* member = spmember.get()) {
@@ -2413,11 +2413,11 @@ float CombatGroup::ComputeMemberHealthPercentage() const
             const ActorValueInfo& currentHealthValue = *ActorValue::QInstance().health;
             const float currentHealth = values.GetActorValue(currentHealthValue);
             const float baseHealth = values.GetBaseActorValue(baseHealthValue);
-            total += currentHealth / baseHealth;
-            ++count;
+            fhealthPercentage += currentHealth / baseHealth;
+            ++uimemberCount;
         }
     }
-    return total / static_cast<float>(count);
+    return fhealthPercentage / static_cast<float>(uimemberCount);
 }
 }   // namespace ns_CombatGroup_ComputeMemberHealthPercentage
 
@@ -2527,8 +2527,8 @@ public:
 // src: PC_PDB_2019 0x14102b400
 Actor* CombatGroup::IsInCombatWithGuard() const
 {
-    const unsigned int uiCount = TargetArray.size;
-    for (unsigned int i = 0; i < uiCount; ++i)
+    const unsigned int uitargetCount = TargetArray.size;
+    for (unsigned int i = 0; i < uitargetCount; ++i)
     {
         CombatHandlePtr<Actor> sptarget(TargetArray[i].hTarget);
         if (sptarget && sptarget->IsGuard())
@@ -2783,26 +2783,26 @@ extern const float fCombatSearchLocationDuplicateDistance_uValue_str;  // 128.0,
 // src: PC_PDB_2019 0x14102d720
 void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLocation, CombatSearchLocation::TYPE aeType, float afRadius, float afTime)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
     ActorHandle hactor = apActor->GetActorHandle();
     if (!(afRadius > 0.0f))
         afRadius = fCombatSearchLocationRadiusStandard_uValue_str;
     BSScrapArray<unsigned int> removeLocationArray;
     for (unsigned int i = 0; i < SearchLocations.size; ++i) {
-        CombatSearchLocation& rLocation = SearchLocations[i];
-        if (!(rLocation.Time.fTimeStamp > -FLT_MAX) || rLocation.Time.fTimeStamp >= real_7f7fffff)
+        CombatSearchLocation& searchLoc = SearchLocations[i];
+        if (!(searchLoc.Time.fTimeStamp > -FLT_MAX) || searchLoc.Time.fTimeStamp >= real_7f7fffff)
             continue;
-        if (rLocation.eType == aeType && rLocation.hActor.iBits == hactor.iBits) {
+        if (searchLoc.eType == aeType && searchLoc.hActor.iBits == hactor.iBits) {
             removeLocationArray.Add(i);
         } else {
             const float fMaxDistance = fCombatSearchLocationDuplicateDistance_uValue_str;
-            if (rLocation.WorldLoc.GetModifiedDistanceSquared(arLocation, NiPoint3(1.0f, 1.0f, 0.25f)) >= fMaxDistance * fMaxDistance)
+            if (searchLoc.WorldLoc.GetModifiedDistanceSquared(arLocation, NiPoint3(1.0f, 1.0f, 0.25f)) >= fMaxDistance * fMaxDistance)
                 continue;
             float fScore;
-            if (!(rLocation.Time.fTimeStamp > -FLT_MAX) || rLocation.Time.fTimeStamp >= real_7f7fffff)
+            if (!(searchLoc.Time.fTimeStamp > -FLT_MAX) || searchLoc.Time.fTimeStamp >= real_7f7fffff)
                 fScore = -1.0f;
             else
-                fScore = pCombatSearchLocationScoreArray[rLocation.eType]->uValue.f - (AITimer_fTimer - rLocation.Time.fTimeStamp);
+                fScore = pCombatSearchLocationScoreArray[searchLoc.eType]->uValue.f - (AITimer_fTimer - searchLoc.Time.fTimeStamp);
             if (fScore >= pCombatSearchLocationScoreArray[aeType]->uValue.f)
                 return;
             removeLocationArray.Add(i);
@@ -3047,7 +3047,7 @@ void CombatGroup::UpdateClusters() {
     member.SetCluster(0, true);
   }
   BSScrapArray<unsigned> clusterIndexArray;
-  unsigned count = CombatMathUtilities_FindClusters(
+  unsigned uiclusterCount = CombatMathUtilities_FindClusters(
       clusterMemberArray, ClusterDistance(), fCombatClusterDistanceMin_uValue_str * fCombatClusterDistanceMin_uValue_str,
       clusterIndexArray, fCombatClusterDistanceMax_uValue_str * fCombatClusterDistanceMax_uValue_str);
   for (auto &p : ClusterArray) {
@@ -3057,19 +3057,19 @@ void CombatGroup::UpdateClusters() {
     cluster->fHeading = 3.402823466e38F;
   }
   unsigned previous = ClusterArray.size;
-  BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_SetSize(&ClusterArray, count);
-  for (unsigned i = previous; i < count; ++i)
+  BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_SetSize(&ClusterArray, uiclusterCount);
+  for (unsigned i = previous; i < uiclusterCount; ++i)
     ClusterArray[i] = new CombatCluster;
   for (unsigned i = 0; i < clusterMemberArray.size; ++i) {
     // Indices in the second range identify inactive members of the same clusters.
-    unsigned index = clusterIndexArray[i];
+    unsigned uiclusterIndex = clusterIndexArray[i];
     CombatCluster *cluster =
-        index < ~0u ? ClusterArray[index < count ? index : index - count]
+        uiclusterIndex < ~0u ? ClusterArray[uiclusterIndex < uiclusterCount ? uiclusterIndex : uiclusterIndex - uiclusterCount]
                     : NiPointer<CombatCluster>();
     const unsigned memberIndex = i;
-    clusterMemberArray[memberIndex].member->SetCluster(cluster, index < count);
+    clusterMemberArray[memberIndex].member->SetCluster(cluster, uiclusterIndex < uiclusterCount);
     if (cluster)
-      cluster->AddMember(clusterMemberArray[memberIndex].member, index < count);
+      cluster->AddMember(clusterMemberArray[memberIndex].member, uiclusterIndex < uiclusterCount);
   }
   for (auto &p : ClusterArray)
     p->Update();
@@ -3446,17 +3446,17 @@ public:
 void CombatGroup::FinishLoadGame(BGSLoadGameBuffer*)
 {
     uint32_t uiTargetCount = TargetArray.size;
-    for (uint32_t i = 0; i < uiTargetCount; ++i)
+    for (uint32_t iloop = 0; iloop < uiTargetCount; ++iloop)
     {
-        CombatHandlePtr<Actor> sptarget(TargetArray[i].hActor);
+        CombatHandlePtr<Actor> sptarget(TargetArray[iloop].hActor);
         if (sptarget)
         {
             BSTSingletonSDMBase_pinstanceS_CombatManager->TargetLocalActor(sptarget, this);
         }
         else
         {
-            TargetArray.RemoveFast(i, 1);
-            --i;
+            TargetArray.RemoveFast(iloop, 1);
+            --iloop;
             --uiTargetCount;
         }
     }
@@ -3643,9 +3643,9 @@ void CombatGroup::RemoveMember(unsigned int auiIndex)
     {
         for (unsigned int i = 0; i < TargetArray.size; ++i)
         {
-            CombatTarget& rTarget = TargetArray[i];
-            if (rTarget.hAttackedBy.kHandle.uiBits == rMember.hActor.kHandle.uiBits)
-                rTarget.hAttackedBy.kHandle.uiBits = BSUntypedPointerHandle_21_5_hNull.kHandle.uiBits;
+            CombatTarget& pcombatTarget = TargetArray[i];
+            if (pcombatTarget.hAttackedBy.kHandle.uiBits == rMember.hActor.kHandle.uiBits)
+                pcombatTarget.hAttackedBy.kHandle.uiBits = BSUntypedPointerHandle_21_5_hNull.kHandle.uiBits;
         }
     }
     MemberArray.RemoveFast(auiIndex, 1);
@@ -3889,15 +3889,15 @@ bool CombatGroup::CheckRemoveCombatTarget(CombatTarget *apCombatTarget) const {
     if (!sptarget)
         return true;
     if (apCombatTarget->GetFlag(17)) {
-        float fTime = Min(Min(Min(apCombatTarget->fLostTimeStamp.GetElapsedTime(), apCombatTarget->fLastKnownTimeStamp.GetElapsedTime()),
+        float ftime = Min(Min(Min(apCombatTarget->fLostTimeStamp.GetElapsedTime(), apCombatTarget->fLastKnownTimeStamp.GetElapsedTime()),
                               apCombatTarget->fLastAttackTimeStamp.GetElapsedTime()),
                           apCombatTarget->fLastDetectedEventTimeStamp.GetElapsedTime());
-        if (uiNonFleeingMemberCount == 0 && uiFleeingMemberCount != 0 && fTime > fCombatDetectionFleeingLostRemoveTime.uValue.f)
+        if (uiNonFleeingMemberCount == 0 && uiFleeingMemberCount != 0 && ftime > fCombatDetectionFleeingLostRemoveTime.uValue.f)
             bRemove = true;
-        else if (fTime > fCombatDetectionLostRemoveTime.uValue.f) {
+        else if (ftime > fCombatDetectionLostRemoveTime.uValue.f) {
             if (apCombatTarget->usAttackerCount == 0)
                 bRemove = true;
-            else if (fTime > fCombatDetectionLostRemoveDistanceTime.uValue.f &&
+            else if (ftime > fCombatDetectionLostRemoveDistanceTime.uValue.f &&
                      !FindMemberNearActor(sptarget, fCombatDetectionLostRemoveDistance.uValue.f))
                 bRemove = true;
         }
@@ -4199,11 +4199,11 @@ struct BSTArray_CombatStrengthActorData_BSScrapArrayAllocator
 // Builds count entries for one item starting at index.
 void BSTArray_CombatStrengthActorData_BSScrapArrayAllocator::BSTArray_ConstructItems_CombatStrengthActorData(uint32_t aiStartIndex, uint32_t aiCount, void* aP0, CombatHandlePtr_Actor aP1)
 {
-    WeightedItem* item = pBuffer + aiStartIndex;
+    WeightedItem* ploc = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (item) WeightedItem(aP0, aP1.object);
-        ++item;
+        new (ploc) WeightedItem(aP0, aP1.object);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatStrengthActorData_CombatMember
@@ -4255,9 +4255,9 @@ template<> template<>
 // src: PC_PDB_2019 0x141033ec0
 void BSTArray<CombatStrengthActorData, BSScrapArrayAllocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, CombatTarget* aP0, CombatHandlePtr<Actor> aP1)
 {
-    CombatStrengthActorData* next = static_cast<CombatStrengthActorData*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) CombatStrengthActorData(aP0, aP1.actor);
+    CombatStrengthActorData* ploc = static_cast<CombatStrengthActorData*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) CombatStrengthActorData(aP0, aP1.actor);
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatTarget
 
@@ -4334,14 +4334,14 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<U, OtherAllocator>& arDestArray) co
     if (!arDestArray.Reserve(this->size))
         return false;
 
-    const uint32_t destSize = arDestArray.size;
+    const uint32_t originalSize = arDestArray.size;
     struct Iterator2 { const T* rz_it; };
     Iterator2 it2 = { this->begin() };
     const T* last2 = this->end();
     uint32_t appendIndex = 0;
     for (; it2.rz_it != last2; ++it2.rz_it)
     {
-        if (appendIndex < destSize)
+        if (appendIndex < originalSize)
             arDestArray[appendIndex++] = *it2.rz_it;
         else
             arDestArray.Append(*it2.rz_it);

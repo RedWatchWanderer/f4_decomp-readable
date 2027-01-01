@@ -609,10 +609,10 @@ namespace BSGraphics
                 unsigned int uivertstride = (apTriShape->uiVertexDesc << 2) & 0x3C;
                 unsigned int uiposstride = (apTriShape->uiVertexDesc >> 2) & 0x3C;
                 unsigned int uistaticsize = apTriShape->VertexCount * uivertstride;
-                unsigned int uiposdatasize = apTriShape->VertexCount * 8;
-                unsigned int uitotalsize = uistaticsize + uiposdatasize;
+                unsigned int uidynamicsize = apTriShape->VertexCount * 8;
+                unsigned int uitotalsize = uistaticsize + uidynamicsize;
 
-                void* pvertices = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uitotalsize * 2, 8);
+                void* pbuf = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uitotalsize * 2, 8);
 
                 TriShapeDataAccess* ptridata = apTriShape->ucType != 4
                     ? BSGraphics_gRenderer.GetTriShapeDataAccess(static_cast<TriShape*>(apTriShape->pRendererData), true)
@@ -641,22 +641,22 @@ namespace BSGraphics
                 }
 
                 const unsigned char* pstatic = static_cast<const unsigned char*>(ptridata->pData);
-                const unsigned char* pdyn = static_cast<const unsigned char*>(apTriShape->LockDynamicDataForRead());
-                unsigned char* pdest = static_cast<unsigned char*>(pvertices);
+                const unsigned char* pdynamicsrc = static_cast<const unsigned char*>(apTriShape->LockDynamicDataForRead());
+                unsigned char* pdst = static_cast<unsigned char*>(pbuf);
                 for (unsigned int i = 0; i < apTriShape->VertexCount; ++i)
                 {
-                    memcpy_s(pdest, 8, pdyn, 8);
-                    pdest += 8;
-                    pdyn += uiposstride;
-                    memcpy_s(pdest, uivertstride, pstatic, uivertstride);
-                    pdest += uivertstride;
+                    memcpy_s(pdst, 8, pdynamicsrc, 8);
+                    pdst += 8;
+                    pdynamicsrc += uiposstride;
+                    memcpy_s(pdst, uivertstride, pstatic, uivertstride);
+                    pdst += uivertstride;
                     pstatic += uivertstride;
                 }
                 apTriShape->UnlockDynamicData();
                 BSGraphics_gRenderer.ReleaseTriShapeDataAccess(ptridata);
 
-                VertexBuffer* pvertexbuffer = BSGraphics_gRenderer.CreateVertexBuffer(uitotalsize, pvertices, 0, uivertexdesc);
-                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pvertices);
+                VertexBuffer* pvb = BSGraphics_gRenderer.CreateVertexBuffer(uitotalsize, pbuf, 0, uivertexdesc);
+                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuf);
 
                 pgeom->SetSkinInstance(apTriShape->spSkinInstance);
                 pgeom->AttachProperty(static_cast<NiAlphaProperty*>(static_cast<NiProperty*>(apTriShape->spProperties[0])));
@@ -681,8 +681,8 @@ namespace BSGraphics
                 pgeom->SetRendererData(prendererData);
                 apTriShape->SetRendererData(0);
                 pgeom->SetVertexDesc(uivertexdesc);
-                BSGraphics_gRenderer.SetVertexBuffer(static_cast<TriShape*>(prendererData), pvertexbuffer);
-                IRendererResourceManager_pInstance->DecRefVertexBuffer(pvertexbuffer);
+                BSGraphics_gRenderer.SetVertexBuffer(static_cast<TriShape*>(prendererData), pvb);
+                IRendererResourceManager_pInstance->DecRefVertexBuffer(pvb);
             }
             return pgeom;
         }

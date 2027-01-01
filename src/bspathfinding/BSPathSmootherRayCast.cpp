@@ -608,13 +608,13 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         NiPoint3 rayStart = rStartLocation->Location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -631,14 +631,14 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -983,16 +983,16 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(BSTS
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -1195,9 +1195,9 @@ struct PathSmootherCountPreferredPercentFunctor
 PathSmootherCountPreferredPercentFunctor::PathSmootherCountPreferredPercentFunctor(EdgeFilterFunctor& arBaseFunctor, const BSFastNavmeshTriLocation& arStartTri, PathTriangleArePreferredFunctor& arDetectionFunctor, float afPreferredCostFactor)
     : rBaseFunctor(arBaseFunctor), rDetectionFunctor(arDetectionFunctor), LastLocation(arStartTri.Location), fTotalCost(0), fPreferredCostFactor(afPreferredCostFactor), bCurrentIsPreferred(false)
 {
-    const BSNavmeshTriangle* pTri = arStartTri.GetTriangle();
-    if (pTri)
-        bCurrentIsPreferred = rDetectionFunctor.PathTriangleArePreferredFunctor_IsPreferred(arStartTri, pTri);
+    const BSNavmeshTriangle* ptri = arStartTri.GetTriangle();
+    if (ptri)
+        bCurrentIsPreferred = rDetectionFunctor.PathTriangleArePreferredFunctor_IsPreferred(arStartTri, ptri);
     else
         bCurrentIsPreferred = false;
 }
@@ -1313,26 +1313,26 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
     bool allowed = false;  // Q14: Keep a common result for both outcomes of the triangle lookup.
     if (triangle)
     {
-        const unsigned char triangleFlags = triangle->ucTraversalFlags;
+        const unsigned char ucdstTriTraversalFlags = triangle->ucTraversalFlags;
         const unsigned char traversalFlags = ucTraversalFlags;
 
-        const bool triangleBit2 = (triangleFlags >> 2) & 1;
-        const bool triangleBit0 = triangleFlags & 1;
-        const bool triangleBits2And4Clear = (triangleFlags & 0x14) == 0;
-        const bool triangleBit4 = (triangleFlags >> 4) & 1;
+        const bool triangleBit2 = (ucdstTriTraversalFlags >> 2) & 1;
+        const bool triangleBit0 = ucdstTriTraversalFlags & 1;
+        const bool bdstTriIsLand = (ucdstTriTraversalFlags & 0x14) == 0;
+        const bool triangleBit4 = (ucdstTriTraversalFlags >> 4) & 1;
 
         const bool traversalBit4Clear = !((traversalFlags >> 4) & 1);
         const bool traversalBit1Or3 = (traversalFlags & 2) || (traversalFlags & 8);
         const bool traversalBit0 = traversalFlags & 1;
-        const bool traversalBit3 = (traversalFlags >> 3) & 1;
+        const bool bcanTraverseFloat = (traversalFlags >> 3) & 1;
 
         float fcost;
         allowed = aEdgeType != kUnknown1
             && (traversalBit4Clear || !triangleBit0)
             && (traversalBit1Or3 || !triangleBit2)
-            && (traversalBit0 || !triangleBits2And4Clear)
-            && (traversalBit3 || !triangleBit4)
-            && (!(triangleFlags & 8)
+            && (traversalBit0 || !bdstTriIsLand)
+            && (bcanTraverseFloat || !triangleBit4)
+            && (!(ucdstTriTraversalFlags & 8)
                 || BSPathingLockDataUtils::CanActorOpenClosedDoorsOnNavmeshTriangle(
                     *navmesh, arDest.usTriangle, spActorLockData, fcost)
                 || IgnoreLocks);
@@ -1529,26 +1529,26 @@ struct LookupTable
 
 BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* LookupTable::BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2(BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* apTable, uint32_t aHashValue, const void* const& aKey) const
 {
-    BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* found = 0;
+    BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* presult = 0;
     if (apTable)
     {
         const size_t index = size_t(capacity - 1) & size_t(aHashValue);
-        BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* entry = apTable + index;
-        if (entry && entry->pNext)
+        BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* pentry = apTable + index;
+        if (pentry && pentry->pNext)
         {
             const void* searchKey = aKey;
             do
             {
-                if (entry->Key == searchKey)
+                if (pentry->Key == searchKey)
                 {
-                    found = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != chainEnd);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != chainEnd);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathSmootherRayCast_2
 
@@ -1820,19 +1820,19 @@ void BSTScatterTableBase_Rehash_BSNavmeshTriangle(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_BSNavmeshTriangle_ptr_unsigned_int* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

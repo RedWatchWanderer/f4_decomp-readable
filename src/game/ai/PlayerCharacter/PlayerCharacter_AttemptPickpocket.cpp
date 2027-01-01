@@ -129,7 +129,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* apContainerRef, const Inv
     bool bSuccess = true;
 
     // Q14: Check for a non-null actor reference before downcasting.
-    Actor* pTarget = (apContainerRef && (apContainerRef->cFormType == actorFormType ? apContainerRef : 0))
+    Actor* pactor = (apContainerRef && (apContainerRef->cFormType == actorFormType ? apContainerRef : 0))
         ? static_cast<Actor*>(apContainerRef) : 0;
 
     const unsigned int uiSteal = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetStealValue(
@@ -137,17 +137,17 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* apContainerRef, const Inv
     const unsigned int uiValue = uiSteal > 1 ? uiSteal : 1;
 
     // Unconscious targets do not detect either taking or placing an item.
-    if (pTarget && !Actor_IsKnockedOut(pTarget) && uiValue) {
+    if (pactor && !Actor_IsKnockedOut(pactor) && uiValue) {
         const float fWeight = TESWeightForm::GetFormWeight(arItem.GetObject(), 0) * aiNumber;
         const int iChance = AiFormulas::ComputePickpocketSuccess(
-            pPlayer->GetActorValue(PickpocketAgility()), pTarget->GetActorValue(PickpocketPerception()),
-            uiValue, fWeight, pPlayer, pTarget, arItem.GetObject(), !abFromContainer);
+            pPlayer->GetActorValue(PickpocketAgility()), pactor->GetActorValue(PickpocketPerception()),
+            uiValue, fWeight, pPlayer, pactor, arItem.GetObject(), !abFromContainer);
         if (BSRandom::Int(0, 100) < iChance) {
             StolenValue() += uiValue;
         } else {
-            Actor_PickpocketAlarm(this, pTarget, 0, 0);
+            Actor_PickpocketAlarm(this, pactor, 0, 0);
             SendHUDMessage::ShowHUDMessage(sPickpocketFail.uValue.str, 0, true, true);
-            TESObjectREFR_Events::SendPickpocketFailed(NiPointer<TESObjectREFR>(pTarget));
+            TESObjectREFR_Events::SendPickpocketFailed(NiPointer<TESObjectREFR>(pactor));
             bSuccess = false;
         }
     }

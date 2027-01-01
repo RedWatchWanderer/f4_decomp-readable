@@ -308,10 +308,10 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
   MagicItem *pcurrentSpell = pCurrentSpell;
   if (!pcurrentSpell)
     return 0;
-  EffectItem *pEffect = MagicItem_GetCostliestEffect(pcurrentSpell, MagicSystem::AIMED, false);
+  EffectItem *pcostliestAimedEffect = MagicItem_GetCostliestEffect(pcurrentSpell, MagicSystem::AIMED, false);
   EffectSetting *pavEffect = MagicItem_GetAVEffect(pcurrentSpell);
-  BGSProjectile *pProjectile = pavEffect ? EffectSetting_GetProjectile(pavEffect, GetIsDualCasting()) : 0;
-  if (pEffect && pProjectile) {
+  BGSProjectile *presult = pavEffect ? EffectSetting_GetProjectile(pavEffect, GetIsDualCasting()) : 0;
+  if (pcostliestAimedEffect && presult) {
     Actor *pcasterActor = 0;
     TESObjectREFR *pCaster = GetCasterStatsObject(pcasterActor);
     if (pcasterActor || pCaster) {
@@ -348,7 +348,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
           angle.z = Actor_GetAimHeading(pcasterActor);
           angle.x = Actor_GetAimLooking(pcasterActor);
           if (!Actor_IsInActiveCombat(pcasterActor) && sptargetObject && pcasterActor != TESObjectREFR_pPlayerRefr)
-            angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, pProjectile->Data.fSpeed, 0.0f, ACTOR_LOS_LOCATION_HEAD);
+            angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, presult->Data.fSpeed, 0.0f, ACTOR_LOS_LOCATION_HEAD);
         }
       } else {
         if (hasMagicNode) {
@@ -368,7 +368,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
           origin.z += fHeight * 0.5f;
         }
         if (sptargetObject)
-          angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, pProjectile->Data.fSpeed, 0.0f, ACTOR_LOS_LOCATION_HEAD);
+          angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, presult->Data.fSpeed, 0.0f, ACTOR_LOS_LOCATION_HEAD);
       }
       if (pcasterActor != pPlayer_2 && pcasterActor && Actor_IsInActiveCombat(pcasterActor)) {
         CombatController *pController = pcasterActor->pCombatController;
@@ -376,17 +376,17 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
         MagicItem *pOwnerSpell = pCurrentSpell;
         int iSource = GetCastingSource();
         if (CombatController_GetAimLocation(pController, (pOwnerSpell ? pOwnerSpell->iFormID << 8 : 0) | iSource, aimLocation) &&
-            !pProjectile->GetFlag(10)) {
+            !presult->GetFlag(10)) {
           NiPoint3 aimVector = aimLocation - origin;
           CombatUtilities_GetAimAnglesFromVector(aimVector, angle.z, angle.x);
         }
       }
       CombatController *pCombatController = pcasterActor ? pcasterActor->pCombatController : 0;
-      if (!FireProjectile(pProjectile, pcasterActor ? pcasterActor : pCaster, pCombatController, origin, angle.z,
-                          angle.x, EffectItem_GetArea(pEffect), 0))
-        pProjectile = 0;
+      if (!FireProjectile(presult, pcasterActor ? pcasterActor : pCaster, pCombatController, origin, angle.z,
+                          angle.x, EffectItem_GetArea(pcostliestAimedEffect), 0))
+        presult = 0;
     }
   }
-  return pProjectile;
+  return presult;
 }
 

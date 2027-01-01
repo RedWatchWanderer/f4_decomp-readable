@@ -250,9 +250,9 @@ public:
 void bhkCharRigidBodyController::RotateImpl(const hkTransformf& arTransf, bool abForceWarp)
 {
     WorldLock lock(GetbhkWorld());
-    const float fDelta = bhkWorld_fPhysicsUpdateTimeS;
-    bhkWorld* pWorld = GetbhkWorld();
-    if (fDelta > 0.0f && pWorld && !IsWarping() && !abForceWarp) {
+    const float fstepTime = bhkWorld_fPhysicsUpdateTimeS;
+    bhkWorld* pworld = GetbhkWorld();
+    if (fstepTime > 0.0f && pworld && !IsWarping() && !abForceWarp) {
         hkTransformf prevTransf;
         GetTransform(prevTransf);
         hkQuaternionf oldRotation;
@@ -268,7 +268,7 @@ void bhkCharRigidBodyController::RotateImpl(const hkTransformf& arTransf, bool a
         const hkReal angle = diffR.getAngle();
         if (angle > 0.001f) {
             diffR.getAxis(nav);
-            nav.mul(hkSimdFloat32(angle / fDelta));
+            nav.mul(hkSimdFloat32(angle / fstepTime));
         }
         CharRigidBody.spCharRigidObject->setAngularVelocity(nav);
     } else {

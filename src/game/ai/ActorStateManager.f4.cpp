@@ -381,25 +381,25 @@ bool TestInterpretedAction(BGSActionData &arData)
     bool bResult = true;
     TESObjectREFR *pSource = arData.spRef;
     if (pSource) {
-        Actor *pActor = pSource->cFormType == ACHR_ID ? static_cast<Actor *>(pSource) : 0;
-        if (pActor) {
-            AIProcess *pProcess = pActor->currentProcess;
+        Actor *pactor = pSource->cFormType == ACHR_ID ? static_cast<Actor *>(pSource) : 0;
+        if (pactor) {
+            AIProcess *pProcess = pactor->currentProcess;
             if (!pProcess || pProcess->b18c || pProcess->b18b) {
                 NiPointer<BGSAttackData> spattackData;
-                pActor->GetAttackDataMap()->FindAttackData(arData.AnimEvent, spattackData);
+                pactor->GetAttackDataMap()->FindAttackData(arData.AnimEvent, spattackData);
                 if (spattackData) {
-                    const ActorValueInfo &rinfo = pActor->GetActionCostActorValue();
-                    if (spattackData->GetFlag(2) && pActor->IsPowerAttackCoolingDown()) {
-                        if (pActor == TESObjectREFR_pPlayerRefr)
+                    const ActorValueInfo &rinfo = pactor->GetActionCostActorValue();
+                    if (spattackData->GetFlag(2) && pactor->IsPowerAttackCoolingDown()) {
+                        if (pactor == TESObjectREFR_pPlayerRefr)
                             SendHUDMessage::SendFlashMeterMessage(rinfo);
                         arData.iResult = -1;
                         bResult = false;
                     } else {
-                        BGSObjectInstanceT<TESObjectWEAP> weapon = pActor->GetCurrentWeapon(arData.EquipIndex);
-                        float fDrain = CombatFormulas::CalcAttackActionPointsDrain(&pActor->avOwner, spattackData, weapon);
-                        float fCurrent = pActor->avOwner.GetActorValue(rinfo);
-                        if (fDrain > 0.0f && !(fCurrent > 0.0f && fCurrent >= fDrain)) {
-                            if (pActor == TESObjectREFR_pPlayerRefr)
+                        BGSObjectInstanceT<TESObjectWEAP> weapon = pactor->GetCurrentWeapon(arData.EquipIndex);
+                        float fvalueDrain = CombatFormulas::CalcAttackActionPointsDrain(&pactor->avOwner, spattackData, weapon);
+                        float fpointsRemaining = pactor->avOwner.GetActorValue(rinfo);
+                        if (fvalueDrain > 0.0f && !(fpointsRemaining > 0.0f && fpointsRemaining >= fvalueDrain)) {
+                            if (pactor == TESObjectREFR_pPlayerRefr)
                                 SendHUDMessage::SendFlashMeterMessage(rinfo);
                             arData.iResult = -1;
                             bResult = false;

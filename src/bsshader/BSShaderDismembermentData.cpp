@@ -356,11 +356,11 @@ uint32_t InsertHeapArrayValueOfSizeE0(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0xe0);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_Blade(fields, index, 1, aValue);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0xe0);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_Blade(fields, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_Add
 

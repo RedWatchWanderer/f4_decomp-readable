@@ -728,9 +728,9 @@ void Crime::ClearActorKnowList() {
       if (spact->currentProcess &&
           spact->currentProcess->GetCrimeReaction() == this)
         spact->currentProcess->SetCrimeReaction(0);
-      CrimeList *list = spact->extraList->GetPlayerCrimeList();
-      if (list)
-        RemoveCrime(list, this);
+      CrimeList *pcrimelist = spact->extraList->GetPlayerCrimeList();
+      if (pcrimelist)
+        RemoveCrime(pcrimelist, this);
     }
   }
   iRefCount = 0;
@@ -1681,10 +1681,10 @@ void ProcessLists::ForAllProcessArrays(StopActorsRespondingToCrimeVisitor& aVisi
 {
     bool bContinue = true;
     for (unsigned i = 0; i < 4 && bContinue; ++i) {
-        BSTArray<ActorHandle>& arr = *AllProcessArrays[i];
-        for (unsigned j = 0; j < arr.size() && bContinue; ++j) {
+        BSTArray<ActorHandle>& phandlearray = *AllProcessArrays[i];
+        for (unsigned j = 0; j < phandlearray.size() && bContinue; ++j) {
             NiPointer<Actor> spActor;
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&arr[j], spActor);
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&phandlearray[j], spActor);
             if (spActor)
                 { if (!aVisitor(spActor)) bContinue = false; }
         }

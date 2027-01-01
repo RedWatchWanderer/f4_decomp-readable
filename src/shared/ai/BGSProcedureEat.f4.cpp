@@ -249,8 +249,8 @@ public:
 // src: PC_PDB_2019 0x1406cbc20
 void BGSProcedureEat::Process(BGSProcessContext& arContext) const
 {
-    BGSProcedureEatExecState& rExecState = static_cast<BGSProcedureEatExecState&>(arContext.rExecState);
-    if (!rExecState.pFoodObject && !rExecState.eObjectType) {
+    BGSProcedureEatExecState& reatExecState = static_cast<BGSProcedureEatExecState&>(arContext.rExecState);
+    if (!reatExecState.pFoodObject && !reatExecState.eObjectType) {
         void* pDataList = arContext.rParams.pDataList;
         BGSPackageDataBase* pTargetData = Parameters.GetParam(0, pDataList);
         PackageTarget* ptargetFood = pTargetData ? pTargetData->GetTarget() : 0;
@@ -258,15 +258,15 @@ void BGSProcedureEat::Process(BGSProcessContext& arContext) const
         case PACK_TARG_TYPE_FORM: {
             TESForm* pForm = ptargetFood->GetTargObject();
             if (pForm && pForm->IsBoundObject())
-                rExecState.pFoodObject = static_cast<TESBoundObject*>(pForm);
+                reatExecState.pFoodObject = static_cast<TESBoundObject*>(pForm);
             break;
         }
         case PACK_TARG_TYPE_OBJECT_TYPE:
-            rExecState.eObjectType = ptargetFood->GetTargObjectType();
+            reatExecState.eObjectType = ptargetFood->GetTargObjectType();
             break;
         case PACK_TARG_TYPE_SELF_FOOD: {
             Actor* pActor = arContext.rParams.pActor;
-            rExecState.pFoodObject = pActor->GetBestFoodItem();
+            reatExecState.pFoodObject = pActor->GetBestFoodItem();
             break;
         }
         default:
@@ -274,18 +274,18 @@ void BGSProcedureEat::Process(BGSProcessContext& arContext) const
                 AITargetContext targetContext(arContext.rParams.pActor, arContext.rParams.pTargetRef);
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spfoodRef(ptargetFood->GetRef(targetContext));
                 if (spfoodRef)
-                    rExecState.pFoodObject = spfoodRef->pObjectReference;
+                    reatExecState.pFoodObject = spfoodRef->pObjectReference;
             }
             break;
         }
-        if (!rExecState.pFoodObject && !rExecState.eObjectType) {
+        if (!reatExecState.pFoodObject && !reatExecState.eObjectType) {
             arContext.SetNodeFailed();
             return;
         }
     }
     void* pDataList = arContext.rParams.pDataList;
     BGSPackageDataBase* pAllowData = Parameters.GetParam(1, pDataList);
-    rExecState.bEatAllowed = pAllowData ? pAllowData->GetFlag() : true;
+    reatExecState.bEatAllowed = pAllowData ? pAllowData->GetFlag() : true;
     Actor* pActor = arContext.rParams.pActor;
     const int iLevel = pActor->GetProcessLevel();
     if (iLevel >= 0) {
@@ -293,7 +293,7 @@ void BGSProcedureEat::Process(BGSProcessContext& arContext) const
             if (iLevel <= 3)
                 arContext.SetNodeSucceeded();
         } else {
-            rExecState.ProcessHigh(arContext);
+            reatExecState.ProcessHigh(arContext);
         }
     }
 }
@@ -454,42 +454,42 @@ extern bool AIProcess_FindSpecialIdletoPlay(AIProcess *self, class Actor &arActo
 
 // src: PC_PDB_2019 0x1406cc180
 void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
-  Actor *actor = arContext.rParams->rProcessingActor;
-  AIProcess *pproc = actor->pCurrentProcess;
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  AIProcess *pproc = ractor->pCurrentProcess;
   if (!pproc)
     return;
   if (AIProcess_GetEating(pproc)) {
-    if ((Actor_IsPathing(actor) && actor->GetSitSleepState() != 3) ||
+    if ((Actor_IsPathing(ractor) && ractor->GetSitSleepState() != 3) ||
         PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
-      AIProcess_StopCurrentIdle(pproc, *actor, false, true);
+      AIProcess_StopCurrentIdle(pproc, *ractor, false, true);
       AIProcess_SetEating(pproc, false);
     }
     return;
   }
 
-  unsigned sitState = actor->GetSitSleepState();
-  if (actor->IsTalking() || AIProcess_GetGreetingFlag(actor->pCurrentProcess) ||
-      (sitState != 3 && (sitState != 0 || Actor_IsPathing(actor))) ||
+  unsigned estate = ractor->GetSitSleepState();
+  if (ractor->IsTalking() || AIProcess_GetGreetingFlag(ractor->pCurrentProcess) ||
+      (estate != 3 && (estate != 0 || Actor_IsPathing(ractor))) ||
       PlayerCharacter_IsSleepingorResting(pPlayer_2) || !AIProcess_GetPackageThatIsRunning_2(pproc))
     return;
   if (!bCreateFakeFood && !bAteRealFood) {
     bool bfoundItem = false;
     EatInventoryItemFunc visitor = {*this, bfoundItem};
-    if (BGSInventoryList *list = actor->pInventoryList) {
+    if (BGSInventoryList *list = ractor->pInventoryList) {
       BSReadLockGuard guard(list->RWLock);
       BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(&list->DataA, visitor);
-    } else if (TESContainer *container = TESObjectREFR_HasContainer(actor)) {
+    } else if (TESContainer *container = TESObjectREFR_HasContainer(ractor)) {
       EatContainerObjectFunc containerVisitor = {BGSInventoryItem_GetScratchItem(), visitor};
       TESContainer_ForEachContainerObject_lambda_c57f90ee(container, containerVisitor);
     }
     if (bfoundItem) {
       {
         BGSObjectInstance foodInstance(pTargetFoodObject, 0);
-        ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, foodInstance, 0, 1, 0, false, false,
+        ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, ractor, foodInstance, 0, 1, 0, false, false,
                       true, false, false);
       }
       AIProcess_SetCurrentActionComplete(pproc, true);
-      Actor_Eat(actor, pTargetFoodObject, 0);
+      Actor_Eat(ractor, pTargetFoodObject, 0);
       bAteRealFood = true;
     } else {
       BGSProcessContext_SetNodeFailed(&arContext);
@@ -497,22 +497,22 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
       return;
     }
   } else {
-    TESForm *food = pTargetFoodObject;
-    if (!food)
-      food = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()
+    TESForm *pform = pTargetFoodObject;
+    if (!pform)
+      pform = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()
                  .pObjects[BGSDefaultObjectManager::kEatPackageDefaultFood];
-    if (food && food->cFormType == BGSListForm::FORM_ID) {
-      BGSListForm *list = static_cast<BGSListForm *>(food);
-      food = BGSListForm_GetItemAtFormListIndex(list, BSRandom_UnsignedInt_uint(BGSListForm_QSizeOfArray(list)));
+    if (pform && pform->cFormType == BGSListForm::FORM_ID) {
+      BGSListForm *list = static_cast<BGSListForm *>(pform);
+      pform = BGSListForm_GetItemAtFormListIndex(list, BSRandom_UnsignedInt_uint(BGSListForm_QSizeOfArray(list)));
     }
-    if (food) {
-      const ENUM_FORM_ID type = static_cast<ENUM_FORM_ID>(food->cFormType);
+    if (pform) {
+      const ENUM_FORM_ID type = static_cast<ENUM_FORM_ID>(pform->cFormType);
       switch (type) {
       case IngredientItem::FORM_ID:
-        pTargetFoodObject = static_cast<IngredientItem *>(food);
+        pTargetFoodObject = static_cast<IngredientItem *>(pform);
         break;
       case AlchemyItem::FORM_ID:
-        pTargetFoodObject = static_cast<AlchemyItem *>(food);
+        pTargetFoodObject = static_cast<AlchemyItem *>(pform);
         break;
       default:
         pTargetFoodObject = 0;
@@ -530,11 +530,11 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
     }
   }
   if (pTargetFoodObject) {
-    TESBoundObject *previous = pproc->pItemBeingUsed;
+    TESBoundObject *pprevItemBeingUsed = pproc->pItemBeingUsed;
     AIProcess_SetItemBeingUsed(pproc, pTargetFoodObject);
-    if (AIProcess_FindSpecialIdletoPlay(pproc, *actor, DO_ACTION_IDLE, pTargetFoodObject, 0))
+    if (AIProcess_FindSpecialIdletoPlay(pproc, *ractor, DO_ACTION_IDLE, pTargetFoodObject, 0))
       AIProcess_SetEating(pproc, true);
-    AIProcess_SetItemBeingUsed(pproc, previous);
+    AIProcess_SetItemBeingUsed(pproc, pprevItemBeingUsed);
   }
 }
 }   // namespace ns_BGSProcedureEatExecState_ProcessHigh
@@ -586,12 +586,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_c57f90ee(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_c57f90ee(pcontainer, &pair);
         }
     }
 }

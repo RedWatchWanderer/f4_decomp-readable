@@ -1343,9 +1343,9 @@ void PlacementItemData::Clear() {
     MustSnap = false;
     StacksWhenSnapped = false;
     spRecenterPoint.reset();
-    for (hknpShape* shape : DropProxyA) {
-        if (shape)
-            shape->removeReference();
+    for (hknpShape* apProxyShape : DropProxyA) {
+        if (apProxyShape)
+            apProxyShape->removeReference();
     }
     DropProxyA.clear();
     BodyA.clear();

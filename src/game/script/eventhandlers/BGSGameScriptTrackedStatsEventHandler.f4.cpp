@@ -48,9 +48,9 @@ bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHa
     if (ver <= 0xb) {
         uint32_t tmpCount;
         int err = aStorage->Read(4, &tmpCount);
-        uint32_t count = (err == 0) ? tmpCount : 0;
+        uint32_t eventCount = (err == 0) ? tmpCount : 0;
         bool ok = (err == 0);
-        for (uint32_t i = 0; i < count && ok; ++i) {
+        for (uint32_t curEvent = 0; curEvent < eventCount && ok; ++curEvent) {
             uint64_t dummy;
             ok = aStorage->Read(8, &dummy) == 0;
         }
@@ -878,20 +878,20 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    BSTArrayIterator<T> curr = begin();
+    while (curr != end() && eResult == BSContainer::Continue)
     {
-        bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
-        if (bRemove)
+        bool bshouldDelete = false;
+        eResult = aFunctor(*curr, bshouldDelete);
+        if (bshouldDelete)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 
@@ -946,17 +946,17 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t a
             BSTScatterTableEntry* prev = 0;
             do {
                 if (cur->Key.pData == arKey->pData) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                    BSTScatterTableEntry* pfree = cur->pNext;
                     removed = true;
-                    if (next == sentinel) {
+                    if (pfree == sentinel) {
                         if (prev) {
                             prev->pNext = sentinel;
                         }
                         cur->~BSTScatterTableEntry();
                     } else {
                         cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {

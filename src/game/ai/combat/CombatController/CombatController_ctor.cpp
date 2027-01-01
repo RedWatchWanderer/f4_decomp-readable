@@ -666,8 +666,8 @@ CombatController::CombatController(Actor* apAttacker, CombatGroup* apCombatGroup
         eCurrentStance = GetCombatStanceForActorStance(apAttacker->nStance);
         UpdatePackageData(apAttacker->GetCurrentPackage());
 
-        ActorPackage* pPackage = apAttacker->pCurrentProcess->QRunningActorPackage();
-        if (pPackage && !pPackage->QNoCombatAlertClear() && pCombatGroup->GetMaxTargetDetectionLevel() <= 0)
+        ActorPackage* peditorPackage = apAttacker->pCurrentProcess->QRunningActorPackage();
+        if (peditorPackage && !peditorPackage->QNoCombatAlertClear() && pCombatGroup->GetMaxTargetDetectionLevel() <= 0)
             SetInactive(true);
 
         spDefaultTargetSelector = new CombatTargetSelectorStandard(this, CombatTargetSelector::LOW);

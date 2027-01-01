@@ -173,21 +173,21 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsi
     }
     if (tes_2->pInteriorCell) {
         TESWorldSpace* pworld = 0;
-        int x = 0;
-        int y = 0;
+        int icellx = 0;
+        int icelly = 0;
         if (ptel) {
             pworld = ptel->GetTeleportWorldSpace();
         }
         if (ptel && pworld) {
-            x = CellCoord(ptel->GetTeleportPosition().x);
-            y = CellCoord(ptel->GetTeleportPosition().y);
+            icellx = CellCoord(ptel->GetTeleportPosition().x);
+            icelly = CellCoord(ptel->GetTeleportPosition().y);
         } else {
             pworld = apSelf->GetWorldspace();
-            x = CellCoord(apSelf->location.x);
-            y = CellCoord(apSelf->location.y);
+            icellx = CellCoord(apSelf->location.x);
+            icelly = CellCoord(apSelf->location.y);
         }
         if (pworld) {
-            tes_2->PreloadWorld(pworld, x, y, false);
+            tes_2->PreloadWorld(pworld, icellx, icelly, false);
         } else {
             GameScript::LogFormError((const TESForm*)apSelf, "Could not find a valid worldspace to preload.", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }

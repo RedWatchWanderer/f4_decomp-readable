@@ -210,11 +210,11 @@ void BGSSynchronizedAnimationInstance::MoveActors() {
       NiPointer<TESObjectREFR> spref;
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(character.hRefr, spref);
       if (spref) {
-        Actor *actor = spref.m_pObject->cFormType == 65 ? static_cast<Actor *>(spref.m_pObject) : 0;
-        if (actor && actor->pParentCell) {
-          bhkCharacterController *pcon = Actor_GetCharController(actor);
+        Actor *pactor = spref.m_pObject->cFormType == 65 ? static_cast<Actor *>(spref.m_pObject) : 0;
+        if (pactor && pactor->pParentCell) {
+          bhkCharacterController *pcon = Actor_GetCharController(pactor);
           if (pcon && appTimer_fDelta > 0) {
-            WorldLock lock(actor->pParentCell->GetHavokWorld());
+            WorldLock lock(pactor->pParentCell->GetHavokWorld());
             NiTransform actorTransform, inverseTransform;
             actorTransform.m_fScale = 1.0f;
             inverseTransform.m_fScale = 1.0f;

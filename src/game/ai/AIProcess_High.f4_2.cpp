@@ -562,9 +562,9 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
     }
 
     {
-        const float distance = apActor->GetDistanceSqFromPoint(package->GetLocationCoord(apActor));
+        const float fdistanceSq = apActor->GetDistanceSqFromPoint(package->GetLocationCoord(apActor));
         const float outerRadius = package->GetPackageRadiusActorToLocation(apActor, false) + 50.0f;
-        if (distance > outerRadius * outerRadius) {
+        if (fdistanceSq > outerRadius * outerRadius) {
             apActor->SetAmbushing(false);
             pHigh->bHiding = false;
             AddToProcedureIndexRunning(apActor, -1);

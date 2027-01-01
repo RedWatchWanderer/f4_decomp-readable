@@ -140,9 +140,9 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
     simplex.Add(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
     NiPoint3 dir = -simplex[simplex.size - 1];
     int8_t iResult = -1;
-    uint32_t uiIteration = 0;
+    uint32_t uiiterations = 0;
     // GJK: grow the simplex towards the origin until it encloses it (1) or a support point falls short (0)
-    while (iResult == -1 && uiIteration < 20) {
+    while (iResult == -1 && uiiterations < 20) {
         NiPoint3 support1 = CalculateSupport(arShape1, dir);
         NiPoint3 support2 = CalculateSupport(arShape2, -dir);
         simplex.Add(support1 - support2);
@@ -151,7 +151,7 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
             iResult = 0;
         else if (UpdateSimplex(simplex, dir))
             iResult = 1;
-        ++uiIteration;
+        ++uiiterations;
     }
     return iResult == 1;
 }
@@ -309,9 +309,9 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
     simplex.Add(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
     NiPoint3 dir = -simplex[simplex.size - 1];
     int8_t iResult = -1;
-    uint32_t uiIteration = 0;
+    uint32_t uiiterations = 0;
     // GJK: grow the simplex towards the origin until it encloses it (1) or a support point falls short (0)
-    while (iResult == -1 && uiIteration < 20) {
+    while (iResult == -1 && uiiterations < 20) {
         NiPoint3 support1 = CalculateSupport(arShape1, dir);
         NiPoint3 support2 = CalculateSupport(arShape2, -dir);
         simplex.Add(support1 - support2);
@@ -320,7 +320,7 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
             iResult = 0;
         else if (UpdateSimplex(simplex, dir))
             iResult = 1;
-        ++uiIteration;
+        ++uiiterations;
     }
     return iResult == 1;
 }
@@ -466,9 +466,9 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
     simplex.Add(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
     NiPoint3 dir = -simplex[simplex.size - 1];
     int8_t iResult = -1;
-    uint32_t uiIteration = 0;
+    uint32_t uiiterations = 0;
     // GJK: grow the simplex towards the origin until it encloses it (1) or a support point falls short (0)
-    while (iResult == -1 && uiIteration < 20) {
+    while (iResult == -1 && uiiterations < 20) {
         NiPoint3 support1 = CalculateSupport(arShape1, dir);
         NiPoint3 support2 = CalculateSupport(arShape2, -dir);
         simplex.Add(support1 - support2);
@@ -477,7 +477,7 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
             iResult = 0;
         else if (UpdateSimplex(simplex, dir))
             iResult = 1;
-        ++uiIteration;
+        ++uiiterations;
     }
     return iResult == 1;
 }

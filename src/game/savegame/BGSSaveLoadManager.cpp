@@ -468,14 +468,14 @@ unsigned int BGSSaveLoadManager::GetSaveFileSize(unsigned __int64 apFileName)
 	bSimulatedMode = 1;
 	BGSSaveLoadFile_ctor(&tempFile, apFileName, 1, 0);
 	BGSSaveLoadFile_SetSaveFileName(&tempFile, apFileName);
-	unsigned int u3302 = pSaveLoadGame->History_Notes_iSize;
+	unsigned int ihistoryCount = pSaveLoadGame->History_Notes_iSize;
 	BGSSaveLoadManager_SaveGameHeader(this, &tempFile);
 	BGSSaveLoadGame_SaveGame(pSaveLoadGame, &tempFile, 0);
 	bSimulatedMode = 0;
-	BGSSaveLoadHistory_Rewind(&pSaveLoadGame->k320, u3302);
-	unsigned int u1102 = tempFile.iSimulatedFileSize;
+	BGSSaveLoadHistory_Rewind(&pSaveLoadGame->k320, ihistoryCount);
+	unsigned int ifileSize = tempFile.iSimulatedFileSize;
 	BGSSaveLoadFile_dtor(&tempFile);
-	return u1102;
+	return ifileSize;
 }
 }   // namespace ns_BGSSaveLoadManager_GetSaveFileSize
 
@@ -1911,17 +1911,17 @@ bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int aSaveCategory,bool abForce
     BGSSaveLoadManager_StartSaveGame(this);
     BGSSaveLoadGame_CleanupExpiredData(pSaveLoadGame);
     void* memory=MemoryManager_Allocate(Heap(),0x118,0,false);
-    BGSSaveLoadFile* job=memory?BGSSaveLoadFile_ctor(memory,cdisplayName,true,0x2800):0;
-    BGSSaveLoadFile_SetSaveFileName(job,cdisplayName);
-    SaveFile* psaveDataFile=job->pFile;
-    pSaveLoadFile=job;
+    BGSSaveLoadFile* psaveFile=memory?BGSSaveLoadFile_ctor(memory,cdisplayName,true,0x2800):0;
+    BGSSaveLoadFile_SetSaveFileName(psaveFile,cdisplayName);
+    SaveFile* psaveDataFile=psaveFile->pFile;
+    pSaveLoadFile=psaveFile;
     bReturnedFromSysUtil=false;
     bool success=false;
-    if(BGSSaveLoadManager_SaveGameOnMemory(this,job,-1,false,true)==1) {
+    if(BGSSaveLoadManager_SaveGameOnMemory(this,psaveFile,-1,false,true)==1) {
         psaveDataFile->ops->Seek(psaveDataFile,psaveDataFile->ops->Length(psaveDataFile));
         BGSSaveLoadFileEntry entry;
         BGSSaveLoadFileEntry_ctor(&entry,"",0);
-        BGSSaveLoadHeader_LoadHeaderData(job,&entry);
+        BGSSaveLoadHeader_LoadHeaderData(psaveFile,&entry);
         entry.bLoaded=true;
         char pplayerID[16];
         FormatTextBuffer(pplayerID,sizeof(pplayerID),"%08X",this->CurrentPlayerID);
@@ -1998,8 +1998,8 @@ bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int aSaveCategory,bool abForce
     } else {
         BSprintf("BGSSaveLoadManager::ExecuteSystemUtilitySave failed to create the save game data file.\n");
         pSaveLoadFile=0;
-        BGSSaveLoadFile_dtor(job);
-        MemoryManager_Deallocate(Heap(),job,false);
+        BGSSaveLoadFile_dtor(psaveFile);
+        MemoryManager_Deallocate(Heap(),psaveFile,false);
     }
     MemoryManager_CleanCompactingStore(Heap(),false);
     BGSSaveLoadManager_EndSaveGame(this);
@@ -4465,30 +4465,30 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry_unsigned___int64_BSFixedString* apTable, uint32_t auiHashValue, const uint64_t* arKey, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned___int64_BSFixedString* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry_unsigned___int64_BSFixedString* prev = 0;
+        BSTScatterTableEntry_unsigned___int64_BSFixedString* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned___int64_BSFixedString* pprev = 0;
             do {
-                if (cur->Key == *arKey) {
-                    *arFunctor->pValueStore = cur->Value;
-                    BSTScatterTableEntry_unsigned___int64_BSFixedString* next = cur->pNext;
+                if (pentry->Key == *arKey) {
+                    *arFunctor->pValueStore = pentry->Value;
+                    BSTScatterTableEntry_unsigned___int64_BSFixedString* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
+                    if (pfree == sentinel) {
+                        if (pprev) {
+                            pprev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry_unsigned___int64_BSFixedString();
+                        pentry->~BSTScatterTableEntry_unsigned___int64_BSFixedString();
                     } else {
-                        cur->~BSTScatterTableEntry_unsigned___int64_BSFixedString();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry_unsigned___int64_BSFixedString), next, sizeof(BSTScatterTableEntry_unsigned___int64_BSFixedString));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry_unsigned___int64_BSFixedString();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned___int64_BSFixedString), pfree, sizeof(BSTScatterTableEntry_unsigned___int64_BSFixedString));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -4522,9 +4522,9 @@ template<> template<>
 void BSTArray<String, BSScrapArrayAllocator>::ConstructItems<const String&>(
     unsigned aiStartIndex, unsigned aiCount, const String& aP0)
 {
-    String* next = static_cast<String*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) String(aP0);
+    String* ploc = static_cast<String*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) String(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSSaveLoadManager
 
@@ -4620,16 +4620,16 @@ unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntri
     if (count == 0) {
         match = lower;
     } else {
-        int upper = count - 1;
-        while (lower <= upper && match == -1) {
-            int middle = lower + ((upper - lower) >> 1);
-            int comparison = arFunctor(arValue, arArray[middle]);
-            if (comparison > 0) {
-                lower = middle + 1;
-            } else if (comparison < 0) {
-                upper = middle - 1;
+        int iback = count - 1;
+        while (lower <= iback && match == -1) {
+            int imid = lower + ((iback - lower) >> 1);
+            int icompareResult = arFunctor(arValue, arArray[imid]);
+            if (icompareResult > 0) {
+                lower = imid + 1;
+            } else if (icompareResult < 0) {
+                iback = imid - 1;
             } else {
-                match = middle;
+                match = imid;
                 arbFoundExact = true;
             }
         }
@@ -4794,10 +4794,10 @@ uint32_t BGSSaveLoadManager_lambda_79152dff_operator_call(Visitor* visitor, TESO
 
 uint32_t GridCellArray_ForEachAttachedCell_lambda_79152dff(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
-    uint32_t result = 1;
-    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
+    uint32_t eresult = 1;
+    for (uint32_t x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
+        for (uint32_t y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == 8)
@@ -4808,11 +4808,11 @@ uint32_t GridCellArray_ForEachAttachedCell_lambda_79152dff(GridCellArray* grid, 
                         continue;
                     apStartCell = 0;
                 }
-                result = BGSSaveLoadManager_lambda_79152dff_operator_call(arFunctor, pcell);
+                eresult = BGSSaveLoadManager_lambda_79152dff_operator_call(arFunctor, pcell);
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_79152dff
 
@@ -4865,13 +4865,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_18238e6a(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_18238e6a
 
@@ -5232,17 +5232,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_BGSLocation_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -5308,21 +5308,21 @@ extern void MemoryManager_UpdateInitState(MemoryManager* self, uint32_t* state);
 // way the two counts behind the record count end up equal to it.
 void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, NamedEntryVisitor aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry_BSFixedString_BSFixedString* entry = table->pTable;
+    BSTScatterTableEntry_BSFixedString_BSFixedString* pentry = table->pTable;
 
-    if (entry != 0) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+    if (pentry != 0) {
+        uint32_t uisize = table->uiSize;
+        while (uisize != 0) {
+            --uisize;
 
-            if (entry->pNext != 0) {
-                aFunctor(entry, &entry->Value);
-                entry->pNext = 0;
-                entry->Value.~BSFixedString();
-                entry->Key.~BSFixedString();
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                pentry->Value.~BSFixedString();
+                pentry->Key.~BSFixedString();
             }
 
-            ++entry;
+            ++pentry;
         }
 
         if (abFreeMemory) {
@@ -5693,16 +5693,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BSFixedString* entrie
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSFixedString* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_unsigned_int_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -5742,13 +5742,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Item == *aKey) {
                     result = true;
@@ -5761,18 +5761,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLocation_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -5846,16 +5846,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned___int64_BSFixedString* en
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned___int64_BSFixedString* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_unsigned___int64_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned___int64_BSFixedString), entry, sizeof(BSTScatterTableEntry_unsigned___int64_BSFixedString));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -5924,16 +5924,16 @@ int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_unsigned_int_BSFixedStr
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSFixedString* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_unsigned_int_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSFixedString));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(entry, sentinel, aKey, aValue);
                     }
                     result = 1;
@@ -8320,24 +8320,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry_unsigned_int_BSFixedString* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSaveLoadManager_2(BSTScatterTableEntry_unsigned_int_BSFixedString* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry_unsigned_int_BSFixedString* result = NULL;
+    BSTScatterTableEntry_unsigned_int_BSFixedString* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry_unsigned_int_BSFixedString* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry_unsigned_int_BSFixedString* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadManager_2
 
@@ -8356,24 +8356,24 @@ struct BSTScatterTableKernel
 // Walks the chain for hash looking for key; returns the entry or null.
 ScatterEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSFixedString_BGSSaveLoadManager_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    ScatterEntry* result = 0;
+    ScatterEntry* presult = 0;
     if (apTable)
     {
-        ScatterEntry* entry = &apTable[aHashValue & (table->uiSize - 1)];
-        if (entry && entry->next)
+        ScatterEntry* pentry = &apTable[aHashValue & (table->uiSize - 1)];
+        if (pentry && pentry->next)
         {
             do
             {
-                if (entry->key == *aKey)
+                if (pentry->key == *aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSFixedString_BGSSaveLoadManager_2
 
@@ -8760,14 +8760,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (grown) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
+    if (bres) {
         void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
             *element = *aValue;
         }
     }
-    return grown;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert
 
@@ -9486,22 +9486,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_uint_BSFixedString() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -9561,19 +9561,19 @@ void BSTScatterTableBase_Rehash_BGSLocation_BSTSetKeyValuePolicy(Table_BSTScatte
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -9655,22 +9655,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_uint64_BSFixedString() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -10174,8 +10174,8 @@ struct AsyncRequest {
 extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush(BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8* self, AsyncRequest* aMessage)
 {
     void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(self->pLLQueue + 0x380);
-    bool dil = rax != nullptr;
-    if (dil) {
+    bool bresult = rax != nullptr;
+    if (bresult) {
         AsyncRequest* rbx;
         if (rax != nullptr) {
             rbx = static_cast<AsyncRequest*>(rax);
@@ -10188,7 +10188,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
         }
         BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(self->pLLQueue + 0x100, rbx);
     }
-    return dil;
+    return bresult;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush
 

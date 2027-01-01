@@ -370,10 +370,10 @@ class IVirtualMachine : public BSIntrusiveRefCounted
 bool BSScript::Internal::VirtualMachine::DispatchMethodCall(unsigned __int64 aCObjHandle, const BSFixedString& aObjName, const BSFixedString& aFuncName, const BSTThreadScrapFunction<bool __cdecl (BSScrapArray<BSScript::Variable>&)>& aArguments, const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& aspCallback)
 {
     AutoMultiDispatchCallback autoDispatch(aspCallback);
-    bool result = false; // Q14: the dispatch result, kept for the bytes (the PDB lists no such local); 345 B with the name string also kept, 330 B as an early return without it
+    bool retVal = false; // Q14: the dispatch result, kept for the bytes (the PDB lists no such local); 345 B with the name string also kept, 330 B as an early return without it
     BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spself;
     const char* objectName = aObjName.QString(); // Q14: the object type name string, kept for the bytes (the PDB lists no such local); 345 B with it beside the result flag, 356 B with only the result flag, 346 B with neither
     if (FindBoundObject(aCObjHandle, objectName, true, spself, false) && spself)
-        result = DispatchMethodCallImpl(spself, aFuncName, aArguments, aspCallback, false);
-    return result;
+        retVal = DispatchMethodCallImpl(spself, aFuncName, aArguments, aspCallback, false);
+    return retVal;
 }

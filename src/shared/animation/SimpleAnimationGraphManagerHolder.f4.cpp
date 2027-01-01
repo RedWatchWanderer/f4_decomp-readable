@@ -239,7 +239,7 @@ extern "C" void BSFixedString_dtor(BSFixedString* str);                       //
 bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(SimpleAnimationGraphManagerHolder* holder, void* ar3DForInfo, int aePriority)
 {
     TagGuard guard;
-    bool result = false;
+    bool breturnVal = false;
 
     BSFixedString strPath;
     BSFixedString_ctor(&strPath);
@@ -270,7 +270,7 @@ bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(
             }
         }
 
-        result = SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray(holder, &filePathA, aePriority);
+        breturnVal = SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray(holder, &filePathA, aePriority);
     }
 
     if (filePathA.pBuffer != nullptr)
@@ -293,6 +293,6 @@ bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(
 
     BSTArrayBase_dtor(&filePathA);
     BSFixedString_dtor(&strPath);
-    return result;
+    return breturnVal;
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject

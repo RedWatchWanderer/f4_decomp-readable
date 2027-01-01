@@ -385,14 +385,14 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
 
-    int32_t chunk = TESFile_GetTESChunk(apFile);
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
 
 
     typedef void (*ReadComponent)(TESAmmo*, TESFile*);
     typedef void (*SetEditorID)(TESAmmo*, const char*);
     typedef void* (*GetObjectTemplate)(TESAmmo*);
-    while (chunk) {
-        switch (chunk) {
+    while (chunkid) {
+        switch (chunkid) {
         case kVMAD:
             TESForm_LoadVMData(this, apFile);
             break;
@@ -488,7 +488,7 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
 
     return true;
@@ -2489,12 +2489,12 @@ uint32_t AppendDefaultScrapEntryOfSize28(uint8_t* fields) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x10);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    uint32_t index = entries->AddUninitialized(
+    uint32_t iindex = entries->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x28);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructDefaultItems_bhkUtilFunctions(fields, index, 1);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructDefaultItems_bhkUtilFunctions(fields, iindex, 1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Add
 

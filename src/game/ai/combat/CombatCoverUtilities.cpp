@@ -686,13 +686,13 @@ struct CombatCoverEdge {
 // HandleOwner::TryCheckSlot  // src: reasoned
 bool CombatCoverEdge::TryCheckSlot() {
     SmartPtr<BSNavmesh> spnavmesh;
-    bool result = false;
+    bool bresult = false;
     if (hEdge_pNavMeshInfo) {
         if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(hEdge_pNavMeshInfo, &spnavmesh)) {
-            result = BSNavmesh_IsCoverEdgeDynamic(spnavmesh.pPtr, slotIndex);
+            bresult = BSNavmesh_IsCoverEdgeDynamic(spnavmesh.pPtr, slotIndex);
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatCoverEdge_IsDynamic
 
@@ -2663,12 +2663,12 @@ bool CombatCoverLocation::CombatCoverLocation_ReserveCoverLocation()
     const uint32_t registeredFlag = 0x1000;
     if ((static_cast<uint8_t>(Flags >> 12) & 1) == 0)
     {
-        bool registered = CombatCoverMap_ReserveCover(BSTSingletonSDMBase_pinstanceS_CombatCoverMap, this);
-        if (registered)
+        bool bresult = CombatCoverMap_ReserveCover(BSTSingletonSDMBase_pinstanceS_CombatCoverMap, this);
+        if (bresult)
             Flags |= registeredFlag;
         else
             Flags &= ~registeredFlag;
-        return registered;
+        return bresult;
     }
     return true;
 }
@@ -3275,36 +3275,36 @@ void CombatCoverUtilities::GetCoverHeight(const CombatCoverEdge& arCoverEdge, fl
 {
     arucMinHeight = 0;
     arucMaxHeight = 0;
-    float fScale = 1.0f / arCoverEdge.fLength;
-    float fStart = fScale * afStartOffset;
-    if (!(fStart > 0.0f))
+    float flengthInverse = 1.0f / arCoverEdge.fLength;
+    float fstartPosition = flengthInverse * afStartOffset;
+    if (!(fstartPosition > 0.0f))
     {
-        fStart = 0.0f;
+        fstartPosition = 0.0f;
     }
-    float fEnd = fScale * afEndOffset;
-    if (fEnd >= 1.0f)
+    float fendPosition = flengthInverse * afEndOffset;
+    if (fendPosition >= 1.0f)
     {
-        fEnd = 1.0f;
+        fendPosition = 1.0f;
     }
     BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spnavmesh;
     if (arCoverEdge.hEdge.pNavMeshInfo && arCoverEdge.hEdge.pNavMeshInfo->GetNavMesh(spnavmesh))
     {
         unsigned short usStart = arCoverEdge.usCoverEdgeIndexArray[0];
-        while ((spnavmesh->QCoverEdge(usStart).uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) && !(spnavmesh->QCoverEdge(usStart).GetHeight() >= fStart))
+        while ((spnavmesh->QCoverEdge(usStart).uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) && !(spnavmesh->QCoverEdge(usStart).GetHeight() >= fstartPosition))
         {
             ++usStart;
         }
         unsigned short usEnd = usStart;
-        while ((spnavmesh->QCoverEdge(usEnd).uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) && !(spnavmesh->QCoverEdge(usEnd).GetHeight() >= fEnd))
+        while ((spnavmesh->QCoverEdge(usEnd).uiFlags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask) && !(spnavmesh->QCoverEdge(usEnd).GetHeight() >= fendPosition))
         {
             ++usEnd;
         }
         arucMinHeight = 0xFF;
         for (unsigned short i = usStart; i <= usEnd; ++i)
         {
-            unsigned char ucHeight = *(const unsigned char*)&spnavmesh->QCoverEdge(i).uiFlags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
-            arucMinHeight = Min(arucMinHeight, ucHeight);
-            arucMaxHeight = Max(arucMaxHeight, ucHeight);
+            unsigned char ucheight = *(const unsigned char*)&spnavmesh->QCoverEdge(i).uiFlags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
+            arucMinHeight = Min(arucMinHeight, ucheight);
+            arucMaxHeight = Max(arucMaxHeight, ucheight);
         }
     }
 }
@@ -3477,18 +3477,18 @@ void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocatio
   if (!provider->bTargetKnown || !ctx->pActiveAimController ||
       !(static_cast<unsigned char>(ctx->pActiveAimController->Flags >> 7) & 1))
     return;
-  ActorStance request = {static_cast<unsigned char>(sample.eActorStance), true,
+  ActorStance newStance = {static_cast<unsigned char>(sample.eActorStance), true,
                           (sample.Flags & 8) == 0};
   CoverGeometry *threatLocation = CombatState_GetTargetLocation(provider);
-  if (usesEndpoints(request.ucStance)) {
-    float sign = request.bMirrored ? 1.f : -1.f;
+  if (usesEndpoints(newStance.ucStance)) {
+    float sign = newStance.bMirrored ? 1.f : -1.f;
     if (!(sign *
               CombatCoverEdge_GetHeadingDelta(sample.CoverEdge,
                             sample.isEdge() ? sample.AttackLocation : sample.CoverLocation,
                             threatLocation) >
           0))
       return;
-    if (!arActor->pCombatController->pActiveAimController->CheckAim(request, sample.AttackLocation))
+    if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, sample.AttackLocation))
       return;
   } else {
     if ((sample.edges & 3) != 3)
@@ -3499,20 +3499,20 @@ void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocatio
     if (sample.high - sample.low >= limit)
       return;
     NiPoint3 point = sample.CoverEdge.at((sample.low + sample.high) * .5f);
-    float sign = request.bMirrored ? 1.f : -1.f;
+    float sign = newStance.bMirrored ? 1.f : -1.f;
     if (!(sign * CombatCoverEdge_GetHeadingDelta(sample.CoverEdge, point, threatLocation) > 0))
       return;
     NiPoint3 coverLocation;
     float fcoverOffset = 0, fattackOffset = 0;
-    CombatCoverUtilities_CalculateCoverLocations(arActor, &sample, request, threatLocation, fcoverOffset, fattackOffset, coverLocation, point);
-    if (!arActor->pCombatController->pActiveAimController->CheckAim(request, point))
+    CombatCoverUtilities_CalculateCoverLocations(arActor, &sample, newStance, threatLocation, fcoverOffset, fattackOffset, coverLocation, point);
+    if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, point))
       return;
     sample.CoverLocation = coverLocation;
     sample.fCoverOffset = fcoverOffset;
     sample.AttackLocation = point;
     sample.fAttackOffset = fattackOffset;
   }
-  if (request.bMirrored)
+  if (newStance.bMirrored)
     sample.Flags |= 8;
   else
     sample.Flags &= ~8u;
@@ -4227,8 +4227,8 @@ void Actor::CombatCoverActorUtilities_SetCoverAimAngles(CombatCoverLocation* apC
         } else {
             delta = apCoverLocation->fAttackOffset - offset;
         }
-        float angle = CombatAIFormulas_Interpolate_4(delta, -factorRadius, 0.0f, factorRadius, -30.0f, 10.0f, 30.0f);
-        Actor_SetMaximumAimHeadingAngles(this, stance.bMirrored ? 60.0f : angle, stance.bMirrored ? angle : 60.0f);
+        float fangle = CombatAIFormulas_Interpolate_4(delta, -factorRadius, 0.0f, factorRadius, -30.0f, 10.0f, 30.0f);
+        Actor_SetMaximumAimHeadingAngles(this, stance.bMirrored ? 60.0f : fangle, stance.bMirrored ? fangle : 60.0f);
     } else {
         Actor_SetMaximumAimHeadingAngles(this, 65.0f, 65.0f);
     }
@@ -5315,9 +5315,9 @@ void CombatCoverSearchDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
     CombatObjectSaved::Save(apSaveGameBuffer, spPathingDebugData.m_pObject);
     CombatObjectSaved::Save(apSaveGameBuffer, spSearchArea.m_pObject);
     const BSTArray<EdgeData>* results = &ResultArray;
-    const uint32_t count = results ? ResultArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    const uint32_t saveGameArrayCount = results ? ResultArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         const EdgeData& edgeData = (*results)[i];
         apSaveGameBuffer->SaveDataEndian(&edgeData.VertexArray, sizeof(edgeData.VertexArray), sizeof(float), 0);
         apSaveGameBuffer->Write(edgeData.fHeight);
@@ -5466,15 +5466,15 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
     {
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)result8;
-        Object6* value18;
+        Object6* edgeData;
         do
         {
-            value18 = (Object6*)((uint8_t*)apArg1->ResultArray_pBuffer + cur);
+            edgeData = (Object6*)((uint8_t*)apArg1->ResultArray_pBuffer + cur);
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (int8_t*)apArg1->ResultArray_pBuffer + cur, 4 + 0x14, 4);
-            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value18->m18, 4, 4);
-            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value18->m1c, 4, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &edgeData->m18, 4, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &edgeData->m1c, 4, 4);
             cur2 = cur2 - 1;
-            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value18->m20, 4, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &edgeData->m20, 4, 4);
             cur = cur + 0x24;
         } while ((cur2) != 0);
     }
@@ -5540,13 +5540,13 @@ bool CombatCoverUtilities_lambda_d07c7cfd_operator_call(CoverEdgeSearch* self, u
     if (!(absDiff(v[0], e->points[0].x) >= fCombatCoverCheckCoverEdgeVertexThreshold_uValue_str || absDiff(v[1], e->points[0].y) >= fCombatCoverCheckCoverEdgeVertexThreshold_uValue_str
           || absDiff(v[2], e->points[0].z) >= fCombatCoverCheckCoverEdgeVertexThreshold_uValue_str || absDiff(v[3], e->points[1].x) >= fCombatCoverCheckCoverEdgeVertexThreshold_uValue_str
           || absDiff(v[4], e->points[1].y) >= fCombatCoverCheckCoverEdgeVertexThreshold_uValue_str || absDiff(v[5], e->points[1].z) >= fCombatCoverCheckCoverEdgeVertexThreshold_uValue_str)) {
-        BSFastNavmeshEdgeHandle handle;
-        handle.pNavMesh = *self->spnavmesh;
-        handle.usTriangle = 0xffff;
-        handle.iEdgeIndex = 0xffff;
-        if (BSNavmesh_GetEdgeForCoverEdge(*self->spnavmesh, ausCoverIndexLeft, handle.usTriangle, handle.iEdgeIndex)) {
+        BSFastNavmeshEdgeHandle edge;
+        edge.pNavMesh = *self->spnavmesh;
+        edge.usTriangle = 0xffff;
+        edge.iEdgeIndex = 0xffff;
+        if (BSNavmesh_GetEdgeForCoverEdge(*self->spnavmesh, ausCoverIndexLeft, edge.usTriangle, edge.iEdgeIndex)) {
             CombatCoverEdge tmp;
-            *self->arCoverEdge = *CombatCoverEdge_ctor(&tmp, handle, ausCoverIndexLeft, ausCoverIndexRight, vertexArray[0], vertexArray[1]);
+            *self->arCoverEdge = *CombatCoverEdge_ctor(&tmp, edge, ausCoverIndexLeft, ausCoverIndexRight, vertexArray[0], vertexArray[1]);
             *self->bresult = true;
         }
     }
@@ -5820,8 +5820,8 @@ struct OpenCoverDoor {
 uint8_t StartEnteringCoverLocation(Actor* apActor, CombatCoverLocation* apCoverLocation) {
     uint8_t bresult = 1;
     BSTSmartPointer<BSNavmesh> spnavmesh;
-    const BSNavmeshTriangle* triangle = BSNavmesh::GetTriangle(apCoverLocation->triangle);
-    if (triangle && (triangle->flags & BSNavmeshTriangle::kDoor) &&
+    const BSNavmeshTriangle* ptriangle = BSNavmesh::GetTriangle(apCoverLocation->triangle);
+    if (ptriangle && (ptriangle->flags & BSNavmeshTriangle::kDoor) &&
         apCoverLocation->triangle.pNavMeshInfo->GetNavMesh(spnavmesh)) {
         BSScrapArray<BSTSmartPointer<BSPathingDoor> > doorArray;
         if (spnavmesh->GetClosedDoorInfoForTriangle(apCoverLocation->triangle.usTriangle, doorArray)) {
@@ -6177,10 +6177,10 @@ uint32_t Owner::BSTArray_Add_CoverSegment(uint16_t aP0, uint16_t aP1, uint32_t a
     uint32_t cap = count & 0x7fffffffu;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<384> > functor(
         reinterpret_cast<BSTSmallArrayHeapAllocator<384>*>(this));
-    uint32_t slot = array.AddUninitialized(functor, cap, sizeof(ArrayElem));
-    if (slot != (uint32_t)-1) {
+    uint32_t iindex = array.AddUninitialized(functor, cap, sizeof(ArrayElem));
+    if (iindex != (uint32_t)-1) {
         ArrayElem* items = (count & 0x80000000u) ? inlineItems : heapItems;
-        ArrayElem* elem = &items[slot];
+        ArrayElem* elem = &items[iindex];
         if (elem) {
             elem->value = aP2;
             elem->first = aP0;
@@ -6190,7 +6190,7 @@ uint32_t Owner::BSTArray_Add_CoverSegment(uint16_t aP0, uint16_t aP1, uint32_t a
             elem->reserved = 0;
         }
     }
-    return slot;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CoverSegment
 
@@ -6216,10 +6216,10 @@ unsigned int BSTArray_Add_CombatCoverEdgeLocation_uint(Object* apThis, unsigned 
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm28(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm28, capacity2, 8);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm28, capacity2, 8);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->f4 = aP2;
@@ -6227,7 +6227,7 @@ unsigned int BSTArray_Add_CombatCoverEdgeLocation_uint(Object* apThis, unsigned 
 	v1->u2 = (unsigned short)((unsigned int)aP1);
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatCoverEdgeLocation_uint
 
@@ -6313,11 +6313,11 @@ struct BSTArray
 uint32_t BSTArray::BSTArray_Add_CombatConnectedCoverLocation(CombatCoverEdgeLocation aP0, float aP1, uint32_t aP2)
 {
     EffectArrayAllocator allocator = { BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable, this };
-    const uint32_t index = BSTArrayBase_AddUninitialized(&size, &allocator,
+    const uint32_t iindex = BSTArrayBase_AddUninitialized(&size, &allocator,
         capacityAndStorage & 0x7fffffffu, sizeof(EffectEntry));
-    if (index != UINT32_MAX)
-        new (Data() + index) EffectEntry(aP0, aP1, aP2);
-    return index;
+    if (iindex != UINT32_MAX)
+        new (Data() + iindex) EffectEntry(aP0, aP1, aP2);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatConnectedCoverLocation
 
@@ -6790,7 +6790,7 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
         return;
 
     uint32_t Flags = arSearchData->Flags;
-    uint16_t index = 0;
+    uint16_t i = 0;
     uint8_t mode = static_cast<uint8_t>(Flags >> 11);
     unsigned int valid = 1u;
     if ((mode & 1) != 0) {
@@ -6808,26 +6808,26 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
     uint8_t ucminHeight = 0xffu;
     uint8_t ucmaxHeight = 0u;
 
-    for (; index < arHeightArray->iSize + 1u; ++index)
+    for (; i < arHeightArray->iSize + 1u; ++i)
     {
-        if (index >= arHeightArray->iSize)
+        if (i >= arHeightArray->iSize)
             goto flush;
 
-        uint8_t cover = ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[index].cover;
+        uint8_t cover = ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].cover;
         if (cover == 0 || cover < arCheckHeightFunctor->MinValue || cover > arCheckHeightFunctor->MaxValue)
             goto flush;
 
-        first = first < index ? first : index;
+        first = first < i ? first : i;
         ucminHeight = ucminHeight < cover ? ucminHeight : cover;
         ucmaxHeight = ucmaxHeight > cover ? ucmaxHeight : cover;
-        total += ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[index].weight;
+        total += ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].weight;
         goto next;
 
     flush:
         if (first != 0xffffu) {
             if (total >= arCheckSegmentFunctor->Value) {
                 BSTArray_Add_CoverSegment(arSegmentArray, ausStartIndex + first,
-                              ausStartIndex + static_cast<uint16_t>(index - 1),
+                              ausStartIndex + static_cast<uint16_t>(i - 1),
                               aeCoverType, ucminHeight, ucmaxHeight);
             }
             first = 0xffffu;
@@ -8949,11 +8949,11 @@ template <>
 void CombatBlackboard::Remove<NiPointer<CombatCoverLocation> >(const CombatBlackboardKey<NiPointer<CombatCoverLocation> >& arKey)
 {
     BSAutoWriteLock lock(&Lock);
-    uint32_t uiOffset;
-    if (Map.m_table.GetAt(&arKey, uiOffset)) {
-        if (!(uiOffset & 0xf0000000)) {
-            arKey.Destroy(Stack.GetData(uiOffset));
-            Map.m_table.SetAt(&arKey, uiOffset | 0xf0000000);
+    uint32_t uioffset;
+    if (Map.m_table.GetAt(&arKey, uioffset)) {
+        if (!(uioffset & 0xf0000000)) {
+            arKey.Destroy(Stack.GetData(uioffset));
+            Map.m_table.SetAt(&arKey, uioffset | 0xf0000000);
         }
     }
     lock.Release();
@@ -9213,17 +9213,17 @@ void CombatBlackboard::Set<NiPointer<CombatCoverLocation> >(const CombatBlackboa
                                                             const NiPointer<CombatCoverLocation>& arData)
 {
     BSAutoWriteLock lock(&Lock);
-    uint32_t uiOffset;
-    const bool bfound = Map.m_table.GetAt(&arKey, uiOffset);
-    if (!bfound || (uiOffset & 0xf0000000)) {
-        if (bfound && uiOffset != 0xffffffff)
-            uiOffset &= 0x0fffffff;
+    uint32_t uioffset;
+    const bool bfound = Map.m_table.GetAt(&arKey, uioffset);
+    if (!bfound || (uioffset & 0xf0000000)) {
+        if (bfound && uioffset != 0xffffffff)
+            uioffset &= 0x0fffffff;
         else
-            uiOffset = Stack.Allocate(arKey.GetSize());
-        arKey.Construct(Stack.GetData(uiOffset));
-        Map.m_table.SetAt(&arKey, uiOffset);
+            uioffset = Stack.Allocate(arKey.GetSize());
+        arKey.Construct(Stack.GetData(uioffset));
+        Map.m_table.SetAt(&arKey, uioffset);
     }
-    *(NiPointer<CombatCoverLocation>*)Stack.GetData(uiOffset) = arData;
+    *(NiPointer<CombatCoverLocation>*)Stack.GetData(uioffset) = arData;
     lock.Release();
 }
 }   // namespace ns_CombatBlackboard_Set_NiPointer_CombatCoverLocation
@@ -17379,10 +17379,10 @@ uint32_t BSTArray_CombatCoverEdge::BSTArray_CombatCoverEdge_BSTArrayHeapAllocato
 {
     const uint32_t recordSize = 0x58;
     AllocatorFunctor allocatorFunctor = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &allocator };
-    uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocatorFunctor, allocator.iAllocSize, recordSize);
-    if (index != uint32_t(-1))
-        BSTArray_ConstructItems_CombatCoverEdge(this, index, 1, aValue);
-    return index;
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocatorFunctor, allocator.iAllocSize, recordSize);
+    if (iindex != uint32_t(-1))
+        BSTArray_ConstructItems_CombatCoverEdge(this, iindex, 1, aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add
 
@@ -17434,11 +17434,11 @@ uint32_t CombatCoverEdgeSegmentArray::Add(const CombatCoverEdgeSegment& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatCoverEdgeSegment));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<CombatCoverEdgeSegment*>(data)[index]) CombatCoverEdgeSegment(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatCoverEdgeSegment));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<CombatCoverEdgeSegment*>(data)[iindex]) CombatCoverEdgeSegment(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add
 

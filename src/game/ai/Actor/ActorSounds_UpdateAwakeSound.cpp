@@ -74,7 +74,7 @@ namespace ActorSounds {
 // src: PC_PDB_2019 0x140d6e290
 void ActorSounds::UpdateAwakeSound(Actor& arActor)
 {
-    const BGSSoundDescriptorForm* descriptor = 0;
+    const BGSSoundDescriptorForm* pdesiredSound = 0;
     unsigned uidesiredID = 0;
     NiAVObject* p3d = TESObjectREFR_Get3D(&arActor);
     if (p3d && TES_IsCellLoaded(tes_2, arActor.pParentCell, true)) {
@@ -83,29 +83,29 @@ void ActorSounds::UpdateAwakeSound(Actor& arActor)
             const CreatureSounds* pcreatureSounds = pnpc->GetEffectiveCreatureSounds();
             if (pcreatureSounds && !GetLifeStateStopsAwakeSound(arActor, *pcreatureSounds) && !GetFurnitureStopsAwakeSound(arActor)) {
                 const BGSKeyword* pcurrArchetypeKeyword = ActorUtils_GetKeywordForType(arActor, BGSKeyword::AnimArchetype);
-                descriptor = CreatureSounds_PickCreatureSound(pcreatureSounds, CreatureSounds_QAwakeTag(), pcurrArchetypeKeyword);
-                uidesiredID = descriptor ? descriptor->iFormID : 0;
+                pdesiredSound = CreatureSounds_PickCreatureSound(pcreatureSounds, CreatureSounds_QAwakeTag(), pcurrArchetypeKeyword);
+                uidesiredID = pdesiredSound ? pdesiredSound->iFormID : 0;
             }
         }
     }
 
     BGSAwakeSoundData localData;
     bool bhasData = ExtraDataList_GetCreatureAwakeSound(arActor.spExtraList, localData);
-    if (!descriptor && !bhasData)
+    if (!pdesiredSound && !bhasData)
         return;
     bool buserStopped = localData.eState != 0;
-    if (bhasData && (localData.uiSoundFormID != uidesiredID || !descriptor || buserStopped)) {
+    if (bhasData && (localData.uiSoundFormID != uidesiredID || !pdesiredSound || buserStopped)) {
         BSSoundHandle_FadeOutAndRelease(&localData.hSound, uAwakeSoundTransitionTimeMS_uValue_str);
         localData.hSound.iSoundID = ~0u;
         localData.hSound.bAssumeSuccess = false;
         localData.hSound.eState = 0;
         localData.uiSoundFormID = 0;
     }
-    if (descriptor) {
+    if (pdesiredSound) {
         if (!buserStopped) {
             if (localData.uiSoundFormID != uidesiredID || !static_cast<unsigned char>(BSSoundHandle_IsValid(&localData.hSound))) {
                 float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), p3d->m_kWorld.m_Translate);
-                BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), localData.hSound, *descriptor, fdistance, 0, 0);
+                BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), localData.hSound, *pdesiredSound, fdistance, 0, 0);
                 BSSoundHandle_SetObjectToFollow(&localData.hSound, p3d);
                 localData.uiSoundFormID = uidesiredID;
             }

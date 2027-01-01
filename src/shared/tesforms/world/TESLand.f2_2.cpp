@@ -111,35 +111,35 @@ void TESObjectLAND::InitDistantTextureBlending() {
   NiPoint3 kcellcenter = NiPoint3_ZERO;
   kcellcenter.x = (this->pLoadedData->iCellX + 0.5f) * 4096.0f;
   kcellcenter.y = (this->pLoadedData->iCellY + 0.5f) * 4096.0f;
-  TerrainManager *manager =
+  TerrainManager *pterrainManager =
       TES_GetWorldSpace(tes_2)
           ? TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), false)
           : 0;
-  TerrainTile *pchunk = manager ? BGSTerrainManager_GetChunkForPoint(manager, kcellcenter, 0) : 0;
+  TerrainTile *pchunk = pterrainManager ? BGSTerrainManager_GetChunkForPoint(pterrainManager, kcellcenter, 0) : 0;
   NiTexture *pdiffuse = pchunk ? BGSTerrainChunk_GetTexture(pchunk, BGSTerrainChunk::CHUNK_TEXTURE_DIFFUSE) : 0;
   NiTexture *pnoise = BGSTerrainChunk_QNoiseTexture();
   NiTexture *pdetailnorm = BGSTerrainChunk_QDetailNormalTexture();
   NiPoint2 kcellOffset = NiPoint2_ZERO;
   for (int i = 0; i < 4; ++i) {
     NiNode *node = this->pLoadedData->ppMesh[i];
-    if (!node || !manager)
+    if (!node || !pterrainManager)
       continue;
     SceneObject *child = node->childAt(0);
-    ShaderProperty *shader = child->methods->asGeometry(child)->shader;
-    if (!shader)
+    ShaderProperty *pprop = child->methods->asGeometry(child)->shader;
+    if (!pprop)
       continue;
-    TerrainMaterial *material = shader->material;
-    if (material->diffuse.ptr && material->diffuse.ptr != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)
+    TerrainMaterial *pmat = pprop->material;
+    if (pmat->diffuse.ptr && pmat->diffuse.ptr != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)
       continue;
-    material->diffuse = pdiffuse;
+    pmat->diffuse = pdiffuse;
     if (pnoise)
-      material->normal = pnoise;
+      pmat->normal = pnoise;
     else
-      material->normal = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+      pmat->normal = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (pdetailnorm)
-      material->noise = pdetailnorm;
+      pmat->noise = pdetailnorm;
     else
-      material->noise = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+      pmat->noise = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     NiColorA kbaseCoord = NiColorA_BLACK;
     switch (i) {
     case 0:
@@ -171,7 +171,7 @@ void TESObjectLAND::InitDistantTextureBlending() {
         kbaseCoord.g -= 1;
       while (kbaseCoord.g < 0)
         kbaseCoord.g += 1;
-      material->uv = kbaseCoord;
+      pmat->uv = kbaseCoord;
     }
   }
 }

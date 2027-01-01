@@ -90,13 +90,13 @@ TESObjectREFR* TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* apDoorSpace
     TESObjectREFR* choice = nullptr;
     if (apDoorSpace && apTargetSpace && appOutBackUp && apDoorSpace != apTargetSpace) {
         TeleportDoorArray doorA;
-        TESObjectCELL* interior = dynamic_cast<TESObjectCELL*>(apDoorSpace);
+        TESObjectCELL* pdoorcell = dynamic_cast<TESObjectCELL*>(apDoorSpace);
         TESObjectCELL* cell = nullptr;
-        if (interior) {
-            cell = interior;
-        } else if (TESWorldSpace* world = dynamic_cast<TESWorldSpace*>(apDoorSpace)) {
-            if (world->GetPersistentCell()) {
-                cell = world->GetPersistentCell();
+        if (pdoorcell) {
+            cell = pdoorcell;
+        } else if (TESWorldSpace* pdoorworld = dynamic_cast<TESWorldSpace*>(apDoorSpace)) {
+            if (pdoorworld->GetPersistentCell()) {
+                cell = pdoorworld->GetPersistentCell();
             }
         }
         TESObjectCELL_CellRefLockEnter(cell);
@@ -529,12 +529,12 @@ unsigned int BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::Add<NiPoint
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int index = AddUninitialized(functor, currentCapacity, sizeof(NiPointer<NiAVObject>));
-    if (index != 0xFFFFFFFF)
+    unsigned int iindex = AddUninitialized(functor, currentCapacity, sizeof(NiPointer<NiAVObject>));
+    if (iindex != 0xFFFFFFFF)
     {
         NiPointer<NiAVObject> item(aP0);
-        new (static_cast<NiPointer<NiAVObject>*>(data) + index) NiPointer<NiAVObject>(item);
+        new (static_cast<NiPointer<NiAVObject>*>(data) + iindex) NiPointer<NiAVObject>(item);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiPointer_BSFadeNode

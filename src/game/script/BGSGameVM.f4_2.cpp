@@ -290,10 +290,10 @@ bool GameVM::LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad)
     }
     arbFatalLoad = !bloaded || bdataMissing;
     Variable noneVal;
-    for (uint32_t uiStackID : forceReturnLatents) {
+    for (uint32_t stackID : forceReturnLatents) {
         IVirtualMachine* pVM = pImpl;
-        pVM->PostCachedErrorToLogger(CachedStringErrorMessage("Forcing return for this stack due to failed savegame load for latent function call"), uiStackID, ErrorLogger::kError);
-        pImpl->ReturnFromLatent(uiStackID, noneVal);
+        pVM->PostCachedErrorToLogger(CachedStringErrorMessage("Forcing return for this stack due to failed savegame load for latent function call"), stackID, ErrorLogger::kError);
+        pImpl->ReturnFromLatent(stackID, noneVal);
     }
     return bloaded && bdataValid;
 }

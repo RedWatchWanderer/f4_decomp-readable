@@ -173,7 +173,7 @@ bool MoviePlayer::Play(const Movie::PlaybackSettings& arSettings, bool aAlreadyO
         }
         pCurrentMovie = movie;
     }
-    bool played = pCurrentMovie->Play(arSettings);
+    bool bfinishedPlaying = pCurrentMovie->Play(arSettings);
     if (pCurrentMovie) {
         delete pCurrentMovie;
         pCurrentMovie = 0;
@@ -183,7 +183,7 @@ bool MoviePlayer::Play(const Movie::PlaybackSettings& arSettings, bool aAlreadyO
         pPausedMovie = 0;
         BinkPause(pCurrentMovie->pBink, 0);
     }
-    return played;
+    return bfinishedPlaying;
 }
 }   // namespace ns_MoviePlayer_Play
 

@@ -359,7 +359,7 @@ extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
 const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocationContext& arContext) const
 {
     AutoMemContext context(static_cast<MEM_CONTEXT>(112), false, 0, 0);
-    const IAIWorldLocation* result = 0;
+    const IAIWorldLocation* ploc = 0;
     if (Array.size)
     {
         NiPointer<TESObjectREFR> spUser(&arContext.rUser);
@@ -385,14 +385,14 @@ const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocati
         if (spRef)
         {
             if (spRef->spExtraList->GetPrimitive())
-                result = BGSAIWorldLocationPrimitive::Allocate(spRef);
+                ploc = BGSAIWorldLocationPrimitive::Allocate(spRef);
             else
-                result = BGSAIWorldLocationRefRadius::Allocate(spRef, fadjustedRadius);
+                ploc = BGSAIWorldLocationRefRadius::Allocate(spRef, fadjustedRadius);
         }
         else
-            result = BGSAIWorldLocationRefRadius::Allocate(spUser, fadjustedRadius);
+            ploc = BGSAIWorldLocationRefRadius::Allocate(spUser, fadjustedRadius);
     }
-    return result;
+    return ploc;
 }
 }   // namespace ns_BGSPackageDataObjectList_AllocateLocation
 
@@ -498,18 +498,18 @@ public:
 // src: PC_PDB_2019 0x1406af390
 TESBoundObject* BGSPackageDataObjectList::GetObjectA(AITargetContext&) const
 {
-    TESBoundObject* object = 0;
+    TESBoundObject* pobj = 0;
     if (Array.size != 0) {
         const ObjectListItem& item = Array[0];
-        object = item.pObject;
-        if (!object) {
+        pobj = item.pObject;
+        if (!pobj) {
             NiPointer<TESObjectREFR> spRef;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(item.hRef, spRef);
             if (spRef.m_pObject)
-                object = spRef.m_pObject->data.pObjectReference;
+                pobj = spRef.m_pObject->data.pObjectReference;
         }
     }
-    return object;
+    return pobj;
 }
 }   // namespace ns_BGSPackageDataObjectList_GetObjectA
 

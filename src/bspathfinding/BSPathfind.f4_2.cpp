@@ -118,9 +118,9 @@ bool CanActorOpenClosedDoorsOnNavmeshTriangle(BSNavmesh& arNavmesh, unsigned sho
             for (unsigned int i = 0; bresult && i < closedDoorsA.size; ++i) {
                 const BSPathingLockData* actorLock = lockData.get();
                 const PathingDoorPtr* doorData = closedDoorsA.GetData();
-                float doorCost = 0.0f;
-                bresult = actorLock->CanTraverse(doorData[i], doorCost);
-                arfOutCost += doorCost;
+                float fdoorCost = 0.0f;
+                bresult = actorLock->CanTraverse(doorData[i], fdoorCost);
+                arfOutCost += fdoorCost;
             }
         }
     }
@@ -447,8 +447,8 @@ struct TrianglePathSegment {
 template<>
 // src: PC_PDB_2019 0x14249b1f0
 void BSTArray<TrianglePathSegment, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
-    TrianglePathSegment* next = static_cast<TrianglePathSegment*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) TrianglePathSegment;
+    TrianglePathSegment* ploc = static_cast<TrianglePathSegment*>(pBuffer) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) TrianglePathSegment;
 }
 }   // namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_ConstructDefaultItems

@@ -189,26 +189,26 @@ bool ContainerMenu::PlantExplosiveWeapon(
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::CanPlantExplosive,
                                     pPlayer_2, &contRefInst, &fhasPerk);
     if (fhasPerk != 0.0f) {
-      Actor *target = spcontainer.m_pObject->cFormType == 0x41
+      Actor *pactor = spcontainer.m_pObject->cFormType == 0x41
                           ? static_cast<Actor *>(spcontainer.m_pObject)
                           : 0;
       TESForm *object = arItem.pObject;
-      TESObjectWEAP *weapon =
+      TESObjectWEAP *pweapon =
           object->cFormType == 0x2b ? static_cast<TESObjectWEAP *>(object) : 0;
       BGSProjectile *pprojectile =
-          weapon && (unsigned char)(weapon->WeaponData_eType - 10) <= 1
-              ? weapon->GetProjectile(weapon->WeaponData_pAmmo, 0)
+          pweapon && (unsigned char)(pweapon->WeaponData_eType - 10) <= 1
+              ? pweapon->GetProjectile(pweapon->WeaponData_pAmmo, 0)
               : 0;
-      if (target && pprojectile &&
+      if (pactor && pprojectile &&
           Projectile::SpawnProjectileInInventory(pprojectile, pPlayer_2,
-                                                 target, weapon)) {
+                                                 pactor, pweapon)) {
         char pname[260];
         const char *prefix = sActiveExplosiveDescription.uValue.str;
         BSsprintf_char_uint64(pname, sizeof(pname), "%s %s", prefix,
-                      TESFullName::GetFullName(weapon));
-        ExtraDataList *extra = new ExtraDataList;
-        extra->SetOverrideName(pname);
-        BGSInventoryItem item(weapon, extra, 1);
+                      TESFullName::GetFullName(pweapon));
+        ExtraDataList *pextra = new ExtraDataList;
+        pextra->SetOverrideName(pname);
+        BGSInventoryItem item(pweapon, pextra, 1);
         TESObjectREFR_AddTemporaryInventoryItem(spcontainer.m_pObject, item);
         bAddedTempItems = true;
         bPlantedExplosiveWeapon = true;

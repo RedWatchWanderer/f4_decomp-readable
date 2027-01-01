@@ -282,19 +282,19 @@ void OffsetHelper(
     unsigned short ausLeftIndex,
     unsigned short ausRightIndex,
     float afMagnitude) {
-    float fAngle = BSRandom::FloatTwoPi();
+    float frandomAngle = BSRandom::FloatTwoPi();
     NiPoint2 offset;
-    offset.x = cosf(fAngle) * afMagnitude;
-    offset.y = sinf(fAngle) * afMagnitude;
+    offset.x = cosf(frandomAngle) * afMagnitude;
+    offset.y = sinf(frandomAngle) * afMagnitude;
 
     unsigned short usSpan = static_cast<unsigned short>(ausRightIndex - ausLeftIndex);
-    NiPoint2* pBase = apOffsets + ausLeftIndex;
-    float fInvSpan = 1.0f / static_cast<float>(usSpan);
+    NiPoint2* pstart = apOffsets + ausLeftIndex;
+    float fstep = 1.0f / static_cast<float>(usSpan);
     for (unsigned short i = 1; i < usSpan; ++i) {
         NiPoint2 kScaled = offset;
-        float fweight = 1.0f - fabsf(static_cast<float>(i) * fInvSpan - 0.5f) * 2.0f;
+        float fweight = 1.0f - fabsf(static_cast<float>(i) * fstep - 0.5f) * 2.0f;
         kScaled *= fweight;
-        pBase[i] += kScaled;
+        pstart[i] += kScaled;
     }
 
     unsigned short usMidIndex = static_cast<unsigned short>(ausLeftIndex + (usSpan >> 1));

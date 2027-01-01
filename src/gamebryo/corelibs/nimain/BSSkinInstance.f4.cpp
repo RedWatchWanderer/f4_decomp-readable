@@ -244,9 +244,9 @@ bool BSSkin::Instance::GetFlattenedBoneReference(unsigned int auiBone, BSFlatten
 {
     bool bfound = false;
     // Q14: the bone read once into a local (repeating BoneA[auiBone] reallocates the registers)
-    const NiAVObject* pbone = BoneA[auiBone];
-    if (pbone) {
-        arOutBoneRef = BSFlattenedBoneRef(const_cast<NiAVObject*>(pbone), -1);
+    const NiAVObject* pav = BoneA[auiBone];
+    if (pav) {
+        arOutBoneRef = BSFlattenedBoneRef(const_cast<NiAVObject*>(pav), -1);
         return true;
     } else if (BoneTransA[auiBone]) {
         // Q14: tested first, then read into the captured local (declaring it before the test moves its store)

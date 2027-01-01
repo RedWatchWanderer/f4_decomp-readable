@@ -1252,11 +1252,11 @@ void ActorValue::RegisterActorValues()
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(this, 111, "SkillMagAV15", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    ActorValueInfo* dragonSouls = ActorValue_RegisterActorValue(this, 134, "DragonSouls", ActorValueKind::Variable, Unsorted,
+    ActorValueInfo* pdragonSouls = ActorValue_RegisterActorValue(this, 134, "DragonSouls", ActorValueKind::Variable, Unsorted,
         0x402, scratch.Empty(), 0);
     pCOMBAT_HEALTH_REGEN_MULT = ActorValue_RegisterActorValue(this, 135, "CombatHealthRegenMult", ActorValueKind::Variable, Unsorted,
         0x800410, scratch.Empty(), 0);
-    ActorValueInfo* dragonRend = ActorValue_RegisterActorValue(this, 154, "DragonRend", ActorValueKind::Variable, Unsorted,
+    ActorValueInfo* pblockFlying = ActorValue_RegisterActorValue(this, 154, "DragonRend", ActorValueKind::Variable, Unsorted,
         0x402, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(this, 136, "FollowerState", ActorValueKind::Variable, Unsorted,
         0x800, scratch.Empty(), 0);
@@ -1458,9 +1458,9 @@ void ActorValue::RegisterActorValues()
     CallbackStorage luckChange;
     ActorValueInfo_SetModifiedCallback(pLUCK, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&luckChange, Actor_SPECIALModifiedCallback));
     CallbackStorage dragonSoulsChange;
-    ActorValueInfo_SetModifiedCallback(dragonSouls, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&dragonSoulsChange, Actor_DragonSoulsModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(pdragonSouls, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&dragonSoulsChange, Actor_DragonSoulsModifiedCallback));
     CallbackStorage dragonRendChange;
-    ActorValueInfo_SetModifiedCallback(dragonRend, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&dragonRendChange, Actor_BlockFlyingModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(pblockFlying, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&dragonRendChange, Actor_BlockFlyingModifiedCallback));
     CallbackStorage powerArmorBatteryChange;
     ConditionCallbackVisitor conditionVisitor;
     BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_c07e0742(&kHardcodedActorValuesA, &conditionVisitor);
@@ -1938,10 +1938,10 @@ bool ActorValueInfo::Load(TESFile* apFile)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
         {
-            switch (chunk) {
+            switch (chunkid) {
             case 'CSED':
                 TESDescription_LoadDescriptionData(this, apFile);
                 break;
@@ -2018,7 +2018,7 @@ bool ActorValueInfo::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     if (apFile->m_currentform_sFormVersion < 0x4f && !_strnicmp(GetFormEditorID(), "AV", 2)) {
         char buf[0x104];
@@ -3514,15 +3514,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_Add
 

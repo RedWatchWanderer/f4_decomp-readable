@@ -162,7 +162,7 @@ void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hAcquireRef, spacquireRef);
         if (!rexecState.pAcquired || !spacquireRef) {
             IAITarget* pTarget = static_cast<BGSPackageDataTarget*>(kParams.GetParam(0, arContext.rParams.pPackageParams));
-            bool bValid = false;
+            bool bvalid = false;
             if (pTarget) {
                 AITargetContext targContext;
                 targContext.pQuest = arContext.rParams.pTarget;
@@ -170,16 +170,16 @@ void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
                 const BGSPackageDataBool* pA = static_cast<const BGSPackageDataBool*>(kParams.GetParam(2, arContext.rParams.pPackageParams));
                 const BGSPackageDataBool* pB = static_cast<const BGSPackageDataBool*>(kParams.GetParam(3, arContext.rParams.pPackageParams));
                 const BGSPackageDataBool* pC = static_cast<const BGSPackageDataBool*>(kParams.GetParam(4, arContext.rParams.pPackageParams));
-                bool bA = pA ? pA->bValue : false;
+                bool ballowSteal = pA ? pA->bValue : false;
                 bool bB = pB ? pB->bValue : false;
-                bool bC = pC ? pC->bValue : false;
+                bool ballowKill = pC ? pC->bValue : false;
                 do {
-                    bValid = rexecState.SetTargetIfValid(*pTarget, targContext, bA, bB, bC);
-                    if (bValid)
+                    bvalid = rexecState.SetTargetIfValid(*pTarget, targContext, ballowSteal, bB, ballowKill);
+                    if (bvalid)
                         break;
                 } while (pTarget->HasNextTarget() ? (pTarget->NextTarget(), true) : false);
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hAcquireRef, spacquireRef);
-                if (!bValid || !rexecState.pAcquired || !spacquireRef)
+                if (!bvalid || !rexecState.pAcquired || !spacquireRef)
                     arContext.SetNodeFailed();
             } else {
                 arContext.SetNodeFailed();
@@ -384,8 +384,8 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
         return;
     }
 
-    uint32_t uiSitSleep = ractor->actorState.GetSitSleepState();
-    if (uiSitSleep != 3 && uiSitSleep != 7)
+    uint32_t esitSleepState = ractor->actorState.GetSitSleepState();
+    if (esitSleepState != 3 && esitSleepState != 7)
     {
         switch (rexecState.eAcquireType)
         {
@@ -679,18 +679,18 @@ FactoryManager_ExecState& BSTSingletonImplicit_QInstance_IProcedureTreeExecState
 void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
 {
     void* pActor = arContext.rParams.unk00;
-    BGSProcedureAcquireExecState* activateContext = static_cast<BGSProcedureAcquireExecState*>(&arContext.rExecState);
-    if (!activateContext->pActivateState)
+    BGSProcedureAcquireExecState* rexecState = static_cast<BGSProcedureAcquireExecState*>(&arContext.rExecState);
+    if (!rexecState->pActivateState)
     {
         AITargetContext targetCtx(pActor, arContext.rParams.unk08);
         TESObjectREFR* pRef;
-        GetTargetRef(activateContext->pPackageTarget->GetRef(targetCtx), pRef);
+        GetTargetRef(rexecState->pPackageTarget->GetRef(targetCtx), pRef);
         NiPointer<TESObjectREFR> sptargetRef(pRef);
         if (!sptargetRef.m_pObject)
             return;
 
         AIWorldLocationContext locContext(pActor, arContext.rParams.unk10, arContext.rParams.unk08);
-        const IAIWorldLocation* pLocation = activateContext->target.ResolveLocation(locContext);
+        const IAIWorldLocation* plocation = rexecState->target.ResolveLocation(locContext);
 
         BGSProcedureActivateExecState* pNewState = 0;
         FactoryManager_ExecState& manager = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
@@ -699,16 +699,16 @@ void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
         FactoryManager_ExecState::Entry* found = manager.FindEntry(crc, BGSTypedItem_TypeName_BGSProcedureActivateExecState);
         if (found && found->creator)
             pNewState = static_cast<BGSProcedureActivateExecState*>(found->creator->Create());
-        activateContext->pActivateState = pNewState;
+        rexecState->pActivateState = pNewState;
 
         BGSPackageDataActivate* pData = static_cast<BGSPackageDataActivate*>(static_cast<BGSPackageDataBase2*>(parameterArray.GetParam(0, arContext.rParams.unk10)));
-        activateContext->pActivateState->Init(&activateContext->target, pData->GetType(), activateContext->pBoundObject, pLocation, false);
+        rexecState->pActivateState->Init(&rexecState->target, pData->GetType(), rexecState->pBoundObject, plocation, false);
     }
 
-    BGSProcessContext targContext(arContext.rParams, *activateContext->pActivateState);
-    activateContext->pActivateState->Process(targContext);
-    if (targContext.bNodeDone)
-        SubProcedureComplete(arContext, targContext.bNodeSucceeded);
+    BGSProcessContext activateContext(arContext.rParams, *rexecState->pActivateState);
+    rexecState->pActivateState->Process(activateContext);
+    if (activateContext.bNodeDone)
+        SubProcedureComplete(arContext, activateContext.bNodeSucceeded);
 }
 }   // namespace ns_BGSProcedureAcquire_SubProcessActivate
 

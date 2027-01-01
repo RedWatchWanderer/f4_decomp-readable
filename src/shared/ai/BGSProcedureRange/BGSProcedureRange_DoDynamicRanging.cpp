@@ -970,10 +970,10 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
     TESObjectREFR* pLeaderRef = rState.spLeaderRef;
     const NiPointer<TESObjectREFR> spLeader(pLeaderRef);
     Actor* pLeader = pLeaderRef ? AsActor(pLeaderRef) : 0;
-    Actor* pActor = &arContext.QActor();
+    Actor* ractor = &arContext.QActor();
 
     const bool actorWasVisible = rState.IsVisible;
-    rState.IsVisible = pActor->IsVisible();
+    rState.IsVisible = ractor->IsVisible();
 
     if (pLeaderRef && pLeader)
     {
@@ -982,7 +982,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
         if (iFormation >= 0)
         {
             const float fSpacing = QFloatParam(arContext, PARAM_SPACING, fAIRangeLineFormationSpacing.Float());
-            BGSRangeFormationsSingleton::QInstance()->AddFollower(pActor->GetActorHandle(), ahleader, iFormation, fSpacing);
+            BGSRangeFormationsSingleton::QInstance()->AddFollower(ractor->GetActorHandle(), ahleader, iFormation, fSpacing);
         }
 
         float fMinRange = QFloatParam(arContext, PARAM_MIN_RANGE, fDefaultMinRange);
@@ -990,8 +990,8 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
         const float fSideRange = QFloatParam(arContext, PARAM_SIDE_RANGE, fDefaultSideRange);
         const float fGoalRadius = QFloatParam(arContext, PARAM_GOAL_RADIUS, fDefaultGoalRadius);
 
-        const bool bSameSpace = TESObjectREFR_Util::ExistInSameSpace(pActor, spLeader, true);
-        if (!bSameSpace && rState.eState != BGSProcedureRangeExecState::RANGE_STATE_FOLLOW)
+        const bool bisInsameSpace = TESObjectREFR_Util::ExistInSameSpace(ractor, spLeader, true);
+        if (!bisInsameSpace && rState.eState != BGSProcedureRangeExecState::RANGE_STATE_FOLLOW)
         {
             rState.eState = BGSProcedureRangeExecState::RANGE_STATE_FOLLOW;
             rState.spRequest = 0;
@@ -999,7 +999,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
         }
 
         float fSideMult = rState.bPreferRightSide ? fRightSideMult : fLeftSideMult;
-        const RangeFollowerInfo* pInfo = BGSRangeFormationsSingleton::QInstance()->QFollowerInfo(pActor->GetActorHandle());
+        const RangeFollowerInfo* pInfo = BGSRangeFormationsSingleton::QInstance()->QFollowerInfo(ractor->GetActorHandle());
         const bool bInFormation = pInfo && pInfo->QHasOffset();
         if (bInFormation)
         {
@@ -1017,7 +1017,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
         {
         case BGSProcedureRangeExecState::RANGE_STATE_STAND:
             if (bDialogueStarted)
-                pActor->StopMoving(fStopDeceleration);
+                ractor->StopMoving(fStopDeceleration);
             if (!bInDialogue)
             {
                 rState.eState = BGSProcedureRangeExecState::RANGE_STATE_RANGING;
@@ -1025,19 +1025,19 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
             }
             break;
         case BGSProcedureRangeExecState::RANGE_STATE_FOLLOW:
-            if (!bSameSpace)
+            if (!bisInsameSpace)
             {
-                if (!rState.spRequest || pActor->IsPathingComplete())
+                if (!rState.spRequest || ractor->IsPathingComplete())
                 {
                     rState.spRequest = new PathingRequest;
                     rState.spSolution = 0;
                     const NiPoint3& rLocation = pLeader->GetLocationOnActor();
                     TESObjectCELL* pCell = spLeader->pParentCell;
                     TESWorldSpace* pWorld = TESObjectREFR_GetWorldSpace(spLeader);
-                    pActor->BuildRequest(rState.spRequest, rLocation, pCell, pWorld, fGoalRadius, 0, false);
+                    ractor->BuildRequest(rState.spRequest, rLocation, pCell, pWorld, fGoalRadius, 0, false);
                     rState.spRequest->SetSpeedAtGoal(0.0f);
                     rState.spRequest->SetGoalOnNavmesh(false);
-                    pActor->SetPathfindingGoal(rState.spRequest);
+                    ractor->SetPathfindingGoal(rState.spRequest);
                 }
             }
             else
@@ -1090,18 +1090,18 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                             }
                         }
                         rState.spSolution = pathMessage.spSolution;
-                        pActor->SetPathfindingRequestAndPath(rState.spRequest, rState.spSolution, false);
+                        ractor->SetPathfindingRequestAndPath(rState.spRequest, rState.spSolution, false);
                     }
 
                     if (pLeader == TESObjectREFR_pPlayerRefr && rState.WarpUtil.UpdateTrackerAndCheckIfReadyToRun())
                     {
                         if (bFailed)
                         {
-                            if (!rState.IsVisible && !pActor->RequestedMoving())
-                                rState.WarpUtil.ProcessPathFailureWarpRequest(*pActor, *pLeader, fPathFailureWarpDistance, true);
+                            if (!rState.IsVisible && !ractor->RequestedMoving())
+                                rState.WarpUtil.ProcessPathFailureWarpRequest(*ractor, *pLeader, fPathFailureWarpDistance, true);
                         }
                         else
-                            rState.WarpUtil.CheckDistancesWarpRequest(*pActor, *pLeader, true);
+                            rState.WarpUtil.CheckDistancesWarpRequest(*ractor, *pLeader, true);
                     }
                     rState.eState = BGSProcedureRangeExecState::RANGE_STATE_RANGING;
                     break;
@@ -1119,14 +1119,14 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD;
             else
             {
-                bool bPickPoint = false;
+                bool btransitionToWanderMode = false;
                 switch (rState.eDestination)
                 {
                 case BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD:
                     if (QBoolParam(arContext, PARAM_ALLOW_PAUSE, true))
                     {
                         if (GetTimeLeft(rState.GoToLeaderCooldown) > 0.0f)
-                            bPickPoint = true;
+                            btransitionToWanderMode = true;
                         else
                         {
                             rState.eDestination = BGSProcedureRangeExecState::IB_FACE_LEADER;
@@ -1143,7 +1143,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                     }
                     break;
                 case BGSProcedureRangeExecState::IB_APPROACH_LEADER:
-                    if (pActor->IsPathingComplete() && GetTimeLeft(rState.MovementTimer) < 0.0f)
+                    if (ractor->IsPathingComplete() && GetTimeLeft(rState.MovementTimer) < 0.0f)
                     {
                         rState.eDestination = BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER;
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
@@ -1151,20 +1151,20 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                     break;
                 case BGSProcedureRangeExecState::IB_IDLE_AT_POINT:
                 case BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER:
-                    bPickPoint = GetTimeLeft(rState.MovementTimer) < 0.0f;
+                    btransitionToWanderMode = GetTimeLeft(rState.MovementTimer) < 0.0f;
                     break;
                 case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
-                    if (rState.spSolution && pActor->IsPathingComplete())
+                    if (rState.spSolution && ractor->IsPathingComplete())
                     {
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
                         rState.eDestination = BGSProcedureRangeExecState::IB_IDLE_AT_POINT;
-                        pActor->pCurrentProcess->SetIdleTimer(0.0f);
-                        pActor->pCurrentProcess->SetPickNewIdle(true);
+                        ractor->pCurrentProcess->SetIdleTimer(0.0f);
+                        ractor->pCurrentProcess->SetPickNewIdle(true);
                     }
                     break;
                 }
 
-                if (bPickPoint && (pLeader != pPlayer_2 || !IsPlayerInDialogue()))
+                if (btransitionToWanderMode && (pLeader != pPlayer_2 || !IsPlayerInDialogue()))
                 {
                     const float fMinRadius = QFloatParam(arContext, PARAM_MIN_IDLE_RADIUS, fDefaultMinIdleRadius);
                     const float fMaxRadius = QFloatParam(arContext, PARAM_MAX_IDLE_RADIUS, fDefaultMaxIdleRadius);
@@ -1192,26 +1192,26 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 const NiPoint4::NiPoint4Struct& forward = leaderCCRotation.m_pEntry[1].v;
                 NiPoint3 kForward(forward.x, forward.y, forward.z);
                 const NiPoint3 kSide = kForward.Cross(NiPoint3::UNIT_Z);
-                pActor->pCurrentProcess->SetIdleTimer(fFollowIdleTimer);
-                pActor->pCurrentProcess->SetPickNewIdle(false);
+                ractor->pCurrentProcess->SetIdleTimer(fFollowIdleTimer);
+                ractor->pCurrentProcess->SetPickNewIdle(false);
 
                 NiPoint3 leaderMovementDir;
                 pLeader->GetDirectionVector(leaderMovementDir, true);
                 const float fHeading = leaderMovementDir.Dot(kForward);
-                const float fSpeed = pActor->NormalizeSpeed(pLeader->GetMovementSpeed());
-                float fWeight = (fSpeed * 0.5f) * ((fHeading + 1.0f) * 0.5f);
-                BSClamp(fWeight, 0.0f, 1.0f);
+                const float fSpeed = ractor->NormalizeSpeed(pLeader->GetMovementSpeed());
+                float fpercentDistance = (fSpeed * 0.5f) * ((fHeading + 1.0f) * 0.5f);
+                BSClamp(fpercentDistance, 0.0f, 1.0f);
 
-                float fAhead = (fMaxRange - fMinRange) * fWeight + fMinRange;
+                float fAhead = (fMaxRange - fMinRange) * fpercentDistance + fMinRange;
                 if (bInFormation)
                     fAhead = -pInfo->fAbsoluteRowSpacing;
 
-                if (pActor->GetParentCell() && !pActor->GetParentCell()->IsInterior())
+                if (ractor->GetParentCell() && !ractor->GetParentCell()->IsInterior())
                 {
                     if (!(GetTimeLeft(rState.SideSwitchCooldown) > 0.0f))
                     {
                         // Q14: Use unnamed aligned temporaries for the side test.
-                        const bool bSide = (pActor->GetLocation() - AlignedPoint(leaderLoc.Location)).Cross(AlignedPoint(kForward)).z >= 0.0f;
+                        const bool bSide = (ractor->GetLocation() - AlignedPoint(leaderLoc.Location)).Cross(AlignedPoint(kForward)).z >= 0.0f;
                         if (bSide != rState.bPreferRightSide)
                         {
                             SetDelay(rState.SideSwitchCooldown, fAIRangeSideSwitchCooldown.Float());
@@ -1233,13 +1233,13 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 break;
             }
             case BGSProcedureRangeExecState::IB_FACE_LEADER:
-                idealLocation = pActor->GetLocation();
-                pActor->pCurrentProcess->SetProcedureHeadTrackTarget(pActor, pLeader);
+                idealLocation = ractor->GetLocation();
+                ractor->pCurrentProcess->SetProcedureHeadTrackTarget(ractor, pLeader);
                 break;
             case BGSProcedureRangeExecState::IB_APPROACH_LEADER:
             case BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER:
                 idealLocation = pLeader->GetLocation();
-                pActor->pCurrentProcess->SetProcedureHeadTrackTarget(pActor, pLeader);
+                ractor->pCurrentProcess->SetProcedureHeadTrackTarget(ractor, pLeader);
                 break;
             case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
             case BGSProcedureRangeExecState::IB_IDLE_AT_POINT:
@@ -1247,7 +1247,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 break;
             }
 
-            const float fSqrGoalDistance = GetOffset(idealLocation, pActor->GetLocation()).SqrLength();
+            const float fSqrGoalDistance = GetOffset(idealLocation, ractor->GetLocation()).SqrLength();
             switch (rState.eDestination)
             {
             case BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD:
@@ -1294,7 +1294,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 else
                 {
                     BSPathingRequestPtr spcurrRequest;
-                    pActor->GetCurrentPathingRequest(spcurrRequest);
+                    ractor->GetCurrentPathingRequest(spcurrRequest);
                     if ((!rState.spRequest || spcurrRequest != rState.spRequest) && rState.eDestination == BGSProcedureRangeExecState::DESTINATION_MODE_WANDER)
                     {
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
@@ -1304,16 +1304,16 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 break;
             }
             case BGSProcedureRangeExecState::IB_FACE_LEADER:
-                if (!pActor->IsPathing())
+                if (!ractor->IsPathing())
                 {
-                    const float fTolerance = pActor->GetVisualsRace()->QAngularTolerance();
-                    pActor->RequestRotate(leaderLoc.Location, fTolerance * DEG_TO_RAD_BGSProcedureRange);
+                    const float fTolerance = ractor->GetVisualsRace()->QAngularTolerance();
+                    ractor->RequestRotate(leaderLoc.Location, fTolerance * DEG_TO_RAD_BGSProcedureRange);
                 }
                 break;
             case BGSProcedureRangeExecState::IB_IDLE_AT_POINT:
             case BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER:
-                if (pActor->GetMovementSpeed() > 0.0f && !pActor->IsStopping())
-                    pActor->StopMoving(fStopDeceleration);
+                if (ractor->GetMovementSpeed() > 0.0f && !ractor->IsStopping())
+                    ractor->StopMoving(fStopDeceleration);
                 break;
             }
 
@@ -1336,21 +1336,21 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                         else
                         {
                             // Q14: The arc cutoff and speed calculation each compute this distance in the original.
-                            const float fGoalDistance = GetOffset(rState.CurrentTargetLocation.Location, pActor->GetLocation()).Length();
-                            rState.spParameters->fSpeed = CalculateRangingSpeed(*pActor, *pLeader, arContext.QSeconds(),
-                                GetOffset(rState.CurrentTargetLocation.Location, pActor->GetLocation()).Length(), actorWasVisible);
+                            const float fGoalDistance = GetOffset(rState.CurrentTargetLocation.Location, ractor->GetLocation()).Length();
+                            rState.spParameters->fSpeed = CalculateRangingSpeed(*ractor, *pLeader, arContext.QSeconds(),
+                                GetOffset(rState.CurrentTargetLocation.Location, ractor->GetLocation()).Length(), actorWasVisible);
                             rState.spParameters->kRotationSpeedMult = DefaultRotationSpeedMultS_BGSProcedureRange;
-                            rState.spParameters->fAcceleration = pActor->GetNormalizedAcceleration();
-                            rState.spParameters->fDeceleration = pActor->GetNormalizedDeceleration();
-                            rState.spParameters->fAngularAcceleration = pActor->GetNormalizedAngleAcceleration();
+                            rState.spParameters->fAcceleration = ractor->GetNormalizedAcceleration();
+                            rState.spParameters->fDeceleration = ractor->GetNormalizedDeceleration();
+                            rState.spParameters->fAngularAcceleration = ractor->GetNormalizedAngleAcceleration();
                             rState.bDoSplice = false;
                             rState.RequiresDirectPathFromLeader = false;
 
                             rState.spRequest = new PathingRequest;
-                            pActor->BuildRequest(rState.spRequest, rState.CurrentTargetLocation, fGoalRadius, 0, false);
+                            ractor->BuildRequest(rState.spRequest, rState.CurrentTargetLocation, fGoalRadius, 0, false);
 
-                            const float fActorZ = pActor->GetLocationOnActor().z;
-                            if (pActor->IsSwimming())
+                            const float fActorZ = ractor->GetLocationOnActor().z;
+                            if (ractor->IsSwimming())
                                 FixPathingLocationZ(rState.spRequest->QStart(), fActorZ, true);
                             if (pLeader->IsSwimming())
                             {
@@ -1364,10 +1364,10 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                             rState.spRequest->SetSpeedAtGoal(0.0f);
                             rState.spRequest->SetMovementParameters(rState.spParameters);
                             rState.spRequest->SetGoalOnNavmesh(true);
-                            if (pActor->RequestedMoving())
+                            if (ractor->RequestedMoving())
                             {
                                 rState.spRequest->SetUseStartHeading(true);
-                                rState.spRequest->SetStartHeading(pActor->GetMovementHeading());
+                                rState.spRequest->SetStartHeading(ractor->GetMovementHeading());
                             }
                             if (rState.eDestination == BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD && pLeader->RequestedMoving())
                                 rState.spRequest->SetActorAvoidanceParametersIgnoreOneActor(pLeader->iFormID);
@@ -1386,7 +1386,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                                 kRight.y = kToGoal.z * up.x - kToGoal.x * up.z;
                                 kRight.z = kToGoal.x * up.y - kToGoal.y * up.x;
                                 NiPoint3 actorMovementVector;
-                                pActor->GetDirectionVector(actorMovementVector, true);
+                                ractor->GetDirectionVector(actorMovementVector, true);
                                 rState.spRequest->MeanderSettings.eType = actorMovementVector.Dot(kRight) >= 0.0f ? BSPathingRequest::SIDE_RIGHT : BSPathingRequest::SIDE_LEFT;
 
                                 const float fMinSide = QFloatParam(arContext, PARAM_MIN_SIDE_DISTANCE, fDefaultMinSideDistance);
@@ -1398,7 +1398,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                                 rState.spRequest->MeanderSettings.AmplitudeRange.x = fMinTurn;
                                 rState.spRequest->MeanderSettings.AmplitudeRange.y = fMaxTurn;
 
-                                if (pActor->GetMovementSpeed() > fMinSpliceSpeed && rState.spSolution && rState.spSolution->IsValid() && rState.spSolution->GetNodeCount() >= 2)
+                                if (ractor->GetMovementSpeed() > fMinSpliceSpeed && rState.spSolution && rState.spSolution->IsValid() && rState.spSolution->GetNodeCount() >= 2)
                                 {
                                     int iSide = BSPathingRequest::SIDE_ANY;
                                     const NiPoint3 kGoal = rState.spRequest->QGoal().Location;
@@ -1409,19 +1409,19 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                                     NiPoint3 offsetP;
                                     float foffsetT;
                                     // Q14: Pass the returned movement position directly.
-                                    rState.spSolution->FindClosestPointOnPath(pActor->IMovementState::GetLocation(), 0.0f, foffsetT, offsetP);
+                                    rState.spSolution->FindClosestPointOnPath(ractor->IMovementState::GetLocation(), 0.0f, foffsetT, offsetP);
                                     const int iStart = static_cast<int>(foffsetT);
-                                    const int iCount = rState.spSolution->GetNodeCount();
-                                    if (iStart < iCount)
+                                    const int inodeCount = rState.spSolution->GetNodeCount();
+                                    if (iStart < inodeCount)
                                     {
                                         const int iNext = iStart + 1;
-                                        int iJoin = BSMin(iCount, iNext);
+                                        int iJoin = BSMin(inodeCount, iNext);
                                         NiPoint3 kPathDir;
                                         CopyDirection(kPathDir, lastPathDir);
                                         const NiPoint3 kPathRight = kPathDir.Cross(NiPoint3::UNIT_Z);
                                         const float fRadius = QFloatParam(arContext, PARAM_MAX_TURN_DISTANCE, fDefaultMaxTurnDistance) * fSpliceRadiusMult;
                                         const float fSqrRadius = fRadius * fRadius;
-                                        for (; iJoin < iCount && iJoin < iStart + 10; ++iJoin)
+                                        for (; iJoin < inodeCount && iJoin < iStart + 10; ++iJoin)
                                         {
                                             const BSPathingNode& rNode = rState.spSolution->GetNode(iJoin);
                                             // Q14: Copy the node point and name the three products before summing the projection.
@@ -1442,9 +1442,9 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                                             }
                                         }
 
-                                        if (iJoin >= iCount - 1)
+                                        if (iJoin >= inodeCount - 1)
                                         {
-                                            iJoin = BSMin(iNext, iCount - 1);
+                                            iJoin = BSMin(iNext, inodeCount - 1);
                                             const BSPathingNode& rNode = rState.spSolution->GetNode(iJoin);
                                             if (TangentAlignment(rNode.QTangent(), kPathDir) > fMinSpliceTangentDot)
                                                 iSide = kPathRight.Dot(rNode.QTangent()) >= 0.0f ? BSPathingRequest::SIDE_RIGHT : BSPathingRequest::SIDE_LEFT;

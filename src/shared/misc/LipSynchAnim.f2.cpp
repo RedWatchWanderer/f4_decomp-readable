@@ -71,46 +71,46 @@ bool LipSynchAnim::GetPhonemesForTime(float afTime, float* apDest, unsigned int 
     bool bOnLastFrame = false;
     float fframe = afTime / LIP_FRAME_TIME;
     unsigned int uiframe = static_cast<unsigned int>(fframe);
-    float fBlend;
+    float fblend;
     if (uiframe >= iNumFrames) {
-        fBlend = 1.0f - (afTime - fTotalTime) * LIP_FADE_RATE;
-        if (fBlend > 1.0f) {
-            fBlend = 1.0f;
-        } else if (fBlend < 0.0f) {
-            fBlend = 0.0f;
+        fblend = 1.0f - (afTime - fTotalTime) * LIP_FADE_RATE;
+        if (fblend > 1.0f) {
+            fblend = 1.0f;
+        } else if (fblend < 0.0f) {
+            fblend = 0.0f;
         }
         uiframe = iNumFrames > 1 ? iNumFrames - 1 : 0;
         bOnLastFrame = true;
     } else {
-        fBlend = fframe - floorf(fframe);
+        fblend = fframe - floorf(fframe);
     }
 
     if (pPhonemes) {
-        const float* pFrame = &pPhonemes[uiframe * uiNumTargets];
+        const float* pframestart = &pPhonemes[uiframe * uiNumTargets];
         for (unsigned int i = 0; i < uitargetCount; ++i) {
-            if (fBlend * pFrame[i] != apDest[i]) {
+            if (fblend * pframestart[i] != apDest[i]) {
                 bchanged = true;
                 i = uitargetCount;
             }
         }
-        if (!bOnLastFrame && fBlend != 0.0f && uiframe + 1 < iNumFrames) {
-            const float* pnextFrameStart = &pFrame[uiNumTargets];
+        if (!bOnLastFrame && fblend != 0.0f && uiframe + 1 < iNumFrames) {
+            const float* pnextFrameStart = &pframestart[uiNumTargets];
             for (unsigned int i = 0; i < uitargetCount; ++i) {
-                const float fCurrent = pFrame[i];
-                apDest[i] = (pnextFrameStart[i] - fCurrent) * fBlend + fCurrent;
+                const float fCurrent = pframestart[i];
+                apDest[i] = (pnextFrameStart[i] - fCurrent) * fblend + fCurrent;
             }
         } else {
-            memcpy_s(apDest, uitargetCount * 4, pFrame, uitargetCount * 4);
+            memcpy_s(apDest, uitargetCount * 4, pframestart, uitargetCount * 4);
         }
     } else if (ppPhonemes) {
         const unsigned int uicount = uiNumTargets < LIP_OLD_PHONEME_COUNT ? uiNumTargets : LIP_OLD_PHONEME_COUNT;
         float fphonemeValueForCurrentTime[LIP_OLD_PHONEME_COUNT];
         memcpy_s(fphonemeValueForCurrentTime, uicount * 4, ppPhonemes[uiframe], uicount * 4);
-        if (!bOnLastFrame && fBlend != 0.0f && uiframe + 1 < iNumFrames) {
+        if (!bOnLastFrame && fblend != 0.0f && uiframe + 1 < iNumFrames) {
             float fnextFrame[LIP_OLD_PHONEME_COUNT];
             memcpy_s(fnextFrame, uicount * 4, ppPhonemes[uiframe + 1], uicount * 4);
             for (unsigned int i = 0; i < uicount; ++i) {
-                fphonemeValueForCurrentTime[i] = (fnextFrame[i] - fphonemeValueForCurrentTime[i]) * fBlend + fphonemeValueForCurrentTime[i];
+                fphonemeValueForCurrentTime[i] = (fnextFrame[i] - fphonemeValueForCurrentTime[i]) * fblend + fphonemeValueForCurrentTime[i];
             }
         }
         if (uiNumPhonemeTargets >= LIP_OLD_PHONEME_COUNT) {
@@ -122,11 +122,11 @@ bool LipSynchAnim::GetPhonemesForTime(float afTime, float* apDest, unsigned int 
         if (bHasGestures) {
             float fmodifierValueForCurrentTime[LIP_OLD_MODIFIER_COUNT];
             memcpy_s(fmodifierValueForCurrentTime, sizeof(fmodifierValueForCurrentTime), ppModifiers[uiframe], sizeof(fmodifierValueForCurrentTime));
-            if (!bOnLastFrame && fBlend != 0.0f && uiframe + 1 < iNumFrames) {
-                float fnextModifiers[LIP_OLD_MODIFIER_COUNT];
-                memcpy_s(fnextModifiers, sizeof(fnextModifiers), ppModifiers[uiframe + 1], sizeof(fnextModifiers));
+            if (!bOnLastFrame && fblend != 0.0f && uiframe + 1 < iNumFrames) {
+                float fnextFrame[LIP_OLD_MODIFIER_COUNT];
+                memcpy_s(fnextFrame, sizeof(fnextFrame), ppModifiers[uiframe + 1], sizeof(fnextFrame));
                 for (unsigned int i = 0; i < LIP_OLD_MODIFIER_COUNT; ++i) {
-                    fmodifierValueForCurrentTime[i] = fmodifierValueForCurrentTime[i] + (fnextModifiers[i] - fmodifierValueForCurrentTime[i]) * fBlend;
+                    fmodifierValueForCurrentTime[i] = fmodifierValueForCurrentTime[i] + (fnextFrame[i] - fmodifierValueForCurrentTime[i]) * fblend;
                 }
             }
             LipSynchUtility::TranslateFrameFromOldLipModifierToNewMorphs(fmodifierValueForCurrentTime, apDest, uitargetCount, aeSex);

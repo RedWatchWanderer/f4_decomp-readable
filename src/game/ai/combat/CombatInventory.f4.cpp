@@ -384,8 +384,8 @@ protected:
 // src: PC_PDB_2019 0x14103e860
 bool CombatInventory::CanEquip(unsigned auiSlot, CombatInventoryItem *apItem) {
   CombatHandlePtr_Actor spattacker(pCombatController->Attacker());
-  bool bcanEquip = spattacker.pObject->CanEquip();
-  if (bcanEquip) {
+  bool bresult = spattacker.pObject->CanEquip();
+  if (bresult) {
     unsigned short usSlots = apItem ? apItem->Slot_Slot_usUsedSlots : 1 << auiSlot;
 
     for (unsigned i = 0; i < EquippedItemArray.size; ++i) {
@@ -399,7 +399,7 @@ bool CombatInventory::CanEquip(unsigned auiSlot, CombatInventoryItem *apItem) {
               pequippedItems[i].pItem->CheckShouldEquipNoThrow(pCombatController)) {
             if ((uiItemRestrictions & (1 << pequippedItems[i].pItem->GetType())) <= 0 &&
                 CheckMinimumRange(pequippedItems[i].pItem)) {
-              bcanEquip = false;
+              bresult = false;
               break;
             }
           }
@@ -407,7 +407,7 @@ bool CombatInventory::CanEquip(unsigned auiSlot, CombatInventoryItem *apItem) {
       }
     }
   }
-  return bcanEquip;
+  return bresult;
 }
 }   // namespace ns_CombatInventory_CanEquip
 
@@ -1187,12 +1187,12 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(CombatInventor
     CombatInventoryItem* pResult = 0;
     if (InventoryArray[aeCategory].iSize != 0) {
         BSTSmallArray<BSTTuple<float, CombatInventoryItem*>, 128> sortedItemArray;
-        for (uint32_t uiIndex = 0; uiIndex < InventoryArray[aeCategory].iSize; ++uiIndex) {
-            CombatInventoryItem* pItem = InventoryArray[aeCategory].pBuffer[uiIndex];
-            if (IsItemValid(pItem)) {
-                float fRange = pItem->GetMaxRange();
-                if (fRange > 0.0f) {
-                    SortedInsert(sortedItemArray, BSTTuple<float, CombatInventoryItem*>(fRange, pItem),
+        for (uint32_t i = 0; i < InventoryArray[aeCategory].iSize; ++i) {
+            CombatInventoryItem* pitem = InventoryArray[aeCategory].pBuffer[i];
+            if (IsItemValid(pitem)) {
+                float fmaxRange = pitem->GetMaxRange();
+                if (fmaxRange > 0.0f) {
+                    SortedInsert(sortedItemArray, BSTTuple<float, CombatInventoryItem*>(fmaxRange, pitem),
                         TupleUtils::FirstObjectSortingFunctor<float, CombatInventoryItem*>());
                 }
             }
@@ -1706,16 +1706,16 @@ public:
 // src: PC_PDB_2019 0x141042230
 bool CombatInventory::AddTorch(TESObjectLIGH* apTorch)
 {
-    bool bResult = false;
+    bool bresult = false;
     const BGSEquipSlot* pSlot = BGSEquipType::GetEquipSlotForForm(apTorch, 0);
     if (CheckSlot(pSlot)) {
         CombatHandleSmartPtr<Actor> spattacker(pCombatController->GetAttacker());
         Actor* pAttacker = spattacker;
         const float fscore = CombatInventoryItemTorch::CalculateScore(pCombatController, apTorch);
         const float fmaxRange = CombatUtilities::CalculateItemMaxRange(pAttacker, apTorch, 0);
-        bResult = AddItem(new CombatInventoryItemTorch(apTorch, fscore, fmaxRange), pSlot);
+        bresult = AddItem(new CombatInventoryItemTorch(apTorch, fscore, fmaxRange), pSlot);
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatInventory_AddTorch
 
@@ -2114,8 +2114,8 @@ public:
 bool CombatInventory::AddSpell(SpellItem* apSpell)
 {
     bool bAdded = false;
-    const int eType = apSpell->GetSpellType();
-    if (eType == 0 || eType == 5) {
+    const int etype = apSpell->GetSpellType();
+    if (etype == 0 || etype == 5) {
         const BGSEquipSlot* pSlot = BGSEquipType::GetEquipSlotForForm(apSpell, nullptr);
         if (CheckSlot(pSlot)) {
             CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
@@ -2305,16 +2305,16 @@ class CombatInventoryItemMagic : public CombatInventoryItem
 // src: PC_PDB_2019 0x1410425e0
 bool CombatInventory::AddStaff(TESObjectWEAP* apStaff)
 {
-    bool bAdded = false;
+    bool bresult = false;
     CombatHandlePtr_Actor spattacker(pCombatController->GetAttackerRef());
     const bool bUsable = spattacker->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(apStaff, 0), true) && apStaff->pFormEnchanting;
     if (bUsable)
     {
         BGSEquipSlot* pSlot = BGSEquipType::GetEquipSlotForForm(apStaff, 0);
         if (CheckSlot(pSlot))
-            bAdded = AddItem(CreateMagicInventoryItem(CombatInventoryItem::TYPE_STAFF, apStaff, apStaff->pFormEnchanting), pSlot);
+            bresult = AddItem(CreateMagicInventoryItem(CombatInventoryItem::TYPE_STAFF, apStaff, apStaff->pFormEnchanting), pSlot);
     }
-    return bAdded;
+    return bresult;
 }
 }   // namespace ns_CombatInventory_AddStaff
 
@@ -2811,18 +2811,18 @@ CombatInventoryItemMagic* CombatInventory::CreateMagicInventoryItem(CombatInvent
     if (itemData.GatherData())
     {
         CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(pCombatController->spCachedAttacker, pCombatController->hAttacker));
-        const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(apMagic, MagicSystem::CastingSource(0));
-        float fCost = itemData.CalculateCost();
+        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apMagic, MagicSystem::CastingSource(0));
+        float fcost = itemData.CalculateCost();
         // Resource type 6: meaning unknown.
-        bool bNeedsResource = fCost > 0.0f && pResource && pResource->eAVType != ActorValue_AVType::CHARGE;
-        if (!bNeedsResource || spattacker.pPointer->GetPermanentActorValue(*pResource) >= fCost)
+        bool bNeedsResource = fcost > 0.0f && presource && presource->eAVType != ActorValue_AVType::CHARGE;
+        if (!bNeedsResource || spattacker.pPointer->GetPermanentActorValue(*presource) >= fcost)
         {
             float fScoreMult = itemData.fTotalScore;
             CombatRange range;
             CombatUtilities::CalculateItemRanges(spattacker.pPointer, BGSObjectInstanceT<TESBoundObject>(apMagic, 0), range, 0);
             float fScore = CombatInventoryItemMagic::CalculateScoreMult(pCombatController, apMagic, aeType, range.fMaxRange) * fScoreMult;
             pItem = itemData.CreateMagicItem(aeType, apItem, fScore);
-            pItem->fCost = fCost;
+            pItem->fCost = fcost;
             pItem->Range = range;
         }
     }
@@ -3596,12 +3596,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_53770f84(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_53770f84(pcontainer, &pair);
         }
     }
 }

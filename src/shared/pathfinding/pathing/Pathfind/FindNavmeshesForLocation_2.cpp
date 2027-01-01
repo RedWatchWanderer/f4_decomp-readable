@@ -341,11 +341,11 @@ bool FindNavmeshesForLocation(BSPathingLocation& aLocation, float afRadius, T& a
             bFound = cells.QSize() != 0;
             if (bFound) {
                 for (uint32_t i = 0; i < cells.QSize(); ++i) {
-                    TESObjectCELL* pNavCell = cells[i];
-                    if (pNavCell && pNavCell->GetNavMeshArray()) {
-                        for (uint32_t j = 0; j < pNavCell->GetNavMeshArray()->QSize(); ++j) {
-                            if (!pNavCell->GetNavMeshArray()->GetNavMeshByIndex(j)->IsDeleted())
-                                arRetNavMeshes.Add(pNavCell->GetNavMeshArray()->GetNavMeshPtrByIndex(j));
+                    TESObjectCELL* padjCell = cells[i];
+                    if (padjCell && padjCell->GetNavMeshArray()) {
+                        for (uint32_t j = 0; j < padjCell->GetNavMeshArray()->QSize(); ++j) {
+                            if (!padjCell->GetNavMeshArray()->GetNavMeshByIndex(j)->IsDeleted())
+                                arRetNavMeshes.Add(padjCell->GetNavMeshArray()->GetNavMeshPtrByIndex(j));
                         }
                     }
                 }
@@ -363,10 +363,10 @@ bool FindNavmeshesForLocation(BSPathingLocation& aLocation, float afRadius, T& a
             BSTArrayIterator<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > it[1] = { arRetNavMeshes.begin() };
             for (; it[0] != end; ++it[0]) {
                 BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh(*it[0]);
-                uint32_t uiLinks = BSNavmesh_QNavmeshInfo(spmesh.get())->GetLinkCount();
-                for (uint16_t k = 0; k < uiLinks; ++k) {
+                uint32_t isize = BSNavmesh_QNavmeshInfo(spmesh.get())->GetLinkCount();
+                for (uint16_t i = 0; i < isize; ++i) {
                     BSNavmeshInfoMap* pInfoMap = GetNavmeshInfoMap();
-                    BSNavmeshInfo* pportal = pInfoMap->GetNavmeshInfo(BSNavmesh_QNavmeshInfo(spmesh.get())->GetLinkedNavmeshID(k));
+                    BSNavmeshInfo* pportal = pInfoMap->GetNavmeshInfo(BSNavmesh_QNavmeshInfo(spmesh.get())->GetLinkedNavmeshID(i));
                     if (pportal) {
                         BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spotherMesh;
                         if (pportal->GetNavMesh(spotherMesh) && arRetNavMeshes.GetIndex(spotherMesh) == 0xFFFFFFFF) {

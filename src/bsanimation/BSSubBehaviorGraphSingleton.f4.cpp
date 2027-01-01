@@ -521,7 +521,7 @@ const SharedBehaviorGraphData* BSSubBehaviorGraphSingleton::GetDataIfLoaded(cons
     const IO_TASK_PRIORITY& arePriorityC) const
 {
     const SharedBehaviorGraphData* pData = 0;
-    BSAutoLock<BSSpinLock> kLock(InternalsLock);
+    BSAutoLock<BSSpinLock> lockIt(InternalsLock);
     NiPointer<BSSubBehaviorGraphSingletonData> spData;
     if (SubBehaviorMap.GetAt(arHandleC, spData))
     {
@@ -1078,10 +1078,10 @@ void AddSubBehaviorGraphSingletonDataToQueue(NiPointer<BSSubBehaviorGraphSinglet
         BSTHashMap<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>, BSTDefaultScatterTable>::Iterator itbinding = aspSubBehaviorData->SharedData.AnimationBindingMap.begin();
         for (; itbinding != aspSubBehaviorData->SharedData.AnimationBindingMap.end(); ++itbinding)
         {
-            BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount> spBinding;
-            aspSubBehaviorData->SharedData.AnimationBindingMap.GetValue(itbinding, spBinding);
-            if (spBinding.GetPtr())
-                spBinding->m_binding = 0;
+            BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount> spbinding;
+            aspSubBehaviorData->SharedData.AnimationBindingMap.GetValue(itbinding, spbinding);
+            if (spbinding.GetPtr())
+                spbinding->m_binding = 0;
         }
         aspSubBehaviorData->spSubBehaviorHandles = 0;
         if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS)
@@ -1233,13 +1233,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const ValPtr* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key.pData == aKey->pData) {
                     BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(&cur->Value, aValue);
@@ -1252,18 +1252,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(entry->pNext, *aKey, *aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(phead->pNext, *aKey, *aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
                     }
                     result = true;
                 }
@@ -2228,10 +2228,10 @@ void BSSubBehaviorGraphSingletonData::OnLoadFinished()
 
     if (SharedData.pRootSubGraph)
     {
-        for (unsigned int i = 0; i < SharedData.LoadedSubBehaviorA.GetSize(); ++i)
+        for (unsigned int ui = 0; ui < SharedData.LoadedSubBehaviorA.GetSize(); ++ui)
         {
-            if (SharedData.LoadedSubBehaviorA[i].pGraph)
-                SharedData.LoadedSubBehaviorA[i].pGraph->m_userData = (hkUlong)SharedData.pRootSubGraph;
+            if (SharedData.LoadedSubBehaviorA[ui].pGraph)
+                SharedData.LoadedSubBehaviorA[ui].pGraph->m_userData = (hkUlong)SharedData.pRootSubGraph;
         }
         BShkbUtils_LinkSubBehavior(*SharedData.pRootSubGraph, SharedData.LoadedSubBehaviorA, ucID);
 
@@ -2242,13 +2242,13 @@ void BSSubBehaviorGraphSingletonData::OnLoadFinished()
         hkbBehaviorGraphStringData* pStringData =
             SharedData.pRootSubGraph->m_data ? SharedData.pRootSubGraph->m_data->m_stringData.val() : 0;
 
-        for (int iEvent = 0; pStringData && iEvent < pStringData->m_eventNames.getSize(); ++iEvent)
-            SharedData.mNameToEventID.kTable.Insert(BSFixedString(pStringData->m_eventNames[iEvent].cString()), iEvent);
-        for (int iVariable = 0; pStringData && iVariable < pStringData->m_variableNames.getSize(); ++iVariable)
-            SharedData.mNameToVariableID.kTable.Insert(BSFixedString(pStringData->m_variableNames[iVariable].cString()), iVariable);
-        for (int iProperty = 0; pStringData && iProperty < pStringData->m_characterPropertyNames.getSize(); ++iProperty)
+        for (int i = 0; pStringData && i < pStringData->m_eventNames.getSize(); ++i)
+            SharedData.mNameToEventID.kTable.Insert(BSFixedString(pStringData->m_eventNames[i].cString()), i);
+        for (int i = 0; pStringData && i < pStringData->m_variableNames.getSize(); ++i)
+            SharedData.mNameToVariableID.kTable.Insert(BSFixedString(pStringData->m_variableNames[i].cString()), i);
+        for (int i = 0; pStringData && i < pStringData->m_characterPropertyNames.getSize(); ++i)
             SharedData.mNameToCharacterPropertyID.kTable.Insert(
-                BSFixedString(pStringData->m_characterPropertyNames[iProperty].cString()), iProperty);
+                BSFixedString(pStringData->m_characterPropertyNames[i].cString()), i);
 
         BShkbUtils_SetupStateMachineTemplateMap(*SharedData.pRootSubGraph, SharedData.StateMachineTemplates);
         SharedData.pRootSubGraph->initializeGlobalTransitionData();
@@ -2425,14 +2425,14 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSSubBehaviorGraphSingletonData>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSSubBehaviorGraphSingletonData>* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = 0;
-        ItemQueue_Free.Add(pItem);
+    NiPointer<BSSubBehaviorGraphSingletonData>* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = 0;
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        BSAutoLock<BSSpinLock> autoLock(OverflowLock);
         if (OverflowA.Size != 0) {
             arItem = *OverflowA.pCurrHeadPos;
             OverflowA.PopFront();

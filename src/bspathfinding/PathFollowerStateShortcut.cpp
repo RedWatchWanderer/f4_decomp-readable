@@ -146,23 +146,23 @@ bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(FollowState &stat
       (state.spRequest->ActorAttributes_ucTraversalFlags & 8) && state.spPath &&
       state.spPath->CurrentPathingNodes_iSize > 2) {
     unsigned index = static_cast<unsigned>(state.fCurrentParameter);
-    unsigned current = 0;
+    unsigned uinewPathNodeIndex = 0;
     if (index != 0)
-      current = index;
+      uinewPathNodeIndex = index;
     unsigned last = state.spPath->CurrentPathingNodes_iSize - 1;
-    if (current + 1 > last) {
+    if (uinewPathNodeIndex + 1 > last) {
       bCanShortcut = false;
       uiCurrentPathNodeIndex = uiCurrentTraceNodeIndex = ~0u;
       fNextTraceTime = FLT_MAX;
     } else {
       float now = static_cast<float>(appTimer_uiLastTime) * 0.001f;
-      if (current != uiCurrentPathNodeIndex) {
+      if (uinewPathNodeIndex != uiCurrentPathNodeIndex) {
         fNextTraceTime = now;
-        uiCurrentPathNodeIndex = current;
+        uiCurrentPathNodeIndex = uinewPathNodeIndex;
         uiCurrentTraceNodeIndex = last;
         bCanShortcut = false;
       }
-      if (uiCurrentTraceNodeIndex >= current + 1 && uiCurrentTraceNodeIndex <= last) {
+      if (uiCurrentTraceNodeIndex >= uinewPathNodeIndex + 1 && uiCurrentTraceNodeIndex <= last) {
         switch (PathFollowerStateShortcut_CheckTraceResults()) {
         case 0:
           goto finished;

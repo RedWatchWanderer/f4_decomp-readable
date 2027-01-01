@@ -816,7 +816,7 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(lambda_85893f47* self, __int64
     unsigned int uisubSegmentCount;
     unsigned int v1054;
     unsigned int uisubSegmentIndex;
-    unsigned int v1063;
+    unsigned int uiuserIndex;
     __int64 v1089;
     unsigned int numSegments2;
     v1007 = self;
@@ -837,8 +837,8 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(lambda_85893f47* self, __int64
                     v1054 = (unsigned int)(uisubSegmentCount);
                     if (uisubSegmentCount != (unsigned int)0) {
                         for (uisubSegmentIndex = (unsigned int)0; uisubSegmentIndex < v1054; uisubSegmentIndex = (unsigned int)(uisubSegmentIndex + (unsigned int)1)) {
-                            v1063 = (int)BSGeometrySegmentData_GetUserIndex((__int64)(v1022), (int)((int)(uisegmentIndex)), (int)((int)(uisubSegmentIndex)));
-                            if (v1063 == (unsigned int)102) {
+                            uiuserIndex = (int)BSGeometrySegmentData_GetUserIndex((__int64)(v1022), (int)((int)(uisegmentIndex)), (int)((int)(uisubSegmentIndex)));
+                            if (uiuserIndex == (unsigned int)102) {
                                 BSGeometrySegmentData_DisableSegment((__int64)(v1022), (int)((int)(uisegmentIndex)), (int)((int)(uisubSegmentIndex)), 0);
                             }
                         }
@@ -1117,17 +1117,17 @@ int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGe
             uint32_t uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, uisegmentIndex);
             if (uisubSegmentCount != 0) {
                 if (uisegmentIndex == *context->aiShowIndex) {
-                    for (uint32_t sub = 0; sub < uisubSegmentCount; ++sub) {
-                        uint32_t uiuserIndex = BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, sub);
+                    for (uint32_t uisubSegmentIndex = 0; uisubSegmentIndex < uisubSegmentCount; ++uisubSegmentIndex) {
+                        uint32_t uiuserIndex = BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, uisubSegmentIndex);
                         if (uiuserIndex == *context->aiShowSubindex)
-                            BSGeometrySegmentData_EnableSegment(pseg, uisegmentIndex, sub, false);
+                            BSGeometrySegmentData_EnableSegment(pseg, uisegmentIndex, uisubSegmentIndex, false);
                         else if (*context->abDisableOthers != 0 || (*context->aiShowSubindex - 100 <= 1 && uiuserIndex == 0x66))
-                            BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, sub, false);
+                            BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, uisubSegmentIndex, false);
                     }
                 } else if (*context->aiShowSubindex == 100) {
-                    for (uint32_t sub = 0; sub < uisubSegmentCount; ++sub) {
-                        if (BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, sub) == 101)
-                            BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, sub, false);
+                    for (uint32_t uisubSegmentIndex = 0; uisubSegmentIndex < uisubSegmentCount; ++uisubSegmentIndex) {
+                        if (BSGeometrySegmentData_GetUserIndex(pseg, uisegmentIndex, uisubSegmentIndex) == 101)
+                            BSGeometrySegmentData_DisableSegment(pseg, uisegmentIndex, uisubSegmentIndex, false);
                     }
                 }
             } else {
@@ -1390,21 +1390,21 @@ int BGSBodyPart_lambda_472c18a3_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = BGSBodyPart_lambda_472c18a3_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = BGSBodyPart_lambda_472c18a3_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_472c18a3
 
@@ -1440,21 +1440,21 @@ int BGSBodyPart_lambda_692286e6_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = BGSBodyPart_lambda_692286e6_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = BGSBodyPart_lambda_692286e6_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_692286e6(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_692286e6(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_692286e6
 
@@ -1490,21 +1490,21 @@ int BGSBodyPart_lambda_74dd28ad_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = BGSBodyPart_lambda_74dd28ad_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = BGSBodyPart_lambda_74dd28ad_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad
 
@@ -1540,21 +1540,21 @@ int BGSBodyPart_lambda_85893f47_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = BGSBodyPart_lambda_85893f47_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = BGSBodyPart_lambda_85893f47_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_85893f47(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_85893f47(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_85893f47
 

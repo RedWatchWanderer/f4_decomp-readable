@@ -298,13 +298,13 @@ void NiObjectNET::RemoveController(NiTimeController* pkControl)
         else
         {
             NiTimeController* pkPrev = m_spControllers;
-            NiTimeController* pkNext = pkPrev->GetNext();
-            while (pkNext && pkNext != pkControl)
+            NiTimeController* pkCurr = pkPrev->GetNext();
+            while (pkCurr && pkCurr != pkControl)
             {
-                pkPrev = pkNext;
-                pkNext = pkNext->GetNext();
+                pkPrev = pkCurr;
+                pkCurr = pkCurr->GetNext();
             }
-            if (pkNext)
+            if (pkCurr)
             {
                 NiPointer<NiTimeController> spControl = pkControl;
                 pkPrev->SetNext(pkControl->GetNext());

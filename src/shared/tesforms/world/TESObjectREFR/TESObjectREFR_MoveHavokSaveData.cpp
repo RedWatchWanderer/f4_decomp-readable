@@ -210,33 +210,33 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
   unsigned char csaveDataFlags = 0;
   float fpitch = 0.0f;
   float froll = 0.0f;
-  unsigned count;
+  unsigned uitotalBoneCount;
   HavokSaveEntry *entries;
   {
     BGSLoadFormBuffer lfb;
     psavedHavokExtra->Buffer.CreateLoadFormData(lfb, self);
     lfb.LoadDataEndian(&csaveDataFlags, 1, 1);
-    count = lfb.LoadVariableSizedValue();
+    uitotalBoneCount = lfb.LoadVariableSizedValue();
     if (csaveDataFlags & 0x10) {
       lfb.LoadDataEndian(&fpitch, 4, 4);
       lfb.LoadDataEndian(&froll, 4, 4);
     }
     entries =
         static_cast<HavokSaveEntry *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(
-            sizeof(HavokSaveEntry) * count, 8));
-    memset(entries, 0, sizeof(HavokSaveEntry) * count);
+            sizeof(HavokSaveEntry) * uitotalBoneCount, 8));
+    memset(entries, 0, sizeof(HavokSaveEntry) * uitotalBoneCount);
 
-    unsigned char cflags = csaveDataFlags;
-    for (unsigned i = 0; i < count; ++i) {
-      if (cflags & 2) {
-        cflags &= ~2;
+    unsigned char clocalSaveDataFlag = csaveDataFlags;
+    for (unsigned i = 0; i < uitotalBoneCount; ++i) {
+      if (clocalSaveDataFlag & 2) {
+        clocalSaveDataFlag &= ~2;
       } else {
         lfb.LoadDataEndian(&entries[i].kPosition, 12, 4);
         lfb.LoadDataEndian(&entries[i].kRotation, 16, 4);
         entries[i].bHasTransform = true;
       }
-      unsigned char velocityFlag = cflags & 1;
-      if (cflags & 4) {
+      unsigned char velocityFlag = clocalSaveDataFlag & 1;
+      if (clocalSaveDataFlag & 4) {
         lfb.LoadDataEndian(&entries[i].cMotionType, 1, 1);
         entries[i].bHasMotionType = true;
         velocityFlag = 0;
@@ -249,7 +249,7 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
     }
   }
 
-  for (unsigned i = 0; i < count; ++i) {
+  for (unsigned i = 0; i < uitotalBoneCount; ++i) {
     if (entries[i].bHasTransform && !(entries[i].cMotionType & 4)) {
       NiTransform currentTransf;
       currentTransf.m_fScale = 1.0f;
@@ -267,12 +267,12 @@ void MoveHavokSaveData(TESObjectREFR *self, const NiPoint3 &arNewPos, const NiPo
     InitHeader(saveFormBuffer, self->iFormID, self->cFormType);
     saveFormBuffer.pForm = self;
     saveFormBuffer.SaveData(csaveDataFlags);
-    saveFormBuffer.SaveVariableSizedValue(count);
+    saveFormBuffer.SaveVariableSizedValue(uitotalBoneCount);
     if (csaveDataFlags & 0x10) {
       saveFormBuffer.SaveData(fpitch);
       saveFormBuffer.SaveData(froll);
     }
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < uitotalBoneCount; ++i) {
       if (entries[i].bHasTransform) {
         saveFormBuffer.SaveData(entries[i].kPosition);
         saveFormBuffer.SaveData(entries[i].kRotation);

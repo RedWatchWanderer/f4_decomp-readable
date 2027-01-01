@@ -1969,14 +1969,14 @@ template <class T, class Alloc>
 unsigned int BSTArray<T, Alloc>::Add(const T& aValue)
 {
     BSTArrayAllocatorFunctor<Alloc> functor(&allocator);
-    const unsigned int index = base.AddUninitialized(functor, allocator.capacity, sizeof(T));
-    if (index != (unsigned int)-1)
+    const unsigned int iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(T));
+    if (iindex != (unsigned int)-1)
     {
-        T* pItem = (T*)allocator.data + index;
+        T* pItem = (T*)allocator.data + iindex;
         if (pItem)
             *pItem = aValue;
     }
-    return index;
+    return iindex;
 }
 
 template class BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>;

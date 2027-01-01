@@ -539,12 +539,12 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
     TESForm_LoadForm(self, apFile);
     TESForm_SetInitialized(self, false);
 
-    int chunk = TESFile_GetTESChunk(apFile);
-    if (chunk != 0)
+    int echunkid = TESFile_GetTESChunk(apFile);
+    if (echunkid != 0)
     {
     for (;;)
     {
-        switch (chunk)
+        switch (echunkid)
         {
         case 0x44414d56: // VMData
             TESForm_LoadVMData(self, apFile);
@@ -613,8 +613,8 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 
         if (TESFile_NextChunk(apFile))
         {
-            chunk = TESFile_GetTESChunk(apFile);
-            if (chunk != 0)
+            echunkid = TESFile_GetTESChunk(apFile);
+            if (echunkid != 0)
                 continue;
         }
         break;

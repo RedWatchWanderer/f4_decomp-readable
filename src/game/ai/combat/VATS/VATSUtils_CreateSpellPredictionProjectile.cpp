@@ -338,8 +338,8 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
     if (peffect) {
         BGSProjectile* pProjectile = peffect->GetProjectile(bisDualCasting);
         if (pProjectile) {
-            BGSProjectile::BGSProjectileFlags eType = static_cast<BGSProjectile::BGSProjectileFlags>(pProjectile->Data_iFlags & 0x7f0000);
-            if (eType == BGSProjectile::kMissile || eType == BGSProjectile::kBeam) {
+            BGSProjectile::BGSProjectileFlags eprojectileMotionType = static_cast<BGSProjectile::BGSProjectileFlags>(pProjectile->Data_iFlags & 0x7f0000);
+            if (eprojectileMotionType == BGSProjectile::kMissile || eprojectileMotionType == BGSProjectile::kBeam) {
                 ProjectileLaunchData data;
                 data.pProjectileBase = pProjectile;
                 data.pShooter = pPlayer.m_pObject;
@@ -347,14 +347,14 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
                 data.pSpell = &arSpell;
 
                 NiNode* pMagicNode = 0;   // the caster's magic node, used again for the origin and the rotation below (the PDB lists no such local)
-                MagicCaster* pCaster;   // the player's magic caster for the chosen hand, used for the casting source and the node (the PDB lists no such local)
+                MagicCaster* pcaster;   // the player's magic caster for the chosen hand, used for the casting source and the node (the PDB lists no such local)
                 if (bisDualCasting)
-                    pCaster = pPlayer->GetMagicCaster(MagicSystem::kLeftHand);
+                    pcaster = pPlayer->GetMagicCaster(MagicSystem::kLeftHand);
                 else
-                    pCaster = pPlayer->GetMagicCaster(aeCastingSource);
-                if (pCaster) {
-                    data.eCastingSource = pCaster->GetCastingSource();
-                    pMagicNode = pCaster->GetMagicNode();
+                    pcaster = pPlayer->GetMagicCaster(aeCastingSource);
+                if (pcaster) {
+                    data.eCastingSource = pcaster->GetCastingSource();
+                    pMagicNode = pcaster->GetMagicNode();
                 }
                 if (pMagicNode) {
                     data.Origin = pMagicNode->m_kWorld.m_Translate;
@@ -376,7 +376,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
                     data.fXAngle = pPlayer->GetAimLooking();
                 }
 
-                CreatePredictionProjectile(eType, data, aspProjectile);
+                CreatePredictionProjectile(eprojectileMotionType, data, aspProjectile);
                 if (aspProjectile.m_pObject) {
                     if (bisDualCasting)
                         aspProjectile.m_pObject->uiFlags |= 0x10000000;

@@ -279,15 +279,15 @@ BSContainer::ForEachResult lambda_058319d3136ae36fa1da7d13a3c16fd8::operator()(i
             }
             velocityAlongNormal *= speed;
 
-            float correctionScale = arColObj.GetMass() * (bhkRagdollPenetrationUtil_fDesiredVel.Float() - velocityAlongNormal);
+            float impulseMag = arColObj.GetMass() * (bhkRagdollPenetrationUtil_fDesiredVel.Float() - velocityAlongNormal);
             float impulseLimit = bhkRagdollPenetrationUtil_fImpulseLimit.Float();
-            if (correctionScale > impulseLimit)
-                correctionScale = impulseLimit;
-            if (!(correctionScale >= -impulseLimit))
-                correctionScale = -impulseLimit;
+            if (impulseMag > impulseLimit)
+                impulseMag = impulseLimit;
+            if (!(impulseMag >= -impulseLimit))
+                impulseMag = -impulseLimit;
 
             hkVector4f correctionImpulse;
-            correctionImpulse.setMul(penetrationNormal, hkSimdFloat32(correctionScale));
+            correctionImpulse.setMul(penetrationNormal, hkSimdFloat32(impulseMag));
             arColObj.ApplyPointImpulseAt(correctionImpulse, hitPoint);
         }
     }

@@ -65,12 +65,12 @@ void BGShkPhonemeController::Sync(const hkbGeneratorOutput& arOutput)
                 value = value * 0.01f;
                 if (value >= 1.0f)
                     value = 1.0f;
-                PhonemeMorphTarget* morph = ((PhonemeRoot*)root)->morph;
-                if (morph != nullptr)
+                PhonemeMorphTarget* pdata = ((PhonemeRoot*)root)->morph;
+                if (pdata != nullptr)
                 {
                     uint32_t index = nTarget;
                     if (index < 0x36 && value >= 0.0f && value <= 1.0f)
-                        morph->weights[index] = value;
+                        pdata->weights[index] = value;
                 }
             }
         }

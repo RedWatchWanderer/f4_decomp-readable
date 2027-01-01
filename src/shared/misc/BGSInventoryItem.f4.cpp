@@ -639,12 +639,12 @@ void BGSInventoryItem::SetEquipState(bool abEquip, ExtraDataList* apExtra, void*
     if (abEquip) {
         uint32_t total = stack->uiCount;
         if (auiNumber < total) {
-            uint32_t rest = total - auiNumber;
+            uint32_t uiremaining = total - auiNumber;
             stack->uiCount = auiNumber;
             while (stack->spNextStack.pointer) {
                 stack = stack->spNextStack.pointer;
             }
-            stack->spNextStack = new Stack(apExtra, rest, oldFlags);
+            stack->spNextStack = new Stack(apExtra, uiremaining, oldFlags);
         }
     }
     BGSInventoryItem_MergeStacks(this);
@@ -1166,7 +1166,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
         if (!pextra)
             return;
     }
-    uint32_t uiNumMods = static_cast<uint32_t>(-1);
+    uint32_t uimodsRemaining = static_cast<uint32_t>(-1);
     if (pMod) {
         if (bAttach) {
             pextra->AddMod(*pMod, ucSlotIndex, 1, true);
@@ -1176,16 +1176,16 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
             }
         } else {
             uint32_t uiOldNumMods = pSuccess ? pextra->GetNumMods(false) : static_cast<uint32_t>(-1);
-            uiNumMods = pextra->RemoveMod(pMod, ucSlotIndex);
+            uimodsRemaining = pextra->RemoveMod(pMod, ucSlotIndex);
             if (pSuccess)
-                *pSuccess &= uiOldNumMods > uiNumMods;
+                *pSuccess &= uiOldNumMods > uimodsRemaining;
         }
     }
     rextralist->RemoveByType(EXTRA_MOD_RANK_DATA);
     if (!pMod && !bAttach) {
         if (pSuccess)
             *pSuccess = true;
-    } else if (uiNumMods != 0) {
+    } else if (uimodsRemaining != 0) {
         rextralist->CreateInstanceData(&arBaseObj, true);
         return;
     }
@@ -1460,8 +1460,8 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<EquippedSlotGatherer>(
     const EquippedSlotGatherer& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
-        result = arFunctor(*stack);
+    for (const Stack* pstack = spStackData.GetPtr(); result == BSContainer::Continue && pstack; pstack = pstack->QNext())
+        result = arFunctor(*pstack);
     return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_5cf4822e
@@ -1558,13 +1558,13 @@ public:
 // src: PC_PDB_2019 0x1401a96e0
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<BGSInventoryItem::GetEquippedStackFunctor>(BGSInventoryItem::GetEquippedStackFunctor& arFunctor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    const Stack* pStack = spStackData;
-    while (eResult == BSContainer::kContinue && pStack) {
-        eResult = arFunctor(*pStack);
-        pStack = pStack->spNextStack;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    const Stack* pstack = spStackData;
+    while (eresult == BSContainer::kContinue && pstack) {
+        eresult = arFunctor(*pstack);
+        pstack = pstack->spNextStack;
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor
 

@@ -2514,8 +2514,8 @@ protected:
 const char* RobotModMenu::GetCurrentName()
 {
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sprobot(BuildABot::QBuildRobot());
-    Actor* pRobot = sprobot ? sprobot->AsActor() : nullptr;
-    return pRobot ? pRobot->GetDisplayFullName() : "";
+    Actor* probotAct = sprobot ? sprobot->AsActor() : nullptr;
+    return probotAct ? probotAct->GetDisplayFullName() : "";
 }
 }   // namespace ns_RobotModMenu_GetCurrentName
 
@@ -3416,7 +3416,7 @@ void RobotModMenu::onUpdateItemCard()
 
             // Q14: Keep buffer selection separate from iterator construction.
             float damageTotal = 0.0f;
-            float comparisonDamage = 0.0f;
+            float totalCompareDamage = 0.0f;
             ResistValue* damageBuffer = static_cast<ResistValue*>(damageValuesPerType[0].QBuffer());
             const unsigned damageCount = damageValuesPerType[0].size;
             {
@@ -3429,7 +3429,7 @@ void RobotModMenu::onUpdateItemCard()
                     damageTotal += (*damage).Second;
             }
             for (const ResistValue& damage : damageValuesPerType[pcurrentData[1] != nullptr])
-                comparisonDamage += damage.Second;
+                totalCompareDamage += damage.Second;
 
             for (unsigned index = 0; index < damageValuesPerType[0].size; ++index) {
                 const bool sameWeapon = weapons[0].size > 0 && weapons[1].size > 0 &&
@@ -3447,7 +3447,7 @@ void RobotModMenu::onUpdateItemCard()
                 entryVal.SetNumber(damageValuesPerType[0][index].Second);
                 AddItemCardInfoEntry(infoObj, newEntryParam, PipboyInventoryData_ItemCardDamageKeySC, entryVal,
                                      damageValuesPerType[0][index].Second - damageValuesPerType[1][index].Second,
-                                     damageTotal, comparisonDamage);
+                                     damageTotal, totalCompareDamage);
                 newEntryParam.SetMember(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), Value(damageValuesPerType[0][index].First));
             }
 
@@ -3479,18 +3479,18 @@ void RobotModMenu::onUpdateItemCard()
             for (; position != end; ++position) {
                 const ResistValue& resistance = *position;
                 const unsigned type = resistance.First;
-                float difference = resistance.Second;
+                float compareDiff = resistance.Second;
                 for (const ResistValue& cached : CachedResistInfo)
                     if (cached.First == type)
-                        difference -= cached.Second;
+                        compareDiff -= cached.Second;
                 entryVal.SetNumber(resistance.Second);
                 AddItemCardInfoEntry(infoObj, newEntryParam, PipboyInventoryData_ItemCardDefenseRatingKeySC, entryVal,
-                                     difference, resistanceTotal, cachedResistanceTotal);
+                                     compareDiff, resistanceTotal, cachedResistanceTotal);
                 newEntryParam.SetMember(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), Value(type));
             }
 
             const float compareCarryWeight = robot->GetCarryWeight();
-            const float comparisonCarryWeight = BuildABot_spOriginalInstanceData ? BuildABot_OriginalCarryWeight : compareCarryWeight;
+            const float originalCarryWeight = BuildABot_spOriginalInstanceData ? BuildABot_OriginalCarryWeight : compareCarryWeight;
             entryVal.SetNumber(compareCarryWeight);
             if (!(S3_RobotModMenu & 2)) {
                 S3_RobotModMenu |= 2;
@@ -3498,7 +3498,7 @@ void RobotModMenu::onUpdateItemCard()
                 atexit_atonexit(atexit_RobotModMenu_onUpdateItemCard_strCarryWeightCS);
             }
             AddItemCardInfoEntry(infoObj, newEntryParam, strCarryWeightCS, entryVal,
-                                 compareCarryWeight - comparisonCarryWeight, compareCarryWeight, comparisonCarryWeight);
+                                 compareCarryWeight - originalCarryWeight, compareCarryWeight, originalCarryWeight);
 
             const ActorValueInfo* carryWeightValue = BSTSingletonImplicit<ActorValue>::QInstance().pCARRY_WEIGHT;
             const float maxCarryWeight = robot->actorValueOwner.GetActorValue(carryWeightValue);
@@ -4690,17 +4690,17 @@ void RobotModMenu::ShowBaseBotConfirm(bool ModBuildConfirm) {
 
     BSScrapArray<BSTTuple<TESBoundObject*, uint32_t> > totalConsumedItems;
     GlobalFormData* pGlobal = RobotWorkBench_DefaultBotRecipe_pForm;
-    bool bRecipeOk = false;
+    bool bhasRequired = false;
     BSTArray<BSTTuple<TESBoundObject*, uint32_t>, BSTArrayHeapAllocator> requiredCopy;
 
     if (pGlobal) {
-        bRecipeOk = GenerateBestRecipe(pGlobal->pRequired, *reinterpret_cast<const BGSInventoryList*>(&this->Inventory), totalConsumedItems);
+        bhasRequired = GenerateBestRecipe(pGlobal->pRequired, *reinterpret_cast<const BGSInventoryList*>(&this->Inventory), totalConsumedItems);
         void* pRequiredCopyPtr = &requiredCopy;
         BGSTypedFormValuePair_ForEachPair_lambda_e45f1b26(&pRequiredCopyPtr, pGlobal->pRequired);
     }
 
     if (ModBuildConfirm) {
-        if (bRecipeOk) {
+        if (bhasRequired) {
             UIUtils::PlayMenuSound("UIMenuCancel");
             void* pMem = MemoryManager::Instance().Allocate(0x20, 0, false);
             ExamineConfirmMenu::InitData* pData = pMem ? new (pMem) ExamineConfirmMenu::InitData(sMustBuildBaseBot_uValue_str, "$OK", false) : 0;
@@ -4713,7 +4713,7 @@ void RobotModMenu::ShowBaseBotConfirm(bool ModBuildConfirm) {
                 new (pDataMem) ExamineConfirmMenu::InitDataScrap(sCannotBuildBaseBot_uValue_str, sFavoriteComponents_uValue_str, sRequiredComponents_uValue_str, requiredCopy)) : 0;
             ShowConfirmMenu(pScrap, pFavCb);
         }
-    } else if (bRecipeOk) {
+    } else if (bhasRequired) {
         void* pCbMem = MemoryManager::Instance().Allocate(0x10, 0, false);
         BaseBotConfirmCallback* pBotCb = pCbMem ? new (pCbMem) BaseBotConfirmCallback(this) : 0;
         void* pDataMem = MemoryManager::Instance().Allocate(0x40, 0, false);
@@ -5086,7 +5086,7 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, BSTTuple_NiAVOb
     Value slotName(BGSKeyword_GetDisplayName(item->Second));
     obj.SetMember("slotName", slotName);
     obj.SetMember("enabled", true);
-    uint8_t group;
+    uint8_t nodeIdx;
     {
         PipboyObject* slots = &ctx->__this->slots;
         SlotInfo* info = 0;
@@ -5097,11 +5097,11 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, BSTTuple_NiAVOb
             if (found)
                 info = (SlotInfo*)found->value;
         }
-        group = info ? info->group : 0;
+        nodeIdx = info ? info->group : 0;
     }
     void* pmodextra = ctx->__this->vtbl->GetSource(ctx->__this);
     if (pmodextra) {
-        SlotVisit visit = { item, &group, ctx, &obj, ctx->entryList, &handled };
+        SlotVisit visit = { item, &nodeIdx, ctx, &obj, ctx->entryList, &handled };
         bool stop = false;
         SlotVisitRef ref = { &stop, &visit };
         SlotVisitRef* visitor = &ref;
@@ -5109,11 +5109,11 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, BSTTuple_NiAVOb
     }
     if (!handled && BGSKeyword_GetDisplayName(item->Second)) {
         EmptyText_BSFixedString_ctor text;
-        GetPrefixForKeywordAndIndex(item->Second, group, &text, true);
+        GetPrefixForKeywordAndIndex(item->Second, nodeIdx, &text, true);
         char ptemp[0x104];
         memset(ptemp, 0, 0x104);
         FormatTextBuffer(ptemp, 0x104, "%s%s%s", BSFixedString_QString(&text), BSFixedString_QLength(&text) == 0 ? "" : " ", DisplayName(item));
-        obj.SetMember("filterFlag", RobotModMenu_ShouldShowModSlot_uchar(ctx->__this, item->Second, group) ? 1 : 2);
+        obj.SetMember("filterFlag", RobotModMenu_ShouldShowModSlot_uchar(ctx->__this, item->Second, nodeIdx) ? 1 : 2);
         obj.SetMember("text", ptemp);
         ctx->entryList->PushBack(obj);
     }
@@ -5690,12 +5690,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_95d881d9(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_95d881d9(pcontainer, &pair);
         }
     }
 }

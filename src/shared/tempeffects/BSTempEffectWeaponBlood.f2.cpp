@@ -108,10 +108,10 @@ char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float afTime
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold_uValue_str, fWeaponBloodAlphaToRGBScale_uValue_str);
 
     if (!bkeep) {
-        float fDiff = pThis->fAge - pThis->fLifetime;
-        float fFade = fWeaponBloodFadeDuration_uValue_str;
-        if (fDiff <= fFade) {
-            float fAlpha = (fFade - fDiff) / fFade;
+        float ftimer = pThis->fAge - pThis->fLifetime;
+        float ffadeduration = fWeaponBloodFadeDuration_uValue_str;
+        if (ftimer <= ffadeduration) {
+            float fAlpha = (ffadeduration - ftimer) / ffadeduration;
             float fBound = 1.0f;
             if (fAlpha > fBound || (fBound = 0.0f, fAlpha < fBound))
                 fAlpha = fBound;

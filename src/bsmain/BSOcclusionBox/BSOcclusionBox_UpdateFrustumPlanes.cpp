@@ -135,8 +135,8 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
   if (kCullResult == BSMultiBoundShape::BS_CULL_UNTESTED) {
     const NiPoint3 &kviewpos = aCamera.m_kWorld.m_Translate;
     UpdateVertices();
-    ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    BSTPoint2<int> *pPoints = static_cast<BSTPoint2<int> *>(pHeap->Allocate(sizeof(BSTPoint2<int>) * 8, 8));
+    ScrapHeap *pscrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    BSTPoint2<int> *phullinput = static_cast<BSTPoint2<int> *>(pscrapHeap->Allocate(sizeof(BSTPoint2<int>) * 8, 8));
     NiPoint3 ktransf = NiPoint3_ZERO;
     NiPoint3 kdir;
     kdir.x = aCamera.m_kWorld.m_Rotate.m_pEntry[0][0];
@@ -145,8 +145,8 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
     float fNearest = FLT_MAX;
     for (unsigned int i = 0; i < 8; i++) {
       aCamera.WorldPtToScreenPt3(kCachedVertices[i], ktransf.x, ktransf.y, ktransf.z, 1e-5f);
-      pPoints[i].x = static_cast<int>(ceilf(ktransf.x * 1024.0f));
-      pPoints[i].y = static_cast<int>(ceilf(ktransf.y * 1024.0f));
+      phullinput[i].x = static_cast<int>(ceilf(ktransf.x * 1024.0f));
+      phullinput[i].y = static_cast<int>(ceilf(ktransf.y * 1024.0f));
       NiPoint3A kdirA(kdir);
       NiPoint3A knewpoint(kviewpos);
       float fDist = NiPoint3A::Dot(kdirA, kCachedVertices[i] - knewpoint) - aCamera.m_kViewFrustum.m_fNear;
@@ -162,13 +162,13 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
       for (unsigned int i = 0; i < 8; i++) {
         NiPoint3A k2 = kCachedVertices[i] + NiPoint3A(koffset);
         aCamera.WorldPtToScreenPt3(k2, ktransf.x, ktransf.y, ktransf.z, 1e-5f);
-        pPoints[i].x = static_cast<int>(ceilf(ktransf.x * 1024.0f));
-        pPoints[i].y = static_cast<int>(ceilf(ktransf.y * 1024.0f));
+        phullinput[i].x = static_cast<int>(ceilf(ktransf.x * 1024.0f));
+        phullinput[i].y = static_cast<int>(ceilf(ktransf.y * 1024.0f));
       }
     }
-    BSUtilities::GenerateConvexHull2D(pHeap, 8, pPoints, uiHullLength, uiHullIndex);
+    BSUtilities::GenerateConvexHull2D(pscrapHeap, 8, phullinput, uiHullLength, uiHullIndex);
     if (uiHullLength > 6) {
-      pHeap->Deallocate(pPoints);
+      pscrapHeap->Deallocate(phullinput);
       return false;
     }
     kCachedPlanes[0].m_uiActivePlanes = 0;
@@ -178,10 +178,10 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
     for (unsigned int i = 0; i < uiHullLength; i++) {
       NiPoint3A knewpoint(kviewpos);
       const NiPoint3A &k0 = kCachedVertices[uiHullIndex[i]];
-      const NiPoint3A &knext = kCachedVertices[uiHullIndex[(i + 1) % uiHullLength]];
+      const NiPoint3A &k1 = kCachedVertices[uiHullIndex[(i + 1) % uiHullLength]];
       NiPoint3A k2 = k0 - knewpoint + k0;
       kCachedPlanes[uiplaneset].EnablePlane(uiplaneindex);
-      kCachedPlanes[uiplaneset].m_akCullingPlanes[uiplaneindex] = NiPlane(k0, k2, knext);
+      kCachedPlanes[uiplaneset].m_akCullingPlanes[uiplaneindex] = NiPlane(k0, k2, k1);
       uiplaneindex++;
       if (uiplaneindex >= 6) {
         uiplaneindex = 0;
@@ -204,7 +204,7 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
         }
       }
     }
-    pHeap->Deallocate(pPoints);
+    pscrapHeap->Deallocate(phullinput);
     bret = UpdateForViewPlanes(kviewpos);
   } else if (kCullResult != BSMultiBoundShape::BS_CULL_VISIBLE) {
     bret = false;

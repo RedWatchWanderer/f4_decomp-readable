@@ -55,9 +55,9 @@ void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
     if (connected) {
         for (unsigned i = 0; i < 14; ++i)
             BSInputDevice_CreateButtonEvent_bool(this, buttonMapA[i], afPollDelta, (PrevState.buttons & buttonMapA[i]) != 0, (CurrState.buttons & buttonMapA[i]) != 0);
-        int leftTrigger = CurrState.HWState_analogButtons_l2, rightTrigger = CurrState.HWState_analogButtons_r2;
-        CurrState.fLTriggerNormVal = BSGamepadDevice_NormalizeTriggerValue(this, leftTrigger, fTriggerDeadzone_G_uValue_str);
-        CurrState.fRTriggerNormVal = BSGamepadDevice_NormalizeTriggerValue(this, rightTrigger, fTriggerDeadzone_G_uValue_str);
+        int uix = CurrState.HWState_analogButtons_l2, uiy = CurrState.HWState_analogButtons_r2;
+        CurrState.fLTriggerNormVal = BSGamepadDevice_NormalizeTriggerValue(this, uix, fTriggerDeadzone_G_uValue_str);
+        CurrState.fRTriggerNormVal = BSGamepadDevice_NormalizeTriggerValue(this, uiy, fTriggerDeadzone_G_uValue_str);
         {
             int x = CurrState.HWState_leftStick_x, y = CurrState.HWState_leftStick_y;
             if (y >= 111 && y <= 145) y = 128;

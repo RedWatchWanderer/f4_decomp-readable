@@ -1024,14 +1024,14 @@ struct EatContainerObjectFunc {
 // src: PC_PDB_2019 0x1406cccc0
 template <class T>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const T& arFunc) {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
-        eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::kContinue) {
+        eresult = arFunc(pContainerObjectsA[i]);
+        if (eresult != BSContainer::kContinue) {
             i = uiNumContainerObjects;
         }
     }
-    return eResult;
+    return eresult;
 }
 
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<EatContainerObjectFunc>(

@@ -514,7 +514,7 @@ void BSGraphics_Renderer_DrawInstancedTriShape(RendererData* renderer, VertexBuf
 
 void BSRenderPass::BSBatchRenderer_Draw()
 {
-    RenderGeometry* geometry = GetGeometry();
+    RenderGeometry* pgeom = GetGeometry();
     if (GetGroupList()) {
         NVFlex_DebrisInstanceGroupPass_Render(GetGroupList());
         return;
@@ -524,135 +524,135 @@ void BSRenderPass::BSBatchRenderer_Draw()
         return;
     }
 
-    switch (geometry->GetType()) {
+    switch (pgeom->GetType()) {
     case 1: {
-        uint32_t count = geometry->GetCountSource()->GetCount();
+        uint32_t count = pgeom->GetCountSource()->GetCount();
         if (count) {
-            VertexBuffer* buffer = BSGraphics_Renderer_GetParticlesDynamicTriShape(&BSGraphics_gRenderer);
+            VertexBuffer* ptrishape = BSGraphics_Renderer_GetParticlesDynamicTriShape(&BSGraphics_gRenderer);
             DynamicTriShapeDrawData dynamicDrawData;
             dynamicDrawData.pBuffer = 0;
             dynamicDrawData.Offset = 0;
-            void* target = BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, 0, buffer, &dynamicDrawData, count << 6);
+            void* target = BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, 0, ptrishape, &dynamicDrawData, count << 6);
             if (target) {
-                BSGraphics_Utility_PackDynamicParticleData(count, geometry, target);
-                BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, buffer, &dynamicDrawData);
+                BSGraphics_Utility_PackDynamicParticleData(count, pgeom, target);
+                BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, ptrishape, &dynamicDrawData);
             }
-            BSGraphics_Renderer_DrawDynamicTriShape(&BSGraphics_gRenderer, buffer, &dynamicDrawData, 0, count * 2, 0);
+            BSGraphics_Renderer_DrawDynamicTriShape(&BSGraphics_gRenderer, ptrishape, &dynamicDrawData, 0, count * 2, 0);
         }
         break;
     }
     case 15: {
         int32_t kind = GetShader()->GetKind();
-        uint32_t first = 0;
+        uint32_t materialBufferSlot = 0;
         uint32_t worldBufferSlot = 0;
         switch (kind) {
         case 1:
-            first = 5;
+            materialBufferSlot = 5;
             worldBufferSlot = 6;
             break;
         case 4:
-            first = 4;
+            materialBufferSlot = 4;
             worldBufferSlot = 6;
             break;
         case 6:
-            first = 10;
+            materialBufferSlot = 10;
             worldBufferSlot = 11;
             break;
         }
         if (GetShader()->GetKind() == 4)
-            BSCombinedTriShape_SetupCombinedData(geometry);
-        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, first, geometry->GetFirstTexture());
-        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, geometry->GetSecondTexture());
-        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, first, geometry->GetFirstTexture());
-        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, geometry->GetSecondTexture());
-        BSGraphics_Renderer_DrawTriShapeLargeIndices(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
-        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, first, 0);
+            BSCombinedTriShape_SetupCombinedData(pgeom);
+        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, materialBufferSlot, pgeom->GetFirstTexture());
+        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, pgeom->GetSecondTexture());
+        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, materialBufferSlot, pgeom->GetFirstTexture());
+        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, pgeom->GetSecondTexture());
+        BSGraphics_Renderer_DrawTriShapeLargeIndices(&BSGraphics_gRenderer, pgeom->GetBuffer(), 0, pgeom->GetCount());
+        BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, materialBufferSlot, 0);
         BSGraphics_Renderer_VSSetStructuredBufferSR(&BSGraphics_gRenderer, worldBufferSlot, 0);
-        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, first, 0);
+        BSGraphics_Renderer_PSSetStructuredBufferSR(&BSGraphics_gRenderer, materialBufferSlot, 0);
         break;
     }
     case 3:
-        BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
+        BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, pgeom->GetBuffer(), 0, pgeom->GetCount());
         break;
     case 12:
-        BSGraphics_Renderer_DrawLineShape(&BSGraphics_gRenderer, geometry->GetBuffer(), geometry->GetShortCount());
+        BSGraphics_Renderer_DrawLineShape(&BSGraphics_gRenderer, pgeom->GetBuffer(), pgeom->GetShortCount());
         break;
     case 4: {
         uint32_t frame = BSGraphics_gState_uiFrameCount;
-        VertexBuffer* buffer = geometry->GetBuffer();
-        if (geometry->GetFrame() != frame) {
-            geometry->GetFrame() = frame;
-            void* target = BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, geometry, buffer, geometry->GetRange(), 0);
-            uint32_t size = geometry->GetDataSize();
-            memcpy_s(target, size, BSDynamicTriShape_LockDynamicDataForRead(geometry), size);
-            BSDynamicTriShape_UnlockDynamicData(geometry);
-            BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, buffer, geometry->GetRange());
+        VertexBuffer* prendererdata = pgeom->GetBuffer();
+        if (pgeom->GetFrame() != frame) {
+            pgeom->GetFrame() = frame;
+            void* target = BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, pgeom, prendererdata, pgeom->GetRange(), 0);
+            uint32_t size = pgeom->GetDataSize();
+            memcpy_s(target, size, BSDynamicTriShape_LockDynamicDataForRead(pgeom), size);
+            BSDynamicTriShape_UnlockDynamicData(pgeom);
+            BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, prendererdata, pgeom->GetRange());
         }
-        DrawSegmentedShape(geometry, this, geometry->GetRange());
+        DrawSegmentedShape(pgeom, this, pgeom->GetRange());
         break;
     }
     case 13: {
-        VertexBuffer* buffer = geometry->GetBuffer();
+        VertexBuffer* buffer = pgeom->GetBuffer();
         void* target = BSGraphics_Renderer_MapDynamicLineShapeDynamicData(&BSGraphics_gRenderer, buffer, 0);
-        uint32_t size = geometry->GetDataSize();
-        memcpy_s(target, size, BSDynamicLines_LockDynamicData(geometry), size);
+        uint32_t size = pgeom->GetDataSize();
+        memcpy_s(target, size, BSDynamicLines_LockDynamicData(pgeom), size);
         BSGraphics_Renderer_UnmapDynamicLineShapeDynamicData(&BSGraphics_gRenderer, buffer);
-        BSGraphics_Renderer_DrawDynamicLineShape(&BSGraphics_gRenderer, buffer, 0, geometry->GetShortCount());
-        BSDynamicLines_UnlockDynamicData(geometry);
+        BSGraphics_Renderer_DrawDynamicLineShape(&BSGraphics_gRenderer, buffer, 0, pgeom->GetShortCount());
+        BSDynamicLines_UnlockDynamicData(pgeom);
         break;
     }
     case 11: {
-        uint32_t count = geometry->GetIndexCount();
-        BSGraphics_Renderer_DrawParticleShaderTriShape(&BSGraphics_gRenderer, BSDynamicTriShape_LockDynamicDataForRead(geometry), count);
-        BSDynamicTriShape_UnlockDynamicData(geometry);
+        uint32_t count = pgeom->GetIndexCount();
+        BSGraphics_Renderer_DrawParticleShaderTriShape(&BSGraphics_gRenderer, BSDynamicTriShape_LockDynamicDataForRead(pgeom), count);
+        BSDynamicTriShape_UnlockDynamicData(pgeom);
         break;
     }
     case 5: {
-        SkinInstance* skin = geometry->GetSkin();
+        SkinInstance* pMergeInstancedTriShape = pgeom->GetSkin();
         uint32_t count;
         uint32_t start;
-        if (skin) {
-            count = BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode(skin, GetLevel());
-            start = BSMergeInstancedTriShape_GetStartIndex(skin, GetLevel());
+        if (pMergeInstancedTriShape) {
+            count = BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode(pMergeInstancedTriShape, GetLevel());
+            start = BSMergeInstancedTriShape_GetStartIndex(pMergeInstancedTriShape, GetLevel());
         } else {
-            count = BSMeshLODTriShape_GetNumPrimitivesAtLodMode(geometry, GetLevel());
-            start = BSMeshLODTriShape_GetStartIndex(geometry, GetLevel());
+            count = BSMeshLODTriShape_GetNumPrimitivesAtLodMode(pgeom, GetLevel());
+            start = BSMeshLODTriShape_GetStartIndex(pgeom, GetLevel());
         }
         if (count)
-            BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, geometry->GetBuffer(), start, count);
+            BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, pgeom->GetBuffer(), start, count);
         break;
     }
     case 6:
         if (GetMode() == 0xc) {
-            void* data = geometry->GetData();
-            VertexBuffer* buffer = geometry->GetBuffer();
-            uint32_t count = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(geometry, GetLevel(), 1);
-            uint32_t start = BSLODMultiIndexTriShape_GetStartIndex(geometry, GetLevel(), 1);
+            void* data = pgeom->GetData();
+            VertexBuffer* buffer = pgeom->GetBuffer();
+            uint32_t count = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(pgeom, GetLevel(), 1);
+            uint32_t start = BSLODMultiIndexTriShape_GetStartIndex(pgeom, GetLevel(), 1);
             BSGraphics_Renderer_DrawTriShape_IndexBuffer(&BSGraphics_gRenderer, buffer, start, count, data);
         } else {
-            VertexBuffer* buffer = geometry->GetBuffer();
-            uint32_t count = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(geometry, GetLevel(), 0);
-            uint32_t start = BSLODMultiIndexTriShape_GetStartIndex(geometry, GetLevel(), 0);
+            VertexBuffer* buffer = pgeom->GetBuffer();
+            uint32_t count = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(pgeom, GetLevel(), 0);
+            uint32_t start = BSLODMultiIndexTriShape_GetStartIndex(pgeom, GetLevel(), 0);
             BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, buffer, start, count);
         }
         break;
     case 7:
         if (GetMode() == 0xc)
-            BSGraphics_Renderer_DrawTriShape_IndexBuffer(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetDataCount(), geometry->GetData());
+            BSGraphics_Renderer_DrawTriShape_IndexBuffer(&BSGraphics_gRenderer, pgeom->GetBuffer(), 0, pgeom->GetDataCount(), pgeom->GetData());
         else
-            BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, geometry->GetBuffer(), 0, geometry->GetCount());
+            BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(&BSGraphics_gRenderer, pgeom->GetBuffer(), 0, pgeom->GetCount());
         break;
     case 8:
-        DrawSegmentedShape(geometry, this, 0);
+        DrawSegmentedShape(pgeom, this, 0);
         break;
     case 10: {
-        uint32_t itemCount = geometry->GetItemCount();
-        uint32_t count = geometry->GetCount();
+        uint32_t itemCount = pgeom->GetItemCount();
+        uint32_t count = pgeom->GetCount();
         for (uint32_t i = 0; i < itemCount; ++i) {
-            DrawItem* item = geometry->GetItems()[i];
+            DrawItem* item = pgeom->GetItems()[i];
             if (item && item->GetVisible()) {
-                VertexBuffer* buffer = geometry->GetBuffer();
-                void* bones = BSGeometry_GetVertexDesc(geometry);
+                VertexBuffer* buffer = pgeom->GetBuffer();
+                void* bones = BSGeometry_GetVertexDesc(pgeom);
                 BSGraphics_Renderer_DrawInstancedTriShape(&BSGraphics_gRenderer, buffer, 0, count, item->GetStart(), bones, item->GetData());
             }
         }
@@ -714,25 +714,25 @@ void BSBatchRenderer::RenderBatches(int aiShader, bool abAlphaPass, unsigned int
     BSTArray<PassGroup, BSTArrayHeapAllocator>& kPasses = RenderPassA[aiShader];
     bool bAutoClear = bAutoClearPasses;
 
-    for (unsigned int uiPass = kActivePassIndexListA[aiShader][0]; uiPass != 0xffff;
-         uiPass = static_cast<PassGroup*>(kPasses.data)[uiPass].usNextPassGroup)
+    for (unsigned int uigroupIndex = kActivePassIndexListA[aiShader][0]; uigroupIndex != 0xffff;
+         uigroupIndex = static_cast<PassGroup*>(kPasses.data)[uigroupIndex].usNextPassGroup)
     {
-        PassGroup& kGroup = static_cast<PassGroup*>(kPasses.data)[uiPass];
-        unsigned int uiTechnique = kGroup.uiPassEnum;
-        CommandBufferPassesData* pdata = GetCommandBufferPasses(auiGroup, uiTechnique, &kGroup);
+        PassGroup& kGroup = static_cast<PassGroup*>(kPasses.data)[uigroupIndex];
+        unsigned int uicurrentPass = kGroup.uiPassEnum;
+        CommandBufferPassesData* pdata = GetCommandBufferPasses(auiGroup, uicurrentPass, &kGroup);
         if (pdata && pdata->uiFrame == BSGraphics_gState_uiFrameCount)
         {
-            RenderCommandBufferPassesImpl(aiShader, pdata, uiPass, abAlphaPass);
+            RenderCommandBufferPassesImpl(aiShader, pdata, uigroupIndex, abAlphaPass);
             // Q14: per-branch auto-clear is tail-merged while preserving the prologue lea/add and register order.
             if (bAutoClear)
-                static_cast<PassGroup*>(kPasses.data)[uiPass].pPassHead = 0;
+                static_cast<PassGroup*>(kPasses.data)[uigroupIndex].pPassHead = 0;
         }
         else
         {
             if (kGroup.pPassHead)
-                RenderPassImpl(kGroup.pPassHead, uiTechnique, abAlphaPass);
+                RenderPassImpl(kGroup.pPassHead, uicurrentPass, abAlphaPass);
             if (bAutoClear)
-                static_cast<PassGroup*>(kPasses.data)[uiPass].pPassHead = 0;
+                static_cast<PassGroup*>(kPasses.data)[uigroupIndex].pPassHead = 0;
         }
     }
 
@@ -1249,12 +1249,12 @@ struct BSBatchRenderer
 bool BSBatchRenderer::BSBatchRenderer_QPassesWithinRange(int aiShader, uint32_t auiStartRange, uint32_t auiEndRange)
 {
     Bucket* b = &buckets[aiShader];
-    uint32_t i = heads[aiShader].first;
+    uint32_t ui = heads[aiShader].first;
     bool found = false;
-    while (i != 0xffff && !found)
+    while (ui != 0xffff && !found)
     {
-        found = b->InRange(i, auiStartRange, auiEndRange);
-        i = b->entries[i].next;
+        found = b->InRange(ui, auiStartRange, auiEndRange);
+        ui = b->entries[ui].next;
     }
     return found;
 }
@@ -1420,24 +1420,24 @@ protected:
 void BSBatchRenderer::AddToPassMap(unsigned int& aruiGroupIndex, int aiShader, unsigned int auiPassEnum)
 {
     BSTArray<PassGroup, BSTArrayHeapAllocator>& passGroups = RenderPassA[aiShader];
-    PassMapEntry& passMap = RenderPassMap[aiShader];
+    PassMapEntry& rmap = RenderPassMap[aiShader];
 
     unsigned int uiIndex = 0xffffffff;
-    unsigned int uiEntry = passMap.puiTable[auiPassEnum & passMap.uiMask];
-    if ((uiEntry & 0xffff0000) == 0xffff0000)
+    unsigned int uichain = rmap.puiTable[auiPassEnum & rmap.uiMask];
+    if ((uichain & 0xffff0000) == 0xffff0000)
         goto add_new;
     {
         PassGroup* pGroups = passGroups.GetData();
-        unsigned int uiCandidate = uiEntry >> 16;
+        unsigned int uiCandidate = uichain >> 16;
         if (pGroups[uiCandidate].uiPass == auiPassEnum) {
             uiIndex = uiCandidate;
             if (uiCandidate != 0xffffffff)
                 goto found;
         }
 
-        while ((uiEntry & 0xffff) != 0xffff) {
-            uiEntry = passMap.puiTable[uiEntry & 0xffff];
-            uiCandidate = uiEntry >> 16;
+        while ((uichain & 0xffff) != 0xffff) {
+            uichain = rmap.puiTable[uichain & 0xffff];
+            uiCandidate = uichain >> 16;
             if (pGroups[uiCandidate].uiPass == auiPassEnum)
                 uiIndex = uiCandidate;
             if (uiIndex == 0xffffffff)
@@ -1460,7 +1460,7 @@ add_new:
         }
         uiIndex = uiNew;
         passGroups[uiIndex].uiPass = auiPassEnum;
-        InsertHashIndexWithGrowth((IndexHashTable*)&passMap, uiIndex, (IndexedHashEntries const*)&passGroups);
+        InsertHashIndexWithGrowth((IndexHashTable*)&rmap, uiIndex, (IndexedHashEntries const*)&passGroups);
     }
 
 found:
@@ -1601,15 +1601,15 @@ void BSBatchRenderer::RenderCommandBufferPassesImpl(int aiShaderC, CommandBuffer
 {
     ClearShaderAndTechnique();
     BSShader* shader = BSShaderManager_GetShader(aiShaderC);
-    PassGroup& group = RenderPassA[aiShaderC].pData[auiGroupIndexC];
-    const uint32_t technique = group.uiPassEnum;
-    if (shader->SetupTechnique(technique))
+    PassGroup& rgroup = RenderPassA[aiShaderC].pData[auiGroupIndexC];
+    const uint32_t uipassC = rgroup.uiPassEnum;
+    if (shader->SetupTechnique(uipassC))
     {
         BSBatchRenderer_pLastShader = shader;
-        BSBatchRenderer_uiLastPass = technique;
+        BSBatchRenderer_uiLastPass = uipassC;
         *apCommandBufferPassesData->pCurrentBuffer = 0;
         BSGraphics_Renderer_ProcessCommandBuffer(&BSGraphics_gRenderer, reinterpret_cast<char**>(apCommandBufferPassesData));
-        for (BSRenderPass* ppass = group.pPassHead; ppass; ppass = ppass->pPassGroupNext)
+        for (BSRenderPass* ppass = rgroup.pPassHead; ppass; ppass = ppass->pPassGroupNext)
         {
             if (!ppass->pCommandBuffer)
                 BSBatchRenderer_RenderPassImmediatelySameTechnique(ppass, abAlphaPassC);
@@ -1705,7 +1705,7 @@ inline void setCullMode(unsigned value) {
 void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& arPassList, bool abAlphaPass) {
   EndTechnique();
   for (BSRenderPass *prenderpass = arPassList.pHead; prenderpass; prenderpass = prenderpass->pPassGroupNext) {
-    unsigned technique = prenderpass->uiPassEnum;
+    unsigned uipass = prenderpass->uiPassEnum;
     if (prenderpass->pGeometry) {
       BSShaderProperty *pprop = prenderpass->pShaderProperty;
       bool decal = (pprop->ulFlags & (1ULL << 26)) > 0 ||
@@ -1716,7 +1716,7 @@ void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& arPassList
       }
       if ((pprop->ulFlags & (1ULL << 36)) > 0)
         setCullMode(0);
-      BSBatchRenderer_RenderPassImmediately(prenderpass, technique, abAlphaPass);
+      BSBatchRenderer_RenderPassImmediately(prenderpass, uipass, abAlphaPass);
       if ((pprop->ulFlags & (1ULL << 36)) > 0)
         setCullMode(1);
       if (decal) {
@@ -1976,12 +1976,12 @@ struct GeometryGroup
 void GeometryGroup::ClearAndFreePasses(int aiShader)
 {
     ScopedMemoryContext scope(0x1e);
-    BSRenderPass* pass = PassList.pHead;
-    while (pass)
+    BSRenderPass* pitr = PassList.pHead;
+    while (pitr)
     {
-        BSRenderPass* next = pass->pNext;
-        delete pass;
-        pass = next;
+        BSRenderPass* next = pitr->pNext;
+        delete pitr;
+        pitr = next;
     }
     PassList.Clear();
     if (pBatchRenderer)
@@ -2380,17 +2380,17 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& arVi
     {
         drewAny = false;
         GeometryGroup* queue = pass->pAlphaGroup;
-        BSRenderPass* draw = queue->uiCount > 0 ? queue->PassList_pHead : NULL;
-        if (draw != NULL)
+        BSRenderPass* pkItem = queue->uiCount > 0 ? queue->PassList_pHead : NULL;
+        if (pkItem != NULL)
         {
-            const BSGeometry* geometry = draw->pGeometry;
+            const BSGeometry* geometry = pkItem->pGeometry;
             distance = arViewDir.Dot(geometry->m_kWorldBound.m_kCenter) - afRadiusMultiplier * geometry->m_kWorldBound.m_fRadius;
         }
 
         for (; pass->uiGroupingAlphasGroupCount > 0; --pass->uiGroupingAlphasGroupCount)
         {
             BSBatchRenderer_GeometryGroup& layer = pass->pGroupingAlphasGroup[pass->uiGroupingAlphasGroupCount - 1];
-            if (!(layer.fDepth > distance) && draw != NULL)
+            if (!(layer.fDepth > distance) && pkItem != NULL)
                 break;
             if (!(layer.fDepth >= afStopDepth))
                 break;
@@ -2420,10 +2420,10 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& arVi
             layer.uiCount = 0;
         }
 
-        if (draw == NULL || !(distance >= afStopDepth))
+        if (pkItem == NULL || !(distance >= afStopDepth))
             continue;
 
-        DrawableObject* object = draw->pGeometry->object;
+        DrawableObject* object = pkItem->pGeometry->object;
         if (object != NULL
             && (object->vfn02() != &BSEffectShaderProperty_ms_RTTI || (BSShaderManager_usRenderMode != 0x12 && BSShaderManager_usRenderMode != 0x25)))
         {
@@ -2441,7 +2441,7 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& arVi
 
             if ((object->flags & 0x1000000000) > 0)
                 SetShadowStateBC(0);
-            BSBatchRenderer_RenderPassImmediately(draw, draw->uiPassEnum, true);
+            BSBatchRenderer_RenderPassImmediately(pkItem, pkItem->uiPassEnum, true);
             if ((object->flags & 0x1000000000) > 0)
                 SetShadowStateBC(1);
 
@@ -2741,20 +2741,20 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
     {
         auto& rMap = CommandBufferPasses;  // Q14: preserves index register at insertion
         unsigned int uiSlot = (auiPassEnum + auiGroup) & CommandBufferPasses.uiUnknown14;
-        unsigned int uiEntry = CommandBufferPasses.puiUnknown08[uiSlot];
-        unsigned __int64 uiKey = (static_cast<unsigned __int64>(auiGroup) << 32) | auiPassEnum;
+        unsigned int uichain = CommandBufferPasses.puiUnknown08[uiSlot];
+        unsigned __int64 uikey = (static_cast<unsigned __int64>(auiGroup) << 32) | auiPassEnum;
         unsigned int uiIndex = 0;
 
-        if ((uiEntry & 0xffff0000) != 0xffff0000)
+        if ((uichain & 0xffff0000) != 0xffff0000)
         {
-            uiIndex = uiEntry >> 16;
-            if (CommandBufferPassesA[uiIndex].uiUnknown08 == uiKey)
+            uiIndex = uichain >> 16;
+            if (CommandBufferPassesA[uiIndex].uiUnknown08 == uikey)
                 pData = CommandBufferPassesA[uiIndex].pUnknown00;
-            while (!pData && (uiEntry & 0xffff) != 0xffff)
+            while (!pData && (uichain & 0xffff) != 0xffff)
             {
-                uiEntry = CommandBufferPasses.puiUnknown08[uiEntry & 0xffff];
-                uiIndex = uiEntry >> 16;
-                if (CommandBufferPassesA[uiIndex].uiUnknown08 == uiKey)
+                uichain = CommandBufferPasses.puiUnknown08[uichain & 0xffff];
+                uiIndex = uichain >> 16;
+                if (CommandBufferPassesA[uiIndex].uiUnknown08 == uikey)
                 {
                     pData = CommandBufferPassesA[uiIndex].pUnknown00;
                     if (!pData)
@@ -2780,7 +2780,7 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
                 new (&CommandBufferPassesA[uiIndex]) CommandBufferPassesDataEntry(kEmptyEntry);
             }
             pData = AllocateCommandBufferPassesData(uiIndex);
-            CommandBufferPassesA[uiIndex].uiUnknown08 = uiKey;
+            CommandBufferPassesA[uiIndex].uiUnknown08 = uikey;
             rMap.Insert(uiIndex, CommandBufferPassesA);
         }
 
@@ -2882,18 +2882,18 @@ CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGro
             return ((PassesDataEntry*)this->CommandBufferPassesA.data)[passIndex].pData;
     } else {
         const BSTSmallIndexScatterTable& map = this->CommandBufferPasses;
-        int entry = (int)map.pTableA[(auiGroup + auiPassEnum) & map.uiMask];
-        if (((uint32_t)entry & 0xFFFF0000u) != 0xFFFF0000u) {
-            unsigned __int64 key = ((unsigned __int64)auiGroup << 32) | auiPassEnum;
+        int uichain = (int)map.pTableA[(auiGroup + auiPassEnum) & map.uiMask];
+        if (((uint32_t)uichain & 0xFFFF0000u) != 0xFFFF0000u) {
+            unsigned __int64 uikey = ((unsigned __int64)auiGroup << 32) | auiPassEnum;
             PassesDataEntry* buffer = (PassesDataEntry*)this->CommandBufferPassesA.data;
-            uint32_t bufferIndex = (uint32_t)entry >> 16;
-            if (buffer[bufferIndex].uiGroupAndPass != key || (found = buffer[bufferIndex].pData) == nullptr) {
+            uint32_t bufferIndex = (uint32_t)uichain >> 16;
+            if (buffer[bufferIndex].uiGroupAndPass != uikey || (found = buffer[bufferIndex].pData) == nullptr) {
                 do {
-                    if ((entry & 0xFFFF) == 0xFFFF)
+                    if ((uichain & 0xFFFF) == 0xFFFF)
                         break;
-                    entry = map.pTableA[(uint16_t)entry];
-                    bufferIndex = (uint32_t)entry >> 16;
-                    if (buffer[bufferIndex].uiGroupAndPass == key)
+                    uichain = map.pTableA[(uint16_t)uichain];
+                    bufferIndex = (uint32_t)uichain >> 16;
+                    if (buffer[bufferIndex].uiGroupAndPass == uikey)
                         found = buffer[bufferIndex].pData;
                 } while (found == nullptr);
             }
@@ -3851,8 +3851,8 @@ private:
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(arContainer, auiIndex) & uiMask;
-    uint32_t& home = pTableA[hash];
+    uint32_t uihead = Access::GetHash(arContainer, auiIndex) & uiMask;
+    uint32_t& home = pTableA[uihead];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
@@ -3871,19 +3871,19 @@ bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const 
 
         uint32_t occupant = home;
         uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & uiMask;
-        if (occupantHash == hash)
+        if (occupantHash == uihead)
         {
             pTableA[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            pTableA[hash] = (pTableA[hash] & 0xFFFF0000) | slot;
+            pTableA[uihead] = (pTableA[uihead] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t next = static_cast<uint16_t>(pTableA[prev]); next != hash; next = static_cast<uint16_t>(pTableA[prev]))
-                prev = next;
+            for (uint32_t uinext = static_cast<uint16_t>(pTableA[prev]); uinext != uihead; uinext = static_cast<uint16_t>(pTableA[prev]))
+                prev = uinext;
             pTableA[slot] = occupant;
             pTableA[prev] = (pTableA[prev] & 0xFFFF0000) | slot;
-            pTableA[hash] = (auiIndex << 16) | kEndOfChain;
+            pTableA[uihead] = (auiIndex << 16) | kEndOfChain;
         }
         --uiAvail;
         return true;
@@ -3991,15 +3991,15 @@ struct Node {
 extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t abReportNotEmpty, bool abFreePasses)
 {
     if (abFreePasses) {
-        Node* node = *self;
-        if (node != nullptr) {
+        Node* ppassToDelete = *self;
+        if (ppassToDelete != nullptr) {
             do {
-                Node* next = node->pPassGroupNext;
-                BSRenderPass_dtor(node);
-                BSRenderPass_operator_delete(node, 0x58);
-                node = next;
-            } while (node != nullptr);
-            *self = node;
+                Node* next = ppassToDelete->pPassGroupNext;
+                BSRenderPass_dtor(ppassToDelete);
+                BSRenderPass_operator_delete(ppassToDelete, 0x58);
+                ppassToDelete = next;
+            } while (ppassToDelete != nullptr);
+            *self = ppassToDelete;
             return;
         }
         *self = nullptr;
@@ -4187,11 +4187,11 @@ void BSTSmallIndexScatterTable<
         BSBatchRenderer::CommandBufferPassesMapAccess> >::Resize(
     const BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>& arContainer)
 {
-    unsigned int uiOldSize = uiSize;
-    unsigned int* pOldTable = pTableA;
+    unsigned int uioldSize = uiSize;
+    unsigned int* puitempTableA = pTableA;
     unsigned int uiNewSize = 2;
-    if (uiOldSize * 2 > uiNewSize)
-        uiNewSize = uiOldSize * 2;
+    if (uioldSize * 2 > uiNewSize)
+        uiNewSize = uioldSize * 2;
 
     pTableA = NewTable(uiNewSize);
     uiAvail = uiNewSize;
@@ -4199,14 +4199,14 @@ void BSTSmallIndexScatterTable<
     uiMask = uiNewSize - 1;
     uiLastFree = uiNewSize - 1;
 
-    for (unsigned int i = 0; i < uiOldSize; ++i) {
-        unsigned int uiEntryIdx = pOldTable[i] >> 16;
-        if (uiEntryIdx != 0xFFFFu) {
+    for (unsigned int i = 0; i < uioldSize; ++i) {
+        unsigned int uiindex = puitempTableA[i] >> 16;
+        if (uiindex != 0xFFFFu) {
             unsigned int mask = uiMask;
-            unsigned int bucket = Hash(arContainer[uiEntryIdx].uiKey) & mask;
+            unsigned int bucket = Hash(arContainer[uiindex].uiKey) & mask;
             unsigned int* table = pTableA;
             if (table[bucket] == 0xFFFFFFFFu) {
-                table[bucket] = (uiEntryIdx << 16) | 0xFFFFu;
+                table[bucket] = (uiindex << 16) | 0xFFFFu;
                 --uiAvail;
             } else if (uiAvail != 0) {
                 do {
@@ -4217,7 +4217,7 @@ void BSTSmallIndexScatterTable<
                 unsigned int existing = table[bucket];
                 unsigned int existingBucket = Hash(arContainer[existing >> 16].uiKey) & mask;
                 if (existingBucket == bucket) {
-                    table[freeIdx] = (uiEntryIdx << 16) | (existing & 0xFFFFu);
+                    table[freeIdx] = (uiindex << 16) | (existing & 0xFFFFu);
                     pTableA[bucket] = (pTableA[bucket] & 0xFFFF0000u) | freeIdx;
                 } else {
                     unsigned int prev = existingBucket;
@@ -4228,14 +4228,14 @@ void BSTSmallIndexScatterTable<
                     }
                     table[freeIdx] = existing;
                     pTableA[prev] = (pTableA[prev] & 0xFFFF0000u) | freeIdx;
-                    pTableA[bucket] = (uiEntryIdx << 16) | 0xFFFFu;
+                    pTableA[bucket] = (uiindex << 16) | 0xFFFFu;
                 }
                 --uiAvail;
             }
         }
     }
 
-    DeleteTable(pOldTable);
+    DeleteTable(puitempTableA);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry
 
@@ -4306,7 +4306,7 @@ void BSTSmallIndexScatterTable<
     const BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>& arContainer)
 {
     unsigned int uiOldSize = uiSize;
-    unsigned int* pOldTable = pTableA;
+    unsigned int* puitempTableA = pTableA;
     unsigned int uiNewSize = 2;
     if (uiOldSize * 2 > uiNewSize)
         uiNewSize = uiOldSize * 2;
@@ -4318,13 +4318,13 @@ void BSTSmallIndexScatterTable<
     uiLastFree = uiNewSize - 1;
 
     for (unsigned int i = 0; i < uiOldSize; ++i) {
-        unsigned int uiEntryIdx = pOldTable[i] >> 16;
-        if (uiEntryIdx != 0xFFFFu) {
+        unsigned int uiindex = puitempTableA[i] >> 16;
+        if (uiindex != 0xFFFFu) {
             unsigned int mask = uiMask;
-            unsigned int bucket = Hash(arContainer[uiEntryIdx].uiKey) & mask;
+            unsigned int bucket = Hash(arContainer[uiindex].uiKey) & mask;
             unsigned int* table = pTableA;
             if (table[bucket] == 0xFFFFFFFFu) {
-                table[bucket] = (uiEntryIdx << 16) | 0xFFFFu;
+                table[bucket] = (uiindex << 16) | 0xFFFFu;
                 --uiAvail;
             } else if (uiAvail != 0) {
                 do {
@@ -4335,7 +4335,7 @@ void BSTSmallIndexScatterTable<
                 unsigned int existing = table[bucket];
                 unsigned int existingBucket = Hash(arContainer[existing >> 16].uiKey) & mask;
                 if (existingBucket == bucket) {
-                    table[freeIdx] = (uiEntryIdx << 16) | (existing & 0xFFFFu);
+                    table[freeIdx] = (uiindex << 16) | (existing & 0xFFFFu);
                     pTableA[bucket] = (pTableA[bucket] & 0xFFFF0000u) | freeIdx;
                 } else {
                     unsigned int prev = existingBucket;
@@ -4346,14 +4346,14 @@ void BSTSmallIndexScatterTable<
                     }
                     table[freeIdx] = existing;
                     pTableA[prev] = (pTableA[prev] & 0xFFFF0000u) | freeIdx;
-                    pTableA[bucket] = (uiEntryIdx << 16) | 0xFFFFu;
+                    pTableA[bucket] = (uiindex << 16) | 0xFFFFu;
                 }
                 --uiAvail;
             }
         }
     }
 
-    DeleteTable(pOldTable);
+    DeleteTable(puitempTableA);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Resize_PassGroup
 

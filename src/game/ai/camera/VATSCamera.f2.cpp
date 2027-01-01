@@ -139,19 +139,19 @@ void BaseCamera::VATSCamera_BaseCamera_Update(float afTimeDelta) {
 
     if (fTransitionDurationSec > 0) {
         float t = fTransitionElapsedSec / fTransitionDurationSec;
-        float weight = (3.0f - 2.0f * t) * (t * t);
-        updateStateData.Translation.set(interpolate(PrevStateData.Translation, updateStateData.Translation, weight));
+        float ftransitionPercent = (3.0f - 2.0f * t) * (t * t);
+        updateStateData.Translation.set(interpolate(PrevStateData.Translation, updateStateData.Translation, ftransitionPercent));
 
         const Row& oldForward = PrevStateData.Rotation.rows[1];
         const Row& newForward = updateStateData.Rotation.rows[1];
         NiPoint3 currentDirection = {newForward.x, newForward.y, newForward.z};
         NiPoint3 prevDirection = {oldForward.x, oldForward.y, oldForward.z};
-        float pitchDelta = -MovementUtils_ComputePitchOffsetBetweenVectors(&prevDirection, &currentDirection);
-        float yawDelta = MovementUtils_ComputeHeadingOffsetBetweenVectors(&prevDirection, &currentDirection);
-        float pitch = pitchDelta * weight - MovementUtils_ComputePitchFromVector(&prevDirection);
-        float yaw = MovementUtils_ComputeHeadingFromVector(&prevDirection) + yawDelta * weight;
+        float fpitchOffset = -MovementUtils_ComputePitchOffsetBetweenVectors(&prevDirection, &currentDirection);
+        float fyawOffset = MovementUtils_ComputeHeadingOffsetBetweenVectors(&prevDirection, &currentDirection);
+        float pitch = fpitchOffset * ftransitionPercent - MovementUtils_ComputePitchFromVector(&prevDirection);
+        float yaw = MovementUtils_ComputeHeadingFromVector(&prevDirection) + fyawOffset * ftransitionPercent;
         NiMatrix3_FromEulerAnglesZXY(&updateStateData.Rotation, yaw, pitch, 0);
-        updateStateData.fFOV = (updateStateData.fFOV - PrevStateData.fFOV) * weight + PrevStateData.fFOV;
+        updateStateData.fFOV = (updateStateData.fFOV - PrevStateData.fFOV) * ftransitionPercent + PrevStateData.fFOV;
     }
 
     if (spRoot && bApplyTransform) {

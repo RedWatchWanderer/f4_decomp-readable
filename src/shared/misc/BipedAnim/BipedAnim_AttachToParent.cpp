@@ -415,7 +415,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
                                BipedPointer &apBiped, BIPED_OBJECT aeBipedObject) {
   BSFixedString parentFixedString;
   NiAVObject *pParent = 0;
-  bool bFirstPerson = false;
+  bool b1stPerson = false;
   bool bPipboyAttached = false;
   bool bWeapon = false;
   switch (aeBipedObject) {
@@ -434,7 +434,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     break;
   }
   if (apBiped.pPtr == pPlayer_2->GetBiped(true).pPtr)
-    bFirstPerson = true;
+    b1stPerson = true;
 
   NiExtraData *pExtra = FindParentExtraData(apClonedFromNode);
   if (!pExtra) {
@@ -446,25 +446,25 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     }
   }
 
-  Actor *pActor = 0;
+  Actor *pactor = 0;
   if (apBiped.pPtr) {
     RefSmartPointer spref(apBiped.pPtr->hActorRef);
-    pActor = spref ? (spref->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0) : 0;
+    pactor = spref ? (spref->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0) : 0;
   }
 
   NiAVObject *pFound = 0;
   if (aeBipedObject == 32 && apBiped.pPtr->object[aeBipedObject].pParent &&
       apBiped.pPtr->object[aeBipedObject].pParent->cFormType == 0x22) {
     pFound = BSUtilities_GetObjectByName(apSkeleton, FixedStrings_strWeapon, true, true);
-  } else if (pActor) {
-    if (aeBipedObject != BIPED_OBJECT_NONE && aeBipedObject == TESObjectREFR_GetShieldObject(pActor) && apBiped.pPtr->object[aeBipedObject].pParent &&
+  } else if (pactor) {
+    if (aeBipedObject != BIPED_OBJECT_NONE && aeBipedObject == TESObjectREFR_GetShieldObject(pactor) && apBiped.pPtr->object[aeBipedObject].pParent &&
         apBiped.pPtr->object[aeBipedObject].pParent->cFormType == 0x2b) {
       pFound = BSUtilities_GetObjectByName(apSkeleton, FixedStrings_strWeaponLeft, true, true);
-      apNode->SetAppCulled(static_cast<WEAPON_STATE>(pActor->nWeaponState) < 3);
+      apNode->SetAppCulled(static_cast<WEAPON_STATE>(pactor->nWeaponState) < 3);
       bPipboyAttached = true;
     } else if (aeBipedObject == 39) {
       pFound = BSUtilities_GetObjectByName(apSkeleton, FixedStrings_strWeapon, true, true);
-      apNode->SetAppCulled(static_cast<WEAPON_STATE>(pActor->nWeaponState) < 3);
+      apNode->SetAppCulled(static_cast<WEAPON_STATE>(pactor->nWeaponState) < 3);
     }
   }
   if (!pFound) {
@@ -488,22 +488,22 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     UncullParents(pFound, apSkeleton);
   } else if (aeBipedObject != BIPED_OBJECT_NONE) {
     if (apBiped.pPtr && apBiped.pPtr->object[aeBipedObject].pPart) {
-      BIPOBJECT *pObject = &apBiped.pPtr->object[aeBipedObject];
-      if (pObject && pObject->pPart && pObject->pPart->cModel.QLength() != 0 && pObject->pParent)
-        pObject->pParent->GetFormEditorIDLength();
+      BIPOBJECT *pbipObj = &apBiped.pPtr->object[aeBipedObject];
+      if (pbipObj && pbipObj->pPart && pbipObj->pPart->cModel.QLength() != 0 && pbipObj->pParent)
+        pbipObj->pParent->GetFormEditorIDLength();
     }
   }
 
-  float fScale = 1.0f;
+  float fbackpackScale = 1.0f;
   if (pParent) {
-    fScale = pParent->m_kLocal_m_fScale;
+    fbackpackScale = pParent->m_kLocal_m_fScale;
     if (bWeapon) {
-      if (!pActor || (!(static_cast<unsigned char>(pActor->pRace->uiFlags2 >> 16) & 1) &&
-                      (!pActor->pCurrentProcess || AIProcess_GetShouldWeaponsBeCulled(pActor->pCurrentProcess))))
+      if (!pactor || (!(static_cast<unsigned char>(pactor->pRace->uiFlags2 >> 16) & 1) &&
+                      (!pactor->pCurrentProcess || AIProcess_GetShouldWeaponsBeCulled(pactor->pCurrentProcess))))
         pParent->SetAppCulled(true);
     }
     static_cast<NiNode *>(pParent)->AttachChild(apNode, true);
-    if (bFirstPerson) {
+    if (b1stPerson) {
       if (aeBipedObject != TESObjectREFR_GetPipboyObject(pPlayer_2))
         bhkWorld_KillHavok(apNode, true);
     } else if (aeBipedObject == TESObjectREFR_GetPipboyObject(pPlayer_2))
@@ -513,7 +513,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     NiAVObject *pChild = BSUtilities_GetObjectByName(apNode, FixedStrings_strScb, true, true);
     if (pChild) {
       NiPointer<NiAVObject> spObject(pChild);
-      if (!bFirstPerson && !bPipboyAttached) {
+      if (!b1stPerson && !bPipboyAttached) {
         static_cast<NiNode *>(pParent)->AttachChild(spObject, true);
         bhkWorld_EnableCollision(pParent, true, true, false);
       } else {
@@ -529,7 +529,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     if (apSkeleton == pPlayer_2->Get3D(true)) {
       pbackpackObj->SetAppCulled(true);
     } else {
-      pbackpackObj->m_kLocal_m_fScale = fabsf(fScale);
+      pbackpackObj->m_kLocal_m_fScale = fabsf(fbackpackScale);
       NiExtraData *pTarget = pbackpackObj->GetExtraData(BSFixedString("UPB"));
       if (pTarget) {
         NiAVObject *pTargetNode =
@@ -544,6 +544,6 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
 
   RefSmartPointer spactorRef;
   spactorRef = apBiped.pPtr->hActorRef;
-  if (!bFirstPerson && spactorRef.m_pObject != TESObjectREFR_pBackgroundLoadingRef)
+  if (!b1stPerson && spactorRef.m_pObject != TESObjectREFR_pBackgroundLoadingRef)
     BipedAnim_InitHavok(apBiped, aeBipedObject, apNode);
 }

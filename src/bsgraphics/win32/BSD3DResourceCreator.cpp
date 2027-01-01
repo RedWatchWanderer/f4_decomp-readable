@@ -754,14 +754,14 @@ void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apTexture, unsigned i
     result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request((t4) + 0x48300);
     (&result2->RequestId)[0] = 4;
     auto t1 = DeferredTextureCopyCache_pAlloc;
-    Object3* __restrict result3 = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(((t1)));
+    Object3* __restrict pDeferredTextureCopyInfo = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(((t1)));
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apTexture);
-    result3->m0 = apTexture;
-    result3->m20 = (uint32_t)aDegradeLevel;
-    (&result3->m18)[0] = apSubResourceData;
-    result3->m8 = 0;
-    result3->m10 = 0;
-    (&result2->m18)[0] = result3;
+    pDeferredTextureCopyInfo->m0 = apTexture;
+    pDeferredTextureCopyInfo->m20 = (uint32_t)aDegradeLevel;
+    (&pDeferredTextureCopyInfo->m18)[0] = apSubResourceData;
+    pDeferredTextureCopyInfo->m8 = 0;
+    pDeferredTextureCopyInfo->m10 = 0;
+    (&result2->m18)[0] = pDeferredTextureCopyInfo;
     int64_t exchangeResult;
     exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, (int)1);
     void** eventArray;
@@ -1547,7 +1547,7 @@ void BSD3DResourceCreator::FrameUpdate(ID3D11DeviceContext* apContext)
 
     BSGraphics::Buffer** tail = &pIssueCopyHead;
     ppIssueCopyTail = tail;
-    BSGraphics::Buffer* head = *tail;
+    BSGraphics::Buffer* phead = *tail;
     *tail = 0;
 
     if (lock)
@@ -1556,7 +1556,7 @@ void BSD3DResourceCreator::FrameUpdate(ID3D11DeviceContext* apContext)
         _InterlockedExchange(&lock->uiLock, 0);
     }
 
-    FlushCommands(head, apContext);
+    FlushCommands(phead, apContext);
     ProcessDeferredTextureCopies(apContext);
 }
 }   // namespace ns_BSD3DResourceCreator_FrameUpdate
@@ -1586,12 +1586,12 @@ void BSD3DResourceCreator::BSD3DResourceCreator_Flush(ID3D11DeviceContext* apCon
         if (locked)
         {
             _mm_mfence();
-            void* item = *slot;
+            void* phead = *slot;
             ppIssueCopyTail = slot;
             *slot = 0;
             _mm_mfence();
             _InterlockedExchange(&IssueCopyLock, 0);
-            BSD3DResourceCreator_FlushCommands(this, item, apContext);
+            BSD3DResourceCreator_FlushCommands(this, phead, apContext);
         }
     }
 }
@@ -1726,21 +1726,21 @@ unsigned BSD3DResourceCreator::ThreadProc() {
         EscalateRequest(pResourceToEscalate, pdeferredRequestQueue);
         BSTLocklessQueue_PtrMultiProdCons_Add_ResourceToEscalatePriority(EscalatedResourceQueue.recycled, pResourceToEscalate);
       }
-      Request *request = pdeferredRequestQueue.pdeferredRequestHead;
-      pdeferredRequestQueue.pdeferredRequestHead = request->pNext;
-      switch (request->RequestId) {
+      Request *prequest = pdeferredRequestQueue.pdeferredRequestHead;
+      pdeferredRequestQueue.pdeferredRequestHead = prequest->pNext;
+      switch (prequest->RequestId) {
       case Request::CreateBuffer:
         CreateBufferRequested(
-            reinterpret_cast<BufferCreationRequest &>(request->data));
+            reinterpret_cast<BufferCreationRequest &>(prequest->data));
         break;
       case Request::CreateTexture: {
-        BSGraphics::Texture *texture = request->data.texture.pTexture;
+        BSGraphics::Texture *texture = prequest->data.texture.pTexture;
         if (texture->uiRefCount > 1) {
           while (BSGraphics_PresentBarrier)
             Sleep(1);
           pDeviceProxy->methods->CreateTexture2D(
-              pDeviceProxy, request->data.texture.pDesc,
-              request->data.texture.pInitialData, &texture->pTexture);
+              pDeviceProxy, prequest->data.texture.pDesc,
+              prequest->data.texture.pInitialData, &texture->pTexture);
           BSGraphics::RegisterD3DTexture(texture->pTexture);
         }
         _InterlockedDecrement(&texture->uiPendingRequests);
@@ -1749,22 +1749,22 @@ unsigned BSD3DResourceCreator::ThreadProc() {
       }
       case Request::CreateStructuredBuffer:
         CreateStructuredBufferRequested(
-            reinterpret_cast<StructuredBufferCreationRequest &>(request->data));
+            reinterpret_cast<StructuredBufferCreationRequest &>(prequest->data));
         break;
       case Request::DeferredCopy:
-        CreateDeferredTextureCopyRequested(request->data.pCopy);
+        CreateDeferredTextureCopyRequested(prequest->data.pCopy);
         break;
       case Request::BufferSRV:
-        CreateSRVRequested(request->data.pBuffer);
+        CreateSRVRequested(prequest->data.pBuffer);
         break;
       case Request::BufferUAV:
-        CreateUAVRequested(request->data.pBuffer);
+        CreateUAVRequested(prequest->data.pBuffer);
         break;
       case Request::TextureSRV:
-        CreateSRVRequested(request->data.texture.pTexture);
+        CreateSRVRequested(prequest->data.texture.pTexture);
         break;
       case Request::TextureView: {
-        BSGraphics::Texture *texture = request->data.texture.pTexture;
+        BSGraphics::Texture *texture = prequest->data.texture.pTexture;
         if (!texture->pSRView && texture->uiRefCount > 1) {
           while (BSGraphics_PresentBarrier)
             Sleep(1);
@@ -1776,9 +1776,9 @@ unsigned BSD3DResourceCreator::ThreadProc() {
         break;
       }
       }
-      if (request->pEventToSignal)
-        SetEvent(request->pEventToSignal->hEvent);
-      BSTLocklessQueue_PtrMultiProdCons_Add_Request(ResourceRequestQueue.recycled, request);
+      if (prequest->pEventToSignal)
+        SetEvent(prequest->pEventToSignal->hEvent);
+      BSTLocklessQueue_PtrMultiProdCons_Add_Request(ResourceRequestQueue.recycled, prequest);
       ReleaseSemaphore(RequestAvailable, 1, 0);
     }
   }
@@ -1906,9 +1906,9 @@ static_assert(offsetof(BSD3DResourceCreator::Request, data) == 0x18, "data offse
 
 void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredRequestQueue)
 {
-    while (Request* request = requestQueue.Next())
+    while (Request* prequest = requestQueue.Next())
     {
-        switch (request->RequestId)
+        switch (prequest->RequestId)
         {
         case 0:
         case 2:
@@ -1918,37 +1918,37 @@ void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredR
         case 6:
         case 7:
         case 8:
-            *apDeferredRequestQueue.ppdeferredRequestTail = request;
-            apDeferredRequestQueue.ppdeferredRequestTail = &request->next;
-            request->next = 0;
+            *apDeferredRequestQueue.ppdeferredRequestTail = prequest;
+            apDeferredRequestQueue.ppdeferredRequestTail = &prequest->next;
+            prequest->next = 0;
             continue;
         case 1:
-            CreateImmutableConstantBufferRequested(request->data.creation);
+            CreateImmutableConstantBufferRequested(prequest->data.creation);
             break;
         case 9:
-            ReleaseBufferRequested(static_cast<BSGraphics::Buffer*>(request->data.resource));
+            ReleaseBufferRequested(static_cast<BSGraphics::Buffer*>(prequest->data.resource));
             break;
         case 10:
-            ReleaseImmutableConstantBufferRequested(static_cast<BSGraphics::ImmutableConstantBuffer*>(request->data.resource));
+            ReleaseImmutableConstantBufferRequested(static_cast<BSGraphics::ImmutableConstantBuffer*>(prequest->data.resource));
             break;
         case 11:
-            ReleaseStructuredBufferRequested(static_cast<BSGraphics::StructuredBuffer*>(request->data.resource));
+            ReleaseStructuredBufferRequested(static_cast<BSGraphics::StructuredBuffer*>(prequest->data.resource));
             break;
         case 12:
-            ReleaseTextureRequested(static_cast<BSGraphics::Texture*>(request->data.resource));
+            ReleaseTextureRequested(static_cast<BSGraphics::Texture*>(prequest->data.resource));
             break;
         case 13:
-            ReleaseDeferredTextureCopy(static_cast<BSGraphics::DeferredTextureCopyInfo*>(request->data.resource));
+            ReleaseDeferredTextureCopy(static_cast<BSGraphics::DeferredTextureCopyInfo*>(prequest->data.resource));
             break;
         case 14:
-            ReleaseSRVRequested(static_cast<BSGraphics::Buffer*>(request->data.resource));
+            ReleaseSRVRequested(static_cast<BSGraphics::Buffer*>(prequest->data.resource));
             break;
         case 15:
-            ReleaseUAVRequested(static_cast<BSGraphics::Buffer*>(request->data.resource));
+            ReleaseUAVRequested(static_cast<BSGraphics::Buffer*>(prequest->data.resource));
             break;
         case 16:
         {
-            ViewPair* views = request->data.views;
+            ViewPair* views = prequest->data.views;
             while (BSGraphics_PresentBarrier)
                 Sleep(1);
             views->srv->Release();
@@ -1957,7 +1957,7 @@ void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredR
         }
         case 17:
         {
-            ViewPair* views = request->data.views;
+            ViewPair* views = prequest->data.views;
             while (BSGraphics_PresentBarrier)
                 Sleep(1);
             views->uav->Release();
@@ -1968,9 +1968,9 @@ void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredR
             break;
         }
 
-        if (request->eventFlag)
-            SetEvent(request->eventFlag->hEvent);
-        requestPool.Add(request);
+        if (prequest->eventFlag)
+            SetEvent(prequest->eventFlag->hEvent);
+        requestPool.Add(prequest);
         ReleaseSemaphore(RequestAvailable, 1, 0);
     }
 }
@@ -2560,8 +2560,8 @@ public:
 // src: PC_PDB_2019 0x141d4a6e0
 void BSD3DResourceCreator::CreateImmutableConstantBufferRequested(BufferCreationRequest& arRequestData)
 {
-    BSGraphics::ImmutableConstantBuffer* pBuffer = arRequestData.pImmutableConstantBufferToProcess;
-    if (pBuffer->RefCount > 1)
+    BSGraphics::ImmutableConstantBuffer* pbuffer = arRequestData.pImmutableConstantBufferToProcess;
+    if (pbuffer->RefCount > 1)
     {
         D3D11_BUFFER_DESC desc;
         desc.Usage = D3D11_USAGE_IMMUTABLE;
@@ -2572,33 +2572,33 @@ void BSD3DResourceCreator::CreateImmutableConstantBufferRequested(BufferCreation
         desc.ByteWidth = arRequestData.DataSize;
 
         D3D11_SUBRESOURCE_DATA srd;
-        srd.pSysMem = pBuffer->pSrcData;
+        srd.pSysMem = pbuffer->pSrcData;
         srd.SysMemPitch = arRequestData.DataSize;
 
         while (BSGraphics_PresentBarrier)
             Sleep(1);
-        pDeviceProxy->CreateBuffer(&desc, &srd, &pBuffer->pBuffer);
+        pDeviceProxy->CreateBuffer(&desc, &srd, &pbuffer->pBuffer);
     }
 
-    MemoryManager::GetSingleton().Deallocate(pBuffer->pSrcData, false);
-    _InterlockedDecrement(&pBuffer->PendingRequests.value);
-    if (_InterlockedDecrement(&pBuffer->RefCount) == 0)
+    MemoryManager::GetSingleton().Deallocate(pbuffer->pSrcData, false);
+    _InterlockedDecrement(&pbuffer->PendingRequests.value);
+    if (_InterlockedDecrement(&pbuffer->RefCount) == 0)
     {
-        pBuffer->pSrcData = NULL;
-        ID3D11Buffer* pD3DBuffer = pBuffer->pBuffer;
+        pbuffer->pSrcData = NULL;
+        ID3D11Buffer* pD3DBuffer = pbuffer->pBuffer;
         if (pD3DBuffer)
         {
             while (BSGraphics_PresentBarrier)
                 Sleep(1);
             pD3DBuffer->Release();
-            pBuffer->pBuffer = NULL;
+            pbuffer->pBuffer = NULL;
         }
         typedef BSSmallBlockAllocatorUtil::TLockingUserPool<sizeof(BSGraphics::ImmutableConstantBuffer), BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> Pool;
-        static_cast<Pool*>(ImmutableConstantBufferCache.pPool)->Deallocate(pBuffer);
+        static_cast<Pool*>(ImmutableConstantBufferCache.pPool)->Deallocate(pbuffer);
     }
     else
     {
-        pBuffer->pSrcData = NULL;
+        pbuffer->pSrcData = NULL;
     }
 }
 
@@ -3688,51 +3688,51 @@ void BSD3DResourceCreator::FlushCommands(BSGraphics::Buffer* apHead, ID3D11Devic
     if (!apHead)
         return;
 
-    BSGraphics::Buffer* __restrict copy = apHead;
+    BSGraphics::Buffer* __restrict pcopyCurr = apHead;
     D3D11_BOX box;
     box.top = 0;
     box.front = 0;
     box.bottom = 1;
     box.back = 1;
 
-    while (copy) {
+    while (pcopyCurr) {
         unsigned int end = CopyBufferPos + apHead->uiDataSize;
         if (end >= 0x400000) {
             end = apHead->uiDataSize;
             CopyBufferPos = 0;
         }
-        unsigned int start = CopyBufferPos;
+        unsigned int copyCurr = CopyBufferPos;
         D3D11_MAPPED_SUBRESOURCE mappedData;
-        apContext->Map(pCopyBuffer, 0, start ? D3D11_MAP_WRITE_NO_OVERWRITE : D3D11_MAP_WRITE_DISCARD, 0, &mappedData);
+        apContext->Map(pCopyBuffer, 0, copyCurr ? D3D11_MAP_WRITE_NO_OVERWRITE : D3D11_MAP_WRITE_DISCARD, 0, &mappedData);
         do {
             memcpy_s(static_cast<char*>(mappedData.pData) + CopyBufferPos, apHead->uiDataSize, apHead->pData, apHead->uiDataSize);
             CopyBufferPos = end;
             apHead = apHead->pNext;
         } while (apHead && (end += apHead->uiDataSize) < 0x400000);
         apContext->Unmap(pCopyBuffer, 0);
-        while (copy != apHead) {
-            BSGraphics::Buffer* next = copy->pNext;
+        while (pcopyCurr != apHead) {
+            BSGraphics::Buffer* next = pcopyCurr->pNext;
 
-            box.left = start;
-            start += copy->uiDataSize;
-            copy->pNext = 0;
-            box.right = start;
-            apContext->CopySubresourceRegion(copy->pBuffer, 0, copy->DataOffset, 0, 0, pCopyBuffer, 0, &box);
-            copy->PendingCopy = false;
-            if (InterlockedDecrement(&copy->uiRefCount) == 0) {
+            box.left = copyCurr;
+            copyCurr += pcopyCurr->uiDataSize;
+            pcopyCurr->pNext = 0;
+            box.right = copyCurr;
+            apContext->CopySubresourceRegion(pcopyCurr->pBuffer, 0, pcopyCurr->DataOffset, 0, 0, pCopyBuffer, 0, &box);
+            pcopyCurr->PendingCopy = false;
+            if (InterlockedDecrement(&pcopyCurr->uiRefCount) == 0) {
                 if (GetCurrentThreadId() != m_ThreadID) {
                     WaitForSingleObject(RequestAvailable, INFINITE);
                     Request* request = ResourceRequestQueue_Free.Next();
                     request->RequestId = 9;
                     request->pEventToSignal = 0;
-                    request->buffer = copy;
+                    request->buffer = pcopyCurr;
                     ResourceRequestQueue_Queued.Add(request);
                     SetEvent(RequestAdded);
                 } else {
-                    ReleaseBufferRequested(copy);
+                    ReleaseBufferRequested(pcopyCurr);
                 }
             }
-            copy = next;
+            pcopyCurr = next;
         }
     }
 }
@@ -3813,16 +3813,16 @@ void BSD3DResourceCreator::ProcessDeferredTextureCopies(ID3D11DeviceContext *apC
     return;
   unsigned done = 0;
   do {
-    Texture *texture = job->pOriginalTexture;
-    if (texture->uiRefCount > 1) {
-      unsigned first = texture->uiDegradeLevel;
-      unsigned count = texture->Header.mipCount - first;
+    Texture *poriginalTexture = job->pOriginalTexture;
+    if (poriginalTexture->uiRefCount > 1) {
+      unsigned first = poriginalTexture->uiDegradeLevel;
+      unsigned count = poriginalTexture->Header.mipCount - first;
       unsigned requested = job->DegradeLevel;
       if (first > requested) {
         first -= requested;
         unsigned i = 0;
         if (count) {
-          D3DResource *source = texture->pTexture2D;
+          D3DResource *source = poriginalTexture->pTexture2D;
           do {
             apContext->methods->copySubresourceRegion(
                 apContext, job->pNewTexture2D, i + first, 0, 0, 0, source, i, 0);
@@ -3833,7 +3833,7 @@ void BSD3DResourceCreator::ProcessDeferredTextureCopies(ID3D11DeviceContext *apC
         count -= mipDelta;
         unsigned i = 0;
         if (count) {
-          D3DResource *source = texture->pTexture2D;
+          D3DResource *source = poriginalTexture->pTexture2D;
           do {
             apContext->methods->copySubresourceRegion(
                 apContext, job->pNewTexture2D, i, 0, 0, 0, source, i + mipDelta, 0);
@@ -3841,15 +3841,15 @@ void BSD3DResourceCreator::ProcessDeferredTextureCopies(ID3D11DeviceContext *apC
         }
       }
 
-      D3DResource *previous = texture->pTexture2D;
+      D3DResource *tmptex = poriginalTexture->pTexture2D;
       D3DResource *incoming = job->pNewTexture2D;
-      texture->usFlags |= 0xfd;
-      texture->pTexture2D = incoming;
-      job->pNewTexture2D = previous;
-      void *view = texture->pSRView;
-      texture->pSRView = job->pNewSRView;
-      texture->uiDegradeLevel = static_cast<unsigned char>(job->DegradeLevel);
-      job->pNewSRView = view;
+      poriginalTexture->usFlags |= 0xfd;
+      poriginalTexture->pTexture2D = incoming;
+      job->pNewTexture2D = tmptex;
+      void *tmpsrv = poriginalTexture->pSRView;
+      poriginalTexture->pSRView = job->pNewSRView;
+      poriginalTexture->uiDegradeLevel = static_cast<unsigned char>(job->DegradeLevel);
+      job->pNewSRView = tmpsrv;
     }
     WaitForSingleObject(RequestAvailable, ~0ul);
     Request *request =
@@ -4313,14 +4313,14 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild
         ptemp = arpParent->Addr_pRight;
     }
     TaggedRBNode* ptempChild0 = ptemp->Addr_pLeft;
-    TaggedRBNode* wr = ptemp->Addr_pRight;
+    TaggedRBNode* ptempChild1 = ptemp->Addr_pRight;
     bool done = false;
-    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
+    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (ptempChild1 == 0 || ptempChild1->IsBlack())) {
         ptemp->Addr_uiParentAndBlack &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
-        if (wr == 0 || wr->IsBlack()) {
+        if (ptempChild1 == 0 || ptempChild1->IsBlack()) {
             ptempChild0->Addr_uiParentAndBlack |= 1;
             ptemp->Addr_uiParentAndBlack &= ~static_cast<uintptr_t>(1);
             BSTIntrusiveRBTree_Rotate_StoreBlock_uint_AddrAccess_RightLeft(arpTreeRoot, ptemp);
@@ -4503,14 +4503,14 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChil
         ptemp = arpParent->Addr_pLeft;
     }
     TaggedRBNode* ptempChild0 = ptemp->Addr_pRight;
-    TaggedRBNode* wr = ptemp->Addr_pLeft;
+    TaggedRBNode* ptempChild1 = ptemp->Addr_pLeft;
     bool done = false;
-    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
+    if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (ptempChild1 == 0 || ptempChild1->IsBlack())) {
         ptemp->Addr_uiParentAndBlack &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
-        if (wr == 0 || wr->IsBlack()) {
+        if (ptempChild1 == 0 || ptempChild1->IsBlack()) {
             ptempChild0->Addr_uiParentAndBlack |= 1;
             ptemp->Addr_uiParentAndBlack &= ~static_cast<uintptr_t>(1);
             BSTIntrusiveRBTree_Rotate_StoreBlock_uint_AddrAccess_LeftRight(arpTreeRoot, ptemp);
@@ -4659,12 +4659,12 @@ static inline void setParent(StoreBlock* node, StoreBlock* parent)
 // src: PC_PDB_2019 0x141d4c350
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRight(StoreBlock** arpTreeRoot, StoreBlock** apNode, StoreBlock** apParent, StoreBlock* apGrandparent)
 {
-    StoreBlock* right = apGrandparent->Addr_pRight;
-    if (right != 0 && invertedBit(right))
+    StoreBlock* puncle = apGrandparent->Addr_pRight;
+    if (puncle != 0 && invertedBit(puncle))
     {
         StoreBlock* first = *apParent;
         first->Addr_uiParentAndBlack |= 1;
-        right->Addr_uiParentAndBlack |= 1;
+        puncle->Addr_uiParentAndBlack |= 1;
         StoreBlock* p = parentOf(apGrandparent);
         *apParent = p;
         if (p == 0)
@@ -4846,11 +4846,11 @@ static inline void SetParent(StoreBlock* node, StoreBlock* parent)
 // src: PC_PDB_2019 0x141d4c5d0
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft(StoreBlock** arpTreeRoot, StoreBlock** apNode, StoreBlock** apParent, StoreBlock* apGrandparent)
 {
-    StoreBlock* left = apGrandparent->Addr_pLeft;
-    if (left != 0 && ((uint8_t)~left->flag & 1))
+    StoreBlock* puncle = apGrandparent->Addr_pLeft;
+    if (puncle != 0 && ((uint8_t)~puncle->flag & 1))
     {
         (*apParent)->parent |= 1;
-        left->parent |= 1;
+        puncle->parent |= 1;
         uintptr_t parentBits = apGrandparent->parent & ~(uintptr_t)1;
         *apParent = (StoreBlock*)parentBits;
         if (parentBits == 0)
@@ -5025,11 +5025,11 @@ struct StoreBlock { RBTNode Addr; };   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeLeftWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pivot = node->Addr.pRight;
+    StoreBlock* pnewRotationRoot = node->Addr.pRight;
     const uintptr_t oldParentAndColor = node->Addr.uiParentAndBlack;
-    StoreBlock* moved = pivot->Addr.pLeft;
-    pivot->Addr.pLeft = node;
-    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
+    StoreBlock* moved = pnewRotationRoot->Addr.pLeft;
+    pnewRotationRoot->Addr.pLeft = node;
+    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
     node->Addr.pRight = moved;
     if (moved) {
@@ -5037,7 +5037,7 @@ void RotateTreeLeftWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
         child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    StoreBlock* replacement = pivot;
+    StoreBlock* replacement = pnewRotationRoot;
     StoreBlock* original = node;
     if (!parent) {
         *root = reinterpret_cast<uintptr_t>(replacement);
@@ -5046,7 +5046,7 @@ void RotateTreeLeftWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
     } else {
         parent[1] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot->Addr.uiParentAndBlack = (pivot->Addr.uiParentAndBlack & 1) | oldParent;
+    pnewRotationRoot->Addr.uiParentAndBlack = (pnewRotationRoot->Addr.uiParentAndBlack & 1) | oldParent;
 }
 }   // namespace ns_RotateTreeLeftWithParentTagAt18
 
@@ -5064,11 +5064,11 @@ struct StoreBlock { char pad00[0x20]; RBTNode Free; };   // the members used her
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeLeftWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pivot = node->Free.pRight;
+    StoreBlock* pnewRotationRoot = node->Free.pRight;
     const uintptr_t oldParentAndColor = node->Free.uiParentAndBlack;
-    StoreBlock* moved = pivot->Free.pLeft;
-    pivot->Free.pLeft = node;
-    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
+    StoreBlock* moved = pnewRotationRoot->Free.pLeft;
+    pnewRotationRoot->Free.pLeft = node;
+    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
     node->Free.pRight = moved;
     if (moved) {
@@ -5076,7 +5076,7 @@ void RotateTreeLeftWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
         child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    StoreBlock* replacement = pivot;
+    StoreBlock* replacement = pnewRotationRoot;
     StoreBlock* original = node;
     if (!parent) {
         *root = reinterpret_cast<uintptr_t>(replacement);
@@ -5085,7 +5085,7 @@ void RotateTreeLeftWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
     } else {
         parent[5] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot->Free.uiParentAndBlack = (pivot->Free.uiParentAndBlack & 1) | oldParent;
+    pnewRotationRoot->Free.uiParentAndBlack = (pnewRotationRoot->Free.uiParentAndBlack & 1) | oldParent;
 }
 }   // namespace ns_RotateTreeLeftWithParentTagAt38
 
@@ -5103,11 +5103,11 @@ struct StoreBlock { RBTNode Addr; };   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pivot = node->Addr.pLeft;
+    StoreBlock* pnewRotationRoot = node->Addr.pLeft;
     const uintptr_t oldParentAndColor = node->Addr.uiParentAndBlack;
-    StoreBlock* moved = pivot->Addr.pRight;
-    pivot->Addr.pRight = node;
-    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
+    StoreBlock* moved = pnewRotationRoot->Addr.pRight;
+    pnewRotationRoot->Addr.pRight = node;
+    node->Addr.uiParentAndBlack = (node->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
     node->Addr.pLeft = moved;
     if (moved) {
@@ -5115,7 +5115,7 @@ void RotateTreeRightWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
         child->Addr.uiParentAndBlack = (child->Addr.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    StoreBlock* replacement = pivot;
+    StoreBlock* replacement = pnewRotationRoot;
     StoreBlock* original = node;
     if (!parent) {
         *root = reinterpret_cast<uintptr_t>(replacement);
@@ -5124,7 +5124,7 @@ void RotateTreeRightWithParentTagAt18(uintptr_t* root, StoreBlock* node) {
     } else {
         parent[0] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot->Addr.uiParentAndBlack = (pivot->Addr.uiParentAndBlack & 1) | oldParent;
+    pnewRotationRoot->Addr.uiParentAndBlack = (pnewRotationRoot->Addr.uiParentAndBlack & 1) | oldParent;
 }
 }   // namespace ns_RotateTreeRightWithParentTagAt18
 
@@ -5142,11 +5142,11 @@ struct StoreBlock { char pad00[0x20]; RBTNode Free; };   // the members used her
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
-    StoreBlock* pivot = node->Free.pLeft;
+    StoreBlock* pnewRotationRoot = node->Free.pLeft;
     const uintptr_t oldParentAndColor = node->Free.uiParentAndBlack;
-    StoreBlock* moved = pivot->Free.pRight;
-    pivot->Free.pRight = node;
-    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
+    StoreBlock* moved = pnewRotationRoot->Free.pRight;
+    pnewRotationRoot->Free.pRight = node;
+    node->Free.uiParentAndBlack = (node->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
     node->Free.pLeft = moved;
     if (moved) {
@@ -5154,7 +5154,7 @@ void RotateTreeRightWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
         child->Free.uiParentAndBlack = (child->Free.uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    StoreBlock* replacement = pivot;
+    StoreBlock* replacement = pnewRotationRoot;
     StoreBlock* original = node;
     if (!parent) {
         *root = reinterpret_cast<uintptr_t>(replacement);
@@ -5163,7 +5163,7 @@ void RotateTreeRightWithParentTagAt38(uintptr_t* root, StoreBlock* node) {
     } else {
         parent[4] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot->Free.uiParentAndBlack = (pivot->Free.uiParentAndBlack & 1) | oldParent;
+    pnewRotationRoot->Free.uiParentAndBlack = (pnewRotationRoot->Free.uiParentAndBlack & 1) | oldParent;
 }
 }   // namespace ns_RotateTreeRightWithParentTagAt38
 
@@ -6606,42 +6606,42 @@ StoreBlock* D3DBufferHeap::AllocateBlock(unsigned __int64 aSize, unsigned int aA
     const unsigned int size = (static_cast<unsigned int>(aSize) + 255) & ~255u;
     const unsigned int mask = 0u - alignment;
     const unsigned int alignPadMask = alignment - 1;
-    StoreBlock* block = BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(this, mask, alignPadMask, size);
-    if (block)
+    StoreBlock* pblockToUse = BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(this, mask, alignPadMask, size);
+    if (pblockToUse)
     {
-        const unsigned int offset = (block->Address + alignPadMask) & mask;
-        const unsigned int kind = block->kind();
-        unsigned int remaining = block->size();
-        const unsigned int leading = offset - block->Address;
-        BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_RemoveFreeBlock(this, block);
+        const unsigned int alignAddr = (pblockToUse->Address + alignPadMask) & mask;
+        const unsigned int decommited = pblockToUse->kind();
+        unsigned int remaining = pblockToUse->size();
+        const unsigned int alignPad = alignAddr - pblockToUse->Address;
+        BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_RemoveFreeBlock(this, pblockToUse);
         StoreBlock* hint;
-        if (leading)
+        if (alignPad)
         {
             StoreBlock* aligned = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics(pStoreBlockAllocator);
-            block->Size = leading;
-            BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock(this, block);
-            remaining -= leading;
-            aligned->Address = offset;
-            aligned->Size = kind | remaining;
+            pblockToUse->Size = alignPad;
+            BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock(this, pblockToUse);
+            remaining -= alignPad;
+            aligned->Address = alignAddr;
+            aligned->Size = decommited | remaining;
             BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(&pActiveList, aligned, &hint);
             if (aligned->Address > pLastBlock->Address) pLastBlock = aligned;
-            block = aligned;
+            pblockToUse = aligned;
         }
         if (remaining > size)
         {
             StoreBlock* tail = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics(pStoreBlockAllocator);
-            tail->Address = offset + size;
+            tail->Address = alignAddr + size;
             remaining -= size;
-            tail->Size = kind | remaining;
+            tail->Size = decommited | remaining;
             BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(&pActiveList, tail, &hint);
             if (tail->Address > pLastBlock->Address) pLastBlock = tail;
             BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock(this, tail);
         }
-        block->Size = size | 0x80000000u;
+        pblockToUse->Size = size | 0x80000000u;
         TotalAllocated += size;
         TotalFree -= size;
     }
-    return block;
+    return pblockToUse;
 }
 } }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateBlock
@@ -6757,19 +6757,19 @@ inline bool BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::TryAlloc(BSGra
 // src: PC_PDB_2019 0x141d4dd30
 bool BSD3DResourceCreator::BufferAllocator::AllocateFor(BSGraphics::Buffer* __restrict apBuffer)
 {
-    unsigned int visited = 0;
-    bool allocated = HeapA[CurrAllocHeap].TryAlloc(apBuffer);
-    while (!allocated && ++visited < HeapsInUse) {
+    unsigned int i = 0;
+    bool bresult = HeapA[CurrAllocHeap].TryAlloc(apBuffer);
+    while (!bresult && ++i < HeapsInUse) {
         if (++CurrAllocHeap == HeapsInUse)
             CurrAllocHeap = 0;
         D3DBufferHeap& heap = HeapA[CurrAllocHeap];
-        allocated = heap.TryAlloc(apBuffer);
+        bresult = heap.TryAlloc(apBuffer);
     }
-    if (!allocated && HeapsInUse < 8) {
+    if (!bresult && HeapsInUse < 8) {
         CurrAllocHeap = HeapsInUse++;
-        allocated = HeapA[CurrAllocHeap].TryAlloc(apBuffer);
+        bresult = HeapA[CurrAllocHeap].TryAlloc(apBuffer);
     }
-    return allocated;
+    return bresult;
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_AllocateFor
 
@@ -7389,18 +7389,18 @@ Node* LocalFn(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigne
             }
             Node* head = *bucket;
             if (head != 0) {
-                Node* cur = head;
+                Node* pcurr = head;
                 do {
-                    unsigned int addr = cur->Address;
+                    unsigned int addr = pcurr->Address;
                     unsigned int off = ((addr + alignAdd) & alignMask) - addr;
                     if ((off & 0xff) == 0) {
-                        unsigned int cap = cur->Size & 0x1fffffff;
-                        if (cap >= off + sizeAndBucket) {
-                            best = cur;
+                        unsigned int currSize = pcurr->Size & 0x1fffffff;
+                        if (currSize >= off + sizeAndBucket) {
+                            best = pcurr;
                         }
                     }
-                    cur = cur->pRight;
-                } while (best == 0 && cur != head);
+                    pcurr = pcurr->pRight;
+                } while (best == 0 && pcurr != head);
             }
             ++bucketIdx;
             ++bucket;
@@ -8118,8 +8118,8 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(__
 {
     __int64 pcurrent;
     __int64 pparent;
-    unsigned int uKey;
-    unsigned int uCurKey;
+    unsigned int k;
+    unsigned int kn;
     unsigned char bFound;
     unsigned char cRed;
     __int64 pcurrentLocal;
@@ -8137,20 +8137,20 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(__
         return;
     }
 
-    uKey = *(unsigned int*)(apInsertNode + 0x50);
+    k = *(unsigned int*)(apInsertNode + 0x50);
     bFound = 0;
 
     while (1)
     {
-        uCurKey = *(unsigned int*)(pcurrent + 0x50);
+        kn = *(unsigned int*)(pcurrent + 0x50);
         pparent = pcurrent;
         pcurrentLocal = pcurrent;
 
-        if (uKey < uCurKey)
+        if (k < kn)
         {
             pcurrent = *(__int64*)pcurrent;
         }
-        else if (uKey > uCurKey)
+        else if (k > kn)
         {
             pcurrent = *(__int64*)(pcurrent + 8);
         }
@@ -8175,7 +8175,7 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(__
         *(__int64*)(apInsertNode + 0x18) = pparent & ~1;
         (&(*(unsigned long long**)(apInsertNode + 0x10)))[0] = (unsigned __int64 *)(arpTreeRoot);
 
-        if (uKey < *(unsigned int*)(pparent + 0x50))
+        if (k < *(unsigned int*)(pparent + 0x50))
             *(__int64*)pparent = apInsertNode;
         else
             *(__int64*)(pparent + 8) = apInsertNode;
@@ -8247,18 +8247,18 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(St
         *arpCurrent = apInsertNode;
         return;
     }
-    uint32_t uiKey = apInsertNode->Size & 0x1fffffff;
+    uint32_t k = apInsertNode->Size & 0x1fffffff;
     StoreBlock* pparent;
     StoreBlock* plast;
     bool bFound = false;
     do {
-        uint32_t uiCurrentKey = pcurrent->Size;
+        uint32_t kn = pcurrent->Size;
         plast = pcurrent;
         pparent = pcurrent;
-        uiCurrentKey &= 0x1fffffff;
-        if (uiKey < uiCurrentKey) {
+        kn &= 0x1fffffff;
+        if (k < kn) {
             pcurrent = pcurrent->pLeft;
-        } else if (uiKey > uiCurrentKey) {
+        } else if (k > kn) {
             pcurrent = pcurrent->pRight;
         } else {
             *arpCurrent = pcurrent;
@@ -8273,7 +8273,7 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(St
     apInsertNode->pRight = nullptr;
     apInsertNode->Free_uiParentAndBlack = (uint64_t)plast & ~1ull;
     (&apInsertNode->Free_ppRoot)[0] = arpTreeRoot;
-    if (uiKey < (plast->Size & 0x1fffffff)) {
+    if (k < (plast->Size & 0x1fffffff)) {
         plast->pLeft = apInsertNode;
     } else {
         plast->pRight = apInsertNode;
@@ -8381,10 +8381,10 @@ void D3DBufferHeap::InsertFreeBlock(StoreBlock* node)
     }
     else
     {
-        StoreBlock* found = 0;
-        BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(&pFreeList, node, &found);
+        StoreBlock* pcurrent = 0;
+        BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(&pFreeList, node, &pcurrent);
 
-        StoreBlock* link = found;
+        StoreBlock* link = pcurrent;
         if (link == node)
         {
             node->Size |= 0x40000000;
@@ -8855,15 +8855,15 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     TaggedRBNode* cx;
     TaggedRBNode* cp;
 
-    TaggedRBNode* left = node->Addr_pLeft;
+    TaggedRBNode* pleftChild = node->Addr_pLeft;
     TaggedRBNode* right = 0;
-    if (left == 0) {
+    if (pleftChild == 0) {
         cx = node->Addr_pRight;
         x = cx;
     } else {
         right = node->Addr_pRight;
         if (right == 0) {
-            cx = left;
+            cx = pleftChild;
             x = cx;
         } else {
             y = right;
@@ -8891,8 +8891,8 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             *rootPtr = cx;
         }
     } else {
-        left->SetParent(y);
-        y->Addr_pLeft = left;
+        pleftChild->SetParent(y);
+        y->Addr_pLeft = pleftChild;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -8917,9 +8917,9 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             *rootPtr = y;
         }
         y->SetParent(nodeParent);
-        bool yBlack = y->IsBlack();
+        bool boldsuccessorBlack = y->IsBlack();
         y->SetBlack(isBlack);
-        isBlack = yBlack;
+        isBlack = boldsuccessorBlack;
     }
 
     if (isBlack) {
@@ -9000,15 +9000,15 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     TaggedRBNode* cx;
     TaggedRBNode* cp;
 
-    TaggedRBNode* left = node->Free_pLeft;
+    TaggedRBNode* pleftChild = node->Free_pLeft;
     TaggedRBNode* right = 0;
-    if (left == 0) {
+    if (pleftChild == 0) {
         cx = node->Free_pRight;
         x = cx;
     } else {
         right = node->Free_pRight;
         if (right == 0) {
-            cx = left;
+            cx = pleftChild;
             x = cx;
         } else {
             y = right;
@@ -9036,8 +9036,8 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             *rootPtr = cx;
         }
     } else {
-        left->SetParent(y);
-        y->Free_pLeft = left;
+        pleftChild->SetParent(y);
+        y->Free_pLeft = pleftChild;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -9062,9 +9062,9 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             *rootPtr = y;
         }
         y->SetParent(nodeParent);
-        bool yBlack = y->IsBlack();
+        bool boldsuccessorBlack = y->IsBlack();
         y->SetBlack(isBlack);
-        isBlack = yBlack;
+        isBlack = boldsuccessorBlack;
     }
 
     if (isBlack) {
@@ -9136,18 +9136,18 @@ extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAcces
 // src: PC_PDB_2019 0x141d4f790
 void BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::RemoveFreeBlock(StoreBlock* apFreeBlock)
 {
-    const unsigned int bucket = ((apFreeBlock->Size & StoreBlock::sizeMask) >> 8) - 1;
-    if (bucket < 16) {
-        StoreBlock* next = apFreeBlock->pRight;
-        if (next == apFreeBlock) {
-            pSmallBlockA[bucket] = 0;
+    const unsigned int list = ((apFreeBlock->Size & StoreBlock::sizeMask) >> 8) - 1;
+    if (list < 16) {
+        StoreBlock* pright = apFreeBlock->pRight;
+        if (pright == apFreeBlock) {
+            pSmallBlockA[list] = 0;
         } else {
-            next->pLeft = apFreeBlock->pLeft;
+            pright->pLeft = apFreeBlock->pLeft;
             apFreeBlock->pLeft->pRight = apFreeBlock->pRight;
-            if (pSmallBlockA[bucket] == apFreeBlock)
-                pSmallBlockA[bucket] = next;
+            if (pSmallBlockA[list] == apFreeBlock)
+                pSmallBlockA[list] = pright;
         }
-        --SmallBlockFreeeCountA[bucket];
+        --SmallBlockFreeeCountA[list];
     } else if (apFreeBlock->Size & StoreBlock::inFreeTree) {
         StoreBlock* next = apFreeBlock->pRight;
         if (next != apFreeBlock) {
@@ -9382,8 +9382,8 @@ namespace BSD3DResourceCreator
         // src: PC_PDB_2019 0x141d4fdc0
         bool D3DBufferHeap::TryFree(BSGraphics::Buffer* apBuffer)
         {
-            bool bOwned = apBuffer->pBuffer == pBuffer;
-            if (bOwned)
+            bool bresult = apBuffer->pBuffer == pBuffer;
+            if (bresult)
             {
                 StoreBlock* pNode = pActiveList;
                 unsigned int uiKey = apBuffer->DataOffset;
@@ -9410,7 +9410,7 @@ namespace BSD3DResourceCreator
                 if (pBest)
                     DeallocateBlock(pBest);
             }
-            return bOwned;
+            return bresult;
         }
     }
 }

@@ -532,9 +532,9 @@ void LoadRawTextureBuffer(char* apBuffer, char* apFilename, unsigned int auiWidt
     BSResource::GetOrCreateStream(apFilename, spmyStream, false, 0);
     if (spmyStream && spmyStream->Open(false, true) == BSResource::EC_NONE)
     {
-        unsigned __int64 uiTotalSize = spmyStream->QTotalSize(); // Q14: the stream total size, kept for the bytes (the PDB lists no such local; read at its two uses instead, the target DIFFERs)
-        if (uiTotalSize <= uiRequestedSize + 0x104 && !spmyStream->QWritable())
-            spmyStream->Read(apBuffer, uiTotalSize, uiread);
+        unsigned __int64 uitotalsize = spmyStream->QTotalSize(); // Q14: the stream total size, kept for the bytes (the PDB lists no such local; read at its two uses instead, the target DIFFERs)
+        if (uitotalsize <= uiRequestedSize + 0x104 && !spmyStream->QWritable())
+            spmyStream->Read(apBuffer, uitotalsize, uiread);
         spmyStream->Close();
     }
 }
@@ -699,8 +699,8 @@ namespace BSFaceGenUtils {
 void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
 {
     const uint64_t skinnedVertexFlag = UINT64_C(1) << 50;
-    for (unsigned int index = 0; index < faceNode->m_kChildren.m_usSize; ++index) {
-        NiAVObject* pchild = faceNode->m_kChildren.m_pBase[index];
+    for (unsigned int i = 0; i < faceNode->m_kChildren.m_usSize; ++i) {
+        NiAVObject* pchild = faceNode->m_kChildren.m_pBase[i];
         if (!pchild) {
             continue;
         }
@@ -725,10 +725,10 @@ void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
         if (BSDynamicTriShape* shape = geometry->AsDynamicTriShape()) {
             const uint16_t* vertices = static_cast<const uint16_t*>(BSDynamicTriShape_LockDynamicDataForRead(shape));
             const unsigned int stride = static_cast<unsigned int>(shape->uiVertexDesc >> 2) & 0x3c;
-            MemoryManager::AutoScrapBuffer scratch(sizeof(NiPoint3) * shape->VertexCount, 8);
-            NiPoint3* points = static_cast<NiPoint3*>(scratch.buffer);
-            BSGraphics::Utility::ConvertHALFToNiPoint3Stream(vertices, points, shape->VertexCount, stride);
-            shape->kModelBound.ComputeFromData(shape->VertexCount, points);
+            MemoryManager::AutoScrapBuffer destVertsBuffer(sizeof(NiPoint3) * shape->VertexCount, 8);
+            NiPoint3* pdst = static_cast<NiPoint3*>(destVertsBuffer.buffer);
+            BSGraphics::Utility::ConvertHALFToNiPoint3Stream(vertices, pdst, shape->VertexCount, stride);
+            shape->kModelBound.ComputeFromData(shape->VertexCount, pdst);
         }
 
         geometry->m_kLocal_m_Translate.x = NiPoint3_ZERO.x;
@@ -1200,14 +1200,14 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
     unsigned* uitextureFlags = reinterpret_cast<unsigned*>(fblendMult + _countof(buffer->blend));
     ResetLayer resetLayer = { layerTexIDA, nullID };
     FillLayer fillLayer = { arFaceGenData, layerTexIDA, texIDA, uitextureFlags, layerCount };
-    BGSTextureSet* details = arNPC.pHeadRelatedData ? arNPC.pHeadRelatedData->pFaceDetails : 0;
-    if (!details) {
+    BGSTextureSet* ptexSet = arNPC.pHeadRelatedData ? arNPC.pHeadRelatedData->pFaceDetails : 0;
+    if (!ptexSet) {
         TESRace* race = arNPC.pFormRace;
         TESRace::FaceRelatedData* face = race->GetFaceRelatedData(TESActorBase_GetSex(&arNPC));
-        if (face) details = face->pDefaultFaceDetailsTextureSet;
+        if (face) ptexSet = face->pDefaultFaceDetailsTextureSet;
     }
-    if (details) {
-        BSTextureSet* textures = BGSTextureSet_GetAsShaderTextureSet(details);
+    if (ptexSet) {
+        BSTextureSet* textures = BGSTextureSet_GetAsShaderTextureSet(ptexSet);
         if (textures) {
             resetLayer();
             ID id;
@@ -2469,32 +2469,32 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
             NiObjectNET_SetName(spshape, static_cast<BSFixedString &&>(apHeadPart->cFormEditorID));
             BSLightingShaderProperty *prop = spshape->shaderProperty;
             if (prop && prop->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
-                BGSTextureSet *set = 0;
+                BGSTextureSet *ptexSet = 0;
                 TESTexture *tex = 0;
                 if (apHeadPart->eType == ::BGSHeadPart::HeadPartFace && apNPC) {
-                    set = apNPC->GetFaceDetails();
-                    if (set)
-                        tex = set->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
+                    ptexSet = apNPC->GetFaceDetails();
+                    if (ptexSet)
+                        tex = ptexSet->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
                 }
                 if (apHeadPart->HasFlag(5) && apNPC) {
-                    set = apNPC->GetBodyTextureSet();
-                    if (set)
-                        tex = set->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
+                    ptexSet = apNPC->GetBodyTextureSet();
+                    if (ptexSet)
+                        tex = ptexSet->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
                 }
-                if (!set || !tex) {
-                    set = apHeadPart->pTextureSet;
-                    if (set)
-                        tex = set->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
+                if (!ptexSet || !tex) {
+                    ptexSet = apHeadPart->pTextureSet;
+                    if (ptexSet)
+                        tex = ptexSet->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
                 }
-                if (set) {
+                if (ptexSet) {
                     if (tex && tex->TextureName.QLength()) {
                         const char *pbaseTexName = tex->TextureName.QString();
                         tes_2->CreateTextureImage(pbaseTexName, sptexBase, false, false, true);
                         if (sptexBase)
                             prop->SetDiffuseTexture(sptexBase);
                     }
-                    if (set->cMaterialName.QLength())
-                        set->MaterialData.ApplyWetnessMaterialData(prop);
+                    if (ptexSet->cMaterialName.QLength())
+                        ptexSet->MaterialData.ApplyWetnessMaterialData(prop);
                 }
             }
             apFaceNode->methods->AttachChild(apFaceNode, spshape, true);
@@ -3569,21 +3569,21 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
     if (!texture)
         texture = apHeadPart->pTextureSet;
 
-    BSLightingShaderMaterialBase* material = static_cast<BSLightingShaderMaterialBase*>(lighting->pMaterial);
-    unsigned int feature = 0;
-    if (material)
-        feature = material->GetFeature();
+    BSLightingShaderMaterialBase* pmaterial = static_cast<BSLightingShaderMaterialBase*>(lighting->pMaterial);
+    unsigned int uifeature = 0;
+    if (pmaterial)
+        uifeature = pmaterial->GetFeature();
     const BGSColorForm* hairColor = apHeadPart->pColorForm;
     if (!hairColor && apNPC)
         hairColor = apNPC->GetHairColor();
     if (hairColor && (hairColor->uiFlags & BGSColorForm::UseRemappingIndex) > 0) {
-        if (material)
-            material->fLookupScale = hairColor->fRemappingIndex;
+        if (pmaterial)
+            pmaterial->fLookupScale = hairColor->fRemappingIndex;
         pgeom->UpdateShaderProperty();
     }
 
     enum { FaceMaterial = 4, SkinTintMaterial = 5 };
-    switch (feature) {
+    switch (uifeature) {
     case FaceMaterial:
         if (isFace) {
             if (!BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->bCustomFaceGenerationDisabled) {
@@ -3885,13 +3885,13 @@ void BSFaceGenUtils::HighlightHair(BSTriShape* phair)
             phair->RemoveExtraData(bted);
             pprop->iLastRenderPassState = 0x7FFFFFFF;
             int pindices[128];
-            unsigned int uiCount = 0;
+            unsigned int uiindexCount = 0;
             const unsigned int uiboneArraySize = phair->pSkinInstance->uiBoneCount;
             for (unsigned int i = 0; i < uiboneArraySize; ++i) {
-                pindices[uiCount++] = i;
+                pindices[uiindexCount++] = i;
             }
-            if (uiCount) {
-                NiPointer<NiIntegersExtraData> spData(new NiIntegersExtraData(uiCount, pindices));
+            if (uiindexCount) {
+                NiPointer<NiIntegersExtraData> spData(new NiIntegersExtraData(uiindexCount, pindices));
                 phair->AddExtraData(bted, spData);
                 pprop->iLastRenderPassState = 0x7FFFFFFF;
             }
@@ -4674,12 +4674,12 @@ int UpdateFaceCustomizationTexturesFunctor::operator()(BSGeometry *apGeometry) {
       TESFile *file = pNPC->GetFile(0);
       if (file) {
         char filenameDDS[260];
-        unsigned mask = file->GetSmallFile() ? 0xfff : 0xffffff;
-        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_d.dds", file->m_Filename, pNPC->formID & mask);
+        unsigned formIDMask = file->GetSmallFile() ? 0xfff : 0xffffff;
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_d.dds", file->m_Filename, pNPC->formID & formIDMask);
         mat->textureSet->SetTextureFilename(0, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_msn.dds", file->m_Filename, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_msn.dds", file->m_Filename, pNPC->formID & formIDMask);
         mat->textureSet->SetTextureFilename(1, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_s.dds", file->m_Filename, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_s.dds", file->m_Filename, pNPC->formID & formIDMask);
         mat->textureSet->SetTextureFilename(7, filenameDDS);
       }
       BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, 0x10);

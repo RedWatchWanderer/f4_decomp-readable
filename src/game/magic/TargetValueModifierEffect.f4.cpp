@@ -143,9 +143,9 @@ private:
 template <>
 void ProcessLists::ForHighProcessArray<FinishFrenzyFunctor>(FinishFrenzyFunctor& aVisitor) const
 {
-    for (uint32_t uiIndex = 0; uiIndex < HighActorHandleArray.size; ++uiIndex)
+    for (uint32_t j = 0; j < HighActorHandleArray.size; ++j)
     {
-        const ActorHandle& rHandle = static_cast<const ActorHandle*>(HighActorHandleArray.data)[uiIndex];
+        const ActorHandle& rHandle = static_cast<const ActorHandle*>(HighActorHandleArray.data)[j];
         NiPointer<Actor> spActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(rHandle, spActor);
         if (spActor.m_pObject)

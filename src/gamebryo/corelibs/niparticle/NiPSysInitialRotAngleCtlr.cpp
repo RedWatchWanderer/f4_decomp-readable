@@ -56,9 +56,9 @@ public:
 NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProcess& kCloning)
 {
     ScopedMemoryContext context(0x3e);
-    NiPSysInitialRotAngleCtlr* clone = new NiPSysInitialRotAngleCtlr;
-    NiPSysModifierFloatCtlr_CopyMembers(this, clone, kCloning);
-    return clone;
+    NiPSysInitialRotAngleCtlr* pkObject = new NiPSysInitialRotAngleCtlr;
+    NiPSysModifierFloatCtlr_CopyMembers(this, pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiPSysInitialRotAngleCtlr_CreateClone
 

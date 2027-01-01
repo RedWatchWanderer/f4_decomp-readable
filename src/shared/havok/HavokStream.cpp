@@ -339,7 +339,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
     void* vtable = &BSStream_vftable;
     inStream.pObjectRefMap = 0;
     inStream.spNodeReferences = 0;
-    bool result = false;
+    bool convertedFileCreatedSuccess = false;
     inStream.vptr = vtable;
     inStream.spNodeReferences = 0;
 
@@ -358,10 +358,10 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
                 imp_strncpy_s(outStream.m_BSStreamHeader_pAuthor, 64, inStream.m_BSStreamHeader_pAuthor, 63);
                 imp_strncpy_s(outStream.m_BSStreamHeader_pExportScript, 64, inStream.m_BSStreamHeader_pExportScript, 63);
                 NiStream_InsertObject(&outStream, object);
-                int previousLayout = bhkStream_GetSaveTargetLayout();
+                int previousTargetLayout = bhkStream_GetSaveTargetLayout();
                 bhkStream_SetSaveTargetLayout(aOutputLayout);
-                result = BSStream_Save_char(&outStream, apOutputFilenameAndPath);
-                bhkStream_SetSaveTargetLayout(previousLayout);
+                convertedFileCreatedSuccess = BSStream_Save_char(&outStream, apOutputFilenameAndPath);
+                bhkStream_SetSaveTargetLayout(previousTargetLayout);
 
                 uint8_t* tableB = outStream.pObjectRefMap;
                 vtable = &BSStream_vftable;
@@ -397,7 +397,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
     if (rootA != 0)
         DecRef(rootA);
     NiStream_dtor(&inStream);
-    return result;
+    return convertedFileCreatedSuccess;
 }
 }   // namespace ns_HavokStream_ConvertFileForTargetPlatform
 
@@ -954,8 +954,8 @@ int HavokSystem_ApplyEditorDataFunctor_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
+    for (void* pform : list) {
+        if (pform != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(arFunc, pform) == BSContainer::Stop) {
             break;
         }
     }

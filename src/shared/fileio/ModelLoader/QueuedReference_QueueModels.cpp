@@ -392,9 +392,9 @@ void QueuedReference::QueueModels()
         BGSStaticCollection_QueueFiles(pobj, QPriority(), this);
         return;
     }
-                Actor* actor = nullptr;
+                Actor* pactor = nullptr;
                 if (spref->cFormType == kFormType_ACHR)
-                    actor = static_cast<Actor*>(spref.m_pObject);
+                    pactor = static_cast<Actor*>(spref.m_pObject);
 
                 if (formType == kFormType_DOOR)
                 {
@@ -457,12 +457,12 @@ void QueuedReference::QueueModels()
                     if (handleCount < HandlesA_iSize)
                         uiBaseModelIndex = handleCount;
 
-                    if (actor)
+                    if (pactor)
                     {
-                        TESRace* race = actor->pRace;
+                        TESRace* race = pactor->pRace;
                         if (race && ((unsigned char)(race->Data.uiFlags2 >> 18) & 1))
                         {
-                            TESModel* skeletonModel = &race->pSkeletonChargenModel[Actor_GetSex(actor)];
+                            TESModel* skeletonModel = &race->pSkeletonChargenModel[Actor_GetSex(pactor)];
                             if (BSFixedString_QLength(&skeletonModel->cModel) == 0)
                                 skeletonModel = race->pSkeletonModel;
                             if (skeletonModel && skeletonModel != info.pTESModel)
@@ -482,20 +482,20 @@ void QueuedReference::QueueModels()
                 if (pdestruct)
                     BGSDestructibleObjectForm_QueueFiles(pdestruct, pobj, QPriority(), this);
 
-                bool inPowerArmor = actor && PowerArmor_QActorInPowerArmor(actor);
-                if (TESObjectREFR_IsFurniture(spref.m_pObject) || (actor && (((unsigned char)(actor->uiFlags >> 1) & 1) || inPowerArmor)))
+                bool binPowerArmor = pactor && PowerArmor_QActorInPowerArmor(pactor);
+                if (TESObjectREFR_IsFurniture(spref.m_pObject) || (pactor && (((unsigned char)(pactor->uiFlags >> 1) & 1) || binPowerArmor)))
                 {
                     ExtraDataList* extraList = spref->spExtraList.pPtr;
                     {
                         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(extraList->ExtraRWLock);
                         BaseExtraList_RemoveExtra_uchar(&extraList->BaseExtras, EXTRA_REF_FURNITURE_ENTRY_DATA);
                     }
-                    const IKeywordFormBase* keywords;
-                    if (inPowerArmor)
-                        keywords = PowerArmor_GetDefaultFrameFurniture();
+                    const IKeywordFormBase* pkeywordForm;
+                    if (binPowerArmor)
+                        pkeywordForm = PowerArmor_GetDefaultFrameFurniture();
                     else
-                        keywords = &(*spref.m_pObject);
-                    if (keywords)
-                        ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(spref->spExtraList.pPtr, keywords, (IO_TASK_PRIORITY)0);
+                        pkeywordForm = &(*spref.m_pObject);
+                    if (pkeywordForm)
+                        ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(spref->spExtraList.pPtr, pkeywordForm, (IO_TASK_PRIORITY)0);
                 }
 }

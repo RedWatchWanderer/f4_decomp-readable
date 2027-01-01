@@ -246,14 +246,14 @@ bool DispatchPapyrusFunction(uint64_t aTargetCObj, const char* const apScriptAnd
                              const BSScrapArray<BSFixedString>& aParameters,
                              const Script* const apScript, const ScriptLocals* const apScriptLocals)
 {
-    bool result = false;
+    bool success = false;
     BSTSmartPointer<BSScript::IVirtualMachine> vm(BSTSingletonSDMBase_pinstanceS_GameVM->m_virtualMachine);
     BSTSmartPointer<BSScript::Object> spobject;
     BSTSmartPointer<BSScript::IFunction> spfunction;
 
     if (PapyrusStringToFunction(aTargetCObj, apScriptAndFunctionName, vm, spobject, spfunction)) {
         uint32_t paramCount = spfunction->GetParamCount();
-        result = true;
+        success = true;
 
         BSScrapArray<BSScript::Variable> parameters;
         {
@@ -285,29 +285,29 @@ bool DispatchPapyrusFunction(uint64_t aTargetCObj, const char* const apScriptAnd
                 spfunction->GetParam(curParam, &paramName, &paramType);
 
                 BSScript::Variable curVar;
-                result = PapyrusStringToVar_lambda_cd91c756(&curParamString, apScript, apScriptLocals, &paramType, vm, &curVar, &loopCtx);
-                if (result)
+                success = PapyrusStringToVar_lambda_cd91c756(&curParamString, apScript, apScriptLocals, &paramType, vm, &curVar, &loopCtx);
+                if (success)
                     parameters.QData()[curParam].AssignPublic(curVar);
             }
         }
 
-        if (result && (Z0(), true)) {
-            bool called = false;
+        if (success && (Z0(), true)) {
+            bool callSuccess = false;
             if (spobject.pPtr == 0) {
                 BSScript::StdFunc functor(&parameters);
                 BSTSmartPointer<BSScript::IVirtualMachine> callResult;
-                called = vm->DispatchStaticCall(spfunction->GetObjectTypeName(), spfunction->GetName(), functor, &callResult);
+                callSuccess = vm->DispatchStaticCall(spfunction->GetObjectTypeName(), spfunction->GetName(), functor, &callResult);
             } else {
                 BSScript::StdFunc functor(&parameters);
                 BSTSmartPointer<BSScript::IVirtualMachine> callResult;
-                called = vm->DispatchMethodCall(&spobject, spfunction->GetName(), functor, &callResult);
+                callSuccess = vm->DispatchMethodCall(&spobject, spfunction->GetName(), functor, &callResult);
             }
 
-            if (!called)
+            if (!callSuccess)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Failed calling function %s for unknown reasons", spfunction->GetName()->QString());
         }
     }
 
-    return result;
+    return success;
 }
 }

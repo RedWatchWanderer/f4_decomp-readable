@@ -230,19 +230,19 @@ template <class T>
 void ExecuteQueries(JobData& arJobData, const T* apUmbraObject)
 {
     MemoryContextScope memoryContext(30);
-    BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>& rObjectA = arJobData.DynamicObjectA;
-    BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>& rBoundsA = arJobData.DynamicBoundsA;
-    for (uint32_t uiIndex = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1); uiIndex < BSDynamicObjectQueryManager_QueriesA_pBuffer.size;
-         uiIndex = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1))
+    BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>& rdynamicObjectA = arJobData.DynamicObjectA;
+    BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>& rdynamicBoundsA = arJobData.DynamicBoundsA;
+    for (uint32_t i = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1); i < BSDynamicObjectQueryManager_QueriesA_pBuffer.size;
+         i = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1))
     {
-        QueryData& rQuery = BSDynamicObjectQueryManager_QueriesA_pBuffer.pData[uiIndex];
-        rQuery.pJobData = &arJobData;
-        rQuery.uiObjectStart = rObjectA.GetSize();
-        rQuery.uiBoundsStart = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() : 0;
-        rQuery.bVisible = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->ExecuteDynamicObjectQuery(rQuery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
-                                                                   &rObjectA, BSDynamicObjectQueryManager_WantDynamicBounds == true ? &rBoundsA : 0);
-        rQuery.uiObjectCount = rObjectA.GetSize() - rQuery.uiObjectStart;
-        rQuery.uiBoundsCount = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() - rQuery.uiBoundsStart : 0;
+        QueryData& rquery = BSDynamicObjectQueryManager_QueriesA_pBuffer.pData[i];
+        rquery.pJobData = &arJobData;
+        rquery.uiObjectStart = rdynamicObjectA.GetSize();
+        rquery.uiBoundsStart = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rdynamicBoundsA.GetSize() : 0;
+        rquery.bVisible = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->ExecuteDynamicObjectQuery(rquery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
+                                                                   &rdynamicObjectA, BSDynamicObjectQueryManager_WantDynamicBounds == true ? &rdynamicBoundsA : 0);
+        rquery.uiObjectCount = rdynamicObjectA.GetSize() - rquery.uiObjectStart;
+        rquery.uiBoundsCount = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rdynamicBoundsA.GetSize() - rquery.uiBoundsStart : 0;
     }
 }
 
@@ -358,19 +358,19 @@ template <class T>
 void ExecuteQueries(JobData& arJobData, const T* apUmbraObject)
 {
     MemoryContextScope memoryContext(30);
-    BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>& rObjectA = arJobData.DynamicObjectA;
-    BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>& rBoundsA = arJobData.DynamicBoundsA;
-    for (uint32_t uiIndex = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1); uiIndex < BSDynamicObjectQueryManager_QueriesA_pBuffer.size;
-         uiIndex = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1))
+    BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>& rdynamicObjectA = arJobData.DynamicObjectA;
+    BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>& rdynamicBoundsA = arJobData.DynamicBoundsA;
+    for (uint32_t i = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1); i < BSDynamicObjectQueryManager_QueriesA_pBuffer.size;
+         i = _InterlockedExchangeAdd(&BSDynamicObjectQueryManager_QueryIndex, 1))
     {
-        QueryData& rQuery = BSDynamicObjectQueryManager_QueriesA_pBuffer.pData[uiIndex];
-        rQuery.pJobData = &arJobData;
-        rQuery.uiObjectStart = rObjectA.GetSize();
-        rQuery.uiBoundsStart = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() : 0;
-        rQuery.bVisible = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->ExecuteDynamicObjectQuery(rQuery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
-                                                                   &rObjectA, BSDynamicObjectQueryManager_WantDynamicBounds == true ? &rBoundsA : 0);
-        rQuery.uiObjectCount = rObjectA.GetSize() - rQuery.uiObjectStart;
-        rQuery.uiBoundsCount = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rBoundsA.GetSize() - rQuery.uiBoundsStart : 0;
+        QueryData& rquery = BSDynamicObjectQueryManager_QueriesA_pBuffer.pData[i];
+        rquery.pJobData = &arJobData;
+        rquery.uiObjectStart = rdynamicObjectA.GetSize();
+        rquery.uiBoundsStart = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rdynamicBoundsA.GetSize() : 0;
+        rquery.bVisible = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->ExecuteDynamicObjectQuery(rquery.pObject, BSDynamicObjectQueryManager_pCamera, apUmbraObject, BSDynamicObjectQueryManager_UpdateFadeNodes, false,
+                                                                   &rdynamicObjectA, BSDynamicObjectQueryManager_WantDynamicBounds == true ? &rdynamicBoundsA : 0);
+        rquery.uiObjectCount = rdynamicObjectA.GetSize() - rquery.uiObjectStart;
+        rquery.uiBoundsCount = BSDynamicObjectQueryManager_WantDynamicBounds == true ? rdynamicBoundsA.GetSize() - rquery.uiBoundsStart : 0;
     }
 }
 

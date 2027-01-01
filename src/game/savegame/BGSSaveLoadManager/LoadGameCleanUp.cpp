@@ -351,13 +351,13 @@ void LoadGameCleanUp()
     (&formiter.pCur)[0] = start.pCur;
     formiter.pBound = start.pBound;
     FormTable::iterator formEnd = table->end();
-    TESForm* findRef = 0;
+    TESForm* pform = 0;
     for (; formiter != formEnd; ) {
         if (formiter.pCur)
-            findRef = formiter.pCur->value;
+            pform = formiter.pCur->value;
         ++formiter;
-        if (findRef) {
-            TESObjectREFR* rawRef = findRef->IsReference();
+        if (pform) {
+            TESObjectREFR* rawRef = pform->IsReference();
             if (rawRef) {
                 NiPointer<TESObjectREFR> ref(rawRef);
                 if (TESForm_IsCreated(ref)) {

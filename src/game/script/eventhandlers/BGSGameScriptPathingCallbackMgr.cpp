@@ -789,8 +789,8 @@ struct BSTScatterTableBase
 
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*aFunctor)(BSTScatterTableEntry*, void**), bool abFreeMemory)
 {
-	BSTScatterTableEntry* entry = pTable;
-	if (entry)
+	BSTScatterTableEntry* pentry = pTable;
+	if (pentry)
 	{
 		uint32_t uisize = uiSize;
 		if (uisize)
@@ -798,15 +798,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_LatentPathingCallback(vo
 			do
 			{
 				--uisize;
-				if (entry->pNext)
+				if (pentry->pNext)
 				{
-					aFunctor(entry, &entry->data);
-					IVirtualMachine* v = entry->Value_spVM;
-					entry->pNext = 0;
+					aFunctor(pentry, &pentry->data);
+					IVirtualMachine* v = pentry->Value_spVM;
+					pentry->pNext = 0;
 					if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
 						delete v;
 				}
-				++entry;
+				++pentry;
 			} while (uisize);
 		}
 		if (abFreeMemory)
@@ -900,14 +900,14 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
+        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
         ScatterKey k = aKey;
-        if (!slot->pNext) {
-            new (slot) BSTScatterTableEntry(k, aValue, pTerminator);
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(k, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* cur = slot;
+            BSTScatterTableEntry* cur = phead;
             bool found = false;
             do {
                 if (cur->Key == k) {
@@ -923,19 +923,19 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
                 BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, slot->Key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
                     BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) BSTScatterTableEntry(aKey, aValue, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        new (spare) BSTScatterTableEntry(aKey, aValue, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         BSTScatterTableEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         prev->pNext = spare;
-                        new (slot) BSTScatterTableEntry(aKey, aValue, pTerminator);
+                        new (phead) BSTScatterTableEntry(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 }
@@ -1222,11 +1222,11 @@ struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkBSPathEventPtrArray::Add(BSTEventSinkBSPathEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSPathEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSPathEvent**>(data)[index]) BSTEventSinkBSPathEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSPathEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSPathEvent**>(data)[iindex]) BSTEventSinkBSPathEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add
 
@@ -1726,19 +1726,19 @@ void BSTScatterTableBase_Rehash_LatentPathingCallback(Table_BSTScatterTableBase_
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

@@ -341,18 +341,18 @@ void OwnedController::UpdateAttachRootOverride()
     if (!spAttachRootOverride.m_pObject && pShader && pShader->GetAttachToDismemberedLimb())
     {
         NiPointer<TESObjectREFR> spTarget(GetTargetReference());
-        Actor* pActor = spTarget ? spTarget->AsActor() : 0;
-        AIProcess* pProcess = pActor ? pActor->GetCurrentProcess() : 0;
-        if (pActor)
+        Actor* ptargetActor = spTarget ? spTarget->AsActor() : 0;
+        AIProcess* paiProcess = ptargetActor ? ptargetActor->GetCurrentProcess() : 0;
+        if (ptargetActor)
         {
-            ExtraDismemberedLimbs* pdismemberExtra = pActor->pExtraList->GetDismembermentExtra();
-            if (pdismemberExtra && pdismemberExtra->DismemberedLimbs_iSize == 1 && pProcess)
+            ExtraDismemberedLimbs* pdismemberExtra = ptargetActor->pExtraList->GetDismembermentExtra();
+            if (pdismemberExtra && pdismemberExtra->DismemberedLimbs_iSize == 1 && paiProcess)
             {
                 DismemberedLimb* pLimb = pdismemberExtra->GetDismemberedLimb(pdismemberExtra->eLastHitLimb);
                 if (pLimb)
                 {
                     pLimb->bDisintegrationEffect = true;
-                    spAttachRootOverride = (IntrusiveSharedObject*)pProcess->GetDamageNode((BGSBodyPartDefs::LIMB_ENUM)pLimb->cLimb);
+                    spAttachRootOverride = (IntrusiveSharedObject*)paiProcess->GetDamageNode((BGSBodyPartDefs::LIMB_ENUM)pLimb->cLimb);
                 }
             }
         }

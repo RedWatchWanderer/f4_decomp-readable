@@ -327,12 +327,12 @@ void InvisibilityEffect::Finish()
     if (!ptargetActor)
         return;
     const ActorValueInfo& rInvisibility = *BSTSingletonImplicit<ActorValue>::QInstance().pInvisibility;
-    float fInvisibility = ptargetActor->ValueOwner.GetActorValue(rInvisibility) * 0.01f;
-    fInvisibility = Clamp(fInvisibility, 0.0f, 1.0f);
-    if (fInvisibility > 0.0f) {
+    float fchameleonValue = ptargetActor->ValueOwner.GetActorValue(rInvisibility) * 0.01f;
+    fchameleonValue = Clamp(fchameleonValue, 0.0f, 1.0f);
+    if (fchameleonValue > 0.0f) {
         float fMax = MagicSystem::GetInvisibilityMaxRefraction();
         float fMin = MagicSystem::GetInvisibilityMinRefraction();
-        ptargetActor->SetRefraction(true, (1.0f - fInvisibility * 0.01f) * (fMax - fMin) + fMin);
+        ptargetActor->SetRefraction(true, (1.0f - fchameleonValue * 0.01f) * (fMax - fMin) + fMin);
     } else {
         ptargetActor->SetRefraction(true, 0.0f);
         ptargetActor->UpdateAlpha();

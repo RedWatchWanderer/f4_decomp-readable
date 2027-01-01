@@ -44,16 +44,16 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
   const float widthF = float(iwidth);
   const float heightF = float(iheight);
   int iindex = iRadius - 1;
-  int upper = iindex + 1;
-  if (upper > 7)
-    upper = 7;
+  int iindex2 = iindex + 1;
+  if (iindex2 > 7)
+    iindex2 = 7;
   if (iindex < 1)
     iindex = 1;
-  const int ioffset = (7 - upper) * 4;
-  float blend = 1.0f - (float(iRadius) - ImageSpaceEffectBlur_fBlurRadius);
-  if (blend == 0.0f)
-    blend = 1.0f;
-  const ptrdiff_t& upperIndex = upper;
+  const int ioffset = (7 - iindex2) * 4;
+  float interp = 1.0f - (float(iRadius) - ImageSpaceEffectBlur_fBlurRadius);
+  if (interp == 0.0f)
+    interp = 1.0f;
+  const ptrdiff_t& upperIndex = iindex2;
   const float dx = 1.0f / widthF;
   const float dy = 1.0f / heightF;
 
@@ -64,13 +64,13 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
     pgBlurWeightsXA[4 * i + 1] = 0.0f;
     pgBlurWeightsXA[4 * i + 2] =
         aBlurWeights[iindex - 1][i * 4 + 2] +
-        (aBlurWeights[upperIndex - 1][i * 4 + 2] - aBlurWeights[iindex - 1][i * 4 + 2]) * blend;
+        (aBlurWeights[upperIndex - 1][i * 4 + 2] - aBlurWeights[iindex - 1][i * 4 + 2]) * interp;
     pgBlurWeightsYA[4 * i + 0] = 0.0f;
     pgBlurWeightsYA[4 * i + 1] = offset * dy;
     const float& lowerWeight = aBlurWeights[iindex - 1][i * 4 + 2];
     const float& upperWeight = aBlurWeights[upperIndex - 1][i * 4 + 2];
     pgBlurWeightsYA[4 * i + 2] =
-        lowerWeight + (upperWeight - lowerWeight) * blend;
+        lowerWeight + (upperWeight - lowerWeight) * interp;
   }
 
   ImageSpaceShaderParam* vertical = pEffectParamList.data[0];
@@ -79,12 +79,12 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
     vertical->SetPixelConstant(bComputeShader ? 1 : 0, ImageSpaceEffectBlur_fBrightPassThresh, ImageSpaceEffectBlur_fBrightPassOffset, 0.0f, 0.0f);
     if (!bComputeShader)
       vertical->SetPixelConstant(1, 0.0f, dy, 0.0f, 0.0f);
-    vertical->SetPixelConstant((bComputeShader ? 1 : 0) + 2, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
+    vertical->SetPixelConstant((bComputeShader ? 1 : 0) + 2, pgBlurWeightsYA + ioffset, (2 * iindex2 + 1) * (4 * sizeof(float)));
   } else {
     vertical->SetBlurClearMode();
     if (!bComputeShader)
       vertical->SetPixelConstant(0, 0.0f, dy, 0.0f, 0.0f);
-    vertical->SetPixelConstant((bComputeShader ? 1 : 0) + 1, pgBlurWeightsYA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
+    vertical->SetPixelConstant((bComputeShader ? 1 : 0) + 1, pgBlurWeightsYA + ioffset, (2 * iindex2 + 1) * (4 * sizeof(float)));
   }
   if (bComputeShader)
     vertical->SetPixelConstant(0, widthF, heightF, dx, dy);
@@ -93,7 +93,7 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
   horizontal->SetBlurClearMode();
   if (!bComputeShader)
     horizontal->SetPixelConstant(0, dx, 0.0f, 0.0f, 0.0f);
-  horizontal->SetPixelConstant((bComputeShader ? 1 : 0) + 1, pgBlurWeightsXA + ioffset, (2 * upper + 1) * (4 * sizeof(float)));
+  horizontal->SetPixelConstant((bComputeShader ? 1 : 0) + 1, pgBlurWeightsXA + ioffset, (2 * iindex2 + 1) * (4 * sizeof(float)));
   if (bComputeShader) {
     horizontal->SetPixelConstant(0, widthF, heightF, dx, dy);
     const int heightNow = iheight;

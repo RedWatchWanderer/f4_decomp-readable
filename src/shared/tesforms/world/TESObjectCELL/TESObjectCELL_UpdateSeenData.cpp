@@ -80,10 +80,10 @@ void TESObjectCELL::UpdateSeenData(const NiPoint3 &aCoord) {
       memset(pstart, 0, sizeof(pstart));
       char x = sectionIndex(shiftcoord.x), y = sectionIndex(shiftcoord.y);
       int index = 0;
-      for (char dx = -1; dx <= 1; ++dx) {
-        for (char dy = -1; dy <= 1; ++dy) {
-          pdata[index] = GetIntSeenSection(x + dx, y + dy, true);
-          pstart[index] = NiPoint3(sectionStart(x + dx), sectionStart(y + dy),
+      for (char idx = -1; idx <= 1; ++idx) {
+        for (char idy = -1; idy <= 1; ++idy) {
+          pdata[index] = GetIntSeenSection(x + idx, y + idy, true);
+          pstart[index] = NiPoint3(sectionStart(x + idx), sectionStart(y + idy),
                                    shiftcoord.z);
           ++index;
         }

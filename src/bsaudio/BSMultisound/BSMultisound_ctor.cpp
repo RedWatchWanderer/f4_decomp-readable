@@ -246,10 +246,10 @@ BSMultisound::BSMultisound(const BSScrapArray<BSISoundDescriptor::Resolution>& a
     uiMasterIndex = currentAttenA[0].index;
     for (uint32_t i = 0; i < 4 && i < count; ++i) {
         const AttenIndexPair& pair = currentAttenA[i];
-        BSMultisoundComponent& comp = ComponentA[pair.index];
+        BSMultisoundComponent& rcomp = ComponentA[pair.index];
         if (pair.atten > 0.0f || i == 0) {
-            BSAudioManager_GetSoundHandleFromResolution(&BSAudioManager_QInstance(), comp.handle, comp.res, auiUsageFlags);
-            comp.bPlaying = true;
+            BSAudioManager_GetSoundHandleFromResolution(&BSAudioManager_QInstance(), rcomp.handle, rcomp.res, auiUsageFlags);
+            rcomp.bPlaying = true;
         }
     }
 }

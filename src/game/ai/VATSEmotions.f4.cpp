@@ -218,26 +218,26 @@ BSEventNotifyControl VATSFaceEmotionManager::ProcessEvent(const VATSCommand& arE
     Actor* actor = BSTSingletonSDMBase_pinstanceS_VATS->spAttacker;
     NiPointer<Actor> spActor(actor);
     if (actor) {
-        AIProcess* pProcess = actor->pCurrentProcess;
-        if (pProcess) {
+        AIProcess* pprocess = actor->pCurrentProcess;
+        if (pprocess) {
             if (arEvt.eAction == ActionPoints::kAction_Sighting) {
                 bool transitioned = false;
                 if (actor->GetSex() == kFemale) {
                     char buffer[256];  // Holds the prefixed expression name.
                     BSsprintf(buffer, sizeof(buffer), "%s%s", sexName_1, sSighting.QString());
-                    transitioned = pProcess->TransitionToExpression(*actor, BSFixedString(buffer));
+                    transitioned = pprocess->TransitionToExpression(*actor, BSFixedString(buffer));
                 }
                 if (!transitioned)
-                    pProcess->TransitionToExpression(*actor, sSighting);
+                    pprocess->TransitionToExpression(*actor, sSighting);
             } else {
                 bool transitioned = false;
                 if (actor->GetSex() == kFemale) {
                     char buffer[256];  // Holds the prefixed expression name.
                     BSsprintf(buffer, sizeof(buffer), "%s%s", sexName_1, sShooting.QString());
-                    transitioned = pProcess->TransitionToExpression(*actor, BSFixedString(buffer));
+                    transitioned = pprocess->TransitionToExpression(*actor, BSFixedString(buffer));
                 }
                 if (!transitioned)
-                    pProcess->TransitionToExpression(*actor, sShooting);
+                    pprocess->TransitionToExpression(*actor, sShooting);
             }
         }
     }

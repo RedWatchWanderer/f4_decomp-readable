@@ -88,7 +88,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_5(const Shape1& 
 	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_5(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
-	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
+	for (unsigned int uiiterations = 0; cResult == -1 && uiiterations < 20; ++uiiterations)
 	{
 		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_5(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))

@@ -78,31 +78,31 @@ BSSmallBlockAllocator::BSSmallBlockAllocator(unsigned auiReserve,
   pMegaBlockCurrAlloc = 0;
   TotalFreeBlockPages = 0;
   bAllowDecommits = true;
-  size_t reserve = pageBytes(auiReserve), commit = pageBytes(auiPrecommit);
+  size_t reserve = pageBytes(auiReserve), realCommit = pageBytes(auiPrecommit);
   pAllocBase = static_cast<MegaBlockPage *>(
       VirtualAlloc(0, reserve, MEM_RESERVE, PAGE_READWRITE));
-  if (pAllocBase && VirtualAlloc(pAllocBase, commit, MEM_COMMIT, PAGE_READWRITE)) {
+  if (pAllocBase && VirtualAlloc(pAllocBase, realCommit, MEM_COMMIT, PAGE_READWRITE)) {
     const unsigned short pageCapacity = 255;
-    MegaBlockPage *page = pAllocBase;
-    page->previous = page->next = page;
-    page->freeBlocks = 0;
-    page->freeCount = pageCapacity;
-    page->nextUnused = 0;
-    page->sizeClass = 0;
-    TotalFreeBlockPages += page->freeCount;
-    pMegaBlockPageList = page;
+    MegaBlockPage *ppage = pAllocBase;
+    ppage->previous = ppage->next = ppage;
+    ppage->freeBlocks = 0;
+    ppage->freeCount = pageCapacity;
+    ppage->nextUnused = 0;
+    ppage->sizeClass = 0;
+    TotalFreeBlockPages += ppage->freeCount;
+    pMegaBlockPageList = ppage;
     pBlockPageCommitMin = pBlockPageCommit = reinterpret_cast<MegaBlockPage *>(
-        reinterpret_cast<char *>(pAllocBase) + commit);
-    for (++page; page < pBlockPageCommit; ++page) {
-      page->freeBlocks = 0;
-      page->freeCount = pageCapacity;
-      page->nextUnused = 0;
-      page->sizeClass = 0;
-      TotalFreeBlockPages += page->freeCount;
-      page->next = pMegaBlockPageList;
-      page->previous = pMegaBlockPageList->previous;
-      pMegaBlockPageList->previous->next = page;
-      pMegaBlockPageList->previous = page;
+        reinterpret_cast<char *>(pAllocBase) + realCommit);
+    for (++ppage; ppage < pBlockPageCommit; ++ppage) {
+      ppage->freeBlocks = 0;
+      ppage->freeCount = pageCapacity;
+      ppage->nextUnused = 0;
+      ppage->sizeClass = 0;
+      TotalFreeBlockPages += ppage->freeCount;
+      ppage->next = pMegaBlockPageList;
+      ppage->previous = pMegaBlockPageList->previous;
+      pMegaBlockPageList->previous->next = ppage;
+      pMegaBlockPageList->previous = ppage;
     }
     pMegaBlockCurrAlloc = pMegaBlockPageList;
   }

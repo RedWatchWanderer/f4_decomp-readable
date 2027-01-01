@@ -1724,17 +1724,17 @@ bool BSTBTreePolicy_InsertEntry_TESObjectCELL(Tree *tree, TreePage *apNode, unsi
                    Promotion &arAccum, const Key &arKey, const Value &arValue,
                    InsertResult &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->uiUsedEntries;
-  unsigned first = 0, last = count;
-  if (count) {
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, last = uiused;
+  if (uiused) {
     do {
-      unsigned mid = (first + last) / 2;
+      unsigned mid = (uileft + last) / 2;
       if (arKey <= apNode->Entries[mid].key)
         last = mid;
       else
-        first = mid + 1;
-    } while (first < last);
-    if (last < count && apNode->Entries[last].key == arKey) {
+        uileft = mid + 1;
+    } while (uileft < last);
+    if (last < uiused && apNode->Entries[last].key == arKey) {
       arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
         apNode->Entries[last].pValue = arValue;
@@ -1754,13 +1754,13 @@ bool BSTBTreePolicy_InsertEntry_TESObjectCELL(Tree *tree, TreePage *apNode, unsi
     accum.Entry.pValue = arValue;
     aruiHeightModified = 1;
   }
-  if (count < 10) {
-    BSTBTreePolicy_ShiftRight_CollectedObjectData(apNode, last, count);
+  if (uiused < 10) {
+    BSTBTreePolicy_ShiftRight_CollectedObjectData(apNode, last, uiused);
     apNode->putEntry(last, accum);
-    apNode->uiUsedEntries = count + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
   } else {
-    TreePage *right = BSTBTreePolicy_NewNode_CollectedObjectData(tree);
+    TreePage *pnewNode = BSTBTreePolicy_NewNode_CollectedObjectData(tree);
     if (last < 5) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_CollectedObjectData(&arAccum, apNode, 4);
       unsigned move = 4 - last;
@@ -1772,26 +1772,26 @@ bool BSTBTreePolicy_InsertEntry_TESObjectCELL(Tree *tree, TreePage *apNode, unsi
                   bytes);
       }
       apNode->putEntry(last, accum);
-      memcpy_s(right->Entries, 5 * sizeof(TreeEntry), apNode->Entries + 5,
+      memcpy_s(pnewNode->Entries, 5 * sizeof(TreeEntry), apNode->Entries + 5,
                5 * sizeof(TreeEntry));
-      memcpy_s(right->pNodes + 1, 5 * sizeof(TreePage *), apNode->pNodes + 6,
+      memcpy_s(pnewNode->pNodes + 1, 5 * sizeof(TreePage *), apNode->pNodes + 6,
                5 * sizeof(TreePage *));
     } else {
       unsigned distance = last - 5;
       if (distance) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_CollectedObjectData(&arAccum, apNode, 5);
-        BSTBTreePolicy_MoveToNode_CollectedObjectData(right, 0, apNode, 6, distance - 1);
-        right->putEntry(distance - 1, accum);
+        BSTBTreePolicy_MoveToNode_CollectedObjectData(pnewNode, 0, apNode, 6, distance - 1);
+        pnewNode->putEntry(distance - 1, accum);
         index = distance;
       } else
         arAccum = accum;
       if (index < 5)
-        BSTBTreePolicy_MoveToNode_CollectedObjectData(right, index, apNode, 5 + index, 5 - index);
+        BSTBTreePolicy_MoveToNode_CollectedObjectData(pnewNode, index, apNode, 5 + index, 5 - index);
     }
     apNode->uiUsedEntries = 5;
-    right->uiUsedEntries = 5;
-    right->pNodes[0] = arAccum.pNode;
-    arAccum.pNode = right;
+    pnewNode->uiUsedEntries = 5;
+    pnewNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = pnewNode;
   }
   return true;
 }
@@ -1852,7 +1852,7 @@ int BSTBTreePolicy_InsertEntry_uint_CollectedObjectData_CollectedObjectEntry_BST
     void *arPreviousValue,
     bool abRequireUnique)
 {
-    Node *node = *arpNode;
+    Node *pnode = *arpNode;
 
     EntryAccum accum;
     accum.Entry_Key = 0;
@@ -1865,9 +1865,9 @@ int BSTBTreePolicy_InsertEntry_uint_CollectedObjectData_CollectedObjectEntry_BST
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
 
-    bool result = BSTBTreePolicy_InsertEntry_TESObjectCELL(
+    bool bresult = BSTBTreePolicy_InsertEntry_TESObjectCELL(
         this_ptr,
-        node,
+        pnode,
         &uiheightModified,
         &accum,
         arKey,
@@ -1884,7 +1884,7 @@ int BSTBTreePolicy_InsertEntry_uint_CollectedObjectData_CollectedObjectEntry_BST
             this_ptr->uiAllocatedSize += 10;
         }
         pAvailNodes->uiUsedEntries = 1;
-        pAvailNodes->pNodes[0] = node;
+        pAvailNodes->pNodes[0] = pnode;
         pAvailNodes->Entries_Key = accum.Entry_Key;
         pAvailNodes->Entries_pValue = accum.pValue;
         pAvailNodes->pNodes[1] = accum.pNode;
@@ -1892,7 +1892,7 @@ int BSTBTreePolicy_InsertEntry_uint_CollectedObjectData_CollectedObjectEntry_BST
     }
 
     this_ptr->uiActiveEntry += pvhid.uiUniqueKey;
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint_CollectedObjectData_CollectedObjectEntry_BSTObjectArenaScrapAlloc_256_1_NoOpFunctor
 
@@ -2345,18 +2345,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
 void BSTScatterTableBase_KillTable_BSPointerHandle_NiNode(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    uint32_t key = entry->Key;
-                    aFunctor(&key, &entry->Value);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    uint32_t key = pentry->Key;
+                    aFunctor(&key, &pentry->Value);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2402,18 +2402,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
 void BSTScatterTableBase_KillTable_BSPointerHandle_TESForm(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    uint32_t key = entry->Key;
-                    aFunctor(&key, &entry->Value);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    uint32_t key = pentry->Key;
+                    aFunctor(&key, &pentry->Value);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2548,20 +2548,20 @@ struct BSTScatterTableBase {
 
 // Clears every entry (optionally freeing the storage).
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSWaterCollisionManager(EntryCallback aFunctor, bool abFreeMemory) {
-    BSTScatterTableEntry* entry = pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = pTable;
+    if (pentry) {
         uint32_t remaining = uiSize;
         while (remaining) {
             --remaining;
-            if (entry->pNext) {
-                aFunctor(entry, entry);
-                BGSWaterUpdateI* value = entry->Item;
-                entry->pNext = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                BGSWaterUpdateI* value = pentry->Item;
+                pentry->pNext = 0;
                 if (value && _InterlockedDecrement(&value->uiRefCount) == 0) {
                     delete value;
                 }
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
@@ -2639,11 +2639,11 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     __int64 v1004;
     __int64 v1005;
     unsigned int v1006;
-    unsigned int v1007;
-    unsigned int v1008;
+    unsigned int uileft;
+    unsigned int uiright;
     unsigned int v1009;
     unsigned int v1010;
-    unsigned int v1011;
+    unsigned int uiindex;
     __int64 v1012;
     __int64 v1013;
     __int64 v1014;
@@ -2660,35 +2660,35 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     v1005 = (__int64)((__int64)(apNode));
     do {
         v1006 = (unsigned int)(*(int*)((char*)(v1005) + 248));
-        v1007 = (unsigned int)((unsigned int)0);
-        v1008 = (unsigned int)(v1006);
+        uileft = (unsigned int)((unsigned int)0);
+        uiright = (unsigned int)(v1006);
         if (v1006 != (unsigned int)0) {
             v1009 = (unsigned int)(*(int*)((char*)(v1004)));
             do {
-                v1010 = (unsigned int)(v1008 + v1007);
-                v1011 = (unsigned int)(v1010 >> (int)1);
-                v1012 = (unsigned int)(v1011);
+                v1010 = (unsigned int)(uiright + uileft);
+                uiindex = (unsigned int)(v1010 >> (int)1);
+                v1012 = (unsigned int)(uiindex);
                 v1013 = (__int64)(v1012 + v1012);
                 if (v1009 <= (unsigned int)*(int*)((char*)(v1005) + (v1013)*8)) {
-                    v1008 = (unsigned int)(v1011);
+                    uiright = (unsigned int)(uiindex);
                 } else {
-                    v1007 = (unsigned int)(v1011 + (unsigned int)1);
+                    uileft = (unsigned int)(uiindex + (unsigned int)1);
                 }
-            } while (v1007 < v1008);
-            if (v1008 < v1006) {
-                v1014 = (unsigned int)(v1008);
+            } while (uileft < uiright);
+            if (uiright < v1006) {
+                v1014 = (unsigned int)(uiright);
                 v1015 = (__int64)(v1014 + v1014);
                 if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) goto LocalL;
             }
         }
-        v1001 = (unsigned int)(v1008);
+        v1001 = (unsigned int)(uiright);
         v1005 = (__int64)(*(__int64*)((char*)(v1005) + (v1001)*8 + 160));
     } while (v1005 != (__int64)0);
     v1016 = (unsigned char)((unsigned char)0);
     return (unsigned char)(v1016);
     LocalL:;
     v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
-    v1022 = (unsigned int)(v1008);
+    v1022 = (unsigned int)(uiright);
     v1023 = (__int64)(v1022 + v1022);
     v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
     *(__int64*)((char*)(v1019)) = (__int64)(v1024);
@@ -2715,28 +2715,28 @@ struct BTreeNode
 // Looks a key up in a B-tree, descending through the child at the lower bound.
 bool BTreeNode::BSTBTreePolicy_Search_BSPointerHandle(const uint32_t* arKey)
 {
-    BTreeNode* node = this;
+    BTreeNode* pnode = this;
     do
     {
-        uint32_t count = node->count;
+        uint32_t count = pnode->count;
         uint32_t low = 0;
-        uint32_t index = node->count;
+        uint32_t uiright = pnode->count;
         if (count != 0)
         {
             uint32_t target = *arKey;
-            while (low < index)
+            while (low < uiright)
             {
-                uint32_t mid = (low + index) / 2;
-                if (target <= node->keys[mid])
-                    index = mid;
+                uint32_t uiindex = (low + uiright) / 2;
+                if (target <= pnode->keys[uiindex])
+                    uiright = uiindex;
                 else
-                    low = mid + 1;
+                    low = uiindex + 1;
             }
-            if (index < count && node->keys[index] == target)
+            if (uiright < count && pnode->keys[uiright] == target)
                 return true;
         }
-        node = node->children[index];
-    } while (node);
+        pnode = pnode->children[uiright];
+    } while (pnode);
     return false;
 }
 }   // namespace ns_BSTBTreePolicy_Search_BSPointerHandle
@@ -2770,13 +2770,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_T
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -2790,22 +2790,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_T
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiNode_TESObjectREFR(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2845,13 +2845,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTab
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -2865,22 +2865,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTab
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkPhysicsSystem_BSTScatterTableScrapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2936,15 +2936,15 @@ bool HandleKernel::BSTScatterTableKernel_SetAt_TESObjectCELL(BSTScatterTableEntr
 {
     bool bResult = false;
     if (apTable) {
-        BSTScatterTableEntry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-        if (!pEntry->pNext) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+        if (!phead->pNext) {
             BSTScatterTableEntry* pSent = pSentinel;
-            new (&pEntry->Item) BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI(aKey);
-            pEntry->pNext = pSent;
+            new (&phead->Item) BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI(aKey);
+            phead->pNext = pSent;
             --uiFreeCount;
             bResult = true;
         } else {
-            BSTScatterTableEntry* pIter = pEntry;
+            BSTScatterTableEntry* pIter = phead;
             bool bFound = false;
             do {
                 if (pIter->Item.pPtr == aKey.pPtr) {
@@ -2959,22 +2959,22 @@ bool HandleKernel::BSTScatterTableKernel_SetAt_TESObjectCELL(BSTScatterTableEntr
                 BSTScatterTableEntry* pFree = BSTScatterTableKernel_GetNewEntry_BGSWaterCollisionManager(apTable);
                 if (pFree) {
                     unsigned int uiHash;
-                    BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(pEntry->Item.pPtr), 0);
+                    BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(phead->Item.pPtr), 0);
                     BSTScatterTableEntry* pHome = &apTable[uiHash & (uiCapacity - 1)];
-                    if (pEntry == pHome) {
-                        BSTScatterTableEntry* pNext = pEntry->pNext;
+                    if (phead == pHome) {
+                        BSTScatterTableEntry* pNext = phead->pNext;
                         new (&pFree->Item) BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI(aKey);
                         pFree->pNext = pNext;
-                        pEntry->pNext = pFree;
+                        phead->pNext = pFree;
                     } else {
                         BSTScatterTableEntry* pPrev = pHome;
-                        while (pPrev->pNext != pEntry)
+                        while (pPrev->pNext != phead)
                             pPrev = pPrev->pNext;
-                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), pEntry, sizeof(BSTScatterTableEntry));
+                        memcpy_s(pFree, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         pPrev->pNext = pFree;
                         BSTScatterTableEntry* pSent = pSentinel;
-                        new (&pEntry->Item) BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI(aKey);
-                                    pEntry->pNext = pSent;
+                        new (&phead->Item) BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI(aKey);
+                                    phead->pNext = pSent;
                     }
                     bResult = true;
                 }
@@ -3079,11 +3079,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_c8770e55(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_c8770e55(child, visitor);
                 }
             }
@@ -3221,26 +3221,26 @@ int TESObjectCELL_lambda_5939b18c_operator_call(Context* context, NiAVObject* no
 int BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(NiAVObject* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
-            result = TESObjectCELL_lambda_5939b18c_operator_call(visitor, child);
+            econtrol = TESObjectCELL_lambda_5939b18c_operator_call(visitor, child);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     NiAVObject* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c
 
@@ -3292,7 +3292,7 @@ int bhkNPCollisionObject_SetVelocity(void* a, void* b, void* c);
 int NiAVObject::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* visitor)
 {
     uint32_t i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (this) {
         NiObject* next = *(NiObject**)((uint8_t*)this + 0x100);
         if (next) {
@@ -3300,22 +3300,22 @@ int NiAVObject::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* visi
                 bhkNPCollisionObject_SetVelocity(next, &g_vectorfConstants_2_m128_f32_0, &g_vectorfConstants_2_m128_f32_0);
             }
         }
-        void* inner = this->v4();
-        if (inner) {
-            uint32_t icount = *(uint16_t*)((uint8_t*)inner + 0x132);
+        void* pnode = this->v4();
+        if (pnode) {
+            uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
             if (icount != 0) {
                 do {
-                    if (result == 1) {
+                    if (econtrol == 1) {
                         break;
                     }
-                    NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
-                    result = child->BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(visitor);
+                    NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)pnode + 0x128) + (uint64_t)i * 8);
+                    econtrol = child->BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(visitor);
                     ++i;
                 } while (i < icount);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17
 
@@ -3383,21 +3383,21 @@ void bhkNPCollisionObject_ReleaseSystemInstance(NiObject* p);
 
 int BSVisit_TraverseScenegraphNPCollision_lambda_82343323(NiAVObject* apAVObject, SearchData* visitor) {
     uint32_t i = 0;
-    int found = 0;
+    int econtrol = 0;
     if (apAVObject) {
         NiObject* p = apAVObject->m_spCollisionObject;
         if (p && p->IsbhkNPCollisionObject()) bhkNPCollisionObject_ReleaseSystemInstance(p);
-        ChildList* cl = apAVObject->IsNode();
-        if (cl) {
-            uint16_t count = cl->count;
+        ChildList* pnode = apAVObject->IsNode();
+        if (pnode) {
+            uint16_t count = pnode->count;
             for (; i < count; ++i) {
-                if (found == 1) break;
-                NiAVObject* child = cl->items[i];
-                found = BSVisit_TraverseScenegraphNPCollision_lambda_82343323(child, visitor);
+                if (econtrol == 1) break;
+                NiAVObject* child = pnode->items[i];
+                econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_82343323(child, visitor);
             }
         }
     }
-    return found;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_82343323
 
@@ -3519,21 +3519,21 @@ public:
 // Updates every controller in the subtree; stops when a visit returns 1.
 uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_d5143600(NiAVObject* apAVObject, void* visitor) {
     uint32_t i = 0;
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
         if (pcolObj && pcolObj->IsbhkNPCollisionObject()) {
             bhkNPCollisionObject_ReleaseSystemInstance(pcolObj);
         }
-        NiNode* node = apAVObject->IsNode();
-        if (node) {
-            uint32_t icount = node->children.GetSize();
-            for (; i < icount && result != 1; ++i) {
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_d5143600(node->children.GetAt(i), visitor);
+        NiNode* pnode = apAVObject->IsNode();
+        if (pnode) {
+            uint32_t icount = pnode->children.GetSize();
+            for (; i < icount && econtrol != 1; ++i) {
+                econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_d5143600(pnode->children.GetAt(i), visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_d5143600
 
@@ -6904,13 +6904,13 @@ struct BSTSmartPointer_BGSWaterCollisionManager_AutoWater {
 // Takes a reference to the new object and releases the old one.
 BSTSmartPointer_BGSWaterCollisionManager_AutoWater* BSTSmartPointer_BGSWaterCollisionManager_AutoWater::BSTSmartPointer_operator_assign_AutoWater(RefObject* apRhs)
 {
-    RefObject* old = pPtr;
-    if (apRhs != old) {
+    RefObject* ptmp = pPtr;
+    if (apRhs != ptmp) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
         pPtr = apRhs;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -8357,12 +8357,12 @@ uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ArrayGrowth* allocator, 
 uint32_t BSTArray_Actor_BSScrapArrayAllocator_Add(ScrapArray* array, ArrayItem* const& aValue)
 {
     ArrayGrowth allocator(array);
-    const uint32_t index = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, sizeof(ArrayItem*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, sizeof(ArrayItem*));
+    if (iindex != uint32_t(-1))
     {
-        new (array->entries + index) ArrayItem*(aValue);
+        new (array->entries + iindex) ArrayItem*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Add
 
@@ -8408,8 +8408,8 @@ unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Obje
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)r0;
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
+	unsigned int v1 = (unsigned int)iindex;
 	CELLJobs_AnimatedRefJobData* ploc = (CELLJobs_AnimatedRefJobData*)&((CELLJobs_AnimatedRefJobData*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (ploc)
 	{
@@ -8484,11 +8484,11 @@ public:
 // Append a value, growing the backing block through the scrap allocator.
 uint32_t ScrapU32Array::BSTArray_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(uint32_t* amValue) {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(functor, getCapacity(), 4);
-    uint32_t* dst = data() + index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(functor, getCapacity(), 4);
+    uint32_t* dst = data() + iindex;
     if (dst != nullptr)
         *dst = *amValue;
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandle_TESObjectCELL
 
@@ -8506,11 +8506,11 @@ uint32_t NiNodeNiPtrArray::Add(const NiPointer<NiNode>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiNode>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiNode>*>(data)[index]) NiPointer<NiNode>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiNode>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<NiNode>*>(data)[iindex]) NiPointer<NiNode>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add
 
@@ -8576,11 +8576,11 @@ uint32_t NiPoint3ArrayScrap::Add(const NiPoint3& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPoint3*>(data)[index]) NiPoint3(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPoint3*>(data)[iindex]) NiPoint3(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_TESObjectCELL
 
@@ -9742,9 +9742,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
     if (abFreeMemory) {
         while (pAvail != nullptr) {
-            Page* nextFree = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = nextFree;
+            pAvail = pnext;
         }
     }
 }
@@ -9822,9 +9822,9 @@ void BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear
     ppTail = &pHead;
     if (abFreeMemory) {
         while (this->pAvail) {
-            Page* next = this->pAvail->pNext;
+            Page* pnext = this->pAvail->pNext;
             this->Deallocate(this->pAvail);
-            this->pAvail = next;
+            this->pAvail = pnext;
         }
     }
 }
@@ -9924,9 +9924,9 @@ void BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64::Clear(bool abFr
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -9974,7 +9974,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     while (pHead != NULL) { PopFront(abFreeMemory); }
     pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
     if (abFreeMemory) {
-        while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
+        while (pAvail != NULL) { Page* pnext = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = pnext; }
     }
 }
 }   // namespace ns_BSTObjectArena_Clear_BSLeafAnimNode
@@ -10065,9 +10065,9 @@ void BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32::Clear(bool
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -10162,9 +10162,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -10264,9 +10264,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -11237,20 +11237,20 @@ struct BSTScatterTableKernel {
 // src: reasoned name: finds the entry for key in the chain its hash selects
 BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* IDHashTableFind(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* apTable, uint32_t aHashValue, const uint32_t* aKey)
 {
-    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* result = 0;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entry = &apTable[aHashValue & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pentry = &apTable[aHashValue & (table->uiSize - 1)];
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiNode_TESObjectCELL_2
 
@@ -11266,21 +11266,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPointer_TESObjectCELL_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPointer_TESObjectCELL_2
 
@@ -11296,21 +11296,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2
 
@@ -11331,20 +11331,20 @@ struct BSTScatterTableKernel_GetAt_TESObjectCELL_3_Table {
 // Finds the entry holding the key in the hash chain selected by the hash, or null.
 BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry* BSTScatterTableKernel_GetAt_TESObjectCELL_3(BSTScatterTableKernel_GetAt_TESObjectCELL_3_Table* table, BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry* entries, uint32_t hash, const uint64_t* key)
 {
-    BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry* result = 0;
+    BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry* presult = 0;
     if (entries) {
-        BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry* entry = &entries[(table->uiSize - 1) & hash];
-        if (entry && entry->pNext) {
+        BSTScatterTableKernel_GetAt_TESObjectCELL_3_Entry* pentry = &entries[(table->uiSize - 1) & hash];
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *key) {
-                    result = entry;
+                if (pentry->Key == *key) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x1403da980  bscore/BSTScatterTable.h:301
@@ -11366,21 +11366,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_TESObjectCELL_4(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESObjectCELL_4
 
@@ -11872,16 +11872,16 @@ void BSReadWriteLock_UnlockRead(uint64_t);
 int64_t * NavMeshArray_GetNavMeshByID(NavMeshArray* a1,int64_t *a2,unsigned int auiNavMeshID)
 {
   int64_t *pl2;
-  uint32_t u4;
+  uint32_t i;
 
   BSReadWriteLock_LockForRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
-  u4 = 0;
+  i = 0;
   if (a1->NavMeshes.iSize != 0) {
     int64_t l1;
     pl2 = (int64_t *)a1->NavMeshes.pBuffer;
     do {
       if (*(int *)(*pl2 + 0x14) == auiNavMeshID) {
-        l1 = ((int64_t *)a1->NavMeshes.pBuffer)[u4];
+        l1 = ((int64_t *)a1->NavMeshes.pBuffer)[i];
         *a2 = l1;
         if (l1 != 0) {
           _InterlockedIncrement((long *)(l1 + 0x30));
@@ -11891,9 +11891,9 @@ int64_t * NavMeshArray_GetNavMeshByID(NavMeshArray* a1,int64_t *a2,unsigned int 
     return a2;
         }
       }
-      ++u4;
+      ++i;
       pl2 = pl2 + 1;
-    } while (u4 < a1->NavMeshes.iSize);
+    } while (i < a1->NavMeshes.iSize);
   }
   *a2 = 0;
 BSReadWriteLock_UnlockRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
@@ -12858,22 +12858,22 @@ struct BSTScatterTableBase
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiNode_TESObjectREFR()
 {
     unsigned int oldCapacity = uiSize;
-    BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* oldEntries = pTable;
-    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
-    BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* newEntries = static_cast<BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr*>(ScrapHeap_Allocate(pThreadScrapHeap, newCapacity * sizeof(BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr), 0x10));
-    uiSize = newCapacity;
-    uiFree = newCapacity;
+    BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* poldTable = pTable;
+    unsigned int uinewsize = oldCapacity ? oldCapacity * 2 : 8;
+    BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* newEntries = static_cast<BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr*>(ScrapHeap_Allocate(pThreadScrapHeap, uinewsize * sizeof(BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr), 0x10));
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCapacity;
+    uiLastFree = uinewsize;
     if (newEntries) {
         BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* entry = newEntries;
-        for (unsigned int i = newCapacity; i != 0; --i) {
+        for (unsigned int i = uinewsize; i != 0; --i) {
             entry->pNext = 0;
             ++entry;
         }
     }
-    if (oldEntries) {
-        BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* entry = oldEntries;
+    if (poldTable) {
+        BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* entry = poldTable;
         unsigned int uioldsize = oldCapacity;
         while (uioldsize) {
             --uioldsize;
@@ -12884,7 +12884,7 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiNode_TESObjectREFR()
             }
             ++entry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNode_TESObjectREFR
@@ -12921,33 +12921,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_bhkPhysicsSystem_BSTScatterTableScrapAllocator()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* data = (BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* data = (BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bhkPhysicsSystem(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bhkPhysicsSystem(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkPhysicsSystem_BSTScatterTableScrapAllocator
@@ -12979,24 +12979,24 @@ void BSTScatterTableBase_Rehash_BGSWaterCollisionManager(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -13650,7 +13650,7 @@ void BSTArrayBase_MoveItems(uint32_t* size, NiPointer_TESObjectREFR* entries, ui
 void BSTArray_NiPointer_TESObjectREFR::BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
     const uint32_t trailing = iSize - aiIndex - aiHowMany;
-    const uint32_t shift = trailing < aiHowMany ? trailing : aiHowMany;
+    const uint32_t iitemsToMove = trailing < aiHowMany ? trailing : aiHowMany;
     NiPointer_TESObjectREFR* entry = storage.pBuffer + aiIndex;
     if (aiHowMany)
     {
@@ -13661,8 +13661,8 @@ void BSTArray_NiPointer_TESObjectREFR::BSTArray_NiPointer_TESObjectREFR_BSTArray
             ++entry;
         } while (--remaining);
     }
-    BSTArrayBase_MoveItems(&iSize, storage.pBuffer, aiIndex, iSize - shift,
-                  shift, sizeof(NiPointer_TESObjectREFR));
+    BSTArrayBase_MoveItems(&iSize, storage.pBuffer, aiIndex, iSize - iitemsToMove,
+                  iitemsToMove, sizeof(NiPointer_TESObjectREFR));
     iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint
@@ -14137,10 +14137,10 @@ void* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_Reserve(BS
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_Reserve
 
@@ -14197,10 +14197,10 @@ void* PoolAlloc(Pool* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0xc0;
-    return result;
+    pool->pCurrAddPos = presult + 0xc0;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Reserve
 
@@ -14242,10 +14242,10 @@ uint8_t* BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32::Next(
             pCurrHeadPos = block;
         }
     }
-    uint8_t* result = pCurrAddPos;
+    uint8_t* presult = pCurrAddPos;
     ++Size;
-    pCurrAddPos = result + 0x60;
-    return result;
+    pCurrAddPos = presult + 0x60;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 
@@ -14286,10 +14286,10 @@ void* BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Reserve(BSTObje
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Reserve
 
@@ -14488,10 +14488,10 @@ void* BSTObjectArena_Reserve_TESObjectREFR_64(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x8;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_TESObjectREFR_64
 
@@ -15019,7 +15019,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (this->data) {
             T* pItem = static_cast<T*>(this->data);
@@ -15031,14 +15031,14 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        bResult = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (bResult) {
+        if (bres) {
             ConstructItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -15046,10 +15046,10 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
     } else {
         ConstructItems(size, aiNewSize - size);
     }
-    if (bResult) {
+    if (bres) {
         size = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 
 template bool BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::SetSize(unsigned int);

@@ -474,14 +474,14 @@ extern void BSResource_EntryBucketQueue_LooseProcessAbsolute(BSResource::IEntryD
 // src: PC_PDB_2019 0x141b6d410
 unsigned BSResource::IEntryDB::FlushLoads(NotifyLoadDone* apNotify, unsigned auiMaxPriority)
 {
-    unsigned uiLoaded = Unk28();
+    unsigned uiresult = Unk28();
     bool bLoaded = true;
     while (bLoaded) {
         bLoaded = ProcessLoad(auiMaxPriority);
         if (bLoaded) {
             if (apNotify)
                 apNotify->Notify();
-            ++uiLoaded;
+            ++uiresult;
         }
     }
     for (unsigned i = 0; i < 8; ++i) {
@@ -495,7 +495,7 @@ unsigned BSResource::IEntryDB::FlushLoads(NotifyLoadDone* apNotify, unsigned aui
             BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
     }
-    return uiLoaded;
+    return uiresult;
 }
 }   // namespace ns_BSResource_IEntryDB_FlushLoads
 
@@ -610,9 +610,9 @@ extern __declspec(thread) void* IEntryDBThreadData_pOnWaitHandleCB;
 // src: reasoned; replaces the thread-local pointer and returns the previous one. Name unknown.
 void* BSResource_IEntryDB_SetThreadOnWaitHandleCB(void* value)
 {
-    void* previous = IEntryDBThreadData_pOnWaitHandleCB;
+    void* result = IEntryDBThreadData_pOnWaitHandleCB;
     IEntryDBThreadData_pOnWaitHandleCB = value;
-    return previous;
+    return result;
 }
 
 // @f4 0x141b6d6c0  bsresource/BSResourceEntryDB.cpp:59
@@ -759,14 +759,14 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
     ErrorCode eresult = NotExist;
     unsigned expected = apEntry->Ctrl.load();
     unsigned state = expected & EntryBase::stateMask;
-    unsigned current = expected;
+    unsigned witness = expected;
     do {
         if (state == 0 || state == 0x50000000 || state == 0x20000000 || state == 0x10000000) {
             auto& control = apEntry->Ctrl;
             expected &= 0x7fffffff;
-            unsigned reserved = (expected & EntryBase::payloadMask) | 0xa0000000;
-            current = control.compareExchange(expected, reserved);
-            if (current == expected) {
+            unsigned newCtrl = (expected & EntryBase::payloadMask) | 0xa0000000;
+            witness = control.compareExchange(expected, newCtrl);
+            if (witness == expected) {
                 Stream* existing = apEntry->pStream.pPtr;
                 if (existing) {
                     arspStream.reset(existing);
@@ -779,14 +779,14 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
                     arResult = Load;
                     finished = true;
                 } else {
-                    unsigned previous = reserved;
+                    unsigned previous = newCtrl;
                     for (;;) {
                         unsigned released = (previous & EntryBase::payloadMask) | 0x50000000;
-                        current = control.compareExchange(previous, released);
-                        if (current == previous)
+                        witness = control.compareExchange(previous, released);
+                        if (witness == previous)
                             break;
                         sleeper.Wait();
-                        previous = current;
+                        previous = witness;
                     }
                     arResult = NoAction;
                     finished = true;
@@ -800,10 +800,10 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
             finished = true;
         } else if (state == 0x70000000) {
             sleeper.Wait();
-            current = apEntry->Ctrl.load();
+            witness = apEntry->Ctrl.load();
         }
-        expected = current;
-        state = current & EntryBase::stateMask;
+        expected = witness;
+        state = witness & EntryBase::stateMask;
     } while (!finished);
     return eresult;
 }
@@ -842,13 +842,13 @@ struct EntryDBBaseUtil
 // src: PC_PDB_2019 0x141b6dca0
 void EntryDBBaseUtil::PostDemandEntryAction(EntryBase* apEntry)
 {
-    unsigned int uiOld = apEntry->Ctrl.value;
+    unsigned int oldCtrl = apEntry->Ctrl.value;
     for (;;)
     {
-        unsigned int uiPrev = apEntry->Ctrl.CompareExchange(uiOld, (uiOld & 0x7FFFFFFu) | 0x30000000u);
-        if (uiPrev == uiOld)
+        unsigned int uiPrev = apEntry->Ctrl.CompareExchange(oldCtrl, (oldCtrl & 0x7FFFFFFu) | 0x30000000u);
+        if (uiPrev == oldCtrl)
             break;
-        uiOld = uiPrev;
+        oldCtrl = uiPrev;
     }
 }
 }
@@ -885,7 +885,7 @@ BSTSmartPointer* BSResource_SDirectory2_GetReader(void** callContext);
 
 int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* apNameText, Location* apSearchLocation, void* arspResult)
 {
-    int result = 1;
+    int eresult = 1;
     void* callContext;
 
     BSTSmartPointer* lookup = BSResource_SDirectory2_GetReader(&callContext);
@@ -894,19 +894,19 @@ int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* 
 
     if (found)
     {
-        result = 0;
+        eresult = 0;
     }
     else if (BSResource_AllowRuntimeStreamCreation != 0 && apSearchLocation != 0)
     {
         callContext = 0;
         if (apNameText != 0)
-            result = apSearchLocation->DoCreateStream(apNameText, arspResult, &callContext, false, 0);
+            eresult = apSearchLocation->DoCreateStream(apNameText, arspResult, &callContext, false, 0);
         else
-            result = 2;
+            eresult = 2;
     }
 
     BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&context->pStream, arspResult);
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_GetOrCreateEntryStream
 
@@ -980,18 +980,18 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
     unsigned expected = apEntry->Ctrl.load();
     BSSafeSleep sleeper;
     LoadFromQueueAction action = NoAction;
-    bool finished = false;
+    bool bdone = false;
     unsigned current = expected;
     unsigned state = expected & EntryBase::stateMask;
-    while (!finished) {
+    while (!bdone) {
         if (bAllowDeadLoadSkipping && (expected == 0x10000001 || expected == 0x20000001)) {
             current = apEntry->Ctrl.compareExchange(expected, 0);
-            finished = current == expected;
+            bdone = current == expected;
         } else if (expected == 0x30000001) {
             current = apEntry->Ctrl.compareExchange(expected, 0x40000000);
             if (current == expected) {
                 action = Release;
-                finished = true;
+                bdone = true;
             }
         } else if (state == 0x10000000 || state == 0x20000000) {
             auto& control = apEntry->Ctrl;
@@ -1002,10 +1002,10 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
                 if (apEntry->pStream.pPtr) {
                     arspStream = apEntry->pStream;
                     action = Load;
-                    finished = true;
+                    bdone = true;
                 } else if (GetOrCreateEntryStream(apEntry, apNameText, pRootLocation, arspStream) == ::BSResource::EC_NONE) {
                     action = Load;
-                    finished = true;
+                    bdone = true;
                 } else {
                     unsigned previous = reserved;
                     for (;;) {
@@ -1016,19 +1016,19 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
                         sleeper.Wait();
                         previous = current;
                     }
-                    finished = true;
+                    bdone = true;
                 }
             } else if (abSkipIfBusy && (current & 0x80000000)) {
                 unsigned previous = current;
                 current = control.compareExchange(previous, previous - 1);
-                finished = current == previous;
+                bdone = current == previous;
             } else {
                 sleeper.Wait();
             }
         } else if (state == 0x30000000 || state == 0x40000000 || state == 0x50000000) {
             unsigned released = ((expected & EntryBase::payloadMask) - 1) | state;
             current = apEntry->Ctrl.compareExchange(expected, released);
-            finished = current == expected;
+            bdone = current == expected;
         }
         expected = current;
         state = current & EntryBase::stateMask;
@@ -1257,11 +1257,11 @@ extern "C" void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* 
 
 extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSTSmartPointer(void* self, void* arg)
 {
-    int result = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(self);
-    if (result == 1) {
+    int eresult = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(self);
+    if (eresult == 1) {
         BSTSmartPointer_operator_assign_BSResource_TESDataHandler(reinterpret_cast<uint8_t*>(self) + 0x10, arg);
     }
-    return result;
+    return eresult;
 }
 
 // @f4 0x141b6e290  bsresource/BSResourceEntryDB.cpp:791
@@ -1501,17 +1501,17 @@ namespace BSResource
     EntryDBBaseUtil::TryFailAction EntryDBBaseUtil::ForceWaitAction(EntryBase* apEntry, IEntryDB& arIEntryDB)
     {
         unsigned int retries = 0;
-        bool done = false;
-        unsigned int expected = apEntry->Ctrl.value & 0x7FFFFFFF;
-        unsigned int state = expected & 0x70000000;
+        bool bdone = false;
+        unsigned int oldCtrl = apEntry->Ctrl.value & 0x7FFFFFFF;
+        unsigned int state = oldCtrl & 0x70000000;
         TryFailAction action = kDefaultAction;
-        unsigned int observed = expected;
+        unsigned int observed = oldCtrl;
         do {
-            if (expected == 0x30000000) {
-                observed = apEntry->Ctrl.CompareExchange(0x40000000, expected);
-                if (observed == expected) {
+            if (oldCtrl == 0x30000000) {
+                observed = apEntry->Ctrl.CompareExchange(0x40000000, oldCtrl);
+                if (observed == oldCtrl) {
                     action = kTransitionAction;
-                    done = true;
+                    bdone = true;
                 }
             } else if (state == 0x10000000 || state == 0x20000000) {
                 if (BSResource_IEntryDB_bPrimaryLoadingThreadActive && GetCurrentThreadId() != BSResource_IEntryDB_PrimaryLoadingThreadID) {
@@ -1527,9 +1527,9 @@ namespace BSResource
                 }
                 observed = apEntry->Ctrl.value;
             } else if (state == 0) {
-                observed = apEntry->Ctrl.CompareExchange((expected & 0x07FFFFFF) | 0x50000000, expected);
-                done = observed == expected;
-                if (!done) {
+                observed = apEntry->Ctrl.CompareExchange((oldCtrl & 0x07FFFFFF) | 0x50000000, oldCtrl);
+                bdone = observed == oldCtrl;
+                if (!bdone) {
                     if (retries < 10000) {
                         ++retries;
                         Sleep(0);
@@ -1540,11 +1540,11 @@ namespace BSResource
             } else if (state == 0x30000000 || state == 0x40000000 ||
                        state == 0x50000000 || state == 0x60000000) {
                 if (state != 0x60000000)
-                    done = true;
+                    bdone = true;
             }
-            expected = observed & 0x7FFFFFFF;
+            oldCtrl = observed & 0x7FFFFFFF;
             state = observed & 0x70000000;
-        } while (!done);
+        } while (!bdone);
         return action;
     }
 }
@@ -1608,7 +1608,7 @@ namespace BSResource
         estate.value = apEntry->Ctrl.value & 0x70000000;
         RetryBox retryBox;
         retryBox.count = 0;
-        ULONGLONG lastTick = GetTickCount64();
+        ULONGLONG uistartTime = GetTickCount64();
         bool bkeepwaiting = true;
         bool bbusy = true;
         bool flushed = false;
@@ -1625,9 +1625,9 @@ namespace BSResource
                     bkeepwaiting = false;
                 } else if (!abFlush && BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
                     ULONGLONG uicurr = GetTickCount64();
-                    if (uicurr - lastTick > 10) {
+                    if (uicurr - uistartTime > 10) {
                         BSResource_IEntryDB_QRequestQueuedCB_instance();
-                        lastTick = uicurr;
+                        uistartTime = uicurr;
                     }
                     if (!IEntryDBThreadData_pOnWaitHandleCB()) {
                         if (retryBox.count < 10000) {
@@ -1801,10 +1801,10 @@ void BSResource_EntryBucketQueue_LooseProcessAbsolute(TaskQueue* queues, uint32_
     TaskQueue& bucket = queues[auiBucket];
     if (bucket.head)
     {
-        BSResource_IEntryDB_PostFlushNotify* task = 0;
-        while (bucket.TryPop(task))
+        BSResource_IEntryDB_PostFlushNotify* pcurr = 0;
+        while (bucket.TryPop(pcurr))
         {
-            BSResourceEntryDB_lambda_11bd7638_operator_call(aFunctor, task);
+            BSResourceEntryDB_lambda_11bd7638_operator_call(aFunctor, pcurr);
         }
     }
 }
@@ -2020,32 +2020,32 @@ namespace BSResource
     {
         if (auiFrom > auiTo)
         {
-            unsigned int uiCount = auiFrom - auiTo;
+            unsigned int uicount = auiFrom - auiTo;
             EntryQueue<T>& destBucket = Buckets[auiTo];
-            unsigned int uiIndex = 0;
-            while (uiCount)
+            unsigned int uistep = 0;
+            while (uicount)
             {
-                ++uiIndex;
-                --uiCount;
-                T* pHead = 0;
-                T** ppTail = 0;
+                ++uistep;
+                --uicount;
+                T* phead = 0;
+                T** pptail = 0;
                 bool bTaken = false;
                 {
-                    BSNonReentrantSpinLock* pLock = &Buckets[uiIndex].Lock;
+                    BSNonReentrantSpinLock* pLock = &Buckets[uistep].Lock;
                     pLock->Lock();
-                    if (Buckets[uiIndex].pHead)
+                    if (Buckets[uistep].pHead)
                     {
-                        ppTail = Buckets[uiIndex].ppTail;
-                        pHead = Buckets[uiIndex].pHead;
-                        Buckets[uiIndex].pHead = 0;
-                        Buckets[uiIndex].ppTail = &Buckets[uiIndex].pHead;
+                        pptail = Buckets[uistep].ppTail;
+                        phead = Buckets[uistep].pHead;
+                        Buckets[uistep].pHead = 0;
+                        Buckets[uistep].ppTail = &Buckets[uistep].pHead;
                         bTaken = true;
                     }
                     if (pLock)
                         pLock->Unlock();
                 }
                 if (bTaken)
-                    destBucket.Join(pHead, ppTail);
+                    destBucket.Join(phead, pptail);
             }
         }
     }

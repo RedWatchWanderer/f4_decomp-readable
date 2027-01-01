@@ -1328,11 +1328,11 @@ struct BSInputEnableLayer {
 // src: reasoned; drops a reference and tells the global table (BSInputEnableManager_LayerFreed) when only its own reference remains. Name unknown.
 long BSInputEnableLayer::DecRef()
 {
-    long count = _InterlockedDecrement(&uiRefCount);
-    if (count == 1) {
+    long uinewValue = _InterlockedDecrement(&uiRefCount);
+    if (uinewValue == 1) {
         BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, uiLayerID);
     }
-    return count;
+    return uinewValue;
 }
 }   // namespace ns_BSInputEnableLayer_DecRef
 
@@ -1559,13 +1559,13 @@ extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t auiFlags, uint8_t
     uint8_t uccurBit = 0;
     do {
         uint32_t uicurFlag = 1U << uccurBit;
-        bool match;
+        bool bconvertFlag;
         if (abFlagsAreForceEnable != 0) {
-            match = (auiFlags & uicurFlag) != 0;
+            bconvertFlag = (auiFlags & uicurFlag) != 0;
         } else {
-            match = (auiFlags & uicurFlag) == 0;
+            bconvertFlag = (auiFlags & uicurFlag) == 0;
         }
-        if (match) {
+        if (bconvertFlag) {
             LocalBSFixedString sflagName;
             BSFixedString_ctor(&sflagName);
             if (UserEvents_FlagToString(uicurFlag, &sflagName)) {
@@ -2528,11 +2528,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_InputEnableLayerDestroyedEvent(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_InputEnableLayerDestroyedEvent
 
@@ -2549,11 +2549,11 @@ struct BSTEventSinkOtherEventEnabledEventPtrArray : BSTArrayHeapAllocator, BSTAr
 uint32_t BSTEventSinkOtherEventEnabledEventPtrArray::Add(BSTEventSinkOtherEventEnabledEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkOtherEventEnabledEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkOtherEventEnabledEvent**>(data)[index]) BSTEventSinkOtherEventEnabledEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkOtherEventEnabledEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkOtherEventEnabledEvent**>(data)[iindex]) BSTEventSinkOtherEventEnabledEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_Add
 
@@ -2570,11 +2570,11 @@ struct BSTEventSinkUserEventEnabledEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkUserEventEnabledEventPtrArray::Add(BSTEventSinkUserEventEnabledEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkUserEventEnabledEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkUserEventEnabledEvent**>(data)[index]) BSTEventSinkUserEventEnabledEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkUserEventEnabledEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkUserEventEnabledEvent**>(data)[iindex]) BSTEventSinkUserEventEnabledEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_Add
 
@@ -2723,8 +2723,8 @@ bool BSTArray::BSTArray_InitialSetup_BSInputEnableLayer(uint32_t aiReserveSize, 
     uint32_t reserveSize = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
     iSize = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(this));
-    bool ok = BSTArrayBase_InitialReserve(&iSize, &functor, reserveSize, sizeof(SmartPtr));
-    if (ok && aiInitialSize != 0)
+    bool bres = BSTArrayBase_InitialReserve(&iSize, &functor, reserveSize, sizeof(SmartPtr));
+    if (bres && aiInitialSize != 0)
     {
         SmartPtr* p = pBuffer;
         for (uint32_t i = 0; i < aiInitialSize; ++i)
@@ -2733,7 +2733,7 @@ bool BSTArray::BSTArray_InitialSetup_BSInputEnableLayer(uint32_t aiReserveSize, 
         }
         iSize = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_BSInputEnableLayer
 
@@ -2769,15 +2769,15 @@ bool BSTArray_BSInputEnableManager_EnableLayer::InitialSetup(uint32_t aiReserveS
     LocalFunc func;
     func.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     func.allocator = this;
-    bool ok = BSTArrayBase_InitialReserve(&iSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(Elem));
-    if (ok && aiInitialSize) {
+    bool bres = BSTArrayBase_InitialReserve(&iSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(Elem));
+    if (bres && aiInitialSize) {
         Elem* p = pBuffer;
         for (uint32_t i = 0; i < aiInitialSize; ++i) {
             ::new (&p[i]) Elem();
         }
         iSize = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_BSInputEnableManager
 
@@ -3725,27 +3725,27 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
 }
 
 bool __fastcall Array::Resize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
         }
-        if (ok) {
+        if (bres) {
             ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_SetSize
 

@@ -125,13 +125,13 @@ void BSTreeManager::AddTree(BSLeafAnimNode* apTreeNode)
     {
         ScopedMarker marker;
 
-        TreeUserData* userData = (TreeUserData*)apTreeNode->uiUserData;
-        if (userData != nullptr)
+        TreeUserData* pref = (TreeUserData*)apTreeNode->uiUserData;
+        if (pref != nullptr)
         {
-            LeafAnimParameters* parameters = userData->pLeafAnimParameters;
+            LeafAnimParameters* ptree = pref->pLeafAnimParameters;
             apTreeNode->SetLODMultType(LOD_MULT_TREES);
-            apTreeNode->fLeafAmplitudeRefr = parameters->fLeafAmplitudeRefr;
-            apTreeNode->fLeafFrequency = parameters->fLeafFrequency;
+            apTreeNode->fLeafAmplitudeRefr = ptree->fLeafAmplitudeRefr;
+            apTreeNode->fLeafFrequency = ptree->fLeafFrequency;
 
             BSAutoLock<BSSpinLock> treeLock(kTreeLock);
             BSTArray_Add_BSLeafAnimNode(kTreeList, apTreeNode);
@@ -360,11 +360,11 @@ void BSTreeManager::RemoveTree(NiAVObject* apObj)
                 Unknown_Model* model = node->instance ? static_cast<Unknown_Model*>(node->instance->model) : 0;
                 if (model)
                 {
-                    BaseTreeData* data = model->treeData;
-                    if (data && _InterlockedDecrement(&data->refCount) == 0)
+                    BaseTreeData* pbasedata = model->treeData;
+                    if (pbasedata && _InterlockedDecrement(&pbasedata->refCount) == 0)
                     {
                         model->treeData = 0;
-                        delete data;
+                        delete pbasedata;
                     }
                 }
                 break;
@@ -699,30 +699,30 @@ public:
 void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* apCullingProcess)
 {
     Unknown_ContextScope context(0x23);
-    const NiCamera* pCamera = apCullingProcess->m_pkCamera;
-    if (pCamera) {
+    const NiCamera* pcamera = apCullingProcess->m_pkCamera;
+    if (pcamera) {
         BSCullingProcess kprocess(nullptr);
         kprocess.m_pkCamera = apCullingProcess->m_pkCamera;
         kprocess.SetFrustum(apCullingProcess->m_kFrustum);
-        NiPoint3 kviewPoint(pCamera->m_kWorld.m_Translate);
+        NiPoint3 kviewPoint(pcamera->m_kWorld.m_Translate);
         __m128 vViewPoint = _mm_loadu_ps(&kviewPoint.x);
         for (uint32_t i = 0; i < kSkinnedTreeList.size; ++i) {
-            BSTreeNode* pTree = kSkinnedTreeList[i].m_pObject;
-            if (pTree) {
-                BSMultiBoundNode* pMultiBoundNode = pTree->GetMultiBoundNode();
-                if (pMultiBoundNode) {
-                    pMultiBoundNode->spMultiBound->spShape->kCullResult = ::BSMultiBoundShape::BS_CULL_UNTESTED;
-                    BSShaderManager_St->UpdateMultiboundVisibility(pMultiBoundNode, kviewPoint, kprocess);
-                    if (pMultiBoundNode->spMultiBound->spShape->kCullResult == ::BSMultiBoundShape::BS_CULL_VISIBLE || apCullingProcess->kCullMode == ::BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS) {
-                        __m128 vDelta = _mm_sub_ps(_mm_loadu_ps(&pTree->m_kWorld.m_Translate.x), vViewPoint);
+            BSTreeNode* ptreenode = kSkinnedTreeList[i].m_pObject;
+            if (ptreenode) {
+                BSMultiBoundNode* pmbnode = ptreenode->GetMultiBoundNode();
+                if (pmbnode) {
+                    pmbnode->spMultiBound->spShape->kCullResult = ::BSMultiBoundShape::BS_CULL_UNTESTED;
+                    BSShaderManager_St->UpdateMultiboundVisibility(pmbnode, kviewPoint, kprocess);
+                    if (pmbnode->spMultiBound->spShape->kCullResult == ::BSMultiBoundShape::BS_CULL_VISIBLE || apCullingProcess->kCullMode == ::BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS) {
+                        __m128 vDelta = _mm_sub_ps(_mm_loadu_ps(&ptreenode->m_kWorld.m_Translate.x), vViewPoint);
                         __m128 vSqr = _mm_mul_ps(vDelta, vDelta);
                         __m128 vTemp = _mm_shuffle_ps(vSqr, vSqr, _MM_SHUFFLE(2, 1, 2, 1));
                         vSqr = _mm_add_ss(vSqr, vTemp);
                         vTemp = _mm_shuffle_ps(vTemp, vTemp, _MM_SHUFFLE(1, 1, 1, 1));
                         vSqr = _mm_add_ss(vSqr, vTemp);
-                        _mm_store_ss(&pTree->fSqrDistanceToCamera, vSqr);
-                        if (fLodDistSqr > pTree->fSqrDistanceToCamera) {
-                            kSortedVisibleTreeA.Add(pTree);
+                        _mm_store_ss(&ptreenode->fSqrDistanceToCamera, vSqr);
+                        if (fLodDistSqr > ptreenode->fSqrDistanceToCamera) {
+                            kSortedVisibleTreeA.Add(ptreenode);
                         }
                     }
                 }

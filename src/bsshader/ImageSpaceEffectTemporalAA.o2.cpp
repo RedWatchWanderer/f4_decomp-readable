@@ -204,33 +204,33 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->pTextures, 7);
     {
         ImageSpaceEffect_SetTexture(effect, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[2];
-        ImageSpaceTexture_SetTextureRenderTarget(target, 58);
-        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* paccumulation1 = effect->pTextures.m_pBase[2];
+        ImageSpaceTexture_SetTextureRenderTarget(paccumulation1, 58);
+        ImageSpaceTexture_SetClampMode(paccumulation1, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[3];
-        ImageSpaceTexture_SetTextureRenderTarget(target, 59);
-        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* paccumulation2 = effect->pTextures.m_pBase[3];
+        ImageSpaceTexture_SetTextureRenderTarget(paccumulation2, 59);
+        ImageSpaceTexture_SetClampMode(paccumulation2, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect, 4, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[4];
-        ImageSpaceTexture_SetTextureRenderTarget(target, 32);
-        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* pmotion = effect->pTextures.m_pBase[4];
+        ImageSpaceTexture_SetTextureRenderTarget(pmotion, 32);
+        ImageSpaceTexture_SetClampMode(pmotion, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect, 5, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[5];
-        ImageSpaceTexture_SetTextureDepthBuffer(target, 1);
-        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* pdepth = effect->pTextures.m_pBase[5];
+        ImageSpaceTexture_SetTextureDepthBuffer(pdepth, 1);
+        ImageSpaceTexture_SetClampMode(pdepth, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect, 6, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[6];
-        ImageSpaceTexture_SetTextureRenderTarget(target, 30);
-        ImageSpaceTexture_SetClampMode(target, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* pmask = effect->pTextures.m_pBase[6];
+        ImageSpaceTexture_SetTextureRenderTarget(pmask, 30);
+        ImageSpaceTexture_SetClampMode(pmask, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ShaderPass* pass = NewShaderPass();

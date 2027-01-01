@@ -1306,21 +1306,21 @@ void WorkbenchMenuBase::RemoveItemFromWorkshopContainers(TESBoundObject* apObj, 
                 if (pObject != 0) {
                     pObject->handleRefObject.IncRefCount();
                     unsigned int uiHave = TESObjectREFR_GetInventoryObjectCount(pObject, apObj);
-                    unsigned int uiNumber = uiHave < uiRemaining ? uiHave : uiRemaining;
+                    unsigned int uiremove = uiHave < uiRemaining ? uiHave : uiRemaining;
 
                     RemoveItemData remdata;
                     remdata.StackDataA.uiCapacity = 0;
                     remdata.StackDataA.uiUsingInternalBuffer |= 1;
                     BSTArrayBase_ctor(&remdata.StackDataA.base);
                     remdata.pObject = apObj;
-                    remdata.iNumber = uiNumber;
+                    remdata.iNumber = uiremove;
                     remdata.eReason = IRR_NONE;
                     remdata.pOtherContainer = 0;
                     remdata.pDropLoc = 0;
                     remdata.pRotate = 0;
 
                     pObject->RemoveItem(&removedHandle, &remdata);
-                    uiRemaining -= uiNumber;
+                    uiRemaining -= uiremove;
 
                     if (remdata.StackDataA.uiUsingInternalBuffer != 0 || remdata.StackDataA.pExternal != 0) {
                         BSTSmallArrayHeapAllocatorCore_Deallocate(&remdata.StackDataA);
@@ -2021,9 +2021,9 @@ bool BSTArray_CopyTo_BGSPerk(const Unknown& source, Unknown& arDestArray)
         }
     }
     uint32_t i = 0;
-    uint32_t count = arDestArray.base.size;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : source) {
-        if (i < count) {
+        if (i < originalSize) {
             arDestArray[i++] = item;
         } else {
             arDestArray.Push(item);
@@ -2207,9 +2207,9 @@ uint32_t BSTTupleBGSPerkUintArray::Add(BSTTupleBGSPerkUint&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSPerkUint));
-    new (&static_cast<BSTTupleBGSPerkUint*>(data)[index]) BSTTupleBGSPerkUint(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSPerkUint));
+    new (&static_cast<BSTTupleBGSPerkUint*>(data)[iindex]) BSTTupleBGSPerkUint(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Add_WorkbenchMenuBase
 
@@ -2342,24 +2342,24 @@ struct BSTTupleBGSPerkUintArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSTTupleBGSPerkUintArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSPerk*,uint>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSPerk*,uint>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSPerk*,uint>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSPerk*,uint>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_SetSize
 

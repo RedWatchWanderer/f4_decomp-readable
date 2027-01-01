@@ -1632,15 +1632,15 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, T& visitor)
 {
     BSVisitControl econtrol = kContinue;
     if (apAVObject) {
-        BSGeometry* geometry = apAVObject->IsGeometry();
-        if (geometry) {
-            econtrol = visitor(geometry);
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom) {
+            econtrol = visitor(pgeom);
         } else {
-            NiNode* node = apAVObject->IsNode();
-            if (node) {
-                unsigned int icount = node->GetArrayCount();
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode) {
+                unsigned int icount = pnode->GetArrayCount();
                 for (unsigned int i = 0; i < icount && econtrol != kStop; ++i) {
-                    econtrol = TraverseScenegraphGeometries(node->GetAt(i), visitor);
+                    econtrol = TraverseScenegraphGeometries(pnode->GetAt(i), visitor);
                 }
             }
         }
@@ -2038,20 +2038,20 @@ inline BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* SlotFor(const BSTScatt
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* result = NULL;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    result = entry;
+                if (pentry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2
 
@@ -2366,33 +2366,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* data = (BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* data = (BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator

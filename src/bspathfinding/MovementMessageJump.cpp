@@ -303,8 +303,8 @@ bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float
     (void)self;
 
     IMovementValue* valueSource = *(IMovementValue**)((char*)msg->spRequest + 0x100);
-    float value = valueSource->GetMaxSpeed();
-    *result = IMovementState_DenormalizeSpeed(msg->rMovementState, value);
+    float fmaxSpeed = valueSource->GetMaxSpeed();
+    *result = IMovementState_DenormalizeSpeed(msg->rMovementState, fmaxSpeed);
     return true;
 }
 

@@ -218,14 +218,14 @@ TESWorldSpace* TESObjectREFR_GetWorldSpace(const TESObjectREFR* apReference);
 // src: PC_PDB_2019 0x1406edb40
 bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext, const TESObjectREFR& arReferenceC) const
 {
-    BGSProcedurePatrolExecState* pExecState = static_cast<BGSProcedurePatrolExecState*>(arContext.rExecState);
+    BGSProcedurePatrolExecState* rexecStateC = static_cast<BGSProcedurePatrolExecState*>(arContext.rExecState);
     Actor* ractorC = arContext.rParams->rProcessingActor;
-    TESBoundObject* pObjectReference = arReferenceC.data.pObjectReference;
+    TESBoundObject* plocBoundC = arReferenceC.data.pObjectReference;
 
-    bool bPathThrough = pObjectReference != nullptr
-        && (pObjectReference->cFormType == IDLM_ID
-            || pObjectReference->IsHeadingMarker()
-            || pObjectReference == pXMarker);
+    bool bPathThrough = plocBoundC != nullptr
+        && (plocBoundC->cFormType == IDLM_ID
+            || plocBoundC->IsHeadingMarker()
+            || plocBoundC == pXMarker);
 
     if (ractorC->nFlyState != FLY_STATE_NONE && ractorC->nFlyState != FLY_STATE_PERCHING)
     {
@@ -244,43 +244,43 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
             BGSNamedPackageData* pParam = static_cast<BGSNamedPackageData*>(
                 PackageDataArray_GetAt(&const_cast<BGSProcedurePatrol*>(this)->Parameters, 2, packageDataForParam));
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sponeRefAhead(
-                pExecState->pPatrolData->GetFutureReference(1, pParam ? pParam->GetLoop() : false));
+                rexecStateC->pPatrolData->GetFutureReference(1, pParam ? pParam->GetLoop() : false));
             bPathThrough = sponeRefAhead != 0;
         }
 
         if (bPathThrough)
         {
-            AIProcess* pCurrentProcess = ractorC->pCurrentProcess;
-            if (pCurrentProcess != nullptr)
+            AIProcess* pproc = ractorC->pCurrentProcess;
+            if (pproc != nullptr)
             {
-                TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
+                TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
                 if (ppack != nullptr)
                 {
-                    BGSIdleCollection* pIdleCollection = ppack->pIdleCollection;
-                    if (pIdleCollection != nullptr && pIdleCollection->cIdleCount > 0)
+                    BGSIdleCollection* pidleCollection = ppack->pIdleCollection;
+                    if (pidleCollection != nullptr && pidleCollection->cIdleCount > 0)
                         bPathThrough = false;
                 }
             }
 
             if (bPathThrough)
             {
-                if (pExecState->pPatrolData->References.size <= 2)
+                if (rexecStateC->pPatrolData->References.size <= 2)
                 {
                     TESObjectCELL* pactorInteriorCell = arReferenceC.pParentCell;
                     TESObjectCELL* pnextPointInteriorCell = ractorC->pParentCell;
                     if (pactorInteriorCell == nullptr || (pactorInteriorCell->sCellFlags & 1) == 0)
                         pactorInteriorCell = nullptr;
 
-                    bool bSameSpace;
+                    bool bsameSpace;
                     if (!(pnextPointInteriorCell != nullptr && (pnextPointInteriorCell->sCellFlags & 1) != 0 || (pnextPointInteriorCell = nullptr, pactorInteriorCell != nullptr)))
-                        bSameSpace = TESObjectREFR_GetWorldSpace(ractorC) == TESObjectREFR_GetWorldSpace(&arReferenceC);
+                        bsameSpace = TESObjectREFR_GetWorldSpace(ractorC) == TESObjectREFR_GetWorldSpace(&arReferenceC);
                     else
-                        bSameSpace = pnextPointInteriorCell == pactorInteriorCell;
+                        bsameSpace = pnextPointInteriorCell == pactorInteriorCell;
 
-                    if (bSameSpace)
+                    if (bsameSpace)
                     {
                         const float fHysteresis = fAIPatrolHysteresisWidth.Float();
-                        const float fRadius = pExecState->GetPatrolPointRadius();
+                        const float fRadius = rexecStateC->GetPatrolPointRadius();
                         // Q14: the widened radius taken on both sides, written as a doubled sum: the game copies the radius,
                         // adds the hysteresis and scales the copy by 2; (fRadius + fHysteresis) * 2.0f keeps the radius in place
                         const float fWidth = (fRadius + fHysteresis) + (fRadius + fHysteresis);

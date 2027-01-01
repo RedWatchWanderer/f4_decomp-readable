@@ -623,10 +623,10 @@ extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, TESObjectREFR* apRequ
         void* pfn = reinterpret_cast<BSFadeNode*>(p)->IsFadeNode();
         if (pfn != nullptr) {
             typedef void* (__fastcall *Fn220)(void*);
-            void* r2 = reinterpret_cast<BSFadeNode*>(pfn)->IsLeafAnimNode();
-            if (r2 != nullptr) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c4) = self->data_fLeafAmplitude;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c8) = self->data_fLeafFrequency;
+            void* pleaf = reinterpret_cast<BSFadeNode*>(pfn)->IsLeafAnimNode();
+            if (pleaf != nullptr) {
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pleaf) + 0x1c4) = self->data_fLeafAmplitude;
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pleaf) + 0x1c8) = self->data_fLeafFrequency;
             }
         }
     }

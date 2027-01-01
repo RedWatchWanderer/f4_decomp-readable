@@ -264,22 +264,22 @@ void SummonCreatureEffect::DoSummon() {
     RefManager::GetSmartPointer(hcreatureRef, spcreatureref);
     TESObjectREFR* ref = spcreatureref.m_pObject;
     if (ref) {
-        Actor* actor = ref->formType == 0x41 ? static_cast<Actor*>(ref) : 0;
-        if (actor) {
+        Actor* psummonedCreature = ref->formType == 0x41 ? static_cast<Actor*>(ref) : 0;
+        if (psummonedCreature) {
             ActorHandle handle;
-            if (!(actor->refCount & 0x3ff)) handle.value = BSUntypedPointerHandle_21_5_hNull;
-            else BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&handle, actor);
+            if (!(psummonedCreature->refCount & 0x3ff)) handle.value = BSUntypedPointerHandle_21_5_hNull;
+            else BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&handle, psummonedCreature);
             hSummonedCreature = handle;
-            TESObjectREFR_SetLocationOnReference(actor, AppearLocation);
-            actor->Methods()->MoveHavok(actor, false);
+            TESObjectREFR_SetLocationOnReference(psummonedCreature, AppearLocation);
+            psummonedCreature->Methods()->MoveHavok(psummonedCreature, false);
             bool bdeleteCreature;
-            Actor_ChangeProcessLevel_bool(actor, bdeleteCreature, false, false);
-            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, actor, pownerActor);
+            Actor_ChangeProcessLevel_bool(psummonedCreature, bdeleteCreature, false, false);
+            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, psummonedCreature, pownerActor);
             if (AIProcess* process = pownerActor->pCurrentProcess)
-                AIProcess_SetActorsDetectionEvent(process, pownerActor, AppearLocation, AiFormulas_GetSoundLevelValue(SOUND_LEVEL_LOUD, 1.0f), actor);
+                AIProcess_SetActorsDetectionEvent(process, pownerActor, AppearLocation, AiFormulas_GetSoundLevelValue(SOUND_LEVEL_LOUD, 1.0f), psummonedCreature);
             if (bdeleteCreature) {
                 ObjectRefHandle handle;
-                DeferredDeleter_Add_BSPointerHandle(actor->GetHandle(&handle));
+                DeferredDeleter_Add_BSPointerHandle(psummonedCreature->GetHandle(&handle));
             } else {
                 bPlacement = true;
                 bSummonStarted = false;
@@ -1115,7 +1115,7 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     int64_t *spSummonVisual_m_pObject2;
     uint8_t *this_00;
     int64_t *summonCreatureEffect;
-    char home_8;
+    char bvisualExists;
 
     MemoryContextScope ctx0(0x5c);
     ((ActiveEffect *)(self))->ActiveEffect::LoadGame((BGSLoadFormBuffer *)(apLoadGameBuffer));
@@ -1125,9 +1125,9 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0x98), 0xc, 4);
     ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xa4), 0xc, 4);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (apLoadGameBuffer, (uint8_t *)(self + 0xb0));
-    home_8 = '\0';
-    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)((uint8_t *)&home_8), 1, 1);
-    if (home_8 != '\0') {
+    bvisualExists = '\0';
+    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)((uint8_t *)&bvisualExists), 1, 1);
+    if (bvisualExists != '\0') {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }

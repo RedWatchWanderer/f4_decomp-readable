@@ -604,24 +604,24 @@ float TESRegionPointList::GetScaleBasedOnLocation(const TESRegionPoint *apTest,
     if (closeDistance(afDistInsideAtMax, prev) && *apTest == *pLastScaleResult)
       return pLastScaleResult->scale;
   }
-  bool inside = IsInsideRegion(apTest);
-  if (!apTest || !inside)
+  bool bisInsideRegion = IsInsideRegion(apTest);
+  if (!apTest || !bisInsideRegion)
     return 0.0f;
   float scale = 1.0f;
   if (afDistInsideAtMax < 1.0f)
     return scale;
   float nearest = FLT_MAX;
-  BSSimpleList<TESRegionPoint *> *current = this;
+  BSSimpleList<TESRegionPoint *> *pcurrent = this;
   do {
-    BSSimpleList<TESRegionPoint *> *next = current->m_pkNext;
-    if (!next) {
-      next = this;
+    BSSimpleList<TESRegionPoint *> *pnext = pcurrent->m_pkNext;
+    if (!pnext) {
+      pnext = this;
       wrapped = true;
     }
-    float first = apTest->GetDistanceSquared(current->m_item);
-    float second = apTest->GetDistanceSquared(next->m_item);
-    float length = current->m_item->GetDistance(next->m_item);
-    float square = current->m_item->GetDistanceSquared(next->m_item);
+    float first = apTest->GetDistanceSquared(pcurrent->m_item);
+    float second = apTest->GetDistanceSquared(pnext->m_item);
+    float length = pcurrent->m_item->GetDistance(pnext->m_item);
+    float square = pcurrent->m_item->GetDistanceSquared(pnext->m_item);
     float along = (square - second + first) / (2.0f * length);
     float distance;
     if (along >= length)
@@ -632,7 +632,7 @@ float TESRegionPointList::GetScaleBasedOnLocation(const TESRegionPoint *apTest,
       distance = first - along * along;
     if (distance < nearest)
       nearest = distance;
-    current = next;
+    pcurrent = pnext;
   } while (!wrapped);
   float distance = sqrtf(nearest);
   if (distance < afDistInsideAtMax)

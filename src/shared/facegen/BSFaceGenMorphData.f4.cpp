@@ -176,7 +176,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenT
         CompactingStore::Accessor access;
 
         const FffTriDiffMorphS* morph = arFaceGenTri.GetDiffMorph(access, i);
-        uint32_t vertCount = morph->uiVertCount;
+        uint32_t ivertCount = morph->uiVertCount;
         uint8_t index = 0xff;
         for (uint8_t j = 0; j < 54 && index == 0xff; ++j) {
             if (BSFaceGenMorphData_Morphs[j].pName == morph->label) {
@@ -186,7 +186,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenT
         if (index != 0xff) {
             MorphMapping[mapped++] = index;
             MorphMapping[mapped++] = static_cast<uint8_t>(i);
-        } else if (vertCount) {
+        } else if (ivertCount) {
             DynamicMorphA.Add(static_cast<uint8_t>(i));
         }
 
@@ -315,14 +315,14 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh, con
         iVertsCount = iVertsModelCount + extra;
         BSFaceGenBaseMorphExtraData_AllocateBaseVerts(this);
         CompactingStore::Accessor maccess;
-        NiPoint3 *dest = pBaseVerts;
+        NiPoint3 *pdest = pBaseVerts;
         const unsigned short *ppositions = static_cast<const unsigned short *>(BSDynamicTriShape_LockDynamicDataForRead(pdtri));
-        BSGraphics_Utility_ConvertHALFToNiPoint3Stream(ppositions, dest, iVertsCount, pdtri->DynamicStride());
+        BSGraphics_Utility_ConvertHALFToNiPoint3Stream(ppositions, pdest, iVertsCount, pdtri->DynamicStride());
         BSDynamicTriShape_UnlockDynamicData(pdtri);
         if (extra) {
             CompactingStore::Accessor accessor;
             CompactingStore::Accessor bvaccess;
-            memcpy(dest + iVertsModelCount, arData.AdditionalVertA_iSize ? arData.AdditionalVertA_pBuffer : 0, extra * sizeof(NiPoint3));
+            memcpy(pdest + iVertsModelCount, arData.AdditionalVertA_iSize ? arData.AdditionalVertA_pBuffer : 0, extra * sizeof(NiPoint3));
         }
     } else {
         pBaseVerts = 0;

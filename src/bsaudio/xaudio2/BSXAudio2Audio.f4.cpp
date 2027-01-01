@@ -249,8 +249,8 @@ bool BSXAudio2Audio::Init()
     if (!hXAudio2Dll)
         hXAudio2Dll = LoadLibraryA("XAudio2_7.dll");
 
-    const bool success = CreateGraphs();
-    if (success) {
+    const bool breturnValue = CreateGraphs();
+    if (breturnValue) {
         uiOutputChannels = spMainGraph->channelCount;
         X3DAudioInitialize(spMainGraph->channelMask, 24041.564453125f, X3DInstance);
         bInitialized = true;
@@ -260,7 +260,7 @@ bool BSXAudio2Audio::Init()
         BSXAudio2GameSound_pXAudioListener = &newListener->listener;
         BSXAudio2GameSound::SetupDefaultOutputMatrices();
     }
-    return success;
+    return breturnValue;
 }
 }   // namespace ns_BSXAudio2Audio_Init
 

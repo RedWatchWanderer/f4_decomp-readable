@@ -661,10 +661,10 @@ void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
 {
     if (apPart)
     {
-        const uint32_t category = apPart->Data_cType;
-        if (category <= 25)
+        const uint32_t iindex = apPart->Data_cType;
+        if (iindex <= 25)
         {
-            BGSBodyPart* previous = pPartArray[category];
+            BGSBodyPart* previous = pPartArray[iindex];
             if (previous)
             {
                 BGSBodyPart_dtor(previous);
@@ -674,7 +674,7 @@ void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
                 }
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
             }
-            pPartArray[category] = apPart;
+            pPartArray[iindex] = apPart;
         }
     }
 }

@@ -147,8 +147,8 @@ bool NiPSysRadialFieldModifier::Update(float fTime, NiPSysData* pkData, NiPoint3
     const float fHalfAttenuation = m_fAttenuation * 0.5f;
     for (unsigned short us = 0; us < pkData->m_usActive; us++)
     {
-        NiParticleInfo& kInfo = pkData->m_pkParticleInfo[us];
-        const float fDelta = fTime - kInfo.m_fLastUpdate;
+        NiParticleInfo& pkCurrentParticle = pkData->m_pkParticleInfo[us];
+        const float fDelta = fTime - pkCurrentParticle.m_fLastUpdate;
         if (fDelta < 0.0f || fDelta == 0.0f)
             continue;
 
@@ -174,9 +174,9 @@ bool NiPSysRadialFieldModifier::Update(float fTime, NiPSysData* pkData, NiPoint3
         kPush.x *= fStrength;
         kPush.z *= fStrength;
         kPush.y *= fStrength;
-        kInfo.m_kVelocity.x += kPush.x;
-        kInfo.m_kVelocity.y += kPush.y;
-        kInfo.m_kVelocity.z += kPush.z;
+        pkCurrentParticle.m_kVelocity.x += kPush.x;
+        pkCurrentParticle.m_kVelocity.y += kPush.y;
+        pkCurrentParticle.m_kVelocity.z += kPush.z;
     }
     return true;
 }

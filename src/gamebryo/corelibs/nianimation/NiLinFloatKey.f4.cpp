@@ -48,10 +48,10 @@ protected:
 
 NiAnimationKey* NiLinFloatKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiLinFloatKey* keys = new NiLinFloatKey[uiNumKeys];
+    NiLinFloatKey* pkLinFloatKeys = new NiLinFloatKey[uiNumKeys];
     for (unsigned int i = 0; i < uiNumKeys; ++i)
-        keys[i].LoadBinary(stream);
-    return keys;
+        pkLinFloatKeys[i].LoadBinary(stream);
+    return pkLinFloatKeys;
 }
 }   // namespace ns_NiLinFloatKey_CreateFromStream
 
@@ -164,27 +164,27 @@ protected:
 
 bool NiLinFloatKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiLinFloatKey* pkOldKeys = (NiLinFloatKey*)pkKeys;
+    NiLinFloatKey* pkLinFloatKeys = (NiLinFloatKey*)pkKeys;
     unsigned int uiInsertAt = 0;
-    if (OkayToInsert(fTime, pkOldKeys, uiNumKeys, uiInsertAt, sizeof(NiLinFloatKey)))
+    if (OkayToInsert(fTime, pkLinFloatKeys, uiNumKeys, uiInsertAt, sizeof(NiLinFloatKey)))
     {
         NiLinFloatKey* pkNewKeys = new NiLinFloatKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiLinFloatKey);
-        NiMemcpy(pkNewKeys, uiDestSize, pkOldKeys, uiInsertAt * sizeof(NiLinFloatKey));
+        NiMemcpy(pkNewKeys, uiDestSize, pkLinFloatKeys, uiInsertAt * sizeof(NiLinFloatKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiLinFloatKey);
-            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkOldKeys[uiInsertAt], uiDestSize);
+            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkLinFloatKeys[uiInsertAt], uiDestSize);
         }
 
-        float fValue = GenInterpDefault(fTime, pkOldKeys, LINKEY, uiNumKeys, sizeof(NiLinFloatKey));
+        float f = GenInterpDefault(fTime, pkLinFloatKeys, LINKEY, uiNumKeys, sizeof(NiLinFloatKey));
 
         NiLinFloatKey* pkNewKey = &pkNewKeys[uiInsertAt];
         pkNewKey->m_fTime = fTime;
-        pkNewKey->SetValue(fValue);
+        pkNewKey->SetValue(f);
 
         uiNumKeys++;
-        delete[] pkOldKeys;
+        delete[] pkLinFloatKeys;
         pkKeys = pkNewKeys;
         return true;
     }

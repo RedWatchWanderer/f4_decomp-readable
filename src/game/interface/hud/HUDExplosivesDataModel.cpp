@@ -420,10 +420,10 @@ bool BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUDExplo
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(HUDExplosiveIndicatorData)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -652,7 +652,7 @@ template <>
 void Projectile::Manager::ForEachProjectile(
     const ExplosiveIndicatorCollector& arFunctor, bool abIncludeUnlimited, bool abIncludeLimited, bool abIncludePending)
 {
-    BSAutoLock<BSSpinLock> lock(ProjectileLock);
+    BSAutoLock<BSSpinLock> autoLock(ProjectileLock);
 
     const auto visitAttached = [&arFunctor](const ProjectilePointer& projectile) throw() {
         if (IsProjectileCellAttached(projectile))
@@ -1790,15 +1790,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
@@ -1813,15 +1813,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent
 
@@ -1838,11 +1838,11 @@ uint32_t HUDExplosiveIndicatorDataArray::Add(const HUDExplosiveIndicatorData& aV
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HUDExplosiveIndicatorData));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<HUDExplosiveIndicatorData*>(data)[index]) HUDExplosiveIndicatorData(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HUDExplosiveIndicatorData));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<HUDExplosiveIndicatorData*>(data)[iindex]) HUDExplosiveIndicatorData(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Add
 
@@ -2791,31 +2791,31 @@ struct BSTArray_HUDExplosiveIndicatorData : public BSTArrayHeapAllocator {
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x140a34440
 bool BSTArray_HUDExplosiveIndicatorData::SetSize(uint32_t aiNewSize) {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             iSize = 0;
         }
     } else if (aiNewSize == iSize) {
-        bResult = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
             } else {
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
             }
-            if (bResult) {
+            if (bres) {
                 ConstructRange(iSize, aiNewSize - iSize);
             }
         } else if (aiNewSize >= iSize) {
             ConstructRange(iSize, aiNewSize - iSize);
         }
     }
-    if (bResult) {
+    if (bres) {
         iSize = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetSize
 

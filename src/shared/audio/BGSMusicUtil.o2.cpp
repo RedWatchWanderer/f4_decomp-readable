@@ -75,8 +75,8 @@ bool BGSMusicUtil::QualifyTracks(const BSTArray<BSIMusicTrack*>& arSourceTracksA
 {
     uint32_t uiIndex = 0;
     bool bResult = false;
-    for (BSIMusicTrack* pTrack : arSourceTracksA) {
-        if ((!abExcludeIndex || uiIndex != auiExcludedIndex) && pTrack->TestCanPlay()) {
+    for (BSIMusicTrack* ptrack : arSourceTracksA) {
+        if ((!abExcludeIndex || uiIndex != auiExcludedIndex) && ptrack->TestCanPlay()) {
             arQualifiedIndexesA.Add(uiIndex);
             bResult = true;
         }

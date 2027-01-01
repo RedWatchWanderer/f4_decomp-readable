@@ -164,12 +164,12 @@ unsigned AddUnique_BGSKeyword_BSTArrayHeapAllocator(KeywordArray &arArray, BGSKe
 bool BGSKeyword::Load(TESFile *apFile) {
     MemoryContext context(0x62);
     TESForm_LoadForm(this, apFile);
-    while (int chunk = apFile->GetTESChunk()) {
-        switch (chunk) {
+    while (int chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case kNNAM: {
-            char buffer[260];
-            apFile->GetChunkData(buffer, sizeof(buffer));
-            BGSLocalizedString temp(buffer);
+            char ptemp[260];
+            apFile->GetChunkData(ptemp, sizeof(ptemp));
+            BGSLocalizedString temp(ptemp);
             TESFullName::SetSparseFullName(this, temp);
             break;
         }

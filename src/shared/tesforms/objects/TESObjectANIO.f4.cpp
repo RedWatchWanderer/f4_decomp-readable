@@ -137,8 +137,8 @@ struct Form {
 bool __fastcall Form::Load(File* file) {
     if (TESFile_GetTESForm(file) != 'V') return false;
     TESForm_LoadForm(this, file);
-    for (int32_t tag = TESFile_GetTESChunk(file); tag != 0; tag = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
-        switch (tag) {
+    for (int32_t echunkid = TESFile_GetTESChunk(file); echunkid != 0; echunkid = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
+        switch (echunkid) {
         case 0x44444f4d:
         case 0x44534f4d:
         case 0x4c444f4d:
@@ -149,10 +149,10 @@ bool __fastcall Form::Load(File* file) {
             TESForm_LoadVMData(this, file);
             break;
         case 0x43444f4d: {
-            float v = 0.0f;
-            TESFile_GetChunkData_uint(file, &v, 4);
+            float fval = 0.0f;
+            TESFile_GetChunkData_uint(file, &fval, 4);
             Model* m = this ? &modl : 0;
-            m->fColorRemappingIndex = v;
+            m->fColorRemappingIndex = fval;
             break;
         }
         case 0x44494445: {
@@ -180,19 +180,19 @@ bool __fastcall Form::Load(File* file) {
             TESForm_LoadSoundTagComponent(this, file);
             break;
         case 0x53444f4d: {
-            uint32_t v = 0;
-            TESFile_GetChunkData_uint(file, &v, 4);
+            uint32_t uiid = 0;
+            TESFile_GetChunkData_uint(file, &uiid, 4);
             Model* m = this ? &modl : 0;
-            m->pSwapForm = v;
+            m->pSwapForm = uiid;
             break;
         }
         case 0x4d414e42: {
-            char buf[0x104];
-            buf[0] = 0;
-            TESFile_GetChunkData_uint(file, buf, 0x104);
-            if (buf[0]) {
+            char ptemp[0x104];
+            ptemp[0] = 0;
+            TESFile_GetChunkData_uint(file, ptemp, 0x104);
+            if (ptemp[0]) {
                 BSFS s;
-                BSFixedString_operator_assign_2(f60 + 8, BSFixedString_ctor_char(&s, buf));
+                BSFixedString_operator_assign_2(f60 + 8, BSFixedString_ctor_char(&s, ptemp));
             }
             break;
         }

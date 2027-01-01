@@ -966,29 +966,29 @@ extern "C" int inflateEnd(BSResource::Archive2::ReaderStream::StandardContext* a
 // src: PC_PDB_2019 0x141b70ed0
 BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apBuffer, unsigned __int64 aBytes, unsigned __int64& arRead) const throw()
 {
-    unsigned __int64 uiTotal = 0;
-    ErrorCode eResult = kNone;
-    unsigned char* pDest = static_cast<unsigned char*>(apBuffer);
+    unsigned __int64 readb = 0;
+    ErrorCode eresult = kNone;
+    unsigned char* pdest = static_cast<unsigned char*>(apBuffer);
 
     if (aBytes) {
     do {
         StandardContext* pCtx = pStandardCtx;
         if (pCtx->OutputAvail == 0) {
-            eResult = pCtx->UpdateInput(spSource, StartOffset, const_cast<unsigned int&>(CurrentRelativeOffset), Flags & 0x1000);
+            eresult = pCtx->UpdateInput(spSource, StartOffset, const_cast<unsigned int&>(CurrentRelativeOffset), Flags & 0x1000);
             pCtx = pStandardCtx;
             if (pCtx->ZStream_avail_in != 0) {
                 const unsigned int uiPrevOut = pCtx->ZStream_total_out;
                 pCtx->ZStream_avail_out = pCtx->OutputSize;
                 pStandardCtx->ZStream_next_out = pStandardCtx->pOutputBuffer;
                 pStandardCtx->pCurrentOut = pStandardCtx->pOutputBuffer;
-                const int iResult = inflate(pStandardCtx, 2);
-                if (iResult == 0) {
+                const int izret = inflate(pStandardCtx, 2);
+                if (izret == 0) {
                     pStandardCtx->OutputAvail = pStandardCtx->ZStream_total_out - uiPrevOut;
-                } else if (iResult == 1) {
+                } else if (izret == 1) {
                     pStandardCtx->OutputAvail = pStandardCtx->ZStream_total_out - uiPrevOut;
                     inflateEnd(pStandardCtx);
                 } else {
-                    eResult = kFailed;
+                    eresult = kFailed;
                 }
             }
         }
@@ -996,23 +996,23 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
         const unsigned int uiBuffered = pCtx->OutputAvail;
         if (!uiBuffered)
             break;
-        unsigned __int64 uiCount = uiBuffered;
-        if (aBytes < uiCount)
-            uiCount = aBytes;
-        if (pDest) {
-            memcpy_s(pDest, uiCount, pCtx->pCurrentOut, uiCount);
-            pDest += uiCount;
+        unsigned __int64 tocopy = uiBuffered;
+        if (aBytes < tocopy)
+            tocopy = aBytes;
+        if (pdest) {
+            memcpy_s(pdest, tocopy, pCtx->pCurrentOut, tocopy);
+            pdest += tocopy;
         }
-        pStandardCtx->pCurrentOut += uiCount;
-        pStandardCtx->OutputAvail -= static_cast<unsigned int>(uiCount);
-        uiTotal += static_cast<unsigned int>(uiCount);
-        aBytes -= uiCount;
-    } while (aBytes && eResult == kNone);
-    arRead = uiTotal;
+        pStandardCtx->pCurrentOut += tocopy;
+        pStandardCtx->OutputAvail -= static_cast<unsigned int>(tocopy);
+        readb += static_cast<unsigned int>(tocopy);
+        aBytes -= tocopy;
+    } while (aBytes && eresult == kNone);
+    arRead = readb;
     } else {
     arRead = 0;
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardRead
 
@@ -1314,10 +1314,10 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 
 extern "C" void* BSResource_SDirectory2_GetReader(void* result)
 {
-    void* obj = BSResource_SDirectory2_ThreadCursor_GetCursor(BSTSingletonSDMBase_pinstanceS_SDirectory2);
-    void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x170);
+    void* pcursor = BSResource_SDirectory2_ThreadCursor_GetCursor(BSTSingletonSDMBase_pinstanceS_SDirectory2);
+    void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pcursor) + 0x170);
     BSReadWriteLock_LockForRead(reinterpret_cast<uint8_t*>(inner) + 0x1C58);
-    *reinterpret_cast<void**>(result) = obj;
+    *reinterpret_cast<void**>(result) = pcursor;
     return result;
 }
 }   // namespace ns_BSResource_SDirectory2_GetReader
@@ -1342,9 +1342,9 @@ struct World {
 // Stores the world object in the caller's slot and returns it.  src: reasoned name
 World** BSResource_SDirectory2_GetWriter(World** out)
 {
-    World* world = (World*)BSResource_SDirectory2_ThreadCursor_GetCursor(BSTSingletonSDMBase_pinstanceS_SDirectory2);
-    BSReadWriteLock_LockForWrite((char*)world->collision + 0x1c58);
-    *out = world;
+    World* pcursor = (World*)BSResource_SDirectory2_ThreadCursor_GetCursor(BSTSingletonSDMBase_pinstanceS_SDirectory2);
+    BSReadWriteLock_LockForWrite((char*)pcursor->collision + 0x1c58);
+    *out = pcursor;
     return out;
 }
 }   // namespace ns_BSResource_SDirectory2_GetWriter
@@ -2114,20 +2114,20 @@ struct Context
 uint32_t BSResourceArchive2_lambda_3026cdb7_operator_call(Context* context)
 {
     uint64_t resultCount = 0;
-    uint32_t result;
+    uint32_t eresult;
     Stream* sub = context->__this->spSource;
     uint64_t offset = (uint64_t)context->__this->CurrentRelativeOffset + context->__this->StartOffset;
     uint32_t* value = &context->__this->UncompressedSize;
 
     if (sub->flags & 1)
-        result = 8;
+        eresult = 8;
     else
-        result = sub->unk38(value, 4, offset, &resultCount);
+        eresult = sub->unk38(value, 4, offset, &resultCount);
 
     context->__this->CurrentRelativeOffset += 4;
     context->__this->CompressedSize -= context->__this->CurrentRelativeOffset;
     context->__this->uiTotalSize = context->__this->UncompressedSize;
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResourceArchive2_lambda_3026cdb7_operator_call
 
@@ -3658,9 +3658,9 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
   directory->pDirStrings = 0;
   directory->pFileStrings = 0;
   directory->pFileEntryA = 0;
-  size_t actual = 0;
-  (*input)->methods->seek(*input, 0, 0, &actual);
-  unsigned result = (*input)->read(directory, 36, actual);
+  size_t nread = 0;
+  (*input)->methods->seek(*input, 0, 0, &nread);
+  unsigned result = (*input)->read(directory, 36, nread);
   if (!result) {
     AutoScrapBuffer entryBuffer;
     entryBuffer.MemoryManager_AutoScrapBuffer_ctor_uint64(sizeof(DirectoryEntryTranslate) * directory->uiDirectories, 8);
@@ -3668,16 +3668,16 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
                  ? 8
                  : (*input)->methods->read(
                        *input, entryBuffer.pPtr,
-                       sizeof(DirectoryEntryTranslate) * directory->uiDirectories, &actual);
+                       sizeof(DirectoryEntryTranslate) * directory->uiDirectories, &nread);
     if (!result) {
       directory->pDirA = reinterpret_cast<DirectoryEntryTranslate *>(entryBuffer.pPtr);
-      size_t bytes =
+      size_t rootSize =
           directory->uiDirectoryNamesLength + directory->GetFileNamesLength();
       if (!abStringsOnly)
         for (unsigned i = 0; i < directory->uiDirectories; ++i)
-          bytes += 20ull * directory->pDirA[i].fileCount;
+          rootSize += 20ull * directory->pDirA[i].fileCount;
       AutoScrapBuffer dataBuffer;
-      dataBuffer.MemoryManager_AutoScrapBuffer_ctor_uint64(bytes, 8);
+      dataBuffer.MemoryManager_AutoScrapBuffer_ctor_uint64(rootSize, 8);
       char *folder = dataBuffer.pPtr;
       char *fileNames = folder + directory->uiDirectoryNamesLength;
       char *files = 0;
@@ -3688,18 +3688,18 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
             directory->pFileStrings + directory->GetFileNamesLength();
       for (unsigned i = 0; i < directory->uiDirectories && !result; ++i) {
         unsigned char clength = 0;
-        result = (*input)->read(&clength, sizeof(clength), actual);
+        result = (*input)->read(&clength, sizeof(clength), nread);
         if (!result) {
-          result = (*input)->read(folder, clength, actual);
+          result = (*input)->read(folder, clength, nread);
           if (!result) {
             folder += clength;
             ArchiveStream *stream = *input;
             if (abStringsOnly) {
               size_t span = 16ull * directory->pDirA[i].fileCount;
-              result = stream->methods->seek(stream, span, 1, &actual);
+              result = stream->methods->seek(stream, span, 1, &nread);
             } else {
               result = stream->read(
-                  files, 16ull * directory->pDirA[i].fileCount, actual);
+                  files, 16ull * directory->pDirA[i].fileCount, nread);
               files += 16ull * directory->pDirA[i].fileCount;
             }
           }
@@ -3710,7 +3710,7 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
                      ? 8
                      : (*input)->methods->read(*input, directory->pFileStrings,
                                                directory->GetFileNamesLength(),
-                                               &actual);
+                                               &nread);
         if (!result) {
           dataBuffer.swap(directory->DataBuffer);
           entryBuffer.swap(directory->EntryBuffer);
@@ -5864,11 +5864,11 @@ struct BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray : BSTArrayHeapAlloc
 uint32_t BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::Add(BSTEventSinkBSResource_ArchiveRegisteredEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_ArchiveRegisteredEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_ArchiveRegisteredEvent**>(data)[index]) BSTEventSinkBSResource_ArchiveRegisteredEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_ArchiveRegisteredEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSResource_ArchiveRegisteredEvent**>(data)[iindex]) BSTEventSinkBSResource_ArchiveRegisteredEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ArchiveRegisteredEvent
 
@@ -5885,11 +5885,11 @@ struct BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray : BSTArrayHeap
 uint32_t BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::Add(BSTEventSinkBSResource_Archive2_ClearRegistryEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_ClearRegistryEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_Archive2_ClearRegistryEvent**>(data)[index]) BSTEventSinkBSResource_Archive2_ClearRegistryEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_ClearRegistryEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSResource_Archive2_ClearRegistryEvent**>(data)[iindex]) BSTEventSinkBSResource_Archive2_ClearRegistryEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ClearRegistryEvent
 
@@ -5906,11 +5906,11 @@ struct BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray : BSTArrayHeapAll
 uint32_t BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::Add(BSTEventSinkBSResource_Archive2_RegisteredEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_RegisteredEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_Archive2_RegisteredEvent**>(data)[index]) BSTEventSinkBSResource_Archive2_RegisteredEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_RegisteredEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSResource_Archive2_RegisteredEvent**>(data)[iindex]) BSTEventSinkBSResource_Archive2_RegisteredEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_RegisteredEvent
 
@@ -5927,11 +5927,11 @@ struct BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray : BSTArrayHeapA
 uint32_t BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::Add(BSTEventSinkBSResource_Archive2_StreamOpenedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_StreamOpenedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_Archive2_StreamOpenedEvent**>(data)[index]) BSTEventSinkBSResource_Archive2_StreamOpenedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_StreamOpenedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSResource_Archive2_StreamOpenedEvent**>(data)[iindex]) BSTEventSinkBSResource_Archive2_StreamOpenedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_StreamOpenedEvent
 
@@ -5948,11 +5948,11 @@ struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSResource_SDirectory2_CursorPtrArray::Add(BSResource_SDirectory2_Cursor* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSResource_SDirectory2_Cursor*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSResource_SDirectory2_Cursor**>(data)[index]) BSResource_SDirectory2_Cursor*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSResource_SDirectory2_Cursor*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSResource_SDirectory2_Cursor**>(data)[iindex]) BSResource_SDirectory2_Cursor*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add
 
@@ -6507,7 +6507,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardContext::Begin
     uint32_t& arPos) {
     uint32_t tofetch = RemainFetch < InputSize ? RemainFetch : InputSize;
     BSResource::Stream* stream = arspSource.pPtr;
-    ErrorCode err = stream->StartRead(
+    ErrorCode eresult = stream->StartRead(
         pInputBufferA[WhichFetch],
         tofetch,
         aStartOffset + arPos,
@@ -6517,7 +6517,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardContext::Begin
         pEventFlag);
     RemainFetch -= tofetch;
     arPos += tofetch;
-    return err;
+    return eresult;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardContext_BeginMultiplexed
 
@@ -6703,9 +6703,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -7490,13 +7490,13 @@ namespace BSBTreeFile
             Key keysplit;
             unsigned int splitPending = 1;
             unsigned int levelsRemaining = auiParentIndex + 1;
-            unsigned __int64 splitPage = uinewPage;
+            unsigned __int64 uiinsertPage = uinewPage;
             ArchiveLeafPolicy::InsertSplit(static_cast<LeafNode*>(newLeaf), apLeaf, arEntry, auiLeafPos, keysplit);
             do
             {
                 InteriorNode* parent = arCursor.PageA[auiParentIndex].pPage.GetInterior();
                 unsigned int parentPos = arCursor.uiPosA[auiParentIndex];
-                if (InteriorPolicy::TryInsert(parent, keysplit, splitPage, parentPos))
+                if (InteriorPolicy::TryInsert(parent, keysplit, uiinsertPage, parentPos))
                     splitPending = false;
                 else
                 {
@@ -7508,12 +7508,12 @@ namespace BSBTreeFile
                         if (grandparentPos + 1 <= grandparent->uiCount &&
                             InteriorPolicy::TryOverflowRight(
                                 reinterpret_cast<InteriorNode*>(grandparent->ChildPageA[grandparentPos + 1]),
-                                parent, keysplit, splitPage, parentPos, grandparent, grandparentPos))
+                                parent, keysplit, uiinsertPage, parentPos, grandparent, grandparentPos))
                             splitPending = false;
                         if (splitPending && grandparentPos &&
                             InteriorPolicy::TryOverflowLeft(
                                 reinterpret_cast<InteriorNode*>(grandparent->ChildPageA[grandparentPos - 1]),
-                                parent, keysplit, splitPage, parentPos, grandparent, grandparentPos))
+                                parent, keysplit, uiinsertPage, parentPos, grandparent, grandparentPos))
                             splitPending = false;
                     }
 
@@ -7523,8 +7523,8 @@ namespace BSBTreeFile
                         if (pFPol->AllocatePage(newInterior, uinewPage))
                         {
                             InteriorPolicy::InsertSplit(static_cast<InteriorNode*>(newInterior), parent, keysplit,
-                                                        splitPage, parentPos);
-                            splitPage = uinewPage;
+                                                        uiinsertPage, parentPos);
+                            uiinsertPage = uinewPage;
                             levelsRemaining = auiParentIndex--;
                         }
                     }
@@ -7533,7 +7533,7 @@ namespace BSBTreeFile
                 if (!levelsRemaining)
                 {
                     if (splitPending)
-                        NewRoot(keysplit, splitPage);
+                        NewRoot(keysplit, uiinsertPage);
                     return true;
                 }
             } while (splitPending);
@@ -7667,8 +7667,8 @@ template<>
 // src: PC_PDB_2019 0x141b780c0
 bool BPTree<Index::Pager, ArchivePage, 16>::CursorNext(Cursor& arCursor, Index::Entry& arEntry) const
 {
-    bool found = GetAt(arCursor.PageA[uiDepth - 1].pPage, arCursor.uiPosA[uiDepth - 1], arEntry);
-    if (found) {
+    bool bresult = GetAt(arCursor.PageA[uiDepth - 1].pPage, arCursor.uiPosA[uiDepth - 1], arEntry);
+    if (bresult) {
         ++arCursor.uiPosA[arCursor.uiDepth - 1];
     } else if (uiDepth > 1) {
         unsigned level = arCursor.uiDepth - 2;
@@ -7677,29 +7677,29 @@ bool BPTree<Index::Pager, ArchivePage, 16>::CursorNext(Cursor& arCursor, Index::
             unsigned pos = arCursor.uiPosA[level] + 1;
             const PagePtr& page = arCursor.PageA[level].pPage;
             if (pos <= PageBasics<BSResource::ID, 4096>::QActiveCount(page)) {
-                const InteriorNode* node = QInteriorNode(page.pV);
+                const InteriorNode* pinterior = QInteriorNode(page.pV);
                 do {
                     arCursor.uiPosA[level] = pos;
-                    const uint64_t& child = node->uiPageIndexA[pos];
+                    const uint64_t& child = pinterior->uiPageIndexA[pos];
                     ++level;
                     PagePtr childPage;
                     GetPage(childPage, child);
                     arCursor.PageA[level].pPage = childPage;
                     arCursor.PageA[level].uiPageIndex = child;
-                    node = QInteriorNode(childPage.pV);
+                    pinterior = QInteriorNode(childPage.pV);
                     pos = 0;
-                } while (node);
+                } while (pinterior);
                 arCursor.uiPosA[level] = 0;
-                found = CursorGetAt(arCursor, arEntry);
+                bresult = CursorGetAt(arCursor, arEntry);
                 ++arCursor.uiPosA[level];
             } else if (level) {
                 --level;
             } else {
                 atRootEnd = true;
             }
-        } while (!found && !atRootEnd);
+        } while (!bresult && !atRootEnd);
     }
-    return found;
+    return bresult;
 }
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorNext_BSResource
@@ -7812,16 +7812,16 @@ bool BSBTreeFile::BPTree<
     unsigned int auiLeafPos,
     unsigned int auiParentIndex) const
 {
-    InteriorNode* pParent = arCursor.PageA[auiParentIndex].pPage;
+    InteriorNode* pparent = arCursor.PageA[auiParentIndex].pPage;
     PagePtr kLeft;
     PagePtr kRight;
     unsigned int uiparentPos = arCursor.uiPosA[auiParentIndex];
 
     unsigned int uiSiblings = (uiparentPos != 0)
-        ? (kLeft.pPage = pParent->ChildA[uiparentPos - 1], true)
+        ? (kLeft.pPage = pparent->ChildA[uiparentPos - 1], true)
         : false;
-    uiSiblings += (uiparentPos + 1 <= pParent->uiKeyCount)
-        ? (kRight.pPage = pParent->ChildA[uiparentPos + 1], true)
+    uiSiblings += (uiparentPos + 1 <= pparent->uiKeyCount)
+        ? (kRight.pPage = pparent->ChildA[uiparentPos + 1], true)
         : false;
     if (uiSiblings != 0)
     {
@@ -7832,7 +7832,7 @@ bool BSBTreeFile::BPTree<
             apLeaf,
             arEntry,
             auiLeafPos,
-            pParent,
+            pparent,
             uiparentPos,
             uidirtyMask);
     }
@@ -8334,12 +8334,12 @@ public:
 // Waits for the archive's stream; a finished packet read gets its result offset made relative to the file.  src: modding community (CommonLibF4 + Address Library)
 ErrorCode AsyncReaderStream::DoWait(uint64_t& arTransferred, bool abBlock)
 {
-    ErrorCode result = spSource->DoWait(arTransferred, abBlock);
-    if (result == kNone && pCurrentBuffer) {
+    ErrorCode eerror = spSource->DoWait(arTransferred, abBlock);
+    if (eerror == kNone && pCurrentBuffer) {
         pCurrentBuffer->uiResultOffset -= StartOffset;
     }
     pCurrentBuffer = 0;
-    return result;
+    return eerror;
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoWait
 
@@ -8532,7 +8532,7 @@ public:
 // src: PC_PDB_2019 0x141b78970
 BSResource::ErrorCode BSResource::Archive2::DataReader::DataLoader::GetData(const BSTSmartPointer<Stream>& arspStream, void* apData, uint64_t aSize)
 {
-    unsigned char* output = static_cast<unsigned char*>(apData);
+    unsigned char* pcurr = static_cast<unsigned char*>(apData);
     ErrorCode eresult = kNone;
     while (aSize && eresult == kNone) {
         if (IOBufferPos == IOBufferEnd) {
@@ -8542,10 +8542,10 @@ BSResource::ErrorCode BSResource::Archive2::DataReader::DataLoader::GetData(cons
             if (aSize < count)
                 count = aSize;
             const unsigned char* src = static_cast<unsigned char*>(Buffer.pPtr) + IOBufferPos;
-            memcpy_s(output, aSize, src, count);
+            memcpy_s(pcurr, aSize, src, count);
             IOBufferPos += count;
             aSize -= count;
-            output += count;
+            pcurr += count;
         }
     }
     return eresult;
@@ -8637,21 +8637,21 @@ namespace BSResource
         // src: PC_PDB_2019 0x141b78af0
         unsigned int Index::GetDataFileIndex(const ID& aID)
         {
-            unsigned int uiSlot = NameTable.QFirstSlot(aID.uiFile);
+            unsigned int chain = NameTable.QFirstSlot(aID.uiFile);
             unsigned int uiIndex = DataFileCount;
-            if ((uiSlot & 0xffff0000) != 0xffff0000)
+            if ((chain & 0xffff0000) != 0xffff0000)
             {
-                const unsigned int uiFirst = uiSlot >> 16;
+                const unsigned int uiFirst = chain >> 16;
                 if (DataFileNameIDA[uiFirst] == aID)
                     uiIndex = uiFirst;
                 else
                 {
                     const unsigned int uiNotFound = DataFileCount;
                     const DataFileScatterTable& rTable = NameTable;
-                    while (uiIndex == uiNotFound && (uiSlot & 0xffff) != 0xffff)
+                    while (uiIndex == uiNotFound && (chain & 0xffff) != 0xffff)
                     {
-                        uiSlot = rTable.QNextSlot(uiSlot);
-                        const unsigned int uiFile = uiSlot >> 16;
+                        chain = rTable.QNextSlot(chain);
+                        const unsigned int uiFile = chain >> 16;
                         if (DataFileNameIDA[uiFile] == aID)
                             uiIndex = uiFile;
                     }
@@ -9380,9 +9380,9 @@ template <>
 void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDest, uint32_t auiDestPos, InteriorNode* __restrict apSrc, uint32_t auiSourcePos, uint32_t auiCount) {
     if (auiCount != 0) {
         uint32_t keyBytes = auiCount * uint32_t(sizeof(BSResource::ID));
-        uint32_t idxBytes = auiCount * uint32_t(sizeof(uint64_t));
+        uint32_t uipageIndexMoveSize = auiCount * uint32_t(sizeof(uint64_t));
         memcpy_s(apDest->KeyA + auiDestPos, keyBytes, apSrc->KeyA + auiSourcePos, keyBytes);
-        memcpy_s(&apDest->uiPageIndexA[1] + auiDestPos, idxBytes, &apSrc->uiPageIndexA[1] + auiSourcePos, idxBytes);
+        memcpy_s(&apDest->uiPageIndexA[1] + auiDestPos, uipageIndexMoveSize, &apSrc->uiPageIndexA[1] + auiSourcePos, uipageIndexMoveSize);
     }
 }
 }
@@ -10566,10 +10566,10 @@ void* BSTObjectArena_Reserve_Archive2(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x28;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_Archive2
 
@@ -10622,15 +10622,15 @@ typedef BSTSmallIndexScatterTableTraits<BSResource::ID*, BSResource::Archive2::I
 template<>
 void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arContainer)
 {
-    const unsigned oldCapacity = uiSize;
-    const unsigned doubled = oldCapacity * 2;
+    const unsigned uioldSize = uiSize;
+    const unsigned doubled = uioldSize * 2;
     const unsigned uinewSize = doubled > 2 ? doubled : 2;
     unsigned* puitempTableA = pTableA;
     pTableA = BSTSmallIndexScatterTableUtil::NewTable(uinewSize);
     uiSize = uiAvail = uinewSize;
     uiLastFree = uiMask = uinewSize - 1;
 
-    for (unsigned i = 0; i < oldCapacity; ++i) {
+    for (unsigned i = 0; i < uioldSize; ++i) {
         const unsigned uiindex = puitempTableA[i] >> 16;
         if (uiindex == 0xffff)
             continue;
@@ -10773,9 +10773,9 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(InteriorNode* apNode, 
     if (count)
     {
         unsigned int keyBytes = count * sizeof(ID);
-        unsigned int indexBytes = count * sizeof(uint64_t);
+        unsigned int uishiftPageIndexSize = count * sizeof(uint64_t);
         ((errno_t (*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->KeyA + auiStart + 1, keyBytes, apNode->KeyA + auiStart, keyBytes);
-        ((errno_t (*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->uiPageIndexA + auiStart + 1, indexBytes, apNode->uiPageIndexA + auiStart, indexBytes);
+        ((errno_t (*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->uiPageIndexA + auiStart + 1, uishiftPageIndexSize, apNode->uiPageIndexA + auiStart, uishiftPageIndexSize);
     }
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight
@@ -10923,26 +10923,26 @@ namespace BSBTreeFile
         bool bresult = Count(apLeft) < kMaxKeys;
         if (bresult)
         {
-            unsigned int uiLeftCount = Count(apLeft);
-            unsigned int uiMid = (uiLeftCount + kMaxKeys) / 2;
-            unsigned int uiShift = kMaxKeys - uiMid;
-            unsigned int uiMoved = uiShift - 1;
+            unsigned int uisibused = Count(apLeft);
+            unsigned int uikeep = (uisibused + kMaxKeys) / 2;
+            unsigned int uitomove = kMaxKeys - uikeep;
+            unsigned int uiMoved = uitomove - 1;
             Key* pSeparator = (apParent->KeyA + auiParentPos) - 1;
-            CopyKey(apLeft->KeyA[uiLeftCount], *pSeparator);
-            unsigned int uiDest = uiLeftCount + 1;
+            CopyKey(apLeft->KeyA[uisibused], *pSeparator);
+            unsigned int uiDest = uisibused + 1;
             apLeft->uiPageIndexA[uiDest] = apNode->uiPageIndexA[0];
             if (uiMoved < auiPos)
             {
                 MoveToNode(apLeft, uiDest, apNode, 0, uiMoved);
                 CopyKey(*pSeparator, apNode->KeyA[uiMoved]);
                 apNode->uiPageIndexA[0] = apNode->uiPageIndexA[uiMoved + 1];
-                // Q14: the new key's slot is written as auiPos - uiShift at each use (a named local gives other registers)
-                MoveLeft(apNode, 0, uiShift, auiPos - uiShift);
-                new (apNode->KeyA + (auiPos - uiShift)) Key(arKey);
-                apNode->uiPageIndexA[auiPos - uiShift + 1] = auiPageIndex;
-                MoveLeft(apNode, auiPos - uiShift + 1, auiPos, kMaxKeys - auiPos);
-                Count(apNode) = uiMid + 1;
-                Count(apLeft) = uiLeftCount + uiShift;
+                // Q14: the new key's slot is written as auiPos - uitomove at each use (a named local gives other registers)
+                MoveLeft(apNode, 0, uitomove, auiPos - uitomove);
+                new (apNode->KeyA + (auiPos - uitomove)) Key(arKey);
+                apNode->uiPageIndexA[auiPos - uitomove + 1] = auiPageIndex;
+                MoveLeft(apNode, auiPos - uitomove + 1, auiPos, kMaxKeys - auiPos);
+                Count(apNode) = uikeep + 1;
+                Count(apLeft) = uisibused + uitomove;
             }
             else if (uiMoved == auiPos)
             {
@@ -10950,8 +10950,8 @@ namespace BSBTreeFile
                 apNode->uiPageIndexA[0] = auiPageIndex;
                 MoveToNode(apLeft, uiDest, apNode, 0, uiMoved);
                 MoveLeft(apNode, 0, uiMoved, kMaxKeys - uiMoved);
-                Count(apNode) = uiMid + 1;
-                Count(apLeft) = uiLeftCount + uiShift;
+                Count(apNode) = uikeep + 1;
+                Count(apLeft) = uisibused + uitomove;
             }
             else
             {
@@ -10962,9 +10962,9 @@ namespace BSBTreeFile
                 new (apLeft->KeyA + uiDest) Key(arKey);
                 apLeft->uiPageIndexA[uiDest + 1] = auiPageIndex;
                 MoveToNode(apLeft, uiDest + 1, apNode, auiPos, uiMoved - auiPos);
-                MoveLeft(apNode, 0, uiShift, uiMid);
-                Count(apNode) = uiMid;
-                Count(apLeft) = uiLeftCount + uiShift + 1;
+                MoveLeft(apNode, 0, uitomove, uikeep);
+                Count(apNode) = uikeep;
+                Count(apLeft) = uisibused + uitomove + 1;
             }
         }
         return bresult;
@@ -11008,37 +11008,37 @@ bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight(TreePage * __res
                    TreePage *auiPageIndex, unsigned auiPos, TreePage *apParent,
                    unsigned auiParentPos) {
   const unsigned capacity = 204;
-  unsigned oldCount = apRight->count;
-  bool bresult = oldCount < capacity;
+  unsigned uisibused = apRight->count;
+  bool bresult = uisibused < capacity;
   if (bresult) {
-    unsigned middle = (oldCount + capacity) / 2;
-    unsigned transfer = capacity - middle;
-    unsigned uitail = middle + 1;
-    BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight(apRight, 0, transfer, oldCount);
-    apRight->children[transfer] = apRight->children[0];
-    (apRight->keys + transfer)[-1].copyFrom(apParent->keys[auiParentPos]);
+    unsigned uikeep = (uisibused + capacity) / 2;
+    unsigned uitomove = capacity - uikeep;
+    unsigned uitail = uikeep + 1;
+    BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight(apRight, 0, uitomove, uisibused);
+    apRight->children[uitomove] = apRight->children[0];
+    (apRight->keys + uitomove)[-1].copyFrom(apParent->keys[auiParentPos]);
     if (auiPos < uitail) {
-      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail, transfer - 1);
+      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail, uitomove - 1);
       apRight->children[0] = apNode->children[uitail];
-      (apParent->keys + auiParentPos)->copyFrom(apNode->keys[middle]);
-      BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(apNode, auiPos, middle);
+      (apParent->keys + auiParentPos)->copyFrom(apNode->keys[uikeep]);
+      BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(apNode, auiPos, uikeep);
       new (apNode->keys + auiPos) ID(arKey);
       apNode->children[auiPos + 1] = auiPageIndex;
     } else if (uitail == auiPos) {
       new (apParent->keys + auiParentPos) ID(arKey);
-      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail, transfer - 1);
+      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail, uitomove - 1);
       apRight->children[0] = auiPageIndex;
     } else {
-      unsigned slot = auiPos - uitail - 1;
+      unsigned uicm = auiPos - uitail - 1;
       (apParent->keys + auiParentPos)->copyFrom(apNode->keys[uitail]);
       apRight->children[0] = apNode->children[uitail + 1];
-      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail + 1, slot);
-      new (apRight->keys + slot) ID(arKey);
-      apRight->children[slot + 1] = auiPageIndex;
-      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, slot + 1, apNode, auiPos, capacity - auiPos);
+      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, 0, apNode, uitail + 1, uicm);
+      new (apRight->keys + uicm) ID(arKey);
+      apRight->children[uicm + 1] = auiPageIndex;
+      BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(apRight, uicm + 1, apNode, auiPos, capacity - auiPos);
     }
     apNode->count = uitail;
-    apRight->count = oldCount + transfer;
+    apRight->count = uisibused + uitomove;
   }
   return bresult;
 }
@@ -11483,35 +11483,35 @@ ErrorCode ReaderStream::StandardContext::UpdateInput(
     if (ZStream.avail_in == 0) {
         if (aMultiplexedFlag) {
             if (RemainFetch) {
-                unsigned int uiFetch = RemainFetch < InputSize ? RemainFetch : InputSize;
+                unsigned int tofetch = RemainFetch < InputSize ? RemainFetch : InputSize;
                 WhichFetch ^= 1;
                 TagVals[WhichFetch] = 0;
                 Tags[WhichFetch] = 0;
-                eResult = arspSource->StartTaggedPrioritizedRead(pInputBufferA[WhichFetch], uiFetch, aStartOffset + arPos,
+                eResult = arspSource->StartTaggedPrioritizedRead(pInputBufferA[WhichFetch], tofetch, aStartOffset + arPos,
                                                                  0, &Tags[WhichFetch], TagVals[WhichFetch], pEventFlag);
-                RemainFetch -= uiFetch;
-                arPos += uiFetch;
+                RemainFetch -= tofetch;
+                arPos += tofetch;
             }
             if (RemainIn) {
                 eResult = arspSource->WaitTags(&Tags[WhichWait], TagVals[WhichWait], pEventFlag);
                 TagVals[WhichWait] = 0;
                 Tags[WhichWait] = 0;
                 unsigned int uiRemain = RemainIn;
-                unsigned int uiIn = uiRemain < InputSize ? uiRemain : InputSize;
-                RemainIn = uiRemain - uiIn;
-                ZStream.avail_in = uiIn;
+                unsigned int toread = uiRemain < InputSize ? uiRemain : InputSize;
+                RemainIn = uiRemain - toread;
+                ZStream.avail_in = toread;
                 ZStream.next_in = (unsigned char*)pInputBufferA[WhichWait];
                 WhichWait ^= 1;
             }
         } else if (RemainFetch) {
-            unsigned int uiFetch = RemainFetch < InputSize ? RemainFetch : InputSize;
+            unsigned int tofetch = RemainFetch < InputSize ? RemainFetch : InputSize;
             unsigned __int64 fetched = 0;
-            eResult = arspSource->ReadAt(pInputBufferA[0], uiFetch, aStartOffset + arPos, fetched);
+            eResult = arspSource->ReadAt(pInputBufferA[0], tofetch, aStartOffset + arPos, fetched);
             if (eResult == kNone) {
-                ZStream.avail_in = uiFetch;
+                ZStream.avail_in = tofetch;
                 ZStream.next_in = (unsigned char*)pInputBufferA[0];
-                RemainFetch -= uiFetch;
-                arPos += uiFetch;
+                RemainFetch -= tofetch;
+                arPos += tofetch;
             }
         }
     }

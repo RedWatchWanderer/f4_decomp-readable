@@ -787,7 +787,7 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
                     ptype->pTriShape->m_kLocal.m_Translate = NiPoint3(static_cast<float>(aiGrassX * 0xc000), static_cast<float>(aiGrassY * 0xc000), 0.0f);
                     ptype->pTriShape->UpdateWorldData(0);
                     ptype->pTriShape->UpdateWorldData(0);
-                    BSAutoLock<BSNonReentrantSpinLock> kQueueLock(AttachQueueLock);
+                    BSAutoLock<BSNonReentrantSpinLock> aqlock(AttachQueueLock);
                     BSTArray_Add_BSInstanceTriShape(&AttachQueue, ptype->pTriShape);
                 }
             }

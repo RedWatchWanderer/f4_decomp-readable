@@ -195,9 +195,9 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
                           : 0)
                    : 0;
         if (transform) {
-          unsigned numKeys;
-          transform->GetRotData(numKeys);
-          if (numKeys)
+          unsigned uiNumKeys;
+          transform->GetRotData(uiNumKeys);
+          if (uiNumKeys)
             BGSCameraShot_rContext->cCameraHasRotation = 1;
         } else if (NiObject_DynamicCast_BipedAnim_2(&NiPathInterpolator_ms_RTTI, interp))
           BGSCameraShot_rContext->cCameraHasRotation = 1;
@@ -314,8 +314,8 @@ void BGSCameraShot::SetCameraLocation(NiAVObject *apLocation) {
     BGSCameraShot_rContext->position.z = apLocation->position.z;
     BGSCameraShot_rContext->startDirection = NiPoint3_INFINITY_POINT3;
     BGSCameraShot_rContext->offset = NiPoint3_ZERO;
-    CameraTransform *transform = apLocation->TESObjectREFR_FindReferenceFor3D();
-    BGSCameraShot_rContext->direction = transform ? transform->direction : NiPoint3_INFINITY_POINT3;
+    CameraTransform *prefrRelativeLocation = apLocation->TESObjectREFR_FindReferenceFor3D();
+    BGSCameraShot_rContext->direction = prefrRelativeLocation ? prefrRelativeLocation->direction : NiPoint3_INFINITY_POINT3;
   } else {
     BGSCameraShot_rContext->direction = NiPoint3_INFINITY_POINT3;
   }
@@ -467,14 +467,14 @@ void BGSCameraShot::SetCameraTargetRef(TESObjectREFR *apRef) {
       static_cast<NiNode *>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 16, true));
   NiPointer<NiNode> spNode(pNode ? pNode->NiNode_ctor(0) : 0);
   NiBound nodeBound;
-  NiPoint3 pos;
-  pos = apRef->location;
+  NiPoint3 refPos;
+  refPos = apRef->location;
   spNode->NiObjectNET_SetName_2(BSFixedString(apRef->GetFormEditorID()));
-  spNode->translate = pos;
+  spNode->translate = refPos;
   NiMatrix3 refRot;
   apRef->GetOrientation(refRot);
   spNode->rotate = refRot;
-  nodeBound.m_kCenter = pos;
+  nodeBound.m_kCenter = refPos;
   spNode->worldBound = nodeBound;
   SetCameraTarget(spNode);
 }
@@ -528,8 +528,8 @@ void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(Con
     {
         AutoLock guard(&container->slUpdateLock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(context, &container->spGraphA.begin()[index]);
+        for (uint32_t uigraph = 0; uigraph < container->spGraphA.base.size && result == 1; ++uigraph)
+            result = RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(context, &container->spGraphA.begin()[uigraph]);
     }
 }
 

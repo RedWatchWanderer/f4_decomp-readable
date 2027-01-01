@@ -334,7 +334,7 @@ public:
 // src: PC_PDB_2019 0x140f3f1a0
 void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSmallDelta&, MovementTweenerAgentOutputData& arRetData)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
 
     arRetData.DeltaVector = NiPoint3_ZERO;
     arRetData.DeltaRotation = NiPoint3_ZERO;

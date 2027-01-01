@@ -244,9 +244,9 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
             if (GetKeyboardLayoutNameA(klid)) {
                 char localeinfo[9];
                 GetLocaleInfoA(static_cast<WORD>(strtol(klid, &lastchar, 16)), LOCALE_IDEFAULTANSICODEPAGE, localeinfo, 9);
-                int iCodePage = atoi(localeinfo);
+                int codepage = atoi(localeinfo);
                 char ansi = static_cast<char>(awParam);
-                MultiByteToWideChar(iCodePage, MB_ERR_INVALID_CHARS, &ansi, 1, ucs2, 9);
+                MultiByteToWideChar(codepage, MB_ERR_INVALID_CHARS, &ansi, 1, ucs2, 9);
                 awParam = ucs2[0];
             }
             BSInputDeviceManager_QKeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->ProcessWinPCCharInput(awParam, alParam);

@@ -350,7 +350,7 @@ public:
 // src: PC_PDB_2019 0x1403fcc20
 void TESObjectREFR::AddObjectsAsLeveledItem(const BSScrapArray<CALCED_OBJECT>& arObjects, int aiLevItemFormID, BGSOutfit* apOutfit)
 {
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spnewExtra;
 
     for (uint32_t i = 0; i < arObjects.size; ++i)
     {
@@ -360,24 +360,24 @@ void TESObjectREFR::AddObjectsAsLeveledItem(const BSScrapArray<CALCED_OBJECT>& a
             ForEachInventoryItem(findOutfit);
             if (!findOutfit.bFound)
             {
-                spExtra = new ExtraDataList();
-                spExtra->SetOutfitItemExtra(apOutfit);
+                spnewExtra = new ExtraDataList();
+                spnewExtra->SetOutfitItemExtra(apOutfit);
                 if (!arObjects[i].ItemExtra.IsDefault())
-                    arObjects[i].ItemExtra.AddToExtraDataList(spExtra, arObjects[i].pObject);
+                    arObjects[i].ItemExtra.AddToExtraDataList(spnewExtra, arObjects[i].pObject);
                 if (arObjects[i].pOverrideName)
-                    spExtra->SetOverrideName(arObjects[i].pOverrideName);
-                AddInventoryItem(arObjects[i].pObject, spExtra, 1, 0, &arObjects[i].InstanceFilter, 0);
+                    spnewExtra->SetOverrideName(arObjects[i].pOverrideName);
+                AddInventoryItem(arObjects[i].pObject, spnewExtra, 1, 0, &arObjects[i].InstanceFilter, 0);
             }
         }
         else
         {
-            spExtra = new ExtraDataList();
-            spExtra->SetLeveledItem(aiLevItemFormID);
+            spnewExtra = new ExtraDataList();
+            spnewExtra->SetLeveledItem(aiLevItemFormID);
             if (!arObjects[i].ItemExtra.IsDefault())
-                arObjects[i].ItemExtra.AddToExtraDataList(spExtra, arObjects[i].pObject);
+                arObjects[i].ItemExtra.AddToExtraDataList(spnewExtra, arObjects[i].pObject);
             if (arObjects[i].pOverrideName)
-                spExtra->SetOverrideName(arObjects[i].pOverrideName);
-            AddInventoryItem(arObjects[i].pObject, spExtra, arObjects[i].iCount, 0, &arObjects[i].InstanceFilter, 0);
+                spnewExtra->SetOverrideName(arObjects[i].pOverrideName);
+            AddInventoryItem(arObjects[i].pObject, spnewExtra, arObjects[i].iCount, 0, &arObjects[i].InstanceFilter, 0);
         }
     }
 

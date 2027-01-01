@@ -255,17 +255,17 @@ bool CombatGroup::FindSearchLocation(Actor* apMember, unsigned int auiMinPriorit
     bool bFound = false;
     if (afMinTime < afMaxTime)
     {
-        CombatController* pCombatController = apMember->pCombatController;
+        CombatController* pcombatController = apMember->pCombatController;
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hmember = apMember->GetActorHandle();
         const float fmemberRadius = apMember->GetRadius();
-        const float fSpeed = CombatPath::CalculateSpeed(apMember, CombatPath::SPEED_RUN);
+        const float fspeed = CombatPath::CalculateSpeed(apMember, CombatPath::SPEED_RUN);
         float fBestScore = pCombatSearchLocationPriorityScoreArray[auiMinPriority]->uValue.f;
-        unsigned int uiBestIndex = -1;
+        unsigned int uicurrentIndex = -1;
 
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
-        for (unsigned int uiIndex = 0; uiIndex < SearchLocations.QSize(); ++uiIndex)
+        for (unsigned int i = 0; i < SearchLocations.QSize(); ++i)
         {
-            const CombatSearchLocation& searchLoc = SearchLocations[uiIndex];
+            const CombatSearchLocation& searchLoc = SearchLocations[i];
             if (!searchLoc.QValid())
                 continue;
 
@@ -275,21 +275,21 @@ bool CombatGroup::FindSearchLocation(Actor* apMember, unsigned int auiMinPriorit
             if (searchLoc.QTimeStamp() < afMinTime || searchLoc.QTimeStamp() >= afMaxTime)
                 continue;
 
-            if (pCombatController && !pCombatController->CheckMovement(searchLoc.WorldLoc, searchLoc.fRadius))
+            if (pcombatController && !pcombatController->CheckMovement(searchLoc.WorldLoc, searchLoc.fRadius))
                 continue;
 
             const float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(apMember, searchLoc.WorldLoc.Point);  // Q14: the squared distance to the candidate location, kept for the bytes (695 B with it, 689 B with the distance call inlined into the threat check; the PDB lists no such local)
             if (BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CheckLocationForThreats(hmember, searchLoc.WorldLoc.Point, fmemberRadius,
-                                                       sqrtf(fDistanceSquared) / fSpeed))
+                                                       sqrtf(fDistanceSquared) / fspeed))
                 continue;
 
-            uiBestIndex = uiIndex;
+            uicurrentIndex = i;
             fBestScore = fScore;
         }
 
-        if (uiBestIndex != -1)
+        if (uicurrentIndex != -1)
         {
-            arSearchLocation = SearchLocations[uiBestIndex];
+            arSearchLocation = SearchLocations[uicurrentIndex];
             bFound = true;
         }
     }

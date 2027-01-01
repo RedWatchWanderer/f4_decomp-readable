@@ -858,18 +858,18 @@ uint32_t Find_AvoidActorInfo(int64_t arArray,uint32_t *arValue,uint32_t aiStartI
 {
   uint32_t isize;
   char value2;
-  uint32_t value3;
+  uint32_t iretIndex;
 
   isize = *(uint32_t *)(arArray + 0x18);
-  value3 = 0xffffffff;
-  while ((aiStartIndex < isize && (value3 == 0xffffffff))) {
+  iretIndex = 0xffffffff;
+  while ((aiStartIndex < isize && (iretIndex == 0xffffffff))) {
     value2 = (char)(reinterpret_cast<StoredCallback1>(arFunctor)((uint64_t)((uint64_t)aiStartIndex * 0x40 + *(int64_t *)(arArray + 8)), (uint64_t)(*arValue)));
     if (value2 != '\0') {
-      value3 = aiStartIndex;
+      iretIndex = aiStartIndex;
     }
     aiStartIndex = aiStartIndex + 1;
   }
-  return value3;
+  return iretIndex;
 }
 }   // namespace ns_Find_AvoidActorInfo
 
@@ -1490,12 +1490,12 @@ struct Array : BSScrapArrayAllocator, BSTArrayBase
 uint32_t Array::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add(const AvoidActorInfo& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(AvoidActorInfo));
-    if (index != 0xFFFFFFFF)
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(AvoidActorInfo));
+    if (iindex != 0xFFFFFFFF)
     {
-        BSTArray_ConstructItems_AvoidActorInfo_BSScrapArrayAllocator(index, 1, aValue);
+        BSTArray_ConstructItems_AvoidActorInfo_BSScrapArrayAllocator(iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add
 
@@ -1506,11 +1506,11 @@ uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvo
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_AvoidActorInfo(self, callResult571, 1, aValue);
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    if (!(iindex == 0xffffffffu)) {
+        BSTArray_ConstructItems_AvoidActorInfo(self, iindex, 1, aValue);
     }
-    return callResult571;
+    return iindex;
 }
 
 // @f4 0x142546620  bscore/BSTArray.inl:616
@@ -1530,11 +1530,11 @@ extern void BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems(
 uint32_t Coll::BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider_2()
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
-    uint32_t r = f10.AddUninitialized(functor, iAllocSize, 0x40);
-    if (r != 0xFFFFFFFFu) {
-        BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems(this, r, 1);
+    uint32_t iindex = f10.AddUninitialized(functor, iAllocSize, 0x40);
+    if (iindex != 0xFFFFFFFFu) {
+        BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems(this, iindex, 1);
     }
-    return r;
+    return iindex;
 }
 
 // @f4 0x142546680  bscore/BSTObjectArena.h:176
@@ -1850,14 +1850,14 @@ uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
     const uint32_t value321 = isize;
     BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
     const uint32_t value461 = isize;
-    uint32_t loopValue1 = 0;
+    uint32_t i = 0;
     if (!(value461 <= 0)) {
         for (;;) {
             const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), arStream);
-            loopValue1 = (loopValue1 + 1);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(i) << 6) + value611), arStream);
+            i = (i + 1);
             const uint32_t value711 = isize;
-            if (!(loopValue1 < value711)) {
+            if (!(i < value711)) {
                 break;
             }
         }
@@ -2001,10 +2001,10 @@ void* PoolAlloc(Pool* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x1c;
-    return result;
+    pool->pCurrAddPos = presult + 0x1c;
+    return presult;
 }
 
 // @f4 0x142546c20  bscore/BSTArray.inl:451

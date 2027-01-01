@@ -361,6 +361,6 @@ FlashExplosiveIndicators::FlashExplosiveIndicators(const Scaleform::GFx::Value& 
     SubObjectsInit.initDisplayInfo.dPosX = 0.0;
     SubObjectsInit.initDisplayInfo.usSetFlags |= Scaleform::GFx::Value::DisplayInfo::FlagPosY;
     SubObjectsInit.initDisplayInfo.dPosY = 0.0;
-    for (uint32_t i = 0; i < HUDNamespace_iMaxExplosiveIndicators.uValue.u; ++i)
+    for (uint32_t uiindex = 0; uiindex < HUDNamespace_iMaxExplosiveIndicators.uValue.u; ++uiindex)
         ShaderFXObjectsA.Add(&AddChild(ExplosiveIndicatorsA, SubObjectsInit));
 }

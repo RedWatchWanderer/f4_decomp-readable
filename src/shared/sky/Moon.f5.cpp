@@ -350,15 +350,15 @@ void Moon::Update(Sky* apSky, float afSecondsPassed)
     _mm_store_ps(newSunRot.m_pEntry[2].m_pt, kRow2);
     float fGlare = Sun_fSunAlphaTransTime.Float() * 0.5f;
     float fSunX = Sun_fSunXExtreme.Float();
-    float fSunrise = fSunriseMid - fGlare;
-    float fSunset = fSunsetMid + fGlare;
+    float fAlphaInBegin = fSunriseMid - fGlare;
+    float fAlphaOutEnd = fSunsetMid + fGlare;
 
-    if (fSunrise < fHour && fHour < fSunset)
-        fAngle = (1.0f - (fHour - fSunrise) / (fSunset - fSunrise) * 2.0f) * fSunX;
-    else if (fHour >= fSunset)
-        fAngle = ((fHour - fSunset) / (24.0f - (fSunset - fSunrise)) * 2.0f - 1.0f) * fSunX;
-    else if (fHour <= fSunrise)
-        fAngle = ((24.0f - fSunset + fHour) / (24.0f - (fSunset - fSunrise)) * 2.0f - 1.0f) * fSunX;
+    if (fAlphaInBegin < fHour && fHour < fAlphaOutEnd)
+        fAngle = (1.0f - (fHour - fAlphaInBegin) / (fAlphaOutEnd - fAlphaInBegin) * 2.0f) * fSunX;
+    else if (fHour >= fAlphaOutEnd)
+        fAngle = ((fHour - fAlphaOutEnd) / (24.0f - (fAlphaOutEnd - fAlphaInBegin)) * 2.0f - 1.0f) * fSunX;
+    else if (fHour <= fAlphaInBegin)
+        fAngle = ((24.0f - fAlphaOutEnd + fHour) / (24.0f - (fAlphaOutEnd - fAlphaInBegin)) * 2.0f - 1.0f) * fSunX;
 
     NiPoint3 kDir(fAngle, Sun_fSunYExtreme.Float(), fabsf(fSunX) - fabsf(fAngle));
     kDir.Unitize();
@@ -366,16 +366,16 @@ void Moon::Update(Sky* apSky, float afSecondsPassed)
 
     // L0468, L0563: the two paths share the clamp, but only sunset uses the ratio helper.
     float fMoonAlpha;
-    if (fHour >= fSunset + fGlare * fAngleFadeStart)
+    if (fHour >= fAlphaOutEnd + fGlare * fAngleFadeStart)
     {
-        fMoonAlpha = FadeRatio(fHour, fSunset + fGlare * fAngleFadeStart,
-            fSunset + fGlare * fAngleFadeEnd);
+        fMoonAlpha = FadeRatio(fHour, fAlphaOutEnd + fGlare * fAngleFadeStart,
+            fAlphaOutEnd + fGlare * fAngleFadeEnd);
         goto fadeDone;
     }
-    if (fHour <= fSunrise - fGlare * fAngleFadeStart)
+    if (fHour <= fAlphaInBegin - fGlare * fAngleFadeStart)
     {
-        fMoonAlpha = Fade((fHour - (fSunrise - fGlare * fAngleFadeStart)) /
-            ((fSunrise - fGlare * fAngleFadeEnd) - (fSunrise - fGlare * fAngleFadeStart)));
+        fMoonAlpha = Fade((fHour - (fAlphaInBegin - fGlare * fAngleFadeStart)) /
+            ((fAlphaInBegin - fGlare * fAngleFadeEnd) - (fAlphaInBegin - fGlare * fAngleFadeStart)));
         goto fadeDone;
     }
     fMoonAlpha = 0.0f;
@@ -419,10 +419,10 @@ fadeDone:
             if (spMoonMesh->spShaderProperty &&
                 spMoonMesh->spShaderProperty->GetRTTI() == &BSSkyShaderProperty_ms_RTTI)
             {
-                BSSkyShaderProperty* pShaderProperty = spMoonMesh->spShaderProperty;
-                if (pShaderProperty)
+                BSSkyShaderProperty* pshadeProperty = spMoonMesh->spShaderProperty;
+                if (pshadeProperty)
                 {
-                    pShaderProperty->kBlendColor = NiColorA(apSky->SkyColor[16].r, apSky->SkyColor[16].g, apSky->SkyColor[16].b, fMoonAlpha);
+                    pshadeProperty->kBlendColor = NiColorA(apSky->SkyColor[16].r, apSky->SkyColor[16].g, apSky->SkyColor[16].b, fMoonAlpha);
                 }
             }
         }

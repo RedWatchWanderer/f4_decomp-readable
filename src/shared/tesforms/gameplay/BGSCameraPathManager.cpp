@@ -322,11 +322,11 @@ void BGSCameraPathManager::BGSCameraPathManager_InitLoadedPaths()
     const uint32_t isize = LoadedPathArray.m_usSize;
     for (uint32_t index = 0; index < isize; ++index)
     {
-        BGSCameraPath* shot = LoadedPathArray.m_pBase[index];
-        if (shot && !shot->IsInitialized())
+        BGSCameraPath* ppath = LoadedPathArray.m_pBase[index];
+        if (ppath && !ppath->IsInitialized())
         {
-            TESForm_InitItem(shot);
-            if (!BGSCameraPath_InitParents(shot, false))
+            TESForm_InitItem(ppath);
+            if (!BGSCameraPath_InitParents(ppath, false))
                 continue;
         }
         LoadedPathArray.ClearAt(index);
@@ -476,7 +476,7 @@ bool BGSCameraPath_GetAllowNoShots(const BGSCameraPath* path);
 BGSCameraPath* BGSCameraPathManager::GetCameraPathToPlay(CameraTarget* apActionRef, CameraContext* apTargetRef, uint32_t* afMaxTime)
 {
     pEvaluatingActionRef = apActionRef;
-    BGSCameraPath* selected = nullptr;
+    BGSCameraPath* pretpath = nullptr;
     if (apActionRef)
     {
         const uint32_t icount = PathArray_m_uiSize;
@@ -486,24 +486,24 @@ BGSCameraPath* BGSCameraPathManager::GetCameraPathToPlay(CameraTarget* apActionR
             BGSCameraPath* ppath = NiFormArray_GetFormAt(this, i);
             if (ppath)
             {
-                selected = BGSCameraPath_GetCameraPathToPlay(ppath, apActionRef, apTargetRef);
+                pretpath = BGSCameraPath_GetCameraPathToPlay(ppath, apActionRef, apTargetRef);
             }
-            if (selected)
+            if (pretpath)
             {
                 searching = false;
             }
         }
-        if (selected && BGSCameraPath_GetAllowNoShots(selected) && (selected->previousPath || selected->parentPath))
+        if (pretpath && BGSCameraPath_GetAllowNoShots(pretpath) && (pretpath->previousPath || pretpath->parentPath))
         {
-            selected = nullptr;
+            pretpath = nullptr;
         }
     }
-    if (!selected)
+    if (!pretpath)
     {
         *afMaxTime = 0;
     }
     pEvaluatingActionRef = nullptr;
-    return selected;
+    return pretpath;
 }
 }   // namespace ns_BGSCameraPathManager_GetCameraPathToPlay
 

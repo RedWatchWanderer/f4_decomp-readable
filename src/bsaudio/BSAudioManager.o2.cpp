@@ -649,9 +649,9 @@ template<>
 // src: PC_PDB_2019 0x141ae3070
 void BSTArray<PendingAudioIO, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    PendingAudioIO* next = static_cast<PendingAudioIO*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~PendingAudioIO();
+    PendingAudioIO* ploc = static_cast<PendingAudioIO*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~PendingAudioIO();
 }
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_DestructItems
 
@@ -876,21 +876,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSAudioManager_9(BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_10
 
@@ -913,21 +913,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSAudioManager_10(BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_11
 
@@ -950,21 +950,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSAudioManager_11(BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_12
 
@@ -987,21 +987,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_12(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_13
 
@@ -1024,21 +1024,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_13(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_14
 
@@ -1061,21 +1061,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_14(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_15
 
@@ -1101,24 +1101,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager_2(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* result = NULL;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager_2
 
@@ -1134,21 +1134,21 @@ struct HashTable {
 };
 
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_15(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_16
 
@@ -1164,21 +1164,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSISoundOutputModel_float(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSISoundOutputModel_float
 
@@ -1199,20 +1199,20 @@ struct BSTScatterTableKernel_GetAt_BSAudioManager_16_Table {
 // Finds the entry holding the key in the hash chain selected by the hash, or null.
 BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* BSTScatterTableKernel_GetAt_BSAudioManager_16(BSTScatterTableKernel_GetAt_BSAudioManager_16_Table* table, BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* entries, uint32_t hash, const uint64_t* key)
 {
-    BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* result = 0;
+    BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* presult = 0;
     if (entries) {
-        BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* entry = &entries[(table->uiSize - 1) & hash];
-        if (entry && entry->pNext) {
+        BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* pentry = &entries[(table->uiSize - 1) & hash];
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *key) {
-                    result = entry;
+                if (pentry->Key == *key) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x141ae3920  bscore/BSTScatterTable.h:301
@@ -1227,21 +1227,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSAudioManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSAudioManager_2
 
@@ -1267,20 +1267,20 @@ struct ScatterTableBase {
 ScatterEntry* ScatterTableBase::FindEntry(ScatterEntry* apTable, uint32_t aHashValue,
                                                             const uint32_t& aKey)
 {
-    ScatterEntry* result = 0;
+    ScatterEntry* presult = 0;
     if (apTable) {
-        ScatterEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        ScatterEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == aKey) {
-                    result = entry;
+                if (pentry->Key == aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_18
 
@@ -3012,10 +3012,10 @@ template <class T, class Allocator>
 bool BSTArray<T, Allocator>::Insert(uint32_t aiIndex, T&& amValue)
 {
     BSTArrayAllocatorFunctor<Allocator> functor(this);
-    bool inserted = this->BSTArrayBase_InsertUninitialized(functor, this->data, this->capacity, aiIndex, sizeof(T));
-    if (inserted)
+    bool bres = this->BSTArrayBase_InsertUninitialized(functor, this->data, this->capacity, aiIndex, sizeof(T));
+    if (bres)
         new (static_cast<T*>(this->data) + aiIndex) T(static_cast<T&&>(amValue));
-    return inserted;
+    return bres;
 }
 
 template bool BSTArray<uint32_t, BSScrapArrayAllocator>::Insert(uint32_t aiIndex, uint32_t&& amValue);
@@ -3852,19 +3852,19 @@ void BSTScatterTableBase_Rehash_BSGameSound(Table_BSTScatterTableBase_Rehash_BSG
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSGameSound_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_BSGameSound_ptr), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_unsigned_int_BSGameSound_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSGameSound_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BSGameSound_ptr), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -3931,19 +3931,19 @@ void BSTScatterTableBase_Rehash_BSMultisound(Table_BSTScatterTableBase_Rehash_BS
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSMultisound_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_BSMultisound_ptr), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_unsigned_int_BSMultisound_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSMultisound_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BSMultisound_ptr), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4010,19 +4010,19 @@ void BSTScatterTableBase_Rehash_BSSoundInfo(Table_BSTScatterTableBase_Rehash_BSS
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BSSoundInfo_ptr), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4090,19 +4090,19 @@ void BSTScatterTableBase_Rehash_SndCallbackEntry(Table_BSTScatterTableBase_Rehas
 {
     unsigned int uioldsize = table->capacity;
     Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* entries = (Entry_BSTScatterTableBase_Rehash_SndCallbackEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_SndCallbackEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* entries = (Entry_BSTScatterTableBase_Rehash_SndCallbackEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_SndCallbackEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4169,19 +4169,19 @@ void BSTScatterTableBase_Rehash_CategoryChangeCrossfade(Table_BSTScatterTableBas
 {
     unsigned int uioldsize = table->capacity;
     Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* entries = (Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* entries = (Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4248,19 +4248,19 @@ void BSTScatterTableBase_Rehash_SyncedSeekInfo(Table_BSTScatterTableBase_Rehash_
 {
     unsigned int uioldsize = table->capacity;
     Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* entries = (Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* entries = (Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4327,19 +4327,19 @@ void BSTScatterTableBase_Rehash_VolumeFadeDesc(Table_BSTScatterTableBase_Rehash_
 {
     unsigned int uioldsize = table->capacity;
     Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* entries = (Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* entries = (Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4406,19 +4406,19 @@ void BSTScatterTableBase_Rehash_NiPointer_NiAVObject(Table_BSTScatterTableBase_R
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* entries = (BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* entries = (BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4480,19 +4480,19 @@ void BSTScatterTableBase_Rehash_BSISoundCategory(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	ScatterEntry* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(ScatterEntry), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		ScatterEntry* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -4553,19 +4553,19 @@ void BSTScatterTableBase_Rehash_BSISoundOutputModel_float(BSTScatterTableBase* t
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_BSISoundOutputModel_ptr_float* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_BSISoundOutputModel_ptr_float* entries = static_cast<BSTScatterTableEntry_BSISoundOutputModel_ptr_float*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSISoundOutputModel_ptr_float), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSISoundOutputModel_ptr_float), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_BSISoundOutputModel_ptr_float* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -4626,19 +4626,19 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSISoundOutputModel(BSTScatterTableBa
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* entries = static_cast<BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_NiAVObject_ptr_BSISoundOutputModel_ptr* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -4702,18 +4702,18 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_NiPoint3()
 {
     uint32_t oldCapacity = uiSize;
     BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* poldTable = pTable;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* newEntries = static_cast<BSTScatterTableEntry_NiAVObject_ptr_NiPoint3*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3) * newCapacity, 0, false));
-    uiSize = newCapacity;
-    uiFree = newCapacity;
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSTScatterTableEntry_NiAVObject_ptr_NiPoint3) * uinewsize, 0, false));
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCapacity;
+    uiLastFree = uinewsize;
     if (newEntries) {
         BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entry = newEntries;
-        uint32_t remaining = newCapacity;
+        uint32_t remaining = uinewsize;
         while (remaining) {
             entry->pNext = 0;
             ++entry;
@@ -4722,9 +4722,9 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_NiPoint3()
     }
     if (poldTable) {
         BSTScatterTableEntry_NiAVObject_ptr_NiPoint3* entry = poldTable;
-        uint32_t remaining = oldCapacity;
-        while (remaining) {
-            --remaining;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
             if (entry->pNext) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(hash, entry->Key, 0);
@@ -4778,19 +4778,19 @@ void BSTScatterTableBase_Rehash_BSISoundCategoryUtils(Table_BSTScatterTableBase_
 {
     unsigned int uioldsize = table->capacity;
     Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* entries = (Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* entries = (Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -6027,9 +6027,9 @@ void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray* sel
     BSTArray* raw = self;
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
-    uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
+    uint32_t iitemsToMove = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_PendingAudioIO_BSTArrayHeapAllocator_DestructItems(self, aiIndex, aiHowMany);
-    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x40);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - iitemsToMove, iitemsToMove, 0x40);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint

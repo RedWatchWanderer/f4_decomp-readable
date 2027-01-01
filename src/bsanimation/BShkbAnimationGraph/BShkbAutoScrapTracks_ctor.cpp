@@ -106,21 +106,21 @@ BShkbAutoScrapTracks* BShkbAutoScrapTracks_ctor(BShkbAutoScrapTracks* self, cons
         arCharacter.m_ragdollInterface ? (hkInt16)arCharacter.m_ragdollInterface->getSkeleton()->m_bones.getSize() : 0;
     const int numVariables = hkbBehaviorGraph_getNumAttributes(&arGraph);
     int numBones = 0;
-    int numFloatSlots = 0;
+    int inumFloatSlots = 0;
     if (arCharacter.m_setup && arCharacter.m_setup->m_animationSkeleton) {
         numBones = arCharacter.m_setup->m_animationSkeleton->m_bones.getSize();
-        numFloatSlots = arCharacter.m_setup->m_animationSkeleton->m_floatSlots.getSize();
+        inumFloatSlots = arCharacter.m_setup->m_animationSkeleton->m_floatSlots.getSize();
     }
     hkLocalBuffer<hkbGeneratorOutputUtils::TrackInfo> trackInfos(hkbGeneratorOutput::NUM_TRACKS);
-    hkbGeneratorOutputUtils::initTrackInfos(numBones, numRagdollBones, numVariables, 0, numFloatSlots,
+    hkbGeneratorOutputUtils::initTrackInfos(numBones, numRagdollBones, numVariables, 0, inumFloatSlots,
                                             hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin());
     const int inumTrackBytes =
         hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(hkbGeneratorOutput::NUM_TRACKS, trackInfos.begin());
-    const int numQuads = inumTrackBytes >> 4;
+    const int inumVectorTracks = inumTrackBytes >> 4;
     if (!pWorkingMemory) {
         self->bBorrowedMemory = false;
-        ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
-        self->pScrapTracks = static_cast<hkbGeneratorOutput::Tracks*>(pHeap->Allocate(sizeof(hkVector4f) * numQuads, 16));
+        ScrapHeap* pscrap = MemoryManager::Instance().GetThreadScrapHeap();
+        self->pScrapTracks = static_cast<hkbGeneratorOutput::Tracks*>(pscrap->Allocate(sizeof(hkVector4f) * inumVectorTracks, 16));
     } else {
         self->pScrapTracks = static_cast<hkbGeneratorOutput::Tracks*>(pWorkingMemory);
         self->bBorrowedMemory = true;

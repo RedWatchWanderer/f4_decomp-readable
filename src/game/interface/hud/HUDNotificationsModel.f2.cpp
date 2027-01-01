@@ -461,14 +461,14 @@ private:
 
 // src: PC_PDB_2019 0x140a664d0
 void HUDNotificationsModel::UpdateDisplayTimers(unsigned int aMinTime, unsigned int aMaxTime) {
-    bool bHasMore = NotificationsA.size() > 1;
+    bool haveMoreNotifications = NotificationsA.size() > 1;
     const nsHUDTypes::NotificationInfo& rFront = NotificationsA[0];
     bool hasSyncedXP = rFront.kSyncedXP.bHasValue;
 
     if (!DisplayTimer.IsRunning()) {
-        DisplayTimer.Start(bHasMore ? aMaxTime : aMinTime);
+        DisplayTimer.Start(haveMoreNotifications ? aMaxTime : aMinTime);
     } else if (DisplayTimer.IsCountingDown()) {
-        if (!bHasMore && DisplayTimer.GetElapsedMS() > aMinTime) {
+        if (!haveMoreNotifications && DisplayTimer.GetElapsedMS() > aMinTime) {
             DisplayTimer.ForceExpire();
         } else {
             DisplayTimer.Update(appTimer_fRealTimeDelta);
@@ -614,17 +614,17 @@ void HUDNotificationsModel::UpdateExperienceMeter() {
     if (HUDNotificationsModel_CanDisplayXPChange(this, update)) {
       if (BSTValueEventSource_ExperienceMeterDisplayEvent_QHasValue(&ExperienceDisplayData)) {
         float previous = ExperienceDisplayData.OptionalValue.value.progress;
-        float next =
+        float newProgress =
             Clamp(ExperienceDisplayData.OptionalValue.value.progress +
                       fXPAnimSpeed.uValue.f,
                   update->InitialLevelProgress, update->FinalLevelProgress);
         unsigned points =
-            static_cast<unsigned>(RoundPoints(ExperienceModelData_ConvertProgressToExperience(update, next)));
-        ExperienceMeterDisplayData newData(points, next,
-                                           previous < 1 && next >= 1,
+            static_cast<unsigned>(RoundPoints(ExperienceModelData_ConvertProgressToExperience(update, newProgress)));
+        ExperienceMeterDisplayData newData(points, newProgress,
+                                           previous < 1 && newProgress >= 1,
                                            update->ChangeData.SyncedXP);
         BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent(&ExperienceDisplayData, newData);
-        if (next == update->FinalLevelProgress)
+        if (newProgress == update->FinalLevelProgress)
           HUDNotificationsModel_OnExperienceRollupComplete(this);
       } else {
         if (!ExperienceSoundDelayTimer.Running())

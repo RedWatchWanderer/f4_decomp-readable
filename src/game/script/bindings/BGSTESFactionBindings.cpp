@@ -2633,9 +2633,9 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBin
     ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
-    ScriptObject* target = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
-    if (target)
-        apStub(apVM, auiStackID, target);
+    ScriptObject* self = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         invoked = false;
 
@@ -2674,9 +2674,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, uint32_
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, uint32_t p1, bool p2, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2);
+    void* self = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -2759,9 +2759,9 @@ bool Variable::BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(Native
 	VirtualMachine* apVM, uint32_t auiStackID, BSScript_Variable& arRetValue)
 {
 	bool succeeded = true;
-	BoundObject* object = BSScript_TypeTraits_TESFaction_ExtractFromVariable(apVM);
-	if (object)
-		apStub(apVM, auiStackID, object, p1);
+	BoundObject* self = BSScript_TypeTraits_TESFaction_ExtractFromVariable(apVM);
+	if (self)
+		apStub(apVM, auiStackID, self, p1);
 	else
 		succeeded = false;
 
@@ -2855,9 +2855,9 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_TESFaction(ItemSource* arSelf
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2, p3);
+    Item* self = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -2943,9 +2943,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -3031,9 +3031,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());

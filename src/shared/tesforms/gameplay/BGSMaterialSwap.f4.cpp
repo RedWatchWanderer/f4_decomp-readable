@@ -199,30 +199,30 @@ void Unknown::BGSMaterialSwap_ModMaterialSwaps(const Unknown_Event& event)
     Unknown_Form* form = event.form;
     if (form && form->formType == 0x91) {
         Unknown_ContextScope scope(0x57);
-        Unknown_List* list = Unk50();
-        if (!list && (event.flags & 0x1800) != 0x800) {
+        Unknown_List* pswapA = Unk50();
+        if (!pswapA && (event.flags & 0x1800) != 0x800) {
             Unk60();
-            list = Unk50();
+            pswapA = Unk50();
         }
-        if (list) {
+        if (pswapA) {
         switch (int(event.flags >> 11 & 3)) {
         case 1:
-            for (Unknown_Iterator it = list->begin(); it.pos != list->end().pos;) {
+            for (Unknown_Iterator it = pswapA->begin(); it.pos != pswapA->end().pos;) {
                 if (*it.pos == form) {
-                    it = list->Erase(it);
+                    it = pswapA->Erase(it);
                 } else {
                     ++it.pos;
                 }
             }
             break;
         case 0:
-            list->Clear();
+            pswapA->Clear();
             // fall through
         case 2: {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&list->allocator);
-            uint32_t index = list->base.AddUninitialized(functor, list->allocator.capacity, sizeof(Unknown_Form*));
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&pswapA->allocator);
+            uint32_t index = pswapA->base.AddUninitialized(functor, pswapA->allocator.capacity, sizeof(Unknown_Form*));
             if (index != 0xFFFFFFFF) {
-                Unknown_Form** slot = &list->Data()[index];
+                Unknown_Form** slot = &pswapA->Data()[index];
                 if (slot) {
                     *slot = form;
                 }
@@ -232,7 +232,7 @@ void Unknown::BGSMaterialSwap_ModMaterialSwaps(const Unknown_Event& event)
         default:
             break;
         }
-        if (list->base.size == 0) {
+        if (pswapA->base.size == 0) {
             Unk58();
         }
         }
@@ -343,9 +343,9 @@ public:
 // src: PC_PDB_2019 0x1402d6f00
 BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(const BSFixedString& arcBasePattern, const BGSMaterialSwap::Entry& arkData) const
 {
-    const char* pcBaseText = arcBase.QString();
+    const char* pbase = arcBase.QString();
 
-    if (arcBasePattern.QLength() != 0 && WildCard::Match(pcBaseText, arcBasePattern.QString(), 0))
+    if (arcBasePattern.QLength() != 0 && WildCard::Match(pbase, arcBasePattern.QString(), 0))
     {
         if (strchr(arkData.cSwapMaterial.QString(), '*') == nullptr)
         {
@@ -375,20 +375,20 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
                     *ppToken = nullptr;
             }
 
-            char* token = strtok_s(cbasePatternText, delim, &pnextTok);
+            char* ptok = strtok_s(cbasePatternText, delim, &pnextTok);
 
-            while (token != nullptr)
+            while (ptok != nullptr)
             {
-                if (token == nullptr)
+                if (ptok == nullptr)
                     break;
 
-                size_t tokenLen = strlen(token);
+                size_t tokenLen = strlen(ptok);
                 char* tokenCopy = static_cast<char*>(MemoryManager::Instance().Allocate(tokenLen + 1, 0, false));
-                FormatTextBuffer(tokenCopy, tokenLen + 1, token);
+                FormatTextBuffer(tokenCopy, tokenLen + 1, ptok);
                 basePatternTokensA.Add(tokenCopy);
 
-                token = strtok_s(nullptr, delim, &pnextTok);
-                if (token == nullptr && !bTrailingStar)
+                ptok = strtok_s(nullptr, delim, &pnextTok);
+                if (ptok == nullptr && !bTrailingStar)
                     break;
 
                 if (const char** ppToken = basePatternTokensA.AddNew())
@@ -405,45 +405,45 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
                     *ppToken = nullptr;
             }
 
-            token = strtok_s(cswapText, delim, &pnextTok);
+            ptok = strtok_s(cswapText, delim, &pnextTok);
 
-            while (token != nullptr)
+            while (ptok != nullptr)
             {
-                if (token == nullptr)
+                if (ptok == nullptr)
                     break;
 
-                size_t tokenLen = strlen(token);
+                size_t tokenLen = strlen(ptok);
                 char* tokenCopy = static_cast<char*>(MemoryManager::Instance().Allocate(tokenLen + 1, 0, false));
-                FormatTextBuffer(tokenCopy, tokenLen + 1, token);
+                FormatTextBuffer(tokenCopy, tokenLen + 1, ptok);
                 swapPatternTokensA.Add(tokenCopy);
 
-                token = strtok_s(nullptr, delim, &pnextTok);
-                if (token == nullptr && !bTrailingStar)
+                ptok = strtok_s(nullptr, delim, &pnextTok);
+                if (ptok == nullptr && !bTrailingStar)
                     break;
 
                 if (const char** ppToken = swapPatternTokensA.AddNew())
                     *ppToken = nullptr;
             }
 
-            bool bMismatch = false;
+            bool bfail = false;
             cswapText[0] = '\0';
 
-            for (uint32_t i = 0; !bMismatch && i < basePatternTokensA.size; ++i)
+            for (uint32_t i = 0; !bfail && i < basePatternTokensA.size; ++i)
             {
                 const char* baseToken = basePatternTokensA[i];
 
                 if (baseToken != nullptr)
                 {
-                    if (BSstristr(pcBaseText, baseToken) == pcBaseText)
+                    if (BSstristr(pbase, baseToken) == pbase)
                     {
                         if (i < swapPatternTokensA.size)
                             strcat_s(cswapText, 260, swapPatternTokensA[i]);
 
-                        pcBaseText += strlen(baseToken);
+                        pbase += strlen(baseToken);
                     }
                     else
                     {
-                        bMismatch = true;
+                        bfail = true;
                     }
                 }
                 else
@@ -454,27 +454,27 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
                     {
                         // Q14: the next token read into a named local first (sets the registers of this load)
                         const char* nextToken = basePatternTokensA[i + 1];
-                        found = BSstristr(pcBaseText, nextToken);
+                        found = BSstristr(pbase, nextToken);
                         if (found == nullptr)
-                            bMismatch = true;
+                            bfail = true;
                     }
                     else
                     {
-                        found = pcBaseText + strlen(pcBaseText);
+                        found = pbase + strlen(pbase);
                     }
 
-                    if (!bMismatch)
+                    if (!bfail)
                     {
-                        size_t prefixLen = strlen(pcBaseText) - strlen(found);
-                        strncpy_s(ctempBuf, prefixLen + 1, pcBaseText, prefixLen);
+                        size_t prefixLen = strlen(pbase) - strlen(found);
+                        strncpy_s(ctempBuf, prefixLen + 1, pbase, prefixLen);
                         ctempBuf[prefixLen] = '\0';
                         strcat_s(cswapText, 260, ctempBuf);
-                        pcBaseText = found;
+                        pbase = found;
                     }
                 }
             }
 
-            if (!bMismatch)
+            if (!bfail)
             {
                 if (swapPatternTokensA.size == basePatternTokensA.size + 1)
                     strcat_s(cswapText, 260, swapPatternTokensA[swapPatternTokensA.size - 1]);

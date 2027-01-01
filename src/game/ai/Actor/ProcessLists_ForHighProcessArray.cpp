@@ -256,8 +256,8 @@ void ProcessLists::ForHighProcessArray<FindActorsToRespondToCrimeinHighListVisit
     // answers true, so no test is left, but the flag is what gives the game's code (the same form matches the
     // instances of this template at 0x1413bc0c0, 0x140c5bce0 and 0x141156890).
     bool bContinue = true;
-    for (uint32_t uiIndex = 0; uiIndex < HighActorHandleArray.size && bContinue; ++uiIndex)
+    for (uint32_t j = 0; j < HighActorHandleArray.size && bContinue; ++j)
     {
-        bContinue = aVisitor(static_cast<const ActorHandle*>(HighActorHandleArray.data)[uiIndex]);
+        bContinue = aVisitor(static_cast<const ActorHandle*>(HighActorHandleArray.data)[j]);
     }
 }

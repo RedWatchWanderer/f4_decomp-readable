@@ -468,14 +468,14 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* apItemActivated, TESObjectREF
     AutoMemContext memContext(MEM_CONTEXT_FORM_ACTIVATE, false, nullptr, 0);
     bool result = false;
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(false, true);
-    Actor* actor = apActionRef ? apActionRef->AsActor() : nullptr;
-    if (apItemActivated && actor) {
+    Actor* pactor = apActionRef ? apActionRef->AsActor() : nullptr;
+    if (apItemActivated && pactor) {
         if (!apItemActivated->IsHarvested() && pProduceItem) {
             result = true;
-            bool isPlayer = actor == TESObjectREFR_pPlayerRefr;
-            bool isCommanded = PlayerCharacter::GetSingleton()->GetActorDoingPlayerCommand() == actor;
+            bool bplayer = pactor == TESObjectREFR_pPlayerRefr;
+            bool isCommanded = PlayerCharacter::GetSingleton()->GetActorDoingPlayerCommand() == pactor;
             BGSSoundDescriptorForm* harvestSound = nullptr;
-            if (isPlayer || isCommanded) {
+            if (bplayer || isCommanded) {
                 if (pHarvestSound) {
                     harvestSound = pHarvestSound;
                 } else if (BGSPickupPutdownSounds::GetPickupSound(pProduceItem, false)) {
@@ -485,50 +485,50 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* apItemActivated, TESObjectREF
                     if (defaultSound)
                         harvestSound = reinterpret_cast<BGSSoundDescriptorForm*>(defaultSound);
                 }
-                if (isPlayer) {
+                if (bplayer) {
                     PickRefStateChangedEvent pickEvent = { true, true };
                     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
                         BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent) BSTGlobalEvent::EventSource<PickRefStateChangedEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
                     BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->source.Notify(pickEvent);
                 }
-                TESHarvestEvent::ItemHarvested harvestEvent = { pProduceItem, apItemActivated, actor };
+                TESHarvestEvent::ItemHarvested harvestEvent = { pProduceItem, apItemActivated, pactor };
                 TESHarvestEvent_QEventSource()->Notify(harvestEvent);
             }
             {
                 TESBoundObject* produceItem = pProduceItem;
                 float fharvestCount = 1.0f;
-                BGSObjectInstance objInstance(produceItem, nullptr);
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_HARVEST_COUNT, actor, &objInstance, &fharvestCount);
+                BGSObjectInstance itemInstance(produceItem, nullptr);
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_HARVEST_COUNT, pactor, &itemInstance, &fharvestCount);
                 int wholeCount = static_cast<int>(fharvestCount);
                 unsigned short harvestCount = static_cast<unsigned short>(wholeCount + (fharvestCount - static_cast<float>(wholeCount) >= 0.5f));
                 if (produceItem->cFormType == LVLI_ID) {
                     BSScrapArray<CALCED_OBJECT> calcobjA(16);
                     static_cast<TESLevItem*>(produceItem)->CalculateCurrentFormList(PlayerCharacter::GetSingleton()->GetLevel(), harvestCount, calcobjA, DEFAULT,
                                                                                      true, nullptr, nullptr);
-                    actor->AddCalcedObjectsToInventory(calcobjA, true, nullptr);
-                    if (isPlayer) {
-                        for (uint32_t index = 0; index < calcobjA.size; ++index) {
+                    pactor->AddCalcedObjectsToInventory(calcobjA, true, nullptr);
+                    if (bplayer) {
+                        for (uint32_t i = 0; i < calcobjA.size; ++i) {
                             UIUtils::PlayMenuSound(harvestSound, true);
                             // Q14: the entry's byte offset is kept in its own variable (both reads index the buffer by it).
-                            uint64_t offset = index * sizeof(CALCED_OBJECT);
-                            BGSObjectInstance itemInstance(calcobjA.QItemAt(offset).pForm, nullptr);
+                            uint64_t offset = i * sizeof(CALCED_OBJECT);
+                            BGSObjectInstance objInstance(calcobjA.QItemAt(offset).pForm, nullptr);
                             if (!apItemActivated->IsAnOwner(PlayerCharacter::GetSingleton(), true, false) && !apItemActivated->spExtraList->GetOwnedNoCrime())
-                                PlayerCharacter::GetSingleton()->StealAlarm(apItemActivated, &itemInstance, calcobjA.QItemAt(offset).iCount, 0, apItemActivated->GetOwner(), false);
+                                PlayerCharacter::GetSingleton()->StealAlarm(apItemActivated, &objInstance, calcobjA.QItemAt(offset).iCount, 0, apItemActivated->GetOwner(), false);
                         }
                     }
                 } else {
                     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spnewExtra;
-                    if ((isPlayer || isCommanded) && !apItemActivated->IsAnOwner(PlayerCharacter::GetSingleton(), true, false) &&
+                    if ((bplayer || isCommanded) && !apItemActivated->IsAnOwner(PlayerCharacter::GetSingleton(), true, false) &&
                         !apItemActivated->spExtraList->GetOwnedNoCrime()) {
                         spnewExtra = new ExtraDataList;
                         spnewExtra->SetOwnership(apItemActivated->GetOwner(), false);
-                        actor->AddBoundObjectItem(produceItem, spnewExtra, harvestCount, nullptr);
-                        BGSObjectInstance stolenInstance(produceItem, spnewExtra->GetInstanceData());
-                        PlayerCharacter::GetSingleton()->StealAlarm(apItemActivated, &stolenInstance, harvestCount, 0, apItemActivated->GetOwner(), true);
+                        pactor->AddBoundObjectItem(produceItem, spnewExtra, harvestCount, nullptr);
+                        BGSObjectInstance objInstance(produceItem, spnewExtra->GetInstanceData());
+                        PlayerCharacter::GetSingleton()->StealAlarm(apItemActivated, &objInstance, harvestCount, 0, apItemActivated->GetOwner(), true);
                     } else {
-                        actor->AddBoundObjectItem(produceItem, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(), harvestCount, nullptr);
+                        pactor->AddBoundObjectItem(produceItem, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(), harvestCount, nullptr);
                     }
-                    if (isPlayer)
+                    if (bplayer)
                         UIUtils::PlayMenuSound(harvestSound, true);
                 }
                 apItemActivated->AddChange(0x200000);

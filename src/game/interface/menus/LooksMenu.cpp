@@ -973,8 +973,8 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType aeType, const uin
 {
     const BGSHeadPart::HeadPartType requestedType = aeType;
     const uint32_t requestedIndex = aNewIndex;
-    const uint32_t previousPart = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(requestedType);
-    if (requestedIndex != previousPart) {
+    const uint32_t current = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(requestedType);
+    if (requestedIndex != current) {
         const AIProcess* process = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->editedActor->currentProcess;
         const uint32_t pendingQueue = QueuedSave_Type != kApplyHeadPartsImmediately;
         if (process->QFaceGenLoadPending() || pendingQueue) {
@@ -986,7 +986,7 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType aeType, const uin
             LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetHeadPart(requestedType, requestedIndex);
         }
     }
-    return requestedIndex != previousPart;
+    return requestedIndex != current;
 }
 }   // namespace ns_LooksMenu_ChangeHeadPart
 
@@ -1893,17 +1893,17 @@ struct BSTScatterTableBase
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_HeadPartType(void (*aFunctor)(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *, unsigned int *), unsigned char abFreeMemory)
 {
-    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *node = this->pTable;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pentry = this->pTable;
 
-    if (node != 0) {
+    if (pentry != 0) {
         unsigned int uisize = this->uiSize;
         while (uisize != 0) {
             --uisize;
-            if (node->pNext != 0) {
-                aFunctor(node, &node->Value);
-                node->pNext = 0;
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
             }
-            ++node;
+            ++pentry;
         }
 
         if (abFreeMemory) {
@@ -1984,16 +1984,16 @@ bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunct
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -2050,7 +2050,7 @@ void bhkNPCollisionObject_GetCollisionFilterInfo(CollisionObject* object, uint32
 uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalState* visitor)
 {
     uint32_t i = 0;
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (object) {
         CollisionObject* pcolObj = *reinterpret_cast<CollisionObject**>(
             reinterpret_cast<unsigned char*>(object) + 0x100);
@@ -2069,24 +2069,24 @@ uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalStat
 
         typedef NiNode* (*AsNode)(NiAVObject*);
         AsNode* asNode = *reinterpret_cast<AsNode**>(object);
-        NiNode* node = asNode[4](object);
-        if (node) {
+        NiNode* pnode = asNode[4](object);
+        if (pnode) {
             const CollisionNodeChildren* children = reinterpret_cast<const CollisionNodeChildren*>(
-                reinterpret_cast<unsigned char*>(node) + 0x128);
-            const uint32_t count = children->extent;
-            if (count != 0) {
+                reinterpret_cast<unsigned char*>(pnode) + 0x128);
+            const uint32_t icount = children->extent;
+            if (icount != 0) {
                 do {
-                    if (result == 1) {
+                    if (econtrol == 1) {
                         break;
                     }
                     NiAVObject* child = children->entries[i];
-                    result = SetSceneCollisionFilterBit19(child, visitor);
+                    econtrol = SetSceneCollisionFilterBit19(child, visitor);
                     ++i;
-                } while (i < count);
+                } while (i < icount);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f0b5b0e1
 
@@ -2706,15 +2706,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_ChargenCharacterUpdateEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent
 
@@ -2729,15 +2729,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add
 
@@ -3570,19 +3570,19 @@ void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_He
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entries = (BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entries = (BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -3750,24 +3750,24 @@ struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool UcharArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_SetSize
 

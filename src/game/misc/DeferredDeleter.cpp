@@ -273,13 +273,13 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
             void* value9 = (value2->cFormType == 0x41 ? value2 : 0);
             if ((value2->cFormType == 0x41 ? value2 : 0) != 0)
             {
-                void* value6 = (value2->cFormType == 0x41 ? value2 : 0);
+                void* pactor = (value2->cFormType == 0x41 ? value2 : 0);
                 unsigned char result5 = Actor_IsUnique((value2->cFormType == 0x41 ? value2 : 0));
                 if (result5 != 0)
                 {
-                    TESNPC_ClearUniqueActor(value6);
+                    TESNPC_ClearUniqueActor(pactor);
                 }
-                value9 = value6;
+                value9 = pactor;
             }
             if ((((uint8_t)(value2->iFormFlags >> 14) & 1)) == 0 && (value2->m18 & 1) != 0)
             {
@@ -529,13 +529,13 @@ namespace DeferredDeleter {
 
 void Update()
 {
-    float fBudget = fDDUpdateBudgetMS_uValue_str;
+    float ffreetime = fDDUpdateBudgetMS_uValue_str;
     if (BSTSingletonImplicit<MemoryLevelManager>::QInstance().bLowMemory)
-        fBudget *= 2.0f;
+        ffreetime *= 2.0f;
     LocalDDQueueCollection* pCollection = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
     pCollection->DDQueueCollection_SendQueueUpdates();
     __int64 iStart = BSPrecisionTimer::GetTimer();
-    __int64 iBudget = (__int64)(BSPrecisionTimer_fFrequencyMS * fBudget);
+    __int64 iBudget = (__int64)(BSPrecisionTimer_fFrequencyMS * ffreetime);
     do
     {
         bool bMore = false;
@@ -1031,16 +1031,16 @@ public:
 
 bool DDQueueCollection::DDQueueCollection_PumpAllQueues()
 {
-    bool result = false;
+    bool bdidWork = false;
     IGCQueue** begin = QueuesToPumpA_iSize == 0 ? 0 : QueuesToPumpA_pBuffer;
     IGCQueue** end = QueuesToPumpA_iSize == 0 ? 0 : QueuesToPumpA_pBuffer + QueuesToPumpA_iSize;
     for (IGCQueue** element = begin; element != end; ++element)
     {
         IGCQueue* item = *element;
-        if (item->PumpQueue() || result)
-            result = true;
+        if (item->PumpQueue() || bdidWork)
+            bdidWork = true;
     }
-    return result;
+    return bdidWork;
 }
 }   // namespace ns_DDQueueCollection_PumpAllQueues
 
@@ -7312,15 +7312,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_DeferredDeleter(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_DeferredDeleter
 
@@ -9385,13 +9385,13 @@ struct CleanupQueue
 bool CleanupQueue::CleanNextItem()
 {
     BSTSmartPointer_BSAnimationGraphManager topItem = {0};
-    bool result = this->queue.QueueWithOverflow_Pop_BSAnimationGraphManager(topItem);
+    bool bretVal = this->queue.QueueWithOverflow_Pop_BSAnimationGraphManager(topItem);
     if (topItem.pPtr)
     {
         if (_InterlockedDecrement(&topItem.pPtr->uiRefCount) == 0)
             topItem.pPtr->Destroy(1);
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_AnimationQueuePolicy
 
@@ -9495,9 +9495,9 @@ int CleanupQueue_CleanNextItem_QueuedFileQueuePolicy(Object* apArg1)
 {
     NiPointer_QueuedFile topItem;
     topItem.m_pObject = 0;
-    unsigned char result = QueueWithOverflow_NiPointer_QueuedFile_64_Pop(&apArg1->m80, &topItem);
+    unsigned char bretVal = QueueWithOverflow_NiPointer_QueuedFile_64_Pop(&apArg1->m80, &topItem);
     topItem.Release();
-    return result;
+    return bretVal;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_QueuedFileQueuePolicy
 
@@ -9545,8 +9545,8 @@ public:
 bool Manager::CleanupQueue_CleanNextItem_ReferenceQueuePolicy()
 {
     uint32_t topItem = 0;
-    bool result = QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR((Source*)ItemQueue, &topItem);
-    if (result && !ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem((Table*)table, &topItem))
+    bool bretVal = QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR((Source*)ItemQueue, &topItem);
+    if (bretVal && !ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem((Table*)table, &topItem))
     {
         layout::BSPointerHandle_TESObjectREFR* entry = RingQueuePop((DshRing*)ItemPostCleanupPolicy_ItemQueue_ItemQueue_Free);
         if (entry)
@@ -9562,7 +9562,7 @@ bool Manager::CleanupQueue_CleanNextItem_ReferenceQueuePolicy()
                 *node = topItem;
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_ReferenceQueuePolicy
 
@@ -9918,9 +9918,9 @@ void ClearPagedQueue(BSTObjectArena_TESBoundObject_ptr_BSTObjectArenaHeapAlloc_2
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -9984,9 +9984,9 @@ void ClearPagedQueue(BSTObjectArena_MuzzleFlash_ptr_BSTObjectArenaHeapAlloc_256*
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_MuzzleFlash_ptr_BSTObjectArenaHeapAlloc_256_Page* next = q->pAvail->pNext;
+            BSTObjectArena_MuzzleFlash_ptr_BSTObjectArenaHeapAlloc_256_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -10087,9 +10087,9 @@ void BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256::Release(bool abFr
     {
         do
         {
-            BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Page* next = this->pAvail->pNext;
+            BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Page* pnext = this->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(this, this->pAvail);
-            this->pAvail = next;
+            this->pAvail = pnext;
         } while (this->pAvail != 0);
     }
 }
@@ -10153,9 +10153,9 @@ void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -10388,9 +10388,9 @@ void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>
     ppTail = &pHead;
     if (abFreeMemory) {
         while (this->pAvail) {
-            Page* next = this->pAvail->pNext;
+            Page* pnext = this->pAvail->pNext;
             this->Deallocate(this->pAvail);
-            this->pAvail = next;
+            this->pAvail = pnext;
         }
     }
 }
@@ -10476,9 +10476,9 @@ void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -10564,9 +10564,9 @@ void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -10652,9 +10652,9 @@ void ClearPagedQueue(BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -10740,9 +10740,9 @@ void ClearPagedQueue(BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }

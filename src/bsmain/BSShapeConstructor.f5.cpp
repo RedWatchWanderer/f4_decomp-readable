@@ -108,19 +108,19 @@ bool BSArrowConstructor::CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArra
     if (fLength > 0.0f)
     {
         float fHeadLength = fSize * 5.0f;
-        float fShaftLength = 0.0f;
+        float fshaftLength = 0.0f;
         if (fLength > fHeadLength)
         {
-            fShaftLength = fLength - fHeadLength;
-            if (fShaftLength > 0.0f)
+            fshaftLength = fLength - fHeadLength;
+            if (fshaftLength > 0.0f)
             {
                 BSBoxConstructor boxConstructor;
-                boxConstructor.Extents.x = fShaftLength;
+                boxConstructor.Extents.x = fshaftLength;
                 boxConstructor.Extents.y = fSize;
                 boxConstructor.Extents.z = fSize;
                 boxConstructor.CreateTriangleData(arVertexArray, arColorArray, arIndicesArray);
                 // Q14: the shift is named before the loop so it is computed before the loop's first test
-                float fOffset = fShaftLength * 0.5f;
+                float fOffset = fshaftLength * 0.5f;
                 for (unsigned int i = 0; i < arVertexArray.GetSize(); ++i)
                 {
                     arVertexArray[i].x += fOffset;
@@ -134,10 +134,10 @@ bool BSArrowConstructor::CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArra
         arVertexArray.Reserve(arVertexArray.GetSize() + 6);
         arVertexArray.Add(NiPoint3(fLength, 0.0f, fHalfSize));
         arVertexArray.Add(NiPoint3(fLength, 0.0f, -fHalfSize));
-        arVertexArray.Add(NiPoint3(fShaftLength, fHeadWidth, fHalfSize));
-        arVertexArray.Add(NiPoint3(fShaftLength, fHeadWidth, -fHalfSize));
-        arVertexArray.Add(NiPoint3(fShaftLength, -fHeadWidth, fHalfSize));
-        arVertexArray.Add(NiPoint3(fShaftLength, -fHeadWidth, -fHalfSize));
+        arVertexArray.Add(NiPoint3(fshaftLength, fHeadWidth, fHalfSize));
+        arVertexArray.Add(NiPoint3(fshaftLength, fHeadWidth, -fHalfSize));
+        arVertexArray.Add(NiPoint3(fshaftLength, -fHeadWidth, fHalfSize));
+        arVertexArray.Add(NiPoint3(fshaftLength, -fHeadWidth, -fHalfSize));
 
         arIndicesArray.Reserve(arIndicesArray.GetSize() + 24);
         for (unsigned int i = 0; i < 24; ++i)

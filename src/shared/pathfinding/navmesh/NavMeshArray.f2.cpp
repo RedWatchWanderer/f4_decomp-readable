@@ -91,7 +91,7 @@ bool NavMeshArray::FindClosestNavmeshAndTriangleForPoint(
     const NiPoint3 &aPoint, NavMeshPtr &aReturnNavMeshPtr,
     unsigned short &aReturnTri) {
   NavMeshArray_ArrayAccessLock.BSReadWriteLock_LockForRead();
-  float closest = FLT_MAX;
+  float fminDistToPointSqr = FLT_MAX;
   unsigned best = ~0u;
   unsigned short triangle = 0xffff;
   for (unsigned i = 0; i < NavMeshes.size; ++i) {
@@ -105,15 +105,15 @@ bool NavMeshArray::FindClosestNavmeshAndTriangleForPoint(
         NavMeshes.at(i)->geometry.ComputeTriangleZForLocation(tri, aPoint, fzcoord);
         float dz = fzcoord - aPoint.z;
         float d = dz * dz;
-        if (d < closest) {
-          closest = d;
+        if (d < fminDistToPointSqr) {
+          fminDistToPointSqr = d;
           triangle = usthisNavMeshClosestTriIndex;
           best = i;
         }
       } else {
         float d = NavMeshes.at(i)->geometry.center(tri).DistanceSquared(aPoint);
-        if (d < closest) {
-          closest = d;
+        if (d < fminDistToPointSqr) {
+          fminDistToPointSqr = d;
           triangle = usthisNavMeshClosestTriIndex;
           best = i;
         }

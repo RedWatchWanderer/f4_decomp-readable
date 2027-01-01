@@ -269,21 +269,21 @@ public:
 Modifiers* ActorValueStorage::AddModifiers(const ActorValueInfo& arInfo)
 {
     BSAutoWriteLock kLock(&AVLock);
-    Modifiers* pResult = 0;
+    Modifiers* presult = 0;
     for (BSTTuple<unsigned int, Modifiers>* p = ModifiersA.begin(), *e = ModifiersA.end(); p != e; ++p) {
         if (p->First == arInfo.iFormID) {
-            pResult = &p->second;
+            presult = &p->second;
             break;
         }
     }
-    if (!pResult) {
+    if (!presult) {
         MemoryContextScope kScope(0x65);
         BSTTuple<unsigned int, Modifiers> kitem(arInfo.iFormID);
         BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>& kArray = ModifiersA;
         uint32_t uiIndex = kArray.Add(kitem);
-        pResult = &ModifiersA[uiIndex].second;
+        presult = &ModifiersA[uiIndex].second;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_ActorValueStorage_AddModifiers
 
@@ -393,7 +393,7 @@ private:
 
 // src: PC_PDB_2019 0x140e261f0
 void ActorValueStorage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(AVLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(AVLock);
 
     const unsigned int baseValueOffset = apSaveGameBuffer->StartVariableSizedValue();
     for (const auto& entry : BaseValuesA.GetBaseRange()) {
@@ -721,22 +721,22 @@ void LoadValueData(BGSLoadFormBuffer* apLoadGameBuffer, float& arIntoData)
 void LoadActorValueData_float(BGSLoadFormBuffer* apLoadGameBuffer,
                    BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>& arIntoData)
 {
-    const unsigned int count = apLoadGameBuffer->LoadVariableSizedValue();
-    if (count)
+    const unsigned int icount = apLoadGameBuffer->LoadVariableSizedValue();
+    if (icount)
     {
-        const unsigned int newSize = arIntoData.size + count;
+        const unsigned int newSize = arIntoData.size + icount;
         if (newSize > arIntoData.QAllocSize())
             arIntoData.SetAllocSize(newSize);
 
-        for (unsigned int i = 0; i < count; ++i)
+        for (unsigned int i = 0; i < icount; ++i)
         {
-            const ActorValueInfo* actorValue;
-            apLoadGameBuffer->LoadFormID(actorValue);
+            const ActorValueInfo* pinfo;
+            apLoadGameBuffer->LoadFormID(pinfo);
             float data;
             LoadValueData(apLoadGameBuffer, data);
-            if (actorValue)
+            if (pinfo)
             {
-                BSTTuple<unsigned int, float> kitem(actorValue->GetFormID(), data);
+                BSTTuple<unsigned int, float> kitem(pinfo->GetFormID(), data);
                 arIntoData.Add(kitem);
             }
         }
@@ -885,22 +885,22 @@ void LoadValueData(BGSLoadFormBuffer* apLoadGameBuffer, Modifiers& arIntoData)
 void LoadActorValueData_Modifiers(BGSLoadFormBuffer* apLoadGameBuffer,
                    BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>& arIntoData)
 {
-    const unsigned int count = apLoadGameBuffer->LoadVariableSizedValue();
-    if (count)
+    const unsigned int icount = apLoadGameBuffer->LoadVariableSizedValue();
+    if (icount)
     {
-        const unsigned int newSize = arIntoData.size + count;
+        const unsigned int newSize = arIntoData.size + icount;
         if (newSize > arIntoData.QAllocSize())
             arIntoData.SetAllocSize(newSize);
 
-        for (unsigned int i = 0; i < count; ++i)
+        for (unsigned int i = 0; i < icount; ++i)
         {
-            const ActorValueInfo* actorValue;
-            apLoadGameBuffer->LoadFormID(actorValue);
+            const ActorValueInfo* pinfo;
+            apLoadGameBuffer->LoadFormID(pinfo);
             Modifiers data;
             LoadValueData(apLoadGameBuffer, data);
-            if (actorValue)
+            if (pinfo)
             {
-                BSTTuple<unsigned int, Modifiers> kitem(actorValue->GetFormID(), data);
+                BSTTuple<unsigned int, Modifiers> kitem(pinfo->GetFormID(), data);
                 arIntoData.Add(kitem);
             }
         }

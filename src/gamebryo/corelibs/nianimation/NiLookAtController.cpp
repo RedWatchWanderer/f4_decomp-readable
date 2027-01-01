@@ -492,13 +492,13 @@ struct NiLookAtController {
 void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess& kCloning)
 {
     NiTimeController_ProcessClone((NiObject*)self, &kCloning);
-    NiObject* clone = 0;
-    kCloning.cloneMap.Lookup((NiObject*)self, clone);
-    NiLookAtController* dest = (NiLookAtController*)clone;
+    NiObject* pkClone = 0;
+    kCloning.cloneMap.Lookup((NiObject*)self, pkClone);
+    NiLookAtController* dest = (NiLookAtController*)pkClone;
     if (self->m_pkLookAt) {
-        NiObject* lookAtClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->m_pkLookAt, lookAtClone);
-        dest->m_pkLookAt = cloned ? lookAtClone : self->m_pkLookAt;
+        NiObject* pkClonedLookAt;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkLookAt, pkClonedLookAt);
+        dest->m_pkLookAt = cloned ? pkClonedLookAt : self->m_pkLookAt;
     }
 }
 }   // namespace ns_NiLookAtController_ProcessClone

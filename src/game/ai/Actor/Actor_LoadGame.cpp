@@ -436,7 +436,7 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   CombatObjectLoadManager combatObjectLoadManager;
 
   pRace = reinterpret_cast<TESNPC *>(data.pObjectReference)->pFormRace;
-  unsigned lifeState = GetLifeState();
+  unsigned eprevLifeState = GetLifeState();
   int eprocessLevel = PROCESS_TYPE_NONE;
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eprocessLevel, 4, 4);
   Actor_ChangeProcessLevel_PROCESS_TYPE(this, eprocessLevel);
@@ -449,7 +449,7 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &cSoundCallBackSet, 1, 1);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fUpdateTargetTimer, 4, 4);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fVoiceTimer, 4, 4);
-  SetLifeState(lifeState);
+  SetLifeState(eprevLifeState);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fLastUpdate, 4, 4);
   fLastUpdate = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists) - fLastUpdate;
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fCheckMyDeadBodyTimer, 4, 4);
@@ -467,12 +467,12 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   NiPoint3 koldWeight = TESNPC_QDefaultMorphWeight();
   TESNPC_GetWeight(pnpc, *this, koldWeight);
   if (koldWeight != knewWeight) {
-    const BipedPointer &biped = GetBiped(false);
-    if (biped.pPtr)
-      BipedAnim_RemoveAllParts(biped.pPtr);
-    const BipedPointer &biped1st = GetBiped(true);
-    if (biped1st.pPtr)
-      BipedAnim_RemoveAllParts(biped1st.pPtr);
+    const BipedPointer &spbiped = GetBiped(false);
+    if (spbiped.pPtr)
+      BipedAnim_RemoveAllParts(spbiped.pPtr);
+    const BipedPointer &spbiped1st = GetBiped(true);
+    if (spbiped1st.pPtr)
+      BipedAnim_RemoveAllParts(spbiped1st.pPtr);
   }
   BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hMyKiller.iBits);
   ActorState_LoadGame(this, apLoadGameBuffer);
@@ -498,10 +498,10 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iaddedSpellCount, 4, 4);
   AddedSpellsA.ReserveAdditional(iaddedSpellCount);
   for (unsigned i = 0; i < iaddedSpellCount; ++i) {
-    SpellItem *spell;
-    apLoadGameBuffer->LoadForm(spell);
-    if (spell)
-      AddedSpellsA.Add(spell);
+    SpellItem *pspell;
+    apLoadGameBuffer->LoadForm(pspell);
+    if (pspell)
+      AddedSpellsA.Add(pspell);
   }
 
   if (!IsDead(false) && eCriticalStage != 0)

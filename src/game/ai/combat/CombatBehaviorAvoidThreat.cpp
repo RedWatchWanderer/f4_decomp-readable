@@ -2969,18 +2969,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x100);
-			made = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xA8);
-			made = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -2988,16 +2988,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThr
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0xC8);
-			made = memory ? CombatPathT_ctor_CombatBehaviorAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x70);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat
 
@@ -6606,11 +6606,11 @@ extern uint32_t CombatEventT_CombatNewThreatEvent_uiEventID;  // the event's id
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatNewThreatEvent(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatNewThreatEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatNewThreatEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatNewThreatEvent
 
@@ -6954,8 +6954,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(vo
 void CombatStaticBlackboard_dtor_CombatBehaviorContextAvoidThreat(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
@@ -12194,15 +12194,15 @@ struct CombatPtr
 
 void CombatPtr::CombatBehaviorEventSink_EvalBehaviorFunction_CombatNewThreatEvent()
 {
-    AutoSetCurrentCombatBehaviorThread scope;
-    AutoSetCurrentCombatBehaviorThread_ctor(&scope, pPointer);
+    AutoSetCurrentCombatBehaviorThread setCurrentThread;
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, pPointer);
     NodeState* state = CombatPtr_GetObjectA();
     if (state->IsPending())
     {
         state->flags &= ~4u;
         CombatBehaviorThread_Resume(CombatBehaviorController_pCurrentThread);
     }
-    AutoSetCurrentCombatBehaviorThread_dtor(&scope);
+    AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatNewThreatEvent
 
@@ -14166,9 +14166,9 @@ bool CombatPathingGoalPolicyAvoidThreat::IsGoal(CombatNavmeshSearchNode* __restr
     float value2;
     value2 = (&pSearch->spRequest->ActorAttributes_fRadius)[0];
     tmp = (&pSearch->spRequest->hActor)[0];
-    float score = CombatThreatMap_CalculateThreatScore_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, &tmp, arNode->Location, value2, (&fActorHealth)[0], 0.0f, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str);
+    float fscore = CombatThreatMap_CalculateThreatScore_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, &tmp, arNode->Location, value2, (&fActorHealth)[0], 0.0f, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str);
     float threshold = fCombatAvoidThreatThreatScorePercentage_uValue_str * (&fCurrentThreatScore)[0];
-    return threshold > score;
+    return threshold > fscore;
 }
 }   // namespace ns_CombatPathingGoalPolicyAvoidThreat_IsGoal
 
@@ -14202,17 +14202,17 @@ void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(CombatNavmeshSearchT* se
 // CombatNavmeshSearchT<...>::IsGoalNode  // src: PDB 1.10.155
 bool CombatNavmeshSearchT::IsGoalNode(const AStarNode* apNode)
 {
-    int isGoal = goalPolicy.CombatPathingGoalPolicyAvoidThreat_IsGoal(&apNode->nodeData);
-    if (isGoal == 5)
+    int eresult = goalPolicy.CombatPathingGoalPolicyAvoidThreat_IsGoal(&apNode->nodeData);
+    if (eresult == 5)
     {
         CombatNavmeshSearch_AddWaypoint(this, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(this);
     }
-    else if (isGoal == 2)
+    else if (eresult == 2)
     {
         pAlternateGoalNode = apNode;
     }
-    return isGoal == 1;
+    return eresult == 1;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
 
@@ -14244,14 +14244,14 @@ void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(CombatNavmeshSearchT* se
 
 bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard(CombatNavmeshSearchT* self, AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* apNode)
 {
-    uint32_t result = CombatPathingGoalPolicyAvoidThreat_IsGoal(&self->unk1D0, &apNode->unk08);
-    if (result == 5) {
+    uint32_t eresult = CombatPathingGoalPolicyAvoidThreat_IsGoal(&self->unk1D0, &apNode->unk08);
+    if (eresult == 5) {
         CombatNavmeshSearch_AddWaypoint(self, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(self);
-    } else if (result == 2) {
+    } else if (eresult == 2) {
         self->pAlternateGoalNode = apNode;
     }
-    return result == 1;
+    return eresult == 1;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 
@@ -15730,7 +15730,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAvoidThreat(v
 {
     void* arg1 = this;
     uint64_t memberName;
-    ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(arg1);
+    ShapeList* memberArray = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(arg1);
     uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
@@ -15739,27 +15739,27 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAvoidThreat(v
         BSFixedString_ctor(&memberName);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
-        uint32_t n = list->count;
+        uint32_t n = memberArray->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
+            if (cmpslot(memberArray->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
-        void* item;
+        void* pmember;
         if (index != 0xffffffff)
-            item = *(void**)((char*)list->data + (uint64_t)index*8);
+            pmember = *(void**)((char*)memberArray->data + (uint64_t)index*8);
         else
-            item = nullptr;
+            pmember = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
-        if (item) {
-            void** vt = *(void***)item;
-            uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
+        uint32_t uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t uisaveGameBufferPosition = ((ShapeOwner*)apLoadGameBuffer)->value;
+        if (pmember) {
+            void** vt = *(void***)pmember;
+            uintptr_t off = *(uint32_t*)((char*)pmember + 0x10) + (uintptr_t)arg1;
+            ((void(*)(void*, void*, uintptr_t))vt[7])(pmember, apLoadGameBuffer, off);
         }
-        uint32_t total = oldVal + newVal;
+        uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
         if (((ShapeOwner*)apLoadGameBuffer)->value < total)
             ((ShapeOwner*)apLoadGameBuffer)->value = total;
 
@@ -16696,15 +16696,15 @@ void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint3
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextAvoidThreat(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
-    for (uint32_t index = 0; index < list->base.size; ++index) {
-        Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+    EntryList* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(owner);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, memberArray->base.size);
+    for (uint32_t i = 0; i < memberArray->base.size; ++i) {
+        Entry* pmember = memberArray->begin()[i];
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-        uint32_t start = apSaveGameBuffer->iBufferPosition;
-        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
+        uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
+        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextAvoidThreat

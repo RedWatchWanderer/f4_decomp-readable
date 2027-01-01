@@ -113,12 +113,12 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(
   for (unsigned i = 0; i < 28; ++i)
     maxSpeeds.Speeds[i] = 0.0f;
   if (state->methods->getMaxSpeeds(state, maxSpeeds)) {
-    float delta = arUpdateData.rUpdateData->fTimeDelta;
+    float ftimeDelta = arUpdateData.rUpdateData->fTimeDelta;
     RampValueAndDecrementTimer_NiPoint3(State.MovementDirectionEuler, TargetMovementDirectionEuler,
-                  State.fMovementDirectionEulerTimeLeft, delta);
-    ramp(State.fMovementSpeedMult, fTargetMovementSpeedMult, State.fMovementSpeedMultTimeLeft, delta);
+                  State.fMovementDirectionEulerTimeLeft, ftimeDelta);
+    ramp(State.fMovementSpeedMult, fTargetMovementSpeedMult, State.fMovementSpeedMultTimeLeft, ftimeDelta);
     RampValueAndDecrementTimer_NiPoint3(State.MovementRotationSpeedMult, TargetMovementRotationSpeedMult,
-                  State.fMovementRotationSpeedMultTimeLeft, delta);
+                  State.fMovementRotationSpeedMultTimeLeft, ftimeDelta);
     arUpdateData.rOutputDataSoFar->direction = State.MovementDirectionEuler;
     NiPoint3 speedVec(NiPoint3_ZERO);
     MovementUtils_ComputeDirectionFromEulerAngles(State.MovementDirectionEuler, speedVec);

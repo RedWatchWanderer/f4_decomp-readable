@@ -264,25 +264,25 @@ void CharacterCollisionHandler::HandleCharacterCollision(bhkCharacterController&
 
     TESForm* pFirstForm = static_cast<TESForm*>(arFirstController.pUserData);
     TESForm* pSecondForm = static_cast<TESForm*>(arSecondController.pUserData);
-    Actor* pFirstActor = pFirstForm ? pFirstForm->IsActor() : 0;
-    Actor* pSecondActor = pSecondForm ? pSecondForm->IsActor() : 0;
-    if (!pFirstActor || !pSecondActor)
+    Actor* pfirstActor = pFirstForm ? pFirstForm->IsActor() : 0;
+    Actor* psecondActor = pSecondForm ? pSecondForm->IsActor() : 0;
+    if (!pfirstActor || !psecondActor)
         return;
 
-    if (pSecondActor->GetDesiredProcessLevel() != PROCESS_TYPE_HIGH)
+    if (psecondActor->GetDesiredProcessLevel() != PROCESS_TYPE_HIGH)
         return;
-    if (!pSecondActor->ShouldAIProcessActor())
+    if (!psecondActor->ShouldAIProcessActor())
         return;
 
-    BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spMovementController = pSecondActor->QMovementControllerNPC();
+    BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spMovementController = psecondActor->QMovementControllerNPC();
     if (spMovementController.GetPtr())
     {
-        IMovementMessageInterface* pMessageInterface = spMovementController->GetInterface<IMovementMessageInterface>();
-        if (pMessageInterface)
+        IMovementMessageInterface* pmessageInterface = spMovementController->GetInterface<IMovementMessageInterface>();
+        if (pmessageInterface)
         {
-            BSTSmartPointer<MovementMessageActorCollision, BSTSmartPointerIntrusiveRefCount> spCollisionMessage(
-                new MovementMessageActorCollision(pFirstActor->GetActorHandle()));
-            pMessageInterface->PostMessageA(spCollisionMessage);
+            BSTSmartPointer<MovementMessageActorCollision, BSTSmartPointerIntrusiveRefCount> spColMessage(
+                new MovementMessageActorCollision(pfirstActor->GetActorHandle()));
+            pmessageInterface->PostMessageA(spColMessage);
         }
     }
 }

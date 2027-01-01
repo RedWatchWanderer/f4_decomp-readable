@@ -661,11 +661,11 @@ struct MovementPathManagerArbiter {
 extern "C" bool MovementPathManagerArbiter_AddAgent(MovementPathManagerArbiter* self, const BSTSmartPointer_MovementAgent* aspAgent) {
     BSAutoWriteLock guard(self->Lock);
     MovementAgent* factory = aspAgent->pPtr;
-    bool ok = false;
+    bool bret = false;
     if (factory) {
         IMovementPathManagerAgent* item = factory->GetPipelineStageInterface(self->GetPipelineStage());
-        ok = (item != nullptr);
-        if (ok) {
+        bret = (item != nullptr);
+        if (bret) {
             self->pAgentsA.Add(item);
             switch (self->eState) {
             case 0:
@@ -679,7 +679,7 @@ extern "C" bool MovementPathManagerArbiter_AddAgent(MovementPathManagerArbiter* 
             }
         }
     }
-    return ok;
+    return bret;
 }
 }   // namespace ns_MovementPathManagerArbiter_AddAgent
 
@@ -735,12 +735,12 @@ public:
 bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) throw()
 {
     BSWriteLocker locker(&Lock);
-    bool removed = false;
+    bool bret = false;
     MovementAgent* current = aspAgent;
     if (current) {
         MovementPathAgentEntry* entry = current->GetEntry(GetType());
-        removed = entry != 0;
-        if (removed) {
+        bret = entry != 0;
+        if (bret) {
             uint32_t index = static_cast<uint32_t>(-1);
             for (uint32_t i = 0; i < pAgentsA.size && index == static_cast<uint32_t>(-1); ++i) {
                 if (pAgentsA[i] == entry)
@@ -749,7 +749,7 @@ bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) thr
             pAgentsA.RemoveFast(index, 1);
         }
     }
-    return removed;
+    return bret;
 }
 }   // namespace ns_MovementPathManagerArbiter_RemoveAgent
 
@@ -1110,7 +1110,7 @@ private:
 IMovementQueryPathingState::REQUEST_QUERY_RESULT MovementPathManagerArbiter::IsRequestProcessing(
     const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) const
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
     IMovementQueryPathingState::REQUEST_QUERY_RESULT eResult = IMovementQueryPathingState::REQUEST_QUERY_RESULT_NONE;
     if (spRequest.pPtr == aspRequest.pPtr) {
         switch (eState) {
@@ -1718,7 +1718,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     unsigned int v1115;
     __int64 v1116;
     __int64 processAgentResult;
-    unsigned int v1130;
+    unsigned int i;
     __int64 v1131;
     __int64 v1132;
     __int64 v1133;
@@ -1817,10 +1817,10 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     *(unsigned char*)&v_lh0 = (unsigned char)((unsigned char)(v1012));
     processAgentResult = (__int64)MovementPathManagerArbiter_ProcessAgentResult((__int64)(v1116), (int)((int)(v1115)), (__int64)(v1114));
     if ((unsigned char)(v_lh0) != (unsigned char)(v1012)) {
-        v1130 = (unsigned int)((unsigned int)(v1012));
-        if ((unsigned int)*(int*)((char*)(v1013) + 56) > v1130) {
+        i = (unsigned int)((unsigned int)(v1012));
+        if ((unsigned int)*(int*)((char*)(v1013) + 56) > i) {
             do {
-                v1131 = (unsigned int)(v1130);
+                v1131 = (unsigned int)(i);
                 v1132 = (__int64)(v1131 << (unsigned char)6);
                 v1133 = (__int64)(v1132 + (__int64)*(__int64*)((char*)((__int64)&lframe) + 24));
                 if ((int)*(int*)((char*)(v1133)) == (int)4) {
@@ -1834,8 +1834,8 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
                         ((IStaticAvoidNodeManager*)(v1134))->s1((__int64)(v1136), (float)(v1135), (int)((int)(v1138)));
                     }
                 }
-                v1130 = (unsigned int)(v1130 + (unsigned int)1);
-            } while (v1130 < (unsigned int)*(int*)((char*)(v1013) + 56));
+                i = (unsigned int)(i + (unsigned int)1);
+            } while (i < (unsigned int)*(int*)((char*)(v1013) + 56));
         }
     }
     LocalL:;
@@ -1967,13 +1967,13 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
     }
     case MovementPathManagerAgentReturnData::SHOULD_REPATH:
     {
-        int progress = 0;
+        int stopMovingRes = 0;
         Movie* movie = pRegisterInterface->GetInterface(&IMovementSetPathFollowing_TypeString);
         if (movie)
-            progress = movie->Advance(1);
-        if (spRequest->IsBlocked() || progress == 1 || eState == 1)
+            stopMovingRes = movie->Advance(1);
+        if (spRequest->IsBlocked() || stopMovingRes == 1 || eState == 1)
         {
-            if (spRequest->IsBlocked() && progress == 0)
+            if (spRequest->IsBlocked() && stopMovingRes == 0)
                 MovementPathManagerArbiter_ProcessAgentResult(MovementPathManagerAgentReturnData::SHOULD_FAIL, abOutAddFailureLocations);
         }
         else
@@ -2070,8 +2070,8 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	IMovementControllerRegisterInterface* p402 = pRegisterInterface;
 	if (p402)
 	{
-	IMovementMessageInterface* r0 = p402->GetInterface(IMovementMessageInterface_TypeString);
-	if (r0)
+	IMovementMessageInterface* pmessageInterface = p402->GetInterface(IMovementMessageInterface_TypeString);
+	if (pmessageInterface)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -2097,7 +2097,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	{
 	_InterlockedIncrement(&v1->u8);
 	}
-	r0->PostMessageA(&kLocal8);
+	pmessageInterface->PostMessageA(&kLocal8);
 	MovementMessage* v2 = kLocal8.p0;
 	if (v2)
 	{
@@ -3289,11 +3289,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add
 
@@ -3520,12 +3520,12 @@ bool ScrapArray::BSTArray_InitialSetup_MovementPathManagerAgentReturnData(uint32
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t n = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, n, 0x40);
-    if (ok && aiInitialSize != 0) {
+    bool bres = BSTArrayBase_InitialReserve(&base, functor, n, 0x40);
+    if (bres && aiInitialSize != 0) {
         BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(0, aiInitialSize);
         base.size = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_InitialSetup_MovementPathManagerAgentReturnData
 

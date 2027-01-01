@@ -403,9 +403,9 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
     SelectedLambda selected = {this, &uiselectedIndexOffset, &pnode};
     unsigned selectedIndex = FindSelectedIndex(DisplayItemModelsA, selected);
     if (selectedIndex != 0xffffffff) {
-      unsigned nextOffset;
-      WorkshopMenuNode *pnext = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow + 1, nextOffset);
-      unsigned stored = (pnode && !pnext && pnode->pForm)
+      unsigned column;
+      WorkshopMenuNode *pnextNode = Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow + 1, column);
+      unsigned stored = (pnode && !pnextNode && pnode->pForm)
                             ? Workshop_GetStoredItemCount(*pnode->pForm)
                             : 0;
       {

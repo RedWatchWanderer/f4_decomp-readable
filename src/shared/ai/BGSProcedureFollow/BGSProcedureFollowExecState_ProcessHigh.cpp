@@ -1291,26 +1291,26 @@ void BGSProcedureFollowExecState::CheckForPlayerFollowerWarping(const Actor& arF
 // src: PC_PDB_2019 0x1406dbfd0
 void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool abRideHorse)
 {
-    Actor* pActor = &arContext.QActor();
+    Actor* ractor = &arContext.QActor();
     NiPoint3A targetloc;
     ObjectRefPtr sptarget(hTarget);
     if (!sptarget)
         return;
-    AIProcess* pProcess = pActor->GetCurrentProcess();
-    if (!pProcess)
+    AIProcess* pproc = ractor->GetCurrentProcess();
+    if (!pproc)
         return;
 
     const bool bHasEndCondition = pEndWhenFollowerAtLocation || pEndWhenLeaderAtLocation || pEndWhenLeaderLeavesLocation || bWarnToLeave;
     // an actor in furniture gets up first
-    if (pActor->IsInSittingSleepingState(false))
+    if (ractor->IsInSittingSleepingState(false))
     {
-        pActor->InitiateGetUpPackage();
+        ractor->InitiateGetUpPackage();
         return;
     }
 
     // the radii are never smaller than what the two bodies need plus the paddings of the game settings
     const float fRadiusPadding = fFollowMinRadiusPadding.uValue.f;
-    float fRadius = (sptarget->GetSoftCollisionRadius() + pActor->GetSoftCollisionRadius()) * 0.5f + fRadiusPadding;
+    float fRadius = (sptarget->GetSoftCollisionRadius() + ractor->GetSoftCollisionRadius()) * 0.5f + fRadiusPadding;
     fFollowRadiusMin = BSMax(fFollowRadiusMin, fRadius);
     const float fSmallestMaxRadius = fFollowMaxRadiusPadding.uValue.f + fFollowRadiusMin;
     fFollowRadiusMax = BSMax(fFollowRadiusMax, fSmallestMaxRadius);
@@ -1319,21 +1319,21 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
     if (spRequest)
     {
         BSPathingRequestPtr spcurrentRequest;
-        pActor->GetCurrentPathingRequest(spcurrentRequest);
+        ractor->GetCurrentPathingRequest(spcurrentRequest);
         if (spRequest.GetPtr() != spcurrentRequest.GetPtr())
             spRequest.Reset();
     }
 
-    pProcess->SetTarget(pActor, hTarget);
+    pproc->SetTarget(ractor, hTarget);
 
     // fight whoever attacks the player this actor protects
     if (bProtectLeader)
     {
-        Actor* pLeader = AsActor(sptarget);
-        if (pLeader && pLeader->IsPlayerRef() && pLeader == TESObjectREFR::QPlayerRef())
+        Actor* pleader = AsActor(sptarget);
+        if (pleader && pleader->IsPlayerRef() && pleader == TESObjectREFR::QPlayerRef())
         {
-            EnterIntoCombatToProtectLeaderFunctor functor(pActor, pProcess);
-            CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pLeader);
+            EnterIntoCombatToProtectLeaderFunctor functor(ractor, pproc);
+            CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pleader);
             if (functor.bEntered)
                 return;
         }
@@ -1367,7 +1367,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
     if (bWarnToLeave)
     {
         const TESObjectCELL* ptargetCell = sptarget->GetParentCell();
-        if (!ptargetCell || !ptargetCell->IsWarnToLeave() || pActor->GetParentCell() != ptargetCell)
+        if (!ptargetCell || !ptargetCell->IsWarnToLeave() || ractor->GetParentCell() != ptargetCell)
         {
             arContext.SetNodeSucceeded();
             return;
@@ -1375,26 +1375,26 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
     }
 
     targetloc = sptarget->GetLocation();
-    pProcess->SetLastSeenLocation(targetloc);
+    pproc->SetLastSeenLocation(targetloc);
 
     // the target's group learns of this follower; an actor that cannot follow into or out of the water stops
     bool bTargetSwimming = false;
     const NiPointer<Actor> spTargetActor(AsActor(sptarget));
     if (spTargetActor)
     {
-        TaskQueueInterface::QInstance()->QueueAddFollower(spTargetActor->GetActorHandle(), pActor->GetActorHandle(), (fFollowRadiusMax + fFollowRadiusMin) * 0.5f);
+        TaskQueueInterface::QInstance()->QueueAddFollower(spTargetActor->GetActorHandle(), ractor->GetActorHandle(), (fFollowRadiusMax + fFollowRadiusMin) * 0.5f);
         bTargetSwimming = spTargetActor->kState.IsSwimming();
         if (bTargetSwimming)
         {
-            if (!pActor->DoesSwim() || !pActor->IsAllowedToSwim())
+            if (!ractor->DoesSwim() || !ractor->IsAllowedToSwim())
             {
-                pActor->StopMoving(1.0f);
+                ractor->StopMoving(1.0f);
                 return;
             }
         }
-        else if (pActor->SwimsOnly())
+        else if (ractor->SwimsOnly())
         {
-            pActor->StopMoving(1.0f);
+            ractor->StopMoving(1.0f);
             return;
         }
     }
@@ -1404,26 +1404,26 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
     bool bmustMove = false;
     if (bOnlyNeedLOS)
     {
-        pProcess->SetActionHeadTrackTarget(pActor, sptarget);
+        pproc->SetActionHeadTrackTarget(ractor, sptarget);
         if (AsActor(sptarget))
         {
-            if (pActor->IsInSittingSleepingState(false))
+            if (ractor->IsInSittingSleepingState(false))
             {
-                pActor->InitiateGetUpPackage();
+                ractor->InitiateGetUpPackage();
                 bContinue = false;
             }
             else
             {
-                const DetectionState* pDetection = pActor->RequestDetectionState(AsActor(sptarget), DETECTION_PRIORITY_NORMAL);
+                const DetectionState* pDetection = ractor->RequestDetectionState(AsActor(sptarget), DETECTION_PRIORITY_NORMAL);
                 if (pDetection)
                 {
                     if (pDetection->HasLOS())
                     {
-                        if (pActor->GetMoving() && !pActor->IsStopping())
-                            pActor->StopMoving(1.0f);
+                        if (ractor->GetMoving() && !ractor->IsStopping())
+                            ractor->StopMoving(1.0f);
                         bContinue = false;
                     }
-                    else if (!pActor->IsPathing() && !pActor->IsWaitingOnPath())
+                    else if (!ractor->IsPathing() && !ractor->IsWaitingOnPath())
                         bmustMove = true;
                 }
                 else
@@ -1435,44 +1435,44 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
     // the end conditions of the package
     if (bHasEndCondition)
     {
-        if ((pEndWhenFollowerAtLocation && pEndWhenFollowerAtLocation->IsWithinLocation(pActor))
+        if ((pEndWhenFollowerAtLocation && pEndWhenFollowerAtLocation->IsWithinLocation(ractor))
             || (pEndWhenLeaderAtLocation && pEndWhenLeaderAtLocation->IsWithinLocation(sptarget))
             || (pEndWhenLeaderLeavesLocation && !pEndWhenLeaderLeavesLocation->IsWithinLocation(sptarget)))
         {
             arContext.SetNodeSucceeded();
-            if (pActor->GetMoving())
-                pActor->StopMoving(1.0f);
+            if (ractor->GetMoving())
+                ractor->StopMoving(1.0f);
             return;
         }
     }
 
     if (bContinue)
     {
-        float fDistanceSq = pActor->GetDistanceSqFromReference(sptarget, false, false, true);
-        const AIProcess* pTargetProcess = spTargetActor ? spTargetActor->GetCurrentProcess() : 0;
-        const bool bWalkWithLeader = bAccompany && pTargetProcess && spTargetActor->HasFollower(pActor);
+        float fdistFromTargetSq = ractor->GetDistanceSqFromReference(sptarget, false, false, true);
+        const AIProcess* ptargProc = spTargetActor ? spTargetActor->GetCurrentProcess() : 0;
+        const bool bWalkWithLeader = bAccompany && ptargProc && spTargetActor->HasFollower(ractor);
 
-        if (fDistanceSq < FLT_MAX && !bWalkWithLeader && pActor->IsPathing())
+        if (fdistFromTargetSq < FLT_MAX && !bWalkWithLeader && ractor->IsPathing())
         {
-            MovementControllerNPCPtr spMovement(pActor->QMovementControllerNPC());
+            MovementControllerNPCPtr spMovement(ractor->QMovementControllerNPC());
             if (spMovement)
             {
-                const IMovementQueryPathFollowing* pPathFollower = spMovement->QPathFollower();
-                if (pPathFollower)
+                const IMovementQueryPathFollowing* pfollowing = spMovement->QPathFollower();
+                if (pfollowing)
                 {
                     // the way along the path counts when it is longer than the straight line
-                    float fpathDistFromTargetSq = fDistanceSq;
-                    if (pPathFollower->GetDistanceToGoal(fpathDistFromTargetSq))
+                    float fpathDistFromTargetSq = fdistFromTargetSq;
+                    if (pfollowing->GetDistanceToGoal(fpathDistFromTargetSq))
                         fpathDistFromTargetSq *= fpathDistFromTargetSq;
-                    fDistanceSq = BSMax(fDistanceSq, fpathDistFromTargetSq);
+                    fdistFromTargetSq = BSMax(fdistFromTargetSq, fpathDistFromTargetSq);
                 }
             }
         }
 
         // more followers get more room
-        const float fFudge = AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(pActor, spTargetActor);
+        const float fFudge = AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(ractor, spTargetActor);
         fRadius = fFollowRadiusMin;   // Q14: the variable of the first radius is used again
-        float fGoalTolerance = (sqrtf(fDistanceSq) - (fFudge + fRadius)) * 0.5f;
+        float fGoalTolerance = (sqrtf(fdistFromTargetSq) - (fFudge + fRadius)) * 0.5f;
         const float fRadiusMin = fFudge + fRadius;
         const float fRadiusMax = fFudge + fFollowRadiusMax;
         // the actor starts to move a quarter of the way from the smaller to the larger radius
@@ -1480,8 +1480,8 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
 
         // riders: the mounts are what moves
         NiPointer<Actor> spmount;
-        Actor* pMover = pActor;
-        if (pActor->GetMount(spmount))
+        Actor* pMover = ractor;
+        if (ractor->GetMount(spmount))
             pMover = spmount;
         Actor* pTargetMover = AsActor(sptarget);
         if (pTargetMover)
@@ -1509,8 +1509,8 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
             MovementControllerNPCPtr spMovement(spTargetActor->QMovementControllerNPC());
             if (spMovement)
             {
-                const IMovementQueryPathFollowing* pPathFollower = spMovement->QPathFollower();
-                SetTargetNotFollowingPath((!pPathFollower || !pPathFollower->GetGoal(targetloc, ftheirGoalRadius)) && bUseTargetNotFollowingPathBehaviorS.uValue.b);
+                const IMovementQueryPathFollowing* pfollowing = spMovement->QPathFollower();
+                SetTargetNotFollowingPath((!pfollowing || !pfollowing->GetGoal(targetloc, ftheirGoalRadius)) && bUseTargetNotFollowingPathBehaviorS.uValue.b);
             }
         }
 
@@ -1570,18 +1570,18 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
             CheckForPlayerFollowerWarping(*pMover, *pTargetMover);
 
         const bool bUpdateFreePath = !bNeedNewPath && TargetNotFollowingPath;
-        const bool bPathingComplete = pActor->IsPathingComplete();
+        const bool pathingComplete = ractor->IsPathingComplete();
         float distanceToGoal = FLT_MAX;
         BSPathingSolutionPtr spcurrentPath;
         bool bAheadOfLeader = false;
-        if ((bWalkWithLeader || fDistanceSq > fMoveRadius * fMoveRadius || pMover->GetMoving()) && (bmustMove || bNeedNewPath || bUpdateFreePath))
+        if ((bWalkWithLeader || fdistFromTargetSq > fMoveRadius * fMoveRadius || pMover->GetMoving()) && (bmustMove || bNeedNewPath || bUpdateFreePath))
         {
             // a long pursuit without a line of sight fails after 30 seconds
             if (bNeedLOS)
             {
-                if (fDistanceSq > fAIPursueDistanceLineOfSight.uValue.f * fAIPursueDistanceLineOfSight.uValue.f)
+                if (fdistFromTargetSq > fAIPursueDistanceLineOfSight.uValue.f * fAIPursueDistanceLineOfSight.uValue.f)
                 {
-                    if (spTargetActor && !pActor->RequestLOS(spTargetActor, DETECTION_PRIORITY_NORMAL))
+                    if (spTargetActor && !ractor->RequestLOS(spTargetActor, DETECTION_PRIORITY_NORMAL))
                     {
                         fPursueTimer += arContext.QSeconds();
                         if (fPursueTimer >= 30.0f)
@@ -1607,12 +1607,12 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                 float fmyGoalRadius = fRadiusMin;
                 const bool bTargetMoving = pTargetMover && pTargetMover->kState.CurrentlyMoving();
 
-                MovementControllerNPCPtr spMovement(pActor->QMovementControllerNPC());
+                MovementControllerNPCPtr spMovement(ractor->QMovementControllerNPC());
                 const IMovementQueryPathFollowing* pPathFollower = spMovement && spRequest ? spMovement->QPathFollower() : 0;
                 if (pPathFollower)
                 {
                     pPathFollower->GetGoal(myGoal, fmyGoalRadius);
-                    if (!bPathingComplete)
+                    if (!pathingComplete)
                     {
                         pPathFollower->GetPathingSolution(spcurrentPath);
                         pPathFollower->GetDistanceToGoal(distanceToGoal);
@@ -1625,12 +1625,12 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                 if (TargetNotFollowingPath && bTargetMoving)
                     CalculateAnticipatedTargetLocation(*pTargetMover, fDefaultTimeAheadToCalculateGoalS.uValue.f, fRadiusMin, theirGoal);
 
-                const NiPoint3A& rTargetLocation = sptarget->GetLocation();
-                const NiPoint3A meToTarget(theirGoal - pActor->GetLocation());
-                const NiPoint3A themToTarget(theirGoal - rTargetLocation);
-                const NiPoint3A meToThem(rTargetLocation - pActor->GetLocation());
-                const float fRadiusMaxSq = fRadiusMax * fRadiusMax;
-                const float fRadiusMinSq = fRadiusMin * fRadiusMin;
+                const NiPoint3A& rtheirPos = sptarget->GetLocation();
+                const NiPoint3A meToTarget(theirGoal - ractor->GetLocation());
+                const NiPoint3A themToTarget(theirGoal - rtheirPos);
+                const NiPoint3A meToThem(rtheirPos - ractor->GetLocation());
+                const float ftargMaxRadiusSqr = fRadiusMax * fRadiusMax;
+                const float ftargMinRadiusSqr = fRadiusMin * fRadiusMin;
                 const float fMeToTargetSq = meToTarget.SqrLength();
                 const float fThemToTargetSq = themToTarget.SqrLength();
                 const float fMeToThemSq = meToThem.SqrLength();
@@ -1640,7 +1640,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                 {
                     // the next path, which is built while the actor still walks on the present one
                     if ((spTargetNotFollowingPathRequest || spTargetNotFollowingPathNextPath)
-                        && !ValidateTargetNotFollowingPathRequest(arContext, abRideHorse, pTargetMover, fRadiusMinSq))
+                        && !ValidateTargetNotFollowingPathRequest(arContext, abRideHorse, pTargetMover, ftargMinRadiusSqr))
                         ClearTargetNotFollowingPathData();
 
                     BSActorPathingMessage pathMessage;
@@ -1655,12 +1655,12 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                                 {
                                     spTargetNotFollowingPathNextPath->SpliceStart(SpliceParameter, spcurrentPath, true);
                                     spcurrentPath = spTargetNotFollowingPathNextPath;
-                                    UseTargetNotFollowingPathRequest(*pActor);
+                                    UseTargetNotFollowingPathRequest(*ractor);
                                     bNeedNewPath = false;
                                     if (pPathFollower)
                                     {
                                         pPathFollower->GetGoal(myGoal, fmyGoalRadius);
-                                        if (!bPathingComplete)
+                                        if (!pathingComplete)
                                         {
                                             pPathFollower->GetPathingSolution(spcurrentPath);
                                             pPathFollower->GetDistanceToGoal(distanceToGoal);
@@ -1681,12 +1681,12 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                     if (spRequest)
                     {
                         // close to the leader and ahead of it on its way
-                        bAheadOfLeader = fMeToThemSq < fRadiusMinSq && meToThem.Dot(themToTarget) < 0.0f;
-                        if (bPathingComplete)
+                        bAheadOfLeader = fMeToThemSq < ftargMinRadiusSqr && meToThem.Dot(themToTarget) < 0.0f;
+                        if (pathingComplete)
                         {
                             if (spTargetNotFollowingPathNextPath)
                             {
-                                UseTargetNotFollowingPathRequest(*pActor);
+                                UseTargetNotFollowingPathRequest(*ractor);
                                 bNeedNewPath = false;
                             }
                             else
@@ -1694,27 +1694,27 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                         }
                         else if (!spTargetNotFollowingPathRequest)
                         {
-                            const float fCurrentSpeed = pMover->kState.GetCurrentSpeed();
+                            const float actorMovementSpeedC = pMover->kState.GetCurrentSpeed();
                             float fPathSpeed = 0.0f;
                             if (spRequest->HasMovementParameters())
                                 fPathSpeed = pMover->kState.DenormalizeSpeed(spRequest->GetMovementParameters()->GetNormalizedSpeed());
                             // near the end of the present path (measured by the way the actor needs to stop) the next path starts at its goal
                             float distanceToStop = distanceToGoal;
                             bool bAlmostThere = false;
-                            const bool bAtPathSpeed = fabsf(fPathSpeed - fCurrentSpeed) < fMaxSpeedPercentageReachedToMakeNewPathS.uValue.f * fPathSpeed;
-                            const float fDeceleration = pMover->kState.DenormalizeAcceleration(pMover->GetNormalizedAcceleration());   // the game takes the acceleration rate here
+                            const bool bAtPathSpeed = fabsf(fPathSpeed - actorMovementSpeedC) < fMaxSpeedPercentageReachedToMakeNewPathS.uValue.f * fPathSpeed;
+                            const float denormalizedDeceleration = pMover->kState.DenormalizeAcceleration(pMover->GetNormalizedAcceleration());   // the game takes the acceleration rate here
                             if (bAtPathSpeed)
                             {
                                 float unusedTimeToDecelerate = 0.0f;
-                                if (fDeceleration > 0.0f)
-                                    MovementUtils::ComputeTimeAndDistanceToStop(fCurrentSpeed, fDeceleration, unusedTimeToDecelerate, distanceToStop);
+                                if (denormalizedDeceleration > 0.0f)
+                                    MovementUtils::ComputeTimeAndDistanceToStop(actorMovementSpeedC, denormalizedDeceleration, unusedTimeToDecelerate, distanceToStop);
                                 const float fDistanceLeft = BSMax(distanceToGoal - fRadiusMin, 10.0f);
                                 bAlmostThere = BSMax(distanceToStop, fPathDistanceOnNewPathToCheckSpeedS.uValue.f) * fDistanceToStopMultiplierToBuildNewPathS.uValue.f > fDistanceLeft;
                             }
-                            else if (fDeceleration > 0.0f)
+                            else if (denormalizedDeceleration > 0.0f)
                             {
                                 float unusedTimeToDecelerate = 0.0f;
-                                MovementUtils::ComputeTimeAndDistanceToStop(fPathSpeed, fDeceleration, unusedTimeToDecelerate, distanceToStop);
+                                MovementUtils::ComputeTimeAndDistanceToStop(fPathSpeed, denormalizedDeceleration, unusedTimeToDecelerate, distanceToStop);
                             }
 
                             // a leader who turned away from the end of the present path: the next path branches off the present one
@@ -1722,19 +1722,19 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                             NiPoint3A anticipatedLocation(theirGoal);
                             if (!bAlmostThere && pPathFollower && spcurrentPath && !bAheadOfLeader)
                             {
-                                bool bGoalMoved = (myGoal - sptarget->GetLocation()).SqrLength() > fRadiusMinSq;
+                                bool bGoalMoved = (myGoal - sptarget->GetLocation()).SqrLength() > ftargMinRadiusSqr;
                                 if (bGoalMoved)
                                 {
                                     const BSPathingNode* pLastNode = spcurrentPath->GetLastNode();
                                     if (pLastNode && pLastNode->HasTangent())
-                                        bGoalMoved = BSNavmeshMath::SqrDistanceFromLine(sptarget->GetLocation(), myGoal, pLastNode->GetTangent()) > fRadiusMaxSq;
+                                        bGoalMoved = BSNavmeshMath::SqrDistanceFromLine(sptarget->GetLocation(), myGoal, pLastNode->GetTangent()) > ftargMaxRadiusSqr;
                                 }
                                 if (bGoalMoved)
                                 {
                                     if (pTargetMover && bAtPathSpeed)
-                                        CalculateAnticipatedTargetLocation(*pTargetMover, distanceToGoal / fCurrentSpeed, fRadiusMin, anticipatedLocation);
+                                        CalculateAnticipatedTargetLocation(*pTargetMover, distanceToGoal / actorMovementSpeedC, fRadiusMin, anticipatedLocation);
                                     float closestParameter = -1.0f;
-                                    if ((myGoal - anticipatedLocation).SqrLength() > fRadiusMinSq)
+                                    if ((myGoal - anticipatedLocation).SqrLength() > ftargMinRadiusSqr)
                                     {
                                         NiPoint3A closestPointOnPath;
                                         NiPoint3A closestPointTangent;
@@ -1756,12 +1756,12 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                             if (bAlmostThere || bSpliceNextPath)
                             {
                                 if ((!bSpliceNextPath || !bAtPathSpeed) && pTargetMover && bAtPathSpeed)
-                                    CalculateAnticipatedTargetLocation(*pTargetMover, distanceToGoal / fCurrentSpeed, fRadiusMin, anticipatedLocation);
+                                    CalculateAnticipatedTargetLocation(*pTargetMover, distanceToGoal / actorMovementSpeedC, fRadiusMin, anticipatedLocation);
                                 BSPathingLocation targetPathingLoc(Pathing::QInstance()->MakePathingLocation(targetloc, ptargetCell, ptargetWorld));
                                 BSPathingLocation anticipatedPathingLocation(anticipatedLocation, targetPathingLoc);
                                 const bool bFaceGoal = bEndOfPathTracksTargetWhenTargetNotFollowingPathS.uValue.b || bTargetMoving;
-                                BuildPathRequest(*pActor, pTargetMover, anticipatedPathingLocation.GetLocation(), meToTarget, ptargetCell, ptargetWorld,
-                                    fMeToThemSq <= fRadiusMaxSq ? pActor->GetPathingRadius() : fRadiusMin, bFaceGoal, !bTargetMoving, false, spTargetNotFollowingPathRequest);
+                                BuildPathRequest(*ractor, pTargetMover, anticipatedPathingLocation.GetLocation(), meToTarget, ptargetCell, ptargetWorld,
+                                    fMeToThemSq <= ftargMaxRadiusSqr ? ractor->GetPathingRadius() : fRadiusMin, bFaceGoal, !bTargetMoving, false, spTargetNotFollowingPathRequest);
                                 spTargetNotFollowingPathRequest->SetKeepStartHeading(true);
                                 if (bTargetMoving)
                                     spTargetNotFollowingPathRequest->SetSpeedAtGoal(1.0f);
@@ -1779,7 +1779,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                                 }
                                 else if (bSpliceNextPath && pPathFollower)
                                 {
-                                    NiPoint3A pointOnPath(pActor->GetLocation());
+                                    NiPoint3A pointOnPath(ractor->GetLocation());
                                     NiPoint3A tangentAtParameter(meToTarget);
                                     float unusedParameter = 0.0f;
                                     pPathFollower->PredictLocation(distanceToStop, pointOnPath, tangentAtParameter, unusedParameter);
@@ -1804,20 +1804,20 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                     bCloseToGoal = spRequest->QGoalLocation().IsCloseTo(targLoc, fRadiusMin);
                 }
 
-                const bool bKeepPath = fMeToThemSq <= fRadiusMaxSq
-                    && (fMeToThemSq >= fRadiusMinSq || (TargetNotFollowingPath && bTargetMoving && !bPathingComplete && spRequest))
+                const bool bKeepPath = fMeToThemSq <= ftargMaxRadiusSqr
+                    && (fMeToThemSq >= ftargMinRadiusSqr || (TargetNotFollowingPath && bTargetMoving && !pathingComplete && spRequest))
                     && bCloseToGoal;
                 if (bKeepPath)
                 {
                     // in range, and the goal of the present path is close enough
                 }
-                else if ((fMeToTargetSq >= fThemToTargetSq && fMeToThemSq >= fRadiusMinSq) || (TargetNotFollowingPath && bTargetMoving))
+                else if ((fMeToTargetSq >= fThemToTargetSq && fMeToThemSq >= ftargMinRadiusSqr) || (TargetNotFollowingPath && bTargetMoving))
                 {
                     if (bNeedNewPath && !BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
                     {
                         // a follower in range of a leader who starts to move waits a moment, unless the leader is about to walk into it
                         bool bBuildPath = BGSAIOperationsMeter::QInstance()->CheckAndLogPermissionForPathing();
-                        if (bBuildPath && TargetNotFollowingPath && fMeToThemSq <= fRadiusMaxSq && !spRequest)
+                        if (bBuildPath && TargetNotFollowingPath && fMeToThemSq <= ftargMaxRadiusSqr && !spRequest)
                         {
                             bBuildPath = false;
                             if (bTargetMoving)
@@ -1839,7 +1839,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                                 }
                                 float timeUntilImpact = 0.0f;
                                 float timeUntilExitUnused = 0.0f;
-                                if (BSNavmeshMath::RaySphereIntersection(sptarget->GetLocation(), themToTarget * fPercentageOfRadiusToStartPathingIntoRequestS.uValue.f, pActor->GetLocation(), pActor->GetPathingRadius(), timeUntilImpact, timeUntilExitUnused)
+                                if (BSNavmeshMath::RaySphereIntersection(sptarget->GetLocation(), themToTarget * fPercentageOfRadiusToStartPathingIntoRequestS.uValue.f, ractor->GetLocation(), ractor->GetPathingRadius(), timeUntilImpact, timeUntilExitUnused)
                                     && timeUntilImpact >= 0.0f)
                                 {
                                     fDelayUntilMove = FLT_MAX;
@@ -1857,12 +1857,12 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                             AutoMemContext memContext(MC_PATHING);
                             ClearTargetNotFollowingPathData();
                             PathingRequestPtr sppathRequest;
-                            BuildPathRequest(*pActor, pTargetMover, theirGoal, meToTarget, ptargetCell, ptargetWorld,
-                                TargetNotFollowingPath ? pActor->GetPathingRadius() : fRadiusMin, true,
-                                !TargetNotFollowingPath && (!bTargetMoving || fDistanceSq <= fRadiusMaxSq), pActor->kState.CurrentlyMoving(), sppathRequest);
-                            sppathRequest->SetMaintainSpeedAtGoal(fRadiusMaxSq >= fMeToThemSq);
-                            pActor->kState.SetMoveMode(static_cast<unsigned short>(pActor->ModifyMoveModeForFollow(*spTargetActor, pActor->kState.GetMoveMode(), fMoveRadius, fDistanceSq)));
-                            bPathing = pActor->SetPathfindingGoal(sppathRequest);
+                            BuildPathRequest(*ractor, pTargetMover, theirGoal, meToTarget, ptargetCell, ptargetWorld,
+                                TargetNotFollowingPath ? ractor->GetPathingRadius() : fRadiusMin, true,
+                                !TargetNotFollowingPath && (!bTargetMoving || fdistFromTargetSq <= ftargMaxRadiusSqr), ractor->kState.CurrentlyMoving(), sppathRequest);
+                            sppathRequest->SetMaintainSpeedAtGoal(ftargMaxRadiusSqr >= fMeToThemSq);
+                            ractor->kState.SetMoveMode(static_cast<unsigned short>(ractor->ModifyMoveModeForFollow(*spTargetActor, ractor->kState.GetMoveMode(), fMoveRadius, fdistFromTargetSq)));
+                            bPathing = ractor->SetPathfindingGoal(sppathRequest);
                             spRequest = sppathRequest;
                             fDelayUntilMove = FLT_MAX;
                         }
@@ -1872,10 +1872,10 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                 }
                 else
                 {
-                    if (!(TargetNotFollowingPath && fMeToThemSq < fRadiusMinSq * fPrecentageMinRadiusToGetFollowersToS.uValue.f && meToTarget.Dot(meToThem) < 0.0f))
+                    if (!(TargetNotFollowingPath && fMeToThemSq < ftargMinRadiusSqr * fPrecentageMinRadiusToGetFollowersToS.uValue.f && meToTarget.Dot(meToThem) < 0.0f))
                     {
                         // near enough: stop, unless the actor stands close in front of a leader who comes this way
-                        pActor->StopMoving(1.0f);
+                        ractor->StopMoving(1.0f);
                         spRequest.Reset();
                     }
                     ClearTargetNotFollowingPathData();
@@ -1889,7 +1889,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                 {
                     AutoMemContext memContext(MC_PATHING);
                     PathingRequestPtr sprequest(new PathingRequest);
-                    pActor->BuildRequest(sprequest, targetloc, sptarget->GetParentCell(), sptarget->GetWorldSpace(), fRadius, 0, false);
+                    ractor->BuildRequest(sprequest, targetloc, sptarget->GetParentCell(), sptarget->GetWorldSpace(), fRadius, 0, false);
                     if (pTargetMover)
                     {
                         if (pTargetMover->GetMoving())
@@ -1903,25 +1903,25 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                         sprequest->SetActorAvoidanceParametersIgnoreOneActor(pTargetMover->GetFormID());
                     }
                     sprequest->SetGoalExact(pTargetMover && pTargetMover->GetMoving());
-                    if (pActor->kState.CurrentlyMoving())
-                        sprequest->SetStartHeading(pActor->GetHeading());
-                    pActor->SetPathfindingGoal(sprequest);
+                    if (ractor->kState.CurrentlyMoving())
+                        sprequest->SetStartHeading(ractor->GetHeading());
+                    ractor->SetPathfindingGoal(sprequest);
                     spRequest = sprequest;
                 }
                 if (!spRequest)
                     return;
             }
 
-            pProcess->SetLastSeenLocation(sptarget->GetLocation());
+            pproc->SetLastSeenLocation(sptarget->GetLocation());
         }
 
         // the speed for the rest of the path: run, walk or sprint by the distance, never faster than the next path allows
-        if (!bPathingComplete)
+        if (!pathingComplete)
         {
             unsigned short usMoveMode = pMover->kState.GetMoveMode();
             if (pTargetMover)
             {
-                usMoveMode = static_cast<unsigned short>(pMover->ModifyMoveModeForFollow(*pTargetMover, usMoveMode, fMoveRadius, fDistanceSq));
+                usMoveMode = static_cast<unsigned short>(pMover->ModifyMoveModeForFollow(*pTargetMover, usMoveMode, fMoveRadius, fdistFromTargetSq));
                 pMover->kState.SetMoveMode(usMoveMode);
             }
             const bool bRun = (usMoveMode & ActorState::MOVE_MODE_RUN) != 0;
@@ -1931,19 +1931,19 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
             {
                 float frunSpeed = pMover->GetRunSpeed();
                 if (pTargetMover)
-                    pMover->AdjustSpeedForFollowing(*pTargetMover, frunSpeed, fRadiusMin, fRadiusMax, sqrtf(fDistanceSq));
+                    pMover->AdjustSpeedForFollowing(*pTargetMover, frunSpeed, fRadiusMin, fRadiusMax, sqrtf(fdistFromTargetSq));
                 fSpeed = frunSpeed;
             }
             if (bWalk)
             {
                 float fwalkSpeed = pMover->GetWalkSpeed();
                 if (pTargetMover && !bAheadOfLeader)
-                    pMover->AdjustSpeedForFollowing(*pTargetMover, fwalkSpeed, fRadiusMin, fRadiusMax, sqrtf(fDistanceSq));
+                    pMover->AdjustSpeedForFollowing(*pTargetMover, fwalkSpeed, fRadiusMin, fRadiusMax, sqrtf(fdistFromTargetSq));
                 fSpeed = fwalkSpeed;
             }
             if (pTargetMover)
                 pTargetMover->kState.GetMoveMode();   // the game asks for it here and does not use it
-            bool bSprint = spTargetActor == TESObjectREFR::QPlayerRef() && bRun && (spTargetActor->kState.IsSprinting() || sqrtf(fDistanceSq) > fFollowStartSprintDistance.uValue.f);
+            bool bSprint = spTargetActor == TESObjectREFR::QPlayerRef() && bRun && (spTargetActor->kState.IsSprinting() || sqrtf(fdistFromTargetSq) > fFollowStartSprintDistance.uValue.f);
 
             float fSpeedAtGoal = FLT_MAX;
             BSPathingRequestPtr spcurrentRequest;
@@ -1962,8 +1962,8 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                         {
                             NiPoint3A currentRotationSpeed;
                             spTargetActor->kState.GetCurrentRotationSpeed(currentRotationSpeed);
-                            const float fAngleAcceleration = spTargetActor->kState.DenormalizeAngleAcceleration(DefaultRotationSpeedMultS_BGSProcedureFollow.z);
-                            const float fMaxSpeed = spTargetNotFollowingPathNextPath->FindMaximumSpeedAtParameter(pLastNode->GetTangent().GetZAngleFromVector(), forwardParameter, fPathDistanceOnNewPathToCheckSpeedS.uValue.f, currentRotationSpeed.z, fAngleAcceleration, maxSpeeds.Speeds[Movement::DIRECTION_YAW][Movement::SPEED_SPRINT]);
+                            const float angleAccelerationC = spTargetActor->kState.DenormalizeAngleAcceleration(DefaultRotationSpeedMultS_BGSProcedureFollow.z);
+                            const float fMaxSpeed = spTargetNotFollowingPathNextPath->FindMaximumSpeedAtParameter(pLastNode->GetTangent().GetZAngleFromVector(), forwardParameter, fPathDistanceOnNewPathToCheckSpeedS.uValue.f, currentRotationSpeed.z, angleAccelerationC, maxSpeeds.Speeds[Movement::DIRECTION_YAW][Movement::SPEED_SPRINT]);
                             bSprint = bSprint && fMaxSpeed != FLT_MAX && fMaxSpeed > maxSpeeds.Speeds[Movement::DIRECTION_FORWARD][Movement::SPEED_SPRINT];
                             fSpeedAtGoal = bSprint ? 2.0f : pMover->kState.NormalizeSpeed(BSMin(fSpeed, fMaxSpeed));
                         }
@@ -1998,19 +1998,19 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
         }
 
         // inside the smaller radius: stop
-        if (!bmustMove && !bWalkWithLeader && fDistanceSq < fRadius * fRadius && !pActor->IsPathingComplete() && pActor->GetMoving())
-            pActor->StopMoving(1.0f);
+        if (!bmustMove && !bWalkWithLeader && fdistFromTargetSq < fRadius * fRadius && !ractor->IsPathingComplete() && ractor->GetMoving())
+            ractor->StopMoving(1.0f);
 
         // tell the target to leave, in one update of five
-        if (bWarnToLeave && pPlayer->QWarnToLeave() && spTargetActor && pActor->IsPathingComplete()
-            && (spTargetActor != pPlayer || pActor->RequestLOS(pPlayer, DETECTION_PRIORITY_NORMAL)))
+        if (bWarnToLeave && pPlayer->QWarnToLeave() && spTargetActor && ractor->IsPathingComplete()
+            && (spTargetActor != pPlayer || ractor->RequestLOS(pPlayer, DETECTION_PRIORITY_NORMAL)))
         {
-            TESTopicInfo* pTopicInfo = BGSStoryTeller::QInstance()->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_TIME_TO_GO, pActor, spTargetActor, 0, 0, 0);
-            pActor->hGreetTarget = GetHandle(spTargetActor);
-            if ((pTopicInfo || pProcess->GetGreetingFlag()) && !BSRandom::Int(0, 4))
+            TESTopicInfo* ptopicinfo = BGSStoryTeller::QInstance()->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_TIME_TO_GO, ractor, spTargetActor, 0, 0, 0);
+            ractor->hGreetTarget = GetHandle(spTargetActor);
+            if ((ptopicinfo || pproc->GetGreetingFlag()) && !BSRandom::Int(0, 4))
             {
                 pPlayer->ModWarnToLeave();
-                pProcess->ProcessGreet(pActor, pTopicInfo ? pTopicInfo->pParentTopic : 0, pTopicInfo, false, false, true, false);
+                pproc->ProcessGreet(ractor, ptopicinfo ? ptopicinfo->pParentTopic : 0, ptopicinfo, false, false, true, false);
             }
         }
     }

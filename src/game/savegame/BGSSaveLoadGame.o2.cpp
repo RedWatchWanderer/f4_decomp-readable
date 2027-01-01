@@ -133,8 +133,8 @@ public:
 void BGSSaveLoadGame::ClearForm(TESForm* apForm) {
     if (!apForm)
         return;
-    const int eType = apForm->GetFormType();
-    switch (eType) {
+    const int eformType = apForm->GetFormType();
+    switch (eformType) {
     case 64:
     case 65:
     case 66:
@@ -159,7 +159,7 @@ void BGSSaveLoadGame::ClearForm(TESForm* apForm) {
         apForm->SetFormID(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetNextID(), true);
         break;
     default:
-        SaveGameWarning("FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()", apForm->GetFormID(), eType, TESForm::GetFormTypeString(eType));
+        SaveGameWarning("FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()", apForm->GetFormID(), eformType, TESForm::GetFormTypeString(eformType));
         apForm->SetFormID(BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetNextID(), true);
         break;
     }
@@ -424,17 +424,17 @@ protected:
 // src: PC_PDB_2019 0x140cdfab0
 unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadFormData* apLoadFormData, BGSSaveLoadFormIDMap* apOldFormIDMap)
 {
-    unsigned int uiResult = 0;
+    unsigned int idataSizeLoaded = 0;
     ENUM_FORM_ID eformType = apLoadFormData->FormInfo.GetFormType();
-    BGSChangeFlags iChangeFlags = apLoadFormData->iChangeFlags;
-    BGSChangeFlags iOldChangeFlags = apLoadFormData->iOldChangeFlags;
+    BGSChangeFlags ichangeFlags = apLoadFormData->iChangeFlags;
+    BGSChangeFlags ioldChangeFlags = apLoadFormData->iOldChangeFlags;
     unsigned int iformID = apLoadFormData->iFormID;
     TESForm* pForm = apLoadFormData->GetForm();
     if (TESObjectREFR::IsReferenceFormType(eformType)) {
-        INITIAL_DATA_TYPE einitialDataType = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, iChangeFlags);
+        INITIAL_DATA_TYPE einitialDataType = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, ichangeFlags);
         if (einitialDataType == INITIAL_DATA_CREATED || einitialDataType == INITIAL_DATA_MOVED) {
             ReferenceInitialData refData;
-            uiResult = BGSSaveLoadInitialData::LoadInitialDataStruct(apFile, apLoadFormData->uiUncompressedSize ? apLoadFormData->uiDataSize : 0, einitialDataType, &refData);
+            idataSizeLoaded = BGSSaveLoadInitialData::LoadInitialDataStruct(apFile, apLoadFormData->uiUncompressedSize ? apLoadFormData->uiDataSize : 0, einitialDataType, &refData);
             TESObjectREFR* pRef = 0;
             if (pForm) {
                 pRef = pForm->IsReference();
@@ -455,7 +455,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
             if (bHasLocation && ((pcell && tes_2->IsCellLoaded(pcell, false)) || bpersistent)) {
                 if (einitialDataType == INITIAL_DATA_CREATED) {
                     if (pForm) {
-                        BGSChangeFlags iunrevertibleChanges = BGSChangeFlags::GetUnrevertibleChanges(iOldChangeFlags, iChangeFlags, eformType, true);
+                        BGSChangeFlags iunrevertibleChanges = BGSChangeFlags::GetUnrevertibleChanges(ioldChangeFlags, ichangeFlags, eformType, true);
                         if (iunrevertibleChanges.iFlags) {
                             DeleteForm(pForm);
                             pForm = 0;
@@ -497,7 +497,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                     apLoadFormData->pForm = 0;
                 }
             }
-        } else if (BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, iOldChangeFlags) == INITIAL_DATA_MOVED) {
+        } else if (BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, ioldChangeFlags) == INITIAL_DATA_MOVED) {
             if (!pForm) {
                 BGSUnloadedFormBuffer unloadedFormBuffer = pChangesMap->GetChangeBuffer(iformID);
                 if (unloadedFormBuffer.pBuffer) {
@@ -547,7 +547,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
             }
         }
     }
-    return uiResult;
+    return idataSizeLoaded;
 }
 }   // namespace ns_BGSSaveLoadGame_CheckInitialData
 
@@ -740,9 +740,9 @@ bool BGSSaveLoadGame::HandleUnrevertibleChanges(TESForm*& arpForm, BGSChangeFlag
     if (pref && (aiUnrevertibleChanges.iFlags & 0xE) != 0) {
         if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(arpForm->iFormID) || pref->MoveToEditorLocation(NULL, false)) {
             aiUnrevertibleChanges.iFlags &= 0xFFFFFFF1;
-            Actor* pActor = (pref->cFormType == ACHR_ID) ? static_cast<Actor*>(pref) : NULL;
-            if (aiUnrevertibleChanges.iFlags == 0 && pActor) {
-                QueueInitPackageLocations(pActor);
+            Actor* pactor = (pref->cFormType == ACHR_ID) ? static_cast<Actor*>(pref) : NULL;
+            if (aiUnrevertibleChanges.iFlags == 0 && pactor) {
+                QueueInitPackageLocations(pactor);
             }
         } else if (abRevertOnly && !TESObjectREFR_GetRefPersists(pref)) {
             DeleteForm(pref);

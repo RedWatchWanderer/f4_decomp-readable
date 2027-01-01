@@ -489,14 +489,14 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 	}
 
 	void** requestSlot = (void**)((char*)rExecState + 0xA0);
-	Actor* processingActor = *(Actor**)arContext.rParams;
-	if (*requestSlot == 0 || Actor_IsPathingComplete(processingActor) != 0) {
+	Actor* ractor = *(Actor**)arContext.rParams;
+	if (*requestSlot == 0 || Actor_IsPathingComplete(ractor) != 0) {
 		BGSProcedureRange_UpdateLeader(this, &arContext);
 		void* targetRef = *(void**)((char*)rExecState + 0xF8);
 		if (targetRef != 0) {
-			Actor* locationActor = 0;
+			Actor* pleader = 0;
 			if (*((unsigned char*)targetRef + 0x1A) == 0x41) {
-				locationActor = (Actor*)targetRef;
+				pleader = (Actor*)targetRef;
 			}
 			if (MemoryManager_Instance_uiinitFence != 2) {
 				MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -529,8 +529,8 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 			}
 
 			void* location;
-			if (locationActor != 0) {
-				location = Actor_GetLocationOnActor(locationActor);
+			if (pleader != 0) {
+				location = Actor_GetLocationOnActor(pleader);
 			} else {
 				location = (char*)*(void**)((char*)rExecState + 0xF8) + 0xD0;
 			}
@@ -538,18 +538,18 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 			TESObjectREFR* targetObject = (TESObjectREFR*)*(void**)((char*)rExecState + 0xF8);
 			void* parentCell = *(void**)((char*)targetObject + 0xB8);
 			TESWorldSpace* worldSpace = TESObjectREFR_GetWorldSpace(targetObject);
-			Actor_BuildRequest_TESObjectCELL(processingActor, requestSlot, location, parentCell, worldSpace, targetRadius, 0, false);
+			Actor_BuildRequest_TESObjectCELL(ractor, requestSlot, location, parentCell, worldSpace, targetRadius, 0, false);
 
 			void* execData = *(void**)((char*)rExecState + 0xA8);
 			*(float*)((char*)execData + 0x10) = DefaultRotationSpeedMultS_BGSProcedureRange;
 			*(float*)((char*)execData + 0x14) = DefaultRotationSpeedMultS_y_BGSProcedureRange;
 			*(float*)((char*)execData + 0x18) = DefaultRotationSpeedMultS_z_BGSProcedureRange;
 			void* execData2 = *(void**)((char*)rExecState + 0xA8);
-			*(float*)((char*)execData2 + 0x20) = Actor_GetNormalizedAcceleration(processingActor);
+			*(float*)((char*)execData2 + 0x20) = Actor_GetNormalizedAcceleration(ractor);
 			execData2 = *(void**)((char*)rExecState + 0xA8);
-			*(float*)((char*)execData2 + 0x24) = Actor_GetNormalizedDeceleration(processingActor);
+			*(float*)((char*)execData2 + 0x24) = Actor_GetNormalizedDeceleration(ractor);
 			execData2 = *(void**)((char*)rExecState + 0xA8);
-			*(float*)((char*)execData2 + 0x28) = Actor_GetNormalizedAngleAcceleration(processingActor);
+			*(float*)((char*)execData2 + 0x28) = Actor_GetNormalizedAngleAcceleration(ractor);
 			execData = *(void**)((char*)rExecState + 0xA8);
 			*(float*)((char*)execData + 0x1C) = NormalRangingSettingsSC_MaxRangingSpeed;
 
@@ -579,7 +579,7 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 			requestObject = *requestSlot;
 			*((unsigned char*)requestObject + 0x83) &= 0xFE;
 			*((unsigned char*)requestObject + 0x83) |= 2;
-			Actor_SetPathfindingGoal_BSTSmartPointer(processingActor, requestSlot);
+			Actor_SetPathfindingGoal_BSTSmartPointer(ractor, requestSlot);
 		}
 	}
 }
@@ -1773,9 +1773,9 @@ extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecStat
     void* ptr = result;
     if (ptr != nullptr) {
         if (self->unk_b8 == 4U) {
-            float len = BSPathingSolution_ComputeDistanceBetweenNodes(arEvent->spPath, 0, 0xFFFFFFFFU);
-            if (len > 1.192092896e-07f) {
-                SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(ptr, len);
+            float fdist = BSPathingSolution_ComputeDistanceBetweenNodes(arEvent->spPath, 0, 0xFFFFFFFFU);
+            if (fdist > 1.192092896e-07f) {
+                SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(ptr, fdist);
             }
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
@@ -2938,13 +2938,13 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
         NiPoint3 rayStart = rStartLocation->Location;
         NiPoint3 rayEnd = *rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = *rStartLocation;
-        uint32_t steps = 0;
+        uint32_t uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.navmesh->FindExitEdge(hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdgeIndex == -1) {
                 break;
             }
-            bres = ++steps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres) {
                 break;
             }
@@ -2965,14 +2965,14 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
                 if (!bres) {
                     break;
                 }
-                float t = 0.5f;
-                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, t);
-                if (t > 1.0f) {
-                    t = 1.0f;
-                } else if (!(t >= 0.0f)) {
-                    t = 0.0f;
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f) {
+                    fsegmentParameter = 1.0f;
+                } else if (!(fsegmentParameter >= 0.0f)) {
+                    fsegmentParameter = 0.0f;
                 }
-                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * t;
+                rayStart = edgeVert0 + (edgeVert1 - edgeVert0) * fsegmentParameter;
 
                 // Step slightly into the new triangle, toward its centre.
                 BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(hmatchingEdge.navmesh->Triangles.data)[hmatchingEdge.triangle];
@@ -3135,10 +3135,10 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt32EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt32EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = BGSProcedureRange_lambda_53988c36_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = BGSProcedureRange_lambda_53988c36_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -3176,28 +3176,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -3703,9 +3703,9 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_8070c6ed(const BSTB
         {
             if (*child)
             {
-                BSContainer::ForEachResult result = BSTBTreePolicy_IterateNode_lambda_8070c6ed(*child, arFunctor);
-                if (result != BSContainer::kContinue)
-                    return result;
+                BSContainer::ForEachResult eresult = BSTBTreePolicy_IterateNode_lambda_8070c6ed(*child, arFunctor);
+                if (eresult != BSContainer::kContinue)
+                    return eresult;
             }
             if (entry->value)
                 *arFunctor.bres &= arFunctor.__this->ReadSetting(entry->value);
@@ -3768,9 +3768,9 @@ uint32_t BSTBTreePolicy_Node::BSTBTreePolicy_IterateNode_lambda_b4f61d57(AllKeys
         TreeEntry* entry = entries;
         do {
             if (*ppcurr) {
-                uint32_t result = (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(arFunctor);
-                if (result != 1) {
-                    return result;
+                uint32_t eresult = (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(arFunctor);
+                if (eresult != 1) {
+                    return eresult;
                 }
             }
             if (entry->key) {
@@ -3997,36 +3997,36 @@ void BSTBTreePolicy_HandleUnderflow_Setting(NameTree* tree, BSTBTreePolicy_Node*
 bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, BSTBTreePolicy_Node* apNode, uint32_t* aruiHeightModified,
                   const BSFixedString* arKey, void* arFunctor)
 {
-    uint32_t count = apNode->uiUsedEntries;
-    uint32_t lower = 0;
-    uint32_t upper = count;
+    uint32_t uiused = apNode->uiUsedEntries;
+    uint32_t uileft = 0;
+    uint32_t uiright = uiused;
     // Find the first record whose interned text address is at or above the target.
-    while (lower < upper)
+    while (uileft < uiright)
     {
-        uint32_t midpoint = (upper + lower) / 2;
+        uint32_t uiindex = (uiright + uileft) / 2;
         const char* target = BSFixedString_QString(arKey);
-        if (target <= BSFixedString_QString(&apNode->Entries[midpoint].K))
-            upper = midpoint;
+        if (target <= BSFixedString_QString(&apNode->Entries[uiindex].K))
+            uiright = uiindex;
         else
-            lower = midpoint + 1;
+            uileft = uiindex + 1;
     }
 
-    BSTBTreePolicy_Node* pnextNode = apNode->pNodes[upper];
-    if (upper < count && apNode->Entries[upper].K.pData == arKey->pData)
+    BSTBTreePolicy_Node* pnextNode = apNode->pNodes[uiright];
+    if (uiright < uiused && apNode->Entries[uiright].K.pData == arKey->pData)
     {
-        BSFixedString_dtor(&apNode->Entries[upper].K);
+        BSFixedString_dtor(&apNode->Entries[uiright].K);
         if (!pnextNode)
         {
-            --count;
-            BSTBTreePolicy_ShiftLeft_Setting(apNode, upper, count);
-            apNode->uiUsedEntries = count;
-            *aruiHeightModified = count < 2;
+            --uiused;
+            BSTBTreePolicy_ShiftLeft_Setting(apNode, uiright, uiused);
+            apNode->uiUsedEntries = uiused;
+            *aruiHeightModified = uiused < 2;
         }
         else
         {
-            BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(tree, apNode, pnextNode, aruiHeightModified, upper);
+            BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(tree, apNode, pnextNode, aruiHeightModified, uiright);
             if (*aruiHeightModified)
-                BSTBTreePolicy_HandleUnderflow_Setting(tree, apNode, pnextNode, aruiHeightModified, upper);
+                BSTBTreePolicy_HandleUnderflow_Setting(tree, apNode, pnextNode, aruiHeightModified, uiright);
         }
         return true;
     }
@@ -4035,7 +4035,7 @@ bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, BSTBTreePolicy_Node* apN
     {
         bool removed = BSTBTreePolicy_RemoveEntry_Setting(tree, pnextNode, aruiHeightModified, arKey, arFunctor);
         if (*aruiHeightModified)
-            BSTBTreePolicy_HandleUnderflow_Setting(tree, apNode, pnextNode, aruiHeightModified, upper);
+            BSTBTreePolicy_HandleUnderflow_Setting(tree, apNode, pnextNode, aruiHeightModified, uiright);
         return removed;
     }
     return false;
@@ -4134,16 +4134,16 @@ bool BSTBTreePolicy_Node::BSTBTreePolicy_Search_Setting(const BSFixedString& arK
 	do
 	{
 		unsigned int uiused = pnode->uiUsedEntries;
-		unsigned int low = 0;
+		unsigned int uileft = 0;
 		unsigned int uiright = uiused;
-		while (low < uiright)
+		while (uileft < uiright)
 		{
-			unsigned int uiindex = (uiright + low) >> 1;
+			unsigned int uiindex = (uiright + uileft) >> 1;
 			unsigned long long key = arKey.BSFixedString_QString();
 			if (key <= pnode->Entries[uiindex].K.BSFixedString_QString())
 				uiright = uiindex;
 			else
-				low = uiindex + 1;
+				uileft = uiindex + 1;
 		}
 		if (uiright < uiused && pnode->Entries[uiright].K.pData == arKey.pData)
 		{
@@ -4185,13 +4185,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -4205,18 +4205,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4256,13 +4256,13 @@ struct ScatterTable {
 bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -4276,18 +4276,18 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -6315,14 +6315,14 @@ struct Src { Ref* pPtr; };
 BSTSmartPointer_IMovementParameters* BSTSmartPointer_operator_assign_IMovementParameters_BGSProcedureRange(BSTSmartPointer_IMovementParameters* self, Src* aRhs)
 {
     Ref* p = aRhs->pPtr;
-    Ref* old = self->pPtr;
-    if (p == old) return self;
+    Ref* ptmp = self->pPtr;
+    if (p == ptmp) return self;
     if (p) _InterlockedIncrement(&p->uiRefCount);
     self->pPtr = p;
-    if (old) {
-        long r = _InterlockedDecrement(&old->uiRefCount);
+    if (ptmp) {
+        long r = _InterlockedDecrement(&ptmp->uiRefCount);
         if (r == 0) {
-            delete reinterpret_cast<IMovementParameters*>(old);
+            delete reinterpret_cast<IMovementParameters*>(ptmp);
         }
     }
     return self;
@@ -6336,14 +6336,14 @@ struct BSTSmartPointer_MovementParameters { Ref* pPtr; };
 
 BSTSmartPointer_MovementParameters* BSTSmartPointer_operator_assign_MovementParameters(BSTSmartPointer_MovementParameters* self, Ref* apRhs)
 {
-    Ref* old = self->pPtr;
-    if (apRhs == old) return self;
+    Ref* ptmp = self->pPtr;
+    if (apRhs == ptmp) return self;
     if (apRhs) _InterlockedIncrement(&apRhs->uiRefCount);
     self->pPtr = apRhs;
-    if (old) {
-        long r = _InterlockedDecrement(&old->uiRefCount);
+    if (ptmp) {
+        long r = _InterlockedDecrement(&ptmp->uiRefCount);
         if (r == 0) {
-            delete reinterpret_cast<MovementParameters*>(old);
+            delete reinterpret_cast<MovementParameters*>(ptmp);
         }
     }
     return self;
@@ -7761,9 +7761,9 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
     ppTail = &pHead;
     if (release) {
         while (pAvail != 0) {
-            Block* next = pAvail->pNext;
+            Block* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -8516,26 +8516,26 @@ struct BSTScatterTableKernel
 
 HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(BSTScatterTableKernel* map, HashMapEntry* apTable, uint32_t aHashValue, layout::BSPointerHandle_Actor* aKey)
 {
-    HashMapEntry* result = NULL;
+    HashMapEntry* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t mask = map->uiSize - 1;
-        HashMapEntry* entry = &apTable[mask & aHashValue];
-        if (entry != NULL && entry->next != NULL)
+        HashMapEntry* pentry = &apTable[mask & aHashValue];
+        if (pentry != NULL && pentry->next != NULL)
         {
             do
             {
-                if (entry->key == aKey->iBits)
+                if (pentry->key == aKey->iBits)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
+                pentry = pentry->next;
             }
-            while (entry != NULL && entry != map->pTerminator);
+            while (pentry != NULL && pentry != map->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3
 
@@ -8559,22 +8559,22 @@ struct FormTable {
 BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(const FormTable* table, BSTScatterTableEntry* apTable, uint32_t aHashValue,
                         const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = nullptr;
+    BSTScatterTableEntry* presult = nullptr;
     if (apTable) {
         const size_t bucket = static_cast<size_t>(table->capacity - 1) & aHashValue;
-        BSTScatterTableEntry* entry = apTable + bucket;
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = apTable + bucket;
+        if (pentry && pentry->pNext) {
             const uint32_t wantedId = aKey;
             do {
-                if (entry->Key == wantedId) {
-                    result = entry;
+                if (pentry->Key == wantedId) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->endOfChain);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->endOfChain);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4
 
@@ -8797,8 +8797,8 @@ uint32_t* FUN_Unknown(uint32_t* out, const Actor* apPtr)
         uint32_t flags = apPtr->m_uiRefCount;
         const uint8_t shifted = static_cast<uint8_t>(flags >> 10);
         if (shifted & 1) {
-            const uint32_t index = flags >> 11;
-            *out = (BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index][0] & 0x03E00000u) | index;
+            const uint32_t iindex = flags >> 11;
+            *out = (BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex][0] & 0x03E00000u) | iindex;
         }
     }
     return out;
@@ -9307,13 +9307,13 @@ bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(Hand
 	uint32_t uiHandle = aHandle.uiHandle;
 	if (uiHandle)
 	{
-		uint32_t uiIndex = uiHandle & 0x1fffff;
+		uint32_t iindex = uiHandle & 0x1fffff;
 		uint32_t uiAge = uiHandle & 0x3e00000;
-		HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-		spSmartPointerOut.Set(pEntry->pObject ? static_cast<Actor*>(pEntry->pObject) : 0);
-		if ((pEntry->uiHandle & 0x4000000) == 0
-			|| (pEntry->uiHandle & 0x3e00000) != uiAge
-			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != uiIndex)
+		HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
+		spSmartPointerOut.Set(arrayEntry->pObject ? static_cast<Actor*>(arrayEntry->pObject) : 0);
+		if ((arrayEntry->uiHandle & 0x4000000) == 0
+			|| (arrayEntry->uiHandle & 0x3e00000) != uiAge
+			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != iindex)
 		{
 			aHandle.uiHandle = 0;
 			spSmartPointerOut = 0;
@@ -9398,14 +9398,14 @@ struct BSPointerHandle_Actor {
 bool BSPointerHandle_Actor::BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(NiPointer<TESObjectREFR>& spSmartPointerOut) const {
     uint32_t raw = iBits;
     if (raw != 0) {
-        uint32_t index = raw & 0x1FFFFFu;
+        uint32_t iindex = raw & 0x1FFFFFu;
         uint32_t age = raw & 0x03E00000u;
-        const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        spSmartPointerOut = static_cast<TESObjectREFR*>(entry.object);
+        const HandleEntry& arrayEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
+        spSmartPointerOut = static_cast<TESObjectREFR*>(arrayEntry.object);
 
-        uint32_t flags = entry.flags;
+        uint32_t flags = arrayEntry.flags;
         if ((flags & (1u << 26)) == 0 || (flags & 0x03E00000u) != age ||
-            spSmartPointerOut.m_pObject->GetHandleEntryIndex() != index) {
+            spSmartPointerOut.m_pObject->GetHandleEntryIndex() != iindex) {
             spSmartPointerOut.Reset();
         }
     } else {
@@ -9527,28 +9527,28 @@ void BSTBTreePolicy::RestoreUnderflow(BSTBTreePolicy_Node *apParent, BSTBTreePol
                                   unsigned &aruiHeightModified, unsigned auiIndex) {
     if (auiIndex < apParent->uiUsedEntries) {
         BSTBTreePolicy_Node *right = apParent->pNodes[auiIndex + 1];
-        unsigned transfer = (right->uiUsedEntries - 1) / 2;
+        unsigned uiavail = (right->uiUsedEntries - 1) / 2;
         apUnderflow->copy(1, apParent, auiIndex, 1);
         apUnderflow->pNodes[2] = right->pNodes[0];
-        if (transfer) {
-            unsigned remain = right->uiUsedEntries - transfer;
-            if (transfer - 1) {
-                memcpy_s(apUnderflow->Entries + 2, (transfer - 1) * sizeof(SettingTreeEntry),
-                         right->Entries, (transfer - 1) * sizeof(SettingTreeEntry));
-                memcpy_s(apUnderflow->pNodes + 3, (transfer - 1) * sizeof(BSTBTreePolicy_Node *),
-                         right->pNodes + 1, (transfer - 1) * sizeof(BSTBTreePolicy_Node *));
+        if (uiavail) {
+            unsigned remain = right->uiUsedEntries - uiavail;
+            if (uiavail - 1) {
+                memcpy_s(apUnderflow->Entries + 2, (uiavail - 1) * sizeof(SettingTreeEntry),
+                         right->Entries, (uiavail - 1) * sizeof(SettingTreeEntry));
+                memcpy_s(apUnderflow->pNodes + 3, (uiavail - 1) * sizeof(BSTBTreePolicy_Node *),
+                         right->pNodes + 1, (uiavail - 1) * sizeof(BSTBTreePolicy_Node *));
             }
-            apParent->copy(auiIndex, right, transfer - 1, 1);
+            apParent->copy(auiIndex, right, uiavail - 1, 1);
             right->pNodes[0] = apParent->pNodes[auiIndex + 1];
             apParent->pNodes[auiIndex + 1] = right;
             if (remain) {
                 memmove_s(right->Entries, remain * sizeof(SettingTreeEntry),
-                         right->Entries + transfer, remain * sizeof(SettingTreeEntry));
+                         right->Entries + uiavail, remain * sizeof(SettingTreeEntry));
                 memmove_s(right->pNodes + 1, remain * sizeof(BSTBTreePolicy_Node *),
-                         right->pNodes + 1 + transfer, remain * sizeof(BSTBTreePolicy_Node *));
+                         right->pNodes + 1 + uiavail, remain * sizeof(BSTBTreePolicy_Node *));
             }
             right->uiUsedEntries = remain;
-            apUnderflow->uiUsedEntries = transfer + 1;
+            apUnderflow->uiUsedEntries = uiavail + 1;
             aruiHeightModified = 0;
         } else {
             unsigned count = apParent->uiUsedEntries - 1;
@@ -9572,22 +9572,22 @@ void BSTBTreePolicy::RestoreUnderflow(BSTBTreePolicy_Node *apParent, BSTBTreePol
         unsigned count = left->uiUsedEntries;
         unsigned transfer = (count - 1) / 2;
         if (transfer) {
-            unsigned remain = count - transfer;
+            unsigned uiremain = count - transfer;
             apUnderflow->move(transfer, 0, 1);
             apUnderflow->copy(transfer - 1, apParent, auiIndex, 1);
             apUnderflow->pNodes[transfer] = apUnderflow->pNodes[0];
-            unsigned firstMoved = remain + 1;
+            unsigned firstMoved = uiremain + 1;
             if (transfer - 1) {
                 memcpy_s(apUnderflow->Entries, (transfer - 1) * sizeof(SettingTreeEntry),
                          left->Entries + firstMoved, (transfer - 1) * sizeof(SettingTreeEntry));
                 memcpy_s(apUnderflow->pNodes + 1, (transfer - 1) * sizeof(BSTBTreePolicy_Node *),
                          left->pNodes + 1 + firstMoved, (transfer - 1) * sizeof(BSTBTreePolicy_Node *));
             }
-            apParent->copy(auiIndex, left, remain, 1);
+            apParent->copy(auiIndex, left, uiremain, 1);
             apUnderflow->pNodes[0] = apParent->pNodes[auiIndex + 1];
             apParent->pNodes[auiIndex + 1] = apUnderflow;
             apUnderflow->uiUsedEntries = transfer + 1;
-            left->uiUsedEntries = remain;
+            left->uiUsedEntries = uiremain;
             aruiHeightModified = 0;
         } else {
             apParent->pNodes[auiIndex + 1] = apUnderflow->pNodes[0];
@@ -10619,21 +10619,21 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_RangeFollowerInfo() {
     uint32_t           oldCapacity = capacity;
     ScatterTableEntry* poldTable  = entries;
-    uint32_t           newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
         MemoryManager::GetSingleton(),
-        static_cast<size_t>(newCapacity) * sizeof(ScatterTableEntry),
+        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
         0,
         false));
-    capacity  = newCapacity;
-    freeCount = newCapacity;
+    capacity  = uinewsize;
+    freeCount = uinewsize;
     entries   = newEntries;
-    lastFree  = newCapacity;
+    lastFree  = uinewsize;
 
     if (newEntries) {
         ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -10700,21 +10700,21 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_RangeLeaderInfo() {
     uint32_t           oldCapacity = capacity;
     ScatterTableEntry* poldTable  = entries;
-    uint32_t           newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
         MemoryManager::GetSingleton(),
-        static_cast<size_t>(newCapacity) * sizeof(ScatterTableEntry),
+        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
         0,
         false));
-    capacity  = newCapacity;
-    freeCount = newCapacity;
+    capacity  = uinewsize;
+    freeCount = uinewsize;
     entries   = newEntries;
-    lastFree  = newCapacity;
+    lastFree  = uinewsize;
 
     if (newEntries) {
         ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -11164,10 +11164,10 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(H
     BSTScatterTableEntry* entry = aWhere.pCurr;
     if (entry)
     {
-        BSTScatterTableEntry* removed = entry->pNext;
-        if (removed)
+        BSTScatterTableEntry* pfree = entry->pNext;
+        if (pfree)
         {
-            if (removed == table->chainEnd)
+            if (pfree == table->chainEnd)
             {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, entry->Key, 0);
@@ -11180,18 +11180,18 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(H
                         predecessor = predecessor->pNext;
                     predecessor->pNext = table->chainEnd;
                 }
-                removed = entry;
+                pfree = entry;
                 ++entry;
             }
             else
             {
-                entry->Key = removed->Key;
-                entry->Value = removed->Value;
-                entry->pNext = removed->pNext;
-                if (removed < entry)
+                entry->Key = pfree->Key;
+                entry->Value = pfree->Value;
+                entry->pNext = pfree->pNext;
+                if (pfree < entry)
                     ++entry;
             }
-            removed->pNext = nullptr;
+            pfree->pNext = nullptr;
             ++table->freeCount;
         }
 
@@ -11240,8 +11240,8 @@ public:
 // each level repairs an underflow through RestoreUnderflow.
 void SettingTree::BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(BSTBTreePolicy_Node* apNode, BSTBTreePolicy_Node* apNextNode, unsigned int& aruiHeightModified, unsigned int auiRight)
 {
-	unsigned int last = apNextNode->uiUsedEntries - 1;
-	BSTBTreePolicy_Node* child = apNextNode->pNodes[last + 1];
+	unsigned int uientry = apNextNode->uiUsedEntries - 1;
+	BSTBTreePolicy_Node* child = apNextNode->pNodes[uientry + 1];
 	if (child)
 	{
 		BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(apNode, child, aruiHeightModified, auiRight);
@@ -11250,11 +11250,11 @@ void SettingTree::BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(BSTBTreePolicy_N
 		return;
 	}
 
-	apNextNode->pNodes[last + 1] = apNode->pNodes[auiRight + 1];
-	memcpy_s(&apNode->Entries[auiRight], sizeof(SettingTreeEntry), &apNextNode->Entries[last], sizeof(SettingTreeEntry));
-	memcpy_s(apNode->pNodes + 1 + auiRight, sizeof(BSTBTreePolicy_Node*), apNextNode->pNodes + 1 + last, sizeof(BSTBTreePolicy_Node*));
-	apNextNode->uiUsedEntries = last;
-	aruiHeightModified = last < 2;
+	apNextNode->pNodes[uientry + 1] = apNode->pNodes[auiRight + 1];
+	memcpy_s(&apNode->Entries[auiRight], sizeof(SettingTreeEntry), &apNextNode->Entries[uientry], sizeof(SettingTreeEntry));
+	memcpy_s(apNode->pNodes + 1 + auiRight, sizeof(BSTBTreePolicy_Node*), apNextNode->pNodes + 1 + uientry, sizeof(BSTBTreePolicy_Node*));
+	apNextNode->uiUsedEntries = uientry;
+	aruiHeightModified = uientry < 2;
 }
 }   // namespace ns_BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting
 
@@ -11702,24 +11702,24 @@ struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, B
 // the block could not grow.
 bool BGSProcedureRangeExecState_WaypointRecordArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BGSProcedureRangeExecState
 
@@ -11752,27 +11752,27 @@ static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
 }
 
 bool __fastcall Array::Resize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
         }
-        if (ok) {
+        if (bres) {
             ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_Actor
 
@@ -11937,12 +11937,12 @@ void BSAutoLockReadLockPolicy_BSReadWriteLock_Unlock(void* aLock) { BSReadWriteL
 // @f4 0x140026aa0  bscore/BSSpinLock.h:125
 void BSSpinLock_Unlock(BSSpinLock* lock)
 {
-    uint32_t c = lock->lockCount;
-    uint32_t next = c - 1;
+    uint32_t uilockCount = lock->lockCount;
+    uint32_t next = uilockCount - 1;
     if (next == 0) {
         lock->owningThread = next;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)c);
+        _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)uilockCount);
     } else {
         _InterlockedDecrement((long*)&lock->lockCount);
     }

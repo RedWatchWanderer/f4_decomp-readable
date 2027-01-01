@@ -306,13 +306,13 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         if (pevent->type - 1 > 3)
             goto forwardMessage;
         void* root;
-        void* node = 0;
+        void* pCamera = 0;
         float horizontal;
         float vertical;
         bool firstPerson = false;
         if (!PowerArmor_QActorInPowerArmor(pPlayer_2)) {
             root = pPlayer_2->Root(true);
-            node = Main_spWorldRoot->node;
+            pCamera = Main_spWorldRoot->node;
             horizontal = fPipboyScreenGlassDepth_uValue_str;
             vertical = fPipboyScreenGlassRefractStrength_uValue_str;
             firstPerson = true;
@@ -320,14 +320,14 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
             root = *PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
             Renderer* prenderer = Interface3D_Renderer_GetByName(&menu->CustomRendererName);
             if (prenderer)
-                node = prenderer->spCamera_NativeAspect;
+                pCamera = prenderer->spCamera_NativeAspect;
             horizontal = fPipboyScreenGlassDepth_PowerArmor_uValue_str;
             vertical = fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
         }
         void* screen = BSUtilities_GetObjectByName(root, BSFixedString("Screen:0"), true, true);
-        if (screen && node) {
+        if (screen && pCamera) {
             UIUtils_SetScreenGeometry(screen);
-            if (UIUtils_PickScreen(node, firstPerson, horizontal, vertical)) {
+            if (UIUtils_PickScreen(pCamera, firstPerson, horizontal, vertical)) {
                 float newX;
                 float newY;
                 float left;

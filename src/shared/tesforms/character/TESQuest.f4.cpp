@@ -579,9 +579,9 @@ bool TESQuest::Load(TESFile *apFile) {
       unsigned uiID = 0;
       TESFile_GetChunkData_uint(apFile, &uiID, 4);
       void *storage = operator_new(sizeof(BGSLocAlias));
-      BGSLocAlias *alias = storage ? new (storage) BGSLocAlias(this, uiID) : 0;
-      BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSLocAlias(&pAliasesA, alias);
-      alias->Load(apFile);
+      BGSLocAlias *palias = storage ? new (storage) BGSLocAlias(this, uiID) : 0;
+      BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSLocAlias(&pAliasesA, palias);
+      palias->Load(apFile);
       break;
     }
     }
@@ -753,16 +753,16 @@ struct TESQuest
 uint16_t TESQuest::TESQuest_GetStageIndexForStageItem(TESQuestStageItem* apStageItem)
 {
     bool found = false;
-    uint16_t result = 0;
+    uint16_t usresult = 0;
     for (ItemEntryArray::iterator it = m_listStages.begin(); it != m_listStages.end() && !found; ++it)
     {
         if (*it && apStageItem == (*it)->TESQuestStage_GetStageItem(apStageItem->ucIndex))
         {
             found = true;
-            result = (*it)->id;
+            usresult = (*it)->id;
         }
     }
-    return result;
+    return usresult;
 }
 }   // namespace ns_TESQuest_GetStageIndexForStageItem
 
@@ -1752,10 +1752,10 @@ bool TESQuest::FillAliases(const BGSStoryEvent* apTriggerEvent, PeriodicUpdateTi
 	bool bfindtimedout = false;
 	// Q14: place rLocMap after bfindtimedout so lea r14, [rcx+0x90] schedules at +0x004e.
 	BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSLocation*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation*, BSTScatterTableDefaultKVStorage> >, 8> >& rLocMap = pAliasedLocMap;
-	bool bContinuing = this == TESQuest_pCurrPartialQuest;
-	unsigned int uiStartIndex = bContinuing ? TESQuest_uiCurrPartialAliasIdx : 0;
+	bool bpartial = this == TESQuest_pCurrPartialQuest;
+	unsigned int uiStartIndex = bpartial ? TESQuest_uiCurrPartialAliasIdx : 0;
 	// Q14: query pAliasedLocMap.size() directly to match Gopt reassociation at +0x006d..+0x0075.
-	if (bContinuing || (pAliasedLocMap.size() + uiTotalRefsAliased == 0 && !pStartEventData))
+	if (bpartial || (pAliasedLocMap.size() + uiTotalRefsAliased == 0 && !pStartEventData))
 	{
 		BSAutoWriteLock lock(AliasAccessLock);
 		pStartEventData = apTriggerEvent;
@@ -1828,7 +1828,7 @@ bool TESQuest::FillAliases(const BGSStoryEvent* apTriggerEvent, PeriodicUpdateTi
 			// Q14: direct if/else-if avoids synthetic bContinue local and matches R4 reload scheduling.
 			if (!bfindtimedout && (!bResult || uiIndex + 1 >= uiAliasCount))
 			{
-				if (bContinuing)
+				if (bpartial)
 				{
 					TESQuest_pCurrPartialQuest = 0;
 					TESQuest_uiCurrPartialAliasIdx = 0;
@@ -2074,13 +2074,13 @@ void TESQuest::ClearAliases() {
                     delete task;
             }
         }
-        for (unsigned i = 0; i < pAliasesA.size; ++i) {
-            BGSBaseAlias* alias = pAliasesA[i];
+        for (unsigned uialiasIndex = 0; uialiasIndex < pAliasesA.size; ++uialiasIndex) {
+            BGSBaseAlias* alias = pAliasesA[uialiasIndex];
             if (alias && (alias->QType().pData == BGSRefAlias_Type.pData ||
                           alias->QType().pData == BGSRefAlias_CollType.pData)) {
-                while (hAliasedHandlesA[i].items.size) {
-                    RefHandle ref(hAliasedHandlesA[i].buffer()[0]);
-                    hAliasedHandlesA[i].eraseFirst();
+                while (hAliasedHandlesA[uialiasIndex].items.size) {
+                    RefHandle ref(hAliasedHandlesA[uialiasIndex].buffer()[0]);
+                    hAliasedHandlesA[uialiasIndex].eraseFirst();
                     --uiTotalRefsAliased;
                     if (ref.value != BSUntypedPointerHandle_21_5_hNull)
                         static_cast<BGSRefAlias*>(alias)->RemoveFromRef(ref);
@@ -2416,9 +2416,9 @@ void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
     GlobalLock globalLock;
     {
         BSAutoWriteLock guard(&AliasAccessLock);
-        uint32_t index = TESQuest_GetAliasIndex_BGSBaseAlias(object);
-        if (index != 0xffffffff) {
-            TESQuest_ClearAliasAtIndex(index);
+        uint32_t uiindex = TESQuest_GetAliasIndex_BGSBaseAlias(object);
+        if (uiindex != 0xffffffff) {
+            TESQuest_ClearAliasAtIndex(uiindex);
         }
     }
     BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&globalLock);
@@ -2613,7 +2613,7 @@ public:
 void TESQuest::ClearRefCollectionAlias(const BGSRefCollectionAlias& arAlias)
 {
     BGSDynamicPersistenceManager::RefPromoteAutoLock promotelocker;
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(AliasAccessLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> aliaslock(AliasAccessLock);
     unsigned int uiIndex = GetAliasIndex(arAlias);
     if (uiIndex != 0xFFFFFFFF) {
         for (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href : hAliasedHandlesA[uiIndex]) {
@@ -4612,7 +4612,7 @@ public:
 // src: PC_PDB_2019 0x1405dca50
 void TESQuest::OutputAliases()
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> aliasLock(AliasAccessLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> aliaslock(AliasAccessLock);
 
     unsigned int uiindex;
     const unsigned int uiCount = pAliasesA.QSize();
@@ -5045,7 +5045,7 @@ void TESQuest::LoadAllChildDataForAllQuests()
 
 	ArrayQuickSort<TESQuest*, QuestSorter, BSScrapArrayAllocator>(queststoloadA, sorter);
 
-	const bool savedLoading = TESDataHandler_bSaveLoad;
+	const bool boldval = TESDataHandler_bSaveLoad;
 	TESDataHandler_bSaveLoad = true;
 	BSScrapArray<TESForm*> loadedformsA;
     {
@@ -5077,7 +5077,7 @@ void TESQuest::LoadAllChildDataForAllQuests()
 
 	if (!pSaveLoadGame->GetDeferInitForms())
 		pSaveLoadGame->InitForms(false);
-	TESDataHandler_bSaveLoad = savedLoading;
+	TESDataHandler_bSaveLoad = boldval;
 }
 
 }   // namespace ns_TESQuest_LoadAllChildDataForAllQuests
@@ -7201,9 +7201,9 @@ void TESQuest::ForEachAliasedRef<lambda_70f841fb9da9444230baebd0b11ce1ca>(
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (uint32_t i = 0; i < pAliasesA.size && eResult == BSContainer::kContinue; ++i)
     {
-        const BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>& handles = hAliasedHandlesA[i];
-        for (uint32_t j = 0; j < handles.size && eResult == BSContainer::kContinue; ++j)
-            eResult = arFunc(pAliasesA[i], handles[j]);
+        const BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>& rarray = hAliasedHandlesA[i];
+        for (uint32_t uj = 0; uj < rarray.size && eResult == BSContainer::kContinue; ++uj)
+            eResult = arFunc(pAliasesA[i], rarray[uj]);
     }
 }
 }   // namespace ns_TESQuest_ForEachAliasedRef_lambda_70f841fb
@@ -8581,13 +8581,13 @@ void QueuedPromoteQuestTask::Run()
         BGSLocation* pLocation = LocationReferencesArray[i].pLocation;
         BSTArray<UnloadedRefData, BSTArrayHeapAllocator> unloadedDataArray;
         pLocation->LoadPersistentRefChunk(unloadedDataArray);
-        uint32_t uiUnloaded = unloadedDataArray.QSize();
+        uint32_t uiunloadedRefCount = unloadedDataArray.QSize();
         uint32_t uiIDs = LocationReferencesArray[i].kRefIDs.QSize();
         for (uint32_t j = 0; j < uiIDs; ++j) {
-            uint32_t uiID = LocationReferencesArray[i].kRefIDs[j];
+            uint32_t irefID = LocationReferencesArray[i].kRefIDs[j];
             bool bFound = false;
-            for (uint32_t k = 0; k < uiUnloaded && !bFound; ++k) {
-                if (unloadedDataArray[k].uiRefID == uiID) {
+            for (uint32_t k = 0; k < uiunloadedRefCount && !bFound; ++k) {
+                if (unloadedDataArray[k].uiRefID == irefID) {
                     UnloadedRefData* pD = (UnloadedRefData*)unloadedDataArray.data;
                     PromoteRefArray.Add(pD[k]);
                     bFound = true;
@@ -8642,7 +8642,7 @@ typedef BSTSmallArray<Handle, 1> Item;
 template<>
 bool BSTArray<Item, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Item* item = static_cast<Item*>(data);
         if (item) {
@@ -8654,22 +8654,22 @@ bool BSTArray<Item, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0)
-            result = Allocate(aiNewSize, sizeof(Item));
+            bres = Allocate(aiNewSize, sizeof(Item));
         else
-            result = Reallocate(aiNewSize, size, 0, 0, sizeof(Item));
-        if (result)
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(Item));
+        if (bres)
             ConstructDefaultItems(size, aiNewSize - size);
     } else if (aiNewSize < size) {
         DestructItems(aiNewSize, size - aiNewSize);
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result)
+    if (bres)
         size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSTSmallArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

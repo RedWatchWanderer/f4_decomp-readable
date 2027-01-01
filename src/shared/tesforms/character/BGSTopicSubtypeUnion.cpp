@@ -101,8 +101,8 @@ TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(
     else
     {
         int subtype = self->eGeneralTopicSubtype;
-        int type = (subtype < 0x7d) ? pTopicSubtypeData_0_eType[subtype].type : 8;
-        presult = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, type, subtype, apSpeaker, apTalkTarget, nullptr, nullptr, nullptr);
+        int etype = (subtype < 0x7d) ? pTopicSubtypeData_0_eType[subtype].type : 8;
+        presult = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, etype, subtype, apSpeaker, apTalkTarget, nullptr, nullptr, nullptr);
     }
 
     return presult;

@@ -473,9 +473,9 @@ void ObstacleTaskData::Process()
     MemoryContextScope kContext(0x4b);
     if (pInfo->GetNavMesh(spSrcMesh)) {
         spNewNavMesh = new NavMesh();
-        BSNavmesh* pSrcMesh = spSrcMesh.get();
+        BSNavmesh* psrcMesh = spSrcMesh.get();
         BSTSmartPointer<NavMesh> spmesh(static_cast<NavMesh*>(spNewNavMesh.get()));
-        static_cast<NavMesh*>(pSrcMesh)->MakeCopyForObstacle(spmesh);
+        static_cast<NavMesh*>(psrcMesh)->MakeCopyForObstacle(spmesh);
         SortOperations();
         for (unsigned int i = 0; i < Operations.size; ++i) {
             switch (Operations[i].eType) {

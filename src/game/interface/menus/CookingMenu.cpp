@@ -685,10 +685,10 @@ int RecipeFormPredicate::operator()(TESForm* apForm) const
     if (!apForm->condition.IsTrueForAllButFunction(params, 0x11c0))
         return true;
 
-    TESForm* pNameForm = apForm->pUnk060;
-    if (!pNameForm)
+    TESForm* pcreatedItem = apForm->pUnk060;
+    if (!pcreatedItem)
         return true;
-    const char* pName = TESFullName::GetFullName(pNameForm);
+    const char* pName = TESFullName::GetFullName(pcreatedItem);
     if (!pName || !pName[0])
         return true;
 
@@ -1469,10 +1469,10 @@ template<> template<>
 // src: PC_PDB_2019 0x140b13310
 void BSTArray<ModChoice>::ConstructItems<const ModChoice&>(unsigned aiStartIndex, unsigned aiCount, const ModChoice& aP0)
 {
-    ModChoice* next = static_cast<ModChoice*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next) {
-        if (next)
-            WorkbenchMenuBase_ModChoiceData_ctor(next, aP0);
+    ModChoice* ploc = static_cast<ModChoice*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc)
+            WorkbenchMenuBase_ModChoiceData_ctor(ploc, aP0);
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ModChoiceData
@@ -1531,10 +1531,10 @@ struct BSTArray_BSTTuple_NiAVObject_BGSKeyword
 uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(BSTArray_BSTTuple_NiAVObject_BGSKeyword* arArray, const PairKey* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t size = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     uint32_t index = aiStartIndex;
 
-    if (aiStartIndex < size)
+    if (aiStartIndex < isize)
     {
         uint64_t offset = static_cast<uint64_t>(aiStartIndex) << 4;
         do
@@ -1548,7 +1548,7 @@ uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(BSTArray_BSTTuple
 
             ++index;
             offset += 0x10;
-        } while (index < size);
+        } while (index < isize);
     }
 
     return found;
@@ -1671,8 +1671,8 @@ int CookingMenu_lambda_2dae0f16_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && CookingMenu_lambda_2dae0f16_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && CookingMenu_lambda_2dae0f16_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -1905,21 +1905,21 @@ int CookingMenu_lambda_d922b752_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = CookingMenu_lambda_d922b752_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = CookingMenu_lambda_d922b752_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_d922b752(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_d922b752(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_d922b752
 
@@ -2050,15 +2050,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add
 
@@ -2073,15 +2073,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add
 

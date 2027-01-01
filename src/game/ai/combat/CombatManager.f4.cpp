@@ -205,9 +205,9 @@ void CombatManager::Update(bool abTimeStopped)
     if (!abTimeStopped) {
         LockGuard guard(&CombatGroupLock);
         for (uint32_t i = 0; i < CombatGroups_m_usSize; ++i) {
-            Child* child = CombatGroups_m_pBase[i];
-            if (child && !CombatGroup_IsEmpty(child)) {
-                CombatGroup_Update(child);
+            Child* pgroup = CombatGroups_m_pBase[i];
+            if (pgroup && !CombatGroup_IsEmpty(pgroup)) {
+                CombatGroup_Update(pgroup);
             }
         }
         ApplyScaled(pPlayer_2, BSTSingletonSDMBase_pinstanceS_VATS, appTimer_fDelta);
@@ -267,10 +267,10 @@ bool CombatManager::AddGroupMember(Actor* apActor, CombatGroup* apGroup)
     bool bAdded = false;
     if (apActor->pCombatController)
     {
-        CombatGroup* pOldGroup = apActor->pCombatController->pCombatGroup;
-        if (pOldGroup == apGroup)
+        CombatGroup* pcurrentGroup = apActor->pCombatController->pCombatGroup;
+        if (pcurrentGroup == apGroup)
             bAdded = true;
-        else if (CombatGroup::MergeGroups(apGroup, pOldGroup))
+        else if (CombatGroup::MergeGroups(apGroup, pcurrentGroup))
             bAdded = true;
     }
     else
@@ -325,15 +325,15 @@ public:
 // src: PC_PDB_2019 0x141084e20
 bool CombatManager::AddMemberToGroup(Actor& arActor, CombatGroup* apGroup)
 {
-    bool result = false;
+    bool bresult = false;
     if (apGroup) {
         BSAutoWriteLock guard(&CombatGroupLock);
-        for (unsigned i = 0; i < CombatGroups_m_usSize && !result; i++)
-            result = CombatGroups_m_pBase[i] == apGroup;
-        if (result && !apGroup->IsMember(&arActor))
-            result = apGroup->AddMember(&arActor);
+        for (unsigned i = 0; i < CombatGroups_m_usSize && !bresult; i++)
+            bresult = CombatGroups_m_pBase[i] == apGroup;
+        if (bresult && !apGroup->IsMember(&arActor))
+            bresult = apGroup->AddMember(&arActor);
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CombatManager_AddMemberToGroup
 
@@ -1023,10 +1023,10 @@ void CombatManager::TargetLocalActor(Actor* apActor, CombatGroup* apGroup)
     __int64 itargetingBitfield;
     if (!pLocalActorTargetingMap->kTable.GetAt(hactor, itargetingBitfield))
         itargetingBitfield = 0;
-    const __int64 iGroupBit = 1i64 << apGroup->uiGroupNum;
-    if (!(itargetingBitfield & iGroupBit))
+    const __int64 igrouptargetBit = 1i64 << apGroup->uiGroupNum;
+    if (!(itargetingBitfield & igrouptargetBit))
     {
-        itargetingBitfield |= iGroupBit;
+        itargetingBitfield |= igrouptargetBit;
         pLocalActorTargetingMap->kTable.SetAt(hactor, itargetingBitfield);
     }
 }
@@ -1170,9 +1170,9 @@ void CombatManager::UntargetLocalActor(Actor *apActor, CombatGroup *apGroup) {
   ActorTargetTable::Entry *pFound;
   if (pLocalActorTargetingMap->table.Lookup(hactor, pFound)) {
     __int64 itargetingBitfield = pFound->Value;
-    __int64 iGroupBit = (__int64)1 << apGroup->uiGroupNum;
-    if ((itargetingBitfield & iGroupBit) != 0) {
-      itargetingBitfield &= ~iGroupBit;
+    __int64 igrouptargetBit = (__int64)1 << apGroup->uiGroupNum;
+    if ((itargetingBitfield & igrouptargetBit) != 0) {
+      itargetingBitfield &= ~igrouptargetBit;
       pLocalActorTargetingMap->table.SetAt(hactor, uiKey, itargetingBitfield);
     }
   }
@@ -1445,16 +1445,16 @@ unsigned int CombatManager::FindLocalActorsInRadius(NiPoint3 aLocation, float af
     Actor* apAttackingActor, unsigned int* apOutNumSelf, unsigned int* apOutNumGroupMembers,
     unsigned int* apOutNumTargets, unsigned int* apOutNumNonTargets)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(LocalActorLock);
-    unsigned int uiCount = 0;
-    unsigned int uiNumSelf = 0;
-    unsigned int uiNumGroupMembers = 0;
-    unsigned int uiNumTargets = 0;
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(LocalActorLock);
+    unsigned int inumActorsInRadius = 0;
+    unsigned int inumSelfInRadius = 0;
+    unsigned int inumGroupMembersInRadius = 0;
+    unsigned int inumTargetsInRadius = 0;
     unsigned int uiNumNonTargets = 0;
-    CombatGroup* pGroup = apAttackingActor->GetCombatGroup();
-    __int64 iGroupMask = 0;
-    if (pGroup)
-        iGroupMask = 1i64 << pGroup->uiGroupNum;
+    CombatGroup* pcombatGroup = apAttackingActor->GetCombatGroup();
+    __int64 igrouptargetBit = 0;
+    if (pcombatGroup)
+        igrouptargetBit = 1i64 << pcombatGroup->uiGroupNum;
     BSTHashMap<BSPointerHandle<Actor>, __int64, BSTDefaultScatterTable>::ConstIterator it = pLocalActorTargetingMap->begin();
     BSTHashMap<BSPointerHandle<Actor>, __int64, BSTDefaultScatterTable>::ConstIterator* pIt = &it;
     while (it != pLocalActorTargetingMap->end()) {
@@ -1471,13 +1471,13 @@ unsigned int CombatManager::FindLocalActorsInRadius(NiPoint3 aLocation, float af
             CombatUtilities::CalculateAnticipatedLocation(spactor, afTime, actorLoc);
             NiPoint3 diff = aLocation - actorLoc;
             if (!(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z >= afRadius * afRadius)) {
-                ++uiCount;
+                ++inumActorsInRadius;
                 if (spactor == apAttackingActor)
-                    ++uiNumSelf;
-                else if ((it.pEnd ? spactor->GetCombatGroup() : spactor->GetCombatGroup()) == pGroup)
-                    ++uiNumGroupMembers;
-                else if (iGroupMask & iTargetMask)
-                    ++uiNumTargets;
+                    ++inumSelfInRadius;
+                else if ((it.pEnd ? spactor->GetCombatGroup() : spactor->GetCombatGroup()) == pcombatGroup)
+                    ++inumGroupMembersInRadius;
+                else if (igrouptargetBit & iTargetMask)
+                    ++inumTargetsInRadius;
                 else
                     ++uiNumNonTargets;
             }
@@ -1485,14 +1485,14 @@ unsigned int CombatManager::FindLocalActorsInRadius(NiPoint3 aLocation, float af
         ++*pIt;
     }
     if (apOutNumSelf)
-        *apOutNumSelf = uiNumSelf;
+        *apOutNumSelf = inumSelfInRadius;
     if (apOutNumGroupMembers)
-        *apOutNumGroupMembers = uiNumGroupMembers;
+        *apOutNumGroupMembers = inumGroupMembersInRadius;
     if (apOutNumTargets)
-        *apOutNumTargets = uiNumTargets;
+        *apOutNumTargets = inumTargetsInRadius;
     if (apOutNumNonTargets)
         *apOutNumNonTargets = uiNumNonTargets;
-    return uiCount;
+    return inumActorsInRadius;
 }
 }   // namespace ns_CombatManager_FindLocalActorsInRadius
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1745,13 +1745,13 @@ void CombatManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     uint32_t igroupNum = 0;
     uint32_t start = BGSSaveGameBuffer_StartVariableSizedValue((uint8_t *)apSaveGameBuffer);
     for (uint32_t i = 0; i < CombatGroups.m_usSize; i++) {
-        CombatGroup *group = CombatGroups.m_pBase[i];
-        if (group) {
-            uint32_t igroupID = group->uiGroupID;
+        CombatGroup *pgroup = CombatGroups.m_pBase[i];
+        if (pgroup) {
+            uint32_t igroupID = pgroup->uiGroupID;
             apSaveGameBuffer->Write(igroupID);
-            uint32_t v = group->uiGroupType;
+            uint32_t v = pgroup->uiGroupType;
             apSaveGameBuffer->Write(v);
-            CombatGroup_SaveGame((uint8_t *)group, (uint8_t *)apSaveGameBuffer);
+            CombatGroup_SaveGame((uint8_t *)pgroup, (uint8_t *)apSaveGameBuffer);
             igroupNum++;
         }
     }
@@ -1893,8 +1893,8 @@ public:
 // src: PC_PDB_2019 0x141086e90
 CombatGroup* CombatManager::GetCombatGroup(unsigned int auiGroupID) {
     BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> guard(CombatGroupLock);
-    for (unsigned int index = 0; index < CombatGroups.m_usSize; ++index) {
-        CombatGroup* group = CombatGroups.m_pBase[index];
+    for (unsigned int i = 0; i < CombatGroups.m_usSize; ++i) {
+        CombatGroup* group = CombatGroups.m_pBase[i];
         if (group && group->uiGroupID == auiGroupID) {
             return group;
         }
@@ -2105,18 +2105,18 @@ CombatGroup* CombatManager::SplitPlayerCombatGroup(Actor* apMember)
     pGroup->RemoveMember(apMember);
     if (pGroup->MemberArray.size > 1)
     {
-        CombatGroup* pOldGroup = pGroup;
-        pOldGroup->RemoveMember(pPlayer_2);
+        CombatGroup* poldPlayerGroup = pGroup;
+        poldPlayerGroup->RemoveMember(pPlayer_2);
         pGroup = CreateCombatGroup();
         pGroup->AddMember(pPlayer_2);
         pPlayer_2->SetCombatGroup(pGroup);
-        pGroup->CopyTargets(pOldGroup);
-        for (unsigned int i = 0; i < pOldGroup->MemberArray.size; ++i)
+        pGroup->CopyTargets(poldPlayerGroup);
+        for (unsigned int i = 0; i < poldPlayerGroup->MemberArray.size; ++i)
         {
-            CombatHandlePtr<Actor> spmember(pOldGroup->MemberArray[i].hActor);
+            CombatHandlePtr<Actor> spmember(poldPlayerGroup->MemberArray[i].hActor);
             if (spmember && (static_cast<unsigned char>(spmember->m_uFlags.Flags >> 26) & 1) && pGroup->AddMember(spmember))
             {
-                pOldGroup->RemoveMember(spmember);
+                poldPlayerGroup->RemoveMember(spmember);
                 spmember->SetCombatGroup(pGroup);
                 --i;
             }

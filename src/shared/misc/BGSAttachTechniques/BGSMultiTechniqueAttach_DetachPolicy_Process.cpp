@@ -310,16 +310,16 @@ namespace BGSMultiTechniqueAttach   // the PDB's BGSMultiTechniqueAttach is a cl
 // src: PC_PDB_2019 0x140175840
 bool BGSMultiTechniqueAttach::DetachPolicy::Process(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>*& arpAttachObjsA, RefAttachTechniqueInput& arData)
 {
-    NiPointer<NiNode> spNode = arData.spAttaching->IsNode();
+    NiPointer<NiNode> sporiginalNode = arData.spAttaching->IsNode();
     for (NiPointer<NiAVObject>& rpAttachObj : *arpAttachObjsA)
     {
         arData.SetAttaching(rpAttachObj);
         BGSAttachTechniquesUtil::DetachTechniquesFunctor detachFunctor;
         BGSAttachTechniquesUtil::ProcessAttachTechniques(arData, detachFunctor);
-        spNode->AttachChild(rpAttachObj, true);
+        sporiginalNode->AttachChild(rpAttachObj, true);
     }
-    arData.SetAttaching(spNode);
-    bool bSuccess = arData.spAttaching->IsNode()->GetChildCount() == arpAttachObjsA->size;
+    arData.SetAttaching(sporiginalNode);
+    bool bsuccessful = arData.spAttaching->IsNode()->GetChildCount() == arpAttachObjsA->size;
     arpAttachObjsA->Clear(true);
-    return bSuccess;
+    return bsuccessful;
 }

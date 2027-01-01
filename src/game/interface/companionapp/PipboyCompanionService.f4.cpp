@@ -221,11 +221,11 @@ public:
 // src: PC_PDB_2019 0x1409fda70
 PipboyCommand* PipboyCompanionService::CreateCommand(Json::Value& arCommandData) {
     unsigned int uiCommandId = arCommandData[PipboyCompanionService_CommandIdKeySC.QString()].asUInt();
-    int iType = static_cast<int>(arCommandData[PipboyCompanionService_CommandTypeKeySC.QString()].asUInt());
+    int ecommandType = static_cast<int>(arCommandData[PipboyCompanionService_CommandTypeKeySC.QString()].asUInt());
     Json::Value& rArgs = arCommandData[PipboyCompanionService_CommandArgumentsKeySC.QString()];
 
     PipboyCommand* pCommand = nullptr;
-    switch (iType) {
+    switch (ecommandType) {
     case 5:
         pCommand = new ToggleQuestActiveStatusCommand(uiCommandId);
         break;

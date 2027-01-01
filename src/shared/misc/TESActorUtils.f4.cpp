@@ -37,7 +37,7 @@ struct NiAVObject
 
 void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAVObject& arRoot, const int32_t* a_index, bool abTarget)
 {
-	void* result = 0;
+	void* preturnVal = 0;
 	if (*a_index < 0x1A) {
 		BSFixedString nameToFind;
 		nameToFind.BSFixedString_ctor();
@@ -47,9 +47,9 @@ void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAV
 				nameToFind.BSFixedString_operator_assign(abTarget ? ppart->TargetName : ppart->NodeName);
 		}
 		if (nameToFind.QLength())
-			result = arRoot.BSUtilities_GetObjectByName(nameToFind, true, true);
+			preturnVal = arRoot.BSUtilities_GetObjectByName(nameToFind, true, true);
 	}
-	return result;
+	return preturnVal;
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_BGSBodyPartData
 

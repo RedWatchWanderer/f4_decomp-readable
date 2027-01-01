@@ -1641,13 +1641,13 @@ void TerminalMenu::SetMode(Mode nextMode)
         case kWaitingForResponse: {
             const unsigned int itemCount = MenuItemList.QSize();
             if (GetSelectedIndex() < itemCount) {
-                const BGSTerminal::MenuItem* item = MenuItemList[GetSelectedIndex()].item;
-                if ((item->flags & BGSTerminal::MenuItem::kSubmenu) && item->submenu) {
-                    BGSTerminal* submenu = item->submenu;
+                const BGSTerminal::MenuItem* ritem = MenuItemList[GetSelectedIndex()].item;
+                if ((ritem->flags & BGSTerminal::MenuItem::kSubmenu) && ritem->submenu) {
+                    BGSTerminal* psubmenu = ritem->submenu;
                     HistoryA.Add(TerminalMenuUtils_pTerminalObj);
-                    TerminalMenuUtils_pTerminalObj = submenu;
+                    TerminalMenuUtils_pTerminalObj = psubmenu;
                     PopulateList();
-                } else if (item->flags & BGSTerminal::MenuItem::kReturnToTop) {
+                } else if (ritem->flags & BGSTerminal::MenuItem::kReturnToTop) {
                     if (TerminalMenuUtils_pDefaultTerminalObj) {
                         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                         queue->AddMessage(InterfaceStrings::QTerminalMenu(), kHide);
@@ -1656,7 +1656,7 @@ void TerminalMenu::SetMode(Mode nextMode)
                         HistoryA.Clear();
                         PopulateList();
                     }
-                } else if (item->flags & BGSTerminal::MenuItem::kRefreshList) {
+                } else if (ritem->flags & BGSTerminal::MenuItem::kRefreshList) {
                     PopulateList();
                 }
             }

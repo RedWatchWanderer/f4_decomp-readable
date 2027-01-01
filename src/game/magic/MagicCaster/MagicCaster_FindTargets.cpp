@@ -1494,13 +1494,13 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
     aruiTargetCount = 0;
     if (ptarget || SecondaryTargetsA.size)
     {
-      unsigned int uiEffectCount = pspell->listOfEffects.size;
+      unsigned int uicount = pspell->listOfEffects.size;
       if (pspell->cFormType == 0x21)
-        uiEffectCount = 1;
+        uicount = 1;
       MagicTarget* pmagicTarget = ptarget ? ptarget->GetMagicTarget() : 0;
       {
         MagicTarget::ResultsCollector collector(pmagicTarget, pcasterActor, pspell);
-        for (unsigned int i = 0; i < uiEffectCount; ++i)
+        for (unsigned int i = 0; i < uicount; ++i)
         {
           EffectItem* peffect = pspell->listOfEffects[i];
           if (peffect->GetArea() > 0 && peffect->pEffectSetting->eArchetype != 0x23)

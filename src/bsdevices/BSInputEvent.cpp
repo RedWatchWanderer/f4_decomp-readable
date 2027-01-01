@@ -692,35 +692,35 @@ struct BSInputEventQueue {
 // src: PC_PDB_2019 0x141b2d8b0
 InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
     InputEvent* result = aArrayHeadA;
-    uint8_t idx = 1;
+    uint8_t eventCt = 1;
     while (result && result->state != -1) {
-        if (idx >= aCacheSize) {
+        if (eventCt >= aCacheSize) {
             break;
         }
-        result = &aArrayHeadA[idx++];
+        result = &aArrayHeadA[eventCt++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&InputLock);
-        InputEvent* cur = pQueueHead;
+        InputEvent* pcurrEvent = pQueueHead;
         InputEvent* found = 0;
-        InputEvent* prev = 0;
-        while (!found && cur) {
-            if (cur->eventType == aeType && cur->state != -1) {
-                found = cur;
+        InputEvent* pprevEvent = 0;
+        while (!found && pcurrEvent) {
+            if (pcurrEvent->eventType == aeType && pcurrEvent->state != -1) {
+                found = pcurrEvent;
             } else {
-                prev = cur;
-                cur = cur->next;
+                pprevEvent = pcurrEvent;
+                pcurrEvent = pcurrEvent->next;
             }
         }
         if (found) {
-            if (prev) {
-                prev->next = found->next;
+            if (pprevEvent) {
+                pprevEvent->next = found->next;
             }
             if (found == pQueueHead) {
                 pQueueHead = pQueueHead->next;
             }
             if (found == pQueueTail) {
-                pQueueTail = prev;
+                pQueueTail = pprevEvent;
             }
             found->state = -1;
             found->next = 0;
@@ -773,35 +773,35 @@ struct BSInputEventQueue {
 // src: PC_PDB_2019 0x141b2d9b0
 InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
     InputEvent* result = aArrayHeadA;
-    uint8_t idx = 1;
+    uint8_t eventCt = 1;
     while (result && result->state != -1) {
-        if (idx >= aCacheSize) {
+        if (eventCt >= aCacheSize) {
             break;
         }
-        result = &aArrayHeadA[idx++];
+        result = &aArrayHeadA[eventCt++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&InputLock);
-        InputEvent* cur = pQueueHead;
+        InputEvent* pcurrEvent = pQueueHead;
         InputEvent* found = 0;
-        InputEvent* prev = 0;
-        while (!found && cur) {
-            if (cur->eventType == aeType && cur->state != -1) {
-                found = cur;
+        InputEvent* pprevEvent = 0;
+        while (!found && pcurrEvent) {
+            if (pcurrEvent->eventType == aeType && pcurrEvent->state != -1) {
+                found = pcurrEvent;
             } else {
-                prev = cur;
-                cur = cur->next;
+                pprevEvent = pcurrEvent;
+                pcurrEvent = pcurrEvent->next;
             }
         }
         if (found) {
-            if (prev) {
-                prev->next = found->next;
+            if (pprevEvent) {
+                pprevEvent->next = found->next;
             }
             if (found == pQueueHead) {
                 pQueueHead = pQueueHead->next;
             }
             if (found == pQueueTail) {
-                pQueueTail = prev;
+                pQueueTail = pprevEvent;
             }
             found->state = -1;
             found->next = 0;
@@ -854,35 +854,35 @@ struct BSInputEventQueue {
 // src: PC_PDB_2019 0x141b2dac0
 InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
     InputEvent* result = aArrayHeadA;
-    uint8_t idx = 1;
+    uint8_t eventCt = 1;
     while (result && result->state != -1) {
-        if (idx >= aCacheSize) {
+        if (eventCt >= aCacheSize) {
             break;
         }
-        result = &aArrayHeadA[idx++];
+        result = &aArrayHeadA[eventCt++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&InputLock);
-        InputEvent* cur = pQueueHead;
+        InputEvent* pcurrEvent = pQueueHead;
         InputEvent* found = 0;
-        InputEvent* prev = 0;
-        while (!found && cur) {
-            if (cur->eventType == aeType && cur->state != -1) {
-                found = cur;
+        InputEvent* pprevEvent = 0;
+        while (!found && pcurrEvent) {
+            if (pcurrEvent->eventType == aeType && pcurrEvent->state != -1) {
+                found = pcurrEvent;
             } else {
-                prev = cur;
-                cur = cur->next;
+                pprevEvent = pcurrEvent;
+                pcurrEvent = pcurrEvent->next;
             }
         }
         if (found) {
-            if (prev) {
-                prev->next = found->next;
+            if (pprevEvent) {
+                pprevEvent->next = found->next;
             }
             if (found == pQueueHead) {
                 pQueueHead = pQueueHead->next;
             }
             if (found == pQueueTail) {
-                pQueueTail = prev;
+                pQueueTail = pprevEvent;
             }
             found->state = -1;
             found->next = 0;
@@ -960,36 +960,36 @@ DeviceConnectEvent* BSInputEventQueue::GetCachedEvent(INPUT_EVENT_TYPE aeType,
                                                                           DeviceConnectEvent* const aArrayHeadA,
                                                                           unsigned char aCacheSize)
 {
-    DeviceConnectEvent* event = aArrayHeadA;
-    unsigned char i = 1;
-    while (event && event->uiTimeCode != -1 && i < aCacheSize)
-        event = &aArrayHeadA[i++];
-    if (!event || event->uiTimeCode != -1) {
+    DeviceConnectEvent* pevent = aArrayHeadA;
+    unsigned char eventCt = 1;
+    while (pevent && pevent->uiTimeCode != -1 && eventCt < aCacheSize)
+        pevent = &aArrayHeadA[eventCt++];
+    if (!pevent || pevent->uiTimeCode != -1) {
         BSAutoWriteLock lock(&InputLock);
         InputEvent* found = 0;
-        InputEvent* previous = 0;
-        InputEvent* current = pQueueHead;
-        while (!found && current) {
-            if (current->eEventType == aeType && current->uiTimeCode != -1) {
-                found = current;
+        InputEvent* pprevEvent = 0;
+        InputEvent* pcurrEvent = pQueueHead;
+        while (!found && pcurrEvent) {
+            if (pcurrEvent->eEventType == aeType && pcurrEvent->uiTimeCode != -1) {
+                found = pcurrEvent;
             } else {
-                previous = current;
-                current = current->pNext;
+                pprevEvent = pcurrEvent;
+                pcurrEvent = pcurrEvent->pNext;
             }
         }
         if (found) {
-            if (previous)
-                previous->pNext = found->pNext;
+            if (pprevEvent)
+                pprevEvent->pNext = found->pNext;
             if (found == pQueueHead)
                 pQueueHead = pQueueHead->pNext;
             if (found == pQueueTail)
-                pQueueTail = previous;
+                pQueueTail = pprevEvent;
             found->uiTimeCode = -1;
             found->pNext = 0;
-            event = (DeviceConnectEvent*)found;
+            pevent = (DeviceConnectEvent*)found;
         }
     }
-    return event;
+    return pevent;
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_DeviceConnectEvent
 
@@ -1041,49 +1041,49 @@ struct BSInputEventQueue
 
 KinectEvent* BSInputEventQueue::BSInputEventQueue_GetCachedEvent_KinectEvent(uint32_t aeType, KinectEvent* aArrayHeadA, uint8_t aCacheSize)
 {
-    KinectEvent* result = aArrayHeadA;
-    uint8_t index = 1;
-    while (result && result->uiTimeCode != 0xFFFFFFFF)
+    KinectEvent* pevent = aArrayHeadA;
+    uint8_t eventCt = 1;
+    while (pevent && pevent->uiTimeCode != 0xFFFFFFFF)
     {
-        if (index >= aCacheSize)
+        if (eventCt >= aCacheSize)
             break;
-        result = &aArrayHeadA[index++];
+        pevent = &aArrayHeadA[eventCt++];
     }
-    if (result && result->uiTimeCode == 0xFFFFFFFF)
-        return result;
+    if (pevent && pevent->uiTimeCode == 0xFFFFFFFF)
+        return pevent;
 
     WriteLockScope scope = {&InputLock};
     scope.lock->BSReadWriteLock_LockForWrite();
-    InputEvent* current = pQueueHead;
+    InputEvent* pcurrEvent = pQueueHead;
     InputEvent* found = 0;
-    InputEvent* previous = 0;
-    while (!found && current)
+    InputEvent* pprevEvent = 0;
+    while (!found && pcurrEvent)
     {
-        if (current->eEventType == aeType && current->uiTimeCode != 0xFFFFFFFF)
+        if (pcurrEvent->eEventType == aeType && pcurrEvent->uiTimeCode != 0xFFFFFFFF)
         {
-            found = current;
+            found = pcurrEvent;
         }
         else
         {
-            previous = current;
-            current = current->pNext;
+            pprevEvent = pcurrEvent;
+            pcurrEvent = pcurrEvent->pNext;
         }
     }
     if (found)
     {
-        if (previous)
-            previous->pNext = found->pNext;
+        if (pprevEvent)
+            pprevEvent->pNext = found->pNext;
         if (found == pQueueHead)
             pQueueHead = pQueueHead->pNext;
         if (found == pQueueTail)
-            pQueueTail = previous;
+            pQueueTail = pprevEvent;
         found->uiTimeCode = 0xFFFFFFFF;
         found->pNext = 0;
-        result = static_cast<KinectEvent*>(found);
+        pevent = static_cast<KinectEvent*>(found);
     }
     if (scope.lock)
         scope.lock->UnlockWrite();
-    return result;
+    return pevent;
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_KinectEvent
 
@@ -1129,35 +1129,35 @@ struct BSInputEventQueue {
 // src: PC_PDB_2019 0x141b2ddd0
 InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
     InputEvent* result = aArrayHeadA;
-    uint8_t idx = 1;
+    uint8_t eventCt = 1;
     while (result && result->state != -1) {
-        if (idx >= aCacheSize) {
+        if (eventCt >= aCacheSize) {
             break;
         }
-        result = &aArrayHeadA[idx++];
+        result = &aArrayHeadA[eventCt++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&InputLock);
-        InputEvent* cur = pQueueHead;
+        InputEvent* pcurrEvent = pQueueHead;
         InputEvent* found = 0;
-        InputEvent* prev = 0;
-        while (!found && cur) {
-            if (cur->eventType == aeType && cur->state != -1) {
-                found = cur;
+        InputEvent* pprevEvent = 0;
+        while (!found && pcurrEvent) {
+            if (pcurrEvent->eventType == aeType && pcurrEvent->state != -1) {
+                found = pcurrEvent;
             } else {
-                prev = cur;
-                cur = cur->next;
+                pprevEvent = pcurrEvent;
+                pcurrEvent = pcurrEvent->next;
             }
         }
         if (found) {
-            if (prev) {
-                prev->next = found->next;
+            if (pprevEvent) {
+                pprevEvent->next = found->next;
             }
             if (found == pQueueHead) {
                 pQueueHead = pQueueHead->next;
             }
             if (found == pQueueTail) {
-                pQueueTail = prev;
+                pQueueTail = pprevEvent;
             }
             found->state = -1;
             found->next = 0;
@@ -1210,24 +1210,24 @@ struct BSInputEventQueue {
 // src: PC_PDB_2019 0x141b2ded0
 InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArrayHeadA, uint8_t aCacheSize) {
     InputEvent* result = aArrayHeadA;
-    uint8_t idx = 1;
+    uint8_t eventCt = 1;
     while (result && result->state != -1) {
-        if (idx >= aCacheSize) {
+        if (eventCt >= aCacheSize) {
             break;
         }
-        result = &aArrayHeadA[idx++];
+        result = &aArrayHeadA[eventCt++];
     }
     if (!result || result->state != -1) {
         AutoWriteLock guard(&InputLock);
-        InputEvent* cur = pQueueHead;
+        InputEvent* pcurrEvent = pQueueHead;
         InputEvent* found = 0;
         InputEvent* prev = 0;
-        while (!found && cur) {
-            if (cur->eventType == aeType && cur->state != -1) {
-                found = cur;
+        while (!found && pcurrEvent) {
+            if (pcurrEvent->eventType == aeType && pcurrEvent->state != -1) {
+                found = pcurrEvent;
             } else {
-                prev = cur;
-                cur = cur->next;
+                prev = pcurrEvent;
+                pcurrEvent = pcurrEvent->next;
             }
         }
         if (found) {

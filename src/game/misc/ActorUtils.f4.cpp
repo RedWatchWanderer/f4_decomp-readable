@@ -622,10 +622,10 @@ namespace ActorUtils
 bool ActorUtils::InCanUseForCombatFurniture(const Actor& arActor)
 {
     bool bResult = false;
-    AIProcess* pProcess = (arActor.QActorStateFlags() & 0xC0000) ? arActor.QCurrentProcess() : 0;
-    if (pProcess)
+    AIProcess* pprocess = (arActor.QActorStateFlags() & 0xC0000) ? arActor.QCurrentProcess() : 0;
+    if (pprocess)
     {
-        BSPointerHandle<TESObjectREFR> hcurFur = pProcess->GetOccupiedFurniture();
+        BSPointerHandle<TESObjectREFR> hcurFur = pprocess->GetOccupiedFurniture();
         NiPointer<TESObjectREFR> spfurptr;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hcurFur, spfurptr);
         bResult = spfurptr && TESFurniture::CanUseForCombat(*spfurptr);
@@ -979,11 +979,11 @@ bool ActorUtils::SnapIntoInteraction(Actor& arActor, TESObjectREFR& arTarget)
             bresult = true;
         else if (arActor.Get3D() && arTarget.Get3D())
         {
-            Actor* pTargetActor = arTarget.cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(&arTarget) : 0;
-            if (pTargetActor && pTargetActor->GetAllowInteraction())
+            Actor* ptargetActor = arTarget.cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(&arTarget) : 0;
+            if (ptargetActor && ptargetActor->GetAllowInteraction())
             {
                 BSTSmartPointer<RefrInteraction> spinteraction;
-                arActor.CreateAndAssignInteraction(*pTargetActor, spinteraction);
+                arActor.CreateAndAssignInteraction(*ptargetActor, spinteraction);
                 bresult = arActor.PutActorOnMountQuick();
             }
             else if (arTarget.IsFurniture() && arTarget.HasFreeMarker(true))

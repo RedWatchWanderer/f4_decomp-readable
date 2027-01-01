@@ -599,9 +599,9 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
         uint32_t maxHits = (apProjectile && (uint8_t(apProjectile->uiFlags >> 38) & 1)) ? 3 : 1;
         uint32_t hitCount = 0;
         bool lastWasBackface = false;
-        bool hitPlayer = false;
+        bool bhitPlayer = false;
         NiPointer<Actor> lastActor;
-        float lastDist = 0.0f;
+        float fprevImpactLen = 0.0f;
 
         // The incoming count is queried here and refreshed on each iteration.
         arPickData.GetAllCollectorRayHitSize();
@@ -633,9 +633,9 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                     actorPick.SortAllCollectorHits();
                     if (hitFound)
                     {
-                        for (int j = 0; j < sgRayCollector.m_hits.getSize(); ++j)
+                        for (int isgPickIter = 0; isgPickIter < sgRayCollector.m_hits.getSize(); ++isgPickIter)
                         {
-                            arPickData.AddAllCollectorRayHit(sgRayCollector.m_hits[j]);
+                            arPickData.AddAllCollectorRayHit(sgRayCollector.m_hits[isgPickIter]);
                         }
                     }
                 }
@@ -664,7 +664,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 continue;
             }
 
-            CFilter contactFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
+            CFilter pointFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
             const hknpBody& body = getBody(pphysicsWorld->spWorldNP, point.m_hitBodyInfo.m_bodyId);
             bhkNPCollisionObject* pnpcolobj = bhkNPCollisionObject::Getbhk(body);
             NiAVObject* avObj = pnpcolobj ? pnpcolobj->m_pkSceneObject : nullptr;
@@ -680,7 +680,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
 
                 if (Projectile::IsValidImpact(ref, hitFilter, apProjectile, bodyId))
                 {
-                    hitPlayer = hitPlayer || (ref == pPlayer_2);
+                    bhitPlayer = bhitPlayer || (ref == pPlayer_2);
                     if (apProjectile)
                     {
                         const __m128 hitNormal = point.m_normal.m_quad;
@@ -696,12 +696,12 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                             }
                             float dist = Length3(length);
                             if (hitCount > 0 && !lastWasBackface && !lastActor &&
-                                (dist - lastDist) > fProjectileMaxPenetration.Float())
+                                (dist - fprevImpactLen) > fProjectileMaxPenetration.Float())
                             {
                                 break;
                             }
                             lastWasBackface = isBackface;
-                            lastDist = dist;
+                            fprevImpactLen = dist;
                             Actor* actor = nullptr;
                             if (ref)
                             {
@@ -720,7 +720,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                                 BGSBodyPartDefs::kNone);
                             uint32_t matId = pmat ? pmat->uiMaterialID : 0;
                             impactCData.bSpellCast = apProjectile->HandleSpellCollision(
-                                ref, contact, normal, (COL_LAYER)(contactFilter.filter & 0x7F), matId);
+                                ref, contact, normal, (COL_LAYER)(pointFilter.filter & 0x7F), matId);
                         }
                         if (apProjectile->ApplyImpact(impactCData) != -1)
                         {
@@ -736,9 +736,9 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 }
                 else if (apProjectile)
                 {
-                    apProjectile->CheckTriggerBox(ref, (COL_LAYER)(contactFilter.filter & 0x7F));
+                    apProjectile->CheckTriggerBox(ref, (COL_LAYER)(pointFilter.filter & 0x7F));
                 }
-                if (apProjectile && (contactFilter.filter & 0x7F) == kWater)
+                if (apProjectile && (pointFilter.filter & 0x7F) == kWater)
                 {
                     apProjectile->uiFlags |= 0x10000000000ULL;
                     TaskQueueInterface_pInstance->QueueWaterSplashEffects(fProjectileDefaultWaterSplashSize.Float(), contact);
@@ -753,17 +753,17 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
             {
                 // src: +0xa9c reads the last displacement. If bit 40 was already set
                 // on entry, the caller must still provide a qualifying contact.
-                lastDist = Length3(length);
+                fprevImpactLen = Length3(length);
                 apProjectile->MovementDirection = length;
                 apProjectile->fMovementDelta = NiPoint3_UnitizeGetLength(&apProjectile->MovementDirection);
             }
-            if (lastDist != 0.0f)
+            if (fprevImpactLen != 0.0f)
             {
-                apProjectile->fRange = lastDist;
+                apProjectile->fRange = fprevImpactLen;
             }
         }
 
-        if (!hitPlayer && apProjectile && apProjectile->hShooter.iBits != hPlayer_2)
+        if (!bhitPlayer && apProjectile && apProjectile->hShooter.iBits != hPlayer_2)
         {
             BGSSoundDescriptorForm* sound = nullptr;
             if (apProjectile->data.pObjectReference)

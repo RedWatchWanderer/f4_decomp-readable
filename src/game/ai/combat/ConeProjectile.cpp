@@ -793,12 +793,12 @@ void ConeProjectile::Handle3DLoaded()
         bihitscanMode = false;
     else
         bihitscanMode = GetProjectileBase()->GetFlag1();
-    bool bGravity = GetProjectileBase()->GetGravity() > 0.0f;
+    bool bgravity = GetProjectileBase()->GetGravity() > 0.0f;
     SetFlag(1, bihitscanMode);
     SetFlag(8, bihitscanMode);
     SetFlag(0x20, bihitscanMode);
     SetFlag(2, bihitscanMode);
-    SetFlag(0x40, bGravity && !bihitscanMode);
+    SetFlag(0x40, bgravity && !bihitscanMode);
     SetFlag(0x8000, !bihitscanMode);
     SetFlag(0x2000, bihitscanMode);
     uiFlags |= 0x800000;
@@ -948,18 +948,18 @@ bool ConeProjectile::DoPick(TESObjectREFR *apCollidee, bhkWorld *apWorld, bhkPic
     NiPointer<TESObjectREFR> spshooter;
     ObjectRefHandle handle = hShooter;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spshooter);
-    int otherHits = 0;
+    int ihitCount = 0;
     for (int i = 0; i < collector.m_hits.getSize(); ++i) {
-        const hknpRayCastQueryResult &hit = static_cast<const hknpRayCastQueryResult &>(collector.m_hits[i]);
-        NiAVObject *ptargetObject = arPickData.GetNiAVObject(hit);
+        const hknpRayCastQueryResult &point = static_cast<const hknpRayCastQueryResult &>(collector.m_hits[i]);
+        NiAVObject *ptargetObject = arPickData.GetNiAVObject(point);
         if (ptargetObject) {
             NiPointer<TESObjectREFR> reference(TESObjectREFR::FindReferenceFor3D(ptargetObject));
             if (reference.m_pObject && reference.m_pObject != spshooter.m_pObject &&
-                reference.m_pObject != apCollidee) ++otherHits;
+                reference.m_pObject != apCollidee) ++ihitCount;
         }
     }
     arPickData.SetCollector(0);
-    return otherHits == 0;
+    return ihitCount == 0;
 }
 }   // namespace ns_ConeProjectile_DoPick
 #pragma pop_macro("g_vectorfConstants")
@@ -1342,9 +1342,9 @@ uint32_t HknpBodyIdArray::Add(HknpBodyId&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HknpBodyId));
-    new (&static_cast<HknpBodyId*>(data)[index]) HknpBodyId(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HknpBodyId));
+    new (&static_cast<HknpBodyId*>(data)[iindex]) HknpBodyId(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile
 

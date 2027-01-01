@@ -976,29 +976,29 @@ struct MovementAgentPathFollowerStandard
 void* MovementAgentPathFollowerStandard_GetPipelineStageInterface(MovementAgentPathFollowerStandard* object, uint64_t* arStage)
 {
     uint64_t key = *arStage;
-    void* result = 0;
+    void* pret = 0;
 
     if (key == IMovementPathManagerAgent_StageString)
     {
         if (object != 0)
-            result = &object->field20;
+            pret = &object->field20;
     }
     else if (key == IMovementPlannerAgent_StageString)
     {
         if (object != 0)
-            result = &object->field18;
+            pret = &object->field18;
     }
     else if (key == IMovementHandlerAgent_StageString)
     {
         if (object != 0)
-            result = &object->field40;
+            pret = &object->field40;
     }
     else if (key == IMovementTweenerAgent_StageString)
     {
         if (object != 0)
-            result = &object->field48;
+            pret = &object->field48;
     }
-    return result;
+    return pret;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetPipelineStageInterface
 
@@ -1436,7 +1436,7 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(
     {
         ShapeHolder* holder =
             (ShapeHolder*)((char*)self - 0x10);
-        int shape = holder->shape->getShape();
+        int estate = holder->shape->getShape();
 
         PathRequest* request =
             (PathRequest*)self->pathRequest;
@@ -1448,7 +1448,7 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(
         delta.packed = _mm_sub_ps(delta.packed, self->lastPointOnPath.packed);
 
         float distanceSquared = 0.0f;
-        switch (shape)
+        switch (estate)
         {
         case 0:
         case 6:
@@ -2094,11 +2094,11 @@ struct MovementAgentPathFollowerStandard {
 bool MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint(MovementAgentPathFollowerStandard* part, void* arfRetDistance)
 {
     BSAutoReadLock locker(&part->lock);
-    float time = part->time;
+    float fstoppingPointParameter = part->time;
     if (part->settings && (part->settings->mode & 3) == 1) {
-        time = static_cast<float>(part->path->nodeCount - 1);
+        fstoppingPointParameter = static_cast<float>(part->path->nodeCount - 1);
     }
-    return MovementAgentPathFollowerStandard_GetDistanceToParameterImpl(reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(part) - 0x28), time, arfRetDistance);
+    return MovementAgentPathFollowerStandard_GetDistanceToParameterImpl(reinterpret_cast<MovementAgentPathFollowerStandard*>(reinterpret_cast<char*>(part) - 0x28), fstoppingPointParameter, arfRetDistance);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint
 
@@ -2336,12 +2336,12 @@ bool MovementAgentPathFollowerStandard::GetNextAction(BSTSmartPointer<MovementMe
 {
     if (HasPath() && uiNextNodeWithAction < spPath.pPtr->NodesA.size)
     {
-        const BSPathingNode& node = spPath.pPtr->NodesA[uiNextNodeWithAction];
-        bool bFound = node.GetActionAtNode(aspOutAction);
+        const BSPathingNode& pnode = spPath.pPtr->NodesA[uiNextNodeWithAction];
+        bool bFound = pnode.GetActionAtNode(aspOutAction);
         if (bFound)
         {
             arfOutParameter = static_cast<float>(uiNextNodeWithAction);
-            arOutLocation = node.Location;
+            arOutLocation = pnode.Location;
         }
         return bFound;
     }
@@ -3692,17 +3692,17 @@ void MovementAgentPathFollowerStandard::PlayActionAtNode(const PathFollowerState
                 (spPath.pPtr->pBuffer[auiNodeIndex].usTriangle == 0xffff && location.usTriangle == 0xffff)) {
                 IMovementControllerRegisterInterface* pRegisterInterface = this->pRegisterInterface;
                 if (pRegisterInterface != nullptr) {
-                    IMovementMessageInterface* pInterface = pRegisterInterface->GetInterface_2(
+                    IMovementMessageInterface* pmessageInterface = pRegisterInterface->GetInterface_2(
                         (const BSFixedString*)IMovementMessageInterface_TypeString);
-                    if (pInterface != nullptr) {
-                        IPathFollowerAction* pAction = (IPathFollowerAction*)((void*(__fastcall*)(MovementMessage*))
+                    if (pmessageInterface != nullptr) {
+                        IPathFollowerAction* paction = (IPathFollowerAction*)((void*(__fastcall*)(MovementMessage*))
                             spactionAtNode.pPtr->__vftable[6])(spactionAtNode.pPtr);
-                        if (pAction != nullptr) {
-                            void** pActionVtable = pAction->__vftable;
+                        if (paction != nullptr) {
+                            void** pActionVtable = paction->__vftable;
                             executeData.fNextParameter = 0.0f;
                             if (((bool(__fastcall*)(IPathFollowerAction*, const PathFollowerStateUpdateData&,
                                                     PathFollowerActionExecuteData*))pActionVtable[3])(
-                                    pAction, arUpdateData, &executeData)) {
+                                    paction, arUpdateData, &executeData)) {
                                 BSPathingSolution* pPath = spPath.pPtr;
                                 fLastParameter = executeData.fNextParameter;
                                 float maxParameter = (float)(pPath->iSize - 1);
@@ -3710,7 +3710,7 @@ void MovementAgentPathFollowerStandard::PlayActionAtNode(const PathFollowerState
                                     fLastParameter = maxParameter;
                             }
                         }
-                        pInterface->SendMessage(spactionAtNode);
+                        pmessageInterface->SendMessage(spactionAtNode);
                     }
                 }
             }
@@ -4137,10 +4137,10 @@ extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(MovementAgentP
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         typedef void* (__fastcall *Fn18)(void*, void*);
-        void* r = reinterpret_cast<Fn18>(vt[3])(p, &IMovementSelectIdle_TypeString);
-        if (r != nullptr) {
+        void* pselectIdle = reinterpret_cast<Fn18>(vt[3])(p, &IMovementSelectIdle_TypeString);
+        if (pselectIdle != nullptr) {
             typedef void (__fastcall *Fn28)(void*);
-            reinterpret_cast<IMovementSelectIdle*>(r)->FlushIdle();
+            reinterpret_cast<IMovementSelectIdle*>(pselectIdle)->FlushIdle();
         }
     }
     void* q = self->spStoredIdle;
@@ -4198,10 +4198,10 @@ bool MovementAgentPathFollowerStandard::GetDistanceToParameterImpl(float afParam
 
 // @f4 0x14250afe0  bscore/bstarrayalg.h:197
 int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -5369,12 +5369,12 @@ uint32_t BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add(ScrapPointer
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add
 

@@ -390,15 +390,15 @@ struct Unknown_Array {
 // src: PC_PDB_2019 0x14028fdc0 (LoadRegionSoundArray, in an anonymous namespace)
 void LoadRegionSoundArray(Unknown_Array& arSoundsA, TESFile* apFile)
 {
-    uint32_t uiCount = apFile->m_actualChunkSize / 12;
-    if (uiCount) {
-        MemoryManager::AutoScrapBuffer buffer(uiCount * sizeof(TESRegionSound), 8);
-        TESRegionSound* pSounds = static_cast<TESRegionSound*>(buffer.pPtr);
-        apFile->GetChunkDataStructArrayStream(pSounds, uiCount);
-        arSoundsA.SetAllocSize(arSoundsA.base.size + uiCount);
-        for (uint32_t i = 0; i < uiCount; ++i) {
-            TESRegionSound* pSound = new TESRegionSound(pSounds[i]);
-            arSoundsA.Add(pSound);
+    uint32_t uicount = apFile->m_actualChunkSize / 12;
+    if (uicount) {
+        MemoryManager::AutoScrapBuffer buffer(uicount * sizeof(TESRegionSound), 8);
+        TESRegionSound* ptempArray = static_cast<TESRegionSound*>(buffer.pPtr);
+        apFile->GetChunkDataStructArrayStream(ptempArray, uicount);
+        arSoundsA.SetAllocSize(arSoundsA.base.size + uicount);
+        for (uint32_t i = 0; i < uicount; ++i) {
+            TESRegionSound* tmpSound = new TESRegionSound(ptempArray[i]);
+            arSoundsA.Add(tmpSound);
         }
     }
 }
@@ -455,11 +455,11 @@ public:
  template<>bool TESFile::GetChunkDataStructArrayStream<TESRegionSound>(TESRegionSound* apData,unsigned int auiCount) {
     BSStreamer::Reader reader(m_actualChunkSize);
     reader.version=m_currentform_sFormVersion;
-    bool result=GetChunkData(reader.data,m_actualChunkSize);
-    if(result) {
+    bool bres=GetChunkData(reader.data,m_actualChunkSize);
+    if(bres) {
         for(unsigned int i=0;i<auiCount;++i)apData[i].Read(reader);
     }
-    return result;
+    return bres;
 }
 
 

@@ -371,17 +371,17 @@ void GrenadeProjectile::InitHavok()
     bhkWorld* pWorld = pParentCell->GetHavokWorld();
     if (!pWorld)
         return;
-    NiAVObject* p3D = Get3D();
-    if (!p3D)
+    NiAVObject* p3d = Get3D();
+    if (!p3d)
         return;
     bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
-    bhkUtilFunctions::MoveFirstCollisionObjectToRoot(*p3D, 0);
+    bhkUtilFunctions::MoveFirstCollisionObjectToRoot(*p3d, 0);
     unsigned int uiGroup = bCollisionGroupReset ? GetCollisionGroup() : Projectile::GetCollisionGroup();
-    bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::DYNAMIC, true, false, true);
-    pWorld->AddObjects(p3D, true, true, uiGroup, true, 0);
-    bhkUtilFunctions::SetLayerAndGroup(p3D, GetCollisionLayer(), uiGroup);
-    bhkWorld::EnableCollision(p3D, true, true, false);
-    bhkNPCollisionObject* pcollision = bhkUtilFunctions::FindFirstCollisionObject(p3D);
+    bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::DYNAMIC, true, false, true);
+    pWorld->AddObjects(p3d, true, true, uiGroup, true, 0);
+    bhkUtilFunctions::SetLayerAndGroup(p3d, GetCollisionLayer(), uiGroup);
+    bhkWorld::EnableCollision(p3d, true, true, false);
+    bhkNPCollisionObject* pcollision = bhkUtilFunctions::FindFirstCollisionObject(p3d);
     if (pcollision)
     {
         hknpBodyId bodyId = pcollision->GetBodyId();
@@ -811,8 +811,8 @@ void GrenadeProjectile::AddInitialVelocity()
     if (p3D && !IsMine())
     {
         NiPoint3 kDirection(BSRandom::Float(-1.0f, 1.0f), BSRandom::Float(-1.0f, 1.0f), BSRandom::Float(-1.0f, 1.0f));
-        float fScale = BSRandom::Float(fGrenadeAngularVelocityMin.uValue.f, fGrenadeAngularVelocityMax.uValue.f);
-        NiPoint3 kAngularVelocity(kDirection.x * fScale, kDirection.y * fScale, kDirection.z * fScale);
+        float fangularSpeed = BSRandom::Float(fGrenadeAngularVelocityMin.uValue.f, fGrenadeAngularVelocityMax.uValue.f);
+        NiPoint3 kAngularVelocity(kDirection.x * fangularSpeed, kDirection.y * fangularSpeed, kDirection.z * fangularSpeed);
         bhkUtilFunctions::AddAngularVelocity(p3D, kAngularVelocity, false);
     }
 

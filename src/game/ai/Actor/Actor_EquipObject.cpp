@@ -823,7 +823,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
         const BGSInventoryItem::Stack* pstack;
         TESBoundObject* pinventoryObject = static_cast<TESBoundObject*>(arObject.pObject);   // Q14: the object read before the handle (the PDB lists no such local)
         unsigned short usuniqueInventoryID = 0;
-        __declspec(align(8)) unsigned int uioriginalRefrID = 0;   // Q14: the original reference's form id (the PDB lists no such local)
+        __declspec(align(8)) unsigned int uioriginalRefrFormID = 0;   // Q14: the original reference's form id (the PDB lists no such local)
         InventoryInterface::Handle hitem(GetHandle(), pinventoryObject);
         const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hitem.uiID);   // Q14: the item kept for the stack walk (the PDB lists no such local)
         pstack = pitem ? pitem->GetStackAt(arParams.uiStackID) : 0;
@@ -854,7 +854,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
             pstack->spExtra->GetUniqueID(usuniqueInventoryID, uitemp);
             BSPointerHandleSmartPointer<ObjectRefManager> poriginalRefr(pstack->spExtra->GetOriginalReferenceHandle());
             if (poriginalRefr)
-                uioriginalRefrID = poriginalRefr->GetFormID();
+                uioriginalRefrFormID = poriginalRefr->GetFormID();
         }
 
 
@@ -862,7 +862,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
 
         if (arObject.pObject->cFormType == AMMO_ID && pstack && pstack->spExtra->HasQuestObjectAlias())
         {
-            TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrID, true);
+            TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrFormID, true);
             return;
         }
         if (pstack && pstack->IsFlagSet(3) && !arParams.bForceEquip)
@@ -873,13 +873,13 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
         }
         if ((unsigned char)(arObject.pObject->cFormType - 0x2b) > 1 && pstack && pstack->IsSlotEquipped(BGSEquipType::GetEquipSlotIndex(arObject, arParams.pEquipSlot)))
             return;
-        unsigned int uiCount = GetInventoryObjectCount(static_cast<TESBoundObject*>(arObject.pObject));
-        if (!uiCount)
+        unsigned int uicount = GetInventoryObjectCount(static_cast<TESBoundObject*>(arObject.pObject));
+        if (!uicount)
             return;
         {
             {
                 if (!arParams.uiNumber && arObject.pObject->cFormType == AMMO_ID)
-                    arParams.uiNumber = uiCount;
+                    arParams.uiNumber = uicount;
 
                 bool buse = false;   // Q14: whether the item is used rather than worn, passed to the pick-up sound (the PDB lists no such local)
                 ExtraDataListPointer spextra;   // Q14: the stack's extra data held for the equip (the PDB lists no such local)
@@ -1045,7 +1045,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
 
                 case INGR_ID:
                 {
-                    TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), object->GetFormID(), usuniqueInventoryID, uioriginalRefrID, true);
+                    TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), object->GetFormID(), usuniqueInventoryID, uioriginalRefrFormID, true);
                     if (spextra.pPtr && spextra->HasQuestObjectAlias())
                     {
                         if (this == pPlayerRefr)
@@ -1100,7 +1100,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                             }
                             else
                             {
-                                TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrID, true);
+                                TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrFormID, true);
                                 if (DrinkPotion(ppotion, arParams.uiStackID))
                                 {
                                     PlayPickUpSound(static_cast<TESBoundObject*>(arObject.pObject), true, true);
@@ -1128,7 +1128,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                 CalcEquippedWeight();
                 ForceUpdateCachedMovementType();
                 if (arObject.pObject)
-                    TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrID, true);
+                    TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrFormID, true);
             }
         }
 }

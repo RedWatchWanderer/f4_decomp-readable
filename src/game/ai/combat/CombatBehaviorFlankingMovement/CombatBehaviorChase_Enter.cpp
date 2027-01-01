@@ -365,7 +365,7 @@ void CombatBehaviorChase::Enter() {
   CombatState *state = controller->pCombatState;
   CombatInventory *pinventory = controller->pCombatInventory;
   float maxRange = state->bTargetKnown ? pinventory->fMaxRange : fCombatAcquireTargetRange_uValue_str;
-  float range = state->bTargetKnown ? pinventory->fOptimalMinRange : fCombatAcquireTargetRange_uValue_str;
+  float foptimalRange = state->bTargetKnown ? pinventory->fOptimalMinRange : fCombatAcquireTargetRange_uValue_str;
   NiPointer<CombatTargetLocation> sptargetLocation;
   if (CombatUtilities::CalculateMeleeDistanceSquared(attacker, target) <= maxRange * maxRange &&
       CombatTargetMapUtilities::ReserveCurrentLocation(attacker, target, sptargetLocation)) {
@@ -377,17 +377,17 @@ void CombatBehaviorChase::Enter() {
   }
   spTargetLocationSearch =
       new (AllocateObject<CombatTargetLocationSearch>())
-          CombatTargetLocationSearch(attacker, target, range);
+          CombatTargetLocationSearch(attacker, target, foptimalRange);
   spTargetLocationSearchResult = new (AllocateObject<CombatTargetLocationSearchResult>())
       CombatTargetLocationSearchResult(spTargetLocationSearch);
-  CombatPathDestinationActor destination(target, range);
+  CombatPathDestinationActor destination(target, foptimalRange);
   spPath = CreateCombatPath(
       attacker, CombatPathingGoalPolicyFindTargetLocation(spTargetLocationSearch), destination,
       CombatPathingSearchPolicyStandard(), 0x20002);
 
   void *memory = AllocateObject<CombatApproachTargetPathController>();
   spPath->AddPathController(new (memory) CombatApproachTargetPathController(
-      CurrentController()->GetTargetHandle(), range,
+      CurrentController()->GetTargetHandle(), foptimalRange,
       fCombatFlankingStalkRange_uValue_str));
   spPath->Start();
   spAimController = new CombatTrackTargetAimController(

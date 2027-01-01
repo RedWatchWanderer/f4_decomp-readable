@@ -249,38 +249,38 @@ public:
 };
 // src: PC_PDB_2019 0x140711700
 void BGSProcedureUseWeaponExecState::CleanUp(BGSProcedureCleanUpContext &arContext) {
-  Actor &actor = arContext.rActor;
-  actor.ClearLookAtTarget();
-  actor.SetLooking(0.0f);
-  actor.state.bHeadTracking = false;
-  actor.spExtraList->SetForcedTarget(BSUntypedPointerHandle_21_5_hNull);
-  BGSEquipIndex weaponEquipIndex = actor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>());
-  BGSObjectInstanceT<TESObjectWEAP> weapon = actor.GetCurrentWeapon(weaponEquipIndex);
+  Actor &ractor = arContext.rActor;
+  ractor.ClearLookAtTarget();
+  ractor.SetLooking(0.0f);
+  ractor.state.bHeadTracking = false;
+  ractor.spExtraList->SetForcedTarget(BSUntypedPointerHandle_21_5_hNull);
+  BGSEquipIndex weaponEquipIndex = ractor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>());
+  BGSObjectInstanceT<TESObjectWEAP> weapon = ractor.GetCurrentWeapon(weaponEquipIndex);
   if (weapon.GetObject() &&
       (weapon.GetObject()->WeaponData.eType == 7 || weapon.GetObject()->WeaponData.eType == 9)) {
     NiPointer<TESObjectREFR> spattackTarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hAttackTarget,
                                                                                    spattackTarget);
     BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    TESActionData actionData(ActionInput::Normal, &actor, defaults.objects[39],
+    TESActionData actionData(ActionInput::Normal, &ractor, defaults.objects[39],
                                spattackTarget.pObject, ActionInput::Data(weaponEquipIndex.uiIndex));
     actionData.DoIt();
   }
-  AIProcess *pproc = actor.pCurrentProcess;
+  AIProcess *pproc = ractor.pCurrentProcess;
   if (pproc) {
-    pproc->ClearProcedureHeadTrackTarget(&actor, true);
+    pproc->ClearProcedureHeadTrackTarget(&ractor, true);
     pproc->SetAlwaysHit(false);
     AIProcess_SetDetectAlert(pproc, false);
     AIProcess_SetFistsDrawn(pproc, false);
     pproc->SetPreventCombat(false);
-    if (!actor.GetAttackState(actor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>())))
+    if (!ractor.GetAttackState(ractor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>())))
       pproc->SetDoNoDamage(false);
-    const unsigned gunState = actor.state.nGunState;
+    const unsigned gunState = ractor.state.nGunState;
     // Both gun states 6 and 8 use the same cleanup action.
     if (((gunState - 6) & ~2u) == 0) {
       ActionInput::Data zero(0.0f);
       BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-      TESActionData attackAction(ActionInput::Normal, &actor, defaults.objects[111], 0, zero);
+      TESActionData attackAction(ActionInput::Normal, &ractor, defaults.objects[111], 0, zero);
       attackAction.DoIt();
     }
   }

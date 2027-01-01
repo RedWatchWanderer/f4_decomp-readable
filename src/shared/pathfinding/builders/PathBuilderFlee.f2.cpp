@@ -112,9 +112,9 @@ bool BuildFleePathNoNavMesh(const BSTSmartPointer<PathingRequestFlee> &aspReques
         fleeToPoint+=start;
     } else {
         fleeFromPoint=start;
-        float angle=BSRandom_FloatNegPiToPi();
+        float fangle=BSRandom_FloatNegPiToPi();
         float distance=aspRequest->fleeDistance;
-        fleeToPoint=fleeFromPoint+NiPoint3_UNIT_X*(cosf(angle)*distance)+NiPoint3_UNIT_Y*(sinf(angle)*distance);
+        fleeToPoint=fleeFromPoint+NiPoint3_UNIT_X*(cosf(fangle)*distance)+NiPoint3_UNIT_Y*(sinf(fangle)*distance);
     }
     float height;
     if (pcell && TESObjectCELL_GetLandHeight(pcell,fleeToPoint,height)) fleeToPoint.z=height;

@@ -1098,7 +1098,7 @@ extern Setting sDialogResponsePositive, sDialogResponseNegative, sDialogResponse
 // src: PC_PDB_2019 0x1402c6520
 void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionType, TESTopicInfo *apResponse, TESQuest *apParentQuest) {
   BSString strInfoText;
-  unsigned int challenge = 0;
+  unsigned int edifficulty = 0;
   if (apInfo) {
     if (TESTopicInfo_HasPrompt(apInfo)) {
       BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, TESTopicInfo_GetPrompt(apInfo), 0);
@@ -1119,25 +1119,25 @@ void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionTyp
       }
     }
     if (TESTopicInfo_GetSuccessLevel(apInfo) == CC_SUCCESS_NONE)
-      challenge = TESTopicInfo_GetChallengeLevel(apInfo);
+      edifficulty = TESTopicInfo_GetChallengeLevel(apInfo);
   }
-  bool said = false;
+  bool bheard = false;
   if (apInfo)
-    said = apInfo->GetSaid();
-  if (apResponse && said)
-    said = apResponse->GetSaid();
-  if (!said) {
+    bheard = apInfo->GetSaid();
+  if (apResponse && bheard)
+    bheard = apResponse->GetSaid();
+  if (!bheard) {
     BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
     if (spspeaker) {
-      Actor *actor = spspeaker->AsActor();
-      DialogueItem *item = actor ? AIProcess_GetGreetingInfo(actor->pCurrentProcess) : ExtraDataList_GetExtraSayToTopicDialogueItem(spspeaker->spExtraList);
+      Actor *pact = spspeaker->AsActor();
+      DialogueItem *item = pact ? AIProcess_GetGreetingInfo(pact->pCurrentProcess) : ExtraDataList_GetExtraSayToTopicDialogueItem(spspeaker->spExtraList);
       if (item && item->pInfo == apResponse)
-        said = true;
+        bheard = true;
     }
   }
   if (apParentQuest)
     BGSQuestInstanceText_ParseString(strInfoText, apParentQuest, apParentQuest->uiCurrentInstanceID);
-  DialogueMenuUtils_SetButtonText(byActionType, strInfoText, challenge, said);
+  DialogueMenuUtils_SetButtonText(byActionType, strInfoText, edifficulty, bheard);
 }
 }   // namespace ns_EvaluateSpeechChallengeText
 

@@ -302,10 +302,10 @@ bool TESFlora::Load(PluginFile* apFile)
 {
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
-    uint32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk)
+    uint32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid)
     {
-        switch (chunk)
+        switch (chunkid)
         {
         default:
             TESObjectACTI_LoadActivatorData(this, apFile);
@@ -326,7 +326,7 @@ bool TESFlora::Load(PluginFile* apFile)
         {
             break;
         }
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }

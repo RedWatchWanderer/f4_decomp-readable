@@ -157,23 +157,23 @@ extern const float real_41200000;   // read-only float constant 10.0 (real name 
 bool CombatPathBuilder::FindCloseLocation(const NiPoint3& arLocation, float afRadius, const NiPoint3& arStartLocation,
     const BSScrapArray<BSNavmeshEdgeLocation>& arEdgeArray, BSPathingLocation& arCloseLocation) const
 {
-    float fBestDistance = real_7f7fffff;
+    float fclosestLocationDistanceSquared = real_7f7fffff;
     for (const BSNavmeshEdgeLocation& rEdge : arEdgeArray) {
         float fDeltaX = arStartLocation.x - rEdge.Location.x;
         float fDeltaY = arStartLocation.y - rEdge.Location.y;
         float fDeltaZ = arStartLocation.z - rEdge.Location.z;
         float fDistance = fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ;
-        if (fDistance < fBestDistance) {
+        if (fDistance < fclosestLocationDistanceSquared) {
             float fGoalHeight = spSolution->bRequestGoalUnused ? real_41200000 : spRequest->fTargetHeight;
             if (CombatUtilities::CalculatePathingDistanceSquared(rEdge.Location, arLocation,
                     spRequest->ActorAttributes.fUnknown04, fGoalHeight) < afRadius * afRadius) {
                 arCloseLocation = BSPathingLocation(rEdge.Location, rEdge.pNavMesh, rEdge.usTriangle);
-                fBestDistance = fDistance;
+                fclosestLocationDistanceSquared = fDistance;
             }
         }
     }
     // true when some edge point was accepted
-    return !(fBestDistance >= real_7f7fffff);
+    return !(fclosestLocationDistanceSquared >= real_7f7fffff);
 }
 }   // namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray
 

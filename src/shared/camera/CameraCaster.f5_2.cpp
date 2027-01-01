@@ -315,8 +315,8 @@ bool Pick(bhkWorld *apWorld, const NiPoint3 &arFrom, NiPoint3 &arTo, Actor *&arC
   ObjectRefHandle hcameraTarget;
   ObjectRefHandle hcameraTargetFurniture(BSUntypedPointerHandle_21_5_hNull);
   GetCameraTargets(hcameraTarget, hcameraTargetFurniture);
-  NiPoint3 dir = arTo - arFrom;
-  float length = dir.UnitizeGetLength();
+  NiPoint3 cameraDir = arTo - arFrom;
+  float length = cameraDir.UnitizeGetLength();
   float closest = length;
   NiPoint3 closestActorCollisionPt = NiPoint3::ZERO;
   Actor *pclosestActor = 0;
@@ -330,13 +330,13 @@ bool Pick(bhkWorld *apWorld, const NiPoint3 &arFrom, NiPoint3 &arTo, Actor *&arC
     hkRotationf rot;
     rot.setIdentity();
     apWorld->spWorldNP->castShape(shapeCastQuery, rot, &col, 0);
-    int i = 0;
+    int ipoint = 0;
     col.sortHits();
     if (col.getNumHits() > 0) {
       ObjectRefHandle furniture = hcameraTargetFurniture;
       ObjectRefHandle target = hcameraTarget;
       do {
-        const hknpCollisionResult &hit = col.getHits()[i];
+        const hknpCollisionResult &hit = col.getHits()[ipoint];
         const hknpBody &body = apWorld->spWorldNP->getBody(hit.getHitBodyId());
         bhkNPCollisionObject *object = reinterpret_cast<bhkNPCollisionObject *>(body.m_userData);
         NiAVObject *av = object ? object->m_pkSceneObject : 0;
@@ -348,7 +348,7 @@ bool Pick(bhkWorld *apWorld, const NiPoint3 &arFrom, NiPoint3 &arTo, Actor *&arC
             result = true;
           }
         }
-      } while (++i < col.getNumHits());
+      } while (++ipoint < col.getNumHits());
       pclosestActor = hitActor;
       closestActorCollisionPt.z = hitPoint.z;
       closestActorCollisionPt.y = hitPoint.y;
@@ -356,7 +356,7 @@ bool Pick(bhkWorld *apWorld, const NiPoint3 &arFrom, NiPoint3 &arTo, Actor *&arC
     }
   }
   if (result)
-    arTo = arFrom + dir * closest;
+    arTo = arFrom + cameraDir * closest;
   if (pclosestActor) {
     if (pclosestActorAV) {
       float bound = pclosestActorAV->worldBoundRadius;

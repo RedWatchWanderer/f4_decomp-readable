@@ -623,8 +623,8 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
             }
             else if (fCameraTimer == 0.0f)
             {
-                Actor* pSpeaker = spDialogueSpeaker ? GetAsActor(spDialogueSpeaker) : 0;
-                if (!pSpeaker || bPlayOpening || fDialogueCameraCutVoiceLength_uValue_str < pSpeaker->fVoiceTimer)
+                Actor* pactor = spDialogueSpeaker ? GetAsActor(spDialogueSpeaker) : 0;
+                if (!pactor || bPlayOpening || fDialogueCameraCutVoiceLength_uValue_str < pactor->fVoiceTimer)
                 {
                     if ((eDialogueCameraAction == 0 && bPlayOpening) ||
                         static_cast<unsigned int>(eDialogueCameraAction) > 0)
@@ -666,12 +666,12 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                 BGSSynchronizedAnimationManager* pSyncMgr2 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(pSyncMgr2, TESObjectREFR_GetHandle(spDialogueTarget, &hTarget)))
                 {
-                    bool bPlayerIsSpeaker = true;
+                    bool bplayerIsSpeaker = true;
                     if (pPlayer_2 != spDialogueSpeaker)
-                        bPlayerIsSpeaker = false;
+                        bplayerIsSpeaker = false;
 
                     NiPoint3 playerLoc = Actor_GetLocationOnActor(pPlayer_2);
-                    TESObjectREFR* pOther = bPlayerIsSpeaker
+                    TESObjectREFR* pOther = bplayerIsSpeaker
                         ? static_cast<TESObjectREFR*>(spDialogueTarget)
                         : static_cast<TESObjectREFR*>(spDialogueSpeaker);
                     playerLoc.y -= pOther->data.Location.y; // Q14: y-first subtraction order matches xmm0/xmm1 allocation
@@ -723,17 +723,17 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                                         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hPlayer_2, spPlayer);
                                         VATSUtils::ApplyPathStraightLine(
                                             spPlayer,
-                                            bPlayerIsSpeaker ? spDialogueTarget : spDialogueSpeaker,
+                                            bplayerIsSpeaker ? spDialogueTarget : spDialogueSpeaker,
                                             fDialogueCameraPlayerDesiredDist2ndWay_uValue_str);
                                         pPlayer_2->StartDialogueRotation(
-                                            bPlayerIsSpeaker ? spDialogueTarget : spDialogueSpeaker,
+                                            bplayerIsSpeaker ? spDialogueTarget : spDialogueSpeaker,
                                             true);
                                     }
                                 }
                                 else
                                 {
                                     Player_SetPosition(pPlayer_2, newPos, true);
-                                    Actor_SetHeading_TESObjectREFR(pPlayer_2, bPlayerIsSpeaker ? spDialogueTarget : spDialogueSpeaker);
+                                    Actor_SetHeading_TESObjectREFR(pPlayer_2, bplayerIsSpeaker ? spDialogueTarget : spDialogueSpeaker);
                                 }
 
                                 if (newPos == collisionPoint || bDialogueCameraPlayerTooClose2ndWay_uValue_str)
@@ -752,12 +752,12 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
         if (pCameraList || FindNewCameraList())
         {
             bChangedSpeakerAndListener = false;
-            bool bGotCamera;
+            bool bnewCamera;
             if (bgetNextCamera)
             {
                 if (eDialogueNewCameraAction == 0)
                 {
-                    bGotCamera = UseNextCamera();
+                    bnewCamera = UseNextCamera();
                 }
                 else
                 {
@@ -771,32 +771,32 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
 
                     if (eDialogueCameraAction != eDialogueNewCameraAction)
                     {
-                        bGotCamera = true;
+                        bnewCamera = true;
                     }
                     else
                     {
-                        bGotCamera = UseNextCamera();
-                        if (!bGotCamera)
+                        bnewCamera = UseNextCamera();
+                        if (!bnewCamera)
                         {
                             if (pCamera)
                                 pCamera->FreeCamera();
                             pCamera = 0;
                             fCameraTimer = 0.0f;
                             fCameraMinTimer = 0.0f;
-                            bGotCamera = UseNextCamera();
+                            bnewCamera = UseNextCamera();
                         }
                     }
 
-                    while (bGotCamera && (!pCamera || pCamera->Data.eCameraAction != eDialogueNewCameraAction))
-                        bGotCamera = UseNextCamera();
+                    while (bnewCamera && (!pCamera || pCamera->Data.eCameraAction != eDialogueNewCameraAction))
+                        bnewCamera = UseNextCamera();
                 }
             }
             else
             {
-                bGotCamera = UseNextCamera();
+                bnewCamera = UseNextCamera();
                 fCameraMinTimer = pCamera ? pCamera->Data.fMinTime : 0.0f;
-                while (bGotCamera && (!pCamera || pCamera->Data.eCameraAction != eDialogueNewCameraAction))
-                    bGotCamera = UseNextCamera();
+                while (bnewCamera && (!pCamera || pCamera->Data.eCameraAction != eDialogueNewCameraAction))
+                    bnewCamera = UseNextCamera();
 
                 if (bPlayOpening)
                 {
@@ -811,7 +811,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                 }
             }
 
-            if (bGotCamera)
+            if (bnewCamera)
                 eDialogueCameraAction = eDialogueNewCameraAction;
         }
     }

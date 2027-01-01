@@ -193,20 +193,20 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
     const float fOne = 1.0f;                // 1.0f
     const float fFractionOfPercent = 0.01f;  // 0.01f
     const float fPercent = 100.0f;            // 100.0f
-    BGSInventoryItem::Stack* pStack = apItem->spStackData;
+    BGSInventoryItem::Stack* pstack = apItem->spStackData;
     BGSObjectInstance arObject;
     unsigned int uiResult = 1;
 
     do
     {
-        if (pStack == nullptr)
+        if (pstack == nullptr)
             break;
 
         uiResult = 1;
-        if ((pStack->usFlags & 7) != 0)
+        if ((pstack->usFlags & 7) != 0)
         {
             float fDamage = CalculateLimbArmorDamage(arFunctor->arHitActor, arFunctor->arHitData, *arFunctor->parmorObj,
-                                          ExtraDataList_GetInstanceData(pStack->spExtra));
+                                          ExtraDataList_GetInstanceData(pstack->spExtra));
             float fMultiplier;
             if (arFunctor->arHitActor == TESObjectREFR_pPlayerRefr)
                 fMultiplier = PowerArmor_fPowerArmorPCArmorDamageMultiplier_uValue_str;
@@ -214,8 +214,8 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
                 fMultiplier = PowerArmor_fPowerArmorNPCArmorDamageMultiplier_uValue_str;
             fDamage = fDamage * fMultiplier;
 
-            unsigned int uiMaxHealth = TESHealthForm_GetFormHealth(*arFunctor->parmorObj, ExtraDataList_GetInstanceData(pStack->spExtra));
-            float fHealth = ExtraDataList_GetHealth(pStack->spExtra, *arFunctor->parmorObj);
+            unsigned int uiMaxHealth = TESHealthForm_GetFormHealth(*arFunctor->parmorObj, ExtraDataList_GetInstanceData(pstack->spExtra));
+            float fHealth = ExtraDataList_GetHealth(pstack->spExtra, *arFunctor->parmorObj);
             if (!(fHealth >= fDamage))
                 fDamage = fHealth;
 
@@ -228,7 +228,7 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
             TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(arFunctor->arHitActor, *arFunctor->parmorObj, &arCompareFunc, &arWriteFunc,
                           CompareObjects, true);
 
-            if (ExtraDataList_IsBroken(pStack->spExtra))
+            if (ExtraDataList_IsBroken(pstack->spExtra))
             {
                 BGSObjectInstance_ctor_TESForm(&arObject, *arFunctor->parmorObj, nullptr);
                 ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arFunctor->arHitActor, &arObject, 1u, nullptr,
@@ -276,7 +276,7 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
             ++*arFunctor->uistackcount;
         }
 
-        pStack = pStack->spNextStack;
+        pstack = pstack->spNextStack;
     } while (uiResult == 1);
 
     return uiResult;

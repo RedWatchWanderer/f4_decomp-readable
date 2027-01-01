@@ -255,11 +255,11 @@ public:
 // src: PC_PDB_2019 0x1411daf60
 void CombatPath::SetNormalizedSpeed(float afSpeed)
 {
-    CombatPathingRequest* pRequest = GetRequest();
-    if (pRequest) {
-        IMovementParameters* pParameters = pRequest->spDefaultParameters;
+    CombatPathingRequest* prequest = GetRequest();
+    if (prequest) {
+        IMovementParameters* pParameters = prequest->spDefaultParameters;
         if (pParameters && pParameters->GetType() == MovementParameters::QStaticType()) {
-            MovementParameters* pMovementParameters = static_cast<MovementParameters*>(pRequest->spDefaultParameters.get());
+            MovementParameters* pMovementParameters = static_cast<MovementParameters*>(prequest->spDefaultParameters.get());
             float fAngleAcceleration = pMovementParameters->GetAngleAcceleration();
             float fDeceleration = pMovementParameters->GetDeceleration();
             float fAcceleration = pMovementParameters->GetAcceleration();
@@ -278,7 +278,7 @@ void CombatPath::SetNormalizedSpeed(float afSpeed)
             const float fAngleAccelerationMult = fCombatPathingRotationAccelerationMult.uValue.f;
             float fAngleAcceleration = spactor->GetNormalizedAngleAcceleration() * fAngleAccelerationMult;
             BSTSmartPointer<MovementParameters> spParameters(new MovementParameters(afSpeed, fAcceleration, fDeceleration, fAngleAcceleration));
-            pRequest->spDefaultParameters = spParameters;
+            prequest->spDefaultParameters = spParameters;
         }
     }
 }

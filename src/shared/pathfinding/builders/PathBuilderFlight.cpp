@@ -646,9 +646,9 @@ template<> template<>
 void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<NiPoint3, float, float>(
     unsigned aiStartIndex, unsigned aiCount, NiPoint3 aP0, float aP1, float aP2)
 {
-    BSPathingAvoidNode* next = static_cast<BSPathingAvoidNode*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSPathingAvoidNode(aP0, aP1, aP2);
+    BSPathingAvoidNode* ploc = static_cast<BSPathingAvoidNode*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) BSPathingAvoidNode(aP0, aP1, aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingAvoidNode_PathBuilderFlight
 
@@ -1493,9 +1493,9 @@ uint32_t UintArrayScrap::BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFli
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
-    new (&static_cast<uint32_t*>(data)[index]) uint32_t(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
+    new (&static_cast<uint32_t*>(data)[iindex]) uint32_t(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFlight
 
@@ -1515,11 +1515,11 @@ extern "C" uint32_t BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
     *(void**)&functor = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t index = self->array.AddUninitialized(functor, self->uiAllocSize, 0x30);
-    if (index != 0xFFFFFFFFU) {
-        BSTArray_ConstructItems_PathBuilderFlight(self, index, 1, aValue);
+    uint32_t iindex = self->array.AddUninitialized(functor, self->uiAllocSize, 0x30);
+    if (iindex != 0xFFFFFFFFU) {
+        BSTArray_ConstructItems_PathBuilderFlight(self, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Add
 

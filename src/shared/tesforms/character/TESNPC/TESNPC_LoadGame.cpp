@@ -451,17 +451,17 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (apLoadGameBuffer->QFlag(3))
         ucreset |= 0x3B;
 
-    TESRace* pnewRace = 0;
+    TESRace* pswitchRace = 0;
     if (apLoadGameBuffer->QChangeFlag(25))
     {
-        apLoadGameBuffer->LoadForm(pnewRace);
-        if (pnewRace != pFormRace)
+        apLoadGameBuffer->LoadForm(pswitchRace);
+        if (pswitchRace != pFormRace)
         {
             SetAlternateHeadPartList(this, 0, 0);
             ucreset |= 0x3B;
         }
         else
-            pnewRace = 0;
+            pswitchRace = 0;
         apLoadGameBuffer->LoadForm(pOriginalRace);
     }
     if (fHeight == 0.0f)
@@ -471,7 +471,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     if (apLoadGameBuffer->QChangeFlag(11))
     {
-        BGSColorForm* poldHairColor = QHairColor();
+        BGSColorForm* pcurrentHairColor = QHairColor();
         BGSColorForm* poldFacialHairColor = QFacialHairColor();
         bool bloadheadData = false;
         apLoadGameBuffer->LoadData(bloadheadData);
@@ -534,7 +534,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 pHeadPartsA[i] = newHeadPartsA[i];
         }
         if (bchanged || oldHeadParts.size != 0 ||
-            (pHeadRelatedData && poldHairColor != pHeadRelatedData->pHairColor) ||
+            (pHeadRelatedData && pcurrentHairColor != pHeadRelatedData->pHairColor) ||
             (pHeadRelatedData && poldFacialHairColor != pHeadRelatedData->pFacialHairColor))
             ucreset |= 8;
 
@@ -621,15 +621,15 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (apLoadGameBuffer->GetVersion() < 32 && apLoadGameBuffer->QChangeFlag(24))
         LoadSex(apLoadGameBuffer, ucreset);
 
-    if (pnewRace)
+    if (pswitchRace)
     {
-        if (pnewRace->QFlag(27) || pnewRace->QFlag(26))
-            SetFormRace(pnewRace);
+        if (pswitchRace->QFlag(27) || pswitchRace->QFlag(26))
+            SetFormRace(pswitchRace);
         else
         {
             if (pFormRace && pFormRace->AttackData.spAttackDataMap == spAttackDataMap)
-                SetAttackDataMap(pnewRace->AttackData.spAttackDataMap);
-            pFormRace = pnewRace;
+                SetAttackDataMap(pswitchRace->AttackData.spAttackDataMap);
+            pFormRace = pswitchRace;
         }
     }
     if (apLoadGameBuffer->QChangeFlag(12))

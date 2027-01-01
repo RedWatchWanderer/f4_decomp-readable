@@ -637,11 +637,11 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* apPath, float afCo
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		BGSWorldLocation attackerWorldLoc = spattacker.pObject->GetWorldLocation();
-		CombatGroup* pGroup = reinterpret_cast<CombatGroup*>(CombatBehaviorController_pCurrentThread->pTree->pController->pCombatGroup);
+		CombatGroup* pcombatGroup = reinterpret_cast<CombatGroup*>(CombatBehaviorController_pCurrentThread->pTree->pController->pCombatGroup);
 		BSPathingAvoidNode kNode;   // reused by every member below
-		for (uint32_t i = 0; i < pGroup->TargetArray.uiSize; ++i)
+		for (uint32_t i = 0; i < pcombatGroup->TargetArray.uiSize; ++i)
 		{
-			HandleSmartPtr<Actor> sptarget(pGroup->TargetArray[i].hMember);
+			HandleSmartPtr<Actor> sptarget(pcombatGroup->TargetArray[i].hMember);
 			if (Actor* pMember = sptarget.pObject)
 			{
 				float fMaxDistance = fCombatFleeTargetGatherRadius_uValue_str;
@@ -3068,21 +3068,21 @@ void CombatBehaviorHide::Enter()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
 
-    CombatController* pCombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    COMBAT_STANCE eStance = pCombatController->eCurrentStance;
+    CombatController* pcombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
+    COMBAT_STANCE eStance = pcombatController->eCurrentStance;
     if (eStance == kStanceUnknown4 || eStance == kStanceUnknown5)
     {
-        pCombatController->ForceStance(eStance);
+        pcombatController->ForceStance(eStance);
     }
     else
     {
-        pCombatController->UpdateStance();
+        pcombatController->UpdateStance();
         CombatAnimation::ANIM eAnim = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bFleeing
             ? CombatAnimation::kHideUnknown22 : CombatAnimation::kHideUnknown27;
         if (CombatAnimation::Execute(spattacker.pObject, eAnim, ActionInput::Data(0.0f)))
         {
             CombatBehaviorController_pCurrentThread->pController->pCombatController->ForceStance(
-                pCombatController->eCurrentStance == kStanceUnknown3 ? kStanceUnknown5 : kStanceUnknown4);
+                pcombatController->eCurrentStance == kStanceUnknown3 ? kStanceUnknown5 : kStanceUnknown4);
         }
     }
 
@@ -3365,15 +3365,15 @@ void CombatBehaviorContextHide::Update()
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
 		if (UnreachableTargetWorldLoc.pSpace)
 		{
-			float fDistance = CombatUtilities::CalculateDistanceSquared(sptarget.pObject, UnreachableTargetWorldLoc);
+			float ftargetUnreachableDistanceSquared = CombatUtilities::CalculateDistanceSquared(sptarget.pObject, UnreachableTargetWorldLoc);
 			float fMax = (sptarget.pObject != TESObjectREFR_pPlayerRefr && !sptarget.pObject->IsFlag26()) ? fCombatHideUnreachableLocationDistance_uValue_str : fCombatHideUnreachableLocationDistancePlayer_uValue_str;
 			CombatState* pState = CombatBehaviorController_pCurrentThread->pTree->pController->pCombatState;
 			bool bFail = true;
 			if (((!pState->bTarget360LOS && pState->GetTimeStamp().GetAge() >= fCombatHideAttackedTimeThreshold_uValue_str) || spattacker.pObject->IsPathing())
-				&& !(fDistance > fMax * fMax))
+				&& !(ftargetUnreachableDistanceSquared > fMax * fMax))
 			{
 				float fScale = fCombatHideUnreachableLocationTargetDistanceMult_uValue_str;
-				if (CombatUtilities::CalculateDistanceSquared(spattacker.pObject, sptarget.pObject) >= fScale * fDistance)
+				if (CombatUtilities::CalculateDistanceSquared(spattacker.pObject, sptarget.pObject) >= fScale * ftargetUnreachableDistanceSquared)
 					bFail = false;
 			}
 			if (bFail)
@@ -4435,15 +4435,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlee(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlee
 

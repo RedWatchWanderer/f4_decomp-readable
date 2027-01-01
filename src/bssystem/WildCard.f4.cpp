@@ -38,36 +38,36 @@ namespace WildCard {
 // src: PC_PDB_2019 0x141b46780
 bool WildCard::MatchAll(const BSTArray<const char*, BSTArrayHeapAllocator>& arStringArray, const char* apPattern, unsigned int aFlags)
 {
-    bool bFail = false;
+    bool bnomatch = false;
     MemoryManager::AutoScrapBuffer buffer(strlen(apPattern) + 1, 8);
-    char* pPart = static_cast<char*>(buffer.GetPtr());
-    pPart[0] = '\0';
-    unsigned int uiLength = 0;
+    char* pworkString = static_cast<char*>(buffer.GetPtr());
+    pworkString[0] = '\0';
+    unsigned int i = 0;
 
-    while (apPattern && *apPattern && !bFail) {
+    while (apPattern && *apPattern && !bnomatch) {
         if (*apPattern == '&') {
             bool bMatch = false;
-            for (unsigned int i = 0; !bMatch && i < arStringArray.GetSize(); ++i) {
-                bMatch = MatchAny(arStringArray[i], pPart, aFlags);
+            for (unsigned int ii = 0; !bMatch && ii < arStringArray.GetSize(); ++ii) {
+                bMatch = MatchAny(arStringArray[ii], pworkString, aFlags);
             }
-            bFail = !bMatch;
-            pPart[0] = '\0';
-            uiLength = 0;
+            bnomatch = !bMatch;
+            pworkString[0] = '\0';
+            i = 0;
             ++apPattern;
         } else {
-            pPart[uiLength++] = *apPattern;
-            pPart[uiLength] = '\0';
+            pworkString[i++] = *apPattern;
+            pworkString[i] = '\0';
             ++apPattern;
             if (!*apPattern) {
                 bool bMatch = false;
-                for (unsigned int i = 0; !bMatch && i < arStringArray.GetSize(); ++i) {
-                    bMatch = MatchAny(arStringArray[i], pPart, aFlags);
+                for (unsigned int ii = 0; !bMatch && ii < arStringArray.GetSize(); ++ii) {
+                    bMatch = MatchAny(arStringArray[ii], pworkString, aFlags);
                 }
-                bFail = !bMatch;
+                bnomatch = !bMatch;
             }
         }
     }
-    return !bFail;
+    return !bnomatch;
 }
 }   // namespace ns_WildCard_MatchAll
 
@@ -90,14 +90,14 @@ int RecMatch(const char* string, const char* pattern, unsigned int flags);
 // src: PC_PDB_2019 0x141b46ab0
 bool Match(const char* apString, const char* apPattern, unsigned int aFlags)
 {
-    const size_t stringSize = strlen(apString) + 1;
-    const size_t patternSize = strlen(apPattern) + 1;
-    MemoryManager::AutoScrapBuffer buffer(stringSize + patternSize, 8);
-    char* string = static_cast<char*>(buffer.pPtr);
-    char* cppat = string + stringSize;
-    MakeString(string, apString, stringSize, aFlags);
-    MakeString(cppat, apPattern, patternSize, aFlags);
-    return RecMatch(string, cppat, aFlags) == 1;
+    const size_t fileLen = strlen(apString) + 1;
+    const size_t patternLen = strlen(apPattern) + 1;
+    MemoryManager::AutoScrapBuffer buffer(fileLen + patternLen, 8);
+    char* cpfile = static_cast<char*>(buffer.pPtr);
+    char* cppat = cpfile + fileLen;
+    MakeString(cpfile, apString, fileLen, aFlags);
+    MakeString(cppat, apPattern, patternLen, aFlags);
+    return RecMatch(cpfile, cppat, aFlags) == 1;
 }
 }
 }   // namespace ns_WildCard_Match

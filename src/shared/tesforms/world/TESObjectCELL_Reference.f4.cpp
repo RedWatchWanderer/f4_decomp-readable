@@ -923,22 +923,22 @@ void TESObjectCELL::AddEmittanceRef(ObjectRefHandle ahRef) {
             pLoadedData->EmittanceLightRefMap.kernel.Set(ahRef, spref->Get3D());
         } else {
             TESForm* psource = spref->GetEmittanceSource();
-            NiColor* color = 0;
+            NiColor* pcolor = 0;
             bool saveSource = true;
             if (psource) {
                 int type = static_cast<int>(psource->cFormType);
                 switch (type) {
-                case 0x22: color = &static_cast<TESObjectLIGH*>(psource)->EmittanceColor; break;
-                case 0x3d: color = &static_cast<TESRegion*>(psource)->EmittanceColor; break;
+                case 0x22: pcolor = &static_cast<TESObjectLIGH*>(psource)->EmittanceColor; break;
+                case 0x3d: pcolor = &static_cast<TESRegion*>(psource)->EmittanceColor; break;
                 }
             }
             if (spref->IsSkyStaticRef()) {
-                color = &Sky::GetInstance()->SkyColor[13];
+                pcolor = &Sky::GetInstance()->SkyColor[13];
                 saveSource = false;
                 Sky::GetInstance()->AddSkyStaticReference(ahRef);
             }
-            if (color) {
-                BSShaderManager_SetExternalEmittanceRecurse(spref->Get3D(), color);
+            if (pcolor) {
+                BSShaderManager_SetExternalEmittanceRecurse(spref->Get3D(), pcolor);
                 if (saveSource)
                     pLoadedData->EmittanceSourceRefMap.kernel.Set(ahRef, psource);
             }
@@ -1762,8 +1762,8 @@ void TESObjectCELL::AttachMultiBoundNodes() {
         return;
     }
 
-    NiNode* pMultiBoundNode = static_cast<NiNode*>(pCell3D->m_kChildren.GetAt(7));
-    if (!pMultiBoundNode) {
+    NiNode* pparent = static_cast<NiNode*>(pCell3D->m_kChildren.GetAt(7));
+    if (!pparent) {
         return;
     }
 
@@ -1781,7 +1781,7 @@ void TESObjectCELL::AttachMultiBoundNodes() {
         ++iter;
         if (spNode) {
             if (!spNode->m_pkParent) {
-                pMultiBoundNode->AttachChild(spNode, true);
+                pparent->AttachChild(spNode, true);
             }
         }
     }
@@ -2488,16 +2488,16 @@ void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* apRef, NiNode* apParent
                     AttachObjectToMultibounds(apRef, true, false);
                 }
             }
-            Actor* actor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : nullptr;
-            if (actor && actor != TESObjectREFR_pPlayerRefr) {
+            Actor* pactor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : nullptr;
+            if (pactor && pactor != TESObjectREFR_pPlayerRefr) {
                 REFR_LIGHT lightData;
                 if (apRef->GetLight(lightData)) {
                     ShadowSceneNode* pshadowSceneNode = BSShaderManager_St.pShadowSceneNode[0];
                     pshadowSceneNode->AddLight(lightData.spLight.get(), true);
-                    actor->ReAddCasterLights(*pshadowSceneNode);
+                    pactor->ReAddCasterLights(*pshadowSceneNode);
                 }
-                if (actor->GetEditorDead()) {
-                    BSFaceGenNiNode* face = actor->GetFaceNode();
+                if (pactor->GetEditorDead()) {
+                    BSFaceGenNiNode* face = pactor->GetFaceNode();
                     if (face) {
                         face->usFlags |= ::BSFaceGenNiNode::FNF_FORCE_MORPH_UPDATES;
                         NiUpdateData data;
@@ -2672,7 +2672,7 @@ void QueuedCellAttachManager_QueueAttachImpl(QueuedCellAttachManager* apThis, co
 // `anonymous namespace'::QueuedCellAttachManager::QueueAttach(NiPointer<NiNode> const&, TESObjectREFR&, bool)
 void QueuedCellAttachManager::QueueAttach(const NiPointer<NiNode>& apParentNode, TESObjectREFR& aChildRef, bool aRunMultiboundTest)
 {
-	BSAutoLock<BSNonReentrantSpinLock> kLocker(DataLock);
+	BSAutoLock<BSNonReentrantSpinLock> autolock(DataLock);
 	NiPointer<QueuedCellAttach> spprevParentDummy;
 	QueuedCellAttachManager_UnqueueAttachImpl(this, aChildRef, spprevParentDummy);
 	QueuedCellAttachManager_QueueAttachImpl(this, apParentNode, aChildRef, aRunMultiboundTest);

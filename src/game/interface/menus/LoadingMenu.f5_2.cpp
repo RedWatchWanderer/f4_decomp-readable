@@ -478,12 +478,12 @@ void LoadingMenu::SendLoadingText()
         params[0].SetInt(uiFormID % 10000u);
         params[1].SetString(pScreen->GetFormEditorID());
         BSStringT<char, -1, DynamicMemoryManagementPol> loadText(pScreen->GetLoadingText());
-        for (unsigned int i = 0; i < loadText.size(); ++i)
+        for (unsigned int uiletter = 0; uiletter < loadText.size(); ++uiletter)
         {
-            if (loadText[i] == '\r')
+            if (loadText[uiletter] == '\r')
             {
                 char* __restrict pBuf = loadText.pString;
-                const unsigned __int64 uiPos = i;
+                const unsigned __int64 uiPos = uiletter;
                 if (pBuf && uiPos < loadText.size())
                     pBuf[uiPos] = ' ';
             }
@@ -500,12 +500,12 @@ void LoadingMenu::SendLoadingText()
     if (pPlayer_2)
     {
         LvlParams[0].SetInt(LoadingMenu_uiLoadGameLevel);
-        float fRatio = LoadingMenu_fLoadGameLevelProgress / LoadingMenu_fLoadGameLevelThreshold;
-        if (fRatio > 1.0f)
-            fRatio = 1.0f;
-        else if (fRatio < 0.0f)
-            fRatio = 0.0f;
-        const double dRatio = fRatio;
+        float progressPercent = LoadingMenu_fLoadGameLevelProgress / LoadingMenu_fLoadGameLevelThreshold;
+        if (progressPercent > 1.0f)
+            progressPercent = 1.0f;
+        else if (progressPercent < 0.0f)
+            progressPercent = 0.0f;
+        const double dRatio = progressPercent;
         LvlParams[1].SetNumber(dRatio);
         MenuObj.pObjectInterface->Invoke(MenuObj.mValue.pObj, nullptr, "SetLevel", LvlParams, 2, MenuObj.IsDisplayObject());
     }

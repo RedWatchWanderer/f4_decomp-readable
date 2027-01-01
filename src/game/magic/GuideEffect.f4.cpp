@@ -642,10 +642,10 @@ void GuideEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     // Q14: the count is read behind a test of the array's address; reading hazardsA.GetSize() directly compiles
     // to different code (no test, a shorter function).
     const BSTArray<BSPointerHandle<Hazard> >* pHazards = &hazardsA;
-    uint32_t uiCount = pHazards ? hazardsA.GetSize() : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(uiCount);
+    uint32_t saveGameArrayCount = pHazards ? hazardsA.GetSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
     // Save each hazard as the form ID of the reference its handle refers to; the reference is dropped after each one.
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         // Q14: the element is bound to a reference first; handing the indexed element straight to the lookup
         // compiles to different code (the handle is read before the pointer is cleared, not after).
         const BSPointerHandle<Hazard>& rHazard = (*pHazards)[i];

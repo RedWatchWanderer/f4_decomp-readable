@@ -1427,8 +1427,8 @@ void NiParticleSystem::PerformSystemReset()
     NiTListItem<NiPointer<NiPSysModifier> >* kIter = m_kModifierList.GetHeadPos();
     while (kIter)
     {
-        NiPSysModifier* pkMod = m_kModifierList.GetNext(kIter);
-        pkMod->HandleReset();
+        NiPSysModifier* pkModifier = m_kModifierList.GetNext(kIter);
+        pkModifier->HandleReset();
     }
 
     for (NiTimeController* pkCtlr = m_spControllers; pkCtlr; pkCtlr = pkCtlr->m_spNext)

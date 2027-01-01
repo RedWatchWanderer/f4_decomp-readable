@@ -468,11 +468,11 @@ struct DoProcessMultiIndexGeometry {
 VisitResult BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(NiAVObject *apAVObject, DoProcessMultiIndexGeometry &visitor) {
   VisitResult result = Continue;
   if (apAVObject) {
-    NiNode *node = apAVObject->IsNode();
-    if (node) {
-      unsigned count = node->size;
+    NiNode *pnode = apAVObject->IsNode();
+    if (pnode) {
+      unsigned count = pnode->size;
       for (unsigned i = 0; i < count && result != Stop; ++i)
-        result = BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(node->childAt(i), visitor);
+        result = BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(pnode->childAt(i), visitor);
     }
     if (result != Stop)
       result = visitor(apAVObject);
@@ -584,23 +584,23 @@ struct Functor {
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x142841f30
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
-    uint32_t res = 0;
+    uint32_t econtrol = 0;
     if (apAVObject) {
-        BSGeometry* geom = apAVObject->IsGeometry();
-        if (geom) {
-            res = visitor(geom);
+        BSGeometry* pgeom = apAVObject->IsGeometry();
+        if (pgeom) {
+            econtrol = visitor(pgeom);
         } else {
             NiNode* pnode = apAVObject->IsNode();
             if (pnode) {
                 uint32_t icount = pnode->m_kChildren_m_usSize;
-                for (uint32_t i = 0; i < icount && res != 1; ++i) {
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i) {
                     NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                    res = Traverse(child, visitor);
+                    econtrol = Traverse(child, visitor);
                 }
             }
         }
     }
-    return res;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData
 
@@ -961,28 +961,28 @@ namespace BSMultiIndexTriShapeUtils
 BSVisit::BSVisitControl BSMultiIndexTriShapeUtils::DoProcessMultiIndexGeometry::operator()(NiAVObject* apAVObject)
 {
     BSGeometry* pGeometry = apAVObject->IsTriShape();
-    bool bType0;
-    bool bType1;
-    bool bType2;
+    bool bisTriShape;
+    bool bisMultiIndexTriShape;
+    bool bisLODTriShape;
     bool bType3;
     if (!pGeometry)
     {
-        bType0 = false;
-        bType1 = false;
-        bType2 = false;
+        bisTriShape = false;
+        bisMultiIndexTriShape = false;
+        bisLODTriShape = false;
         bType3 = false;
     }
     else
     {
-        bType0 = pGeometry->GetRTTI() == &BSTriShape_ms_RTTI;
-        bType1 = pGeometry->GetRTTI() == &BSMultiIndexTriShape_ms_RTTI;
-        bType2 = pGeometry->GetRTTI() == &BSMeshLODTriShape_ms_RTTI;
+        bisTriShape = pGeometry->GetRTTI() == &BSTriShape_ms_RTTI;
+        bisMultiIndexTriShape = pGeometry->GetRTTI() == &BSMultiIndexTriShape_ms_RTTI;
+        bisLODTriShape = pGeometry->GetRTTI() == &BSMeshLODTriShape_ms_RTTI;
         bType3 = pGeometry->GetRTTI() == &BSLODMultiIndexTriShape_ms_RTTI;
     }
     bool bFlag = false;
-    bool bAlphaTest = false;
-    bool bAlphaBlend = false;
-    if (pGeometry && (bType0 || bType1 || bType2 || bType3))
+    bool bisAlphaTesting = false;
+    bool bisAlphaBlending = false;
+    if (pGeometry && (bisTriShape || bisMultiIndexTriShape || bisLODTriShape || bType3))
     {
         BSShaderProperty* pShader = pGeometry->m_spShaderProperty;
         bool bLighting;
@@ -995,10 +995,10 @@ BSVisit::BSVisitControl BSMultiIndexTriShapeUtils::DoProcessMultiIndexGeometry::
         NiAlphaProperty* palphaprop = pGeometry->m_spAlphaProperty;
         if (palphaprop)
         {
-            bAlphaTest = (palphaprop->m_uFlags >> 9) & 1;
-            bAlphaBlend = palphaprop->m_uFlags & 1;
+            bisAlphaTesting = (palphaprop->m_uFlags >> 9) & 1;
+            bisAlphaBlending = palphaprop->m_uFlags & 1;
         }
-        if (bLighting && !bAlphaTest && !bAlphaBlend && (!bFlag || bType1))
+        if (bLighting && !bisAlphaTesting && !bisAlphaBlending && (!bFlag || bisMultiIndexTriShape))
         {
             const uint32_t previousContext = etMemContextS;
             etMemContextS = 0;

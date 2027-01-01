@@ -57,21 +57,21 @@ ContainerObject *TESContainer::AddObject(CONTAINER_OBJECT_FILE *apCOFile)
     if (!apCOFile)
         return 0;
 
-    ContainerObject *entry = new ContainerObject;
-    entry->pObj = reinterpret_cast<TESBoundObject *>(static_cast<uintptr_t>(apCOFile->iObjectID));
-    entry->i_count = apCOFile->iCount;
+    ContainerObject *pCO = new ContainerObject;
+    pCO->pObj = reinterpret_cast<TESBoundObject *>(static_cast<uintptr_t>(apCOFile->iObjectID));
+    pCO->i_count = apCOFile->iCount;
 
     bool inserted = false;
     for (unsigned i = 0; i < uiNumContainerObjects; ++i) {
         if (!pContainerObjectsA[i]) {
-            pContainerObjectsA[i] = entry;
+            pContainerObjectsA[i] = pCO;
             i = uiNumContainerObjects;
             inserted = true;
         }
     }
     if (!inserted) {
         ContainerObject **objects = new (kGameHeap) ContainerObject *[uiNumContainerObjects + 1];
-        objects[0] = entry;
+        objects[0] = pCO;
         for (unsigned i = 0; i < uiNumContainerObjects; ++i)
             objects[i + 1] = pContainerObjectsA[i];
         ContainerObject **old = pContainerObjectsA;
@@ -79,5 +79,5 @@ ContainerObject *TESContainer::AddObject(CONTAINER_OBJECT_FILE *apCOFile)
         ++uiNumContainerObjects;
         pContainerObjectsA = objects;
     }
-    return entry;
+    return pCO;
 }

@@ -481,15 +481,15 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float
 	unsigned int itotal = 0;
 	float zero = 0.0f;
 	for (unsigned int i = 0; i < apNode->m_kChildren_m_usSize; i++) {
-		NiAVObject* child = apNode->m_kChildren_m_pBase[i];
-		if (!child)
+		NiAVObject* pobj = apNode->m_kChildren_m_pBase[i];
+		if (!pobj)
 			continue;
-		NiNode* pnode = child->IsNode();
+		NiNode* pnode = pobj->IsNode();
 		if (pnode) {
 			itotal += AddAllLightsFromNode_Recurse(pnode, afDefaultRadius);
 			continue;
 		}
-		NiLight* light = child->IsLight();
+		NiLight* light = pobj->IsLight();
 		if (!light)
 			continue;
 		AddLight(light, true);
@@ -799,11 +799,11 @@ public:
 // src: PC_PDB_2019 0x142810020
 void ShadowSceneNode::RemoveQueuedLight(const NiPointer<BSLight>& apSSLight)
 {
-    BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>* pLightList = &lLightList;
+    BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>* plist = &lLightList;
 
     if (apSSLight.m_pObject->GetIsShadowLight())
     {
-        pLightList = &lShadowLightList;
+        plist = &lShadowLightList;
         for (BSShadowLight*& pShadowLight : lShadowLightAccum)
         {
             if (pShadowLight == apSSLight.m_pObject)
@@ -812,16 +812,16 @@ void ShadowSceneNode::RemoveQueuedLight(const NiPointer<BSLight>& apSSLight)
     }
     else if (apSSLight.m_pObject->bAmbientLight)
     {
-        pLightList = &lAmbientLightList;
+        plist = &lAmbientLightList;
     }
 
     if (apSSLight.m_pObject->pPortalGraph == pBSPortalGraph && pBSPortalGraph)
         apSSLight.m_pObject->RemoveFromPortalGraph();
 
-    uint32_t uiIndex = pLightList->GetIndex(apSSLight);
-    if (uiIndex < pLightList->size)
+    uint32_t uiIndex = plist->GetIndex(apSSLight);
+    if (uiIndex < plist->size)
     {
-        pLightList->Remove(uiIndex, 1);
+        plist->Remove(uiIndex, 1);
         apSSLight.m_pObject->RemoveAllObjects();
     }
 
@@ -1819,7 +1819,7 @@ struct ShadowSceneNode {
 
 uint16_t ShadowSceneNode::GetActiveLightCount()
 {
-    uint16_t count = 0;
+    uint16_t icount = 0;
     NiLight** it = lLightList.begin();
     NiLight** end = lLightList.end();
     while (it != end) {
@@ -1828,10 +1828,10 @@ uint16_t ShadowSceneNode::GetActiveLightCount()
             ++it;
             continue;
         }
-        ++count;
+        ++icount;
         ++it;
     }
-    return count;
+    return icount;
 }
 }   // namespace ns_ShadowSceneNode_GetActiveLightCount
 
@@ -2008,7 +2008,7 @@ public:
 // src: PC_PDB_2019 0x142811d30
 unsigned int ShadowSceneNode::GetShadowAccumCount()
 {
-    unsigned int count = 0;
+    unsigned int uicount = 0;
     BSShadowLight* previous = 0;
     BSShadowLight** it = lShadowLightAccum.begin();
     BSShadowLight** last = lShadowLightAccum.end();
@@ -2017,11 +2017,11 @@ unsigned int ShadowSceneNode::GetShadowAccumCount()
         BSShadowLight* light = *it;
         if (light && light != previous)
         {
-            ++count;
+            ++uicount;
             previous = light;
         }
     }
-    return count;
+    return uicount;
 }
 }   // namespace ns_ShadowSceneNode_GetShadowAccumCount
 
@@ -2151,42 +2151,42 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
 {
     ThreadGuard guard;
 
-    BSPortalGraphEntry* entry = apCullingProcess->pPortalGraphEntry;
-    NiCamera* camera = apCullingProcess->m_pkCamera;
+    BSPortalGraphEntry* pportalgraphentry = apCullingProcess->pPortalGraphEntry;
+    NiCamera* pcamera = apCullingProcess->m_pkCamera;
 
-    BSCompoundFrustum* shared = BSPortalGraphEntry_GetVisibilityFromMap(entry, apPortal->spSharedGeometry);
+    BSCompoundFrustum* shared = BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, apPortal->spSharedGeometry);
     if (shared) {
         BSCompoundFrustum_SetCamera(shared, apCullingProcess->m_pkCamera);
     } else {
         shared = BSCompoundFrustum_Allocate();
         BSCompoundFrustum_SetCamera(shared, apCullingProcess->m_pkCamera);
-        BSPortalGraphEntry_AddVisibilityToMap(entry, apPortal->spSharedGeometry, shared);
+        BSPortalGraphEntry_AddVisibilityToMap(pportalgraphentry, apPortal->spSharedGeometry, shared);
     }
 
-    BSMultiBoundRoom* room0 = apPortal->pMultiBoundRoom[0];
-    BSMultiBoundRoom* room1 = apPortal->pMultiBoundRoom[1];
-    BSCompoundFrustum* frustum0 = room0 ? BSPortalGraphEntry_GetVisibilityFromMap(entry, room0) : &entry->kCompoundFrustum;
-    BSCompoundFrustum* frustum1 = room1 ? BSPortalGraphEntry_GetVisibilityFromMap(entry, room1) : &entry->kCompoundFrustum;
+    BSMultiBoundRoom* pleft = apPortal->pMultiBoundRoom[0];
+    BSMultiBoundRoom* pright = apPortal->pMultiBoundRoom[1];
+    BSCompoundFrustum* pleftcf = pleft ? BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, pleft) : &pportalgraphentry->kCompoundFrustum;
+    BSCompoundFrustum* prightcf = pright ? BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, pright) : &pportalgraphentry->kCompoundFrustum;
 
-    bool b0 = room0 ? (frustum0 != nullptr) : entry->bVisibleUnboundSpace;
-    bool b1 = room1 ? (frustum1 != nullptr) : entry->bVisibleUnboundSpace;
-    bool bValid0 = room0 ? (b0 && frustum0->iFreeOp != 0) : (entry->kCompoundFrustum.iFreeOp == 0);
-    bool brightcf = room1 ? (b1 && frustum1->iFreeOp != 0) : (entry->kCompoundFrustum.iFreeOp == 0);
+    bool bleftv = pleft ? (pleftcf != nullptr) : pportalgraphentry->bVisibleUnboundSpace;
+    bool brightv = pright ? (prightcf != nullptr) : pportalgraphentry->bVisibleUnboundSpace;
+    bool bleftcf = pleft ? (bleftv && pleftcf->iFreeOp != 0) : (pportalgraphentry->kCompoundFrustum.iFreeOp == 0);
+    bool brightcf = pright ? (brightv && prightcf->iFreeOp != 0) : (pportalgraphentry->kCompoundFrustum.iFreeOp == 0);
 
-    BSCompoundFrustum_SetCamera(shared, camera);
+    BSCompoundFrustum_SetCamera(shared, pcamera);
 
-    if ((!b0 || frustum0->iFreeOp != 0) && (!b1 || frustum1->iFreeOp != 0)) {
-        if (bValid0) {
+    if ((!bleftv || pleftcf->iFreeOp != 0) && (!brightv || prightcf->iFreeOp != 0)) {
+        if (bleftcf) {
             if (!brightcf) {
-                BSCompoundFrustum_AddCompoundFrustum(shared, frustum0);
+                BSCompoundFrustum_AddCompoundFrustum(shared, pleftcf);
             } else {
                 BSCompoundFrustum_StartGroupUnion(shared);
-                BSCompoundFrustum_AddCompoundFrustum(shared, frustum0);
-                BSCompoundFrustum_AddCompoundFrustum(shared, frustum1);
+                BSCompoundFrustum_AddCompoundFrustum(shared, pleftcf);
+                BSCompoundFrustum_AddCompoundFrustum(shared, prightcf);
                 BSCompoundFrustum_EndGroup(shared);
             }
         } else if (brightcf) {
-            BSCompoundFrustum_AddCompoundFrustum(shared, frustum1);
+            BSCompoundFrustum_AddCompoundFrustum(shared, prightcf);
         }
         BSCompoundFrustum_RemoveEmptyGroups(shared);
         BSCompoundFrustum_PrethreadOpList(shared);
@@ -2298,35 +2298,35 @@ public:
 
 void ShadowSceneNode::UpdateMultiboundVisibility(BSMultiBoundShape* apMultiboundShape, NiPoint3 const& akViewPoint, BSCullingProcess& akCuller)
 {
-    int eResult = apMultiboundShape->kCullResult;
+    int kresult = apMultiboundShape->kCullResult;
     bool bForceVisible = akCuller.kCullMode == ::BSCullingProcess::BSCP_CULL_ALLPASS || akCuller.kCullMode == ::BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS;
     if (bForceVisible)
     {
-        eResult = 1;
+        kresult = 1;
     }
-    else if (eResult == 0)
+    else if (kresult == 0)
     {
         unsigned int uiActivePlanes = akCuller.m_uiActivePlanes;
         bool bshapewithinfrustum = apMultiboundShape->WithinFrustum(&akCuller.m_kFrustum);
-        eResult = bshapewithinfrustum ? 1 : 2;
+        kresult = bshapewithinfrustum ? 1 : 2;
         if (bshapewithinfrustum && pBSPortalGraph)
         {
-            eResult = 1;
-            NiTListItem<BSOcclusionShape*>* kPos = pBSPortalGraph->kOccluders.GetHeadPos();
-            while (kPos)
+            kresult = 1;
+            NiTListItem<BSOcclusionShape*>* kiter = pBSPortalGraph->kOccluders.GetHeadPos();
+            while (kiter)
             {
-                BSOcclusionShape* pOccluder = pBSPortalGraph->kOccluders.GetNext(kPos);
-                if (pOccluder && pOccluder->kCullResult == 1
-                    && !apMultiboundShape->VisibleAgainstActiveOccluders(akViewPoint, akCuller, pOccluder))
+                BSOcclusionShape* poccluder = pBSPortalGraph->kOccluders.GetNext(kiter);
+                if (poccluder && poccluder->kCullResult == 1
+                    && !apMultiboundShape->VisibleAgainstActiveOccluders(akViewPoint, akCuller, poccluder))
                 {
-                    eResult = 2;
+                    kresult = 2;
                     break;
                 }
             }
         }
         akCuller.m_uiActivePlanes = uiActivePlanes;
     }
-    apMultiboundShape->kCullResult = eResult;
+    apMultiboundShape->kCullResult = kresult;
 }
 }   // namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape
 
@@ -2849,14 +2849,14 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
   DirectX_XMMATRIX viewmatrix;
   if (apCullingProcess) {
     _mm_store_ps(&kposadjust.x, _mm_load_ps(&apCullingProcess->m_pkCamera->translation.x));
-    const Vector4 *source = apCullingProcess->m_pkCamera->m_kWorld_m_Rotate;
-    viewmatrix.fromAxes(Axis3(source[0].x, source[0].y, source[0].z),
-                    Axis3(source[1].x, source[1].y, source[1].z),
-                    Axis3(source[2].x, source[2].y, source[2].z));
+    const Vector4 *pcam = apCullingProcess->m_pkCamera->m_kWorld_m_Rotate;
+    viewmatrix.fromAxes(Axis3(pcam[0].x, pcam[0].y, pcam[0].z),
+                    Axis3(pcam[1].x, pcam[1].y, pcam[1].z),
+                    Axis3(pcam[2].x, pcam[2].y, pcam[2].z));
   }
   unsigned uiminlightsfortiled = iTiledLightingMinLights_uValue_str;
-  bool primary = &items == &lLightList && !cSceneGraphIndex;
-  baddtiled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= uiminlightsfortiled && primary;
+  bool bvalidtiled = &items == &lLightList && !cSceneGraphIndex;
+  baddtiled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= uiminlightsfortiled && bvalidtiled;
   unsigned uicurlights = 0, uimaxlights = 625;
   RenderContext context = {this,       &apCullingProcess,    &uivisible,      &baddtiled,
                            &uicurlights, &uimaxlights, &kposadjust, viewmatrix.r};
@@ -2873,7 +2873,7 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
       ++it;
     }
   }
-  if (primary)
+  if (bvalidtiled)
     DrawWorld_SetDoTiledLighting(baddtiled && uicurlights >= uiminlightsfortiled);
   return uivisible;
 }
@@ -3170,10 +3170,10 @@ struct CountedPointerArray
 uint32_t CountedPointerArray::BSTArray_Add_BSDeferredDecal(CountedObject* a_object)
 {
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-	uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(CountedPointer));
-	if (index != 0xFFFFFFFF)
-		new (static_cast<CountedPointer*>(allocator.data) + index) CountedPointer(a_object);
-	return index;
+	uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(CountedPointer));
+	if (iindex != 0xFFFFFFFF)
+		new (static_cast<CountedPointer*>(allocator.data) + iindex) CountedPointer(a_object);
+	return iindex;
 }
 
 // @f4 0x1428142d0  bscore/BSTArray.inl:629
@@ -3202,11 +3202,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight(RefArray* array, BSLight* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight
 
@@ -3236,11 +3236,11 @@ struct RefArray {
 unsigned int BSTArray_Add_BSPortalSharedNode(RefArray* array, BSPortalSharedNode* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPortalSharedNode
 
@@ -3428,8 +3428,8 @@ struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
+    uint32_t isize = arr->count;
+    for (uint32_t i = start; i < isize && result == -1; ++i) {
         if (((void**)arr->data)[i] == *(void**)key)
             result = i;
     }
@@ -4263,11 +4263,11 @@ struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSLightPtrArray::Add(BSLight* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSLight*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSLight**>(data)[index]) BSLight*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSLight*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSLight**>(data)[iindex]) BSLight*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Add
 
@@ -4296,9 +4296,9 @@ struct ScrapPointerArray : BSScrapArrayAllocator {
 uint32_t ScrapPointerArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode(void* const& amValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
-    new (&static_cast<void**>(data)[index]) void*(amValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
+    new (&static_cast<void**>(data)[iindex]) void*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode
 
@@ -4325,12 +4325,12 @@ uint32_t BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2(S
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2
 
@@ -4349,11 +4349,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Add
 
@@ -4371,11 +4371,11 @@ uint32_t BSLightNiPtrArray::Add(const NiPointer<BSLight>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<BSLight>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<BSLight>*>(data)[index]) NiPointer<BSLight>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<BSLight>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<BSLight>*>(data)[iindex]) NiPointer<BSLight>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add
 
@@ -5167,11 +5167,11 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 void PointerArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
 	uint32_t tail = size - aiIndex - aiHowMany;
-	uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+	uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 	NiPointer<NiRefObject>* items = static_cast<NiPointer<NiRefObject>*>(data) + aiIndex;
 	for (uint32_t i = 0; i < aiHowMany; ++i)
 		items[i].Release();
-	MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(NiPointer<NiRefObject>));
+	MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(NiPointer<NiRefObject>));
 	size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint
@@ -5190,24 +5190,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize
 

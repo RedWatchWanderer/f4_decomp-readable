@@ -282,9 +282,9 @@ void CombatAreaShape::SetupPathingRequest(CombatPathingRequest* apRequest) const
     BSScopedHandleRef<Actor> spattacker(attacker.spObject.m_pObject);
     // Q14: the radius is kept in a local; passed straight into the call the area's virtual table is read before
     // GetRadius and kept in a saved register (10 bytes longer).
-    float fRadius = attacker.GetPointer()->GetRadius();
+    float fattackerRadius = attacker.GetPointer()->GetRadius();
     // Let the path search this area when the start point fits in it with the attacker's radius.
-    if (CheckLocation(apRequest->kStart, fRadius))
+    if (CheckLocation(apRequest->kStart, fattackerRadius))
         apRequest->AddSearchArea(Shape, usCombatAreaShapeIDConst, true);
 }
 }   // namespace ns_CombatAreaShape_SetupPathingRequest
@@ -1197,13 +1197,13 @@ CombatAreaHoldPosition::CombatAreaHoldPosition(CombatController *apCombatControl
   InvalidateAreaTimer.fTargetTime = -FLT_MAX;
   iActiveAreaIndex = -1;
   long active = -1;
-  for (int kind = 0; kind < 3; ++kind) {
-    const Area &area = arHoldAreaArray[kind];
+  for (int i = 0; i < 3; ++i) {
+    const Area &area = arHoldAreaArray[i];
     if (!area.pSpace)
       continue;
     const unsigned index =
-        Append(HoldAreaArray, HoldEntry(static_cast<HOLD_AREA>(kind), area.Shape, area.pSpace, area.hRef));
-    const long eligible = EligibleIndex(kind, index);
+        Append(HoldAreaArray, HoldEntry(static_cast<HOLD_AREA>(i), area.Shape, area.pSpace, area.hRef));
+    const long eligible = EligibleIndex(i, index);
     active = active > eligible ? active : eligible;
   }
   ePriority = arHoldAreaArray[0].hRef.iBits == hPlayer_2 ? ::CombatArea::CRITICAL : ::CombatArea::HIGH;
@@ -2246,7 +2246,7 @@ float CombatAreaHoldPosition::CalculateInvalidateAreaTime() {
                                 ActorHandle(controller->hTarget)));
   Actor *target = sptarget.pObject;
   if (GetGroup()->GetTargetHostile(target)) {
-    float distance = CalculateDistance(target->position);
+    float ftargetDistance = CalculateDistance(target->position);
     float range =
         CombatUtilities::CalculateAccurateAttackRange(*attacker, target);
     CombatInventory *combat = GetInventory();
@@ -2258,10 +2258,10 @@ float CombatAreaHoldPosition::CalculateInvalidateAreaTime() {
     if (!(range >= threshold))
       threshold = range;
 
-    if (distance > threshold || GetController()->IsSearching() ||
+    if (ftargetDistance > threshold || GetController()->IsSearching() ||
         !GetGroup()->GetTargetKnown(target) ||
         !IsLastSeenSince(GetBlackboard()->GetValue(FindAttackLocationFailedTimeStampKey))) {
-      float lastSuspectedTime = GetGroup()->GetTargetLastSuspectedTime(target);
+      float flastSuspectedTime = GetGroup()->GetTargetLastSuspectedTime(target);
       float healthThreshold = fCombatAreaHoldPreferredPositionInvalidateHealthPercent_uValue_str;
       float health = attacker->GetHealthPercentage();
       float suspectedTimeLimit = fCombatAreaHoldPreferredPositionInvalidateSuspectedThreshold_uValue_str;
@@ -2269,13 +2269,13 @@ float CombatAreaHoldPosition::CalculateInvalidateAreaTime() {
         result = fCombatAreaHoldPreferredPositionInvalidateHealthPercentTime_uValue_str;
       else if (!GetState()->bTargetObstructed)
         result = fCombatAreaHoldPreferredPositionInvalidateUnobstructedTime_uValue_str;
-      else if (!(lastSuspectedTime >= suspectedTimeLimit))
+      else if (!(flastSuspectedTime >= suspectedTimeLimit))
         result = fCombatAreaHoldPreferredPositionInvalidateSuspectedTime_uValue_str;
       else
         result = fCombatAreaHoldPreferredPositionInvalidateTime_uValue_str;
       float interpolatedLimit =
-          distance > range && !(lastSuspectedTime >= suspectedTimeLimit)
-              ? CombatAIFormulas::Interpolate(range / distance, fCombatAreaHoldPreferredPositionInvalidateAttackRangeMin_uValue_str,
+          ftargetDistance > range && !(flastSuspectedTime >= suspectedTimeLimit)
+              ? CombatAIFormulas::Interpolate(range / ftargetDistance, fCombatAreaHoldPreferredPositionInvalidateAttackRangeMin_uValue_str,
                                               fCombatAreaHoldPreferredPositionInvalidateAttackRangeMax_uValue_str)
               : FLT_MAX;
       if (result >= interpolatedLimit)

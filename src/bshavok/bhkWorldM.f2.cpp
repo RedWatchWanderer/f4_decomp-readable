@@ -41,24 +41,24 @@ bool bhkWorldM::CheckForMove(const hkVector4f& arPos)
     hkVector4f oldPos = hkOrigin;
     hkVector4f diff;
     diff.m_quad = _mm_sub_ps(arPos.m_quad, oldPos.m_quad);
-    bool bMove = false;
+    bool bnew = false;
     for (uint32_t ui = 0; ui < 3; ++ui)
     {
-        if (bMove)
+        if (bnew)
             break;
-        bMove = fabsf(diff(ui)) >= BorderSize(ui);
+        bnew = fabsf(diff(ui)) >= BorderSize(ui);
     }
-    if (bMove)
+    if (bnew)
     {
-        hkVector4f center = arPos;
-        CalcNewCenter(center);
-        __m128 delta = _mm_sub_ps(center.m_quad, oldPos.m_quad);
+        hkVector4f newPos = arPos;
+        CalcNewCenter(newPos);
+        __m128 delta = _mm_sub_ps(newPos.m_quad, oldPos.m_quad);
         __m128 absDelta = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(delta), 1), 1));
-        bMove = (_mm_movemask_ps(_mm_cmple_ps(absDelta, xmm_3f0000003f0000003f0000003f000000)) & 7) != 7;
-        if (bMove)
-            SethkOrigin(center);
+        bnew = (_mm_movemask_ps(_mm_cmple_ps(absDelta, xmm_3f0000003f0000003f0000003f000000)) & 7) != 7;
+        if (bnew)
+            SethkOrigin(newPos);
     }
-    return bMove;
+    return bnew;
 }
 
 // @f4 0x141db51e0  bshavok/bhkWorldM.cpp:69

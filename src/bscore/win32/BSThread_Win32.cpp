@@ -113,8 +113,8 @@ public:
 bool BSThread::Initialize(StackSize aeStackSize, const char* apName)
 {
     ScopedMemoryContext context(0);
-    bool result = m_ThreadHandle == 0;
-    if (result)
+    bool binit = m_ThreadHandle == 0;
+    if (binit)
     {
         m_ParentHandle = GetCurrentThread();
         m_ParentID = GetCurrentThreadId();
@@ -126,7 +126,7 @@ bool BSThread::Initialize(StackSize aeStackSize, const char* apName)
         ResumeThread(m_ThreadHandle);
         LeaveCriticalSection(&CriticalSection);
     }
-    return result;
+    return binit;
 }
 
 // @f4 0x141b15b20  bscore/win32/BSThread_Win32.cpp:124

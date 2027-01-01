@@ -827,7 +827,7 @@ uint32_t TESEffectShader::StartEffectShader(NiAVObject* apObject,
                        BSEffectShaderData* apEffectShaderData, bool abBloodGeometry)
 {
     BSShaderProperty* pshaderprop;
-    uint32_t result = 0;
+    uint32_t uicount = 0;
     if (apObject == 0)
         goto done;
 
@@ -873,32 +873,32 @@ checkFlag:
             if ((pshaderprop->ulFlags & 0x2000000000000ULL) <= 0)
                 goto done;
         }
-        result = 1;
+        uicount = 1;
         BSShaderProperty_SetEffectShaderData(pshaderprop, apEffectShaderData);
         goto done;
     }
 
     {
-        ChildObject* children = apObject->IsNode();
-        if (children == 0)
+        ChildObject* pnode = apObject->IsNode();
+        if (pnode == 0)
             goto done;
         if (apEffectShaderData != 0)
         {
             if (apEffectShaderData->pNodeFilterFunction != 0)
             {
-                if (apEffectShaderData->pNodeFilterFunction(&children->unk10))
+                if (apEffectShaderData->pNodeFilterFunction(&pnode->unk10))
                     goto done;
             }
         }
-        for (uint32_t index = 0; index < children->count; ++index)
+        for (uint32_t i = 0; i < pnode->count; ++i)
         {
-            NiAVObject* child = children->items[index];
-            result += StartEffectShader(child, apEffectShaderData, ReadFlag(&abBloodGeometry));
+            NiAVObject* child = pnode->items[i];
+            uicount += StartEffectShader(child, apEffectShaderData, ReadFlag(&abBloodGeometry));
         }
     }
 
 done:
-    return result;
+    return uicount;
 }
 }   // namespace ns_TESEffectShader_StartEffectShader
 
@@ -968,20 +968,20 @@ void TESEffectShader::StopEffectShader(NiAVObject* apObject,
         return;
 
     if (apObject->IsGeometry() != nullptr) {
-        BSShaderProperty* pShader = apObject->m_spControllers;
-        if (pShader == nullptr)
+        BSShaderProperty* pshaderprop = apObject->m_spControllers;
+        if (pshaderprop == nullptr)
             return;
-        BSEffectShaderData* pEffectData = pShader->pEffectData;
+        BSEffectShaderData* pEffectData = pshaderprop->pEffectData;
         if (pEffectData != apEffectShaderData)
             return;
-        pShader->iLastRenderPassState = 0x7FFFFFFF;
+        pshaderprop->iLastRenderPassState = 0x7FFFFFFF;
         if (pEffectData != nullptr && _InterlockedDecrement(&pEffectData->uiRefCount) == 0) {
-            BSEffectShaderData* pToDelete = pShader->pEffectData;
+            BSEffectShaderData* pToDelete = pshaderprop->pEffectData;
             if (pToDelete != nullptr)
                 BSEffectShaderData_scalar_deleting_dtor(pToDelete, 1);
         }
-        pShader->pEffectData = nullptr;
-        BSShaderProperty_ClearRenderPasses(pShader);
+        pshaderprop->pEffectData = nullptr;
+        BSShaderProperty_ClearRenderPasses(pshaderprop);
     } else {
         NiNode* pNode = apObject->IsNode();
         if (pNode == nullptr)
@@ -1191,36 +1191,36 @@ NiColorA CreateNiColorA(unsigned int auiPackedRGB)
 // @f4 0x1403125c0  shared/tesforms/objects/TESEffectShader.cpp:184
 // src: PC_PDB_2019 0x1403125c0
 unsigned int LocalFn(int flag) {
-    unsigned int res = 1;
+    unsigned int eresult = 1;
     switch (flag) {
     case 1:
-        res = 1;
+        eresult = 1;
         break;
     case 2:
-        res = 2;
+        eresult = 2;
         break;
     case 4:
-        res = 4;
+        eresult = 4;
         break;
     case 8:
-        res = 8;
+        eresult = 8;
         break;
     case 16:
-        res = 16;
+        eresult = 16;
         break;
     case 32:
-        res = 32;
+        eresult = 32;
         break;
     case 64:
-        res = 64;
+        eresult = 64;
         break;
     case 128:
-        res = 128;
+        eresult = 128;
         break;
     default:
         break;
     }
-    return res;
+    return eresult;
 }
 
 // @f4 0x1403126d0  shared/tesforms/objects/TESEffectShader.cpp:522

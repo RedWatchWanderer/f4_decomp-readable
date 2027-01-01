@@ -493,13 +493,13 @@ void AutoVanityState::GetTranslation(NiPoint3 &arTranslation,
       arTranslation.z += spTarget->GetEyeLevel();
       NiPoint3 casterOrigin = {arTranslation.x, arTranslation.y,
                                arTranslation.z};
-      NiPoint3 offset;
-      offset = NiPoint3_ZERO;
+      NiPoint3 zoomVec;
+      zoomVec = NiPoint3_ZERO;
       if (spTarget == TESObjectREFR_pPlayerRefr)
-        offset.y -= fDefaultAutoVanityZoom_G_uValue_str;
+        zoomVec.y -= fDefaultAutoVanityZoom_G_uValue_str;
       else
-        offset.y -= fVertibirdAutoVanityZoom_G_uValue_str;
-      arTranslation += arRotation * offset;
+        zoomVec.y -= fVertibirdAutoVanityZoom_G_uValue_str;
+      arTranslation += arRotation * zoomVec;
       Actor *pcollideActor = 0;
       rCamera->ApplyCameraCaster(casterOrigin, arTranslation, pcollideActor, 0);
       rCamera->CollideAndFadeOutActor(arTranslation, pcollideActor, true);

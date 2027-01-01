@@ -171,7 +171,7 @@ public:
 CombatInventoryResourceManager::ActorValueEntry& CombatInventoryResourceManager::GetActorValueEntry(
     CombatInventoryItem* apItem, const ActorValueInfo* apActorValue)
 {
-    unsigned int uiIndex = 0;
+    unsigned int uiindex = 0;
     if (apActorValue) {
         if (apActorValue->eAVType == ActorValue_AVType::CHARGE
             && pInventory->EquippedItemArray.Find(apItem) == 0xFFFFFFFF) {
@@ -180,15 +180,15 @@ CombatInventoryResourceManager::ActorValueEntry& CombatInventoryResourceManager:
                 const ActorValueInfo* pAV = (apActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pActionPoints)
                     ? BSTSingletonImplicit<ActorValue>::QInstance().pHealth
                     : BSTSingletonImplicit<ActorValue>::QInstance().pActionPoints;
-                uiIndex = ActorValueArray.Add(nullptr, pOwner->avOwner.GetActorValue(*pAV), 0.0f);
+                uiindex = ActorValueArray.Add(nullptr, pOwner->avOwner.GetActorValue(*pAV), 0.0f);
             } else {
-                uiIndex = ActorValueArray.Add(nullptr, FLT_MAX, 0.0f);
+                uiindex = ActorValueArray.Add(nullptr, FLT_MAX, 0.0f);
             }
         } else {
-            uiIndex = ActorValueArray.Find(apActorValue);
-            if (uiIndex == 0xFFFFFFFF)
-                uiIndex = ActorValueArray.Add(apActorValue, pOwner->avOwner.GetActorValue(*apActorValue), pOwner->GetRestoreActorValueRate(*apActorValue));
+            uiindex = ActorValueArray.Find(apActorValue);
+            if (uiindex == 0xFFFFFFFF)
+                uiindex = ActorValueArray.Add(apActorValue, pOwner->avOwner.GetActorValue(*apActorValue), pOwner->GetRestoreActorValueRate(*apActorValue));
         }
     }
-    return ActorValueArray[uiIndex];
+    return ActorValueArray[uiindex];
 }

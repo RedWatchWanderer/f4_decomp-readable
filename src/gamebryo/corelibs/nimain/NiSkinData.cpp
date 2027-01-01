@@ -748,15 +748,15 @@ protected:
 void NiSkinData::ComputeBoneBounds(const NiPoint3* pkVerts) throw()
 {
     for (unsigned int i = 0; i < m_uiBones; i++) {
-        unsigned int uiVerts = m_pkBoneData[i].m_usVerts;
-        if (uiVerts == 0)
+        unsigned int uivertcount = m_pkBoneData[i].m_usVerts;
+        if (uivertcount == 0)
             continue;
 
-        BSScrapArray<NiPoint3> verts(uiVerts);
-        for (unsigned int j = 0; j < uiVerts; j++)
+        BSScrapArray<NiPoint3> verts(uivertcount);
+        for (unsigned int j = 0; j < uivertcount; j++)
             verts.Add(pkVerts[m_pkBoneData[i].m_pkBoneVertData[j].m_usVert]);
 
-        m_pkBoneData[i].m_kBound.ComputeFromData(uiVerts, static_cast<NiPoint3*>(verts.data));
+        m_pkBoneData[i].m_kBound.ComputeFromData(uivertcount, static_cast<NiPoint3*>(verts.data));
         m_pkBoneData[i].m_kBound.Update(m_pkBoneData[i].m_kBound, m_pkBoneData[i].m_kSkinToBone);
     }
 }

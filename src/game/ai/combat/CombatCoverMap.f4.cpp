@@ -716,7 +716,7 @@ public:
 // src: PC_PDB_2019 0x1410052a0
 void CombatCoverMap::UnreserveCover(CombatCoverLocation* apCoverLocation)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
     CombatCoverReservation* pReservation;
     if (CoverMap.GetAtImpl(apCoverLocation->CoverEdge.QCoverKey(), pReservation)
         && pReservation->UnreserveCover(apCoverLocation))
@@ -1115,7 +1115,7 @@ public:
 
 // src: PC_PDB_2019 0x1410055a0
 void CombatCoverMap::FindUnreservedSegment(CombatCoverEdge const& arCoverEdge, float afOffset, CombatCoverSegment& arSegment) const {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
     arSegment = CombatCoverSegment(0.0f, arCoverEdge.fLength);
     CombatCoverReservation* pReservation = 0;
     if (CoverMap.GetAt(arCoverEdge.uiCoverKey, pReservation)) {

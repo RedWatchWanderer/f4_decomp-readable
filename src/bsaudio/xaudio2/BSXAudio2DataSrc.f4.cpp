@@ -590,14 +590,14 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(const BSResource::ID& arFileID)
             MemoryManager::AutoScrapBuffer buffer(uiSize, 8);
             uint64_t uiread = 0;
             if (!spstream->IsWritable() && spstream->DoRead(buffer.GetPtr(), uiSize, uiread) == BSResource::RC_OK && uiread == uiSize) {
-                char* pData = (char*)buffer.GetPtr();
-                if (*(uint32_t*)pData == 0x455a5546 || *(uint32_t*)pData == 0x46555a45) {
-                    uint32_t uiSkip = ((uint32_t*)pData)[2] + 12;
-                    pData += uiSkip;
+                char* pbytebuff = (char*)buffer.GetPtr();
+                if (*(uint32_t*)pbytebuff == 0x455a5546 || *(uint32_t*)pbytebuff == 0x46555a45) {
+                    uint32_t uiSkip = ((uint32_t*)pbytebuff)[2] + 12;
+                    pbytebuff += uiSkip;
                     uiSize -= uiSkip;
                 }
                 uint32_t uibytesParsed = 0;
-                RiffFile::ScanRiff(pData, uiSize, 0, RiffData, uibytesParsed);
+                RiffFile::ScanRiff(pbytebuff, uiSize, 0, RiffData, uibytesParsed);
                 uint32_t uidataRemaining = (RiffData.ucFlags & 1) ? spstream->uiTotalSize - uibytesParsed : 0;
                 if (uidataRemaining > RiffFile::QRiffChunkHeaderSize()) {
                     {
@@ -622,7 +622,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(const BSResource::ID& arFileID)
                         }
                         bResult = true;
                         pDPDSArray = new uint32_t[uiCount];
-                        memcpy_s(pDPDSArray, RiffData.uiDPDSPackets * sizeof(uint32_t), pData + RiffData.uiDPDSIndex, RiffData.uiDPDSPackets * sizeof(uint32_t));
+                        memcpy_s(pDPDSArray, RiffData.uiDPDSPackets * sizeof(uint32_t), pbytebuff + RiffData.uiDPDSIndex, RiffData.uiDPDSPackets * sizeof(uint32_t));
                     }
                     uiSize -= RiffData.uiDataIndex;
                     if (RiffData.uiDataSize < uiSize)
@@ -631,7 +631,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(const BSResource::ID& arFileID)
                         uiSize -= uiSize % (XA2Format.nBlockAlign * 3);
                     LeadBuff.uiSize = uiSize;
                     LeadBuff.pbBuffer = new char[uiSize];
-                    memcpy_s(LeadBuff.pbBuffer, uiSize, pData + RiffData.uiDataIndex, uiSize);
+                    memcpy_s(LeadBuff.pbBuffer, uiSize, pbytebuff + RiffData.uiDataIndex, uiSize);
                 }
             } else {
                 spstream->Close();
@@ -1071,9 +1071,9 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
             }
             BSExternalAudioIO_LipVoiceHeader* plvhdr = static_cast<BSExternalAudioIO_LipVoiceHeader*>(AsyncBuffer.pDataStart);
             if (plvhdr->uiMagic == 0x455a5546 || plvhdr->uiMagic == 0x46555a45) {
-                unsigned skip = plvhdr->uiLipSize + sizeof(BSExternalAudioIO_LipVoiceHeader);
-                AsyncBuffer.pDataStart = static_cast<char*>(AsyncBuffer.pDataStart) + skip;
-                AsyncBuffer.uiDataRequestSize -= skip;
+                unsigned uioffset = plvhdr->uiLipSize + sizeof(BSExternalAudioIO_LipVoiceHeader);
+                AsyncBuffer.pDataStart = static_cast<char*>(AsyncBuffer.pDataStart) + uioffset;
+                AsyncBuffer.uiDataRequestSize -= uioffset;
             }
             eAsyncState = Ready;
             unsigned uibytesParsed = 0;
@@ -1192,9 +1192,9 @@ void BSXAudio2StreamState::GetActivePackets(BSScrapArray<BSXAudio2DataSrc::Strea
     arOutArray.Clear();
     arOutArray.SetAllocSize(3);
 
-    for (BSXAudio2DataSrc::StreamPacket* pPacket : pStreamPacketA) {
-        const bool bInUse = (pPacket->uiFlags & 2) != 0;
-        if (bInUse && pPacket->uiUnknown10 < pPacket->uiUnknown00) {
+    for (BSXAudio2DataSrc::StreamPacket* ppacket : pStreamPacketA) {
+        const bool bInUse = (ppacket->uiFlags & 2) != 0;
+        if (bInUse && ppacket->uiUnknown10 < ppacket->uiUnknown00) {
             // sorted insert by submit ordinal
             uint32_t uiIndex = (uint32_t)-1;
             if (arOutArray.size == 0) {
@@ -1204,7 +1204,7 @@ void BSXAudio2StreamState::GetActivePackets(BSScrapArray<BSXAudio2DataSrc::Strea
                 int32_t iHigh = arOutArray.size - 1;
                 while (iLow <= iHigh && uiIndex == (uint32_t)-1) {
                     int32_t iMid = iLow + ((iHigh - iLow) >> 1);
-                    int32_t iCompare = pPacket->iSubmitOrdinal - arOutArray[iMid]->iSubmitOrdinal;
+                    int32_t iCompare = ppacket->iSubmitOrdinal - arOutArray[iMid]->iSubmitOrdinal;
                     if (iCompare > 0)
                         iLow = iMid + 1;
                     else if (iCompare < 0)
@@ -1216,7 +1216,7 @@ void BSXAudio2StreamState::GetActivePackets(BSScrapArray<BSXAudio2DataSrc::Strea
                     uiIndex = iLow;
             }
             if (uiIndex != (uint32_t)-1)
-                arOutArray.Insert(uiIndex, pPacket);
+                arOutArray.Insert(uiIndex, ppacket);
         }
     }
 }

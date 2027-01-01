@@ -419,7 +419,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
     if (CollisionA.Size() == 0) { if (arData.ppGeometry) {
 
     hknpPhysicsSystemData* pcellData = new hknpPhysicsSystemData();
-    bhkPhysicsSystem* system = new bhkPhysicsSystem(*pcellData);
+    bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*pcellData);
 
     hknpBodyCinfo bodyCInfo;
     bodyCInfo.m_collisionFilterInfo = arData.CollisionFilter.uiFilter;
@@ -447,16 +447,16 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
             const unsigned short* shapeTags = arData.pShapeTagData ? arData.pShapeTagData + offset : 0;
             hknpBSHeightFieldShape npCustomHF(hfCinfo, heights, shapeTags, arData.fOffset);
 
-            hknpCompressedHeightFieldShape* shape = new hknpCompressedHeightFieldShape(hfCinfo, &npCustomHF);
-            shape->buildMinMaxTree();
-            shape->setProperty(0xf601, apMaterialProperties);
+            hknpCompressedHeightFieldShape* pnpcompressedShape = new hknpCompressedHeightFieldShape(hfCinfo, &npCustomHF);
+            pnpcompressedShape->buildMinMaxTree();
+            pnpcompressedShape->setProperty(0xf601, apMaterialProperties);
 
-            geomCInfo.m_shape = shape;
+            geomCInfo.m_shape = pnpcompressedShape;
             pcellData->m_bodyCinfos.pushBack(geomCInfo);
-            pcellData->m_referencedObjects.pushBack(shape);
-            shape->removeReference();
+            pcellData->m_referencedObjects.pushBack(pnpcompressedShape);
+            pnpcompressedShape->removeReference();
 
-            bhkNPCollisionObject* collisionObject = new bhkNPCollisionObject(i, *system);
+            bhkNPCollisionObject* collisionObject = new bhkNPCollisionObject(i, *psystem);
             CollisionA.Add(collisionObject);
             geometry->SetCollisionObject(collisionObject);
         } else {
@@ -468,25 +468,25 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
     float halfAngle = DEG_90_CellHfCollision * 0.5f;
     float s = sinf(halfAngle);
     float c = cosf(halfAngle);
-    float y = 0.0f;
+    float fy = 0.0f;
     Index index = 0;
     for (Index row = 0; row < 2; ++row) {
-        float x = -arData.Width.x;
+        float fx = -arData.Width.x;
         for (Index column = 0; column < 2; ++column) {
             hknpBodyCinfo& body = pcellData->m_bodyCinfos[index++];
             if (body.m_shape) {
                 NiPoint3A pos(arData.Translation);
-                pos.x += x;
-                pos.y += y;
+                pos.x += fx;
+                pos.y += fy;
                 body.m_position = pos.ToHavok();
                 body.m_orientation.m_quad.m128_f32[0] = s;
                 body.m_orientation.m_quad.m128_f32[1] = 0.0f;
                 body.m_orientation.m_quad.m128_f32[2] = 0.0f;
                 body.m_orientation.m_quad.m128_f32[3] = c;
             }
-            x += arData.Width.x;
+            fx += arData.Width.x;
         }
-        y += arData.Width.y;
+        fy += arData.Width.y;
     }
     pcellData->removeReference();
     } return true; } return false;
@@ -751,7 +751,7 @@ public:
 void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape> >& arspShapeA, const CreateData& arData)
 {
     hknpPhysicsSystemData* psystemData = new hknpPhysicsSystemData();
-    bhkPhysicsSystem* system = new bhkPhysicsSystem(*psystemData);
+    bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*psystemData);
 
     hknpBodyCinfo bodyCInfo;
     bodyCInfo.m_collisionFilterInfo = arData.CollisionFilter;
@@ -770,32 +770,32 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
             psystemData->m_materials.expandOne();
             psystemData->m_referencedObjects.pushBack(arspShapeA[i].val());
             psystemData->m_bodyCinfos.pushBack(geomCInfo);
-            CollisionA.Add(new bhkNPCollisionObject(i, *system));
+            CollisionA.Add(new bhkNPCollisionObject(i, *psystem));
         }
     }
 
     float halfAngle = DEG_90_CellHfCollision * 0.5f;
     float s = sinf(halfAngle);
     float c = cosf(halfAngle);
-    float y = 0.0f;
+    float fy = 0.0f;
     unsigned index = 0;
     for (unsigned row = 0; row < 2; ++row) {
-        float x = -arData.Width_x;
+        float fx = -arData.Width_x;
         for (unsigned column = 0; column < 2; ++column) {
             hknpBodyCinfo& body = psystemData->m_bodyCinfos[index++];
             if (body.m_shape) {
                 NiPoint3A pos(arData.Translation);
-                pos.x += x;
-                pos.y += y;
+                pos.x += fx;
+                pos.y += fy;
                 body.m_position = pos.ToHavok();
                 body.m_orientation(0) = s;
                 body.m_orientation(1) = 0.0f;
                 body.m_orientation(2) = 0.0f;
                 body.m_orientation(3) = c;
             }
-            x += arData.Width_x;
+            fx += arData.Width_x;
         }
-        y += arData.Width_y;
+        fy += arData.Width_y;
     }
     psystemData->removeReference();
 }

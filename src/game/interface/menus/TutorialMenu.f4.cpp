@@ -329,18 +329,18 @@ UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
     switch (arMessage.eType) {
     case kMessage_Show:
         if (arMessage.QData() && menuObj.IsDisplayObject()) {
-            BGSMessage* tutorial = static_cast<TutorialMessageData*>(arMessage.QData())->message;
+            BGSMessage* pmessage = static_cast<TutorialMessageData*>(arMessage.QData())->message;
             Scaleform::GFx::Value titleText;
             Scaleform::GFx::Value helpText;
             if (menuObj.GetMember("HelpTitle", &titleText) && menuObj.GetMember("HelpText", &helpText)) {
                 BSString messtext;
-                tutorial->description.Get(&messtext, 0);
+                pmessage->description.Get(&messtext, 0);
                 Scaleform::GFx::Value textString;
-                textString.SetString(tutorial->fullName.GetFullName());
+                textString.SetString(pmessage->fullName.GetFullName());
                 titleText.Invoke("SetText", 0, &textString, 1);
-                for (unsigned int i = 0; i < messtext.GetLength(); ++i) {
-                    if (messtext.c_str()[i] == '\r') {
-                        messtext.SetAt(i, ' ');
+                for (unsigned int uiletter = 0; uiletter < messtext.GetLength(); ++uiletter) {
+                    if (messtext.c_str()[uiletter] == '\r') {
+                        messtext.SetAt(uiletter, ' ');
                     }
                 }
                 textString.SetString(messtext.c_str());

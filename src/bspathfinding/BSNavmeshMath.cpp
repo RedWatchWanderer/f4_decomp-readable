@@ -1416,28 +1416,28 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
       swapCoordinates(delta.x, delta.y);
       swapCoordinates(start.x, start.y);
     }
-    const float invDx = 1.0f / delta.x;
-    const float slope = delta.y * invDx;
-    const float intercept = start.y - slope * start.x;
+    const float finvDeltaX = 1.0f / delta.x;
+    const float slope = delta.y * finvDeltaX;
+    const float fp = start.y - slope * start.x;
     const float fb = 1.0f + slope * slope;
-    const float intercept2 = intercept * intercept;
+    const float intercept2 = fp * fp;
     const float discriminant = fb - intercept2;
     if (discriminant >= -0.001f) {
       found = true;
       if (discriminant < 0.001f) {
         const float invNorm = 1.0f / fb;
         hit.eType = 3;
-        PlanePoint point(-(intercept * slope), intercept);
+        PlanePoint point(-(fp * slope), fp);
         point *= invNorm;
         hit.first.CircleParam = point;
-        hit.first.fSegmentParam = (hit.first.CircleParam.x - start.x) * invDx;
+        hit.first.fSegmentParam = (hit.first.CircleParam.x - start.x) * finvDeltaX;
       } else {
         const float invNorm = 1.0f / fb;
         float root = sqrtf(discriminant);
-        float xPlus = (root - intercept * slope) * invNorm;
-        float xMinus = (-(intercept * slope) - root) * invNorm;
-        float yPlus = (root * slope + intercept) * invNorm;
-        float yMinus = (intercept - root * slope) * invNorm;
+        float xPlus = (root - fp * slope) * invNorm;
+        float xMinus = (-(fp * slope) - root) * invNorm;
+        float yPlus = (root * slope + fp) * invNorm;
+        float yMinus = (fp - root * slope) * invNorm;
         hit.eType = 4;
         if (delta.x < 0.0f) {
           hit.first.CircleParam.x = xPlus;
@@ -1450,8 +1450,8 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
           hit.second.CircleParam.x = xPlus;
           hit.second.CircleParam.y = yPlus;
         }
-        hit.first.fSegmentParam = (xPlus - start.x) * invDx;
-        hit.second.fSegmentParam = (xMinus - start.x) * invDx;
+        hit.first.fSegmentParam = (xPlus - start.x) * finvDeltaX;
+        hit.second.fSegmentParam = (xMinus - start.x) * finvDeltaX;
       }
     }
     if (bflipXY) {

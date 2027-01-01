@@ -444,12 +444,12 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     void *pvertices = pTSDA->pVertexData;
     unsigned short *pindices = 0;
 
-    BSGraphics::IndexBuffer *pCustomIB = spGeometry->GetCustomIndexBuffer();
-    BSSubIndexTriShape *pSubIndex = spGeometry->IsSubIndexTriShape();
+    BSGraphics::IndexBuffer *pcustomIndexBuffer = spGeometry->GetCustomIndexBuffer();
+    BSSubIndexTriShape *psitri = spGeometry->IsSubIndexTriShape();
     BSGraphics::TriShapeDataAccess *pIndexTSDA = 0;
-    if (pSubIndex && pCustomIB) {
-        uiNumTris = pSubIndex->uiNumCustomIndices / 3;
-        pIndexTSDA = BSGraphics::gRenderer.GetTriShapeDataAccess(pCustomIB, true);
+    if (psitri && pcustomIndexBuffer) {
+        uiNumTris = psitri->uiNumCustomIndices / 3;
+        pIndexTSDA = BSGraphics::gRenderer.GetTriShapeDataAccess(pcustomIndexBuffer, true);
         pindices = pIndexTSDA->GetIndices();
     } else {
         pindices = pTSDA->GetIndices();
@@ -493,23 +493,23 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     processSegmentfn.ppdecalSegments = &pdecalSegments.pPtr;
     processSegmentfn.psegmentcount = &segmentcount;
 
-    for (unsigned int uiSeg = 0; uiSeg < BSGeometrySegmentData_GetNumSegments(psegdata); ++uiSeg) {
-        if (psegdata->GetSegmentEnabled(uiSeg, 0xFF)) {
-            unsigned int uiSubCount = psegdata->GetSubSegmentCount(uiSeg);
-            if (uiSubCount) {
-                for (unsigned int uiSub = 0; uiSub < uiSubCount; ++uiSub) {
-                    if (!psegdata->GetSegmentEmpty(uiSeg, uiSub) &&
-                        psegdata->GetSegmentEnabled(uiSeg, uiSub)) {
-                        processSegmentfn(uiSeg, uiSub);
+    for (unsigned int i = 0; i < BSGeometrySegmentData_GetNumSegments(psegdata); ++i) {
+        if (psegdata->GetSegmentEnabled(i, 0xFF)) {
+            unsigned int uisubSegmentCount = psegdata->GetSubSegmentCount(i);
+            if (uisubSegmentCount) {
+                for (unsigned int j = 0; j < uisubSegmentCount; ++j) {
+                    if (!psegdata->GetSegmentEmpty(i, j) &&
+                        psegdata->GetSegmentEnabled(i, j)) {
+                        processSegmentfn(i, j);
                     }
                 }
             } else {
-                processSegmentfn(uiSeg, 0xFF);
+                processSegmentfn(i, 0xFF);
             }
         }
     }
 
-    BSSubIndexTriShape *pDecalShape = 0;
+    BSSubIndexTriShape *pdecalSubIndexTri = 0;
     if (uicurrindex != 0) {
         unsigned int uitotalsize = uicurrindex * uistride;
         BSGraphics::VertexBuffer *pVB = BSGraphics::gRenderer.CreateVertexBuffer(
@@ -520,21 +520,21 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
         void *pMem = MemoryManager::Instance().Allocate(sizeof(BSSubIndexTriShape), 16, true);
         if (pMem) {
-            pDecalShape = new (pMem) BSSubIndexTriShape(
+            pdecalSubIndexTri = new (pMem) BSSubIndexTriShape(
                 pbstri, uiVertexDesc, uicurrindex, uidecalindexcount / 3,
                 psegdata ? psegdata->GetNumSegmentsInline() : 1u);
         } else {
-            pDecalShape = 0;
+            pdecalSubIndexTri = 0;
         }
 
         if (psegdata) {
-            NiPointer<BSGeometrySegmentData> spDecalSegData(pDecalShape->GetSegmentData());
-            spDecalSegData->CopyFrom(*psegdata);
-            spDecalSegData->SetAllSegmentsEmpty(0xFFFFFFFF);
+            NiPointer<BSGeometrySegmentData> spdecalSegmentData(pdecalSubIndexTri->GetSegmentData());
+            spdecalSegmentData->CopyFrom(*psegdata);
+            spdecalSegmentData->SetAllSegmentsEmpty(0xFFFFFFFF);
 
-            unsigned int uiCurrSeg = pdecalSegments[0].ucSegment;
+            unsigned int currseg = pdecalSegments[0].ucSegment;
             unsigned int uiCurrSub = pdecalSegments[0].ucSubSegment;
-            unsigned int uiSegPrimCount = 0;
+            unsigned int segPrimitiveCount = 0;
             unsigned int uiSubPrimCount = 0;
             // Q14: guarded do-while keeps uiIdx/uiSubStart/uiSegStart in loop preheader so uiSubStart stays in r14d without splitting
             unsigned int i = 0;
@@ -545,87 +545,87 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                 do {
                 unsigned int uiSeg = pdecalSegments[i].ucSegment;
                 unsigned int uiSub = pdecalSegments[i].ucSubSegment;
-                if (uiSeg != uiCurrSeg) {
-                    spDecalSegData->SetSegmentData(uiCurrSeg, 0xFF, uiSegStart, uiSegPrimCount);
-                    uiCurrSeg = uiSeg;
+                if (uiSeg != currseg) {
+                    spdecalSegmentData->SetSegmentData(currseg, 0xFF, uiSegStart, segPrimitiveCount);
+                    currseg = uiSeg;
                     uiSegStart = uiIdx;
-                    uiSegPrimCount = 0;
+                    segPrimitiveCount = 0;
                     uiSubPrimCount = 0;
                     uiCurrSub = uiSub;
                     uiSubStart = uiIdx;
                 } else if (uiSub != uiCurrSub) {
-                    spDecalSegData->SetSegmentData(uiCurrSeg, uiCurrSub, uiSubStart, uiSubPrimCount);
+                    spdecalSegmentData->SetSegmentData(currseg, uiCurrSub, uiSubStart, uiSubPrimCount);
                     uiSubPrimCount = 0;
                     uiCurrSub = uiSub;
                     uiSubStart = uiIdx;
                 }
 
                 if (i == segmentcount - 1) {
-                    if (uiSegPrimCount)
-                        spDecalSegData->SetSegmentData(uiCurrSeg, 0xFF, uiSegStart, uiSegPrimCount);
+                    if (segPrimitiveCount)
+                        spdecalSegmentData->SetSegmentData(currseg, 0xFF, uiSegStart, segPrimitiveCount);
                     else
-                        spDecalSegData->SetSegmentEmpty(uiCurrSeg, 0xFF);
+                        spdecalSegmentData->SetSegmentEmpty(currseg, 0xFF);
                     if (uiSubPrimCount)
-                        spDecalSegData->SetSegmentData(uiCurrSeg, uiCurrSub, uiSubStart, uiSubPrimCount);
+                        spdecalSegmentData->SetSegmentData(currseg, uiCurrSub, uiSubStart, uiSubPrimCount);
                     else
-                        spDecalSegData->SetSegmentEmpty(uiCurrSeg, uiCurrSub);
+                        spdecalSegmentData->SetSegmentEmpty(currseg, uiCurrSub);
                 } else {
-                    ++uiSegPrimCount;
+                    ++segPrimitiveCount;
                     ++uiSubPrimCount;
                 }
                 uiIdx += 3;
                 ++i;
                 } while (i < segmentcount);
             }
-            spDecalSegData->UpdateDrawData();
+            spdecalSegmentData->UpdateDrawData();
         } else {
-            pDecalShape->AdjustSegmentData(0, 0xFF, pDecalShape->GetSegmentData()->uiTotalNumPrimitives, false);
+            pdecalSubIndexTri->AdjustSegmentData(0, 0xFF, pdecalSubIndexTri->GetSegmentData()->uiTotalNumPrimitives, false);
         }
 
-        pDecalShape->GetSegmentData()->EnableAllSegments();
-        pDecalShape->SetSkinInstance(spGeometry->pSkinInstance);
-        NiObjectNET_SetName(pDecalShape, &FixedStrings_strDecal);
-        iNumVerts = pDecalShape->usNumVertices;
+        pdecalSubIndexTri->GetSegmentData()->EnableAllSegments();
+        pdecalSubIndexTri->SetSkinInstance(spGeometry->pSkinInstance);
+        NiObjectNET_SetName(pdecalSubIndexTri, &FixedStrings_strDecal);
+        iNumVerts = pdecalSubIndexTri->usNumVertices;
     }
 
     BSGraphics::gRenderer.ReleaseTriShapeDataAccess(pTSDA);
     if (pIndexTSDA)
         BSGraphics::gRenderer.ReleaseTriShapeDataAccess(pIndexTSDA);
 
-    if (pDecalShape) {
+    if (pdecalSubIndexTri) {
         void *pPropMem = MemoryManager::Instance().Allocate(sizeof(BSEffectShaderProperty), 0, false);
-        BSEffectShaderProperty *pShaderProp = pPropMem ? new (pPropMem) BSEffectShaderProperty() : 0;
-        pShaderProp->SetFlag(1, true);
-        pShaderProp->SetFlag(0x1B, true);
+        BSEffectShaderProperty *pshaderProp = pPropMem ? new (pPropMem) BSEffectShaderProperty() : 0;
+        pshaderProp->SetFlag(1, true);
+        pshaderProp->SetFlag(0x1B, true);
 
         BSEffectShaderMaterial mat;
-        pShaderProp->SetMaterial(&mat, true);
-        pShaderProp->pMaterial->ucTextureClampMode = 0;
+        pshaderProp->SetMaterial(&mat, true);
+        pshaderProp->pMaterial->ucTextureClampMode = 0;
 
         if (hBaseTexture.pEntry) {
-            BSEffectShaderMaterial *pMat = pShaderProp->pMaterial;
+            BSEffectShaderMaterial *pMat = pshaderProp->pMaterial;
             if ((hBaseTexture.pEntry->Ctrl & 0x70000000) != 0x30000000)
                 BSTextureDB::WaitFor(hBaseTexture, true);
             pMat->spBaseTexture = hBaseTexture.pEntry->Data;
         }
 
-        pShaderProp->SetupGeometry(pDecalShape);
-        pDecalShape->spShaderProperty = pShaderProp;
+        pshaderProp->SetupGeometry(pdecalSubIndexTri);
+        pdecalSubIndexTri->spShaderProperty = pshaderProp;
 
         void *pAlphaMem = MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false);
         NiAlphaProperty *pAlphaProp = pAlphaMem ? new (pAlphaMem) NiAlphaProperty() : 0;
         pAlphaProp->flags.flags |= 1;
         pAlphaProp->flags.flags = static_cast<unsigned short>((pAlphaProp->flags.flags & ~0x1E) | (1 << 1));
         pAlphaProp->flags.flags = static_cast<unsigned short>((pAlphaProp->flags.flags & ~0x1E0) | (2 << 5));
-        pDecalShape->AttachProperty(pAlphaProp);
+        pdecalSubIndexTri->AttachProperty(pAlphaProp);
 
-        pDecalShape->m_local.m_Translate = spGeometry->m_local.m_Translate;
-        pDecalShape->m_local.m_Rotate = spGeometry->m_local.m_Rotate;
-        pDecalShape->m_local.m_fScale = spGeometry->m_local.m_fScale;
+        pdecalSubIndexTri->m_local.m_Translate = spGeometry->m_local.m_Translate;
+        pdecalSubIndexTri->m_local.m_Rotate = spGeometry->m_local.m_Rotate;
+        pdecalSubIndexTri->m_local.m_fScale = spGeometry->m_local.m_fScale;
 
         NiUpdateData tmp;
-        pDecalShape->Update(tmp);
-        spDecalGeometry = pDecalShape;
+        pdecalSubIndexTri->Update(tmp);
+        spDecalGeometry = pdecalSubIndexTri;
     }
 
     if (pCSData) {

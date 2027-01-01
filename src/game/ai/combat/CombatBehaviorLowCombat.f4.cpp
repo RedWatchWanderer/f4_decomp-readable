@@ -228,8 +228,8 @@ void CombatBehaviorAttackLow::Update()
     CombatHandlePtr sptarget(CombatBehaviorController_pCurrentThread->GetCombatController()->GetTarget());
 
     float fdps = spattacker->GetDamagePerSecond(sptarget);
-    float fChance = sptarget->IsFleeing() ? fCombatLowFleeingTargetHitPercent_uValue_str : fCombatLowTargetHitPercent_uValue_str;
-    if (BSRandom::Float0To1() > fChance)
+    float fhitPercent = sptarget->IsFleeing() ? fCombatLowFleeingTargetHitPercent_uValue_str : fCombatLowTargetHitPercent_uValue_str;
+    if (BSRandom::Float0To1() > fhitPercent)
         return;
 
     HitData data;

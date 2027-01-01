@@ -168,23 +168,23 @@ void BSMultiBoundNode::OnVisible(NiCullingProcess& kCuller)
         && spMultiBound)
     {
         BSMultiBoundShape* pShape = spMultiBound->spShape;
-        int eResult = pShape->kCullResult;
+        int kresult = pShape->kCullResult;
         if (kpushcull == BSCullingProcess::BSCP_CULL_FORCEMULTIBOUNDSNOUPDATE)
         {
-            eResult = pShape->WithinFrustum(kCuller.m_kPlanes) ? BSMultiBoundShape::BS_CULL_VISIBLE
+            kresult = pShape->WithinFrustum(kCuller.m_kPlanes) ? BSMultiBoundShape::BS_CULL_VISIBLE
                                                                 : BSMultiBoundShape::BS_CULL_CULLED;
         }
         else
         {
-            float fAccumTime = IRendererResourceManager_pInstance->GetShaderFrameCount();
-            if (fAccumTime != fLastAccumTime)
+            float fframecount = IRendererResourceManager_pInstance->GetShaderFrameCount();
+            if (fframecount != fLastAccumTime)
             {
-                fLastAccumTime = fAccumTime;
-                eResult = BSMultiBoundShape::BS_CULL_UNTESTED;
+                fLastAccumTime = fframecount;
+                kresult = BSMultiBoundShape::BS_CULL_UNTESTED;
             }
         }
 
-        switch (eResult)
+        switch (kresult)
         {
         case BSMultiBoundShape::BS_CULL_UNTESTED:
             {

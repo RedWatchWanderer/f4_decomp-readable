@@ -146,17 +146,17 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
 
   Template::Palette *pPalette =
       pTemplateEntry->IsPalette() ? static_cast<Template::Palette *>(pTemplateEntry) : 0;
-  bool bIsDefault;
+  bool bisDefault;
   if (afValue == pTemplateEntry->GetDefaultValue()) {
-    bIsDefault = true;
+    bisDefault = true;
     if (pPalette && afValue > 0.0f)
-      bIsDefault = auiColor == BGSCharacterTint_Template_Palette_GetDefaultColor(pPalette);
+      bisDefault = auiColor == BGSCharacterTint_Template_Palette_GetDefaultColor(pPalette);
   } else {
-    bIsDefault = false;
+    bisDefault = false;
   }
 
   if (!pEntry) {
-    if (bIsDefault)
+    if (bisDefault)
       return;
     pEntry = BGSCharacterTint_Entry_Create(pTemplateEntry);
     BGSCharacterTint_Entries_Add(this, pEntry, &arTemplate);
@@ -164,7 +164,7 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
       return;
   }
 
-  if (!bIsDefault) {
+  if (!bisDefault) {
     pEntry->cTintingValue = (uint8_t)(((pTemplateEntry->cFlags & 1) > 0
                                    ? (afValue > 0.0f ? 1.0f : 0.0f)
                                    : afValue) *

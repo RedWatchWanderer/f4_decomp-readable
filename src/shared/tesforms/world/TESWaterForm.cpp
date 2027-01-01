@@ -828,12 +828,12 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
     typedef void (*ReadComponent)(TESWaterForm*, TESFile*);
     typedef void (*SetEditorID)(TESWaterForm*, const char*);
     typedef void* (*GetObjectTemplate)(TESWaterForm*);
-    while (chunk) {
-        switch (chunk) {
+    while (chunkid) {
+        switch (chunkid) {
         case kVMAD:
             TESForm_LoadVMData(this, apFile);
             break;
@@ -912,9 +912,9 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
             TESFile_GetChunkData_uint(apFile, &cFlags, sizeof(cFlags));
             break;
         case kTNAM: {
-            uint32_t formID = 0;
-            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
-            pMaterialType = formID;
+            uint32_t uitempint = 0;
+            TESFile_GetChunkData_uint(apFile, &uitempint, sizeof(uitempint));
+            pMaterialType = uitempint;
             break;
         }
         case kSNAM: {
@@ -930,15 +930,15 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
             break;
         }
         case kXNAM: {
-            uint32_t formID = 0;
-            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
-            pConsumeSpell = formID;
+            uint32_t itempint = 0;
+            TESFile_GetChunkData_uint(apFile, &itempint, sizeof(itempint));
+            pConsumeSpell = itempint;
             break;
         }
         case kYNAM: {
-            uint32_t formID = 0;
-            TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
-            pContactSpell = formID;
+            uint32_t itempint = 0;
+            TESFile_GetChunkData_uint(apFile, &itempint, sizeof(itempint));
+            pContactSpell = itempint;
             break;
         }
         case kGNAM: {
@@ -952,7 +952,7 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
 
     return true;
@@ -1688,10 +1688,10 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
 {
     if (owner->unknown1c0 == NULL || source == NULL)
         return false;
-    ResultObject* result = source->GetMagicCaster(3);
-    if (result == NULL)
+    ResultObject* pmc = source->GetMagicCaster(3);
+    if (pmc == NULL)
         return false;
-    result->unknown010(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);
+    pmc->unknown010(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);
     return true;
 }
 

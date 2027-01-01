@@ -1005,7 +1005,7 @@ Explosion::Explosion(SpawnExplosionData &arData)
                 rot360.MakeZRotation(arData.pCell ? x : x);
                 rot = rot * rot360;
             }
-            for (unsigned int index = 0; index < arData.pExplosionBase->data.uiProjectileCount; ++index)
+            for (unsigned int i = 0; i < arData.pExplosionBase->data.uiProjectileCount; ++i)
             {
                 NiMatrix3 projectileRot = rot;
                 rot360.MakeXRotation(BSRandom::Float(0.0f, rotMult));

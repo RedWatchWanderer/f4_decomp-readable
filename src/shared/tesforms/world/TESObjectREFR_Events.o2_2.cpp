@@ -9665,13 +9665,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -9766,12 +9766,12 @@ uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ArrayGrowth* allocator, 
 uint32_t BSTArray_BSTEventSink_BGSEventProcessedEvent_BSTArrayHeapAllocator_Add(HeapArray* array, ArrayItem* const& item)
 {
     ArrayGrowth allocator(array);
-    const uint32_t index = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, sizeof(ArrayItem*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, sizeof(ArrayItem*));
+    if (iindex != uint32_t(-1))
     {
-        new (array->entries + index) ArrayItem*(item);
+        new (array->entries + iindex) ArrayItem*(item);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140450ff0  bscore/BSTArray.inl:584
@@ -9787,11 +9787,11 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 uint32_t BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSLocationLoadedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSLocationLoadedEvent**>(data)[index]) BSTEventSinkBGSLocationLoadedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSLocationLoadedEvent**>(data)[iindex]) BSTEventSinkBGSLocationLoadedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Add
 
@@ -9808,11 +9808,11 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 uint32_t BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_Add_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismiss* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(data)[index]) BSTEventSinkBGSOnPlayerCompanionDismiss*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerCompanionDismiss**>(data)[iindex]) BSTEventSinkBGSOnPlayerCompanionDismiss*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerCompanionDismiss
 
@@ -9829,11 +9829,11 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 uint32_t BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_Add_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(data)[index]) BSTEventSinkBGSOnPlayerCreateRobotEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerCreateRobotEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerCreateRobotEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerCreateRobotEvent
 
@@ -9850,11 +9850,11 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 uint32_t BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_Add_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(data)[index]) BSTEventSinkBGSOnPlayerEnterVertibirdEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerEnterVertibirdEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerEnterVertibirdEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerEnterVertibirdEvent
 
@@ -9871,11 +9871,11 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 uint32_t BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_Add_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistances* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(data)[index]) BSTEventSinkBGSOnPlayerFallLongDistances*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerFallLongDistances**>(data)[iindex]) BSTEventSinkBGSOnPlayerFallLongDistances*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerFallLongDistances
 
@@ -9892,11 +9892,11 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(data)[index]) BSTEventSinkBGSOnPlayerFireWeaponEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerFireWeaponEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerFireWeaponEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerFireWeaponEvent
 
@@ -9913,11 +9913,11 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 uint32_t BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_Add_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(data)[index]) BSTEventSinkBGSOnPlayerHealTeammateEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerHealTeammateEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerHealTeammateEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerHealTeammateEvent
 
@@ -9934,11 +9934,11 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 uint32_t BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(data)[index]) BSTEventSinkBGSOnPlayerModArmorWeaponEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerModArmorWeaponEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerModArmorWeaponEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerModArmorWeaponEvent
 
@@ -9955,11 +9955,11 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_BSTEventSink_BGSOnPlayerModRobotEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSOnPlayerModRobotEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(data)[index]) BSTEventSinkBGSOnPlayerModRobotEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerModRobotEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerModRobotEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSOnPlayerModRobotEvent_BSTArrayHeapAllocator_Add
 
@@ -9976,11 +9976,11 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSOnPlayerSwimmingEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(data)[index]) BSTEventSinkBGSOnPlayerSwimmingEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerSwimmingEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerSwimmingEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent_BSTArrayHeapAllocator_Add
 
@@ -9997,11 +9997,11 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 uint32_t BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_Add_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(data)[index]) BSTEventSinkBGSOnPlayerUseWorkBenchEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnPlayerUseWorkBenchEvent**>(data)[iindex]) BSTEventSinkBGSOnPlayerUseWorkBenchEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnPlayerUseWorkBenchEvent
 
@@ -10018,11 +10018,11 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 uint32_t BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_Add_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailable* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(data)[index]) BSTEventSinkBGSOnSpeechChallengeAvailable*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSOnSpeechChallengeAvailable**>(data)[iindex]) BSTEventSinkBGSOnSpeechChallengeAvailable*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSOnSpeechChallengeAvailable
 
@@ -10039,11 +10039,11 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 uint32_t BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_BSTEventSink_BGSRadiationDamageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkBGSRadiationDamageEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSRadiationDamageEvent**>(data)[index]) BSTEventSinkBGSRadiationDamageEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBGSRadiationDamageEvent**>(data)[iindex]) BSTEventSinkBGSRadiationDamageEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSRadiationDamageEvent_BSTArrayHeapAllocator_Add
 
@@ -10060,11 +10060,11 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_BSTEventSink_HolotapeChatterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkHolotapeChatterEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapeChatterEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHolotapeChatterEvent**>(data)[index]) BSTEventSinkHolotapeChatterEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapeChatterEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkHolotapeChatterEvent**>(data)[iindex]) BSTEventSinkHolotapeChatterEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapeChatterEvent_BSTArrayHeapAllocator_Add
 
@@ -10081,11 +10081,11 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkHolotapePlayEventPtrArray::BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_Add(BSTEventSinkHolotapePlayEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapePlayEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHolotapePlayEvent**>(data)[index]) BSTEventSinkHolotapePlayEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapePlayEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkHolotapePlayEvent**>(data)[iindex]) BSTEventSinkHolotapePlayEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_Add
 
@@ -10102,11 +10102,11 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 uint32_t BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESActivateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActivateEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESActivateEvent**>(data)[index]) BSTEventSinkTESActivateEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActivateEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESActivateEvent**>(data)[iindex]) BSTEventSinkTESActivateEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Add
 
@@ -10123,11 +10123,11 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 uint32_t BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_Add_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(data)[index]) BSTEventSinkTESActiveEffectApplyRemoveEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESActiveEffectApplyRemoveEvent**>(data)[iindex]) BSTEventSinkTESActiveEffectApplyRemoveEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESActiveEffectApplyRemoveEvent
 
@@ -10144,11 +10144,11 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 uint32_t BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_Add_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESActorLocationChangeEvent**>(data)[index]) BSTEventSinkTESActorLocationChangeEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESActorLocationChangeEvent**>(data)[iindex]) BSTEventSinkTESActorLocationChangeEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESActorLocationChangeEvent
 
@@ -10165,11 +10165,11 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 uint32_t BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESBookReadEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESBookReadEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESBookReadEvent**>(data)[index]) BSTEventSinkTESBookReadEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESBookReadEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESBookReadEvent**>(data)[iindex]) BSTEventSinkTESBookReadEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Add
 
@@ -10186,11 +10186,11 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_TESCellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCellAttachDetachEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCellAttachDetachEvent**>(data)[index]) BSTEventSinkTESCellAttachDetachEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCellAttachDetachEvent**>(data)[iindex]) BSTEventSinkTESCellAttachDetachEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCellAttachDetachEvent_BSTArrayHeapAllocator_Add
 
@@ -10207,11 +10207,11 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 uint32_t BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCellFullyLoadedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(data)[index]) BSTEventSinkTESCellFullyLoadedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCellFullyLoadedEvent**>(data)[iindex]) BSTEventSinkTESCellFullyLoadedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_Add
 
@@ -10228,11 +10228,11 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 uint32_t BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_Add_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(data)[index]) BSTEventSinkTESCellReadyToApplyDecalsEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCellReadyToApplyDecalsEvent**>(data)[iindex]) BSTEventSinkTESCellReadyToApplyDecalsEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESCellReadyToApplyDecalsEvent
 
@@ -10249,11 +10249,11 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 uint32_t BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCombatEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCombatEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCombatEvent**>(data)[index]) BSTEventSinkTESCombatEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCombatEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCombatEvent**>(data)[iindex]) BSTEventSinkTESCombatEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Add
 
@@ -10270,11 +10270,11 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 uint32_t BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_Add_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(data)[index]) BSTEventSinkTESCommandModeCompleteCommandEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCommandModeCompleteCommandEvent**>(data)[iindex]) BSTEventSinkTESCommandModeCompleteCommandEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESCommandModeCompleteCommandEvent
 
@@ -10291,11 +10291,11 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_BSTEventSink_TESCommandModeEnterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCommandModeEnterEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeEnterEvent**>(data)[index]) BSTEventSinkTESCommandModeEnterEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCommandModeEnterEvent**>(data)[iindex]) BSTEventSinkTESCommandModeEnterEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCommandModeEnterEvent_BSTArrayHeapAllocator_Add
 
@@ -10312,11 +10312,11 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 uint32_t BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESCommandModeExitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeExitEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeExitEvent**>(data)[index]) BSTEventSinkTESCommandModeExitEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeExitEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCommandModeExitEvent**>(data)[iindex]) BSTEventSinkTESCommandModeExitEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_Add
 
@@ -10333,11 +10333,11 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 uint32_t BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_Add_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(data)[index]) BSTEventSinkTESCommandModeGiveCommandEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESCommandModeGiveCommandEvent**>(data)[iindex]) BSTEventSinkTESCommandModeGiveCommandEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESCommandModeGiveCommandEvent
 
@@ -10354,11 +10354,11 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESConsciousnessEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESConsciousnessEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESConsciousnessEvent**>(data)[index]) BSTEventSinkTESConsciousnessEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESConsciousnessEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESConsciousnessEvent**>(data)[iindex]) BSTEventSinkTESConsciousnessEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Add
 
@@ -10375,11 +10375,11 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_BSTEventSink_TESContainerChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESContainerChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESContainerChangedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESContainerChangedEvent**>(data)[index]) BSTEventSinkTESContainerChangedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESContainerChangedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESContainerChangedEvent**>(data)[iindex]) BSTEventSinkTESContainerChangedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESContainerChangedEvent_BSTArrayHeapAllocator_Add
 
@@ -10396,11 +10396,11 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkTESDeathEventPtrArray::BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESDeathEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDeathEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESDeathEvent**>(data)[index]) BSTEventSinkTESDeathEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDeathEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESDeathEvent**>(data)[iindex]) BSTEventSinkTESDeathEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_Add
 
@@ -10417,11 +10417,11 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESDeferredKillEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDeferredKillEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESDeferredKillEvent**>(data)[index]) BSTEventSinkTESDeferredKillEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDeferredKillEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESDeferredKillEvent**>(data)[iindex]) BSTEventSinkTESDeferredKillEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Add
 
@@ -10438,11 +10438,11 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 uint32_t BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_Add_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(data)[index]) BSTEventSinkTESDestructionStageChangedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESDestructionStageChangedEvent**>(data)[iindex]) BSTEventSinkTESDestructionStageChangedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESDestructionStageChangedEvent
 
@@ -10459,11 +10459,11 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEnterBleedoutEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEnterBleedoutEvent**>(data)[index]) BSTEventSinkTESEnterBleedoutEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESEnterBleedoutEvent**>(data)[iindex]) BSTEventSinkTESEnterBleedoutEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Add
 
@@ -10480,11 +10480,11 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_BSTEventSink_TESEnterSneakingEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEnterSneakingEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEnterSneakingEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEnterSneakingEvent**>(data)[index]) BSTEventSinkTESEnterSneakingEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEnterSneakingEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESEnterSneakingEvent**>(data)[iindex]) BSTEventSinkTESEnterSneakingEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEnterSneakingEvent_BSTArrayHeapAllocator_Add
 
@@ -10501,11 +10501,11 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkTESEquipEventPtrArray::BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEquipEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEquipEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEquipEvent**>(data)[index]) BSTEventSinkTESEquipEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEquipEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESEquipEvent**>(data)[iindex]) BSTEventSinkTESEquipEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_Add
 
@@ -10522,11 +10522,11 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 uint32_t BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_BSTEventSink_TESEscortWaitStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEscortWaitStartEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEscortWaitStartEvent**>(data)[index]) BSTEventSinkTESEscortWaitStartEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESEscortWaitStartEvent**>(data)[iindex]) BSTEventSinkTESEscortWaitStartEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEscortWaitStartEvent_BSTArrayHeapAllocator_Add
 
@@ -10543,11 +10543,11 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 uint32_t BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_BSTEventSink_TESEscortWaitStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESEscortWaitStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESEscortWaitStopEvent**>(data)[index]) BSTEventSinkTESEscortWaitStopEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESEscortWaitStopEvent**>(data)[iindex]) BSTEventSinkTESEscortWaitStopEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEscortWaitStopEvent_BSTArrayHeapAllocator_Add
 
@@ -10564,11 +10564,11 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_BSTEventSink_TESExitFurnitureEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESExitFurnitureEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESExitFurnitureEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESExitFurnitureEvent**>(data)[index]) BSTEventSinkTESExitFurnitureEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESExitFurnitureEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESExitFurnitureEvent**>(data)[iindex]) BSTEventSinkTESExitFurnitureEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESExitFurnitureEvent_BSTArrayHeapAllocator_Add
 
@@ -10585,11 +10585,11 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 uint32_t BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFormDeleteEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFormDeleteEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESFormDeleteEvent**>(data)[index]) BSTEventSinkTESFormDeleteEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFormDeleteEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESFormDeleteEvent**>(data)[iindex]) BSTEventSinkTESFormDeleteEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_Add
 
@@ -10606,11 +10606,11 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_BSTEventSink_TESFormIDRemapEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFormIDRemapEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFormIDRemapEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESFormIDRemapEvent**>(data)[index]) BSTEventSinkTESFormIDRemapEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFormIDRemapEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESFormIDRemapEvent**>(data)[iindex]) BSTEventSinkTESFormIDRemapEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFormIDRemapEvent_BSTArrayHeapAllocator_Add
 
@@ -10627,11 +10627,11 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkTESFurnitureEventPtrArray::BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESFurnitureEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFurnitureEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESFurnitureEvent**>(data)[index]) BSTEventSinkTESFurnitureEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESFurnitureEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESFurnitureEvent**>(data)[iindex]) BSTEventSinkTESFurnitureEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_Add
 
@@ -10648,11 +10648,11 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_BSTEventSink_TESGrabReleaseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESGrabReleaseEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESGrabReleaseEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESGrabReleaseEvent**>(data)[index]) BSTEventSinkTESGrabReleaseEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESGrabReleaseEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESGrabReleaseEvent**>(data)[iindex]) BSTEventSinkTESGrabReleaseEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESGrabReleaseEvent_BSTArrayHeapAllocator_Add
 
@@ -10669,11 +10669,11 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 uint32_t BSTEventSinkTESInitScriptEventPtrArray::BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESInitScriptEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESInitScriptEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESInitScriptEvent**>(data)[index]) BSTEventSinkTESInitScriptEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESInitScriptEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESInitScriptEvent**>(data)[iindex]) BSTEventSinkTESInitScriptEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_Add
 
@@ -10690,11 +10690,11 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_BSTEventSink_TESLimbCrippleEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLimbCrippleEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLimbCrippleEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLimbCrippleEvent**>(data)[index]) BSTEventSinkTESLimbCrippleEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLimbCrippleEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESLimbCrippleEvent**>(data)[iindex]) BSTEventSinkTESLimbCrippleEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLimbCrippleEvent_BSTArrayHeapAllocator_Add
 
@@ -10711,11 +10711,11 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 uint32_t BSTEventSinkTESLoadGameEventPtrArray::BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLoadGameEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLoadGameEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLoadGameEvent**>(data)[index]) BSTEventSinkTESLoadGameEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLoadGameEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESLoadGameEvent**>(data)[iindex]) BSTEventSinkTESLoadGameEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_Add
 
@@ -10732,11 +10732,11 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 uint32_t BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_BSTEventSink_TESLocationClearedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLocationClearedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLocationClearedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLocationClearedEvent**>(data)[index]) BSTEventSinkTESLocationClearedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLocationClearedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESLocationClearedEvent**>(data)[iindex]) BSTEventSinkTESLocationClearedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLocationClearedEvent_BSTArrayHeapAllocator_Add
 
@@ -10753,11 +10753,11 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkTESLockChangedEventPtrArray::BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESLockChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLockChangedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESLockChangedEvent**>(data)[index]) BSTEventSinkTESLockChangedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESLockChangedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESLockChangedEvent**>(data)[iindex]) BSTEventSinkTESLockChangedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Add
 
@@ -10774,11 +10774,11 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_BSTEventSink_TESMagicEffectApplyEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESMagicEffectApplyEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(data)[index]) BSTEventSinkTESMagicEffectApplyEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESMagicEffectApplyEvent**>(data)[iindex]) BSTEventSinkTESMagicEffectApplyEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESMagicEffectApplyEvent_BSTArrayHeapAllocator_Add
 
@@ -10795,11 +10795,11 @@ struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkTESMagicWardHitEventPtrArray::BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESMagicWardHitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESMagicWardHitEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESMagicWardHitEvent**>(data)[index]) BSTEventSinkTESMagicWardHitEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESMagicWardHitEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESMagicWardHitEvent**>(data)[iindex]) BSTEventSinkTESMagicWardHitEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_Add
 
@@ -10816,11 +10816,11 @@ struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkTESObjectLoadedEventPtrArray::BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESObjectLoadedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESObjectLoadedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESObjectLoadedEvent**>(data)[index]) BSTEventSinkTESObjectLoadedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESObjectLoadedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESObjectLoadedEvent**>(data)[iindex]) BSTEventSinkTESObjectLoadedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Add
 
@@ -10837,11 +10837,11 @@ struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator
 uint32_t BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_Add_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(data)[index]) BSTEventSinkTESObjectREFRTranslationEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESObjectREFRTranslationEvent**>(data)[iindex]) BSTEventSinkTESObjectREFRTranslationEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESObjectREFRTranslationEvent
 
@@ -10858,11 +10858,11 @@ struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_Add_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(data)[index]) BSTEventSinkTESOnPCDialogueTargetEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESOnPCDialogueTargetEvent**>(data)[iindex]) BSTEventSinkTESOnPCDialogueTargetEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESOnPCDialogueTargetEvent
 
@@ -10879,11 +10879,11 @@ struct BSTEventSinkTESOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkTESOpenCloseEventPtrArray::BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESOpenCloseEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESOpenCloseEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESOpenCloseEvent**>(data)[index]) BSTEventSinkTESOpenCloseEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESOpenCloseEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESOpenCloseEvent**>(data)[iindex]) BSTEventSinkTESOpenCloseEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Add
 
@@ -10900,11 +10900,11 @@ struct BSTEventSinkTESPackageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTEventSinkTESPackageEventPtrArray::BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPackageEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPackageEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPackageEvent**>(data)[index]) BSTEventSinkTESPackageEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPackageEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESPackageEvent**>(data)[iindex]) BSTEventSinkTESPackageEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_Add
 
@@ -10921,11 +10921,11 @@ struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkTESPerkEntryRunEventPtrArray::BSTArray_BSTEventSink_TESPerkEntryRunEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPerkEntryRunEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPerkEntryRunEvent**>(data)[index]) BSTEventSinkTESPerkEntryRunEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESPerkEntryRunEvent**>(data)[iindex]) BSTEventSinkTESPerkEntryRunEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPerkEntryRunEvent_BSTArrayHeapAllocator_Add
 
@@ -10942,11 +10942,11 @@ struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkTESPickNewIdleEventPtrArray::BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPickNewIdleEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPickNewIdleEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPickNewIdleEvent**>(data)[index]) BSTEventSinkTESPickNewIdleEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPickNewIdleEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESPickNewIdleEvent**>(data)[iindex]) BSTEventSinkTESPickNewIdleEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_Add
 
@@ -10963,11 +10963,11 @@ struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_BSTEventSink_TESPickpocketFailedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESPickpocketFailedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESPickpocketFailedEvent**>(data)[index]) BSTEventSinkTESPickpocketFailedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESPickpocketFailedEvent**>(data)[iindex]) BSTEventSinkTESPickpocketFailedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPickpocketFailedEvent_BSTArrayHeapAllocator_Add
 
@@ -10984,11 +10984,11 @@ struct BSTEventSinkTESQuestInitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkTESQuestInitEventPtrArray::BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestInitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestInitEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestInitEvent**>(data)[index]) BSTEventSinkTESQuestInitEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestInitEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESQuestInitEvent**>(data)[iindex]) BSTEventSinkTESQuestInitEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_Add
 
@@ -11005,11 +11005,11 @@ struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 uint32_t BSTEventSinkTESQuestStageEventPtrArray::BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestStageEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStageEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestStageEvent**>(data)[index]) BSTEventSinkTESQuestStageEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStageEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESQuestStageEvent**>(data)[iindex]) BSTEventSinkTESQuestStageEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Add
 
@@ -11026,11 +11026,11 @@ struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_Add_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(data)[index]) BSTEventSinkTESQuestStageItemDoneEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESQuestStageItemDoneEvent**>(data)[iindex]) BSTEventSinkTESQuestStageItemDoneEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESQuestStageItemDoneEvent
 
@@ -11047,11 +11047,11 @@ struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 uint32_t BSTEventSinkTESQuestStartStopEventPtrArray::BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESQuestStartStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStartStopEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESQuestStartStopEvent**>(data)[index]) BSTEventSinkTESQuestStartStopEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStartStopEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESQuestStartStopEvent**>(data)[iindex]) BSTEventSinkTESQuestStartStopEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Add
 
@@ -11068,11 +11068,11 @@ struct BSTEventSinkTESResetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkTESResetEventPtrArray::BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESResetEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESResetEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESResetEvent**>(data)[index]) BSTEventSinkTESResetEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESResetEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESResetEvent**>(data)[iindex]) BSTEventSinkTESResetEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Add
 
@@ -11089,11 +11089,11 @@ struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, 
 uint32_t BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_Add_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(data)[index]) BSTEventSinkTESResolveNPCTemplatesEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESResolveNPCTemplatesEvent**>(data)[iindex]) BSTEventSinkTESResolveNPCTemplatesEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESResolveNPCTemplatesEvent
 
@@ -11110,11 +11110,11 @@ struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkTESSceneActionEventPtrArray::BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSceneActionEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSceneActionEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSceneActionEvent**>(data)[index]) BSTEventSinkTESSceneActionEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSceneActionEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESSceneActionEvent**>(data)[iindex]) BSTEventSinkTESSceneActionEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Add
 
@@ -11131,11 +11131,11 @@ struct BSTEventSinkTESSceneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkTESSceneEventPtrArray::BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSceneEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSceneEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSceneEvent**>(data)[index]) BSTEventSinkTESSceneEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSceneEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESSceneEvent**>(data)[iindex]) BSTEventSinkTESSceneEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_Add
 
@@ -11152,11 +11152,11 @@ struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 uint32_t BSTEventSinkTESScenePhaseEventPtrArray::BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESScenePhaseEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESScenePhaseEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESScenePhaseEvent**>(data)[index]) BSTEventSinkTESScenePhaseEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESScenePhaseEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESScenePhaseEvent**>(data)[iindex]) BSTEventSinkTESScenePhaseEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_Add
 
@@ -11173,11 +11173,11 @@ struct BSTEventSinkTESSellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkTESSellEventPtrArray::BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSellEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSellEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSellEvent**>(data)[index]) BSTEventSinkTESSellEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSellEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESSellEvent**>(data)[iindex]) BSTEventSinkTESSellEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_Add
 
@@ -11194,11 +11194,11 @@ struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 uint32_t BSTEventSinkTESSleepStartEventPtrArray::BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSleepStartEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSleepStartEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSleepStartEvent**>(data)[index]) BSTEventSinkTESSleepStartEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSleepStartEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESSleepStartEvent**>(data)[iindex]) BSTEventSinkTESSleepStartEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_Add
 
@@ -11215,11 +11215,11 @@ struct BSTEventSinkTESSleepStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkTESSleepStopEventPtrArray::BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSleepStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSleepStopEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSleepStopEvent**>(data)[index]) BSTEventSinkTESSleepStopEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSleepStopEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESSleepStopEvent**>(data)[iindex]) BSTEventSinkTESSleepStopEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_Add
 
@@ -11236,11 +11236,11 @@ struct BSTEventSinkTESSpellCastEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkTESSpellCastEventPtrArray::BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESSpellCastEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSpellCastEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSpellCastEvent**>(data)[index]) BSTEventSinkTESSpellCastEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSpellCastEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESSpellCastEvent**>(data)[iindex]) BSTEventSinkTESSpellCastEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Add
 
@@ -11257,11 +11257,11 @@ struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_Add_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(data)[index]) BSTEventSinkTESSwitchRaceCompleteEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESSwitchRaceCompleteEvent**>(data)[iindex]) BSTEventSinkTESSwitchRaceCompleteEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_TESSwitchRaceCompleteEvent
 
@@ -11278,11 +11278,11 @@ struct BSTEventSinkTESTopicInfoEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkTESTopicInfoEventPtrArray::BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTopicInfoEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTopicInfoEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTopicInfoEvent**>(data)[index]) BSTEventSinkTESTopicInfoEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTopicInfoEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESTopicInfoEvent**>(data)[iindex]) BSTEventSinkTESTopicInfoEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Add
 
@@ -11299,11 +11299,11 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkTESTrackedStatsEventPtrArray::BSTArray_BSTEventSink_TESTrackedStatsEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTrackedStatsEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTrackedStatsEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTrackedStatsEvent**>(data)[index]) BSTEventSinkTESTrackedStatsEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTrackedStatsEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESTrackedStatsEvent**>(data)[iindex]) BSTEventSinkTESTrackedStatsEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTrackedStatsEvent_BSTArrayHeapAllocator_Add
 
@@ -11320,11 +11320,11 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTEventSinkTESTrapHitEventPtrArray::BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTrapHitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTrapHitEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTrapHitEvent**>(data)[index]) BSTEventSinkTESTrapHitEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTrapHitEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESTrapHitEvent**>(data)[iindex]) BSTEventSinkTESTrapHitEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_Add
 
@@ -11341,11 +11341,11 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkTESTriggerEnterEventPtrArray::BSTArray_BSTEventSink_TESTriggerEnterEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerEnterEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerEnterEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTriggerEnterEvent**>(data)[index]) BSTEventSinkTESTriggerEnterEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerEnterEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESTriggerEnterEvent**>(data)[iindex]) BSTEventSinkTESTriggerEnterEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEnterEvent_BSTArrayHeapAllocator_Add
 
@@ -11362,11 +11362,11 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTEventSinkTESTriggerEventPtrArray::BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTriggerEvent**>(data)[index]) BSTEventSinkTESTriggerEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESTriggerEvent**>(data)[iindex]) BSTEventSinkTESTriggerEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_Add
 
@@ -11383,11 +11383,11 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkTESTriggerLeaveEventPtrArray::BSTArray_BSTEventSink_TESTriggerLeaveEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESTriggerLeaveEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESTriggerLeaveEvent**>(data)[index]) BSTEventSinkTESTriggerLeaveEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESTriggerLeaveEvent**>(data)[iindex]) BSTEventSinkTESTriggerLeaveEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerLeaveEvent_BSTArrayHeapAllocator_Add
 
@@ -11404,11 +11404,11 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 uint32_t BSTEventSinkTESUniqueIDChangeEventPtrArray::BSTArray_BSTEventSink_TESUniqueIDChangeEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESUniqueIDChangeEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(data)[index]) BSTEventSinkTESUniqueIDChangeEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESUniqueIDChangeEvent**>(data)[iindex]) BSTEventSinkTESUniqueIDChangeEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESUniqueIDChangeEvent_BSTArrayHeapAllocator_Add
 
@@ -11425,11 +11425,11 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 uint32_t BSTEventSinkTESWaitStartEventPtrArray::BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESWaitStartEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESWaitStartEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESWaitStartEvent**>(data)[index]) BSTEventSinkTESWaitStartEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESWaitStartEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESWaitStartEvent**>(data)[iindex]) BSTEventSinkTESWaitStartEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_Add
 
@@ -11446,11 +11446,11 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 uint32_t BSTEventSinkTESWaitStopEventPtrArray::BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESWaitStopEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESWaitStopEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESWaitStopEvent**>(data)[index]) BSTEventSinkTESWaitStopEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESWaitStopEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESWaitStopEvent**>(data)[iindex]) BSTEventSinkTESWaitStopEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_Add
 
@@ -11467,11 +11467,11 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_BSTEventSink_TerminalMenuItemRunEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTerminalMenuItemRunEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(data)[index]) BSTEventSinkTerminalMenuItemRunEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTerminalMenuItemRunEvent**>(data)[iindex]) BSTEventSinkTerminalMenuItemRunEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TerminalMenuItemRunEvent_BSTArrayHeapAllocator_Add
 
@@ -11488,11 +11488,11 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_BSTEventSink_WorkshopNPCTransferEvent_BSTArrayHeapAllocator_Add(BSTEventSinkWorkshopNPCTransferEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(data)[index]) BSTEventSinkWorkshopNPCTransferEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkWorkshopNPCTransferEvent**>(data)[iindex]) BSTEventSinkWorkshopNPCTransferEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_WorkshopNPCTransferEvent_BSTArrayHeapAllocator_Add
 
@@ -11509,11 +11509,11 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkTESHitEventPtrArray::BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Add(BSTEventSinkTESHitEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESHitEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTESHitEvent**>(data)[index]) BSTEventSinkTESHitEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESHitEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkTESHitEvent**>(data)[iindex]) BSTEventSinkTESHitEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Add
 

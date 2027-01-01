@@ -142,12 +142,12 @@ void ApplyMorphs(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, WrinkleWeig
     const unsigned int stride = static_cast<unsigned int>(apGeom->GetDynamicVertexDesc() >> 2) & 0x3C;
     float* pwdst = nullptr;
     MemoryManager::AutoScrapBuffer destVertsBuffer(apGeom->GetVertexCount() * sizeof(NiPoint3), 8);
-    NiPoint3* positions = static_cast<NiPoint3*>(destVertsBuffer.GetBuffer());
-    BSGraphics::Utility::ConvertHALFToNiPoint3Stream(dynamicData, positions, apGeom->GetVertexCount(), stride);
+    NiPoint3* pdst = static_cast<NiPoint3*>(destVertsBuffer.GetBuffer());
+    BSGraphics::Utility::ConvertHALFToNiPoint3Stream(dynamicData, pdst, apGeom->GetVertexCount(), stride);
 
     const uint64_t eyeDataMask = 0x4010000000000000ull;
-    const bool hasEyeData = (apGeom->GetVertexDesc() & eyeDataMask) != 0;
-    if (hasEyeData)
+    const bool bwrinkleData = (apGeom->GetVertexDesc() & eyeDataMask) != 0;
+    if (bwrinkleData)
     {
         pwdst = static_cast<float*>(pscrapHeap->Allocate(apGeom->GetVertexCount() * sizeof(float), 8));
         const unsigned int eyeDataOffset = static_cast<unsigned int>(apGeom->GetDynamicVertexDesc() >> 34) & 0x3C;
@@ -157,34 +157,34 @@ void ApplyMorphs(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, WrinkleWeig
     }
 
     CompactingStore::Accessor bvaccess;
-    NiPoint3* basePositions = nullptr;
+    NiPoint3* pstatmorphVerts = nullptr;
     for (unsigned int i = 0; i < auiNumMorphs; ++i)
     {
         FffTriMorphS* morph = apMorphs[i];
         WrinkleWeightData* wrinkle = apWrinkles ? apWrinkles[i] : nullptr;
-        const float weight = apModifiers[i];
+        const float fmodifier = apModifiers[i];
         if (morph->cType == 0)
         {
-            ApplyDifferentialMorph_FffTriDiffMorphS_float(morph, weight, positions, apGeom->GetVertexCount());
-            if (wrinkle && hasEyeData && BSFaceGenManager_bApplyWrinkles_uValue_str)
-                ApplyWrinkleWeightsToGeometry(wrinkle, weight, pwdst, apGeom->GetVertexCount());
+            ApplyDifferentialMorph_FffTriDiffMorphS_float(morph, fmodifier, pdst, apGeom->GetVertexCount());
+            if (wrinkle && bwrinkleData && BSFaceGenManager_bApplyWrinkles_uValue_str)
+                ApplyWrinkleWeightsToGeometry(wrinkle, fmodifier, pwdst, apGeom->GetVertexCount());
         }
         else
         {
-            if (!basePositions)
+            if (!pstatmorphVerts)
             {
                 BSFaceGenBaseMorphExtraData* pextraData = reinterpret_cast<BSFaceGenBaseMorphExtraData*>(
                     apGeom->GetExtraData(BSFaceGenBaseMorphExtraData_sTag));
-                basePositions = pextraData->AccessBaseVerts(bvaccess);
+                pstatmorphVerts = pextraData->AccessBaseVerts(bvaccess);
             }
-            ApplyStatisticalMorphToGeometry(morph, weight, positions, basePositions);
+            ApplyStatisticalMorphToGeometry(morph, fmodifier, pdst, pstatmorphVerts);
         }
     }
 
-    if (hasEyeData)
-        dynamicShape->UpdateDynamicPositionsEyeData(positions, pwdst, false);
+    if (bwrinkleData)
+        dynamicShape->UpdateDynamicPositionsEyeData(pdst, pwdst, false);
     else
-        dynamicShape->UpdateDynamicPositions(positions, false);
+        dynamicShape->UpdateDynamicPositions(pdst, false);
     dynamicShape->UnlockDynamicData();
     pscrapHeap->Deallocate(pwdst);
 }
@@ -244,13 +244,13 @@ void ApplyMorphsToBase(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, float
     CompactingStore::Accessor bvaccess;
     NiPoint3* pbaseVerts = pextraData->AccessBaseVerts(bvaccess);
     for (unsigned int i = 0; i < auiNumMorphs; ++i) {
-        FffTriMorphS* morph = *apMorphs;
+        FffTriMorphS* pmorph = *apMorphs;
         float fmodifier = *apModifiers;
-        if (morph->cType == 0 && fmodifier >= -1.0f && !(fmodifier > 1.0f) &&
-            vertexCount >= static_cast<SparseTriMorph*>(morph)->requiredVertexCount) {
-            ApplyDifferentialMorph_FffTriDiffMorphS_float(static_cast<SparseTriMorph*>(morph), fmodifier, pbaseVerts, vertexCount);
-        } else if (morph->cType == 1) {
-            DenseTriMorph* dense = static_cast<DenseTriMorph*>(morph);
+        if (pmorph->cType == 0 && fmodifier >= -1.0f && !(fmodifier > 1.0f) &&
+            vertexCount >= static_cast<SparseTriMorph*>(pmorph)->requiredVertexCount) {
+            ApplyDifferentialMorph_FffTriDiffMorphS_float(static_cast<SparseTriMorph*>(pmorph), fmodifier, pbaseVerts, vertexCount);
+        } else if (pmorph->cType == 1) {
+            DenseTriMorph* dense = static_cast<DenseTriMorph*>(pmorph);
             ApplyStatisticalMorphToBase(dense, fmodifier, pbaseVerts, vertexCount < dense->vertexCount ? vertexCount : dense->vertexCount);
         }
         ++apMorphs;
@@ -342,18 +342,18 @@ namespace
         float fScale = afModifierValue * apMorph->fScale;
         if (auiNumVerts < apMorph->uiDestVertCount)
             return;
-        unsigned int uiRuns = apMorph->uiRunCount;
+        unsigned int uirunCount = apMorph->uiRunCount;
         unsigned int uiRemaining = apMorph->uiVertCount;
         CompactingStore::Accessor runAccess;
-        const short* pDeltaData = uiRuns ? apMorph->vtxDelta.QData() : 0;
+        const short* pDeltaData = uirunCount ? apMorph->vtxDelta.QData() : 0;
         const signed char* pRun = pDeltaData ? reinterpret_cast<const signed char*>(pDeltaData + 3u * apMorph->uiVertCount) : 0;
         CompactingStore::Accessor srcVertAccess;
         const short* pDelta = apMorph->vtxDelta.QData();
         __m128 vWeight = _mm_set1_ps(fScale);
-        while (uiRuns)
+        while (uirunCount)
         {
             int iLength = *pRun++;
-            --uiRuns;
+            --uirunCount;
             if (iLength < 0)
                 apVerts += (-iLength) * 4;
             else

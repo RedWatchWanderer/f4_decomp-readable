@@ -614,8 +614,8 @@ void BGSStoryTeller::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
   LoadQuestArrayHelper(apLoadGameBuffer, QueuedStartQuestsA);
   LoadQuestArrayHelper(apLoadGameBuffer, RunningQuestsA);
   LoadQuestArrayHelper(apLoadGameBuffer, QueuedStopQuestsA);
-  unsigned quests = apLoadGameBuffer->LoadVariableSizedValue();
-  for (unsigned i = 0; i < quests; ++i) {
+  unsigned saveGameMapCount = apLoadGameBuffer->LoadVariableSizedValue();
+  for (unsigned i = 0; i < saveGameMapCount; ++i) {
     unsigned uiquestID;
     apLoadGameBuffer->LoadFormID(uiquestID);
     StageArray *stages;
@@ -950,10 +950,10 @@ struct PackedRecordArray {
 
 // Copy-constructs count records from value starting at index.
 void BSTArray_ConstructItems_BGSStoryTeller(PackedRecordArray* array, uint32_t index, uint32_t count, const PackedRecord* value) {
-    PackedRecord* record = &array->pBuffer[index];
-    for (uint32_t i = 0; i < count; ++i, ++record) {
-        if (record) {
-            new (record) PackedRecord(*value);
+    PackedRecord* ploc = &array->pBuffer[index];
+    for (uint32_t i = 0; i < count; ++i, ++ploc) {
+        if (ploc) {
+            new (ploc) PackedRecord(*value);
         }
     }
 }
@@ -1223,18 +1223,18 @@ void GetRunningQuestTopicInfoFunctor::PickRandomTopic()
     if (!pgroup || !pgroup->IsInfoGroup())
         return;
 
-    TESTopic* topic = pgroup->pParentTopic;
+    TESTopic* ptopic = pgroup->pParentTopic;
     typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> HandleInterface;
     NiPointer<TESObjectREFR> spactor;
     HandleInterface::GetSmartPointer(query.actor, spactor);
     NiPointer<TESObjectREFR> sptarget;
     HandleInterface::GetSmartPointer(query.target, sptarget);
-    selectedInfo = topic->GetMatchingInfo(query.matched, spactor, sptarget, query.checkSaid,
+    selectedInfo = ptopic->GetMatchingInfo(query.matched, spactor, sptarget, query.checkSaid,
         0, 0, pgroup);
     if (!selectedInfo) {
         if (pgroup->CanResetGroup()) {
             pgroup->ClearChildInfoSaidData();
-            selectedInfo = topic->GetMatchingInfo(query.matched, spactor, sptarget, query.checkSaid,
+            selectedInfo = ptopic->GetMatchingInfo(query.matched, spactor, sptarget, query.checkSaid,
                 0, 0, pgroup);
         }
         if (!selectedInfo) {

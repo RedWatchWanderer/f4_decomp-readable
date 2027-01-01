@@ -113,17 +113,17 @@ extern BSTArray<BSMTAManager::RegisterObjectTask, BSTArrayHeapAllocator> BSMTAMa
 
 bool BSMTAManager::GetHasAlphaGroup(BSBatchRenderer::GeometryGroup* apAlphaGroup)
 {
-    bool bFound = false;
+    bool hasAlphaGroup = false;
     if (!BSMTAManager_Mode)
     {
-        bFound = apAlphaGroup->uiCount > 0;
+        hasAlphaGroup = apAlphaGroup->uiCount > 0;
     }
     else
     {
-        for (uint32_t i = 0; i < BSMTAManager_RegisterObjectTasksA.GetSize() && !bFound; ++i)
-            bFound = BSMTAManager_RegisterObjectTasksA[i].pGeometryGroup == apAlphaGroup;
+        for (uint32_t i = 0; i < BSMTAManager_RegisterObjectTasksA.GetSize() && !hasAlphaGroup; ++i)
+            hasAlphaGroup = BSMTAManager_RegisterObjectTasksA[i].pGeometryGroup == apAlphaGroup;
     }
-    return bFound;
+    return hasAlphaGroup;
 }
 }   // namespace ns_BSMTAManager_GetHasAlphaGroup
 
@@ -408,16 +408,16 @@ void BSMTAManager_ExecuteDeferredTasks()
 {
     MemoryContextScope scope(0x1e);
     for (unsigned int i = 0; i < BSMTAManager_RegisterObjectTasksA_iSize; ++i) {
-        Slot_x* s = &BSMTAManager_RegisterObjectTasksA[i];
-        for (unsigned int j = 0; j < s->passCount; ++j) {
-            PassEntry_x* e = &s->lists->passes[s->passStart + j];
+        Slot_x* rtask = &BSMTAManager_RegisterObjectTasksA[i];
+        for (unsigned int j = 0; j < rtask->passCount; ++j) {
+            PassEntry_x* e = &rtask->lists->passes[rtask->passStart + j];
             e->renderer->RegisterPass(e->pass);
         }
-        for (unsigned int j = 0; j < s->groupCount; ++j) {
-            GroupEntry_x* e = &s->lists->groups[s->groupStart + j];
+        for (unsigned int j = 0; j < rtask->groupCount; ++j) {
+            GroupEntry_x* e = &rtask->lists->groups[rtask->groupStart + j];
             e->renderer->RegisterGeometryGroupPass(e->pass, e->group, e->geom, e->flag);
         }
-        s->batch->deferredFlag = false;
+        rtask->batch->deferredFlag = false;
     }
     scope.Restore();
 }
@@ -614,12 +614,12 @@ public:
 uint32_t EntryArray::Add(void* aP0, void* aP1, uint32_t aP2, void* aP3, uint8_t aP4)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, 0x20);
-    if (index != 0xFFFFFFFF) {
-        void* slot = (uint8_t*)data + (uint64_t)index * 0x20;
+    uint32_t iindex = AddUninitialized(functor, capacity, 0x20);
+    if (iindex != 0xFFFFFFFF) {
+        void* slot = (uint8_t*)data + (uint64_t)iindex * 0x20;
         new (slot) Entry(aP0, aP1, aP3, aP2, aP4);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_RegisterGeometryGroupPassTask
 
@@ -1090,11 +1090,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_CalculateBoneMatricesTask(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CalculateBoneMatricesTask
 
@@ -1404,14 +1404,14 @@ void RegisterObjectTask::BSMTAManager_RegisterObjectTask_Execute()
     uint32_t savedId = *idSlot;
     *idSlot = GroupingAlphas;
     void** contextSlot = &BSBatchRenderer_pCurrentAlphaGroup;
-    void* savedContext = *contextSlot;
+    void* palphaGroup = *contextSlot;
     *contextSlot = pCurrentAlphaGroup;
     uint8_t* flagSlot = &BSBatchRenderer_bAlphaGroupZPrePass;
     uint8_t savedFlag = *flagSlot;
     *flagSlot = AlphaGroupZPrePass;
     BSMTAManager_pAccumulator->RegisterObject(pGeometry);
     *idSlot = savedId;
-    *contextSlot = savedContext;
+    *contextSlot = palphaGroup;
     *flagSlot = savedFlag;
 }
 }   // namespace ns_BSMTAManager_RegisterObjectTask_Execute

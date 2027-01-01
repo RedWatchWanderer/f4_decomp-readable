@@ -395,8 +395,8 @@ bool PlaceCurrentReference(const ContextData &arContext) {
     NiPointer<TESObjectREFR> spworkshop;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, spworkshop);
     if (spcurrentItem && spworkshop) {
-        const bool bisSpline = TESObjectREFR_IsSpline(spcurrentItem);
-        if (bisSpline && Workshop_hLastPlacedSplineMarker == BSUntypedPointerHandle_21_5_hNull) {
+        const bool bspline = TESObjectREFR_IsSpline(spcurrentItem);
+        if (bspline && Workshop_hLastPlacedSplineMarker == BSUntypedPointerHandle_21_5_hNull) {
             NiPointer<TESObjectREFR> spforegroundConnection;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentPowerConnection, spforegroundConnection);
             if (spforegroundConnection) {
@@ -415,23 +415,23 @@ bool PlaceCurrentReference(const ContextData &arContext) {
             NiPointer<TESObjectREFR> spwireConnectEnd;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentPowerConnection, spwireConnectEnd);
             bool bvalid;
-            if (bisSpline)
+            if (bspline)
                 bvalid = Workshop_IsSplineValid(spcurrentItem);
             else
                 bvalid = Workshop_ExternalPlacementStatus == true && Workshop_IsLocationValid(spcurrentItem);
             Workshop::ExtraData *pextra =
                 static_cast<Workshop::ExtraData *>(spworkshop->spExtraList.pPtr->GetByType(0xbf));
             const bool busedDeleted =
-                (!bisSpline && bvalid && pextra) ? Workshop_ExtraData_UseDeletedItem(pextra, *spcurrentItem) : false;
+                (!bspline && bvalid && pextra) ? Workshop_ExtraData_UseDeletedItem(pextra, *spcurrentItem) : false;
             ObjectRefHandle hShared = Workshop_hSharedWorkshopContainer;
             NiPointer<TESObjectREFR> spworkshopsharedcont;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hShared, spworkshopsharedcont);
             UsedItemArray useditemsA;
             unsigned int uicolumn = 0;
-            Workshop::WorkshopMenuNode *pnode = bisSpline ? 0 : Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
+            Workshop::WorkshopMenuNode *pnode = bspline ? 0 : Workshop_GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
             BGSConstructibleObject *pobj = (pnode && !Workshop_bEditMode) ? pnode->pRecipe : 0;
             // Evaluate the build checks even when placing a spline.
-            const bool bfree = (PlayerCharacter_IsGodMode() || Workshop_FreeBuild()) | bisSpline;
+            const bool bfree = (PlayerCharacter_IsGodMode() || Workshop_FreeBuild()) | bspline;
             if (bvalid && (busedDeleted || Workshop_bEditMode || bfree ||
                            (spworkshopsharedcont && pobj &&
                             BGSConstructibleObject_RefHasRequiredItems(pobj, *spworkshopsharedcont, &useditemsA, false)))) {
@@ -439,7 +439,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                 Workshop_StartBuildTimer(*spcurrentItem);
                 if (!Workshop_bEditMode)
                     Workshop_Budget_AddObject(*spcurrentItem);
-                Workshop_PerformBedChecksG = !bisSpline;
+                Workshop_PerformBedChecksG = !bspline;
                 if (!Workshop_bEditMode && !Workshop_bInfiniteItems_uValue_str && !busedDeleted && !bfree && pobj) {
                     RewardWorkshopExperience(*pobj);
                     nsWorkbenchUtils_GiveSpareChangeToPlayer(pobj->pRequiredItemA, useditemsA, *spworkshop, false);
@@ -463,7 +463,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                     LinkToWorkshop(spwireConnectEnd, spworkshop);
                 if (spwireConnectStart && !Workshop_IsWorkshopItem(*spwireConnectStart) && spwireConnectStart != spworkshop)
                     LinkToWorkshop(spwireConnectStart, spworkshop);
-                if (bisSpline) {
+                if (bspline) {
                     PowerUtils_EnableSparks(false, arContext);
                     SplineUtils_UpdateSpline(&arContext, *spcurrentItem, *spwireConnectStart, Workshop_FirstPowerConnectionType,
                                   *spwireConnectEnd, Workshop_CurrentPowerConnectionType);
@@ -513,7 +513,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                 bool bconnected = false;
                 if (pextra) {
                     Workshop_ExtraData_AddItem(pextra, *spcurrentItem);
-                    if (bisSpline && spwireConnectStart && spwireConnectEnd) {
+                    if (bspline && spwireConnectStart && spwireConnectEnd) {
                         Workshop_ExtraData_AddConnection(pextra, *spwireConnectEnd, *spwireConnectStart, spcurrentItem);
                         PowerUtils_UpdateMovingWirelessItem(*spwireConnectStart, *pextra);
                         PowerUtils_UpdateMovingWirelessItem(*spwireConnectEnd, *pextra);

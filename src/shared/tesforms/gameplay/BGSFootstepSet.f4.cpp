@@ -251,8 +251,8 @@ bool BGSFootstepSet::Load(TESFile* apFile)
     uint32_t uistepCountsA[5] = {0};
     if (apFile && apFile->GetTESForm() == FSTS_ID) {
         LoadForm(apFile);
-        for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-            switch (eChunk) {
+        for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+            switch (chunkid) {
             case CHUNK_EDID: {
                 Unknown_ContextScope scope(0x62);
                 MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
@@ -288,17 +288,17 @@ bool BGSFootstepSet::Load(TESFile* apFile)
                 }
                 break;
             case CHUNK_DATA: {
-                uint32_t uiSize = apFile->m_actualChunkSize;
-                if (uiSize) {
-                    uint32_t uiCount = uiSize / sizeof(uint32_t);
-                    MemoryManager::AutoScrapBuffer buffer(uiSize, 8);
-                    uint32_t* buf = static_cast<uint32_t*>(buffer.pPtr);
-                    apFile->GetChunkData(buf, uiCount * sizeof(uint32_t));
+                uint32_t uichunkSize = apFile->m_actualChunkSize;
+                if (uichunkSize) {
+                    uint32_t uicount = uichunkSize / sizeof(uint32_t);
+                    MemoryManager::AutoScrapBuffer buf(uichunkSize, 8);
+                    uint32_t* pfootstepIDA = static_cast<uint32_t*>(buf.pPtr);
+                    apFile->GetChunkData(pfootstepIDA, uicount * sizeof(uint32_t));
                     for (uint32_t i = 0; i < 5; ++i) {
                         EntriesA[i].Clear();
                         EntriesA[i].SetAllocSize(uistepCountsA[i]);
                         for (uint32_t j = 0; j < uistepCountsA[i]; ++j) {
-                            BGSFootstep* plocalStep = reinterpret_cast<BGSFootstep*>(static_cast<uintptr_t>(buf[--uiCount]));
+                            BGSFootstep* plocalStep = reinterpret_cast<BGSFootstep*>(static_cast<uintptr_t>(pfootstepIDA[--uicount]));
                             if (plocalStep) {
                                 EntriesA[i].Add(plocalStep);
                             }

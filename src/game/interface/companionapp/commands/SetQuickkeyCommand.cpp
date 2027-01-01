@@ -158,8 +158,8 @@ public:
 void SetQuickkeyCommand::Init(Json::Value& arParams)
 {
     uiItemHandleId = arParams[0u].asUInt();
-    for (uint32_t i = 0; i < arParams[1u].size(); ++i) {
-        StackIds.Add(arParams[1u][i].asUInt());
+    for (uint32_t index = 0; index < arParams[1u].size(); ++index) {
+        StackIds.Add(arParams[1u][index].asUInt());
     }
     iQuickkeySlot = arParams[2u].asInt();
     uiInventoryVersion = arParams[3u].asUInt();
@@ -205,28 +205,28 @@ void* PipboyCommandResult_ctor(void* memory, uint32_t id, bool ok, uint32_t extr
 
 void* SetQuickkeyCommand_DoValidate(SetQuickkeyCommand* self)
 {
-    bool ok = self->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->key);
-    if (ok)
+    bool bisValid = self->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->key);
+    if (bisValid)
     {
         if (BGSInventoryInterface_IsValidHandle(self->uiItemHandleId))
         {
             void* pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->uiItemHandleId);
-            for (uint32_t uiindex = 0; uiindex < self->StackIds_iSize && ok; ++uiindex)
+            for (uint32_t uiindex = 0; uiindex < self->StackIds_iSize && bisValid; ++uiindex)
             {
                 uint32_t* thresholds = self->StackIds_pBuffer;
-                ok = BGSInventoryItem_GetStackCount(pitem) > thresholds[uiindex];
+                bisValid = BGSInventoryItem_GetStackCount(pitem) > thresholds[uiindex];
             }
         }
         else
         {
-            ok = false;
+            bisValid = false;
         }
     }
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
     if (memory)
-        return PipboyCommandResult_ctor(memory, self->uiId, ok, 0);
+        return PipboyCommandResult_ctor(memory, self->uiId, bisValid, 0);
     return memory;
 }
 }   // namespace ns_SetQuickkeyCommand_DoValidate

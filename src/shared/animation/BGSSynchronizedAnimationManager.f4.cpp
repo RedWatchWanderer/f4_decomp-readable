@@ -496,25 +496,25 @@ BGSSynchronizedAnimationInstance::~BGSSynchronizedAnimationInstance()
     }
 
     bool bFound = false;
-    for (uint32_t i = 0; i < CurSceneCharactersA.size && !bFound; ++i)
+    for (uint32_t ui = 0; ui < CurSceneCharactersA.size && !bFound; ++ui)
     {
         NiPointer<TESObjectREFR> sprefr;
-        RefrHandleManager::GetSmartPointer(CurSceneCharactersA[i].hRef, sprefr);
+        RefrHandleManager::GetSmartPointer(CurSceneCharactersA[ui].hRef, sprefr);
         if (sprefr)
         {
-            Actor* pActor = sprefr->cFormType == ACHR_ID ? static_cast<Actor*>(sprefr.m_pObject) : 0;
-            if (pActor && pActor->IsDead(false))
+            Actor* ppotentialDeadActor = sprefr->cFormType == ACHR_ID ? static_cast<Actor*>(sprefr.m_pObject) : 0;
+            if (ppotentialDeadActor && ppotentialDeadActor->IsDead(false))
             {
                 for (uint32_t j = 0; j < CurSceneCharactersA.size && !bFound; ++j)
-                    bFound = pActor->hMyKiller.iBits != BSUntypedPointerHandle_21_5_hNull.iBits && pActor->hMyKiller.iBits == CurSceneCharactersA[j].hRef.iBits;
+                    bFound = ppotentialDeadActor->hMyKiller.iBits != BSUntypedPointerHandle_21_5_hNull.iBits && ppotentialDeadActor->hMyKiller.iBits == CurSceneCharactersA[j].hRef.iBits;
             }
         }
     }
 
-    for (uint32_t i = 0; i < CurSceneCharactersA.size; ++i)
+    for (uint32_t ui = 0; ui < CurSceneCharactersA.size; ++ui)
     {
         NiPointer<TESObjectREFR> sprefr;
-        RefrHandleManager::GetSmartPointer(CurSceneCharactersA[i].hRef, sprefr);
+        RefrHandleManager::GetSmartPointer(CurSceneCharactersA[ui].hRef, sprefr);
         if (sprefr)
         {
             Actor* pActor = sprefr->cFormType == ACHR_ID ? static_cast<Actor*>(sprefr.m_pObject) : 0;
@@ -525,7 +525,7 @@ BGSSynchronizedAnimationInstance::~BGSSynchronizedAnimationInstance()
                     if (!pActor->ShouldBeRagdolled())
                         pActor->uiFlags |= 0x40;
                 }
-                else if (!CurSceneCharactersA[i].unk144 && !pActor->ShouldBeRagdolled())
+                else if (!CurSceneCharactersA[ui].unk144 && !pActor->ShouldBeRagdolled())
                 {
                     TESActionData actionData(ActionInput::ACTIONPRIORITY(2), sprefr, AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState(), 0, 0.0f);
                     actionData.DoIt();
@@ -778,16 +778,16 @@ bool BGSSynchronizedAnimationInstance::AddCharactersToScene() {
       }
       actor->actorState |= 1u << 21;
       if (&character != pLeadCharacter) {
-        bhkCharacterController *controller = actor->GetCharController();
-        if (controller) {
+        bhkCharacterController *pcon = actor->GetCharController();
+        if (pcon) {
           {
-            WorldLock next(bhkNPCollisionObject_GetWorld(controller));
+            WorldLock next(bhkNPCollisionObject_GetWorld(pcon));
             currentWorld.Take(next);
           }
-          CFilter cfilter = controller->GetCollisionFilterInfo();
+          CFilter cfilter = pcon->GetCollisionFilterInfo();
           cfilter.uiFilter = (cfilter.uiFilter & 0xffff) |
                              (pLeadCharacter->uiStoredCollisionGroup << 16);
-          controller->methods->setFilter(controller, cfilter.uiFilter);
+          pcon->methods->setFilter(pcon, cfilter.uiFilter);
         }
       }
     }
@@ -988,7 +988,7 @@ public:
 bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(ObjectRefHandle ahRefr, bool abRemoveFromScene)
 {
     bool bFound = false;
-    Actor* pActorToRevert = 0;
+    Actor* pactor = 0;
     {
         BSAutoReadLock kLock(&CharacterALock);
         for (CharacterArray::iterator it = CurSceneCharactersA.begin(), itEnd = CurSceneCharactersA.end(); it != itEnd; ++it)
@@ -1001,7 +1001,7 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(ObjectRefHandle ahR
                     NiPointer<TESObjectREFR> sprefr;
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it->hRefr, sprefr);
                     if (sprefr && sprefr->cFormType == ACHR_ID)
-                        pActorToRevert = reinterpret_cast<Actor*>(sprefr.m_pObject);
+                        pactor = reinterpret_cast<Actor*>(sprefr.m_pObject);
                     it->bRemoved = true;
                     it->bNeedsRevert = true;
                 }
@@ -1009,10 +1009,10 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(ObjectRefHandle ahR
             }
         }
     }
-    if (pActorToRevert)
+    if (pactor)
     {
         BSAutoWriteLock kLock(&CharacterALock);
-        RevertActorForSyncAnim(*pActorToRevert);
+        RevertActorForSyncAnim(*pactor);
     }
     return bFound;
 }
@@ -1204,9 +1204,9 @@ void BGSSynchronizedAnimationInstance::GetCharacters(BSScrapArray<Unknown_Handle
 {
     BSAutoLock<BSReadWriteLock, BSReadLockPolicy> guard(CharacterALock);
     for (auto& character : CurSceneCharactersA) {
-        Unknown_Handle hRefr = character.hRefr;
-        if (arCharacterArray.GetItemIndex(hRefr) == (uint32_t)-1) {
-            arCharacterArray.Add(hRefr);
+        Unknown_Handle href = character.hRefr;
+        if (arCharacterArray.GetItemIndex(href) == (uint32_t)-1) {
+            arCharacterArray.Add(href);
         }
     }
 }
@@ -1461,15 +1461,15 @@ void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame
     uint32_t uinumSavedRef;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uinumSavedRef, 4, 4);
     uiNumCharactersInScene = uinumSavedRef;
-    for (uint32_t i = 0; i < uinumSavedRef; ++i) {
+    for (uint32_t ui = 0; ui < uinumSavedRef; ++ui) {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
-        TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID));
+        TESObjectREFR* pref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID));
         char eventName[260];
         BGSLoadGameBuffer_LoadStringA_char(apLoadGameBuffer, eventName);
         bool added = true;
-        if (ref) {
-            added = BGSSynchronizedAnimationInstance_AddCharacter(ref->GetHandle(), BSFixedString(eventName));
+        if (pref) {
+            added = BGSSynchronizedAnimationInstance_AddCharacter(pref->GetHandle(), BSFixedString(eventName));
         }
         uint8_t loaded = 0;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &loaded, 1, 1);
@@ -1485,7 +1485,7 @@ void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame
         BGSSynchronizedAnimationInstance_Revert();
     }
 
-    for (uint32_t i = 0; i < uinumSavedRef; ++i) {
+    for (uint32_t ui = 0; ui < uinumSavedRef; ++ui) {
         uint32_t skipped;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &skipped, 4, 4);
     }
@@ -2046,9 +2046,9 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
         float ftime;
         if (!((GetAnimTransformForCharacter(pLeadCharacter, animTransform, ftime) || fTotalSyncTime <= 0.1f)
             && ftime + 1.0f >= fTotalSyncTime)) {
-            Actor* pActor = spleadRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spleadRef)) : 0;
-            if (pActor)
-                RevertActorForSyncAnim(*pActor);
+            Actor* pactor = spleadRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spleadRef)) : 0;
+            if (pactor)
+                RevertActorForSyncAnim(*pactor);
             pLeadCharacter->bRemovedEarly = true;
             pLeadCharacter = 0;
         } else {
@@ -2150,16 +2150,16 @@ public:
 // src: PC_PDB_2019 0x14080f830
 void BGSSynchronizedAnimationInstance::SetTransformDeltaSource(Actor& arActor, BSTEventSource<BSTransformDeltaEvent>* apSource)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(CharacterALock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(CharacterALock);
     for (CharacterArray::iterator it = CurSceneCharactersA.begin(), end = CurSceneCharactersA.end(); it != end; ++it) {
         if (arActor.GetHandle().uiHandle == it->hRefr.uiHandle) {
             it->Sources.push_back(apSource);
-            bhkCharacterController* pController = arActor.GetCharController();
-            if (pController) {
-                it->uiCollisionFilterInfo = pController->GetCollisionFilterInfo().sGroup;
-                it->uiCharacterState = pController->context.getState();
-                pController->uiUnknown300 &= 0xF9FFFFFF;
-                pController->uiUnknown304 = 6;
+            bhkCharacterController* pcon = arActor.GetCharController();
+            if (pcon) {
+                it->uiCollisionFilterInfo = pcon->GetCollisionFilterInfo().sGroup;
+                it->uiCharacterState = pcon->context.getState();
+                pcon->uiUnknown300 &= 0xF9FFFFFF;
+                pcon->uiUnknown304 = 6;
             }
             break;
         }
@@ -2542,19 +2542,19 @@ static __forceinline Actor *AsActor(TESObjectREFR *ref) {
 // src: PC_PDB_2019 0x140810a10
 bool BGSSynchronizedAnimationManager::HasLineOfSight(const NiPointer<TESObjectREFR> &arRef,
                                                      const NiPointer<TESObjectREFR> &arTargetRef) {
-    Actor *actor = AsActor(arRef.m_pObject);
-    Actor *target = AsActor(arTargetRef.m_pObject);
-    bool clear = false;
-    if (actor && target) {
+    Actor *psource = AsActor(arRef.m_pObject);
+    Actor *ptarget = AsActor(arTargetRef.m_pObject);
+    bool ret = false;
+    if (psource && ptarget) {
         __declspec(align(16)) char shapeBuffer[256];
         hknpSphereShape *sphere =
             new (shapeBuffer) hknpSphereShape(hkVector4f::getZero(), 30.0f * fBS2HkScaleSC_BGSSynchronizedAnimationManager);
         sphere->setMemorySizeAndFlags(0);
 
-        NiPoint3 from = actor->data.Location;
-        NiPoint3 to = target->data.Location;
-        from.z += actor->GetEyeLevel();
-        to.z += target->GetEyeLevel();
+        NiPoint3 from = psource->data.Location;
+        NiPoint3 to = ptarget->data.Location;
+        from.z += psource->GetEyeLevel();
+        to.z += ptarget->GetEyeLevel();
         const float scale = fBS2HkScaleSC_BGSSynchronizedAnimationManager;
         hkVector4f fromHk, toHk;
         fromHk(0) = from.x * scale;
@@ -2568,26 +2568,26 @@ bool BGSSynchronizedAnimationManager::HasLineOfSight(const NiPointer<TESObjectRE
 
         hknpShapeCastQuery shapeCastQuery(sphere, fromHk, toHk);
         shapeCastQuery.m_filterData.m_collisionFilterInfo = 0x60000;
-        TESObjectCELL *cell = target->pParentCell;
+        TESObjectCELL *cell = ptarget->pParentCell;
         if (cell) {
-            bhkWorld *world = TESObjectCELL_GetbhkWorld(cell);
-            if (world) {
+            bhkWorld *pworld = TESObjectCELL_GetbhkWorld(cell);
+            if (pworld) {
                 hknpBSCustomCollisionFilter customFilter(
                     shapeCastQuery.m_filterData.m_collisionFilterInfo.val());
                 shapeCastQuery.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
                 shapeCastQuery.m_filter = &customFilter;
                 hknpAnyHitCollector col;
                 QueryScope scope;
-                bhkWorldReadGuard read(world);
+                bhkWorldReadGuard read(pworld);
                 hkRotationf rot;
                 rot.setIdentity();
-                world->spWorldNP->castShape(shapeCastQuery, rot, &col, 0);
+                pworld->spWorldNP->castShape(shapeCastQuery, rot, &col, 0);
                 hknpCollisionQueryCollector &collector = col;
-                clear = collector.hasHit() != true;
+                ret = collector.hasHit() != true;
             }
         }
     }
-    return clear;
+    return ret;
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_HasLineOfSight
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -2896,24 +2896,24 @@ bool BGSSynchronizedAnimationManager::EvaluateAction(BGSActionData &arData,
   arStartedSyncSync = false;
   const BSFixedString &targetEvent = arData.TargetAnimEvent;
   if (targetEvent.QLength()) {
-    Actor *actor = sourceRef->cFormType == ACHR_ID
+    Actor *pactor = sourceRef->cFormType == ACHR_ID
                        ? static_cast<Actor *>(sourceRef.m_pObject)
                        : 0;
-    Actor *target = arData.spTargetRef->cFormType == ACHR_ID
+    Actor *ptarget = arData.spTargetRef->cFormType == ACHR_ID
                         ? static_cast<Actor *>(arData.spTargetRef.m_pObject)
                         : 0;
-    if (_InterlockedIncrement(&AtomicSyncLock) == 1 && actor && target &&
-        !IsSynchronized(actor) && !IsSynchronized(target) &&
+    if (_InterlockedIncrement(&AtomicSyncLock) == 1 && pactor && ptarget &&
+        !IsSynchronized(pactor) && !IsSynchronized(ptarget) &&
         BGSSynchronizedAnimationManager_HasLineOfSight(this, arData.spRef, arData.spTargetRef)) {
-      actor->bInSyncAnim = true;
-      target->bInSyncAnim = true;
+      pactor->bInSyncAnim = true;
+      ptarget->bInSyncAnim = true;
       BSTSmartPointer_BGSSynchronizedAnimationInstance spsynchScene;
       BGSSynchronizedAnimationManager_CreateSynchronizedAnimationInstance(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, spsynchScene, 2);
       BGSSynchronizedAnimationInstance *instance = spsynchScene.pPtr;
 
-      bool addedSource = BGSSynchronizedAnimationInstance_AddCharacter(instance, href, arData.AnimEvent);
+      bool brefAdded = BGSSynchronizedAnimationInstance_AddCharacter(instance, href, arData.AnimEvent);
       bool addedTarget = BGSSynchronizedAnimationInstance_AddCharacter(instance, htargetRef, targetEvent);
-      if (addedTarget && addedSource) {
+      if (addedTarget && brefAdded) {
         result = instance->AddCharactersToScene();
         if (result) {
           TESActionData targetAction(arData.ePriority, arData.spTargetRef,
@@ -2927,14 +2927,14 @@ bool BGSSynchronizedAnimationManager::EvaluateAction(BGSActionData &arData,
       } else
         result = false;
       if (!result) {
-        if (addedSource)
+        if (brefAdded)
           instance->RemoveCharacter();
         if (addedTarget)
           instance->RemoveCharacter();
         arStartedSyncSync = false;
         result = false;
-        actor->bInSyncAnim = false;
-        target->bInSyncAnim = false;
+        pactor->bInSyncAnim = false;
+        ptarget->bInSyncAnim = false;
       }
     }
     _InterlockedDecrement(&AtomicSyncLock);
@@ -3119,7 +3119,7 @@ public:
 bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObjectREFR> ahRef, BSScrapArray<BSPointerHandle<TESObjectREFR> >& arCharacterArray) const
 {
 	bool bFound = false;
-	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(SynchAnimALock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(SynchAnimALock);
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pIter = CurrentSynchAnimA.begin();
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pEnd = CurrentSynchAnimA.end();
 	for (; pIter != pEnd; ++pIter) {
@@ -3248,7 +3248,7 @@ public:
 // src: PC_PDB_2019 0x140811750
 void BGSSynchronizedAnimationManager::PrintDebugText(IDebugText& arText, BSPointerHandle<TESObjectREFR> ahRef) const
 {
-	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(SynchAnimALock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(SynchAnimALock);
 	if (!CurrentSynchAnimA.IsEmpty() && (ahRef == BSUntypedPointerHandle_21_5_hNull || IsReferenceInSynchronizedScene(ahRef))) {
 		BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pIter = CurrentSynchAnimA.begin();
 		BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pEnd = CurrentSynchAnimA.end();
@@ -3355,7 +3355,7 @@ public:
 bool BGSSynchronizedAnimationManager::PlayerSwitchedBehaviorGraphs(Actor& arPlayer)
 {
 	bool bResult = false;
-	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(SynchAnimALock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(SynchAnimALock);
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::iterator pIter = CurrentSynchAnimA.begin();
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::iterator pEnd = CurrentSynchAnimA.end();
 	for (; pIter != pEnd; ++pIter) {
@@ -3473,7 +3473,7 @@ public:
 // src: PC_PDB_2019 0x1408119e0
 void BGSSynchronizedAnimationManager::FlagActorForEarlyExit(Actor& arActor)
 {
-	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(SynchAnimALock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(SynchAnimALock);
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::iterator pIter = CurrentSynchAnimA.begin();
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::iterator pEnd = CurrentSynchAnimA.end();
 	for (; pIter != pEnd; ++pIter) {
@@ -3823,7 +3823,7 @@ void BGSSynchronizedAnimationManager::RemoveScenesContainingReference(
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef)
 {
     ScopedSyncAnimMemContext kMemContext(0x73);
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(SynchAnimALock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(SynchAnimALock);
     NiPointer<TESObjectREFR> sprefr;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, sprefr);
     if (sprefr)
@@ -3915,7 +3915,7 @@ public:
 bool BGSSynchronizedAnimationManager::DisableSynchronizationForReference(BSPointerHandle<TESObjectREFR> ahRef)
 {
 	bool bFound = false;
-	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(SynchAnimALock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> readLock(SynchAnimALock);
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::iterator pIter = CurrentSynchAnimA.begin();
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::iterator pEnd = CurrentSynchAnimA.end();
 	for (; pIter != pEnd; ++pIter) {
@@ -4041,7 +4041,7 @@ public:
 BSPointerHandle<TESObjectREFR> BGSSynchronizedAnimationManager::GetLeadForSceneContaining(BSPointerHandle<TESObjectREFR> ahRef) const
 {
 	BSPointerHandle<TESObjectREFR> hLead;
-	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(SynchAnimALock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(SynchAnimALock);
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pIter = CurrentSynchAnimA.begin();
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pEnd = CurrentSynchAnimA.end();
 	for (; pIter != pEnd; ++pIter) {
@@ -4177,7 +4177,7 @@ public:
 bool BGSSynchronizedAnimationManager::GetScenesForReference(BSPointerHandle<TESObjectREFR> ahRef, BSScrapArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >& arCurSceneA) const
 {
 	bool bFound = false;
-	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(SynchAnimALock);
+	BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(SynchAnimALock);
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pIter = CurrentSynchAnimA.begin();
 	BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance> >::const_iterator pEnd = CurrentSynchAnimA.end();
 	for (; pIter != pEnd; ++pIter) {
@@ -4255,7 +4255,7 @@ public:
 // src: PC_PDB_2019 0x140812280
 void BGSSynchronizedAnimationManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(SynchAnimALock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(SynchAnimALock);
     unsigned int uisceneSize = uiSize;
     apSaveGameBuffer->SaveData(&uisceneSize, 1, 0);
 
@@ -4618,17 +4618,17 @@ static inline NiQuaternion ParseQuaternion(char *buf) {
 
 // src: PC_PDB_2019 0x140812ca0
 SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFile, unsigned auiVersion, bool abAdd) {
-  SyncData *readData = abAdd ? 0 : new SyncData;
+  SyncData *psyncData = abAdd ? 0 : new SyncData;
   SubgraphIdentifier subgraphID;
-  char buf[0x400];
+  char readData[0x400];
   if (auiVersion == 2) {
-    arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-    BSStringUtilities::Rstrip(buf);
+    arSyncAnimDataFile.GetLine(readData, 0x400, 10);
+    BSStringUtilities::Rstrip(readData);
     RawId tmp;
-    subgraphID.ulIdentifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(buf, 0, 10))->ulIdentifier;
+    subgraphID.ulIdentifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(readData, 0, 10))->ulIdentifier;
   }
-  arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-  unsigned count = atoi(buf);
+  arSyncAnimDataFile.GetLine(readData, 0x400, 10);
+  unsigned count = atoi(readData);
   ScrapArena eventToSceneDataArena;
 
   for (unsigned i = 0; i < count; ++i) {
@@ -4637,19 +4637,19 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
     char eventName2[0x400];
     arSyncAnimDataFile.GetLine(eventName, 0x400, 10);
     BSStringUtilities::Rstrip(eventName);
-    arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-    eventData.uiLinkCRC = (unsigned)_strtoui64(buf, 0, 10);
+    arSyncAnimDataFile.GetLine(readData, 0x400, 10);
+    eventData.uiLinkCRC = (unsigned)_strtoui64(readData, 0, 10);
     if (auiVersion <= 3)
       arSyncAnimDataFile.GetLine(eventName2, 0x400, 10);
-    arSyncAnimDataFile.GetLine(buf, 0x400, 10);
+    arSyncAnimDataFile.GetLine(readData, 0x400, 10);
     NiPoint3 &t = eventData.Offset.m_Translate;
-    t.x = (float)atof(buf);
-    char *p = strchr(buf + 1, ' ');
+    t.x = (float)atof(readData);
+    char *p = strchr(readData + 1, ' ');
     t.y = (float)atof(p);
     t.z = (float)atof(strrchr(p, ' '));
-    arSyncAnimDataFile.GetLine(buf, 0x400, 10);
+    arSyncAnimDataFile.GetLine(readData, 0x400, 10);
     // Q14: Keep the parsed quaternion separate from the doubled components.
-    NiQuaternion quat = ParseQuaternion(buf);
+    NiQuaternion quat = ParseQuaternion(readData);
     float tx = quat.x * 2.0f;
     float ty = quat.y * 2.0f;
     float tz = quat.z * 2.0f;
@@ -4677,15 +4677,15 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
     m[2].v.z = 1.0f - (yy + xx);
     m[2].v.w = 0.0f;
     if (auiVersion <= 3) {
-      arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-      arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-      arSyncAnimDataFile.GetLine(buf, 0x400, 10);
+      arSyncAnimDataFile.GetLine(readData, 0x400, 10);
+      arSyncAnimDataFile.GetLine(readData, 0x400, 10);
+      arSyncAnimDataFile.GetLine(readData, 0x400, 10);
     }
 
     BSFixedString eventNameFS(eventName);
     EventTuple tuple(eventNameFS, eventData);
-    if (readData)
-      readData->EventToSceneDataM.push_back(static_cast<EventTuple &&>(tuple));
+    if (psyncData)
+      psyncData->EventToSceneDataM.push_back(static_cast<EventTuple &&>(tuple));
     else
       eventToSceneDataArena.push_back(static_cast<EventTuple &&>(tuple));
   }
@@ -4693,19 +4693,19 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
     if (abAdd)
       BGSSynchronizedAnimationManager_AddSyncAnimData(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, subgraphID, eventToSceneDataArena, 0);
   } else if (auiVersion >= 3) {
-    arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-    BSStringUtilities::Rstrip(buf);
-    int n = atoi(buf);
+    arSyncAnimDataFile.GetLine(readData, 0x400, 10);
+    BSStringUtilities::Rstrip(readData);
+    int n = atoi(readData);
     unsigned crc = 0;
     for (int i = 0; i < n; ++i) {
-      arSyncAnimDataFile.GetLine(buf, 0x400, 10);
-      BSStringUtilities::Rstrip(buf);
+      arSyncAnimDataFile.GetLine(readData, 0x400, 10);
+      BSStringUtilities::Rstrip(readData);
       RawId tmp;
-      subgraphID.ulIdentifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(buf, 0, 10))->ulIdentifier;
+      subgraphID.ulIdentifier = SubgraphIdentifier_ctor_uint64(&tmp, _strtoui64(readData, 0, 10))->ulIdentifier;
       crc = BGSSynchronizedAnimationManager_AddSyncAnimData(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, subgraphID, eventToSceneDataArena, crc);
     }
   }
-  return readData;
+  return psyncData;
 }
 }   // namespace ns_ReadSyncAnimDataForSubgraph
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -4856,7 +4856,7 @@ namespace BSSubBehaviorUtils
 // src: PC_PDB_2019 0x140813d80
 bool IsFirstPersonGraph(const Actor& arActor, const SubgraphIdentifier& arGraphIdentifier)
 {
-    bool bFound = false;
+    bool bisFirstPerson = false;
     BehaviorRootArena behaviorRootA;
     if (arActor.pCurrentProcess)
         arActor.pCurrentProcess->GetSubGraphIdleManagerRoots(true, behaviorRootA);
@@ -4870,11 +4870,11 @@ bool IsFirstPersonGraph(const Actor& arActor, const SubgraphIdentifier& arGraphI
     SubgraphIdentifier graphIdentifier;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&graphIdentifier);
     for (BehaviorRootArena::iterator it = behaviorRootA.begin(), itEnd = behaviorRootA.end();
-         it != itEnd && !bFound; ++it) {
-        bFound = BSSubBehaviorUtils::CreateID((*it).QString(), graphIdentifier) &&
+         it != itEnd && !bisFirstPerson; ++it) {
+        bisFirstPerson = BSSubBehaviorUtils::CreateID((*it).QString(), graphIdentifier) &&
                  arGraphIdentifier.ulIdentifier == graphIdentifier.ulIdentifier;
     }
-    return bFound;
+    return bisFirstPerson;
 }
 }   // namespace ns_IsFirstPersonGraph
 
@@ -5542,9 +5542,9 @@ void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::Sce
     ppTail = &pHead;
     if (abFreeMemory) {
         while (this->pAvail) {
-            Page* next = this->pAvail->pNext;
+            Page* pnext = this->pAvail->pNext;
             this->Deallocate(this->pAvail);
-            this->pAvail = next;
+            this->pAvail = pnext;
         }
     }
 }

@@ -128,8 +128,8 @@ NiPSysCollider* NiPSysPlanarCollider::Resolve(float fInitialTime, float& fCollis
                                               unsigned short usCurParticle, const NiPoint3& arPosition) {
     const NiPoint3& velocity = pkData->m_pkParticleInfo[usCurParticle].m_kVelocity;
     bool hit = false;
-    float startDistance = m_kPlane.m_kNormal.Dot(arPosition) - m_kPlane.m_fConstant;
-    if (startDistance < 0.001f && -startDistance < 0.001f) {
+    float fDistToPlane = m_kPlane.m_kNormal.Dot(arPosition) - m_kPlane.m_fConstant;
+    if (fDistToPlane < 0.001f && -fDistToPlane < 0.001f) {
         NiPoint3 delta = arPosition - m_kPosition;
         NiPoint3 u;
         RotateAxis(m_kXAxis, u, m_kRotation);
@@ -149,23 +149,23 @@ NiPSysCollider* NiPSysPlanarCollider::Resolve(float fInitialTime, float& fCollis
         float duration = fCollisionTime - fInitialTime;
         NiPoint3 travel = velocity * duration;
         float normalTravel = m_kPlane.m_kNormal.Dot(travel);
-        float fSum = startDistance + normalTravel;
+        float fSum = fDistToPlane + normalTravel;
         if (fabsf(fSum) < 0.001f)
             fSum = 0.0f;
-        if (fSum * startDistance < 0.0f) {
-            float interval = -(duration * startDistance / normalTravel);
+        if (fSum * fDistToPlane < 0.0f) {
+            float interval = -(duration * fDistToPlane / normalTravel);
             NiPoint3 point = arPosition + velocity * interval;
             // Initialize the rounding tolerance on the first crossing.
             if (!(S2_NiPSysPlanarCollider & 1u)) {
                 S2_NiPSysPlanarCollider |= 1u;
                 sfCollisionEpsilon = powf(2.0f, -21.0f);
             }
-            if ((m_kPlane.m_kNormal.Dot(point) - m_kPlane.m_fConstant) * startDistance < 0.0f) {
-                float largest = fabsf(point.x);
-                if (fabsf(point.y) > largest) largest = fabsf(point.y);
-                if (fabsf(point.z) > largest) largest = fabsf(point.z);
-                NiPoint3 adjustment = m_kPlane.m_kNormal * (sfCollisionEpsilon * largest);
-                if (startDistance < 0.0f)
+            if ((m_kPlane.m_kNormal.Dot(point) - m_kPlane.m_fConstant) * fDistToPlane < 0.0f) {
+                float fMaxValue = fabsf(point.x);
+                if (fabsf(point.y) > fMaxValue) fMaxValue = fabsf(point.y);
+                if (fabsf(point.z) > fMaxValue) fMaxValue = fabsf(point.z);
+                NiPoint3 adjustment = m_kPlane.m_kNormal * (sfCollisionEpsilon * fMaxValue);
+                if (fDistToPlane < 0.0f)
                     point -= adjustment;
                 else
                     point += adjustment;
@@ -190,8 +190,8 @@ NiPSysCollider* NiPSysPlanarCollider::Resolve(float fInitialTime, float& fCollis
             }
         }
     }
-    NiPSysCollider* next = NiPSysCollider::Resolve(fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition);
-    if (next) return next;
+    NiPSysCollider* pkResult = NiPSysCollider::Resolve(fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition);
+    if (pkResult) return pkResult;
     return hit ? this : 0;
 }
 }   // namespace ns_NiPSysPlanarCollider_Resolve

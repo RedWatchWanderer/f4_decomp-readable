@@ -258,9 +258,9 @@ void VirtualMachine::ProcessResumeQueue(float afTimeBudget, unsigned int &aruiSu
   else
     bTimeLeft = BSPrecisionTimer::GetTimer() - uiStartTime <= uiTimeBudget;
   while (bTimeLeft && PendingLatentReturns.size) {
-    PendingLatentReturn *pReturn = PendingLatentReturns.At(PendingLatentReturns.size - 1);
-    if (pReturn)
-      ReturnFromLatent(pReturn->StackID, pReturn->ReturnValue);
+    PendingLatentReturn *pcurPendingReturn = PendingLatentReturns.At(PendingLatentReturns.size - 1);
+    if (pcurPendingReturn)
+      ReturnFromLatent(pcurPendingReturn->StackID, pcurPendingReturn->ReturnValue);
     PendingLatentReturns.PopBack();
     if (bOverstressed)
       bTimeLeft = true;

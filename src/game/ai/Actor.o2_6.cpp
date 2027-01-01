@@ -132,7 +132,7 @@ private:
 
 int Actor::Actor_GetFactionMinorCrime()
 {
-    int result = 0;
+    int ireturnminor = 0;
     BSTSmallArray<TESFaction*, 128> factionsA;
     char* npc = data_pObjectReference;
     BSExtraData* changes = ExtraDataList_GetFactionChangesExtra(spExtraList);
@@ -145,11 +145,11 @@ int Actor::Actor_GetFactionMinorCrime()
     BSTSmallArray<TESFaction*, 128>::iterator last = factionsA.end();
     for (; it != last; ++it) {
         if (*it) {
-            result += (*it)->minorCrime;
+            ireturnminor += (*it)->minorCrime;
         }
     }
     factionsA.Clear();
-    return result;
+    return ireturnminor;
 }
 }   // namespace ns_Actor_GetFactionMinorCrime
 
@@ -229,7 +229,7 @@ private:
 
 int Actor::Actor_GetFactionMajorCrime()
 {
-    int result = 0;
+    int ireturnmajor = 0;
     BSTSmallArray<TESFaction*, 128> factionsA;
     char* npc = data_pObjectReference;
     BSExtraData* changes = ExtraDataList_GetFactionChangesExtra(spExtraList);
@@ -242,11 +242,11 @@ int Actor::Actor_GetFactionMajorCrime()
     BSTSmallArray<TESFaction*, 128>::iterator last = factionsA.end();
     for (; it != last; ++it) {
         if (*it) {
-            result += (*it)->majorCrime;
+            ireturnmajor += (*it)->majorCrime;
         }
     }
     factionsA.Clear();
-    return result;
+    return ireturnmajor;
 }
 }   // namespace ns_Actor_GetFactionMajorCrime
 
@@ -407,17 +407,17 @@ extern void BSTEventSource_FactionRankChange_Event_Notify(void *, const FactionR
 void Actor::SetFactionRank(TESFaction *apFaction, char acRank) {
   if (!apFaction)
     return;
-  ActorBase *base = data_pObjectReference;
-  if (base->actorData.TestFlag(5) &&
-      !base->actorData.GetUsesLeveledTemplate(~0u)) {
-    base->actorData.SetFactionRank(apFaction, acRank);
+  ActorBase *pnpc = data_pObjectReference;
+  if (pnpc->actorData.TestFlag(5) &&
+      !pnpc->actorData.GetUsesLeveledTemplate(~0u)) {
+    pnpc->actorData.SetFactionRank(apFaction, acRank);
   } else {
     table->AddChange(this, 0x80000000u);
     FactionArray factionsA;
     ExtraFactionChanges *pmyExtraList = static_cast<ExtraFactionChanges *>(
         GetFactionChangesExtraData(spExtraList));
     if (pmyExtraList) {
-      FactionUtil_IntegrateFactionArrays(factionsA, base->FactionsA, pmyExtraList->FactionChangesA);
+      FactionUtil_IntegrateFactionArrays(factionsA, pnpc->FactionsA, pmyExtraList->FactionChangesA);
     } else {
       spExtraList->AddFactionChangesExtra();
       pmyExtraList = static_cast<ExtraFactionChanges *>(

@@ -5424,24 +5424,24 @@ void BSTScatterTableBase_Rehash_BSTSet(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -5485,24 +5485,24 @@ void BSTScatterTableBase_Rehash_BSTTuple3(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -5561,19 +5561,19 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_PowerUtils_GridConnection()
 {
     uint32_t uioldsize = uiSize;
     BSTScatterTableEntry* poldTable = pTable;
-    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
+    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     EnsureMemoryManager();
     BSTScatterTableEntry* newEntries = static_cast<BSTScatterTableEntry*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
-    uiSize = newCapacity;
-    uiFree = newCapacity;
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = newEntries;
-    uiLastFree = newCapacity;
+    uiLastFree = uinewsize;
     if (newEntries)
     {
         BSTScatterTableEntry* slot = newEntries;
-        for (uint32_t remaining = newCapacity; remaining; --remaining)
+        for (uint32_t remaining = uinewsize; remaining; --remaining)
         {
             slot->pNext = 0;
             ++slot;
@@ -5783,9 +5783,9 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_BSTSet(BSTScatter
 {
     BSTScatterTableEntry* entry = aWhere->pCurr;
     if (entry) {
-        BSTScatterTableEntry* link = entry->pNext;
-        if (link) {
-            if (link == table->pTerminator) {
+        BSTScatterTableEntry* pfree = entry->pNext;
+        if (pfree) {
+            if (pfree == table->pTerminator) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, entry->Key, 0);
                 BSTScatterTableEntry* pprev = &table->pTable[(table->uiSize - 1) & hash];
@@ -5794,16 +5794,16 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_BSTSet(BSTScatter
                         pprev = pprev->pNext;
                     pprev->pNext = table->pTerminator;
                 }
-                link = entry;
+                pfree = entry;
                 ++entry;
             } else {
-                entry->Key = link->Key;
-                entry->Value = link->Value;
-                entry->pNext = link->pNext;
-                if (link < entry)
+                entry->Key = pfree->Key;
+                entry->Value = pfree->Value;
+                entry->pNext = pfree->pNext;
+                if (pfree < entry)
                     ++entry;
             }
-            link->pNext = 0;
+            pfree->pNext = 0;
             ++table->uiFree;
         }
         while (IsEmpty(entry, aWhere->pEnd))
@@ -6116,21 +6116,21 @@ void BSTBTreePolicy_HandleUnderflow_TESObjectREFR(SearchTree* tree, BSTBTreePoli
 void BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(SearchTree* tree, BSTBTreePolicy_Node* apNode, BSTBTreePolicy_Node* apNextNode,
                     uint32_t* aruiHeightModified, uint32_t auiRight)
 {
-    const uint32_t newCount = apNextNode->uiUsedEntries - 1;
-    BSTBTreePolicy_Node* child = apNextNode->pNodes[newCount + 1];
-    if (child)
+    const uint32_t uientry = apNextNode->uiUsedEntries - 1;
+    BSTBTreePolicy_Node* pnextNode = apNextNode->pNodes[uientry + 1];
+    if (pnextNode)
     {
-        BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(tree, apNode, child, aruiHeightModified, auiRight);
+        BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(tree, apNode, pnextNode, aruiHeightModified, auiRight);
         if (*aruiHeightModified)
-            return BSTBTreePolicy_HandleUnderflow_TESObjectREFR(tree, apNextNode, child, aruiHeightModified, apNextNode->uiUsedEntries);
+            return BSTBTreePolicy_HandleUnderflow_TESObjectREFR(tree, apNextNode, pnextNode, aruiHeightModified, apNextNode->uiUsedEntries);
     }
     else
     {
-        apNextNode->pNodes[newCount + 1] = apNode->pNodes[auiRight + 1];
-        memcpy_s(&apNode->Entries[auiRight], sizeof(TreeEntry), &apNextNode->Entries[newCount], sizeof(TreeEntry));
-        memcpy_s(&apNode->pNodes[1] + auiRight, sizeof(BSTBTreePolicy_Node*), &apNextNode->pNodes[1] + newCount, sizeof(BSTBTreePolicy_Node*));
-        apNextNode->uiUsedEntries = newCount;
-        *aruiHeightModified = newCount < 3;
+        apNextNode->pNodes[uientry + 1] = apNode->pNodes[auiRight + 1];
+        memcpy_s(&apNode->Entries[auiRight], sizeof(TreeEntry), &apNextNode->Entries[uientry], sizeof(TreeEntry));
+        memcpy_s(&apNode->pNodes[1] + auiRight, sizeof(BSTBTreePolicy_Node*), &apNextNode->pNodes[1] + uientry, sizeof(BSTBTreePolicy_Node*));
+        apNextNode->uiUsedEntries = uientry;
+        *aruiHeightModified = uientry < 3;
     }
 }
 }   // namespace ns_BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR
@@ -6789,10 +6789,10 @@ void* BSTObjectArena_Reserve_PowerUtils(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0xc;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_PowerUtils
 
@@ -7308,24 +7308,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_SetSize
 
@@ -7343,24 +7343,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_SetSize
 
@@ -7392,25 +7392,25 @@ struct BSTArray_hknpShape_ptr
 
 bool BSTArray_hknpShape_ptr::BSTArray_hknpShape_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool resized = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Clear();
     }
     else if (aiNewSize == iSize)
     {
-        resized = aiNewSize == iSize;
+        bres = aiNewSize == iSize;
     }
     else if (aiNewSize > storage.iAllocSize)
     {
-        resized = storage.iAllocSize == 0
+        bres = storage.iAllocSize == 0
             ? BSTArrayHeapAllocator_Allocate(&storage, aiNewSize, sizeof(void*))
             : BSTArrayHeapAllocator_Reallocate(&storage, aiNewSize, iSize, 0, 0, sizeof(void*));
     }
 
-    if (resized)
+    if (bres)
         iSize = aiNewSize;
-    return resized;
+    return bres;
 }
 }   // namespace ns_BSTArray_hknpShape_BSTArrayHeapAllocator_SetSize
 
@@ -7431,24 +7431,24 @@ struct BSTTupleTESBoundObjectUintArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSTTupleTESBoundObjectUintArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSTTuple_TESBoundObject
 
@@ -7483,31 +7483,31 @@ struct BSTArray_PowerUtils_GridSaveLoadData : public BSTArrayHeapAllocator {
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x14024cd50
 bool BSTArray_PowerUtils_GridSaveLoadData::SetSize(uint32_t aiNewSize) {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             iSize = 0;
         }
     } else if (aiNewSize == iSize) {
-        bResult = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Elem));
             } else {
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem));
             }
-            if (bResult) {
+            if (bres) {
                 ConstructRange(iSize, aiNewSize - iSize);
             }
         } else if (aiNewSize >= iSize) {
             ConstructRange(iSize, aiNewSize - iSize);
         }
     }
-    if (bResult) {
+    if (bres) {
         iSize = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_PowerUtils_GridSaveLoadData_BSTArrayHeapAllocator_SetSize
 
@@ -11002,16 +11002,16 @@ namespace Workshop
 // src: PC_PDB_2019 0x1402512e0
 void Workshop::GroundIntersectCollector::addHit(const hknpCollisionResult& arHit)
 {
-    TESObjectREFR* ref = TESHavokUtilities_FindBodyIdRef(*pPhysicsWorld, arHit.m_hitBodyInfo_m_bodyId);
+    TESObjectREFR* pdetectRefr = TESHavokUtilities_FindBodyIdRef(*pPhysicsWorld, arHit.m_hitBodyInfo_m_bodyId);
     BSPointerHandle_TESObjectREFR handle;
-    const BSPointerHandle_TESObjectREFR& refHandle = *TESObjectREFR_GetHandle(ref, &handle);
+    const BSPointerHandle_TESObjectREFR& refHandle = *TESObjectREFR_GetHandle(pdetectRefr, &handle);
     uint32_t found = (uint32_t)-1;
     for (uint32_t i = 0; i < Workshop_MovingStackedItemsA_iSize && found == (uint32_t)-1; ++i)
     {
         if (Workshop_MovingStackedItemsA[i].handle.iBits == refHandle.iBits)
             found = i;
     }
-    if (!ref || (ref != pIgnore && ref != TESObjectREFR_pPlayerRefr && found >= 0xffffffffu))
+    if (!pdetectRefr || (pdetectRefr != pIgnore && pdetectRefr != TESObjectREFR_pPlayerRefr && found >= 0xffffffffu))
         hknpAnyHitCollector::hknpAnyHitCollector_addHit(arHit);
 }
 }   // namespace ns_Workshop_GroundIntersectCollector_addHit
@@ -11448,9 +11448,9 @@ extern "C" void BSTArray_ForEach_lambda_a0bd3c64(BSTArrayHeapAllocator& parents,
 // src: PC_PDB_2019 0x140251440
 void Workshop::hknpClosestConnectPointCollector::addHit(hknpCollisionResult const& arHit)
 {
-    int hitCount = getNumHits();
+    int ihitCount = getNumHits();
     hknpUniqueBodyIdHitCollector::addHit(arHit);
-    if (getNumHits() <= hitCount)
+    if (getNumHits() <= ihitCount)
         return;
 
     hknpBodyId hitBodyId = arHit.m_hitBodyInfo.m_bodyId;
@@ -13099,13 +13099,13 @@ public:
 // src: PC_PDB_2019 0x140252f70
 hknpCapsuleShape* hknpCapsuleShape::createInPlace(const hkVector4f& posA, const hkVector4f& posB, float radius, unsigned char* buffer, int bufferSize)
 {
-    hknpCapsuleShape* shape = new (buffer) hknpCapsuleShape(posA, posB, radius);
+    hknpCapsuleShape* capsule = new (buffer) hknpCapsuleShape(posA, posB, radius);
     long expected;
     do
     {
-        expected = shape->m_refAndSize;
-    } while (_InterlockedCompareExchange((long*)&shape->m_refAndSize, expected & 0xffff, expected) != expected);
-    return shape;
+        expected = capsule->m_refAndSize;
+    } while (_InterlockedCompareExchange((long*)&capsule->m_refAndSize, expected & 0xffff, expected) != expected);
+    return capsule;
 }
 }   // namespace ns_hknpCapsuleShape_createInPlace
 

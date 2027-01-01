@@ -895,13 +895,13 @@ namespace GameScript { namespace {
 // src: PC_PDB_2019 0x141387360
 bool mem_Actor_HasPerk(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, BGSPerk* arg1)
 {
-    bool hasPerk = false;
+    bool bretVal = false;
     if (arg1) {
-        hasPerk = apSelf->GetPerkRank(arg1) != 0;
+        bretVal = apSelf->GetPerkRank(arg1) != 0;
     } else {
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("HasPerk called with invalid Perk"), auiStackID, 2);
     }
-    return hasPerk;
+    return bretVal;
 }
 
 }
@@ -2656,15 +2656,15 @@ bool GameScript_mem_Actor_HasAssociation(BSScript::IVirtualMachine* apVM, unsign
     bool bResult = false;
     if (arg1)
     {
-        TESNPC* pSelfBase = static_cast<TESNPC*>(apSelf->GetActorBase());
+        TESNPC* pselfNPC = static_cast<TESNPC*>(apSelf->GetActorBase());
         if (arg2)
         {
-            const BGSRelationship* prelationship = BGSRelationship::GetRelationship(pSelfBase, static_cast<TESNPC*>(arg2->GetActorBase()));
+            const BGSRelationship* prelationship = BGSRelationship::GetRelationship(pselfNPC, static_cast<TESNPC*>(arg2->GetActorBase()));
             bResult = prelationship && arg1 == prelationship->pAssocType;
         }
         else
         {
-            bResult = pSelfBase->HasAssociationType(arg1);
+            bResult = pselfNPC->HasAssociationType(arg1);
         }
     }
     else
@@ -3273,13 +3273,13 @@ void KillHelper(Actor* apSelf, Actor* apKiller, bool abSendEvent, BSScript::IVir
     BGSBodyPartData* pbodyPartData = apSelf->GetBodyPartData();
     if (pbodyPartData)
     {
-        BGSBodyPart* pPart = pbodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO);
-        if (pPart && (pPart->Data_cFlags & 8) && (pPart->Data_cFlags & 0x40) && !apSelf->IsDeferredKill())
+        BGSBodyPart* pbodyPart = pbodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO);
+        if (pbodyPart && (pbodyPart->Data_cFlags & 8) && (pbodyPart->Data_cFlags & 0x40) && !apSelf->IsDeferredKill())
         {
-            ActorValueInfo* pActorValue = pPart->pActorValue;
+            ActorValueInfo* plimbCondition = pbodyPart->pActorValue;
             BGSObjectInstance source(0, 0);
             HitData hitData;
-            apSelf->avOwner.ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *pActorValue, apSelf->avOwner.GetActorValue(*pActorValue));
+            apSelf->avOwner.ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *plimbCondition, apSelf->avOwner.GetActorValue(*plimbCondition));
             hitData.uiFlags |= HitData_Flag::HD_EXPLODE_LIMB;
             hitData.eDamageLimb = 0;
             apSelf->DismemberLimbs(hitData, source, BGSBodyPartDefs::CAUSE_OF_DEATH_EXPLOSION, false, false, false);
@@ -4130,21 +4130,21 @@ namespace GameScript
         // src: PC_PDB_2019 0x141389f30
         bool latentMem_Actor_MoveToPackageLocation(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf)
         {
-            bool bResult = true;
-            bool bIsPlayer = apSelf == TESObjectREFR_pPlayerRefr;
+            bool bretVal = true;
+            bool bisPlayer = apSelf == TESObjectREFR_pPlayerRefr;
             bool bReturnNone = true;
             if (!apSelf->CanBeMoved())
             {
                 LogFormError(apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
-            else if (bIsPlayer && apSelf->IsDead(false))
+            else if (bisPlayer && apSelf->IsDead(false))
             {
                 apVM->PostErrorToLogger("Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::kError);
             }
             else
             {
                 BSTSmartPointer<DelayFunctor> spFunctor(new MoveToPackLocFunctor(apSelf->GetActorHandle(), apVM, auiStackID));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                bretVal = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
                 bReturnNone = false;
             }
             if (bReturnNone)
@@ -4157,7 +4157,7 @@ namespace GameScript
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
             }
-            return bResult;
+            return bretVal;
         }
     }
 }
@@ -5166,11 +5166,11 @@ void mem_Actor_SetRelationshipRank(BSScript::IVirtualMachine* apVM, unsigned int
         TESActorBase* pSelfBase = apSelf->GetActorBase();
         TESActorBase* pOtherBase = arg1->GetActorBase();
         TESNPC* pplayer = pPlayer_2->GetNPC();
-        Actor* pNonPlayer = 0;
+        Actor* pfriend = 0;
         if (pSelfBase == pplayer)
-            pNonPlayer = arg1->cFormType == ACHR_ID ? arg1 : 0;
+            pfriend = arg1->cFormType == ACHR_ID ? arg1 : 0;
         else if (pOtherBase == pplayer)
-            pNonPlayer = apSelf->cFormType == ACHR_ID ? apSelf : 0;
+            pfriend = apSelf->cFormType == ACHR_ID ? apSelf : 0;
 
         if (pSelfBase && pOtherBase)
         {
@@ -5178,12 +5178,12 @@ void mem_Actor_SetRelationshipRank(BSScript::IVirtualMachine* apVM, unsigned int
             TESNPC* pOtherNPC = static_cast<TESNPC*>(pOtherBase);
             BGSRelationship::RELATIONSHIP_LEVEL eoldlevel = BGSRelationship::GetRelationshipLevel(pSelfNPC, pOtherNPC);
             BGSRelationship::RELATIONSHIP_LEVEL elevel = BGSRelationship::NumericValueToRelationship(arg2);
-            if (pNonPlayer)
+            if (pfriend)
             {
                 if (eoldlevel < BGSRelationship::ACQUAINTANCE)
-                    pNonPlayer->AddRemoveRelationsonOwnershipFactionsToPlayer(false, eoldlevel);
+                    pfriend->AddRemoveRelationsonOwnershipFactionsToPlayer(false, eoldlevel);
                 if (elevel < BGSRelationship::ACQUAINTANCE)
-                    pNonPlayer->AddRemoveRelationsonOwnershipFactionsToPlayer(true, elevel);
+                    pfriend->AddRemoveRelationsonOwnershipFactionsToPlayer(true, elevel);
             }
             BGSRelationship::SetRelationshipLevel(pSelfNPC, pOtherNPC, elevel);
             apSelf->ClearCachedFactionFightReaction(arg1);
@@ -7169,16 +7169,16 @@ public:
 // src: PC_PDB_2019 0x14138c4e0
 bool GameScript_mem_Actor_WouldBeStealing(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, TESObjectREFR* arg1)
 {
-    bool bResult = false;
+    bool bretVal = false;
     if (arg1)
     {
-        bResult = !arg1->IsAnOwner(apSelf, true, false);
+        bretVal = !arg1->IsAnOwner(apSelf, true, false);
     }
     else
     {
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot check stealing on a none ref"), auiStackID, BSScript::Severity_Error);
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_GameScript_mem_Actor_WouldBeStealing
 
@@ -11626,8 +11626,8 @@ public:
         if (uiCount != 0) {
             BSTSmartPointer<Array> pnewArray;
             if (arVM.CreateArray(QTypeInfo(arVM), uiCount, pnewArray) && pnewArray.get()) {
-                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
-                    pnewArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
+                for (uint32_t uicurElement = 0; uicurElement < arsNewArray.size; ++uicurElement) {
+                    pnewArray->ElementsA[uicurElement] = TypeTraits<T>::CreateVarFromValue(arsNewArray[uicurElement], arVM);
                 }
                 kArrayVar.FromArray(pnewArray);
             }

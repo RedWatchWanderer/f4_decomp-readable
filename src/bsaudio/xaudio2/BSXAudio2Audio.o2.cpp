@@ -44,10 +44,10 @@ uint32_t ScrapArray::Add(const XAUDIO2_SEND_DESCRIPTOR& aValue)
 {
     uint32_t capacity = this->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(XAUDIO2_SEND_DESCRIPTOR));
-    if (index != 0xffffffff)
-        new (data + index) XAUDIO2_SEND_DESCRIPTOR(aValue);
-    return index;
+    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(XAUDIO2_SEND_DESCRIPTOR));
+    if (iindex != 0xffffffff)
+        new (data + iindex) XAUDIO2_SEND_DESCRIPTOR(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Add
 

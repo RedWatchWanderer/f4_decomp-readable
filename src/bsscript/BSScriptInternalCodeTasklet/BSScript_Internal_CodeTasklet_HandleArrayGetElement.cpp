@@ -303,16 +303,16 @@ void BSScript::Internal::CodeTasklet::HandleArrayGetElement(BSBitReader& arArgSt
     __declspec(align(4)) ByteCode::Argument arrayArg;
     __declspec(align(4)) ByteCode::Argument indexArg;
 
-    bool bOK;
+    bool bargsValid;
     if (ByteCode::Argument::ReadBitStream(destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount))
-        bOK = true;
+        bargsValid = true;
     else
-        bOK = false;
-    bOK = ByteCode::Argument::ReadBitStream(arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
-    bOK = ByteCode::Argument::ReadBitStream(indexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
+        bargsValid = false;
+    bargsValid = ByteCode::Argument::ReadBitStream(arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(indexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable indexVar;
-    if (bOK && ConvertArgument(indexArg, indexVar))
+    if (bargsValid && ConvertArgument(indexArg, indexVar))
     {
         if (TypeInfo(TypeInfo::INT) != indexVar.GetType())
         {

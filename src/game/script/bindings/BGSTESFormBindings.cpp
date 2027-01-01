@@ -858,11 +858,11 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
     if (self->ArrayOfForms_iSize > 0) {
         do {
             void** arr = self->ArrayOfForms_pBuffer;
-            Sub* sub = static_cast<Sub*>(arr[i]);
-            if (sub != nullptr && sub->unk1a == 4) {
+            Sub* pform = static_cast<Sub*>(arr[i]);
+            if (pform != nullptr && pform->unk1a == 4) {
                 void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
                 if (r != nullptr) {
-                    *static_cast<void**>(r) = sub;
+                    *static_cast<void**>(r) = pform;
                 }
             }
             ++i;
@@ -1436,9 +1436,9 @@ Item* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(ItemSourc
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings_2(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item);
+    Item* self = BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -1788,9 +1788,9 @@ void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* next = list->pAvail->pNext;
+            BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }

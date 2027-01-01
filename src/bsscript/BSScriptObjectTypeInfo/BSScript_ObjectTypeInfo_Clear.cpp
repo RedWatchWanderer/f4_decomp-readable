@@ -497,58 +497,58 @@ void ObjectTypeInfo::Clear(bool abForReload)
 
     if (QValid())
     {
-        UnlinkedNativeFunction* pUnlinkedFunctions = 0;
+        UnlinkedNativeFunction* punlinkedNativeList = 0;
 
-        for (UserFlagInfo* pUserFlag = QUserFlags(), *pEndUserFlags = pUserFlag + uiUserFlagCount; pUserFlag < pEndUserFlags; ++pUserFlag)
-            pUserFlag->~UserFlagInfo();
+        for (UserFlagInfo* pflag = QUserFlags(), *pEndUserFlags = pflag + uiUserFlagCount; pflag < pEndUserFlags; ++pflag)
+            pflag->~UserFlagInfo();
 
-        for (VariableInfo* pVariable = QVariables(), *pEndVariables = pVariable + uiVariableCount; pVariable < pEndVariables; ++pVariable)
-            pVariable->~VariableInfo();
+        for (VariableInfo* pvar = QVariables(), *pEndVariables = pvar + uiVariableCount; pvar < pEndVariables; ++pvar)
+            pvar->~VariableInfo();
 
-        for (InitialValueInfo* pInitialValue = QInitialValues(), *pEndInitialValues = pInitialValue + uiInitialValueCount; pInitialValue < pEndInitialValues; ++pInitialValue)
-            pInitialValue->~InitialValueInfo();
+        for (InitialValueInfo* piv = QInitialValues(), *pEndInitialValues = piv + uiInitialValueCount; piv < pEndInitialValues; ++piv)
+            piv->~InitialValueInfo();
 
-        for (PropertyInfo* pProperty = QProperties(), *pEndProperties = pProperty + uiPropertyCount; pProperty < pEndProperties; ++pProperty)
-            pProperty->~PropertyInfo();
+        for (PropertyInfo* pprop = QProperties(), *pEndProperties = pprop + uiPropertyCount; pprop < pEndProperties; ++pprop)
+            pprop->~PropertyInfo();
 
-        for (BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* pStaticFunction = QStaticFunctions(),
-             *pEndStaticFunctions = pStaticFunction + uiStaticFunctionCount;
-             pStaticFunction < pEndStaticFunctions; ++pStaticFunction)
+        for (BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* pstatic = QStaticFunctions(),
+             *pend = pstatic + uiStaticFunctionCount;
+             pstatic < pend; ++pstatic)
         {
-            if (abForReload && pStaticFunction->GetPtr()->GetIsNative())
-                pUnlinkedFunctions = new UnlinkedNativeFunction(pUnlinkedFunctions, pStaticFunction->GetPtr());
-            pStaticFunction->~BSTSmartPointer();
+            if (abForReload && pstatic->GetPtr()->GetIsNative())
+                punlinkedNativeList = new UnlinkedNativeFunction(punlinkedNativeList, pstatic->GetPtr());
+            pstatic->~BSTSmartPointer();
         }
 
-        for (BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* pEmptyStateMemberFunction =
+        for (BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* pmember =
                  QEmptyStateMemberFunctions(),
-             *pEndEmptyStateMemberFunctions = pEmptyStateMemberFunction + uiEmptyStateMemberFunctionCount;
-             pEmptyStateMemberFunction < pEndEmptyStateMemberFunctions; ++pEmptyStateMemberFunction)
+             *pend = pmember + uiEmptyStateMemberFunctionCount;
+             pmember < pend; ++pmember)
         {
-            if (abForReload && pEmptyStateMemberFunction->GetPtr()->GetIsNative())
-                pUnlinkedFunctions = new UnlinkedNativeFunction(pUnlinkedFunctions, pEmptyStateMemberFunction->GetPtr());
-            pEmptyStateMemberFunction->~BSTSmartPointer();
+            if (abForReload && pmember->GetPtr()->GetIsNative())
+                punlinkedNativeList = new UnlinkedNativeFunction(punlinkedNativeList, pmember->GetPtr());
+            pmember->~BSTSmartPointer();
         }
 
-        for (NamedStateInfo* pNamedState = QNamedStates(),
-             *pEndNamedStates = pNamedState + uiNamedStateCount;
-             pNamedState < pEndNamedStates; ++pNamedState)
+        for (NamedStateInfo* pstate = QNamedStates(),
+             *pstateEnd = pstate + uiNamedStateCount;
+             pstate < pstateEnd; ++pstate)
         {
-            for (BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* pMemberFunction =
-                     pNamedState->QMemberFunctions(),
-                 *pEndMemberFunctions = pMemberFunction + pNamedState->uiMemberFunctionCount;
-                 pMemberFunction < pEndMemberFunctions; ++pMemberFunction)
+            for (BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>* pfunc =
+                     pstate->QMemberFunctions(),
+                 *pEndMemberFunctions = pfunc + pstate->uiMemberFunctionCount;
+                 pfunc < pEndMemberFunctions; ++pfunc)
             {
-                if (abForReload && pMemberFunction->GetPtr()->GetIsNative())
-                    pUnlinkedFunctions = new UnlinkedNativeFunction(pUnlinkedFunctions, pMemberFunction->GetPtr());
-                pMemberFunction->~BSTSmartPointer();
+                if (abForReload && pfunc->GetPtr()->GetIsNative())
+                    punlinkedNativeList = new UnlinkedNativeFunction(punlinkedNativeList, pfunc->GetPtr());
+                pfunc->~BSTSmartPointer();
             }
-            pNamedState->~NamedStateInfo();
+            pstate->~NamedStateInfo();
         }
 
         void* pAllocatedData = pData; // Q14: a copy of pData for the Deallocate call, kept for the bytes (the PDB lists no such local; Deallocate(pData, false) written straight makes the target DIFFER)
         MemoryManager::Instance().Deallocate(pAllocatedData, false);
-        pData = pUnlinkedFunctions;
+        pData = punlinkedNativeList;
     }
     else if (!abForReload)
     {

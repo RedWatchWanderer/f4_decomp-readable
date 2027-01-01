@@ -254,21 +254,21 @@ int DebugText::Print(const char *apText, float afX, float afY, int aiJustify,
       }
     }
     if (!found) {
-      DebugTextData *data = new (allocate(sizeof(DebugTextData))) DebugTextData;
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(data->pText, apText, 0);
-      data->fX = afX;
-      data->fY = afY;
-      data->iJustify = aiJustify;
-      data->pDrawText = CreateDrawText(apText, afX, afY, aiJustify);
-      SetColor(*data, apColor);
-      sPrintData *record =
+      DebugTextData *dtd = new (allocate(sizeof(DebugTextData))) DebugTextData;
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(dtd->pText, apText, 0);
+      dtd->fX = afX;
+      dtd->fY = afY;
+      dtd->iJustify = aiJustify;
+      dtd->pDrawText = CreateDrawText(apText, afX, afY, aiJustify);
+      SetColor(*dtd, apColor);
+      sPrintData *pd =
           static_cast<sPrintData *>(allocate(sizeof(sPrintData)));
-      record->pTextData = data;
-      record->eType = ::DebugText::DTPT_SPECIFIED;
-      record->iLineNumber = aiLine_num;
-      record->fDie = afDie;
-      record->iFont = aiFont;
-      xPrintData.push_back(record);
+      pd->pTextData = dtd;
+      pd->eType = ::DebugText::DTPT_SPECIFIED;
+      pd->iLineNumber = aiLine_num;
+      pd->fDie = afDie;
+      pd->iFont = aiFont;
+      xPrintData.push_back(pd);
     }
   }
   return 0;

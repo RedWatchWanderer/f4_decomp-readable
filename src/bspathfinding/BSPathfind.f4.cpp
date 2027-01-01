@@ -134,19 +134,19 @@ bool BSPathing::BuildPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
                           const BSTSmartPointer<BSPathingSolution>& aspSolution)
 {
     MemoryContext context;
-    bool bResult = false;
+    bool bpathingResult = false;
     if (aspRequest.ptr && aspSolution.ptr) {
         unsigned int uiTypeID = aspRequest.ptr->GetType();
         IPathBuilderFactoryBase* pBuilder = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase().Get(uiTypeID);
         if (pBuilder) {
-            bResult = pBuilder->BuildPath(aspRequest, aspSolution);
-            if (bResult || aspSolution.ptr->bIncompletePath) {
+            bpathingResult = pBuilder->BuildPath(aspRequest, aspSolution);
+            if (bpathingResult || aspSolution.ptr->bIncompletePath) {
                 if (!BSPathingSolution_IsValid(aspSolution.ptr))
-                    bResult = false;
+                    bpathingResult = false;
             }
         }
     }
-    return bResult;
+    return bpathingResult;
 }
 }   // namespace ns_BSPathing_BuildPath
 
@@ -213,7 +213,7 @@ uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocat
     if (BSPathingLocation_HasNavMeshData(aLocation) && BSPathingLocation_IsTraversable(aLocation, aucActorTraversalFlags)) {
         result = 1;
     } else {
-        float radius = fFindClosestEdgesRadius_uValue_str;
+        float fMaxDist = fFindClosestEdgesRadius_uValue_str;
         BSTObjectArena navmeshes;
         BSTObjectArenaScrapAllocBase_ctor(&navmeshes.head);
         navmeshes.pHead = 0;
@@ -222,8 +222,8 @@ uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocat
         navmeshes.unk20 = _mm_setzero_si128();
         navmeshes.pCurrHeadPos = 0;
         navmeshes.Size = 0;
-        BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->Unk18(aLocation, radius, &navmeshes);
-        result = FindClosestEdgesInternal_BSTObjectArena(aLocation, aucActorTraversalFlags, aiMaxCount, &navmeshes, radius, aRetEdges) ? 2 : 0;
+        BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->Unk18(aLocation, fMaxDist, &navmeshes);
+        result = FindClosestEdgesInternal_BSTObjectArena(aLocation, aucActorTraversalFlags, aiMaxCount, &navmeshes, fMaxDist, aRetEdges) ? 2 : 0;
         BSTObjectArena_dtor_BSNavmesh(&navmeshes);
     }
     return result;
@@ -527,15 +527,15 @@ bool BSPathing::CheckLineOfSight(BSPathingLocation& aStartLocation, const NiPoin
 {
     AutoMemContext context(kPathingMemory);
     BSPathingLocation retLoc;
-    BSPathingLocation* location = result ? result : &retLoc;
-    bool visible = CheckLineOfSight(aStartLocation, aGoalLocation, location, apFilter);
-    if (visible) {
+    BSPathingLocation* pretLoc = result ? result : &retLoc;
+    bool bres = CheckLineOfSight(aStartLocation, aGoalLocation, pretLoc, apFilter);
+    if (bres) {
         BSTSmartPointer<BSNavmesh> spmesh;
         uint16_t triangle = UINT16_MAX;
-        visible = location->GetNavMeshAndTriangle(spmesh, triangle) && spmesh.get() == apGoalNavMesh &&
+        bres = pretLoc->GetNavMeshAndTriangle(spmesh, triangle) && spmesh.get() == apGoalNavMesh &&
             triangle == ausGoalTriangle;
     }
-    return visible;
+    return bres;
 }
 }   // namespace ns_BSPathing_CheckLineOfSight_BSNavmesh
 
@@ -628,10 +628,10 @@ bool BSPathing::ComputeLineOfSightMap(
       new BSPathingLOSMap(aspGridMap->GetCenter(), aspGridMap->GetRadius()));
   aspGridMap->SetLOSMapFromSeenTriangles(spLosMap);
   __int64 count = aLocations.size;
-  int locationIndex = 0;
-  for (__int64 index = 0; index < count; ++locationIndex, ++index) {
+  int l = 0;
+  for (__int64 index = 0; index < count; ++l, ++index) {
     BSPathingLocation &location =
-        aLocations[static_cast<unsigned>(locationIndex)];
+        aLocations[static_cast<unsigned>(l)];
     float heading = apHeadings ? apHeadings->data[index] : -1.0f;
     ComputeLineOfSightMapForLocation(location, spLosMap, true,
                                      aspGridMap->fSightRadius, heading);
@@ -732,11 +732,11 @@ bool BSPathing::MakeSimplePathFromPoints(
   if (arPoints.size > 1) {
     aspRetPath = new BSPathingSolution;
     aspRetPath->VirtualNodes.Add(arPoints[0]);
-    unsigned int count = arPoints.size;
-    for (unsigned int i = 0; i < count; ++i) {
+    unsigned int uisize = arPoints.size;
+    for (unsigned int i = 0; i < uisize; ++i) {
       unsigned int prev = i == 0 ? 0 : i - 1;
-      unsigned int next = i == count - 1 ? count - 1 : i + 1;
-      NiPoint3 tangent = arPoints[next].Location;
+      unsigned int uinextNodeIndex = i == uisize - 1 ? uisize - 1 : i + 1;
+      NiPoint3 tangent = arPoints[uinextNodeIndex].Location;
       tangent -= arPoints[prev].Location;
       tangent *= fStaticPathTangentSmoothingFactorC_uValue_str;
       aspRetPath->Nodes.Add(arPoints[i], tangent);
@@ -1415,21 +1415,21 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
     Segments[currentSegment].GetEnd().GetLocation() = arNodes.back();
     Segments[currentSegment].GetEnd().GetLocation().Location = arGoalLocation;
     Segments[currentSegment].GetEnd().GetAction().reset();
-    bool result = true;
-    for (unsigned segmentIndex = 0; segmentIndex < Segments.GetSize() && result; ++segmentIndex)
+    bool bret = true;
+    for (unsigned segmentIndex = 0; segmentIndex < Segments.GetSize() && bret; ++segmentIndex)
     {
         const Segment& segment = Segments.begin()[segmentIndex];
         BSScrapArray<BSPathingNode> segmentNodes;
         segmentNodes.Reserve(32);
         ISmoothingRayValidator* prayValidator = 0;
         IPathingNodeGenerator* pnodeGenerator = 0;
-        result = arPathSplitter.GetRayValidatorAndNodeGeneratorForSegment(segment, segmentNodes, prayValidator, pnodeGenerator);
-        if (result)
+        bret = arPathSplitter.GetRayValidatorAndNodeGeneratorForSegment(segment, segmentNodes, prayValidator, pnodeGenerator);
+        if (bret)
         {
             BSPathSmootherPOVSearch pathSmoother(arRequest, arBadNodes, Segments[segmentIndex].GetNodes(),
                                                  Segments[segmentIndex].GetLinks(), arPreferredRayCast, *prayValidator,
                                                  *pnodeGenerator);
-            result = pathSmoother.SmoothPath(Segments[segmentIndex].GetStart().GetLocation(),
+            bret = pathSmoother.SmoothPath(Segments[segmentIndex].GetStart().GetLocation(),
                                              Segments[segmentIndex].GetEnd().GetLocation());
             if (segmentNodes.GetSize() >= 2)
             {
@@ -1437,7 +1437,7 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
                 BSTArray_AppendTo_BSPathingNode(&segmentNodes, &arSolution.CurrentPathingNodes_pBuffer);
                 unsigned newCount = arSolution.CurrentPathingNodes_iSize;
                 arSolution.CurrentPathingNodes_pBuffer[firstIndex].SetActionAtNode(Segments[segmentIndex].GetStart().GetAction());
-                if (result)
+                if (bret)
                     arSolution.CurrentPathingNodes_pBuffer[newCount - 1].SetActionAtNode(Segments[segmentIndex].GetEnd().GetAction());
             }
             else if (segmentIndex != 0 && arSolution.GetLastNode()->spActionAtNode &&
@@ -1447,7 +1447,7 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
             }
         }
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_BSPathing_PiecewiseSmoothPath_ITrianglePathSplitter
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -1610,8 +1610,8 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(
         false);
 
     if (bret) {
-        const BSNavmeshInfo* pStartPrecomputed = arOutNavmeshInfoPath.NavmeshInfoA[arOutNavmeshInfoPath.NavmeshInfoA.size - 1];
-        if (pStartPrecomputed != apGoalMesh) {
+        const BSNavmeshInfo* pprecomputedPathStartInfo = arOutNavmeshInfoPath.NavmeshInfoA[arOutNavmeshInfoPath.NavmeshInfoA.size - 1];
+        if (pprecomputedPathStartInfo != apGoalMesh) {
             BSScrapNavmeshInfoPath pathToStart;
             arOutNavmeshInfoPath.NavmeshInfoA.CopyTo(pathToStart.NavmeshInfoA);
             arOutNavmeshInfoPath.DoorsA.CopyTo(pathToStart.DoorsA);
@@ -1631,17 +1631,17 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(
                 true);
 
             if (bret) {
-                const BSNavmeshInfo* pGoalPrecomputed = pathToGoal.NavmeshInfoA[pathToGoal.NavmeshInfoA.size - 1];
-                if (pGoalPrecomputed != apStartMesh) {
-                    if (pStartPrecomputed == pGoalPrecomputed) {
+                const BSNavmeshInfo* pprecomputedPathGoalInfo = pathToGoal.NavmeshInfoA[pathToGoal.NavmeshInfoA.size - 1];
+                if (pprecomputedPathGoalInfo != apStartMesh) {
+                    if (pprecomputedPathStartInfo == pprecomputedPathGoalInfo) {
                         bret = BSPrecomputedNavmeshInfoPathUtils::MergePaths(pathToStart, pathToGoal, arOutNavmeshInfoPath);
                     } else {
-                        const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pPrecomputedPath =
-                            BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap->GetPrecomputedPath(pStartPrecomputed, pGoalPrecomputed);
-                        bret = (pPrecomputedPath != 0);
+                        const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pprecomputedPath =
+                            BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap->GetPrecomputedPath(pprecomputedPathStartInfo, pprecomputedPathGoalInfo);
+                        bret = (pprecomputedPath != 0);
                         if (bret) {
                             bret = BSPrecomputedNavmeshInfoPathUtils::MergePaths(
-                                pathToStart, *pPrecomputedPath, pathToGoal, arOutNavmeshInfoPath);
+                                pathToStart, *pprecomputedPath, pathToGoal, arOutNavmeshInfoPath);
                         }
                     }
                 } else {
@@ -1794,15 +1794,15 @@ bool TrianglePathWaterAndLedgeSplitter::ShouldSplit(const BSFastNavmeshTriLocati
     BSFastNavmeshTriLocation endLocation;
     float fpreferredParamToMatchingEdge;
     BSFastNavmeshTriLocation startLocation;
-    const BSNavmeshTriangle* pSrcTri = arSourceNode.pNavMesh->getTriangle(arSourceNode.usTriangle);
-    const BSNavmeshTriangle* pDstTri = arDestNode.pNavMesh->getTriangle(arDestNode.usTriangle);
+    const BSNavmeshTriangle* psourceTri = arSourceNode.pNavMesh->getTriangle(arSourceNode.usTriangle);
+    const BSNavmeshTriangle* pdestTri = arDestNode.pNavMesh->getTriangle(arDestNode.usTriangle);
     BSFastNavmeshEdgeHandle kProbe;
     kProbe.pNavMesh = arSourceNode.pNavMesh;
     kProbe.usTriangle = arSourceNode.usTriangle;
     kProbe.iEdgeIndex = arLink.iEdgeIndex;
     EDGE_EXTRA_INFO_TYPE iType = BSNavmesh::GetEdgeType(kProbe);
     bool bret;
-    if (pSrcTri && pDstTri && (iType == EIT_LEDGE_DOWN || ((pDstTri->ucTraversalFlags ^ pSrcTri->ucTraversalFlags) & 4))) {
+    if (psourceTri && pdestTri && (iType == EIT_LEDGE_DOWN || ((pdestTri->ucTraversalFlags ^ psourceTri->ucTraversalFlags) & 4))) {
         bret = arLink.pNavMesh->GetEdgeVertices(arLink.usTriangle, arLink.iEdgeIndex, &vert1, &vert2);
         if (bret) {
             arSourceNode.pNavMesh->getCenter(arSourceNode.usTriangle,prevTriCenter);
@@ -1817,14 +1817,14 @@ bool TrianglePathWaterAndLedgeSplitter::ShouldSplit(const BSFastNavmeshTriLocati
                     fpreferredParamToMatchingEdge = FLT_MAX;
                     if (!BSNavmeshMath::LineSegmentToLine2DIntersection(matchingVert1, matchingVert2, prevTriCenter, nextTriCenter, fpreferredParamToMatchingEdge))
                         fpreferredParamToMatchingEdge = 0.5f;
-                    bool bJump = iType == EIT_LEDGE_DOWN;
-                    if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindBestActorLocationFromTriangleEdge(arLink, fpreferredParamFromEdge, bJump ? 1.0f : fActorRadius, startLocation) &&
+                    bool isLedgeDown = iType == EIT_LEDGE_DOWN;
+                    if (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindBestActorLocationFromTriangleEdge(arLink, fpreferredParamFromEdge, isLedgeDown ? 1.0f : fActorRadius, startLocation) &&
                         BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindBestActorLocationFromTriangleEdge(matchingEdge, fpreferredParamToMatchingEdge, fActorRadius, endLocation)) {
                         arOutSplitData.Start.Location.pNavMesh = startLocation.pNavMesh;
                         arOutSplitData.Start.Location.usTriangle = startLocation.usTriangle;
                         arOutSplitData.Start.Location.Location = startLocation.Location;
                         bret = true;
-                        if (bJump) {
+                        if (isLedgeDown) {
                             void* pMem = AllocateDefaultAlignedBytes(sizeof(MovementMessageJump));
                             MovementMessage* pMsg = pMem ? new (pMem) MovementMessageJump(16.0f, bret) : 0;
                             arOutSplitData.Start.spAction.BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2(pMsg);
@@ -2131,28 +2131,28 @@ bool ForEachEdgeWithinRadius<SelectEdge>(SelectEdge &arSelectionFunctor, const M
                                          unsigned char aucActorTraversalFlags,
                                          BSPathing::EdgeFoundVisitor &arVisitor) {
     MemoryContext context;
-    BSNavmesh *mesh = aspMesh.pPtr;
+    BSNavmesh *pmesh = aspMesh.pPtr;
     float bound = afRadius * 1.41421356f;
     BSScrapArray<unsigned short> trianglesA;
     const float &x = arLocation.x;
     const float &y = arLocation.y;
     const float &z = arLocation.z;
-    mesh->GetTrianglesForAABB(NiPoint3(x - bound, y - bound, z), NiPoint3(x + bound, y + bound, z),
+    pmesh->GetTrianglesForAABB(NiPoint3(x - bound, y - bound, z), NiPoint3(x + bound, y + bound, z),
                               trianglesA);
 
-    bool more = true;
+    bool bcontinue = true;
     unsigned count = trianglesA.size;
-    for (unsigned i = 0; i < count && more; ++i) {
-        unsigned short index = trianglesA[i];
-        const BSNavmeshTriangle *triangle = mesh->GetTriangle(index);
-        if (triangle && !triangle->IsDeleted()) {
-            for (int edge = 0; edge < 3 && more; ++edge) {
-                if (arSelectionFunctor(mesh, index, edge, *triangle, aucActorTraversalFlags))
-                    more = arVisitor.Visit(mesh, index, edge) == 1;
+    for (unsigned itri = 0; itri < count && bcontinue; ++itri) {
+        unsigned short index = trianglesA[itri];
+        const BSNavmeshTriangle *ptri = pmesh->GetTriangle(index);
+        if (ptri && !ptri->IsDeleted()) {
+            for (int edge = 0; edge < 3 && bcontinue; ++edge) {
+                if (arSelectionFunctor(pmesh, index, edge, *ptri, aucActorTraversalFlags))
+                    bcontinue = arVisitor.Visit(pmesh, index, edge) == 1;
             }
         }
     }
-    return more;
+    return bcontinue;
 }
 } // namespace
 }   // namespace ns_ForEachEdgeWithinRadius_BSTSmartPointer
@@ -2281,18 +2281,18 @@ __declspec(noalias) bool TraversalFlagsAreCompatible(unsigned char a, unsigned c
 // src: PC_PDB_2019 0x14249b410 (`anonymous namespace'::GatherOpenEdges)
 bool GatherOpenEdges_BSNavmesh(BSNavmesh* apNavmesh, unsigned short ausTri, int aiEdge, const BSNavmeshTriangle& arTriangle, unsigned char aucActorTraversalFlags)
 {
-	bool bOpen = arTriangle.Triangles[aiEdge] == 0xFFFF;
-	if (!bOpen) {
-		bOpen = true;
+	bool bisOpenEdge = arTriangle.Triangles[aiEdge] == 0xFFFF;
+	if (!bisOpenEdge) {
+		bisOpenEdge = true;
 		BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spotherMesh;
 		unsigned short usotherTri = 0xFFFF;
 		if (apNavmesh->GetMatchingTri(ausTri, aiEdge, spotherMesh, usotherTri)) {
 			const BSNavmeshTriangle* pTri = &spotherMesh->pTriangles[usotherTri];
 			if (pTri)
-				bOpen = !TraversalFlagsAreCompatible(aucActorTraversalFlags, pTri->ucTraversalFlags);
+				bisOpenEdge = !TraversalFlagsAreCompatible(aucActorTraversalFlags, pTri->ucTraversalFlags);
 		}
 	}
-	return bOpen;
+	return bisOpenEdge;
 }
 }   // namespace ns_GatherOpenEdges_BSNavmesh
 

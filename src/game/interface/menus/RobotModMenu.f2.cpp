@@ -46,19 +46,19 @@ uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(TESForm* form
 
 // Adds the owner's current value to form's running total unless form is one of the three excluded singletons.
 uint32_t RobotModMenu_lambda_544ecaf4_operator_call(AccumulateContext* context, TESForm* arInfo) {
-    float amount = (*context->sprobot)->source.GetValue();
-    if (arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pPOISON_RESISTANCE && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pRAD_EXPOSURE_RESISTANCE && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pRAD_INGESTION_RESISTANCE && amount != 0.0f) {
-        uint32_t id = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(arInfo);
+    float resistVal = (*context->sprobot)->source.GetValue();
+    if (arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pPOISON_RESISTANCE && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pRAD_EXPOSURE_RESISTANCE && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pRAD_INGESTION_RESISTANCE && resistVal != 0.0f) {
+        uint32_t resistIdx = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(arInfo);
         BSScrapArray_BSTTuple_unsigned_int_float* totals = context->compareResistInfo;
         uint32_t index = 0xffffffff;
         uint32_t size = totals->iSize;
         for (uint32_t i = 0; i < size && index == 0xffffffff; ++i) {
-            if (id == totals->pBuffer[i].First) {
+            if (resistIdx == totals->pBuffer[i].First) {
                 index = i;
             }
         }
         if (index != 0xffffffff) {
-            totals->pBuffer[index].Second += amount;
+            totals->pBuffer[index].Second += resistVal;
         }
     }
     return BSContainer::Continue;
@@ -89,13 +89,13 @@ int RobotModMenu_lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 arInfo)
     __int64 owner = *ctx;
     __int64 obj = *(__int64*)owner;
     __int64 vt = *(__int64*)(obj + 0x58);
-    float x = ((float (*)(__int64))(*(__int64*)(vt + 8)))(obj + 0x58);
+    float resistVal = ((float (*)(__int64))(*(__int64*)(vt + 8)))(obj + 0x58);
 
     if (arInfo != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x188)
         && arInfo != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x308)
         && arInfo != *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance() + 0x300)
-        && x != 0.0f) {
-        unsigned int damageType = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(arInfo);
+        && resistVal != 0.0f) {
+        unsigned int resistIdx = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(arInfo);
         RobotModManager* manager = (RobotModManager*)ctx[1];
         unsigned int i = 0;
         unsigned int count = manager->count;
@@ -105,13 +105,13 @@ int RobotModMenu_lambda_5d7d6ba5_operator_call(__int64* ctx, __int64 arInfo)
             do {
                 if (index != -1)
                     break;
-                if (damageType == manager->entries[i].id)
+                if (resistIdx == manager->entries[i].id)
                     index = i;
                 i++;
             } while (i < count);
 
             if (index != -1)
-                manager->entries[index].value += x;
+                manager->entries[index].value += resistVal;
         }
     }
 

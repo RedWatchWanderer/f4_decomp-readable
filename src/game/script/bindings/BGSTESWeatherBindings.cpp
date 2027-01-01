@@ -776,9 +776,9 @@ Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirt
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         BSTSmartPointer_BSScript_Object pnewObj;
         pnewObj.pPtr = NULL;
-        uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x39, form);
+        uint64_t hobjHandle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x39, form);
         const char* className = BSFixedString_QString(&typeInfo->sName);
-        if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
+        if (!arVM->FindBoundObject(hobjHandle, className, false, pnewObj, false)
             && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_TESWeather(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
@@ -899,16 +899,16 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
-    int id = 0;
+    int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
+    if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x39, akCObj);
-        if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
         }
     }
@@ -1455,9 +1455,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(void* arSelf,
                    Variable* arRetValue)
 {
     bool visited = true;
-    void* found = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
-    if (found != 0)
-        apStub(apVM, auiStackID, found, p1);
+    void* self = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
+    if (self != 0)
+        apStub(apVM, auiStackID, self, p1);
     else
         visited = false;
 
@@ -1553,9 +1553,9 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(ItemSource* arSelf
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1, p2);
+    Item* self = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2);
     else
         found = false;
     Variable empty(EmptyVariable());

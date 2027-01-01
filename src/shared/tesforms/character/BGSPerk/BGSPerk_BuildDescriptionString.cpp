@@ -77,17 +77,17 @@ void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
     unsigned char op = pcurrCondition->Data_iFlags >> 5;
     if (static_cast<unsigned char>(op - 2) > 1)
       continue;
-    ActorValueInfo *value = pcurrCondition->value;
-    if (!value)
+    ActorValueInfo *pinfo = pcurrCondition->value;
+    if (!pinfo)
       continue;
-    const char *name = value->QAbbreviation();
+    const char *name = pinfo->QAbbreviation();
     if (!name)
       continue;
     bool met = (pcurrCondition->Data_FunctionData_iFunction == GetBaseAV &&
-                pPlayer_2->values.GetBaseActorValue(*value) >=
+                pPlayer_2->values.GetBaseActorValue(*pinfo) >=
                     pcurrCondition->TESConditionItem_GetComparisonValue()) ||
                (pcurrCondition->Data_FunctionData_iFunction == GetPermanentAV &&
-                pPlayer_2->values.GetPermanentActorValue(*value) >=
+                pPlayer_2->values.GetPermanentActorValue(*pinfo) >=
                     pcurrCondition->TESConditionItem_GetComparisonValue());
     int amount = static_cast<int>(pcurrCondition->TESConditionItem_GetComparisonValue());
     if (met)

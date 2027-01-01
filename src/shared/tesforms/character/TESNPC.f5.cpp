@@ -343,14 +343,14 @@ void TESNPC::FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const N
     if (pflattenedNode && pflattenedNode->iBoneCount)
     {
         // Q14: a signed index compared unsigned (the bone offset is strength-reduced)
-        for (int i = 0; (unsigned int)i < pflattenedNode->iBoneCount; ++i)
+        for (int n = 0; (unsigned int)n < pflattenedNode->iBoneCount; ++n)
         {
-            const BSFixedString& boneName = pflattenedNode->pBoneA[i].Name;
-            const char* pName = boneName.QString();
-            if (!pName)
+            const BSFixedString& boneName = pflattenedNode->pBoneA[n].Name;
+            const char* pname = boneName.QString();
+            if (!pname)
                 continue;
-            size_t uiLength = strlen(pName);
-            if (uiLength <= 5 || _stricmp(pName + uiLength - 5, "_skin"))
+            size_t len = strlen(pname);
+            if (len <= 5 || _stricmp(pname + len - 5, "_skin"))
                 continue;
 
             BSFlattenedBoneRef foundBone;
@@ -360,7 +360,7 @@ void TESNPC::FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const N
                 if (pboneBaseScales->GetAt(boneName, pbaseScales))
                 {
                     TESNPC_lambda_ded00be0_operator_call(&fnGetBoneScales, boneName, pbaseScales);
-                    BSFixedString cname(pName);
+                    BSFixedString cname(pname);
                     if (!(scales.x == NiPoint3_UNIT_ALL && scales.y == NiPoint3_UNIT_ALL_y && scales.z == NiPoint3_UNIT_ALL_z))
                     {
                         if (!arpMap)
@@ -660,10 +660,10 @@ bool TESNPC::SwitchRace(TESRace* apRace)
         pFormRace = apRace;
         AddChange(0x2000000);
         // Q14: a bool local set in two steps (keeps the setne/test form)
-        bool doMergeHeadParts = true;
+        bool buseAlternate = true;
         if (bIsPlayer)
-            doMergeHeadParts = apRace != pPlayer->pCharGenRace;
-        if (doMergeHeadParts)
+            buseAlternate = apRace != pPlayer->pCharGenRace;
+        if (buseAlternate)
         {
             BSScrapArray<BGSHeadPart*> flattenedHeadPartsA(0x20);
             GenerateFlattenedHeadPartArray(flattenedHeadPartsA);
@@ -1184,19 +1184,19 @@ void TESNPC::MorphFaceBone(NiAVObject *apObj, bool aUpdate3D) const {
     BSFixedString cname(apObj->m_kName.QString() + 5);
     TESNPC_CalcFacialBoneTransform(this, ktransform, cname);
     bool update = false;
-    BSTransformExtra *extra = static_cast<BSTransformExtra *>(NiObjectNET_GetExtraData(apObj, BSTransformExtra_TagS));
+    BSTransformExtra *pextra = static_cast<BSTransformExtra *>(NiObjectNET_GetExtraData(apObj, BSTransformExtra_TagS));
     NiTransform &local = apObj->m_kLocal;
-    if (extra) {
-        copyRotation(local.m_Rotate, extra->kTransform.m_Rotate);
-        local.m_Translate = extra->kTransform.m_Translate;
+    if (pextra) {
+        copyRotation(local.m_Rotate, pextra->kTransform.m_Rotate);
+        local.m_Translate = pextra->kTransform.m_Translate;
         update = aUpdate3D;
     }
     if (!ktransform.IsIdentity()) {
-        if (!extra) {
-            extra = new BSTransformExtra;
-            copyRotation(extra->kTransform.m_Rotate, local.m_Rotate);
-            extra->kTransform.m_Translate = local.m_Translate;
-            NiObjectNET_AddExtraData(apObj, extra);
+        if (!pextra) {
+            pextra = new BSTransformExtra;
+            copyRotation(pextra->kTransform.m_Rotate, local.m_Rotate);
+            pextra->kTransform.m_Translate = local.m_Translate;
+            NiObjectNET_AddExtraData(apObj, pextra);
         }
         ktransform.kPosition = rotatePoint(local.m_Rotate, ktransform.kPosition);
         NiMatrix3 kmorphRot;

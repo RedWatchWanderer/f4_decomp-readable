@@ -141,15 +141,15 @@ bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInf
             TypedObject* pRef = panimGraph->object;
             if (pRef)
             {
-                TypedObject* typed = pRef->cFormType == 0x41 ? pRef : 0;
-                if (typed)
+                TypedObject* pact = pRef->cFormType == 0x41 ? pRef : 0;
+                if (pact)
                 {
                     void* scratch;
-                    Resource* resource = typed->pParentCell;
-                    uiGroup = Actor_GetCollisionFilter(typed, &scratch)->value;
-                    if (resource)
+                    Resource* pcell = pact->pParentCell;
+                    uiGroup = Actor_GetCollisionFilter(pact, &scratch)->value;
+                    if (pcell)
                     {
-                        pWorld = TESObjectCELL_GetbhkWorld(resource);
+                        pWorld = TESObjectCELL_GetbhkWorld(pcell);
                         if (pWorld)
                         {
                             result = true;

@@ -707,11 +707,11 @@ void BGSSceneFillerSingleton::UpdateSceneFillers() {
             rData.fTimer = AITimer_fTimer + fSceneFillerSecondsAfterRepositionBeforeNextReposition_uValue_str;
         } else {
             float fNow = AITimer_fTimer;
-            float fElapsed = fNow - rData.fTimer;
-            if (fElapsed >= 0.0f) {
+            float flastSeenTimeElapsed = fNow - rData.fTimer;
+            if (flastSeenTimeElapsed >= 0.0f) {
                 if ((uint8_t)(spactor->uiBoolBits >> 21) & 1) {
                     rData.fTimer = fNow;
-                } else if (fElapsed > fSceneFillerSecondsOffscreenBeforeReposition_uValue_str) {
+                } else if (flastSeenTimeElapsed > fSceneFillerSecondsOffscreenBeforeReposition_uValue_str) {
                     rData.bStarted = true;
                     spactor->StartSceneFiller();
                 }

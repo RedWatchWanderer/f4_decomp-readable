@@ -528,8 +528,8 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
     const TESObjectWEAP::InstanceData* pInstanceData = turretWeapon.QInstanceDataAs<TESObjectWEAP::InstanceData>();
     const NiPoint3& rTargetLocation = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->TargetLastVisibleLocation;
     TESAmmo* pturretAmmo = pInstanceData ? pInstanceData->pAmmo : turretWeapon.QObject()->WeaponData.pAmmo;
-    BGSProjectile* pProjectile = turretWeapon.QObject()->GetProjectile(pturretAmmo, pInstanceData);
-    float fMaxRange = pProjectile ? CombatUtilities::CalculateItemMaxRange(arSearchData.pAttacker, turretWeapon, pturretAmmo) : 0.0f;
+    BGSProjectile* pturretProjectile = turretWeapon.QObject()->GetProjectile(pturretAmmo, pInstanceData);
+    float fMaxRange = pturretProjectile ? CombatUtilities::CalculateItemMaxRange(arSearchData.pAttacker, turretWeapon, pturretAmmo) : 0.0f;
 
     if (CombatUtilities::CalculateDistanceSquared(apTurret, rTargetLocation) > fMaxRange * fMaxRange)
         return;
@@ -547,16 +547,16 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
         FindObjectIterator ammoIterator(pturretAmmo, arSearchData.pAttacker, apTurret->data.Location, fCombatAcquireTurretFindAmmoDistance_uValue_str);
         pLoadedReferenceCollection->GatherObjects(ammoIterator, 3 | (!arSearchData.pAttacker->IsPlayerTeammate() << 3));
 
-        for (unsigned int uiIndex = 0; uiIndex < ammoIterator.ObjectArray.size; ++uiIndex)
+        for (unsigned int j = 0; j < ammoIterator.ObjectArray.size; ++j)
         {
             if (ammoItem.hRef.iBits != 0)
                 break;
 
             NiPointer<TESObjectREFR> spammoRef;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ammoIterator.ObjectArray[uiIndex].hRef, spammoRef);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ammoIterator.ObjectArray[j].hRef, spammoRef);
             if (!spammoRef)
                 continue;
-            if (arSearchData.CheckLocation(spammoRef->GetWorldLocation(), ammoIterator.ObjectArray[uiIndex].fDistanceSquared) == ACQUIRE_RESULT_DESTROYED)
+            if (arSearchData.CheckLocation(spammoRef->GetWorldLocation(), ammoIterator.ObjectArray[j].fDistanceSquared) == ACQUIRE_RESULT_DESTROYED)
                 continue;
             ammoItem = CombatAcquireObject(spammoRef->GetHandle(), BGSObjectInstanceT<TESAmmo>(pturretAmmo, 0), TESObjectREFR_GetModelBoundXYSize(spammoRef), NiPoint3::ZERO, -FLT_MAX);
         }
@@ -572,10 +572,10 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
     if (fRatio < fCombatAcquireObjectScoreRatioMax_uValue_str)
         fAdjustedRange = arSearchData.AcquireRange.Interpolate((fRatio - 1.0f) / (fCombatAcquireObjectScoreRatioMax_uValue_str - 1.0f));
     if (afDistanceSquared > fAdjustedRange * fAdjustedRange) return;
-    const InteractionUtils::EntryPoint& rEntry = markerArray[0].EntriesA[0];
-    CombatProjectileAimController aimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, pProjectile, turretWeapon, 0, fMaxRange, CombatAimController::NONE);
-    if (aimController.CheckExactAim(ActorStance(), rEntry.Position, apTurret->data.Angle, rTargetLocation)) {
-        CombatAcquireObject turretObject(apTurret->GetHandle(), BGSObjectInstanceT<TESBoundObject>(apTurret->data.pObjectReference, 0), 0.0f, rEntry.Position, rEntry.fRotation);
+    const InteractionUtils::EntryPoint& entryPoint = markerArray[0].EntriesA[0];
+    CombatProjectileAimController aimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, pturretProjectile, turretWeapon, 0, fMaxRange, CombatAimController::NONE);
+    if (aimController.CheckExactAim(ActorStance(), entryPoint.Position, apTurret->data.Angle, rTargetLocation)) {
+        CombatAcquireObject turretObject(apTurret->GetHandle(), BGSObjectInstanceT<TESBoundObject>(apTurret->data.pObjectReference, 0), 0.0f, entryPoint.Position, entryPoint.fRotation);
         ObjectArray.Add(turretObject, ammoItem, fScore);
     }
     }

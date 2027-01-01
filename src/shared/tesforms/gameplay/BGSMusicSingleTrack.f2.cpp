@@ -24,15 +24,15 @@ unsigned ArrayPartitionRecursive(BSTArray<float, BSTArrayHeapAllocator>& arArray
 {
     unsigned left = aiLowIndex;
     const float& pivot = arArray[aiLowIndex];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && arFunctor(arArray[last], pivot))
-            --last;
-        while (left < last && !arFunctor(arArray[left], pivot))
+    unsigned iright = aiHighIndex;
+    while (left < iright) {
+        while (left < iright && arFunctor(arArray[iright], pivot))
+            --iright;
+        while (left < iright && !arFunctor(arArray[left], pivot))
             ++left;
-        if (left < last) {
+        if (left < iright) {
             float& lower = arArray[left];
-            float& upper = arArray[last];
+            float& upper = arArray[iright];
             uint32_t temp;
             memcpy(&temp, &lower, sizeof(lower));
             memcpy(&lower, &upper, sizeof(lower));
@@ -40,10 +40,10 @@ unsigned ArrayPartitionRecursive(BSTArray<float, BSTArrayHeapAllocator>& arArray
         }
     }
     float& first = arArray[aiLowIndex];
-    float& end = arArray[last];
+    float& end = arArray[iright];
     uint32_t temp;
     memcpy(&temp, &first, sizeof(first));
     memcpy(&first, &end, sizeof(first));
     memcpy(&end, &temp, sizeof(end));
-    return last;
+    return iright;
 }

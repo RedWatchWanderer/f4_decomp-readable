@@ -119,14 +119,14 @@ void BGSPackageDataList::Copy(const BGSPackageDataList& apSource)
     pDataA = new IPackageData*[uiSize];
     pUIDsA = new uint8_t[uiSize];
     for (uint16_t i = 0; i < uiSize; ++i) {
-        IPackageData* pCopy = 0;
-        IPackageData* pData = apSource.pDataA[i];
-        if (pData) {
-            const IBSTCreator<IPackageData>* pCreator = BSTSingletonImplicit<PackageDataFactory>::QInstance().GetFactory(pData->GetTypeName());
-            if (pCreator) pCopy = pCreator->Create();
-            pCopy->Copy(pData);
+        IPackageData* pnewdata = 0;
+        IPackageData* pdata = apSource.pDataA[i];
+        if (pdata) {
+            const IBSTCreator<IPackageData>* pCreator = BSTSingletonImplicit<PackageDataFactory>::QInstance().GetFactory(pdata->GetTypeName());
+            if (pCreator) pnewdata = pCreator->Create();
+            pnewdata->Copy(pdata);
         }
-        pDataA[i] = pCopy;
+        pDataA[i] = pnewdata;
     }
     for (uint16_t i = 0; i < uiSize; ++i) pUIDsA[i] = apSource.pUIDsA[i];
     uiDataSize = uiSize;

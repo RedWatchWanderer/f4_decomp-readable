@@ -779,8 +779,8 @@ bool BipedAnim::RetrieveProjectForBipedSlot(BIPED_OBJECT aeSlot, BSFixedString& 
     bool bprojectValid = false;  // result for this slot
     if (GetBipObject(aeSlot)->Parent.IsValid() && GetBipObject(aeSlot)->Parent->cFormType != 0x69)   // ARMA_ID
     {
-        NiPointer<NiAVObject> spPartClone(object[aeSlot].spPartClone);  // the part clone for this slot
-        if (!spPartClone)
+        NiPointer<NiAVObject> sp3d(object[aeSlot].spPartClone);  // the part clone for this slot
+        if (!sp3d)
         {
             if (object[aeSlot].pPart)
             {
@@ -789,12 +789,12 @@ bool BipedAnim::RetrieveProjectForBipedSlot(BIPED_OBJECT aeSlot, BSFixedString& 
                     BSResource::EntryDB<BSModelDB::DBTraits> >
                     modelHandle;
                 if (BSModelDB::GetCached(object[aeSlot].pPart->GetModel(), modelHandle))
-                    spPartClone = modelHandle.GetPtr()->QData();
+                    sp3d = modelHandle.GetPtr()->QData();
             }
         }
-        if (spPartClone)
+        if (sp3d)
         {
-            bprojectValid = AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D(*spPartClone, 0, arProjectPath);
+            bprojectValid = AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D(*sp3d, 0, arProjectPath);
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sprefr(hActorRef);
             Actor* pactor = 0;  // the actor, when the handle resolves to one
             if (sprefr && sprefr->cFormType == 0x41)   // ACHR_ID

@@ -361,10 +361,10 @@ bool CombatAimController::IsTargetSeen() const {
   if (hTarget && !(pCombatController && pCombatController->hTarget == hTarget)) {
     CombatHandlePtr_Actor spattacker(GetAttacker());
     CombatTargetPtr sptarget(GetTarget());
-    DetectionState *state = 0;
+    DetectionState *pdetectionState = 0;
     if (spattacker.pObject && sptarget.pObject)
-      state = spattacker.pObject->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_HIGH);
-    seen = !sptarget.pActor || (state && IsRecent(state->fLast360LOSTimeStamp));
+      pdetectionState = spattacker.pObject->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+    seen = !sptarget.pActor || (pdetectionState && IsRecent(pdetectionState->fLast360LOSTimeStamp));
   } else {
     seen = IsRecent(pCombatController->pCombatState->fTargetLastSeenTimeStamp);
   }
@@ -888,22 +888,22 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
     if (!CombatUtilities_CalculateProjectileLOS(apAttacker, pProjectile, fProjectileSpeed, arFireLocation, arAimLocation, &hitLocation,
                        &phitRef, &fhitFraction)) {
         bresult = false;
-        Actor *hitActor = 0;
+        Actor *phitActor = 0;
         if (phitRef)
-            hitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
+            phitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
         Actor *ptargetActor = 0;
         if (apTarget)
             ptargetActor = apTarget->cFormType == ACHR_ID ? static_cast<Actor *>(apTarget) : 0;
         if (phitRef && (phitRef == apTarget ||
-                        (HasFlag(2) && ptargetActor && hitActor && Actor_IsInCombatWithActor(apAttacker, hitActor)))) {
+                        (HasFlag(2) && ptargetActor && phitActor && Actor_IsInCombatWithActor(apAttacker, phitActor)))) {
             bresult = true;
-        } else if (ptargetActor && !hitActor && fProjectileRadius > 0.0f &&
+        } else if (ptargetActor && !phitActor && fProjectileRadius > 0.0f &&
                    SqrLength(hitLocation - arTargetLocation) < fProjectileRadius * fProjectileRadius) {
             NiPoint3 modifiedHitLocation = hitLocation - (hitLocation - arFireLocation) * 0.0001f;
             if (MagicCaster_RunExplosionLOSPick(modifiedHitLocation, ptargetActor))
                 bresult = true;
         }
-        if (!bresult && !hitActor) {
+        if (!bresult && !phitActor) {
             if ((Flags & 0x3000) && fhitFraction > fCombatAimProjectileSuppressiveFireHitFraction.Float() &&
                 !CombatAimController_IsTargetSeen(this)) {
                 bresult = true;
@@ -1036,7 +1036,7 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
           : 0.0f;
   NiPoint3 targetVec = arTargetLocation - arFireLocation;
   if (abAnticipateTargetLocation && (state->fProjectileSpeed < real_7f7fffff || ftimeOffset > fCombatAimDeltaThreshold_uValue_str)) {
-    float previous = 0.0f, fangle = 0.0f;
+    float fcurrentTime = 0.0f, fangle = 0.0f;
     for (unsigned i = 0; i < iCombatAimMaxIterations_uValue_str; ++i) {
       float ftime = ftimeOffset;
       if (fgravity > 0.0f) {
@@ -1048,14 +1048,14 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
             state->fProjectileSpeed < real_7f7fffff ? targetVec.length() / state->fProjectileSpeed : 0.0f;
       }
 
-      if (fabsf(ftime - previous) < fCombatAimDeltaThreshold_uValue_str)
+      if (fabsf(ftime - fcurrentTime) < fCombatAimDeltaThreshold_uValue_str)
         break;
       CombatUtilities_CalculateAnticipatedLocation(arTarget, ftime, arTargetLocation);
       arTargetLocation += arTargetLocationOffset;
       targetVec = arTargetLocation - arFireLocation;
-      previous = ftime;
+      fcurrentTime = ftime;
     }
-    arfImpactTime = previous - state->fProjectileDelay;
+    arfImpactTime = fcurrentTime - state->fProjectileDelay;
     arAimLocation = arTargetLocation;
     arAimLocation.z = fangle != 0.0f
                    ? state->AnticipatedFireLocation.z +

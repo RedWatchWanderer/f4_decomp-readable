@@ -127,16 +127,16 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
         fCombatOptimalRangeMultMin_uValue_str,
         fCombatOptimalRangeMultMid_uValue_str,
         fCombatOptimalRangeMultMax_uValue_str);
-    float fExtraMult = 1.0f;
+    float ftargetVisibilityMult = 1.0f;
     if (apActor->pCombatController && apActor->GetCombatGroup()->ui30 >= iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str) {
-        fExtraMult = MapRangeClamped(
+        ftargetVisibilityMult = MapRangeClamped(
             apActor->pCombatController->pCombatState->fTargetVisibility,
             fCombatOptimalRangeTargetVisibilityThresholdMin_uValue_str,
             fCombatOptimalRangeTargetVisibilityThresholdMax_uValue_str,
             fCombatOptimalRangeTargetVisibilityMultMin_uValue_str,
             fCombatOptimalRangeTargetVisibilityMultMax_uValue_str);
     }
-    return fmult * fbaseMult * fExtraMult;
+    return fmult * fbaseMult * ftargetVisibilityMult;
 }
 }   // namespace ns_CombatAIFormulas_CalcOptimalRangeMult
 #pragma pop_macro("VPAD10")

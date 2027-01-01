@@ -447,8 +447,8 @@ HUDObjectiveUpdates::HUDObjectiveUpdates(const Scaleform::GFx::Value& arFlashObj
     , QueueClearObjectivesAfterFadeOut(false)
 {
     fDuration = fQuestFadePerSecond_uValue_str;
-    uint32_t uiCount = ObjectiveItemPoolV.GetArraySize();
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    uint32_t itemPoolSize = ObjectiveItemPoolV.GetArraySize();
+    for (uint32_t i = 0; i < itemPoolSize; ++i) {
         Scaleform::GFx::Value gfxClip = ObjectiveItemPoolV.GetElement(i);
         BSGFxShaderFXTarget* pTarget = new BSGFxShaderFXTarget(gfxClip);
         ObjectiveItemFXTargetsA.push_back(pTarget);

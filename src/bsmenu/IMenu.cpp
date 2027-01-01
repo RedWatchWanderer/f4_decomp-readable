@@ -990,15 +990,15 @@ protected:
 UI_MESSAGE_RESULTS IMenu::ProcessScaleformEvent(Scaleform::GFx::Movie* apMovie, const IUIMessageData* apData) {
     UI_MESSAGE_RESULTS eResult = kIgnore;
     if (apMovie && apData) {
-        Scaleform::GFx::Event* pEvent = static_cast<const BSUIScaleformData*>(apData)->pEvent;
-        if (pEvent->Type >= 1 && pEvent->Type <= 4) {
+        Scaleform::GFx::Event* pevent = static_cast<const BSUIScaleformData*>(apData)->pEvent;
+        if (pevent->Type >= 1 && pevent->Type <= 4) {
             Scaleform::GFx::Viewport viewport;
             apMovie->GetViewport(&viewport);
-            pEvent->x -= static_cast<float>(viewport.Left);
-            pEvent->y -= static_cast<float>(viewport.Top);
+            pevent->x -= static_cast<float>(viewport.Left);
+            pevent->y -= static_cast<float>(viewport.Top);
         }
 
-        apMovie->HandleEvent(*pEvent);
+        apMovie->HandleEvent(*pevent);
         eResult = kHandled;
     }
     return eResult;

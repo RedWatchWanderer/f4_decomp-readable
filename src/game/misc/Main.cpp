@@ -946,9 +946,9 @@ void BSTObjectArena_Clear_float_TESObjectREFR(BSTObjectArena* list, bool abFreeM
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -1020,9 +1020,9 @@ void BSTObjectArena_Clear_BSPointerHandle_Actor(BSTObjectArena* arena, bool abFr
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -1770,10 +1770,10 @@ struct BSTArray_SubtitleInfo
 // Destroys the names of count entries from the start index.
 void BSTArray_SubtitleInfo::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++entry)
+    Entry* ploc = &pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
-        BSFixedStringCS_dtor(entry->name);
+        BSFixedStringCS_dtor(ploc->name);
     }
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems

@@ -501,7 +501,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
     else if (Data.QPack())
     {
         unsigned char ucParam0 = (unsigned char)(uintptr_t)pParam0;
-        unsigned char ucParam1 = (unsigned char)(uintptr_t)pParam1;
+        unsigned char uidataID2 = (unsigned char)(uintptr_t)pParam1;
         pParam0 = nullptr;
         pParam1 = nullptr;
         const BGSPackageDataList* pPackageDataList = aParamData.pRunningPackageData;
@@ -525,21 +525,21 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
             }
             else if (!TESParameters::GetParamIsTESForm(rfuncdata, 0))
             {
-                IPackageData* pPackData = pPackageDataList->GetByUID(ucParam0);
-                if (pPackData)
+                IPackageData* pnumericdata = pPackageDataList->GetByUID(ucParam0);
+                if (pnumericdata)
                 {
-                    const BSFixedString& typeName = pPackData->QType();
-                    if (typeName.pData == kPackageDataIntTypeName.pData)
-                        pParam0 = (void*)(intptr_t)static_cast<BGSPackageDataInt*>(pPackData)->iValue;
-                    else if (typeName.pData == kPackageDataFloatTypeName.pData)
-                        pParam0 = (void*)(intptr_t)(int)static_cast<BGSPackageDataFloat*>(pPackData)->fValue;
-                    else if (typeName.pData == kPackageDataBoolTypeName.pData)
-                        pParam0 = (void*)(uintptr_t)((static_cast<BGSPackageDataBool*>(pPackData)->uiValue >> 1) & 1);
+                    const BSFixedString& ctype = pnumericdata->QType();
+                    if (ctype.pData == kPackageDataIntTypeName.pData)
+                        pParam0 = (void*)(intptr_t)static_cast<BGSPackageDataInt*>(pnumericdata)->iValue;
+                    else if (ctype.pData == kPackageDataFloatTypeName.pData)
+                        pParam0 = (void*)(intptr_t)(int)static_cast<BGSPackageDataFloat*>(pnumericdata)->fValue;
+                    else if (ctype.pData == kPackageDataBoolTypeName.pData)
+                        pParam0 = (void*)(uintptr_t)((static_cast<BGSPackageDataBool*>(pnumericdata)->uiValue >> 1) & 1);
                 }
             }
             if (TESParameters::GetParamIsReference(rfuncdata, 1))
             {
-                IPackageData* pPackData = pPackageDataList->GetByUID(ucParam1);
+                IPackageData* pPackData = pPackageDataList->GetByUID(uidataID2);
                 if (pPackData)
                 {
                     IAITarget* pTarget = static_cast<IAITarget*>(pPackData);
@@ -555,16 +555,16 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
             }
             else if (!TESParameters::GetParamIsTESForm(rfuncdata, 1))
             {
-                IPackageData* pPackData = pPackageDataList->GetByUID(ucParam1);
-                if (pPackData)
+                IPackageData* pnumericdata = pPackageDataList->GetByUID(uidataID2);
+                if (pnumericdata)
                 {
-                    const BSFixedString& typeName = pPackData->QType();
-                    if (typeName.pData == kPackageDataIntTypeName.pData)
-                        pParam1 = (void*)(intptr_t)static_cast<BGSPackageDataInt*>(pPackData)->iValue;
-                    else if (typeName.pData == kPackageDataFloatTypeName.pData)
-                        pParam1 = (void*)(intptr_t)(int)static_cast<BGSPackageDataFloat*>(pPackData)->fValue;
-                    else if (typeName.pData == kPackageDataBoolTypeName.pData)
-                        pParam1 = (void*)(uintptr_t)((static_cast<BGSPackageDataBool*>(pPackData)->uiValue >> 1) & 1);
+                    const BSFixedString& ctype = pnumericdata->QType();
+                    if (ctype.pData == kPackageDataIntTypeName.pData)
+                        pParam1 = (void*)(intptr_t)static_cast<BGSPackageDataInt*>(pnumericdata)->iValue;
+                    else if (ctype.pData == kPackageDataFloatTypeName.pData)
+                        pParam1 = (void*)(intptr_t)(int)static_cast<BGSPackageDataFloat*>(pnumericdata)->fValue;
+                    else if (ctype.pData == kPackageDataBoolTypeName.pData)
+                        pParam1 = (void*)(uintptr_t)((static_cast<BGSPackageDataBool*>(pnumericdata)->uiValue >> 1) & 1);
                 }
             }
         }

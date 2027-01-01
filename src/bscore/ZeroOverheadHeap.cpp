@@ -305,12 +305,12 @@ void* ZeroOverheadHeap::Allocate(uint64_t auiSize, uint32_t auiAlignment) {
 
         uintptr_t curPtr = (uintptr_t)pCurrentFree;
         uintptr_t endPtr = (uintptr_t)iSize + pHeap;
-        uintptr_t header = (curPtr + 7) & ~(uintptr_t)7;
-        uintptr_t start = (header + 8 + (uintptr_t)(auiAlignment - 1)) & ~(uintptr_t)(auiAlignment - 1);
-        uintptr_t uiend = start + auiSize;
+        uintptr_t uifree = (curPtr + 7) & ~(uintptr_t)7;
+        uintptr_t uiaddr = (uifree + 8 + (uintptr_t)(auiAlignment - 1)) & ~(uintptr_t)(auiAlignment - 1);
+        uintptr_t uiend = uiaddr + auiSize;
         if (uiend <= endPtr) {
-            *(uintptr_t*)(start - 8) = uiend;
-            result = (void*)start;
+            *(uintptr_t*)(uiaddr - 8) = uiend;
+            result = (void*)uiaddr;
             pCurrentFree = uiend;
         }
 

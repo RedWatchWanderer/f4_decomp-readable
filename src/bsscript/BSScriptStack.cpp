@@ -372,11 +372,11 @@ bool BSScript_StackFrame_InitFrame(StackFrame &frame, const ScriptPtr<IFunction>
   frame.function.assign(apFunc.object);
   frame.owner.assign(apObjType.object);
   BSScript_Variable_Assign(frame.self, akSelf);
-  bool success = true;
+  bool bframeValid = true;
   unsigned hint = frame.stack->find(reinterpret_cast<char *>(&frame));
-  for (unsigned i = 0; success && i < akArguments.iSize; ++i) {
-    success = i < frame.variableCount;
-    if (success) {
+  for (unsigned i = 0; bframeValid && i < akArguments.iSize; ++i) {
+    bframeValid = i < frame.variableCount;
+    if (bframeValid) {
       Stack *stack = frame.stack;
       char *address = reinterpret_cast<char *>(&frame);
       unsigned page = hint;
@@ -399,9 +399,9 @@ bool BSScript_StackFrame_InitFrame(StackFrame &frame, const ScriptPtr<IFunction>
       BSScript_Variable_Assign(dst, akArguments.pBuffer[i]);
     }
   }
-  if (success)
+  if (bframeValid)
     apFunc.object->InsertLocals(frame);
-  return success;
+  return bframeValid;
 }
 }   // namespace ns_BSScript_StackFrame_InitFrame
 
@@ -905,24 +905,24 @@ private:
 // src: PC_PDB_2019 0x142703d70
 Stack::PushResult Stack::PushFrame(const BSTSmartPointer<IFunction>& apFunc, const BSTSmartPointer<ObjectTypeInfo>& apObjType, const Variable& akSelf, const BSScrapArray<Variable>& akArguments)
 {
-    PushResult eResult = PR_FAILED;
+    PushResult eresult = PR_FAILED;
     if (apFunc.pPtr && apObjType.pPtr) {
         uint32_t uiNumArgs = akArguments.size;
         if (uiNumArgs <= apFunc.pPtr->GetStackFrameSize()) {
-            eResult = PushBlankFrame(apFunc.pPtr->GetStackFrameSize(), false);
-            if (eResult == PR_OK && pTop) {
+            eresult = PushBlankFrame(apFunc.pPtr->GetStackFrameSize(), false);
+            if (eresult == PR_OK && pTop) {
                 if (pProfilePolicy) {
                     IFunction* pFunc = apFunc.pPtr;
                     pProfilePolicy->StackFramePushed(uiStackID, uiFrames - 1, akSelf, pFunc->GetObjectTypeName(), pFunc->GetStateName(), pFunc->GetName());
                 }
                 if (!pTop->InitFrame(apFunc, apObjType, akSelf, akArguments)) {
                     PopFrame();
-                    eResult = PR_FAILED;
+                    eresult = PR_FAILED;
                 }
             }
         }
     }
-    return eResult;
+    return eresult;
 }
 
 }
@@ -1141,10 +1141,10 @@ void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t auiFrame, bool abWantFile
     }
     arsStackFrame.BSFixedString_operator_assign(BSFixedString_QEmptyString_empty);
     if (auiFrame < uiFrames) {
-        uint32_t i = 0;
-        for (StackFrame* entry = pTop; entry; entry = entry->pPreviousFrame, ++i) {
-            if (i == auiFrame) {
-                BSScript_Stack_TranslateStackFrame(entry, &arsStackFrame, abWantFilename);
+        uint32_t uicurFrameCount = 0;
+        for (StackFrame* pcurFrame = pTop; pcurFrame; pcurFrame = pcurFrame->pPreviousFrame, ++uicurFrameCount) {
+            if (uicurFrameCount == auiFrame) {
+                BSScript_Stack_TranslateStackFrame(pcurFrame, &arsStackFrame, abWantFilename);
                 break;
             }
         }
@@ -2655,13 +2655,13 @@ uint32_t PageArray::BSTArray_BSScript_Stack_MemoryPageData_BSTSmallArrayHeapAllo
     MemoryPageData* data = (capacityAndFlags & 0x80000000u)
         ? reinterpret_cast<MemoryPageData*>(inlineData)
         : static_cast<MemoryPageData*>(heapData);
-    MemoryPageData* slot = data + iindex;
-    if (slot) {
+    MemoryPageData* ploc = data + iindex;
+    if (ploc) {
         void*& rPage = amValue.pPage;
         uint32_t& rAvail = amValue.uiAvailableMemoryInBytes;
-        slot->pPage = rPage;
+        ploc->pPage = rPage;
         rPage = nullptr;
-        slot->uiAvailableMemoryInBytes = rAvail;
+        ploc->uiAvailableMemoryInBytes = rAvail;
         rAvail = 0;
     }
     return iindex;

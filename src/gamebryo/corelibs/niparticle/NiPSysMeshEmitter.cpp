@@ -473,28 +473,28 @@ void NiPSysMeshEmitter::NiPSysMeshEmitter_ComputeInitialPositionAndVelocity(void
             NiPSysMeshEmitter_RecomputeCDFs();
             bGeomListChanged = 0;
         }
-        uint32_t index = WeightedRandom_BinarySearch(GeomAreaCDF_pBuffer, uiGeometryEmitterCount);
-        if (index < m_kGeomEmitterArray_m_usESize)
+        uint32_t uiWhichEmitter = WeightedRandom_BinarySearch(GeomAreaCDF_pBuffer, uiGeometryEmitterCount);
+        if (uiWhichEmitter < m_kGeomEmitterArray_m_usESize)
         {
-            BSTriShape* mesh = m_kGeomEmitterArray_m_pBase[index];
-            if (mesh)
+            BSTriShape* pkGeomEmitter = m_kGeomEmitterArray_m_pBase[uiWhichEmitter];
+            if (pkGeomEmitter)
             {
-                void* data = mesh->spSkinInstance;
+                void* pkSkin = pkGeomEmitter->spSkinInstance;
                 switch (m_eEmissionType)
                 {
                 case 1:
                 case 3:
-                    if (data)
-                        NiPSysMeshEmitter_EmitFromSkinnedFace(mesh, &TriangleAreaCDF_pBuffer[index], kPosition, kVelocity);
+                    if (pkSkin)
+                        NiPSysMeshEmitter_EmitFromSkinnedFace(pkGeomEmitter, &TriangleAreaCDF_pBuffer[uiWhichEmitter], kPosition, kVelocity);
                     else
-                        NiPSysMeshEmitter_EmitFromFace(mesh, &TriangleAreaCDF_pBuffer[index], kPosition, kVelocity);
+                        NiPSysMeshEmitter_EmitFromFace(pkGeomEmitter, &TriangleAreaCDF_pBuffer[uiWhichEmitter], kPosition, kVelocity);
                     break;
                 case 2:
                 case 4:
                     break;
                 default:
-                    if (data)
-                        NiPSysMeshEmitter_EmitFromSkinnedVertex(mesh, kPosition, kVelocity);
+                    if (pkSkin)
+                        NiPSysMeshEmitter_EmitFromSkinnedVertex(pkGeomEmitter, kPosition, kVelocity);
                     break;
                 }
             }
@@ -604,37 +604,37 @@ bool NiPSysMeshEmitter::EmitFromFace(
       MeshPoint position(kPosition);
       MeshPoint velocity(kVelocity);
 
-      unsigned count = pkGeomEmitter->VertexCount;
+      unsigned uivertCount = pkGeomEmitter->VertexCount;
       const unsigned short *positions =
           reinterpret_cast<const unsigned short *>(pData->m_pcBinaryData);
-      const unsigned short *normals = positions + 3u * count;
-      const unsigned short *triangles = normals + 3u * count;
+      const unsigned short *pnormals = positions + 3u * uivertCount;
+      const unsigned short *pindices = pnormals + 3u * uivertCount;
 
-      unsigned int uiTriangle =
+      unsigned int uiwhichTri =
           WeightedRandom_BinarySearch(static_cast<const float *>(TriangleCDF.data),
                         pkGeomEmitter->TriangleCount);
-      const size_t offset = uiTriangle + uiTriangle + uiTriangle;
-      unsigned i0 = triangles[offset];
-      unsigned i1 = triangles[offset + 1];
-      unsigned i2 = triangles[offset + 2];
+      const size_t offset = uiwhichTri + uiwhichTri + uiwhichTri;
+      unsigned uiindex0 = pindices[offset];
+      unsigned uiindex1 = pindices[offset + 1];
+      unsigned uiindex2 = pindices[offset + 2];
 
       MeshPoint vertex0;
-      GetHalf3(vertex0, positions, i0);
+      GetHalf3(vertex0, positions, uiindex0);
       MeshPoint vertex1;
-      GetHalf3(vertex1, positions, i1);
+      GetHalf3(vertex1, positions, uiindex1);
       MeshPoint vertex2;
-      GetHalf3(vertex2, positions, i2);
+      GetHalf3(vertex2, positions, uiindex2);
 
       position = _mm_mul_ps(_mm_add_ps(_mm_add_ps(vertex0, vertex1), vertex2),
                             _mm_set1_ps(1.0f / 3.0f));
 
       if (m_eInitVelocityType == VELOCITY_USE_NORMALS) {
         MeshPoint normal0;
-        GetHalf3(normal0, normals, i0);
+        GetHalf3(normal0, pnormals, uiindex0);
         MeshPoint normal1;
-        GetHalf3(normal1, normals, i1);
+        GetHalf3(normal1, pnormals, uiindex1);
         MeshPoint normal2;
-        GetHalf3(normal2, normals, i2);
+        GetHalf3(normal2, pnormals, uiindex2);
         normal0 = _mm_mul_ps(
             _mm_add_ps(_mm_add_ps(normal0, normal1), normal2),
             _mm_set1_ps(1.0f / 3.0f));
@@ -645,12 +645,12 @@ bool NiPSysMeshEmitter::EmitFromFace(
       }
 
       if (m_eEmissionType == EMIT_FROM_FACE_SURFACE) {
-        float r1 = FastSqrt(BSRandom::Float0To1());
+        float r1sqrt = FastSqrt(BSRandom::Float0To1());
         float r2 = BSRandom::Float0To1();
-        float weight0 = 1.0f - r1;
+        float weight0 = 1.0f - r1sqrt;
         float complement = 1.0f - r2;
-        float weight2 = r2 * r1;
-        float weight1 = complement * r1;
+        float weight2 = r2 * r1sqrt;
+        float weight1 = complement * r1sqrt;
         const NiPoint3A &term2 = _mm_mul_ps(vertex2, _mm_set1_ps(weight2));
         const NiPoint3A &term1 = _mm_mul_ps(vertex1, _mm_set1_ps(weight1));
         const __m128 &term0 = _mm_mul_ps(vertex0, _mm_set1_ps(weight0));
@@ -1905,11 +1905,11 @@ struct InnerArrayArray : BSTArrayHeapAllocator, BSTArrayBase
 // Destroys count inner arrays starting at index.
 void InnerArrayArray::BSTArray_DestructItems_float(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    InnerArray* item = static_cast<InnerArray*>(data) + aiStartIndex;
+    InnerArray* ploc = static_cast<InnerArray*>(data) + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        item->Destroy();
-        ++item;
+        ploc->Destroy();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_float
@@ -2333,7 +2333,7 @@ public:
 
 bool NiPSysFloatArrayArray::BSTArray_SetSize_float(uint32_t aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         NiPSysFloatArray* pData = (NiPSysFloatArray*)data;
@@ -2347,7 +2347,7 @@ bool NiPSysFloatArrayArray::BSTArray_SetSize_float(uint32_t aiNewSize)
     }
     else if (aiNewSize == size)
     {
-        bResult = true;
+        bres = true;
     }
     else
     {
@@ -2355,10 +2355,10 @@ bool NiPSysFloatArrayArray::BSTArray_SetSize_float(uint32_t aiNewSize)
         if (aiNewSize > uiCapacity)
         {
             if (uiCapacity == 0)
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(NiPSysFloatArray));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(NiPSysFloatArray));
             else
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(NiPSysFloatArray));
-            if (bResult)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(NiPSysFloatArray));
+            if (bres)
                 BSTArray_ConstructDefaultItems_float(size, aiNewSize - size);
         }
         else if (aiNewSize < size)
@@ -2370,9 +2370,9 @@ bool NiPSysFloatArrayArray::BSTArray_SetSize_float(uint32_t aiNewSize)
             BSTArray_ConstructDefaultItems_float(size, aiNewSize - size);
         }
     }
-    if (bResult)
+    if (bres)
         size = aiNewSize;
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_float
 

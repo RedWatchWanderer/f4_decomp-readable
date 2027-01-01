@@ -76,8 +76,8 @@ void NiStaticDataManager::Init(const NiInitOptions* pkOptions)
         NiSystemSDM_Init();
         if (NiStaticDataManager_ms_pfnRootInitFunction)
             NiStaticDataManager_ms_pfnRootInitFunction();
-        for (unsigned int i = 0; i < NiStaticDataManager_ms_uiNumLibraries; ++i)
-            NiStaticDataManager_ms_apfnInitFunctions[i]();
+        for (unsigned int ui = 0; ui < NiStaticDataManager_ms_uiNumLibraries; ++ui)
+            NiStaticDataManager_ms_apfnInitFunctions[ui]();
     }
     NiStaticDataManager_ms_bInitialized = true;
 }

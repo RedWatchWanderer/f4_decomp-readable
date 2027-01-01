@@ -115,10 +115,10 @@ public:
 const char* TESFullName::GetFullName(const TESForm* apObj)
 {
     const char* result = "";
-    const TESFullName* fullName = dynamic_cast<const TESFullName*>(apObj);
-    if (fullName)
+    const TESFullName* pfullName = dynamic_cast<const TESFullName*>(apObj);
+    if (pfullName)
     {
-        result = fullName->GetFullName();
+        result = pfullName->GetFullName();
     }
     else
     {

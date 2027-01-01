@@ -643,7 +643,7 @@ void* VATSMenuPrivate_StaticUpdate()
     void* result;
     unsigned char result2;
     void* value14;
-    unsigned char result3;
+    unsigned char bcanShowMenu;
     unsigned char result4;
     void* result5;
     void* value7;
@@ -659,9 +659,9 @@ void* VATSMenuPrivate_StaticUpdate()
         value14 = value;
         if (result2 == 0)
         {
-            result3 = VATSMenuPrivate_CanShowMenu();
+            bcanShowMenu = VATSMenuPrivate_CanShowMenu();
             void* value13;
-            if (result3 != 0)
+            if (bcanShowMenu != 0)
             {
                 result4 = VATSMenuPrivate_ProcessPotentialTargets();
                 if (result4 != 0)
@@ -770,8 +770,8 @@ bool IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHand
 bool VATSMenuPrivate::IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahREFR,
                        bool abCheckAccumulated)
 {
-    Actor* pActor = 0;
-    bool result = false;
+    Actor* ptargetActor = 0;
+    bool bvalidTarget = false;
     long refDelta = -1;
     BSPointerHandleSmartPointer sptarget;
     sptarget.m_pObject = 0;
@@ -780,20 +780,20 @@ bool VATSMenuPrivate::IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSU
     if (pRefr) {
         void* pB8 = *(void**)((char*)pRefr + 0xb8);
         if (pB8 && *(uint8_t*)((char*)pB8 + 0x44) == 8) {
-            pActor = (*(uint8_t*)((char*)pRefr + 0x1a) == 0x41) ? (Actor*)pRefr : 0;
-            if (pActor) {
-                result = VATSMenuPrivate::VATSMenuPrivate_IsValidVATSTarget_Actor(pActor->Actor_GetActorHandle(), abCheckAccumulated);
+            ptargetActor = (*(uint8_t*)((char*)pRefr + 0x1a) == 0x41) ? (Actor*)pRefr : 0;
+            if (ptargetActor) {
+                bvalidTarget = VATSMenuPrivate::VATSMenuPrivate_IsValidVATSTarget_Actor(ptargetActor->Actor_GetActorHandle(), abCheckAccumulated);
             } else {
                 RefCountedObject* child = (RefCountedObject *)pRefr->Get3D();
                 if (child)
                     child->AddRef();
                 if (child && (!abCheckAccumulated || child->HasFlag42())) {
                     pRefr = sptarget.m_pObject;
-                    result = true;
+                    bvalidTarget = true;
                 } else {
                     if (child)
                         pRefr = sptarget.m_pObject;
-                    result = false;
+                    bvalidTarget = false;
                 }
                 if (child) {
                     child->Release(refDelta);
@@ -803,7 +803,7 @@ bool VATSMenuPrivate::IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSU
         }
         ((HandleRefObject*)((char*)pRefr + 0x20))->Release(refDelta);
     }
-    return result;
+    return bvalidTarget;
 }
 }   // namespace ns_VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR
 
@@ -3556,12 +3556,12 @@ struct Finder
 
 int Finder::VATSMenu_lambda_b157552f_operator_call(BSTSmallArray_VATSMenuPrivate_ActionInfo_3* arActionGroup)
 {
-    uint32_t i = 0;
-    while (!*btargeted && i < arActionGroup->iSize)
+    uint32_t uiactionIndex = 0;
+    while (!*btargeted && uiactionIndex < arActionGroup->iSize)
     {
         Element* data = (arActionGroup->capacityAndFlags & 0x80000000) ? (Element*)&arActionGroup->heapData : arActionGroup->heapData;
-        *btargeted = data[i].key == arREFR;
-        ++i;
+        *btargeted = data[uiactionIndex].key == arREFR;
+        ++uiactionIndex;
     }
     return !*btargeted;
 }
@@ -5190,10 +5190,10 @@ uint32_t BSTArray_Add_BSGFxFunctionBase_VatsMenuObj(PointerArray* array, void* a
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSGFxFunctionBase_VatsMenuObj
 
@@ -5257,10 +5257,10 @@ uint32_t BSTArray_Add_VATSMenuPrivate_VatsMenuObj(PointerArray* array, void* aP0
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_VATSMenuPrivate_VatsMenuObj
 
@@ -5317,11 +5317,11 @@ template <>
 uint32_t BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896 >>::Add<const BGSBodyPart*, NiAVObject*>(const BGSBodyPart* first, NiAVObject* second)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<896 >> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(VATSMenuPrivate::PartInfo));
-    if (index != 0xFFFFFFFF) {
-        ConstructItems<const BGSBodyPart*, NiAVObject*>(index, 1, first, second);
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(VATSMenuPrivate::PartInfo));
+    if (iindex != 0xFFFFFFFF) {
+        ConstructItems<const BGSBodyPart*, NiAVObject*>(iindex, 1, first, second);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSBodyPart
 
@@ -5885,9 +5885,9 @@ template<> template<>
 void BSTArray<ActionInfo, BSTSmallArrayHeapAllocator<168> >::ConstructItems<const ActionInfo&>(
     unsigned aiStartIndex, unsigned aiCount, const ActionInfo& aP0)
 {
-    ActionInfo* next = static_cast<ActionInfo*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ActionInfo(aP0);
+    ActionInfo* ploc = static_cast<ActionInfo*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ActionInfo(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_ActionInfo_168
 
@@ -5934,9 +5934,9 @@ void BSTArray<ActionList, BSTSmallArrayHeapAllocator<2944> >::ConstructItems<con
     unsigned aiStartIndex, unsigned aiCount, const ActionList& aP0)
 {
     void* storage = capacityAndFlags & 0x80000000u ? local : heap;
-    ActionList* next = static_cast<ActionList*>(storage) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ActionList(aP0);
+    ActionList* ploc = static_cast<ActionList*>(storage) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ActionList(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_3_2944
 
@@ -6150,9 +6150,9 @@ struct SearchValue
 
 int Find_TESObjectREFR_BGSBodyPart(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    while (aiStartIndex < count)
+    while (aiStartIndex < isize)
     {
         if (result != -1)
             break;
@@ -6186,9 +6186,9 @@ struct BSTArray_VATSMenuPrivate_TargetHeading
 int Find_TargetHeading(BSTArray_VATSMenuPrivate_TargetHeading* arArray, int* arValue, unsigned int aiStartIndex)
 {
     int index = -1;
-    unsigned int count = arArray->iSize;
+    unsigned int isize = arArray->iSize;
 
-    for (unsigned int i = aiStartIndex; i < count && index == -1; ++i)
+    for (unsigned int i = aiStartIndex; i < isize && index == -1; ++i)
     {
         if (arArray->pBuffer[i].uiTargetIndex == *arValue)
             index = i;
@@ -10290,12 +10290,12 @@ struct SmallArray {
 uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_64_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x40> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_Add
 
@@ -10402,7 +10402,7 @@ uint32_t BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add(
     arFunctor.allocator = array;
     arFunctor.vftable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable;
 
-    uint32_t index = array->base.AddUninitialized(
+    uint32_t iindex = array->base.AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),
         array->core.uiAllocSize, sizeof(VATSMenuPrivate::ActionInfo));
 
@@ -10415,11 +10415,11 @@ uint32_t BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add(
         data = array->buffer.pExternal;
     }
 
-    VATSMenuPrivate::ActionInfo* entry = data + index;
-    if (entry != nullptr) {
-        VATSMenuPrivate_ActionInfo_ctor(entry, amValue);
+    VATSMenuPrivate::ActionInfo* ploc = data + iindex;
+    if (ploc != nullptr) {
+        VATSMenuPrivate_ActionInfo_ctor(ploc, amValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add
 
@@ -11499,23 +11499,23 @@ void BSTArray_DestructItems_ActionInfo_168(ElementArray* object, uint32_t aiStar
         base = (Element*)&object->elements;
     else
         base = object->elements;
-    Element* current = base + aiStartIndex;
+    Element* ploc = base + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        NiRefObject* item = current->unknown010;
+        NiRefObject* item = ploc->unknown010;
         if (item != NULL)
         {
             if (InterlockedDecrement(&item->m_uiRefCount) == 0)
                 item->DeleteThis();
         }
-        Holder* holder = current->unknown000;
+        Holder* holder = ploc->unknown000;
         if (holder != NULL)
         {
             NiRefObject* target = &holder->refCounted;
             if ((InterlockedDecrement(&target->m_uiRefCount) & 0x3ff) == 0)
                 target->DeleteThis();
         }
-        ++current;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_ActionInfo_168
@@ -12687,12 +12687,12 @@ bool PartInfo::ProcessOcclusionQueries() const
         part->OcclusionResults[1] = second;
 
     uint32_t uitotalPixels = part->OcclusionResults[0];
-    uint32_t visible = part->OcclusionResults[1];
-    if (uitotalPixels < 0xffffffffU && visible < 0xffffffffU)
+    uint32_t uivisiblePixels = part->OcclusionResults[1];
+    if (uitotalPixels < 0xffffffffU && uivisiblePixels < 0xffffffffU)
     {
         if (uitotalPixels != 0)
         {
-            float ratio = (float)visible / (float)uitotalPixels;
+            float ratio = (float)uivisiblePixels / (float)uitotalPixels;
             float percent = real_3f800000;
             if (!(ratio > percent))
                 percent = ratio;
@@ -12711,11 +12711,11 @@ bool PartInfo::ProcessOcclusionQueries() const
     if (part->hPartRaycast.ullData != 0xffffffffffffffffULL)
     {
         bhkCollisionQueryResult queryResult = { 0, 0, 7 };
-        int state = bhkCollisionQuery_GetResults(part->hPartRaycast, queryResult, 0);
+        int eresultState = bhkCollisionQuery_GetResults(part->hPartRaycast, queryResult, 0);
 
-        if (state == 1)
+        if (eresultState == 1)
         {
-            part->bRaycastSuccess = state != 0;
+            part->bRaycastSuccess = eresultState != 0;
             if (bhkCollisionQueryResult_HasHit(queryResult) && VATSGlassOccludeMaterial_pForm != 0)
             {
                 Collector tempRayCollector;
@@ -12749,13 +12749,13 @@ bool PartInfo::ProcessOcclusionQueries() const
                 bhkCollisionQueryResult_FillCollector(queryResult, &tempRayCollector);
 
                 uint8_t* hits = (uint8_t*)tempRayCollector.m_hits_m_data;
-                void* cell = *(void**)((uint8_t*)pPlayer_2 + 0xb8);
-                if (cell != 0)
+                void* pcell = *(void**)((uint8_t*)pPlayer_2 + 0xb8);
+                if (pcell != 0)
                 {
-                    layout::bhkWorld* world = TESObjectCELL_GetbhkWorld(cell);
-                    if (world != 0)
+                    layout::bhkWorld* pworld = TESObjectCELL_GetbhkWorld(pcell);
+                    if (pworld != 0)
                     {
-                        layout::hknpBSWorld* physicsSystem = reinterpret_cast<layout::hknpBSWorld*>(world->spWorldNP.m_pntr);
+                        layout::hknpBSWorld* physicsSystem = reinterpret_cast<layout::hknpBSWorld*>(pworld->spWorldNP.m_pntr);
                         if (physicsSystem != 0)
                         {
                             int32_t index = *(int32_t*)(hits + 0x40);
@@ -12790,10 +12790,10 @@ bool PartInfo::ProcessOcclusionQueries() const
             return result;
         }
 
-        if (state == 2)
+        if (eresultState == 2)
             return false;
 
-        if (state == 3)
+        if (eresultState == 3)
             VATSMenuPrivate_PartInfo_IssueRaycast(part);
     }
 
@@ -13488,27 +13488,27 @@ struct UintArraySmall8 : BSTSmallArrayHeapAllocator<8>, BSTArrayBase {
 // the block could not grow.
 bool UintArraySmall8::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, 4  /* sizeof(uint) */);
+                bres = Allocate(aiNewSize, 4  /* sizeof(uint) */);
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
+                bres = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_SetSize
 
@@ -13625,27 +13625,27 @@ struct BoolArraySmall26 : BSTSmallArrayHeapAllocator<26>, BSTArrayBase {
 // the block could not grow.
 bool BoolArraySmall26::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, 1  /* sizeof(bool) */);
+                bres = Allocate(aiNewSize, 1  /* sizeof(bool) */);
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, 1  /* sizeof(bool) */);
+                bres = Reallocate(aiNewSize, size, 0, 0, 1  /* sizeof(bool) */);
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_SetSize
 

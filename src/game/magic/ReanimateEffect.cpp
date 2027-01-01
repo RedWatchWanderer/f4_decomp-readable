@@ -523,7 +523,7 @@ void ReanimateEffect::Finish()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
         return;
 
-    Actor* pPrevAttacker = nullptr;
+    Actor* pprevAttacker = nullptr;
     unsigned int commandedHandle = hCommandedActor;
     BSPointerHandleSmartPointer spcommandedActor;
     spcommandedActor.m_pObject = nullptr;
@@ -556,16 +556,16 @@ void ReanimateEffect::Finish()
                 BSPointerHandleSmartPointer spprevAttacker;
                 spprevAttacker.m_pObject = nullptr;
                 BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&killerHandle, &spprevAttacker.m_pObject);
-                pPrevAttacker = spprevAttacker.m_pObject;
-                if (pPrevAttacker != nullptr)
+                pprevAttacker = spprevAttacker.m_pObject;
+                if (pprevAttacker != nullptr)
                 {
-                    NiRefObject* pRef = &pPrevAttacker->handleRefObject;
+                    NiRefObject* pRef = &pprevAttacker->handleRefObject;
                     if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
                         pRef->DeleteThis();
                     pObject = spcommandedActor.m_pObject;
                 }
             }
-            Actor_Kill(pObject, pPrevAttacker, 0.0f, true, false);
+            Actor_Kill(pObject, pprevAttacker, 0.0f, true, false);
         }
         pObject->stateFlags &= 0xfffffffeu;
     }

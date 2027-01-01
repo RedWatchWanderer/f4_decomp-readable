@@ -388,13 +388,13 @@ void GameScript_GetFromMapCallAndClear_lambda_a46d6316(BSTHashMap<BSFixedString,
     if (arMap.GetAt(arKeyToFind, pvalue))
     {
         // Q14: whether the stats event list is null or empty, kept for the bytes (the PDB lists no such local)
-        bool bEmpty = !pvalue;
-        if (!bEmpty)
+        bool bcleanup = !pvalue;
+        if (!bcleanup)
         {
             aFunctor(pvalue);
-            bEmpty = pvalue->QEmpty();
+            bcleanup = pvalue->QEmpty();
         }
-        if (bEmpty)
+        if (bcleanup)
             arMap.Remove(arKeyToFind);
     }
 }

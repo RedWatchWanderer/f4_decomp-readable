@@ -101,16 +101,16 @@ BSHash** ArchiveManager::AddArchiveToFileList(
             apHashArray = new BSHash*[aiNumFiles];
             BSSimpleList<const char*>* pCur = apFileNameList;
             for (uint32_t i = 0; i < aiNumFiles; ++i) {
-                const char* pItem = pCur->m_item;
-                apHashArray[i] = new BSHash(pItem, BSHash::HASH_DEFAULT);
+                const char* pfilename = pCur->m_item;
+                apHashArray[i] = new BSHash(pfilename, BSHash::HASH_DEFAULT);
                 pCur = pCur->m_pkNext;
             }
             QuickSortHashArray(apHashArray, 0, static_cast<int32_t>(aiNumFiles - 1));
         }
 
-        BSDirectoryEntry* pDir = &apArchive->pDirectories[idirectoryIndex];
-        for (uint64_t i = 0; i < pDir->uiFiles; ++i) {
-            BSFileEntry* pFile = &pDir->pFiles[i];
+        BSDirectoryEntry* pdirectory = &apArchive->pDirectories[idirectoryIndex];
+        for (uint64_t i = 0; i < pdirectory->uiFiles; ++i) {
+            BSFileEntry* pFile = &pdirectory->pFiles[i];
             bool bA = ((apArchive->cArchiveFlags >> 3) & 1) != 0;
             bool bF = (pFile->iOffset >> 31) != 0;
             if (bA != bF) {
@@ -146,13 +146,13 @@ BSHash** ArchiveManager::AddArchiveToFileList(
                     }
                 }
 
-                char* pFileName = apArchive->GetFileString(idirectoryIndex, i);
-                size_t ulFileLen = strlen(pFileName);
+                char* pfileName = apArchive->GetFileString(idirectoryIndex, i);
+                size_t ulFileLen = strlen(pfileName);
                 size_t ulPrefixLen = strlen(apBaseFilename);
-                size_t ulTotalLen = ulPrefixLen + 1 + ulFileLen;
-                char* pFullPath = static_cast<char*>(MemoryManager::Instance().Allocate(ulTotalLen, 0, false));
-                strcpy_s(pFullPath, ulTotalLen, apBaseFilename);
-                strcat_s(pFullPath, ulTotalLen, pFileName);
+                size_t ifoundLen = ulPrefixLen + 1 + ulFileLen;
+                char* pFullPath = static_cast<char*>(MemoryManager::Instance().Allocate(ifoundLen, 0, false));
+                strcpy_s(pFullPath, ifoundLen, apBaseFilename);
+                strcat_s(pFullPath, ifoundLen, pfileName);
                 if (pFullPath) {
                     if (apFileNameList->m_item) {
                         BSSimpleList<const char*>* pRaw = static_cast<BSSimpleList<const char*>*>(

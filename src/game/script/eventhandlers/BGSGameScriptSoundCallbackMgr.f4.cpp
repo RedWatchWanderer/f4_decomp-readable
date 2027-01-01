@@ -402,7 +402,7 @@ struct SoundCallbackMgr {
 // src: PC_PDB_2019 0x141356240
 void SoundCallbackMgr::DropAllRunningData() {
     TLSAutoTag tag(0x12);
-    BSAutoLock<BSSpinLock> guard(kWaitingOnSoundFinishedLock);
+    BSAutoLock<BSSpinLock> klock(kWaitingOnSoundFinishedLock);
     Entry* e = kWaitingOnSoundFinished_pTable;
     if (e) {
         uint32_t n = kWaitingOnSoundFinished_uiSize;

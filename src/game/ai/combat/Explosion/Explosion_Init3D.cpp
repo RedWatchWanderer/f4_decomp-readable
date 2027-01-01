@@ -136,18 +136,18 @@ public:
 
 void Explosion::Init3D()
 {
-    NiAVObject* obj = Get3D();
-    if (obj)
+    NiAVObject* pav = Get3D();
+    if (pav)
     {
-        if ((!pParentCell || pParentCell->IsDistantFlag()) && obj->GetBit(0x4000))
+        if ((!pParentCell || pParentCell->IsDistantFlag()) && pav->GetBit(0x4000))
         {
-            BSFadeNode* pfade = obj->IsFadeNode();
+            BSFadeNode* pfade = pav->IsFadeNode();
             if (pfade)
             {
                 pfade->SetRange(FLT_MAX, FLT_MAX);
             }
         }
-        NiAVObject* pradiusNode = BSUtilities::GetObjectByName(obj, FixedStrings_strBlastRadiusNode, true, true);
+        NiAVObject* pradiusNode = BSUtilities::GetObjectByName(pav, FixedStrings_strBlastRadiusNode, true, true);
         float scale;
         if (pradiusNode)
         {
@@ -157,31 +157,31 @@ void Explosion::Init3D()
         {
             scale = 1.0f;
         }
-        obj->m_kLocal.m_fScale = fabsf(scale * fScale);
-        obj->m_kLocal.m_Translate = data.Location;
+        pav->m_kLocal.m_fScale = fabsf(scale * fScale);
+        pav->m_kLocal.m_Translate = data.Location;
         NiPoint3A angle;
         angle = data.Angle;
         NiMatrix3 rot;
         rot.FromEulerAnglesZXY(angle.z, angle.x, angle.y);
-        obj->SetRotate(rot);
+        pav->SetRotate(rot);
         if (pParentCell && pParentCell->GetHavokWorld())
         {
             // Original calls GetHavokWorld() before UpdatePosition as well as AddObjects.
             pParentCell->GetHavokWorld();
-            bhkWorld::UpdatePosition(obj, true, true);
+            bhkWorld::UpdatePosition(pav, true, true);
             NiUpdateData update;
-            ProcessForwardableRequest(obj, &update);
-            pParentCell->GetHavokWorld()->AddObjects(obj, true, true, 0, true, 0);
+            ProcessForwardableRequest(pav, &update);
+            pParentCell->GetHavokWorld()->AddObjects(pav, true, true, 0, true, 0);
         }
-        NiNode* node = obj->IsNode();
-        if (node && TESObjectREFR_HasAddonFlags(node))
+        NiNode* pnode = pav->IsNode();
+        if (pnode && TESObjectREFR_HasAddonFlags(pnode))
         {
-            TESObjectREFR_AddMasterParticleAddonNodes(node, false);
+            TESObjectREFR_AddMasterParticleAddonNodes(pnode, false);
         }
-        NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(obj);
+        NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(pav);
         if (!pmanager)
         {
-            pmanager = NiControllerManager::GetNiControllerManager(node);
+            pmanager = NiControllerManager::GetNiControllerManager(pnode);
         }
         NiControllerSequence* sequence;
         if (pmanager && (sequence = pmanager->GetSequenceByName(FixedStrings_strSpecialIdle_AreaEffect)) != 0)
@@ -197,7 +197,7 @@ void Explosion::Init3D()
         }
         else
         {
-            NiTimeController::StartAnimations(obj);
+            NiTimeController::StartAnimations(pav);
         }
     }
 }

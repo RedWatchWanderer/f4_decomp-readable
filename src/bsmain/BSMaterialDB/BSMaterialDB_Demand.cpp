@@ -354,9 +354,9 @@ namespace BSMaterialDB {
     BSResource::ErrorCode Demand(const char* apNameText, BSShaderData& arData, bool abForceReload)
     {
         HandleType result;
-        BSResource::ErrorCode eError = Demand(apNameText, result, abForceReload);   // src: reasoned (error code name)
-        if (eError == 0 && result.pEntry->Data)
+        BSResource::ErrorCode err = Demand(apNameText, result, abForceReload);   // src: reasoned (error code name)
+        if (err == 0 && result.pEntry->Data)
             arData.CopyTemplateData(*result.pEntry->Data);
-        return eError;
+        return err;
     }
 }

@@ -324,22 +324,22 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(37)) {
-                BGSEquipIndex slot = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.equipIndex;
                 BGSObjectInstanceT_TESObjectWEAP selection;
-                TESObjectWEAP* weapon = Actor_GetCurrentWeapon(pactor, &selection, slot)->pObject;
+                TESObjectWEAP* pweap = Actor_GetCurrentWeapon(pactor, &selection, equipIndex)->pObject;
                 selection.Release();
-                unsigned attackState = Actor_GetAttackState(pactor, slot);
-                float value = pactor->GetActorValue(BSTSingletonImplicit_ActorValue_QInstance()[1]);
-                if (pactor == TESObjectREFR_pPlayerRefr && weapon && weapon->animType == 7 && attackState && !(value > 0.0f)) {
+                unsigned eattackState = Actor_GetAttackState(pactor, equipIndex);
+                float fvalue = pactor->GetActorValue(BSTSingletonImplicit_ActorValue_QInstance()[1]);
+                if (pactor == TESObjectREFR_pPlayerRefr && pweap && pweap->animType == 7 && eattackState && !(fvalue > 0.0f)) {
                     arData.iResult = -1;
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(41)) {
-                BGSEquipIndex slot = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.equipIndex;
                 BGSObjectInstanceT_TESObjectWEAP selection;
-                TESObjectWEAP* weapon = Actor_GetCurrentWeapon(pactor, &selection, slot)->pObject;
+                TESObjectWEAP* pweap = Actor_GetCurrentWeapon(pactor, &selection, equipIndex)->pObject;
                 selection.Release();
-                if (weapon && weapon->animType == 7 && pactor->WeaponState() >= 3 && !Actor_GetCurrentAmmo(pactor, slot) && !static_cast<bool>((pactor->flags2 >> 4) & 1)) {
+                if (pweap && pweap->animType == 7 && pactor->WeaponState() >= 3 && !Actor_GetCurrentAmmo(pactor, equipIndex) && !static_cast<bool>((pactor->flags2 >> 4) & 1)) {
                     arData.iResult = -1;
                     bretVal = false;
                     if (pactor == TESObjectREFR_pPlayerRefr) {
@@ -347,15 +347,15 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     }
                 }
             } else if (arData.IsDefaultAction(117) || arData.IsDefaultAction(120) || arData.IsDefaultAction(118) || arData.IsDefaultAction(119)) {
-                BGSEquipIndex slot = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.equipIndex;
                 BGSObjectInstanceT_TESObjectWEAP selection;
-                Actor_GetCurrentWeapon(pactor, &selection, slot);
-                TESAmmo* pammo = Actor_GetCurrentAmmo(pactor, slot);
+                Actor_GetCurrentWeapon(pactor, &selection, equipIndex);
+                TESAmmo* pammo = Actor_GetCurrentAmmo(pactor, equipIndex);
                 bool bcorrectWeapon = selection.pObject && selection.pObject->animType == 9;
                 bool bshouldUseAmmo = selection.pObject && selection.GetAmmo();
                 bool bweaponCanUseAmmo = selection.pObject && pammo && selection.GetAmmo() == pammo;
-                bool bHasCount = Actor_GetCurrentAmmoCount(pactor, slot) != 0;
-                if (!bcorrectWeapon || (bshouldUseAmmo && (!bweaponCanUseAmmo || !bHasCount))) {
+                bool bweaponLoaded = Actor_GetCurrentAmmoCount(pactor, equipIndex) != 0;
+                if (!bcorrectWeapon || (bshouldUseAmmo && (!bweaponCanUseAmmo || !bweaponLoaded))) {
                     arData.iResult = -1;
                     bretVal = false;
                 }
@@ -720,15 +720,15 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Eq
     }
     else
     {
-        uint32_t amount = args->spData->amount;
-        uint32_t current = TESObjectREFR_GetInventoryObjectCount(*self->pactor, pammo);
-        uint32_t cap;
+        uint32_t uiloadedAmmo = args->spData->amount;
+        uint32_t uiactorAmmo = TESObjectREFR_GetInventoryObjectCount(*self->pactor, pammo);
+        uint32_t uiweaponCapacity;
         if (args->Item_pObject && ItemLimit(args) != 0)
-            cap = ItemLimit(args);
+            uiweaponCapacity = ItemLimit(args);
         else
-            cap = pammo ? 0xffffffff : 0;
-        if (amount < cap)
-            *self->bcanReload = current > amount;
+            uiweaponCapacity = pammo ? 0xffffffff : 0;
+        if (uiloadedAmmo < uiweaponCapacity)
+            *self->bcanReload = uiactorAmmo > uiloadedAmmo;
     }
     if (*self->pactor == TESObjectREFR_pPlayerRefr)
         SendHUDMessage_OnPlayerReloaded(TESObjectREFR_pPlayerRefr);

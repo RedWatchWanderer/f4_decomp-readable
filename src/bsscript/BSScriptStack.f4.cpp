@@ -188,8 +188,8 @@ void StackFrame::PreSave(IVMSaveLoadInterface &akSaveLoadInterface,
     kunlinkedFunction.AddToStringTable(table);
   kSelf.PreSave(akSaveLoadInterface);
   unsigned hint = rkParent.GetPageForFrame(this);
-  for (unsigned i = 0; i < uiSize; ++i)
-    rkParent.GetStackFrameVariable(this, i, hint).PreSave(akSaveLoadInterface);
+  for (unsigned uicurVar = 0; uicurVar < uiSize; ++uicurVar)
+    rkParent.GetStackFrameVariable(this, uicurVar, hint).PreSave(akSaveLoadInterface);
 }
 } // namespace BSScript
 }   // namespace ns_BSScript_StackFrame_PreSave
@@ -291,10 +291,10 @@ void Stack::ConvertToStackTrace(StackTrace &arkStackTrace) const {
   if (!uiFrames) {
     arkStackTrace.append(sEmptyStackTraceC_BSScriptStack);
   } else {
-    StackFrame *frame = pTop;
+    StackFrame *pcurFrame = pTop;
     BSFixedString scurrentLine;
-    for (; frame; frame = frame->pPreviousFrame) {
-      TranslateStackFrame(*frame, scurrentLine, true);
+    for (; pcurFrame; pcurFrame = pcurFrame->pPreviousFrame) {
+      TranslateStackFrame(*pcurFrame, scurrentLine, true);
       if (!arkStackTrace.pCurr ||
           arkStackTrace.pCurrAddPos == arkStackTrace.pCurr->cBuffer + 32) {
         StackTrace::Page *page = arkStackTrace.acquirePage();
@@ -848,11 +848,11 @@ void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<BSScript::Internal::IF
         strcat_s(sbuffer, 1024, "() - (requested call)");
         arkErrorLogger.PostCachedError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), BSScript::ErrorLogger::ERR_INFO);
 
-        for (unsigned int i = 0; i < kargs.size; ++i)
+        for (unsigned int uicurVar = 0; uicurVar < kargs.size; ++uicurVar)
         {
             char svarString[994];
-            kargs[i].CastToString(svarString, 994, true, false);
-            BSsprintf(sbuffer, 1024, "\t\t\t[param %u]: %s", i, svarString);
+            kargs[uicurVar].CastToString(svarString, 994, true, false);
+            BSsprintf(sbuffer, 1024, "\t\t\t[param %u]: %s", uicurVar, svarString);
             arkErrorLogger.PostCachedError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), BSScript::ErrorLogger::ERR_INFO);
         }
     }
@@ -956,13 +956,13 @@ private:
 // src: PC_PDB_2019 0x142705790
 void Stack::DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger& arkErrorLogger, bool abVerbose) const
 {
-    unsigned int index = 0;
+    unsigned int uicurFrame = 0;
     for (const StackFrame* frame = pTop; frame; frame = frame->pPreviousFrame) {
-        if (index == auiFrameOffset) {
+        if (uicurFrame == auiFrameOffset) {
             DumpFrameDebugInfo(*frame, "", arkErrorLogger, abVerbose);
             return;
         }
-        ++index;
+        ++uicurFrame;
     }
     char sbuffer[1024];
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "\tFrame %u does not exist on stack %u", auiFrameOffset, uiStackID);
@@ -1296,7 +1296,7 @@ namespace BSScript
 // src: PC_PDB_2019 0x142705d40
 BSScript::Stack::PushResult BSScript::Stack::PushBlankFrame(unsigned int auiFrameSize, bool abForceAlloc)
 {
-    PushResult eResult = PUSH_SUCCESS;
+    PushResult eresult = PUSH_SUCCESS;
     unsigned int uiOldPageCount = kPages.size;
     unsigned int uiAvailableMemoryInBytes = uiOldPageCount ? kPages[uiOldPageCount - 1].uiAvailableMemoryInBytes : 0;
     unsigned int uiSavedAvailableMemoryInBytes = uiAvailableMemoryInBytes;
@@ -1311,14 +1311,14 @@ BSScript::Stack::PushResult BSScript::Stack::PushBlankFrame(unsigned int auiFram
         {
             eStatus = rkPolicy.GetLargestAvailablePage(knewPage);
             if (eStatus != IMemoryPagePolicy::ALLOC_SUCCESS)
-                eResult = eStatus == IMemoryPagePolicy::ALLOC_FAILED ? PUSH_FAIL : PUSH_WAIT;
+                eresult = eStatus == IMemoryPagePolicy::ALLOC_FAILED ? PUSH_FAIL : PUSH_WAIT;
             else if (knewPage->QSize() < sizeof(StackFrame))
             {
                 rkPolicy.DisposePage(knewPage);
-                eResult = PUSH_WAIT;
+                eresult = PUSH_WAIT;
             }
         }
-        if (eResult == PUSH_SUCCESS)
+        if (eresult == PUSH_SUCCESS)
         {
             uiAvailableMemoryInBytes = knewPage->QSize() - sizeof(StackFrame);
             pFrameMemory = knewPage->QPageMemory();
@@ -1336,42 +1336,42 @@ BSScript::Stack::PushResult BSScript::Stack::PushBlankFrame(unsigned int auiFram
         kPages[uiLast3 - 1].uiAvailableMemoryInBytes = uiAvailableMemoryInBytes;
     }
 
-    if (eResult == PUSH_SUCCESS)
+    if (eresult == PUSH_SUCCESS)
     {
     unsigned int uiAvailableFrames = uiAvailableMemoryInBytes >> 4;
     unsigned int uiTakenFrames = uiAvailableFrames < auiFrameSize ? uiAvailableFrames : auiFrameSize;
-    unsigned int uiRemainingFrames = auiFrameSize - uiTakenFrames;
+    unsigned int uivarsRemaining = auiFrameSize - uiTakenFrames;
     unsigned int uiLast = kPages.size; kPages[uiLast - 1].uiAvailableMemoryInBytes = uiAvailableMemoryInBytes - uiTakenFrames * sizeof(Variable);
 
-    while (uiRemainingFrames != 0 && eResult == PUSH_SUCCESS)
+    while (uivarsRemaining != 0 && eresult == PUSH_SUCCESS)
     {
         BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> knewPage;
-        IMemoryPagePolicy::AllocationStatus eStatus = rkPolicy.AllocatePage(uiRemainingFrames * sizeof(Variable),
+        IMemoryPagePolicy::AllocationStatus eStatus = rkPolicy.AllocatePage(uivarsRemaining * sizeof(Variable),
             abForceAlloc ? IMemoryPagePolicy::STRATEGY_ALLOC_IF_NEEDED : IMemoryPagePolicy::STRATEGY_ALLOC_CAN_WAIT, knewPage);
         if (eStatus == IMemoryPagePolicy::ALLOC_SUCCESS)
         {
-            unsigned int uiPageAvailableMemoryInBytes = knewPage->QSize() - uiRemainingFrames * sizeof(Variable);
+            unsigned int uiPageAvailableMemoryInBytes = knewPage->QSize() - uivarsRemaining * sizeof(Variable);
             kPages.Add(MemoryPageData(std::move(knewPage), uiPageAvailableMemoryInBytes));
-            uiRemainingFrames = 0;
+            uivarsRemaining = 0;
         }
         else
         {
             eStatus = rkPolicy.GetLargestAvailablePage(knewPage);
             if (eStatus != IMemoryPagePolicy::ALLOC_SUCCESS)
             {
-                eResult = eStatus == IMemoryPagePolicy::ALLOC_FAILED ? PUSH_FAIL : PUSH_WAIT;
+                eresult = eStatus == IMemoryPagePolicy::ALLOC_FAILED ? PUSH_FAIL : PUSH_WAIT;
             }
             else if (knewPage->QSize() < sizeof(Variable))
             {
                 rkPolicy.DisposePage(knewPage);
-                eResult = PUSH_WAIT;
+                eresult = PUSH_WAIT;
             }
             else
             {
                 unsigned int uiPageFrames = knewPage->QSize() >> 4;
-                unsigned int uiTakenPageFrames = uiPageFrames < uiRemainingFrames ? uiPageFrames : uiRemainingFrames;
+                unsigned int uiTakenPageFrames = uiPageFrames < uivarsRemaining ? uiPageFrames : uivarsRemaining;
                 unsigned int uiPageAvailableMemoryInBytes = knewPage->QSize() - uiTakenPageFrames * sizeof(Variable);
-                uiRemainingFrames -= uiTakenPageFrames;
+                uivarsRemaining -= uiTakenPageFrames;
                 kPages.Add(MemoryPageData(std::move(knewPage), uiPageAvailableMemoryInBytes));
             }
         }
@@ -1379,7 +1379,7 @@ BSScript::Stack::PushResult BSScript::Stack::PushBlankFrame(unsigned int auiFram
 
     }
 
-    if (eResult == PUSH_SUCCESS)
+    if (eresult == PUSH_SUCCESS)
     {
         StackFrame* pNewFrame = new (pFrameMemory) StackFrame(*this, auiFrameSize);
         pNewFrame->pPreviousFrame = pTop;
@@ -1396,7 +1396,7 @@ BSScript::Stack::PushResult BSScript::Stack::PushBlankFrame(unsigned int auiFram
         if (kPages.size != 0)
             kPages[kPages.size - 1].uiAvailableMemoryInBytes = uiSavedAvailableMemoryInBytes;
     }
-    return eResult;
+    return eresult;
 }
 }   // namespace ns_BSScript_Stack_PushBlankFrame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1721,16 +1721,16 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 	BSTSmartPointer<IFunction> function(akFrame->pOwningFunction);
 	if (abVerbose)
 	{
-		uint32_t ip = akFrame->uiIP;
-		FormatTextBuffer(sbuffer, 0x400, "%s\tIP: %u", asPrefix, ip);
+		uint32_t uiIP = akFrame->uiIP;
+		FormatTextBuffer(sbuffer, 0x400, "%s\tIP: %u", asPrefix, uiIP);
 		if (!function.ptr->GetIsNative() && !function.ptr->GetIsEmpty())
 		{
-			uint32_t line = static_cast<ScriptFunction*>(function.ptr)->code.BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(ip);
+			uint32_t line = static_cast<ScriptFunction*>(function.ptr)->code.BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(uiIP);
 			uint32_t len = (uint32_t)strlen(sbuffer);
 			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, "\tInstruction: %u", line);
 		}
 		uint32_t uilineNumber = 0;
-		if (function.ptr->TranslateIPToLineNumber(ip, &uilineNumber))
+		if (function.ptr->TranslateIPToLineNumber(uiIP, &uilineNumber))
 		{
 			uint32_t len = (uint32_t)strlen(sbuffer);
 			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, "\tLine: %u", uilineNumber);
@@ -1932,43 +1932,43 @@ bool AreFunctionsIdenticalForStack(
     IFunction* pFirst = apFunction1.pPtr;
     if (pFirst && apFunction2.pPtr)
     {
-        bool bIdentical;
+        bool bidentical;
         // Q14: Operand order preserves the call and compare order.
         if (apFunction2.pPtr->UnknownVirtual04().uData == pFirst->UnknownVirtual04().uData
             && apFunction1.pPtr->GetParamCount() == apFunction2.pPtr->GetParamCount())
         {
             const IFunction* pNative1 = apFunction1.pPtr;  // Cache before the other virtual call.
             const bool bNative2 = apFunction2.pPtr->GetIsNative();
-            bIdentical = pNative1->GetIsNative() == bNative2
+            bidentical = pNative1->GetIsNative() == bNative2
                 && apFunction1.pPtr->GetIsStatic() == apFunction2.pPtr->GetIsStatic();
         }
         else
-            bIdentical = false;
+            bidentical = false;
 
-        for (uint32_t uiParam = 0; bIdentical && uiParam < apFunction1.pPtr->GetParamCount(); ++uiParam)
+        for (uint32_t uicurParam = 0; bidentical && uicurParam < apFunction1.pPtr->GetParamCount(); ++uicurParam)
         {
             BSFixedString sparamName1;
             BSFixedString sparamName2;
             TypeInfo kparamType1;
             TypeInfo kparamType2;
-            apFunction1.pPtr->GetParam(uiParam, sparamName1, kparamType1);
-            apFunction2.pPtr->GetParam(uiParam, sparamName2, kparamType2);
-            bIdentical = sparamName1.pData == sparamName2.pData
+            apFunction1.pPtr->GetParam(uicurParam, sparamName1, kparamType1);
+            apFunction2.pPtr->GetParam(uicurParam, sparamName2, kparamType2);
+            bidentical = sparamName1.pData == sparamName2.pData
                 && kparamType2.uData == kparamType1.uData;  // Q14: Compare in the target operand order.
         }
 
-        if (!bIdentical || apFunction1.pPtr->GetIsNative())
-            return bIdentical;
+        if (!bidentical || apFunction1.pPtr->GetIsNative())
+            return bidentical;
 
-        const Internal::ScriptFunction* pFunction1 = static_cast<const Internal::ScriptFunction*>(apFunction1.pPtr);
-        const Internal::ScriptFunction* pFunction2 = static_cast<const Internal::ScriptFunction*>(apFunction2.pPtr);
-        const Internal::VDescTable& table1 = pFunction1->uiUnknown30;
-        const Internal::VDescTable& table2 = pFunction2->uiUnknown30;
+        const Internal::ScriptFunction* pscriptFunction1 = static_cast<const Internal::ScriptFunction*>(apFunction1.pPtr);
+        const Internal::ScriptFunction* pscriptFunction2 = static_cast<const Internal::ScriptFunction*>(apFunction2.pPtr);
+        const Internal::VDescTable& table1 = pscriptFunction1->uiUnknown30;
+        const Internal::VDescTable& table2 = pscriptFunction2->uiUnknown30;
         // Q14: Keep the first count on the ScriptFunction access path for load scheduling.
-        bIdentical = pFunction1->uiUnknown30.usTotalEntries - pFunction1->uiUnknown30.usParamCount
+        bidentical = pscriptFunction1->uiUnknown30.usTotalEntries - pscriptFunction1->uiUnknown30.usParamCount
             == table2.usTotalEntries - table2.usParamCount;
 
-        for (uint32_t uiLocal = 0; bIdentical && uiLocal < static_cast<uint32_t>(table1.usTotalEntries - table1.usParamCount); ++uiLocal)
+        for (uint32_t uiLocal = 0; bidentical && uiLocal < static_cast<uint32_t>(table1.usTotalEntries - table1.usParamCount); ++uiLocal)
         {
             BSFixedString slocalName1;
             BSFixedString slocalName2;
@@ -1976,12 +1976,12 @@ bool AreFunctionsIdenticalForStack(
             TypeInfo klocalType2;
             table1.GetLocal(uiLocal, slocalName1, klocalType1);
             table2.GetLocal(uiLocal, slocalName2, klocalType2);
-            bIdentical = slocalName1.pData == slocalName2.pData
+            bidentical = slocalName1.pData == slocalName2.pData
                 && klocalType2.uData == klocalType1.uData;  // Q14: Compare in the target operand order.
         }
 
         // Q14: Operand order preserves the checksum call order.
-        if (bIdentical && pFunction1->uiUnknown48.GetChecksum() == pFunction2->uiUnknown48.GetChecksum())
+        if (bidentical && pscriptFunction1->uiUnknown48.GetChecksum() == pscriptFunction2->uiUnknown48.GetChecksum())
             return true;
         return false;
     }
@@ -2441,7 +2441,7 @@ void BSScript::StackFrame::Clear()
     pOwningObjectType = 0;
     kSelf = NoneVar();
     unsigned int uiPage = rkParent.GetPageForFrame(this);
-    for (unsigned int i = 0; i < uiSize; ++i)
-        rkParent.GetStackFrameVariable(this, i, uiPage) = NoneVar();
+    for (unsigned int uicurIndex = 0; uicurIndex < uiSize; ++uicurIndex)
+        rkParent.GetStackFrameVariable(this, uicurIndex, uiPage) = NoneVar();
 }
 }   // namespace ns_BSScript_StackFrame_Clear

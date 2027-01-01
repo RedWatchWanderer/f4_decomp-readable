@@ -441,21 +441,21 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
     if (pBSPortalGraph)
     {
 
-        ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
+        ScrapHeap* pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
         bool* pbcullstate = 0;
         unsigned int uiIndex = 0;
 
         if (pBSPortalGraph->GetAlwaysRenderArrayCount() != 0)
         {
-            pbcullstate = static_cast<bool*>(pHeap->Allocate(pBSPortalGraph->GetAlwaysRenderArrayCount(), 8));
+            pbcullstate = static_cast<bool*>(pScrapHeap->Allocate(pBSPortalGraph->GetAlwaysRenderArrayCount(), 8));
             memset(pbcullstate, 0, pBSPortalGraph->GetAlwaysRenderArrayCount());
-            for (unsigned int uiElement = 0; uiElement < pBSPortalGraph->GetAlwaysRenderArrayCount(); ++uiElement)
+            for (unsigned int i = 0; i < pBSPortalGraph->GetAlwaysRenderArrayCount(); ++i)
             {
-                NiAVObject* pkObject = pBSPortalGraph->GetAlwaysRenderAt(uiElement);
-                if (pkObject)
+                NiAVObject* pkChild = pBSPortalGraph->GetAlwaysRenderAt(i);
+                if (pkChild)
                 {
-                    pbcullstate[uiElement] = (pkObject->m_uFlags.Flags & 1) != 0;
-                    pkObject->SetAppCulled(true);
+                    pbcullstate[i] = (pkChild->m_uFlags.Flags & 1) != 0;
+                    pkChild->SetAppCulled(true);
                 }
             }
         }
@@ -477,17 +477,17 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
                     {
                         for (void* pPosition = spRoom->kPortalList.GetHeadPos(); pPosition;)
                         {
-                            BSPortal* pkPortal = spRoom->kPortalList.GetNext(pPosition);
-                            if (pkPortal)
+                            BSPortal* pportal = spRoom->kPortalList.GetNext(pPosition);
+                            if (pportal)
                             {
-                                if (static_cast<BSCullingProcess&>(arCuller).AddShared(pkPortal->spSharedGeometry))
+                                if (static_cast<BSCullingProcess&>(arCuller).AddShared(pportal->spSharedGeometry))
                                 {
-                                    BSCompoundFrustum* pkFrustum =
-                                        BuildSharedCompoundFrustum(&static_cast<BSCullingProcess&>(arCuller), pkPortal);
-                                    if (pkFrustum)
+                                    BSCompoundFrustum* pfrustum =
+                                        BuildSharedCompoundFrustum(&static_cast<BSCullingProcess&>(arCuller), pportal);
+                                    if (pfrustum)
                                         static_cast<BSCullingProcess&>(arCuller).pPortalGraphEntry->AddVisibilityToMap(
-                                            pkPortal->spSharedGeometry, pkFrustum);
-                                    pkPortal->spSharedGeometry->OnVisible(arCuller);
+                                            pportal->spSharedGeometry, pfrustum);
+                                    pportal->spSharedGeometry->OnVisible(arCuller);
                                 }
                             }
                         }
@@ -498,9 +498,9 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
 
             for (unsigned int i = 4; i < m_kChildren.m_usSize; ++i)
             {
-                NiAVObject* pkChild = m_kChildren.m_pBase[i];
-                if (pkChild)
-                    pkChild->Cull(arCuller);
+                NiAVObject* pavobj = m_kChildren.m_pBase[i];
+                if (pavobj)
+                    pavobj->Cull(arCuller);
             }
         }
         else
@@ -517,12 +517,12 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
             for (const NiPointer<BSMultiBoundRoom>& spRoom : *pkRooms)
             {
                 BSMultiBoundRoom* pkRoom = spRoom;
-                NiTPointerList<BSPortal*>& kPortals = pkRoom ? pkRoom->kPortalList : pBSPortalGraph->lPortalList;
-                if (kPortals.GetSize() != 0)
+                NiTPointerList<BSPortal*>& portalList = pkRoom ? pkRoom->kPortalList : pBSPortalGraph->lPortalList;
+                if (portalList.GetSize() != 0)
                 {
-                    for (void* pPosition = kPortals.GetHeadPos(); pPosition;)
+                    for (void* pPosition = portalList.GetHeadPos(); pPosition;)
                     {
-                        BSPortal* pkPortal = kPortals.GetNext(pPosition);
+                        BSPortal* pkPortal = portalList.GetNext(pPosition);
                         if (pkPortal && static_cast<BSCullingProcess&>(arCuller).AddShared(pkPortal->spSharedGeometry))
                             pkPortal->spSharedGeometry->OnVisible(arCuller);
                     }
@@ -544,7 +544,7 @@ void ShadowSceneNode::OnVisible(NiCullingProcess& arCuller)
         if (pBSPortalGraph->spPortalNodeRoot)
             pBSPortalGraph->spPortalNodeRoot->SetAppCulled(false);
 
-        pHeap->Deallocate(pbcullstate);
+        pScrapHeap->Deallocate(pbcullstate);
     }
     else
     {

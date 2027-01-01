@@ -85,7 +85,7 @@ public:
 };
 
 void MovementAvoidBoxManager::LocalClear(uint32_t aeResultToSend) {
-    BSAutoLock<BSSpinLock> guard(PendingOperationsLock);
+    BSAutoLock<BSSpinLock> autoLock(PendingOperationsLock);
     for (uint32_t i = 0; i < PendingOperationsA.size; ++i) {
         Sub* s = static_cast<Elem*>(PendingOperationsA.data)[i].m_sub;
         while (_InterlockedCompareExchange(&s->m_lock, -1, 0) != 0) {
@@ -209,14 +209,14 @@ public:
 void MovementAvoidBoxManager::Update()
 {
     ScopedMemoryContext kContext(0x47);
-    uint32_t uiChecked = 0;
+    uint32_t icheckAvoidBoxCount = 0;
     PendingOperationsLock.Lock();
     while (PendingOperationsA.size) {
-        if (uiChecked >= iMaxAvoidBoxCheckPerFrame_uValue_str) {
+        if (icheckAvoidBoxCount >= iMaxAvoidBoxCheckPerFrame_uValue_str) {
             break;
         }
         MovementAvoidBoxOperation* pOperation = PendingOperationsA.Buffer();
-        ++uiChecked;
+        ++icheckAvoidBoxCount;
         MovementAvoidBoxResultSignal::Result result;
         if (CheckAvoidBox(pOperation->Query, result)) {
             pOperation->pResult->Set(result);

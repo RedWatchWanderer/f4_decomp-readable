@@ -2843,9 +2843,9 @@ struct HashMap
 // Doubles the slot table (eight slots when empty) and re-inserts every used slot of the old table.
 void HashMap::BSTScatterTableBase_Rehash_BSAudio()
 {
-    uint32_t oldCapacity = capacity;
+    uint32_t uioldsize = capacity;
     BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* oldEntries = entries;
-    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* newEntries = inlineEntries;
     capacity = newCapacity;
@@ -2865,7 +2865,7 @@ void HashMap::BSTScatterTableBase_Rehash_BSAudio()
     if (oldEntries)
     {
         BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* entry = oldEntries;
-        while (oldCapacity--)
+        while (uioldsize--)
         {
             if (entry->pNext)
             {
@@ -3091,16 +3091,16 @@ void BSXAudio2Graph_SetReverbSendOnVoice(BSXAudio2Graph* table, IXAudio2SourceVo
                    uint32_t auiVoiceChannelsC, float afSendLevelC, uint8_t aucDesiredReverb)
 {
     uint8_t slot = aucDesiredReverb >= 2 ? 0 : aucDesiredReverb;
-    void* object = table[slot + 1].object;
+    void* preverbSend = table[slot + 1].object;
 
-    if (apVoice != 0 && object != 0 && auiVoiceChannelsC <= 2)
+    if (apVoice != 0 && preverbSend != 0 && auiVoiceChannelsC <= 2)
     {
         Object_141af4ad0 fsendLevelA;
         fsendLevelA.x = afSendLevelC;
         fsendLevelA.y = afSendLevelC;
         fsendLevelA.z = afSendLevelC;
         fsendLevelA.w = afSendLevelC;
-        apVoice->SetOutputMatrix(object, auiVoiceChannelsC, 2, fsendLevelA, 0);
+        apVoice->SetOutputMatrix(preverbSend, auiVoiceChannelsC, 2, fsendLevelA, 0);
     }
 }
 }   // namespace ns_BSXAudio2Graph_SetReverbSendOnVoice

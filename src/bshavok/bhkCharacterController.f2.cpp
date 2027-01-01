@@ -563,10 +563,10 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 	int motionId = body->m_motionId.m_value;
 
 	npWorld->m_threadSafetyCheck.acquireReadAccess();
-	const hknpMotion* motion = &npWorld->m_motions[motionId];
+	const hknpMotion* rmotion = &npWorld->m_motions[motionId];
 	npWorld->m_threadSafetyCheck.releaseReadAccess();
 
-	__m128 inverseInertia = _mm_castsi128_ps(_mm_unpacklo_epi16(_mm_setzero_si128(), _mm_castpd_si128(_mm_load_sd((const double*)motion->m_inverseInertia))));
+	__m128 inverseInertia = _mm_castsi128_ps(_mm_unpacklo_epi16(_mm_setzero_si128(), _mm_castpd_si128(_mm_load_sd((const double*)rmotion->m_inverseInertia))));
 	__m128 inverseMass = _mm_shuffle_ps(inverseInertia, inverseInertia, 0xff);
 	unsigned int collisionFilterInfo = body->m_collisionFilterInfo;
 	__m128 massReciprocal = _mm_rcp_ps(inverseMass);
@@ -584,18 +584,18 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 		return;
 	}
 
-	float scale = 1.0f;
+	float fscale = 1.0f;
 	switch (collisionFilterInfo & 0x7f)
 	{
 	case 6:
-		scale = 0.0f;
+		fscale = 0.0f;
 		break;
 	case 10:
 		if (_mm_cvtss_f32(objectMass) > bhkCharacterController_fMoveLimitMass * 0.5f)
-			scale = 0.1f;
+			fscale = 0.1f;
 		break;
 	case 14:
-		scale = 0.1f;
+		fscale = 0.1f;
 		break;
 	default:
 		break;
@@ -605,8 +605,8 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 	if (adjustBumpedObject)
 		pOrientationCtrl->AdjustMovingBumpedObjectImpl(this, &arInput.m_position, _mm_cvtss_f32(impulseMagnitude), &arOutput.m_objectImpulse);
 
-	float fimpulse = _mm_cvtss_f32(impulseMagnitude) * scale;
-	arOutput.m_objectImpulse.m_quad = _mm_mul_ps(_mm_set_ps1(scale), arOutput.m_objectImpulse.m_quad);
+	float fimpulse = _mm_cvtss_f32(impulseMagnitude) * fscale;
+	arOutput.m_objectImpulse.m_quad = _mm_mul_ps(_mm_set_ps1(fscale), arOutput.m_objectImpulse.m_quad);
 
 	if (fimpulse > fBumpedForce)
 	{

@@ -322,13 +322,13 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
 {
     ScrapFrame f;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(f.top.arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(f.top.newItemArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
-    bRead = (ByteCode::Argument::ReadBitStream(f.top.indexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(f.top.arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(f.top.newItemArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
+    bargsValid = (ByteCode::Argument::ReadBitStream(f.top.indexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
 
     f.top.indexVar.InitZero();
     f.top.newItemVar.InitZero();
-    if (!bRead ||
+    if (!bargsValid ||
         !ConvertArgument(f.top.indexArg, f.top.indexVar) ||
         !ConvertArgument(f.top.newItemArg, f.top.newItemVar))
         return;

@@ -194,21 +194,21 @@ NiRect<float> BSGFxDisplayObject::GetBounds(const char* apTargetCoordinateSpace)
 {
     BSGFxDisplayObject gfxTargetCoordSpace;
     GetMember(apTargetCoordinateSpace, &gfxTargetCoordSpace);
-    DisplayObjectBase* object = GetDisplayObject();
-    DisplayObjectBase* target = gfxTargetCoordSpace.GetDisplayObject();
+    DisplayObjectBase* pthisDisplayObject = GetDisplayObject();
+    DisplayObjectBase* ptargetDisplayObject = gfxTargetCoordSpace.GetDisplayObject();
     // A missing or identical target skips both world transforms and leaves the matrix unwritten.
     Matrix matrix(Matrix::NoInitValue);
-    if (target && target != object)
+    if (ptargetDisplayObject && ptargetDisplayObject != pthisDisplayObject)
     {
         Matrix targetMatrixC;
-        target->GetWorldMatrix(&targetMatrixC);
+        ptargetDisplayObject->GetWorldMatrix(&targetMatrixC);
         Matrix thisMatrixC;
-        object->GetWorldMatrix(&thisMatrixC);
+        pthisDisplayObject->GetWorldMatrix(&thisMatrixC);
         matrix.SetInverse(targetMatrixC);
         matrix.Prepend(thisMatrixC);
     }
     Rect bounds;
-    object->methods->GetBounds(object, &bounds, Scaleform_Render_Matrix2x4_float_Identity);
+    pthisDisplayObject->methods->GetBounds(pthisDisplayObject, &bounds, Scaleform_Render_Matrix2x4_float_Identity);
     matrix.EncloseTransform(&bounds, bounds);
     bounds.Scale(0.05f);
     return NiRect<float>(bounds.x1, bounds.x2, bounds.y1, bounds.y2);

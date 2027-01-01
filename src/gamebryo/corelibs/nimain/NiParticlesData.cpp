@@ -880,24 +880,24 @@ struct UshortArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool UshortArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 2  /* sizeof(ushort) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 2  /* sizeof(ushort) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 2  /* sizeof(ushort) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 2  /* sizeof(ushort) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize
 

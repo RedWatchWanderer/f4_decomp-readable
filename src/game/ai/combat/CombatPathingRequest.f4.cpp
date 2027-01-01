@@ -274,10 +274,10 @@ bool CombatPathingRequest::UpdateRequest()
             // Keep the owning reference while using the actor for movement queries.
             resolved.snapshot = spactor.get();
             Actor* actor = resolved.snapshot;
-            const IMovementQueryPathingState* pathing = static_cast<const IMovementQueryPathingState*>(
+            const IMovementQueryPathingState* pquery = static_cast<const IMovementQueryPathingState*>(
                 actor->QMovementControllerNPC()->GetInterface(IMovementQueryPathingState_TypeString));
             BSTSmartPointer<BSPathingSolution> sppath;
-            if (pathing && pathing->IsPathing() && pathing->GetCurrentSolution(sppath)) {
+            if (pquery && pquery->IsPathing() && pquery->GetCurrentSolution(sppath)) {
                 startLocation.SetHeading(actor->GetMovementHeading());
                 spUpdatingPath = sppath;
             } else {
@@ -1276,9 +1276,9 @@ struct RecordStorage
 // Default-constructs count records in place, starting at index start.
 void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t start, uint32_t count)
 {
-    Record* record = records + start;
-    for (uint32_t i = 0; i < count; ++i, ++record)
-        new (record) Record();
+    Record* ploc = records + start;
+    for (uint32_t i = 0; i < count; ++i, ++ploc)
+        new (ploc) Record();
 }
 
 // @f4 0x1411f47f0  bssystem/bstcreatefactory.h:110

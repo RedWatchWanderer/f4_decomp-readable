@@ -477,10 +477,10 @@ void BSAlignBoneModifierInterface::GetTargetInfoImpl(const hkbContext& arContext
         prootBehavior = arContext.m_character->m_behaviorGraph_m_pntr;
     if (!prootBehavior)
         return;
-    BehaviorGraphData* pData = prootBehavior->m_userData;
-    if (!pData)
+    BehaviorGraphData* panimGraph = prootBehavior->m_userData;
+    if (!panimGraph)
         return;
-    Actor* pActor = pData->unknown380;
+    Actor* pActor = panimGraph->unknown380;
     if (!pActor || pActor->cFormType != ACHR_ID)
         return;
     // Q14: Switch on the context. Only the weapon-grip context supplies a connect point.

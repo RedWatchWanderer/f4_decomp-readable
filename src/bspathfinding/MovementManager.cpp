@@ -595,23 +595,23 @@ bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* arRetValu
 {
     WeightedModifier_NiPoint3 modifier;
     modifier.fWeight = 0.0f;
-    bool result = false;
+    bool bcouldCompute = false;
     if (First(&modifier)) {
-        float bestWeight = modifier.fWeight;
+        float fmaxWeight = modifier.fWeight;
         arRetValue->x = modifier.x;
         arRetValue->y = modifier.y;
         arRetValue->z = modifier.z;
         while (Next(&modifier)) {
-            if (modifier.fWeight > bestWeight) {
-                bestWeight = modifier.fWeight;
+            if (modifier.fWeight > fmaxWeight) {
+                fmaxWeight = modifier.fWeight;
                 arRetValue->x = modifier.x;
                 arRetValue->y = modifier.y;
                 arRetValue->z = modifier.z;
             }
         }
-        result = bestWeight > 0.0f;
+        bcouldCompute = fmaxWeight > 0.0f;
     }
-    return result;
+    return bcouldCompute;
 }
 }   // namespace ns_MovementArbitrationMaxWeight_NiPoint3_DoArbitrate
 

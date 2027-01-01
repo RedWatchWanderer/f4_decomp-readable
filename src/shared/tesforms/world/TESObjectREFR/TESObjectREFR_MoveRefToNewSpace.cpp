@@ -142,9 +142,9 @@ inline unsigned int MakeCellKey(int aiX, int aiY) {
 // src: PC_PDB_2019 0x14040d170
 void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorldSpace *apWorld) {
     Actor *pactor = AsActor(apRef);
-    BGSLocation *poldlocation = 0;
+    BGSLocation *poldloc = 0;
     if (pactor)
-        poldlocation = TESObjectREFR_GetCurrentLocation(pactor);
+        poldloc = TESObjectREFR_GetCurrentLocation(pactor);
 
     bool bnotify = TESHavokUtilities_NotifyReferenceOfDynamicMovement(*apRef, false);
     TESObjectREFR_SetMultiBoundRef(apRef, 0);
@@ -354,9 +354,9 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
         TESHavokUtilities_NotifyReferenceOfDynamicMovement(*apRef, true);
     if (pactor) {
         BGSLocation *pnewlocation = TESObjectREFR_GetCurrentLocation(pactor);
-        if (poldlocation != pnewlocation) {
+        if (poldloc != pnewlocation) {
             NiPointer<TESObjectREFR> spref(apRef);
-            TESObjectREFR_Events_SendActorLocationChange(spref, poldlocation, pnewlocation);
+            TESObjectREFR_Events_SendActorLocationChange(spref, poldloc, pnewlocation);
         }
     }
 }

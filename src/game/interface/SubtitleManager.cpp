@@ -779,11 +779,11 @@ template<>
 void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::RemoveFast(unsigned aiIndex, unsigned aiHowMany)
 {
     unsigned remaining = size - aiIndex - aiHowMany;
-    unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     SubtitleInfo* first = static_cast<SubtitleInfo*>(data) + aiIndex;
     for (unsigned i = 0; i < aiHowMany; ++i)
         first[i].~SubtitleInfo();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(SubtitleInfo));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(SubtitleInfo));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_uint

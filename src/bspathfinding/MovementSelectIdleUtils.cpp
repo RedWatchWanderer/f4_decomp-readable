@@ -261,8 +261,8 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     filter.bCheckFinalHeadingC = flag1;
     filter.bCheckFinalMovementRotationC = flag2;
 
-    bool accepted = arSelectIdleInterface.SelectIdle(arMovementDataC, &filter, &arResultData);
-    if (accepted)
+    bool bres = arSelectIdleInterface.SelectIdle(arMovementDataC, &filter, &arResultData);
+    if (bres)
     {
         __m128 mask = _mm_load_ps(DirectX_g_XMInfinity.m128_f32);
         float lengthA = Length(&arResultData.position[0], mask);
@@ -271,9 +271,9 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
         float adjusted = afDistanceToGoal - lengthA;
         float outB = threshold;
         MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(afDeceleration, afDeceleration, threshold, afSpeedAtGoal, adjusted, outA, outB, true);
-        accepted = outB >= threshold;
+        bres = outB >= threshold;
     }
-    return accepted;
+    return bres;
 }
 }   // namespace ns_MovementSelectIdleUtils_PickLargeDeltaWithPathIdle
 
@@ -825,14 +825,14 @@ bool PathStartIdleSelector::BuildCorrectionData(
     bret = pPathFollowing->FindPointOnPath(
         fLength, closestPointOnPath, tangentAtPoint, -1.0f);
     if (bret) {
-      float fHeading = fStartHeading;
+      float ftangentAtEnd = fStartHeading;
       if (tangentAtPoint.y * tangentAtPoint.y +
               tangentAtPoint.x * tangentAtPoint.x >
           0.010000001f)
-        fHeading = MovementUtils_ComputeHeadingFromVector(tangentAtPoint);
+        ftangentAtEnd = MovementUtils_ComputeHeadingFromVector(tangentAtPoint);
       MovementCorrection_SetupCorrectionFixedDelta(&arOutCorrection, arResultData, NiPoint3_ZERO,
                     NiPoint3(0, 0,
-                             fHeading - fStartHeading -
+                             ftangentAtEnd - fStartHeading -
                                  arResultData.MovementData.Rotation.z));
     }
   }

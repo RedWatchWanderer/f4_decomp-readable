@@ -789,13 +789,13 @@ protected:
 // src: PC_PDB_2019 0x1406ed110
 void BGSProcedurePatrol::StartAtRefBehavior(BGSProcessContext& arContext) const
 {
-    Actor& rActor = arContext.rParams.rProcessingActor;
+    Actor& ractor = arContext.rParams.rProcessingActor;
     BGSProcedurePatrolExecState& rExecState = static_cast<BGSProcedurePatrolExecState&>(arContext.rExecState);
-    AIProcess* pproc = rActor.pCurrentProcess;
+    AIProcess* pproc = ractor.pCurrentProcess;
     if (pproc) {
         rExecState.pPatrolData->fCurrentTimeAtReference = 0.0f;
         rExecState.pPatrolData->eState = static_cast<PatrolActorPackageData::PATROL_STATE>(::PatrolActorPackageData::PATROL_STATE_AT_REF);
-        rActor.ClearLookAtTarget();
+        ractor.ClearLookAtTarget();
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href = rExecState.pPatrolData->GetCurrentReference();
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
@@ -1094,20 +1094,20 @@ private:
 
 // src: reasoned name from the patrol procedure and its travel-phase callees
 void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& arContext, bool abRideHorse) const {
-    BGSProcedurePatrolExecState& state = *arContext.rExecState;
+    BGSProcedurePatrolExecState& rexecState = *arContext.rExecState;
     Actor* ractor = arContext.rParams->rProcessingActor;
     BSTSmartPointer<BSPathingRequest> spactorRequest;
     Actor_GetCurrentPathingRequest(ractor, spactorRequest);
-    if (state.travelRequest.get() == spactorRequest.get() && Actor_DidPathingFail(ractor)) {
+    if (rexecState.travelRequest.get() == spactorRequest.get() && Actor_DidPathingFail(ractor)) {
         StartTravelToRef(arContext, abRideHorse, false);
     } else if (AIProcess* pproc = ractor->pCurrentProcess) {
-        NiPointer<TESObjectREFR> spref(state.patrolData->GetCurrentReference());
+        NiPointer<TESObjectREFR> spref(rexecState.patrolData->GetCurrentReference());
 
         if (TESObjectREFR* patrolPoint = spref.get()) {
-            const float radius = state.GetPatrolPointRadius();
+            const float radius = rexecState.GetPatrolPointRadius();
             const float distanceSq = ractor->GetDistanceSqFromReference(patrolPoint, false, false, true);
             SetDesiredMoveModeAndPathingSpeed_AIProcess(ractor, pproc, nullptr, distanceSq, radius);
-            if (spref.get() && spref.get()->IsFurniture() && !state.furnitureState) {
+            if (spref.get() && spref.get()->IsFurniture() && !rexecState.furnitureState) {
                 TESFurniture* furniture = static_cast<TESFurniture*>(spref.get()->baseObject);
                 ProcedureExecStateFactory& factory = BSTSingletonImplicit<ProcedureExecStateFactory>::QInstance();
                 unsigned int hash;
@@ -1116,38 +1116,38 @@ void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& arContext, bool a
                 IBSTCreator<IProcedureTreeExecState>* creator = entry ? entry->creator : nullptr;
                 BGSProcedureSitSleepExecState* furnitureState =
                     creator ? static_cast<BGSProcedureSitSleepExecState*>(creator->Create()) : nullptr;
-                PackageTarget* target = state.furnitureTarget.Pointer;
-                state.furnitureState = furnitureState;
+                PackageTarget* target = rexecState.furnitureTarget.Pointer;
+                rexecState.furnitureState = furnitureState;
                 target->SetTargType(PACK_TARG_REFERENCE);
                 target->SetTargReference(spref.get());
                 if (furniture->CanSleepOn())
-                    state.furnitureState->InitSleep(&state.furnitureTarget);
+                    rexecState.furnitureState->InitSleep(&rexecState.furnitureTarget);
                 else
-                    state.furnitureState->InitSit(&state.furnitureTarget);
+                    rexecState.furnitureState->InitSit(&rexecState.furnitureTarget);
             }
         }
 
-        if (!state.furnitureState) {
-            if (spref.get() && state.pathingActive) {
+        if (!rexecState.furnitureState) {
+            if (spref.get() && rexecState.pathingActive) {
                 ParameterArray& patrolParameters = Parameters;
                 const bool repeatPatrol = patrolParameters.GetRepeatPatrol(arContext.rParams->PackageData);
-                const bool clearQueue = !UpdateBuildQueue(arContext, *spref.get(), repeatPatrol);
+                const bool bclearBuildQueue = !UpdateBuildQueue(arContext, *spref.get(), repeatPatrol);
                 bool startedTravel = false;
-                const bool pathingComplete = Actor_IsPathingComplete(ractor);
+                const bool bpathingCompleteC = Actor_IsPathingComplete(ractor);
 
-                if (pathingComplete) {
-                    if (state.builtPathQueue && state.patrolData->SetNextReferenceForPatrol(repeatPatrol, false)) {
+                if (bpathingCompleteC) {
+                    if (rexecState.builtPathQueue && rexecState.patrolData->SetNextReferenceForPatrol(repeatPatrol, false)) {
                         StartUsingQueuedBuiltPath(arContext, abRideHorse);
                         startedTravel = true;
                         goto rebuildQueue;
                     }
-                    if (!state.builtPathQueue)
+                    if (!rexecState.builtPathQueue)
                         goto advancePatrol;
                 } else {
                     bool atReference;
                     {
                         const float arrivalPadding = fAIPatrolHysteresisWidth_uValue_str;
-                        const float radius = state.GetPatrolPointRadius() + arrivalPadding;
+                        const float radius = rexecState.GetPatrolPointRadius() + arrivalPadding;
                         BGSAIWorldLocationRefRadius tempDest(spref, radius, 180.0f);
                         atReference = tempDest.IsRefAt(ractor);
                     }
@@ -1155,22 +1155,22 @@ void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& arContext, bool a
                         goto finishPatrol;
                 }
 
-                if (!state.queuedRequest.get()) {
+                if (!rexecState.queuedRequest.get()) {
                 advancePatrol:
                     const bool repeat = patrolParameters.GetRepeatPatrol(arContext.rParams->PackageData);
-                    if (state.patrolData->SetNextReferenceForPatrol(repeat, true)) {
+                    if (rexecState.patrolData->SetNextReferenceForPatrol(repeat, true)) {
                         StartTravelToRef(arContext, abRideHorse, false);
                         startedTravel = true;
                         goto rebuildQueue;
-                    } else if (pathingComplete) {
-                        state.atReference = true;
+                    } else if (bpathingCompleteC) {
+                        rexecState.atReference = true;
                         arContext.SetNodeSucceeded();
                         goto rebuildQueue;
                     }
                 }
 
             finishPatrol:
-                if (clearQueue) {
+                if (bclearBuildQueue) {
                 rebuildQueue:
                     ClearBuildQueueAndRequests(arContext);
                     if (startedTravel)
@@ -1569,8 +1569,8 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
     }
 
     if (bAtRef) {
-        float fWaitTime = GetWaitTimeForPatrolPoint(*arContext.GetDataList(), spref);
-        if (fWaitTime > 0.0f || rExecState.bAtPatrolPoint) {
+        float ftimeAtRef = GetWaitTimeForPatrolPoint(*arContext.GetDataList(), spref);
+        if (ftimeAtRef > 0.0f || rExecState.bAtPatrolPoint) {
             if (spref->pObjectReference->cFormType == IDLM_ID) {
                 if (!rExecState.pIdleState) {
                     IProcedureTreeExecState* pNew = 0;
@@ -1597,9 +1597,9 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
         }
 
         bool bClear = !UpdateBuildQueue(arContext, *spref, GetLoop(arContext));
-        bool bCreate = !(rExecState.pPatrolData->fCurrentTimeAtReference > 0.0f);
+        bool bbuildNextPath = !(rExecState.pPatrolData->fCurrentTimeAtReference > 0.0f);
         rExecState.pPatrolData->fCurrentTimeAtReference += arContext.rParams.fTimeDelta;
-        if (!(fWaitTime > rExecState.pPatrolData->fCurrentTimeAtReference) && !rExecState.pPendingRequest) {
+        if (!(ftimeAtRef > rExecState.pPatrolData->fCurrentTimeAtReference) && !rExecState.pPendingRequest) {
             if (rExecState.pPatrolData->SetNextReferenceForPatrol(GetLoop(arContext), false)) {
                 if (rExecState.pIdleState) {
                     ProcedureCleanUpContext cleanUpContext = { arContext.rParams.pActor, arContext.rParams.pCleanUp };
@@ -1613,7 +1613,7 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
                     rExecState.bAtPatrolPoint = true;
                 } else if (rExecState.pQueuedPath) {
                     StartUsingQueuedBuiltPath(arContext, abRideHorse);
-                    bCreate = true;
+                    bbuildNextPath = true;
                 } else {
                     StartTravelToRef(arContext, abRideHorse, false);
                 }
@@ -1622,9 +1622,9 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
                 BGSProcessContext_SetNodeSucceeded(&arContext);
             }
         }
-        if (bCreate || bClear) {
+        if (bbuildNextPath || bClear) {
             ClearBuildQueueAndRequests(arContext);
-            if (bCreate) {
+            if (bbuildNextPath) {
                 CreateQueueAndBuildPathToNextAndPathToFuture(arContext, abRideHorse);
             }
         }
@@ -1922,48 +1922,48 @@ protected:
 
 // src: PC_PDB_2019 0x1406eedf0
 bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext, bool abRideHorseC) const {
-    Actor* actor = arContext.rParams->rProcessingActor;
-    BGSProcedurePatrolExecState* state = arContext.rExecState;
-    AIProcess* pprocess = actor->pCurrentProcess;
-    if (state->pSubState) {
-        ProcedureExecArgs cleanUpContext = {actor, arContext.rParams->rActorPackage};
-        state->pSubState->Exit(cleanUpContext);
-        IProcedureTreeExecState* subState = state->pSubState;
+    Actor* ractor = arContext.rParams->rProcessingActor;
+    BGSProcedurePatrolExecState* rexecState = arContext.rExecState;
+    AIProcess* pprocess = ractor->pCurrentProcess;
+    if (rexecState->pSubState) {
+        ProcedureExecArgs cleanUpContext = {ractor, arContext.rParams->rActorPackage};
+        rexecState->pSubState->Exit(cleanUpContext);
+        IProcedureTreeExecState* subState = rexecState->pSubState;
         if (subState) {
             const IBSTCreator<IProcedureTreeExecState>* creator = BSTSingletonImplicit<ExecStateFactoryManager>::QInstance().GetFactory(subState->GetName());
             if (creator) {
                 creator->Destroy(subState);
             }
         }
-        state->pSubState = nullptr;
+        rexecState->pSubState = nullptr;
     }
     bool waiting;
-    if (MountOrDismountHorse(arContext, abRideHorseC) || (actor->IsFlying() && actor->GetFlyState() != FLY_STATE_CRUISING)) {
+    if (MountOrDismountHorse(arContext, abRideHorseC) || (ractor->IsFlying() && ractor->GetFlyState() != FLY_STATE_CRUISING)) {
         waiting = true;
     } else {
         waiting = false;
-        IMovementSetGoal* setGoal = static_cast<IMovementSetGoal*>(actor->QMovementControllerNPC()->GetInterface(IMovementSetGoal_TypeString));
-        if (setGoal) {
-            setGoal->SetPath(state->spQueuedSolution, state->spQueuedRequest.get());
+        IMovementSetGoal* psetGoal = static_cast<IMovementSetGoal*>(ractor->QMovementControllerNPC()->GetInterface(IMovementSetGoal_TypeString));
+        if (psetGoal) {
+            psetGoal->SetPath(rexecState->spQueuedSolution, rexecState->spQueuedRequest.get());
         }
         {
-            BSTSmartPointer<PathingRequest> oldRequest(static_cast<BSTSmartPointer<PathingRequest>&&>(state->spQueuedRequest));
-            state->spQueuedRequest = static_cast<BSTSmartPointer<PathingRequest>&&>(state->spRequest);
-            state->spRequest = static_cast<BSTSmartPointer<PathingRequest>&&>(oldRequest);
+            BSTSmartPointer<PathingRequest> oldRequest(static_cast<BSTSmartPointer<PathingRequest>&&>(rexecState->spQueuedRequest));
+            rexecState->spQueuedRequest = static_cast<BSTSmartPointer<PathingRequest>&&>(rexecState->spRequest);
+            rexecState->spRequest = static_cast<BSTSmartPointer<PathingRequest>&&>(oldRequest);
         }
-        BSPointerHandle<TESObjectREFR> href = state->pPackageData->GetCurrentReference();
+        BSPointerHandle<TESObjectREFR> href = rexecState->pPackageData->GetCurrentReference();
         NiPointer<TESObjectREFR> spcurrentRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spcurrentRef);
         if (spcurrentRef) {
-            state->bPathThroughReference = ShouldPathThroughReference(arContext, *spcurrentRef);
+            rexecState->bPathThroughReference = ShouldPathThroughReference(arContext, *spcurrentRef);
         }
         if (pprocess) {
-            pprocess->SetTarget(actor, href);
-            PathingRequest* path = state->bPathThroughReference ? state->spRequest.get() : nullptr;
-            SetDesiredMoveModeAndPathingSpeed_AIProcess(actor, pprocess, path, actor->GetDistanceSqFromReference(spcurrentRef, false, false, true),
-                          state->GetPatrolPointRadius());
+            pprocess->SetTarget(ractor, href);
+            PathingRequest* path = rexecState->bPathThroughReference ? rexecState->spRequest.get() : nullptr;
+            SetDesiredMoveModeAndPathingSpeed_AIProcess(ractor, pprocess, path, ractor->GetDistanceSqFromReference(spcurrentRef, false, false, true),
+                          rexecState->GetPatrolPointRadius());
         }
-        state->pPackageData->eState = 2;
+        rexecState->pPackageData->eState = 2;
     }
     return !waiting;
 }

@@ -215,15 +215,15 @@ HUDActiveEffectsDisplay::HUDActiveEffectsDisplay(const FlashValue &arFlashObject
   SubObjectsInit.initDisplayInfo.SetVisible(false);
   SubObjectsInit.initDisplayInfo.SetX(0.0);
   SubObjectsInit.initDisplayInfo.SetY(0.0);
-  float y = 0.0f;
+  float position = 0.0f;
   for (unsigned int i = 0; i < MaxNumClips; ++i) {
-    y -= ClipHeight;
-    SubObjectsInit.initDisplayInfo.SetX(y);
+    position -= ClipHeight;
+    SubObjectsInit.initDisplayInfo.SetX(position);
     ActiveEffectClipsA.push_back(new BSGFxShaderFXTarget(ClipHolderInternal_mc, SubObjectsInit));
     BSGFxShaderFXTarget *pClip = ActiveEffectClipsA.back();
     BSGFxDisplayObjectScopedUpdate(*pClip).ScaleToHeight(ClipHeight);
     ShaderFXObjectsA.AddTarget(pClip);
-    y -= ClipSpacer;
+    position -= ClipSpacer;
   }
 }
 }   // namespace ns_HUDActiveEffectsDisplay_ctor

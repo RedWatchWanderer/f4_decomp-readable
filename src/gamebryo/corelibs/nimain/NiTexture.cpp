@@ -384,9 +384,9 @@ extern "C" {
 
 // src: PC_PDB_2019 0x141ba5350
 const char* LocalFn(const void* tex) {
-    unsigned int fmt = IRendererResourceManager_pInstance->GetTextureFormat(tex);
+    unsigned int eformat = IRendererResourceManager_pInstance->GetTextureFormat(tex);
     unsigned int idx;
-    switch (fmt) {
+    switch (eformat) {
     case 28:
         idx = 6;
         break;

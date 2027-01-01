@@ -57,9 +57,9 @@ bool BSOcclusionPlane::WithinFrustum(const NiFrustumPlanes &aPlanes, bool abView
   UpdateVertices();
   NiPoint3 kpoints[4];
   memcpy_s(kpoints, sizeof(kpoints), kCachedVertices, sizeof(kpoints));
-  bool bVisible = TestQuadVisible(aPlanes, kpoints, bDisabledPlanes);
-  if (bVisible || !abViewHitPlane)
-    return bVisible;
+  bool breturn = TestQuadVisible(aPlanes, kpoints, bDisabledPlanes);
+  if (breturn || !abViewHitPlane)
+    return breturn;
   NiPoint3 kDiff;
   kDiff.x = akViewIntersection.x - kCenter.x;
   kDiff.y = akViewIntersection.y - kCenter.y;
@@ -132,18 +132,18 @@ bool BSOcclusionPlane::WithinFrustumDistFirst(const NiFrustumPlanes &aPlanes, co
     memcpy_s(kPoints, sizeof(kPoints), kCachedVertices, sizeof(kCachedVertices));
     NiPlane koccplane;
     NiPlane_ctor_NiPoint3_2(koccplane, kPoints[0], kPoints[1], kPoints[2]);
-    float distance = koccplane.DistanceTo(aViewPos);
+    float fdist = koccplane.DistanceTo(aViewPos);
     if (this && GetRTTI() == &BSPortal_ms_RTTI && bFadePortals_uValue_str) {
         NiPoint3 delta = kCenter - aViewPos;
         if (delta.Dot(delta) > kHalfExtents.SqrLength() * fPortalFadeMultiplier_uValue_str)
             return false;
     }
 
-    NiPoint3 kintersect = aViewPos + koccplane.m_kNormal * -distance;
+    NiPoint3 kintersect = aViewPos + koccplane.m_kNormal * -fdist;
     const NiPlane &clip = aPlanes.m_akCullingPlanes[0];
-    float clipDistance = clip.DistanceTo(aViewPos);
-    distance += clipDistance;
-    if (distance >= -5.0f && distance < 5.0f) {
+    float fnegativeneardist = clip.DistanceTo(aViewPos);
+    fdist += fnegativeneardist;
+    if (fdist >= -5.0f && fdist < 5.0f) {
         const NiPoint2 &extents = kHalfExtents;
         NiPoint3 offset;
         offset.x = kintersect.x - kCenter.x;
@@ -160,7 +160,7 @@ bool BSOcclusionPlane::WithinFrustumDistFirst(const NiFrustumPlanes &aPlanes, co
         if (fabsf(horizontalDistance) <= extents.x && fabsf(axis.Dot(offset)) <= extents.y)
             return GetRTTI() == &BSPortal_ms_RTTI;
     }
-    return WithinFrustum(aPlanes, clip.DistanceTo(kintersect) > clipDistance, kintersect);
+    return WithinFrustum(aPlanes, clip.DistanceTo(kintersect) > fnegativeneardist, kintersect);
 }
 }   // namespace ns_BSOcclusionPlane_WithinFrustumDistFirst
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

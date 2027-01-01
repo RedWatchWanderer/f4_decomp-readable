@@ -192,8 +192,8 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
       if (!crippled) {
         BGSBodyPartData *pbodyPartData = Actor_GetBodyPartData(apActor);
         if (pbodyPartData)
-          for (int i = 0; i < 26; ++i) {
-            BGSBodyPart *pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, i);
+          for (int elimbIndex = 0; elimbIndex < 26; ++elimbIndex) {
+            BGSBodyPart *pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, elimbIndex);
             if (pbodyPart && pbodyPart->Data_pActorValue == &arInfo) {
               unsigned index = pbodyPart->Data_cGeometrySegmentIndex;
               BGSBodyPart_HideOnCrippleGeometry(index, ActorMethods(apActor).Get3D(apActor));
@@ -213,19 +213,19 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
   BGSObjectInstanceExtra *pinstanceExtra = reinterpret_cast<BGSObjectInstanceExtra *>(
       apActor->spExtraList.pPtr->Get(0x35));
   if (pinstanceExtra) {
-    bool update = false;
+    bool bremovedMods = false;
     if (ActorMethods(apActor).GetVisualsRace(apActor)->subsegments())
-      update = BGSObjectInstanceExtra_UpdateLimbSubsegmentDamage(pinstanceExtra, *apActor, arInfo, afOriginalValue,
+      bremovedMods = BGSObjectInstanceExtra_UpdateLimbSubsegmentDamage(pinstanceExtra, *apActor, arInfo, afOriginalValue,
                              afOriginalValue + afDelta);
     else if (afOriginalValue > 0 && afOriginalValue + afDelta <= 0) {
       IFormFactory *factory =
           IFormFactory_GetFormFactory(apActor->data.pObjectReference->cFormType);
       if (factory && factory->vtable->GetModTemplate(factory)) {
         unsigned uimodsRemaining = 0x7fffffff;
-        update = BGSObjectInstanceExtra_RemoveModsOnLimb(pinstanceExtra, *apActor, arInfo, uimodsRemaining, 0);
+        bremovedMods = BGSObjectInstanceExtra_RemoveModsOnLimb(pinstanceExtra, *apActor, arInfo, uimodsRemaining, 0);
       }
     }
-    if (update) {
+    if (bremovedMods) {
       apActor->spExtraList.pPtr->Remove(0xba);
       ExtraDataList_CreateInstanceData(apActor->spExtraList.pPtr, apActor->data.pObjectReference,
                     false);

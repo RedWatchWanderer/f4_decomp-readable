@@ -1169,9 +1169,9 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
     }
     if (ractor->pCurrentProcess != 0)
     {
-        void* value13 = ractor->pCurrentProcess;
+        void* pproc = ractor->pCurrentProcess;
         tmp2 = BSUntypedPointerHandle_21_5_hNull;
-        AIProcess_SetFollowTarget(value13, &tmp2);
+        AIProcess_SetFollowTarget(pproc, &tmp2);
     }
     if (value6 != 0)
     {
@@ -1333,12 +1333,12 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRide
 	{
 	kLocal10.u0 = hTarget;
 	AIProcess_SetFollowTarget(u3002, &kLocal10);
-	unsigned int processLevel = Actor_GetProcessLevel(ractor);
-	if ((unsigned int)processLevel)
+	unsigned int eprocLevel = Actor_GetProcessLevel(ractor);
+	if ((unsigned int)eprocLevel)
 	{
-	if ((unsigned int)processLevel != 1)
+	if ((unsigned int)eprocLevel != 1)
 	{
-	if (((unsigned int)processLevel + 0xfffffffe) <= 1)
+	if (((unsigned int)eprocLevel + 0xfffffffe) <= 1)
 	{
 	BGSProcedureFollowExecState_ProcessLow(this, &apArg1, (unsigned char)((unsigned char)abRideHorse));
 	}

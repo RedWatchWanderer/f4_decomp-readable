@@ -235,7 +235,7 @@ public:
 void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     BSGeometry *pgeom = apCurrentPass->pGeometry;
     BSLightingShaderProperty *pprop = apCurrentPass->pShaderProperty;
-    const NiTransform &kWorld = pgeom->m_kWorld;
+    const NiTransform &transform = pgeom->m_kWorld;
     Space space = static_cast<Space>(!((uiCurrentTechniqueID >> 1) & 1));
     BSGraphics::VertexShader *vertexShader = BSShader_pCurrentVertexShader;
     BSGraphics::CheckCurrentThread();
@@ -264,7 +264,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     case 13:
     case 15:
     case 18:
-        GeometrySetupConstantWorld(pPerGeometryVS, kWorld);
+        GeometrySetupConstantWorld(pPerGeometryVS, transform);
         break;
     case 12:
         if (!(uiCurrentTechniqueID & 0x20))
@@ -273,10 +273,10 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     }
 
     if (!(uiCurrentTechniqueID & 2))
-        GeometrySetupConstantWorldViewProj(pPerGeometryVS, kWorld);
+        GeometrySetupConstantWorldViewProj(pPerGeometryVS, transform);
 
     XMMATRIX d3dInvWorld;
-    BSUtilities::GetInverseWorldMatrix(kWorld, false, d3dInvWorld);
+    BSUtilities::GetInverseWorldMatrix(transform, false, d3dInvWorld);
     GeometrySetupConstantDirectionalLight(pPerGeometryPS, apCurrentPass, d3dInvWorld, space);
 
     bool bSingleLevel = apCurrentPass->IsSingleLevel();
@@ -296,25 +296,25 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     if (BSShader_pCurrentPixelShader->slots[14] != 255) {
         BSLightingShaderPixelConstants::GetSize(14, 0);
         float *pSpecular = PixelParam(pPerGeometryPS, 14);
-        float fPower = plitmat->specularPower;
-        if (fPower > 0.0f || fPower < 1.0f)
-            fPower = 1.0f;
-        pSpecular[0] = fPower;
+        float fsmoothness = plitmat->specularPower;
+        if (fsmoothness > 0.0f || fsmoothness < 1.0f)
+            fsmoothness = 1.0f;
+        pSpecular[0] = fsmoothness;
         float fRolloff = 0.0f;
         if (pprop->GetFlag(0))
             fRolloff = plitmat->subsurfaceRolloff;
         pSpecular[1] = fRolloff;
-        pSpecular[2] = fPower;
+        pSpecular[2] = fsmoothness;
         pSpecular[3] = 1.0f;
     }
 
-    int iNumLights = apCurrentPass->ucNumLights - 1;
-    if (iNumLights > 0) {
-        float fWorldScale = kWorld.m_fScale;
+    int inumPointLights = apCurrentPass->ucNumLights - 1;
+    if (inumPointLights > 0) {
+        float fscale = transform.m_fScale;
         unsigned int uiTechnique = (uiCurrentTechniqueID >> 8) & 0x3f;
         if (uiTechnique == 1 || uiTechnique == 16)
-            fWorldScale = 1.0f;
-        GeometrySetupConstantPointLights(pPerGeometryPS, apCurrentPass, d3dInvWorld, iNumLights, 0, fWorldScale, space);
+            fscale = 1.0f;
+        GeometrySetupConstantPointLights(pPerGeometryPS, apCurrentPass, d3dInvWorld, inumPointLights, 0, fscale, space);
     } else {
         PixelParam(pPerGeometryPS, 1)[3] = 0.0f;
     }
@@ -337,7 +337,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
             GeometrySetupConstantProjectedUVData(pPerGeometryPS, static_cast<BSMultiIndexTriShape *>(pgeom), pprop);
         } else {
             XMMATRIX ktextureProj;
-            GenerateProjectionMatrix(kWorld, ktextureProj, ((uiCurrentTechniqueID >> 8) & 0x3f) == 1);
+            GenerateProjectionMatrix(transform, ktextureProj, ((uiCurrentTechniqueID >> 8) & 0x3f) == 1);
             StoreTransposed(VertexMatrixParam(pPerGeometryVS, 25), ktextureProj);
             GeometrySetupConstantProjectedUVData(pPerGeometryPS, 0, pprop);
         }
@@ -355,8 +355,8 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 
     if (apCurrentPass->eAccumulationHint == 10) {
         BSFadeNode *pFadeNode = pprop->fadeNode;
-        float fFade = apCurrentPass->IsSingleLevel() ? pFadeNode->fMeshLODFadeAmount : pFadeNode->fCurrentFade;
-        unsigned int uiref = static_cast<unsigned char>(static_cast<unsigned int>(fFade * 31.0f));
+        float ffadealpha = apCurrentPass->IsSingleLevel() ? pFadeNode->fMeshLODFadeAmount : pFadeNode->fCurrentFade;
+        unsigned int uiref = static_cast<unsigned char>(static_cast<unsigned int>(ffadealpha * 31.0f));
         RendererState &state = CurrentState();
         if (state.stencilMode != 11 || state.stencilRef != uiref) {
             state.dirty |= 4;

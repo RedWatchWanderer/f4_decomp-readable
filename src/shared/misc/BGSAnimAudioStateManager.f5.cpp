@@ -354,8 +354,8 @@ void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const 
     fMaxDistanceSqr *= 1.1f;
     fMaxDistanceSqr *= fMaxDistanceSqr;
 
-    float fListenerDistanceSqr = aIsPlayer ? 0.0f : BSAudioManager_QInstance().GetListenerDistanceSq(arToFollow.m_kWorld.m_Translate);
-    bool isAudible = fMaxDistanceSqr >= fListenerDistanceSqr;
+    float refDistSq = aIsPlayer ? 0.0f : BSAudioManager_QInstance().GetListenerDistanceSq(arToFollow.m_kWorld.m_Translate);
+    bool inRange = fMaxDistanceSqr >= refDistSq;
     bool isLoop = BGSSoundDescriptorForm_GetIsLoop(&arDescriptor);
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > refHndl = arRef.GetHandle();
@@ -376,7 +376,7 @@ void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const 
     BSTSmartPointer<AnimSoundEntry> spentry;
     if (!isLoop)
     {
-        if (!isAudible)
+        if (!inRange)
             return;
     }
     else if (sprefSounds->table.GetAt(arSoundKey, spentry))
@@ -384,7 +384,7 @@ void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const 
         return;
     }
 
-    spentry = new AnimSoundEntry(&arDescriptor, fMaxDistanceSqr, arNodeName, isAudible, isLoop);
+    spentry = new AnimSoundEntry(&arDescriptor, fMaxDistanceSqr, arNodeName, inRange, isLoop);
 
     unsigned int uiHashRaw;
     BSCRC32::GenerateCRC(uiHashRaw, static_cast<unsigned __int64>(reinterpret_cast<size_t>(arSoundKey.pData)), 0);
@@ -393,11 +393,11 @@ void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const 
     while (!sprefSounds->table.CallSetAt(sprefSounds->table.pTable, uiHash, arSoundKey, spentry, functor))
         sprefSounds->table.DoRehash();
 
-    if (isAudible)
+    if (inRange)
     {
         BGSSoundDescriptorForm* pDescriptor = &arDescriptor;
 
-        BSAudioManager_QInstance().GetSoundHandle(spentry->handle, *(pDescriptor ? &pDescriptor->soundDescriptor : 0), sqrtf(fListenerDistanceSqr), 0x10, 0);
+        BSAudioManager_QInstance().GetSoundHandle(spentry->handle, *(pDescriptor ? &pDescriptor->soundDescriptor : 0), sqrtf(refDistSq), 0x10, 0);
         spentry->handle.SetObjectToFollow(&arToFollow);
         spentry->handle.Play();
     }

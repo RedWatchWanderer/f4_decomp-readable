@@ -168,15 +168,15 @@ void ExtraDataList::SetLightData(const ExtraLightDataStruct& arLightData)
     AutoMemContext memContext(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
     if (!arLightData.IsDefault())
     {
-        ExtraLightData* pLightData = static_cast<ExtraLightData*>(GetExtraData(EXTRA_LIGHT_DATA));
-        if (!pLightData)
+        ExtraLightData* pextra = static_cast<ExtraLightData*>(GetExtraData(EXTRA_LIGHT_DATA));
+        if (!pextra)
         {
-            pLightData = new ExtraLightData();
-            AddExtra(pLightData);
+            pextra = new ExtraLightData();
+            AddExtra(pextra);
         }
-        pLightData->Data = arLightData;
-        if (pLightData->IsDefault())
-            RemoveExtra(pLightData, true);
+        pextra->Data = arLightData;
+        if (pextra->IsDefault())
+            RemoveExtra(pextra, true);
     }
     else
     {

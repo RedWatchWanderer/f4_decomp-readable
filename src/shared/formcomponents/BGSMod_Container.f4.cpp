@@ -434,9 +434,9 @@ BSTDataBuffer<1, BSDataBufferHeapAllocator>* BGSMod::Container::MakeInstance(
                     if (Find(parentA, pKeyword) == 0xFFFFFFFF)
                     {
                         TESForm* pModForm = inst.pMod;
-                        BGSAttachParentArray* pParents = TESForm_GetFormComponent_2(pModForm, 'APPA');
+                        BGSAttachParentArray* pparents = TESForm_GetFormComponent_2(pModForm, 'APPA');
                         RemoveParentFunctor kRemoveParent(parentA);
-                        BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d8d906d4(&pParents->kKeywords, &kRemoveParent);
+                        BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d8d906d4(&pparents->kKeywords, &kRemoveParent);
                         attachmentA.RemoveFast(i);
                         i = 0;
                         continue;
@@ -699,21 +699,21 @@ void CollectModsFromModInstance(const Attachment::Instance &arInstance, const IN
     BSScrapArray<unsigned> lvlkeyvalidA(count);
     BSScrapArray<unsigned> lvlvalidA(count);
     {
-        unsigned roll = BSRandom::UnsignedInt(100);
+        unsigned uipickchance = BSRandom::UnsignedInt(100);
         for (unsigned i = 0; i < count; ++i) {
             if (arFilter.uiLevelOverride && pmoddata[i].ucIndex > arFilter.uiLevelOverride)
                 continue;
             lvlvalidA.Add(i);
             bool bdefault = false;
             if (pmoddata[i].pMod) {
-                unsigned chance = pmoddata[i].pMod->GetFilterChance(arFilter, arInstance.pMod, bdefault);
+                unsigned uichance = pmoddata[i].pMod->GetFilterChance(arFilter, arInstance.pMod, bdefault);
                 if (bdefault && !arInstance.bOptional) {
                     etcA.Add(i);
-                } else if (chance) {
+                } else if (uichance) {
                     lvlkeyvalidA.Add(i);
-                    if (roll <= chance)
+                    if (uipickchance <= uichance)
                         pickA.Add(i);
-                    if (chance >= 100)
+                    if (uichance >= 100)
                         mustpickA.Add(i);
                 }
             }

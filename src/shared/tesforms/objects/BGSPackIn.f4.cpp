@@ -196,9 +196,9 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
 {
     TESForm_LoadForm(object, file);
     TESForm_SetInitialized(object, 0);
-    int32_t chunk = TESFile_GetTESChunk(file);
-    while (chunk != 0) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(file);
+    while (chunkid != 0) {
+        switch (chunkid) {
         case 0x4c4d424f:
         case 0x544c424f:
         case 0x4554424f: {
@@ -236,7 +236,7 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
         if (!TESFile_NextChunk(file)) {
             break;
         }
-        chunk = TESFile_GetTESChunk(file);
+        chunkid = TESFile_GetTESChunk(file);
     }
     return true;
 }

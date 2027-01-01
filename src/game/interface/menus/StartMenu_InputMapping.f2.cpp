@@ -153,10 +153,10 @@ public:
 
 // src: PC_PDB_2019 0x140bc0bf0
 void RemapHandler::PerformInputProcessing(const InputEvent *apQueueHead) {
-  const InputEvent *pEvent = apQueueHead;
-  while (spMoviePtr && pEvent) {
-    if (pEvent->eEventType == IET_BUTTON) {
-      const ButtonEvent *pButton = static_cast<const ButtonEvent *>(pEvent);
+  const InputEvent *pcurrEvent = apQueueHead;
+  while (spMoviePtr && pcurrEvent) {
+    if (pcurrEvent->eEventType == IET_BUTTON) {
+      const ButtonEvent *pButton = static_cast<const ButtonEvent *>(pcurrEvent);
       if (((BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && pButton->eDevice == ID_GAMEPAD) ||
            (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && (unsigned int)pButton->eDevice <= ID_MOUSE)) &&
           pButton->fValue == 0.0f && pButton->fHeldDownSecs >= 0.0f) {
@@ -173,7 +173,7 @@ void RemapHandler::PerformInputProcessing(const InputEvent *apQueueHead) {
         StopRemapMode();
       }
     }
-    pEvent = pEvent->pNext;
+    pcurrEvent = pcurrEvent->pNext;
   }
 }
 } // namespace nsStartMenu_InputMapping

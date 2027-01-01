@@ -358,27 +358,27 @@ public:
 
 // src: PC_PDB_2019 0x1409b5c40
 CombatSuppressiveFireBehavior *CombatTacticalUtilities::RequestSuppressiveFireBehavior(CombatSuppressiveFireRequest &arRequest) {
-  CombatSuppressiveFireBehavior *pSuppressor = FindSuppressor(arRequest);
-  if (pSuppressor) {
-    pSuppressor->Flags |= 8;
-    if (pSuppressor->hSuppressor.value != pSuppressor->hRequester.value && !pSuppressor->TestFlag(1) &&
+  CombatSuppressiveFireBehavior *pbehavior = FindSuppressor(arRequest);
+  if (pbehavior) {
+    pbehavior->Flags |= 8;
+    if (pbehavior->hSuppressor.value != pbehavior->hRequester.value && !pbehavior->TestFlag(1) &&
         !arRequest.pActor->TestFlag(14)) {
-      bool bStarted;
+      bool bresult;
       {
-        const int eType = pSuppressor->eDialogueType;
+        const int eType = pbehavior->eDialogueType;
         const int edialogueTopicArray[5] = {0x2a, 0x2a, 0x2a, 0x29, 0x2a};
-        ActorHandle hTarget(pSuppressor->hSuppressor.value);
+        ActorHandle hTarget(pbehavior->hSuppressor.value);
         ActorRef sptarget(hTarget);
-        bStarted = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(arRequest.pActor, sptarget.actor, 3,
+        bresult = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(arRequest.pActor, sptarget.actor, 3,
                                                 edialogueTopicArray[eType], false, -1.0f);
       }
-      if (bStarted)
-        pSuppressor->Flags |= 4;
+      if (bresult)
+        pbehavior->Flags |= 4;
       else
-        pSuppressor->Flags &= ~4u;
+        pbehavior->Flags &= ~4u;
     }
   }
-  return pSuppressor;
+  return pbehavior;
 }
 }   // namespace ns_CombatTacticalUtilities_RequestSuppressiveFireBehavior
 
@@ -2020,10 +2020,10 @@ bool CombatBlackboard::Get<CombatSuppressiveFireBehavior*>(const CombatBlackboar
                                                           CombatSuppressiveFireBehavior*& arData) const
 {
     BSAutoReadLock lock(&Lock);
-    uint32_t uiOffset = 0xffffffff;
-    if (Map.m_table.GetAt(&arKey, uiOffset) && !(uiOffset & 0xf0000000))
-        arData = *(CombatSuppressiveFireBehavior**)Stack.GetData(uiOffset);
-    const bool bresult = !(uiOffset & 0xf0000000);
+    uint32_t uioffset = 0xffffffff;
+    if (Map.m_table.GetAt(&arKey, uioffset) && !(uioffset & 0xf0000000))
+        arData = *(CombatSuppressiveFireBehavior**)Stack.GetData(uioffset);
+    const bool bresult = !(uioffset & 0xf0000000);
     lock.Release();
     return bresult;
 }
@@ -2500,11 +2500,11 @@ template <>
 void CombatBlackboard::Remove<CombatSuppressiveFireBehavior*>(const CombatBlackboardKey<CombatSuppressiveFireBehavior*>& arKey)
 {
     BSAutoWriteLock lock(&Lock);
-    uint32_t uiOffset;
-    if (Map.m_table.GetAt(&arKey, uiOffset)) {
-        if (!(uiOffset & 0xf0000000)) {
-            arKey.Destroy(Stack.GetData(uiOffset));
-            Map.m_table.SetAt(&arKey, uiOffset | 0xf0000000);
+    uint32_t uioffset;
+    if (Map.m_table.GetAt(&arKey, uioffset)) {
+        if (!(uioffset & 0xf0000000)) {
+            arKey.Destroy(Stack.GetData(uioffset));
+            Map.m_table.SetAt(&arKey, uioffset | 0xf0000000);
         }
     }
     lock.Release();
@@ -2759,17 +2759,17 @@ void CombatBlackboard::Set<CombatSuppressiveFireBehavior*>(const CombatBlackboar
                                                           CombatSuppressiveFireBehavior* const& arData)
 {
     BSAutoWriteLock lock(&Lock);
-    uint32_t uiOffset;
-    const bool bfound = Map.m_table.GetAt(&arKey, uiOffset);
-    if (!bfound || (uiOffset & 0xf0000000)) {
-        if (bfound && uiOffset != 0xffffffff)
-            uiOffset &= 0x0fffffff;
+    uint32_t uioffset;
+    const bool bfound = Map.m_table.GetAt(&arKey, uioffset);
+    if (!bfound || (uioffset & 0xf0000000)) {
+        if (bfound && uioffset != 0xffffffff)
+            uioffset &= 0x0fffffff;
         else
-            uiOffset = Stack.Allocate(arKey.GetSize());
-        arKey.Construct(Stack.GetData(uiOffset));
-        Map.m_table.SetAt(&arKey, uiOffset);
+            uioffset = Stack.Allocate(arKey.GetSize());
+        arKey.Construct(Stack.GetData(uioffset));
+        Map.m_table.SetAt(&arKey, uioffset);
     }
-    *(CombatSuppressiveFireBehavior**)Stack.GetData(uiOffset) = arData;
+    *(CombatSuppressiveFireBehavior**)Stack.GetData(uioffset) = arData;
     lock.Release();
 }
 }   // namespace ns_CombatBlackboard_Set_CombatSuppressiveFireBehavior
@@ -3749,10 +3749,10 @@ struct BSTArray
 
 bool BSTArray::BSTArray_Insert_Actor(uint32_t aiIndex, const HandleFloat& aValue)
 {
-    bool inserted = InsertUninit(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), pBuffer, uiAllocSize, aiIndex, sizeof(HandleFloat));
-    if (inserted)
+    bool bres = InsertUninit(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), pBuffer, uiAllocSize, aiIndex, sizeof(HandleFloat));
+    if (bres)
         new (&static_cast<HandleFloat*>(pBuffer)[aiIndex]) HandleFloat(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_Actor
 

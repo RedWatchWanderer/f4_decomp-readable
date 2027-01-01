@@ -195,7 +195,7 @@ struct BSCuller {
 bool BSPreCulledObjects_QEnabled();
 int BSCuller::Add(NiAVObject *apObj, const NiBound &aBound,
                   int aiCombinedStart) {
-  int next = -1;
+  int ireturn = -1;
   bool bprecull = BSPreCulledObjects_QEnabled() && !bIgnorePrecull;
   if (aiCombinedStart < 0) {
     pObject[uiSize] = apObj;
@@ -204,19 +204,19 @@ int BSCuller::Add(NiAVObject *apObj, const NiBound &aBound,
   }
   if (!bprecull && apObj->IsGeometry() && apObj->IsGeometry()->type == 15) {
     InstancedGeometry *geometry = static_cast<InstancedGeometry *>(apObj);
-    unsigned i = aiCombinedStart > 0 ? aiCombinedStart : 0;
-    for (; i < geometry->instanceCount; ++i) {
+    unsigned uib = aiCombinedStart > 0 ? aiCombinedStart : 0;
+    for (; uib < geometry->instanceCount; ++uib) {
       if (uiSize >= 512)
         break;
-      const NiBound &instance = geometry->instances[i].bound;
+      const NiBound &instance = geometry->instances[uib].bound;
       pObject[uiSize] = 0;
       putBound(instance);
       finish(apObj->flagged());
     }
-    if (i < geometry->instanceCount)
-      next = i;
+    if (uib < geometry->instanceCount)
+      ireturn = uib;
   }
-  return next;
+  return ireturn;
 }
 }   // namespace ns_BSCuller_Add
 
@@ -1677,7 +1677,7 @@ void BSCullingProcess::Process(NiAVObject *apObject) {
     if (!apObject->flag(11)) {
       int puisaveActive[256];
       BSCompoundFrustum_GetActivePlaneState(pCompoundFrustum, puisaveActive, 256);
-      unsigned active = m_kPlanes.m_uiActivePlanes;
+      unsigned uicullingplanes = m_kPlanes.m_uiActivePlanes;
       if ((pCompoundFrustum->bSkipViewFrustum ||
            dispatchTable()->TestBaseVisibility(this,
                                                apObject->m_kWorldBound)) &&
@@ -1689,7 +1689,7 @@ void BSCullingProcess::Process(NiAVObject *apObject) {
         apObject->accumulated(false);
       }
       BSCompoundFrustum_SetActivePlaneState(pCompoundFrustum, puisaveActive, 256);
-      m_kPlanes.m_uiActivePlanes = active;
+      m_kPlanes.m_uiActivePlanes = uicullingplanes;
     } else {
       apObject->methods->OnVisible(apObject, this);
       if (bUpdateAccumulateFlag)
@@ -1801,11 +1801,11 @@ void BSCullingProcess::BSCullingProcess_ProcessNonRecurse(NiAVObject* apObject)
             }
             uint32_t puisaveActive[0x100];
             BSCompoundFrustum_GetActivePlaneState(pCompoundFrustum, puisaveActive, 0x100);
-            uint32_t savedMode = m_kPlanes_m_uiActivePlanes;
+            uint32_t uicullingplanes = m_kPlanes_m_uiActivePlanes;
             if ((pCompoundFrustum->bSkipViewFrustum || Accepts(apObject->m_kWorldBound_m_kCenter)) && BSCompoundFrustum_Process_NiAVObject(pCompoundFrustum, apObject))
                 AppendNonAccum(apObject);
             BSCompoundFrustum_SetActivePlaneState(pCompoundFrustum, puisaveActive, 0x100);
-            m_kPlanes_m_uiActivePlanes = savedMode;
+            m_kPlanes_m_uiActivePlanes = uicullingplanes;
         }
         else if (apObject->IsForced() || m_kPlanes_m_uiActivePlanes == 0 || Accepts(apObject->m_kWorldBound_m_kCenter))
         {
@@ -2461,48 +2461,48 @@ extern bool NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(RenderObject *, Cu
 extern bool BSInstanceGroup_CullInstances(RenderObject *, CullingWork *);
 
 void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, BSShaderAccumulator *apAccumulator) {
-  int instanceIndex = -1;
-  RenderObject *group = nullptr;
+  int icombinedoffset = -1;
+  RenderObject *pcombined = nullptr;
   bool bcombinedaccumulated = true;
   for (CullingWork &item : *arArena) {
     CullingWork *work = &item;
-    for (unsigned i = 0; i < work->count; ++i) {
-      RenderObject *object = work->objects[i];
+    for (unsigned iobj = 0; iobj < work->count; ++iobj) {
+      RenderObject *pobj = work->objects[iobj];
 
-      if (work->visible[i].finish)
+      if (work->visible[iobj].finish)
         apAccumulator->methods->resetBound(apAccumulator);
-      if (work->visible[i].start) {
+      if (work->visible[iobj].start) {
         if (BSShaderAccumulator_IsGroupingAlphas(apAccumulator))
           apAccumulator->methods->resetBound(apAccumulator);
-        if (object->m_pkParent)
-          apAccumulator->methods->setBound(apAccumulator, &object->m_pkParent->worldBound,
+        if (pobj->m_pkParent)
+          apAccumulator->methods->setBound(apAccumulator, &pobj->m_pkParent->worldBound,
                                      false);
       }
       if ((!BSPreCulledObjects_QEnabled() || work->skipOverride) &&
-          (group || object->ucType == 15)) {
+          (pcombined || pobj->ucType == 15)) {
         unsigned scanIndex = 0;
-        if (!group) {
-          group = object;
+        if (!pcombined) {
+          pcombined = pobj;
           bcombinedaccumulated = false;
           scanIndex = 1;
         } else if (bcombinedaccumulated) {
-          const unsigned remaining = group->instanceCount - instanceIndex;
-          if (i + remaining > work->count) {
-            instanceIndex += work->count - i;
-            i = work->count;
+          const unsigned iboundsleft = pcombined->instanceCount - icombinedoffset;
+          if (iobj + iboundsleft > work->count) {
+            icombinedoffset += work->count - iobj;
+            iobj = work->count;
           } else {
-            i = i + remaining - 1;
+            iobj = iobj + iboundsleft - 1;
             bcombinedaccumulated = false;
-            instanceIndex = -1;
-            group = nullptr;
+            icombinedoffset = -1;
+            pcombined = nullptr;
           }
         }
-        if (group && !bcombinedaccumulated) {
-          unsigned count = group->instanceCount;
-          unsigned start = instanceIndex < 0 ? 0 : instanceIndex;
+        if (pcombined && !bcombinedaccumulated) {
+          unsigned count = pcombined->instanceCount;
+          unsigned start = icombinedoffset < 0 ? 0 : icombinedoffset;
           unsigned remaining = count - start;
           unsigned char visible = 0;
-          scanIndex += i;
+          scanIndex += iobj;
           unsigned instance = start;
           while (!visible && instance < count && scanIndex < work->count) {
             visible = work->visible[scanIndex].result |
@@ -2512,38 +2512,38 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, BSShaderAccumu
           }
           if (visible) {
             bcombinedaccumulated = true;
-            apAccumulator->methods->append(apAccumulator, group);
+            apAccumulator->methods->append(apAccumulator, pcombined);
           }
-          if (i + remaining + (instanceIndex < 0) <= work->count) {
-            i += group->instanceCount -
-                 (instanceIndex + 1 < 0 ? 0 : instanceIndex + 1);
-            instanceIndex = -1;
+          if (iobj + remaining + (icombinedoffset < 0) <= work->count) {
+            iobj += pcombined->instanceCount -
+                 (icombinedoffset + 1 < 0 ? 0 : icombinedoffset + 1);
+            icombinedoffset = -1;
             bcombinedaccumulated = false;
-            group = nullptr;
+            pcombined = nullptr;
           } else {
-            instanceIndex += work->count - i;
-            i = work->count - 1;
+            icombinedoffset += work->count - iobj;
+            iobj = work->count - 1;
           }
         }
-      } else if (work->visible[i].result | work->visible[i].flagged) {
-        if (anonymous_namespace_AccumulatePassesFromArena_idothis_BSCullingGroup && object->ucType == 10) {
-          if (!apAccumulator->m_pkCamera || BSMultiStreamInstanceTriShape_CullGroups(object, work, apAccumulator->m_pkCamera)) {
-            apAccumulator->methods->append(apAccumulator, object);
+      } else if (work->visible[iobj].result | work->visible[iobj].flagged) {
+        if (anonymous_namespace_AccumulatePassesFromArena_idothis_BSCullingGroup && pobj->ucType == 10) {
+          if (!apAccumulator->m_pkCamera || BSMultiStreamInstanceTriShape_CullGroups(pobj, work, apAccumulator->m_pkCamera)) {
+            apAccumulator->methods->append(apAccumulator, pobj);
           }
-        } else if (object->ucType == 14) {
-          if (object->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
-            if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(object, work)) {
-              apAccumulator->methods->append(apAccumulator, object);
+        } else if (pobj->ucType == 14) {
+          if (pobj->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
+            if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(pobj, work)) {
+              apAccumulator->methods->append(apAccumulator, pobj);
             }
-          } else if (object->ucType == 14) {
-            if (BSInstanceGroup_CullInstances(object, work)) {
-              apAccumulator->methods->append(apAccumulator, object);
+          } else if (pobj->ucType == 14) {
+            if (BSInstanceGroup_CullInstances(pobj, work)) {
+              apAccumulator->methods->append(apAccumulator, pobj);
             }
           } else {
-            apAccumulator->methods->append(apAccumulator, object);
+            apAccumulator->methods->append(apAccumulator, pobj);
           }
         } else {
-          apAccumulator->methods->append(apAccumulator, object);
+          apAccumulator->methods->append(apAccumulator, pobj);
         }
       }
     }
@@ -2651,48 +2651,48 @@ extern bool NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(RenderObject *, Cu
 extern bool BSInstanceGroup_CullInstances(RenderObject *, CullingWork *);
 
 void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, BSShaderAccumulator *apAccumulator) {
-  int instanceIndex = -1;
-  RenderObject *group = nullptr;
+  int icombinedoffset = -1;
+  RenderObject *pcombined = nullptr;
   bool bcombinedaccumulated = true;
   for (CullingWork &item : *arArena) {
     CullingWork *work = &item;
-    for (unsigned i = 0; i < work->count; ++i) {
-      RenderObject *object = work->objects[i];
+    for (unsigned iobj = 0; iobj < work->count; ++iobj) {
+      RenderObject *pobj = work->objects[iobj];
 
-      if (work->visible[i].finish)
+      if (work->visible[iobj].finish)
         apAccumulator->methods->resetBound(apAccumulator);
-      if (work->visible[i].start) {
+      if (work->visible[iobj].start) {
         if (BSShaderAccumulator_IsGroupingAlphas(apAccumulator))
           apAccumulator->methods->resetBound(apAccumulator);
-        if (object->m_pkParent)
-          apAccumulator->methods->setBound(apAccumulator, &object->m_pkParent->worldBound,
+        if (pobj->m_pkParent)
+          apAccumulator->methods->setBound(apAccumulator, &pobj->m_pkParent->worldBound,
                                      false);
       }
       if ((!BSPreCulledObjects_QEnabled() || work->skipOverride) &&
-          (group || object->ucType == 15)) {
+          (pcombined || pobj->ucType == 15)) {
         unsigned scanIndex = 0;
-        if (!group) {
-          group = object;
+        if (!pcombined) {
+          pcombined = pobj;
           bcombinedaccumulated = false;
           scanIndex = 1;
         } else if (bcombinedaccumulated) {
-          const unsigned remaining = group->instanceCount - instanceIndex;
-          if (i + remaining > work->count) {
-            instanceIndex += work->count - i;
-            i = work->count;
+          const unsigned iboundsleft = pcombined->instanceCount - icombinedoffset;
+          if (iobj + iboundsleft > work->count) {
+            icombinedoffset += work->count - iobj;
+            iobj = work->count;
           } else {
-            i = i + remaining - 1;
+            iobj = iobj + iboundsleft - 1;
             bcombinedaccumulated = false;
-            instanceIndex = -1;
-            group = nullptr;
+            icombinedoffset = -1;
+            pcombined = nullptr;
           }
         }
-        if (group && !bcombinedaccumulated) {
-          unsigned count = group->instanceCount;
-          unsigned start = instanceIndex < 0 ? 0 : instanceIndex;
+        if (pcombined && !bcombinedaccumulated) {
+          unsigned count = pcombined->instanceCount;
+          unsigned start = icombinedoffset < 0 ? 0 : icombinedoffset;
           unsigned remaining = count - start;
           unsigned char visible = 0;
-          scanIndex += i;
+          scanIndex += iobj;
           unsigned instance = start;
           while (!visible && instance < count && scanIndex < work->count) {
             visible = work->visible[scanIndex].result |
@@ -2702,38 +2702,38 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, BSShaderAccumulato
           }
           if (visible) {
             bcombinedaccumulated = true;
-            apAccumulator->methods->append(apAccumulator, group);
+            apAccumulator->methods->append(apAccumulator, pcombined);
           }
-          if (i + remaining + (instanceIndex < 0) <= work->count) {
-            i += group->instanceCount -
-                 (instanceIndex + 1 < 0 ? 0 : instanceIndex + 1);
-            instanceIndex = -1;
+          if (iobj + remaining + (icombinedoffset < 0) <= work->count) {
+            iobj += pcombined->instanceCount -
+                 (icombinedoffset + 1 < 0 ? 0 : icombinedoffset + 1);
+            icombinedoffset = -1;
             bcombinedaccumulated = false;
-            group = nullptr;
+            pcombined = nullptr;
           } else {
-            instanceIndex += work->count - i;
-            i = work->count - 1;
+            icombinedoffset += work->count - iobj;
+            iobj = work->count - 1;
           }
         }
-      } else if (work->visible[i].result | work->visible[i].flagged) {
-        if (anonymous_namespace_AccumulatePassesFromArena_idothis_CullingJob && object->ucType == 10) {
-          if (!apAccumulator->m_pkCamera || BSMultiStreamInstanceTriShape_CullGroups(object, work, apAccumulator->m_pkCamera)) {
-            apAccumulator->methods->append(apAccumulator, object);
+      } else if (work->visible[iobj].result | work->visible[iobj].flagged) {
+        if (anonymous_namespace_AccumulatePassesFromArena_idothis_CullingJob && pobj->ucType == 10) {
+          if (!apAccumulator->m_pkCamera || BSMultiStreamInstanceTriShape_CullGroups(pobj, work, apAccumulator->m_pkCamera)) {
+            apAccumulator->methods->append(apAccumulator, pobj);
           }
-        } else if (object->ucType == 14) {
-          if (object->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
-            if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(object, work)) {
-              apAccumulator->methods->append(apAccumulator, object);
+        } else if (pobj->ucType == 14) {
+          if (pobj->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
+            if (NVFlex_DebrisInstanceGroup_CullInstances_BSCuller(pobj, work)) {
+              apAccumulator->methods->append(apAccumulator, pobj);
             }
-          } else if (object->ucType == 14) {
-            if (BSInstanceGroup_CullInstances(object, work)) {
-              apAccumulator->methods->append(apAccumulator, object);
+          } else if (pobj->ucType == 14) {
+            if (BSInstanceGroup_CullInstances(pobj, work)) {
+              apAccumulator->methods->append(apAccumulator, pobj);
             }
           } else {
-            apAccumulator->methods->append(apAccumulator, object);
+            apAccumulator->methods->append(apAccumulator, pobj);
           }
         } else {
-          apAccumulator->methods->append(apAccumulator, object);
+          apAccumulator->methods->append(apAccumulator, pobj);
         }
       }
     }
@@ -2861,18 +2861,18 @@ typedef void (*EntryCallback)(BSTScatterTableEntry_NiAVObject_ptr_bool*, void*);
 
 void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(BSTScatterTableBase* self, EntryCallback aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry_NiAVObject_ptr_bool* e = self->pTable;
-    if (e)
+    BSTScatterTableEntry_NiAVObject_ptr_bool* pentry = self->pTable;
+    if (pentry)
     {
         int uisize = self->uiSize;
         while (uisize--)
         {
-            if (e->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(e, &e->unk08);
-                e->pNext = 0;
+                aFunctor(pentry, &pentry->unk08);
+                pentry->pNext = 0;
             }
-            ++e;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -2954,16 +2954,16 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(BSTSca
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_NiAVObject_ptr_bool* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_NiAVObject_ptr_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -5205,21 +5205,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2
 
@@ -6182,19 +6182,19 @@ void BSTScatterTableBase_Rehash_NiAVObject_bool(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_NiAVObject_ptr_bool* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_NiAVObject_ptr_bool* entries = static_cast<BSTScatterTableEntry_NiAVObject_ptr_bool*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_NiAVObject_ptr_bool), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_NiAVObject_ptr_bool), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_NiAVObject_ptr_bool* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -6242,7 +6242,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
 {
     uint64_t result;
     Page* value131 = self->pHead;
-    Page* value161 = value131->pNext;
+    Page* pnext = value131->pNext;
     Page* value231 = self->pCurr;
     if (!(value131 != value231)) {
         self->ppTail = reinterpret_cast<Page**>(self);
@@ -6250,18 +6250,18 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
         self->pCurrHeadPos = nullptr;
         self->pCurr = nullptr;
     } else {
-        self->pCurrHeadPos = reinterpret_cast<char*>(value161);
+        self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
     if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
         const uint64_t value601 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
         const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
-        self->pHead = value161;
+        self->pHead = pnext;
         result = callResult671;
     } else {
         Page* value861 = self->pAvail;
         value131->pNext = value861;
         Page* value971 = self->pHead;
-        self->pHead = value161;
+        self->pHead = pnext;
         self->pAvail = value971;
         result = reinterpret_cast<uint64_t>(value971);
     }
@@ -6322,10 +6322,10 @@ char* BSTObjectArena_Reserve_CullingJob(BSTObjectArena* arena)
             arena->pCurrHeadPos = (char*)pAvail;
         }
     }
-    char* result = arena->pCurrAddPos;
+    char* presult = arena->pCurrAddPos;
     ++arena->Size;
-    arena->pCurrAddPos = result + 0x40;
-    return result;
+    arena->pCurrAddPos = presult + 0x40;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_CullingJob
 
@@ -6381,10 +6381,10 @@ void* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve(BSTObjectArena_
             self->pCurrHeadPos = avail;
     }
 
-    Page* result = self->pCurrAddPos;
+    Page* presult = self->pCurrAddPos;
     ++self->Size;
-    self->pCurrAddPos = (Page*)((char*)result + 0x3a70);
-    return result;
+    self->pCurrAddPos = (Page*)((char*)presult + 0x3a70);
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve
 

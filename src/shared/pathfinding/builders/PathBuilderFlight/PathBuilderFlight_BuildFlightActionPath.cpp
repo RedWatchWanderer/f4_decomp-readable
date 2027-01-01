@@ -1024,9 +1024,9 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
             Actor* pTargetActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
             if (pTargetActor)
             {
-                NiNode* pNode = pTargetActor->GetNodeFromBodyPart(BGSBodyPartDefs::LIMB_HEAD);
-                if (pNode)
-                    destPos = pNode->m_kWorld_m_Translate;
+                NiNode* ptargetNode = pTargetActor->GetNodeFromBodyPart(BGSBodyPartDefs::LIMB_HEAD);
+                if (ptargetNode)
+                    destPos = ptargetNode->m_kWorld_m_Translate;
             }
         }
 

@@ -294,7 +294,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
     unsigned auiNextTargetIndex, bool abUseFurnitureInfo) {
   bStarted = true;
   bShouldPickNewProcedure = false;
-  bool sameProcedure = true;
+  bool bkeptOldTarget = true;
   if (auiNextTargetIndex == ~0u) {
     BGSProcedureSandboxExecState_SetUpNextActivity(this);
     if (!(NextTimeToScanWorld - AITimer_fTimer > 0.f) || abInitializingProcedure)
@@ -341,15 +341,15 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
         AIProcess *pproc = actor->pCurrentProcess;
         Actor_ClearLookAtTarget(actor);
         AIProcess_SetupNewPackage(pproc);
-        sameProcedure = false;
+        bkeptOldTarget = false;
         hPrevTargetObject = hCurrentTargetObject;
         unsigned char previousMarker = cCurrentTargetMarker;
         if (spoldTarget.ptr)
           TESObjectREFR_SetMarkerReserved(spoldTarget.ptr, previousMarker, &arActor, false, false);
         BGSProcedureSandboxExecState_SetProcedureAndTarget(this, arContext, target.eProcedure, ObjectRefHandle(target.hTarget));
         for (unsigned i = 0; i < 7; ++i) {
-          unsigned char old = ucProcedureWeight[i], next = old + 1;
-          ucProcedureWeight[i] = next >= old ? next : 255;
+          unsigned char ucoldWeight = ucProcedureWeight[i], next = ucoldWeight + 1;
+          ucProcedureWeight[i] = next >= ucoldWeight ? next : 255;
         }
         RefOwner spcurrentTargetObject;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hCurrentTargetObject, spcurrentTargetObject);
@@ -410,7 +410,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
       }
       if (eProcedure == BGSSandbox::PROCEDURE_NONE)
         bShouldPickNewProcedure = true;
-      else if (sameProcedure) {
+      else if (bkeptOldTarget) {
         fProcedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(fEnergy, eProcedure);
         fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
       }
@@ -427,7 +427,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
     }
     if (bReservationWasStolen) {
       bReservationWasStolen = false;
-      if (sameProcedure || eProcedure == BGSSandbox::PROCEDURE_NONE) {
+      if (bkeptOldTarget || eProcedure == BGSSandbox::PROCEDURE_NONE) {
         bShouldPickNewProcedure = false;
         BGSProcedureSandboxExecState_SetProcedureAndTarget(this, arContext, BGSSandbox::PROCEDURE_WANDER, invalidTarget());
       }

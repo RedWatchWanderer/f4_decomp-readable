@@ -254,37 +254,37 @@ namespace BSScript
         // src: PC_PDB_2019 0x1427943f0
         bool StackIndexMap::GetIndex(const VDescTable& arDescTable, const BSFixedString& arKey, unsigned int& aruiIndex) const
         {
-            bool bResult = false;
+            bool bresult = false;
             aruiIndex = 0;
             if (pkSlots)
             {
                 unsigned int uiStart;
-                unsigned int uiMask = uiSize - 1;
+                unsigned int uimask = uiSize - 1;
                 unsigned int uiCRC;
                 const char* pKey = arKey.QString();
                 BSCRC32::GenerateCRC(uiCRC, pKey, BSCRC32::FORCE_CASE_LOWER, 0);
-                uiStart = uiCRC & uiMask;
+                uiStart = uiCRC & uimask;
                 uiCRC = uiStart;
                 unsigned int uiSlotIdx = uiStart;
-                unsigned int uiEntryIdx = pkSlots[uiStart].uiIndex;
-                if (uiEntryIdx != uiEmptySlot)
+                unsigned int uicurrIndex = pkSlots[uiStart].uiIndex;
+                if (uicurrIndex != uiEmptySlot)
                 {
                     bool bFound;
                     do
                     {
-                        bFound = (arDescTable.GetName(uiEntryIdx) == arKey);
+                        bFound = (arDescTable.GetName(uicurrIndex) == arKey);
                         if (bFound)
                         {
-                            aruiIndex = uiEntryIdx;
+                            aruiIndex = uicurrIndex;
                             break;
                         }
-                        uiSlotIdx = (uiSlotIdx + 1) & uiMask;
-                        uiEntryIdx = pkSlots[uiSlotIdx].uiIndex;
-                    } while (uiEntryIdx != uiEmptySlot && uiSlotIdx != uiStart);
-                    bResult = bFound;
+                        uiSlotIdx = (uiSlotIdx + 1) & uimask;
+                        uicurrIndex = pkSlots[uiSlotIdx].uiIndex;
+                    } while (uicurrIndex != uiEmptySlot && uiSlotIdx != uiStart);
+                    bresult = bFound;
                 }
             }
-            return bResult;
+            return bresult;
         }
     }
 }

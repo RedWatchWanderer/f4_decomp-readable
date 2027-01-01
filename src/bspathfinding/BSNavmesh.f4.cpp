@@ -461,12 +461,12 @@ void BSNavmesh::CreatePortal(uint16_t ausSourceTriangleIndex, uint32_t auiSource
     if (!apDestNavmesh || apDestNavmesh == this)
         return;
 
-    const BSNavmeshEdgeExtraInfo destPortal(apDestNavmesh->GetNavmeshID(), ausDestTriangleIndex, static_cast<uint8_t>(auiDestEdgeIndex));
-    const uint32_t sourcePortalIndex = AddPortal(destPortal);
+    const BSNavmeshEdgeExtraInfo sourceEdgeInfo(apDestNavmesh->GetNavmeshID(), ausDestTriangleIndex, static_cast<uint8_t>(auiDestEdgeIndex));
+    const uint32_t sourcePortalIndex = AddPortal(sourceEdgeInfo);
     Triangles[ausSourceTriangleIndex].SetPortal(auiSourceEdgeIndex, static_cast<uint16_t>(sourcePortalIndex));
 
-    const BSNavmeshEdgeExtraInfo sourcePortal(GetNavmeshID(), ausSourceTriangleIndex, static_cast<uint8_t>(auiSourceEdgeIndex));
-    const uint32_t destPortalIndex = apDestNavmesh->AddPortal(sourcePortal);
+    const BSNavmeshEdgeExtraInfo destEdgeInfo(GetNavmeshID(), ausSourceTriangleIndex, static_cast<uint8_t>(auiSourceEdgeIndex));
+    const uint32_t destPortalIndex = apDestNavmesh->AddPortal(destEdgeInfo);
     apDestNavmesh->Triangles[ausDestTriangleIndex].SetPortal(auiDestEdgeIndex, static_cast<uint16_t>(destPortalIndex));
 }
 }   // namespace ns_BSNavmesh_CreatePortal
@@ -673,13 +673,13 @@ uint16_t BSNavmesh::GetOrCreateVertexAt(const NiPoint3& arPosition, float afMaxE
     if (afMaxError > 0.0f) {
         const int count = static_cast<uint16_t>(Vertices.size);
         const float squaredTolerance = afMaxError * afMaxError;
-        for (uint16_t i = 0; i < count; ++i) {
-            const NiPoint3& vertex = Vertices[i].position;
+        for (uint16_t usvertIndex = 0; usvertIndex < count; ++usvertIndex) {
+            const NiPoint3& vertex = Vertices[usvertIndex].position;
             const float x = vertex.x - arPosition.x;
             const float y = vertex.y - arPosition.y;
             const float z = vertex.z - arPosition.z;
             if (y * y + x * x + z * z <= squaredTolerance)
-                index = i;
+                index = usvertIndex;
         }
         if (index != 0xffff)
             return index;
@@ -848,15 +848,15 @@ bool BSNavmesh_GetMatchingEdge_ushort_int(BSNavmesh *self, unsigned short ausTri
 int BSNavmesh::BreakTriangleOnEdge(unsigned short ausTriIndex, int aiSplitEdgeIndex,
                                    unsigned short ausCutVertIndex) {
     BSNavmeshTriangle &rOldTri = GetTriangle(ausTriIndex);
-    unsigned short usVert0 = rOldTri.GetVertex(aiSplitEdgeIndex);
-    unsigned short usVert1 = rOldTri.GetVertex((aiSplitEdgeIndex + 1) % 3);
+    unsigned short usstartEdgeVertIndex = rOldTri.GetVertex(aiSplitEdgeIndex);
+    unsigned short usendEdgeVertIndex = rOldTri.GetVertex((aiSplitEdgeIndex + 1) % 3);
     unsigned short usVert2 = rOldTri.GetVertex((aiSplitEdgeIndex + 2) % 3);
 
     BSNavmeshEdgeLocation adjTriEdges[3] = {{{this, 0xffff}, -1}, {{this, 0xffff}, -1}, {{this, 0xffff}, -1}};
-    for (int i = 0; i < 3; ++i) {
-        if (!rOldTri.IsPortal(i))
-            BSNavmesh_GetMatchingEdge_ushort_int(this, ausTriIndex, i, adjTriEdges[i].location.mesh, adjTriEdges[i].location.triangle,
-                          adjTriEdges[i].index);
+    for (int edgeIndex = 0; edgeIndex < 3; ++edgeIndex) {
+        if (!rOldTri.IsPortal(edgeIndex))
+            BSNavmesh_GetMatchingEdge_ushort_int(this, ausTriIndex, edgeIndex, adjTriEdges[edgeIndex].location.mesh, adjTriEdges[edgeIndex].location.triangle,
+                          adjTriEdges[edgeIndex].index);
     }
 
     const unsigned uiEdge1 = (aiSplitEdgeIndex + 1) % 3;
@@ -864,7 +864,7 @@ int BSNavmesh::BreakTriangleOnEdge(unsigned short ausTriIndex, int aiSplitEdgeIn
     unsigned short usNewTri = static_cast<unsigned short>(Triangles.size);
 
     unsigned short ustri0Verts[3] = {0xffff, 0xffff, 0xffff};
-    ustri0Verts[aiSplitEdgeIndex] = usVert0;
+    ustri0Verts[aiSplitEdgeIndex] = usstartEdgeVertIndex;
     ustri0Verts[uiEdge1] = ausCutVertIndex;
     ustri0Verts[uiEdge2] = usVert2;
     BSNavmeshTriangle tri0;
@@ -875,7 +875,7 @@ int BSNavmesh::BreakTriangleOnEdge(unsigned short ausTriIndex, int aiSplitEdgeIn
 
     unsigned short ustri1Verts[3];
     ustri1Verts[aiSplitEdgeIndex] = ausCutVertIndex;
-    ustri1Verts[uiEdge1] = usVert1;
+    ustri1Verts[uiEdge1] = usendEdgeVertIndex;
     ustri1Verts[uiEdge2] = usVert2;
     BSNavmeshTriangle tri1;
     tri1.SetVertices(ustri1Verts);
@@ -892,8 +892,8 @@ int BSNavmesh::BreakTriangleOnEdge(unsigned short ausTriIndex, int aiSplitEdgeIn
 
     // Appending can move the triangle array. Reacquire all three references.
     BSNavmeshTriangle &rTri = GetTriangle(ausTriIndex);
-    BSNavmeshTriangle &rTri0 = Triangles[uiTri0];
-    BSNavmeshTriangle &rTri1 = Triangles[uiTri1];
+    BSNavmeshTriangle &pnewTri0 = Triangles[uiTri0];
+    BSNavmeshTriangle &pnewTri1 = Triangles[uiTri1];
 
     if (!rTri.IsPortal(aiSplitEdgeIndex))
         SetAdjacentTriangle(adjTriEdges[aiSplitEdgeIndex], 0xffff);
@@ -904,14 +904,14 @@ int BSNavmesh::BreakTriangleOnEdge(unsigned short ausTriIndex, int aiSplitEdgeIn
         SetAdjacentTriangle(adjTriEdges[uiEdge1], uiTri1);
     } else {
         SetPortalSwap(ausTriIndex, uiEdge1, uiTri1, uiEdge1);
-        rTri1.SetPortal(uiEdge1, rTri.Triangles[static_cast<int>(uiEdge1)]);
+        pnewTri1.SetPortal(uiEdge1, rTri.Triangles[static_cast<int>(uiEdge1)]);
     }
 
     if (!rTri.IsPortal(uiEdge2)) {
         SetAdjacentTriangle(adjTriEdges[uiEdge2], uiTri0);
     } else {
         SetPortalSwap(ausTriIndex, uiEdge2, uiTri0, uiEdge2);
-        rTri0.SetPortal(uiEdge2, rTri.Triangles[static_cast<int>(uiEdge2)]);
+        pnewTri0.SetPortal(uiEdge2, rTri.Triangles[static_cast<int>(uiEdge2)]);
     }
     return 2;
 }
@@ -1399,14 +1399,14 @@ void BSNavmesh::CloneTriangleSettings(const unsigned short aSourceTriIndex, cons
     dest.TriangleFlags &= 0x800;
 
     const unsigned short objectCount = source.GetObjectCount();
-    const unsigned char traversalFlags = source.GetTraversalFlags();
-    const float height = source.GetHeight();
+    const unsigned char uctraversalFlags = source.GetTraversalFlags();
+    const float fheight = source.GetHeight();
 
     BSScrapArray<unsigned int> precutIDsA;
     GetPrecutIDsForTriangle(aSourceTriIndex, precutIDsA);
 
-    dest.SetTraversalFlags(traversalFlags);
-    dest.SetHeight(height);
+    dest.SetTraversalFlags(uctraversalFlags);
+    dest.SetHeight(fheight);
     dest.SetObjectCount(objectCount);
 
     for (unsigned int precutID : precutIDsA)
@@ -1838,14 +1838,14 @@ public:
 // src: PC_PDB_2019 0x1424b5650
 bool BSNavmesh::RemoveObstacle(unsigned aiUndoDataIndex, bool abUpdateState) {
   NavMemoryScope context;
-  BSNavmeshObstacleUndoData *undo = Obstacles.data[aiUndoDataIndex];
+  BSNavmeshObstacleUndoData *pundoData = Obstacles.data[aiUndoDataIndex];
   if (aiUndoDataIndex == Obstacles.size - 1) {
     BSNavmeshObstacleCutter cutter;
-    switch (undo->eState) {
+    switch (pundoData->eState) {
     case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_ACTIVE:
-      cutter.UndoNavmeshCut(*this, *undo, abUpdateState);
+      cutter.UndoNavmeshCut(*this, *pundoData, abUpdateState);
     case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_UNDONE:
-      cutter.ResetNavmesh(*this, *undo, abUpdateState);
+      cutter.ResetNavmesh(*this, *pundoData, abUpdateState);
     case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_RESET:
       RemoveObstacleUndoData(aiUndoDataIndex);
     }
@@ -2169,9 +2169,9 @@ private:
 // src: PC_PDB_2019 0x1424b6be0
 bool BSNavmesh::GetClosedDoorInfoForTriangle(uint16_t aiTriangle, BSScrapArray<BSTSmartPointer<BSPathingDoor>>& arOutClosedDoors) {
     bool found = false;
-    for (uint32_t index = 0; index < ClosedDoors.GetSize(); ++index) {
+    for (uint32_t i = 0; i < ClosedDoors.GetSize(); ++i) {
 
-        if (ClosedDoors[index].triangleIndex == aiTriangle) {
+        if (ClosedDoors[i].triangleIndex == aiTriangle) {
 
             if (!found) {
                 arOutClosedDoors.Clear();
@@ -2179,7 +2179,7 @@ bool BSNavmesh::GetClosedDoorInfoForTriangle(uint16_t aiTriangle, BSScrapArray<B
                 found = true;
             }
 
-            const BSTSmartPointer<BSPathingDoor>& door = ClosedDoors[index].door;
+            const BSTSmartPointer<BSPathingDoor>& door = ClosedDoors[i].door;
             if (Find(arOutClosedDoors, door) == kInvalidArrayIndex) {
                 arOutClosedDoors.Add(door);
             }

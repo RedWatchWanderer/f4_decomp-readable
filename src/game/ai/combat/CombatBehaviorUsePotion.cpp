@@ -1560,11 +1560,11 @@ struct CreateUsePotionContextNode
 // Real name: CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Exit  // src: PDB 1.10.155
 void CreateUsePotionContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit(CombatBehaviorThread* apThread)
 {
-    ObjectPtr saved = apThread->Pop<ObjectPtr>();
+    ObjectPtr ppreviousContextPtr = apThread->Pop<ObjectPtr>();
     uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()->uiMemberSize + 3) & ~3u) + 0x28;
     CombatBehaviorContextMagic_dtor((UsePotionContext*)(apThread->Stack_pBuffer + (apThread->Stack_uiSize - size)));
     apThread->Discard(size);
-    apThread->ContextPtr = saved;
+    apThread->ContextPtr = ppreviousContextPtr;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit
 

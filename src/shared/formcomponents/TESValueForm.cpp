@@ -187,21 +187,21 @@ enum
 // src: PC_PDB_2019 0x140169b10
 int TESValueForm::GetFormValue(const TESForm* apForm, const TBO_InstanceData* apData)
 {
-    int iValue = apData ? apData->GetValue() : -1;
-    if (iValue == -1 && apForm)
+    int iretval = apData ? apData->GetValue() : -1;
+    if (iretval == -1 && apForm)
     {
         switch (apForm->cFormType)
         {
         case FORM_TYPE_ARMO:
-            iValue = static_cast<const TESObjectARMO*>(apForm)->iValue;
+            iretval = static_cast<const TESObjectARMO*>(apForm)->iValue;
             break;
         case FORM_TYPE_WEAP:
-            iValue = static_cast<const TESObjectWEAP*>(apForm)->iValue;
+            iretval = static_cast<const TESObjectWEAP*>(apForm)->iValue;
             break;
         case FORM_TYPE_COBJ:
             {
                 const BGSConstructibleObject::RequiredItemArray* pItems = static_cast<const BGSConstructibleObject*>(apForm)->pRequiredItems;
-                iValue = 0;
+                iretval = 0;
                 if (pItems)
                 {
                     BGSConstructibleObject::RequiredItemArray::const_iterator it = pItems->begin();
@@ -209,24 +209,24 @@ int TESValueForm::GetFormValue(const TESForm* apForm, const TBO_InstanceData* ap
                     for (; it != itEnd; ++it)
                     {
                         const unsigned int uiCount = it->uiCount;
-                        iValue += GetFormValue(it->pForm, 0) * uiCount;
+                        iretval += GetFormValue(it->pForm, 0) * uiCount;
                     }
                 }
             }
             break;
         default:
             if (apForm->IsMagicItem())
-                iValue = static_cast<int>(static_cast<const MagicItem*>(apForm)->GetCost(0));
+                iretval = static_cast<int>(static_cast<const MagicItem*>(apForm)->GetCost(0));
             else
             {
                 const TESValueForm* pvalueForm = dynamic_cast<const TESValueForm*>(apForm);
                 if (pvalueForm)
-                    iValue = pvalueForm->iValue;
+                    iretval = pvalueForm->iValue;
             }
             break;
         }
     }
-    return iValue;
+    return iretval;
 }
 }   // namespace ns_TESValueForm_GetFormValue
 

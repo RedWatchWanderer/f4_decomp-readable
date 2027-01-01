@@ -508,7 +508,7 @@ void Main::ForceUpdateTextures()
         TextureUpdateStage_uiTextureBatchTagValue = cleared;
         TextureUpdateStage_bBatchSubmitted = false;
     }
-    BSTextureStreamer::TextureModifyBatch* saved = TextureUpdateStage_pCurTextureBatch;
+    BSTextureStreamer::TextureModifyBatch* rbatchRestore = TextureUpdateStage_pCurTextureBatch;
     TextureUpdateStage_pCurTextureBatch = TextureUpdateStage_pTextureBatchForce;
     ResetAllToggles();
     Main::UpdateTextures(100000.0f);
@@ -518,7 +518,7 @@ void Main::ForceUpdateTextures()
 
     long count = TextureUpdateInProgress_uiLockCount;
     long after = count - 1;
-    TextureUpdateStage_pCurTextureBatch = saved;
+    TextureUpdateStage_pCurTextureBatch = rbatchRestore;
     bForcedUpdate = false;
     if (after == 0)
     {
@@ -903,7 +903,7 @@ extern "C" void ResetAllToggles()
     ResetToggle(Main_pLandLOD);
 
     Cls* psn = static_cast<Cls*>(BSShaderManager_St);
-    uint32_t ebx = 0;
+    uint32_t i = 0;
     if (psn != nullptr) {
         if (psn->unk132 > 8) {
             ResetToggle(psn->unk128[8]);
@@ -913,26 +913,26 @@ extern "C" void ResetAllToggles()
         }
         void* pgraph = psn->unk238;
         if (pgraph != nullptr) {
-            uint32_t edi = ebx;
+            uint32_t I = i;
             if (BSPortalGraph_GetAlwaysRenderArrayCount(pgraph) != 0) {
                 do {
-                    void* pobj = BSPortalGraph_GetAlwaysRenderAt(pgraph, edi);
+                    void* pobj = BSPortalGraph_GetAlwaysRenderAt(pgraph, I);
                     ResetToggle(pobj);
-                    ++edi;
-                } while (edi < static_cast<uint32_t>(BSPortalGraph_GetAlwaysRenderArrayCount(pgraph)));
+                    ++I;
+                } while (I < static_cast<uint32_t>(BSPortalGraph_GetAlwaysRenderArrayCount(pgraph)));
             }
         }
     }
 
     Cls_b* rax = static_cast<Cls_b*>(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
     Cls* proot = rax->unk60;
-    if (static_cast<uint16_t>(ebx) < proot->unk132) {
+    if (static_cast<uint16_t>(i) < proot->unk132) {
         uint32_t count;
         do {
-            ResetToggle(proot->unk128[ebx]);
+            ResetToggle(proot->unk128[i]);
             count = proot->unk132;
-            ++ebx;
-        } while (ebx < count);
+            ++i;
+        } while (i < count);
     }
 
     TextureUpdateStage_bRoundToggleS = 1;
@@ -1097,13 +1097,13 @@ struct LocalDoDecal
 
 int LocalDoDecal::ProcessObjectsDecals_Run_DoDecal_operator_call(BSTempEffect* apDecal) throw()
 {
-    BSDeferredDecal::LocalBSDFDecal* pDecal = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->BGSDecalManager_GetDecal(apDecal);
-    pFunc->uiWantState = GetDesiredDegradeLevel(*(const NiPoint3*)((char*)pDecal + 0xa0), 0.0f);
+    BSDeferredDecal::LocalBSDFDecal* pdecal = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->BGSDecalManager_GetDecal(apDecal);
+    pFunc->uiWantState = GetDesiredDegradeLevel(*(const NiPoint3*)((char*)pdecal + 0xa0), 0.0f);
     for (unsigned int i = 0; i < 10; ++i) {
         if (eResult != 1)
             break;
         LocalNiPointer<NiRefObject> sptex;
-        BSTextureDB_GetTextureFromHandle(sptex, pDecal->hTextureHandles[i]);
+        BSTextureDB_GetTextureFromHandle(sptex, pdecal->hTextureHandles[i]);
         eResult = pFunc->kProcessor.Process(sptex.get());
     }
     return eResult;
@@ -1772,7 +1772,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
         const bool allowAdditionalDegrade = (apTexture->uiFlags & kAllowAdditionalDegrade) != 0;
         if (allowAdditionalDegrade || prenderTex->uiDegradeLevel > 0)
         {
-            const unsigned int currentDegradeLevel = prenderTex->uiDegradeLevel;
+            const unsigned int lvl = prenderTex->uiDegradeLevel;
             unsigned int wantedDegradeLevel = uiWantState;
             if (allowAdditionalDegrade)
             {
@@ -1825,7 +1825,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
 
             const bool inModifyBatch = (flags >> 4) & 1;
             if (!inModifyBatch &&
-                ((!bNoUpgrade && currentDegradeLevel > degradeLevel) || prenderTex->uiDegradeLevel < degradeLevel))
+                ((!bNoUpgrade && lvl > degradeLevel) || prenderTex->uiDegradeLevel < degradeLevel))
             {
                 if (BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, apTexture, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, degradeLevel))
                 {
@@ -2356,15 +2356,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Add
 
@@ -3288,9 +3288,9 @@ uint32_t Run(ProcessObjectsGrass* process)
     process->uiWantState = tes_2->override ? 3 : 0;
     NiNode* proot = BSTSingletonSDMBase_pinstanceS_BGSGrassManager->root;
     for (uint32_t i = 0; i < proot->m_kChildren_m_usSize; ++i) {
-        NiAVObject* child = proot->m_kChildren_m_pBase[i];
-        if (child) {
-            ProcessObjects_UpdateRec(process, child);
+        NiAVObject* pchild = proot->m_kChildren_m_pBase[i];
+        if (pchild) {
+            ProcessObjects_UpdateRec(process, pchild);
         }
     }
     return BSVisit::Continue;

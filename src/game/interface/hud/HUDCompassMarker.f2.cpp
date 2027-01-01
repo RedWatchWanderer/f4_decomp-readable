@@ -74,21 +74,21 @@ void HUDCompassMarkerBase::UpdateCompassMarkerDisplay(
     float afCompassRadius, float afCompassDirection,
     float afCompassViewAngle) {
   bool bVisible = false;
-  float fY = 0.0f;
+  float markerX = 0.0f;
   if (ShouldShowMarker()) {
-    float fAngle = afCompassDirection - GetMarkerHeading();
-    fAngle = WrapValue(fAngle, -DEG_180_HUDCompassMarker, DEG_180_HUDCompassMarker);
-    float fAbsAngle = fAngle < 0.0f ? -fAngle : fAngle;
+    float fdiffAngle = afCompassDirection - GetMarkerHeading();
+    fdiffAngle = WrapValue(fdiffAngle, -DEG_180_HUDCompassMarker, DEG_180_HUDCompassMarker);
+    float fAbsAngle = fdiffAngle < 0.0f ? -fdiffAngle : fdiffAngle;
     if (fAbsAngle < afCompassViewAngle) {
-      fY = Remap(fAngle, -afCompassViewAngle, afCompassViewAngle,
+      markerX = Remap(fdiffAngle, -afCompassViewAngle, afCompassViewAngle,
                  afCompassRadius, -afCompassRadius);
       bVisible = true;
     } else if (ClampToCompassEdge()) {
-      fY = fAngle > 0.0f ? -afCompassRadius : afCompassRadius;
+      markerX = fdiffAngle > 0.0f ? -afCompassRadius : afCompassRadius;
       bVisible = true;
     } else if (!HideBeyondCompassEdge() &&
                fAbsAngle < afCompassViewAngle * fCompassViewAngleMultiplier_uValue_str) {
-      fY = Remap(fAngle, -afCompassViewAngle, afCompassViewAngle,
+      markerX = Remap(fdiffAngle, -afCompassViewAngle, afCompassViewAngle,
                  afCompassRadius, -afCompassRadius);
       bVisible = true;
     }
@@ -96,5 +96,5 @@ void HUDCompassMarkerBase::UpdateCompassMarkerDisplay(
   BSGFxDisplayObjectScopedUpdate displayInfo(*this);
   displayInfo.SetVisible(bVisible);
   if (bVisible)
-    BSGFxDisplayObjectScopedUpdate_SetX(&displayInfo, fY);
+    BSGFxDisplayObjectScopedUpdate_SetX(&displayInfo, markerX);
 }

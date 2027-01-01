@@ -51,9 +51,9 @@ public:
 float ActionPoints::AdjustActionPoints(Action aeAction, float afBaseActionPoints, bool abVATS, bool abSpecialAttack)
 {
     float freloadAdjust;
-    float fResult = afBaseActionPoints;
+    float fresult = afBaseActionPoints;
     if (PlayerCharacter::IsGodMode())
-        fResult = 0.0f;
+        fresult = 0.0f;
     else
     {
         switch (aeAction)
@@ -66,23 +66,23 @@ float ActionPoints::AdjustActionPoints(Action aeAction, float afBaseActionPoints
                 const NiPointer<Actor>& rspAttacker = BSTSingletonSDMBase_pinstanceS_VATS->spVATSAttacker;
                 Actor* pAttacker = rspAttacker ? rspAttacker : NiPointer<Actor>(pPlayer);
                 BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x75), pAttacker, &freloadAdjust);
-                fResult = freloadAdjust * fResult;
+                fresult = freloadAdjust * fresult;
             }
             break;
         case static_cast<Action>(0):
         case static_cast<Action>(1):
         case static_cast<Action>(2):
             if (abSpecialAttack)
-                fResult = fActionPointsPowerAttackMult.Float() * fResult;
+                fresult = fActionPointsPowerAttackMult.Float() * fresult;
             if (abVATS)
-                fResult *= fActionPointsVATSMeleeMult.Float();
+                fresult *= fActionPointsVATSMeleeMult.Float();
             break;
         }
 
         if (!abVATS)
-            fResult *= fActionPointsRunAndGunMult.Float();
+            fresult *= fActionPointsRunAndGunMult.Float();
     }
-    return fResult;
+    return fresult;
 }
 
 // @f4 0x142bb7ba0

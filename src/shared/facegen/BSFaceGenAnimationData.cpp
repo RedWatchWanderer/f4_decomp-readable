@@ -363,7 +363,7 @@ struct BSFaceGenAnimationData {
 // src: settings fBlinkDownTime, fBlinkUpTime, bAllowBlinksDuringSpeech
 void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
   if (afDeltaTime > 0.0f && BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->enabled && bConstantsAllowForBlinking) {
-    float timer = fBlinkTime;
+    float flocaltimetoBlink = fBlinkTime;
     switch (eBlinkState) {
     case BSFaceGenAnimationData::Waiting:
       if (hLipSynchAnim) {
@@ -371,11 +371,11 @@ void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
         if ((state == 0x30000000 || state == 0x40000000) && !bAllowBlinksDuringSpeech_uValue_str)
           break;
       }
-      if (timer > afDeltaTime)
-        timer -= afDeltaTime;
+      if (flocaltimetoBlink > afDeltaTime)
+        flocaltimetoBlink -= afDeltaTime;
       else {
         eBlinkState = BSFaceGenAnimationData::Closing;
-        timer = fBlinkDownTime_uValue_str;
+        flocaltimetoBlink = fBlinkDownTime_uValue_str;
       }
       {
         float maxValue = fFGBlinkClosedValue_uValue_str;
@@ -387,11 +387,11 @@ void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
       break;
     case BSFaceGenAnimationData::Closing: {
       float amount = 1.0f;
-      if (timer > afDeltaTime) {
-        timer -= afDeltaTime;
-        amount -= fBlinkDownTimeRecip * timer;
+      if (flocaltimetoBlink > afDeltaTime) {
+        flocaltimetoBlink -= afDeltaTime;
+        amount -= fBlinkDownTimeRecip * flocaltimetoBlink;
       } else {
-        timer = fBlinkUpTime_uValue_str;
+        flocaltimetoBlink = fBlinkUpTime_uValue_str;
         eBlinkState = BSFaceGenAnimationData::Opening;
       }
       {
@@ -405,35 +405,35 @@ void BSFaceGenAnimationData::UpdateBlinking(float afDeltaTime) {
     }
     case BSFaceGenAnimationData::Opening: {
       float amount = 0.0f;
-      if (timer > afDeltaTime) {
-        timer -= afDeltaTime;
-        amount = fBlinkUpTimeRecip * timer;
+      if (flocaltimetoBlink > afDeltaTime) {
+        flocaltimetoBlink -= afDeltaTime;
+        amount = fBlinkUpTimeRecip * flocaltimetoBlink;
       } else {
-        timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
+        flocaltimetoBlink = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
         eBlinkState = BSFaceGenAnimationData::Waiting;
       }
       BlinkEyes(amount);
       break;
     }
     case BSFaceGenAnimationData::Reset:
-      timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
+      flocaltimetoBlink = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
       eBlinkState = BSFaceGenAnimationData::Waiting;
       break;
     case BSFaceGenAnimationData::Forced:
       if (bDead) {
         float amount = 1.0f;
-        if (timer > afDeltaTime) {
-          timer -= afDeltaTime;
-          amount -= fBlinkDownTimeRecip * timer;
+        if (flocaltimetoBlink > afDeltaTime) {
+          flocaltimetoBlink -= afDeltaTime;
+          amount -= fBlinkDownTimeRecip * flocaltimetoBlink;
         }
         BlinkEyes(amount);
       } else {
-        timer = fBlinkUpTime_uValue_str;
+        flocaltimetoBlink = fBlinkUpTime_uValue_str;
         eBlinkState = BSFaceGenAnimationData::Opening;
       }
       break;
     }
-    fBlinkTime = timer;
+    fBlinkTime = flocaltimetoBlink;
   }
 }
 }   // namespace ns_BSFaceGenAnimationData_UpdateBlinking
@@ -592,11 +592,11 @@ struct BSFaceGenAnimationData
 bool BSFaceGenAnimationData::TransitionToExpression(void* arExpression)
 {
     void* global = BSTSingletonSDMBase_pinstanceS_VATS;
-    float tolerance = fDefaultEmotionTransitionTime_uValue_str;
+    float fblendTime = fDefaultEmotionTransitionTime_uValue_str;
     if (*(int*)((uint8_t*)global + 0x40) != 0)
-        tolerance = fVATSEmotionTransitionTime_uValue_str;
+        fblendTime = fVATSEmotionTransitionTime_uValue_str;
 
-    int result = FaceEmotionalIdles_TransitionToState(arExpression, &field2a4, tolerance);
+    int result = FaceEmotionalIdles_TransitionToState(arExpression, &field2a4, fblendTime);
     if (result == -1)
         return true;
     if (result == 0)
@@ -809,38 +809,38 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
     return Unavailable;
   LipSynchAnim *pdata = arData.hLip.entry->Data;
   float duration = pdata ? pdata->Duration() : 0.0f;
-  float ftotalTime = 0.0f, offset = 0.0f;
+  float ftotalTime = 0.0f, fstartingDelay = 0.0f;
   if (!BSSoundHandle_IsValid(&arData.hSound)) {
     ftotalTime = arData.fCurrentTime + afDeltaTime;
   } else if (arData.hSound.IsPlaying()) {
-    offset = pdata && pdata->IsOldVersion() ? fSpeechDelay_uValue_str : 0.0f;
-    ftotalTime = arData.hSound.GetPlaybackPosition() * 0.001f + offset;
+    fstartingDelay = pdata && pdata->IsOldVersion() ? fSpeechDelay_uValue_str : 0.0f;
+    ftotalTime = arData.hSound.GetPlaybackPosition() * 0.001f + fstartingDelay;
     if (arData.fCurrentTime >= ftotalTime)
       ftotalTime = arData.fCurrentTime + afDeltaTime;
   }
-  float blendIn = pdata && pdata->IsOldVersion() ? fBlendInTimeAtStartOfLineGenerated_uValue_str : arData.fBlendInTime;
+  float fblendInTime = pdata && pdata->IsOldVersion() ? fBlendInTimeAtStartOfLineGenerated_uValue_str : arData.fBlendInTime;
   UpdateFromLipResult result;
   if (pdata && !(ftotalTime >= duration - 1.0f / 30.0f)) {
     if (ftotalTime > pdata->Duration() - arData.fBlendOutTime &&
-        pdata->Duration() > arData.fBlendOutTime + blendIn) {
+        pdata->Duration() > arData.fBlendOutTime + fblendInTime) {
       pdata->GetPhonemesForTime(ftotalTime, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
-      float elapsed = ftotalTime - (pdata->Duration() - arData.fBlendOutTime);
-      bool active = BlendOutLipFile(arData.fBlendOutTime, elapsed, arData.pSpeechChannelData, arData.uiNumChannels);
+      float ftimeremainingInBlendOut = ftotalTime - (pdata->Duration() - arData.fBlendOutTime);
+      bool bchanged = BlendOutLipFile(arData.fBlendOutTime, ftimeremainingInBlendOut, arData.pSpeechChannelData, arData.uiNumChannels);
       if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str) {
         float stateData[54];
         if (!pdata->IsOldVersion() && arEmotionalData.uiInstanceHandle != ~0u &&
             FaceEmotionalIdles::GetValuesForState(FaceEmotionalIdles::GetCurrentExpression(arEmotionalData), stateData))
           memcpy_s(arData.pEmotionalData, sizeof(stateData), stateData, sizeof(stateData));
-        float weight = elapsed / arData.fBlendOutTime;
+        float weight = ftimeremainingInBlendOut / arData.fBlendOutTime;
         for (unsigned i = 0; i < arData.uiNumChannels; ++i)
           arData.pEmotionalData[i] *= weight;
       }
-      result = static_cast<unsigned char>(active) ? Playing : Finished;
+      result = static_cast<unsigned char>(bchanged) ? Playing : Finished;
     } else {
       unsigned active = pdata->GetPhonemesForTime(ftotalTime, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
-      if (!(ftotalTime >= blendIn + offset) && pdata->Duration() > blendIn + arData.fBlendOutTime) {
-        float elapsed = ftotalTime - offset;
-        float weight = elapsed / blendIn;
+      if (!(ftotalTime >= fblendInTime + fstartingDelay) && pdata->Duration() > fblendInTime + arData.fBlendOutTime) {
+        float elapsed = ftotalTime - fstartingDelay;
+        float weight = elapsed / fblendInTime;
         float lips = elapsed / fBlendInTimeAtStartOfLineGeneratedLips_uValue_str;
         if (lips > 1.0f) lips = 1.0f;
         else if (!(lips >= 0.0f)) lips = 0.0f;

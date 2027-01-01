@@ -406,15 +406,15 @@ struct NiPSysBoundUpdateModifier {
 };
 void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
                                               const NiMeshPSysData &pkMeshData) {
-  unsigned short active = pkMeshData.m_usActive;
+  unsigned short usnumParticles = pkMeshData.m_usActive;
   NiNode *pkContainer = pkMeshData.m_spParticleMeshes;
   if (m_sUpdateSkip == -1)
     SetUpdateSkip(static_cast<short>(pkMeshData.m_usVertices / 20 + 1));
-  int requested = active / 20 + 1;
+  int requested = usnumParticles / 20 + 1;
   int capped = m_sUpdateSkip < requested ? m_sUpdateSkip : requested;
   int stride = capped > 1 ? capped : 1;
   NiBound kTotal = pkContainer->m_kChildren_m_pBase[0]->m_kWorldBound;
-  for (unsigned short index = m_usUpdateCount; index < active;
+  for (unsigned short index = m_usUpdateCount; index < usnumParticles;
        index += static_cast<unsigned short>(stride)) {
     kTotal.Merge(pkContainer->m_kChildren_m_pBase[index]->m_kWorldBound);
   }
@@ -633,33 +633,33 @@ static_assert(offsetof(NiPSysBoundUpdateModifier, m_pkSkipBounds) == 56, "histor
 // src: PC_PDB_2019 0x141c6c0e0
 void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStripData, NiPoint3 *)
 {
-    unsigned short active = pkStripData->m_usActive;
+    unsigned short usnumParticles = pkStripData->m_usActive;
     if (m_sUpdateSkip == -1)
         SetUpdateSkip(static_cast<short>(pkStripData->m_usVertices / 10 + 1));
     unsigned short skip = static_cast<unsigned short>(m_sUpdateSkip);
-    unsigned short step = static_cast<unsigned short>(active / 10 + 1);
+    unsigned short step = static_cast<unsigned short>(usnumParticles / 10 + 1);
     if (step > 1)
         step = 1;
     else if (step < skip)
         step = skip;
-    float minX = FLT_MAX, minY = FLT_MAX, minZ = FLT_MAX;
-    float maxX = -FLT_MAX, maxY = -FLT_MAX, maxZ = -FLT_MAX;
-    for (unsigned short usparticle = m_usUpdateCount; usparticle < active; usparticle += step)
+    float minX = FLT_MAX, fMinY = FLT_MAX, minZ = FLT_MAX;
+    float maxX = -FLT_MAX, fMaxY = -FLT_MAX, maxZ = -FLT_MAX;
+    for (unsigned short usparticle = m_usUpdateCount; usparticle < usnumParticles; usparticle += step)
     {
         unsigned int uipointCount = pkStripData->GetPointCount(usparticle);
         if (uipointCount >= 2)
         {
             unsigned short point = static_cast<unsigned short>(pkStripData->pStripList[usparticle].iFirstIndex);
-            for (unsigned short visited = 0; visited < uipointCount; ++visited)
+            for (unsigned short j = 0; j < uipointCount; ++j)
             {
-                const NiPoint3 *position = pkStripData->GetPointVerts(usparticle, point);
-                float radius = pkStripData->GetPointRadii(usparticle, point) * pkStripData->GetPointSize(usparticle, point);
-                minX = MinFloat(minX, position->x - radius);
-                maxX = MaxFloat(maxX, position->x + radius);
-                minY = MinFloat(minY, position->y - radius);
-                maxY = MaxFloat(maxY, position->y + radius);
-                minZ = MinFloat(minZ, position->z - radius);
-                maxZ = MaxFloat(maxZ, position->z + radius);
+                const NiPoint3 *pvert = pkStripData->GetPointVerts(usparticle, point);
+                float fFinalSize = pkStripData->GetPointRadii(usparticle, point) * pkStripData->GetPointSize(usparticle, point);
+                minX = MinFloat(minX, pvert->x - fFinalSize);
+                maxX = MaxFloat(maxX, pvert->x + fFinalSize);
+                fMinY = MinFloat(fMinY, pvert->y - fFinalSize);
+                fMaxY = MaxFloat(fMaxY, pvert->y + fFinalSize);
+                minZ = MinFloat(minZ, pvert->z - fFinalSize);
+                maxZ = MaxFloat(maxZ, pvert->z + fFinalSize);
                 int capacity = pkStripData->pStripList[usparticle].usMaxPointCount;
                 int next = (point + 1) % capacity;
                 if (next < 0)
@@ -670,11 +670,11 @@ void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStri
     }
     if (minX != FLT_MAX)
     {
-        NiPoint3 center(minX, minY, minZ);
-        center += NiPoint3(maxX, maxY, maxZ);
+        NiPoint3 center(minX, fMinY, minZ);
+        center += NiPoint3(maxX, fMaxY, maxZ);
         center *= 0.5f;
         m_pkSkipBounds[m_usUpdateCount].SetCenter(center);
-        NiPoint3 extent(maxX - minX, maxY - minY, maxZ - minZ);
+        NiPoint3 extent(maxX - minX, fMaxY - fMinY, maxZ - minZ);
         m_pkSkipBounds[m_usUpdateCount].SetRadius(
             sqrtf(extent.x * extent.x + extent.y * extent.y + extent.z * extent.z) * 0.5f);
         for (unsigned int clearIndex = step; clearIndex < static_cast<unsigned int>(m_sUpdateSkip); ++clearIndex)
@@ -685,9 +685,9 @@ void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStri
         NiBound kTotal;
         kTotal.SetCenter(m_pkSkipBounds[m_usUpdateCount].m_kCenter);
         kTotal.SetRadius(m_pkSkipBounds[m_usUpdateCount].m_fRadius);
-        for (unsigned int mergeIndex = 1; mergeIndex < step; ++mergeIndex)
-            if (m_pkSkipBounds[mergeIndex].m_fRadius != 0.0f)
-                kTotal.Merge(&m_pkSkipBounds[mergeIndex]);
+        for (unsigned int i = 1; i < step; ++i)
+            if (m_pkSkipBounds[i].m_fRadius != 0.0f)
+                kTotal.Merge(&m_pkSkipBounds[i]);
         pkStripData->m_kBound.SetCenter(kTotal.m_kCenter);
         pkStripData->m_kBound.SetRadius(kTotal.m_fRadius);
         if (pkStripData->m_kBound.m_fRadius == 0.0f)

@@ -172,7 +172,7 @@ static __forceinline void removeItem(ObjectListNode *head,
 // The process arrives in rcx. Its shared declaration omits this private method.
 // src: PC_PDB_2019 0x140e2f1c0
 bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
-  float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+  float fHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
   TESPackage *old = process->CurrentPackage.pPackage;
   if (!abFlag && Actor_IsAlarmed(apActor))
     return false;
@@ -216,19 +216,19 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
           }
         }
         if (canAdvance && !abFlag) {
-          float end;
+          float ftimedone;
           if (old->packSched.PSData_cHour == -1)
-            end = process->CurrentPackage.fPackageStartTime +
+            ftimedone = process->CurrentPackage.fPackageStartTime +
                   old->packSched.PSData_iDuration * (1.0f / 60.0f);
           else {
             int duration = old->packSched.PSData_iDuration;
-            end = PackageSchedule_GetPackageStartTime(&old->packSched) + duration * (1.0f / 60.0f);
+            ftimedone = PackageSchedule_GetPackageStartTime(&old->packSched) + duration * (1.0f / 60.0f);
           }
-          if (end > 23.0f)
-            end -= 23.0f;
-          else if (PackageSchedule_GetPackageStartTime(&old->packSched) > hour)
+          if (ftimedone > 23.0f)
+            ftimedone -= 23.0f;
+          else if (PackageSchedule_GetPackageStartTime(&old->packSched) > fHour)
             changed = true;
-          if (hour >= end)
+          if (fHour >= ftimedone)
             changed = true;
           if (timedType)
             rememberRunOnce(apActor, old);
@@ -313,12 +313,12 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
     AIProcess_ClearCurrentDataforProcess(process, apActor);
     ObjectListNode &list = process->ObjectList;
     while (list.m_pkNext || list.m_item) {
-      ObjectstoAcquire *item = list.m_item;
-      if (item) {
+      ObjectstoAcquire *pobj = list.m_item;
+      if (pobj) {
         // Release the acquisition records before unlinking the list node.
-        item->~ObjectstoAcquire();
-        ObjectstoAcquire::operator delete(item);
-        removeItem(&process->ObjectList, item);
+        pobj->~ObjectstoAcquire();
+        ObjectstoAcquire::operator delete(pobj);
+        removeItem(&process->ObjectList, pobj);
       }
     }
     Actor_RememberPackageStartLocation(apActor);

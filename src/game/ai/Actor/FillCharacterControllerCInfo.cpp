@@ -170,10 +170,10 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
     TESRace* praceC = self->pRace;
     NiAVObject* oldModel = TESObjectREFR_Get3D(self);
     NiPointer<NiAVObject> sp3D(oldModel);
-    LOADED_REF_DATA* loaded = self->pLoadedData;
-    if (loaded && loaded->pHead && loaded->pHead->hHandle && loaded->pHead->hHandle->IsReady())
+    LOADED_REF_DATA* pld = self->pLoadedData;
+    if (pld && pld->pHead && pld->pHead->hHandle && pld->pHead->hHandle->IsReady())
     {
-        NiAVObject* newModel = loaded->pHead->hHandle->pModel;
+        NiAVObject* newModel = pld->pHead->hHandle->pModel;
         if (oldModel != newModel)
         {
             if (newModel)
@@ -203,12 +203,12 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
         reinterpret_cast<const KeywordView*>(static_cast<const IKeywordFormBase*>(self));
     BGSDefaultObjectManager& defaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
     bool bnpc = keywords->HasKeyword(defaults.pKeyword, 0);
-    float scale;
+    float fcharScale;
     if (bnpc && !view->IsChild())
-        scale = 1.0f;
+        fcharScale = 1.0f;
     else
-        scale = TESObjectREFR_GetScale(self);
-    arInfo.fScale = scale;
+        fcharScale = TESObjectREFR_GetScale(self);
+    arInfo.fScale = fcharScale;
     bool keepScaledStep = bnpc && view->IsChild();
     arInfo.bKeepScaledCharacterStep = keepScaledStep;
     arInfo.ScaleCustomShape = keywords->HasKeyword(ScaleCustomCharController_DO_pForm, 0);

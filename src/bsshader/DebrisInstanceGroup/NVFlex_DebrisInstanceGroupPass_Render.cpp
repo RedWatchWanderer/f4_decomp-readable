@@ -153,10 +153,10 @@ namespace NVFlex
 // src: PC_PDB_2019 0x142835bd0
 void NVFlex::DebrisInstanceGroupPass::Render(std::function<void(unsigned int)> batch)
 {
-    NiPointer<DebrisInstanceData> spInstanceData(m_visibleInstances);
-    if (m_renderPass && spInstanceData)
+    NiPointer<DebrisInstanceData> visibleInstances(m_visibleInstances);
+    if (m_renderPass && visibleInstances)
     {
         RenderDebrisLambda kLambda = { &batch, this };
-        spInstanceData->Read(std::function<void(const DebrisDataArray&)>(kLambda));
+        visibleInstances->Read(std::function<void(const DebrisDataArray&)>(kLambda));
     }
 }

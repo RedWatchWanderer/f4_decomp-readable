@@ -508,11 +508,11 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
 
         if ( skeleton.m_pObject->HasFadeNodeFlag() )
         {
-            BSFadeNode* pFadeNode = skeleton.m_pObject->IsFadeNode();
-            if ( pFadeNode )
+            BSFadeNode* pfadenode = skeleton.m_pObject->IsFadeNode();
+            if ( pfadenode )
             {
-                pFadeNode->fCurrentFade = 1.0f;
-                pFadeNode->uiUserData = (unsigned __int64)this;
+                pfadenode->fCurrentFade = 1.0f;
+                pfadenode->uiUserData = (unsigned __int64)this;
             }
         }
 
@@ -614,9 +614,9 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
     {
         if ( p3rdObj->HasFadeNodeFlag() )
         {
-            BSFadeNode* pFadeNode = p3rdObj->IsFadeNode();
-            if ( pFadeNode )
-                ResetThirdPersonFade(pFadeNode->m_uFlags, pFadeNode->fCurrentFade);
+            BSFadeNode* p3rdFade = p3rdObj->IsFadeNode();
+            if ( p3rdFade )
+                ResetThirdPersonFade(p3rdFade->m_uFlags, p3rdFade->fCurrentFade);
         }
     }
 
@@ -652,13 +652,13 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         }
     }
 
-    BSFlattenedBoneTree* pFound1st = BSFlattenedBoneTree_Find_2(this->sp1stPerson3D.m_pObject, 1);
-    BSFlattenedBoneTree* pFound3rd = BSFlattenedBoneTree_Find_2(pThirdPerson3D, 1);
+    BSFlattenedBoneTree* p1stBoneTree = BSFlattenedBoneTree_Find_2(this->sp1stPerson3D.m_pObject, 1);
+    BSFlattenedBoneTree* p3rdBoneTree = BSFlattenedBoneTree_Find_2(pThirdPerson3D, 1);
 
     NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor(*this, LimbHead, false, false);
     BoneMapping1stTo3rdA.Clear();
-    if ( pFound1st && pFound3rd && pBodyPart )
-        PlayerCharacter_Generate1stTo3rdBoneMap(this, pThirdPerson3D, pFound1st, pFound3rd, pBodyPart);
+    if ( p1stBoneTree && p3rdBoneTree && pBodyPart )
+        PlayerCharacter_Generate1stTo3rdBoneMap(this, pThirdPerson3D, p1stBoneTree, p3rdBoneTree, pBodyPart);
 
     return pThirdPerson3D;
 }

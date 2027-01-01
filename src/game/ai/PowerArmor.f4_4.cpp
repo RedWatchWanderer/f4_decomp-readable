@@ -180,9 +180,9 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
     ObjectRefHandle furnitureHandle;
     if (actor.spExtraList->GetPowerArmorHandle(furnitureHandle)) {
         ScopedThreadContext context(0x65);
-        PROCESS_TYPE type = aProcessTypeOverride;
-        if (type == 4) {
-            type = Actor_GetProcessLevel(actor);
+        PROCESS_TYPE wearerProcessLevel = aProcessTypeOverride;
+        if (wearerProcessLevel == 4) {
+            wearerProcessLevel = Actor_GetProcessLevel(actor);
         }
         NiPointer<TESObjectREFR> sparmorFurniture;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(furnitureHandle, sparmorFurniture);
@@ -195,7 +195,7 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                 if (preload) {
                     preload->bUse = true;
                 }
-                DoActorToFurnitureSwap(actor, *furniture, type);
+                DoActorToFurnitureSwap(actor, *furniture, wearerProcessLevel);
             }
             TESObjectCELL* pcell = actor.pParentCell;
             if (!furniture->GetHasOwner() && furniture->pParentCell && pcell->GetOwner()) {
@@ -223,7 +223,7 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                 }
                 PlayerCharacter::GetSingleton()->SetLastUsedPowerArmor(furniture->GetHandle());
             }
-            if (type > 1) {
+            if (wearerProcessLevel > 1) {
                 SwitchFromPowerArmorActorLoaded(actor, static_cast<PROCESS_TYPE>(4));
             }
             BGSDynamicPersistenceManager::GetSingleton()->DemoteReference(furniture, GetPowerArmorRace(), false);

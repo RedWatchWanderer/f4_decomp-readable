@@ -117,7 +117,7 @@ bool GameVM::LoadDelayFunctorQueue(
   unsigned functorCount = iError == 0 ? uiCount : 0;
   bool retVal = iError == 0;
   BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> spfunctor;
-  for (unsigned i = 0; i < functorCount; ++i) {
+  for (unsigned curFunctor = 0; curFunctor < functorCount; ++curFunctor) {
     if (!retVal)
       break;
     bool functorValid = true;

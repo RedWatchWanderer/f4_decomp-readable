@@ -598,23 +598,23 @@ public:
 // src: PDB 1.10.155 0x141ca2690
 void IOManager::ProcessQueue::Pop(NiPointer<IOTask>& aspTask)
 {
-    IOTask* pTask = 0;
+    IOTask* ptask = 0;
     ConsumeAdds();
-    for (unsigned int uiprio = 0; uiprio < 6 && !pTask; ++uiprio)
+    for (unsigned int uiprio = 0; uiprio < 6 && !ptask; ++uiprio)
     {
         BSAutoLock<BSNonReentrantSpinLock> lock(Lock);
         unsigned int uiIndex = PopIndexQueue(uiprio);
         if (uiIndex != 0xffffffff)
         {
             PushIndexQueue(uiAvailQueueIndexC, uiIndex);
-            pTask = TaskA[uiIndex];
+            ptask = TaskA[uiIndex];
             TaskA[uiIndex] = 0;
         }
     }
-    if (pTask)
+    if (ptask)
     {
-        aspTask = pTask;
-        pTask->DecRefCount();
+        aspTask = ptask;
+        ptask->DecRefCount();
         _InterlockedDecrement((long*)&uiCount);
     }
     else
@@ -722,18 +722,18 @@ bool IOManager_UnscheduleTask(IOManager* pool, IOTask* item);
 
 bool IOManager::IOManager_RemoveTask(IOTask* apTask)
 {
-    bool removed = IOManager_UnscheduleTask(this, apTask);
-    if (removed)
+    bool bresult = IOManager_UnscheduleTask(this, apTask);
+    if (bresult)
     {
         uint64_t key = apTask->iKey;
         uint32_t high = (uint32_t)(key >> 0x38);
         uint32_t low = (uint8_t)(key >> 0x30);
-        uint32_t index = high * 5 + low;
-        _InterlockedDecrement(&pBucketCounts[index]);
+        uint32_t ibucket = high * 5 + low;
+        _InterlockedDecrement(&pBucketCounts[ibucket]);
         _InterlockedDecrement(&uiBucketCountTotal);
         _InterlockedDecrement(&uiQueuedCount);
     }
-    return removed;
+    return bresult;
 }
 }   // namespace ns_IOManager_RemoveTask
 
@@ -1980,8 +1980,8 @@ void IOManager::OnTaskLoopExit()
     EntryIterator_IOManager_OnTaskLoopExit last = ResourceDBA.end();
     for (; it != last; ++it) {
         void* target = it->target;
-        for (uint32_t i = 0; i < 8; ++i) {
-            BSResource_IEntryDB_FlushPostFlushNotify(target, i);
+        for (uint32_t prio = 0; prio < 8; ++prio) {
+            BSResource_IEntryDB_FlushPostFlushNotify(target, prio);
         }
     }
 }
@@ -2052,7 +2052,7 @@ bool IOManager::OnProcessResources(unsigned __int64 aiKey)
     const uint8_t keyPriority = static_cast<uint8_t>(aiKey >> 56);
     const unsigned int priority = keyPriority < 7 ? keyPriority : 7;
 
-    const unsigned int bucket = static_cast<uint8_t>(aiKey >> 48);
+    const unsigned int fileGroup = static_cast<uint8_t>(aiKey >> 48);
     bool loaded = false;
     DBEntry* entry = ResourceDBA.begin();
     DBEntry* const end = ResourceDBA.end();
@@ -2061,18 +2061,18 @@ bool IOManager::OnProcessResources(unsigned __int64 aiKey)
         if (loaded)
             break;
 
-        if (bucket >= entry->minimumBucket)
+        if (fileGroup >= entry->minimumBucket)
         {
             // Q14: Keep the assignment in the condition to preserve both counter reset paths.
             if ((loaded = entry->loaded = entry->database->LoadIfSameOrBetter(priority, entry->loaded)))
             {
                 if (--entry->loadsUntilFlush == 0)
                 {
-                    unsigned int level = 0;
+                    unsigned int prio = 0;
                     do
                     {
-                        entry->database->FlushPostFlushNotify(level);
-                    } while (++level < 8);
+                        entry->database->FlushPostFlushNotify(prio);
+                    } while (++prio < 8);
                     entry->loadsUntilFlush = entry->flushInterval;
                 }
             }
@@ -3707,10 +3707,10 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAcce
 
 // @f4 0x141ca5860  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* uncle = node->m_right;
-    if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
+    RbNode* puncle = node->m_right;
+    if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
-        uncle->m_parentColor |= 1;
+        puncle->m_parentColor |= 1;
         RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
         *b = grand;
         if (grand == 0)
@@ -3777,10 +3777,10 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
 
 // @f4 0x141ca59b0  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* uncle = node->m_left;
-    if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
+    RbNode* puncle = node->m_left;
+    if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
-        uncle->m_parentColor |= 1;
+        puncle->m_parentColor |= 1;
         RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
         *b = grand;
         if (grand == 0)
@@ -3860,13 +3860,13 @@ struct IOTask {
 void RotateTaggedTreeLeft(IOTask*& arpTreeRoot, IOTask* apNode)
 {
     const uintptr_t colorMask = 1;
-    IOTask* pivot = apNode->pRight;
+    IOTask* pnewRotationRoot = apNode->pRight;
     IOTask* parent = reinterpret_cast<IOTask*>(apNode->uiParentAndBlack & ~colorMask);
-    IOTask* middle = pivot->pLeft;
+    IOTask* middle = pnewRotationRoot->pLeft;
 
-    pivot->pLeft = apNode;
+    pnewRotationRoot->pLeft = apNode;
     apNode->uiParentAndBlack &= colorMask;
-    apNode->uiParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
+    apNode->uiParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
     apNode->pRight = middle;
     if (middle) {
         middle->uiParentAndBlack &= colorMask;
@@ -3874,15 +3874,15 @@ void RotateTaggedTreeLeft(IOTask*& arpTreeRoot, IOTask* apNode)
     }
 
     if (!parent) {
-        arpTreeRoot = pivot;
+        arpTreeRoot = pnewRotationRoot;
     } else if (parent->pLeft == apNode) {
-        parent->pLeft = pivot;
+        parent->pLeft = pnewRotationRoot;
     } else {
-        parent->pRight = pivot;
+        parent->pRight = pnewRotationRoot;
     }
 
-    pivot->uiParentAndBlack &= colorMask;
-    pivot->uiParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
+    pnewRotationRoot->uiParentAndBlack &= colorMask;
+    pnewRotationRoot->uiParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight
 
@@ -3899,11 +3899,11 @@ struct IOTask   // the members used here
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, IOTask* node) {
-    IOTask* pivot = node->pLeft;
+    IOTask* pnewRotationRoot = node->pLeft;
     const uintptr_t oldParentAndColor = node->uiParentAndBlack;
-    IOTask* moved = pivot->pRight;
-    pivot->pRight = node;
-    node->uiParentAndBlack = (node->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pivot);
+    IOTask* moved = pnewRotationRoot->pRight;
+    pnewRotationRoot->pRight = node;
+    node->uiParentAndBlack = (node->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
     node->pLeft = moved;
     if (moved) {
@@ -3911,7 +3911,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, IOTask* node) {
         child->uiParentAndBlack = (child->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
-    IOTask* replacement = pivot;
+    IOTask* replacement = pnewRotationRoot;
     IOTask* original = node;
     if (!parent) {
         *root = reinterpret_cast<uintptr_t>(replacement);
@@ -3920,7 +3920,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, IOTask* node) {
     } else {
         parent[2] = reinterpret_cast<uintptr_t>(replacement);
     }
-    pivot->uiParentAndBlack = (pivot->uiParentAndBlack & 1) | oldParent;
+    pnewRotationRoot->uiParentAndBlack = (pnewRotationRoot->uiParentAndBlack & 1) | oldParent;
 }
 }   // namespace ns_RotateTreeRightWithParentTagAt28
 
@@ -4549,11 +4549,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTaskManagerTaskCycleComleteEvent(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTaskManagerTaskCycleComleteEvent
 
@@ -4570,11 +4570,11 @@ struct BSTEventSinkBSTaskManagerWaitActionPtrArray : BSTArrayHeapAllocator, BSTA
 uint32_t BSTEventSinkBSTaskManagerWaitActionPtrArray::Add(BSTEventSinkBSTaskManagerWaitAction* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSTaskManagerWaitAction*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSTaskManagerWaitAction**>(data)[index]) BSTEventSinkBSTaskManagerWaitAction*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSTaskManagerWaitAction*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSTaskManagerWaitAction**>(data)[iindex]) BSTEventSinkBSTaskManagerWaitAction*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_Add
 
@@ -4764,14 +4764,14 @@ void BSTIntrusiveRBTree<IOTask, uint64_t, IOManagerScheduleAccess>::Insert(
 
     IOTask* pparent;
     IOTask* pcurrent = arpTreeRoot;
-    uint64_t insertKey = IOManagerScheduleAccess::GetKey(apInsertNode);
+    uint64_t k = IOManagerScheduleAccess::GetKey(apInsertNode);
     bool found = false;
-    do {        uint64_t curKey = IOManagerScheduleAccess::GetKey(pcurrent);
+    do {        uint64_t kn = IOManagerScheduleAccess::GetKey(pcurrent);
 
         pparent = pcurrent;
-        if (insertKey < curKey) {
+        if (k < kn) {
             pcurrent = pcurrent->pLeft;
-        } else if (insertKey > curKey) {
+        } else if (k > kn) {
             pcurrent = pcurrent->pRight;
         } else {
             arpCurrent = pcurrent;
@@ -4786,17 +4786,17 @@ void BSTIntrusiveRBTree<IOTask, uint64_t, IOManagerScheduleAccess>::Insert(
         apInsertNode->pRight = 0;
         apInsertNode->uiParentAndBlack = reinterpret_cast<uintptr_t>(par) & ~static_cast<uintptr_t>(1);
         cur->ppRoot = &arpTreeRoot;
-        if (insertKey < IOManagerScheduleAccess::GetKey(par)) {
+        if (k < IOManagerScheduleAccess::GetKey(par)) {
             par->pLeft = apInsertNode;
         } else {
             par->pRight = apInsertNode;
         }
         if ((~par->uiParentAndBlack & 1) != 0) {
             for (;;) {
-                IOTask* grandParent = reinterpret_cast<IOTask*>(par->uiParentAndBlack & ~static_cast<uintptr_t>(1));
-                bool done = (par == grandParent->pLeft)
-                    ? ResolveInsertUpwards<LeftRight>(arpTreeRoot, cur, pparent, grandParent)
-                    : ResolveInsertUpwards<RightLeft>(arpTreeRoot, cur, pparent, grandParent);
+                IOTask* pgrandparent = reinterpret_cast<IOTask*>(par->uiParentAndBlack & ~static_cast<uintptr_t>(1));
+                bool done = (par == pgrandparent->pLeft)
+                    ? ResolveInsertUpwards<LeftRight>(arpTreeRoot, cur, pparent, pgrandparent)
+                    : ResolveInsertUpwards<RightLeft>(arpTreeRoot, cur, pparent, pgrandparent);
                 if (done) {
                     break;
                 }
@@ -5221,15 +5221,15 @@ void UnlinkTaggedRBNode(IOTask* node) {
     IOTask* cx;
     IOTask* cp;
 
-    IOTask* left = node->pLeft;
+    IOTask* pleftChild = node->pLeft;
     IOTask* right = 0;
-    if (left == 0) {
+    if (pleftChild == 0) {
         cx = node->pRight;
         x = cx;
     } else {
         right = node->pRight;
         if (right == 0) {
-            cx = left;
+            cx = pleftChild;
             x = cx;
         } else {
             y = right;
@@ -5257,8 +5257,8 @@ void UnlinkTaggedRBNode(IOTask* node) {
             *rootPtr = cx;
         }
     } else {
-        left->SetParent(y);
-        y->pLeft = left;
+        pleftChild->SetParent(y);
+        y->pLeft = pleftChild;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -5283,9 +5283,9 @@ void UnlinkTaggedRBNode(IOTask* node) {
             *rootPtr = y;
         }
         y->SetParent(nodeParent);
-        bool yBlack = y->IsBlack();
+        bool boldsuccessorBlack = y->IsBlack();
         y->SetBlack(isBlack);
-        isBlack = yBlack;
+        isBlack = boldsuccessorBlack;
     }
 
     if (isBlack) {
@@ -5377,35 +5377,35 @@ struct BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1
 
 bool BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1* self, IOTask* apElement)
 {
-    unsigned int end = self->uiQueueAlloced;
-    unsigned int newEnd = end + 1;
+    unsigned int i = self->uiQueueAlloced;
+    unsigned int newEnd = i + 1;
 
     for (;;)
     {
         if (((self->uiQueueFetched ^ newEnd) & 0x1ff) == 0)
             return false;
 
-        if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->uiQueueAlloced, (long)newEnd, (long)end) == end)
+        if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->uiQueueAlloced, (long)newEnd, (long)i) == i)
             break;
 
-        end = self->uiQueueAlloced;
-        newEnd = end + 1;
+        i = self->uiQueueAlloced;
+        newEnd = i + 1;
     }
 
-    self->QueueA[end & 0x1ff] = apElement;
+    self->QueueA[i & 0x1ff] = apElement;
     _mm_mfence();
 
-    unsigned int fetched = self->uiQueueEnd;
-    if (self->QueueA[fetched & 0x1ff] != 0)
+    unsigned int j = self->uiQueueEnd;
+    if (self->QueueA[j & 0x1ff] != 0)
     {
         do
         {
             if (self->uiQueueEnd == self->uiQueueAlloced)
                 break;
-            if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->uiQueueEnd, (long)(fetched + 1), (long)fetched) != fetched)
+            if ((unsigned int)_InterlockedCompareExchange((LongAtomic*)&self->uiQueueEnd, (long)(j + 1), (long)j) != j)
                 break;
-            fetched = self->uiQueueEnd;
-        } while (self->QueueA[fetched & 0x1ff] != 0);
+            j = self->uiQueueEnd;
+        } while (self->QueueA[j & 0x1ff] != 0);
     }
 
     return true;

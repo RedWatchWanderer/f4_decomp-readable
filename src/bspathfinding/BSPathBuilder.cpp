@@ -565,7 +565,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
     {
         int value6 = inewFirstLoadedNodeIndex;
         int value7 = inewLastLoadedNodeIndex;
-        int cur3 = value6;
+        int i = value6;
         do
         {
             void* value9;
@@ -577,10 +577,10 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
             {
                 value9 = spSolution->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
             }
-            BSVirtualPathingNode_UpdateNode((uint8_t*)value9 + (((unsigned __int64)(unsigned int)cur3) * 0x38));
-            cur3 = cur3 + 1;
-        } while ((cur3) <= value7);
-        value10 = cur3;
+            BSVirtualPathingNode_UpdateNode((uint8_t*)value9 + (((unsigned __int64)(unsigned int)i) * 0x38));
+            i = i + 1;
+        } while ((i) <= value7);
+        value10 = i;
         value11 = value7;
     }
     return ((BSPathBuilder_BuildDetailedPath(this, aiCurrentVirtualNodeIndex)) == 0 ? -1 : 2);
@@ -1333,12 +1333,12 @@ bool BSPathBuilder::ValidateCurvatureOrClearTangentAtNode(
                              radiusAwayPoint, 1.0f) &&
       arPath.ComputeLocationFromParameter(parameterToCheck, parameterLocation) &&
       arPath.FindTangentOnPath(parameterToCheck, parameterTangent)) {
-    NiPoint3A dir = radiusAwayPoint - parameterLocation;
+    NiPoint3A vectorToPoint = radiusAwayPoint - parameterLocation;
     if (!usingStartC)
-      dir = -dir;
-    if (dir.SqrLength() > fSmallVectorSqrLengthS_BSPathBuilder &&
+      vectorToPoint = -vectorToPoint;
+    if (vectorToPoint.SqrLength() > fSmallVectorSqrLengthS_BSPathBuilder &&
         parameterTangent.SqrLength() > fSmallVectorSqrLengthS_BSPathBuilder &&
-        !(parameterTangent.Dot(dir) >= 0)) {
+        !(parameterTangent.Dot(vectorToPoint) >= 0)) {
       BSPathingNode *pnode = arPath.GetNode(aNodeToCheckC);
       if (pnode)
         pnode->Tangent = NIPOINT3_ZERO;
@@ -1868,10 +1868,10 @@ struct Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool_Struct {
 
 extern "C" uint32_t Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool(Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool_Struct* self, uint8_t* value, uint32_t start)
 {
-    uint32_t count = self->count;
+    uint32_t isize = self->count;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = start;
-    if (start < count) {
+    if (start < isize) {
         do {
             if (idx != 0xFFFFFFFF) {
                 break;
@@ -1882,7 +1882,7 @@ extern "C" uint32_t Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_
                 idx = i;
             }
             ++i;
-        } while (i < count);
+        } while (i < isize);
     }
     return idx;
 }
@@ -1984,20 +1984,20 @@ void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 void BSTScatterTableBase_KillTable_BSNavmesh(BSTScatterTableBase* map, EntryCallback aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = map->pTable;
-    if (entry != 0) {
+    BSTScatterTableEntry* pentry = map->pTable;
+    if (pentry != 0) {
         uint32_t uisize = map->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry, &entry->Value);
-                    BSNavmesh* object = entry->Value;
-                    entry->pNext = 0;
+                if (pentry->pNext != 0) {
+                    aFunctor(pentry, &pentry->Value);
+                    BSNavmesh* object = pentry->Value;
+                    pentry->pNext = 0;
                     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
                         delete object;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2942,11 +2942,11 @@ uint32_t BSPathBuilder_VirtualNodeSegmentArrayScrap::Add(const BSPathBuilder_Vir
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathBuilder_VirtualNodeSegment));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSPathBuilder_VirtualNodeSegment*>(data)[index]) BSPathBuilder_VirtualNodeSegment(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathBuilder_VirtualNodeSegment));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSPathBuilder_VirtualNodeSegment*>(data)[iindex]) BSPathBuilder_VirtualNodeSegment(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add
 
@@ -2970,11 +2970,11 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap::Add(co
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings*>(data)[index]) BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings*>(data)[iindex]) BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_WaveSettings
 
@@ -2992,9 +2992,9 @@ uint32_t BoolArrayScrap::Add(bool&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(bool));
-    new (&static_cast<bool*>(data)[index]) bool(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(bool));
+    new (&static_cast<bool*>(data)[iindex]) bool(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_Add_BSPathBuilder
 
@@ -3093,19 +3093,19 @@ struct Factory
 
 bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(BSPathingRequest** request, HeapPath** aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (*request && (*request)->GetType() == BSPathingRequest_GetClassType())
     {
         BSPathingRequest* object = *request;
         BSPathingRequest* temp = object;
         if (object)
             _InterlockedIncrement(&object->uiRefCount);
-        result = PathBuilderBSPathingRequest_BuildPath(&inner, &temp, aspRetSolution);
+        bret = PathBuilderBSPathingRequest_BuildPath(&inner, &temp, aspRetSolution);
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
             delete object;
     }
     else
-        result = false;
+        bret = false;
     HeapPath* heap = *aspRetSolution;
     if (heap && _InterlockedDecrement(&heap->uiRefCount) == 0)
     {
@@ -3114,7 +3114,7 @@ bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingReque
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(heap, false);
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest
 
@@ -3208,12 +3208,12 @@ struct CheckLineOfSightTriangleFlagFiltersAdapter
 
 bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(const BSFastNavmeshEdgeHandle& ahEdge, const BSFastNavmeshEdgeHandle& ahMatchingEdge)
 {
-    BSNavmeshTriangle* targetElement = &ahMatchingEdge.pNavMesh->Triangles_pBuffer[ahMatchingEdge.usTriangle];
+    BSNavmeshTriangle* ptoTri = &ahMatchingEdge.pNavMesh->Triangles_pBuffer[ahMatchingEdge.usTriangle];
     BSNavmeshTriangle* sourceElement = &ahEdge.pNavMesh->Triangles_pBuffer[ahEdge.usTriangle];
-    if (sourceElement != NULL && targetElement != NULL)
+    if (sourceElement != NULL && ptoTri != NULL)
     {
         BSNavmeshFlagFilters* filter = rFlagFilters;
-        uint8_t flags = targetElement->ucTraversalFlags;
+        uint8_t flags = ptoTri->ucTraversalFlags;
         if ((filter->uiCantHaveFlags & flags) == 0)
         {
             if ((filter->uiMustHaveFlags & flags) == filter->uiMustHaveFlags)
@@ -3362,12 +3362,12 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap : BS
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData* item = &static_cast<BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData*>(data)[aiStartIndex];
+    BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData* ploc = &static_cast<BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->BSPathingLocation_ctor();
+        if (ploc) {
+            ploc->BSPathingLocation_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSPathBuilder
@@ -3410,10 +3410,10 @@ private:
 bool BSNavmeshInfo::ContainsAdjacentMesh(uint32_t auiID) const
 {
     const uint16_t count = static_cast<uint16_t>(usAdjacentMeshCount + AdjacentDynamicMeshesA.size);
-    bool adjacent = false;
-    for (uint16_t index = 0; !adjacent && index < count; ++index)
-        adjacent = GetAdjacentMesh(index) == auiID;
-    return adjacent;
+    bool bfound = false;
+    for (uint16_t i = 0; !bfound && i < count; ++i)
+        bfound = GetAdjacentMesh(i) == auiID;
+    return bfound;
 }
 }   // namespace ns_BSNavmeshInfo_ContainsAdjacentMesh
 
@@ -3506,21 +3506,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScrapAllocator(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScrapAllocator
 
@@ -3544,11 +3544,11 @@ struct BSPathingSolution
 
 uint32_t BSPathingSolution::BSPathingSolution_GetVirtualPathingNodeIndex(const BSVirtualPathingNode* apVirtualNode) const
 {
-    for (uint32_t index = 0; index < VirtualPathingNodes_iSize; ++index)
+    for (uint32_t i = 0; i < VirtualPathingNodes_iSize; ++i)
     {
         const BSVirtualPathingNode* entries = usesInlineStorage ? storage.inlineEntries : storage.allocated;
-        if (&entries[index] == apVirtualNode)
-            return index;
+        if (&entries[i] == apVirtualNode)
+            return i;
     }
     return uint32_t(-1);
 }
@@ -3705,11 +3705,11 @@ bool BSTArray_Insert_BSPathBuilder(ScrapArray* array, uint32_t aiIndex, const No
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     void* data = array->data;
     uint32_t cap = array->capacity;
-    bool ok = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, cap, aiIndex, sizeof(NodeData));
-    if (ok) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, cap, aiIndex, sizeof(NodeData));
+    if (bres) {
         new (array->data + aiIndex) NodeData(*aValue);
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_BSPathBuilder
 

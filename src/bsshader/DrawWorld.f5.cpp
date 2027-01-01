@@ -1423,23 +1423,23 @@ void DeferredComposite() {
   BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, ::BSGraphics::SRTM_NO_CLEAR);
   BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
   BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
-  unsigned int uiFlags = 8;
+  unsigned int uicomptechnique = 8;
   if (!needSecondPass) {
-    uiFlags |= 0x20;
+    uicomptechnique |= 0x20;
     if (!hasUnderwaterPasses)
-      uiFlags |= 0x40;
+      uicomptechnique |= 0x40;
     if (ImageSpaceManager_pInstance->GetEffect(69)->IsActive() || ImageSpaceManager_pInstance->GetEffect(70)->IsActive() ||
         static_cast<ImageSpaceEffectOption *>(ImageSpaceManager_pInstance->GetEffect(71))->bEnabled)
-      uiFlags |= 0x200;
+      uicomptechnique |= 0x200;
   }
   if (DrawWorld_pShadowSceneNode->fFogAmount > 0.0f)
-    uiFlags |= 0x20000;
+    uicomptechnique |= 0x20000;
   if (DrawWorld_bTiledLighting)
-    uiFlags |= 0x10000;
+    uicomptechnique |= 0x10000;
   if (needSSSSS)
-    uiFlags |= 0x80;
+    uicomptechnique |= 0x80;
   BSRenderPass temppass(BSDFCompositeShader_pInstance, 0, static_cast<BSDFCompositeShader *>(BSShaderManager_GetShader(6))->pScreenGeometry,
-                        uiFlags, 0, 0);
+                        uicomptechnique, 0, 0);
   temppass.ucLODMode = 0;
   BSBatchRenderer_RenderPassImmediately(&temppass, temppass.uiPassEnum, false);
   BSBatchRenderer_EndPass();
@@ -1460,9 +1460,9 @@ void DeferredComposite() {
   }
   if (needSSR) {
     BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, 2);
-    bool bHadDecals = DrawWorld_hasWaterPrepass;
+    bool hadWaterPrepass = DrawWorld_hasWaterPrepass;
     DrawWorld_hasWaterPrepass = DrawWorld_spDrawWorldAccum->pDecalState && DrawWorld_spDrawWorldAccum->pDecalState->iCount != 0;
-    int iDepthMode = (bHadDecals || DrawWorld_hasWaterPrepass) ? 0 : 3;
+    int iDepthMode = (hadWaterPrepass || DrawWorld_hasWaterPrepass) ? 0 : 3;
     BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 4, ::BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 8, ::BSGraphics::SRTM_CLEAR);
@@ -1496,24 +1496,24 @@ void DeferredComposite() {
   }
   BSGraphics_State_SetCameraData(&BSGraphics_gState, DrawWorld_pCamera, false, DrawWorld_fFullNear, DrawWorld_fFullFar);
   if (needSecondPass) {
-    unsigned int uiFogFlags = 0x20;
+    unsigned int technique_id = 0x20;
     if (!hasUnderwaterPasses)
-      uiFogFlags |= 0x40;
+      technique_id |= 0x40;
     if (needSSR)
-      uiFogFlags |= 0x800;
+      technique_id |= 0x800;
     if (needSSSSS) {
-      uiFogFlags |= 0x100;
+      technique_id |= 0x100;
       BSGraphics_RenderTargetManager_SetTextureRenderTarget_TextureAddressMode(&BSGraphics_gRenderTargetManager, 15, 40, ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T, false);
       SetTextureFilterMode(15, 0);
     }
     if (DrawWorld_bTiledLighting)
-      uiFogFlags |= 0x10000;
+      technique_id |= 0x10000;
     if (ImageSpaceManager_pInstance->GetEffect(69)->IsActive() || ImageSpaceManager_pInstance->GetEffect(70)->IsActive() ||
         static_cast<ImageSpaceEffectOption *>(ImageSpaceManager_pInstance->GetEffect(71))->bEnabled)
-      uiFogFlags |= 0x200;
-    if (uiFogFlags) {
+      technique_id |= 0x200;
+    if (technique_id) {
       BSRenderPass temppassfog(BSDFCompositeShader_pInstance, 0,
-                               static_cast<BSDFCompositeShader *>(BSShaderManager_GetShader(6))->pScreenGeometry, uiFogFlags, 0,
+                               static_cast<BSDFCompositeShader *>(BSShaderManager_GetShader(6))->pScreenGeometry, technique_id, 0,
                                0);
       temppassfog.ucLODMode = 0;
       BSBatchRenderer_RenderPassImmediately(&temppassfog, temppassfog.uiPassEnum, false);

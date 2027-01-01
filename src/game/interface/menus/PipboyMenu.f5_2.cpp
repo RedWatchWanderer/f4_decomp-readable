@@ -110,15 +110,15 @@ bool CheckHardcoreFastTravel(unsigned int markerID)
     if (pPlayer_2->GetDifficultyLevel() == kSurvival && markerID != UINT32_MAX) {
         const TESGlobal* restriction = HardcoreAllowFastTravelGlobal_DO_pForm;
         const BGSListForm* travelLocations = HardcoreAllowFastTravelList_DO_pForm;
-        bool allowedLocation = false;
+        bool hardcoreDenialOverriden = false;
         if (restriction)
-            allowedLocation = 0.0f == restriction->value;
-        if (!allowedLocation && travelLocations) {
+            hardcoreDenialOverriden = 0.0f == restriction->value;
+        if (!hardcoreDenialOverriden && travelLocations) {
             NiPointer<TESObjectREFR> location;
             location = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetTravelLocationRefr(markerID).get();
-            allowedLocation = travelLocations->GetItemIndex(location.get()) >= 0;
+            hardcoreDenialOverriden = travelLocations->GetItemIndex(location.get()) >= 0;
         }
-        if (!pPlayer_2->IsOnMount() && !allowedLocation)
+        if (!pPlayer_2->IsOnMount() && !hardcoreDenialOverriden)
             allowFastTravel = false;
     }
     return allowFastTravel;

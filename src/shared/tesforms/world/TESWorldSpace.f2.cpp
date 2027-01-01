@@ -65,13 +65,13 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
 {
     MemoryContext context;
 
-    int chunk = TESFile_GetTESChunk(apFile);
-    if (!chunk)
+    int chunkid = TESFile_GetTESChunk(apFile);
+    if (!chunkid)
         return true;
 
     for (;;)
     {
-        switch (chunk)
+        switch (chunkid)
         {
         case 0x394d414e:
             ShortPoint highPoint;
@@ -80,8 +80,8 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
             MaximumCoords_y = (MaximumCoords_y > highPoint.y) ? MaximumCoords_y : highPoint.y;
             if (TESFile_GetMaster((const unsigned int*)apFile))
             {
-                OFFSET_DATA* data = TESWorldSpace_CreateOffsetData(this, apFile);
-                data->maxCoords = *(uint64_t*)&highPoint;
+                OFFSET_DATA* pdata = TESWorldSpace_CreateOffsetData(this, apFile);
+                pdata->maxCoords = *(uint64_t*)&highPoint;
             }
             break;
         case 0x304d414e:
@@ -91,16 +91,16 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
             MinimumCoords_y = (MinimumCoords_y < lowPoint.y) ? MinimumCoords_y : lowPoint.y;
             if (TESFile_GetMaster((const unsigned int*)apFile))
             {
-                OFFSET_DATA* data = TESWorldSpace_CreateOffsetData(this, apFile);
-                data->minCoords = *(uint64_t*)&lowPoint;
+                OFFSET_DATA* pdata = TESWorldSpace_CreateOffsetData(this, apFile);
+                pdata->minCoords = *(uint64_t*)&lowPoint;
             }
             break;
         }
 
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
-        if (!chunk)
+        chunkid = TESFile_GetTESChunk(apFile);
+        if (!chunkid)
             break;
     }
 
@@ -234,26 +234,26 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 
 	float fScale = WorldMapOffsetData.fMapScale;
 	if (fScale != 1.0f && fScale != 0.0f) {
-		NiPoint3 kCenter;
-		kCenter.x = MinimumCoords.x + MaximumCoords.x;
-		kCenter.y = MinimumCoords.y + MaximumCoords.y;
-		kCenter.z = 0.0f;
-		kCenter.x *= 0.5f;
-		kCenter.y *= 0.5f;
+		NiPoint3 center;
+		center.x = MinimumCoords.x + MaximumCoords.x;
+		center.y = MinimumCoords.y + MaximumCoords.y;
+		center.z = 0.0f;
+		center.x *= 0.5f;
+		center.y *= 0.5f;
 
 		NiPoint3 diff;
-		diff.x = aMapCoord.x - kCenter.x;
-		diff.y = aMapCoord.y - kCenter.y;
-		diff.z = aMapCoord.z - kCenter.z;
+		diff.x = aMapCoord.x - center.x;
+		diff.y = aMapCoord.y - center.y;
+		diff.z = aMapCoord.z - center.z;
 
 		float fFactor = abInverse ? (1.0f / fScale) : fScale;
 		diff.x *= fFactor;
 		diff.y *= fFactor;
 		diff.z *= fFactor;
 
-		aMapCoord.x = kCenter.x + diff.x;
-		aMapCoord.y = kCenter.y + diff.y;
-		aMapCoord.z = kCenter.z + diff.z;
+		aMapCoord.x = center.x + diff.x;
+		aMapCoord.y = center.y + diff.y;
+		aMapCoord.z = center.z + diff.z;
 	}
 
 	if (!abInverse) {

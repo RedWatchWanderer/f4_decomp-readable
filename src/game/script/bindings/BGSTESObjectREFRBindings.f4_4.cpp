@@ -71,13 +71,13 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
                                                   const BSFixedString &arg2, float arg3, float arg4,
                                                   float arg5) {
   TESObjectCELL *pCell = apSelf->pParentCell;
-  NiPointer<NiAVObject> spself3D(Get3D(apSelf));
+  NiPointer<NiAVObject> sp3D(Get3D(apSelf));
   ObjectRefHandle hself;
   TESObjectREFR_GetHandle(apSelf, &hself);
   NiPointer<TESObjectREFR> spself;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hself, spself);
 
-  if (pCell && spself3D && arg1 && Get3D(arg1)) {
+  if (pCell && sp3D && arg1 && Get3D(arg1)) {
     ExtraRefrPath *ppath = static_cast<ExtraRefrPath *>(TESObjectREFR_GetExtraData(apSelf, 0xa1));
     if (!ppath) {
       ppath = new ExtraRefrPath;
@@ -85,18 +85,18 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
       apSelf->AddChange(0x80000000);
     }
 
-    NiPointer<NiAVObject> sptarget3D(Get3D(arg1));
-    NiPointer<NiAVObject> spnode(BSUtilities_GetObjectByName(sptarget3D, arg2, true, true));
-    const bool found = spnode != 0;
-    if (found) {
+    NiPointer<NiAVObject> spref3D(Get3D(arg1));
+    NiPointer<NiAVObject> spnode3D(BSUtilities_GetObjectByName(spref3D, arg2, true, true));
+    const bool bsuccess = spnode3D != 0;
+    if (bsuccess) {
       NiPoint3 eulerAngles;
-      const NiTransform &world = spnode->m_world;
+      const NiTransform &world = spnode3D->m_world;
       world.m_Rotate.ToEulerAnglesXYZ(eulerAngles.x, eulerAngles.y, eulerAngles.z);
       ppath->SetupSpline(apSelf->data.Location, apSelf->data.Angle, world.m_Translate, eulerAngles, arg3,
                          arg4, DEG_TO_RAD_BGSTESObjectREFRBindings * arg5);
       TESObjectCELL_QueueMovingRefOperation(apSelf, true);
     }
-    if (!found) {
+    if (!bsuccess) {
       BSScript_IVirtualMachine_PostErrorToLogger_char_33_uint(apVM, "Failed to setup moving reference", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
       TESObjectREFR_Events_SendTranslationEvent(spself, TESObjectREFRTranslationEvent_REFR_TRANSLATION_EVENT_TYPE::REFR_TRANSLATION_FAIL);
       ExtraDataList_RemoveExtra_uchar(apSelf->spExtraList.pPtr, EXTRA_REFR_PATH);

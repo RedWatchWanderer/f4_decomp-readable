@@ -220,13 +220,13 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
     if (m_spData.m_pObject)
     {
         unsigned int uiNumKeys;
-        NiAnimationKey::KeyType eType;
+        NiAnimationKey::KeyType eTransType;
         unsigned char ucSize;
-        NiPosKey* pkKeys = m_spData.m_pObject->GetPosAnim(uiNumKeys, eType, ucSize);
+        NiPosKey* pkTransKeys = m_spData.m_pObject->GetPosAnim(uiNumKeys, eTransType, ucSize);
         if (uiNumKeys > 0)
         {
             uiTempLast = m_usLastTransIdx;
-            m_kTransformValue.SetTranslate(NiPosKey::GenInterp(afTime, pkKeys, eType, uiNumKeys, uiTempLast, ucSize));
+            m_kTransformValue.SetTranslate(NiPosKey::GenInterp(afTime, pkTransKeys, eTransType, uiNumKeys, uiTempLast, ucSize));
             m_usLastTransIdx = (unsigned short)uiTempLast;
         }
     }
@@ -234,14 +234,14 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
     if (m_spData.m_pObject)
     {
         unsigned int uiNumKeys;
-        NiAnimationKey::KeyType eType;
+        NiAnimationKey::KeyType eRotType;
         unsigned char ucSize;
-        NiRotKey* pkKeys = m_spData.m_pObject->GetRotAnim(uiNumKeys, eType, ucSize);
+        NiRotKey* pkRotKeys = m_spData.m_pObject->GetRotAnim(uiNumKeys, eRotType, ucSize);
         if (uiNumKeys > 0)
         {
             uiTempLast = m_usLastRotIdx;
             NiQuaternion newRot;
-            newRot = NiRotKey::GenInterp(afTime, pkKeys, eType, uiNumKeys, uiTempLast, ucSize);
+            newRot = NiRotKey::GenInterp(afTime, pkRotKeys, eRotType, uiNumKeys, uiTempLast, ucSize);
             if (apInterpTarget)
             {
                 NiQuaternion diffRot = MultiplyRotations(newRot, NiQuaternion::UnitInverse(PrevKeyRot));
@@ -263,14 +263,14 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
     if (m_spData.m_pObject)
     {
         unsigned int uiNumKeys;
-        NiAnimationKey::KeyType eType;
+        NiAnimationKey::KeyType eScaleType;
         unsigned char ucSize;
-        NiFloatKey* pkKeys = m_spData.m_pObject->GetScaleAnim(uiNumKeys, eType, ucSize);
+        NiFloatKey* pkScaleKeys = m_spData.m_pObject->GetScaleAnim(uiNumKeys, eScaleType, ucSize);
         if (uiNumKeys > 0)
         {
             uiTempLast = m_usLastScaleIdx;
             NiQuatTransform& pose = m_kTransformValue;
-            const float scale = NiFloatKey::GenInterp(afTime, pkKeys, eType, uiNumKeys, uiTempLast, ucSize);
+            const float scale = NiFloatKey::GenInterp(afTime, pkScaleKeys, eScaleType, uiNumKeys, uiTempLast, ucSize);
             pose.SetScale(scale);
             m_usLastScaleIdx = (unsigned short)uiTempLast;
         }

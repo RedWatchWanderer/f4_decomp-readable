@@ -281,25 +281,25 @@ bool BSScaleformManager::LoadMovie(IMenu& arMenu, Scaleform::Ptr<Scaleform::GFx:
                     Scaleform::GFx::Value kValue;
                     kValue.pObjectInterface = 0;
                     kValue.Type = Scaleform::GFx::Value::VT_Undefined;
-                    float alpha;
+                    float falpha;
                     if (Scaleform_GFx_Movie_GetVariable(spMovie, &kValue, "BackgroundAlpha"))
                     {
-                        alpha = (float)kValue.mValue.NValue;
-                        if (!(alpha >= 1.0f))
+                        falpha = (float)kValue.mValue.NValue;
+                        if (!(falpha >= 1.0f))
                         {
-                            if (!(alpha > 0.0f))
-                                alpha = 0.0f;
+                            if (!(falpha > 0.0f))
+                                falpha = 0.0f;
                         }
                         else
                         {
-                            alpha = 1.0f;
+                            falpha = 1.0f;
                         }
                     }
                     else
                     {
-                        alpha = afBackgroundAlpha;
+                        falpha = afBackgroundAlpha;
                     }
-                    spMovie->UnknownVirtual108(alpha);
+                    spMovie->UnknownVirtual108(falpha);
 
                     arMenu.DoAdvanceMovie(0.0f);
                     if (apMenuObjPath && *apMenuObjPath)

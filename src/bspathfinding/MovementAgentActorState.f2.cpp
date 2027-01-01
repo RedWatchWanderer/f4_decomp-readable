@@ -34,16 +34,16 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
     NiPoint3 targetAngle,pathTangent;
 #endif
     CurrentFaceTarget.ComputeTargetAngle(*state,targetAngle);
-    float heading=targetAngle.z;
+    float fpathAngle=targetAngle.z;
     if(pRegisterInterface) {
         PathQuery* pqueryPath=pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
-        if(pqueryPath && pqueryPath->methods->GetPathTangent(pqueryPath,pathTangent) && (pathTangent.x!=0 || pathTangent.y!=0)) heading=pathTangent.GetZAngleFromVector();
+        if(pqueryPath && pqueryPath->methods->GetPathTangent(pqueryPath,pathTangent) && (pathTangent.x!=0 || pathTangent.y!=0)) fpathAngle=pathTangent.GetZAngleFromVector();
     }
-    float fpathAngleDelta=heading-targetAngle.z;
+    float fpathAngleDelta=fpathAngle-targetAngle.z;
     if(fpathAngleDelta>3.1415927f) fpathAngleDelta=fmodf(fpathAngleDelta- -3.1415927f,6.2831855f)-3.1415927f;
     else if(fpathAngleDelta<-3.1415927f) fpathAngleDelta=fmodf(fpathAngleDelta- -3.1415927f,6.2831855f)+3.1415927f;
-    float threshold=DEG_TO_RAD_MovementAgentActorState*fBackPedalAngle_uValue_str;
-    return !GetFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(fpathAngleDelta)<threshold || !state->CanMoveBackwards()));
+    float fbackPedalAngleC=DEG_TO_RAD_MovementAgentActorState*fBackPedalAngle_uValue_str;
+    return !GetFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(fpathAngleDelta)<fbackPedalAngleC || !state->CanMoveBackwards()));
 }
 }   // namespace ns_MovementAgentActorState_CanIgnoreFaceTarget
 

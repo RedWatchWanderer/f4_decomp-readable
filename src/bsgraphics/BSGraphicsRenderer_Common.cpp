@@ -191,25 +191,25 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
     unsigned int auiDataFileIndex)
 {
     ScopedMemoryContext tempMemContext19(0x18);
-    TextureStreamData* pData = static_cast<TextureStreamData*>(
+    TextureStreamData* pdata = static_cast<TextureStreamData*>(
         MemoryManager::Instance().Allocate(
             sizeof(TextureStreamData) + static_cast<uint64_t>(auiChunkCount) * (sizeof(BSTextureStreamer::ChunkDesc) + sizeof(unsigned int)),
             0,
             false));
-    pData->uiRefCount = 1;
-    pData->ucDataFileIndex = static_cast<unsigned char>(auiDataFileIndex);
-    pData->ucChunkCount = static_cast<unsigned char>(auiChunkCount);
-    pData->usMinLOD = 0;
+    pdata->uiRefCount = 1;
+    pdata->ucDataFileIndex = static_cast<unsigned char>(auiDataFileIndex);
+    pdata->ucChunkCount = static_cast<unsigned char>(auiChunkCount);
+    pdata->usMinLOD = 0;
 
-    BSTextureStreamer::ChunkDesc* pChunks = reinterpret_cast<BSTextureStreamer::ChunkDesc*>(pData + 1);
-    unsigned int* pSizes = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + sizeof(TextureStreamData) + pData->ucChunkCount * sizeof(BSTextureStreamer::ChunkDesc));
+    BSTextureStreamer::ChunkDesc* pdest = reinterpret_cast<BSTextureStreamer::ChunkDesc*>(pdata + 1);
+    unsigned int* pucdest = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pdata) + sizeof(TextureStreamData) + pdata->ucChunkCount * sizeof(BSTextureStreamer::ChunkDesc));
 
-    const BSTextureStreamer::ChunkDesc* pSrc = apChunkA;
+    const BSTextureStreamer::ChunkDesc* psrc = apChunkA;
     for (unsigned int i = 0; i < auiChunkCount; ++i) {
-        (pChunks++)->BSTextureStreamer_ChunkDesc_operator_assign(*pSrc++);
-        *pSizes++ = apuiUncompressedSizesA[i];
+        (pdest++)->BSTextureStreamer_ChunkDesc_operator_assign(*psrc++);
+        *pucdest++ = apuiUncompressedSizesA[i];
     }
-    return pData;
+    return pdata;
 }
 }   // namespace ns_BSGraphics_Renderer_CreateTextureStreamData
 
@@ -234,9 +234,9 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
 
-  uint8_t value1;
+  uint8_t bresult;
 
-  value1 = 0;
+  bresult = 0;
 
   switch(auiFormat) {
 
@@ -254,11 +254,11 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
   case 99:
 
-    value1 = 1;
+    bresult = 1;
 
   }
 
-  return value1;
+  return bresult;
 
 }
 

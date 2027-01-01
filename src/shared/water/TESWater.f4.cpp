@@ -874,19 +874,19 @@ bool TESWaterReflections::Update()
             {
                 if (pPlayer->Get3D())
                     pPlayer->Get3D()->SetAppCulled(true);
-                bool bWaterVisible = BSTSingletonSDMBase_pinstanceS_TESWaterSystem->bWaterVisible;
+                bool bwaterVisibleOld = BSTSingletonSDMBase_pinstanceS_TESWaterSystem->bWaterVisible;
                 BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetWaterVisible(false);
                 if (!spCubeMapCamera)
                 {
                     spCubeMapCamera = new BSCubeMapCamera;
                 }
-                NiPoint3 kPosition;
+                NiPoint3 cameraloc;
                 if (QFlag(12))
-                    kPosition = Main_spWorldRoot->GetAt(0)->m_kLocal.m_Translate;
+                    cameraloc = Main_spWorldRoot->GetAt(0)->m_kLocal.m_Translate;
                 else
-                    kPosition = pPlayer->CalculateLOSLocation(static_cast<ACTOR_LOS_LOCATION>(1));
+                    cameraloc = pPlayer->CalculateLOSLocation(static_cast<ACTOR_LOS_LOCATION>(1));
                 float fFar = Main_WorldRootCamera()->m_kViewFrustum.m_fFar;
-                spCubeMapCamera->m_kLocal.m_Translate = kPosition;
+                spCubeMapCamera->m_kLocal.m_Translate = cameraloc;
                 NiFrustum kfrustum = spCubeMapCamera->m_kViewFrustum;
                 kfrustum.m_fFar = fFar;
                 spCubeMapCamera->SetViewFrustum(kfrustum);
@@ -915,10 +915,10 @@ bool TESWaterReflections::Update()
                 BSGraphics::gRenderer.SetClearColor(kClear.r, kClear.g, kClear.b, kClear.a);
                 if (QFlag(4))
                 {
-                    const NiColor& kSun = tes->pSky->SkyColor[3];
+                    const NiColor& kambientColor = tes->pSky->SkyColor[3];
                     const NiColor& kLight = BSShaderManager_St->pLight->kColor;
                     BSCubeMapCamera* pCamera = spCubeMapCamera;
-                    NiColorA kSilhouette(kLight.r * kSun.r, kLight.g * kSun.g, kLight.b * kSun.b, real_3f800000);
+                    NiColorA kSilhouette(kLight.r * kambientColor.r, kLight.g * kambientColor.g, kLight.b * kambientColor.b, real_3f800000);
                     pCamera->kSilhouetteColor = kSilhouette;
                 }
                 for (unsigned int i = 0; i < 2; ++i)
@@ -932,17 +932,17 @@ bool TESWaterReflections::Update()
                         bSecondPass = true;
                         pside = &SortedCubeMapSideA[5 - uiCurrentCubeMapFace];
                     }
-                    unsigned int uiMask = 1u << pside->uiSide;
+                    unsigned int uiflags = 1u << pside->uiSide;
                     __int64 iStart = BSPrecisionTimer::GetTimer();
                     bool bSkyOnly = !(QFlag(12) || TESWaterSystem_bReflectSky_uValue_str);
-                    spCubeMapCamera->RenderFaces(uiMask, QFlag(4), bSecondPass, bSkyOnly);
+                    spCubeMapCamera->RenderFaces(uiflags, QFlag(4), bSecondPass, bSkyOnly);
                     pside->fRenderTime = static_cast<float>(BSPrecisionTimer::GetTimer() - iStart) * BSPrecisionTimer_fFrequencyMSRecip;
                 }
                 ++uiCurrentCubeMapFace;
                 BSGraphics::gRenderer.RestorePreviousClearColor();
                 if (pPlayer->Is3rdPersonVisible() && pPlayer->Get3D())
                     pPlayer->Get3D()->SetAppCulled(false);
-                BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetWaterVisible(bWaterVisible);
+                BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetWaterVisible(bwaterVisibleOld);
                 if (uiCurrentCubeMapFace >= 3)
                 {
                     usFlags &= ~::TESWaterReflections::REFLECTION_FLAG_DIRTY;
@@ -1751,9 +1751,9 @@ TESWaterSystem::TESWaterSystem()
     BSModelDB::Demand(pfilename, spmodel, kArgs);
 
     if (spmodel && spmodel->m_kChildren.m_usESize != 0) {
-        NiAVObject* pChild = spmodel->m_kChildren.m_pBase[0];
-        if (pChild && pChild->IsNode()) {
-            NiNode* pChildNode = static_cast<NiNode*>(pChild);
+        NiAVObject* pmbobj = spmodel->m_kChildren.m_pBase[0];
+        if (pmbobj && pmbobj->IsNode()) {
+            NiNode* pChildNode = static_cast<NiNode*>(pmbobj);
             if (pChildNode->m_kChildren.m_usESize != 0) {
                 spDefaultDisplacementWaterObject = pChildNode->m_kChildren.m_pBase[0].m_pObject;
             }

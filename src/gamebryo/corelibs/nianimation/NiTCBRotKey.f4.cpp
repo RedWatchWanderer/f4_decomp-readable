@@ -75,14 +75,14 @@ public:
 // src: PC_PDB_2019 0x141c54100
 NiAnimationKey* NiTCBRotKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiTCBRotKey* pkTCBKeys = new NiTCBRotKey[uiNumKeys];
+    NiTCBRotKey* pkTCBRotKeys = new NiTCBRotKey[uiNumKeys];
     for (unsigned int ui = 0; ui < uiNumKeys; ui++) {
-        pkTCBKeys[ui].NiRotKey::LoadBinary(stream);
-        NiStreamLoadBinary(stream, pkTCBKeys[ui].m_fTension);
-        NiStreamLoadBinary(stream, pkTCBKeys[ui].m_fContinuity);
-        NiStreamLoadBinary(stream, pkTCBKeys[ui].m_fBias);
+        pkTCBRotKeys[ui].NiRotKey::LoadBinary(stream);
+        NiStreamLoadBinary(stream, pkTCBRotKeys[ui].m_fTension);
+        NiStreamLoadBinary(stream, pkTCBRotKeys[ui].m_fContinuity);
+        NiStreamLoadBinary(stream, pkTCBRotKeys[ui].m_fBias);
     }
-    return pkTCBKeys;
+    return pkTCBRotKeys;
 }
 }   // namespace ns_NiTCBRotKey_CreateFromStream
 
@@ -222,19 +222,19 @@ private:
 
 // src: PC_PDB_2019 0x141c545e0
 bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& keys, unsigned int& uiNumKeys) {
-    NiTCBRotKey* oldKeys = static_cast<NiTCBRotKey*>(keys);
+    NiTCBRotKey* pkTCBRotKeys = static_cast<NiTCBRotKey*>(keys);
     const unsigned char keySize = sizeof(NiTCBRotKey);
     unsigned int index;
-    if (OkayToInsert(fTime, oldKeys, uiNumKeys, index, keySize)) {
-        NiTCBRotKey* newKeys = new NiTCBRotKey[uiNumKeys + 1];
-        memcpy_s(newKeys, (uiNumKeys + 1) * keySize, oldKeys, index * sizeof(NiTCBRotKey));
+    if (OkayToInsert(fTime, pkTCBRotKeys, uiNumKeys, index, keySize)) {
+        NiTCBRotKey* pkNewKeys = new NiTCBRotKey[uiNumKeys + 1];
+        memcpy_s(pkNewKeys, (uiNumKeys + 1) * keySize, pkTCBRotKeys, index * sizeof(NiTCBRotKey));
         if (uiNumKeys > index) {
             const unsigned int suffixBytes = (uiNumKeys - index) * keySize;
-            memcpy_s(newKeys + (index + 1), suffixBytes, oldKeys + index, suffixBytes);
+            memcpy_s(pkNewKeys + (index + 1), suffixBytes, pkTCBRotKeys + index, suffixBytes);
         }
 
-        NiQuaternion kQ = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, keySize);
-        NiTCBRotKey& pkNewKey = newKeys[index];
+        NiQuaternion kQ = GenInterpDefault(fTime, pkTCBRotKeys, TCBKEY, uiNumKeys, keySize);
+        NiTCBRotKey& pkNewKey = pkNewKeys[index];
         pkNewKey.m_fTime = fTime;
         pkNewKey.m_rotation = kQ;
         pkNewKey.m_tension = 0.0f;
@@ -242,9 +242,9 @@ bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& keys, unsigned int& uiNum
         pkNewKey.m_bias = 0.0f;
 
         ++uiNumKeys;
-        delete[] oldKeys;
-        keys = newKeys;
-        FillDerivedVals(newKeys, uiNumKeys, keySize);
+        delete[] pkTCBRotKeys;
+        keys = pkNewKeys;
+        FillDerivedVals(pkNewKeys, uiNumKeys, keySize);
         return true;
     }
     return false;

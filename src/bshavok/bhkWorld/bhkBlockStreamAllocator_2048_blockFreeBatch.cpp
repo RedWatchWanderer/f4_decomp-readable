@@ -103,7 +103,7 @@ void bhkBlockStreamAllocator<2048>::blockFreeBatch(hkBlockStreamBase::Block** ap
 {
     int iFreedBlocks = 0;
     int ifreedNonRoots = 0;
-    Block* pFreeRoots = 0;
+    Block* proots = 0;
 
     for (; ainBlocks; ++iFreedBlocks, --ainBlocks) {
         if (!pBlockQueue->TryAdd(apBlocksA[iFreedBlocks])) {
@@ -118,22 +118,22 @@ void bhkBlockStreamAllocator<2048>::blockFreeBatch(hkBlockStreamBase::Block** ap
         // while copying to a local pointer keeps the block across TlsGetValue on the heap-free path.
         Block*& rpBlock = apBlocksA[iFreedBlocks];
         if (IsRootBlock(rpBlock)) {
-            rpBlock->m_next = pFreeRoots;
-            pFreeRoots = rpBlock;
+            rpBlock->m_next = proots;
+            proots = rpBlock;
         } else {
             Block* pBlock = rpBlock;
             hkMemoryRouter::alignedFree(hkMemoryRouter::getInstance().heap(), pBlock);
         }
     }
 
-    if (pFreeRoots) {
+    if (proots) {
         BSAutoLock<BSNonReentrantSpinLock> lock(FreeRootBlocksProtect);
         do {
-            Block* pnext = pFreeRoots->m_next;
-            pFreeRoots->m_next = pFreeRootBlocks;
-            pFreeRootBlocks = pFreeRoots;
-            pFreeRoots = pnext;
-        } while (pFreeRoots);
+            Block* pnext = proots->m_next;
+            proots->m_next = pFreeRootBlocks;
+            pFreeRootBlocks = proots;
+            proots = pnext;
+        } while (proots);
     }
 
     if (ifreedNonRoots) {

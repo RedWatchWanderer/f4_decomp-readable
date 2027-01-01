@@ -193,11 +193,11 @@ bool CombatCoverUtilities::CheckCoverEdgeSegment(const CombatCoverEdge& arCoverE
             do
             {
                 float fCoverOffset = *pItr;
-                unsigned __int64 uiLocationKey = BuildCoverLocationKey(pEdge->uiCoverKey, pSeg->eCoverType, fCoverOffset);
-                if (!apCoverSearch->CheckCoverLocationKey(uiLocationKey))
+                unsigned __int64 uicoverLocationKey = BuildCoverLocationKey(pEdge->uiCoverKey, pSeg->eCoverType, fCoverOffset);
+                if (!apCoverSearch->CheckCoverLocationKey(uicoverLocationKey))
                 {
                     apCoverSearch->AddCoverEdgeLocation(*pEdge, *pSeg, fCoverOffset);
-                    apCoverSearch->AddCoverLocationKey(uiLocationKey);
+                    apCoverSearch->AddCoverLocationKey(uicoverLocationKey);
                     result = 0x15;
                 }
                 ++pItr;

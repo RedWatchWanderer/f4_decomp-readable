@@ -159,7 +159,7 @@ bool GetDeltaTransform(const IAnimationGraphManagerHolder &arHolder, float afSca
         if (spgraphManager->QueryAnimations(afDeltaTime, clipsA, -1)) {
             arTranslate = NiPoint3_ZERO;
             arEulerRotation = NiPoint3_ZERO;
-            float ftotalWeight = 0.0f;
+            float fWeightSum = 0.0f;
             for (const AnimationGraphData::WeightedClipData &clip : clipsA) {
                 AnimationClipDataSingleton::AnimationClipData clipData;
                 if (!BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton->GetClipInformation(clip.Identifier, clip.ClipName, clip.AnimationName, clipData))
@@ -170,19 +170,19 @@ bool GetDeltaTransform(const IAnimationGraphManagerHolder &arHolder, float afSca
                 if (clipData.pAnimData && clipData.pClipData && clip.fWeight > 0.0f) {
                     NiPoint3 vorigtranslation = NiPoint3_ZERO;
                     NiPoint3 vnewtranslation = NiPoint3_ZERO;
-                    float ftime = clip.fCurrentTime;
-                    if (ftime > clipData.pAnimData->Duration)
-                        ftime = clipData.pAnimData->Duration;
-                    const float fprevTime = ftime - afDeltaTime * clip.fPlaybackSpeed;
-                    clipData.pAnimData->GetTranslationAtTime(fprevTime, vorigtranslation);
-                    clipData.pAnimData->GetTranslationAtTime(ftime, vnewtranslation);
+                    float fendTime = clip.fCurrentTime;
+                    if (fendTime > clipData.pAnimData->Duration)
+                        fendTime = clipData.pAnimData->Duration;
+                    const float fstartTime = fendTime - afDeltaTime * clip.fPlaybackSpeed;
+                    clipData.pAnimData->GetTranslationAtTime(fstartTime, vorigtranslation);
+                    clipData.pAnimData->GetTranslationAtTime(fendTime, vnewtranslation);
                     vnewtranslation -= vorigtranslation;
                     vnewtranslation *= clip.fWeight;
 
                     NiQuaternion qorigRotation = NiQuaternion_IDENTITY;
                     NiQuaternion qnewRotation = NiQuaternion_IDENTITY;
-                    clipData.pAnimData->GetRotationAtTime(fprevTime, qorigRotation);
-                    clipData.pAnimData->GetRotationAtTime(ftime, qnewRotation);
+                    clipData.pAnimData->GetRotationAtTime(fstartTime, qorigRotation);
+                    clipData.pAnimData->GetRotationAtTime(fendTime, qnewRotation);
                     qorigRotation.m_fW = -qorigRotation.m_fW;
                     NiQuaternion qdeltaRotation = qorigRotation;
                     qdeltaRotation *= qnewRotation;
@@ -201,13 +201,13 @@ bool GetDeltaTransform(const IAnimationGraphManagerHolder &arHolder, float afSca
                     vnewtranslation = tempMatrix * vnewtranslation;
                     if (clip.bMirrored)
                         vnewtranslation.x = -vnewtranslation.x;
-                    ftotalWeight += clip.fWeight;
+                    fWeightSum += clip.fWeight;
                     arTranslate += vnewtranslation;
                 }
             }
-            if (ftotalWeight > 0.0f) {
+            if (fWeightSum > 0.0f) {
                 bresult = true;
-                const float finvWeight = 1.0f / ftotalWeight;
+                const float finvWeight = 1.0f / fWeightSum;
                 arTranslate *= finvWeight;
                 arTranslate *= afScale;
                 arEulerRotation *= finvWeight;

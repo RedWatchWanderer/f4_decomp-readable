@@ -76,8 +76,8 @@ bool Cmd_IsInCriticalStage_Eval(ConditionCheckParams& arData, int32_t apParam1, 
     afReturnValue = 0;
     if (arData.pActionRef->AsActor()) {
         if (arData.pActionRef) {
-            Actor* actor = arData.pActionRef->AsActor();
-            if (actor && actor->GetCriticalStage() == apParam1)
+            Actor* pact = arData.pActionRef->AsActor();
+            if (pact && pact->GetCriticalStage() == apParam1)
                 afReturnValue = 1.0f;
         }
     }
@@ -263,25 +263,25 @@ bool Cmd_GetLineOfSight_Eval(ConditionCheckParams& params, void* apParam1, void*
     afReturnValue = 0;
     if (!params.pActionRef)
         return true;
-    Actor* actor = params.pActionRef->AsActor();
+    Actor* pAttacker = params.pActionRef->AsActor();
     TESObjectREFR* target = (TESObjectREFR*)apParam1;
-    if (!actor || !target)
+    if (!pAttacker || !target)
         return true;
-    if (actor == TESObjectREFR_pPlayerRefr) {
-        bool flag = false;
-        afReturnValue = pPlayer_2->PlayerCharacter_HasLOSToTarget(target, flag) ? 1.0f : 0.0f;
+    if (pAttacker == TESObjectREFR_pPlayerRefr) {
+        bool btemp = false;
+        afReturnValue = pPlayer_2->PlayerCharacter_HasLOSToTarget(target, btemp) ? 1.0f : 0.0f;
     } else {
-        Actor* targetActor = target->AsActor();
-        if (targetActor)
-            afReturnValue = actor->RequestLOS(targetActor, DETECTION_PRIORITY_NORMAL) ? 1.0f : 0.0f;
+        Actor* pactor = target->AsActor();
+        if (pactor)
+            afReturnValue = pAttacker->RequestLOS(pactor, DETECTION_PRIORITY_NORMAL) ? 1.0f : 0.0f;
     }
     if (Script_m_bSystemOutput) {
         if (afReturnValue) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s sees %s", actor->GetBaseFullName(), target->GetBaseFullName());
+            log->PrintLine("%s sees %s", pAttacker->GetBaseFullName(), target->GetBaseFullName());
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s can't see %s", actor->GetBaseFullName(), target->GetBaseFullName());
+            log->PrintLine("%s can't see %s", pAttacker->GetBaseFullName(), target->GetBaseFullName());
         }
     }
     return true;
@@ -334,17 +334,17 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsBleedingOut_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    if (actor) {
-        const int32_t lifeState = actor->GetLifeState();
-        if (lifeState == 7 || lifeState == 8
-                || (actor->m_currentProcess && actor->m_currentProcess->GetDyingFromBleedout()))
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    if (pactor) {
+        const int32_t estate = pactor->GetLifeState();
+        if (estate == 7 || estate == 8
+                || (pactor->m_currentProcess && pactor->m_currentProcess->GetDyingFromBleedout()))
             afReturnValue = 1.0f;
     }
-    if (Script_m_bSystemOutput && actor) {
+    if (Script_m_bSystemOutput && pactor) {
         const char* negation = afReturnValue == 1.0f ? "" : " NOT";
         ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        log->PrintLine("%s is%s bleeding out.", actor->TESObjectREFR_GetBaseFullName(), negation);
+        log->PrintLine("%s is%s bleeding out.", pactor->TESObjectREFR_GetBaseFullName(), negation);
     }
     return true;
 }
@@ -389,15 +389,15 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsAllowedToFly_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    afReturnValue = (actor && actor->CanFly()) ? 1.0f : 0.0f;
-    if (Script_m_bSystemOutput && actor) {
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    afReturnValue = (pactor && pactor->CanFly()) ? 1.0f : 0.0f;
+    if (Script_m_bSystemOutput && pactor) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is allowed to fly.", TESObjectREFR_GetBaseFullName(actor));
+            log->PrintLine("%s is allowed to fly.", TESObjectREFR_GetBaseFullName(pactor));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is not allowed to fly.", TESObjectREFR_GetBaseFullName(actor));
+            log->PrintLine("%s is not allowed to fly.", TESObjectREFR_GetBaseFullName(pactor));
         }
     }
     return true;
@@ -436,11 +436,11 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_CanFlyHere_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    if (actor)
-        afReturnValue = actor->CanFlyHere() ? 1.0f : 0.0f;
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    if (pactor)
+        afReturnValue = pactor->CanFlyHere() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput) {
-        if (actor) {
+        if (pactor) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             if (afReturnValue != 0.0f)
                 log->PrintLine("%s can fly here.", arData.pActionRef->TESObjectREFR_GetBaseFullName());
@@ -764,17 +764,17 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetUnconscious_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    if (actor) {
-        if ((actor->m_actorState.m_flags1 & 0x1e0000) == 0x60000)
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    if (pactor) {
+        if ((pactor->m_actorState.m_flags1 & 0x1e0000) == 0x60000)
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             if (afReturnValue != 0.0f) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                log->ConsoleLog_PrintLine("%s is unconscious", TESObjectREFR_GetBaseFullName(actor));
+                log->ConsoleLog_PrintLine("%s is unconscious", TESObjectREFR_GetBaseFullName(pactor));
             } else {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                log->ConsoleLog_PrintLine("%s is not unconscious", TESObjectREFR_GetBaseFullName(actor));
+                log->ConsoleLog_PrintLine("%s is not unconscious", TESObjectREFR_GetBaseFullName(pactor));
             }
         }
     }
@@ -813,16 +813,16 @@ bool GetRestrained(TESObjectREFR** arData, void* apParam1, void* apParam2, Condi
     *afReturnValue = cleared;
     TESObjectREFR* ref = *arData;
     if (ref) {
-        Actor* actor = ref->GetFormType() == 0x41 ? static_cast<Actor*>(ref) : 0;
-        if (actor) {
-            if ((actor->GetStateFlags() & 0x1e0000) == 0xc0000)
+        Actor* pactor = ref->GetFormType() == 0x41 ? static_cast<Actor*>(ref) : 0;
+        if (pactor) {
+            if ((pactor->GetStateFlags() & 0x1e0000) == 0xc0000)
                 afReturnValue->value = 1.0f;
             if (Script_m_bSystemOutput) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 if (afReturnValue->value != 0.0f)
-                    log->ConsoleLog_PrintLine("%s is restrained", TESObjectREFR_GetBaseFullName(actor));
+                    log->ConsoleLog_PrintLine("%s is restrained", TESObjectREFR_GetBaseFullName(pactor));
                 else
-                    log->ConsoleLog_PrintLine("%s is not restrained", TESObjectREFR_GetBaseFullName(actor));
+                    log->ConsoleLog_PrintLine("%s is not restrained", TESObjectREFR_GetBaseFullName(pactor));
             }
         }
     }
@@ -885,16 +885,16 @@ public:
 bool Script::GetOffersServiceConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    Actor* pActor = arData.pActionRef ? arData.pActionRef->AsActor() : nullptr;
-    if (pActor) {
-        if (pActor->CalculateOffersServices()) {
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : nullptr;
+    if (pactor) {
+        if (pactor->CalculateOffersServices()) {
             afReturnValue = 1.0f;
         }
         if (Script_m_bSystemOutput) {
             if (afReturnValue != 0.0f) {
-                ConsoleLog::GetSingleton()->PrintLine("%s  is offering services", pActor->GetBaseFullName());
+                ConsoleLog::GetSingleton()->PrintLine("%s  is offering services", pactor->GetBaseFullName());
             } else {
-                ConsoleLog::GetSingleton()->PrintLine("%s is not offering services", pActor->GetBaseFullName());
+                ConsoleLog::GetSingleton()->PrintLine("%s is not offering services", pactor->GetBaseFullName());
             }
         }
     }
@@ -964,22 +964,22 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsOwner, condition function)
 bool Cmd_IsOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    TESForm* owner = (TESForm*)apParam1;
-    if (!owner)
-        owner = pPlayer_2->data_pObjectReference;
-    if (arData.pActionRef && owner) {
-        if (owner == pPlayer_2->data_pObjectReference)
+    TESForm* powner = (TESForm*)apParam1;
+    if (!powner)
+        powner = pPlayer_2->data_pObjectReference;
+    if (arData.pActionRef && powner) {
+        if (powner == pPlayer_2->data_pObjectReference)
             afReturnValue = (float)arData.pActionRef->IsAnOwner(pPlayer_2, true, false);
-        else if (ExtraDataList_GetOwner(arData.pActionRef->spExtraList) == owner)
+        else if (ExtraDataList_GetOwner(arData.pActionRef->spExtraList) == powner)
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(owner));
+            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(powner));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(owner));
+            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(powner));
         }
     }
     return true;
@@ -1052,18 +1052,18 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     TESObjectREFR* ref = arData.pActionRef;
-    Actor* actor = (Actor*)apParam1;
-    if (!actor)
-        actor = pPlayer_2;
-    if (ref && actor && ref->spExtraList->GetOwnerAsRef() == actor)
+    Actor* powner = (Actor*)apParam1;
+    if (!powner)
+        powner = pPlayer_2;
+    if (ref && powner && ref->spExtraList->GetOwnerAsRef() == powner)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(actor));
+            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(powner));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(actor));
+            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(powner));
         }
     }
     return true;
@@ -1098,18 +1098,18 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_HasActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     TESObjectREFR* ref = arData.pActionRef;
-    Actor* actor = (Actor*)apParam1;
-    if (!actor)
-        actor = pPlayer_2;
-    if (ref && actor && ref->spExtraList->HasOwnerRef())
+    Actor* powner = (Actor*)apParam1;
+    if (!powner)
+        powner = pPlayer_2;
+    if (ref && powner && ref->spExtraList->HasOwnerRef())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(actor));
+            log->ConsoleLog_PrintLine("%s is the owner", TESFullName_GetFullName_TESForm(powner));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(actor));
+            log->ConsoleLog_PrintLine("%s is not the owner", TESFullName_GetFullName_TESForm(powner));
         }
     }
     return true;
@@ -1162,17 +1162,17 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsSneaking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    if (actor && (actor->m_actorState.m_flags2 & 0x3800) == 0x800
-            && (!actor->m_actorState.DoGetMoveModeBits(0x400) || actor->PowerArmor_QActorInPowerArmor()) && !actor->IsOnMount())
+    Actor* pact = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    if (pact && (pact->m_actorState.m_flags2 & 0x3800) == 0x800
+            && (!pact->m_actorState.DoGetMoveModeBits(0x400) || pact->PowerArmor_QActorInPowerArmor()) && !pact->IsOnMount())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is sneaking", TESFullName_GetFullName_TESForm((TESForm*)actor));
+            log->ConsoleLog_PrintLine("%s is sneaking", TESFullName_GetFullName_TESForm((TESForm*)pact));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is not sneaking", TESFullName_GetFullName_TESForm((TESForm*)actor));
+            log->ConsoleLog_PrintLine("%s is not sneaking", TESFullName_GetFullName_TESForm((TESForm*)pact));
         }
     }
     return true;
@@ -1207,18 +1207,18 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = 0;
+    Actor* pact = 0;
     if (arData.pActionRef)
-        actor = arData.pActionRef->AsActor();
-    if (actor && actor->IsRunning())
+        pact = arData.pActionRef->AsActor();
+    if (pact && pact->IsRunning())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is running", TESFullName_GetFullName_TESForm(actor));
+            log->ConsoleLog_PrintLine("%s is running", TESFullName_GetFullName_TESForm(pact));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is not running", TESFullName_GetFullName_TESForm(actor));
+            log->ConsoleLog_PrintLine("%s is not running", TESFullName_GetFullName_TESForm(pact));
         }
     }
     return true;
@@ -1302,18 +1302,18 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsSprinting_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = 0;
+    Actor* pact = 0;
     if (arData.pActionRef)
-        actor = arData.pActionRef->AsActor();
-    if (actor && actor->m_actorState.DoGetSprinting())
+        pact = arData.pActionRef->AsActor();
+    if (pact && pact->m_actorState.DoGetSprinting())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is sprinting", TESFullName_GetFullName_TESForm(actor));
+            log->PrintLine("%s is sprinting", TESFullName_GetFullName_TESForm(pact));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is not sprinting", TESFullName_GetFullName_TESForm(actor));
+            log->PrintLine("%s is not sprinting", TESFullName_GetFullName_TESForm(pact));
         }
     }
     return true;
@@ -1421,15 +1421,15 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsBlocking_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    if (actor) {
-        if (actor->GetBlocking())
+    Actor* pact = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    if (pact) {
+        if (pact->GetBlocking())
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             const char* blocking = afReturnValue != 0.0f ? "" : "not ";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s (%s to block) is %sblocking", TESFullName_GetFullName_TESForm(actor),
-                actor->WantsToBlock() ? "wants" : "doesn't want", blocking);
+            log->PrintLine("%s (%s to block) is %sblocking", TESFullName_GetFullName_TESForm(pact),
+                pact->WantsToBlock() ? "wants" : "doesn't want", blocking);
         }
     }
     return true;
@@ -1540,17 +1540,17 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsInCombat_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    if (actor) {
-        if (actor->IsInCombat() && (!apParam1 || !actor->IsIgnoringCombat()))
+    Actor* pact = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    if (pact) {
+        if (pact->IsInCombat() && (!apParam1 || !pact->IsIgnoringCombat()))
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             if (afReturnValue != 0.0f) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                log->PrintLine("%s is in combat", actor->GetDisplayFullName());
+                log->PrintLine("%s is in combat", pact->GetDisplayFullName());
             } else {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                log->PrintLine("%s is not in combat", actor->GetDisplayFullName());
+                log->PrintLine("%s is not in combat", pact->GetDisplayFullName());
             }
         }
     }
@@ -1650,17 +1650,17 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsActorAVictim, condition function)
 bool Cmd_IsActorAVictim_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     afReturnValue = 0;
-    if (actor) {
-        if (actor->data_pObjectReference && actor->data_pObjectReference == Script_pCrimeVictim)
+    if (pactor) {
+        if (pactor->data_pObjectReference && pactor->data_pObjectReference == Script_pCrimeVictim)
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput && afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s  crime victim ", actor->GetBaseFullName());
+            log->PrintLine("%s  crime victim ", pactor->GetBaseFullName());
         } else if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s  is not a crime victim ", actor->GetBaseFullName());
+            log->PrintLine("%s  is not a crime victim ", pactor->GetBaseFullName());
         }
     }
     return true;
@@ -1827,9 +1827,9 @@ bool Cmd_GetActorCrimePlayerEnemy_Eval(ConditionCheckParams& arData, void* apPar
 {
     afReturnValue = 0;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor) {
-            BSSimpleList_Crime_ptr* pcrime = actor->spExtraList->GetPlayerCrimeList();
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor) {
+            BSSimpleList_Crime_ptr* pcrime = pactor->spExtraList->GetPlayerCrimeList();
             if (pcrime && (pcrime->m_pkNext || pcrime->m_item))
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
@@ -1897,9 +1897,9 @@ bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& arData, void* ap
 {
     afReturnValue = 0;
     if (arData.pActionRef && arData.pActionRef->AsActor()) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor && actor->m_currentProcess && actor->m_currentProcess->GetRunOncePackage()
-                && actor->m_currentProcess->GetRunOncePackage()->PackData_cPackType == 0xe)
+        Actor* pact = arData.pActionRef->AsActor();
+        if (pact && pact->m_currentProcess && pact->m_currentProcess->GetRunOncePackage()
+                && pact->m_currentProcess->GetRunOncePackage()->PackData_cPackType == 0xe)
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -2117,10 +2117,10 @@ bool Script_GetIsFlyingConditionFunction(ConditionCheckParams& arData, const voi
     Form* form = arData.pActionRef;
     if (form)
     {
-        Actor* actor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
-        if (actor)
+        Actor* pactor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
+        if (pactor)
         {
-            const uint32_t flightState = (actor->MovementFlags() >> 14) & 7;
+            const uint32_t flightState = (pactor->MovementFlags() >> 14) & 7;
             if (flightState != 0 && flightState != 5)
             {
                 const float flying = 1.0f;
@@ -2130,9 +2130,9 @@ bool Script_GetIsFlyingConditionFunction(ConditionCheckParams& arData, const voi
             {
                 ConditionLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 if (grounded != *static_cast<const float*>(afReturnValue))
-                    ConsoleLog_PrintLine(log, "%s is flying", TESObjectREFR_GetBaseFullName(actor));
+                    ConsoleLog_PrintLine(log, "%s is flying", TESObjectREFR_GetBaseFullName(pactor));
                 else
-                    ConsoleLog_PrintLine(log, "%s is not flying", TESObjectREFR_GetBaseFullName(actor));
+                    ConsoleLog_PrintLine(log, "%s is not flying", TESObjectREFR_GetBaseFullName(pactor));
             }
         }
     }
@@ -2174,17 +2174,17 @@ bool Cmd_GetIsInjured_Eval(ConditionCheckParams& arData, void* param1, void* par
 {
     afReturnValue = 0;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor) {
-            if (actor->GetInjured())
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor) {
+            if (pactor->GetInjured())
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
                 if (afReturnValue != 0.0f) {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    log->ConsoleLog_PrintLine("%s is injured", actor->TESObjectREFR_GetBaseFullName());
+                    log->ConsoleLog_PrintLine("%s is injured", pactor->TESObjectREFR_GetBaseFullName());
                 } else {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    log->ConsoleLog_PrintLine("%s is not injured", actor->TESObjectREFR_GetBaseFullName());
+                    log->ConsoleLog_PrintLine("%s is not injured", pactor->TESObjectREFR_GetBaseFullName());
                 }
             }
         }
@@ -2227,17 +2227,17 @@ bool Cmd_GetIsCrashLandRequest_Eval(ConditionCheckParams& arData, void* param1, 
 {
     afReturnValue = 0;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor) {
-            if (actor->GetFlightLandingRequestType() == LANDING_TYPE_CRASH)
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor) {
+            if (pactor->GetFlightLandingRequestType() == LANDING_TYPE_CRASH)
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
                 if (afReturnValue != 0.0f) {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    log->ConsoleLog_PrintLine("%s is acting on a crash land request", actor->TESObjectREFR_GetBaseFullName());
+                    log->ConsoleLog_PrintLine("%s is acting on a crash land request", pactor->TESObjectREFR_GetBaseFullName());
                 } else {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    log->ConsoleLog_PrintLine("%s is not acting on a crash land request", actor->TESObjectREFR_GetBaseFullName());
+                    log->ConsoleLog_PrintLine("%s is not acting on a crash land request", pactor->TESObjectREFR_GetBaseFullName());
                 }
             }
         }
@@ -2280,17 +2280,17 @@ bool Cmd_GetIsHastyLandRequest_Eval(ConditionCheckParams& arData, void* param1, 
 {
     afReturnValue = 0;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor) {
-            if (actor->GetFlightLandingRequestType() == LANDING_TYPE_HASTY)
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor) {
+            if (pactor->GetFlightLandingRequestType() == LANDING_TYPE_HASTY)
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
                 if (afReturnValue != 0.0f) {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    log->ConsoleLog_PrintLine("%s is acting on a hasty land request", actor->TESObjectREFR_GetBaseFullName());
+                    log->ConsoleLog_PrintLine("%s is acting on a hasty land request", pactor->TESObjectREFR_GetBaseFullName());
                 } else {
                     ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    log->ConsoleLog_PrintLine("%s is not acting on a hasty land request", actor->TESObjectREFR_GetBaseFullName());
+                    log->ConsoleLog_PrintLine("%s is not acting on a hasty land request", pactor->TESObjectREFR_GetBaseFullName());
                 }
             }
         }
@@ -2346,21 +2346,21 @@ bool Cmd_HasAssociationType_Eval(ConditionCheckParams& arData, void* apParam1, v
     afReturnValue = 0;
     if (!arData.pActionRef)
         return true;
-    Actor* actor = arData.pActionRef->AsActor();
+    Actor* pactor = arData.pActionRef->AsActor();
     Actor* other = (Actor*)apParam1;
     BGSAssociationType* type = (BGSAssociationType*)apParam2;
-    if (!actor || !other || !type)
+    if (!pactor || !other || !type)
         return true;
-    BGSRelationship* prelationship = BGSRelationship::BGSRelationship_GetRelationship(actor->data_pObjectReference, other->data_pObjectReference);
+    BGSRelationship* prelationship = BGSRelationship::BGSRelationship_GetRelationship(pactor->data_pObjectReference, other->data_pObjectReference);
     if (prelationship && type == prelationship->pAssocType)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s has the assocation to %s", actor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
+            log->ConsoleLog_PrintLine("%s has the assocation to %s", pactor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s does not have the assocation to %s", actor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
+            log->ConsoleLog_PrintLine("%s does not have the assocation to %s", pactor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
         }
     }
     return true;
@@ -2412,20 +2412,20 @@ bool Cmd_HasFamilyRelationship_Eval(ConditionCheckParams& arData, void* apParam1
     afReturnValue = 0;
     if (!arData.pActionRef)
         return true;
-    Actor* actor = arData.pActionRef->AsActor();
+    Actor* pactor = arData.pActionRef->AsActor();
     Actor* other = (Actor*)apParam1;
-    if (!actor || !other)
+    if (!pactor || !other)
         return true;
-    BGSRelationship* prelationship = BGSRelationship::BGSRelationship_GetRelationship(actor->data_pObjectReference, other->data_pObjectReference);
+    BGSRelationship* prelationship = BGSRelationship::BGSRelationship_GetRelationship(pactor->data_pObjectReference, other->data_pObjectReference);
     if (prelationship && prelationship->GetFamilyRelationship())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
         if (afReturnValue) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is a family member of %s", actor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
+            log->ConsoleLog_PrintLine("%s is a family member of %s", pactor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s is not a family member of %s", actor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
+            log->ConsoleLog_PrintLine("%s is not a family member of %s", pactor->TESObjectREFR_GetBaseFullName(), other->TESObjectREFR_GetBaseFullName());
         }
     }
     return true;
@@ -2576,11 +2576,11 @@ public:
 bool Script::GetPathingTargetSpeedConditionFunction(ConditionCheckParams& arData, void*, void*, float& afReturnValue)
 {
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor) {
-            AIProcess* process = actor->m_currentProcess;
-            if (actor->Actor_GetProcessLevel() == PROCESS_TYPE_HIGH) {
-                const NiPoint3& nv = process->AIProcess_QPathingDesiredMovementSpeed();
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor) {
+            AIProcess* pprocess = pactor->m_currentProcess;
+            if (pactor->Actor_GetProcessLevel() == PROCESS_TYPE_HIGH) {
+                const NiPoint3& nv = pprocess->AIProcess_QPathingDesiredMovementSpeed();
                 afReturnValue = sqrtf(nv.x*nv.x + nv.y*nv.y + nv.z*nv.z);
                 if (Script_m_bSystemOutput.logFlag)
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetPathingTargetSpeed >> %0.2f", afReturnValue);
@@ -2659,9 +2659,9 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 		{
 		case 'X':
 			{
-				const NiPoint3* v = AIProcess_QPathingDesiredMovementSpeed(pprocess);
-				float z = v->z;
-				float flat = v->x * v->x + v->y * v->y;
+				const NiPoint3* rdesiredMovementSpeed = AIProcess_QPathingDesiredMovementSpeed(pprocess);
+				float z = rdesiredMovementSpeed->z;
+				float flat = rdesiredMovementSpeed->x * rdesiredMovementSpeed->x + rdesiredMovementSpeed->y * rdesiredMovementSpeed->y;
 				float angle = SafeAcos(sqrtf(flat) / sqrtf(z * z + flat));
 				if (z > 0.0f)
 					angle = -angle;
@@ -2747,12 +2747,12 @@ bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams& arData
     LocalReference* reference = arData.pActionRef;
     if (reference)
     {
-        LocalReference* actor = reference->formType == 0x41 ? reference : NULL;
-        if (actor)
+        LocalReference* pactor = reference->formType == 0x41 ? reference : NULL;
+        if (pactor)
         {
-            if (!actor->Actor_GetProcessLevel())
+            if (!pactor->Actor_GetProcessLevel())
             {
-                const NiPoint3* velocity = actor->process->AIProcess_QPathingCurrentMovementSpeed();
+                const NiPoint3* velocity = pactor->process->AIProcess_QPathingCurrentMovementSpeed();
                 *afReturnValue = sqrtf(velocity->x * velocity->x + velocity->y * velocity->y + velocity->z * velocity->z);
                 if (Script_m_bSystemOutput)
                 {
@@ -2806,19 +2806,19 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionCheckParams *arData,
                                            uintptr_t apParam1, void *,
                                            float &afReturnValue) {
   if (arData->pActionRef) {
-    Actor *actor = arData->pActionRef->asActor();
-    if (actor) {
-      if (Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH) {
-        AIProcess *pprocess = actor->currentProcess;
+    Actor *pactor = arData->pActionRef->asActor();
+    if (pactor) {
+      if (Actor_GetProcessLevel(pactor) == PROCESS_TYPE_HIGH) {
+        AIProcess *pprocess = pactor->currentProcess;
         float degrees = 0.0f;
         switch (static_cast<int>(apParam1)) {
         case 'X': {
-          const Velocity &v = AIProcess_QPathingCurrentMovementSpeed(pprocess);
-          float horizontal = v.x * v.x + v.y * v.y;
-          float cosine = sqrtf(horizontal) / sqrtf(horizontal + v.z * v.z);
+          const Velocity &rcurrentMovementSpeed = AIProcess_QPathingCurrentMovementSpeed(pprocess);
+          float horizontal = rcurrentMovementSpeed.x * rcurrentMovementSpeed.x + rcurrentMovementSpeed.y * rcurrentMovementSpeed.y;
+          float cosine = sqrtf(horizontal) / sqrtf(horizontal + rcurrentMovementSpeed.z * rcurrentMovementSpeed.z);
           float angle = cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f)
                                        : 3.14159265f;
-          if (v.z > 0.0f)
+          if (rcurrentMovementSpeed.z > 0.0f)
             angle = -angle;
           degrees = RAD_TO_DEG_TESConditionFunctions * angle;
           break;
@@ -2898,10 +2898,10 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor) {
-            if (actor->m_currentProcess) {
-                float freturnValue = actor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor) {
+            if (pactor->m_currentProcess) {
+                float freturnValue = pactor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
                 if (freturnValue > 360.0f)
                     freturnValue = fmodf(freturnValue, 360.0f);
                 else if (freturnValue < 0)
@@ -2952,8 +2952,8 @@ bool Script_GetBribeSuccessConditionFunction(Form* const* arData, const void*, c
     Form* form = *arData;
     if (form)
     {
-        Actor* actor = form->cFormType == 0x41 ? static_cast<Actor*>(form) : nullptr;
-        if (actor && Actor_CalculateBribeSuccess(actor))
+        Actor* pact = form->cFormType == 0x41 ? static_cast<Actor*>(form) : nullptr;
+        if (pact && Actor_CalculateBribeSuccess(pact))
         {
             *afReturnValue = 1.0f;
         }
@@ -2962,7 +2962,7 @@ bool Script_GetBribeSuccessConditionFunction(Form* const* arData, const void*, c
         {
             const char* outcome = *afReturnValue != 0.0f ? "Success" : "Fail";
             VATSLogger* logger = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(logger, "%s player bribe try: %s", TESFullName_GetFullName_TESForm(actor), outcome);
+            ConsoleLog_PrintLine(logger, "%s player bribe try: %s", TESFullName_GetFullName_TESForm(pact), outcome);
         }
     }
     return true;
@@ -2998,13 +2998,13 @@ bool Cmd_GetIntimidateSuccess_Eval(ConditionCheckParams& arData, void* apParam1,
 {
     afReturnValue = 0;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor && actor->CalculateIntimidateSuccess())
+        Actor* pact = arData.pActionRef->AsActor();
+        if (pact && pact->CalculateIntimidateSuccess())
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             const char* state = afReturnValue != 0.0f ? "Success" : "Fail";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s player intimidate try: %s", TESFullName_GetFullName_TESForm(actor), state);
+            log->ConsoleLog_PrintLine("%s player intimidate try: %s", TESFullName_GetFullName_TESForm(pact), state);
         }
     }
     return true;
@@ -3048,13 +3048,13 @@ bool Cmd_GetArrestedState_Eval(ConditionCheckParams& arData, void* apParam1, voi
 {
     afReturnValue = 0;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor && actor->m_currentProcess && actor->m_currentProcess->GetArrested())
+        Actor* pact = arData.pActionRef->AsActor();
+        if (pact && pact->m_currentProcess && pact->m_currentProcess->GetArrested())
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             const char* state = afReturnValue != 0.0f ? "True" : "False";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s arrested state: %s", TESFullName_GetFullName_TESForm((TESForm*)actor), state);
+            log->ConsoleLog_PrintLine("%s arrested state: %s", TESFullName_GetFullName_TESForm((TESForm*)pact), state);
         }
     }
     return true;
@@ -3090,13 +3090,13 @@ bool Cmd_GetArrestingActor_Eval(ConditionCheckParams& arData, void* apParam1, vo
 {
     afReturnValue = 0;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor && actor->IsArrestingActor())
+        Actor* pact = arData.pActionRef->AsActor();
+        if (pact && pact->IsArrestingActor())
             afReturnValue = 1.0f;
         if (Script_m_bSystemOutput) {
             const char* state = afReturnValue != 0.0f ? "True" : "False";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s arresting an actor: %s", TESFullName_GetFullName_TESForm(actor), state);
+            log->ConsoleLog_PrintLine("%s arresting an actor: %s", TESFullName_GetFullName_TESForm(pact), state);
         }
     }
     return true;
@@ -3211,15 +3211,15 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsScenePackageRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* actor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    afReturnValue = (actor && (actor->m_scenePackageFlags & 1)) ? 1.0f : 0.0f;
-    if (Script_m_bSystemOutput && actor) {
+    Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
+    afReturnValue = (pactor && (pactor->m_scenePackageFlags & 1)) ? 1.0f : 0.0f;
+    if (Script_m_bSystemOutput && pactor) {
         if (afReturnValue != 0.0f) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is running scene package.", TESObjectREFR_GetBaseFullName(actor));
+            log->PrintLine("%s is running scene package.", TESObjectREFR_GetBaseFullName(pactor));
         } else {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->PrintLine("%s is not running scene package.", TESObjectREFR_GetBaseFullName(actor));
+            log->PrintLine("%s is not running scene package.", TESObjectREFR_GetBaseFullName(pactor));
         }
     }
     return true;
@@ -3359,8 +3359,8 @@ bool Cmd_HasBoundWeaponEquipped_Eval(ConditionCheckParams& arData, void* apParam
     if (arData.pActionRef) {
         Actor* actor = arData.pActionRef->AsActor();
         if (actor && actor->m_currentProcess) {
-            TESForm* item = actor->m_currentProcess->GetEquippedItem(actor->GetMagicEquipSlot(hand)).pObject;
-            if (item && item->cFormType == 0x2b && ((TESObjectWEAP*)item)->IsBoundWeapon())
+            TESForm* pequippedItem = actor->m_currentProcess->GetEquippedItem(actor->GetMagicEquipSlot(hand)).pObject;
+            if (pequippedItem && pequippedItem->cFormType == 0x2b && ((TESObjectWEAP*)pequippedItem)->IsBoundWeapon())
                 arReturnValue = 1.0f;
         }
     }
@@ -3757,8 +3757,8 @@ bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* apParam1, void* param2,
         if (type == 0x1f || type == 0x20 || type == 0x37) {
             REFR_LOCK* plock = ref->GetLock();
             if (plock) {
-                int32_t count = 0;
-                if (plock->pKey && pact->HasObjects(plock->pKey, 0, 1, 0, &count))
+                int32_t eUseItem = 0;
+                if (plock->pKey && pact->HasObjects(plock->pKey, 0, 1, 0, &eUseItem))
                     afReturnValue = 1.0f;
             }
         }

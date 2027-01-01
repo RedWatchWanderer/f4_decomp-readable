@@ -153,12 +153,12 @@ struct ContainerReferenceVisitor {
 template <>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerReferenceVisitor>(const ContainerReferenceVisitor& arFunc) {
     using namespace BSContainer;
-    ForEachResult eResult = kContinue;
-    for (uint32_t uiIndex = 0; uiIndex < uiNumContainerObjects; ++uiIndex) {
-        eResult = arFunc(pContainerObjectsA[uiIndex]);
-        if (eResult != kContinue) {
-            uiIndex = uiNumContainerObjects;
+    ForEachResult eresult = kContinue;
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        eresult = arFunc(pContainerObjectsA[i]);
+        if (eresult != kContinue) {
+            i = uiNumContainerObjects;
         }
     }
-    return eResult;
+    return eresult;
 }

@@ -111,7 +111,7 @@ BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t auiMemberID
     if (array)
     {
         uint32_t count = array->iSize;
-        uint32_t index = 0;
+        uint32_t i = 0;
         if (count != 0)
         {
             BGSStoryEventMember* entry = array->pBuffer;
@@ -119,9 +119,9 @@ BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t auiMemberID
             {
                 if (entry->uiUniqueID == auiMemberID)
                     return entry;
-                ++index;
+                ++i;
                 ++entry;
-            } while (index < count);
+            } while (i < count);
         }
     }
     return nullptr;
@@ -526,11 +526,11 @@ struct BGSStoryEventManager {
 };
 int BGSStoryEventManager::BGSStoryEventManager_GetEventMemberIndex(uint32_t auiEventIndex, uint32_t auiMemberUniqueID) {
     int result = -1;
-    BSTArray_BGSStoryEventMember *arr = RegisteredEventArray_pBuffer[auiEventIndex].pMemberArray;
-    for (uint32_t i = 0; i < arr->iSize; ++i) {
+    BSTArray_BGSStoryEventMember *dataarray = RegisteredEventArray_pBuffer[auiEventIndex].pMemberArray;
+    for (uint32_t i = 0; i < dataarray->iSize; ++i) {
         if (result != -1)
             break;
-        if (arr->pBuffer[i].uiUniqueID == auiMemberUniqueID)
+        if (dataarray->pBuffer[i].uiUniqueID == auiMemberUniqueID)
             result = i;
     }
     return result;
@@ -694,10 +694,10 @@ void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* apSa
     uint32_t tag = BGSStoryEvent_uiNextID;
     apSaveGameBuffer->Write32(tag);
     BSTArray_BGSStoryEvent* arr = &EventArray;
-    uint32_t n = arr ? EventArray.iSize : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, n);
+    uint32_t saveGameArrayCount = arr ? EventArray.iSize : 0;
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
     size_t offset = 0;
-    for (uint32_t i = 0; i < n; ++i, offset += sizeof(Elem))
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i, offset += sizeof(Elem))
         BGSStoryEvent_SaveGame((Elem*)((char*)arr->pBuffer + offset), apSaveGameBuffer);
 }
 }   // namespace ns_BGSStoryEventManager_SaveGame
@@ -960,10 +960,10 @@ void BGSStoryEvent_ctor_uint(TableEntry* entry, uint32_t a4, void* a5);
 
 // Visits a run of table records, skipping an absent table position.
 void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t first, uint32_t count, uint32_t aP0, void* aP1) {
-    TableEntry* entry = table->pBuffer + first;
-    for (uint32_t i = 0; i < count; ++i, ++entry) {
-        if (entry)
-            BGSStoryEvent_ctor_uint(entry, aP0, aP1);
+    TableEntry* ploc = table->pBuffer + first;
+    for (uint32_t i = 0; i < count; ++i, ++ploc) {
+        if (ploc)
+            BGSStoryEvent_ctor_uint(ploc, aP0, aP1);
     }
 }
 
@@ -1247,12 +1247,12 @@ struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void BGSStoryEventArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BGSStoryEvent* item = &static_cast<BGSStoryEvent*>(data)[aiStartIndex];
+    BGSStoryEvent* ploc = &static_cast<BGSStoryEvent*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->BGSStoryEvent_ctor();
+        if (ploc) {
+            ploc->BGSStoryEvent_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems

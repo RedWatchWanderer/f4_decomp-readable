@@ -193,21 +193,21 @@ namespace BSGraphics
 void BSGraphics::Utility::BSExtendableSkinInstance::AppendBones(
     const BSTArray<const NiAVObject*, BSTArrayHeapAllocator>& aNewBones, const BSSkin::BoneData& aNewBoneData)
 {
-    unsigned int uiOldBoneCount = BoneA.QSize();
-    unsigned int uiTotalBoneCount = uiOldBoneCount + aNewBones.QSize();
+    unsigned int uicursize = BoneA.QSize();
+    unsigned int uinewsize = uicursize + aNewBones.QSize();
     if (spBoneData)
     {
         NiPointer<BSSkin::BoneData> spolddata = spBoneData;
-        spBoneData = new BSSkin::BoneData(uiTotalBoneCount);
-        for (unsigned int uiBoneIndex = 0; uiBoneIndex < uiOldBoneCount; ++uiBoneIndex)
+        spBoneData = new BSSkin::BoneData(uinewsize);
+        for (unsigned int uiBoneIndex = 0; uiBoneIndex < uicursize; ++uiBoneIndex)
             spBoneData->Set(uiBoneIndex, (*spolddata)[uiBoneIndex].Bound, (*spolddata)[uiBoneIndex].Transform);
     }
-    SetNumBones(uiTotalBoneCount);
-    for (unsigned int uiBoneIndex = uiOldBoneCount; uiBoneIndex < uiTotalBoneCount; ++uiBoneIndex)
+    SetNumBones(uinewsize);
+    for (unsigned int uiBoneIndex = uicursize; uiBoneIndex < uinewsize; ++uiBoneIndex)
     {
-        BoneA[uiBoneIndex] = aNewBones[uiBoneIndex - uiOldBoneCount];
-        BoneTransA[uiBoneIndex] = &aNewBones[uiBoneIndex - uiOldBoneCount]->m_kWorld;
-        spBoneData->Set(uiBoneIndex, aNewBoneData[uiBoneIndex - uiOldBoneCount].Bound,
-                        aNewBoneData[uiBoneIndex - uiOldBoneCount].Transform);
+        BoneA[uiBoneIndex] = aNewBones[uiBoneIndex - uicursize];
+        BoneTransA[uiBoneIndex] = &aNewBones[uiBoneIndex - uicursize]->m_kWorld;
+        spBoneData->Set(uiBoneIndex, aNewBoneData[uiBoneIndex - uicursize].Bound,
+                        aNewBoneData[uiBoneIndex - uicursize].Transform);
     }
 }

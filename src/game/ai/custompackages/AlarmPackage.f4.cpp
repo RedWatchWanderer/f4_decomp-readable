@@ -155,7 +155,7 @@ public:
 // src: PC_PDB_2019 0x140f504f0
 void Crime::RemoveActorKnowList(BSPointerHandle<Actor> ahActor)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
     uint32_t found = pActorsknowofCrime.Find(ahActor);
     if (found != 0xFFFFFFFF) {
         pActorsknowofCrime.RemoveAt(found);

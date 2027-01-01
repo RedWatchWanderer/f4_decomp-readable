@@ -2569,10 +2569,10 @@ void* BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve(BSTO
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x28;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve
 

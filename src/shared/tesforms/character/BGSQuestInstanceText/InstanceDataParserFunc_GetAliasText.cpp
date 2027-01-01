@@ -208,18 +208,18 @@ struct InstanceDataParserFunc
 const char* InstanceDataParserFunc::GetAliasText(const char* apSubTag, const char* apLabel)
 {
     const char* pText = 0;
-    TESForm* pForm = 0;
+    TESForm* pform = 0;
     const BGSBaseAlias* pAlias = 0;
     BSFixedString label(apLabel);
     if (label == PlayerLabel)
     {
-        pForm = pPlayer_2->data.pObjectReference;
+        pform = pPlayer_2->data.pObjectReference;
     }
     else if (pTextData)
     {
         pAlias = pQuest->GetAlias(label);
         if (pAlias)
-            pForm = pTextData->GetAliasForm(pAlias->uiAliasID);
+            pform = pTextData->GetAliasForm(pAlias->uiAliasID);
     }
     const BGSRefAlias* pRefAlias = 0;
     if (pAlias && (pAlias->QType() == BGSRefAlias_Type || pAlias->QType() == BGSRefAlias_CollType))
@@ -230,8 +230,8 @@ const char* InstanceDataParserFunc::GetAliasText(const char* apSubTag, const cha
         if (pRefAlias && BGSRefAlias_QDisplayName(pRefAlias))
         {
             const TESBoundObject* pObject = 0;
-            if (pForm && pForm->IsBoundObject())
-                pObject = static_cast<TESBoundObject*>(pForm);
+            if (pform && pform->IsBoundObject())
+                pObject = static_cast<TESBoundObject*>(pform);
             ExtraTextDisplayData::ParseDisplayName(ValueString, *BGSRefAlias_QDisplayName(pRefAlias), pObject, pQuest, pTextData->uiID);
             pText = ValueString;
         }
@@ -244,7 +244,7 @@ const char* InstanceDataParserFunc::GetAliasText(const char* apSubTag, const cha
         if (spref)
             pText = spref->GetDisplayFullName();
     }
-    if (pForm && !pText)
-        pText = pForm->GetTextForParsedSubTag(subtag);
+    if (pform && !pText)
+        pText = pform->GetTextForParsedSubTag(subtag);
     return pText;
 }

@@ -461,14 +461,14 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
     uint32_t f = uiWaterFlags;
     bool bunderwater = (f & 0x20) > 0;
     bool breflections = (f & 0x40) > 0;
-    bool b80 = (f & 0x80) > 0;
-    bool b04 = (f & 4) > 0;
+    bool brefractions = (f & 0x80) > 0;
+    bool bdepth = (f & 4) > 0;
     bool blod = (f & 2) > 0;
     bool bdisplacement = (f & 1) > 0;
     bool b200 = (f & 0x200) > 0;
     bool b100 = (f & 0x100) > 0;
-    bool either = b100 | b200;
-    bool hasF00 = (BSGeometry_GetVertexDesc(apGeom) & 0xf00) != 0;
+    bool bvertexcolors = b100 | b200;
+    bool btexcoords = (BSGeometry_GetVertexDesc(apGeom) & 0xf00) != 0;
 
     if (BSWaterShader_bUnderWater != bunderwater)
     {
@@ -488,13 +488,13 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
     BSShaderProperty_ClearRenderPasses(this);
 
     uint32_t technique = 0;
-    if (either)
+    if (bvertexcolors)
         technique = 1;
-    if (bdisplacement || hasF00)
+    if (bdisplacement || btexcoords)
         technique |= 2;
     if (breflections)
         technique |= 4;
-    if (b80)
+    if (brefractions)
         technique |= 8;
     if (BSShaderManager_St_bInterior)
         technique |= 0x20;
@@ -504,7 +504,7 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
         technique |= 0x80;
     if (bunderwater)
         technique |= 0x1800;
-    else if (b04)
+    else if (bdepth)
         technique |= 0x10;
     if (BSShaderManager_St_ScreenSpaceReflectionsEnabled && pMaterial && pMaterial->reflections)
         technique |= 0x200;
@@ -526,12 +526,12 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
 
     if (BSShaderManager_St_ScreenSpaceReflectionsEnabled && !bunderwater && pMaterial && pMaterial->reflections)
     {
-        uint32_t t;
+        uint32_t ssrPass;
         if (blod)
-            t = 0x10200;
+            ssrPass = 0x10200;
         else
-            t = bdisplacement ? 0x242 : 0x200;
-        BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&kRenderPassList, BSWaterShader_pInstance, this, apGeom, t, 0, 0, 0, 0, 0);
+            ssrPass = bdisplacement ? 0x242 : 0x200;
+        BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&kRenderPassList, BSWaterShader_pInstance, this, apGeom, ssrPass, 0, 0, 0, 0, 0);
         pass->eAccumulationHint = (bdisplacement ? 1 : 0) + 14;
     }
 
@@ -541,7 +541,7 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
         if (!bdisplacement)
         {
             t = 0x18000;
-            if (either)
+            if (bvertexcolors)
                 t = 0x18001;
             if (bunderwater)
                 t |= 0x1000;
@@ -562,19 +562,19 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
     if (BSShaderPropertyLightData_GetNumberofShadowLights(pFadeNode->GetLightData(), this) + BSShaderPropertyLightData_GetNumberofActiveLights(lights) != 0 && !bunderwater)
     {
         BSLight* pplights[7];
-        uint32_t count = BSShaderPropertyLightData_CreateActiveLightList(pFadeNode->GetLightData(), pplights, 7, apAccumulator->pActiveShadowSceneNode, 0);
-        uint32_t t = 0;
-        if (either)
-            t = 1;
-        t |= 2;
-        uint32_t n = count - 1;
+        uint32_t uinumLights = BSShaderPropertyLightData_CreateActiveLightList(pFadeNode->GetLightData(), pplights, 7, apAccumulator->pActiveShadowSceneNode, 0);
+        uint32_t uispecularPass = 0;
+        if (bvertexcolors)
+            uispecularPass = 1;
+        uispecularPass |= 2;
+        uint32_t n = uinumLights - 1;
         if (n > 7)
             n = 7;
-        t |= n << 13;
+        uispecularPass |= n << 13;
         if (bdisplacement)
-            t |= 0x40;
-        BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&kRenderPassList, BSWaterShader_pInstance, this, apGeom, t, 0, 0, 0, 0, 0);
-        pass->SetLights((uint8_t)count, pplights);
+            uispecularPass |= 0x40;
+        BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&kRenderPassList, BSWaterShader_pInstance, this, apGeom, uispecularPass, 0, 0, 0, 0, 0);
+        pass->SetLights((uint8_t)uinumLights, pplights);
     }
     }
     return &kRenderPassList;

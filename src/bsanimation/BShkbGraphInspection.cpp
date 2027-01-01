@@ -423,20 +423,20 @@ void BShkbUtils::CopyVariablesToMembersToNode(
         arContextC.m_behavior->m_data->m_variableInfos.getSize());
     for (int i = 0;
          i < arContextC.m_behavior->m_data->m_variableInfos.getSize(); ++i) {
-      int mapped =
+      int ivarBinding =
           hkbSymbolIdMap::translate(arContextC.m_behavior->m_variableIdMap,
                                     arContextC.root()->m_variableIdMap, i);
-      variableBindingA.pushBack(mapped);
+      variableBindingA.pushBack(ivarBinding);
     }
     characterBindingA.reserve(
         arContextC.m_behavior->m_data->m_characterPropertyInfos.getSize());
     for (int i = 0;
          i < arContextC.m_behavior->m_data->m_characterPropertyInfos.getSize();
          ++i) {
-      int mapped = hkbSymbolIdMap::translate(
+      int icharacterBinding = hkbSymbolIdMap::translate(
           arContextC.m_behavior->m_characterPropertyIdMap,
           arContextC.root()->m_characterPropertyIdMap, i);
-      characterBindingA.pushBack(mapped);
+      characterBindingA.pushBack(icharacterBinding);
     }
     syncVariableSetup.m_variableIdMap = variableBindingA.begin();
     syncVariableSetup.m_characterPropertyIdMap = characterBindingA.begin();

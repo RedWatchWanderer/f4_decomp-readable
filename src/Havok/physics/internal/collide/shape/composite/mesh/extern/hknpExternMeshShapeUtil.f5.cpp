@@ -496,29 +496,29 @@ void hkcdSimdTree::closestFromAabb<hknpExternMeshShapeInternals::GetClosestPoint
 	TransposedAabb aabbT(aabb);
 	hkVector4f distanceSquared;
 	distanceSquared.setAll(maxDistanceSquared);
-	hkUint32 stack[UNARY_STACK_SIZE];
-	stack[UNARY_STACK_SIZE - 1] = 0xcf213844u;
-	hkUint32* top = stack;
-	*top++ = root << 1;
+	hkUint32 buffer[UNARY_STACK_SIZE];
+	buffer[UNARY_STACK_SIZE - 1] = 0xcf213844u;
+	hkUint32* stack = buffer;
+	*stack++ = root << 1;
 	const hkVector4f zero = hkVector4f::getZero();
 	do
 	{
-		hkUint32 nodeData = *--top;
+		hkUint32 nodeData = *--stack;
 		for (;;)
 		{
 			if (false == (nodeData & 1))
 			{
 				const Node& node = m_nodes[nodeData >> 1];
 				hkVector4f dx; dx.setSub(aabbT.m_lx, node.m_hx); dx.setMax(zero, dx);
-				hkVector4f dx1; dx1.setSub(aabbT.m_hx, node.m_lx); dx.setMin(dx, dx1);
+				hkVector4f ms_hx; ms_hx.setSub(aabbT.m_hx, node.m_lx); dx.setMin(dx, ms_hx);
 				dx.mul(dx);
 
 				hkVector4f dy; dy.setSub(aabbT.m_ly, node.m_hy); dy.setMax(zero, dy);
-				hkVector4f dy1; dy1.setSub(aabbT.m_hy, node.m_ly); dy.setMin(dy, dy1);
+				hkVector4f ms_hy; ms_hy.setSub(aabbT.m_hy, node.m_ly); dy.setMin(dy, ms_hy);
 				dy.mul(dy);
 
 				hkVector4f dz; dz.setSub(aabbT.m_lz, node.m_hz); dz.setMax(zero, dz);
-				hkVector4f dz1; dz1.setSub(aabbT.m_hz, node.m_lz); dz.setMin(dz, dz1);
+				hkVector4f ms_hz; ms_hz.setSub(aabbT.m_hz, node.m_lz); dz.setMin(dz, ms_hz);
 				dz.mul(dz);
 
 				hkVector4f dist2; dist2.setAdd(dy, dx); dist2.add(dz);
@@ -527,7 +527,7 @@ void hkcdSimdTree::closestFromAabb<hknpExternMeshShapeInternals::GetClosestPoint
 				const int mask = hit.getMask();
 				if (mask)
 				{
-					nodeData = hkcdSimdTreeUtils::sortPush(dist2, mask, top, &node);
+					nodeData = hkcdSimdTreeUtils::sortPush(dist2, mask, stack, &node);
 					continue;
 				}
 				break;
@@ -541,9 +541,9 @@ void hkcdSimdTree::closestFromAabb<hknpExternMeshShapeInternals::GetClosestPoint
 			}
 		}
 	}
-	while (top != stack);
+	while (stack != buffer);
 
-	if (stack[UNARY_STACK_SIZE - 1] != 0xcf213844u)
+	if (buffer[UNARY_STACK_SIZE - 1] != 0xcf213844u)
 	{
 		do
 		{

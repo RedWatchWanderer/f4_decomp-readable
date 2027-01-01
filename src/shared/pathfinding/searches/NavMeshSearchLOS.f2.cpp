@@ -379,7 +379,7 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     __int64 v1023;
     unsigned int v1024;
     __int64 v1029;
-    unsigned int v1038;
+    unsigned int i;
     unsigned int v1039;
     float v1040;
     float v1041;
@@ -422,7 +422,7 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     vGet = BSPathingLOSMap_GetAt((__int64)(v1023), (int)((int)(v1024)), (int)((int)(v1022)));
     if (vGet < 0) {
         v1029 = (__int64)(*(__int64*)((char*)(v1004) + 360));
-        v1038 = (unsigned int)((unsigned int)0);
+        i = (unsigned int)((unsigned int)0);
         v1039 = (unsigned int)(*(int*)((char*)(v1029) + 344));
         if (v1039 != (unsigned int)0) {
             v1040 = (float)(*(float*)((char*)(v1029) + 352));
@@ -437,9 +437,9 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
                 v1047 = (float)(v1045 - (float)*(float*)((char*)(v1029) + 4));
                 Help_1(v1048, v1046, v1049, v1047, v1050);
                 if (v1050 < v1043) goto LocalL;
-                v1038 = (unsigned int)(v1038 + (unsigned int)1);
+                i = (unsigned int)(i + (unsigned int)1);
                 v1029 = (__int64)(v1029 + (__int64)12);
-            } while (v1038 < v1039);
+            } while (i < v1039);
         }
         v1051 = true;
         return v1051;

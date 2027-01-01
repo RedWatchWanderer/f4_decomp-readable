@@ -147,33 +147,33 @@ Scaleform::GFx::Value BSGFxObject::CreateManagedString(const char* apInputString
 {
     Scaleform::GFx::Value kResult;
     const size_t uiLength = strlen(apInputString);
-    int iSize = 0;
+    int iUTFSize = 0;
     bool bValidUTF8 = true;
     const char* pUTFTest = apInputString;
     if (pUTFTest) {
-        int iCurrent = *pUTFTest;
+        int uinextChar = *pUTFTest;
         unsigned long uiChar = Scaleform::UTF8Util::DecodeNextChar(&pUTFTest);
         // Q14: the decoded character is tested before the source byte (the game's test order)
-        if (!uiChar && iCurrent)
+        if (!uiChar && uinextChar)
             bValidUTF8 = false;
         while (bValidUTF8 && uiChar) {
             if (uiChar == 0xfffd)
                 bValidUTF8 = false;
-            iCurrent = pUTFTest ? *pUTFTest : 0;
+            uinextChar = pUTFTest ? *pUTFTest : 0;
             uiChar = Scaleform::UTF8Util::DecodeNextChar(&pUTFTest);
-            if (!uiChar && iCurrent)
+            if (!uiChar && uinextChar)
                 bValidUTF8 = false;
         }
     }
     if (!bValidUTF8) {
         // Not UTF-8: re-encode every byte as its own character.
         for (unsigned int i = 0; i < uiLength; ++i)
-            iSize += Scaleform::UTF8Util::GetEncodeCharSize(apInputString[i] & 0xff);
-        MemoryManager::AutoScrapBuffer UTFString(iSize + 1, 8);
+            iUTFSize += Scaleform::UTF8Util::GetEncodeCharSize(apInputString[i] & 0xff);
+        MemoryManager::AutoScrapBuffer UTFString(iUTFSize + 1, 8);
         __int64 ioffset = 0;
         for (unsigned int i = 0; i < uiLength; ++i)
             Scaleform::UTF8Util::EncodeChar(static_cast<char*>(UTFString.pPtr), &ioffset, apInputString[i] & 0xff);
-        static_cast<char*>(UTFString.pPtr)[iSize] = 0;
+        static_cast<char*>(UTFString.pPtr)[iUTFSize] = 0;
         pObjectInterface->pMovieRoot->CreateString(&kResult, static_cast<char*>(UTFString.pPtr));
     } else {
         pObjectInterface->pMovieRoot->CreateString(&kResult, apInputString);
@@ -929,9 +929,9 @@ Scaleform::GFx::Value BSGFxObject::GetElement(uint32_t index)
     if (IsArray()) {
         Value::GetElement(index, &result);
     } else {
-        char name[11];
-        FormatTextBuffer(name, sizeof(name), "%u", index);
-        GetMember(name, &result);
+        char pBuffer[11];
+        FormatTextBuffer(pBuffer, sizeof(pBuffer), "%u", index);
+        GetMember(pBuffer, &result);
     }
     return result;
 }

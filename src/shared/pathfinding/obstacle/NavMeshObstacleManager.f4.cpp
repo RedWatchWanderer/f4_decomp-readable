@@ -360,9 +360,9 @@ void NavMeshObstacleManager::OnDoorOpen(TESObjectREFR* apDoorRef)
     BSAutoWriteLock lock(UpdateLock);
 
     unsigned int id = apDoorRef->GetFormID();
-    TESBoundObject* object = apDoorRef->GetObjectReference();
-    if (object->cFormType == DOOR_ID) {
-        if (!(static_cast<TESObjectDOOR*>(object)->cFlags & 0x10))
+    TESBoundObject* pbaseObject = apDoorRef->GetObjectReference();
+    if (pbaseObject->cFormType == DOOR_ID) {
+        if (!(static_cast<TESObjectDOOR*>(pbaseObject)->cFlags & 0x10))
             AddObstacleForReference(apDoorRef);
         if (!ClosedDoorMap.HasKey(id))
             RemoveFirstEqualFast(QueuedClosedDoorA, apDoorRef);
@@ -692,9 +692,9 @@ void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* apDoorRef)
     BSAutoWriteLock lock(UpdateLock);
 
     unsigned int id = apDoorRef->GetFormID();
-    TESBoundObject* object = apDoorRef->GetObjectReference();
-    if (object->cFormType == DOOR_ID) {
-        if (!(static_cast<TESObjectDOOR*>(object)->cFlags & 0x10))
+    TESBoundObject* pbaseObject = apDoorRef->GetObjectReference();
+    if (pbaseObject->cFormType == DOOR_ID) {
+        if (!(static_cast<TESObjectDOOR*>(pbaseObject)->cFlags & 0x10))
             RemoveObstacleForReference(apDoorRef);
         if (!OpenDoorMap.HasKey(id))
             RemoveFirstEqualFast(QueuedOpenDoorA, id);
@@ -1245,10 +1245,10 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
         tes_2->GetCurrentCell()->GetDataXandY(cellx, celly);
         TESObjectCELL* pCurrentCell = tes_2->GetCurrentCell();
         if (!pCurrentCell->IsInterior() && pCurrentCell->pWorldSpace) {
-            TESWorldSpace* pWorldSpace = pCurrentCell->pWorldSpace;
+            TESWorldSpace* pspace = pCurrentCell->pWorldSpace;
             for (int x = cellx - 1; x <= cellx + 1; ++x) {
                 for (int y = celly - 1; y <= celly + 1; ++y) {
-                    TESObjectCELL* pgridCell = pWorldSpace->GetCellFromKey((static_cast<short>(x) << 16) | static_cast<unsigned short>(y));
+                    TESObjectCELL* pgridCell = pspace->GetCellFromKey((static_cast<short>(x) << 16) | static_cast<unsigned short>(y));
                     if (pgridCell) {
                         NavMeshArray* pNavMeshes = pgridCell->GetNavMeshArray();
                         if (pNavMeshes) {
@@ -2467,19 +2467,19 @@ private:
 // src: PC_PDB_2019 0x140759c60
 void NavMeshObstacleManager::QueueTasks() {
   BSTScatterTableBase_Iterator end = CurrentNavMeshTaskMap.End();
-  ObstacleTaskData *task = 0;
+  ObstacleTaskData *ptaskData = 0;
   BSTScatterTableBase_Iterator begin = CurrentNavMeshTaskMap.Begin();
   BSTScatterTableBase_Iterator iter = {begin.pCurr, begin.pEnd};
   while (iter.pCurr != end.pCurr) {
     if (iter.pCurr)
-      task = iter.pCurr->Value;
+      ptaskData = iter.pCurr->Value;
     if (bBackgroundNavmeshUpdate_uValue_str) {
-      PushTask(task);
+      PushTask(ptaskData);
     } else {
       Acquire(ProcessedTaskLock);
-      BackgroundTasks.Push(task);
+      BackgroundTasks.Push(ptaskData);
       ProcessedTaskLock.Unlock();
-      task->Process();
+      ptaskData->Process();
     }
     Advance(&iter.pCurr, iter.pEnd);
   }
@@ -5718,14 +5718,14 @@ BSContainer::ForEachResult AddObstaclesFunctor::NavMeshObstacleManager_lambda_70
         }
         NiAVObject* p3D = pref->Get3D();
         BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(p3D, CollisionVisitor(tempData));
-        bool bAdd = false;
+        bool binWorld = false;
         if (!tempData.pColObj) {
             if (tempData.bExternallyControlled)
                 goto add;
         } else {
             if (tempData.pColObj->GetBodyId().isValid())
-                bAdd = tempData.pColObj->GetBody()->IsAddedToWorld();
-            if (bAdd || tempData.bExternallyControlled) {
+                binWorld = tempData.pColObj->GetBody()->IsAddedToWorld();
+            if (binWorld || tempData.bExternallyControlled) {
 add:
                 __this->ReallyAddObstaclesForReference(pref);
                 abRemove = true;
@@ -6551,9 +6551,9 @@ BSContainer::ForEachResult DebugTextPrinterFunctor::DebugTextPrinterFunctor_oper
     TESForm* pform = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(auiFormID);
     if (pform)
         pText->Print(1, 3, "Reference: %s(%08x)", pform->GetFormEditorID(), pform->GetFormID());
-    for (uint32_t i = 0; i < arspArray->ObstacleArray.GetSize(); ++i) {
-        for (uint32_t j = 0; j < arspArray->ObstacleArray[i]->NavMeshArray.GetSize(); ++j)
-            pText->Print(1, 3, "Navmesh %08x", arspArray->ObstacleArray[i]->NavMeshArray[j]->uiNavMeshID);
+    for (uint32_t p = 0; p < arspArray->ObstacleArray.GetSize(); ++p) {
+        for (uint32_t j = 0; j < arspArray->ObstacleArray[p]->NavMeshArray.GetSize(); ++j)
+            pText->Print(1, 3, "Navmesh %08x", arspArray->ObstacleArray[p]->NavMeshArray[j]->uiNavMeshID);
     }
     return BSContainer::CONTINUE;
 }

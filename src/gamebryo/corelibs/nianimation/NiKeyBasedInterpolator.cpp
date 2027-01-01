@@ -357,11 +357,11 @@ extern int (*NiAnimationKey_ms_fillderived[])(void* p, int a, uint8_t flag);
 int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t usChannel)
 {
     int uiNumKeys = GetA(usChannel);
-    int b = GetB(usChannel);
+    int eType = GetB(usChannel);
     uint8_t ucSize = GetFlag(usChannel);
     void* pkKeys = GetPtr(usChannel);
     int c = GetC(usChannel);
-    return NiAnimationKey_ms_fillderived[b + (int64_t)c * 6](pkKeys, uiNumKeys, ucSize);
+    return NiAnimationKey_ms_fillderived[eType + (int64_t)c * 6](pkKeys, uiNumKeys, ucSize);
 }
 }   // namespace ns_NiKeyBasedInterpolator_FillDerivedValues
 
@@ -494,11 +494,11 @@ void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, 
 {
     *minValue = 3.402823466e+38f;
     *maxValue = -3.402823466e+38f;
-    uint32_t count = GetVertexCount(channel);
-    if (count)
+    uint32_t keyCount = GetVertexCount(channel);
+    if (keyCount)
     {
         const uint8_t* first = GetElement(channel, 0);
-        const uint8_t* last = GetElement(channel, count - 1);
+        const uint8_t* last = GetElement(channel, keyCount - 1);
         if (first && last)
         {
             if (GetChannelFormat(channel) == 4)

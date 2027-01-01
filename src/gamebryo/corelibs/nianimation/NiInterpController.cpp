@@ -337,9 +337,9 @@ void NiInterpController::GuaranteeTimeRange(NiAVObject* pkObject, float fStartTi
     BSGeometry* pgeom = pkObject->IsGeometry();
     if (pgeom) {
         for (int i = 0; i < 2; ++i) {
-            NiProperty* pkProperty = pgeom->spProperties[i];
-            if (pkProperty) {
-                for (NiTimeController* pkControl = pkProperty->GetControllers(); pkControl;
+            NiProperty* pkProp = pgeom->spProperties[i];
+            if (pkProp) {
+                for (NiTimeController* pkControl = pkProp->GetControllers(); pkControl;
                      pkControl = pkControl->GetNext()) {
                     NiInterpController* pkInterpCtlr =
                         NiIsKindOf(&NiInterpController_ms_RTTI, pkControl) ? static_cast<NiInterpController*>(pkControl) : nullptr;

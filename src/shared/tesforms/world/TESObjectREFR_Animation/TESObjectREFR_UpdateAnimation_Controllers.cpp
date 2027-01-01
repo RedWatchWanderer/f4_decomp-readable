@@ -197,30 +197,30 @@ void TESObjectREFR::UpdateAnimation_Controllers(float afDelta)
     NiPointer<NiAVObject> sp3D = TESObjectREFR::Get3D();
     if (sp3D->m_spControllers)
     {
-        NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(sp3D);
-        if (pManager && pManager->GetActive())
+        NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(sp3D);
+        if (pmanager && pmanager->GetActive())
         {
-            unsigned int uiPlaying = 0;
-            for (unsigned int i = 0; i < pManager->GetSequenceCount(); ++i)
+            unsigned int iactive = 0;
+            for (unsigned int n = 0; n < pmanager->GetSequenceCount(); ++n)
             {
-                NiControllerSequence* pSequence = pManager->GetSequenceAt(i);
-                if (pSequence && pSequence->GetState() != NiControllerSequence::INACTIVE)
+                NiControllerSequence* pseq = pmanager->GetSequenceAt(n);
+                if (pseq && pseq->GetState() != NiControllerSequence::INACTIVE)
                 {
-                    if (PlaySequenceSounds(pSequence, this))
+                    if (PlaySequenceSounds(pseq, this))
                     {
-                        pSequence->Deactivate(0.0f, false);
-                        SetLastFinishedSequence(pSequence->GetName().QString());
-                        BGSOpenCloseForm::HandleAnimEnd(this, pSequence);
+                        pseq->Deactivate(0.0f, false);
+                        SetLastFinishedSequence(pseq->GetName().QString());
+                        BGSOpenCloseForm::HandleAnimEnd(this, pseq);
                     }
                     else
                     {
-                        ++uiPlaying;
+                        ++iactive;
                     }
                 }
             }
-            if (uiPlaying == 0)
+            if (iactive == 0)
             {
-                pManager->SetActive(false);
+                pmanager->SetActive(false);
                 if (IsAnimatedRef() && (!pLoadedData->IsFlag13Set() || !bUseAttachRefController_uValue_str))
                     TESObjectCELL::QueueAnimatedRefOperation(this, false);
             }

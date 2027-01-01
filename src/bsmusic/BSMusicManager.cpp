@@ -896,11 +896,11 @@ struct BSTEventSinkBSMusicEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSTEventSinkBSMusicEventPtrArray::Add(BSTEventSinkBSMusicEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSMusicEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSMusicEvent**>(data)[index]) BSTEventSinkBSMusicEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSMusicEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSMusicEvent**>(data)[iindex]) BSTEventSinkBSMusicEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_Add
 
@@ -917,11 +917,11 @@ struct BSIMusicTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BSIMusicTypePtrArray::Add(BSIMusicType* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSIMusicType*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSIMusicType**>(data)[index]) BSIMusicType*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSIMusicType*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSIMusicType**>(data)[iindex]) BSIMusicType*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_Add
 
@@ -1152,17 +1152,17 @@ uint32_t BSTBinaryHeap<BSIMusicType*, TrackPriorityCompareFunctor, BSTArrayHeapA
     memcpy_s(tempBuffer, sizeof(tempBuffer), &static_cast<BSIMusicType**>(HeapArray.data)[aiIndex], sizeof(tempBuffer));
     uint32_t uiStart = aiIndex;
     while (aiIndex < HeapArray.size / 2) {
-        uint32_t uiChild = aiIndex * 2 + 1;
-        if (uiChild < HeapArray.size - 1) {
+        uint32_t ichildIndex = aiIndex * 2 + 1;
+        if (ichildIndex < HeapArray.size - 1) {
             BSIMusicType** pItems = static_cast<BSIMusicType**>(HeapArray.data);
-            if ((*this)(pItems[uiChild], pItems[uiChild + 1]))
-                ++uiChild;
+            if ((*this)(pItems[ichildIndex], pItems[ichildIndex + 1]))
+                ++ichildIndex;
         }
         BSIMusicType** pItems = static_cast<BSIMusicType**>(HeapArray.data);
-        if ((*this)(pItems[uiChild], *reinterpret_cast<BSIMusicType**>(tempBuffer)))
+        if ((*this)(pItems[ichildIndex], *reinterpret_cast<BSIMusicType**>(tempBuffer)))
             break;
-        memcpy_s(&pItems[aiIndex], sizeof(BSIMusicType*), &pItems[uiChild], sizeof(BSIMusicType*));
-        aiIndex = uiChild;
+        memcpy_s(&pItems[aiIndex], sizeof(BSIMusicType*), &pItems[ichildIndex], sizeof(BSIMusicType*));
+        aiIndex = ichildIndex;
     }
     if (aiIndex != uiStart)
         memcpy_s(&static_cast<BSIMusicType**>(HeapArray.data)[aiIndex], sizeof(tempBuffer), tempBuffer, sizeof(tempBuffer));

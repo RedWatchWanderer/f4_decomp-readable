@@ -76,12 +76,12 @@ bool Script::IsGreetingPlayerConditionFunction(ConditionCheckParams& arData, voi
     afReturnValue = 0.0f;
     if (arData.pActionRef && CastActor(arData.pActionRef))
     {
-        Actor* actor = CastActor(arData.pActionRef);
-        if (actor && actor->process)
+        Actor* pact = CastActor(arData.pActionRef);
+        if (pact && pact->process)
         {
             TESObjectREFR* player;
-            if (AIProcess_GetGreetingFlag(actor->process) &&
-                (player = pPlayer_2, RefPtr(&(handle = actor->targetHandle)).m_pObject == player))
+            if (AIProcess_GetGreetingFlag(pact->process) &&
+                (player = pPlayer_2, RefPtr(&(handle = pact->targetHandle)).m_pObject == player))
                 afReturnValue = 1.0f;
         }
     }

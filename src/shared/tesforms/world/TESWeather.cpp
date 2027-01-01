@@ -527,13 +527,13 @@ void TESWeather::InitItemImpl() {
   if (tempint) {
     TESForm::AddCompileIndex(tempint, this->GetFile(-1));
     TESForm *pform = TESForm_GetFormByNumericID(tempint);
-    BGSShaderParticleGeometryData *data =
+    BGSShaderParticleGeometryData *pspgd =
         pform && pform->cFormType == 0x3b
             ? static_cast<BGSShaderParticleGeometryData *>(TESForm_GetFormByNumericID(tempint))
             : 0;
-    if (!data)
+    if (!pspgd)
       this->reportMissing();
-    this->pPrecipitationData = data;
+    this->pPrecipitationData = pspgd;
   }
   link(this->pReferenceEffect, this, tempint, true, true);
   BSTArray_ForEach_SkyStaticFunctors(&this->SkyStaticsA, FormVisitor(this));
@@ -1207,9 +1207,9 @@ int TESFile::GetChunkDataStructArrayStream(void* apData, int auiCount)
     int value3 = m_actualChunkSize;
     streamer.pLoc = streamer.BufferA;
     streamer.usVersion = value2;
-    unsigned char result2 = TESFile_GetChunkData_uint(this, streamer.BufferA, value3);
+    unsigned char bres = TESFile_GetChunkData_uint(this, streamer.BufferA, value3);
     void* value8 = apData;
-    if (result2 != 0 && auiCount != 0)
+    if (bres != 0 && auiCount != 0)
     {
         void* cur = apData;
         unsigned __int64 cur2 = (unsigned int)auiCount;
@@ -1222,7 +1222,7 @@ int TESFile::GetChunkDataStructArrayStream(void* apData, int auiCount)
         value8 = cur;
     }
     BSStreamer_ScrapAllocator_Free(&streamer);
-    return result2;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream_TESWeather_SpellData
 
@@ -1504,12 +1504,12 @@ void TESObjectSTAT_SetIsSkyObject(void* object, uint8_t flag);
 
 int SkyStaticFunctors_InitSkyStaticFunctor_operator_call(SkyStaticFunctors_InitSkyStaticFunctor* holder, FormSlot* apSkyStatic)
 {
-    uint32_t formId = apSkyStatic->formId;
+    uint32_t tempint = apSkyStatic->formId;
     FormObj* form = holder->pOwner;
-    if (formId != 0 && form != 0) {
+    if (tempint != 0 && form != 0) {
         void* file = TESForm_GetFile(form, -1);
-        TESForm_AddCompileIndex(&formId, file);
-        void* rec = TESForm_GetFormByNumericID(formId);
+        TESForm_AddCompileIndex(&tempint, file);
+        void* rec = TESForm_GetFormByNumericID(tempint);
         apSkyStatic->object = __RTDynamicCast(rec, 0, TESForm_RTTI_Type_Descriptor, TESObjectSTAT_RTTI_Type_Descriptor, 0);
         if (apSkyStatic->object == 0) {
             holder->pOwner->vtbl->slot1c8(holder->pOwner);
@@ -1690,9 +1690,9 @@ uint32_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Add(KeywordPointerArray* a
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x14048eee0  bscore/BSSimpleList.inl:237

@@ -506,10 +506,10 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_TESAudio(ScatterTable* table, 
     ScatterEntry* pCurr = aWhere->pCurr;
     if (pCurr != nullptr)
     {
-        ScatterEntry* pNext = pCurr->pNext;
-        if (pNext != nullptr)
+        ScatterEntry* pfree = pCurr->pNext;
+        if (pfree != nullptr)
         {
-            if (pNext == table->pTerminator)
+            if (pfree == table->pTerminator)
             {
                 unsigned int aiCRC;
                 BSCRC32_GenerateCRC_2(&aiCRC, pCurr->Key, 0);
@@ -528,19 +528,19 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_TESAudio(ScatterTable* table, 
                     }
                     predecessor->pNext = table->pTerminator;
                 }
-                pNext = pCurr;
+                pfree = pCurr;
                 ++pCurr;
             }
             else
             {
-                pCurr->Key = pNext->Key;
+                pCurr->Key = pfree->Key;
 
-                BSTSmartPointer_operator_assign_TESAudio(&pCurr->Value, &pNext->Value);
-                pCurr->pNext = pNext->pNext;
-                if (pNext < pCurr)
+                BSTSmartPointer_operator_assign_TESAudio(&pCurr->Value, &pfree->Value);
+                pCurr->pNext = pfree->pNext;
+                if (pfree < pCurr)
                     ++pCurr;
             }
-            BSTScatterTableEntry_dtor_TESAudio(pNext);
+            BSTScatterTableEntry_dtor_TESAudio(pfree);
             ++table->uiFree;
         }
         while (IsEmpty(pCurr, aWhere->pEnd))
@@ -693,9 +693,9 @@ void BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry(
     BSTArray* raw = self;
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
     uint32_t tail = base->size - aiIndex - aiHowMany;
-    uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
+    uint32_t iitemsToMove = (tail < aiHowMany) ? tail : aiHowMany;
     BSTArray_DestructItems_TESAudio(self, aiIndex, aiHowMany);
-    base->MoveItems(raw->pBuffer, aiIndex, base->size - moveCount, moveCount, 0x8);
+    base->MoveItems(raw->pBuffer, aiIndex, base->size - iitemsToMove, iitemsToMove, 0x8);
     base->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_TESAudio_VoiceCategoryMgmt_SpeechEntry_BSTSmartPointerIntrusiveRefCount_uint
@@ -1719,27 +1719,27 @@ struct BGSMusicTypePtrArraySmall16 : BSTSmallArrayHeapAllocator<16>, BSTArrayBas
 // the block could not grow.
 bool BGSMusicTypePtrArraySmall16::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, sizeof(BGSMusicType*));
+                bres = Allocate(aiNewSize, sizeof(BGSMusicType*));
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, sizeof(BGSMusicType*));
+                bres = Reallocate(aiNewSize, size, 0, 0, sizeof(BGSMusicType*));
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_SetSize
 
@@ -2135,24 +2135,24 @@ void UpdateHeartbeatSound(float afHealthRatio, BSSoundHandle& arHandle)
         arHandle.FadeOutAndRelease(
             BSAudioUtil::ClampFadeTimeMS(static_cast<unsigned int>(iPlayerHealthHeartbeatFadeMS.uValue.i)));
     } else {
-        BGSSoundDescriptorForm* sound = nullptr;
+        BGSSoundDescriptorForm* pheartbeat = nullptr;
         if (afHealthRatio > fPlayerHealthHeartbeatFast.uValue.f &&
             !(afHealthRatio > fPlayerHealthHeartbeatSlow.uValue.f) &&
             (!(flastHealthRatio > fPlayerHealthHeartbeatFast.uValue.f &&
                !(flastHealthRatio > fPlayerHealthHeartbeatSlow.uValue.f)) || !arHandle.IsPlaying())) {
-            sound = static_cast<BGSSoundDescriptorForm*>(
+            pheartbeat = static_cast<BGSSoundDescriptorForm*>(
                 BGSDefaultObjectManager::QInstance().objects[BGSDefaultObjectManager::kHeartbeatSlow]);
         } else if (afHealthRatio > 0.0f && !(afHealthRatio > fPlayerHealthHeartbeatFast.uValue.f) &&
                    (!(flastHealthRatio > 0.0f && !(flastHealthRatio > fPlayerHealthHeartbeatFast.uValue.f)) ||
                     !arHandle.IsPlaying())) {
-            sound = static_cast<BGSSoundDescriptorForm*>(
+            pheartbeat = static_cast<BGSSoundDescriptorForm*>(
                 BGSDefaultObjectManager::QInstance().objects[BGSDefaultObjectManager::kHeartbeatFast]);
         }
 
-        if (sound) {
+        if (pheartbeat) {
             BSSoundHandle_Stop(&arHandle);
             arHandle.Release(true);
-            BSAudioManager_QInstance()->GetSoundHandle(arHandle, *sound, 0.0f, 0, nullptr);
+            BSAudioManager_QInstance()->GetSoundHandle(arHandle, *pheartbeat, 0.0f, 0, nullptr);
             arHandle.bAssumeSuccess = true;
             arHandle.Play();
         }

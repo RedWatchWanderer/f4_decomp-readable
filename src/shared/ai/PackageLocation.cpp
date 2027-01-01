@@ -1484,17 +1484,17 @@ private:
 
 // src: PC_PDB_2019 0x1407270d0
 TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& arActor) const {
-    TESObjectCELL* result = 0;
+    TESObjectCELL* presultCell = 0;
     switch (eLocType) {
     case kInCell:
         if (cell) {
-            result = (cell->cellFlags & TESObjectCELL::kInterior) != 0 ? cell : 0;
+            presultCell = (cell->cellFlags & TESObjectCELL::kInterior) != 0 ? cell : 0;
         }
         break;
     case kEditorLocation:
         return arActor.GetEditorLocationInteriorCell();
     }
-    return result;
+    return presultCell;
 }
 }   // namespace ns_PackageLocation_GetAsInteriorCell
 

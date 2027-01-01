@@ -159,8 +159,8 @@ struct FindTriangleForLocationWaterFilter : FindTriangleForLocationTraversableFi
 // src: PC_PDB_2019 0x14248c730
 bool FindTriangleForLocationWaterFilter::IsValidTri(const NiPoint3& arLocation, const BSNavmesh& arNavMesh, unsigned short aiTri, const NiPoint3& arPointOnTri)
 {
-    const BSNavmeshTriangle* pTri = &arNavMesh.Triangles_pBuffer[aiTri];
-    if (!bCanFloat && pTri && (pTri->flags & 4)) {
+    const BSNavmeshTriangle* ptri = &arNavMesh.Triangles_pBuffer[aiTri];
+    if (!bCanFloat && ptri && (ptri->flags & 4)) {
         float fzdiff = arLocation.z - arPointOnTri.z;
         if ((fzdiff >= 0.0f && arLocation.z <= fWaterHeight) ||
             (fzdiff < 0.0f && -fzdiff <= 64.0f)) {
@@ -220,10 +220,10 @@ bool BSPathing::CheckLineOfSightRadius(BSPathingLocation &arStartLocation,
   MemoryContext scope;
   bool clear = false;
   if (Check(arStartLocation, arGoalLocation, &arOutLocation, apCenterFilter)) {
-    unsigned count = 1;
+    unsigned inumSideTests = 1;
     if (abAllowExtraRaycasts) {
       float rays = ceilf(afRadius / fPseudoSweptSegmentMinObstacleWidth_uValue_str);
-      count = (unsigned)rays;
+      inumSideTests = (unsigned)rays;
       afRadius /= rays;
     }
 
@@ -234,7 +234,7 @@ bool BSPathing::CheckLineOfSightRadius(BSPathingLocation &arStartLocation,
     NiPoint3 offset = NiPoint3_ZERO;
 
     clear = true;
-    for (unsigned i = 0; i < count && clear; ++i) {
+    for (unsigned i = 0; i < inumSideTests && clear; ++i) {
       offset += step;
       BSPathingLocation startLeft(arStartLocation.Location - offset,
                                   arStartLocation);
@@ -362,21 +362,21 @@ bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x47;
     NiPoint3 location = position;
-    bool found = false;
+    bool bret = false;
     if (BSPathingLocation_ResolveNavMeshInfo(position)) {
         BSTSmartPointer_BSNavmesh spmesh;
         spmesh.pPtr = 0;
         uint16_t index = 0;
         if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(position, spmesh, index) && spmesh.pPtr->BSNavmesh_ComputeTriangleZForLocation(index, location, arfRetHeight))
-            found = fabsf(*arfRetHeight - location.z) < 180.0f;
+            bret = fabsf(*arfRetHeight - location.z) < 180.0f;
         BSNavmesh* current = spmesh.pPtr;
         if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
             delete current;
     }
-    if (!found)
+    if (!bret)
         *arfRetHeight = location.z;
     etMemContextS = saved.value;
-    return found;
+    return bret;
 }
 }   // namespace ns_BSPathing_GetNavMeshZForLocation
 
@@ -511,12 +511,12 @@ NiPoint3 BSPathing::ComputeInitialTangentForActor(
   if (!Check(nextRight, nextGoalRight, &retIntersection2, 0))
     return NiPoint3_ZERO;
 
-  NiPoint3 toNext = next - start;
-  float distance = toNext.Unitize();
-  float dot = toNext.Dot(heading);
-  if (dot < -0.7f)
+  NiPoint3 deltaToNext = next - start;
+  float distance = deltaToNext.Unitize();
+  float fdot = deltaToNext.Dot(heading);
+  if (fdot < -0.7f)
     return NiPoint3_ZERO;
-  if (dot < 0.0f && distance < 64.0f)
+  if (fdot < 0.0f && distance < 64.0f)
     return NiPoint3_ZERO;
   return end - start;
 }
@@ -586,7 +586,7 @@ extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 // src: PC_PDB_2019 0x142491570
 bool BSPathing::AdjustPathStartTangent(const BSPathingRequest& arRequest, BSPathingSolution& arPath) {
     bool adjusted = false;
-    bool hasHeading = arRequest.Start.HasHeading();
+    bool bfirstTangentUsesHeading = arRequest.Start.HasHeading();
     float heading = arRequest.Start.Tangent;
     if (!arPath.iFirstLoadedVirtualNodeIndex && arPath.CurrentPathingNodes.size >= 2) {
         for (unsigned i = 0; i < arRequest.OptionalStartArray.size; ++i) {
@@ -594,12 +594,12 @@ bool BSPathing::AdjustPathStartTangent(const BSPathingRequest& arRequest, BSPath
             const NiPoint3& pos = arPath.GetNode(0)->Location.Location;
             if (fabsf(pos.x - start.Location.Location.x) < 1.0f &&
                 fabsf(pos.y - start.Location.Location.y) < 1.0f) {
-                hasHeading = arRequest.GetOptionalStart(i).HasHeading();
+                bfirstTangentUsesHeading = arRequest.GetOptionalStart(i).HasHeading();
                 heading = arRequest.GetOptionalStart(i).Tangent;
             }
         }
 
-        if (hasHeading) {
+        if (bfirstTangentUsesHeading) {
             BSPathingNode* first = arPath.GetNode(0);
             BSPathingNode* next = arPath.GetNode(1);
             if (first && next) {
@@ -680,7 +680,7 @@ extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 // src: PC_PDB_2019 0x142491840
 bool BSPathing::AdjustPathEndTangent(const BSPathingRequest& arRequest, BSPathingSolution& arPath)
 {
-    bool ok = false;
+    bool btangentWasModified = false;
 
     const BSPathingGoal& goal = arRequest.Goal;
     if ((goal.Location_uiClientData & 0x0c) != 0 &&
@@ -703,13 +703,13 @@ bool BSPathing::AdjustPathEndTangent(const BSPathingRequest& arRequest, BSPathin
                 {
                     last->Tangent = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->ComputeFinalTangentForActor(
                         angle, last->Location, arRequest.ActorAttributes.fRadius);
-                    ok = (0.0f < goal.fNormalizedSpeedAtGoal);
+                    btangentWasModified = (0.0f < goal.fNormalizedSpeedAtGoal);
                 }
             }
         }
     }
 
-    return ok;
+    return btangentWasModified;
 }
 }   // namespace ns_BSPathing_AdjustPathEndTangent
 

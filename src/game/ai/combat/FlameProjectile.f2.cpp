@@ -112,26 +112,26 @@ public:
 // src: PC_PDB_2019 0x140fb6f60
 float FlameProjectile::FindFlameConeAngle(NiAVObject* apObject)
 {
-	float fAngle = 0.0f;
+	float fresult = 0.0f;
 	if (apObject) {
 		if (apObject->IsKindOf(&BSStripParticleSystem_ms_RTTI)) {
 			NiParticleSystem* pSystem = (NiParticleSystem*)apObject;
-			for (uint32_t i = 0; fAngle == 0.0f && i < pSystem->m_kModifierList.m_uiCount; ++i) {
+			for (uint32_t i = 0; fresult == 0.0f && i < pSystem->m_kModifierList.m_uiCount; ++i) {
 				NiPSysModifier* pModifier = pSystem->m_kModifierList.GetAt(i);
 				if (pModifier && pModifier->IsKindOf(&NiPSysEmitter_ms_RTTI))
-					fAngle = pModifier->fDeclination;
+					fresult = pModifier->fDeclination;
 			}
 		}
 		NiNode* pnode = apObject->IsNode();
 		if (pnode) {
 			for (uint32_t i = 0; i < pnode->GetArrayCount(); ++i) {
 				float fChild = FindFlameConeAngle(pnode->GetAt(i));
-				if (fChild > fAngle)
-					fAngle = fChild;
+				if (fChild > fresult)
+					fresult = fChild;
 			}
 		}
 	}
-	return fAngle;
+	return fresult;
 }
 }   // namespace ns_FlameProjectile_FindFlameConeAngle
 

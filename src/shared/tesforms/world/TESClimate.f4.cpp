@@ -200,18 +200,18 @@ void TESClimate::MakeDefault() {
         weatherList.m_pkNext = next;
     }
     weatherList.m_item = 0;
-    WeatherEntry *entry = new WeatherEntry;
-    entry->pWeather = dynamic_cast<TESWeather *>(TESForm::GetFormByNumericID(0x15e));
-    entry->uiChance = 100;
-    if (entry->pWeather) {
+    WeatherEntry *pEntry = new WeatherEntry;
+    pEntry->pWeather = dynamic_cast<TESWeather *>(TESForm::GetFormByNumericID(0x15e));
+    pEntry->uiChance = 100;
+    if (pEntry->pWeather) {
         if (weatherList.m_item) {
             WeatherList *node = new WeatherNode(weatherList.m_item);
             node->m_pkNext = weatherList.m_pkNext;
             weatherList.m_pkNext = node;
         }
-        weatherList.m_item = entry;
+        weatherList.m_item = pEntry;
     } else {
-        delete entry;
+        delete pEntry;
     }
 }
 }   // namespace ns_TESClimate_MakeDefault

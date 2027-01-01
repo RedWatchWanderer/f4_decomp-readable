@@ -224,11 +224,11 @@ void BSScript::Object::DumpVarsPointingAtObjToLog(const char* apLinePrefix, uint
 {
     if (bConstructed)
     {
-        const uint32_t uiCount = pType->GetVariableCount();
-        for (uint32_t i = 0; i < uiCount; ++i)
+        const uint32_t varCount = pType->GetVariableCount();
+        for (uint32_t curVar = 0; curVar < varCount; ++curVar)
         {
             BSFixedString suffix;
-            GetVariables()[i].DumpToLogIfObjIs(arLogger, BSTThreadScrapFunction<bool(const Object&)>(ObjPredicateLambda(aObject)), BSTThreadScrapFunction<void(BSFixedString&)>(VarNameLambda(this, i, apLinePrefix)));
+            GetVariables()[curVar].DumpToLogIfObjIs(arLogger, BSTThreadScrapFunction<bool(const Object&)>(ObjPredicateLambda(aObject)), BSTThreadScrapFunction<void(BSFixedString&)>(VarNameLambda(this, curVar, apLinePrefix)));
         }
     }
 }

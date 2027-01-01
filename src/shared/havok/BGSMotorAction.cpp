@@ -212,9 +212,9 @@ int32_t BGSMotorAction_Remove(TESObjectREFR& arReference)
         Handle* pfan = ExtraInitActions_Find(pextra, 1);
         if (pfan)
         {
-            int32_t result = BGSMotorAction_FanMotor_Remove(pfan, &arReference);
+            int32_t res = BGSMotorAction_FanMotor_Remove(pfan, &arReference);
             ExtraInitActions_RemoveAction(&arReference, pfan);
-            return result;
+            return res;
         }
     }
     return BGSMotorAction::ERR_NOT_FOUND;
@@ -1277,13 +1277,13 @@ void hknpBSWorld_unmarkForRead(__int64);
 
 int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 {
-    unsigned char flag;
+    unsigned char bres;
     __int64 value2;
     unsigned int value3;
     __int64 value4;
     __int64 value5;
-    flag = *(unsigned char*)(obj + 0x31) == 0;
-    if (flag != 0) {
+    bres = *(unsigned char*)(obj + 0x31) == 0;
+    if (bres != 0) {
         value2 = apWorld;
         value3 = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0) {
@@ -1306,7 +1306,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
         }
         done2:;
     }
-    return (unsigned int)flag;
+    return (unsigned int)bres;
 }
 }   // namespace ns_BGSMotorAction_Action_Attach
 
@@ -1358,8 +1358,8 @@ namespace BGSMotorAction
 
 bool BGSMotorAction::Action::Detach(hknpBSWorld* apWorld)
 {
-    bool bAttached = this->bAttached;
-    if (bAttached)
+    bool bres = this->bAttached;
+    if (bres)
     {
         hknpBSWorld* pLockedWorld = apWorld;
         int eMarkType = 1;
@@ -1391,7 +1391,7 @@ bool BGSMotorAction::Action::Detach(hknpBSWorld* apWorld)
             }
         }
     }
-    return bAttached;
+    return bres;
 }
 }   // namespace ns_BGSMotorAction_Action_Detach
 

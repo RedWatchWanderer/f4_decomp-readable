@@ -88,9 +88,9 @@ void Inventory3DManager::HandleEvent(const MouseMoveEvent* apEvent)
 
     if (bMouseRotation) {
         input.x = -input.x;
-        const float scale = appTimer_fRealTimeDelta * fInventory3DItemRotMouseSpeed_uValue_str;
-        input.x *= scale;
-        input.y *= scale;
+        const float frotationMultiplier = appTimer_fRealTimeDelta * fInventory3DItemRotMouseSpeed_uValue_str;
+        input.x *= frotationMultiplier;
+        input.y *= frotationMultiplier;
         BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(input, nullptr);
         if (bInvertYValues_G_uValue_str)
             input.y *= -1.0f;
@@ -587,13 +587,13 @@ void Inventory3DManager::UpdateModelTransform(LoadedInventoryModel &arModel,
       offset = arModel.spModel->m_kLocal_m_Translate - bound.m_kCenter;
     }
     if (!bUseBoundForScale && !bModelPositionInScreenCoords) {
-      NiPoint3 previous = arModel.spModel->m_kLocal_m_Translate;
+      NiPoint3 finalPosition = arModel.spModel->m_kLocal_m_Translate;
       NiPoint3 startPos(0, fInventory3DItemPosYOffset_uValue_str, -fInventory3DItemPosZOffset_uValue_str);
       NiPoint3 position = startPos + ModelPosition;
       arModel.spModel->m_kLocal_m_Translate = position;
       arModel.pLightOffsetNode->m_kLocal_m_Translate = position;
       arModel.spModel->Update(updateData);
-      finish.Position = start.Position = previous + ModelPosition;
+      finish.Position = start.Position = finalPosition + ModelPosition;
     } else {
       Interface3D::Renderer *p3DRenderer =
           Interface3D::Renderer::GetByName(str3DRendererName);
@@ -829,30 +829,30 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
     ktrans.setVector(apGeom->m_kWorld.vector());
     unsigned int vertCount = tri->usVertexCount;
 
-    NiPoint3 *verts = static_cast<NiPoint3 *>(
+    NiPoint3 *pverts = static_cast<NiPoint3 *>(
         GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
     NiPoint3 *pworldVerts = static_cast<NiPoint3 *>(
         GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
 
-    BSGraphics::TriShapeDataAccess *access =
+    BSGraphics::TriShapeDataAccess *paccess =
         BSGraphics_gRenderer.GetTriShapeDataAccess(dyn, true);
-    unsigned char *pvertices = access->pData;
+    unsigned char *pvertices = paccess->pData;
     uint64_t desc = tri->BSGeometry_GetVertexDesc();
     unsigned int stride = (desc << 2) & 0x3c;
     for (unsigned int i = 0; i < vertCount; ++i) {
-      StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
+      StoreFloat3(&pverts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
     }
-    NiMatrix3::TransformVertices(ktrans.m_Rotate, ktrans.translate, vertCount, verts, pworldVerts);
+    NiMatrix3::TransformVertices(ktrans.m_Rotate, ktrans.translate, vertCount, pverts, pworldVerts);
     for (; j < vertCount; ++j) {
-      float x = verts[j].x, y = verts[j].y;
+      float x = pverts[j].x, y = pverts[j].y;
       float dist = x * x + y * y;
       if (dist > maxRadSq)
         maxRadSq = dist;
-      SetMin(minZ, verts[j].z);
-      SetMax(maxZ, verts[j].z);
+      SetMin(minZ, pverts[j].z);
+      SetMax(maxZ, pverts[j].z);
     }
-    BSGraphics_gRenderer.ReleaseTriShapeDataAccess(access);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(verts);
+    BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
+    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pverts);
     GetMemoryManager().GetThreadScrapHeap()->Deallocate(pworldVerts);
   }
   return BSVisit::Continue;

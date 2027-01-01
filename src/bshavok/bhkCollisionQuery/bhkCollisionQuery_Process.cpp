@@ -720,8 +720,8 @@ void Process(bhkWorld& arWorld)
     uint64_t rayProcessed = 0;
     if (numRay) {
         uint64_t rayIndex = ullRayCastRequestedBegin[0].first;
-        uint32_t rayOffset = ullRayCastRequestedBegin[0].ResultOffset();
-        uint64_t rayCount = 0;
+        uint32_t uiresultIdx = ullRayCastRequestedBegin[0].ResultOffset();
+        uint64_t ullresultCount = 0;
         bool full = false;
         for (uint32_t i = 0; i < numRay && !full; ++i) {
             hknpRayCastQuery castQuery;
@@ -729,31 +729,31 @@ void Process(bhkWorld& arWorld)
             if (RayCastRequestA[slot].InitializeCommand(castQuery)) {
                 InitializeCollisionFilter(castQuery, RayCastRequestA[slot], arWorld, customFilterA);
                 uint32_t count = RayCastRequestA[slot].GetResultCount();
-                uint64_t previousCount = rayCount;
-                if (count + rayOffset > 0x100) {
-                    rayCount += 0x100 - (uint64_t)rayOffset;
-                    rayOffset = 0;
+                uint64_t previousCount = ullresultCount;
+                if (count + uiresultIdx > 0x100) {
+                    ullresultCount += 0x100 - (uint64_t)uiresultIdx;
+                    uiresultIdx = 0;
                 }
-                rayCount += count;
-                if (rayCount <= 0x100) {
-                    hknpCollisionResult* results = &RayCastResultA[rayOffset];
+                ullresultCount += count;
+                if (ullresultCount <= 0x100) {
+                    hknpCollisionResult* results = &RayCastResultA[uiresultIdx];
                     castQuery.SetResults(results);
                     castQuery.m_flags.setAll(hkcdRayQueryFlags::ENABLE_INSIDE_HITS);
                     rayCastQueryA.pushBack(castQuery);
                     rayCastResultSizeA.pushBack(count);
-                    RayCastRequestA[slot].SetResultIndex(rayOffset);
+                    RayCastRequestA[slot].SetResultIndex(uiresultIdx);
                 } else {
-                    rayCount = previousCount;
+                    ullresultCount = previousCount;
                     full = true;
                     --rayIndex;
                 }
-                rayOffset += count;
+                uiresultIdx += count;
             }
             ++rayIndex;
         }
         uint64_t first = ullRayCastRequestedBegin[0].resultBegin;
         rayProcessed = rayIndex - ullRayCastRequestedBegin[0].first;
-        uint64_t last = ullRayCastRequestedBegin[0].ResultEnd(rayCount);
+        uint64_t last = ullRayCastRequestedBegin[0].ResultEnd(ullresultCount);
         ullRayCastRequestedBegin[0].resultEnd = last;
         for (; first < last; ++first) {
             RayCastResultA[(uint8_t)first].Reset();
@@ -779,18 +779,18 @@ void Process(bhkWorld& arWorld)
             hkRotationf rot;
             if (ShapeCastRequestA[slot].InitializeCommand(castQuery, rot)) {
                 InitializeCollisionFilter(castQuery, ShapeCastRequestA[slot], arWorld, customFilterA);
-                uint32_t count = ShapeCastRequestA[slot].GetResultCount();
+                uint32_t uirequestResultCount = ShapeCastRequestA[slot].GetResultCount();
                 uint64_t previousCount = shapeCount;
-                if (count + shapeOffset > 0x100) {
+                if (uirequestResultCount + shapeOffset > 0x100) {
                     shapeCount += 0x100 - (uint64_t)shapeOffset;
                     shapeOffset = 0;
                 }
-                shapeCount += count;
+                shapeCount += uirequestResultCount;
                 if (shapeCount <= 0x100) {
                     hknpCollisionResult* results = &ShapeCastResultA[shapeOffset];
                     castQuery.SetResults(results);
                     shapeCastQueryA.pushBack(castQuery);
-                    shapeCastResultSizeA.pushBack(count);
+                    shapeCastResultSizeA.pushBack(uirequestResultCount);
                     shapeCastRotationA.pushBack(rot);
                     ShapeCastRequestA[slot].SetResultIndex(shapeOffset);
                 } else {
@@ -798,7 +798,7 @@ void Process(bhkWorld& arWorld)
                     full = true;
                     --shapeIndex;
                 }
-                shapeOffset += count;
+                shapeOffset += uirequestResultCount;
             }
             ++shapeIndex;
         }

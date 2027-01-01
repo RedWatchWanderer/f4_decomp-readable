@@ -385,13 +385,13 @@ void GameScript_GetFromMapCallAndClear_lambda_9ea54222(BSTHashMap<BSFixedString,
     if (arMap.GetAt(arKeyToFind, spObject))
     {
         // Q14: whether the registration list is null or has no registered object left, kept for the bytes (the PDB lists no such local)
-        bool bEmpty = !spObject;
-        if (!bEmpty)
+        bool bcleanup = !spObject;
+        if (!bcleanup)
         {
             aFunctor(spObject);
-            bEmpty = spObject->QEmpty();
+            bcleanup = spObject->QEmpty();
         }
-        if (bEmpty)
+        if (bcleanup)
             arMap.Remove(arKeyToFind);
     }
 }

@@ -363,18 +363,18 @@ void BSScript::Internal::CodeTasklet::HandleArrayFindElement(BSBitReader& arArgS
     __declspec(align(4)) ByteCode::Argument elementToFindArg;
     __declspec(align(4)) ByteCode::Argument startIndexArg;
 
-    bool bOK;
+    bool bargsValid;
     if (ByteCode::Argument::ReadBitStream(arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount))
-        bOK = true;
+        bargsValid = true;
     else
-        bOK = false;
-    bOK = ByteCode::Argument::ReadBitStream(destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
-    bOK = ByteCode::Argument::ReadBitStream(elementToFindArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
-    bOK = ByteCode::Argument::ReadBitStream(startIndexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
+        bargsValid = false;
+    bargsValid = ByteCode::Argument::ReadBitStream(destArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(elementToFindArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(startIndexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable elementToFindVar;
     Variable startIndexVar;
-    if (bOK && ConvertArgument(elementToFindArg, elementToFindVar) && ConvertArgument(startIndexArg, startIndexVar))
+    if (bargsValid && ConvertArgument(elementToFindArg, elementToFindVar) && ConvertArgument(startIndexArg, startIndexVar))
     {
         if (TypeInfo(TypeInfo::INT) != startIndexVar.GetType())
         {

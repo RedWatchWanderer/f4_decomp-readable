@@ -44,11 +44,11 @@ public:
 unsigned int BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::Add(const NVFlex::SpawnCreatureEvent& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, QAllocSize(), sizeof(NVFlex::SpawnCreatureEvent));
-    if (uiIndex != -1) {
-        NVFlex::SpawnCreatureEvent* pItem = static_cast<NVFlex::SpawnCreatureEvent*>(QBuffer()) + uiIndex;
+    unsigned int iindex = AddUninitialized(functor, QAllocSize(), sizeof(NVFlex::SpawnCreatureEvent));
+    if (iindex != -1) {
+        NVFlex::SpawnCreatureEvent* pItem = static_cast<NVFlex::SpawnCreatureEvent*>(QBuffer()) + iindex;
         if (pItem)
             new (pItem) NVFlex::SpawnCreatureEvent(aValue);
     }
-    return uiIndex;
+    return iindex;
 }

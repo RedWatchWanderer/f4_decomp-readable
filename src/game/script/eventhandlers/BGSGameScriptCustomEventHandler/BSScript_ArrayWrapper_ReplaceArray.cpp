@@ -139,8 +139,8 @@ void ArrayWrapper<T>::ReplaceArray(const BSTArray<T, Allocator>& arsNewArray, IV
         BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> pnewArray;
         // Q14: virtual slot 25 called through the vtable (the interface's earlier slots are not modelled)
         if (reinterpret_cast<IVirtualMachine::CreateArrayFn>(arVM.vtable[25])(&arVM, QTypeInfo(arVM), arsNewArray.size, pnewArray) && pnewArray.pPtr) {
-            for (uint32_t i = 0; i < arsNewArray.size; ++i)
-                (*pnewArray)[i] = TypeTraits<T>::CreateVarFromValue(static_cast<const T*>(arsNewArray.data)[i], arVM);
+            for (uint32_t uicurElement = 0; uicurElement < arsNewArray.size; ++uicurElement)
+                (*pnewArray)[uicurElement] = TypeTraits<T>::CreateVarFromValue(static_cast<const T*>(arsNewArray.data)[uicurElement], arVM);
             wrappedVar.FromArray(pnewArray);
         }
     }

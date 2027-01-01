@@ -647,10 +647,10 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
 {
     MagicTarget* ptarget = 0;
     MagicItem* pspell = pCurrentSpell;
-    Actor* pcaster = GetCasterAsActor();
-    if (pcaster)
+    Actor* pcasterActor = GetCasterAsActor();
+    if (pcasterActor)
     {
-        if (pcaster == TESObjectREFR::pPlayerRefr && GetMagicNode())
+        if (pcasterActor == TESObjectREFR::pPlayerRefr && GetMagicNode())
         {
             Actor* pactor = 0;
             if (pspell && pspell->GetDelivery() == MagicSystem::TARGET_ACTOR)
@@ -670,7 +670,7 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
                 NiPoint3 startPos = GetMagicNode()->m_kWorld.m_Translate + NiTransform_PlayerAdjust;
                 float flength = pspell ? pspell->GetRange() : 0.0f;
                 BGSObjectInstance spellInstance(pspell, 0);
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_SPELL_RANGE, pcaster, &spellInstance, &flength);
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_SPELL_RANGE, pcasterActor, &spellInstance, &flength);
                 if (!(flength > 0.0f))
                     flength = 5000.0f;
                 else
@@ -737,9 +737,9 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
                 }
             }
         }
-        else if (pcaster->pCombatController)
+        else if (pcasterActor->pCombatController)
         {
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sptarget(pcaster->pCombatController->GetAimTarget(GetAimTargetID()));
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sptarget(pcasterActor->pCombatController->GetAimTarget(GetAimTargetID()));
             if (sptarget)
             {
                 Actor* ptargetActor = sptarget;

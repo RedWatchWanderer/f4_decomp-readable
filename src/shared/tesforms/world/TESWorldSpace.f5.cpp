@@ -377,9 +377,9 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* apRef)
         short scelly = static_cast<short>(Floor(location.y) >> 12);
 
         for (short sx = sminx; sx <= smaxx; ++sx) {
-            for (short sy = sminy; sy <= smaxy; ++sy) {
-                if ((sx != scellx || sy != scelly) && MultiBoundMarkerData::MultiBoundIntersectsCell(ahRef, sx, sy)) {
-                    unsigned int ikey = (sx << 16) | static_cast<unsigned short>(sy);
+            for (short iy = sminy; iy <= smaxy; ++iy) {
+                if ((sx != scellx || iy != scelly) && MultiBoundMarkerData::MultiBoundIntersectsCell(ahRef, sx, iy)) {
+                    unsigned int ikey = (sx << 16) | static_cast<unsigned short>(iy);
                     BSSimpleList<TESObjectREFR*>* preflist = 0;
                     if (!OverlappedMultiboundMap.GetAt(ikey, preflist) || !preflist) {
                         preflist = new RefList;

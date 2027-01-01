@@ -26,12 +26,12 @@ extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
 struct Instance { void* pMod; };
 void BGSMod_Attachment_Instance_Init(Instance* self, void* apOwner)
 {
-    uint32_t v = *(uint32_t*)self;
-    if (!v || !apOwner)
+    uint32_t itempInt = *(uint32_t*)self;
+    if (!itempInt || !apOwner)
         return;
     uint64_t a = TESForm_GetFile(apOwner, -1);
-    TESForm_AddCompileIndex(&v, a);
-    TESForm* f = TESForm_GetFormByNumericID(v);
+    TESForm_AddCompileIndex(&itempInt, a);
+    TESForm* f = TESForm_GetFormByNumericID(itempInt);
     self->pMod = dynamic_cast<BGSMod::Attachment::Mod*>(f);
     if (!self->pMod)
         self->pMod = nullptr;
@@ -1536,9 +1536,9 @@ struct SearchValue
 
 int Find_BSTTuple_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
-    uint32_t count = object->count;
+    uint32_t isize = object->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; startIndex < isize; ++startIndex)
     {
         if (result != -1)
             break;
@@ -3394,12 +3394,12 @@ uint32_t BSTArray_unsigned_int_BSScrapArrayAllocator_Add(Outer* self, uint32_t* 
 {
     uint32_t count = self->uiAllocSize;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> f((BSScrapArrayAllocator*)self);
-    uint32_t idx = self->array.AddUninitialized(f, count, 4);
-    if (idx != 0xFFFFFFFFu) {
-        uint32_t* slot = &((uint32_t*)self->pBuffer)[idx];
+    uint32_t iindex = self->array.AddUninitialized(f, count, 4);
+    if (iindex != 0xFFFFFFFFu) {
+        uint32_t* slot = &((uint32_t*)self->pBuffer)[iindex];
         if (slot) *slot = *value;
     }
-    return idx;
+    return iindex;
 }
 
 // @f4 0x14004e070  bscore/BSTArray.inl:584
@@ -3413,14 +3413,14 @@ struct ScrapArray {
 uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container
 
@@ -3691,9 +3691,9 @@ void BSTObjectArena_Clear_Instance(BSTObjectArena* arena, bool abFreeMemory)
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -4045,10 +4045,10 @@ void* PoolAlloc(BSTObjectArena* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x10;
-    return result;
+    pool->pCurrAddPos = presult + 0x10;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_Instance
 
@@ -4109,16 +4109,16 @@ class BSTDataBuffer {
 template <>
 char* BSTDataBuffer<2, BSDataBufferHeapAllocator>::_AllocateBlock(unsigned char aucID, unsigned int auiSize)
 {
-    unsigned int offset;
+    unsigned int uioffset;
     // The existing-ID lookup does not prevent allocation in the release build.
-    FindBlock(aucID, offset);
-    Block* block = FindBlock(unused, offset);
+    FindBlock(aucID, uioffset);
+    Block* pb = FindBlock(unused, uioffset);
     char* result = 0;
-    if (block) {
-        result = pBuffer + offset;
+    if (pb) {
+        result = pBuffer + uioffset;
         if (result + auiSize <= reinterpret_cast<char*>(Blocks())) {
-            block->size = auiSize;
-            block->id = aucID;
+            pb->size = auiSize;
+            pb->id = aucID;
         } else {
             result = 0;
         }

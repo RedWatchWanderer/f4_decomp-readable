@@ -261,18 +261,18 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData
     }
     if (!abStillLoading)
       pRef->iFormFlags &= ~0x200000;
-    Actor *pActor = pRef->cFormType == 0x41 ? static_cast<Actor *>(pRef) : 0;
-    if (pActor) {
-      if (pActor->GetFlag(11) || pActor->GetFlag(5)) {
+    Actor *pactor = pRef->cFormType == 0x41 ? static_cast<Actor *>(pRef) : 0;
+    if (pactor) {
+      if (pactor->GetFlag(11) || pactor->GetFlag(5)) {
         ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        pLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
-        pActor->ResetProcess(false, true);
-        AIProcess *pProcess = pActor->currentProcess;
-        pActor->currentProcess = 0;
-        delete pProcess;
-      } else if (!pActor->currentProcess) {
-        pActor->currentProcess = new AIProcess;
-        BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(pActor);
+        pLists->RemoveReference(pactor->GetActorHandle(), pactor->GetCurrentProcessType());
+        pactor->ResetProcess(false, true);
+        AIProcess *pprocess = pactor->currentProcess;
+        pactor->currentProcess = 0;
+        delete pprocess;
+      } else if (!pactor->currentProcess) {
+        pactor->currentProcess = new AIProcess;
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(pactor);
       }
     }
   } else {

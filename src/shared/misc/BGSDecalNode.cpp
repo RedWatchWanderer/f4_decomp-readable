@@ -517,8 +517,8 @@ unsigned int BGSDecalNode::GetOldestSkinnedDecalCreationFrameIndex(unsigned int&
     {
         for (unsigned int i = 0; i < DecalA.size; ++i)
         {
-            BSTempEffect* pDecal = DecalA[i];
-            if (pDecal && pDecal->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI && !pDecal->bInterfaceEffect)
+            BSTempEffect* effect = DecalA[i];
+            if (effect && effect->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI && !effect->bInterfaceEffect)
             {
                 if (DecalCreationFrameA[i] < arCreationFrame)
                 {
@@ -816,11 +816,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect(RefArray* array, RefCounted* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(item);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x14018b190  gamebryo/corelibs/nimain/NiAVObject.h:63
@@ -915,9 +915,9 @@ uint32_t UintArray::Add(uint32_t&& amValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
-    new (&static_cast<uint32_t*>(data)[index]) uint32_t(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
+    new (&static_cast<uint32_t*>(data)[iindex]) uint32_t(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_BGSDecalNode
 

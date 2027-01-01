@@ -346,17 +346,17 @@ bool ModManager::InstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
 
         for (BSTArrayIterator<BSFixedString> itFile = pluginFiles.begin(); canInstallMod && itFile != pluginFiles.end(); ++itFile)
         {
-            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(*itFile);
-            if (!pFile)
+            TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(*itFile);
+            if (!pfile)
             {
                 BSStaticStringT<260> strPath;
                 strPath.SPrintF("%sdata/", BSGameDataSystemUtility::QInstance().cModsStagingDirectory);
-                pFile = new TESFile(strPath, *itFile, 0x4000, NiFile::READ_ONLY, 0);
-                if (pFile->IsOpen())
-                    pFile->AddToDataHandler();
+                pfile = new TESFile(strPath, *itFile, 0x4000, NiFile::READ_ONLY, 0);
+                if (pfile->IsOpen())
+                    pfile->AddToDataHandler();
             }
 
-            if (!ModManager::CanInstallPlugin(pFile))
+            if (!ModManager::CanInstallPlugin(pfile))
             {
                 canInstallMod = false;
                 BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", "$CantInstallMod_Dependency", 0, WARN_MENUS, false);

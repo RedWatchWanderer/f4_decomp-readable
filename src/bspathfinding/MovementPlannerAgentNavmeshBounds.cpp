@@ -727,13 +727,13 @@ char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(BSPathingLocation* ar
         polygons.size = 0;
     }
 
-    char result = MovementNavmeshBoundsManager_AddOperation(BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager, &spPendingObstacles);
-    if (result != 0)
+    char bret = MovementNavmeshBoundsManager_AddOperation(BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager, &spPendingObstacles);
+    if (bret != 0)
     {
         eState = OS_BUILDING;
         fTimeSinceLastRequest = 0.0f;
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_RequestObstacleSet
 
@@ -1912,14 +1912,14 @@ struct SlotSmallArray {
 // Default-constructs count slots starting at index.
 void SlotSmallArray::BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_t aiStartIndex, uint32_t aiCount) {
     ObstaclePolygon* data = (flags & 0x80000000) ? reinterpret_cast<ObstaclePolygon*>(&heapData) : heapData;
-    ObstaclePolygon* slot = &data[aiStartIndex];
+    ObstaclePolygon* ploc = &data[aiStartIndex];
     if (aiCount) {
         uint64_t remaining = aiCount;
         do {
-            if (slot) {
-                VelocityObstacle_ObstaclePolygon_ctor(slot);
+            if (ploc) {
+                VelocityObstacle_ObstaclePolygon_ctor(ploc);
             }
-            ++slot;
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -2095,10 +2095,10 @@ void* PoolAlloc(BSTObjectArena* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0xa8;
-    return result;
+    pool->pCurrAddPos = presult + 0xa8;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_ObstaclePolygon
 
@@ -2158,7 +2158,7 @@ public:
 
 // src: PC_PDB_2019 0x14254afc0
 bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             uint32_t count = size;
@@ -2170,14 +2170,14 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(aiNewSize, sizeof(Elem));
+            bres = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -2185,10 +2185,10 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     } else {
         BSTArray_ConstructDefaultItems_VelocityObstacle_672(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_VelocityObstacle
 
@@ -2215,9 +2215,9 @@ struct BSTArray {
 };
 bool BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite& arStream, BSTArray& arVal)
 {
-    unsigned int n = arVal.iSize;
-    arStream.DoWrite(n);
-    for (unsigned int i = 0; i < n; ++i) {
+    unsigned int isize = arVal.iSize;
+    arStream.DoWrite(isize);
+    for (unsigned int i = 0; i < isize; ++i) {
         VelocityObstacle::ObstaclePolygon* data = (arVal.capAndFlags & 0x80000000)
             ? (VelocityObstacle::ObstaclePolygon*)&arVal.inlineData[0]
             : arVal.heapData;

@@ -405,7 +405,7 @@ BGSTerrainChunk::BGSTerrainChunk(BGSTerrainNode* apNode, BSStream& arLoadedStrea
 {
     ++BGSTerrainChunk_iChunkCount;
     MemoryContextScope scope(0x52);
-    NiObject* pObject = arLoadedStream.GetObjectAt(0);
+    NiObject* pobj = arLoadedStream.GetObjectAt(0);
     // Q14: the three function-local statics (chunkname, landname, watername) written out by hand, because the shared
     // symbol map has no names for them or their guard yet
     if (!(S19_BGSTerrainChunk & 1)) {
@@ -423,17 +423,17 @@ BGSTerrainChunk::BGSTerrainChunk(BGSTerrainNode* apNode, BSStream& arLoadedStrea
         new (&watername) BSFixedString("water");
         atexit(atexit_BGSTerrainChunk_BGSTerrainChunk_watername);
     }
-    if (pObject->IsNiNode()) {
+    if (pobj->IsNiNode()) {
         spNode = static_cast<BSMultiBoundNode*>(arLoadedStream.GetObjectAt(0));
         spNode->SetLocalTranslate(NiPoint3(static_cast<float>(aiCellX << 12), static_cast<float>(aiCellY << 12), 0.0f));
         spNode->SetCullingMode(1);
         if (spNode->GetName() == chunkname) {
             for (uint32_t i = 0; i < spNode->GetArrayCount(); ++i) {
-                BSGeometry* pGeometry = spNode->GetAt(i)->IsGeometry();
+                BSGeometry* pgeom = spNode->GetAt(i)->IsGeometry();
                 BSMultiBoundNode* pMultiBound = spNode->GetAt(i)->IsMultiBoundNode();
-                const BSFixedString& name = pGeometry ? pGeometry->GetName() : pMultiBound->GetName();
+                const BSFixedString& name = pgeom ? pgeom->GetName() : pMultiBound->GetName();
                 if (name == landname)
-                    spLandMesh = pGeometry;
+                    spLandMesh = pgeom;
                 else if (name == watername)
                     spWaterNode = pMultiBound;
             }
@@ -1398,26 +1398,26 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1407bec40
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(this, &pdead);
-            if (pReq) {
-                pResult = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, pReq, arArgsResult);
-                if (pReq == pLowest) {
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(this, &pdead);
+            if (preq) {
+                pentry = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, preq, arArgsResult);
+                if (preq == pLowest) {
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
-                    if (pReq->GetRight()) {
-                        next = pReq->pRight;
+                    if (preq->GetRight()) {
+                        next = preq->pRight;
                         while (next->HasLeft()) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = pReq->GetParent();
+                        StreamRequest* parent = preq->GetParent();
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
@@ -1429,20 +1429,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSTerrainChunk(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSTerrainChunk(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -1544,19 +1544,19 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pentry = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, pReq, arArgsResult);
-                if (pReq == pLowest) {
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, preq, arArgsResult);
+                if (preq == pLowest) {
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
-                    if (pReq->GetRight()) {
-                        next = pReq->pRight;
+                    if (preq->GetRight()) {
+                        next = preq->pRight;
                         while (next->HasLeft()) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = pReq->GetParent();
+                        StreamRequest* parent = preq->GetParent();
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
@@ -1568,14 +1568,14 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSTerrainChunk(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSTerrainChunk(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
     } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead));

@@ -100,14 +100,14 @@ void IOManager::ProcessQueue::RemoveAll() {
     {
       QueueGuard guard(Lock);
       for (unsigned int i = 0; i < 6; ++i) {
-        unsigned int uiIndex = IndexQueueA[i][0];
-        while (uiIndex != 0xffffffff) {
-          unsigned int uiCurrent = uiIndex;
-          uiIndex = LinkA[uiCurrent];
-          IOTask *pTask = TaskA[uiCurrent];
-          if (pTask) {
+        unsigned int uiindex = IndexQueueA[i][0];
+        while (uiindex != 0xffffffff) {
+          unsigned int uiCurrent = uiindex;
+          uiindex = LinkA[uiCurrent];
+          IOTask *ptask = TaskA[uiCurrent];
+          if (ptask) {
             TaskA[uiCurrent] = 0;
-            pTask->DecRef();
+            ptask->DecRef();
           }
           _InterlockedDecrement((long *)&uiCount);
         }
@@ -291,15 +291,15 @@ void IOManager::CancelTask(IOTask *apTask, void *apTaskOwner) {
   SpinWait spin;
   BSTaskThread_sDoPauseSleep = false;
   for (;;) {
-    BS_TASK_STATE state = apTask->eState;
-    switch (state) {
+    BS_TASK_STATE estate = apTask->eState;
+    switch (estate) {
     case 0:
-      if (_InterlockedCompareExchange(reinterpret_cast<long *>(&apTask->eState), 6, state) != state)
+      if (_InterlockedCompareExchange(reinterpret_cast<long *>(&apTask->eState), 6, estate) != estate)
         continue;
-      apTask->Cancel(state, apTaskOwner);
+      apTask->Cancel(estate, apTaskOwner);
       break;
     case 1:
-      if (_InterlockedCompareExchange(reinterpret_cast<long *>(&apTask->eState), 6, state) != state)
+      if (_InterlockedCompareExchange(reinterpret_cast<long *>(&apTask->eState), 6, estate) != estate)
         continue;
       if (UnscheduleTask(apTask)) {
         unsigned bucket = (unsigned)(apTask->iKey >> 56) * 5 + (unsigned char)(apTask->iKey >> 48);
@@ -307,7 +307,7 @@ void IOManager::CancelTask(IOTask *apTask, void *apTaskOwner) {
         _InterlockedDecrement(&uiBucketCountTotal);
         _InterlockedDecrement(&uiQueuedCount);
       }
-      apTask->Cancel(state, apTaskOwner);
+      apTask->Cancel(estate, apTaskOwner);
       break;
     case 2:
     case 3:
@@ -318,9 +318,9 @@ void IOManager::CancelTask(IOTask *apTask, void *apTaskOwner) {
       continue;
     }
     case 5:
-      if (_InterlockedCompareExchange(reinterpret_cast<long *>(&apTask->eState), 6, state) != state)
+      if (_InterlockedCompareExchange(reinterpret_cast<long *>(&apTask->eState), 6, estate) != estate)
         continue;
-      apTask->Cancel(state, apTaskOwner);
+      apTask->Cancel(estate, apTaskOwner);
       break;
     case 6:
     case 7:
@@ -1193,40 +1193,40 @@ void IOManager::OnProcessSystemTasks()
     CriticalSectionGuard guard(&SystemTaskProt);
 
     IOSystemTask* current = pSystemTasks;
-    IOSystemTask* sentinel = current;
+    IOSystemTask* ptrm = current;
 
     while (current != 0)
     {
-        IOSystemTask* next = current->pRight;
+        IOSystemTask* pright = current->pRight;
         if (current->Run())
         {
-            IOSystemTask* removed = current;
-            if (next == current)
+            IOSystemTask* ptoFree = current;
+            if (pright == current)
             {
                 current = 0;
                 pSystemTasks = 0;
             }
             else
             {
-                next->pLeft = current->pLeft;
-                if (current == sentinel)
-                    sentinel = next;
-                current->pLeft->pRight = next;
-                current = next;
+                pright->pLeft = current->pLeft;
+                if (current == ptrm)
+                    ptrm = pright;
+                current->pLeft->pRight = pright;
+                current = pright;
             }
-            removed->pRight = 0;
-            removed->pLeft = 0;
-            if (_InterlockedDecrement(&removed->uiRefCount) == 0)
-                removed->unk00(1);
+            ptoFree->pRight = 0;
+            ptoFree->pLeft = 0;
+            if (_InterlockedDecrement(&ptoFree->uiRefCount) == 0)
+                ptoFree->unk00(1);
         }
         else
         {
-            if (next == sentinel)
+            if (pright == ptrm)
             {
-                pSystemTasks = sentinel;
+                pSystemTasks = ptrm;
                 break;
             }
-            current = next;
+            current = pright;
         }
     }
 }
@@ -1462,19 +1462,19 @@ unsigned IOManagerThread::ThreadProc() {
                 pOwner->CancelTask(task.ptr);
             } else {
                 unsigned __int64 limit = key;
-                bool processResources = true;
+                bool brunResources = true;
                 if (static_cast<unsigned char>(key >> 48) == 0) {
-                    processResources = (key >> 56) > 0;
-                    limit -= static_cast<unsigned __int64>(processResources) << 56;
+                    brunResources = (key >> 56) > 0;
+                    limit -= static_cast<unsigned __int64>(brunResources) << 56;
                 }
                 if (previous == key)
                     limit |= 0xff000000000000ULL;
-                if (!(processResources && pOwner->OnProcessResources(limit))) {
+                if (!(brunResources && pOwner->OnProcessResources(limit))) {
                     if (task.ptr->eState == Canceled) {
                         pOwner->CancelTask(task.ptr);
                     } else {
-                        unsigned __int64 pause = PauseResumeRequest;
-                        if (task.ptr->bPausable && unsigned(pause) != unsigned(pause >> 32)) {
+                        unsigned __int64 pauseResume = PauseResumeRequest;
+                        if (task.ptr->bPausable && unsigned(pauseResume) != unsigned(pauseResume >> 32)) {
                             lower = key + 1;
                         } else if (task.ptr->ChangeState(Queued, Running)) {
                             if (task.ptr->TryCompleteTask())

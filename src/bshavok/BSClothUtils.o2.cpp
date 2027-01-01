@@ -32,9 +32,9 @@ uint32_t BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add(ScrapPointerArray*
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + index) void*(amValue);
-    return index;
+    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + iindex) void*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add
 

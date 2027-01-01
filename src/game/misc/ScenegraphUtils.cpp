@@ -175,16 +175,16 @@ bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom
     if (pfromNode && ptoNode) {
         if (auiChildIndex == (unsigned int)-1) {
             for (unsigned int ui = 0; ui < pfromNode->m_usSize; ++ui) {
-                NiAVObject* pChild = pfromNode->m_kChildren_m_pBase[ui];
-                if (pChild) {
-                    ptoNode->AttachChild(pChild, true);
+                NiAVObject* pchild = pfromNode->m_kChildren_m_pBase[ui];
+                if (pchild) {
+                    ptoNode->AttachChild(pchild, true);
                     bret = true;
                 }
             }
         } else if (auiChildIndex < pfromNode->m_usSize) {
-            NiAVObject* pChild = pfromNode->m_kChildren_m_pBase[auiChildIndex];
-            if (pChild) {
-                ptoNode->AttachChild(pChild, true);
+            NiAVObject* pchild = pfromNode->m_kChildren_m_pBase[auiChildIndex];
+            if (pchild) {
+                ptoNode->AttachChild(pchild, true);
                 bret = true;
             }
         }
@@ -440,12 +440,12 @@ namespace BSVisit
                 econtrol = kContinue;
             else
             {
-                NiNode* pNode = apAVObject->IsNode();
-                if (pNode)
+                NiNode* pnode = apAVObject->IsNode();
+                if (pnode)
                 {
-                    const unsigned int icount = pNode->GetArrayCount();
+                    const unsigned int icount = pnode->GetArrayCount();
                     for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
-                        econtrol = TraverseScenegraphAVObjects(pNode->GetAt(i), visitor);
+                        econtrol = TraverseScenegraphAVObjects(pnode->GetAt(i), visitor);
                 }
             }
         }

@@ -246,10 +246,10 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR *apAnimRef, bool abOpen) {
     TESObjectREFR_Events::SendOpenCloseEvent(Resolve(apAnimRef->GetHandle()),
                                              hcloserref.Get(), false);
     if (apAnimRef->Get3D()) {
-      NiTimeController *controller =
+      NiTimeController *pautoclose =
           apAnimRef->Get3D()->GetController(&BSAutoCloseController_ms_RTTI);
-      if (controller)
-        apAnimRef->Get3D()->RemoveController(controller);
+      if (pautoclose)
+        apAnimRef->Get3D()->RemoveController(pautoclose);
     }
   }
 }
@@ -779,8 +779,8 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
     if (!apRef) {
         return;
     }
-    BGSOpenCloseForm* pForm = GetAsOpenCloseForm(apRef->data.objectReference);
-    if (!pForm) {
+    BGSOpenCloseForm* pocform = GetAsOpenCloseForm(apRef->data.objectReference);
+    if (!pocform) {
         return;
     }
     if (abOpen) {
@@ -798,7 +798,7 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
         pOpenSeq = nullptr;
         pCloseSeq = nullptr;
     }
-    bool bHasGraph = false;
+    bool bhasGraphMgr = false;
     if (pOpenSeq && pCloseSeq) {
         NiControllerSequence* pPlaySeq;
         NiControllerSequence* pOtherSeq;
@@ -806,17 +806,17 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
             pPlaySeq = pOpenSeq;
             pOtherSeq = pCloseSeq;
             NiPointer<TESObjectREFR> spactionref = GetRefFromHandle(apRef->spExtraList->GetOpenCloseActivateRef());
-            pForm->HandleOpenStart(apRef, spactionref, abSnap);
+            pocform->HandleOpenStart(apRef, spactionref, abSnap);
         } else {
             pPlaySeq = pCloseSeq;
             pOtherSeq = pOpenSeq;
             NiPointer<TESObjectREFR> spactionref = GetRefFromHandle(apRef->spExtraList->GetOpenCloseActivateRef());
-            pForm->HandleCloseStart(apRef, spactionref, abSnap);
+            pocform->HandleCloseStart(apRef, spactionref, abSnap);
         }
         PlayOpenCloseAnimHelper(apRef, pManager, pPlaySeq, pOtherSeq, abSnap);
     } else {
-        bHasGraph = apRef->HasAnimationGraphManager();
-        if (bHasGraph == true) {
+        bhasGraphMgr = apRef->HasAnimationGraphManager();
+        if (bhasGraphMgr == true) {
             AttemptOpenCloseAnimation(apRef, abOpen);
         } else {
             if (abOpen) {
@@ -826,13 +826,13 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
             }
         }
     }
-    if (abSnap && !bHasGraph) {
+    if (abSnap && !bhasGraphMgr) {
         {
             NiPointer<TESObjectREFR> spactionref = GetRefFromHandle(apRef->spExtraList->GetOpenCloseActivateRef());
             if (abOpen) {
-                pForm->HandleOpenFinish(apRef, spactionref);
+                pocform->HandleOpenFinish(apRef, spactionref);
             } else {
-                pForm->HandleCloseFinish(apRef, spactionref);
+                pocform->HandleCloseFinish(apRef, spactionref);
             }
         }
         apRef->spExtraList->SetOpenCloseActivateRef(BSUntypedPointerHandle_21_5_hNull);

@@ -835,8 +835,8 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     NiColorA* pColors = static_cast<NiColorA*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(4000 * sizeof(NiColorA), 8));
     unsigned short* pIndices = static_cast<unsigned short*>(MemoryManager::Instance().Allocate(6000 * sizeof(unsigned short), 0, false));
 
-    const float fBoxSize = (float)QDataU(kBoxSize);
-    const float fStep = fBoxSize * (1.0f / 9.0f);
+    const float fcubesize = (float)QDataU(kBoxSize);
+    const float fstepscale = fcubesize * (1.0f / 9.0f);
     const NiPoint2 koffsetbase[4] =
     {
         NiPoint2(QDataF(kHalfWidth), QDataF(kHalfHeight)),
@@ -845,7 +845,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
         NiPoint2(-QDataF(kHalfWidth), QDataF(kHalfHeight))
     };
     const unsigned int uiCellCount = QDataU(kCellCountV) * QDataU(kCellCountU);
-    const float fHeightRange = QDataF(kMaxHeight) - QDataF(kMinHeight);
+    const float foffsetrange = QDataF(kMaxHeight) - QDataF(kMinHeight);
     const float fInvCellV = 1.0f / (float)QDataU(kCellCountV);
     const float fInvCellU = 1.0f / (float)QDataU(kCellCountU);
     const NiPoint2 ktexcoord[4] =
@@ -855,43 +855,43 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
         NiPoint2(0.0f, 0.0f),
         NiPoint2(0.0f, fInvCellU)
     };
-    const float fHalfStep = fStep * 0.5f;
+    const float fHalfStep = fstepscale * 0.5f;
     NiPoint2 krot[2];
 
     for (unsigned int i = 0; i < 10; ++i)
     {
-        for (unsigned int j = 0; j < 10; ++j)
+        for (unsigned int uiy = 0; uiy < 10; ++uiy)
         {
             for (unsigned int k = 0; k < 10; ++k)
             {
-                const unsigned short usVertex = (unsigned short)(((i * 10 + j) * 10 + k) * 4);
-                const unsigned int uiTriIndex = ((i * 10 + j) * 10 + k) * 6;
+                const unsigned short usVertex = (unsigned short)(((i * 10 + uiy) * 10 + k) * 4);
+                const unsigned int uiTriIndex = ((i * 10 + uiy) * 10 + k) * 6;
 
-                NiPoint3 position((float)i * fStep + fBoxSize, (float)j * fStep + fBoxSize, (float)k * fStep + fBoxSize);
+                NiPoint3 position((float)i * fstepscale + fcubesize, (float)uiy * fstepscale + fcubesize, (float)k * fstepscale + fcubesize);
                 position.x += BSRandom::FloatNeg1To1() * fHalfStep;
                 position.y += BSRandom::FloatNeg1To1() * fHalfStep;
                 position.z += BSRandom::FloatNeg1To1() * fHalfStep;
-                if (i == 0 || i == 9 || j == 0 || j == 9 || k == 0 || k == 9)
+                if (i == 0 || i == 9 || uiy == 0 || uiy == 9 || k == 0 || k == 9)
                 {
-                    position.x = fmodf(position.x, fBoxSize) + fBoxSize;
-                    position.y = fmodf(position.y, fBoxSize) + fBoxSize;
-                    position.z = fmodf(position.z, fBoxSize) + fBoxSize;
+                    position.x = fmodf(position.x, fcubesize) + fcubesize;
+                    position.y = fmodf(position.y, fcubesize) + fcubesize;
+                    position.z = fmodf(position.z, fcubesize) + fcubesize;
                 }
 
-                const float fAngle = (BSRandom::Float0To1() - 0.5f) * QDataF(kRotationSpread) * DEG_TO_RAD_BGSShaderParticleGeometryData;
-                const float fCos = cosf(fAngle);
-                const float fSin = sinf(fAngle);
+                const float fpartrot = (BSRandom::Float0To1() - 0.5f) * QDataF(kRotationSpread) * DEG_TO_RAD_BGSShaderParticleGeometryData;
+                const float fCos = cosf(fpartrot);
+                const float fSin = sinf(fpartrot);
                 krot[0] = NiPoint2(fCos, fSin);
                 krot[1] = NiPoint2(-fSin, fCos);
 
-                const float fHeight = BSRandom::Float0To1() * fHeightRange;
+                const float fparticleoffset = BSRandom::Float0To1() * foffsetrange;
                 NiPoint2 kScaled0 = NiPoint2_UNIT_X;
-                kScaled0.x *= fHeight;
-                kScaled0.y *= fHeight;
+                kScaled0.x *= fparticleoffset;
+                kScaled0.y *= fparticleoffset;
                 const float fWindX = krot[0].x * kScaled0.x + krot[0].y * kScaled0.y;
                 NiPoint2 kScaled1 = NiPoint2_UNIT_X;
-                kScaled1.x *= fHeight;
-                kScaled1.y *= fHeight;
+                kScaled1.x *= fparticleoffset;
+                kScaled1.y *= fparticleoffset;
                 const float fWindY = krot[1].x * kScaled1.x + krot[1].y * kScaled1.y;
 
                 const unsigned int uiRandom = BSRandom::UnsignedInt(0, uiCellCount);
@@ -963,11 +963,11 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     pEmitter->kWindVelocity = kWind * afWindMagnitude;
     pEmitter->kGravityVelocity = NiPoint3(0.0f, 0.0f, -QDataF(kGravity));
     pEmitter->fRotationVelocity = DEG_TO_RAD_BGSShaderParticleGeometryData * QDataF(kRotationVelocity);
-    pEmitter->fEnvCubeSize = fBoxSize;
+    pEmitter->fEnvCubeSize = fcubesize;
     for (unsigned int i = 0; i < 40; ++i)
     {
         NiPoint3& kOffset = pEmitter->pInstanceOffset[i];
-        kOffset = NiPoint3(BSRandom::Float0To1() * fBoxSize, BSRandom::Float0To1() * fBoxSize, BSRandom::Float0To1() * fBoxSize);
+        kOffset = NiPoint3(BSRandom::Float0To1() * fcubesize, BSRandom::Float0To1() * fcubesize, BSRandom::Float0To1() * fcubesize);
     }
     pEmitter->fDensity = 0.0f;
 

@@ -402,17 +402,17 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
     if (count >= 5) {
         return;
     }
-    uint8_t found = 0;
+    uint8_t bfound = 0;
     uint32_t i = 0;
     if (count != 0) {
         do {
-            if (found != 0) {
+            if (bfound != 0) {
                 return;
             }
-            found = (self->pExtraForms[i] == value) ? 1 : 0;
+            bfound = (self->pExtraForms[i] == value) ? 1 : 0;
             ++i;
         } while (i < count);
-        if (found != 0) {
+        if (bfound != 0) {
             return;
         }
     }
@@ -643,17 +643,17 @@ void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
     if (apCopy && *apCopy)
     {
         Node* pCopyList = *apCopy;
-        void** slot = out;
+        void** ppTail = out;
         while (pCopyList)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
-            void* node = memory ? TESConditionItem_ctor(memory) : 0;
-            TESConditionItem_Copy(node, pCopyList, apOwner);
-            *slot = node;
+            void* pCondItem = memory ? TESConditionItem_ctor(memory) : 0;
+            TESConditionItem_Copy(pCondItem, pCopyList, apOwner);
+            *ppTail = pCondItem;
             pCopyList = pCopyList->pNext;
-            slot = (void**)node;
+            ppTail = (void**)pCondItem;
         }
     }
 }
@@ -695,27 +695,27 @@ void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode* apCondItem)
 {
-    ListNode* node = head->next;
-    if (node == nullptr)
+    ListNode* pitem = head->next;
+    if (pitem == nullptr)
         return;
 
     ListNode* previous = head;
     do
     {
-        if (node == apCondItem)
+        if (pitem == apCondItem)
         {
-            previous->next = node->next;
-            TESConditionItem_dtor(node);
+            previous->next = pitem->next;
+            TESConditionItem_dtor(pitem);
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)node, false);
+            MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)pitem, false);
             return;
         }
-        previous = node;
-        node = node->next;
-    } while (node != nullptr);
+        previous = pitem;
+        pitem = pitem->next;
+    } while (pitem != nullptr);
 }
 }   // namespace ns_TESCondition_RemoveConditionItem_TESConditionItem
 
@@ -1462,10 +1462,10 @@ public:
 template <class T>
 bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFunc) const
 {
-    const TESConditionItem* pItem = pHead;
+    const TESConditionItem* pitem = pHead;
     bool bretval = true;
     aParamData.bOutDispFailure = false;
-    if (pItem) {
+    if (pitem) {
         const TESQuest* pOldQuest = Script_pScopeQuest;
         Script_pScopeQuest = aParamData.pScopeQuest;
         const BGSStoryEvent* pOldEvent = Script_pScopeEvent;
@@ -1475,24 +1475,24 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFun
         const BGSPackageDataList* pOldPackageData = Script_pScopePackageDataList;
         Script_pScopePackageDataList = aParamData.pRunningPackageData;
 
-        bool bItemTrue = false;
+        bool bblockval = false;
         bool bOr = false;
         do {
             if (!bOr) {
-                bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (pItem->Data.iFlags & 1) bOr = true;
-                else bretval &= bItemTrue;
+                bblockval = arIsTrueFunc(*pitem, aParamData);
+                if (pitem->Data.iFlags & 1) bOr = true;
+                else bretval &= bblockval;
             } else {
-                if (!bItemTrue) bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (!(pItem->Data.iFlags & 1)) {
+                if (!bblockval) bblockval = arIsTrueFunc(*pitem, aParamData);
+                if (!(pitem->Data.iFlags & 1)) {
                     bOr = false;
-                    bretval &= bItemTrue;
+                    bretval &= bblockval;
                 }
             }
             if (!(bOr | bretval)) break;
-            pItem = pItem->pNext;
-        } while (pItem);
-        if (bOr) bretval &= bItemTrue;
+            pitem = pitem->pNext;
+        } while (pitem);
+        if (bOr) bretval &= bblockval;
 
         Script_pScopeQuest = pOldQuest;
         Script_pScopeEvent = pOldEvent;
@@ -1577,10 +1577,10 @@ public:
 // src: PC_PDB_2019 0x14072b810
 bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const ConditionItemIsTrueForAllButFunction& arIsTrueFunc) const
 {
-    const TESConditionItem* pItem = pHead;
+    const TESConditionItem* pitem = pHead;
     bool bretval = true;
     aParamData.bOutDispFailure = false;
-    if (pItem) {
+    if (pitem) {
         const TESQuest* pOldQuest = Script_pScopeQuest;
         Script_pScopeQuest = aParamData.pScopeQuest;
         const BGSStoryEvent* pOldEvent = Script_pScopeEvent;
@@ -1594,19 +1594,19 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const ConditionItemI
         bool bOr = false;
         do {
             if (!bOr) {
-                bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (pItem->Data.iFlags & 1) bOr = true;
+                bItemTrue = arIsTrueFunc(*pitem, aParamData);
+                if (pitem->Data.iFlags & 1) bOr = true;
                 else bretval &= bItemTrue;
             } else {
-                if (!bItemTrue) bItemTrue = arIsTrueFunc(*pItem, aParamData);
-                if (!(pItem->Data.iFlags & 1)) {
+                if (!bItemTrue) bItemTrue = arIsTrueFunc(*pitem, aParamData);
+                if (!(pitem->Data.iFlags & 1)) {
                     bOr = false;
                     bretval &= bItemTrue;
                 }
             }
             if (!(bOr | bretval)) break;
-            pItem = pItem->pNext;
-        } while (pItem);
+            pitem = pitem->pNext;
+        } while (pitem);
         if (bOr) bretval &= bItemTrue;
 
         Script_pScopeQuest = pOldQuest;

@@ -842,18 +842,18 @@ bool MarkLoadedIdleForRemoval(void* auiAnimationGraph, uint64_t auiTemplate)
 {
     ScopedMemoryContext context(0x73);
     BSReadWriteLock_LockForRead(&LoadedIdleLock);
-    bool found = false;
-    for (uint32_t i = 0; !found && i < LoadedHandleAndBindingA_iSize; ++i)
+    bool bfound = false;
+    for (uint32_t ui = 0; !bfound && ui < LoadedHandleAndBindingA_iSize; ++ui)
     {
-        Entry& entry = LoadedHandleAndBindingA[i];
+        Entry& entry = LoadedHandleAndBindingA[ui];
         if (entry.owner == auiAnimationGraph && entry.key == auiTemplate)
         {
             entry.key = 0xffffffff;
-            found = true;
+            bfound = true;
         }
     }
     BSReadWriteLock_UnlockRead(&LoadedIdleLock);
-    return found;
+    return bfound;
 }
 }   // namespace ns_MarkLoadedIdleForRemoval
 
@@ -1564,9 +1564,9 @@ void BSTArray_ConditionalRemove_lambda_669773bc(BSTArray<LoadedIdleAnimData, BST
 namespace ns_Find_LoadingIdleAnimData {
 uint32_t Find_LoadingIdleAnimData(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 16);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arArray + 16);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = aiStartIndex; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arArray + 0) + i * 40ULL;
         if (*reinterpret_cast<const uint64_t*>(p + 32) == *arValue) {
             idx = i;
@@ -2723,8 +2723,8 @@ bool LoadingHandleQueue::IsLoading(const BSFixedString& arAnimationFilename,
                                        const BSTSmartPointer_BSAnimationGraphManager& aspManager) const
 {
     bool found = false;
-    for (uint32_t index = 0; !found && index < LoadingHandleAndBindingQueue_iSize; ++index) {
-        const LoadingIdleAnimData& entry = LoadingHandleAndBindingQueue_pBuffer[index];
+    for (uint32_t ui = 0; !found && ui < LoadingHandleAndBindingQueue_iSize; ++ui) {
+        const LoadingIdleAnimData& entry = LoadingHandleAndBindingQueue_pBuffer[ui];
         found = entry.spManager.pPtr == aspManager.pPtr &&
                 entry.AnimationFilename.pData == arAnimationFilename.pData;
     }
@@ -2826,10 +2826,10 @@ struct LoadingHandleQueue
 
 void LoadingHandleQueue::PopAllForManager(const layout::BSTSmartPointer_BSAnimationGraphManager* aspManager)
 {
-    uint32_t i = 0;
-    while (i < base.size)
+    uint32_t ui = 0;
+    while (ui < base.size)
     {
-        Elem* e = &LoadingHandleAndBindingQueue_pBuffer[i];
+        Elem* e = &LoadingHandleAndBindingQueue_pBuffer[ui];
         if (e->spManager == reinterpret_cast<uint64_t>(aspManager->pPtr))
         {
             if (base.size == 1)
@@ -2849,13 +2849,13 @@ void LoadingHandleQueue::PopAllForManager(const layout::BSTSmartPointer_BSAnimat
             {
                 LoadingIdleAnimData_dtor(e);
                 BSTArrayBase* b = &base;
-                b->MoveItems(LoadingHandleAndBindingQueue_pBuffer, i, i + 1, b->size - i - 1, sizeof(Elem));
+                b->MoveItems(LoadingHandleAndBindingQueue_pBuffer, ui, ui + 1, b->size - ui - 1, sizeof(Elem));
                 --b->size;
             }
         }
         else
         {
-            ++i;
+            ++ui;
         }
     }
 }
@@ -3059,7 +3059,7 @@ struct ArrayObject {
 void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObject* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t tail = self->base.size - aiIndex - aiHowMany;
-    uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+    uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 
     Element* item = static_cast<Element*>(self->alloc.data) + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i) {
@@ -3067,7 +3067,7 @@ void BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObje
         ++item;
     }
 
-    self->base.MoveItems(self->alloc.data, aiIndex, self->base.size - moveCount, moveCount, sizeof(Element));
+    self->base.MoveItems(self->alloc.data, aiIndex, self->base.size - iitemsToMove, iitemsToMove, sizeof(Element));
     self->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_LoadedIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint
@@ -3132,7 +3132,7 @@ struct ArrayObject {
 void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObject* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t tail = self->base.size - aiIndex - aiHowMany;
-    uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+    uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
 
     Element* item = static_cast<Element*>(self->alloc.data) + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i) {
@@ -3140,7 +3140,7 @@ void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint(ArrayObj
         ++item;
     }
 
-    self->base.MoveItems(self->alloc.data, aiIndex, self->base.size - moveCount, moveCount, sizeof(Element));
+    self->base.MoveItems(self->alloc.data, aiIndex, self->base.size - iitemsToMove, iitemsToMove, sizeof(Element));
     self->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_RemoveFast_uint
@@ -3171,12 +3171,12 @@ void BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(LoadingHandleQueu
 bool LoadingHandleQueue::LoadingHandleQueue_RemoveLoadingIdle(const void* const& arAnimationFilename, const void* const& aspManager)
 {
     bool removed = false;
-    for (uint32_t index = 0; !removed && index < LoadingHandleAndBindingQueue_iSize; ++index)
+    for (uint32_t ui = 0; !removed && ui < LoadingHandleAndBindingQueue_iSize; ++ui)
     {
-        LoadingIdleAnimData& entry = LoadingHandleAndBindingQueue_pBuffer[index];
+        LoadingIdleAnimData& entry = LoadingHandleAndBindingQueue_pBuffer[ui];
         if (entry.spManager == aspManager && entry.AnimationFilename == arAnimationFilename)
         {
-            BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(this, index, 1);
+            BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Remove(this, ui, 1);
             removed = true;
         }
     }

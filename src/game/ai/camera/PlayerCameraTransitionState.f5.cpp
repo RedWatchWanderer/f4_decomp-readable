@@ -134,16 +134,16 @@ protected:
 // src: PC_PDB_2019 0x1412506c0
 void PlayerCameraTransitionState::Update(StatePtr &aspNextState) {
   CameraRoot spcameraRoot;
-  float progress = 1.0f;
+  float fprogress = 1.0f;
   if (uiDuration) {
-    progress = float(appTimer_uiLastTime - uiStartTime) / float(uiDuration);
-    if (progress > 1.0f)
-      progress = 1.0f;
-    else if (progress < 0.0f)
-      progress = 0.0f;
+    fprogress = float(appTimer_uiLastTime - uiStartTime) / float(uiDuration);
+    if (fprogress > 1.0f)
+      fprogress = 1.0f;
+    else if (fprogress < 0.0f)
+      fprogress = 0.0f;
     switch (eInterpolation) {
     case SmoothStep:
-      progress = (3.0f - 2.0f * progress) * (progress * progress);
+      fprogress = (3.0f - 2.0f * fprogress) * (fprogress * fprogress);
       break;
     default:
       break;
@@ -163,24 +163,24 @@ void PlayerCameraTransitionState::Update(StatePtr &aspNextState) {
     spEndState.pPtr->GetRotation(EndRotation);
     spEndState.pPtr->GetTranslation(EndTranslation);
     TransitionState_CorrectQuaternion(StartRotation, EndRotation);
-    if (progress == 1.0f)
+    if (fprogress == 1.0f)
       rot = EndRotation;
     else
-      rot.Slerp(progress, StartRotation, EndRotation);
+      rot.Slerp(fprogress, StartRotation, EndRotation);
     rot.ToRotation(spcameraRoot.m_pObject->m_kLocal_m_Rotate);
     NiPoint3 translation;
-    if (progress == 1.0f)
+    if (fprogress == 1.0f)
       translation = EndTranslation;
     else {
       NiPoint3 delta = EndTranslation - StartTranslation;
       float distance = delta.Normalize();
-      float step = distance * progress;
+      float step = distance * fprogress;
       translation = StartTranslation + delta * step;
     }
     spcameraRoot.m_pObject->m_kLocal_m_Translate = translation;
     CameraUpdate update;
     ProcessForwardableRequest(spcameraRoot.m_pObject, &update);
   }
-  if (progress == 1.0f)
+  if (fprogress == 1.0f)
     aspNextState = spEndState;
 }

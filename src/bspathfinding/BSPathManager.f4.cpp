@@ -444,24 +444,24 @@ bool BSPathManager::BuildPath(const BSTSmartPointer<BSPathingRequest> &aspReques
                               const BSTSmartPointer<BSActorPathingMessageQueue> &aspMessageQueue,
                               bool abQueueIfPossible) {
   MemoryContext context;
-  bool success = true;
+  bool bres = true;
   if (bDisableUnloadedPathsSC_uValue_str) {
     CellRef start(aspRequest.pPtr->Start.Location);
     BSPathingCell *goal = BSPathingLocation_GetCell(&aspRequest.pPtr->Goal.Location).pPtr;
     if (goal)
       goal->AddRef();
-    success = start.pPtr &&
+    bres = start.pPtr &&
               (start.pPtr->IsExterior() ||
                (!start.pPtr->IsExterior() && goal && goal->IsExterior()) || start.pPtr == goal);
     if (goal)
       goal->Release();
   }
 
-  if (success) {
+  if (bres) {
     if (bBackgroundPathing_uValue_str && abQueueIfPossible && !bForceImmediate &&
         !aspRequest.pPtr->SearchParameters.Test(9)) {
-      success = pImpl->BuildPath(aspRequest, aspMessageQueue);
-      if (!success) {
+      bres = pImpl->BuildPath(aspRequest, aspMessageQueue);
+      if (!bres) {
         BSActorPathingMessage message;
         message.spRequest = aspRequest;
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&message.spSolution, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->failedSolution);
@@ -478,10 +478,10 @@ bool BSPathManager::BuildPath(const BSTSmartPointer<BSPathingRequest> &aspReques
         BSAutoLock<BSSpinLock> guard(queue->MessagesALock);
         queue->MessagesA.Add(message);
       }
-      success = true;
+      bres = true;
     }
   }
-  return success;
+  return bres;
 }
 }   // namespace ns_BSPathManager_BuildPath
 
@@ -856,9 +856,9 @@ void PathingTaskData::Process() {
     } else {
         bRunning = true;
         spSolution = new BSPathingSolution;
-        bool success = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BuildPath(spRequest, spSolution);
+        bool bresult = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BuildPath(spRequest, spSolution);
         if (!bWaitingForRayCasts && !bWaitingForHavokPath) {
-            if (success) {
+            if (bresult) {
                 if (bYielding)
                     bYielding = false;
                 Report(PathFound);
@@ -1076,7 +1076,7 @@ void PathingTaskData::ProcessPhysicsPathingTask(void* apData)
         {
             BSAutoLock<BSSpinLock> lock(pTaskData->RayCastLock);
             RAYCASTPATH_RESULT eResult = (RAYCASTPATH_RESULT)1;
-            unsigned int uiRayCastIndex = 0;
+            unsigned int uiindex = 0;
             while (pTaskData->bWaitingForRayCasts && eResult != 0)
             {
                 if (BSPathManager::QInstance()->CheckUpdateTime())
@@ -1084,12 +1084,12 @@ void PathingTaskData::ProcessPhysicsPathingTask(void* apData)
 
                 BSPathingSearchRayCast rayCastSearch(BSPathManager::QInstance()->QUpdateTimeRemaining());
 
-                eResult = static_cast<BSRayCastPath**>(pTaskData->RayCastPaths.QBuffer())[uiRayCastIndex]->eResult;
+                eResult = static_cast<BSRayCastPath**>(pTaskData->RayCastPaths.QBuffer())[uiindex]->eResult;
                 if (eResult == 0)
-                    eResult = rayCastSearch.BuildPath(*static_cast<BSRayCastPathRequest**>(pTaskData->RayCastRequests.QBuffer())[uiRayCastIndex], *static_cast<BSRayCastPath**>(pTaskData->RayCastPaths.QBuffer())[uiRayCastIndex]);
+                    eResult = rayCastSearch.BuildPath(*static_cast<BSRayCastPathRequest**>(pTaskData->RayCastRequests.QBuffer())[uiindex], *static_cast<BSRayCastPath**>(pTaskData->RayCastPaths.QBuffer())[uiindex]);
 
                 bool& rbWaiting = pTaskData->bWaitingForRayCasts;
-                rbWaiting = eResult == 0 || ++uiRayCastIndex < pTaskData->RayCastRequests.size;
+                rbWaiting = eResult == 0 || ++uiindex < pTaskData->RayCastRequests.size;
             }
         }
         else
@@ -2173,7 +2173,7 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathi
     BSTSmartPointer<PathingTaskData> task;
     RAYCASTPATH_RESULT result = kRayCastPathFailed;
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RequestDataMapLock);
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(RequestDataMapLock);
         if (RequestToTaskletDataMap.GetAt(aspRequest.get(), task))
             result = task->GetRayCastPath(aStartLocation, aGoalLocation, aRetPath);
     }
@@ -2335,7 +2335,7 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointe
     BSTSmartPointer<PathingTaskData> task;
     RAYCASTPATH_RESULT result = kRayCastPathFailed;
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RequestDataMapLock);
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(RequestDataMapLock);
         if (RequestToTaskletDataMap.GetAt(aspRequest.get(), task))
             result = task->GetRayCastPathToNavmesh(aEdges, aGoalLocation, aRetPath, abStart);
     }
@@ -3209,7 +3209,7 @@ private:
 // src: PC_PDB_2019 0x1424a8170
 IPathBuilder* PathManagerImpl::GetRequestPathBuilder(const BSTSmartPointer<BSPathingRequest>& aspRequest)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RequestDataMapLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(RequestDataMapLock);
     IPathBuilder* builder = 0;
     BSTSmartPointer<PathingTaskData> task;
     if (RequestToTaskletDataMap.GetAt(aspRequest.get(), task))

@@ -155,16 +155,16 @@ TESObjectREFR *FindMagRefr(TESObjectREFR &arWorkshopItem,
   transformedAABB.m_min.sub(margin);
   bhkWorld *pw =
       arContext.pParentCell ? arContext.pParentCell->GetbhkWorld() : 0;
-  hknpBSWorld *physics = pw ? pw->spWorldNP : 0;
-  if (physics && hkAabb_isValid(&transformedAABB)) {
+  hknpBSWorld *pphysicsWorld = pw ? pw->spWorldNP : 0;
+  if (pphysicsWorld && hkAabb_isValid(&transformedAABB)) {
     hknpAabbQuery query(transformedAABB);
-    query.m_filter = physics->GetQueryFilter();
+    query.m_filter = pphysicsWorld->GetQueryFilter();
     hknpUniqueBodyIdHitCollector collector;
-    physics->queryAabb(query, &collector);
+    pphysicsWorld->queryAabb(query, &collector);
     float best = FLT_MAX;
     for (int i = 0; i < collector.m_hits.getSize(); ++i) {
       TESObjectREFR *item = TESHavokUtilities_FindBodyIdRef(
-          *physics,
+          *pphysicsWorld,
           collector.m_hits[i].m_hitBodyInfo.m_bodyId.m_serialAndIndex);
       if (item && IsWorkshopItem(*item) && !TESObjectREFR_IsSpline(item)) {
         NiTransform nitransf;

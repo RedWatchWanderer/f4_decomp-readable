@@ -528,14 +528,14 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
     unsigned int hash2;
     unsigned int hash3;
     if (!arEvt.Start) {
-        TESObjectREFR* ref = arEvt.spWorkshop;
-        if (ref) {
-            unsigned int formID = ref->iFormID;
+        TESObjectREFR* pworkshop = arEvt.spWorkshop;
+        if (pworkshop) {
+            unsigned int formID = pworkshop->iFormID;
             ScatterEntry<unsigned int, PipboyObject*>* found = WorkshopMap.Find(formID, formID, hash1);
             if (found) {
-                PipboyObject* workshop = found->value;
-                if (workshop) {
-                    PipboyArray* items = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(workshop, &PipboyWorkshopData_WorkshopDataListKeySC);
+                PipboyObject* pworkshopEntryToUpdate = found->value;
+                if (pworkshopEntryToUpdate) {
+                    PipboyArray* items = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(pworkshopEntryToUpdate, &PipboyWorkshopData_WorkshopDataListKeySC);
                     unsigned int count = PipboyArray_GetSize(items);
                     BSFixedStringCS workshopItemName;
                     for (unsigned int i = 0; i < count; ++i) {
@@ -550,14 +550,14 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
                         bool hasGetter = GetValueFunctions.GetAt(workshopItemName.pData, (unsigned long long)workshopItemName.pData, hash3, fn);
                         if (hasGetter) {
                                                         PipboyPrimitiveValue_unsigned_int* prim = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(item, &PipboyWorkshopData_ValueKeySC);
-                            unsigned int v = fn(*ref);
+                            unsigned int v = fn(*pworkshop);
                             if (prim->Value != v) {
                                 prim->Value = v;
                                 prim->OnValueChanged();
                             }
                         }
                     }
-                    UpdateWorkshopRatings(*workshop, *ref);
+                    UpdateWorkshopRatings(*pworkshopEntryToUpdate, *pworkshop);
                 }
             }
         }

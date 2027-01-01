@@ -152,16 +152,16 @@ public:
 
 bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(Actor* ref)
 {
-    bool result = false;
+    bool batLocation = false;
     if (IsValid()) {
         float dz = ref->z - z;
         if (!((dz < 0.0f ? -dz : dz) > fRadius)) {
             float dx = ref->x - x;
             float dy = ref->y - y;
-            result = dx * dx + dy * dy <= fRadius * fRadius;
+            batLocation = dx * dx + dy * dy <= fRadius * fRadius;
         }
     }
-    return result;
+    return batLocation;
 }
 
 // @f4 0x140007f10  shared/ai/BGSAIWorldLocationPointRadius.cpp:166

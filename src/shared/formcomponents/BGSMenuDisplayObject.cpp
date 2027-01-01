@@ -93,14 +93,14 @@ struct Cls_1401421a0 {
 
 extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* form)
 {
-    uint32_t index = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
-    if (index != 0) {
+    uint32_t uitempint = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
+    if (uitempint != 0) {
         void* file = TESForm_GetFile(form, -1);
-        TESForm_AddCompileIndex(&index, file);
-        void* obj = TESForm_GetFormByNumericID(index);
-        if (obj != nullptr) {
-            if (reinterpret_cast<TESForm*>(obj)->IsBoundObject()) {
-                self->pMenuDispObject = obj;
+        TESForm_AddCompileIndex(&uitempint, file);
+        void* pform = TESForm_GetFormByNumericID(uitempint);
+        if (pform != nullptr) {
+            if (reinterpret_cast<TESForm*>(pform)->IsBoundObject()) {
+                self->pMenuDispObject = pform;
                 return;
             }
         }

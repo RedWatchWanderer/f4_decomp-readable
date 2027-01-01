@@ -438,9 +438,9 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
             BSTBTreePolicy_IterateNode_lambda_0dd64cbf(foundExpansionRefrSet.root, &wrapperPtr);
 
         TESObjectCELL* cell = arContext.pParentCell;
-        bhkWorld* wrapperWorld = cell ? cell->GetbhkWorld() : nullptr;
-        hknpBSWorld* world = wrapperWorld ? wrapperWorld->spWorldNP : nullptr;
-        if (world) {
+        bhkWorld* pw = cell ? cell->GetbhkWorld() : nullptr;
+        hknpBSWorld* pphysicsWorld = pw ? pw->spWorldNP : nullptr;
+        if (pphysicsWorld) {
             const uint8_t actorReferenceForm = 0x41;
             for (int32_t outerIndex = 0; outerIndex < sgAABBA.m_size; ++outerIndex) {
                 hknpAabbQuery aabbQuery(static_cast<const hkAabb*>(sgAABBA.m_data)[outerIndex]);
@@ -459,12 +459,12 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                 };
                 void* filter;
                 {
-                    ReadAccess access(world->m_threadSafetyCheck);
-                    filter = world->m_modifierManager->m_collisionFilter;
+                    ReadAccess access(pphysicsWorld->m_threadSafetyCheck);
+                    filter = pphysicsWorld->m_modifierManager->m_collisionFilter;
                 }
                 aabbQuery.m_filter = filter;
                 hknpUniqueBodyIdHitCollector collector;
-                world->queryAabb(aabbQuery, &collector);
+                pphysicsWorld->queryAabb(aabbQuery, &collector);
 
                 // Q14: Track the byte position separately from the hit count.
                 int32_t i = 0;
@@ -474,7 +474,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         const hknpCollisionResult* hit = reinterpret_cast<const hknpCollisionResult*>(
                             reinterpret_cast<const char*>(collector.data) + byteOffset);
                         // Q14: Copy the body ID by value and keep the set key separate from the current reference.
-                        TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*world, hknpBodyId(hit->m_hitBodyInfo_m_bodyId));
+                        TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*pphysicsWorld, hknpBodyId(hit->m_hitBodyInfo_m_bodyId));
                         TESObjectREFR* curRef = prefr;
                         if (!curRef)
                             continue;
@@ -576,8 +576,8 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
     if (foundExpansionRefrSet.entryCount > 1 && refs.size > 0) {
         float centerX = lowerX + (upperX - lowerX) * 0.5f;
         float centerY = lowerY + (upperY - lowerY) * 0.5f;
-        TESObjectREFR* closest = refs.size == 1 ? *static_cast<TESObjectREFR**>(refs.data) : nullptr;
-        if (!closest) {
+        TESObjectREFR* pgroundInfoRefr = refs.size == 1 ? *static_cast<TESObjectREFR**>(refs.data) : nullptr;
+        if (!pgroundInfoRefr) {
             float best = FLT_MAX;
             auto it = refs.begin();
             const auto end = refs.end();
@@ -593,14 +593,14 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                 const float dist2 = _mm_cvtss_f32(_mm_add_ss(_mm_mul_ss(dy, dy), _mm_mul_ss(packedDelta, packedDelta)));
                 if (dist2 < best) {
                     best = dist2;
-                    closest = (*it);
+                    pgroundInfoRefr = (*it);
                 }
             }
         }
 
         __declspec(align(4)) NiPoint3 basisLoc = sprefr->data.Location;
         float basisZAngle = sprefr->data.Angle.z;
-        Workshop_CurrentPlacementItemData.Set(*closest);
+        Workshop_CurrentPlacementItemData.Set(*pgroundInfoRefr);
         PlacementVisit context = {&basisLoc, &basisZAngle};
         PlacementVisitShim visitor = {&context};
         ScrapSetNode* node = foundExpansionRefrSet.root;

@@ -246,16 +246,16 @@ bool CollectActionIdlesAndInteractionData(const TESObjectREFR &arActorC, const T
 
 // src: PC_PDB_2019 0x140199410
 bool CollectActionIdlesAndInteractionData(const TESObjectREFR &arActorC, const TESObjectREFR *apTargetRefrC, unsigned int auiAction, bool abOnlyCollectActiveRoots, BSScrapArray<InteractionData> &arIdleDataA) {
-  bool bresult = false;
+  bool breturnVal = false;
   BSScrapArray<BGSBehaviorRootData> rootDataA(16);
   BSScrapArray<CollectQualifyingIdlesHelperData> idleDataA(32);
   TESRace *prace = arActorC.GetVisualsRace();
   if (arActorC.GetBehaviorRootData(abOnlyCollectActiveRoots, rootDataA) && prace) {
     unsigned int uiRaceID = prace->formID;
     if (CollectQualifyingIdlesForBehaviors(rootDataA, uiRaceID, static_cast<DEFAULT_OBJECT>(auiAction), &arActorC, apTargetRefrC, 0, false, idleDataA))
-      bresult = CreateInteractionDataForIdles_BSScrapArray_CollectQualifyingIdlesHelperData(idleDataA, arIdleDataA);
+      breturnVal = CreateInteractionDataForIdles_BSScrapArray_CollectQualifyingIdlesHelperData(idleDataA, arIdleDataA);
   }
-  return bresult;
+  return breturnVal;
 }
 }
 }   // namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData
@@ -696,22 +696,22 @@ struct InteractionCombatDataCollectFunctor : public IAnimationEventDataForEachFu
 // src: PC_PDB_2019 0x140199fd0
 bool InteractionUtils::CollectCombatData(const TESRace& arRace, SEX aeSex, const SubgraphIdentifier& arIdentifierC, BSScrapArray<InteractionCombatData>& arCombatData)
 {
-    bool bResult = false;
+    bool breturnVal = false;
     BSScrapArray<SubgraphIdentifier> subGraphIDA(16);
     BSScrapArray<IdleRootData> rootDataA(16);
     subGraphIDA.push_back(arIdentifierC);
     if (CreateIdleRootArray(arRace, aeSex, (const Unknown_SubGraphArray&)subGraphIDA, (Unknown_RootArray&)rootDataA))
     {
         arCombatData.reserve(arCombatData.size + 32);
-        for (uint32_t i = 0; i < rootDataA.size; ++i)
+        for (uint32_t ui = 0; ui < rootDataA.size; ++ui)
         {
-            IdleRootData& rData = rootDataA[i];
+            IdleRootData& rData = rootDataA[ui];
             InteractionCombatDataCollectFunctor collectFunctor(rData.pData, arCombatData);
             AnimationEventLookupSingleton::ForEachImportantEventData(rData.strProject, collectFunctor);
-            bResult = collectFunctor.bSuccess || bResult;
+            breturnVal = collectFunctor.bSuccess || breturnVal;
         }
     }
-    return bResult;
+    return breturnVal;
 }
 }   // namespace ns_InteractionUtils_CollectCombatData_SubgraphIdentifier
 

@@ -597,10 +597,10 @@ BGSObjectInstanceT<TESObjectWEAP> TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYP
 // src: PC_PDB_2019 0x140411c00
 void TESObjectREFR::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
 {
-    bool bSaved = true;
+    bool brestoreAllowChanges = true;
     if (!abAllowChanges)
     {
-        bSaved = !BGSSaveLoadGame::GetThreadAllowChanges();
+        brestoreAllowChanges = !BGSSaveLoadGame::GetThreadAllowChanges();
         BGSSaveLoadGame::SetThreadAllowChanges(true);
     }
 
@@ -615,7 +615,7 @@ void TESObjectREFR::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
 
         if (abWeapon && !IsDead(true))
         {
-            unsigned char ucEquipCount = pNPC->data.cGearedUpWeapons;
+            unsigned char cweaponCount = pNPC->data.cGearedUpWeapons;
 
             TESObjectWEAP* pbestWeapon[12];
             float fweaponValue[12];
@@ -645,13 +645,13 @@ void TESObjectREFR::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
             {
                 TESObjectWEAP* pBest = pbestWeapon[i];
                 int iBest = i;
-                float fBest = fweaponValue[i];
+                float fcurrentValue = fweaponValue[i];
                 for (int j = 1; j <= 7; ++j)
                 {
-                    if (fweaponValue[j] > fBest)
+                    if (fweaponValue[j] > fcurrentValue)
                     {
                         iBest = j;
-                        fBest = fweaponValue[j];
+                        fcurrentValue = fweaponValue[j];
                         pBest = pbestWeapon[j];
                     }
                 }
@@ -661,11 +661,11 @@ void TESObjectREFR::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
             }
 
             if (bDisableGearedUp.uValue.b)
-                ucEquipCount = 1;
+                cweaponCount = 1;
 
             for (int i = 1; i <= 7; ++i)
             {
-                if (!ucEquipCount)
+                if (!cweaponCount)
                     break;
 
                 TESObjectWEAP* pWeapon = psortedBestWeapon[i];
@@ -695,12 +695,12 @@ for (const BGSInventoryItem::Stack* pStack = item.spStackData.pPtr; iEquipped ==
                     {
                         if (pWeapon->WeaponData.eType == WEAPON_BOW)
                         {
-                            TESAmmo* pAmmo = GetBestAmmo(&uicount);
-                            if (pAmmo)
-                                AddWornItem(pAmmo, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(), uicount, false, BGSEquipIndex_DEFAULT);
+                            TESAmmo* pammo = GetBestAmmo(&uicount);
+                            if (pammo)
+                                AddWornItem(pammo, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(), uicount, false, BGSEquipIndex_DEFAULT);
                         }
                         AddWornItem(pWeapon, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(), 1, false, BGSEquipIndex_DEFAULT);
-                        --ucEquipCount;
+                        --cweaponCount;
                     }
                 }
             }
@@ -708,5 +708,5 @@ for (const BGSInventoryItem::Stack* pStack = item.spStackData.pPtr; iEquipped ==
     }
 
     if (!abAllowChanges)
-        BGSSaveLoadGame::SetThreadAllowChanges(!bSaved);
+        BGSSaveLoadGame::SetThreadAllowChanges(!brestoreAllowChanges);
 }

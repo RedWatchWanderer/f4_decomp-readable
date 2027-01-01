@@ -542,17 +542,17 @@ bool BGSObjectInstanceExtra::RemoveModsOnLimb(Actor& arActor, const ActorValueIn
                         }
                     }
                 }
-                NiAVObject* node = 0;
+                NiAVObject* pgoreObject = 0;
                 if (root) {
-                    node = root->GetObjectByName(pbodyPart->GoreObjectName);
+                    pgoreObject = root->GetObjectByName(pbodyPart->GoreObjectName);
                 }
-                if (!node && arActor.pCurrentProcess) {
-                    node = arActor.pCurrentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data_cType));
+                if (!pgoreObject && arActor.pCurrentProcess) {
+                    pgoreObject = arActor.pCurrentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data_cType));
                 }
-                if (node) {
+                if (pgoreObject) {
                     NiTransform goreTransform;
-                    arActor.SetupDismembermentGoreTransform(*pbodyPart, *node, 0.0f, goreTransform);
-                    arActor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data_cType), node, goreTransform);
+                    arActor.SetupDismembermentGoreTransform(*pbodyPart, *pgoreObject, 0.0f, goreTransform);
+                    arActor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(pbodyPart->Data_cType), pgoreObject, goreTransform);
                 }
                 if (apModsRemoved) {
                     modsToRemoveA.CopyTo(*apModsRemoved);
@@ -875,10 +875,10 @@ inline BGSKeyword* AsKeyword(TESForm* form) {
 // src: PC_PDB_2019 0x14003d120
 bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const ActorValueInfo& arActorValue, float aOriginalCondition, float aNewCondition) {
     bool changed = false;
-    const BGSKeyword* exclusionKeyword = AsKeyword(ActorPreventSubsegmentDamage_DO_pForm);
+    const BGSKeyword* ppreventSubsegmentDamage = AsKeyword(ActorPreventSubsegmentDamage_DO_pForm);
     const BGSKeyword* pallowSubsegmentDamage = AsKeyword(ActorAllowSubsegmentDamage_DO_pForm);
     if (actor.keywords.HasKeyword(pallowSubsegmentDamage) ||
-        (!actor.ExcludesLimbDamage() && !actor.keywords.HasKeyword(exclusionKeyword))) {
+        (!actor.ExcludesLimbDamage() && !actor.keywords.HasKeyword(ppreventSubsegmentDamage))) {
         NiAVObject* const model = actor.Get3D(false);
         if (model) {
             BSScrapArray<LimbSubsegmentDamage> modData;

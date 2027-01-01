@@ -2096,10 +2096,10 @@ void HackingGame_UpdateSelectionData() {
   if (used != -1)
     return;
 
-  bool available = false;
-  for (unsigned i = 0; !available && i < HackingGame_GameWordMap_iSize; ++i)
-    available = i != HackingGame_uiPasswordIndex && !HackingGame_GameWordMap[i].removed;
-  if (!available)
+  bool bok = false;
+  for (unsigned i = 0; !bok && i < HackingGame_GameWordMap_iSize; ++i)
+    bok = i != HackingGame_uiPasswordIndex && !HackingGame_GameWordMap[i].removed;
+  if (!bok)
     return;
 
   const char *openings = "([{<";
@@ -2108,21 +2108,21 @@ void HackingGame_UpdateSelectionData() {
   if (popen) {
     char clookFor = ")]}>"[popen - openings];
     if (clookFor) {
-      unsigned end = (HackingGame_uiCurIndex / 12 + 1) * 12;
+      unsigned uistartOfNextLine = (HackingGame_uiCurIndex / 12 + 1) * 12;
       const char *data = HackingGame_strGameBoard;
       bool bcontinue = true;
-      for (unsigned next = HackingGame_uiCurIndex + 1;
-           bcontinue && HackingGame_uiBonusEndIndex == -1 && next < end; ++next) {
+      for (unsigned i = HackingGame_uiCurIndex + 1;
+           bcontinue && HackingGame_uiBonusEndIndex == -1 && i < uistartOfNextLine; ++i) {
         const char *line;
         if (data)
           line = data;
         else
           line = "";
-        char c = line[HackingGame_ConvertCharIndex(next)];
-        if (c == clookFor)
-          HackingGame_uiBonusEndIndex = next;
+        char cthisChar = line[HackingGame_ConvertCharIndex(i)];
+        if (cthisChar == clookFor)
+          HackingGame_uiBonusEndIndex = i;
         else {
-          if (!strchr("!@#$%^*()_+=-`[]{}|;':,./<>?\\\"", c))
+          if (!strchr("!@#$%^*()_+=-`[]{}|;':,./<>?\\\"", cthisChar))
             bcontinue = false;
           data = HackingGame_strGameBoard;
         }
@@ -2441,11 +2441,11 @@ int FindFormVisitor::TerminalMenu_lambda_2b4f0ff9_operator_call(Element* element
     int visit = 1;
     if (element && PipboyValue_GetId(element) == (*pmessageData)->id)
     {
-        uint32_t key = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(element, &PipboyInventoryData_HandleIDKeySC)->Value;
+        uint32_t handleID = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(element, &PipboyInventoryData_HandleIDKeySC)->Value;
         PipboyArray* entry = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(element, &PipboyInventoryData_StackIDKeySC);
         if (entry)
         {
-            TESForm** found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &key);
+            TESForm** found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &handleID);
             uint32_t uistackID = entry->Elements_pBuffer->node->Value;
             if (found && (*found)->cFormType == 0x32)
             {
@@ -2596,12 +2596,12 @@ int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObj
 {
     int status = 0;
     bool bcull = false;
-    const char* name = apObject->m_kName.QString();
+    const char* pname = apObject->m_kName.QString();
 
     for (const char** it = TerminalMenuUtils_pTerminalCullObjNames; it != TerminalMenuUtils_pTerminalCullObjNames + 2; ++it) {
-        if (BSstrempty(name))
+        if (BSstrempty(pname))
             continue;
-        bcull = BSstristr(name, *it) != 0;
+        bcull = BSstristr(pname, *it) != 0;
         if (bcull) {
             apObject->SetAppCulled(true);
 
@@ -2620,7 +2620,7 @@ int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObj
         }
     }
 
-    if (!bcull && strcmp(name, "Screen:0") == 0)
+    if (!bcull && strcmp(pname, "Screen:0") == 0)
         *self->pscreen = apObject;
     return status;
 }
@@ -2828,13 +2828,13 @@ int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) c
         uint32_t handleID = apEntry->GetPrimitiveMember<uint32_t>(PipboyInventoryData_HandleIDKeySC)->value;
         const PipboyArray* stackIndices = apEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
         if (stackIndices) {
-            const uint32_t stackIndex =
+            const uint32_t uistackID =
                 static_cast<const PipboyPrimitiveValue<uint32_t>*>(stackIndices->elements[0])->value;
-            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
-            if (item && item->pObject->cFormType == kFormTypeHolotape) {
-                const BGSInventoryItem::Stack* stack = item->GetStackAt(stackIndex);
+            const BGSInventoryItem* pinvItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
+            if (pinvItem && pinvItem->pObject->cFormType == kFormTypeHolotape) {
+                const BGSInventoryItem::Stack* stack = pinvItem->GetStackAt(uistackID);
                 if (stack) {
-                    ButtonA.Add(item->GetDisplayFullName(*stack->spExtra));
+                    ButtonA.Add(pinvItem->GetDisplayFullName(*stack->spExtra));
 
                     const uint32_t entryID = apEntry->GetId();
                     BSTArray<uint32_t, BSTArrayHeapAllocator>& entryIDs = pholotapeSelectionPostProcessor->entryIDs;
@@ -3462,24 +3462,24 @@ extern "C" void BSFixedStringCS_dtor(const BSFixedStringCS* self);
 
 void ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(BSTArray& arArray, unsigned int auiStart, unsigned int auiEnd, const Lambda& arFunctor)
 {
-    unsigned int start = auiStart * 2 + 1;
+    unsigned int uichildIndex = auiStart * 2 + 1;
     BSFixedStringCS temp;
     BSFixedStringCS_ctor_2(&temp, &arArray.pBuffer[auiStart]);
 
-    while (start < auiEnd)
+    while (uichildIndex < auiEnd)
     {
-        if (start + 1 < auiEnd)
+        if (uichildIndex + 1 < auiEnd)
         {
             BSFixedStringCS* data = arArray.pBuffer;
-            if ((int)(BSFixedStringCS_QLength(&data[start]) - BSFixedStringCS_QLength(&data[start + 1])) < 0)
-                start = start + 1;
+            if ((int)(BSFixedStringCS_QLength(&data[uichildIndex]) - BSFixedStringCS_QLength(&data[uichildIndex + 1])) < 0)
+                uichildIndex = uichildIndex + 1;
         }
-        uint32_t childLength = BSFixedStringCS_QLength(&arArray.pBuffer[start]);
+        uint32_t childLength = BSFixedStringCS_QLength(&arArray.pBuffer[uichildIndex]);
         if ((int)(childLength - BSFixedStringCS_QLength(&temp)) < 0)
             break;
-        BSFixedStringCS_operator_assign(&arArray.pBuffer[auiStart], &arArray.pBuffer[start]);
-        auiStart = start;
-        start = start * 2 + 1;
+        BSFixedStringCS_operator_assign(&arArray.pBuffer[auiStart], &arArray.pBuffer[uichildIndex]);
+        auiStart = uichildIndex;
+        uichildIndex = uichildIndex * 2 + 1;
     }
     BSFixedStringCS_operator_assign(&arArray.pBuffer[auiStart], &temp);
     BSFixedStringCS_dtor(&temp);
@@ -3527,10 +3527,10 @@ template<> template<>
 void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::ConstructItems<const BSFixedStringCS&>(
     unsigned aiStartIndex, unsigned aiCount, const BSFixedStringCS& aP0)
 {
-    BSFixedStringCS* next = static_cast<BSFixedStringCS*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next) {
-        if (next)
-            BSFixedStringCS_ctor_2(next, aP0);
+    BSFixedStringCS* ploc = static_cast<BSFixedStringCS*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc)
+            BSFixedStringCS_ctor_2(ploc, aP0);
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFixedStringCS
@@ -3554,16 +3554,16 @@ struct BSTArray_HackingGame_WordBucket
 
 void BSTArray_ConstructItems_HackingGame(BSTArray_HackingGame_WordBucket* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Entry32* entry = &owner->pBuffer[aiStartIndex];
+    Entry32* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry)
+        if (ploc)
         {
-            entry->unk00 = aP0;
-            BSTArrayHeapAllocator_ctor(&entry->unk08);
-            BSTArrayBase_ctor(&entry->unk18);
+            ploc->unk00 = aP0;
+            BSTArrayHeapAllocator_ctor(&ploc->unk08);
+            BSTArrayBase_ctor(&ploc->unk18);
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_HackingGame
@@ -3590,9 +3590,9 @@ struct SearchValue
 
 int Find_TerminalMenu(BSTArray_TerminalMenu_ListItem* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    while (aiStartIndex < count)
+    while (aiStartIndex < isize)
     {
         if (result != -1)
             break;
@@ -3621,9 +3621,9 @@ struct BSTArray_HackingGame_WordBucket
 
 int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    if (aiStartIndex < count)
+    if (aiStartIndex < isize)
     {
         do
         {
@@ -3632,7 +3632,7 @@ int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& a
             if (arArray->pBuffer[aiStartIndex].uiID == arValue)
                 result = aiStartIndex;
             ++aiStartIndex;
-        } while (aiStartIndex < count);
+        } while (aiStartIndex < isize);
     }
     return result;
 }
@@ -3711,37 +3711,37 @@ unsigned int FindFirstGreaterEqualSorted<HackingGame::WordMapping, lambda_c34bb0
     bool& arbFoundExact)
 {
     arbFoundExact = false;
-    int iResult = -1;
+    int uireturnValue = -1;
     int iLow = 0;
     unsigned int uiSize = arArray.size;
     if (!uiSize)
     {
-        iResult = iLow;
+        uireturnValue = iLow;
     }
     else
     {
         // Q14: binding inner loop bounds preserves the shrink-wrapped rbx/rdi saves and entry register allocation.
-        int iMin = iLow;
+        int ifront = iLow;
         int iMax = uiSize - 1;
-        while (iMin <= iMax && iResult == -1)
+        while (ifront <= iMax && uireturnValue == -1)
         {
-            int iMid = iMin + ((iMax - iMin) >> 1);
+            int imid = ifront + ((iMax - ifront) >> 1);
             const HackingGame::WordMapping* pBuffer = static_cast<const HackingGame::WordMapping*>(arArray.data);
-            int iCmp = arFunctor(arValue, pBuffer[static_cast<unsigned int>(iMid)]);
+            int iCmp = arFunctor(arValue, pBuffer[static_cast<unsigned int>(imid)]);
             if (iCmp > 0)
-                iMin = iMid + 1;
+                ifront = imid + 1;
             else if (iCmp < 0)
-                iMax = iMid - 1;
+                iMax = imid - 1;
             else
             {
-                iResult = iMid;
+                uireturnValue = imid;
                 arbFoundExact = true;
             }
         }
-        if (iResult == -1)
-            iResult = iMin;
+        if (uireturnValue == -1)
+            uireturnValue = ifront;
     }
-    return iResult;
+    return uireturnValue;
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_HackingGame
 
@@ -3924,14 +3924,14 @@ public:
     T* end() const { return uiSize == 0 ? NULL : (T*)Allocator::GetData() + uiSize; }
     template <class F> BSContainer::ForEachResult ForEach(F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (T* it = begin(), *last = end(); it != last; ++it)
         {
-            eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            result = functor(*it);
+            if (result != BSContainer::kContinue)
                 break;
         }
-        return eResult;
+        return result;
     }
 };
 
@@ -4285,15 +4285,15 @@ public:
 template <class T>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const T& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
         ContainerObject* pObject = pContainerObjectsA[i];
-        eResult = arFunc(pObject);
-        if (eResult != BSContainer::kContinue)
+        eresult = arFunc(pObject);
+        if (eresult != BSContainer::kContinue)
             i = uiNumContainerObjects;
     }
-    return eResult;
+    return eresult;
 }
 
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEachContainerObjectMatch>(const ForEachContainerObjectMatch&);
@@ -4357,12 +4357,12 @@ struct ContainerQuestHolotapeVisitor {
 template<>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerQuestHolotapeVisitor>(const ContainerQuestHolotapeVisitor& arFunc) {
  using namespace BSContainer;
- ForEachResult result=kContinue;
+ ForEachResult eresult=kContinue;
  for(unsigned int i=0;i<uiNumContainerObjects;++i) {
-  result=arFunc(pContainerObjectsA[i]);
-  if(result!=kContinue)i=uiNumContainerObjects;
+  eresult=arFunc(pContainerObjectsA[i]);
+  if(eresult!=kContinue)i=uiNumContainerObjects;
  }
- return result;
+ return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_4ef44d26
 
@@ -4701,16 +4701,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TerminalMenu(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -4789,16 +4789,16 @@ bool BSTScatterTableKernel_SetAt_TerminalMenu(BSTScatterTableKernel* table, BSTS
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_void_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_void_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -4861,11 +4861,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
-            if (group) {
-                unsigned int icount = group->childCount;
+            TraversalChildren* pnode = apAVObject->GetChildren();
+            if (pnode) {
+                unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
-                    TraversalNode* child = static_cast<TraversalNode*>(group->children[i]);
+                    TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
                     result = BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(child, visitor);
                 }
             }
@@ -5613,14 +5613,14 @@ struct LocalBSStringT {
 LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
-        size_t newLen = static_cast<size_t>(Length()) + addLen;
+        size_t uitotalLen = static_cast<size_t>(Length()) + addLen;
         size_t maxLen = sMaxLen;
-        if (newLen >= maxLen) {
-            BSStringT_char_21_FixedLengthMemoryManagementPol_Set(this, pString, newLen);
+        if (uitotalLen >= maxLen) {
+            BSStringT_char_21_FixedLengthMemoryManagementPol_Set(this, pString, uitotalLen);
             maxLen = sMaxLen;
             size_t cap = maxLen - 1;
-            newLen = (newLen < cap) ? newLen : cap;
-            addLen = newLen - Length();
+            uitotalLen = (uitotalLen < cap) ? uitotalLen : cap;
+            addLen = uitotalLen - Length();
         }
         if (pString) {
             uint32_t curLen = Length();
@@ -5632,8 +5632,8 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
             } else {
                 memcpy_s(dst, dstSize, apStr, addLen);
             }
-            pString[newLen] = 0;
-            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pString[uitotalLen] = 0;
+            sLen = static_cast<uint16_t>(uitotalLen <= 0xffff ? uitotalLen : 0xffff);
         } else {
             BSStringT_char_21_FixedLengthMemoryManagementPol_Set(this, apStr, 0);
         }
@@ -5887,15 +5887,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add
 
@@ -5928,15 +5928,15 @@ unsigned int BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add(BSTArray
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o08 = pThis;
-    unsigned int idx = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->iAllocSize, 0x10);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->iAllocSize, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    WordMapping* elem = pThis->pBuffer + idx;
-    if (elem) {
-        BSFixedStringCS_ctor_2(elem, amValue);
-        elem->uiPosition = amValue->uiPosition;
-        elem->bRemoved = amValue->bRemoved;
+    WordMapping* ploc = pThis->pBuffer + iindex;
+    if (ploc) {
+        BSFixedStringCS_ctor_2(ploc, amValue);
+        ploc->uiPosition = amValue->uiPosition;
+        ploc->bRemoved = amValue->bRemoved;
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add
 
@@ -5959,15 +5959,15 @@ extern "C" uint32_t BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add(BSTArray_
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t index = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->iAllocSize, 8);
+    uint32_t iindex = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->iAllocSize, 8);
     *reinterpret_cast<void**>(&functor) = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFFU) {
-        void* slot = reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(index) * 8;
+    if (iindex != 0xFFFFFFFFU) {
+        void* slot = reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(iindex) * 8;
         if (slot != nullptr) {
             BSFixedStringCS_ctor_2(slot, aValue);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Add
 
@@ -6379,9 +6379,9 @@ void BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32::Clear(bool abFr
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -6689,21 +6689,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2
 
@@ -7387,22 +7387,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_TerminalMenu() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

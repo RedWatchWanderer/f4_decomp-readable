@@ -498,12 +498,12 @@ void BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
   for (uint32_t i = 0; i < BSMultiStreamInstanceTriShape_GroupAttachQueue.base.size; ++i) {
     BSMultiStreamInstanceTriShape *pShape = BSMultiStreamInstanceTriShape_GroupAttachQueue.Data()[i].pShape;
     BSTArray<InstanceGroup *> &groups = pShape->GroupsA;
-    uint32_t uiIndex = groups.GetItemIndex(0);
-    if (uiIndex == 0xffffffff)
-      uiIndex = groups.Push(BSMultiStreamInstanceTriShape_GroupAttachQueue.Data()[i].pGroup);
+    uint32_t uiaddIndex = groups.GetItemIndex(0);
+    if (uiaddIndex == 0xffffffff)
+      uiaddIndex = groups.Push(BSMultiStreamInstanceTriShape_GroupAttachQueue.Data()[i].pGroup);
     else
-      groups.Data()[uiIndex] = BSMultiStreamInstanceTriShape_GroupAttachQueue.Data()[i].pGroup;
-    BSMultiStreamInstanceTriShape_GroupAttachQueue.Data()[i].pGroupIndices->Push(uiIndex);
+      groups.Data()[uiaddIndex] = BSMultiStreamInstanceTriShape_GroupAttachQueue.Data()[i].pGroup;
+    BSMultiStreamInstanceTriShape_GroupAttachQueue.Data()[i].pGroupIndices->Push(uiaddIndex);
     ++pShape->uiActiveGroupCount;
   }
   if (BSMultiStreamInstanceTriShape_GroupAttachQueue.Data())
@@ -1070,11 +1070,11 @@ struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocat
 uint32_t BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Add(BSMultiStreamInstanceTriShape_InstanceGroup* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSMultiStreamInstanceTriShape_InstanceGroup*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(data)[index]) BSMultiStreamInstanceTriShape_InstanceGroup*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSMultiStreamInstanceTriShape_InstanceGroup*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(data)[iindex]) BSMultiStreamInstanceTriShape_InstanceGroup*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup
 

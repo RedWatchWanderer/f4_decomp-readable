@@ -192,32 +192,32 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* apActor, float afRadius)
         return false;
 
     // Only an interior cell counts as the target's cell; outdoors its worldspace is compared instead.
-    TESWorldSpace* pTargetWorld = sptargref->GetWorldSpace();
-    TESObjectCELL* pTargetCell = sptargref->parentCell;
-    if (pTargetCell && !pTargetCell->IsInterior())
-        pTargetCell = 0;
+    TESWorldSpace* ptargworld = sptargref->GetWorldSpace();
+    TESObjectCELL* ptargintcell = sptargref->parentCell;
+    if (ptargintcell && !ptargintcell->IsInterior())
+        ptargintcell = 0;
 
     // The target must be in the location's interior cell or, outdoors, in the location's worldspace.
     // The world and the cell asked for here are those of the package's first location.
-    TESWorldSpace* pLocWorld = GetLocationWorld(apActor);
-    TESObjectCELL* pLocCell = GetLocationCell(apActor);
-    if (pLocCell && pLocCell->IsInterior()) {
-        if (pLocCell != pTargetCell)
+    TESWorldSpace* plocworld = GetLocationWorld(apActor);
+    TESObjectCELL* plocintcell = GetLocationCell(apActor);
+    if (plocintcell && plocintcell->IsInterior()) {
+        if (plocintcell != ptargintcell)
             return false;
-    } else if (pTargetCell || pLocWorld != pTargetWorld) {
+    } else if (ptargintcell || plocworld != ptargworld) {
         return false;
     }
 
     // A trigger location answers by itself.
-    PackageLocation* pSecondLoc = GetPackageSecondLocation();
+    PackageLocation* pLoc = GetPackageSecondLocation();
     bool btriggered = false;
-    if (pSecondLoc && pSecondLoc->IsRefAtLocationTrigger(apActor, sptargref, btriggered))
+    if (pLoc && pLoc->IsRefAtLocationTrigger(apActor, sptargref, btriggered))
         return btriggered;
 
     // A negative radius stands for the location's own radius, then the XY bound size of its reference, then 100 units.
     if (afRadius < 0.0f) {
         int iRadius = GetSecondLocationRadius();
-        if (!iRadius && pSecondLoc) {
+        if (!iRadius && pLoc) {
             TESObjectREFR* pRef = GetSecondLocationReference(apActor);
             if (pRef)
                 iRadius = (int)pRef->GetModelBoundSize();
@@ -593,15 +593,15 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
         // month when it falls below 1).
         if (packSched.GetPackageStartTime() + (float)packSched.GetDuration() / 60.0f > 24.0f) {
             bDayYesterday = IsitDayofTheWeek(true);
-            int iMonth = BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth() - 1;
-            if (iMonth < CALENDAR_MONTH_FIRST)
-                iMonth = CALENDAR_MONTH_LAST;
-            if (packSched.GetMonth() == iMonth)
+            int prevMonth = BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth() - 1;
+            if (prevMonth < CALENDAR_MONTH_FIRST)
+                prevMonth = CALENDAR_MONTH_LAST;
+            if (packSched.GetMonth() == prevMonth)
                 bMonthYesterday = true;
-            int iDate = BSTSingletonSDMBase_pinstanceS_Calendar->GetDay() - 1;
-            if (iDate < 1)
-                iDate = Date_GetDaysInMonth(iMonth);
-            if (packSched.GetDate() == iDate)
+            int prevDay = BSTSingletonSDMBase_pinstanceS_Calendar->GetDay() - 1;
+            if (prevDay < 1)
+                prevDay = Date_GetDaysInMonth(prevMonth);
+            if (packSched.GetDate() == prevDay)
                 overlapDay = true;
         }
 
@@ -628,9 +628,9 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
                 // pass the conditions of that package as well.
                 if (PackData.cPackType == PTYPE_CUSTOM ||
                     PackData.cPackType == PACKAGE_TYPE_PACKAGE_TEMPLATE) {
-                    TESCustomPackageData* pCustomData = static_cast<TESCustomPackageData*>(pPackData);
-                    if (pCustomData && pCustomData->pTemplateParent) {
-                        if (!pCustomData->pTemplateParent->packConditions.IsTrue(paramdata))
+                    TESCustomPackageData* pcustdata = static_cast<TESCustomPackageData*>(pPackData);
+                    if (pcustdata && pcustdata->pTemplateParent) {
+                        if (!pcustdata->pTemplateParent->packConditions.IsTrue(paramdata))
                             retVal = false;
                     }
                 }

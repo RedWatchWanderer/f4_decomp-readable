@@ -94,11 +94,11 @@ void ExtraDataList::SetCachedScale(float af3DScale, float afRefScale)
     AutoMemContext memContext(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
     if (af3DScale != 0.0f && afRefScale != 0.0f)
     {
-        ExtraCachedScale* pCachedScale = static_cast<ExtraCachedScale*>(GetExtraData(EXTRA_CACHED_SCALE));
-        if (pCachedScale)
+        ExtraCachedScale* pScale = static_cast<ExtraCachedScale*>(GetExtraData(EXTRA_CACHED_SCALE));
+        if (pScale)
         {
-            pCachedScale->f3DScale = af3DScale;
-            pCachedScale->fRefScale = afRefScale;
+            pScale->f3DScale = af3DScale;
+            pScale->fRefScale = afRefScale;
         }
         else
         {

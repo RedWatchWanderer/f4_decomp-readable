@@ -75,7 +75,7 @@ public:
 
 // src: PC_PDB_2019 0x1405769a0
 const char* InstanceDataParserFunc::GetGlobalText(const char* apSubTag, const char* apLabel) {
-    const char* pResult = nullptr;
+    const char* prettext = nullptr;
     TESForm* pForm = TESForm_GetFormByEditorID_char(apLabel);
     if (pForm && pForm->cFormType == 0xB && pTextData) {
         for (const GlobalValue& rEntry : pTextData->ValueDataA) {
@@ -91,11 +91,11 @@ const char* InstanceDataParserFunc::GetGlobalText(const char* apSubTag, const ch
                     else
                         ValueString.SPrintF("%.2f", fValue);
                 }
-                pResult = ValueString.c_str();
+                prettext = ValueString.c_str();
                 break;
             }
         }
     }
-    return pResult;
+    return prettext;
 }
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

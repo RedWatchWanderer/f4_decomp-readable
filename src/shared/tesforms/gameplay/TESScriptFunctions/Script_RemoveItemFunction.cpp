@@ -361,29 +361,29 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
         static_cast<BGSListForm*>(pform)->ForEachInList(func);
     }
 
-    Actor* actor = (apRefObject->cFormType == ACHR_ID) ? static_cast<Actor*>(apRefObject) : 0;
+    Actor* pactor = (apRefObject->cFormType == ACHR_ID) ? static_cast<Actor*>(apRefObject) : 0;
     for (TESBoundObject* item : removeA) {
-        int iActualCount = icount;
-        if (actor) {
-            float fCount = static_cast<float>(iActualCount);
+        int iremovecount = icount;
+        if (pactor) {
+            float iActualCount = static_cast<float>(iremovecount);
             ConditionCheckParams params(apRefObject);
-            GetItemCountConditionFunction(params, item, 0, fCount);
-            if (!(fCount >= static_cast<float>(iActualCount)))
-                iActualCount = static_cast<int>(fCount);
+            GetItemCountConditionFunction(params, item, 0, iActualCount);
+            if (!(iActualCount >= static_cast<float>(iremovecount)))
+                iremovecount = static_cast<int>(iActualCount);
             uint32_t uiequippedStackIdx = 0;
-            bool bequipped = actor->WearingObject(item, &uiequippedStackIdx);
+            bool bequipped = pactor->WearingObject(item, &uiequippedStackIdx);
             if (bequipped)
                 apRefObject->UnequipItem(item, 0);
-            if (iActualCount > 0) {
+            if (iremovecount > 0) {
                 if (bequipped)
-                    actor->Dispel(item, true);
-                TESObjectREFR::RemoveItemData kdata(item, iActualCount, ITEM_REMOVE_REASON_REMOVE, uiequippedStackIdx, 0, 0, 0);
-                actor->RemoveItem(kdata);
-                if (actor != TESObjectREFR::QPlayerRefr() && bequipped && actor->pCurrentProcess && actor->GetBiped())
-                    actor->pCurrentProcess->ProcessRemoveWorn(actor, false);
+                    pactor->Dispel(item, true);
+                TESObjectREFR::RemoveItemData kdata(item, iremovecount, ITEM_REMOVE_REASON_REMOVE, uiequippedStackIdx, 0, 0, 0);
+                pactor->RemoveItem(kdata);
+                if (pactor != TESObjectREFR::QPlayerRefr() && bequipped && pactor->pCurrentProcess && pactor->GetBiped())
+                    pactor->pCurrentProcess->ProcessRemoveWorn(pactor, false);
             }
         } else {
-            TESObjectREFR::RemoveItemData data(item, iActualCount);
+            TESObjectREFR::RemoveItemData data(item, iremovecount);
             apRefObject->RemoveItem(data);
         }
     }

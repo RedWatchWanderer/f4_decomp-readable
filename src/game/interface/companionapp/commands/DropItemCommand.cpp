@@ -162,9 +162,9 @@ void DropItemCommand::Init(Json::Value& arParams)
     uiItemHandleId = arParams[0u].asUInt();
     uiCount = arParams[1u].asUInt();
     uiInventoryVersion = arParams[2u].asUInt();
-    uint32_t i = 0;
-    for (; i < arParams[3u].size(); ++i) {
-        Json::Value& item = arParams[3u][i];
+    uint32_t index = 0;
+    for (; index < arParams[3u].size(); ++index) {
+        Json::Value& item = arParams[3u][index];
         StackIds.Add(item.asUInt());
     }
 }

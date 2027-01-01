@@ -422,42 +422,42 @@ float NiPoint3_GetZAngleFromVector(const FollowVector *);
 bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(MovementAgentPathFollowerStandard *query, float aSpeedToTestFor, float aYawRotationSpeedC,
                    float aRotationAccelerationC, float aMaxDecelerationC, float aMaxTurnSpeedC,
                    float aDistanceToGoalC, float *arOutSpeed) {
-  bool success;
+  bool bret;
   if (query->canSample() && query->path && query->path->CurrentPathingNodes_iSize) {
     PathFollowerStandard *follower = static_cast<PathFollowerStandard *>(query);
     float currentSpeed = follower->agent->methods->movementSpeed(follower->agent);
     if ((currentSpeed >= 5.f || aSpeedToTestFor >= 5.f) && aMaxTurnSpeedC > 0.f &&
         aMaxDecelerationC > 0.f) {
-      success = true;
+      bret = true;
 
-      float unusedTime = 0, distance = 0;
-      MovementUtils_ComputeTimeAndDistanceToStop(currentSpeed, aMaxDecelerationC, &unusedTime, &distance);
-      float minimum = follower->agent->methods->pathingRadius(follower->agent);
-      minimum = minimum > 10.f ? minimum : 10.f;
-      if (!(distance > minimum))
-        distance = minimum;
-      if (distance > aDistanceToGoalC)
-        distance = aDistanceToGoalC;
-      unsigned numSteps = static_cast<unsigned>(distance / minimum);
+      float unusedTime = 0, maxlookAheadDistance = 0;
+      MovementUtils_ComputeTimeAndDistanceToStop(currentSpeed, aMaxDecelerationC, &unusedTime, &maxlookAheadDistance);
+      float movementRadius = follower->agent->methods->pathingRadius(follower->agent);
+      movementRadius = movementRadius > 10.f ? movementRadius : 10.f;
+      if (!(maxlookAheadDistance > movementRadius))
+        maxlookAheadDistance = movementRadius;
+      if (maxlookAheadDistance > aDistanceToGoalC)
+        maxlookAheadDistance = aDistanceToGoalC;
+      unsigned numSteps = static_cast<unsigned>(maxlookAheadDistance / movementRadius);
       numSteps = numSteps < 5 ? numSteps : 5u;
       *arOutSpeed = FLT_MAX;
-      float step = distance / numSteps;
+      float step = maxlookAheadDistance / numSteps;
       float rotationSpeedChangePerStep = step / currentSpeed * aRotationAccelerationC;
-      float parameter = query->parameter;
-      for (unsigned ui = 0; ui < numSteps && success; ++ui) {
-        float forwardParameter = parameter;
+      float startParameter = query->parameter;
+      for (unsigned ui = 0; ui < numSteps && bret; ++ui) {
+        float forwardParameter = startParameter;
         FollowVector pointUnused, currentTangent;
-        success = query->path->BSPathingSolution_FindPointOnPath(parameter, step, true, &forwardParameter,
+        bret = query->path->BSPathingSolution_FindPointOnPath(startParameter, step, true, &forwardParameter,
                                              &pointUnused, 1.f) &&
-                  query->path->BSPathingSolution_FindTangentOnPath(parameter, &currentTangent) &&
+                  query->path->BSPathingSolution_FindTangentOnPath(startParameter, &currentTangent) &&
                   (currentTangent.x != 0.f || currentTangent.y != 0.f);
-        if (success) {
+        if (bret) {
           BSPathingSolution *path = query->path;
           float previous = *arOutSpeed;
           float value = path->BSPathingSolution_FindMaximumSpeedAtParameter(NiPoint3_GetZAngleFromVector(&currentTangent), forwardParameter,
                                             step, aYawRotationSpeedC, aRotationAccelerationC, aMaxTurnSpeedC);
           *arOutSpeed = value < previous ? value : previous;
-          parameter = forwardParameter;
+          startParameter = forwardParameter;
           if (aYawRotationSpeedC >= 0.f) {
             aYawRotationSpeedC -= rotationSpeedChangePerStep;
             aYawRotationSpeedC = aYawRotationSpeedC > 0.f ? aYawRotationSpeedC : 0.f;
@@ -468,10 +468,10 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(Movemen
         }
       }
     } else
-      success = false;
+      bret = false;
   } else
-    success = false;
-  return success;
+    bret = false;
+  return bret;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath
 
@@ -566,16 +566,16 @@ bool MovementAgentPathFollowerStandard::IterateOverNextNodes(IMovementQueryPathF
     {
         float fParameter = fLastParameter;
         unsigned int uiNode = (unsigned int)ceil(fParameter);
-        float fDistance = 0.0f;
+        float frunningDistance = 0.0f;
         bool bContinue = true;
         while (bContinue && uiNode < spPath->CurrentPathingNodes.iSize)
         {
             const BSPathingNode* pNode = &spPath->CurrentPathingNodes.pBuffer[uiNode];
             float fNodeParameter = (float)uiNode;
-            fDistance += spPath->ComputeDistanceBetweenParameters(fParameter, fNodeParameter);
+            frunningDistance += spPath->ComputeDistanceBetweenParameters(fParameter, fNodeParameter);
             fParameter = fNodeParameter;
             ++uiNode;
-            bContinue = arVisitor(pNode, fNodeParameter, fDistance) != 0;
+            bContinue = arVisitor(pNode, fNodeParameter, frunningDistance) != 0;
         }
     }
     return bResult;
@@ -937,16 +937,16 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsGoal(const PathFollowe
         if (spPath->BSPathingSolution_FindPointOnPath(parameter, 10.f, false, &newSplinePoint, &unusedPointOnPath, 1.f)) {
             parameter = newSplinePoint;
         } else if (endpoint.ops->get(&endpoint, goalLocation, distFromLastNodeToPointOnRadius)) {
-            float distance;
+            float lengthToGoalSqr;
             if (IMovementState_IsCharacterStateGroundBased(pMovementState)) {
                 __m128 delta = _mm_sub_ps(goalLocation.packed(), arUpdateData.packed());
                 float y = delta.m128_f32[1];
                 float x = delta.m128_f32[0];
-                distance = y * y + x * x;
+                lengthToGoalSqr = y * y + x * x;
             } else {
-                distance = distanceSquared(_mm_sub_ps(goalLocation.packed(), arUpdateData.packed()));
+                lengthToGoalSqr = distanceSquared(_mm_sub_ps(goalLocation.packed(), arUpdateData.packed()));
             }
-            if (distance < (distFromLastNodeToPointOnRadius + 10.f) * (distFromLastNodeToPointOnRadius + 10.f))
+            if (lengthToGoalSqr < (distFromLastNodeToPointOnRadius + 10.f) * (distFromLastNodeToPointOnRadius + 10.f))
                 parameter = 0.f;
         }
     }
@@ -1049,9 +1049,9 @@ bool MovementAgentPathFollowerStandard::EndIdleIsValid() {
         if (spStoredIdle->StrafingIdle) {
             IMovementQueryState *control = Query<IMovementQueryState>(IMovementQueryState_TypeString);
             if (control && !control->IsFaceTargetDone()) {
-                const BSPathingFaceTarget *target = control->GetFaceTarget();
+                const BSPathingFaceTarget *pfaceTarget = control->GetFaceTarget();
                 NiPoint3 faceTargetAngleWS;
-                BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(target, actorTransform.m_Translate, NiPoint3::ZERO,
+                BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(pfaceTarget, actorTransform.m_Translate, NiPoint3::ZERO,
                               actorTransform.m_Translate, NiPoint3::ZERO, faceTargetAngleWS, false);
                 float strafingAngleDiff = spStoredIdle->StrafingZAngle - faceTargetAngleWS.z;
                 const float pi = 3.14159265f;
@@ -1066,9 +1066,9 @@ bool MovementAgentPathFollowerStandard::EndIdleIsValid() {
             }
         } else if (spRequest) {
             float speed = IMovementState_DenormalizeSpeed(pMovementState, spRequest->Goal.fNormalizedSpeedAtGoal);
-            float squared = spStoredIdle->IdleData.MovementData.EndVelocity.SqrXYLength();
-            if ((speed < 5 && squared < fMinMoveSpeedSqrS_MovementAgentPathFollowerStandard) ||
-                (speed >= 5 && squared >= fMinMoveSpeedSqrS_MovementAgentPathFollowerStandard))
+            float fendSpeedSqrC = spStoredIdle->IdleData.MovementData.EndVelocity.SqrXYLength();
+            if ((speed < 5 && fendSpeedSqrC < fMinMoveSpeedSqrS_MovementAgentPathFollowerStandard) ||
+                (speed >= 5 && fendSpeedSqrC >= fMinMoveSpeedSqrS_MovementAgentPathFollowerStandard))
                 valid = true;
         }
     }
@@ -1452,18 +1452,18 @@ static inline float Length(__m128 displacement) {
 bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
   bool result = pRegisterInterface != 0;
   if (result) {
-    IMovementSelectIdle *select = static_cast<IMovementSelectIdle *>(
+    IMovementSelectIdle *pselectIdle = static_cast<IMovementSelectIdle *>(
         pRegisterInterface->GetInterface(IMovementSelectIdle_TypeString));
-    IMovementState *state = static_cast<IMovementState *>(
+    IMovementState *pmovementState = static_cast<IMovementState *>(
         pRegisterInterface->GetInterface(MovementManager_CurrentMovementStateInterfaceName));
-    IMovementQueryActorAvoidance *obstacles = static_cast<IMovementQueryActorAvoidance *>(
+    IMovementQueryActorAvoidance *pactorAvoidance = static_cast<IMovementQueryActorAvoidance *>(
         pRegisterInterface->GetInterface(IMovementQueryActorAvoidance_TypeString));
-    result = select && state;
+    result = pselectIdle && pmovementState;
     if (result) {
       fLastParameter = 0;
       IdleResultMovementData idleData;
       MovementCorrection correction;
-      IMovementParameters *parameters = spRequest->spDefaultParameters;
+      IMovementParameters *pparams = spRequest->spDefaultParameters;
       float fdistanceToGoal = fLastParameter < fNextActionParameter
                            ? spPath->ComputeDistanceBetweenParameters(
                                  fLastParameter, fNextActionParameter)
@@ -1471,19 +1471,19 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
       float radius = spPath->FindMinimumTurnRadius(
           fLastParameter, Length(idleData.MovementData.Translation.Vector()));
       float actorRadius = GetMovementState().DoGetMovementRadius();
-      bool tightTurn = radius <= fAvoidanceDistanceRadiusMultS_uValue_str * actorRadius;
-      bool blocked = obstacles && obstacles->HasObstacle();
+      bool bpathTooSharp = radius <= fAvoidanceDistanceRadiusMultS_uValue_str * actorRadius;
+      bool blocked = pactorAvoidance && pactorAvoidance->HasObstacle();
       float speed = 0;
-      if (!tightTurn && !blocked) {
+      if (!bpathTooSharp && !blocked) {
         const IMovementState &motion = GetMovementState();
-        speed = motion.DenormalizeSpeed(parameters->GetMaxSpeed());
+        speed = motion.DenormalizeSpeed(pparams->GetMaxSpeed());
       }
       const bool required = spRequest->bRequiresPathStartIdle;
       const bool correct = spRequest->bShouldMotionCorrectStartIdle;
       const IMovementState &motion = GetMovementState();
       bool picked = MovementSelectIdleUtils::PickPathStartIdle(
-          *state, *select, *this, speed,
-          motion.DenormalizeAcceleration(parameters->GetDeceleration()),
+          *pmovementState, *pselectIdle, *this, speed,
+          motion.DenormalizeAcceleration(pparams->GetDeceleration()),
           fdistanceToGoal, fNextActionSpeed, correct, idleData, correction, required);
       if (picked) {
         void *storage =
@@ -1595,16 +1595,16 @@ private:
 
 // src: PC_PDB_2019 0x14250a360
 float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float afParameter) const {
-    float fEndParameter = (float)(spPath->GetNumNodes() - 1);
+    float parameterToCheckAsGoal = (float)(spPath->GetNumNodes() - 1);
     if (!spPath || uiNextNodeWithAction >= spPath->GetNumNodes() - 1) {
         if (spRequest && (spRequest->ucFlags83 & 3) != 1)
-            fEndParameter = fNextActionParameter;
+            parameterToCheckAsGoal = fNextActionParameter;
     }
-    float fDistance;
-    if (fEndParameter > afParameter)
-        fDistance = spPath->ComputeDistanceBetweenParameters(afParameter, fEndParameter);
+    float fdistToGoal;
+    if (parameterToCheckAsGoal > afParameter)
+        fdistToGoal = spPath->ComputeDistanceBetweenParameters(afParameter, parameterToCheckAsGoal);
     else
-        fDistance = 0.0f;
+        fdistToGoal = 0.0f;
     if (!spPath->bIncompletePath && !spPath->bRequestGoalUnused && !((spRequest->ucFlags82 & 2) > 0) &&
         spPath->iLastLoadedVirtualNodeIndex == spPath->VirtualPathingNodes.size - 1) {
         const BSPathingNode *pLast = spPath->GetLastNode();
@@ -1613,11 +1613,11 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float afPa
         delta.y = pLast->Location.y - spRequest->StartLocation.y;
         delta.z = pLast->Location.z - spRequest->StartLocation.z;
         if (fabsf(delta.z) < spRequest->fGoalHalfHeight)
-            fDistance += sqrtf(delta.y * delta.y + delta.x * delta.x);
+            fdistToGoal += sqrtf(delta.y * delta.y + delta.x * delta.x);
         else
-            fDistance += _mm_cvtss_f32(Length3(delta.vector()));
+            fdistToGoal += _mm_cvtss_f32(Length3(delta.vector()));
     }
-    return fDistance;
+    return fdistToGoal;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_ComputeDistanceToCurrentGoal
 

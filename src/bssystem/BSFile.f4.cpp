@@ -425,11 +425,11 @@ void BSFile::CheckIsGood()
         m_bGood = true;
         if (m_uiBufferAllocSize > 0 && !m_pBuffer) {
             ScopedMemoryContext memoryContext(0xb);
-            bool bUseDefault = m_uiBufferAllocSize == 0xffffffff;
-            if (bUseDefault)
+            bool bloadCompleteFile = m_uiBufferAllocSize == 0xffffffff;
+            if (bloadCompleteFile)
                 m_uiBufferAllocSize = GetDefaultBufferSize();
             AllocateBuffer(m_uiBufferAllocSize);
-            if (bUseDefault) {
+            if (bloadCompleteFile) {
                 m_uiBufferReadSize = m_uiBufferAllocSize;
                 m_uiBufferPos = 0;
                 if (DiskRead(m_pBuffer, m_uiBufferAllocSize) != m_uiBufferAllocSize)

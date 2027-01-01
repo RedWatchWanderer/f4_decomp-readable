@@ -181,12 +181,12 @@ void BSClothUtils::ScaleSkinBones(hclClothInstance* apCloth,
     hkBitField transformsWritten;
     hkBitField transformsScalesInterested;
     for (int i = 0; i < apCloth->m_transformSets.getSize(); ++i) {
-        BSTransformSet* pSet = static_cast<BSTransformSet*>(apCloth->m_transformSets[i]);
+        BSTransformSet* ptransformSet = static_cast<BSTransformSet*>(apCloth->m_transformSets[i]);
         transformsWritten.assignAll<0>();
-        transformsWritten.setSizeAndFill(0, pSet->m_transforms.getSize(), 0);
+        transformsWritten.setSizeAndFill(0, ptransformSet->m_transforms.getSize(), 0);
 
-        const hkArray<const hclClothState*>& states = apCloth->m_clothData->m_clothStateDatas;
-        for (const hclClothState* const* it = states.begin(), * const* end = states.end(); it != end; ++it) {
+        const hkArray<const hclClothState*>& clothData = apCloth->m_clothData->m_clothStateDatas;
+        for (const hclClothState* const* it = clothData.begin(), * const* end = clothData.end(); it != end; ++it) {
             const hclClothState* pState = *it;
             for (int j = 0; j < pState->m_usedTransformSets.getSize(); ++j) {
                 if (pState->m_usedTransformSets[j].m_transformSetIndex == (hkUint32)i) {
@@ -197,15 +197,15 @@ void BSClothUtils::ScaleSkinBones(hclClothInstance* apCloth,
         }
 
         transformsScalesInterested.assignAll<0>();
-        transformsScalesInterested.setSizeAndFill(0, pSet->m_transforms.getSize(), 0);
-        for (int k = 0; k < pSet->m_transforms.getSize(); ++k) {
+        transformsScalesInterested.setSizeAndFill(0, ptransformSet->m_transforms.getSize(), 0);
+        for (int k = 0; k < ptransformSet->m_transforms.getSize(); ++k) {
             if (transformsWritten.get(k)) {
-                const hkInt16 parent = pSet->spSkeleton->m_parentIndices[k];
+                const hkInt16 parent = ptransformSet->spSkeleton->m_parentIndices[k];
                 if (parent != -1 && !transformsWritten.get(parent))
                     transformsScalesInterested.set(parent);
             }
         }
-        pSet->ScaleSkinBones(arBoneScaleMap, transformsScalesInterested);
+        ptransformSet->ScaleSkinBones(arBoneScaleMap, transformsScalesInterested);
     }
 }
 }   // namespace ns_BSClothUtils_ScaleSkinBones
@@ -410,14 +410,14 @@ namespace BSClothUtils
 // src: PC_PDB_2019 0x141dab3f0
 void BSClothUtils::BSInstantiationUtil::instantiateTransformSet()
 {
-    for (unsigned int uiIndex = 0;
-         uiIndex < (unsigned int)this->m_input->m_clothInstance->m_clothData->m_transformSetDefinitions.getSize();
-         ++uiIndex)
+    for (unsigned int uitransfSetIdx = 0;
+         uitransfSetIdx < (unsigned int)this->m_input->m_clothInstance->m_clothData->m_transformSetDefinitions.getSize();
+         ++uitransfSetIdx)
     {
         const hkaSkeleton* ptransformSetSkel = 0;
         BSTransformSet* pTransformSet = 0;
         const hclTransformSetDefinition* pDefinition =
-            this->m_input->m_clothInstance->m_clothData->m_transformSetDefinitions[uiIndex];
+            this->m_input->m_clothInstance->m_clothData->m_transformSetDefinitions[uitransfSetIdx];
         const hkUlong uiSkeletonAndFlag = (hkUlong)pDefinition->m_skeletonAndFlags;
         const hkaSkeleton* pWantedSkeleton = (const hkaSkeleton*)(uiSkeletonAndFlag & ~(hkUlong)1);
         if (pWantedSkeleton != 0)
@@ -459,7 +459,7 @@ void BSClothUtils::BSInstantiationUtil::instantiateTransformSet()
                 this->m_input->m_clothInstance->m_clothData->m_name.cString(),
                 this->m_input->m_clothInstance, this->m_input->m_transform, this->pCloth3d->GetName());
         }
-        this->m_input->m_clothInstance->setTransformSet(uiIndex, pTransformSet);
+        this->m_input->m_clothInstance->setTransformSet(uitransfSetIdx, pTransformSet);
         if (pTransformSet != 0)
             pTransformSet->removeReference();
     }
@@ -578,9 +578,9 @@ public:
 int lambda_ce4fe95da14229312382f38b92f82bcb::operator()(BSGeometry* apGeom) const
 {
     if (apGeom) {
-        BSTriShape* shape = apGeom->IsTriShape();
-        if (shape) {
-            const uint8_t type = shape->ucType;
+        BSTriShape* ptriShape = apGeom->IsTriShape();
+        if (ptriShape) {
+            const uint8_t type = ptriShape->ucType;
             if ((static_cast<uint8_t>(type - 3) & 0xfa) == 0 && type != 7) {
                 const size_t nameLength = apBufferDefinition->m_name ? apBufferDefinition->m_name.getLength() : 0; // Q14: the buffer-name length, kept for the bytes (the PDB lists no such local); 356 B with it, 330 B with the length recomputed at the comparison call
                 BSFixedString geometryName(apGeom->m_kName);
@@ -591,9 +591,9 @@ int lambda_ce4fe95da14229312382f38b92f82bcb::operator()(BSGeometry* apGeom) cons
                 if (apBufferDefinition->m_name) {
                     const char* name = geometryName.QString(); // Q14: the geometry-name text, kept for the bytes (the PDB lists no such local); 356 B with it, 347 B with the text query written inline at the comparison call
                     if (strncmp(apBufferDefinition->m_name, name, nameLength) == 0)
-                        pmesh->SectionA.Add(BSClothUtils::ConvertBSTriShapeToBSDynamicTriShape(shape));
+                        pmesh->SectionA.Add(BSClothUtils::ConvertBSTriShapeToBSDynamicTriShape(ptriShape));
                 } else {
-                    pmesh->SectionA.Add(BSClothUtils::ConvertBSTriShapeToBSDynamicTriShape(shape));
+                    pmesh->SectionA.Add(BSClothUtils::ConvertBSTriShapeToBSDynamicTriShape(ptriShape));
                 }
             }
         }

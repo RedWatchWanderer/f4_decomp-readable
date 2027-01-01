@@ -315,7 +315,7 @@ __forceinline void Sun::UpdateInteriorLightDir(Sky *apSky) {
 // src: PC_PDB_2019 0x14065a8d0
 void Sun::Update(Sky *apSky, float afSecondsPassed) {
     ScopedMemoryContext memCtx(0x5a);
-    float fCurrentGameHour = apSky->fCurrentGameHour;
+    float fhour = apSky->fCurrentGameHour;
     SkyObject::Update(apSky, afSecondsPassed);
 
     if (apSky->eMode == Sky::SM_NONE) {
@@ -329,31 +329,31 @@ void Sun::Update(Sky *apSky, float afSecondsPassed) {
     } else if (apSky->eMode == Sky::SM_FULL) {
         spRoot->SetAppCulled(!spRoot->GetDisplayObject());
 
-        float fSunriseMid = (apSky->GetSunriseEnd() + apSky->GetSunriseBegin()) * 0.5f;
-        float fSunsetMid = (apSky->GetSunsetEnd() + apSky->GetSunsetBegin()) * 0.5f;
+        float fSunriseBegin = (apSky->GetSunriseEnd() + apSky->GetSunriseBegin()) * 0.5f;
+        float fSunsetEnd = (apSky->GetSunsetEnd() + apSky->GetSunsetBegin()) * 0.5f;
         float fhalftrans = Sun_fSunAlphaTransTime.Float() * 0.5f;
-        float fStartRise = fSunriseMid - fhalftrans;
-        float fEndRise = fSunriseMid + fhalftrans;
-        float fStartSet = fSunsetMid - fhalftrans;
-        float fEndSet = fSunsetMid + fhalftrans;
+        float fAlphaInBegin = fSunriseBegin - fhalftrans;
+        float fEndRise = fSunriseBegin + fhalftrans;
+        float fAlphaOutBegin = fSunsetEnd - fhalftrans;
+        float fAlphaOutEnd = fSunsetEnd + fhalftrans;
 
         float fAlpha = 1.0f;
-        if (fStartRise > fCurrentGameHour || fCurrentGameHour > fEndSet) {
+        if (fAlphaInBegin > fhour || fhour > fAlphaOutEnd) {
             fAlpha = 0.0f;
-        } else if (fStartRise < fCurrentGameHour && fCurrentGameHour < fEndRise) {
-            fAlpha = (fCurrentGameHour - fStartRise) / (fEndRise - fStartRise);
-        } else if (fStartSet < fCurrentGameHour && fCurrentGameHour < fEndSet) {
-            fAlpha = 1.0f - (fCurrentGameHour - fStartSet) / (fEndSet - fStartSet);
+        } else if (fAlphaInBegin < fhour && fhour < fEndRise) {
+            fAlpha = (fhour - fAlphaInBegin) / (fEndRise - fAlphaInBegin);
+        } else if (fAlphaOutBegin < fhour && fhour < fAlphaOutEnd) {
+            fAlpha = 1.0f - (fhour - fAlphaOutBegin) / (fAlphaOutEnd - fAlphaOutBegin);
         }
 
-        TESWeather *pCurWeather = apSky->pCurrentWeather;
+        TESWeather *pCurr = apSky->pCurrentWeather;
         TESWeather *pLastWeather = apSky->pLastWeather;
-        float fWeatherPct = apSky->fCurrentWeatherPct;
-        float fCurGlare = pCurWeather
-            ? (static_cast<float>(pCurWeather->ucWeatherData[4]) / 255.0f) * (fWeatherPct * fAlpha)
+        float fCurrPct = apSky->fCurrentWeatherPct;
+        float fCurGlare = pCurr
+            ? (static_cast<float>(pCurr->ucWeatherData[4]) / 255.0f) * (fCurrPct * fAlpha)
             : fAlpha;
         float fLastGlare = pLastWeather
-            ? ((1.0f - fWeatherPct) * fAlpha) * (static_cast<float>(pLastWeather->ucWeatherData[4]) / 255.0f)
+            ? ((1.0f - fCurrPct) * fAlpha) * (static_cast<float>(pLastWeather->ucWeatherData[4]) / 255.0f)
             : 0.0f;
         float fGlareAlpha = fLastGlare + fCurGlare;
 
@@ -375,12 +375,12 @@ void Sun::Update(Sky *apSky, float afSecondsPassed) {
         NiMatrix3 newSunRot = NiMatrix3_IDENTITY;
         float fSunXExtremeVal = Sun_fSunXExtreme.Float();
         float fSunX = 0.0f;
-        if (fStartRise < fCurrentGameHour && fCurrentGameHour < fEndSet) {
-            fSunX = (1.0f - ((fCurrentGameHour - fStartRise) / (fEndSet - fStartRise)) * 2.0f) * fSunXExtremeVal;
-        } else if (fCurrentGameHour >= fEndSet) {
-            fSunX = (((fCurrentGameHour - fEndSet) / (24.0f - (fEndSet - fStartRise))) * 2.0f - 1.0f) * fSunXExtremeVal;
-        } else if (fCurrentGameHour <= fStartRise) {
-            fSunX = ((((24.0f - fEndSet) + fCurrentGameHour) / (24.0f - (fEndSet - fStartRise))) * 2.0f - 1.0f) * fSunXExtremeVal;
+        if (fAlphaInBegin < fhour && fhour < fAlphaOutEnd) {
+            fSunX = (1.0f - ((fhour - fAlphaInBegin) / (fAlphaOutEnd - fAlphaInBegin)) * 2.0f) * fSunXExtremeVal;
+        } else if (fhour >= fAlphaOutEnd) {
+            fSunX = (((fhour - fAlphaOutEnd) / (24.0f - (fAlphaOutEnd - fAlphaInBegin))) * 2.0f - 1.0f) * fSunXExtremeVal;
+        } else if (fhour <= fAlphaInBegin) {
+            fSunX = ((((24.0f - fAlphaOutEnd) + fhour) / (24.0f - (fAlphaOutEnd - fAlphaInBegin))) * 2.0f - 1.0f) * fSunXExtremeVal;
         }
 
         float fSunY = Sun_fSunYExtreme.Float();
@@ -404,26 +404,26 @@ void Sun::Update(Sky *apSky, float afSecondsPassed) {
         spLight->m_kLocal.m_Rotate = newSunRot;
 
         if (tes && tes->pObjRoot) {
-            float fStep = Sun_fSunReduceGlareSpeed.Float() * afSecondsPassed;
+            float fscaleChange = Sun_fSunReduceGlareSpeed.Float() * afSecondsPassed;
             bool bOccluded = GetSunOcclusionPercent() >= 1.0f;
             float fTargetGlare = powf(1.0f - GetSunOcclusionPercent(), 2.0f);
             bDoOcclusionTests = false;
             float fMinGlare = Sun_fSunMinimumGlareScale.Float();
             if (!bOccluded && fTargetGlare >= fMinGlare) {
-                if (fGlareScale + fStep < fTargetGlare && fGlareScale < fTargetGlare) {
-                    fGlareScale = fGlareScale + fStep;
+                if (fGlareScale + fscaleChange < fTargetGlare && fGlareScale < fTargetGlare) {
+                    fGlareScale = fGlareScale + fscaleChange;
                 } else {
                     fGlareScale = fTargetGlare;
                 }
                 spSunGlareNode->SetAppCulled(false);
                 spSunGlareNode->m_kLocal.m_fScale = fabsf(fGlareScale);
             } else {
-                if (fGlareScale - fStep < fMinGlare) {
+                if (fGlareScale - fscaleChange < fMinGlare) {
                     spSunGlareNode->SetAppCulled(true);
                     fGlareScale = 0.0f;
                 } else {
                     spSunGlareNode->SetAppCulled(false);
-                    fGlareScale -= fStep;
+                    fGlareScale -= fscaleChange;
                     spSunGlareNode->m_kLocal.m_fScale = fabsf(fGlareScale);
                 }
             }

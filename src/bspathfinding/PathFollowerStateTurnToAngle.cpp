@@ -215,9 +215,9 @@ PathFollowerStateTurnToAngle::Update(const PathFollowerStateUpdateData &arData,
                                      MovementPlannerAgentReturnDataSmallDelta &arReturnPlannerData,
                                      MovementTweenerAgentOutputData &) {
   PATH_FOLLOWER_STATE_RESULT result = PFSR_CONTINUE;
-  IMovementQueryState *pInterface = arData.pRegisterInterface
+  IMovementQueryState *pqueryFaceTarget = arData.pRegisterInterface
       ? arData.pRegisterInterface->GetInterface(IMovementQueryState_TypeString) : 0;
-  if ((pInterface && !pInterface->IsFaceTargetDone()) || FaceTarget.IsWithinTolerance(arData.rMovementState))
+  if ((pqueryFaceTarget && !pqueryFaceTarget->IsFaceTargetDone()) || FaceTarget.IsWithinTolerance(arData.rMovementState))
     result = PFSR_FINISHED;
   else {
     NiPoint3 targetAngle = arData.CurrentEuler;

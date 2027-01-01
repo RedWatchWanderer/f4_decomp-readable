@@ -272,14 +272,14 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
     NiPointer<TESObjectREFR> sprobot;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRobot = BuildABot_hBuildRobot;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRobot, sprobot);
-    Actor* pActor = (sprobot.m_pObject->cFormType == 0x41) ? static_cast<Actor*>(sprobot.m_pObject) : 0;
-    if (!pActor)
+    Actor* probotAct = (sprobot.m_pObject->cFormType == 0x41) ? static_cast<Actor*>(sprobot.m_pObject) : 0;
+    if (!probotAct)
         return;
 
     if (BuildABot_QueueRevertMod) {
         if (BuildABot_pOriginalObjectInstanceExtra) {
-            pActor->spExtraList.pPtr->RemoveExtra(EXTRA_OBJECTINSTANCE);
-            ExtraDataList* pExtras = pActor->spExtraList.pPtr;
+            probotAct->spExtraList.pPtr->RemoveExtra(EXTRA_OBJECTINSTANCE);
+            ExtraDataList* pExtras = probotAct->spExtraList.pPtr;
             pExtras->AddExtra(BGSObjectInstanceExtra::MakeCopy(*BuildABot_pOriginalObjectInstanceExtra));
         }
         if (BuildABot_pCurrentModNode && BuildABot_PreviousModSet)
@@ -348,7 +348,7 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
     }
 
     UpdateSelectionExcludedMods();
-    UpdateActorModEffects(*pActor);
-    ChangeRace(*pActor);
-    UpdateRobot3D(*pActor);
+    UpdateActorModEffects(*probotAct);
+    ChangeRace(*probotAct);
+    UpdateRobot3D(*probotAct);
 }

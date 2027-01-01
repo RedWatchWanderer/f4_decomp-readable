@@ -394,17 +394,17 @@ void BGSAttachParentArray::Load(TESFile* apFile, TESForm* apOwner)
     case APGD_ID: {
         uint32_t size = apFile->m_actualChunkSize;
         MemoryManager::AutoScrapBuffer buff(size, 8);
-        uint32_t* data = static_cast<uint32_t*>(buff.GetPtr());
+        uint32_t* pfiledataA = static_cast<uint32_t*>(buff.GetPtr());
         uint32_t count = size / 4;
-        apFile->GetChunkData(data, count * 4);
-        for (uint32_t i = 0; i < count;) {
-            uint32_t uiid = data[i++];
-            uint32_t group = data[i++];
-            if (group) {
+        apFile->GetChunkData(pfiledataA, count * 4);
+        for (uint32_t uiindex = 0; uiindex < count;) {
+            uint32_t uiid = pfiledataA[uiindex++];
+            uint32_t uinum = pfiledataA[uiindex++];
+            if (uinum) {
                 TESForm::AddCompileIndex(uiid, apOwner->GetFile(-1));
                 TESForm* keyword = TESForm::GetFormByNumericID(uiid);
                 if (keyword && keyword->cFormType == kKeywordForm) {
-                    SetParentGroupNumber(static_cast<BGSKeyword*>(keyword), group);
+                    SetParentGroupNumber(static_cast<BGSKeyword*>(keyword), uinum);
                 }
             }
         }
@@ -489,11 +489,11 @@ void BGSTypedKeywordValueArray<2>::LoadData(TESFile* apFile, TESForm* apOwner) {
     if (uiSize) {
         pArray = new BGSTypedKeywordValue_2[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
-        apFile->GetChunkData(pIDs, uiSize * 4);
+        uint32_t* pbuff = static_cast<uint32_t*>(buff.pPtr);
+        apFile->GetChunkData(pbuff, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
             BGSTypedKeywordValue_2* pDst = &pArray[i];
-            BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
+            BGSKeyword* pKw = ResolveKeyword(pbuff[i], apOwner);
             if (pKw) {
                 pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::AttachPoint));
             }

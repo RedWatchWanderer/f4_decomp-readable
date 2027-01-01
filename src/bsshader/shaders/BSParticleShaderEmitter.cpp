@@ -302,10 +302,10 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
     BSGeometry* pgeometry = apObject->IsGeometry();
     if (pgeometry)
     {
-        BSShaderProperty* shader = pgeometry->shaderProperty.get();
-        if (!shader || (shader->GetRTTI() != &BSLightingShaderProperty_ms_RTTI &&
-                        (shader->GetRTTI() != &BSEffectShaderProperty_ms_RTTI ||
-                         (shader->ulFlags & 0x4000000ull) <= 0)))
+        BSShaderProperty* pbsShaderProp = pgeometry->shaderProperty.get();
+        if (!pbsShaderProp || (pbsShaderProp->GetRTTI() != &BSLightingShaderProperty_ms_RTTI &&
+                        (pbsShaderProp->GetRTTI() != &BSEffectShaderProperty_ms_RTTI ||
+                         (pbsShaderProp->ulFlags & 0x4000000ull) <= 0)))
             return;
 
         unsigned int sourceIndex = Objects.Add();
@@ -366,26 +366,26 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
     }
     else
     {
-        NiNode* node = apObject->IsNode();
-        if (!node)
+        NiNode* pnode = apObject->IsNode();
+        if (!pnode)
             return;
 
-        const char* pname = BSFixedString_QString(&node->m_kName);
+        const char* pname = BSFixedString_QString(&pnode->m_kName);
         if (pname && strncmp(pname, "Bip", 3) == 0)
             return;
-        if (apFilterFn && apFilterFn(node->m_kName))
+        if (apFilterFn && apFilterFn(pnode->m_kName))
             return;
 
-        unsigned int childIndex = 0;
-        if (childIndex < node->m_kChildren.m_usSize)
+        unsigned int i = 0;
+        if (i < pnode->m_kChildren.m_usSize)
         {
             ++ausCurrentDepth;
             do
             {
-                CollectObjects(node->m_kChildren.m_pBase[childIndex].get(), ausDepthLimit,
+                CollectObjects(pnode->m_kChildren.m_pBase[i].get(), ausDepthLimit,
                                ausCurrentDepth, apFilterFn);
-                ++childIndex;
-            } while (childIndex < node->m_kChildren.m_usSize);
+                ++i;
+            } while (i < pnode->m_kChildren.m_usSize);
         }
     }
 }
@@ -562,22 +562,22 @@ void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectO
         return;
     if (ausDepthLimit != 0 && ausCurrentDepth >= ausDepthLimit)
         return;
-    Node* node = source->IsNode();
-    if (!node)
+    Node* pnode = source->IsNode();
+    if (!pnode)
         return;
     if (source->m_spCollisionObject)
     {
         NiPointer_NiNode held;
-        held.m_pObject = node;
-        _InterlockedIncrement(&node->m_uiRefCount);
+        held.m_pObject = pnode;
+        _InterlockedIncrement(&pnode->m_uiRefCount);
         NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty(list, &held);
-        if (AtomicDecrement(&node->m_uiRefCount) == 0)
-            node->DeleteThis();
+        if (AtomicDecrement(&pnode->m_uiRefCount) == 0)
+            pnode->DeleteThis();
     }
-    if (apFilterFn && apFilterFn(node->payload))
+    if (apFilterFn && apFilterFn(pnode->payload))
         return;
-    for (uint32_t i = 0; i < node->m_kChildren_m_usSize; ++i)
-        BSParticleShaderCollisionEmitter_CollectObjects(node->m_kChildren_m_pBase[i], ausDepthLimit, ausCurrentDepth + 1, apFilterFn);
+    for (uint32_t i = 0; i < pnode->m_kChildren_m_usSize; ++i)
+        BSParticleShaderCollisionEmitter_CollectObjects(pnode->m_kChildren_m_pBase[i], ausDepthLimit, ausCurrentDepth + 1, apFilterFn);
 }
 }   // namespace ns_BSParticleShaderCollisionEmitter_CollectObjects
 

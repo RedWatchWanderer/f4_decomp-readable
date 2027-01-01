@@ -173,29 +173,29 @@ bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IV
     if (ppack) {
         TESCustomPackageData* pcustomData = ppack->GetCustomPackageData();
         if (pcustomData) {
-            const IProcedureTreeItem* tree = pcustomData->GetProcedureTree();
-            if (tree && arActorPack.pData) {
-                BGSPackageDataList& packageData = arActorPack.pData->packageData;
+            const IProcedureTreeItem* pprocTree = pcustomData->GetProcedureTree();
+            if (pprocTree && arActorPack.pData) {
+                BGSPackageDataList& rpackageData = arActorPack.pData->packageData;
                 IProcedureTreeExecState* execState = arActorPack.GetProcedureExecState();
                 if (!execState) {
-                    execState = tree->CreateExecState();
+                    execState = pprocTree->CreateExecState();
                     arActorPack.SetProcedureExecState(execState);
                 }
                 if (abEvaluateConditions) {
                     arActorPack.ResetFlagsFromBasePackage();
                 }
-                BGSProcessParams processParams(arActor, arActorPack, ppack->pOwnerQuest, packageData, abEvaluateConditions, arVisitor,
+                BGSProcessParams processParams(arActor, arActorPack, ppack->pOwnerQuest, rpackageData, abEvaluateConditions, arVisitor,
                                         afSeconds, abPackageDone, abLoadIntoFurniture);
-                BGSProcessContext processContext(processParams, execState, tree->GetSuccessCompletesPackage());
-                uint32_t passes = 0;
-                bool running;
+                BGSProcessContext processContext(processParams, execState, pprocTree->GetSuccessCompletesPackage());
+                uint32_t uifailsafe = 0;
+                bool bpackUnchanged;
                 do {
                     processParams.bContinueProcessing = false;
-                    tree->Process(processContext);
-                    ++passes;
-                    running = GetActorPackageThatIsRunning() == &arActorPack;
-                } while (processParams.bContinueProcessing && passes < 20 && running);
-                result = running && processParams.bPackageDone;
+                    pprocTree->Process(processContext);
+                    ++uifailsafe;
+                    bpackUnchanged = GetActorPackageThatIsRunning() == &arActorPack;
+                } while (processParams.bContinueProcessing && uifailsafe < 20 && bpackUnchanged);
+                result = bpackUnchanged && processParams.bPackageDone;
             }
         }
     }
@@ -580,8 +580,8 @@ void AIProcess::InitActorAnimPose(Actor* apActor)
 		{
 			pPackage = CurrentPackage.pPackage;
 		}
-		ActorPackage* pRunning = GetActorPackageThatIsRunning();
-		if (pPackage && pRunning && CanProcessPackage(apActor, pPackage))
+		ActorPackage* pactorPack = GetActorPackageThatIsRunning();
+		if (pPackage && pactorPack && CanProcessPackage(apActor, pPackage))
 		{
 			if (apActor->DoesFly() && IsFlyingPackageType(pPackage->cPackType) && apActor->Get3D() &&
 				!pSaveLoadGame->IsFlagSet(1))
@@ -589,20 +589,20 @@ void AIProcess::InitActorAnimPose(Actor* apActor)
 				apActor->StartFlight(FLY_STATE_CRUISING);
 			}
 			BGSVisitProceduresInitActorAnimPose initAnimPoseVisitor;
-			VisitProcedureTree(*apActor, *pRunning, initAnimPoseVisitor, appTimer_fDelta, true, false, !pRunning->IsPackageFlagSet(12));
+			VisitProcedureTree(*apActor, *pactorPack, initAnimPoseVisitor, appTimer_fDelta, true, false, !pactorPack->IsPackageFlagSet(12));
 		}
 		if (apActor->IsOnMount())
 		{
 			apActor->PutActorOnMountQuick();
 		}
-		if (pRunning && pRunning->IsPackageFlagSet(23))
+		if (pactorPack && pactorPack->IsPackageFlagSet(23))
 		{
-			const unsigned int uiOldState = apActor->uiPoseState;
+			const unsigned int eoriginalWeaponState = apActor->uiPoseState;
 			apActor->SetPoseState(2);
 			BGSAnimationSystemUtils::InitializeActorInstant(*apActor, true);
 			if (apActor->uiPoseState != 3)
 			{
-				apActor->SetPoseState(uiOldState);
+				apActor->SetPoseState(eoriginalWeaponState);
 			}
 		}
 	}
@@ -1003,8 +1003,8 @@ void AIProcess::CreateFollowforEscort(Actor* apActor, TESPackage* apEscort)
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     if (sptarget)
     {
-        Actor* pTarget = sptarget->formType == 0x41 ? (Actor*)(TESObjectREFR*)sptarget : 0;
-        if (pTarget != apActor && pTarget && pTarget != pPlayer_2)
+        Actor* pactor = sptarget->formType == 0x41 ? (Actor*)(TESObjectREFR*)sptarget : 0;
+        if (pactor != apActor && pactor && pactor != pPlayer_2)
         {
             if (apActor->IsInSittingSleepingState(false))
                 apActor->InitiateGetUpPackage();
@@ -1021,13 +1021,13 @@ void AIProcess::CreateFollowforEscort(Actor* apActor, TESPackage* apEscort)
             PackageTarget* pPackTarget = pPackage->pPackTarg;
             pPackTarget->SetTargValue(apEscort->pPackTarg->GetTargValue());
             pPackage->CopyAllFlags(apEscort);
-            AIProcess* ptargetAIProc = pTarget->pCurrentProcess;
+            AIProcess* ptargetAIProc = pactor->pCurrentProcess;
             ptargetAIProc->fHourLastProcessed = AIProcess_fCurrentGameHour;
             ptargetAIProc->fTimeAdjustmentsMade = 0.0f;
             ptargetAIProc->iDateLastProcessed = ((AIProcess_iCurrentGameYear << 4 | AIProcess_eCurrentGameMonth) << 9) | AIProcess_cCurrentGameDay;
-            ptargetAIProc->SavePackageToExtraData(pTarget);
-            apActor->AddFollower(pTarget, (float)apEscort->GetEscortFollowDistance());
-            pTarget->PutCreatedPackage(pPackage, false, true, false);
+            ptargetAIProc->SavePackageToExtraData(pactor);
+            apActor->AddFollower(pactor, (float)apEscort->GetEscortFollowDistance());
+            pactor->PutCreatedPackage(pPackage, false, true, false);
             ptargetAIProc->SetTarget(apActor, BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apActor));
         }
     }
@@ -1653,19 +1653,19 @@ void AIProcess::ClearEquippedItem(Actor*, TESForm* apItem, const BGSEquipSlot* a
         const EquippedItem matchItem = MakeMatchItem(apItem, apSlot);
         BSAutoLock<BSSpinLock> lock(AIProcess_GetEquippedItemArrayLock(this));
 
-        unsigned int uiIndex = pMiddleHigh->EquippedItems.find_if(EquippedItemMatches(matchItem));
-        while (uiIndex != 0xFFFFFFFF) {
+        unsigned int uimatchIndex = pMiddleHigh->EquippedItems.find_if(EquippedItemMatches(matchItem));
+        while (uimatchIndex != 0xFFFFFFFF) {
             const BSTArray<EquippedItem, BSTArrayHeapAllocator>& rItems = pMiddleHigh->EquippedItems;
-            EquippedItem& rItem = static_cast<EquippedItem*>(rItems.data)[uiIndex];
-            const size_t itemOffset = rItems.ItemOffset(uiIndex);
+            EquippedItem& rItem = static_cast<EquippedItem*>(rItems.data)[uimatchIndex];
+            const size_t itemOffset = rItems.ItemOffset(uimatchIndex);
             const unsigned char kWeaponFormType = 0x2B;
             if (rItem.Item.pObject->cFormType == kWeaponFormType) {
                 static_cast<EquippedWeaponData*>(rItem.spData.m_pObject)->ReleaseSounds(false);
                 const InventoryEvent event = {0, rItem.EquipIndex};
                 AIProcess_NotifyInventoryEvent(this, event);
             }
-            pMiddleHigh->EquippedItems.Remove(uiIndex, 1);
-            uiIndex = pMiddleHigh->EquippedItems.find_if(EquippedItemMatches(matchItem), uiIndex, itemOffset);
+            pMiddleHigh->EquippedItems.Remove(uimatchIndex, 1);
+            uimatchIndex = pMiddleHigh->EquippedItems.find_if(EquippedItemMatches(matchItem), uimatchIndex, itemOffset);
         }
     }
 }
@@ -2324,7 +2324,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
     TESPackage* package=CurrentPackage_pPackage;
     if (package && Field<int>(package,0xc0)!=-1 && !(Field<unsigned char>(package,0x22)&1)) {
         AIProcess_ResetTarget(this,actor);
-        void* location=Field<void*>(CurrentPackage_pPackage,0x38);
+        void* ploc=Field<void*>(CurrentPackage_pPackage,0x38);
         RefPtr object;
         RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(this,0xbc),object);
         RefPtr spgenericloc;
@@ -2334,7 +2334,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
             case 0: {
                 Reference* target=0;
                 NiPoint3 points[2];
-                if (location) target=PackageLocation_GetLocReference(location);
+                if (ploc) target=PackageLocation_GetLocReference(ploc);
                 if (!target) target=spgenericloc;
                 if (!AtDestination(CurrentPackage_pPackage,actor) && !Actor_IsPathing(actor)) {
                     TESForm_GetFormByNumericID(0x3a);
@@ -2446,10 +2446,10 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                 if (pobj) ReleaseOwner(static_cast<Owner*>(pobj),1);
                 BSSimpleList_ObjectstoAcquire_Remove(&ObjectList,&pobj,0,0);
             }
-            TESPackage* previous=CurrentPackage_pPackage;
-            if (previous && !Field<int>(previous,0x58)) {
+            TESPackage* ptemp=CurrentPackage_pPackage;
+            if (ptemp && !Field<int>(ptemp,0x58)) {
                 AIProcess_CheckforNewPackage(this,actor,true);
-                if (previous!=CurrentPackage_pPackage) AIProcess_SetProcedureIndexRunning(this,0);
+                if (ptemp!=CurrentPackage_pPackage) AIProcess_SetProcedureIndexRunning(this,0);
             }
         }
     }
@@ -2664,8 +2664,8 @@ void AIProcess::ProcessFollow_Low(Actor* apActor)
     {
         float distance = CurrentPackage.pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
         bool sameWorld = true;
-        TESWorldSpace* actorWorld = apActor->GetWorldspace();
-        if (actorWorld != sptarget->GetWorldspace())
+        TESWorldSpace* pws1 = apActor->GetWorldspace();
+        if (pws1 != sptarget->GetWorldspace())
             sameWorld = false;
         if (!Actor_IsPathing(apActor) && sptarget &&
             (!sameWorld || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > distance * distance))
@@ -3057,10 +3057,10 @@ inline void CopyPosition(NiPoint3& destination, const NiPoint3& source)
 void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPackageData* apData)
 {
     NiPoint3 location;
-    TESObjectREFR* target = 0;
-    TESObjectCELL* cell = static_cast<TESObjectCELL*>(static_cast<void*>(target));
-    TESWorldSpace* world = 0;
-    float radius;
+    TESObjectREFR* preferenceForLocation = 0;
+    TESObjectCELL* pcell = static_cast<TESObjectCELL*>(static_cast<void*>(preferenceForLocation));
+    TESWorldSpace* pworldspace = 0;
+    float fguardRadius;
 
     TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
     if (!package)
@@ -3069,68 +3069,68 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
     const IAIWorldLocation* warnFrom = apData->pWarnFromLoc;
     if (warnFrom) {
         CopyPosition(location, warnFrom->GetPosition());
-        cell = warnFrom->GetParentCell();
-        world = warnFrom->GetWorldSpace();
-        radius = warnFrom->GetRadius();
+        pcell = warnFrom->GetParentCell();
+        pworldspace = warnFrom->GetWorldSpace();
+        fguardRadius = warnFrom->GetRadius();
     } else {
         PackageLocation* ploc = package->pPackLoc;
-        PackageTarget* packageTarget = package->pPackTarg;
+        PackageTarget* ptarg = package->pPackTarg;
         if (ploc && ploc->GetLocType() == kAtEditorLocation) {
             location = NiPoint3(apActor->EditorLocCoord.x, apActor->EditorLocCoord.y, apActor->EditorLocCoord.z);
-            cell = apActor->GetEditorLocationInteriorCell();
-            world = apActor->GetEditorLocationWorld();
+            pcell = apActor->GetEditorLocationInteriorCell();
+            pworldspace = apActor->GetEditorLocationWorld();
         } else {
             if (ploc) {
                 if (ploc->GetLocType() == PLT_CURRLOC) {
-                    target = apActor;
+                    preferenceForLocation = apActor;
                 } else if (ploc->GetLocType() == kLinkedReference) {
-                    target = apActor->GetLinkedRef(0);
+                    preferenceForLocation = apActor->GetLinkedRef(0);
                 } else {
                     NiPointer<TESObjectREFR> spgenericloc;
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hGenericLocation, spgenericloc);
-                    target = ploc->GetLocReference();
+                    preferenceForLocation = ploc->GetLocReference();
                     TESObjectREFR* genericLocation = spgenericloc.get();
-                    if (!target && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
-                        target = genericLocation;
+                    if (!preferenceForLocation && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
+                        preferenceForLocation = genericLocation;
                 }
             }
 
-            if (!target) {
+            if (!preferenceForLocation) {
                 NiPointer<TESObjectREFR> sptarget;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-                target = sptarget.get();
+                preferenceForLocation = sptarget.get();
             }
         }
 
         if (ploc) {
-            radius = static_cast<float>(package->GetLocationRadius(apActor));
-        } else if (packageTarget) {
-            radius = static_cast<float>(packageTarget->GetTargValue());
+            fguardRadius = static_cast<float>(package->GetLocationRadius(apActor));
+        } else if (ptarg) {
+            fguardRadius = static_cast<float>(ptarg->GetTargValue());
         } else {
-            radius = 30.0f;
+            fguardRadius = 30.0f;
         }
     }
 
-    radius *= 0.5f;
-    radius = radius > 15.0f ? radius : 15.0f;
+    fguardRadius *= 0.5f;
+    fguardRadius = fguardRadius > 15.0f ? fguardRadius : 15.0f;
     if (!apActor->IsImmobile()) {
-        if (target) {
+        if (preferenceForLocation) {
             MemoryContextScope context(0x4a);
-            BSTSmartPointer<PathingRequest> request(new PathingRequest);
-            apActor->BuildRequest(request.get(), target, radius);
-            PathingRequestFlags& rFlags = request->flags;
+            BSTSmartPointer<PathingRequest> sprequest(new PathingRequest);
+            apActor->BuildRequest(sprequest.get(), preferenceForLocation, fguardRadius);
+            PathingRequestFlags& rFlags = sprequest->flags;
             rFlags.useExactGoal = false;
             rFlags.allowPartialPath = true;
-            apActor->SetPathfindingGoal(request.get());
+            apActor->SetPathfindingGoal(sprequest.get());
             apData->eState = GuardActorPackageData::GUARD_STATE_WAIT_TO_ATTACK;
-        } else if (cell || world) {
+        } else if (pcell || pworldspace) {
             MemoryContextScope context(0x4a);
-            BSTSmartPointer<PathingRequest> request(new PathingRequest);
-            apActor->BuildRequest(request.get(), location, cell, world, radius, 0, false);
-            PathingRequestFlags& rFlags = request->flags;
+            BSTSmartPointer<PathingRequest> sprequest(new PathingRequest);
+            apActor->BuildRequest(sprequest.get(), location, pcell, pworldspace, fguardRadius, 0, false);
+            PathingRequestFlags& rFlags = sprequest->flags;
             rFlags.useExactGoal = false;
             rFlags.allowPartialPath = true;
-            apActor->SetPathfindingGoal(request.get());
+            apActor->SetPathfindingGoal(sprequest.get());
             apData->eState = GuardActorPackageData::GUARD_STATE_WAIT_TO_ATTACK;
         }
     } else {
@@ -3197,11 +3197,11 @@ ExtraInteraction* TESObjectREFR_GetInteractionExtra(void* key);
 
 void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* value)
 {
-    ExtraInteraction* holder = TESObjectREFR_GetInteractionExtra(key);
-    if (holder)
+    ExtraInteraction* pinteractionExtra = TESObjectREFR_GetInteractionExtra(key);
+    if (pinteractionExtra)
     {
         AutoLock guard(ExtraInteraction_Lock);
-        holder->InteractionsA.BSTArray_ForEach_lambda_643ddb6f(value);
+        pinteractionExtra->InteractionsA.BSTArray_ForEach_lambda_643ddb6f(value);
     }
 }
 
@@ -3252,12 +3252,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_AIProcessPriv(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_f9601594(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_f9601594(pcontainer, &pair);
         }
     }
 }
@@ -3310,12 +3310,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_BuildMultiTargetObjectListFunctor(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_d139ecb7(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_d139ecb7(pcontainer, &pair);
         }
     }
 }
@@ -3368,12 +3368,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_EvaluateInventoryFunctor(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_207bcdb4(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_207bcdb4(pcontainer, &pair);
         }
     }
 }

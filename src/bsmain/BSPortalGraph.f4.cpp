@@ -140,9 +140,9 @@ bool BSPortalGraphEntry::GetHasSharedVisibleRoom(BSPortalGraphEntry* apEntry) co
     }
     else if (lMultiBoundRoomAccumList.size > 0 && apEntry->lMultiBoundRoomAccumList.size > 0)
     {
-        for (VisibleRoomPtr room : lMultiBoundRoomAccumList)
+        for (VisibleRoomPtr proom : lMultiBoundRoomAccumList)
         {
-            bool hasSharedRoom = FindVisibleRoomIndex(apEntry->lMultiBoundRoomAccumList, room) != UINT32_MAX;
+            bool hasSharedRoom = FindVisibleRoomIndex(apEntry->lMultiBoundRoomAccumList, proom) != UINT32_MAX;
             result = hasSharedRoom;
             if (hasSharedRoom)
                 break;

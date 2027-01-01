@@ -502,19 +502,19 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(BSPathin
     arPathC->BSPathingSolution_FindTangentOnPath(afCurrentParameterC, &arRetDirection);
     float along = projection(arDeltaToPathC, arRetDirection);
     float squared = projection(arRetDirection, arRetDirection);
-    bool found;
+    bool bret;
     if (squared > fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter &&
         (along >= 0.0f || !(arDeltaToPathC.x * arDeltaToPathC.x + arDeltaToPathC.y * arDeltaToPathC.y > afActorRadiusC * afActorRadiusC)))
-        found = true;
+        bret = true;
     else {
         float fignore = 0;
-        found = arPathC->BSPathingSolution_FindPointOnPath(afCurrentParameterC, sampleDistance, true, &fignore, &arRetDirection, 1.0f);
-        if (found) {
+        bret = arPathC->BSPathingSolution_FindPointOnPath(afCurrentParameterC, sampleDistance, true, &fignore, &arRetDirection, 1.0f);
+        if (bret) {
             arRetDirection = _mm_sub_ps(arRetDirection, arCurrentPointOnPathC);
         } else {
-            found = arPathC->BSPathingSolution_FindPointOnPath(afCurrentParameterC, sampleDistance, false, &fignore, &arRetDirection,
+            bret = arPathC->BSPathingSolution_FindPointOnPath(afCurrentParameterC, sampleDistance, false, &fignore, &arRetDirection,
                                         1.0f);
-            if (found) {
+            if (bret) {
                 arRetDirection = _mm_sub_ps(arRetDirection, arCurrentPointOnPathC);
                 arRetDirection = _mm_mul_ps(arRetDirection, _mm_set1_ps(-1.0f));
             } else {
@@ -522,19 +522,19 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(BSPathin
                 if (end) {
                     static_cast<NiPoint3 &>(arRetDirection) = end->position;
                     arRetDirection = _mm_sub_ps(arRetDirection, arCurrentPointOnPathC);
-                    found = projection(arRetDirection, arRetDirection) >= fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter;
+                    bret = projection(arRetDirection, arRetDirection) >= fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter;
                 }
             }
         }
     }
-    if (found) {
+    if (bret) {
         __m128 sum = dot3(arRetDirection, arRetDirection);
         __m128 length = _mm_sqrt_ps(_mm_shuffle_ps(sum, sum, 0));
         __m128 direction = _mm_div_ps(arRetDirection, length);
         direction = _mm_and_ps(direction, _mm_cmpneq_ps(length, _mm_setzero_ps()));
         arRetDirection = _mm_and_ps(direction, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
     }
-    return found;
+    return bret;
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution
 
@@ -662,9 +662,9 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(con
         return bret;
 contributing:
         {
-            float fScale = fDistFromPathForFollowingRadiusMultSC_uValue_str;
+            float fdistFromPathForFollowingRadiusMult = fDistFromPathForFollowingRadiusMultSC_uValue_str;
             XMVECTOR vDirection = XMVectorMultiply(XMVectorReciprocal(XMVectorReplicate(fDistanceToPath)), actorToPathVector);
-            float fRatio = fDistanceToPath / (reinterpret_cast<const IMovementState&>(arData.rMovementState).GetSlot17() * fScale);
+            float fRatio = fDistanceToPath / (reinterpret_cast<const IMovementState&>(arData.rMovementState).GetSlot17() * fdistFromPathForFollowingRadiusMult);
             if (fRatio > 1.0f)
                 fRatio = 1.0f;
             else if (!(fRatio >= 0.0f))

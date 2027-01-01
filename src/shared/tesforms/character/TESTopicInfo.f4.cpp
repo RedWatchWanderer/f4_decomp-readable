@@ -232,12 +232,12 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
         return false;
     uint32_t iPrevInfoID = 0xFFFFFFFF;
     uint32_t questID = 0;
-    TESResponse* current = 0;
+    TESResponse* pNewResponse = 0;
     TESForm_LoadForm(this, apFile);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
         union { uint32_t value; uint16_t shortValue; };
-        switch (chunk) {
+        switch (chunkid) {
         case 0x41464c41:
             {
                 value = 0xFFFFFFFF;
@@ -249,8 +249,8 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             TESCondition_Load(objConditions, apFile);
             break;
         case 0x314d414e:
-            if (current)
-                TESResponse_LoadResponseText(current, apFile);
+            if (pNewResponse)
+                TESResponse_LoadResponseText(pNewResponse, apFile);
             break;
         case 0x41544144:
             {
@@ -284,8 +284,8 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             }
             break;
         case 0x444d5a57:
-            if (current)
-                TESResponse_SetStopOnSceneEnd(current, true);
+            if (pNewResponse)
+                TESResponse_SetStopOnSceneEnd(pNewResponse, true);
             break;
         case 0x45455247:
             {
@@ -318,10 +318,10 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             TESForm::AddCompileIndex(questID, apFile);
             break;
         case 0x46415253:
-            if (current) {
+            if (pNewResponse) {
                 value = 0;
                 TESFile_GetChunkData_uint(apFile, &value, 4);
-                TESResponse_SetCameraPath(current, value);
+                TESResponse_SetCameraPath(pNewResponse, value);
             }
             break;
         case 0x4d414e41:
@@ -354,24 +354,24 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
             }
             break;
         case 0x4d414e53:
-            if (current) {
+            if (pNewResponse) {
                 value = 0;
                 TESFile_GetChunkData_uint(apFile, &value, 4);
-                TESResponse_SetSpeakerIdle(current, value);
+                TESResponse_SetSpeakerIdle(pNewResponse, value);
             }
             break;
         case 0x4d414e4c:
-            if (current) {
+            if (pNewResponse) {
                 value = 0;
                 TESFile_GetChunkData_uint(apFile, &value, 4);
-                TESResponse_SetListenerIdle(current, value);
+                TESResponse_SetListenerIdle(pNewResponse, value);
             }
             break;
         case 0x4d414e54:
-            if (current) {
+            if (pNewResponse) {
                 shortValue = 0;
                 TESFile_GetChunkData_uint(apFile, &shortValue, 2);
-                current->Data_uiPercent = shortValue;
+                pNewResponse->Data_uiPercent = shortValue;
             }
             break;
         case 0x4d414e52:
@@ -442,17 +442,17 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
                 ContextSave context(0x57);
                 void* memory = HeapAllocate(0x18);
                 if (memory)
-                    current = TESResponse_ctor(memory);
+                    pNewResponse = TESResponse_ctor(memory);
                 else
-                    current = 0;
-                TESResponse_Load(current, apFile);
+                    pNewResponse = 0;
+                TESResponse_Load(pNewResponse, apFile);
                 if (!m_ListResponses) {
-                    m_ListResponses = current;
+                    m_ListResponses = pNewResponse;
                 } else {
                     TESResponse* last = m_ListResponses;
                     while (last->pNext)
                         last = last->pNext;
-                    last->pNext = current;
+                    last->pNext = pNewResponse;
                 }
                 context.Restore();
             }
@@ -460,7 +460,7 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     m_Data_usFlags &= 0xBFFF;
     uint32_t flags = formFlags;
@@ -898,12 +898,12 @@ public:
 uint32_t TESTopicInfo::GetForcedAlias() const
 {
     BSAutoReadLock locker(InfoMapLock);
-    uint32_t result = 0xFFFFFFFF;
+    uint32_t uireturnvalue = 0xFFFFFFFF;
     ForcedAliasEntry* entry = AllForcedREFAliasMap.Find(this);
     if (entry) {
-        result = entry->value;
+        uireturnvalue = entry->value;
     }
-    return result;
+    return uireturnvalue;
 }
 }   // namespace ns_TESTopicInfo_GetForcedAlias
 
@@ -982,12 +982,12 @@ public:
 uint32_t TESTopicInfo::GetChallengeLevel() const
 {
     BSAutoReadLock locker(InfoMapLock);
-    uint32_t result = 0;
+    uint32_t uevalue = 0;
     ChallengeLevelEntry* entry = AllSpeechChallengeMap.Find(this);
     if (entry) {
-        result = entry->value;
+        uevalue = entry->value;
     }
-    return result;
+    return uevalue;
 }
 }   // namespace ns_TESTopicInfo_GetChallengeLevel
 
@@ -1066,12 +1066,12 @@ public:
 uint32_t TESTopicInfo::GetSuccessLevel() const
 {
     BSAutoReadLock locker(InfoMapLock);
-    uint32_t result = 0xFFFFFFFF;
+    uint32_t uevalue = 0xFFFFFFFF;
     SuccessLevelEntry* entry = AllSuccessChallengeMap.Find(this);
     if (entry) {
-        result = entry->value;
+        uevalue = entry->value;
     }
-    return result;
+    return uevalue;
 }
 }   // namespace ns_TESTopicInfo_GetSuccessLevel
 
@@ -1158,14 +1158,14 @@ extern PromptMap AllPromptMap_at_8;
 // src: PC_PDB_2019 0x140621f00
 const char* TESTopicInfo::GetPrompt() const {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(InfoMapLock);
-    const char* retval = "";
+    const char* pstring = "";
     BGSLocalizedString prompt;
     if (AllPromptMap_at_8.GetAt(this, prompt)) {
-        retval = prompt.QString();
+        pstring = prompt.QString();
     } else if (TESTopicInfo* pgroup = GetParentInfoGroup()) {
-        retval = pgroup->GetPrompt();
+        pstring = pgroup->GetPrompt();
     }
-    return retval;
+    return pstring;
 }
 }   // namespace ns_TESTopicInfo_GetPrompt
 
@@ -1330,12 +1330,12 @@ public:
 uint32_t TESTopicInfo::GetGreetDistance() const
 {
     BSAutoReadLock locker(InfoMapLock);
-    uint32_t result = 0;
+    uint32_t pretval = 0;
     GreetDistanceEntry* entry = AllGreetDistanceMap.Find(this);
     if (entry) {
-        result = entry->value;
+        pretval = entry->value;
     }
-    return result;
+    return pretval;
 }
 }   // namespace ns_TESTopicInfo_GetGreetDistance
 
@@ -1550,12 +1550,12 @@ BGSScene* TESTopicInfo::RunResult(
         (aeScript == TOPIC_INFO_RESULT_BEGIN) ? usBegin : usEnd,
         BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount>());
 
-    if (TESTopicInfo* pData = pDataInfo)
+    if (TESTopicInfo* psharedInfo = pDataInfo)
     {
         TopicInfoStagePair kDataStages;
-        AllQuestStageMap_at_8.GetAt(pData, kDataStages);
+        AllQuestStageMap_at_8.GetAt(psharedInfo, kDataStages);
         TESObjectREFR_Events::SendTopicInfo(
-            pData->iFormID,
+            psharedInfo->iFormID,
             spref,
             (aeScript == TOPIC_INFO_RESULT_BEGIN) ? TESTopicInfoEvent::kBegin : TESTopicInfoEvent::kEnd,
             (aeScript == TOPIC_INFO_RESULT_BEGIN) ? kDataStages.usBeginStage : kDataStages.usEndStage,
@@ -1569,16 +1569,16 @@ BGSScene* TESTopicInfo::RunResult(
         m_Data.usFlags |= 0x4000;
     }
 
-    BGSScene* pScene = 0;
+    BGSScene* pstartscene = 0;
     if (!abSkipSceneStart)
     {
-        pScene = GetScene();
+        pstartscene = GetScene();
         if (aeScript == TOPIC_INFO_RESULT_BEGIN && (m_Data.usFlags & 1) == 0)
         {
             StartScene(spref);
         }
     }
-    return pScene;
+    return pstartscene;
 }
 }   // namespace ns_TESTopicInfo_RunResult
 
@@ -1765,16 +1765,16 @@ public:
 // src: PC_PDB_2019 0x1406234f0
 BGSScene* TESTopicInfo::StartSceneOnEnd(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef)
 {
-    BGSScene* pScene = nullptr;
+    BGSScene* pstartscene = nullptr;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (spref) {
         if (m_Data.usFlags & 1) {
-            pScene = GetScene();
+            pstartscene = GetScene();
             StartScene(spref);
         }
     }
-    return pScene;
+    return pstartscene;
 }
 }   // namespace ns_TESTopicInfo_StartSceneOnEnd
 
@@ -2165,14 +2165,14 @@ void BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator(const char* a
 {
     uint32_t length = static_cast<uint32_t>(strlen(apString)) + 1;
     MemoryManager::AutoScrapBuffer buff(length, 8);
-    char* text = static_cast<char*>(buff.pPtr);
-    strcpy_s(text, length, apString);
+    char* pctempSplitStringAS = static_cast<char*>(buff.pPtr);
+    strcpy_s(pctempSplitStringAS, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
         arSplitStrings.BSTArray_BSFixedStringCS_BSScrapArrayAllocator_Add(BSFixedStringCS(""));
     }
     char* ptokContext = nullptr;
-    for (char* pcharSplitOn = strtok_s(text, apSplitOn, &ptokContext); pcharSplitOn; pcharSplitOn = strtok_s(nullptr, apSplitOn, &ptokContext)) {
+    for (char* pcharSplitOn = strtok_s(pctempSplitStringAS, apSplitOn, &ptokContext); pcharSplitOn; pcharSplitOn = strtok_s(nullptr, apSplitOn, &ptokContext)) {
         arSplitStrings.Push(BSFixedStringCS(pcharSplitOn));
         if (abAllowEmptyFields) {
             while (*ptokContext && strchr(apSplitOn, *ptokContext)) {

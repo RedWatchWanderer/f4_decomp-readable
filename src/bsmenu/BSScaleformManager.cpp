@@ -1906,7 +1906,7 @@ const unsigned int BSStreamParser<T>::uiMatchIndexMaskC = BSStreamParser<T>::uiD
 template <class T>
 bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& arToken, const T* apDelimiters)
 {
-    bool bFound = false;
+    bool btokenParsed = false;
     T c;
 
     if (pReadPosition)
@@ -1925,7 +1925,7 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
         while (*pReadPosition != NullValueC || BufferStream())
         {
             // skip the delimiters before a token (not inside a token carried over from the last buffer)
-            while ((c = *pReadPosition) != NullValueC && !bFound && GetDelimiterBit(c))
+            while ((c = *pReadPosition) != NullValueC && !btokenParsed && GetDelimiterBit(c))
                 ++pReadPosition;
 
             if (c != NullValueC)
@@ -1939,20 +1939,20 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
                     // the token ends at a delimiter in this buffer
                     *pReadPosition = NullValueC;
                     ++pReadPosition;
-                    if (!bFound)
+                    if (!btokenParsed)
                         arToken.Set(pstart, 0);
                     else
                         arToken += pstart;
-                    bFound = true;
+                    btokenParsed = true;
                     break;
                 }
 
                 // the buffer ends inside the token: keep what was read and buffer the rest
-                if (!bFound)
+                if (!btokenParsed)
                     arToken.Set(pstart, 0);
                 else
                     arToken += pstart;
-                bFound = arToken.QLength() != 0;
+                btokenParsed = arToken.QLength() != 0;
             }
         }
 
@@ -1967,7 +1967,7 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
             }
         }
     }
-    return bFound;
+    return btokenParsed;
 }
 
 // the narrow parser's instance

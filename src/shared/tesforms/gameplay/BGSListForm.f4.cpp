@@ -302,8 +302,8 @@ bool BGSListForm::Load(TESFile* apFile)
     Unknown_ContextScope scope(0x62);
     LoadForm(apFile);
     SetInitialized(false);
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        switch (eChunk) {
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case CHUNK_FULL: {
             BGSLocalizedString temp;
             temp.LoadChunk(*apFile);

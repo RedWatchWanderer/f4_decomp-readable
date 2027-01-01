@@ -1221,36 +1221,36 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
     if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->bCrimeReporting)
         return;
 
-    Actor* pRefActor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; // ACHR_ID (src: PDB 1.10.155, enumeration ENUM_FORM_ID)
-    if (pRefActor)
+    Actor* ptargactor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; // ACHR_ID (src: PDB 1.10.155, enumeration ENUM_FORM_ID)
+    if (ptargactor)
     {
-        if (pRefActor->pCurrentProcess)
+        if (ptargactor->pCurrentProcess)
         {
-            TESPackage* pPackage = pRefActor->pCurrentProcess->GetPackageThatIsRunning();
+            TESPackage* pPackage = ptargactor->pCurrentProcess->GetPackageThatIsRunning();
             if (pPackage && pPackage->PackData.cPackType == PTYPE_PICKPOCKET_WARNING)
                 return;
         }
-        pRefActor->ForceDetect(this, false, -1.0f);
+        ptargactor->ForceDetect(this, false, -1.0f);
     }
 
-    unsigned int uiCrimeGold = 1;
+    unsigned int ivalue = 1;
     if (apObj)
     {
         if (apObj->spInstanceData)
-            uiCrimeGold = static_cast<unsigned int>(apObj->spInstanceData->GetValue() * ainumb);
+            ivalue = static_cast<unsigned int>(apObj->spInstanceData->GetValue() * ainumb);
         else
-            uiCrimeGold = static_cast<unsigned int>(TESValueForm::GetFormValue(apObj->pObject, 0) * ainumb);
-        if (uiCrimeGold < 1)
-            uiCrimeGold = 1;
+            ivalue = static_cast<unsigned int>(TESValueForm::GetFormValue(apObj->pObject, 0) * ainumb);
+        if (ivalue < 1)
+            ivalue = 1;
     }
 
-    if (pRefActor)
+    if (ptargactor)
     {
-        if (pRefActor->GetIgnoreCrime(PackageNS::CRIME_TYPE_PICKPOCKET, this, apRef, uiCrimeGold) || pRefActor->GetFlag(BOOL_TRESPASSING))
+        if (ptargactor->GetIgnoreCrime(PackageNS::CRIME_TYPE_PICKPOCKET, this, apRef, ivalue) || ptargactor->GetFlag(BOOL_TRESPASSING))
         {
-            pRefActor->SayCrimeDialogue(PackageNS::CRIME_TYPE_PICKPOCKET, this, apRef, DST_COMBAT_PICKPOCKET_NC);
-            if (pRefActor->pCurrentProcess)
-                pRefActor->pCurrentProcess->SetPickpocketed(true);
+            ptargactor->SayCrimeDialogue(PackageNS::CRIME_TYPE_PICKPOCKET, this, apRef, DST_COMBAT_PICKPOCKET_NC);
+            if (ptargactor->pCurrentProcess)
+                ptargactor->pCurrentProcess->SetPickpocketed(true);
             return;
         }
     }
@@ -1267,21 +1267,21 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spcrimeRef(pcrime->GetCrimeTarget());
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcriminal(pcrime->GetCriminal());
 
-    ForceDetect(pRefActor, false, -1.0f);
+    ForceDetect(ptargactor, false, -1.0f);
 
-    if (pRefActor)
+    if (ptargactor)
     {
-        pRefActor->spExtraList->AddToPlayerCrimeList(pcrime, BSTSingletonSDMBase_pinstanceS_Calendar->GetHour());
-        pRefActor->AddFactionMinorCrime(PackageNS::CRIME_TYPE_PICKPOCKET);
+        ptargactor->spExtraList->AddToPlayerCrimeList(pcrime, BSTSingletonSDMBase_pinstanceS_Calendar->GetHour());
+        ptargactor->AddFactionMinorCrime(PackageNS::CRIME_TYPE_PICKPOCKET);
     }
 
     pcrime->AddtoActorKnowList(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(this));
     BSTSingletonSDMBase_pinstanceS_ProcessLists->AddtoGlobalCrimeList(pcrime);
 
-    TESFaction* pCrimeFaction = 0;
-    if (pRefActor)
-        pRefActor->GetCrimeTrackingFaction();
-    pcrime->pCrimeFaction = pCrimeFaction;
+    TESFaction* pcrimefac = 0;
+    if (ptargactor)
+        ptargactor->GetCrimeTrackingFaction();
+    pcrime->pCrimeFaction = pcrimefac;
 
     if (m_uFlags.GetBit(0x8000))
     {
@@ -1298,10 +1298,10 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
         iThiefCrimeStamp = BSTSingletonSDMBase_pinstanceS_Calendar->GetPackedDate();
     }
 
-    if (pRefActor)
+    if (ptargactor)
     {
-        pRefActor->SayCrimeDialogue(PackageNS::CRIME_TYPE_PICKPOCKET, this, apRef, DST_COMBAT_PICKPOCKET);
-        pRefActor->InitiateAlarm(pcrime, 0, true, 0);
+        ptargactor->SayCrimeDialogue(PackageNS::CRIME_TYPE_PICKPOCKET, this, apRef, DST_COMBAT_PICKPOCKET);
+        ptargactor->InitiateAlarm(pcrime, 0, true, 0);
     }
 
     bool bGatherActors;
@@ -1319,54 +1319,54 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
         FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor = { actorarray, pcrime->GetCriminal(), pcrime->GetCrimeTarget() };
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(CrimeVisitor);
 
-        TESFaction* pWitnessFaction = 0;
+        TESFaction* pwitness = 0;
         bool bAssignedFaction = false;
-        for (unsigned int uiIndex = 0; uiIndex < actorarray.QSize(); ++uiIndex)
+        for (unsigned int i = 0; i < actorarray.QSize(); ++i)
         {
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(actorarray[uiIndex]);
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(actorarray[i]);
             if (spactor)
             {
                 TESFaction* pcrimfaction = spactor->GetCrimeTrackingFaction();
-                if (!pWitnessFaction && pcrimfaction && pCrimeFaction != pcrimfaction && pcrimfaction->CrimeData.Crimevalues.iPickpocketCrimeGold > 0 && spactor->HasFactionThatCaresAboutCrime(pCrimeFaction) && spactor->RequestDetectionLevel(pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0)
+                if (!pwitness && pcrimfaction && pcrimefac != pcrimfaction && pcrimfaction->CrimeData.Crimevalues.iPickpocketCrimeGold > 0 && spactor->HasFactionThatCaresAboutCrime(pcrimefac) && spactor->RequestDetectionLevel(pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0)
                 {
                     if (spactor->m_uFlags.GetBit(0x40000000))
                     {
-                        pCrimeFaction = spactor->GetCrimeTrackingFaction();
-                        pcrime->pCrimeFaction = pCrimeFaction;
+                        pcrimefac = spactor->GetCrimeTrackingFaction();
+                        pcrime->pCrimeFaction = pcrimefac;
                         bAssignedFaction = true;
                     }
                     else
                     {
-                        pWitnessFaction = spactor->GetCrimeTrackingFaction();
+                        pwitness = spactor->GetCrimeTrackingFaction();
                     }
                 }
-                pcrime->AddtoActorKnowList(actorarray[uiIndex]);
+                pcrime->AddtoActorKnowList(actorarray[i]);
                 spactor->pCurrentProcess->SetCrimeReaction(pcrime);
             }
         }
-        if (pWitnessFaction && !bAssignedFaction)
+        if (pwitness && !bAssignedFaction)
         {
-            pCrimeFaction = pWitnessFaction;
-            pcrime->pCrimeFaction = pWitnessFaction;
+            pcrimefac = pwitness;
+            pcrime->pCrimeFaction = pwitness;
         }
     }
 
     if (pcrime->pCrimeFaction)
         pCurrentProcess->CallforHelp(this, pcrime);
 
-    if (pRefActor)
+    if (ptargactor)
     {
-        pRefActor->AddCrimeTrackingFactionCrimeGold(pcrime);
-        if (!pRefActor->m_uFlags.GetBit(0x40000000))
+        ptargactor->AddCrimeTrackingFactionCrimeGold(pcrime);
+        if (!ptargactor->m_uFlags.GetBit(0x40000000))
         {
-            if (!pRefActor->GetFlag(BOOL_ANGRY_WITH_PLAYER))
+            if (!ptargactor->GetFlag(BOOL_ANGRY_WITH_PLAYER))
                 pPlayer_2->ClearCachedFactionFightReaction(true);
-            pRefActor->SetFlag(BOOL_ANGRY_WITH_PLAYER, true);
+            ptargactor->SetFlag(BOOL_ANGRY_WITH_PLAYER, true);
         }
         if (!pcrime->bguardrespond)
-            pCurrentProcess->EnterCombat(pRefActor, this, 0);
-        if (pCrimeFaction)
-            pCrimeFaction->SetPCAnEnemy(true, true);
+            pCurrentProcess->EnterCombat(ptargactor, this, 0);
+        if (pcrimefac)
+            pcrimefac->SetPCAnEnemy(true, true);
     }
 
     pcrime->bProcessed = true;

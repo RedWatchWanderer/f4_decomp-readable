@@ -153,7 +153,7 @@ bool TESFurniture::GetActivateText(
     TESObjectREFR* apItemActivated,
     BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString)
 {
-    const BGSKeyword* pNoSitKeyword = static_cast<const BGSKeyword*>(
+    const BGSKeyword* pspecialKW = static_cast<const BGSKeyword*>(
         BGSDefaultObjectManager::QInstance().pDefaultObjects[kDefaultObject_FurnitureNoSitKeyword]);
     BGSLocalizedString alttext;
 
@@ -163,10 +163,10 @@ bool TESFurniture::GetActivateText(
         return true;
     }
 
-    REFR_LOCK* pLock = apItemActivated->GetLock();
-    if (pLock && pLock->IsLocked())
+    REFR_LOCK* plock = apItemActivated->GetLock();
+    if (plock && plock->IsLocked())
     {
-        LOCK_LEVEL elevel = pLock->GetLockLevel(apItemActivated);
+        LOCK_LEVEL elevel = plock->GetLockLevel(apItemActivated);
         if (elevel == kLockLevel_Inaccessible)
         {
             const char* pLockName = pLockLevelNames[kLockLevel_Inaccessible]->uValue.str;
@@ -175,9 +175,9 @@ bool TESFurniture::GetActivateText(
         else
         {
             const char* pLockName;
-            if (pLock->pKey && pPlayer_2->HasObjectId(pLock->pKey->iFormID, true))
+            if (plock->pKey && pPlayer_2->HasObjectId(plock->pKey->iFormID, true))
             {
-                pLockName = pLock->pKey->strFullName.QString();
+                pLockName = plock->pKey->strFullName.QString();
             }
             else
             {
@@ -219,7 +219,7 @@ bool TESFurniture::GetActivateText(
             return true;
         }
 
-        if ((iFurnFlags & kFurnFlag_Sit) > 0 && !kKeywordForm.HasKeyword(pNoSitKeyword, 0))
+        if ((iFurnFlags & kFurnFlag_Sit) > 0 && !kKeywordForm.HasKeyword(pspecialKW, 0))
         {
             arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), sSit.uValue.str);
             return true;

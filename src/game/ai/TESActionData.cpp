@@ -109,10 +109,10 @@ public:
 ActorState* TESActionData::GetActorState() const
 {
     TESObjectREFR* reference = spRef_m_pObject;
-    Actor* actor = NULL;
+    Actor* pactor = NULL;
     if (reference)
-        actor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : NULL;
-    return actor;
+        pactor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : NULL;
+    return pactor;
 }
 }   // namespace ns_TESActionData_GetActorState
 

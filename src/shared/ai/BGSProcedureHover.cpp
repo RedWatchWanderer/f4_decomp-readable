@@ -343,11 +343,11 @@ void BGSProcedureHover::InitActorLocation(BGSProcessContext &arContext, BGSVisit
         elevatedPos.z += GetFloat(arContext, 1, 0.0f);
         ractor->SetLocationOnReference(elevatedPos);
         TESObjectCELL *pintcell = loc->GetCell();
-        TESWorldSpace *pWorld = loc->GetWorldSpace();
+        TESWorldSpace *pworld = loc->GetWorldSpace();
         float fHeading = loc->HasAngle() ? loc->GetAngle() : ractor->vtbl->GetHeading(ractor);
         TaskQueueInterface_pInstance->QueueActorSetPosition(ractor, pintcell, elevatedPos, fHeading, false, false);
         ractor->StartFlight(FLY_STATE_HOVERING);
-        TESObjectREFR::MoveRefToNewSpace(ractor, pintcell, pWorld);
+        TESObjectREFR::MoveRefToNewSpace(ractor, pintcell, pworld);
         rexecState->spPath.reset();
     }
 }
@@ -1040,10 +1040,10 @@ void Actor::UpdateActorSpeed()
     if (pproc)
     {
         ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);
-        const uint32_t state = pactorPackC && pactorPackC->HasActiveSlot()
+        const uint32_t emoveModeC = pactorPackC && pactorPackC->HasActiveSlot()
             ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), pactorPackC->ucPreferredSpeed)
             : 0x41;
-        AIProcess_SetActorsAnimation(pproc, this, state, true);
+        AIProcess_SetActorsAnimation(pproc, this, emoveModeC, true);
     }
 }
 }   // namespace ns_UpdateActorSpeed
@@ -1208,12 +1208,12 @@ struct PathingRequest
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyHover(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
-	PathingRequest* pOld = *apThis;
+	PathingRequest* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyHover

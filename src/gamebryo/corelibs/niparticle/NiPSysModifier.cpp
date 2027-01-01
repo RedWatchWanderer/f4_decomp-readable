@@ -108,9 +108,9 @@ void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream& kStream)
 		NiStream_LoadFixedString(&kStream, &self->m_kName);
 	StreamRead(&kStream, &self->m_uiOrder, 4);
 	NiStream_ReadLinkID(&kStream);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bActive = value != 0;
+	char bActive;
+	StreamRead(&kStream, &bActive, 1);
+	self->m_bActive = bActive != 0;
 }
 }   // namespace ns_NiPSysModifier_LoadBinary
 
@@ -476,11 +476,11 @@ void NiObject_ProcessClone(NiPSysEmitter* emitter, CloningProcess* cloning);
 void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
 {
     NiObject_ProcessClone(this, cloning);
-    LocalNiObject* clone = 0;
-    GetAt(cloning, this, clone);
-    LocalNiObject* destination = clone;
-    GetAt(cloning, m_pkTarget, clone);
-    destination->SetEmitterObject(clone);
+    LocalNiObject* pkClone = 0;
+    GetAt(cloning, this, pkClone);
+    LocalNiObject* pkDest = pkClone;
+    GetAt(cloning, m_pkTarget, pkClone);
+    pkDest->SetEmitterObject(pkClone);
 }
 
 // @f4 0x141c65180  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:36

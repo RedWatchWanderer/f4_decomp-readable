@@ -3521,7 +3521,7 @@ void ModManager_AddModDataToPluginArray(const char* astrPluginName, Value* arMod
     else
         pluginArraySize = 0;
 
-    for (unsigned int i = 0; i < pluginArraySize; ++i) {
+    for (unsigned int pluginIdx = 0; pluginIdx < pluginArraySize; ++pluginIdx) {
         Value pluginObj;
         Value currentText;
         Value tempVal;
@@ -3529,7 +3529,7 @@ void ModManager_AddModDataToPluginArray(const char* astrPluginName, Value* arMod
         currentText.pObjectInterface = nullptr; currentText.Type = 0;
         tempVal.pObjectInterface = nullptr; tempVal.Type = 0;
 
-        Scaleform_GFx_Value_ObjectInterface_GetElement(ModManager_LibraryPluginArray.pObjectInterface, ModManager_LibraryPluginArray.mValue, i, &pluginObj);
+        Scaleform_GFx_Value_ObjectInterface_GetElement(ModManager_LibraryPluginArray.pObjectInterface, ModManager_LibraryPluginArray.mValue, pluginIdx, &pluginObj);
         Scaleform_GFx_Value_ObjectInterface_GetMember(pluginObj.pObjectInterface, pluginObj.mValue, "filename", &currentText, IsObjectKind(pluginObj.Type));
         void* fieldData = IsRefcounted(currentText.Type) ? *static_cast<void**>(currentText.mValue) : currentText.mValue;
         if (_stricmp(astrPluginName, static_cast<const char*>(fieldData)) == 0) {
@@ -4008,11 +4008,11 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
             ModManagerPluginUtility_DeleteFilesUsingManifest(strfoundManifest.Get());
             BSSystemFile_DeleteFileA(strfoundManifest.Get());
         } else {
-            ModFile* file = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
-            if (file) {
-                TESFile_SetChecked(file, false);
-                TESFile_CloseTES(file, true);
-                TESDataHandler_RemoveListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, file);
+            ModFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
+            if (pfile) {
+                TESFile_SetChecked(pfile, false);
+                TESFile_CloseTES(pfile, true);
+                TESDataHandler_RemoveListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pfile);
             }
             ModManager_FixModDependencies();
             FormatFixedString260(&strPath, "%sdata/%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, filenameVal.String());
@@ -5840,15 +5840,15 @@ struct ManifestVisitor
 extern "C" int MainMenu_ModManager_lambda_a4f87ba9_operator_call(const ManifestVisitor* captures, const char* apFilePath)
 {
     Scaleform::GFx::Value modDataObj;
-    const char* name = strrchr(apFilePath, '/') + 1;
+    const char* pfilename = strrchr(apFilePath, '/') + 1;
     const char* dash = strchr(apFilePath, '-');
     const char* pext = strrchr(apFilePath, '.');
     memset(captures->nameBuffer, 0, sizeof(captures->nameBuffer));
 
     if (dash && pext && _stricmp(pext, ".manifest") == 0)
     {
-        const size_t nameLength = dash - name;
-        CopyManifestPart(captures->nameBuffer, name, nameLength);
+        const size_t nameLength = dash - pfilename;
+        CopyManifestPart(captures->nameBuffer, pfilename, nameLength);
         if (!ModManager_ModsDataMap.GetMember(captures->nameBuffer, &modDataObj) &&
             !ModManager_BlacklistedMods.GetMember(captures->nameBuffer, &modDataObj))
         {
@@ -5985,11 +5985,11 @@ template<>
 void BSTArray<String, BSScrapArrayAllocator>::ConstructItems<const char*>(
     unsigned aiStartIndex, unsigned aiCount, const char* aP0)
 {
-    String* next = static_cast<String*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        if (next) {
-            new (next) String;
-            next->Set(aP0, 0);
+    String* ploc = static_cast<String*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        if (ploc) {
+            new (ploc) String;
+            ploc->Set(aP0, 0);
         }
 }
 }   // namespace ns_BSTArray_ConstructItems_MainMenu_ModManager
@@ -6011,9 +6011,9 @@ struct BSTArray_ModManager_AsyncModRequest_ptr
 
 int Find_lambda_e175790a(BSTArray_ModManager_AsyncModRequest_ptr* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int found = -1;
-    for (uint64_t index = aiStartIndex; aiStartIndex < count; ++aiStartIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < isize; ++aiStartIndex, ++index)
     {
         if (found != -1)
             break;
@@ -9585,15 +9585,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Add
 
@@ -9608,15 +9608,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add
 
@@ -9628,11 +9628,11 @@ uint32_t InsertHeapArrayValueOfSize158(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x158);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_BSPlatform_BSUserContent(fields, index, 1, value);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x158);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_BSPlatform_BSUserContent(fields, iindex, 1, value);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140b79270  bscore/BSTArray.inl:584
@@ -9644,11 +9644,11 @@ uint32_t InsertHeapArrayValueOfSize58(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x58);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_ReleaseNote(fields, index, 1, aValue);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x58);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_ReleaseNote(fields, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_Add
 
@@ -10004,12 +10004,12 @@ struct BSPlatform_BSUserContentArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void BSPlatform_BSUserContentArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSPlatform_BSUserContent* item = &static_cast<BSPlatform_BSUserContent*>(data)[aiStartIndex];
+    BSPlatform_BSUserContent* ploc = &static_cast<BSPlatform_BSUserContent*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->BSPlatform_BSUserContent_ctor();
+        if (ploc) {
+            ploc->BSPlatform_BSUserContent_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSPlatform_BSUserContent

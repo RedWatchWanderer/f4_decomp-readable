@@ -229,40 +229,40 @@ static inline Actor* AsActor(TESObjectREFR* apRef)
 
 BSSimpleList<Crime*>* ProcessLists::RemoveCrimesForYieldCheck(float afTime)
 {
-    BSSimpleList<Crime*>* pYieldList = 0;
+    BSSimpleList<Crime*>* pReturnList = 0;
     for (BSSimpleList<Crime*>* pNode : GlobalCrimeListArray)
     {
         BSSimpleList<Crime*>* pPrev = 0;
         while (pNode && !static_cast<CrimeList*>(pNode)->IsEmpty())
         {
-            Crime* pCrime = pNode->m_item;
-            if (!(GetTimeElapsed(pCrime->fCrimeTimeStamp) > afTime))
+            Crime* pcrime = pNode->m_item;
+            if (!(GetTimeElapsed(pcrime->fCrimeTimeStamp) > afTime))
             {
             NiPointer<TESObjectREFR> spVictim;
-            Actor* pVictim = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pCrime->hCrimetarget, spVictim) ? AsActor(spVictim) : 0;
+            Actor* pVictim = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pcrime->hCrimetarget, spVictim) ? AsActor(spVictim) : 0;
             if (pVictim)
             {
-                TESFaction* pFaction = pCrime->pCrimeFaction;
-                if (pFaction && !BSTSingletonSDMBase_pinstanceS_ProcessLists->IsEnemyFactionofOtherCrime(pFaction, pCrime))
+                TESFaction* pFaction = pcrime->pCrimeFaction;
+                if (pFaction && !BSTSingletonSDMBase_pinstanceS_ProcessLists->IsEnemyFactionofOtherCrime(pFaction, pcrime))
                     pFaction->SetPCAnEnemy(false, false);
-                BSSimpleList<Crime*>* pPlayerCrimes = pVictim->spExtraList.pPtr->GetPlayerCrimeList();
-                if (pPlayerCrimes)
-                    static_cast<CrimeList*>(pPlayerCrimes)->Remove(pCrime);
+                BSSimpleList<Crime*>* pcrimelist = pVictim->spExtraList.pPtr->GetPlayerCrimeList();
+                if (pcrimelist)
+                    static_cast<CrimeList*>(pcrimelist)->Remove(pcrime);
                 Actor_SetAngryAtPlayer(pVictim, false);
-                if (pCrime->pCrimeFaction)
-                    pCrime->pCrimeFaction->SetPCAnEnemy(false, false);
+                if (pcrime->pCrimeFaction)
+                    pcrime->pCrimeFaction->SetPCAnEnemy(false, false);
                 if (pPrev)
                 {
-                    static_cast<CrimeList*>(pPrev)->Remove(pCrime);
+                    static_cast<CrimeList*>(pPrev)->Remove(pcrime);
                     pNode = pPrev->m_pkNext;
                 }
                 else
                 {
-                    static_cast<CrimeList*>(pNode)->Remove(pCrime);
+                    static_cast<CrimeList*>(pNode)->Remove(pcrime);
                 }
-                if (!pYieldList)
-                    pYieldList = new CrimeList;
-                static_cast<CrimeList*>(pYieldList)->AddHead(pCrime);
+                if (!pReturnList)
+                    pReturnList = new CrimeList;
+                static_cast<CrimeList*>(pReturnList)->AddHead(pcrime);
             }
             else
             {
@@ -277,5 +277,5 @@ BSSimpleList<Crime*>* ProcessLists::RemoveCrimesForYieldCheck(float afTime)
             }
         }
     }
-    return pYieldList;
+    return pReturnList;
 }

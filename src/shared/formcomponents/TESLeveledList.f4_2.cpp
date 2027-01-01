@@ -232,10 +232,10 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                     pList->CalculateCurrentFormList(asLevel, count, tempcalcA, aeAllBelowForce, abClampToPlayer,
                                                     &localfilter2, apOverrideName);
                 } else if (form->IsBoundObject()) {
-                    TESLeveledList *pAdded = AddCalcedObject(tempcalcA, static_cast<TESBoundObject *>(form),
+                    TESLeveledList *plev = AddCalcedObject(tempcalcA, static_cast<TESBoundObject *>(form),
                                                              count, pcalcextra, &localfilter2, apOverrideName);
-                    if (pAdded)
-                        pAdded->CalculateCurrentFormList(asLevel, count, tempcalcA, aeAllBelowForce,
+                    if (plev)
+                        plev->CalculateCurrentFormList(asLevel, count, tempcalcA, aeAllBelowForce,
                                                          abClampToPlayer, &localfilter2, 0);
                 }
             }
@@ -294,7 +294,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                 }
                 LEVELED_OBJECT *pList = pLeveledListA;
                 if (pList) {
-                    unsigned uiAdded = 0;
+                    unsigned uicalced = 0;
                     for (unsigned char i = 0; i < ucBaseListCount; ++i) {
                         if (asLevel < pList[i].sLevel)
                             continue;
@@ -329,8 +329,8 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                                 }
                             }
                             if (uiOldSize < tempcalcA.size) {
-                                uiAdded += tempcalcA.size - uiOldSize;
-                                if (cMaxUseAllCount && uiAdded >= cMaxUseAllCount) {
+                                uicalced += tempcalcA.size - uiOldSize;
+                                if (cMaxUseAllCount && uicalced >= cMaxUseAllCount) {
                                     while (tempcalcA.size > cMaxUseAllCount)
                                         tempcalcA.PopBack();
                                     i = ucBaseListCount;

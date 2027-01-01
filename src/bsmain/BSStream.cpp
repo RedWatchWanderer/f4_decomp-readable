@@ -245,11 +245,11 @@ void BSStream::ObjectRefRec(NiObjectNET* apObject, unsigned int aiLevels)
     if (aiLevels & 0x1f) {
         NiAVObject* avObject = static_cast<NiAVObject*>(NiObject::DynamicCast(&NiAVObject_ms_RTTI, original));
         if (avObject) {
-            NiNode* node = original->AsNode();
-            if (node && (aiLevels & 1)) {
-                unsigned int I = node->childCount;
+            NiNode* pnode = original->AsNode();
+            if (pnode && (aiLevels & 1)) {
+                unsigned int I = pnode->childCount;
                 while (I) {
-                    NiAVObject* child = node->children[--I];
+                    NiAVObject* child = pnode->children[--I];
                     if (child && (!(aiLevels & 3) || child->AsNode()))
                         ObjectRefRec(child, aiLevels);
                 }
@@ -791,10 +791,10 @@ void BSTextureDB_Demand(Request* request, NiRefObject** result, bool a, uint64_t
 
 void BSStream_LoadShaderTextures(void* unused, void* apcName, void* unused2)
 {
-    for (Source** it = scpSuffixes; *it; ++it)
+    for (Source** ppSuffix = scpSuffixes; *ppSuffix; ++ppSuffix)
     {
         Request cDestName;
-        BSStream_GetModifiedTextureFilename(&cDestName, apcName, *it);
+        BSStream_GetModifiedTextureFilename(&cDestName, apcName, *ppSuffix);
         NiRefObject* sptexture = 0;
         BSTextureDB_Demand(&cDestName, &sptexture, true, 0, 0, false, false, true);
         NiRefObject* object = sptexture;
@@ -924,29 +924,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTabl
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->next) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (pentry->key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->value;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->next = table->pTerminator;
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    previous = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -1122,18 +1122,18 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
+                        if (pEntry == pcoll)
                         {
                             ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
                             pEntry->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
+                            while (pcoll->pNext != pEntry)
+                                pcoll = pcoll->pNext;
                             memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
+                            pcoll->pNext = pFree;
                             ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
@@ -1716,21 +1716,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2
 
@@ -1967,19 +1967,19 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

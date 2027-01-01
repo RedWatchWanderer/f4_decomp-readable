@@ -252,18 +252,18 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess& arCloneData) {
     NiObject* pCloneObj = 0;
     if (arCloneData.m_kCloneMap.GetAt(this, pCloneObj)) {
         BSPSysArrayEmitter* pClone = static_cast<BSPSysArrayEmitter*>(pCloneObj);
-        unsigned int uiValidCount = 0;
+        unsigned int inumBones = 0;
         for (unsigned int uiIndex = pClone->aObjects.GetSize(); uiIndex > 0; --uiIndex) {
             NiAVObject* pObj = pClone->aObjects.GetAt(uiIndex - 1);
-            NiObject* pClonedObj = 0;
-            if (arCloneData.m_kCloneMap.GetAt(pObj, pClonedObj)) {
-                ++uiValidCount;
-                pClone->aObjects.SetAt(uiIndex - 1, static_cast<NiAVObject*>(pClonedObj));
+            NiObject* pdest = 0;
+            if (arCloneData.m_kCloneMap.GetAt(pObj, pdest)) {
+                ++inumBones;
+                pClone->aObjects.SetAt(uiIndex - 1, static_cast<NiAVObject*>(pdest));
             } else {
                 pClone->aObjects.RemoveAt(uiIndex - 1);
             }
         }
-        if (uiValidCount != pClone->aObjects.GetSize()) {
+        if (inumBones != pClone->aObjects.GetSize()) {
             pClone->aObjects.Compact();
         }
     }

@@ -181,16 +181,16 @@ bool CheckIntersection(const SweptShape<SweptShape<AABB> > &arShape1, const Poin
   simplex.push_back(kFirst);
   NiPoint3 dir = -simplex.back();
   char result = -1;
-  unsigned iteration = 0;
+  unsigned uiiterations = 0;
   do {
-    if (iteration >= 20)
+    if (uiiterations >= 20)
       break;
     simplex.push_back(SupportLoop(arShape1, arShape2, dir));
     if (!(Dot(simplex.back(), dir) >= 0.0f))
       result = 0;
     else if (UpdateSimplex(simplex, dir))
       result = 1;
-    ++iteration;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -375,16 +375,16 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Box &arShape2) {
   simplex.push_back(Support(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.back();
   char result = -1;
-  unsigned iteration = 0;
+  unsigned uiiterations = 0;
   do {
-    if (iteration >= 20)
+    if (uiiterations >= 20)
       break;
     simplex.push_back(SupportLoop(arShape1, arShape2, dir));
     if (!(Dot(simplex.back(), dir) >= 0.0f))
       result = 0;
     else if (UpdateSimplex(simplex, dir))
       result = 1;
-    ++iteration;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -571,16 +571,16 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Cone &arShape2) {
   simplex.push_back(Support(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.back();
   char result = -1;
-  unsigned iteration = 0;
+  unsigned uiiterations = 0;
   do {
-    if (iteration >= 20)
+    if (uiiterations >= 20)
       break;
     simplex.push_back(SupportLoop(arShape1, arShape2, dir));
     if (!(Dot(simplex.back(), dir) >= 0.0f))
       result = 0;
     else if (UpdateSimplex(simplex, dir))
       result = 1;
-    ++iteration;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }
@@ -767,16 +767,16 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const HalfSpace &arShap
   simplex.push_back(Support(arShape1, arShape2, NiPoint3_UNIT_X));
   NiPoint3 dir = -simplex.back();
   char result = -1;
-  unsigned iteration = 0;
+  unsigned uiiterations = 0;
   do {
-    if (iteration >= 20)
+    if (uiiterations >= 20)
       break;
     simplex.push_back(SupportLoop(arShape1, arShape2, dir));
     if (!(Dot(simplex.back(), dir) >= 0.0f))
       result = 0;
     else if (UpdateSimplex(simplex, dir))
       result = 1;
-    ++iteration;
+    ++uiiterations;
   } while (result == -1);
   return result == 1;
 }

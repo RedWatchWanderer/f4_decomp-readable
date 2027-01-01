@@ -822,10 +822,10 @@ void BGSSaveLoadManager::EndLoadGame()
         pLocation->HandleLocationLoad();
     }
 
-    TESWorldSpace* pWorldSpace = TESObjectREFR_GetWorldSpace(pPlayer);
-    if (pWorldSpace) {
+    TESWorldSpace* pworldSpace = TESObjectREFR_GetWorldSpace(pPlayer);
+    if (pworldSpace) {
         TESObjectCELL::SkipVisibleDistantFadeForLoadedCells();
-        pWorldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::UPDATE_LOAD, false);
+        pworldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::UPDATE_LOAD, false);
         tes->UpdateCurrentGridCell(pPlayer->data.Location, true, 0);
     }
     pIOManager_2->LoadQueuedPriority(IO_PRIORITY_LOADGAME);
@@ -912,11 +912,11 @@ void BGSSaveLoadManager::EndLoadGame()
         BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
     }
 
-    BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>* pPreloaded = TES_QTransitionCellA();
-    for (uint32_t i = 0; i < pPreloaded->size; ++i) {
-        TESObjectCELL* pCell = static_cast<TESObjectCELL**>(pPreloaded->data)[i];
+    BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>* transitionCellArray = TES_QTransitionCellA();
+    for (uint32_t i = 0; i < transitionCellArray->size; ++i) {
+        TESObjectCELL* pCell = static_cast<TESObjectCELL**>(transitionCellArray->data)[i];
         if (pCell && !pCell->spExtraList->GetTransCellCount()) {
-            tes->RemoveCellFromInteriorBuffer(static_cast<TESObjectCELL**>(pPreloaded->data)[i]);
+            tes->RemoveCellFromInteriorBuffer(static_cast<TESObjectCELL**>(transitionCellArray->data)[i]);
             --i;
         }
     }

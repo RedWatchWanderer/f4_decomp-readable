@@ -2059,12 +2059,12 @@ struct BSPathingRequest
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
-	BSPathingRequest* pOld = *apThis;
+	BSPathingRequest* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand

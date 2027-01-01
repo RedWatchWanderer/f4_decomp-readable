@@ -65,7 +65,7 @@ public:
 // Appends a new reference to the obstacle operation, under the lock; always true.
 bool MovementNavmeshBoundsManager::AddOperation(OperationPtr& aspObstacleQuery)
 {
-    BSAutoLock<BSSpinLock> guard(Lock);
+    BSAutoLock<BSSpinLock> autoLock(Lock);
     spBuildObstacleQueriesA.Push(aspObstacleQuery);
     return true;
 }
@@ -134,19 +134,19 @@ void MovementNavmeshBoundsManager::Update()
 {
     AllocationContextScope context;
     (&etMemContextS)[0] = 0x47;
-    uint32_t index = 0u;
+    uint32_t ibuildObstacleCount = 0u;
     BSAutoLock<BSSpinLock> autoLock(Lock);
 
     while (base.size != 0u)
     {
-        if (index >= iMaxObstacleBuildPerFrame_uValue_str)
+        if (ibuildObstacleCount >= iMaxObstacleBuildPerFrame_uValue_str)
             break;
 
         BuildOperation* operation = *static_cast<BuildOperation**>(allocator.data);
         if (operation)
             _InterlockedIncrement(&operation->refCount);
 
-        ++index;
+        ++ibuildObstacleCount;
         VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(operation->location, operation->unk2f0, operation->unk2f4,
                       operation->obstacles);
         operation->unk2b8 = 0u;

@@ -267,13 +267,13 @@ struct ScatterTable {
 bool ScatterTable::BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_CombatObjectBase* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* cur = entry;
+            BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -287,18 +287,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase
                 BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase), entry, sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase), phead, sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -437,24 +437,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_CombatObject_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatObject_2
 
@@ -470,26 +470,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject_2
 
@@ -1981,19 +1981,19 @@ void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(BSTScatterTableBase* tab
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries = static_cast<BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

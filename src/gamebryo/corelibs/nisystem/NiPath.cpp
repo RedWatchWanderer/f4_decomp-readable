@@ -259,9 +259,9 @@ bool NiPath_Standardize()
 // @f4 0x141b3e540  gamebryo/corelibs/nisystem/NiPath.cpp:356
 // Replaces every character that is not allowed in a file name with replacement.
 void NiPath_ReplaceInvalidFilenameCharacters(char* name, char replacement) {
-    size_t length = strlen(name);
+    size_t uiLen = strlen(name);
     char* p = name;
-    for (size_t i = 0; i < length; ++i, ++p) {
+    for (size_t i = 0; i < uiLen; ++i, ++p) {
         switch (*p) {
         case '"':
         case '*':

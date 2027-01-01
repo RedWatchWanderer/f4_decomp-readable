@@ -70,18 +70,18 @@ void FreeCameraState::HandleEvent(const ButtonEvent *apEvent) {
       break;
     }
   } else {
-    const BSFixedString &userEvent = apEvent->QUserEvent();
-    if (userEvent == strCameraZDown)
+    const BSFixedString &rev = apEvent->QUserEvent();
+    if (rev == strCameraZDown)
       UpDown.y = -apEvent->fValue;
-    else if (userEvent == strCameraZUp)
+    else if (rev == strCameraZUp)
       UpDown.x = apEvent->fValue;
-    else if (userEvent == UserEvents::QRun())
+    else if (rev == UserEvents::QRun())
       bRunInput = !apEvent->QReleased();
-    else if (userEvent == strWorldZUp)
+    else if (rev == strWorldZUp)
       iWorldZDirection = !apEvent->QReleased();
-    else if (userEvent == strWorldZDown)
+    else if (rev == strWorldZDown)
       iWorldZDirection = apEvent->QReleased() ? 0 : -1;
-    else if (userEvent == strLockToZPlane && apEvent->QReleased())
+    else if (rev == strLockToZPlane && apEvent->QReleased())
       bLockToZPlane = !bLockToZPlane;
   }
   apEvent->eHandled = InputEvent::HR_HANDLED_STOP;

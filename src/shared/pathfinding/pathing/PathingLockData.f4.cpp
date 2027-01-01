@@ -328,9 +328,9 @@ void PathingLockData::Write(BSPathingStreamWrite& arStream) const
     BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hActor));
 
     // Whether an actor follows, then the actor's id and whether the minimum use is respected.
-    bool bHasActor = spactor != 0;
-    arStream.DoWrite(bHasActor);
-    if (bHasActor) {
+    bool bhasActor = spactor != 0;
+    arStream.DoWrite(bhasActor);
+    if (bhasActor) {
         // Q14: the id is kept in a local; passing the call straight as the argument loads the stream's virtual
         // table before the id is fetched.
         uint32_t uiFormID = spactor->DoGetNumericID();

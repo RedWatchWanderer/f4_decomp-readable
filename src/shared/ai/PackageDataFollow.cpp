@@ -81,17 +81,17 @@ public:
 
 // Copies another follow package's data.
 void TESFollowPackageData::Copy(TESPackageData* apCopy) {
-    TESFollowPackageData* source = dynamic_cast<TESFollowPackageData*>(apCopy);
-    if (source) {
-        distance = source->distance;
+    TESFollowPackageData* pcopy = dynamic_cast<TESFollowPackageData*>(apCopy);
+    if (pcopy) {
+        distance = pcopy->distance;
         if (target) {
             delete target;
             target = 0;
         }
-        if (source->target) {
+        if (pcopy->target) {
             void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
             target = memory ? static_cast<PackageTarget*>(memory)->PackageLocation_ctor() : 0;
-            target->PackageLocation_Copy(source->target, false);
+            target->PackageLocation_Copy(pcopy->target, false);
         }
     }
 }

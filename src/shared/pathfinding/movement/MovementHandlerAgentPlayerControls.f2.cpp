@@ -216,12 +216,12 @@ struct DirectionSpeed
 // src: PC_PDB_2019 0x140284790
 bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, PlayerControlsMovementData const& arPreviousFrameMovementData, PlayerControlsMovementData const& arInputData, float afInputTargetAngleC, bool abMovementChangeC)
 {
-    bool bResult = false;
+    bool bplayedAnim = false;
     DampenOutput = true;
     if (bDoPlayerControlsPickIdleSC_uValue_str && pRegisterInterface)
     {
-        IMovementSelectIdle* pSelectIdle = pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
-        if (pSelectIdle && !pSelectIdle->QIdleBlocked())
+        IMovementSelectIdle* pselectIdleInterface = pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
+        if (pselectIdleInterface && !pselectIdleInterface->QIdleBlocked())
         {
             if (abMovementChangeC)
             {
@@ -245,7 +245,7 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                 __declspec(align(16)) NiPoint3A targetAngle(NiPoint3(0.0f, 0.0f, afInputTargetAngleC));
                 idleSelectionData.DesiredMovement_Orientation = targetAngle;
 
-                float fAngleDelta = arInputData.TargetAngle_WS.z - LastSelectedIdleToDirection;
+                float ftargetAngleDiff = arInputData.TargetAngle_WS.z - LastSelectedIdleToDirection;
 
                 MovementLargeDelta::IdleSelectionData calculatedEnum;
                 MovementLargeDelta::GenerateIdleSelectionEnums(idleSelectionData, calculatedEnum);
@@ -259,18 +259,18 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                 if (calculatedEnum.FromState.eDirection == PathingRequestFlyOrbit::DIR_CCW && calculatedEnum.ToState.eDirection == 5)
                     DisableLargeDeltaTimer = 1.0f;
 
-                if (fAngleDelta > 3.1415927f)
-                    fAngleDelta = fmodf(fAngleDelta - -3.1415927f, 6.2831855f) - 3.1415927f;
-                else if (fAngleDelta < -3.1415927f)
-                    fAngleDelta = fmodf(fAngleDelta - -3.1415927f, 6.2831855f) + 3.1415927f;
+                if (ftargetAngleDiff > 3.1415927f)
+                    ftargetAngleDiff = fmodf(ftargetAngleDiff - -3.1415927f, 6.2831855f) - 3.1415927f;
+                else if (ftargetAngleDiff < -3.1415927f)
+                    ftargetAngleDiff = fmodf(ftargetAngleDiff - -3.1415927f, 6.2831855f) + 3.1415927f;
 
                 if (0.0f > DisableLargeDeltaTimer &&
                     (0.0f > NewIdleSelectionDelay || !abPlayingIdleC) &&
                     calculatedEnum.QHasChange() &&
-                    (!abPlayingIdleC || calculatedEnum.ToState.eState != LastSelectedEnum.ToState.eState || fabsf(fAngleDelta) > 0.7f))
+                    (!abPlayingIdleC || calculatedEnum.ToState.eState != LastSelectedEnum.ToState.eState || fabsf(ftargetAngleDiff) > 0.7f))
                 {
-                    bResult = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(*pMovementState, *pSelectIdle, idleSelectionData);
-                    if (bResult)
+                    bplayedAnim = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(*pMovementState, *pselectIdleInterface, idleSelectionData);
+                    if (bplayedAnim)
                     {
                         if (calculatedEnum.ToState.eDirection == 5 && calculatedEnum.FromState.eState == 2)
                             NewIdleSelectionDelay = 0.6f;
@@ -304,7 +304,7 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                 }
                 if (bStop)
                 {
-                    pSelectIdle->StopIdle(fBlendTime);
+                    pselectIdleInterface->StopIdle(fBlendTime);
                     DampenOutput = false;
                     DampenTimeReducedTime = 0.1f;
                     NewIdleSelectionDelay = 0.0f;
@@ -313,8 +313,8 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
         }
     }
 
-    WaitingForAnimation = WaitingForAnimation || bResult;
-    return bResult;
+    WaitingForAnimation = WaitingForAnimation || bplayedAnim;
+    return bplayedAnim;
 }
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

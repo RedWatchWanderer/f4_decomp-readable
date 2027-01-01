@@ -209,8 +209,8 @@ void GameScript::Profiler::CreateLogEntry(
     const BSFixedString& asFunctionName,
     char*& arpLogEntry)
 {
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
-    spVM = BSTSingletonSDMBase_pinstanceS_GameVM->spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
+    pvm = BSTSingletonSDMBase_pinstanceS_GameVM->spVM;
     BSFixedString sObjName(sNoneC);
     BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> sobj(akSelf.AsObjectReference());
     if (sobj) {

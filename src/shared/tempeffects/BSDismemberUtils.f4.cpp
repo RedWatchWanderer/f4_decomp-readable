@@ -264,10 +264,10 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
                                         bool abForceBody, bool abForceLimb,
                                         bool abForceNoCut,
                                         bool &arbIntersected) {
-  bool bAnyBody = false;
+  bool banybody = false;
   bool bAnyLimb = false;
   const XMVECTOR vZero = XMVectorReplicate(0.0f);
-  const XMVECTOR vEpsilon = XMVectorReplicate(5.0f);
+  const XMVECTOR vfiveC = XMVectorReplicate(5.0f);
   bool bForceBody = abForceBody && !abForceLimb;
   bool bForceLimb = abForceLimb && !abForceBody;
   BSGeometry *pGeometry = apData->pOriginalTri;
@@ -277,22 +277,22 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
       apData->uiSegment, apData->uiSubSegment);
   if (uiNumPrimitives < 0x1000) {
     unsigned uiCount = uiNumPrimitives * 3;
-    unsigned uiTri = uiStart / 3;
-    unsigned uiIndex = uiStart;
-    while (uiIndex < uiStart + uiCount) {
+    unsigned uiface = uiStart / 3;
+    unsigned i = uiStart;
+    while (i < uiStart + uiCount) {
       bool bBody = bForceBody;
       bool bLimb = bForceLimb;
       if (!bForceBody && !bForceLimb) {
-        unsigned short usIndex0 = apData->pIndices[uiIndex++];
-        unsigned short usIndex1 = apData->pIndices[uiIndex++];
-        unsigned short usIndex2 = apData->pIndices[uiIndex++];
+        unsigned short usIndex0 = apData->pIndices[i++];
+        unsigned short i1 = apData->pIndices[i++];
+        unsigned short i2 = apData->pIndices[i++];
         unsigned uiVertexSize = apData->uiStride;
         XMVECTOR vPos0 = XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(
             apData->pVerts + usIndex0 * uiVertexSize));
         XMVECTOR vPos1 = XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(
-            apData->pVerts + usIndex1 * uiVertexSize));
+            apData->pVerts + i1 * uiVertexSize));
         XMVECTOR vPos2 = XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(
-            apData->pVerts + usIndex2 * uiVertexSize));
+            apData->pVerts + i2 * uiVertexSize));
         XMVECTOR vDist0 = XMVector3Dot(
             XMVectorSubtract(vPos0, apData->vCutPos), apData->vCutNormal);
         XMVECTOR vDist1 = XMVector3Dot(
@@ -307,9 +307,9 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
         bLimb = XMComparisonAnyFalse(uiGreater);
         bool bOnPlane = XMComparisonAnyTrue(uiEqual);
         bool bNearBody =
-            XMComparisonAnyFalse(XMVector3GreaterR(vDists, vEpsilon));
+            XMComparisonAnyFalse(XMVector3GreaterR(vDists, vfiveC));
         bool bNearLimb = XMComparisonAnyTrue(
-            XMVector3GreaterR(vDists, XMVectorNegate(vEpsilon)));
+            XMVector3GreaterR(vDists, XMVectorNegate(vfiveC)));
         if (!abForceNoCut) {
           if ((bBody && bLimb) || bOnPlane) {
             XMMATRIX kTransform;
@@ -335,16 +335,16 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
             BSDismember_VertexData_ctor(&vd2);
             ExtractVertexData(apData->pVerts, usIndex0, apData->uiVertDesc,
                           vd0);
-            ExtractVertexData(apData->pVerts, usIndex1, apData->uiVertDesc,
+            ExtractVertexData(apData->pVerts, i1, apData->uiVertDesc,
                           vd1);
-            ExtractVertexData(apData->pVerts, usIndex2, apData->uiVertDesc,
+            ExtractVertexData(apData->pVerts, i2, apData->uiVertDesc,
                           vd2);
             _mm_store_ss(&vd0.fEyeData, vDist0);
             _mm_store_ss(&vd1.fEyeData, vDist1);
             _mm_store_ss(&vd2.fEyeData, vDist2);
             DoFacePlaneCut(apData->vCutPos, apData->vCutNormal, vd0, vd1, vd2,
                           apData);
-            apData->SetTriFlag(uiTri, 4);
+            apData->SetTriFlag(uiface, 4);
             arbIntersected = true;
           } else if ((bBody && bNearBody) || (bLimb && bNearLimb)) {
 
@@ -356,9 +356,9 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
             BSDismember_VertexData_ctor(&vd2);
             ExtractVertexData(apData->pVerts, usIndex0, apData->uiVertDesc,
                           vd0);
-            ExtractVertexData(apData->pVerts, usIndex1, apData->uiVertDesc,
+            ExtractVertexData(apData->pVerts, i1, apData->uiVertDesc,
                           vd1);
-            ExtractVertexData(apData->pVerts, usIndex2, apData->uiVertDesc,
+            ExtractVertexData(apData->pVerts, i2, apData->uiVertDesc,
                           vd2);
             _mm_store_ss(&vd0.fEyeData, vDist0);
             _mm_store_ss(&vd1.fEyeData, vDist1);
@@ -370,18 +370,18 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
           }
         }
       } else
-        uiIndex += 3;
+        i += 3;
       if (bBody) {
         if (!bLimb)
-          apData->SetTriFlag(uiTri, 1);
+          apData->SetTriFlag(uiface, 1);
       } else if (bLimb)
-        apData->SetTriFlag(uiTri, 2);
-      bAnyBody |= bBody;
+        apData->SetTriFlag(uiface, 2);
+      banybody |= bBody;
       bAnyLimb |= bLimb;
-      ++uiTri;
+      ++uiface;
     }
   }
-  return bAnyBody && !bAnyLimb;
+  return banybody && !bAnyLimb;
 }
 }   // namespace ns_BSDismember_ProcessSegmentFaceCut
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -552,9 +552,9 @@ bool ValidateMeatCapData(MeatCapData* apMeatCapData)
     ConnectedTRIArray connectivityA;
     if (apMeatCapData->EdgeIntersectCount > 10) {
         for (uint32_t i = 0; i < apMeatCapData->EdgeIntersectCount; ++i) {
-            MeatCapData::EdgeIntersect& edge = apMeatCapData->EdgeIntersectA[i];
-            for (uint32_t j = 0; j < edge.uiNumIntersections; ++j) {
-                uint64_t triID = edge.uiTriID[j];
+            MeatCapData::EdgeIntersect& pedge = apMeatCapData->EdgeIntersectA[i];
+            for (uint32_t j = 0; j < pedge.uiNumIntersections; ++j) {
+                uint64_t triID = pedge.uiTriID[j];
                 uint32_t index = FindTri(connectivityA, triID);
                 if (index == 0xffffffff) {
                     ConnectedTRI tri(triID);
@@ -1170,9 +1170,9 @@ bool BSDismember::FindLoopFunctor::FindLoop(unsigned __int64 aTriID)
                              uiIntersect < pMeatCapData->EdgeIntersectA[uiEdgeIndex].uiNumIntersections;
                              ++uiIntersect)
                         {
-                            unsigned __int64 uiNextTriID = pMeatCapData->EdgeIntersectA[uiEdgeIndex].uiTriID[uiIntersect];
+                            unsigned __int64 nextTri = pMeatCapData->EdgeIntersectA[uiEdgeIndex].uiTriID[uiIntersect];
 
-                            if (uiNextTriID != LastTri && uiNextTriID != aTriID)
+                            if (nextTri != LastTri && nextTri != aTriID)
                             {
                                 if (!rConnectivityTri.bVisited)
                                 {
@@ -1181,7 +1181,7 @@ bool BSDismember::FindLoopFunctor::FindLoop(unsigned __int64 aTriID)
                                     LastTri = aTriID;
                                 }
 
-                                bLoopFound = FindLoop(uiNextTriID);
+                                bLoopFound = FindLoop(nextTri);
                             }
 
                             if (bLoopFound)

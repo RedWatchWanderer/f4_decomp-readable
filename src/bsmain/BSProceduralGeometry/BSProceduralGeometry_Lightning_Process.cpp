@@ -130,12 +130,12 @@ void Process(const ProcessParams &arParams, Instance &arInstance) {
 
       MemoryManager &manager = MemoryManager::Instance();
       int iNumOffsets = usSegments + 1;
-      NiPoint2 *pOffsets = static_cast<NiPoint2 *>(
+      NiPoint2 *poffsets = static_cast<NiPoint2 *>(
           manager.GetThreadScrapHeap()->Allocate(sizeof(NiPoint2) * iNumOffsets, 8));
       for (unsigned short i = 0; i < iNumOffsets; ++i)
-        pOffsets[i] = NiPoint2_ZERO;
+        poffsets[i] = NiPoint2_ZERO;
       float fmaxOffset = fDepthScale * arParams.fArcOffset;
-      OffsetHelper(pOffsets, 0, usSegments, fmaxOffset);
+      OffsetHelper(poffsets, 0, usSegments, fmaxOffset);
 
       // Q14: Keep the three origin coordinates separate across the parent test.
       float originX = NiPoint3::ZERO.x, originY = NiPoint3::ZERO.y, originZ = NiPoint3::ZERO.z;
@@ -151,22 +151,22 @@ void Process(const ProcessParams &arParams, Instance &arInstance) {
       }
 
       const NiPoint3 origin(originX, originY, originZ);
-      for (unsigned short i = 0; i <= usSegments; ++i) {
-        float fY = (float)i * fStep;
+      for (unsigned short ussegIndex = 0; ussegIndex <= usSegments; ++ussegIndex) {
+        float fY = (float)ussegIndex * fStep;
         // Q14: Assign all four points directly through their indices.
-        pVerts[i * 4] = NiPoint3(pOffsets[i].x - fhalfWidthC, fY, pOffsets[i].y) + origin;
-        pVerts[i * 4 + 1] = NiPoint3(pOffsets[i].x + fhalfWidthC, fY, pOffsets[i].y) + origin;
-        pVerts[i * 4 + 2] = NiPoint3(pOffsets[i].x, fY, pOffsets[i].y + fhalfWidthC) + origin;
-        pVerts[i * 4 + 3] = NiPoint3(pOffsets[i].x, fY, pOffsets[i].y - fhalfWidthC) + origin;
+        pVerts[ussegIndex * 4] = NiPoint3(poffsets[ussegIndex].x - fhalfWidthC, fY, poffsets[ussegIndex].y) + origin;
+        pVerts[ussegIndex * 4 + 1] = NiPoint3(poffsets[ussegIndex].x + fhalfWidthC, fY, poffsets[ussegIndex].y) + origin;
+        pVerts[ussegIndex * 4 + 2] = NiPoint3(poffsets[ussegIndex].x, fY, poffsets[ussegIndex].y + fhalfWidthC) + origin;
+        pVerts[ussegIndex * 4 + 3] = NiPoint3(poffsets[ussegIndex].x, fY, poffsets[ussegIndex].y - fhalfWidthC) + origin;
       }
-      MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pOffsets);
+      MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(poffsets);
 
-      for (unsigned short i = 0; i <= usSegments; ++i) {
-        float fV = (float)i / (float)usSegments;
-        pTex[i * 4] = NiPoint2(0.0f, fV);
-        pTex[i * 4 + 1] = NiPoint2(1.0f, fV);
-        pTex[i * 4 + 2] = NiPoint2(0.0f, fV);
-        pTex[i * 4 + 3] = NiPoint2(1.0f, fV);
+      for (unsigned short ussegIndex = 0; ussegIndex <= usSegments; ++ussegIndex) {
+        float fV = (float)ussegIndex / (float)usSegments;
+        pTex[ussegIndex * 4] = NiPoint2(0.0f, fV);
+        pTex[ussegIndex * 4 + 1] = NiPoint2(1.0f, fV);
+        pTex[ussegIndex * 4 + 2] = NiPoint2(0.0f, fV);
+        pTex[ussegIndex * 4 + 3] = NiPoint2(1.0f, fV);
       }
 
       // Q14: Reuse one color and change only alpha, including at both ends.
@@ -174,16 +174,16 @@ void Process(const ProcessParams &arParams, Instance &arInstance) {
       bool bFade = (arParams.bFadeMainBolt && branch.iParentIndex == -1) ||
                    (arParams.bFadeChildBolts && branch.iParentIndex >= 0);
       // Q14: Compute the reciprocal once before the fade loop.
-      const float invSquare = 1.0f / (float)(usSegments * usSegments);
-      for (unsigned short i = 1; i < usSegments; ++i) {
+      const float falphaMultiplier = 1.0f / (float)(usSegments * usSegments);
+      for (unsigned short ussegIndex = 1; ussegIndex < usSegments; ++ussegIndex) {
         if (bFade) {
-          float fT = (float)i;
-          jointColor.a = 1.0f - fT * invSquare * fT;
+          float fT = (float)ussegIndex;
+          jointColor.a = 1.0f - fT * falphaMultiplier * fT;
         }
-        pvertColors[i * 4] = jointColor;
-        pvertColors[i * 4 + 1] = jointColor;
-        pvertColors[i * 4 + 2] = jointColor;
-        pvertColors[i * 4 + 3] = jointColor;
+        pvertColors[ussegIndex * 4] = jointColor;
+        pvertColors[ussegIndex * 4 + 1] = jointColor;
+        pvertColors[ussegIndex * 4 + 2] = jointColor;
+        pvertColors[ussegIndex * 4 + 3] = jointColor;
       }
       jointColor.a = branch.iParentIndex == -1 ? 0.0f : 1.0f;
       pvertColors[0] = jointColor;
@@ -205,16 +205,16 @@ void Process(const ProcessParams &arParams, Instance &arInstance) {
       updatedBound.Merge(&branchBound);
     }
   } else if (arParams.bAnimateArcOffset) {
-    unsigned short usNumQuads = arInstance.Resources.usNumVerts >> 2;
+    unsigned short usnumJointsC = arInstance.Resources.usNumVerts >> 2;
     // Q14: Copy the allocation here too. Bind the second point first and cache only the first x.
     const NiGeometryData::TPtrAllocation<NiPoint3> verts = arInstance.Resources.Verts;
-    for (unsigned short i = 0; i < usNumQuads; ++i) {
+    for (unsigned short i = 0; i < usnumJointsC; ++i) {
       NiPoint3 &second = verts.Ptr[i * 4 + 1];
       const NiPoint3 &first = verts.Ptr[i * 4];
       const float x = first.x;
-      NiPoint3 center((x + second.x) * fHalf, 0.0f,
+      NiPoint3 prevOffset((x + second.x) * fHalf, 0.0f,
                       (first.z + second.z) * fHalf);
-      NiPoint3 offset = center * arParams.fAnimatedArcScale - center;
+      NiPoint3 offset = prevOffset * arParams.fAnimatedArcScale - prevOffset;
       // Q14: Write through a fresh reference. Read y from first and update z in place.
       NiPoint3 &dest = verts.Ptr[i * 4];
       dest.x = x + offset.x;

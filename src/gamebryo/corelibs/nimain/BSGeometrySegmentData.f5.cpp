@@ -146,27 +146,27 @@ void BSGeometrySegmentSharedData::SaveBinary(NiStream& kStream)
             NiStreamSaveBinary(kStream, pPerSegmentSharedData[i].fValidCutOffsets[j]);
     }
 
-    const char* pPath = kStream.m_BSStreamHeader.acMaxFilePath;
-    const char* pname = pPath ? BSstristr(pPath, "meshes\\") : NULL;
+    const char* pnameSource = kStream.m_BSStreamHeader.acMaxFilePath;
+    const char* pname = pnameSource ? BSstristr(pnameSource, "meshes\\") : NULL;
     if (!pname || !*pname)
     {
         if (kStream.m_kTopObjects.m_uiSize > 0)
         {
-            NiObject* pkObject = kStream.m_kTopObjects.m_pBase[0].m_pObject;
+            NiObject* pobject = kStream.m_kTopObjects.m_pBase[0].m_pObject;
             NiObjectNET* pkNET = NULL;
-            if (pkObject)
+            if (pobject)
             {
-                for (const NiRTTI* pkRTTI = pkObject->GetRTTI(); pkRTTI; pkRTTI = pkRTTI->m_pkBaseRTTI)
+                for (const NiRTTI* pkRTTI = pobject->GetRTTI(); pkRTTI; pkRTTI = pkRTTI->m_pkBaseRTTI)
                 {
                     if (pkRTTI == &NiAVObject_ms_RTTI)
                     {
-                        pkNET = static_cast<NiObjectNET*>(pkObject);
+                        pkNET = static_cast<NiObjectNET*>(pobject);
                         break;
                     }
                 }
             }
-            pPath = pkNET ? BSFixedString_QString(&pkNET->m_kName) : NULL;
-            pname = pPath ? BSstristr(pPath, "meshes\\") : NULL;
+            pnameSource = pkNET ? BSFixedString_QString(&pkNET->m_kName) : NULL;
+            pname = pnameSource ? BSstristr(pnameSource, "meshes\\") : NULL;
         }
     }
 
@@ -179,12 +179,12 @@ void BSGeometrySegmentSharedData::SaveBinary(NiStream& kStream)
     if (nameLength)
     {
         MemoryManager::AutoScrapBuffer buf(nameLength + 1, 8);
-        char* pcName = (char*)buf.pPtr;
-        BSsprintf(pcName, nameLength + 1, pname);
-        pcName[nameLength - 3] = 's';
-        pcName[nameLength - 2] = 's';
-        pcName[nameLength - 1] = 'f';
-        NiStreamSaveBinary(kStream, pcName, nameLength);
+        char* pssfFileName = (char*)buf.pPtr;
+        BSsprintf(pssfFileName, nameLength + 1, pname);
+        pssfFileName[nameLength - 3] = 's';
+        pssfFileName[nameLength - 2] = 's';
+        pssfFileName[nameLength - 1] = 'f';
+        NiStreamSaveBinary(kStream, pssfFileName, nameLength);
     }
 }
 }   // namespace ns_BSGeometrySegmentSharedData_SaveBinary

@@ -78,10 +78,10 @@ void CollectFiles(BSTArray<BSFixedString, BSTArrayHeapAllocator>& aFilesList, bo
     if (pfile) {
         char acLine[512];  // one line of Plugins.txt (real fixed-size buffer)
         while (fgets(acLine, 512, pfile)) {
-            size_t uiLength = strlen(acLine);
-            if (acLine[0] != '#' && uiLength > 1) {
-                if (acLine[uiLength - 1] == '\n')
-                    acLine[uiLength - 1] = '\0';
+            size_t len = strlen(acLine);
+            if (acLine[0] != '#' && len > 1) {
+                if (acLine[len - 1] == '\n')
+                    acLine[len - 1] = '\0';
                 if (!aCheckedOnly || acLine[0] == '*') {
                     const char* ppluginname = acLine;
                     if (acLine[0] == '*')

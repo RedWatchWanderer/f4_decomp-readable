@@ -219,10 +219,10 @@ void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
   unsigned char rangeSlot = BSShader_pCurrentPixelShader->offsets[0];
   if (rangeSlot != 0xff) {
     float *out = group.pData + rangeSlot;
-    float end = light->fNearClip, start = light->fFarClip;
+    float znear = light->fNearClip, zfar = light->fFarClip;
     out[0] = (fabsf(x) > 1.0f || fabsf(y) > 1.0f) ? 0.0f : 1.0f;
-    out[1] = end;
-    out[2] = start;
+    out[1] = znear;
+    out[2] = zfar;
     out[3] = 0.0f;
   }
   ShaderVector location = {x, y, 512.0f, 128.0f};
@@ -356,10 +356,10 @@ void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
   unsigned char rangeSlot = BSShader_pCurrentPixelShader->offsets[0];
   if (rangeSlot != 0xff) {
     float *out = group.pData + rangeSlot;
-    float end = light->fNearClip, start = light->fFarClip;
+    float znear = light->fNearClip, zfar = light->fFarClip;
     out[0] = (fabsf(x) > 1.0f || fabsf(y) > 1.0f) ? 0.0f : 1.0f;
-    out[1] = start;
-    out[2] = end;
+    out[1] = zfar;
+    out[2] = znear;
   }
   ShaderVector location = {x, y, 512.0f, 128.0f};
   setConstant(group, 1, location);

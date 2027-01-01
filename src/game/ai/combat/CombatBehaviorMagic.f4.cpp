@@ -659,13 +659,13 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
 {
     CombatHandlePtr<Actor> spattacker(GetCombatController()->GetAttacker());
     pMagic = apEquippedItem->GetMagicItem();
-    int eSource = (pMagic->GetData()->iFlags & 0x40000) ? 3 : Actor_GetMagicCastingSource_BGSEquipSlot(spattacker, apEquippedItem->Slot);
-    pMagicCaster = spattacker->GetMagicCaster(eSource);
+    int esource = (pMagic->GetData()->iFlags & 0x40000) ? 3 : Actor_GetMagicCastingSource_BGSEquipSlot(spattacker, apEquippedItem->Slot);
+    pMagicCaster = spattacker->GetMagicCaster(esource);
     spCaster = apEquippedItem->CreateMagicCaster();
-    int eDelivery = pMagic->GetDelivery();
-    if (eDelivery == 2 || eDelivery == 3)
+    int edeliveryType = pMagic->GetDelivery();
+    if (edeliveryType == 2 || edeliveryType == 3)
     {
-        BGSProjectile* pProjectile = eDelivery == 2 ? pMagic->GetAVEffect()->pProjectileBase : 0;
+        BGSProjectile* pProjectile = edeliveryType == 2 ? pMagic->GetAVEffect()->pProjectileBase : 0;
         spAimController = new CombatProjectileAimController(GetCombatController(), pProjectile,
                                                             pMagic, pMagicCaster->GetMagicNode(),
                                                             apEquippedItem->GetMaxRange(), (CombatAimController::PRIORITY)::CombatAimController::HIGH);
@@ -1928,9 +1928,9 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() const
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController::GetCurrentCombatController()->GetAttacker());
     const float fCost = pMagicCaster->pUnknown28 ? pMagicCaster->GetCurrentSpellCost() : pMagic->GetCost(spattacker);
-    const float fDualCastCost = MagicFormulas::CalcDualCastCost(spattacker, fCost);
+    const float fdualSpellCost = MagicFormulas::CalcDualCastCost(spattacker, fCost);
     const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(pMagic, MagicSystem::CASTING_SOURCE_0);
-    return !presource || spattacker->GetActorValue(*presource) >= fDualCastCost;
+    return !presource || spattacker->GetActorValue(*presource) >= fdualSpellCost;
 }
 }   // namespace ns_CombatBehaviorContextMagic_CheckDualCastCost
 
@@ -3094,8 +3094,8 @@ void CombatBehaviorPrepareDualCast::Enter()
         if (pContext->pMagic->GetCastingType() == MagicSystem::kConcentration)
         {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-            MagicCaster* pCaster = spattacker.pObject->GetMagicCaster(MagicSystem::kRightHand);
-            if (pCaster->pCurrentSpell && pCaster->eState != ::MagicCaster::FIND_TARGETS)
+            MagicCaster* potherMagicCaster = spattacker.pObject->GetMagicCaster(MagicSystem::kRightHand);
+            if (potherMagicCaster->pCurrentSpell && potherMagicCaster->eState != ::MagicCaster::FIND_TARGETS)
                 bReady = false;
         }
         if (bReady)

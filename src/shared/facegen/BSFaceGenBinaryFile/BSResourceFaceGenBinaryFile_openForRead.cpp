@@ -129,7 +129,7 @@ public:
 // src: PC_PDB_2019 0x140669e00
 bool BSResourceFaceGenBinaryFile::openForRead(const std::string& arpName, const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arpStream)
 {
-    bool bResult = false;
+    bool bresult = false;
     std::string& rName = m_fileName;
     rName = arpName;
     pStream = new BSResourceNiBinaryStream(arpStream, true, false);
@@ -141,28 +141,28 @@ bool BSResourceFaceGenBinaryFile::openForRead(const std::string& arpName, const 
             if (arpStream->GetFileName(name))
                 rName = name.QString();
         }
-        bResult = read(&buff[0], (unsigned int)m_fileType.size(), 1);
-        if (bResult) {
+        bresult = read(&buff[0], (unsigned int)m_fileType.size(), 1);
+        if (bresult) {
             CharBuffer buff2(buff);
             buff2[5] = m_fileType[5];
             if (m_fileType.compare(&buff2[0]) != 0) {
                 futSetLastError((FutErrorCodeE)2, rName);
                 close();
-                bResult = false;
+                bresult = false;
             } else {
                 char cVersion = buff[5];
                 if (cVersion > '0' && m_fileType[5] != cVersion) {
                     futSetLastError((FutErrorCodeE)4, std::string(rName));
                     close();
-                    bResult = false;
+                    bresult = false;
                 } else {
                     m_fileType[5] = cVersion;
-                    bResult = true;
+                    bresult = true;
                 }
             }
         }
     } else {
         futSetLastError((FutErrorCodeE)4, rName);
     }
-    return bResult;
+    return bresult;
 }

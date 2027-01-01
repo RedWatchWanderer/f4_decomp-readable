@@ -19,15 +19,15 @@ public:
 // src: PC_PDB_2019 0x140620c10
 bool TESTopicInfo::TESTopicInfo_BelongsInGroup(FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
-	bool bBelongs = false;
+	bool bretval = false;
 	if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString) {
 		TESTopic* pparenttopic = pParentTopic;
 		if (pparenttopic) {
 			if (abAllowParentGroups)
-				bBelongs = pparenttopic->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
-			if (!bBelongs && apGroupFORM->iFormID == 7 && TESForm_FormIDMatchesWithoutIndex(pparenttopic, apGroupFORM->flags))
-				bBelongs = true;
+				bretval = pparenttopic->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
+			if (!bretval && apGroupFORM->iFormID == 7 && TESForm_FormIDMatchesWithoutIndex(pparenttopic, apGroupFORM->flags))
+				bretval = true;
 		}
 	}
-	return bBelongs;
+	return bretval;
 }

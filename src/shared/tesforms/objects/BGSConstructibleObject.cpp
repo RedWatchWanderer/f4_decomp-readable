@@ -1445,14 +1445,14 @@ bool BGSConstructibleObject::RequiredItemArrayHasItem(BSTArray<RequiredItem, BST
     const RequiredItem* ppair = BGSTypedFormValuePair_GetPairAtIndex(apRequiredItemA, auiItemIndex);
     if (ppair) {
         prequireditem = ppair->first;
-        unsigned int uirequiredcount = ppair->second.i;
-        if (prequireditem && uirequiredcount) {
+        unsigned int uicount = ppair->second.i;
+        if (prequireditem && uicount) {
             if (apiOutNeedsMore)
-                *apiOutNeedsMore = uirequiredcount;
+                *apiOutNeedsMore = uicount;
             bhasit = false;
             if (apOutItemA) {
                 if (prequireditem->cFormType == CMPO_ID) {   // component
-                    unsigned int uiscaledcount = uirequiredcount;
+                    unsigned int uiscaledcount = uicount;
                     unsigned int uihas = 0;
                     BSTArray_ForEach_lambda_aa5ef523(apOutItemA, HasComponentClosure(uihas, prequireditem, uiscaledcount, bhasit, apiOutNeedsMore));
                     if (!bhasit && apiOutNeedsMore)
@@ -1465,12 +1465,12 @@ bool BGSConstructibleObject::RequiredItemArrayHasItem(BSTArray<RequiredItem, BST
                     }
                     if (uiindex != 0xffffffff) {
                         unsigned int uihas = static_cast<const OwnedItem*>(apOutItemA->data)[uiindex].second;
-                        if (uihas >= uirequiredcount) {
+                        if (uihas >= uicount) {
                             bhasit = true;
                             if (apiOutNeedsMore)
                                 *apiOutNeedsMore = 0;
                         } else if (apiOutNeedsMore) {
-                            *apiOutNeedsMore = uirequiredcount - uihas;
+                            *apiOutNeedsMore = uicount - uihas;
                         }
                     }
                 }
@@ -2060,29 +2060,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2224,9 +2224,9 @@ public:
 
 void BGSListForm::ForEachInList()
 {
-    for (TESForm* form : forms) {
-        if (form) {
-            TESForm_SetInGameFormFlags(form, 1, true);
+    for (TESForm* pform : forms) {
+        if (pform) {
+            TESForm_SetInGameFormFlags(pform, 1, true);
         }
     }
 }
@@ -2425,13 +2425,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtO
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -2445,22 +2445,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtO
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSArtObject(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2740,9 +2740,9 @@ BSContainer::ForEachResult ComponentFinder::operator()(const BGSInventoryItem &a
   if (arItem.GetObject() && arItem.GetObject()->cFormType == 0x23 &&
       !ExtraDataList_HasQuestObjectAlias(BGSInventoryItem_GetExtraDataAt(&arItem, 0)) &&
       EvaluatingScrapItems == (pSearchComp->pScrapItem == arItem.GetObject())) {
-    unsigned int uiScale = BGSTypedFormValuePair_GetFormValue(
+    unsigned int uihas = BGSTypedFormValuePair_GetFormValue(
         static_cast<TESObjectMISC *>(arItem.GetObject())->GetComponentData(), pSearchComp);
-    if (uiScale) {
+    if (uihas) {
       unsigned int alreadyCounted;
       unsigned int &itemCredit = alreadyCounted;
       unsigned int uiCount = BGSInventoryItem_SumStackCounts(&arItem);
@@ -2750,12 +2750,12 @@ BSContainer::ForEachResult ComponentFinder::operator()(const BGSInventoryItem &a
       if (pRequiredItemsA)
         itemCredit = BGSTypedFormValuePair_GetFormValue(pRequiredItemsA, arItem.GetObject());
       uiCount -= alreadyCounted;
-      unsigned int uiNeeded = uiCount * uiScale;
-      if (uiStillNeeded > uiNeeded) {
-        uiStillNeeded -= uiNeeded;
+      unsigned int uitotalhas = uiCount * uihas;
+      if (uiStillNeeded > uitotalhas) {
+        uiStillNeeded -= uitotalhas;
       } else {
-        uiCount = uiStillNeeded / uiScale;
-        if (uiStillNeeded % uiScale)
+        uiCount = uiStillNeeded / uihas;
+        if (uiStillNeeded % uihas)
           ++uiCount;
         uiStillNeeded = 0;
       }
@@ -3114,21 +3114,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSConstructibleObject_2
 
@@ -3315,14 +3315,14 @@ struct BGSTypedKeywordValue_9
 
 void BGSTypedKeywordValue_9::BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile* apOwner)
 {
-    BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uint64_t>(a_formID));
-    uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uint64_t>(keyword));
+    BGSKeyword* pkeyword = reinterpret_cast<BGSKeyword*>(static_cast<uint64_t>(a_formID));
+    uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uint64_t>(pkeyword));
     if (formID && apOwner) {
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(apOwner, -1));
-        keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
+        pkeyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
     }
-    if (keyword) {
-        KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::RecipeFilter);
+    if (pkeyword) {
+        KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(pkeyword, BGSKeyword::RecipeFilter);
     }
 }
 }   // namespace ns_BGSTypedKeywordValue_9_Load
@@ -3441,24 +3441,24 @@ void BSTScatterTableBase_Rehash_BGSArtObject(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

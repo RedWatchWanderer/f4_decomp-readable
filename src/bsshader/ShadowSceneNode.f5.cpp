@@ -301,9 +301,9 @@ BSLight* ShadowSceneNode::AddLight(NiLight* apLight, const LIGHT_CREATE_PARAMS& 
         float angle = (maxAngle < halfAngle) ? maxAngle : halfAngle;
         float clampedAngle = (DEG_TO_RAD_ShadowSceneNode > angle) ? DEG_TO_RAD_ShadowSceneNode : angle;
         float tangent = tanf(clampedAngle);
-        float radius = aParams.fRadius;
-        float extent = sqrtf(tangent * tangent * 2.0f) * 1.22077f;
-        light->SetShape(BSLight::BSL_SHAPE_CONE, extent, extent * radius, radius, 1.0f, 1.0f, 1.0f);
+        float ffar = aParams.fRadius;
+        float fnearrad = sqrtf(tangent * tangent * 2.0f) * 1.22077f;
+        light->SetShape(BSLight::BSL_SHAPE_CONE, fnearrad, fnearrad * ffar, ffar, 1.0f, 1.0f, 1.0f);
         light->fCenterAndHalfExtents[1] = cosf(0.5f * aParams.fFOV);
     } else if (aParams.kShape == BSLight::BSL_SHAPE_BOX) {
         const NiPoint3& center = aParams.kPrimitiveCenter;

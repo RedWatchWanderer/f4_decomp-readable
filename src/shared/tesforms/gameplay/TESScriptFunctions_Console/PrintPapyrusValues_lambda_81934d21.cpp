@@ -199,7 +199,7 @@ void PrintPapyrusValues_lambda_81934d21(uint64_t ahObj, const ScriptMachinePtr& 
         bool hasScriptFilter;
     };
     hasScriptFilter = sscriptMatch.QLength() != 0;
-    bool hasMemberFilter = svarMatch.QLength() != 0;
+    bool bfilteringForVar = svarMatch.QLength() != 0;
     ListOutput printHeaderWrapper;
     printHeaderWrapper.aPrintHeader = &printHeader;
     foundMatch = false;
@@ -228,7 +228,7 @@ void PrintPapyrusValues_lambda_81934d21(uint64_t ahObj, const ScriptMachinePtr& 
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("--- Papyrus ---------------------------------");
         }
         const char* message =
-            (hasScriptFilter || hasMemberFilter) ? "No matches found" : "No papyrus scripts attached";
+            (hasScriptFilter || bfilteringForVar) ? "No matches found" : "No papyrus scripts attached";
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(message);
     }
 

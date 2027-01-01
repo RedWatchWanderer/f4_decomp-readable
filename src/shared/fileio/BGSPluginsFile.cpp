@@ -160,10 +160,10 @@ namespace PluginsFile
         BSFixedString strdataFilename;
         BSFixedString_ctor_char(&strdataFilename, strpluginName.pString ? strpluginName.pString : "");
 
-        unsigned long uiAttributes = GetFileAttributesA(BSFixedString_QString(&strdataFilename));
-        if (uiAttributes != 0xFFFFFFFF)
+        unsigned long attributes = GetFileAttributesA(BSFixedString_QString(&strdataFilename));
+        if (attributes != 0xFFFFFFFF)
         {
-            SetFileAttributesA(BSFixedString_QString(&strdataFilename), uiAttributes & 0xFFFFFFFE);
+            SetFileAttributesA(BSFixedString_QString(&strdataFilename), attributes & 0xFFFFFFFE);
             if (BSSystemFile_DeleteFileA(BSFixedString_QString(&strdataFilename)) != 0)
                 bOk = false;
         }
@@ -181,17 +181,17 @@ namespace PluginsFile
 
                 for (BSTArray<TESFile*, BSTArrayHeapAllocator>::const_iterator pIter = aFileList.begin(), pEnd = aFileList.end(); pIter != pEnd; ++pIter)
                 {
-                    TESFile* pPlugin = *pIter;
-                    if (pPlugin != nullptr
-                        && pPlugin->iMasterCount != 0
-                        && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(pPlugin->m_Filename))
+                    TESFile* pfile = *pIter;
+                    if (pfile != nullptr
+                        && pfile->iMasterCount != 0
+                        && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(pfile->m_Filename))
                     {
                         strpluginName.pString = nullptr;
                         strpluginName.sLen = 0;
                         strpluginName.sMaxLen = 0;
 
-                        bool bChecked = TESFile_GetChecked(pPlugin);
-                        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strpluginName, "%s%s\n", bChecked ? "*" : "", pPlugin->m_Filename);
+                        bool bChecked = TESFile_GetChecked(pfile);
+                        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strpluginName, "%s%s\n", bChecked ? "*" : "", pfile->m_Filename);
 
                         unsigned int uiLength = strpluginName.sLen == 0xFFFF
                                                     ? (unsigned int)strlen(strpluginName.pString)
@@ -262,15 +262,15 @@ struct BSTArray_BSFixedString {
 // Constructs count strings at data[index], copying each one from value.
 void BSTArray_ConstructItems_BSFixedString(BSTArray_BSFixedString* array, uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0)
 {
-    BSFixedString* slot = array->pBuffer + aiStartIndex;
+    BSFixedString* ploc = array->pBuffer + aiStartIndex;
     if (aiCount == 0)
         return;
 
     uint64_t remaining = aiCount;
     do {
-        if (slot)
-            slot->BSFixedString::BSFixedString(aP0);
-        ++slot;
+        if (ploc)
+            ploc->BSFixedString::BSFixedString(aP0);
+        ++ploc;
     } while (--remaining);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFixedString
@@ -384,16 +384,16 @@ uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, ArrayAllocator* allocator
 uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(BSTArray_BSFixedString* array, const BSFixedString& aValue)
 {
     ArrayAllocator allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
-    const uint32_t index = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, sizeof(BSFixedString));
+    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, sizeof(BSFixedString));
     allocator.operations = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (index != uint32_t(-1))
+    if (iindex != uint32_t(-1))
     {
-        BSFixedString* slot = array->entries + index;
+        BSFixedString* slot = array->entries + iindex;
         if (slot)
             slot->BSFixedString_ctor_2(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile
 

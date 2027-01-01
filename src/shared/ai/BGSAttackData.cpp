@@ -108,22 +108,22 @@ struct ScrapStreamer {
 };
 
 void AttackData_LoadFrom(AttackData& attack, ScrapStreamer& reader) {
-    unsigned spell = 0;
-    unsigned type = 0;
+    unsigned uiattackSpell = 0;
+    unsigned uiattackType = 0;
     reader.read(attack.damageMultiplier);
     reader.read(attack.attackChance);
-    reader.read(spell);
+    reader.read(uiattackSpell);
     reader.read(attack.flags);
     reader.read(attack.attackAngle);
     reader.read(attack.strikeAngle);
     if (reader.usVersion < 87)
         reader.pLoc += 4;
-    reader.read(type);
+    reader.read(uiattackType);
     reader.read(attack.knockdown);
     reader.read(attack.recoveryTime);
     reader.read(attack.actionPointsMultiplier);
-    attack.attackSpell = spell;
-    attack.attackType = type;
+    attack.attackSpell = uiattackSpell;
+    attack.attackType = uiattackType;
     attack.staggerOffset = 0;
     if (reader.usVersion >= 87)
         reader.read(attack.staggerOffset);
@@ -1195,13 +1195,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* entries, uint32_t auiHashValue, const BSFixedString* aKey, const NiPointer_BGSAttackData* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* cur = entry;
+            BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* cur = phead;
             do {
                 if (cur->Key.pData == aKey->pData) {
                     cur->Value = *aValue;
@@ -1214,18 +1214,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackD
                 BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttackData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BGSAttackData(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
+                    BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_BGSAttackData(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData), entry, sizeof(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BGSAttackData(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData), phead, sizeof(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_BGSAttackData(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -1827,20 +1827,20 @@ inline BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* SlotFor(const
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
-    BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* result = NULL;
+    BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    result = entry;
+                if (pentry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData_2
 
@@ -2275,22 +2275,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSAttackData() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -2368,32 +2368,32 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_BGSAttackData(Sca
 {
     BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* entry = aWhere->pCurr;
     if (entry) {
-        BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* next = entry->pNext;
-        if (next) {
-            if (next == table->sentinel) {
+        BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* pfree = entry->pNext;
+        if (pfree) {
+            if (pfree == table->sentinel) {
                 unsigned int hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key.pData, 0);
-                BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* bucket = &table->entries[hash & (table->capacity - 1)];
-                if (bucket != entry) {
-                    while (bucket->pNext != entry) {
-                        bucket = bucket->pNext;
+                BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* pprev = &table->entries[hash & (table->capacity - 1)];
+                if (pprev != entry) {
+                    while (pprev->pNext != entry) {
+                        pprev = pprev->pNext;
                     }
-                    bucket->pNext = table->sentinel;
+                    pprev->pNext = table->sentinel;
                 }
-                next = entry;
+                pfree = entry;
                 ++entry;
             } else {
-                BSTScatterTableEntry_operator_assign_BGSAttackData(entry, next);
-                if (next < entry) {
+                BSTScatterTableEntry_operator_assign_BGSAttackData(entry, pfree);
+                if (pfree < entry) {
                     ++entry;
                 }
             }
-            NiRefObject* value = next->Value;
-            next->pNext = 0;
+            NiRefObject* value = pfree->Value;
+            pfree->pNext = 0;
             if (value && _InterlockedDecrement(&value->m_uiRefCount) == 0) {
                 value->DeleteThis();
             }
-            BSFixedString_dtor(&next->Key);
+            BSFixedString_dtor(&pfree->Key);
             ++table->freeCount;
         }
         // Skip over the slots released by the erase above, stopping at the first

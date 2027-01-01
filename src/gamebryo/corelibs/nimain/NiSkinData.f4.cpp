@@ -104,19 +104,19 @@ void NiSkinData::LoadBinary(NiStream& stream)
     }
 
     for (uint32_t i = 0; i < m_uiBones; ++i) {
-        BoneData& bone = m_pkBoneData[i];
-        NiTransform_LoadBinary(&bone.m_kSkinToBone, stream);
-        NiBound_LoadBinary(&bone.m_kBound, stream);
-        stream.m_pkIstr->Read(bone.m_usVerts);
+        BoneData& pkBoneData = m_pkBoneData[i];
+        NiTransform_LoadBinary(&pkBoneData.m_kSkinToBone, stream);
+        NiBound_LoadBinary(&pkBoneData.m_kBound, stream);
+        stream.m_pkIstr->Read(pkBoneData.m_usVerts);
         if (bBoneVertData) {
-            bone.m_pkBoneVertData = new BoneVertexWeight[bone.m_usVerts];
-            for (uint32_t v = 0; v < bone.m_usVerts; ++v) {
-                BoneVertexWeight& pkBoneVertData = bone.m_pkBoneVertData[v];
+            pkBoneData.m_pkBoneVertData = new BoneVertexWeight[pkBoneData.m_usVerts];
+            for (uint32_t v = 0; v < pkBoneData.m_usVerts; ++v) {
+                BoneVertexWeight& pkBoneVertData = pkBoneData.m_pkBoneVertData[v];
                 stream.m_pkIstr->Read(pkBoneVertData.m_usVert);
                 stream.m_pkIstr->Read(pkBoneVertData.m_fWeight);
             }
         } else {
-            bone.m_pkBoneVertData = 0;
+            pkBoneData.m_pkBoneVertData = 0;
         }
     }
 }

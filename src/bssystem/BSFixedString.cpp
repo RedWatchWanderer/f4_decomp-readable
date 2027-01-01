@@ -2050,28 +2050,28 @@ extern uint8_t usCRCTable;
 
 int GenerateCaseInsensitiveCRC_char(uint16_t *ausCRC,char *apString)
 {
-    char v1;
+    char c;
     int v2;
     uint32_t v3;
-    int index;
+    int uilen;
 
-    v1 = *apString;
+    c = *apString;
     v3 = 0;
-    index = 0;
-    if (v1 != '\0') {
+    uilen = 0;
+    if (c != '\0') {
         do {
             apString = apString + 1;
-            v2 = (int)(tolower((int)v1));
+            v2 = (int)(tolower((int)c));
             v3 = (uint32_t)*(uint16_t *)(&usCRCTable + (uint64_t)(((int)(char)v2 ^ v3) & 0xff) * 2) ^ v3 >> 8;
-            index = index + 1;
-            v1 = *apString;
-        } while (v1 != '\0');
+            uilen = uilen + 1;
+            c = *apString;
+        } while (c != '\0');
         *ausCRC = (short)v3;
     }
     else {
         *ausCRC = 0;
     }
-    return index;
+    return uilen;
 }
 }   // namespace ns_GenerateCaseInsensitiveCRC_char
 
@@ -2083,11 +2083,11 @@ extern const unsigned short usCRCTable[256];
 unsigned int GenerateCaseSensitiveCRC_char(unsigned short& ausCRC, const char* apString)
 {
     unsigned int crc = 0;
-    unsigned int i = 0;
-    for (const char* p = apString; *p; ++p, ++i)
+    unsigned int uilen = 0;
+    for (const char* p = apString; *p; ++p, ++uilen)
         crc = usCRCTable[(crc ^ *p) & 0xFF] ^ (crc >> 8);
     ausCRC = (unsigned short)crc;
-    return i;
+    return uilen;
 }
 }   // namespace ns_GenerateCaseSensitiveCRC_char
 
@@ -2102,7 +2102,7 @@ extern const unsigned short usCRCTable[256];
 unsigned int GenerateCaseInsensitiveCRC_wchar_t(unsigned short* ausCRC, const wchar_t* apString)
 {
     unsigned short character = *apString;
-    const wchar_t* cursor = apString;
+    const wchar_t* p = apString;
     unsigned int crc = 0;
     unsigned int uilen = 0;
 
@@ -2110,15 +2110,15 @@ unsigned int GenerateCaseInsensitiveCRC_wchar_t(unsigned short* ausCRC, const wc
     {
         do
         {
-            ++cursor;
+            ++p;
             unsigned short lowered = towlower(character);
             uilen++;
             unsigned int index = (crc ^ lowered) & 0xff;
             unsigned int mixed = (crc >> 8) ^ usCRCTable[index];
             unsigned int t0 = mixed;
             crc = (t0 >> 8) ^ usCRCTable[(mixed ^ lowered >> 8) & 0xff];
-            character = *cursor;
-        } while (*cursor != 0);
+            character = *p;
+        } while (*p != 0);
 
         *ausCRC = (unsigned short)crc;
     }

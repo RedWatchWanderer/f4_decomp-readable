@@ -848,30 +848,30 @@ void JobThread::RunJob() {
         bool changed;
         do {
             unsigned selected = LinkNull, i = ActiveStateList;
-            unsigned char priority = 255;
+            unsigned char cprio = 255;
             changed = false;
             do {
                 const ThreadJobListState &slot = StateA[i];
-                if (slot.Priority < priority && slot.pJobList->canRun()) {
-                    priority = slot.Priority;
+                if (slot.Priority < cprio && slot.pJobList->canRun()) {
+                    cprio = slot.Priority;
                     selected = i;
                 }
                 i = LinkA[i][0];
             } while (i != ActiveStateList);
             if (selected != LinkNull) {
                 bool singleJob = bPrioritize;
-                if (!priority)
+                if (!cprio)
                     singleJob = false;
                 ThreadJobListState &work = StateA[selected];
-                int result = work.pJobList->RunJobsInternal(ThreadNum, work, singleJob);
-                if (result & 16) {
+                int iresult = work.pJobList->RunJobsInternal(ThreadNum, work, singleJob);
+                if (iresult & 16) {
                     OnResubmit(work);
                     changed = true;
                 }
-                if (result & 0x26) {
+                if (iresult & 0x26) {
                     JobListLocal *list = work.pJobList;
                     if (list) {
-                        if (!(result & 4) && !_InterlockedDecrement64(&list->lNumThreadsSignedUp))
+                        if (!(iresult & 4) && !_InterlockedDecrement64(&list->lNumThreadsSignedUp))
                             SetEvent(list->ThreadSignOffEvent);
                         work.pJobList = 0;
                     }
@@ -967,13 +967,13 @@ public:
 uint32_t IntArray::BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_Add_int(int aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(int));
-    if (index != UINT32_MAX) {
-        int* slot = static_cast<int*>(data) + index;
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(int));
+    if (iindex != UINT32_MAX) {
+        int* slot = static_cast<int*>(data) + iindex;
         if (slot)
             *slot = aP0;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAllocator_Add_int
 
@@ -997,16 +997,16 @@ unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_unsigned_in
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
+	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
 	v1->u0 = (unsigned __int64)((unsigned int)aP0);
 	}
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_unsigned_int
 
@@ -1108,9 +1108,9 @@ bool BSTArray_CopyTo_BSTAtomicValue(const Unknown_Array* source, Unknown_Array* 
         arDestArray->BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_SetSize(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {
@@ -1873,23 +1873,23 @@ struct FreeList {
 
 uint32_t BSJobs_JobThread_ActivateNextAvail(FreeList* list)
 {
-    uint32_t index = list->NextAvailStateIndex;
-    uint32_t next = list->entries[index].next;
+    uint32_t result = list->NextAvailStateIndex;
+    uint32_t next = list->entries[result].next;
     list->NextAvailStateIndex = next;
 
     if (list->ActiveStateList == 0xFFFFFFFF) {
-        list->entries[index].prev = index;
-        list->entries[index].next = index;
-        list->ActiveStateList = index;
-        return index;
+        list->entries[result].prev = result;
+        list->entries[result].next = result;
+        list->ActiveStateList = result;
+        return result;
     }
 
     uint32_t tailPrev = list->entries[list->ActiveStateList].prev;
-    list->entries[index].next = list->ActiveStateList;
-    list->entries[index].prev = tailPrev;
-    list->entries[tailPrev].next = index;
-    list->entries[list->ActiveStateList].prev = index;
-    return index;
+    list->entries[result].next = list->ActiveStateList;
+    list->entries[result].prev = tailPrev;
+    list->entries[tailPrev].next = result;
+    list->entries[list->ActiveStateList].prev = result;
+    return result;
 }
 
 // @f4 0x141b52980  bscore/BSTArray.inl:584
@@ -1907,11 +1907,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Add
 
@@ -1964,14 +1964,14 @@ unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs(BSTA
     HeapAllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
-    unsigned int index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
-    if (index != 0xFFFFFFFFu)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
+    if (iindex != 0xFFFFFFFFu)
     {
-        BSTAtomicValue_int64* dest = &array->pBuffer[index];
+        BSTAtomicValue_int64* dest = &array->pBuffer[iindex];
         if (dest != nullptr)
             dest->Value = aValue->Value;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs
 
@@ -1985,14 +1985,14 @@ struct PairArray {
 
 uint32_t BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_BSJobs_2(PairArray* array) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(void*));
-    if (index != static_cast<uint32_t>(-1)) {
-        void** slot = static_cast<void**>(array->allocator.data) + index;
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(void*));
+    if (iindex != static_cast<uint32_t>(-1)) {
+        void** slot = static_cast<void**>(array->allocator.data) + iindex;
         if (slot) {
             *slot = 0;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x141b52af0  bscore/BSTArray.inl:731
@@ -2825,19 +2825,19 @@ extern uint32_t BSJobs_JobListLocal_RegisterLock;
 void BSJobs_JobListLocal_Register(JobList* record)
 {
     JobListLocal* object = record->pJob;
-    BSFixedString* name;
+    BSFixedString* rname;
     if (object != nullptr)
     {
-        name = &object->Name;
+        rname = &object->Name;
     }
     else
     {
         uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
-        name = &BSFixedString_QEmptyString_empty;
+        rname = &BSFixedString_QEmptyString_empty;
         if ((flags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(name, "");
+            BSFixedString_ctor_char(rname, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
@@ -2858,7 +2858,7 @@ void BSJobs_JobListLocal_Register(JobList* record)
     _mm_mfence();
 
     BSFixedString local;
-    BSFixedString_ctor_2(&local, name);
+    BSFixedString_ctor_2(&local, rname);
     BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_037b9db9(&BSJobs_JobListLocal_JobListA, &local);
     BSFixedString_dtor(&local);
 
@@ -3131,27 +3131,27 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
 }
 
 bool __fastcall Array::Resize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint64_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint64_t));
         }
-        if (ok) {
+        if (bres) {
             ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructRange(reinterpret_cast<uint64_t*>(data) + size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_SetSize
 

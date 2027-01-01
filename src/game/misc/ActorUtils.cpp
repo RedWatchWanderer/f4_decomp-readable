@@ -1605,7 +1605,7 @@ extern "C" Match* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, uint
 
 bool ActorUtils_IsConditionDismembered(Actor* arActor, const void* arCondition)
 {
-    bool found = false;
+    bool bresult = false;
     ExtraDismemberedLimbs* pdismemberedLimbs = ExtraDataList_GetDismembermentExtra(arActor->spExtraList);
     if (pdismemberedLimbs != 0)
     {
@@ -1618,16 +1618,16 @@ bool ActorUtils_IsConditionDismembered(Actor* arActor, const void* arCondition)
             void* pbodyPartData = Actor_GetBodyPartData(arActor);
             if (pbodyPartData != 0)
             {
-                for (uint32_t i = 0; i < pdismemberedLimbs->DismemberedLimbs_iSize && !found; ++i)
+                for (uint32_t i = 0; i < pdismemberedLimbs->DismemberedLimbs_iSize && !bresult; ++i)
                 {
                     Limb* limb = pdismemberedLimbs->DismemberedLimbs_pBuffer[i];
-                    Match* match = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, limb->cLimb);
-                    found = match != 0 && match->bound == arCondition;
+                    Match* pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, limb->cLimb);
+                    bresult = pbodyPart != 0 && pbodyPart->bound == arCondition;
                 }
             }
         }
     }
-    return found;
+    return bresult;
 }
 }   // namespace ns_ActorUtils_IsConditionDismembered
 
@@ -1989,13 +1989,13 @@ BSContainer::ForEachResult ArmorRatingVisitorBase::operator()(const BGSInventory
     float fvalue = -1.0f;
     ExtraDataList *pExtra = arItem.spStackData->spExtra;
     float fHealth = ExtraDataList_GetHealthPerc(pExtra);
-    float fBonus = GamePlayFormulas_CalculateItemHealthArmorBonus(fHealth > 1.0f ? fHealth : 1.0f, pArmor, ExtraDataList_GetInstanceData(pExtra));
-    float fRaw = ((pData ? pData->usRating : pArmor->usRating) + fBonus) * fArmorPerks;
+    float fconditionArmorBonus = GamePlayFormulas_CalculateItemHealthArmorBonus(fHealth > 1.0f ? fHealth : 1.0f, pArmor, ExtraDataList_GetInstanceData(pExtra));
+    float fRaw = ((pData ? pData->usRating : pArmor->usRating) + fconditionArmorBonus) * fArmorPerks;
     float fRounded = (float)(int)fRaw;
     fvalue = fRounded - fRaw >= 0.0f ? fRounded : fRounded + 1.0f;
-    Actor *pActor = const_cast<Actor *>(&rActor);
+    Actor *pentryPointActor = const_cast<Actor *>(&rActor);
     BGSObjectInstance instance((TESForm *)pArmor, ExtraDataList_GetInstanceData(arItem.spStackData->GetExtra()));
-    BGSEntryPoint_HandleEntryPoint(0x55, pActor, &instance, &fvalue);
+    BGSEntryPoint_HandleEntryPoint(0x55, pentryPointActor, &instance, &fvalue);
     fRating += fvalue;
     CallPostVisit(pArmor);
   }
@@ -2723,10 +2723,10 @@ public:
         else if (arDestArray.Reserve(size))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray.GetData()[uiIndex++] = *it;
                 else
                     arDestArray.Add(*it);
@@ -3551,8 +3551,8 @@ int ActorUtils_lambda_3150f22a_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && ActorUtils_lambda_3150f22a_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && ActorUtils_lambda_3150f22a_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -3901,16 +3901,16 @@ bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSDamageType_ptr_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_BGSDamageType_ptr_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -4570,9 +4570,9 @@ void BSTObjectArena_Clear_ActorValueInfo(BSTObjectArena* arena, bool abFreeMemor
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
     while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
         BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
+        arena->pAvail = pnext;
     }
     }
 }
@@ -4736,17 +4736,17 @@ struct BSTArray_EquippedItem_BSScrapArrayAllocator
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(BSTArray_EquippedItem_BSScrapArrayAllocator* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* slot = table->pBuffer + aiStartIndex;
+    Slot* ploc = table->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (slot != 0)
+        if (ploc != 0)
         {
-            BGSObjectInstance_ctor_TESForm(slot, 0, 0);
-            slot->unk10 = 0;
-            slot->unk18 = 0xffffffff;
-            slot->unk20 = 0;
+            BGSObjectInstance_ctor_TESForm(ploc, 0, 0);
+            ploc->unk10 = 0;
+            ploc->unk18 = 0xffffffff;
+            ploc->unk20 = 0;
         }
-        ++slot;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems
@@ -4763,21 +4763,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2
 
@@ -4829,9 +4829,9 @@ void AIProcess_GetEquippedItems_ActorUtils(AIProcess_GetEquippedItems_ActorUtils
     if (lock) {
         BSSpinLock_Lock(lock, 0);
     }
-    AIProcess_GetEquippedItems_ActorUtils_Target* target = AIProcess_GetEquippedItemArray(owner);
-    if (target) {
-        BSTArray_CopyTo_EquippedItem(target, arEquippedItemArray);
+    AIProcess_GetEquippedItems_ActorUtils_Target* parray = AIProcess_GetEquippedItemArray(owner);
+    if (parray) {
+        BSTArray_CopyTo_EquippedItem(parray, arEquippedItemArray);
     }
     if (lock) {
         lock->Unlock();
@@ -5055,33 +5055,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSDamageType()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_BGSDamageType_ptr_int* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_BGSDamageType_ptr_int* data = (BSTScatterTableEntry_BGSDamageType_ptr_int*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BGSDamageType_ptr_int), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* data = (BSTScatterTableEntry_BGSDamageType_ptr_int*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_BGSDamageType_ptr_int), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_BGSDamageType_ptr_int* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_BGSDamageType_ptr_int* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_BGSDamageType_ptr_int* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSDamageType
@@ -5174,10 +5174,10 @@ void* BSTObjectArena_Reserve_ActorValueInfo(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x10;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_ActorValueInfo
 
@@ -5376,7 +5376,7 @@ public:
 
 bool EquippedArray::BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
 
     if (aiNewSize == 0)
     {
@@ -5388,18 +5388,18 @@ bool EquippedArray::BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize(uint32_t
     }
     else if (aiNewSize == size)
     {
-        bResult = true;
+        bres = true;
     }
     else
     {
         if (aiNewSize > capacity)
         {
             if (!capacity)
-                bResult = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(EquippedItem));
+                bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(EquippedItem));
             else
-                bResult = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(EquippedItem));
+                bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(EquippedItem));
 
-            if (bResult)
+            if (bres)
                 BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(this, size, aiNewSize - size);
         }
         else if (aiNewSize < size)
@@ -5412,9 +5412,9 @@ bool EquippedArray::BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize(uint32_t
         }
     }
 
-    if (bResult)
+    if (bres)
         size = aiNewSize;
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize
 

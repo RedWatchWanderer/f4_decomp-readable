@@ -1150,29 +1150,29 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const SubgraphHandle* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry* prev = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (cur->Key == arKey->ulHandle) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                if (pentry->Key == arKey->ulHandle) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
+                    if (pfree == sentinel) {
+                        if (pprev) {
+                            pprev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry();
+                        pentry->~BSTScatterTableEntry();
                     } else {
-                        cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -1218,17 +1218,17 @@ struct BSTArray_BSFixedString {
 extern "C" uint32_t Find_hkStringPtr(BSTArray_BSFixedString* arArray, uint64_t* arValue, uint32_t aiStartIndex)
 {
     uint32_t isize = arArray->iSize;
-    uint32_t idx = 0xFFFFFFFF;
+    uint32_t iretIndex = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
-    while (i < isize && idx == 0xFFFFFFFF) {
+    while (i < isize && iretIndex == 0xFFFFFFFF) {
         void** data = arArray->pBuffer;
         uint64_t k = *arValue & 0xFFFFFFFFFFFFFFFEULL;
         if (operator_eq_BSFixedString_char(&data[i], k)) {
-            idx = i;
+            iretIndex = i;
         }
         ++i;
     }
-    return idx;
+    return iretIndex;
 }
 }   // namespace ns_Find_hkStringPtr
 
@@ -1326,8 +1326,8 @@ public:
 int QueuedHandles::ForEachLoadedHandle(void* arFunctor)
 {
     int result = 1;
-    for (uint32_t i = 0; i < HandlesA.GetSize() && result == 1; ++i) {
-        result = LoadAppropriateDataFunctor_operator_call(arFunctor, &HandlesA[i].field_08, &HandlesA[i].field_00);
+    for (uint32_t ui = 0; ui < HandlesA.GetSize() && result == 1; ++ui) {
+        result = LoadAppropriateDataFunctor_operator_call(arFunctor, &HandlesA[ui].field_08, &HandlesA[ui].field_00);
     }
     return result;
 }
@@ -1546,9 +1546,9 @@ void MemoryManager_Deallocate(void*, void*, int);
 
 void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
-    Object2* pTable = (Object2*)apArg1->pTable;
+    Object2* pentry = (Object2*)apArg1->pTable;
     void* zero = nullptr;
-    if (pTable != nullptr)
+    if (pentry != nullptr)
     {
         uint32_t uisize = apArg1->uiSize;
         if (uisize != 0)
@@ -1556,11 +1556,11 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
             do
             {
                 --uisize;
-                if (pTable->m10 != zero)
+                if (pentry->m10 != zero)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pTable, (uint8_t*)pTable + 8);
-                    IOTask* value = pTable->m8;
-                    pTable->m10 = zero;
+                    ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
+                    IOTask* value = pentry->m8;
+                    pentry->m10 = zero;
                     if (value != nullptr)
                     {
                         long refCount = _InterlockedDecrement(&value->iRefCount);
@@ -1570,7 +1570,7 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
                         }
                     }
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x18);
+                pentry = (Object2*)((uint8_t*)pentry + 0x18);
             } while (uisize != 0);
         }
         if (abFreeMemory != 0)
@@ -1619,34 +1619,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_506b6764(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -1797,16 +1797,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
@@ -3941,9 +3941,9 @@ void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -4379,21 +4379,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2
 
@@ -4982,19 +4982,19 @@ void BSTScatterTableBase_Rehash_SubgraphHandle(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -5055,19 +5055,19 @@ void BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(BSTScatterTableB
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -5259,9 +5259,9 @@ void* BSTObjectArena::BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData()
         }
     }
     ++Size;
-    char* slot = pCurrAddPos;
-    pCurrAddPos = slot + 8;
-    return slot;
+    char* presult = pCurrAddPos;
+    pCurrAddPos = presult + 8;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData
 

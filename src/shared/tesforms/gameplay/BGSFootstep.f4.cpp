@@ -19,7 +19,7 @@ class MemoryManager{public:class AutoScrapBuffer{public:void*pPtr;AutoScrapBuffe
 class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();BSFixedString&operator=(const BSFixedString&);};
 bool TESFile_GetChunkData_char(TESFile*,char*);
 class BGSFootstep:public TESForm{public:BSFixedString TagString;void*pImpactSet;virtual bool Load(TESFile*);};
-bool BGSFootstep::Load(TESFile*apFile){unsigned uitempInt=0;if(TESFile_GetTESForm(apFile)==FSTP_ID){TESForm_LoadForm(this,apFile);int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
+bool BGSFootstep::Load(TESFile*apFile){unsigned uitempInt=0;if(TESFile_GetTESForm(apFile)==FSTP_ID){TESForm_LoadForm(this,apFile);int echunkID=TESFile_GetTESChunk(apFile);while(echunkID){switch(echunkID){
 case 0x44494445:{AllocationContext context;MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*name=(char*)buffer.pPtr;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);SetEditorID(name);break;}
 case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
 case 0x444e424f:ReadBounds(apFile);break;
@@ -27,8 +27,8 @@ case 0x41544144:if(TESFile_GetChunkData_uint(apFile,&uitempInt,4))pImpactSet=(vo
 case 0x4e525450:ReadPattern(apFile);break;
 case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void*ptemplate=GetObjectTemplate();if(ptemplate)BGSMod_Template_Items_Load(ptemplate,apFile);break;}
 case 0x50435453:TESForm_LoadSoundTagComponent(this,apFile);break;
-case 0x4d414e41:{MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*buf=(char*)buffer.pPtr;if(TESFile_GetChunkData_char(apFile,buf))TagString=BSFixedString(buf);break;}
-}if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}}return true;}
+case 0x4d414e41:{MemoryManager::AutoScrapBuffer buf(apFile->m_actualChunkSize,8);char*ptag=(char*)buf.pPtr;if(TESFile_GetChunkData_char(apFile,ptag))TagString=BSFixedString(ptag);break;}
+}if(!TESFile_NextChunk(apFile))break;echunkID=TESFile_GetTESChunk(apFile);}}return true;}
 }   // namespace ns_BGSFootstep_Load
 
 // @f4 0x1404aa3d0  shared/formcomponents/TESForm.h:231

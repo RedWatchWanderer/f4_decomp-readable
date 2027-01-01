@@ -374,18 +374,18 @@ void MovementAgentPathFollowerFlight::UpdateSmallDelta(
         bstopAtGoalC) {
       NiPoint3 currentLocation, loc;
       pMovementState->DoGetLocation(currentLocation);
-      const NiPoint3 &goal = spRequest->Goal.Location.Location;
-      float fdistToGoal = Distance(goal, currentLocation);
+      const NiPoint3 &rdestC = spRequest->Goal.Location.Location;
+      float fdistToGoal = Distance(rdestC, currentLocation);
       if (fdistToGoal > 1.0f) {
         float gain = MovementUtils::CalcTimeDeltaAdjustedGain(
             fFlightTweenGainC_uValue_str, arUpdateData.rUpdateData.fTimeDelta);
-        MovementUtils::InterpolateVector(currentLocation, goal, gain, loc);
+        MovementUtils::InterpolateVector(currentLocation, rdestC, gain, loc);
         fdistToGoal = Distance(loc, currentLocation);
       }
       arUpdateData.rOutputDataSoFar.fMovementSpeed =
           fdistToGoal / arUpdateData.rUpdateData.fTimeDelta;
     } else {
-      float speed = pMovementState->DoGetMovementSpeed();
+      float fcurrentSpeedC = pMovementState->DoGetMovementSpeed();
       float minSpeed = pMovementState->GetMinSpeed();
       float target;
       if (spRequest->spDefaultParameters) {
@@ -409,7 +409,7 @@ void MovementAgentPathFollowerFlight::UpdateSmallDelta(
       gain = MovementUtils::CalcTimeDeltaAdjustedGain(
           gain, arUpdateData.rUpdateData.fTimeDelta);
       arUpdateData.rOutputDataSoFar.fMovementSpeed =
-          MovementUtils::InterpolateValue(speed, target, gain);
+          MovementUtils::InterpolateValue(fcurrentSpeedC, target, gain);
     }
   } else {
     arUpdateData.rOutputDataSoFar.fMovementSpeed =
@@ -545,9 +545,9 @@ bool MovementAgentPathFollowerFlight_GetApproachingFaceGoal(Controller* controll
     } else {
         elapsed = IMovementState_GetMaxSpeed(controller->pMovementState);
     }
-    float limit = fFlightPathFaceTargetDistScaleC_uValue_str * elapsed;
+    float fstopDistC = fFlightPathFaceTargetDistScaleC_uValue_str * elapsed;
     float fdistToGoal = 0.0f;
-    if (controller->State_ePathFollowerState - 2 <= 1 || (controller->gauge.GetDistanceToCurrentGoal(&fdistToGoal) && fdistToGoal < limit)) {
+    if (controller->State_ePathFollowerState - 2 <= 1 || (controller->gauge.GetDistanceToCurrentGoal(&fdistToGoal) && fdistToGoal < fstopDistC)) {
         return true;
     }
     return false;

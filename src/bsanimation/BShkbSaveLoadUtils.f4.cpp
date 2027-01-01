@@ -1172,26 +1172,26 @@ public:
 
 bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* context, hkbNode* item)
 {
-    uint32_t kind = item->m_type;
-    void* saveData = context->m_behavior;
-    if (kind == 0x4b) {
+    uint32_t enodeType = item->m_type;
+    void* pgraph = context->m_behavior;
+    if (enodeType == 0x4b) {
         BSStaticStringT_260 text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);
         BSFixedString name(text.c_str());
-        bool value;
-        if (tables->bools->map.Get(name, value)) {
+        bool bisActive;
+        if (tables->bools->map.Get(name, bisActive)) {
             BoolItem* it = static_cast<BoolItem*>(item);
-            if ((it->value != 0) != value) {
-                it->value = value;
+            if ((it->value != 0) != bisActive) {
+                it->value = bisActive;
                 void* target = context->m_rootBehavior;
                 if (!target)
                     target = context->m_character->m_behaviorGraph;
                 hkbBehaviorGraph_requestUpdateActiveNodes(target, context, item, true);
             }
         }
-    } else if (kind == 0x6a) {
+    } else if (enodeType == 0x6a) {
         BSStaticStringT_260 text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedColor saved;
         ColorItem* it = static_cast<ColorItem*>(item);
@@ -1206,16 +1206,16 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
             memcpy_s(&it->block140, sizeof(saved.block74), saved.block74, sizeof(saved.block74));
             it->unk150 = saved.unk84;
         }
-    } else if (kind == 0x73) {
+    } else if (enodeType == 0x73) {
         BSStaticStringT_260 text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);
         BSFixedString name(text.c_str());
         float value;
         if (tables->floats->map.Get(name, value))
             static_cast<FloatItem*>(item)->value = value;
-    } else if (kind == 0x74) {
+    } else if (enodeType == 0x74) {
         BSStaticStringT_260 text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedLists saved;
         ListItem* it = static_cast<ListItem*>(item);
@@ -1253,21 +1253,21 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
                     CopyToLookAtModifierBoneData(&saved.listB[i], &it->listB[i]);
             }
         }
-    } else if (kind == 0x76) {
+    } else if (enodeType == 0x76) {
         BSStaticStringT_260 text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);
         BSFixedString name(text.c_str());
-        uint8_t value;
-        if (tables->bytes->map.Get(name, value))
-            static_cast<ByteItem*>(item)->value = value;
-    } else if (kind == 0x7b) {
+        uint8_t btargetPassed;
+        if (tables->bytes->map.Get(name, btargetPassed))
+            static_cast<ByteItem*>(item)->value = btargetPassed;
+    } else if (enodeType == 0x7b) {
         BSFixedString name(item->m_name.Get());
         float value;
         if (tables->times->map.Get(name, value))
             static_cast<TimeItem*>(item)->value = value;
-    } else if (kind == 0x7c) {
+    } else if (enodeType == 0x7c) {
         BSStaticStringT_260 text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedMatrix saved;
         if (tables->matrices->map.GetMatrix(name, saved)) {
@@ -1287,13 +1287,13 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
             it->unk80 = saved.unk60;
             it->unkc0 = saved.unk64;
         }
-    } else if (kind == 0x7f) {
+    } else if (enodeType == 0x7f) {
         BSStaticStringT_260 text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(pgraph, &item->m_name, &text);
         BSFixedString name(text.c_str());
-        uint16_t value;
-        if (tables->shorts->map.Get(name, value))
-            static_cast<ShortItem*>(item)->value = value;
+        uint16_t frontIndex;
+        if (tables->shorts->map.Get(name, frontIndex))
+            static_cast<ShortItem*>(item)->value = frontIndex;
     }
     return true;
 }

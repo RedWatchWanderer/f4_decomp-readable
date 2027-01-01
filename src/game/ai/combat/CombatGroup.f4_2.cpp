@@ -424,10 +424,10 @@ template <class A0>
 uint32_t BSTArray<T, Allocator>::Add(A0 aP0)
 {
     BSTArrayAllocatorFunctor<Allocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(T));
-    if (index != 0xFFFFFFFF)
-        ConstructItem(&static_cast<T*>(data)[index], aP0);
-    return index;
+    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(T));
+    if (iindex != 0xFFFFFFFF)
+        ConstructItem(&static_cast<T*>(data)[iindex], aP0);
+    return iindex;
 }
 
 template uint32_t BSTArray<Actor*, BSScrapArrayAllocator>::Add<CombatHandlePtr<Actor> >(CombatHandlePtr<Actor> aP0);
@@ -572,9 +572,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];
@@ -728,9 +728,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];

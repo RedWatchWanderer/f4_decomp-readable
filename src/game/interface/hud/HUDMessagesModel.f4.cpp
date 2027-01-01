@@ -290,7 +290,7 @@ BSEventNotifyControl HUDMessagesModel_ProcessEvent_ShowHUDMessageEvent(HUDModelV
     if (bShowHUDMessages_uValue_str && arEvent.MessageText.QLength() != 0) {
         if (!(arEvent.CanBeThrottled && reinterpret_cast<HUDMessagesModel*>(reinterpret_cast<char*>(pThis) - 8)->IsThrottled(arEvent.MessageText))) {
             if (arEvent.CanBeThrottled) {
-                BSAutoLock<BSSpinLock> lock(pThis->ThrottleArenaLock);
+                BSAutoLock<BSSpinLock> autoLock(pThis->ThrottleArenaLock);
                 pThis->ThrottleA.Add(ThrottleMessageData(arEvent.MessageText));
             }
 

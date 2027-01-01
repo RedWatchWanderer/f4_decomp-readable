@@ -522,10 +522,10 @@ void* TESCustomPackageData_GetProcedureTree(TESCustomPackageData* node);
 // src: reasoned name (follows the link at +0x30 through its resolver to the last node, returns that node's value at +0x20)
 void* LinkedNode_GetFinalValue(TESCustomPackageData* node)
 {
-    void* value = node->pProcedureTree;
+    void* retval = node->pProcedureTree;
     if (node->pTemplateParent)
         return TESCustomPackageData_GetProcedureTree(TESPackage_GetCustomPackageData(node->pTemplateParent));
-    return value;
+    return retval;
 }
 }   // namespace ns_TESCustomPackageData_GetProcedureTree
 
@@ -570,12 +570,12 @@ struct TESCustomPackageData
 // src: reasoned name
 void TESCustomPackageData::SetName(void* apPackData, void* acName)
 {
-    unsigned char value = BGSPackageDataList_GetUIDForData((char*)this + 8, apPackData, acName);
-    if (value != 0xff)
+    unsigned char uid = BGSPackageDataList_GetUIDForData((char*)this + 8, apPackData, acName);
+    if (uid != 0xff)
     {
         void* target = spNameMap;
         if (target != NULL)
-            BGSPackageDataNameMap_SetName(target, value, acName);
+            BGSPackageDataNameMap_SetName(target, uid, acName);
     }
 }
 }   // namespace ns_TESCustomPackageData_SetName
@@ -1256,8 +1256,8 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     typedef IBSTCreator<IPackageData> Creator;
     typedef BSTFactoryManager<BSFixedString, Creator, 256, BSTSingletonImplicit> Factory;
 
-    BGSPackageDataRef* pursueTarget = static_cast<BGSPackageDataRef*>(Factory::QInstance().Create(kPackageDataRef2TypeName_2));
-    PackageTarget* ppackTarg = pursueTarget->pTarget;
+    BGSPackageDataRef* pdataActorToPursue = static_cast<BGSPackageDataRef*>(Factory::QInstance().Create(kPackageDataRef2TypeName_2));
+    PackageTarget* ppackTarg = pdataActorToPursue->pTarget;
     ppackTarg->SetTargType(PTT_REFERENCE);
     ppackTarg->SetTargReference(apActorToPursue->GetHandle());
 
@@ -1272,7 +1272,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     exitFlag->uiFlags |= 2;
 
     Data.DeleteData();
-    Data.Add(pursueTarget, 0);
+    Data.Add(pdataActorToPursue, 0);
     Data.Add(location, 1);
     Data.Add(exitFlag, 2);
 }
@@ -1660,15 +1660,15 @@ void TESCustomPackageData::InitWaitForDialoguePackageData()
     pValue->uiValue = 0;
     PackageDataFlags* pFlags = static_cast<PackageDataFlags*>(CreatePackageData(kPackageDataBoolTypeName));
     pFlags->uiFlags |= 2;
-    BGSPackageDataLocation* pLocationData = static_cast<BGSPackageDataLocation*>(CreatePackageData(kPackageDataLocationTypeName));
+    BGSPackageDataLocation* phere = static_cast<BGSPackageDataLocation*>(CreatePackageData(kPackageDataLocationTypeName));
     void* pMemory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);
-    PackageLocation* pLocation = pMemory ? static_cast<PackageLocation*>(pMemory)->PackageLocation_ctor() : 0;
-    pLocation->SetLocType((PACK_LOC_TYPE)PLT_CURRLOC);
-    pLocationData->pLocation = pLocation;
+    PackageLocation* phereLoc = pMemory ? static_cast<PackageLocation*>(pMemory)->PackageLocation_ctor() : 0;
+    phereLoc->SetLocType((PACK_LOC_TYPE)PLT_CURRLOC);
+    phere->pLocation = phereLoc;
     Data.DeleteData();
     Data.Add(pValue, 0);
     Data.Add(pFlags, 1);
-    Data.Add(pLocationData, 2);
+    Data.Add(phere, 2);
 }
 }   // namespace ns_TESCustomPackageData_InitWaitForDialoguePackageData
 
@@ -2049,23 +2049,23 @@ void TESCustomPackageData::CreateEscortFollowerPackage(Actor& arLeader, const IP
     pProcedureTree = pItem;
     pFollowTo->SetFlag0(true);
 
-    PackageDataTarget* pTargetData = static_cast<PackageDataTarget*>(CreatePackageData(kPackageDataRef2TypeName_2));
-    PackageTarget* pTarget = pTargetData->pTarget;
+    PackageDataTarget* pleader = static_cast<PackageDataTarget*>(CreatePackageData(kPackageDataRef2TypeName_2));
+    PackageTarget* pTarget = pleader->pTarget;
     pTarget->SetTargType((PACK_TARG_TYPE)PTT_REFERENCE);
     pTarget->SetTargReference(arLeader.GetHandle());
-    Data.Add(pTargetData, 0xFF);
+    Data.Add(pleader, 0xFF);
 
     BGSPackageDataLocationWrapper* pDestination = 0;
     if (apDestination) {
         AIProcess* pproc = arLeader.pCurrentProcess;
         if (pproc) {
-            TESPackage* pPackage = pproc->GetPackageThatIsRunning();
-            if (pPackage && pPackage->PackData.cPackType == PTYPE_CUSTOM) {
+            TESPackage* ppack = pproc->GetPackageThatIsRunning();
+            if (ppack && ppack->PackData.cPackType == PTYPE_CUSTOM) {
                 ActorPackageData* pInstance = pproc->GetInstanceDataThatIsRunning();
                 AIWorldLocationContext locContext;
                 locContext.rUser = &arLeader;
                 locContext.rPackageData = &pInstance->Data;
-                locContext.pQuest = pPackage->pOwnerQuest;
+                locContext.pQuest = ppack->pOwnerQuest;
                 const IAIWorldLocation* pLocation = apDestination->AllocateLocation(locContext);
                 void* pMemory = operator_new(sizeof(BGSPackageDataLocationWrapper));
                 if (pMemory)
@@ -2095,7 +2095,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(Actor& arLeader, const IP
     pProcedure->bProtectLeader = abProtectLeader;
     pProcedure->Parameters.SetPointerMode(Data);
     pProcedure->Parameters.PresizeAndNull(pFollowTo->GetParameterCount());
-    pProcedure->Parameters.SetParam(0, pTargetData);
+    pProcedure->Parameters.SetParam(0, pleader);
     pProcedure->Parameters.SetParam(1, pDestination);
     pProcedure->Parameters.SetParam(2, pMinRadius);
     pProcedure->Parameters.SetParam(3, pMaxRadius);
@@ -2400,14 +2400,14 @@ template<class T> __forceinline T* CreatePackageData(const BSFixedString &key) {
 // src: PC_PDB_2019 0x140721a80
 void TESCustomPackageData::InitFleePackageData(TESObjectREFR* apFleeFromRef, float afFleeDist, float afGoalRadius,
                            float afAvoidNodeRadius, bool abQuiet, bool abFaceFleeTarget) {
-  BGSPackageDataRef* target = CreatePackageData<BGSPackageDataRef>(kPackageDataRef2TypeName_2);
+  BGSPackageDataRef* pfleeFromRef = CreatePackageData<BGSPackageDataRef>(kPackageDataRef2TypeName_2);
   BGSPackageDataFloat* distance = CreatePackageData<BGSPackageDataFloat>(kPackageDataFloatTypeName);
   BGSPackageDataFloat* goal = CreatePackageData<BGSPackageDataFloat>(kPackageDataFloatTypeName);
   BGSPackageDataFloat* avoid = CreatePackageData<BGSPackageDataFloat>(kPackageDataFloatTypeName);
   BGSPackageDataBool* quiet = CreatePackageData<BGSPackageDataBool>(kPackageDataBoolTypeName);
   BGSPackageDataBool* face = CreatePackageData<BGSPackageDataBool>(kPackageDataBoolTypeName);
 
-  PackageTarget* ppackTarg = target->Pointer;
+  PackageTarget* ppackTarg = pfleeFromRef->Pointer;
   ppackTarg->SetTargType(kReference);
   ReferenceHandle handle;
   PackageTarget_SetTargReference_BSPointerHandle(ppackTarg, TESObjectREFR_GetHandle(apFleeFromRef, &handle));
@@ -2418,7 +2418,7 @@ void TESCustomPackageData::InitFleePackageData(TESObjectREFR* apFleeFromRef, flo
   face->Set(abFaceFleeTarget);
 
   Data.DeleteData();
-  Data.Add(target, 0);
+  Data.Add(pfleeFromRef, 0);
   Data.Add(goal, 1);
   Data.Add(avoid, 2);
   Data.Add(distance, 3);
@@ -2782,16 +2782,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 BSTSmartPointer_BGSPackageDataNameMap* BSTSmartPointer_operator_assign_PackageDataCustom(BSTSmartPointer_BGSPackageDataNameMap* handle, BSTSmartPointer_BGSPackageDataNameMap* aRhs)
 {
     BGSPackageDataNameMap* incoming = aRhs->pPtr;
-    BGSPackageDataNameMap* previous = handle->pPtr;
-    if (incoming != previous) {
+    BGSPackageDataNameMap* ptmp = handle->pPtr;
+    if (incoming != ptmp) {
         if (incoming)
             _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
         handle->pPtr = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
-            BGSPackageDataNameMap_dtor(previous);
+        if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
+            BGSPackageDataNameMap_dtor(ptmp);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
         }
     }
     return handle;

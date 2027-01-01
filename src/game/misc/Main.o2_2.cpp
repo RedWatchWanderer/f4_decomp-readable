@@ -444,11 +444,11 @@ void Main::InitTES(NiNode* pScene)
     bool found = false;
     Entry** it = &testFileA;
     do {
-        Entry* entry = *it;
-        if (entry->name != 0 && entry->name[0] != 0) {
-            void* item = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, entry->name);
-            if (item != 0) {
-                TESFile_SetChecked(item, true);
+        Entry* pini = *it;
+        if (pini->name != 0 && pini->name[0] != 0) {
+            void* pFile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pini->name);
+            if (pFile != 0) {
+                TESFile_SetChecked(pFile, true);
                 found = true;
             }
         }
@@ -457,9 +457,9 @@ void Main::InitTES(NiNode* pScene)
     if (!found && !TESDataHandler_SortAndLoadPluginsFromPluginsFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0)) {
         char pmainfile[0x104];
         BSsprintf_char_uint64(pmainfile, 0x104, "%s.ESM", pBaseESMName);
-        void* item = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pmainfile);
-        if (item != 0)
-            TESFile_SetChecked(item, true);
+        void* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pmainfile);
+        if (pfile != 0)
+            TESFile_SetChecked(pfile, true);
     }
 
     AppResourceLoaders_InitSDM();
@@ -965,10 +965,10 @@ public:
 void Main::OnIdle_UpdatePlayer() {
     if (!bInMenuMode && !bFreezeTime) {
         float fDelta = appTimer_fDelta;
-        float fUpdateDelta = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, (TESObjectREFR *)pPlayer_2) * fDelta;
-        Actor_UpdateMovement(pPlayer_2, fUpdateDelta);
+        float fupdateDelta = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, (TESObjectREFR *)pPlayer_2) * fDelta;
+        Actor_UpdateMovement(pPlayer_2, fupdateDelta);
         Actor_UpdatePickNodes(pPlayer_2);
-        pPlayer_2->vtable->UpdateAnimation(pPlayer_2, fUpdateDelta);
+        pPlayer_2->vtable->UpdateAnimation(pPlayer_2, fupdateDelta);
         if (!pPlayer_2->vtable->IsDead(pPlayer_2, false) && pPlayer_2->GetLifeState() != 1 &&
             !PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
             Actor_UpdateMagic(pPlayer_2, 0.0f);
@@ -1152,17 +1152,17 @@ void Main::OnIdle_UpdateImageSpace(bool abAdvanceTime)
 
     Node* pIter = &tes_2->lInstances;
     while (pIter) {
-        ImageSpaceModifierInstance* pInstance = pIter->m_item;
-        if (pInstance) {
+        ImageSpaceModifierInstance* pimagespacemodinstance = pIter->m_item;
+        if (pimagespacemodinstance) {
             if (abAdvanceTime)
-                pInstance->UpdateAge();
-            if (pInstance->IsExpired() || pInstance->GetFlag4()) {
-                pInstance->IncRefCount();
+                pimagespacemodinstance->UpdateAge();
+            if (pimagespacemodinstance->IsExpired() || pimagespacemodinstance->GetFlag4()) {
+                pimagespacemodinstance->IncRefCount();
                 Node* pNext = pIter->m_pkNext;
                 if (pNext || pIter->m_item) {
                     Node* pCur = pIter;
                     Node* pPrev = pIter;
-                    while (pCur && pCur->m_item != pInstance) {
+                    while (pCur && pCur->m_item != pimagespacemodinstance) {
                         pPrev = pCur;
                         pCur = pCur->m_pkNext;
                     }
@@ -1183,11 +1183,11 @@ void Main::OnIdle_UpdateImageSpace(bool abAdvanceTime)
                         }
                     }
                 }
-                pInstance->DecRefCount();
-                pInstance->m_uiFlags &= ~0x10u;
+                pimagespacemodinstance->DecRefCount();
+                pimagespacemodinstance->m_uiFlags &= ~0x10u;
                 continue;
             } else if (TESImageSpaceModifier_bEnable) {
-                pInstance->Apply();
+                pimagespacemodinstance->Apply();
             }
         }
         pIter = pIter->m_pkNext;
@@ -4832,18 +4832,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
 void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    uint32_t key = entry->Key;
-                    aFunctor(&key, &entry->Value);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    uint32_t key = pentry->Key;
+                    aFunctor(&key, &pentry->Value);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -4889,18 +4889,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
 void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main_2(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    uint32_t key = entry->Key;
-                    aFunctor(&key, &entry->Value);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    uint32_t key = pentry->Key;
+                    aFunctor(&key, &pentry->Value);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -12059,15 +12059,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add
 
@@ -12082,15 +12082,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add
 
@@ -12119,11 +12119,11 @@ uint32_t BSTPoint2IntBSTPointDefaultOpsIntArrayScrap::Add(const BSTPoint2_int_BS
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTPoint2_int_BSTPointDefaultOps_int));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTPoint2_int_BSTPointDefaultOps_int*>(data)[index]) BSTPoint2_int_BSTPointDefaultOps_int(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTPoint2_int_BSTPointDefaultOps_int));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTPoint2_int_BSTPointDefaultOps_int*>(data)[iindex]) BSTPoint2_int_BSTPointDefaultOps_int(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTPoint2_int_BSTPointDefaultOps_int_BSScrapArrayAllocator_Add
 

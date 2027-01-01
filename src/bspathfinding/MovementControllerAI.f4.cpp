@@ -277,10 +277,10 @@ void MovementControllerAI::UpdateSmallDelta(float afDeltaTime, MovementHandlerOu
 {
     BeginUpdate();
     MovementUpdateDataSmallDelta updateData(afDeltaTime);
-    for (uint32_t index = 0; index < spArbitersA.GetSize(); ++index) {
-        MovementArbiter* arbiter = spArbitersA[index].Get();
-        if (spArbitersA[index].IsActive())
-            arbiter->UpdateSmallDelta(updateData);
+    for (uint32_t i = 0; i < spArbitersA.GetSize(); ++i) {
+        MovementArbiter* parbiter = spArbitersA[i].Get();
+        if (spArbitersA[i].IsActive())
+            parbiter->UpdateSmallDelta(updateData);
     }
     if (postUpdateArbiter)
         postUpdateArbiter->UpdateSmallDelta(updateData);
@@ -1259,8 +1259,8 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
     BSScrapArray<BSTTuple<unsigned int, unsigned int>> arbitersNotActiveInDescription(spArbitersA.QSize());
     BSScrapArray<BSTTuple<unsigned int, unsigned int>> agentsNotActiveInDescription(spAgentsA.QSize());
 
-    bool result = BuildDescriptionDeltas(arSetDescription, arbitersActiveNotInDescription, agentsActiveNotInDescription, arbitersActiveInDescription, agentsActiveInDescription, arbitersNotActiveNotInDescription, agentsNotActiveNotInDescription, arbitersNotActiveInDescription, agentsNotActiveInDescription); // Q14: the delta-build result, kept for the bytes (the PDB lists no such local)
-    if (result)
+    bool bret = BuildDescriptionDeltas(arSetDescription, arbitersActiveNotInDescription, agentsActiveNotInDescription, arbitersActiveInDescription, agentsActiveInDescription, arbitersNotActiveNotInDescription, agentsNotActiveNotInDescription, arbitersNotActiveInDescription, agentsNotActiveInDescription); // Q14: the delta-build result, kept for the bytes (the PDB lists no such local)
+    if (bret)
     {
         {
             BSContainer::ForEachResult r = BSContainer::Continue;
@@ -1429,7 +1429,7 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
             strcat_s(setDescriptionList, sizeof(setDescriptionList), "\n");
         }
     }
-    return result;
+    return bret;
 }
 }   // namespace ns_MovementControllerAI_ActivateSet
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

@@ -284,10 +284,10 @@ void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& 
 
     if (scale.weight > state.maximumWeight)
         state.maximumWeight = scale.weight;
-    const float weight = scale.weight;
-    state.weight += weight;
+    const float falpha = scale.weight;
+    state.weight += falpha;
     for (int i = 0; i < 3; ++i)
-        state.weightedColor[i] += weight * scale.weightedColor[i];
+        state.weightedColor[i] += falpha * scale.weightedColor[i];
 
     etMemContextS = previousContext;
 }

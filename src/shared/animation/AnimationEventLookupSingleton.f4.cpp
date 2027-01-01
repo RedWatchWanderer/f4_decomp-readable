@@ -325,28 +325,28 @@ bool ReadInformationForBehaviorHelper(BSResourceNiBinaryStream& arFileToReadFrom
 {
 	char indata[512];
 	arFileToReadFrom.GetLine(indata, 512, '\n');
-	uint32_t uiVersion = atoi(indata + 1);
+	uint32_t uifileVersion = atoi(indata + 1);
 
 	arFileToReadFrom.GetLine(indata, 512, '\n');
 	arBehaviorName = BSStringUtilities::Rstrip(indata);
 
 	BSFixedString wrappedBehavior;
-	if (uiVersion >= 2)
+	if (uifileVersion >= 2)
 	{
 		arFileToReadFrom.GetLine(indata, 512, '\n');
 		arDataRead.WrappedBehaviorName = BSStringUtilities::Rstrip(indata);
 	}
 
 	arFileToReadFrom.GetLine(indata, 512, '\n');
-	uint32_t uiEventCount = indata[0] == 0 ? 0 : atoi(indata);
-	arDataRead.ImportantEventA.SetAllocSize(uiEventCount);
+	uint32_t uinumEventsC = indata[0] == 0 ? 0 : atoi(indata);
+	arDataRead.ImportantEventA.SetAllocSize(uinumEventsC);
 
-	for (uint32_t i = 0; i < uiEventCount; ++i)
+	for (uint32_t i = 0; i < uinumEventsC; ++i)
 	{
 		arFileToReadFrom.GetLine(indata, 512, '\n');
-		uint32_t uiIndex =
+		uint32_t uilastIndexC =
 			arDataRead.ImportantEventA.Add<const BSFixedString&>(BSFixedString(BSStringUtilities::Rstrip(indata)));
-		ImportantEventData& rEvent = arDataRead.ImportantEventA[uiIndex];
+		ImportantEventData& rEvent = arDataRead.ImportantEventA[uilastIndexC];
 
 		arFileToReadFrom.GetLine(indata, 512, '\n');
 		rEvent.bMotionDriven = atoi(indata) > 0;
@@ -356,7 +356,7 @@ bool ReadInformationForBehaviorHelper(BSResourceNiBinaryStream& arFileToReadFrom
 		for (int j = 0; iPayloadCount > 0 && j < iPayloadCount; ++j)
 		{
 			arFileToReadFrom.GetLine(indata, 512, '\n');
-			arDataRead.ImportantEventA[uiIndex].PayloadA.Add(BSStringUtilities::Rstrip(indata));
+			arDataRead.ImportantEventA[uilastIndexC].PayloadA.Add(BSStringUtilities::Rstrip(indata));
 		}
 	}
 

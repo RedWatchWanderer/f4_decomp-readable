@@ -390,10 +390,10 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Visito
     if (apAVObject) {
         if (BSGeometry* pgeom = apAVObject->IsGeometry()) {
             econtrol = visitor(pgeom);
-        } else if (NiNode* node = apAVObject->IsNode()) {
-            const unsigned int icount = node->m_kChildren.m_usSize;
+        } else if (NiNode* pnode = apAVObject->IsNode()) {
+            const unsigned int icount = pnode->m_kChildren.m_usSize;
             for (unsigned int i = 0; i < icount && econtrol != BSVisit::Stop; ++i) {
-                NiAVObject* child = node->m_kChildren.m_pBase[i].m_pObject;
+                NiAVObject* child = pnode->m_kChildren.m_pBase[i].m_pObject;
                 econtrol = TraverseScenegraphGeometries(child, visitor);
             }
         }

@@ -756,13 +756,13 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     bInstructionsValid = true;
 
     unsigned char ucflags = 0;
-    bool bsuccess = (akStorage.Read(ucflags) == BSStorageDefs::NONE);
+    bool bretVal = (akStorage.Read(ucflags) == BSStorageDefs::NONE);
     bool bstatic = (ucflags & 0x01) != 0;
 
     bool bframeValid = true;
     IFunction::FunctionType efuncType = IFunction::FT_NORMAL;
     unsigned char ucfuncType = 0;
-    bsuccess = bsuccess && (akStorage.Read(ucfuncType) == BSStorageDefs::NONE);
+    bretVal = bretVal && (akStorage.Read(ucfuncType) == BSStorageDefs::NONE);
     if (ucfuncType < IFunction::FT_COUNT)
         efuncType = static_cast<IFunction::FunctionType>(ucfuncType);
     else
@@ -776,29 +776,29 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     const Internal::ReadableStringTable& kstringTable = akSaveLoadInterface.GetReadableStringTable();
 
     BSFixedString sobjTypeName;
-    bsuccess = bsuccess && kstringTable.ReadString(akStorage, sobjTypeName);
+    bretVal = bretVal && kstringTable.ReadString(akStorage, sobjTypeName);
     bframeValid = arkVM.GetScriptObjectType(sobjTypeName, pOwningObjectType) && pOwningObjectType;
 
     BSTSmartPointer<ObjectTypeInfo> pobjType;
-    bsuccess = bsuccess && kstringTable.ReadString(akStorage, sobjTypeName);
+    bretVal = bretVal && kstringTable.ReadString(akStorage, sobjTypeName);
     bframeValid = arkVM.GetScriptObjectType(sobjTypeName, pobjType) && pobjType && bframeValid;
 
     BSTSmartPointer<IFunction> pinGameFunction;
     BSFixedString sfuncName;
     BSFixedString sstateName(BSFixedString::QEmptyString());
-    bsuccess = bsuccess && kstringTable.ReadString(akStorage, sfuncName);
+    bretVal = bretVal && kstringTable.ReadString(akStorage, sfuncName);
     if (efuncType == IFunction::FT_NORMAL)
     {
         if (!bstatic)
         {
-            bsuccess = bsuccess && kstringTable.ReadString(akStorage, sstateName);
-            if (bsuccess && pobjType != 0)
+            bretVal = bretVal && kstringTable.ReadString(akStorage, sstateName);
+            if (bretVal && pobjType != 0)
                 pobjType->GetStateFunction(sstateName, sfuncName, pinGameFunction, true);
         }
-        else if (bsuccess && pobjType != 0)
+        else if (bretVal && pobjType != 0)
             pobjType->GetStaticFunction(sfuncName, pinGameFunction, true);
     }
-    else if (bsuccess && pobjType != 0)
+    else if (bretVal && pobjType != 0)
     {
         if (pobjType->HasProperty(sfuncName, true))
         {
@@ -811,7 +811,7 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     }
 
     BSTSmartPointer<IFunction> psaveGameFunction;
-    if (bsuccess)
+    if (bretVal)
     {
         unsigned char ucmajorVersion = 0;
         unsigned char ucminorVersion = 0;
@@ -819,8 +819,8 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         breadVersion = breadVersion && (akStorage.Read(ucminorVersion) == BSStorageDefs::NONE);
 
         UnlinkedTypes::Function kunlinkedFunction;
-        bsuccess = breadVersion && kunlinkedFunction.ReadFromStorage(kstringTable, akStorage, ucmajorVersion, ucminorVersion, false, sSaveFilenameC, arkVM.GetErrorLogger());
-        if (bsuccess)
+        bretVal = breadVersion && kunlinkedFunction.ReadFromStorage(kstringTable, akStorage, ucmajorVersion, ucminorVersion, false, sSaveFilenameC, arkVM.GetErrorLogger());
+        if (bretVal)
         {
             if (kunlinkedFunction.bStatic)
             {
@@ -883,17 +883,17 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         pOwningFunction = 0;
     }
 
-    bsuccess = bsuccess && (akStorage.Read(uiIP) == BSStorageDefs::NONE);
-    if (bsuccess && pOwningFunction != 0 && !pOwningFunction->GetIsNative())
+    bretVal = bretVal && (akStorage.Read(uiIP) == BSStorageDefs::NONE);
+    if (bretVal && pOwningFunction != 0 && !pOwningFunction->GetIsNative())
         uiIP = pOwningFunction->unknown048.GetOffsetForInstructionNumber(uiIP);
-    bsuccess = bsuccess && kSelf.ReadVariable(akStorage, akSaveLoadInterface, arkVM, bframeValid);
+    bretVal = bretVal && kSelf.ReadVariable(akStorage, akSaveLoadInterface, arkVM, bframeValid);
 
-    bool bValid = true;
+    bool bcompiledDataMatchesSave = true;
     unsigned int uiPage = rkParent.GetPageForFrame(this);
-    if (bsuccess && pOwningFunction != 0)
+    if (bretVal && pOwningFunction != 0)
     {
-        bValid = (uiSize == pOwningFunction->GetStackFrameSize());
-        if (bValid)
+        bcompiledDataMatchesSave = (uiSize == pOwningFunction->GetStackFrameSize());
+        if (bcompiledDataMatchesSave)
         {
             BSFixedString sparamName;
             TypeInfo kparamType;
@@ -908,14 +908,14 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
     }
 
     Variable knewVar;
-    for (unsigned int i = 0; i < uiSize && bsuccess; ++i)
+    for (unsigned int i = 0; i < uiSize && bretVal; ++i)
     {
-        bsuccess = knewVar.ReadVariable(akStorage, akSaveLoadInterface, arkVM, bframeValid);
-        if (bsuccess && bValid)
+        bretVal = knewVar.ReadVariable(akStorage, akSaveLoadInterface, arkVM, bframeValid);
+        if (bretVal && bcompiledDataMatchesSave)
         {
             Variable& rkFrameVar = rkParent.GetStackFrameVariable(this, i, uiPage);
-            bValid = (knewVar.QType() == rkFrameVar.QType());
-            if (bValid)
+            bcompiledDataMatchesSave = (knewVar.QType() == rkFrameVar.QType());
+            if (bcompiledDataMatchesSave)
                 rkFrameVar = knewVar;
             else
             {
@@ -926,14 +926,14 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         }
     }
 
-    if (!bsuccess || !bframeValid)
+    if (!bretVal || !bframeValid)
     {
         char serrorText[1024];
         BSsprintf(serrorText, 1024, "Failed to read stack frame %u in stack %u from save", auiFrameIndex, akParentStack->QStackID());
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_ERROR);
     }
 
-    if (!bInstructionsValid || !bValid)
+    if (!bInstructionsValid || !bcompiledDataMatchesSave)
     {
         char sprintableState[1024];
         strcpy_s(sprintableState, 1024, "the empty state");
@@ -944,12 +944,12 @@ bool BSScript::StackFrame::LoadFrame(const BSStorage& akStorage, IVMSaveLoadInte
         arkVM.PostErrorToLogger(serrorText, ErrorLogger::ERR_WARNING);
     }
 
-    arbDataValid = arbDataValid && bframeValid && bValid && bInstructionsValid;
+    arbDataValid = arbDataValid && bframeValid && bcompiledDataMatchesSave && bInstructionsValid;
 
-    if (arbDataValid && bsuccess)
+    if (arbDataValid && bretVal)
     {
         arkVM.GetSavePatcherInterface().PatchStackFrame(*this, arkVM);
     }
 
-    return bsuccess;
+    return bretVal;
 }

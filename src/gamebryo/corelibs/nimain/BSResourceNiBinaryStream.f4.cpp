@@ -112,17 +112,17 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResou
         pStream->SetFlags(8);
         eLastError = pStream->DoOpen();
         if (eLastError == ::BSResource::EC_NONE) {
-            uint32_t uiSize;
+            uint32_t uibuffersize;
             if (!(arpStream.pPtr->uiFlags & 1)) {
                 if (abFullReadHint)
-                    uiSize = arpStream.pPtr->uiTotalSize;
+                    uibuffersize = arpStream.pPtr->uiTotalSize;
                 else
-                    uiSize = Min(arpStream.pPtr->uiTotalSize, 0x10000u);
+                    uibuffersize = Min(arpStream.pPtr->uiTotalSize, 0x10000u);
             } else {
-                uiSize = 0x10000;
+                uibuffersize = 0x10000;
             }
-            if (uiSize) {
-                unsigned __int64 uiAllocSize = uiSize + sizeof(BufferType);
+            if (uibuffersize) {
+                unsigned __int64 uiAllocSize = uibuffersize + sizeof(BufferType);
                 void* pMemory = 0;
                 if (abFullReadHint)
                     pMemory = BSResource::ReadBuffer::Allocate(static_cast<unsigned int>(uiAllocSize));
@@ -131,7 +131,7 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResou
                 if (pMemory) {
                     pBuffer = static_cast<BufferType*>(pMemory);
                     if (pBuffer)
-                        new (pBuffer) BufferType(arpStream.pPtr, uiSize, arpStream.pPtr->uiFlags);
+                        new (pBuffer) BufferType(arpStream.pPtr, uibuffersize, arpStream.pPtr->uiFlags);
                 }
             }
         }

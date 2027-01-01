@@ -220,20 +220,20 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
     uint32_t byteLength = count * 2 + 2;
 
     BSStringPool::Entry* pentry = 0;
-    AlignedLock& csBucket = pool->GetLock(csHash);
+    AlignedLock& CRCLock = pool->GetLock(csHash);
 
     {
         Sleeper sleeper;
         for (;;)
         {
-            csBucket.AcquireRead(sleeper);
+            CRCLock.AcquireRead(sleeper);
             bool found = FindEntry_wchar_t(pentry, apString, csHash, abCaseSensitive);
             if (found || abCaseSensitive)
             {
-                csBucket.ReleaseRead();
+                CRCLock.ReleaseRead();
                 break;
             }
-            if (csBucket.WithTryPromoteToWrite(sleeper, [&pentry, apString, csHash, count, byteLength]() {
+            if (CRCLock.WithTryPromoteToWrite(sleeper, [&pentry, apString, csHash, count, byteLength]() {
                     BSStringPool_Entry_Create(pentry, apString, csHash, count, byteLength, true);
                 }))
                 break;
@@ -308,10 +308,10 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
         bool done;
         do
         {
-            csBucket.AcquireRead(sleeper);
+            CRCLock.AcquireRead(sleeper);
             if (FindEntry_wchar_t(pentry, apString, csHash, abCaseSensitive))
             {
-                csBucket.ReleaseRead();
+                CRCLock.ReleaseRead();
                 break;
             }
             if (bCSStringIsIndirect)
@@ -321,22 +321,22 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
                     if (pCIEntry)
                         IncrementRef(&pCIEntry->uiFlags);
                     pentry = pCIEntry;
-                    csBucket.ReleaseRead();
+                    CRCLock.ReleaseRead();
                     break;
                 }
-                done = csBucket.WithTryPromoteToWrite(sleeper, [&pentry, &pCIEntry, csHash]() {
+                done = CRCLock.WithTryPromoteToWrite(sleeper, [&pentry, &pCIEntry, csHash]() {
                     BSStringPool_Entry_CreateIndirect(pentry, pCIEntry, csHash);
                 });
             }
             else if (csHash == ciHash)
             {
-                done = csBucket.WithTryPromoteToWrite(sleeper, [&pentry, &pCIEntry, apString, count, byteLength]() {
+                done = CRCLock.WithTryPromoteToWrite(sleeper, [&pentry, &pCIEntry, apString, count, byteLength]() {
                     BSStringPool_Entry_CreateAfter(pentry, pCIEntry, apString, count, byteLength, true);
                 });
             }
             else
             {
-                done = csBucket.WithTryPromoteToWrite(sleeper, [&pentry, apString, csHash, count, byteLength]() {
+                done = CRCLock.WithTryPromoteToWrite(sleeper, [&pentry, apString, csHash, count, byteLength]() {
                     BSStringPool_Entry_Create(pentry, apString, csHash, count, byteLength, true);
                 });
             }

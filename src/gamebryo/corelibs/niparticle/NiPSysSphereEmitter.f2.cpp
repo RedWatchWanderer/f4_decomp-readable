@@ -128,18 +128,18 @@ inline void sinCos(float angle, float &sine, float &cosine) {
 
 void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSphereEmitter &emitter, const NiTransform &kEmitterToPSys, NiPoint3 &kPosition,
                    NiPoint3 &kVelocity) {
-    const float radius = BSRandom_Float0To1() * emitter.radius;
+    const float fRadius = BSRandom_Float0To1() * emitter.radius;
     const float azimuthSample = BSRandom_Float0To1();
     const float azimuth = NI_TWO_PI_NiPSysSphereEmitter * azimuthSample;
     const float polarSample = BSRandom_Float0To1();
     const float polar = NI_TWO_PI_NiPSysSphereEmitter * polarSample;
-    float azimuthSin, azimuthCos;
-    sinCos(azimuth, azimuthSin, azimuthCos);
-    float polarSin, polarCos;
-    sinCos(polar, polarSin, polarCos);
-    kPosition.x = radius * polarSin * azimuthCos;
-    kPosition.y = radius * polarSin * azimuthSin;
-    kPosition.z = polarCos * radius;
+    float fSinPhi, azimuthCos;
+    sinCos(azimuth, fSinPhi, azimuthCos);
+    float fSinTheta, fCosTheta;
+    sinCos(polar, fSinTheta, fCosTheta);
+    kPosition.x = fRadius * fSinTheta * azimuthCos;
+    kPosition.y = fRadius * fSinTheta * fSinPhi;
+    kPosition.z = fCosTheta * fRadius;
     kPosition = kEmitterToPSys.apply(kPosition);
     kVelocity = kEmitterToPSys.m_Rotate.rotate(kVelocity);
 }

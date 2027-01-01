@@ -223,30 +223,30 @@ static inline bool HasFlag21(ActorPackage *current) {
 // src: PC_PDB_2019 0x140e7f820
 void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage, bool abInterateindex,
                               int aemovemode) {
-  TESPackage *package = AIProcess_GetPackageThatIsRunning_2(self);
+  TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(self);
   const float fradius = real_bf800000;
-  if ((abNewpackage && !package->AtLocation(apActor, fradius)) ||
-      (Actor_IsPathingComplete(apActor) && !package->AtLocation(apActor, fradius) && !Actor_DidPathingFail(apActor))) {
+  if ((abNewpackage && !pPack->AtLocation(apActor, fradius)) ||
+      (Actor_IsPathingComplete(apActor) && !pPack->AtLocation(apActor, fradius) && !Actor_DidPathingFail(apActor))) {
     ActorState_DoSetMoveMode(StateOf(*apActor), (unsigned short)aemovemode);
-    if (!AIProcess_SetupPathFinding(self, apActor, package->GetLocationCoord(apActor), TESPackage_GetLocationCell(package, apActor),
-                       TESPackage_GetLocationWorld(package, apActor)))
+    if (!AIProcess_SetupPathFinding(self, apActor, pPack->GetLocationCoord(apActor), TESPackage_GetLocationCell(pPack, apActor),
+                       TESPackage_GetLocationWorld(pPack, apActor)))
       return;
   }
-  float distanceSq = TESObjectREFR_GetDistanceSqFromPoint(apActor, package->GetLocationCoord(apActor));
-  float fdistance = TESPackage_GetPackageRadiusActorToLocation(package, apActor, false);
+  float fcurrentdistanceSq = TESObjectREFR_GetDistanceSqFromPoint(apActor, pPack->GetLocationCoord(apActor));
+  float fdistance = TESPackage_GetPackageRadiusActorToLocation(pPack, apActor, false);
   TESObjectREFR *pref = 0;
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, spref);
-  if (package->pPackLoc)
-    pref = PackageLocation_GetLocReference(package->pPackLoc);
+  if (pPack->pPackLoc)
+    pref = PackageLocation_GetLocReference(pPack->pPackLoc);
   if (spref && (!self->pMiddleHigh || !self->pMiddleHigh->pPathing))
     pref = spref;
-  if (package->PackData_cPackType == 5)
+  if (pPack->PackData_cPackType == 5)
     fdistance = 20.0f;
   NiPointer<TESObjectREFR> spcurrentFurniture;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hOccupiedFurniture, spcurrentFurniture);
   int state = SitSleepState(StateOf(*apActor));
-  if (pref && TESObjectREFR_IsFurniture(pref) && package->PackData_cPackType != 5) {
+  if (pref && TESObjectREFR_IsFurniture(pref) && pPack->PackData_cPackType != 5) {
     if (!spcurrentFurniture)
       self->pMiddleHigh->hOccupiedFurniture = GetHandle(pref);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hOccupiedFurniture, spcurrentFurniture);
@@ -257,7 +257,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
       goto advance; // Clearing the marker skips the usual index test.
     }
   }
-  if (!package->AtLocation(apActor, fradius) && !Actor_DidPathingFail(apActor)) {
+  if (!pPack->AtLocation(apActor, fradius) && !Actor_DidPathingFail(apActor)) {
     if (state != 3 && state != 7) {
       if (pref && TESObjectREFR_IsFurniture(pref)) {
         NiPointer<TESObjectREFR> spcurrentfurn;
@@ -268,19 +268,19 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
         }
         if (spcurrentfurn && AIProcess_CalculateFurnitureEntryPointandAnimation(self, *apActor, false)) {
           if (NiPoint3::ZERO == self->pMiddleHigh->furnitureEntryPoint ||
-              AIProcess_SetupPathFinding(self, apActor, self->pMiddleHigh->furnitureEntryPoint, TESPackage_GetLocationCell(package, apActor),
-                            TESPackage_GetLocationWorld(package, apActor)))
+              AIProcess_SetupPathFinding(self, apActor, self->pMiddleHigh->furnitureEntryPoint, TESPackage_GetLocationCell(pPack, apActor),
+                            TESPackage_GetLocationWorld(pPack, apActor)))
             return;
         } else {
           AIProcess_ClearFurniture(self, *apActor, SIT_SLEEP_COUNT);
-          AIProcess_SetProcedureIndexRunning(self, Procedure_GetProcedureCount(package->ePROCEDURE_TYPE) - 1);
+          AIProcess_SetProcedureIndexRunning(self, Procedure_GetProcedureCount(pPack->ePROCEDURE_TYPE) - 1);
           return;
         }
-      } else if (package->pPackLoc && PackageLocation_GetLocReference(package->pPackLoc)) {
-        Actor *target = dynamic_cast<Actor *>(PackageLocation_GetLocReference(package->pPackLoc));
-        if (target) {
+      } else if (pPack->pPackLoc && PackageLocation_GetLocReference(pPack->pPackLoc)) {
+        Actor *plocactor = dynamic_cast<Actor *>(PackageLocation_GetLocReference(pPack->pPackLoc));
+        if (plocactor) {
           const NiPoint3 &last = self->pMiddleHigh->lastTargetLocation;
-          const NiPoint3 &current = target->data.Location;
+          const NiPoint3 &current = plocactor->data.Location;
           __declspec(align(16)) NiPoint3A offset;
           offset.x = last.x - current.x;
           offset.y = last.y - current.y;
@@ -293,10 +293,10 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
           __m128 sum = _mm_add_ss(squares, zy);
           __m128 length = _mm_sqrt_ps(_mm_shuffle_ps(sum, sum, 0));
           float lengthToTarget = _mm_cvtss_f32(_mm_and_ps(_mm_cmpneq_ps(length, DirectX_g_XMInfinity), length));
-          if (lengthToTarget > fAIMoveDistanceToRecalcFollowPath_uValue_str || (distanceSq > fdistance * fdistance && Actor_IsPathingComplete(apActor))) {
-            TESObjectCELL *cell = target->pParentCell;
-            if (AIProcess_SetupPathFinding(self, apActor, target->data.Location, cell, TESObjectREFR_GetWorldSpace(target)))
-              self->pMiddleHigh->lastTargetLocation = target->data.Location;
+          if (lengthToTarget > fAIMoveDistanceToRecalcFollowPath_uValue_str || (fcurrentdistanceSq > fdistance * fdistance && Actor_IsPathingComplete(apActor))) {
+            TESObjectCELL *cell = plocactor->pParentCell;
+            if (AIProcess_SetupPathFinding(self, apActor, plocactor->data.Location, cell, TESObjectREFR_GetWorldSpace(plocactor)))
+              self->pMiddleHigh->lastTargetLocation = plocactor->data.Location;
           }
         }
       }
@@ -305,8 +305,8 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
     }
   } else {
   arrived: {
-    ActorPackage *current = GetCurrentPackage(self);
-    if (current && !self->pMiddleHigh->unequippedForFurniture && HasFlag21(current)) {
+    ActorPackage *pactorPack = GetCurrentPackage(self);
+    if (pactorPack && !self->pMiddleHigh->unequippedForFurniture && HasFlag21(pactorPack)) {
       self->pMiddleHigh->unequippedForFurniture = true;
       BSScrapArray<EquippedItem> itemArray;
       AIProcess_ForEachEquippedItem_lambda_18ba0da5(apActor->pCurrentProcess, 0x2b, EquippedItemCollector(itemArray));
@@ -323,7 +323,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
           Actor_SetHeading_float(apActor, self->pMiddleHigh->furnitureHeading);
           TESObjectREFR_SetMarkerUsed(pref, self->pMiddleHigh->furnitureMarker, *apActor, true, true);
           GetMethods(apActor)->SetPosition(apActor, self->pMiddleHigh->furnitureEntryPoint, true);
-          if (package->PackData_cPackType == 4) {
+          if (pPack->PackData_cPackType == 4) {
             AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_WANT_TO_SLEEP);
             AIProcess_SetProcedureIndexRunning(apActor->pCurrentProcess, 1);
             AIProcess_ProcessRemoveWorn(apActor->pCurrentProcess, apActor, false);
@@ -343,11 +343,11 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
       }
     } else {
       if ((pref && pref->data.pObjectReference->IsHeadingMarker()) ||
-          (package->pPackLoc && PackageLocation_GetLocType(package->pPackLoc) == PLT_EDITORLOC)) {
+          (pPack->pPackLoc && PackageLocation_GetLocType(pPack->pPackLoc) == PLT_EDITORLOC)) {
         if (!Actor_DidPathingFail(apActor) && state == 0)
           Actor_SetHeading_float(apActor, pref ? pref->data.Angle.z : Heading(apActor));
       }
-      if (abInterateindex && (!Actor_DidPathingFail(apActor) || !package->QFlag2())) {
+      if (abInterateindex && (!Actor_DidPathingFail(apActor) || !pPack->QFlag2())) {
       advance:
         AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
       }

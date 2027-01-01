@@ -110,8 +110,8 @@ void ShakeCamera(float afMult, const NiPoint3& arPos, float afDuration, float af
                 pCamera = 0;
             else
                 pCamera = Main_spWorldRoot->m_kChildren.m_pBase[0];
-            const NiPoint3 kCameraPos = pCamera->kLocalTranslate;
-            const float fDistance = (kCameraPos - arPos).Length();
+            const NiPoint3 cameraPos = pCamera->kLocalTranslate;
+            const float fDistance = (cameraPos - arPos).Length();
             float fFadeStart = fCameraShakeDistFadeStart.uValue.f * afMult;
             float fFadeDelta = fCameraShakeDistFadeDelta.uValue.f * afMult;
             if (fFadeStart < fCameraShakeDistMin.uValue.f)

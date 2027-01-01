@@ -253,7 +253,7 @@ private:
 // src: PC_PDB_2019 0x141621bb0
 void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
 {
-    bool bRootChanged = spSkeletonRoot != &arRoot;
+    bool bnewRoot = spSkeletonRoot != &arRoot;
     spSkeletonRoot = &arRoot;
 
     BoneLODA.clear();
@@ -263,7 +263,7 @@ void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
     BShkbUtils::RemoveControllersFunctor rtFunctor;
     BSVisit::TraverseScenegraphAVObjects(&arRoot, rtFunctor);
 
-    if (bRootChanged)
+    if (bnewRoot)
     {
         NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(spSkeletonRoot);
         if (pmanager)
@@ -274,25 +274,25 @@ void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
         }
     }
 
-    hkaSkeleton* pSkeleton = (CharacterInstance.m_setup ? CharacterInstance.m_setup->m_animationSkeleton : hkRefPtr<hkaSkeleton>()).val();
-    if (pSkeleton)
+    hkaSkeleton* phkskeleton = (CharacterInstance.m_setup ? CharacterInstance.m_setup->m_animationSkeleton : hkRefPtr<hkaSkeleton>()).val();
+    if (phkskeleton)
     {
         if (abMapBonesC)
-            BShkbUtils::CreateBoneMapping(ProjectName, *pSkeleton, arRoot, BoneMappingA);
+            BShkbUtils::CreateBoneMapping(ProjectName, *phkskeleton, arRoot, BoneMappingA);
 
         if (bUseBoneLOD)
         {
             unsigned short usfootIKMaxBone = 0;
-            hkbFootIkDriverInfo* pInfo =
+            hkbFootIkDriverInfo* pdriverInfo =
                 (CharacterInstance.m_setup && CharacterInstance.m_setup->m_animationSkeleton && CharacterInstance.m_setup->m_data
                     ? CharacterInstance.m_setup->m_data->m_footIkDriverInfo
                     : hkRefPtr<hkbFootIkDriverInfo>()).val();
-            for (int i = 0; pInfo && i < pInfo->m_legs.getSize(); ++i) // Q14: pInfo tested in the loop condition
+            for (int i = 0; pdriverInfo && i < pdriverInfo->m_legs.getSize(); ++i) // Q14: pdriverInfo tested in the loop condition
             {
                 usfootIKMaxBone = hkMath::max2<unsigned short>(usfootIKMaxBone, hkMath::max2( // Q14: max2 argument order sets load order
-                    hkMath::max2(pInfo->m_legs[i].m_ankleIndex, pInfo->m_legs[i].m_kneeIndex), pInfo->m_legs[i].m_hipIndex));
+                    hkMath::max2(pdriverInfo->m_legs[i].m_ankleIndex, pdriverInfo->m_legs[i].m_kneeIndex), pdriverInfo->m_legs[i].m_hipIndex));
             }
-            BShkbUtils::SetupBoneLODArray(*pSkeleton, arRoot, usfootIKMaxBone, BoneLODA);
+            BShkbUtils::SetupBoneLODArray(*phkskeleton, arRoot, usfootIKMaxBone, BoneLODA);
         }
 
         GenerateNonTransControllers();

@@ -291,23 +291,23 @@ public:
 // Reads the items of the template from the file, up to the STOP chunk.
 void Unknown::BGSMod_Template_Items_Load(Unknown_File* file)
 {
-    bool done = false;
+    bool bstop = false;
     do {
-        uint32_t type = file->TESFile_GetTESChunk();
-        if (!type) {
+        uint32_t chunkID = file->TESFile_GetTESChunk();
+        if (!chunkID) {
             return;
         }
-        switch (type) {
+        switch (chunkID) {
         case kUnknown_ObjectCount: {
-            uint32_t count;
-            file->TESFile_GetChunkData_uint(&count, 4);
+            uint32_t uiitems;
+            file->TESFile_GetChunkData_uint(&uiitems, 4);
             file->TESFile_NextChunk();
-            if (!count) {
+            if (!uiitems) {
                 return;
             }
             Unknown_Items* list = &items;
-            list->Reserve(count);
-            for (uint32_t i = 0; i < count; ++i) {
+            list->Reserve(uiitems);
+            for (uint32_t I = 0; I < uiitems; ++I) {
                 Unknown_Item* item = new (Unknown_Allocate(MemoryManager_Instance_cbuffer, sizeof(Unknown_Item))) Unknown_Item;
                 if (item) {
                     item->pParentTemplate = this;
@@ -315,13 +315,13 @@ void Unknown::BGSMod_Template_Items_Load(Unknown_File* file)
                     list->Push(item);
                 }
             }
-            done = Unknown_IsStop(file);
+            bstop = Unknown_IsStop(file);
             break;
         }
         case kUnknown_Stop:
             return;
         }
-    } while (!done && file->TESFile_NextChunk());
+    } while (!bstop && file->TESFile_NextChunk());
 }
 
 // @f4 0x140051700  shared/formcomponents/BGSMod_Template.cpp:558
@@ -664,10 +664,10 @@ bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject
 
                 for (unsigned int i = 0; i < uiCount; ++i)
                 {
-                    Item* pItem = (*pItems)[i];
-                    if (pItem)
+                    Item* pitem = (*pItems)[i];
+                    if (pitem)
                     {
-                        if (pItem->QDefault())
+                        if (pitem->QDefault())
                         {
                             defaultItemsA.Add(i);
                         }
@@ -676,18 +676,18 @@ bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject
                             bool bvalid = false;
                             if (apInstanceFilter)
                             {
-                                bvalid = pItem->PassesFilter(*apInstanceFilter);
+                                bvalid = pitem->PassesFilter(*apInstanceFilter);
                             }
                             else
                             {
                                 INSTANCE_FILTER tempfilter;
-                                bvalid = pItem->PassesFilter(tempfilter);
+                                bvalid = pitem->PassesFilter(tempfilter);
                             }
 
                             if (bvalid)
                             {
                                 if (apInstanceFilter)
-                                    bvalid = pItem->CheckLevel(static_cast<unsigned char>(apInstanceFilter->uiLevelOverride));
+                                    bvalid = pitem->CheckLevel(static_cast<unsigned char>(apInstanceFilter->uiLevelOverride));
                                 if (bvalid)
                                     validItemsA.Add(i);
                             }

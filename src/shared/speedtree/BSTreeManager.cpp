@@ -331,20 +331,20 @@ void BSTreeManager::SetTreeFlexibility(TESObjectTREE* apBaseTree, float afValue,
 
     case TREE_PART_BRANCH:
     {
-        float amplitude = 0.4f;
+        float backamp = 0.4f;
         apBaseTree->Data.fBranchFlexibility = afValue;
         float value = afValue * 0.1f;
         float frequency = 0.0f;
         float scaled = value * 0.4f;
         if (!(scaled > 0.4f))
         {
-            amplitude = scaled;
+            backamp = scaled;
             if (!(scaled >= 0.0f))
-                amplitude = 0.0f;
+                backamp = 0.0f;
         }
-        apBaseTree->Data.fBackAmplitude = amplitude;
-        apBaseTree->Data.fFrontAmplitude = amplitude * 0.75f;
-        apBaseTree->Data.fSideAmplitude = amplitude * 0.85f;
+        apBaseTree->Data.fBackAmplitude = backamp;
+        apBaseTree->Data.fFrontAmplitude = backamp * 0.75f;
+        apBaseTree->Data.fSideAmplitude = backamp * 0.85f;
         float chosen = 5.0f;
         float frequencyScaled = value * chosen;
         if (frequencyScaled > chosen || (chosen = frequencyScaled, frequencyScaled >= 0.0f))
@@ -505,11 +505,11 @@ struct RefArray {
 unsigned int BSTArray_Add_BSLeafAnimNode(RefArray* array, BSLeafAnimNode* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSLeafAnimNode
 
@@ -535,11 +535,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode(RefArray* array, BSTreeNode* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode
 
@@ -660,8 +660,8 @@ unsigned int Find<NiMatrix3, ArrayEqualFunctor<NiMatrix3, NiMatrix3>, BSTArrayHe
     unsigned int aiStartIndex, const ArrayEqualFunctor<NiMatrix3, NiMatrix3>& arFunctor)
 {
     unsigned int iretIndex = ~0u;
-    const unsigned int size = arArray.size;
-    for (unsigned int i = aiStartIndex; i < size && iretIndex == ~0u; ++i) {
+    const unsigned int isize = arArray.size;
+    for (unsigned int i = aiStartIndex; i < isize && iretIndex == ~0u; ++i) {
         if (arFunctor(static_cast<const NiMatrix3*>(arArray.data)[i], arValue))
             iretIndex = i;
     }
@@ -1129,15 +1129,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add
 

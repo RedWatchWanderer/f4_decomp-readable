@@ -583,8 +583,8 @@ public:
 template <>
 void ProcessLists::ForHighProcessArray<FindTargetsHighProcessVisitor>(FindTargetsHighProcessVisitor& aVisitor) const
 {
-    for (unsigned int uiIndex = 0; uiIndex < HighActorHandleArray.size; ++uiIndex)
-        aVisitor(HighActorHandleArray[uiIndex]);
+    for (unsigned int j = 0; j < HighActorHandleArray.size; ++j)
+        aVisitor(HighActorHandleArray[j]);
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1087,10 +1087,10 @@ bool FindTargetsHighProcessVisitor::operator()(const BSPointerHandle<Actor, BSUn
     float fDistanceSquared = kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z;
     if (fDistanceSquared > fRadiusSquared)
         return true;
-    MagicItem* pSpell = pHazard->pHazard->Data.pSpell;  // Q14: the hazard spell, kept for the bytes (the PDB lists no such local; without it the target DIFFERS)
-    if (!pSpell)
+    MagicItem* pspell = pHazard->pHazard->Data.pSpell;  // Q14: the hazard spell, kept for the bytes (the PDB lists no such local; without it the target DIFFERS)
+    if (!pspell)
         return true;
-    if (pSpell->GetCastingType() != MagicSystem::CONCENTRATION && spactor->IsSpellTarget(pSpell))
+    if (pspell->GetCastingType() != MagicSystem::CONCENTRATION && spactor->IsSpellTarget(pspell))
         return true;
     NonActorMagicCaster nonActorCaster;
     MagicCaster* pCaster = pSourceActor ? pSourceActor->GetMagicCaster(MagicSystem::INSTANT) : &nonActorCaster;  // Q14: the caster to use, kept for the bytes (the PDB lists no such local; without it the target DIFFERS)
@@ -1099,7 +1099,7 @@ bool FindTargetsHighProcessVisitor::operator()(const BSPointerHandle<Actor, BSUn
     {
         fMagnitude = MagicFormulas::CalcActiveEffectMagnitude(1.0f, fRadius - sqrtf(fDistanceSquared), fRadius - pHazard->QHazardBase()->QFullEffectRadius() * fBSUnitsPerFoot.uValue.f, pHazard->QHazardBase()->QTaperWeight(), pHazard->QHazardBase()->QTaperCurve());
     }
-    pCaster->CastSpellImmediate(pSpell, false, spactor.getPtr(), fMagnitude, false, pHazard->fMagnitude, 0);
+    pCaster->CastSpellImmediate(pspell, false, spactor.getPtr(), fMagnitude, false, pHazard->fMagnitude, 0);
     return true;
 }
 }   // namespace ns_FindTargetsHighProcessVisitor_operator_call

@@ -754,9 +754,9 @@ void ArrowProjectile::Handle3DLoaded()
     NiAVObject* p3D = Get3D();
     if (p3D)
     {
-        NiAVObject* pObj = BSUtilities::GetObjectByName(p3D, FixedStrings_strArrowQuiver, true, true);
-        if (pObj)
-            pObj->SetAppCulled(true);
+        NiAVObject* pquiver = BSUtilities::GetObjectByName(p3D, FixedStrings_strArrowQuiver, true, true);
+        if (pquiver)
+            pquiver->SetAppCulled(true);
     }
     uiFlags |= 0x4000000;
 }

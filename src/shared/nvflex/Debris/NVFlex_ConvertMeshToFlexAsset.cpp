@@ -139,30 +139,30 @@ namespace NVFlex {
         CollectMeshes visitor;
         BSVisit::TraverseScenegraphAVObjects(root, visitor);
         for (uint32_t i = 0; i < visitor.meshes.size; ++i) {
-            BSTriShape* mesh = visitor.meshes.Data()[i];
-            const bool fullPrecision = mesh->GetPositionFormat() == BSGeometry::Float4;
-            if (!mesh->pRendererData)
+            BSTriShape* pgeom = visitor.meshes.Data()[i];
+            const bool b32bitPositions = pgeom->GetPositionFormat() == BSGeometry::Float4;
+            if (!pgeom->pRendererData)
                 continue;
 
-            const uint32_t baseVertex = positions.size;
-            BSGraphics::TriShapeDataAccess* pda = BSGraphics::Utility::GetTriShapeDataAccess(mesh, true);
-            const uint32_t stride = mesh->GetVertexStride();
-            const unsigned char* data = pda->pData;
-            const unsigned char* end = data + mesh->VertexCount * stride;
+            const uint32_t startIndex = positions.size;
+            BSGraphics::TriShapeDataAccess* pda = BSGraphics::Utility::GetTriShapeDataAccess(pgeom, true);
+            const uint32_t stride = pgeom->GetVertexStride();
+            const unsigned char* pbuf = pda->pData;
+            const unsigned char* pvertsend = pbuf + pgeom->VertexCount * stride;
             // Q14: Parallel vertex pointers preserve the induction-variable +4 offset bias.
-            const unsigned char* floatVertex = data;
-            const unsigned char* halfVertex = data;
-            for (; halfVertex != end; floatVertex += stride, halfVertex += stride) {
-                const XMVECTOR position = fullPrecision
+            const unsigned char* floatVertex = pbuf;
+            const unsigned char* halfVertex = pbuf;
+            for (; halfVertex != pvertsend; floatVertex += stride, halfVertex += stride) {
+                const XMVECTOR position = b32bitPositions
                     ? XMLoadFloat4(reinterpret_cast<const XMFLOAT4*>(floatVertex))
                     : XMLoadHalf4(reinterpret_cast<const XMHALF4*>(halfVertex));
                 positions.Add(NiPoint3A(position) * scale);
             }
 
-            const uint16_t* source = pda->GetIndices();
-            const uint32_t count = 3 * mesh->TriangleCount;
-            for (uint32_t j = 0; j < count; ++j)
-                indices.Add(baseVertex + source[j]);
+            const uint16_t* pidata = pda->GetIndices();
+            const uint32_t numIndices = 3 * pgeom->TriangleCount;
+            for (uint32_t j = 0; j < numIndices; ++j)
+                indices.Add(startIndex + pidata[j]);
             BSGraphics::gRenderer.ReleaseTriShapeDataAccess(pda);
         }
 

@@ -178,7 +178,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     return false;
   TESForm_LoadForm(this, pFile);
   int ilayer = -1;
-  int iquad = -1;
+  int ilastblock = -1;
   bool bcreate = false;
   if (TESFile_GetActive(pFile) || TESObjectCELL_GetLoadingTempData()) {
     if (!Data.TestFlag(10))
@@ -189,7 +189,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
   if (bcreate)
     CreateLandscape();
   bool badjust = false;
-  int q, v;
+  int q, j;
   do {
     switch (static_cast<int>(TESFile_GetTESChunk(pFile))) {
     case CHUNK_DATA: {
@@ -207,9 +207,9 @@ bool TESObjectLAND::Load(TESFile *pFile) {
         LandNormal norms[33 * 33];
         TESFile_GetChunkData_uint(pFile, norms, sizeof(norms));
         for (q = 0; q < 4; ++q) {
-          int ioffset = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
-          for (v = 0; v < 289; ++v)
-            pLoadedData->pNormals[q][v] = norms[v / 17 * 33 + v % 17 + ioffset];
+          int orig = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
+          for (j = 0; j < 289; ++j)
+            pLoadedData->pNormals[q][j] = norms[j / 17 * 33 + j % 17 + orig];
         }
       }
       break;
@@ -223,9 +223,9 @@ bool TESObjectLAND::Load(TESFile *pFile) {
           float flastHeight = hgts.fOrigin;
           unsigned uisecond = 0;
           for (unsigned uirow = 0; uirow < 33; ++uirow) {
-            unsigned uicol = uirow % 17;
+            unsigned uiheightRowRem = uirow % 17;
             unsigned uiblock = uirow / 17 * 578;
-            if (uicol == 0 && uirow / 17 != 0) {
+            if (uiheightRowRem == 0 && uirow / 17 != 0) {
               float *prow = &pLoadedData->pfHeights[uiblock];
               // Adjacent quadrants share a row of vertices.
               const float *previous = prow - 306;
@@ -234,7 +234,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
                        17 * sizeof(float));
               uisecond = 1;
             }
-            uiblock += (uicol + uisecond) * 17;
+            uiblock += (uiheightRowRem + uisecond) * 17;
             float fblockHeight;
             HeightRowLoader docols = {this, uiblock, flastHeight, pdata,
                                       fblockHeight};
@@ -258,12 +258,12 @@ bool TESObjectLAND::Load(TESFile *pFile) {
         LandColor clrarray[33 * 33];
         TESFile_GetChunkData_uint(pFile, clrarray, sizeof(clrarray));
         for (q = 0; q < 4; ++q) {
-          int ioffset = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
-          for (v = 0; v < 289; ++v) {
-            int isrc = ioffset + v / 17 * 33 + v % 17;
-            pLoadedData->pColors[q][v].r = clrarray[isrc].r;
-            pLoadedData->pColors[q][v].g = clrarray[isrc].g;
-            pLoadedData->pColors[q][v].b = clrarray[isrc].b;
+          int orig = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
+          for (j = 0; j < 289; ++j) {
+            int curvert = orig + j / 17 * 33 + j % 17;
+            pLoadedData->pColors[q][j].r = clrarray[curvert].r;
+            pLoadedData->pColors[q][j].g = clrarray[curvert].g;
+            pLoadedData->pColors[q][j].b = clrarray[curvert].b;
           }
         }
       }
@@ -276,12 +276,12 @@ bool TESObjectLAND::Load(TESFile *pFile) {
         TESForm_AddCompileIndex(texdata.fields.uiFormID, pFile);
         pLoadedData->pDefQuadTexture[texdata.fields.cQuadrant] =
             dynamic_cast<TESLandTexture *>(TESForm_GetFormByNumericID(texdata.fields.uiFormID));
-        TESLandTexture *ptexture =
+        TESLandTexture *ptex =
             pLoadedData->pDefQuadTexture[texdata.fields.cQuadrant];
-        if (!ptexture)
+        if (!ptex)
           badjust = true;
-        else if (ptexture->IsQueueable())
-          QueueTexture(ptexture);
+        else if (ptex->IsQueueable())
+          QueueTexture(ptex);
       }
       break;
     case CHUNK_ATXT:
@@ -293,44 +293,44 @@ bool TESObjectLAND::Load(TESFile *pFile) {
           badjust = true;
           texdata.fields.sLayer = 11;
         }
-        TESLandTexture *ptexture;
+        TESLandTexture *ptex;
         if (texdata.fields.uiFormID) {
           TESForm_AddCompileIndex(texdata.fields.uiFormID, pFile);
-          ptexture =
+          ptex =
               dynamic_cast<TESLandTexture *>(TESForm_GetFormByNumericID(texdata.fields.uiFormID));
-          if (!ptexture)
+          if (!ptex)
             badjust = true;
         } else {
-          ptexture = pDefText;
+          ptex = pDefText;
         }
         pLoadedData->pQuadTextureArray[texdata.fields.cQuadrant][texdata.fields.sLayer] =
-            ptexture;
-        if (ptexture && ptexture->IsQueueable())
-          QueueTexture(ptexture);
-        iquad = texdata.fields.cQuadrant;
+            ptex;
+        if (ptex && ptex->IsQueueable())
+          QueueTexture(ptex);
+        ilastblock = texdata.fields.cQuadrant;
         ilayer = texdata.fields.sLayer;
       }
       break;
     case CHUNK_VTXT:
       if (bcreate) {
-        if (iquad >= 0 && ilayer >= 0) {
+        if (ilastblock >= 0 && ilayer >= 0) {
           unsigned uisize = pFile->m_actualChunkSize;
           if (!(uisize & 7)) {
             MemoryManager::AutoScrapBuffer buffer(uisize, 8);
-            VTXT_DATA *ptex = reinterpret_cast<VTXT_DATA *>(buffer.pPtr);
-            TESFile_GetChunkData_uint(pFile, ptex, uisize);
+            VTXT_DATA *pvertdata = reinterpret_cast<VTXT_DATA *>(buffer.pPtr);
+            TESFile_GetChunkData_uint(pFile, pvertdata, uisize);
             unsigned ivertcount = uisize >> 3;
             for (unsigned i = 0; i < ivertcount; ++i) {
-              if (ptex[i].fPercent > 1.0f)
-                ptex[i].fPercent *= 0.01f;
-              SetTexturePercent((unsigned char)iquad, ptex[i].sVertex,
-                            (unsigned short)ilayer, ptex[i].fPercent);
+              if (pvertdata[i].fPercent > 1.0f)
+                pvertdata[i].fPercent *= 0.01f;
+              SetTexturePercent((unsigned char)ilastblock, pvertdata[i].sVertex,
+                            (unsigned short)ilayer, pvertdata[i].fPercent);
             }
           } else {
             badjust = true;
           }
         }
-        iquad = -1;
+        ilastblock = -1;
         ilayer = -1;
       }
       break;

@@ -153,14 +153,14 @@ bool BSDismember_GetReferencePoseForBone_Actor(Actor* apActor, const BSFixedStri
     bool result = false;
     if (apActor) {
         NiPointer_NiNode spskeleton;
-        const char* model = TESObjectREFR_GetModel(apActor);
+        const char* skeletonmodelname = TESObjectREFR_GetModel(apActor);
         ArgsType argstype;
-        BSModelDB_Demand(model, spskeleton.m_pObject, argstype);
+        BSModelDB_Demand(skeletonmodelname, spskeleton.m_pObject, argstype);
         NiUpdateData update;
         NiAVObject_Update(spskeleton.m_pObject, update);
-        NiAVObject* bone = BSUtilities_GetObjectByName(spskeleton.m_pObject, arBoneName, true, true);
-        if (bone) {
-            arReferencePose = bone->m_kLocal;
+        NiAVObject* pbone = BSUtilities_GetObjectByName(spskeleton.m_pObject, arBoneName, true, true);
+        if (pbone) {
+            arReferencePose = pbone->m_kLocal;
             result = true;
         }
     }
@@ -1045,9 +1045,9 @@ int BSDismember_FindSkinnedBoneIndex(Instance* apSkinInstance, const char* arDis
     Context findboneid;
     findboneid.pbonetree = &pbonetree;
     findboneid.apSkinInstance = &apSkinInstance;
-    int status = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
-    if (status != -1)
-        return status;
+    int uiret = BSDismemberUtils_lambda_8f881acc_operator_call(&findboneid, arDismemberBoneName);
+    if (uiret != -1)
+        return uiret;
 
     BSStaticStringT_4096 strSkinBone;
     strSkinBone.info.pString = 0;
@@ -1159,15 +1159,15 @@ struct MeatCapData
 void BSDismember_StoreTriData(VertexData* arV0, VertexData* arV1, VertexData* arV2,
                    MeatCapData* apMeatCap, unsigned char acFlags)
 {
-    unsigned short foundThird = 0xFFFF;
+    unsigned short uimap2 = 0xFFFF;
     unsigned short foundSecond = 0xFFFF;
-    unsigned short foundFirst = 0xFFFF;
+    unsigned short uimap0 = 0xFFFF;
     for (unsigned short i = 0; i < apMeatCap->uiVertCount; ++i)
     {
         if (arV0->uiOriginalIndex != 0xFFFF && apMeatCap->keys[i] == arV0->uiOriginalIndex)
-            foundFirst = i;
+            uimap0 = i;
         else if (arV0->uiMyIndex != 0xFFFF)
-            foundFirst = arV0->uiMyIndex;
+            uimap0 = arV0->uiMyIndex;
 
         if (arV1->uiOriginalIndex != 0xFFFF && apMeatCap->keys[i] == arV1->uiOriginalIndex)
             foundSecond = i;
@@ -1175,14 +1175,14 @@ void BSDismember_StoreTriData(VertexData* arV0, VertexData* arV1, VertexData* ar
             foundSecond = arV1->uiMyIndex;
 
         if (arV2->uiOriginalIndex != 0xFFFF && apMeatCap->keys[i] == arV2->uiOriginalIndex)
-            foundThird = i;
+            uimap2 = i;
         else if (arV2->uiMyIndex != 0xFFFF)
-            foundThird = arV2->uiMyIndex;
+            uimap2 = arV2->uiMyIndex;
     }
 
-    if (foundFirst != 0xFFFF)
+    if (uimap0 != 0xFFFF)
     {
-        apMeatCap->IndexA[apMeatCap->uiIndexCount] = foundFirst;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = uimap0;
     }
     else if (apMeatCap->uiVertCount < 0x800)
     {
@@ -1230,9 +1230,9 @@ void BSDismember_StoreTriData(VertexData* arV0, VertexData* arV1, VertexData* ar
     }
     ++apMeatCap->uiIndexCount;
 
-    if (foundThird != 0xFFFF)
+    if (uimap2 != 0xFFFF)
     {
-        apMeatCap->IndexA[apMeatCap->uiIndexCount] = foundThird;
+        apMeatCap->IndexA[apMeatCap->uiIndexCount] = uimap2;
     }
     else if (apMeatCap->uiVertCount < 0x800)
     {
@@ -1398,19 +1398,19 @@ namespace BSDismember
             if (!pModel->cModel.QLength())
                 pModel = &apRace->pSkeletonModel[SEX_MALE];
 
-            NiPointer<NiNode> spNode;
+            NiPointer<NiNode> spskeleton;
             BSModelDB::DBTraits::ArgsType argstype;
-            BSModelDB::Demand(pModel->cModel.QString(), spNode, argstype);
+            BSModelDB::Demand(pModel->cModel.QString(), spskeleton, argstype);
 
             NiUpdateData request;
-            ProcessForwardableRequest(spNode, &request);
+            ProcessForwardableRequest(spskeleton, &request);
 
             bool update = true;
-            NiAVObject* spskeleton = BSUtilities::GetObjectByName(spNode, arBoneName, update, update);
-            if (spskeleton)
+            NiAVObject* pbone = BSUtilities::GetObjectByName(spskeleton, arBoneName, update, update);
+            if (pbone)
             {
                 bFound = true;
-                arReferencePose = spskeleton->m_kWorld;
+                arReferencePose = pbone->m_kWorld;
             }
         }
         return bFound;
@@ -2351,28 +2351,28 @@ template <class T, class Functor, class Allocator>
 unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Functor& arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
 	unsigned int uiLow = aiLowIndex;
-	unsigned int uiHigh = aiHighIndex;
+	unsigned int iright = aiHighIndex;
 	T& kPivot = arArray[aiLowIndex];
 
-	while (uiLow < uiHigh) {
-		while (uiLow < uiHigh && arFunctor(arArray[uiHigh], kPivot))
-			--uiHigh;
-		while (uiLow < uiHigh && !arFunctor(arArray[uiLow], kPivot))
+	while (uiLow < iright) {
+		while (uiLow < iright && arFunctor(arArray[iright], kPivot))
+			--iright;
+		while (uiLow < iright && !arFunctor(arArray[uiLow], kPivot))
 			++uiLow;
-		if (uiLow < uiHigh) {
+		if (uiLow < iright) {
 			unsigned __int64* pFirst = (unsigned __int64*)&arArray[uiLow];
-			unsigned __int64* pSecond = (unsigned __int64*)&arArray[uiHigh];
+			unsigned __int64* pSecond = (unsigned __int64*)&arArray[iright];
 			unsigned __int64 kTemp = *pFirst;
 			*pFirst = *pSecond;
 			*pSecond = kTemp;
 		}
 	}
 	unsigned __int64* pFirst = (unsigned __int64*)&arArray[aiLowIndex];
-	unsigned __int64* pSecond = (unsigned __int64*)&arArray[uiHigh];
+	unsigned __int64* pSecond = (unsigned __int64*)&arArray[iright];
 	unsigned __int64 kTemp = *pFirst;
 	*pFirst = *pSecond;
 	*pSecond = kTemp;
-	return uiHigh;
+	return iright;
 }
 
 template unsigned int ArrayPartitionRecursive<BSDismember::SortedBoneData, BoneWeightFunctor, BSScrapArrayAllocator>(BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>&, const BoneWeightFunctor&, unsigned int, unsigned int);
@@ -2418,16 +2418,16 @@ struct BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator {
 
 void __fastcall BSTArray_ConstructItems_ConnectedTRI(BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* pArray, uint32_t aiStartIndex, uint32_t aiCount, const ConnectedTRI* aP0)
 {
-    ConnectedTRI* pCurrent = &pArray->pBuffer[aiStartIndex];
+    ConnectedTRI* ploc = &pArray->pBuffer[aiStartIndex];
     if (aiCount != 0) {
         uint64_t count = aiCount;
         do {
-            if (pCurrent != nullptr) {
-                pCurrent->uiMyTriID = aP0->uiMyTriID;
-                BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(pCurrent->data8, aP0->data8);
-                pCurrent->bVisited = aP0->bVisited;
+            if (ploc != nullptr) {
+                ploc->uiMyTriID = aP0->uiMyTriID;
+                BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(ploc->data8, aP0->data8);
+                ploc->bVisited = aP0->bVisited;
             }
-            ++pCurrent;
+            ++ploc;
             --count;
         } while (count != 0);
     }
@@ -2865,11 +2865,11 @@ template <class F>
 BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, const F& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const FlattenedBone& bone = pBoneA[aBoneIndex];
-    int childCount = bone.uiChildCount;
+    const FlattenedBone& rbone = pBoneA[aBoneIndex];
+    int childCount = rbone.uiChildCount;
     if (childCount)
     {
-        uint16_t child = bone.iFirstChild;
+        uint16_t child = rbone.iFirstChild;
         for (int i = 0; i < childCount; ++i)
         {
             const FlattenedBone& current = pBoneA[(int16_t)child];
@@ -3218,17 +3218,17 @@ namespace BSVisit
     {
         BSVisitControl econtrol = kContinue;
         if (apAVObject) {
-            BSGeometry* pGeometry = apAVObject->IsGeometry();
-            if (pGeometry) {
-                econtrol = visitor(pGeometry);
+            BSGeometry* pgeom = apAVObject->IsGeometry();
+            if (pgeom) {
+                econtrol = visitor(pgeom);
             } else {
-                NiNode* pNode = apAVObject->IsNode();
-                if (pNode) {
-                    uint32_t icount = pNode->childrenSize;
+                NiNode* pnode = apAVObject->IsNode();
+                if (pnode) {
+                    uint32_t icount = pnode->childrenSize;
                     for (uint32_t i = 0; i < icount; ++i) {
                         if (econtrol == kStop)
                             break;
-                        NiAVObject* pChild = pNode->children[i];
+                        NiAVObject* pChild = pnode->children[i];
                         econtrol = TraverseScenegraphGeometries(pChild, visitor);
                     }
                 }
@@ -3302,23 +3302,23 @@ struct Functor {
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x14029f060
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
-    uint32_t res = 0;
+    uint32_t econtrol = 0;
     if (apAVObject) {
         NiObject* geom = apAVObject->IsGeometry();
         if (geom) {
-            res = visitor(geom);
+            econtrol = visitor(geom);
         } else {
-            NiNode* node = apAVObject->IsNode();
-            if (node) {
-                uint32_t icount = node->childrenCount;
-                for (uint32_t i = 0; i < icount && res != 1; ++i) {
-                    NiAVObject* child = node->children[i];
-                    res = Traverse(child, visitor);
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode) {
+                uint32_t icount = pnode->childrenCount;
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i) {
+                    NiAVObject* child = pnode->children[i];
+                    econtrol = Traverse(child, visitor);
                 }
             }
         }
     }
-    return res;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_7f50d6b8
 
@@ -3358,23 +3358,23 @@ struct Functor {
 // Recursively traverses scenegraph geometries and applies the visitor.
 // src: PC_PDB_2019 0x14029f140
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
-    uint32_t res = 0;
+    uint32_t econtrol = 0;
     if (apAVObject) {
         BSGeom* pgeom = apAVObject->IsGeometry();
         if (pgeom) {
-            res = visitor(pgeom);
+            econtrol = visitor(pgeom);
         } else {
-            NiNode* node = apAVObject->IsNode();
-            if (node) {
-                uint32_t icount = node->childrenCount;
-                for (uint32_t i = 0; i < icount && res != 1; ++i) {
-                    NiAVObject* child = node->children[i];
-                    res = Traverse(child, visitor);
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode) {
+                uint32_t icount = pnode->childrenCount;
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i) {
+                    NiAVObject* child = pnode->children[i];
+                    econtrol = Traverse(child, visitor);
                 }
             }
         }
     }
-    return res;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96ea360c
 
@@ -4101,10 +4101,10 @@ DismembermentData::DismembermentData(const InitParams& arInitParams)
         pTriData = BSGraphics_Utility_GetTriShapeDataAccess(pOriginalTri, true);
         pVerts = pTriData->pData;
         pBones = pVerts + ((pOriginalTri->uiVertexDesc >> 26) & 0x3c);
-        IndexBuffer* customIndices = pOriginalTri->vtable->GetCustomIndexBuffer(pOriginalTri);
-        if (customIndices) {
+        IndexBuffer* pcustomIndexBuffer = pOriginalTri->vtable->GetCustomIndexBuffer(pOriginalTri);
+        if (pcustomIndexBuffer) {
             uiNumTris = pOriginalTri->uiNumCustomIndices / 3;
-            pCustomData = BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer(&BSGraphics_gRenderer, customIndices, true);
+            pCustomData = BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer(&BSGraphics_gRenderer, pcustomIndexBuffer, true);
             pIndices = pCustomData->pQuery ? pCustomData->pData + pCustomData->uiVBSize : pCustomData->pIndices;
         } else {
             uiNumTris = pOriginalTri->TriangleCount;
@@ -4928,11 +4928,11 @@ struct __declspec(align(16)) V4a { float x, y, z, w; };
 struct __declspec(align(16)) LocalM4 { V4a c0, c1, c2, c3; };
 V4a* NiTransform_operator_mul_NiPoint3A(LocalM4* m, V4a* out, V4a* arPoint)
 {
-    __m128 vv = _mm_load_ps(&arPoint->x);
+    __m128 vs = _mm_load_ps(&arPoint->x);
     __m128 c3 = _mm_load_ps(&m->c3.x);
-    __m128 vy = _mm_shuffle_ps(vv, vv, 0x55);
-    __m128 vx = _mm_shuffle_ps(vv, vv, 0x00);
-    __m128 vz = _mm_shuffle_ps(vv, vv, 0xaa);
+    __m128 vy = _mm_shuffle_ps(vs, vs, 0x55);
+    __m128 vx = _mm_shuffle_ps(vs, vs, 0x00);
+    __m128 vz = _mm_shuffle_ps(vs, vs, 0xaa);
     __m128 p1 = _mm_mul_ps(vy, _mm_load_ps(&m->c1.x));
     __m128 p0 = _mm_mul_ps(vx, _mm_load_ps(&m->c0.x));
     __m128 p2 = _mm_mul_ps(vz, _mm_load_ps(&m->c2.x));
@@ -5282,12 +5282,12 @@ uint32_t BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add(ScrapPoin
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add
 
@@ -5471,9 +5471,9 @@ void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::Clear(bool
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             ScrapHeap_Deallocate(pScrapHeap, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -5560,9 +5560,9 @@ void BSTObjectArena::Clear(bool freePages) {
     ppTail = &pHead;
     if (freePages) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             ScrapHeap_Deallocate(pScrapHeap, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -5662,9 +5662,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != 0) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             ScrapHeap_Deallocate(pScrapHeap, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -5924,9 +5924,9 @@ template<>
 // src: PC_PDB_2019 0x1402a13e0
 void BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount) {
-    BSDismember::ConnectedTRI* next = static_cast<BSDismember::ConnectedTRI*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~ConnectedTRI();
+    BSDismember::ConnectedTRI* ploc = static_cast<BSDismember::ConnectedTRI*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~ConnectedTRI();
 }
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_DestructItems
 
@@ -6657,10 +6657,10 @@ extern "C" void* BSTObjectArena_Reserve_BSSubIndexTriShape(BSTObjectArena* self)
             self->pCurrHeadPos = reinterpret_cast<uint64_t>(next);
         }
     }
-    uint64_t* result = reinterpret_cast<uint64_t*>(self->pCurrAddPos);
+    uint64_t* presult = reinterpret_cast<uint64_t*>(self->pCurrAddPos);
     ++self->Size;
-    self->pCurrAddPos = reinterpret_cast<uint64_t>(result + 1);
-    return result;
+    self->pCurrAddPos = reinterpret_cast<uint64_t>(presult + 1);
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSSubIndexTriShape
 
@@ -6717,10 +6717,10 @@ WorkRecord* BSTObjectArena::BSTObjectArena_Reserve_BSDismember()
             pCurrHeadPos = pCurrAddPos;
     }
 
-    WorkRecord* result = pCurrAddPos;
+    WorkRecord* presult = pCurrAddPos;
     ++Size;
-    pCurrAddPos = reinterpret_cast<WorkRecord*>(reinterpret_cast<uintptr_t>(result) + sizeof(WorkRecord));
-    return result;
+    pCurrAddPos = reinterpret_cast<WorkRecord*>(reinterpret_cast<uintptr_t>(presult) + sizeof(WorkRecord));
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSDismember
 

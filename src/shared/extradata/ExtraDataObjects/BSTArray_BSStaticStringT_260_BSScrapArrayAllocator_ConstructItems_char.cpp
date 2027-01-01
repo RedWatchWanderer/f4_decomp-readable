@@ -28,9 +28,9 @@ template<> template<>
 void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<const char*>(unsigned aiStartIndex, unsigned aiCount, const char* aP0)
 {
     typedef BSStaticStringT<260> T;
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 

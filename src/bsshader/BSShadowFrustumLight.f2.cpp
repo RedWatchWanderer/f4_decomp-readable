@@ -640,14 +640,14 @@ bool BSShadowFrustumLight::UpdateCamerasI(
     const NiCamera *apViewCamera) throw() {
   usFrustumCull = 0xff;
   if (!(spLight->flags & 1)) {
-    NiCamera *camera = Map(0).spCamera;
+    NiCamera *pcamera = Map(0).spCamera;
     if (bDynamicLight) {
-      camera->m_kLocal.m_Translate = spLight->m_kWorld.m_Translate;
-      camera->m_kLocal.m_Rotate = spLight->m_kWorld.m_Rotate;
-      NiFrustum kfrustum = camera->m_kViewFrustum;
+      pcamera->m_kLocal.m_Translate = spLight->m_kWorld.m_Translate;
+      pcamera->m_kLocal.m_Rotate = spLight->m_kWorld.m_Rotate;
+      NiFrustum kfrustum = pcamera->m_kViewFrustum;
       kfrustum.m_fFar = fFarClip > 0 ? fFarClip : spLight->m_kSpec_r;
       kfrustum.m_fNear = fNearClip;
-      NiCamera_SetViewFrustum(camera, kfrustum);
+      NiCamera_SetViewFrustum(pcamera, kfrustum);
     }
     if (!Map(0).spAccumulator.m_pObject) {
       MemoryContext context(0x1b);
@@ -679,11 +679,11 @@ bool BSShadowFrustumLight::UpdateCamerasI(
     Map(0).kShadowMapRect.m_top = uiSize;
     float ratio = (float)uiSize / (float)uiMax;
     float scale = ratio > 1.0f ? 1.0f : ratio;
-    camera->m_kPort = NiCamera::Rect(0, scale, scale, 0);
+    pcamera->m_kPort = NiCamera::Rect(0, scale, scale, 0);
     NiUpdateData kupdata(0, 0, 0);
-    NiAVObject_Update(camera, kupdata);
-    usFrustumCull = BSLight_FrustumFrustumIntersection(this, apViewCamera, camera) ? 0 : 0xff;
-    float fade = fLODDimmer;
+    NiAVObject_Update(pcamera, kupdata);
+    usFrustumCull = BSLight_FrustumFrustumIntersection(this, apViewCamera, pcamera) ? 0 : 0xff;
+    float fnewLODdim = fLODDimmer;
     if (usFrustumCull != 0xff) {
       float x = center.x - apViewCamera->m_kWorld.m_Translate.x;
       float y = center.y - apViewCamera->m_kWorld.m_Translate.y;
@@ -692,27 +692,27 @@ bool BSShadowFrustumLight::UpdateCamerasI(
           (x * x + y * y + z * z - lightbound.fRadius * lightbound.fRadius) *
                   apViewCamera->m_fLODAdjust >=
               BSShadowLight_fFadeDistanceSquared) {
-        fade = 0;
+        fnewLODdim = 0;
         usFrustumCull = 0xff;
       } else {
         NiNode *parent = spLight->m_pkParent;
         if (parent && parent->IsFadeNode()) {
-          BSFadeNode *node = parent->AsFadeNode();
-          if (node) {
+          BSFadeNode *pfadenode = parent->AsFadeNode();
+          if (pfadenode) {
             if (usFrustumCull != 0xff)
-              BSFadeNode_OnVisibleFrameOnly(node);
+              BSFadeNode_OnVisibleFrameOnly(pfadenode);
             FadeUpdateData udData;
             udData.Pos.x = apViewCamera->m_kWorld.m_Translate.x;
             udData.Pos.y = apViewCamera->m_kWorld.m_Translate.y;
             udData.Pos.z = apViewCamera->m_kWorld.m_Translate.z;
             udData.fFadeAdjust = apViewCamera->m_fLODAdjust;
-            BSFadeNode_UpdateFadeAmount(node, node->fFadeAmount, udData);
-            fade = node->fCurrentFade;
+            BSFadeNode_UpdateFadeAmount(pfadenode, pfadenode->fFadeAmount, udData);
+            fnewLODdim = pfadenode->fCurrentFade;
           }
         }
       }
     }
-    fLODDimmer = fade;
+    fLODDimmer = fnewLODdim;
   }
   return usFrustumCull != 0xff;
 }

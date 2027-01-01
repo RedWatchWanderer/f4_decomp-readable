@@ -43,13 +43,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_unsigned_int* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue) {
     bool result = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_unsigned_int* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_unsigned_int_unsigned_int(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_int_unsigned_int* phead = &apTable[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_unsigned_int_unsigned_int(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned_int_unsigned_int* cur = entry;
+            BSTScatterTableEntry_unsigned_int_unsigned_int* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -61,18 +61,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_unsigned_int* apTable
             if (!result) {
                 BSTScatterTableEntry_unsigned_int_unsigned_int* freeEntry = BSTScatterTableKernel_GetNewEntry_AppResourceCaching_HPol(this, apTable);
                 if (freeEntry) {
-                    uint32_t existingHash = entry->Key;
-                    BSTScatterTableEntry_unsigned_int_unsigned_int* home = &apTable[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_unsigned_int_unsigned_int(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    uint32_t existingHash = phead->Key;
+                    BSTScatterTableEntry_unsigned_int_unsigned_int* pcoll = &apTable[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_unsigned_int_unsigned_int(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), entry, sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_unsigned_int_unsigned_int(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), phead, sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_unsigned_int_unsigned_int(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -123,13 +123,13 @@ struct BSTScatterTableKernel {
 bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_BSResource_ID_unsigned_int* apTable, uint32_t auiHashValue, const ID* aKey, const uint32_t* aValue) {
     bool result = false;
     if (apTable) {
-        BSTScatterTableEntry_BSResource_ID_unsigned_int* entry = &apTable[auiHashValue & (uiSize - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_BSResource_ID_unsigned_int(*aKey, *aValue, pTerminator);
+        BSTScatterTableEntry_BSResource_ID_unsigned_int* phead = &apTable[auiHashValue & (uiSize - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_BSResource_ID_unsigned_int(*aKey, *aValue, pTerminator);
             --uiFree;
             result = true;
         } else {
-            BSTScatterTableEntry_BSResource_ID_unsigned_int* cur = entry;
+            BSTScatterTableEntry_BSResource_ID_unsigned_int* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -141,17 +141,17 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_BSResource_ID_unsigned_in
             if (!result) {
                 BSTScatterTableEntry_BSResource_ID_unsigned_int* freeEntry = BSTScatterTableKernel_GetNewEntry_ID_AppResourceCaching(this, apTable);
                 if (freeEntry) {
-                    BSTScatterTableEntry_BSResource_ID_unsigned_int* home = &apTable[entry->Key.uiFile & (uiSize - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_BSResource_ID_unsigned_int(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSTScatterTableEntry_BSResource_ID_unsigned_int* pcoll = &apTable[phead->Key.uiFile & (uiSize - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_BSResource_ID_unsigned_int(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int), entry, sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_BSResource_ID_unsigned_int(*aKey, *aValue, pTerminator);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int), phead, sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_BSResource_ID_unsigned_int(*aKey, *aValue, pTerminator);
                     }
                     result = true;
                 }

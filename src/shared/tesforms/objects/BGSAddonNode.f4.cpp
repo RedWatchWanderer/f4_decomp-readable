@@ -140,8 +140,8 @@ struct Form {
 bool __fastcall Form::Load(File* file) {
     if (TESFile_GetTESForm(file) != 'a') return false;
     TESForm_LoadForm(this, file);
-    for (int32_t tag = TESFile_GetTESChunk(file); tag != 0; tag = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
-        switch (tag) {
+    for (int32_t chunkid = TESFile_GetTESChunk(file); chunkid != 0; chunkid = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
+        switch (chunkid) {
         case 0x44444f4d:
         case 0x44534f4d:
         case 0x4c444f4d:
@@ -152,10 +152,10 @@ bool __fastcall Form::Load(File* file) {
             TESForm_LoadVMData(this, file);
             break;
         case 0x43444f4d: {
-            float v = 0.0f;
-            TESFile_GetChunkData_uint(file, &v, 4);
+            float fval = 0.0f;
+            TESFile_GetChunkData_uint(file, &fval, 4);
             Model* m = this ? &modl : 0;
-            m->fColorRemappingIndex = v;
+            m->fColorRemappingIndex = fval;
             break;
         }
         case 0x44494445: {

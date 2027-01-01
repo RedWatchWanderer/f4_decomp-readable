@@ -923,7 +923,7 @@ bool CameraCaster::KeepOutOfCharacter(Actor* apActor, NiPoint3& arPoint, float a
         hknpShapeQueryInfo queryShapeInfo;
         hknpClosestPointsQuery query(*pShape, 0.0f);
 
-        const hknpShape* pTargetShape = pcontroller->GetShape();
+        const hknpShape* pcontrollerShape = pcontroller->GetShape();
         hknpQueryFilterData targetShapeFilterData;
         hkTransformf targetShapeTransf;
         pcontroller->GetTransformImpl(targetShapeTransf);
@@ -947,7 +947,7 @@ const hknpShapeQueryInfo& t2 = t1;
 const hknpShapeQueryInfo& t3 = t2;
 const hknpShapeQueryInfo& t4 = t3;
             hknpShapeQueryInfo targetInfo(t4, &targetShapeTransf);
-            targetInfo.m_shapeConvexRadius = pTargetShape->m_convexRadius;
+            targetInfo.m_shapeConvexRadius = pcontrollerShape->m_convexRadius;
 
             hkTransformf queryToTarget;
             queryToTarget._setMulInverseMul(targetShapeTransf, sphereTransform);
@@ -956,7 +956,7 @@ const hknpShapeQueryInfo& t4 = t3;
             maxDistance.setFromFloat(query.m_maxDistance);
             col.m_earlyOutHitFraction.setMin(col.m_earlyOutHitFraction, maxDistance);
 
-            queryContext.m_dispatcher->getClosestPoints(&queryContext, query, queryInfo, pTargetShape,
+            queryContext.m_dispatcher->getClosestPoints(&queryContext, query, queryInfo, pcontrollerShape,
                 targetShapeFilterData, targetInfo, queryToTarget, false, &col);
         }
         bResult = col.m_hasHit;

@@ -111,15 +111,15 @@ extern "C" const NiPoint3 NiPoint3_ZERO;
 // src: PC_PDB_2019 0x141cf7b50
 NiPoint3 BSBezierCurve::GetPosition(float afTime) const
 {
-    unsigned int index = 0;
+    unsigned int i = 0;
     const unsigned int count = PointsA.size;
     float y = NiPoint3_ZERO.y;
     float z = NiPoint3_ZERO.z;
     NiPoint3 result(NiPoint3_ZERO.x, y, z);
-    if (index < count) {
+    if (i < count) {
         const NiPoint3* point = static_cast<const NiPoint3*>(PointsA.data);
         do {
-            const float weight = GetBernsteinValue(count - 1, index, afTime);
+            const float weight = GetBernsteinValue(count - 1, i, afTime);
             const NiPoint3& controlPoint = *point;
             const NiPoint3 contribution = weight * controlPoint;
             z += contribution.z;
@@ -128,7 +128,7 @@ NiPoint3 BSBezierCurve::GetPosition(float afTime) const
             y += contribution.y;
             result.y = y;
             ++point;
-        } while (++index < count);
+        } while (++i < count);
     }
     return result;
 }
@@ -167,23 +167,23 @@ void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float afDis
     else if (!(afDistance >= 0.0f))
         afDistance = 0.0f;
 
-    uint32_t index = 1;
+    uint32_t i = 1;
     if (count <= 1)
         return;
 
     BSBezierCurve_Sample* point = &object->SamplesA_pBuffer[1];
-    while (index < count)
+    while (i < count)
     {
         if (afDistance > point->fApproximateDistance)
         {
-            ++index;
+            ++i;
             ++point;
             continue;
         }
         NiPoint3 delta;
-        delta.x = point->x - object->SamplesA_pBuffer[index - 1].x;
-        delta.y = point->y - object->SamplesA_pBuffer[index - 1].y;
-        delta.z = point->z - object->SamplesA_pBuffer[index - 1].z;
+        delta.x = point->x - object->SamplesA_pBuffer[i - 1].x;
+        delta.y = point->y - object->SamplesA_pBuffer[i - 1].y;
+        delta.z = point->z - object->SamplesA_pBuffer[i - 1].z;
         *arTangent = delta;
         return;
     }

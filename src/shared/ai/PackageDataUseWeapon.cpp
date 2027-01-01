@@ -436,9 +436,9 @@ void TESUseWeaponPackageData_LoadGame(TESUseWeaponPackageData* record, Reader* a
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->fVolleyWaitMax, 4, 4);
     record->pWeapon = dynamic_cast<TESObjectWEAP*>(ReadForm(apLoadGameBuffer));
 
-    bool hasPartA = false;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasPartA, 1, 1);
-    if (hasPartA) {
+    bool bhasTarget = false;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasTarget, 1, 1);
+    if (bhasTarget) {
         void* memory = HeapAllocate(0x18);
         PartA* part = memory ? PackageTarget_ctor(memory) : 0;
         record->pAttackTarget = part;

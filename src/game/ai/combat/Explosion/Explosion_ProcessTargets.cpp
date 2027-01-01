@@ -661,24 +661,24 @@ public:
 void Explosion::ProcessTargets()
 {
     uiFlags |= Explosion_Flags::TARGETS_PROCESSED;
-    BSSimpleList<ExplosionTarget*>* pNode = &TargetList;
+    BSSimpleList<ExplosionTarget*>* plist = &TargetList;
     if ((int)uiFlags < 0) Collector.getNumHits(); else Collector.getNumHits();
 
     BSTScrapSet<hknpBodyId> bodyDamageAppliedSet;
 
-    for (; pNode && (pNode->m_pkNext || pNode->m_item); )
+    for (; plist && (plist->m_pkNext || plist->m_item); )
     {
-        ExplosionTarget* pTarget = pNode->m_item;
-        pNode = pNode->m_pkNext;
-        if (pTarget && !pTarget->IsProcessed())
+        ExplosionTarget* ptarget = plist->m_item;
+        plist = plist->m_pkNext;
+        if (ptarget && !ptarget->IsProcessed())
         {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptargetRef(pTarget->hRef);
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptargetRef(ptarget->hRef);
         if (sptargetRef && !sptargetRef->IsBit23() && !sptargetRef->IsBit11())
         {
             float fDistance;
-            if (pTarget->fHitFromExplosionSqrLen != 3.402823466e+38f)
+            if (ptarget->fHitFromExplosionSqrLen != 3.402823466e+38f)
             {
-                fDistance = sqrtf(pTarget->fHitFromExplosionSqrLen);
+                fDistance = sqrtf(ptarget->fHitFromExplosionSqrLen);
             }
             else
             {
@@ -687,7 +687,7 @@ void Explosion::ProcessTargets()
                 fDistance = _mm_cvtss_f32(LengthXM(kDelta));
             }
 
-            float fPower = CombatFormulas::CalcExplosionPower(fInnerRadius, fOuterRadius, fDistance);
+            float fpower = CombatFormulas::CalcExplosionPower(fInnerRadius, fOuterRadius, fDistance);
             TESObjectREFR* pRef = sptargetRef;
             Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
             bool bIsPlayer = pActor && pActor == TESObjectREFR::pPlayerRefr;
@@ -706,7 +706,7 @@ void Explosion::ProcessTargets()
                 }
             }
 
-            if (fPower > 0.0f)
+            if (fpower > 0.0f)
             {
                 if (pActor)
                     pActor->ClearLastHitData();
@@ -733,7 +733,7 @@ void Explosion::ProcessTargets()
                         Actor* pownerActor = GetOwnerActor();
                         if (!IsNoHit())
                         {
-                            hitData.InitializeExplosionData(pownerActor, pActor, *this, fPower);
+                            hitData.InitializeExplosionData(pownerActor, pActor, *this, fpower);
                             pActor->HitMe(hitData);
                         }
 
@@ -754,39 +754,39 @@ void Explosion::ProcessTargets()
                         ActorValueInfo* pResistInfo = IgnoreExplosionKnockdownAV_DO_pForm && IgnoreExplosionKnockdownAV_DO_pForm->cFormType == 0x62 ? reinterpret_cast<ActorValueInfo*>(IgnoreExplosionKnockdownAV_DO_pForm) : 0;
                         if (!pActor->IsDead(true) && (!pResistInfo || pActor->avOwner.GetActorValue(*pResistInfo) == 0.0f))
                         {
-                            bool bPush = false;
+                            bool bpush = false;
                             switch (data.pObjectReference->GetPushType())
                             {
                             case 1:
-                                bPush = true;
+                                bpush = true;
                                 break;
                             case 2:
-                                bPush = CombatFormulas::CheckKnockdown(&pActor->avOwner, static_cast<int>(hitData.fHealthDamage));
+                                bpush = CombatFormulas::CheckKnockdown(&pActor->avOwner, static_cast<int>(hitData.fHealthDamage));
                                 break;
                             case 3:
-                                bPush = !bIsPlayer;
+                                bpush = !bIsPlayer;
                                 break;
                             }
-                            if (bPush)
-                                PushActor(pActor, fPower);
+                            if (bpush)
+                                PushActor(pActor, fpower);
                         }
                     }
                 }
                 else
                 {
-                    float fDamage = GetDamage() * fPower;
-                    if (fDamage > 0.0f && sptargetRef->IsBit24())
+                    float fdamage = GetDamage() * fpower;
+                    if (fdamage > 0.0f && sptargetRef->IsBit24())
                     {
                         if (data.pObjectReference->IsSkipLOS() || Explosion::RunLOSPick(this, data.Location, sptargetRef, sptargetRef->data.Location, ClosestPointNormal, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >()))
                         {
-                            if (sptargetRef->IsBit24() || pTarget->IsBit1())
+                            if (sptargetRef->IsBit24() || ptarget->IsBit1())
                                 sptargetRef->SetActorCause(GetActorCause());
-                            sptargetRef->DamageObject(fDamage, false);
+                            sptargetRef->DamageObject(fdamage, false);
                         }
                     }
 
-                    ExtraObjectBreakable* pBreakable = static_cast<ExtraObjectBreakable*>(sptargetRef->GetExtraData(0xc6));
-                    if (pBreakable && pParentCell)
+                    ExtraObjectBreakable* pobjectBreakableExtra = static_cast<ExtraObjectBreakable*>(sptargetRef->GetExtraData(0xc6));
+                    if (pobjectBreakableExtra && pParentCell)
                     {
                         bhkWorld* pbhkPhysicsWorld = pParentCell->GetHavokWorld();
                         if (pbhkPhysicsWorld)
@@ -803,7 +803,7 @@ void Explosion::ProcessTargets()
                                         TESObjectREFR* pcollectorRefr = TESHavokUtilities::FindBodyIdRef(*pWorld, pHit->GetBodyId());
                                         if (pCollisionObject && pCollisionObject->m_pkSceneObject && pcollectorRefr == sptargetRef)
                                         {
-                                            pBreakable->DamageBodyHealth(fDamage, *sptargetRef, *pCollisionObject->m_pkSceneObject);
+                                            pobjectBreakableExtra->DamageBodyHealth(fdamage, *sptargetRef, *pCollisionObject->m_pkSceneObject);
                                             bodyDamageAppliedSet.Insert(pHit->GetBodyId());
                                         }
                                     }
@@ -815,7 +815,7 @@ void Explosion::ProcessTargets()
             }
         }
 
-        pTarget->uiFlags |= 4;
+        ptarget->uiFlags |= 4;
         }
     }
 }

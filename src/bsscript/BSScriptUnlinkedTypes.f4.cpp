@@ -102,17 +102,17 @@ InstructionStream::~InstructionStream()
     AllocationContextScope scope;
     scope.Enter(21);
 
-    InstructionBlock* block = pHead;
-    if (block)
+    InstructionBlock* pargBlock = pHead;
+    if (pargBlock)
     {
         do
         {
-            InstructionBlock* next = block->pNext;
-            for (uint32_t index = 0; index < block->uiNumUsed; ++index)
-                block->pArgumentsA[index].Destroy();
-            pScrapHeap->Deallocate(block);
-            block = next;
-        } while (block);
+            InstructionBlock* next = pargBlock->pNext;
+            for (uint32_t uiarg = 0; uiarg < pargBlock->uiNumUsed; ++uiarg)
+                pargBlock->pArgumentsA[uiarg].Destroy();
+            pScrapHeap->Deallocate(pargBlock);
+            pargBlock = next;
+        } while (pargBlock);
     }
 
     scope.Leave();
@@ -627,7 +627,7 @@ namespace BSScript
             ByteCode::PackedInstructionStream::InstructionInfo* pInstruction = pBaseIntruction;
             ByteCode::Argument* pArgumentsA = 0;
             unsigned int uiNumUsed = 0;
-            InstructionStream::ArgumentSeqElem* pCurrentElem = 0;
+            InstructionStream::ArgumentSeqElem* pcurrElem = 0;
 
             for (unsigned int uiInst = 0; uiInst < uiNumInstructions; ++pInstruction, ++uiInst)
             {
@@ -647,16 +647,16 @@ namespace BSScript
                 {
                     if (uiNumUsed == 0)
                     {
-                        if (pCurrentElem)
-                            pScrapHeap->Deallocate(pCurrentElem);
-                        pCurrentElem = pHead;
-                        pHead = pCurrentElem->pNext;
-                        pArgumentsA = pCurrentElem->pArgumentsA;
-                        uiNumUsed = pCurrentElem->uiNumUsed;
+                        if (pcurrElem)
+                            pScrapHeap->Deallocate(pcurrElem);
+                        pcurrElem = pHead;
+                        pHead = pcurrElem->pNext;
+                        pArgumentsA = pcurrElem->pArgumentsA;
+                        uiNumUsed = pcurrElem->uiNumUsed;
                     }
 
-                    unsigned int uiChunk = uiNumArgs < uiNumUsed ? uiNumArgs : uiNumUsed;
-                    for (unsigned int uiArg = 0; uiArg < uiChunk; ++uiArg)
+                    unsigned int uinumcpy = uiNumArgs < uiNumUsed ? uiNumArgs : uiNumUsed;
+                    for (unsigned int uiArg = 0; uiArg < uinumcpy; ++uiArg)
                     {
                         ByteCode::Argument& rArg = pArgumentsA[uiArg];
                         if (uiArg == uiNumArgs - 1 &&
@@ -676,15 +676,15 @@ namespace BSScript
                         rArg.DestructSVal();
                     }
 
-                    uiNumArgs -= uiChunk;
-                    uiNumUsed -= uiChunk;
-                    pArgumentsA += uiChunk;
+                    uiNumArgs -= uinumcpy;
+                    uiNumUsed -= uinumcpy;
+                    pArgumentsA += uinumcpy;
                 }
             }
 
             writer.ZeroToAlignment(32);
-            if (pCurrentElem)
-                pScrapHeap->Deallocate(pCurrentElem);
+            if (pcurrElem)
+                pScrapHeap->Deallocate(pcurrElem);
 
             for (unsigned int& uiJumpOffset : jumpOffsetsA)
             {
@@ -988,26 +988,26 @@ public:
 bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFixedString& aObjectName, const BSFixedString& aStateName, const BSFixedString& aFunctionName, const BSTScrapHashMap<BSFixedString, unsigned int>* apMemberVariableLookup, const BSTThreadScrapFunction<bool(const BSFixedString&, TypeInfo&)>& aConvertTypeFunctor, BSScrapArray<unsigned int>* apLineNumbers, ErrorLogger& arErrorLogger, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& aspFuncOut)
 {
     TypeInfo retType;
-    bool bResult = aConvertTypeFunctor(sReturnType, retType);
+    bool funcValid = aConvertTypeFunctor(sReturnType, retType);
     aspFuncOut = 0;
-    if (bResult) {
+    if (funcValid) {
         if (bNative) {
             Internal::VDescTable desc(ArgumentNamesA.size, 0);
             BSFixedString typeName;
-            for (unsigned int i = 0; bResult && i < desc.usParamCount; ++i) {
+            for (unsigned int i = 0; funcValid && i < desc.usParamCount; ++i) {
                 Internal::BSTTuple<BSFixedString, TypeInfo>& rEntry = desc.pEntries[i];
                 rEntry.First = ArgumentNamesA[i];
                 typeName = ArgumentTypesA[i];
-                bResult = aConvertTypeFunctor(typeName, rEntry.Second);
+                funcValid = aConvertTypeFunctor(typeName, rEntry.Second);
             }
-            if (bResult) {
+            if (funcValid) {
                 if (eFunctionType != IFunction::kNormal) {
                     {
                         const NativeFlagsError kError = { aObjectName, aFunctionName, this };
                         Internal::CachedErrorMessageImpl<NativeFlagsError> kMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_vftable, kError);
                         arErrorLogger.PostCachedError(kMessage, ErrorLogger::kError);
                     }
-                    bResult = false;
+                    funcValid = false;
                 } else {
                     Internal::NativeFunctionStub::CreationParameters kParams;
                     kParams.sName = aFunctionName;
@@ -1024,19 +1024,19 @@ bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFix
         } else {
             Internal::VDescTable desc(ArgumentNamesA.size, LocalNamesA.size);
             BSFixedString typeName;
-            for (unsigned int i = 0; bResult && i < desc.usParamCount; ++i) {
+            for (unsigned int i = 0; funcValid && i < desc.usParamCount; ++i) {
                 Internal::BSTTuple<BSFixedString, TypeInfo>& rEntry = desc.pEntries[i];
                 rEntry.First = ArgumentNamesA[i];
                 typeName = ArgumentTypesA[i];
-                bResult = aConvertTypeFunctor(typeName, rEntry.Second);
+                funcValid = aConvertTypeFunctor(typeName, rEntry.Second);
             }
-            for (unsigned int i = 0; bResult && i < (unsigned int)(desc.usTotalEntries - desc.usParamCount); ++i) {
-                Internal::BSTTuple<BSFixedString, TypeInfo>& rEntry = desc.pEntries[desc.usParamCount + i];
-                rEntry.First = LocalNamesA[i];
-                typeName = LocalTypesA[i];
-                bResult = aConvertTypeFunctor(typeName, rEntry.Second);
+            for (unsigned int curArg = 0; funcValid && curArg < (unsigned int)(desc.usTotalEntries - desc.usParamCount); ++curArg) {
+                Internal::BSTTuple<BSFixedString, TypeInfo>& rEntry = desc.pEntries[desc.usParamCount + curArg];
+                rEntry.First = LocalNamesA[curArg];
+                typeName = LocalTypesA[curArg];
+                funcValid = aConvertTypeFunctor(typeName, rEntry.Second);
             }
-            if (bResult) {
+            if (funcValid) {
                 {
                     Internal::StackIndexMap stackMap(desc);
                     FunctionCode.LookupVariables(desc, stackMap, apMemberVariableLookup, arErrorLogger, aObjectName, aFunctionName);
@@ -1059,7 +1059,7 @@ bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFix
             }
         }
     }
-    return bResult;
+    return funcValid;
 }
 
 }
@@ -1363,11 +1363,11 @@ namespace BSScript
                 ucFlags |= 2;
             bResult = bResult && arOutput.Write<unsigned char>(ucFlags) == BSStorageDefs::NONE;
             bResult = bResult && arOutput.Write<unsigned short>(static_cast<unsigned short>(QArgumentCount())) == BSStorageDefs::NONE;
-            for (unsigned int uiArg = 0; bResult && uiArg < QArgumentCount(); ++uiArg)
+            for (unsigned int uicurParam = 0; bResult && uicurParam < QArgumentCount(); ++uicurParam)
             {
                 BSFixedString sname;
                 BSFixedString stype;
-                GetArgument(uiArg, sname, stype);
+                GetArgument(uicurParam, sname, stype);
                 bResult = aStringTable.WriteString(arOutput, sname) && aStringTable.WriteString(arOutput, stype);
             }
             if (bNative)
@@ -1376,11 +1376,11 @@ namespace BSScript
                 return bResult;
             }
             bResult = bResult && arOutput.Write<unsigned short>(static_cast<unsigned short>(QLocalCount())) == BSStorageDefs::NONE;
-            for (unsigned int uiLocal = 0; bResult && uiLocal < QLocalCount(); ++uiLocal)
+            for (unsigned int uicurLocal = 0; bResult && uicurLocal < QLocalCount(); ++uicurLocal)
             {
                 BSFixedString sname;
                 BSFixedString stype;
-                GetLocal(uiLocal, sname, stype);
+                GetLocal(uicurLocal, sname, stype);
                 bResult = aStringTable.WriteString(arOutput, sname) && aStringTable.WriteString(arOutput, stype);
             }
             if (bResult && arOutput.Write<unsigned short>(static_cast<unsigned short>(FunctionCode.QInstructionCount())) == BSStorageDefs::NONE && FunctionCode.WriteToStorage(aStringTable, arOutput))
@@ -1628,54 +1628,54 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
                    unsigned char aucByteCodeMinorVersion, bool abReadDocString, const BSFixedString *asFilename, Logger *arErrorLogger)
 {
     typedef BSScript::Internal::CachedErrorMessageImpl<const char *> ErrorMessage;
-    bool ok = true;
+    bool bfuncValid = true;
     BSFixedString sretType;
     if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &sretType))
     {
         BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function return type from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
-        ok = false;
+        bfuncValid = false;
     }
     else
     {
         sReturnType = sretType;
     }
     BSFixedString sdocString;
-    if (ok)
+    if (bfuncValid)
     {
-        ok = abReadDocString ? BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &sdocString) : BSScript_Internal_ReadableStringTable_SkipString(aStringTable, aInput);
-        if (!ok)
+        bfuncValid = abReadDocString ? BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &sdocString) : BSScript_Internal_ReadableStringTable_SkipString(aStringTable, aInput);
+        if (!bfuncValid)
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function docstring from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
         else
             sDocString = sdocString;
     }
 
     unsigned userFlags = 0;
-    if (!ok || aInput->ReadValue(userFlags))
+    if (!bfuncValid || aInput->ReadValue(userFlags))
         this->uiUserFlags = userFlags;
     else
     {
         BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function user-flags from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
-        ok = false;
+        bfuncValid = false;
     }
     unsigned char flags = 0;
-    if (ok)
+    if (bfuncValid)
     {
         if (!aInput->ReadValue(flags))
         {
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function flags from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
-            ok = false;
+            bfuncValid = false;
         }
     }
     bNative = (flags & 2) != 0;
     bStatic = (flags & 1) != 0;
 
     unsigned short numParams = 0;
-    if (ok)
+    if (bfuncValid)
     {
         if (!aInput->ReadValue(numParams))
         {
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function param count from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
-            ok = false;
+            bfuncValid = false;
         }
     }
     unsigned paramCount = numParams;
@@ -1684,34 +1684,34 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
         BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&ArgumentNamesA, paramCount);
         BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&ArgumentTypesA, paramCount);
     }
-    for (unsigned i = 0; ok && i < paramCount; ++i)
+    for (unsigned uicurParam = 0; bfuncValid && uicurParam < paramCount; ++uicurParam)
     {
         BSFixedString name, type;
         if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &name))
         {
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function parameter name from store."), asFilename,
                           ::BSScript::ErrorLogger::ERR_FATAL);
-            ok = false;
+            bfuncValid = false;
         }
-        if (ok && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
+        if (bfuncValid && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
         {
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function parameter type from store."), asFilename,
                           ::BSScript::ErrorLogger::ERR_FATAL);
-            ok = false;
+            bfuncValid = false;
         }
-        if (ok)
+        if (bfuncValid)
         {
             ScriptMemoryScope scope;
-            ArgumentNamesA.data[i] = name;
-            ArgumentTypesA.data[i] = type;
+            ArgumentNamesA.data[uicurParam] = name;
+            ArgumentTypesA.data[uicurParam] = type;
         }
     }
 
     unsigned short numLocals = 0;
-    if (ok && !aInput->ReadValue(numLocals))
+    if (bfuncValid && !aInput->ReadValue(numLocals))
     {
         BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function locals count from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
-        ok = false;
+        bfuncValid = false;
     }
     else
     {
@@ -1721,44 +1721,44 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
             BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&LocalNamesA, localCount);
             BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&LocalTypesA, localCount);
         }
-        for (unsigned i = 0; ok && i < localCount; ++i)
+        for (unsigned uicurLocal = 0; bfuncValid && uicurLocal < localCount; ++uicurLocal)
         {
             BSFixedString name, type;
             if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &name))
             {
                 BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function local name from store."), asFilename,
                               ::BSScript::ErrorLogger::ERR_FATAL);
-                ok = false;
+                bfuncValid = false;
             }
-            if (ok && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
+            if (bfuncValid && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
             {
                 BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function type name from store."), asFilename,
                               ::BSScript::ErrorLogger::ERR_FATAL);
-                ok = false;
+                bfuncValid = false;
             }
-            if (ok)
+            if (bfuncValid)
             {
                 ScriptMemoryScope scope;
-                LocalNamesA.data[i] = name;
-                LocalTypesA.data[i] = type;
+                LocalNamesA.data[uicurLocal] = name;
+                LocalTypesA.data[uicurLocal] = type;
             }
         }
 
         unsigned short instructionCount = 0;
-        if (ok && !aInput->ReadValue(instructionCount))
+        if (bfuncValid && !aInput->ReadValue(instructionCount))
         {
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function code size from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
-            ok = false;
+            bfuncValid = false;
         }
         if (instructionCount)
         {
             InstructionStream builder(instructionCount);
-            ok = BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(&builder, aStringTable, aInput, aucByteCodeMajorVersion, aucByteCodeMinorVersion, asFilename, arErrorLogger);
-            if (ok)
+            bfuncValid = BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(&builder, aStringTable, aInput, aucByteCodeMajorVersion, aucByteCodeMinorVersion, asFilename, arErrorLogger);
+            if (bfuncValid)
                 builder.Swap(FunctionCode);
         }
     }
-    return ok;
+    return bfuncValid;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_ReadFromStorage
 

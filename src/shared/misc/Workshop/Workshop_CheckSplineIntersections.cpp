@@ -331,16 +331,16 @@ static_assert(sizeof(hknpClosestPointsQuery)==56 && sizeof(hknpBSCustomCollision
 bool CheckSplineIntersections(const ContextData& arContext, TESObjectREFR& arSpline,
                               TESObjectREFR* apEndpoint1, TESObjectREFR* apEndpoint2)
 {
-    bool hit = false;
+    bool bintersects = false;
     NiAVObject* root = TESObjectREFR_IsSpline(&arSpline) ? Get3D(arSpline) : 0;
     if (root) {
         BodyArena bodyA;
         bhkUtilFunctions_GatherNPCollisionObjects(root, &bodyA);
         bhkWorld* parentWorld = arContext.pParentCell ? arContext.pParentCell->GetHavokWorld() : 0;
         if (parentWorld) {
-            const hknpBSWorld* physicsWorld = parentWorld->world;
-            if (physicsWorld && bodyA.count) {
-                const hknpBSWorld& world = *physicsWorld;
+            const hknpBSWorld* phkWorld = parentWorld->world;
+            if (phkWorld && bodyA.count) {
+                const hknpBSWorld& world = *phkWorld;
                 ReferenceArena ignoreIntersectRefsA;
                 ignoreIntersectRefsA.Add(&arSpline);
                 if (apEndpoint1)
@@ -360,7 +360,7 @@ bool CheckSplineIntersections(const ContextData& arContext, TESObjectREFR& arSpl
 
                 hknpWorkshopIntersectCollector collector(world, ignoreIntersectRefsA, false, 0);
                 BodyArena::Iterator body = bodyA.begin();
-                while (body != bodyA.end() && !hit) {
+                while (body != bodyA.end() && !bintersects) {
                     collector.Reset();
                     const hknpShape* shape = (*body)->GetShape();
                     bhkNPCollisionObject* active = *body;
@@ -373,13 +373,13 @@ bool CheckSplineIntersections(const ContextData& arContext, TESObjectREFR& arSpl
                         bhkAutoWorldMark readMark(world);
                         world.getClosestPoints(query, bodyTransf, &collector);
                     }
-                    hit = collector.hasHit != 0;
+                    bintersects = collector.hasHit != 0;
                     ++body;
                 }
             }
         }
     }
-    return hit;
+    return bintersects;
 }
 }
 

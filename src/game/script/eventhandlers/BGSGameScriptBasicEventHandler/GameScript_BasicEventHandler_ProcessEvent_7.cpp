@@ -239,13 +239,13 @@ namespace GameScript
         AllocationContextScope kAllocScope(0x12);
         TESForm* pPlayer = pPlayer_2;
         uint16_t uiType = pPlayer->cFormType;
-        uint64_t hPlayer = rHandlePolicy.GetHandleForObject(uiType, pPlayer);
+        uint64_t hobjHandle = rHandlePolicy.GetHandleForObject(uiType, pPlayer);
 
         BSTThreadScrapFunction<bool(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
         BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> kPackArgs(DifficultyPackCapture(&arEvt, this));
         BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> pCallback;
 
-        rGameVM.SendEventToObjectAndRelated(hPlayer, sOnDifficultyChangedEventC, kPackArgs, kFilter, pCallback);
+        rGameVM.SendEventToObjectAndRelated(hobjHandle, sOnDifficultyChangedEventC, kPackArgs, kFilter, pCallback);
         return kContinue;
     }
 }

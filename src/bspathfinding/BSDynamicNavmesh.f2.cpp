@@ -327,13 +327,13 @@ float ValidPortalLink::CalculateScore()
                 NiPoint3 edgeAPoint1 = *pA1;
                 NiPoint3 edgeADir;
                 edgeADir = edgeAPoint1 - edgeAPoint0;
-                float fLengthA = edgeADir.UnitizeGetLength();
+                float edgeALength = edgeADir.UnitizeGetLength();
 
                 NiPoint3 edgeBPoint0 = *pB0;
                 NiPoint3 edgeBPoint1 = *pB1;
                 NiPoint3 edgeBDir;
                 edgeBDir = edgeBPoint1 - edgeBPoint0;
-                float fLengthB = edgeBDir.UnitizeGetLength();
+                float edgeBLength = edgeBDir.UnitizeGetLength();
 
                 float fAlignment = fabsf(edgeADir.x * edgeBDir.x + edgeADir.y * edgeBDir.y + edgeADir.z * edgeBDir.z);
 
@@ -347,7 +347,7 @@ float ValidPortalLink::CalculateScore()
                 float fDeltaX = point0.x - point1.x;
                 float fDeltaY = point0.y - point1.y;
                 float fDistance = sqrtf(fDeltaX * fDeltaX + fDeltaY * fDeltaY);
-                float fLengthDelta = fabsf(fLengthB - fLengthA);
+                float fLengthDelta = fabsf(edgeBLength - edgeALength);
 
                 if (fLengthDelta > 256.0f || fDistance > 64.0f)
                 {

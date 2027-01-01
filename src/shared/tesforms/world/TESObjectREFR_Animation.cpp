@@ -971,8 +971,8 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* apBase, ScrapAllocatorFunct
 // TESObjectREFR::PopulateGraphNodesToTarget  // src: PDB 1.10.155
 bool TESObjectREFR_PopulateGraphNodesToTarget(char* thisSubobject, NodeArray* arNodesToAnimate)
 {
-    NiAVObject* p3D = TESObjectREFR_Get3D((TESObjectREFR*)(thisSubobject - 0x48));
-    if (p3D != nullptr)
+    NiAVObject* pobj3d = TESObjectREFR_Get3D((TESObjectREFR*)(thisSubobject - 0x48));
+    if (pobj3d != nullptr)
     {
         ScrapAllocatorFunctor functor;
         functor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -983,7 +983,7 @@ bool TESObjectREFR_PopulateGraphNodesToTarget(char* thisSubobject, NodeArray* ar
         {
             NiAVObject** dest = (NiAVObject**)arNodesToAnimate->allocator.pBuffer + index;
             if (dest != nullptr)
-                *dest = p3D;
+                *dest = pobj3d;
         }
         return true;
     }
@@ -1412,8 +1412,8 @@ bool TESObjectREFR::GetAnimationGraphPath(void* ar3D, void* arstrPath)
 {
     bool matches;
     TESBoundObject* base = data_pObjectReference;
-    uint32_t t;
-    if (base && (t = base->cFormType, t == 27 || t == 31 || t == 32 || t == 38 || t == 51 || t == 52))
+    uint32_t eformID;
+    if (base && (eformID = base->cFormType, eformID == 27 || eformID == 31 || eformID == 32 || eformID == 38 || eformID == 51 || eformID == 52))
         matches = true;
     else
         matches = false;
@@ -1978,19 +1978,19 @@ void GetAnimationSaveDetails(const TESObjectREFR& arRefr, bool& arbHasGraph, boo
         {
             // Q14: Keep the count branches and extract the active flag before testing it.
             unsigned int inumSequences;
-            const NiControllerManager* manager = NiControllerManager::GetNiControllerManager(arRefr.Get3D());
-            if (manager)
+            const NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(arRefr.Get3D());
+            if (pmanager)
             {
-                const unsigned char shiftedFlags = static_cast<unsigned char>(manager->flags >> NiTimeController::ActiveBit);
-                inumSequences = (shiftedFlags & 1) != 0 ? manager->m_kSequenceArray.m_usSize : 0;
+                const unsigned char shiftedFlags = static_cast<unsigned char>(pmanager->flags >> NiTimeController::ActiveBit);
+                inumSequences = (shiftedFlags & 1) != 0 ? pmanager->m_kSequenceArray.m_usSize : 0;
             }
             else
             {
                 inumSequences = 0;
             }
-            for (unsigned int index = 0; index < inumSequences && !arbShouldSaveControllers; ++index)
+            for (unsigned int ui = 0; ui < inumSequences && !arbShouldSaveControllers; ++ui)
             {
-                const NiControllerSequence* pseq = manager->m_kSequenceArray.m_pBase[index];
+                const NiControllerSequence* pseq = pmanager->m_kSequenceArray.m_pBase[ui];
                 if (pseq && pseq->m_eState != NiControllerSequence::Inactive)
                 {
                     const BSFixedString& name = pseq->m_kName;
@@ -2443,12 +2443,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_d895dbed(BSAnimationGr
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_lambda_d895dbed save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_lambda_d895dbed guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = TESObjectREFR_Animation_lambda_d895dbed_operator_call(*arFunctor, *slot);

@@ -1930,16 +1930,16 @@ private:
 
 // src: PC_PDB_2019 0x1400e2830
 bool QueuedReference::PopulateProjectToLoadArray(const TESObjectREFR &arRefr, const NiAVObject *ap3D) {
-    bool bResult = ProjectToLoadA[0].GetLength() != 0;
-    if (!bResult && !arRefr.HasAnimationGraphManager()) {
+    bool bretval = ProjectToLoadA[0].GetLength() != 0;
+    if (!bretval && !arRefr.HasAnimationGraphManager()) {
         BSScrapArray<BSStaticStringT<260> > projectA;
         projectA.reserve(2);
-        bResult = arRefr.PopulateGraphProjectsToLoad(ap3D, projectA);
+        bretval = arRefr.PopulateGraphProjectsToLoad(ap3D, projectA);
         uint32_t uiCount = projectA.size < 2 ? projectA.size : 2;
         for (uint32_t i = 0; i < uiCount; ++i)
             ProjectToLoadA[i].Set(projectA[i].c_str(), 0);
     }
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_QueuedReference_PopulateProjectToLoadArray
 
@@ -2242,18 +2242,18 @@ class QueuedReference : public QueuedModel
 bool QueuedReference::CreateAnimationGraph(const NiPointer<TESObjectREFR>& aspHolder)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x73), false, 0, 0);
-    bool bResult = false;
+    bool breturnVal = false;
     if (aspHolder && !aspHolder->HasAnimationGraphManager()) {
         if (ProjectToLoadA[0].QLength() != 0 && !aspHolder->GetEditorDead()) {
             AnimationSystemUtils::QueuedReferenceAnimationTask animloaderTask(aspHolder, ProjectToLoadA, 2,
                                                                               static_cast<IO_TASK_PRIORITY>(3));
-            bResult = animloaderTask.AttemptForceProcess();
+            breturnVal = animloaderTask.AttemptForceProcess();
             BSTSmartPointer<BipedAnim> spbipedAnim;
             if (spbipedAnim = aspHolder->GetBiped())
                 spbipedAnim->LoadBipedAnimationGraphs();
         }
     }
-    return bResult;
+    return breturnVal;
 }
 }   // namespace ns_QueuedReference_CreateAnimationGraph
 
@@ -2378,13 +2378,13 @@ unsigned BackgroundProcessThread::ThreadProc() {
     if (sptask) {
       while (sptask && cState == 0) {
         PauseEvent.Wait();
-        IOTask *task = sptask;
-        long state = task->eState;
-        if (state != 6 &&
-            _InterlockedCompareExchange(&task->eState, 3, state) == state) {
-          if (task->Process())
-            pIOManager_2->AddPostProcessTask(task);
-          _InterlockedCompareExchange(&task->eState, 5, 3);
+        IOTask *ptask = sptask;
+        long estate = ptask->eState;
+        if (estate != 6 &&
+            _InterlockedCompareExchange(&ptask->eState, 3, estate) == estate) {
+          if (ptask->Process())
+            pIOManager_2->AddPostProcessTask(ptask);
+          _InterlockedCompareExchange(&ptask->eState, 5, 3);
         }
         ProcessTaskQueue.Pop(sptask);
         PauseEvent.Set();
@@ -3839,12 +3839,12 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
       BSModelDB_Demand_BSResource(paddonNode->model.GetModel(), &handle, &args);
     }
   }
-  for (unsigned int i = 0; i < apNode->m_kChildren.GetSize(); ++i) {
-    NiAVObject *pobj = apNode->m_kChildren.GetAt(i).m_pObject;
+  for (unsigned int n = 0; n < apNode->m_kChildren.GetSize(); ++n) {
+    NiAVObject *pobj = apNode->m_kChildren.GetAt(n).m_pObject;
     if (pobj) {
-      NiNode *pNode = pobj->IsNode();
-      if (pNode)
-        LoadAddons(pNode);
+      NiNode *pnode = pobj->IsNode();
+      if (pnode)
+        LoadAddons(pnode);
     }
   }
 }
@@ -4738,15 +4738,15 @@ void QueuedActor::QueueModels()
     NiPointer<TESObjectREFR> spref;
     BSPointerHandle<TESObjectREFR> hRefCopy(hRef);
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRefCopy, spref);
-    Actor* pActor = 0;
+    Actor* pactor = 0;
     if (spref)
-        pActor = spref->ucFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
-    if (pActor)
+        pactor = spref->ucFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+    if (pactor)
     {
-        pActor->PreloadPermanentMagic();
-        AIProcess* pProcess = pActor->pCurrentProcess;
+        pactor->PreloadPermanentMagic();
+        AIProcess* pProcess = pactor->pCurrentProcess;
         if (pProcess)
-            pProcess->QueueBodyPartData(*pActor, ePriority);
+            pProcess->QueueBodyPartData(*pactor, ePriority);
     }
     QueuedReference::QueueModels();
 }
@@ -4843,8 +4843,8 @@ public:
 bool QueuedCharacter::BackgroundClone()
 {
     MemoryContextScope scope(eContext);
-    bool bResult = QueuedReference::BackgroundClone();
-    if (bResult && spCloned3D)
+    bool bresult = QueuedReference::BackgroundClone();
+    if (bresult && spCloned3D)
     {
         NiPointer<TESObjectREFR> spref(GetSmartPointer(hRef));
         NiAVObject* pClone3D = spCloned3D;
@@ -4854,7 +4854,7 @@ bool QueuedCharacter::BackgroundClone()
         TESObjectREFR_pBackgroundLoadingRef = 0;
         TESObjectREFR_pBackgroundLoading3D = 0;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_QueuedCharacter_BackgroundClone
 
@@ -6075,7 +6075,7 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
 {
     // Q14: the result is declared and set to the top priority before the lookup; declared after the cell is
     // read (or inside the branch) the zero and the cell trade their saved registers.
-    IO_TASK_PRIORITY ePriority = IO_TASK_PRIORITY_CRITICAL;
+    IO_TASK_PRIORITY enewPriority = IO_TASK_PRIORITY_CRITICAL;
     // Look the queued reference up by its handle.
     // Q14: the lookup fills a plain pointer and a second holder takes over the release; the cell is read from
     // the plain pointer before that holder is declared. With the holder declared first (or one holder handed
@@ -6089,10 +6089,10 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
         // A reference in the updater's cell whose 3D is critical keeps the top priority; any other one gets
         // the priority of its cell.
         if (pcell != pCell || !spref->Is3DCritical())
-            ePriority = tes_2->GetCellPriority(pcell, 0);
+            enewPriority = tes_2->GetCellPriority(pcell, 0);
         // Requeue the entry only when its priority changes.
-        if (eOldPriority != ePriority)
-            aspQueuedRef->SetPriority(ePriority);
+        if (eOldPriority != enewPriority)
+            aspQueuedRef->SetPriority(enewPriority);
     }
     return BSContainer::Continue;
 }
@@ -6702,12 +6702,12 @@ template <>
 void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     TextureHandleEntry* items = static_cast<TextureHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    TextureHandleEntry* item = items + aiStartIndex;
+    TextureHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~TextureHandleEntry();
-            ++item;
+            ploc->~TextureHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -6776,17 +6776,17 @@ enum TextureLoadResult {
 TextureLoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Force(TextureDB* db, const BSResource_RHandleType& arHandle)
 {
     TextureLoadResult result = kLoadSuccess;
-    BSResource_Entry* entry = arHandle.pEntry;
-    const uint32_t state = entry->Ctrl & 0x70000000u;
+    BSResource_Entry* pentry = arHandle.pEntry;
+    const uint32_t state = pentry->Ctrl & 0x70000000u;
     if (state == 0x10000000u || state == 0x20000000u) {
         BSResource_EntryDBBase& database = db->database;
         {
             TextureLoadArguments arguments;
-            if (BSResource_Streamer_PopMatchingEntry_NiTexture(&database.streamer, entry, arguments))
-                BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(&database, entry, arguments, false);
+            if (BSResource_Streamer_PopMatchingEntry_NiTexture(&database.streamer, pentry, arguments))
+                BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(&database, pentry, arguments, false);
         }
 
-        const uint32_t loadedState = entry->Ctrl & 0x70000000u;
+        const uint32_t loadedState = pentry->Ctrl & 0x70000000u;
         if (loadedState != 0x30000000u && loadedState != 0x40000000u)
             result = kLoadFailed;
     }

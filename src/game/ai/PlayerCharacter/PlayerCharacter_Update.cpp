@@ -697,10 +697,10 @@ void PlayerCharacter::Update(float afDelta) {
             PlayerSleep();
         if (TES_bCollisionDisable || bDisablePlayerCollision.uValue.b) {
             if (!TESObjectREFR_GetNoCollision(this)) {
-                bhkCharacterController* pCharController = Actor_GetCharController(this);
-                if (pCharController) {
-                    bhkCharacterController_SetPosition_NiPoint3(pCharController, currentPos);
-                    pCharController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
+                bhkCharacterController* pcon = Actor_GetCharController(this);
+                if (pcon) {
+                    bhkCharacterController_SetPosition_NiPoint3(pcon, currentPos);
+                    pcon->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
                 }
                 TESObjectREFR_SetNoCollision(this, true);
             }

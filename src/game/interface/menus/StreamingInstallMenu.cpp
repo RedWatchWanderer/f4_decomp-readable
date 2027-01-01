@@ -457,12 +457,12 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
     }
 
     Movie* movie = pMoviePlayer->pCurrentMovie;
-    bool finished;
+    bool isMoviePlaying;
     if (movie)
-        finished = movie->ePlayingState == 2;
+        isMoviePlaying = movie->ePlayingState == 2;
     else
-        finished = false;
-    if (!finished)
+        isMoviePlaying = false;
+    if (!isMoviePlaying)
     {
     if (menu->ReadyToStartGame == 0)
     {
@@ -483,11 +483,11 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
         {
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
-            int language = BSSysInfoSystemUtility_GetLanguage(sLanguage_uValue_str);
+            int languageC = BSSysInfoSystemUtility_GetLanguage(sLanguage_uValue_str);
             BSStringT_char_1_DynamicMemoryManagementPol_Set(&StreamingInstallMenu_VideoToPlaySuffixToTry, "_", 0);
             BSSystemUtility_QInstance();
             BSSysInfoSystemUtility_QInstance();
-            BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&StreamingInstallMenu_VideoToPlaySuffixToTry, BSSysInfoSystemUtility_LanguageStringsA[language]);
+            BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&StreamingInstallMenu_VideoToPlaySuffixToTry, BSSysInfoSystemUtility_LanguageStringsA[languageC]);
 
             MessageData options;
             PlaybackSettings* result = Movie_PlaybackSettings_Create(&options,
@@ -496,12 +496,12 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
                 StreamingInstallMenu_VideoToPlaySuffixToTry.pString ? StreamingInstallMenu_VideoToPlaySuffixToTry.pString : "",
                 1);
 
-            PlaybackSettings messageResult = *result;
-            messageResult.Options |= 4;
+            PlaybackSettings settings = *result;
+            settings.Options |= 4;
 
             Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "HideBackground", 0, 0, (menu->MenuObj_Type & 0x8f) == 0xa);
             MoviePlayer_ClearPreloaded(pMoviePlayer);
-            MoviePlayer_PlayBackground(pMoviePlayer, &messageResult);
+            MoviePlayer_PlayBackground(pMoviePlayer, &settings);
         }
 
         menu->ReadyToStartGame = 1;

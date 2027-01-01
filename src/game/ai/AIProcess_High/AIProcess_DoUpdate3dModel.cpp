@@ -453,9 +453,9 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                         bool unconscious = Virtual<int (*)(ActorState*)>(state, 36)(state) == 7;
                         bool dead = Virtual<bool (*)(Actor*, bool)>(apActor, 192)(apActor, false);
                         face->SetDead(dead | unconscious, true);
-                        BSFaceGenNiNode* node = GetFaceNodeSkinned(apActor);
-                        if (node)
-                            node->faceFlags |= 0x100;
+                        BSFaceGenNiNode* pfaceNode = GetFaceNodeSkinned(apActor);
+                        if (pfaceNode)
+                            pfaceNode->faceFlags |= 0x100;
                     }
                     if (TESObjectREFR_GetEditorDead(apActor))
                         AIProcess_SetUpdateEditorDeadActorModel(process, false);

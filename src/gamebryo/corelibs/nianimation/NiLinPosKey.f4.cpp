@@ -193,27 +193,27 @@ protected:
 
 bool NiLinPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiLinPosKey* pkOldKeys = (NiLinPosKey*)pkKeys;
+    NiLinPosKey* pkLinPosKeys = (NiLinPosKey*)pkKeys;
     unsigned int uiInsertAt;
-    if (OkayToInsert(fTime, pkOldKeys, uiNumKeys, uiInsertAt, sizeof(NiLinPosKey)))
+    if (OkayToInsert(fTime, pkLinPosKeys, uiNumKeys, uiInsertAt, sizeof(NiLinPosKey)))
     {
         NiLinPosKey* pkNewKeys = new NiLinPosKey[uiNumKeys + 1];
         unsigned int uiDestSize = (uiNumKeys + 1) * sizeof(NiLinPosKey);
-        NiMemcpy(pkNewKeys, uiDestSize, pkOldKeys, uiInsertAt * sizeof(NiLinPosKey));
+        NiMemcpy(pkNewKeys, uiDestSize, pkLinPosKeys, uiInsertAt * sizeof(NiLinPosKey));
         if (uiNumKeys > uiInsertAt)
         {
             uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiLinPosKey);
-            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkOldKeys[uiInsertAt], uiDestSize);
+            NiMemcpy(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkLinPosKeys[uiInsertAt], uiDestSize);
         }
 
-        NiPoint3 kPt = GenInterpDefault(fTime, pkOldKeys, LINKEY, uiNumKeys, sizeof(NiLinPosKey));
+        NiPoint3 kPt = GenInterpDefault(fTime, pkLinPosKeys, LINKEY, uiNumKeys, sizeof(NiLinPosKey));
 
         NiLinPosKey* pkNewKey = &pkNewKeys[uiInsertAt];
         pkNewKey->m_fTime = fTime;
         pkNewKey->SetPos(kPt);
 
         uiNumKeys++;
-        delete[] pkOldKeys;
+        delete[] pkLinPosKeys;
         pkKeys = pkNewKeys;
         return true;
     }

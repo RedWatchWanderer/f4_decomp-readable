@@ -165,8 +165,8 @@ int nsStartMenu_Settings_MarkAsShownFunctor_operator_call(void* context, void* i
 
 void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(ListOwner* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
-    for (void* item : list) {
-        if (item != nullptr && nsStartMenu_Settings_MarkAsShownFunctor_operator_call(context, item) == BSContainer::Stop) {
+    for (void* pform : list) {
+        if (pform != nullptr && nsStartMenu_Settings_MarkAsShownFunctor_operator_call(context, pform) == BSContainer::Stop) {
             break;
         }
     }

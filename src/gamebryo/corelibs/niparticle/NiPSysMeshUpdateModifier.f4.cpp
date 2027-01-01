@@ -678,20 +678,20 @@ void NiPSysMeshUpdateModifier::Initialize(NiPSysData *pkData,
                                           unsigned short usNewParticle,
                                           NiPoint3 *) {
   NiMeshPSysData *meshData = static_cast<NiMeshPSysData *>(pkData);
-  unsigned short generation =
+  unsigned short usGen =
       pkData->m_pkParticleInfo[usNewParticle].m_usGeneration;
-  if (generation >= m_kMeshes.m_usESize)
-    generation = m_kMeshes.m_usESize - 1;
-  NiPointer<NiAVObject> mesh;
-  meshData->RemoveFromPool(generation, mesh);
-  if (!mesh) {
+  if (usGen >= m_kMeshes.m_usESize)
+    usGen = m_kMeshes.m_usESize - 1;
+  NiPointer<NiAVObject> spClonedMesh;
+  meshData->RemoveFromPool(usGen, spClonedMesh);
+  if (!spClonedMesh) {
     NiCloningProcess cloningProcess(1.0f);
-    mesh =
-        static_cast<NiAVObject *>(m_kMeshes[generation]->Clone(cloningProcess));
+    spClonedMesh =
+        static_cast<NiAVObject *>(m_kMeshes[usGen]->Clone(cloningProcess));
   }
-  mesh->SetAppCulled(true);
-  NiTimeController::StartAnimations(mesh, 0.0f);
-  meshData->m_spParticleMeshes->SetAt(usNewParticle, mesh);
+  spClonedMesh->SetAppCulled(true);
+  NiTimeController::StartAnimations(spClonedMesh, 0.0f);
+  meshData->m_spParticleMeshes->SetAt(usNewParticle, spClonedMesh);
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_Initialize
 

@@ -203,15 +203,15 @@ public:
 // src: PC_PDB_2019 0x1428dd640
 unsigned int BSLODMultiIndexTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMode, unsigned int auiMaterial) const
 {
-    unsigned int uiNumPrimitives = 0;
+    unsigned int uiactivePrimCount = 0;
     if ((auiLODMode & 0x80) > 0) {
-        uiNumPrimitives = uiNumPrimitivesA[auiLODMode & ~0x80][auiMaterial];
+        uiactivePrimCount = uiNumPrimitivesA[auiLODMode & ~0x80][auiMaterial];
     } else {
         for (unsigned int i = 0; i < auiLODMode; ++i) {
-            uiNumPrimitives += uiNumPrimitivesA[i][auiMaterial];
+            uiactivePrimCount += uiNumPrimitivesA[i][auiMaterial];
         }
     }
-    return uiNumPrimitives;
+    return uiactivePrimCount;
 }
 }   // namespace ns_BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode
 

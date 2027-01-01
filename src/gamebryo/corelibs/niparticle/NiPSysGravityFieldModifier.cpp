@@ -47,15 +47,15 @@ NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* sel
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysGravityFieldModifier), 0, false);
-	NiPSysGravityFieldModifier* clone;
+	NiPSysGravityFieldModifier* pkObject;
 	if (memory)
-		clone = NiPSysGravityFieldModifier_ctor(memory);
+		pkObject = NiPSysGravityFieldModifier_ctor(memory);
 	else
-		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
-	NiPSysGravityFieldModifier_SetDirection(clone, &self->m_kDirection);
+		pkObject = 0;
+	NiPSysFieldModifier_CopyMembers(self, pkObject, &kCloning);
+	NiPSysGravityFieldModifier_SetDirection(pkObject, &self->m_kDirection);
 	save.Restore();
-	return (NiObject*)clone;
+	return (NiObject*)pkObject;
 }
 }   // namespace ns_NiPSysGravityFieldModifier_CreateClone
 

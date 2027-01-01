@@ -215,15 +215,15 @@ namespace BSResource
         do
         {
             AcquireReadCtrl(sleeper);
-            ModelEntry** ppSlot = Search(arID, QTombstone());
-            if (ppSlot)
+            ModelEntry** ppresult = Search(arID, QTombstone());
+            if (ppresult)
             {
-                ModelEntry* pOld = *ppSlot;
+                ModelEntry* pOld = *ppresult;
                 unsigned int uiWasTombstone = pOld == QTombstone();
                 if (TryAcquireWriteOrResetCtrl(sleeper))
                 {
                     pEntry = new ModelEntry(arID);
-                    *ppSlot = pEntry;
+                    *ppresult = pEntry;
                     TombstoneCount -= uiWasTombstone;
                     if (uiWasTombstone || !pOld)
                         ++Active;
@@ -235,9 +235,9 @@ namespace BSResource
                 unsigned int uiNewSize = TableSize << 1;
                 ModelEntry** ppNewTable = static_cast<ModelEntry**>(DAP::Allocate(uiNewSize * sizeof(ModelEntry*)));
                 memset(ppNewTable, 0, uiNewSize * sizeof(ModelEntry*));
-                for (unsigned int i = 0; i < TableSize; ++i)
+                for (unsigned int ui = 0; ui < TableSize; ++ui)
                 {
-                    ModelEntry* pMove = ppTable[i];
+                    ModelEntry* pMove = ppTable[ui];
                     if (pMove && pMove != QTombstone())
                     {
                         unsigned int uiIndex = pMove->NameID.uiFile & (uiNewSize - 1);

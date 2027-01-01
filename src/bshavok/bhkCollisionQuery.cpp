@@ -307,8 +307,8 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
         const int iType = static_cast<int>((ullHandle >> 61) & 7);
 
         u64 ullLower;
-        u64 ullUpper;
-        u64 ullPendingLower;
+        u64 processedEnd;
+        u64 requestedBegin;
         u64 ullPendingUpper;
         const hknpCollisionResult* pResults;
         const bhkCollisionQueryRequest* pSlots;
@@ -317,24 +317,24 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
         {
         case 0:
             ullLower = ullRayCastProcessedBegin;
-            ullUpper = ullRayCastProcessedEnd;
-            ullPendingLower = ullRayCastRequestedBegin;
+            processedEnd = ullRayCastProcessedEnd;
+            requestedBegin = ullRayCastRequestedBegin;
             ullPendingUpper = ullRayCastRequestedEnd;
             pResults = RayCastResultA;
             pSlots = RayCastRequestA;
             break;
         case 1:
             ullLower = ullShapeCastProcessedBegin;
-            ullUpper = ullShapeCastProcessedEnd;
-            ullPendingLower = ullShapeCastRequestedBegin;
+            processedEnd = ullShapeCastProcessedEnd;
+            requestedBegin = ullShapeCastRequestedBegin;
             ullPendingUpper = ullShapeCastRequestedEnd;
             pResults = ShapeCastResultA;
             pSlots = ShapeCastRequestA;
             break;
         case 2:
             ullLower = ullClosestProcessedBegin;
-            ullUpper = ullClosestProcessedEnd;
-            ullPendingLower = ullClosestRequestedBegin;
+            processedEnd = ullClosestProcessedEnd;
+            requestedBegin = ullClosestRequestedBegin;
             ullPendingUpper = ullClosestRequestedEnd;
             pResults = ClosestResultA;
             pSlots = ClosestRequestA;
@@ -343,7 +343,7 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
             goto done;
         }
 
-        if (ullIndex >= ullLower && ullIndex < ullUpper)
+        if (ullIndex >= ullLower && ullIndex < processedEnd)
         {
             const bhkCollisionQueryRequest& kSlot = pSlots[static_cast<uint8_t>(ullIndex)];
             if (kSlot.uiResultIdx != 0xFFFFFFFFu)
@@ -356,7 +356,7 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
                     *apOriginalRequest = kSlot;
             }
         }
-        else if (ullIndex >= ullPendingLower && ullIndex <= ullPendingUpper)
+        else if (ullIndex >= requestedBegin && ullIndex <= ullPendingUpper)
         {
             eState = RESULTS_PENDING;
         }

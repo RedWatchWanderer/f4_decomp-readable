@@ -258,10 +258,10 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   unsigned uipropCRC = 0;
   BSCRC32_GenerateCRC(uipropCRC, &db, 0x20, 0);
   unsigned __int64 key = ((unsigned __int64)uipropCRC << 32) | geom->pRendererData;
-  DebrisInstanceNode *node = new DebrisInstanceNode(key, geom);
+  DebrisInstanceNode *instance = new DebrisInstanceNode(key, geom);
   if (geom->parent)
-    geom->parent->AttachChild(node, true);
-  node->AttachChild(geom, true);
-  return NiPointer<DebrisInstanceNode>(node);
+    geom->parent->AttachChild(instance, true);
+  instance->AttachChild(geom, true);
+  return NiPointer<DebrisInstanceNode>(instance);
 }
 } // namespace NVFlex

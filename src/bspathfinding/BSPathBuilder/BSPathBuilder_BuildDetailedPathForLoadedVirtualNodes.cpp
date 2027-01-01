@@ -88,7 +88,7 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
         goto failure;
 
     {
-        bool detailed = (spRequest->flagBA >> 1) & 1;
+        bool bgoDirectIfPathFails = (spRequest->flagBA >> 1) & 1;
         for (uint32_t i = 0; i < segments.base.size; ++i)
         {
             VirtualNodeSegment* data = static_cast<VirtualNodeSegment*>(segments.allocator.pBuffer);
@@ -99,7 +99,7 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
                 goto navMeshPath;
             if (data[i - 1].bHasNavMeshes == 0)
                 goto navMeshPath;
-            if (!detailed)
+            if (!bgoDirectIfPathFails)
                 goto setWaypointFlag;
         navMeshPath:
             {
@@ -107,7 +107,7 @@ bool BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes()
                 IPathBuilderTracker_Message(tracker, "Using navmeshes to build detailed path between virtual nodes %d through %d", segment->iFirstVirtualNode, segment->iLastVirtualNode);
                 if (BSPathBuilder_BuildNavMeshPathForVirtualNodes(this, segment->iFirstVirtualNode, segment->iLastVirtualNode))
                     continue;
-                if (!detailed)
+                if (!bgoDirectIfPathFails)
                     goto failure;
             }
         straightPath:

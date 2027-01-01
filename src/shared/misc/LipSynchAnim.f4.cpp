@@ -56,7 +56,7 @@ uint32_t BSIOStreamTraits_Write(BSIOStreamTraits* stream, const void* data, uint
 bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
                    uint32_t auiNumTargets, bool abFacegenDefault) const
 {
-    bool result = false;
+    bool bok = false;
     if (stream != 0)
     {
         uint32_t scale = auiNumTargets;
@@ -77,14 +77,14 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
         uint32_t writtenSize = bufferSize;
 
         MemoryManager_AutoScrapBuffer scrapBuffer(bufferSize, 8);
-        char* buffer = scrapBuffer.buffer.pPtr;
-        memset(buffer, 0, bufferSize);
+        char* pbuffer = scrapBuffer.buffer.pPtr;
+        memset(pbuffer, 0, bufferSize);
 
-        if (LipSynchAnim_Gather(this, buffer, bufferSize, abCompress))
+        if (LipSynchAnim_Gather(this, pbuffer, bufferSize, abCompress))
         {
             if (abCompress)
             {
-                if (!LipSynchAnim_Compress(this, buffer, compressedSize))
+                if (!LipSynchAnim_Compress(this, pbuffer, compressedSize))
                 {
                     LHead.iFlags &= ~1u;
                     writtenSize = LHead.iSize;
@@ -92,19 +92,19 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
                 else
                 {
                     writtenSize = compressedSize;
-                    char* end = buffer + compressedSize;
-                    for (uint32_t i = 0; buffer + i < end; )
+                    char* pEnd = pbuffer + compressedSize;
+                    for (uint32_t nIndex = 0; pbuffer + nIndex < pEnd; )
                     {
-                        if (buffer[i] != 0)
+                        if (pbuffer[nIndex] != 0)
                         {
                             ++total;
-                            ++i;
+                            ++nIndex;
                         }
                         else
                         {
-                            ++i;
-                            total += static_cast<uint16_t>(*(const uint16_t*)(buffer + i));
-                            i += 2;
+                            ++nIndex;
+                            total += static_cast<uint16_t>(*(const uint16_t*)(pbuffer + nIndex));
+                            nIndex += 2;
                         }
                     }
                     LHead.iSize = total + 16;
@@ -112,10 +112,10 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
             }
 
             BSIOStreamTraits_Write(&stream->spStream, &LHead, 12);
-            result = BSIOStreamTraits_Write(&stream->spStream, buffer, writtenSize) == writtenSize;
+            bok = BSIOStreamTraits_Write(&stream->spStream, pbuffer, writtenSize) == writtenSize;
         }
     }
-    return result;
+    return bok;
 }
 }   // namespace ns_LipSynchAnim_SaveToFile_BSOStream
 
@@ -381,8 +381,8 @@ BSResource::ErrorCode Demand(const BSResource::ID& arID, HandleType& arHandle) {
         BSResource::ID id(arID.file, LipSynchAnimDB_LipID_at_4, arID.uiDir);
         err = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
     }
-    bool bTryLip = (err == BSResource::kNotExist) ? !LipSynchAnimDB_WavEquivExists(arID) : false;
-    if (bTryLip) {
+    bool blookForFuz = (err == BSResource::kNotExist) ? !LipSynchAnimDB_WavEquivExists(arID) : false;
+    if (blookForFuz) {
         BSResource::ID id(arID.file, LipSynchAnimDB_LipVoiceID_uiExt, arID.uiDir);
         return BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
     }
@@ -645,15 +645,15 @@ BSResource::ErrorCode LipSynchAnimDB::LipAudioInterface::Request(
     BSExternalAudioIO::ExternalLoad*& apPayload) const
 {
     BSResource::TargetHandle hlipAnim;
-    BSResource::ErrorCode err = LipSynchAnimDB::Request(arNameID, hlipAnim);
-    if (err == BSResource::kNone && hlipAnim && hlipAnim->IsLoaded()) {
+    BSResource::ErrorCode result = LipSynchAnimDB::Request(arNameID, hlipAnim);
+    if (result == BSResource::kNone && hlipAnim && hlipAnim->IsLoaded()) {
         BSResource::TargetEntry* pEntry = hlipAnim.pEntry;
         if (pEntry->data) {
             pEntry->data->externalLoad.IncRef();
             apPayload = &pEntry->data->externalLoad;
         }
     }
-    return err;
+    return result;
 }
 }   // namespace ns_LipSynchAnimDB_LipAudioInterface_Request
 
@@ -1179,21 +1179,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1401daaa0
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = CArgsA[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -1213,20 +1213,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_LipSynchAnim(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_LipSynchAnim(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_LipSynchAnim(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -1330,21 +1330,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1401dad30
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = CArgsA[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -1364,20 +1364,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_LipSynchAnim(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_LipSynchAnim(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_LipSynchAnim(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -1458,21 +1458,21 @@ int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(BSResource_EntryDBBase
 {
     BSResource_EntryDBTraits_CArgs cargs(arUserArgs, BSFixedString(apNameText));
 
-    unsigned int lowerPriority = aPriority ? aPriority - 1 : 0;
-    int result = 6;
+    unsigned int popPriority = aPriority ? aPriority - 1 : 0;
+    int eresult = 6;
     if (!BSResource_Streamer_Request_LipSynchAnim(&self->EStreamer, apEntry, aPriority, cargs))
     {
         do
         {
-            if (!BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(self, lowerPriority, true))
+            if (!BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(self, popPriority, true))
             {
                 BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(self, apEntry, cargs, false);
-                result = (apEntry->Ctrl & kEntryCtrlStateMask) != kEntryCtrlStreaming;
+                eresult = (apEntry->Ctrl & kEntryCtrlStateMask) != kEntryCtrlStreaming;
                 break;
             }
         } while (!BSResource_Streamer_Request_LipSynchAnim(&self->EStreamer, apEntry, aPriority, cargs));
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB
 

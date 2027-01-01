@@ -159,13 +159,13 @@ extern "C" void NiMemStream_dtor(NiMemStream* self);
 // src: reasoned name
 bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
 {
-    NiMemStream stream;
-    NiMemStream_ctor_uint64(&stream, data, size);
+    NiMemStream kIstr;
+    NiMemStream_ctor_uint64(&kIstr, data, size);
 
-    bool result = self->Load(&stream);
+    bool bResult = self->Load(&kIstr);
 
-    NiMemStream_dtor(&stream);
-    return result;
+    NiMemStream_dtor(&kIstr);
+    return bResult;
 }
 
 // @f4 0x141bb97e0  gamebryo/corelibs/nimain/NiStream.cpp:1044
@@ -733,7 +733,7 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
     unsigned int v1048;
     int uiNum;
     unsigned int v1049;
-    unsigned int v1050;
+    unsigned int ui;
     layout::NiStream* v1051;
     __int64 t9;
     v1003 = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
@@ -765,14 +765,14 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
         }
     }
     v1049 = (unsigned int)(uiNum);
-    v1050 = (unsigned int)((unsigned int)0);
+    ui = (unsigned int)((unsigned int)0);
     if (v1049 != (unsigned int)0) {
         do {
             v1051 = v1004;
             NiStream_ReadLinkID((__int64)(v1051));
             v1049 = (unsigned int)(uiNum);
-            v1050 = (unsigned int)(v1050 + (unsigned int)1);
-        } while (v1050 < v1049);
+            ui = (unsigned int)(ui + (unsigned int)1);
+        } while (ui < v1049);
     }
     return (int)((int)(v1049));
 }
@@ -843,12 +843,12 @@ void* NiStream::GetObjectFromLinkID()
 
     NiStreamLinkTable* pLinkTable = pLinkIDAS;
     uint32_t* pLinkIDs = pLinkTable->pLinkIDs;
-    unsigned int linkID = pLinkIDs[linkIndex];
+    unsigned int uiLinkID = pLinkIDs[linkIndex];
 
-    if (linkID == 0xffffffff)
+    if (uiLinkID == 0xffffffff)
         return nullptr;
 
-    NiPointer_NiObject* pObject = &((NiPointer_NiObject*)m_kObjects)[linkID];
+    NiPointer_NiObject* pObject = &((NiPointer_NiObject*)m_kObjects)[uiLinkID];
     return pObject->m_pObject;
 }
 }   // namespace ns_NiStream_GetObjectFromLinkID
@@ -967,10 +967,10 @@ public:
 // src: PC_PDB_2019 0x141bba2f0
 unsigned int NiStream::GetIDFromGroup(NiObjectGroup* pkGroup) const
 {
-    for (unsigned int uiIndex = 0; uiIndex < m_kGroups.Count(); ++uiIndex)
+    for (unsigned int uiGroup = 0; uiGroup < m_kGroups.Count(); ++uiGroup)
     {
-        if (pkGroup == m_kGroups.At(uiIndex))
-            return uiIndex;
+        if (pkGroup == m_kGroups.At(uiGroup))
+            return uiGroup;
     }
     return 0;
 }
@@ -1603,10 +1603,10 @@ bool NiStream::LoadStream()
             const uint32_t uiObjects = m_kObjects.m_maxSize;
             for (; m_uiLoad < uiObjects; ++m_uiLoad)
             {
-                NiObject* object = m_kObjects.m_pBase[m_uiLoad];
-                if (object)
+                NiObject* pkObject = m_kObjects.m_pBase[m_uiLoad];
+                if (pkObject)
                 {
-                    object->LoadBinary(*this);
+                    pkObject->LoadBinary(*this);
                 }
                 else
                 {
@@ -1619,30 +1619,30 @@ bool NiStream::LoadStream()
 
             for (; m_uiLink < uiObjects; ++m_uiLink)
             {
-                NiObject* object = m_kObjects.m_pBase[m_uiLink];
-                if (object)
-                    object->LinkObject(*this);
+                NiObject* pkObject = m_kObjects.m_pBase[m_uiLink];
+                if (pkObject)
+                    pkObject->LinkObject(*this);
             }
 
             for (; m_uiPostLink < uiObjects; ++m_uiPostLink)
             {
-                NiObject* object = m_kObjects.m_pBase[m_uiPostLink];
-                if (object)
-                    object->PostLinkObject(*this);
+                NiObject* pkObject = m_kObjects.m_pBase[m_uiPostLink];
+                if (pkObject)
+                    pkObject->PostLinkObject(*this);
             }
 
             if (NiStream_ms_pkPostProcessFunctions->m_effectiveSize > 0)
             {
                 for (uint32_t topIndex = 0; topIndex < m_kTopObjects.m_size; ++topIndex)
                 {
-                    NiObject* object = m_kTopObjects.m_pBase[topIndex];
-                    if (object)
+                    NiObject* pkTopObject = m_kTopObjects.m_pBase[topIndex];
+                    if (pkTopObject)
                     {
-                        for (uint32_t callbackIndex = 0; callbackIndex < NiStream_ms_pkPostProcessFunctions->m_size; ++callbackIndex)
+                        for (uint32_t uj = 0; uj < NiStream_ms_pkPostProcessFunctions->m_size; ++uj)
                         {
-                            PostProcessFunction pfnFunc = NiStream_ms_pkPostProcessFunctions->m_pBase[callbackIndex];
+                            PostProcessFunction pfnFunc = NiStream_ms_pkPostProcessFunctions->m_pBase[uj];
                             if (pfnFunc)
-                                pfnFunc(*this, object);
+                                pfnFunc(*this, pkTopObject);
                         }
                     }
                 }
@@ -2573,9 +2573,9 @@ extern "C" void NiStream_SaveObjectGroups(NiStream* self)
     void* rdi = self;
     uint32_t local = eax - 1;
     uint64_t rax = reinterpret_cast<NiBinaryStream*>(rbx)->DoWrite(&local, 4);
-    uint32_t ebp = 1;
+    uint32_t i = 1;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += rax;
-    if (self->m_kGroups_iSize <= ebp) {
+    if (self->m_kGroups_iSize <= i) {
         return;
     }
     do {
@@ -2586,14 +2586,14 @@ extern "C" void NiStream_SaveObjectGroups(NiStream* self)
             rax2 = self->m_kGroups_ExtendedBuffer_Core_Buffer;
         }
         void* rbx2 = self->m_pkOstr;
-        uint32_t ecx = ebp;
+        uint32_t ecx = i;
         void* rdx = reinterpret_cast<void**>(rax2)[ecx];
         uint32_t eax3 = *reinterpret_cast<uint32_t*>(rdx);
         local = eax3;
         uint64_t rax4 = reinterpret_cast<NiBinaryStream*>(rbx2)->DoWrite(&local, 4);
-        ++ebp;
+        ++i;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx2) + 8) += rax4;
-    } while (ebp < self->m_kGroups_iSize);
+    } while (i < self->m_kGroups_iSize);
 }
 }   // namespace ns_NiStream_SaveObjectGroups
 
@@ -3651,13 +3651,13 @@ void NiTStringTemplateMap_dtor_ushort(StringMap* map)
     map->dispatch = NiTStringTemplateMap_vftable_ushort;
     if (map->ownsKeys)
     {
-        for (uint32_t bucket = 0; bucket < map->bucketCount; ++bucket)
+        for (uint32_t i = 0; i < map->bucketCount; ++i)
         {
-            NiTMapItem_char_ptr_unsigned_short* node = map->buckets[bucket];
-            while (node)
+            NiTMapItem_char_ptr_unsigned_short* pkItem = map->buckets[i];
+            while (pkItem)
             {
-                const char* key = node->m_key;
-                node = node->m_pkNext;
+                const char* key = pkItem->m_key;
+                pkItem = pkItem->m_pkNext;
                 NiFree_NiMemoryDefines(key);
             }
         }
@@ -3699,10 +3699,10 @@ extern "C" void NiTStringTemplateMap_dtor_NiObject(NiTStringTemplateMap* self)
         uint32_t i = 0;
         if (self->m_uiHashSize > 0) {
             do {
-                NiTMapItem_char_ptr_NiObject_void* node = self->m_ppkHashTable[i];
-                while (node != nullptr) {
-                    void* p = node->m_key;
-                    node = node->m_pkNext;
+                NiTMapItem_char_ptr_NiObject_void* pkItem = self->m_ppkHashTable[i];
+                while (pkItem != nullptr) {
+                    void* p = pkItem->m_key;
+                    pkItem = pkItem->m_pkNext;
                     NiFree_NiMemoryDefines(p);
                 }
                 ++i;
@@ -4448,13 +4448,13 @@ uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2(Sma
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2
 

@@ -198,18 +198,18 @@ extern const float fExplosionWaterRadiusRatio_uValue_str;
 
 // src: PC_PDB_2019 0x140fb00a0
 bool Explosion::TestExplosionUnderWater() {
-    BGSExplosion *explosion = reinterpret_cast<BGSExplosion*>(data.pObjectReference);
+    BGSExplosion *pbaseExplosion = reinterpret_cast<BGSExplosion*>(data.pObjectReference);
     bool underWater = false;
     TESObjectCELL *cell = pParentCell;
-    const float heightFraction = fExplosionWaterRadiusRatio_uValue_str;
+    const float fExplosionRadiusRatio = fExplosionWaterRadiusRatio_uValue_str;
     if (cell && !(static_cast<unsigned char>(cell->iFormFlags >> 13) & 1) &&
-        (!explosion || !(static_cast<unsigned char>(explosion->flags >> 10) & 1))) {
+        (!pbaseExplosion || !(static_cast<unsigned char>(pbaseExplosion->flags >> 10) & 1))) {
         float fwaterHeight = -FLT_MAX;
         if (cell->GetWaterHeight(data.Location, fwaterHeight, 0) &&
-                !(data.Location.z + heightFraction * fOuterRadius >= fwaterHeight))
+                !(data.Location.z + fExplosionRadiusRatio * fOuterRadius >= fwaterHeight))
             underWater = true;
         else {
-            bhkWorld *world = cell->GetbhkWorld();
+            bhkWorld *pworld = cell->GetbhkWorld();
             const NiPoint3A lo = minCorner(data.Location, NiPoint3_UNIT_ALL);
             const NiPoint3A hi = maxCorner(data.Location, NiPoint3_UNIT_ALL);
             hkAabb aabb;
@@ -218,18 +218,18 @@ bool Explosion::TestExplosionUnderWater() {
             hknpAllHitsCollector collector;
             hknpAabbQuery query;
             query.m_aabb = aabb;
-            query.m_filter = world->spWorldNP->getCollisionFilter();
+            query.m_filter = pworld->spWorldNP->getCollisionFilter();
             {
-                WorldReadLock lock(world);
-                world->spWorldNP->queryAabb(query, &collector);
+                WorldReadLock lock(pworld);
+                pworld->spWorldNP->queryAabb(query, &collector);
             }
             for (int i = 0; !underWater && i < collector.getNumHits(); ++i) {
                 const hknpCollisionResult& hit = collector.getHits()[i];
-                NiAVObject* pav = bhkUtilFunctions::GetAVObjectFromBodyID(*world->spWorldNP, hit.getHitBodyId());
+                NiAVObject* pav = bhkUtilFunctions::GetAVObjectFromBodyID(*pworld->spWorldNP, hit.getHitBodyId());
                 NiPointer<TESObjectREFR> ref(TESObjectREFR_FindReferenceFor3D(pav));
                 if (ref) {
                     if (ref->IsWater() &&
-                        !(data.Location.z + heightFraction * fOuterRadius >= ref->data.Location.z))
+                        !(data.Location.z + fExplosionRadiusRatio * fOuterRadius >= ref->data.Location.z))
                         underWater = true;
                 }
             }

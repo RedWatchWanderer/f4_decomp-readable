@@ -444,11 +444,11 @@ bool MagicCaster::CheckWillKill(TESObjectREFR *apTarget, MagicItem *apSpell) {
     if (apTarget && apSpell && apTarget->AsActor() && apTarget->Methods()->Get3D(apTarget) &&
         apSpell->iHostileCount > 0) {
         Actor *actor = apTarget->AsActor();
-        MagicTarget *target = apTarget->Methods()->GetMagicTarget(apTarget);
+        MagicTarget *pmt = apTarget->Methods()->GetMagicTarget(apTarget);
         float health = apTarget->GetHealth();
         float totalDamage = 0.0f;
-        if (target) {
-            ActiveEffectList *list = target->vtable->GetActiveEffectList(target);
+        if (pmt) {
+            ActiveEffectList *list = pmt->vtable->GetActiveEffectList(pmt);
             if (list) {
                 ++list->ucIterating;
                 for (auto it = list->DataA.begin(), end = list->DataA.end(); it != end; ++it) {
@@ -468,12 +468,12 @@ bool MagicCaster::CheckWillKill(TESObjectREFR *apTarget, MagicItem *apSpell) {
             }
         }
         if (actor) {
-            bool adjust = actor == TESObjectREFR_pPlayerRefr;
-            if (!adjust) {
+            bool badjustForDifficulty = actor == TESObjectREFR_pPlayerRefr;
+            if (!badjustForDifficulty) {
                 Actor *caster = vtable->GetCasterAsActor(this);
-                adjust = caster && caster == TESObjectREFR_pPlayerRefr;
+                badjustForDifficulty = caster && caster == TESObjectREFR_pPlayerRefr;
             }
-            if (adjust) totalDamage = actor->DifficultyLevelAdjustHealthModifier(totalDamage);
+            if (badjustForDifficulty) totalDamage = actor->DifficultyLevelAdjustHealthModifier(totalDamage);
         }
         if (totalDamage >= health) return true;
     }

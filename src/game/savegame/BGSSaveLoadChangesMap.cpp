@@ -627,31 +627,31 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, OutFunctor& out) {
     bool removed = false;
     if (entries) {
-        ScatterEntry* cur = &entries[hash & (uiSize - 1)];
-        if (cur->pNext) {
+        ScatterEntry* pentry = &entries[hash & (uiSize - 1)];
+        if (pentry->pNext) {
             uint32_t k = key;
             ScatterEntry* prev = 0;
             do {
-                if (cur->Key == k) {
+                if (pentry->Key == k) {
                     removed = true;
-                    *out.pValueStore = cur->Value;
-                    ScatterEntry* next = cur->pNext;
-                    if (next == pTerminator) {
+                    *out.pValueStore = pentry->Value;
+                    ScatterEntry* pfree = pentry->pNext;
+                    if (pfree == pTerminator) {
                         if (prev) {
                             prev->pNext = pTerminator;
                         }
-                        cur->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        cur->pNext = 0;
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(ScatterEntry), pfree, sizeof(ScatterEntry));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != pTerminator);
+            } while (!removed && pentry != pTerminator);
         }
     }
     return removed;
@@ -732,20 +732,20 @@ void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* se
     if (self->m_pSlots != NULL)
     {
         uint32_t uisize = self->m_uiCount;
-        BSTScatterTableEntry_unsigned_int_BGSFormChanges* pSlot = self->m_pSlots;
+        BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = self->m_pSlots;
         while (uisize > 0)
         {
             --uisize;
-            if (pSlot->pNext != 0)
+            if (pentry->pNext != 0)
             {
-                void* pBlock = pSlot->Value_UnloadedFormBuffer;
+                void* pBlock = pentry->Value_UnloadedFormBuffer;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBlock, false);
-                pSlot->Value_UnloadedFormBuffer = NULL;
-                pSlot->pNext = 0;
+                pentry->Value_UnloadedFormBuffer = NULL;
+                pentry->pNext = 0;
             }
-            ++pSlot;
+            ++pentry;
         }
 
         if (abFreeMemory)
@@ -1289,19 +1289,19 @@ void BSTScatterTableBase_Rehash_uint_BGSFormChanges(Table_BSTScatterTableBase_Re
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_unsigned_int_BGSFormChanges* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_BGSFormChanges* entries = (BSTScatterTableEntry_unsigned_int_BGSFormChanges*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_BGSFormChanges), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_unsigned_int_BGSFormChanges* entries = (BSTScatterTableEntry_unsigned_int_BGSFormChanges*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BGSFormChanges), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

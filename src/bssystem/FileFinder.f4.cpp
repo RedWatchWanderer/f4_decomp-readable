@@ -68,10 +68,10 @@ extern FileFinder* FileFinder_pFinder;   // the current file finder
 // Frees the search paths and unregisters the finder if it is the current one.
 FileFinder::~FileFinder()
 {
-    for (uint32_t i = PathA.size; i != 0;) {
-        --i;
-        MemoryFree(const_cast<char*>(PathA[i]));
-        PathA.RemoveFast(i);
+    for (uint32_t I = PathA.size; I != 0;) {
+        --I;
+        MemoryFree(const_cast<char*>(PathA[I]));
+        PathA.RemoveFast(I);
     }
     if (FileFinder_pFinder == this)
         FileFinder_pFinder = 0;
@@ -256,11 +256,11 @@ void FileFinder::_AddPath(const char* apPath)
         return;
 
     size_t uiLength = strlen(apPath);
-    bool bAddSlash = apPath[uiLength - 1] != '\\';
-    size_t uiSize = strlen(apPath) + (bAddSlash ? 2 : 1);
-    char* pPath = static_cast<char*>(MemoryManager::GetSingleton().Allocate(uiSize, 0, false));
-    strcpy_s(pPath, uiSize, apPath);
-    if (bAddSlash)
+    bool bslash = apPath[uiLength - 1] != '\\';
+    size_t ilen = strlen(apPath) + (bslash ? 2 : 1);
+    char* pPath = static_cast<char*>(MemoryManager::GetSingleton().Allocate(ilen, 0, false));
+    strcpy_s(pPath, ilen, apPath);
+    if (bslash)
     {
         pPath[uiLength] = '\\';
         pPath[uiLength + 1] = '\0';

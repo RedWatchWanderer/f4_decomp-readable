@@ -135,11 +135,11 @@ void PlayerControls::ProcessLookInput(NiPoint2 &arInput, NiPoint2 *apLookNormali
       arInput.x = arInput.y = 0.0f;
       length = 0.0f;
     }
-    float square = length * length;
+    float finputMagSq = length * length;
     float response = fLookGraphCoefficient1_uValue_str * length;
-    response += fLookGraphCoefficient2_uValue_str * square;
-    response += fLookGraphCoefficient3_uValue_str * length * square;
-    response += fLookGraphCoefficient4_uValue_str * square * square;
+    response += fLookGraphCoefficient2_uValue_str * finputMagSq;
+    response += fLookGraphCoefficient3_uValue_str * length * finputMagSq;
+    response += fLookGraphCoefficient4_uValue_str * finputMagSq * finputMagSq;
     arInput.scale(response);
     if (length > 0)
       arInput.scale(powf(length, fGamepadLookMultExponent_uValue_str));
@@ -499,9 +499,9 @@ void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerC
 
         bool useGraph = bForceFirstPersonLerpGraph_G_uValue_str || (&arActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsMovementBlocked());
         LERP_GRAPH eGraph = useGraph ? LERP_GRAPH_1 : LERP_GRAPH_0;
-        float v = GetLerpGraphValue(eGraph, len);
+        float fbaseSpeed = GetLerpGraphValue(eGraph, len);
         float scale = (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || Data.bAutoMove) ? 2.0f : 1.0f;
-        arNormalizedOutputData.scale = scale * v;
+        arNormalizedOutputData.scale = scale * fbaseSpeed;
     }
 }
 }   // namespace ns_PlayerControls_CalculateCameraLockedMovement
@@ -655,13 +655,13 @@ void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerCo
     float fTurn = desiredOrientation_BS.z;
     if (fabsf(fTurn) < fSmallAngleS_PlayerControls)
         fTurn = 0.0f;
-    const float fMaxTurn = DEG_TO_RAD_PlayerControls * MaxAngleToConsiderFullInputSC_uValue_str;
-    const float fMinTurn = -fMaxTurn;
-    if (fTurn > fMaxTurn)
-        fTurn = fMaxTurn;
+    const float maxAngleRads = DEG_TO_RAD_PlayerControls * MaxAngleToConsiderFullInputSC_uValue_str;
+    const float fMinTurn = -maxAngleRads;
+    if (fTurn > maxAngleRads)
+        fTurn = maxAngleRads;
     else if (fTurn < fMinTurn)
         fTurn = fMinTurn;
-    fTurn /= fMaxTurn;
+    fTurn /= maxAngleRads;
     desiredOrientation_BS.z = fabsf(fTurn) * fTurn * FirstToThirdPersonAngularScalarSC_uValue_str;
     desiredOrientation_BS.x *= fLength;
     arNormalizedOutputData.RotationSpeed = desiredOrientation_BS;
@@ -834,9 +834,9 @@ namespace PlayerControlsUtils {
 void ProcessLookControls(PlayerControlsData &arData)
 {
     float offsetX = BSTSingletonSDMBase_pinstanceS_PlayerControls->lookInputOffset.x;
-    float offsetY = BSTSingletonSDMBase_pinstanceS_PlayerControls->lookInputOffset.y;
+    float autoDirectionY = BSTSingletonSDMBase_pinstanceS_PlayerControls->lookInputOffset.y;
     arData.LookInputVec.x += offsetX;
-    arData.LookInputVec.y += offsetY;
+    arData.LookInputVec.y += autoDirectionY;
     BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(arData.LookInputVec, &arData.LookInputVecNormalized);
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         Movement::MaxSpeeds maxSpeeds;
@@ -2349,8 +2349,8 @@ public:
 void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
     if (!bActionTaken && apEvent->fValue != 0 && apEvent->fHeldDownSecs >= fReloadReadyDelay_uValue_str &&
         !pPlayer_2->eGrabType) {
-        const ATTACK_STATE_ENUM state = pPlayer_2->GetAttackState(BGSEquipIndex_DEFAULT);
-        if (state >= 8 && state <= 10)
+        const ATTACK_STATE_ENUM eattackState = pPlayer_2->GetAttackState(BGSEquipIndex_DEFAULT);
+        if (eattackState >= 8 && eattackState <= 10)
             BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(InterruptRight, ActionInput::Normal);
         else
             pPlayer_2->DrawWeaponMagicHands( pPlayer_2->IsSheathed());
@@ -2564,8 +2564,8 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
         if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x100u))
         {
             unsigned char status;
-            void* nearby = Workshop_FindNearbyWorkshop(&status);
-            self->NearbyWorkshop = nearby != nullptr && status == Workshop::OK;
+            void* pworkshop = Workshop_FindNearbyWorkshop(&status);
+            self->NearbyWorkshop = pworkshop != nullptr && status == Workshop::OK;
         }
         unsigned int gunState = (((PlayerCharacter*)pPlayer_2)->gunState >> 14) & 0xF;
         if (((gunState - 6) & ~2u) == 0)
@@ -2590,8 +2590,8 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
                 && apEvent->fValue == 0.0f
                 && fTogglePOVDelay_uValue_str <= apEvent->fHeldDownSecs));
 
-    bool userEventEnabled = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 1u);
-    if (self->bPressRegistered && userEventEnabled && self->NearbyWorkshop
+    bool allowWorkshop = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 1u);
+    if (self->bPressRegistered && allowWorkshop && self->NearbyWorkshop
         && apEvent->fValue != 0.0f && fEnterWorkshopDelay_uValue_str <= apEvent->fHeldDownSecs)
     {
         if (((PlayerCharacter*)pPlayer_2)->actorState.DoGetSitSleepState() == 0)
@@ -3876,8 +3876,8 @@ void AttackBlockHandler_UpdateAttackTimer(AttackHandler* h)
                 const float delay = inst ? inst->attackDelaySec : weapon.pObject->attackDelaySec;
                 if (delay > 0.0f)
                 {
-                    const float rate = TESObjectWEAP_GetShotsPerSecond(weapon.pObject, inst);
-                    t = (rate > 0.0f) ? (1.0f / rate) : 0.0f;
+                    const float fshotsPerSec = TESObjectWEAP_GetShotsPerSecond(weapon.pObject, inst);
+                    t = (fshotsPerSec > 0.0f) ? (1.0f / fshotsPerSec) : 0.0f;
                     inst = weapon.spInstanceData;
                     h->fAttackTimer = t;
                 }

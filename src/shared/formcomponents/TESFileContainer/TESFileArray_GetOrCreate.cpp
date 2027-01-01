@@ -71,18 +71,18 @@ extern BSTArray<const TESFileArray*, BSTArrayHeapAllocator> ArrayA; // ArrayA
 // src: PC_PDB_2019 0x140151180
 const TESFileArray* TESFileArray::GetOrCreate(TESFile* const* appFileA, unsigned auiSize)
 {
-    const TESFileArray* result = 0;
-    for (unsigned i = 0; !result && i < ArrayA.size; ++i) {
-        const TESFileArray* entry = static_cast<const TESFileArray**>(ArrayA.data)[i];
+    const TESFileArray* parray = 0;
+    for (unsigned I = 0; !parray && I < ArrayA.size; ++I) {
+        const TESFileArray* entry = static_cast<const TESFileArray**>(ArrayA.data)[I];
         bool equal = entry->size == auiSize;
         for (unsigned j = 0; equal && j < auiSize; ++j)
             equal = entry->elements[j] == appFileA[j];
         if (equal)
-            result = entry;
+            parray = entry;
     }
-    if (!result) {
-        result = new TESFileArray(appFileA, auiSize);
-        ArrayA.Add(result);
+    if (!parray) {
+        parray = new TESFileArray(appFileA, auiSize);
+        ArrayA.Add(parray);
     }
-    return result;
+    return parray;
 }

@@ -796,18 +796,18 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
 {
     MemoryContextScope scope(0x22);
 
-    TESObjectREFR* pRef = new TESObjectREFR;
+    TESObjectREFR* pwaterRef = new TESObjectREFR;
     float fHeight = apCell->GetExteriorWaterHeight();
     float fY = apCell->GetLand()->GetWorldOffsetForBlock(0).y;
     float fX = apCell->GetLand()->GetWorldOffsetForBlock(0).x;
 
-    pRef->SetObjectReference(apCell->GetWaterType()->GetProceduralWater());
-    BSFadeNode* pNode = new BSFadeNode;
-    pNode->m_uFlags |= 0x8000;
-    pNode->fCurrentFade = 1.0f;
-    pRef->Set3D(pNode, true);
-     pNode->m_kLocal_m_Translate.Set(fX, fY, fHeight);
-    pRef->kLocation.Set(fX, fY, fHeight);
+    pwaterRef->SetObjectReference(apCell->GetWaterType()->GetProceduralWater());
+    BSFadeNode* pfadenode = new BSFadeNode;
+    pfadenode->m_uFlags |= 0x8000;
+    pfadenode->fCurrentFade = 1.0f;
+    pwaterRef->Set3D(pfadenode, true);
+     pfadenode->m_kLocal_m_Translate.Set(fX, fY, fHeight);
+    pwaterRef->kLocation.Set(fX, fY, fHeight);
 
     BSMultiBoundAABB* pmbshape = new BSMultiBoundAABB;
     pmbshape->SetCenter(NiPoint3_ZERO);
@@ -816,18 +816,18 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
     pmbshape->kHalfExtents.z = 0.0f;
     BSMultiBound* pmb = new BSMultiBound;
     pmb->spShape = pmbshape;
-    BSMultiBoundNode* pMBNode = new BSMultiBoundNode;
-    pMBNode->spMultiBound = pmb;
+    BSMultiBoundNode* pmbnode = new BSMultiBoundNode;
+    pmbnode->spMultiBound = pmb;
 
-    pNode->AttachChild(pMBNode, true);
-    pMBNode->AttachChild(apWater, true);
+    pfadenode->AttachChild(pmbnode, true);
+    pmbnode->AttachChild(apWater, true);
     NiUpdateData tmp;
-    ProcessForwardableRequest(pNode, &tmp);
-    apCell->AddReference(pRef, false);
-    pRef->SetTemporary();
-    BSPreCulledObjects::UpdateIDto3DMap(pRef->uiFormID, 0);
-    pRef->RegisterWithPrecomputedVisibility();
-    TaskQueueInterface_pInstance->QueueHavokInit(pRef);
+    ProcessForwardableRequest(pfadenode, &tmp);
+    apCell->AddReference(pwaterRef, false);
+    pwaterRef->SetTemporary();
+    BSPreCulledObjects::UpdateIDto3DMap(pwaterRef->uiFormID, 0);
+    pwaterRef->RegisterWithPrecomputedVisibility();
+    TaskQueueInterface_pInstance->QueueHavokInit(pwaterRef);
 
 }
 }   // namespace ns_BGSAutoWater_GeneratePlaceableWater

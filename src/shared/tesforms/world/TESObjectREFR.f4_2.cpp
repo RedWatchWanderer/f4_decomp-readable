@@ -408,10 +408,10 @@ void TESObjectREFR::RemoveStolenItems(TESObjectREFR *apOtherContainer) {
     unsigned int i = 0;
     BGSInventoryList *list = pInventoryList;
     BGSInventoryItem *item = i < list->DataA_iSize ? &list->DataA_pBuffer[i] : 0;
-    Actor *actor = apOtherContainer->cFormType == 0x41 ? static_cast<Actor *>(apOtherContainer) : 0;
+    Actor *pactor = apOtherContainer->cFormType == 0x41 ? static_cast<Actor *>(apOtherContainer) : 0;
     while (item) {
-        TESForm *owner = item->GetOwnerForm();
-        if (owner && IsStolen(owner, actor, apOtherContainer)) {
+        TESForm *pform = item->GetOwnerForm();
+        if (pform && IsStolen(pform, pactor, apOtherContainer)) {
             RemoveItemData rem(item->pObject, 0x7fffffff, apOtherContainer);
             RemoveItem(rem);
         } else {

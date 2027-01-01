@@ -154,8 +154,8 @@ void CELLJobs_RunMPS(void* apData);
 void CELLJobs_BuildParticleUpdateJobList(JobList* apJobList) {
     ScopedMemoryContext kContext(0x67);
     NiParticles_UpdateGlobalEmissionScale(iMaxDesiredParticles.uValue.u);
-    const unsigned int uiCount = BSParticleSystemManager_spInstance->usSize;
-    for (unsigned int i = 0; i < uiCount; ++i) {
+    const unsigned int uicount = BSParticleSystemManager_spInstance->usSize;
+    for (unsigned int i = 0; i < uicount; ++i) {
         if (BSParticleSystemManager_spInstance->ppEntries[i]) {
             apJobList->BSJobs_JobList_AddJob(CELLJobs_RunMPS, reinterpret_cast<void*>(static_cast<uintptr_t>(i)), nullptr);
         }
@@ -1334,28 +1334,28 @@ void TESObjectCELL::AttachToWorld(NiNode* apRoot)
     NiNode* node = Load3D();
     cCellState = ::TESObjectCELL::CS_ATTACHING;
     apRoot->AttachChild(node, true);
-    bhkWorld* world = IsInterior() ? spExtraList->GetbhkWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pWorld;
-    if (world) {
+    bhkWorld* pw = IsInterior() ? spExtraList->GetbhkWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pWorld;
+    if (pw) {
         if (!IsInterior()) {
             SetupCellHfCollision();
         }
-        world->bEnabled = !TES_bCollisionDisable;
+        pw->bEnabled = !TES_bCollisionDisable;
     }
     if (!IsInterior() && pWorldSpace) {
         pWorldSpace->kLargeRefData.HandleCellAttachDetach(this, true);
     }
-    BSPortalGraph* graph = GetPortalGraph();
+    BSPortalGraph* pportalgraph = GetPortalGraph();
     if (!IsDestroyed()) {
-        BSShaderManager_St->SetPortalGraph(graph);
+        BSShaderManager_St->SetPortalGraph(pportalgraph);
     }
     AttachToPortalGraph();
     TES* tes = tes_2;
-    const bool notCurrent = IsInterior() ? tes->pInteriorCell != this : tes->pInteriorCell != nullptr;
+    const bool bpreload = IsInterior() ? tes->pInteriorCell != this : tes->pInteriorCell != nullptr;
     CellRefLockEnter();
     for (int64_t i = static_cast<int>(ReferencesA_iSize - 1); i >= 0; --i) {
         NiPointer<TESObjectREFR> spref(ReferencesA_pBuffer[i]);
         if (spref) {
-            AttachToWorldRefHelper(spref, notCurrent);
+            AttachToWorldRefHelper(spref, bpreload);
         }
     }
     kSpinLock.Unlock();
@@ -1383,7 +1383,7 @@ void TESObjectCELL::AttachToWorld(NiNode* apRoot)
     if (tes_2 && tes_2->spLoadedAreaBound) {
         tes_2->spLoadedAreaBound->bRecomputeBounds = true;
     }
-    if (pLoadedData && !notCurrent) {
+    if (pLoadedData && !bpreload) {
         pLoadedData->RefsAttachedDelay = 3;
     }
     context.Restore();
@@ -1501,10 +1501,10 @@ bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
                 TESObjectREFR* pRef = ReferencesA[i];
                 if (pRef) {
                     NiPointer<TESObjectREFR> spRef(pRef);
-                    Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
-                    if (pActor && pActor != &arActor && GetActorInLockList(*pActor)) {
+                    Actor* pactor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
+                    if (pactor && pactor != &arActor && GetActorInLockList(*pactor)) {
                         BSPathingLocation goal;
-                        if (!Actor_GetCurrentPathfindingGoal_BSPathingLocation(pActor, goal) || spthisPathingCell->IsInSameSpace(goal.GetCell())) {
+                        if (!Actor_GetCurrentPathfindingGoal_BSPathingLocation(pactor, goal) || spthisPathingCell->IsInSameSpace(goal.GetCell())) {
                             bresult = false;
                             i = -1;
                         }
@@ -1820,11 +1820,11 @@ void TESObjectCELL::DetachCombinedObjectArt()
 
     UnregisterCombinedObjectVisibility();
 
-    bhkWorld* pBhkWorld;
+    bhkWorld* pw;
     if (sCellFlags & 1)
-        pBhkWorld = spExtraList->GetbhkWorld();
+        pw = spExtraList->GetbhkWorld();
     else
-        pBhkWorld = *BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
+        pw = *BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 
     BSPortalGraph* pPortalGraph;
     if (pLoadedData && pLoadedData->spPortalGraph)
@@ -1834,7 +1834,7 @@ void TESObjectCELL::DetachCombinedObjectArt()
     else
         pPortalGraph = 0;
 
-    hknpBSWorldScopedLock worldLock(pBhkWorld, hknpBSWorldScopedLock::kWrite);
+    hknpBSWorldScopedLock worldLock(pw, hknpBSWorldScopedLock::kWrite);
 
     BSTArray<NiPointer<NiAVObject> >& rObjects = pLoadedData->PreCombinedA;
     BSTArrayIterator<NiPointer<NiAVObject> > iter(0);
@@ -1849,7 +1849,7 @@ void TESObjectCELL::DetachCombinedObjectArt()
             else if (pPortalGraph)
                 pPortalGraph->DetachAlwaysRenderChild(spObj.m_pObject);
 
-            if (pBhkWorld)
+            if (pw)
             {
                 bhkWorld::RemoveObjects(spObj.m_pObject, true, false);
                 BSVisit_TraverseScenegraphNPCollision_lambda_d5143600(spObj.m_pObject, EmptyFunctor());
@@ -1859,7 +1859,7 @@ void TESObjectCELL::DetachCombinedObjectArt()
 
     pLoadedData->PreCombinedA.Clear();
 
-    if (pBhkWorld)
+    if (pw)
     {
         NiAVObject* pCollNode = pLoadedData->spCombinedStaticCollision;
         if (pCollNode)
@@ -1920,11 +1920,11 @@ void TESObjectCELL::SetRegionList(TESRegionList* apList)
 {
     ScopeState guard;
     if (!(flags & 1)) {
-        TESRegionList* cur = ExtraDataList_GetRegionList(spExtraList);
-        if (cur != apList) {
-            if (cur) {
-                TESRegionList_Clear(cur);
-                delete cur;
+        TESRegionList* plist = ExtraDataList_GetRegionList(spExtraList);
+        if (plist != apList) {
+            if (plist) {
+                TESRegionList_Clear(plist);
+                delete plist;
             }
             ExtraDataList_SetRegionList(spExtraList, apList);
         }
@@ -2802,17 +2802,17 @@ void TESObjectCELL_RegisterAllWaterRefs(TESObjectCELL* actor)
     uint8_t* process = actor->pLoadedData;
     if (process) {
         Guard guard((BSSpinLock*)(process + 0x180));
-        BSSimpleList* node = TESObjectCELL_GetWaterRefList(actor);
-        if (node) {
+        BSSimpleList* plist = TESObjectCELL_GetWaterRefList(actor);
+        if (plist) {
             do {
                 Item* item = nullptr;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(node, &item);
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(plist, &item);
                 Ref<Item> cur(item);
                 if (cur.ptr) {
                     TESObjectREFR_AddWaterRefToWaterSystem(cur.ptr);
                 }
-                node = node->m_pkNext;
-            } while (node);
+                plist = plist->m_pkNext;
+            } while (plist);
         }
     }
 }
@@ -3049,13 +3049,13 @@ void TESObjectCELL::UnregisterAllWaterRefs()
 {
     if (pLoadedData) {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pLoadedData->kWaterLock);
-        BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > >* pNode = GetWaterRefList();
-        while (pNode) {
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pNode->m_item);
+        BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > >* plist = GetWaterRefList();
+        while (plist) {
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(plist->m_item);
             if (spref) {
                 spref->RemoveWaterRefFromWaterSystem();
             }
-            pNode = pNode->m_pkNext;
+            plist = plist->m_pkNext;
         }
     }
 }
@@ -4518,7 +4518,7 @@ void TESObjectCELL::UpdateActivateParents()
     if (!pLoadedData || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuModeCount > 0)
         return;
 
-    RefHandleList* pPrev = 0;
+    RefHandleList* plastlist = 0;
     RefHandleList* pNode = &pLoadedData->ActivateParentList;
     while (pNode)
     {
@@ -4533,10 +4533,10 @@ void TESObjectCELL::UpdateActivateParents()
         // A reference whose activate children are all set up leaves the list; a missing one stays for later.
         if (spref && !spref->UpdateChildActivates())
         {
-            if (pPrev)
+            if (plastlist)
             {
-                BSSimpleList_Remove(pPrev, pNode->m_item, 0, 0);
-                pNode = pPrev->m_pkNext;
+                BSSimpleList_Remove(plastlist, pNode->m_item, 0, 0);
+                pNode = plastlist->m_pkNext;
             }
             else
             {
@@ -4558,7 +4558,7 @@ void TESObjectCELL::UpdateActivateParents()
         }
         else
         {
-            pPrev = pNode;
+            plastlist = pNode;
             pNode = pNode->m_pkNext;
         }
     }
@@ -5389,20 +5389,20 @@ void TESObjectCELL::HandleExpiredReferences() {
   bool bSaving = (pSaveLoadGame->iGlobalFlags >> 1) & 1;
   RefInitFunctor dorefinit(uiCurrentTime);
   bool bNeverAttached = false;
-  unsigned uiDetachTime = ExtraDataList_GetDetachTime(spExtraList);
-  if (uiDetachTime != 0 && !bSaving) {
+  unsigned idetachtime = ExtraDataList_GetDetachTime(spExtraList);
+  if (idetachtime != 0 && !bSaving) {
     BGSEncounterZone *pcellzone = GetEncounterZone();
     if (pcellzone && pcellzone->GameData_iAttachTime < uiCurrentTime)
       BGSEncounterZone_SetAttachTime(pcellzone, uiCurrentTime);
     bool bcellresettime;
     bool bZoneReset;
-    if (uiDetachTime == 0xffffffff || (pcellzone && pcellzone->GameData_iDetachTime == 0xffffffff)) {
+    if (idetachtime == 0xffffffff || (pcellzone && pcellzone->GameData_iDetachTime == 0xffffffff)) {
       bZoneReset = true;
       bNeverAttached = true;
       bcellresettime = true;
     } else {
       BGSLocation *pLocation = TESObjectCELL_GetLocation(this);
-      bcellresettime = TESObjectCELL_CheckShouldReset(uiCurrentTime, uiDetachTime,
+      bcellresettime = TESObjectCELL_CheckShouldReset(uiCurrentTime, idetachtime,
                                  pLocation ? pLocation->bCleared : false);
       if (pcellzone) {
         if (BGSEncounterZone_ShouldReset(pcellzone))
@@ -5760,13 +5760,13 @@ TESObjectREFR* TESObjectCELL::CreateLootBagAtRef(TESObjectREFR* apRef)
         DetermineCOCPlacement(pos, ignore);
     }
 
-    TESObjectREFR* lootBag = new TESObjectREFR;
-    lootBag->SetLocationOnReference(pos);
-    lootBag->SetObjectReference(pDefLootBag);
-    FillLootBag(lootBag);
-    AddReference(lootBag, false);
+    TESObjectREFR* pbagref = new TESObjectREFR;
+    pbagref->SetLocationOnReference(pos);
+    pbagref->SetObjectReference(pDefLootBag);
+    FillLootBag(pbagref);
+    AddReference(pbagref, false);
     memoryContext.Restore();
-    return lootBag;
+    return pbagref;
 }
 }   // namespace ns_TESObjectCELL_CreateLootBagAtRef
 
@@ -6427,7 +6427,7 @@ void TESObjectCELL::RenderTestCell(TESObjectCELL* apCell, RENDER_TEST_DATA* apTe
         apTestData = &defaultdata;
     }
 
-    const NiPoint3 savedPosition = cameraRoot.GetCamera()->GetLocalTranslate();
+    const NiPoint3 oldpos = cameraRoot.GetCamera()->GetLocalTranslate();
     const NiMatrix3 oldrot = cameraRoot.GetCamera()->GetLocalRotate();
 
     if (!apTestCoord) {
@@ -6464,7 +6464,7 @@ void TESObjectCELL::RenderTestCell(TESObjectCELL* apCell, RENDER_TEST_DATA* apTe
         RenderTestPos(apCell, *apTestCoord, apTestData);
     }
 
-    cameraRoot.GetCamera()->SetLocalTranslate(savedPosition);
+    cameraRoot.GetCamera()->SetLocalTranslate(oldpos);
     cameraRoot.GetCamera()->SetLocalRotate(oldrot);
     NiUpdateData UpdateData;
     NiCamera* camera = cameraRoot.GetCamera();
@@ -6533,41 +6533,41 @@ void TESObjectCELL::LoadRenderFailureData(
   char *buffer = static_cast<char *>(operator_new_array(size));
   apFile->m_uiAbsoluteCurrentPos += apFile->methods->read(apFile, buffer, size);
   unsigned ilinenum = 0;
-  unsigned used = 0;
+  unsigned ireadsize = 0;
   char *line = buffer;
   char *end = strchr(line, '\n');
   while (end) {
     *end = 0;
     unsigned length = static_cast<unsigned>(strlen(line));
     if (ilinenum) {
-      RENDER_FAILURE_DATA *record =
+      RENDER_FAILURE_DATA *pfaildata =
           new (AllocateRecord(sizeof(RENDER_FAILURE_DATA))) RENDER_FAILURE_DATA;
       unsigned icellID = 0;
       float fz = 0, fy = 0, fx = 0;
-      sscanf_s(line, "(%X)\t(%f, %f, %f)\t(%f, %f, %f)\t%I64u\t%u\t%u\t%u\t%u\r", &icellID, &record->x, &record->y,
-               &record->z, &fx, &fy, &fz, &record->resourceSize, &record->draws,
-               &record->triangles, &record->lights, &record->shadows);
+      sscanf_s(line, "(%X)\t(%f, %f, %f)\t(%f, %f, %f)\t%I64u\t%u\t%u\t%u\t%u\r", &icellID, &pfaildata->x, &pfaildata->y,
+               &pfaildata->z, &fx, &fy, &fz, &pfaildata->resourceSize, &pfaildata->draws,
+               &pfaildata->triangles, &pfaildata->lights, &pfaildata->shadows);
       TESObjectCELL *cell =
           dynamic_cast<TESObjectCELL *>(TESForm_GetFormByNumericID(icellID));
       const float scale = DEG_TO_RAD_TESObjectCELL;
-      record->cell = cell;
+      pfaildata->cell = cell;
       fx *= scale;
       fy *= scale;
       fz *= scale;
-      NiMatrix3_FromEulerAnglesXYZ(&record->rotationStorage, fx, fy, fz);
+      NiMatrix3_FromEulerAnglesXYZ(&pfaildata->rotationStorage, fx, fy, fz);
       typedef BSSimpleList<RENDER_FAILURE_DATA *> Node;
       Node *tail = apOutList;
       while (tail->m_pkNext)
         tail = tail->m_pkNext;
       if (tail->m_item) {
-        const Node entry = {record, 0};
+        const Node entry = {pfaildata, 0};
         tail->m_pkNext = new (AllocateRecord(sizeof(Node))) Node(entry);
       } else
-        tail->m_item = record;
+        tail->m_item = pfaildata;
     }
-    used += length;
+    ireadsize += length;
     ++ilinenum;
-    if (used >= size)
+    if (ireadsize >= size)
       break;
     line = end + 1;
     end = strchr(line, '\n');
@@ -7035,15 +7035,15 @@ IntSeenData* TESObjectCELL::GetIntSeenSection(char acSectionX, char acSectionY, 
     IntSeenData* section = nullptr;
     if (cellFlags & kInterior) {
         section = dynamic_cast<IntSeenData*>(spExtraList->GetSeenData());
-        IntSeenData* previous = nullptr;
+        IntSeenData* pprev = nullptr;
         while (section && (section->cSectionX != acSectionX || section->cSectionY != acSectionY)) {
-            previous = section;
+            pprev = section;
             section = section->pNextSection;
         }
         if (!section && abCreate) {
-            if (previous) {
+            if (pprev) {
                 section = new IntSeenData(acSectionX, acSectionY);
-                previous->pNextSection = section;
+                pprev->pNextSection = section;
             } else {
                 section = new IntSeenData(acSectionX, acSectionY);
                 spExtraList->SetSeenData(section);
@@ -8614,9 +8614,9 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
 {
     if (arspRef->pObjectReference == pLODClipVolume)
     {
-        TESWorldSpace* pWorld = BGSTerrainManager_GetLODWorld();
-        if (pWorld)
-            pWorld->GetTerrainManager(false)->SetClipVolume(arspRef->pExtraList->GetPrimitive(), arspRef->data);
+        TESWorldSpace* pworld = BGSTerrainManager_GetLODWorld();
+        if (pworld)
+            pworld->GetTerrainManager(false)->SetClipVolume(arspRef->pExtraList->GetPrimitive(), arspRef->data);
     }
     arspRef->RegisterWithPrecomputedVisibility();
 
@@ -8626,13 +8626,13 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
         if (arspRef->HasParticleAddonFlag())
             TESObjectREFR::AddMasterParticleAddonNodes(p3D->IsNode(), false);
 
-        DoorTeleportData* pTeleport = arspRef->GetTeleport();
-        if (pTeleport && pTeleport->pLinkedDoor && (TESObjectCELL*)pTeleport->pLinkedDoor != arspRef->parentCell)
+        DoorTeleportData* ptel = arspRef->GetTeleport();
+        if (ptel && ptel->pLinkedDoor && (TESObjectCELL*)ptel->pLinkedDoor != arspRef->parentCell)
         {
-            if (tes_2->IsCellLoaded((TESObjectCELL*)pTeleport->pLinkedDoor, false) && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell((TESObjectCELL*)pTeleport->pLinkedDoor, true))
+            if (tes_2->IsCellLoaded((TESObjectCELL*)ptel->pLinkedDoor, false) && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell((TESObjectCELL*)ptel->pLinkedDoor, true))
                 TESObjectDOOR::AttachTransitionCell(*arspRef);
-            else if (!tes_2->IsCellLoaded((TESObjectCELL*)pTeleport->pLinkedDoor, false))
-                TESObjectDOOR_RequestTransitionCell((TESObjectCELL*)pTeleport->pLinkedDoor);
+            else if (!tes_2->IsCellLoaded((TESObjectCELL*)ptel->pLinkedDoor, false))
+                TESObjectDOOR_RequestTransitionCell((TESObjectCELL*)ptel->pLinkedDoor);
         }
 
         if ((bool)((p3D->m_uFlags.m_uFlags >> 14) & 1))
@@ -8721,24 +8721,24 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
     }
 
     ExtraDataList* pExtra = arspRef->pExtraList;
-    ExtraChildList* pList;
+    ExtraChildList* pmissing;
     {
         BSReadLockGuard kGuard(&pExtra->ExtraRWLock);
-        pList = (ExtraChildList*)pExtra->ExtraData.GetExtraData(EXTRA_MISSING_REF_IDS);
+        pmissing = (ExtraChildList*)pExtra->ExtraData.GetExtraData(EXTRA_MISSING_REF_IDS);
     }
-    if (pList)
+    if (pmissing)
     {
-        TESForm* pParent = TESForm::GetFormByNumericID(pList->iParentID);
+        TESForm* pParent = TESForm::GetFormByNumericID(pmissing->iParentID);
         TESObjectREFR* pParentRef;
         if (pParent && (pParentRef = pParent->IsReference()) != 0)
         {
             ExtraDataList* pParentList = pParentRef->pExtraList;
             pParentList->AddEnableStateChild(arspRef->GetHandle());
         }
-        uint32_t uiCount = pList->uiCount;
+        uint32_t uiCount = pmissing->uiCount;
         for (uint32_t i = 0; i < uiCount; ++i)
         {
-            TESForm* pChild = TESForm::GetFormByNumericID(((pList->uiFlags & 0x80000000) ? &pList->kLocal : pList->pHeap)[i].iFormID);
+            TESForm* pChild = TESForm::GetFormByNumericID(((pmissing->uiFlags & 0x80000000) ? &pmissing->kLocal : pmissing->pHeap)[i].iFormID);
             TESObjectREFR* pChildRef;
             if (pChild && (pChildRef = pChild->IsReference()) != 0)
                 pChildRef->pExtraList->AddActivateRefChild(arspRef);
@@ -8980,12 +8980,12 @@ bool TESObjectCELL::AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D
   bool result = false;
   if (room) {
     if (room->GetMultiBound() && !apBoundRef->IsDeleted()) {
-      BSPortalGraph *graph = pLoadedData ? pLoadedData->spPortalGraph : 0;
-      if (!graph)
-        graph = (!(sCellFlags & 1) && pWorldSpace) ? TESWorldSpace_GetPortalGraph(pWorldSpace) : 0;
-      if (aMultipleRoomTest && ((PortalGraphData *)graph)->count &&
+      BSPortalGraph *pportalGraph = pLoadedData ? pLoadedData->spPortalGraph : 0;
+      if (!pportalGraph)
+        pportalGraph = (!(sCellFlags & 1) && pWorldSpace) ? TESWorldSpace_GetPortalGraph(pWorldSpace) : 0;
+      if (aMultipleRoomTest && ((PortalGraphData *)pportalGraph)->count &&
           apRef3D->m_pkParent != TESObjectCELL_DynamicNode(this)) {
-        MoveToAlwaysRender_TESObjectCELL_TESObjectREFR(this, apRef, apRef3D, graph);
+        MoveToAlwaysRender_TESObjectCELL_TESObjectREFR(this, apRef, apRef3D, pportalGraph);
         arFoundRoom = true;
         result = true;
       } else {
@@ -9001,7 +9001,7 @@ bool TESObjectCELL::AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D
           TESObjectREFR_SetMultiBoundRef(apRef, apBoundRef);
           if (aMultipleRoomTest && arFoundRoom &&
               apRef3D->m_pkParent != TESObjectCELL_DynamicNode(this)) {
-            MoveToAlwaysRender_TESObjectCELL_TESObjectREFR(this, apRef, apRef3D, graph);
+            MoveToAlwaysRender_TESObjectCELL_TESObjectREFR(this, apRef, apRef3D, pportalGraph);
             result = true;
           } else {
             BSMultiBoundRoom *mb = room->GetMultiBound();
@@ -9009,9 +9009,9 @@ bool TESObjectCELL::AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D
               BSMultiBoundRoom_AddOccluder(mb, ExtraDataList_GetOcclusionShape(apRef->spExtraList));
               result = true;
             } else {
-              bool ok = AttachToPortalInRoom(this, room.ptr, apRef, apRef3D, graph);
+              bool multiplePortals = AttachToPortalInRoom(this, room.ptr, apRef, apRef3D, pportalGraph);
               arFoundRoom = true;
-              result = !(aMultipleRoomTest && !ok);
+              result = !(aMultipleRoomTest && !multiplePortals);
             }
           }
         }
@@ -9219,14 +9219,14 @@ void TESObjectCELL::CreateLoadedData() {
     }
   }
   kSpinLock.Unlock();
-  for (unsigned i = 0; i < boundChildren.size; ++i) {
-    NiPointer<TESObjectREFR> child(boundChildren.Items()[i]);
+  for (unsigned ui = 0; ui < boundChildren.size; ++ui) {
+    NiPointer<TESObjectREFR> child(boundChildren.Items()[ui]);
     if (child.ptr) {
       TESObjectREFR *parent = TESObjectREFR_GetMultiBoundRef(child.ptr);
-      BSMultiBoundNode *childNode = TESObjectCELL_GetMultiBoundNode(this, MakeHandle(child.ptr));
+      BSMultiBoundNode *pnode = TESObjectCELL_GetMultiBoundNode(this, MakeHandle(child.ptr));
       BSMultiBoundNode *parentNode = TESObjectCELL_GetMultiBoundNode(this, MakeHandle(parent));
-      if (childNode != parentNode && childNode && parentNode)
-        parentNode->AttachChild(childNode, true);
+      if (pnode != parentNode && pnode && parentNode)
+        parentNode->AttachChild(pnode, true);
     }
   }
   if (!(sCellFlags & 1) && pWorldSpace) {
@@ -9373,36 +9373,36 @@ bhkWorld *TESObjectCELL::CreateWorld(NiPoint3 &arCenter,
   MemoryContext context(0x33);
   bool binterior = apCell && apCell->IsInterior();
   hknpWorldCinfo hkwInfo;
-  float broadPhaseSize = binterior ? fIntHavokWorldSizeSC : 147456.0f;
-  hkwInfo.setBroadPhaseSize(broadPhaseSize * fBS2HkScaleSC_TESObjectCELL);
+  float fbpSize = binterior ? fIntHavokWorldSizeSC : 147456.0f;
+  hkwInfo.setBroadPhaseSize(fbpSize * fBS2HkScaleSC_TESObjectCELL);
   hkwInfo.m_leavingBroadPhaseBehavior = 0;
-  bhkWorld *world;
+  bhkWorld *pworld;
   if (binterior) {
-    world = new bhkWorld(hkwInfo);
+    pworld = new bhkWorld(hkwInfo);
   } else {
     float width = static_cast<float>(static_cast<int>(iNumCellWorldExtents_uValue_str << 11)) *
                   fBS2HkScaleSC_TESObjectCELL;
     float border = fBS2HkScaleSC_TESObjectCELL * 63488.0f;
     hkVector4f worldSize(width, width, width);
     hkVector4f borderSize(border, border, border);
-    world = new bhkWorldM(hkwInfo, worldSize, borderSize);
+    pworld = new bhkWorldM(hkwInfo, worldSize, borderSize);
   }
-  hkSignal2_subscribe_FOCollisionListener(&hknpWorld_getEventSignal(world->spWorldNP.val(), hknpEventType::CONTACT_IMPULSE), BSTSingletonSDMBase_pinstanceS_FOCollisionListener,
+  hkSignal2_subscribe_FOCollisionListener(&hknpWorld_getEventSignal(pworld->spWorldNP.val(), hknpEventType::CONTACT_IMPULSE), BSTSingletonSDMBase_pinstanceS_FOCollisionListener,
                 &FOCollisionListener::OnContactImpulseEvent, "FOCollision");
-  FOIslandActivationListener_AddToWorld(world);
-  world->spWorldNP->m_modifierManager->addModifier(0x20000, BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier,
+  FOIslandActivationListener_AddToWorld(pworld);
+  pworld->spWorldNP->m_modifierManager->addModifier(0x20000, BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier,
                                                    hknpModifierManager::PRIORITY_LOWER);
-  world->spWorldNP->m_modifierManager->addModifier(0x8000000, BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier,
+  pworld->spWorldNP->m_modifierManager->addModifier(0x8000000, BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier,
                                                    hknpModifierManager::PRIORITY_LOWER);
-  world->spWorldNP->m_modifierManager->addModifier(2, BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier,
+  pworld->spWorldNP->m_modifierManager->addModifier(2, BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier,
                                                    hknpModifierManager::PRIORITY_LOWER);
-  world->AddTrapListener(new TESTrapListener);
-  BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->SubscribeToBodyRemoval(*world);
+  pworld->AddTrapListener(new TESTrapListener);
+  BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->SubscribeToBodyRemoval(*pworld);
   NiPoint3 havokOrigin(arCenter.x, arCenter.y, binterior ? arCenter.z : 0);
-  world->SetOrigin(havokOrigin);
-  world->dispatch->Update(world, 0);
-  world->bEnabled = !TES_bCollisionDisable;
-  return world;
+  pworld->SetOrigin(havokOrigin);
+  pworld->dispatch->Update(pworld, 0);
+  pworld->bEnabled = !TES_bCollisionDisable;
+  return pworld;
 }
 }   // namespace ns_TESObjectCELL_CreateWorld
 
@@ -10042,16 +10042,16 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
             if (iDelay > iMaxAnimatedRefDelayFrames.uValue.i || iDelay < iMinAnimatedRefDelayFrames.uValue.i)
                 iDelay = iDelay > iMaxAnimatedRefDelayFrames.uValue.i ? iMaxAnimatedRefDelayFrames.uValue.i : iMinAnimatedRefDelayFrames.uValue.i;
         }
-        bool bAnimated = spref->pLoadedData ? ((spref->pLoadedData->ucFlags >> 7) & 1) != 0 : false;
-        if (bAnimated || ShouldUpdateAnimatedRef(*spref, *pFadeNode)) {
+        bool bdynamic = spref->pLoadedData ? ((spref->pLoadedData->ucFlags >> 7) & 1) != 0 : false;
+        if (bdynamic || ShouldUpdateAnimatedRef(*spref, *pFadeNode)) {
             NiAVObject* p3d = spref->Get3D();
             if (iDelay > iMaxAnimatedRefPhysicsDelayFrames.uValue.i && p3d) {
                 BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)p3d);
-                int iFlags = pFlags ? pFlags->m_iValue & 2 : 0;
-                if (iFlags || spref->pExtraList->GetAttachRefChildren())
+                int havokFlag = pFlags ? pFlags->m_iValue & 2 : 0;
+                if (havokFlag || spref->pExtraList->GetAttachRefChildren())
                     iDelay = iMaxAnimatedRefPhysicsDelayFrames.uValue.i;
             }
-            if (!bAnimated && !ShouldUpdateFadeNode_TESObjectREFR_BSFadeNode(*spref, *pFadeNode))
+            if (!bdynamic && !ShouldUpdateFadeNode_TESObjectREFR_BSFadeNode(*spref, *pFadeNode))
                 pFadeNode = 0;
             unsigned int uiJob = AddJobData(arParams.fElapsedTime, aHandle, pFadeNode, false);
             arParams.pAnimJobList->AddJob(UpdateAnimationJob, (void*)(uintptr_t)uiJob, 0);
@@ -10173,10 +10173,10 @@ namespace CELLJobs
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(kData.hLight, spref);
         if (spref)
         {
-            TESObjectLIGH* pBase = spref->pObjectReference;
+            TESObjectLIGH* plight = spref->pObjectReference;
             REFR_LIGHT lightData;
-            if (pBase && spref->GetLight(lightData))
-                pBase->Update(lightData, spref, appTimer_fDelta);
+            if (plight && spref->GetLight(lightData))
+                plight->Update(lightData, spref, appTimer_fDelta);
         }
     }
 }
@@ -12933,9 +12933,9 @@ void BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Clear(BSTObj
     arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
         while (arena->pAvail != 0) {
-            BSTObjectArena<CollectedObjectData, BSTObjectArenaScrapAlloc, 64>::Page* pNext = arena->pAvail->pNext;
+            BSTObjectArena<CollectedObjectData, BSTObjectArenaScrapAlloc, 64>::Page* pnext = arena->pAvail->pNext;
             arena->Deallocate(arena->pAvail);
-            arena->pAvail = pNext;
+            arena->pAvail = pnext;
         }
     }
 }

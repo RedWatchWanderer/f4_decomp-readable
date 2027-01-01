@@ -212,20 +212,20 @@ protected:
 
 // src: PC_PDB_2019 0x1406d8ba0
 void BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext &arContext) const {
-  BGSProcedureFlightGrabExecState *pState = arContext.rExecState;
-  if (!RefrHandles::IsValid(pState->hTarget)) {
+  BGSProcedureFlightGrabExecState *rexecState = arContext.rExecState;
+  if (!RefrHandles::IsValid(rexecState->hTarget)) {
     TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_2(0, arContext.Data()));
     if (pTarget) {
       TargetContext targContext(*arContext.rParams->actor, arContext.rParams->package);
-      pState->hTarget = pTarget->GetTarget(targContext);
-      while (!RefrHandles::IsValid(pState->hTarget) && pTarget->HasNextTarget()) {
+      rexecState->hTarget = pTarget->GetTarget(targContext);
+      while (!RefrHandles::IsValid(rexecState->hTarget) && pTarget->HasNextTarget()) {
         pTarget->NextTarget();
-        pState->hTarget = pTarget->GetTarget(targContext);
+        rexecState->hTarget = pTarget->GetTarget(targContext);
       }
     }
   }
   NiPointer<TESObjectREFR> sptarget;
-  RefrHandles::GetSmartPointer(pState->hTarget, sptarget);
+  RefrHandles::GetSmartPointer(rexecState->hTarget, sptarget);
   if (!sptarget || sptarget->IsDisabled() ||
       (sptarget->IsDead(false) && arContext.rParams->actor->QLifeState() != 6))
     arContext.SetNodeFailed();
@@ -792,45 +792,45 @@ static __forceinline bool NeedsNewRequest(Actor* apActor, FlightGrabExecState& a
 // src: PC_PDB_2019 0x1406d8d40
 void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
 {
-    Actor* actor = arContext.rParams.pActor;
+    Actor* ractor = arContext.rParams.pActor;
     FlightGrabExecState& state = static_cast<FlightGrabExecState&>(arContext.rExecState);
-    if (!actor->pCurrentProcess)
+    if (!ractor->pCurrentProcess)
         return;
     UpdateExecState(arContext);
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(state.hTarget, sptarget);
     if (sptarget) {
-        if (actor->DoesFly()) {
+        if (ractor->DoesFly()) {
 
-    if (state.bStartFlight && actor->GetCombatGroup()) {
+    if (state.bStartFlight && ractor->GetCombatGroup()) {
         state.bStartFlight = false;
-        actor->StartFlight((FLY_STATE)FLY_STATE_CRUISING);
+        ractor->StartFlight((FLY_STATE)FLY_STATE_CRUISING);
         state.spRequest.reset();
     }
     if (state.bGrabbing) {
-        if (actor->GetFlyState() != 6) {
+        if (ractor->GetFlyState() != 6) {
             arContext.SetNodeSucceeded();
             state.bGrabbing = false;
             state.spRequest.reset();
         }
     } else {
-        uint32_t flyState = actor->GetFlyState();
+        uint32_t flyState = ractor->GetFlyState();
         if (flyState == 0 || flyState == 5) {
-            actor->StopFlying();
-        } else if (NeedsNewRequest(actor, state)) {
+            ractor->StopFlying();
+        } else if (NeedsNewRequest(ractor, state)) {
             MemoryContextScope context(0x4a);
             BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
-            BSTSmartPointer<PathingRequestFlyAction> sprequest(new PathingRequestFlyAction());
-            actor->BuildRequest(sprequest, actor->location, actor->GetParentCell(), actor->GetWorldspace(), -1.0f, 0, false);
-            sprequest->hActor = actor->GetHandle();
-            sprequest->eFlyActionType = 0x3b;
-            sprequest->hTarget = sptarget->GetHandle();
+            BSTSmartPointer<PathingRequestFlyAction> spflightGrabRequest(new PathingRequestFlyAction());
+            ractor->BuildRequest(spflightGrabRequest, ractor->location, ractor->GetParentCell(), ractor->GetWorldspace(), -1.0f, 0, false);
+            spflightGrabRequest->hActor = ractor->GetHandle();
+            spflightGrabRequest->eFlyActionType = 0x3b;
+            spflightGrabRequest->hTarget = sptarget->GetHandle();
 
             ProcedureParam* param = parameters.GetParam(1, arContext.rParams.pPackageData);
 
-            sprequest->bFlag190 = param ? param->GetFlag() : false;
-            if (actor->SetPathfindingGoal(sprequest))
-                state.spRequest = sprequest;
+            spflightGrabRequest->bFlag190 = param ? param->GetFlag() : false;
+            if (ractor->SetPathfindingGoal(spflightGrabRequest))
+                state.spRequest = spflightGrabRequest;
         }
     }
         }
@@ -1186,31 +1186,31 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
             FLY_STATE eFlyState = ractor->GetFlyState();
             if (eFlyState == 0 || eFlyState == 5)
                 ractor->SetFlyState((FLY_STATE)FLY_STATE_CRUISING);
-            bool bNewRequest = true;
+            bool bsubmitNewRequest = true;
             if (rExec.spRequest && rExec.spRequest->GetType() == PathingRequestFly_GetClassType()) {
                 BSTSmartPointer<MovementControllerNPC> spController;
                 spController = ractor->QMovementControllerNPC();
                 TESObjectREFR* pTargetRef = sptarget;
                 if (spController) {
-                    IMovementQueryPathingState* pAgent = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
-                    if (pAgent) {
+                    IMovementQueryPathingState* pqueryPathingState = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
+                    if (pqueryPathingState) {
                         BSTSmartPointer<BSPathingRequest> sprequest;
-                        pAgent->GetCurrentRequest(sprequest);
+                        pqueryPathingState->GetCurrentRequest(sprequest);
                         if (sprequest && rExec.spRequest == sprequest) {
-                            if (pAgent->GetRequestState(sprequest) == 1) {
-                                bNewRequest = false;
-                                Actor* pTarget = pTargetRef->cFormType == ACHR_ID ? static_cast<Actor*>(pTargetRef) : 0;
-                                if (pTarget)
-                                    pTarget->Kill(0, 0.0f, true, false);
+                            if (pqueryPathingState->GetRequestState(sprequest) == 1) {
+                                bsubmitNewRequest = false;
+                                Actor* ractor2 = pTargetRef->cFormType == ACHR_ID ? static_cast<Actor*>(pTargetRef) : 0;
+                                if (ractor2)
+                                    ractor2->Kill(0, 0.0f, true, false);
                                 arContext.SetNodeSucceeded();
                             } else {
-                                bNewRequest = pAgent->GetRequestResult(sprequest) == 1;
+                                bsubmitNewRequest = pqueryPathingState->GetRequestResult(sprequest) == 1;
                             }
                         }
                     }
                 }
             }
-            if (bNewRequest) {
+            if (bsubmitNewRequest) {
                 BSAutoMemoryContext memContext(0x4a);
                 BSTSmartPointer<PathingRequestFly> sprequest(new PathingRequestFly);
                 sprequest->hActor = ractor->GetHandle();

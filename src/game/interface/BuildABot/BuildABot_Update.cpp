@@ -226,10 +226,10 @@ void Update() {
     BuildABot_VATSHighlightUtils_fCurrentRemoveFade = fabsf(sinf((float)appTimer_uiLastTime * 0.001f * 5.0f));
     TESObjectREFR *robot = sprobot.m_pObject;
     if (robot) {
-      Actor *actor = AsActor(robot);
+      Actor *pact = AsActor(robot);
       if (!BuildABot_InitializedAnimation) {
-        if (IAnimationGraphManagerHolder_HasAnimationGraphManager(&AnimHolder(*robot)) && actor)
-          BuildABot_InitializeAnimation(*actor);
+        if (IAnimationGraphManagerHolder_HasAnimationGraphManager(&AnimHolder(*robot)) && pact)
+          BuildABot_InitializeAnimation(*pact);
       }
       if (!BuildABot_pModRootNode) {
         if (Get3D(robot)) {
@@ -239,17 +239,17 @@ void Update() {
           }
         }
       }
-      Actor_UpdateMagic(actor, 0.0f);
+      Actor_UpdateMagic(pact, 0.0f);
       if (BuildABot_bQueueAnimInit) {
-        if (AIProcess_AreInitialSubGraphsLoaded(actor->pCurrentProcess, *actor, IO_TASK_PRIORITY_INVALID)) {
+        if (AIProcess_AreInitialSubGraphsLoaded(pact->pCurrentProcess, *pact, IO_TASK_PRIORITY_INVALID)) {
           ChangeRegistrationForTransformDelta moveRegisterFunctor;
-          moveRegisterFunctor.rActor = actor;
+          moveRegisterFunctor.rActor = pact;
           moveRegisterFunctor.bRegisterScene = true;
           VisithkbGraphFunctor hkbgraphVisitor;
           hkbgraphVisitor.rFunctor = &moveRegisterFunctor;
           {
             AnimGraphManagerPtr spmanager;
-            if (GetAnimationGraphManager(&AnimHolder(*actor), spmanager))
+            if (GetAnimationGraphManager(&AnimHolder(*pact), spmanager))
               BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(spmanager.pPtr, hkbgraphVisitor);
           }
           robot = sprobot.m_pObject;
@@ -259,7 +259,7 @@ void Update() {
           } else {
             BSAnimationUpdateData updateData(appTimer_fDelta);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(&AnimHolder(*robot), updateData);
-            BuildABot_InitializeToIdleAnimation(*actor, true);
+            BuildABot_InitializeToIdleAnimation(*pact, true);
             BSAnimationUpdateData updateDataTest(0.0f);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(&AnimHolder(*robot), updateDataTest);
           }
@@ -279,8 +279,8 @@ void Update() {
       BSAnimationUpdateData upd(appTimer_fDelta);
       IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(&AnimHolder(*robot), upd);
       Update3DPosition(robot, true);
-      if (actor->pCurrentProcess) {
-        if (AIProcess_GetAll3DUpdateFlags(actor->pCurrentProcess) == 0 && BuildABot_pCurrentModNode) {
+      if (pact->pCurrentProcess) {
+        if (AIProcess_GetAll3DUpdateFlags(pact->pCurrentProcess) == 0 && BuildABot_pCurrentModNode) {
           if (BuildABot_bPhantomMod)
             ImageSpaceEffectVatsTarget_SetOverrideColor(0.5f, 1.0f, 0.5f);
           else
@@ -293,11 +293,11 @@ void Update() {
         } else if (!BuildABot_pCurrentModNode) {
           BuildABot_VATSHighlightUtils_ClearHighlightedMod();
         }
-        AIProcess_Update3dModel(actor->pCurrentProcess, actor, false);
+        AIProcess_Update3dModel(pact->pCurrentProcess, pact, false);
       }
-      if (Get3D(actor)) {
-        if (1.0f > Get3D(actor)->fFadeAmount)
-          Get3D(actor)->fFadeAmount = 1.0f;
+      if (Get3D(pact)) {
+        if (1.0f > Get3D(pact)->fFadeAmount)
+          Get3D(pact)->fFadeAmount = 1.0f;
       }
     }
   }

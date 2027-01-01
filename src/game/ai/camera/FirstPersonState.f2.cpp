@@ -282,17 +282,17 @@ void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
     const float velocity = (current - fPrevPitchOffsetMult) / fframeDelta;
     fPrevPitchOffsetMult = current;
 
-    float acceleration;
-    float maxSpeed;
+    float faccel;
+    float fmaxSpeed;
     if (afTarget == 1.0f) {
-        acceleration = f1stPitchOffsetMultOffAccel_G.uValue.f;
-        maxSpeed = f1stPitchOffsetMultOffMaxSpeed_G.uValue.f;
+        faccel = f1stPitchOffsetMultOffAccel_G.uValue.f;
+        fmaxSpeed = f1stPitchOffsetMultOffMaxSpeed_G.uValue.f;
     } else {
-        acceleration = f1stPitchOffsetMultOnAccel_G.uValue.f;
-        maxSpeed = f1stPitchOffsetMultOnMaxSpeed_G.uValue.f;
+        faccel = f1stPitchOffsetMultOnAccel_G.uValue.f;
+        fmaxSpeed = f1stPitchOffsetMultOnMaxSpeed_G.uValue.f;
     }
-    fCurrPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, fframeDelta, acceleration,
-                                                        maxSpeed, afTarget * 0.01f, maxSpeed * 0.01f);
+    fCurrPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, fframeDelta, faccel,
+                                                        fmaxSpeed, afTarget * 0.01f, fmaxSpeed * 0.01f);
     const float minimum = f1stPitchOffsetTarget_G.uValue.f * 0.99f;
     if (fCurrPitchOffsetMult > 1.01f)
         fCurrPitchOffsetMult = 1.01f;
@@ -336,12 +336,12 @@ void IAnimationGraphManagerHolder_SetGraphVariable_float(void* holder, void* var
 void UpdateHeading(FirstPersonState* tracker)
 {
     if (tracker->p1stPersonCameraObj && tracker->fSittingPitch == 0.0f) {
-        float y = 0.0f;
+        float fpitch = 0.0f;
         float funused = 0.0f;
         float funused2 = 0.0f;
-        NiMatrix3_ToEulerAnglesZXY(tracker->p1stPersonCameraObj->localRotate, &funused2, &y, &funused);
-        y += Actor_GetLooking(pPlayer_2);
-        tracker->fTargetPitchOffset = -(y * tracker->fCurrPitchOffsetMult * RAD_TO_DEG_FirstPersonState);
+        NiMatrix3_ToEulerAnglesZXY(tracker->p1stPersonCameraObj->localRotate, &funused2, &fpitch, &funused);
+        fpitch += Actor_GetLooking(pPlayer_2);
+        tracker->fTargetPitchOffset = -(fpitch * tracker->fCurrPitchOffsetMult * RAD_TO_DEG_FirstPersonState);
         FirstPersonState_CalculatePitchOffsetChaseValue(tracker);
         IAnimationGraphManagerHolder_SetGraphVariable_float(pPlayer_2->animGraphHolder, strPitchOffset, tracker->fCurrentPitchOffset);
     }

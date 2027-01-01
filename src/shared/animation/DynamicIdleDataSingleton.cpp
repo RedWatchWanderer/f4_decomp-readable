@@ -374,9 +374,9 @@ extern uint32_t BSFixedString_QLength(void*);
 
 char* DynamicIdleDataSingleton_GetDefaultFlavor(const char* apSymbolReplace)
 {
-    size_t len = strlen(apSymbolReplace);
+    size_t istrLen = strlen(apSymbolReplace);
     uint32_t idx = BSFixedString_QLength(&FlavorArchetypeSymbolSC);
-    if (idx < len) {
+    if (idx < istrLen) {
         size_t pos = BSFixedString_QLength(&FlavorArchetypeSymbolSC);
         if (apSymbolReplace[pos] == '\\')
             return &DefaultArchetypePathDefaultSC;
@@ -813,9 +813,9 @@ struct BSTArray_DynamicIdleDataSingletonHelper_FileInfo
 
 int Find_DynamicIdleDataSingletonHelper_FileInfo_ArrayEqualFunctor(BSTArray_DynamicIdleDataSingletonHelper_FileInfo* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
-    for (; aiStartIndex < count; ++aiStartIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
@@ -1136,16 +1136,16 @@ bool BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton(BSTScatterTableKernel*
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1724,14 +1724,14 @@ struct BSStringT_char_260_FixedLengthMemoryManagementPol {
 BSStringT_char_260_FixedLengthMemoryManagementPol& BSStringT_char_260_FixedLengthMemoryManagementPol::Append(const char* apString) {
     if (apString) {
         size_t addLen = strlen(apString);
-        size_t newLen = static_cast<size_t>(Length()) + addLen;
+        size_t uitotalLen = static_cast<size_t>(Length()) + addLen;
         size_t maxLen = sMaxLen;
-        if (newLen >= maxLen) {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, pString, newLen);
+        if (uitotalLen >= maxLen) {
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, pString, uitotalLen);
             maxLen = sMaxLen;
             size_t cap = maxLen - 1;
-            newLen = (newLen < cap) ? newLen : cap;
-            addLen = newLen - Length();
+            uitotalLen = (uitotalLen < cap) ? uitotalLen : cap;
+            addLen = uitotalLen - Length();
         }
         if (pString) {
             uint32_t curLen = Length();
@@ -1743,8 +1743,8 @@ BSStringT_char_260_FixedLengthMemoryManagementPol& BSStringT_char_260_FixedLengt
             } else {
                 memcpy_s(dst, dstSize, apString, addLen);
             }
-            pString[newLen] = 0;
-            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pString[uitotalLen] = 0;
+            sLen = static_cast<uint16_t>(uitotalLen <= 0xffff ? uitotalLen : 0xffff);
         } else {
             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, apString, 0);
         }
@@ -1935,13 +1935,13 @@ uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSinglet
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(self) + 0x18, &functor, self->uiAllocSize, 8);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(self) + 0x18, &functor, self->uiAllocSize, 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    char* elem = reinterpret_cast<char*>(self->pBuffer) + static_cast<uint64_t>(idx) * 8;
+    char* elem = reinterpret_cast<char*>(self->pBuffer) + static_cast<uint64_t>(iindex) * 8;
     if (elem) {
         BSFixedString_ctor_3(elem, amValue);
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton
 
@@ -2285,9 +2285,9 @@ void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Clear(bool abF
     ppTail = &pHead;
     if (abFreeMemory) {
         while (this->pAvail) {
-            Page* next = this->pAvail->pNext;
+            Page* pnext = this->pAvail->pNext;
             this->Deallocate(this->pAvail);
-            this->pAvail = next;
+            this->pAvail = pnext;
         }
     }
 }
@@ -2385,24 +2385,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_DynamicIdleDataSingleton_2
 
@@ -2893,24 +2893,24 @@ void BSTScatterTableBase_Rehash_DynamicIdleDataSingletonHelper(unsigned char* ta
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -3050,7 +3050,7 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast(void* self, uint32_
         reinterpret_cast<BSTArrayHeapAllocator*>(object + 0x08);
 
     uint32_t remaining = array->size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
+    uint32_t iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     uint64_t* item = static_cast<uint64_t*>(allocator->data) + aiIndex;
 
     if (aiHowMany) {
@@ -3061,8 +3061,8 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast(void* self, uint32_
         } while (--pending);
     }
 
-    array->MoveItems(allocator->data, aiIndex, array->size - moveCount,
-                     moveCount, sizeof(uint64_t));
+    array->MoveItems(allocator->data, aiIndex, array->size - iitemsToMove,
+                     iitemsToMove, sizeof(uint64_t));
     array->size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_uint

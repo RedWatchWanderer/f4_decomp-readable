@@ -548,9 +548,9 @@ void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int a
             reference.Release();
         }
 
-        const BGSInventoryItem::Stack* stack = pitem->GetStackAt(auiStackID);
-        if (stack) {
-            const unsigned char equipState = abForceEquip ? 0 : stack->GetEquipState();
+        const BGSInventoryItem::Stack* pwornStack = pitem->GetStackAt(auiStackID);
+        if (pwornStack) {
+            const unsigned char equipState = abForceEquip ? 0 : pwornStack->GetEquipState();
             if (!abForceEquip && (equipState & 1) && !IsDead(false))
                 goto updateInventoryWeight;
 

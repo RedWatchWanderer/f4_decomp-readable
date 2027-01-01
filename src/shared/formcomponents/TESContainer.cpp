@@ -185,12 +185,12 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
+    uint32_t tempint;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    outputValue1 = value101;
+    tempint = value101;
     const uint64_t callResult291 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
-    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult291);
-    const uint32_t value471 = outputValue1;
+    TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult291);
+    const uint32_t value471 = tempint;
     const uint64_t callResult511 = TESForm_GetFormByNumericID(value471);
     const uint64_t callResult831 = RTDynamicCast(callResult511, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
@@ -391,11 +391,11 @@ void TESContainer::InitComponent(void* apOwner)
 
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
-        ContainerObject* item = pContainerObjectsA[i];
-        if (item != nullptr)
+        ContainerObject* pobj = pContainerObjectsA[i];
+        if (pobj != nullptr)
         {
-            ContainerObject_InitItem(item, apOwner);
-            if (item->pObj != nullptr)
+            ContainerObject_InitItem(pobj, apOwner);
+            if (pobj->pObj != nullptr)
                 continue;
         }
 
@@ -412,9 +412,9 @@ void TESContainer::InitComponent(void* apOwner)
         --uiNumContainerObjects;
         --i;
 
-        if (item != nullptr)
+        if (pobj != nullptr)
         {
-            void* extra = item->pItemExtra;
+            void* extra = pobj->pItemExtra;
             if (extra != nullptr)
             {
                 ContainerItemExtra_dtor(extra);
@@ -424,7 +424,7 @@ void TESContainer::InitComponent(void* apOwner)
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, item, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pobj, 0);
         }
     }
 
@@ -692,29 +692,29 @@ int8_t TESContainer::TESContainer_Compare(ContainerObject* obj1, ContainerObject
         return 0;
     int8_t returnVal = 1;
     uint8_t type1 = obj1->pObj->cFormType;
-    uint8_t secondType = obj2->pObj->cFormType;
+    uint8_t type2 = obj2->pObj->cFormType;
     switch (type1)
     {
     default:
-        if (secondType == 0x1d || secondType == 0x2b || secondType == 0x2c || secondType > type1)
+        if (type2 == 0x1d || type2 == 0x2b || type2 == 0x2c || type2 > type1)
             returnVal = -1;
-        else if (secondType == type1)
+        else if (type2 == type1)
             returnVal = 0;
         break;
     case 0x1d:
-        if (secondType == 0x2b || secondType == 0x2c)
+        if (type2 == 0x2b || type2 == 0x2c)
             returnVal = -1;
         break;
     case 0x2b:
-        switch (secondType)
+        switch (type2)
         {
         case 0x2b:
             {
-                int firstPriority = obj1->pObj->sortPriority;
-                int secondPriority = obj2->pObj->sortPriority;
-                if (secondPriority > firstPriority)
+                int wtype1 = obj1->pObj->sortPriority;
+                int wtype2 = obj2->pObj->sortPriority;
+                if (wtype2 > wtype1)
                     returnVal = -1;
-                else if (secondPriority == firstPriority)
+                else if (wtype2 == wtype1)
                     returnVal = 0;
             }
             break;
@@ -1153,14 +1153,14 @@ struct ScrapArray {
 uint32_t BSTArray_ContainerObject_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *element;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x14014f980  bscore/BSTArray.inl:731

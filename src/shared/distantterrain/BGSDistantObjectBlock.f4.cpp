@@ -435,9 +435,9 @@ BGSDistantObjectBlock::BGSDistantObjectBlock(BGSTerrainNode* apNode, BSStream& a
         spNode = (NiNode*)arLoadedStream.GetObjectAt(0);
     uint32_t uiCount = (arLoadedStream.GetObjectCount() - 1) / 2;
     for (uint32_t i = 1; i <= uiCount; i += 2) {
-        NiPointer<BSTriShape> spShape = (BSTriShape*)arLoadedStream.GetObjectAt(i);
-        NiPointer<BSDistantObjectInstanceDataBlock> spBlock = (BSDistantObjectInstanceDataBlock*)arLoadedStream.GetObjectAt(i + 1);
-        pInstanceGroups.Add(BSDistantObjectInstanceRenderer::QInstance().AddBlock(spShape, spBlock));
+        NiPointer<BSTriShape> spgeom = (BSTriShape*)arLoadedStream.GetObjectAt(i);
+        NiPointer<BSDistantObjectInstanceDataBlock> spinstdata = (BSDistantObjectInstanceDataBlock*)arLoadedStream.GetObjectAt(i + 1);
+        pInstanceGroups.Add(BSDistantObjectInstanceRenderer::QInstance().AddBlock(spgeom, spinstdata));
         ++uiTotalAdds;
     }
 }
@@ -895,26 +895,26 @@ void BGSDistantObjectBlock::UpdateToggles()
     unsigned int count = root->GetChildCount();
     if (count) {
         do {
-            BSSubIndexTriShape* mesh;
+            BSSubIndexTriShape* pmesh;
             if (i < count) {
                 const NiAVObject* object = root->GetAt(i);
-                mesh = object->AsNode()->GetAt(0)->AsSubIndexTriShape();
+                pmesh = object->AsNode()->GetAt(0)->AsSubIndexTriShape();
             } else {
-                mesh = 0;
+                pmesh = 0;
             }
-            NiExtraData* extra = mesh->GetExtraData(BSFixedString("ToggleRefID"));
+            NiExtraData* extra = pmesh->GetExtraData(BSFixedString("ToggleRefID"));
             if (extra) {
-                const unsigned int formID = static_cast<NiIntegerExtraData*>(extra)->GetValue();
-                TESForm* pform = TESForm::GetFormByNumericID(formID);
+                const unsigned int id = static_cast<NiIntegerExtraData*>(extra)->GetValue();
+                TESForm* pform = TESForm::GetFormByNumericID(id);
                 if (pform) {
                     if (pform->GetFormType() == REFR_ID) {
                         const bool disabled = pform->IsDisabled();
-                        mesh->SetAppCulled(disabled);
+                        pmesh->SetAppCulled(disabled);
                     } else {
-                        BSCoreMessage::Assert("LOD toggle parent %x is invalid. Regenerate object LOD.", formID);
+                        BSCoreMessage::Assert("LOD toggle parent %x is invalid. Regenerate object LOD.", id);
                     }
                 } else {
-                    BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", formID);
+                    BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
                 }
             }
             root = spNode.get();
@@ -1838,26 +1838,26 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1407ad1e0
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
-            if (pReq) {
-                pResult = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, arArgsResult);
-                if (pReq == pLowest) {
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
+            if (preq) {
+                pentry = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, preq, arArgsResult);
+                if (preq == pLowest) {
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
-                    if (pReq->GetRight()) {
-                        next = pReq->pRight;
+                    if (preq->GetRight()) {
+                        next = preq->pRight;
                         while (next->HasLeft()) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = pReq->GetParent();
+                        StreamRequest* parent = preq->GetParent();
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
@@ -1869,20 +1869,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -2057,15 +2057,15 @@ bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool
 {
     CArgs cargs;
     Entry_t* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = pentry != 0;
-    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+    bool bresult = pentry != 0;
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
         while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
             if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
                 break;
             }
         }
     }
-    return popped;
+    return bresult;
 }
 
 template bool BSResource::EntryDBBase<
@@ -2169,19 +2169,19 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pentry = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, arArgsResult);
-                if (pReq == pLowest) {
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, preq, arArgsResult);
+                if (preq == pLowest) {
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
-                    if (pReq->GetRight()) {
-                        next = pReq->pRight;
+                    if (preq->GetRight()) {
+                        next = preq->pRight;
                         while (next->HasLeft()) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = pReq->GetParent();
+                        StreamRequest* parent = preq->GetParent();
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
@@ -2193,14 +2193,14 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
     } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead));

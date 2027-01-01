@@ -382,12 +382,12 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
     ENUM_FORM_ID eType = arRef.pObjectReference->GetFormType();
     if (eType != kFORM_FLOR && eType != kFORM_TREE)
         return;
-    NiNode *pNode = apRef3D->IsNode();
-    if (!pNode)
+    NiNode *pnode = apRef3D->IsNode();
+    if (!pnode)
         return;
     NiSwitchNode *pSwitch = 0;
-    if (pNode->usSize > 0) {
-        NiAVObject *pobj = pNode->ppChildren[0];
+    if (pnode->usSize > 0) {
+        NiAVObject *pobj = pnode->ppChildren[0];
         if (pobj && pobj->GetRTTI() == &NiSwitchNode_ms_RTTI)
             pSwitch = static_cast<NiSwitchNode *>(pobj);
     }
@@ -417,7 +417,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
         }
     } else {
         alphaset.bEmpty = (arRef.iFormFlags >> 13) & 1;
-        BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(pNode, alphaset);
+        BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(pnode, alphaset);
     }
 }
 }   // namespace ns_TESProduceForm_UpdateProduce3D
@@ -1266,23 +1266,23 @@ public:
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (apAVObject->IsLight()) {
             apAVObject->SetAppCulled(true);
         }
-        NiNode* node = apAVObject->IsNode();
-        if (node) {
-            uint32_t icount = node->m_kChildren.GetSize();
+        NiNode* pnode = apAVObject->IsNode();
+        if (pnode) {
+            uint32_t icount = pnode->m_kChildren.GetSize();
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1) {
+                if (econtrol == 1) {
                     break;
                 }
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(node->m_kChildren.GetAt(i), visitor);
+                econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(pnode->m_kChildren.GetAt(i), visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_1649b116
 
@@ -1358,20 +1358,20 @@ struct NiAVObject {
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (apAVObject->IsLight()) {
             apAVObject->SetAppCulled(nullptr);
         }
-        Node* node = apAVObject->IsNode();
-        if (node) {
-            uint32_t icount = node->children.esize;
-            for (uint32_t i = 0; i < icount && result != 1; ++i) {
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(node->children.data[i], visitor);
+        Node* pnode = apAVObject->IsNode();
+        if (pnode) {
+            uint32_t icount = pnode->children.esize;
+            for (uint32_t i = 0; i < icount && econtrol != 1; ++i) {
+                econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(pnode->children.data[i], visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a
 
@@ -1444,12 +1444,12 @@ template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVO
         }
         else
         {
-            NiNode* pNode = apAVObject->IsNode();
-            if (pNode)
+            NiNode* pnode = apAVObject->IsNode();
+            if (pnode)
             {
-                unsigned int icount = pNode->m_kChildren.GetSize();
+                unsigned int icount = pnode->m_kChildren.GetSize();
                 for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
-                    econtrol = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
+                    econtrol = TraverseScenegraphGeometries(pnode->m_kChildren.GetAt(i), visitor);
             }
         }
     }
@@ -1900,15 +1900,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_TESHarvestEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140163cb0  bscore/BSTArray.inl:584
@@ -1924,11 +1924,11 @@ struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BST
 uint32_t BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkPickRefStateChangedEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPickRefStateChangedEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPickRefStateChangedEvent**>(data)[index]) BSTEventSinkPickRefStateChangedEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPickRefStateChangedEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkPickRefStateChangedEvent**>(data)[iindex]) BSTEventSinkPickRefStateChangedEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add
 

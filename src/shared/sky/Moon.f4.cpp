@@ -287,16 +287,16 @@ void Moon::RecreateGeometry() {
     NiGeometryData::TPtrAllocation<NiColorA> colorAllocShadow = NiGeometryData::AllocateColors(4, 4, true);
     NiGeometryData::TPtrAllocation<NiPoint2> textureAllocShadow = NiGeometryData::AllocateTextures(4, 4, true);
     NiPoint3 *vMoon = vertexAllocMoon.Ptr;
-    float s = static_cast<float>(iSize);
+    float fsize = static_cast<float>(iSize);
     NiPoint3 *vShadow = vertexAllocShadow.Ptr;
-    vMoon[0] = NiPoint3(s * -1.0f, s, 0.0f);
-    vMoon[1] = NiPoint3(s * -1.0f, s * -1.0f, 0.0f);
-    vMoon[2] = NiPoint3(s, s, 0.0f);
-    vMoon[3] = NiPoint3(s, s * -1.0f, 0.0f);
-    vShadow[0] = NiPoint3(s * -1.0f, s, 0.0f);
-    vShadow[1] = NiPoint3(s * -1.0f, s * -1.0f, 0.0f);
-    vShadow[2] = NiPoint3(s, s, 0.0f);
-    vShadow[3] = NiPoint3(s, s * -1.0f, 0.0f);
+    vMoon[0] = NiPoint3(fsize * -1.0f, fsize, 0.0f);
+    vMoon[1] = NiPoint3(fsize * -1.0f, fsize * -1.0f, 0.0f);
+    vMoon[2] = NiPoint3(fsize, fsize, 0.0f);
+    vMoon[3] = NiPoint3(fsize, fsize * -1.0f, 0.0f);
+    vShadow[0] = NiPoint3(fsize * -1.0f, fsize, 0.0f);
+    vShadow[1] = NiPoint3(fsize * -1.0f, fsize * -1.0f, 0.0f);
+    vShadow[2] = NiPoint3(fsize, fsize, 0.0f);
+    vShadow[3] = NiPoint3(fsize, fsize * -1.0f, 0.0f);
     const auto tMoon = textureAllocMoon;
     const auto tShadow = textureAllocShadow;
     tMoon.Ptr[0] = NiPoint2(0.0f, 0.0f);
@@ -314,21 +314,21 @@ void Moon::RecreateGeometry() {
 
     for (int i = 0; i < 4; ++i)
         shadowColors[i] = NiColorA(1.0f, 0.0f, 0.0f, 1.0f);
-    unsigned short *moonIdx = (unsigned short *)NiMalloc(12);
-    unsigned short *shadowIdx = (unsigned short *)NiMalloc(12);
-    moonIdx[0] = 0;
-    moonIdx[1] = 1;
-    moonIdx[2] = 2;
-    moonIdx[3] = 2;
-    moonIdx[4] = 1;
-    moonIdx[5] = 3;
-    shadowIdx[0] = 0;
-    shadowIdx[1] = 1;
-    shadowIdx[2] = 2;
-    shadowIdx[3] = 2;
-    shadowIdx[4] = 1;
-    shadowIdx[5] = 3;
-    spMoonMesh = BSGraphics::Utility::CreateTriShape(2, moonIdx, 4, vertexAllocMoon.Ptr, textureAllocMoon.Ptr, 0, 0,
+    unsigned short *sVertOrderMoon = (unsigned short *)NiMalloc(12);
+    unsigned short *sVertOrderShadow = (unsigned short *)NiMalloc(12);
+    sVertOrderMoon[0] = 0;
+    sVertOrderMoon[1] = 1;
+    sVertOrderMoon[2] = 2;
+    sVertOrderMoon[3] = 2;
+    sVertOrderMoon[4] = 1;
+    sVertOrderMoon[5] = 3;
+    sVertOrderShadow[0] = 0;
+    sVertOrderShadow[1] = 1;
+    sVertOrderShadow[2] = 2;
+    sVertOrderShadow[3] = 2;
+    sVertOrderShadow[4] = 1;
+    sVertOrderShadow[5] = 3;
+    spMoonMesh = BSGraphics::Utility::CreateTriShape(2, sVertOrderMoon, 4, vertexAllocMoon.Ptr, textureAllocMoon.Ptr, 0, 0,
                                                      0, 0, colorAllocMoon.Ptr, 0, 0, 0, 0, 0, false);
     spMoonMesh->flags |= 2;
     void *mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
@@ -339,7 +339,7 @@ void Moon::RecreateGeometry() {
     mesh->spShaderProperty = prop;
 
     spShadowMesh =
-        BSGraphics::Utility::CreateTriShape(2, shadowIdx, 4, vertexAllocShadow.Ptr, textureAllocShadow.Ptr, 0, 0, 0,
+        BSGraphics::Utility::CreateTriShape(2, sVertOrderShadow, 4, vertexAllocShadow.Ptr, textureAllocShadow.Ptr, 0, 0, 0,
                                             0, colorAllocShadow.Ptr, 0, 0, 0, 0, 0, false);
     spShadowMesh->flags |= 2;
     mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
@@ -363,10 +363,10 @@ void Moon::RecreateGeometry() {
         BSShaderProperty *sp = spShadowMesh->spShaderProperty;
         NiPointer<NiTexture> spTex(0);
         BSShaderManager::GetTexture("Textures\\Sky\\MoonShadow.dds", true, spTex, false, false, false);
-        NiTexture *tex = spTex;
-        if (tex)
-            sp->spTexture = tex;
-        spShadowMesh->SetHasTexture(tex != 0);
+        NiTexture *ptex = spTex;
+        if (ptex)
+            sp->spTexture = ptex;
+        spShadowMesh->SetHasTexture(ptex != 0);
         eUpdateMoonTexture = US_INITIALIZE;
     }
     spMoonNode->DetachAllChildren();

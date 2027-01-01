@@ -81,12 +81,12 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
         return;
     unsigned uiflags = 0;
     for (const InputEvent *event = apQueueHead; event; event = event->next) {
-        const ButtonEvent *button =
+        const ButtonEvent *pbuttonEvent =
             event->eventType == INPUT_EVENT_TYPE_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
-        if (button && button->value != 0.0f && button->heldDownSecs >= 0.0f &&
-            button->device == INPUT_DEVICE_KEYBOARD) {
+        if (pbuttonEvent && pbuttonEvent->value != 0.0f && pbuttonEvent->heldDownSecs >= 0.0f &&
+            pbuttonEvent->device == INPUT_DEVICE_KEYBOARD) {
             // Q14: Binding the converted key by reference keeps the scan on the incoming queue pointer.
-            const unsigned &key = button->iIDCode;
+            const unsigned &key = pbuttonEvent->iIDCode;
             switch (key) {
                 case LeftShift:
                     uiflags |= 1;
@@ -101,10 +101,10 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
         }
     }
     for (const InputEvent *event = apQueueHead; event; event = event->next) {
-        const ButtonEvent *button =
+        const ButtonEvent *pbuttonEvent =
             event->eventType == INPUT_EVENT_TYPE_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
-        if (button) {
-            int idCode = button->iIDCode;
+        if (pbuttonEvent) {
+            int idCode = pbuttonEvent->iIDCode;
             unsigned index = (unsigned)-1;
             for (unsigned i = 0; i < ConsoleHotkeyArray_2.size && index == (unsigned)-1; ++i) {
                 const ConsoleHotkey &hotkey = static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray_2.data)[i];
@@ -112,7 +112,7 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
                     index = i;
             }
             if (index != (unsigned)-1) {
-                if (button->value != 0.0f && button->heldDownSecs == 0.0f) {
+                if (pbuttonEvent->value != 0.0f && pbuttonEvent->heldDownSecs == 0.0f) {
                     const char *command =
                         static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray_2.data)[index].command.text;
                     Console::ExecuteCommand(command ? command : "");

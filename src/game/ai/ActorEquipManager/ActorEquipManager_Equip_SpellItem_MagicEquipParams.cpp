@@ -205,8 +205,8 @@ template <>
 bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
                               MagicEquipParams &arParams) {
   bool ballowEquip = true;
-  BGSEquipType *equipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
-  const BGSEquipSlot *pequipSlot = equipType ? equipType->GetEquipSlot(0) : 0;
+  BGSEquipType *pequipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
+  const BGSEquipSlot *pequipSlot = pequipType ? pequipType->GetEquipSlot(0) : 0;
   AIProcess *pproc = apEquipper->pCurrentProcess;
   if (pequipSlot && !apEquipper->pRace->IgnoresLimbDamage()) {
     if (arParams.pEquipSlot)
@@ -258,13 +258,13 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
         if (apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->TestFlag(2)) {
           if (pequipSlot->ParentSlotA.size > 1) {
             pPlayer_2->ClearLastOneHandItems();
-            for (EquippedItem &item : prevItemArray)
-              pPlayer_2->AddLastOneHandItem(item);
+            for (EquippedItem &lastOneHandItem : prevItemArray)
+              pPlayer_2->AddLastOneHandItem(lastOneHandItem);
           } else {
             for (unsigned int i = 0; i < pPlayer_2->LastOneHandItemArray.size; ++i) {
-              const EquippedItem &item = PlayerCharacter_GetLastOneHandItem(pPlayer_2, i);
-              if (item.pEquipSlot != pequipSlot)
-                BSTArray_EquippedItem_BSScrapArrayAllocator_Add(&restoreItemArray, item);
+              const EquippedItem &lastOneHandItem = PlayerCharacter_GetLastOneHandItem(pPlayer_2, i);
+              if (lastOneHandItem.pEquipSlot != pequipSlot)
+                BSTArray_EquippedItem_BSScrapArrayAllocator_Add(&restoreItemArray, lastOneHandItem);
             }
             pPlayer_2->ClearLastOneHandItems();
           }

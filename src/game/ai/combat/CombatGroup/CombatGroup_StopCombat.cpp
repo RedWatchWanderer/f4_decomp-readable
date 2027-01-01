@@ -184,9 +184,9 @@ void CombatGroup::StopCombat()
     {
         tempMemberArray.Add(ActorHandle(static_cast<const CombatMember*>(MemberArray.QBuffer())[uiIndex].hActor));
     }
-    for (uint32_t uiIndex = 0; uiIndex < tempMemberArray.size; ++uiIndex)
+    for (uint32_t i = 0; i < tempMemberArray.size; ++i)
     {
-        CombatHandlePtr<Actor> spmember(tempMemberArray[uiIndex]);
+        CombatHandlePtr<Actor> spmember(tempMemberArray[i]);
         if (spmember)
         {
             ::StopCombat(spmember);

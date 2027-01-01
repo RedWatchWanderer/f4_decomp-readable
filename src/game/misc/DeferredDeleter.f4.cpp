@@ -200,8 +200,8 @@ void DDQueueCollection::SendQueueUpdates()
 	{
 		for (QueueIter it = QueuesToPumpA.begin(), e = QueuesToPumpA.end(); it != e; ++it)
 		{
-			IGCQueue* q = *it;
-			StatusSource.Notify(DeferredDeleter::QueueStatusEvent(BSFixedString(q->GetName()), q->GetA(), q->GetB()));
+			IGCQueue* pcurQueue = *it;
+			StatusSource.Notify(DeferredDeleter::QueueStatusEvent(BSFixedString(pcurQueue->GetName()), pcurQueue->GetA(), pcurQueue->GetB()));
 		}
 	}
 }
@@ -2504,10 +2504,10 @@ template <class T, unsigned int Capacity>
 bool QueueWithOverflow<T, Capacity>::Pop(T& arItem)
 {
     bool result = false;
-    T* item = ItemQueue_Queued.Next();
-    if (item) {
-        arItem = *item;
-        ItemQueue_Free.Add(item);
+    T* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        ItemQueue_Free.Add(pallocatedItem);
         result = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -2711,10 +2711,10 @@ template <class T, unsigned int Capacity>
 bool QueueWithOverflow<T, Capacity>::Pop(T& arItem)
 {
     bool result = false;
-    T* item = ItemQueue_Queued.Next();
-    if (item) {
-        arItem = *item;
-        ItemQueue_Free.Add(item);
+    T* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        ItemQueue_Free.Add(pallocatedItem);
         result = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -2826,11 +2826,11 @@ template <>
 bool TargetQueue::Pop(MovieResource& arItem)
 {
     bool bPopped = false;
-    MovieResource* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = MovieResource();
-        ItemQueue_Free.Add(pItem);
+    MovieResource* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = MovieResource();
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -2940,11 +2940,11 @@ template <>
 bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arItem)
 {
     bool bPopped = false;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
-        ItemQueue_Free.Add(pItem);
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -3054,11 +3054,11 @@ template <>
 bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arItem)
 {
     bool bPopped = false;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
-        ItemQueue_Free.Add(pItem);
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -3213,11 +3213,11 @@ template <>
 bool TargetQueue::Pop(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arItem)
 {
     bool bPopped = false;
-    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = 0;
-        ItemQueue_Free.Add(pItem);
+    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = 0;
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -3523,11 +3523,11 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSCloneReserver>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSCloneReserver>* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = 0;
-        ItemQueue_Free.Add(pItem);
+    NiPointer<BSCloneReserver>* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = 0;
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -3632,11 +3632,11 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSTempEffect>* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = 0;
-        ItemQueue_Free.Add(pItem);
+    NiPointer<BSTempEffect>* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = 0;
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -3741,11 +3741,11 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSTempEffect>* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = 0;
-        ItemQueue_Free.Add(pItem);
+    NiPointer<BSTempEffect>* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = 0;
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -3909,11 +3909,11 @@ template <>
 bool TargetQueue::Pop(NiPointer<NiAVObject>& arItem)
 {
     bool bPopped = false;
-    NiPointer<NiAVObject>* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = 0;
-        ItemQueue_Free.Add(pItem);
+    NiPointer<NiAVObject>* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = 0;
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -4073,11 +4073,11 @@ template <>
 bool TargetQueue::Pop(NiPointer<QueuedFile>& arItem)
 {
     bool bPopped = false;
-    NiPointer<QueuedFile>* pItem = ItemQueue_Queued.Next();
-    if (pItem) {
-        arItem = *pItem;
-        *pItem = 0;
-        ItemQueue_Free.Add(pItem);
+    NiPointer<QueuedFile>* pallocatedItem = ItemQueue_Queued.Next();
+    if (pallocatedItem) {
+        arItem = *pallocatedItem;
+        *pallocatedItem = 0;
+        ItemQueue_Free.Add(pallocatedItem);
         bPopped = true;
     } else {
         BSAutoLock<BSSpinLock> lock(OverflowLock);
@@ -4693,11 +4693,11 @@ namespace
                 spref->Set3D(0, true);
             else if (spref->eModelState == MODEL_STATE_QUEUED)
                 BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(spref);
-            Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
-            if (pActor)
+            Actor* pactor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+            if (pactor)
             {
-                pActor->StopCombat();
-                BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveActorFromTempChangeList(pActor);
+                pactor->StopCombat();
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveActorFromTempChangeList(pactor);
             }
             spref->RemoveInventoryChanges();
             if (spref->pExtraList->HasType(EXTRA_REFR_INTERACTION))

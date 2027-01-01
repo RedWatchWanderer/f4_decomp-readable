@@ -1140,7 +1140,7 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
     do
     {
         bool renewed;
-        BSCompanionConnection* pAccepted = self->pListener->Accept(renewed);
+        BSCompanionConnection* pConnection = self->pListener->Accept(renewed);
 
         if (renewed && self->pConnection != 0)
         {
@@ -1180,11 +1180,11 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
             }
         }
 
-        if (pAccepted != 0)
+        if (pConnection != 0)
         {
-            if (!BSCompanionService_PipboyCompanionService_ProcessConnection(self, pAccepted))
+            if (!BSCompanionService_PipboyCompanionService_ProcessConnection(self, pConnection))
             {
-                delete pAccepted;
+                delete pConnection;
             }
         }
     }

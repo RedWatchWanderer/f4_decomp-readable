@@ -370,10 +370,10 @@ void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<c
 
 // @f4 0x140781ee0  bscore/bstarrayalg.h:197
 int32_t Find_NavMeshSearchClosePoint(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -544,7 +544,7 @@ void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_
 {
     if (apFinalNode != nullptr)
     {
-        const AStarNode* pNode = apFinalNode;
+        const AStarNode* pcurrent = apFinalNode;
 
         if (arReturnArray->data != nullptr)
             arReturnArray->size = 0;
@@ -569,7 +569,7 @@ void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_
             BSTArrayBase_SetAllocSize(arReturnLinkArray, &functor, arReturnLinkArray->capacity, needed, 0x18);
         }
 
-        if (pNode->pParentAStarNode != nullptr)
+        if (pcurrent->pParentAStarNode != nullptr)
         {
             do
             {
@@ -588,11 +588,11 @@ void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_
                         (BSFastNavmeshTriLocation*)arReturnArray->data + locationIndex;
                     if (pLocation != nullptr)
                     {
-                        pLocation->pNavMesh = pNode->NodeData.pNavMesh;
-                        pLocation->usTriangle = pNode->NodeData.usTriangle;
-                        pLocation->Location.x = pNode->NodeData.Location.x;
-                        pLocation->Location.y = pNode->NodeData.Location.y;
-                        pLocation->Location.z = pNode->NodeData.Location.z;
+                        pLocation->pNavMesh = pcurrent->NodeData.pNavMesh;
+                        pLocation->usTriangle = pcurrent->NodeData.usTriangle;
+                        pLocation->Location.x = pcurrent->NodeData.Location.x;
+                        pLocation->Location.y = pcurrent->NodeData.Location.y;
+                        pLocation->Location.z = pcurrent->NodeData.Location.z;
                     }
                 }
 
@@ -608,17 +608,17 @@ void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_
                         (BSFastNavmeshEdgeHandle*)arReturnLinkArray->data + linkIndex;
                     if (pLink != nullptr)
                     {
-                        pLink->pNavMesh = pNode->ParentLink.pNavMesh;
-                        pLink->usTriangle = pNode->ParentLink.usTriangle;
-                        pLink->iEdgeIndex = pNode->ParentLink.iEdgeIndex;
+                        pLink->pNavMesh = pcurrent->ParentLink.pNavMesh;
+                        pLink->usTriangle = pcurrent->ParentLink.usTriangle;
+                        pLink->iEdgeIndex = pcurrent->ParentLink.iEdgeIndex;
                     }
                 }
 
-                pNode = pNode->pParentAStarNode;
-            } while (pNode->pParentAStarNode != nullptr);
+                pcurrent = pcurrent->pParentAStarNode;
+            } while (pcurrent->pParentAStarNode != nullptr);
         }
 
-        BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint(arReturnArray, &pNode->NodeData);
+        BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint(arReturnArray, &pcurrent->NodeData);
         Reverse_BSFastNavmeshTriLocation_BSScrapArrayAllocator(arReturnArray);
         Reverse_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(arReturnLinkArray);
     }
@@ -665,17 +665,17 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMes
                    BSTBTreePolicy_EntryAccum &arAccum, const Key &arKey, const Value &arValue,
                    BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->uiUsedEntries;
-  unsigned first = 0, last = count;
-  if (count) {
+  unsigned uiused = apNode->uiUsedEntries;
+  unsigned uileft = 0, last = uiused;
+  if (uiused) {
     do {
-      unsigned mid = (first + last) / 2;
+      unsigned mid = (uileft + last) / 2;
       if (arKey <= apNode->Entries[mid].First)
         last = mid;
       else
-        first = mid + 1;
-    } while (first < last);
-    if (last < count && apNode->Entries[last].First == arKey) {
+        uileft = mid + 1;
+    } while (uileft < last);
+    if (last < uiused && apNode->Entries[last].First == arKey) {
       arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
         apNode->Entries[last].Second = arValue;
@@ -695,37 +695,37 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMes
     accum.Entry.Second = arValue;
     aruiHeightModified = 1;
   }
-  if (count < 84) {
-    BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(apNode, last, count);
+  if (uiused < 84) {
+    BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(apNode, last, uiused);
     apNode->putEntry(last, accum);
-    apNode->uiUsedEntries = count + 1;
+    apNode->uiUsedEntries = uiused + 1;
     aruiHeightModified = 0;
   } else {
-    BSTBTreePolicy_Node *right = BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(tree);
+    BSTBTreePolicy_Node *pnewNode = BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(tree);
     if (last < 42) {
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(&arAccum, apNode, 41);
       BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(apNode, last, 41);
       apNode->putEntry(last, accum);
-      memcpy_s(right->Entries, 42 * sizeof(AStarSearch_MapEntry), apNode->Entries + 42,
+      memcpy_s(pnewNode->Entries, 42 * sizeof(AStarSearch_MapEntry), apNode->Entries + 42,
                42 * sizeof(AStarSearch_MapEntry));
-      memcpy_s(right->pNodes + 1, 42 * sizeof(BSTBTreePolicy_Node *),
+      memcpy_s(pnewNode->pNodes + 1, 42 * sizeof(BSTBTreePolicy_Node *),
                apNode->pNodes + 43, 42 * sizeof(BSTBTreePolicy_Node *));
     } else {
       unsigned distance = last - 42;
       if (distance) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(&arAccum, apNode, 42);
-        BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(right, 0, apNode, 43, distance - 1);
-        right->putEntry(distance - 1, accum);
+        BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pnewNode, 0, apNode, 43, distance - 1);
+        pnewNode->putEntry(distance - 1, accum);
         index = distance;
       } else
         arAccum = accum;
       if (index < 42)
-        BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(right, index, apNode, 42 + index, 42 - index);
+        BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pnewNode, index, apNode, 42 + index, 42 - index);
     }
     apNode->uiUsedEntries = 42;
-    right->uiUsedEntries = 42;
-    right->pNodes[0] = arAccum.pNode;
-    arAccum.pNode = right;
+    pnewNode->uiUsedEntries = 42;
+    pnewNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = pnewNode;
   }
   return true;
 }
@@ -767,15 +767,15 @@ BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(BSTBTreePolicy* pool, int 
 // Runs a lookup; when it reports new content, takes a block from the free list or allocates one, fills it and stores it in the slot.
 bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(BSTBTreePolicy* pool, BSTBTreePolicy_Node** arpNode, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    BSTBTreePolicy_Node* base = *arpNode;
+    BSTBTreePolicy_Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int count = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool found = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint(pool, base, &count, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (count != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint(pool, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         BSTBTreePolicy_Node* block = pool->pAvailNodes;
         if (block) {
             pool->pAvailNodes = block->next;
@@ -784,14 +784,14 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMes
             pool->uiAllocatedSize += 0x54;
         }
         block->uiUsedEntries = 1;
-        block->next = base;
+        block->next = pnode;
         block->word0 = accum.Entry_First;
         block->word8 = accum.Entry_Second;
         block->word548 = accum.pNode;
         *arpNode = block;
     }
     pool->uiActiveEntry += pvhid.uiUniqueKey;
-    return found;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2
 
@@ -968,38 +968,38 @@ bool BSTBTreePolicy_Node::Search(const unsigned __int64& arKey, unsigned __int64
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    BSTBTreePolicy_Node* node = this;
+    BSTBTreePolicy_Node* pnode = this;
     unsigned int count;
-    unsigned int low;
-    unsigned int high;
-    unsigned int middle;
+    unsigned int uileft;
+    unsigned int uiright;
+    unsigned int uiindex;
     unsigned __int64 searchKey;
 
     do
     {
-        count = node->uiUsedEntries;
-        low = 0;
-        high = count;
+        count = pnode->uiUsedEntries;
+        uileft = 0;
+        uiright = count;
         if (count != 0)
         {
             searchKey = *key;
             do
             {
-                middle = (low + high) >> 1;
-                if (searchKey <= node->Entries[middle].First)
-                    high = middle;
+                uiindex = (uileft + uiright) >> 1;
+                if (searchKey <= pnode->Entries[uiindex].First)
+                    uiright = uiindex;
                 else
-                    low = middle + 1;
-            } while (low < high);
+                    uileft = uiindex + 1;
+            } while (uileft < uiright);
 
-            if (high < count && node->Entries[high].First == searchKey)
+            if (uiright < count && pnode->Entries[uiright].First == searchKey)
             {
-                **arFunctor = node->Entries[high].Second;
+                **arFunctor = pnode->Entries[uiright].Second;
                 return true;
             }
         }
-        node = node->pNodes[high];
-    } while (node != nullptr);
+        pnode = pnode->pNodes[uiright];
+    } while (pnode != nullptr);
 
     return false;
 }
@@ -2063,17 +2063,17 @@ struct BSTSmartPointer_PathingRequestClosePoint {
 BSTSmartPointer_PathingRequestClosePoint* BSTSmartPointer_PathingRequestClosePoint::BSTSmartPointer_operator_assign_NavMeshSearchClosePoint(const BSTSmartPointer_PathingRequestClosePoint& aRhs)
 {
     PathingRequestClosePoint* newObject = aRhs.pPtr;
-    PathingRequestClosePoint* oldObject = pPtr;
-    if (newObject != oldObject)
+    PathingRequestClosePoint* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2222,13 +2222,13 @@ uint32_t BSTArray_Add_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(SmallPoin
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
@@ -2265,9 +2265,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -3331,13 +3331,13 @@ extern "C" const BSNavmeshInfo* BSNavmesh_QNavmeshInfo(const BSNavmesh* mesh);
 
 // src: PC_PDB_2019 0x140784700
 bool NavmeshSearchHighLevelSolutionFilter::CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float&) {
-    bool canCross = true;
+    bool bret = true;
     if (arTraversalData.hFromTriAndEdge.pNavMesh != arTraversalData.hToTri.pNavMesh) {
         const BSNavmeshInfo* destination = BSNavmesh_QNavmeshInfo(arTraversalData.hToTri.pNavMesh);
-        canCross = Find(rHighLevelSolution, destination, 0,
+        bret = Find(rHighLevelSolution, destination, 0,
             ArrayEqualFunctor<const BSNavmeshInfo*, const BSNavmeshInfo*>()) != UINT32_MAX;
     }
-    return canCross;
+    return bret;
 }
 }   // namespace ns_NavmeshSearchHighLevelSolutionFilter_CanCrossEdge
 
@@ -3413,17 +3413,17 @@ bool BSNavmeshFlagFilters::CanTraverse(unsigned auiFromTriFlags, unsigned auiToT
     bool allowed = false;
     if (!(auiToTriFlags & uiCantHaveFlags) && (auiToTriFlags & uiMustHaveFlags) == uiMustHaveFlags)
     {
-        const unsigned changed = auiFromTriFlags ^ auiToTriFlags;
+        const unsigned uichangedFlags = auiFromTriFlags ^ auiToTriFlags;
         for (unsigned i = 0; i < FlagCostsA.size; ++i)
         {
-            const FlagCosts& entry = FlagCostsA[i];
-            const unsigned mask = entry.mask;
-            if (changed & mask)
-                arfInOutCost *= entry.transition;
+            const FlagCosts& rcosts = FlagCostsA[i];
+            const unsigned mask = rcosts.mask;
+            if (uichangedFlags & mask)
+                arfInOutCost *= rcosts.transition;
             if (auiToTriFlags & mask)
-                arfInOutCost *= entry.withFlag;
+                arfInOutCost *= rcosts.withFlag;
             else
-                arfInOutCost *= entry.withoutFlag;
+                arfInOutCost *= rcosts.withoutFlag;
         }
         allowed = true;
     }
@@ -3655,9 +3655,9 @@ void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -4145,10 +4145,10 @@ void* BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(BS
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x60;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 

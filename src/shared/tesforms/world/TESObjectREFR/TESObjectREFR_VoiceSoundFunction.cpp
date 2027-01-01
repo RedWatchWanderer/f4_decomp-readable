@@ -329,10 +329,10 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
       item->FirstResponse();
   }
   if (item) {
-    bool radio = spExtraList->HasExtra(100);
+    bool brefIsRadioTransmitter = spExtraList->HasExtra(100);
     DialogueResponse *presponse = item->GetCurrentResponse();
     if (BGSSoundDescriptorForm *sound = presponse ? presponse->pVoiceSound : 0) {
-      if (radio) {
+      if (brefIsRadioTransmitter) {
         if (GetCurrentScene()) {
           unsigned id =
               RadioManager_RadioSound(GetCurrentScene()->iFormID, *this, *sound, 0.0f);
@@ -373,7 +373,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
           LipHandle hlipFile;
           LipSynchAnimDB_Request_char(psoundFilepath, &hlipFile);
           VoiceFile tmpID(psoundFilepath);
-          if (radio && GetCurrentScene())
+          if (brefIsRadioTransmitter && GetCurrentScene())
             RadioManager_RadioFile(GetCurrentScene()->iFormID, *this, arOutHandle,
                           &tmpID.id, psoundFilepath);
           else {
@@ -413,7 +413,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
         }
         bool spokenToPlayer = apTarget == pPlayer_2 ||
                               (apOutputModel && !(apOutputModel->uiFlags & 1));
-        if (!radio || !GetCurrentScene())
+        if (!brefIsRadioTransmitter || !GetCurrentScene())
           SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this, presponse->cText, ptopicinfo,
                         spokenToPlayer);
       }

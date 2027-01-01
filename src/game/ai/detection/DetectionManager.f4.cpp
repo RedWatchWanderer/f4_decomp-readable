@@ -162,16 +162,16 @@ void DetectionManager::RunDetection() {
   if (DetectionStateCache.size < 128)
     BSTArray_AppendTo_DetectionState(&UpdatedDetectionStates, &DetectionStateCache);
   UpdatedDetectionStates.clear();
-  bool done = DetectionQueue.size == 0;
-  while (!done) {
+  bool bdone = DetectionQueue.size == 0;
+  while (!bdone) {
     Acquire(DetectionQueueLock);
     NiPointer<ActorKnowledge> knowledge;
     if (DetectionQueue.size) {
       knowledge.Acquire(DetectionQueue.elements()[0]);
-      float interval = knowledge->GetQueuedTime().GetTime() - AITimer_fTimer;
-      if (interval > 0 &&
-          (BSPrecisionTimer_GetTimer() - start) * BSPrecisionTimer_fFrequencyMSRecip > 0.5f - interval)
-        done = true;
+      float fremainingTime = knowledge->GetQueuedTime().GetTime() - AITimer_fTimer;
+      if (fremainingTime > 0 &&
+          (BSPrecisionTimer_GetTimer() - start) * BSPrecisionTimer_fFrequencyMSRecip > 0.5f - fremainingTime)
+        bdone = true;
       else {
         if (DetectionQueue.size) {
           if (DetectionQueue.size == 1) {
@@ -198,14 +198,14 @@ void DetectionManager::RunDetection() {
         }
       }
     } else
-      done = true;
+      bdone = true;
     DetectionQueueLock.Unlock();
-    if (!done) {
+    if (!bdone) {
       if (ActorKnowledge_CheckUpdateDetectionState(knowledge))
         DetectionManager_RunDetection_ActorKnowledge(this, knowledge);
       else
         ActorKnowledge_UpdateDetectionState(knowledge, knowledge->spDetectionState);
-      done = BSPrecisionTimer_GetTimer() - start > budget;
+      bdone = BSPrecisionTimer_GetTimer() - start > budget;
     }
   }
   ScrapHeap_ClearKeepPages(GetThreadScrapHeap());
@@ -455,10 +455,10 @@ void DetectionManager::RunDetection(ActorKnowledge* apActorKnowledge)
         spstate = new DetectionState;
     }
 
-    NiPointer<DetectionState> spsource = apActorKnowledge->spDetectionState;
-    if (spsource) {
-        UpdatedDetectionStates.Add(spsource);
-        spstate->Copy(spsource);
+    NiPointer<DetectionState> spoldDetectionState = apActorKnowledge->spDetectionState;
+    if (spoldDetectionState) {
+        UpdatedDetectionStates.Add(spoldDetectionState);
+        spstate->Copy(spoldDetectionState);
     }
 
     DetectionData detectionData;

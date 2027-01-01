@@ -763,9 +763,9 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
         return;
     if (!BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
         return;
-    Actor* pActor = arContext.rParams->rProcessingActor;
-    AIProcess* pproc = pActor->pCurrentProcess;
-    TESObjectCELL* pCell = pActor->pParentCell;
+    Actor* ractor = arContext.rParams->rProcessingActor;
+    AIProcess* pproc = ractor->pCurrentProcess;
+    TESObjectCELL* pcell = ractor->pParentCell;
     NiPointer<TESObjectREFR> spfleeToRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(RefHandle(hRefFleeTo), spfleeToRef);
     NiPointer<TESObjectREFR> spteleportDoor;
@@ -773,94 +773,94 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
     if (pproc) {
         TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
         if (ppack)
-            pActor->actorState.DoSetMoveMode(pActor->actorState.GetMoveModeForMaxSpeed(TESPackage_QMaxSpeed(ppack)));
+            ractor->actorState.DoSetMoveMode(ractor->actorState.GetMoveModeForMaxSpeed(TESPackage_QMaxSpeed(ppack)));
     }
-    float fDist = fFleeDist;
+    float ffleeDoneDist = fFleeDist;
     fMaxDistRemaining = 0.0f;
-    if (!(fDist > fAIDistanceRadiusMinLocation_uValue_str)) {
-        if (pCell && pCell->IsInterior())
-            fDist = fFleeDoneDistanceInterior_uValue_str;
+    if (!(ffleeDoneDist > fAIDistanceRadiusMinLocation_uValue_str)) {
+        if (pcell && pcell->IsInterior())
+            ffleeDoneDist = fFleeDoneDistanceInterior_uValue_str;
         else
-            fDist = fFleeDoneDistanceExterior_uValue_str;
+            ffleeDoneDist = fFleeDoneDistanceExterior_uValue_str;
     }
-    pActor->Dispatch()->Slot175(pActor, true);
+    ractor->Dispatch()->Slot175(ractor, true);
     if (pproc)
-        pproc->StopCurrentIdle(*pActor, false, true);
+        pproc->StopCurrentIdle(*ractor, false, true);
     StartFleeDialogue(arContext);
     if (!pLocation && !spteleportDoor.ptr) {
-        RefHandle havoidRef = GetClosestAvoidedRef(BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(pActor));
+        RefHandle havoidRef = GetClosestAvoidedRef(BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(ractor));
         NiPointer<TESObjectREFR> spavoidRef;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(havoidRef, spavoidRef);
         NiPoint3ASSE avoidLoc(static_cast<const NiPoint3&>(spavoidRef->location));
         // A plain NiPoint3 copied out of the packed difference: the listing stores the 16-byte temporary once, then works
         // on x and y in registers; z is cleared so Unitize normalizes in the plane.
-        NiPoint3 away = pActor->location - avoidLoc;
+        NiPoint3 away = ractor->location - avoidLoc;
         away.z = 0.0f;
         away.Unitize();
-        NiPoint3 fleeLoc(away.x * fDist + avoidLoc.x, away.y * fDist + avoidLoc.y, pActor->location.z);
-        if (CombatUtilities_CheckStraightPathNavmesh(pActor, pActor->location, fleeLoc, -1.0f)) {
+        NiPoint3 fleeLoc(away.x * ffleeDoneDist + avoidLoc.x, away.y * ffleeDoneDist + avoidLoc.y, ractor->location.z);
+        if (CombatUtilities_CheckStraightPathNavmesh(ractor, ractor->location, fleeLoc, -1.0f)) {
             BSTSmartPointer<PathingRequest> sprequest(new PathingRequest);
-            sprequest->ucTraversalFlags = pActor->GetTraversalFlags();
-            sprequest->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor));
-            sprequest->SetDestination(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(fleeLoc, pActor));
-            sprequest->uiActorFlags = (sprequest->uiActorFlags & ~4u) | ((unsigned(!pActor->pRace->HasFlag(20)) | 2u) << 2);
+            sprequest->ucTraversalFlags = ractor->GetTraversalFlags();
+            sprequest->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ractor));
+            sprequest->SetDestination(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(fleeLoc, ractor));
+            sprequest->uiActorFlags = (sprequest->uiActorFlags & ~4u) | ((unsigned(!ractor->pRace->HasFlag(20)) | 2u) << 2);
             float fRadius = fFleeDestinationRadius;
             if (!(fRadius > 0.0f))
                 fRadius = FLT_MAX;
             sprequest->Goal.fGoalRadius = fRadius;
             {
-                NiPointer<BSPathingAvoidNodeArray> spavoidNodes(CreateAvoidNodeArray(*pActor));
+                NiPointer<BSPathingAvoidNodeArray> spavoidNodes(CreateAvoidNodeArray(*ractor));
                 sprequest->spAvoidNodeArray = spavoidNodes;
             }
-            sprequest->Start.SetHeading(pActor->Dispatch()->GetHeading(pActor));
+            sprequest->Start.SetHeading(ractor->Dispatch()->GetHeading(ractor));
             sprequest->SetActorAvoidanceParametersAllActors();
             sprequest->Goal.SetPathThroughGoal();
-            Actor_SetPathfindingGoal_BSTSmartPointer(pActor, BSTSmartPointer<BSPathingRequest>(sprequest));
+            Actor_SetPathfindingGoal_BSTSmartPointer(ractor, BSTSmartPointer<BSPathingRequest>(sprequest));
             spRequest = sprequest;
         } else {
             BSMemoryContextScope scope(0x4a);
             BSTSmartPointer<PathingRequestFlee> spfleeRequest(new PathingRequestFlee);
-            spfleeRequest->ucTraversalFlags = pActor->GetTraversalFlags();
-            spfleeRequest->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor));
-            spfleeRequest->uiActorFlags = (spfleeRequest->uiActorFlags & ~4u) | ((unsigned(!pActor->pRace->HasFlag(20)) | 2u) << 2);
+            spfleeRequest->ucTraversalFlags = ractor->GetTraversalFlags();
+            spfleeRequest->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ractor));
+            spfleeRequest->uiActorFlags = (spfleeRequest->uiActorFlags & ~4u) | ((unsigned(!ractor->pRace->HasFlag(20)) | 2u) << 2);
             float fRadius = fFleeDestinationRadius;
             if (!(fRadius > 0.0f))
                 fRadius = FLT_MAX;
             spfleeRequest->Goal.fGoalRadius = fRadius;
             {
-                NiPointer<BSPathingAvoidNodeArray> spavoidNodes(CreateAvoidNodeArray(*pActor));
+                NiPointer<BSPathingAvoidNodeArray> spavoidNodes(CreateAvoidNodeArray(*ractor));
                 spfleeRequest->spAvoidNodeArray = spavoidNodes;
             }
-            spfleeRequest->fFleeDistance = fDist;
-            spfleeRequest->Start.SetHeading(pActor->Dispatch()->GetHeading(pActor));
+            spfleeRequest->fFleeDistance = ffleeDoneDist;
+            spfleeRequest->Start.SetHeading(ractor->Dispatch()->GetHeading(ractor));
             spfleeRequest->uiSearchFlags |= 1;
             spfleeRequest->Goal.Location.uiFlags |= 2;
             spfleeRequest->SetActorAvoidanceParametersAllActors();
             spfleeRequest->Goal.SetPathThroughGoal();
-            Actor_SetPathfindingFlee(pActor, spfleeRequest);
+            Actor_SetPathfindingFlee(ractor, spfleeRequest);
             spRequest = spfleeRequest;
         }
         if (spRequest.ptr) {
             BSTSmartPointer<MovementParameters> spparameters(new MovementParameters(
-                pActor->GetNormalizedSpeedFromMoveMode(false, false), Actor_GetNormalizedAcceleration(pActor), Actor_GetNormalizedDeceleration(pActor),
-                pActor->GetNormalizedAngleAcceleration()));
+                ractor->GetNormalizedSpeedFromMoveMode(false, false), Actor_GetNormalizedAcceleration(ractor), Actor_GetNormalizedDeceleration(ractor),
+                ractor->GetNormalizedAngleAcceleration()));
             spRequest->spDefaultParameters = BSTSmartPointer<IMovementParameters>(spparameters);
         }
     } else {
         BSMemoryContextScope scope(0x4a);
         BSTSmartPointer<PathingRequest> sprequest(new (MemoryManager::Instance()) PathingRequest);
-        sprequest->ucTraversalFlags = pActor->GetTraversalFlags();
-        sprequest->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor));
-        sprequest->uiActorFlags = (sprequest->uiActorFlags & ~4u) | ((unsigned(!pActor->pRace->HasFlag(20)) | 2u) << 2);
+        sprequest->ucTraversalFlags = ractor->GetTraversalFlags();
+        sprequest->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ractor));
+        sprequest->uiActorFlags = (sprequest->uiActorFlags & ~4u) | ((unsigned(!ractor->pRace->HasFlag(20)) | 2u) << 2);
         float fRadius = fFleeDestinationRadius;
         if (!(fRadius > 0.0f))
             fRadius = FLT_MAX;
         sprequest->Goal.fGoalRadius = fRadius;
         {
-            NiPointer<BSPathingAvoidNodeArray> spavoidNodes(CreateAvoidNodeArray(*pActor));
+            NiPointer<BSPathingAvoidNodeArray> spavoidNodes(CreateAvoidNodeArray(*ractor));
             sprequest->spAvoidNodeArray = spavoidNodes;
         }
-        sprequest->Start.SetHeading(pActor->Dispatch()->GetHeading(pActor));
+        sprequest->Start.SetHeading(ractor->Dispatch()->GetHeading(ractor));
         sprequest->uiSearchFlags |= 1;
         if (spteleportDoor.ptr) {
             DoorTeleportData* pteleportData = spteleportDoor->GetTeleport();
@@ -878,7 +878,7 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
                 sprequest->Goal.SetPathThroughGoal();
         }
         sprequest->SetActorAvoidanceParametersAllActors();
-        Actor_SetPathfindingGoal_BSTSmartPointer(pActor, BSTSmartPointer<BSPathingRequest>(sprequest));
+        Actor_SetPathfindingGoal_BSTSmartPointer(ractor, BSTSmartPointer<BSPathingRequest>(sprequest));
         spRequest = sprequest;
     }
 }

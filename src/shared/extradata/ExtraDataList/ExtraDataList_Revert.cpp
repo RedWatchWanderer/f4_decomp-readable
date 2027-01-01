@@ -209,16 +209,16 @@ enum ExtraType {
 // src: PC_PDB_2019 0x1400a15f0
 void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
     MemoryContext context(0x5e);
-    TESObjectREFR *ref = apLoadGameBuffer->GetReference();
+    TESObjectREFR *pref = apLoadGameBuffer->GetReference();
     bool bcreated;
-    if (ref) {
+    if (pref) {
         {
             ExtraModelSwap *model = static_cast<ExtraModelSwap *>(GetExtraData(kModelSwap));
             // Q14: Test the returned model pointer before calling Set3D.
             if (model ? model->pModelSwap : nullptr)
-                (*reinterpret_cast<ReferenceMethods **>(ref))->Set3D(ref, nullptr, true);
+                (*reinterpret_cast<ReferenceMethods **>(pref))->Set3D(pref, nullptr, true);
             if (GetExtraData(kObjectHealth))
-                BGSDestructibleObjectForm_SetSelfDamage(ref, 0);
+                BGSDestructibleObjectForm_SetSelfDamage(pref, 0);
 
             ObjectRefHandle dropper;
             dropper.iBits = 0;
@@ -232,7 +232,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
             if (owner) {
                 ExtraDataList *list = owner->spExtraList.pPtr;
                 ObjectRefHandle handle;
-                ExtraDataList_RemoveDroppedItem(list, TESObjectREFR_GetHandle(ref, &handle));
+                ExtraDataList_RemoveDroppedItem(list, TESObjectREFR_GetHandle(pref, &handle));
                 spdropper = nullptr;
             }
 
@@ -249,12 +249,12 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
 
             if (HasExtra(kPromotedRef) && apLoadGameBuffer->iOldChangeFlags.Test(25) &&
                 !apLoadGameBuffer->iChangeFlags.Test(25)) {
-                if (TESObjectREFR_GetTemporarilyPersistent(ref))
-                    TESObjectREFR_SetRefPersists(ref, false);
+                if (TESObjectREFR_GetTemporarilyPersistent(pref))
+                    TESObjectREFR_SetRefPersists(pref, false);
                 RemoveExtra(kPromotedRef);
             }
 
-            TESObjectREFR *actor = ref->cFormType == ACHR_ID ? ref : nullptr;
+            TESObjectREFR *actor = pref->cFormType == ACHR_ID ? pref : nullptr;
             ExtraActorInteraction *interaction =
                 static_cast<ExtraActorInteraction *>(GetExtraData(kActorInteraction));
             if (actor && interaction) {
@@ -266,7 +266,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                 ExtraGroupConstraint *constraint =
                     static_cast<ExtraGroupConstraint *>(GetExtraData(kGroupConstraint));
                 if (constraint)
-                    constraint->Revert(ref);
+                    constraint->Revert(pref);
                 RemoveExtra(kGroupConstraint);
             }
 
@@ -275,7 +275,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                     static_cast<ExtraScriptedAnimDependence *>(
                         GetExtraData(kScriptedAnimDependence));
                 if (dependence)
-                    dependence->Revert(*ref);
+                    dependence->Revert(*pref);
                 RemoveExtra(kScriptedAnimDependence);
             }
 
@@ -284,7 +284,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                 BSFixedString unusedParentBone;
                 if (bones) {
                     for (const BoneEntry &entry : bones->CulledBoneA)
-                        AnimationUtils_CullBoneHelper(*ref, entry.First, false, unusedParentBone);
+                        AnimationUtils_CullBoneHelper(*pref, entry.First, false, unusedParentBone);
                 }
                 RemoveExtra(kCulledBone);
             }
@@ -300,7 +300,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
             if (HasExtra(kLinkedRef) && apLoadGameBuffer->iOldChangeFlags.Test(8)) {
                 ExtraLinkedRef *links = static_cast<ExtraLinkedRef *>(GetExtraData(kLinkedRef));
                 if (links) {
-                    TESObjectREFR *owner = ref;
+                    TESObjectREFR *owner = pref;
                     bool remove = true;
                     LinkedRefVisitor visit = {&owner, links, &remove};
                     BSTArray_ForEach_lambda_6accfa94(&links->LinkedRefsA, visit);
@@ -311,7 +311,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                 ExtraObjectBreakable *object =
                     static_cast<ExtraObjectBreakable *>(GetExtraData(kObjectBreakable));
                 if (object)
-                    object->Revert(*ref);
+                    object->Revert(*pref);
                 RemoveExtra(kObjectBreakable);
             }
 
@@ -326,10 +326,10 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                 RemoveExtra(kWorkshop);
             }
         }
-        bcreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ref->iFormID);
-        if (bcreated && TestFlag(ref->sInGameFormFlags, 2)) {
-            TESObjectREFR_DetachFromParentRef3D(ref);
-            TESObjectREFR_DetachAllChildRef3D(ref);
+        bcreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pref->iFormID);
+        if (bcreated && TestFlag(pref->sInGameFormFlags, 2)) {
+            TESObjectREFR_DetachFromParentRef3D(pref);
+            TESObjectREFR_DetachAllChildRef3D(pref);
             RemoveExtra(kAttachRef);
             RemoveExtra(kAttachRefChildren);
         }

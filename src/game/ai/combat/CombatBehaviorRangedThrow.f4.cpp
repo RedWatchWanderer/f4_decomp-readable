@@ -427,13 +427,13 @@ public:
 float CombatBehaviorContextThrow::CalcThrowChance() const
 {
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-	float fChance = CombatAIFormulas_CalcRangedThrowChance(spattacker);
+	float fbaseChance = CombatAIFormulas_CalcRangedThrowChance(spattacker);
 	float fTimeMult;
 	if (fLastThrowTimeStamp.fTimeStamp > -FLT_MAX)
 		fTimeMult = MapRangeClamped(AITimer_fTimer - fLastThrowTimeStamp.fTimeStamp, fCombatRangedThrowChanceMultTimeMin_uValue_str, fCombatRangedThrowChanceMultTimeMax_uValue_str, fCombatRangedThrowChanceMultMin_uValue_str, fCombatRangedThrowChanceMultMax_uValue_str);
 	else
 		fTimeMult = fCombatRangedThrowChanceMultInitial_uValue_str;
-	fTimeMult *= fChance;
+	fTimeMult *= fbaseChance;
 	float fAmmoMult = spattacker.pObject->ShouldUseAmmo(Weapon) ? fCombatRangedThrowChanceMultLimited_uValue_str : 1.0f;
 	return fAmmoMult * fTimeMult;
 }

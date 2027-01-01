@@ -736,7 +736,7 @@ extern "C" {
 
 // src: PC_PDB_2019 0x140dfeab0
 bool Actor::ShouldAttackKillActor(Actor* apTarget) {
-    bool bKills = false;
+    bool bresult = false;
     if (apTarget && !apTarget->IsDead(false) && apTarget->CanKillMe(this)) {
         if (!pCurrentProcess || !HasOptionalByteAt8Offset4A8(reinterpret_cast<const unsigned char* const*>(pCurrentProcess)) ||
             IsInActiveCombat()) {
@@ -746,7 +746,7 @@ bool Actor::ShouldAttackKillActor(Actor* apTarget) {
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                     spvatsCommand->hTarget, spvatsTarget);
                 if (apTarget == spvatsTarget) {
-                    bKills = ((spvatsCommand->hitData.uiFlags >> 5) & 1) != 0;
+                    bresult = ((spvatsCommand->hitData.uiFlags >> 5) & 1) != 0;
                 }
             } else {
                 HitData hitData;
@@ -760,9 +760,9 @@ bool Actor::ShouldAttackKillActor(Actor* apTarget) {
 
                 TESObjectWEAP* pWeap = static_cast<TESObjectWEAP*>(weapon.pObject);
                 hitData.InitializeHitData(this, apTarget, weapon, weaponEquipIndex, pWeap && pWeap->IsMelee());
-                bKills = ((hitData.uiFlags >> 5) & 1) != 0;
+                bresult = ((hitData.uiFlags >> 5) & 1) != 0;
             }
         }
     }
-    return bKills;
+    return bresult;
 }

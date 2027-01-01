@@ -105,10 +105,10 @@ void BSShadowLight::AccumulateShadowMap(ShadowMapData& aData, BSCullingGroup* ap
         if (aData.pCullingProcess->bCustomCullPlanes)
             kculler.SetClipPlanes(aData.pCullingProcess->kCustomCullPlanes);
         kculler.SetCompoundFrustum(aData.pCullingProcess->pCompoundFrustum);
-        for (unsigned i = 0; i < kSceneAccumA.size; ++i) {
-            NiAVObject* obj = kSceneAccumA[i];
-            if (!kSceneAccumA.ContainsBefore(obj, i) && obj)
-                kculler.Add(obj, obj->m_kWorldBound, 0);
+        for (unsigned ui = 0; ui < kSceneAccumA.size; ++ui) {
+            NiAVObject* pobj = kSceneAccumA[ui];
+            if (!kSceneAccumA.ContainsBefore(pobj, ui) && pobj)
+                kculler.Add(pobj, pobj->m_kWorldBound, 0);
         }
         kculler.Process(false);
         kculler.AccumulatePasses(aData.spAccumulator);

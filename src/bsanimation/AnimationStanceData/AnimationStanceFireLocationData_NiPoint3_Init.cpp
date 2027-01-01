@@ -77,10 +77,10 @@ extern "C" void AnimationStanceFireLocationData_NiPoint3_Init(FireLocationData* 
     self->GridStart = arGridStart;
     self->GridSize = arGridSize;
 
-    unsigned int numPoints = (unsigned int)(self->GridExtents.x * self->GridExtents.y);
-    if (numPoints != 0)
+    unsigned int uigridSize = (unsigned int)(self->GridExtents.x * self->GridExtents.y);
+    if (uigridSize != 0)
     {
-        self->pFireLocationGridArray = new NiPoint3[numPoints];
-        memset(self->pFireLocationGridArray, 0, numPoints * sizeof(NiPoint3));
+        self->pFireLocationGridArray = new NiPoint3[uigridSize];
+        memset(self->pFireLocationGridArray, 0, uigridSize * sizeof(NiPoint3));
     }
 }

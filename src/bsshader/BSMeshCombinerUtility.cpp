@@ -345,9 +345,9 @@ enum MeshCombinerTechnique {
 // src: PC_PDB_2019 0x14285a4d0
 void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
 {
-    bool hasRenderContext = false;
+    bool bAssumeLocked = false;
     if (BSGraphics_pCurContext->context) {
-        hasRenderContext = true;
+        bAssumeLocked = true;
     }
 
     const unsigned int groupShift = BSMeshCombinerComputeShader_Threads2ExponentS;
@@ -390,7 +390,7 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
 
     BSGraphics::StructuredBuffer* pshapeDataBuffer = BSGraphics_gRenderer.CreateStructuredBuffer(
         80, arVBufferData.ShapeCount, false, false, arVBufferData.pShapeDatas, false, false);
-    if (!hasRenderContext && !BSGraphics_pCurContext->context) {
+    if (!bAssumeLocked && !BSGraphics_pCurContext->context) {
         BSGraphics_gRenderer.BSGraphics_Renderer_Lock();
     }
     BSGraphics_gRenderer.CSSetStructuredBufferSR(0, pshapeDataBuffer);
@@ -402,7 +402,7 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
     BSGraphics_gRenderer.CSSetStructuredBufferSR(1, nullptr);
     BSGraphics_gRenderer.CSSetStructuredBufferUAV(0, nullptr);
     BSGraphics_gRenderer.ClearComputeShader();
-    if (!hasRenderContext && !BSGraphics_pCurContext->context) {
+    if (!bAssumeLocked && !BSGraphics_pCurContext->context) {
         BSGraphics_gRenderer.BSGraphics_Renderer_Unlock();
     }
     BSGraphics_gRenderer.DecRef(pshapeDataBuffer);

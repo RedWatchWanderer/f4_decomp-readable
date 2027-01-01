@@ -265,20 +265,20 @@ void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjec
     bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(arHitBody);
     if (!pcolObj)
         return;
-    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pcolObj->m_pkSceneObject);
-    if (!pref)
+    TESObjectREFR* ptriggeredRef = TESObjectREFR::FindReferenceFor3D(pcolObj->m_pkSceneObject);
+    if (!ptriggeredRef)
         return;
-    if (arspTriggerRef->pObjectReference->formType == 0x1b && !TESObjectACTI::GetCanInteract(*pref, *arspTriggerRef))
+    if (arspTriggerRef->pObjectReference->formType == 0x1b && !TESObjectACTI::GetCanInteract(*ptriggeredRef, *arspTriggerRef))
         return;
 
-    Actor* pactor = pref->formType == 0x41 ? static_cast<Actor*>(pref) : 0;
+    Actor* pactor = ptriggeredRef->formType == 0x41 ? static_cast<Actor*>(ptriggeredRef) : 0;
     bool bcheckDead = pactor && (arHitBody.m_collisionFilterInfo & 0x7f) != 0x1e;
-    bool bdead = pref->IsDead(false) || (pactor && pactor->IsKnockedOut());
+    bool bdead = ptriggeredRef->IsDead(false) || (pactor && pactor->IsKnockedOut());
     if (bcheckDead && !bdead)
         return;
 
     BSAutoLock<BSSpinLock> locker(ActiveTriggers_TriggerDataLock);
-    BSPointerHandle<TESObjectREFR> htriggeredRef = pref->GetHandle();
+    BSPointerHandle<TESObjectREFR> htriggeredRef = ptriggeredRef->GetHandle();
     TrapTriggerInfo temp(arspTriggerRef->GetHandle(), htriggeredRef);
 
     uint32_t uiindex = (uint32_t)-1;

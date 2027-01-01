@@ -282,14 +282,14 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
                 {
                     const TYPE eSuppressionType = eType;   // Q14: the suppression type copy used to index the topic array, kept for the bytes (the PDB lists no such local); 578 B with it, 570 B without
                     const DIALOGUE_SUBTYPE edialogueTopicArray[5] = { DST_COUNT, DST_COMBAT_ORDER_ADVANCE, DST_COMBAT_ORDER_FLANK, DST_COMBAT_ORDER_FALLBACK, DST_COMBAT_ORDER_TAKE_COVER };
-                    bool bStarted;   // Q14: the dialogue result kept across the requester release, kept for the bytes (the PDB lists no such local); 578 B with the named requester handles and this result local, 528 B with a temporary handle and the result passed straight to the flag setter
+                    bool bresult;   // Q14: the dialogue result kept across the requester release, kept for the bytes (the PDB lists no such local); 578 B with the named requester handles and this result local, 528 B with a temporary handle and the result passed straight to the flag setter
                     {
                         CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
-                        bStarted = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(),
+                        bresult = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(),
                                                                 3, edialogueTopicArray[eSuppressionType],
                                                                 false, -1.0f);
                     }
-                    SetFlag(1, bStarted);
+                    SetFlag(1, bresult);
                 }
             }
             SetFlag(4, true);
@@ -871,9 +871,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];
@@ -1027,9 +1027,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];

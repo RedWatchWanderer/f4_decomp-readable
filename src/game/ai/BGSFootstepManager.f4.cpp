@@ -632,23 +632,23 @@ void InitCachedFormData()
     }
 
     ValidMidairTags_at_8.Free();
-    const char* pList = sValidMidairFootsteps_uValue_str;
-    if (pList)
+    const char* ptoParse = sValidMidairFootsteps_uValue_str;
+    if (ptoParse)
     {
-        size_t uiLength = strlen(pList) + 1;
-        if (uiLength > 1)
+        size_t bufSize = strlen(ptoParse) + 1;
+        if (bufSize > 1)
         {
-            MemoryManager::AutoScrapBuffer buf(uiLength, 8);
-            char* pText = static_cast<char*>(buf.pPtr);
-            strcpy_s(pText, uiLength, pList);
+            MemoryManager::AutoScrapBuffer buf(bufSize, 8);
+            char* ptokenizedLine = static_cast<char*>(buf.pPtr);
+            strcpy_s(ptokenizedLine, bufSize, ptoParse);
             char* ptokContext = 0;
-            char* pToken = strtok_s(pText, ",", &ptokContext);
-            while (pToken)
+            char* pcurToken = strtok_s(ptokenizedLine, ",", &ptokContext);
+            while (pcurToken)
             {
-                BSFixedString animTag(pToken);
+                BSFixedString animTag(pcurToken);
                 if (animTag.QLength())
                     ValidMidairTags_at_8.InsertInline(animTag);
-                pToken = strtok_s(0, ",", &ptokContext);
+                pcurToken = strtok_s(0, ",", &ptokContext);
             }
         }
     }

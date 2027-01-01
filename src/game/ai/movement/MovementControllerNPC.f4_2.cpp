@@ -223,12 +223,12 @@ void MovementControllerNPC::ProcessMessages() {
   if (pActor) {
     int level = Actor_GetProcessLevel(pActor);
     int result = 1;
-    unsigned warp = 0;
+    unsigned j = 0;
     for (unsigned i = 0; i < messages.size && result == 1; ++i) {
-      for (; warp < warpToMessages.size && warpToMessages[warp].index <= i &&
+      for (; j < warpToMessages.size && warpToMessages[j].index <= i &&
              result == 1;
-           ++warp) {
-        OptWarpToMessage &item = warpToMessages[warp];
+           ++j) {
+        OptWarpToMessage &item = warpToMessages[j];
         result = dispatch(
             MovementMessageWarpToLocation(item.location, item.rotation), level);
       }
@@ -238,8 +238,8 @@ void MovementControllerNPC::ProcessMessages() {
           result = dispatch(*message.ptr, level);
       }
     }
-    for (; warp < warpToMessages.size && result == 1; ++warp) {
-      OptWarpToMessage &item = warpToMessages[warp];
+    for (; j < warpToMessages.size && result == 1; ++j) {
+      OptWarpToMessage &item = warpToMessages[j];
       result = dispatch(
           MovementMessageWarpToLocation(item.location, item.rotation), level);
     }

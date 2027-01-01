@@ -194,9 +194,9 @@ public:
 bool BGSEntryPointPerkEntry::Load(TESFile* apFile)
 {
     uint8_t ccurrentConditionsIndex = 0;
-    bool bResult = true;
+    bool retVal = true;
     do {
-        if (!bResult) {
+        if (!retVal) {
             break;
         }
         CHUNK_ID chunkid = apFile->GetTESChunk();
@@ -205,8 +205,8 @@ bool BGSEntryPointPerkEntry::Load(TESFile* apFile)
         }
         switch (chunkid) {
         case CHUNK_DATA:
-            bResult = apFile->m_actualChunkSize == 3;
-            if (bResult) {
+            retVal = apFile->m_actualChunkSize == 3;
+            if (retVal) {
                 apFile->GetChunkData(&Data, apFile->m_actualChunkSize);
                 pConditionsArray = new (MemoryManager_Instance_cbuffer) TESCondition[Data.cNumConditions];
             }
@@ -215,18 +215,18 @@ bool BGSEntryPointPerkEntry::Load(TESFile* apFile)
             apFile->GetChunkData(&ccurrentConditionsIndex, 1);
             break;
         case CHUNK_CTDA:
-            bResult = pConditionsArray != nullptr;
-            if (bResult) {
+            retVal = pConditionsArray != nullptr;
+            if (retVal) {
                 pConditionsArray[ccurrentConditionsIndex].Load(apFile);
             }
             break;
         case CHUNK_EPFT: {
             uint8_t cfunctionDataType = 0;
-            bResult = apFile->m_actualChunkSize == 1;
-            if (bResult) {
+            retVal = apFile->m_actualChunkSize == 1;
+            if (retVal) {
                 apFile->GetChunkData(&cfunctionDataType, 1);
                 pFunctionData = BGSEntryPointFunctionData::CreateFunctionDataOfType(static_cast<BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA>(cfunctionDataType), pParent, 0xffff);
-                bResult = pFunctionData != nullptr;
+                retVal = pFunctionData != nullptr;
             }
             break;
         }
@@ -242,14 +242,14 @@ bool BGSEntryPointPerkEntry::Load(TESFile* apFile)
         case CHUNK_SCRV:
         case CHUNK_SLSD:
         case CHUNK_SCVR:
-            bResult = pFunctionData != nullptr;
-            if (bResult) {
-                bResult = pFunctionData->Load(apFile);
+            retVal = pFunctionData != nullptr;
+            if (retVal) {
+                retVal = pFunctionData->Load(apFile);
             }
             break;
         case CHUNK_PRKF:
-            return bResult;
+            return retVal;
         }
     } while (apFile->NextChunk());
-    return bResult;
+    return retVal;
 }

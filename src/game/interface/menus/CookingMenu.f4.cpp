@@ -213,8 +213,8 @@ void CookingMenu::BuildConfirmed(bool)
         Scaleform::GFx::Value autoBuild;
         MenuObj.GetMember("autoBuild", &autoBuild);
         TESObjectREFR* bench = spWorkbenchRef;
-        BGSKeyword* keyword = WorkbenchCookingKeyword_DO_pForm;
-        const BGSSoundDescriptorForm* sound = bench && keyword && bench->HasKeyword(keyword)
+        BGSKeyword* pcookingKeyword = WorkbenchCookingKeyword_DO_pForm;
+        const BGSSoundDescriptorForm* sound = bench && pcookingKeyword && bench->HasKeyword(pcookingKeyword)
             ? CookingMenuCraftingLoopSound_DO_pForm : ChemlabMenuCraftingLoopSound_DO_pForm;
         ConsumeSelectedItems(autoBuild.mValue.BValue, sound);
         RewardExperienceForBuildingConstructibleObject(pcobj, fCookingExpBase_uValue_str, fCookingExpMult_uValue_str, fCookingExpMax_uValue_str);

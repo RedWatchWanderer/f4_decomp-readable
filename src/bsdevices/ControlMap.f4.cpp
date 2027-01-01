@@ -92,15 +92,15 @@ void ControlMap::SwitchGamepadBindings(PC_GAMEPAD_TYPE aGamePadToUse) {
       strncpy_s(tempString, sizeof(tempString), pbufferA,
                 sizeof(tempString) - 1);
       tempString[1023] = 0;
-      char *token = strtok_s(tempString, "\t\r", &context);
-      if (token != NULL) {
-        sscanf_s(token, "%x", &uihardwareVal);
+      char *pcurrTokenA = strtok_s(tempString, "\t\r", &context);
+      if (pcurrTokenA != NULL) {
+        sscanf_s(pcurrTokenA, "%x", &uihardwareVal);
         translationTable[0][row] = uihardwareVal;
       }
       for (int col = 1; col < 2; ++col) {
-        token = strtok_s(0, "\t\r", &context);
-        if (token != NULL) {
-          sscanf_s(token, "%x", &uihardwareVal);
+        pcurrTokenA = strtok_s(0, "\t\r", &context);
+        if (pcurrTokenA != NULL) {
+          sscanf_s(pcurrTokenA, "%x", &uihardwareVal);
           translationTable[col][row] = uihardwareVal;
         }
       }
@@ -683,19 +683,19 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
     bool bsuccess = false;
     uint32_t iMapping = 0xFFFFFFFF;
     uint32_t iMatch = 0xFFFFFFFF;
-    BSTArray<UserEventMapping, BSTArrayHeapAllocator>* pMappings = 0;
+    BSTArray<UserEventMapping, BSTArrayHeapAllocator>* pcurrArray = 0;
     for (int i = 0; iMapping == 0xFFFFFFFF && i < 33; ++i) {
-        pMappings = &pControlMapA[i]->DeviceMappingsA[aeDevice];
-        iMapping = Find(*pMappings, aEventID, 0, MappingsNameEqualsFunc);
+        pcurrArray = &pControlMapA[i]->DeviceMappingsA[aeDevice];
+        iMapping = Find(*pcurrArray, aEventID, 0, MappingsNameEqualsFunc);
         if (iMapping != 0xFFFFFFFF && aiButtonID != 0xFF) {
             UserEventMapping matchItem;
             matchItem.uiInputKey = aiButtonID;
-            iMatch = SortedFind(*pMappings, matchItem, MappingsValueCompFunc);
+            iMatch = SortedFind(*pcurrArray, matchItem, MappingsValueCompFunc);
         }
     }
 
-    if (pMappings && iMapping != 0xFFFFFFFF) {
-        if (ArrayAt(*pMappings, iMapping).bRemappable && (iMatch == 0xFFFFFFFF || ArrayAt(*pMappings, iMatch).bRemappable))
+    if (pcurrArray && iMapping != 0xFFFFFFFF) {
+        if (ArrayAt(*pcurrArray, iMapping).bRemappable && (iMatch == 0xFFFFFFFF || ArrayAt(*pcurrArray, iMatch).bRemappable))
             bsuccess = true;
         if (iMatch != 0xFFFFFFFF) {
             // Q14: the game's function-local static BSFixedString("Look") (0x145a591e0, guard 0x145a591e8, exit destructor
@@ -705,17 +705,17 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
                 new (&UserEvents_QLook_LookStr) BSFixedString("Look");
                 atexit(atexit_UserEvents_QLook_LookStr);
             }
-            if (ArrayAt(*pMappings, iMatch).strEventID == UserEvents_QLook_LookStr)
+            if (ArrayAt(*pcurrArray, iMatch).strEventID == UserEvents_QLook_LookStr)
                 bsuccess = true;
         }
         if (bsuccess) {
             if (iMatch != 0xFFFFFFFF) {
-                ArrayAt(*pMappings, iMatch).uiInputKey = ArrayAt(*pMappings, iMapping).uiInputKey;
-                arNameMatch = ArrayAt(*pMappings, iMatch).strEventID;
+                ArrayAt(*pcurrArray, iMatch).uiInputKey = ArrayAt(*pcurrArray, iMapping).uiInputKey;
+                arNameMatch = ArrayAt(*pcurrArray, iMatch).strEventID;
             }
-            arIDMatch = ArrayAt(*pMappings, iMapping).uiInputKey;
-            ArrayAt(*pMappings, iMapping).uiInputKey = aiButtonID;
-            ArrayQuickSort(*pMappings, MappingsValueCompFunc);
+            arIDMatch = ArrayAt(*pcurrArray, iMapping).uiInputKey;
+            ArrayAt(*pcurrArray, iMapping).uiInputKey = aiButtonID;
+            ArrayQuickSort(*pcurrArray, MappingsValueCompFunc);
         }
     }
     return bsuccess;
@@ -1059,8 +1059,8 @@ struct NamedSettingArray {
 
 // Copy-constructs count settings from the template, starting at index.
 void BSTArray_ConstructItems_ControlMap(NamedSettingArray* array, uint32_t index, uint32_t count, const NamedSetting& value) {
-    NamedSetting* slot = array->data + index;
-    for (uint32_t i = 0; i < count; ++i, ++slot) {
-        new (slot) NamedSetting(value);
+    NamedSetting* ploc = array->data + index;
+    for (uint32_t i = 0; i < count; ++i, ++ploc) {
+        new (ploc) NamedSetting(value);
     }
 }

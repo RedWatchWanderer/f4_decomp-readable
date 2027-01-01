@@ -95,21 +95,21 @@ bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
     BSPathBuilder_ApplyMeanderSettings(this);
     if (spRequest->ActorAttributes_ucTraversalFlags & 8)
         spSolution->SmoothHeights(spRequest);
-    bool startTangent = BSPathing_AdjustPathStartTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, *spSolution);
-    bool endTangent = false;
+    bool lockStartTangent = BSPathing_AdjustPathStartTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, *spSolution);
+    bool lockGoalTangent = false;
     if (bbuildDetailedPathRes)
-        endTangent = BSPathing_AdjustPathEndTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, *spSolution);
+        lockGoalTangent = BSPathing_AdjustPathEndTangent(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, spRequest, *spSolution);
 
     if (bUseTangentSmoothingSC_uValue_str)
     {
-        BSPathing_ComputePathTangents(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *spSolution, startTangent, endTangent);
-        if (startTangent)
+        BSPathing_ComputePathTangents(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *spSolution, lockStartTangent, lockGoalTangent);
+        if (lockStartTangent)
         {
             RequestRef ref = { spRequest };
             if (!(ref.get()->Start_Location_uiClientData & 8))
                 ValidateCurvatureOrClearTangentAtNode(*spSolution, 0, ref.get()->ActorAttributes_fRadius);
         }
-        if (endTangent)
+        if (lockGoalTangent)
         {
             if (spRequest->Goal_fNormalizedSpeedAtGoal == 0.0f)
                 ValidateCurvatureOrClearTangentAtNode(*spSolution, spSolution->CurrentPathingNodes_iSize - 1, spRequest->ActorAttributes_fRadius);
@@ -417,10 +417,10 @@ CHECK_END_LOCATION_RESULT CheckEndLocationAgainstHighLevelPath(const BSPathingRe
         float fRadius = rNode.IsVirtualTeleportDoorNode() ? 10.0f : arRequest.Goal.fGoalRadius;
         float fOuterRadius = fRadius + afAdditionalRadius;
         if (fabsf(fDeltaZ) < 180.0f) {
-            float fDistSq = fDeltaY * fDeltaY + fDeltaX * fDeltaX;
-            if (fDistSq < fOuterRadius * fOuterRadius) {
+            float fsqrLength = fDeltaY * fDeltaY + fDeltaX * fDeltaX;
+            if (fsqrLength < fOuterRadius * fOuterRadius) {
                 eResult = CELR_WITHIN_ADDITIONAL_RADIUS;
-                if (fDistSq < fRadius * fRadius)
+                if (fsqrLength < fRadius * fRadius)
                     eResult = CELR_WITHIN_GOAL_RADIUS;
             }
         }

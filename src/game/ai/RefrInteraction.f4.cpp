@@ -1213,13 +1213,13 @@ BSContainer::ForEachResult lambda_e333792d86dc21fcea4eec1ed8ab9cd5::operator()(
 
         // The other party: the target, or else the captured reference when it is not the actor itself.
         Actor* pOtherActor = 0;
-        TESObjectREFR* pOther = sptarget;
+        TESObjectREFR* ptarget = sptarget;
         if (spactor && !sptarget && arRef->formID != spactor->formID)
-            pOther = arRef;
-        if (pOther)
+            ptarget = arRef;
+        if (ptarget)
         {
-            if (pOther->formType == 0x41)
-                pOtherActor = static_cast<Actor*>(pOther);
+            if (ptarget->formType == 0x41)
+                pOtherActor = static_cast<Actor*>(ptarget);
         }
         // An actor other than the player that leaves an interaction with a flying actor while it is in the sky
         // cell of its worldspace is taken out of the sky cell.

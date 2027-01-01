@@ -344,24 +344,24 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
     if (!effect->GetFlag(18))
     {
         MagicTarget* ptarget = effect->pTarget;
-        MagicItem* spell = effect->pSpell;
-        TESObjectREFR* targetRef;
-        Actor* targetActor;
+        MagicItem* pspell = effect->pSpell;
+        TESObjectREFR* ptargetStatsObject;
+        Actor* pactorTarget;
         if (ptarget)
         {
-            targetRef = ptarget->vtbl->GetTargetStatsObject(ptarget);
-            targetActor = MagicTarget_GetTargetAsActor(ptarget);
+            ptargetStatsObject = ptarget->vtbl->GetTargetStatsObject(ptarget);
+            pactorTarget = MagicTarget_GetTargetAsActor(ptarget);
         }
         else
         {
-            targetRef = 0;
-            targetActor = 0;
+            ptargetStatsObject = 0;
+            pactorTarget = 0;
         }
 
         if (!effect->GetFlag(16) && !effect->GetFlag(17) && effect->IsNotSuspended())
         {
             bool delayed;
-            if (targetRef && !TESObjectREFR_Get3D(targetRef))
+            if (ptargetStatsObject && !TESObjectREFR_Get3D(ptargetStatsObject))
             {
                 effect->uiFlags |= 0x20;
                 delayed = true;
@@ -375,7 +375,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
             if (!effect->GetFlag(18) && !effect->GetFlag(17))
             {
                 if (!effect->GetFlag(0) && !TestBit(effect->pEffect->pEffectSetting->iFlags, 27) &&
-                    !spell->IsFood())
+                    !pspell->IsFood())
                 {
                     if (delayed || MagicItem_IsLoading(effect->pSpell))
                         effect->uiFlags |= 0x40;
@@ -383,23 +383,23 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                         ActiveEffect_StartHitEffects(effect);
                 }
                 effect->uiFlags |= 0x10000;
-                if (targetActor)
+                if (pactorTarget)
                 {
                     BGSPerk* perk = effect->pEffect->pEffectSetting->pPerk;
                     if (perk)
-                        Actor_AddTemporaryPerk(targetActor, perk);
+                        Actor_AddTemporaryPerk(pactorTarget, perk);
                 }
             }
 
             EffectSetting* setting = effect->pEffect->pEffectSetting;
-            if (targetActor && setting && TestBit(setting->iFormFlags, 22))
+            if (pactorTarget && setting && TestBit(setting->iFormFlags, 22))
             {
                 effect->usUniqueID = ActiveEffect_FindNextUniqueID(effect);
                 if (effect->usUniqueID)
                 {
                     BSPointerHandle applyCasterHandle = effect->hCaster;
                     BSPointerHandle targetHandle;
-                    const BSPointerHandle* targetHandlePtr = TESObjectREFR_GetHandle(targetActor, &targetHandle);
+                    const BSPointerHandle* targetHandlePtr = TESObjectREFR_GetHandle(pactorTarget, &targetHandle);
                     NiPointer<TESObjectREFR> applyTarget;
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(targetHandlePtr, &applyTarget);
                     NiPointer<TESObjectREFR> applyCaster;
@@ -430,7 +430,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
             {
                 bool restartHitEffects = TestBit(flags, 6);
                 bool restartSound = TestBit(flags, 5);
-                if ((restartHitEffects || restartSound) && (!targetRef || TESObjectREFR_Get3D(targetRef)))
+                if ((restartHitEffects || restartSound) && (!ptargetStatsObject || TESObjectREFR_Get3D(ptargetStatsObject)))
                 {
                     if (restartHitEffects)
                     {
@@ -457,7 +457,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                 else
                     expired = TestBit(effectSetting->iFlags, 9) || effect->fElapsedSeconds >= effect->fDuration;
 
-                if (expired || (targetActor && targetActor->vtbl->IsDead(targetActor, true) &&
+                if (expired || (pactorTarget && pactorTarget->vtbl->IsDead(pactorTarget, true) &&
                                 effect->vtbl->CanDispel(effect)))
                     effect->uiFlags |= 0x40000;
                 else
@@ -470,12 +470,12 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
     {
         if (effect->vtbl->CheckCanFinish(effect))
         {
-            Actor* targetActor = effect->pTarget ? MagicTarget_GetTargetAsActor(effect->pTarget) : 0;
-            if (targetActor)
+            Actor* pactorTarget = effect->pTarget ? MagicTarget_GetTargetAsActor(effect->pTarget) : 0;
+            if (pactorTarget)
             {
                 BGSPerk* perk = effect->pEffect->pEffectSetting->pPerk;
                 if (perk)
-                    Actor_RemoveTemporaryPerk(targetActor, perk);
+                    Actor_RemoveTemporaryPerk(pactorTarget, perk);
             }
             effect->vtbl->Finish(effect);
             effect->uiFlags |= 0x20000;
@@ -483,7 +483,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
             if (BSSoundHandle_IsValid(&effect->PersistentSound))
                 BSSoundHandle_Stop(&effect->PersistentSound);
 
-            if (targetActor && targetActor == TESObjectREFR_pPlayerRefr && effect->fDuration > 0.0f && ActiveEffect_IsExpired(effect) &&
+            if (pactorTarget && pactorTarget == TESObjectREFR_pPlayerRefr && effect->fDuration > 0.0f && ActiveEffect_IsExpired(effect) &&
                 effect->pSpell)
             {
                 MagicItem* spell = effect->pSpell;
@@ -501,11 +501,11 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                 }
             }
 
-            if (effect->usUniqueID != 0 && targetActor)
+            if (effect->usUniqueID != 0 && pactorTarget)
             {
                 BSPointerHandle removeCasterHandle = effect->hCaster;
                 BSPointerHandle targetHandle;
-                const BSPointerHandle* targetHandlePtr = TESObjectREFR_GetHandle(targetActor, &targetHandle);
+                const BSPointerHandle* targetHandlePtr = TESObjectREFR_GetHandle(pactorTarget, &targetHandle);
                 NiPointer<TESObjectREFR> removeTarget;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(targetHandlePtr, &removeTarget);
                 NiPointer<TESObjectREFR> removeCaster;

@@ -1113,10 +1113,10 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
         EffectSetting* data2 = apItem->pEffectSetting;
         if (data2) {
             if (data2->data_eArchetype == EffectArchetypes::SUMMON_CREATURE) {
-                SubObject* sub = data2->data_pAssociatedForm;
-                if (sub && sub->cFormType == 0x2d) {
-                    ThirdObject* third = sub->linked1B8;
-                    if (third && third->type1AC == 3)
+                SubObject* pform = data2->data_pAssociatedForm;
+                if (pform && pform->cFormType == 0x2d) {
+                    ThirdObject* prace = pform->linked1B8;
+                    if (prace && prace->type1AC == 3)
                         bSummonsExtraLargeCreature = true;
                 }
             }

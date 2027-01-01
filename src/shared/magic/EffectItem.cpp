@@ -719,12 +719,12 @@ extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t type);
 // src: reasoned name
 void* GetLightBaseForm(const layout::EffectItem* reference)
 {
-    layout::EffectSetting* data =
+    layout::EffectSetting* psetting =
         reference->pEffectSetting;
 
-    if (EffectArchetypes_GetAssociatedFormType(data->data.eArchetype) == SCPT_ID) {
+    if (EffectArchetypes_GetAssociatedFormType(psetting->data.eArchetype) == SCPT_ID) {
         TESForm* form =
-            data->data.pAssociatedForm;
+            psetting->data.pAssociatedForm;
         if (form && form->cFormType == 0x16) {
             layout::EffectSetting* currentData =
                 reference->pEffectSetting;
@@ -746,11 +746,11 @@ float GetAdjustedNonnegativeAmount(const layout::EffectItem* context, void* targ
 {
     const layout::EffectItem* contextBytes = context;
     layout::EffectSetting* owner = contextBytes->pEffectSetting;
-    layout::ActorValueInfo* source = owner->data.pAssociatedSkill;
+    layout::ActorValueInfo* pinfo = owner->data.pAssociatedSkill;
     float fcost = contextBytes->fRawCost;
 
-    if (target && source && source->eAVType == 2) {
-        const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(target) + 0x58, source);
+    if (target && pinfo && pinfo->eAVType == 2) {
+        const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(target) + 0x58, pinfo);
         fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(target) + 0x58, fcost, static_cast<int32_t>(index));
     }
 
@@ -1188,13 +1188,13 @@ void ReplaceTagsWithText_EffectItemReplaceTagsFunc(BSString& aInOutText, EffectI
     if (!strchr(aInOutText.QString(), '<'))
         return;
 
-    unsigned int uiBufferSize = static_cast<unsigned int>(aInOutText.QByteLengthWithNull());
-    char* pBuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiBufferSize, 8));
-    strcpy_s(pBuffer, uiBufferSize, aInOutText.QString());
+    unsigned int uibuffsize = static_cast<unsigned int>(aInOutText.QByteLengthWithNull());
+    char* pbuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibuffsize, 8));
+    strcpy_s(pbuffer, uibuffsize, aInOutText.QString());
     aInOutText.Set("", 0);
 
-    char* pText = pBuffer;
-    char* pTagStart = strchr(pBuffer, '<');
+    char* ptext = pbuffer;
+    char* pTagStart = strchr(pbuffer, '<');
     while (pTagStart)
     {
         bool bReplaced = false;
@@ -1202,62 +1202,62 @@ void ReplaceTagsWithText_EffectItemReplaceTagsFunc(BSString& aInOutText, EffectI
         if (pTagEnd)
         {
             *pTagEnd = 0;
-            char* pMember = strchr(pTagStart, '.');
-            if (pMember && pMember > pTagEnd)
-                pMember = NULL;
-            char* pLabel = strchr(pTagStart, '=');
-            if (pLabel && pLabel > pTagEnd)
-                pLabel = NULL;
-            if (pMember)
-                *pMember++ = 0;
-            if (pLabel)
-                *pLabel++ = 0;
+            char* psubtag = strchr(pTagStart, '.');
+            if (psubtag && psubtag > pTagEnd)
+                psubtag = NULL;
+            char* plabel = strchr(pTagStart, '=');
+            if (plabel && plabel > pTagEnd)
+                plabel = NULL;
+            if (psubtag)
+                *psubtag++ = 0;
+            if (plabel)
+                *plabel++ = 0;
 
-            bool bCapitalize = false;
-            if (pMember)
+            bool bforcecap = false;
+            if (psubtag)
             {
-                char* pCap = strstr(pMember, "Cap");
-                if (pCap)
+                char* pcap = strstr(psubtag, "Cap");
+                if (pcap)
                 {
-                    bCapitalize = true;
-                    *pCap = 0;
+                    bforcecap = true;
+                    *pcap = 0;
                 }
             }
 
-            const char* pswaptext = arReplaceFunc.EffectItemReplaceTagsFunc_operator_call(pTagStart + 1, pMember, pLabel);
+            const char* pswaptext = arReplaceFunc.EffectItemReplaceTagsFunc_operator_call(pTagStart + 1, psubtag, plabel);
             if (pswaptext)
             {
                 *pTagStart = 0;
-                aInOutText += pText;
+                aInOutText += ptext;
                 unsigned int uiStart = 0;
-                if (bCapitalize)
+                if (bforcecap)
                     uiStart = static_cast<unsigned int>(aInOutText.QLength());
                 aInOutText += pswaptext;
-                if (bCapitalize && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                if (bforcecap && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
                     aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
-                pText = pTagEnd + 1;
+                ptext = pTagEnd + 1;
                 bReplaced = true;
             }
             else
             {
                 *pTagEnd = '>';
-                if (pMember)
-                    pMember[-1] = '.';
-                if (pLabel)
-                    pLabel[-1] = '=';
+                if (psubtag)
+                    psubtag[-1] = '.';
+                if (plabel)
+                    plabel[-1] = '=';
             }
         }
         if (!bReplaced)
         {
             *pTagStart = 0;
-            aInOutText += pText;
+            aInOutText += ptext;
             aInOutText += "<";
-            pText = pTagStart + 1;
+            ptext = pTagStart + 1;
         }
-        pTagStart = strchr(pText, '<');
+        pTagStart = strchr(ptext, '<');
     }
-    aInOutText += pText;
-    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
+    aInOutText += ptext;
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
 }
 }   // namespace ns_ReplaceTagsWithText_EffectItemReplaceTagsFunc
 
@@ -1377,14 +1377,14 @@ struct LocalBSStringT {
 LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
-        size_t newLen = static_cast<size_t>(Length()) + addLen;
+        size_t uitotalLen = static_cast<size_t>(Length()) + addLen;
         size_t maxLen = sMaxLen;
-        if (newLen >= maxLen) {
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(this, pString, newLen);
+        if (uitotalLen >= maxLen) {
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(this, pString, uitotalLen);
             maxLen = sMaxLen;
             size_t cap = maxLen - 1;
-            newLen = (newLen < cap) ? newLen : cap;
-            addLen = newLen - Length();
+            uitotalLen = (uitotalLen < cap) ? uitotalLen : cap;
+            addLen = uitotalLen - Length();
         }
         if (pString) {
             uint32_t curLen = Length();
@@ -1396,8 +1396,8 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
             } else {
                 memcpy_s(dst, dstSize, apStr, addLen);
             }
-            pString[newLen] = 0;
-            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pString[uitotalLen] = 0;
+            sLen = static_cast<uint16_t>(uitotalLen <= 0xffff ? uitotalLen : 0xffff);
         } else {
             BSStringT_char_1_DynamicMemoryManagementPol_Set(this, apStr, 0);
         }
@@ -1553,9 +1553,9 @@ int PrintFormattedV(void* output, char* apFormat, va_list aList)
     if (strlen(apFormat) > sizeof(pstring))
         apFormat[sizeof(pstring) - 1] = '\0';
 
-    int result = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
+    int ires = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(output, pstring, false);
-    return result;
+    return ires;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF
 

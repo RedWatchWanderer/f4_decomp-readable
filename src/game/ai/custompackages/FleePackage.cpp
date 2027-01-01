@@ -183,14 +183,14 @@ bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* apActor, TESObject
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, best);
     hTeleportDoor = handle;
     TESObjectREFR* found = spstaticTeleportDoor_FleePackage;
-    bool result = found != 0;
+    bool bfoundDoor = found != 0;
     pcombatActor_FleePackage = 0;
     if (found)
     {
         spstaticTeleportDoor_FleePackage = 0;
         found->handleRefObject.DecRefHandle();
     }
-    return result;
+    return bfoundDoor;
 }
 }   // namespace ns_FleePackage_FindTeleportDoor
 
@@ -1320,10 +1320,10 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt32EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt32EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = FleePackage_lambda_41e3272f_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = FleePackage_lambda_41e3272f_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -1394,10 +1394,10 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt32EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt32EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = FleePackage_lambda_741ba3c7_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = FleePackage_lambda_741ba3c7_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -1468,10 +1468,10 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt32EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt32EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = FleePackage_lambda_9205c370_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = FleePackage_lambda_9205c370_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -1527,24 +1527,24 @@ struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSPathingAvoidNodeArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetSize
 

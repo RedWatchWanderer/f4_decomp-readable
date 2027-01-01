@@ -311,15 +311,15 @@ void BGSProcedureUseIdleMarkerExecState::UpdateMovingToTarget(BGSProcessContext&
     if (sptarget) {
         float fRadius = fAIMarkerDestinationRadius.uValue.f;
         // How far the actor is from the marker, squared.
-        float fDistSq = ractor->GetDistanceSqFromReference(sptarget, false, false, true);
+        float fcurrentDistanceSq = ractor->GetDistanceSqFromReference(sptarget, false, false, true);
         // Near: walk (move mode 0x41). Far: run, in the move mode the process picks for the distance.
-        int iMoveMode = 0x41;
-        bool bRun = fDistSq > 16384.0f;
-        if (bRun) {
-            float fRadiusSq = fRadius * fRadius;
-            iMoveMode = pproc->CalculateMoveMode(ractor, fDistSq, fRadiusSq, fRadiusSq * 4.0f, false, false);
+        int emoveMode = 0x41;
+        bool bcouldRun = fcurrentDistanceSq > 16384.0f;
+        if (bcouldRun) {
+            float fradSq = fRadius * fRadius;
+            emoveMode = pproc->CalculateMoveMode(ractor, fcurrentDistanceSq, fradSq, fradSq * 4.0f, false, false);
         }
-        pproc->SetActorsAnimation(ractor, iMoveMode, bRun);
+        pproc->SetActorsAnimation(ractor, emoveMode, bcouldRun);
     }
 }
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_UpdateMovingToTarget
@@ -561,25 +561,25 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(hTarget,
                                                                   sptarget);
-  Actor *actor = arContext.rParams->rProcessingActor;
-  AIProcess *process = actor->pCurrentProcess;
+  Actor *ractor = arContext.rParams->rProcessingActor;
+  AIProcess *process = ractor->pCurrentProcess;
   TESObjectREFR *target = sptarget.m_pObject;
   if (!target)
     return;
   float radius = fAIMarkerDestinationRadius.uValue.f;
-  if (!(TESObjectREFR_GetDistanceSqFromReference(actor, target, false, false, false) > radius * radius)) {
-    if ((pCurrentIdle && !AIProcess_GetPickNewIdle(process)) || actor->GetFlag(31) ||
+  if (!(TESObjectREFR_GetDistanceSqFromReference(ractor, target, false, false, false) > radius * radius)) {
+    if ((pCurrentIdle && !AIProcess_GetPickNewIdle(process)) || ractor->GetFlag(31) ||
         AllowIdleTimer.fTimeStamp - AITimer_fTimer > 0.0f)
       return;
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>
         currentRequest;
-    Actor_GetCurrentPathingRequest(actor, currentRequest);
+    Actor_GetCurrentPathingRequest(ractor, currentRequest);
     if (!currentRequest.ptr ||
-        (!Actor_IsWaitingOnPath(actor) && Actor_IsPathingComplete(actor))) {
+        (!Actor_IsWaitingOnPath(ractor) && Actor_IsPathingComplete(ractor))) {
       float tolerance = DEG_TO_RAD_BGSProcedureUseIdleMarker * fIdleMarkerAngleTolerance.uValue.f;
-      if (BSAngleWrapAndAbs(target->angle.z - actor->angle.z) > tolerance) {
-        if (Actor_RequestRotate(actor, target->angle.z, tolerance)) {
-          Actor_GetCurrentPathingRequest(actor, currentRequest);
+      if (BSAngleWrapAndAbs(target->angle.z - ractor->angle.z) > tolerance) {
+        if (Actor_RequestRotate(ractor, target->angle.z, tolerance)) {
+          Actor_GetCurrentPathingRequest(ractor, currentRequest);
           BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(&spPathRequest,
                         static_cast<PathingRequest *>(currentRequest.ptr));
         }
@@ -595,12 +595,12 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
             bstartNewIdle = false;
         }
         if (AIProcess_GetCurrentProcessIdle(process)) {
-          AIProcess_StopCurrentIdle(process, *actor, false, true);
+          AIProcess_StopCurrentIdle(process, *ractor, false, true);
         } else if (bstartNewIdle) {
           if (pidleMark->idles.cIdleCount > 0) {
             BSScrapArray<TESIdleForm *> idlearray(10);
             int icount =
-                BGSIdleCollection_GetIdlesForActor(&pidleMark->idles, actor, target, &idlearray);
+                BGSIdleCollection_GetIdlesForActor(&pidleMark->idles, ractor, target, &idlearray);
             if (icount) {
               switch (pidleMark->idles.GetPickType()) {
               case BGSIdleCollection::Random: {
@@ -617,19 +617,19 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
                 pCurrentIdle = idlearray[iPackageIdleNumber];
                 break;
               }
-              if (pCurrentIdle && !AIProcess_SetupSpecialIdle(actor->pCurrentProcess, *actor,
+              if (pCurrentIdle && !AIProcess_SetupSpecialIdle(ractor->pCurrentProcess, *ractor,
                                                  53, pCurrentIdle, false, 0))
                 pCurrentIdle = 0;
             }
           } else {
-            AIProcess_SetIdleTarget(actor->pCurrentProcess, hTarget);
+            AIProcess_SetIdleTarget(ractor->pCurrentProcess, hTarget);
             if (pidleMark->pAnimArchetype) {
-              ActorUtils_ChangeAnimArchetype(*actor, pidleMark->pAnimArchetype);
+              ActorUtils_ChangeAnimArchetype(*ractor, pidleMark->pAnimArchetype);
               arContext.SetNodeSucceeded();
             } else if (pidleMark->pAnimFlavor) {
-              ActorUtils_ChangeAnimFlavor(*actor, pidleMark->pAnimFlavor);
+              ActorUtils_ChangeAnimFlavor(*ractor, pidleMark->pAnimFlavor);
               arContext.SetNodeSucceeded();
-            } else if (!AIProcess_SetupSpecialIdle(actor->pCurrentProcess, *actor, 53, 0,
+            } else if (!AIProcess_SetupSpecialIdle(ractor->pCurrentProcess, *ractor, 53, 0,
                                       false, 0))
               pCurrentIdle = 0;
           }
@@ -637,8 +637,8 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
       }
     }
   } else {
-    AIProcess_StopCurrentIdle(process, *actor, false, true);
-    AIProcess_SetIdleTarget(actor->pCurrentProcess, BSUntypedPointerHandle_21_5_hNull);
+    AIProcess_StopCurrentIdle(process, *ractor, false, true);
+    AIProcess_SetIdleTarget(ractor->pCurrentProcess, BSUntypedPointerHandle_21_5_hNull);
     spPathRequest.Reset();
   }
 }

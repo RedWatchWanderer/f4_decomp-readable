@@ -772,33 +772,33 @@ void BGSCameraPath::InitItemImpl() {
     if (GetInitialized())
         return;
     Conditions.InitItem(this);
-    ShotListT *pnode = &ShotList;
-    ShotListT *pprev = 0;
-    while (pnode && (pnode->m_pkNext || pnode->m_item)) {
-        unsigned int tempint = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(pnode->m_item));
+    ShotListT *plist = &ShotList;
+    ShotListT *plastlist = 0;
+    while (plist && (plist->m_pkNext || plist->m_item)) {
+        unsigned int tempint = static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(plist->m_item));
         AddCompileIndex(tempint, GetFile(-1));
         BGSCameraShot *pshot = dynamic_cast<BGSCameraShot *>(GetFormByNumericID(tempint));
         if (!pshot) {
-            if (pprev) {
-                BSSimpleList_BGSCameraShot_Remove(pprev, pnode->m_item, 0, 0);
-                pnode = pprev->m_pkNext;
+            if (plastlist) {
+                BSSimpleList_BGSCameraShot_Remove(plastlist, plist->m_item, 0, 0);
+                plist = plastlist->m_pkNext;
             } else {
-                ShotListT *pnext = pnode->m_pkNext;
+                ShotListT *pnext = plist->m_pkNext;
                 if (pnext) {
-                    pnode->m_pkNext = pnext->m_pkNext;
-                    pnode->m_item = pnext->m_item;
+                    plist->m_pkNext = pnext->m_pkNext;
+                    plist->m_item = pnext->m_item;
                     pnext->m_pkNext = 0;
                     BSSimpleList_BGSCameraShot_RemoveAll(pnext, 0, 0);
                     MemoryManager_Deallocate(GetMemoryManager(), pnext, false);
                 } else {
-                    pnode->m_item = 0;
+                    plist->m_item = 0;
                 }
             }
             GetFormEditorIDLength();
         } else {
-            pnode->m_item = pshot;
-            pprev = pnode;
-            pnode = pnode->m_pkNext;
+            plist->m_item = pshot;
+            plastlist = plist;
+            plist = plist->m_pkNext;
         }
     }
     SetInitialized(true);
@@ -1310,14 +1310,14 @@ void BGSCameraPath::BGSCameraPath_InsertChildAfterPath(Item* apPrevPath, Entry* 
 {
     if (apNewChild)
     {
-        int position = 0;
+        int iindex = 0;
         if (apPrevPath)
         {
-            position = IndexOf(apPrevPath);
-            if (position != -1)
-                ++position;
+            iindex = IndexOf(apPrevPath);
+            if (iindex != -1)
+                ++iindex;
         }
-        BGSCameraPath_InsertChildAtIndex(position, apNewChild);
+        BGSCameraPath_InsertChildAtIndex(iindex, apNewChild);
     }
 }
 }   // namespace ns_BGSCameraPath_InsertChildAfterPath
@@ -1633,9 +1633,9 @@ extern "C" bool BGSCameraPath_CheckShotConditions(BGSCameraPath* a, TESObjectREF
             if (apShotList->m_pkNext == nullptr && apShotList->m_item == nullptr) {
                 break;
             }
-            void* p = apShotList->m_item;
-            if (p != nullptr) {
-                if (TESCondition_IsTrue_TESObjectREFR(static_cast<uint8_t*>(p) + 0xa0, apActionRef, apTargetRef)) {
+            void* pcamshot = apShotList->m_item;
+            if (pcamshot != nullptr) {
+                if (TESCondition_IsTrue_TESObjectREFR(static_cast<uint8_t*>(pcamshot) + 0xa0, apActionRef, apTargetRef)) {
                     break;
                 }
             }
@@ -2212,26 +2212,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BGSCameraPath_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath_2
 

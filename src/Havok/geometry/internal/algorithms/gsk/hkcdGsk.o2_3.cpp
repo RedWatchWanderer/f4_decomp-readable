@@ -828,15 +828,15 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 					hkVector4 edgeB; edgeB.setSub( b1, b0 );
 
 					support.setCross( edgeA, edgeB );
-					hkVector4 planeA; planeA.setCross( support, edgeA );
-					hkVector4 planeB; planeB.setCross( support, edgeB );
+					hkVector4 planeB; planeB.setCross( support, edgeA );
+					hkVector4 planeA; planeA.setCross( support, edgeB );
 
 					hkVector4 a0minusB0; a0minusB0.setSub( a0, b0 );
 					hkVector4 b1minusA0; b1minusA0.setSub( b1, a0 );
 					hkVector4 b0minusA1; b0minusA1.setSub( b0, a1 );
 
 					hkVector4 dots;
-					hkVector4Util::dot3_4vs4( a0minusB0, planeB, b0minusA1, planeB, a0minusB0, planeA, b1minusA0, planeA, dots );
+					hkVector4Util::dot3_4vs4( a0minusB0, planeA, b0minusA1, planeA, a0minusB0, planeB, b1minusA0, planeB, dots );
 					hkVector4Comparison comp;
 					comp = dots.greaterZero();
 					if ( comp.allAreSet<hkVector4ComparisonMask::MASK_XYZW>() )

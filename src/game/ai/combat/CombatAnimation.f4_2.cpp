@@ -476,7 +476,7 @@ public:
 template <class F>
 bool CombatAnimation::FindAnimation(const F& arFunctor)
 {
-    bool bFound = false;
+    bool bresult = false;
     BSScrapArray<const TESIdleForm*> idleArray;
     if (BSTSingletonSDMBase_pinstanceS_TESIdleManager->CollectIdles(ActionData, idleArray))
     {
@@ -492,10 +492,10 @@ bool CombatAnimation::FindAnimation(const F& arFunctor)
                 rpSecond = pIdle;
             }
         }
-        for (uint32_t i = 0; i < idleArray.QSize() && !bFound; ++i)
-            bFound = arFunctor(*this, idleArray[i]);
+        for (uint32_t i = 0; i < idleArray.QSize() && !bresult; ++i)
+            bresult = arFunctor(*this, idleArray[i]);
     }
-    return bFound;
+    return bresult;
 }
 
 template bool CombatAnimation::FindAnimation<lambda_0dd91ace56884174836ae4572f3998c9>(const lambda_0dd91ace56884174836ae4572f3998c9& arFunctor);

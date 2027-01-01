@@ -173,17 +173,17 @@ bool BSPathBuilder::FindVirtualNodeSegments(BSScrapArray<VirtualNodeSegment> &aR
     while (current <= last) {
         unsigned begin = NodesHaveNavMeshInfo.Find(current - first, true);
         if (begin != ~0u) {
-            int end = static_cast<int>(NodesHaveNavMeshInfo.Find(begin, false)) - 1;
-            if (end == -2)
-                end = NodesHaveNavMeshInfo.size - 1;
+            int lastNodeWithInfoIndex = static_cast<int>(NodesHaveNavMeshInfo.Find(begin, false)) - 1;
+            if (lastNodeWithInfoIndex == -2)
+                lastNodeWithInfoIndex = NodesHaveNavMeshInfo.size - 1;
             int start = begin + first;
-            end += first;
+            lastNodeWithInfoIndex += first;
             if (start > current) {
                 VirtualNodeSegment noNavmeshSegment = {current, start - 1, false};
                 aRetSegmentArray.Add(noNavmeshSegment);
             }
 
-            for (int i = start + 1; i <= end; ++i) {
+            for (int i = start + 1; i <= lastNodeWithInfoIndex; ++i) {
                 BSVirtualPathingNode *nodes = spSolution->VirtualPathingNodes.begin();
                 BSPathingLocation &prev = nodes[static_cast<unsigned>(i - 1)].Location;
                 BSPathingLocation &next = spSolution->GetVirtualNode(i)->Location;
@@ -203,9 +203,9 @@ bool BSPathBuilder::FindVirtualNodeSegments(BSScrapArray<VirtualNodeSegment> &aR
                 }
             }
 
-            VirtualNodeSegment navmeshSegment = {start, end, true};
+            VirtualNodeSegment navmeshSegment = {start, lastNodeWithInfoIndex, true};
             aRetSegmentArray.Add(navmeshSegment);
-            current = end + 1;
+            current = lastNodeWithInfoIndex + 1;
         } else {
             VirtualNodeSegment noNavmeshSegment = {current, last, false};
             aRetSegmentArray.Add(noNavmeshSegment);

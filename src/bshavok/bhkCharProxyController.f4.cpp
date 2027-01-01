@@ -270,7 +270,7 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate_UpdateTriggersSeen()
         pInteractions = &pDeferredCommands->DeferredHkObjectInteractionsCmdA.data()[index].ObjectInteractions;
     }
 
-    const hkVector4f savedVelocity = Proxy.GetProxy()->m_velocity;
+    const hkVector4f cachedLinVel = Proxy.GetProxy()->m_velocity;
     Proxy.GetProxy()->m_velocity = g_vectorfConstants_2_m128_f32_0;
 
     struct CollisionFilterInfo {
@@ -285,7 +285,7 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate_UpdateTriggersSeen()
 
     Proxy.Integrate(StepInfo, pInteractions);
 
-    Proxy.GetProxy()->m_velocity = savedVelocity;
+    Proxy.GetProxy()->m_velocity = cachedLinVel;
     Proxy.GetProxy()->m_collisionFilterInfo = savedFilterInfo.bits;
 }
 }   // namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate_UpdateTriggersSeen
@@ -1482,20 +1482,20 @@ private:
 
 // src: PC_PDB_2019 0x141dc6040
 bool bhkCharProxyController::CheckPenetrationImpl() {
-    bool result = false;
+    bool bpenetrating = false;
     if (GetWorld()) {
         hknpWorld *world = GetWorld()->spWorldNP;
         if (world) {
             hknpUniqueBodyIdHitCollector collector;
-            const hknpBody &body = *GetBody();
-            hknpClosestPointsQuery query(body, 0.0f);
+            const hknpBody &pbody = *GetBody();
+            hknpClosestPointsQuery query(pbody, 0.0f);
             query.m_filter = world->getCollisionQueryFilter();
-            world->getClosestPoints(query, *(const hkTransformf *)body.m_transform, &collector);
-            for (int i = 0; i < collector.m_hits_m_size && !result; ++i)
-                result = CheckLayerPenetration(COL_LAYER(collector.m_hits[i].m_hitBodyInfo_m_shapeCollisionFilterInfo & 0x7f));
+            world->getClosestPoints(query, *(const hkTransformf *)pbody.m_transform, &collector);
+            for (int i = 0; i < collector.m_hits_m_size && !bpenetrating; ++i)
+                bpenetrating = CheckLayerPenetration(COL_LAYER(collector.m_hits[i].m_hitBodyInfo_m_shapeCollisionFilterInfo & 0x7f));
         }
     }
-    return result;
+    return bpenetrating;
 }
 }   // namespace ns_bhkCharProxyController_CheckPenetrationImpl
 
@@ -1643,21 +1643,21 @@ public:
 // src: PC_PDB_2019 0x141dc7b90
 void bhkCharacterProxy::Integrate(hkStepInfo& arInfo, hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>* apObjectInteractionsOut)
 {
-    hknpCharacterProxy* pProxy = static_cast<hknpCharacterProxy*>(spProxyNP.val());
-    if (pProxy)
+    hknpCharacterProxy* pp = static_cast<hknpCharacterProxy*>(spProxyNP.val());
+    if (pp)
     {
         hknpBSWorld* pBSWorld = GethknpBSWorld();
-        bhkWorld* pWorld = pBSWorld ? pBSWorld->m_userData : 0;
-        bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
+        bhkWorld* pworld = pBSWorld ? pBSWorld->m_userData : 0;
+        bhkWorldLock lock(pworld, bhkWorldLock::kWrite);
 #ifdef __clang__
         // The constructor uses aligned stores at +0x10. Align only the
-        // temporary so the vfptr padding cannot move pWorld.
-        static_assert(__builtin_offsetof(bhkCharacterPointCollector, pWorld) == 0x400, "collector world");
+        // temporary so the vfptr padding cannot move pworld.
+        static_assert(__builtin_offsetof(bhkCharacterPointCollector, pworld) == 0x400, "collector world");
         alignas(16)
 #endif
-        bhkCharacterPointCollector castCollector(pProxy->m_bodyId, pWorld, &m_ignoredCollisionStartCollector);
-        m_ignoredCollisionStartCollector.pWorld = pWorld;
-        pProxy->integrateWithCollectors(arInfo, GethknpBSWorld()->getGravity(), castCollector, m_ignoredCollisionStartCollector, apObjectInteractionsOut);
+        bhkCharacterPointCollector castCollector(pp->m_bodyId, pworld, &m_ignoredCollisionStartCollector);
+        m_ignoredCollisionStartCollector.pWorld = pworld;
+        pp->integrateWithCollectors(arInfo, GethknpBSWorld()->getGravity(), castCollector, m_ignoredCollisionStartCollector, apObjectInteractionsOut);
         m_ignoredCollisionStartCollector.handleCollisions();
         m_ignoredCollisionStartCollector.pWorld = 0;
     }

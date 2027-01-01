@@ -225,7 +225,7 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
 {
     int64_t *pl1;
     int64_t *ptextureScreenshot;
-    uint64_t _DstSize;
+    uint64_t size;
     void * __restrict _Dst;
     struct { void * m0; uint32_t m8; unsigned int mc; } textureAccess;
 
@@ -237,13 +237,13 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
         BSGraphics_Renderer_MapTexture((uint64_t)(&BSGraphics_gRenderer), pl1[7], BSGraphics::MAP_READ, (int64_t)(&textureAccess));
         arWidth = (textureAccess.m8) >> 2;
         arHeight = (textureAccess.mc) / (textureAccess.m8);
-        _DstSize = (uint64_t)(textureAccess.mc);
+        size = (uint64_t)(textureAccess.mc);
         if (2 != MemoryManager_Instance_uiinitFence) {
             MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
         }
-        _Dst = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(_DstSize), (int)(0), (int)(0));
+        _Dst = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(size), (int)(0), (int)(0));
         auto t1 = textureAccess.m0;
-        imp_memcpy_s(_Dst, _DstSize, t1, _DstSize);
+        imp_memcpy_s(_Dst, size, t1, size);
         BSGraphics_Renderer_UnmapTexture((uint64_t)(&BSGraphics_gRenderer), *(pl1 + 7));
         BSGraphics_Renderer_Unlock((uint64_t)(&BSGraphics_gRenderer));
         pl1 = pl1 + 0x1;

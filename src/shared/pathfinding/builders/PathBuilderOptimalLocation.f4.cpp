@@ -56,19 +56,19 @@ bool PathBuilderOptimalLocation_BuildOptimalLocationPath(CountedRef* target, Sha
 // Runs a handler on the request object when its type matches the expected one.
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
 {
-    bool handled;
+    bool bret;
     if (request.object != 0 && request.object->GetType() == PathingRequestOptimalLocation_GetClassType()) {
         BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        handled = PathBuilderOptimalLocation_BuildOptimalLocationPath(&copy, &aspRetSolution);
+        bret = PathBuilderOptimalLocation_BuildOptimalLocationPath(&copy, &aspRetSolution);
         if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
-        handled = false;
+        bret = false;
     }
-    return handled;
+    return bret;
 }
 
 

@@ -174,10 +174,10 @@ int BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(PropertyCheck *check, 
     if (property.ePermissions == 1 || property.ePermissions == 3) {
       Internal::FunctionDescriptor funcCreationParams;
       funcCreationParams.kRetType.value = property.kType;
-      Internal::NativeFunctionStub getter(funcCreationParams);
+      Internal::NativeFunctionStub stubFunction(funcCreationParams);
       FunctionPtr psetFunc;
       BSScript_PropertyTypeInfo_GetGetFunction(&property, &psetFunc);
-      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->__this, &getter, psetFunc.pPtr))
+      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->__this, &stubFunction, psetFunc.pPtr))
         check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_e0106635_vftable>(asName);
     }
     if (property.ePermissions == 2 || property.ePermissions == 3) {
@@ -186,10 +186,10 @@ int BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(PropertyCheck *check, 
       descTable.pEntries[0].First = sPropertyAutoArg1C;
       descTable.pEntries[0].Second = property.kType;
       funcCreationParams.kDescTable.Adopt(descTable);
-      Internal::NativeFunctionStub setter(funcCreationParams);
+      Internal::NativeFunctionStub stubFunction(funcCreationParams);
       FunctionPtr psetFunc;
       BSScript_PropertyTypeInfo_GetSetFunction(&property, &psetFunc);
-      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->__this, &setter, psetFunc.pPtr))
+      if (!BSScript_LinkerProcessor_FunctionSignaturesMatch(check->__this, &stubFunction, psetFunc.pPtr))
         check->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_d33580e7_vftable>(asName);
     }
   }

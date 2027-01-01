@@ -520,12 +520,12 @@ struct PlayerControls {
 // lock, sets every input handler's flag at +0x18 from the event; continues the event (0).
 int ProcessEvent(PlayerControls* controls, const QuickContainerStateEvent& arEvent, void* source)
 {
-    bool enable = arEvent.OptionalValue_hasValue;
+    bool inQuickContainer = arEvent.OptionalValue_hasValue;
     BSAutoReadLock locker(&nsPlayerControls_HeldStateHandlerArrayLock);
     ControlsInputHandlerView** it = controls->Data_PrevLookVec_y == 0 ? 0 : controls->handlers;
     ControlsInputHandlerView** end = controls->Data_PrevLookVec_y == 0 ? 0 : controls->handlers + controls->Data_PrevLookVec_y;
     for (; it != end; ++it) {
-        (*it)->enabled = enable;
+        (*it)->enabled = inQuickContainer;
     }
     return Continue;
 }
@@ -784,9 +784,9 @@ void PlayerControls::SetupHeldStatesForForceRelease()
 
         for (PendingEntry** p = pBegin; p != pEnd; ++p)
         {
-            PendingEntry* pEntry = *p;
-            if (pEntry->m_uc20 != 0)
-                pEntry->m_uc21 = 1;
+            PendingEntry* iter = *p;
+            if (iter->m_uc20 != 0)
+                iter->m_uc21 = 1;
         }
 
         BSReadWriteLock_UnlockRead(pLock);
@@ -2410,8 +2410,8 @@ struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
+    uint32_t isize = arr->count;
+    for (uint32_t i = start; i < isize && result == -1; ++i) {
         if (((void**)arr->data)[i] == *(void**)key)
             result = i;
     }
@@ -2764,10 +2764,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_e75f3b23(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(parray, &pair);
     } else {
         result = 1;
     }
@@ -4246,11 +4246,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add
 
@@ -4270,9 +4270,9 @@ uint32_t BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Add(KeywordPointerArray
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x140f48740  bscore/BSTArray.inl:584
@@ -4288,11 +4288,11 @@ struct PlayerInputHandlerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t PlayerInputHandlerPtrArray::Add(PlayerInputHandler* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(PlayerInputHandler*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<PlayerInputHandler**>(data)[index]) PlayerInputHandler*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(PlayerInputHandler*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<PlayerInputHandler**>(data)[iindex]) PlayerInputHandler*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Add
 
@@ -4898,18 +4898,18 @@ public:
 
 bool AttackBlockHandler::IsPlayerThrowingWeapon() {
     PlayerObject* player = reinterpret_cast<PlayerObject*>(pPlayer_2);
-    AIProcess* process = player->pCurrentProcess;
+    AIProcess* pplayerProcess = player->pCurrentProcess;
     bool result;
 
-    if (process) {
+    if (pplayerProcess) {
         unsigned char formType = 0x2b;
         WeaponTest test = {};
         WeaponTest* capture = &test;
         int found;
 
         {
-            BSAutoLock guard(AIProcess_GetEquippedItemArrayLock(process));
-            EquippedItems* items = AIProcess_GetEquippedItemArray(process);
+            BSAutoLock guard(AIProcess_GetEquippedItemArrayLock(pplayerProcess));
+            EquippedItems* items = AIProcess_GetEquippedItemArray(pplayerProcess);
             if (items) {
                 EquippedItemVisitor visitor;
                 visitor.aeFormType = &formType;

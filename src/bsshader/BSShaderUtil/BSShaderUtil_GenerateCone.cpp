@@ -154,47 +154,47 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
                                        NiColorA akConeColor, bool abWireframe) {
   unsigned short segments = (15 < aiSegments) ? 15 : aiSegments;
   unsigned short triangles = segments * 4;
-  unsigned short *indices = new unsigned short[triangles * 3];
+  unsigned short *ptrilist = new unsigned short[triangles * 3];
   int vertices = segments * 2 + 2;
-  NiPoint3 *points = new NiPoint3[vertices];
+  NiPoint3 *pvertex = new NiPoint3[vertices];
   NiColorA *colors = new NiColorA[vertices];
   float step = 6.2831855f / segments;
-  points[0] = NiPoint3_ZERO;
-  points[segments + 1] = NiPoint3_UNIT_X * afLength;
-  for (unsigned short i = 1; i < segments + 1; i++) {
-    float angle = i * step;
-    points[i] = NiPoint3(0, cosf(angle) * afRadiusNear, sinf(angle) * afRadiusNear);
-    points[i + 1 + segments] = NiPoint3(afLength, cosf(angle) * afRadiusFar, sinf(angle) * afRadiusFar);
-    colors[i] = akConeColor;
-    colors[(size_t)segments + 1 + i] = akConeColor;
+  pvertex[0] = NiPoint3_ZERO;
+  pvertex[segments + 1] = NiPoint3_UNIT_X * afLength;
+  for (unsigned short ui = 1; ui < segments + 1; ui++) {
+    float angle = ui * step;
+    pvertex[ui] = NiPoint3(0, cosf(angle) * afRadiusNear, sinf(angle) * afRadiusNear);
+    pvertex[ui + 1 + segments] = NiPoint3(afLength, cosf(angle) * afRadiusFar, sinf(angle) * afRadiusFar);
+    colors[ui] = akConeColor;
+    colors[(size_t)segments + 1 + ui] = akConeColor;
   }
 
   unsigned short previous = segments;
   for (unsigned short j = 0; j < segments; j++) {
     unsigned short current = j + 1;
-    indices[ConeIndex(NearCap, segments, j, 0)] = 0;
-    indices[ConeIndex(NearCap, segments, j, 2)] = previous;
-    indices[ConeIndex(NearCap, segments, j, 1)] = current;
-    indices[ConeIndex(FarCap, segments, j, 0)] = segments + 1;
-    indices[ConeIndex(FarCap, segments, j, 1)] = previous + segments + 1;
-    indices[ConeIndex(FarCap, segments, j, 2)] = current + segments + 1;
-    indices[ConeIndex(SideA, segments, j, 0)] = current;
-    indices[ConeIndex(SideA, segments, j, 2)] = previous;
-    indices[ConeIndex(SideA, segments, j, 1)] = current + segments + 1;
-    indices[ConeIndex(SideB, segments, j, 0)] = previous;
-    indices[ConeIndex(SideB, segments, j, 1)] = current + segments + 1;
-    indices[ConeIndex(SideB, segments, j, 2)] = previous + segments + 1;
+    ptrilist[ConeIndex(NearCap, segments, j, 0)] = 0;
+    ptrilist[ConeIndex(NearCap, segments, j, 2)] = previous;
+    ptrilist[ConeIndex(NearCap, segments, j, 1)] = current;
+    ptrilist[ConeIndex(FarCap, segments, j, 0)] = segments + 1;
+    ptrilist[ConeIndex(FarCap, segments, j, 1)] = previous + segments + 1;
+    ptrilist[ConeIndex(FarCap, segments, j, 2)] = current + segments + 1;
+    ptrilist[ConeIndex(SideA, segments, j, 0)] = current;
+    ptrilist[ConeIndex(SideA, segments, j, 2)] = previous;
+    ptrilist[ConeIndex(SideA, segments, j, 1)] = current + segments + 1;
+    ptrilist[ConeIndex(SideB, segments, j, 0)] = previous;
+    ptrilist[ConeIndex(SideB, segments, j, 1)] = current + segments + 1;
+    ptrilist[ConeIndex(SideB, segments, j, 2)] = previous + segments + 1;
     previous = current;
   }
 
   BSTriShape *ptrishape = BSGraphics::Utility::CreateTriShape(
-      triangles, indices, vertices, points, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
+      triangles, ptrilist, vertices, pvertex, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
   NiBound frustumbound;
-  frustumbound.ComputeFromData(segments * 2, points);
+  frustumbound.ComputeFromData(segments * 2, pvertex);
   ptrishape->kModelBound.SetCenterAndRadius(frustumbound.m_kCenter, frustumbound.fRadius);
-  delete[] points;
+  delete[] pvertex;
   delete[] colors;
-  delete[] indices;
+  delete[] ptrilist;
 
   NiAlphaProperty *alpha = static_cast<NiAlphaProperty *>(
       MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
@@ -212,12 +212,12 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
   ptrishape->methods->attach(ptrishape, alpha);
 
   void *storage = MemoryManager::Instance().Allocate(0x88, 0, false);
-  BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
-  property->SetFlag(3, true);
-  property->SetFlag(31, true);
-  property->SetFlag(32, false);
+  BSEffectShaderProperty *pshaderProp = storage ? BSEffectShaderProperty_ctor(storage) : 0;
+  pshaderProp->SetFlag(3, true);
+  pshaderProp->SetFlag(31, true);
+  pshaderProp->SetFlag(32, false);
   if (abWireframe)
-    property->SetFlag(48, true);
-  ptrishape->SetEffect(property);
+    pshaderProp->SetFlag(48, true);
+  ptrishape->SetEffect(pshaderProp);
   return ptrishape;
 }

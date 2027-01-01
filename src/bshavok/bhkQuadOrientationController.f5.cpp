@@ -159,17 +159,17 @@ bhkQuadOrientationController::bhkQuadOrientationController(const bhkCharacterCon
         }
     }
 
-    uint32_t count = 0;
+    uint32_t uivalidCount = 0;
     if (FLT_MIN != SupportQueryPosA_BS[0](0))
-        count = 1;
+        uivalidCount = 1;
     if (FLT_MIN != SupportQueryPosA_BS[1](0))
-        ++count;
+        ++uivalidCount;
     if (FLT_MIN != SupportQueryPosA_BS[2](0))
-        ++count;
+        ++uivalidCount;
     if (FLT_MIN != SupportQueryPosA_BS[3](0))
-        ++count;
+        ++uivalidCount;
 
-    if (count != 4 && arCC.GetShape()) {
+    if (uivalidCount != 4 && arCC.GetShape()) {
         const hknpShape* pShape = arCC.GetShape();
         hkAabb aabb;
         pShape->calcAabb(hkTransform::getIdentity(), aabb);
@@ -177,19 +177,19 @@ bhkQuadOrientationController::bhkQuadOrientationController(const bhkCharacterCon
             const hknpCompoundShape* pCompound = static_cast<const hknpCompoundShape*>(pShape);
             uint32_t i = 0;
             for (hknpCompoundShape::InstanceIterator it(*pCompound); it.isValid() && i <= 3; ++i, it.next()) {
-                const hknpShape* pChild = it.getValue().m_shape;
+                const hknpShape* phkchildShape = it.getValue().m_shape;
                 const uint32_t uiDefault = bhkCharacterController_uiBumperMaterialIDS;
-                if (bhkUtilFunctions::GetMaterialForShape(pChild, (uint32_t)-1) != uiDefault)
-                    pChild->getType();
+                if (bhkUtilFunctions::GetMaterialForShape(phkchildShape, (uint32_t)-1) != uiDefault)
+                    phkchildShape->getType();
             }
         }
-        hkVector4 vMax;
-        vMax.setMul(aabb.m_max, hkSimdReal(0.9f));
-        hkVector4 vMin;
-        vMin.setMul(aabb.m_min, hkSimdReal(0.9f));
-        SupportQueryPosA_BS[0].set(0.0f, vMax.getComponent<1>().getReal(), 0.0f, 0.0f);
-        SupportQueryPosA_BS[1].set(0.0f, vMin.getComponent<1>().getReal(), 0.0f, 0.0f);
-        SupportQueryPosA_BS[2].set(vMin.getComponent<0>().getReal(), 0.0f, 0.0f, 0.0f);
-        SupportQueryPosA_BS[3].set(vMax.getComponent<0>().getReal(), 0.0f, 0.0f, 0.0f);
+        hkVector4 adjustedAabbMax;
+        adjustedAabbMax.setMul(aabb.m_max, hkSimdReal(0.9f));
+        hkVector4 adjustedAabbMin;
+        adjustedAabbMin.setMul(aabb.m_min, hkSimdReal(0.9f));
+        SupportQueryPosA_BS[0].set(0.0f, adjustedAabbMax.getComponent<1>().getReal(), 0.0f, 0.0f);
+        SupportQueryPosA_BS[1].set(0.0f, adjustedAabbMin.getComponent<1>().getReal(), 0.0f, 0.0f);
+        SupportQueryPosA_BS[2].set(adjustedAabbMin.getComponent<0>().getReal(), 0.0f, 0.0f, 0.0f);
+        SupportQueryPosA_BS[3].set(adjustedAabbMax.getComponent<0>().getReal(), 0.0f, 0.0f, 0.0f);
     }
 }

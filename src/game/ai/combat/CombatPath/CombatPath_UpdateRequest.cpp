@@ -235,10 +235,10 @@ public:
 void CombatPath::UpdateRequest()
 {
     CombatHandlePtr<Actor> spactor(hActor);
-    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest(CloneRequest());
+    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest(CloneRequest());
 
     if (!spactor || !reinterpret_cast<const MovementStatePathingView*>(
-            static_cast<const IMovementState*>(static_cast<Actor*>(spactor)))->DoUpdatePathingRequest(spRequest))
+            static_cast<const IMovementState*>(static_cast<Actor*>(spactor)))->DoUpdatePathingRequest(sprequest))
     {
         STATE eOldState = eState;
         if (eOldState == FAILED)

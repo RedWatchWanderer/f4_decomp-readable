@@ -366,7 +366,7 @@ public:
 // src: PC_PDB_2019 0x1406da820
 void BGSProcedureFollow::Process(BGSProcessContext& arContext) const
 {
-    BGSProcedureFollowExecState& rExecState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
+    BGSProcedureFollowExecState& rfollowExecState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
 
     const BGSPackageDataBool* pMatchSpeed = GetParamL<BGSPackageDataBool>(4, arContext.rParams.pPackageData);
     bool bMatchSpeed = pMatchSpeed ? pMatchSpeed->GetValue() : false;
@@ -375,33 +375,33 @@ void BGSProcedureFollow::Process(BGSProcessContext& arContext) const
     const BGSPackageDataFloat* pMin = GetParamL<BGSPackageDataFloat>(1, arContext.rParams.pPackageData);
     if (pMin)
         fMin = pMin->fValue;
-    rExecState.fMinDistance = fMin;
+    rfollowExecState.fMinDistance = fMin;
 
     float fMax = fFollowMatchSpeedZoneWidth_uValue_str;
     const BGSPackageDataFloat* pMax = GetParamL<BGSPackageDataFloat>(2, arContext.rParams.pPackageData);
     if (pMax)
         fMax = pMax->fValue;
-    rExecState.fMaxDistance = fMax;
+    rfollowExecState.fMaxDistance = fMax;
 
-    if (!(rExecState.fMaxDistance >= rExecState.fMinDistance))
+    if (!(rfollowExecState.fMaxDistance >= rfollowExecState.fMinDistance))
     {
-        float fTemp = rExecState.fMinDistance;
-        rExecState.fMinDistance = rExecState.fMaxDistance;
-        rExecState.fMaxDistance = fTemp;
+        float fTemp = rfollowExecState.fMinDistance;
+        rfollowExecState.fMinDistance = rfollowExecState.fMaxDistance;
+        rfollowExecState.fMaxDistance = fTemp;
     }
 
     NiPointer<TESObjectREFR> sptarget;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rExecState.hTarget, sptarget);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rfollowExecState.hTarget, sptarget);
     if (sptarget)
     {
-        rExecState.Process(arContext, bMatchSpeed);
+        rfollowExecState.Process(arContext, bMatchSpeed);
     }
     else
     {
         InitExecState(arContext);
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rExecState.hTarget, sptarget);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rfollowExecState.hTarget, sptarget);
         if (sptarget)
-            rExecState.Process(arContext, bMatchSpeed);
+            rfollowExecState.Process(arContext, bMatchSpeed);
     }
 }
 }   // namespace ns_BGSProcedureFollow_Process

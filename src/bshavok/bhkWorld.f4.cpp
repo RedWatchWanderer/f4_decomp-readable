@@ -86,13 +86,13 @@ public:
 // src: PC_PDB_2019 0x141d6c590
 void hclBSWorld::AddClothInstances(const BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>& arClothInstanceA)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(QWorldLock());
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> worldWriteLock(QWorldLock());
     typedef BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::const_iterator It;
     for (It it = arClothInstanceA.begin(), itEnd = arClothInstanceA.end(); it != itEnd; ++it)
     {
-        hclClothInstance* pInstance = *it;
-        if (m_clothInstances.indexOf(pInstance) == -1)
-            addClothInstance(pInstance);
+        hclClothInstance* pcloth = *it;
+        if (m_clothInstances.indexOf(pcloth) == -1)
+            addClothInstance(pcloth);
     }
 }
 }   // namespace ns_hclBSWorld_AddClothInstances
@@ -1253,10 +1253,10 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
         float stepLength = bhkWorld_fStepTimeS * factor;
         if (spClothWorld) {
             const hkArray<hclClothInstance *> &instances = spClothWorld->m_clothInstances;
-            for (hclClothInstance *cloth : instances) {
-                hclConstraintStiffnessModelUtil::setStiffnessModel(cloth, hclConstraintStiffnessModelUtil::DEFAULT, slowMotion, 1.0f);
-                if (cloth->m_transformSets.getSize() > 0) {
-                    BSClothUtils::BSTransformSet *first = cloth->m_transformSets[0];
+            for (hclClothInstance *pcloth : instances) {
+                hclConstraintStiffnessModelUtil::setStiffnessModel(pcloth, hclConstraintStiffnessModelUtil::DEFAULT, slowMotion, 1.0f);
+                if (pcloth->m_transformSets.getSize() > 0) {
+                    BSClothUtils::BSTransformSet *first = pcloth->m_transformSets[0];
                     auto& root = first->GetRootTransform();
                     const NiPoint3& position = root.m_Translate;
                     NiPoint3 oldTranslation = {position.x - first->SimulationOffset.x,
@@ -1269,10 +1269,10 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
                         previousWorld.m_translation.m_quad = _mm_load_ps(translation.m_pt);
                         previousWorld.m_rotation.setIdentity();
                         previousWorld.m_scale.setConstant<HK_QUADREAL_1>();
-                        BSClothUtils::Teleport(cloth, previousWorld, hkQsTransformf_identityStorage_2, 0, 0);
+                        BSClothUtils::Teleport(pcloth, previousWorld, hkQsTransformf_identityStorage_2, 0, 0);
                         teleported = true;
                     }
-                    for (BSClothUtils::BSTransformSet *current : cloth->m_transformSets) {
+                    for (BSClothUtils::BSTransformSet *current : pcloth->m_transformSets) {
                         if (teleported)
                             {
                             __declspec(align(16)) NiPoint3A translation(position);
@@ -1693,18 +1693,18 @@ bool bhkWorld::PickObject(bhkPickData &arPickData) {
   } else {
     static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance))
         ->timer("TtPickObject");
-    hknpBSWorld *world = spWorldNP;
-    if (world) {
+    hknpBSWorld *pnpWorld = spWorldNP;
+    if (pnpWorld) {
       bhkWorldReadLock lock(this);
-      arPickData.spCastWorld = world;
+      arPickData.spCastWorld = pnpWorld;
       hknpClosestHitCollector closest;
-      hknpCollisionQueryCollector *collector =
+      hknpCollisionQueryCollector *pcollector =
           arPickData.pnpCollector ? arPickData.pnpCollector : &closest;
-      collector->reset();
+      pcollector->reset();
       hknpBSCustomCollisionFilter customFilter;
       customFilter.CollideAgainstLayers = arPickData.CustomCollideLayers;
       if (!arPickData.CustomCollideLayers) {
-        arPickData.npCastQuery.m_filter = world->getCollisionFilter();
+        arPickData.npCastQuery.m_filter = pnpWorld->getCollisionFilter();
       } else {
         customFilter.CustomFilter =
             arPickData.npCastQuery.m_filterData.m_collisionFilterInfo;
@@ -1712,12 +1712,12 @@ bool bhkWorld::PickObject(bhkPickData &arPickData) {
             hknpBSCustomCollisionFilter_QueryFilterValueSC;
         arPickData.npCastQuery.m_filter = &customFilter;
       }
-      world->castRay(arPickData.npCastQuery, collector);
-      if (collector->hasHit()) {
+      pnpWorld->castRay(arPickData.npCastQuery, pcollector);
+      if (pcollector->hasHit()) {
         hit = true;
         if (!arPickData.eCollectorType && arPickData.pnpCollector)
-          static_cast<hknpAllHitsCollector *>(collector)->sortHits();
-        arPickData.npResult = *collector->getHits();
+          static_cast<hknpAllHitsCollector *>(pcollector)->sortHits();
+        arPickData.npResult = *pcollector->getHits();
       }
     }
     static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance))
@@ -1920,8 +1920,8 @@ bool bhkWorld::AddObjectsAndMoveController(NiAVObject* apObject, NiAVObject* apR
             MoveControllerVisitor visitor = { colObjA, this, objectGroup, firstColObject, apRoot };
             BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(apRoot, visitor);
 
-            for (bhkNPCollisionObject* pCollision : colObjA)
-                pCollision->AddToWorld(*this);
+            for (bhkNPCollisionObject* pcolObj : colObjA)
+                pcolObj->AddToWorld(*this);
         }
     }
     return false;
@@ -2265,7 +2265,7 @@ bool bhkWorld::RemovePhysicsStepListener(bhkIWorldStepListener& arListener)
 {
     AutoMemContext context(kHavokContext);
     bool removed = false;
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(StepListenerALock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> wl(StepListenerALock);
     const uint32_t index = StepListenerA.Find(&arListener);
     if (index != static_cast<uint32_t>(-1)) {
         StepListenerA.Remove(index);
@@ -2643,59 +2643,59 @@ void SolveClothJob(void *apData) {
   hkTimeFunctionHelper jobTimer(hkMonitorStream::getInstancePtr(),
                                 "TtSolveClothJob");
   MemoryContext context(0x3a);
-  ClothJobData &data = BSClothJobs_ClothJobA[static_cast<int>(reinterpret_cast<hkLong>(apData))];
-  unsigned uiNumSteps = 1;
-  const hclClothData *clothData = data.executionData.m_clothInstance->m_clothData;
-  int state = data.executionData.m_clothInstance->m_currentState;
-  const hclClothState *clothState = clothData->m_clothStateDatas[state];
+  ClothJobData &rjob = BSClothJobs_ClothJobA[static_cast<int>(reinterpret_cast<hkLong>(apData))];
+  unsigned numJobSteps = 1;
+  const hclClothData *clothData = rjob.executionData.m_clothInstance->m_clothData;
+  int currentState = rjob.executionData.m_clothInstance->m_currentState;
+  const hclClothState *clothState = clothData->m_clothStateDatas[currentState];
   BSClothUtils::BSTransformSet *ptransformSet =
       static_cast<BSClothUtils::BSTransformSet *>(
-          data.executionData.m_clothInstance->m_transformSets[0]);
+          rjob.executionData.m_clothInstance->m_transformSets[0]);
   if (ptransformSet->bSettleOnTransitionToSim &&
       ptransformSet->eTargetLodLevel == ::BSClothUtils::LOD_SIMULATED &&
       ptransformSet->TransitionToSimulateStage != 0 &&
       ptransformSet->bFirstFrame && ptransformSet->bFirstStep) {
-    uiNumSteps = BSClothJobs_uNumSimSettleSteps_uValue_str;
-    ptransformSet->BeginFrame(0.0f, 0.0f, uiNumSteps * bhkWorld_fStepTimeS,
-                             bhkWorld_fStepTimeS, uiNumSteps);
+    numJobSteps = BSClothJobs_uNumSimSettleSteps_uValue_str;
+    ptransformSet->BeginFrame(0.0f, 0.0f, numJobSteps * bhkWorld_fStepTimeS,
+                             bhkWorld_fStepTimeS, numJobSteps);
   }
-  for (unsigned step = 0; step < uiNumSteps; ++step) {
+  for (unsigned step = 0; step < numJobSteps; ++step) {
     {
       hkTimeFunctionHelper switchTimer(hkMonitorStream::getInstancePtr(),
                                        "TtSwitchClothState");
       int targetLod = ptransformSet->eTargetLodLevel;
       if (ptransformSet->QClothSupportsLOD()) {
         if (targetLod == 0) {
-          if (state == ptransformSet->SimulateStateIndex) {
-            state = ptransformSet->AnimateStateIndex;
-            data.executionData.m_clothInstance->setCurrentState(state);
-            clothState = clothData->m_clothStateDatas[state];
+          if (currentState == ptransformSet->SimulateStateIndex) {
+            currentState = ptransformSet->AnimateStateIndex;
+            rjob.executionData.m_clothInstance->setCurrentState(currentState);
+            clothState = clothData->m_clothStateDatas[currentState];
             ptransformSet->ResetPrediction();
           }
           ptransformSet->TransitionToSimulateStage = 0;
-        } else if (state == ptransformSet->AnimateStateIndex) {
+        } else if (currentState == ptransformSet->AnimateStateIndex) {
           if (ptransformSet->TransitionToSimulateStage == -1) {
             ptransformSet->TransitionToSimulateStage = 0;
           } else if (ptransformSet->TransitionToSimulateStage == 0) {
-            hclClothInstance *clothInstance = data.executionData.m_clothInstance;
-            for (hclSimClothInstance **it = clothInstance->m_simClothInstances.begin(),
-                                     **itEnd = clothInstance->m_simClothInstances.end();
+            hclClothInstance *pclothInstance = rjob.executionData.m_clothInstance;
+            for (hclSimClothInstance **it = pclothInstance->m_simClothInstances.begin(),
+                                     **itEnd = pclothInstance->m_simClothInstances.end();
                  it != itEnd; ++it) {
               hclSimClothInstance *simCloth = *it;
               simCloth->m_particlePositionsPrevious = simCloth->m_particlePositions;
               hclCharacterUtils::resetPreviousTransferMotionTransform(
-                  clothInstance, simCloth);
+                  pclothInstance, simCloth);
             }
             ptransformSet->TransitionToSimulateStage = 1;
           } else {
             ptransformSet->bFirstStepInSimulate = true;
-            hclClothInstance *clothInstance = data.executionData.m_clothInstance;
+            hclClothInstance *clothInstance = rjob.executionData.m_clothInstance;
             for (hclSimClothInstance **it = clothInstance->m_simClothInstances.begin(),
                                      **itEnd = clothInstance->m_simClothInstances.end();
                  it != itEnd; ++it) {
-              hclSimClothInstance *simCloth = *it;
-              if (simCloth->getSimulationInfo().m_transferMotionEnabled) {
-                const hclSimClothData *simClothData = simCloth->m_simClothData;
+              hclSimClothInstance *psimClothInstance = *it;
+              if (psimClothInstance->getSimulationInfo().m_transferMotionEnabled) {
+                const hclSimClothData *simClothData = psimClothInstance->m_simClothData;
                 hclTransformSet *set = clothInstance->m_transformSets
                     [simClothData->m_transferMotionData.m_transformSetIndex];
                 hkQsTransformf currentWorldFromModel;
@@ -2704,24 +2704,24 @@ void SolveClothJob(void *apData) {
                                            .m_transformIndex](0, 0));
                 hkQsTransformf previousWorldFromModel;
                 hkQsTransformf_setFromTransform_hkTransformf(&previousWorldFromModel,
-                              simCloth->m_previousTransferWorldFromModel);
+                              psimClothInstance->m_previousTransferWorldFromModel);
                 hclCharacterUtils::transferMotionPrevBufferOnly(
-                    simCloth, previousWorldFromModel, currentWorldFromModel,
+                    psimClothInstance, previousWorldFromModel, currentWorldFromModel,
                     1.0f, 1.0f);
               }
             }
-            state = ptransformSet->SimulateStateIndex;
-            data.executionData.m_clothInstance->setCurrentState(state);
-            clothState = clothData->m_clothStateDatas[state];
+            currentState = ptransformSet->SimulateStateIndex;
+            rjob.executionData.m_clothInstance->setCurrentState(currentState);
+            clothState = clothData->m_clothStateDatas[currentState];
             ptransformSet->TransitionToSimulateStage = 0;
           }
         }
       }
     }
-    if (data.executionData.m_world->_reusingBuffers()) {
-      data.executionData.m_runtimeBuffer =
-          data.executionData.m_world->_getNextAvailableBuffer();
-      if (!data.executionData.m_runtimeBuffer)
+    if (rjob.executionData.m_world->_reusingBuffers()) {
+      rjob.executionData.m_runtimeBuffer =
+          rjob.executionData.m_world->_getNextAvailableBuffer();
+      if (!rjob.executionData.m_runtimeBuffer)
         continue;
     }
     hkUint64 startTicks = hkStopwatch_getTickCounter();
@@ -2731,21 +2731,21 @@ void SolveClothJob(void *apData) {
               hkMonitorStream::getInstance().getEnd());
       h->m_commandAndMonitor = "Ot";
       h->m_objectName =
-          data.executionData.m_clothInstance->m_clothData->m_name.cString();
+          rjob.executionData.m_clothInstance->m_clothData->m_name.cString();
       h->setTime();
       hkMonitorStream::getInstance().setEnd(reinterpret_cast<char *>(h + 1));
     }
-    data.executionData.m_clothInstance->_preExecuteCloth(data.executionData);
+    rjob.executionData.m_clothInstance->_preExecuteCloth(rjob.executionData);
     TimerBegin("TtExecute Operators");
     for (const int *it = clothState->m_operators.begin(),
                    *itEnd = clothState->m_operators.end();
          it != itEnd; ++it)
       hclOperatorDispatcher::_dispatchCpu(clothData->m_operators[*it],
-                                          data.executionData);
+                                          rjob.executionData);
     TimerEnd();
     hkUint64 elapsedTicks = hkStopwatch_getTickCounter() - startTicks;
-    data.fElapsedTime = hkStopwatch_divide64(elapsedTicks, hkStopwatch_getTicksPerSecond());
-    data.executionData.m_clothInstance->_postExecuteCloth(data.executionData);
+    rjob.fElapsedTime = hkStopwatch_divide64(elapsedTicks, hkStopwatch_getTicksPerSecond());
+    rjob.executionData.m_clothInstance->_postExecuteCloth(rjob.executionData);
     TimerEnd();
   }
 }
@@ -3262,14 +3262,14 @@ public:
 template <>
 uint32_t BSTArray<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(
     DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>&& amValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>));
     }
-    ::new (static_cast<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>*>(data) + idx) DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>(
+    ::new (static_cast<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>*>(data) + iindex) DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>(
         static_cast<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>&&>(amValue));
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_hknpBSScaleConvexShapeCommand
 

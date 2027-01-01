@@ -940,8 +940,8 @@ BSEventNotifyControl GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent(
                                    const TESBookReadEvent &arEvt,
                                    BSTEventSource<TESBookReadEvent> *) {
   MemoryContext context(18);
-  bool hasInstance = arEvt.usUniqueID != 0;
-  if (hasInstance) {
+  bool bhasValidUniqueID = arEvt.usUniqueID != 0;
+  if (bhasValidUniqueID) {
     uint64_t instanceHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiBaseID);
     EventFilter filter;
     ArgumentBuilder arguments(BSScript_ZeroFunctionArguments);
@@ -951,7 +951,7 @@ BSEventNotifyControl GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent(
   if (arEvt.hRef) {
     uint64_t handle = sink->handles->methods->getHandle(
         sink->handles, arEvt.hRef->cFormType, arEvt.hRef);
-    if (hasInstance) {
+    if (bhasValidUniqueID) {
       EventFilter filter;
       ArgumentBuilder arguments(BSScript_ZeroFunctionArguments);
       GameVM_SendEventToRelated(sink->gameVM, handle, sOnReadEventC, arguments, filter,
@@ -1662,13 +1662,13 @@ uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& arEvt, void* s
     MemoryContextTracker tracker(0x12);
     {
         Form* obj = arEvt.hActor;
-        uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
+        uint64_t hobjHandle = handlePolicy->GetHandleForObject(obj->formType, obj);
         ScrapFunc filterFunc;
         SingleObjectRefrHandleArgument arg;
         ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.hTargetFurniture, ivm));
         SmartPtr callback;
         const uint64_t* evName = (arEvt.eType == ::TESFurnitureEvent::FURNITURE_EVENT_ENTER) ? &sOnSitEventC : &sOnGetUpEventC;
-        GameVM_SendEventToObjectAndRelated(vm, handle, evName, &argFunc, &filterFunc, &callback);
+        GameVM_SendEventToObjectAndRelated(vm, hobjHandle, evName, &argFunc, &filterFunc, &callback);
     }
     if (arEvt.eType == ::TESFurnitureEvent::FURNITURE_EVENT_EXIT) {
         GameScript_HandlePolicy_UpdatePersistence(handlePolicy);
@@ -3017,11 +3017,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
                     SingleObjectRefrHandleArgument(arEvt.spObjectDestroyed, *pVM), filter,
                     Callback());
     }
-    VMHandle item =
+    VMHandle hsecondaryObjHandle =
         rHandlePolicy.GetHandle(arEvt.spObjectDestroyed.m_pObject->cFormType, arEvt.spObjectDestroyed.m_pObject);
     {
       Filter filter;
-      GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectDestroyedEventC,
+      GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectDestroyedEventC,
                     SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
@@ -3208,11 +3208,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
                     SingleObjectRefrHandleArgument(arEvt.spMovedItem, *pVM), filter,
                     Callback());
     }
-    VMHandle item =
+    VMHandle hsecondaryObjHandle =
         rHandlePolicy.GetHandle(arEvt.spMovedItem.m_pObject->cFormType, arEvt.spMovedItem.m_pObject);
     {
       Filter filter;
-      GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectMovedEventC,
+      GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectMovedEventC,
                     SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
@@ -3398,11 +3398,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
                     SingleObjectRefrHandleArgument(arEvt.spPlacedItem, *pVM), filter,
                     Callback());
     }
-    VMHandle item =
+    VMHandle hsecondaryObjHandle =
         rHandlePolicy.GetHandle(arEvt.spPlacedItem.m_pObject->cFormType, arEvt.spPlacedItem.m_pObject);
     {
       Filter filter;
-      GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectPlacedEventC,
+      GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectPlacedEventC,
                     SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
@@ -3588,11 +3588,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
                     SingleObjectRefrHandleArgument(arEvt.spRepairedItem, *pVM), filter,
                     Callback());
     }
-    VMHandle item =
+    VMHandle hsecondaryObjHandle =
         rHandlePolicy.GetHandle(arEvt.spRepairedItem.m_pObject->cFormType, arEvt.spRepairedItem.m_pObject);
     {
       Filter filter;
-      GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectRepairedEventC,
+      GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectRepairedEventC,
                     SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
@@ -3778,11 +3778,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemGrabbedEvent &arEvt,
                     SingleObjectRefrHandleArgument(arEvt.spGrabbedItem, *pVM), filter,
                     Callback());
     }
-    VMHandle item =
+    VMHandle hsecondaryObjHandle =
         rHandlePolicy.GetHandle(arEvt.spGrabbedItem.m_pObject->cFormType, arEvt.spGrabbedItem.m_pObject);
     {
       Filter filter;
-      GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectGrabbedEventC,
+      GameVM_SendEventToObjectAndRelated(&rGameVM, hsecondaryObjHandle, sOnWorkshopObjectGrabbedEventC,
                     SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }

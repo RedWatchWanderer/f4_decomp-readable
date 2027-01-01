@@ -587,15 +587,15 @@ bool BSConnectPoint_GetNewName(const BSFixedString& base, const char* name, BSFi
     bool ok = false;
     if (name && *name) {
         const char* path = base.QString();
-        const char* bar = strrchr(path, '|');
-        if (bar && bar[1] == '0') {
-            const size_t len = static_cast<size_t>(bar - path) + 1;
-            const size_t nameLen = strlen(name);
-            ok = len + 1 + nameLen < 0x100;
+        const char* pfoundSuffix = strrchr(path, '|');
+        if (pfoundSuffix && pfoundSuffix[1] == '0') {
+            const size_t len = static_cast<size_t>(pfoundSuffix - path) + 1;
+            const size_t suffixLen = strlen(name);
+            ok = len + 1 + suffixLen < 0x100;
             if (ok) {
                 char newNameA[0x100];
                 strncpy_s(newNameA, len + 1, path, len);
-                strncpy_s(newNameA + len, nameLen + 1, name, nameLen);
+                strncpy_s(newNameA + len, suffixLen + 1, name, suffixLen);
                 result = BSFixedString(newNameA);
             }
         } else {
@@ -1188,9 +1188,9 @@ BSContainer::ForEachResult NiNode::ForEachChild<SurvivingChildMover>(const Survi
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (unsigned int uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.GetSize(); ++uicurChild)
     {
-        NiAVObject* child = m_kChildren.GetAt(uicurChild);
-        if (child)
-            result = aFunctor(child);
+        NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
+        if (pchild)
+            result = aFunctor(pchild);
     }
     return result;
 }

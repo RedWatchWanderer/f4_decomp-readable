@@ -459,20 +459,20 @@ void JetpackEffect::UpdateJetpack(float& afTimeDelta) {
             fthrust = fJetpackThrustSustained.uValue.f;
         fJetpackActiveTime += afTimeDelta;
     }
-    float drain = fJetpackActiveTime < fJetpackTimeToSustained.uValue.f
+    float ffuelDrain = fJetpackActiveTime < fJetpackTimeToSustained.uValue.f
         ? fJetpackDrainIntial.uValue.f * fthrustTimeDelta + (1.0f-fthrustTimeDelta)*fJetpackDrainSustained.uValue.f
         : fJetpackDrainSustained.uValue.f;
-    float baseDrain = drain;
-    drain *= (ptarget->actorValues.GetPermanentActorValue(*pWhichActorValue) * 0.01f);
+    float funscaledFuelDrain = ffuelDrain;
+    ffuelDrain *= (ptarget->actorValues.GetPermanentActorValue(*pWhichActorValue) * 0.01f);
     if (PowerArmor::QActorInPowerArmor(*ptarget) && pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS) {
-        float damage = (drain-baseDrain)*fPowerArmorPowerDrainPerActionPoint.uValue.f*afTimeDelta;
+        float damage = (ffuelDrain-funscaledFuelDrain)*fPowerArmorPowerDrainPerActionPoint.uValue.f*afTimeDelta;
         if (ActorValueInfo* pbatteryDrainRate = PowerArmor::GetBatteryDamageRateValue())
             damage *= pPlayer_2->actorValues.GetActorValue(*pbatteryDrainRate);
         Actor* player = pPlayer_2;
         const ActorValueInfo& battery = *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
         player->actorValues.ModActorValue(2, battery, damage);
     }
-    fMagnitude = -drain;
+    fMagnitude = -ffuelDrain;
     ValueModifierEffect::Update(afTimeDelta);
     if (fpreviousFuel > 0.0f && ptarget->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
         fthrust *= fabsf(fpreviousFuel / (GetMagnitude() * afTimeDelta));

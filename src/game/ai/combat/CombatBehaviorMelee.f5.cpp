@@ -360,7 +360,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 				float fattackTime = 0.0f;
 				NiPoint3 attackVector = NiPoint3::ZERO;
 				NiPoint3 attackTranslation = NiPoint3::ZERO;
-				float fDistance = 0.0f;
+				float fattackDistance = 0.0f;
 				uint32_t uiIndex = Find(attackAnimationArray, attackData.pAttackData->Event, 0, FindAttackAnimation);
 				if (uiIndex != (uint32_t)-1)
 				{
@@ -369,9 +369,9 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 						const InteractionUtils::InteractionCombatData& attackAnimation = attackAnimationArray[uiIndex];
 						BGSAttackData::GetAttackClipData(attackAnimation, fattackTime, attackVector, attackTranslation);
 						if (attackAnimation.bMotionDriven)
-							fDistance = -1.0f;
+							fattackDistance = -1.0f;
 						else
-							fDistance = attackVector.Length();
+							fattackDistance = attackVector.Length();
 						if (attackData.pAttackData->QFlag(5))
 							fattackTime = fPOWER_ATTACK_TIME;
 					}
@@ -388,9 +388,9 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 							attackVector = attackAnimation.ClipData.pAnimData->Translation.GetEnd();
 							attackTranslation = attackVector;
 							if (attackAnimation.bMotionDriven)
-								fDistance = -1.0f;
+								fattackDistance = -1.0f;
 							else
-								fDistance = attackVector.Length();
+								fattackDistance = attackVector.Length();
 							NiPoint3 chargeAttackVector = NiPoint3::ZERO;
 							float fchargeAttackTime = 0.0f;
 							NiPoint3 chargeAttackTranslation = NiPoint3::ZERO;
@@ -409,12 +409,12 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 					}
 				}
 				NiPoint3 scaledAttackTranslation = attackTranslation * fScale;
-				attackData.fAttackDistance = fDistance;
+				attackData.fAttackDistance = fattackDistance;
 				attackData.fAttackTime = fattackTime;
 				attackData.AttackVector = attackVector * fScale;
 				attackData.AttackTranslation = scaledAttackTranslation;
-				fMinAttackDistance = IsAttackUsable(attackData) ? Min(fMinAttackDistance, Max(fDistance, attackData.pAttackData->QFlag(3) ? fCHARGE_ATTACK_MIN_DISTANCE : 0.0f)) : fMinAttackDistance;
-				fMaxAttackDistance = IsAttackUsable(attackData) ? Max(fMaxAttackDistance, Max(fDistance, 0.0f)) : fMaxAttackDistance;
+				fMinAttackDistance = IsAttackUsable(attackData) ? Min(fMinAttackDistance, Max(fattackDistance, attackData.pAttackData->QFlag(3) ? fCHARGE_ATTACK_MIN_DISTANCE : 0.0f)) : fMinAttackDistance;
+				fMaxAttackDistance = IsAttackUsable(attackData) ? Max(fMaxAttackDistance, Max(fattackDistance, 0.0f)) : fMaxAttackDistance;
 			}
 		}
 	}

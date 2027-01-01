@@ -1212,7 +1212,7 @@ void CombatBehaviorFlipDynamicObject::Update()
                 AlignedPoint3A delta = sptarget.pObject->Location - kCenterOfMass;
                 AlignedPoint3A impulse = delta;
                 const float fThrowSpeed = fCombatChargingFlipThrowSpeed.Float();
-                const float fThrowImpulse =  fThrowSpeed * fMass ;
+                const float fimpulseMagnitude =  fThrowSpeed * fMass ;
                 float fGravity = 0.0f;
                 if ( pbody->m_userData != 0 )
                 {
@@ -1227,7 +1227,7 @@ void CombatBehaviorFlipDynamicObject::Update()
                 const float fFall = -delta.z;  // taken before the horizontal part is zeroed
                 delta.z = 0.0f;
                 const float fFlight = delta.Unitize() / fThrowSpeed;
-                impulse = delta * fThrowImpulse;
+                impulse = delta * fimpulseMagnitude;
                 fGravity = fGravity * fFlight - fFall / fFlight;
                 if (!( fGravity > fCombatChargingFlipThrowMinUpSpeed.Float() ))
                     fGravity = fCombatChargingFlipThrowMinUpSpeed.Float();

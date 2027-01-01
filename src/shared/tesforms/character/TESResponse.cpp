@@ -255,17 +255,17 @@ public:
 // src: PC_PDB_2019 0x140611bc0
 void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 {
-    uint32_t keywordID = 0;
+    uint32_t uianimarchtypeID = 0;
     if (arStreamer.usVersion < 0x56)
     {
         arStreamer.Skip(8);
     }
     else
     {
-        arStreamer.Read(keywordID);
-        if (keywordID != 0xFFFFFFFF)
+        arStreamer.Read(uianimarchtypeID);
+        if (uianimarchtypeID != 0xFFFFFFFF)
         {
-            TESForm* form = TESForm::GetFormByNumericID(keywordID);
+            TESForm* form = TESForm::GetFormByNumericID(uianimarchtypeID);
             pAnimFaceArchType = (form && form->cFormType == 4) ? static_cast<BGSKeyword*>(form) : 0;
         }
     }
@@ -788,9 +788,9 @@ void TESResponse::InitItem(TESForm* apOwner)
     }
 
     unsigned int uiPathID = (unsigned int)(uintptr_t)GetCameraPath();
-    TESForm* pPathForm = TESForm::GetFormByNumericID(uiPathID);
-    if (pPathForm && pPathForm->cFormType == CPTH_ID)
-        SetCameraPath((BGSCameraPath*)pPathForm);
+    TESForm* pform = TESForm::GetFormByNumericID(uiPathID);
+    if (pform && pform->cFormType == CPTH_ID)
+        SetCameraPath((BGSCameraPath*)pform);
     else
         SetCameraPath(0);
     if (Data.uiPercent > 100)
@@ -2685,8 +2685,8 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
     char formstring[272];
 
     TESTopicInfo* pInfo = (TESTopicInfo*)RTDynamicCast(apOwner, 0, TESForm_RTTI_Type_Descriptor, TESTopicInfo_RTTI_Type_Descriptor, 0);
-    TESTopic* pParentTopic = pInfo->pParentTopic;
-    TESForm* pOwnerQuest = (TESForm*)pParentTopic->pOwnerQuest;
+    TESTopic* ptopic = pInfo->pParentTopic;
+    TESForm* pOwnerQuest = (TESForm*)ptopic->pOwnerQuest;
 
     BSStringT_char_1 infotext;
     infotext.pString = nullptr;
@@ -2697,11 +2697,11 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
     if (pOwnerQuest != nullptr)
     {
         unsigned int questFormID = pOwnerQuest->iFormID;
-        unsigned int topicFormID = pParentTopic->iFormID;
+        unsigned int topicFormID = ptopic->iFormID;
         if (infotext.pString != nullptr)
             pString = infotext.pString;
         unsigned int iFormID = pInfo->iFormID;
-        const char* topicEditorID = GetEditorID((TESForm*)pParentTopic);
+        const char* topicEditorID = GetEditorID((TESForm*)ptopic);
         const char* questEditorID = GetEditorID(pOwnerQuest);
         BSsprintf_char_uint64(formstring, 0x104, "TopicInfo %08X \"%s\" in Quest %s (%08x) Topic %s (%08x)", iFormID, pString, questEditorID,
                       questFormID, topicEditorID, topicFormID);
@@ -2884,29 +2884,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_TESRespon
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_unsigned_int* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_TESResponse_ptr_unsigned_int* prev = 0;
+        BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
-                    BSTScatterTableEntry_TESResponse_ptr_unsigned_int* next = entry->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pfree = pentry->pNext;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->pNext = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->pNext = table->sentinel;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_TESResponse_ptr_unsigned_int), next, sizeof(BSTScatterTableEntry_TESResponse_ptr_unsigned_int));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESResponse_ptr_unsigned_int), pfree, sizeof(BSTScatterTableEntry_TESResponse_ptr_unsigned_int));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2938,38 +2938,38 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(BSTSc
     bool removed = false;
     if (apTable)
     {
-        BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* current = apTable + (size_t(capacity - 1) & auiHashValue);
-        if (current->pNext)
+        BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* pentry = apTable + (size_t(capacity - 1) & auiHashValue);
+        if (pentry->pNext)
         {
             void* lookupKey = arKey;
-            BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* previous = 0;
+            BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* pprev = 0;
             do
             {
-                if (current->Key == lookupKey)
+                if (pentry->Key == lookupKey)
                 {
-                    BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* next = current->pNext;
+                    BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* pfree = pentry->pNext;
                     removed = true;
                     BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* end = chainEnd;
-                    if (next == end)
+                    if (pfree == end)
                     {
-                        if (previous)
-                            previous->pNext = end;
-                        current->pNext = 0;
+                        if (pprev)
+                            pprev->pNext = end;
+                        pentry->pNext = 0;
                     }
                     else
                     {
-                        current->pNext = 0;
-                        memcpy_s(current, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr), next, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr), pfree, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 }
                 else
                 {
-                    previous = current;
-                    current = current->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && current != chainEnd);
+            } while (!removed && pentry != chainEnd);
         }
     }
     return removed;
@@ -2999,29 +2999,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_TESRespon
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* prev = 0;
+        BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
-                    BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* next = entry->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* pfree = pentry->pNext;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->pNext = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->pNext = table->sentinel;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr), next, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr), pfree, sizeof(BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -3051,29 +3051,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_TESRespon
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* prev = 0;
+        BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
-                    BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* next = entry->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* pfree = pentry->pNext;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->pNext = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->pNext = table->sentinel;
                         }
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr), next, sizeof(BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr), pfree, sizeof(BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr));
+                        pfree->pNext = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -3105,36 +3105,36 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(BS
     bool removed = false;
     if (apTable)
     {
-        BSTScatterTableEntry_TESResponse_ptr_bool* current = apTable + (size_t(capacity - 1) & auiHashValue);
-        if (current->pNext)
+        BSTScatterTableEntry_TESResponse_ptr_bool* pentry = apTable + (size_t(capacity - 1) & auiHashValue);
+        if (pentry->pNext)
         {
-            BSTScatterTableEntry_TESResponse_ptr_bool* previous = 0;
+            BSTScatterTableEntry_TESResponse_ptr_bool* pprev = 0;
             do
             {
-                if (current->Key == arKey)
+                if (pentry->Key == arKey)
                 {
-                    BSTScatterTableEntry_TESResponse_ptr_bool* next = current->pNext;
+                    BSTScatterTableEntry_TESResponse_ptr_bool* pfree = pentry->pNext;
                     removed = true;
-                    if (next == chainEnd)
+                    if (pfree == chainEnd)
                     {
-                        if (previous)
-                            previous->pNext = chainEnd;
-                        current->pNext = 0;
+                        if (pprev)
+                            pprev->pNext = chainEnd;
+                        pentry->pNext = 0;
                     }
                     else
                     {
-                        current->pNext = 0;
-                        memcpy_s(current, sizeof(BSTScatterTableEntry_TESResponse_ptr_bool), next, sizeof(BSTScatterTableEntry_TESResponse_ptr_bool));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESResponse_ptr_bool), pfree, sizeof(BSTScatterTableEntry_TESResponse_ptr_bool));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 }
                 else
                 {
-                    previous = current;
-                    current = current->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && current != chainEnd);
+            } while (!removed && pentry != chainEnd);
         }
     }
     return removed;
@@ -3373,16 +3373,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TESResponse_uint(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -3413,16 +3413,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BGSCameraPath(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -3453,16 +3453,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -3557,16 +3557,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -3645,16 +3645,16 @@ bool BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(BSTScatter
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESResponse_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -3695,13 +3695,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOp
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -3715,22 +3715,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOp
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCameraPath(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -3770,13 +3770,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptor
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -3790,22 +3790,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptor
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -3845,13 +3845,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPr
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -3865,22 +3865,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPr
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESIdleForm(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -3952,16 +3952,16 @@ bool BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(BSTSc
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESResponse_ptr_bool* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_TESResponse_ptr_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -4788,20 +4788,20 @@ inline BSTScatterTableEntry_TESResponse_ptr_unsigned_int* SlotFor(const BSTScatt
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_TESResponse_ptr_unsigned_int* BSTScatterTableKernel_GetAt_TESResponse_3(BSTScatterTableKernel* table, BSTScatterTableEntry_TESResponse_ptr_unsigned_int* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_TESResponse_ptr_unsigned_int* result = NULL;
+    BSTScatterTableEntry_TESResponse_ptr_unsigned_int* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_unsigned_int* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_3
 
@@ -4832,20 +4832,20 @@ inline BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* SlotFor(const BST
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse_2(BSTScatterTableKernel* table, BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* result = NULL;
+    BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse_2
 
@@ -4876,20 +4876,20 @@ inline BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* SlotFor(
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* BSTScatterTableKernel_GetAt_TESResponse_4(BSTScatterTableKernel* table, BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* result = NULL;
+    BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_4
 
@@ -4920,20 +4920,20 @@ inline BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* SlotFor(const BSTSc
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse_2(BSTScatterTableKernel* table, BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* result = NULL;
+    BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse_2
 
@@ -4964,20 +4964,20 @@ inline BSTScatterTableEntry_TESResponse_ptr_bool* SlotFor(const BSTScatterTableK
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 BSTScatterTableEntry_TESResponse_ptr_bool* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse_2(BSTScatterTableKernel* table, BSTScatterTableEntry_TESResponse_ptr_bool* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    BSTScatterTableEntry_TESResponse_ptr_bool* result = NULL;
+    BSTScatterTableEntry_TESResponse_ptr_bool* presult = NULL;
     if (apTable) {
-        BSTScatterTableEntry_TESResponse_ptr_bool* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_TESResponse_ptr_bool* pentry = SlotFor(table, apTable, aHashValue);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *aKey) {
-                    result = entry;
+                if (pentry->Key == *aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse_2
 
@@ -5717,22 +5717,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_uint() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -5809,22 +5809,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_BGSCameraPath() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -5901,22 +5901,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -5993,22 +5993,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_TESIdleForm() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -6085,22 +6085,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_bool() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

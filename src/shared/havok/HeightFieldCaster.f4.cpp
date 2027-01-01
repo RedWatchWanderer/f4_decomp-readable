@@ -107,12 +107,12 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
                unsigned short *apShapeTagBuffer,
                hknpBSMaterialProperties *apMaterialProperties,
                DisabledRefs &arDisableM) {
-  bhkWorld *world = arCell.GetHavokWorld();
-  TESObjectLAND *land = arCell.GetLand();
+  bhkWorld *pworld = arCell.GetHavokWorld();
+  TESObjectLAND *pland = arCell.GetLand();
   bool generated = true;
-  if (!world || !land)
+  if (!pworld || !pland)
     return false;
-  float baseHeight = land->pLoadedData ? land->pLoadedData->fBaseHeight : 0.0f;
+  float baseHeight = pland->pLoadedData ? pland->pLoadedData->fBaseHeight : 0.0f;
   __declspec(align(16)) NiPoint3A cellPos;
   arCell.GetWorldXandY(cellPos.x, cellPos.y);
   cellPos.z = 0.0f;
@@ -120,11 +120,11 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
   rcOffsets.z = NiPoint3_ZERO_z;
   HeightFieldCaster caster(&arCell, apMaterialProperties, fsphereRadC,
                            2048.0f, 128.0f);
-  unsigned index = 0;
-  for (unsigned quadrant = 0; quadrant < 4; ++quadrant) {
+  unsigned i = 0;
+  for (unsigned q = 0; q < 4; ++q) {
     const float gridSpacing = _mm_cvtss_f32(_mm_load_ss(&fstepC));
-    rcOffsets.y = (((quadrant >> 1) & 1) * 32) * gridSpacing;
-    const float startX = ((quadrant & 1) * 32) * gridSpacing;
+    rcOffsets.y = (((q >> 1) & 1) * 32) * gridSpacing;
+    const float startX = ((q & 1) * 32) * gridSpacing;
     for (size_t row = 0; row < 33; ++row) {
       rcOffsets.x = startX;
       for (size_t col = 0; col < 33; ++col) {
@@ -133,7 +133,7 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
         NiPointer<TESObjectREFR> spref;
         unsigned short materialData = 0xffff;
         float flandHeight;
-        land->GetLandHeight(pos, flandHeight);
+        pland->GetLandHeight(pos, flandHeight);
         pos.z = flandHeight + caster.fCastLen;
         bool castSucceded = true;
         const bool hit = caster(pos, spref, materialData, castSucceded);
@@ -147,10 +147,10 @@ bool MakeNewHF(TESObjectCELL &arCell, float *apBuffer,
           pos.z = flandHeight;
         }
         generated = generated && castSucceded;
-        apShapeTagBuffer[index] = materialData;
+        apShapeTagBuffer[i] = materialData;
         rcOffsets.x += fstepC;
-        apBuffer[index] = pos.z - baseHeight;
-        ++index;
+        apBuffer[i] = pos.z - baseHeight;
+        ++i;
       }
       rcOffsets.y += fstepC;
     }

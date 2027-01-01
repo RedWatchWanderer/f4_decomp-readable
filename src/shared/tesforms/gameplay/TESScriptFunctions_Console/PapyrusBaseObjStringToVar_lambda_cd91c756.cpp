@@ -126,11 +126,11 @@ bool PapyrusBaseObjStringToVar(
     BSScript::Variable& arVar,
     const PapyrusBaseObjErrorFunctor& aErrorFunctor)
 {
-    unsigned __int64 handle;
+    unsigned __int64 objHandle;
     bool success = false;
-    if (CalculateBaseObjHandle(apString, apScript, apScriptLocals, arVM.GetObjectHandlePolicy(), handle))
+    if (CalculateBaseObjHandle(apString, apScript, apScriptLocals, arVM.GetObjectHandlePolicy(), objHandle))
     {
-        success = GameScript::CreateVarFromValue(handle, aspTargetType, arVM, arVar);
+        success = GameScript::CreateVarFromValue(objHandle, aspTargetType, arVM, arVar);
         if (!success)
         {
             BSStringT<char, 256, FixedLengthMemoryManagementPol> errorBuffer;

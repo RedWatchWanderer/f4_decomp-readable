@@ -292,12 +292,12 @@ BSShaderProperty::RenderPassArray* DebrisInstanceGroup::GetRenderPasses(
     std::function<BSShaderProperty::RenderPassArray*()> getPasses)
 {
     MemoryContext context(30);
-    NiPointer<DebrisInstanceData> visible;
-    visible = m_visibleInstances;
-    if (visible && !visible->QEmpty()) {
+    NiPointer<DebrisInstanceData> visibleInstances;
+    visibleInstances = m_visibleInstances;
+    if (visibleInstances && !visibleInstances->QEmpty()) {
         BSShaderProperty::RenderPassArray* passes = getPasses();
         if (passes) {
-            UpdatePasses(passes, visible);
+            UpdatePasses(passes, visibleInstances);
             return passes;
         }
     }

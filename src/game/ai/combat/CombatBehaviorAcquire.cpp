@@ -318,7 +318,7 @@ struct Item{unsigned handle,unk04;Instance instance;unsigned field18;Vec positio
 struct Array:BSTArrayHeapAllocator,BSTArrayBase{void BSTArray_SetSize_CombatBehaviorFindObject(unsigned);};struct Range{float min,max;void CombatRange_LoadGame(Buffer*);};
 struct Object{Array ObjectArray;Path* spPath;void CombatBehaviorFindObject_LoadGame(Buffer*);};
 // src: PC_PDB_2019 0x1410cdb40
-void Object::CombatBehaviorFindObject_LoadGame(Buffer* apLoadGameBuffer){unsigned count=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();ObjectArray.BSTArray_SetSize_CombatBehaviorFindObject(count);if(count){size_t i=0;size_t remaining=count;do{ObjectData& data=((ObjectData*)ObjectArray.data)[i];apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&data.first.handle);unsigned h=data.first.handle;data.first.instance.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.first.field18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.first.position,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.first.radius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&data.second.handle);unsigned h2=data.second.handle;data.second.instance.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.second.field18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.second.position,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.second.radius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.field60,4,4);++i;}while(--remaining);}Path* loaded=CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);Path* old=spPath;if(old!=loaded){if(loaded)_InterlockedIncrement(&loaded->m_uiRefCount);spPath=loaded;if(old&&!_InterlockedDecrement(&old->m_uiRefCount))old->DeleteThis();}}
+void Object::CombatBehaviorFindObject_LoadGame(Buffer* apLoadGameBuffer){unsigned saveGameArrayCount=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();ObjectArray.BSTArray_SetSize_CombatBehaviorFindObject(saveGameArrayCount);if(saveGameArrayCount){size_t i=0;size_t remaining=saveGameArrayCount;do{ObjectData& data=((ObjectData*)ObjectArray.data)[i];apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&data.first.handle);unsigned h=data.first.handle;data.first.instance.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.first.field18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.first.position,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.first.radius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&data.second.handle);unsigned h2=data.second.handle;data.second.instance.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.second.field18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.second.position,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.second.radius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&data.field60,4,4);++i;}while(--remaining);}Path* loaded=CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);Path* old=spPath;if(old!=loaded){if(loaded)_InterlockedIncrement(&loaded->m_uiRefCount);spPath=loaded;if(old&&!_InterlockedDecrement(&old->m_uiRefCount))old->DeleteThis();}}
 }   // namespace ns_CombatBehaviorFindObject_LoadGame
 
 // @f4 0x1410cfd20  game/ai/combat/CombatBehaviorAcquire.cpp:995
@@ -1066,9 +1066,9 @@ void CombatAcquireSearchDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectSaved::SaveGame(apSaveGameBuffer);
     const BSTArray<ObjectData>* objects = &ObjectDataArray;
-    const uint32_t count = objects ? ObjectDataArray.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    const uint32_t saveGameArrayCount = objects ? ObjectDataArray.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         const ObjectData& objectData = (*objects)[i];
         objectData.Object.SaveGame(apSaveGameBuffer);
         objectData.SecondaryObject.SaveGame(apSaveGameBuffer);
@@ -1089,7 +1089,7 @@ struct CombatAcquireObject{unsigned hRef,unk04;Instance Object;float fRadius;Vec
 struct Array:BSTArrayHeapAllocator,BSTArrayBase{void BSTArray_SetSize_CombatAcquireSearchDebugData(unsigned);};struct Range{float fMinRange,fMaxRange;void CombatRange_LoadGame(BGSLoadGameBuffer*);};
 struct CombatAcquireSearchDebugData{void* vtable;unsigned long long unk08;Array ObjectDataArray;Vec AttackerLocation,TargetLocation;Range AcquireRange;void CombatObjectT_LoadGame_CombatObject(BGSLoadGameBuffer*);void CombatAcquireSearchDebugData_LoadGame(BGSLoadGameBuffer*);};
 // src: PC_PDB_2019 0x1410d0c10
-void CombatAcquireSearchDebugData::CombatAcquireSearchDebugData_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatObjectT_LoadGame_CombatObject(apLoadGameBuffer);unsigned count=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();ObjectDataArray.BSTArray_SetSize_CombatAcquireSearchDebugData(count);if(count){size_t i=0;size_t remaining=count;do{ObjectData& objectData=((ObjectData*)ObjectDataArray.data)[i];apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&objectData.Object.hRef);unsigned h=objectData.Object.hRef;objectData.Object.Object.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.Object.fRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.Object.Location,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.Object.fAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&objectData.SecondaryObject.hRef);h=objectData.SecondaryObject.hRef;objectData.SecondaryObject.Object.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.SecondaryObject.fRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.SecondaryObject.Location,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.SecondaryObject.fAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.fScore,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.eResult,4,4);++i;}while(--remaining);}apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AttackerLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocation,12,4);AcquireRange.CombatRange_LoadGame(apLoadGameBuffer);}
+void CombatAcquireSearchDebugData::CombatAcquireSearchDebugData_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer){CombatObjectT_LoadGame_CombatObject(apLoadGameBuffer);unsigned saveGameArrayCount=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();ObjectDataArray.BSTArray_SetSize_CombatAcquireSearchDebugData(saveGameArrayCount);if(saveGameArrayCount){size_t i=0;size_t remaining=saveGameArrayCount;do{ObjectData& objectData=((ObjectData*)ObjectDataArray.data)[i];apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&objectData.Object.hRef);unsigned h=objectData.Object.hRef;objectData.Object.Object.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.Object.fRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.Object.Location,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.Object.fAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&objectData.SecondaryObject.hRef);h=objectData.SecondaryObject.hRef;objectData.SecondaryObject.Object.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.SecondaryObject.fRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.SecondaryObject.Location,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.SecondaryObject.fAngle,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.fScore,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.eResult,4,4);++i;}while(--remaining);}apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&AttackerLocation,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&TargetLocation,12,4);AcquireRange.CombatRange_LoadGame(apLoadGameBuffer);}
 }   // namespace ns_CombatAcquireSearchDebugData_LoadGame
 
 // @f4 0x1410d0dc0  game/ai/combat/CombatBehaviorAcquire.cpp:1263
@@ -1917,9 +1917,9 @@ uint32_t BSTArray_Add_CombatBehaviorFindObject(Owner* array, CombatAcquireObject
                        CombatAcquireObject* aP1, float aP2)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 0x68);
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 0x68);
 
-    if (index != -1)
+    if (iindex != -1)
     {
         CombatAcquireObject secondCopy;
         secondCopy.hRef = aP1->hRef;
@@ -1939,12 +1939,12 @@ uint32_t BSTArray_Add_CombatBehaviorFindObject(Owner* array, CombatAcquireObject
         firstCopy.Location_z = aP0->Location_z;
         firstCopy.fAngle = aP0->fAngle;
 
-        BSTArray_ConstructItems_CombatBehaviorFindObject(array, index, 1, firstCopy, secondCopy, aP2);
+        BSTArray_ConstructItems_CombatBehaviorFindObject(array, iindex, 1, firstCopy, secondCopy, aP2);
     }
 
     ReleaseOwner(aP0->Object.spInstanceData);
     ReleaseOwner(aP1->Object.spInstanceData);
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatBehaviorFindObject
 
@@ -3450,12 +3450,12 @@ public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
 template<>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerArmorVisitor>(const ContainerArmorVisitor& arFunc) {
  using namespace BSContainer;
- ForEachResult result=kContinue;
+ ForEachResult eresult=kContinue;
  for(unsigned int i=0;i<uiNumContainerObjects;++i) {
-  result=arFunc(pContainerObjectsA[i]);
-  if(result!=kContinue)i=uiNumContainerObjects;
+  eresult=arFunc(pContainerObjectsA[i]);
+  if(eresult!=kContinue)i=uiNumContainerObjects;
  }
- return result;
+ return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_0fdc3fe5
 
@@ -5296,8 +5296,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(
 void CombatStaticBlackboard_dtor_CombatBehaviorContextAcquireObject(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
@@ -6956,11 +6956,11 @@ uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSTArr
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSPointerHandleTESObjectREFRBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleTESObjectREFRBSUntypedPointerHandle215(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSPointerHandleTESObjectREFRBSUntypedPointerHandle215*>(data)[iindex]) BSPointerHandleTESObjectREFRBSUntypedPointerHandle215(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_CombatBehaviorAcquire
 
@@ -8578,8 +8578,8 @@ bool CombatBehaviorContextAcquireObject::IsFurniture() const
 {
     if (Object_Object_pObject)
     {
-        const int formType = Object_Object_pObject->cFormType;
-        if (formType == 0x2a || formType == 0x37)
+        const int etype = Object_Object_pObject->cFormType;
+        if (etype == 0x2a || etype == 0x37)
             return true;
     }
     return false;
@@ -8733,7 +8733,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject
 {
     void* arg1 = this;
     uint64_t memberName;
-    ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(arg1);
+    ShapeList* memberArray = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(arg1);
     uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
@@ -8742,27 +8742,27 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject
         BSFixedString_ctor(&memberName);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
-        uint32_t n = list->count;
+        uint32_t n = memberArray->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
+            if (cmpslot(memberArray->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
-        void* item;
+        void* pmember;
         if (index != 0xffffffff)
-            item = *(void**)((char*)list->data + (uint64_t)index*8);
+            pmember = *(void**)((char*)memberArray->data + (uint64_t)index*8);
         else
-            item = nullptr;
+            pmember = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
-        if (item) {
-            void** vt = *(void***)item;
-            uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
+        uint32_t uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t uisaveGameBufferPosition = ((ShapeOwner*)apLoadGameBuffer)->value;
+        if (pmember) {
+            void** vt = *(void***)pmember;
+            uintptr_t off = *(uint32_t*)((char*)pmember + 0x10) + (uintptr_t)arg1;
+            ((void(*)(void*, void*, uintptr_t))vt[7])(pmember, apLoadGameBuffer, off);
         }
-        uint32_t total = oldVal + newVal;
+        uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
         if (((ShapeOwner*)apLoadGameBuffer)->value < total)
             ((ShapeOwner*)apLoadGameBuffer)->value = total;
 
@@ -9059,15 +9059,15 @@ void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint3
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextAcquireObject(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
-    for (uint32_t index = 0; index < list->base.size; ++index) {
-        Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+    EntryList* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(owner);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, memberArray->base.size);
+    for (uint32_t i = 0; i < memberArray->base.size; ++i) {
+        Entry* pmember = memberArray->begin()[i];
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-        uint32_t start = apSaveGameBuffer->iBufferPosition;
-        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
+        uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
+        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextAcquireObject

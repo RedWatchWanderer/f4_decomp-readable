@@ -1393,12 +1393,12 @@ bool BShkbHkxDB::QueuedHandles::AddhkxRequestExtensionFixed(const char *apFilena
     BSStringT<char, 260, FixedLengthMemoryManagementPol> filenameToRequest(apFilename);
     if (filenameToRequest.Length())
         filenameToRequest.SetAt((unsigned __int64)filenameToRequest.Length() - 1, 't');
-    bool result = AddRequest(filenameToRequest.c_str(), false, hkxDBDataName);
+    bool bsuccessfullyRequested = AddRequest(filenameToRequest.c_str(), false, hkxDBDataName);
     if (filenameToRequest.Length())
         filenameToRequest.SetAt((unsigned __int64)filenameToRequest.Length() - 1, 'x');
-    if (!result)
-        result = AddRequest(filenameToRequest.c_str(), false, hkxDBDataName);
-    return result;
+    if (!bsuccessfullyRequested)
+        bsuccessfullyRequested = AddRequest(filenameToRequest.c_str(), false, hkxDBDataName);
+    return bsuccessfullyRequested;
 }
 }   // namespace ns_BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed
 
@@ -1749,23 +1749,23 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
         continue;
       }
       const unsigned oldSize = TableSize;
-      const unsigned count = oldSize << 1;
-      ResourceEntry **slots = static_cast<ResourceEntry **>(
-          BSResource_DAP_Allocate(count * unsigned(sizeof(ResourceEntry *))));
-      memset(slots, 0, size_t(count) * sizeof(*slots));
+      const unsigned uinewSize = oldSize << 1;
+      ResourceEntry **ppnewTable = static_cast<ResourceEntry **>(
+          BSResource_DAP_Allocate(uinewSize * unsigned(sizeof(ResourceEntry *))));
+      memset(ppnewTable, 0, size_t(uinewSize) * sizeof(*ppnewTable));
       for (unsigned ui = 0; ui < TableSize; ++ui) {
         ResourceEntry *old = ppTable[ui];
         if (old && old != &BSResource_REntryCache_deadbeef_BSAnimationDBData)
-          insert(slots, count, old);
+          insert(ppnewTable, uinewSize, old);
       }
       result = new ResourceEntry(arID);
       arFunctor(*result);
-      insert(slots, count, result);
+      insert(ppnewTable, uinewSize, result);
       BSResource_DAP_Deallocate(ppTable);
-      TableSize = count;
-      ppTable = slots;
+      TableSize = uinewSize;
+      ppTable = ppnewTable;
       TombstoneCount = 0;
-      unsigned limit = count * 2 / 3;
+      unsigned limit = uinewSize * 2 / 3;
       MaxActive = limit < 16 ? 16 : limit;
       ++Active;
       ++Misses;
@@ -1962,20 +1962,20 @@ ResourceEntry *Cache::Acquire<lambda_4bc9d576278549ebf2537419c9bbb321>(
       }
       const unsigned oldSize = TableSize;
       const unsigned count = oldSize << 1;
-      ResourceEntry **slots = static_cast<ResourceEntry **>(
+      ResourceEntry **ppnewTable = static_cast<ResourceEntry **>(
           BSResource_DAP_Allocate(count * unsigned(sizeof(ResourceEntry *))));
-      memset(slots, 0, size_t(count) * sizeof(*slots));
+      memset(ppnewTable, 0, size_t(count) * sizeof(*ppnewTable));
       for (unsigned ui = 0; ui < TableSize; ++ui) {
         ResourceEntry *const &old = ppTable[ui];
         if (old && old != &BSResource_REntryCache_deadbeef_BSAnimationDBData)
-          insert(slots, count, old);
+          insert(ppnewTable, count, old);
       }
       result = new ResourceEntry(arID);
       arFunctor(*result);
-      insert(slots, count, result);
+      insert(ppnewTable, count, result);
       BSResource_DAP_Deallocate(ppTable);
       TableSize = count;
-      ppTable = slots;
+      ppTable = ppnewTable;
       TombstoneCount = 0;
       unsigned limit = count * 2 / 3;
       MaxActive = limit < 16 ? 16 : limit;
@@ -2107,18 +2107,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_int(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedString_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedString_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2276,34 +2276,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_b8fc041b(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -4858,7 +4858,7 @@ BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkx
 {
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
     BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::REQUEST_NONE;
-    BSResource::ErrorCode e = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)apNameText, apEntry, (void*)&spStream, (void*)&eaction, (int)abSearchIfNoStream);
+    BSResource::ErrorCode eresult = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)apNameText, apEntry, (void*)&spStream, (void*)&eaction, (int)abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BShkbHkxDB(&arResult, apEntry);
     if (eaction == BSResource::EntryDBBaseUtil::REQUEST_ONE)
     {
@@ -4872,7 +4872,7 @@ BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkx
         BShkbHkxDB_DBTraits_Create(&spStream, (void*)pcurr, (void*)&arUserArgs, (void*)&apEntry->Data, (void*)&apEntry->UserFlags);
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
     }
-    return e;
+    return eresult;
 }
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BShkbHkxDB
 
@@ -5346,26 +5346,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
 
@@ -5858,9 +5858,9 @@ void BSTScatterTableBase_Rehash_BSAnimationDBData(BSTScatterTableBase* table)
     }
     if (oldEntries) {
         HashEntry* entry = oldEntries;
-        uint32_t i = oldCapacity;
-        while (i) {
-            --i;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
             if (entry->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
@@ -6047,8 +6047,8 @@ struct BSTObjectArena {
 void BSResource_REntryCache::RehashClearTombstones() {
     if (Active != 0) {
         BSTObjectArena arena;
-        for (uint32_t i = 0; i < TableSize; ++i) {
-            Entry* const* slot = &ppTable[i];
+        for (uint32_t ui = 0; ui < TableSize; ++ui) {
+            Entry* const* slot = &ppTable[ui];
             Entry* e = *slot;
             if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_BSAnimationDBData) {
                 Entry** dst = arena.AllocSlot();
@@ -6548,16 +6548,16 @@ static inline bool KeyLess(const BSResource_StreamerTraits_StreamRequest* a, con
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x2488)
 void SpliceListToTree(BSResource_Streamer* owner, BSResource_StreamerTraits_StreamRequest** apHead) {
-    BSResource_StreamerTraits_StreamRequest* node = *apHead;
-    while (node != 0) {
-        BSResource_StreamerTraits_StreamRequest* next = node->pRight;
+    BSResource_StreamerTraits_StreamRequest* preq = *apHead;
+    while (preq != 0) {
+        BSResource_StreamerTraits_StreamRequest* next = preq->pRight;
         NodePtr curMin = owner->pLowest ? NodePtr(owner->pLowest) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
-        if (KeyLess(node, curMin.p)) {
-            owner->pLowest = node;
+        if (KeyLess(preq, curMin.p)) {
+            owner->pLowest = preq;
         }
         BSResource_StreamerTraits_StreamRequest* inserted;
-        BSTIntrusiveRBTree_Insert_BSAnimationDBData(&owner->pRoot, node, &inserted);
-        node = next;
+        BSTIntrusiveRBTree_Insert_BSAnimationDBData(&owner->pRoot, preq, &inserted);
+        preq = next;
     }
     *apHead = 0;
 }

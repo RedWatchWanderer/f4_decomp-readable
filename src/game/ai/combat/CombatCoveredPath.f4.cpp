@@ -981,9 +981,9 @@ void CombatCoveredPathDebugData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
     CoverSearchDataArray.BSTArray_SetSize_NiPointer_CombatCoverSearchDebugData(count);
     for (uint32_t i = 0; i < count; ++i) {
-        BSTTuple<uint32_t, NiPointer<CombatCoverSearchDebugData> >& data = CoverSearchDataArray[i];
-        apLoadGameBuffer->LoadDataEndian(&data.first, sizeof(data.first), sizeof(data.first));
-        data.second = static_cast<CombatCoverSearchDebugData*>(CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load(apLoadGameBuffer));
+        BSTTuple<uint32_t, NiPointer<CombatCoverSearchDebugData> >& coverSearchData = CoverSearchDataArray[i];
+        apLoadGameBuffer->LoadDataEndian(&coverSearchData.first, sizeof(coverSearchData.first), sizeof(coverSearchData.first));
+        coverSearchData.second = static_cast<CombatCoverSearchDebugData*>(CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load(apLoadGameBuffer));
     }
 }
 }   // namespace ns_CombatCoveredPathDebugData_LoadGame
@@ -1754,18 +1754,18 @@ bool AutoRegisterPathBuilderFactory<TRequest, TBuilder>::BuildPath(
     const BSTSmartPointer<BSPathingRequest>& aspRequest,
     BSTSmartPointer<BSPathingSolution> aspRetSolution) const
 {
-    bool bResult;
+    bool bret;
     if (aspRequest.get() != 0 && aspRequest->GetType() == TRequest::GetClassType())
     {
         BSTSmartPointer<BSPathingRequest> spRequest(aspRequest);
-        bResult = TBuilder::BuildPath(spRequest, aspRetSolution);
+        bret = TBuilder::BuildPath(spRequest, aspRetSolution);
     }
     else
     {
-        bResult = false;
+        bret = false;
     }
 
-    return bResult;
+    return bret;
 }
 
 template class AutoRegisterPathBuilderFactory<CombatPathingRequestCovered, CombatPathingRequestBuilder>;
@@ -2205,8 +2205,8 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::GetNode
     const SearchNode *apNode, ConnectionArray &arConnectionArray) {
   if (!bTunneled && fTunnelCost < FLT_MAX &&
       apNode->NodeData.pNavMesh->GetTriangle(apNode->NodeData.usTriangle).CanTunnel()) {
-    CombatPathingRequest *request = pSearch->spRequest;
-    if (!(request->SearchParameters.CheckGoal() && (request->Goal.Location.uiFlags & 2u) > 0)) {
+    CombatPathingRequest *prequest = pSearch->spRequest;
+    if (!(prequest->SearchParameters.CheckGoal() && (prequest->Goal.Location.uiFlags & 2u) > 0)) {
       NavmeshArena navmeshArray;
       BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(navmeshArray);
       for (const MeshPtr &current : navmeshArray) {
@@ -2217,7 +2217,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::GetNode
             continue;
           if (mesh == apNode->NodeData.pNavMesh && i == apNode->NodeData.usTriangle)
             continue;
-          if (!Traversable(tri.ucTraversalFlags, request->ActorAttributes))
+          if (!Traversable(tri.ucTraversalFlags, prequest->ActorAttributes))
             continue;
 
           BSFastNavmeshTriLocation triangleLocation;
@@ -2232,19 +2232,19 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::GetNode
           sum *= 0.333333f;
           triangleLocation.Location = sum;
 
-          if (request->SearchParameters.CheckGoal()) {
-            if (DistanceSquared(sum, request->Goal.Location.Location) >= fCombatPathingTunnelHavokSearchDistance_uValue_str * fCombatPathingTunnelHavokSearchDistance_uValue_str)
+          if (prequest->SearchParameters.CheckGoal()) {
+            if (DistanceSquared(sum, prequest->Goal.Location.Location) >= fCombatPathingTunnelHavokSearchDistance_uValue_str * fCombatPathingTunnelHavokSearchDistance_uValue_str)
               continue;
           }
-          if (request->spSearchArea) {
+          if (prequest->spSearchArea) {
             LocationQuery q;
             q.flags = 0;
             q.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
             q.status = 0;
             q.point = sum;
-            q.radius = request->ActorAttributes.fRadius;
+            q.radius = prequest->ActorAttributes.fRadius;
             LocationQueryRef ref = {&q};
-            if (BSTArray_ForEach_lambda_2ebd2f63(request->spSearchArea, ref) != ::BSContainer::Continue)
+            if (BSTArray_ForEach_lambda_2ebd2f63(prequest->spSearchArea, ref) != ::BSContainer::Continue)
               continue;
           }
 

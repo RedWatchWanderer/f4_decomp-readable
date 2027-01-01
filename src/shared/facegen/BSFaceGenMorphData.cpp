@@ -276,10 +276,10 @@ void BSFaceGenMorphDataHead::ApplyMorphs(unsigned int auiNumMorphs, unsigned int
     FffTriMorphS* morphsA[MAX_MORPHS];
     float morphvaluesA[MAX_MORPHS];
     FffTriMorphS** pcurrMorph = morphsA;
-    float* pValue = morphvaluesA;
+    float* pcurrValue = morphvaluesA;
     MemoryManager::AutoScrapBuffer wbuffer(auiNumMorphs * sizeof(WrinkleWeightData*), sizeof(WrinkleWeightData*));
     WrinkleWeightData** pWrinkleWeights = static_cast<WrinkleWeightData**>(wbuffer.pPtr);
-    WrinkleWeightData** pWrinkle = pWrinkleWeights;
+    WrinkleWeightData** pcurrWrinkleData = pWrinkleWeights;
     CompactingStore::Accessor maccess;
 
     for (unsigned int i = 0; i < auiNumMorphs; ++i)
@@ -304,12 +304,12 @@ void BSFaceGenMorphDataHead::ApplyMorphs(unsigned int auiNumMorphs, unsigned int
         if (pFound)
         {
             *pcurrMorph++ = const_cast<FffTriMorphS*>(pFound);
-            *pValue++ = apModifierValues[i];
+            *pcurrValue++ = apModifierValues[i];
         }
         if (pWrinkleWeightData && pWrinkleWeightData[apMorphIndices[i]])
-            *pWrinkle++ = pWrinkleWeightData[apMorphIndices[i]];
+            *pcurrWrinkleData++ = pWrinkleWeightData[apMorphIndices[i]];
         else
-            *pWrinkle++ = 0;
+            *pcurrWrinkleData++ = 0;
     }
 
     unsigned int uiNumFound = static_cast<unsigned int>(pcurrMorph - morphsA);
@@ -480,9 +480,9 @@ struct BSFaceGenMorphDataHead {
 
 // Finds the listed model whose key equals key; indices below 0xb0 are primary, 0xb0 to 0xfe secondary.
 BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(ModelOwner* arAccessor, const BSFixedString* arMorphName) const {
-    for (uint32_t i = 0; i < DynamicMorphA_iSize; ++i) {
+    for (uint32_t I = 0; I < DynamicMorphA_iSize; ++I) {
         const uint8_t* bytes = (flags & 0x80000000) ? localBytes : DynamicMorphA_ExtendedBuffer_Core_Buffer;
-        uint32_t index = bytes[i];
+        uint32_t index = bytes[I];
         BSFixedString* model;
         if (index < 0xb0) {
             model = FffTriFileDataS_GetDiffMorph(rTri, arAccessor, index);
@@ -727,9 +727,9 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry* apMesh) thr
         iVertsCount = iVertsModelCount = pdtri->VertexCount;
         AllocateBaseVerts();
         CompactingStore::Accessor maccess;
-        NiPoint3* pDest = pBaseVerts;
+        NiPoint3* pdest = pBaseVerts;
         const unsigned short* ppositions = BSDynamicTriShape_LockDynamicDataForRead(pdtri);
-        BSGraphics::Utility::ConvertHALFToNiPoint3Stream(ppositions, pDest, iVertsCount,
+        BSGraphics::Utility::ConvertHALFToNiPoint3Stream(ppositions, pdest, iVertsCount,
             (unsigned int)(pdtri->uiVertexDesc >> 2) & 0x3c);
         pdtri->UnlockDynamicData();
     } else {
@@ -890,21 +890,21 @@ int ExtractWrinkleDataFunctor_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
-            result = ExtractWrinkleDataFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->IsNode()) {
-            uint32_t icount = node->count;
+            econtrol = ExtractWrinkleDataFunctor_operator_call(visitor, pgeom);
+        } else if (Node* pnode = apAVObject->IsNode()) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor
 

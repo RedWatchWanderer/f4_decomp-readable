@@ -803,9 +803,9 @@ bool TESObjectBOOK::Load(TESFile* apFile)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 'CMAD':
         case 'DTSD':
         case 'TSED':
@@ -935,7 +935,7 @@ bool TESObjectBOOK::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }
@@ -2040,8 +2040,8 @@ bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* aStruc
     buffer.pLoc = buffer.BufferA;
     buffer.usVersion = source->m_currentform_sFormVersion;
 
-    bool loaded = TESFile_GetChunkData_uint(source, buffer.BufferA, buffer.uiSize);
-    if (loaded) {
+    bool bres = TESFile_GetChunkData_uint(source, buffer.BufferA, buffer.uiSize);
+    if (bres) {
         uint32_t value = 0;
         buffer.Read(&aStruct->cFlags, 1);
         buffer.Read(&value, 4);
@@ -2053,7 +2053,7 @@ bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* aStruc
     }
 
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return loaded;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_OLD_DATA
 
@@ -2511,11 +2511,11 @@ struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add(BSTEventSinkBooksRead_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBooksRead_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBooksRead_Event**>(data)[index]) BSTEventSinkBooksRead_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBooksRead_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBooksRead_Event**>(data)[iindex]) BSTEventSinkBooksRead_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add
 

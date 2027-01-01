@@ -750,13 +750,13 @@ struct NiTriShapeData {
 
 void NiTriShapeData::GetTriangleIndices(uint16_t i, uint16_t& i0, uint16_t& i1, uint16_t& i2) const
 {
-    unsigned firstIndex = i * 3;
-    const uint16_t* vertices = m_pusTriList;
-    unsigned secondIndex = firstIndex + 1;
+    unsigned j0 = i * 3;
+    const uint16_t* ptris = m_pusTriList;
+    unsigned secondIndex = j0 + 1;
     unsigned thirdIndex = secondIndex + 1;
-    i0 = vertices[firstIndex];
-    i1 = vertices[secondIndex];
-    i2 = vertices[thirdIndex];
+    i0 = ptris[j0];
+    i1 = ptris[secondIndex];
+    i2 = ptris[thirdIndex];
 }
 }   // namespace ns_NiTriShapeData_GetTriangleIndices
 

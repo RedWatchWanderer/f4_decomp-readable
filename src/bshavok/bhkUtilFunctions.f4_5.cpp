@@ -303,9 +303,9 @@ namespace bhkUtilFunctions
                 arDirection.z = surfaceNormal.getComponent(2).getReal();
 
                 hknpUniqueBodyIdHitCollector casterCollector;
-                unsigned __int64 customCollideLayers = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_ACTORS, false);
+                unsigned __int64 customCollideDecalLayer = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_ACTORS, false);
                 NiPoint3A originA(arOrigin);
-                DecalCaster::GetPenetrations(apWorld, originA, DecalCaster_QLargeDecalWidth(), casterCollector, customCollideLayers);
+                DecalCaster::GetPenetrations(apWorld, originA, DecalCaster_QLargeDecalWidth(), casterCollector, customCollideDecalLayer);
 
                 unsigned int hitCount = casterCollector.m_hits.getSize();
                 for (unsigned int uiHit = 0; uiHit < hitCount; ++uiHit)

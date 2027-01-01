@@ -462,19 +462,19 @@ extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, 
         && !((IsDeadFn)object->vtable[0x600 / 8])(object, false))
     {
         TESObjectREFR* refTarget = *ctx->spfromref;
-        float distance = TESObjectREFR_GetDistanceSqFromReference(object, refTarget, false, false, true);
-        if (*ctx->fdistSq > distance)
+        float fcurrent = TESObjectREFR_GetDistanceSqFromReference(object, refTarget, false, false, true);
+        if (*ctx->fdistSq > fcurrent)
         {
-            *ctx->fdistSq = distance;
+            *ctx->fdistSq = fcurrent;
             *ctx->ahReturn = href->iBits;
         }
     }
     else
     {
-        PackageTargetY* target = ctx->__this->pPackTarg;
+        PackageTargetY* ppackTarg = ctx->__this->pPackTarg;
         BSPointerHandle_TESObjectREFR targHandle;
-        int matched = (target != nullptr
-            && PackageTarget_GetTargReference(target, &targHandle)->iBits == href->iBits) ? 1 : 0;
+        int matched = (ppackTarg != nullptr
+            && PackageTarget_GetTargReference(ppackTarg, &targHandle)->iBits == href->iBits) ? 1 : 0;
         *ctx->bchangeTarget |= (unsigned char)matched;
         FleePackage* holder = ctx->__this;
         unsigned int* targetHandle = ctx->ahRef;

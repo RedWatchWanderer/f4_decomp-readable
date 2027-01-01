@@ -142,9 +142,9 @@ bool Argument::WriteToStorage(
               !arkOutput.Write(*reinterpret_cast<const float *>(cValBuffer));
     break;
   case Boolean: {
-    bool value = *reinterpret_cast<const int *>(cValBuffer) != 0;
+    bool bvalue = *reinterpret_cast<const int *>(cValBuffer) != 0;
     success =
-        success && !arkOutput.Write(static_cast<unsigned char>(value ? 1 : 0));
+        success && !arkOutput.Write(static_cast<unsigned char>(bvalue ? 1 : 0));
     break;
   }
   default:

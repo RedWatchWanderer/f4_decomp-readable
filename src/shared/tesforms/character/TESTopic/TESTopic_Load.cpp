@@ -186,9 +186,9 @@ bool TESTopic::Load(TESFile *pFile) throw() {
     unsigned uiID;
     NoOpPreviousValueFunctor previous;
   } temp;
-  int chunk;
-  while ((chunk = TESFile_GetTESChunk(pFile)) != 0) {
-    switch (chunk) {
+  int chunkid;
+  while ((chunkid = TESFile_GetTESChunk(pFile)) != 0) {
+    switch (chunkid) {
     case 'DIDE': {
       MemoryContext context(0x62);
       MemoryManager::AutoScrapBuffer scrap(pFile->m_actualChunkSize, 8);
@@ -244,15 +244,15 @@ bool TESTopic::Load(TESFile *pFile) throw() {
       break;
     }
     case 'MANQ': {
-      unsigned uiid;
-      TESFile_GetChunkData_uint(pFile, &uiid, 4);
-      pOwnerQuest = reinterpret_cast<TESQuest *>(static_cast<uintptr_t>(uiid));
-      uiid = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pOwnerQuest));
-      if (uiid) {
-        TESForm_AddCompileIndex(uiid, TESForm_GetFile(this, -1));
-        pOwnerQuest = dynamic_cast<TESQuest *>(TESForm_GetFormByNumericID(uiid));
+      unsigned iid;
+      TESFile_GetChunkData_uint(pFile, &iid, 4);
+      pOwnerQuest = reinterpret_cast<TESQuest *>(static_cast<uintptr_t>(iid));
+      iid = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pOwnerQuest));
+      if (iid) {
+        TESForm_AddCompileIndex(iid, TESForm_GetFile(this, -1));
+        pOwnerQuest = dynamic_cast<TESQuest *>(TESForm_GetFormByNumericID(iid));
         if (!pOwnerQuest)
-          OldFileFormIDMap_at_8.SetAt(this, uiid, temp.previous);
+          OldFileFormIDMap_at_8.SetAt(this, iid, temp.previous);
       }
       break;
     }
@@ -263,9 +263,9 @@ bool TESTopic::Load(TESFile *pFile) throw() {
       break;
     }
     case 'MANK': {
-      unsigned iid;
-      TESFile_GetChunkData_uint(pFile, &iid, 4);
-      pSubtypeKeyword = reinterpret_cast<BGSKeyword *>(static_cast<uintptr_t>(iid));
+      unsigned uiid;
+      TESFile_GetChunkData_uint(pFile, &uiid, 4);
+      pSubtypeKeyword = reinterpret_cast<BGSKeyword *>(static_cast<uintptr_t>(uiid));
       break;
     }
     case 'NRTP':

@@ -267,12 +267,12 @@ void CombatBehaviorFlee::Enter() {
   CombatHandlePtr_Actor sptarget(
       ActorSource(state->spCachedTarget, ActorHandle(state->hTarget)));
   float range = TESObjectREFR_GetInterior(spattacker.pObject) ? fCombatFleeDistanceInterior_uValue_str : fCombatFleeDistanceExterior_uValue_str;
-  float dist2 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.pObject, sptarget.pObject);
-  if (dist2 > range * range * 4.0f) {
+  float fdistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.pObject, sptarget.pObject);
+  if (fdistanceSquared > range * range * 4.0f) {
     CombatBehaviorController_pCurrentThread->Ascend();
   } else {
     CombatPathingGoalPolicyFlee fleePolicy(sptarget.pObject->data.Location,
-                                           sqrtf(dist2) + range);
+                                           sqrtf(fdistanceSquared) + range);
     CombatPathDestinationNone destination;
     CombatFlagsT<__int64> parameters = {7};
     CombatPath *path = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee(
@@ -662,10 +662,10 @@ void CombatBehaviorHide::Update()
 
         if (!bFailed)
         {
-            CombatCoverLocation* const pCover = CombatCoverActorUtilities::GetCoverLocation(*spattacker.pObject);
+            CombatCoverLocation* const pcoverLocation = CombatCoverActorUtilities::GetCoverLocation(*spattacker.pObject);
             if (spattacker.pObject->IsPlayerTeammate())
             {
-                const float fMax = pCover ? fCombatHidePlayerTeammateDistanceMax.uValue.f
+                const float fMax = pcoverLocation ? fCombatHidePlayerTeammateDistanceMax.uValue.f
                                           : fCombatHidePlayerTeammateDistanceMid.uValue.f;
                 if (CombatUtilities::CalculateDistanceSquared(spattacker.pObject, pPlayer_2) > fMax * fMax)
                     bFailed = true;
@@ -680,8 +680,8 @@ void CombatBehaviorHide::Update()
                 {
                     if (pState->GetLastAttacked().GetTime() > HideTimer.fStartTime)
                     {
-                        if (!pCover
-                            || !CombatCoverActorUtilities::CheckCoverSafe(spattacker.pObject, pCover,
+                        if (!pcoverLocation
+                            || !CombatCoverActorUtilities::CheckCoverSafe(spattacker.pObject, pcoverLocation,
                                                                           pState->GetTargetLocation()))
                             bFailed = true;
                     }

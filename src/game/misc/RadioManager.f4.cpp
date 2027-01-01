@@ -1859,9 +1859,9 @@ void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSound
                     BSAudioManager_QInstance()->GetSyncedPlaybackSoundHandle(receiverHandles.hVoice, ahOutHandle, 0x90);
                 }
 
-                bool bpipboy = (*it == pPipboyReceiver);
+                bool isPipboy = (*it == pPipboyReceiver);
                 BGSSoundOutput* poutputModel;
-                if (!bpipboy) {
+                if (!isPipboy) {
                     ObjectRefHandle hrec = (*it)->hReceiver;
                     SetSoundPositionFromReceiver(receiverHandles.hVoice, hrec);
                     poutputModel = (*it)->pOutputModel;
@@ -1870,7 +1870,7 @@ void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSound
                 }
                 receiverHandles.hVoice.SetOutputModel(poutputModel);
 
-                BGSSoundCategory* pcategory = bpipboy ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
+                BGSSoundCategory* pcategory = isPipboy ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
                 receiverHandles.hVoice.SetSoundCategory(pcategory, 0);
                 receiverHandles.hVoice.Play();
 
@@ -3549,11 +3549,11 @@ void RequestDeferredTeleportDoorDistance(const TESObjectREFR& arTransmitter, con
         spRequest->Goal.SetLocation(receiverPathingLoc);
 
         const TESObjectREFR* pReceiverMarker = arReceiver.GetWorldLocationMarkerRef();
-        const TESObjectREFR* pTransmitterMarker = arTransmitter.GetWorldLocationMarkerRef();
-        if (pReceiverMarker || pTransmitterMarker)
+        const TESObjectREFR* ptransmitterWorldLocRef = arTransmitter.GetWorldLocationMarkerRef();
+        if (pReceiverMarker || ptransmitterWorldLocRef)
         {
             BSPathingLocation altReceiverPathingLoc(pReceiverMarker ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pReceiverMarker) : receiverPathingLoc);
-            BSPathingLocation altTransmitterPathingLoc(pTransmitterMarker ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pTransmitterMarker) : transmitterPathingLoc);
+            BSPathingLocation altTransmitterPathingLoc(ptransmitterWorldLocRef ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ptransmitterWorldLocRef) : transmitterPathingLoc);
             spRequest->SetFallbackStartAndEnd(altTransmitterPathingLoc, altReceiverPathingLoc);
         }
 

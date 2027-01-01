@@ -661,13 +661,13 @@ bool TESFile::GetChunkDataStructStream(T& aStruct)
     BSStreamer_ScrapAllocator_Allocate(&buffer);
     buffer.pLoc = static_cast<uint8_t*>(buffer.BufferA);
     buffer.usVersion = m_currentform_sFormVersion;
-    bool ok = GetChunkData(buffer.BufferA, buffer.uiSize);
-    if (ok) {
+    bool bres = GetChunkData(buffer.BufferA, buffer.uiSize);
+    if (bres) {
         buffer.Read(&aStruct.uiReverbClass);
         buffer.Read(&aStruct.uiDescriptorFormID);
     }
     BSStreamer_ScrapAllocator_Free(&buffer);
-    return ok;
+    return bres;
 }
 
 template bool TESFile::GetChunkDataStructStream<BGSSoundKeywordMapping::ReverbMapTESFileHelper>(BGSSoundKeywordMapping::ReverbMapTESFileHelper&);
@@ -740,19 +740,19 @@ typedef void (*DestroyEntry)(void** key, void** value);
 
 void BSTScatterTableBase_KillTable_BGSSoundCategory_float(HashTable* table, DestroyEntry aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry_BGSSoundCategory_ptr_float* entry = table->entries;
-    if (entry)
+    BSTScatterTableEntry_BGSSoundCategory_ptr_float* pentry = table->entries;
+    if (pentry)
     {
         uint32_t uisize = table->capacity;
         while (uisize)
         {
             --uisize;
-            if (entry->pNext)
+            if (pentry->pNext)
             {
-                aFunctor(&entry->key, &entry->value);
-                entry->pNext = 0;
+                aFunctor(&pentry->key, &pentry->value);
+                pentry->pNext = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -835,16 +835,16 @@ bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSSoundCategory_ptr_float* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_BGSSoundCategory_ptr_float* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -1416,29 +1416,29 @@ struct BSTScatterTableKernel
 // Looks up a key in the bucket chain, stopping at the end sentinel.
 BSTScatterTableEntry_BGSSoundCategory_ptr_float* BSTScatterTableKernel_GetAt_BGSSoundCategory(BSTScatterTableKernel* self, BSTScatterTableEntry_BGSSoundCategory_ptr_float* apTable, uint32_t aHashValue, void** aKey)
 {
-    BSTScatterTableEntry_BGSSoundCategory_ptr_float* found = 0;
+    BSTScatterTableEntry_BGSSoundCategory_ptr_float* presult = 0;
     if (apTable)
     {
         uint32_t index = (self->uiSize - 1) & aHashValue;
-        BSTScatterTableEntry_BGSSoundCategory_ptr_float* node = &apTable[index];
-        if (node)
+        BSTScatterTableEntry_BGSSoundCategory_ptr_float* pentry = &apTable[index];
+        if (pentry)
         {
-            if (node->pNext != found)
+            if (pentry->pNext != presult)
             {
                 void* key = *aKey;
                 do
                 {
-                    if (node->Key == key)
+                    if (pentry->Key == key)
                     {
-                        found = node;
+                        presult = pentry;
                         break;
                     }
-                    node = node->pNext;
-                } while (node != found && node != self->pTerminator);
+                    pentry = pentry->pNext;
+                } while (pentry != presult && pentry != self->pTerminator);
             }
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundCategory
 
@@ -1718,24 +1718,24 @@ void BSTScatterTableBase_Rehash_BGSSoundCategory_float(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

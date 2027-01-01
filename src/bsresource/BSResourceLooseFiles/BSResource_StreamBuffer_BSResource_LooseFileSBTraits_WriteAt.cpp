@@ -116,8 +116,8 @@ namespace BSResource
     ErrorCode StreamBuffer<Traits>::WriteAt(
         const void* apBuffer, uint64_t auiPosition, uint64_t auiBytes, uint64_t& auiWrite)
     {
-        const char* source = static_cast<const char*>(apBuffer);
-        uint64_t remaining = auiBytes;
+        const char* psrc = static_cast<const char*>(apBuffer);
+        uint64_t uiremain = auiBytes;
         uint64_t uitotalwrite = 0;
         uint64_t uiwrite = 0;
         void* pdest;
@@ -137,17 +137,17 @@ namespace BSResource
             char* destination = static_cast<char*>(pdest);
             do
             {
-                if (remaining == 0)
+                if (uiremain == 0)
                     break;
 
                 if (available != 0)
                 {
-                    uiwrite = available < remaining ? available : remaining;
-                    memcpy_s(destination, static_cast<unsigned int>(available), source, uiwrite);
+                    uiwrite = available < uiremain ? available : uiremain;
+                    memcpy_s(destination, static_cast<unsigned int>(available), psrc, uiwrite);
                     uiPosInStream += uiwrite;
-                    source += uiwrite;
+                    psrc += uiwrite;
                     uitotalwrite += uiwrite;
-                    remaining -= uiwrite;
+                    uiremain -= uiwrite;
                     available -= static_cast<unsigned int>(uiwrite);
                 }
                 else
@@ -159,19 +159,19 @@ namespace BSResource
                     available = uiBufferSize;
                     uiEndPosInStream = uiStartPosInStream + available;
 
-                    if (eresult == EC_NONE && remaining >= available)
+                    if (eresult == EC_NONE && uiremain >= available)
                     {
-                        uint64_t directBytes = remaining - remaining % available;
-                        if (directBytes != 0)
+                        uint64_t uitowrite = uiremain - uiremain % available;
+                        if (uitowrite != 0)
                         {
-                            eresult = Traits::Write(rStream, source, directBytes, uiwrite);
+                            eresult = Traits::Write(rStream, psrc, uitowrite, uiwrite);
                             if (eresult == EC_NONE)
                             {
                                 uiPosInStream += uiwrite;
-                                source += uiwrite;
+                                psrc += uiwrite;
                                 uitotalwrite += uiwrite;
-                                remaining -= uiwrite;
-                                if (uiwrite == directBytes)
+                                uiremain -= uiwrite;
+                                if (uiwrite == uitowrite)
                                 {
                                     uiStartPosInStream = uiPosInStream;
                                     uiEndPosInStream = uiStartPosInStream + uiBufferSize;

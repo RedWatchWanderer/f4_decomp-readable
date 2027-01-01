@@ -549,13 +549,13 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
     rayEnd.y += arVector.y;
     rayEnd.z += arVector.z;
     Polygon::CheckRayResult result;
-    unsigned int uiHit = PolygonData.CheckRay(arActorPos, rayEnd, true, result);
+    unsigned int iintersectionCount = PolygonData.CheckRay(arActorPos, rayEnd, true, result);
     arfRetFirstIntersection = result.fRetFirstIntersection;
     arfRetLastIntersection = result.fRetLastIntersection;
     switch (eType) {
     case ::VelocityObstacle::ObstaclePolygon_VO_TYPE::VO_TYPE_CLOSED:
-      if (uiHit) {
-        if (uiHit & 1) {
+      if (iintersectionCount) {
+        if (iintersectionCount & 1) {
           arfRetLastIntersection = arfRetFirstIntersection;
           arfRetFirstIntersection = 0.0f;
         }
@@ -563,7 +563,7 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
       }
       break;
     case ::VelocityObstacle::ObstaclePolygon_VO_TYPE::VO_TYPE_OPEN:
-      if (uiHit) {
+      if (iintersectionCount) {
         if (result.bRetFirstIntersectionSign) {
           arfRetLastIntersection = FLT_MAX;
         } else {
@@ -1545,12 +1545,12 @@ uint32_t BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 
@@ -1657,11 +1657,11 @@ uint32_t ObstaclePolygonArraySmall672::Add()
 {
     uint32_t currentCapacity = GetCapacity();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<672> > allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, 0xA8  /* sizeof(VelocityObstacle::ObstaclePolygon) */);
-    if (index != (uint32_t)-1) {
-        BSTArray_ConstructDefaultItems_VelocityObstacle_672(index, 1);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, 0xA8  /* sizeof(VelocityObstacle::ObstaclePolygon) */);
+    if (iindex != (uint32_t)-1) {
+        BSTArray_ConstructDefaultItems_VelocityObstacle_672(iindex, 1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_VelocityObstacle_672
 
@@ -1675,12 +1675,12 @@ uint32_t AppendDefaultScrapEntryOfSizeA8(uint8_t* fields) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x10);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    uint32_t index = entries->AddUninitialized(
+    uint32_t iindex = entries->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0xa8);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructDefaultItems_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator(fields, index, 1);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructDefaultItems_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator(fields, iindex, 1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator_Add
 
@@ -1693,12 +1693,12 @@ uint32_t AppendDefaultHeapEntryOfSizeA8(uint8_t* fields) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x8);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(
+    uint32_t iindex = entries->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0xa8);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructDefaultItems_VelocityObstacle(fields, index, 1);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructDefaultItems_VelocityObstacle(fields, iindex, 1);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x142566ea0  bscore/BSTArray.inl:731
@@ -2342,27 +2342,27 @@ struct NiPoint3ArraySmall120 : BSTSmallArrayHeapAllocator<120>, BSTArrayBase {
 // the block could not grow.
 bool NiPoint3ArraySmall120::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, 12  /* sizeof(NiPoint3) */);
+                bres = Allocate(aiNewSize, 12  /* sizeof(NiPoint3) */);
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
+                bres = Reallocate(aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize
 

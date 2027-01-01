@@ -363,11 +363,11 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(MovementHandlerUpdate
 
     NiPoint3 currentGoal = NiPoint3::ZERO;
     float fcurrentGoalRadius = 0.0f;
-    const bool bHasGoal = GetCurrentGoal(pRegisterInterface, currentGoal, fcurrentGoalRadius);
+    const bool bhasGoal = GetCurrentGoal(pRegisterInterface, currentGoal, fcurrentGoalRadius);
     float fminTOI;
     float fignore;
     bool bGoalBlocked = false;
-    if (bHasGoal && fdesiredSpeed > 0.0f) {
+    if (bhasGoal && fdesiredSpeed > 0.0f) {
         const float fdistanceToGoal = (location - currentGoal).Length();
         const float fminOfImpactWithGoal = fdistanceToGoal / fdesiredSpeed;
         if (fminOfImpactWithGoal < fMaxCollisionTimeSC.uValue.f) {
@@ -407,12 +407,12 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(MovementHandlerUpdate
             const float fdesiredTOI = fminTOI;
             bool bDone = false;
             BSTSmallArray<VelocitySample, 10> VelocitySamples;
-            const float fslowSpeed = fSlowDownMultiplierSC.uValue.f * fdesiredSpeed;
+            const float fhalfDesiredSpeed = fSlowDownMultiplierSC.uValue.f * fdesiredSpeed;
             if (bGoalBlocked) {
                 if (!CheckVelocityAgainstPolygons(arRetUpdateData.PolygonObstacles, location, desiredVelocity, fdesiredTOI, fignore)) {
                     bDone = true;
                 } else {
-                    VelocitySamples.Add(desiredAngles.z, fslowSpeed, false);
+                    VelocitySamples.Add(desiredAngles.z, fhalfDesiredSpeed, false);
                 }
             } else {
                 VelocitySamples.Add(VelocitySample(arPathVector.EulerAngles.z, fdesiredSpeed, true));
@@ -420,8 +420,8 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(MovementHandlerUpdate
                 VelocitySamples.Add(VelocitySample(arPathVector.EulerAngles.z + DEG_90_MovementPlannerArbiter, fdesiredSpeed, true));
                 VelocitySamples.Add(VelocitySample(arPathVector.EulerAngles.z - DEG_45_MovementPlannerArbiter, fdesiredSpeed, true));
                 VelocitySamples.Add(VelocitySample(arPathVector.EulerAngles.z - DEG_90_MovementPlannerArbiter, fdesiredSpeed, true));
-                if (fslowSpeed > pMovementState->GetMinSpeed()) {
-                    VelocitySamples.Add(desiredAngles.z, fslowSpeed, false);
+                if (fhalfDesiredSpeed > pMovementState->GetMinSpeed()) {
+                    VelocitySamples.Add(desiredAngles.z, fhalfDesiredSpeed, false);
                 }
             }
             for (uint32_t i = 0; i < VelocitySamples.size && !bDone; ++i) {

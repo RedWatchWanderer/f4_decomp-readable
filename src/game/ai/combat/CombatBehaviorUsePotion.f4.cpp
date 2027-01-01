@@ -870,15 +870,15 @@ extern BGSKeyword* PlayAnimOnActivateKeyword_pForm;  // a keyword the potion is 
 // src: PC_PDB_2019 0x1411d72b0
 bool CombatBehaviorContextUsePotion::UsePotion() const
 {
-    bool bUsed = true;
+    bool bresult = true;
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     Actor* pActor = spattacker.pObject;
     if (!pPotion->HasKeyword(PlayAnimOnActivateKeyword_pForm, 0)
         || !pActor->pCurrentProcess->FindSpecialIdletoPlay(*pActor, DEFAULT_OBJECT_ACTION_USE_POTION, pPotion, 0))
-        bUsed = pActor->DrinkPotion(pPotion, 0);
-    if (bUsed)
+        bresult = pActor->DrinkPotion(pPotion, 0);
+    if (bresult)
         spCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
-    return bUsed;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_UsePotion
 

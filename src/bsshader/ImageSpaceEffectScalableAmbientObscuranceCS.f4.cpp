@@ -123,8 +123,8 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Render(
   effectDesc.StartEffect = 0;
   effectDesc.LastEffect = 9;
   effectDesc.pParentEffect = this;
-  unsigned count = DepthBufferRendering && !AOEnabled ? 5 : pEffectList.end;
-  for (unsigned i = 0; i < count; ++i) {
+  unsigned effectListSizeC = DepthBufferRendering && !AOEnabled ? 5 : pEffectList.end;
+  for (unsigned i = 0; i < effectListSizeC; ++i) {
     if ((i == 6 || i == 8) && m_CurrentFrame == 0)
       continue;
     if ((i == 5 || i == 7) && m_CurrentFrame == 1)
@@ -134,11 +134,11 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Render(
       continue;
     ApplyEffectTextures(i);
     UpdateParams(apParam);
-    ImageSpaceEffectParam *pass = pEffectParamList.data[i];
-    SetRenderStates(pass);
-    ImageSpaceEffect *effect = pEffectList.data[i];
-    if (!effect->bIsComputeShader)
-      effect->Render(apGeometry, pass);
+    ImageSpaceEffectParam *pparam = pEffectParamList.data[i];
+    SetRenderStates(pparam);
+    ImageSpaceEffect *peffect = pEffectList.data[i];
+    if (!peffect->bIsComputeShader)
+      peffect->Render(apGeometry, pparam);
     else {
       NvResourceHandle nvHandle = 0;
       ID3D11Resource *pSAOTexture = 0;
@@ -148,20 +148,20 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Render(
         NvAPI_D3D_GetCurrentSLIState(BSGraphics_gRenderer_Data_pDevice, &sliState);
         if (sliState.numAFRGroups > 1) {
           int rendertargetidx = ImageSpaceTexture_GetRenderTarget(GetOutputTexture(i, 0));
-          unsigned platformTarget = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, rendertargetidx);
-          BSGraphics_gRenderer_Data_pRenderTargetsA_0_pUAView[platformTarget].view->GetResource(&pSAOTexture);
+          unsigned resourceIdx = BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(&BSGraphics_gRenderTargetManager, rendertargetidx);
+          BSGraphics_gRenderer_Data_pRenderTargetsA_0_pUAView[resourceIdx].view->GetResource(&pSAOTexture);
           NvAPI_D3D_GetObjectHandleForResource(BSGraphics_gRenderer_Data_pDevice, pSAOTexture,
                                                &nvHandle);
           NvAPI_D3D_BeginResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 1);
         }
       }
-      effect->Dispatch(pass, ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync, i, &effectDesc);
+      peffect->Dispatch(pparam, ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync, i, &effectDesc);
       if (nvHandle) {
         NvAPI_D3D_EndResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 0);
         pSAOTexture->Release();
       }
     }
-    RestoreRenderStates(pass);
+    RestoreRenderStates(pparam);
   }
   ReleaseRenderTargets();
   ReturnTextures();

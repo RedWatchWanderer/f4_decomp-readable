@@ -752,16 +752,16 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -888,7 +888,7 @@ enum BSVisitControl
 BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject* apAVObject, const TraverseVisitor& visitor)
 {
     unsigned int i = 0;
-    BSVisitControl control = VisitContinue;
+    BSVisitControl econtrol = VisitContinue;
     if (apAVObject != nullptr)
     {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
@@ -900,26 +900,26 @@ BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject*
                 visitor(*world, *npObject, nullptr);
         }
 
-        NiNode* node = apAVObject->IsNode();
-        if (node != nullptr)
+        NiNode* pnode = apAVObject->IsNode();
+        if (pnode != nullptr)
         {
-            unsigned int icount = node->m_usSize;
+            unsigned int icount = pnode->m_usSize;
             if (icount != 0)
             {
                 unsigned __int64 childIndex = 0;
                 do
                 {
-                    if (control == VisitStop)
+                    if (econtrol == VisitStop)
                         break;
-                    NiAVObject* child = node->m_pChildren[childIndex];
-                    control = BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(child, visitor);
+                    NiAVObject* child = pnode->m_pChildren[childIndex];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(child, visitor);
                     ++i;
                     ++childIndex;
                 } while (i < icount);
             }
         }
     }
-    return control;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1365669b
 
@@ -951,26 +951,26 @@ int BGSConveyorBelt_lambda_35216c8d_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, pcolObj);
+            econtrol = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d
 
@@ -2080,11 +2080,11 @@ unsigned int ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnDetach(TESObjectREFR& 
     unsigned int res = 5;
     if (spSurfVel)
     {
-        NiAVObject* pRoot = arReference.Get3D();
-        if (pRoot)
+        NiAVObject* p3d = arReference.Get3D();
+        if (p3d)
         {
             BSFlattenedBoneRef refData;
-            if (BSFlattenedBoneTree_GetBoneByName(pRoot, Target, refData))
+            if (BSFlattenedBoneTree_GetBoneByName(p3d, Target, refData))
             {
                 CollisionFunctor functor(this, &res);
                 BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(refData.spBaseObj, functor);
@@ -2199,9 +2199,9 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_InitActionI()
     }
     if (oldEntries) {
         ScatterEntry* entry = oldEntries;
-        uint32_t remaining = oldCapacity;
-        while (remaining) {
-            --remaining;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
             if (entry->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(hash, entry->key, 0);
@@ -2767,10 +2767,10 @@ struct ConveyorBelt
 
 void ConveyorBelt::BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(hknpBSWorld& arWorld, const bhkNPCollisionObject& arColObj, hknpSurfaceVelocity* apSurfaceVel)
 {
-    hknpMaterialId id = arColObj.bhkNPCollisionObject_GetBody()->m_materialId;
-    LocalHknpMaterial material(arWorld.getMaterialLibrary()->getEntry(id));
+    hknpMaterialId materialId = arColObj.bhkNPCollisionObject_GetBody()->m_materialId;
+    LocalHknpMaterial material(arWorld.getMaterialLibrary()->getEntry(materialId));
     material.m_surfaceVelocity = apSurfaceVel;
-    arWorld.accessMaterialLibrary()->hknpMaterialLibrary_updateEntry(id, material);
+    arWorld.accessMaterialLibrary()->hknpMaterialLibrary_updateEntry(materialId, material);
     hknpCollisionFlags flags;
     flags.m_storage = 0x2000000;
     if (apSurfaceVel)

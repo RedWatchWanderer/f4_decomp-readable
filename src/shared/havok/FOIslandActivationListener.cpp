@@ -118,15 +118,15 @@ void FOIslandActivationListener_AddToWorld(bhkWorld* apWorld)
     if (apWorld == nullptr)
         return;
 
-    hknpBSWorld* pWorld = (hknpBSWorld*)apWorld->spWorldNP;
-    if (pWorld == nullptr)
+    hknpBSWorld* pphysicsWorld = (hknpBSWorld*)apWorld->spWorldNP;
+    if (pphysicsWorld == nullptr)
         return;
 
-    hknpBSWorld* pUnlockWorld = pWorld;
+    hknpBSWorld* pUnlockWorld = pphysicsWorld;
     int unlockMode = 1;
     if (bhkAutoWorldMark_UseEmptyMarks == 0)
     {
-        hknpBSWorld_markForWrite(pWorld);
+        hknpBSWorld_markForWrite(pphysicsWorld);
     }
     else
     {
@@ -134,10 +134,10 @@ void FOIslandActivationListener_AddToWorld(bhkWorld* apWorld)
         unlockMode = 2;
     }
 
-    void* pSignal = hknpWorld_getEventSignal(pWorld, hknpEventType::BODY_ACTIVATION);
+    void* pSignal = hknpWorld_getEventSignal(pphysicsWorld, hknpEventType::BODY_ACTIVATION);
     hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(pSignal, (const void*)&FOIslandActivationListener_onBodyActivationEvent, "FOIslandActivationListener");
-    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyAdded, (const void*)&FOIslandActivationListener_onBodyAddedSignal, "FOIslandActivationListener");
-    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pWorld->m_bodyRemoved, (const void*)&FOIslandActivationListener_onBodyRemovedSignal, "FOIslandActivationListener");
+    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pphysicsWorld->m_bodyAdded, (const void*)&FOIslandActivationListener_onBodyAddedSignal, "FOIslandActivationListener");
+    hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId(&pphysicsWorld->m_bodyRemoved, (const void*)&FOIslandActivationListener_onBodyRemovedSignal, "FOIslandActivationListener");
 
     if (pUnlockWorld != nullptr)
     {
@@ -277,8 +277,8 @@ void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool 
     ENUM_FORM_ID eType = arRefr.data_pObjectReference->GetFormType();
     if (eType == STAT_ID || eType == SCOL_ID)
         return;
-    Actor *pActor = arRefr.AsActor();
-    if (abAddChangeToRefr && (!pActor || pActor->ShouldBeRagdolled()))
+    Actor *pact = arRefr.AsActor();
+    if (abAddChangeToRefr && (!pact || pact->ShouldBeRagdolled()))
     {
         if (arRefr.IsLoadedFlag(15))
             arRefr.AddChange(6);
@@ -289,18 +289,18 @@ void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool 
         arRefr.pLoadedData->SetFlag(0x80);
         return;
     }
-    if (pActor && pActor->GetEditorDead() && pActor->currentProcess)
-        AIProcess_SetEditorDeadActorActive(pActor->currentProcess, true);
+    if (pact && pact->GetEditorDead() && pact->currentProcess)
+        AIProcess_SetEditorDeadActorActive(pact->currentProcess, true);
     bool bactor = arRefr.AsActor() != 0;
-    NiNode *pParent = 0;
+    NiNode *pattachnode = 0;
     if (arRefr.pParentCell)
-        pParent = bactor ? arRefr.pParentCell->ActorNode() : arRefr.pParentCell->DynamicNode();
+        pattachnode = bactor ? arRefr.pParentCell->ActorNode() : arRefr.pParentCell->DynamicNode();
     NiAVObject *p3D = arRefr.Get3D();
-    if (pParent && p3D) {
-        if (pParent != p3D->m_pkParent) {
+    if (pattachnode && p3D) {
+        if (pattachnode != p3D->m_pkParent) {
             if (!bactor && BSShaderManager_St->portalGraph)
                 BSShaderManager_St->portalGraph->DetachAlwaysRenderChild(p3D);
-            TESObjectCELL::QueueAttachChild(&arRefr, pParent, true);
+            TESObjectCELL::QueueAttachChild(&arRefr, pattachnode, true);
         }
         if (p3D->GetFlag(14)) {
             NiNode *pFade = p3D->IsFadeNode();
@@ -984,11 +984,11 @@ BSVisitControl TraverseScenegraphNPCollision(
         if (econtrol == kSkipChildren) {
             econtrol = continueTraversal;
         } else {
-            NiNode* node = apAVObject->IsNiNode();
-            if (node) {
-                unsigned int icount = node->m_kChildren.GetSize();
+            NiNode* pnode = apAVObject->IsNiNode();
+            if (pnode) {
+                unsigned int icount = pnode->m_kChildren.GetSize();
                 for (unsigned int i = 0; i < icount && econtrol != kStop; ++i) {
-                    econtrol = TraverseScenegraphNPCollision(node->m_kChildren.GetAt(i), visitor);
+                    econtrol = TraverseScenegraphNPCollision(pnode->m_kChildren.GetAt(i), visitor);
                 }
             }
         }

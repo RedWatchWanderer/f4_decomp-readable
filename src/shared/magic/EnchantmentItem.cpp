@@ -136,31 +136,31 @@ bool HasUnitMagicItemModes(const MagicItem* item);
 bool EnchantmentItem_IsValidEnchantForObject(const MagicItem* item, TESForm* apOwner)
 {
     TESObject* pobject = dynamic_cast<TESObject*>(apOwner);
-    bool result = false;
+    bool bresult = false;
     if (pobject)
     {
         int type = pobject->cFormType;
         switch (type)
         {
         case 0x1d:
-            result = item->vtbl->vf348(item) == 0 && item->vtbl->vf358(item) == 0;
+            bresult = item->vtbl->vf348(item) == 0 && item->vtbl->vf358(item) == 0;
             break;
         case 0x2b:
             if (pobject->unk2cf == 8)
-                result = item->vtbl->vf338(item) == 0xc;
+                bresult = item->vtbl->vf338(item) == 0xc;
             else
-                result = HasUnitMagicItemModes(item);
+                bresult = HasUnitMagicItemModes(item);
             break;
         case 0x2c:
         case 0x2d:
-            result = HasUnitMagicItemModes(item);
+            bresult = HasUnitMagicItemModes(item);
             break;
         case 0x5a:
-            result = true;
+            bresult = true;
             break;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_EnchantmentItem_IsValidEnchantForObject
 
@@ -775,14 +775,14 @@ void EnchantmentItem::ModEnchantments(TBO_InstanceData& arData, const BGSMod::Pr
 
     EnchantmentItem* enchantment = reinterpret_cast<EnchantmentItem*>(form);
     const AutoMemContext memoryContext(kEnchantmentMemoryContext);
-    BSTArray<EnchantmentItem*>* enchantments = arData.GetEnchantments();
-    if (!enchantments) {
+    BSTArray<EnchantmentItem*>* penchantments = arData.GetEnchantments();
+    if (!penchantments) {
         if (arMod.eOp == Mod::kRemove)
             goto restoreMemoryContext;
 
         arData.CreateEnchantments();
-        enchantments = arData.GetEnchantments();
-        if (!enchantments)
+        penchantments = arData.GetEnchantments();
+        if (!penchantments)
             goto restoreMemoryContext;
     }
 
@@ -790,15 +790,15 @@ void EnchantmentItem::ModEnchantments(TBO_InstanceData& arData, const BGSMod::Pr
 
     switch (static_cast<Mod::Operation>(arMod.eOp)) {
     case Mod::kSet:
-        if (enchantments->data)
-            enchantments->size = 0;
+        if (penchantments->data)
+            penchantments->size = 0;
         // Fall through to append the replacement.
     case Mod::kAdd: {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(enchantments);
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(penchantments);
         const uint32_t index =
-            enchantments->AddUninitialized(allocator, enchantments->capacity, sizeof(EnchantmentItem*));
+            penchantments->AddUninitialized(allocator, penchantments->capacity, sizeof(EnchantmentItem*));
         if (index != UINT32_MAX) {
-            EnchantmentItem** entry = static_cast<EnchantmentItem**>(enchantments->data) + index;
+            EnchantmentItem** entry = static_cast<EnchantmentItem**>(penchantments->data) + index;
             if (entry)
                 new (entry) EnchantmentItem*(enchantment);
         }
@@ -806,32 +806,32 @@ void EnchantmentItem::ModEnchantments(TBO_InstanceData& arData, const BGSMod::Pr
     }
     case Mod::kRemove: {
         Iterator entry;
-        if (enchantments->size)
-            entry = Iterator(static_cast<EnchantmentItem**>(enchantments->data));
+        if (penchantments->size)
+            entry = Iterator(static_cast<EnchantmentItem**>(penchantments->data));
 
         for (;;) {
             Iterator end;
-            if (!enchantments->size)
+            if (!penchantments->size)
                 end = Iterator();
             else
-                end = Iterator(static_cast<EnchantmentItem**>(enchantments->data) + enchantments->size);
+                end = Iterator(static_cast<EnchantmentItem**>(penchantments->data) + penchantments->size);
 
             if (entry == end)
                 break;
 
             if (*entry == enchantment) {
-                const uint32_t index = entry.IndexFrom(static_cast<EnchantmentItem**>(enchantments->data));
-                if (enchantments->size == 1) {
-                    if (enchantments->data)
-                        enchantments->size = 0;
+                const uint32_t index = entry.IndexFrom(static_cast<EnchantmentItem**>(penchantments->data));
+                if (penchantments->size == 1) {
+                    if (penchantments->data)
+                        penchantments->size = 0;
                 } else {
-                    enchantments->MoveItems(enchantments->data, index, index + 1, enchantments->size - index - 1, sizeof(EnchantmentItem*));
-                    --enchantments->size;
+                    penchantments->MoveItems(penchantments->data, index, index + 1, penchantments->size - index - 1, sizeof(EnchantmentItem*));
+                    --penchantments->size;
                 }
-                if (!enchantments->size)
+                if (!penchantments->size)
                     entry = Iterator();
                 else
-                    entry = Iterator(static_cast<EnchantmentItem**>(enchantments->data) + index);
+                    entry = Iterator(static_cast<EnchantmentItem**>(penchantments->data) + index);
             } else {
                 ++entry;
             }
@@ -840,7 +840,7 @@ void EnchantmentItem::ModEnchantments(TBO_InstanceData& arData, const BGSMod::Pr
     }
     }
 
-    if (!enchantments->size)
+    if (!penchantments->size)
         arData.ClearEnchantments();
 
 restoreMemoryContext:
@@ -1475,11 +1475,11 @@ struct EnchantmentItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t EnchantmentItemPtrArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add(EnchantmentItem* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(EnchantmentItem*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<EnchantmentItem**>(data)[index]) EnchantmentItem*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(EnchantmentItem*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<EnchantmentItem**>(data)[iindex]) EnchantmentItem*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Add
 

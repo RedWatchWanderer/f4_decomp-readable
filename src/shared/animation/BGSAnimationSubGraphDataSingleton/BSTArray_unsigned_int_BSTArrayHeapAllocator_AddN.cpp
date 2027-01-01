@@ -21,13 +21,13 @@ typedef BSTArray<unsigned int, BSTArrayHeapAllocator> UIntArray;
 template <>
 uint32_t UIntArray::AddN(const unsigned int& aValue, uint32_t aiHowMany)
 {
-	uint32_t uiOldSize = size;
+	uint32_t ipreviousSize = size;
 	uint32_t uiHowMany = aiHowMany;
 	const unsigned int* pValue = &aValue;
 	uint32_t uiCapacity = capacity;
 
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-	if (!BSTArrayBase_SetAllocSize(this, functor, uiCapacity, uiOldSize + uiHowMany, sizeof(unsigned int))) {
+	if (!BSTArrayBase_SetAllocSize(this, functor, uiCapacity, ipreviousSize + uiHowMany, sizeof(unsigned int))) {
 		return static_cast<uint32_t>(-1);
 	}
 
@@ -43,5 +43,5 @@ uint32_t UIntArray::AddN(const unsigned int& aValue, uint32_t aiHowMany)
 		} while (n);
 	}
 	size += aiHowMany;
-	return uiOldSize;
+	return ipreviousSize;
 }

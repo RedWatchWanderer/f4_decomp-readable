@@ -542,15 +542,15 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_
 {
     if (apColObj)
     {
-        int iPart = apColObj->GetCollisionFilterInfo().GetBipedPart();
-        float fPartMult = pfExplosionMult[iPart];
-        if (pSource && pSource->iType == 1 && iPart == 1)
+        int epart = apColObj->GetCollisionFilterInfo().GetBipedPart();
+        float fPartMult = pfExplosionMult[epart];
+        if (pSource && pSource->iType == 1 && epart == 1)
             fPartMult = 1.5f;
         float fMult = fPartMult * fForce;
-        bhkWorld* pWorld = apColObj->spSystem->accessBhkWorld();
-        if (pWorld)
+        bhkWorld* pworld = apColObj->spSystem->accessBhkWorld();
+        if (pworld)
         {
-            hknpBSWorld* phkWorld = pWorld->spWorldNP;
+            hknpBSWorld* phkWorld = pworld->spWorldNP;
             if (phkWorld)
             {
                 const hknpBody& body = phkWorld->getBody(apColObj->GetBodyId());
@@ -562,7 +562,7 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_
                     vel.normalize<3, HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
                     vel.mul(hkSimdFloat32(fMult));
                     vel.add(motion.m_linearVelocity);
-                    kWriteMark = bhkAutoWorldMark(pWorld, bhkAutoWorldMark::kWrite);
+                    kWriteMark = bhkAutoWorldMark(pworld, bhkAutoWorldMark::kWrite);
                     phkWorld->setBodyLinearVelocity(apColObj->GetBodyId(), vel);
                 }
             }
@@ -1101,12 +1101,12 @@ private:
 template <>
 bool bhkNPCollisionObject::HasProperty<float>(unsigned short key) const
 {
-    const float* property = 0;
+    const float* pprop = 0;
     const hknpBodyId bodyId = GetBodyId();
     if (bodyId.isValid()) {
-        property = spSystem->getWorld()->getBodyProperty<float>(bodyId, key);
+        pprop = spSystem->getWorld()->getBodyProperty<float>(bodyId, key);
     }
-    return property != 0;
+    return pprop != 0;
 }
 }   // namespace ns_bhkNPCollisionObject_HasProperty_float
 
@@ -1223,13 +1223,13 @@ class hknpBSWorld : public hknpWorld
 template <>
 bool bhkNPCollisionObject::HasProperty<bool>(unsigned short key) const
 {
-    const bool* property = nullptr;
+    const bool* pprop = nullptr;
     const hknpBodyId bodyId = GetBodyId();
     if (bodyId.isValid())
     {
-        property = spSystem->getWorld()->getBodyProperty<bool>(bodyId, key);
+        pprop = spSystem->getWorld()->getBodyProperty<bool>(bodyId, key);
     }
-    return property != nullptr;
+    return pprop != nullptr;
 }
 }   // namespace ns_bhkNPCollisionObject_HasProperty_bool
 

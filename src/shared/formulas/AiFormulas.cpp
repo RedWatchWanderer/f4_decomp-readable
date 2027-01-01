@@ -375,18 +375,18 @@ float AiFormulas::GetFollowRadiusFudgeForMultipleFollowers(
         FollowerDistArrayScrap followerDists(count);
         unsigned read = 0;
         for (unsigned used = 0; used < count;) {
-          const ExtraFollower::FollowerInfo &info =
+          const ExtraFollower::FollowerInfo &rinfo =
               extra->ActorFollowerArray[read];
           NiPointer<Actor> spfollower;
           BSPointerHandleManagerInterface<
-              Actor, HandleManager>::GetSmartPointer(info.hActor, spfollower);
+              Actor, HandleManager>::GetSmartPointer(rinfo.hActor, spfollower);
           if (spfollower.m_pObject) {
             FollowerDist &dist = followerDists[used];
             dist.pActor = spfollower.m_pObject;
             dist.fActualDistSqr =
                 (apFollowTarget->Location - spfollower.m_pObject->Location)
                     .SqrLength();
-            dist.fPackDesiredDist = info.fIntendedFollowDistance;
+            dist.fPackDesiredDist = rinfo.fIntendedFollowDistance;
             dist.fActorRadius = spfollower.m_pObject->GetRadius();
             ++used;
           } else

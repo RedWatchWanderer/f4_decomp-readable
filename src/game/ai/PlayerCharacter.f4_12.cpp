@@ -258,17 +258,17 @@ void UpdateGrenadeTrajectory() {
             BSLightingShaderProperty *plightingShader = BSLightingShaderProperty_FindPerPixelLighting(node);
             if (plightingShader)
                 BSShaderProperty_SetFlag(plightingShader, 9, false);
-            NiPointer<NiNode> parent = Get3D(spgrenadeTrajectory)->AsNode();
-            parent->SetAppCulled(false);
-            NiAVObject *named = BSUtilities_GetObjectByName(parent, GrenadeTrajectoryNameC, true, true);
-            parent->DetachChild(named);
+            NiPointer<NiNode> sptrajectory3D = Get3D(spgrenadeTrajectory)->AsNode();
+            sptrajectory3D->SetAppCulled(false);
+            NiAVObject *named = BSUtilities_GetObjectByName(sptrajectory3D, GrenadeTrajectoryNameC, true, true);
+            sptrajectory3D->DetachChild(named);
             NiAVObject *child;
-            for (unsigned i = 0; parent->GetChild(i, child); ++i) {
+            for (unsigned i = 0; sptrajectory3D->GetChild(i, child); ++i) {
                 if (child) {
                     child->m_kLocal.m_Translate = params.EndPos;
                 }
             }
-            parent->AttachChild(node, true);
+            sptrajectory3D->AttachChild(node, true);
             if (!PerkUtilities_spGrenadeTrajectoryEffect) {
                 if (PerkGrenadeTrajectoryShader_DO_pForm)
                     PerkUtilities_spGrenadeTrajectoryEffect = ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(spgrenadeTrajectory, PerkGrenadeTrajectoryShader_DO_pForm, -1.0f, 0, false, false, 0, false);
@@ -276,7 +276,7 @@ void UpdateGrenadeTrajectory() {
                 MethodsOf<EffectMethods>(&*PerkUtilities_spGrenadeTrajectoryEffect).Refresh(PerkUtilities_spGrenadeTrajectoryEffect);
             }
             NiUpdateData updateData;
-            NiAVObject_Update(parent, updateData);
+            NiAVObject_Update(sptrajectory3D, updateData);
         } else {
             Get3D(spgrenadeTrajectory)->SetAppCulled(true);
         }

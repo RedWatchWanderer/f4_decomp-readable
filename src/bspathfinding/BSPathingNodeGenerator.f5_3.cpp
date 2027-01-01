@@ -171,12 +171,12 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
         NiPoint3 rayStart = rStartLocation.Location;
         NiPoint3 rayEnd = rGoalLocation;
         BSFastNavmeshEdgeLocation hcurrentEdge = rStartLocation;
-        unsigned int uiSteps = 0;
+        unsigned int uisafetyCounter = 0;
         do {
             hcurrentEdge.iEdgeIndex = hcurrentEdge.pNavMesh->FindExitEdge(hcurrentEdge.usTriangle, rayStart, rayEnd, hcurrentEdge.Location);
             if (hcurrentEdge.iEdgeIndex == -1)
                 break;
-            bres = ++uiSteps < 1000;
+            bres = ++uisafetyCounter < 1000;
             if (!bres)
                 break;
             const EDGE_EXTRA_INFO_TYPE eType = BSNavmesh::GetEdgeType(hcurrentEdge);

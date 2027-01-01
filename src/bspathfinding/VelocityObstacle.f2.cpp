@@ -104,17 +104,17 @@ public:
 bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& point)
 {
     float bestDist = FLT_MAX;
-    int best = -1;
+    int iclosestEdge = -1;
     for (uint32_t i = 0; i < self->Vertices_iSize - 1; ++i)
     {
         float dist = BSNavmeshMath::DistanceFromSegment(point, self->m_points[i], self->m_points[i + 1], 0, 0);
         if (dist < bestDist)
         {
             bestDist = dist;
-            best = i;
+            iclosestEdge = i;
         }
     }
-    return BSNavmeshMath::IsPointLeft(self->m_points[best], self->m_points[best + 1], point);
+    return BSNavmeshMath::IsPointLeft(self->m_points[iclosestEdge], self->m_points[iclosestEdge + 1], point);
 }
 
 // @f4 0x142563670  bspathfinding/VelocityObstacle.cpp:189
@@ -189,7 +189,7 @@ namespace VelocityObstacle
     unsigned int Polygon::CheckRay(const NiPoint3& arRayStart, const NiPoint3& arRayEnd, bool abPositiveOnly,
                                    CheckRayResult& arResult) const
     {
-        unsigned int uiCrossings = 0;
+        unsigned int iintersectionCount = 0;
         arResult.fRetFirstIntersection = FLT_MAX;
         arResult.bRetFirstIntersectionSign = true;
         arResult.bRetLastIntersectionSign = false;
@@ -206,31 +206,31 @@ namespace VelocityObstacle
                          - (arRayEnd.x - arV0.x) * (arRayStart.y - arV0.y);
             if (fa2 * fa1 <= 0.0f)
             {
-                float fCross = (arV0.x - arRayStart.x) * (arV1.y - arRayStart.y)
+                float fa3 = (arV0.x - arRayStart.x) * (arV1.y - arRayStart.y)
                              - (arV1.x - arRayStart.x) * (arV0.y - arRayStart.y);
-                if (fabsf(fCross - (fCross + fa2 - fa1)) > s_kfDenomEpsilon)
+                if (fabsf(fa3 - (fa3 + fa2 - fa1)) > s_kfDenomEpsilon)
                 {
-                    float fT = fCross / (fCross - (fCross + fa2 - fa1));
+                    float fT = fa3 / (fa3 - (fa3 + fa2 - fa1));
                     if (!abPositiveOnly || fT >= 0.0f)
                     {
                         if (fT < arResult.fRetFirstIntersection)
                         {
                             arResult.fRetFirstIntersection = fT;
                             arResult.uiRetFirstIntersectionEdge = i;
-                            arResult.bRetFirstIntersectionSign = fCross >= 0.0f;
+                            arResult.bRetFirstIntersectionSign = fa3 >= 0.0f;
                         }
                         if (fT > arResult.fRetLastIntersection)
                         {
                             arResult.fRetLastIntersection = fT;
                             arResult.uiRetLastIntersectionEdge = i;
-                            arResult.bRetLastIntersectionSign = fCross >= 0.0f;
+                            arResult.bRetLastIntersectionSign = fa3 >= 0.0f;
                         }
-                        ++uiCrossings;
+                        ++iintersectionCount;
                     }
                 }
             }
         }
-        return uiCrossings;
+        return iintersectionCount;
     }
 }
 }   // namespace ns_VelocityObstacle_Polygon_CheckRay_bool

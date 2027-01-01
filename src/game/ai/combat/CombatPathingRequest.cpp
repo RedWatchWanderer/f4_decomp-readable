@@ -2430,16 +2430,16 @@ struct BSTArray_CombatPathingLocationWeightedGoal
 
 void BSTArray_ConstructItems_CombatPathingLocationWeightedGoal(BSTArray_CombatPathingLocationWeightedGoal* owner, uint32_t aiStartIndex, uint32_t aiCount, CombatPathingLocationWeightedGoal* aP0)
 {
-    CombatPathingLocationWeightedGoal* entry = &owner->pBuffer[aiStartIndex];
+    CombatPathingLocationWeightedGoal* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry != 0)
+        if (ploc != 0)
         {
-            BSPathingLocation_ctor_2(entry, aP0);
-            entry->fRadius = aP0->fRadius;
-            entry->fCost = aP0->fCost;
+            BSPathingLocation_ctor_2(ploc, aP0);
+            ploc->fRadius = aP0->fRadius;
+            ploc->fCost = aP0->fCost;
         }
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatPathingLocationWeightedGoal
@@ -2532,10 +2532,10 @@ bool BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::CopyTo<
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(CombatPathingLocationWeightedGoal)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -7650,24 +7650,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize
 
@@ -7688,7 +7688,7 @@ bool BSTArrayHeapAllocator_Reallocate(Array* array, uint32_t capacity, uint32_t 
 bool BSTArray_SetSize_BSNavmeshTriLocation(Array* array, uint32_t aiNewSize)
 {
     const uint32_t entrySize = 0x48;
-    bool success = true;
+    bool bres = true;
     if (!aiNewSize)
     {
         if (array->entries)
@@ -7699,19 +7699,19 @@ bool BSTArray_SetSize_BSNavmeshTriLocation(Array* array, uint32_t aiNewSize)
         const uint32_t size = array->size;
         if (aiNewSize == size)
         {
-            success = aiNewSize == size;
+            bres = aiNewSize == size;
         }
         else if (aiNewSize > array->capacity)
         {
             if (!array->capacity)
-                success = BSTArrayHeapAllocator_Allocate(array, aiNewSize, entrySize);
+                bres = BSTArrayHeapAllocator_Allocate(array, aiNewSize, entrySize);
             else
-                success = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, entrySize);
+                bres = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, entrySize);
         }
     }
-    if (success)
+    if (bres)
         array->size = aiNewSize;
-    return success;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSNavmeshTriLocation_uchar
 
@@ -7732,24 +7732,24 @@ struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray : BSTArrayHeapAlloc
 // the block could not grow.
 bool BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSTTuple_BSNavmeshTriLocation
 
@@ -7770,24 +7770,24 @@ struct BSFastNavmeshTriLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSFastNavmeshTriLocationArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(BSFastNavmeshTriLocation) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(BSFastNavmeshTriLocation) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(BSFastNavmeshTriLocation) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(BSFastNavmeshTriLocation) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_SetSize
 
@@ -7808,24 +7808,24 @@ struct BSNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSNavmeshEdgeHandleArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSNavmeshEdgeHandle) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSNavmeshEdgeHandle) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSNavmeshEdgeHandle) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSNavmeshEdgeHandle) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize
 
@@ -7849,7 +7849,7 @@ struct RecordArray
 // Sets the element count, growing the allocation when it is too small.
 bool RecordArray::BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -7859,18 +7859,18 @@ bool RecordArray::BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize(ui
     }
     else if (aiNewSize == size)
     {
-        ok = true;
+        bres = true;
     }
     else if (aiNewSize > capacity)
     {
         if (capacity == 0)
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x20);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x20);
         else
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x20);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 0x20);
     }
-    if (ok)
+    if (bres)
         size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSNavmeshTriLocation_BSTArrayHeapAllocator_SetSize
 

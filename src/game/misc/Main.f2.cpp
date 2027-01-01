@@ -279,15 +279,15 @@ unsigned ArrayPartitionRecursive(BSTArray<ActorEntry, BSTArrayHeapAllocator>& ar
 {
     unsigned left = aiLowIndex;
     const ActorEntry& pivot = arArray[aiLowIndex];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && arFunctor(arArray[last], pivot))
-            --last;
-        while (left < last && !arFunctor(arArray[left], pivot))
+    unsigned iright = aiHighIndex;
+    while (left < iright) {
+        while (left < iright && arFunctor(arArray[iright], pivot))
+            --iright;
+        while (left < iright && !arFunctor(arArray[left], pivot))
             ++left;
-        if (left < last) {
+        if (left < iright) {
             ActorEntry& lower = arArray[left];
-            ActorEntry& upper = arArray[last];
+            ActorEntry& upper = arArray[iright];
             uint64_t temp;
             memcpy(&temp, &lower, sizeof(lower));
             memcpy(&lower, &upper, sizeof(lower));
@@ -295,12 +295,12 @@ unsigned ArrayPartitionRecursive(BSTArray<ActorEntry, BSTArrayHeapAllocator>& ar
         }
     }
     ActorEntry& first = arArray[aiLowIndex];
-    ActorEntry& end = arArray[last];
+    ActorEntry& end = arArray[iright];
     uint64_t temp;
     memcpy(&temp, &first, sizeof(first));
     memcpy(&first, &end, sizeof(first));
     memcpy(&end, &temp, sizeof(end));
-    return last;
+    return iright;
 }
 }   // namespace ns_ArrayPartitionRecursive_BSPointerHandle_Actor
 

@@ -223,13 +223,13 @@ struct CombatBehaviorContextThrow {
 
 bool CombatBehaviorContextThrow::CombatBehaviorContextThrow_CheckShouldThrow() {
     CombatState* pState = CombatBehaviorController_pCurrentThread->pThread->pController->pState;
-    float delay;
+    float fthrowDelay;
     if (pState->CombatState_GetUnreachableTargetDistance(0) > 0.0f) {
-        delay = fCombatRangedThrowUnreachableDelay_uValue_str;
+        fthrowDelay = fCombatRangedThrowUnreachableDelay_uValue_str;
     } else {
-        delay = fCombatRangedThrowDelay_uValue_str;
+        fthrowDelay = fCombatRangedThrowDelay_uValue_str;
     }
-    return GetElapsed(fLastThrowTimeStamp) >= delay;
+    return GetElapsed(fLastThrowTimeStamp) >= fthrowDelay;
 }
 }   // namespace ns_CombatBehaviorContextThrow_CheckShouldThrow
 
@@ -1451,8 +1451,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(void* ob
 void CombatStaticBlackboard_dtor_CombatBehaviorContextThrow(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
@@ -2042,7 +2042,7 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::Exit(CombatBehaviorThread* apThread) const
 {
     uint8_t* pFrame = apThread->Stack.pBuffer + (apThread->Stack.uiSize - static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr)));
-    CombatBehaviorThread::ObjectPtr savedContext = *reinterpret_cast<CombatBehaviorThread::ObjectPtr*>(pFrame);
+    CombatBehaviorThread::ObjectPtr ppreviousContextPtr = *reinterpret_cast<CombatBehaviorThread::ObjectPtr*>(pFrame);
     apThread->Stack.uiSize -= static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
 
     uint32_t uiContextSize = ((BSTSingletonImplicit<ThrowBlackboardMembers>::QInstance().uiMemberSize + 3) & ~3u) + 0x20;
@@ -2051,7 +2051,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::Exit(Comba
     uint32_t* pStackSize = &apThread->Stack.uiSize;
     *pStackSize -= (uiContextSize + 3) & ~3u;
 
-    apThread->ContextPtr = savedContext;
+    apThread->ContextPtr = ppreviousContextPtr;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Exit
 
@@ -2373,7 +2373,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextThrow(void* a
 {
     void* arg1 = this;
     uint64_t memberName;
-    ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(arg1);
+    ShapeList* memberArray = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(arg1);
     uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     if (num == 0) return;
 
@@ -2382,27 +2382,27 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextThrow(void* a
         BSFixedString_ctor(&memberName);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &memberName);
 
-        uint32_t n = list->count;
+        uint32_t n = memberArray->count;
         uint32_t index = 0xffffffff;
         for (uint32_t i = 0; i < n && index == 0xffffffff; ++i) {
-            if (cmpslot(list->data, (uint64_t)i*8, &memberName))
+            if (cmpslot(memberArray->data, (uint64_t)i*8, &memberName))
                 index = i;
         }
 
-        void* item;
+        void* pmember;
         if (index != 0xffffffff)
-            item = *(void**)((char*)list->data + (uint64_t)index*8);
+            pmember = *(void**)((char*)memberArray->data + (uint64_t)index*8);
         else
-            item = nullptr;
+            pmember = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-        uint32_t oldVal = ((ShapeOwner*)apLoadGameBuffer)->value;
-        if (item) {
-            void** vt = *(void***)item;
-            uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, apLoadGameBuffer, off);
+        uint32_t uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t uisaveGameBufferPosition = ((ShapeOwner*)apLoadGameBuffer)->value;
+        if (pmember) {
+            void** vt = *(void***)pmember;
+            uintptr_t off = *(uint32_t*)((char*)pmember + 0x10) + (uintptr_t)arg1;
+            ((void(*)(void*, void*, uintptr_t))vt[7])(pmember, apLoadGameBuffer, off);
         }
-        uint32_t total = oldVal + newVal;
+        uint32_t total = uisaveGameBufferPosition + uisaveGameSubBufferSize;
         if (((ShapeOwner*)apLoadGameBuffer)->value < total)
             ((ShapeOwner*)apLoadGameBuffer)->value = total;
 
@@ -2545,15 +2545,15 @@ void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint3
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
 void CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow(Owner* owner, BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, list->base.size);
-    for (uint32_t index = 0; index < list->base.size; ++index) {
-        Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&entry->field_08), 0);
+    EntryList* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(owner);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, memberArray->base.size);
+    for (uint32_t i = 0; i < memberArray->base.size; ++i) {
+        Entry* pmember = memberArray->begin()[i];
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
-        uint32_t start = apSaveGameBuffer->iBufferPosition;
-        entry->vtable->write(entry, apSaveGameBuffer, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - start, isizePosition);
+        uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
+        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow

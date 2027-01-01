@@ -180,13 +180,13 @@ DialogueResponse::DialogueResponse(TESTopic *apTopic, TESTopicInfo *apInfo,
     BSFixedStringCS_operator_shl(&cText, apResponse->GetResponseText());
     uiPercent = apResponse->Data.uiPercent;
     pAnimFaceArchType = apResponse->GetAnimFaceArchType();
-    BGSVoiceType *voiceType = 0;
+    BGSVoiceType *pvoice = 0;
     if (apInfo && apInfo->GetSpeaker())
-      voiceType = apInfo->GetSpeaker()->GetVoiceType();
-    if (!voiceType && apSpeaker)
-      voiceType = apSpeaker->GetVoiceType();
+      pvoice = apInfo->GetSpeaker()->GetVoiceType();
+    if (!pvoice && apSpeaker)
+      pvoice = apSpeaker->GetVoiceType();
     char pvoiceFile[260] = {};
-    apResponse->GetAudioFullPath(pvoiceFile, voiceType, apTopic, apInfo);
+    apResponse->GetAudioFullPath(pvoiceFile, pvoice, apTopic, apInfo);
     if (*pvoiceFile)
       BSFixedString_operator_shl(&strVoice, pvoiceFile);
     pSpeakerIdle = apResponse->GetSpeakerIdle();

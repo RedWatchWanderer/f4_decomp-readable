@@ -108,9 +108,9 @@ struct EntryArray
 
 void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t a_start, uint32_t a_count)
 {
-	ListEntry* entry = pBuffer + a_start;
-	for (uint32_t i = 0; i < a_count; ++i, ++entry)
-		new (entry) ListEntry();
+	ListEntry* ploc = pBuffer + a_start;
+	for (uint32_t i = 0; i < a_count; ++i, ++ploc)
+		new (ploc) ListEntry();
 }
 
 // @f4 0x14284c530  gamebryo/corelibs/nimain/NiTArray.inl:77

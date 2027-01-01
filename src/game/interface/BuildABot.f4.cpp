@@ -1557,11 +1557,11 @@ namespace BuildABot {
 
     // src: PC_PDB_2019 0x1409ebba0
     bool SwapMods(TESObjectREFR& arRobot, BSScrapArray<ModAndIdx>& arModAndIdxA, const BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator>& arModSwapA) {
-        BGSObjectInstanceExtra* pInstanceExtra;
+        BGSObjectInstanceExtra* pobjectInstanceExtra;
         {
             ExtraDataList* pList = arRobot.spExtraList;
             BSAutoReadLock locker(&pList->ExtraRWLock);
-            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->ExtraData.GetExtraData(EXTRA_OBJECTINSTANCE));
+            pobjectInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->ExtraData.GetExtraData(EXTRA_OBJECTINSTANCE));
         }
         bool bChanged = false;
         for (ModAndIdx* it = arModAndIdxA.begin().pItem; it != arModAndIdxA.end().pItem; ++it) {
@@ -1578,20 +1578,20 @@ namespace BuildABot {
                     bChanged = true;
                     ModAndIdx& rModAndIdx = *it;
                     BGSMod::Attachment::Mod* pNewMod = static_cast<BGSMod::Attachment::Mod*>(TESForm_GetFormByNumericID(uiNewID));
-                    pInstanceExtra->RemoveMod(rModAndIdx.first, rModAndIdx.second);
-                    DetachMod3d(arRobot.Get3D(), pInstanceExtra, rModAndIdx);
+                    pobjectInstanceExtra->RemoveMod(rModAndIdx.first, rModAndIdx.second);
+                    DetachMod3d(arRobot.Get3D(), pobjectInstanceExtra, rModAndIdx);
                     if (pNewMod) {
                         unsigned char ucIndex = rModAndIdx.second;
                         BuildABot_AssignedModToIndexMap.GetValue(pNewMod->iFormID, ucIndex);
                         rModAndIdx.first = pNewMod;
                         rModAndIdx.second = ucIndex;
-                        pInstanceExtra->AddMod(*pNewMod, ucIndex, 1, false);
+                        pobjectInstanceExtra->AddMod(*pNewMod, ucIndex, 1, false);
                         for (unsigned int j = uiSwapIndex + 1; j < arModSwapA.GetSize() && arModSwapA[j].first == uiModID; ++j) {
                             BGSMod::Attachment::Mod* pExtraMod = static_cast<BGSMod::Attachment::Mod*>(TESForm_GetFormByNumericID(arModSwapA[j].second));
                             if (pExtraMod) {
                                 unsigned char ucExtraIndex = rModAndIdx.second;
                                 BuildABot_AssignedModToIndexMap.GetValue(pExtraMod->iFormID, ucExtraIndex);
-                                pInstanceExtra->AddMod(*pExtraMod, ucExtraIndex, 1, false);
+                                pobjectInstanceExtra->AddMod(*pExtraMod, ucExtraIndex, 1, false);
                                 it = arModAndIdxA.insert(it + 1, ModAndIdx(pExtraMod, ucExtraIndex)).pItem;
                             }
                         }
@@ -2377,11 +2377,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_0180d530(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530(parray, arFunctor);
     }
     else
     {

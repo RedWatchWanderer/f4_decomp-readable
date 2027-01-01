@@ -256,7 +256,7 @@ DismemberCSData::DismemberCSData(BSSubIndexTriShape *apTri, const __m128 &arCutP
     BSGeometrySegmentData *psegData = pOriginalTri->GetSegmentData();
     NewLimbIndexBufferSize = 0;
     NewSubsegmentBufferSize = 0;
-    bool prevBypass = BSGraphics::EnableBypassHeap(true);
+    bool bpreviousHeapBypass = BSGraphics::EnableBypassHeap(true);
     if (psegData->GetSubSegmentCount(SegmentId) != 0) {
         for (unsigned i = 0; i < psegData->GetSubSegmentCount(SegmentId); ++i)
             NewLimbIndexBufferSize += psegData->GetNumPrimitives(SegmentId, i) * 3;
@@ -300,7 +300,7 @@ DismemberCSData::DismemberCSData(BSSubIndexTriShape *apTri, const __m128 &arCutP
         reinterpret_cast<const unsigned short *>(tmpSubsegmentBuffer.pPtr));
     pNewStumpIndexBuffer = BSGraphics_gRenderer.CreateIndexBuffer(NewSubsegmentBufferSize,
         reinterpret_cast<const unsigned short *>(tmpSubsegmentBuffer.pPtr));
-    BSGraphics::EnableBypassHeap(prevBypass);
+    BSGraphics::EnableBypassHeap(bpreviousHeapBypass);
 }
 
 } // namespace BSDismember

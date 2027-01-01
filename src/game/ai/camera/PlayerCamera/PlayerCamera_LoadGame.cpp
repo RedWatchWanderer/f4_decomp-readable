@@ -230,7 +230,7 @@ void PlayerCamera::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     uint32_t uinumTempStates = 0;
     apLoadGameBuffer->LoadDataEndian(&uinumTempStates, sizeof(uinumTempStates), sizeof(uinumTempStates));
-    for (uint32_t i = 0; i < uinumTempStates; ++i) {
+    for (uint32_t ui = 0; ui < uinumTempStates; ++ui) {
         apLoadGameBuffer->LoadDataEndian(&uistateID, sizeof(uistateID), sizeof(uistateID));
         TempReturnStatesA.Add(CameraStatesA[uistateID]);
     }

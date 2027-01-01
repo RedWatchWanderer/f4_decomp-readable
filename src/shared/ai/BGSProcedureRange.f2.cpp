@@ -134,15 +134,15 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
                                     float afdistToIdealLocSqr,
                                     bool aActorWasVisible) const {
   BGSProcedureRangeExecState *pState = arContext.rExecState;
-  Actor &actor = *arContext.rParams->rProcessingActor;
+  Actor &ractor = *arContext.rParams->rProcessingActor;
   if (pState->pMovement) {
-    if (Actor_IsPathing(&actor)) {
+    if (Actor_IsPathing(&ractor)) {
       float fdist;
       if (pState->pSolution && pState->pSolution->IsValid() &&
           pState->pSolution->CurrentPathingNodes_iSize >= 2) {
         float fpathLength = pState->pSolution->ComputeTotalPathLength();
         NiPoint3 startP;
-        actor.movementState.DoGetLocation(startP);
+        ractor.movementState.DoGetLocation(startP);
         NiPoint3 offsetP;
         float foffsetT;
         BSPathingSolution_FindClosestPointOnPath(pState->pSolution, startP, 0.0f, foffsetT, offsetP);
@@ -151,7 +151,7 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
         fdist = sqrtf(afdistToIdealLocSqr);
       }
       pState->spSpeed->fSpeed =
-          CalculateRangingSpeed(actor, arLeader, arContext.GetDeltaTime(), fdist,
+          CalculateRangingSpeed(ractor, arLeader, arContext.GetDeltaTime(), fdist,
                         aActorWasVisible);
     } else {
       pState->spSpeed->fSpeed = 0.0f;
@@ -447,9 +447,9 @@ void BGSProcedureRangeExecState::EnumerateWaypointsWithinCylinderForActor(const 
                 float dx = waypoint->Position.x - arCylinderCenter.x;
                 float dy = waypoint->Position.y - arCylinderCenter.y;
                 if (fabsf(waypoint->Position.z - arCylinderCenter.z) <= afCylinderHeight && dy * dy + dx * dx <= afCylinderRadius * afCylinderRadius && !IsWaypointInvalid(*waypoint)) {
-                    float fScore = EvalWaypointForActor(apActor, *waypoint);
-                    if (fScore > 0.0f) {
-                        WaypointRecord record = { fScore, fTime, *waypoint };
+                    float fscore = EvalWaypointForActor(apActor, *waypoint);
+                    if (fscore > 0.0f) {
+                        WaypointRecord record = { fscore, fTime, *waypoint };
                         ValidWaypoints.Add(record);
                     }
                 }
@@ -534,19 +534,19 @@ protected:
 // src: PC_PDB_2019 0x140019170
 float BGSProcedureRangeExecState::EvalWaypointForActor(
     const Actor *const apActor, const BSNavmeshWaypoint &arWaypoint) const {
-  Actor *leader =
+  Actor *pleader =
       spLeaderRef->cFormType == ACHR_ID ? static_cast<Actor *>(spLeaderRef) : 0;
   float score = 0.f;
-  if (leader) {
-    NiPoint3 leaderPos = leader->data.Location, actorPos = apActor->data.Location,
+  if (pleader) {
+    NiPoint3 leaderPos = pleader->data.Location, actorPos = apActor->data.Location,
              targetPos = arWaypoint.Position;
-    if (IsStraightPathToPointClearForActor(leader, NiPoint3(targetPos))) {
+    if (IsStraightPathToPointClearForActor(pleader, NiPoint3(targetPos))) {
       NiPoint3 leaderVel;
-      methods(leader)->getLinearVelocity(leader, leaderVel);
+      methods(pleader)->getLinearVelocity(pleader, leaderVel);
       NiPoint3 targetOffset = targetPos - leaderPos;
       float distance = targetOffset.Length();
       float scale = 1.0f / fRangingComfortZoneFalloffDistanceSC_uValue_str;
-      float nearScore = 1.0f - ClampUnit((fRangingComfortZoneStartSC_uValue_str - distance) * scale);
+      float fcomfortZoneNearFactor = 1.0f - ClampUnit((fRangingComfortZoneStartSC_uValue_str - distance) * scale);
       float farScore = 1.0f - ClampUnit((distance - fRangingComfortZoneEndSC_uValue_str) * scale);
 
       bool bleaderHasLOS;
@@ -554,20 +554,20 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
         NiPoint3 pickStart;
         pickStart.x = leaderPos.x;
         pickStart.y = leaderPos.y;
-        pickStart.z = leaderPos.z + methods(leader)->getCurrentEyeLevel(leader);
+        pickStart.z = leaderPos.z + methods(pleader)->getCurrentEyeLevel(pleader);
         NiPoint3 pickEnd;
         pickEnd.x = targetPos.x;
         pickEnd.y = targetPos.y;
         pickEnd.z = targetPos.z + methods(apActor)->getCurrentEyeLevel(apActor);
         CFilter filter;
         bleaderHasLOS =
-            TestLOS(pickStart, pickEnd, *Actor_GetCollisionFilter(leader, &filter));
+            TestLOS(pickStart, pickEnd, *Actor_GetCollisionFilter(pleader, &filter));
       }
       bool btargetIsInCameraFrustum;
       {
-        NiCamera *camera = Main_spWorldRoot->spCamera;
+        NiCamera *pcam = Main_spWorldRoot->spCamera;
         NiBound bound(arWaypoint.Position, 1.0f);
-        btargetIsInCameraFrustum = BoundInFrustum_NiBound_NiCamera(bound, camera);
+        btargetIsInCameraFrustum = BoundInFrustum_NiBound_NiCamera(bound, pcam);
       }
 
       bool sameSide = false;
@@ -580,7 +580,7 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
       } else {
         NiTransform leaderXF;
         leaderXF.m_fScale = 1.f;
-        IMovementState_GetTransform(leader, leaderXF);
+        IMovementState_GetTransform(pleader, leaderXF);
         right = NiPoint3(leaderXF.m_Rotate.m_pEntry[0].v.x,
                          leaderXF.m_Rotate.m_pEntry[0].v.y, 0);
         right.Unitize();
@@ -600,7 +600,7 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
           squaredLength(arWaypoint.Position - currentWaypoint.Position) <
               0.01f;
 
-      score = nearScore * fRangingComfortZoneNearHScaleSC_uValue_str;
+      score = fcomfortZoneNearFactor * fRangingComfortZoneNearHScaleSC_uValue_str;
       score += farScore * fRangingComfortZoneFarHScaleSC_uValue_str;
       if (current)
         score += fRangingStickyHScaleSC_uValue_str;
@@ -707,16 +707,16 @@ extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_BGSRangeForma
 void RangeLeaderInfo::AddFollower(BSPointerHandle<Actor> ahFollower, BSPointerHandle<Actor> ahLeader, int aiGroup, float afRowSpacing)
 {
     static const float fLifetime = 2.0f;
-    RangeFollowerInfo& rInfo = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton->GetOrCreateFollowerInfo(ahFollower);
-    rInfo.fExpiration.SetFromNow(fLifetime);
+    RangeFollowerInfo& rinfo = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton->GetOrCreateFollowerInfo(ahFollower);
+    rinfo.fExpiration.SetFromNow(fLifetime);
     bool bRegroup = true;
     if (FollowersA.Find(ahFollower) == 0xffffffff)
         FollowersA.Add(ahFollower);
-    else if (rInfo.iGroup == aiGroup && rInfo.fRelativeRowSpacing == afRowSpacing)
+    else if (rinfo.iGroup == aiGroup && rinfo.fRelativeRowSpacing == afRowSpacing)
         bRegroup = false;
     if (bRegroup) {
-        rInfo.fRelativeRowSpacing = afRowSpacing;
-        rInfo.iGroup = aiGroup;
+        rinfo.fRelativeRowSpacing = afRowSpacing;
+        rinfo.iGroup = aiGroup;
         Regroup(ahLeader);
     }
     fExpiration.SetFromNow(fLifetime);
@@ -781,30 +781,30 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
           : false;
   RangeProfile profile = kind ? SneakRangingSettingsSC : NormalRangingSettingsSC;
   float fcurrentActorSpeed = arActor->state.IMovementState_NormalizeSpeed(arActor->state.readSpeed());
-  float target = arActor->state.IMovementState_NormalizeSpeed(arLeader->state.readSpeed());
+  float fcurrentLeaderSpeed = arActor->state.IMovementState_NormalizeSpeed(arLeader->state.readSpeed());
   float ftargetSpeed;
   if (afDistanceToRangeTarget > profile.middleDistance) {
     float lowerBound =
-        target > 0 ? larger(target, profile.farMinimum) : profile.farMinimum;
-    float upperBound = larger(target, lowerBound);
-    float t = clampFraction((afDistanceToRangeTarget - profile.middleDistance) /
+        fcurrentLeaderSpeed > 0 ? larger(fcurrentLeaderSpeed, profile.farMinimum) : profile.farMinimum;
+    float upperBound = larger(fcurrentLeaderSpeed, lowerBound);
+    float flerpHighT = clampFraction((afDistanceToRangeTarget - profile.middleDistance) /
                             (profile.farDistance - profile.nearDistance));
-    ftargetSpeed = interpolate(upperBound, profile.farMaximum, t);
+    ftargetSpeed = interpolate(upperBound, profile.farMaximum, flerpHighT);
   } else {
     RangeOverrides *overrides = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
     RangeFollowerInfo *pfollowerInfo = BGSRangeFormationsSingleton_QFollowerInfo(overrides, arActor->Actor_GetActorHandle());
     float fminSpeed =
-        target > 0.0f
-            ? (target > profile.nearMinimum ? target : profile.nearMinimum)
+        fcurrentLeaderSpeed > 0.0f
+            ? (fcurrentLeaderSpeed > profile.nearMinimum ? fcurrentLeaderSpeed : profile.nearMinimum)
             : 1.0f;
     float fmedSpeed =
         (pfollowerInfo && (pfollowerInfo->fAbsoluteRowSpacing != 0.0f || pfollowerInfo->fNormalizedSideOffset != 1.0f) ? 3.0f
                                                                      : 1.0f) *
-        target;
+        fcurrentLeaderSpeed;
     fmedSpeed = larger(fmedSpeed, fminSpeed);
-    float t = clampFraction((afDistanceToRangeTarget - profile.nearDistance) /
+    float flerpLowT = clampFraction((afDistanceToRangeTarget - profile.nearDistance) /
                             (profile.farDistance - profile.nearDistance));
-    ftargetSpeed = interpolate(fminSpeed, fmedSpeed, t);
+    ftargetSpeed = interpolate(fminSpeed, fmedSpeed, flerpLowT);
   }
   float result = fcurrentActorSpeed + ((ftargetSpeed - fcurrentActorSpeed) * profile.response -
                             profile.damping * fcurrentActorSpeed) *

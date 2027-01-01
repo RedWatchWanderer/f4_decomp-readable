@@ -353,7 +353,7 @@ bool NiPSysGravityModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *ap
 
         float fStrength = m_fStrength * 1.6f;
 
-        // Q14: Keep separate loops, advance the pointers together and read pkInfo before fTurb.
+        // Q14: Keep separate loops, advance the pointers together and read pkCurrentParticle before fTurbulenceScale.
         // Q14: Use explicit velocity sums for all planar cases and the two spherical decay cases
         // to store X before Z. The other spherical cases accumulate in place.
         switch (m_eType) {
@@ -361,27 +361,27 @@ bool NiPSysGravityModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *ap
                 // Q14: Share one time step variable across the two planar loops without decay.
                 float fPlanarDelta;
                 if (m_fDecay == 0.0f && m_fTurbulence == 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++) {
-                        fPlanarDelta = pkInfo->elapsed(fTime);
-                        pkInfo->m_kVelocity = kDir * (fPlanarDelta * fStrength) + pkInfo->m_kVelocity;
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++) {
+                        fPlanarDelta = pkCurrentParticle->elapsed(fTime);
+                        pkCurrentParticle->m_kVelocity = kDir * (fPlanarDelta * fStrength) + pkCurrentParticle->m_kVelocity;
                     }
                 } else if (m_fDecay == 0.0f && m_fTurbulence != 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
-                    float fTurb = m_fTurbulence * m_fScale * 500.0f;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++) {
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
+                    float fTurbulenceScale = m_fTurbulence * m_fScale * 500.0f;
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++) {
                         NiPoint3 kTurb;
-                        kTurb.x = BSRandom::symmetric() * fTurb;
-                        kTurb.y = BSRandom::symmetric() * fTurb;
-                        kTurb.z = BSRandom::symmetric() * fTurb;
+                        kTurb.x = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.y = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.z = BSRandom::symmetric() * fTurbulenceScale;
                         NiPoint3 kAccel = kDir * fStrength + kTurb;
-                        fPlanarDelta = pkInfo->elapsed(fTime);
-                        pkInfo->m_kVelocity = kAccel * fPlanarDelta + pkInfo->m_kVelocity;
+                        fPlanarDelta = pkCurrentParticle->elapsed(fTime);
+                        pkCurrentParticle->m_kVelocity = kAccel * fPlanarDelta + pkCurrentParticle->m_kVelocity;
                     }
                 } else if (m_fDecay != 0.0f && m_fTurbulence == 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
                     NiPoint3 *pkVert = apVerts;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++, pkVert++) {
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++, pkVert++) {
                         NiPoint3 kDiff = gravity - *pkVert;
                         float fDist = kDir.Dot(kDiff);
                         // Q14: Spell out both signs so the branches merge at one exponential call.
@@ -390,18 +390,18 @@ bool NiPSysGravityModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *ap
                             fDecay = expf(m_fDecay * fDist);
                         else
                             fDecay = expf(-m_fDecay * fDist);
-                        float fDelta = pkInfo->elapsed(fTime);
-                        pkInfo->m_kVelocity = kDir * (fDecay * fStrength * fDelta) + pkInfo->m_kVelocity;
+                        float fDelta = pkCurrentParticle->elapsed(fTime);
+                        pkCurrentParticle->m_kVelocity = kDir * (fDecay * fStrength * fDelta) + pkCurrentParticle->m_kVelocity;
                     }
                 } else if (m_fDecay != 0.0f && m_fTurbulence != 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
-                    float fTurb = m_fTurbulence * m_fScale * 500.0f;
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
+                    float fTurbulenceScale = m_fTurbulence * m_fScale * 500.0f;
                     NiPoint3 *pkVert = apVerts;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++, pkVert++) {
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++, pkVert++) {
                         NiPoint3 kTurb;
-                        kTurb.x = BSRandom::symmetric() * fTurb;
-                        kTurb.y = BSRandom::symmetric() * fTurb;
-                        kTurb.z = BSRandom::symmetric() * fTurb;
+                        kTurb.x = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.y = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.z = BSRandom::symmetric() * fTurbulenceScale;
                         NiPoint3 kDiff = gravity - *pkVert;
                         float fDist = kDir.Dot(kDiff);
                         // Q14: Spell out both signs so the branches merge at one exponential call.
@@ -411,71 +411,71 @@ bool NiPSysGravityModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *ap
                         else
                             fDecay = expf(-m_fDecay * fDist);
                         NiPoint3 kAccel = kDir * (fDecay * fStrength);
-                        float fDelta = pkInfo->elapsed(fTime);
+                        float fDelta = pkCurrentParticle->elapsed(fTime);
                         kAccel += kTurb;
                         kAccel *= fDelta;
-                        pkInfo->m_kVelocity = kAccel + pkInfo->m_kVelocity;
+                        pkCurrentParticle->m_kVelocity = kAccel + pkCurrentParticle->m_kVelocity;
                     }
                 }
                 break;
             }
             case FORCE_SPHERICAL: {
                 if (m_fDecay == 0.0f && m_fTurbulence == 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
                     NiPoint3 *pkVert = apVerts;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++, pkVert++) {
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++, pkVert++) {
                         NiPoint3 kDiff = gravity - *pkVert;
                         kDiff.Unitize();
-                        float fDelta = pkInfo->elapsed(fTime);
+                        float fDelta = pkCurrentParticle->elapsed(fTime);
                         kDiff *= fDelta * fStrength;
-                        pkInfo->m_kVelocity += kDiff;
+                        pkCurrentParticle->m_kVelocity += kDiff;
                     }
                 } else if (m_fDecay == 0.0f && m_fTurbulence != 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
-                    float fTurb = m_fTurbulence * m_fScale * 500.0f;
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
+                    float fTurbulenceScale = m_fTurbulence * m_fScale * 500.0f;
                     NiPoint3 *pkVert = apVerts;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++, pkVert++) {
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++, pkVert++) {
                         NiPoint3 kDiff = gravity - *pkVert;
                         kDiff.Unitize();
                         NiPoint3 kTurb;
-                        kTurb.x = BSRandom::symmetric() * fTurb;
-                        kTurb.y = BSRandom::symmetric() * fTurb;
-                        kTurb.z = BSRandom::symmetric() * fTurb;
-                        float fDelta = pkInfo->elapsed(fTime);
+                        kTurb.x = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.y = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.z = BSRandom::symmetric() * fTurbulenceScale;
+                        float fDelta = pkCurrentParticle->elapsed(fTime);
                         kDiff *= fStrength;
                         kDiff += kTurb;
                         kDiff *= fDelta;
-                        pkInfo->m_kVelocity += kDiff;
+                        pkCurrentParticle->m_kVelocity += kDiff;
                     }
                 } else if (m_fDecay != 0.0f && m_fTurbulence == 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
                     NiPoint3 *pkVert = apVerts;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++, pkVert++) {
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++, pkVert++) {
                         NiPoint3 kDiff = gravity - *pkVert;
                         float fDist = kDiff.UnitizeGetLength();
                         float fDecay = expf(-m_fDecay * fDist);
-                        float fDelta = pkInfo->elapsed(fTime);
+                        float fDelta = pkCurrentParticle->elapsed(fTime);
                         kDiff *= fDecay * fStrength * fDelta;
-                        pkInfo->m_kVelocity = kDiff + pkInfo->m_kVelocity;
+                        pkCurrentParticle->m_kVelocity = kDiff + pkCurrentParticle->m_kVelocity;
                     }
                 } else if (m_fDecay != 0.0f && m_fTurbulence != 0.0f) {
-                    NiParticleInfo *pkInfo = pkData->m_pkParticleInfo;
-                    float fTurb = m_fTurbulence * m_fScale * 500.0f;
+                    NiParticleInfo *pkCurrentParticle = pkData->m_pkParticleInfo;
+                    float fTurbulenceScale = m_fTurbulence * m_fScale * 500.0f;
                     NiPoint3 *pkVert = apVerts;
-                    for (unsigned short i = 0; i < usNumParticles; i++, pkInfo++, pkVert++) {
+                    for (unsigned short i = 0; i < usNumParticles; i++, pkCurrentParticle++, pkVert++) {
                         NiPoint3 kTurb;
-                        kTurb.x = BSRandom::symmetric() * fTurb;
-                        kTurb.y = BSRandom::symmetric() * fTurb;
-                        kTurb.z = BSRandom::symmetric() * fTurb;
+                        kTurb.x = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.y = BSRandom::symmetric() * fTurbulenceScale;
+                        kTurb.z = BSRandom::symmetric() * fTurbulenceScale;
                         NiPoint3 kDiff = gravity - *pkVert;
                         float fDist = kDiff.UnitizeGetLength();
                         float fDecay = expf(-m_fDecay * fDist);
                         // In this case distance sets the falloff, but the force follows the gravity axis.
                         NiPoint3 scratch = kDir * (fDecay * fStrength);
-                        float fDelta = pkInfo->elapsed(fTime);
+                        float fDelta = pkCurrentParticle->elapsed(fTime);
                         kTurb += scratch;
                         kTurb *= fDelta;
-                        pkInfo->m_kVelocity = kTurb + pkInfo->m_kVelocity;
+                        pkCurrentParticle->m_kVelocity = kTurb + pkCurrentParticle->m_kVelocity;
                     }
                 }
                 break;

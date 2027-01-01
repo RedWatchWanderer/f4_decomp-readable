@@ -463,15 +463,15 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             cloneData.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
             cloneData.Scale[2] = 1.0f; cloneData.Scale[1] = 1.0f; cloneData.Scale[0] = 1.0f;
             NiObject* pClone = spparentNode->Clone();
-            NiNode* pCloneNode = pClone ? pClone->IsNode() : 0;
+            NiNode* pcloneNode = pClone ? pClone->IsNode() : 0;
             if (!pParentExtra) {
                 const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& rPlayerBiped = pPlayer->GetBipedSmartPtr(true);
                 const bool bFirstPerson = (spbipedAnim.pPtr == rPlayerBiped.pPtr);
                 AnimationObject* pObject = Entry(uiIndex);
-                AssignSceneObject(pObject->spLoaded3D, spbipedAnim.pPtr->ApplySkinnedObjects(pCloneNode, BIPED_NONE, bFirstPerson));
+                AssignSceneObject(pObject->spLoaded3D, spbipedAnim.pPtr->ApplySkinnedObjects(pcloneNode, BIPED_NONE, bFirstPerson));
                 if (!Entry(uiIndex)->spLoaded3D) {
-                    AssignSceneObject(Entry(uiIndex)->spLoaded3D, pCloneNode);
-                    BipedAnim::AttachToParent(spbipedAnim.pPtr->pRoot, pCloneNode, 0, spbipedAnim, BIPED_NONE);
+                    AssignSceneObject(Entry(uiIndex)->spLoaded3D, pcloneNode);
+                    BipedAnim::AttachToParent(spbipedAnim.pPtr->pRoot, pcloneNode, 0, spbipedAnim, BIPED_NONE);
                 }
             } else {
                 {

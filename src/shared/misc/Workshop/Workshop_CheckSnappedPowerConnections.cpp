@@ -247,8 +247,8 @@ void CheckSnappedPowerConnections(const Workshop::ContextData& arContext, TESObj
     NiPointer<TESObjectREFR> spworkshop;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, spworkshop);
     if (spworkshop) {
-        Workshop::ExtraData* pExtra = reinterpret_cast<Workshop::ExtraData*>(spworkshop->spExtraList.pPtr->GetByType(0xbf));
-        if (!pExtra)
+        Workshop::ExtraData* pextra = reinterpret_cast<Workshop::ExtraData*>(spworkshop->spExtraList.pPtr->GetByType(0xbf));
+        if (!pextra)
             return;
         const ActorValueInfo& power = *BSTSingletonImplicit_ActorValue_QInstance().pWORKSHOP_SNAP_TRANSMITS_POWER;
         if (arItem.GetActorValue(power) != 0.0f && arItemData.SnapPointsA.size != 0 && Get3D(arItem)) {
@@ -315,10 +315,10 @@ void CheckSnappedPowerConnections(const Workshop::ContextData& arContext, TESObj
                     }
 
                     for (TESObjectREFR* psnapped : snappedRefsA) {
-                        Workshop_ExtraData_AddConnection(pExtra, arItem, *psnapped, 0);
-                        PowerUtils_UpdateMovingWirelessItem(*psnapped, *pExtra);
+                        Workshop_ExtraData_AddConnection(pextra, arItem, *psnapped, 0);
+                        PowerUtils_UpdateMovingWirelessItem(*psnapped, *pextra);
                     }
-                    PowerUtils_UpdateMovingWirelessItem(arItem, *pExtra);
+                    PowerUtils_UpdateMovingWirelessItem(arItem, *pextra);
                 }
             }
         }

@@ -920,13 +920,13 @@ uint32_t TESObjectLAND_GetTextureIndex(int64_t self,uint8_t acBlock,int64_t apTe
 
 {
 
-  uint32_t index;
+  uint32_t i;
 
   int64_t *destination2;
 
   if (((apTexture != 0) && (acBlock < 4)) && (*(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData != 0)) {
 
-    index = 0;
+    i = 0;
 
     destination2 = (int64_t *)(*(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData + 0x63e0 + (uint64_t)acBlock * 0x60);
 
@@ -934,15 +934,15 @@ uint32_t TESObjectLAND_GetTextureIndex(int64_t self,uint8_t acBlock,int64_t apTe
 
       if (*destination2 == apTexture) {
 
-        return index;
+        return i;
 
       }
 
-      index = index + 1;
+      i = i + 1;
 
       destination2 = destination2 + 1;
 
-    } while (index < 0xc);
+    } while (i < 0xc);
 
   }
 
@@ -1348,18 +1348,18 @@ void TESObjectLAND::AddTexturePercent(uint8_t acBlock, uint16_t asVertIndex, TES
         if (!(0.0f <= scale)) {
             scale = 0.0f;
         }
-        uint16_t i = 0;
+        uint16_t itex = 0;
         do {
-            float value = GetTexturePercent(acBlock, asVertIndex, i);
-            if (i == itexindex) {
+            float value = GetTexturePercent(acBlock, asVertIndex, itex);
+            if (itex == itexindex) {
                 value = value + afPercent;
             }
             else {
                 value = value * scale;
             }
-            SetTexturePercent(acBlock, asVertIndex, i, ClampPercent(value));
-            i = i + 1;
-        } while (i < 0xc);
+            SetTexturePercent(acBlock, asVertIndex, itex, ClampPercent(value));
+            itex = itex + 1;
+        } while (itex < 0xc);
     }
 }
 }   // namespace ns_TESObjectLAND_AddTexturePercent
@@ -1412,8 +1412,8 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
     bool bblockleft = false;
     bool bblockright = false, bblockup = false, bblockdown = false;
     bool bcellleft = false, bcellright = false, bcellup = false, bcelldown = false;
-    TESObjectCELL *pUcell = 0, *pS = 0;
-    TESObjectCELL *pLcell = 0, *pE = 0, *pNW = 0, *pNE = 0, *pSW = 0, *pSE = 0;
+    TESObjectCELL *pUcell = 0, *pDcell = 0;
+    TESObjectCELL *pLcell = 0, *pRcell = 0, *pULcell = 0, *pURcell = 0, *pDLcell = 0, *pDRcell = 0;
 
     int ix, iy;
     if (pLoadedData) {
@@ -1446,7 +1446,7 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
         bblockright = true;
         if ((acBlock + 1) % 2 == 0) {
             bcellright = true;
-            pE = pworld->GetCellFromKey(((short)(ix + 1) << 16) | (unsigned short)iy);
+            pRcell = pworld->GetCellFromKey(((short)(ix + 1) << 16) | (unsigned short)iy);
         }
     }
 
@@ -1455,11 +1455,11 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
         if ((acBlock & 0xfe) == 0) {
             bcelldown = true;
             unsigned short sy = iy - 1;
-            pS = pworld->GetCellFromKey(((short)ix << 16) | sy);
+            pDcell = pworld->GetCellFromKey(((short)ix << 16) | sy);
             if (bcellleft) {
-                pSW = pworld->GetCellFromKey(((short)(ix - 1) << 16) | sy);
+                pDLcell = pworld->GetCellFromKey(((short)(ix - 1) << 16) | sy);
             } else if (bcellright) {
-                pSE = pworld->GetCellFromKey(((short)(ix + 1) << 16) | sy);
+                pDRcell = pworld->GetCellFromKey(((short)(ix + 1) << 16) | sy);
             }
         }
     } else if (y == 16) {
@@ -1469,9 +1469,9 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
             unsigned short ny = iy + 1;
             pUcell = pworld->GetCellFromKey(((short)ix << 16) | ny);
             if (bcellleft) {
-                pNW = pworld->GetCellFromKey(((short)(ix - 1) << 16) | ny);
+                pULcell = pworld->GetCellFromKey(((short)(ix - 1) << 16) | ny);
             } else if (bcellright) {
-                pNE = pworld->GetCellFromKey(((short)(ix + 1) << 16) | ny);
+                pURcell = pworld->GetCellFromKey(((short)(ix + 1) << 16) | ny);
             }
         }
     }
@@ -1487,8 +1487,8 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
     } else if (bblockright) {
         unsigned short i = iotherindex - 16;
         if (bcellright) {
-            if (pE)
-                pE->GetLand()->AddTexturePercent(acBlock - 1, i, apTexture, afPercent);
+            if (pRcell)
+                pRcell->GetLand()->AddTexturePercent(acBlock - 1, i, apTexture, afPercent);
         } else {
             AddTexturePercent(acBlock + 1, i, apTexture, afPercent);
         }
@@ -1500,13 +1500,13 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
                 pUcell->GetLand()->AddTexturePercent(acBlock % 2, x, apTexture, afPercent);
             if (bblockleft) {
                 if (bcellleft) {
-                    if (pNW) pNW->GetLand()->AddTexturePercent(1, 16, apTexture, afPercent);
+                    if (pULcell) pULcell->GetLand()->AddTexturePercent(1, 16, apTexture, afPercent);
                 } else {
                     if (pUcell) pUcell->GetLand()->AddTexturePercent(acBlock % 2 - 1, 16, apTexture, afPercent);
                 }
             } else if (bblockright) {
                 if (bcellright) {
-                    if (pNE) pNE->GetLand()->AddTexturePercent(0, 0, apTexture, afPercent);
+                    if (pURcell) pURcell->GetLand()->AddTexturePercent(0, 0, apTexture, afPercent);
                 } else {
                     if (pUcell) pUcell->GetLand()->AddTexturePercent(acBlock % 2 + 1, 0, apTexture, afPercent);
                 }
@@ -1521,7 +1521,7 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
                 }
             } else if (bblockright) {
                 if (bcellright) {
-                    if (pE) pE->GetLand()->AddTexturePercent(acBlock + 1, 0, apTexture, afPercent);
+                    if (pRcell) pRcell->GetLand()->AddTexturePercent(acBlock + 1, 0, apTexture, afPercent);
                 } else {
                     AddTexturePercent(acBlock + 3, 0, apTexture, afPercent);
                 }
@@ -1530,19 +1530,19 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
     } else if (bblockdown) {
         iotherindex += 272;
         if (bcelldown) {
-            if (pS)
-                pS->GetLand()->AddTexturePercent(acBlock + 2, iotherindex, apTexture, afPercent);
+            if (pDcell)
+                pDcell->GetLand()->AddTexturePercent(acBlock + 2, iotherindex, apTexture, afPercent);
             if (bblockleft) {
                 if (bcellleft) {
-                    if (pSW) pSW->GetLand()->AddTexturePercent(3, 288, apTexture, afPercent);
+                    if (pDLcell) pDLcell->GetLand()->AddTexturePercent(3, 288, apTexture, afPercent);
                 } else {
-                    if (pS) pS->GetLand()->AddTexturePercent(acBlock + 1, 288, apTexture, afPercent);
+                    if (pDcell) pDcell->GetLand()->AddTexturePercent(acBlock + 1, 288, apTexture, afPercent);
                 }
             } else if (bblockright) {
                 if (bcellright) {
-                    if (pSE) pSE->GetLand()->AddTexturePercent(2, 272, apTexture, afPercent);
+                    if (pDRcell) pDRcell->GetLand()->AddTexturePercent(2, 272, apTexture, afPercent);
                 } else {
-                    if (pS) pS->GetLand()->AddTexturePercent(acBlock + 3, 272, apTexture, afPercent);
+                    if (pDcell) pDcell->GetLand()->AddTexturePercent(acBlock + 3, 272, apTexture, afPercent);
                 }
             }
         } else {
@@ -1555,7 +1555,7 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
                 }
             } else if (bblockright) {
                 if (bcellright) {
-                    if (pE) pE->GetLand()->AddTexturePercent(acBlock - 3, 272, apTexture, afPercent);
+                    if (pRcell) pRcell->GetLand()->AddTexturePercent(acBlock - 3, 272, apTexture, afPercent);
                 } else {
                     AddTexturePercent(acBlock - 1, 272, apTexture, afPercent);
                 }
@@ -3121,24 +3121,24 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
       if (ptex2 && ptex1 == ptex2) {
         for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
           apTexWeightA[layer][vertex] += apTexWeightA[itex2][vertex];
-          for (unsigned src = itex2 + 1; src < layerCount; ++src)
-            apTexWeightA[src - 1][vertex] = apTexWeightA[src][vertex];
+          for (unsigned icopy = itex2 + 1; icopy < layerCount; ++icopy)
+            apTexWeightA[icopy - 1][vertex] = apTexWeightA[icopy][vertex];
           apTexWeightA[layerCount - 1][vertex] = 0;
         }
-        for (unsigned src = itex2 + 1; src < layerCount; ++src)
-          apTextA[src - 1] = apTextA[src];
+        for (unsigned icopy = itex2 + 1; icopy < layerCount; ++icopy)
+          apTextA[icopy - 1] = apTextA[icopy];
         apTextA[layerCount - 1] = 0;
         --itex2;
       }
     }
     if (pdtex && ptex1 == pdtex) {
       for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
-        for (unsigned src = layer + 1; src < layerCount; ++src)
-          apTexWeightA[src - 1][vertex] = apTexWeightA[src][vertex];
+        for (unsigned icopy = layer + 1; icopy < layerCount; ++icopy)
+          apTexWeightA[icopy - 1][vertex] = apTexWeightA[icopy][vertex];
         apTexWeightA[layerCount - 1][vertex] = 0;
       }
-      for (unsigned src = layer + 1; src < layerCount; ++src)
-        apTextA[src - 1] = apTextA[src];
+      for (unsigned icopy = layer + 1; icopy < layerCount; ++icopy)
+        apTextA[icopy - 1] = apTextA[icopy];
       apTextA[layerCount - 1] = 0;
       --layer;
     }
@@ -3146,9 +3146,9 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
 
   for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
     int iinvbaseweight = 0;
-    for (unsigned layer = layerCount; layer > 0; --layer) {
-      iinvbaseweight += apTexWeightA[layer - 1][vertex];
-      apTexWeightA[layer][vertex] = apTexWeightA[layer - 1][vertex];
+    for (unsigned itex = layerCount; itex > 0; --itex) {
+      iinvbaseweight += apTexWeightA[itex - 1][vertex];
+      apTexWeightA[itex][vertex] = apTexWeightA[itex - 1][vertex];
     }
     int remainder = 255 - iinvbaseweight;
     remainder = remainder < 0 ? 0 : remainder;
@@ -3540,11 +3540,11 @@ extern void *ppDefVertexBLOCK[4];
 
 void TESObjectLAND_LoadedLandData_KillSDM() {
   MemoryContext context(105);
-  GrassPage *page = pLoadedLandDataFreeHead;
-  while (page) {
-    GrassPage *old = page;
-    page = page->next;
-    delete old;
+  GrassPage *pcurr = pLoadedLandDataFreeHead;
+  while (pcurr) {
+    GrassPage *pthing = pcurr;
+    pcurr = pcurr->next;
+    delete pthing;
   }
   uiCurrentOutstanding = 0;
   uiCurrentCacheSize = 0;
@@ -4122,10 +4122,10 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 
 // @f4 0x1403a9900  bscore/bstarrayalg.h:197
 int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -4161,10 +4161,10 @@ int Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet(BSTArray_BGSTextureSe
 
 // @f4 0x1403a99a0  bscore/bstarrayalg.h:197
 int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
+    const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
             static_cast<const uint8_t*>(self) + 8);
         if (data[i] == *val) {
@@ -4801,10 +4801,10 @@ static inline uint32_t doAdd(ScrapArray* self, uint32_t cap, uint32_t itemSize) 
     return self->AddUninitialized(functor, cap, itemSize);
 }
 uint32_t ScrapArrayPushBack(ScrapArray* self, uint64_t* amValue) {
-    uint32_t index = doAdd(self, self->uiAllocSize, 8);
-    uint64_t* dest = self->pBuffer + index;
+    uint32_t iindex = doAdd(self, self->uiAllocSize, 8);
+    uint64_t* dest = self->pBuffer + iindex;
     if (dest) *dest = *amValue;
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand
 
@@ -4819,14 +4819,14 @@ struct ScrapArray {
 uint32_t BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand_2
 
@@ -4841,14 +4841,14 @@ struct ScrapArray {
 uint32_t BSTArray_TESGrass_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Add
 

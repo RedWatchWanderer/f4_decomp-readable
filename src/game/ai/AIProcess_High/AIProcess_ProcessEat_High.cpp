@@ -324,8 +324,8 @@ static __forceinline TESBoundObject *GetFoodFromPackage(TESPackage *apPackage) {
 // src: PC_PDB_2019 0x140e590c0
 void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
   TESPackage *package = AIProcess_GetPackageThatIsRunning_2(self);
-  SIT_SLEEP_STATE state = GetSitSleepState(apActor);
-  if (state == SIT_SLEEP_WAITING_FOR_GETUP) {
+  SIT_SLEEP_STATE esitSleepState = GetSitSleepState(apActor);
+  if (esitSleepState == SIT_SLEEP_WAITING_FOR_GETUP) {
     (*reinterpret_cast<ActorMethods **>(apActor))->InitiateGetUpPackage(apActor);
     return;
   }
@@ -337,22 +337,22 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
     }
     return;
   }
-  TESBoundObject *food = Actor_GetBestFoodItem(apActor);
-  if (food)
-    self->pItemBeingUsed = food;
+  TESBoundObject *pfood = Actor_GetBestFoodItem(apActor);
+  if (pfood)
+    self->pItemBeingUsed = pfood;
   NiPointer<TESObjectREFR> sptarget;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget);
-  if (!food && !self->pItemBeingUsed) {
+  if (!pfood && !self->pItemBeingUsed) {
     if (sptarget && !IsDeleted(sptarget) && !IsDisabled(sptarget)) {
       AIProcess_ProcessAcquire_High(self, apActor);
     } else if (IsEmpty(self->ObjectList)) {
       if (package->GetPackageSearchLocation()) {
-        unsigned int radius = package->GetSearchLocationRadius(apActor);
+        unsigned int iradius = package->GetSearchLocationRadius(apActor);
         TESObjectCELL *pCell = package->GetSearchLocationCell(apActor);
         NiPoint3 pointB = package->GetSearchLocationCoord(apActor);
         float facquireDist;
-        if (radius)
-          facquireDist = static_cast<float>(radius);
+        if (iradius)
+          facquireDist = static_cast<float>(iradius);
         else if (pCell->sCellFlags & 1)
           facquireDist = FLT_MAX;
         else
@@ -406,11 +406,11 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
       TESObjectREFR *locRef = apLocRef;
       if (!locRef)
         locRef = package->GetLocationReference(apActor);
-      if (state == SIT_SLEEP_NONE) {
+      if (esitSleepState == SIT_SLEEP_NONE) {
         if (!spcurrentFurniture && IsEmpty(self->pMiddleHigh->RefListChairBed))
           AIProcess_FindBedChairs(self, apActor, true, locRef);
       }
-      if (state != SIT_SLEEP_SITTING) {
+      if (esitSleepState != SIT_SLEEP_SITTING) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
         if (!spcurrentFurniture) {
           BSSimpleList<TESObjectREFR *> *list = &self->pMiddleHigh->RefListChairBed;
@@ -438,9 +438,9 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
           if (package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EAT)
             AIProcess_ProcessActivate_High(self, apActor, false);
         } else if (IsEmpty(self->pMiddleHigh->RefListChairBed)) {
-          if (food) {
-            self->pItemBeingUsed = food;
-            BGSObjectInstance instance(reinterpret_cast<TESForm *>(food), 0);
+          if (pfood) {
+            self->pItemBeingUsed = pfood;
+            BGSObjectInstance instance(reinterpret_cast<TESForm *>(pfood), 0);
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(apActor, instance, 0, 1, 0, false, false, true, false, false);
           }
           AIProcess_SetCurrentActionComplete(self, true);
@@ -453,8 +453,8 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
           SetIdleTimer(self, 0.0f);
         }
       } else {
-        if (food)
-          self->pItemBeingUsed = food;
+        if (pfood)
+          self->pItemBeingUsed = pfood;
         Actor_Eat(apActor, self->pItemBeingUsed, 0);
         AIProcess_SetCurrentActionComplete(self, true);
         RemoveAllNodes(&self->pMiddleHigh->RefListChairBed);

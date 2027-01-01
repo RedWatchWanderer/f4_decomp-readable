@@ -268,11 +268,11 @@ void BSUserContent::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
         char strTitle[260];
         memset(strTitle, 0, sizeof(strTitle));
         strcpy_s(strTitle, sizeof(strTitle), StringOrEmpty(arModInfo.sTitle_pString));
-        char* suffix = BSstristr_TESDataHandler(strTitle, " [PS4]");
-        if (!suffix)
-            suffix = BSstristr_TESDataHandler(strTitle, " [XB1]");
-        if (suffix)
-            *suffix = '\0';
+        char* pconsoleTagLoc = BSstristr_TESDataHandler(strTitle, " [PS4]");
+        if (!pconsoleTagLoc)
+            pconsoleTagLoc = BSstristr_TESDataHandler(strTitle, " [XB1]");
+        if (pconsoleTagLoc)
+            *pconsoleTagLoc = '\0';
 
         UIUtils_CreateManagedString(ModManager_ModsDataMap->pMovieRoot, &newValue, strTitle);
         newObject.SetMember("text", newValue);

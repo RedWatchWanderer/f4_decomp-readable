@@ -138,14 +138,14 @@ bool BSBehaviorGraphSwapSingleton::InitializeGraphSwapData(BShkbAnimationGraph& 
 {
     BShkbAnimationGraphSwapData* swapData = new BShkbAnimationGraphSwapData(arInstanceDataLock);
 
-    hkbBehaviorGraph* rootBehavior = arContext.m_rootBehavior;
-    if (!rootBehavior)
-        rootBehavior = arContext.m_character->m_behaviorGraph.val();
+    hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior;
+    if (!prootBehavior)
+        prootBehavior = arContext.m_character->m_behaviorGraph.val();
 
     bool initialized = false;
     if (swapData)
     {
-        if (rootBehavior && !swapData->spLocalBehavior.val())
+        if (prootBehavior && !swapData->spLocalBehavior.val())
         {
             swapData->spLocalBehavior = arContext.m_behavior;
             initialized = true;

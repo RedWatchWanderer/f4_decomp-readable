@@ -754,7 +754,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         self->pHigh->uiActivateTopicID = 0;
     }
     TESObjectCELL* pparent = apActor->pParentCell;
-    int eSitSleepState = reinterpret_cast<ActorStateVirt&>(static_cast<ActorState&>(*apActor)).DoGetSitSleepState();
+    int esitSleepState = reinterpret_cast<ActorStateVirt&>(static_cast<ActorState&>(*apActor)).DoGetSitSleepState();
     if (!pparent || pparent->cCellState != 8 || static_cast<unsigned int>(self->pHigh->eFadeState - 3) <= 1)
         return;
     if (apActor->nLifeState == 5) {
@@ -785,12 +785,12 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         self->pHigh->fPCapVoiceFailsafeTimer += appTimer_fDelta;
         if (self->pHigh->fPCapVoiceFailsafeTimer >= 1.0f) {
             if (!REFRVIRT(apActor)->IsTalking()) {
-                DialogueItem* pGreeting = AIProcess_GetGreetingInfo(self);
-                if (pGreeting) {
-                    DialogueResponse* presponse = DialogueItem_GetCurrentResponse(pGreeting);
+                DialogueItem* pitem = AIProcess_GetGreetingInfo(self);
+                if (pitem) {
+                    DialogueResponse* presponse = DialogueItem_GetCurrentResponse(pitem);
                     if (presponse) {
                         BGSSoundOutput* poutput = 0;
-                        TESTopicInfo* pInfo = pGreeting->pInfo;
+                        TESTopicInfo* pInfo = pitem->pInfo;
                         if (pInfo->QHasCustomOutputModel())
                             poutput = pInfo->GetSoundOutputModel();
                         AIProcess_PlayVoiceFile(self, presponse, apActor, poutput, true);
@@ -808,7 +808,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
     }
     if (apActor->nLifeState == 1 && REFRVIRT(apActor)->Get3D())
         self->pHigh->fDyingTimer -= appTimer_fDelta;
-    bool bSkippedUpdate = self->pHigh->bSkippedUpdate;
+    bool bfixactorpos = self->pHigh->bSkippedUpdate;
     self->pHigh->bSkippedUpdate = false;
     UpdateHeadTrackTargets(*self->pHigh, *self->pMiddleHigh, apActor, AIProcess_GetFaceAnimationData(self, *apActor));
     if (!IsHeadTracking(apActor))
@@ -842,7 +842,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             Actor_DoDeathStuff(apActor);
         return;
     }
-    if (bSkippedUpdate)
+    if (bfixactorpos)
         Actor_MoveToSafePoint(apActor, false);
     if (apActor->nLifeState == 3) {
         if (AIProcess_ShouldPickPackIdle(self, apActor))
@@ -912,8 +912,8 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             AIProcess_ClearCurrentDataforProcess(self, apActor);
             TESPackage* pNewPackage = AIProcess_GetPackageThatIsRunning_2(self);
             if (pNewPackage) {
-                PackageTarget* pPackTarget = pNewPackage->pPackTarg;
-                if (pPackTarget && PackageTarget_GetTargType(pPackTarget) != PTT_REFERENCE && PackageTarget_GetTargType(pPackTarget) != PTT_LINKEDREF)
+                PackageTarget* ptarg = pNewPackage->pPackTarg;
+                if (ptarg && PackageTarget_GetTargType(ptarg) != PTT_REFERENCE && PackageTarget_GetTargType(ptarg) != PTT_LINKEDREF)
                     self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(pNewPackage);
             }
         }
@@ -962,7 +962,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     IsCloserThan(apActor, pPlayer_2, fAIDistanceTeammateDrawWeapon_uValue_str)) ||
                    (peditorActorPack && IsModifiedFlagSet(peditorActorPack, 23)))) ||
                  AIProcess_GetAlert(self) || self->pHigh->bWeaponAlertDrawn || self->pHigh->bFistsDrawn)) {
-                if (eSitSleepState == 0) {
+                if (esitSleepState == 0) {
                     if (pRunningPackage && pRunningPackage->PackData.cPackType == PTYPE_IN_GAME_DIALOGUE && apActor == sptarget) {
                         if (peditorActorPack && IsModifiedFlagSet(peditorActorPack, 23)) {
                             BSScrapArray<EquippedItem> weaponArray;
@@ -1014,7 +1014,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     if (!sploc) {
                         AIProcess_SetLocationForPackage(self, apActor, false);
                         AIProcess_SetProcedureIndexRunning(self, 0);
-                    } else if (TESObjectREFR_IsFurniture(sploc) && eSitSleepState == 0) {
+                    } else if (TESObjectREFR_IsFurniture(sploc) && esitSleepState == 0) {
                         AIProcess_SetProcedureIndexRunning(self, 0);
                     }
                 }
@@ -1029,23 +1029,23 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                         if (pLocRef &&
                             (pLocRef->data.pObjectReference->IsHeadingMarker() ||
                              PackageLocation_GetLocType(pPackage->pPackLoc) == PLT_EDITORLOC) &&
-                            !Actor_DidPathingFail(apActor) && eSitSleepState == 0 &&
+                            !Actor_DidPathingFail(apActor) && esitSleepState == 0 &&
                             fabsf(pLocRef->data.Angle.z - apActor->data.Angle.z) > DEG_1_AIProcess_High)
                             Actor_RequestRotate(apActor, pLocRef->data.Angle.z, DEG_TO_RAD_AIProcess_High * fHeadingMarkerAngleTolerance_uValue_str);
                     }
                 }
-                int eProcedure = Procedure_Action[GetProcedureType(pPackage)][AIProcess_GetProcedureIndexRunning(self)];
+                int eprocedure = Procedure_Action[GetProcedureType(pPackage)][AIProcess_GetProcedureIndexRunning(self)];
                 if (!AIProcess_CanProcessPackage(self, apActor, pPackage))
-                    eProcedure = -1;
-                if (apActor->nFlyState != 0 && apActor->nFlyState != 5 && eProcedure != -1 && Actor_GetInjured(apActor) &&
-                    eProcedure != 0x35) {
+                    eprocedure = -1;
+                if (apActor->nFlyState != 0 && apActor->nFlyState != 5 && eprocedure != -1 && Actor_GetInjured(apActor) &&
+                    eprocedure != 0x35) {
                     TESObjectREFR* pclosestLandingZone = Actor_FindClosestLandingZone(apActor, pPlayer_2->data.Location, true, true);
                     if (pclosestLandingZone) {
                         Actor_InitiateLandingPackage(apActor, pclosestLandingZone, false, false, false, false);
                         return;
                     }
                 }
-                switch (eProcedure) {
+                switch (eprocedure) {
                 case 0:
                     AIProcess_ProcessTravel(self, apActor, bNewPackage, true, -1, false);
                     break;
@@ -1121,9 +1121,9 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                             AIProcess_SetTargetForPackage(self, apActor);
                             AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                         } else if (pPackage->PackData.cPackType == PTYPE_FOLLOW) {
-                            const TESFollowPackageData* pFollowData = TESPackage_GetFollowPackageData(pPackage);
+                            const TESFollowPackageData* pfollowData = TESPackage_GetFollowPackageData(pPackage);
                             if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_AMBUSH_FOLLOW && TESPackage_GetPackageSecondLocation(pPackage)) {
-                                if (TESPackage_IsTargetAtSecondLocation(pPackage, apActor, pFollowData->fTriggerRadius))
+                                if (TESPackage_IsTargetAtSecondLocation(pPackage, apActor, pfollowData->fTriggerRadius))
                                     AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                             } else {
                                 if (PlayerCharacter_GetNumberOfFollowers(pPlayer_2) < GetIntSetting(iNumberActorsAllowedToFollowPlayer_uValue_str))
@@ -1144,9 +1144,9 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                                                       static_cast<float>(PackageTarget_GetTargValue(pPackage->pPackTarg))))
                                         AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                                 } else if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_NPC) {
-                                    float fHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-                                    if (fHour >= self->pHigh->fDetectListTimer + fAIConversationExploreTime_uValue_str) {
-                                        self->pHigh->fDetectListTimer = fHour;
+                                    float fcurrenttime = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+                                    if (fcurrenttime >= self->pHigh->fDetectListTimer + fAIConversationExploreTime_uValue_str) {
+                                        self->pHigh->fDetectListTimer = fcurrenttime;
                                         AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                                     }
                                 }
@@ -1250,10 +1250,10 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     if (eType == 33 || eType == 46 || eType == 48 || eType == 49)
                         AIProcess_ProcessCustom(self, apActor, bNewPackage, true, appTimer_fDelta);
                     if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_PATROL) {
-                        const TESPatrolPackageData* pPatrolData = TESPackage_GetPatrolPackageData(pPackage);
-                        bool brepeatable = pPatrolData && pPatrolData->bRepeatable;
-                        const PackageSchedule* pSchedule = &pPackage->packSched;
-                        if ((pSchedule && static_cast<float>(pSchedule->PSData.iDuration) > 0.0f) || brepeatable) {
+                        const TESPatrolPackageData* ppatrolData = TESPackage_GetPatrolPackageData(pPackage);
+                        bool brepeatable = ppatrolData && ppatrolData->bRepeatable;
+                        const PackageSchedule* psched = &pPackage->packSched;
+                        if ((psched && static_cast<float>(psched->PSData.iDuration) > 0.0f) || brepeatable) {
                             if (brepeatable)
                                 AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                         } else {
@@ -1287,7 +1287,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                                 if (!sptarget)
                                     return;
                             }
-                            if (!TESObjectREFR_IsFurniture(sptarget) || eSitSleepState != 0)
+                            if (!TESObjectREFR_IsFurniture(sptarget) || esitSleepState != 0)
                                 return;
                         }
                         AIProcess_AddToProcedureIndexRunning(self, apActor, -1);

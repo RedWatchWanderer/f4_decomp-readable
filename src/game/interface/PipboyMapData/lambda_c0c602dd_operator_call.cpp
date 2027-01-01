@@ -703,7 +703,7 @@ BSContainer::ForEachResult lambda_c0c602dd18c66440fed55adf833614e5::operator()(T
     if (!pRefr)
         return BSContainer::Continue;
 
-    TESBoundObject* pObjectReference = pRefr->data.pObjectReference;
+    TESBoundObject* pobjectRefrBase = pRefr->data.pObjectReference;
     PipboyObject* pQuestMarker = 0;
     __this->rQuestMarkerMap.GetAt(objectRefr, pQuestMarker);
     bool bSharedMarker = __this->rActiveMarkerHandles.GetIsElement(objectRefr);
@@ -713,15 +713,15 @@ BSContainer::ForEachResult lambda_c0c602dd18c66440fed55adf833614e5::operator()(T
         PipboyObject& rquestMarker = __this->rQuestMarkers.CreateElement<PipboyObject>();
         pQuestMarker = &rquestMarker;
         PipboyObject* pStoredMarker = &rquestMarker;
-        const PipboyThrottleSettings<float>& rPositionSettings = __this->eScope == MapMarker::MS_LOCAL ? __this->LocalPositionThrottleSettings : __this->WorldPositionThrottleSettings;
+        const PipboyThrottleSettings<float>& rpositionThrottleSettings = __this->eScope == MapMarker::MS_LOCAL ? __this->LocalPositionThrottleSettings : __this->WorldPositionThrottleSettings;
         rquestMarker.CreateMember<BSStringT<char, -1, DynamicMemoryManagementPol> >(PipboyMapData_MarkerNameKeySC, BSStringT<char, -1, DynamicMemoryManagementPol>());
         {
             PipboyThrottleManager& rManager = __this->rThrottleManager;
-            rquestMarker.AddMember(PipboyMapData_MarkerPositionXKeySC, new PipboyPrimitiveThrottledValue<float>(rManager, 0.0f, &rquestMarker, rPositionSettings));
+            rquestMarker.AddMember(PipboyMapData_MarkerPositionXKeySC, new PipboyPrimitiveThrottledValue<float>(rManager, 0.0f, &rquestMarker, rpositionThrottleSettings));
         }
         {
             PipboyThrottleManager& rManager = __this->rThrottleManager;
-            rquestMarker.AddMember(PipboyMapData_MarkerPositionYKeySC, new PipboyPrimitiveThrottledValue<float>(rManager, 0.0f, &rquestMarker, rPositionSettings));
+            rquestMarker.AddMember(PipboyMapData_MarkerPositionYKeySC, new PipboyPrimitiveThrottledValue<float>(rManager, 0.0f, &rquestMarker, rpositionThrottleSettings));
         }
         {
             const PipboyThrottleSettings<unsigned char>& rHeightSettings = __this->HeightThrottleSettings;
@@ -734,11 +734,11 @@ BSContainer::ForEachResult lambda_c0c602dd18c66440fed55adf833614e5::operator()(T
             rquestMarker.AddMember(PipboyMapData_QuestMarkerSharedFlagSC, new PipboyPrimitiveThrottledValue<bool>(rManager, bSharedMarker, &rquestMarker, rSharedSettings));
         }
         {
-            bool bOnDoor = pObjectReference && pObjectReference->cFormType == 0x20;
+            bool bOnDoor = pobjectRefrBase && pobjectRefrBase->cFormType == 0x20;
             rquestMarker.AddMember(PipboyMapData_QuestMarkerOnDoorFlagSC, new PipboyPrimitiveValue<bool>(bOnDoor, &rquestMarker));
         }
-        PipboyArray& rQuestIds = rquestMarker.CreateMember<PipboyArray>(PipboyMapData_QuestMarkerQuestIdSC);
-        rQuestIds.CreateElement<unsigned int>(__this->rObjective.QOwner()->GetFormID());
+        PipboyArray& rquestIDArray = rquestMarker.CreateMember<PipboyArray>(PipboyMapData_QuestMarkerQuestIdSC);
+        rquestIDArray.CreateElement<unsigned int>(__this->rObjective.QOwner()->GetFormID());
         __this->rQuestMarkerMap.SetAt(objectRefr, pStoredMarker);
     }
     else
@@ -746,18 +746,18 @@ BSContainer::ForEachResult lambda_c0c602dd18c66440fed55adf833614e5::operator()(T
         PipboyArray* pQuestIds = pQuestMarker->GetMember<PipboyArray>(PipboyMapData_QuestMarkerQuestIdSC);
         if (pQuestIds)
         {
-            unsigned int uiQuestId = __this->rObjective.QOwner()->GetFormID();
+            unsigned int objectiveID = __this->rObjective.QOwner()->GetFormID();
             bool bFound = false;
             for (unsigned int i = 0; i < pQuestIds->GetSize(); ++i)
             {
-                if (uiQuestId == static_cast<PipboyPrimitiveValue<unsigned int>*>(pQuestIds->Elements[i])->Value)
+                if (objectiveID == static_cast<PipboyPrimitiveValue<unsigned int>*>(pQuestIds->Elements[i])->Value)
                 {
                     bFound = true;
                     break;
                 }
             }
             if (!bFound)
-                pQuestIds->CreateElement<unsigned int>(uiQuestId);
+                pQuestIds->CreateElement<unsigned int>(objectiveID);
         }
     }
 

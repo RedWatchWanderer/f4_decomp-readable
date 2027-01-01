@@ -2921,9 +2921,9 @@ void CombatBehaviorAttackFromCover::ProcessEvent(CombatSuppressiveFireRequest& a
         uint32_t index = state->uiIndex;
         SuppressorEntry* entries = (array->uiFlags & 0x80000000) ? (SuppressorEntry*)((char*)array + 0x18) : array->pEntries;
         CombatBehaviorContextCover* target = (CombatBehaviorContextCover*)((char*)array->pBase + entries[index].uiOffset);
-        const float score = target->CalculateSuppressiveFireScore(arRequest);
-        if (score > 0.0f)
-            arRequest.SuppressorArray.Add(score, CombatBehaviorController_pCurrentThread->pOwner->pController);
+        const float fscore = target->CalculateSuppressiveFireScore(arRequest);
+        if (fscore > 0.0f)
+            arRequest.SuppressorArray.Add(fscore, CombatBehaviorController_pCurrentThread->pOwner->pController);
     }
 }
 }   // namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatSuppressiveFireRequest
@@ -3314,9 +3314,9 @@ void CombatBehaviorWaitBehindCover::ProcessEvent(CombatSuppressiveFireRequest& a
             WaitTimer.Start(fDuration);
         }
     } else {
-        float fScore = GetContext()->CalculateSuppressiveFireScore(arRequest);
-        if (fScore > 0.0f) {
-            arRequest.SuppressorArray.Add(fScore, CombatBehaviorController_pCurrentThread->pController->pCombatController);
+        float fscore = GetContext()->CalculateSuppressiveFireScore(arRequest);
+        if (fscore > 0.0f) {
+            arRequest.SuppressorArray.Add(fscore, CombatBehaviorController_pCurrentThread->pController->pCombatController);
         }
     }
 }
@@ -6304,18 +6304,18 @@ static void* HeapAllocate(unsigned int size)
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover aParameters)
 {
-	CombatPath* made;
+	CombatPath* ppath;
 	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
 	{
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0x108);
-			made = memory ? CombatPathT_ctor_CombatBehaviorUseCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorUseCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0xB0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorUseCover_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorUseCover_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
 	else
@@ -6323,16 +6323,16 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlan
 		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
 		{
 			void* memory = HeapAllocate(0xD0);
-			made = memory ? CombatPathT_ctor_CombatBehaviorUseCover_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatBehaviorUseCover_3(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 		else
 		{
 			void* memory = HeapAllocate(0x78);
-			made = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
+			ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(memory, apActor, arRequest, arDestination, aParameters) : 0;
 		}
 	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
+	ppath->vtbl->Setup(ppath, aParameters);
+	return ppath;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover
 
@@ -8737,10 +8737,10 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_580d7e7f(void* object, FlagValue a
         BSSpinLock_Lock(lock, NULL);
     }
     uint32_t result;
-    void* target = AIProcess_GetEquippedItemArray(object);
-    if (target) {
+    void* parray = AIProcess_GetEquippedItemArray(object);
+    if (parray) {
         PointerPair pair = { &aeFormType, arFunctor };
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(target, &pair);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(parray, &pair);
     } else {
         result = 1;
     }
@@ -12594,11 +12594,11 @@ extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest
 
@@ -12638,11 +12638,11 @@ extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorWaitBehindCover(EventObjectBack* part)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
     EventObject1* object = static_cast<EventObject1*>(part);
-    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
-    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, state, object));
+    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread(&handle, pthread, object));
 }
 }   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorWaitBehindCover
 
@@ -13143,8 +13143,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextCover(void* ob
 void CombatStaticBlackboard_dtor_CombatBehaviorContextCover(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorContextCover(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }

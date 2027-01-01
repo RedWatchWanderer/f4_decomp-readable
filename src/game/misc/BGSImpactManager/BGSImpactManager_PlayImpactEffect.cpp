@@ -579,16 +579,16 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
         AlignedPoint angle(apRefObject->data.Angle);
         pickRotation.FromEulerAnglesZXY(angle.z, angle.x, angle.y);
         if (arNodeString.QLength() != 0) {
-            NiAVObject* pNode = BSUtilities::GetObjectByName(Get3D(apRefObject), arNodeString, true, true);
-            if (pNode) {
-                pickOrigin = pNode->m_kWorld.m_Translate;
+            NiAVObject* pnode = BSUtilities::GetObjectByName(Get3D(apRefObject), arNodeString, true, true);
+            if (pnode) {
+                pickOrigin = pnode->m_kWorld.m_Translate;
                 if (apRefObject == TESObjectREFR_pPlayerRefr && !static_cast<TESObjectREFRVirtuals*>(pPlayer_2)->Is3rdPersonVisible())
                     pickOrigin += NiTransform_PlayerAdjust;
                 if (abApplyNodeRotation) {
                     if (abUseNodeLocalRotation)
-                        CopyRotation(pickRotation, pNode->m_kLocal.m_Rotate);
+                        CopyRotation(pickRotation, pnode->m_kLocal.m_Rotate);
                     else
-                        CopyRotation(pickRotation, pNode->m_kWorld.m_Rotate);
+                        CopyRotation(pickRotation, pnode->m_kWorld.m_Rotate);
                 }
             }
         }
@@ -601,11 +601,11 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
         bhkWorld::SetPickCountOverride(true);
         bhkPickData pd;
         pd.SetRay(pickOrigin, pickDir, afPickLength);
-        Actor* pActor = apRefObject->cFormType == ACHR_ID ? static_cast<Actor*>(apRefObject) : 0;
+        Actor* pactor = apRefObject->cFormType == ACHR_ID ? static_cast<Actor*>(apRefObject) : 0;
         if (HasLoadedDataFlag(apRefObject)) {
-            if (pActor) {
-                if (Actor_GetCharController(pActor))
-                    pd.SetSystemGroup(Actor_GetCharController(pActor)->GetCollisionFilterInfo().GetSystemGroup());
+            if (pactor) {
+                if (Actor_GetCharController(pactor))
+                    pd.SetSystemGroup(Actor_GetCharController(pactor)->GetCollisionFilterInfo().GetSystemGroup());
             } else {
                 NiPointer<NiAVObject> sp3D(Get3D(apRefObject));
                 if (sp3D) {
@@ -626,21 +626,21 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
             const hknpBSWorld* pWorld = apRefObject->pParentCell->GetHavokWorld()->spWorldNP;
             unsigned int ematType = bhkUtilFunctions::GetMaterialForShape(pWorld->getBody(pd.npResult.m_hitBodyInfo.m_bodyId).m_shape, uiShapeKey);
             NiAVObject* pavObj = bhkUtilFunctions::GetAVObjectFromBodyID(*pWorld, pd.npResult.m_hitBodyInfo.m_bodyId);
-            BSTriShape* pTriShape = pavObj ? pavObj->IsTriShape() : 0;
-            bool bSkinned = pTriShape && pTriShape->spSkin;
+            BSTriShape* ptri = pavObj ? pavObj->IsTriShape() : 0;
+            bool bSkinned = ptri && ptri->spSkin;
             BGSMaterialType* pMaterial;
-            BGSImpactData* pImpactData;
+            BGSImpactData* pimpactData;
             if (ematType != 0 && (pMaterial = BGSMaterialType::GetMaterialFromID(ematType)) != 0 &&
-                (pImpactData = apImpactDataSet->GetImpactData(pMaterial)) != 0) {
+                (pimpactData = apImpactDataSet->GetImpactData(pMaterial)) != 0) {
                 AlignedPoint effectVec;
                 bool bbackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(pd.npResult, *apRefObject->pParentCell->GetHavokWorld());
-                BGSImpactData::CalculateOrientationVector(pImpactData->Data.eOrient, pickDir, contactNormal, bbackface, effectVec);
-                BSTempEffectParticle::Spawn(apRefObject->pParentCell, pImpactData->Data.fEffectDuration, *pImpactData, effectVec, contactPoint);
-                ImpactSoundData soundData = { *pImpactData, contactPoint, 0, 0, 0, true, true, false, 0 };
+                BGSImpactData::CalculateOrientationVector(pimpactData->Data.eOrient, pickDir, contactNormal, bbackface, effectVec);
+                BSTempEffectParticle::Spawn(apRefObject->pParentCell, pimpactData->Data.fEffectDuration, *pimpactData, effectVec, contactPoint);
+                ImpactSoundData soundData = { *pimpactData, contactPoint, 0, 0, 0, true, true, false, 0 };
                 ImpactSoundDebugData debugData;
                 BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
                 bResult = true;
-                BGSTextureSet* pdecalSet = pImpactData->pDecalTextureSet;
+                BGSTextureSet* pdecalSet = pimpactData->pDecalTextureSet;
                 if (pdecalSet) {
                     NiPointer<TESObjectREFR> spCollidee(TESObjectREFR_FindReferenceFor3D(pavObj));
                     if (bGroupOne || (spCollidee && BGSDecalManager::IsValidDecalImpact(spCollidee))) {
@@ -655,27 +655,27 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
                         decalData.pOrigin = contactPoint;
                         decalData.pDirection = contactNormal;
                         decalData.pParentCell = pCell;
-                        decalData.fDecalWidth = BSRandom::Float(pImpactData->DData.Data.fDecalMinWidth, pImpactData->DData.Data.fDecalMaxWidth);
-                        decalData.fDecalHeight = BSRandom::Float(pImpactData->DData.Data.fDecalMinHeight, pImpactData->DData.Data.fDecalMaxHeight);
-                        decalData.fDecalDepth = pImpactData->DData.Data.fDepth;
+                        decalData.fDecalWidth = BSRandom::Float(pimpactData->DData.Data.fDecalMinWidth, pimpactData->DData.Data.fDecalMaxWidth);
+                        decalData.fDecalHeight = BSRandom::Float(pimpactData->DData.Data.fDecalMinHeight, pimpactData->DData.Data.fDecalMaxHeight);
+                        decalData.fDecalDepth = pimpactData->DData.Data.fDepth;
                         decalData.spAVObj = bSkinned ? pavObj : 0;
                         decalData.pTexSet = pdecalSet;
-                        decalData.pTexSet2 = pImpactData->pDecalTextureSet2;
+                        decalData.pTexSet2 = pimpactData->pDecalTextureSet2;
                         CopyRotation(decalData.kProjection, Multiply(randomZRot, decalRot));
-                        if (pImpactData->DData.Data.cFlags & 8)
+                        if (pimpactData->DData.Data.cFlags & 8)
                             decalData.cSubTex = 0xff;
                         else
                             decalData.cSubTex = static_cast<unsigned char>(BSRandom::UnsignedInt(0, 4));
-                        decalData.fParallaxOcclusionScale = pImpactData->DData.Data.fParallaxScale;
-                        decalData.fDecalEpsilon = pImpactData->Data.fAngleThreshold;
-                        decalData.bAlphaBlending = ((pImpactData->DData.Data.cFlags >> 1) & 1) != 0;
-                        decalData.fSpecular = pImpactData->DData.Data.fShininess;
-                        decalData.bAlphaTesting = ((pImpactData->DData.Data.cFlags >> 2) & 1) != 0;
-                        decalData.bMultiplicativeBlending = ((pImpactData->DData.Data.cFlags >> 4) & 1) != 0;
-                        decalData.bParallaxOcclusionShadows = (pImpactData->DData.Data.cFlags & 1) != 0;
-                        decalData.ucParallaxOcclusionMaxPasses = pImpactData->DData.Data.cParallaxPasses;
-                        decalData.fVertexColor = NiColor(ColorByte(pImpactData->DData.Data.iColor, 0) * 0.0039215689f, ColorByte(pImpactData->DData.Data.iColor, 1) * 0.0039215689f,
-                                                         ColorByte(pImpactData->DData.Data.iColor, 2) * 0.0039215689f);
+                        decalData.fParallaxOcclusionScale = pimpactData->DData.Data.fParallaxScale;
+                        decalData.fDecalEpsilon = pimpactData->Data.fAngleThreshold;
+                        decalData.bAlphaBlending = ((pimpactData->DData.Data.cFlags >> 1) & 1) != 0;
+                        decalData.fSpecular = pimpactData->DData.Data.fShininess;
+                        decalData.bAlphaTesting = ((pimpactData->DData.Data.cFlags >> 2) & 1) != 0;
+                        decalData.bMultiplicativeBlending = ((pimpactData->DData.Data.cFlags >> 4) & 1) != 0;
+                        decalData.bParallaxOcclusionShadows = (pimpactData->DData.Data.cFlags & 1) != 0;
+                        decalData.ucParallaxOcclusionMaxPasses = pimpactData->DData.Data.cParallaxPasses;
+                        decalData.fVertexColor = NiColor(ColorByte(pimpactData->DData.Data.iColor, 0) * 0.0039215689f, ColorByte(pimpactData->DData.Data.iColor, 1) * 0.0039215689f,
+                                                         ColorByte(pimpactData->DData.Data.iColor, 2) * 0.0039215689f);
                         BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(decalData, true, 0);
                     }
                 }

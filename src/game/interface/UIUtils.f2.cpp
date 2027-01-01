@@ -52,7 +52,7 @@ inline const ActorValueInfo& QHealth() { return *ActorValue::QInstance().pHEALTH
 float UIUtils::GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectInfo, float aElapsedTime)
 {
     // Share of the player's undamaged health that the effect restores; 0 when it does not heal.
-    float fResult = 0.0f;
+    float hpGainResult = 0.0f;
     if (apEffectInfo && apEffectInfo->pEffectSetting)
     {
         float magnitude = 0.0f;
@@ -63,7 +63,7 @@ float UIUtils::GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectIn
             && duration > 0.0f && !((static_cast<unsigned char>(apEffectInfo->pEffectSetting->iFlags >> 1) & 1u) != 0);   // flag bit 1 clear
         if (apEffectInfo->pEffectSetting->eArchetype == EffectArchetypes::STIMPAK)
         {
-            fResult = magnitude / duration * 0.01f;
+            hpGainResult = magnitude / duration * 0.01f;
         }
         else
         {
@@ -73,9 +73,9 @@ float UIUtils::GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectIn
                 const float maxHealth = QPlayer()->GetActorValue(QHealth())
                     - QPlayer()->GetModifier(AVM_DAMAGE, QHealth());   // 2: damage
                 if (maxHealth != 0.0f)
-                    fResult = magnitude / maxHealth;
+                    hpGainResult = magnitude / maxHealth;
             }
         }
     }
-    return fResult;
+    return hpGainResult;
 }

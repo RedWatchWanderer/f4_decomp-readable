@@ -393,14 +393,14 @@ __int64 __fastcall PassengerInteraction_GetFirstUnoccupiedSeatKeyword(TESObjectR
     NiObjectNET* v3 = arMount->Get3D();
 
     if (v3 != nullptr) {
-        void* extraData = NiObjectNET_GetExtraData(v3, &BSConnectPoint_Parents_TagS);
+        void* pparents = NiObjectNET_GetExtraData(v3, &BSConnectPoint_Parents_TagS);
 
-        if (extraData != nullptr) {
+        if (pparents != nullptr) {
             GetFirstUnoccupiedSeatFunctor functor;
             functor.preturnKeyword = &preturnKeyword;
             functor.arMount = arMount;
 
-            BSTArray_ForEach_lambda_e3bec4de(reinterpret_cast<char*>(extraData) + 0x18, &functor);
+            BSTArray_ForEach_lambda_e3bec4de(reinterpret_cast<char*>(pparents) + 0x18, &functor);
         }
     }
 
@@ -1059,7 +1059,7 @@ unsigned PassengerInteraction_SyncWithMount(PassengerInteraction* request, const
 
 unsigned PassengerInteraction::PassengerInteraction_SyncImpl()
 {
-    unsigned result = 2;
+    unsigned estatus = 2;
     ScenePointer spactor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&subject, &spactor);
     ScenePointer spmount;
@@ -1071,18 +1071,18 @@ unsigned PassengerInteraction::PassengerInteraction_SyncImpl()
             {
                 BSTSmartPointer_SyncQueueObj queued(this);
                 ProcessLists_AddToSyncQueue(BSTSingletonSDMBase_pinstanceS_ProcessLists, &queued);
-                result = 1;
-                queued.Release(result);
+                estatus = 1;
+                queued.Release(estatus);
             }
             else
             {
-                result = PassengerInteraction_SyncWithMount(this, &spactor, &spmount);
+                estatus = PassengerInteraction_SyncWithMount(this, &spactor, &spmount);
             }
         }
         spmount.Release();
         spactor.m_pObject->reference.Release();
     }
-    return result;
+    return estatus;
 }
 }   // namespace ns_PassengerInteraction_SyncImpl
 
@@ -1820,19 +1820,19 @@ struct Visitor
 // the object reference it was given.
 int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** aspInteraction)
 {
-    int32_t result = 1;
+    int32_t interactionResult = 1;
     if (*aspInteraction && (*aspInteraction)->QInteractMethod() == 1 && *aspInteraction)
     {
         void*** w = arFunctor;
         void** slot = *w;
         if ((*aspInteraction)->owner == *slot)
             *slot = NULL;
-        result = **w != NULL;
+        interactionResult = **w != NULL;
     }
     Object* held = *aspInteraction;
     if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
         delete held;
-    return result;
+    return interactionResult;
 }
 }   // namespace ns_PassengerInteraction_lambda_6b1d99af_operator_call
 
@@ -1860,16 +1860,16 @@ struct Param {
 
 int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
 {
-    int result = 1;
+    int interactionResult = 1;
     if (p->pPtr) {
-        if (p->pPtr->QInteractMethod() == result) {
+        if (p->pPtr->QInteractMethod() == interactionResult) {
             Obj* o = p->pPtr;
             if (o) {
                 Inner* in = ctx->arFunctor;
                 if (*(void**)((uint8_t*)o + 0x20) == *in->apSeatKeyword) {
                     *in->bseatAvailable = 0;
                 }
-                result = (*in->bseatAvailable != 0) ? 1 : 0;
+                interactionResult = (*in->bseatAvailable != 0) ? 1 : 0;
             }
         }
     }
@@ -1879,7 +1879,7 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
             delete r;
         }
     }
-    return result;
+    return interactionResult;
 }
 
 // @f4 0x1409c6fb0  game/ai/AIProcess.h:1441
@@ -2771,14 +2771,14 @@ void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectR
     ExtraData* extra = reference->GetExtraData();
     ReadAccess access;
     access.Enter(&extra->lock);
-    ExtraArrayRecord* record = BaseExtraList_GetExtraData(&extra->records, EXTRA_ACTOR_INTERACTION);
+    ExtraArrayRecord* pinteractionExtra = BaseExtraList_GetExtraData(&extra->records, EXTRA_ACTOR_INTERACTION);
     access.Leave();
 
-    if (record)
+    if (pinteractionExtra)
     {
         ExtraArrayVisitor visitor = {arFunctor};
         BSSpinLock_Lock(&ExtraInteraction_Lock, 0);
-        BSTArray_ForEach_lambda_e152ac11(&record->entries, visitor);
+        BSTArray_ForEach_lambda_e152ac11(&pinteractionExtra->entries, visitor);
         ExtraInteraction_Lock.Unlock();
     }
 }
@@ -2873,16 +2873,16 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction(BSTScatterTableKernel* tab
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -3532,16 +3532,16 @@ void BSTScatterTableBase_Rehash_RefrInteraction(layout::BSTScatterTableBase_INTE
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_PassengerInteraction_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_RefrInteraction

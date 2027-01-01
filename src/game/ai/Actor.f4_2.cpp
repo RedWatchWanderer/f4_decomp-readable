@@ -726,61 +726,61 @@ void Actor::InitHavok() {
         break;
     }
 
-    bhkCharacterController *pCharCtrl = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
-    hknpCharacterState::hknpCharacterStateType eOldState = GetCCWantState(*this);
-    if (pCharCtrl) {
-        BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(pCharCtrl->moveFinishSource, moveFinishSink);
-        BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink(pCharCtrl->stateChangeSource, stateChangeSink);
-        eOldState = pCharCtrl->Context.getState();
+    bhkCharacterController *pcon = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
+    hknpCharacterState::hknpCharacterStateType ecachedStateType = GetCCWantState(*this);
+    if (pcon) {
+        BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(pcon->moveFinishSource, moveFinishSink);
+        BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink(pcon->stateChangeSource, stateChangeSink);
+        ecachedStateType = pcon->Context.getState();
     }
 
     TESRace *prace = pRace;
     int edefaultLayer = (prace && prace->HasFlag(18)) ? 0x21 : 8;
 
-    if (!pCharCtrl) {
+    if (!pcon) {
         if (this != TESObjectREFR_pPlayerRefr && bhkCharacterController_bUseCharacterRBS_uValue_str && (!prace || !prace->HasFlag(24)) &&
             this != BSTSingletonSDMBase_pinstanceS_VATS->pTarget) {
             bhkCharRigidBodyControllerCinfo info;
             info.pWorld = pw;
             FillCharacterControllerCInfo(*this, info, bUseCustomCCShapes_uValue_str);
-            pCharCtrl = new bhkCharRigidBodyController(info);
+            pcon = new bhkCharRigidBodyController(info);
         } else {
             bhkCharProxyControllerCinfo info;
             FillCharacterControllerCInfo(*this, info, bUseCustomCCShapes_uValue_str);
-            pCharCtrl = new bhkCharProxyController(info);
+            pcon = new bhkCharProxyController(info);
         }
 
         if (prace && pObjectReference) {
             if (prace->HasFlag(10))
-                pCharCtrl->iFlags |= 0x10004000;
+                pcon->iFlags |= 0x10004000;
             else
-                pCharCtrl->iFlags &= ~0x10004000;
+                pcon->iFlags &= ~0x10004000;
         }
 
-        pCurrentProcess->SetCharController(NiPointer<bhkCharacterController>(pCharCtrl));
-        float fWater = pCell->GetExteriorWaterHeight();
-        pCharCtrl->pUserData = this;
-        pCharCtrl->fWaterHeight = HavokToWorld(fWater);
+        pCurrentProcess->SetCharController(NiPointer<bhkCharacterController>(pcon));
+        float fwaterHeight = pCell->GetExteriorWaterHeight();
+        pcon->pUserData = this;
+        pcon->fWaterHeight = HavokToWorld(fwaterHeight);
         if (Main_iSceneIsComplex)
-            pCharCtrl->iFlags |= 0x100000;
+            pcon->iFlags |= 0x100000;
         else
-            pCharCtrl->iFlags &= ~0x100000;
+            pcon->iFlags &= ~0x100000;
         if (!PowerArmor::QActorInPowerArmor(*this))
-            pCharCtrl->iFlags |= 0x200000;
+            pcon->iFlags |= 0x200000;
 
         hknpCharacterState::hknpCharacterStateType einitialCharacterState = GetCCWantState(*this);
-        pCharCtrl->eWantState = einitialCharacterState;
-        pCharCtrl->SetTrueState(einitialCharacterState);
+        pcon->eWantState = einitialCharacterState;
+        pcon->SetTrueState(einitialCharacterState);
 
         if (!QMovable()) {
             WorldLock kLock(pw);
-            pCharCtrl->SetImmobile(true);
-            pCharCtrl->SetLinearVelocity(NiPoint3_ZERO);
-            pCharCtrl->SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
+            pcon->SetImmobile(true);
+            pcon->SetLinearVelocity(NiPoint3_ZERO);
+            pcon->SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
         }
 
         if (ShouldSwimAtSurface())
-            pCharCtrl->iFlags |= 0x80000000;
+            pcon->iFlags |= 0x80000000;
     }
 
     if (TESObjectREFR::Get3D())
@@ -814,7 +814,7 @@ void Actor::InitHavok() {
         pPoseBound->AddToWorld(pw);
         WorldLock kLock(pw);
         pPoseBound->SetCollisionFilterInfo(
-            CFilter(((unsigned int)pCharCtrl->GetCollisionFilterInfo().usSystemGroup << 16) | 8));
+            CFilter(((unsigned int)pcon->GetCollisionFilterInfo().usSystemGroup << 16) | 8));
         hkTransformf poseBoundTransf;
         pPoseBound->GetTransform(poseBoundTransf);
         poseBoundTransf.m_col0.m_quad = g_vectorfConstants_29_m128_f32_0.m_quad;
@@ -823,7 +823,7 @@ void Actor::InitHavok() {
         pPoseBound->SetTransform(poseBoundTransf);
     }
 
-    NiAVObject *pOldNiObj = pCharCtrl->m_pkSceneObject;
+    NiAVObject *pOldNiObj = pcon->m_pkSceneObject;
     bool bShouldRagdoll = ShouldBeRagdolled();
     BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
     if (bShouldRagdoll && pCurrentProcess && pCurrentProcess->GetRagdollPenetrationUtil(spragdollPenUtil)) {
@@ -836,16 +836,16 @@ void Actor::InitHavok() {
 
     bool bIsDead = IsDead(true);
     if (pOldNiObj != pav)
-        pCharCtrl->SetNiObject(pav);
+        pcon->SetNiObject(pav);
 
     Update3DPosition(false);
 
     if ((uiActorStateFlags & 0xc0000) != 0) {
-        AIProcess *pProc = pCurrentProcess;
-        if (pProc) {
-            NiPointer<TESObjectREFR> spcurrfur(GetCurrentFurniture(pProc));
-            unsigned int uiMarker = AIProcess_GetOccupiedFurnitureMarkerID(pProc);
-            pProc->SetupCharacterControllerForSitSleep(*this, spcurrfur, uiMarker);
+        AIProcess *pprocess = pCurrentProcess;
+        if (pprocess) {
+            NiPointer<TESObjectREFR> spcurrfur(GetCurrentFurniture(pprocess));
+            unsigned int uiMarker = AIProcess_GetOccupiedFurnitureMarkerID(pprocess);
+            pprocess->SetupCharacterControllerForSitSleep(*this, spcurrfur, uiMarker);
         }
     }
 
@@ -856,7 +856,7 @@ void Actor::InitHavok() {
         int motionPropId = bShouldRagdoll ? 1 : 2;
         bhkCharacterController *pCC2 = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
         unsigned int defaultActorGroup = (pCC2 ? pCC2->GetCollisionFilterInfo() : CFilter(0)).usSystemGroup;
-        pCharCtrl->SetCollisionGroup(defaultActorGroup);
+        pcon->SetCollisionGroup(defaultActorGroup);
         hkVector4f initialVel;
         initialVel.set(0.0f, 0.0f, HavokToWorld(-1.0f), 0.0f);
         bool ragdollWithNoInitialPose =
@@ -913,14 +913,14 @@ void Actor::InitHavok() {
     if (pLoadedData)
         pLoadedData->iFlags |= 1;
 
-    BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(pCharCtrl->moveFinishSource, moveFinishSink);
-    BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(pCharCtrl->stateChangeSource, stateChangeSink);
-    hknpCharacterState::hknpCharacterStateType eNewState = pCharCtrl->Context.getState();
-    if (eOldState != hknpCharacterState::HK_CHARACTER_INVALID && eOldState != eNewState) {
+    BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(pcon->moveFinishSource, moveFinishSink);
+    BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(pcon->stateChangeSource, stateChangeSink);
+    hknpCharacterState::hknpCharacterStateType ecurrentState = pcon->Context.getState();
+    if (ecachedStateType != hknpCharacterState::HK_CHARACTER_INVALID && ecachedStateType != ecurrentState) {
         bhkCharacterStateChangeEvent stateChange;
-        stateChange.eFromState = eOldState;
-        stateChange.eToState = eNewState;
-        BSTEventSource_bhkCharacterStateChangeEvent_Notify(pCharCtrl->stateChangeSource, stateChange);
+        stateChange.eFromState = ecachedStateType;
+        stateChange.eToState = ecurrentState;
+        BSTEventSource_bhkCharacterStateChangeEvent_Notify(pcon->stateChangeSource, stateChange);
     }
 
     pCurrentProcess->RefreshClothExtraDataCache(*this);
@@ -2350,16 +2350,16 @@ void Actor::UpdateAnimationMovement(float afDelta)
 {
     const bool bCanMove = !IsDead(true) && kActorState.GetSitSleepState() != SIT_SLEEP_WANT_TO_SIT &&
                           (kActorState.GetKnockState() == KNOCK_STATE_NORMAL || kActorState.GetKnockState() == KNOCK_STATE_DOWN) && kActorState.DoGetSitSleepState() != 7;
-    float fDelta = appTimer_fDelta;
+    float fdeltaTime = appTimer_fDelta;
     VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
     if (pVATS->eMode == 1 && this == pVATS->spVATSTarget)
-        fDelta *= pVATS->GetUpdateMult(this);
+        fdeltaTime *= pVATS->GetUpdateMult(this);
     if (bCanMove && GetProcessLevel() == PROCESS_TYPE_HIGH)
     {
         bhkCharacterController* pcon = pCurrentProcess->AIProcess_GetCharController();
         if (pcon && pcon->fLODDistance >= 0.0f &&
             !(pcon->fLODDistance > (pRace->Data_eRaceSize == 3 ? fAIMaxLargeCreatureHeadTrackDistance_uValue_str : fAIMaxHeadTrackDistanceFromPC_uValue_str)))
-            UpdateMovement(fDelta, false);
+            UpdateMovement(fdeltaTime, false);
         else if (pCurrentProcess->GetLookAt())
             pCurrentProcess->DisableLookAt(this);
     }
@@ -2908,7 +2908,7 @@ private:
 bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* apIdleData, const NiPoint3& arTargetLocation,
                                                     const NiPoint3& arTargetOrient)
 {
-    bool success = false;
+    bool bret = false;
     if (spMovementController.HasValue() && apIdleData) {
         IMovementInterface* movementInterface = spMovementController->GetInterface(IMovementSetTweener_TypeString);
         if (IMovementSetTweener* tweener = static_cast<IMovementSetTweener*>(movementInterface)) {
@@ -2919,10 +2919,10 @@ bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* ap
             MovementCorrection correction;
             correction.SetupCorrectionTargetPosVelAndIdle(*apIdleData, arTargetLocation, arTargetOrient, idleEndVel,
                                                          idleEndRotSpeed);
-            success = tweener->SetTweenerData(correction);
+            bret = tweener->SetTweenerData(correction);
         }
     }
-    return success;
+    return bret;
 }
 }   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_IdleResultMovementData
 
@@ -3110,14 +3110,14 @@ void Actor::UnequipArmorFromSlot(BIPED_OBJECT aeBipedObject, bool aMarkAsReequip
 {
     BSTSmartPointer<BipedAnim> spBiped = GetBiped();
     if (spBiped) {
-        BIPOBJECT* pBipObj = &spBiped->object[aeBipedObject];
-        if (pBipObj) {
-            TESBoundObject* pObj = pBipObj->item.pObject;
+        BIPOBJECT* pbip = &spBiped->object[aeBipedObject];
+        if (pbip) {
+            TESBoundObject* pObj = pbip->item.pObject;
             if (pObj) {
                 if (aMarkAsReequippable) {
                     BGSInventoryItem::FindEquippedStackFunctor findEquippedStack;
                     BGSInventoryItem::SetFlagFunctor setShouldEquip(4, true);
-                    if (pBipObj->item.pObject->IsBoundObject()) {
+                    if (pbip->item.pObject->IsBoundObject()) {
                         FindAndWriteStackDataForInventoryItem(
                             pObj,
                             findEquippedStack,
@@ -3128,7 +3128,7 @@ void Actor::UnequipArmorFromSlot(BIPED_OBJECT aeBipedObject, bool aMarkAsReequip
                 }
                 BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(
                     this,
-                    pBipObj->item,
+                    pbip->item,
                     0,
                     nullptr,
                     0xFFFFFFFFu,

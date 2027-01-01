@@ -235,12 +235,12 @@ struct BSTArray_MovementMessageWarpToLocation
 
 void BSTArray_ConstructItems_MovementMessageWarpToLocation(BSTArray_MovementMessageWarpToLocation* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-    Entry50* entry = &owner->pBuffer[aiStartIndex];
+    Entry50* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (entry)
-            MovementMessageWarpToLocation_ctor_BSPathingLocation(entry, aP0, aP1);
-        ++entry;
+        if (ploc)
+            MovementMessageWarpToLocation_ctor_BSPathingLocation(ploc, aP0, aP1);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_MovementMessageWarpToLocation
@@ -674,12 +674,12 @@ struct MovementMessageWarpToLocationArray : BSTArrayHeapAllocator, BSTArrayBase 
 // Default-constructs count items from start, in place (placement new: the address is tested for null first).
 void MovementMessageWarpToLocationArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    MovementMessageWarpToLocation* item = &static_cast<MovementMessageWarpToLocation*>(data)[aiStartIndex];
+    MovementMessageWarpToLocation* ploc = &static_cast<MovementMessageWarpToLocation*>(data)[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; i++) {
-        if (item) {
-            item->MovementMessageWarpToLocation_ctor();
+        if (ploc) {
+            ploc->MovementMessageWarpToLocation_ctor();
         }
-        ++item;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation

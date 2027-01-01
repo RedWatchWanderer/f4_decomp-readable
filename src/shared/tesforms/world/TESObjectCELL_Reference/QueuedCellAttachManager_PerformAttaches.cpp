@@ -310,7 +310,7 @@ public:
 
 void QueuedCellAttachManager::PerformAttaches(void (*apPerformAttachFunc)(TESObjectREFR&, NiNode*, bool))
 {
-    bool bHadWork = false; // Q14: holds whether the swapped queue had work, kept for the bytes (the PDB lists no such local)
+    bool hasAttachesToProcess = false; // Q14: holds whether the swapped queue had work, kept for the bytes (the PDB lists no such local)
     do
     {
         BSTArray<std::unique_ptr<QueuedNodeAttaches>, BSTArrayHeapAllocator> localQueue;
@@ -353,12 +353,12 @@ void QueuedCellAttachManager::PerformAttaches(void (*apPerformAttachFunc)(TESObj
             pKernel->uiLastFree = pKernel->uiSize;
         }
 
-        bHadWork = localQueue.size != 0;
+        hasAttachesToProcess = localQueue.size != 0;
 
         for (auto& queuedNode : localQueue)
         {
             queuedNode->pAttachFunc = apPerformAttachFunc;
             queuedNode->PerformAttaches();
         }
-    } while (bHadWork);
+    } while (hasAttachesToProcess);
 }

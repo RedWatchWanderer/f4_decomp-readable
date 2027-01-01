@@ -370,19 +370,19 @@ bool bhkRagdollPenetrationUtil::Initialize(NiAVObject *apRoot, int aiGroup) {
   RagdollSystemCollector collector = {systemA, rootA};
   BSVisit_TraverseScenegraphNPCollision_lambda_831599da(apRoot, collector);
   ConstrainedSystemArena newSystemA;
-  const bool bNoSystems = systemA.empty();
+  const bool bragdollFail = systemA.empty();
   RootArena::const_iterator root = rootA.begin();
   for (RagdollSystemArena::const_iterator system = systemA.begin();
        system != systemA.end(); ++system, ++root) {
-    ConstrainedSystem *pNewSystem = new ConstrainedSystem;
-    pNewSystem->pRoot3d = *root;
-    pNewSystem->spRagdollSystem = *system;
-    newSystemA.push_back(pNewSystem);
+    ConstrainedSystem *pconstrainedSystem = new ConstrainedSystem;
+    pconstrainedSystem->pRoot3d = *root;
+    pconstrainedSystem->spRagdollSystem = *system;
+    newSystemA.push_back(pconstrainedSystem);
     hkaNpRagdollPenetrationDetector::Setup setup;
     setup.m_ragdollSkeleton = (*system)->GetSkeleton();
     setup.m_raycastInterface = this;
-    pNewSystem->pDetectionUtil = new hkaNpRagdollPenetrationDetector(setup);
-    pNewSystem->pDetectionUtil->resetBoneStates();
+    pconstrainedSystem->pDetectionUtil = new hkaNpRagdollPenetrationDetector(setup);
+    pconstrainedSystem->pDetectionUtil->resetBoneStates();
     DetectionTimer.Start(bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec.uValue.f * 1000.0f);
   }
   for (unsigned i = 0; i < ActiveSystems.QSize(); ++i) {
@@ -391,8 +391,8 @@ bool bhkRagdollPenetrationUtil::Initialize(NiAVObject *apRoot, int aiGroup) {
       delete pSystems[i];
   }
   newSystemA.CopyTo(ActiveSystems);
-  const bool bInitialized = ActiveSystems.QSize() != 0;
-  bAttemptToInitializeNextUpdate = !bInitialized && bNoSystems;
+  const bool bsystemsExist = ActiveSystems.QSize() != 0;
+  bAttemptToInitializeNextUpdate = !bsystemsExist && bragdollFail;
   if (bAttemptToInitializeNextUpdate) {
     if (++uiInitAttempts > 5) {
       bAttemptToInitializeNextUpdate = false;
@@ -403,7 +403,7 @@ bool bhkRagdollPenetrationUtil::Initialize(NiAVObject *apRoot, int aiGroup) {
   }
   for (unsigned i = 0; i < ActiveSystems.QSize(); ++i)
     ActiveSystems[i]->ClearRagdollBodyCollideFlags();
-  return bInitialized;
+  return bsystemsExist;
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_Initialize
 
@@ -711,9 +711,9 @@ public:
 void bhkRagdollPenetrationUtil::Clear()
 {
     MemoryContextScope context(0x38);
-    for (uint32_t i = 0; i < ActiveSystems.GetSize(); ++i)
+    for (uint32_t ui = 0; ui < ActiveSystems.GetSize(); ++ui)
     {
-        delete ActiveSystems[i];
+        delete ActiveSystems[ui];
     }
     ActiveSystems.Clear();
     DetectionTimer.Reset();

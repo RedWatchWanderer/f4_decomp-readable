@@ -77,14 +77,14 @@ template <> void bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations() {
   int iroots = 0;
   if (iNonRootsOnQueue > 0) {
     int iFreed = 0;
-    for (hkBlockStreamBase::Block *pBlock = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next(pBlockQueue); pBlock;
-         pBlock = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next(pBlockQueue)) {
-      if (pBlock >= pRootBlocks && pBlock < pRootBlocks + 2048) {
-        pBlock->m_next = proots;
+    for (hkBlockStreamBase::Block *pblock = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next(pBlockQueue); pblock;
+         pblock = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next(pBlockQueue)) {
+      if (pblock >= pRootBlocks && pblock < pRootBlocks + 2048) {
+        pblock->m_next = proots;
         ++iroots;
-        proots = pBlock;
+        proots = pblock;
       } else {
-        hkMemoryRouter_alignedFree(hkMemoryRouter::getInstance().heap(), pBlock);
+        hkMemoryRouter_alignedFree(hkMemoryRouter::getInstance().heap(), pblock);
         ++iFreed;
       }
     }
@@ -97,15 +97,15 @@ template <> void bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations() {
     }
   }
   if (iroots) {
-    hkBlockStreamBase::Block **ppLink = &proots;
-    hkBlockStreamBase::Block *pBlock = proots;
+    hkBlockStreamBase::Block **pproots = &proots;
+    hkBlockStreamBase::Block *pcurr = proots;
     do {
-      hkBlockStreamBase::Block *pNext = pBlock->m_next;
-      if (BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_TryAdd(pBlockQueue, pBlock))
-        *ppLink = pNext;
+      hkBlockStreamBase::Block *pNext = pcurr->m_next;
+      if (BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_TryAdd(pBlockQueue, pcurr))
+        *pproots = pNext;
       else
-        ppLink = &pBlock->m_next;
-      pBlock = pNext;
+        pproots = &pcurr->m_next;
+      pcurr = pNext;
     } while (--iroots);
     if (proots) {
       BSNonReentrantAutoLock lock(FreeRootBlocksProtect);
@@ -118,14 +118,14 @@ template <> void bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations() {
     }
   } else if (pFreeRootBlocks) {
     BSNonReentrantAutoLock lock(FreeRootBlocksProtect);
-    hkBlockStreamBase::Block *pBlock = pFreeRootBlocks;
-    bool bAdded = true;
-    while (pBlock && bAdded) {
-      hkBlockStreamBase::Block *pNext = pBlock->m_next;
-      bAdded = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_TryAdd(pBlockQueue, pBlock);
-      if (bAdded == true)
-        pBlock = pNext;
+    hkBlockStreamBase::Block *pcurr = pFreeRootBlocks;
+    bool badded = true;
+    while (pcurr && badded) {
+      hkBlockStreamBase::Block *pNext = pcurr->m_next;
+      badded = BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_TryAdd(pBlockQueue, pcurr);
+      if (badded == true)
+        pcurr = pNext;
     }
-    pFreeRootBlocks = pBlock;
+    pFreeRootBlocks = pcurr;
   }
 }

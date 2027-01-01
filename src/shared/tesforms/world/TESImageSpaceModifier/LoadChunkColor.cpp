@@ -154,10 +154,10 @@ NiColorInterpolator* LoadChunkColor(TESFile* apFile, unsigned int& auiSize, bool
         NiColorKey* pkKeys = new NiColorKey[auiSize];
         memcpy_s(pkKeys, auiSize * sizeof(NiColorKey), scrap.pPtr, auiSize * sizeof(NiColorKey));
 
-        NiColorData* pkData = new NiColorData();
-        pkData->ReplaceAnim(pkKeys, auiSize, NiAnimationKey::COLOR_KEY);
+        NiColorData* pdata = new NiColorData();
+        pdata->ReplaceAnim(pkKeys, auiSize, NiAnimationKey::COLOR_KEY);
 
-        pkResult = new NiColorInterpolator(pkData);
+        pkResult = new NiColorInterpolator(pdata);
     }
 
     return pkResult;

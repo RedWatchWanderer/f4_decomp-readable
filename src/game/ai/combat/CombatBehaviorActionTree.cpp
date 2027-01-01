@@ -2644,8 +2644,8 @@ PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(void* ob
 void CombatStaticBlackboard_dtor_CombatBehaviorEquipContext(void* object) {
     PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(object);
     if (children->base.size != 0) {
-        for (uint32_t index = 0; index < children->base.size; ++index) {
-            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
+        for (uint32_t i = 0; i < children->base.size; ++i) {
+            ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
             pmember->Slot4(static_cast<char*>(object) + pmember->offset);
         }
     }
@@ -4126,10 +4126,10 @@ public:
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::Exit(CombatBehaviorThread* apThread) const
 {
-    CombatBehaviorThread::ObjectPtr contextPtr;
-    apThread->Stack.Pop(contextPtr);
+    CombatBehaviorThread::ObjectPtr ppreviousContextPtr;
+    apThread->Stack.Pop(ppreviousContextPtr);
     apThread->Stack.Deallocate<CombatBehaviorEquipContext>();
-    apThread->ContextPtr = contextPtr;
+    apThread->ContextPtr = ppreviousContextPtr;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Exit
 

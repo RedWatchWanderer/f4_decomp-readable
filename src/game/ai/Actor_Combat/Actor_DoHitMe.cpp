@@ -872,9 +872,9 @@ void Actor::DoHitMe(const HitData& arData)
 
             if (pexplosion) {
                 const BSTArray<Explosion::ExplodedLimb>* plimbs = pexplosion->GetAffectedLimbArray(this);
-                const float fadjustedDamage = (this == TESObjectREFR_pPlayerRefr || (spaggressor && spaggressor == TESObjectREFR_pPlayerRefr)) ?
+                const float flimbDamage = (this == TESObjectREFR_pPlayerRefr || (spaggressor && spaggressor == TESObjectREFR_pPlayerRefr)) ?
                     DifficultyLevelAdjustHealthModifier(fhealthDamage) : fhealthDamage;
-                if (pbodyPartData && plimbs && fadjustedDamage > 0.0f) {
+                if (pbodyPartData && plimbs && flimbDamage > 0.0f) {
                     bool bknockedDown = false;
                     for (const Explosion::ExplodedLimb& limb : *plimbs) {
                         pbodyPart = pbodyPartData->GetBodyPart(limb.limb);
@@ -884,7 +884,7 @@ void Actor::DoHitMe(const HitData& arData)
                         const unsigned char uchealthPercent = pbodyPart->Data_cHealthPercent;
                         const float fmaxHealth = QPermanentActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().health);
                         const float flimbHealth = fmaxHealth * (uchealthPercent * 0.01f);
-                        float fconditionPercent = fadjustedDamage / flimbHealth * 100.0f;
+                        float fconditionPercent = flimbDamage / flimbHealth * 100.0f;
                         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyIncomingLimbDamage, this, &aggressorInstance, &weaponInstance, &fconditionPercent);
                         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyOutgoingLimbDamage, spaggressor, &thisInstance, &weaponInstance, &fconditionPercent);
                         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyExplosionLimbDamage, spaggressor, &thisInstance, &fconditionPercent);
@@ -918,13 +918,13 @@ void Actor::DoHitMe(const HitData& arData)
                         float fdamage = arData.fTargetedLimbDamage;
                         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyIncomingLimbDamage, this, &aggressorInstance, &weaponInstance, &fdamage);
                         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyOutgoingLimbDamage, spaggressor, &thisInstance, &weaponInstance, &fdamage);
-                        const bool bwasKnockedDown = IsKnockedDown();
+                        const bool bprevKnockedDown = IsKnockedDown();
                         ModActorValue(DamageModifier, *plimbCondition, -fdamage, spaggressor);
                         // Q14: whether this hit took the limb from intact to crippled, kept as a named flag
                         const bool bcrippled = fpreviousCondition > 0.0f && GetActorValue(*plimbCondition) <= 0.0f;
                         if (!bkilled && bcrippled &&
                             QActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().limbInjuryInhibitor) == 0.0f) {
-                            if (!bwasKnockedDown && IsKnockedDown()) {
+                            if (!bprevKnockedDown && IsKnockedDown()) {
                                 TESActionData action(ActionInput::Normal, this, ActionLegsCritical_pForm, 0, 0.0f);
                                 action.DoIt();
                             } else if (CanMove()) {
@@ -967,10 +967,10 @@ void Actor::DoHitMe(const HitData& arData)
                             Recoil(true);
                         } else if (static_cast<float>(arData.eStagger) > 0.0f || (spaggressor && spaggressor == TESObjectREFR_pPlayerRefr)) {
                             BGSAction* paction;
-                            bool blarge = (this == TESObjectREFR_pPlayerRefr && bPlayerAlwaysStaggered_uValue_str) || arData.GetFlag(15) || arData.GetFlag(0) || (arData.Weapon.GetObject() && unsigned(static_cast<signed char>(arData.Weapon.GetObject()->attackType) + 1) > 7);
-                            if (!blarge)
-                                blarge = BSRandom::PercentChance(iStaggerAttackChance_uValue_str);
-                            if (blarge && static_cast<float>(arData.eStagger) > 0.0f)
+                            bool bstagger = (this == TESObjectREFR_pPlayerRefr && bPlayerAlwaysStaggered_uValue_str) || arData.GetFlag(15) || arData.GetFlag(0) || (arData.Weapon.GetObject() && unsigned(static_cast<signed char>(arData.Weapon.GetObject()->attackType) + 1) > 7);
+                            if (!bstagger)
+                                bstagger = BSRandom::PercentChance(iStaggerAttackChance_uValue_str);
+                            if (bstagger && static_cast<float>(arData.eStagger) > 0.0f)
                                 paction = reinterpret_cast<BGSAction*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetObject(0x218));
                             else
                                 paction = StumbleStartAction_pForm;
@@ -1042,9 +1042,9 @@ void Actor::DoHitMe(const HitData& arData)
             if (!spsourceRef && spaggressor && !arData.GetFlag(15) && !IsDead(false))
                 spaggressor->Recoil(false);
             if (QActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().actionPoints) > 0.0f) {
-                const float fdrain = CombatFormulas::CalcBlockActionPointsDrain(arData);
-                if (fdrain > 0.0f)
-                    DamageActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().actionPoints, fdrain);
+                const float fvalueDrain = CombatFormulas::CalcBlockActionPointsDrain(arData);
+                if (fvalueDrain > 0.0f)
+                    DamageActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().actionPoints, fvalueDrain);
             }
             if (this == pPlayer_2) {
                 if (!BSTSingletonSDMBase_pinstanceS_VATS->mode)
@@ -1081,15 +1081,15 @@ void Actor::DoHitMe(const HitData& arData)
                     BGSBodyPartData* pbodyPartData = GetBodyPartData();
                     if (p3d && pbodyPartData) {
                         BGSBodyPart* pbodyPart = pbodyPartData->GetBodyPart(arData.eDamageLimb);
-                        NiAVObject* pcontact;
+                        NiAVObject* pclosestBone;
                         if (!pbodyPart) {
                             hkSphere hitSphere;
                             hitSphere.center = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&arData.ImpactData.kLocation.x), vBS2HkScaleSC_Actor_Combat),
                                 DirectX::g_XMMask3);
                             hitSphere.radius = fBS2HkScaleSC_Actor_Combat * 20.0f;
-                            pcontact = TESHavokUtilities::GetClosestBipedAVObject(p3d, hitSphere, false);
+                            pclosestBone = TESHavokUtilities::GetClosestBipedAVObject(p3d, hitSphere, false);
                         } else {
-                            pcontact = BSUtilities::GetObjectByName(p3d, pbodyPart->NodeName, true, true);
+                            pclosestBone = BSUtilities::GetObjectByName(p3d, pbodyPart->NodeName, true, true);
                         }
                         for (unsigned ui = 0; ui < 26; ++ui) {
                             pbodyPart = pbodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(ui));
@@ -1102,10 +1102,10 @@ void Actor::DoHitMe(const HitData& arData)
                             NiAVObject* pend = BSUtilities::GetObjectByName(p3d, chain.ChainEnd, true, true);
                             if (!pstart || !pend || pstart == pend)
                                 continue;
-                            bool bwithinChain = false;
-                            for (NiAVObject* pnode = pcontact; pnode && pnode != p3d && !bwithinChain; pnode = pnode->parent)
-                                bwithinChain = (pnode == pstart);
-                            if (!bwithinChain)
+                            bool bhitBoneChildOfChain = false;
+                            for (NiAVObject* piter = pclosestBone; piter && piter != p3d && !bhitBoneChildOfChain; piter = piter->parent)
+                                bhitBoneChildOfChain = (piter == pstart);
+                            if (!bhitBoneChildOfChain)
                                 continue;
 
                             if (!(S30_Actor_Combat & 1)) {
@@ -1125,25 +1125,25 @@ void Actor::DoHitMe(const HitData& arData)
 
                             const NiPoint3 right = midChainRot * rightWS;
                             const NiPoint3 lateral = CrossProduct(chainDir, right);
-                            const NiPoint3 vertical = CrossProduct(chainDir, lateral);
+                            const NiPoint3 rightAxisWS = CrossProduct(chainDir, lateral);
                             const NiPoint3 twist = CrossProduct(chainDir, arData.ImpactData.kNormal);
                             NiPoint3 chainStartToContactDir = arData.ImpactData.kLocation - AlignedPoint3A(pstart->worldPosition);
                             chainStartToContactDir.Unitize();
-                            float fweight = chainStartToContactDir.Dot(chainDir);
-                            if (fweight > 1.0f)
-                                fweight = 1.0f;
-                            else if (fweight < 0.0f)
-                                fweight = 0.0f;
+                            float fchainProj = chainStartToContactDir.Dot(chainDir);
+                            if (fchainProj > 1.0f)
+                                fchainProj = 1.0f;
+                            else if (fchainProj < 0.0f)
+                                fchainProj = 0.0f;
 
-                            const NiPoint3 closest = pstart->worldPosition + chainOffset * fweight;
+                            const NiPoint3 closestPointOnChain = pstart->worldPosition + chainOffset * fchainProj;
                             const float flateral = AlignedDot(arData.ImpactData.kNormal, AlignedPoint3A(lateral));
-                            SetGraphVariable(chain.VariableX, flateral * -90.0f * fweight);
-                            const float fvertical = AlignedDot(arData.ImpactData.kNormal, AlignedPoint3A(vertical));
-                            SetGraphVariable(chain.VariableY, fvertical * -90.0f * fweight);
-                            NiPoint3 closestDir = arData.ImpactData.kLocation - AlignedPoint3A(closest);
+                            SetGraphVariable(chain.VariableX, flateral * -90.0f * fchainProj);
+                            const float fvertical = AlignedDot(arData.ImpactData.kNormal, AlignedPoint3A(rightAxisWS));
+                            SetGraphVariable(chain.VariableY, fvertical * -90.0f * fchainProj);
+                            NiPoint3 closestDir = arData.ImpactData.kLocation - AlignedPoint3A(closestPointOnChain);
                             closestDir.Unitize();
-                            const float ftwist = closestDir * twist;
-                            SetGraphVariable(chain.VariableZ, ftwist * -90.0f * fweight);
+                            const float fprojZ = closestDir * twist;
+                            SetGraphVariable(chain.VariableZ, fprojZ * -90.0f * fchainProj);
                             pprocess->SetHitReactionTimer(fHitReactionTimer_uValue_str);
                         }
                     }

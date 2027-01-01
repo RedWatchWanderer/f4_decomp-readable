@@ -1140,7 +1140,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             }
         }
 
-        bool bDestLoaded = false;
+        bool ballLoaded = false;
         if (spfastTravel)
         {
             if (localTargetLoc.bAllowAutoSave && bSaveOnTravel_uValue_str && GetDifficultyLevel() != DifficultyLevelUnknown6)
@@ -1180,9 +1180,9 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             if (pcenterCell)
             {
                 if (pcenterCell->GetInterior())
-                    bDestLoaded = tes_2->IsCellLoaded(pcenterCell, false);
+                    ballLoaded = tes_2->IsCellLoaded(pcenterCell, false);
                 else
-                    bDestLoaded = tes_2->AllCellsInGridLoaded(pcenterCell->GetWorldSpace(), pcenterCell->GetDataX(), pcenterCell->GetDataY());
+                    ballLoaded = tes_2->AllCellsInGridLoaded(pcenterCell->GetWorldSpace(), pcenterCell->GetDataX(), pcenterCell->GetDataY());
             }
         }
         else if (localTargetLoc.pWorld)
@@ -1195,16 +1195,16 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             ploadlocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
             TESObjectCELL* pCell = localTargetLoc.pWorld->GetCellFromWorldCoord(localTargetLoc.Location);
             if (pCell)
-                bDestLoaded = tes_2->AllCellsInGridLoaded(pCell->GetWorldSpace(), pCell->GetDataX(), pCell->GetDataY());
+                ballLoaded = tes_2->AllCellsInGridLoaded(pCell->GetWorldSpace(), pCell->GetDataX(), pCell->GetDataY());
         }
         else if (localTargetLoc.pInterior)
         {
             ploadlocation = localTargetLoc.pInterior->GetLocation();
-            bDestLoaded = true;
+            ballLoaded = true;
         }
 
-        tes_2->ShowLoadingMenu(ploadlocation, bDestLoaded, false);
-        if (bShouldFreeReleasedObjects && !bDestLoaded && !(GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0))
+        tes_2->ShowLoadingMenu(ploadlocation, ballLoaded, false);
+        if (bShouldFreeReleasedObjects && !ballLoaded && !(GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0))
             tes_2->ClearAllCells(true, false);
         GetStoryTellerInstance().RunStartUpQuests();
         PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::PRE_POSITION_PLAYER, belevator));
@@ -1489,59 +1489,59 @@ inline bool IsInScene(BGSSynchronizedAnimationManager *mgr,
 // src: PC_PDB_2019 0x140e9c730
 bool PlayerCharacter::CanFastTravel(unsigned auiMarkerID,
                                     BSString &arFailureMessage) {
-  bool allowed = true;
-  bool passenger = Actor_IsPassengerOnMount(this);
-  if (!passenger && ProcessLists_AreHostileActorsNear(BSTSingletonSDMBase_pinstanceS_ProcessLists, 0)) {
+  bool ballowTravel = true;
+  bool bpassenger = Actor_IsPassengerOnMount(this);
+  if (!bpassenger && ProcessLists_AreHostileActorsNear(BSTSingletonSDMBase_pinstanceS_ProcessLists, 0)) {
     arFailureMessage.Set(sNoFastTravelHostileActorsNear_uValue_str);
-    allowed = false;
+    ballowTravel = false;
   } else if (ProcessLists_IsActorTargetingREFinPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, PTYPE_ALARM, false)) {
     arFailureMessage.Set(sNoFastTravelAlarm_uValue_str);
-    allowed = false;
+    ballowTravel = false;
   } else if (IsTakingHealthDamageFromActiveEffect()) {
     arFailureMessage.Set(sFastTravelNoTravelHealthDamage_uValue_str);
-    allowed = false;
+    ballowTravel = false;
   } else if (!BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 4)) {
     arFailureMessage.Set(sNoFastTravelScriptBlock_uValue_str);
-    allowed = false;
+    ballowTravel = false;
   } else if ((!FastTravelSkipEncumberanceTest_DO_pForm ||
               actorValues.GetActorValue(*FastTravelSkipEncumberanceTest_DO_pForm) == 0.f) &&
              Actor_IsOverEncumbered(pPlayer_2)) {
     arFailureMessage.Set(sNoFastTravelOverencumbered_uValue_str);
-    allowed = false;
-  } else if (!passenger && Actor_IsJumping(this)) {
+    ballowTravel = false;
+  } else if (!bpassenger && Actor_IsJumping(this)) {
     arFailureMessage.Set(sNoFastTravelInAir_uValue_str);
-    allowed = false;
+    ballowTravel = false;
   } else if (Actor_IsKnockedOut(this) || IsRestrained() ||
              IsInScene(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, *this) || (travelFlags & 2)) {
     arFailureMessage.Set(sNoFastTravelDefault_uValue_str);
-    allowed = false;
+    ballowTravel = false;
   } else {
-    if (passenger) {
+    if (bpassenger) {
       BSTSmartPointer_RefrInteraction spint;
       if (TESObjectREFR_GetInteraction(this, &spint) && spint.pPtr->QInteractMethod() == 1) {
         NiPointer<Actor> spmount;
         if (RefrInteraction_GetTargetAsActor(spint.pPtr, &spmount) &&
             !spmount->keywords.HasKeyword(PassengerMountCanFastTravel_DO_pForm, 0)) {
           arFailureMessage.Set(sNoFastTravelDefault_uValue_str);
-          allowed = false;
+          ballowTravel = false;
         }
       }
     }
-    if (allowed) {
+    if (ballowTravel) {
       TESObjectCELL *pcurrCell = pParentCell;
       TESWorldSpace *pcurrWorld = TESObjectREFR_GetWorldSpace(this);
       if ((pcurrCell && TESObjectCELL_CantTravelFrom(pcurrCell)) || (pcurrWorld && TESWorldSpace_CantTravelFrom(pcurrWorld))) {
         arFailureMessage.Set(sNoFastTravelCell_uValue_str);
-        allowed = false;
+        ballowTravel = false;
       } else if (auiMarkerID != ~0u && Actor_IsOnMount(this) &&
                  !GetCanTravelToDestByFlyingMount(
                      BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map.GetTravelLocationRefr(auiMarkerID))) {
         arFailureMessage.Set(sNoFastTravelVertibirdExterior_uValue_str);
-        allowed = false;
+        ballowTravel = false;
       }
     }
   }
-  return allowed;
+  return ballowTravel;
 }
 }   // namespace ns_PlayerCharacter_CanFastTravel
 
@@ -1805,15 +1805,15 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
         !IsSprinting(this) && !ThirdPersonState_bSkipDialogueCamera && !Actor_IsOnMovingObject(this, false)) {
 
         bool thirdPerson = BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState ? BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState->uiID >= 8 : false;
-        BGSScene* scene = PlayerCharacter_QSceneAllowsDialogueCamera(this);
-        if (scene && !scene->HasFlag(9)) {
-            BGSScene* source = scene->pTemplateScene;
-            if (!scene->IsTemplateDialogue(source) ||
-                (scene->AllowsCamera(source) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->b3rdPersonCameraReady)) {
-                RefPointer spprevSceneSpeaker(scene->GetLastSpeaker());
+        BGSScene* pscene = PlayerCharacter_QSceneAllowsDialogueCamera(this);
+        if (pscene && !pscene->HasFlag(9)) {
+            BGSScene* source = pscene->pTemplateScene;
+            if (!pscene->IsTemplateDialogue(source) ||
+                (pscene->AllowsCamera(source) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->b3rdPersonCameraReady)) {
+                RefPointer spprevSceneSpeaker(pscene->GetLastSpeaker());
                 MenuTopicManager* topics = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
                 if (!spprevSceneSpeaker ||
-                    (spprevSceneSpeaker == TESObjectREFR_pPlayerRefr && scene->IsTemplateDialogue(scene->pTemplateScene) &&
+                    (spprevSceneSpeaker == TESObjectREFR_pPlayerRefr && pscene->IsTemplateDialogue(pscene->pTemplateScene) &&
                      topics->hSpeaker.iBits))
                     spprevSceneSpeaker = RefPointer(Handle(topics->hSpeaker));
 
@@ -1821,16 +1821,16 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
                 bool useCamera = false;
                 if (abPlayerIsSpeaker || (spprevSceneSpeaker && spprevSceneSpeaker == cameraSpeaker)) {
                     useCamera = true;
-                    if (!scene->IsTemplateDialogue(scene->pTemplateScene) && spprevSceneSpeaker &&
+                    if (!pscene->IsTemplateDialogue(pscene->pTemplateScene) && spprevSceneSpeaker &&
                         spprevSceneSpeaker != cameraSpeaker)
                         useCamera = false;
                 }
                 if (BSTSingletonSDMBase_pinstanceS_VATS->count)
                     useCamera = false;
-                if (cameraSpeaker && BGSScene_QAllowDialogueCamera(scene) && !useCamera && scene->GetLastSpeaker().iBits) {
-                    unsigned count = BGSScene_GetActorCount(scene);
-                    const SceneAliases& aliases = BGSScene_GetActors(scene);
-                    TESQuest* quest = scene->pParentQuest;
+                if (cameraSpeaker && BGSScene_QAllowDialogueCamera(pscene) && !useCamera && pscene->GetLastSpeaker().iBits) {
+                    unsigned count = BGSScene_GetActorCount(pscene);
+                    const SceneAliases& aliases = BGSScene_GetActors(pscene);
+                    TESQuest* quest = pscene->pParentQuest;
                     for (unsigned i = 0; i < count && !useCamera; ++i) {
                         RefPointer spref(quest->GetAliasedRef(static_cast<const unsigned*>(aliases.data)[i]));
                         if (spref && spref == pLastActivatedRef)
@@ -1840,25 +1840,25 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
 
                 if (useCamera && spprevSceneSpeaker) {
                     pLastActivatedRef = 0;
-                    bool sameScene = uiDialogueCameraLastSceneID == scene->iFormID;
-                    if (!sameScene) {
+                    bool bisSameScene = uiDialogueCameraLastSceneID == pscene->iFormID;
+                    if (!bisSameScene) {
                         forceResume = abForceResume;
                         if (!thirdPerson)
                             PlayerCamera_SetDialogueCameraAllow1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera, true);
                     }
-                    if ((thirdPerson || PlayerCamera_GetDialogueCameraAllow1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera)) && (!sameScene || forceResume)) {
-                        if (sameScene && !abForceResume &&
+                    if ((thirdPerson || PlayerCamera_GetDialogueCameraAllow1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera)) && (!bisSameScene || forceResume)) {
+                        if (bisSameScene && !abForceResume &&
                             (PlayerControls::Length(BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_MoveInputVec) > 0.0f ||
                              PlayerControls::Length(BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_LookInputVec) > 0.0f)) {
                             fDialogueCameraResumeTimer = fDialogueCameraResumeTime_uValue_str;
-                        } else if ((!sameScene || abForceResume || fDialogueCameraResumeTimer == -1.0f) &&
+                        } else if ((!bisSameScene || abForceResume || fDialogueCameraResumeTimer == -1.0f) &&
                                    this != spprevSceneSpeaker) {
                             float fmaxTime = 0.f;
                             if (BGSCameraPathManager_GetCameraPathToPlay(pCameraPathManager, this, spprevSceneSpeaker, fmaxTime)) {
                                 if (!thirdPerson || !Virtuals(this)->InCameraMode(this))
                                     TaskQueueInterface_QueueShow1stPerson(TaskQueueInterface_pInstance, false);
 
-                                bool running = Actor_IsRunning(this);
+                                bool bisPlayerRunning = Actor_IsRunning(this);
                                 *reinterpret_cast<unsigned*>(m_uFlags) |= 0x400000;
                                 Actor_StopSneaking(this);
                                 Actor_StopSprinting(this);
@@ -1869,7 +1869,7 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
                                 if (spspeaker)
                                     AIProcess_SetDialogHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2, spspeaker);
 
-                                if (running) {
+                                if (bisPlayerRunning) {
                                     TESActionData actionData(ActionInput::Normal, this, AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraState(), 0, 0.f);
                                     BGSAnimationSystemUtils_RunActionOnActor_bool(*this, actionData, false);
                                 }
@@ -1877,7 +1877,7 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
                                 PlayerInDialogueChanged::Event event = {true};
                                 BSTEventSource_PlayerInDialogueChanged_Event_Notify(&PlayerInDialogueChanged_QEventSource(), event);
                                 PlayerCamera_StartDialogueMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, forceResume);
-                                uiDialogueCameraLastSceneID = scene->iFormID;
+                                uiDialogueCameraLastSceneID = pscene->iFormID;
                                 result = true;
                             }
                         }
@@ -4149,10 +4149,10 @@ void PlayerCharacter::UpdateActor3DPosition()
         BGSBodyPartData* pbodyData = GetBodyPartData();
         if (pbodyData)
         {
-            BGSBodyPart* pBodyPart = pbodyData->GetBodyPart(BGSBodyPartDefs::LIMB_EYE);
-            if (pBodyPart)
+            BGSBodyPart* pbodyPart = pbodyData->GetBodyPart(BGSBodyPartDefs::LIMB_EYE);
+            if (pbodyPart)
             {
-                NiAVObject* pNamed = BSUtilities::GetObjectByName(p3D, *pBodyPart, true, true);
+                NiAVObject* pNamed = BSUtilities::GetObjectByName(p3D, *pbodyPart, true, true);
                 if (pNamed)
                     pAttach = pNamed;
             }
@@ -4190,9 +4190,9 @@ void PlayerCharacter::UpdateActor3DPosition()
         p3D->m_kLocal.m_Translate = kTranslate;
     }
 
-    NiAVObject* pShown = Get3D(false);
-    if (pShown)
-        pShown->m_kLocal.m_Translate = Location;
+    NiAVObject* p3rd3D = Get3D(false);
+    if (p3rd3D)
+        p3rd3D->m_kLocal.m_Translate = Location;
 
     NiPointer<Actor> spmount;
     bhkCharacterController* pController = 0;
@@ -4221,8 +4221,8 @@ void PlayerCharacter::UpdateActor3DPosition()
         }
     }
 
-    if (pShown)
-        pShown->m_kLocal.m_Rotate = rot;
+    if (p3rd3D)
+        p3rd3D->m_kLocal.m_Rotate = rot;
 
     if (spNiPipboyLight && !Is3rdPersonVisible())
     {
@@ -4362,11 +4362,11 @@ bool CalculateGrenadeTrajectory(NiPoint3 &arStartLocation, NiPoint3 &arEndLocati
             fireLocation += cameraOffset;
         }
         BGSProjectile *projectile = PerkUtilities_pGrenadeProjectile;
-        float speed = projectile->Data_fSpeed;
-        float speedSq = speed * speed;
+        float fprojectileSpeed = projectile->Data_fSpeed;
+        float speedSq = fprojectileSpeed * fprojectileSpeed;
         float gravity = projectile->Flag17() ? 1.0f : projectile->Data_fGravity;
         gravity *= CombatUtilities_fWorldGravity;
-        if (!CombatUtilities_CalculateProjectileLOS(pPlayer_2, projectile, speed, fireLocation,
+        if (!CombatUtilities_CalculateProjectileLOS(pPlayer_2, projectile, fprojectileSpeed, fireLocation,
                            aimVec * fPerkGrenadeTrajectoryAimDistance.Float() + fireLocation, &arEndLocation, 0, 0)) {
             float dx = arEndLocation.x - fireLocation.x;
             float dy = arEndLocation.y - fireLocation.y;
@@ -4374,14 +4374,14 @@ bool CalculateGrenadeTrajectory(NiPoint3 &arStartLocation, NiPoint3 &arEndLocati
             float distance = sqrtf(dy * dy + dx * dx);
             if (distance > 0.0f) {
                 if (!ViewSlots(pPlayer_2)->Is3rdPersonVisible(pPlayer_2)) {
-                    float looking = -Actor_GetLooking(pPlayer_2);
+                    float flookingAngle = -Actor_GetLooking(pPlayer_2);
                     BSSpline spline(Hermite);
                     NiPoint3 aimVec2DStart = NiPoint3_UNIT_X;
                     NiPoint3 aimVec2DEnd = NiPoint3_UNIT_X;
                     NiPoint3 startOffset(fPerkGrenadeTrajectoryStartOffsetX.Float(), fPerkGrenadeTrajectoryStartOffsetY.Float(), fPerkGrenadeTrajectoryStartOffsetZ.Float());
-                    BSUtilities_RotateVector(aimVec2DStart, DEG_90_PlayerCharacter + looking, 1);
-                    BSUtilities_RotateVector(aimVec2DEnd, looking, 1);
-                    BSUtilities_RotateVector(startOffset, looking, 1);
+                    BSUtilities_RotateVector(aimVec2DStart, DEG_90_PlayerCharacter + flookingAngle, 1);
+                    BSUtilities_RotateVector(aimVec2DEnd, flookingAngle, 1);
+                    BSUtilities_RotateVector(startOffset, flookingAngle, 1);
                     for (unsigned i = 0; i < iPerkGrenadeTrajectoryStartSegmentCount.uValue.u; ++i) {
 
                         NiPoint3 point, tangent;
@@ -4400,20 +4400,20 @@ bool CalculateGrenadeTrajectory(NiPoint3 &arStartLocation, NiPoint3 &arEndLocati
                 CombatUtilities_GetAimAnglesFromVector(trajectoryAimVec, trajectoryAngle.z, trajectoryAngle.x);
                 float cosine = cosf(-trajectoryAngle.x);
                 float tangent = sinf(-trajectoryAngle.x) / cosine;
-                float limit = speed * PerkUtilities_pGrenadeProjectile->Data_fExplosionTimer;
+                float limit = fprojectileSpeed * PerkUtilities_pGrenadeProjectile->Data_fExplosionTimer;
                 float n = distance / fPerkGrenadeTrajectorySplineSegmentLength.Float();
                 int whole = (int)n;
                 float f = (float)whole;
                 if (f - n < 0.0f)
                     f += 1.0f;
-                unsigned count = (int)f;
-                float step = distance / float(count);
+                unsigned uisegmentCount = (int)f;
+                float step = distance / float(uisegmentCount);
                 float firstParameter = arTrajectory.LastParameter();
                 float traveled = 0.0f;
-                for (unsigned i = 1; i <= count && traveled < limit; ++i) {
+                for (unsigned i = 1; i <= uisegmentCount && traveled < limit; ++i) {
                     float x = float(i) * step;
                     float z =
-                        i == count ? dz : x * tangent - (x * gravity * x) / (cosine * speedSq * cosine * 2.0f);
+                        i == uisegmentCount ? dz : x * tangent - (x * gravity * x) / (cosine * speedSq * cosine * 2.0f);
                     arTrajectory.AddSamplePoint(NiPoint3(x, 0.0f, z));
                     traveled = arTrajectory.LastParameter() - firstParameter;
                 }

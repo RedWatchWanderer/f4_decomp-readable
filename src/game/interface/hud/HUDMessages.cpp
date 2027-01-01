@@ -325,9 +325,9 @@ void HUDMessages::UpdateDisplayObject() throw() {
       widget.Invoke("Update", 0);
     }
   }
-  bool shown = widget.GetMemberInt("ShownCount") > 0;
-  HasHUDMessages.SetValue(shown);
-  SetWidgetDisplayEnabled(shown && !quest && !featured);
+  bool showingMessages = widget.GetMemberInt("ShownCount") > 0;
+  HasHUDMessages.SetValue(showingMessages);
+  SetWidgetDisplayEnabled(showingMessages && !quest && !featured);
   CanShowNextMessage.SetValue(widget.GetMemberBool("CanAddMessage") &&
                               !MessageArray.GetArraySize());
   HUDComponentBase::UpdateDisplayObject();
@@ -5179,15 +5179,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_ClearHUDMessagesEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ClearHUDMessagesEvent_BSTArrayHeapAllocator_Add
 
@@ -5202,15 +5202,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_CanDisplayNextHUDMessage(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CanDisplayNextHUDMessage
 
@@ -5240,11 +5240,11 @@ uint32_t BSTArrayBase_AddUninitialized(uint32_t* growth, ArrayAllocatorFunctor* 
 uint32_t BSTArray_Add_BSTValueRequestEvent_HUDMessageDisplayDataEvent(ObjectArray* array, const ObjectPtr& aValue)
 {
     ArrayAllocatorFunctor functor = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
-    const uint32_t index = BSTArrayBase_AddUninitialized(&array->growth, &functor, array->capacity,
+    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->growth, &functor, array->capacity,
                                         sizeof(ObjectPtr));
-    if (index != uint32_t(-1))
-        new (array->entries + index) ObjectPtr(aValue);
-    return index;
+    if (iindex != uint32_t(-1))
+        new (array->entries + iindex) ObjectPtr(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_HUDMessageDisplayDataEvent
 
@@ -5259,15 +5259,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_HUDQuestVaultBoySwfName(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_HUDQuestVaultBoySwfName
 
@@ -5297,13 +5297,13 @@ uint32_t BSTArray_Add_HasHUDMessagesEvent(PointerArray* array, Object* const& aV
 {
     const uint32_t capacity = array->capacity;
     ArrayAllocator allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
-    const uint32_t index = BSTArrayBase_AddUninitialized(&array->count, &allocator, capacity, sizeof(*array->entries));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->count, &allocator, capacity, sizeof(*array->entries));
+    if (iindex != uint32_t(-1))
     {
-        if (Object** entry = array->entries + index)
+        if (Object** entry = array->entries + iindex)
             *entry = aValue;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_HasHUDMessagesEvent
 
@@ -5318,15 +5318,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent
 
@@ -5341,15 +5341,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_CanDisplayNextHUDMessage_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_CanDisplayNextHUDMessage_BSTArrayHeapAllocator_Add
 
@@ -5364,15 +5364,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_HUDMessageDisplayDataEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_HUDMessageDisplayDataEvent
 
@@ -5387,15 +5387,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_HUDQuestVaultBoySwfName_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDQuestVaultBoySwfName_BSTArrayHeapAllocator_Add
 
@@ -5410,15 +5410,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BSTEventSink_HasHUDMessagesEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_HasHUDMessagesEvent_BSTArrayHeapAllocator_Add
 
@@ -5433,15 +5433,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_Add_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_ShowingFeaturedItemVaultBoyEvent
 

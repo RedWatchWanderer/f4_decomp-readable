@@ -182,19 +182,19 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t aeBiped
 
 void* SelectSubObject(void* self)
 {
-    void* result = 0;
+    void* pbiped = 0;
     if (self) {
         unsigned int kind = *(unsigned char*)((char*)self + 0x1a);
         switch (kind) {
         case 0x1d:
-            result = (char*)self + 0x1e0;
+            pbiped = (char*)self + 0x1e0;
             break;
         case 0x69:
-            result = (char*)self + 0x30;
+            pbiped = (char*)self + 0x30;
             break;
         }
     }
-    return result;
+    return pbiped;
 }
 
 // @f4 0x140138b20  shared/formcomponents/BGSBipedObjectForm.cpp:182
@@ -202,19 +202,19 @@ void* SelectSubObject(void* self)
 
 void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
 {
-    void* result = 0;
+    void* pbiped = 0;
     if (self) {
         unsigned int kind = ((fields::TESForm *)self)->cFormType;
         switch (kind) {
         case 0x1d:
-            result = (char*)self + 0x1e0;
+            pbiped = (char*)self + 0x1e0;
             break;
         case 0x69:
-            result = (char*)self + 0x30;
+            pbiped = (char*)self + 0x30;
             break;
         }
     }
-    return result;
+    return pbiped;
 }
 
 // @f4 0x140138b50  bsmain/BSQueuedResourceCollection.h:216

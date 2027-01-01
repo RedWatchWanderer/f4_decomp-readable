@@ -93,8 +93,8 @@ const TESFileArray *TESFileArray::Add(TESFile *apFile) const {
     return this;
   TESFileArray *found = 0;
   TESFileArray **entries = static_cast<TESFileArray **>(ArrayA.data);
-  for (unsigned i = 0; !found && i < ArrayA.size; ++i) {
-    TESFileArray *item = entries[i];
+  for (unsigned I = 0; !found && I < ArrayA.size; ++I) {
+    TESFileArray *item = entries[I];
     bool same = item->size - 1 == count;
     unsigned j = 0;
     for (; same && j < count; ++j)
@@ -152,15 +152,15 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
         temp.capacity = n;
 
         void* result = nullptr;
-        uint32_t kept = 0;
-        for (uint32_t i = 0; i < self->uiNumElements; ++i) {
-            SourceObject* obj = self->pElements[i];
-            if (obj != nullptr && TESFile_GetMaster(obj))
-                temp.cur[kept++] = obj;
+        uint32_t uimasters = 0;
+        for (uint32_t I = 0; I < self->uiNumElements; ++I) {
+            SourceObject* pf = self->pElements[I];
+            if (pf != nullptr && TESFile_GetMaster(pf))
+                temp.cur[uimasters++] = pf;
         }
 
-        if (kept != 0)
-            result = TESFileArray_GetOrCreate(temp.cur, kept);
+        if (uimasters != 0)
+            result = TESFileArray_GetOrCreate(temp.cur, uimasters);
         MemoryManager_AutoScrapBuffer_dtor(&temp.data);
         return result;
     }
@@ -222,14 +222,14 @@ TESFileArray* TESFileArray_ctor_BSStaticArray(TESFileArray* self, BSStaticArray<
     self->uiNumElements = 0;
     uint32_t uisize = arArray->uiNumElements + (apEnd ? 1 : -1);
     self->SetSize(uisize);
-    uint32_t i = 0;
-    for (; i < arArray->uiNumElements; ++i) {
-        if (i >= uisize)
+    uint32_t I = 0;
+    for (; I < arArray->uiNumElements; ++I) {
+        if (I >= uisize)
             break;
-        self->pElements[i] = arArray->pElements[i];
+        self->pElements[I] = arArray->pElements[I];
     }
     if (apEnd)
-        self->pElements[i] = apEnd;
+        self->pElements[I] = apEnd;
     return self;
 }
 }   // namespace ns_TESFileArray_ctor_BSStaticArray
@@ -585,11 +585,11 @@ struct TESFileArrayPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t TESFileArrayPtrArray::BSTArray_TESFileArray_BSTArrayHeapAllocator_Add(TESFileArray* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(TESFileArray*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<TESFileArray**>(data)[index]) TESFileArray*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(TESFileArray*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<TESFileArray**>(data)[iindex]) TESFileArray*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Add
 

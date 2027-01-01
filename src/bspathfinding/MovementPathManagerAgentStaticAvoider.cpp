@@ -433,7 +433,7 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
     const BSTSmartPointer<BSPathingSolution> &) {
   spRequest = aspRequest;
   float fScale = pMovementState->DoGetPathingRadius();
-  float fMinDistance = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
+  float fminDistanceThreshold = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
   IMovementParameters *pparams =
       spRequest.pPtr ? spRequest.pPtr->spDefaultParameters : 0;
   Movement::MaxSpeeds maxSpeeds;
@@ -446,15 +446,15 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
       MovementUtils::EstimateTransitionDistance(pMovementState->DoGetMovementSpeed(), ftargetSpeed,
                                                 facceleration, fdeceleration,
                                                 fErrorDistanceThreshold, fErrorTimeThreshold);
-      if (fMinDistance > fErrorDistanceThreshold)
-        fErrorDistanceThreshold = fMinDistance;
+      if (fminDistanceThreshold > fErrorDistanceThreshold)
+        fErrorDistanceThreshold = fminDistanceThreshold;
       if (fTotalTimeThresholdC_uValue_str > fErrorTimeThreshold)
         fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
       UpdateAvoidance();
       return;
     }
   }
-  fErrorDistanceThreshold = fMinDistance;
+  fErrorDistanceThreshold = fminDistanceThreshold;
   fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
   UpdateAvoidance();
 }
@@ -1425,27 +1425,27 @@ struct BSPathingAvoidNodeArraySmall36 : BSTSmallArrayHeapAllocator<36>, BSTArray
 // the block could not grow.
 bool BSPathingAvoidNodeArraySmall36::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
+                bres = Allocate(aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
+                bres = Reallocate(aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize
 
@@ -1481,9 +1481,9 @@ void BSPathingAvoidNode_Write(Element_14252f6d0* element, BSPathingStreamWrite* 
 bool BSPathingStreamWrite::BSPathingStream_Trait_Write_BSPathingAvoidNode(void* arVal)
 {
     SmallArray_14252f6d0* array = (SmallArray_14252f6d0*)arVal;
-    uint32_t count = array->size;
-    Reserve(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t isize = array->size;
+    Reserve(isize);
+    for (uint32_t i = 0; i < isize; ++i) {
         void* base = array->isLocal ? (void*)&array->external : array->external;
         BSPathingAvoidNode_Write(&((Element_14252f6d0*)base)[i], this);
     }

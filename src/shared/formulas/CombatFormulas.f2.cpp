@@ -718,13 +718,13 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
 
     ActorValue& rActorValues = BSTSingletonImplicit<ActorValue>::QInstance();
     float fCondition = arTarget.GetPermanentActorValue(*rActorValues.pEnduranceCondition);
-    float fLimbHealth = static_cast<float>(arBodyPart.Data.cHealthPercent) * fCondition * 0.01f;
+    float flimbHealth = static_cast<float>(arBodyPart.Data.cHealthPercent) * fCondition * 0.01f;
 
     float fResult = fDamage;
-    if (fLimbHealth == 0.0f) {
+    if (flimbHealth == 0.0f) {
         fResult = 0.0f;
     } else {
-        fResult /= fLimbHealth;
+        fResult /= flimbHealth;
         if (fResult > 1.0f)
             fResult = 1.0f;
         else if (fResult < 0.0f)
@@ -784,7 +784,7 @@ float CombatFormulas::CalcWeaponRangeDamageMult(
 {
     float one = 1.0f;
     float ffixedPct = 0.0f;
-    float factor = one;
+    float fpct = one;
     if (arWeapon.object) {
         if (arWeapon.instanceData)
             ffixedPct = arWeapon.instanceData->fRangeBase;
@@ -804,15 +804,15 @@ float CombatFormulas::CalcWeaponRangeDamageMult(
         high *= entry;
 
         if (afDistance <= low)
-            factor = one;
+            fpct = one;
         else if (afDistance >= high)
-            factor = 0.0f;
+            fpct = 0.0f;
         else if (high == low)
-            factor = one;
+            fpct = one;
         else
-            factor = (high - afDistance) / (high - low);
+            fpct = (high - afDistance) / (high - low);
     }
-    return (one - ffixedPct) * factor + ffixedPct;
+    return (one - ffixedPct) * fpct + ffixedPct;
 }
 }   // namespace ns_CombatFormulas_CalcWeaponRangeDamageMult
 
@@ -861,10 +861,10 @@ float CombatFormulasResistanceLambda::CombatFormulas_lambda_a0c20160_operator_ca
 	const float fScale = fLimbArmorFactor_uValue_str;
 	const float fOffset = fLimbArmorBase_uValue_str;
 	float fResult = afPreResistDamage;
-	const float fResistance = (pTarget->actorValueOwner.GetActorValue(arResistanceActorValue) + rfResistanceBonus) * fScale + fOffset;
-	if (fResistance > 0.0f)
+	const float fdamageDenominator = (pTarget->actorValueOwner.GetActorValue(arResistanceActorValue) + rfResistanceBonus) * fScale + fOffset;
+	if (fdamageDenominator > 0.0f)
 	{
-		float fMult = powf((fLimbDamageFactor_uValue_str * afPreResistDamage + fLimbDamageBase_uValue_str) / fResistance, fLimbArmorDmgReductionExp_uValue_str);
+		float fMult = powf((fLimbDamageFactor_uValue_str * afPreResistDamage + fLimbDamageBase_uValue_str) / fdamageDenominator, fLimbArmorDmgReductionExp_uValue_str);
 		const float fMax = 1.0f - fLimbMinDamageReduction_uValue_str;
 		const float fMin = 1.0f - fLimbMaxDamageReduction_uValue_str;
 		if (fMult > fMax)

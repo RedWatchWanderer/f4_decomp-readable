@@ -253,7 +253,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
     // Q14: the listing sign-extends the state once (+0x4e), copies it to another register in front of the loop
     // (+0x20b) and tests the 64-bit copy (+0x3d0); an int local with a 64-bit conversion at each test gives that,
     // a 64-bit local or a plain int test does not
-    int eSitSleepState = reinterpret_cast<ActorView*>(apActor)->DoGetSitSleepState();
+    int esitSleepState = reinterpret_cast<ActorView*>(apActor)->DoGetSitSleepState();
     self->pHigh->fGreetingTimer = 0.0f;
     self->pHigh->fDyingTimer = 0.0f;
     self->pHigh->fDelayTimer = 0.0f;
@@ -339,12 +339,12 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         bContinue = AIProcess_ProcessEatOneHour_High(self, apActor);
                         break;
                     case 6:
-                        if (static_cast<__int64>(eSitSleepState))
+                        if (static_cast<__int64>(esitSleepState))
                             AIProcess_ProcessGetUpOneHour(self, apActor);
                         bContinue = AIProcess_ProcessFollowOneHour_High(self, apActor, true);
                         break;
                     case 7:
-                        if (static_cast<__int64>(eSitSleepState))
+                        if (static_cast<__int64>(esitSleepState))
                             AIProcess_ProcessGetUpOneHour(self, apActor);
                         bContinue = AIProcess_ProcessEscortOneHour_High(self, apActor);
                         break;
@@ -353,10 +353,10 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                         break;
                     case 0: {
-                        TESObjectREFR* pLocRef = spgeneric;
+                        TESObjectREFR* spRef = spgeneric;
                         if (pRunning->IsActorAtLocation(apActor, false, -1.0f, false)) {
                             AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
-                            if ((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) ||
+                            if ((spRef && spRef->data.pObjectReference->IsHeadingMarker()) ||
                                 (pRunning->pPackLoc && PackageLocation_GetLocType(pRunning->pPackLoc) == PLT_EDITORLOC &&
                                  !Actor_DidPathingFail(apActor))) {
                                 SetHeadingFromRef(apActor, spgeneric);
@@ -366,10 +366,10 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         }
                         if (Actor_IsPathingComplete(apActor)) {
                             if (pRunning->pPackLoc)
-                                pLocRef = PackageLocation_GetLocReference(pRunning->pPackLoc);
+                                spRef = PackageLocation_GetLocReference(pRunning->pPackLoc);
                             if (spgeneric && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self))
-                                pLocRef = spgeneric;
-                            if (static_cast<__int64>(eSitSleepState) &&
+                                spRef = spgeneric;
+                            if (static_cast<__int64>(esitSleepState) &&
                                 !Actor_GetCurrentPackage(apActor)->IsActorAtLocation(apActor, false, -1.0f, false))
                                 AIProcess_ProcessGetUpOneHour(self, apActor);
                             Actor_SetPathfindingGoal_NiPoint3(apActor, pRunning->GetLocationCoord(apActor), TESPackage_GetLocationCell(pRunning, apActor),
@@ -377,10 +377,10 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                             if (Actor_GetProcessLevel(apActor) == PROCESS_TYPE_HIGH &&
                                 pRunning->IsActorAtLocation(apActor, false, -1.0f, false)) {
                                 AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
-                                if (((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) ||
+                                if (((spRef && spRef->data.pObjectReference->IsHeadingMarker()) ||
                                      (pRunning->pPackLoc && PackageLocation_GetLocType(pRunning->pPackLoc) == PLT_EDITORLOC)) &&
                                     !Actor_DidPathingFail(apActor)) {
-                                    SetHeadingFromRef(apActor, pLocRef);
+                                    SetHeadingFromRef(apActor, spRef);
                                 }
                             }
                         }
@@ -404,7 +404,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         bContinue = false;
                         break;
                     case 3:
-                        if (static_cast<__int64>(eSitSleepState))
+                        if (static_cast<__int64>(esitSleepState))
                             AIProcess_ProcessGetUpOneHour(self, apActor);
                         AIProcess_ProcessAcquire_Low(self, apActor);
                         bContinue = false;
@@ -449,7 +449,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         bContinue = false;
                         break;
                     case 8:
-                        if (static_cast<__int64>(eSitSleepState))
+                        if (static_cast<__int64>(esitSleepState))
                             AIProcess_ProcessGetUpOneHour(self, apActor);
                         bContinue = false;
                         break;

@@ -139,21 +139,21 @@ void BSLODMultiIndexTriShape::OnVisible(NiCullingProcess& kCuller)
         ~Guard() { etMemContextS = saved; }
     } guard;
 
-    LodInfo* info = mesh->info;
-    uint32_t lod = info->lod;
-    uint32_t lodAlt = lod | 0x80;
-    bool custom = info->mode != 2;
+    LodInfo* pfadenode = mesh->info;
+    uint32_t lod = pfadenode->lod;
+    uint32_t uifadinglodmode = lod | 0x80;
+    bool custom = pfadenode->mode != 2;
 
     // A primitive is visible if either the current lod or the alternate lod has one,
     // for both the primary and the secondary primitive sets.
     bool b = custom;
     bool a = GetNumPrimitivesAtLodMode(lod, 0) != 0;
-    if (custom) b = GetNumPrimitivesAtLodMode(lodAlt, 0) != 0;
+    if (custom) b = GetNumPrimitivesAtLodMode(uifadinglodmode, 0) != 0;
     if (a || b)
     {
         bool d = custom;
         bool c = GetNumPrimitivesAtLodMode(lod, 1) != 0;
-        if (custom) d = GetNumPrimitivesAtLodMode(lodAlt, 1) != 0;
+        if (custom) d = GetNumPrimitivesAtLodMode(uifadinglodmode, 1) != 0;
         if (c || d)
             BSGeometry::OnVisible(kCuller);
     }

@@ -268,11 +268,11 @@ protected:
 void LockpickingMenu::UpdateAnimations() {
     if (pCurrPickAnim) {
         NiUpdateData PickUpdateData(fCurrPickAnimElapsedSecs);
-        NiControllerSequence* pSeq = pCurrPickAnim;
-        if (fCurrPickAnimElapsedSecs >= pSeq->m_fEndKeyTime) {
+        NiControllerSequence* poldAnim = pCurrPickAnim;
+        if (fCurrPickAnimElapsedSecs >= poldAnim->m_fEndKeyTime) {
             pCurrPickAnim = 0;
-            pSeq->Deactivate(0.0f, false);
-            OnAnimationFinished(pSeq);
+            poldAnim->Deactivate(0.0f, false);
+            OnAnimationFinished(poldAnim);
         } else {
             ProcessForwardableRequest(hPickModel.pEntry->Data, &PickUpdateData);
             fCurrPickAnimElapsedSecs += appTimer_fRealTimeDelta;
@@ -288,15 +288,15 @@ void LockpickingMenu::UpdateAnimations() {
     if (pCurrLockAnim) {
         NiUpdateData LockUpdateData(fCurrLockAnimElapsedSecs);
         ProcessForwardableRequest(hLockModel.pEntry->Data, &LockUpdateData);
-        NiControllerSequence* pSeq = pCurrLockAnim;
-        if (fCurrLockAnimElapsedSecs >= pSeq->m_fEndKeyTime) {
+        NiControllerSequence* poldAnim = pCurrLockAnim;
+        if (fCurrLockAnimElapsedSecs >= poldAnim->m_fEndKeyTime) {
             pCurrLockAnim = 0;
-            pSeq->Deactivate(0.0f, false);
-            OnAnimationFinished(pSeq);
+            poldAnim->Deactivate(0.0f, false);
+            OnAnimationFinished(poldAnim);
         } else {
             fCurrLockAnimElapsedSecs += appTimer_fRealTimeDelta;
-            float fEnd = pSeq->m_fEndKeyTime;
-            float fBegin = pSeq->m_fBeginKeyTime;
+            float fEnd = poldAnim->m_fEndKeyTime;
+            float fBegin = poldAnim->m_fBeginKeyTime;
             if (fCurrLockAnimElapsedSecs > fEnd) {
                 fCurrLockAnimElapsedSecs = fEnd;
             } else if (fCurrLockAnimElapsedSecs < fBegin) {
@@ -332,11 +332,11 @@ void LockpickingMenu::CalculateDamagePickAngle()
 {
     float diff = fPickAngle - fSweetSpotCenter;
     diff = diff < 0.0f ? -diff : diff;
-    float halfSweet = fSweetSpotLength * 0.5f;
-    if (!(diff > halfSweet))
+    float fsweetSpotRadius = fSweetSpotLength * 0.5f;
+    if (!(diff > fsweetSpotRadius))
         fLockDamagePickAngle = fLockMaxAngle_uValue_str;
-    else if (!(diff > halfSweet + fPartialPickLength))
-        fLockDamagePickAngle = fLockMaxAngle_uValue_str + (0.0f - fLockMaxAngle_uValue_str) * ((diff - halfSweet) / fPartialPickLength);
+    else if (!(diff > fsweetSpotRadius + fPartialPickLength))
+        fLockDamagePickAngle = fLockMaxAngle_uValue_str + (0.0f - fLockMaxAngle_uValue_str) * ((diff - fsweetSpotRadius) / fPartialPickLength);
     else
         fLockDamagePickAngle = 0.0f;
 }
@@ -806,8 +806,8 @@ protected:
 
 // src: PC_PDB_2019 0x14129e2c0
 void LockpickingMenu::RotateLockpick(float afAngleDelta) {
-  float fStep = fPickMaxAngle_uValue_str * 0.2f;
-  float fOldStep = fmodf(fPickAngle, fStep);
+  float fsoundCheckDelta = fPickMaxAngle_uValue_str * 0.2f;
+  float fOldStep = fmodf(fPickAngle, fsoundCheckDelta);
   fPickAngle -= afAngleDelta;
   float fMax = fPickMaxAngle_uValue_str;
   float fMin = -fMax;
@@ -822,7 +822,7 @@ void LockpickingMenu::RotateLockpick(float afAngleDelta) {
             pPickBendAnim->m_fBeginKeyTime,
         false);
   RotateLockpickModel(fPickAngle);
-  float fNewStep = fmodf(fPickAngle, fStep);
+  float fNewStep = fmodf(fPickAngle, fsoundCheckDelta);
   if ((((afAngleDelta > 0.0f && fOldStep > fNewStep) ||
         (afAngleDelta < 0.0f && fNewStep > fOldStep)) &&
        BSRandom::UnsignedInt(10) == 0) ||
@@ -956,7 +956,7 @@ void LockpickingMenu::RotateLockpickModel(float afAngle) {
   if (!model || !model->Data)
     return;
   NiUpdateData UpdateData;
-  NiPoint3 delta = -OrigPickTranslate + NiPoint3(fLockRotCenterOffsetX_uValue_str, 0.f, fLockRotCenterOffsetZ_uValue_str);
+  NiPoint3 centerPoint = -OrigPickTranslate + NiPoint3(fLockRotCenterOffsetX_uValue_str, 0.f, fLockRotCenterOffsetZ_uValue_str);
   NiMatrix3 rotation = RotationY(-(afAngle * DEG_TO_RAD_LockpickingMenu));
   float lockAngle = (fLockMaxAngle_uValue_str - fLockAngle) * DEG_TO_RAD_LockpickingMenu;
   NiPoint3 direction;
@@ -968,7 +968,7 @@ void LockpickingMenu::RotateLockpickModel(float afAngle) {
   center.x = scaled.x;
   center.y = scaled.y;
   center.z = scaled.z;
-  __declspec(align(16)) NiPoint3A translation(OrigPickTranslate + delta - rotation * delta);
+  __declspec(align(16)) NiPoint3A translation(OrigPickTranslate + centerPoint - rotation * centerPoint);
   __m128 sum = _mm_add_ps(center, translation);
   model->Data->m_kLocal.m_Translate = NiPoint3(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
   NiMatrix3 product = Product(OrigPickRotate, rotation);

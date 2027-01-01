@@ -492,10 +492,10 @@ void DynamicNavmesh::RemoveNavmeshesForObject(const TESObjectREFR* const apRef)
 {
     MemoryContextScope kContext(0x4a);
     {
-        uint32_t uiFormID = apRef->iFormID;
+        uint32_t refID = apRef->iFormID;
         BSAutoLock<BSSpinLock> kLock(kUpdateOperationsLock);
         for (int i = 0; i < (int)OperationsA.size; ++i) {
-            if (OperationsA[i].uiFormID == uiFormID) {
+            if (OperationsA[i].uiFormID == refID) {
                 OperationsA.RemoveFast(i);
                 --i;
                 LastModificationTime = (float)appTimer_uiLastTime * 0.001f;
@@ -1678,14 +1678,14 @@ void DynamicNavmesh::BuildThread::Finish() {
             if (pMesh)
                 spprevNavmesh = static_cast<NavMesh*>(pMesh);
             if (spprevNavmesh) {
-                TESObjectCELL* pCell = NavMesh_GetParentCell(spprevNavmesh);
-                if (pCell)
-                    pCell->RemoveNavmesh(spprevNavmesh);
+                TESObjectCELL* pparentCell = NavMesh_GetParentCell(spprevNavmesh);
+                if (pparentCell)
+                    pparentCell->RemoveNavmesh(spprevNavmesh);
 
                 if (pInfo->cFlags & 0x80) {
                     int iCount = pInfo->GetAdjacentCount();
-                    for (uint16_t i = 0; i < iCount; ++i) {
-                        uint32_t uiAdjID = pInfo->GetAdjacentID(i);
+                    for (uint16_t adjNavmeshIndex = 0; adjNavmeshIndex < iCount; ++adjNavmeshIndex) {
+                        uint32_t uiAdjID = pInfo->GetAdjacentID(adjNavmeshIndex);
                         if (uiAdjID) {
                             BSNavmeshInfo* pAdj = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(uiAdjID);
                             if (pAdj)
@@ -1718,22 +1718,22 @@ void DynamicNavmesh::BuildThread::Finish() {
     }
 
     for (InjectedNavmeshRecord& rIt : InjectedNavmeshesA) {
-        TESObjectCELL* pCell = NavMesh_GetParentCell(rIt.spNavmesh);
-        if (!pCell)
+        TESObjectCELL* pcurrentParentCell = NavMesh_GetParentCell(rIt.spNavmesh);
+        if (!pcurrentParentCell)
             continue;
 
-        if (!pCell->GetNavMeshArray())
-            pCell->SetNavMeshArray(new NavMeshArray());
+        if (!pcurrentParentCell->GetNavMeshArray())
+            pcurrentParentCell->SetNavMeshArray(new NavMeshArray());
 
-        pCell->AddNavmesh(rIt.spNavmesh);
+        pcurrentParentCell->AddNavmesh(rIt.spNavmesh);
 
         NavMeshInfo* pInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(rIt.spNavmesh->iFormID);
         if (pInfo) {
             pInfo->BSNavmeshInfo::SetNavMesh(rIt.spNavmesh.get());
             rIt.spNavmesh->SetNavMeshInfo(pInfo);
-            NavMeshInfoMap* pMap = static_cast<NavMeshInfoMap*>(BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS);
-            pMap->RemoveNavMeshInfo(pInfo->uiNavmeshID);
-            pMap->AddNavMeshInfo(pInfo);
+            NavMeshInfoMap* pinfoMap = static_cast<NavMeshInfoMap*>(BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS);
+            pinfoMap->RemoveNavMeshInfo(pInfo->uiNavmeshID);
+            pinfoMap->AddNavMeshInfo(pInfo);
         }
 
         rIt.spNavmesh->UpdateNavMeshInfo();
@@ -2103,8 +2103,8 @@ void DynamicNavmesh::BuildThread::CreateRecordsForOverlappedNavmeshes() {
              nav != navEnd; ++nav) {
             if (!(*nav).ptr->IsInitiallyDisabled() && !(*nav).ptr->IsDeleted() && (*nav).ptr->QNavmeshInfo() &&
                 !((*nav).ptr->QNavmeshInfo()->uiFlags & 0x80)) {
-                NavmeshReplacementRecord& record = DynamicNavmesh_BuildThread_GetOrCreateNavmeshReplacementRecord(this, &*nav);
-                BSTArray_AppendTo_BSNavmeshObstacleData(&op.spObstaclesA, record.spObstaclesA);
+                NavmeshReplacementRecord& rreplacementRecord = DynamicNavmesh_BuildThread_GetOrCreateNavmeshReplacementRecord(this, &*nav);
+                BSTArray_AppendTo_BSNavmeshObstacleData(&op.spObstaclesA, rreplacementRecord.spObstaclesA);
             }
         }
     }
@@ -3215,9 +3215,9 @@ void DynamicNavmesh::BuildThread::ConnectExternalPortals()
                 for (unsigned index = 0; index < navmeshCount; ++index) {
                     NavMeshPtr spnavmesh = navmeshes->GetNavMeshByIndex(index);
                     if (spnavmesh != injected.spNavmesh && !spnavmesh->IsDeleted() && !spnavmesh->IsIgnored()) {
-                        NavmeshReplacementRecord* record = GetNavmeshReplacementRecord(spnavmesh);
-                        if (record && record->spNewNavmesh) {
-                            NavMeshPtr spcurrentNavmesh = record->spNewNavmesh;
+                        NavmeshReplacementRecord* preplacementRecord = GetNavmeshReplacementRecord(spnavmesh);
+                        if (preplacementRecord && preplacementRecord->spNewNavmesh) {
+                            NavMeshPtr spcurrentNavmesh = preplacementRecord->spNewNavmesh;
                             BSScrapArray<BSFastNavmeshEdgeHandle> currentOpenEdgesA;
                             GatherOpenEdges(spcurrentNavmesh, currentOpenEdgesA, 0, 0xFFFF);
                             for (const BSFastNavmeshEdgeHandle& injectedEdge : injectedOpenEdgesA) {
@@ -3246,12 +3246,12 @@ void DynamicNavmesh::BuildThread::ConnectExternalPortals()
         }
     }
 
-    for (unsigned index = 0; index < validLinks.size; ++index) {
-        ValidPortalLink& link = validLinks[index];
+    for (unsigned linkIndex = 0; linkIndex < validLinks.size; ++linkIndex) {
+        ValidPortalLink& link = validLinks[linkIndex];
         if (!(link.Score < 0.0f)) {
             link.EdgeA.pNavMesh->CreatePortal(link.EdgeA.usTriangle, link.EdgeA.iEdgeIndex, link.EdgeB.pNavMesh,
                                               link.EdgeB.usTriangle, link.EdgeB.iEdgeIndex);
-            for (unsigned other = index + 1; other < validLinks.size; ++other) {
+            for (unsigned other = linkIndex + 1; other < validLinks.size; ++other) {
                 const ValidPortalLink& otherLink = validLinks[other];
                 if (otherLink.EdgeA == link.EdgeA || otherLink.EdgeA == link.EdgeB || otherLink.EdgeB == link.EdgeA ||
                     otherLink.EdgeB == link.EdgeB) {
@@ -3259,8 +3259,8 @@ void DynamicNavmesh::BuildThread::ConnectExternalPortals()
                     --other;
                 }
             }
-            validLinks.RemoveAt(index);
-            --index;
+            validLinks.RemoveAt(linkIndex);
+            --linkIndex;
         }
     }
 
@@ -3269,9 +3269,9 @@ void DynamicNavmesh::BuildThread::ConnectExternalPortals()
         for (unsigned short edge = 0; edge < edgeCount; ++edge) {
             BSNavmeshEdgeExtraInfo* extraInfo = &injected.spNavmesh->ExtraEdgeInfo[edge];
             if (extraInfo) {
-                NavmeshReplacementRecord* record = GetNavmeshReplacementRecord(extraInfo->Portal.OtherMeshID);
-                if (record)
-                    extraInfo->Portal.OtherMeshID = record->pInfo->NavMeshID;
+                NavmeshReplacementRecord* preplacementRecord = GetNavmeshReplacementRecord(extraInfo->Portal.OtherMeshID);
+                if (preplacementRecord)
+                    extraInfo->Portal.OtherMeshID = preplacementRecord->pInfo->NavMeshID;
             }
         }
     }
@@ -3356,10 +3356,10 @@ namespace DynamicNavmesh
         const int iCount = apNavmesh->GetTriangleCount();
         for (unsigned short usTriangle = static_cast<unsigned short>(iCount - 2); usTriangle < iCount; ++usTriangle)
         {
-            const BSNavmeshTriangle& rTriangle = apNavmesh->Triangles[usTriangle];
+            const BSNavmeshTriangle& pnewTri = apNavmesh->Triangles[usTriangle];
             for (int iSide = 0; iSide < 3; ++iSide)
             {
-                if (!(rTriangle.uiEdgeFlags & (1 << iSide)) && rTriangle.usTriangles[iSide] == 0xffff)
+                if (!(pnewTri.uiEdgeFlags & (1 << iSide)) && pnewTri.usTriangles[iSide] == 0xffff)
                 {
                     const uint32_t uiCapacity = arOpenEdgesA.capacity;
                     const uint32_t uiIndex = arOpenEdgesA.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arOpenEdgesA), uiCapacity, sizeof(BSFastNavmeshEdgeHandle));
@@ -3537,22 +3537,22 @@ public:
     template <class F>
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
-        iterator it = begin();
+        iterator curr = begin();
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
-            eResult = aFunctor(*it, bshouldDelete);
+            eResult = aFunctor(*curr, bshouldDelete);
             if (bshouldDelete)
             {
                 if (abRemoveFast)
-                    it = RemoveFast(it);
+                    curr = RemoveFast(curr);
                 else
-                    it = RemoveAt(it);
+                    curr = RemoveAt(curr);
             }
             else
             {
-                ++it;
+                ++curr;
             }
         }
     }

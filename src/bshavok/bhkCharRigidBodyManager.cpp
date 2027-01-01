@@ -585,20 +585,20 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
 {
     TlsProfile* prof = (TlsProfile*)TlsGetValue(hkMonitorStream_m_instance);
     if (prof->cur < prof->end) {
-        TlsProfileEntry* cur = prof->cur;
-        cur->name = "TtbhkCharRigidBodyManager-BetweenPhysicsCollideAndSolve_GenerateGraph";
-        cur->time = (uint32_t)__rdtsc();
-        prof->cur = cur + 1;
+        TlsProfileEntry* h = prof->cur;
+        h->name = "TtbhkCharRigidBodyManager-BetweenPhysicsCollideAndSolve_GenerateGraph";
+        h->time = (uint32_t)__rdtsc();
+        prof->cur = h + 1;
     }
 
     BSTArray_SetSize_bhkCharRigidBodyManager(&this->field58, aiNumThreads + 1);
 
     for (uint32_t i = 0; i < this->RigidBodyControllersA_iSize; ++i) {
-        bhkCharRigidBodyController* item = this->RigidBodyControllersA_pBuffer[i];
-        if (item->CharRigidBody_spCharRigidObject->flag != 0) {
+        bhkCharRigidBodyController* pcontroller = this->RigidBodyControllersA_pBuffer[i];
+        if (pcontroller->CharRigidBody_spCharRigidObject->flag != 0) {
             TlsAlloc* tlsAlloc = (TlsAlloc*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = tlsAlloc->alloc->blockAlloc(0x30);
-            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(item, apSolverData, &this->field58, this->pDeferredReleaseColObjs);
+            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(pcontroller, apSolverData, &this->field58, this->pDeferredReleaseColObjs);
 
             if (apTaskGraphOut->m_tasks_m_size == (apTaskGraphOut->m_tasks_m_capacityAndFlags & 0x3fffffff)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, apTaskGraphOut, 0x10);
@@ -791,8 +791,8 @@ void bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl(
 
     uint32_t threadNumber = hknpSimulationContext::getCurrentThreadNumber();
 
-    for (uint32_t index = 0; index < manager->RigidBodyControllersA_iSize; ++index) {
-        manager->RigidBodyControllersA_pBuffer[index]->AfterWholePhysicsUpdate(
+    for (uint32_t i = 0; i < manager->RigidBodyControllersA_iSize; ++i) {
+        manager->RigidBodyControllersA_pBuffer[i]->AfterWholePhysicsUpdate(
             &manager->pDeferredReleaseColObjs->data[threadNumber]);
     }
 
@@ -844,29 +844,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTabl
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->next) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (pentry->key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->value;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->next = table->pTerminator;
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    previous = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -966,16 +966,16 @@ bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFun
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -1158,11 +1158,11 @@ struct BhkCharRigidBodyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 uint32_t BhkCharRigidBodyControllerPtrArray::Add(BhkCharRigidBodyController* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BhkCharRigidBodyController*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BhkCharRigidBodyController**>(data)[index]) BhkCharRigidBodyController*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BhkCharRigidBodyController*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BhkCharRigidBodyController**>(data)[iindex]) BhkCharRigidBodyController*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Add
 
@@ -1232,10 +1232,10 @@ struct Arr {
 
 extern "C" void BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager(bst_cdi::Arr* self, uint32_t aiStartIndex, uint32_t aiCount) {
     using namespace bst_cdi;
-    Elem* p = static_cast<Elem*>(self->alloc.data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++p) {
-        if (p) {
-            ::new (p) Elem();
+    Elem* ploc = static_cast<Elem*>(self->alloc.data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc) {
+            ::new (ploc) Elem();
         }
     }
 }
@@ -1253,21 +1253,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator
 
@@ -1453,19 +1453,19 @@ void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(BSTScatterTableBase* 
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -1733,7 +1733,7 @@ void BSTArray_DestructItems_bhkCharRigidBodyManager(Array* self, uint32_t first,
 
 bool Array::BSTArray_SetSize_bhkCharRigidBodyManager(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         Element_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor* e = (Element_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor*)data;
@@ -1747,17 +1747,17 @@ bool Array::BSTArray_SetSize_bhkCharRigidBodyManager(uint32_t aiNewSize)
     }
     else if (aiNewSize == base.size)
     {
-        result = true;
+        bres = true;
     }
     else
     {
         if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                result = BSTAlignedHeapArrayAllocatorBase_Allocate(this, 0x10, aiNewSize, 0x48);
+                bres = BSTAlignedHeapArrayAllocatorBase_Allocate(this, 0x10, aiNewSize, 0x48);
             else
-                result = BSTAlignedHeapArrayAllocatorBase_Reallocate(this, 0x10, aiNewSize, base.size, 0, 0, 0x48);
-            if (result)
+                bres = BSTAlignedHeapArrayAllocatorBase_Reallocate(this, 0x10, aiNewSize, base.size, 0, 0, 0x48);
+            if (bres)
                 BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager(this, base.size, aiNewSize - base.size);
         }
         else if (aiNewSize < base.size)
@@ -1765,9 +1765,9 @@ bool Array::BSTArray_SetSize_bhkCharRigidBodyManager(uint32_t aiNewSize)
         else
             BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager(this, base.size, aiNewSize - base.size);
     }
-    if (result)
+    if (bres)
         base.size = aiNewSize;
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_bhkCharRigidBodyManager
 
@@ -1859,10 +1859,10 @@ void CharRigidBodyBetweenCollideAndSolveTask::process()
 {
     MonitorStream* stream = static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     if (stream->MemoryAvailable()) {
-        MonitorStream::TimerCommand* command = stream->GetCurrentCommand();
-        command->name = "TtbhkCharRigidBodyManager-CharRigidBodyBetweenCollideAndSolveTask";
-        command->SetTime();
-        stream->SetCurrentCommand(command + 1);
+        MonitorStream::TimerCommand* h = stream->GetCurrentCommand();
+        h->name = "TtbhkCharRigidBodyManager-CharRigidBodyBetweenCollideAndSolveTask";
+        h->SetTime();
+        stream->SetCurrentCommand(h + 1);
     }
 
     bhkAutoWorldMark_UseEmptyMarks = true;

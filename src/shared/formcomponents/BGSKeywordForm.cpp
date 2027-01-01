@@ -196,8 +196,8 @@ public:
 // src: PC_PDB_2019 0x1401413c0
 void BGSKeywordForm::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, const TBO_InstanceData* apData) const
 {
-    const BGSKeywordForm* pForm = apData ? GetDataKeywordForm(apData) : this;
-    const BGSKeyword* pDefault = pForm->Unknown38();
+    const BGSKeywordForm* pdata = apData ? GetDataKeywordForm(apData) : this;
+    const BGSKeyword* pDefault = pdata->Unknown38();
     if (pDefault) {
         arOutKeywordA.Add(pDefault);
     }

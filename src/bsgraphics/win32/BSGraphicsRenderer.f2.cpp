@@ -237,36 +237,36 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
     FogStateType fst(fog);
     float fNear = fog.RangeData.x;
     float fFar = fog.RangeData.y;
-    float fHighNear = fog.HighLowRangeData.x - fog.HighLowRangeData.y;
-    float fHighFar = fog.HighLowRangeData.x + fog.HighLowRangeData.y;
-    float fHeightNear = fog.HighLowRangeData.z - fog.HighLowRangeData.w;
+    float flow = fog.HighLowRangeData.x - fog.HighLowRangeData.y;
+    float fhigh = fog.HighLowRangeData.x + fog.HighLowRangeData.y;
+    float flowfar = fog.HighLowRangeData.z - fog.HighLowRangeData.w;
     float fHeightFar = fog.HighLowRangeData.z + fog.HighLowRangeData.w;
 
     if (fNear == 0.0f && fFar == 0.0f) {
         fNear = 100000000.0f;
         fFar = 1000000000.0f;
     }
-    if (fHighFar == 0.0f && fHighNear == 0.0f) {
-        fHighNear = 100000000.0f;
-        fHighFar = 1000000000.0f;
+    if (fhigh == 0.0f && flow == 0.0f) {
+        flow = 100000000.0f;
+        fhigh = 1000000000.0f;
     }
-    if (fHeightFar == 0.0f && fHeightNear == 0.0f) {
-        fHeightNear = 100000000.0f;
+    if (fHeightFar == 0.0f && flowfar == 0.0f) {
+        flowfar = 100000000.0f;
         fHeightFar = 1000000000.0f;
     }
 
     fst.RangeData.x = 1.0f / (fFar - fNear);
-    fst.RangeData.y = 1.0f / (fHighFar - fHighNear);
+    fst.RangeData.y = 1.0f / (fhigh - flow);
     fst.RangeData.z = fst.RangeData.x * fNear;
-    fst.RangeData.w = fst.RangeData.y * fHighNear;
+    fst.RangeData.w = fst.RangeData.y * flow;
     fst.NearHighColor = GammaColor(fst.NearHighColor);
     fst.NearLowColor = GammaColor(fst.NearLowColor);
     fst.FarHighColor = GammaColor(fst.FarHighColor);
     fst.FarLowColor = GammaColor(fst.FarLowColor);
-    fst.HighLowRangeData.x = 1.0f / (fHighFar - fHighNear);
-    fst.HighLowRangeData.y = 1.0f / (fHeightFar - fHeightNear);
-    fst.HighLowRangeData.z = fHighNear / (fHighFar - fHighNear);
-    fst.HighLowRangeData.w = fst.HighLowRangeData.y * fHeightNear;
+    fst.HighLowRangeData.x = 1.0f / (fhigh - flow);
+    fst.HighLowRangeData.y = 1.0f / (fHeightFar - flowfar);
+    fst.HighLowRangeData.z = flow / (fhigh - flow);
+    fst.HighLowRangeData.w = fst.HighLowRangeData.y * flowfar;
     memcpy_s(pCur, sizeof(fst), &fst, sizeof(fst));
 
     BSGraphics_pContext->Unmap(BSGraphics_pCurContext->PerFrameConstantBuffer, 0);
@@ -497,27 +497,27 @@ void CreateD3DAndSwapChain() {
     padapter->EnumOutputs(0, &padapterOutput);
     unsigned uinummodes = 0;
     padapterOutput->GetDisplayModeList(0x1c, 1, &uinummodes, 0);
-    DXGI_MODE_DESC *pmodes = static_cast<DXGI_MODE_DESC *>(GetMemoryManager().GetThreadScrapHeap()->Allocate(sizeof(DXGI_MODE_DESC) * uinummodes, 8));
-    padapterOutput->GetDisplayModeList(0x1c, 1, &uinummodes, pmodes);
+    DXGI_MODE_DESC *displayModeList = static_cast<DXGI_MODE_DESC *>(GetMemoryManager().GetThreadScrapHeap()->Allocate(sizeof(DXGI_MODE_DESC) * uinummodes, 8));
+    padapterOutput->GetDisplayModeList(0x1c, 1, &uinummodes, displayModeList);
     bool bfound = false;
     for (unsigned i = 0; i < uinummodes; ++i) {
-      if (pmodes[i].Width == BSGraphics_gState_uiScreenWidth && pmodes[i].Height == BSGraphics_gState_uiScreenHeight) {
-        if (pmodes[i].Scaling != DXGI_MODE_SCALING_UNSPECIFIED)
+      if (displayModeList[i].Width == BSGraphics_gState_uiScreenWidth && displayModeList[i].Height == BSGraphics_gState_uiScreenHeight) {
+        if (displayModeList[i].Scaling != DXGI_MODE_SCALING_UNSPECIFIED)
           BSGraphics_pData->iScaling = 2;
         if (!bfound) {
-          BSGraphics_pData->RefreshRate = pmodes[i].RefreshRate;
+          BSGraphics_pData->RefreshRate = displayModeList[i].RefreshRate;
           bfound = true;
         } else {
-          unsigned numerator = pmodes[i].RefreshRate.Numerator;
-          unsigned uicheckD = pmodes[i].RefreshRate.Denominator;
+          unsigned uicheckN = displayModeList[i].RefreshRate.Numerator;
+          unsigned uicheckD = displayModeList[i].RefreshRate.Denominator;
           float desired = static_cast<float>(BSGraphics_pData->DesiredRefreshRate.Numerator) /
                           static_cast<float>(BSGraphics_pData->DesiredRefreshRate.Denominator);
-          float newDelta = fabsf(desired - fmodf(static_cast<float>(numerator) / static_cast<float>(uicheckD), desired));
+          float newDelta = fabsf(desired - fmodf(static_cast<float>(uicheckN) / static_cast<float>(uicheckD), desired));
           float curDelta = fabsf(desired - fmodf(static_cast<float>(BSGraphics_pData->RefreshRate.Numerator) /
                                                      static_cast<float>(BSGraphics_pData->RefreshRate.Denominator),
                                                  desired));
           if (newDelta < curDelta) {
-            BSGraphics_pData->RefreshRate.Numerator = numerator;
+            BSGraphics_pData->RefreshRate.Numerator = uicheckN;
             BSGraphics_pData->RefreshRate.Denominator = uicheckD;
           }
         }
@@ -526,7 +526,7 @@ void CreateD3DAndSwapChain() {
     padapterOutput->Release();
     if (!bfound)
       BSGraphics_pData->bFullScreen = false;
-    ScrapDeallocate(pmodes);
+    ScrapDeallocate(displayModeList);
   } else {
     BSGraphics_pData->RefreshRate.Numerator = GetDeviceCaps(GetDC(BSGraphics_pData->hWnd), 0x74);
     BSGraphics_pData->RefreshRate.Denominator = 1;

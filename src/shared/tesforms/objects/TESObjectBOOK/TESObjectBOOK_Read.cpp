@@ -171,12 +171,12 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
     {
         if (!(Data.cFlags & OBJ_BOOK::kRead))
         {
-            ActorValueInfo* pSkill = GetSkill();
-            if (TeachesSkill() && pSkill)
+            ActorValueInfo* pinfo = GetSkill();
+            if (TeachesSkill() && pinfo)
             {
                 float fdelta = 1.0f;
                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_BOOK_ACTOR_VALUE_BONUS, pPlayer_2, &fdelta);
-                pPlayer_2->ModActorValue(ACTOR_VALUE_MODIFIER_PERMANENT, *pSkill, fdelta);
+                pPlayer_2->ModActorValue(ACTOR_VALUE_MODIFIER_PERMANENT, *pinfo, fdelta);
                 SetDoesNotTeach();
                 AddChange(0x20);
                 btaught = true;
@@ -201,12 +201,12 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             }
             else if (TeachesPerk())
             {
-                BGSPerk* pPerk = Data.uTeaches.pPerk;
-                if (pPerk)
+                BGSPerk* pperk = Data.uTeaches.pPerk;
+                if (pperk)
                 {
-                    unsigned char ucRank = pPlayer_2->GetPerkRank(pPerk);
-                    pPlayer_2->AddPerk(pPerk, 0);
-                    btaught = ucRank != pPlayer_2->GetPerkRank(pPerk);
+                    unsigned char ucRank = pPlayer_2->GetPerkRank(pperk);
+                    pPlayer_2->AddPerk(pperk, 0);
+                    btaught = ucRank != pPlayer_2->GetPerkRank(pperk);
                 }
             }
             BooksRead::Event kEvent(this, btaught && TeachesSkill(), btaught && TeachesPerk());

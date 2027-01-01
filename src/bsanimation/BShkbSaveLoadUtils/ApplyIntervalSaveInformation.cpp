@@ -102,12 +102,12 @@ void ApplyIntervalSaveInformation(const hkbBehaviorGraph& arLocalBehavior, hkbSt
 
     for (unsigned int i = usStartIndex; i < uiEnd; ++i) {
         const BShkbUtils::SavedIntervalTransitionInfo& rData = arIntervalDataA.pBuffer[i];
-        const hkArray<hkbTransitionInfo>* pTransitions = rData.bWildcardTransition ? pWildcardTransitions : pStateTransitions;
+        const hkArray<hkbTransitionInfo>* pdataToUse = rData.bWildcardTransition ? pWildcardTransitions : pStateTransitions;
         hkArray<unsigned char>* pFlags = rData.bWildcardTransition ? pWildcardFlags : pStateFlags;
 
         bool bFound = false;
-        for (int j = 0; !bFound && pTransitions && j < pTransitions->getSize(); ++j) {
-            const hkbTransitionInfo& rTransition = (*pTransitions)[j];
+        for (int j = 0; !bFound && pdataToUse && j < pdataToUse->getSize(); ++j) {
+            const hkbTransitionInfo& rTransition = (*pdataToUse)[j];
             if (!(rTransition.m_flags & 0x20) && ((rTransition.m_flags & 1) || (rTransition.m_flags & 2))) {
                 int iToStateIndex = arStateMachine.getStateIndex(rTransition.m_toStateId);
                 if (iToStateIndex >= 0 && iToStateIndex < arStateMachine.m_states.getSize() &&

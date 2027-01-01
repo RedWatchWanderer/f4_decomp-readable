@@ -221,23 +221,23 @@ void PlayerCamera::PerformInputProcessing(const InputEvent* apQueueHead)
 {
     if (!pCurrentState || !apQueueHead)
         return;
-    for (const InputEvent* ev = apQueueHead; ev; ev = ev->pNext) {
-        if (ev->eHandled == InputEvent::HR_HANDLED_STOP)
+    for (const InputEvent* pcurrEvent = apQueueHead; pcurrEvent; pcurrEvent = pcurrEvent->pNext) {
+        if (pcurrEvent->eHandled == InputEvent::HR_HANDLED_STOP)
             continue;
         BSInputEventUser* st = pCurrentState;
-        if (st->InputEventHandlingEnabled && st->ShouldHandleEvent(ev)) {
-            switch (ev->eEventType) {
-            case IET_BUTTON: st->OnButtonEvent(ev); break;
-            case IET_CHAR: st->OnCharEvent(ev); break;
-            case IET_MOUSE_MOVE: st->OnMouseMoveEvent(ev); break;
-            case IET_CURSOR_MOVE: st->OnCursorMoveEvent(ev); break;
-            case IET_THUMBSTICK: st->OnThumbstickEvent(ev); break;
-            case IET_DEVICE_CONNECT: st->OnDeviceConnectEvent(ev); break;
-            case IET_KINECT: st->OnKinectEvent(ev); break;
+        if (st->InputEventHandlingEnabled && st->ShouldHandleEvent(pcurrEvent)) {
+            switch (pcurrEvent->eEventType) {
+            case IET_BUTTON: st->OnButtonEvent(pcurrEvent); break;
+            case IET_CHAR: st->OnCharEvent(pcurrEvent); break;
+            case IET_MOUSE_MOVE: st->OnMouseMoveEvent(pcurrEvent); break;
+            case IET_CURSOR_MOVE: st->OnCursorMoveEvent(pcurrEvent); break;
+            case IET_THUMBSTICK: st->OnThumbstickEvent(pcurrEvent); break;
+            case IET_DEVICE_CONNECT: st->OnDeviceConnectEvent(pcurrEvent); break;
+            case IET_KINECT: st->OnKinectEvent(pcurrEvent); break;
             }
         }
         if (bTrailerCameraMode)
-            pCameraState3->HandleInputEvent(ev);
+            pCameraState3->HandleInputEvent(pcurrEvent);
     }
 }
 }   // namespace ns_PlayerCamera_PerformInputProcessing
@@ -1848,8 +1848,8 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
 
     if (spCurrentState.pPtr != nullptr && spCurrentState.pPtr == CameraStatesA[CS_FIRSTPERSON].pPtr)
     {
-        FirstPersonState* pFirstPerson = (FirstPersonState*)CameraStatesA[CS_FIRSTPERSON].pPtr;
-        pFirstPerson->fSittingRotation = pFirstPerson->fSittingPitch = 0.0f;
+        FirstPersonState* pstate = (FirstPersonState*)CameraStatesA[CS_FIRSTPERSON].pPtr;
+        pstate->fSittingRotation = pstate->fSittingPitch = 0.0f;
     }
 
     bool bThirdPersonOrAbove = false;
@@ -3640,23 +3640,23 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
   if (arCollidedActorP && spplayerMount.ptr == arCollidedActorP)
     arCollidedActorP = 0;
   if (sptarget.ptr) {
-    Actor *actor = sptarget.ptr->formType == 0x41 ? sptarget.ptr : 0;
-    if (actor && actor->pCurrentProcess) {
-      bool occupied = actor->pCurrentProcess->GetOccupiedFurniture().valid();
-      if (occupied && actor->actorState.GetSitSleepState() != 3 &&
-          actor->actorState.GetSitSleepState() != 7) {
+    Actor *pactor = sptarget.ptr->formType == 0x41 ? sptarget.ptr : 0;
+    if (pactor && pactor->pCurrentProcess) {
+      bool inFurniture = pactor->pCurrentProcess->GetOccupiedFurniture().valid();
+      if (inFurniture && pactor->actorState.GetSitSleepState() != 3 &&
+          pactor->actorState.GetSitSleepState() != 7) {
         if (arCollidedActorP != pPlayer_2)
           fCurPlayerVisible = 1.0f;
       } else {
-        float radius = occupied                       ? fCameraCasterTargetFurnitureSize_G_uValue_str
+        float radius = inFurniture                       ? fCameraCasterTargetFurnitureSize_G_uValue_str
                        : PowerArmor_QActorInPowerArmor(*sptarget.ptr) ? fCameraCasterTargetPASize_G_uValue_str
                                                       : fCameraCasterTargetSize_G_uValue_str;
         radius *= fBS2HkScaleSC_PlayerCamera;
         float offset = fCharControllerCheckHeightOffset_G_uValue_str;
-        bool hit = CameraCaster_KeepOutOfCharacter(sptarget.ptr, arCollisionPoint, radius,
+        bool keepOut = CameraCaster_KeepOutOfCharacter(sptarget.ptr, arCollisionPoint, radius,
                                  Actor_GetHeight(sptarget.ptr) - offset);
-        if (hit || fCurPlayerVisible < fMinTimeInvisible_G_uValue_str) {
-          if (hit)
+        if (keepOut || fCurPlayerVisible < fMinTimeInvisible_G_uValue_str) {
+          if (keepOut)
             fCurPlayerVisible = 0.0f;
           fCurPlayerVisible += appTimer_fDelta;
           if (!arCollidedActorP)
@@ -5134,9 +5134,9 @@ uint32_t BSTArray_Add_PlayerCamera(void* pThis, void* aP0) {
 // @f4 0x14124efb0  bscore/bstarrayalg.h:197
 uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -5150,9 +5150,9 @@ uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t st
 // @f4 0x14124f010  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -5166,9 +5166,9 @@ uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
 // @f4 0x14124f070  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -6010,12 +6010,12 @@ struct EntryPointerSmallArray : BSTSmallArrayHeapAllocator<0x68> {
 uint32_t EntryPointerSmallArray::BSTArray_Add_PlayerCamera_2(const BSTSmartPointer_TESCameraState& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x68> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(BSTSmartPointer_TESCameraState));
-    if (index != 0xFFFFFFFF) {
+    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(BSTSmartPointer_TESCameraState));
+    if (iindex != 0xFFFFFFFF) {
         BSTSmartPointer_TESCameraState* items = local ? reinterpret_cast<BSTSmartPointer_TESCameraState*>(data.inlineData) : static_cast<BSTSmartPointer_TESCameraState*>(data.heap);
-        new (&items[index]) BSTSmartPointer_TESCameraState(aValue);
+        new (&items[iindex]) BSTSmartPointer_TESCameraState(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_PlayerCamera_2
 

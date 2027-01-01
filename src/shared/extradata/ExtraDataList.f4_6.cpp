@@ -98,13 +98,13 @@ void ExtraDataList::SetRagDollData(TESObjectREFR* apRef)
 {
     ScopedMemoryContext context(94);
     if (apRef) {
-        ExtraRagDollData* pExtra = static_cast<ExtraRagDollData*>(ExtraDataList_GetExtraData(this, kExtraData_RagDollData));
-        if (!pExtra) {
-            pExtra = new ExtraRagDollData();
-            pExtra->pData = new RagDollData();
-            AddExtra(pExtra);
+        ExtraRagDollData* pextra = static_cast<ExtraRagDollData*>(ExtraDataList_GetExtraData(this, kExtraData_RagDollData));
+        if (!pextra) {
+            pextra = new ExtraRagDollData();
+            pextra->pData = new RagDollData();
+            AddExtra(pextra);
         }
-        pExtra->pData->UpdateDataFromReference(apRef);
+        pextra->pData->UpdateDataFromReference(apRef);
     } else {
         RemoveExtra(kExtraData_RagDollData);
     }

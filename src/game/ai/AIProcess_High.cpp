@@ -1554,18 +1554,18 @@ void AIProcess::ProcessCannibal(Actor *apActor) throw() {
       !sptarget.m_pObject->TestFlag(5)) {
     if (apActor->GetWeaponState() >= 3)
       apActor->DrawWeaponMagicHands(false);
-    Actor *target = sptarget.m_pObject->cFormType == 0x41
+    Actor *pactor = sptarget.m_pObject->cFormType == 0x41
                         ? static_cast<Actor *>(sptarget.m_pObject)
                         : 0;
     if (!GetCurrentActionComplete()) {
       if (pHigh)
         pHigh->fActivationHeight =
             sptarget.m_pObject->data.Location.z - apActor->data.Location.z;
-      if (apActor->PerformAction(AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal(), target)) {
+      if (apActor->PerformAction(AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal(), pactor)) {
         if (apActor == TESObjectREFR_pPlayerRefr)
           CorpseEaten::NotifyOfCorpseEaten();
-        if (target)
-          target->SetHasBeenEaten(true);
+        if (pactor)
+          pactor->SetHasBeenEaten(true);
         SetCurrentActionComplete(true);
         if (pHigh)
           pHigh->bPickNewIdle = false;
@@ -1575,10 +1575,10 @@ void AIProcess::ProcessCannibal(Actor *apActor) throw() {
     } else if (pHigh && pHigh->bPickNewIdle) {
       AddToProcedureIndexRunning(apActor, 1);
       pPlayer_2->ReenableInputForPlayer();
-      if (target) {
-        if (!target->GetEditorDead()) {
-          target->AttackAlarm(apActor, false);
-          target->pCurrentProcess->SetRunOncePackage(0, target);
+      if (pactor) {
+        if (!pactor->GetEditorDead()) {
+          pactor->AttackAlarm(apActor, false);
+          pactor->pCurrentProcess->SetRunOncePackage(0, pactor);
         }
         apActor->pCurrentProcess->SetRunOncePackage(0, pPlayer_2);
         pPlayer_2->SetAIControlledPackage(false);
@@ -2083,9 +2083,9 @@ public:
 void AIProcess::ClearSubGraphs(const Actor& arActorC, bool abKeepingGraphManagerC)
 {
     if (pMiddleHigh) {
-        for (uint32_t index = 0; index < pMiddleHigh->SubGraphHandleA.size; ++index) {
-            if (pMiddleHigh->SubGraphHandleA[index].size != 0) {
-                BGSAnimationSystemUtils::ReleaseSubGraph(arActorC, pMiddleHigh->SubGraphHandleA[index], abKeepingGraphManagerC);
+        for (uint32_t ui = 0; ui < pMiddleHigh->SubGraphHandleA.size; ++ui) {
+            if (pMiddleHigh->SubGraphHandleA[ui].size != 0) {
+                BGSAnimationSystemUtils::ReleaseSubGraph(arActorC, pMiddleHigh->SubGraphHandleA[ui], abKeepingGraphManagerC);
             }
         }
         pMiddleHigh->CurrentDefaultSubGraphID.Clear();
@@ -2172,8 +2172,8 @@ unsigned char AIProcess::LoadInitialSubGraphs(Actor* arActorC, unsigned __int64 
 	unsigned int cellPriority = TES_GetCellPriority(tes_2, arActorC->pParentCell, 0);
 	unsigned __int64 v0 = pMiddleHigh;
 	epriority.u0 = (unsigned int)cellPriority;
-	unsigned char r1 = LoadInitialSubgraphsHelper(arActorC, arAnimationGraphManagerC, &epriority, v0);
-	return (unsigned char)r1;
+	unsigned char bresult = LoadInitialSubgraphsHelper(arActorC, arAnimationGraphManagerC, &epriority, v0);
+	return (unsigned char)bresult;
 	}
 	return 0;
 }
@@ -2317,7 +2317,7 @@ public:
 
 bool AIProcess::AIProcess_LoadInstantInteractionAnimations(Actor& arActor)
 {
-    bool bloaded = false;
+    bool bresult = false;
     if (pMiddleHigh) {
         TESObjectREFR* pfurniture = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pMiddleHigh->hCurrentFurniture, pfurniture);
@@ -2328,15 +2328,15 @@ bool AIProcess::AIProcess_LoadInstantInteractionAnimations(Actor& arActor)
             if (BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(arActor, kRoleFurniture, spfurniture->keywordForm, epriority,
                               *(SubgraphHandleArray*)pMiddleHigh->SubGraphHandleA_pBuffer->subGraphs)) {
                 pMiddleHigh->bQueuedInstantInteractionAnimation = true;
-                bloaded = true;
+                bresult = true;
             }
         }
     }
-    if (!bloaded) {
+    if (!bresult) {
         if (BGSAnimationSystemUtils_InitializeActorInstant(arActor, true))
-            bloaded = (arActor.uiFormFlags & 0xc0000) == 0x80000;
+            bresult = (arActor.uiFormFlags & 0xc0000) == 0x80000;
     }
-    return bloaded;
+    return bresult;
 }
 }   // namespace ns_AIProcess_LoadInstantInteractionAnimations
 
@@ -4464,10 +4464,10 @@ TESPackage* __fastcall AIProcess_GetPackageThatIsRunning_2(AIProcess* thisPtr);
 bool __fastcall AIProcess_IsActorInsideAmbushArea(AIProcess* thisPtr, Actor* apActor, Actor* apTarget)
 {
 	if (thisPtr->pHigh) {
-		TESPackage* area = AIProcess_GetPackageThatIsRunning_2(thisPtr);
-		if (!area)
+		TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(thisPtr);
+		if (!pPack)
 			return false;
-		if (area->IsInside(apTarget, apActor, 0, -1.0f, false))
+		if (pPack->IsInside(apTarget, apActor, 0, -1.0f, false))
 			return true;
 	}
 	return false;
@@ -5829,15 +5829,15 @@ void AIProcess::ProcessObserveCombat(Actor *apActor) throw() {
     return;
   }
   package->Update(apActor);
-  bool threatened = package->IsActorWithinThreatArea(*apActor);
+  bool bactorIsInArea = package->IsActorWithinThreatArea(*apActor);
   if (!Actor_IsPathing(apActor)) {
     package->LookAtCombatants(apActor, true);
     package->MakeCombatComment(apActor, true);
     if (appTimer_uiLastTime > package->iLastPathRequestTime + 1500) {
       package->iLastPathRequestTime = appTimer_uiLastTime;
-      float radius = package->GetEventRadius();
+      float eventRadius = package->GetEventRadius();
       ActorState_DoSetMoveMode(&apActor->movement, 128);
-      if (threatened) {
+      if (bactorIsInArea) {
         BSTSmartPointer<PathingRequestFlee> spfleeRequest(
             new PathingRequestFlee);
         spfleeRequest->traversalFlags = apActor->GetTraversalFlags();
@@ -5852,7 +5852,7 @@ void AIProcess::ProcessObserveCombat(Actor *apActor) throw() {
               package->CreateAvoidNodeArray());
           spfleeRequest->spAvoidNodes.Set(avoid.ptr);
         }
-        spfleeRequest->fFleeDistance = radius + 128.0f;
+        spfleeRequest->fFleeDistance = eventRadius + 128.0f;
         spfleeRequest->Start.SetHeading(apActor->dispatch->GetHeading(apActor));
         spfleeRequest->Goal.SetPointToFace(package->GetEventCenter(), FLT_MIN);
         spfleeRequest->Goal.Location.uiFlags |= 2;
@@ -5867,7 +5867,7 @@ void AIProcess::ProcessObserveCombat(Actor *apActor) throw() {
     package->LookAtCombatants(apActor, true);
     package->MakeCombatComment(apActor, true);
   }
-  if (!threatened)
+  if (!bactorIsInArea)
     apActor->EndInterruptPackage(false);
 }
 }   // namespace ns_AIProcess_ProcessObserveCombat
@@ -7140,11 +7140,11 @@ void AIProcess::StartCombatFleePackage(Actor* apActor, Actor* apTarget)
 		return;
 	}
 
-	TESPackage* pRunOncePackage = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
-	if (pRunOncePackage != nullptr && pRunOncePackage->PackData_cPackType == 22)
+	TESPackage* prunOncePackage = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
+	if (prunOncePackage != nullptr && prunOncePackage->PackData_cPackType == 22)
 	{
 		// The handle is written into the storage the face name reuses later.
-		FleePackage_AddAvoidedRef((FleePackage*)pRunOncePackage, TESObjectREFR_GetHandle(apTarget, (BSPointerHandle*)&sAfraid));
+		FleePackage_AddAvoidedRef((FleePackage*)prunOncePackage, TESObjectREFR_GetHandle(apTarget, (BSPointerHandle*)&sAfraid));
 		return;
 	}
 
@@ -7158,9 +7158,9 @@ void AIProcess::StartCombatFleePackage(Actor* apActor, Actor* apTarget)
 		BSsprintf_char_uint64(buffer, 0x100, "%s%s", sexName_1,
 			BSFixedString_QString(&sAfraid));
 		BSFixedString sExpression;
-		bool bTransitioned = AIProcess_TransitionToExpression(this, apActor, *BSFixedString_ctor_char(&sExpression, buffer));
+		bool bresult = AIProcess_TransitionToExpression(this, apActor, *BSFixedString_ctor_char(&sExpression, buffer));
 		BSFixedString_dtor(&sExpression);
-		if (bTransitioned)
+		if (bresult)
 			goto finished;
 	}
 	AIProcess_TransitionToExpression(this, apActor, sAfraid);
@@ -7580,10 +7580,10 @@ public:
 // src: PC_PDB_2019 0x140e3bae0
 int AIProcess::CalculateMoveMode(Actor* apActor, float afDistanceSq, float afShortDistSq, float afLongDistSq, bool balarmcombat, bool abpuretravel)
 {
-    int iMoveMode = 0x41;
+    int emove = 0x41;
     if (pHigh)
     {
-        iMoveMode = apActor->GetMoveMode();
+        emove = apActor->GetMoveMode();
         ActorPackage* ppack = GetActorPackageThatIsRunning();
         uint32_t uiLifeState = apActor->GetLifeState();
         if (uiLifeState == 6 || uiLifeState == 3)
@@ -7598,31 +7598,31 @@ int AIProcess::CalculateMoveMode(Actor* apActor, float afDistanceSq, float afSho
         if (apActor->GetForceRun())
             return 0x81;
 
-        if (!iMoveMode)
-            iMoveMode = 0x41;
+        if (!emove)
+            emove = 0x41;
 
         if (balarmcombat)
         {
-            iMoveMode = 0x81;
+            emove = 0x81;
         }
         else if (abpuretravel)
         {
             const ActorState& rState = *apActor;
             uint32_t uiFlyState = rState.GetFlyState();
             if (uiFlyState == 0 || uiFlyState == 5)
-                iMoveMode = 0x41;
+                emove = 0x41;
             else
-                iMoveMode |= 0x800;
+                emove |= 0x800;
         }
         else
         {
             if (apActor->GetMoveMode() & 0x80)
-                iMoveMode = (afDistanceSq < afShortDistSq) ? 0x41 : 0x81;
+                emove = (afDistanceSq < afShortDistSq) ? 0x41 : 0x81;
             else
-                iMoveMode = (afDistanceSq > afLongDistSq) ? 0x81 : 0x41;
+                emove = (afDistanceSq > afLongDistSq) ? 0x81 : 0x41;
         }
     }
-    return iMoveMode;
+    return emove;
 }
 }   // namespace ns_AIProcess_CalculateMoveMode
 
@@ -7833,13 +7833,13 @@ void AIProcess::FinishDying(Actor* apActor)
         {
             float ftime = fHourLastProcessed;
             float fcurrent = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-            float elapsed;
+            float fdif;
             if (!(fcurrent >= ftime))
-                elapsed = ftime + 23.0f - fcurrent;
+                fdif = ftime + 23.0f - fcurrent;
             else
-                elapsed = fcurrent - ftime;
+                fdif = fcurrent - ftime;
             float threshold = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * 0.0005f;
-            bool skip = threshold > elapsed;
+            bool skip = threshold > fdif;
             bool* pskip = &skip;
             if (*pskip)
                 return;
@@ -11705,8 +11705,8 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
         process->pTargetFormList = ReadForm<BGSListForm>(apLoadGameBuffer);
 
         BSSimpleList_TESObjectREFR_ptr& head = process->GenericLocationsList;
-        uint32_t locCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-        for (uint32_t i = 0; i < locCount; ++i) {
+        uint32_t isaveGameCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        for (uint32_t i = 0; i < isaveGameCount; ++i) {
             TESObjectREFR* reference = ReadForm<TESObjectREFR>(apLoadGameBuffer);
             if (!reference)
                 continue;
@@ -11837,7 +11837,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
     if (process->pHigh) {
         MemoryContext highContext;
         highContext.Enter(109);
-        void* savedActor = BGSLoadFormData_GetActor(&apLoadGameBuffer->formContext);
+        void* pactor = BGSLoadFormData_GetActor(&apLoadGameBuffer->formContext);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->greetingFlag, 1, 1);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->continuingPackageforPC, 1, 1);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->activateAnim, 1, 1);
@@ -11937,9 +11937,9 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
             process->pHigh->greetTopic = new DialogueItem();
             DialogueItem_LoadGame(process->pHigh->greetTopic, apLoadGameBuffer);
         }
-        uint32_t areas = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+        uint32_t uinumAvoidNodes = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
         process->pHigh->avoidAreas = nullptr;
-        while (areas > 0) {
+        while (uinumAvoidNodes > 0) {
             void* storage = Allocate(sizeof(AvoidAreaStruct));
             AvoidAreaStruct* area = storage ? new (storage) AvoidAreaStruct() : nullptr;
             PathingStreamLoadGame bounds;
@@ -11950,7 +11950,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
             PathingStreamLoadGame_dtor(&bounds);
             area->next = process->pHigh->avoidAreas;
             process->pHigh->avoidAreas = area;
-            --areas;
+            --uinumAvoidNodes;
         }
         bool bhasDetectionEvent = false;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasDetectionEvent, 1, 1);
@@ -11982,17 +11982,17 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
         uint32_t known = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
         BSTArray_SetSize_ActorKnowledge(&process->pHigh->knowledgeArray, known);
         for (uint32_t i = 0; i < known; ++i) {
-            auto& entry = process->pHigh->knowledgeArray.Items()[i];
-            BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &entry.formID);
+            auto& data = process->pHigh->knowledgeArray.Items()[i];
+            BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &data.formID);
             void* storage = Allocate(0x58);
             RefObject* knowledge = storage ? ActorKnowledge_ctor(storage) : nullptr;
-            auto old = static_cast<RefObject*>(entry.knowledge);
+            auto old = static_cast<RefObject*>(data.knowledge);
             if (old != knowledge) {
                 if (knowledge) _InterlockedIncrement(&knowledge->count);
-                entry.knowledge = knowledge;
+                data.knowledge = knowledge;
                 if (old && !_InterlockedDecrement(&old->count)) old->DeleteThis();
             }
-            ActorKnowledge_LoadGame(entry.knowledge, apLoadGameBuffer);
+            ActorKnowledge_LoadGame(data.knowledge, apLoadGameBuffer);
         }
         auto& knowledge = process->pHigh->knowledgeArray;
         if (knowledge.size > 1) {
@@ -12046,7 +12046,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         if (attackDataEvent.data != BSFixedString_QEmptyString_empty.data)
-            BGSAttackDataMap_FindAttackData(*Actor_GetAttackDataMap(savedActor), &attackDataEvent, &process->pHigh->attackData);
+            BGSAttackDataMap_FindAttackData(*Actor_GetAttackDataMap(pactor), &attackDataEvent, &process->pHigh->attackData);
         bool bloadData = true;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bloadData, 1, 1);
         uint32_t diagK = process->pHigh->idleTarget;
@@ -12214,9 +12214,9 @@ void AIProcess::StartNewPackage(Actor* apActor, TESPackage* apPack)
     bool bqueue = false;
     if (pHigh) {
         bqueue = true;
-        TESIdleForm* idle = *(TESIdleForm**)((char*)apPack + 0x78);
-        if (idle) {
-            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, idle, bqueue, nullptr);
+        TESIdleForm* pstartidle = *(TESIdleForm**)((char*)apPack + 0x78);
+        if (pstartidle) {
+            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, pstartidle, bqueue, nullptr);
             AIProcess_SetBeginIdlesPlayed(this, bqueue);
         } else {
             pMiddleHigh->bPickPackIdle = true;
@@ -12368,10 +12368,10 @@ void AIProcess::AIProcess_ChangePackage(Actor* apActor, TESPackage* apPack)
     bool bqueue = false;
     if (pHigh)
     {
-        TESIdleForm* pIdle = apPack->OnChange.pIdle;
+        TESIdleForm* pstartidle = apPack->OnChange.pIdle;
         bqueue = true;
-        if (pIdle)
-            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, pIdle, true, 0);
+        if (pstartidle)
+            AIProcess_SetupSpecialIdle(this, *apActor, DO_ACTION_IDLE, pstartidle, true, 0);
     }
 
     TESTopicInfo* pinfo = TESPackage_GetOnChangeTopicInfo(apPack, apActor);
@@ -13948,14 +13948,14 @@ private:
 // src: PC_PDB_2019 0x140e45d00
 bool AIProcess::CanSetActionHeadTrackTarget() const
 {
-    bool canSet = false;
+    bool bresult = false;
     if (pHigh) {
-        bool active = false;
-        for (int type = kProcedure; type >= kAction && !active; --type)
-            active = pHigh->HasHeadTrackTarget(type);
-        canSet = !active;
+        bool bfound = false;
+        for (int type = kProcedure; type >= kAction && !bfound; --type)
+            bfound = pHigh->HasHeadTrackTarget(type);
+        bresult = !bfound;
     }
-    return canSet;
+    return bresult;
 }
 }   // namespace ns_AIProcess_CanSetActionHeadTrackTarget
 
@@ -15043,22 +15043,22 @@ void AIProcess::UpdateDetection(Actor* apOwner, Actor* apTarget)
 {
     if (pHigh && apTarget->pCurrentProcess && apTarget->pCurrentProcess->pHigh && BSTSingletonSDMBase_pinstanceS_ProcessLists->bDetectionEnabled)
     {
-        ActorKnowledge* pKnowledge = GetActorKnowledge_Util(pHigh, apTarget);
+        ActorKnowledge* pknowledge = GetActorKnowledge_Util(pHigh, apTarget);
         if (CheckShouldListen(apOwner, apTarget))
         {
-            if (!pKnowledge)
+            if (!pknowledge)
             {
-                pKnowledge = CreateActorKnowledge(apOwner, apTarget);
-                pKnowledge->AddDetectionListener(pHigh->spDetectionListener, DETECTION_PRIORITY_3);
+                pknowledge = CreateActorKnowledge(apOwner, apTarget);
+                pknowledge->AddDetectionListener(pHigh->spDetectionListener, DETECTION_PRIORITY_3);
             }
-            else if (!pKnowledge->IsListening())
+            else if (!pknowledge->IsListening())
             {
-                pKnowledge->AddDetectionListener(pHigh->spDetectionListener, DETECTION_PRIORITY_3);
+                pknowledge->AddDetectionListener(pHigh->spDetectionListener, DETECTION_PRIORITY_3);
             }
         }
-        else if (pKnowledge)
+        else if (pknowledge)
         {
-            pKnowledge->RemoveDetectionListener(pHigh->spDetectionListener);
+            pknowledge->RemoveDetectionListener(pHigh->spDetectionListener);
         }
         BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogUpdateDetection();
     }
@@ -15658,9 +15658,9 @@ void UpdateReferenceMotionPoint(const layout::AIProcess* capture, void *referenc
                      14) &
                     7;
     if (mode != 0 && mode != 5) {
-      NiPoint3 point;
-      IMovementState_GetDirectionVector(motion, &point, false);
-      IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(data + 0x48, &FixedStrings_strMovementDirection, &point);
+      NiPoint3 directionVec;
+      IMovementState_GetDirectionVector(motion, &directionVec, false);
+      IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(data + 0x48, &FixedStrings_strMovementDirection, &directionVec);
     }
   }
 }
@@ -18705,20 +18705,20 @@ public:
 void AIProcess::SetDesiredPathingDataFromMovementController(const Actor& arActor)
 {
     if (pHigh && arActor.QMovementControllerNPC()) {
-        IMovementQueryDesiredDeltas* pPathing = static_cast<IMovementQueryDesiredDeltas*>(
+        IMovementQueryDesiredDeltas* pqueryDeltas = static_cast<IMovementQueryDesiredDeltas*>(
             arActor.QMovementControllerNPC()->GetInterface(&IMovementQueryDesiredDeltas_TypeString));
-        if (pPathing) {
+        if (pqueryDeltas) {
             NiPoint3 movementEuler;
             arActor.GetEulerAngles(movementEuler);
             MovementUtils::ComputeDirectionFromEulerAngles(movementEuler, pHigh->PathingCurrentMovementSpeed);
             pHigh->PathingCurrentMovementSpeed *= arActor.GetMovementSpeed();
             arActor.GetDesiredLocation(pHigh->PathingCurrentRotationSpeed);
             pHigh->PathingDesiredPosition = NiPoint3_ZERO;
-            pPathing->GetLocation(pHigh->PathingDesiredOrientation);
+            pqueryDeltas->GetLocation(pHigh->PathingDesiredOrientation);
             NiPoint3 desiredMovementAngle;
-            pPathing->GetDesiredAngles(desiredMovementAngle);
+            pqueryDeltas->GetDesiredAngles(desiredMovementAngle);
             MovementUtils::ComputeDirectionFromEulerAngles(desiredMovementAngle - pHigh->PathingDesiredOrientation, pHigh->PathingDesiredMovementSpeed);
-            pHigh->PathingDesiredMovementSpeed *= pPathing->GetSpeed();
+            pHigh->PathingDesiredMovementSpeed *= pqueryDeltas->GetSpeed();
             arActor.GetDesiredLocation(pHigh->PathingDesiredRotationSpeed);
             pHigh->bPathingRequestQuickTurn = false;
         }
@@ -19427,11 +19427,11 @@ bool AIProcess::ForceMountToLand(Actor& arMount)
     } else {
         AIProcess* pprocess = arMount.pCurrentProcess;
         if (pprocess) {
-            TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pprocess);
-            if (pPackage) {
-                int iType = pPackage->ePROCEDURE_TYPE;
+            TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pprocess);
+            if (ppack) {
+                int iType = ppack->ePROCEDURE_TYPE;
                 if (Procedure_Action[iType][pprocess->GetProcedureIndexRunning()] == 0x35) {
-                    pPackage->PackData_iPackageSpecificFlags |= 0x800;
+                    ppack->PackData_iPackageSpecificFlags |= 0x800;
                     bLanding = true;
                 }
             }
@@ -20536,7 +20536,7 @@ extern bool AIProcess_CheckforNewPackage(AIProcess *, Actor *, bool) throw();
 
 // src: PC_PDB_2019 0x140e54a30
 void AIProcess::ProcessFleeNonCombat_High(Actor *apActor) throw() {
-  TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
+  TESPackage *ppackage = AIProcess_GetPackageThatIsRunning_2(this);
   if (Actor_IsOverEncumbered(apActor)) {
     AddToProcedureIndexRunning(apActor, 1);
     return;
@@ -20548,23 +20548,23 @@ void AIProcess::ProcessFleeNonCombat_High(Actor *apActor) throw() {
     RefManager::GetSmartPointer(hTarget, sptarget);
   }
   AIProcess_SetLocationForPackage(this, apActor, false);
-  PackageTarget *target = package->pPackTarg;
-  if (!sptarget.m_pObject && target)
-    AIProcess_SetTarget(this, apActor, target->GetTargReference());
+  PackageTarget *ppacktarg = ppackage->pPackTarg;
+  if (!sptarget.m_pObject && ppacktarg)
+    AIProcess_SetTarget(this, apActor, ppacktarg->GetTargReference());
   RefPointer sprefFleeTo(GetGenericLocation());
   if (!sptarget.m_pObject && !sprefFleeTo.m_pObject) {
     AddToProcedureIndexRunning(apActor, 1);
     return;
   }
-  float toRadius = static_cast<float>(TESPackage_GetLocationRadius(package, apActor));
+  float toRadius = static_cast<float>(TESPackage_GetLocationRadius(ppackage, apActor));
   float fromRadius =
-      target ? static_cast<float>(target->GetTargValue()) : -1.0f;
-  bool flee = sprefFleeTo.m_pObject
+      ppacktarg ? static_cast<float>(ppacktarg->GetTargValue()) : -1.0f;
+  bool bstartFlee = sprefFleeTo.m_pObject
                   ? TESObjectREFR_GetDistanceSqFromReference(apActor, sprefFleeTo.m_pObject, false, false,
                                   true) > toRadius * toRadius
                   : TESObjectREFR_GetDistanceSqFromReference(apActor, sptarget.m_pObject, false, false, true) <
                         fromRadius * fromRadius;
-  if (flee) {
+  if (bstartFlee) {
     Actor_EndInterruptPackage(apActor, false);
     TESObjectREFR *from = sptarget.m_pObject;
     apActor->InitiateFlee(from, true, true, false, 0, sprefFleeTo.m_pObject,
@@ -20575,7 +20575,7 @@ void AIProcess::ProcessFleeNonCombat_High(Actor *apActor) throw() {
   } else if (!Actor_IsPathingComplete(apActor)) {
     if (CanPlayIdle(this, apActor))
       PlayIdle(this, apActor);
-  } else if (package->HasFlag(2) || package->HasFlag(1)) {
+  } else if (ppackage->HasFlag(2) || ppackage->HasFlag(1)) {
     AIProcess_SetCurrentActionComplete(this, true);
     AddToProcedureIndexRunning(apActor, 1);
     AIProcess_CheckforNewPackage(this, apActor, false);
@@ -20736,10 +20736,10 @@ private:
 // src: PC_PDB_2019 0x140e59ac0
 bool AIProcess::ProcessEatOneHour_High(Actor* apActor)
 {
-    TESPackage* pPackage = GetPackageThatIsRunning();
-    if (!pPackage)
+    TESPackage* pPack = GetPackageThatIsRunning();
+    if (!pPack)
         return false;
-    if (pPackage->IsActorAtLocation(apActor, false, -1.0f, false)
+    if (pPack->IsActorAtLocation(apActor, false, -1.0f, false)
         || GetActorState(apActor)->DoGetSitSleepState() == SIT_SLEEP_STATE_IS_SITTING)
     {
         SetCurrentActionComplete(true);
@@ -20954,17 +20954,17 @@ void AIProcess::ProcessClearPowerArmorExit_High(Actor *apActor) {
       TESObjectCELL *cell = apActor->pParentCell;
       pathing->FindPointOnNavMesh(apActor->GetWorldspace(), cell,
                                   apActor->location, 200.0f, &gotoPoint);
-      BSTSmartPointer<PathingRequest> request(new PathingRequest);
+      BSTSmartPointer<PathingRequest> sprequest(new PathingRequest);
       {
-        BSTSmartPointer<BSPathingRequest> baseRequest(request);
+        BSTSmartPointer<BSPathingRequest> baseRequest(sprequest);
         TESObjectCELL *goalCell = apActor->pParentCell;
         apActor->BuildRequest(baseRequest, gotoPoint, goalCell,
                               apActor->GetWorldspace(), -1.0f, 0, false);
       }
       BSTSmartPointer<IMovementParameters> spparameters;
       apActor->MakeMovementParametersWalk(spparameters);
-      request.ptr->spDefaultParameters = spparameters;
-      apActor->SetPathfindingGoal(request);
+      sprequest.ptr->spDefaultParameters = spparameters;
+      apActor->SetPathfindingGoal(sprequest);
     }
   }
 }
@@ -21068,17 +21068,17 @@ void AIProcess::ProcessGreetDead_High(Actor* apActor)  // src: PC_PDB_2019 0x140
         return;
     }
 
-    Actor* greetTarget = target->cFormType == 0x41 ? reinterpret_cast<Actor*>(target) : nullptr;
-    if (greetTarget != nullptr)
+    Actor* pact = target->cFormType == 0x41 ? reinterpret_cast<Actor*>(target) : nullptr;
+    if (pact != nullptr)
     {
         float maxDistance = fDeadReactionDistance_uValue_str;
-        float distanceSq = TESObjectREFR_GetDistanceSqFromReference(reinterpret_cast<TESObjectREFR*>(apActor), reinterpret_cast<TESObjectREFR*>(greetTarget), false, false, true);
+        float distanceSq = TESObjectREFR_GetDistanceSqFromReference(reinterpret_cast<TESObjectREFR*>(apActor), reinterpret_cast<TESObjectREFR*>(pact), false, false, true);
         if (distanceSq > maxDistance * maxDistance)
             goto addProcedure;
 
         unsigned int handleBits;
         unsigned int* handle = TESObjectREFR_GetHandle(reinterpret_cast<TESObjectREFR*>(apActor), &handleBits);
-        if (reinterpret_cast<TESObjectREFR*>(greetTarget)->hDialogueItemTarget == *handle)
+        if (reinterpret_cast<TESObjectREFR*>(pact)->hDialogueItemTarget == *handle)
         {
             AIProcess_StopCurrentIdle(this, apActor, false, true);
         }

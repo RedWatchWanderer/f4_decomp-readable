@@ -57,17 +57,17 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
 {
     int eRotType;
-    uint32_t count;
+    uint32_t uiNumKeys;
 
     NiObject_LoadBinary(self, &stream);
-    ReadBytes(&stream, &count, 4);
-    if (count > 0) {
+    ReadBytes(&stream, &uiNumKeys, 4);
+    if (uiNumKeys > 0) {
         ReadBytes(&stream, &eRotType, 4);
         self->m_ucKeySize = NiAnimationKey_ms_keysizes_12[eRotType];
         MakeFunc pfnCreateFunc = NiAnimationKey_ms_loaders_12[eRotType];
-        void* pkRotKeys = pfnCreateFunc(&stream, count);
-        NiAnimationKey_ms_fillderived_12[eRotType](pkRotKeys, count, self->m_ucKeySize);
-        NiRotData_ReplaceAnim(self, pkRotKeys, count, eRotType);
+        void* pkRotKeys = pfnCreateFunc(&stream, uiNumKeys);
+        NiAnimationKey_ms_fillderived_12[eRotType](pkRotKeys, uiNumKeys, self->m_ucKeySize);
+        NiRotData_ReplaceAnim(self, pkRotKeys, uiNumKeys, eRotType);
     }
 }
 }   // namespace ns_NiRotData_LoadBinary

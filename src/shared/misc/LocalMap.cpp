@@ -577,11 +577,11 @@ void LocalMapRenderer::SetupFogOfWar()
 
     TES* tes = (TES*)tes_2;
     TESObjectCELL* cell = tes->pInteriorCell;
-    bool hasCell = cell != 0;
+    bool binterior = cell != 0;
     BuildOverlayFunctor builder;
     builder.pparent = spFogOfWarOverlay;
-    builder.ussampleDensity = hasCell ? 0x20 : 0x10;
-    if (hasCell)
+    builder.ussampleDensity = binterior ? 0x20 : 0x10;
+    if (binterior)
     {
         builder.minExtent = Camera_MinExtent;
         builder.maxExtent = Camera_MaxExtent;
@@ -615,9 +615,9 @@ void LocalMapRenderer::SetupFogOfWar()
         }
     }
 
-    NiPoint3 translate = spFogOfWarOverlay->m_kLocal.m_Translate;
-    translate.z = (Camera_MinExtent.z + Camera_MaxExtent.z) * 0.5f;
-    spFogOfWarOverlay->m_kLocal.m_Translate = translate;
+    NiPoint3 fogTranslate = spFogOfWarOverlay->m_kLocal.m_Translate;
+    fogTranslate.z = (Camera_MinExtent.z + Camera_MaxExtent.z) * 0.5f;
+    spFogOfWarOverlay->m_kLocal.m_Translate = fogTranslate;
 
     NiUpdateData upd = { 0.0f, 0, 0, 0, 0 };
     NiAVObject_Update(spFogOfWarOverlay, &upd);
@@ -1070,13 +1070,13 @@ int BSTObjectArena_ForEach_lambda_596895a1(BSTObjectArena_TESObjectCELL_ptr_BSTO
     unsigned int uinumObj = arena->Size;
     TESObjectCELL** pobj = arena->pCurrHeadPos;
     TESObjectCELL** pend = pcurr->cBuffer + 32;
-    int keepGoing = 1;
+    int eresult = 1;
 
     while (uinumObj != 0) {
         --uinumObj;
-        if (keepGoing != 1)
+        if (eresult != 1)
             break;
-        keepGoing = aFunctor->operator()(*pobj);
+        eresult = aFunctor->operator()(*pobj);
         ++pobj;
         if (pobj >= pend) {
             pcurr = pcurr->pNext;
@@ -1086,7 +1086,7 @@ int BSTObjectArena_ForEach_lambda_596895a1(BSTObjectArena_TESObjectCELL_ptr_BSTO
             }
         }
     }
-    return keepGoing;
+    return eresult;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_596895a1
 
@@ -1186,9 +1186,9 @@ public:
 BSContainer::ForEachResult BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_ForEach_lambda_74ce9d00(const Unknown_Lambda& aFunctor) const
 {
     Iterator iter(pHead, pCurrHeadPos);
-    uint32_t count = Size;
-    while (count) {
-        --count;
+    uint32_t uinumObj = Size;
+    while (uinumObj) {
+        --uinumObj;
         aFunctor(*iter.pPos);
         ++iter;
     }
@@ -1222,10 +1222,10 @@ uint32_t AccumulateSceneFunctor_operator_call(Visitor* visitor, TESObjectCELL* o
 
 uint32_t GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
-    uint32_t result = 1;
-    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
+    uint32_t eresult = 1;
+    for (uint32_t x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
+        for (uint32_t y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
@@ -1236,11 +1236,11 @@ uint32_t GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(GridCellArray*
                         continue;
                     apStartCell = 0;
                 }
-                result = AccumulateSceneFunctor_operator_call(arFunctor, pcell);
+                eresult = AccumulateSceneFunctor_operator_call(arFunctor, pcell);
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor
 
@@ -1270,10 +1270,10 @@ uint32_t BuildOverlayFunctor_operator_call(Visitor* visitor, TESObjectCELL* occu
 
 uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* grid, Visitor* arFunctor, TESObjectCELL* apStartCell)
 {
-    uint32_t result = 1;
-    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
+    uint32_t eresult = 1;
+    for (uint32_t x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
+        for (uint32_t y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
@@ -1284,11 +1284,11 @@ uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* gr
                         continue;
                     apStartCell = 0;
                 }
-                result = BuildOverlayFunctor_operator_call(arFunctor, pcell);
+                eresult = BuildOverlayFunctor_operator_call(arFunctor, pcell);
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_BuildOverlayFunctor
 
@@ -1700,16 +1700,16 @@ struct BSTSmartPointer_LocalMapCamera_DefaultState
 
 BSTSmartPointer_LocalMapCamera_DefaultState* BSTSmartPointer_operator_assign_LocalMapCamera(BSTSmartPointer_LocalMapCamera_DefaultState* self, DefaultState* apRhs)
 {
-    DefaultState* previous = self->pPtr;
-    if (apRhs != previous)
+    DefaultState* ptmp = self->pPtr;
+    if (apRhs != ptmp)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->uiRefCount);
         self->pPtr = apRhs;
-        if (previous != NULL)
+        if (ptmp != NULL)
         {
-            if (_InterlockedDecrement(&previous->uiRefCount) == 0)
-                delete previous;
+            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+                delete ptmp;
         }
     }
     return self;
@@ -1732,16 +1732,16 @@ struct BSTSmartPointer_TESCameraState
 
 BSTSmartPointer_TESCameraState* BSTSmartPointer_operator_assign_LocalMap(BSTSmartPointer_TESCameraState* self, TESCameraState* apRhs)
 {
-    TESCameraState* previous = self->pPtr;
-    if (apRhs != previous)
+    TESCameraState* ptmp = self->pPtr;
+    if (apRhs != ptmp)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->uiRefCount);
         self->pPtr = apRhs;
-        if (previous != NULL)
+        if (ptmp != NULL)
         {
-            if (_InterlockedDecrement(&previous->uiRefCount) == 0)
-                delete previous;
+            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+                delete ptmp;
         }
     }
     return self;
@@ -2140,15 +2140,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1401e02e0  bscore/BSTArray.inl:731
@@ -2275,9 +2275,9 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectAre
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_Page* next = list->pAvail->pNext;
+            BSTObjectArena_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }

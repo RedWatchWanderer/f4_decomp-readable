@@ -178,7 +178,7 @@ public:
 bool TESFile::TESFile_GenIndexTable(Unknown_ItemNode* pFileList)
 {
     Unknown_ContextScope context(0x61);
-    Unknown_NameNode* names = &listMasters;
+    Unknown_NameNode* pMList = &listMasters;
     uint32_t count = iMasterCount;
     if (m_pMasterPtrs) {
         operator delete[](m_pMasterPtrs, MemoryManager_Instance_cbuffer);
@@ -191,16 +191,16 @@ bool TESFile::TESFile_GenIndexTable(Unknown_ItemNode* pFileList)
     uint32_t index = 0;
     bool result = true;
     m_pMasterPtrs = found;
-    for (; names && names->m_item; names = names->m_pkNext, ++index) {
-        Unknown_ItemNode* node = pFileList;
-        while (node && node->m_item) {
-            Unknown_Item* item = node->m_item;
-            if (!_stricmp(names->m_item, item->unk70)) {
-                found[index] = item;
+    for (; pMList && pMList->m_item; pMList = pMList->m_pkNext, ++index) {
+        Unknown_ItemNode* pFList = pFileList;
+        while (pFList && pFList->m_item) {
+            Unknown_Item* pcheckfile = pFList->m_item;
+            if (!_stricmp(pMList->m_item, pcheckfile->unk70)) {
+                found[index] = pcheckfile;
                 break;
             }
-            node = node->m_pkNext;
-            if (!node || !node->m_item) {
+            pFList = pFList->m_pkNext;
+            if (!pFList || !pFList->m_item) {
                 found[index] = nullptr;
                 result = false;
             }

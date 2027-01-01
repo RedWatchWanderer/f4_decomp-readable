@@ -488,9 +488,9 @@ void TESShout::InitItemImpl() {
         uint32_t iid = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pVariationsA[i].pWord));
         if (iid) {
             AddCompileIndex(iid, GetFile(-1));
-            TESForm* pForm = GetFormByNumericID(iid);
-            if (pForm && pForm->formType == TESWordOfPower::FORM_TYPE) {
-                pVariationsA[i].pWord = static_cast<TESWordOfPower*>(pForm);
+            TESForm* pform = GetFormByNumericID(iid);
+            if (pform && pform->formType == TESWordOfPower::FORM_TYPE) {
+                pVariationsA[i].pWord = static_cast<TESWordOfPower*>(pform);
             } else {
                 pVariationsA[i].pWord = nullptr;
             }
@@ -498,9 +498,9 @@ void TESShout::InitItemImpl() {
         iid = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pVariationsA[i].pSpell));
         if (iid) {
             AddCompileIndex(iid, GetFile(-1));
-            TESForm* pForm = GetFormByNumericID(iid);
-            if (pForm && pForm->formType == SpellItem::FORM_TYPE) {
-                pVariationsA[i].pSpell = static_cast<SpellItem*>(pForm);
+            TESForm* pform = GetFormByNumericID(iid);
+            if (pform && pform->formType == SpellItem::FORM_TYPE) {
+                pVariationsA[i].pSpell = static_cast<SpellItem*>(pform);
             } else {
                 pVariationsA[i].pSpell = nullptr;
             }
@@ -620,15 +620,15 @@ struct TESShout
 
 int TESShout::GetLowestVariation()
 {
-    int count = 0;
+    int eresult = 0;
     for (int i = 0; i < 3; ++i)
     {
         Variation* p = &pVariationsA[i];
         if (p->pWord && p->pSpell)
             break;
-        ++count;
+        ++eresult;
     }
-    return count;
+    return eresult;
 }
 }   // namespace ns_TESShout_GetLowestVariation
 
@@ -1183,8 +1183,8 @@ bool TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* stream, Variat
     scratch.pos = scratch.buffer;
     scratch.field18 = stream->m_currentform_sFormVersion;
 
-    bool result = TESFile_GetChunkData_uint(stream, scratch.pos, scratch.size);
-    if (result)
+    bool bres = TESFile_GetChunkData_uint(stream, scratch.pos, scratch.size);
+    if (bres)
     {
         uint32_t first = 0;
         uint32_t second = 0;
@@ -1196,7 +1196,7 @@ bool TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* stream, Variat
     }
 
     BSStreamer_ScrapAllocator_Free(&scratch);
-    return result;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_TESShout_Variation
 

@@ -368,7 +368,7 @@ public:
 // Removing the edge between two nodes splits the grid unless the far node can still be reached from the near one.
 bool PowerUtils::PowerGrid::NeedsSplitOnRemoval(TESObjectREFR* apNode, TESObjectREFR* apNode1, BSScrapArray<TESObjectREFR*>* apNodesAdjToAPostSplit) const
 {
-    bool bResult = false;
+    bool bsplitNeeded = false;
     bool bleaf = false;
     AdjacencySet* pset0;
     AdjacencySet* padjacencySet1;
@@ -382,9 +382,9 @@ bool PowerUtils::PowerGrid::NeedsSplitOnRemoval(TESObjectREFR* apNode, TESObject
     }
     if (!bleaf) {
         BSScrapArray<TESObjectREFR*> checkedNodesFrom0;
-        bResult = !CollectNodesExcludingEdge(apNode, apNodesAdjToAPostSplit ? *apNodesAdjToAPostSplit : checkedNodesFrom0, apNode, apNode1, true);
+        bsplitNeeded = !CollectNodesExcludingEdge(apNode, apNodesAdjToAPostSplit ? *apNodesAdjToAPostSplit : checkedNodesFrom0, apNode, apNode1, true);
     }
-    return bResult;
+    return bsplitNeeded;
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

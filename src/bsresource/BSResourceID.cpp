@@ -11,16 +11,16 @@
 // @f4 0x141b6ef50  bsresource/BSResourceID.cpp:17
 // Builds the path-normalising table: lower case, '/' to '\\'.
 char* BSResource_RemapTable_ctor(char* table) {
-    char* entry = table;
-    for (int32_t c = 0; static_cast<size_t>(c) < 256; ++c, ++entry) {
+    char* p = table;
+    for (int32_t c = 0; static_cast<size_t>(c) < 256; ++c, ++p) {
         if (c != '/') {
             if (c >= 'A' && c <= 'Z') {
-                *entry = static_cast<char>(tolower(c));
+                *p = static_cast<char>(tolower(c));
             } else {
-                *entry = static_cast<char>(c);
+                *p = static_cast<char>(c);
             }
         } else {
-            *entry = '\\';
+            *p = '\\';
         }
     }
     return table;

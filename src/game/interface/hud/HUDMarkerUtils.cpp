@@ -715,10 +715,10 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt32EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt32EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = HUDMarkerUtils_lambda_e16ddf27_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = HUDMarkerUtils_lambda_e16ddf27_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -1045,9 +1045,9 @@ void ClearPagedQueue(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* q,
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = q->pAvail->pNext;
+            BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -1212,10 +1212,10 @@ Record* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::BSTObjectArena_
             pCurrHeadPos = block;
     }
 
-    Record* record = pCurrAddPos;
+    Record* presult = pCurrAddPos;
     ++Size;
     ++pCurrAddPos;
-    return record;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve
 

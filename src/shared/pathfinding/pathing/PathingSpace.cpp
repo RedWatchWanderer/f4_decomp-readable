@@ -199,8 +199,8 @@ bool PathingSpace::IsEqual(const BSTSmartPointer<BSPathingSpace>& aspSpace) cons
 {
     bool bResult = false;
     if (aspSpace->QType() == QType()) {
-        BSTSmartPointer<PathingSpace> spOther(static_cast<PathingSpace*>(aspSpace.get()));
-        bResult = spOther->eType == eType && spOther->pWorldSpace == pWorldSpace;
+        BSTSmartPointer<PathingSpace> sppathingSpace(static_cast<PathingSpace*>(aspSpace.get()));
+        bResult = sppathingSpace->eType == eType && sppathingSpace->pWorldSpace == pWorldSpace;
     }
     return bResult;
 }

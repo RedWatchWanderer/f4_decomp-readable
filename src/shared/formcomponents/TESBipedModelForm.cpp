@@ -663,9 +663,9 @@ void TESBipedModelForm::CalcFemaleFilename(
     if (apMaleFilename && *apMaleFilename) {
         char filename[260];
         strcpy_s(filename, sizeof(filename), apMaleFilename);
-        char* marker = strstr(filename, "\\M\\");
-        if (marker) {
-            marker[1] = 'F';
+        char* pMdir = strstr(filename, "\\M\\");
+        if (pMdir) {
+            pMdir[1] = 'F';
             aOutFemaleFilename.Set(filename, 0);
         }
     }

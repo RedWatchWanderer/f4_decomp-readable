@@ -71,23 +71,23 @@ void ScriptRunner::Endian(Script* apScript)
     ScriptLocals* cloned = apScript->CloneLocals();
     m_currentVars = cloned;
     iCurrentLine = 0;
-    TESObjectREFR* owner = 0;
+    TESObjectREFR* pRefObject = 0;
     unsigned iSkipLines = 0;
     for (; offset < apScript->dataSize; ) {
         ++iCurrentLine;
         m_global = 0;
-        SCRIPT_OUTPUT expression = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + offset));
+        SCRIPT_OUTPUT eNextExp = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + offset));
         offset += 2;
-        if (expression == Reference) {
+        if (eNextExp == Reference) {
             unsigned index = *reinterpret_cast<const short*>(apScript->m_data + offset);
             offset += 2;
             SCRIPT_REFERENCED_OBJECT* ref = apScript->GetReferencedObject(index, m_currentVars);
             if (ref && ref->pForm)
-                owner = dynamic_cast<TESObjectREFR*>(ref->pForm);
-            expression = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + offset));
+                pRefObject = dynamic_cast<TESObjectREFR*>(ref->pForm);
+            eNextExp = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + offset));
             offset += 2;
-            if (!owner && (!ref || !ref->uiVariableID)) {
-                SCRIPT_FUNCTION* fn = ScriptCompiler::GetFunctionDef(expression);
+            if (!pRefObject && (!ref || !ref->uiVariableID)) {
+                SCRIPT_FUNCTION* fn = ScriptCompiler::GetFunctionDef(eNextExp);
                 if (fn)
                     ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", fn->pFunctionName, apScript->GetFormEditorID());
                 else
@@ -96,11 +96,11 @@ void ScriptRunner::Endian(Script* apScript)
                 break;
             }
         } else {
-            owner = 0;
+            pRefObject = 0;
         }
         int iLineSize = *reinterpret_cast<const short*>(apScript->m_data + offset);
         offset += 2;
-        if (!EvaluateLine(apScript, expression, owner, iLineSize, offset, iSkipLines, iCurrentLine, true, false)) {
+        if (!EvaluateLine(apScript, eNextExp, pRefObject, iLineSize, offset, iSkipLines, iCurrentLine, true, false)) {
             apScript->dataSize = 0;
             break;
         }

@@ -104,14 +104,14 @@ bool NiSkinInstance::GetFlattenedBoneReference(unsigned int auiBone, BSFlattened
         const NiTransform* pkWorldTrans = m_ppkBoneWorldTransforms[auiBone];
         if (pkWorldTrans) {
             NiAVObject* pkPrev = 0;
-            NiAVObject* pkCur = m_pkRootParent;
-            while (pkCur && !bfound) {
+            NiAVObject* pObject = m_pkRootParent;
+            while (pObject && !bfound) {
                 FindFlattenedBoneReferenceFromWorldPointer visitor = { pkWorldTrans, pkPrev, &arOutBoneRef };
-                if (BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pkCur, visitor) == BSVisit::Stop) {
+                if (BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pObject, visitor) == BSVisit::Stop) {
                     bfound = true;
                 } else {
-                    pkPrev = pkCur;
-                    pkCur = pkCur->m_pkParent;
+                    pkPrev = pObject;
+                    pObject = pObject->m_pkParent;
                 }
             }
         }

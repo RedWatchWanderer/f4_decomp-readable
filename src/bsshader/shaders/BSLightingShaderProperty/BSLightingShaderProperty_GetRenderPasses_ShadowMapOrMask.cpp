@@ -233,25 +233,25 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
     BSRenderPass* ppass = kDepthMapRenderPassListA[uiLightIndex].pPassList;
     if (ppass)
     {
-        uint32_t uiPassEnum = ppass->uiPassEnum;
+        uint32_t uitechnique = ppass->uiPassEnum;
         ppass->ucLODMode = ucShadowLight;
-        uiPassEnum &= 0xfffe1fff;
+        uitechnique &= 0xfffe1fff;
         if (auiRenderMode == 0xd)
         {
-            uiPassEnum |= 0x2000;
+            uitechnique |= 0x2000;
         }
         else
         {
-            uiPassEnum |= 0x4000;
+            uitechnique |= 0x4000;
             if (auiRenderMode == 0xe || auiRenderMode == 0x10)
-                uiPassEnum |= 0x8000;
+                uitechnique |= 0x8000;
             else if (auiRenderMode == 0x11)
-                uiPassEnum |= 0x10000;
+                uitechnique |= 0x10000;
             if ((this->ulFlags & 0x400000000ULL) && BSShaderManager_St_spClipVolumeGeom_m_pObject)
-                uiPassEnum |= 0x100;
+                uitechnique |= 0x100;
             if (this->pEffectData && this->pEffectData->spBlockOutTexture)
             {
-                uiPassEnum |= 0x10000000;
+                uitechnique |= 0x10000000;
                 if (ppass->pCommandBuffer)
                 {
                     BSGraphics_gRenderer.CleanupCommandBuffer(ppass->pCommandBuffer);
@@ -262,47 +262,47 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
         }
         if (this->ulFlags & 0x10000000000000ULL)
             ppass->eAccumulationHint = 0x15;
-        ppass->uiPassEnum = uiPassEnum;
+        ppass->uiPassEnum = uitechnique;
     }
     else
     {
-        uint32_t uiPassEnum;
+        uint32_t uitechnique;
         if (uiLightIndex != 0 && kDepthMapRenderPassListA[0].pPassList)
         {
-            uiPassEnum = kDepthMapRenderPassListA[0].pPassList->uiPassEnum & 0xfffe7fff;
+            uitechnique = kDepthMapRenderPassListA[0].pPassList->uiPassEnum & 0xfffe7fff;
         }
         else
         {
-            uiPassEnum = DetermineUtilityShaderDecl();
+            uitechnique = DetermineUtilityShaderDecl();
             if (apGeom->ucType == 0xf)
             {
-                uiPassEnum |= 0x200040;
+                uitechnique |= 0x200040;
                 if ((this->ulFlags & 0x200000000000000ULL) > 0)
-                    uiPassEnum |= 0x80;
+                    uitechnique |= 0x80;
             }
             else if (apGeom->IsBSMergeInstancedTriShape())
             {
-                uiPassEnum |= 0xa00000;
+                uitechnique |= 0xa00000;
             }
-            uiPassEnum |= (auiRenderMode == 0xd) ? 0x2000 : 0x4000;
+            uitechnique |= (auiRenderMode == 0xd) ? 0x2000 : 0x4000;
             NiAlphaProperty* pGeomAlphaProp = apGeom->pAlphaProp;
             if (pGeomAlphaProp)
             {
                 uint16_t usAlphaFlags = pGeomAlphaProp->usFlags;
                 unsigned char ucShifted = (unsigned char)(usAlphaFlags >> 9);
                 if (ucShifted & 1)
-                    uiPassEnum |= 0x80;
+                    uitechnique |= 0x80;
             }
         }
-        if (uiPassEnum != 0)
+        if (uitechnique != 0)
         {
             if (auiRenderMode == 0x10)
-                uiPassEnum |= 0x8000;
+                uitechnique |= 0x8000;
             else if (auiRenderMode == 0x11)
-                uiPassEnum |= 0x10000;
+                uitechnique |= 0x10000;
             if (this->pEffectData && this->pEffectData->spBlockOutTexture)
-                uiPassEnum |= 0x10000000;
-            BSRenderPass* pNewPass = kDepthMapRenderPassListA[uiLightIndex].Add(BSUtilityShader_pInstance, this, apGeom, uiPassEnum, 0, nullptr,
+                uitechnique |= 0x10000000;
+            BSRenderPass* pNewPass = kDepthMapRenderPassListA[uiLightIndex].Add(BSUtilityShader_pInstance, this, apGeom, uitechnique, 0, nullptr,
                 nullptr, nullptr, nullptr);
             if (pNewPass->pCommandBuffer)
             {

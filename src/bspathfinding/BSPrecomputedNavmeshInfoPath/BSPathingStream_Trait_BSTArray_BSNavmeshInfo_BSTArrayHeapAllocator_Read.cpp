@@ -85,11 +85,11 @@ bool BSPathingStream::Trait<BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator
     }
     else
     {
-        bool bValid = true;  // Q14: the valid flag in the loop's exit test, kept for the bytes (the PDB lists no such local; a break in the loop, or the index tested after it, makes the target DIFFER)
-        for (unsigned int uiIndex = 0; bValid && uiIndex < arVal->size; ++uiIndex)
-            bValid = (*arVal)[uiIndex] != 0;
+        bool bpathValid = true;  // Q14: the valid flag in the loop's exit test, kept for the bytes (the PDB lists no such local; a break in the loop, or the index tested after it, makes the target DIFFER)
+        for (unsigned int i = 0; bpathValid && i < arVal->size; ++i)
+            bpathValid = (*arVal)[i] != 0;
 
-        if (!bValid)
+        if (!bpathValid)
         {
             delete arVal;
             arVal = 0;

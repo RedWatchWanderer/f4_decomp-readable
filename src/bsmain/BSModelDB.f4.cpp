@@ -1133,26 +1133,26 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x141c91120
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiNode(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                const CArgs& src = CArgsA[(uint32_t)(pReq - aRequests)];
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_NiNode(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                const CArgs& src = CArgsA[(uint32_t)(preq - aRequests)];
                 arArgsResult->UserArgs_eLODFadeMult = src.UserArgs_eLODFadeMult;
                 arArgsResult->UserArgs_uiLoadLevel = src.UserArgs_uiLoadLevel;
                 arArgsResult->b0 = src.b0; arArgsResult->b1 = src.b1; arArgsResult->b2 = src.b2;
                 arArgsResult->b3 = src.b3; arArgsResult->b4 = src.b4; arArgsResult->b5 = src.b5;
                 arArgsResult->NameText = src.NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -1172,20 +1172,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_NiNode(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_NiNode(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_NiNode(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource

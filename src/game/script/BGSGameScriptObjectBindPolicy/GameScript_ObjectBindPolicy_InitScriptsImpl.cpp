@@ -732,11 +732,11 @@ void ObjectBindPolicy::InitScriptsImpl(unsigned __int64 auiObject, const BSScrap
     bool balreadyQueued = false;
 
     for (const BSScript::MergedBoundScript& kScript : aBoundInfoA) {
-        BSScript::BoundScript::DiffType eDiffType = kScript.GetDiffType();
-        if (eDiffType == BSScript::BoundScript::kDiffBoth)
+        BSScript::BoundScript::DiffType ediffType = kScript.GetDiffType();
+        if (ediffType == BSScript::BoundScript::kDiffBoth)
             continue;
         bfound = true;
-        bfirst = bfirst || eDiffType == BSScript::BoundScript::kDiffNone || eDiffType == BSScript::BoundScript::kDiffOther;
+        bfirst = bfirst || ediffType == BSScript::BoundScript::kDiffNone || ediffType == BSScript::BoundScript::kDiffOther;
 
         BSFixedString sscriptType(kScript.GetType());
         const char* pScriptType = sscriptType.QString();   // Q14: the name read into a local before the VM call, so QString comes before the VM's table load, as in the game

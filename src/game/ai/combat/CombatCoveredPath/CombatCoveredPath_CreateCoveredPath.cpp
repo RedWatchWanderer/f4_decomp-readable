@@ -289,13 +289,13 @@ bool CombatCoveredPath::CreateCoveredPath(const SolutionPtr &arspPath) {
     if (actor && request.ptr && actor->pCombatController && !(request.ptr->flagBytes[2] & 1) &&
         arspPath.pPtr->nodeCount > 1) {
         CombatState *state = actor->pCombatController->pCombatState;
-        bool lost = state->bTargetLost && !state->bTargetSuspected;
+        bool btargetUnknown = state->bTargetLost && !state->bTargetSuspected;
         CombatCoverLocation *cover =
             spCoverLocation ? spCoverLocation : CombatCoverActorUtilities::GetCoverLocation(*spactor.Get());
 
         float fromStart =
             cover ? (IsSpecial() ? fCombatCoveredPathInvestigateAdvanceDistance_uValue_str : fCombatCoveredPathAdvanceDistance_uValue_str) : (IsSpecial() ? fCombatCoveredPathInvestigateInitialAdvanceDistance_uValue_str : fCombatCoveredPathInitialAdvanceDistance_uValue_str);
-        float fromGoal = IsSpecial() ? fCombatCoveredPathInvestigateStopDistance_uValue_str : (lost ? fCombatCoveredPathStopUnknownDistance_uValue_str : fCombatCoveredPathStopDistance_uValue_str);
+        float fromGoal = IsSpecial() ? fCombatCoveredPathInvestigateStopDistance_uValue_str : (btargetUnknown ? fCombatCoveredPathStopUnknownDistance_uValue_str : fCombatCoveredPathStopDistance_uValue_str);
         if (arspPath.pPtr->nodeCount > 2 || arspPath.pPtr->ComputeDetailedPathLength() > fromStart + fromGoal) {
 
             CombatFlagsT<int> flags = ((unsigned(TestPathFlag(12)) << 10) | (unsigned(!TestPathFlag(11))) | 2) << 1;
@@ -313,7 +313,7 @@ bool CombatCoveredPath::CreateCoveredPath(const SolutionPtr &arspPath) {
                 key = cover->CoverEdge.uiCoverKey;
             } else {
                 unsigned stance = spactor.Get()->nStance;
-                heading = stance - 2 <= 3 || !lost ? Actor_GetAimHeading(spactor.Get()) : real_7f7fffff;
+                heading = stance - 2 <= 3 || !btargetUnknown ? Actor_GetAimHeading(spactor.Get()) : real_7f7fffff;
                 key = 0;
             }
             __int64 pathFlags = (__int64)eSpeed | 0x600400;

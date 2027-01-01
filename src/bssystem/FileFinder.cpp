@@ -246,18 +246,18 @@ int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t f
         start = path + 2;
     }
 
-    char buffer[260];
+    char pexistFileName[260];
     if (*start == '\\')
-        strcpy_s(buffer, sizeof(buffer), start + 1);
+        strcpy_s(pexistFileName, sizeof(pexistFileName), start + 1);
     else
-        strcpy_s(buffer, sizeof(buffer), start);
+        strcpy_s(pexistFileName, sizeof(pexistFileName), start);
 
-    int result = FileFinder_LookForFile(context, buffer, flags, limit);
+    int result = FileFinder_LookForFile(context, pexistFileName, flags, limit);
     if (result == 0) {
         if (resolved)
             *resolved = '\0';
     } else if (resolved) {
-        strcpy_s(resolved, 260, buffer);
+        strcpy_s(resolved, 260, pexistFileName);
     }
     return result;
 }
@@ -423,8 +423,8 @@ FileFinder::FILE_LOCATION FileFinder::LookForFile(char* apFilePath, unsigned int
 
     if (SearchAlternateSubdirectories(aiFlags, aiArchiveType))
     {
-        unsigned int count = PathA.size;
-        for (unsigned int I = 0; I < count; ++I)
+        unsigned int J = PathA.size;
+        for (unsigned int I = 0; I < J; ++I)
         {
             const char* pp = static_cast<const char**>(PathA.data)[I];
             if (pp && _strnicmp(apFilePath, pp, strlen(pp)))
@@ -458,10 +458,10 @@ uint32_t BSTArray_char_BSTArrayHeapAllocator_Add_char(PointerArray* array, void*
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_char
 

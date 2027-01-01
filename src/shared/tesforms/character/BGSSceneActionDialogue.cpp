@@ -269,31 +269,31 @@ void BGSSceneActionDialogue_InitItem(BGSSceneActionDialogue* action, BGSScene* a
     uint32_t iid = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pTopic));
     TESForm_AddCompileIndex(&iid, TESForm_GetFile(apParentScene, -1));
     if (iid) {
-        TESTopic* topic = reinterpret_cast<TESTopic*>(TESForm_GetFormByNumericID(iid));
-        if (topic && topic->cFormType == DIAL_ID) {
-            action->pTopic = topic;
-            topic->pOwnerQuest = apParentScene->pParentQuest;
+        TESTopic* ptopic = reinterpret_cast<TESTopic*>(TESForm_GetFormByNumericID(iid));
+        if (ptopic && ptopic->cFormType == DIAL_ID) {
+            action->pTopic = ptopic;
+            ptopic->pOwnerQuest = apParentScene->pParentQuest;
             TESTopic_SetSceneforTopic(action->pTopic, apParentScene);
         } else {
             action->pTopic = NULL;
         }
     }
     BGSSoundOutput* sound = action->pOutputModel;
-    uint32_t formID;
+    uint32_t tmpID;
     if (sound) {
-        formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sound));
-        if (formID && apParentScene) {
-            sound = A8740Resolve<BGSSoundOutput>(apParentScene, formID);
+        tmpID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sound));
+        if (tmpID && apParentScene) {
+            sound = A8740Resolve<BGSSoundOutput>(apParentScene, tmpID);
         }
         action->pOutputModel = sound;
     }
-    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pSubtypeKeyword));
-    if (formID && apParentScene) {
-        action->pSubtypeKeyword = A8740Resolve<BGSKeyword>(apParentScene, formID);
+    tmpID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pSubtypeKeyword));
+    if (tmpID && apParentScene) {
+        action->pSubtypeKeyword = A8740Resolve<BGSKeyword>(apParentScene, tmpID);
     }
-    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pAnimFaceArchType));
-    if (formID && apParentScene) {
-        action->pAnimFaceArchType = A8740Resolve<BGSKeyword>(apParentScene, formID);
+    tmpID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pAnimFaceArchType));
+    if (tmpID && apParentScene) {
+        action->pAnimFaceArchType = A8740Resolve<BGSKeyword>(apParentScene, tmpID);
     }
     action->pOutputModel = sound;
 }
@@ -529,11 +529,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 uint64_t BGSSceneActionDialogue_LoadGame(uint64_t self, uint64_t apParentScene, uint64_t apLoadGameBuffer)
 {
-    uint32_t outputValue1;
+    uint32_t uiinputLayer;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    outputValue1 = 0xffffffffu;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4);
-    const uint32_t value4 = outputValue1;
+    uiinputLayer = 0xffffffffu;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&uiinputLayer), 4, 4);
+    const uint32_t value4 = uiinputLayer;
     if (value4 == 0xffffffffu) {
         const uint64_t callResult3 = BGSSceneAction_LoadGame(self, apParentScene, apLoadGameBuffer);
         return callResult3;
@@ -1059,16 +1059,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_BGSSceneActionDialogue(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1116,13 +1116,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -1136,22 +1136,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSceneActionDialogue(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -1655,22 +1655,22 @@ template <>
 void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
     uint32_t oldCapacity = capacity;
     Entry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(Entry),
+            static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         Entry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->pNext = nullptr;
             ++cur;
         }

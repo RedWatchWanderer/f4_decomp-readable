@@ -269,16 +269,16 @@ void PassengerInteraction::InitHavok()
     if (spactor)
     {
         NiPointer<Actor> spmount;
-        NiAVObject* p3D = spactor->Get3D();
+        NiAVObject* pactor3d = spactor->Get3D();
         if (GetTargetAsActor(spmount))
         {
-            const unsigned int uiGroup = spmount->GetCollisionFilter().GetSystemGroup();
-            if (uiGroup)
-                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, L_BIPED_NO_CC, uiGroup);
+            const unsigned int uigroup = spmount->GetCollisionFilter().GetSystemGroup();
+            if (uigroup)
+                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(pactor3d, L_BIPED_NO_CC, uigroup);
         }
-        bhkCharacterController* pController = spactor->GetCharController();
-        if (pController)
-            pController->SetNoSim(true);
+        bhkCharacterController* pcon = spactor->GetCharController();
+        if (pcon)
+            pcon->SetNoSim(true);
     }
 }
 }   // namespace ns_PassengerInteraction_InitHavok
@@ -634,7 +634,7 @@ protected:
 // src: PC_PDB_2019 0x1409c5d10
 bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool abInstant)
 {
-    bool bResult = false;
+    bool bsuccess = false;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
     NiPointer<Actor> spmount;
@@ -642,10 +642,10 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
         if (GetTargetAsActor(spmount)) {
             if (spactor == TESObjectREFR_pPlayerRefr)
                 VertibirdMenu::OnEndFastTravel();
-            bResult = arActionData.DoIt();
+            bsuccess = arActionData.DoIt();
             if (spmount->QMovementControllerNPC().pObject)
                 spmount->QMovementControllerNPC().pObject->SetAIDriven();
-            if (abInstant || !bResult) {
+            if (abInstant || !bsuccess) {
                 if (spactor == TESObjectREFR_pPlayerRefr)
                     BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopFurnitureMode(false);
                 if (spactor->pCurrentProcess)
@@ -654,7 +654,7 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
             }
         }
     }
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_PassengerInteraction_EndInteractionImpl
 
@@ -1100,16 +1100,16 @@ void PassengerInteraction::FinishLoadGameImpl()
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
     if (spactor) {
         NiPointer<Actor> spmount;
-        unsigned int uiGroup = 0;
+        unsigned int uigroup = 0;
         if (GetTargetAsActor(spmount)) {
-            uiGroup = spmount->GetCollisionFilter().GetSystemGroup();
+            uigroup = spmount->GetCollisionFilter().GetSystemGroup();
             spmount->extraList->AddInteraction(BSTSmartPointer<RefrInteraction>(this));
         }
         NiAVObject* p3D = Get3D(spactor, false);
-        if (p3D && uiGroup) {
+        if (p3D && uigroup) {
             bhkNPCollisionObject* pcolObj = bhkUtilFunctions::FindFirstCollisionObject(p3D);
             WorldLock lock(pcolObj ? bhkNPCollisionObject_GetWorld(pcolObj) : 0);
-            bhkUtilFunctions::SetLayerAndGroup(p3D, L_BIPED_NO_CC, uiGroup);
+            bhkUtilFunctions::SetLayerAndGroup(p3D, L_BIPED_NO_CC, uigroup);
         }
         bhkCharacterController* pcon = spactor->GetCharController();
         if (pcon)
@@ -1551,16 +1551,16 @@ public:
 void TESObjectREFR::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20(const Visitor& arFunctor)
 {
     ExtraDataList* container = spExtraList;
-    Entry* entry;
+    Entry* pinteractionExtra;
     {
         BSAutoReadLock lock(&container->ExtraRWLock);
-        entry = container->ExtraData.BaseExtraList_GetExtraData(EXTRA_ACTOR_INTERACTION);
+        pinteractionExtra = container->ExtraData.BaseExtraList_GetExtraData(EXTRA_ACTOR_INTERACTION);
     }
-    if (entry)
+    if (pinteractionExtra)
     {
         VisitorForwarder forwarder = { arFunctor };
         AutoLock guard(ExtraInteraction_Lock);
-        entry->unknown018.BSTArray_ForEach_lambda_6b1d99af(forwarder);
+        pinteractionExtra->unknown018.BSTArray_ForEach_lambda_6b1d99af(forwarder);
     }
 }
 }   // namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20

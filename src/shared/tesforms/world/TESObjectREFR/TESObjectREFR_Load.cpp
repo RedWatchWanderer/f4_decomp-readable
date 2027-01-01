@@ -138,9 +138,9 @@ bool TESObjectREFR_Load(TESObjectREFR *self, TESFile *apFile) {
           unsigned int iRefID = 0;
           apFile->GetChunkData(&iRefID, 4);
           TESForm_AddCompileIndex(iRefID, apFile);
-          TESForm *pform = TESForm_GetFormByNumericID(iRefID);
-          if (pform && pform->IsBoundObject())
-            self->data.pObjectReference = static_cast<TESBoundObject *>(pform);
+          TESForm *pobject = TESForm_GetFormByNumericID(iRefID);
+          if (pobject && pobject->IsBoundObject())
+            self->data.pObjectReference = static_cast<TESBoundObject *>(pobject);
           break;
         }
         if (id == 0)

@@ -646,14 +646,14 @@ struct BSTArray_nsHUDTypes_NotificationInfo {
 
 // Copies value into count slots from start, then destroys the by-value argument.
 void BSTArray_nsHUDTypes_NotificationInfo::BSTArray_ConstructItems_nsHUDTypes(uint32_t aiStartIndex, uint32_t aiCount, ScriptParam& aP0) {
-    ScriptParam* item = &pBuffer[aiStartIndex];
+    ScriptParam* ploc = &pBuffer[aiStartIndex];
     if (aiCount) {
         uint64_t remaining = aiCount;
         do {
-            if (item) {
-                nsHUDTypes_NotificationInfo_ctor(item, aP0);
+            if (ploc) {
+                nsHUDTypes_NotificationInfo_ctor(ploc, aP0);
             }
-            ++item;
+            ++ploc;
         } while (--remaining);
     }
     aP0.~ScriptParam();
@@ -2629,7 +2629,7 @@ public:
 // src: PC_PDB_2019 0x140a728f0
 BSEventNotifyControl BSTValueEventSource_ExperienceMeterDisplayEvent::BSTValueEventSource_ExperienceMeterDisplayEvent_ProcessEvent(const BSTValueRequestEvent<ExperienceMeterDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >*)
 {
-    BSAutoLock<BSSpinLock> guard(DataLock);
+    BSAutoLock<BSSpinLock> locker(DataLock);
     SendValue(arEvent.rValueEventSink);
     return BSEventNotify_Continue;
 }
@@ -2785,11 +2785,11 @@ template <>
 BSEventNotifyControl BSTValueEventSource<HUDNotificationDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDNotificationDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >* source)
 {
     BSAutoLock locker(DataLock);
-    BSTEventSink<BSTValueEvent<HUDNotificationDisplayEvent> >* requester = arEvent.rValueEventSink;
+    BSTEventSink<BSTValueEvent<HUDNotificationDisplayEvent> >* rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDNotificationDisplayEvent>(OptionalValue.GetValue()), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDNotificationDisplayEvent>(OptionalValue.GetValue()), 0);
     } else {
-        requester->ProcessEvent(BSTValueEvent<HUDNotificationDisplayEvent>(), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDNotificationDisplayEvent>(), 0);
     }
     return kContinue;
 }
@@ -2947,11 +2947,11 @@ template <>
 BSEventNotifyControl BSTValueEventSource<HUDObjectiveDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDObjectiveDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* source)
 {
     BSAutoLock locker(DataLock);
-    BSTEventSink<BSTValueEvent<HUDObjectiveDisplayEvent> >* requester = arEvent.rValueEventSink;
+    BSTEventSink<BSTValueEvent<HUDObjectiveDisplayEvent> >* rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDObjectiveDisplayEvent>(OptionalValue.GetValue()), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDObjectiveDisplayEvent>(OptionalValue.GetValue()), 0);
     } else {
-        requester->ProcessEvent(BSTValueEvent<HUDObjectiveDisplayEvent>(), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDObjectiveDisplayEvent>(), 0);
     }
     return kContinue;
 }
@@ -3083,11 +3083,11 @@ template <>
 BSEventNotifyControl BSTValueEventSource<HUDQuestVaultBoySwfName>::ProcessEvent(const BSTValueRequestEvent<HUDQuestVaultBoySwfName>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* source)
 {
     BSAutoLock locker(DataLock);
-    BSTEventSink<BSTValueEvent<HUDQuestVaultBoySwfName> >* requester = arEvent.rValueEventSink;
+    BSTEventSink<BSTValueEvent<HUDQuestVaultBoySwfName> >* rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDQuestVaultBoySwfName>(OptionalValue.GetValue()), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDQuestVaultBoySwfName>(OptionalValue.GetValue()), 0);
     } else {
-        requester->ProcessEvent(BSTValueEvent<HUDQuestVaultBoySwfName>(), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDQuestVaultBoySwfName>(), 0);
     }
     return kContinue;
 }
@@ -3219,11 +3219,11 @@ template <>
 BSEventNotifyControl BSTValueEventSource<HUDTutorialTextEvent>::ProcessEvent(const BSTValueRequestEvent<HUDTutorialTextEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* source)
 {
     BSAutoLock locker(DataLock);
-    BSTEventSink<BSTValueEvent<HUDTutorialTextEvent> >* requester = arEvent.rValueEventSink;
+    BSTEventSink<BSTValueEvent<HUDTutorialTextEvent> >* rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDTutorialTextEvent>(OptionalValue.GetValue()), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDTutorialTextEvent>(OptionalValue.GetValue()), 0);
     } else {
-        requester->ProcessEvent(BSTValueEvent<HUDTutorialTextEvent>(), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDTutorialTextEvent>(), 0);
     }
     return kContinue;
 }

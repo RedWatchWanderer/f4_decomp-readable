@@ -261,23 +261,23 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
             if (spactor && !IsDeleted(spactor)) {
                 TargetArray<FollowerInfo> *pFollowers = 0;
                 BSAutoReadLock lock(pPlayer_2->spExtraList.pPtr->QLock());
-                unsigned int uiFollower = 0;
+                unsigned int inum = 0;
                 ExtraFollower *pExtra = ExtraDataList_GetFollowerExtra(spactor->spExtraList.pPtr);
                 if (pExtra)
                     pFollowers = &pExtra->Followers;
                 while (spactor) {
-                    AIProcess *pProcess = spactor->pCurrentProcess;
-                    if (!pProcess) {
+                    AIProcess *pproc = spactor->pCurrentProcess;
+                    if (!pproc) {
                         spactor = nullptr;
                         continue;
                     }
                     if (Actor_GetProcessLevel(spactor) < 2) {
-                        AIProcess_RemoveAvoidPathingNode(pProcess, apRef);
+                        AIProcess_RemoveAvoidPathingNode(pproc, apRef);
                         if (AsActor(apRef))
-                            AIProcess_RemoveSpokenToActor(pProcess, static_cast<Actor *>(apRef));
-                        TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pProcess);
+                            AIProcess_RemoveSpokenToActor(pproc, static_cast<Actor *>(apRef));
+                        TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pproc);
                         if (pRunOnce) {
-                            ActorPackage *pdata = AIProcess_GetActorPackageThatIsRunning(pProcess);
+                            ActorPackage *pdata = AIProcess_GetActorPackageThatIsRunning(pproc);
                             if (pdata) {
                                 RefTarget sppactarget(pdata->hTarget);
                                 if (sppactarget == apRef)
@@ -293,23 +293,23 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
                     }
                     if (abDeleted) {
                         ClearPackageLocation(Actor_GetCurrentPackage(spactor), apRef);
-                        ClearPackageLocation(pProcess->CurrentPackage.pPackage, apRef);
+                        ClearPackageLocation(pproc->CurrentPackage.pPackage, apRef);
                     }
                     if (spactor->pCombatController)
                         CombatController_RemoveTarget(spactor->pCombatController, static_cast<Actor *>(apRef));
                     ObjectRefHandle hIdle;
-                    RefTarget spidletarget(*AIProcess_GetTarget(pProcess, &hIdle));
-                    TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pProcess);
+                    RefTarget spidletarget(*AIProcess_GetTarget(pproc, &hIdle));
+                    TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pproc);
                     ObjectRefHandle hCurrent;
                     RefTarget sptarget(*Actor_GetCurrentPackageTarget(spactor, &hCurrent));
                     bool bTargeted =
                         sptarget == apRef || (pRunOnce && pRunOnce->pPackTarg &&
                                               RefTarget(pRunOnce->pPackTarg->GetTargReference()) == apRef);
                     if (bTargeted)
-                        EndTargetedPackage(spactor, pProcess);
-                    if (pFollowers && uiFollower < pFollowers->size) {
-                        spactor = GetFollower((*pFollowers)[uiFollower].hActor);
-                        ++uiFollower;
+                        EndTargetedPackage(spactor, pproc);
+                    if (pFollowers && inum < pFollowers->size) {
+                        spactor = GetFollower((*pFollowers)[inum].hActor);
+                        ++inum;
                     } else {
                         spactor = nullptr;
                     }
@@ -328,28 +328,28 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
                 ExtraFollower *pExtra = ExtraDataList_GetFollowerExtra(pActor->spExtraList.pPtr);
                 TargetArray<FollowerInfo> *pFollowers = pExtra ? &pExtra->Followers : 0;
                 do {
-                    AIProcess *pProcess = pActor->pCurrentProcess;
+                    AIProcess *pproc = pActor->pCurrentProcess;
                     if (GetDialogueTarget(pActor->hDialogueItemTarget) == apRef) {
                         pActor->hDialogueItemTarget = BSUntypedPointerHandle_21_5_hNull;
-                        if (pProcess) {
-                            AIProcess_SetGreetingFlag(pProcess, false);
-                            AIProcess_ClearMovementStopped(pProcess);
+                        if (pproc) {
+                            AIProcess_SetGreetingFlag(pproc, false);
+                            AIProcess_ClearMovementStopped(pproc);
                         }
                     }
-                    if (!pProcess)
+                    if (!pproc)
                         break;
-                    AIProcess_ClearObjectFromAcquireList_TESObjectREFR(pProcess, apRef);
+                    AIProcess_ClearObjectFromAcquireList_TESObjectREFR(pproc, apRef);
                     ClearPackageLocation(Actor_GetCurrentPackage(pActor), apRef);
-                    ClearPackageLocation(pProcess->CurrentPackage.pPackage, apRef);
+                    ClearPackageLocation(pproc->CurrentPackage.pPackage, apRef);
                     if (pActor->pCombatController)
                         CombatController_RemoveTarget(pActor->pCombatController, static_cast<Actor *>(apRef));
-                    TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pProcess);
+                    TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pproc);
                     ObjectRefHandle hCurrent;
                     bool bTargeted = RefTarget(*Actor_GetCurrentPackageTarget(pActor, &hCurrent)) == apRef ||
                                      (pRunOnce && pRunOnce->pPackTarg &&
                                       RefTarget(pRunOnce->pPackTarg->GetTargReference()) == apRef);
                     if (bTargeted)
-                        EndTargetedPackage(pActor, pProcess);
+                        EndTargetedPackage(pActor, pproc);
                     if (!pFollowers || uiFollower >= pFollowers->size)
                         break;
                     pActor = GetFollower((*pFollowers)[uiFollower].hActor);

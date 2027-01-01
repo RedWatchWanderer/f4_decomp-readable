@@ -644,8 +644,8 @@ namespace BSModelDB
     {
         ModelHandle handle;
         handle.pEntry = 0;
-        BSResource::ErrorCode eResult = Demand(apNameText, handle, arArgs);
-        if (eResult == BSResource::EC_NONE)
+        BSResource::ErrorCode eresult = Demand(apNameText, handle, arArgs);
+        if (eresult == BSResource::EC_NONE)
         {
             arResult = handle.pEntry->Result;
         }
@@ -661,7 +661,7 @@ namespace BSModelDB
                 pDB->QueueRelease(handle.pEntry);
             }
         }
-        return eResult;
+        return eresult;
     }
 }
 }   // namespace ns_BSModelDB_Demand
@@ -1103,17 +1103,17 @@ void BSModelDB_Prepare(BSResource_RHandleType& arHandle, const ArgsType& arArgs)
         return;
 
     BSSafeSleep sleeper;
-    unsigned int uiState = pEntry->UserFlags;
+    unsigned int uiwitness = pEntry->UserFlags;
     for (;;)
     {
-        switch (uiState)
+        switch (uiwitness)
         {
         case 0:
             pEntry = arHandle.pEntry;
             if (pEntry->IsValid())
             {
-                uiState = _InterlockedCompareExchange(&pEntry->UserFlags, 1, 0);
-                if (uiState != 0)
+                uiwitness = _InterlockedCompareExchange(&pEntry->UserFlags, 1, 0);
+                if (uiwitness != 0)
                     continue;
             }
             pEntry = arHandle.pEntry;
@@ -1125,9 +1125,9 @@ void BSModelDB_Prepare(BSResource_RHandleType& arHandle, const ArgsType& arArgs)
             sleeper.DoSleep();
             pEntry = arHandle.pEntry;
             if (pEntry->IsValid())
-                uiState = pEntry->UserFlags;
+                uiwitness = pEntry->UserFlags;
             else
-                uiState = 0;
+                uiwitness = 0;
             break;
         case 2:
             return;
@@ -1439,8 +1439,8 @@ ResourceEntry *Cache::Acquire<lambda_5a6cca6903e991b2f0c042d7dbd7efc4>(
       ResourceEntry **slots = static_cast<ResourceEntry **>(
           BSResource_DAP_Allocate(count * unsigned(sizeof(ResourceEntry *))));
       memset(slots, 0, size_t(count) * sizeof(*slots));
-      for (unsigned i = 0; i < TableSize; ++i) {
-        ResourceEntry *const &old = ppTable[i];
+      for (unsigned ui = 0; ui < TableSize; ++ui) {
+        ResourceEntry *const &old = ppTable[ui];
         if (old && old != &BSResource_REntryCache_deadbeef_NiNode)
           insert(slots, count, old);
       }
@@ -2014,34 +2014,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -2545,8 +2545,8 @@ int Reporter::BSModelDB_OutputModelInfoFunctor_operator_call(void* unused, Owner
     if (node)
         _InterlockedIncrement((long*)&node->m_uiRefCount);
     if (node->m_uiRefCount > uiMinReferences) {
-        const char* name = BSFixedString_QString(node->m_kName);
-        FormatTextBuffer(cTextLine, 0x184, "\t%4u\t%s\t%.02f\r\n", node->m_uiRefCount, name ? name : "unnamed node", (double)node->m_kLocal_m_fScale);
+        const char* pnodename = BSFixedString_QString(node->m_kName);
+        FormatTextBuffer(cTextLine, 0x184, "\t%4u\t%s\t%.02f\r\n", node->m_uiRefCount, pnodename ? pnodename : "unnamed node", (double)node->m_kLocal_m_fScale);
         if (pStream)
             NiBinaryStream_PutS(pStream, cTextLine);
     }
@@ -2852,11 +2852,11 @@ struct TableOwner
 bool TableOwner::BSResource_EntryDB_BSModelDB_DBTraits_CachedGetAt(void* arNameID, ObjectHolder& arResult, bool abAllowFoundIfBusy)
 {
     FoundObject* found = abAllowFoundIfBusy ? table.BSResource_REntryCache_AcquireIfAvailOrBusy_NiNode(arNameID) : table.BSResource_REntryCache_AcquireIfAvail_NiNode(arNameID);
-    bool result = found != 0;
+    bool bresult = found != 0;
     if (arResult.object == found)
         arResult.BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(0);
     arResult.BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(found);
-    return result;
+    return bresult;
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_CachedGetAt
 
@@ -3774,16 +3774,16 @@ static inline bool KeyLess(const TreeNode* a, const TreeNode* b) {
 
 // src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x88488)
 void SpliceListToTree(Owner* owner, TreeNode** apHead) {
-    TreeNode* node = *apHead;
-    while (node != 0) {
-        TreeNode* next = node->next;
+    TreeNode* preq = *apHead;
+    while (preq != 0) {
+        TreeNode* next = preq->next;
         NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_NiNode);
-        if (KeyLess(node, curMin.p)) {
-            owner->minNode = node;
+        if (KeyLess(preq, curMin.p)) {
+            owner->minNode = preq;
         }
         TreeNode* inserted;
-        BSTIntrusiveRBTree_Insert_NiNode(&owner->treeRoot, node, &inserted);
-        node = next;
+        BSTIntrusiveRBTree_Insert_NiNode(&owner->treeRoot, preq, &inserted);
+        preq = next;
     }
     *apHead = 0;
 }

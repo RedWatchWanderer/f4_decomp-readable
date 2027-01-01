@@ -1428,13 +1428,13 @@ void ThirdPersonState::UpdateTranslation(const NiMatrix3& arRotation, NiAVObject
             Translation.z += sptarget->GetEyeLevel();
         } else if (bApplyOffsets) {
             Translation.z += sptarget->GetEyeLevel();
-            NiPoint3 kOffset = CurrentShoulderOffset;
+            NiPoint3 zoomVec = CurrentShoulderOffset;
             if (sptarget == TESObjectREFR_pPlayerRefr)
-                kOffset.y -= (fVanityModeMaxDist_G.uValue.f - fVanityModeMinDist_G.uValue.f) * fCurrentZoomOffset + fVanityModeMinDist_G.uValue.f;
+                zoomVec.y -= (fVanityModeMaxDist_G.uValue.f - fVanityModeMinDist_G.uValue.f) * fCurrentZoomOffset + fVanityModeMinDist_G.uValue.f;
             else
-                kOffset.y -= (fVertibirdVanityModeMaxDist_G.uValue.f - fVertibirdVanityModeMinDist_G.uValue.f) * fCurrentZoomOffset + fVertibirdVanityModeMinDist_G.uValue.f;
-            kOffset.y -= fPitchZoomOffset;
-            Translation += kOffset * arRotation;
+                zoomVec.y -= (fVertibirdVanityModeMaxDist_G.uValue.f - fVertibirdVanityModeMinDist_G.uValue.f) * fCurrentZoomOffset + fVertibirdVanityModeMinDist_G.uValue.f;
+            zoomVec.y -= fPitchZoomOffset;
+            Translation += zoomVec * arRotation;
         }
         PreCollisionTranslation = Translation;
         HandleCameraCollision(apTargetBone);

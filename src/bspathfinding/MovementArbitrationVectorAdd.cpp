@@ -144,14 +144,14 @@ bool MovementArbitrationMaxWeight<T>::DoArbitrate(WeightedModifierVisitor<T>& ar
     typename WeightedModifierVisitor<T>::Modifier modifier;
     if (arVisitor.GetFirst(modifier)) {
         arRetValue = modifier.Value;
-        float fMax = modifier.fWeight;
+        float fmaxWeight = modifier.fWeight;
         while (arVisitor.GetNext(modifier)) {
-            if (modifier.fWeight > fMax) {
-                fMax = modifier.fWeight;
+            if (modifier.fWeight > fmaxWeight) {
+                fmaxWeight = modifier.fWeight;
                 arRetValue = modifier.Value;
             }
         }
-        return (fMax > 0.0f) ? true : false;
+        return (fmaxWeight > 0.0f) ? true : false;
     }
     return false;
 }

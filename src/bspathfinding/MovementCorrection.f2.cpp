@@ -150,12 +150,12 @@ bool MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(const IMovementSta
     arState.GetDirectionVector(movementVector, true);
     movementVector *= arState.GetMovementSpeed();
     const NiPoint3& expected = Parameters[5];
-    const float fSpeed = movementVector.Length();
+    const float fcurrentVelMag = movementVector.Length();
     const float fExpectedSpeed = expected.Length();
-    if (fabsf(fSpeed - fExpectedSpeed) > fTweeningMaxPercentSpeedDeltaSC.Float() * fExpectedSpeed)
+    if (fabsf(fcurrentVelMag - fExpectedSpeed) > fTweeningMaxPercentSpeedDeltaSC.Float() * fExpectedSpeed)
     {
-        if (fSpeed > 0.1f)
-            movementVector = movementVector * (fExpectedSpeed / fSpeed);
+        if (fcurrentVelMag > 0.1f)
+            movementVector = movementVector * (fExpectedSpeed / fcurrentVelMag);
         else
             movementVector = Rotate(currentCCXForm.m_Rotate, expected);
     }
@@ -163,16 +163,16 @@ bool MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(const IMovementSta
 
     const float endSpeed = Parameters[2].Length();
     const float expectedEndSpeed = Parameters[6].Length();
-    NiPoint3 kEndVelocity = Parameters[2];
+    NiPoint3 targetVel = Parameters[2];
     if (fabsf(endSpeed - expectedEndSpeed) > fTweeningMaxPercentSpeedDeltaSC.Float() * expectedEndSpeed)
     {
         if (endSpeed > 0.1f)
-            kEndVelocity *= expectedEndSpeed / endSpeed;
+            targetVel *= expectedEndSpeed / endSpeed;
         else
-            kEndVelocity = currentCCXForm.m_Rotate * Parameters[6];
+            targetVel = currentCCXForm.m_Rotate * Parameters[6];
     }
     const NiPoint3 kEndExpected = currentCCXForm.m_Rotate * Parameters[6];
-    arOutCorrection.EndVelocity = kEndVelocity - kEndExpected;
+    arOutCorrection.EndVelocity = targetVel - kEndExpected;
     arOutCorrection.StartRotSpeed = currentRotSpeed - Parameters[8];
     arOutCorrection.EndRotSpeed = Parameters[7] - Parameters[9];
     arOutCorrection.fCorrectionStartTime = fCorrectionStartTime;

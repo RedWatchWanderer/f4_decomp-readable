@@ -1684,11 +1684,11 @@ void ShadowSceneNode::UpdateOcclusionPlaneVisibility(NiCamera* apCamera)
     kcullproc.SetFrustum(apCamera->GetViewFrustum());
 
     NiTPointerList<BSOcclusionShape*>& occluders = pBSPortalGraph->lOccluderList;
-    void* position = occluders.GetHeadPos();
+    void* kiter = occluders.GetHeadPos();
     NiFrustumPlanes kPlanes;  // declared but never used, as the PDB and the game's code show
-    while (position)
+    while (kiter)
     {
-        BSOcclusionShape* poccluder = occluders.GetNext(position);
+        BSOcclusionShape* poccluder = occluders.GetNext(kiter);
         if (poccluder && poccluder->GetIsPlane())
         {
             BSOcclusionPlane* plane = static_cast<BSOcclusionPlane*>(poccluder);

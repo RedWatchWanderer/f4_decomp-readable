@@ -487,14 +487,14 @@ bool TESTrapListener::contactPointAddedCallback(const hknpCollisionResult& arCol
 {
     const hknpBSWorld& pphysicsWorldNP = *pWorld->spWorldNP;
     TESObjectREFR* ptrapRef = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_hitBodyInfo.m_bodyId);
-    TESObjectREFR* pTarget = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_queryBodyInfo.m_bodyId);
-    bool bResult = false;
-    if (ptrapRef && pTarget) {
-        TESObjectREFR* pActor = pTarget->cFormType == 0x41 ? pTarget : 0;
-        if (pActor && (ptrapRef->pObjectReference->cFormType != 0x1b || TESObjectACTI::GetCanInteract(*pTarget, *ptrapRef)))
-            bResult = AddZoneTargetPair(pphysicsWorldNP, arCollision, ptrapRef->GetHandle(), pTarget->GetHandle(), 0, true) != 0;
+    TESObjectREFR* pTargetRef = TESHavokUtilities::FindBodyIdRef(pphysicsWorldNP, arCollision.m_queryBodyInfo.m_bodyId);
+    bool bres = false;
+    if (ptrapRef && pTargetRef) {
+        TESObjectREFR* pActor = pTargetRef->cFormType == 0x41 ? pTargetRef : 0;
+        if (pActor && (ptrapRef->pObjectReference->cFormType != 0x1b || TESObjectACTI::GetCanInteract(*pTargetRef, *ptrapRef)))
+            bres = AddZoneTargetPair(pphysicsWorldNP, arCollision, ptrapRef->GetHandle(), pTargetRef->GetHandle(), 0, true) != 0;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_TESTrapListener_contactPointAddedCallback
 
@@ -1511,9 +1511,9 @@ template<> template<>
 void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::ConstructItems<const TrapTriggerInfo&>(
     unsigned aiStartIndex, unsigned aiCount, const TrapTriggerInfo& aP0)
 {
-    TrapTriggerInfo* next = static_cast<TrapTriggerInfo*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) TrapTriggerInfo(aP0);
+    TrapTriggerInfo* ploc = static_cast<TrapTriggerInfo*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) TrapTriggerInfo(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_ActiveTriggers
 
@@ -1568,16 +1568,16 @@ struct KeyedObject {
 // src: reasoned name (index of the element whose key at +0x60 equals *key, in read order; -1 when absent)
 int SegmentedPointerArray_IndexOfKey(SegmentedPointerArray* array, const uint32_t* key)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
         if (((KeyedObject*)*current)->key == *key)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->items + 32) {
             block = block->next;
             if (block)
@@ -1835,26 +1835,26 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = TESTrapListener_lambda_aa2890f4_operator_call(visitor, pcolObj);
+            econtrol = TESTrapListener_lambda_aa2890f4_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4
 
@@ -2809,12 +2809,12 @@ struct SmallArray {
 uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add
 
@@ -3037,9 +3037,9 @@ void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_hk
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* next = list->pAvail->pNext;
+            BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -3404,9 +3404,9 @@ void BSTArrayBase_MoveItems(uint32_t* size, Record* records, uint32_t destinatio
 void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint(RecordArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     const uint32_t following = array->count - aiIndex - aiHowMany;
-    const uint32_t moveCount = following < aiHowMany ? following : aiHowMany;
+    const uint32_t iitemsToMove = following < aiHowMany ? following : aiHowMany;
     BSTArray_DestructItems_ActiveTriggers(array, aiIndex, aiHowMany);
-    BSTArrayBase_MoveItems(&array->count, array->records, aiIndex, array->count - moveCount, moveCount, sizeof(Record));
+    BSTArrayBase_MoveItems(&array->count, array->records, aiIndex, array->count - iitemsToMove, iitemsToMove, sizeof(Record));
     array->count -= aiHowMany;
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint

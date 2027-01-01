@@ -161,27 +161,27 @@ void JetpackEffect::JetpackStart()
 {
     Actor* ptarget = GetTarget();
     if (!ptarget) return;
-    bhkCharacterController* controller = ptarget->GetCharController();
-    if (!controller) return;
+    bhkCharacterController* pcon = ptarget->GetCharController();
+    if (!pcon) return;
     if (ptarget->IsFalling()) {
-        fVelocityModAccumulated = controller->OutVelocity.getComponent(2).getReal() * fHk2BSScaleSC_JetpackEffect;
+        fVelocityModAccumulated = pcon->OutVelocity.getComponent(2).getReal() * fHk2BSScaleSC_JetpackEffect;
     } else if (fJetpackActiveTime == 0.0f) {
         fVelocityModAccumulated = 0.0f;
     }
     BGSAction* paction = JetpackUtils_GetActionJetpack();
     TESActionData actionData(ActionInput::Normal, ptarget, paction, 0, ActionInput::Data(0));
     actionData.DoIt();
-    controller->iFlags |= 0x8000;
-    controller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_1;
+    pcon->iFlags |= 0x8000;
+    pcon->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_1;
     if (BSSoundHandle_IsPlaying(&JetpackThrustSound)) {
         BSSoundHandle_Stop(&JetpackThrustSound);
         JetpackThrustSound = BSSoundHandle_NullHandle;
     }
     if (JetpackUtils::GetJetpackThrustSound()) {
-        bool has3D = ptarget->methods->Get3D(ptarget, false) != 0;
-        float distance = has3D ? BSAudioManager_QInstance().GetListenerDistance(ptarget->data.Location) : 0.0f;
+        bool bhasObjToFollow = ptarget->methods->Get3D(ptarget, false) != 0;
+        float distance = bhasObjToFollow ? BSAudioManager_QInstance().GetListenerDistance(ptarget->data.Location) : 0.0f;
         BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), JetpackThrustSound, *JetpackUtils::GetJetpackThrustSound(), distance, 16, 0);
-        if (has3D) BSSoundHandle_SetObjectToFollow(&JetpackThrustSound, ptarget->methods->GetCurrent3D(ptarget));
+        if (bhasObjToFollow) BSSoundHandle_SetObjectToFollow(&JetpackThrustSound, ptarget->methods->GetCurrent3D(ptarget));
         BSSoundHandle_Play(&JetpackThrustSound);
     }
     if (!bJetpackInitialThrustOnlyOnTakeoff_uValue_str) fJetpackActiveTime = 0.0f;

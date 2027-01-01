@@ -124,8 +124,8 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
     const TrianglePathSegment &arSegment, NodeArray &arOutNodes, ISmoothingRayValidator *&arpOutValidator,
     IPathingNodeGenerator *&arpOutGenerator) {
   const BSFastNavmeshTriLocation &first = arSegment.Nodes[0];
-  const BSNavmeshTriangle *triangle = first.GetTriangle();
-  if (triangle && (triangle->ucTraversalFlags & 4)) {
+  const BSNavmeshTriangle *pfirstTri = first.GetTriangle();
+  if (pfirstTri && (pfirstTri->ucTraversalFlags & 4)) {
     const NiPoint3 &origin = arSegment.StartLocAndAction.Location.Location;
     const NiPoint3 &end = arSegment.EndLocAndAction.Location.Location;
     NiPoint3 delta = end;

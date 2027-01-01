@@ -127,16 +127,16 @@ public:
 // src: PC_PDB_2019 0x140e29360
 TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool abInterrupt) {
     TESPackage *pPack = CurrentPackage.pPackage;
-    int procedureIndex;
+    int iIndex;
     if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this))
-        procedureIndex = GetRunOnceProcedureIndex();
+        iIndex = GetRunOnceProcedureIndex();
     else
-        procedureIndex = CurrentPackage.iCurrentProcedureIndex;
+        iIndex = CurrentPackage.iCurrentProcedureIndex;
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hTarget, sptarget);
     if (!abInterrupt && (!pPack || pPack->IsInterruptPackage())) {
         pPack = apActor->spExtraList.pPtr->GetPackageExtra();
-        procedureIndex = apActor->spExtraList.pPtr->GetPackageExtraIndex();
+        iIndex = apActor->spExtraList.pPtr->GetPackageExtraIndex();
         ReferenceHandle extraTarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(*ExtraDataList_GetPackageExtraTarget(apActor->spExtraList.pPtr, &extraTarget), sptarget);
     }
@@ -146,7 +146,7 @@ TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool ab
     NiPointer<TESObjectREFR> spgenicloc;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ReferenceHandle(hGenericLocation), spgenicloc);
     TESObjectREFR *location = 0;
-    switch (Procedure_Action[pPack->ePROCEDURE_TYPE][procedureIndex]) {
+    switch (Procedure_Action[pPack->ePROCEDURE_TYPE][iIndex]) {
         case 26: {
             TESObjectREFR *targetRef = spdest.m_pObject;
             if (targetRef) {

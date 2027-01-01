@@ -151,31 +151,31 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
     StopInteractingQuick(true, true, true);
   if (pCurrentProcess)
     pCurrentProcess->ClearKnockState(*this, false);
-  TESWorldSpace *oldWorld = GetWorldspace();
-  BGSLocation *oldLocation = GetCurrentLocation();
+  TESWorldSpace *pstartworld = GetWorldspace();
+  BGSLocation *pstartloc = GetCurrentLocation();
   SetPosition(arPos, true);
-  TESObjectCELL *cell = 0;
+  TESObjectCELL *pnewcell = 0;
   if (apInterior && (apInterior->cCellFlags & 1))
-    cell = apInterior;
+    pnewcell = apInterior;
   else if (apWorld)
-    cell = pParentCell && pParentCell->IsSkyCell()
+    pnewcell = pParentCell && pParentCell->IsSkyCell()
                ? apWorld->GetSkyCell()
                : apWorld->GetCellFromWorldCoord(arPos);
   SetRotation(NiPoint3(fPitch,
                        pCurrentProcess ? AIProcess_GetRoll(pCurrentProcess) : 0.0f,
                        fHeading));
-  if (!cell || !tes_2->IsCellLoaded(cell, true) ||
+  if (!pnewcell || !tes_2->IsCellLoaded(pnewcell, true) ||
       pPlayer_2->bPositioning || pPlayer_2->bTransporting)
     spExtraList->AddBadPositionExtra();
   MoveRefToNewSpace(this, apInterior, apWorld);
-  if (oldWorld && GetWorldspace() == oldWorld &&
-      oldLocation != GetCurrentLocation()) {
+  if (pstartworld && GetWorldspace() == pstartworld &&
+      pstartloc != GetCurrentLocation()) {
     NiPointer<TESObjectREFR> spref(this);
-    TESObjectREFR_Events::SendActorLocationChange(spref, oldLocation,
+    TESObjectREFR_Events::SendActorLocationChange(spref, pstartloc,
                                                   GetCurrentLocation());
   }
-  if (tes_2->IsCellLoaded(cell, true))
-    TaskQueueInterface_pInstance->QueueActorSetPosition(this, cell, data.location, fHeading,
+  if (tes_2->IsCellLoaded(pnewcell, true))
+    TaskQueueInterface_pInstance->QueueActorSetPosition(this, pnewcell, data.location, fHeading,
                                          true, false);
   if (abUpdateData) {
     if (AIProcess *pproc = pCurrentProcess) {
@@ -192,10 +192,10 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
       spMovementController->methods->Clear(spMovementController);
   }
   if (spMovementController) {
-    MovementInterface *warp = spMovementController->methods->GetInterface(
+    MovementInterface *psetStaticAvoider = spMovementController->methods->GetInterface(
         spMovementController, &IMovementSetStaticAvoider_TypeString);
-    if (warp)
-      warp->methods->Warp(warp);
+    if (psetStaticAvoider)
+      psetStaticAvoider->methods->Warp(psetStaticAvoider);
   }
 }
 }   // namespace ns_Actor_WarpTo

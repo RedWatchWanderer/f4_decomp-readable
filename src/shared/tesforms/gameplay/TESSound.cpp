@@ -960,15 +960,15 @@ bool TESFile::GetChunkDataStructStream<TESSoundDefs::RepeaterData>(TESSoundDefs:
     buffer.Acquire();
     buffer.pLoc = static_cast<const uint8_t*>(buffer.data);
     buffer.usVersion = m_currentform.sFormVersion;
-    bool ok = GetChunkData(buffer.data, buffer.size);
-    if (ok) {
+    bool bres = GetChunkData(buffer.data, buffer.size);
+    if (bres) {
         buffer.Read(aStruct.MinDelay);
         buffer.Read(aStruct.MaxDelay);
         if (buffer.usVersion >= 0x71)
             buffer.Read(aStruct.Stackable);
     }
     buffer.Release();
-    return ok;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_TESSoundDefs_RepeaterData
 

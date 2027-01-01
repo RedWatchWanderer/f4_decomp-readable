@@ -289,14 +289,14 @@ void Sky::GetGodraysSettings(NVGodrays::MediumSettings* apMedium, NVGodrays::Pos
 
     TESObjectCELL* pCell = tes_2->pInteriorCell;
     if (pCell && eMode != SM_FULL) {
-        BGSGodRays* pGodRays = pCell->GetGodRays();
-        if (pGodRays) {
-            apMedium->vScatterAir += kAirColor * pGodRays->Data.ScatterAir;
-            apMedium->vScatterFwd += pGodRays->Data.ColorFwd * pGodRays->Data.ScatterFwd;
-            apMedium->vScatterBack += pGodRays->Data.ColorBack * pGodRays->Data.ScatterBack;
-            apMedium->fScatterFwdPhase += pGodRays->Data.PhaseFwd;
-            apMedium->fScatterBackPhase += pGodRays->Data.PhaseBack;
-            apPost->fIntensity += pGodRays->Data.Intensity;
+        BGSGodRays* pgodrayData = pCell->GetGodRays();
+        if (pgodrayData) {
+            apMedium->vScatterAir += kAirColor * pgodrayData->Data.ScatterAir;
+            apMedium->vScatterFwd += pgodrayData->Data.ColorFwd * pgodrayData->Data.ScatterFwd;
+            apMedium->vScatterBack += pgodrayData->Data.ColorBack * pgodrayData->Data.ScatterBack;
+            apMedium->fScatterFwdPhase += pgodrayData->Data.PhaseFwd;
+            apMedium->fScatterBackPhase += pgodrayData->Data.PhaseBack;
+            apPost->fIntensity += pgodrayData->Data.Intensity;
         } else {
             apMedium->vScatterAir += NiColor(0.60f, 1.52f, 3.31f);
             apMedium->vScatterFwd += NiColor(2.0f, 2.0f, 2.0f);
@@ -309,35 +309,35 @@ void Sky::GetGodraysSettings(NVGodrays::MediumSettings* apMedium, NVGodrays::Pos
         for (uint32_t i = 0; i < 2; i++) {
             if (pWeathers[i]) {
                 for (uint32_t j = 0; j < 2; j++) {
-                    float fWeight = fWeatherWeights[i] * fTimeWeights[j];
+                    float weight = fWeatherWeights[i] * fTimeWeights[j];
                     uint32_t uiTime = static_cast<uint32_t>(timeIdx[j]);
                     BGSGodRays* pGodRays = (uiTime < TESWeather::CT_COUNT)
                         ? pWeathers[i]->pGodRaysA[uiTime]
                         : 0;
                     if (pGodRays) {
-                        apMedium->vScatterAir += kAirColor * (pGodRays->Data.ScatterAir * fWeight);
-                        apMedium->vScatterFwd += pGodRays->Data.ColorFwd * (pGodRays->Data.ScatterFwd * fWeight);
-                        apMedium->vScatterBack += pGodRays->Data.ColorBack * (pGodRays->Data.ScatterBack * fWeight);
-                        apMedium->fScatterFwdPhase += pGodRays->Data.PhaseFwd * fWeight;
-                        apMedium->fScatterBackPhase += pGodRays->Data.PhaseBack * fWeight;
-                        apPost->fIntensity += pGodRays->Data.Intensity * fWeight;
+                        apMedium->vScatterAir += kAirColor * (pGodRays->Data.ScatterAir * weight);
+                        apMedium->vScatterFwd += pGodRays->Data.ColorFwd * (pGodRays->Data.ScatterFwd * weight);
+                        apMedium->vScatterBack += pGodRays->Data.ColorBack * (pGodRays->Data.ScatterBack * weight);
+                        apMedium->fScatterFwdPhase += pGodRays->Data.PhaseFwd * weight;
+                        apMedium->fScatterBackPhase += pGodRays->Data.PhaseBack * weight;
+                        apPost->fIntensity += pGodRays->Data.Intensity * weight;
                     } else {
-                        apMedium->vScatterAir += NiColor(0.60f, 1.52f, 3.31f) * fWeight;
-                        apMedium->vScatterFwd += NiColor(2.0f, 2.0f, 2.0f) * fWeight;
-                        apMedium->vScatterBack += NiColor(1.0f, 1.0f, 1.0f) * fWeight;
-                        apMedium->fScatterFwdPhase += 0.75f * fWeight;
-                        apMedium->fScatterBackPhase += 0.0f * fWeight;
-                        apPost->fIntensity += 1.0f * fWeight;
+                        apMedium->vScatterAir += NiColor(0.60f, 1.52f, 3.31f) * weight;
+                        apMedium->vScatterFwd += NiColor(2.0f, 2.0f, 2.0f) * weight;
+                        apMedium->vScatterBack += NiColor(1.0f, 1.0f, 1.0f) * weight;
+                        apMedium->fScatterFwdPhase += 0.75f * weight;
+                        apMedium->fScatterBackPhase += 0.0f * weight;
+                        apPost->fIntensity += 1.0f * weight;
                     }
                 }
             } else {
-                float fWeight = fWeatherWeights[i];
-                apMedium->vScatterAir += NiColor(0.60f, 1.52f, 3.31f) * fWeight;
-                apMedium->vScatterFwd += NiColor(2.0f, 2.0f, 2.0f) * fWeight;
-                apMedium->vScatterBack += NiColor(1.0f, 1.0f, 1.0f) * fWeight;
-                apMedium->fScatterFwdPhase += 0.75f * fWeight;
-                apMedium->fScatterBackPhase += 0.0f * fWeight;
-                apPost->fIntensity += 1.0f * fWeight;
+                float weight = fWeatherWeights[i];
+                apMedium->vScatterAir += NiColor(0.60f, 1.52f, 3.31f) * weight;
+                apMedium->vScatterFwd += NiColor(2.0f, 2.0f, 2.0f) * weight;
+                apMedium->vScatterBack += NiColor(1.0f, 1.0f, 1.0f) * weight;
+                apMedium->fScatterFwdPhase += 0.75f * weight;
+                apMedium->fScatterBackPhase += 0.0f * weight;
+                apPost->fIntensity += 1.0f * weight;
             }
         }
     }
@@ -1130,63 +1130,63 @@ void Sky::UpdateFog() {
       float fSunsetBegin = Sky_GetSunsetBegin(this);
       float fSunsetEnd = Sky_GetEndSunsetColors(this);
       float fhour = fCurrentGameHour;
-      float fday;
+      float fDayBasis;
       if (fSunriseBegin < fhour && fhour < fSunriseEnd)
-        fday = (fhour - fSunriseBegin) / (fSunriseEnd - fSunriseBegin);
+        fDayBasis = (fhour - fSunriseBegin) / (fSunriseEnd - fSunriseBegin);
       else if (fSunriseEnd <= fhour && fhour <= fSunsetBegin)
-        fday = 1.0f;
+        fDayBasis = 1.0f;
       else if (fSunsetBegin < fhour && fhour < fSunsetEnd)
-        fday = (fSunsetEnd - fhour) / (fSunsetEnd - fSunsetBegin);
+        fDayBasis = (fSunsetEnd - fhour) / (fSunsetEnd - fSunsetBegin);
       else
-        fday = 0.0f;
-      float fNightBasis = 1.0f - fday;
-      fFogDistances[0] = fNightBasis * pCurrentWeather->fFogData.fNightNear + fday * pCurrentWeather->fFogData.fDayNear;
-      fFogDistances[1] = fNightBasis * pCurrentWeather->fFogData.fNightFar + fday * pCurrentWeather->fFogData.fDayFar;
+        fDayBasis = 0.0f;
+      float fNightBasis = 1.0f - fDayBasis;
+      fFogDistances[0] = fNightBasis * pCurrentWeather->fFogData.fNightNear + fDayBasis * pCurrentWeather->fFogData.fDayNear;
+      fFogDistances[1] = fNightBasis * pCurrentWeather->fFogData.fNightFar + fDayBasis * pCurrentWeather->fFogData.fDayFar;
       fFogDistances[4] =
-          fNightBasis * pCurrentWeather->fFogData.fNightNearHeightMid + fday * pCurrentWeather->fFogData.fDayNearHeightMid;
+          fNightBasis * pCurrentWeather->fFogData.fNightNearHeightMid + fDayBasis * pCurrentWeather->fFogData.fDayNearHeightMid;
       fFogDistances[5] = fNightBasis * pCurrentWeather->fFogData.fNightNearHeightRange +
-                         fday * pCurrentWeather->fFogData.fDayNearHeightRange;
+                         fDayBasis * pCurrentWeather->fFogData.fDayNearHeightRange;
       fFogDistances[6] =
-          fNightBasis * pCurrentWeather->fFogData.fNightFarHeightMid + fday * pCurrentWeather->fFogData.fDayFarHeightMid;
+          fNightBasis * pCurrentWeather->fFogData.fNightFarHeightMid + fDayBasis * pCurrentWeather->fFogData.fDayFarHeightMid;
       fFogDistances[7] = fNightBasis * pCurrentWeather->fFogData.fNightFarHeightRange +
-                         fday * pCurrentWeather->fFogData.fDayFarHeightRange;
-      fFogPower = fNightBasis * pCurrentWeather->fFogData.fNightPower + fday * pCurrentWeather->fFogData.fDayPower;
-      fFogClamp = fNightBasis * pCurrentWeather->fFogData.fNightClamp + fday * pCurrentWeather->fFogData.fDayClamp;
+                         fDayBasis * pCurrentWeather->fFogData.fDayFarHeightRange;
+      fFogPower = fNightBasis * pCurrentWeather->fFogData.fNightPower + fDayBasis * pCurrentWeather->fFogData.fDayPower;
+      fFogClamp = fNightBasis * pCurrentWeather->fFogData.fNightClamp + fDayBasis * pCurrentWeather->fFogData.fDayClamp;
       fFogHighDensityScale = fNightBasis * pCurrentWeather->fFogData.fNightHighDensityScale +
-                             fday * pCurrentWeather->fFogData.fDayHighDensityScale;
+                             fDayBasis * pCurrentWeather->fFogData.fDayHighDensityScale;
       if (pLastWeather) {
         fFogDistances[0] *= fCurrentWeatherPct;
         fFogDistances[0] +=
-            (fNightBasis * pLastWeather->fFogData.fNightNear + fday * pLastWeather->fFogData.fDayNear) *
+            (fNightBasis * pLastWeather->fFogData.fNightNear + fDayBasis * pLastWeather->fFogData.fDayNear) *
             (1.0f - fCurrentWeatherPct);
         fFogDistances[1] *= fCurrentWeatherPct;
-        fFogDistances[1] += (fNightBasis * pLastWeather->fFogData.fNightFar + fday * pLastWeather->fFogData.fDayFar) *
+        fFogDistances[1] += (fNightBasis * pLastWeather->fFogData.fNightFar + fDayBasis * pLastWeather->fFogData.fDayFar) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[4] *= fCurrentWeatherPct;
         fFogDistances[4] += (fNightBasis * pLastWeather->fFogData.fNightNearHeightMid +
-                             fday * pLastWeather->fFogData.fDayNearHeightMid) *
+                             fDayBasis * pLastWeather->fFogData.fDayNearHeightMid) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[5] *= fCurrentWeatherPct;
         fFogDistances[5] += (fNightBasis * pLastWeather->fFogData.fNightNearHeightRange +
-                             fday * pLastWeather->fFogData.fDayNearHeightRange) *
+                             fDayBasis * pLastWeather->fFogData.fDayNearHeightRange) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[6] *= fCurrentWeatherPct;
         fFogDistances[6] += (fNightBasis * pLastWeather->fFogData.fNightFarHeightMid +
-                             fday * pLastWeather->fFogData.fDayFarHeightMid) *
+                             fDayBasis * pLastWeather->fFogData.fDayFarHeightMid) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[7] *= fCurrentWeatherPct;
         fFogDistances[7] += (fNightBasis * pLastWeather->fFogData.fNightFarHeightRange +
-                             fday * pLastWeather->fFogData.fDayFarHeightRange) *
+                             fDayBasis * pLastWeather->fFogData.fDayFarHeightRange) *
                             (1.0f - fCurrentWeatherPct);
         fFogPower *= fCurrentWeatherPct;
-        fFogPower += (fNightBasis * pLastWeather->fFogData.fNightPower + fday * pLastWeather->fFogData.fDayPower) *
+        fFogPower += (fNightBasis * pLastWeather->fFogData.fNightPower + fDayBasis * pLastWeather->fFogData.fDayPower) *
                      (1.0f - fCurrentWeatherPct);
         fFogClamp *= fCurrentWeatherPct;
-        fFogClamp += (fNightBasis * pLastWeather->fFogData.fNightClamp + fday * pLastWeather->fFogData.fDayClamp) *
+        fFogClamp += (fNightBasis * pLastWeather->fFogData.fNightClamp + fDayBasis * pLastWeather->fFogData.fDayClamp) *
                      (1.0f - fCurrentWeatherPct);
         fFogHighDensityScale *= fCurrentWeatherPct;
         fFogHighDensityScale += (fNightBasis * pLastWeather->fFogData.fNightHighDensityScale +
-                                 fday * pLastWeather->fFogData.fDayHighDensityScale) *
+                                 fDayBasis * pLastWeather->fFogData.fDayHighDensityScale) *
                                 (1.0f - fCurrentWeatherPct);
       }
     }
@@ -1295,14 +1295,14 @@ void Sky::UpdateWind() {
     uiFlags |= 0x100000;
     BSShaderManager_fWindMagnitude = fWindSpeed;
   }
-  float oldTurbulence = fWindTurbulence;
+  float foldWindTurbulence = fWindTurbulence;
   fWindTurbulence = pCurrentWeather->turbulence / 255.0f;
   if (pLastWeather) {
     fWindTurbulence *= fCurrentWeatherPct;
     fWindTurbulence +=
         (pLastWeather->turbulence / 255.0f) * (1.0f - fCurrentWeatherPct);
   }
-  if (oldTurbulence != fWindTurbulence || foldWindSpeed != fWindSpeed) {
+  if (foldWindTurbulence != fWindTurbulence || foldWindSpeed != fWindSpeed) {
     uiFlags |= 0x100000;
     BSShaderManager_fWindFrequency = (1.0f - fWindTurbulence) * fWindLowestFrequency_uValue_str +
                     fWindTurbulence * fWindHighestFrequency_uValue_str;
@@ -1318,28 +1318,28 @@ void Sky::UpdateWind() {
       direction != fLastWindDirection || range != fLastWindDirectionRange) {
     fLastWindDirection = direction;
     fLastWindDirectionRange = range;
-    float offset = range * 0.5f;
-    if (offset > 0.0f) {
-      float deviation = offset;
-      float low = direction - offset, high = direction + offset;
+    float fdelta = range * 0.5f;
+    if (fdelta > 0.0f) {
+      float fabsDelta = fdelta;
+      float fmin = direction - fdelta, fmax = direction + fdelta;
       for (int sample = 0; sample < 4; ++sample) {
-        float change = BSRandom_Float(low, high) - direction;
+        float change = BSRandom_Float(fmin, fmax) - direction;
         float absolute = fabsf(change);
-        if (absolute < deviation) {
-          deviation = absolute;
-          offset = change;
+        if (absolute < fabsDelta) {
+          fabsDelta = absolute;
+          fdelta = change;
         }
       }
     } else {
-      offset = 0.0f;
+      fdelta = 0.0f;
     }
-    float angle = (direction + offset) * DEG_TO_RAD_Sky;
-    if (angle >= TWOPI_Sky)
-      angle -= TWOPI_Sky;
-    else if (angle < 0.0f)
-      angle += TWOPI_Sky;
+    float fnewWindAngle = (direction + fdelta) * DEG_TO_RAD_Sky;
+    if (fnewWindAngle >= TWOPI_Sky)
+      fnewWindAngle -= TWOPI_Sky;
+    else if (fnewWindAngle < 0.0f)
+      fnewWindAngle += TWOPI_Sky;
     uiFlags |= 0x100000;
-    fWindAngle = angle;
+    fWindAngle = fnewWindAngle;
     BSShaderManager_fWindAngle = fWindAngle;
   }
 }
@@ -1470,23 +1470,23 @@ void Sky::UpdateSound()
         }
 
         for (link = &oldHandleList; link && link->m_item;) {
-            SkySound* sound = link->m_item;
+            SkySound* oldHandle = link->m_item;
             link = link->m_pkNext;
-            if (BSSoundHandle_IsValid(sound)) {
+            if (BSSoundHandle_IsValid(oldHandle)) {
                 bool found = false;
                 SkySoundList* candidate = kept;
                 do {
                     if (!candidate || !candidate->m_item)
                         break;
-                    if (candidate->m_item->descriptor == sound->descriptor)
+                    if (candidate->m_item->descriptor == oldHandle->descriptor)
                         found = true;
                     candidate = candidate->m_pkNext;
                 } while (!found);
                 if (found)
                     continue;
-                sound->Release(true);
+                oldHandle->Release(true);
             }
-            MemoryManager::Instance().Deallocate(sound, false);
+            MemoryManager::Instance().Deallocate(oldHandle, false);
         }
 
         SkySoundList* head;
@@ -1569,11 +1569,11 @@ void Sky::UpdateSound()
                                         sound->Play(volume);
                                         fFlash = volume;
                                         uiFlashTime = appTimer_uiLastTime;
-                                        MagicItem* spell = pCurrentWeather->CheckApplySpell(
+                                        MagicItem* pspell = pCurrentWeather->CheckApplySpell(
                                             TESWeather::kLightning, volume);
-                                        if (spell) {
+                                        if (pspell) {
                                             TESObjectREFR* target = pPlayer_2;
-                                            TESObjectREFR_QuickRelease_MagicItem(target, spell, target, 0);
+                                            TESObjectREFR_QuickRelease_MagicItem(target, pspell, target, 0);
                                         }
                                     }
                                 }
@@ -1905,7 +1905,7 @@ void Sky::UpdateAurora()
     bool bauroravisible = false;
     bool bSameAurora = bcurraurora && bprevaurora && pCurrentWeather->Aurora.QModel() == pLastWeather->Aurora.QModel();
     if (bcurraurora || bprevaurora) {
-        const char* pModel = (bcurraurora ? pCurrentWeather : pLastWeather)->Aurora.GetModel();
+        const char* pauroraArt = (bcurraurora ? pCurrentWeather : pLastWeather)->Aurora.GetModel();
         float fauroratrans = 1.0f;
         if (pLastWeather) {
             if (bcurraurora) {
@@ -1934,7 +1934,7 @@ void Sky::UpdateAurora()
         if (!spAuroraRoot && bauroravisible) {
             if (!hAurora3d.pEntry) {
                 BSModelDB::DBTraits::ArgsType args;
-                BSModelDB::Request(pModel, hAurora3d, args, 1);
+                BSModelDB::Request(pauroraArt, hAurora3d, args, 1);
             }
             if (hAurora3d.pEntry && hAurora3d.pEntry->IsLoaded()) {
                 NiNode* pAurora = hAurora3d.pEntry->Data;
@@ -2329,14 +2329,14 @@ void Sky::UpdateEffects() {
     spLastReferenceEffect.set(spCurrentReferenceEffect);
     spCurrentReferenceEffect.clear();
     if (pCurrentWeather) {
-      MagicItem *spell = pCurrentWeather->spell;
-      if (spell && !MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, spell))
-        TESObjectREFR_QuickRelease_MagicItem(pPlayer_2, spell, pPlayer_2, 0);
+      MagicItem *pspell = pCurrentWeather->spell;
+      if (pspell && !MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, pspell))
+        TESObjectREFR_QuickRelease_MagicItem(pPlayer_2, pspell, pPlayer_2, 0);
     }
     if (pLastWeather) {
-      MagicItem *spell = pLastWeather->spell;
-      if (spell && MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, spell))
-        MagicTarget_Dispel_BSPointerHandle(&pPlayer_2->magicTarget, spell,
+      MagicItem *pspell = pLastWeather->spell;
+      if (pspell && MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, pspell))
+        MagicTarget_Dispel_BSPointerHandle(&pPlayer_2->magicTarget, pspell,
                       BSPointerHandle_Actor(BSUntypedPointerHandle_21_5_hNull), 0);
     }
   }
@@ -2781,7 +2781,7 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
         } else {
             data.bInLastWeather = false;
         }
-        float fAlpha = (1.0f - fCurrentWeatherPct) * fLastAlpha + fCurrentWeatherPct * fCurrentAlpha;
+        float falpha = (1.0f - fCurrentWeatherPct) * fLastAlpha + fCurrentWeatherPct * fCurrentAlpha;
         float fDeltaY = spskyStaticRef->data.location.y - pPlayer_2->data.location.y;
         float fDeltaX = spskyStaticRef->data.location.x - pPlayer_2->data.location.x;
         float fDistanceSquared = fDeltaY * fDeltaY;
@@ -2792,12 +2792,12 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
             float fFadeLength = fSkyStaticFadeLength.uValue.f;
             float fFade = fDistance - (fFadeStart - fFadeLength);
             fFade = fFade > 0.0f ? fFade : 0.0f;
-            fAlpha *= fFade / fFadeLength;
+            falpha *= fFade / fFadeLength;
         }
-        if (!GetFlag(22) || (fAlpha > 0.0f && fAlpha < 1.0f)) {
-            BSShaderUtil::SetMaterialAlpha(spskyStaticRef->Get3D(), fAlpha, false);
+        if (!GetFlag(22) || (falpha > 0.0f && falpha < 1.0f)) {
+            BSShaderUtil::SetMaterialAlpha(spskyStaticRef->Get3D(), falpha, false);
         }
-        spskyStaticRef->Get3D()->SetAppCulled(fAlpha < 0.01f);
+        spskyStaticRef->Get3D()->SetAppCulled(falpha < 0.01f);
         bResult = true;
     }
     if (spskyStaticRef.m_pObject) {

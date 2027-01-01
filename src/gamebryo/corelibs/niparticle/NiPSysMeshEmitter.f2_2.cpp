@@ -75,23 +75,23 @@ bool NiPSysMeshEmitter::EmitFromSkinnedFace(
       return false;
 
     // The position and normal streams each contain three half floats per vertex.
-    unsigned count = pkGeomEmitter->VertexCount;
+    unsigned uivertCount = pkGeomEmitter->VertexCount;
     const unsigned short *positions =
         reinterpret_cast<const unsigned short *>(pData->m_pcBinaryData);
-    const unsigned short *normals = positions + 3u * count;
-    const unsigned short *triangles = normals + 3u * count;
+    const unsigned short *normals = positions + 3u * uivertCount;
+    const unsigned short *pindices = normals + 3u * uivertCount;
 
-    unsigned int uiTriangle =
+    unsigned int uiwhichTri =
         WeightedRandom_BinarySearch(static_cast<const float *>(TriangleCDF.data), pkGeomEmitter->TriangleCount);
-    const size_t offset = uiTriangle + uiTriangle + uiTriangle;
-    unsigned a = triangles[offset];
-    unsigned b = triangles[offset + 1];
-    unsigned c = triangles[offset + 2];
+    const size_t offset = uiwhichTri + uiwhichTri + uiwhichTri;
+    unsigned a = pindices[offset];
+    unsigned uiindex1 = pindices[offset + 1];
+    unsigned uiindex2 = pindices[offset + 2];
 
     __declspec(align(16)) NiPoint3A vertex0, vertex1, vertex2, normal0, normal1, normal2;
     GetSkinnedVertex(pkGeomEmitter, a, vertex0, normal0);
-    GetSkinnedVertex(pkGeomEmitter, b, vertex1, normal1);
-    GetSkinnedVertex(pkGeomEmitter, c, vertex2, normal2);
+    GetSkinnedVertex(pkGeomEmitter, uiindex1, vertex1, normal1);
+    GetSkinnedVertex(pkGeomEmitter, uiindex2, vertex2, normal2);
 
     kPosition.x = (vertex0.x + vertex1.x + vertex2.x) * (1.f / 3.f);
     kPosition.y = (vertex0.y + vertex1.y + vertex2.y) * (1.f / 3.f);
@@ -110,12 +110,12 @@ bool NiPSysMeshEmitter::EmitFromSkinnedFace(
     }
 
     if (m_eEmissionType == EMIT_FROM_FACE_SURFACE) {
-      float r1 = FastSqrt(BSRandom::Float0To1());
+      float r1sqrt = FastSqrt(BSRandom::Float0To1());
       float r2 = BSRandom::Float0To1();
-      float weight0 = 1.0f - r1;
+      float weight0 = 1.0f - r1sqrt;
       float complement = 1.0f - r2;
-      float weight2 = r2 * r1;
-      float weight1 = complement * r1;
+      float weight2 = r2 * r1sqrt;
+      float weight1 = complement * r1sqrt;
       const NiPoint3A &term2 = _mm_mul_ps(vertex2, _mm_set1_ps(weight2));
       const NiPoint3A &term1 = _mm_mul_ps(vertex1, _mm_set1_ps(weight1));
       const __m128 &term0 = _mm_mul_ps(vertex0, _mm_set1_ps(weight0));

@@ -495,28 +495,28 @@ void FirstPersonState::Init3D(NiAVObject& ar3DRoot, NiAVObject* apCameraParent)
     NiAVObject* pcameraControlObj = BSUtilities::GetObjectByName(&ar3DRoot, FixedStrings_strCameraControlNode, true, true);
     p1stPersonFOVControl = pcameraControlObj ? pcameraControlObj->IsNode() : 0;
 
-    NiNode* pNode;
+    NiNode* pcameraParentNode;
     if (apCameraParent)
     {
         apCameraParent->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
-        pNode = apCameraParent->IsNode();
+        pcameraParentNode = apCameraParent->IsNode();
     }
     else
     {
-        pNode = 0;
+        pcameraParentNode = 0;
     }
 
     NiAVObject* pCamera = 0;
-    while (!pCamera && pNode)
+    while (!pCamera && pcameraParentNode)
     {
-        NiAVObject* pChild;
-        if (pNode->GetArrayCount() <= 0)
-            pChild = 0;
+        NiAVObject* pchildObj;
+        if (pcameraParentNode->GetArrayCount() <= 0)
+            pchildObj = 0;
         else
-            pChild = pNode->GetAt(0);
-        pCamera = (NiAVObject*)NiObject::DynamicCast(&NiCamera_ms_RTTI, pChild);
+            pchildObj = pcameraParentNode->GetAt(0);
+        pCamera = (NiAVObject*)NiObject::DynamicCast(&NiCamera_ms_RTTI, pchildObj);
         if (!pCamera)
-            pNode = pChild ? pChild->IsNode() : 0;
+            pcameraParentNode = pchildObj ? pchildObj->IsNode() : 0;
     }
     if (pCamera)
         p1stPersonCameraObj = pCamera;

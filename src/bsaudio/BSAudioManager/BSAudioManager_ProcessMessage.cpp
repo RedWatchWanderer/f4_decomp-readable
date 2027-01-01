@@ -1482,12 +1482,12 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                     psound->usSystemAttenuation = fadeMsg.rMsg->curve[1];
                     psound->SetVolume(psound->fCurrentVolume);
                     psound->SetFading(false);
-                    int inextMsg = fadeMsg.rMsg->curve[2];
-                    if (inextMsg > 0) {
+                    int efollowup = fadeMsg.rMsg->curve[2];
+                    if (efollowup > 0) {
                         *apMsg = NullMessageC;
                         apMsg->uiID = psound->uiSoundID;
-                        apMsg->uiMessage = inextMsg;
-                        if (inextMsg == MSG_RELEASE_NOW) apMsg->iData = 1;
+                        apMsg->uiMessage = efollowup;
+                        if (efollowup == MSG_RELEASE_NOW) apMsg->iData = 1;
                         eresult = ProcessMessage(apMsg);
                     }
                 } else {
@@ -1521,8 +1521,8 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             BSTSmartPointer<VolumeFadeDesc> spdesc;
             VolumeFadeMap.Remove(apMsg->QSoundID(), spdesc);
-            float fvolume = apMsg->iData * 0.001f;
-            if (!FloatsAreEqual(ptmpSound->fCurrentVolume, fvolume, 0.001f)) ptmpSound->SetVolume(fvolume);
+            float fnewVol = apMsg->iData * 0.001f;
+            if (!FloatsAreEqual(ptmpSound->fCurrentVolume, fnewVol, 0.001f)) ptmpSound->SetVolume(fnewVol);
         }
         break;
 
@@ -1717,8 +1717,8 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
             if (spentry->Fades.GetAt(efadeType, spfadeDesc) && spfadeDesc.get()) {
                 spfadeDesc->Reset(ustarget, ustime, efadeType);
             } else {
-                uint16_t uscurrent = pcategory->GetCategoryAttenuation(efadeType);
-                spfadeDesc = new CategoryFadeDesc(uscurrent, ustarget, ustime, efadeType);
+                uint16_t uscurAtten = pcategory->GetCategoryAttenuation(efadeType);
+                spfadeDesc = new CategoryFadeDesc(uscurAtten, ustarget, ustime, efadeType);
                 spentry->Fades.SetAt(efadeType, spfadeDesc);
             }
         }
@@ -1729,32 +1729,32 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (SoundMap.GetAt(apMsg->QSoundID(), ptmpSound)) {
             uint32_t uisrcID = ptmpSound->uiSoundID;
             uint32_t uidestID = static_cast<uint32_t>(apMsg->iData);
-            BSGameSound* pclone;
-            if (SoundMap.GetAt(uidestID, pclone)) {
-                if (!ptmpSound->QPrepared() || !pclone->QPrepared()) {
+            BSGameSound* pdestSound;
+            if (SoundMap.GetAt(uidestID, pdestSound)) {
+                if (!ptmpSound->QPrepared() || !pdestSound->QPrepared()) {
                     eresult = AUDIO_MESSAGE_DEFERRED;
                     DeferMessage(*apMsg);
                     break;
                 }
-                pclone->SetLooping(ptmpSound->QLooping());
+                pdestSound->SetLooping(ptmpSound->QLooping());
                 if (ptmpSound->QHasPosition()) {
                     NiPoint3 pos;
                     ptmpSound->GetEmitterPosition(pos);
-                    pclone->SetEmitterPosition(pos);
+                    pdestSound->SetEmitterPosition(pos);
                 }
-                if (ptmpSound->QHasBeamEnd()) pclone->SetBeamEnd(ptmpSound->vBeamEnd);
+                if (ptmpSound->QHasBeamEnd()) pdestSound->SetBeamEnd(ptmpSound->vBeamEnd);
                 NiPointer<NiAVObject> spfollowNode;
                 // Q14: this one lookup hashes the key itself and enters the table one level lower than the other lookups
                 if (MovingRefrMap.Table.GetAtHashed(BSCRC32::CRC(uisrcID), uisrcID, spfollowNode)) HandleRegisterMovingSound(uidestID, spfollowNode);
-                if (!pclone->pCategory) pclone->pCategory = ptmpSound->pCategory;
+                if (!pdestSound->pCategory) pdestSound->pCategory = ptmpSound->pCategory;
                 SndCallbackEntry callback = { 0, 0 };
                 if (CallBackMap.GetAt(uisrcID, callback)) {
                     CallBackMap.Remove(uisrcID);
                     CallBackMap.SetAt(uidestID, callback);
                 }
                 if (ptmpSound->QPlaying()) {
-                    DoStartPlayback(*pclone);
-                    pclone->SeekForClone(*ptmpSound);
+                    DoStartPlayback(*pdestSound);
+                    pdestSound->SeekForClone(*ptmpSound);
                 }
             }
         } else if (SoundMap.GetAt(static_cast<uint32_t>(apMsg->iData), ptmpSound)) {

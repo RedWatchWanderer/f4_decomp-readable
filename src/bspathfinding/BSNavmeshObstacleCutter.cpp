@@ -439,33 +439,33 @@ void BSNavmeshObstacleCutter::SplitEdge(BSNavmesh &arNavmesh, TriangleIndex ausP
     TriangleIndex usprevSecondaryAdjTris[2] = {invalidTriangle, invalidTriangle};
     int usprevSecondaryAdjEdges[2] = {-1, -1};
     TriangleIndex secondaryIndex = invalidTriangle;
-    int secondaryEdge = -1;
-    bool cutAtVertex = false;
-    if (GetAdjacentTriAndEdge(arNavmesh, ausPrimaryTriIndex, aiPrimarySplitEdgeIndex, secondaryIndex, secondaryEdge)) {
+    int isecondarySplitEdgeIndex = -1;
+    bool bsecondaryIsCollapsed = false;
+    if (GetAdjacentTriAndEdge(arNavmesh, ausPrimaryTriIndex, aiPrimarySplitEdgeIndex, secondaryIndex, isecondarySplitEdgeIndex)) {
         const BSNavmeshTriangle *other = &arNavmesh.Triangles[secondaryIndex];
         if (!other->HasFlag(5)) {
-            GetAdjacentTriAndEdge(arNavmesh, secondaryIndex, (secondaryEdge + 2) % 3, usprevSecondaryAdjTris[0],
+            GetAdjacentTriAndEdge(arNavmesh, secondaryIndex, (isecondarySplitEdgeIndex + 2) % 3, usprevSecondaryAdjTris[0],
                           usprevSecondaryAdjEdges[0]);
-            GetAdjacentTriAndEdge(arNavmesh, secondaryIndex, (secondaryEdge + 1) % 3, usprevSecondaryAdjTris[1],
+            GetAdjacentTriAndEdge(arNavmesh, secondaryIndex, (isecondarySplitEdgeIndex + 1) % 3, usprevSecondaryAdjTris[1],
                           usprevSecondaryAdjEdges[1]);
-            cutAtVertex = other->Vertices[static_cast<unsigned>((secondaryEdge + 2) % 3)] == ausCutVertIndex;
+            bsecondaryIsCollapsed = other->Vertices[static_cast<unsigned>((isecondarySplitEdgeIndex + 2) % 3)] == ausCutVertIndex;
         } else {
             secondaryIndex = invalidTriangle;
-            secondaryEdge = -1;
+            isecondarySplitEdgeIndex = -1;
         }
     }
-    if (cutAtVertex)
+    if (bsecondaryIsCollapsed)
         return;
 
     BSNavmeshObstacleCutter_BreakTriangleAlongEdge(this, arNavmesh, ausPrimaryTriIndex, aiPrimarySplitEdgeIndex, ausCutVertIndex,
                   usnewPrimaryTriIndex0, usnewPrimaryTriIndex1);
-    if (secondaryIndex != invalidTriangle && static_cast<unsigned>(secondaryEdge) <= 2)
-        BSNavmeshObstacleCutter_BreakTriangleAlongEdge(this, arNavmesh, secondaryIndex, secondaryEdge, ausCutVertIndex, usnewSecondaryTriIndex0,
+    if (secondaryIndex != invalidTriangle && static_cast<unsigned>(isecondarySplitEdgeIndex) <= 2)
+        BSNavmeshObstacleCutter_BreakTriangleAlongEdge(this, arNavmesh, secondaryIndex, isecondarySplitEdgeIndex, ausCutVertIndex, usnewSecondaryTriIndex0,
                       usnewSecondaryTriIndex1);
     SetEdge(arNavmesh, usnewPrimaryTriIndex0, aiPrimarySplitEdgeIndex, usnewSecondaryTriIndex1);
     SetEdge(arNavmesh, usnewPrimaryTriIndex1, aiPrimarySplitEdgeIndex, usnewSecondaryTriIndex0);
-    SetEdge(arNavmesh, usnewSecondaryTriIndex0, secondaryEdge, usnewPrimaryTriIndex1);
-    SetEdge(arNavmesh, usnewSecondaryTriIndex1, secondaryEdge, usnewPrimaryTriIndex0);
+    SetEdge(arNavmesh, usnewSecondaryTriIndex0, isecondarySplitEdgeIndex, usnewPrimaryTriIndex1);
+    SetEdge(arNavmesh, usnewSecondaryTriIndex1, isecondarySplitEdgeIndex, usnewPrimaryTriIndex0);
 
     const BSNavmeshTriangle &primaryTriangle = arNavmesh.Triangles[ausPrimaryTriIndex];
     const BSNavmeshTriangle *secondaryTriangle =
@@ -474,17 +474,17 @@ void BSNavmeshObstacleCutter::SplitEdge(BSNavmesh &arNavmesh, TriangleIndex ausP
     int nextPrimary = (aiPrimarySplitEdgeIndex + 1) % 3;
     if (!primaryTriangle.IsPortal(prevPrimary) &&
         primaryTriangle.Triangles[static_cast<unsigned>(prevPrimary)] == invalidTriangle) {
-        TriangleIndex cover = arNavmesh.GetCoverIndexForEdge(ausPrimaryTriIndex, prevPrimary);
-        if (cover != invalidTriangle)
-            AddCoverToEdge(arNavmesh, usnewPrimaryTriIndex0, prevPrimary, cover);
+        TriangleIndex usprimaryCoverIndex0 = arNavmesh.GetCoverIndexForEdge(ausPrimaryTriIndex, prevPrimary);
+        if (usprimaryCoverIndex0 != invalidTriangle)
+            AddCoverToEdge(arNavmesh, usnewPrimaryTriIndex0, prevPrimary, usprimaryCoverIndex0);
     }
     if (!primaryTriangle.IsPortal(nextPrimary) &&
         primaryTriangle.Triangles[static_cast<unsigned>(nextPrimary)] == invalidTriangle) {
-        TriangleIndex cover = arNavmesh.GetCoverIndexForEdge(ausPrimaryTriIndex, nextPrimary);
-        if (cover != invalidTriangle)
-            AddCoverToEdge(arNavmesh, usnewPrimaryTriIndex1, nextPrimary, cover);
+        TriangleIndex usprimaryCoverIndex1 = arNavmesh.GetCoverIndexForEdge(ausPrimaryTriIndex, nextPrimary);
+        if (usprimaryCoverIndex1 != invalidTriangle)
+            AddCoverToEdge(arNavmesh, usnewPrimaryTriIndex1, nextPrimary, usprimaryCoverIndex1);
     }
-    unsigned nextSecondary = (secondaryEdge + 1) % 3, prevSecondary = (secondaryEdge + 2) % 3;
+    unsigned nextSecondary = (isecondarySplitEdgeIndex + 1) % 3, prevSecondary = (isecondarySplitEdgeIndex + 2) % 3;
     if (usnewSecondaryTriIndex0 != invalidTriangle && secondaryTriangle)
         CopyCover(arNavmesh, *secondaryTriangle, secondaryIndex, prevSecondary, usnewSecondaryTriIndex0);
     if (usnewSecondaryTriIndex1 != invalidTriangle && secondaryTriangle)
@@ -772,74 +772,74 @@ void BSNavmeshObstacleCutter::BreakTriangleWithInteriorVert(BSNavmesh& arNavmesh
     newTri2.Vertices[1] = aInteriorVertIndex;
     newTri2.Vertices[2] = vertexC;
 
-    const uint16_t indexAB = arNavmesh.AddTriangle(newTri0);
+    const uint16_t newTriIndex0 = arNavmesh.AddTriangle(newTri0);
     const uint16_t indexBC = arNavmesh.AddTriangle(newTri1);
-    const uint16_t indexCA = arNavmesh.AddTriangle(newTri2);
-    arNavmesh.CloneTriangleSettings(aTriIndex, indexAB);
+    const uint16_t newTriIndex2 = arNavmesh.AddTriangle(newTri2);
+    arNavmesh.CloneTriangleSettings(aTriIndex, newTriIndex0);
     arNavmesh.CloneTriangleSettings(aTriIndex, indexBC);
-    arNavmesh.CloneTriangleSettings(aTriIndex, indexCA);
+    arNavmesh.CloneTriangleSettings(aTriIndex, newTriIndex2);
 
     const BSNavmeshTriangle& ptri = arNavmesh.Triangle(aTriIndex);
-    BSNavmeshTriangle& splitAB = arNavmesh.Triangle(indexAB);
-    BSNavmeshTriangle& splitBC = arNavmesh.Triangle(indexBC);
-    BSNavmeshTriangle& splitCA = arNavmesh.Triangle(indexCA);
+    BSNavmeshTriangle& pnewTri0 = arNavmesh.Triangle(newTriIndex0);
+    BSNavmeshTriangle& pnewTri1 = arNavmesh.Triangle(indexBC);
+    BSNavmeshTriangle& splitCA = arNavmesh.Triangle(newTriIndex2);
 
-    splitAB.SetInternalEdge(1, indexBC);
-    splitAB.SetInternalEdge(2, indexCA);
-    splitBC.SetInternalEdge(0, indexAB);
-    splitBC.SetInternalEdge(2, indexCA);
-    splitCA.SetInternalEdge(0, indexAB);
+    pnewTri0.SetInternalEdge(1, indexBC);
+    pnewTri0.SetInternalEdge(2, newTriIndex2);
+    pnewTri1.SetInternalEdge(0, newTriIndex0);
+    pnewTri1.SetInternalEdge(2, newTriIndex2);
+    splitCA.SetInternalEdge(0, newTriIndex0);
     splitCA.SetInternalEdge(1, indexBC);
 
     if (!ptri.HasPortal(0)) {
         if (edge0.IsValid()) {
-            splitAB.SetInternalEdge(0, edge0.triangle);
-            SetEdge(arNavmesh, edge0.triangle, edge0.iEdgeIndex, indexAB);
+            pnewTri0.SetInternalEdge(0, edge0.triangle);
+            SetEdge(arNavmesh, edge0.triangle, edge0.iEdgeIndex, newTriIndex0);
         } else {
-            splitAB.SetInternalEdge(0, kInvalidNavmeshIndex);
+            pnewTri0.SetInternalEdge(0, kInvalidNavmeshIndex);
             if (ptri.HasCover(0)) {
-                const uint16_t cover = arNavmesh.GetCoverIndexForEdge(aTriIndex, 0);
-                if (cover != kInvalidNavmeshIndex)
-                    AddCoverToEdge(arNavmesh, indexAB, 0, cover);
+                const uint16_t uscoverIndex = arNavmesh.GetCoverIndexForEdge(aTriIndex, 0);
+                if (uscoverIndex != kInvalidNavmeshIndex)
+                    AddCoverToEdge(arNavmesh, newTriIndex0, 0, uscoverIndex);
             }
         }
     } else {
-        splitAB.SetPortalEdge(0, ptri.Triangles[0]);
-        arNavmesh.SetPortalSwap(aTriIndex, 0, indexAB, 0);
+        pnewTri0.SetPortalEdge(0, ptri.Triangles[0]);
+        arNavmesh.SetPortalSwap(aTriIndex, 0, newTriIndex0, 0);
     }
 
     if (!ptri.HasPortal(1)) {
         if (edge1.IsValid()) {
-            splitBC.SetInternalEdge(1, edge1.triangle);
+            pnewTri1.SetInternalEdge(1, edge1.triangle);
             SetEdge(arNavmesh, edge1.triangle, edge1.iEdgeIndex, indexBC);
         } else {
-            splitBC.SetInternalEdge(1, kInvalidNavmeshIndex);
+            pnewTri1.SetInternalEdge(1, kInvalidNavmeshIndex);
             if (ptri.HasCover(1)) {
-                const uint16_t cover = arNavmesh.GetCoverIndexForEdge(aTriIndex, 1);
-                if (cover != kInvalidNavmeshIndex)
-                    AddCoverToEdge(arNavmesh, indexBC, 1, cover);
+                const uint16_t uscoverIndex = arNavmesh.GetCoverIndexForEdge(aTriIndex, 1);
+                if (uscoverIndex != kInvalidNavmeshIndex)
+                    AddCoverToEdge(arNavmesh, indexBC, 1, uscoverIndex);
             }
         }
     } else {
-        splitBC.SetPortalEdge(1, ptri.Triangles[1]);
+        pnewTri1.SetPortalEdge(1, ptri.Triangles[1]);
         arNavmesh.SetPortalSwap(aTriIndex, 1, indexBC, 1);
     }
 
     if (!ptri.HasPortal(2)) {
         if (edge2.IsValid()) {
             splitCA.SetInternalEdge(2, edge2.triangle);
-            SetEdge(arNavmesh, edge2.triangle, edge2.iEdgeIndex, indexCA);
+            SetEdge(arNavmesh, edge2.triangle, edge2.iEdgeIndex, newTriIndex2);
         } else {
             splitCA.SetInternalEdge(2, kInvalidNavmeshIndex);
             if (ptri.HasCover(2)) {
-                const uint16_t cover = arNavmesh.GetCoverIndexForEdge(aTriIndex, 2);
-                if (cover != kInvalidNavmeshIndex)
-                    AddCoverToEdge(arNavmesh, indexCA, 2, cover);
+                const uint16_t uscoverIndex = arNavmesh.GetCoverIndexForEdge(aTriIndex, 2);
+                if (uscoverIndex != kInvalidNavmeshIndex)
+                    AddCoverToEdge(arNavmesh, newTriIndex2, 2, uscoverIndex);
             }
         }
     } else {
         splitCA.SetPortalEdge(2, ptri.Triangles[2]);
-        arNavmesh.SetPortalSwap(aTriIndex, 2, indexCA, 2);
+        arNavmesh.SetPortalSwap(aTriIndex, 2, newTriIndex2, 2);
     }
 
     DisableTriangle(arNavmesh, aTriIndex);
@@ -1392,11 +1392,11 @@ class BSNavmeshObstacleCutter {
 void BSNavmeshObstacleCutter::BSNavmeshObstacleCutter_EnumerateBoundingTriangles(BSNavmesh& arNavmesh, const Unknown_IndexArray& arTrianglesA, Unknown_IndexArray& arOutBoundingTrianglesA)
 {
     for (auto& triangle : arTrianglesA) {
-        Unknown_Triangle* pTriangle = &arNavmesh.Triangles[triangle];
-        if (pTriangle && !pTriangle->IsDeleted()) {
+        Unknown_Triangle* ptri = &arNavmesh.Triangles[triangle];
+        if (ptri && !ptri->IsDeleted()) {
             for (uint32_t i = 0; i < 3; ++i) {
-                if (!(pTriangle->TriangleFlags & (1 << i))) {
-                    uint16_t neighbor = pTriangle->Triangles[i];
+                if (!(ptri->TriangleFlags & (1 << i))) {
+                    uint16_t neighbor = ptri->Triangles[i];
                     if (neighbor != 0xffff && !arNavmesh.Triangles[neighbor].IsDeleted()) {
                         if (arTrianglesA.GetItemIndex(neighbor) == (uint32_t)-1 && arOutBoundingTrianglesA.GetItemIndex(neighbor) == (uint32_t)-1) {
                             arOutBoundingTrianglesA.Add(neighbor);
@@ -1617,31 +1617,31 @@ template <class Functor>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, unsigned int auiHashValue, const key_type& arKey, Functor& arFunctor) {
     bool bRemoved = false;
     if (apTable) {
-        entry_type* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->pNext) {
+        entry_type* pentry = &apTable[auiHashValue & (uiSize - 1)];
+        if (pentry->pNext) {
             entry_type* pPrev = 0;
             do {
-                if (pEntry->key == arKey && arFunctor(*pEntry)) {
+                if (pentry->key == arKey && arFunctor(*pentry)) {
                     bRemoved = true;
-                    entry_type* pNext = pEntry->pNext;
-                    if (pNext == pTerminator) {
+                    entry_type* pfree = pentry->pNext;
+                    if (pfree == pTerminator) {
                         if (pPrev) {
                             pPrev->pNext = pTerminator;
                         }
-                        pEntry->pNext = 0;
-                        releaseObject(pEntry->value.m_pObject);
+                        pentry->pNext = 0;
+                        releaseObject(pentry->value.m_pObject);
                     } else {
-                        pEntry->pNext = 0;
-                        releaseObject(pEntry->value.m_pObject);
-                        memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-                        pNext->pNext = 0;
+                        pentry->pNext = 0;
+                        releaseObject(pentry->value.m_pObject);
+                        memcpy_s(pentry, sizeof(entry_type), pfree, sizeof(entry_type));
+                        pfree->pNext = 0;
                     }
                     ++uiFree;
                 } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->pNext;
+                    pPrev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bRemoved && pEntry != pTerminator);
+            } while (!bRemoved && pentry != pTerminator);
         }
     }
     return bRemoved;
@@ -2414,16 +2414,16 @@ bool Kernel::SetAt<Kernel::NoOpPreviousValueFunctor>(Entry *apTable, unsigned in
                                                      const unsigned short &aValue,
                                                      NoOpPreviousValueFunctor &arPreviousValueHandler) {
     if (apTable) {
-        Entry *home = apTable + (static_cast<size_t>(auiHashValue) & (uiCapacity - 1));
-        if (!home->pNext) {
+        Entry *phead = apTable + (static_cast<size_t>(auiHashValue) & (uiCapacity - 1));
+        if (!phead->pNext) {
             Entry *next = pSentinel;
-            home->Key = aKey;
-            home->Value = aValue;
-            home->pNext = next;
+            phead->Key = aKey;
+            phead->Value = aValue;
+            phead->pNext = next;
             --uiFree;
             return true;
         }
-        Entry *p = home;
+        Entry *p = phead;
         do {
             if (p->Key == aKey) {
                 arPreviousValueHandler(p->Value);
@@ -2434,23 +2434,23 @@ bool Kernel::SetAt<Kernel::NoOpPreviousValueFunctor>(Entry *apTable, unsigned in
         } while (p != pSentinel);
         Entry *slot = GetNewEntry(apTable);
         if (slot) {
-            unsigned int hash = BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>::GetHash(home->Key);
-            Entry *prev = apTable + (static_cast<size_t>(hash) & (uiCapacity - 1));
-            if (home == prev) {
-                Entry *next = home->pNext;
+            unsigned int hash = BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>::GetHash(phead->Key);
+            Entry *pcoll = apTable + (static_cast<size_t>(hash) & (uiCapacity - 1));
+            if (phead == pcoll) {
+                Entry *next = phead->pNext;
                 slot->Key = aKey;
                 slot->Value = aValue;
                 slot->pNext = next;
-                home->pNext = slot;
+                phead->pNext = slot;
             } else {
-                while (prev->pNext != home)
-                    prev = prev->pNext;
-                memcpy_s(slot, sizeof(Entry), home, sizeof(Entry));
-                prev->pNext = slot;
+                while (pcoll->pNext != phead)
+                    pcoll = pcoll->pNext;
+                memcpy_s(slot, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->pNext = slot;
                 Entry *next = pSentinel;
-                home->Key = aKey;
-                home->Value = aValue;
-                home->pNext = next;
+                phead->Key = aKey;
+                phead->Value = aValue;
+                phead->pNext = next;
             }
             return true;
         }
@@ -2531,16 +2531,16 @@ int Kernel::SetAtIfNotPresent<Kernel::NoOpPreviousValueFunctor>(Entry *apTable, 
                                                      const unsigned short &aValue,
                                                      NoOpPreviousValueFunctor &arPreviousValueHandler) {
     if (apTable) {
-        Entry *home = apTable + (static_cast<size_t>(auiHashValue) & (uiCapacity - 1));
-        if (!home->pNext) {
+        Entry *phead = apTable + (static_cast<size_t>(auiHashValue) & (uiCapacity - 1));
+        if (!phead->pNext) {
             Entry *next = pSentinel;
-            home->Key = aKey;
-            home->Value = aValue;
-            home->pNext = next;
+            phead->Key = aKey;
+            phead->Value = aValue;
+            phead->pNext = next;
             --uiFree;
             return 1;
         }
-        Entry *p = home;
+        Entry *p = phead;
         do {
             if (p->Key == aKey)
                 return -1;
@@ -2548,23 +2548,23 @@ int Kernel::SetAtIfNotPresent<Kernel::NoOpPreviousValueFunctor>(Entry *apTable, 
         } while (p != pSentinel);
         Entry *slot = GetNewEntry(apTable);
         if (slot) {
-            unsigned int hash = BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>::GetHash(home->Key);
-            Entry *prev = apTable + (static_cast<size_t>(hash) & (uiCapacity - 1));
-            if (home == prev) {
-                Entry *next = home->pNext;
+            unsigned int hash = BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>::GetHash(phead->Key);
+            Entry *pcoll = apTable + (static_cast<size_t>(hash) & (uiCapacity - 1));
+            if (phead == pcoll) {
+                Entry *next = phead->pNext;
                 slot->Key = aKey;
                 slot->Value = aValue;
                 slot->pNext = next;
-                home->pNext = slot;
+                phead->pNext = slot;
             } else {
-                while (prev->pNext != home)
-                    prev = prev->pNext;
-                memcpy_s(slot, sizeof(Entry), home, sizeof(Entry));
-                prev->pNext = slot;
+                while (pcoll->pNext != phead)
+                    pcoll = pcoll->pNext;
+                memcpy_s(slot, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->pNext = slot;
                 Entry *next = pSentinel;
-                home->Key = aKey;
-                home->Value = aValue;
-                home->pNext = next;
+                phead->Key = aKey;
+                phead->Value = aValue;
+                phead->pNext = next;
             }
             return 1;
         }
@@ -3326,20 +3326,20 @@ public:
 template <class Key, class Value>
 const BSTScatterTableEntry<Key, Value>* BSTScatterTableKernel<Key, Value>::GetAt(const Entry* apTable, unsigned int aHashValue, const Key& aKey) const
 {
-    const Entry* result = 0;
+    const Entry* presult = 0;
     if (apTable) {
-        const Entry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        const Entry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->key == aKey) {
-                    result = entry;
+                if (pentry->key == aKey) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 template class BSTScatterTableKernel<BSNavmeshEdgeHandle, unsigned short>;
@@ -3436,13 +3436,13 @@ bool BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Insert(ScrapArray* 
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    bool ok = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, aiIndex, 0x10);
-    if (ok) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, aiIndex, 0x10);
+    if (bres) {
         ObstacleCoverEdgeSegment* slot = &((ObstacleCoverEdgeSegment*)array->data)[aiIndex];
         if (slot)
             new (slot) ObstacleCoverEdgeSegment(*aValue);
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Insert
 

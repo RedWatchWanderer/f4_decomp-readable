@@ -576,15 +576,15 @@ void* BSFixedString_QString(void* entry);
 
 SlotEntry* BGSTextureSet::GetBGSTextureFilename(int aeType)
 {
-    SlotEntry* result = 0;
+    SlotEntry* pretval = 0;
     if (aeType < 8)
     {
         SlotEntry* entry = &entries[aeType];
-        result = (SlotEntry*)BSFixedString_QString(entry);
-        if (result != 0 && result->flag == 0)
-            result = 0;
+        pretval = (SlotEntry*)BSFixedString_QString(entry);
+        if (pretval != 0 && pretval->flag == 0)
+            pretval = 0;
     }
-    return result;
+    return pretval;
 }
 }   // namespace ns_BGSTextureSet_GetBGSTextureFilename
 
@@ -680,21 +680,21 @@ const char* BSFixedString_QString(const TexturePath* path);
 
 const char* BGSTextureSet::BGSTextureSet_GetTextureFilename(int32_t aiType) const
 {
-    const char* path = 0;
+    const char* pretval = 0;
     switch (aiType)
     {
-    case BSShaderProperty::TEXTYPE_DIFFUSE: path = BSFixedString_QString(&BoundData); break;
-    case BSShaderProperty::TEXTYPE_NORMAL: path = BSFixedString_QString(&ObjectTemplate); break;
-    case BSShaderProperty::TEXTYPE_GLOW: path = BSFixedString_QString(&specular); break;
-    case BSShaderProperty::TEXTYPE_HEIGHT: path = BSFixedString_QString(&PreviewTransform); break;
-    case BSShaderProperty::TEXTYPE_ENV: path = BSFixedString_QString(&SoundTagComponent); break;
-    case BSShaderProperty::TEXTYPE_MULTILAYER: path = BSFixedString_QString(&environmentMask); break;
-    case BSShaderProperty::TEXTYPE_SMOOTHSPEC: path = BSFixedString_QString(&auxiliary); break;
-    case BSShaderProperty::TEXTYPE_WRINKLES: path = BSFixedString_QString(&environment); break;
+    case BSShaderProperty::TEXTYPE_DIFFUSE: pretval = BSFixedString_QString(&BoundData); break;
+    case BSShaderProperty::TEXTYPE_NORMAL: pretval = BSFixedString_QString(&ObjectTemplate); break;
+    case BSShaderProperty::TEXTYPE_GLOW: pretval = BSFixedString_QString(&specular); break;
+    case BSShaderProperty::TEXTYPE_HEIGHT: pretval = BSFixedString_QString(&PreviewTransform); break;
+    case BSShaderProperty::TEXTYPE_ENV: pretval = BSFixedString_QString(&SoundTagComponent); break;
+    case BSShaderProperty::TEXTYPE_MULTILAYER: pretval = BSFixedString_QString(&environmentMask); break;
+    case BSShaderProperty::TEXTYPE_SMOOTHSPEC: pretval = BSFixedString_QString(&auxiliary); break;
+    case BSShaderProperty::TEXTYPE_WRINKLES: pretval = BSFixedString_QString(&environment); break;
     }
-    if (path && !*path)
-        path = 0;
-    return path;
+    if (pretval && !*pretval)
+        pretval = 0;
+    return pretval;
 }
 }   // namespace ns_BGSTextureSet_GetTextureFilename
 

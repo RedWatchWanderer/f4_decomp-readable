@@ -715,8 +715,8 @@ bool BSNavmeshObstacleCutter::CutNavmesh(BSNavmesh& arNavmesh, const NiPointer<B
     OverlappedTriangles.Clear();
     arNavmesh.GetOverlappedTriangleList(arBox, NiPoint3(5.0f, 5.0f, 5.0f), OverlappedTriangles);
 
-    bool bResult = OverlappedTriangles.GetSize() != 0;
-    if (bResult)
+    bool bret = OverlappedTriangles.GetSize() != 0;
+    if (bret)
     {
         pUndoData->eState = 1;
         pUndoData->spObstacle = arBox;
@@ -900,10 +900,10 @@ bool BSNavmeshObstacleCutter::CutNavmesh(BSNavmesh& arNavmesh, const NiPointer<B
         if (abAddUndoData)
         {
             arNavmesh.AddObstacleUndoData(pUndoData);
-            return bResult;
+            return bret;
         }
     }
 
     delete pUndoData;
-    return bResult;
+    return bret;
 }

@@ -644,12 +644,12 @@ void BSModelDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream>& arpStream,
     BSStream kstream;
     kstream.SetFlag(NiStream::LOAD_TEXTURES, aArgs.bLoadTextures);
 
-    unsigned int uiOldLoadLevel = NiTexture::QLoadLevel();
+    unsigned int uiloadLevel = NiTexture::QLoadLevel();
     NiTexture::SetLoadLevel(aArgs.uiLoadLevel);
     if (aArgs.bFaceGenModel)
         IRendererResourceManager_pInstance->SetTriShapeStreamDynamicFlags(0x101);
 
-    bool bLoaded = kstream.Load(apNameText, &nibinaryStream);
+    bool bstreamGood = kstream.Load(apNameText, &nibinaryStream);
     if (kstream.GetObjectCount() == 0)
     {
         // nothing came out of the file: load the error object in its place
@@ -658,11 +658,11 @@ void BSModelDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream>& arpStream,
         {
             BSResourceNiBinaryStream errorNiBinaryStream(sperrorStream, true, false);
             kstream.FreeAllObjects();
-            bLoaded = kstream.Load(BSModelDB_ErrorObjectName.QString(), &errorNiBinaryStream);
+            bstreamGood = kstream.Load(BSModelDB_ErrorObjectName.QString(), &errorNiBinaryStream);
         }
     }
 
-    if (bLoaded)
+    if (bstreamGood)
     {
         // a stream holding one node gives that node
         NiObject* pTopObject = kstream.GetObjectCount() == 1 ? kstream.GetObjectAt(0) : 0;
@@ -709,6 +709,6 @@ void BSModelDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream>& arpStream,
         }
     }
 
-    NiTexture::SetLoadLevel(uiOldLoadLevel);
+    NiTexture::SetLoadLevel(uiloadLevel);
     IRendererResourceManager_pInstance->SetTriShapeStreamDynamicFlags(0);
 }

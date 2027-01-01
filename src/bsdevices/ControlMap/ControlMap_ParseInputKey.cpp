@@ -46,13 +46,13 @@ void ControlMap::ParseInputKey(const char *apKeys, KeyArray &arInputKeyArray, IN
   std::string inputKeyEntry;
   while (!parseString.empty()) {
     size_t pos = parseString.find(',');
-    int value = 0xff;
+    int inewKey = 0xff;
     inputKeyEntry = parseString.substr(0, pos);
     if (pos != std::string::npos)
       parseString = parseString.substr(pos + 1);
     else
       parseString.clear();
-    sscanf_s(inputKeyEntry.c_str(), "%x", &value);
+    sscanf_s(inputKeyEntry.c_str(), "%x", &inewKey);
     KeyFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = &arInputKeyArray.allocator;
@@ -62,7 +62,7 @@ void ControlMap::ParseInputKey(const char *apKeys, KeyArray &arInputKeyArray, IN
     if (index != 0xffffffff) {
       int *slot = static_cast<int *>(arInputKeyArray.allocator.data) + index;
       if (slot)
-        *slot = value;
+        *slot = inewKey;
     }
   }
 }

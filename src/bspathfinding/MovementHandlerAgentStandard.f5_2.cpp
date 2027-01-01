@@ -818,20 +818,20 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     desiredOrientation_WS.z = arUpdateData.rUpdateData.Angle.z;
     MovementUtils::WrapEulerAngleVector(desiredOrientation_WS);
 
-    IMovementQueryPathingState* pPathRequest = pRegisterInterface ? reinterpret_cast<IMovementQueryPathingState*>(pRegisterInterface->Slot18(IMovementQueryPathingState_TypeString)) : 0;
+    IMovementQueryPathingState* pqueryPathingState = pRegisterInterface ? reinterpret_cast<IMovementQueryPathingState*>(pRegisterInterface->Slot18(IMovementQueryPathingState_TypeString)) : 0;
     BSTSmartPointer<BSPathingRequest> sprequest;
-    if (pPathRequest)
-        pPathRequest->GetPathingRequest(sprequest);
+    if (pqueryPathingState)
+        pqueryPathingState->GetPathingRequest(sprequest);
 
     AlignedPoint3A lastFrameMovementAngle_BS(NiPoint3::ZERO);
     AlignedPoint3A lastFrameAngularVelocity(NiPoint3::ZERO);
     float flastFrameMovementSpeed;
-    IMovementQueryDeltas* pLastFrame = pRegisterInterface ? reinterpret_cast<IMovementQueryDeltas*>(pRegisterInterface->Slot18(IMovementQueryDeltas_TypeString)) : 0;
-    if (pLastFrame && State.eState != MovementHandlerAgentStandard_STATE::PLAYING_ANIM && State.eState != MovementHandlerAgentStandard_STATE::PLAYING_OTHER_ANIM)
+    IMovementQueryDeltas* pqueryDeltas = pRegisterInterface ? reinterpret_cast<IMovementQueryDeltas*>(pRegisterInterface->Slot18(IMovementQueryDeltas_TypeString)) : 0;
+    if (pqueryDeltas && State.eState != MovementHandlerAgentStandard_STATE::PLAYING_ANIM && State.eState != MovementHandlerAgentStandard_STATE::PLAYING_OTHER_ANIM)
     {
-        lastFrameMovementAngle_BS = pLastFrame->GetLastFrameMovement();
-        flastFrameMovementSpeed = pLastFrame->GetLastFrameSpeed();
-        lastFrameAngularVelocity = pLastFrame->GetLastFrameAngularVelocity();
+        lastFrameMovementAngle_BS = pqueryDeltas->GetLastFrameMovement();
+        flastFrameMovementSpeed = pqueryDeltas->GetLastFrameSpeed();
+        lastFrameAngularVelocity = pqueryDeltas->GetLastFrameAngularVelocity();
     }
     else
     {
@@ -840,21 +840,21 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         pController->GetRotationSpeed(lastFrameAngularVelocity);
     }
 
-    bool bRotateInPlace = false;
+    bool ballowRotation = false;
     bool bAllowIdles = true;
     IMovementMotionDrivenControl* pIdleControl = pRegisterInterface ? reinterpret_cast<IMovementMotionDrivenControl*>(pRegisterInterface->Slot18(IMovementMotionDrivenControl_TypeString)) : 0;
     if (pIdleControl)
     {
         bAllowIdles = pIdleControl->GetAllowIdleTransitions();
-        bRotateInPlace = pIdleControl->GetRotateInPlace();
+        ballowRotation = pIdleControl->GetRotateInPlace();
     }
 
-    const bool bCanStrafe = pController->CanStrafe();
+    const bool bcanStrafeSidewaysC = pController->CanStrafe();
     float fRequestedSpeed = arUpdateData.rUpdateData.Translation.fSpeed;
     if (sprequest && sprequest->spDefaultParameters)
         fRequestedSpeed = GetDefaultSpeed(*sprequest->spDefaultParameters, *pController);
 
-    UpdateCurrentState(arUpdateData, flastFrameMovementSpeed, pController->GetAnimationSpeed(), fRequestedSpeed, bAllowIdles, bRotateInPlace, sprequest);
+    UpdateCurrentState(arUpdateData, flastFrameMovementSpeed, pController->GetAnimationSpeed(), fRequestedSpeed, bAllowIdles, ballowRotation, sprequest);
 
     if (State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_RETURNING_FROM_ANIMATION)
     {
@@ -871,7 +871,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     case MovementHandlerAgentStandard_STATE::SMOOTHING:
     case MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL:
     {
-        bool bidleSelected = false;
+        bool bplayingIdle = false;
         MovementLargeDelta::IdleSelectionData idleEnums;
         if (bAttemptMovementTransitionAnimationsS_uValue_str)
         {
@@ -883,15 +883,15 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
             MovementUtils::WrapEulerAngleVector(desiredMovementAngle_BS);
 
             IMovementQueryPathFollowing* pPathFollowing = pRegisterInterface ? reinterpret_cast<IMovementQueryPathFollowing*>(pRegisterInterface->Slot18(IMovementQueryPathFollowing_TypeString)) : 0;
-            const unsigned int uiPathingMode = pPathFollowing ? pPathFollowing->GetPathingMode() : 0;
+            const unsigned int efollowerWantsC = pPathFollowing ? pPathFollowing->GetPathingMode() : 0;
 
             bool bpathIdleTried = false;
-            if (bAttemptTurnToRunAnimationsS_uValue_str && uiPathingMode)
+            if (bAttemptTurnToRunAnimationsS_uValue_str && efollowerWantsC)
             {
                 float fspeedToRequest = arUpdateData.rUpdateData.Translation.fSpeed;
-                if (uiPathingMode == 1 || uiPathingMode == 2)
+                if (efollowerWantsC == 1 || efollowerWantsC == 2)
                     fspeedToRequest = fRequestedSpeed;
-                else if (uiPathingMode == 3 && sprequest)
+                else if (efollowerWantsC == 3 && sprequest)
                     fspeedToRequest = pController->DenormalizeSpeed(sprequest->fSpeed);
 
                 BSTSmartPointer<BSPathingSolution> sppath;
@@ -909,7 +909,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
                     && pPathFollowing->FindClosestPointOnPath(currentPosition_WS, fcurrentParameter, unused1, unused2)
                     && arUpdateData.rUpdateData.fMaxAcceleration > 0.0f && arUpdateData.rUpdateData.fMaxDeceleration > 0.0f
                     && MovementUtils::EstimateTransitionDistance(flastFrameMovementSpeed, fspeedToRequest, arUpdateData.rUpdateData.fMaxAcceleration, arUpdateData.rUpdateData.fMaxDeceleration, fdistanceAhead, funused)
-                    && pPathRequest && pPathRequest->GetPathingSolution(sppath)
+                    && pqueryPathingState && pqueryPathingState->GetPathingSolution(sppath)
                     && sppath->FindPointOnPath(fcurrentParameter, fdistanceAhead, true, fparameterAhead, positionAhead_WS, 1.0f))
                 {
                     AlignedPoint3A eulerToNewPos_BS;
@@ -922,16 +922,16 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
                         eulerToNewPos_BS = SubtractPoints(AlignedPoint3A(0.0f, 0.0f, directionVectorToRequest_WS.GetZAngleFromVector()), lastFrameOrientation_WS);
                         MovementUtils::WrapEulerAngleVector(eulerToNewPos_BS);
                     }
-                    bidleSelected = SelectIdleForMovementParameters(arUpdateData.rUpdateData, lastFrameMovement_BS, lastFrameAngularVelocity, eulerToNewPos_BS, desiredMovementAngle_BS, fspeedToRequest, false, idleEnums);
+                    bplayingIdle = SelectIdleForMovementParameters(arUpdateData.rUpdateData, lastFrameMovement_BS, lastFrameAngularVelocity, eulerToNewPos_BS, desiredMovementAngle_BS, fspeedToRequest, false, idleEnums);
                     bpathIdleTried = true;
                 }
             }
 
-            if (!bidleSelected)
+            if (!bplayingIdle)
             {
                 const float fspeed = arUpdateData.rUpdateData.Translation.fSpeed;
-                bidleSelected = SelectIdleForMovementParameters(arUpdateData.rUpdateData, lastFrameMovement_BS, lastFrameAngularVelocity, desiredOrientation_lastFrameOrientationBS, desiredMovementAngle_BS, fspeed, bpathIdleTried, idleEnums);
-                if (!bidleSelected
+                bplayingIdle = SelectIdleForMovementParameters(arUpdateData.rUpdateData, lastFrameMovement_BS, lastFrameAngularVelocity, desiredOrientation_lastFrameOrientationBS, desiredMovementAngle_BS, fspeed, bpathIdleTried, idleEnums);
+                if (!bplayingIdle
                     && !(idleEnums.FromState.eFromSpeed == State.IdleEnums.FromState.eFromSpeed && idleEnums.FromState.eFromDirection == State.IdleEnums.FromState.eFromDirection
                          && idleEnums.ToState.eToSpeed == State.IdleEnums.ToState.eToSpeed && idleEnums.ToState.eToDirection == State.IdleEnums.ToState.eToDirection)
                     && idleEnums.FromState.eFromSpeed == MovementLargeDelta::STANDING && idleEnums.ToState.eToSpeed != MovementLargeDelta::STANDING
@@ -941,13 +941,13 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
                     const float fnoSpeed = 0.0f;
                     if (SelectIdleForMovementParameters(arUpdateData.rUpdateData, lastFrameMovement_BS, lastFrameAngularVelocity, desiredOrientation_lastFrameOrientationBS, desiredMovementAngle_BS, fnoSpeed, true, tempEnums))
                     {
-                        bidleSelected = true;
+                        bplayingIdle = true;
                         idleEnums = tempEnums;
                     }
                 }
             }
 
-            if (bidleSelected)
+            if (bplayingIdle)
             {
                 State.eState = MovementHandlerAgentStandard_STATE::WAITING_FOR_ANIM;
                 arUpdateData.rOutputDataSoFar.AngularVelocity = lastFrameAngularVelocity;
@@ -957,7 +957,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         }
         State.IdleEnums = idleEnums;
 
-        if (bidleSelected || arUpdateData.rUpdateData.fTimeDelta == 0.0f)
+        if (bplayingIdle || arUpdateData.rUpdateData.fTimeDelta == 0.0f)
             break;
 
         AlignedPoint3A lastFrameMovementAngle_WS(lastFrameOrientation_WS + ((flastFrameMovementSpeed >= fMinMovingSpeed || arUpdateData.rUpdateData.Translation.fSpeed < fMinMovingSpeed) ? lastFrameMovementAngle_BS : NiPoint3::ZERO));
@@ -987,15 +987,15 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         const bool bshouldDecelerate = bhasGoal && (fspeedAtGoal >= fMinMovingSpeed || pController->ShouldDecelerateToStop(flastFrameMovementSpeed, adjustSpeedDistance));
         if (State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL && bshouldDecelerate)
         {
-            const float facceleration = fspeedAtGoal > flastFrameMovementSpeed ? arUpdateData.rUpdateData.fMaxAcceleration : arUpdateData.rUpdateData.fMaxDeceleration;
-            if (ShouldReduceSpeedForRemainingDistanceToGoal(fspeedAtGoal, actionOrGoalDistance, arUpdateData.rUpdateData.fTimeDelta, arUpdateData.rUpdateData.bValidActionData || arUpdateData.rUpdateData.bPredictedGoalSoftGoalRadius, desiredMovementVector_WS, facceleration))
+            const float maxAccelAndDeceleration = fspeedAtGoal > flastFrameMovementSpeed ? arUpdateData.rUpdateData.fMaxAcceleration : arUpdateData.rUpdateData.fMaxDeceleration;
+            if (ShouldReduceSpeedForRemainingDistanceToGoal(fspeedAtGoal, actionOrGoalDistance, arUpdateData.rUpdateData.fTimeDelta, arUpdateData.rUpdateData.bValidActionData || arUpdateData.rUpdateData.bPredictedGoalSoftGoalRadius, desiredMovementVector_WS, maxAccelAndDeceleration))
                 desiredMovementVector_WS.fSpeed = fspeedAtGoal;
         }
 
         MovementVector outMovementVector_WS(NiPoint3::ZERO, 0.0f);
         AlignedPoint3A outOrientation_WS(NiPoint3::ZERO);
         const bool bcanMoveVertical = pController->CanMoveVertical();
-        PerformVectorDampening(bCanStrafe, pController->CanMoveBackwards(), bcanMoveVertical, arUpdateData.rUpdateData, lastFrameMovementAngle_WS, lastFrameOrientation_WS, flastFrameMovementSpeed, lastFrameMomentumVectorRotationVelocity, lastFrameAngularVelocity, desiredMovementVector_WS.EulerAngles, desiredOrientation_WS, desiredMovementVector_WS.GetSpeed(), outMovementVector_WS, outOrientation_WS);
+        PerformVectorDampening(bcanStrafeSidewaysC, pController->CanMoveBackwards(), bcanMoveVertical, arUpdateData.rUpdateData, lastFrameMovementAngle_WS, lastFrameOrientation_WS, flastFrameMovementSpeed, lastFrameMomentumVectorRotationVelocity, lastFrameAngularVelocity, desiredMovementVector_WS.EulerAngles, desiredOrientation_WS, desiredMovementVector_WS.GetSpeed(), outMovementVector_WS, outOrientation_WS);
 
         if (State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL && !bshouldDecelerate && bhasGoal)
         {
@@ -1018,7 +1018,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
         MovementUtils::WrapEulerAngleVector(arUpdateData.rOutputDataSoFar.Movement);
         arUpdateData.rOutputDataSoFar.fSpeed = outMovementVector_WS.fSpeed;
 
-        if (bCanStrafe && pRegisterInterface)
+        if (bcanStrafeSidewaysC && pRegisterInterface)
         {
             IMovementMessageInterface* pMessageTarget = reinterpret_cast<IMovementMessageInterface*>(pRegisterInterface->Slot18(IMovementMessageInterface_TypeString));
             if (pMessageTarget)
@@ -1035,7 +1035,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     }
     case MovementHandlerAgentStandard_STATE::PLAYING_ANIM:
     case MovementHandlerAgentStandard_STATE::PLAYING_OTHER_ANIM:
-        if (bRotateInPlace)
+        if (ballowRotation)
         {
             AlignedPoint3A desiredAngularVelocity = DividePoint(desiredOrientation_lastFrameOrientationBS, arUpdateData.rUpdateData.fTimeDelta);
             AlignedPoint3A clampedDesiredAngularVelocity;

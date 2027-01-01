@@ -576,16 +576,16 @@ void NiParticlesData_RemoveParticle(NiParticleMeshesData* self, uint16_t usParti
 // src: PC_PDB_2019 0x141bd3e50
 void NiParticleMeshesData_RemoveParticle(NiParticleMeshesData* self, uint16_t usParticle)
 {
-    uint16_t last = (uint16_t)(self->m_usActive - 1);
+    uint16_t usLastParticle = (uint16_t)(self->m_usActive - 1);
 
-    if (usParticle == last)
+    if (usParticle == usLastParticle)
     {
-        self->m_spParticleMeshes->unk1f8(last);
+        self->m_spParticleMeshes->unk1f8(usLastParticle);
     }
     else
     {
         NiNode* spLastMesh = 0;
-        self->m_spParticleMeshes->unk1f0(last, &spLastMesh);
+        self->m_spParticleMeshes->unk1f0(usLastParticle, &spLastMesh);
         uint32_t index = usParticle;
         self->m_spParticleMeshes->unk1f8(index);
         self->m_spParticleMeshes->unk208(index, spLastMesh);

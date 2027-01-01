@@ -320,9 +320,9 @@ void BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::C
     unsigned aiStartIndex, unsigned aiCount, const HUDInventoryChangeMessageEvent& aP0)
 {
     typedef HUDInventoryChangeMessageEvent Element;
-    Element* next = static_cast<Element*>(GetData()) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Element(aP0);
+    Element* ploc = static_cast<Element*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Element(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_HUDInventoryChangeMessageEvent
 
@@ -339,11 +339,11 @@ struct BSTArray {
 extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(BSTArray* arArray, void* arValue, uint32_t aiStartIndex, bool (**arFunctor)(void*, void*))
 {
     uint32_t isize = arArray->iSize;
-    uint32_t idx = 0xFFFFFFFF;
+    uint32_t iretIndex = 0xFFFFFFFF;
     uint32_t i = aiStartIndex;
     if (i < isize) {
         do {
-            if (idx != 0xFFFFFFFF) {
+            if (iretIndex != 0xFFFFFFFF) {
                 break;
             }
             void* base;
@@ -354,12 +354,12 @@ extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(BSTArray* arArray, vo
             }
             void* elem = static_cast<uint8_t*>(base) + static_cast<uint64_t>(i) * 24;
             if ((*arFunctor)(elem, arValue)) {
-                idx = i;
+                iretIndex = i;
             }
             ++i;
         } while (i < isize);
     }
-    return idx;
+    return iretIndex;
 }
 }   // namespace ns_Find_HUDInventoryChangeMessageEvent_96
 

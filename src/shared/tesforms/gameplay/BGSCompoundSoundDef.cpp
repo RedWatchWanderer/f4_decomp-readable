@@ -830,10 +830,10 @@ struct Ctx {
 // Resolves a sound descriptor form by ID and inserts it into the scatter set.
 // src: PC_PDB_2019 0x1402ce700
 uint32_t CollectSoundDescriptor(Ctx* pCtx, uint64_t apDescriptor) {
-    uint32_t uiResolvedID = (uint32_t)apDescriptor;
+    uint32_t uitemp = (uint32_t)apDescriptor;
     void* pFile = TESForm_GetFile(pCtx->pOwner, -1);
-    TESForm_AddCompileIndex(&uiResolvedID, pFile);
-    TESForm* pForm = TESForm_GetFormByNumericID(uiResolvedID);
+    TESForm_AddCompileIndex(&uitemp, pFile);
+    TESForm* pForm = TESForm_GetFormByNumericID(uitemp);
     if (pForm && pForm->cFormType == SNDR_ID) {
         if (!((uint8_t)(pForm->iFormFlags >> 3) & 1)) {
             TESForm_InitItem(pForm);
@@ -984,14 +984,14 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
 
             void* files = descriptor->apData->elements;
             if (iface->DoResolve(&knewResolution, *descriptor->afDistance, files) && knewResolution.pOutput != 0) {
-                float volume;
-                BSIAttenuationCharacteristics* attenuation = knewResolution.pOutput->DoGetAttenuation();
-                if (attenuation != 0)
-                    volume = attenuation->GetVolumeFromDistance(*descriptor->afDistance);
+                float fvol;
+                BSIAttenuationCharacteristics* pdynamicAtten = knewResolution.pOutput->DoGetAttenuation();
+                if (pdynamicAtten != 0)
+                    fvol = pdynamicAtten->GetVolumeFromDistance(*descriptor->afDistance);
                 else
-                    volume = 1.0f;
-                if (volume > *descriptor->fcurrMaxVol) {
-                    *descriptor->fcurrMaxVol = volume;
+                    fvol = 1.0f;
+                if (fvol > *descriptor->fcurrMaxVol) {
+                    *descriptor->fcurrMaxVol = fvol;
                     *descriptor->bresolved = 1;
                     Resolution* target = descriptor->arkResolution;
                     target->File_uiDir = knewResolution.File_uiDir;
@@ -1111,10 +1111,10 @@ bool BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24> >::CopyTo<
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> >(&arDestArray), uiCapacity, size, sizeof(T)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -2206,17 +2206,17 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->entries;
+    if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    aFunctor(entry, entry);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, pentry);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2264,13 +2264,13 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
     (void)arPreviousValueHandler;
     bool inserted = false;
     if (entries) {
-        BSTScatterTableEntry* slot = &entries[(uiSize - 1) & auiHashValue];
-        if (!slot->pNext) {
-            new (slot) BSTScatterTableEntry(aKey, pTerminator);
+        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(aKey, pTerminator);
             --uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* cur = slot;
+            BSTScatterTableEntry* cur = phead;
             void* k = aKey;
             bool found = false;
             do {
@@ -2286,19 +2286,19 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
                 BSTScatterTableEntry* spare = reinterpret_cast<BSTScatterTableEntry*>(BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(this, entries));
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->Item), 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(phead->Item), 0);
                     BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
-                    if (slot == home) {
-                        new (spare) BSTScatterTableEntry(aKey, slot->pNext);
-                        slot->pNext = spare;
+                    if (phead == home) {
+                        new (spare) BSTScatterTableEntry(aKey, phead->pNext);
+                        phead->pNext = spare;
                     } else {
                         BSTScatterTableEntry* prev = home;
-                        while (prev->pNext != slot) {
+                        while (prev->pNext != phead) {
                             prev = prev->pNext;
                         }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        memcpy_s(spare, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
                         prev->pNext = spare;
-                        new (slot) BSTScatterTableEntry(aKey, pTerminator);
+                        new (phead) BSTScatterTableEntry(aKey, pTerminator);
                     }
                     inserted = true;
                 }
@@ -2858,11 +2858,11 @@ extern "C" uint32_t BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, functor, self->uiAllocSize, 0x58);
-    if (index != 0xFFFFFFFF) {
-        BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, index, 1);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->base, functor, self->uiAllocSize, 0x58);
+    if (iindex != 0xFFFFFFFF) {
+        BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, iindex, 1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Add
 
@@ -2898,13 +2898,13 @@ uint32_t BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSCo
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSCompoundSoundDef
 
@@ -3503,24 +3503,24 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(unsi
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);

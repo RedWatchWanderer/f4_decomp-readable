@@ -81,13 +81,13 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
     MemoryContext context(saveLoadContext);
     char* ptempBuffer = Buffer;
     loadBuffer.SetFormVersion(static_cast<unsigned char>(ptempBuffer[1]));
-    const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(ptempBuffer[0]) >> 6);
+    const SIZE_TYPE esizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(ptempBuffer[0]) >> 6);
     ptempBuffer += 2;
 
     unsigned int storedSize = 0;
-    ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, storedSize, sizeType);
+    ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, storedSize, esizeType);
     unsigned int uiuncompressedSize = 0;
-    ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, sizeType);
+    ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, esizeType);
     if (storedSize) {
         if (!uiuncompressedSize) {
             loadBuffer.CopyBuffer(ptempBuffer, storedSize);
@@ -144,23 +144,23 @@ public:
 // src: PC_PDB_2019 0x140d0aef0
 bool BGSUnloadedFormBuffer::CheckBuffer() const
 {
-	bool result = true;
+	bool bresult = true;
 	char* ptempBuffer = pBuffer;
 	if (ptempBuffer)
 	{
 		// The first header byte holds the width of the size fields in its top two bits.
-		const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(*ptempBuffer) >> 6);
+		const SIZE_TYPE esizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(*ptempBuffer) >> 6);
 		ptempBuffer += 2;
 		unsigned int uidataSize = 0;
 		unsigned int uiuncompressedSize = 0;
-		ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uidataSize, sizeType);
-		ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, sizeType);
+		ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uidataSize, esizeType);
+		ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, esizeType);
 		if (uiuncompressedSize)
 		{
 			MemoryManager::AutoScrapBuffer scrapBuffer(uiuncompressedSize, 8);
-			result = BGSSaveLoadUtilities::DecompressBuffer(ptempBuffer, uidataSize, scrapBuffer.GetPtr(), uiuncompressedSize, false);
+			bresult = BGSSaveLoadUtilities::DecompressBuffer(ptempBuffer, uidataSize, scrapBuffer.GetPtr(), uiuncompressedSize, false);
 		}
 	}
-	return result;
+	return bresult;
 }
 }   // namespace ns_BGSUnloadedFormBuffer_CheckBuffer

@@ -360,12 +360,12 @@ namespace GameScript { namespace {
 BSScript::ArrayWrapper<Actor*> mem_Actor_GetAllCombatTargets(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf)
 {
     BSScript::ArrayWrapper<Actor*> kResult(*apVM);
-    CombatGroup* pGroup = apSelf->GetCombatGroup();
-    if (pGroup)
+    CombatGroup* pgroup = apSelf->GetCombatGroup();
+    if (pgroup)
     {
-        BSScrapArray<Actor*> targets(pGroup->TargetArray_iSize);
+        BSScrapArray<Actor*> targets(pgroup->TargetArray_iSize);
         TargetsLambda kFunctor = { &targets };
-        pGroup->ForEachTargetT(kFunctor, false);
+        pgroup->ForEachTargetT(kFunctor, false);
         kResult.ReplaceArray(targets, *apVM);
     }
     return kResult;

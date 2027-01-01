@@ -312,22 +312,22 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
 
     for (unsigned int i = 0; i < ArgumentNamesA.QSize(); ++i)
     {
-        TypeInfo kParamType;
-        BSFixedString sParamName;
-        apFunction->GetParam(i, sParamName, kParamType);
+        TypeInfo kparamType;
+        BSFixedString sparamName;
+        apFunction->GetParam(i, sparamName, kparamType);
         BSFixedString sParamTypeName;
-        TypeAsString(kParamType, sParamTypeName);
+        TypeAsString(kparamType, sParamTypeName);
         {
             MemoryContextScope kScope(0x15);
-            ArgumentNamesA[i] = sParamName;
+            ArgumentNamesA[i] = sparamName;
             ArgumentTypesA[i] = sParamTypeName;
         }
     }
 
     if (!bNative)
     {
-        Internal::ScriptFunction* pScriptFunction = static_cast<Internal::ScriptFunction*>(apFunction.get());
-        const Internal::VDescTable& rDescTable = pScriptFunction->kDescriptionTable;
+        Internal::ScriptFunction* pscriptFunction = static_cast<Internal::ScriptFunction*>(apFunction.get());
+        const Internal::VDescTable& rDescTable = pscriptFunction->kDescriptionTable;
         unsigned int uiLocalCount = rDescTable.usTotalEntries - rDescTable.usParamCount;
         {
             MemoryContextScope kScope(0x15);
@@ -337,13 +337,13 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
 
         for (unsigned int i = 0; i < LocalNamesA.QSize(); ++i)
         {
-            TypeInfo kLocalType;
+            TypeInfo localType;
             BSFixedString sLocalName;
             const BSTTuple<BSFixedString, TypeInfo>& rEntry = rDescTable[rDescTable.usParamCount + i];
             sLocalName = rEntry.First;
-            kLocalType = rEntry.Second;
+            localType = rEntry.Second;
             BSFixedString sLocalTypeName;
-            TypeAsString(kLocalType, sLocalTypeName);
+            TypeAsString(localType, sLocalTypeName);
             {
                 MemoryContextScope kScope(0x15);
                 LocalNamesA[i] = sLocalName;
@@ -351,11 +351,11 @@ void BSScript::UnlinkedTypes::Function::SetFromFunction(const BSTSmartPointer<IF
             }
         }
 
-        unsigned int uiInstructionCount = pScriptFunction->kInstructions.GetInstructionCount();
+        unsigned int uiInstructionCount = pscriptFunction->kInstructions.GetInstructionCount();
         InstructionStream newStream(MemoryManager::Instance().GetThreadScrapHeap(), uiInstructionCount);
-        newStream.UnpackStream(pScriptFunction->kInstructions);
-        newStream.UnpackVariableIndices(rDescTable, apReverseMemberVariableLookupA, aErrorLogger, pScriptFunction->GetObjectTypeName(),
-                                      pScriptFunction->GetName());
+        newStream.UnpackStream(pscriptFunction->kInstructions);
+        newStream.UnpackVariableIndices(rDescTable, apReverseMemberVariableLookupA, aErrorLogger, pscriptFunction->GetObjectTypeName(),
+                                      pscriptFunction->GetName());
         newStream.Swap(FunctionCode);
     }
     else

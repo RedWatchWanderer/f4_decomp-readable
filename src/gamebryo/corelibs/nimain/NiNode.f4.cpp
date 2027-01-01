@@ -480,14 +480,14 @@ void NiNode::DetachChildAt(unsigned int i, NiPointer<NiAVObject>& aspAVObject)
 {
     if (i < m_kChildren.GetSize())
     {
-        NiPointer<NiAVObject> spobject = m_kChildren.GetAt(i);
-        if (spobject)
+        NiPointer<NiAVObject> spChild = m_kChildren.GetAt(i);
+        if (spChild)
         {
-            spobject->DetachParent();
+            spChild->DetachParent();
             m_kChildren.RemoveAt(i);
             SetScenegraphChange();
         }
-        aspAVObject = spobject;
+        aspAVObject = spChild;
     }
     else
     {

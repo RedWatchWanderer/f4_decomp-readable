@@ -138,13 +138,13 @@ void BSCullingProcess::Process(const NiCamera* apCamera, NiAVObject* apScene, Ni
         visibleSet = apVisibleSet;
     }
 
-    NiPointer<NiAccumulator> spLocalAccumulator;
+    NiPointer<NiAccumulator> spSorter;
     if (!visibleSet)
     {
         if (spAccumulator)
         {
-            spLocalAccumulator = spAccumulator;
-            spLocalAccumulator->StartAccumulating(apCamera);
+            spSorter = spAccumulator;
+            spSorter->StartAccumulating(apCamera);
         }
     }
 
@@ -450,10 +450,10 @@ public:
 bool BSCullingProcess::AddShared(NiAVObject* apObject)
 {
     MemoryContextScope kContext(0x18);
-    const bool bShared = kRoomSharedMap.QContainsKey(apObject);
-    if (!bShared)
+    const bool bfound = kRoomSharedMap.QContainsKey(apObject);
+    if (!bfound)
         kRoomSharedMap.SetAt(apObject, true);
-    return !bShared;
+    return !bfound;
 }
 }   // namespace ns_BSCullingProcess_AddShared
 
@@ -683,13 +683,13 @@ void BatchCull::EndBatch() {
             param.pGroup->kP1SubGroupA.begin();
         for (BSCuller &culler : param.pGroup->kNodeCuller) {
           if (culler.uiSize) {
-            CullParam &cull = CullParamA.AddUninitialized();
-            cull.pCuller = &culler;
-            cull.pGroup = param.pGroup;
-            cull.pCustomCamera = param.pCustomCamera;
-            cull.pCustomClipPlanes = param.pCustomClipPlanes;
-            cull.pSubGroup = &*subGroup;
-            BatchList.AddJob(BatchProcessNodeCuller, &cull, 0);
+            CullParam &cp = CullParamA.AddUninitialized();
+            cp.pCuller = &culler;
+            cp.pGroup = param.pGroup;
+            cp.pCustomCamera = param.pCustomCamera;
+            cp.pCustomClipPlanes = param.pCustomClipPlanes;
+            cp.pSubGroup = &*subGroup;
+            BatchList.AddJob(BatchProcessNodeCuller, &cp, 0);
             ++subGroup;
           }
         }

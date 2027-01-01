@@ -118,7 +118,7 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
                 if (apfApproxDistOut) {
                     Point position = arStartLoc.Location;
                     float total = 0;
-                    unsigned index = 0;
+                    unsigned i = 0;
                     BSNavmeshInfoSearch infoSearch;
                     BSNavmeshInfoSearch_ctor(&infoSearch);
                     Route infoPath;
@@ -134,10 +134,10 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
                        BSNavmeshInfoSearch_Pathfind(&infoSearch, 0, &arStartLoc.Location, arStartLoc.pNavMesh, &doorLoc.Location, doorLoc.pNavMesh, &infoPath, aeDoorLockDisp, false)) {
                         total = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(manager, &arStartLoc, &doorLoc, &infoPath);
                         position = *TESObjectREFR_GetLinkedDoorTeleportPosition(first);
-                        index = 1;
+                        i = 1;
                     }
-                    for (; index < telePath.Doors_iSize; ++index) {
-                        Door* door = telePath.Doors_pBuffer[index].pDoor;
+                    for (; i < telePath.Doors_iSize; ++i) {
+                        Door* door = telePath.Doors_pBuffer[i].pDoor;
                         total += door->position.distance(position);
                         position = *DoorTeleportData_GetTeleportPosition(TESObjectREFR_GetTeleport(door));
                     }
@@ -312,10 +312,10 @@ bool Pathing::AddAvoidNodesForActorFunctor::operator()(BSPointerHandle<Actor, BS
             kDelta.y = ThisActorLocation.y - pActor->kLocation.y;
             kDelta.z = ThisActorLocation.z - pActor->kLocation.z;
             const float fDistance = kDelta.SqrLength();
-            const float fRadius = pActor->kRadiusSource.DoGetMovementRadius();
+            const float factorRadius = pActor->kRadiusSource.DoGetMovementRadius();
 
-            if (fDistance < (fRadius + fMaxDistance) * (fRadius + fMaxDistance))
-                rOutArray.Add<const NiPoint3&, float, float>(pActor->kLocation, fRadius + fThisActorRadius, fRadius);
+            if (fDistance < (factorRadius + fMaxDistance) * (factorRadius + fMaxDistance))
+                rOutArray.Add<const NiPoint3&, float, float>(pActor->kLocation, factorRadius + fThisActorRadius, factorRadius);
         }
 
         pActor->DecRefCount();

@@ -321,9 +321,9 @@ void*TESRegionObjectList::FindByFormID(uint32_t aiID)
         }
 
         TESRegionObjectList* context = pcurrent->m_item->pChildren;
-        void* result = context->FindByFormID(aiID);
-        if (result != 0)
-            return result;
+        void* presult = context->FindByFormID(aiID);
+        if (presult != 0)
+            return presult;
     }
 
     return 0;
@@ -394,9 +394,9 @@ TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* apParen
 
         if (pobj->pChildren)
         {
-            TESRegionObject* match = pobj->pChildren->CheckForZeroRadius(pobj);
-            if (match)
-                return match;
+            TESRegionObject* pobjBad = pobj->pChildren->CheckForZeroRadius(pobj);
+            if (pobjBad)
+                return pobjBad;
         }
         pcurrent = pcurrent->m_pkNext;
     }

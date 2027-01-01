@@ -88,10 +88,10 @@ float BSTempEffectParticle::GetControllerLifetime(NiAVObject* apAVObject)
         unsigned int uichild = pNode->GetArrayCount();
         for (unsigned int i = 0; i < uichild; i++)
         {
-            NiAVObject* pChild = pNode->GetAt(i);
-            if (pChild)
+            NiAVObject* pchild = pNode->GetAt(i);
+            if (pchild)
             {
-                float fChildLifetime = GetControllerLifetime(pChild);
+                float fChildLifetime = GetControllerLifetime(pchild);
                 if (fLifetime <= fChildLifetime)
                     fLifetime = fChildLifetime;
             }
@@ -217,9 +217,9 @@ void BSTempEffectParticle::Init()
             }
         }
 
-        NiNode* pNode = spParticleObject->IsNode_2();
-        if (pNode != 0)
-            TESObjectREFR_AddMasterParticleAddonNodes(pNode, false);
+        NiNode* pnode = spParticleObject->IsNode_2();
+        if (pnode != 0)
+            TESObjectREFR_AddMasterParticleAddonNodes(pnode, false);
 
         {
             NiPoint3& kDst = spParticleObject->m_kLocal.m_Translate;

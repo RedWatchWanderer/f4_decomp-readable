@@ -227,29 +227,29 @@ bool BSMultiStreamInstanceTriShape::CullGroups(const DirectX::XMFLOAT4* apPlanes
     memcpy_s(planes, sizeof(planes), apPlanes, sizeof(planes));
     if (fMaxFar != 0.0f) {
         const NiTransform& kWorld = apCamera->m_kWorld;
-        NiPoint3 direction;
-        direction.x = kWorld.m_Rotate.m_pEntry[0].v.x;
-        direction.y = kWorld.m_Rotate.m_pEntry[0].v.y;
-        direction.z = kWorld.m_Rotate.m_pEntry[0].v.z;
-        NiPoint3 point = direction * fMaxFar;
-        point += kWorld.m_Translate;
-        NiPoint3 normal = -direction;
+        NiPoint3 dv;
+        dv.x = kWorld.m_Rotate.m_pEntry[0].v.x;
+        dv.y = kWorld.m_Rotate.m_pEntry[0].v.y;
+        dv.z = kWorld.m_Rotate.m_pEntry[0].v.z;
+        NiPoint3 pt = dv * fMaxFar;
+        pt += kWorld.m_Translate;
+        NiPoint3 normal = -dv;
         planes[1].x = normal.x;
         planes[1].y = normal.y;
         planes[1].z = normal.z;
-        planes[1].w = point * normal;
+        planes[1].w = pt * normal;
     }
 
     uint32_t uinumVisible = 0;
     for (uint32_t i = 0; i < instanceArray.size; ++i) {
-        InstanceGroup* pGroup = static_cast<InstanceGroup**>(instanceAllocator.data)[i];
-        if (pGroup) {
-            if (!pGroup->bHidden) {
-                bool bVisible = pGroup->Bound.WithinPlanes(planes);
-                pGroup->bVisible = bVisible;
+        InstanceGroup* pgroup = static_cast<InstanceGroup**>(instanceAllocator.data)[i];
+        if (pgroup) {
+            if (!pgroup->bHidden) {
+                bool bVisible = pgroup->Bound.WithinPlanes(planes);
+                pgroup->bVisible = bVisible;
                 uinumVisible += bVisible;
             } else {
-                pGroup->bVisible = false;
+                pgroup->bVisible = false;
             }
         }
     }

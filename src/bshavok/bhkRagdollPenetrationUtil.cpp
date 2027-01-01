@@ -834,18 +834,18 @@ bool BSTObjectArena::BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil(Unknown_Arr
 {
     bool bResult = false;
     if (arDestArray.GetSize() >= Size) {
-        uint32_t i = 0;
+        uint32_t index = 0;
         for (const_iterator it = begin(), last = end(); it != last; ++it) {
-            arDestArray[i++] = *it;
+            arDestArray[index++] = *it;
         }
         arDestArray.BSTArray_SetSize_bhkRagdollPenetrationUtil(Size);
         bResult = true;
     } else if (arDestArray.SetAllocSize(Size)) {
-        uint32_t i = 0;
-        uint32_t uiOldSize = arDestArray.GetSize();
+        uint32_t index = 0;
+        uint32_t originalSize = arDestArray.GetSize();
         for (const_iterator it = begin(), last = end(); it != last; ++it) {
-            if (i < uiOldSize) {
-                arDestArray[i++] = *it;
+            if (index < originalSize) {
+                arDestArray[index++] = *it;
             } else {
                 arDestArray.Add(*it);
             }
@@ -902,16 +902,16 @@ struct BSTObjectArena {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
     BSTObjectArena_Page* block = it.block;
     while (current != end) {
         if (*current == *arValue)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->cBuffer + 32) {
             block = block->pNext;
             if (block)
@@ -968,16 +968,16 @@ struct BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32 {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);
     void** current = it.current;
     BSTObjectArena_Page* block = it.block;
     while (current != end) {
         if (*current == *arValue)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->cBuffer + 32) {
             block = block->pNext;
             if (block)
@@ -2026,11 +2026,11 @@ public:
     // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
     uint32_t Add(const T& aValue)
     {
-        uint32_t index = AddUninitialized();
-        if (index != 0xFFFFFFFF) {
-            new (&static_cast<T*>(this->data)[index]) T(aValue);
+        uint32_t iindex = AddUninitialized();
+        if (iindex != 0xFFFFFFFF) {
+            new (&static_cast<T*>(this->data)[iindex]) T(aValue);
         }
-        return index;
+        return iindex;
     }
 
     // The rvalue overload. It has no -1 test in the game (0x141ce8f70, 0x1402617d0, 0x141d7a2e0); with no move
@@ -2346,9 +2346,9 @@ void BSTObjectArena<T, Allocator, PageSize>::Clear(bool abFreeMemory)
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             this->Deallocate(pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -2443,9 +2443,9 @@ void BSTObjectArena<T, Allocator, PageSize>::Clear(bool abFreeMemory)
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             this->Deallocate(pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -2949,7 +2949,7 @@ private:
 template <>
 bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-    bool success = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (data)
@@ -2959,17 +2959,17 @@ bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewS
     {
         const uint32_t oldSize = size;
         if (aiNewSize == oldSize)
-            success = true;
+            bres = true;
         else if (aiNewSize > capacity)
         {
             if (capacity == 0)
-                success = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(hkbVariableValue*));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(hkbVariableValue*));
             else
-                success = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(hkbVariableValue*));
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(hkbVariableValue*));
         }
     }
 
-    return CommitSize(aiNewSize, success);
+    return CommitSize(aiNewSize, bres);
 }
 }   // namespace ns_BSTArray_SetSize_bhkRagdollPenetrationUtil
 

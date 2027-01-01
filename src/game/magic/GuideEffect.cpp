@@ -771,9 +771,9 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::Add(BSPointerHandl
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleHazardBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleHazardBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleHazardBSUntypedPointerHandle215(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleHazardBSUntypedPointerHandle215));
+    new (&static_cast<BSPointerHandleHazardBSUntypedPointerHandle215*>(data)[iindex]) BSPointerHandleHazardBSUntypedPointerHandle215(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_GuideEffect
 
@@ -1090,13 +1090,13 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 	uint32_t uiHandle = aHandle.uiHandle;
 	if (uiHandle)
 	{
-		uint32_t uiIndex = uiHandle & 0x1fffff;
+		uint32_t iindex = uiHandle & 0x1fffff;
 		uint32_t uiAge = uiHandle & 0x3e00000;
-		HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-		spSmartPointerOut.Set(pEntry->pObject ? static_cast<TESObjectREFR*>(pEntry->pObject) : 0);
-		if ((pEntry->uiHandle & 0x4000000) == 0
-			|| (pEntry->uiHandle & 0x3e00000) != uiAge
-			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != uiIndex)
+		HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
+		spSmartPointerOut.Set(arrayEntry->pObject ? static_cast<TESObjectREFR*>(arrayEntry->pObject) : 0);
+		if ((arrayEntry->uiHandle & 0x4000000) == 0
+			|| (arrayEntry->uiHandle & 0x3e00000) != uiAge
+			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != iindex)
 		{
 			aHandle.uiHandle = 0;
 			spSmartPointerOut = 0;
@@ -1266,27 +1266,27 @@ static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
 }
 
 bool __fastcall Array::Resize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         clear();
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(uint32_t));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(uint32_t));
         }
-        if (ok) {
+        if (bres) {
             ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
         }
     } else if (aiNewSize >= size) {
         ConstructRange(reinterpret_cast<uint32_t*>(data) + size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_Hazard
 

@@ -231,10 +231,10 @@ void BGSSceneActionDialogue::EndAction(BGSScene *apParentScene) throw() {
     NiPointer<TESObjectREFR> spref(
         apParentScene->pParentQuest->GetAliasedRef(iActorID));
     if (spref.m_pObject) {
-      Actor *actor = spref.m_pObject->cFormType == 65
+      Actor *pact = spref.m_pObject->cFormType == 65
                          ? static_cast<Actor *>(spref.m_pObject)
                          : 0;
-      if (!actor) {
+      if (!pact) {
         ExtraSayToTopicInfo *psayextra =
             ExtraDataList_GetSayToExtra(spref.m_pObject->spExtraList);
         if (psayextra && psayextra->pTopic == pTopic) {
@@ -255,31 +255,31 @@ void BGSSceneActionDialogue::EndAction(BGSScene *apParentScene) throw() {
           if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDoneFOV = false;
         }
-        if (actor->pCurrentProcess) {
+        if (pact->pCurrentProcess) {
           if ((TestFlag(17) || iHeadTrackTargetA.size > 0u) &&
               QFaceHeadTrackTarget(apParentScene) && TestFlag(22)) {
             NiPointer<TESObjectREFR> sptarget(
-                actor->pCurrentProcess->GetCurrentHeadTrackTarget(
+                pact->pCurrentProcess->GetCurrentHeadTrackTarget(
                     AIProcess::Dialogue));
             if (sptarget.m_pObject &&
-                !actor->CalculateIsFacingActor(sptarget.m_pObject))
+                !pact->CalculateIsFacingActor(sptarget.m_pObject))
               return;
           }
           if (!TestFlag(12)) {
-            actor->pCurrentProcess->ClearScriptHeadTrackTarget(actor);
-            actor->hDialogueItemTarget = ObjectHandle();
+            pact->pCurrentProcess->ClearScriptHeadTrackTarget(pact);
+            pact->hDialogueItemTarget = ObjectHandle();
           }
-          DialogueItem *pitem = actor->pCurrentProcess->GetGreetingInfo();
+          DialogueItem *pitem = pact->pCurrentProcess->GetGreetingInfo();
           if (pitem) {
             DialogueResponse *presponse = pitem->GetCurrentResponse();
             if (presponse && presponse->bEndonSceneEnd)
-              actor->methods()->StopCurrentDialogue(actor, false);
+              pact->methods()->StopCurrentDialogue(pact, false);
             else if (pitem->QOnLastResponse() && pitem->pTopic == pTopic) {
               pitem->bCanSkip = true;
               DialogueItem_NextResponse(pitem);
             }
           }
-          actor->pCurrentProcess->SetSpeakingTopic(0);
+          pact->pCurrentProcess->SetSpeakingTopic(0);
         }
       }
       if (!QFaceHeadTrackTarget(apParentScene))

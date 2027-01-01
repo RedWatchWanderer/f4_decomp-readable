@@ -548,15 +548,15 @@ void ModManagerPluginUtility_GetPluginFilesFromManifest(Parser* parser, void* ex
 
 uint32_t MainMenu_ModManager_lambda_e7ce949c_operator_call(LoadContext* context, const char* path)
 {
-    const char* baseName = strrchr(path, '/') + 1;
-    const char* dash = strchr(path, '-');
-    const char* dot = strrchr(path, '.');
+    const char* pfilename = strrchr(path, '/') + 1;
+    const char* pdash = strchr(path, '-');
+    const char* pext = strrchr(path, '.');
 
     memset(context->nameBuffer, 0, 0x104);
 
-    if (dash != 0 && dot != 0 && _stricmp(dot, ".manifest") == 0) {
-        size_t length = (size_t)(dash - baseName);
-        strncpy_s(context->nameBuffer, length + 1, baseName, length);
+    if (pdash != 0 && pext != 0 && _stricmp(pext, ".manifest") == 0) {
+        size_t length = (size_t)(pdash - pfilename);
+        strncpy_s(context->nameBuffer, length + 1, pfilename, length);
 
         FileList* files = context->files;
         FileEntry* entry = files->begin();

@@ -152,12 +152,12 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
     bool bresult = true;
     CombatGroup *pallyGroup = apAlly ? Methods(apAlly)->GetCombatGroup(apAlly) : 0;
     if (!actor->pCombatController) {
-        TESFaction *faction = Actor_GetCrimeTrackingFaction(actor);
+        TESFaction *pfaction = Actor_GetCrimeTrackingFaction(actor);
         if (pallyGroup)
             AIProcess_SetIsAggressor(actor->pCurrentProcess, CombatGroup_GetCombatGroupIsAggressor(pallyGroup));
         else if (apTarget && !GetFlag(apTarget->uiFlags, 15)) {
             if ((apTarget == pPlayer_2 && !Actor_IsAngryWithPlayer(actor) && !Actor_IsPlayerResistingArrest(actor) &&
-                 (!faction || !TESFaction_GetPCAnEnemy(faction)) && Actor_GetShouldAttackActor(actor, pPlayer_2, -1)) ||
+                 (!pfaction || !TESFaction_GetPCAnEnemy(pfaction)) && Actor_GetShouldAttackActor(actor, pPlayer_2, -1)) ||
                 (apTarget != pPlayer_2 && apTarget->pCurrentProcess &&
                  !AIProcess_GetIsAggressor(apTarget->pCurrentProcess) && !Actor_GetShouldAttackActor(apTarget, actor, -1)))
                 AIProcess_SetIsAggressor(actor->pCurrentProcess, true);
@@ -178,23 +178,23 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
         else {
             Actor_EndInterruptPackage(actor, false);
             TESPackage *prunonce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(actor->pCurrentProcess);
-            int type = prunonce ? prunonce->PackData_cPackType : -1;
-            if (!Actor_IsIgnoringCombat(actor) || (type != 26 && type != 39))
+            int epackType = prunonce ? prunonce->PackData_cPackType : -1;
+            if (!Actor_IsIgnoringCombat(actor) || (epackType != 26 && epackType != 39))
                 AIProcess_ClearRunOncePackage(actor->pCurrentProcess, *actor);
-            if (!Actor_IsIgnoringCombat(actor) && type != 39)
+            if (!Actor_IsIgnoringCombat(actor) && epackType != 39)
                 AIProcess_ClearFurniture(actor->pCurrentProcess, *actor, SIT_SLEEP_STATE(9));
             if (pallyGroup)
                 bresult = CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, pallyGroup);
             else if (apTarget)
                 bresult = CombatManager_AddCombatant(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, apTarget);
             if (Methods(actor)->IsInCombat(actor) && !Actor_IsIgnoringCombat(actor)) {
-                BGSScene *scene = Methods(actor)->GetCurrentScene(actor);
-                if (scene) {
-                    BGSScene_EvaluateOutsideActorAction(scene, actor, ACTOR_ACTION_TYPE(1), false);
-                    if ((scene->pTemplateScene ? BGSScene_QPlayerDialogueScene(scene->pTemplateScene)
-                                               : GetFlag(scene->uiFlags, 5)) &&
-                        GetFlag(scene->m_uFlags, 2))
-                        MenuTopicManager_SpeakerShutMenu(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, actor, scene, true);
+                BGSScene *pscene = Methods(actor)->GetCurrentScene(actor);
+                if (pscene) {
+                    BGSScene_EvaluateOutsideActorAction(pscene, actor, ACTOR_ACTION_TYPE(1), false);
+                    if ((pscene->pTemplateScene ? BGSScene_QPlayerDialogueScene(pscene->pTemplateScene)
+                                               : GetFlag(pscene->uiFlags, 5)) &&
+                        GetFlag(pscene->m_uFlags, 2))
+                        MenuTopicManager_SpeakerShutMenu(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, actor, pscene, true);
                 }
                 AIProcess_ClearProcedureHeadTrackTarget(actor->pCurrentProcess, actor, false);
                 Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().combatAction, 0);

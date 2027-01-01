@@ -164,7 +164,7 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
     apStats->iHeapOverhead = sizeof(*this);
     apStats->iFreeListOverhead = sizeof(SmallFreeListsA) + sizeof(LargeFreeTreeA);
     apStats->iBlockOverhead = iNumBlocks * static_cast<int>(sizeof(HeapBlock));
-    HeapBlock* block = pBlockHead;
+    HeapBlock* pcur = pBlockHead;
     apStats->iMemFreeInBlocks = static_cast<int>(iMemAllocated - iBlockMemAllocated);
     apStats->iMemUsedInBlocks = static_cast<int>(iBlockMemAllocated);
     apStats->iSmallestFreeBlock = 0xfffffff;
@@ -172,18 +172,18 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
     if (abFullBlockInfo) {
         apStats->iMemFreeInBlocks = 0;
         apStats->iMemUsedInBlocks = 0;
-        while (block) {
-            if (block->IsFree()) {
-                size_t isize = block->GetSize();
+        while (pcur) {
+            if (pcur->IsFree()) {
+                size_t isize = pcur->GetSize();
                 apStats->iMemFreeInBlocks += static_cast<int>(isize + sizeof(HeapBlock));
                 if (isize < apStats->iSmallestFreeBlock)
                     apStats->iSmallestFreeBlock = static_cast<int>(isize);
                 if (isize > apStats->iLargestFreeBlock)
                     apStats->iLargestFreeBlock = static_cast<int>(isize);
             } else {
-                apStats->iMemUsedInBlocks += static_cast<int>(block->GetSize() + sizeof(HeapBlock));
+                apStats->iMemUsedInBlocks += static_cast<int>(pcur->GetSize() + sizeof(HeapBlock));
             }
-            block = block == pBlockTail ? 0 : block->GetNext();
+            pcur = pcur == pBlockTail ? 0 : pcur->GetNext();
         }
         if (!apStats->iNumFreeBlocks)
             apStats->iSmallestFreeBlock = 0;
@@ -695,10 +695,10 @@ protected:
 void AbstractHeap::AddBlockToFreeList(HeapBlock* apBlock)
 {
     apBlock->uiMemSize |= 0x4000000000000000ull;
-    unsigned __int64 size = apBlock->GetSize();
+    unsigned __int64 uisize = apBlock->GetSize();
     apBlock->pNextFree = 0;
     apBlock->FreeOrUsed.pPrevFree = 0;
-    unsigned __int64 units = (size + 0xf) >> 4;
+    unsigned __int64 units = (uisize + 0xf) >> 4;
     unsigned __int64 index = (units > 1 ? units : 1) - 1;
     if (index < 32)
     {
@@ -717,7 +717,7 @@ void AbstractHeap::AddBlockToFreeList(HeapBlock* apBlock)
     else
     {
         unsigned long bit = 0;
-        _BitScanReverse64(&bit, (size + 0x3ff) >> 10);
+        _BitScanReverse64(&bit, (uisize + 0x3ff) >> 10);
         HeapBlockFreeHead::TreeInsert(LargeFreeTreeA[bit], apBlock);
     }
     ++iNumFreeBlocks;

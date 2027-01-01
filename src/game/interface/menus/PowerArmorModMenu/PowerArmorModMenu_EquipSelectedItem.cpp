@@ -944,13 +944,13 @@ void PowerArmorModMenu::EquipSelectedItem()
         if (equippableStack < 0xffffffff)
         {
             spWorkbenchRef->RemoveTemporaryInventoryItems();
-            TESBoundObject* pobject = pitem->pObject;
-            TESObjectREFR::RemoveItemData rid(pobject, 1, IRR_STORE_IN_CONTAINER, equippableStack, spWorkbenchRef, 0, 0);
+            TESBoundObject* pobj = pitem->pObject;
+            TESObjectREFR::RemoveItemData rid(pobj, 1, IRR_STORE_IN_CONTAINER, equippableStack, spWorkbenchRef, 0, 0);
             BSTSmartPointer<const ExtraDataList, BSTSmartPointerIntrusiveRefCount> spextra;
             spextra = pitem->GetStackAt(equippableStack)->spExtra.GetPtr();
             pPlayer_2->RemoveItem(rid);
-            PowerArmor::HandleItemTransfer(*spWorkbenchRef, *pobject, false, spextra);
-            UIUtils::PlayMenuSound(BGSPickupPutdownSounds::GetPickupSound(pobject, true), true);
+            PowerArmor::HandleItemTransfer(*spWorkbenchRef, *pobj, false, spextra);
+            UIUtils::PlayMenuSound(BGSPickupPutdownSounds::GetPickupSound(pobj, true), true);
             AddTemporaryItemsToPlayer();
 
             unsigned int newindex = 0xffffffff;

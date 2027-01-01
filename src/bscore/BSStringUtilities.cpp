@@ -122,16 +122,16 @@ bool FindTrimmedStringBounds(const char* apString, size_t* aruiStart, size_t* ar
         size_t length = strlen(apString);
         size_t end = 0;
         size_t begin = length;
-        for (size_t index = 0; index < length; ++index) {
-            switch (apString[index]) {
+        for (size_t uipos = 0; uipos < length; ++uipos) {
+            switch (apString[uipos]) {
             case '\t':
             case '\n':
             case '\r':
             case ' ':
                 break;
             default:
-                begin = begin < index ? begin : index;
-                end = end > index ? end : index;
+                begin = begin < uipos ? begin : uipos;
+                end = end > uipos ? end : uipos;
                 break;
             }
         }

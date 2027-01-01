@@ -113,13 +113,13 @@ extern void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(NiNode* pRoot,
 
 void BGSDebris::TestHavokLayer()
 {
-    for (BSSimpleList<BGSDebrisData*>* pNode = &DataList; pNode; pNode = pNode->m_pkNext)
+    for (BSSimpleList<BGSDebrisData*>* plist = &DataList; plist; plist = plist->m_pkNext)
     {
-        BGSDebrisData* pData = pNode->m_item;
-        if (!pData)
+        BGSDebrisData* pdebrisData = plist->m_item;
+        if (!pdebrisData)
             continue;
 
-        const char* pszModelPath = pData->pszModelPath;
+        const char* pszModelPath = pdebrisData->pszModelPath;
         if (!pszModelPath)
             continue;
         if (strlen(pszModelPath) == 0)

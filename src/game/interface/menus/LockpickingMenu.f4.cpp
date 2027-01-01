@@ -412,19 +412,19 @@ void LockpickingMenu::OpenLockpickingMenu(TESObjectREFR* apLockedRef)
 
     if (apLockedRef)
     {
-        ExtraLock* pExtraLock = apLockedRef->GetExtraLock();
-        LOCK_LEVEL eLevel;
-        if (pExtraLock)
+        ExtraLock* pextralock = apLockedRef->GetExtraLock();
+        LOCK_LEVEL elevel;
+        if (pextralock)
         {
-            eLevel = pExtraLock->pLock->GetLockLevel(apLockedRef);
+            elevel = pextralock->pLock->GetLockLevel(apLockedRef);
         }
         else
         {
-            eLevel = apLockedRef->GetLock()->GetLockLevel(apLockedRef);
+            elevel = apLockedRef->GetLock()->GetLockLevel(apLockedRef);
         }
         TESBoundObject* pKey = BGSDefaultObjectManager::QInstance().pMasterKey;
 
-        if (pExtraLock && (eLevel == LOCK_LEVEL_INACCESSIBLE || pExtraLock->pLock->IsBroken()))
+        if (pextralock && (elevel == LOCK_LEVEL_INACCESSIBLE || pextralock->pLock->IsBroken()))
         {
             SendHUDMessage::ShowHUDMessage(sImpossibleLock_uValue_str, "DRSLocked", true, true);
         }
@@ -435,7 +435,7 @@ void LockpickingMenu::OpenLockpickingMenu(TESObjectREFR* apLockedRef)
             {
                 LockpickingMenu_pLockTarget_S = apLockedRef;
                 UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                LockpickingMenu_eLockLevel_S = eLevel;
+                LockpickingMenu_eLockLevel_S = elevel;
                 uiUnlockDoorDelayTimer = 0;
                 pQueue->AddMessage(InterfaceStrings::QLockpickingMenu(), UI_MESSAGE_SHOW);
             }
@@ -670,16 +670,16 @@ void LockpickingMenu::Init3DElements() {
         NiTimeController_StartAnimations(hPickModel.Get());
     }
 
-    Interface3D::Renderer *renderer = Interface3D_Renderer_Create(InterfaceStrings_QLockpickingMenu3D(), UIDP_STANDARD, 0.0f, false);
-    if (renderer) {
-        Interface3D_Renderer_Enable(renderer, false);
-        Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, ::Interface3D::BG_STATIC);
+    Interface3D::Renderer *p3DRenderer = Interface3D_Renderer_Create(InterfaceStrings_QLockpickingMenu3D(), UIDP_STANDARD, 0.0f, false);
+    if (p3DRenderer) {
+        Interface3D_Renderer_Enable(p3DRenderer, false);
+        Interface3D_Renderer_MainScreen_SetBackgroundMode(p3DRenderer, ::Interface3D::BG_STATIC);
         spLockRoot->methods->AttachChild(spLockRoot, hPickModel.Get(), true);
         spLockRoot->methods->AttachChild(spLockRoot, hLockModel.Get(), true);
-        Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, spLockRoot);
+        Interface3D_Renderer_MainScreen_SetScreenAttached3D(p3DRenderer, spLockRoot);
         const NiPoint3 translation(fLockpickMenuLightPosX_uValue_str, fLockpickMenuLightPosY_uValue_str, fLockpickMenuLightPosZ_uValue_str);
         const NiColor diffuse(fLockpickMenuLightDiffuseX_uValue_str, fLockpickMenuLightDiffuseY_uValue_str, fLockpickMenuLightDiffuseZ_uValue_str);
-        Interface3D_Renderer_MainScreen_AddPointLight(renderer, translation, diffuse, fLockpickMenuLightRadius_uValue_str, fLockpickingBrightness_uValue_str);
+        Interface3D_Renderer_MainScreen_AddPointLight(p3DRenderer, translation, diffuse, fLockpickMenuLightRadius_uValue_str, fLockpickingBrightness_uValue_str);
     }
     bModelsInit = true;
 }

@@ -320,8 +320,8 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) 
         if (body.m_flags & hknpBody::IS_KEYFRAMED) {
             const hknpMotionId motionId = body.m_motionId;
             const hknpBSWorld& motionWorld = *spSystem->getWorld();
-            const hknpMotion& motion = motionWorld.getMotion(motionId);
-            if (motion.m_firstAttachedBodyId != bodyId) {
+            const hknpMotion& rmotion = motionWorld.getMotion(motionId);
+            if (rmotion.m_firstAttachedBodyId != bodyId) {
                 return;
             }
             float attachedMass;
@@ -570,11 +570,11 @@ bool bhkNPCollisionObject::ApplyHardKeyframe(const hkTransformf& arTransf, float
         rot.set(arTransf.getRotation());
         const hknpBody& body = spSystem->getWorld()->getBody(GetBodyId());
         const hknpMotion& motion = spSystem->getWorld()->getMotion(body.m_motionId);
-        const hknpMotionProperties& properties = spSystem->getWorld()->getMotionPropertiesLibrary()->getEntry(motion.m_motionPropertiesId);
+        const hknpMotionProperties& rmotionProp = spSystem->getWorld()->getMotionPropertiesLibrary()->getEntry(motion.m_motionPropertiesId);
         hkVector4f linVel, angVel;
         spSystem->accessWorld()->computeHardKeyFrame(body.m_id, arTransf.getTranslation(), rot, afDeltaTime, linVel, angVel);
-        if (linVel.lengthSquared<3>().isGreater(hkSimdFloat32::convert(_mm_set1_ps(properties.m_maxLinearSpeed * properties.m_maxLinearSpeed))) ||
-            angVel.lengthSquared<3>().isGreater(hkSimdFloat32::convert(_mm_set1_ps(properties.m_maxAngularSpeed * properties.m_maxAngularSpeed)))) {
+        if (linVel.lengthSquared<3>().isGreater(hkSimdFloat32::convert(_mm_set1_ps(rmotionProp.m_maxLinearSpeed * rmotionProp.m_maxLinearSpeed))) ||
+            angVel.lengthSquared<3>().isGreater(hkSimdFloat32::convert(_mm_set1_ps(rmotionProp.m_maxAngularSpeed * rmotionProp.m_maxAngularSpeed)))) {
             spSystem->accessWorld()->setBodyTransform(body.m_id, arTransf, hknpActivationBehavior::ACTIVATE);
             spSystem->accessWorld()->setBodyVelocity(body.m_id, hkVector4f::getZero(), hkVector4f::getZero());
         } else {

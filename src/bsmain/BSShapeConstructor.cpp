@@ -597,14 +597,14 @@ struct ScrapElementArray {
 uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, const NiPoint3* amValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&self->allocator);
-    uint32_t index = self->base.AddUninitialized(functor, self->allocator.uiAllocSize, sizeof(NiPoint3));
-    NiPoint3* ploc = self->allocator.pBuffer + index;
+    uint32_t iindex = self->base.AddUninitialized(functor, self->allocator.uiAllocSize, sizeof(NiPoint3));
+    NiPoint3* ploc = self->allocator.pBuffer + iindex;
     if (ploc) {
         ploc->x = amValue->x;
         ploc->y = amValue->y;
         ploc->z = amValue->z;
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor
 
@@ -668,24 +668,24 @@ struct UcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool UcharArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetSize
 
@@ -707,24 +707,24 @@ struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool NiPoint3ArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetSize
 

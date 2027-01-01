@@ -309,7 +309,7 @@ void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& ar
     }
     else
     {
-        const char* modelPath = ((WaterExplosionHolder*)pWaterExplosion)->model.GetModel();
+        const char* pfilename = ((WaterExplosionHolder*)pWaterExplosion)->model.GetModel();
         NiPointer<NiNode> sploadedArt;
 
         BSModelDB_DBTraits_ArgsType arArgs;
@@ -322,7 +322,7 @@ void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& ar
         arArgs.bCreateFadeNode = 0;
         arArgs.bLoadTextures = 1;
 
-        BSModelDB_Demand(modelPath, sploadedArt, arArgs);
+        BSModelDB_Demand(pfilename, sploadedArt, arArgs);
 
         if (sploadedArt.m_pObject)
         {

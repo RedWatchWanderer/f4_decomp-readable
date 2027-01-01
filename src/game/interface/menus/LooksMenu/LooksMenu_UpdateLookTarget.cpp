@@ -341,10 +341,10 @@ void LooksMenu::UpdateLookTarget()
         if (!pTarget)
             pTarget = LooksMenuUtils_pTarget1;
 
-        Actor* pActor = pTarget->cFormType == ACHR_ID ? static_cast<Actor*>(pTarget) : 0;
+        Actor* pactor = pTarget->cFormType == ACHR_ID ? static_cast<Actor*>(pTarget) : 0;
 
-        __declspec(align(16)) NiPoint3A lookAt = pActor->GetLookingAtLocation();
-        NiAVObject* p3D = pActor->Get3D();
+        __declspec(align(16)) NiPoint3A lookAt = pactor->GetLookingAtLocation();
+        NiAVObject* p3D = pactor->Get3D();
 
         NiMatrix3 worldRotation = p3D->m_kWorld.m_Rotate;
         NiMatrix3 headRotation;

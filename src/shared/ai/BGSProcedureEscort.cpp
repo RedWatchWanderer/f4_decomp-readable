@@ -730,50 +730,50 @@ protected:
 // src: PC_PDB_2019 0x1406cf170
 void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
     throw() {
-  Actor &leader = *arContext.rParams->rProcessingActor;
-  if (Actor_GetProcessLevel(&leader) <= 1) {
-    int state = leader.actorState.methods->GetSitSleepState(&leader.actorState);
-    if (Actor_IsInSittingSleepingState(&leader, false))
-      leader.methods->GetUp(&leader);
+  Actor &ractor = *arContext.rParams->rProcessingActor;
+  if (Actor_GetProcessLevel(&ractor) <= 1) {
+    int state = ractor.actorState.methods->GetSitSleepState(&ractor.actorState);
+    if (Actor_IsInSittingSleepingState(&ractor, false))
+      ractor.methods->GetUp(&ractor);
     else if (state != 0)
       return;
   } else {
-    leader.actorState.methods->SetSitSleepState(&leader.actorState, 0);
+    ractor.actorState.methods->SetSitSleepState(&ractor.actorState, 0);
   }
-  AIProcess *pproc = leader.pCurrentProcess;
+  AIProcess *pproc = ractor.pCurrentProcess;
   if (!pproc)
     return;
-  TESPackage *running = AIProcess_GetPackageThatIsRunning_2(pproc);
+  TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
   BGSProcedureEscortExecState *state = arContext.rExecState;
   TargetData *target = static_cast<TargetData *>(Param(arContext, 0));
   CountData *count = static_cast<CountData *>(Param(arContext, 1));
   DistanceData *minData = static_cast<DistanceData *>(Param(arContext, 4));
-  float minRadius =
+  float ffollowMinDist =
       minData ? minData->value
               : state->pDestination->methods->GetRadius(state->pDestination);
   DistanceData *maxData = static_cast<DistanceData *>(Param(arContext, 5));
-  float maxRadius =
+  float ffollowMaxDist =
       maxData ? maxData->value
               : state->pDestination->methods->GetRadius(state->pDestination) +
                     100.0f;
-  int remaining = (count ? count->value : 1) - state->EscortedActorsA.size;
+  int ifollowersNeeded = (count ? count->value : 1) - state->EscortedActorsA.size;
   ObjectHandle preferred = BSUntypedPointerHandle_21_5_hNull;
-  TargetContext targContext(leader, arContext.rParams->package);
+  TargetContext targContext(ractor, arContext.rParams->package);
   ObjectListIterInterface *list = target->GetObjectList();
   if (list) {
     BSTArrayIterator<ObjectListItem> iter = list->Begin();
     BSTArrayConstIterator<ObjectListItem> end = list->End();
-    for (; iter.pCurrent != end.pCurrent && remaining > 0; ++iter.pCurrent) {
+    for (; iter.pCurrent != end.pCurrent && ifollowersNeeded > 0; ++iter.pCurrent) {
       ObjectHandle htarget = iter.pCurrent->GetTarget(targContext);
       BSPointerHandleSmartPointer sptarget(htarget);
       if (!sptarget.m_pObject)
         continue;
-      Actor *follower = AsActor(sptarget.m_pObject);
-      if (!follower || follower->TestFlag(11) || follower->TestFlag(5) ||
-          follower == &leader || state->EscortedActorsA.Find(htarget) != ~0u)
+      Actor *pescortedActor = AsActor(sptarget.m_pObject);
+      if (!pescortedActor || pescortedActor->TestFlag(11) || pescortedActor->TestFlag(5) ||
+          pescortedActor == &ractor || state->EscortedActorsA.Find(htarget) != ~0u)
         continue;
-      BSTArray_Add_BGSProcedureEscort(&state->EscortedActorsA, follower->GetActorHandle());
-      --remaining;
+      BSTArray_Add_BGSProcedureEscort(&state->EscortedActorsA, pescortedActor->GetActorHandle());
+      --ifollowersNeeded;
       if (sptarget.m_pObject == pPlayer_2) {
         preferred = htarget;
         AIProcess_SetEscortingPlayer(pproc, true);
@@ -782,14 +782,14 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
             static_cast<IPackageDataAIWorldLocationHandle *>(
                 Param(arContext, 2));
         IPackageData *ride = Param(arContext, 6);
-        CreateFollower(*follower, leader, destination, running, minRadius,
-                       maxRadius, ride ? ride->Boolean() : false);
+        CreateFollower(*pescortedActor, ractor, destination, ppack, ffollowMinDist,
+                       ffollowMaxDist, ride ? ride->Boolean() : false);
         if (preferred == BSUntypedPointerHandle_21_5_hNull)
           preferred = htarget;
       }
     }
   } else {
-    TargetContext targContext2(leader, arContext.rParams->package);
+    TargetContext targContext2(ractor, arContext.rParams->package);
     ObjectHandle href = target->GetTarget(targContext2);
     BSPointerHandleSmartPointer spref(href);
     if (!spref.m_pObject)
@@ -797,7 +797,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
     Actor *follower = AsActor(spref.m_pObject);
     if (follower) {
       BSTArray_Add_BGSProcedureEscort(&state->EscortedActorsA, follower->GetActorHandle());
-      pproc->SetTarget(&leader, href);
+      pproc->SetTarget(&ractor, href);
       if (follower == TESObjectREFR_pPlayerRefr)
         AIProcess_SetEscortingPlayer(pproc, true);
     }
@@ -1690,9 +1690,9 @@ extern BSPointerHandle hPlayer_2;
 
 void BGSProcedureEscortExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
     if (!apLoadGameBuffer->IsFlag5()) {
-        Actor* actor = apLoadGameBuffer->formData.GetActor();
-        if (actor && actor->pCurrentProcess) {
-            actor->pCurrentProcess->SetUpdateEditorDeadActorModel(EscortedActorsA.find(hPlayer_2) != (uint32_t)-1);
+        Actor* pactor = apLoadGameBuffer->formData.GetActor();
+        if (pactor && pactor->pCurrentProcess) {
+            pactor->pCurrentProcess->SetUpdateEditorDeadActorModel(EscortedActorsA.find(hPlayer_2) != (uint32_t)-1);
         }
     }
     if (pDestination) {
@@ -2224,17 +2224,17 @@ struct SmartPointer {
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort(const SmartPointer& other)
 {
     RefCounted* newObject = other.pPtr;
-    RefCounted* oldObject = pPtr;
-    if (newObject != oldObject)
+    RefCounted* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->refCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->refCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -2251,13 +2251,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -2475,9 +2475,9 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215Array::Add(BSPointerHandle
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
+    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[iindex]) BSPointerHandleActorBSUntypedPointerHandle215(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BGSProcedureEscort
 

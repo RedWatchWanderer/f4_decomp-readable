@@ -134,11 +134,11 @@ void PipboyObject::Serialize(Json::Value& arJson) const
         BSFixedString key;
         if (iter.pEntry)
             key = iter.pEntry->key;
-        PipboyValue* pValue = 0;
+        PipboyValue* pmember = 0;
         if (iter.pEntry)
-            pValue = iter.pEntry->value;
+            pmember = iter.pEntry->value;
         Json::Value jsonMember(Json::nullValue);
-        pValue->Serialize(jsonMember);
+        pmember->Serialize(jsonMember);
         arJson[key.c_str()] = jsonMember;
         ++iter;
     }

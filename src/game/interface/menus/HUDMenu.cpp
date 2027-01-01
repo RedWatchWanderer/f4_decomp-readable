@@ -3689,8 +3689,8 @@ extern float fPowerArmorCriticalDamagePercent_uValue_str;
 void PowerArmorHUDUtils::UpdateModStatusIndicator()
 {
     for (uint32_t i = 0; i < 6; i++) {
-        float percent = pPlayer_2->sub.GetActorValue(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameLamp);
-        bool bValid = percent >= 0.0f && !(percent > 100.0f);
+        float flimbHealthValue = pPlayer_2->sub.GetActorValue(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameLamp);
+        bool bValid = flimbHealthValue >= 0.0f && !(flimbHealthValue > 100.0f);
 
         float flamp = 0.0f;
         float fcolor = 0.0f;
@@ -3698,9 +3698,9 @@ void PowerArmorHUDUtils::UpdateModStatusIndicator()
         float fcolorOld = 0.0f;
 
         if (bValid) {
-            if (percent > 0.0f) {
+            if (flimbHealthValue > 0.0f) {
                 flamp = 1.0f;
-                if (!(percent >= fPowerArmorCriticalDamagePercent_uValue_str))
+                if (!(flimbHealthValue >= fPowerArmorCriticalDamagePercent_uValue_str))
                     flampOld = 1.0f;
             }
         }
@@ -3979,10 +3979,10 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_HUDComponentBase
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_HUDComponentBase
 
@@ -6987,25 +6987,25 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& aFunctor) const
     {
-        Page* page = pHead;
-        const T* item = (const T*)pCurrHeadPos;
-        const T* pageEnd = page->cBuffer + N;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        Page* pcurr = pHead;
+        const T* pobj = (const T*)pCurrHeadPos;
+        const T* pend = pcurr->cBuffer + N;
+        BSContainer::ForEachResult eresult = BSContainer::kContinue;
         unsigned int uinumObj = Size;
         while (uinumObj--) {
-            if (result != BSContainer::kContinue)
+            if (eresult != BSContainer::kContinue)
                 break;
-            result = aFunctor(*item);
-            ++item;
-            if (item >= pageEnd) {
-                page = page->pNext;
-                if (page) {
-                    item = page->cBuffer;
-                    pageEnd = page->cBuffer + N;
+            eresult = aFunctor(*pobj);
+            ++pobj;
+            if (pobj >= pend) {
+                pcurr = pcurr->pNext;
+                if (pcurr) {
+                    pobj = pcurr->cBuffer;
+                    pend = pcurr->cBuffer + N;
                 }
             }
         }
-        return result;
+        return eresult;
     }
 
     Page* pHead;           // 00
@@ -10199,11 +10199,11 @@ struct BSTEventSinkExitPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkExitPowerArmor_EventPtrArray::Add(BSTEventSinkExitPowerArmor_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkExitPowerArmor_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkExitPowerArmor_Event**>(data)[index]) BSTEventSinkExitPowerArmor_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkExitPowerArmor_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkExitPowerArmor_Event**>(data)[iindex]) BSTEventSinkExitPowerArmor_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_Add
 
@@ -10218,10 +10218,10 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (index != uint32_t(-1))
-        ::new (static_cast<void**>(array->data) + index) void*(aValue);
-    return index;
+    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
+    if (iindex != uint32_t(-1))
+        ::new (static_cast<void**>(array->data) + iindex) void*(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_Add
 
@@ -10238,11 +10238,11 @@ struct BSTEventSinkPowerArmorLightDataPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkPowerArmorLightDataPtrArray::Add(BSTEventSinkPowerArmorLightData* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPowerArmorLightData*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPowerArmorLightData**>(data)[index]) BSTEventSinkPowerArmorLightData*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPowerArmorLightData*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkPowerArmorLightData**>(data)[iindex]) BSTEventSinkPowerArmorLightData*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_Add
 
@@ -10259,11 +10259,11 @@ struct BSTEventSinkRequestHUDModesEventPtrArray : BSTArrayHeapAllocator, BSTArra
 uint32_t BSTEventSinkRequestHUDModesEventPtrArray::Add(BSTEventSinkRequestHUDModesEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkRequestHUDModesEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkRequestHUDModesEvent**>(data)[index]) BSTEventSinkRequestHUDModesEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkRequestHUDModesEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkRequestHUDModesEvent**>(data)[iindex]) BSTEventSinkRequestHUDModesEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_Add
 
@@ -10280,11 +10280,11 @@ struct BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray : BSTArrayHeapAl
 uint32_t BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::Add(BSTEventSinkBSTValueRequestEventPipboyLightEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSTValueRequestEventPipboyLightEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSTValueRequestEventPipboyLightEvent**>(data)[index]) BSTEventSinkBSTValueRequestEventPipboyLightEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSTValueRequestEventPipboyLightEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBSTValueRequestEventPipboyLightEvent**>(data)[iindex]) BSTEventSinkBSTValueRequestEventPipboyLightEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_PipboyLightEvent
 
@@ -10362,15 +10362,15 @@ extern "C" uint32_t BSTArray_HUDModeType_BSTArrayHeapAllocator_Add(BSTArray_HUDM
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t index = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->iAllocSize, 8);
+    uint32_t iindex = reinterpret_cast<BSTArrayBase*>(&self->size)->AddUninitialized(functor, self->iAllocSize, 8);
     *reinterpret_cast<void**>(&functor) = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xFFFFFFFFU) {
-        void* slot = reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(index) * 8;
+    if (iindex != 0xFFFFFFFFU) {
+        void* slot = reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(iindex) * 8;
         if (slot != nullptr) {
             BSFixedString_ctor_2(slot, aValue);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDMenu
 

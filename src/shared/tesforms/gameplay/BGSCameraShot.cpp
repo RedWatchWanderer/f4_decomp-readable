@@ -671,8 +671,8 @@ void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
     BGSCameraShot_rContext->position = apTarget->m_kWorld_m_Translate;
     for (int i = 0; i < 3; ++i)
       BGSCameraShot_rContext->angles[i] = angles[i];
-    CameraTransform *transform = apTarget->TESObjectREFR_FindReferenceFor3D();
-    BGSCameraShot_rContext->direction = transform ? transform->direction : NiPoint3_INFINITY_POINT3;
+    CameraTransform *prefrRelativeTarget = apTarget->TESObjectREFR_FindReferenceFor3D();
+    BGSCameraShot_rContext->direction = prefrRelativeTarget ? prefrRelativeTarget->direction : NiPoint3_INFINITY_POINT3;
   }
   BGSCameraShot_rContext->velocity = NiPoint3_ZERO;
   BGSCameraShot_rContext->angularVelocity = NiPoint3_ZERO;

@@ -166,15 +166,15 @@ Archive::Archive(char* apArchiveName, size_t auiBufferSize, bool abSecondaryArch
             pFileNameStringArray = new char[header.uiFileNamesLength];
             pFileNameStringOffsets = new NameOffset*[header.uiDirectories];
         }
-        uint32_t folderNameOffset = 0;
+        uint32_t icurrentDirectoryStringOffset = 0;
         for (uint32_t i = 0; i < header.uiDirectories; ++i) {
             if (header.oFlags & 1) {
                 uint8_t clength;
                 Read(&clength, 1);
                 if (QLoadStrings()) {
-                    Read(pDirectoryStringArray + folderNameOffset, clength);
-                    pDirectoryStringOffsets[i] = folderNameOffset;
-                    folderNameOffset += clength;
+                    Read(pDirectoryStringArray + icurrentDirectoryStringOffset, clength);
+                    pDirectoryStringOffsets[i] = icurrentDirectoryStringOffset;
+                    icurrentDirectoryStringOffset += clength;
                 } else {
                     char ptempBuffer[256];
                     Read(ptempBuffer, clength);
@@ -184,7 +184,7 @@ Archive::Archive(char* apArchiveName, size_t auiBufferSize, bool abSecondaryArch
             ReadFiles(files, folders[i].fileCount);
             folders[i].files = files;
         }
-        uint64_t fileNameOffset = 0;
+        uint64_t icurrentFileNameStringOffset = 0;
         if ((bool)((header.oFlags >> 1) & 1)) {
             uiFileNameArrayOffset = bufferPosition != -1 ? bufferPosition : truePosition;
             if (QLoadStrings()) {
@@ -192,8 +192,8 @@ Archive::Archive(char* apArchiveName, size_t auiBufferSize, bool abSecondaryArch
                 for (uint64_t i = 0; i < header.uiDirectories; ++i) {
                     pFileNameStringOffsets[i] = new NameOffset[folders[i].fileCount];
                     for (uint64_t j = 0; j < folders[i].fileCount; ++j) {
-                        pFileNameStringOffsets[i][j].value = fileNameOffset;
-                        fileNameOffset += (uint32_t)strlen(pFileNameStringArray + fileNameOffset) + 1;
+                        pFileNameStringOffsets[i][j].value = icurrentFileNameStringOffset;
+                        icurrentFileNameStringOffset += (uint32_t)strlen(pFileNameStringArray + icurrentFileNameStringOffset) + 1;
                     }
                 }
             }

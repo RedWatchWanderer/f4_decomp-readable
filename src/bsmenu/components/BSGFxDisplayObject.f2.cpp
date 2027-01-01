@@ -156,10 +156,10 @@ public:
 // src: PC_PDB_2019 0x14210def0
 void BSGFxDisplayObjectScopedUpdate::SetAlpha(float alpha)
 {
-    const bool bVisible = fabsf(alpha) > 0.0001f;
-    if (bVisible != BeginningDisplayInfo.GetVisible())
+    const bool bShouldBeVisible = fabsf(alpha) > 0.0001f;
+    if (bShouldBeVisible != BeginningDisplayInfo.GetVisible())
     {
-        DisplayInfoUpdate.SetVisible(bVisible);
+        DisplayInfoUpdate.SetVisible(bShouldBeVisible);
     }
     const float fCurrentAlpha = static_cast<float>(BeginningDisplayInfo.GetAlpha());
     if (fabsf(alpha) <= 0.0001f && fCurrentAlpha != 0.0f)

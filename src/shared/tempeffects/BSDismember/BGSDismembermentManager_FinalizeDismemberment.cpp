@@ -194,18 +194,18 @@ void BGSDismembermentManager::FinalizeDismemberment(
     NiPointer<NiNode>& aspPrevLimb)
 {
     bool bPending = false;
-    uint64_t uiIdx = StateRing.PostProcessCursor;
+    uint64_t curr = StateRing.PostProcessCursor;
     do {
-        if (uiIdx == StateRing.Committed) {
+        if (curr == StateRing.Committed) {
             break;
         }
-        bPending = (StateRing.PendingA[uiIdx & 0xFF]->hActor == arInput.hActor);
-        ++uiIdx;
+        bPending = (StateRing.PendingA[curr & 0xFF]->hActor == arInput.hActor);
+        ++curr;
     } while (!bPending);
 
     FinalizeDismembermentData* pfinalizeData;
     if (!bPending) {
-        BSAutoLock<BSNonReentrantSpinLock> lock(FinalizeDismembermentMapLock);
+        BSAutoLock<BSNonReentrantSpinLock> l(FinalizeDismembermentMapLock);
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
         hRef.iBits = arInput.hActor.iBits;
         if (FinalizeDismembermentMap.Remove(hRef, &pfinalizeData)) {

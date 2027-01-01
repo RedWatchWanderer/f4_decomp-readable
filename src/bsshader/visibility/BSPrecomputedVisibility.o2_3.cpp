@@ -100,10 +100,10 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<U, A>& arDestArray) const {
         arDestArray.SetSize(size);
         copied = true;
     } else if (arDestArray.QAllocSize() >= size || arDestArray.SetAllocSize(size)) {
-        const unsigned existing = arDestArray.size;
+        const unsigned originalSize = arDestArray.size;
         unsigned index = 0;
         for (const T& item : *this) {
-            if (index < existing)
+            if (index < originalSize)
                 arDestArray[index++] = item;
             else
                 arDestArray.Add(item);

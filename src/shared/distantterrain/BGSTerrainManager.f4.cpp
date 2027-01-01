@@ -861,13 +861,13 @@ class BGSTerrainManager
 // src: PC_PDB_2019 0x1407c3590
 void BGSTerrainManager::UpdateLODLighting()
 {
-    TESObjectCELL* cell = TES_GetCurrentCell(tes_2);
-    if (cell && cell->HasFlag(8) && cell->HasFlag(12) && BGSTerrainManager_Debug_LODLightingEnabled)
+    TESObjectCELL* pcell = TES_GetCurrentCell(tes_2);
+    if (pcell && pcell->HasFlag(8) && pcell->HasFlag(12) && BGSTerrainManager_Debug_LODLightingEnabled)
     {
-        NiDirectionalLight* light = CreateLight();
+        NiDirectionalLight* pdirLight = CreateLight();
         NiMatrix3 lightDir = NiMatrix3_IDENTITY;
-        RotationRows xy = RotationZ(-(TESObjectCELL_GetDataDirectionalXY(cell) * DEG_TO_RAD_BGSTerrainManager));
-        RotationRows z = RotationY(-(TESObjectCELL_GetDataDirectionalZ(cell) * DEG_TO_RAD_BGSTerrainManager));
+        RotationRows xy = RotationZ(-(TESObjectCELL_GetDataDirectionalXY(pcell) * DEG_TO_RAD_BGSTerrainManager));
+        RotationRows z = RotationY(-(TESObjectCELL_GetDataDirectionalZ(pcell) * DEG_TO_RAD_BGSTerrainManager));
         NiMatrix3 vertical;
         _mm_store_ps(vertical.m_pEntry[0].m_pt, z.x);
         _mm_store_ps(vertical.m_pEntry[1].m_pt, z.y);
@@ -892,16 +892,16 @@ void BGSTerrainManager::UpdateLODLighting()
                          (xPart + row.splat<1>() * basisY + row.splat<2>() * basisZ).lanes);
         }
         for (int i = 0; i < 3; ++i)
-            CopyRow(light->m_kLocalRotate.m_pEntry[i], lightDir.m_pEntry[i]);
+            CopyRow(pdirLight->m_kLocalRotate.m_pEntry[i], lightDir.m_pEntry[i]);
         NiColor kcolor;
-        TESObjectCELL_GetDataDirectionalColor(cell, kcolor);
-        light->m_kDiff = kcolor;
-        ShadowSceneNode_SetLocalSunLight(BSShaderManager_St, light);
+        TESObjectCELL_GetDataDirectionalColor(pcell, kcolor);
+        pdirLight->m_kDiff = kcolor;
+        ShadowSceneNode_SetLocalSunLight(BSShaderManager_St, pdirLight);
         NiUpdateData kupdate;
-        NiAVObject_Update(light, kupdate);
+        NiAVObject_Update(pdirLight, kupdate);
         NiColor directionalambient[3][2], ambientspecular;
         float ffresnel = 1;
-        TESObjectCELL_GetDataDirectionalAmbientColors_NiColor(cell, directionalambient, ambientspecular, ffresnel);
+        TESObjectCELL_GetDataDirectionalAmbientColors_NiColor(pcell, directionalambient, ambientspecular, ffresnel);
         BSShaderManager_SetLocalDirectionalAmbientColors(directionalambient);
     }
     else

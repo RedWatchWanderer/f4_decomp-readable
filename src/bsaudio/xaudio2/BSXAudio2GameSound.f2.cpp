@@ -331,7 +331,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
 {
     if ((Is3DSound() || Is2DRadiusSound()) && pSourceVoice && (bool)((uiStateFlags >> 5) & 1))
     {
-        float maxDistance = GetMaxDistance();
+        float fmaxDistC = GetMaxDistance();
         NiPoint3 effectivePos;
         effectivePos.x = NiPoint3_ZERO;
         effectivePos.y = NiPoint3_ZERO_y;
@@ -340,12 +340,12 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
         emitterPos.x = Emitter.Position.x;
         emitterPos.y = Emitter.Position.z;
         emitterPos.z = Emitter.Position.y;
-        float distance = CalcEffectiveDistance(emitterPos, effectivePos);
-        fDistanceToListener = distance;
+        float feffectiveDistanceC = CalcEffectiveDistance(emitterPos, effectivePos);
+        fDistanceToListener = feffectiveDistanceC;
 
         if (Is3DSound() && DSPSettings.pMatrixCoefficients)
         {
-            if (distance >= maxDistance)
+            if (feffectiveDistanceC >= fmaxDistC)
             {
                 usDistanceAttenuation = 10000;
                 SetVolume(fCurrentVolume);
@@ -354,8 +354,8 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
             {
                 usDistanceAttenuation = 0;
                 SetVolume(fCurrentVolume);
-                float dopplerFactor = (&DSPSettings.DopplerFactor)[0]; // Q14: subscript form preserves the original load order.
-                _D3DVECTOR savedPosition = Emitter.Position;
+                float foldDopplerC = (&DSPSettings.DopplerFactor)[0]; // Q14: subscript form preserves the original load order.
+                _D3DVECTOR temp = Emitter.Position;
                 Emitter.Position.x = effectivePos.x;
                 Emitter.Position.y = effectivePos.z;
                 Emitter.Position.z = effectivePos.y;
@@ -364,7 +364,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
                                       | X3DAUDIO_CALCULATE_LPF_REVERB | X3DAUDIO_CALCULATE_REVERB
                                       | X3DAUDIO_CALCULATE_DOPPLER,
                                   &DSPSettings);
-                Emitter.Position = savedPosition;
+                Emitter.Position = temp;
 
                 pSourceVoice->SetOutputMatrix(BSXAudio2GameSound_pAudioImplementation->QMasteringVoice(bProtected != 0),
                                               DSPSettings.SrcChannelCount, DSPSettings.DstChannelCount,
@@ -375,19 +375,19 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
                               fReverbSendLevel * DSPSettings.ReverbLevel, ucReverbIndex,
                               bProtected != 0);
 
-                float fMonitorVolume;
+                float fdistAmp;
                 if (MonitorsA.iSize > 0)
-                    fMonitorVolume = pOutputModel->DoGetAttenuation()->GetVolumeFromDistance(distance);
+                    fdistAmp = pOutputModel->DoGetAttenuation()->GetVolumeFromDistance(feffectiveDistanceC);
                 else
-                    fMonitorVolume = 0.0f;
+                    fdistAmp = 0.0f;
 
                 for (BSAudioMonitorRequest& rMonitor : MonitorsA)
                 {
-                    float fSendLevel;
+                    float fmonLevel;
                     if (pOutputModel->DoGetSupportsMonitor(rMonitor.usMonitorID))
-                        fSendLevel = fMonitorVolume * rMonitor.fSendLevel;
+                        fmonLevel = fdistAmp * rMonitor.fSendLevel;
                     else
-                        fSendLevel = 0.0f;
+                        fmonLevel = 0.0f;
 
                     // Q14: the source and explicit flag conversion preserve the order of the monitor argument loads.
                     BSXAudio2DataSrc* pSrc = spSource;
@@ -398,7 +398,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
                     else
                         protect = false;
                     BSXAudio2GameSound_pAudioImplementation->SetMonitorSendOnVoice(pSourceVoice, pSrc->XA2Format.nChannels,
-                                                         id, fSendLevel, protect);
+                                                         id, fmonLevel, protect);
                 }
 
                 XAUDIO2_FILTER_PARAMETERS filterParametersDirectC = {
@@ -406,7 +406,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
                 pSourceVoice->SetOutputFilterParameters(BSXAudio2GameSound_pAudioImplementation->QMasteringVoice(bProtected != 0),
                                                         &filterParametersDirectC, 0);
 
-                if (pOutputModel && pOutputModel->DoGetUseDoppler() && dopplerFactor != DSPSettings.DopplerFactor)
+                if (pOutputModel && pOutputModel->DoGetUseDoppler() && foldDopplerC != DSPSettings.DopplerFactor)
                     uiStateFlags |= 0x8000;
             }
         }

@@ -272,11 +272,11 @@ bool BGSProcedureEscort::ShouldWaitForEscortTarget(BGSProcessContext &arContext,
                     } else if (!escortedPath->IsValid()) {
                         wait = true;
                     } else {
-                        float distance = meMsg.spSolution->ComputeTotalPathLength();
-                        float targetDistance = escortedMsg.spSolution->ComputeTotalPathLength();
-                        if (apfDistEscortedToGoal) *apfDistEscortedToGoal = targetDistance;
-                        if (apfDistEscorterToGoal) *apfDistEscorterToGoal = distance;
-                        if (distance < targetDistance) {
+                        float distMeToGoal = meMsg.spSolution->ComputeTotalPathLength();
+                        float distEscortedActorToGoal = escortedMsg.spSolution->ComputeTotalPathLength();
+                        if (apfDistEscortedToGoal) *apfDistEscortedToGoal = distEscortedActorToGoal;
+                        if (apfDistEscorterToGoal) *apfDistEscorterToGoal = distMeToGoal;
+                        if (distMeToGoal < distEscortedActorToGoal) {
                             float limit;
                             if (afWaitDistance != 0.0f)
                                 limit = afWaitDistance;

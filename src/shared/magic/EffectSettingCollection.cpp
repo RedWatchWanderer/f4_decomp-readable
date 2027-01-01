@@ -174,11 +174,11 @@ BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpl
     EffectSettingList* presult = new EffectSettingList;
 
     for (EffectSettingList* pnode = &EffectSettingCollection_Instance; pnode; pnode = pnode->GetNext()) {
-        EffectSetting* setting = pnode->m_item;
-        if (!setting)
+        EffectSetting* peffect = pnode->m_item;
+        if (!peffect)
             break;
 
-        if (static_cast<const EffectSettingList&>(aExclusionList).IsInList(setting))
+        if (static_cast<const EffectSettingList&>(aExclusionList).IsInList(peffect))
             continue;
 
         if (abSortByEffectName) {
@@ -187,25 +187,25 @@ BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpl
             EffectSettingList* previous = 0;
             for (; current && !added; current = current->GetNext()) {
                 if (!current->m_item) {
-                    current->m_item = setting;
+                    current->m_item = peffect;
                     added = true;
-                } else if (CompareNames(*setting, *current->m_item) <= 0) {
+                } else if (CompareNames(*peffect, *current->m_item) <= 0) {
                     if (!previous) {
-                        presult->AddHead(setting);
+                        presult->AddHead(peffect);
                     } else {
-                        EffectSettingList* inserted = new EffectSettingList(setting);
+                        EffectSettingList* inserted = new EffectSettingList(peffect);
                         previous->m_pkNext = inserted;
                         inserted->m_pkNext = current;
                     }
                     added = true;
                 } else if (!current->m_pkNext) {
-                    current->m_pkNext = new EffectSettingList(setting);
+                    current->m_pkNext = new EffectSettingList(peffect);
                     added = true;
                 }
                 previous = current;
             }
         } else {
-            presult->AddHead(setting);
+            presult->AddHead(peffect);
         }
     }
 

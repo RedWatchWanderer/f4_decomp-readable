@@ -6,7 +6,7 @@
 bool BSTArrayHeapAllocator::Reallocate(uint32_t aiMinNewSizeInItems, uint32_t aiFrontCopyCount, uint32_t aiShiftCount, uint32_t aiBackCopyCount, uint32_t aiElemSize)
 {
     uint32_t newCapacity = capacity * 2 > aiMinNewSizeInItems ? capacity * 2 : aiMinNewSizeInItems;
-    bool result;
+    bool bres;
 
     if (!data) {
         uint32_t count = newCapacity > 4 ? newCapacity : 4;
@@ -14,11 +14,11 @@ bool BSTArrayHeapAllocator::Reallocate(uint32_t aiMinNewSizeInItems, uint32_t ai
         data = block;
         if (block)
             capacity = count;
-        result = block != 0;
+        bres = block != 0;
     } else {
         char* newData = static_cast<char*>(MemoryManager::Instance().Allocate(newCapacity * aiElemSize, 0, false));
-        result = newData != 0;
-        if (result) {
+        bres = newData != 0;
+        if (bres) {
             if (aiFrontCopyCount)
                 memmove_s(newData, aiFrontCopyCount * aiElemSize, data, aiFrontCopyCount * aiElemSize);
             if (aiBackCopyCount)
@@ -30,5 +30,5 @@ bool BSTArrayHeapAllocator::Reallocate(uint32_t aiMinNewSizeInItems, uint32_t ai
             capacity = newCapacity;
         }
     }
-    return result;
+    return bres;
 }

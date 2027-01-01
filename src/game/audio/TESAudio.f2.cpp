@@ -32,24 +32,24 @@ void UpdateTimeSensitiveAudio()
         return;
 
     float targetTimeScale = BSTimer_fGlobalTimeMultiplier;
-    float targetMult = VATS_GetUpdateMult((void*)BSTSingletonSDMBase_pinstanceS_VATS, nullptr) * targetTimeScale;
+    float ftargetMult = VATS_GetUpdateMult((void*)BSTSingletonSDMBase_pinstanceS_VATS, nullptr) * targetTimeScale;
     float playerTimeScale = BSTimer_fGlobalTimeMultiplier;
-    float playerMult = VATS_GetPlayerUpdateMult((void*)BSTSingletonSDMBase_pinstanceS_VATS) * playerTimeScale;
-    void* masterCategory = BGSAudio_QMasterSoundCategory();
+    float fplayerMult = VATS_GetPlayerUpdateMult((void*)BSTSingletonSDMBase_pinstanceS_VATS) * playerTimeScale;
+    void* pmasterCat = BGSAudio_QMasterSoundCategory();
 
-    if (fabsf(targetMult - flastTargetMultS) > 0.001f)
+    if (fabsf(ftargetMult - flastTargetMultS) > 0.001f)
     {
         void* hmasterCat;
-        void* category = masterCategory ? (char*)masterCategory + 0x30 : nullptr;
+        void* category = pmasterCat ? (char*)pmasterCat + 0x30 : nullptr;
         BSSoundCategoryHandle_ctor(&hmasterCat, category);
-        BSSoundCategoryHandle_SetFrequency(&hmasterCat, targetMult);
-        flastTargetMultS = targetMult;
+        BSSoundCategoryHandle_SetFrequency(&hmasterCat, ftargetMult);
+        flastTargetMultS = ftargetMult;
     }
 
-    if (fabsf(playerMult - flastPlayerMultS) > 0.001f)
+    if (fabsf(fplayerMult - flastPlayerMultS) > 0.001f)
     {
-        PlayerOPMMgr_SetSoundFrequencyMult(playerMult);
-        flastPlayerMultS = playerMult;
+        PlayerOPMMgr_SetSoundFrequencyMult(fplayerMult);
+        flastPlayerMultS = fplayerMult;
     }
 }
 }
@@ -108,12 +108,12 @@ void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* arMapping, NiAVObject
                    Object* arAttackHandle, Object* arReverbHandle)
 {
     float scale = BSTimer_fGlobalTimeMultiplierTarget;
-    float factor = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, 0) * scale;
+    float timeMult = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, 0) * scale;
     float dist = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &arSoundNode.m_kWorld_m_Translate_x);
 
     Object* pattackDesc;
     bool high;
-    if (arMapping->pVATSDescriptor && factor <= arMapping->fVATSDescThreshold)
+    if (arMapping->pVATSDescriptor && timeMult <= arMapping->fVATSDescThreshold)
     {
         pattackDesc = arMapping->pVATSDescriptor;
         high = true;

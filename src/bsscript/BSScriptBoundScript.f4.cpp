@@ -105,12 +105,12 @@ BoundScript::SimpleValue::SimpleValue(const SimpleValue& arOther)
                 for (unsigned i = 0; i < size; ++i)
                     dst[i] = arOther.Elements<SimpleValue>()[i];
             } else {
-                __int64 *dst = Elements<__int64>();
+                __int64 *pthisArray = Elements<__int64>();
                 for (unsigned i = 0; i < size; ++i) {
                     if (eType == StringArray)
-                        reinterpret_cast<BSFixedString *>(dst)[i] = arOther.Elements<BSFixedString>()[i];
+                        reinterpret_cast<BSFixedString *>(pthisArray)[i] = arOther.Elements<BSFixedString>()[i];
                     else
-                        dst[i] = arOther.Elements<__int64>()[i];
+                        pthisArray[i] = arOther.Elements<__int64>()[i];
                 }
             }
         } else {
@@ -256,65 +256,65 @@ void BSScript::BoundScript::SimpleValue::AsBool(bool& arValue) const
 void BSScript::BoundScript::SimpleValue::FromArray(const BSScrapArray<SimpleValue>& akValue)
 {
     unsigned int uiarrayLen = akValue.size;
-    bool bValid = uiarrayLen != 0;
+    bool bisGood = uiarrayLen != 0;
     int eElementType = 0;
-    if (bValid)
+    if (bisGood)
     {
         eElementType = akValue[0].eType;
-        bValid = eElementType != 0 && eElementType < 8;
+        bisGood = eElementType != 0 && eElementType < 8;
     }
-    if (bValid)
+    if (bisGood)
     {
-        unsigned int eArrayType = eElementType;
+        unsigned int enewType = eElementType;
         if (eElementType - 11u > 6)
-            eArrayType = eElementType + 10;
-        if (eArrayType != eType || GetArraySize() != uiarrayLen)
+            enewType = eElementType + 10;
+        if (enewType != eType || GetArraySize() != uiarrayLen)
         {
             DestructValue();
-            eType = eArrayType;
+            eType = enewType;
             ConstructArray(uiarrayLen);
         }
-        for (unsigned int i = 0; i < uiarrayLen; ++i)
+        for (unsigned int uicurElement = 0; uicurElement < uiarrayLen; ++uicurElement)
         {
             switch (eElementType)
             {
             case 1:
             {
                 unsigned __int64 uiHandle;
-                akValue[i].AsObjectHandle(uiHandle);
-                reinterpret_cast<unsigned __int64*>(data[1])[i] = uiHandle;
+                akValue[uicurElement].AsObjectHandle(uiHandle);
+                reinterpret_cast<unsigned __int64*>(data[1])[uicurElement] = uiHandle;
                 break;
             }
             case 3:
             {
                 int iValue;
-                akValue[i].AsInt(iValue);
-                reinterpret_cast<__int64*>(data[1])[i] = iValue;
+                akValue[uicurElement].AsInt(iValue);
+                reinterpret_cast<__int64*>(data[1])[uicurElement] = iValue;
                 break;
             }
             case 4:
             {
                 float fValue;
-                akValue[i].AsFloat(fValue);
-                reinterpret_cast<float*>(data[1])[i] = fValue;
+                akValue[uicurElement].AsFloat(fValue);
+                reinterpret_cast<float*>(data[1])[uicurElement] = fValue;
                 break;
             }
             case 5:
             {
                 bool bValue;
-                akValue[i].AsBool(bValue);
-                reinterpret_cast<__int64*>(data[1])[i] = bValue ? 1 : 0;
+                akValue[uicurElement].AsBool(bValue);
+                reinterpret_cast<__int64*>(data[1])[uicurElement] = bValue ? 1 : 0;
                 break;
             }
             case 2:
             {
                 BSFixedString svalue;
-                akValue[i].AsString(svalue);
-                reinterpret_cast<BSFixedString*>(data[1])[i] = svalue;
+                akValue[uicurElement].AsString(svalue);
+                reinterpret_cast<BSFixedString*>(data[1])[uicurElement] = svalue;
                 break;
             }
             case 7:
-                reinterpret_cast<SimpleValue*>(data[1])[i] = akValue[i];
+                reinterpret_cast<SimpleValue*>(data[1])[uicurElement] = akValue[uicurElement];
                 break;
             }
         }
@@ -527,14 +527,14 @@ public:
 // src: PC_PDB_2019 0x1426fdad0
 void BoundScript::SimpleValue::FromStruct(const BSTScrapHashMap<BSFixedString, SimpleValue>& aValue)
 {
-    unsigned int uiCount = aValue.QSize();
-    if (eType != 7 || data.uiCount != uiCount)
+    unsigned int uistructSize = aValue.QSize();
+    if (eType != 7 || data.uiCount != uistructSize)
     {
         DestructValue();
         eType = 7;
-        ConstructStruct(uiCount);
+        ConstructStruct(uistructSize);
     }
-    if (uiCount > 0)
+    if (uistructSize > 0)
     {
         BSTTuple<BSFixedString, SimpleValue>* pstructElementsA = data.pElements;
         unsigned int uicurElement = 0;
@@ -651,35 +651,35 @@ void SimpleValue::AsArray(BSScrapArray<SimpleValue> &arkValue) const {
     unsigned count = 0;
     GetArraySize(count);
     BSTArray_BSScript_BoundScript_SimpleValue_BSScrapArrayAllocator_SetSize(&arkValue, count);
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned uicurElement = 0; uicurElement < count; ++uicurElement) {
       switch (eType) {
       case ArrayObject:
-        arkValue[i].FromObjectHandle(
-            static_cast<unsigned __int64 *>(values.array)[i]);
+        arkValue[uicurElement].FromObjectHandle(
+            static_cast<unsigned __int64 *>(values.array)[uicurElement]);
         break;
       case ArrayInt:
-        arkValue[i].FromInt(
-            static_cast<int>(static_cast<unsigned __int64 *>(values.array)[i]));
+        arkValue[uicurElement].FromInt(
+            static_cast<int>(static_cast<unsigned __int64 *>(values.array)[uicurElement]));
         break;
       case ArrayFloat: {
-        float value = static_cast<float *>(values.array)[i];
-        SimpleValue &dest = arkValue[i];
+        float value = static_cast<float *>(values.array)[uicurElement];
+        SimpleValue &dest = arkValue[uicurElement];
         dest.DestructValue();
         dest.eType = Float;
         dest.floatValue = value;
         break;
       }
       case ArrayBool:
-        arkValue[i].FromBool(static_cast<unsigned __int64 *>(values.array)[i] !=
+        arkValue[uicurElement].FromBool(static_cast<unsigned __int64 *>(values.array)[uicurElement] !=
                              0);
         break;
       case ArrayString:
-        BSScript_BoundScript_SimpleValue_FromString(&arkValue[i],
-                      static_cast<BSFixedString *>(values.array)[i]);
+        BSScript_BoundScript_SimpleValue_FromString(&arkValue[uicurElement],
+                      static_cast<BSFixedString *>(values.array)[uicurElement]);
         break;
       case ArrayStruct: {
-        const SimpleValue &source = static_cast<SimpleValue *>(values.array)[i];
-        SimpleValue &dest = arkValue[i];
+        const SimpleValue &source = static_cast<SimpleValue *>(values.array)[uicurElement];
+        SimpleValue &dest = arkValue[uicurElement];
         if (&source != &dest) {
           dest.~SimpleValue();
           new (&dest) SimpleValue(source);
@@ -841,11 +841,11 @@ void BoundScript_Create(BSTSmartPointer_BSScript_BoundScript& arOutResult, const
         ScopedContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
         ~ScopedContext() { etMemContextS = previous; }
     } scoped(22);
-    unsigned int count = arCopyFrom.uiPropertyCount;
+    unsigned int uicount = arCopyFrom.uiPropertyCount;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)count * 32 + 24, 0, false);
-    BoundScript* obj = mem ? BSScript_BoundScript_ctor(mem, asType, aeDiffType, count, count ? arCopyFrom.properties : 0) : 0;
+    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uicount * 32 + 24, 0, false);
+    BoundScript* obj = mem ? BSScript_BoundScript_ctor(mem, asType, aeDiffType, uicount, uicount ? arCopyFrom.properties : 0) : 0;
     BoundScript* old = arOutResult.pPtr;
     if (obj != old) {
         if (obj)
@@ -866,7 +866,7 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 struct BoundScript {long uiRefCount;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
 struct BSTSmartPointer_BSScript_BoundScript {BoundScript* pPtr;void BSScript_BoundScript_Copy(Source*);};
-void BSTSmartPointer_BSScript_BoundScript::BSScript_BoundScript_Copy(Source* arCopyFrom){Context scope(0x16);unsigned n=arCopyFrom->packed>>3;BoundScript* result=new(n) BoundScript(&arCopyFrom->fields[8],(int)(arCopyFrom->packed<<29)>>29,n,n?&arCopyFrom->entries:0);BoundScript* old=pPtr;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);pPtr=result;if(old&&!_InterlockedDecrement(&old->uiRefCount))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
+void BSTSmartPointer_BSScript_BoundScript::BSScript_BoundScript_Copy(Source* arCopyFrom){Context scope(0x16);unsigned uicount=arCopyFrom->packed>>3;BoundScript* result=new(uicount) BoundScript(&arCopyFrom->fields[8],(int)(arCopyFrom->packed<<29)>>29,uicount,uicount?&arCopyFrom->entries:0);BoundScript* old=pPtr;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);pPtr=result;if(old&&!_InterlockedDecrement(&old->uiRefCount))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Copy
 
 // @f4 0x1426fee70  bsscript/BSScriptBoundScript.cpp:879
@@ -1013,8 +1013,8 @@ void BoundScript::MakeDiff(BSTSmartPointer<BoundScript>& arOutDiff, const BoundS
     Unknown_ContextScope context(0x16);
     Unknown_Array<PropertySetting> nonInherited(arChild.uiPropertyCount);
     const PropertySetting* properties = arChild.GetProperties();
-    uint32_t count = arChild.uiPropertyCount;
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t uicount = arChild.uiPropertyCount;
+    for (uint32_t i = 0; i < uicount; ++i) {
         const PropertySetting& property = properties[i];
         if (property.value.eDiffType != 2) {
             nonInherited.Add(property);
@@ -1096,13 +1096,13 @@ bool StringScrapTree::InsertEntry(
     PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
   const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  unsigned uileft = 0, hi = size;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
   if (hi < size && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
@@ -1114,11 +1114,11 @@ bool StringScrapTree::InsertEntry(
   }
   bool ok;
   {
-    Node *child = apNode->children[hi];
+    Node *pnextNode = apNode->children[hi];
     EntryAccum accum;
     accum.right = 0;
-    if (child) {
-      ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue,
+    if (pnextNode) {
+      ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue,
                        arPreviousValue, abRequireUnique);
 
     } else {
@@ -1272,20 +1272,20 @@ bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(
 {
     EntryAccum accum;
     unsigned int uiheightModified = 0;
-    Node* oldRoot = arpNode;
+    Node* pnode = arpNode;
     PreviousValueInvokedDetect<Functor> pvhid(arPreviousValue);
-    bool result = InsertEntry(oldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
+    bool bresult = InsertEntry(pnode, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
     if (uiheightModified)
     {
         Node* newRoot = NewNode();
         newRoot->count = 1;
-        newRoot->children[0] = oldRoot;
+        newRoot->children[0] = pnode;
         new (&newRoot->entries[0]) Entry(accum.entry);
         newRoot->children[1] = accum.right;
         arpNode = newRoot;
     }
     size += pvhid.added;
-    return result;
+    return bresult;
 }
 
 typedef BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0> FixedStringTreePolicy;

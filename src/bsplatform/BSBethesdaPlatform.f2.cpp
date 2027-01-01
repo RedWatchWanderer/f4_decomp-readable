@@ -148,20 +148,20 @@ public:
 // src: PC_PDB_2019 0x142576940
 float BSBethesdaPlatform::GetRequestProgress(unsigned __int64 auiRequestId) const
 {
-    float fProgress = 0.0f;
+    float fcurrentProgress = 0.0f;
 
     if (bEnablePlatform) {
         BSAutoLock<BSCriticalSection> lock(const_cast<BSCriticalSection&>(AsyncRequestsCS));
         std::map<unsigned __int64, BSAsyncRequestBase*>::const_iterator it = AsyncRequests.find(auiRequestId);
         if (it != AsyncRequests.end() && it->second) {
-            fProgress = bnet_AsyncOperationProxy_GetProgress(&it->second->kProgress) * 100.0f;
-            if (fProgress > 100.0f)
-                fProgress = 100.0f;
-            else if (fProgress < 0.0f)
-                fProgress = 0.0f;
+            fcurrentProgress = bnet_AsyncOperationProxy_GetProgress(&it->second->kProgress) * 100.0f;
+            if (fcurrentProgress > 100.0f)
+                fcurrentProgress = 100.0f;
+            else if (fcurrentProgress < 0.0f)
+                fcurrentProgress = 0.0f;
         }
     }
-    return fProgress;
+    return fcurrentProgress;
 }
 
 }

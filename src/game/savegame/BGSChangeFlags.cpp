@@ -245,10 +245,10 @@ struct ChangeFlags {
 };
 
 bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) {
-    int32_t ft = form->cFormType;
+    int32_t eformType = form->cFormType;
     uint32_t newFlags = 0;
     bool bcreated = false;
-    switch (ft) {
+    switch (eformType) {
     case 0x40:
     case 0x41:
     case 0x42:
@@ -270,7 +270,7 @@ bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) 
                 newFlags |= 0x08000000u;
             }
         }
-        if (ft == 0x41) {
+        if (eformType == 0x41) {
             if (flagsPtr->HasBit(18)) {
                 newFlags |= 0x00040000u;
             }

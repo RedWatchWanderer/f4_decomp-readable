@@ -130,15 +130,15 @@ void BGSConstructFormsMap::AddForm(TESForm* apForm, unsigned int aiFormID, unsig
         iFlags |= kOtherForms | kPersistentForms;
         return;
     }
-    TESObjectREFR * reference = apForm->IsReference();
+    TESObjectREFR * pref = apForm->IsReference();
     const TESForm & form = * apForm;
     const auto t538 = form.cFormType;
-    if (!(!(reference && reference->GetPermanentlyPersistent() && !reference->GetTemporaryBit())))
+    if (!(!(pref && pref->GetPermanentlyPersistent() && !pref->GetTemporaryBit())))
     {
         iFlags |= kPersistentForms;
         return;
     }
-    if (reference || t538 == kNavMeshFormType)
+    if (pref || t538 == kNavMeshFormType)
     {
         iFlags |= kOtherForms;
     }

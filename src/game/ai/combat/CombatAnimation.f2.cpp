@@ -338,13 +338,13 @@ extern const char IMovementSetTweener_TypeString;
 // src: PC_PDB_2019 0x140ff9960
 bool CombatAnimation::ExecuteTween(float afDirection) throw()
 {
-    bool bResult = false;
+    bool bresult = false;
     IdleResultMovementData animData;
     MovementCorrection correction;
     Actor* pActor = ActionData.spRef;
-    float fDelta = GetAngleDelta(pActor->GetHeading() + GetDirection(), afDirection);
+    float frotationAngle = GetAngleDelta(pActor->GetHeading() + GetDirection(), afDirection);
     float fEndTime = LoadClipData() ? AnimationSystemUtils::GetAnimationEndTime(ClipData) : 0.0f;
-    float fAngle = fmodf(fabsf(fDelta), DEG_360_CombatAnimation);
+    float fAngle = fmodf(fabsf(frotationAngle), DEG_360_CombatAnimation);
     if (fAngle < 0.0f)
         fAngle += DEG_360_CombatAnimation;
     float fTime = fAngle / (DEG_1_CombatAnimation * fCombatAnimationDirectionTweenSpeed_uValue_str);
@@ -352,15 +352,15 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
         fTime = fEndTime;
     animData.fCorrectionDuration = fTime;
     animData.fDuration = fTime;
-    correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO, NiPoint3(0.0f, 0.0f, fDelta));
+    correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO, NiPoint3(0.0f, 0.0f, frotationAngle));
     IMovementSetTweener* psetTweener = ActionData.spRef->QMovementControllerNPC()->GetInterface(&IMovementSetTweener_TypeString);
     if (psetTweener && psetTweener->SetCorrection(correction))
     {
-        bResult = ActionData.DoIt();
-        if (!bResult)
+        bresult = ActionData.DoIt();
+        if (!bresult)
             ActionData.spRef->ClearTweenerData();
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatAnimation_ExecuteTween_float
 

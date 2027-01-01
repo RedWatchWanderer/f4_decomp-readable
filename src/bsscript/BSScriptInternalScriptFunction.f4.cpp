@@ -77,8 +77,8 @@ inline const VDescEntry_& ScriptFunction::VDescTable_::GetEntry(unsigned int idx
 // src: PC_PDB_2019 0x1427acd80
 bool ScriptFunction::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arsVariableName) const
 {
-    const bool bValid = auiIndex < kDescTable.usTotalEntries;
-    if (bValid)
+    const bool bretVal = auiIndex < kDescTable.usTotalEntries;
+    if (bretVal)
     {
         arsVariableName = kDescTable.GetEntry(auiIndex).First;
     }
@@ -92,7 +92,7 @@ bool ScriptFunction::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedStrin
         }
         arsVariableName = BSFixedString_QEmptyString_empty;
     }
-    return bValid;
+    return bretVal;
 }
 
 } }

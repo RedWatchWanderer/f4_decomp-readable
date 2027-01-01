@@ -244,26 +244,26 @@ public:
 // src: PC_PDB_2019 0x1425626d0
 bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActorID, const MovementAvoidancePriority& arThisActorPriority, unsigned int aiOtherActorID, const MovementAvoidancePriority& arOtherActorPriority) const
 {
-    bool bShouldAvoid = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->CanActorDetectActorForAvoidance(aiThisActorID, aiOtherActorID);
-    if (bShouldAvoid)
+    bool bret = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->CanActorDetectActorForAvoidance(aiThisActorID, aiOtherActorID);
+    if (bret)
     {
         switch (GetActorAvoidanceType())
         {
         case kAvoidByPriority:
-            bShouldAvoid = arOtherActorPriority > arThisActorPriority;
+            bret = arOtherActorPriority > arThisActorPriority;
             break;
         case kNeverAvoid:
-            bShouldAvoid = false;
+            bret = false;
             break;
         case kAlwaysAvoidListed:
-            bShouldAvoid = Actors.Find(aiOtherActorID) != (unsigned int)-1 || arOtherActorPriority > arThisActorPriority;
+            bret = Actors.Find(aiOtherActorID) != (unsigned int)-1 || arOtherActorPriority > arThisActorPriority;
             break;
         case kNeverAvoidListed:
-            bShouldAvoid = Actors.Find(aiOtherActorID) == (unsigned int)-1 && arOtherActorPriority > arThisActorPriority;
+            bret = Actors.Find(aiOtherActorID) == (unsigned int)-1 && arOtherActorPriority > arThisActorPriority;
             break;
         }
     }
-    return bShouldAvoid;
+    return bret;
 }
 }   // namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_MovementAvoidancePriority
 
@@ -584,9 +584,9 @@ struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4
 
 bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* writer, BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4* arArray)
 {
-    uint32_t count = arArray->iSize;
-    writer->DoWrite(count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t isize = arArray->iSize;
+    writer->DoWrite(isize);
+    for (uint32_t i = 0; i < isize; ++i)
     {
         uint32_t* data = (arArray->flags & 0x80000000u) ? arArray->inlineValues : arArray->values;
         writer->DoWriteNumericID(data[i]);
@@ -705,12 +705,12 @@ struct SmallArray {
 uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add
 
@@ -880,26 +880,26 @@ struct UintArraySmall4 : BSTSmallArrayHeapAllocator<4>, BSTArrayBase {
 // the block could not grow.
 bool UintArraySmall4::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else {
         uint32_t capacity = GetCapacity();
         if (aiNewSize > capacity) {
             if (capacity == 0) {
-                result = Allocate(aiNewSize, 4  /* sizeof(uint) */);
+                bres = Allocate(aiNewSize, 4  /* sizeof(uint) */);
             } else {
-                result = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
+                bres = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
             }
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetSize

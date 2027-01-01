@@ -134,9 +134,9 @@ public:
 // src: PC_PDB_2019 0x141af0290
 void BSMultisound::GetForwardingList(uint32_t auiMultisoundID, BSScrapArray<uint32_t>& arList) const
 {
-    for (uint32_t i = 0; i < ComponentA.size; ++i) {
-        const Unknown_Component& component = ComponentA[i];
-        if (component.bInitialized && (i != uiMasterIndex || auiMultisoundID != ComponentA[uiMasterIndex].Hndl.iSoundID)) {
+    for (uint32_t ui = 0; ui < ComponentA.size; ++ui) {
+        const Unknown_Component& component = ComponentA[ui];
+        if (component.bInitialized && (ui != uiMasterIndex || auiMultisoundID != ComponentA[uiMasterIndex].Hndl.iSoundID)) {
             uint32_t soundID = component.Hndl.iSoundID;
             arList.Add(soundID);
         }
@@ -225,20 +225,20 @@ inline void ArrayQuickSort(AttenArray& arArray, AttenLess arPred)
 // src: PC_PDB_2019 0x141af0590 (`anonymous namespace'::GetSortedAttenArray)
 void GetSortedAttenArray_BSScrapArray_AttenIndexPair(AttenArray& arAttenA, const BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>& arCompA, float afDist)
 {
-    for (uint32_t i = 0; i < arCompA.size; ++i)
+    for (uint32_t ui = 0; ui < arCompA.size; ++ui)
     {
         float fAtten = 0.0f;
-        const BSMultisoundComponent& rComp = arCompA[i];
+        const BSMultisoundComponent& rComp = arCompA[ui];
         if (rComp.pDescriptor)
         {
-            BSIAttenuationCharacteristics* pCurve = rComp.pDescriptor->GetAttenuationCurve();
-            if (pCurve)
-                fAtten = pCurve->GetValue(afDist);
+            BSIAttenuationCharacteristics* pdynamicAtten = rComp.pDescriptor->GetAttenuationCurve();
+            if (pdynamicAtten)
+                fAtten = pdynamicAtten->GetValue(afDist);
             else
                 fAtten = 1.0f;
         }
-        arAttenA[i].fAtten = fAtten;
-        arAttenA[i].uiIndex = i;
+        arAttenA[ui].fAtten = fAtten;
+        arAttenA[ui].uiIndex = ui;
     }
 
     ArrayQuickSort(arAttenA, AttenLess());
@@ -704,8 +704,8 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
     functor.allocator = &this_->allocator;
     functor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
-    bool result = BSTArrayBase_InitialReserve(&this_->base, &functor, aiInitialSize, sizeof(AttenIndexPair));
-    if (result && initial != 0)
+    bool bres = BSTArrayBase_InitialReserve(&this_->base, &functor, aiInitialSize, sizeof(AttenIndexPair));
+    if (bres && initial != 0)
     {
         uint64_t* pBuffer = (uint64_t*)this_->allocator.data;
         for (uint64_t i = initial; i != 0; --i)
@@ -716,7 +716,7 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
         }
         this_->base.size = initial;
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x141af0e20  bscore/BSTArray.inl:1495
@@ -736,12 +736,12 @@ bool ElemArray::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetu
 {
     base.size = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x68);
-    if (ok && aiInitialSize)
+    bool bres = BSTArrayBase_InitialReserve(&base, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x68);
+    if (bres && aiInitialSize)
     {
         BSTArray_ConstructDefaultItems_BSMultisoundComponent(0, aiInitialSize);
         base.size = aiInitialSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup

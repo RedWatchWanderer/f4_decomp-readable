@@ -274,20 +274,20 @@ void FixSpline(ExtraData& arExtra, TESObjectREFR& arWire, BSPointerHandle<TESObj
       NiPoint3 wireEnd = wireTransform * halfExtents;
       lambda_7c2ec60caa6c4cd46aa73dd0e48fa526 _findUnlinkedPowerConnector(phkWorld, arWire);
 
-      TESObjectREFR* pStartConnector = _findUnlinkedPowerConnector(wireStart);
+      TESObjectREFR* punlinkedStartConnector = _findUnlinkedPowerConnector(wireStart);
       union { TESObjectREFR* pEndConnector; unsigned char pad_1[16]; }; pEndConnector = _findUnlinkedPowerConnector(wireEnd);
-      if ( pStartConnector && pEndConnector )
-          arExtra.GetPowerGrid(*pStartConnector);
-      if ( pEndConnector && pStartConnector )
+      if ( punlinkedStartConnector && pEndConnector )
+          arExtra.GetPowerGrid(*punlinkedStartConnector);
+      if ( pEndConnector && punlinkedStartConnector )
           arExtra.GetPowerGrid(*pEndConnector);
-      if ( !pStartConnector && !pEndConnector )
+      if ( !punlinkedStartConnector && !pEndConnector )
           return;
       if (arhEndpoint1 == BSUntypedPointerHandle_21_5_hNull)
       {
-          if (pStartConnector)
+          if (punlinkedStartConnector)
           {
-              arhEndpoint1 = pStartConnector->GetHandle();
-              pStartConnector = 0;
+              arhEndpoint1 = punlinkedStartConnector->GetHandle();
+              punlinkedStartConnector = 0;
           }
           else
           {
@@ -297,8 +297,8 @@ void FixSpline(ExtraData& arExtra, TESObjectREFR& arWire, BSPointerHandle<TESObj
       }
       if (arhEndpoint2 == BSUntypedPointerHandle_21_5_hNull)
       {
-          if (pStartConnector)
-              arhEndpoint2 = pStartConnector->GetHandle();
+          if (punlinkedStartConnector)
+              arhEndpoint2 = punlinkedStartConnector->GetHandle();
           else if (pEndConnector)
               arhEndpoint2 = pEndConnector->GetHandle();
       }

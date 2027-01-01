@@ -519,13 +519,13 @@ extern FrameTimer* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 // +/- the limit, clears it otherwise, and writes the offset value to result.
 void PlayerControllerYSumChannel_Actor_float_operator_call(float* value, void*, void*, Actor* arActorC, float* arfVariableToSet)
 {
-    bool active = false;
-    arActorC->GetGraphHolder()->GetGraphVariableImpl(0xF, active);
-    if (active) {
-        float rate = appTimer_fDelta * fControllerYSpeedSC_uValue_str * fPitchSpeedRatioSC_uValue_str;
+    bool abacceptInput = false;
+    arActorC->GetGraphHolder()->GetGraphVariableImpl(0xF, abacceptInput);
+    if (abacceptInput) {
+        float fmult = appTimer_fDelta * fControllerYSpeedSC_uValue_str * fPitchSpeedRatioSC_uValue_str;
         if (arActorC->GetState() == 6 || arActorC->GetState() == 8)
-            rate *= fControllerIronSightMultSC_uValue_str;
-        *value -= rate * BSTSingletonSDMBase_pinstanceS_PlayerControls->GetDelta();
+            fmult *= fControllerIronSightMultSC_uValue_str;
+        *value -= fmult * BSTSingletonSDMBase_pinstanceS_PlayerControls->GetDelta();
         float maximum = fControllerYMaxSC_uValue_str;
         float minimum = -maximum;
         if (*value > maximum)

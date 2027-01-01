@@ -203,11 +203,11 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
   if (self->pMiddleHigh && apPackage && ptarg) {
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget);
-    TESObjectREFR *plocationRef;
+    TESObjectREFR *pLocationRef;
     if (apPackage->PackData_cPackType != 2 && apPackage->pPackLoc)
-      plocationRef = PackageLocation_GetLocReference(apPackage->pPackLoc);
+      pLocationRef = PackageLocation_GetLocReference(apPackage->pPackLoc);
     else
-      plocationRef = apActor;
+      pLocationRef = apActor;
     if (PackageTarget_GetTargType(ptarg) == PTT_REFERENCE) {
       NiPointer<TESObjectREFR> spref(GetReference(ptarg->GetTargReference()));
       TESObjectREFR *ptargetRef = spref;
@@ -232,10 +232,10 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
           const NiPoint3 &pointA = apActor->data.Location;
           NiPoint3 pointB(pointA);
           bsearched = true;
-          int etargType = PackageTarget_GetTargType(ptarg);
+          int etype = PackageTarget_GetTargType(ptarg);
           EvaluateForAcquire_Results results;
           results.pActor = apActor;
-          if (etargType == 1) {
+          if (etype == 1) {
             TESForm *pobject = PackageTarget_GetTargObject(ptarg);
             if (pobject->cFormType == FLST_ID) {
               if (!self->pTargetFormList) {
@@ -254,7 +254,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
               results.pObjecttoAcquire = PackageTarget_GetTargObject(ptarg);
               results.eFormType = 0;
             }
-          } else if (etargType == 2) {
+          } else if (etype == 2) {
             results.pObjecttoAcquire = 0;
             results.eFormType = PackageTarget_GetTargObjectType(ptarg);
             self->pMiddleHigh->eAcquireObjectType = results.eFormType;
@@ -284,7 +284,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
             case 19:
             case 20:
               if (!apActor->IsInCombat()) {
-                AIProcess_BuildMultiTargetObjectList(self, apActor, plocationRef, results.eFormType);
+                AIProcess_BuildMultiTargetObjectList(self, apActor, pLocationRef, results.eFormType);
                 self->pMiddleHigh->eAcquireObjectType = results.eFormType;
                 bsearch = false;
               }
@@ -294,13 +294,13 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
           if (bsearch) {
             float facquireDist = 0.0f;
             if (TESPackage_GetPackageSearchLocation(apPackage)) {
-              unsigned int uiradius = TESPackage_GetSearchLocationRadius(apPackage, apActor);
+              unsigned int iradius = TESPackage_GetSearchLocationRadius(apPackage, apActor);
               TESObjectCELL *psearchCell = TESPackage_GetSearchLocationCell(apPackage, apActor);
               if (psearchCell)
                 pCell = psearchCell;
               pointB = apPackage->GetSearchLocationCoord(apActor);
-              if (uiradius)
-                facquireDist = static_cast<float>(uiradius);
+              if (iradius)
+                facquireDist = static_cast<float>(iradius);
               else if (pCell && pCell->IsInterior())
                 facquireDist = FLT_MAX;
               else

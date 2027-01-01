@@ -63,13 +63,13 @@ struct TrackSet {
 
 // True when the last two present tracks decrease at time (or when fewer than two are present).
 bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
-    uint32_t count = set->lLightList_iSize < set->uiLightListFence ? set->lLightList_iSize : set->uiLightListFence;
+    uint32_t uiend = set->lLightList_iSize < set->uiLightListFence ? set->lLightList_iSize : set->uiLightListFence;
     float previous = -1000.0f;
     bool decreasing = true;
-    for (uint32_t i = 0; i < count; ++i) {
-        Track* track = set->lLightList_pBuffer[i];
-        if (track) {
-            float value = BSLight_GetLuminanceToBound(track, time);
+    for (uint32_t i = 0; i < uiend; ++i) {
+        Track* plight = set->lLightList_pBuffer[i];
+        if (plight) {
+            float value = BSLight_GetLuminanceToBound(plight, time);
             decreasing = previous > value;
             previous = value;
         }
@@ -416,13 +416,13 @@ public:
 unsigned BSShaderPropertyLightData::CreateActiveLightList(BSLight** const apLights, unsigned auiLightArraySize, ShadowSceneNode* apSSN, bool abShadowDir)
 {
 	apLights[0] = !abShadowDir ? apSSN->pSunLight : apSSN->pSunShadowLight;
-	unsigned uiCount = 1;
-	for (unsigned i = 0; i < lLightList_iSize && uiCount < auiLightArraySize; ++i) {
-		BSLight* pLight = lLightList_pBuffer[i];
+	unsigned uinumLights = 1;
+	for (unsigned ui = 0; ui < lLightList_iSize && uinumLights < auiLightArraySize; ++ui) {
+		BSLight* pLight = lLightList_pBuffer[ui];
 		if (!pLight || !(pLight->spLight->ucFlags & 1))
-			apLights[uiCount++] = pLight;
+			apLights[uinumLights++] = pLight;
 	}
-	return uiCount;
+	return uinumLights;
 }
 }   // namespace ns_BSShaderPropertyLightData_CreateActiveLightList
 
@@ -548,14 +548,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BSLight_BSTArrayHeapAllocator_Insert(BSTArray_BSLight_BSTArrayHeapAllocator_Insert_Array* array, uint32_t aiIndex, const uint64_t* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, 8);
-    if (inserted) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, 8);
+    if (bres) {
         uint64_t* slot = (uint64_t*)array->allocator.data + aiIndex;
         if (slot) {
             *slot = *aValue;
         }
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Insert
 

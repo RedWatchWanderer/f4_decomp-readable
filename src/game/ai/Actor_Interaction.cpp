@@ -776,14 +776,14 @@ struct Cls {
 extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, layout::BSTSmartPointer_RefrInteraction* aspInteraction)
 {
     void* rcx = aspInteraction->pPtr;
-    int result = 1;
+    int interactionResult = 1;
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
         int r = reinterpret_cast<int(*)(void*)>(vtbl[3])(rcx);
-        if (r == result) {
-            void* rdx = aspInteraction->pPtr;
-            if (rdx != nullptr) {
-                result = Actor_Interaction_lambda_1947092a_operator_call(self->arFunctor, rdx);
+        if (r == interactionResult) {
+            void* pinteraction = aspInteraction->pPtr;
+            if (pinteraction != nullptr) {
+                interactionResult = Actor_Interaction_lambda_1947092a_operator_call(self->arFunctor, pinteraction);
             }
         }
     }
@@ -794,7 +794,7 @@ extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, layout
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
         }
     }
-    return result;
+    return interactionResult;
 }
 }   // namespace ns_Actor_Interaction_lambda_7d285814_operator_call
 
@@ -877,11 +877,11 @@ void __fastcall BSTArray_ForEach_lambda_7d285814(void* list, const void** fn);
 
 // src: PC_PDB_2019 0x140e10530
 void __fastcall ForEachPassengerInteraction(const void* arMount, const void* arFunctor) {
-    void* mgr = PassengerInteraction_GetInteractionExtra(arMount);
-    if (mgr) {
+    void* pinteractionExtra = PassengerInteraction_GetInteractionExtra(arMount);
+    if (pinteractionExtra) {
         const void* fn = arFunctor;
         BSAutoLock<BSSpinLock> guard(ExtraInteraction_Lock);
-        BSTArray_ForEach_lambda_7d285814((char*)mgr + 0x18, &fn);
+        BSTArray_ForEach_lambda_7d285814((char*)pinteractionExtra + 0x18, &fn);
     }
 }
 
@@ -896,13 +896,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_Actor_Interaction(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }

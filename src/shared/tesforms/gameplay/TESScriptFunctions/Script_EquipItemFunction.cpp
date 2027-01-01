@@ -174,11 +174,11 @@ bool Script::EquipItemFunction(const SCRIPT_PARAMETER* apParameters, const char*
         return false;
 
     if (apRefObject) {
-        Actor* actor = dynamic_cast<Actor*>(apRefObject);
+        Actor* pactor = dynamic_cast<Actor*>(apRefObject);
         TESBoundObject* const item = pItem;
-        const bool preventUnequip = iFlag > 0;
-        if (item && actor) {
-            BGSInventoryList* inventory = actor->pInventoryList;
+        const bool abforce = iFlag > 0;
+        if (item && pactor) {
+            BGSInventoryList* inventory = pactor->pInventoryList;
             bool equip = true;
             count = 1;
             if (inventory) {
@@ -202,8 +202,8 @@ bool Script::EquipItemFunction(const SCRIPT_PARAMETER* apParameters, const char*
                         // src: reasoned from the actor call on an already equipped item.
                         typedef void (*SetEquipStateLocked)(Actor*, TESBoundObject*, bool);
                         const unsigned int setEquipStateLockedSlot = 114;
-                        (*reinterpret_cast<SetEquipStateLocked const* const*>(actor))
-                            [setEquipStateLockedSlot](actor, item, preventUnequip);
+                        (*reinterpret_cast<SetEquipStateLocked const* const*>(pactor))
+                            [setEquipStateLockedSlot](pactor, item, abforce);
                         equip = false;
                     }
                     const unsigned char ammoFormType = 0x2c; // src: modding community.
@@ -211,16 +211,16 @@ bool Script::EquipItemFunction(const SCRIPT_PARAMETER* apParameters, const char*
                         count = state.gatherData.count;
                 } else {
                     const ExtraListPtr extra = {0};
-                    TESObjectREFR_AddInventoryItem(actor, item, extra, 1, 0, 0, 0);
+                    TESObjectREFR_AddInventoryItem(pactor, item, extra, 1, 0, 0, 0);
                 }
             }
             if (equip) {
                 {
                     BGSObjectInstance object(reinterpret_cast<TESForm*>(pItem), 0);
-                    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, object, 0, count, 0,
-                                              true, preventUnequip, true, false, preventUnequip);
+                    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(pactor, object, 0, count, 0,
+                                              true, abforce, true, false, abforce);
                 }
-                if (actor == reinterpret_cast<Actor*>(pPlayer_2) && iHideMessageFlag == 0) {
+                if (pactor == reinterpret_cast<Actor*>(pPlayer_2) && iHideMessageFlag == 0) {
                     BSStringT<char, -1, DynamicMemoryManagementPol> pstring;
                     const char* fullName = TESFullName::GetFullName(reinterpret_cast<TESForm*>(pItem));
                     pstring.SPrintF("%s %s", fullName, sEquipItemOnPlayer.uValue.str);

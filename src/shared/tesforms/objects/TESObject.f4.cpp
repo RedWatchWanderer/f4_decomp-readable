@@ -379,9 +379,9 @@ void TESBoundObject::Clone3DMarker(TESObjectREFR*, NiPointer<NiAVObject>& arps3d
         arps3d = pclone->IsNode();
         if (!arps3d)
         {
-            BSFadeNode* pnode = new BSFadeNode;
-            arps3d = pnode;
-            pnode->AttachChild(static_cast<NiAVObject*>(pclone), true);
+            BSFadeNode* pfn = new BSFadeNode;
+            arps3d = pfn;
+            pfn->AttachChild(static_cast<NiAVObject*>(pclone), true);
         }
         arps3d->SetName(BSFixedString(GetFormEditorID()));
     }

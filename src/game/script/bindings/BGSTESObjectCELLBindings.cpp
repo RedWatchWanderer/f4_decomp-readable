@@ -1365,9 +1365,9 @@ Item* BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(ItemSource* source, 
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_0(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item);
+    Item* self = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -1392,9 +1392,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* object, uint32_
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* object = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
-    if (object)
-        apStub(apVM, auiStackID, object, p1, p2, p3, p4, p5, p6);
+    void* self = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1, p2, p3, p4, p5, p6);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -1494,9 +1494,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_float(ItemSourc
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -1530,9 +1530,9 @@ void BSScript_Variable_Cleanup(BSScript_Variable* value);                       
 bool InvokeEntryHandlerAndResetResult(void* arSelf, TypedValueHandler apStub, float p1, float p2, void* apVM, uint32_t auiStackID, BSScript_Variable* arRetValue)
 {
     bool found = true;
-    void* entry = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
-    if (entry) {
-        apStub(apVM, auiStackID, entry, p1, p2);
+    void* self = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
+    if (self) {
+        apStub(apVM, auiStackID, self, p1, p2);
     } else {
         found = false;
     }
@@ -1636,9 +1636,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(Item
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -1724,9 +1724,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC(ItemSour
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());
@@ -1812,9 +1812,9 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_bool(ItemSource
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* item = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
-    if (item)
-        apStub(apVM, auiStackID, item, p1);
+    Item* self = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         found = false;
     Variable empty(EmptyVariable());

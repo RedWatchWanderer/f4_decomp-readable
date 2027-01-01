@@ -122,11 +122,11 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
         size_t bin = (units > 1 ? units : 1) - 1;
         if (bin < 32) {
             for (; bin < 32; ++bin) {
-                for (HeapBlock *p = this->SmallFreeListsA[bin]; p && !entry; p = p->pNextFree) {
+                for (HeapBlock *pblock = this->SmallFreeListsA[bin]; pblock && !entry; pblock = pblock->pNextFree) {
                     char *data, *end, *start;
-                    this->addresses(p, auiAlignment, data, end, start);
+                    this->addresses(pblock, auiAlignment, data, end, start);
                     if (start + auiSize <= end)
-                        entry = p;
+                        entry = pblock;
                 }
                 if (entry || abSplitAndCommit)
                     break;
@@ -143,9 +143,9 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
                 for (HeapBlockFreeHead *root = HeapBlockFreeHead_TreeSearch(*trees, auiSize); root && !entry;
                      root = HeapBlockFreeHead_GetSuccessor(root)) {
                     size_t best = size_t(-1);
-                    for (HeapBlock *p = root; p && best; p = p->pNextFree) {
+                    for (HeapBlock *pblock = root; pblock && best; pblock = pblock->pNextFree) {
                         char *data, *blockEnd, *start;
-                        this->addresses(p, auiAlignment, data, blockEnd, start);
+                        this->addresses(pblock, auiAlignment, data, blockEnd, start);
                         char *end = start + auiSize;
                         if (end > blockEnd)
                             continue;
@@ -154,11 +154,11 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
                             continue;
                         if (waste >= this->MinFreeBlockSize)
                             waste = (start - sizeof(HeapBlock)) - data;
-                        if (p == root)
+                        if (pblock == root)
                             ++waste;
                         if (waste < best) {
                             best = waste;
-                            entry = p;
+                            entry = pblock;
                         }
                     }
                 }
@@ -179,8 +179,8 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
                     size_t aligned = AlignHeapAddress(data, auiAlignment);
                     required += (aligned - data) - tail->size();
                 } else {
-                    size_t top = reinterpret_cast<size_t>(this->pMemHeap + this->iMemAllocated);
-                    required += AlignHeapAddress(top + sizeof(HeapBlock), auiAlignment) - top;
+                    size_t uifreeStart = reinterpret_cast<size_t>(this->pMemHeap + this->iMemAllocated);
+                    required += AlignHeapAddress(uifreeStart + sizeof(HeapBlock), auiAlignment) - uifreeStart;
                 }
             } else {
                 size_t top = reinterpret_cast<size_t>(this->pMemHeap + this->iMemAllocated);
@@ -241,59 +241,59 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
         }
         AbstractHeap_RemoveBlockFromFreeList(this, entry);
         // Leave a separate tail only when it can hold a free block.
-        HeapBlock *allocated = reinterpret_cast<HeapBlock *>(start) - 1;
-        bool splitTail = finish + this->MinFreeBlockSize <= end;
-        size_t actual = (splitTail ? finish : end) - start;
+        HeapBlock *pallocBlock = reinterpret_cast<HeapBlock *>(start) - 1;
+        bool bcreateFreeAfter = finish + this->MinFreeBlockSize <= end;
+        size_t actual = (bcreateFreeAfter ? finish : end) - start;
         HeapBlock *after = (this->pBlockTail == entry ? 0 : reinterpret_cast<HeapBlock *>(entry->end()));
         if (start >= data + this->MinFreeBlockSize) {
             entry->resize(start - data - sizeof(HeapBlock));
             AbstractHeap_AddBlockToFreeList(this, entry);
-            HeapBlock_Init(allocated, actual);
-            allocated->pPrevious = entry;
+            HeapBlock_Init(pallocBlock, actual);
+            pallocBlock->pPrevious = entry;
             ++this->iNumBlocks;
             if (this->pBlockTail == entry)
-                this->pBlockTail = allocated;
+                this->pBlockTail = pallocBlock;
             else
-                after->pPrevious = allocated;
+                after->pPrevious = pallocBlock;
             AbstractHeap_TryAndDefragment(this, entry);
         } else if (start > data) {
-            HeapBlock *previous = entry->pPrevious;
-            size_t newSize = previous->size() + (start - data);
-            bool free = previous->isFree();
+            HeapBlock *pblockBefore = entry->pPrevious;
+            size_t newSize = pblockBefore->size() + (start - data);
+            bool free = pblockBefore->isFree();
             if (free)
-                AbstractHeap_RemoveBlockFromFreeList(this, previous);
-            previous->resize(newSize);
+                AbstractHeap_RemoveBlockFromFreeList(this, pblockBefore);
+            pblockBefore->resize(newSize);
             if (free)
-                AbstractHeap_AddBlockToFreeList(this, previous);
-            HeapBlock_Init(allocated, actual);
-            allocated->pPrevious = previous;
+                AbstractHeap_AddBlockToFreeList(this, pblockBefore);
+            HeapBlock_Init(pallocBlock, actual);
+            pallocBlock->pPrevious = pblockBefore;
             if (this->pBlockTail == entry)
-                this->pBlockTail = allocated;
+                this->pBlockTail = pallocBlock;
             else
-                after->pPrevious = allocated;
+                after->pPrevious = pallocBlock;
             if (free)
-                AbstractHeap_TryAndDefragment(this, previous);
+                AbstractHeap_TryAndDefragment(this, pblockBefore);
         } else {
-            allocated->uiMemSize = actual;
+            pallocBlock->uiMemSize = actual;
         }
-        if (splitTail) {
-            HeapBlock *tail = reinterpret_cast<HeapBlock *>(allocated->end());
+        if (bcreateFreeAfter) {
+            HeapBlock *tail = reinterpret_cast<HeapBlock *>(pallocBlock->end());
             HeapBlock_Init(tail, end - tail->payload());
             if (uncommitted)
                 tail->uiMemSize |= commitFlag;
             else
                 tail->uiMemSize &= ~commitFlag;
-            tail->pPrevious = allocated;
+            tail->pPrevious = pallocBlock;
             ++this->iNumBlocks;
-            if (this->pBlockTail == allocated)
+            if (this->pBlockTail == pallocBlock)
                 this->pBlockTail = tail;
             else
                 after->pPrevious = tail;
             AbstractHeap_AddBlockToFreeList(this, tail);
             AbstractHeap_TryAndDefragment(this, tail);
         }
-        result = allocated + 1;
-        this->iBlockMemAllocated += AlignHeapAddress(allocated->size(), 16) + sizeof(HeapBlock);
+        result = pallocBlock + 1;
+        this->iBlockMemAllocated += AlignHeapAddress(pallocBlock->size(), 16) + sizeof(HeapBlock);
     }
 done:
     return result;

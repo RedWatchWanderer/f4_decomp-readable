@@ -145,12 +145,12 @@ void BSOcclusionPlane::UpdateVertices() {
         NiPoint3 localHeight(0.0f, 0.0f, kHalfExtents.y);
         NiPoint3 width = rotateOffset(kRotation, localWidth);
         NiPoint3 height = rotateOffset(kRotation, localHeight);
-        NiPoint3 sum = width + height;
+        NiPoint3 kXpZ = width + height;
         NiPoint3 kXmZ = width - height;
         kCachedVertices[3] = subtractOffset(kCenter, kXmZ);
-        kCachedVertices[2] = subtractOffset(kCenter, sum);
+        kCachedVertices[2] = subtractOffset(kCenter, kXpZ);
         kCachedVertices[1] = addOffset(kCenter, kXmZ);
-        kCachedVertices[0] = addOffset(kCenter, sum);
+        kCachedVertices[0] = addOffset(kCenter, kXpZ);
         bDirtyVertices = false;
     }
 }

@@ -229,12 +229,12 @@ private:
 // src: PC_PDB_2019 0x141b9a770
 const char* BSGeometrySegmentFlagData::GetSegmentBoneName(unsigned int aSegmentID) const
 {
-    const char* pResult = BaseBoneName.QString();
+    const char* pboneName = BaseBoneName.QString();
     BSFixedString mappedBoneName;
     if (SegmentDeltas.GetAt(aSegmentID, mappedBoneName)) {
-        pResult = mappedBoneName.QString();
+        pboneName = mappedBoneName.QString();
     }
-    return pResult;
+    return pboneName;
 }
 }   // namespace ns_BSGeometrySegmentFlagData_GetSegmentBoneName
 
@@ -399,17 +399,17 @@ void BSGeometrySegmentFlagData::ReadFromJson(const Json::Value &arData) {
   } else if (arData.isMember(BaseBoneName_JSON_NAME)) {
     BaseBoneName = arData.get(BaseBoneName_JSON_NAME, true).asCString();
   }
-  unsigned count = arData.get(DeltaCount_JSON_NAME, 0).asUInt();
-  if (!count)
+  unsigned deltaCount = arData.get(DeltaCount_JSON_NAME, 0).asUInt();
+  if (!deltaCount)
     return;
   if (arData.isMember(Deltas_JSON_NAME_Legacy)) {
     Json::Value deltas = arData.get(Deltas_JSON_NAME_Legacy, 0);
-    for (unsigned i = 0; i < count; ++i)
+    for (unsigned i = 0; i < deltaCount; ++i)
       SegmentDeltas.kernel.Set(deltas[i].asUInt(),
                                allEnabled ? BSGeometrySegmentFlagData_SegmentBoneDisabledC : BSGeometrySegmentFlagData_SegmentBoneDefaultC);
   } else if (arData.isMember(CollisionFilterDeltas_JSON_NAME_Legacy)) {
     Json::Value deltas = arData.get(CollisionFilterDeltas_JSON_NAME_Legacy, 0);
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < deltaCount; ++i) {
       unsigned filter = deltas[i].asUInt();
       char filterAsString[5];
       BSsprintf_char_uint64(filterAsString, sizeof(filterAsString), "*%u",
@@ -420,13 +420,13 @@ void BSGeometrySegmentFlagData::ReadFromJson(const Json::Value &arData) {
     Json::Value deltas = arData.get(DeltaBones_JSON_NAME, 0);
     // The first pass visits every index list even though the sum is unused.
     unsigned total = 0;
-    for (unsigned i = 0; i < count; ++i)
+    for (unsigned i = 0; i < deltaCount; ++i)
       total += deltas[i][BoneDeltaList_JSON_NAME].size();
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < deltaCount; ++i) {
       const Json::Value &bone = deltas[i];
       const Json::Value &indices = bone[BoneDeltaList_JSON_NAME];
-      unsigned length = indices.size();
-      for (unsigned j = 0; j < length; ++j) {
+      unsigned boneDeltaCount = indices.size();
+      for (unsigned j = 0; j < boneDeltaCount; ++j) {
         BSFixedString name(bone[BoneName_JSON_NAME].asCString());
         if (BaseBoneName.pData != name.pData)
           SegmentDeltas.kernel.SetBone(indices[j].asUInt(), name);
@@ -520,14 +520,14 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
         kStream.Read(frangeStart);
         kStream.Read(frangeEnd);
       }
-      for (unsigned i = 0; i < uiNumSegments; ++i) {
-        const unsigned first = pSegmentStarts[i];
-        unsigned start = first + 1;
-        unsigned end = i < uiNumSegments - 1 ? pSegmentStarts[i + 1] : uiTotalNumSegments;
-        pPerSegmentSharedData[first].uiUserIndex = i;
-        pPerSegmentSharedData[first].uiBoneID = ~0u;
-        for (unsigned j = start; j < end; ++j) {
-          pPerSegmentSharedData[j].uiUserIndex = j - start;
+      for (unsigned uisegmentIndex = 0; uisegmentIndex < uiNumSegments; ++uisegmentIndex) {
+        const unsigned uiparentArrayIndex = pSegmentStarts[uisegmentIndex];
+        unsigned uistartChildArrayIndex = uiparentArrayIndex + 1;
+        unsigned uinextParentArrayIndex = uisegmentIndex < uiNumSegments - 1 ? pSegmentStarts[uisegmentIndex + 1] : uiTotalNumSegments;
+        pPerSegmentSharedData[uiparentArrayIndex].uiUserIndex = uisegmentIndex;
+        pPerSegmentSharedData[uiparentArrayIndex].uiBoneID = ~0u;
+        for (unsigned j = uistartChildArrayIndex; j < uinextParentArrayIndex; ++j) {
+          pPerSegmentSharedData[j].uiUserIndex = j - uistartChildArrayIndex;
           pPerSegmentSharedData[j].uiBoneID = ~0u;
         }
       }
@@ -538,10 +538,10 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
     kStream.Read(nameLength);
     if (nameLength) {
       MemoryManager::AutoScrapBuffer buf(nameLength + 1, 8);
-      char *name = static_cast<char *>(buf.pPtr);
-      kStream.Read(name, nameLength);
-      name[nameLength] = 0;
-      SSFFileName << name;
+      char *pbuf = static_cast<char *>(buf.pPtr);
+      kStream.Read(pbuf, nameLength);
+      pbuf[nameLength] = 0;
+      SSFFileName << pbuf;
     }
   }
 }

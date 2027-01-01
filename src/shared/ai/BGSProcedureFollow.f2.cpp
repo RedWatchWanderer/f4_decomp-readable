@@ -225,12 +225,12 @@ protected:
 // src: PC_PDB_2019 0x1406de620
 void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool abRideHorse)
 {
-    Actor* actor = arContext.rParams->rProcessingActor;
+    Actor* ractor = arContext.rParams->rProcessingActor;
     NiPointer<TESObjectREFR> sptarget;
     RefManager::GetSmartPointer(hTarget, sptarget);
     if (bWarnToLeave) {
-        TESObjectCELL* cell = sptarget.m_pObject->pParentCell;
-        if (!cell || !cell->HasFlag(9) || actor->pParentCell != cell) {
+        TESObjectCELL* ptargetCell = sptarget.m_pObject->pParentCell;
+        if (!ptargetCell || !ptargetCell->HasFlag(9) || ractor->pParentCell != ptargetCell) {
             arContext.SetNodeSucceeded();
             return;
         }
@@ -240,47 +240,47 @@ void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool 
         arContext.SetNodeFailed();
         return;
     }
-    if (actor->pCurrentProcess) actor->pCurrentProcess->SetTarget(actor, hTarget);
+    if (ractor->pCurrentProcess) ractor->pCurrentProcess->SetTarget(ractor, hTarget);
     RequestPointer<PathingRequest> spcurrentRequest;
-    Actor_GetCurrentPathingRequest(actor, &spcurrentRequest);
+    Actor_GetCurrentPathingRequest(ractor, &spcurrentRequest);
     if (spRequest.ptr != spcurrentRequest.ptr) spRequest.Set(0);
-    Actor* leader = sptarget.m_pObject->formType == 65 ? static_cast<Actor*>(sptarget.m_pObject) : 0;
-    if (leader) {
+    Actor* ptargetActor = sptarget.m_pObject->formType == 65 ? static_cast<Actor*>(sptarget.m_pObject) : 0;
+    if (ptargetActor) {
         TaskQueueInterface* queue = TaskQueueInterface_pInstance;
-        queue->QueueAddFollower(leader->GetActorHandle(), actor->GetActorHandle(), (fFollowRadiusMin + fFollowRadiusMax) * 0.5f);
+        queue->QueueAddFollower(ptargetActor->GetActorHandle(), ractor->GetActorHandle(), (fFollowRadiusMin + fFollowRadiusMax) * 0.5f);
     }
-    if ((pEndWhenFollowerAtLocation && pEndWhenFollowerAtLocation->Contains(actor)) ||
+    if ((pEndWhenFollowerAtLocation && pEndWhenFollowerAtLocation->Contains(ractor)) ||
         (pEndWhenLeaderAtLocation && pEndWhenLeaderAtLocation->Contains(sptarget.m_pObject)) ||
         (pEndWhenLeaderLeavesLocation && !pEndWhenLeaderLeavesLocation->Contains(sptarget.m_pObject))) {
         arContext.SetNodeSucceeded();
         return;
     }
-    if (spRequest.ptr && !Actor_IsPathingComplete(actor)) return;
+    if (spRequest.ptr && !Actor_IsPathingComplete(ractor)) return;
     const float radius = fFollowRadiusMax;
-    if (!(TESObjectREFR_GetDistanceSqFromReference(actor, sptarget.m_pObject, false, false, true) > radius * radius ||
+    if (!(TESObjectREFR_GetDistanceSqFromReference(ractor, sptarget.m_pObject, false, false, true) > radius * radius ||
           pEndWhenFollowerAtLocation || pEndWhenLeaderAtLocation || pEndWhenLeaderLeavesLocation)) return;
     if (BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse)) return;
     ScopedMemoryContext memory;
-    const NiPoint3& position = sptarget.m_pObject->location;
+    const NiPoint3& targetLoc = sptarget.m_pObject->location;
     RequestPointer<PathingRequest> request = new PathingRequest;
     {
         RequestPointer<BSPathingRequest> base(request);
         TESObjectREFR* ref = sptarget.m_pObject;
         TESObjectCELL* cell = ref->pParentCell;
-        Actor_BuildRequest_TESObjectCELL(actor, base, position, cell, TESObjectREFR_GetWorldSpace(ref), fFollowRadiusMin, 0, false);
+        Actor_BuildRequest_TESObjectCELL(ractor, base, targetLoc, cell, TESObjectREFR_GetWorldSpace(ref), fFollowRadiusMin, 0, false);
     }
-    if (leader) {
-        if (Actor_GetMoving(leader)) {
+    if (ptargetActor) {
+        if (Actor_GetMoving(ptargetActor)) {
             NiPoint3 rotAngles;
-            IMovementState_GetDirectionAngles(&leader->movement, rotAngles, true);
+            IMovementState_GetDirectionAngles(&ptargetActor->movement, rotAngles, true);
             request.ptr->Goal.SetAngleToFace(rotAngles.z, DEG_45_BGSProcedureFollow);
-        } else request.ptr->Goal.SetPointToFace(leader->location, DEG_45_BGSProcedureFollow);
+        } else request.ptr->Goal.SetPointToFace(ptargetActor->location, DEG_45_BGSProcedureFollow);
     }
     request.ptr->SetActorAvoidanceParametersIgnoreOneActor(sptarget.m_pObject->formID);
     BSPathingGoal& goal = request.ptr->Goal;
     goal.Location_uiClientData &= ~1;
     goal.Location_uiClientData |= 2;
-    Actor_SetPathfindingGoal_BSTSmartPointer(actor, request);
+    Actor_SetPathfindingGoal_BSTSmartPointer(ractor, request);
     spRequest.Set(request.ptr);
 }
 }   // namespace ns_BGSProcedureFollowExecState_ProcessLow
@@ -510,24 +510,24 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
     {
         const IMovementState& motion = arTarget;
         const MotionMethods* const& methods = *reinterpret_cast<const MotionMethods* const*>(&motion);
-        float speed = methods->speed(&motion);
+        float speedC = methods->speed(&motion);
         float required = aMinDistance / aTimeDelta;
-        speed = speed > required ? speed : required;
-        if (speed >= 5.0f)
+        speedC = speedC > required ? speedC : required;
+        if (speedC >= 5.0f)
         {
-            __declspec(align(16)) NiPoint3A angular(NiPoint3::ZERO);
-            methods->angularVelocity(&motion, angular);
-            float yawRotationSpeed = angular.z;
+            __declspec(align(16)) NiPoint3A rotationalSpeed(NiPoint3::ZERO);
+            methods->angularVelocity(&motion, rotationalSpeed);
+            float yawRotationSpeed = rotationalSpeed.z;
             MovementVector movement_WS;
             {
                 __declspec(align(16)) NiPoint3A targetDirection_WS;
                 IMovementState_GetDirectionAngles(&motion, targetDirection_WS, true);
-                movement_WS.fSpeed = speed;
+                movement_WS.fSpeed = speedC;
                 movement_WS.EulerAngles = static_cast<const NiPoint3&>(targetDirection_WS);
             }
             __declspec(align(16)) NiPoint3A movementVector_WS(NiPoint3::ZERO);
             float moveX = movementVector_WS.x, moveY = movementVector_WS.y;
-            if (speed > 0)
+            if (speedC > 0)
             {
                 MovementUtils::ComputeDirectionFromEulerAngles(movement_WS.EulerAngles, movementVector_WS);
                 moveX = movementVector_WS.x * movement_WS.fSpeed;
@@ -554,7 +554,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
                     else if (rotationAmount < 0)
                         rotationAmount = fmodf(rotationAmount, period) + period;
                 }
-                float radius = speed / turn;
+                float radius = speedC / turn;
                 __declspec(align(16)) NiPoint3A accelerationVector;
                 float ny = yawRotationSpeed > 0 ? -movementVector_WS.x : movementVector_WS.x;
                 float nx = yawRotationSpeed > 0 ? movementVector_WS.y : -movementVector_WS.y;
@@ -562,8 +562,8 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
                 accelerationVector.x = nx;
                 accelerationVector.z = 0;
                 __m128 unit = unitVector(accelerationVector);
-                NiPoint3A center;
-                center = MotionVector(_mm_load_ps(&arAnticipatedLocation.x)) +
+                NiPoint3A circleCenter;
+                circleCenter = MotionVector(_mm_load_ps(&arAnticipatedLocation.x)) +
 #ifdef __clang__
                          MotionVector(_mm_mul_ps(unit, _mm_set1_ps(radius)));
 #else
@@ -576,7 +576,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
                 __m128 radial = (MotionVector(_mm_shuffle_ps(unit, unit, 0x55)) * y +
                                  MotionVector(_mm_shuffle_ps(unit, unit, 0)) * x) +
                                 MotionVector(_mm_shuffle_ps(unit, unit, 0xaa)) * MotionVector(DirectX_g_XMIdentityR2);
-                arAnticipatedLocation = _mm_add_ps(_mm_mul_ps(radial, _mm_set1_ps(-radius)), center);
+                arAnticipatedLocation = _mm_add_ps(_mm_mul_ps(radial, _mm_set1_ps(-radius)), circleCenter);
             }
         }
     }

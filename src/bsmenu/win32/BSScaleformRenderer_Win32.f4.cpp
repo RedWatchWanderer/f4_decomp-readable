@@ -725,16 +725,16 @@ bool BSScaleformRenderer::DisplayMovie(void* arDisplayHandle, bool abRenderMenu)
     BSGraphics_CheckCurrentThread();
 
     void* contextNotify = Scaleform_Render_Renderer2D_GetContextNotify(spRenderer);
-    bool captured = Scaleform_Render_ContextImpl_RTHandle_NextCapture(arDisplayHandle, contextNotify);
+    bool bsuccess = Scaleform_Render_ContextImpl_RTHandle_NextCapture(arDisplayHandle, contextNotify);
 
-    if (captured && abRenderMenu)
+    if (bsuccess && abRenderMenu)
     {
         void* renderer = spRenderer;
         void* renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(arDisplayHandle);
         Scaleform_Render_Renderer2D_Display(renderer, renderEntry);
     }
 
-    return captured;
+    return bsuccess;
 }
 }   // namespace ns_BSScaleformRenderer_DisplayMovie
 

@@ -71,29 +71,29 @@ private:
 extern __declspec(thread) const BGSActionData* TESIdleManager_pCurrentActionData;
 
 TESIdleForm* TESIdleManager::GetIdleToPlay(BGSActionData* apActionData) {
-    TESIdleForm* pIdle = 0;
+    TESIdleForm* pidle = 0;
     if (apActionData) {
         TESIdleManager_pCurrentActionData = apActionData;
         if (apActionData->spRef) {
             if (apActionData->pSequence) {
-                pIdle = GetIdleForSequence(apActionData, apActionData->spRef, apActionData->spTargetRef);
+                pidle = GetIdleForSequence(apActionData, apActionData->spRef, apActionData->spTargetRef);
             } else {
-                pIdle = GetIdleToPlay(apActionData->spRef, apActionData->spTargetRef, apActionData->pAction);
+                pidle = GetIdleToPlay(apActionData->spRef, apActionData->spTargetRef, apActionData->pAction);
             }
         }
-        if (pIdle) {
-            if (pIdle->data.cFlags & 2) {
-                apActionData->pSequence = pIdle;   // Q14: written through the ActionOutput base, which keeps both stores ahead of the call's argument loads as in the game
+        if (pidle) {
+            if (pidle->data.cFlags & 2) {
+                apActionData->pSequence = pidle;   // Q14: written through the ActionOutput base, which keeps both stores ahead of the call's argument loads as in the game
                 static_cast<ActionOutput*>(apActionData)->uiSequenceIndex = 0;   // Q14: same base as the line above
-                pIdle = GetIdleForSequence(apActionData, apActionData->spRef, apActionData->spTargetRef);
+                pidle = GetIdleForSequence(apActionData, apActionData->spRef, apActionData->spTargetRef);
             }
-            if (pIdle) {
-                BSFixedString& reventName = pIdle->AnimEventName;
+            if (pidle) {
+                BSFixedString& reventName = pidle->AnimEventName;
                 if (reventName == 0) {
-                    pIdle = 0;
+                    pidle = 0;
                 }
                 apActionData->AnimEvent = reventName;
-                apActionData->pAnimObjIdle = pIdle;
+                apActionData->pAnimObjIdle = pidle;
             }
         } else {
             apActionData->pSequence = 0;
@@ -101,5 +101,5 @@ TESIdleForm* TESIdleManager::GetIdleToPlay(BGSActionData* apActionData) {
         }
         TESIdleManager_pCurrentActionData = 0;
     }
-    return pIdle;
+    return pidle;
 }

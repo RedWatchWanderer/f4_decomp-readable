@@ -183,12 +183,12 @@ static inline float ClampLowerFloat(float afValue, float afMin)
 // src: PC_PDB_2019 0x140c5ffc0
 void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Actor* pActor = apLoadGameBuffer->GetActor();
+    Actor* pactor = apLoadGameBuffer->GetActor();
     ActiveEffect::FinishLoadGame(apLoadGameBuffer);
-    pActor->SetAlpha(1.0f);
+    pactor->SetAlpha(1.0f);
 
     ActorValueInfo* pInvisibility = ActorValue::QInstance().pINVISIBILITY;
-    float fInvisibility = pActor->GetActorValue(*pInvisibility) * 0.01f;
+    float fInvisibility = pactor->GetActorValue(*pInvisibility) * 0.01f;
 
     float fRefraction = 0.0f;
     // Q14: clamp inside the condition so the compiler threads the 1.0f branch past the > 0.0f test and places the upper check after the tail jump
@@ -199,7 +199,7 @@ void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         fRefraction = (fMaxRefraction - fMinRefraction) * (1.0f - fInvisibility) + fMinRefraction;
     }
 
-    pActor->SetRefraction(true, fRefraction);
+    pactor->SetRefraction(true, fRefraction);
 }
 }   // namespace ns_InvisibilityEffect_FinishLoadGame
 

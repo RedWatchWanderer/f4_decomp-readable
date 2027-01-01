@@ -915,16 +915,16 @@ unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntri
     if (count == 0) {
         match = lower;
     } else {
-        int upper = count - 1;
-        while (lower <= upper && match == -1) {
-            int middle = lower + ((upper - lower) >> 1);
-            int comparison = arFunctor(arValue, arArray[middle]);
-            if (comparison > 0) {
-                lower = middle + 1;
-            } else if (comparison < 0) {
-                upper = middle - 1;
+        int iback = count - 1;
+        while (lower <= iback && match == -1) {
+            int imid = lower + ((iback - lower) >> 1);
+            int icompareResult = arFunctor(arValue, arArray[imid]);
+            if (icompareResult > 0) {
+                lower = imid + 1;
+            } else if (icompareResult < 0) {
+                iback = imid - 1;
             } else {
-                match = middle;
+                match = imid;
                 arbFoundExact = true;
             }
         }
@@ -1282,17 +1282,17 @@ struct SmartPointer {
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(const SmartPointer& other)
 {
     RefCounted* newObject = other.pPtr;
-    RefCounted* oldObject = pPtr;
-    if (newObject != oldObject)
+    RefCounted* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -1479,10 +1479,10 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(PtrArray* array, uint32_t aiIndex, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(void*));
-    if (inserted)
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(void*));
+    if (bres)
         new (&((void**)array->data)[aiIndex]) (void*)(*aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert
 

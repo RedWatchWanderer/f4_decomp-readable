@@ -237,15 +237,15 @@ RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* 
 {
     MemoryContextScope context(28);
     RenderPassArray* result = 0;
-    GeometryProperty* property = apGeom->property;
+    GeometryProperty* palpha = apGeom->property;
     float fade = pFadeNode->fCurrentFade * pMaterial->alpha;
-    if (!(ulFlags & 0x8002) && !(property && (property->flags & 1)) && fade >= 1.0f) {
+    if (!(ulFlags & 0x8002) && !(palpha && (palpha->flags & 1)) && fade >= 1.0f) {
         uint32_t state = auiRenderMode << 8;
         if (iLastRenderPassState != state) {
             iLastRenderPassState = state;
             BSShaderProperty_RenderPassArray_Clear(&kRenderPassList);
             uint32_t uiutilTechnique = reinterpret_cast<GetTechniqueCall>(vtable[0x1e8 / 8])(this);
-            if (property && property->GetFlag(9)) {
+            if (palpha && palpha->GetFlag(9)) {
                 uiutilTechnique |= 0x80;
             }
             if (auiRenderMode != 0x25 && (ulFlags & 0x4000)) {

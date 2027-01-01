@@ -272,10 +272,10 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           bvaliddialogue = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, true, greeting, false);
           Actor_DispelAlteredStates(self, EffectArchetypes::ARCHETYPE_NONE);
         } else {
-          TESTopicInfo *last = AIProcess_GetLastGreeting(self->pCurrentProcess);
+          TESTopicInfo *plastgreeting = AIProcess_GetLastGreeting(self->pCurrentProcess);
           greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
           AIProcess_SetAwarePlayerTimer(pPlayer_2->pCurrentProcess, fAICommentWaitingForPlayerInput_uValue_str);
-          bvaliddialogue = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, false, last, true);
+          bvaliddialogue = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, false, plastgreeting, true);
         }
       }
       if (abFlag && bvaliddialogue) {
@@ -328,9 +328,9 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
         } else
           AIProcess_CheckforNewPackage(self->pCurrentProcess, self, true);
         if (!Methods(self).IsTalking(self)) {
-          BGSScene *scene = Methods(self).GetCurrentScene(self);
-          if (scene && (static_cast<unsigned char>(scene->m_uFlags >> 2) & 1))
-            BGSScene_EvaluateOutsideActorAction(scene, self, ACTOR_ACTION_PLAYER_DIALOGUE, true);
+          BGSScene *pscene = Methods(self).GetCurrentScene(self);
+          if (pscene && (static_cast<unsigned char>(pscene->m_uFlags >> 2) & 1))
+            BGSScene_EvaluateOutsideActorAction(pscene, self, ACTOR_ACTION_PLAYER_DIALOGUE, true);
         }
       }
       handled = true;

@@ -146,10 +146,10 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm)
     CreateLoadFormData(lfb, apForm);
     TESObjectREFR* pref = apForm->IsReference();
     if (pref) {
-        Actor* actor = pref->cFormType == ACHR_ID ? static_cast<Actor*>(pref) : 0;
-        if (actor) {
-            if (actor->GetCharController())
-                actor->GetCurrentProcess()->LoadCharController(&lfb);
+        Actor* pmob = pref->cFormType == ACHR_ID ? static_cast<Actor*>(pref) : 0;
+        if (pmob) {
+            if (pmob->GetCharController())
+                pmob->GetCurrentProcess()->LoadCharController(&lfb);
             else
                 SaveGameWarning("Mobile Object '%s' %08X with queued char controller does not have one to load", apForm->GetFormEditorID(), apForm->GetFormID());
         } else {

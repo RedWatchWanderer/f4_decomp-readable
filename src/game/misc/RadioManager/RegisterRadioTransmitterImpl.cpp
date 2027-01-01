@@ -754,7 +754,7 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
             return;
     }
 
-    const float ffrequency = radioData.fRadioStation;
+    const float fnewTransFreq = radioData.fRadioStation;
     TransmitterData* pnewTransData = 0;
     TransmitterMap_2.GetAt(hnewTransRef, pnewTransData);
     if (pnewTransData) {
@@ -766,7 +766,7 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
     } else {
         pnewTransData = TransmitterDataCache.StaticObjectCache_TransmitterData_64_Acquire();
         pnewTransData->hRef = hnewTransRef;
-        pnewTransData->fFreq = ffrequency;
+        pnewTransData->fFreq = fnewTransFreq;
         TransmitterMap_2.SetAtTransmitter(hnewTransRef, pnewTransData);
     }
     pnewTransData->hRepeaterSource = hrepeatRef;
@@ -789,7 +789,7 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
     }
 
     if (aUpdateReceivers) {
-        ReceiverUpdateFunctor kUpdate = { hnewTransRef, &radioData, hrepeatRef, ffrequency };
+        ReceiverUpdateFunctor kUpdate = { hnewTransRef, &radioData, hrepeatRef, fnewTransFreq };
         ReceiverMap_2.ForEach(kUpdate, apTransmitterToRepeat);
     }
 }

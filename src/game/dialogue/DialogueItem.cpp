@@ -137,7 +137,7 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
         apThis->pQuest = apQuest;
         lResponseList.pHead = 0;
         TESTopicInfo_CloneResponseList(apInfo, &lResponseList);
-        Object3* cur = (Object3*)lResponseList.pHead;
+        Object3* presponse = (Object3*)lResponseList.pHead;
         if (lResponseList.pHead != 0)
         {
             do
@@ -150,7 +150,7 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
                 void* tESTopic;
                 if (result5 != 0)
                 {
-                    tESTopic = DialogueResponse_ctor_TESTopic(result5, apThis->pTopic, apInfo, apSpeaker, cur, apQuest);
+                    tESTopic = DialogueResponse_ctor_TESTopic(result5, apThis->pTopic, apInfo, apSpeaker, presponse, apQuest);
                 }
                 else
                 {
@@ -170,8 +170,8 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
                         *slot = tESTopic;
                     }
                 }
-                cur = (Object3*)cur->m8;
-            } while (cur != 0);
+                presponse = (Object3*)presponse->m8;
+            } while (presponse != 0);
         }
         if (apThis->lResponses_iSize != 0)
         {
@@ -654,9 +654,9 @@ public:
 void DialogueItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     const BSTArray<DialogueResponse*>* responses = &lResponses;
-    const uint32_t count = responses ? lResponses.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(count);
-    for (uint32_t i = 0; i < count; ++i)
+    const uint32_t saveGameArrayCount = responses ? lResponses.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         (*responses)[i]->SaveGame(apSaveGameBuffer);
     int16_t scurrentResponse = CurrentResponse < lResponses.size ? (int16_t)CurrentResponse : -1;
     apSaveGameBuffer->Write(scurrentResponse);
@@ -1128,15 +1128,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add
 
@@ -1193,24 +1193,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize
 

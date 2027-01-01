@@ -426,7 +426,7 @@ void BSTaskJobber::Flush()
     if (GetJobListAvailable()) {
         kListProtect.Lock();
         Task *ptask = pYieldingTaskHead;
-        Task **ppOldTail = ppYieldingTaskTail;
+        Task **ppoldTail = ppYieldingTaskTail;
         ppYieldingTaskTail = &pYieldingTaskHead;
         pYieldingTaskHead = 0;
         kListProtect.Unlock();
@@ -451,7 +451,7 @@ void BSTaskJobber::Flush()
             if (!bAdded) {
                 BSNonReentrantAutoLock kLock(kListProtect);
                 *ppYieldingTaskTail = ptask;
-                ppYieldingTaskTail = ppOldTail;
+                ppYieldingTaskTail = ppoldTail;
             }
             SubmitJobList();
         }

@@ -543,7 +543,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
             unsigned int uiindex = 0;
             if (pitem) {
                 ScopedHUDInventoryChangeMessageHelper scopedHUDMessageHelper(arData.pObject);
-                bool bunequip = false;
+                bool bremovingEquipped = false;
                 int icount = BGSInventoryItem_SumStackCounts(pitem);
                 arData.iNumber = arData.iNumber < icount ? arData.iNumber : icount;
                 while (arData.iNumber > 0) {
@@ -567,8 +567,8 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                     AddChange(0x20);
                     if (arData.pOtherContainer)
                         arData.pOtherContainer->AddChange(0x20);
-                    bunequip |= pstack->IsEquipped();
-                    if (bunequip && bremoveEntireStack) {
+                    bremovingEquipped |= pstack->IsEquipped();
+                    if (bremovingEquipped && bremoveEntireStack) {
                         bool bonlyStack = true;
                         IsOnlyEquippedStack onlyFunctor(pstack, bonlyStack);
                         pitem->ForEachStack(onlyFunctor);
@@ -579,7 +579,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                                     BGSObjectInstance instance(arData.pObject, 0);
                                     ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pactor, instance, pstack->uiCount, 0, uistackID, false, false, true, false, 0);
                                 }
-                                bunequip = false;
+                                bremovingEquipped = false;
                                 uistackID = 0;
                                 FindCompatibleStackID findFunctor(pstack, uistackID);
                                 pitem->ForEachStack(findFunctor);

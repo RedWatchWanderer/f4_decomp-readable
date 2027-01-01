@@ -489,13 +489,13 @@ float CombatBehaviorContextCover::CalculateSuppressiveFireScore(const CombatSupp
     if (spCoverLocation && spCoverLocation->Flags.IsSet(13)) {
         CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
         CombatState* pState = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState;
-        float suppressorScore = arRequest.CalculateSuppressorScore(spattacker, pState->GetTargetLocation());
-        if (suppressorScore > 0.0f) {
+        float fbaseScore = arRequest.CalculateSuppressorScore(spattacker, pState->GetTargetLocation());
+        if (fbaseScore > 0.0f) {
             ActorStance stance = spattacker->GetFullStance();
             if (CombatCoverUtilities::CheckCoverAngle(spCoverLocation->CoverEdge, spCoverLocation->AttackLocation,
                     arRequest.ThreatLocation, stance.GetStance() >= 4, !stance.bMirrored, 0.0f)
                     && CheckCoverLocation(spCoverLocation)) {
-                score = (spSuppressiveFireBehavior ? fCombatCoverSuppressiveFireSuppressingScoreMult.uValue.f : 1.0f) * suppressorScore;
+                score = (spSuppressiveFireBehavior ? fCombatCoverSuppressiveFireSuppressingScoreMult.uValue.f : 1.0f) * fbaseScore;
             }
         }
     }
@@ -3560,9 +3560,9 @@ void CombatBehaviorChangeCoverDirection::Enter() {
   CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
   CombatBehaviorContextCover *context = GetContext();
   NiPoint3 targetLocation = {NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z};
-  unsigned stance = (attacker->movementFlags >> 11) & 7;
+  unsigned estance = (attacker->movementFlags >> 11) & 7;
   bool changed = false;
-  if (stance >= 2 && stance <= 3 && context->spCoverLocation &&
+  if (estance >= 2 && estance <= 3 && context->spCoverLocation &&
       thread->pController->GetCombatController()
           ->GetState()
           ->GetTargetLastSuspectedLocation(targetLocation)) {
@@ -3577,11 +3577,11 @@ void CombatBehaviorChangeCoverDirection::Enter() {
       CombatAimController *paimController =
           CombatBehaviorController_pCurrentThread->pController->pCombatController->pActiveAimController;
       if (paimController && paimController->canChange()) {
-        CoverStance next = {static_cast<unsigned char>(stance), true,
+        CoverStance next = {static_cast<unsigned char>(estance), true,
                             !bcurrentDirection};
         if (paimController->methods->change(paimController, next,
                                  context->spCoverLocation->AttackLocation)) {
-          CombatBehaviorContextCover_ChangeCoverStance(CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover(this), stance, !bcurrentDirection);
+          CombatBehaviorContextCover_ChangeCoverStance(CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover(this), estance, !bcurrentDirection);
           WaitTimer.start(fCombatCoverChangeDirectionWaitTime_uValue_str);
           changed = true;
         }
@@ -4844,9 +4844,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];
@@ -5105,15 +5105,15 @@ bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& p
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindFlankCover(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
-    bool result;
+    bool bret;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindFlankCover()) {
         CountedPointer local(aspRequest);
-        result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
+        bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
-        result = false;
+        bret = false;
     }
     aspRetSolution.Release();
-    return result;
+    return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindFlankCover
 

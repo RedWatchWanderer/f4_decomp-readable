@@ -77,11 +77,11 @@ struct SmallElementArray
 
 void SmallElementArray::BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1)
 {
-	Element38* element = &data()[aiStartIndex];
+	Element38* ploc = &data()[aiStartIndex];
 	for (uint32_t i = 0; i < aiCount; ++i) {
-		if (element)
-			BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(element, aP0, aP1);
-		++element;
+		if (ploc)
+			BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(ploc, aP0, aP1);
+		++ploc;
 	}
 }
 }   // namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
@@ -221,7 +221,7 @@ void BSPathingSolution_dtor(void* apThis); // BSPathingSolution::~BSPathingSolut
 // AutoRegisterPathBuilderFactory<PathingRequestFlee,PathBuilderFlee::PathBuilderFleePath>::BuildPath  // src: PDB 1.10.155
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee(void* apThis, BSTSmartPointer_BSPathingRequest* aspRequest, BSTSmartPointer_BSPathingSolution* aspRetSolution)
 {
-	bool bResult;
+	bool bret;
 	BSPathingRequest* pRequest = aspRequest->pPtr;
 	if (pRequest != 0)
 	{
@@ -235,7 +235,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee(void* apThis, B
 			{
 				_InterlockedIncrement(&pReq->uiRefCount);
 			}
-			bResult = PathBuilderFlee_BuildFleePath(&spreq, aspRetSolution);
+			bret = PathBuilderFlee_BuildFleePath(&spreq, aspRetSolution);
 			PathingRequestFlee* pLocal = spreq.pPtr;
 			if (pLocal != 0)
 			{
@@ -247,7 +247,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee(void* apThis, B
 			goto release_solution;
 		}
 	}
-	bResult = false;
+	bret = false;
 
 release_solution:
 	{
@@ -265,7 +265,7 @@ release_solution:
 			}
 		}
 	}
-	return bResult;
+	return bret;
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee
 

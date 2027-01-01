@@ -612,11 +612,11 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
     CombatTargetPtr sptarget(GetTarget());
 
     unsigned int iBits = hTarget.iBits;
-    bool bTargetObstructed;
+    bool bresult;
     if (iBits == 0 ||
         (pCombatController != nullptr && pCombatController->hTarget.iBits == iBits))
     {
-        bTargetObstructed = pCombatController->pCombatState->bTargetObstructed;
+        bresult = pCombatController->pCombatState->bTargetObstructed;
     }
     else
     {
@@ -661,9 +661,9 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
         }
 
         if (current != nullptr && sptarget.pObject != nullptr && sptarget.pActor != nullptr)
-            bTargetObstructed = !Actor_Request360LOS(current, sptarget.pActor, DETECTION_PRIORITY_NORMAL);
+            bresult = !Actor_Request360LOS(current, sptarget.pActor, DETECTION_PRIORITY_NORMAL);
         else
-            bTargetObstructed = false;
+            bresult = false;
 
         if (heldActor != nullptr)
         {
@@ -679,7 +679,7 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
-    return bTargetObstructed;
+    return bresult;
 }
 }   // namespace ns_CombatAimController_IsTargetObstructed
 
@@ -8797,24 +8797,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_SetSize_CombatProjectileDebugData(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_CombatProjectileDebugData
 
@@ -8835,24 +8835,24 @@ struct BSTTupleNiPoint3NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSTTupleNiPoint3NiPoint3Array::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_SetSize
 

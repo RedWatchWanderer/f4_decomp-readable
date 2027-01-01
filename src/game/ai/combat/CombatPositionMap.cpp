@@ -383,7 +383,7 @@ public:
 
 void CombatPositionMap::ReservePosition(Actor* apActor, NiPoint3 const& arLocation, CombatPositionMap::POSITION aePosition)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
     BSPointerHandle<Actor> hactor = apActor->GetActorHandle();
     float radius = apActor->GetRadius();
 
@@ -1348,29 +1348,29 @@ bool ScatterTable::BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(B
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* previous = 0;
             do {
-                if (entry->key.First == arKey.First && entry->key.Second == arKey.Second) {
+                if (pentry->key.First == arKey.First && pentry->key.Second == arKey.Second) {
                     BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* end = sentinel;
                     removed = true;
-                    if (entry->pNext == end) {
+                    if (pentry->pNext == end) {
                         if (previous)
                             previous->pNext = end;
-                        entry->pNext = 0;
+                        pentry->pNext = 0;
                     } else {
-                        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* next = entry->pNext;
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition), next, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition));
-                        next->pNext = 0;
+                        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pfree = pentry->pNext;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition), pfree, sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -2725,19 +2725,19 @@ void BSTScatterTableBase_Rehash_CombatPositionMap(Table_BSTScatterTableBase_Reha
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

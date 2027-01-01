@@ -130,24 +130,24 @@ BSGraphics::VertexBuffer* BSGraphics::Renderer::CreateVertexBuffer(uint32_t& rui
 // src: PC_PDB_2019 0x141d0f850
 BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(const BSScrapArray<TriShape*>& apTriShapes)
 {
-    uint32_t uiCount = apTriShapes.GetSize();
-    if (uiCount == 0)
+    uint32_t count = apTriShapes.GetSize();
+    if (count == 0)
         return 0;
-    if (uiCount == 1) {
+    if (count == 1) {
         ++apTriShapes[0]->uiRefCount;
         return apTriShapes[0];
     }
 
     const uint64_t uiColorFlags = 0x802000000000000ull;
     bool bAddColors = false;
-    for (uint32_t i = 0; i < uiCount && !bAddColors; ++i) {
+    for (uint32_t i = 0; i < count && !bAddColors; ++i) {
         if (apTriShapes[i]->uiVertexDesc & uiColorFlags)
             bAddColors = true;
     }
 
     uint32_t uitotalVBSize = 0;
     uint32_t uiTotalIBSize = 0;
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    for (uint32_t i = 0; i < count; ++i) {
         TriShape* pShape = apTriShapes[i];
         uint64_t uiDesc = pShape->uiVertexDesc;
         uint32_t uiStride = (uint32_t)((uiDesc << 2) & 0x3c);
@@ -165,17 +165,17 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(const BSScrapArray<Tr
     uint32_t uiVBSize = uitotalVBSize;
     uint8_t* pVertices = (uint8_t*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiVBSize, 8);
     uint8_t* pDest = pVertices;
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    for (uint32_t i = 0; i < count; ++i) {
         TriShape* pShape = apTriShapes[i];
         uint64_t uiDesc = pShape->uiVertexDesc;
         uint32_t uiStride = (uint32_t)((uiDesc << 2) & 0x3c);
         bool bPad = bAddColors && !(uiDesc & uiColorFlags);
         uint32_t uiNumVerts = pShape->pVB->uiDataSize / uiStride;
-        uint8_t* pSrc = (uint8_t*)pShape->pVB->pData;
+        uint8_t* psrc = (uint8_t*)pShape->pVB->pData;
         for (uint32_t j = 0; j < uiNumVerts; ++j) {
-            memcpy_s(pDest, uiVBSize, pSrc, uiStride);
+            memcpy_s(pDest, uiVBSize, psrc, uiStride);
             pDest += uiStride;
-            pSrc += uiStride;
+            psrc += uiStride;
             if (bPad) {
                 *(uint32_t*)pDest = 0xffffffff;
                 pDest += 4;
@@ -188,14 +188,14 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(const BSScrapArray<Tr
     uint32_t uiBaseVertex = 0;
     uint32_t uiNumIndices = 0;
     uint32_t* pIndices = (uint32_t*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiTotalIBSize * 2, 8);
-    uint32_t* pIndexDest = pIndices;
-    for (uint32_t i = 0; i < uiCount; ++i) {
+    uint32_t* pcurindices = pIndices;
+    for (uint32_t i = 0; i < count; ++i) {
         TriShape* pShape = apTriShapes[i];
         uint32_t uiStride = (uint32_t)((pShape->uiVertexDesc << 2) & 0x3c);
         uint32_t uiShapeIndices = pShape->pIB->uiDataSize >> 1;
-        uint16_t* pSrc = (uint16_t*)pShape->pIB->pData;
+        uint16_t* psrcIndices = (uint16_t*)pShape->pIB->pData;
         for (uint32_t j = 0; j < uiShapeIndices; ++j)
-            *pIndexDest++ = *pSrc++ + uiBaseVertex;
+            *pcurindices++ = *psrcIndices++ + uiBaseVertex;
         uiNumIndices += uiShapeIndices;
         uiBaseVertex += pShape->pVB->uiDataSize / uiStride;
     }

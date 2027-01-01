@@ -135,30 +135,30 @@ bool BSAnimationGraphManager::SetTargets(const BSScrapArray<NiAVObject*>& arNode
     if (spGraphA.GetSize() == arNodeToAnimateA.GetSize())
     {
         success = true;
-        uint32_t index = 0;
+        uint32_t ui = 0;
         if (arNodeToAnimateA.GetSize() != 0)
         {
             do
             {
-                if (arNodeToAnimateA[index] && spGraphA[index])
+                if (arNodeToAnimateA[ui] && spGraphA[ui])
                 {
-                    NiAVObject* currentTarget = spGraphA[index]->GetTargetImpl();
-                    if (currentTarget && currentTarget != arNodeToAnimateA[index])
+                    NiAVObject* currentTarget = spGraphA[ui]->GetTargetImpl();
+                    if (currentTarget && currentTarget != arNodeToAnimateA[ui])
                     {
                         success = false;
                     }
                     else
                     {
                         NiAVObject* const* nodes = arNodeToAnimateA.Data();
-                        spGraphA[index]->SetTargetImpl(*nodes[index], abMapBonesC);
+                        spGraphA[ui]->SetTargetImpl(*nodes[ui], abMapBonesC);
                     }
                 }
                 else
                 {
                     success = false;
                 }
-                ++index;
-            } while (index < arNodeToAnimateA.GetSize());
+                ++ui;
+            } while (ui < arNodeToAnimateA.GetSize());
         }
     }
     return success;
@@ -613,10 +613,10 @@ uint8_t __fastcall LocalTarget(BSAnimationGraphManager* self, IAnimationStreamWr
     LockGuard guard(&self->slUpdateLock);
     uint32_t sz = self->spGraphA_iSize;
     s->v60(&sz);
-    for (uint32_t i = 0; i < self->spGraphA_iSize; ++i) {
-        uint64_t val = BSFixedString_QString(BShkbAnimationGraph_GetGraphTypeImpl(self->at(i)));
+    for (uint32_t uigraph = 0; uigraph < self->spGraphA_iSize; ++uigraph) {
+        uint64_t val = BSFixedString_QString(BShkbAnimationGraph_GetGraphTypeImpl(self->at(uigraph)));
         s->v70(&val);
-        if (BShkbAnimationGraph_SaveImpl(self->at(i), s, abSaveClipInfo) && breturnVal) {
+        if (BShkbAnimationGraph_SaveImpl(self->at(uigraph), s, abSaveClipInfo) && breturnVal) {
             breturnVal = 1;
         } else {
             breturnVal = 0;
@@ -790,10 +790,10 @@ bool BSAnimationGraphManager::Load(IAnimationStreamRead& arReadFrom)
     arReadFrom.ReadUInt(uinumGraphToLoad);
     BSAutoLock<BSSpinLock> kLock(slUpdateLock);
     for (unsigned int i = 0; i < uinumGraphToLoad; ++i) {
-        const bool bSameGraphs = uinumGraphToLoad == spGraphA.uiSize;
+        const bool bshouldLoadGraph = uinumGraphToLoad == spGraphA.uiSize;
         BSFixedString graphType;
         arReadFrom.ReadString(graphType);
-        if (bSameGraphs && graphType == spGraphA[i]->BShkbAnimationGraph_GetGraphTypeImpl()) {
+        if (bshouldLoadGraph && graphType == spGraphA[i]->BShkbAnimationGraph_GetGraphTypeImpl()) {
             if (spGraphA[i]->LoadImpl(arReadFrom) && bResult)
                 bResult = true;
             else
@@ -891,8 +891,8 @@ struct LockGuard {
 bool __fastcall TargetFunc(BSAnimationGraphManager* self) {
     bool ok = true;
     LockGuard guard(&self->slUpdateLock);
-    for (uint32_t i = 0; i < self->spGraphA.iSize; ++i) {
-        ok = self->spGraphA[i].ptr && self->spGraphA[i].ptr->DeactivateImpl(0) && ok;
+    for (uint32_t uigraph = 0; uigraph < self->spGraphA.iSize; ++uigraph) {
+        ok = self->spGraphA[uigraph].ptr && self->spGraphA[uigraph].ptr->DeactivateImpl(0) && ok;
     }
     if (self->uiActiveGraph < self->spGraphA.iSize) {
         self->cache_88.SetAnimationGraph(self->spGraphA[self->uiActiveGraph]);
@@ -1113,7 +1113,7 @@ template <>
 bool BSAnimationGraphManager::AddDependentManagerHelper<BSScrapArrayAllocator>(
     const ManagerPtr& aspGraphManager, bool abLinkChannelsC,
     const BSTArray<ChannelPtr, BSScrapArrayAllocator>& arChannelsToLink) {
-    BSAutoLock<BSSpinLock> dependentLock(slDependentManagerLock);
+    BSAutoLock<BSSpinLock> autoDependentManagerLock(slDependentManagerLock);
     BSTArray<DependentManagerSmartPtr>& subManagers = spSubManagersA;
     const uint32_t count = subManagers.size;
     const uint32_t notFound = uint32_t(-1);
@@ -1123,16 +1123,16 @@ bool BSAnimationGraphManager::AddDependentManagerHelper<BSScrapArrayAllocator>(
             foundIndex = index;
     }
 
-    bool found = foundIndex != notFound;
-    if (aspGraphManager.pPtr && !found) {
+    bool breturnVal = foundIndex != notFound;
+    if (aspGraphManager.pPtr && !breturnVal) {
         subManagers.Add(aspGraphManager, abLinkChannelsC);
         if (abLinkChannelsC) {
             BSAutoLock<BSSpinLock> updateLock(aspGraphManager.pPtr->slUpdateLock);
             aspGraphManager.pPtr->RegisterChannelsHelper(arChannelsToLink, &aspGraphManager.pPtr->spBumpedChannelA);
         }
-        found = true;
+        breturnVal = true;
     }
-    return found;
+    return breturnVal;
 }
 }   // namespace ns_BSAnimationGraphManager_AddDependentManagerHelper_BSScrapArrayAllocator
 

@@ -593,9 +593,9 @@ public:
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
     BSTFormArray& forms = formArrays[aeType];
-    for (TESForm* form : forms) {
-        if (form) {
-            TESWaterForm_TryReleaseWaterMaterial(form);
+    for (TESForm* pform : forms) {
+        if (pform) {
+            TESWaterForm_TryReleaseWaterMaterial(pform);
         }
     }
 }
@@ -648,11 +648,11 @@ void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -661,12 +661,12 @@ void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -840,11 +840,11 @@ void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -853,12 +853,12 @@ void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -914,11 +914,11 @@ void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(BSResource_EntryBucketQ
         index = ring->uiStep;
     } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -927,12 +927,12 @@ void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        bool found = TakeHead(slot, node);
-        if (found && slot->pHead == 0) {
-            slot->ppTail = &slot->pHead;
+        bool found = TakeHead(bucket, node);
+        if (found && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
         if (!found) {
             return;
         }
@@ -976,11 +976,11 @@ void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(BSResource_EntryBucketQ
     } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
     BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -989,20 +989,20 @@ void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(BSResource_EntryBucketQ
             }
         }
         _mm_mfence();
-        BSResource_Entry* first = slot->pHead;
+        BSResource_Entry* first = bucket->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->pHead = first->pNext;
+            bucket->pHead = first->pNext;
             first->pNext = 0;
             found = true;
-            if (!slot->pHead)
-                slot->ppTail = &slot->pHead;
+            if (!bucket->pHead)
+                bucket->ppTail = &bucket->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->Lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(aFunctor->__this, node, index);

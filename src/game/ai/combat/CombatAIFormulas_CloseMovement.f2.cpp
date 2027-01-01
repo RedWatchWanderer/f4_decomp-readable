@@ -38,8 +38,8 @@ extern const float DEG_1_CombatAIFormulas_CloseMovement;
 // src: PC_PDB_2019 0x14123c2e0
 float CombatAIFormulas::CalcCircleAngle(Actor* apActor, Actor* apTarget)
 {
-    TESCombatStyle* pCombatStyle = apActor->GetCombatStyle();
-    float fRandomLimit = LerpByFactor(pCombatStyle->CloseRangeData_fCircleMult, fCombatCircleAngleMin_uValue_str, fCombatCircleAngleMax_uValue_str);
+    TESCombatStyle* pcombatStyle = apActor->GetCombatStyle();
+    float fRandomLimit = LerpByFactor(pcombatStyle->CloseRangeData_fCircleMult, fCombatCircleAngleMin_uValue_str, fCombatCircleAngleMax_uValue_str);
     float fRandomAngle = BSRandom::Float(fCombatCircleAngleMin_uValue_str, fRandomLimit);
     if (apTarget && apTarget == TESObjectREFR_pPlayerRefr)
         fRandomAngle *= fCombatCircleAnglePlayerMult_uValue_str;

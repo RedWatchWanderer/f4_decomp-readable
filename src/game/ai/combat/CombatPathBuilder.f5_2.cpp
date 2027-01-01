@@ -143,19 +143,19 @@ protected:
 };
 // src: PC_PDB_2019 0x1411e46b0
 bool CombatPathBuilder::ConstructPath(const CombatNavmeshSearch *apSearch) {
-    bool success = true;
+    bool bresult = true;
     NodeArray pathNodeArray(apSearch->NodeArray);
     LinkArray pathLinkArray(apSearch->LinkArray);
     if (!apSearch->WaypointArray.size) {
-        success = CombatPathBuilderUtilities::SmoothPath(this, pathNodeArray, pathNodeArray, pathLinkArray);
+        bresult = CombatPathBuilderUtilities::SmoothPath(this, pathNodeArray, pathNodeArray, pathLinkArray);
     } else {
         const SearchNodes &breakpoints = apSearch->WaypointArray;
         unsigned start = 0;
-        for (unsigned i = 0; i < breakpoints.size + 1 && success; ++i) {
+        for (unsigned i = 0; i < breakpoints.size + 1 && bresult; ++i) {
             unsigned end = i < breakpoints.size ? Find_CombatNavmeshSearchNode(apSearch->NodeArray, At(breakpoints, i), 0, EqualNode())
                                                 : apSearch->NodeArray.size - 1;
-            success = CombatPathBuilderUtilities::SmoothPath(this, pathNodeArray, pathLinkArray, start, end);
-            if (success && i < breakpoints.size) {
+            bresult = CombatPathBuilderUtilities::SmoothPath(this, pathNodeArray, pathLinkArray, start, end);
+            if (bresult && i < breakpoints.size) {
                 if (!At(apSearch->LinkArray, end).mesh) {
                     BSPathingNode_SetActionAtNode(spSolution->back(), new CombatPathMovementMessageEvent<CombatPathTeleportEvent>);
                     BSPathingSolution *solution = spSolution;
@@ -188,7 +188,7 @@ bool CombatPathBuilder::ConstructPath(const CombatNavmeshSearch *apSearch) {
             start = end;
         }
     }
-    return success;
+    return bresult;
 }
 }   // namespace ns_CombatPathBuilder_ConstructPath
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

@@ -412,11 +412,11 @@ public:
 // src: PC_PDB_2019 0x140139950
 void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    BGSDestructibleObjectForm* pCopy = dynamic_cast<BGSDestructibleObjectForm*>(apCopyFC);
-    if (pCopy == nullptr)
+    BGSDestructibleObjectForm* pcopy = dynamic_cast<BGSDestructibleObjectForm*>(apCopyFC);
+    if (pcopy == nullptr)
         return;
 
-    DestructibleObjectData* pCopyData = pCopy->pData;
+    DestructibleObjectData* pCopyData = pcopy->pData;
     if (pCopyData != nullptr)
     {
         if (this->pData == nullptr)
@@ -730,14 +730,14 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
         return;
 
     unsigned char cnewStagesCount = count - 1;
-    DestructibleObjectStage** ppNewStages = this->AllocateStages(cnewStagesCount);
+    DestructibleObjectStage** pnewStages = this->AllocateStages(cnewStagesCount);
 
-    unsigned int uiDest = 0;
+    unsigned int uicurrentStage = 0;
     for (unsigned int i = 0; i < this->pData->cNumStages; ++i)
     {
         if (i != aiIndex)
         {
-            ppNewStages[uiDest++] = this->pData->pStagesArray[i];
+            pnewStages[uicurrentStage++] = this->pData->pStagesArray[i];
         }
         else
         {
@@ -755,7 +755,7 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
     DestructibleObjectStage** ppOldStages = this->pData->pStagesArray;
     MemoryManager::GetSingleton()->Deallocate(ppOldStages, false);
     this->pData->cNumStages = cnewStagesCount;
-    this->pData->pStagesArray = ppNewStages;
+    this->pData->pStagesArray = pnewStages;
 }
 }   // namespace ns_BGSDestructibleObjectForm_RemoveStage
 
@@ -799,34 +799,34 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 
 // src: PC_PDB_2019 0x14013a360
 void* LocalFn(Form* f) {
-    void* res = 0;
+    void* pdestruct = 0;
     if (f) {
         switch (f->formType) {
         case 0x21:
-            res = (char*)f + 0x140;
+            pdestruct = (char*)f + 0x140;
             break;
         case 0x30:
-            res = (char*)f + 0x158;
+            pdestruct = (char*)f + 0x158;
             break;
         case 0x1f:
         case 0x2b:
-            res = (char*)f + 0xe0;
+            pdestruct = (char*)f + 0xe0;
             break;
         case 0x23:
         case 0x26:
         case 0x2f:
         case 0x8f:
-            res = (char*)f + 0xe8;
+            pdestruct = (char*)f + 0xe8;
             break;
         case 0x1e:
-            res = (char*)f + 0x100;
+            pdestruct = (char*)f + 0x100;
             break;
         case 0x1d:
-            res = (char*)f + 0xa0;
+            pdestruct = (char*)f + 0xa0;
             break;
         case 0x22:
         case 0x2c:
-            res = (char*)f + 0xf0;
+            pdestruct = (char*)f + 0xf0;
             break;
         case 0x1b:
         case 0x1c:
@@ -834,19 +834,19 @@ void* LocalFn(Form* f) {
         case 0x29:
         case 0x2a:
         case 0x37:
-            res = (char*)f + 0xb8;
+            pdestruct = (char*)f + 0xb8;
             break;
         case 0x33:
-            res = (char*)f + 0xb0;
+            pdestruct = (char*)f + 0xb0;
             break;
         case 0x2d:
-            res = (char*)f + 0x138;
+            pdestruct = (char*)f + 0x138;
             break;
         default:
             break;
         }
     }
-    return res;
+    return pdestruct;
 }
 
 // @f4 0x14013a4c0  shared/formcomponents/BGSDestructibleObjectForm.cpp:348
@@ -2079,10 +2079,10 @@ uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(PointerArray* arr
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode
 
@@ -2100,10 +2100,10 @@ uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(PointerArray* a
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage
 
@@ -2121,10 +2121,10 @@ uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(PointerArray* ar
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
-    if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(aP0);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (iindex != uint32_t(-1))
+        new (static_cast<void**>(array->data) + iindex) void*(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode
 
@@ -2262,26 +2262,26 @@ int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Context* context, No
 int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(visitor, pcolObj);
+            econtrol = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160
 
@@ -2768,11 +2768,11 @@ struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(NiNode*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiNode**>(data)[index]) NiNode*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(NiNode*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiNode**>(data)[iindex]) NiNode*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add
 
@@ -3002,21 +3002,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2
 

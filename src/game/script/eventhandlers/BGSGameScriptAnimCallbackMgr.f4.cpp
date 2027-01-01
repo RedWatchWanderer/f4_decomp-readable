@@ -238,8 +238,8 @@ private:
 // src: PC_PDB_2019 0x1412c8c60
 bool LatentAnimationCallback::Save(BSStorage& arkStorage) const
 {
-    const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
-    if (pVM.get() != vm.get()) {
+    const GameVM::VMPtr pglobalVM = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
+    if (pVM.get() != pglobalVM.get()) {
         return false;
     }
 
@@ -642,7 +642,7 @@ BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> BSCore_CreateThr
 // src: PC_PDB_2019 0x1412c8f90
 void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
 {
-    BSTSmartPointer<BSScript::IVirtualMachine> spVM(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
+    BSTSmartPointer<BSScript::IVirtualMachine> pvm(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
     TESForm* pform = TESForm::GetFormByNumericID(uiSenderFormID);
     if (pform)
     {
@@ -650,9 +650,9 @@ void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
         if (pRef)
         {
             AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
-            AnimationEventArguments kArgs = { pRef, sEventName, spVM.get() };
+            AnimationEventArguments kArgs = { pRef, sEventName, pvm.get() };
             BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> kFunctor = BSCore_CreateThreadScrapFunction_AnimationEventArguments(kArgs);
-            spVM->DispatchMethodCall(pTargetObj, sOnAnimationEventUnregisteredC, kFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            pvm->DispatchMethodCall(pTargetObj, sOnAnimationEventUnregisteredC, kFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
         }
     }
 }
@@ -821,9 +821,9 @@ private:
 bool AnimationEventCallback::Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage,
     bool& arValidObject)
 {
-    bool readSucceeded;
-    const uint64_t id = aStorage.ReadValue<uint64_t>(readSucceeded);
-    if (readSucceeded && !aSaveLoadInterface.GetObjectBySaveHandle(id, pTargetObj)) {
+    bool retVal;
+    const uint64_t id = aStorage.ReadValue<uint64_t>(retVal);
+    if (retVal && !aSaveLoadInterface.GetObjectBySaveHandle(id, pTargetObj)) {
         arValidObject = false;
         char errorBuffer[1024];
         FormatTextBuffer(errorBuffer, sizeof(errorBuffer), "Object with save ID 0x%016I64X is missing, discarding animation event registration", id);
@@ -831,7 +831,7 @@ bool AnimationEventCallback::Load(const BSScript::IVMSaveLoadInterface& aSaveLoa
         const BSScript::Internal::CachedErrorMessageImpl<char*> error(errorBuffer);
         vm->PostCachedErrorToLogger(error, BSScript::ErrorLogger::kError);
     }
-    return readSucceeded;
+    return retVal;
 }
 }
 }
@@ -1478,7 +1478,7 @@ bool GameScript::Internal::CallbackList::Load(BSScript::IVMSaveLoadInterface con
         bResult = false;
 
     BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> splatentCallback;
-    for (unsigned int i = 0; i < uiCount; ++i) {
+    for (unsigned int curCallback = 0; curCallback < uiCount; ++curCallback) {
         if (!bResult)
             break;
         splatentCallback = new LatentAnimationCallback();
@@ -1490,7 +1490,7 @@ bool GameScript::Internal::CallbackList::Load(BSScript::IVMSaveLoadInterface con
     bResult = bResult && ReadValue(aStorage, uiCount);
 
     BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount> speventCallback;
-    for (unsigned int j = 0; j < uiCount; ++j) {
+    for (unsigned int curCallback = 0; curCallback < uiCount; ++curCallback) {
         if (!bResult)
             break;
         bool validObject = true;
@@ -3813,16 +3813,16 @@ bool GameScript::AnimCallbackMgr::SaveGame(const BSScript::IVMSaveLoadInterface&
 {
     BSAutoLock<BSSpinLock> kAutoLock(kWaitingObjectsLock);
     uint32_t uiCount = kEvents.Size();
-    bool bResult = arkStorage.SaveData(uiCount) == BSStorageDefs::kSuccess;
-    if (bResult) {
+    bool bretVal = arkStorage.SaveData(uiCount) == BSStorageDefs::kSuccess;
+    if (bretVal) {
         SaveFunctor kfunctor;
         kfunctor.bSuccess = true;
         kfunctor.rkStorage = &arkStorage;
         kfunctor.kSaveLoadInterface = &akSaveLoadInterface;
         BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor(&kEvents, kfunctor);
-        bResult = kfunctor.bSuccess;
+        bretVal = kfunctor.bSuccess;
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_SaveGame
 
@@ -5355,15 +5355,15 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t a
             BSTScatterTableEntry* prev = 0;
             do {
                 if (cur->Key.pData == arKey->pData) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                    BSTScatterTableEntry* pfree = cur->pNext;
                     removed = true;
-                    if (next == sentinel) {
+                    if (pfree == sentinel) {
                         if (prev) prev->pNext = sentinel;
                         cur->~BSTScatterTableEntry();
                     } else {
                         cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {

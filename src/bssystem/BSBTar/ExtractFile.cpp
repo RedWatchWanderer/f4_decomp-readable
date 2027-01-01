@@ -180,14 +180,14 @@ BTar::Result ExtractFile(const BSStorage& aBTarFile, const BSFixedString& aFolde
     BSFixedString relativeFilename;
     BSStorageDefs::ErrorCode eRead = aBTarFile.ReadString(relativeFilename, true);
 
-    BTar::Result result = eRead ? BTar::kReadFailed : BTar::kSuccess;
-    if (result == BTar::kSuccess) {
+    BTar::Result continueExtracting = eRead ? BTar::kReadFailed : BTar::kSuccess;
+    if (continueExtracting == BTar::kSuccess) {
         uint64_t uiFileSize;
         if (aBTarFile.Read(8, reinterpret_cast<uint8_t*>(&uiFileSize)) != BSStorageDefs::kSuccess) {
-            result = BTar::kReadFailed;
+            continueExtracting = BTar::kReadFailed;
         } else {
-            uint64_t uiSize = uiFileSize;
-            if (uiSize != 0) {
+            uint64_t sizeRemaining = uiFileSize;
+            if (sizeRemaining != 0) {
                 if (PassesBlacklist(relativeFilename, apExtensionBlacklist)) {
                     BSStaticStringT<260> outputFilename(relativeFilename.QString());
                     FilePathUtilities::NormPath(outputFilename, outputFilename, false);
@@ -198,30 +198,30 @@ BTar::Result ExtractFile(const BSStorage& aBTarFile, const BSFixedString& aFolde
                         apFileManifest->WriteString(outputFilename, true);
 
                     outputFilename.SPrintF("%s%s", aFolder.QString(), static_cast<const char*>(outputFilename));
-                    result = BSSystemDir::MakeEntireDirPath(outputFilename) ? BTar::kSuccess : BTar::kMakeDirFailed;
-                    if (result == BTar::kSuccess) {
+                    continueExtracting = BSSystemDir::MakeEntireDirPath(outputFilename) ? BTar::kSuccess : BTar::kMakeDirFailed;
+                    if (continueExtracting == BTar::kSuccess) {
                         BSSystemFileStorage outputFile(outputFilename, BSSystemFile::kAccessWrite, BSSystemFile::kOpenCreate);
-                        result = outputFile.IsGood() ? BTar::kSuccess : BTar::kOpenFailed;
-                        if (result == BTar::kSuccess) {
+                        continueExtracting = outputFile.IsGood() ? BTar::kSuccess : BTar::kOpenFailed;
+                        if (continueExtracting == BTar::kSuccess) {
                             FileCopyBuffer buffer;
                             uint8_t* pBuffer = buffer.pBuffer;
-                            while (uiSize != 0 && result == BTar::kSuccess) {
-                                uint64_t uiChunk = uiSize < 0xA00000 ? uiSize : 0xA00000;
-                                result = aBTarFile.Read(uiChunk, pBuffer) ? BTar::kReadFailed : BTar::kSuccess;
-                                if (result == BTar::kSuccess && outputFile.Write(uiChunk, pBuffer) != BSStorageDefs::kSuccess)
-                                    result = BTar::kWriteFailed;
-                                uiSize -= uiChunk;
+                            while (sizeRemaining != 0 && continueExtracting == BTar::kSuccess) {
+                                uint64_t sizeToCopy = sizeRemaining < 0xA00000 ? sizeRemaining : 0xA00000;
+                                continueExtracting = aBTarFile.Read(sizeToCopy, pBuffer) ? BTar::kReadFailed : BTar::kSuccess;
+                                if (continueExtracting == BTar::kSuccess && outputFile.Write(sizeToCopy, pBuffer) != BSStorageDefs::kSuccess)
+                                    continueExtracting = BTar::kWriteFailed;
+                                sizeRemaining -= sizeToCopy;
                             }
 
                         }
                     }
                 } else {
-                    result = aBTarFile.Seek(uiSize, BSStorageDefs::kSeekCurrent) ? BTar::kReadFailed : BTar::kSuccess;
+                    continueExtracting = aBTarFile.Seek(sizeRemaining, BSStorageDefs::kSeekCurrent) ? BTar::kReadFailed : BTar::kSuccess;
                 }
             }
         }
     }
-    return result;
+    return continueExtracting;
 }
 
 }

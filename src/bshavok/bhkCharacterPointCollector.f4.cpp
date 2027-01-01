@@ -529,9 +529,9 @@ void BSTArray<CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Condi
     Iterator curr = begin();
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (result == BSContainer::Continue && curr != end()) {
-        bool remove = false;
-        result = aFunctor(*curr, remove);
-        if (remove) {
+        bool bshouldDelete = false;
+        result = aFunctor(*curr, bshouldDelete);
+        if (bshouldDelete) {
             if (abRemoveFast)
                 curr = RemoveFast(curr);
             else

@@ -39,13 +39,13 @@ struct BSScript_ByteCode_Argument {
 // Takes over the other value, ending or starting the string as the old and new types require.
 BSScript_ByteCode_Argument& BSScript_ByteCode_Argument::BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode(const BSScript_ByteCode_Argument& arOther) throw()
 {
-    int32_t oldType = kType;
+    int32_t kprevType = kType;
     kType = arOther.kType;
     switch (kType) {
     case 1:
     case 2:
     case 8:
-        if (IsString(oldType)) {
+        if (IsString(kprevType)) {
             Text() = arOther.Text();
         } else {
             new (&Text()) BSFixedString(arOther.Text());
@@ -57,7 +57,7 @@ BSScript_ByteCode_Argument& BSScript_ByteCode_Argument::BSScript_ByteCode_Argume
     case 5:
     case 6:
     case 7:
-        if (IsString(oldType)) {
+        if (IsString(kprevType)) {
             Text().~BSFixedString();
         }
         Raw() = arOther.Raw();

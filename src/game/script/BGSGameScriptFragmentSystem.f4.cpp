@@ -4903,7 +4903,7 @@ public:
 // src: PC_PDB_2019 0x1412d83c0
 void GameScript::FragmentSystem::SetFragmentBoundInfo(unsigned int auiFormID, BSTSmartPointer<BSScript::BoundScript>& akBoundScript)
 {
-    BSAutoLock<BSSpinLock> lock(kBindInfoSpinLock);
+    BSAutoLock<BSSpinLock> klock(kBindInfoSpinLock);
     if (akBoundScript)
         kBoundScripts.SetAt(auiFormID, akBoundScript);
     else

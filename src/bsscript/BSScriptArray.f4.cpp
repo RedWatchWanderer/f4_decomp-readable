@@ -67,35 +67,35 @@ void BSScript::Array::CastToString(char* asBuffer, unsigned int auiBufferSize, b
         BSAutoLock<BSSpinLock> kLock(ElementsLock);
         asBuffer[0] = '[';
         asBuffer[1] = '\0';
-        char* pOut = asBuffer + 1;
+        char* stargetBuffer = asBuffer + 1;
 
         MemoryManager::AutoScrapBuffer elementBufferMemory(auiBufferSize, 8);
-        char* pElementBuffer = static_cast<char*>(elementBufferMemory.pPtr);
+        char* selementBuffer = static_cast<char*>(elementBufferMemory.pPtr);
 
-        bool bTruncated = false;
-        for (uint32_t i = 0; i < ElementsA.QSize() && !bTruncated; ++i) {
-            ElementsA[i].CastToString(pElementBuffer, auiBufferSize, true, abObjectHandleOnly);
-            uint32_t uiLength = (uint32_t)strlen(pElementBuffer);
-            uint32_t uiNeeded = uiLength + (i != 0 ? 2 : 0);
-            uint32_t uiLimit = (i == ElementsA.QSize() - 1) ? uiRemaining - 2 : uiRemaining - 7;
-            bTruncated = uiNeeded >= uiLimit;
-            if (i != 0) {
-                strcpy_s(pOut, uiRemaining, sseperatorC);
+        bool bdone = false;
+        for (uint32_t uielement = 0; uielement < ElementsA.QSize() && !bdone; ++uielement) {
+            ElementsA[uielement].CastToString(selementBuffer, auiBufferSize, true, abObjectHandleOnly);
+            uint32_t uiLength = (uint32_t)strlen(selementBuffer);
+            uint32_t uielementPlusSeperatorLen = uiLength + (uielement != 0 ? 2 : 0);
+            uint32_t uiLimit = (uielement == ElementsA.QSize() - 1) ? uiRemaining - 2 : uiRemaining - 7;
+            bdone = uielementPlusSeperatorLen >= uiLimit;
+            if (uielement != 0) {
+                strcpy_s(stargetBuffer, uiRemaining, sseperatorC);
                 uiRemaining -= 2;
-                pOut += 2;
+                stargetBuffer += 2;
             }
-            if (!bTruncated) {
-                strcpy_s(pOut, uiRemaining, pElementBuffer);
+            if (!bdone) {
+                strcpy_s(stargetBuffer, uiRemaining, selementBuffer);
                 uiRemaining -= uiLength;
-                pOut += uiLength;
+                stargetBuffer += uiLength;
             } else {
-                strcpy_s(pOut, uiRemaining, sellipsisC);
+                strcpy_s(stargetBuffer, uiRemaining, sellipsisC);
                 uiRemaining -= 3;
-                pOut += 3;
+                stargetBuffer += 3;
             }
         }
-        pOut[0] = ']';
-        pOut[1] = '\0';
+        stargetBuffer[0] = ']';
+        stargetBuffer[1] = '\0';
     } else if (auiBufferSize == uiRemaining) {   // as the game tests it; never true for unsigned sizes
         strcpy_s(asBuffer, auiBufferSize, "[...]");
     }
@@ -286,23 +286,23 @@ struct LoadArrayErrorClosure {
 bool BSScript::Array::LoadArray(Array* apArrayToLoad, unsigned int auiElementCount, const BSStorage& arStorage,
                                 const IVMSaveLoadInterface& aSaveLoadInterface, IVirtualMachine& arVM, bool& arbDataValid) {
     AutoMemContext kContext(0x14);
-    bool bResult = true;
-    for (unsigned int uicurElement = 0; bResult && uicurElement < auiElementCount; ++uicurElement) {
+    bool bretVal = true;
+    for (unsigned int uicurElement = 0; bretVal && uicurElement < auiElementCount; ++uicurElement) {
         Variable variableRead;
-        bResult = variableRead.ReadVariable(arStorage, aSaveLoadInterface, arVM, arbDataValid);
+        bretVal = variableRead.ReadVariable(arStorage, aSaveLoadInterface, arVM, arbDataValid);
         if (apArrayToLoad) {
-            if (bResult) {
-                Variable& rDest = apArrayToLoad->ElementsA[uicurElement];
+            if (bretVal) {
+                Variable& rarrayVariable = apArrayToLoad->ElementsA[uicurElement];
                 if (variableRead.GetType().GetRawType() == TypeInfo::kObject && variableRead.GetType().GetObjectTypeInfo()->GetName() == sBaseObjectNameC_BSScriptArray)
-                    rDest.FromObject(variableRead.AsObjectReference());
+                    rarrayVariable.FromObject(variableRead.AsObjectReference());
                 else
-                    rDest = variableRead;
+                    rarrayVariable = variableRead;
             } else {
                 arVM.PostErrorToLogger(LoadArrayErrorClosure(aSaveLoadInterface, apArrayToLoad, uicurElement), ErrorLogger::kError);
             }
         }
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_BSScript_Array_LoadArray
 #pragma pop_macro("VSLOT")

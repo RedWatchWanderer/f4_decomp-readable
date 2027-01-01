@@ -175,22 +175,22 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
   if (!cell)
     return;
   bhkWorld *pw = TESObjectCELL_GetbhkWorld(cell);
-  unsigned char autoWater;
+  unsigned char bprocWater;
   if (self->IsWater()) {
     TESObjectACTI *activator = static_cast<TESObjectACTI *>(self->data.pObjectReference);
-    autoWater = (static_cast<unsigned char>(activator->flags) >> 2) & 1;
+    bprocWater = (static_cast<unsigned char>(activator->flags) >> 2) & 1;
   } else {
-    autoWater = 0;
+    bprocWater = 0;
   }
   if (!pw)
     return;
-  TESWaterForm *water = self->data.pObjectReference->GetWaterType();
-  if (autoWater) {
+  TESWaterForm *pwf = self->data.pObjectReference->GetWaterType();
+  if (bprocWater) {
     MemoryContext context(0x37);
     TESObjectCELL_Get3D(cell);
-    float height = TESObjectCELL_GetExteriorWaterHeight(cell);
+    float fwaterSurfaceLevel = TESObjectCELL_GetExteriorWaterHeight(cell);
 
-    float depth = fabsf(height - TESObjectCELL_GetLand(cell)->GetMinMaxLandHeight().x) * 0.5f;
+    float depth = fabsf(fwaterSurfaceLevel - TESObjectCELL_GetLand(cell)->GetMinMaxLandHeight().x) * 0.5f;
     hkVector4f hkmax;
     hkmax.m_quad.m128_f32[0] = 2048.0f * fBS2HkScaleSC_TESObjectREFR;
     hkmax.m_quad.m128_f32[1] = 2048.0f * fBS2HkScaleSC_TESObjectREFR;
@@ -202,7 +202,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
     TESObjectCELL_GetWorldXandY(cell, loc.x, loc.y);
     loc.x += HALF_CELL_WIDTH_FLOAT;
     loc.y += HALF_CELL_WIDTH_FLOAT;
-    loc.z = height - depth;
+    loc.z = fwaterSurfaceLevel - depth;
     hkVector4f center;
     center.m_quad = Vector(loc.x * fBS2HkScaleSC_TESObjectREFR, loc.y * fBS2HkScaleSC_TESObjectREFR, loc.z * fBS2HkScaleSC_TESObjectREFR);
     hkmin.add(center);
@@ -214,19 +214,19 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
       AutoWater *plane = memory ? BGSWaterCollisionManager_AutoWater_ctor(memory, aabb, *pw) : 0;
       ExtraDataList_SetWater(self->spExtraList.pPtr, plane);
       TESObjectCELL_SetAutoWater(self->pParentCell, plane);
-      plane->pWaterType = water;
+      plane->pWaterType = pwf;
       ActionArray *actions = ExtraDataList_GetWaterCurrentActionArray(self->pParentCell->GetExtraList(), false, 1024);
-      if (!(NiPoint3(water->kLinearVelocity) == NiPoint3::ZERO &&
-            NiPoint3(water->kAngularVelocity) == NiPoint3::ZERO)) {
+      if (!(NiPoint3(pwf->kLinearVelocity) == NiPoint3::ZERO &&
+            NiPoint3(pwf->kAngularVelocity) == NiPoint3::ZERO)) {
         __m128 linear;
-        linear.m128_f32[0] = water->kLinearVelocity.x;
-        linear.m128_f32[1] = water->kLinearVelocity.y;
-        linear.m128_f32[2] = water->kLinearVelocity.z;
+        linear.m128_f32[0] = pwf->kLinearVelocity.x;
+        linear.m128_f32[1] = pwf->kLinearVelocity.y;
+        linear.m128_f32[2] = pwf->kLinearVelocity.z;
         linear.m128_f32[3] = 0.0f;
         __m128 angular;
-        angular.m128_f32[0] = water->kAngularVelocity.x;
-        angular.m128_f32[1] = water->kAngularVelocity.y;
-        angular.m128_f32[2] = water->kAngularVelocity.z;
+        angular.m128_f32[0] = pwf->kAngularVelocity.x;
+        angular.m128_f32[1] = pwf->kAngularVelocity.y;
+        angular.m128_f32[2] = pwf->kAngularVelocity.z;
         angular.m128_f32[3] = 0.0f;
         if (!actions) {
           actions = ExtraDataList_GetWaterCurrentActionArray(self->pParentCell->GetExtraList(), true, 6);
@@ -258,7 +258,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
       bhkPlaceableWater *plane = memory ? BGSWaterCollisionManager_bhkPlaceableWater_ctor(memory, pcolObj) : 0;
       ExtraDataList_SetWater(self->spExtraList.pPtr, plane);
       TESObjectCELL_AddWaterObject(self->pParentCell, *plane);
-      plane->pWaterType = water;
+      plane->pWaterType = pwf;
       BGSWaterCollisionManager_BGSWaterUpdateI_SetCurrent(plane, ExtraDataList_GetWaterCurrentActionArray(self->spExtraList.pPtr, false, 1024));
       BGSKeyword *keyword = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().waterKeyword;
       KeywordForm *keywords =

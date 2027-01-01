@@ -228,12 +228,12 @@ void BSNiLinesConstructor::AddLines(BSScrapArray<NiPoint3> const& arVertexArray,
     if (total > 0xffff)
         Flush();
 
-    uint32_t index = 0;
-    if (index < arVertexArray.count)
+    uint32_t i = 0;
+    if (i < arVertexArray.count)
     {
         do
         {
-            NiPoint3 const& srcVertex = arVertexArray.data[index];
+            NiPoint3 const& srcVertex = arVertexArray.data[i];
             NiPoint3& dstVertex = pVertexArray[uiVertexCount];
             dstVertex.x = srcVertex.x;
             dstVertex.y = srcVertex.y;
@@ -241,15 +241,15 @@ void BSNiLinesConstructor::AddLines(BSScrapArray<NiPoint3> const& arVertexArray,
 
             NiColorA* srcColor = arColorArray.data;
             NiColorA* dstColor = pColorArray;
-            uint64_t colorIndex = index;
+            uint64_t colorIndex = i;
             uint64_t dstColorIndex = uiVertexCount;
             dstColor[dstColorIndex] = srcColor[colorIndex];
 
-            uint8_t flag = arBoolArray.data[index];
+            uint8_t flag = arBoolArray.data[i];
             pBoolArray[uiVertexCount] = flag;
-            ++index;
+            ++i;
             ++uiVertexCount;
-        } while (index < arVertexArray.count);
+        } while (i < arVertexArray.count);
     }
 }
 }   // namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray

@@ -525,9 +525,9 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSHotloadCompletedEv
     MyData.pSoundRegion = 0;
     MyData.usFlags = 0;
     PlayerCharacter* pPlayer = pPlayer_2;
-    TESObjectCELL* pCell = pPlayer ? pPlayer->GetParentCell() : 0;
-    if (pCell)
-        DetermineRegionStateFromLocation(*pCell, pPlayer->GetPosition(), MyData);
+    TESObjectCELL* pcell = pPlayer ? pPlayer->GetParentCell() : 0;
+    if (pcell)
+        DetermineRegionStateFromLocation(*pcell, pPlayer->GetPosition(), MyData);
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_PlayerRegionState_ProcessEvent_BGSHotloadCompletedEvent
@@ -643,5 +643,5 @@ TESForm* TESForm_GetFormByNumericID(unsigned);
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 template<class T>T* ReadForm(BGSLoadFormBuffer* b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<T*>(TESForm_GetFormByNumericID(id));}
 struct PlayerRegionState{char fields[0x48];TESRegion* MyData_pLastKnownWeatherRegion;char rest50[0x18];BSSpinLock MyDataLock;void PlayerRegionState_LoadGame(BGSLoadFormBuffer*);};
-void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){Guard guard(&MyDataLock);MyData_pLastKnownWeatherRegion=ReadForm<TESRegion>(apLoadGameBuffer);TESWeather* weather=ReadForm<TESWeather>(apLoadGameBuffer);if(MyData_pLastKnownWeatherRegion&&weather)MyData_pLastKnownWeatherRegion->SetCurrentWeather(weather);}
+void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){Guard guard(&MyDataLock);MyData_pLastKnownWeatherRegion=ReadForm<TESRegion>(apLoadGameBuffer);TESWeather* poccupiedRegionWeather=ReadForm<TESWeather>(apLoadGameBuffer);if(MyData_pLastKnownWeatherRegion&&poccupiedRegionWeather)MyData_pLastKnownWeatherRegion->SetCurrentWeather(poccupiedRegionWeather);}
 }   // namespace ns_PlayerRegionState_LoadGame

@@ -174,8 +174,8 @@ bool BSPathingLocation::ResolveToClosestNavmeshAndTriangle(FindTriangleForLocati
                     unsigned short usthisNavMeshClosestTriIndex = 0xFFFF;
                     bool bpointInside = false;
                     BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> spmesh;
-                    const BSNavmeshInfo* pInfo = meshesToSearch[i];
-                    if (pInfo->GetNavMesh(spmesh))
+                    const BSNavmeshInfo* pinfo = meshesToSearch[i];
+                    if (pinfo->GetNavMesh(spmesh))
                     {
                         float fzdiff;
                         fzdiff = 3.402823466e+38f;
@@ -185,7 +185,7 @@ bool BSPathingLocation::ResolveToClosestNavmeshAndTriangle(FindTriangleForLocati
                             if (bpointInside && fzdiff < 1.0f)
                             {
                                 usTriangle = usthisNavMeshClosestTriIndex;
-                                pNavMesh = pInfo;
+                                pNavMesh = pinfo;
                                 pNavMeshes = 0;
                                 spmesh->ComputeTriangleZForLocation(usTriangle, Location, Location.z);
                                 bResolved = true;

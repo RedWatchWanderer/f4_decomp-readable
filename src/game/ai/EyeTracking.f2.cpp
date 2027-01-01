@@ -294,10 +294,10 @@ namespace
         for (unsigned int uiIndex = 0; uiIndex < auiNumToUpdate; ++uiIndex)
         {
             NiPoint2 val = apShaderPropertiesA[uiIndex]->pMaterial->kTexCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer];
-            float fDeltaX = apTargetTexCoordsA[uiIndex].x - val.x;  // Q14: float delta x, kept for the bytes (the PDB lists no such local)
-            float fDeltaY = fEyeUpDownOffsetAtNeutralTexCoords.uValue.f + apTargetTexCoordsA[uiIndex].y - val.y;  // Q14: float delta y, kept for the bytes (the PDB lists no such local)
-            float fAbsDeltaX = fabsf(fDeltaX);
-            float fAbsDeltaY = fabsf(fDeltaY);  // Q14: float fabs(delta y), kept for the bytes (the PDB lists no such local)
+            float fdesiredChangeX = apTargetTexCoordsA[uiIndex].x - val.x;  // Q14: float delta x, kept for the bytes (the PDB lists no such local)
+            float fdesiredChangeY = fEyeUpDownOffsetAtNeutralTexCoords.uValue.f + apTargetTexCoordsA[uiIndex].y - val.y;  // Q14: float delta y, kept for the bytes (the PDB lists no such local)
+            float fAbsDeltaX = fabsf(fdesiredChangeX);
+            float fAbsDeltaY = fabsf(fdesiredChangeY);  // Q14: float fabs(delta y), kept for the bytes (the PDB lists no such local)
             if (fAbsDeltaX <= apMaxDistancesA[uiIndex].x && fAbsDeltaY <= apMaxDistancesA[uiIndex].y)
             {
                 NiPoint2 offsetPoint(apTargetTexCoordsA[uiIndex].x, fEyeUpDownOffsetAtNeutralTexCoords.uValue.f + apTargetTexCoordsA[uiIndex].y);  // Q14: the inside point passed to SetTexCoordOffset, kept for the bytes (the PDB lists no such local)
@@ -309,10 +309,10 @@ namespace
             {
                 float fScaleX = apMaxDistancesA[uiIndex].x / fAbsDeltaX;
                 float fScaleY = apMaxDistancesA[uiIndex].y / fAbsDeltaY;
-                float fScale = fScaleX < fScaleY ? fScaleX : fScaleY;  // Q14: float clamp scale, kept for the bytes (the PDB lists no such local)
+                float interp = fScaleX < fScaleY ? fScaleX : fScaleY;  // Q14: float clamp scale, kept for the bytes (the PDB lists no such local)
                 NiPoint2 clamped;  // Q14: the clamped point, kept for the bytes (the PDB lists no such local)
-                clamped.y = val.y + fScale * fDeltaY;
-                clamped.x = val.x + fScale * fDeltaX;
+                clamped.y = val.y + interp * fdesiredChangeY;
+                clamped.x = val.x + interp * fdesiredChangeX;
                 apShaderPropertiesA[uiIndex]->SetTexCoordOffset(clamped);
                 apYCoordsA[uiIndex] = clamped.y;
                 apHitTargetA[uiIndex] = false;
@@ -334,40 +334,40 @@ extern float fEyeUpMaximumSaccadeCoordOffset_uValue_str;
 // src: reasoned (computes next eye saccade coordinate using fEyeLeftRightMaximumSaccadeCoordOffset,
 // fEyeDownMaximumSaccadeCoordOffset, and fEyeUpMaximumSaccadeCoordOffset)
 void ComputeEyeSaccadeCoord(const NiPoint2& currentCoord, NiPoint2& apSaccadeTarget) {
-    NiPoint2 result;
-    result.x = fRandomLeftRightPositionsA[BSRandom_UnsignedInt() % 16];
-    result.y = fRandomUpDownPositionsA[BSRandom_UnsignedInt() % 16];
+    NiPoint2 temp;
+    temp.x = fRandomLeftRightPositionsA[BSRandom_UnsignedInt() % 16];
+    temp.y = fRandomUpDownPositionsA[BSRandom_UnsignedInt() % 16];
 
     if (fabsf(currentCoord.x) > fEyeLeftRightMaximumSaccadeCoordOffset_uValue_str) {
         if (currentCoord.x > 0.0f) {
-            result.x = currentCoord.x - result.x;
+            temp.x = currentCoord.x - temp.x;
         } else {
-            result.x += currentCoord.x;
+            temp.x += currentCoord.x;
         }
     } else {
         if (BSRandom_UnsignedInt() >= 0x7FFFFFFFu) {
-            result.x = -result.x;
+            temp.x = -temp.x;
         }
-        result.x += currentCoord.x;
+        temp.x += currentCoord.x;
     }
 
     if (currentCoord.y < fEyeDownMaximumSaccadeCoordOffset_uValue_str) {
-        if (result.y > 0.0f) {
-            result.y += currentCoord.y;
+        if (temp.y > 0.0f) {
+            temp.y += currentCoord.y;
         } else {
-            result.y = currentCoord.y - result.y;
+            temp.y = currentCoord.y - temp.y;
         }
     } else if (currentCoord.y > fEyeUpMaximumSaccadeCoordOffset_uValue_str) {
-        if (result.y > 0.0f) {
-            result.y = currentCoord.y - result.y;
+        if (temp.y > 0.0f) {
+            temp.y = currentCoord.y - temp.y;
         } else {
-            result.y += currentCoord.y;
+            temp.y += currentCoord.y;
         }
     } else {
-        result.y += currentCoord.y;
+        temp.y += currentCoord.y;
     }
 
-    apSaccadeTarget = result;
+    apSaccadeTarget = temp;
 }
 }   // namespace ns_GenerateSmallSaccade
 
@@ -583,11 +583,11 @@ void UpdateState(float afTime, const bool* apHitTargetA, const NiPoint2* apCurre
         case 0x40:
             if (apHitTargetA[i]) {
                 apTransitionTimesA[i] = fRandomFromSaccadeTransitionTimesA[BSRandom::UnsignedInt() & 0x1F];
-                uint8_t ucSub = apCurrentStateA[i] & 0xF;
-                if (ucSub <= 4) {
-                    uint32_t uiTransition = BSRandom::UnsignedInt() & (ucSub - 1);
+                uint8_t uicount = apCurrentStateA[i] & 0xF;
+                if (uicount <= 4) {
+                    uint32_t uiindex = BSRandom::UnsignedInt() & (uicount - 1);
                     pnewStatesA[i] =
-                        transitionsFromReachedSaccade[uiTransition] | (ucSub << 1) | (apCurrentStateA[i] & 0xFF00);
+                        transitionsFromReachedSaccade[uiindex] | (uicount << 1) | (apCurrentStateA[i] & 0xFF00);
                 } else {
                     pnewStatesA[i] = (apCurrentStateA[i] & 0xFF00) | 0x80;
                 }

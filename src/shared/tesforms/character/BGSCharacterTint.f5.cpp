@@ -258,20 +258,20 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    BSTArrayIterator<T> curr = begin();
+    while (curr != end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                it = RemoveFastAt(it);
+                curr = RemoveFastAt(curr);
             else
-                it = RemoveAt(it);
+                curr = RemoveAt(curr);
         }
         else
-            ++it;
+            ++curr;
     }
 }
 

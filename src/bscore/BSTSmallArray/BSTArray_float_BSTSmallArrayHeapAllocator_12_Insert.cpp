@@ -38,8 +38,8 @@ private:
 template <>
 bool BSTArray<float, BSTSmallArrayHeapAllocator<12> >::Insert(unsigned int aiIndex, float&& amValue)
 {
-    const bool bInserted = InsertUninitialized(aiIndex);
-    if (bInserted)
+    const bool bres = InsertUninitialized(aiIndex);
+    if (bres)
         new (&static_cast<float*>(GetBuffer())[aiIndex]) float(std::move(amValue));
-    return bInserted;
+    return bres;
 }

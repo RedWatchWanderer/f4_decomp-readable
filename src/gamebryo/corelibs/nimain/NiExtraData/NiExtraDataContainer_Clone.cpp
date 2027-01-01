@@ -141,7 +141,7 @@ NiExtraDataContainer* NiExtraDataContainer::Clone(NiCloningProcess& arCloning) {
 
         for (auto& rExtra : ExtraA) {
             if (rExtra && rExtra->CanClone()) {
-                NiExtraData* pkCloned = rExtra->Clone(arCloning);
+                NiExtraData* pnewExtra = rExtra->Clone(arCloning);
                 unsigned int uiIndex = pkClone->ExtraA.AddUninitialized(
                     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&pkClone->ExtraA),
                     pkClone->ExtraA.QAllocSize(),
@@ -149,7 +149,7 @@ NiExtraDataContainer* NiExtraDataContainer::Clone(NiCloningProcess& arCloning) {
                 if (uiIndex != static_cast<unsigned int>(-1)) {
                     NiPointer<NiExtraData>* pSlot =
                         static_cast<NiPointer<NiExtraData>*>(pkClone->ExtraA.QBuffer()) + uiIndex;
-                    new (pSlot) NiPointer<NiExtraData>(pkCloned);
+                    new (pSlot) NiPointer<NiExtraData>(pnewExtra);
                 }
             }
         }

@@ -695,11 +695,11 @@ struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add(TESRegionSound* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(TESRegionSound*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<TESRegionSound**>(data)[index]) TESRegionSound*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(TESRegionSound*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<TESRegionSound**>(data)[iindex]) TESRegionSound*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add
 

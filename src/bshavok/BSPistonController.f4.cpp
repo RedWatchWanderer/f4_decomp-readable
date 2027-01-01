@@ -142,14 +142,14 @@ bool BSPistonController::AttachPiston(const BSConnectPoint::Parent& arTargetCP, 
     NiNode* ptargetAV = arTargetCP.FindParent(arData.pParent, arData.pSuffix, 0);
     if (ptargetAV)
     {
-        NiNode* pChild = arData.pChild->IsNode();
-        if (pChild)
+        NiNode* ppiston = arData.pChild->IsNode();
+        if (ppiston)
         {
-            pChild->m_kChildren.Compact();
-            pChild->m_kChildren.UpdateSize();
-            if (pChild->m_kChildren.m_usESize)
+            ppiston->m_kChildren.Compact();
+            ppiston->m_kChildren.UpdateSize();
+            if (ppiston->m_kChildren.m_usESize)
             {
-                NiAVObject* plowerMount = pChild->m_kChildren.m_pBase[0].m_pObject;
+                NiAVObject* plowerMount = ppiston->m_kChildren.m_pBase[0].m_pObject;
                 if (plowerMount)
                 {
                     new BSPistonController(plowerMount, ptargetAV, arTargetCP);

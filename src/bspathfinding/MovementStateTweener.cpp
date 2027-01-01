@@ -404,8 +404,8 @@ static inline NiTransform compose(const NiTransform &left, const NiTransform &ri
 
 // src: PC_PDB_2019 0x14254d950
 void MovementStateTweener::DoGetLocation(NiPoint3 &arRetLocation) const {
-    IMovementQueryTweener *frame = pRegisterInterface ? pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString) : 0;
-    if (frame) {
+    IMovementQueryTweener *pqueryTweener = pRegisterInterface ? pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString) : 0;
+    if (pqueryTweener) {
         NiTransform actorXForm;
         actorXForm.m_fScale = 1.0f;
         GetPosition(pMovementState, actorXForm.m_Translate);
@@ -413,7 +413,7 @@ void MovementStateTweener::DoGetLocation(NiPoint3 &arRetLocation) const {
         actorXForm.m_fScale = 1.0f;
         NiTransform tweenerXForm;
         tweenerXForm.m_fScale = 1.0f;
-        frame->GetTransform(tweenerXForm);
+        pqueryTweener->GetTransform(tweenerXForm);
         NiTransform invTweenerXForm;
         invTweenerXForm.m_fScale = 1.0f;
         Invert(tweenerXForm, invTweenerXForm);
@@ -516,15 +516,15 @@ static inline NiMatrix3 MultiplyNiMatrix3(const NiMatrix3& arLhs, const NiMatrix
 void MovementStateTweener::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 {
     if (pRegisterInterface) {
-        const IMovementQueryTweener* pQueryTweener = static_cast<const IMovementQueryTweener*>(
+        const IMovementQueryTweener* pqueryTweener = static_cast<const IMovementQueryTweener*>(
             pRegisterInterface->GetMutableInterface(IMovementQueryTweener_TypeString));
-        if (pQueryTweener) {
+        if (pqueryTweener) {
             NiMatrix3 actorRot;
             pMovementState->GetRotation(actorRot);
 
             NiTransform tweenerXForm;
             tweenerXForm.m_fScale = 1.0f;
-            pQueryTweener->GetTransform(tweenerXForm);
+            pqueryTweener->GetTransform(tweenerXForm);
 
             // the actor's rotation with the tween's rotation undone
             NiMatrix3 untweenedRot = MultiplyNiMatrix3(TransposeNiMatrix3(tweenerXForm.m_Rotate), actorRot);
@@ -737,13 +737,13 @@ void MovementStateTweener::DoGetMovementRotation(NiPoint3 &arRetMovementRotation
   NiMatrix3 untweenedMovementRot;
   NiPoint3 actorMovementRotEuler;
   if (pRegisterInterface) {
-    IMovementQueryTweener *pTweener = pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString);
-    if (pTweener) {
+    IMovementQueryTweener *pqueryTweener = pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString);
+    if (pqueryTweener) {
       reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
       MovementUtils::ComputeRotationFromEulerAngles(actorMovementRotEuler.z, actorMovementRotEuler.x, actorMovementRotEuler.y, actorMovementRot);
       NiTransform tweenerXForm;
       tweenerXForm.m_fScale = 1.0f;
-      pTweener->GetTransform(tweenerXForm);
+      pqueryTweener->GetTransform(tweenerXForm);
       untweenedMovementRot = multiply(actorMovementRot, tweenerXForm.m_Rotate);
       untweenedMovementRot.ToEulerAnglesZXY(arRetMovementRotation.z, arRetMovementRotation.x, arRetMovementRotation.y);
       return;

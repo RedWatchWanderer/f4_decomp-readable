@@ -146,16 +146,16 @@ public:
         bool bResult = false;
         if (apTable)
         {
-            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-            if (!pEntry->pNext)
+            Entry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!phead->pNext)
             {
-                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                 --uiFree;
                 bResult = true;
             }
             else
             {
-                Entry* pCurrent = pEntry;
+                Entry* pCurrent = phead;
                 do
                 {
                     if (pCurrent->key == aKey)
@@ -172,19 +172,19 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(phead->key) & (uiCapacity - 1)];
+                        if (phead == pcoll)
                         {
-                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
-                            pEntry->pNext = pFree;
+                            ConstructEntry(pFree, phead->pNext, aKey, aValue);
+                            phead->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
-                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
-                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                            while (pcoll->pNext != phead)
+                                pcoll = pcoll->pNext;
+                            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+                            pcoll->pNext = pFree;
+                            ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
                     }

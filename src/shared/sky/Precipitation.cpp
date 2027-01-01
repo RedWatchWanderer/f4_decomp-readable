@@ -260,16 +260,16 @@ extern PrecipSettings *BSShaderManager_St;
 
 // src: PC_PDB_2019 0x140648df0
 void Precipitation::RenderOcclusionMap() {
-  Sky *pSky = Sky::GetInstance();
-  Precipitation *pPrecip = pSky->pPrecipitation;
+  Sky *psky = Sky::GetInstance();
+  Precipitation *pprecip = psky->pPrecipitation;
   if (Precipitation_bRainOcclusion) {
-    SkyObjectData *pData = pSky->pObject ? pSky->pObject->pData : 0;
+    SkyObjectData *pData = psky->pObject ? psky->pObject->pData : 0;
     BSParticleShaderCubeEmitter *pEmitter = 0;
     bool bEmpty = pData && pData->pInner->iCount == 0;
-    if (!(0.0f >= BSShaderManager_St->fValue) || (bEmpty && pPrecip->spCurrentPrecip)) {
-      if (pPrecip->spCurrentPrecip)
-        pEmitter = pPrecip->spCurrentPrecip->pShaderProperty->pEmitter;
-      pPrecip->RenderOcclusionMapImpl(pEmitter);
+    if (!(0.0f >= BSShaderManager_St->fValue) || (bEmpty && pprecip->spCurrentPrecip)) {
+      if (pprecip->spCurrentPrecip)
+        pEmitter = pprecip->spCurrentPrecip->pShaderProperty->pEmitter;
+      pprecip->RenderOcclusionMapImpl(pEmitter);
     }
   } else {
     if (Precipitation_bClearOcclusionMap) {
@@ -286,7 +286,7 @@ void Precipitation::RenderOcclusionMap() {
       BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
       Precipitation_bClearOcclusionMap = false;
     }
-    pPrecip->ComputeProjection(pPrecip->kOcclusionData.spCamera);
+    pprecip->ComputeProjection(pprecip->kOcclusionData.spCamera);
   }
 }
 }   // namespace ns_Precipitation_RenderOcclusionMap
@@ -2061,7 +2061,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
 {
     uint64_t result;
     Page* value131 = self->pHead;
-    Page* value161 = value131->pNext;
+    Page* pnext = value131->pNext;
     Page* value231 = self->pCurr;
     if (!(value131 != value231)) {
         self->ppTail = reinterpret_cast<Page**>(self);
@@ -2069,17 +2069,17 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
         self->pCurrHeadPos = nullptr;
         self->pCurr = nullptr;
     } else {
-        self->pCurrHeadPos = reinterpret_cast<char*>(value161);
+        self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
     if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
         const uint64_t callResult571 = BSCullingGroup_CullerArenaAlloc_Deallocate(value131);
-        self->pHead = value161;
+        self->pHead = pnext;
         result = callResult571;
     } else {
         Page* value761 = self->pAvail;
         value131->pNext = value761;
         Page* value871 = self->pHead;
-        self->pHead = value161;
+        self->pHead = pnext;
         self->pAvail = value871;
         result = reinterpret_cast<uint64_t>(value871);
     }
@@ -2140,10 +2140,10 @@ void* PoolAlloc(BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1* pool)
             pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->pCurrAddPos;
+    unsigned char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = result + 0x3a70;
-    return result;
+    pool->pCurrAddPos = presult + 0x3a70;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve
 

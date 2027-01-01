@@ -212,19 +212,19 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
         if (!kDebugRenderPassList.pPassList)
             kDebugRenderPassList.Add(0, 0, 0, 0, 0, 0, 0, 0, 0);
 
-        BSRenderPass* pass = kDebugRenderPassList.pPassList;
-        if (pass->pShader != BSUtilityShader_pInstance)
+        BSRenderPass* ppass = kDebugRenderPassList.pPassList;
+        if (ppass->pShader != BSUtilityShader_pInstance)
         {
-            pass->pShader = BSUtilityShader_pInstance;
-            pass->pShaderProperty = this;
-            pass->pGeometry = apGeom;
+            ppass->pShader = BSUtilityShader_pInstance;
+            ppass->pShaderProperty = this;
+            ppass->pGeometry = apGeom;
         }
 
         if (auiRenderMode == 9)
             uiutilitytechnique |= 1u << 18;
         else
             uiutilitytechnique |= 1u << 17;
-        pass->uiPassEnum = uiutilitytechnique;
+        ppass->uiPassEnum = uiutilitytechnique;
 
         unsigned int state = auiRenderMode << 8;
         if (iLastRenderPassState != (int)state ||
@@ -267,10 +267,10 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
             }
             case 7:
             {
-                NiPointer<NiTexture> texture = GetBaseTexture();
-                if (texture)
+                NiPointer<NiTexture> sptex = GetBaseTexture();
+                if (sptex)
                 {
-                    value = texture->pRendererTexture->unknown03d;
+                    value = sptex->pRendererTexture->unknown03d;
                     limit = 2;
                 }
             } break;
@@ -296,49 +296,49 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
                 if (GetMaterialType() == 2)
                 {
                     BSLightingShaderMaterialBase* pmat = (BSLightingShaderMaterialBase*)pMaterial;
-                    int area = 0;
+                    int imaxval = 0;
 
-                    NiPointer<NiTexture> texture = pmat->spDiffuseTexture;
-                    if (texture)
+                    NiPointer<NiTexture> sptex = pmat->spDiffuseTexture;
+                    if (sptex)
                     {
                         unsigned int uiw, uih;
-                        BSGraphics_gRenderer.GetTextureDimensions(texture->pRendererTexture, uiw, uih);
-                        area = uiw * uih;
+                        BSGraphics_gRenderer.GetTextureDimensions(sptex->pRendererTexture, uiw, uih);
+                        imaxval = uiw * uih;
                     }
 
-                    texture = pmat->spNormalTexture;
-                    if (texture)
+                    sptex = pmat->spNormalTexture;
+                    if (sptex)
                     {
                         unsigned int uiw, uih;
-                        BSGraphics_gRenderer.GetTextureDimensions(texture->pRendererTexture, uiw, uih);
-                        area = uiw * uih;
+                        BSGraphics_gRenderer.GetTextureDimensions(sptex->pRendererTexture, uiw, uih);
+                        imaxval = uiw * uih;
                     }
 
-                    texture = pmat->spRimSoftLightingTexture;
-                    if (texture)
+                    sptex = pmat->spRimSoftLightingTexture;
+                    if (sptex)
                     {
                         unsigned int uiw, uih;
-                        BSGraphics_gRenderer.GetTextureDimensions(texture->pRendererTexture, uiw, uih);
-                        area = uiw * uih;
+                        BSGraphics_gRenderer.GetTextureDimensions(sptex->pRendererTexture, uiw, uih);
+                        imaxval = uiw * uih;
                     }
 
-                    texture = pmat->spRimSoftLightingTexture;
-                    if (texture)
+                    sptex = pmat->spRimSoftLightingTexture;
+                    if (sptex)
                     {
                         unsigned int uiw, uih;
-                        BSGraphics_gRenderer.GetTextureDimensions(texture->pRendererTexture, uiw, uih);
-                        area = uiw * uih;
+                        BSGraphics_gRenderer.GetTextureDimensions(sptex->pRendererTexture, uiw, uih);
+                        imaxval = uiw * uih;
                     }
 
-                    texture = pmat->spSmoothnessSpecMaskTexture;
-                    if (texture)
+                    sptex = pmat->spSmoothnessSpecMaskTexture;
+                    if (sptex)
                     {
                         unsigned int uiw, uih;
-                        BSGraphics_gRenderer.GetTextureDimensions(texture->pRendererTexture, uiw, uih);
-                        area = uiw * uih;
+                        BSGraphics_gRenderer.GetTextureDimensions(sptex->pRendererTexture, uiw, uih);
+                        imaxval = uiw * uih;
                     }
 
-                    value = (int)sqrtf((float)area);
+                    value = (int)sqrtf((float)imaxval);
                 }
                 else
                 {
@@ -356,7 +356,7 @@ BSShaderProperty::RenderPassArray* BSShaderProperty::GetDebugRenderPasses(BSGeom
             }
             value = value < limit ? value : limit;
             value = value > 0 ? value : 0;
-            pass->ucExtraParam = (unsigned char)(int)(
+            ppass->ucExtraParam = (unsigned char)(int)(
                 (float)value / limit * 255.0f);
             iLastRenderPassState = (int)state;
         }

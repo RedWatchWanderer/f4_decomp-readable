@@ -126,10 +126,10 @@ void BGSLoadGameSubBuffer::CreateLoadFormData(BGSLoadFormBuffer& arBuffer, TESFo
     arBuffer.cVersion = static_cast<unsigned char>(pData[0]);
 
     unsigned int isize = 0;
-    const unsigned int uiDataOffset = LoadVariableSizedValueFromBuffer(pData + 1, isize) + 1;
+    const unsigned int iposition = LoadVariableSizedValueFromBuffer(pData + 1, isize) + 1;
 
     BGSSaveLoadScrapBuffer newBuffer;
-    newBuffer.CopyFrom(pData + uiDataOffset, isize);
+    newBuffer.CopyFrom(pData + iposition, isize);
     arBuffer.SetBuffer(newBuffer, isize, 0);
 
     Buffer.Free();

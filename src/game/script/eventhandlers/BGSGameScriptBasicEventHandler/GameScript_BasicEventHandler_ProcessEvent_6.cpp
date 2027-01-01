@@ -274,11 +274,11 @@ struct BasicEventHandler : HandlerBase, EventSink
 int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerModRobotEvent(const void* arEvt, void*)
 {
 	MemoryContextScope kContext(0x12);
-	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(pPlayer_2->GetFormType(), pPlayer_2);
+	unsigned __int64 hobjHandle = pPolicy->GetHandleForObject(pPlayer_2->GetFormType(), pPlayer_2);
 	BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
 	ArgsClosure kArgs = { arEvt, this };
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-	pGameVM->SendEventToObjectAndRelated(uiHandle, sOnPlayerModRobotEventC, kFunc, kFilter, spCallback);
+	pGameVM->SendEventToObjectAndRelated(hobjHandle, sOnPlayerModRobotEventC, kFunc, kFilter, spCallback);
 	return Continue;
 }

@@ -276,11 +276,11 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
   BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetAllLoadedMeshes(allLoadedMeshesMap);
   BSScrapArray<BSNavmeshEdgeLocation> startEdges;
   PathNodes startNodes;
-  RAYCASTPATH_RESULT eStartResult = BSPathBuilder_BuildPathToNavMeshSearchStart(this, aiFirstVirtualNodeIndex, startNodes, startEdges);
+  RAYCASTPATH_RESULT efoundPathToStart = BSPathBuilder_BuildPathToNavMeshSearchStart(this, aiFirstVirtualNodeIndex, startNodes, startEdges);
   BSScrapArray<BSNavmeshEdgeLocation> endEdges;
   PathNodes endNodes;
-  RAYCASTPATH_RESULT eEndResult = BSPathBuilder_BuildPathFromNavMeshSearchGoal(this, aiLastVirtualNodeIndex, endNodes, endEdges);
-  if (eStartResult == RCP_NONE || eEndResult == RCP_NONE) {
+  RAYCASTPATH_RESULT efoundPathToGoal = BSPathBuilder_BuildPathFromNavMeshSearchGoal(this, aiLastVirtualNodeIndex, endNodes, endEdges);
+  if (efoundPathToStart == RCP_NONE || efoundPathToGoal == RCP_NONE) {
     spSolution->bIncompletePath = false;
     return false;
   }
@@ -289,7 +289,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
       spSolution->GetVirtualNode(first)->Location.Location - spSolution->GetVirtualNode(last)->Location.Location;
   float fDistance = delta.XYLength();
 
-  if ((eStartResult == RAYCAST_FAILURE || eEndResult == RAYCAST_FAILURE) && fDistance < 512.0f) {
+  if ((efoundPathToStart == RAYCAST_FAILURE || efoundPathToGoal == RAYCAST_FAILURE) && fDistance < 512.0f) {
     GetTracker().Message("Trying Raycast search to build path");
     PathNodes rayCastPath;
     switch (BSPathBuilder_BuildStraightPathUsingRayCasts(this, spSolution->GetVirtualNode(first)->Location,
@@ -318,12 +318,12 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
       break;
     }
   }
-  if (eStartResult == RAYCAST_FAILURE) {
+  if (efoundPathToStart == RAYCAST_FAILURE) {
     spSolution->bIncompletePath = false;
     return false;
   }
   bool bIncompletePath = spSolution->bIncompletePath;
-  if (eEndResult == RAYCAST_FAILURE) {
+  if (efoundPathToGoal == RAYCAST_FAILURE) {
     if (endEdges.size == 0) {
       spSolution->bIncompletePath = false;
       return false;

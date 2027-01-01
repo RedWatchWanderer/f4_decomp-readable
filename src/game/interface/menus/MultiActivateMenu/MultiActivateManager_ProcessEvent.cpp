@@ -461,12 +461,12 @@ static bool CanShowMultiActivate()
 BSEventNotifyControl MultiActivateManager::ProcessEvent(const PickRefUpdateEvent& arEvent, BSTEventSource<PickRefUpdateEvent>*)
 {
     AutoMemContext memContext(MC_UI_SYSTEM, false, 0, 0);
-    const bool bMenuOpen = QUIInstance().GetMenuOpen(InterfaceStrings::QMultiActivateMenu());
+    const bool menuOpen = QUIInstance().GetMenuOpen(InterfaceStrings::QMultiActivateMenu());
     if (!CanShowMultiActivate() ||
         (arEvent.Handle == BSUntypedPointerHandle_21_5_hNull && !ButtonsActive))
     {
         ClearButtons();
-        if (bMenuOpen)
+        if (menuOpen)
             UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_HIDE);
     }
     else
@@ -494,7 +494,7 @@ BSEventNotifyControl MultiActivateManager::ProcessEvent(const PickRefUpdateEvent
             {
                 UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_SHOW);
             }
-            else if (bMenuOpen)
+            else if (menuOpen)
             {
                 UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_HIDE);
             }

@@ -33,9 +33,9 @@ void Data::BGSMod_Template_Item_Data_CloneNameKeywords()
 {
     if (cKeywords)
     {
-        void** old = pNameKeywordA;
+        void** pkws = pNameKeywordA;
         pNameKeywordA = new void*[cKeywords];
         for (uint32_t i = 0; i < cKeywords; ++i)
-            pNameKeywordA[i] = old[i];
+            pNameKeywordA[i] = pkws[i];
     }
 }

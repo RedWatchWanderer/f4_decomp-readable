@@ -190,9 +190,9 @@ void Actor::KillDying() {
     }
     if (!hasRagdollFunct.bSuccess)
       TESHavokUtilities_NotifyReferenceOfDynamicMovement(*this, true);
-    bhkWorld *world = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
-    if (world) {
-      WorldLock lock(world);
+    bhkWorld *pw = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
+    if (pw) {
+      WorldLock lock(pw);
       bhkWorld_SetMotion(p3dObj, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
       NiPoint3 direction = NiPoint3_ZERO;
       NiMatrix3 rotation;

@@ -467,14 +467,14 @@ bool CombatDialogueManager::StartPlayerDialogue(
     }
     else
     {
-        TESTopic* pTopic = apTopicInfo->pParentTopic;
+        TESTopic* ptopic = apTopicInfo->pParentTopic;
         DialogueItem voice;
 
-        if (pTopic->InitDialogueItem(voice, pPlayer.m_pObject, apTarget, apTopicInfo, pTopic, 0))
+        if (ptopic->InitDialogueItem(voice, pPlayer.m_pObject, apTarget, apTopicInfo, ptopic, 0))
         {
-            DialogueResponse* pResponse = voice.GetCurrentResponse();
+            DialogueResponse* presponse = voice.GetCurrentResponse();
 
-            if (pResponse)
+            if (presponse)
             {
                 pPlayer.m_pObject->StopCurrentDialogue(false);
                 pPlayer.m_pObject->bSpeaking = 1;
@@ -484,11 +484,11 @@ bool CombatDialogueManager::StartPlayerDialogue(
                 BSSoundHandle pSoundHandlePointer = AIProcess_GetSoundHandle(pProcess, ACTOR_SOUND_HANDLE_DIALOGUE);
 
                 // Q14: explicit locals preserve the original evaluation order of SpeakSoundFunction arguments
-                BGSKeyword* pKeyword = pResponse->pAnimFaceArchType;
-                const char* pSound = pResponse->strVoice.QString();
+                BGSKeyword* pKeyword = presponse->pAnimFaceArchType;
+                const char* pSound = presponse->strVoice.QString();
                 Actor* pActor = pPlayer.m_pObject;
                 BGSSoundOutput* pOutput = apTopicInfo->GetSoundOutputModel();
-                int iLength = static_cast<int>(pResponse->cText.QLength());
+                int iLength = static_cast<int>(presponse->cText.QLength());
 
                 Actor_SpeakSoundFunction(
                     pActor,

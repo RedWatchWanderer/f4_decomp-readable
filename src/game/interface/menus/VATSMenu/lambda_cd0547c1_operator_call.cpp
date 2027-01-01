@@ -376,9 +376,9 @@ BSContainer::ForEachResult lambda_cd0547c1bc9745af8465ac55c6ce5a3b::operator()(V
  {
  BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(arTarget.hTarget);
  bhkCollisionQueryResult result;
- bhkCollisionQuery::ResultsState eState = bhkCollisionQuery::GetResults(arTarget.hRaycast, result, 0);
+ bhkCollisionQuery::ResultsState eresultState = bhkCollisionQuery::GetResults(arTarget.hRaycast, result, 0);
  TESObjectREFR* pTargetRef = sptarget; // the resolved target, read again after the calls; a plain local: 753 B with it and 753 B without it, identical
- if (eState == bhkCollisionQuery::RS_READY)
+ if (eresultState == bhkCollisionQuery::RS_READY)
  {
  bool braycastHitTarget = pTargetRef != 0 ; // Q14: the visibility, kept for the bytes (the PDB lists no such local); 753 B with it (exact), 749 B without it with 639 bytes differing
  if (pTargetRef && result.HasHit())
@@ -400,7 +400,7 @@ BSContainer::ForEachResult lambda_cd0547c1bc9745af8465ac55c6ce5a3b::operator()(V
  arTarget.bVisible = braycastHitTarget;
  arTarget.hRaycast.Invalidate();
  }
- else if (eState == bhkCollisionQuery::RS_PENDING)
+ else if (eresultState == bhkCollisionQuery::RS_PENDING)
  {
  bpendingVisibilityCheck = true;
  }

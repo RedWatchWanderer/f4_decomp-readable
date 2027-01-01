@@ -283,9 +283,9 @@ void VATS::UpdateVATSLight(const NiPoint3& arAttackerPos, const NiPointer<TESObj
 {
     if (!aspVictim || !get3D(aspVictim) || !spVATSLight.m_pObject)
         return;
-    Actor* actor = asActor(aspVictim);
-    AIProcess* process = actor ? getProcess(actor) : 0;
-    if (!actor || !process)
+    Actor* pactor = asActor(aspVictim);
+    AIProcess* paiprocess = pactor ? getProcess(pactor) : 0;
+    if (!pactor || !paiprocess)
         return;
 
     const auto root = std::cref(*get3D(aspVictim));
@@ -304,8 +304,8 @@ void VATS::UpdateVATSLight(const NiPoint3& arAttackerPos, const NiPointer<TESObj
                       + rotateAboutZ(basis, vec) * fVATSLightDistance_uValue_str;
     position.z += fVATSLightElevation_uValue_str;
 
-    float ambient = AIProcess_GetActorLightLevel(process);
-    ambient -= real_42c80000 * AIProcess_CalculateDynamicLightValue(process);
+    float ambient = AIProcess_GetActorLightLevel(paiprocess);
+    ambient -= real_42c80000 * AIProcess_CalculateDynamicLightValue(paiprocess);
     NiPoint3 color(fVatsLightColorR_uValue_str, fVatsLightColorG_uValue_str, fVatsLightColorB_uValue_str);
     float t = (ambient - fVATSLightLevelMin_uValue_str) / (fVATSLightLevelMax_uValue_str - fVATSLightLevelMin_uValue_str);
     float intensity = interpolate(t, 1.0f, 0.0f);
@@ -709,8 +709,8 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
       !(apTarget->pRace && apTarget->pRace->Data_eRaceSize >= bhkCharacterController::CS_SIZING &&
         apTarget->pRace->Data_eRaceSize <= 3) &&
       !BGSLocation_IsBoss(*apTarget)) {
-    int type = apWeapon ? apWeapon->eType : 0;
-    bool bpotentialSneakKill = Actor_IsSneaking(apAttacker) && type == 7 &&
+    int eweaponType = apWeapon ? apWeapon->eType : 0;
+    bool bpotentialSneakKill = Actor_IsSneaking(apAttacker) && eweaponType == 7 &&
                  Actor_RequestDetectionLevel(apTarget, apAttacker, DETECTION_PRIORITY_NORMAL) <= 0;
     bool bisTargetAttacking = Actor_IsInCombatWithActor(apTarget, apAttacker) &&
                      Actor_IsAttacking(apTarget, BGSEquipIndex_INVALID);
@@ -718,9 +718,9 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
     float multiplier = fVATSRangedTargetLowLevelMult_uValue_str;
     if (Actor_GetLevel(apTarget) < Actor_GetLevel(apAttacker) * multiplier)
       fchanceReducer += fVATSRangedPercentTargetNoThreat_uValue_str;
-    float roll = CombatFormulas_GetRandomBetween(0.f, 100.f);
+    float frandomPercent = CombatFormulas_GetRandomBetween(0.f, 100.f);
     float percent = distance / (fVATSRangedLongDistance_uValue_str * .01f);
-    if (roll > (fVATSRangedPercentMin_uValue_str > percent ? fVATSRangedPercentMin_uValue_str : percent) - fchanceReducer)
+    if (frandomPercent > (fVATSRangedPercentMin_uValue_str > percent ? fVATSRangedPercentMin_uValue_str : percent) - fchanceReducer)
       return false;
   }
   return true;
@@ -1137,7 +1137,7 @@ namespace VATSUtils
 bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 {
 	VATSUtils_fPathGenerationTimer += afTimeDelta;
-	bool waiting = fVATSPathGenTimeMax_uValue_str > VATSUtils_fPathGenerationTimer;
+	bool btimerOK = fVATSPathGenTimeMax_uValue_str > VATSUtils_fPathGenerationTimer;
 	float x = NiPoint3_INFINITY_POINT3;
 	float y = NiPoint3_INFINITY_POINT3_y;
 	float z = NiPoint3_INFINITY_POINT3_z;
@@ -1152,10 +1152,10 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 	bool found = BGSDeferredPathHelper_CheckAndReturnDeferredPath(&VATSUtils_DeferredPathHelper, &spsolution);
 	if (!found)
 		VATSUtils_bWaitingForPath = true;
-	if (found || !waiting)
+	if (found || !btimerOK)
 		VATSUtils_bWaitingForPath = false;
 	BSPathingSolution* curve = spsolution.pPtr;
-	if (curve && waiting)
+	if (curve && btimerOK)
 	{
 		if (VATSUtils_fDesiredWarpRadius != FLT_MAX)
 		{

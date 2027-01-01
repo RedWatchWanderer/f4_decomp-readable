@@ -1043,16 +1043,16 @@ void nsStartMenu_InputMapping::InputMappingCollector::operator()(const BSFixedSt
         BSFixedStringCS buttonName;
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->GetButtonNameFromID(eDevice, aiInputKey, buttonName);
         if (buttonName.QLength() != 0) {
-            Scaleform::GFx::Value text;
+            Scaleform::GFx::Value tempVal;
             rMovie.CreateObject(&entry, 0, 0, 0);
-            UIUtils::CreateManagedString(rMovie, &text, arMappingName.QString());
-            entry.SetMember("text", text);
-            UIUtils::CreateManagedString(rMovie, &text, buttonName.QString());
-            entry.SetMember(bUsePCKey ? "PCKeyName" : "buttonName", text);
+            UIUtils::CreateManagedString(rMovie, &tempVal, arMappingName.QString());
+            entry.SetMember("text", tempVal);
+            UIUtils::CreateManagedString(rMovie, &tempVal, buttonName.QString());
+            entry.SetMember(bUsePCKey ? "PCKeyName" : "buttonName", tempVal);
             entry.SetMember("sortIndex", Scaleform::GFx::Value(uiSortIndex));
             entry.SetMember("buttonID", Scaleform::GFx::Value(aiInputKey));
             rEntryList.PushBack(entry);
-            text.SetUndefined();
+            tempVal.SetUndefined();
             nsStartMenu_InputMapping_CurrentMappingsA.Insert(arMappingName);
         }
     }

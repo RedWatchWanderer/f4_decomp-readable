@@ -205,9 +205,9 @@ protected:
 void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
     NiPointer<NiAVObject> spnewModel;
     TESBoundObject *object = spLoadTaskA[uiIndex].first.ptr->pFormToLoad;
-    TESObjectREFR *ref = spLoadTaskA[uiIndex].first.ptr->pTempRef;
-    ReferenceTable(ref)->SetObjectReference(ref, object);
-    NiAVObject *model = ReferenceTable(ref)->Load3D(ref, false);
+    TESObjectREFR *ptempRef = spLoadTaskA[uiIndex].first.ptr->pTempRef;
+    ReferenceTable(ptempRef)->SetObjectReference(ptempRef, object);
+    NiAVObject *model = ReferenceTable(ptempRef)->Load3D(ptempRef, false);
     spnewModel = model ? static_cast<NiAVObject *>(model->Clone()) : 0;
     if (spnewModel.ptr) {
         BSFadeNode *fadeNode = spnewModel.ptr->IsFadeNode();
@@ -220,11 +220,11 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
             BSFadeNode_bMeshLODEnabled = false;
             fadeNode->DetermineMeshLODLevel(0.0f);
         }
-        TESModel *base = ReferenceTable(ref)->GetTESModel(ref);
+        TESModel *base = ReferenceTable(ptempRef)->GetTESModel(ptempRef);
         if (base) {
-            BGSModelMaterialSwap *swap = base->methods->asMaterialSwap(base);
-            if (swap)
-                swap->SwapMaterials(spnewModel.ptr);
+            BGSModelMaterialSwap *pswap = base->methods->asMaterialSwap(base);
+            if (pswap)
+                pswap->SwapMaterials(spnewModel.ptr);
         }
         unsigned next = DisplayItemModelsA.size;
         unsigned itemID = spLoadTaskA[uiIndex].first.ptr->uiUniqueIndex;
@@ -232,7 +232,7 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
         unsigned short itemIndex = static_cast<unsigned short>(spLoadTaskA[uiIndex].second.z);
         unsigned short itemColumn = static_cast<unsigned short>(spLoadTaskA[uiIndex].second.y);
         DisplayEntry item(
-            DisplayItemModel(object, object, spnewModel, 1.0f, itemID, itemColumn, itemIndex, itemRow), ref);
+            DisplayItemModel(object, object, spnewModel, 1.0f, itemID, itemColumn, itemIndex, itemRow), ptempRef);
         BSTArray_Add_DisplayItemModel(&DisplayItemModelsA, item);
         DisplayItemModel &added = DisplayItemModelsA[next].first;
         NiAVObject *node = added.spModel.ptr;

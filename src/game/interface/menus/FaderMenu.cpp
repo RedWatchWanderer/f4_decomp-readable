@@ -689,17 +689,17 @@ struct BSTSmartPointer_IFadeDoneCallback {
 BSTSmartPointer_IFadeDoneCallback* BSTSmartPointer_IFadeDoneCallback::BSTSmartPointer_operator_assign_FaderMenu(const BSTSmartPointer_IFadeDoneCallback& aRhs)
 {
     IFadeDoneCallback* newObject = aRhs.pPtr;
-    IFadeDoneCallback* oldObject = pPtr;
-    if (newObject != oldObject)
+    IFadeDoneCallback* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -716,14 +716,14 @@ struct IFadeDoneCallback
 
 IFadeDoneCallback** BSTSmartPointer_operator_assign_FaderMenu_2(IFadeDoneCallback** apThis, IFadeDoneCallback* apRhs)
 {
-	IFadeDoneCallback* pOld = *apThis;
-	if (apRhs != pOld)
+	IFadeDoneCallback* ptmp = *apThis;
+	if (apRhs != ptmp)
 	{
 		if (apRhs)
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			delete pOld;
+		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+			delete ptmp;
 	}
 	return apThis;
 }

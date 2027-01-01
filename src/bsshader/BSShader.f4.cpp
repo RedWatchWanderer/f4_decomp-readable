@@ -100,16 +100,16 @@ inline void ApplyConstantGroupVS(const ConstantGroup& arGroup, unsigned int auiS
 void BSShader::FlushBoneMatrices(const BSGeometry& arGeometry)
 {
     MemoryContextScope kContext(0x18);
-    BSSkin::Instance* pSkin = arGeometry.spSkinInstance;
-    unsigned int uiBones = pSkin->uiBoneCount;
-    if (uiBones) {
-        BSAutoLock<BSSpinLock>(pSkin->kLock);   // a temporary: the game takes the lock and lets it go at once
-        ConstantGroup kBones = GetConstantGroup(uiBones * 3);
-        memcpy_s(kBones.pData, uiBones * 3 * sizeof(float[4]), pSkin->pBoneMatrices, uiBones * 3 * sizeof(float[4]));
+    BSSkin::Instance* pskin = arGeometry.spSkinInstance;
+    unsigned int uinumBones = pskin->uiBoneCount;
+    if (uinumBones) {
+        BSAutoLock<BSSpinLock>(pskin->kLock);   // a temporary: the game takes the lock and lets it go at once
+        ConstantGroup kBones = GetConstantGroup(uinumBones * 3);
+        memcpy_s(kBones.pData, uinumBones * 3 * sizeof(float[4]), pskin->pBoneMatrices, uinumBones * 3 * sizeof(float[4]));
         FlushConstantGroup(kBones);
         ApplyConstantGroupVS(kBones, 10);
-        ConstantGroup kPrevBones = GetConstantGroup(uiBones * 3 + 1);
-        memcpy_s(kPrevBones.pData, uiBones * 3 * sizeof(float[4]), pSkin->pPrevBoneMatrices, uiBones * 3 * sizeof(float[4]));
+        ConstantGroup kPrevBones = GetConstantGroup(uinumBones * 3 + 1);
+        memcpy_s(kPrevBones.pData, uinumBones * 3 * sizeof(float[4]), pskin->pPrevBoneMatrices, uinumBones * 3 * sizeof(float[4]));
         FlushConstantGroup(kPrevBones);
         ApplyConstantGroupVS(kPrevBones, 9);
     }

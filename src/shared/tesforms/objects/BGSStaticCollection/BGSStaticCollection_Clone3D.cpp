@@ -189,21 +189,21 @@ void BGSStaticCollection::Clone3D(TESObjectREFR *apRequester,
                                   bool aDeepCopy) {
   arsp3d = 0;
   ModelHandle hmodel;
-  float scale = TESObjectREFR_GetScale(apRequester);
+  float fscale = TESObjectREFR_GetScale(apRequester);
   if ((!bUsePreCreatedSCOL_uValue_str ||
        BSModelDB_Demand_BSResource(BGSModelMaterialSwap::GetModel(), hmodel,
                      ModelArgs(TES_GetLODMult(this))) == BSResource::EC_NOT_EXIST) &&
-      BGSStaticCollection_GetOrCreateBaseModel(this, hmodel, bCombineStaticCollectionArtOnClone_uValue_str, false) && scale == 1.0f &&
+      BGSStaticCollection_GetOrCreateBaseModel(this, hmodel, bCombineStaticCollectionArtOnClone_uValue_str, false) && fscale == 1.0f &&
       !pSwapForm && !ExtraDataList_GetMaterialSwap(apRequester->spExtraList.pPtr)) {
     arsp3d = hmodel.pEntry->model;
   } else {
-    NiCloningProcess proc(scale);
+    NiCloningProcess proc(fscale);
     NiAVObject *clone =
         hmodel.pEntry->model
             ? static_cast<NiAVObject *>(hmodel.pEntry->model->Clone(proc))
             : 0;
     if (clone) {
-      clone->m_fScale = fabsf(scale);
+      clone->m_fScale = fabsf(fscale);
       if (clone->GetRTTI() == BGSStaticCollection_RootFacade_ms_RTTI) {
         BSFadeNode *node = static_cast<BSFadeNode *>(clone);
         ModelEntry *entry = hmodel.pEntry;

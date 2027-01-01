@@ -847,7 +847,7 @@ struct TESObjectCELL {
 // src: PC_PDB_2019 0x1403ae440
 bool TESObjectCELL_BelongsInGroup(TESObjectCELL* cell, FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
-    bool result = false;
+    bool bretval = false;
 
     if (apGroupFORM != 0 && apGroupFORM->form == formEnumString_2_iFormString)
     {
@@ -860,9 +860,9 @@ bool TESObjectCELL_BelongsInGroup(TESObjectCELL* cell, FORM* apGroupFORM, bool a
             if (!abAllowParentGroups)
                 break;
             if (cellFlag)
-                result = TESForm_BelongsInGroup(cell, apGroupFORM, abAllowParentGroups, abCurrentOnly);
+                bretval = TESForm_BelongsInGroup(cell, apGroupFORM, abAllowParentGroups, abCurrentOnly);
             else
-                result = related->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
+                bretval = related->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
             break;
         case 1:
             if (cellFlag)
@@ -870,25 +870,25 @@ bool TESObjectCELL_BelongsInGroup(TESObjectCELL* cell, FORM* apGroupFORM, bool a
             if (!TESForm_FormIDMatchesWithoutIndex(related, apGroupFORM->flags))
                 break;
             if (abAllowParentGroups || (cell->iFormFlags & 0x400))
-                result = true;
+                bretval = true;
             break;
         case 2:
         case 4:
             if (!(cell->iFormFlags & 0x400) && abAllowParentGroups && apGroupFORM->flags == TESObjectCELL_GetGroupBlockKey(cell))
-                result = true;
+                bretval = true;
             break;
         case 3:
         case 5:
             if (!(cell->iFormFlags & 0x400))
             {
                 if (apGroupFORM->flags == TESObjectCELL_GetGroupSubBlockKey(cell))
-                    result = true;
+                    bretval = true;
             }
             break;
         }
     }
 
-    return result;
+    return bretval;
 }
 }   // namespace ns_TESObjectCELL_BelongsInGroup
 
@@ -1862,7 +1862,7 @@ class TESActorBase : public TESBoundObject
 
 bool TESObjectCELL::TESObjectCELL_IsActorCellOwner(TESObjectREFR* apActor)
 {
-    bool bResult = false;
+    bool bretval = false;
 
     if (apActor && apActor->data.pObjectReference->cFormType == NPC__ID)
     {
@@ -1870,14 +1870,14 @@ bool TESObjectCELL::TESObjectCELL_IsActorCellOwner(TESObjectREFR* apActor)
         if (!pOwner || pOwner->cFormType != NPC__ID)
         {
             if (pOwner && TESObjectCELL_GetOwner() == pOwner)
-                bResult = true;
+                bretval = true;
             pOwner = apActor->data.pObjectReference;
         }
-        if (!bResult)
-            bResult = TESObjectCELL_IsActorBaseCellOwner(static_cast<TESActorBase*>(pOwner));
+        if (!bretval)
+            bretval = TESObjectCELL_IsActorBaseCellOwner(static_cast<TESActorBase*>(pOwner));
     }
 
-    return bResult;
+    return bretval;
 }
 }   // namespace ns_TESObjectCELL_IsActorCellOwner
 
@@ -1905,11 +1905,11 @@ public:
 // src: PC_PDB_2019 0x1403af860
 bool TESObjectCELL::IsActorTrespassing(TESObjectREFR* apActor)
 {
-    bool trespassing = false;
+    bool bretval = false;
     if ((apActor != TESObjectREFR_pPlayerRefr || pPlayer_2->ReportsCrime()) &&
         GetOwner() && !IsPublicArea() && !IsHandChanged())
-        trespassing = !IsActorCellOwner(apActor);
-    return trespassing;
+        bretval = !IsActorCellOwner(apActor);
+    return bretval;
 }
 }   // namespace ns_TESObjectCELL_IsActorTrespassing
 
@@ -4996,10 +4996,10 @@ NiNode* TESObjectCELL::Load3D() {
             BSMultiBoundNode* quadrant = memory ? BSMultiBoundNode_ctor(memory) : 0;
             quadrant->cullMode = 1;
             memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
-            BSMultiBound* region = memory ? BSMultiBound_ctor(memory) : 0;
+            BSMultiBound* pmultibound = memory ? BSMultiBound_ctor(memory) : 0;
             memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
-            region->spShape = memory ? BSMultiBoundAABB_ctor(memory) : 0;
-            quadrant->bound = region;
+            pmultibound->spShape = memory ? BSMultiBoundAABB_ctor(memory) : 0;
+            quadrant->bound = pmultibound;
             landNode->AttachChild(quadrant, true);
         }
 
@@ -5085,15 +5085,15 @@ NiNode* TESObjectCELL::Load3D() {
         soundMarker.reset();
         lightMarker.reset();
     }
-    BSPortalGraph* graph = CreatePortalGraph();
-    if (graph && !graph->spPortalNodeRoot.ptr) {
+    BSPortalGraph* pportalgraph = CreatePortalGraph();
+    if (pportalgraph && !pportalgraph->spPortalNodeRoot.ptr) {
         NiNode* portal = NiNode::Create();
         FixedString name;
         portal->NiObjectNET_SetName_2(*BSFixedString_ctor_char(&name, "Shared Portal Geometry"));
         BSFixedString_dtor(&name);
         portal->SetAlwaysDraw(true);
         portal->SetFixedBound(true);
-        graph->spPortalNodeRoot = portal;
+        pportalgraph->spPortalNodeRoot = portal;
     }
     cellContext.Restore();
     return root;
@@ -5801,19 +5801,19 @@ struct TESObjectCELL
 bool TESObjectCELL::HasLoadedCombinedObjects()
 {
     LOADED_CELL_DATA* p = pLoadedData;
-    bool result = false;
+    bool bloaded = false;
     if (p != NULL)
     {
-        result = p->CombinedObjectsAttached != 0;
-        if (result)
-            return result;
+        bloaded = p->CombinedObjectsAttached != 0;
+        if (bloaded)
+            return bloaded;
     }
     else
-        result = false;
+        bloaded = false;
     LOADED_CELL_DATA* q = pLoadedData;
     if (q != NULL)
-        result = BGSCombinedCellGeometryDB_CheckHandleForCell((char*)q + 0x188, this) == BSResource::EC_NONE;
-    return result;
+        bloaded = BGSCombinedCellGeometryDB_CheckHandleForCell((char*)q + 0x188, this) == BSResource::EC_NONE;
+    return bloaded;
 }
 }   // namespace ns_TESObjectCELL_HasLoadedCombinedObjects
 
@@ -5877,7 +5877,7 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
     ;
     TESForm* lockList;
     TESForm* v1019;
-    unsigned int v1020;
+    unsigned int eformType;
     __int64 v1021;
     __int64 actorBase;
     unsigned char v1035;
@@ -5898,14 +5898,14 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
     lockList = ExtraDataList_GetLockList((__int64)(v1004));
     v1019 = lockList;
     if (lockList != (__int64)0) {
-        v1020 = (unsigned int)(lockList->cFormType);
-        if (v1020 == (unsigned int)45) {
+        eformType = (unsigned int)(lockList->cFormType);
+        if (eformType == (unsigned int)45) {
             v1021 = (__int64)((arActor));
             actorBase = (__int64)Actor_GetActorBase((__int64)(v1021));
             v1035 = (unsigned char)(actorBase == reinterpret_cast<__int64>(v1019));
             vret = (((unsigned char)(v1035)) != 0); goto L_ret;
         }
-        if (v1020 == (unsigned int)94) {
+        if (eformType == (unsigned int)94) {
             v1038 = (__int64)((arActor));
             v1039 = 0;
             actorBase2 = (__int64)Actor_GetActorBase((__int64)(v1038));
@@ -6845,13 +6845,13 @@ CellData* TESObjectCELL::TESObjectCELL_GetRegionList(bool abCreateIfNotFound) th
     if (flags & 1) {
         return 0;
     }
-    CellData* data = ExtraDataList_GetRegionList(spExtraList);
-    if (!data && abCreateIfNotFound) {
+    CellData* plist = ExtraDataList_GetRegionList(spExtraList);
+    if (!plist && abCreateIfNotFound) {
         void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
-        data = memory ? TESRegionList_ctor(memory, 0) : 0;
-        ExtraDataList_SetRegionList(spExtraList, data);
+        plist = memory ? TESRegionList_ctor(memory, 0) : 0;
+        ExtraDataList_SetRegionList(spExtraList, plist);
     }
-    return data;
+    return plist;
 }
 }   // namespace ns_TESObjectCELL_GetRegionList
 
@@ -7522,20 +7522,20 @@ struct TESObjectCELL {
 
 extern "C" void* TESObjectCELL_GetWaterType(const TESObjectCELL* self)
 {
-    void* result = ExtraDataList_GetWaterType(self->spExtraList);
-    if (result == nullptr) {
+    void* pretwater = ExtraDataList_GetWaterType(self->spExtraList);
+    if (pretwater == nullptr) {
         if ((self->flags40 & 1) == 0) {
             void* pworld = self->pWorldSpace;
             if (pworld != nullptr) {
-                result = TESWorldSpace_GetWaterType(pworld);
-                if (result != nullptr) {
-                    return result;
+                pretwater = TESWorldSpace_GetWaterType(pworld);
+                if (pretwater != nullptr) {
+                    return pretwater;
                 }
             }
         }
-        result = pDefaultWater;
+        pretwater = pDefaultWater;
     }
-    return result;
+    return pretwater;
 }
 }   // namespace ns_TESObjectCELL_GetWaterType
 
@@ -8150,13 +8150,13 @@ struct FlaggedNode
 // True when the set flag is on (the inverted flag flips it); otherwise, unless inverted, asks the child.
 bool TESObjectCELL_CantTravelFrom(FlaggedNode* node)
 {
-    bool result = false;
+    bool bflag = false;
     if ((node->flags & FlaggedNode::kSet) != 0)
-        result = true;
+        bflag = true;
     bool inverted = (node->flags & FlaggedNode::kInverted) != 0;
     if (inverted)
-        result = !result;
-    if (result)
+        bflag = !bflag;
+    if (bflag)
         return true;
     if (!inverted && node->child)
         return TESWorldSpace_CantTravelFrom(node->child);
@@ -8924,21 +8924,21 @@ void TESObjectCELL::RemoveReference(TESObjectREFR *apRef) {
   }
   apRef->SetParentCell(0);
   if (base == pPlaneMarker) {
-    OcclusionPlaneLinkedRefData *links = ExtraDataList_GetOcclusionPlaneLinkedRefData(apRef->spExtraList);
-    if (links) {
+    OcclusionPlaneLinkedRefData *pdata = ExtraDataList_GetOcclusionPlaneLinkedRefData(apRef->spExtraList);
+    if (pdata) {
       for (int i = 0; i < 4; ++i) {
-        if (!links->hLinkedRefs[i].value)
+        if (!pdata->hLinkedRefs[i].value)
           continue;
         NiPointer<TESObjectREFR> splinkedRef;
-        RefManager::GetSmartPointer(links->hLinkedRefs[i], splinkedRef);
-        OcclusionPlaneLinkedRefData *other =
+        RefManager::GetSmartPointer(pdata->hLinkedRefs[i], splinkedRef);
+        OcclusionPlaneLinkedRefData *plinkedData =
             ExtraDataList_GetOcclusionPlaneLinkedRefData(splinkedRef.m_pObject->spExtraList);
-        if (other) {
+        if (plinkedData) {
           for (int j = 0; j < 4; ++j) {
             NiPointer<TESObjectREFR> splinkedRef2;
-            RefManager::GetSmartPointer(links->hLinkedRefs[j], splinkedRef2);
+            RefManager::GetSmartPointer(pdata->hLinkedRefs[j], splinkedRef2);
             if (splinkedRef2.m_pObject == apRef)
-              other->hLinkedRefs[j].value = 0;
+              plinkedData->hLinkedRefs[j].value = 0;
           }
         }
       }
@@ -9917,12 +9917,12 @@ void TESObjectCELL::ClearReference3D() throw() {
       if (ref != TESObjectREFR_pPlayerRefr) {
         NiAVObject *pNav = TESObjectREFR_Get3D(ref);
         if (pNav && pNav->TestFlag(14)) {
-          BSFadeNode *fade = pNav->IsFadeNode();
-          if (fade) {
-            fade->fCurrentFade = 0;
-            fade->fCurrentDecalFade = 0;
-            fade->fPreviousMaxA = 1;
-            fade->m_uFlags.Clear(uint64_t(1) << 37);
+          BSFadeNode *pfadenode = pNav->IsFadeNode();
+          if (pfadenode) {
+            pfadenode->fCurrentFade = 0;
+            pfadenode->fCurrentDecalFade = 0;
+            pfadenode->fPreviousMaxA = 1;
+            pfadenode->m_uFlags.Clear(uint64_t(1) << 37);
           }
         }
         ref->Set3D(0, true);
@@ -10200,13 +10200,13 @@ extern void TESObjectCELL_CellRefLockEnter(TESObjectCELL *self) throw();
 unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocation, float afRadius,
                                                         BSTObjectArena &arRetDoors) {
   ScopedMemoryContext context(0x64);
-  float fRadiusSq = afRadius * afRadius;
+  float radiusSq = afRadius * afRadius;
   TESObjectCELL_CellRefLockEnter(this);
   for (int i = ReferencesA_iSize - 1; i >= 0; --i) {
     NiPointer<TESObjectREFR> spref(ReferencesA_pBuffer[i]);
     if (spref && !spref->IsDeleted() && !spref->IsDisabled() && spref->pObjectReference->formType == 0x20 &&
         spref->pObjectReference != pJailMarker && spref->pExtraList->HasType(0x2b) &&
-        !(TESObjectREFR_GetDistanceSqFromPoint(spref, arLocation) > fRadiusSq))
+        !(TESObjectREFR_GetDistanceSqFromPoint(spref, arLocation) > radiusSq))
       BSTObjectArena_Add_TESObjectREFR_NiPointer(&arRetDoors, spref);
   }
   kSpinLock.Unlock();
@@ -10686,9 +10686,9 @@ int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 // src: PC_PDB_2019 0x1403bc550
 void TESObjectCELL::GetLocalMapTexturePath(BSStringT<char, -1, DynamicMemoryManagementPol>& aString) {
     char ppath[260];
-    TESFile* pFile = GetFile(0);
-    if (pFile) {
-        FormatTextBuffer(ppath, 260, "%s%s", ".\\Data\\Textures\\Maps\\", pFile->m_Filename);
+    TESFile* pfile = GetFile(0);
+    if (pfile) {
+        FormatTextBuffer(ppath, 260, "%s%s", ".\\Data\\Textures\\Maps\\", pfile->m_Filename);
         ppath[strlen(ppath) - 4] = '\0';
         strcat_s(ppath, 260, "\\");
     } else {
@@ -10863,10 +10863,10 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
     RegionNode* pcurrent = GetRegionList(true);
     if (IsInterior() || !pcurrent)
         return 0.0f;
-    int eb = -1;
-    float f = 3.402823466e+38F;
-    float s;
-    float h;
+    int icurrentOverride = -1;
+    float fcurrentScale = 3.402823466e+38F;
+    float fscaleRegion;
+    float ftemp;
     RegionData* pdata;
     BoundaryNode* pcurrentRPL;
     RegionDataRecord* pdataObjects;
@@ -10879,7 +10879,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             pcurrent = pcurrent->GetNext();
             continue;
         }
-        s = 0.0f;
+        fscaleRegion = 0.0f;
         pdata = pcurrent->GetItem()->GetData()->TESRegionDataList_Find(kind);
         if (!pdata || !pdata->Validate())
         {
@@ -10888,13 +10888,13 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         }
         if (pdata->IsOverride())
         {
-            if (pdata->GetPriority() <= eb)
+            if (pdata->GetPriority() <= icurrentOverride)
             {
                 pcurrent = pcurrent->GetNext();
                 continue;
             }
         }
-        else if (eb >= 0)
+        else if (icurrentOverride >= 0)
         {
             pcurrent = pcurrent->GetNext();
             continue;
@@ -10902,23 +10902,23 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         pcurrentRPL = pcurrent->GetItem()->GetBoundaries();
         while (pcurrentRPL && pcurrentRPL->GetItem())
         {
-            if (s > 0.0)
+            if (fscaleRegion > 0.0)
                 break;
-            h = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(point, (float)pcurrentRPL->GetItem()->GetNext());
-            if (h > 1.0)
-                h = 1.0f;
-            s = MaximumWeight(s, h);
+            ftemp = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(point, (float)pcurrentRPL->GetItem()->GetNext());
+            if (ftemp > 1.0)
+                ftemp = 1.0f;
+            fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
             pcurrentRPL = pcurrentRPL->GetNext();
         }
-        if (!(s > 0.0f))
+        if (!(fscaleRegion > 0.0f))
         {
             pcurrent = pcurrent->GetNext();
             continue;
         }
         if (pdata->IsOverride())
         {
-            f = 3.402823466e+38F;
-            eb = pdata->GetPriority();
+            fcurrentScale = 3.402823466e+38F;
+            icurrentOverride = pdata->GetPriority();
         }
         if (pdata->GetID() == 2 && query && query->GetObjectA() && query->GetID() == 0)
         {
@@ -10941,20 +10941,20 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         }
         while (pcurrentRPL && pcurrentRPL->GetItem())
         {
-            h = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(point, (float)pcurrentRPL->GetItem()->GetNext());
-            if (h > 1.0)
-                h = 1.0f;
-            s = MaximumWeight(s, h);
+            ftemp = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(point, (float)pcurrentRPL->GetItem()->GetNext());
+            if (ftemp > 1.0)
+                ftemp = 1.0f;
+            fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
             pcurrentRPL = pcurrentRPL->GetNext();
         }
-        if(f >= s) f=s;
+        if(fcurrentScale >= fscaleRegion) fcurrentScale=fscaleRegion;
         pcurrent = pcurrent->GetNext();
     }
-    if (!(f >= 0.0f))
-        f = 0.0f;
-    if (f > 1.0)
-        f = 0.0f;
-    return f;
+    if (!(fcurrentScale >= 0.0f))
+        fcurrentScale = 0.0f;
+    if (fcurrentScale > 1.0)
+        fcurrentScale = 0.0f;
+    return fcurrentScale;
 }
 
 }
@@ -11776,19 +11776,19 @@ unsigned char TESObjectCELL_FindInFileFast(TESObjectCELL* apThis, TESFile* apFil
 	if (uc82)
 	{
 	EXTERIOR_DATA* p502 = apThis->pCellData;
-	unsigned int v4;
+	unsigned int icellY;
 	unsigned int icellX;
 	if (p502)
 	{
 	icellX = p502->iCellX;
-	v4 = p502->iCellY;
+	icellY = p502->iCellY;
 	}
 	else
 	{
 	icellX = 0;
-	v4 = 0;
+	icellY = 0;
 	}
-	TESWorldSpace_FindCellInFile(uc82, apFile, icellX, v4);
+	TESWorldSpace_FindCellInFile(uc82, apFile, icellX, icellY);
 	}
 	}
 	unsigned int tESForm = TESFile_GetTESForm(apFile);
@@ -12066,10 +12066,10 @@ void TESObjectCELL::TESObjectCELL_LoadedVisibleDistantRef(TESObjectREFR* apRef)
     Data* data = apRef->GetData();
     if ((uint8_t)(data->flags >> 14) & 1)
     {
-        Target* target = data->IsFadeNode();
-        if (target)
+        Target* pfn = data->IsFadeNode();
+        if (pfn)
         {
-            target->unk1B8 = 0;
+            pfn->unk1B8 = 0;
         }
     }
 }
@@ -12180,17 +12180,17 @@ private:
 // src: PC_PDB_2019 0x1403be790
 void TESObjectCELL::SkipVisibleDistantFadeForLoadedCells() {
   for (unsigned i = 0; i < TES_GetExteriorBufferSize(tes_2); ++i) {
-    TESObjectCELL *pCell = tes_2->pInteriorBuffer[i];
-    if (pCell) {
-      pCell->pLoadedData->uiVisibleDistantFadeInTime = 0;
-      pCell->pLoadedData->iQueuedDistantRefCount = 0;
-      pCell->CellRefLockEnter();
-      LockCell(pCell->kSpinLock);
+    TESObjectCELL *pcell = tes_2->pInteriorBuffer[i];
+    if (pcell) {
+      pcell->pLoadedData->uiVisibleDistantFadeInTime = 0;
+      pcell->pLoadedData->iQueuedDistantRefCount = 0;
+      pcell->CellRefLockEnter();
+      LockCell(pcell->kSpinLock);
       int result = 1;
-      for (int j = pCell->ReferencesA.size - 1; j >= 0 && result == 1; --j)
-        result = SkipVisibleDistantFadeFunc(static_cast<NiPointer<TESObjectREFR> *>(pCell->ReferencesA.QBuffer())[static_cast<unsigned>(j)]);
-      pCell->kSpinLock.Unlock();
-      pCell->kSpinLock.Unlock();
+      for (int j = pcell->ReferencesA.size - 1; j >= 0 && result == 1; --j)
+        result = SkipVisibleDistantFadeFunc(static_cast<NiPointer<TESObjectREFR> *>(pcell->ReferencesA.QBuffer())[static_cast<unsigned>(j)]);
+      pcell->kSpinLock.Unlock();
+      pcell->kSpinLock.Unlock();
     }
   }
 }
@@ -12342,13 +12342,13 @@ bool TESObjectCELL::RenderTestPos(TESObjectCELL *apCell,
                                   const NiPoint3 &aTestPos,
                                   RENDER_TEST_DATA *apTestData) {
   bool passed = true;
-  int pitch = 45;
+  int ixangle = 45;
   for (size_t elevations = 3; elevations; --elevations) {
     float radiansPerDegree = DEG_TO_RAD_TESObjectCELL;
     NiMatrix3 pitchRotation;
-    const float &pitchRadians = -(pitch * radiansPerDegree);
+    const float &pitchRadians = -(ixangle * radiansPerDegree);
     makeXRotation(pitchRotation, pitchRadians);
-    pitch -= 45;
+    ixangle -= 45;
 
     int yaw = 0;
     size_t directions = 8;
@@ -12535,13 +12535,13 @@ bool TESObjectCELL::RenderTestPosRot(TESObjectCELL* apCell, const NiPoint3& aTes
     NiUpdateData UpdateData;
     cameraRoot.GetAt(0)->Update(UpdateData);
 
-    unsigned __int64 uiStartTime = GetTickCount64();
+    unsigned __int64 istarttime = GetTickCount64();
     appMain->Swap();
     DrawWorld::QGeometryListCullingProcess();
     BSShaderManager::UpdateTimers(true);
 
     RENDER_FAILURE_DATA faildata;
-    faildata.RenderData.uiTotalTime = GetTickCount64() - uiStartTime;
+    faildata.RenderData.uiTotalTime = GetTickCount64() - istarttime;
     faildata.RenderData.uiGeometryCount = 0;
     faildata.RenderData.uiTriangleCount = 0;
     unsigned short usActiveLights = BSShaderManager_St->GetActiveLightCount();
@@ -12703,13 +12703,13 @@ void TESObjectCELL_SaveRenderFailureData(RENDER_FAILURE_DATA *report) {
       file = openReport(pfilename, 2);
       file->methods->seek(file, 0, 0);
     }
-    float fx, fy, rz;
-    NiMatrix3_ToEulerAnglesXYZ(report->orientation, fx, fy, rz);
+    float fx, fy, fz;
+    NiMatrix3_ToEulerAnglesXYZ(report->orientation, fx, fy, fz);
     FormatTextBuffer(ptext, sizeof(ptext),
                      "(%08X)\t(%.2f, %.2f, %.2f)\t(%.2f, %.2f, "
                      "%.2f)\t%I64u\t%u\t%u\t%u\t%u\r\n",
                      report->pTestCell->iFormID, report->x, report->y, report->z,
-                     fx * RAD_TO_DEG_TESObjectCELL, fy * RAD_TO_DEG_TESObjectCELL, rz * RAD_TO_DEG_TESObjectCELL,
+                     fx * RAD_TO_DEG_TESObjectCELL, fy * RAD_TO_DEG_TESObjectCELL, fz * RAD_TO_DEG_TESObjectCELL,
                      report->RenderData_uiTotalTime, report->RenderData_uiGeometryCount, report->RenderData_uiTriangleCount,
                      report->RenderData_uiNewRenderPassCount, report->RenderData_uiActiveLights);
     file->writeBytes(ptext, (unsigned)strlen(ptext));
@@ -13232,7 +13232,7 @@ static inline int CellCoordinate(float value) {
     return static_cast<int>(whole) >> 12;
 }
 unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
-    unsigned count = 0;
+    unsigned iretval = 0;
     Grid* grid = tes_2->pInteriorCell;
     if (grid) {
         int cellX = (static_cast<int>(aCoord.x) - 2048) >> 12;
@@ -13241,37 +13241,37 @@ unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
         SeenData_GetPosForCoord(&aCoord, true, &x, &y);
         VisibilityMask* centerMask = TESObjectCELL_GetIntSeenSection(grid, cellX, cellY, false);
         if (centerMask && SeenData_IsSeenBitTrue(centerMask, x, y))
-            ++count;
-        VisibilityMask* northMask = 0;
+            ++iretval;
+        VisibilityMask* pnorthseen = 0;
         bool crossesNorth = false;
         if (y == 15) {
             crossesNorth = true;
-            northMask = TESObjectCELL_GetIntSeenSection(grid, cellX, cellY + 1, false);
-            if (northMask && SeenData_IsSeenBitTrue(northMask, x, 0))
-                ++count;
+            pnorthseen = TESObjectCELL_GetIntSeenSection(grid, cellX, cellY + 1, false);
+            if (pnorthseen && SeenData_IsSeenBitTrue(pnorthseen, x, 0))
+                ++iretval;
         } else if (centerMask && SeenData_IsSeenBitTrue(centerMask, x, y + 1))
-            ++count;
+            ++iretval;
         VisibilityMask* eastMask = 0;
-        bool crossesEast = false;
+        bool beast = false;
         if (x == 15) {
-            crossesEast = true;
+            beast = true;
             eastMask = TESObjectCELL_GetIntSeenSection(grid, cellX + 1, cellY, false);
             if (eastMask && SeenData_IsSeenBitTrue(eastMask, 0, y))
-                ++count;
+                ++iretval;
         } else if (centerMask && SeenData_IsSeenBitTrue(centerMask, x + 1, y))
-            ++count;
+            ++iretval;
         if (crossesNorth) {
-            if (crossesEast) {
-                VisibilityMask* cornerMask = TESObjectCELL_GetIntSeenSection(grid, cellX + 1, cellY + 1, false);
-                if (cornerMask && SeenData_IsSeenBitTrue(cornerMask, 0, 0))
-                    ++count;
-            } else if (northMask && SeenData_IsSeenBitTrue(northMask, x + 1, 0))
-                ++count;
-        } else if (crossesEast) {
+            if (beast) {
+                VisibilityMask* pnortheastseen = TESObjectCELL_GetIntSeenSection(grid, cellX + 1, cellY + 1, false);
+                if (pnortheastseen && SeenData_IsSeenBitTrue(pnortheastseen, 0, 0))
+                    ++iretval;
+            } else if (pnorthseen && SeenData_IsSeenBitTrue(pnorthseen, x + 1, 0))
+                ++iretval;
+        } else if (beast) {
             if (eastMask && SeenData_IsSeenBitTrue(eastMask, 0, y + 1))
-                ++count;
+                ++iretval;
         } else if (centerMask && SeenData_IsSeenBitTrue(centerMask, x + 1, y + 1))
-            ++count;
+            ++iretval;
     } else {
         CellTable* pworld = TES_GetWorldSpace(tes_2);
         if (pworld) {
@@ -13281,48 +13281,48 @@ unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
             SeenData_GetPosForCoord(&aCoord, false, &x, &y);
             unsigned column = static_cast<unsigned>(static_cast<short>(cellX)) << 16;
             unsigned row = static_cast<unsigned short>(cellY);
-            TESObjectCELL* centerCell = TESWorldSpace_GetCellFromKey(pworld, (column | row));
-            VisibilityMask* centerMask = centerCell ? ExtraDataList_GetSeenData(centerCell->spExtraList) : 0;
-            if ((centerMask && SeenData_IsSeenBitTrue(centerMask, x, y)) || (centerCell && (centerCell->flags & 1)))
-                ++count;
-            VisibilityMask* northMask = 0;
-            TESObjectCELL* northCell = 0;
+            TESObjectCELL* pcenterCell = TESWorldSpace_GetCellFromKey(pworld, (column | row));
+            VisibilityMask* pseen = pcenterCell ? ExtraDataList_GetSeenData(pcenterCell->spExtraList) : 0;
+            if ((pseen && SeenData_IsSeenBitTrue(pseen, x, y)) || (pcenterCell && (pcenterCell->flags & 1)))
+                ++iretval;
+            VisibilityMask* pnorthseen = 0;
+            TESObjectCELL* pnorthCell = 0;
             bool crossesNorth = false;
             if (y == 15) {
                 crossesNorth = true;
-                northCell = TESWorldSpace_GetCellFromKey(pworld, (column | static_cast<unsigned short>(cellY + 1)));
-                northMask = northCell ? ExtraDataList_GetSeenData(northCell->spExtraList) : 0;
-                if ((northMask && SeenData_IsSeenBitTrue(northMask, x, 0)) || (northCell && (northCell->flags & 1)))
-                    ++count;
-            } else if ((centerMask && SeenData_IsSeenBitTrue(centerMask, x, y + 1)) || (centerCell && (centerCell->flags & 1)))
-                ++count;
+                pnorthCell = TESWorldSpace_GetCellFromKey(pworld, (column | static_cast<unsigned short>(cellY + 1)));
+                pnorthseen = pnorthCell ? ExtraDataList_GetSeenData(pnorthCell->spExtraList) : 0;
+                if ((pnorthseen && SeenData_IsSeenBitTrue(pnorthseen, x, 0)) || (pnorthCell && (pnorthCell->flags & 1)))
+                    ++iretval;
+            } else if ((pseen && SeenData_IsSeenBitTrue(pseen, x, y + 1)) || (pcenterCell && (pcenterCell->flags & 1)))
+                ++iretval;
             VisibilityMask* eastMask = 0;
-            TESObjectCELL* eastCell = 0;
+            TESObjectCELL* peastCell = 0;
             bool crossesEast = false;
             if (x == 15) {
                 crossesEast = true;
-                eastCell = TESWorldSpace_GetCellFromKey(pworld, ((column + 0x10000u) | row));
-                eastMask = eastCell ? ExtraDataList_GetSeenData(eastCell->spExtraList) : 0;
-                if ((eastMask && SeenData_IsSeenBitTrue(eastMask, 0, y)) || (eastCell && (eastCell->flags & 1)))
-                    ++count;
-            } else if ((centerMask && SeenData_IsSeenBitTrue(centerMask, x + 1, y)) || (centerCell && (centerCell->flags & 1)))
-                ++count;
+                peastCell = TESWorldSpace_GetCellFromKey(pworld, ((column + 0x10000u) | row));
+                eastMask = peastCell ? ExtraDataList_GetSeenData(peastCell->spExtraList) : 0;
+                if ((eastMask && SeenData_IsSeenBitTrue(eastMask, 0, y)) || (peastCell && (peastCell->flags & 1)))
+                    ++iretval;
+            } else if ((pseen && SeenData_IsSeenBitTrue(pseen, x + 1, y)) || (pcenterCell && (pcenterCell->flags & 1)))
+                ++iretval;
             if (crossesNorth) {
                 if (crossesEast) {
                     TESObjectCELL* cornerCell = TESWorldSpace_GetCellFromKey(pworld, ((column + 0x10000u) | static_cast<unsigned short>(cellY + 1)));
-                    VisibilityMask* cornerMask = cornerCell ? ExtraDataList_GetSeenData(cornerCell->spExtraList) : 0;
-                    if ((cornerMask && SeenData_IsSeenBitTrue(cornerMask, 0, 0)) || (cornerCell && (cornerCell->flags & 1)))
-                        ++count;
-                } else if ((northMask && SeenData_IsSeenBitTrue(northMask, x + 1, 0)) || (northCell && (northCell->flags & 1)))
-                    ++count;
+                    VisibilityMask* pnortheastseen = cornerCell ? ExtraDataList_GetSeenData(cornerCell->spExtraList) : 0;
+                    if ((pnortheastseen && SeenData_IsSeenBitTrue(pnortheastseen, 0, 0)) || (cornerCell && (cornerCell->flags & 1)))
+                        ++iretval;
+                } else if ((pnorthseen && SeenData_IsSeenBitTrue(pnorthseen, x + 1, 0)) || (pnorthCell && (pnorthCell->flags & 1)))
+                    ++iretval;
             } else if (crossesEast) {
-                if ((eastMask && SeenData_IsSeenBitTrue(eastMask, 0, y + 1)) || (eastCell && (eastCell->flags & 1)))
-                    ++count;
-            } else if ((centerMask && SeenData_IsSeenBitTrue(centerMask, x + 1, y + 1)) || (centerCell && (centerCell->flags & 1)))
-                ++count;
+                if ((eastMask && SeenData_IsSeenBitTrue(eastMask, 0, y + 1)) || (peastCell && (peastCell->flags & 1)))
+                    ++iretval;
+            } else if ((pseen && SeenData_IsSeenBitTrue(pseen, x + 1, y + 1)) || (pcenterCell && (pcenterCell->flags & 1)))
+                ++iretval;
         }
     }
-    return count;
+    return iretval;
 }
 }   // namespace ns_TESObjectCELL_GetSeenValue
 
@@ -15349,19 +15349,19 @@ private:
 bool TESObjectCELL::AttemptNearbyRoomAttach(TESObjectREFR* apRef, NiAVObject* apRef3D, BSTScrapSet<RefHandle>& arMultiboundsExamined, bool& arFoundRoom)
 {
     bool foundAttach = false;
-    TESObjectREFR* pMultiBound = apRef->pExtraList->GetMultiBoundRef();
-    if (pMultiBound) {
-        arMultiboundsExamined.SetAt(pMultiBound->GetHandle());
-        foundAttach = AttachObjectToRoom(apRef, apRef3D, pMultiBound, arFoundRoom, false);
+    TESObjectREFR* pcurMultiBound = apRef->pExtraList->GetMultiBoundRef();
+    if (pcurMultiBound) {
+        arMultiboundsExamined.SetAt(pcurMultiBound->GetHandle());
+        foundAttach = AttachObjectToRoom(apRef, apRef3D, pcurMultiBound, arFoundRoom, false);
         if (!foundAttach) {
-            BSSimpleList<RefHandle>* pportalList = pMultiBound->pExtraList->GetRoomLinkedPortalRefList();
+            BSSimpleList<RefHandle>* pportalList = pcurMultiBound->pExtraList->GetRoomLinkedPortalRefList();
             while (pportalList) {
                 NiPointer<TESObjectREFR> spportalRef;
                 GetRefSmartPointer(pportalList->m_item, spportalRef);
                 if (spportalRef) {
-                    for (unsigned int i = 0; i < 2 && !foundAttach; ++i) {
+                    for (unsigned int curLinkedRef = 0; curLinkedRef < 2 && !foundAttach; ++curLinkedRef) {
                         NiPointer<TESObjectREFR> sptestRef;
-                        GetRefSmartPointer(spportalRef->pExtraList->GetPortalLinkedRoomRef(i), sptestRef);
+                        GetRefSmartPointer(spportalRef->pExtraList->GetPortalLinkedRoomRef(curLinkedRef), sptestRef);
                         TESObjectREFR* pTest = sptestRef.m_pObject;
                         if (pTest) {
                             arMultiboundsExamined.SetAt(pTest->GetHandle());
@@ -18132,11 +18132,11 @@ bool AttachToPortalInRoom(TESObjectCELL *const apCell, BSMultiBoundNode *const a
     BSPortal *pFirstPortal = 0;
     bool refIsActor = AsActor(apRef) != 0;
     while (portalIter && !multiplePortalsFound) {
-      BSPortal *pPortal = portals.GetNext(portalIter);
-      if (pPortal && pPortal->TestIntersection(apChild->m_kWorldBound)) {
+      BSPortal *pportal = portals.GetNext(portalIter);
+      if (pportal && pportal->TestIntersection(apChild->m_kWorldBound)) {
         TESObjectREFR_SetMultiBoundRef(apRef, 0);
         if (!portalFound) {
-          pFirstPortal = pPortal;
+          pFirstPortal = pportal;
           portalFound = true;
         } else {
           NiNode *pParent = apChild->GetParent();
@@ -18359,26 +18359,26 @@ bool AttemptPortalListAttach(TESObjectCELL* const apCell, TESObjectREFR* const a
     else
         pportalGraph = 0;
 
-    NiTListIterator kPos = pportalGraph->lPortalList.GetHeadPos();
+    NiTListIterator portalIter = pportalGraph->lPortalList.GetHeadPos();
     bool foundMultiplePortals = false;
     // Q14: taking the world bound reference before the loop hoists lea [r12+0xb0] and matches register allocation.
     const NiBound& childBound = apChild->m_kWorldBound;
-    BSPortal* apFirstPortal = 0;
-    if (kPos)
+    BSPortal* pattachportal = 0;
+    if (portalIter)
     {
         do
         {
             if (foundMultiplePortals)
                 break;
-            BSPortal* pcurPortal = pportalGraph->lPortalList.GetNext(kPos);
+            BSPortal* pcurPortal = pportalGraph->lPortalList.GetNext(portalIter);
             if (pcurPortal->TestIntersection(childBound))
             {
-                if (!apFirstPortal)
-                    apFirstPortal = pcurPortal;
+                if (!pattachportal)
+                    pattachportal = pcurPortal;
                 else
                     foundMultiplePortals = true;
             }
-        } while (kPos);
+        } while (portalIter);
     }
 
     bool bAttached = false;
@@ -18402,9 +18402,9 @@ bool AttemptPortalListAttach(TESObjectCELL* const apCell, TESObjectREFR* const a
             bAttached = true;
         }
     }
-    else if (apFirstPortal)
+    else if (pattachportal)
     {
-        NiNode* apPortalNode = apFirstPortal->spSharedGeometry;
+        NiNode* apPortalNode = pattachportal->spSharedGeometry;
         if (apChild->m_pkParent == apPortalNode)
             bAttached = true;
         else
@@ -20853,11 +20853,11 @@ struct RefArray {
 unsigned int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(RefArray* array, NiNode* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(aP0);
+    unsigned int iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[iindex]) RefPointer(aP0);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode
 
@@ -21002,13 +21002,13 @@ uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREF
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(void*));
-    if (index != 0xffffffff)
+    uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(void*));
+    if (iindex != 0xffffffff)
     {
         Ref* p = aP0->m_pObject;
         if (p)
             p->AddRef();
-        Ref** slot = &array->data[index];
+        Ref** slot = &array->data[iindex];
         if (slot)
             *slot = p;
         if (p)
@@ -21016,7 +21016,7 @@ uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREF
     }
     if (aP0->m_pObject)
         aP0->m_pObject->Release();
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR
 
@@ -21181,12 +21181,12 @@ void Tree::BSTBTreePolicy_ClearNode_CollectedObjectData(Node*& appNode, void* ar
     if (pnode != nullptr) {
         uint32_t uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            Node** p = pnode->children;
+            Node** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_CollectedObjectData(*p, arFunctor, abFreeMemory);
-                ++p;
+                BSTBTreePolicy_ClearNode_CollectedObjectData(*ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
             } while (--uientry != 0);
-            BSTBTreePolicy_ClearNode_CollectedObjectData(*p, arFunctor, abFreeMemory);
+            BSTBTreePolicy_ClearNode_CollectedObjectData(*ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
@@ -21595,10 +21595,10 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     } else {
         it = Data();
     }
-    int result = 1;
-    while (it != UInt32EndIter(this).ptr && result == 1) {
+    int eResult = 1;
+    while (it != UInt32EndIter(this).ptr && eResult == 1) {
         bshouldDelete = false;
-        result = TESObjectCELL_lambda_ecfda5c3_operator_call(aFunctor, it, &bshouldDelete);
+        eResult = TESObjectCELL_lambda_ecfda5c3_operator_call(aFunctor, it, &bshouldDelete);
         if (bshouldDelete) {
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
@@ -21649,27 +21649,27 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry* prev = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (cur->Item.pPtr == arKey->pPtr) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                if (pentry->Item.pPtr == arKey->pPtr) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) prev->pNext = sentinel;
-                        cur->~BSTScatterTableEntry();
+                    if (pfree == sentinel) {
+                        if (pprev) pprev->pNext = sentinel;
+                        pentry->~BSTScatterTableEntry();
                     } else {
-                        cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -22510,10 +22510,10 @@ int TESObjectCELL_lambda_9d229b4f_operator_call(EntryVisitor* visitor, TESObject
 // Visits every grid entry of kind 8, starting at startEntry when one is given, until the visitor stops returning 1.
 int GridCellArray_ForEachAttachedCell_lambda_9d229b4f(GridCellArray* grid, EntryVisitor* arFunctor, TESObjectCELL* apStartCell)
 {
-    int result = 1;
-    for (uint32_t x = 0; x < grid->iDimension && result == 1; ++x)
+    int eresult = 1;
+    for (uint32_t x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
+        for (uint32_t y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
@@ -22526,11 +22526,11 @@ int GridCellArray_ForEachAttachedCell_lambda_9d229b4f(GridCellArray* grid, Entry
                     }
                     apStartCell = 0;
                 }
-                result = TESObjectCELL_lambda_9d229b4f_operator_call(arFunctor, pcell);
+                eresult = TESObjectCELL_lambda_9d229b4f_operator_call(arFunctor, pcell);
             }
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_9d229b4f
 

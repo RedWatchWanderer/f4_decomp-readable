@@ -441,17 +441,17 @@ struct BGSPackageDataList
 
 bool BGSPackageDataList::QUsesCurrLoc()
 {
-    uint32_t index = 0;
+    uint32_t i = 0;
     bool bresult = false;
-    while (index < uiDataSize)
+    while (i < uiDataSize)
     {
-        Entry* entry = pDataA[index];
+        Entry* entry = pDataA[i];
         if (entry && entry->QIsCurrLoc())
         {
-            index = uiDataSize;
+            i = uiDataSize;
             bresult = true;
         }
-        ++index;
+        ++i;
     }
     return bresult;
 }
@@ -555,15 +555,15 @@ void BGSPackageDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, const BGS
     uint32_t ialteredData = 0;
     const uint32_t icountPosition = apSaveGameBuffer->StartVariableSizedValue();
     for (uint32_t i = 0; i < uiDataSize; ++i) {
-        IPackageData* pData = pDataA[i];
+        IPackageData* pdata = pDataA[i];
         uint8_t uID = pUIDsA[i];
-        const BSFixedString& typeID = pData->GetTypeName();
+        const BSFixedString& typeID = pdata->GetTypeName();
         IPackageData* pBaseline = apBaselineData->GetByUID(uID);
-        if (!(pBaseline->GetTypeName() == typeID) || pData->Compare(pBaseline)) {
+        if (!(pBaseline->GetTypeName() == typeID) || pdata->Compare(pBaseline)) {
             ++ialteredData;
             apSaveGameBuffer->SaveData(uID);
             apSaveGameBuffer->SaveString(typeID.QString(), 0);
-            pData->SaveGame(apSaveGameBuffer);
+            pdata->SaveGame(apSaveGameBuffer);
         }
     }
     apSaveGameBuffer->SaveVariableSizedValue(ialteredData, icountPosition);
@@ -824,28 +824,28 @@ public:
 unsigned char BGSPackageDataList::GetNextUID()
 {
     unsigned char ucresult = ucNextUID;
-    bool bInUse = true;
-    unsigned int uiTries = 0;
-    while (bInUse && uiTries < 0xff)
+    bool bkeepLooking = true;
+    unsigned int uiattempts = 0;
+    while (bkeepLooking && uiattempts < 0xff)
     {
         ucresult = ucNextUID;
         unsigned int uiCount = uiDataSize;
-        ++uiTries;
+        ++uiattempts;
         unsigned char ucNext = ucresult + 1;
         ucNextUID = ucNext;
         if (ucNextUID >= 0xff)
             ucNextUID = 0;
-        bInUse = false;
+        bkeepLooking = false;
         for (unsigned int i = 0; i < uiCount; ++i)
         {
             if (pUIDsA[i] == ucresult)
             {
-                bInUse = true;
+                bkeepLooking = true;
                 i = uiCount;
             }
         }
     }
-    if (bInUse)
+    if (bkeepLooking)
         ucresult = 0xff;
     return ucresult;
 }
@@ -893,10 +893,10 @@ struct TypedEntryOwner
 bool TypedEntryOwner::BGSPackageDataNameMap_Remove(uint8_t a_type)
 {
 	uint32_t index = NameMap.IndexOf(a_type);
-	bool found = index != 0xFFFFFFFF;
+	bool bsuccess = index != 0xFFFFFFFF;
 	if (index != 0xFFFFFFFF)
 		NameMap.BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove(index, 1);
-	return found;
+	return bsuccess;
 }
 
 // @f4 0x1406a7db0  shared/ai/BGSNamedPackageData.cpp:798
@@ -976,8 +976,8 @@ bool BGSPackageDataNameMap::Compare(BGSPackageDataNameMap& arOtherMap) const
             bResult = uiIndex == 0xffffffff;
             if (bResult)
                 break;
-            const NameMapData& rOther = kOtherMap[uiIndex];
-            bResult = it->cDataType != rOther.cDataType || it->strName.pData != rOther.strName.pData;
+            const NameMapData& thatData = kOtherMap[uiIndex];
+            bResult = it->cDataType != thatData.cDataType || it->strName.pData != thatData.strName.pData;
             if (bResult)
                 break;
         }
@@ -1262,9 +1262,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x1406a8340
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::ConstructItems<const BGSPackageDataNameMap::NameMapData&>(
@@ -1293,10 +1293,10 @@ struct SearchValue
 
 int Find_BGSPackageDataNameMap(SearchObject* object, SearchValue* target, uint32_t startIndex)
 {
-    uint32_t count = object->count;
+    uint32_t isize = object->count;
     int result = -1;
     uint64_t offset = (uint64_t)startIndex << 4;
-    for (; startIndex < count; ++startIndex)
+    for (; startIndex < isize; ++startIndex)
     {
         if (result != -1)
             break;
@@ -1702,12 +1702,12 @@ uint32_t BSTArray_IPackageData_BSScrapArrayAllocator_Add(ScrapPointerArray* arra
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add
 
@@ -1934,9 +1934,9 @@ template <> class BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAlloc
 void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     typedef BGSPackageDataNameMap::NameMapData Element;
-    Element* next = static_cast<Element*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++next)
-        new (next) Element;
+    Element* ploc = static_cast<Element*>(data) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) Element;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSPackageDataNameMap
 
@@ -2009,20 +2009,20 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
 ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const BSFixedString* key)
 {
-    ScatterEntry24* result = NULL;
+    ScatterEntry24* presult = NULL;
     if (entries) {
-        ScatterEntry24* entry = SlotFor(table, entries, hash);
-        if (entry && entry->pNext) {
+        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == reinterpret_cast<uint64_t>(key->pData)) {
-                    result = entry;
+                if (pentry->Key == reinterpret_cast<uint64_t>(key->pData)) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x1406a8ed0  bscore/BSTScatterTable.h:1133

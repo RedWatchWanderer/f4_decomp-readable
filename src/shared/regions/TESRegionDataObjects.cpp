@@ -228,8 +228,8 @@ public:
 
 TESRegionData* TESRegionDataObjects::Copy() const
 {
-    TESRegionDataObjects* copy = new TESRegionDataObjects(*this);
-    return copy;
+    TESRegionDataObjects* pdata = new TESRegionDataObjects(*this);
+    return pdata;
 }
 }   // namespace ns_TESRegionDataObjects_Copy
 

@@ -390,14 +390,14 @@ BSFixedString* InterfaceStrings_QPipboyMenu();
 
 int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, MenuTopicTarget* arEvent)
 {
-    MenuTopicTarget* found = nullptr;
+    MenuTopicTarget* pspeaker = nullptr;
     MenuTopicTarget* temp = nullptr;
     bool isTarget;
 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hSpeaker_iBits, &temp);
     if (temp != nullptr && temp->unk1a == 0x41)
-        found = temp;
-    isTarget = found != nullptr;
+        pspeaker = temp;
+    isTarget = pspeaker != nullptr;
     if (temp != nullptr)
     {
         MenuTopicRefCounted* ref = &temp->ref;
@@ -409,7 +409,7 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
         return Continue;
 
     if (!arEvent->unk08 && arEvent->vtable == InterfaceStrings_QBarterMenu()->pData)
-        ((void (*)(MenuTopicTarget*, int))((void**)found->vtable)[97])(found, 0);
+        ((void (*)(MenuTopicTarget*, int))((void**)pspeaker->vtable)[97])(pspeaker, 0);
 
     if (arEvent->vtable != InterfaceStrings_QPauseMenu()->pData)
     {
@@ -422,13 +422,13 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
     {
         if (arEvent->unk08)
         {
-            ((TESObjectREFR *)found)->PauseCurrentDialogue();
+            ((TESObjectREFR *)pspeaker)->PauseCurrentDialogue();
             return Continue;
         }
-        bool busy = (found->stateFlags >> 20) & 1;
+        bool busy = (pspeaker->stateFlags >> 20) & 1;
         if (busy)
             return Continue;
-        ((TESObjectREFR *)found)->ResumeCurrentDialogue();
+        ((TESObjectREFR *)pspeaker)->ResumeCurrentDialogue();
     }
     return Continue;
 }
@@ -773,21 +773,21 @@ bool MenuTopicManager::Initialize(TESObjectREFR *apSpeaker, bool abForceGreet,
                                   bool abSkipSpeakGreeting) throw() {
   NiPointer<TESObjectREFR> spcurrentspeaker;
   ReferenceHandles::GetSmartPointer(hSpeaker, spcurrentspeaker);
-  Actor *actor = apSpeaker ? apSpeaker->AsActor() : 0;
+  Actor *pactor = apSpeaker ? apSpeaker->AsActor() : 0;
   if (!IsCraftingMenuOpen()) {
     if (pPlayer_2->GetActorDoingPlayerCommand() &&
         apSpeaker != pPlayer_2->GetActorDoingPlayerCommand())
       pPlayer_2->GetActorDoingPlayerCommand()->SetCommandState(false,
                                                                    false);
-    if (abForceGreet || (actor && actor->TestFlag(12)))
+    if (abForceGreet || (pactor && pactor->TestFlag(12)))
       b3rdPersonCameraReady = true;
-    if (actor) {
+    if (pactor) {
       if (abForceGreet)
-        actor->m_uFlags |= 0x1000;
+        pactor->m_uFlags |= 0x1000;
       else
-        actor->m_uFlags &= ~0x1000u;
-      actor->pCurrentProcess->SetPickNewIdle(true);
-      actor->pCurrentProcess->SetupSpecialIdle(*actor, kDialogueIdle, 0, true,
+        pactor->m_uFlags &= ~0x1000u;
+      pactor->pCurrentProcess->SetPickNewIdle(true);
+      pactor->pCurrentProcess->SetupSpecialIdle(*pactor, kDialogueIdle, 0, true,
                                                0);
     }
     if (spcurrentspeaker && spcurrentspeaker.m_pObject != apSpeaker)

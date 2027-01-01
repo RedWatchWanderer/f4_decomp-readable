@@ -215,9 +215,9 @@ void CombatState::UpdateThreatRatio()
         ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
         if (spattacker->avOwner.GetActorValue(*av.pAggression) != 3.0f)
         {
-            CombatGroup* pGroup = pCombatController->GetCombatGroup();
-            float fTargetStrength = pGroup->GetTargetStrength();
-            float fGroupStrength = pGroup->GetGroupStrength();
+            CombatGroup* pgroup = pCombatController->GetCombatGroup();
+            float fTargetStrength = pgroup->GetTargetStrength();
+            float fGroupStrength = pgroup->GetGroupStrength();
             if (fTargetStrength >= 0.0f && fGroupStrength > 0.0f)
                 fThreatRatio = fTargetStrength / fGroupStrength;
         }
@@ -455,11 +455,11 @@ bool CombatState::CheckShouldHide() const
                 float fMinRange = fCombatRangedDistance.uValue.f;
                 if (CombatUtilities_CalculateAttackRange(sptarget.get(), spattacker.get()) > fMinRange)
                 {
-                    float fViewDelta = sptarget->CalculateViewDelta(spattacker->data.Location);
-                    if (fViewDelta < DEG_45_CombatState)
+                    float fviewDelta = sptarget->CalculateViewDelta(spattacker->data.Location);
+                    if (fviewDelta < DEG_45_CombatState)
                     {
                         float fHideDist = MapRangeClamped(
-                            fViewDelta, 0.0f, DEG_45_CombatState, fCombatHideCheckViewConeDistanceMax.uValue.f, fCombatHideCheckViewConeDistanceMin.uValue.f);
+                            fviewDelta, 0.0f, DEG_45_CombatState, fCombatHideCheckViewConeDistanceMax.uValue.f, fCombatHideCheckViewConeDistanceMin.uValue.f);
                         if (CombatUtilities::CheckDistanceProxy(
                                 CombatUtilities::CalculateDistanceSquared(sptarget.get(), spattacker.get()),
                                 CombatUtilities::GetAttackerTargetExtents(sptarget.get(), spattacker.get())) < fHideDist)
@@ -744,12 +744,12 @@ public:
 // src: PC_PDB_2019 0x14108e9c0
 void CombatState::ModifyUnreachableTargetDistance(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance, bool abMax)
 {
-    ActorHandle hTarget = apTarget ? apTarget->GetActorHandle() : pCombatController->hTarget;
+    ActorHandle htarget = apTarget ? apTarget->GetActorHandle() : pCombatController->hTarget;
 
     unsigned int uiIndex = (unsigned int)-1;
     for (unsigned int i = 0; i < UnreachableTargetArray.size && uiIndex == (unsigned int)-1; ++i)
     {
-        if (UnreachableTargetArray[i].QTarget().iBits == hTarget.iBits)
+        if (UnreachableTargetArray[i].QTarget().iBits == htarget.iBits)
             uiIndex = i;
     }
 
@@ -757,7 +757,7 @@ void CombatState::ModifyUnreachableTargetDistance(Actor* apTarget, const BGSWorl
     {
         if (afDistance > 0.0f)
         {
-            UnreachableTargetArray.Add(hTarget, arTargetWorldLoc, afDistance);
+            UnreachableTargetArray.Add(htarget, arTargetWorldLoc, afDistance);
             pCombatController->Notify(CombatUnreachableTargetAddedEvent(
                 CombatHandlePtr<Actor>(pCombatController->GetAttacker()).pObject,
                 apTarget ? apTarget : CombatHandlePtr<Actor>(pCombatController->GetTarget()).pObject));
@@ -779,7 +779,7 @@ void CombatState::ModifyUnreachableTargetDistance(Actor* apTarget, const BGSWorl
             return;
     }
 
-    if (hTarget.iBits == pCombatController->QTargetHandle().iBits)
+    if (htarget.iBits == pCombatController->QTargetHandle().iBits)
         pCombatController->pCombatInventory->UpdateTimer.SetTargetTime(-1.0f);
 }
 }   // namespace ns_CombatState_ModifyUnreachableTargetDistance

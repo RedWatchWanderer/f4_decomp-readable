@@ -277,20 +277,20 @@ void TrespassAlarm(Actor *self, TESObjectREFR *apRef, TESForm *apOwnership, int 
       return;
     if (!trespasser->pCurrentProcess)
       return;
-    Crime *crime;
+    Crime *pcrime;
     if (aiCrime == -1) {
       Crime *storage = static_cast<Crime *>(operator_new(sizeof(Crime)));
-      crime = storage ? Crime_ctor_PackageNS(storage, PackageNS::CRIME_TRESPASS, BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(apRef),
+      pcrime = storage ? Crime_ctor_PackageNS(storage, PackageNS::CRIME_TRESPASS, BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(apRef),
                                       BSPointerHandleManagerInterface_Actor_HandleManager_GetHandle(trespasser), 0, 0, 0)
                       : 0;
-      ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, crime);
-      TrespassPackage *package = ExtraDataList_GetTrespassPackage(trespasser->spExtraList.pPtr);
-      if (package)
-        package->iCrimeNumber = crime->iCrimeNumber;
+      ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pcrime);
+      TrespassPackage *ptres = ExtraDataList_GetTrespassPackage(trespasser->spExtraList.pPtr);
+      if (ptres)
+        ptres->iCrimeNumber = pcrime->iCrimeNumber;
     } else {
-      crime = ProcessLists_GetCrimeinGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, PackageNS::CRIME_TRESPASS, aiCrime);
+      pcrime = ProcessLists_GetCrimeinGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, PackageNS::CRIME_TRESPASS, aiCrime);
     }
-    if (!crime)
+    if (!pcrime)
       return;
     if (trespasser == pPlayer_2)
       ++pPlayer_2->pCrimeCounts[PackageNS::CRIME_TRESPASS];
@@ -310,42 +310,42 @@ void TrespassAlarm(Actor *self, TESObjectREFR *apRef, TESForm *apOwnership, int 
           goto report;
         TESFaction *faction = npc->pCrimeFaction;
         if (faction) {
-          int crimeType = crime->ecrime;
-          unsigned value = Crime_CalculateValueofStolenItem(crime);
+          int crimeType = pcrime->ecrime;
+          unsigned value = Crime_CalculateValueofStolenItem(pcrime);
           int amount = Actor_CalculateCrimeGold(trespasser, crimeType, faction, value);
-          crime->iCrimeGoldAdded = amount;
-          crime->pCrimeFaction = faction;
+          pcrime->iCrimeGoldAdded = amount;
+          pcrime->pCrimeFaction = faction;
           TESFaction_ModCrimeGoldValue(faction, npc, amount);
         }
       }
       if (witness) {
       report:
-        Actor_AddCrimeTrackingFactionCrimeGold(witness, crime);
-        if (crime->pCrimeFaction)
-          AIProcess_CallforHelp(trespasser->pCurrentProcess, trespasser, crime);
+        Actor_AddCrimeTrackingFactionCrimeGold(witness, pcrime);
+        if (pcrime->pCrimeFaction)
+          AIProcess_CallforHelp(trespasser->pCurrentProcess, trespasser, pcrime);
       }
     }
     Actor *criminal;
-    if (crime->pCrimeFaction && !((criminal = ActorSmartPointer(crime->hCriminal)) &&
+    if (pcrime->pCrimeFaction && !((criminal = ActorSmartPointer(pcrime->hCriminal)) &&
                                   (GetFormFlag(criminal, 11) || GetFormFlag(criminal, 5) ||
                                    Methods(criminal).IsDead(criminal, true)))) {
       ActorHandleScrapArray actorarray;
-      FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor(actorarray, crime);
+      FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor(actorarray, pcrime);
       ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, &CrimeVisitor);
       for (unsigned i = 0; i < actorarray.size; ++i) {
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(actorarray[i], spactor);
         if (spactor) {
-          Crime_AddtoActorKnowList(crime, actorarray[i]);
-          AIProcess_SetCrimeReaction(spactor->pCurrentProcess, crime);
+          Crime_AddtoActorKnowList(pcrime, actorarray[i]);
+          AIProcess_SetCrimeReaction(spactor->pCurrentProcess, pcrime);
         }
       }
     }
-    bool guardRespond = crime->bguardrespond;
+    bool bcrime = pcrime->bguardrespond;
     BGSLocation *location = TESObjectREFR_GetCurrentLocation(trespasser);
-    BGSTrespassEvent trespassActorEvent(apRef, trespasser, location, guardRespond);
+    BGSTrespassEvent trespassActorEvent(apRef, trespasser, location, bcrime);
     BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSTrespassEvent_uiIndex, &trespassActorEvent);
-    crime->bProcessed = true;
+    pcrime->bProcessed = true;
   }
 }
 }   // namespace ns_Actor_TrespassAlarm

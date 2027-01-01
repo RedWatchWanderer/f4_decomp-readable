@@ -322,21 +322,21 @@ struct SavedState {
 void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
 {
     float fraction = 0.0f;
-    uint32_t high;
-    uint32_t middle;
-    uint32_t low;
+    uint32_t etype;
+    uint32_t eop;
+    uint32_t uitarget;
     uint32_t first;
     uint32_t second;
-    buffer->Read(high);
-    buffer->Read(middle);
-    buffer->Read(low);
+    buffer->Read(etype);
+    buffer->Read(eop);
+    buffer->Read(uitarget);
     buffer->Read(first);
     buffer->Read(second);
     if (buffer->usVersion >= 0x58)
         buffer->Read(fraction);
-    state->low = low;
-    state->middle = middle;
-    state->high = high;
+    state->low = uitarget;
+    state->middle = eop;
+    state->high = etype;
     state->first = first;
     state->second = second;
     state->sStep = (int16_t)(fraction * 100.0f);

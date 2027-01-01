@@ -433,13 +433,13 @@ DebugText::~DebugText()
 	NiTListIterator xelem = xFloatingTextList.GetHeadPos();
 	while (xelem)
 	{
-		DebugTextData* pData = xFloatingTextList.GetNext(xelem);
-		if (pData->spTextNode->GetRefCount() > 2)
+		DebugTextData* pitem = xFloatingTextList.GetNext(xelem);
+		if (pitem->spTextNode->GetRefCount() > 2)
 		{
-			pData->spTextNode->GetParent()->DetachChild(pData->spTextNode);
-			pData->spTextNode = 0;
+			pitem->spTextNode->GetParent()->DetachChild(pitem->spTextNode);
+			pitem->spTextNode = 0;
 		}
-		delete xFloatingTextList.Remove(pData);
+		delete xFloatingTextList.Remove(pitem);
 	}
 }
 }   // namespace ns_DebugText_dtor
@@ -523,12 +523,12 @@ int DebugText::Print(const char *apText, int aiIndex) {
       }
     }
     if (!found) {
-      DebugTextData *data = new (allocate(sizeof(DebugTextData))) DebugTextData;
-      BSStringT_char_1_DynamicMemoryManagementPol_Set(data->pText, apText, 0);
+      DebugTextData *dtd = new (allocate(sizeof(DebugTextData))) DebugTextData;
+      BSStringT_char_1_DynamicMemoryManagementPol_Set(dtd->pText, apText, 0);
       sPrintData *record =
           static_cast<sPrintData *>(allocate(sizeof(sPrintData)));
       record->iIndex = aiIndex;
-      record->pTextData = data;
+      record->pTextData = dtd;
       record->eType = ::DebugText::DTPT_BY_INDEX;
       xPrintData.push_back(record);
     }
@@ -794,9 +794,9 @@ public:
 // src: PC_PDB_2019 0x14211b9b0
 void DebugText::ScaleformDisplayDebugText()
 {
-    DebugText* pDebugText = Instance(true);
-    if (pDebugText) {
-        BSAutoLock<BSSpinLock> lock(pDebugText->PrintLock);
+    DebugText* pdebug = Instance(true);
+    if (pdebug) {
+        BSAutoLock<BSSpinLock> lock(pdebug->PrintLock);
         Scaleform::Ptr<Scaleform::GFx::DrawTextManager> textManager;
         BSTSingletonSDMBase_pinstanceS_BSScaleformManager->GetTextManager(textManager);
         Scaleform::Render::Viewport viewport(BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, 0, 0, BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight);

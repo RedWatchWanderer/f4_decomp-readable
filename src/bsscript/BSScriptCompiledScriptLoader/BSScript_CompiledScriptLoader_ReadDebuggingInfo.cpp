@@ -367,21 +367,21 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
     using namespace UnlinkedTypes;
     using BSStorageDefs::NONE;
     bool success = true;
-    uint8_t present = 0;
+    uint8_t ucexists = 0;
     uint8_t byte;
     if (pScriptStore->Read(byte) == NONE) {
-        present = byte;
+        ucexists = byte;
     } else {
         arUnlinkedClass.bHasDebugInfo = false;
         rErrorHandler.PostLiteral("Error reading debugging info flag from store.", pScriptStore->GetName(),
                                   ErrorLogger::kFatal);
         success = false;
     }
-    arUnlinkedClass.bHasDebugInfo = present && (ucLoadFlags & kLoadDebugInfo);
+    arUnlinkedClass.bHasDebugInfo = ucexists && (ucLoadFlags & kLoadDebugInfo);
     DebugInfo& debug = arUnlinkedClass.ObjDebugInfo;
     debug.SourceModificationTime = 0;
     debug.FunctionDebugInfoA.Clear();
-    if (success && present) {
+    if (success && ucexists) {
       {
           int64_t timestamp;
           if (pScriptStore->Read(timestamp) == NONE) {

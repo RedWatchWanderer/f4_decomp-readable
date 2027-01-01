@@ -183,7 +183,7 @@ void BGSDismembermentManager::ProcessQueuedDismemberments()
 
     if (StateRing.IsIdle() && FinalizeDismembermentMap.GetCount() != 0)
     {
-        BSAutoLock<BSNonReentrantSpinLock> lock(FinalizeDismembermentMapLock);
+        BSAutoLock<BSNonReentrantSpinLock> l(FinalizeDismembermentMapLock);
         auto fn = [](ObjectRefHandle handle, FinalizeDismembermentData* data) {
             FinalizeDismembermentForActor(handle, data);
             delete data;
@@ -863,22 +863,22 @@ public:
 bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CREATION_DATA& aData)
 {
     DismemberState* pState = Free.Next();
-    const bool bHaveState = pState != 0;
-    if (bHaveState)
+    const bool bresult = pState != 0;
+    if (bresult)
     {
         unsigned int uiSpins = 0;
-        unsigned __int64 uiSeen = Claimed.Value;
-        unsigned __int64 uiNext = uiSeen + 1;
-        unsigned __int64 uiSlot = uiSeen;
-        while (static_cast<unsigned char>(PostProcessCursor ^ uiNext) != 0)
+        unsigned __int64 witness = Claimed.Value;
+        unsigned __int64 next = witness + 1;
+        unsigned __int64 curr = witness;
+        while (static_cast<unsigned char>(PostProcessCursor ^ next) != 0)
         {
-            uiSeen = static_cast<unsigned __int64>(_InterlockedCompareExchange64(reinterpret_cast<__int64*>(&Claimed.Value),
-                static_cast<__int64>(uiNext), static_cast<__int64>(uiSlot)));
-            if (uiSeen == uiSlot)
+            witness = static_cast<unsigned __int64>(_InterlockedCompareExchange64(reinterpret_cast<__int64*>(&Claimed.Value),
+                static_cast<__int64>(next), static_cast<__int64>(curr)));
+            if (witness == curr)
             {
-                PendingA[static_cast<unsigned char>(uiSlot)] = new (pState) DismemberState(aData);
+                PendingA[static_cast<unsigned char>(curr)] = new (pState) DismemberState(aData);
                 _mm_mfence();
-                while (Committed != uiSlot)
+                while (Committed != curr)
                 {
                     if (uiSpins < 10000)
                     {
@@ -890,7 +890,7 @@ bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CR
                         Sleep(1);
                     }
                 }
-                Committed = uiNext;
+                Committed = next;
                 break;
             }
             if (uiSpins < 10000)
@@ -902,11 +902,11 @@ bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CR
             {
                 Sleep(1);
             }
-            uiNext = uiSeen + 1;
-            uiSlot = uiSeen;
+            next = witness + 1;
+            curr = witness;
         }
     }
-    return bHaveState;
+    return bresult;
 }
 }   // namespace ns_BGSDismembermentManager_DismemberStateRing_TryPush
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1195,29 +1195,29 @@ void BGSDismembermentManager::HandleLimbReplacement(const DISMEMBERMENT_CREATION
 {
     NiPointer<Actor> spactorhandle;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arInput.hActor, spactorhandle);
-    Actor* pActor = spactorhandle->cFormType == 0x41 ? spactorhandle.m_pObject : 0;
-    NiAVObject* p3D = pActor->Get3D(false);
+    Actor* pactor = spactorhandle->cFormType == 0x41 ? spactorhandle.m_pObject : 0;
+    NiAVObject* p3D = pactor->Get3D(false);
     if (arLimbreplacement) {
-        NiAVObject* pObject = BSUtilities::GetObjectByName(p3D, FixedStrings_strLimbNodeName, true, true);
+        NiAVObject* pseveredRoot = BSUtilities::GetObjectByName(p3D, FixedStrings_strLimbNodeName, true, true);
         if ((arInput.bExplode && arInput.eLimb == ::BGSBodyPartDefs::LIMB_TORSO) || arLimbreplacement) {
-            BGSBodyPartData* pbodyPartData = pActor->GetBodyPartData();
-            pActor->ProcessNonLethalDismemberment(pbodyPartData ? pbodyPartData->GetBodyPart(arInput.eLimb) : 0);
+            BGSBodyPartData* pbodyPartData = pactor->GetBodyPartData();
+            pactor->ProcessNonLethalDismemberment(pbodyPartData ? pbodyPartData->GetBodyPart(arInput.eLimb) : 0);
             ProcessDismemberedLimb(arInput, arLimbreplacement, aspPrevLimbReplacement);
             if (arLimbreplacement) {
                 BSDismembermentLimbExtraData* pExtraData = new BSDismembermentLimbExtraData(arInput.eLimb, (BSDismembermentLimbExtraData::GEOMETRY_TYPE)::BSDismembermentLimbExtraData::GEOMETRY_TYPE_LIMB);
                 arLimbreplacement->RemoveExtraData(BSDismembermentLimbExtraData_sTag);
                 arLimbreplacement->AddExtraData(reinterpret_cast<NiExtraData*>(pExtraData));
             }
-            pActor->SetDismembered(arInput.eLimb, arInput.DismemberObject, arInput.eDismemberCause, arInput.eLimb, arInput.bExplode, arInput.spDismemberBone->m_kName, arInput.fCutOffset);
-            pActor->SetDismembermentAppliedTo3D(arInput.eLimb);
-            if (pObject) {
-                NiNode* pNode = pObject->IsNode();
+            pactor->SetDismembered(arInput.eLimb, arInput.DismemberObject, arInput.eDismemberCause, arInput.eLimb, arInput.bExplode, arInput.spDismemberBone->m_kName, arInput.fCutOffset);
+            pactor->SetDismembermentAppliedTo3D(arInput.eLimb);
+            if (pseveredRoot) {
+                NiNode* pNode = pseveredRoot->IsNode();
                 if (pNode) {
                     TESObjectREFR::AddAddonNodes(pNode);
                     TESObjectREFR::AddMasterParticleAddonNodes(pNode, false);
                 }
             }
-            pActor->UpdateReference3DStencilRef();
+            pactor->UpdateReference3DStencilRef();
         }
     }
 }
@@ -2285,32 +2285,32 @@ bool CollisionScrapTree::InsertEntry(Node* apNode, unsigned& aruiHeightModified,
                                      PreviousValueInvokedDetect<NoOpFunctor>& arPreviousValue,
                                      bool abRequireUnique)
 {
-    bool success;
-    const unsigned size = apNode->size;
-    unsigned lo = 0, hi = size;
-    while (lo < hi)
+    bool bresult;
+    const unsigned uiused = apNode->size;
+    unsigned uileft = 0, hi = uiused;
+    while (uileft < hi)
     {
-        const unsigned mid = (lo + hi) >> 1;
+        const unsigned mid = (uileft + hi) >> 1;
         if (arKey <= apNode->keys[mid].key)
             hi = mid;
         else
-            lo = mid + 1;
+            uileft = mid + 1;
     }
-    if (hi < size && apNode->keys[hi].key == arKey)
+    if (hi < uiused && apNode->keys[hi].key == arKey)
     {
-        success = false;
+        bresult = false;
         arPreviousValue.countAdded = 0;
         if (!abRequireUnique)
-            success = true;
+            bresult = true;
     }
     else
     {
-        Node* child = apNode->children[hi];
+        Node* pnextNode = apNode->children[hi];
         EntryAccum accum;
         accum.right = 0;
-        if (child)
+        if (pnextNode)
         {
-            success = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue,
+            bresult = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue,
                                   abRequireUnique);
         }
         else
@@ -2320,12 +2320,12 @@ bool CollisionScrapTree::InsertEntry(Node* apNode, unsigned& aruiHeightModified,
         }
         if (aruiHeightModified)
         {
-            if (size < Capacity)
+            if (uiused < Capacity)
             {
-                ShiftRight(apNode, hi, size);
+                ShiftRight(apNode, hi, uiused);
                 new (apNode->keys + hi) Entry(accum.entry);
                 apNode->children[hi + 1] = accum.right;
-                apNode->size = size + 1;
+                apNode->size = uiused + 1;
                 aruiHeightModified = 0;
             }
             else
@@ -2375,10 +2375,10 @@ bool CollisionScrapTree::InsertEntry(Node* apNode, unsigned& aruiHeightModified,
                 right->children[0] = arAccum.right;
                 arAccum.right = right;
             }
-            success = true;
+            bresult = true;
         }
     }
-    return success;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect
 
@@ -2450,13 +2450,13 @@ bool BoneMapTree::InsertEntry(
     PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
   const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  unsigned uileft = 0, hi = size;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
   if (hi < size && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
@@ -2468,11 +2468,11 @@ bool BoneMapTree::InsertEntry(
   }
   bool ok;
   {
-    Node *child = apNode->children[hi];
+    Node *pnextNode = apNode->children[hi];
     EntryAccum accum;
     accum.right = 0;
-    if (child) {
-      ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue,
+    if (pnextNode) {
+      ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue,
                        arPreviousValue, abRequireUnique);
     } else {
       accum.entry.key = arKey;
@@ -2657,8 +2657,8 @@ bool BSTBTreePolicy<T_Key, T_Value, T_Entry, T_Allocator, N, B>::InsertEntry(Nod
     unsigned int uiheightModified = 0;
     PreviousValueInvokedDetect<T_Functor> pvhid(arPreviousValue);
 
-    Node* pOldRoot = arpNode;
-    bool bInserted = this->template InsertEntry<PreviousValueInvokedDetect<T_Functor> >(pOldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
+    Node* pnode = arpNode;
+    bool bresult = this->template InsertEntry<PreviousValueInvokedDetect<T_Functor> >(pnode, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
     if (uiheightModified)
     {
         Node* pNewRoot = pAvailNodes;
@@ -2672,13 +2672,13 @@ bool BSTBTreePolicy<T_Key, T_Value, T_Entry, T_Allocator, N, B>::InsertEntry(Nod
             uiAllocatedSize += 6;
         }
         pNewRoot->uiUsedEntries = 1;
-        pNewRoot->pNodes[0] = pOldRoot;
+        pNewRoot->pNodes[0] = pnode;
         pNewRoot->Entries[0] = accum.m_Entry;
         pNewRoot->pNodes[1] = accum.m_pNode;
         arpNode = pNewRoot;
     }
     uiActiveEntry += pvhid.uiNewEntries;
-    return bInserted;
+    return bresult;
 }
 
 template bool BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, false>::InsertEntry<BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, false>::NoOpFunctor>(Node*& arpNode, const NiPointer<bhkNPCollisionObject>& arKey, const NiPointer<bhkNPCollisionObject>& arValue, NoOpFunctor& arFunctor, bool abRequireUnique);
@@ -2779,20 +2779,20 @@ bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(
 {
     EntryAccum accum;
     unsigned int uiheightModified = 0;
-    Node* oldRoot = arpNode;
+    Node* pnode = arpNode;
     PreviousValueInvokedDetect<Functor> pvhid(arPreviousValue);
-    bool result = InsertEntry(oldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
+    bool bresult = InsertEntry(pnode, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
     if (uiheightModified)
     {
         Node* newRoot = NewNode();
         newRoot->count = 1;
-        newRoot->children[0] = oldRoot;
+        newRoot->children[0] = pnode;
         new (&newRoot->entries[0]) Entry(accum.entry);
         newRoot->children[1] = accum.right;
         arpNode = newRoot;
     }
     size += pvhid.added;
-    return result;
+    return bresult;
 }
 
 typedef BSTBTreePolicy<BSFixedString, uint32_t, BSDismember::BoneMapEntry, BSTObjectArenaScrapAlloc, 128, 0> BoneMapTreePolicy;
@@ -3066,9 +3066,9 @@ bool BSDismembermentExtraData::AnySeveredLimbObjectsForBodyPart(BGSBodyPartDefs:
     BSTArrayIterator<NiPointer<NiAVObject> > kIter = ArrayBegin(rObjects);
     BSTArrayIterator<NiPointer<NiAVObject> >& rIter = kIter;   // Q14: the loop runs through a reference, which keeps the iterator in its stack slot as the original does
     for (BSTArrayIterator<NiPointer<NiAVObject> > kEnd = ArrayEnd(rObjects); rIter != kEnd; ++rIter) {
-        NiPointer<NiAVObject> spObject = *rIter;
-        if (spObject) {
-            BSDismembermentLimbExtraData* pData = static_cast<BSDismembermentLimbExtraData*>(spObject->GetExtraData(BSDismembermentLimbExtraData_sTag));
+        NiPointer<NiAVObject> apObject = *rIter;
+        if (apObject) {
+            BSDismembermentLimbExtraData* pData = static_cast<BSDismembermentLimbExtraData*>(apObject->GetExtraData(BSDismembermentLimbExtraData_sTag));
             if (pData) {
                 BSDismembermentLimbExtraData::GEOMETRY_TYPE eType = pData->eGeometryType;
                 if ((eType & ~6) == 0 && eType != BSDismembermentLimbExtraData::kSevered)

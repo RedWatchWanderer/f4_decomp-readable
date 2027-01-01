@@ -169,7 +169,7 @@ bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::ModelEntry* apEnt
 // src: PC_PDB_2019 0x1402f2f80
 NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighResLODModel, bool abFirstPerson) const
 {
-    NiPointer<NiNode> spResult;
+    NiPointer<NiNode> spobject;
 
     if (cModel.QLength() != 0)
     {
@@ -188,7 +188,7 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
 
         if (BSModelDB_Demand_BSResource(pModel, &hres, arData.Args) == BSResource::EC_NONE)
         {
-            spResult = hres.pEntry->spData;
+            spobject = hres.pEntry->spData;
 
             float fscale = 1.0f;
             if (arData.source.pOwner != nullptr)
@@ -238,13 +238,13 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
             cloneData.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
             cloneData.ProcessMap.pTable = nullptr;
 
-            spResult = static_cast<NiNode*>(NiObject_Clone_NiCloningProcess(spResult, &cloneData));
+            spobject = static_cast<NiNode*>(NiObject_Clone_NiCloningProcess(spobject, &cloneData));
 
             BSTScatterTableBase_dtor_NiObject_bool_256(&cloneData.ProcessMap);
             BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneData.CloneMap);
         }
 
-        arData.spStackA[arData.uiStackCount++] = spResult;
+        arData.spStackA[arData.uiStackCount++] = spobject;
 
         if (hres.pEntry != nullptr)
         {
@@ -255,5 +255,5 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
         }
     }
 
-    return spResult;
+    return spobject;
 }

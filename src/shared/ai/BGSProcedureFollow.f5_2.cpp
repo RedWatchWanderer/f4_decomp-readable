@@ -215,28 +215,28 @@ public:
 // src: PC_PDB_2019 0x1406dae30
 void BGSProcedureFollowTo::Process(BGSProcessContext& arContext) const
 {
-    BGSProcedureFollowExecState& state = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
+    BGSProcedureFollowExecState& rfollowExecState = static_cast<BGSProcedureFollowExecState&>(arContext.rExecState);
     bool bProtect = GetBoolParam(arContext, 5);
-    state.fSlowdownZoneWidth = GetFloatParam(arContext, 2, fFollowSlowdownZoneWidth.uValue.f);
-    state.fMatchSpeedZoneWidth = GetFloatParam(arContext, 3, fFollowMatchSpeedZoneWidth.uValue.f);
-    if (state.fMatchSpeedZoneWidth < state.fSlowdownZoneWidth)
+    rfollowExecState.fSlowdownZoneWidth = GetFloatParam(arContext, 2, fFollowSlowdownZoneWidth.uValue.f);
+    rfollowExecState.fMatchSpeedZoneWidth = GetFloatParam(arContext, 3, fFollowMatchSpeedZoneWidth.uValue.f);
+    if (rfollowExecState.fMatchSpeedZoneWidth < rfollowExecState.fSlowdownZoneWidth)
     {
-        float fSwap = state.fSlowdownZoneWidth;
-        state.fSlowdownZoneWidth = state.fMatchSpeedZoneWidth;
-        state.fMatchSpeedZoneWidth = fSwap;
+        float fSwap = rfollowExecState.fSlowdownZoneWidth;
+        rfollowExecState.fSlowdownZoneWidth = rfollowExecState.fMatchSpeedZoneWidth;
+        rfollowExecState.fMatchSpeedZoneWidth = fSwap;
     }
     NiPointer<TESObjectREFR> sptarget;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(state.hTarget, sptarget);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rfollowExecState.hTarget, sptarget);
     if (sptarget)
     {
-        state.Process(arContext, bProtect);
+        rfollowExecState.Process(arContext, bProtect);
     }
     else
     {
         InitExecState(arContext);
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(state.hTarget, sptarget);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rfollowExecState.hTarget, sptarget);
         if (sptarget)
-            state.Process(arContext, bProtect);
+            rfollowExecState.Process(arContext, bProtect);
     }
 }
 }   // namespace ns_BGSProcedureFollowTo_Process

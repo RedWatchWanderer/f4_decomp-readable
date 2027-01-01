@@ -219,11 +219,11 @@ bool Actor::ShouldRotateToTrack() throw() {
     if (phead) {
       NiTimeController *pcontroller = phead->GetController(&NiFloatExtraDataController_ms_RTTI);
       if (pcontroller) {
-        NiInterpolator *interpolator =
+        NiInterpolator *pinterp =
             pcontroller->methods->GetInterpolator(pcontroller, 0);
-        if (interpolator &&
-            interpolator->methods->GetRTTI(interpolator) == &NiBlendFloatInterpolator_ms_RTTI &&
-            interpolator->angle >= 90.0f)
+        if (pinterp &&
+            pinterp->methods->GetRTTI(pinterp) == &NiBlendFloatInterpolator_ms_RTTI &&
+            pinterp->angle >= 90.0f)
           return false;
       }
     }
@@ -231,9 +231,9 @@ bool Actor::ShouldRotateToTrack() throw() {
         RequestDetectionLevel(pPlayer_2,
                               static_cast<DETECTION_PRIORITY>(3)) <= 0)
       return false;
-    TESPackage *package = pCurrentProcess->CurrentPackage_pPackage;
-    if (package) {
-      switch (package->cPackType) {
+    TESPackage *ppack = pCurrentProcess->CurrentPackage_pPackage;
+    if (ppack) {
+      switch (ppack->cPackType) {
 
       case 6:
       case 13:
@@ -244,12 +244,12 @@ bool Actor::ShouldRotateToTrack() throw() {
                 .value)
           return true;
         TESObjectREFR *ppackRef =
-            package->pPackLoc ? package->pPackLoc->GetLocReference() : 0;
-        if (!ppackRef && package->GetPackageSecondLocation())
-          ppackRef = package->GetPackageSecondLocation()->GetLocReference();
+            ppack->pPackLoc ? ppack->pPackLoc->GetLocReference() : 0;
+        if (!ppackRef && ppack->GetPackageSecondLocation())
+          ppackRef = ppack->GetPackageSecondLocation()->GetLocReference();
         if (ppackRef) {
           if (ppackRef->pObjectReference->IsHeadingMarker() ||
-              (package->pPackLoc && package->pPackLoc->GetLocType() == 3) ||
+              (ppack->pPackLoc && ppack->pPackLoc->GetLocType() == 3) ||
               target->IsFurniture())
             return false;
           GetCurrentActorMover();

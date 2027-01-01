@@ -446,13 +446,13 @@ void AIProcess::SetCurrentAmmo(BGSEquipIndex aEquipIndex, TESAmmo* apAmmo)
 
         if (apAmmo)
         {
-            if (BGSProjectile* projectile = apAmmo->data.pProjectile)
+            if (BGSProjectile* pprojectile = apAmmo->data.pProjectile)
             {
                 const IO_TASK_PRIORITY epriority = this == pPlayer->pCurrentProcess
                     ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_VERY_LOW;
                 weaponData->spProjectilePreload = new QueuedFile(epriority, nullptr, true);
                 QueuedModels queued(epriority, weaponData->spProjectilePreload);
-                projectile->QueueModels(queued, epriority, weaponData->spProjectilePreload, nullptr);
+                pprojectile->QueueModels(queued, epriority, weaponData->spProjectilePreload, nullptr);
             }
         }
         else

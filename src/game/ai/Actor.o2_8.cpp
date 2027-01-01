@@ -73,7 +73,7 @@ public:
 // src: PC_PDB_2019 0x140d729f0
 bool Actor::IsFalling()
 {
-    bool bResult = false;
+    bool bretVal = false;
     if (pCurrentProcess)
     {
         bhkCharacterController* pcon = pCurrentProcess->GetCharController();
@@ -81,9 +81,9 @@ bool Actor::IsFalling()
         {
             const hkSimdFloat32 fVelZ = pcon->OutVelocity.getComponent(2);
             const hkSimdFloat32* pVelZ = &fVelZ;
-            bResult = (pVelZ->getReal() * fHk2BSScaleSC_Actor) < -bhkCharacterController_fJumpFallVelocityMin;
+            bretVal = (pVelZ->getReal() * fHk2BSScaleSC_Actor) < -bhkCharacterController_fJumpFallVelocityMin;
         }
     }
-    return bResult;
+    return bretVal;
 }
 #pragma pop_macro("HK_MASKTOCMP_F")

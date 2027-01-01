@@ -164,16 +164,16 @@ void BGSSaveLoadGlobalData::RevertEffects()
     BSSimpleList<ImageSpaceModifierInstancePtr>* plist = &tes_2->listActiveImageSpaceModifiers;
     while (plist)
     {
-        ImageSpaceModifierInstance* pModifier = plist->m_item;
-        if (pModifier && !(pModifier->uiFlags & ImageSpaceModifierInstance::PERMANENT))
+        ImageSpaceModifierInstance* pmod = plist->m_item;
+        if (pmod && !(pmod->uiFlags & ImageSpaceModifierInstance::PERMANENT))
         {
-            ImageSpaceModifierInstancePtr spModifier = pModifier;
+            ImageSpaceModifierInstancePtr spModifier = pmod;
             plist->Remove(spModifier);
         }
         else
         {
-            if (pModifier)
-                pModifier->fStrength = 0.0f;
+            if (pmod)
+                pmod->fStrength = 0.0f;
             plist = plist->m_pkNext;
         }
     }

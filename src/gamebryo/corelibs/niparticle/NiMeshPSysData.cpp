@@ -306,22 +306,22 @@ void NiMeshPSysData::LoadBinary(NiStream& stream) {
     } else {
         NiStreamLoadBinary(stream, m_uiDefaultPoolSize);
 
-        uint8_t fillPools;
-        NiStreamLoadBinary(stream, fillPools);
-        fillPoolsOnLoad = (fillPools != 0);
+        uint8_t bFill;
+        NiStreamLoadBinary(stream, bFill);
+        fillPoolsOnLoad = (bFill != 0);
 
         uint32_t uiNumGenerations;
         NiStreamLoadBinary(stream, uiNumGenerations);
         NiTArray_SetSize_NiTObjectArray(&m_kPools, uiNumGenerations);
 
-        for (uint32_t i = 0; i < uiNumGenerations; ++i) {
+        for (uint32_t uiLoop = 0; uiLoop < uiNumGenerations; ++uiLoop) {
             uint32_t uiGenerationPoolSize;
             NiStreamLoadBinary(stream, uiGenerationPoolSize);
             if (uiGenerationPoolSize > 0) {
-                NiTObjectArray<NiPointer<NiAVObject>>* pool =
+                NiTObjectArray<NiPointer<NiAVObject>>* pkPool =
                     new NiTObjectArray<NiPointer<NiAVObject>>();
-                NiTArray_SetSize_NiAVObject_NiTNewInterface(pool, uiGenerationPoolSize);
-                m_kPools.SetAt(i, pool);
+                NiTArray_SetSize_NiAVObject_NiTNewInterface(pkPool, uiGenerationPoolSize);
+                m_kPools.SetAt(uiLoop, pkPool);
             }
         }
     }

@@ -128,7 +128,7 @@ void NiPSysMeshEmitter::RecomputeCDFs()
         BSTArray<float, BSTArrayHeapAllocator>& cdf =
             static_cast<BSTArray<float, BSTArrayHeapAllocator>*>(TriangleAreaCDF.QBuffer())[i];
         ResizeTriangleCDF(cdf, triangleCount);
-        const unsigned int vertexCount = shape->VertexCount;
+        const unsigned int uivertcount = shape->VertexCount;
         const NiBinaryExtraData* extra = static_cast<const NiBinaryExtraData*>(
             shape->GetExtraData(BSPositionData_TagS));
         if (!extra)
@@ -139,22 +139,22 @@ void NiPSysMeshEmitter::RecomputeCDFs()
         else
         {
             const unsigned short* positions = reinterpret_cast<const unsigned short*>(extra->m_pcBinaryData);
-            const float scale = shape->m_kWorld.m_fScale;
-            const unsigned short* normals = positions + vertexCount * 3;
+            const float scaleC = shape->m_kWorld.m_fScale;
+            const unsigned short* normals = positions + uivertcount * 3;
             for (unsigned int j = 0; j < triangleCount; ++j)
             {
-                const unsigned short* indices = normals + vertexCount * 3;
+                const unsigned short* pindices = normals + uivertcount * 3;
                 // Q14: the triangle's first index as a 64-bit offset
                 const size_t k = j * 3;
-                const unsigned int i0 = indices[k];
-                const unsigned int i1 = indices[k + 1];
-                const unsigned int i2 = indices[k + 2];
+                const unsigned int i0 = pindices[k];
+                const unsigned int i1 = pindices[k + 1];
+                const unsigned int uiindex2 = pindices[k + 2];
                 XMFLOAT4A vertex0, vertex1, vertex2;
                 ConvertHALFToVector(vertex0, positions + i0 * 3u);
                 ConvertHALFToVector(vertex1, positions + i1 * 3u);
-                ConvertHALFToVector(vertex2, positions + i2 * 3u);
+                ConvertHALFToVector(vertex2, positions + uiindex2 * 3u);
                 XMVECTOR normal = XMVector3Cross(XMVectorSubtract(XMLoadFloat4A(&vertex1), XMLoadFloat4A(&vertex0)), XMVectorSubtract(XMLoadFloat4A(&vertex2), XMLoadFloat4A(&vertex0)));
-                static_cast<float*>(cdf.QBuffer())[j] = LengthXM(normal) * scale;
+                static_cast<float*>(cdf.QBuffer())[j] = LengthXM(normal) * scaleC;
 
 
             }

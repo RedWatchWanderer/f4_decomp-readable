@@ -716,9 +716,9 @@ void BGSDistantTreeBlock::Attach()
     ScopedMemoryContext context(0x53);
     if (bDoneLoading && !bAttached)
     {
-        for (unsigned int index = 0; index < TreeGroups.GetSize(); ++index)
+        for (unsigned int i = 0; i < TreeGroups.GetSize(); ++i)
         {
-            TreeGroup& group = *TreeGroups[index];
+            TreeGroup& group = *TreeGroups[i];
             const TreeType* type = GetTreeType(group.ucTreeType);
             BSMultiStreamInstanceTriShape* shape = new (16u) BSMultiStreamInstanceTriShape(type->shape, 0xe1);
             group.spGeometry = shape;
@@ -1433,19 +1433,19 @@ static_assert(sizeof(BGSDistantTreeBlock) == 136, "block layout");
 void BGSDistantTreeBlock::SetupInstanceVB(TreeGroup& aGroup)
 {
     ScopedMemoryContext context(83);
-    const unsigned int count = aGroup.Instances.size < 75 ? aGroup.Instances.size : 75;
+    const unsigned int uinum = aGroup.Instances.size < 75 ? aGroup.Instances.size : 75;
     ScrapHeap* heap = MemoryManager::GetSingleton()->GetThreadScrapHeap();
-    unsigned short* data = static_cast<unsigned short*>(heap->Allocate(size_t(count) * 32, 8));
+    unsigned short* pinstancedata = static_cast<unsigned short*>(heap->Allocate(size_t(uinum) * 32, 8));
     float largestScale = 0.1f;
-    for (unsigned int i = 0; i < count; ++i)
+    for (unsigned int i = 0; i < uinum; ++i)
     {
         const InstanceData& instance = aGroup.Instances[i];
-        unsigned short* target = data + i * 16;
-        bool hidden = bAllVisible ? false : instance.bHidden;
+        unsigned short* target = pinstancedata + i * 16;
+        bool bhidden = bAllVisible ? false : instance.bHidden;
         target[0] = instance.x;
         target[1] = instance.y;
         target[2] = instance.z;
-        target[3] = static_cast<unsigned short>(hidden ? 0u : instance.fScale);
+        target[3] = static_cast<unsigned short>(bhidden ? 0u : instance.fScale);
         target[4] = BSUtilities::ConvertFloatToHalf(cosf(BSUtilities::ConvertHalfToFloat(instance.fRotZ)));
         target[5] = BSUtilities::ConvertFloatToHalf(sinf(BSUtilities::ConvertHalfToFloat(instance.fRotZ)));
         target[6] = target[7] = 0;
@@ -1457,8 +1457,8 @@ void BGSDistantTreeBlock::SetupInstanceVB(TreeGroup& aGroup)
     float width = tree.width;
     float height = tree.height;
     float extent = height > width ? height : width;
-    aGroup.spGeometry->AddGroup(count, data, 16, extent * largestScale);
-    heap->Deallocate(data);
+    aGroup.spGeometry->AddGroup(uinum, pinstancedata, 16, extent * largestScale);
+    heap->Deallocate(pinstancedata);
     aGroup.bShaderPropertyUpToDate = true;
 }
 }   // namespace ns_BGSDistantTreeBlock_SetupInstanceVB
@@ -1982,21 +1982,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1407b60e0
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -2016,20 +2016,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -2134,21 +2134,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1407b6390
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSDistantTreeBlock(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -2168,20 +2168,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource

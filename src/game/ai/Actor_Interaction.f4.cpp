@@ -2147,22 +2147,22 @@ private:
 // src: PC_PDB_2019 0x140e0f4a0
 bool Actor::Mount(Actor* mount, bool abQuick)
 {
-    bool success = false;
+    bool bmounted = false;
     bool seatUnavailable = false;
     if (mount) {
-        BSTSmartPointer<RefrInteraction> interaction;
+        BSTSmartPointer<RefrInteraction> spinteraction;
         if (!abQuick && !SeatAvailableOnMount(mount)) {
-            success = true;
+            bmounted = true;
             seatUnavailable = true;
         } else {
             AutoMemContext context(kInteractionMemory);
             if (pCurrentProcess)
                 pCurrentProcess->SetSitSleepState(this, kWantToSit);
             if (!abQuick)
-                CreateAndAssignInteraction(*mount, interaction);
+                CreateAndAssignInteraction(*mount, spinteraction);
             else
-                GetInteraction(interaction);
-            success = RefrInteraction::BeginInteraction(this, interaction, abQuick);
+                GetInteraction(spinteraction);
+            bmounted = RefrInteraction::BeginInteraction(this, spinteraction, abQuick);
             if (abQuick && mount->HasFlyingState()) {
                 TESWorldSpace* pworld = GetWorldspace();
                 if (pworld)
@@ -2170,11 +2170,11 @@ bool Actor::Mount(Actor* mount, bool abQuick)
             }
         }
     }
-    if (!success || seatUnavailable) {
+    if (!bmounted || seatUnavailable) {
         SetFlag8(false);
         mount->SetFlag8(false);
     }
-    return success;
+    return bmounted;
 }
 }   // namespace ns_Actor_Mount
 
@@ -2553,18 +2553,18 @@ void Actor::HandleFailedInteractionPackage()
         TESPackage* prunOnce = QCurrentProcess()->GetRunOncePackage();
         if (prunOnce && (prunOnce->QPackageType() == 0x29 || prunOnce->QPackageType() == 0x2a))
         {
-            PackageTarget* pTarget = prunOnce->QTarget();
+            PackageTarget* ppackTarg = prunOnce->QTarget();
             AITargetContext context(this);
-            const BSPointerHandle<TESObjectREFR> hTarget = pTarget ? BSPointerHandle<TESObjectREFR>(pTarget->GetRef(context))
+            const BSPointerHandle<TESObjectREFR> hTarget = ppackTarg ? BSPointerHandle<TESObjectREFR>(ppackTarg->GetRef(context))
                                                                    : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
             NiPointer<TESObjectREFR> sptarget = GetReference(hTarget);
             if (sptarget)
             {
-                Actor* pTargetActor = AsActor(sptarget);
-                if (pTargetActor && pTargetActor->QFlag1())
+                Actor* ptargActor = AsActor(sptarget);
+                if (ptargActor && ptargActor->QFlag1())
                 {
                     SetMountDismount(false);
-                    pTargetActor->SetMountDismount(false);
+                    ptargActor->SetMountDismount(false);
                 }
             }
         }
@@ -2928,13 +2928,13 @@ public:
 // src: PC_PDB_2019 0x140e0fe20
 bool Actor::IsPassengerOnMount() const
 {
-    bool bResult = false;
+    bool result = false;
     BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> spinteraction;
     if (GetInteraction(spinteraction)) {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(spinteraction->hActor);
-        bResult = spactor == this && spinteraction->QInteractMethod() == RefrInteraction::INTERACT_METHOD_PASSENGER;
+        result = spactor == this && spinteraction->QInteractMethod() == RefrInteraction::INTERACT_METHOD_PASSENGER;
     }
-    return bResult;
+    return result;
 }
 }   // namespace ns_Actor_IsPassengerOnMount
 

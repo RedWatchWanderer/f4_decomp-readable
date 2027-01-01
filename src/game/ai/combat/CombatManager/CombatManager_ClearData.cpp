@@ -45,12 +45,12 @@ void CombatManager::ClearData()
     uint8_t *this_01;
     uint16_t index2;
     int v5;
-    uint32_t index;
+    uint32_t i;
     uint32_t *v7;
     uint32_t home_8 [2];
 
-    for (index = 0; index < *(uint16_t *)(self + 0x1a); index++) {
-        this_00 = (*(uint8_t ***)(self + 0x10))[index];
+    for (i = 0; i < *(uint16_t *)(self + 0x1a); i++) {
+        this_00 = (*(uint8_t ***)(self + 0x10))[i];
         if (this_00 != (uint8_t *)0x0) {
             CombatGroup_dtor(this_00);
             if (MemoryManager_Instance_uiinitFence != 2) {

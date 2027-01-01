@@ -59,10 +59,10 @@ public:
 // src: PC_PDB_2019 0x140311570
 BSEffectShaderData *TESEffectShader::CreateEffectShaderData(NiAVObject *apObject, NiTexture *apTex, NiTexture *apBlockOutTex, NiTexture *apPaletteTex) {
   ScopedMemoryContext scope(0x5c);
-  BSEffectShaderData *pData = new BSEffectShaderData();
-  pData->IncRefCount();
-  ResetEffectShaderData(*pData, apObject, apTex, apBlockOutTex, apPaletteTex);
-  return pData;
+  BSEffectShaderData *pdata = new BSEffectShaderData();
+  pdata->IncRefCount();
+  ResetEffectShaderData(*pdata, apObject, apTex, apBlockOutTex, apPaletteTex);
+  return pdata;
 }
 }   // namespace ns_TESEffectShader_CreateEffectShaderData
 

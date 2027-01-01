@@ -58,21 +58,21 @@ namespace PathBuilderFlight {
 bool IsSegmentClear(void* arRequest, const NiPoint3& arOrigin, const NiPoint3& arDest, float afRadius) {
     NiPoint3 destValidated = arDest;
     PathBuilderFlight_ValidateFlightPathLocation(arRequest, destValidated, afRadius);
-    bool clear = (arDest == destValidated);
-    if (clear) {
-        NiPoint3 direction = arDest - arOrigin;
-        float distance = direction.Unitize();
+    bool btenable = (arDest == destValidated);
+    if (btenable) {
+        NiPoint3 vec = arDest - arOrigin;
+        float distance = vec.Unitize();
         uint32_t stepCount = static_cast<uint32_t>(distance / afRadius);
 
-        for (uint32_t i = 0; i <= stepCount && clear; ++i) {
-            NiPoint3 sample = arOrigin + direction * (static_cast<float>(i) * afRadius);
-            NiPoint3 samplePosCorrected = sample;
+        for (uint32_t i = 0; i <= stepCount && btenable; ++i) {
+            NiPoint3 samplePos = arOrigin + vec * (static_cast<float>(i) * afRadius);
+            NiPoint3 samplePosCorrected = samplePos;
             PathBuilderFlight_ValidateFlightPathLocation(arRequest, samplePosCorrected, afRadius);
-            clear = (sample == samplePosCorrected);
+            btenable = (samplePos == samplePosCorrected);
         }
     }
 
-    return clear;
+    return btenable;
 }
 
 }  // namespace PathBuilderFlight

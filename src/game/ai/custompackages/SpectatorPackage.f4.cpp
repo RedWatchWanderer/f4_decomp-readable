@@ -549,11 +549,11 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
         NiPointer<Actor> sptarget;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ThreatInfoList[0].GetTarget(), sptarget);
         if (sptarget) {
-            Actor* ptarget = sptarget->cFormType == ACHR_ID ? sptarget.pObject : 0;
-            if (ptarget) {
+            Actor* pactor = sptarget->cFormType == ACHR_ID ? sptarget.pObject : 0;
+            if (pactor) {
                 if (apActor->pCurrentProcess && !apActor->pCurrentProcess->GetGreetingFlag()
                     && !((float)rnone >= fAISocialchanceForConversation_uValue_str) && fConversationTimer <= 0.0f) {
-                    apActor->hDialogueItemTarget = GetHandle(ptarget);
+                    apActor->hDialogueItemTarget = GetHandle(pactor);
                     apActor->pCurrentProcess->ProcessGreet(apActor, DT_MISCELLANEOUS, DIALOGUE_SUBTYPE_OBSERVE_COMBAT, sptarget, 0, false, false, true, false);
                     fConversationTimer = fAISpectatorCommentTimer_uValue_str;
                 }
@@ -979,19 +979,19 @@ private:
 // src: PC_PDB_2019 0x140f5a0b0
 void SpectatorPackage::RemoveActorAsThreatSourceOrTarget(Actor& aActor)
 {
-    int threatCount = static_cast<int>(ThreatInfoList.size);
-    for (int index = 0; index < threatCount; ++index)
+    int isize = static_cast<int>(ThreatInfoList.size);
+    for (int i = 0; i < isize; ++i)
     {
-        SpectatorThreatInfo& threat = ThreatInfoList[index];
+        SpectatorThreatInfo& threat = ThreatInfoList[i];
         typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > ActorHandleSmartPointer;
         ActorHandleSmartPointer spthreatSource(threat.hThreatSource);
         ActorHandleSmartPointer spthreatTarget(threat.hThreatTarget);
 
         if (spthreatSource == &aActor || spthreatTarget == &aActor)
         {
-            ThreatInfoList.RemoveAt(index);
-            --threatCount;
-            --index;
+            ThreatInfoList.RemoveAt(i);
+            --isize;
+            --i;
         }
     }
 }

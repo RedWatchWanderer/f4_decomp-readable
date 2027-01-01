@@ -74,9 +74,9 @@ public:
 NiObject* BSParticleSystemManager::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x3B);
-    BSParticleSystemManager* pkClone = new BSParticleSystemManager;
-    NiNode::CopyMembers(pkClone, kCloning);
-    return pkClone;
+    BSParticleSystemManager* pkObject = new BSParticleSystemManager;
+    NiNode::CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSParticleSystemManager_CreateClone
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -186,17 +186,17 @@ public:
 // src: PC_PDB_2019 0x141cd6460
 BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiNode* apBaseNode)
 {
-    BSMasterParticleSystem* pMaster = nullptr;
+    BSMasterParticleSystem* pmasterPSys = nullptr;
 
     if (BSParticleSystemManager_CheckEmitterRecurse(apBaseNode, nullptr))
     {
-        pMaster = new BSMasterParticleSystem();
-        BSParticleSystemManager_ReplaceEmitterRecurse(apBaseNode, pMaster);
-        pMaster->AttachChild(apBaseNode, true);
-        pMaster->UpdateParticleSystemList();
+        pmasterPSys = new BSMasterParticleSystem();
+        BSParticleSystemManager_ReplaceEmitterRecurse(apBaseNode, pmasterPSys);
+        pmasterPSys->AttachChild(apBaseNode, true);
+        pmasterPSys->UpdateParticleSystemList();
     }
 
-    return pMaster;
+    return pmasterPSys;
 }
 }   // namespace ns_BSParticleSystemManager_MakeMasterParticleSystem
 

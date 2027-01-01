@@ -242,14 +242,14 @@ void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(BGSSoundDescriptorForm* sound,
 {
     if (sound)
     {
-        BSSoundHandle handle;
-        LocalBSAudioManager::BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&handle, sound->descriptor, 0.0f, 0x12, NULL);
+        BSSoundHandle sndHandle;
+        LocalBSAudioManager::BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&sndHandle, sound->descriptor, 0.0f, 0x12, NULL);
         if (abOverrideToUIOutputModel)
         {
             UIUtils_PlayMenuSound_BGSSoundDescriptorForm_Node* node = BGSAudio_QUIOutputModel();
-            handle.BSSoundHandle_SetOutputModel(node ? node->object : NULL);
+            sndHandle.BSSoundHandle_SetOutputModel(node ? node->object : NULL);
         }
-        handle.BSSoundHandle_Play();
+        sndHandle.BSSoundHandle_Play();
     }
 }
 }   // namespace ns_UIUtils_PlayMenuSound_BGSSoundDescriptorForm
@@ -2068,8 +2068,8 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                     void* hoist0 = apArg1->apItem->m0->spStackData->spExtra;
                     unsigned char canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, apArg1->apItem->m0->pObject, hoist0);
                     Object10* result6 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-                    unsigned char result7 = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->mb18);
-                    if ((busable != 0 && canBeUsedOnForm != 0) && result7 == 0)
+                    unsigned char isNullMod = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->mb18);
+                    if ((busable != 0 && canBeUsedOnForm != 0) && isNullMod == 0)
                     {
                         apArg1->bretVal->m0 = 1;
                     }
@@ -2993,13 +2993,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_30b8e011(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_30b8e011
 
@@ -3069,12 +3069,12 @@ struct ContainerNullModVisitor {
 template<>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerNullModVisitor>(const ContainerNullModVisitor& arFunc) {
  using namespace BSContainer;
- ForEachResult result=kContinue;
+ ForEachResult eresult=kContinue;
  for(unsigned int i=0;i<uiNumContainerObjects;++i) {
-  result=arFunc(pContainerObjectsA[i]);
-  if(result!=kContinue)i=uiNumContainerObjects;
+  eresult=arFunc(pContainerObjectsA[i]);
+  if(eresult!=kContinue)i=uiNumContainerObjects;
  }
- return result;
+ return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_b99633af
 
@@ -3127,13 +3127,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_486639bd(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_486639bd
 
@@ -3155,8 +3155,8 @@ int UIUtils_lambda_bf8b45bd_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && UIUtils_lambda_bf8b45bd_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && UIUtils_lambda_bf8b45bd_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -3181,8 +3181,8 @@ int UIUtils_lambda_e4d29559_operator_call(void* context, void* item);
 
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
-    for (void* item : list) {
-        if (item != nullptr && UIUtils_lambda_e4d29559_operator_call(arFunc, item) == 0) {
+    for (void* pform : list) {
+        if (pform != nullptr && UIUtils_lambda_e4d29559_operator_call(arFunc, pform) == 0) {
             break;
         }
     }
@@ -3264,11 +3264,11 @@ void TESObjectREFR::ForEachInventoryItem(ComponentVisitor* arFunctor, bool abSki
 
     if (!abSkipIfOriginalContainer)
     {
-        Component* component = TESObjectREFR_HasContainer(this);
-        if (component)
+        Component* pcontainer = TESObjectREFR_HasContainer(this);
+        if (pcontainer)
         {
             DeferredVisitor deferred = { BGSInventoryItem_GetScratchItem(), arFunctor };
-            TESContainer_ForEachContainerObject_lambda_30b8e011(component, &deferred);
+            TESContainer_ForEachContainerObject_lambda_30b8e011(pcontainer, &deferred);
         }
     }
 }
@@ -3374,18 +3374,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedStringCS_char(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSFixedStringCS_dtor(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSFixedStringCS_dtor(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -3459,16 +3459,16 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedStringCS_char* entries, uin
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedStringCS_char* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
+                    BSTScatterTableEntry_BSFixedStringCS_char* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != entry) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedStringCS_char), entry, sizeof(BSTScatterTableEntry_BSFixedStringCS_char));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -4179,26 +4179,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2
 
@@ -4363,19 +4363,19 @@ void BSTScatterTableBase_Rehash_BSFixedStringCS_char(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_BSFixedStringCS_char* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_BSFixedStringCS_char* entries = static_cast<BSTScatterTableEntry_BSFixedStringCS_char*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSFixedStringCS_char), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSFixedStringCS_char), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_BSFixedStringCS_char* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

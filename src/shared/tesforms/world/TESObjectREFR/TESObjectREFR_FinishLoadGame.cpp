@@ -260,9 +260,9 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
             {
                 TESObjectREFR_ClearAction(self, OpenAction);
                 self->spExtraList.pPtr->SetLastFinishedSequence(BGSOpenCloseForm_CloseStringSC.QString());
-                if (NiControllerManager* manager =
+                if (NiControllerManager* pmanager =
                         NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D(self)))
-                    TESObjectREFR_SetSequencePosition(self, manager, BGSOpenCloseForm_OpenStringSC.QString(), -FLT_MAX);
+                    TESObjectREFR_SetSequencePosition(self, pmanager, BGSOpenCloseForm_OpenStringSC.QString(), -FLT_MAX);
                 BGSOpenCloseForm::SnapHavokTo3D(self);
                 if (self->data.pObjectReference && self->data.pObjectReference->cFormType == 0x20)
                 {
@@ -274,9 +274,9 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
             {
                 TESObjectREFR_SetAction(self, OpenAction);
                 self->spExtraList.pPtr->SetLastFinishedSequence(BGSOpenCloseForm_OpenStringSC.QString());
-                if (NiControllerManager* manager =
+                if (NiControllerManager* pmanager =
                         NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D(self)))
-                    TESObjectREFR_SetSequencePosition(self, manager, BGSOpenCloseForm_CloseStringSC.QString(), -FLT_MAX);
+                    TESObjectREFR_SetSequencePosition(self, pmanager, BGSOpenCloseForm_CloseStringSC.QString(), -FLT_MAX);
                 BGSOpenCloseForm::SnapHavokTo3D(self);
                 if (self->data.pObjectReference && self->data.pObjectReference->cFormType == 0x20)
                 {
@@ -304,9 +304,9 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
 
         AttachParent spattachParent;
         ExtraDataList_GetAttachRef(self->spExtraList.pPtr, spattachParent);
-        BSSimpleList<ObjectRefHandle>* children = ExtraDataList_GetAttachRefChildren(self->spExtraList.pPtr);
+        BSSimpleList<ObjectRefHandle>* pattachChildren = ExtraDataList_GetAttachRefChildren(self->spExtraList.pPtr);
         NiAVObject* root = Methods(self).Get3D(self);
-        if (root && !spattachParent.m_pObject && children)
+        if (root && !spattachParent.m_pObject && pattachChildren)
         {
             bool animGraphInAttachHier = false;
             CheckAttachGraph check = {animGraphInAttachHier};

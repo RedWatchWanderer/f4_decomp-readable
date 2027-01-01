@@ -144,9 +144,9 @@ void TESObjectREFR::RemoveAmmo(BGSEquipIndex) {
     if (biped.get()) {
         biped->RemoveBipedAmmo();
     }
-    Actor* actor = cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
-    if (actor) {
-        actor->InitLightingPropertyPtr(Get3D());
+    Actor* pactor = cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    if (pactor) {
+        pactor->InitLightingPropertyPtr(Get3D());
     }
     TESAudio::LockAcousticSpace(false);
 }

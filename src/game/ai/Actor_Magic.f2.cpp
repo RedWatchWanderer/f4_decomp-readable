@@ -100,63 +100,63 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
                            bool abIncludeArea) {
   if (!apSpell || Actor_GetEssential(this, false) || !Actor_CanKillMe(this, apCaster))
     return false;
-  bool dead = methods->isDead(this, false);
+  bool bresult = methods->isDead(this, false);
   arfWhen = 0;
   arfDamage = 0;
-  float finstantHealthDamage = 0, total = 0, longest = 0;
+  float finstantHealthDamage = 0, ftimedHealthDamage = 0, ftimeOfDeath = 0;
   float fpower = abDualCast ? MagicFormulas_CalcDualCastingEffectivenessMult(apCaster ? &apCaster->values : 0,
                                           MagicItem_GetCost(apSpell, apCaster))
                           : 1.0f;
   for (unsigned i = 0; i < apSpell->listOfEffects_iSize; ++i) {
-    EffectItem *effect = apSpell->get(i);
-    EffectSetting *setting = effect->pEffectSetting;
+    EffectItem *peffect = apSpell->get(i);
+    EffectSetting *setting = peffect->pEffectSetting;
     if (!setting->flag(2))
       continue;
     ActorValueInfo *associated = setting->pPrimaryAV;
     if (BSTSingletonImplicit_ActorValue_QInstance().pHEALTH != associated ||
-        !EffectSetting_CheckConditions(effect->pEffectSetting, this, apCaster))
+        !EffectSetting_CheckConditions(peffect->pEffectSetting, this, apCaster))
       continue;
-    float magnitude = 0;
-    if (abIncludeArea && EffectItem_GetArea(effect) > 0) {
+    float fmagnitude = 0;
+    if (abIncludeArea && EffectItem_GetArea(peffect) > 0) {
       float unit = fMagicUnitsPerFoot_uValue_str;
-      float radius = unit * EffectItem_GetArea(effect);
+      float radius = unit * EffectItem_GetArea(peffect);
       if (apCaster->distanceSquared(this) <= radius * radius)
-        magnitude = EffectItem_GetMagnitude(effect);
+        fmagnitude = EffectItem_GetMagnitude(peffect);
     } else
-      magnitude = EffectItem_GetMagnitude(effect);
-    float duration = float(EffectItem_GetDuration(effect));
+      fmagnitude = EffectItem_GetMagnitude(peffect);
+    float fduration = float(EffectItem_GetDuration(peffect));
     if (abDualCast) {
-      if (effect->pEffectSetting->flag(22))
-        duration *= fpower;
-      if (effect->pEffectSetting->flag(21))
-        magnitude *= fpower;
+      if (peffect->pEffectSetting->flag(22))
+        fduration *= fpower;
+      if (peffect->pEffectSetting->flag(21))
+        fmagnitude *= fpower;
     }
-    magnitude *=
-        magicTarget.methods->effectiveness(&magicTarget, apSpell, effect, 0);
-    finstantHealthDamage += magnitude;
-    if (duration > 0) {
-      total += duration * magnitude;
-      if (duration > longest)
-        longest = duration;
+    fmagnitude *=
+        magicTarget.methods->effectiveness(&magicTarget, apSpell, peffect, 0);
+    finstantHealthDamage += fmagnitude;
+    if (fduration > 0) {
+      ftimedHealthDamage += fduration * fmagnitude;
+      if (fduration > ftimeOfDeath)
+        ftimeOfDeath = fduration;
     }
   }
   ActorValueInfo *hpInfo = BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
   float fcurrentHealth = values.GetActorValue(*hpInfo);
   ActorValueInfo *wardInfo = BSTSingletonImplicit_ActorValue_QInstance().pWARD_POWER;
-  float ward = values.GetActorValue(*wardInfo);
-  if (ward > 0) {
-    finstantHealthDamage -= ward;
-    total -= ward;
+  float fwardPower = values.GetActorValue(*wardInfo);
+  if (fwardPower > 0) {
+    finstantHealthDamage -= fwardPower;
+    ftimedHealthDamage -= fwardPower;
   }
   arfDamage = finstantHealthDamage;
   if (fcurrentHealth - finstantHealthDamage <= 0) {
-    dead = true;
-  } else if (fcurrentHealth - total <= 0) {
-    arfWhen = longest;
-    dead = true;
-    arfDamage += total;
+    bresult = true;
+  } else if (fcurrentHealth - ftimedHealthDamage <= 0) {
+    arfWhen = ftimeOfDeath;
+    bresult = true;
+    arfDamage += ftimedHealthDamage;
   }
-  return dead;
+  return bresult;
 }
 }   // namespace ns_Actor_WouldSpellKill
 
@@ -417,15 +417,15 @@ void Actor::UpdateMagic(float afDelta) {
     if (IsDisabled())
         return;
     MemoryContextScope context(0x5c);
-    float fCurrentTime = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    float fClockTime = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists);
     if (afDelta == 0.0f) {
-        afDelta = fCurrentTime - fLastUpdate;
-        if (fLastUpdate > fCurrentTime || fLastUpdate < 0.0f) {
-            fLastUpdate = fCurrentTime;
+        afDelta = fClockTime - fLastUpdate;
+        if (fLastUpdate > fClockTime || fLastUpdate < 0.0f) {
+            fLastUpdate = fClockTime;
             afDelta = 0.0f;
-            if (fCurrentTime > 0.0f && fCurrentTime < 0.3f) {
+            if (fClockTime > 0.0f && fClockTime < 0.3f) {
                 fLastUpdate = 0.0f;
-                afDelta = fCurrentTime;
+                afDelta = fClockTime;
             }
         }
     }
@@ -446,11 +446,11 @@ void Actor::UpdateMagic(float afDelta) {
             Actor_RestoreActionPoints(this, afDelta);
     }
     Actor_UpdateCastPowers(this, afDelta);
-    fLastUpdate = fCurrentTime;
+    fLastUpdate = fClockTime;
     if (pCurrentProcess) {
-        float fAbsorbTimer = AIProcess_GetAbsorbTimer(pCurrentProcess);
-        if (fAbsorbTimer > 0.0f)
-            AIProcess_SetAbsorbTimer(pCurrentProcess, fAbsorbTimer - afDelta);
+        float fabsorbTimer = AIProcess_GetAbsorbTimer(pCurrentProcess);
+        if (fabsorbTimer > 0.0f)
+            AIProcess_SetAbsorbTimer(pCurrentProcess, fabsorbTimer - afDelta);
     }
 }
 }   // namespace ns_Actor_UpdateMagic

@@ -1489,7 +1489,7 @@ private:
 
 // src: PC_PDB_2019 0x1416216e0
 bool BShkbAnimationGraph::ReceiveRequestImpl(const BSFixedString &arRequest, BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > *apEventQueue) {
-    bool bHandled = false;
+    bool breturnVal = false;
     MemoryContext memoryContext(0x73);
     if (sphkbBehaviorGraph && sphkbBehaviorGraph->m_isActive && !bQueuedRelinkGlobalTransitions) {
         if (pProjectDBData->phkbProjectData) {
@@ -1498,16 +1498,16 @@ bool BShkbAnimationGraph::ReceiveRequestImpl(const BSFixedString &arRequest, BSS
                 hkbContext context(reinterpret_cast<hkbCharacter *>(CharacterInstance),
                                    pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface : 0, 0);
                 {
-                    BSAutoLock<BSSpinLock> lock(SwapDataLock);
+                    BSAutoLock<BSSpinLock> autoLock(SwapDataLock);
                     sphkbBehaviorGraph->handleEvent(context, hkbEvent(iEventID));
                 }
-                bHandled = context.m_eventTriggeredTransition;
-                if (bHandled && apEventQueue)
+                breturnVal = context.m_eventTriggeredTransition;
+                if (breturnVal && apEventQueue)
                     UseContextEventQueue(context, apEventQueue);
             }
         }
     }
-    return bHandled;
+    return breturnVal;
 }
 }   // namespace ns_BShkbAnimationGraph_ReceiveRequestImpl
 #pragma pop_macro("hkSse_floatHalf")
@@ -2378,12 +2378,12 @@ bool BShkbAnimationGraph::SaveImpl(IAnimationStreamWrite& arWriteTo, bool abSave
         arWriteTo.Write(it->second.bAtMark);
     }
 
-    hkbEventQueue* pEventQueue = CharacterInstance.m_eventQueue;
+    hkbEventQueue* peventQueue = CharacterInstance.m_eventQueue;
     BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32> eventToWriteA;
-    if (pEventQueue && !pEventQueue->isEmpty() && pProjectDBData)
+    if (peventQueue && !peventQueue->isEmpty() && pProjectDBData)
     {
         hkbEventQueue tempQueue;
-        tempQueue.enqueueAll(*pEventQueue);
+        tempQueue.enqueueAll(*peventQueue);
         const BShkbHkxDB::ProjectDBData* pDBData = pProjectDBData;
         BSTTuple<BSFixedString, BSFixedString> eventToAdd;
         while (!tempQueue.isEmpty())
@@ -3372,7 +3372,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         BSFixedString readStateName;
         SavedStateMachineData loadedStateData;
         SavedStateMachineData testData;
-        for (unsigned i = 0; i < uinumStateInfos; ++i)
+        for (unsigned ui = 0; ui < uinumStateInfos; ++ui)
         {
             arReadFrom.ReadString(readStateName);
             arReadFrom.ReadInt(loadedStateData.iActiveStateID);
@@ -3485,18 +3485,18 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         hkbBehaviorGraph* pGraph = sphkbBehaviorGraph;
         if (pGraph && pGraph->m_variableValueSet && pGraph->m_data)
         {
-            hkbVariableValueSet* current = pGraph->m_variableValueSet;
+            hkbVariableValueSet* rvariableValues = pGraph->m_variableValueSet;
             hkbBehaviorGraphData* graphData = pGraph->m_data;
             const hkbVariableValueSet* rinitialValues = pGraph->m_data->m_variableInitialValues;
             if (rinitialValues)
             {
-                for (int i = 0; i < rinitialValues->m_wordVariableValues_m_size; ++i)
+                for (int uivariable = 0; uivariable < rinitialValues->m_wordVariableValues_m_size; ++uivariable)
                 {
-                    const hkInt8 type = graphData->m_variableInfos[i].m_type;
+                    const hkInt8 type = graphData->m_variableInfos[uivariable].m_type;
                     if (type < static_cast<hkInt8>(hkbBehaviorGraphData::VARIABLE_TYPE_POINTER))
-                        current->pData[i] = rinitialValues->pData[i];
+                        rvariableValues->pData[uivariable] = rinitialValues->pData[uivariable];
                     else if (type > static_cast<hkInt8>(hkbBehaviorGraphData::VARIABLE_TYPE_POINTER))
-                        current->m_quadVariableValues_m_data[current->pData[i]] = rinitialValues->m_quadVariableValues_m_data[rinitialValues->pData[i]];
+                        rvariableValues->m_quadVariableValues_m_data[rvariableValues->pData[uivariable]] = rinitialValues->m_quadVariableValues_m_data[rinitialValues->pData[uivariable]];
                 }
             }
         }
@@ -3548,35 +3548,35 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     unsigned uinumActiveTransitionInfos = 0;
     arReadFrom.ReadCount(uinumActiveTransitionInfos);
     StringRecordArray activeTransitionInfoA(uinumActiveTransitionInfos, uinumActiveTransitionInfos);
-    for (unsigned i = 0; i < uinumActiveTransitionInfos; ++i)
+    for (unsigned ui = 0; ui < uinumActiveTransitionInfos; ++ui)
     {
-        arReadFrom.ReadString(activeTransitionInfoA[i].StateMachineTransitionHeldName);
-        arReadFrom.ReadHandle(activeTransitionInfoA[i].StateMachineTransitionHeldIdentifier);
-        arReadFrom.ReadString(activeTransitionInfoA[i].FromStateName);
-        arReadFrom.ReadHandle(activeTransitionInfoA[i].FromStateIdentifier);
-        arReadFrom.ReadString(activeTransitionInfoA[i].ToStateName);
-        arReadFrom.ReadHandle(activeTransitionInfoA[i].ToStateIdentifier);
-        arReadFrom.ReadFloat(activeTransitionInfoA[i].TimeInTransition);
-        arReadFrom.ReadInt(activeTransitionInfoA[i].iToStateID);
-        arReadFrom.ReadU16(reinterpret_cast<unsigned __int16&>(activeTransitionInfoA[i].sStateMachineTransitionHeldID));
-        arReadFrom.ReadU16(reinterpret_cast<unsigned __int16&>(activeTransitionInfoA[i].sFromStateIndex));
-        arReadFrom.ReadShort(reinterpret_cast<short&>(activeTransitionInfoA[i].usTransitionIndex));
-        arReadFrom.ReadString(activeTransitionInfoA[i].EventName);
-        arReadFrom.ReadFlag(activeTransitionInfoA[i].bGlobalTransition);
-        arReadFrom.ReadFlag(activeTransitionInfoA[i].bApplySelfTransition);
+        arReadFrom.ReadString(activeTransitionInfoA[ui].StateMachineTransitionHeldName);
+        arReadFrom.ReadHandle(activeTransitionInfoA[ui].StateMachineTransitionHeldIdentifier);
+        arReadFrom.ReadString(activeTransitionInfoA[ui].FromStateName);
+        arReadFrom.ReadHandle(activeTransitionInfoA[ui].FromStateIdentifier);
+        arReadFrom.ReadString(activeTransitionInfoA[ui].ToStateName);
+        arReadFrom.ReadHandle(activeTransitionInfoA[ui].ToStateIdentifier);
+        arReadFrom.ReadFloat(activeTransitionInfoA[ui].TimeInTransition);
+        arReadFrom.ReadInt(activeTransitionInfoA[ui].iToStateID);
+        arReadFrom.ReadU16(reinterpret_cast<unsigned __int16&>(activeTransitionInfoA[ui].sStateMachineTransitionHeldID));
+        arReadFrom.ReadU16(reinterpret_cast<unsigned __int16&>(activeTransitionInfoA[ui].sFromStateIndex));
+        arReadFrom.ReadShort(reinterpret_cast<short&>(activeTransitionInfoA[ui].usTransitionIndex));
+        arReadFrom.ReadString(activeTransitionInfoA[ui].EventName);
+        arReadFrom.ReadFlag(activeTransitionInfoA[ui].bGlobalTransition);
+        arReadFrom.ReadFlag(activeTransitionInfoA[ui].bApplySelfTransition);
     }
 
     // 5. intervalTransitionInfoA + timerModifierData
     unsigned uinumIntervalTransitionInfos = 0;
     arReadFrom.ReadCount(uinumIntervalTransitionInfos);
     LoadedRecords<SavedIntervalTransitionInfo> intervalTransitionInfoA(uinumIntervalTransitionInfos, uinumIntervalTransitionInfos);
-    for (unsigned i = 0; i < uinumIntervalTransitionInfos; ++i)
+    for (unsigned ui = 0; ui < uinumIntervalTransitionInfos; ++ui)
     {
-        arReadFrom.ReadString(intervalTransitionInfoA[i].ToStateName);
-        arReadFrom.ReadString(intervalTransitionInfoA[i].EventName);
-        arReadFrom.ReadFlag(intervalTransitionInfoA[i].bWildcardTransition);
-        arReadFrom.ReadFlag(intervalTransitionInfoA[i].bInsideInitiateInterval);
-        arReadFrom.ReadFlag(intervalTransitionInfoA[i].bInsideTriggerInterval);
+        arReadFrom.ReadString(intervalTransitionInfoA[ui].ToStateName);
+        arReadFrom.ReadString(intervalTransitionInfoA[ui].EventName);
+        arReadFrom.ReadFlag(intervalTransitionInfoA[ui].bWildcardTransition);
+        arReadFrom.ReadFlag(intervalTransitionInfoA[ui].bInsideInitiateInterval);
+        arReadFrom.ReadFlag(intervalTransitionInfoA[ui].bInsideTriggerInterval);
     }
 
     unsigned uinumTMInfos = 0;
@@ -3606,7 +3606,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     arReadFrom.ReadCount(uinumLAMInfos);
     {
         BSFixedString readLAMName;
-        for (unsigned i = 0; i < uinumLAMInfos; ++i)
+        for (unsigned ui = 0; ui < uinumLAMInfos; ++ui)
         {
             arReadFrom.ReadString(readLAMName);
             SavedLookAtModifierData loadedLookAtModifierData;
@@ -3655,7 +3655,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         SavedTweenerModifierData loadedTweenerModifierData;
         loadedTweenerModifierData.fDuration = 0.0f;
         loadedTweenerModifierData.fTime = 0.0f;
-        for (unsigned i = 0; i < uinumTwMInfos; ++i)
+        for (unsigned ui = 0; ui < uinumTwMInfos; ++ui)
         {
             BSFixedString readTwMName;
             arReadFrom.ReadString(readTwMName);
@@ -3690,7 +3690,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         loadedSyncClipGenData.fCurrentLerp = 0.0f;
         loadedSyncClipGenData.bLeadChar = 0;
         loadedSyncClipGenData.bAtMark = 0;
-        for (unsigned i = 0; i < uinumSyncClipInfos; ++i)
+        for (unsigned ui = 0; ui < uinumSyncClipInfos; ++ui)
         {
             BSFixedString readSyncClipGenName;
             arReadFrom.ReadString(readSyncClipGenName);
@@ -3722,7 +3722,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     {
         BSFixedString eventName;
         BSFixedString eventPayload;
-        for (unsigned i = 0; i < uinumQueuedEvents; ++i)
+        for (unsigned ui = 0; ui < uinumQueuedEvents; ++ui)
         {
             arReadFrom.ReadString(eventName);
             arReadFrom.ReadString(eventPayload);
@@ -3763,7 +3763,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         poseMatchingGenData.fError = 0.0f;
         poseMatchingGenData.sMode = 0;
         poseMatchingGenData.bResetCurrentMatchLocalTime = 0;
-        for (unsigned i = 0; i < uinumPoseMatchingGenerators; ++i)
+        for (unsigned ui = 0; ui < uinumPoseMatchingGenerators; ++ui)
         {
             BSFixedString readPoseMatchingGenName;
             arReadFrom.ReadString(readPoseMatchingGenName);
@@ -3831,7 +3831,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         arReadFrom.ReadCount(numLayerGeneratorInfos);
     TableHolderT<BSTScatterTableBase_dtor_SavedLayerGeneratorData> layerGeneratorData;
     BSTDefaultScrapScatterTable_ctor_SavedLayerGeneratorData(&layerGeneratorData.t);
-    for (unsigned i = 0; i < numLayerGeneratorInfos; ++i)
+    for (unsigned ui = 0; ui < numLayerGeneratorInfos; ++ui)
     {
         BSFixedString layerGeneratorName;
         arReadFrom.ReadString(layerGeneratorName);
@@ -3851,7 +3851,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     if (arReadFrom.ReadByte() >= 0x27)
         arReadFrom.ReadCount(numLayerInfos);
     LoadedRecords<SavedLayerData> layerDataA(numLayerInfos);
-    for (unsigned i = 0; i < numLayerInfos; ++i)
+    for (unsigned ui = 0; ui < numLayerInfos; ++ui)
     {
         SavedLayerData layerInfo;
         arReadFrom.ReadString(layerInfo.LayersGeneratorName);
@@ -3865,7 +3865,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     arReadFrom.ReadCount(numLimbCycleModifiers);
     TableHolderT<BSTScatterTableBase_dtor_BSFixedString_short_BSTScatterTableScrapAllocator> limbCycleDataA;
     BSTScatterTableBase_ctor_BSFixedString_short(&limbCycleDataA.t, numLimbCycleModifiers);
-    for (unsigned i = 0; i < numLimbCycleModifiers; ++i)
+    for (unsigned ui = 0; ui < numLimbCycleModifiers; ++ui)
     {
         BSFixedString limbCycleModifierName;
         arReadFrom.ReadString(limbCycleModifierName);
@@ -3882,7 +3882,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     arReadFrom.ReadCount(numManualSelectorGenerators);
     TableHolderT<BSTScatterTableBase_dtor_SavedManualSelectorGeneratorData> manualSelectorGeneratorDataA;
     BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(&manualSelectorGeneratorDataA.t, numManualSelectorGenerators);
-    for (unsigned i = 0; i < numManualSelectorGenerators; ++i)
+    for (unsigned ui = 0; ui < numManualSelectorGenerators; ++ui)
     {
         BSFixedString manualSelectorGeneratorName;
         arReadFrom.ReadString(manualSelectorGeneratorName);
@@ -4250,32 +4250,32 @@ bool BShkbAnimationGraph::AddRagdollToPhysicsWorldImpl() {
     hknpBSWorld *world = pPhysicsWorld->spWorldNP;
     WorldLock lock(pPhysicsWorld);
     if (!pragdollInterface->isInWorld()) {
-      const hkArray<hknpBodyId> &bodies = pragdollInterface->m_ragdoll->m_bodyIds;
-      int count = bodies.getSize();
+      const hkArray<hknpBodyId> &bodyIdA = pragdollInterface->m_ragdoll->m_bodyIds;
+      int count = bodyIdA.getSize();
       BodyState *saved = hkAllocateStack<BodyState>(count);
       bool ragdollCachedForAdd = false;
       int icachedIdx = 0;
       BodyState *nextState = saved;
-      for (const hknpBodyId *it = bodies.begin(), *end = bodies.end();
+      for (const hknpBodyId *it = bodyIdA.begin(), *end = bodyIdA.end();
            it != end; ++it) {
-        hknpBodyId id = *it;
-        world->getBodyVelocity(id, saved[icachedIdx].linearVelocity,
+        hknpBodyId bodyId = *it;
+        world->getBodyVelocity(bodyId, saved[icachedIdx].linearVelocity,
                                saved[icachedIdx].angularVelocity);
-        const hkTransformf &trans = world->getBodyTransform(id);
+        const hkTransformf &trans = world->getBodyTransform(bodyId);
         nextState->transform.setRotation(trans.getRotation());
         nextState->transform.setTranslation(trans.getTranslation());
         ++nextState;
         ++icachedIdx;
-        ragdollCachedForAdd = ragdollCachedForAdd || pPhysicsWorld->IsBodyAdded(id);
+        ragdollCachedForAdd = ragdollCachedForAdd || pPhysicsWorld->IsBodyAdded(bodyId);
       }
       InitRagdollImpl();
       icachedIdx = 0;
-      for (const hknpBodyId *it = bodies.begin(), *end = bodies.end();
+      for (const hknpBodyId *it = bodyIdA.begin(), *end = bodyIdA.end();
            it != end; ++it) {
-        hknpBodyId id = *it;
+        hknpBodyId bodyId = *it;
         const BodyState &state = saved[icachedIdx];
-        world->setBodyVelocity(id, state.linearVelocity, state.angularVelocity);
-        world->setBodyTransform(id, state.transform,
+        world->setBodyVelocity(bodyId, state.linearVelocity, state.angularVelocity);
+        world->setBodyTransform(bodyId, state.transform,
                                 hknpActivationBehavior::ACTIVATE);
         ++icachedIdx;
       }
@@ -4420,15 +4420,15 @@ public:
 // src: PC_PDB_2019 0x141627080
 bool BShkbAnimationGraph::RemoveRagdollFromPhysicsWorldImpl()
 {
-    hkbnpRagdollInterface* pRagdoll = BSRagdollUtils::GetNPRagdollInterface(CharacterInstance.m_ragdollInterface);
-    if (pPhysicsWorld && pRagdoll)
+    hkbnpRagdollInterface* pragdollInterface = BSRagdollUtils::GetNPRagdollInterface(CharacterInstance.m_ragdollInterface);
+    if (pPhysicsWorld && pragdollInterface)
     {
         bhkWorldLock lock(pPhysicsWorld, bhkWorldLock::kWrite);
         if (CharacterInstance.m_ragdollInterface->isInWorld())
             CharacterInstance.m_ragdollInterface->removeFromWorld();
         VirtualSlot12(false);
     }
-    return pRagdoll && !pRagdoll->isInWorld();
+    return pragdollInterface && !pragdollInterface->isInWorld();
 }
 }   // namespace ns_BShkbAnimationGraph_RemoveRagdollFromPhysicsWorldImpl
 #pragma pop_macro("VSLOT")
@@ -5083,13 +5083,13 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                                           const_cast<hkQsTransformf *>(pragdollSkel->m_referencePose.begin()),
                                           pragdollSkel->m_referencePose.getSize());
                         }
-                        auto *replacement = pragdollSystem->CreateRagdollInterface();
-                        SetRagdollInterfaceOnCharacter(arCharacterInstance, replacement);
-                        replacement->removeReference();
+                        auto *pragdollInterface = pragdollSystem->CreateRagdollInterface();
+                        SetRagdollInterfaceOnCharacter(arCharacterInstance, pragdollInterface);
+                        pragdollInterface->removeReference();
                     }
                 } else {
-                    auto *current = BSRagdollUtils_GetNPRagdollInterface(arCharacterInstance.m_ragdollInterface);
-                    if (current && !pragdollSystem->IsSameInstance(current->m_ragdoll)) {
+                    auto *pragdollInterface = BSRagdollUtils_GetNPRagdollInterface(arCharacterInstance.m_ragdollInterface);
+                    if (pragdollInterface && !pragdollSystem->IsSameInstance(pragdollInterface->m_ragdoll)) {
                         auto *replacement = pragdollSystem->CreateRagdollInterface();
                         SetRagdollInterfaceOnCharacter(arCharacterInstance, replacement);
                         hkReferencedObject_removeReference(replacement);
@@ -5099,9 +5099,9 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                     auto *current = BSRagdollUtils_GetNPRagdollInterface(arCharacterInstance.m_ragdollInterface);
                     hknpRagdoll *ragdoll = current->m_ragdoll;
                     hknpWorld *world = ragdoll->m_world;
-                    for (hknpBodyId id : ragdoll->m_bodyIds) {
-                        const hknpBody &body = world->getBody(id);
-                        current->setRigidBodyDisabled(id, (body.m_collisionFilterInfo & 0x4000) != 0);
+                    for (hknpBodyId bodyId : ragdoll->m_bodyIds) {
+                        const hknpBody &body = world->getBody(bodyId);
+                        current->setRigidBodyDisabled(bodyId, (body.m_collisionFilterInfo & 0x4000) != 0);
                     }
                     MarkRagdoll mark = {pragdollSystem};
                     unsigned i = 0;
@@ -6511,10 +6511,10 @@ void GraphPhysicsStepListener::AddGraphToUpdate(BShkbAnimationGraph* apGraph)
     BSAutoLock<BSSpinLock> kLock(GraphsLock);
     if (uiFixedGraphs < MAX_FIXED_GRAPHS)
     {
-        bool bFound = false;
-        for (unsigned int i = 0; i < uiFixedGraphs && !bFound; ++i)
-            bFound = FixedGraphsA[i] == spGraph;
-        if (!bFound)
+        bool bfound = false;
+        for (unsigned int i = 0; i < uiFixedGraphs && !bfound; ++i)
+            bfound = FixedGraphsA[i] == spGraph;
+        if (!bfound)
             FixedGraphsA[uiFixedGraphs++] = spGraph;
     }
     else if (OverflowGraphsA.GetItemIndex(spGraph) == 0xffffffff)
@@ -6623,9 +6623,9 @@ void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAl
     ppTail = &pHead;
     if (abFreeMemory) {
         while (this->pAvail) {
-            Page* next = this->pAvail->pNext;
+            Page* pnext = this->pAvail->pNext;
             this->Deallocate(this->pAvail);
-            this->pAvail = next;
+            this->pAvail = pnext;
         }
     }
 }

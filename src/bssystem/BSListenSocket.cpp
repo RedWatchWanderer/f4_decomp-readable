@@ -213,15 +213,15 @@ struct BSListenSocket {
 
 extern "C" void BSListenSocket_SetOptions(const BSListenSocket* self)
 {
-    int optval = 1;
+    int ioptVal = 1;
     int optlen = 4;
-    setsockopt(self->Socket, 0xffff, 4, reinterpret_cast<const char*>(&optval), optlen);
-    optval = self->ReceiveTimeoutMs;
+    setsockopt(self->Socket, 0xffff, 4, reinterpret_cast<const char*>(&ioptVal), optlen);
+    ioptVal = self->ReceiveTimeoutMs;
     optlen = 4;
-    setsockopt(self->Socket, 0xffff, 0x1006, reinterpret_cast<const char*>(&optval), optlen);
-    optval = self->SendTimeoutMs;
+    setsockopt(self->Socket, 0xffff, 0x1006, reinterpret_cast<const char*>(&ioptVal), optlen);
+    ioptVal = self->SendTimeoutMs;
     optlen = 4;
-    setsockopt(self->Socket, 0xffff, 0x1005, reinterpret_cast<const char*>(&optval), optlen);
+    setsockopt(self->Socket, 0xffff, 0x1005, reinterpret_cast<const char*>(&ioptVal), optlen);
 }
 }   // namespace ns_BSListenSocket_SetOptions
 

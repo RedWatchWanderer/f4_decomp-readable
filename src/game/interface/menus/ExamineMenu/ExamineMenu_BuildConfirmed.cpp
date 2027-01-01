@@ -486,8 +486,8 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
   const BGSInventoryItem *inventoryItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
   char quickkey = inventoryItem->GetQuickkeyIndex(entry.usStackIndexA.data()[0]);
   TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(entry.hInvHandle);
-  bool equipped = TESObjectREFR_IsObjectStackEquipped(pPlayer_2, object, entry.usStackIndexA.data()[0]);
-  if (equipped) {
+  bool bequipped = TESObjectREFR_IsObjectStackEquipped(pPlayer_2, object, entry.usStackIndexA.data()[0]);
+  if (bequipped) {
     BGSObjectInstance instance(object, 0);
     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, 1, 0, 0xffffffff, false, false,
                                  true, false, 0);
@@ -558,7 +558,7 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
     ConsumeSelectedItems(autoBuild.GetBool(), ExamineMenuCraftingLoopSound_DO_pForm);
   }
 
-  if (equipped) {
+  if (bequipped) {
     BGSObjectInstance instance(object, 0);
     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, entry.usStackIndexA.data()[0], 1, 0,
                                false, false, true, false, false);

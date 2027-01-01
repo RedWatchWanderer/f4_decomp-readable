@@ -66,9 +66,9 @@ uint32_t TESObjectREFR::BGSConveyorBelt_Remove() {
     if (entry) {
         ExtraPart* part = ExtraInitActions_Find(entry, 2);
         if (part) {
-            uint32_t result = BGSConveyorBelt_ConveyorBelt_Remove(part, this);
+            uint32_t res = BGSConveyorBelt_ConveyorBelt_Remove(part, this);
             ExtraInitActions_RemoveAction(this, part);
-            return result;
+            return res;
         }
     }
     return BGSConveyorBelt::ERR_NOT_FOUND;
@@ -693,11 +693,11 @@ struct ConveyorBelt {
 // Runs the query against the actor's item (1 = continue, 2 = done).
 uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
     uint32_t result = 1;
-    Process* process = actor->Get3D();
-    if (process) {
+    Process* p3d = actor->Get3D();
+    if (p3d) {
         BSFlattenedBoneRef refData;
         refData.iBone = -1;
-        if (BSFlattenedBoneTree_GetBoneByName(process, Target, &refData)) {
+        if (BSFlattenedBoneTree_GetBoneByName(p3d, Target, &refData)) {
             QueryContext context;
             context.__this = this;
             context.res = &result;

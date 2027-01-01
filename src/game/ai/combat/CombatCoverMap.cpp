@@ -390,7 +390,7 @@ CombatCoverLocation* CombatCoverReservation::ReserveCover(const CombatCoverEdgeS
     else
         fWidth = searchData.fActorRadius * 2.0f;
     float fReservationWidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
-    CombatCoverLocation* pCoverLocation = 0;
+    CombatCoverLocation* pcoverLocation = 0;
     if (SegmentArray.size == 0)
         SegmentArray.Add(CombatCoverSegment(-fCombatCoverReservationRadius_uValue_str, CoverEdge.fLength + fCombatCoverReservationRadius_uValue_str));
     for (unsigned int i = 0; i < SegmentArray.size; ++i) {
@@ -398,13 +398,13 @@ CombatCoverLocation* CombatCoverReservation::ReserveCover(const CombatCoverEdgeS
         if (!segment.pCoverLocation) {
             float fHalfWidth = fReservationWidth * 0.5f - fReservationEpsilon;
             if (afCoverOffset - fHalfWidth >= segment.fStart && !(fHalfWidth + afCoverOffset > segment.fEnd)) {
-                pCoverLocation = new CombatCoverLocation(CoverEdge, arCoverEdgeSegment, searchData, afCoverOffset);
-                ReserveCoverSegment(pCoverLocation, i, fReservationWidth);
+                pcoverLocation = new CombatCoverLocation(CoverEdge, arCoverEdgeSegment, searchData, afCoverOffset);
+                ReserveCoverSegment(pcoverLocation, i, fReservationWidth);
                 break;
             }
         }
     }
-    return pCoverLocation;
+    return pcoverLocation;
 }
 }   // namespace ns_CombatCoverReservation_ReserveCover_CombatCoverEdgeSegment
 
@@ -449,23 +449,23 @@ public:
 
 bool CombatCoverReservation::UnreserveCover(CombatCoverLocation* apCoverLocation)
 {
-	for (uint32_t index = 0; index < SegmentArray.size; ++index) {
-		if (SegmentArray[index].pCoverLocation == apCoverLocation) {
-			bool prevFree = index != 0 && SegmentArray[index - 1].pCoverLocation == 0;
-			bool nextFree = index < SegmentArray.size - 1 && SegmentArray[index + 1].pCoverLocation == 0;
+	for (uint32_t i = 0; i < SegmentArray.size; ++i) {
+		if (SegmentArray[i].pCoverLocation == apCoverLocation) {
+			bool prevFree = i != 0 && SegmentArray[i - 1].pCoverLocation == 0;
+			bool nextFree = i < SegmentArray.size - 1 && SegmentArray[i + 1].pCoverLocation == 0;
 
-			float fStart = prevFree ? SegmentArray[index - 1].fStart : SegmentArray[index].fStart;
-			float fEnd = nextFree ? SegmentArray[index + 1].fEnd : SegmentArray[index].fEnd;
+			float fStart = prevFree ? SegmentArray[i - 1].fStart : SegmentArray[i].fStart;
+			float fEnd = nextFree ? SegmentArray[i + 1].fEnd : SegmentArray[i].fEnd;
 
-			CombatCoverSegment& segment = SegmentArray[index];
+			CombatCoverSegment& segment = SegmentArray[i];
 			segment.fStart = fStart;
 			segment.fEnd = fEnd;
 			segment.pCoverLocation = 0;
 
 			if (nextFree)
-				SegmentArray.RemoveAt(index + 1);
+				SegmentArray.RemoveAt(i + 1);
 			if (prevFree)
-				SegmentArray.RemoveAt(index - 1);
+				SegmentArray.RemoveAt(i - 1);
 			break;
 		}
 	}
@@ -722,13 +722,13 @@ struct RangeSet
 bool RangeSet::CombatCoverReservation_CheckOffset(float center, float width)
 {
     uint32_t count = this->SegmentArray_iSize;
-    bool result = (count == 0);
+    bool bresult = (count == 0);
     for (uint32_t i = 0; i < count; ++i) {
         RangeEntry& entry = SegmentArray_pBuffer[i];
         if (entry.owner == 0 && entry.Fits(center, width))
             return true;
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x141004e60  game/ai/combat/CombatCoverMap.cpp:628
@@ -1167,28 +1167,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* previous = 0;
+        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1355,16 +1355,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_uint_CombatCoverReservation(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                aFunctor(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                aFunctor(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
@@ -1443,16 +1443,16 @@ bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1896,12 +1896,12 @@ struct SmallArray {
 uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Add(const uint32_t& aValue)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<128> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (index != 0xffffffff)
+    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (iindex != 0xffffffff)
     {
-        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(aValue);
+        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Add
 
@@ -1928,12 +1928,12 @@ uint32_t BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add(ScrapPointerA
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add
 
@@ -1963,9 +1963,9 @@ uint32_t TESObjectARMO_ArmorAddonArray::BSTArray_CombatCoverSegment_BSTArrayHeap
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(amValue);
-    return index;
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
+    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[iindex]) TESObjectARMO_ArmorAddon(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add
 
@@ -2164,21 +2164,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_CombatCoverMap_2(BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap_2
 
@@ -2281,13 +2281,13 @@ bool BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert(ElementArray* arra
     void* data = array->allocator.data;
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(CombatCoverSegment));
-    if (inserted) {
-        CombatCoverSegment* slot = static_cast<CombatCoverSegment*>(array->allocator.data) + aiIndex;
-        if (slot)
-            *slot = amValue;
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(CombatCoverSegment));
+    if (bres) {
+        CombatCoverSegment* ploc = static_cast<CombatCoverSegment*>(array->allocator.data) + aiIndex;
+        if (ploc)
+            *ploc = amValue;
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert
 
@@ -2778,22 +2778,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatCoverReservation() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }
@@ -2950,7 +2950,7 @@ ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCove
     {
         if (entry->next)
         {
-            Entry* freed;
+            Entry* pfree;
             if (entry->next == pTerminator)
             {
                 Entry* pprev = &pTable[HashKey(entry->Key) & (uiSize - 1)];
@@ -2960,7 +2960,7 @@ ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCove
                         pprev = pprev->next;
                     pprev->next = pTerminator;
                 }
-                freed = entry;
+                pfree = entry;
                 ++entry;
             }
             else
@@ -2971,9 +2971,9 @@ ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCove
                 entry->next = next->next;
                 if (next < entry)
                     ++entry;
-                freed = next;
+                pfree = next;
             }
-            freed->next = 0;
+            pfree->next = 0;
             ++uiFree;
         }
         while (IsEmptySlot(entry, aWhere.end))

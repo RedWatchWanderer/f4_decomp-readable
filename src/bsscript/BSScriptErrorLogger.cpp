@@ -440,7 +440,7 @@ namespace BSScript
     // src: PC_PDB_2019 0x14270a510
     unsigned int ErrorLogger::GetGlobalFatalCount() const
     {
-        BSAutoLock<BSSpinLock> DataLocker(DataLock);
+        BSAutoLock<BSSpinLock> kautoLock(DataLock);
         FatalCountFunctor kCounter;
         ThreadErrors.ForEach(kCounter);
         return kCounter.uiFatalCount;
@@ -563,7 +563,7 @@ namespace BSScript
     // src: PC_PDB_2019 0x14270a5e0
     unsigned int ErrorLogger::GetGlobalErrorCount() const
     {
-        BSAutoLock<BSSpinLock> DataLocker(DataLock);
+        BSAutoLock<BSSpinLock> kautoLock(DataLock);
         ErrorCountFunctor kCounter;
         ThreadErrors.ForEach(kCounter);
         return kCounter.uiErrorCount;
@@ -687,7 +687,7 @@ namespace BSScript
     // src: PC_PDB_2019 0x14270a6b0
     unsigned int ErrorLogger::GetGlobalWarningCount() const
     {
-        BSAutoLock<BSSpinLock> DataLocker(DataLock);
+        BSAutoLock<BSSpinLock> kautoLock(DataLock);
         WarningCountFunctor kCounter;
         ThreadErrors.ForEach(kCounter);
         return kCounter.uiWarningCount;
@@ -1673,16 +1673,16 @@ bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpP
                 if (fresh) {
                     uint32_t occupantHash;
                     BSCRC32_GenerateCRC_2(&occupantHash, slot->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(occupantHash) & (table->uiSize - 1)];
-                    if (slot == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(occupantHash) & (table->uiSize - 1)];
+                    if (slot == pcoll) {
                         Fill(fresh, slot->pNext, aKey, aValue);
                         slot->pNext = fresh;
                     } else {
-                        while (home->pNext != slot) {
-                            home = home->pNext;
+                        while (pcoll->pNext != slot) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(fresh, sizeof(*fresh), slot, sizeof(*slot));
-                        home->pNext = fresh;
+                        pcoll->pNext = fresh;
                         Fill(slot, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -2199,11 +2199,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add
 
@@ -2305,21 +2305,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* res = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_ErrorLogger_BSScriptErrorLogger_2
 
@@ -2683,19 +2683,19 @@ void BSTScatterTableBase_Rehash_PerThreadErrorCounts(Table_BSTScatterTableBase_R
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

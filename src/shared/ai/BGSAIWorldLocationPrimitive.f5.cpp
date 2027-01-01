@@ -150,8 +150,8 @@ static inline AlignedPoint TransformPoint(const NiTransform& transform, const Ni
 bool BGSAIWorldLocationPrimitive::Resolve() const
 {
     bool found = false;
-    TESObjectCELL* cell = GetParentCell();
-    if (cell && (cell->cCellState == TESObjectCELL::CS_LOADED || cell->cCellState == TESObjectCELL::CS_ATTACHING || cell->cCellState == TESObjectCELL::CS_ATTACHED) && pPrim) {
+    TESObjectCELL* pcell = GetParentCell();
+    if (pcell && (pcell->cCellState == TESObjectCELL::CS_LOADED || pcell->cCellState == TESObjectCELL::CS_ATTACHING || pcell->cCellState == TESObjectCELL::CS_ATTACHED) && pPrim) {
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hRef, spref);
         if (spref.m_pObject) {

@@ -458,14 +458,14 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
     if (pOutputModel && pOutputModel->DoGetHasSpeakerBias())
     {
         MemoryManager::AutoScrapBuffer buffer(DSPSettings.DstChannelCount * sizeof(float), 8);
-        float* pLevels = (float*)buffer.pPtr;
-        for (uint32_t i = 0; i < DSPSettings.SrcChannelCount; ++i)
+        float* pfloats = (float*)buffer.pPtr;
+        for (uint32_t uisrcChan = 0; uisrcChan < DSPSettings.SrcChannelCount; ++uisrcChan)
         {
             BSSpeakerPosition position;
-            pOutputModel->GetSpeakerPosition(DSPSettings.SrcChannelCount, i, position);
-            MixToSpeakerConfig(position, BSXAudio2GameSound_pAudioImplementation->QChannelMask(), pLevels);
+            pOutputModel->GetSpeakerPosition(DSPSettings.SrcChannelCount, uisrcChan, position);
+            MixToSpeakerConfig(position, BSXAudio2GameSound_pAudioImplementation->QChannelMask(), pfloats);
             for (uint32_t j = 0; j < DSPSettings.DstChannelCount; ++j)
-                DSPSettings.pMatrixCoefficients[DSPSettings.SrcChannelCount * j + i] = pLevels[j];
+                DSPSettings.pMatrixCoefficients[DSPSettings.SrcChannelCount * j + uisrcChan] = pfloats[j];
         }
         pSourceVoice->SetOutputMatrix(BSXAudio2GameSound_pAudioImplementation->QMasteringVoice(QNoFilter()), DSPSettings.SrcChannelCount,
             DSPSettings.DstChannelCount, DSPSettings.pMatrixCoefficients, 0);
@@ -478,13 +478,13 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
 
     if (pOutputModel)
     {
-        float levelA = pOutputModel->DoGetReverbSendLevel();
-        BSXAudio2GameSound_pAudioImplementation->SetReverbSendOnVoice(pSourceVoice, spSource->Format.nChannels, levelA, ucReverbIndex, QNoFilter());
+        float fsendLevelC = pOutputModel->DoGetReverbSendLevel();
+        BSXAudio2GameSound_pAudioImplementation->SetReverbSendOnVoice(pSourceVoice, spSource->Format.nChannels, fsendLevelC, ucReverbIndex, QNoFilter());
         for (BSAudioMonitor::Request* it = MonitorsA.begin(), *e = MonitorsA.end(); it != e; ++it)
         {
-            uint32_t uiID = it->usID;
-            BSXAudio2GameSound_pAudioImplementation->SetMonitorSendOnVoice(pSourceVoice, DSPSettings.SrcChannelCount, uiID,
-                pOutputModel->DoGetSupportsMonitor(uiID) ? it->fLevel : 0.0f, QNoFilter());
+            uint32_t uimonIDC = it->usID;
+            BSXAudio2GameSound_pAudioImplementation->SetMonitorSendOnVoice(pSourceVoice, DSPSettings.SrcChannelCount, uimonIDC,
+                pOutputModel->DoGetSupportsMonitor(uimonIDC) ? it->fLevel : 0.0f, QNoFilter());
         }
     }
 
@@ -619,11 +619,11 @@ private:
 void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
 {
     if (outputModel && outputModel->HasAttenuation()) {
-        const BSISoundOutputModel::BSIAttenuationCharacteristics* attenuation =
+        const BSISoundOutputModel::BSIAttenuationCharacteristics* pattenChars =
             outputModel->DoGetAttenuation();
         BSISoundOutputModel::AttenuationCurve attenCurve;
-        attenuation->GetAttenCurve(attenCurve);
-        const float maxDistance = attenuation->GetMaxDistance();
+        pattenChars->GetAttenCurve(attenCurve);
+        const float maxDistance = pattenChars->GetMaxDistance();
         Emitter_CurveDistanceScaler = maxDistance;
         attenuationPointCount = attenCurve.size();
 
@@ -776,15 +776,15 @@ void BSXAudio2GameSound::DoApplyEffectChain() {
     if (effectA.count) {
       unsigned channels = spSource->channels;
       ScrapBuffer buf(effectA.count * sizeof(XAUDIO2_EFFECT_DESCRIPTOR), 8);
-      XAUDIO2_EFFECT_DESCRIPTOR *effects = buf.pPtr;
+      XAUDIO2_EFFECT_DESCRIPTOR *descA = buf.pPtr;
       unsigned count = 0;
       for (IUnknown *effect : effectA) {
-        effects[count].pEffect = effect;
-        effects[count].InitialState = true;
-        effects[count].OutputChannels = channels;
+        descA[count].pEffect = effect;
+        descA[count].InitialState = true;
+        descA[count].OutputChannels = channels;
         ++count;
       }
-      XAUDIO2_EFFECT_CHAIN xa2EffectChain(count, effects);
+      XAUDIO2_EFFECT_CHAIN xa2EffectChain(count, descA);
       pSourceVoice->SetEffectChain(&xa2EffectChain);
       for (IUnknown *effect : effectA)
         effect->Release();

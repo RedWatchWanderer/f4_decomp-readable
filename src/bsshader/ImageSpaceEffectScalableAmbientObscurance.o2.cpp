@@ -210,84 +210,84 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->pTextures,14);
     {
         ImageSpaceEffect_SetTexture(effect,5,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[5];
-        ImageSpaceTexture_SetTextureRenderTarget(target,40);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* cameraZTexture = effect->pTextures.m_pBase[5];
+        ImageSpaceTexture_SetTextureRenderTarget(cameraZTexture,40);
+        ImageSpaceTexture_SetClampMode(cameraZTexture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(cameraZTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,6,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[6];
-        ImageSpaceTexture_SetTextureRenderTarget(target,41);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* cameraZMip0Texture = effect->pTextures.m_pBase[6];
+        ImageSpaceTexture_SetTextureRenderTarget(cameraZMip0Texture,41);
+        ImageSpaceTexture_SetClampMode(cameraZMip0Texture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(cameraZMip0Texture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,7,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[7];
-        ImageSpaceTexture_SetTextureRenderTarget(target,42);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* cameraZMip1Texture = effect->pTextures.m_pBase[7];
+        ImageSpaceTexture_SetTextureRenderTarget(cameraZMip1Texture,42);
+        ImageSpaceTexture_SetClampMode(cameraZMip1Texture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(cameraZMip1Texture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,8,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[8];
-        ImageSpaceTexture_SetTextureRenderTarget(target,43);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* cameraZMip2Texture = effect->pTextures.m_pBase[8];
+        ImageSpaceTexture_SetTextureRenderTarget(cameraZMip2Texture,43);
+        ImageSpaceTexture_SetClampMode(cameraZMip2Texture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(cameraZMip2Texture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,9,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[9];
-        ImageSpaceTexture_SetTextureRenderTarget(target,44);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* cameraZMip3Texture = effect->pTextures.m_pBase[9];
+        ImageSpaceTexture_SetTextureRenderTarget(cameraZMip3Texture,44);
+        ImageSpaceTexture_SetClampMode(cameraZMip3Texture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(cameraZMip3Texture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,10,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[10];
-        ImageSpaceTexture_SetTextureRenderTarget(target,45);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* cameraZMip4Texture = effect->pTextures.m_pBase[10];
+        ImageSpaceTexture_SetTextureRenderTarget(cameraZMip4Texture,45);
+        ImageSpaceTexture_SetClampMode(cameraZMip4Texture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(cameraZMip4Texture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,11,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[11];
-        ImageSpaceTexture_SetTextureRenderTarget(target,52);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* rawAOTexture = effect->pTextures.m_pBase[11];
+        ImageSpaceTexture_SetTextureRenderTarget(rawAOTexture,52);
+        ImageSpaceTexture_SetClampMode(rawAOTexture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(rawAOTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,12,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[12];
-        ImageSpaceTexture_SetTextureRenderTarget(target,53);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* rawAO2Texture = effect->pTextures.m_pBase[12];
+        ImageSpaceTexture_SetTextureRenderTarget(rawAO2Texture,53);
+        ImageSpaceTexture_SetClampMode(rawAO2Texture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(rawAO2Texture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,13,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[13];
-        ImageSpaceTexture_SetTextureRenderTarget(target,54);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
-        ImageSpaceTexture_SetFilterMode(target,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        ImageSpaceTexture* tempBlurTexture = effect->pTextures.m_pBase[13];
+        ImageSpaceTexture_SetTextureRenderTarget(tempBlurTexture,54);
+        ImageSpaceTexture_SetClampMode(tempBlurTexture,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture_SetFilterMode(tempBlurTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
     {
         ImageSpaceEffect_SetTexture(effect,2,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[2];
-        ImageSpaceTexture_SetTextureDepthBuffer(target,1);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* pdepth = effect->pTextures.m_pBase[2];
+        ImageSpaceTexture_SetTextureDepthBuffer(pdepth,1);
+        ImageSpaceTexture_SetClampMode(pdepth,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect,3,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[3];
-        ImageSpaceTexture_SetTextureRenderTarget(target,27);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* pnormals = effect->pTextures.m_pBase[3];
+        ImageSpaceTexture_SetTextureRenderTarget(pnormals,27);
+        ImageSpaceTexture_SetClampMode(pnormals,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ImageSpaceEffect_SetTexture(effect,4,new ImageSpaceTexture,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-        ImageSpaceTexture* target = effect->pTextures.m_pBase[4];
-        ImageSpaceTexture_SetTextureRenderTarget(target,32);
-        ImageSpaceTexture_SetClampMode(target,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+        ImageSpaceTexture* pMotionVectors = effect->pTextures.m_pBase[4];
+        ImageSpaceTexture_SetTextureRenderTarget(pMotionVectors,32);
+        ImageSpaceTexture_SetClampMode(pMotionVectors,BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     }
     {
         ShaderPass* pass = NewShaderPass();

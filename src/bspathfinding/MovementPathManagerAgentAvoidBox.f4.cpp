@@ -319,7 +319,7 @@ void MovementPathManagerAgentAvoidBox::ClearPath()
     if (!bUseActorAvoidBox_uValue_str)
         return;
 
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(pathLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autoWrite(pathLock);
     if (queryState == kPending) {
         MovementAvoidBoxManager* manager = BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
         if (manager && !manager->RemoveOperation(agentId)) {

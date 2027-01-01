@@ -246,7 +246,7 @@ BSMultiBoundRoom *MultiBoundMarkerData::CreateRoomForRef(RefHandle ahRef) {
   NiPointer<TESObjectREFR> spref;
   RefManager::GetSmartPointer(ahRef, spref);
 
-  BSMultiBoundRoom *room = 0;
+  BSMultiBoundRoom *pbound = 0;
   if (spref.m_pObject) {
     BSMultiBoundAABB *shape;
     if (fabsf(spref.m_pObject->rotation.x) < 0.01f &&
@@ -264,10 +264,10 @@ BSMultiBoundRoom *MultiBoundMarkerData::CreateRoomForRef(RefHandle ahRef) {
       oriented->setTransform(ktransf);
       shape = oriented;
     }
-    room = new BSMultiBoundRoom;
-    BSMultiBound *bound = new BSMultiBound;
-    bound->shape = *shape;
-    room->spMultiBound = bound;
+    pbound = new BSMultiBoundRoom;
+    BSMultiBound *pmb = new BSMultiBound;
+    pmb->shape = *shape;
+    pbound->spMultiBound = pmb;
   }
-  return room;
+  return pbound;
 }

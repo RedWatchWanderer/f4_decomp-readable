@@ -304,8 +304,8 @@ bool TESObjectWEAP::Load(TESFile *apFile) {
     return false;
   TESForm_LoadForm(this, apFile);
   TESForm_SetInitialized(this, false);
-  while (int chunk = apFile->GetTESChunk()) {
-    switch (chunk) {
+  while (int chunkid = apFile->GetTESChunk()) {
+    switch (chunkid) {
     case '8MAN':
       if (apFile->GetChunkData(&uitempID, 4))
         WeaponData.pUnEquipSound =
@@ -318,11 +318,11 @@ bool TESObjectWEAP::Load(TESFile *apFile) {
             static_cast<size_t>(uitempID));
       break;
     case '4DOM': {
-      char buffer[260];
-      apFile->GetChunkData(buffer, sizeof(buffer));
+      char ptemp[260];
+      apFile->GetChunkData(ptemp, sizeof(ptemp));
       if (!p1stPersonModel)
         p1stPersonModel = new BGSModelMaterialSwap;
-      p1stPersonModel->SetModel(buffer);
+      p1stPersonModel->SetModel(ptemp);
       break;
     }
     case '9MAN':
@@ -479,10 +479,10 @@ bool TESObjectWEAP::Load(TESFile *apFile) {
             static_cast<size_t>(uitempID));
       break;
     case 'MANV': {
-      unsigned int uitempint;
-      apFile->GetChunkData(&uitempint, 4);
+      unsigned int itemp;
+      apFile->GetChunkData(&itemp, 4);
       WeaponData.eSoundLevel =
-          static_cast<SOUND_LEVEL>(uitempint > 5 ? 1 : uitempint);
+          static_cast<SOUND_LEVEL>(itemp > 5 ? 1 : itemp);
       break;
     }
     case 'MTIE': {

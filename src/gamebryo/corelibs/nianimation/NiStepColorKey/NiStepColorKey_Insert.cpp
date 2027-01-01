@@ -88,29 +88,29 @@ protected:
 // with the new key in place, its colour the curve's colour at that time.
 bool NiStepColorKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiNumKeys)
 {
-    NiStepColorKey* oldKeys = static_cast<NiStepColorKey*>(pkKeys);
+    NiStepColorKey* pkStepColorKeys = static_cast<NiStepColorKey*>(pkKeys);
 
     unsigned int uiInsertAt;
-    if (OkayToInsert(fTime, oldKeys, uiNumKeys, uiInsertAt, sizeof(NiStepColorKey)))
+    if (OkayToInsert(fTime, pkStepColorKeys, uiNumKeys, uiInsertAt, sizeof(NiStepColorKey)))
     {
-        NiStepColorKey* newKeys = new NiStepColorKey[uiNumKeys + 1];
+        NiStepColorKey* pkNewKeys = new NiStepColorKey[uiNumKeys + 1];
         unsigned int size = (uiNumKeys + 1) * sizeof(NiStepColorKey);
-        memcpy_s(newKeys, size, oldKeys, uiInsertAt * sizeof(NiStepColorKey));
+        memcpy_s(pkNewKeys, size, pkStepColorKeys, uiInsertAt * sizeof(NiStepColorKey));
         if (uiNumKeys > uiInsertAt)
         {
             size = (uiNumKeys - uiInsertAt) * sizeof(NiStepColorKey);
-            memcpy_s(&newKeys[uiInsertAt + 1], size, &oldKeys[uiInsertAt], size);
+            memcpy_s(&pkNewKeys[uiInsertAt + 1], size, &pkStepColorKeys[uiInsertAt], size);
         }
 
-        NiColorA kColor = GenInterpDefault(fTime, oldKeys, STEPKEY, uiNumKeys, sizeof(NiStepColorKey));
+        NiColorA kColor = GenInterpDefault(fTime, pkStepColorKeys, STEPKEY, uiNumKeys, sizeof(NiStepColorKey));
 
-        NiStepColorKey* newKey = &newKeys[uiInsertAt];
+        NiStepColorKey* newKey = &pkNewKeys[uiInsertAt];
         newKey->m_fTime = fTime;
         newKey->m_Color = kColor;
 
         uiNumKeys++;
-        delete[] oldKeys;
-        pkKeys = newKeys;
+        delete[] pkStepColorKeys;
+        pkKeys = pkNewKeys;
         return true;
     }
     else

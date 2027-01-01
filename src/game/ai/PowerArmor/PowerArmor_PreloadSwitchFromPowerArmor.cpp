@@ -173,9 +173,9 @@ namespace PowerArmor {
 // src: PC_PDB_2019 0x1409ce020
 void PreloadSwitchFromPowerArmor(Actor &arWearer, TESObjectREFR &arArmorFurniture) throw() {
     UnloadPowerArmorPreloadData(arWearer);
-    ExtraPowerArmorPreload *preload = new ExtraPowerArmorPreload();
-    preload->spQueuedFile = new QueuedFile(Immediate, 0, true);
-    ModelQueue queuedModel(Immediate, preload->spQueuedFile.ptr);
+    ExtraPowerArmorPreload *pmodelExtra = new ExtraPowerArmorPreload();
+    pmodelExtra->spQueuedFile = new QueuedFile(Immediate, 0, true);
+    ModelQueue queuedModel(Immediate, pmodelExtra->spQueuedFile.ptr);
     QueueAddonsFunctor queueAddonsFunctor(queuedModel, arWearer.GetSex(), &arWearer == TESObjectREFR_pPlayerRefr);
     if (TESObjectARMO *skin = arWearer.pRace->pFormSkin) {
         ItemArray<TESObjectARMO::ArmorAddon> *addons = &skin->ModelArray;
@@ -197,7 +197,7 @@ void PreloadSwitchFromPowerArmor(Actor &arWearer, TESObjectREFR &arArmorFurnitur
     }
     ExtraAnimGraphPreload *graph = new ExtraAnimGraphPreload(arWearer.pRace);
     graph->LoadAnimGraphs(arWearer, &arArmorFurniture);
-    arWearer.spExtraList->AddExtra(preload);
+    arWearer.spExtraList->AddExtra(pmodelExtra);
     arWearer.spExtraList->AddExtra(graph);
 }
 } // namespace PowerArmor

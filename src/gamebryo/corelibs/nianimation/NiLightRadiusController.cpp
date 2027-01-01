@@ -41,15 +41,15 @@ void* CreateGuardedProperty(void* self, void* arg) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
-    if (obj) {
-        NiFloatInterpController_ctor(obj);
-        obj->vtbl = NiLightRadiusController_vftable;
+    Obj* pkObject = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    if (pkObject) {
+        NiFloatInterpController_ctor(pkObject);
+        pkObject->vtbl = NiLightRadiusController_vftable;
     } else {
-        obj = 0;
+        pkObject = 0;
     }
-    NiFloatInterpController_CopyMembers(self, obj, arg);
-    return obj;
+    NiFloatInterpController_CopyMembers(self, pkObject, arg);
+    return pkObject;
 }
 
 // @f4 0x141c3ce50  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:77

@@ -50,16 +50,16 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(
     float projection = toContact.dot<3>(curDirection).getReal();
     curDirection.mul(hkSimdFloat32(projection));
     float rotation = projection / (arCharConHit.fHeight * 0.5f) - 0.05f;
-    hkVector4f normal;
-    normal = arContactC.m_separatingNormal;
-    normal(2) = 0.0f;
-    normal.normalize<3>();
+    hkVector4f headOnCheck;
+    headOnCheck = arContactC.m_separatingNormal;
+    headOnCheck(2) = 0.0f;
+    headOnCheck.normalize<3>();
     hkVector4f velocity;
     arCharCon.operations->GetLinearVelocityImpl(&arCharCon, velocity);
     velocity(2) = 0.0f;
     float fheadOn = 0.0f;
     if (velocity.normalizeIfNotZero<3>())
-        fheadOn = (-velocity.dot<3>(normal)).getReal();
+        fheadOn = (-velocity.dot<3>(headOnCheck)).getReal();
     rotation *= fheadOn;
     if (rotation > 1.0f)
         rotation = 1.0f;
@@ -262,12 +262,12 @@ float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharacterControll
         }
     }
 
-    float fDelta = fAngle - afPrevAngle;
-    if (fDelta != 0.0f) {
+    float fdeltaAngleC = fAngle - afPrevAngle;
+    if (fdeltaAngleC != 0.0f) {
         float fSpeed = arCharCon.fSpeedPct;
         float fClamped = fSpeed > 1.0f ? 1.0f : fSpeed;
         float fBlend = fClamped < 0.25f ? 0.25f : fClamped;
-        fResult = fResult + fDelta * afTiltMult * fBlend;
+        fResult = fResult + fdeltaAngleC * afTiltMult * fBlend;
     }
     return fResult;
 }

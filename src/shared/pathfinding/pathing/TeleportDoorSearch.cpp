@@ -770,13 +770,13 @@ void Unknown_Search::AStarSearch_GetPathToNode_ParentSpaceNode(const AStarNode_P
         arReturnLinkArray.Clear();
         arReturnArray.Reserve(32);
         arReturnLinkArray.Reserve(32);
-        const AStarNode_ParentSpaceNode_TeleportLink* node = apFinalNode;
-        while (node->pParentAStarNode) {
-            arReturnArray.Push(node->NodeData);
-            arReturnLinkArray.Push(node->ParentLink);
-            node = node->pParentAStarNode;
+        const AStarNode_ParentSpaceNode_TeleportLink* pcurrent = apFinalNode;
+        while (pcurrent->pParentAStarNode) {
+            arReturnArray.Push(pcurrent->NodeData);
+            arReturnLinkArray.Push(pcurrent->ParentLink);
+            pcurrent = pcurrent->pParentAStarNode;
         }
-        BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add(&arReturnArray, node->NodeData);
+        BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add(&arReturnArray, pcurrent->NodeData);
         Reverse_ParentSpaceNode_BSTArrayHeapAllocator(arReturnArray);
         Reverse_TeleportLink_BSTArrayHeapAllocator(arReturnLinkArray);
     }
@@ -832,24 +832,24 @@ bool BTree::InsertIntoNode(BSTBTreePolicy_Node* apNode, unsigned int& aruiHeight
                            bool abRequireUnique)
 {
     unsigned int copied = 0;
-    const unsigned int count = apNode->uiUsedEntries;
-    unsigned int first = 0;
-    unsigned int index = count;
-    while (first < index)
+    const unsigned int uiused = apNode->uiUsedEntries;
+    unsigned int uileft = 0;
+    unsigned int uiright = uiused;
+    while (uileft < uiright)
     {
-        const unsigned int middle = (index + first) / 2;
+        const unsigned int middle = (uiright + uileft) / 2;
         if (arKey <= apNode->Entries[middle].First)
-            index = middle;
+            uiright = middle;
         else
-            first = middle + 1;
+            uileft = middle + 1;
     }
 
-    if (index < count && apNode->Entries[index].First == arKey)
+    if (uiright < uiused && apNode->Entries[uiright].First == arKey)
     {
         arPreviousValue.uiUniqueKey = 0;
         if (!abRequireUnique)
         {
-            apNode->Entries[index].Second = arValue;
+            apNode->Entries[uiright].Second = arValue;
             return true;
         }
         return false;
@@ -857,10 +857,10 @@ bool BTree::InsertIntoNode(BSTBTreePolicy_Node* apNode, unsigned int& aruiHeight
 
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    BSTBTreePolicy_Node* child = apNode->pNodes[index];
-    if (child)
+    BSTBTreePolicy_Node* pnextNode = apNode->pNodes[uiright];
+    if (pnextNode)
     {
-        const bool inserted = InsertIntoNode(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue,
+        const bool inserted = InsertIntoNode(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue,
                                              abRequireUnique);
         if (aruiHeightModified == 0)
             return inserted;
@@ -872,39 +872,39 @@ bool BTree::InsertIntoNode(BSTBTreePolicy_Node* apNode, unsigned int& aruiHeight
         aruiHeightModified = 1;
     }
 
-    if (count < 84)
+    if (uiused < 84)
     {
-        apNode->BSTBTreePolicy_ShiftRight_ParentSpaceNode(index, count);
-        new (&apNode->Entries[index]) AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry(accum.Entry);
-        apNode->pNodes[index + 1] = accum.pNode;
-        apNode->uiUsedEntries = count + 1;
+        apNode->BSTBTreePolicy_ShiftRight_ParentSpaceNode(uiright, uiused);
+        new (&apNode->Entries[uiright]) AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry(accum.Entry);
+        apNode->pNodes[uiright + 1] = accum.pNode;
+        apNode->uiUsedEntries = uiused + 1;
         aruiHeightModified = 0;
         return true;
     }
 
-    BSTBTreePolicy_Node* right = BSTBTreePolicy_NewNode_ParentSpaceNode();
-    if (index < 42)
+    BSTBTreePolicy_Node* pnewNode = BSTBTreePolicy_NewNode_ParentSpaceNode();
+    if (uiright < 42)
     {
         arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(apNode, 41);
-        apNode->BSTBTreePolicy_ShiftRight_ParentSpaceNode(index, 41);
-        new (&apNode->Entries[index]) AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry(accum.Entry);
-        apNode->pNodes[index + 1] = accum.pNode;
-        memcpy_s(right->Entries, 42 * sizeof(AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry), &apNode->Entries[42],
+        apNode->BSTBTreePolicy_ShiftRight_ParentSpaceNode(uiright, 41);
+        new (&apNode->Entries[uiright]) AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry(accum.Entry);
+        apNode->pNodes[uiright + 1] = accum.pNode;
+        memcpy_s(pnewNode->Entries, 42 * sizeof(AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry), &apNode->Entries[42],
                  42 * sizeof(AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry));
-        memcpy_s(&right->pNodes[1], 42 * sizeof(BSTBTreePolicy_Node*), &apNode->pNodes[43],
+        memcpy_s(&pnewNode->pNodes[1], 42 * sizeof(BSTBTreePolicy_Node*), &apNode->pNodes[43],
                  42 * sizeof(BSTBTreePolicy_Node*));
     }
     else
     {
-        index -= 42;
-        if (index != 0)
+        uiright -= 42;
+        if (uiright != 0)
         {
             arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode(apNode, 42);
-            const unsigned int destination = index - 1;
-            right->BSTBTreePolicy_MoveToNode_ParentSpaceNode(0, apNode, 43, destination);
-            new (&right->Entries[destination]) AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry(accum.Entry);
-            right->pNodes[destination + 1] = accum.pNode;
-            copied = index;
+            const unsigned int destination = uiright - 1;
+            pnewNode->BSTBTreePolicy_MoveToNode_ParentSpaceNode(0, apNode, 43, destination);
+            new (&pnewNode->Entries[destination]) AStarSearch_ParentSpaceNode_TeleportLink_1_MapEntry(accum.Entry);
+            pnewNode->pNodes[destination + 1] = accum.pNode;
+            copied = uiright;
         }
         else
         {
@@ -912,13 +912,13 @@ bool BTree::InsertIntoNode(BSTBTreePolicy_Node* apNode, unsigned int& aruiHeight
         }
 
         if (copied < 42)
-            right->BSTBTreePolicy_MoveToNode_ParentSpaceNode(copied, apNode, copied + 42, 42 - copied);
+            pnewNode->BSTBTreePolicy_MoveToNode_ParentSpaceNode(copied, apNode, copied + 42, 42 - copied);
     }
 
     apNode->uiUsedEntries = 42;
-    right->uiUsedEntries = 42;
-    right->pNodes[0] = arAccum.pNode;
-    arAccum.pNode = right;
+    pnewNode->uiUsedEntries = 42;
+    pnewNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = pnewNode;
     return true;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch
@@ -972,19 +972,19 @@ extern "C" bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_Tele
 bool Pool_AddEntry(BSTBTreePolicy* self, BSTBTreePolicy_Node** arpNode, void* arKey, void* arValue,
                    void* arPreviousValue, bool abRequireUnique)
 {
-    BSTBTreePolicy_Node* current = *arpNode;
+    BSTBTreePolicy_Node* pnode = *arpNode;
 
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = NULL;
-    int32_t inserted = 0;
+    int32_t uiheightModified = 0;
 
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
 
-    bool ok = BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(self, current, &inserted, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    bool bresult = BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
 
-    if (inserted != 0) {
+    if (uiheightModified != 0) {
         BSTBTreePolicy_Node* block;
         if (self->pAvailNodes != NULL) {
             block = self->pAvailNodes;
@@ -995,7 +995,7 @@ bool Pool_AddEntry(BSTBTreePolicy* self, BSTBTreePolicy_Node** arpNode, void* ar
         }
 
         block->uiUsedEntries = 1;
-        block->previous = current;
+        block->previous = pnode;
         block->first = accum.Entry_First;
         block->second = accum.Entry_Second;
         block->third = accum.pNode;
@@ -1003,7 +1003,7 @@ bool Pool_AddEntry(BSTBTreePolicy* self, BSTBTreePolicy_Node** arpNode, void* ar
     }
 
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2
 
@@ -1139,38 +1139,38 @@ bool BSTBTreePolicy_Node::Search(const unsigned __int64& arKey, unsigned __int64
 {
     const unsigned __int64* key = &arKey;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    BSTBTreePolicy_Node* node = this;
+    BSTBTreePolicy_Node* pnode = this;
     unsigned int count;
-    unsigned int low;
-    unsigned int high;
-    unsigned int middle;
+    unsigned int uileft;
+    unsigned int uiright;
+    unsigned int uiindex;
     unsigned __int64 searchKey;
 
     do
     {
-        count = node->uiUsedEntries;
-        low = 0;
-        high = count;
+        count = pnode->uiUsedEntries;
+        uileft = 0;
+        uiright = count;
         if (count != 0)
         {
             searchKey = *key;
             do
             {
-                middle = (low + high) >> 1;
-                if (searchKey <= node->Entries[middle].First)
-                    high = middle;
+                uiindex = (uileft + uiright) >> 1;
+                if (searchKey <= pnode->Entries[uiindex].First)
+                    uiright = uiindex;
                 else
-                    low = middle + 1;
-            } while (low < high);
+                    uileft = uiindex + 1;
+            } while (uileft < uiright);
 
-            if (high < count && node->Entries[high].First == searchKey)
+            if (uiright < count && pnode->Entries[uiright].First == searchKey)
             {
-                **arFunctor = node->Entries[high].Second;
+                **arFunctor = pnode->Entries[uiright].Second;
                 return true;
             }
         }
-        node = node->pNodes[high];
-    } while (node != nullptr);
+        pnode = pnode->pNodes[uiright];
+    } while (pnode != nullptr);
 
     return false;
 }
@@ -1947,13 +1947,13 @@ uint32_t BSTArray_Add_ParentSpaceNode(SmallPointerArray* array, void* const& aVa
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ParentSpaceNode
 
@@ -2599,9 +2599,9 @@ void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
     q->ppTail = &q->pHead;
     if (abFreeMemory) {
         while (q->pAvail != 0) {
-            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArena_Page* pnext = q->pAvail->pNext;
             BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = next;
+            q->pAvail = pnext;
         }
     }
 }
@@ -3018,10 +3018,10 @@ void* BSTObjectArena_Reserve_ParentSpaceNode(BSTObjectArena* q) {
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x58;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_ParentSpaceNode
 

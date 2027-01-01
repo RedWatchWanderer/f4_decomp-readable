@@ -170,13 +170,13 @@ public:
 bool CombatBehaviorContextFlankingMovement::CheckShouldDistract() const {
   bool distract = false;
   CombatController *c = CurrentController();
-  CombatGroup *group = c->pCombatGroup;
-  if (group->MemberArray_iSize > 1) {
+  CombatGroup *pcombatGroup = c->pCombatGroup;
+  if (pcombatGroup->MemberArray_iSize > 1) {
     CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
     c = CurrentController();
     CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, c->hTarget));
     if (CombatUtilities::IsActorFightingTarget(sptarget.pObject, spattacker.pObject) &&
-        CombatGroup_FindMemberEngagingActor(group, sptarget.pObject, spattacker.pObject))
+        CombatGroup_FindMemberEngagingActor(pcombatGroup, sptarget.pObject, spattacker.pObject))
       distract = CombatAIFormulas::CalcDistractChance(spattacker.pObject, sptarget.pObject) >=
                  BSRandom::Float0To1();
   }

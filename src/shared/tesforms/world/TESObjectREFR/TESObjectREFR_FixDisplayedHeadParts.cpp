@@ -422,19 +422,19 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   if (!pFacialHair)
     pFacialHair = pRace->GetDefaultHeadPart(pNPC->GetSex(), BGSHeadPart::kFacialHair);
   if (pFacialHair) {
-    NiAVObject *pFacialHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pFacialHair->cFormEditorID, true, true);
-    unsigned int uiBeardObject = pRace->Data.eBeardObject;
-    bool bhideBeard = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiBeardObject))) != 0;
-    HeadPart::HideShowHair(pFacialHairObject, uiBeardObject, bhideBeard);
-    HeadPart::HideHeadPartFunctor doHideHairPart(pFaceGeometry, uiBeardObject, bhideBeard);
+    NiAVObject *pbeardObj = BSUtilities::GetObjectByName(pFaceGeometry, pFacialHair->cFormEditorID, true, true);
+    unsigned int uibeardObject = pRace->Data.eBeardObject;
+    bool bhideBeard = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uibeardObject))) != 0;
+    HeadPart::HideShowHair(pbeardObj, uibeardObject, bhideBeard);
+    HeadPart::HideHeadPartFunctor doHideHairPart(pFaceGeometry, uibeardObject, bhideBeard);
     ForEach(pFacialHair->ExtraParts, doHideHairPart);
   }
-  BGSHeadPart *pHeadRear = pNPC->GetHeadPart(BGSHeadPart::kHeadRear);
-  if (pHeadRear) {
-    NiAVObject *pHeadRearObject = BSUtilities::GetObjectByName(p3D, pHeadRear->cFormEditorID, true, true);
-    BGSBodyPartData *pBodyPartData = pNPC->pFormRace->GetBodyPartData();
-    BGSBodyPart *pHeadPart = pBodyPartData ? pBodyPartData->GetBodyPart(BGSBodyPartDefs::kHead) : 0;
-    if (pHeadRearObject && pHeadPart)
-      BGSBodyPart::HideShowMeatcap(pHeadRearObject, pHeadPart->Data_cGeometrySegmentIndex, 0, true, false);
+  BGSHeadPart *pmeatcapPart = pNPC->GetHeadPart(BGSHeadPart::kHeadRear);
+  if (pmeatcapPart) {
+    NiAVObject *pobj = BSUtilities::GetObjectByName(p3D, pmeatcapPart->cFormEditorID, true, true);
+    BGSBodyPartData *pbpd = pNPC->pFormRace->GetBodyPartData();
+    BGSBodyPart *pHeadPart = pbpd ? pbpd->GetBodyPart(BGSBodyPartDefs::kHead) : 0;
+    if (pobj && pHeadPart)
+      BGSBodyPart::HideShowMeatcap(pobj, pHeadPart->Data_cGeometrySegmentIndex, 0, true, false);
   }
 }

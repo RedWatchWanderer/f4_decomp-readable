@@ -441,9 +441,9 @@ void CombatManager::UpdateMainThread(bool abTimeStopped) {
   if (igroupCount) {
     BSAutoWriteLock lock(&CombatGroupLock);
     for (unsigned int i = 0; i < igroupCount; ++i) {
-      CombatGroup *pGroup = CombatGroups.GetAt(i);
-      if (pGroup && pGroup->IsEmpty()) {
-        delete pGroup;
+      CombatGroup *pgroup = CombatGroups.GetAt(i);
+      if (pgroup && pgroup->IsEmpty()) {
+        delete pgroup;
         CombatGroups.SetAt(i, 0);
       }
     }
@@ -598,13 +598,13 @@ void CombatGroupManager::UpdateDelayedActors()
     };
 
     for (uint32_t groupIndex = 0; groupIndex < combatGroups.m_usSize; ++groupIndex) {
-        CombatGroup* group = combatGroups.m_pBase[groupIndex];
-        if (!group)
+        CombatGroup* pgroup = combatGroups.m_pBase[groupIndex];
+        if (!pgroup)
             continue;
 
-        const uint32_t memberCount = group->memberCount.size;
+        const uint32_t memberCount = pgroup->memberCount.size;
         for (uint32_t memberIndex = 0; memberIndex < memberCount; ++memberIndex) {
-            const CombatGroupMember* members = static_cast<const CombatGroupMember*>(group->members.data);
+            const CombatGroupMember* members = static_cast<const CombatGroupMember*>(pgroup->members.data);
             collectActor(members[memberIndex]);
         }
     }
@@ -615,10 +615,10 @@ void CombatGroupManager::UpdateDelayedActors()
         do {
             CombatController* controller = actorArray[index]->combatController;
             if (controller) {
-                const float delay = controller->updateDelay;
+                const float flowMovmentDelta = controller->updateDelay;
                 controller->updateDelay = 0.0f;
                 if (Actor_IsPathing(actorArray[index]))
-                    Actor_UpdateLowMovement(actorArray[index], delay);
+                    Actor_UpdateLowMovement(actorArray[index], flowMovmentDelta);
                 pendingCount = actorArray.count.size;
             }
         } while (++index < pendingCount);
@@ -812,27 +812,27 @@ void CombatManager_AddSpectatorForCombatGroup(uint64_t self,Actor* apSpectator,i
 
 {
 
-  AIProcess* pCurrentProcess2;
+  AIProcess* pproc;
 
-  TESPackage* value2;
+  TESPackage* ppack;
 
   if (reinterpret_cast<int64_t>(apSpectator) != apCombatant) {
 
-    pCurrentProcess2 = apSpectator->pCurrentProcess;
+    pproc = apSpectator->pCurrentProcess;
 
-    value2 = pCurrentProcess2->CurrentPackage.pPackage;
+    ppack = pproc->CurrentPackage.pPackage;
 
-    if ((value2 == 0) || (value2->PackData.cPackType != '\x18')) {
+    if ((ppack == 0) || (ppack->PackData.cPackType != '\x18')) {
 
       Actor_InitiateSpectator((uint64_t)(apSpectator),(uint64_t)(apCombatant));
 
-      value2 = pCurrentProcess2->CurrentPackage.pPackage;
+      ppack = pproc->CurrentPackage.pPackage;
 
     }
 
-    if ((value2 != 0) && (value2->PackData.cPackType == '\x18')) {
+    if ((ppack != 0) && (ppack->PackData.cPackType == '\x18')) {
 
-      SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(value2),(uint64_t)(apCombatant));
+      SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(ppack),(uint64_t)(apCombatant));
 
     }
 
@@ -870,20 +870,20 @@ static inline int64_t GetSmartPointer(uint32_t handle)
 
 bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t *apAttacker)
 {
-  uint32_t u3;
+  uint32_t itargetCount;
   int64_t l4;
   char c5;
   int64_t l6;
   int64_t index;
-  uint32_t u8;
+  uint32_t i;
 
   l6 = (**(code_t **)(*apAttacker + 0x790))(apAttacker);
   if (l6 == 0) {
     return 0;
   }
-  u3 = *(uint32_t *)(l6 + 0x18);
-  u8 = 0;
-  if (u3 != 0) {
+  itargetCount = *(uint32_t *)(l6 + 0x18);
+  i = 0;
+  if (itargetCount != 0) {
     index = 0;
     do {
       l4 = GetSmartPointer(*(uint32_t *)(index + *(int64_t *)(l6 + 8)));
@@ -903,9 +903,9 @@ bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t 
           (**(code_t **)(*sub91 + 8))(sub91);
         }
       }
-      u8 = u8 + 1;
+      i = i + 1;
       index = index + 0xd0;
-    } while (u8 < u3);
+    } while (i < itargetCount);
   }
   return 0;
 }
@@ -1224,11 +1224,11 @@ bool CombatManager::GetHostileToActorsTargets(Actor* apActor, Actor* apAttacker)
     if (!targets || !apActor)
         return false;
 
-    const uint32_t count = targets->count;
+    const uint32_t itargetCount = targets->count;
     uint32_t i = 0;
     Actor* pTarget = 0;
     uintptr_t offset;
-    if (count) {
+    if (itargetCount) {
         offset = 0;
         do {
             BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > handle = *(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*)((char*)targets->entries + offset);
@@ -1245,7 +1245,7 @@ bool CombatManager::GetHostileToActorsTargets(Actor* apActor, Actor* apAttacker)
             }
             ++i;
             offset += 0xd0;
-        } while (i < count);
+        } while (i < itargetCount);
     }
     return false;
 }
@@ -1912,28 +1912,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2073,7 +2073,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
 {
     __int64 v1007;
     __int64 v1008;
-    unsigned int v1009;
+    unsigned int i;
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
@@ -2096,11 +2096,11 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
     unsigned int t10;
     v1007 = (unsigned int)((unsigned int)0);
     v1008 = (__int64)((__int64)(self));
-    v1009 = (unsigned int)((unsigned int)(v1007));
+    i = (unsigned int)((unsigned int)(v1007));
     if ((unsigned short)(v1007) < (unsigned short)*(unsigned short*)((char*)((__int64)(self)) + 26)) {
         do {
             v1010 = (__int64)(*(__int64*)((char*)(v1008) + 16));
-            v1011 = (unsigned int)(v1009);
+            v1011 = (unsigned int)(i);
             v1012 = (__int64)(*(__int64*)((char*)(v1010) + (v1011)*8));
             if (v1012 != (__int64)0) {
                 v1013 = (unsigned int)((unsigned int)(v1007));
@@ -2130,8 +2130,8 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
                 }
             }
             v1052 = (unsigned int)(*(unsigned short*)((char*)(v1008) + 26));
-            v1009 = (unsigned int)(v1009 + (unsigned int)1);
-        } while (v1009 < v1052);
+            i = (unsigned int)(i + (unsigned int)1);
+        } while (i < v1052);
     }
     v1055 = (unsigned int)((int)1);
     return (int)((int)(v1055));
@@ -2365,18 +2365,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
 void BSTScatterTableBase_KillTable_int64(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->pNext) {
-                    uint32_t key = entry->Key;
-                    aFunctor(&key, &entry->Value);
-                    entry->pNext = 0;
+                if (pentry->pNext) {
+                    uint32_t key = pentry->Key;
+                    aFunctor(&key, &pentry->Value);
+                    pentry->pNext = 0;
                 }
-                ++entry;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -2424,13 +2424,13 @@ struct ScatterTable {
 bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -2444,18 +2444,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHa
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_int64(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -3529,24 +3529,24 @@ struct BSTScatterTableKernel {
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
 BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    BSTScatterTableEntry* result = NULL;
+    BSTScatterTableEntry* presult = NULL;
     if (apTable != NULL)
     {
-        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry != NULL && entry->pNext != NULL)
+        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry != NULL && pentry->pNext != NULL)
         {
             do
             {
-                if (entry->Key == aKey)
+                if (pentry->Key == aKey)
                 {
-                    result = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != NULL && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != NULL && pentry != pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager_2
 
@@ -4342,22 +4342,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_int64() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

@@ -38,14 +38,14 @@ float CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInfo const& arInf
 // src: PC_PDB_2019 0x140a0da30
 float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInfo const& arInfo)
 {
-    float current = pPlayer_2->actorValues.vtable->getActorValue(
+    float fCurrentValue = pPlayer_2->actorValues.vtable->getActorValue(
         &pPlayer_2->actorValues, arInfo);
-    if (current > 0.0f)
+    if (fCurrentValue > 0.0f)
     {
     }
     else
     {
-        current = 0.0f;
+        fCurrentValue = 0.0f;
     }
 
     ActorValueOwner* owner = &pPlayer_2->actorValues;
@@ -58,7 +58,7 @@ float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInf
     {
         float magnitude = fabsf(fAdjustedMaximumValue);
         if (magnitude > 0.0001f)
-            result = current / fAdjustedMaximumValue * 100.0f;
+            result = fCurrentValue / fAdjustedMaximumValue * 100.0f;
         else
             result = 100.0f;
     }

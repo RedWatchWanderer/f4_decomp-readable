@@ -515,36 +515,36 @@ public:
 // src: PC_PDB_2019 0x140e7b990
 void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& arResults)
 {
-    TESPackage* pPackage = GetPackageThatIsRunning();
+    TESPackage* ppack = GetPackageThatIsRunning();
     bool bAllowBuy;
     bool bAllowSteal;
-    bool bAllowKill;
-    if (pPackage) {
-        unsigned short usFlags = pPackage->PackData_iPackageSpecificFlags;
+    bool ballowKilling;
+    if (ppack) {
+        unsigned short usFlags = ppack->PackData_iPackageSpecificFlags;
         bAllowBuy = ((usFlags >> 8) & 1) != 0;
         bAllowSteal = ((usFlags >> 10) & 1) != 0;
-        bAllowKill = ((usFlags >> 9) & 1) != 0;
+        ballowKilling = ((usFlags >> 9) & 1) != 0;
     } else {
         bAllowBuy = false;
         bAllowSteal = false;
-        bAllowKill = false;
+        ballowKilling = false;
     }
 
     for (unsigned int i = 0; i < arResults.resultsA.size; ++i) {
-        ObjectstoAcquire& rEntry = static_cast<ObjectstoAcquire*>(arResults.resultsA.data)[i];
+        ObjectstoAcquire& robject = static_cast<ObjectstoAcquire*>(arResults.resultsA.data)[i];
         NiPointer<TESObjectREFR> spref;
-        ResolveRef(rEntry.hRef, spref);
-        TESBoundObject* pObj = rEntry.pObject;
+        ResolveRef(robject.hRef, spref);
+        TESBoundObject* pObj = robject.pObject;
         if (spref) {
             bool bAdd = true;
             bool bReady = false;
             if (!TESObjectREFR_GetOwner(spref) && !AsActor(spref)) {
-                rEntry.iWantValue = static_cast<int>(TESObjectREFR_GetDistanceFromReference(arResults.pActor, spref, false, false));
+                robject.iWantValue = static_cast<int>(TESObjectREFR_GetDistanceFromReference(arResults.pActor, spref, false, false));
                 bReady = true;
             } else {
                 TBO_InstanceData* pInst;
-                if (rEntry.spExtra)
-                    pInst = rEntry.spExtra->GetInstanceData();
+                if (robject.spExtra)
+                    pInst = robject.spExtra->GetInstanceData();
                 else
                     pInst = 0;
                 int ivalue = TESValueForm::GetFormValue(pObj, pInst);
@@ -561,8 +561,8 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
                     if (pSeller && bAllowBuy && Actor_CalculateSellsBuysObject(pSeller, pObj, false, false, false, false)
                         && static_cast<int>(TESObjectREFR_GetGoldAmount(arResults.pActor)) >= ivalue) {
                         if (!IsPlayerTeammate(arResults.pActor)) {
-                            rEntry.eType = ACQUIRE_TYPE_BUY_NPC;
-                            rEntry.iWantValue = static_cast<int>(TESObjectREFR_GetDistanceFromReference(arResults.pActor, spref, false, false));
+                            robject.eType = ACQUIRE_TYPE_BUY_NPC;
+                            robject.iWantValue = static_cast<int>(TESObjectREFR_GetDistanceFromReference(arResults.pActor, spref, false, false));
                             bReady = true;
                         } else {
                             bAdd = false;
@@ -572,29 +572,29 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
                 if (!bReady) {
                     if (AsActor(spref) && IsDead(spref, false))
                         bAdd = true;
-                    if (bAllowSteal || bAllowKill) {
+                    if (bAllowSteal || ballowKilling) {
                         if (!AsActor(spref)) {
-                            if (rEntry.eType == ACQUIRE_TYPE_NOOWNED_CONTAINER) {
-                                rEntry.eType = ACQUIRE_TYPE_PICKPOCKET;
+                            if (robject.eType == ACQUIRE_TYPE_NOOWNED_CONTAINER) {
+                                robject.eType = ACQUIRE_TYPE_PICKPOCKET;
                                 PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
                                 if (!Actor_HasObjects(arResults.pActor, pLockpick, POT_NONE, 1, 0, eUseItem) && TESObjectREFR_GetLock(spref))
                                     bAdd = false;
                             } else {
-                                rEntry.eType = ACQUIRE_TYPE_STEALGROUND;
+                                robject.eType = ACQUIRE_TYPE_STEALGROUND;
                             }
                         } else if (bAllowSteal) {
                             if (!IsPlayerTeammate(arResults.pActor))
-                                rEntry.eType = ACQUIRE_TYPE_PICKPOCKET;
+                                robject.eType = ACQUIRE_TYPE_PICKPOCKET;
                             else
                                 bAdd = false;
-                        } else if (bAllowKill) {
+                        } else if (ballowKilling) {
                             if (!IsPlayerTeammate(arResults.pActor))
-                                rEntry.eType = ACQUIRE_TYPE_KILL;
+                                robject.eType = ACQUIRE_TYPE_KILL;
                             else
                                 bAdd = false;
                         }
-                        rEntry.bSteal = bAllowSteal;
-                        rEntry.bKill = bAllowKill;
+                        robject.bSteal = bAllowSteal;
+                        robject.bKill = ballowKilling;
                         bReady = bAdd;
                     }
                 }
@@ -602,9 +602,9 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
 
             if (bReady) {
                 TESObjectREFR_SetTargeted(spref, true);
-                ObjectstoAcquire* pNew = new ObjectstoAcquire(rEntry);
-                if (pNew)
-                    AddTail(ObjectList, pNew);
+                ObjectstoAcquire* pObject = new ObjectstoAcquire(robject);
+                if (pObject)
+                    AddTail(ObjectList, pObject);
             }
         }
     }

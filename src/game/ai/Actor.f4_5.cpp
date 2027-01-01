@@ -765,16 +765,16 @@ bool Actor::CollectFollowers(BSScrapArray<Actor*>& arOutFollowers)
     arOutFollowers.AddItem(this);
 
     uint32_t uiCount = arOutFollowers.size;
-    uint32_t i = 0;
-    while (i < uiCount)
+    uint32_t icurrent = 0;
+    while (icurrent < uiCount)
     {
-        Actor* pActor = arOutFollowers[i];
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pActor->spExtraList->ExtraRWLock);
-        ExtraFollower* pFollowers = pActor->spExtraList->GetFollowerExtra();
+        Actor* pcurrentActor = arOutFollowers[icurrent];
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pcurrentActor->spExtraList->ExtraRWLock);
+        ExtraFollower* pFollowers = pcurrentActor->spExtraList->GetFollowerExtra();
         if (pFollowers)
         {
             const ActorValueInfo* pWaiting = ActorValue::QInstance().pWAITING_FOR_PLAYER;
-            if (!(pActor->GetActorValue(*pWaiting) >= 1.0f))
+            if (!(pcurrentActor->GetActorValue(*pWaiting) >= 1.0f))
             {
                 for (uint32_t j = 0; j < pFollowers->FollowersA.size; ++j)
                 {
@@ -792,7 +792,7 @@ bool Actor::CollectFollowers(BSScrapArray<Actor*>& arOutFollowers)
                 }
             }
         }
-        ++i;
+        ++icurrent;
     }
 
     arOutFollowers.Remove(0, 1);
@@ -1036,13 +1036,13 @@ void Actor::AddWornOutfitImpl(BGSOutfit* apOutfit, bool abQueueItem)
         }
         visit.HandleCollectedItems();
 
-        TESObjectCELL* pCell;
-        if (abQueueItem && (pCell = pParentCell) != 0 && tes_2->IsCellLoaded(pCell, false) && TESObjectCELL::CheckRefWants3D(pCell, this))
+        TESObjectCELL* pcell;
+        if (abQueueItem && (pcell = pParentCell) != 0 && tes_2->IsCellLoaded(pcell, false) && TESObjectCELL::CheckRefWants3D(pcell, this))
         {
             if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, this))
                 ModelLoader_CancelReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, this);
             ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            pLoader->QueueReference(this, tes_2->GetCellPriority(pCell, 0), false);
+            pLoader->QueueReference(this, tes_2->GetCellPriority(pcell, 0), false);
         }
     }
 }
@@ -1383,11 +1383,11 @@ BSContainer::ForEachResult PutItemInReferenceFunctor::operator()(const BGSInvent
             spref->AddChange(0x400);
         }
         while (iNumber > 0) {
-            uint32_t uiBefore = rSourceRef.GetInventoryObjectCount(pObj);
+            uint32_t istartCount = rSourceRef.GetInventoryObjectCount(pObj);
             TESObjectREFR::RemoveItemData data(pObj, iNumber, ITEM_REMOVE_REASON_STORE_CONTAINER, pTargetRef);
             data.StackDataA.PushBack(0);
             rSourceRef.RemoveItem(data);
-            iNumber += rSourceRef.GetInventoryObjectCount(pObj) - uiBefore;
+            iNumber += rSourceRef.GetInventoryObjectCount(pObj) - istartCount;
         }
         eResult = BSContainer::FER_STOP;
     }

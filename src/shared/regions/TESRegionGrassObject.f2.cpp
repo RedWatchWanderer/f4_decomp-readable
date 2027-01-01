@@ -56,13 +56,13 @@ extern float TESObjectCELL_GetScaleBasedOnLocation(TESObjectCELL*,TESRegionPoint
 float TESRegionGrassObject::GetGenerateChance(const NiPoint3& arWorldLoc, TESWorldSpace* apWorldSpace, bool abRegionTest)
 {
     TESRegionPoint locAsPt;
-    TESGrass* grass = pObject;
-    if (!grass)
+    TESGrass* pgrass = pObject;
+    if (!pgrass)
         return 0.0f;
     TESObjectCELL* pcell = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, arWorldLoc.x, arWorldLoc.y, apWorldSpace, false);
     if (!pcell || (pcell->sCellFlags & 1))
         return 0.0f;
-    float fchance = grass->vtable->GetDensity(grass) * 0.01f;
+    float fchance = pgrass->vtable->GetDensity(pgrass) * 0.01f;
     locAsPt.Point.x = arWorldLoc.x;
     locAsPt.Point.y = arWorldLoc.y;
     if (GetParentTexture()) {

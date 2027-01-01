@@ -72,13 +72,13 @@ inline NiAVObject *GetFirstChild(NiAVObject *apObj) {
 // src: PC_PDB_2019 0x140ec58c0
 void SetupPlayerAudioOverrides(NiAVObject *apFirst, NiAVObject *apThird, const NiPoint3 &arLoc) {
     const BGSSoundOutput *p1stVoiceOPM = BGSAudio_QPlayer1stVoiceOutputModel();
-    const BGSSoundOutput *pThirdVoice = BGSAudio_QPlayer1stOtherOutputModel();
+    const BGSSoundOutput *p1stOtherOPM = BGSAudio_QPlayer1stOtherOutputModel();
     const BGSSoundOutput *p3rdVoiceOPM = BGSAudio_QPlayer3rdVoiceOutputModel();
     const BGSSoundOutput *p3rdOtherOPM = BGSAudio::QPlayer3rdOtherOutputModel();
     if (!p1stVoiceOPM)
-        p1stVoiceOPM = pThirdVoice;
-    else if (!pThirdVoice)
-        pThirdVoice = p1stVoiceOPM;
+        p1stVoiceOPM = p1stOtherOPM;
+    else if (!p1stOtherOPM)
+        p1stOtherOPM = p1stVoiceOPM;
     if (!p3rdVoiceOPM)
         p3rdVoiceOPM = p3rdOtherOPM;
     else if (!p3rdOtherOPM)
@@ -87,14 +87,14 @@ void SetupPlayerAudioOverrides(NiAVObject *apFirst, NiAVObject *apThird, const N
     NiAVObject *pFirstChild = GetFirstChild(apFirst);
     NiAVObject *pfirstVoice = pFirstChild ? pFirstChild : apFirst;
     NiAVObject *pThirdChild = GetFirstChild(apThird);
-    NiAVObject *pThirdHead = pThirdChild ? pThirdChild : apThird;
+    NiAVObject *pthirdVoice = pThirdChild ? pThirdChild : apThird;
 
     if (p1stVoiceOPM) {
         BSAudioManager_QInstance().RegisterObjectOutputOverride(pfirstVoice, p1stVoiceOPM);
-        BSAudioManager_QInstance().RegisterObjectOutputOverride(apFirst, pThirdVoice);
+        BSAudioManager_QInstance().RegisterObjectOutputOverride(apFirst, p1stOtherOPM);
     }
     if (p3rdVoiceOPM) {
-        BSAudioManager_QInstance().RegisterObjectOutputOverride(pThirdHead, p3rdVoiceOPM);
+        BSAudioManager_QInstance().RegisterObjectOutputOverride(pthirdVoice, p3rdVoiceOPM);
         BSAudioManager_QInstance().RegisterObjectOutputOverride(apThird, p3rdOtherOPM);
     }
     BSAudioManager_QInstance().SetLocationOverride(pfirstVoice, NiPoint3A(arLoc));

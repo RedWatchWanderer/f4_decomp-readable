@@ -118,30 +118,30 @@ void TESSpellList::InitComponent(TESForm *apOwner) {
   for (unsigned i = 0; i < GetSpellCount(); ++i) {
     unsigned tempint = GetSpellData()->GetSpell(i).GetFormID();
     TESForm_AddCompileIndex(tempint, file);
-    TESForm *form = TESForm_GetFormByNumericID(tempint);
+    TESForm *pform = TESForm_GetFormByNumericID(tempint);
 
-    if (!form) {
+    if (!pform) {
       SetSpell(i, 0);
       if (apOwner)
         apOwner->GetFormEditorIDLength();
       continue;
     }
     SetSpell(i, 0);
-    switch (GetFormType(form)) {
+    switch (GetFormType(pform)) {
     case 0x19: {
-      SpellItem *spell = SpellSlot<SpellItem>::Cast(form);
+      SpellItem *spell = SpellSlot<SpellItem>::Cast(pform);
       SetSpell(i, spell);
       spellsA.push_back(spell);
       break;
     }
     case 0x55: {
-      TESLevSpell *levSpell = SpellSlot<TESLevSpell>::Cast(form);
+      TESLevSpell *levSpell = SpellSlot<TESLevSpell>::Cast(pform);
       if (levSpell)
         leveledSpellsA.push_back(levSpell);
       break;
     }
     case 0x7b: {
-      TESShout *shout = SpellSlot<TESShout>::Cast(form);
+      TESShout *shout = SpellSlot<TESShout>::Cast(pform);
       if (shout)
         shoutsA.push_back(shout);
       break;
@@ -149,8 +149,8 @@ void TESSpellList::InitComponent(TESForm *apOwner) {
     }
   }
   const unsigned otherCount = shoutsA.Count() + leveledSpellsA.Count();
-  const unsigned numLev = leveledSpellsA.Count();
-  const unsigned numShouts = shoutsA.Count();
+  const unsigned uinumleveledSpells = leveledSpellsA.Count();
+  const unsigned uinumshouts = shoutsA.Count();
 
   if (otherCount != 0 || spellsA.Count() != GetSpellCount()) {
     SpellSlot<SpellItem> *newSpells = 0;
@@ -162,17 +162,17 @@ void TESSpellList::InitComponent(TESForm *apOwner) {
     GetSpellData()->pSpellsA = newSpells;
     GetSpellData()->uiNumSpells = spellsA.Count();
   }
-  if (numLev) {
-    GetSpellData()->pLevSpellsA = SpellSlot<TESLevSpell>::Allocate(numLev);
-    for (unsigned i = 0; i < numLev; ++i)
+  if (uinumleveledSpells) {
+    GetSpellData()->pLevSpellsA = SpellSlot<TESLevSpell>::Allocate(uinumleveledSpells);
+    for (unsigned i = 0; i < uinumleveledSpells; ++i)
       GetSpellData()->GetLeveledSpell(i) = leveledSpellsA[i];
-    GetSpellData()->uiNumLevSpells = numLev;
+    GetSpellData()->uiNumLevSpells = uinumleveledSpells;
   }
-  if (numShouts) {
-    GetSpellData()->pShoutsA = SpellSlot<TESShout>::Allocate(numShouts);
-    for (unsigned i = 0; i < numShouts; ++i)
+  if (uinumshouts) {
+    GetSpellData()->pShoutsA = SpellSlot<TESShout>::Allocate(uinumshouts);
+    for (unsigned i = 0; i < uinumshouts; ++i)
       GetSpellData()->GetShout(i) = shoutsA[i];
-    GetSpellData()->uiNumShouts = numShouts;
+    GetSpellData()->uiNumShouts = uinumshouts;
   }
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

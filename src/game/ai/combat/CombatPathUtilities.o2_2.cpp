@@ -7381,11 +7381,11 @@ uint32_t BSTTupleUintUintArray::BSTArray_Add_CombatPathUtilities(const BSTTuple&
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTuple*>(data)[index]) BSTTuple(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTTuple*>(data)[iindex]) BSTTuple(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_CombatPathUtilities
 

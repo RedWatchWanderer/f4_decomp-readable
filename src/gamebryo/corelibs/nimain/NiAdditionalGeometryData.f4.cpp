@@ -142,12 +142,12 @@ private:
 // src: PC_PDB_2019 0x141bd94d0
 void NiAdditionalGeometryData::SetDataStreamCount(unsigned int uiCount)
 {
-    NiAGDDataStream* oldEntries = m_pkDataStreamEntries;
+    NiAGDDataStream* pkOldEntries = m_pkDataStreamEntries;
     m_pkDataStreamEntries = new NiAGDDataStream[uiCount];
-    if (oldEntries)
+    if (pkOldEntries)
     {
-        memcpy(m_pkDataStreamEntries, oldEntries, m_uiDataStreamCount * sizeof(NiAGDDataStream));
-        delete[] oldEntries;
+        memcpy(m_pkDataStreamEntries, pkOldEntries, m_uiDataStreamCount * sizeof(NiAGDDataStream));
+        delete[] pkOldEntries;
     }
     m_uiDataStreamCount = static_cast<unsigned char>(uiCount);
 }

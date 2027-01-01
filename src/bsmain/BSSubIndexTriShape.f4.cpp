@@ -111,10 +111,10 @@ static_assert(sizeof(BSSubIndexTriShape) == 400, "layout");
 NiObject* BSSubIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    BSSubIndexTriShape* clone = new BSSubIndexTriShape;
-    BSTriShape::CopyMembers(clone, kCloning);
-    clone->spSegmentData = static_cast<BSGeometrySegmentData*>(spSegmentData->Clone());
-    return clone;
+    BSSubIndexTriShape* pkObject = new BSSubIndexTriShape;
+    BSTriShape::CopyMembers(pkObject, kCloning);
+    pkObject->spSegmentData = static_cast<BSGeometrySegmentData*>(spSegmentData->Clone());
+    return pkObject;
 }
 }   // namespace ns_BSSubIndexTriShape_CreateClone
 

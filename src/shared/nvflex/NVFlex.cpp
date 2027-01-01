@@ -396,14 +396,14 @@ namespace NVFlex {
 // src: PC_PDB_2019 0x1402690d0
 void ProcessExplosionEvents() throw() {
     Timer<timer::CPU> t("NVFlex::ProcessExplosionEvents");
-    Simulation *simulation = *NVFlex_sims;
+    Simulation *sim = *NVFlex_sims;
     ExplosionEvent event;
     for (const auto &source : NVFlex_explosionEvents) {
         event = source;
         ExplosionTemplate *explosion = GetExplosion(event.weapName);
         if (!explosion)
             return;
-        simulation->addExplosion(event.position, event.radius * explosion->radiusScale,
+        sim->addExplosion(event.position, event.radius * explosion->radiusScale,
             event.strength * explosion->strengthMinScale, event.strength * explosion->strengthMaxScale,
             event.bias * explosion->biasScale, event.lifetime);
         int count = BSRandom::Int(explosion->countMin, explosion->countMax);
@@ -1147,9 +1147,9 @@ uint32_t BSTArray_NVFlex_Simulation_BSTArrayHeapAllocator_Add(KeywordPointerArra
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x14026a4e0  bscore/BSTArray.inl:584
@@ -1159,11 +1159,11 @@ uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t sel
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_SpawnDebrisEvent(self, callResult571, 1, aValue);
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    if (!(iindex == 0xffffffffu)) {
+        BSTArray_ConstructItems_SpawnDebrisEvent(self, iindex, 1, aValue);
     }
-    return callResult571;
+    return iindex;
 }
 
 // @f4 0x14026a550  bscore/BSTArray.inl:584
@@ -1464,11 +1464,11 @@ struct Elem
 
 void BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_DestructItems(BSTArray_NVFlex_SpawnDebrisEvent* self, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    Elem* e = (Elem*)self->pBuffer + aiStartIndex;
+    Elem* ploc = (Elem*)self->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
     {
-        e->m_str.~BSFixedString();
-        ++e;
+        ploc->m_str.~BSFixedString();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_DestructItems

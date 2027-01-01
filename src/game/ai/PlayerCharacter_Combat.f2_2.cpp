@@ -55,13 +55,13 @@ void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const ActorTargetF
         float scale = fraction * (fMagnetismFalloffBorderMaxMult_uValue_str - fMagnetismFalloffBorderMinMult_uValue_str) + fMagnetismFalloffBorderMinMult_uValue_str;
         float minimumRadius = fMagnetismMinActorWidth_uValue_str;
         float radius = Actor_GetWidth(apActor);
-        float limit = ((minimumRadius > radius ? minimumRadius : radius) * 0.5f + afMagnetismFalloffBorder) * scale;
-        if (limit > 0.0f) {
+        float ffalloffRange = ((minimumRadius > radius ? minimumRadius : radius) * 0.5f + afMagnetismFalloffBorder) * scale;
+        if (ffalloffRange > 0.0f) {
             NiMatrix3 deltaRot;
             NiMatrix3_FromEulerAnglesZXY(&deltaRot, arRotationDelta.z, arRotationDelta.x, 0.0f);
-            float projection = delta.dot(deltaRot.rotate(test.direction));
-            projection = clamp(projection, -limit, limit);
-            arfFalloffMult = 1.0f - powf(fabsf(projection) / limit, 0.7f);
+            float targetAimDotPerp = delta.dot(deltaRot.rotate(test.direction));
+            targetAimDotPerp = clamp(targetAimDotPerp, -ffalloffRange, ffalloffRange);
+            arfFalloffMult = 1.0f - powf(fabsf(targetAimDotPerp) / ffalloffRange, 0.7f);
         }
     }
 }

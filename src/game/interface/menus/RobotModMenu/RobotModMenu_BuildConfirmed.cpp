@@ -307,8 +307,8 @@ void RobotModMenu::BuildConfirmed(bool __formal) {
       if (hasParts)
         RewardExperienceForBuildingConstructibleObject(selected().pRecipe, fRobotExpBase_uValue_str,
                                                        fRobotExpMult_uValue_str, fRobotExpMax_uValue_str);
-      RefPointer eventRobot(sprobot);
-      TESObjectREFR_Events_SendOnPlayerModRobot(eventRobot, selected().pMod);
+      RefPointer obj(sprobot);
+      TESObjectREFR_Events_SendOnPlayerModRobot(obj, selected().pMod);
     }
     BuildABot_BuildMod(true);
     if (sprobot.m_pObject)

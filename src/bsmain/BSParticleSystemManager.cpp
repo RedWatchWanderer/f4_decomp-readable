@@ -166,13 +166,13 @@ void BSParticleSystemManager_AttachChild(BSParticleSystemManager* apArg1, Object
     {
         if (apArg2->GetRTTI() == BSMasterParticleSystem_ms_RTTI)
         {
-            unsigned int idx = apArg2->m170;
-            if (idx != (unsigned int)-1)
+            unsigned int uimasterPSysIndex = apArg2->m170;
+            if (uimasterPSysIndex != (unsigned int)-1)
             {
                 NiAVObject_AttachParent(apArg2, apArg1);
                 void* tmp = apArg2;
                 _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
-                SetAtAndGrow2(&apArg1->m_kChildren, idx, tmp);
+                SetAtAndGrow2(&apArg1->m_kChildren, uimasterPSysIndex, tmp);
                 if (_InterlockedDecrement((long*)&apArg2->m_uiRefCount) == 0)
                 {
                     apArg2->DeleteThis();
@@ -924,18 +924,18 @@ void BSParticleSystemManager::UpdateAll(void* updateData)
     uint16_t count = m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Element* element = m_kChildren_m_pBase[i];
-        if (element == 0)
+        Element* pkChild = m_kChildren_m_pBase[i];
+        if (pkChild == 0)
             continue;
 
-        if (element->flag != 0 && element->type <= 2 && BSMasterParticleSystem_GetChildParticleCount(element) == 0)
+        if (pkChild->flag != 0 && pkChild->type <= 2 && BSMasterParticleSystem_GetChildParticleCount(pkChild) == 0)
         {
             uint64_t value = 0;
             NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(&subObject, i, &value);
         }
         else
         {
-            element->UpdateDownwardPass(updateData, 0);
+            pkChild->UpdateDownwardPass(updateData, 0);
         }
     }
 
@@ -1131,13 +1131,13 @@ void BSParticleSystemManager::FlushAddQueue()
     AddQueueLock.Lock();
     for (int i = AddQueue.size - 1; i >= 0; --i)
     {
-        QueuedMPS* queued = AddQueue[i];
-        if (queued && queued->model)
+        QueuedMPS* pq = AddQueue[i];
+        if (pq && pq->model)
         {
-            uint32_t state = queued->model->flags & 0x70000000;
+            uint32_t state = pq->model->flags & 0x70000000;
             if (state == 0x30000000 || state == 0x40000000)
             {
-                NiAVObject* root = queued->model->root;
+                NiAVObject* root = pq->model->root;
                 if (root)
                     root->IncRefCount();
                 if (root)
@@ -1148,18 +1148,18 @@ void BSParticleSystemManager::FlushAddQueue()
                     if (root->GetRTTI() == &BSMasterParticleSystem_ms_RTTI)
                     {
                         BSMasterParticleSystem* system = static_cast<BSMasterParticleSystem*>(root);
-                        system->bDestroyWhenNotInUse = !queued->unk30;
-                        system->uiIndex = queued->unk2C;
-                        system->usMaxParticlesPerFrame = queued->unk28;
+                        system->bDestroyWhenNotInUse = !pq->unk30;
+                        system->uiIndex = pq->unk2C;
+                        system->usMaxParticlesPerFrame = pq->unk28;
                         AttachChild(system, true);
-                        if (queued->valueNode)
-                            queued->valueNode->ReserveAssociatedObject(system);
-                        for (uint32_t j = 0; j < queued->emitters.size; ++j)
-                            system->AddEmitterObj(queued->emitters[j]);
+                        if (pq->valueNode)
+                            pq->valueNode->ReserveAssociatedObject(system);
+                        for (uint32_t j = 0; j < pq->emitters.size; ++j)
+                            system->AddEmitterObj(pq->emitters[j]);
                     }
                 }
-                queued->~QueuedMPS();
-                MemoryManager::Instance().Deallocate(queued, false);
+                pq->~QueuedMPS();
+                MemoryManager::Instance().Deallocate(pq, false);
                 AddQueue.RemoveFast(i);
                 if (root)
                     root->DecRefCount();
@@ -1312,13 +1312,13 @@ struct BSParticleSystemManager
 
 unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
 {
-    unsigned int index;
+    unsigned int uichildIndex;
     unsigned int uichildCount;
     void** child;
 
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
-    index = 0;
+    uichildIndex = 0;
     uichildCount = m_kChildren_m_usSize;
     if (uichildCount != 0)
     {
@@ -1329,15 +1329,15 @@ unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
             {
                 goto found;
             }
-            ++index;
+            ++uichildIndex;
             child = (void**)((uint8_t*)child + 8);
-        } while (index < uichildCount);
+        } while (uichildIndex < uichildCount);
     }
-    index = 0xffffffff;
+    uichildIndex = 0xffffffff;
 
 found:
     BSReadWriteLock_UnlockRead(ParticleSystemManagerLock);
-    return index;
+    return uichildIndex;
 }
 }   // namespace ns_BSParticleSystemManager_FindChildIndex
 
@@ -1424,7 +1424,7 @@ void* field180;
 void* field188;
 void* field190;
 unsigned field198;unsigned short field19c;bool marked;};
-bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* apObject,BSMasterParticleSystem* apMasterSystem){if(!apObject)return false;if(apObject->Category()){if(apObject->GetRTTI()==NiParticleSystem_ms_RTTI){apObject->marked=true;Modifier* modifier=apObject->m_spControllers;while(modifier){if(modifier->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){modifier->context=apMasterSystem;return true;}modifier=modifier->m_spNext;}}return false;}else{Object* node=apObject?apObject->AsNode():0;if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child && !BSParticleSystemManager_ReplaceEmitterRecurse(child,apMasterSystem))return false;}}}return true;}
+bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* apObject,BSMasterParticleSystem* apMasterSystem){if(!apObject)return false;if(apObject->Category()){if(apObject->GetRTTI()==NiParticleSystem_ms_RTTI){apObject->marked=true;Modifier* pcurTimeCtlr=apObject->m_spControllers;while(pcurTimeCtlr){if(pcurTimeCtlr->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){pcurTimeCtlr->context=apMasterSystem;return true;}pcurTimeCtlr=pcurTimeCtlr->m_spNext;}}return false;}else{Object* pnode=apObject?apObject->AsNode():0;if(pnode){unsigned ucount=pnode->count;for(unsigned uindex=0;uindex<ucount;++uindex){Object* pchild=pnode->children[uindex];if(pchild && !BSParticleSystemManager_ReplaceEmitterRecurse(pchild,apMasterSystem))return false;}}}return true;}
 }   // namespace ns_BSParticleSystemManager_ReplaceEmitterRecurse
 
 // @f4 0x141cd6950  bsmain/BSParticleSystemManager.cpp:514
@@ -1696,14 +1696,14 @@ bool BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* apObject, BSMaster
     }
     else
     {
-        NiNode* pNode = apObject->IsNode();
-        if (pNode != nullptr)
+        NiNode* pnode = apObject->IsNode();
+        if (pnode != nullptr)
         {
-            unsigned int uiChildren = pNode->m_kChildren.m_usSize;
-            for (unsigned int i = 0; i < uiChildren; ++i)
+            unsigned int ucount = pnode->m_kChildren.m_usSize;
+            for (unsigned int uindex = 0; uindex < ucount; ++uindex)
             {
-                NiAVObject* pChild = pNode->m_kChildren.m_pBase[i].m_pObject;
-                if (pChild != nullptr && !CheckEmitterRecurse(pChild, apMasterSystem))
+                NiAVObject* pchild = pnode->m_kChildren.m_pBase[uindex].m_pObject;
+                if (pchild != nullptr && !CheckEmitterRecurse(pchild, apMasterSystem))
                     return false;
             }
         }
@@ -2236,11 +2236,11 @@ struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[index]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add
 
@@ -2412,10 +2412,10 @@ struct BSMasterParticleSystem
 
 uint32_t BSMasterParticleSystem::BSMasterParticleSystem_GetChildParticleCount()
 {
-    uint32_t total = 0;
+    uint32_t uicount = 0;
     for (uint32_t i = 0; i < ChildParticles_iSize; ++i)
-        total += ChildParticles_pBuffer[i]->m_spModelData->GetCount();
-    return total;
+        uicount += ChildParticles_pBuffer[i]->m_spModelData->GetCount();
+    return uicount;
 }
 }   // namespace ns_BSMasterParticleSystem_GetChildParticleCount
 

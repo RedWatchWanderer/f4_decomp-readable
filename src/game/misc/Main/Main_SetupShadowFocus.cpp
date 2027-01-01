@@ -722,8 +722,8 @@ void Main::SetupShadowFocus()
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it->Second, spactor);
         if (spactor && spactor->Get3D())
         {
-            BSFadeNode* pFadeNode = spactor->Get3D()->IsFadeNode();
-            if (!((unsigned char)(pFadeNode->m_uFlags >> 29) & 1) && !DrawWorld::SetSunShadowFocusTarget(pFadeNode, bdialogue))
+            BSFadeNode* pfn = spactor->Get3D()->IsFadeNode();
+            if (!((unsigned char)(pfn->m_uFlags >> 29) & 1) && !DrawWorld::SetSunShadowFocusTarget(pfn, bdialogue))
                 break;
         }
     }

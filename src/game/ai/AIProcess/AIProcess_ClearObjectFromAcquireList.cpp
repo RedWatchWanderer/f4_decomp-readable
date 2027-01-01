@@ -80,13 +80,13 @@ void AIProcess::ClearObjectFromAcquireList(unsigned int aID)
     {
         do
         {
-            ObjectstoAcquire* pItem = pNode->m_item;
-            if (pItem == nullptr)
+            ObjectstoAcquire* pobj = pNode->m_item;
+            if (pobj == nullptr)
                 break;
             pNode = pNode->m_pkNext;
 
             TESObjectREFR* spItem = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&pItem->hRef, spItem);
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&pobj->hRef, spItem);
 
             TESObjectREFR* pItemRef = spItem;
             ResolvedReference resolved(pItemRef);
@@ -100,7 +100,7 @@ void AIProcess::ClearObjectFromAcquireList(unsigned int aID)
                         // Q14: The iterator starts at the embedded list head.
                         BSSimpleList<ObjectstoAcquire*>* pCur = &ObjectList;
                         BSSimpleList<ObjectstoAcquire*>* pPrev = pAcquireList;
-                        while (pCur != nullptr && pCur->m_item != pItem)
+                        while (pCur != nullptr && pCur->m_item != pobj)
                         {
                             pPrev = pCur;
                             pCur = pCur->m_pkNext;
@@ -135,7 +135,7 @@ void AIProcess::ClearObjectFromAcquireList(unsigned int aID)
                             }
                         }
                     }
-                    ObjectstoAcquire_scalar_deleting_dtor(pItem, 1);
+                    ObjectstoAcquire_scalar_deleting_dtor(pobj, 1);
                 }
             }
         } while (pNode != nullptr);
@@ -147,10 +147,10 @@ void AIProcess::ClearObjectFromAcquireList(unsigned int aID)
     {
         do
         {
-            TESObjectREFR* pLocation = pLocationList->m_item;
-            if (pLocation == nullptr)
+            TESObjectREFR* pref = pLocationList->m_item;
+            if (pref == nullptr)
                 return;
-            if (pLocation->iFormID == aID)
+            if (pref->iFormID == aID)
             {
                 if (pPrevLocation != nullptr)
                 {
@@ -159,7 +159,7 @@ void AIProcess::ClearObjectFromAcquireList(unsigned int aID)
                     {
                         BSSimpleList<TESObjectREFR*>* pCur = pPrevLocation;
                         BSSimpleList<TESObjectREFR*>* pPrev = pCur;
-                        while (pCur != nullptr && pCur->m_item != pLocation)
+                        while (pCur != nullptr && pCur->m_item != pref)
                         {
                             pPrev = pCur;
                             pCur = pCur->m_pkNext;

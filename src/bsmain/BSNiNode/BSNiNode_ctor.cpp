@@ -223,20 +223,20 @@ BSNiNode::BSNiNode(NiNode *apNode, bool abKeepChildren) throw() : NiNode(0) {
     SetNewName(apNode, "Anim");
     NiNode::AttachChild(apNode, true);
   } else {
-    for (NiTimeController *ctrl = apNode->m_spControllers; ctrl;) {
-      NiTimeController *next = ctrl->m_spNext;
-      if (ctrl->IsNiControllerManager())
-        ctrl->NiTimeController::SetTarget(this);
+    for (NiTimeController *pcon = apNode->m_spControllers; pcon;) {
+      NiTimeController *next = pcon->m_spNext;
+      if (pcon->IsNiControllerManager())
+        pcon->NiTimeController::SetTarget(this);
       else
-        ctrl->SetTarget(this);
-      ctrl = next;
+        pcon->SetTarget(this);
+      pcon = next;
     }
     SetCollisionObject(apNode->m_spCollisionObject.ptr);
     apNode->SetCollisionObject(0);
-    for (unsigned i = 0; i < apNode->m_kChildren.m_usSize; ++i) {
-      NiAVObject *child = apNode->m_kChildren.m_pBase[i];
-      if (child)
-        NiNode::AttachChild(child, true);
+    for (unsigned I = 0; I < apNode->m_kChildren.m_usSize; ++I) {
+      NiAVObject *pobj = apNode->m_kChildren.m_pBase[I];
+      if (pobj)
+        NiNode::AttachChild(pobj, true);
     }
     m_kLocal.m_Translate = apNode->m_kLocal.m_Translate;
     m_kLocal.m_Rotate = apNode->m_kLocal.m_Rotate;

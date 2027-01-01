@@ -146,26 +146,26 @@ void MovementTweenerAgentTargetPosAndVel::Update(
         translationFinished = false;
         const __m128 currentTime = _mm_set_ss(State.fCurrentTime);
         if (_mm_cvtss_f32(currentTime) >= fStartTime) {
-            float inverseDuration = 1.0f / translationDuration;
+            float foneOverTime = 1.0f / translationDuration;
             // Translation also measures elapsed time from the rotation start.
             const float elapsed =
                 _mm_cvtss_f32(_mm_sub_ss(currentTime, _mm_load_ss(&fStartTimeRotate)));
-            if ((elapsed - fDeltaTime) * inverseDuration > 1.0f) {
+            if ((elapsed - fDeltaTime) * foneOverTime > 1.0f) {
                 translationFinished = true;
             } else {
                 __m128 delta = deltaToGoal - AlignedPoint(EndVelocity * (fClipTime - fEndTime));
-                if (elapsed * inverseDuration >= 1.0f)
+                if (elapsed * foneOverTime >= 1.0f)
                     worldOutVel = ToPoint(Divide(delta, fDeltaTime));
                 else {
-                    float remaining = fEndTime - _mm_cvtss_f32(currentTime);
-                    worldOutVel = ToPoint(Divide(delta, Max(remaining, fDeltaTime)));
+                    float remainingTime = fEndTime - _mm_cvtss_f32(currentTime);
+                    worldOutVel = ToPoint(Divide(delta, Max(remainingTime, fDeltaTime)));
                 }
             }
         }
     }
     if (translationFinished && clipTranslation && bContinueTweeningAfterTweenerEndS_uValue_str) {
-        const float remaining = fClipTime - State.fCurrentTime;
-        const __m128 delta = deltaToGoal - AlignedPoint(EndVelocity * remaining);
+        const float deltaToEnd = fClipTime - State.fCurrentTime;
+        const __m128 delta = deltaToGoal - AlignedPoint(EndVelocity * deltaToEnd);
         worldOutVel = ToPoint(Divide(delta, fDeltaTime));
     }
 
@@ -177,16 +177,16 @@ void MovementTweenerAgentTargetPosAndVel::Update(
         rotationFinished = false;
         const __m128 currentTime = _mm_load_ss(&State.fCurrentTime);
         if (_mm_comige_ss(currentTime, rotationStart)) {
-            float inverseDuration = 1.0f / rotationDuration;
+            float foneOverTime = 1.0f / rotationDuration;
             const float elapsed = _mm_cvtss_f32(_mm_sub_ss(currentTime, rotationStart));
-            if ((elapsed - fDeltaTime) * inverseDuration > 1.0f) {
+            if ((elapsed - fDeltaTime) * foneOverTime > 1.0f) {
                 rotationFinished = true;
             } else {
                 deltaRotToGoal =
                     deltaRotToGoal - AlignedPoint(EndRotSpeed * (fClipTime - fEndTimeRotate));
                 MovementUtils::WrapEulerAngleVector(deltaRotToGoal);
-                float progress = (State.fCurrentTime - fStartTimeRotate - fDeltaTime) * inverseDuration;
-                if (progress >= 1.0f)
+                float timePercent = (State.fCurrentTime - fStartTimeRotate - fDeltaTime) * foneOverTime;
+                if (timePercent >= 1.0f)
                     worldOutRotVel = ToPoint(Divide(deltaRotToGoal, fDeltaTime));
                 else
                     // The remaining rotation step uses the translation end time.
@@ -206,9 +206,9 @@ void MovementTweenerAgentTargetPosAndVel::Update(
     State.PreviousLocation = currentLocation;
     State.PreviousEuler = currentEuler;
 
-    float speed = worldOutVel.UnitizeGetLength();
-    speed = Clamp(speed, 0.0f, real_43fa0000);
-    worldOutVel *= speed;
+    float foutVelMag = worldOutVel.UnitizeGetLength();
+    foutVelMag = Clamp(foutVelMag, 0.0f, real_43fa0000);
+    worldOutVel *= foutVelMag;
     worldOutRotVel.x = Clamp(worldOutRotVel.x, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.y = Clamp(worldOutRotVel.y, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.z = Clamp(worldOutRotVel.z, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);

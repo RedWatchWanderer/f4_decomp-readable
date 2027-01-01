@@ -137,9 +137,9 @@ private:
 NiObject* NiDefaultAVObjectPalette::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kCamera);
-    NiDefaultAVObjectPalette* clone = new NiDefaultAVObjectPalette;
-    NiAVObjectPalette_CopyMembers(this, clone, &kCloning);
-    return clone;
+    NiDefaultAVObjectPalette* pkObject = new NiDefaultAVObjectPalette;
+    NiAVObjectPalette_CopyMembers(this, pkObject, &kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiDefaultAVObjectPalette_CreateClone
 
@@ -244,7 +244,7 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& stream)
 
         BSFixedString fixed;
         stream.LoadCStringAsFixedString(fixed);
-        NiAVObject* pObject = reinterpret_cast<NiAVObject*>(stream.ResolveLinkID());
+        NiAVObject* pkObj = reinterpret_cast<NiAVObject*>(stream.ResolveLinkID());
 
         unsigned int uiInit = BSFixedString_QEmptyString_local_static_guard;
         if ((uiInit & 1) == 0)
@@ -255,11 +255,11 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& stream)
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
 
-        if (fixed != BSFixedString_QEmptyString_empty && pObject)
+        if (fixed != BSFixedString_QEmptyString_empty && pkObj)
         {
             NiDefaultAVObjectPaletteVTable* pVTable =
                 *reinterpret_cast<NiDefaultAVObjectPaletteVTable**>(this);
-            pVTable->SetAVObject(this, fixed, pObject);
+            pVTable->SetAVObject(this, fixed, pkObj);
         }
     }
 }
@@ -1157,10 +1157,10 @@ void NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess& kCloning)
     NiCloningProcess::Node* entry = kCloning.Find(this, hash);
     if (entry)
         clone = entry->Value;
-    NiDefaultAVObjectPalette* dest = static_cast<NiDefaultAVObjectPalette*>(clone);
+    NiDefaultAVObjectPalette* pkDest = static_cast<NiDefaultAVObjectPalette*>(clone);
     if (m_pkScene) {
         kCloning.Lookup(m_pkScene, clone);
-        dest->m_pkScene = static_cast<NiAVObject*>(clone);
+        pkDest->m_pkScene = static_cast<NiAVObject*>(clone);
     }
     if (!m_kHash.empty()) {
         PaletteMap::Iterator iter = m_kHash.begin();
@@ -1175,7 +1175,7 @@ void NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess& kCloning)
             if (BSFixedString_QString(&key) && value) {
                 NiObject* clonedValue;
                 if (kCloning.Lookup(value, clonedValue))
-                    dest->SetAVObject(key, static_cast<NiAVObject*>(clonedValue));
+                    pkDest->SetAVObject(key, static_cast<NiAVObject*>(clonedValue));
             }
             ++iter;
         }

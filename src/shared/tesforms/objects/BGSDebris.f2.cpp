@@ -61,24 +61,24 @@ void BGSDebris::SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation,
         return;
     unsigned uinumParticlesSpawned = 0;
     for (const BSSimpleList<BGSDebrisData *> *plist = &DataList; plist; plist = plist->m_pkNext) {
-        BGSDebrisData *data = plist->m_item;
-        if (!data || !data->filename || !data->percentage)
+        BGSDebrisData *pdebrisData = plist->m_item;
+        if (!pdebrisData || !pdebrisData->filename || !pdebrisData->percentage)
             continue;
-        unsigned count = (data->percentage * auiNumParticles) / 100;
-        if (!count) {
+        unsigned uinumparticles = (pdebrisData->percentage * auiNumParticles) / 100;
+        if (!uinumparticles) {
             if (uinumParticlesSpawned >= auiNumParticles)
                 continue;
-            count = 1;
+            uinumparticles = 1;
         }
-        for (unsigned i = 0; i < count; ++i) {
-            if (data->flags & 1) {
+        for (unsigned i = 0; i < uinumparticles; ++i) {
+            if (pdebrisData->flags & 1) {
                 NiMatrix3 debrisRot;
                 NiMatrix3_FromEulerAnglesZXY(&debrisRot, BSRandom_FloatTwoPi(), BSRandom_FloatTwoPi(), BSRandom_FloatTwoPi());
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 void *storage = MemoryManager_Instance_cbuffer.Allocate(72, 0, false);
                 if (storage)
-                    BSTempEffectDebris_ctor_TESObjectCELL(storage, apCell, 90.0f, data->filename, apSourceRef, arLocation,
+                    BSTempEffectDebris_ctor_TESObjectCELL(storage, apCell, 90.0f, pdebrisData->filename, apSourceRef, arLocation,
                         debrisRot, NiPoint3_ZERO, NiPoint3_ZERO, afScale, false, false, false);
             } else {
                 NiPoint3 debrisVector;
@@ -86,7 +86,7 @@ void BGSDebris::SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation,
                 debrisVector.y = BSRandom_Float(-1.0f, 1.0f);
                 debrisVector.z = BSRandom_Float(-1.0f, 1.0f);
                 debrisVector.Normalize();
-                BSTempEffectParticle_Spawn(apCell, 10.0f, data->filename, debrisVector, arLocation, 10.0f * afScale, 7, 0);
+                BSTempEffectParticle_Spawn(apCell, 10.0f, pdebrisData->filename, debrisVector, arLocation, 10.0f * afScale, 7, 0);
             }
             ++uinumParticlesSpawned;
         }

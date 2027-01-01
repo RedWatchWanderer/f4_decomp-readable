@@ -168,8 +168,8 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
     loc = spstepper.m_pObject->data.Location;
     unsigned supportMatID = 0;
     GetFootstepLocationDetails(*spstepper.m_pObject, supportMatID, loc);
-    BGSMaterialType *material = BGSMaterialType_GetMaterialFromID(supportMatID);
-    if (material && biped) {
+    BGSMaterialType *psupportMat = BGSMaterialType_GetMaterialFromID(supportMatID);
+    if (psupportMat && biped) {
       FootstepArray footstepSetA;
       BSTArrayBase_ctor(&footstepSetA);
       GatherFootsteps gather = {&footstepSetA};
@@ -179,7 +179,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
           footstepSetA.Append(pfootstepSet);
       }
       if (footstepSetA.size) {
-        unsigned mode = DetermineMovementMode(*spstepper.m_pObject);
+        unsigned movementMode = DetermineMovementMode(*spstepper.m_pObject);
         {
           typedef FootstepArray::iterator It;
           BGSFootstepSet **start = static_cast<BGSFootstepSet **>(footstepSetA.data);
@@ -191,19 +191,19 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
                      : static_cast<BGSFootstepSet **>(footstepSetA.data) + footstepSetA.size);
           for (; it != end; ++it) {
             BGSFootstepSet *footset = *it;
-            BGSFootstep *foot = BGSFootstepSet_FindFootstep(footset, mode, aEvt.Tag);
+            BGSFootstep *foot = BGSFootstepSet_FindFootstep(footset, movementMode, aEvt.Tag);
             BGSImpactDataSet *set = foot ? foot->GetImpactSet() : 0;
             if (!set)
               continue;
-            BGSImpactData *impact = BGSImpactDataSet_GetImpactData_BGSMaterialType(set, material);
+            BGSImpactData *impact = BGSImpactDataSet_GetImpactData_BGSMaterialType(set, psupportMat);
             if (!impact)
               continue;
             if (bFootstepSoundsEnabled_uValue_str) {
-              bool player = spstepper.m_pObject == pPlayer_2;
-              bool alternate = player && impact->pSound2;
-              NiAVObject *node = player ? (*reinterpret_cast<ActorMethods **>(pPlayer_2))->Get3D(pPlayer_2) : 0;
+              bool bisPlayer = spstepper.m_pObject == pPlayer_2;
+              bool alternate = bisPlayer && impact->pSound2;
+              NiAVObject *node = bisPlayer ? (*reinterpret_cast<ActorMethods **>(pPlayer_2))->Get3D(pPlayer_2) : 0;
               ImpactSoundData soundData = {
-                  *impact, loc, node, 0, 0, !alternate, alternate, !player, player ? 0 : &NPCFootPool};
+                  *impact, loc, node, 0, 0, !alternate, alternate, !bisPlayer, bisPlayer ? 0 : &NPCFootPool};
               ImpactSoundDebugData debugData;
               BGSImpactManager_PlayImpactDataSounds(this, soundData, debugData);
             }

@@ -116,9 +116,9 @@ void* BGSPreviewTransform_GetPreviewTransform(TESForm* apForm)
     if (apForm) {
         void* ptranscomp = apForm->vt->fn(apForm);
         if (ptranscomp) {
-            void* p = *(void**)((char*)ptranscomp + 8);
-            if (p)
-                return p;
+            void* ptrans = *(void**)((char*)ptranscomp + 8);
+            if (ptrans)
+                return ptrans;
         }
     }
     return DefaultPreviewTransform_pForm;

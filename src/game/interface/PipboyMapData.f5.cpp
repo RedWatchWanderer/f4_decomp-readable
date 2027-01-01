@@ -244,37 +244,37 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(
 
         PipboyDataGroup_LockDataGroup(this);
 
-        PipboyObject* pMarkerObj = 0;
-        if (TravelLocationsMarkers.GetAt(pMarkerData, pMarkerObj))
+        PipboyObject* pworkshopMarkerObj = 0;
+        if (TravelLocationsMarkers.GetAt(pMarkerData, pworkshopMarkerObj))
         {
-            if (pMarkerObj)
+            if (pworkshopMarkerObj)
             {
-                PipboyPrimitiveValue<bool>* pOwned =
-                    pMarkerObj->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_WorkshopOwnedSC);
-                PipboyPrimitiveValue<unsigned int>* pPop =
-                    pMarkerObj->GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyMapData_WorkshopPopulationSC);
-                PipboyPrimitiveValue<float>* pHap =
-                    pMarkerObj->GetMember<PipboyPrimitiveValue<float> >(PipboyMapData_WorkshopHappinessPctSC);
+                PipboyPrimitiveValue<bool>* pownedVal =
+                    pworkshopMarkerObj->GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_WorkshopOwnedSC);
+                PipboyPrimitiveValue<unsigned int>* ppopulationVal =
+                    pworkshopMarkerObj->GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyMapData_WorkshopPopulationSC);
+                PipboyPrimitiveValue<float>* phappyVal =
+                    pworkshopMarkerObj->GetMember<PipboyPrimitiveValue<float> >(PipboyMapData_WorkshopHappinessPctSC);
 
                 const ActorValueInfo* pOwnedAV0 = ActorValue::QInstance().pWORKSHOP_PLAYER_OWNED;
                 if (&rEvent.rActorValue == pOwnedAV0)
                 {
-                    if (pOwned)
+                    if (pownedVal)
                     {
                         const ActorValueInfo* pOwnedAV = ActorValue::QInstance().pWORKSHOP_PLAYER_OWNED;
                         float fVal = rEvent.pOwnerOfValue->GetActorValue(*pOwnedAV);
-                        pOwned->SetValue(fabsf(fVal) > 0.0001f);
+                        pownedVal->SetValue(fabsf(fVal) > 0.0001f);
                     }
                 }
-                else if (ppopInfo && pPop && &rEvent.rActorValue == ppopInfo)
+                else if (ppopInfo && ppopulationVal && &rEvent.rActorValue == ppopInfo)
                 {
                     float fVal = rEvent.pOwnerOfValue->GetActorValue(*ppopInfo);
-                    pPop->SetValue(static_cast<unsigned int>(static_cast<int>(fVal)));
+                    ppopulationVal->SetValue(static_cast<unsigned int>(static_cast<int>(fVal)));
                 }
-                else if (phappyInfo && pHap && &rEvent.rActorValue == phappyInfo)
+                else if (phappyInfo && phappyVal && &rEvent.rActorValue == phappyInfo)
                 {
                     float fVal = rEvent.pOwnerOfValue->GetActorValue(*phappyInfo);
-                    pHap->SetValue(fVal);
+                    phappyVal->SetValue(fVal);
                 }
             }
         }

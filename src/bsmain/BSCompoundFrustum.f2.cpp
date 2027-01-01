@@ -122,12 +122,12 @@ struct BSTArray_BSCompoundFrustum_FunctionOp{Elem0C* pBuffer;void* field8;int iS
 struct BSCompoundFrustum{BSTArray_NiFrustumPlanes kPlanes;BSTArray_BSCompoundFrustum_FunctionOp kFunctionOperators;unsigned long long field30;unsigned long long field38;unsigned long long field40;unsigned long long field48;unsigned long long field50;unsigned long long field58;unsigned long long field60;unsigned long long field68;unsigned long long field70;unsigned long long field78;unsigned long long field80;unsigned long long field88;unsigned long long field90;unsigned long long kViewFrustum_m_Pad;NiPoint3 kViewPosition;unsigned fieldac;void* pCamera;void* pCPUFeatures;int iFreePlane,iFreeOp;void BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane*);};
 void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* apPlane)
 {
-    int type = apPlane->BSOcclusionPlane_GetJoinedPlaneType();
-    BSOcclusionPlane* neighborTriangleA =
-        type == 1 ? apPlane->NeighborAt(apPlane->SideIndex()) : apPlane->NeighborAt(apPlane->EndIndex());
-    bool kA1_1 = false;
+    int klink = apPlane->BSOcclusionPlane_GetJoinedPlaneType();
+    BSOcclusionPlane* potherplane =
+        klink == 1 ? apPlane->NeighborAt(apPlane->SideIndex()) : apPlane->NeighborAt(apPlane->EndIndex());
+    bool bsameside = false;
     int side = 0;
-    if (neighborTriangleA)
+    if (potherplane)
     {
         NiPoint3 kPoints[4];
         NiFrustumPlanes ktempplanes;
@@ -135,12 +135,12 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* ap
         apPlane->BSOcclusionPlane_GetVertices(kPoints);
         NiPlane koccplane(&kPoints[0], &kPoints[1], &kPoints[2]);
         side = koccplane.ClassifyPoint(&kViewPosition);
-        neighborTriangleA->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(kViewPosition, &ktempplanes);
-        neighborTriangleA->BSOcclusionPlane_GetVertices(kPoints);
+        potherplane->BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(kViewPosition, &ktempplanes);
+        potherplane->BSOcclusionPlane_GetVertices(kPoints);
         koccplane = NiPlane(&kPoints[0], &kPoints[1], &kPoints[2]);
-        kA1_1 = side == koccplane.ClassifyPoint(&kViewPosition);
+        bsameside = side == koccplane.ClassifyPoint(&kViewPosition);
     }
-    if ((neighborTriangleA && neighborTriangleA->GetType() != 1) || !kA1_1)
+    if ((potherplane && potherplane->GetType() != 1) || !bsameside)
     {
         if (iFreeOp + 2 >= kFunctionOperators.GetCapacity())
         {
@@ -156,7 +156,7 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* ap
         ++iFreePlane;
         return;
     }
-    switch (type)
+    switch (klink)
     {
     case 0: {
         if (iFreeOp + 2 >= kFunctionOperators.GetCapacity())

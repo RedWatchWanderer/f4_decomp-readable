@@ -80,14 +80,14 @@ TESObjectCELL* BGSWorldLocation::BGSWorldLocation_GetCell() const
 {
     if (pSpace != nullptr)
     {
-        int iType = pSpace->GetFormType();
-        if (iType == 0x3f)
+        int eformType = pSpace->GetFormType();
+        if (eformType == 0x3f)
             return reinterpret_cast<TESObjectCELL*>(pSpace);
-        if (iType == 0x4a)
+        if (eformType == 0x4a)
         {
-            int iX = FastFloor(Point.x) >> 12;
+            int icellX = FastFloor(Point.x) >> 12;
             int iY = FastFloor(Point.y) >> 12;
-            return static_cast<TESWorldSpace*>(pSpace)->TESWorldSpace_GetCellFromKey((iX << 16) | (iY & 0xffff));
+            return static_cast<TESWorldSpace*>(pSpace)->TESWorldSpace_GetCellFromKey((icellX << 16) | (iY & 0xffff));
         }
     }
     return nullptr;
@@ -111,13 +111,13 @@ extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** outA, Node*
     if (node == nullptr) {
         return false;
     }
-    uint32_t type = node->cFormType;
-    if (type == 0x4A) {
+    uint32_t eformType = node->cFormType;
+    if (eformType == 0x4A) {
         *outB = node;
         *outA = nullptr;
         return true;
     }
-    if (type == 0x3F) {
+    if (eformType == 0x3F) {
         *outA = node;
         *outB = nullptr;
         return true;

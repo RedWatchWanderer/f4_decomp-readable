@@ -879,30 +879,30 @@ bool FlightCrashLandStartHandler::executeHandler(Actor& arActor, const BSFixedSt
     BSTSmartPointer<BSPathingRequest> sprequest;
     Actor_GetCurrentPathingRequest(&arActor, sprequest);
     if (sprequest.pPtr && sprequest.pPtr->GetType() == PathingRequestFlyLand_GetClassType()) {
-        PathingRequestFlyLand* request = static_cast<PathingRequestFlyLand*>(sprequest.pPtr);
-        arActor.SetLocationOnReference(request->GroundLocation);
-        arActor.SetAngleOnReference(NiPoint3(0, 0, request->Goal.GetZAngle()));
-        const RefHandle landing = request->hLandingRef;
+        PathingRequestFlyLand* pflyRequest = static_cast<PathingRequestFlyLand*>(sprequest.pPtr);
+        arActor.SetLocationOnReference(pflyRequest->GroundLocation);
+        arActor.SetAngleOnReference(NiPoint3(0, 0, pflyRequest->Goal.GetZAngle()));
+        const RefHandle landing = pflyRequest->hLandingRef;
         NiPointer<TESObjectREFR> splandingRef;
         RefrHandles::GetSmartPointer(landing, splandingRef);
         if (splandingRef.m_pObject && TESObjectREFR_IsDragonCrashMarker(splandingRef.m_pObject))
             TESForm_SetInGameFormFlags(splandingRef.m_pObject, 0x10, true);
     }
-    BSTerrainEffect* effect = new BSTerrainEffect;
+    BSTerrainEffect* peffect = new BSTerrainEffect;
     unsigned group = arActor.GetCollisionFilter().GetGroup();
     const char* fileName = sDragonCrashEffectModel_uValue_str;
-    if (effect->SetupTerrainEffect(fileName, arActor.GetHandle(), group)) {
-        NiPointer<NiAVObject> node;
-        NiAVObject* model = effect->spModel.m_pObject;
+    if (peffect->SetupTerrainEffect(fileName, arActor.GetHandle(), group)) {
+        NiPointer<NiAVObject> spfollowNode;
+        NiAVObject* model = peffect->spModel.m_pObject;
         if (model) {
             BSFixedString name;
-            node = BSUtilities::GetObjectByName(model, *BSFixedString_ctor_char(&name, "dragonMoveBone"), true, true);
+            spfollowNode = BSUtilities::GetObjectByName(model, *BSFixedString_ctor_char(&name, "dragonMoveBone"), true, true);
             BSFixedString_dtor(&name);
-            if (node.m_pObject) effect->SetFollowNode(node.m_pObject);
+            if (spfollowNode.m_pObject) peffect->SetFollowNode(spfollowNode.m_pObject);
         }
-        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, effect);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, peffect);
     } else {
-        delete effect;
+        delete peffect;
     }
     return true;
 }
@@ -1407,9 +1407,9 @@ bool AddRagdollHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
     bhkWorld* pw = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
     bhkCharacterController* pcon = arActor.GetCharController();
-    const unsigned int uiGroup = pcon ? pcon->GetCollisionFilterInfo().QSystemGroup() : 0;
-    NiAVObject* p3D = arActor.Get3D();
-    if (pw && p3D)
+    const unsigned int uicollisionGroup = pcon ? pcon->GetCollisionFilterInfo().QSystemGroup() : 0;
+    NiAVObject* p3d = arActor.Get3D();
+    if (pw && p3d)
     {
         RagdollSystemUtils::GetRagdollPhysicsWorldFunctor getRagdollWorldFunc;
         {
@@ -1428,7 +1428,7 @@ bool AddRagdollHandler::executeHandler(Actor& arActor, const BSFixedString&)
                     spManager.pObject->ForEachAnimationGraph(resetRagdollFunc);
             }
             TaskQueueInterface_pInstance->QueueAddRagdollToWorld(&arActor);
-            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pw, uiGroup, static_cast<BIPED_PART>(NUMFILTERPARTS));
+            TaskQueueInterface_pInstance->QueueHavokAdd(p3d, pw, uicollisionGroup, static_cast<BIPED_PART>(NUMFILTERPARTS));
             RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct;
             {
                 BSTSmartPointer<BSAnimationGraphManager> spManager;
@@ -2275,16 +2275,16 @@ bool RagdollStartHandler::executeHandler(Actor& arActor, const BSFixedString&)
             if (arActor.GetAnimationGraphManager(spManager))
                 spManager.pObject->ForEachAnimationGraph(getRagdollWorldFunc);
         }
-        bhkWorld* pWorld = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
+        bhkWorld* pw = arActor.pParentCell ? arActor.pParentCell->GetHavokWorld() : 0;
         if (getRagdollWorldFunc.bHasRagdoll && !getRagdollWorldFunc.pRagdollWorld)
         {
-            RagdollSystemUtils::SetPhysicsWorldFunctor setRagdollWorldFunc(pWorld);
+            RagdollSystemUtils::SetPhysicsWorldFunctor setRagdollWorldFunc(pw);
             BSTSmartPointer<BSAnimationGraphManager> spManager;
             if (arActor.GetAnimationGraphManager(spManager))
                 spManager.pObject->ForEachAnimationGraph(setRagdollWorldFunc);
         }
         {
-            WorldWriteLock kLock(pWorld);
+            WorldWriteLock kLock(pw);
             RagdollSystemUtils::EaseInRagdollConstraints easeInRagdollFunc(3.0f);
             BSTSmartPointer<BSAnimationGraphManager> spManager;
             if (arActor.GetAnimationGraphManager(spManager))
@@ -2504,25 +2504,25 @@ extern int GetExtraDataStackCount(const void*);
 class AttachReferenceHandler { protected: virtual bool executeHandler(Actor&,const BSFixedString&); };
 // src: PC_PDB_2019 0x140f6ef40
 bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&) {
-    AIProcess* process=*reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(&arActor)+0x300);
-    if (process && process->GetCurrentRetrieveTarget()) {
-        TESForm* target=process->GetCurrentRetrieveTarget();
+    AIProcess* pproc=*reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(&arActor)+0x300);
+    if (pproc && pproc->GetCurrentRetrieveTarget()) {
+        TESForm* target=pproc->GetCurrentRetrieveTarget();
         TESObjectREFR* pref=target->methods->asReference(target);
         if (pref) {
             BGSKeyword* keyword=DogmeatCanNotCarryKeyword_pForm;
-            BGSKeywordForm* keywords=BGSKeywordForm::GetFormAsKeywordForm(pref->Base());
+            BGSKeywordForm* pkeywordForm=BGSKeywordForm::GetFormAsKeywordForm(pref->Base());
             BGSObjectInstance refInstance(pref,pref->Extras()->GetInstanceData());
-            if (pPlayer_2->HasInventoryItem(refInstance)) { process->SetCurrentRetrieveTarget(0,&arActor); return true; }
-            if (keyword && keywords) {
+            if (pPlayer_2->HasInventoryItem(refInstance)) { pproc->SetCurrentRetrieveTarget(0,&arActor); return true; }
+            if (keyword && pkeywordForm) {
                 TBO_InstanceData* data=pref->Extras()->GetInstanceData();
-                if (keywords->Keywords()->HasKeyword(keyword,data)) return true;
+                if (pkeywordForm->Keywords()->HasKeyword(keyword,data)) return true;
             }
             {
-                NiAVObject* model=pref->methods->get3D(pref);
+                NiAVObject* pobj=pref->methods->get3D(pref);
                 int icount=static_cast<short>(GetExtraDataStackCount(pref->Extras()));
-                if (model) {
+                if (pobj) {
                     TESBoundObject* base=pref->Base();
-                    arActor.QueueAttachDogObject(static_cast<ENUM_FORM_ID>(reinterpret_cast<const unsigned char*>(base)[0x1a]),model,base);
+                    arActor.QueueAttachDogObject(static_cast<ENUM_FORM_ID>(reinterpret_cast<const unsigned char*>(base)[0x1a]),pobj,base);
                 }
                 pref->ActivateRef(&arActor,0,icount,false,false,false);
             }
@@ -3023,12 +3023,12 @@ namespace
 // src: PC_PDB_2019 0x140f70350
 void FurnitureExitHelper(Actor& arActor)
 {
-    BSPointerHandle<TESObjectREFR> hInteractionRef(BSUntypedPointerHandle_21_5_hNull);
+    BSPointerHandle<TESObjectREFR> htarget(BSUntypedPointerHandle_21_5_hNull);
     BSTSmartPointer<RefrInteraction> spint;
     if (arActor.GetInteraction(spint))
-        hInteractionRef = spint->hTargetRef;
+        htarget = spint->hTargetRef;
 
-    if (arActor.pCurrentProcess && arActor.pCurrentProcess->GetOccupiedFurniture() == hInteractionRef)
+    if (arActor.pCurrentProcess && arActor.pCurrentProcess->GetOccupiedFurniture() == htarget)
         RefrInteraction::EndInteractionFinalize(arActor);
 
     BSPointerHandle<TESObjectREFR> hFurniture =
@@ -3342,7 +3342,7 @@ bool GetUpStartImpl(Actor& arActor)
         hknpCharacterState::hknpCharacterStateType eState = hknpCharacterState::HKNP_CHARACTER_IN_AIR;
         if (pw)
         {
-            bhkAutoWorldMark mark(pw, bhkAutoWorldMark::kWrite);
+            bhkAutoWorldMark writeMark(pw, bhkAutoWorldMark::kWrite);
             pcon->bhkNPCollisionObject_SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
             if (pcon->GetSupportBody())
                 arActor.kGraphHolder.SetGraphVariable(FixedStrings_strSyncJumpState, false);
@@ -3818,8 +3818,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
     {
         AutoLock guard(&slUpdateLock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
+        for (uint32_t uigraph = 0; uigraph < spGraphA.base.size && result == 1; ++uigraph)
+            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(arFunctor, &spGraphA.begin()[uigraph]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
@@ -4140,9 +4140,9 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->Value;
+            void* parray = found.entry->Value;
             BSTSmallArray_CombatDelegateBase_16 arrayCopy;
-            BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
+            BSTArray_CopyTo_CombatDelegateBase(parray, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 CombatDelegateBase* callback = &arrayCopy.data()[i];

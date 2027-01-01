@@ -115,21 +115,21 @@ public:
 // src: PC_PDB_2019 0x140c02dc0
 bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(WorkshopPtr OwnedWorkshop, WorkshopPtr CompareWorkshop) const
 {
-    bool sameWorld = false;
+    bool matchingParents = false;
     TESWorldSpace* ptestWorld2 = OwnedWorkshop.m_pObject->GetWorldspace();
     if (!ptestWorld2)
         ptestWorld2 = pPlayer_2->pCachedWorldspace;
-    while (CompareWorkshop.m_pObject && !sameWorld && ptestWorld2)
+    while (CompareWorkshop.m_pObject && !matchingParents && ptestWorld2)
     {
-        TESWorldSpace* other = CompareWorkshop.m_pObject->GetWorldspace();
-        while (!sameWorld && other)
+        TESWorldSpace* ptestWorld1 = CompareWorkshop.m_pObject->GetWorldspace();
+        while (!matchingParents && ptestWorld1)
         {
-            sameWorld = other == ptestWorld2;
-            other = other->GetParentWorldSimple();
+            matchingParents = ptestWorld1 == ptestWorld2;
+            ptestWorld1 = ptestWorld1->GetParentWorldSimple();
         }
         ptestWorld2 = ptestWorld2->GetParentWorldSimple();
     }
-    return sameWorld && CompareWorkshop.m_pObject && CompareWorkshop.m_pObject != OwnedWorkshop.m_pObject &&
+    return matchingParents && CompareWorkshop.m_pObject && CompareWorkshop.m_pObject != OwnedWorkshop.m_pObject &&
         (!bcheckIsRaider || (CompareWorkshop.m_pObject->HasKeyword(raider, nullptr) &&
          GetWorkshopOwnership(CompareWorkshop.m_pObject) != 0.0f)) &&
         (CompareWorkshop.m_pObject->data.Location - OwnedWorkshop.m_pObject->data.Location).Length() < fPotentialVassalDistance_uValue_str;
@@ -237,21 +237,21 @@ public:
 // src: PC_PDB_2019 0x140c03060
 bool lambda_cee154a69a2c89ef8887db0d52f61c00::operator()(WorkshopPtr OwnedWorkshop, WorkshopPtr CompareWorkshop) const
 {
-    bool sameWorld = false;
+    bool matchingParents = false;
     TESWorldSpace* ptestWorld2 = OwnedWorkshop.m_pObject->GetWorldspace();
     if (!ptestWorld2)
         ptestWorld2 = pPlayer_2->pCachedWorldspace;
-    while (CompareWorkshop.m_pObject && !sameWorld && ptestWorld2)
+    while (CompareWorkshop.m_pObject && !matchingParents && ptestWorld2)
     {
-        TESWorldSpace* other = CompareWorkshop.m_pObject->GetWorldspace();
-        while (!sameWorld && other)
+        TESWorldSpace* ptestWorld1 = CompareWorkshop.m_pObject->GetWorldspace();
+        while (!matchingParents && ptestWorld1)
         {
-            sameWorld = other == ptestWorld2;
-            other = other->GetParentWorldSimple();
+            matchingParents = ptestWorld1 == ptestWorld2;
+            ptestWorld1 = ptestWorld1->GetParentWorldSimple();
         }
         ptestWorld2 = ptestWorld2->GetParentWorldSimple();
     }
-    return sameWorld && CompareWorkshop.m_pObject && CompareWorkshop.m_pObject != OwnedWorkshop.m_pObject &&
+    return matchingParents && CompareWorkshop.m_pObject && CompareWorkshop.m_pObject != OwnedWorkshop.m_pObject &&
         (!bcheckIsRaider || (CompareWorkshop.m_pObject->HasKeyword(raider, nullptr) &&
          GetWorkshopOwnership(CompareWorkshop.m_pObject) != 0.0f)) &&
         (CompareWorkshop.m_pObject->data.Location - OwnedWorkshop.m_pObject->data.Location).Length() < fPotentialVassalDistance_uValue_str;

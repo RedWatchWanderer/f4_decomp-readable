@@ -1003,9 +1003,9 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::Update(float afDeltaTime)
     float fwaterHeight = GetWaterHeight();
     unsigned int uicount = ObjectA.size;
     for (unsigned int i = 0; i < uicount; ++i) {
-        RefInWater *pref = static_cast<RefInWater **>(ObjectA.data)[i];
+        RefInWater *pwaterRef = static_cast<RefInWater **>(ObjectA.data)[i];
         TESWaterForm *pwater = pWaterType;
-        pref->Update(afDeltaTime, fwaterHeight, pwater, pCurrents, GetIsSwimmable(), RemovePostUpdate);
+        pwaterRef->Update(afDeltaTime, fwaterHeight, pwater, pCurrents, GetIsSwimmable(), RemovePostUpdate);
     }
     TESObjectCELL *pcurCell = tes_2->GetCurrentCell();
     hknpBSWorld *pworld = pcurCell ? pcurCell->GetbhkWorld()->spWorldNP : 0;
@@ -1656,28 +1656,28 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        ScatterTableEntry* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry* pprev = 0;
             do {
-                if (entry->key == *key) {
+                if (pentry->key == *key) {
                     removed = true;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->next = table->sentinel;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1713,14 +1713,14 @@ public:
 template <class T, class Function, class Allocator, class Key>
 uint32_t Find(const BSTArray<T, Allocator>& arArray, const Key& arValue, uint32_t aiStartIndex, Function* arFunctor)
 {
-    uint32_t index = static_cast<uint32_t>(-1);
+    uint32_t iretIndex = static_cast<uint32_t>(-1);
     uint32_t isize = arArray.QSize();
-    for (uint32_t i = aiStartIndex; i < isize && index == static_cast<uint32_t>(-1); ++i)
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == static_cast<uint32_t>(-1); ++i)
     {
         if (arFunctor(arArray[i], arValue))
-            index = i;
+            iretIndex = i;
     }
-    return index;
+    return iretIndex;
 }
 
 template uint32_t Find<BGSWaterCollisionManager::RefInWater*,
@@ -1739,14 +1739,14 @@ uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const layou
     bool (*arFunctor)(void* item, uint32_t* arValue))
 {
     uint32_t isize = arArray->size;
-    uint32_t result = 0xffffffff;
-    for (uint32_t i = start; i < isize && result == 0xffffffff; ++i)
+    uint32_t iretIndex = 0xffffffff;
+    for (uint32_t i = start; i < isize && iretIndex == 0xffffffff; ++i)
     {
         uint32_t current = arValue->iBits;
         if (arFunctor(arArray->items()[i], &current))
-            result = i;
+            iretIndex = i;
     }
-    return result;
+    return iretIndex;
 }
 }   // namespace ns_Find_BGSWaterCollisionManager_RefInWater_bool
 
@@ -2826,15 +2826,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_Add
 
@@ -3312,8 +3312,8 @@ void RefInWater::BGSWaterCollisionManager_RefInWater_UpdateCurrents(float afDelt
         if (spref)
         {
             RefHolder ref(spref);
-            for (uint32_t i = 0; i < BodyIdA.iSize; ++i)
-                BGSWaterCollisionManager_ApplyCurrent(afDeltaTime, ref.m_pObject, BodyIdA.GetData()[i], *apCurrents);
+            for (uint32_t I = 0; I < BodyIdA.iSize; ++I)
+                BGSWaterCollisionManager_ApplyCurrent(afDeltaTime, ref.m_pObject, BodyIdA.GetData()[I], *apCurrents);
         }
     }
 }

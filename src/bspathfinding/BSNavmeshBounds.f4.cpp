@@ -131,11 +131,11 @@ void EditorNavMeshBounds::MakeConvex(const BSScrapArray<EditorNavMeshBounds*>& a
         added = false;
         uint32_t count = vertices.size;
         for (uint32_t i = 0; i < count; ++i) {
-            EditorNavMeshBoundsVertex* vertex = vertices[i];
+            EditorNavMeshBoundsVertex* pvertToCheck = vertices[i];
             BSScrapArray<EditorNavMeshBoundsVertex*> AdjacentVerts;
-            GetAdjacentVerts(vertex, &AdjacentVerts);
-            if (AdjacentVerts.size == 2 && CanMakeTriangle(AdjacentVerts[0], vertex, AdjacentVerts[1], aOtherBounds)) {
-                AddNewTri(AdjacentVerts[0], vertex, AdjacentVerts[1]);
+            GetAdjacentVerts(pvertToCheck, &AdjacentVerts);
+            if (AdjacentVerts.size == 2 && CanMakeTriangle(AdjacentVerts[0], pvertToCheck, AdjacentVerts[1], aOtherBounds)) {
+                AddNewTri(AdjacentVerts[0], pvertToCheck, AdjacentVerts[1]);
                 added = true;
             }
         }
@@ -366,14 +366,14 @@ void EditorNavMeshBounds::FromNavMeshBounds(const BSNavmeshBounds* apBounds)
     Triangles.SetSize(uiTriangleCount);
     for (uint16_t j = 0; j < uiTriangleCount; ++j)
     {
-        EditorNavMeshBoundsTriangle* pTriangle = new EditorNavMeshBoundsTriangle;
+        EditorNavMeshBoundsTriangle* ptri = new EditorNavMeshBoundsTriangle;
         for (uint32_t k = 0; k < 3; ++k)
         {
             EditorNavMeshBoundsVertex* pVertex = Vertices[apBounds->pTriangles[j].Vertices[k]];
-            pTriangle->pVertices[k] = pVertex;
-            AddUnique(pVertex->Triangles, pTriangle);
+            ptri->pVertices[k] = pVertex;
+            AddUnique(pVertex->Triangles, ptri);
         }
-        Triangles[j] = pTriangle;
+        Triangles[j] = ptri;
     }
 }
 }   // namespace ns_EditorNavMeshBounds_FromNavMeshBounds

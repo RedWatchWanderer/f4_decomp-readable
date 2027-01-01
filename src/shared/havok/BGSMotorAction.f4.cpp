@@ -367,10 +367,10 @@ unsigned int FanMotor::OnDetach(TESObjectREFR& arReference)
 {
     unsigned int uiresult = 5;
     if (spAction) {
-        NiAVObject* p3D = arReference.Get3D();
-        if (p3D) {
+        NiAVObject* pobject = arReference.Get3D();
+        if (pobject) {
             BSFlattenedBoneRef refData;
-            if (BSFlattenedBoneTree::GetBoneByName(p3D, Target, refData)) {
+            if (BSFlattenedBoneTree::GetBoneByName(pobject, Target, refData)) {
                 bhkNPCollisionObject* pcol =
                     refData.spBaseObj ? bhkNPCollisionObject::GetbhkNPCollisionObject(refData.spBaseObj) : 0;
                 if (pcol) {

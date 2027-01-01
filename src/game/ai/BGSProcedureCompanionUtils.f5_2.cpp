@@ -288,12 +288,12 @@ struct __declspec(align(16)) NiPoint3AU : public NiPoint3A
 bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSubject, const Actor& aWarpToTarget, float aDistanceRemainingOnPath, bool aCheckLOS)
 {
     bool haveResults = false;
-    IMovementMessageInterface* pWarpInterface = aWarpSubject.QMovementControllerNPC().pPtr
+    IMovementMessageInterface* pmessageInterface = aWarpSubject.QMovementControllerNPC().pPtr
         ? static_cast<IMovementMessageInterface*>(aWarpSubject.QMovementControllerNPC().pPtr->GetInterface(IMovementMessageInterface_TypeString)) : 0;
-    IMovementQueryPathFollowing* pPathInterface = aWarpSubject.QMovementControllerNPC().pPtr
+    IMovementQueryPathFollowing* pmeQueryPathFollowing = aWarpSubject.QMovementControllerNPC().pPtr
         ? static_cast<IMovementQueryPathFollowing*>(aWarpSubject.QMovementControllerNPC().pPtr->GetInterface(IMovementQueryPathFollowing_TypeString)) : 0;
 
-    if (pWarpInterface && pPathInterface
+    if (pmessageInterface && pmeQueryPathFollowing
         && !IsInAirCheck(aWarpSubject, aWarpToTarget)
         && CheckTargetCellForFollowerWarping(aWarpSubject, aWarpToTarget)
         && (!aCheckLOS || CheckIsOutOfLos(aWarpSubject)))
@@ -303,7 +303,7 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
         FailCount = 0;
 
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> pathingSolution;
-        pPathInterface->GetPathingSolution(pathingSolution);
+        pmeQueryPathFollowing->GetPathingSolution(pathingSolution);
         if (pathingSolution.pPtr && pathingSolution->CurrentPathingNodes.size > 1)
         {
             float fWarpDistance = fabsf(fPercentOfPathToJumpForCompanionWarping.Float());
@@ -313,9 +313,9 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
             // The clamped share of the path becomes the distance budget in the same variable.
             fWarpDistance *= aDistanceRemainingOnPath;
 
-            unsigned int uiNumNodes = pathingSolution->CurrentPathingNodes.size;
-            unsigned int uiWarpIndex = uiNumNodes - 1;
-            unsigned int uiPathIndex = static_cast<unsigned int>(pPathInterface->GetPathPosition());
+            unsigned int nodeCount = pathingSolution->CurrentPathingNodes.size;
+            unsigned int uiWarpIndex = nodeCount - 1;
+            unsigned int uiPathIndex = static_cast<unsigned int>(pmeQueryPathFollowing->GetPathPosition());
             if (uiPathIndex < uiWarpIndex)
                 uiWarpIndex = uiPathIndex;
 
@@ -325,10 +325,10 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
             // NiPoint3A is 16-byte aligned in the engine (the shared header omits it)
             __declspec(align(16)) NiPoint3A targetPos(aWarpToTarget.GetLocationOnActor());
             __declspec(align(16)) NiPoint3A subjectPos(aWarpSubject.GetLocationOnActor());
-            float fDistance = PointLength(PointSub(subjectPos, AlignedPoint3A(pNode->Location.Location)));
+            float distanceTraveled = PointLength(PointSub(subjectPos, AlignedPoint3A(pNode->Location.Location)));
             AlignedPoint3A subToTarVec = PointSub(targetPos, subjectPos);
             // Only a node whose direction still points toward the anchor can replace the default current node.
-            while (uiNextIndex < uiNumNodes && fDistance < fWarpDistance)
+            while (uiNextIndex < nodeCount && distanceTraveled < fWarpDistance)
             {
                 __declspec(align(16)) NiPoint3A nodePos(pNode->Location.Location);
                 AlignedPoint3A nodeToTarVec = PointSub(nodePos, subjectPos);
@@ -339,7 +339,7 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
                 pNode = &NodeAt(pathingSolution->CurrentPathingNodes, uiNextIndex);
                 ++uiNextIndex;
                 __declspec(align(16)) NiPoint3A nextPos(pNode->Location.Location);
-                fDistance += PointLength(PointSub(nextPos, nodePos));
+                distanceTraveled += PointLength(PointSub(nextPos, nodePos));
             }
 
             // Retain a position copy independently of the path solution. Its mesh has its own reference.
@@ -366,8 +366,8 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
                 warpDirection.Unitize();
                 NiPoint3 eulerAngles;
                 MovementUtils::ComputeEulerAnglesFromDirection(warpDirection, eulerAngles);
-                pPathInterface->AdvancePathPosition(static_cast<float>(uiWarpIndex));
-                pWarpInterface->DispatchWarpToLocation(goalLocation.Get(), eulerAngles);
+                pmeQueryPathFollowing->AdvancePathPosition(static_cast<float>(uiWarpIndex));
+                pmessageInterface->DispatchWarpToLocation(goalLocation.Get(), eulerAngles);
             }
             else
             {

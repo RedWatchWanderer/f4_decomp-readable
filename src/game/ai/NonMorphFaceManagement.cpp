@@ -296,11 +296,11 @@ namespace NonMorphFaceManagement
     void SpeakSound(InstanceData& arIntoInstance, const LipHandle& ahAnim, BSSoundHandle ahSound)
     {
         if (bInitialized_3) {
-            FaceInstance* instance = arIntoInstance.pInstanceData;
-            if (instance) {
-                instance->animation = ahAnim;
-                instance->sound = ahSound;
-                instance->elapsedTime = 0.0f;
+            FaceInstance* pdata = arIntoInstance.pInstanceData;
+            if (pdata) {
+                pdata->animation = ahAnim;
+                pdata->sound = ahSound;
+                pdata->elapsedTime = 0.0f;
             }
         }
     }
@@ -475,20 +475,20 @@ namespace
     {
         ProtectInternalDataLock_2.Lock();
 
-        NMFM_InternalInstanceData* current = pUpdateList;
+        NMFM_InternalInstanceData* pupdate = pUpdateList;
         NMFM_InternalInstanceData* previous = 0;
-        while (current)
+        while (pupdate)
         {
-            if (current == apData)
+            if (pupdate == apData)
             {
-                if (current == pUpdateList)
+                if (pupdate == pUpdateList)
                     pUpdateList = pUpdateList->pNext;
                 else
-                    previous->pNext = current->pNext;
+                    previous->pNext = pupdate->pNext;
                 break;
             }
-            previous = current;
-            current = current->pNext;
+            previous = pupdate;
+            pupdate = pupdate->pNext;
         }
 
         char* address = reinterpret_cast<char*>(apData);

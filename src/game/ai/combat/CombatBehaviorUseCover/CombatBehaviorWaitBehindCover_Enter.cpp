@@ -293,9 +293,9 @@ void CombatBehaviorWaitBehindCover::Enter()
 		}
 		if (WaitTimer.fTargetTime <= -FLT_MAX)
 		{
-			float fWaitTime = pContext->CalcCoverWaitTime();
+			float fwaitTime = pContext->CalcCoverWaitTime();
 			WaitTimer.fStartTime = AITimer_fTimer;
-			WaitTimer.fTargetTime = fWaitTime;
+			WaitTimer.fTargetTime = fwaitTime;
 			pAttacker = spattacker;
 		}
 		if (pAttacker->nGunState != 4)

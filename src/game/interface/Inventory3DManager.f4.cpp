@@ -1519,7 +1519,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
     if (pBound)
     {
         ModelLoader::BoundObjectInfo info(pBound, pTempRef, true);
-        TESModel* pModel = info.pTESModel; // Q14: the requested model, read once
+        TESModel* pmodelToUse = info.pTESModel; // Q14: the requested model, read once
         CollectMaterial collector1; // Q14: one collector per branch
         CollectMaterial collector2;
         CollectMaterial collector3;
@@ -1534,26 +1534,26 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
         if (pOrigBound->cFormType == WEAP_ID)
         {
             void* pMemory = MemoryManager::Instance().Allocate(sizeof(TESObjectSTAT), 0, false);
-            TESObjectSTAT* pStat = pMemory ? new (pMemory) TESObjectSTAT : 0;
-            pStat->SetTemporary();
-            pStat->SetFormID(0x5c, true);
-            pStat->PreviewTransform_pTransform = pOrigBound->GetPreviewTransform()->pTransformData;
-            pBound = pStat;
-            pTempRef->SetObjectReference(pStat);
+            TESObjectSTAT* pnewStat = pMemory ? new (pMemory) TESObjectSTAT : 0;
+            pnewStat->SetTemporary();
+            pnewStat->SetFormID(0x5c, true);
+            pnewStat->PreviewTransform_pTransform = pOrigBound->GetPreviewTransform()->pTransformData;
+            pBound = pnewStat;
+            pTempRef->SetObjectReference(pnewStat);
             TESObjectARMO* pArmor = static_cast<TESObjectARMO*>(pOrigBound);
             if (pArmor->pWorldModel && pArmor->pWorldModel->cModel.QLength())
             {
-                pStat->model.SetModel(pArmor->pWorldModel->GetModel());
-                BGSMaterialSwap* pSwap = pArmor->pWorldModel->pSwapForm;
-                if (pSwap)
+                pnewStat->model.SetModel(pArmor->pWorldModel->GetModel());
+                BGSMaterialSwap* pswap = pArmor->pWorldModel->pSwapForm;
+                if (pswap)
                 {
-                    pStat->model.pSwapForm = pSwap;
+                    pnewStat->model.pSwapForm = pswap;
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
                     collector1.__this = spMaterialSwapMaterialTask.m_pObject;
-                    BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pSwap->materialSwapTable, collector1);
+                    BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pswap->materialSwapTable, collector1);
                 }
             }
             else if (static_cast<TESBoundObjectWithModel*>(pOrigBound)->model.cModel.QLength())
@@ -1561,34 +1561,34 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                 TESBoundObjectWithModel* pModelBound = static_cast<TESBoundObjectWithModel*>(pOrigBound);
                 char cmodelName[260];
                 BSsprintf(cmodelName, sizeof(cmodelName), "%s", pModelBound->model.GetModel());
-                char* pFound = BSstristr(cmodelName, ".nif");
-                if (pFound)
+                char* pext = BSstristr(cmodelName, ".nif");
+                if (pext)
                 {
-                    *pFound = 0;
+                    *pext = 0;
                     strcat_s(cmodelName, sizeof(cmodelName), "_1.nif");
                 }
                 BSModelDB::NameContext ctx(cmodelName);
                 BSResource::ID id(ctx.pName);
                 if (BSTSingletonSDMBase_pinstanceS_BSModelDB->ExistsIn(id))
-                    pStat->model.SetModel(cmodelName);
+                    pnewStat->model.SetModel(cmodelName);
                 else
-                    pStat->model.SetModel(pModelBound->model.GetModel());
-                BGSMaterialSwap* pSwap = pModelBound->model.GetAsModelMaterialSwap()->pSwapForm;
-                if (pSwap)
+                    pnewStat->model.SetModel(pModelBound->model.GetModel());
+                BGSMaterialSwap* pswap = pModelBound->model.GetAsModelMaterialSwap()->pSwapForm;
+                if (pswap)
                 {
-                    pStat->model.pSwapForm = pSwap;
+                    pnewStat->model.pSwapForm = pswap;
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
                     collector2.__this = spMaterialSwapMaterialTask.m_pObject;
-                    BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pSwap->materialSwapTable, collector2);
+                    BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pswap->materialSwapTable, collector2);
                 }
             }
         }
-        else if (pModel)
+        else if (pmodelToUse)
         {
-            BGSModelMaterialSwap* pmodelMaterialSwap = pModel->GetAsModelMaterialSwap();
+            BGSModelMaterialSwap* pmodelMaterialSwap = pmodelToUse->GetAsModelMaterialSwap();
             BGSMaterialSwap* pSwap = pmodelMaterialSwap ? pmodelMaterialSwap->GetMaterialSwap() : 0;
             if (pSwap)
             {
@@ -1601,17 +1601,17 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
             }
         }
 
-        if (pModel)
+        if (pmodelToUse)
         {
             if (pBound && pBound->cFormType == 0x24)
-                pModel = &static_cast<TESObjectSTAT*>(pBound)->model;
+                pmodelToUse = &static_cast<TESObjectSTAT*>(pBound)->model;
             args.eLODFadeMult = info.eLODFadeMult;
             args.uiLoadLevel = 7;
             args.ucFlags = (args.ucFlags & ~2) | 0x3d;
             BSResource::RHandleType hmodelHandle;
-            BSResource::ErrorCode eResult = TESModelDB_Request(pModel, hmodelHandle, this, args);
-            if (eResult == BSResource::kErrorCode_None || eResult == BSResource::kErrorCode_Pending)
-                BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, static_cast<BSResource::RHandleType&&>(hmodelHandle), eResult == BSResource::kErrorCode_Pending, BSFixedString());
+            BSResource::ErrorCode reqResult = TESModelDB_Request(pmodelToUse, hmodelHandle, this, args);
+            if (reqResult == BSResource::kErrorCode_None || reqResult == BSResource::kErrorCode_Pending)
+                BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(this, static_cast<BSResource::RHandleType&&>(hmodelHandle), reqResult == BSResource::kErrorCode_Pending, BSFixedString());
             uiFormID = pFormToLoad->GetFormID();
             ItemHash += hashCharFn(uiFormID);
             if (pBound->cFormType == 0x2c && Count > 1)
@@ -2094,9 +2094,9 @@ namespace nsInventory3DManager
             HandleType textureHandle;
             BSTextureDB::NameContext ctx(iter->First.QString());
             BSResource::ID id(ctx.QName());
-            const BSResource::ErrorCode eError = BSTextureDB::Request(id, textureHandle, false, 0, 0, false, iter->Second, false);
-            if (eError == BSResource::EC_BUSY || eError == BSResource::EC_NONE)
-                Add(std::move(textureHandle), eError == BSResource::EC_BUSY, BSFixedString());
+            const BSResource::ErrorCode ec = BSTextureDB::Request(id, textureHandle, false, 0, 0, false, iter->Second, false);
+            if (ec == BSResource::EC_BUSY || ec == BSResource::EC_NONE)
+                Add(std::move(textureHandle), ec == BSResource::EC_BUSY, BSFixedString());
         }
     }
 }
@@ -2543,9 +2543,9 @@ namespace nsInventory3DManager
             HandleType materialHandle;
             BSMaterialDB::NameContext ctx(iter->QString());
             BSResource::ID id(ctx.QName());
-            const BSResource::ErrorCode eError = BSMaterialDB::Request(id, materialHandle, true, 1);
-            if (eError == BSResource::EC_BUSY || eError == BSResource::EC_NONE)
-                Add(std::move(materialHandle), eError == BSResource::EC_BUSY, BSFixedString());
+            const BSResource::ErrorCode ec = BSMaterialDB::Request(id, materialHandle, true, 1);
+            if (ec == BSResource::EC_BUSY || ec == BSResource::EC_NONE)
+                Add(std::move(materialHandle), ec == BSResource::EC_BUSY, BSFixedString());
         }
     }
 }
@@ -3008,17 +3008,17 @@ namespace nsInventory3DManager
             static_cast<NewInventoryMenuItemMaterialSwapTextureLoadTask*>(spParent.getPtr());
         for (BSTArrayIterator<HandleEntry> iter = HandlesA.begin(), iterEnd = HandlesA.end(); iter != iterEnd; ++iter)
         {
-            NiPointer<BSShaderTextureSet> spTextureSet =
+            NiPointer<BSShaderTextureSet> ptexSet =
                 BSResource::QAvailable(iter->Handle) && iter->Handle->QData() ? iter->Handle->QData()->spTextureSet
                                                                               : NiPointer<BSShaderTextureSet>();
-            if (spTextureSet)
+            if (ptexSet)
             {
                 for (unsigned int uiTextureType = 0; uiTextureType < BSShaderProperty::TEXTYPE_COUNT; ++uiTextureType)
                 {
                     bool abIsBase = false;
                     if (uiTextureType == BSShaderProperty::TEXTYPE_DIFFUSE || uiTextureType == BSShaderProperty::TEXTYPE_HEIGHT)
                         abIsBase = true;
-                    const char* apTextureName = spTextureSet->GetTextureFilename(static_cast<BSShaderProperty::TextureTypeEnum>(uiTextureType));
+                    const char* apTextureName = ptexSet->GetTextureFilename(static_cast<BSShaderProperty::TextureTypeEnum>(uiTextureType));
                     if (apTextureName && apTextureName[0])
                         pParent->AddTexture(apTextureName, abIsBase);
                 }
@@ -4007,15 +4007,15 @@ public:
 template <>
 uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry, BSTSmallArrayHeapAllocator<24>>::Add(
     BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry&& amValue) {
-    uint32_t idx;
+    uint32_t iindex;
     {
         LocalFunctor func(this);
-        idx = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), GetCapacity(), sizeof(BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry));
+        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), GetCapacity(), sizeof(BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry));
     }
-    ::new (static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry*>(GetData()) + idx)
+    ::new (static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry*>(GetData()) + iindex)
         BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry(
             static_cast<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry&&>(amValue));
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSTextureDB_24
 
@@ -4393,12 +4393,12 @@ template <>
 void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     MaterialHandleEntry* items = static_cast<MaterialHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    MaterialHandleEntry* item = items + aiStartIndex;
+    MaterialHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~MaterialHandleEntry();
-            ++item;
+            ploc->~MaterialHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -4478,12 +4478,12 @@ template <>
 void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     TextureHandleEntry* items = static_cast<TextureHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    TextureHandleEntry* item = items + aiStartIndex;
+    TextureHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~TextureHandleEntry();
-            ++item;
+            ploc->~TextureHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }

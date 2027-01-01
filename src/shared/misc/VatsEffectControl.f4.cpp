@@ -485,8 +485,8 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
         bool bDepthSet = false;
         for (unsigned i = 0; i < VatsEffectControl_OcclusionQueryTargets.size; ++i) {
             VatsEffectTarget *target = VatsEffectControl_OcclusionQueryTargets[i];
-            BSGraphics::OcclusionQuery *query = target->OcclusionQueries[1];
-            if (query) {
+            BSGraphics::OcclusionQuery *pquery = target->OcclusionQueries[1];
+            if (pquery) {
                 if (!bDepthSet) {
                     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
                     bDepthSet = true;
@@ -495,7 +495,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
                 BSCullingProcess_SetAccumulator(&culler, spAccumulator);
                 CurrentRenderState().SetCullMode(1);
                 CurrentRenderState().SetDepthMode(3);
-                RenderQuery(pCamera, *target, culler, query);
+                RenderQuery(pCamera, *target, culler, pquery);
                 CurrentRenderState().SetCullMode(0);
                 BSCullingProcess_SetAccumulator(&culler, 0);
             }
@@ -503,13 +503,13 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
 
         for (unsigned i = 0; i < VatsEffectControl_OcclusionQueryTargets.size; ++i) {
             VatsEffectTarget *target = VatsEffectControl_OcclusionQueryTargets[i];
-            BSGraphics::OcclusionQuery *query = target->OcclusionQueries[0];
-            if (query) {
+            BSGraphics::OcclusionQuery *pquery = target->OcclusionQueries[0];
+            if (pquery) {
                 BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 4, ::BSGraphics::SRTM_CLEAR, 0, false);
                 BSCullingProcess culler(0);
                 BSCullingProcess_SetAccumulator(&culler, spAccumulator);
                 CurrentRenderState().SetDepthMode(3);
-                RenderQuery(pCamera, *target, culler, query);
+                RenderQuery(pCamera, *target, culler, pquery);
                 CurrentRenderState().SetDepthMode(3);
                 BSCullingProcess_SetAccumulator(&culler, 0);
             }
@@ -920,7 +920,7 @@ public:
 // src: PC_PDB_2019 0x1401ea820
 void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const {
     BSGeometrySegmentFlagData prevVisData(rtarget->Parts);
-    bool bPrevUse = rtarget->bPartiallyLit;
+    bool bprevPartiallyLit = rtarget->bPartiallyLit;
 
     rtarget->ResetSegmentVisibility();
     rtarget->EnableSegment(auiSegmentIndex, auiSubSegmentIndex);
@@ -974,7 +974,7 @@ void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned
     }
 
     rtarget->Parts = prevVisData;
-    rtarget->bPartiallyLit = bPrevUse;
+    rtarget->bPartiallyLit = bprevPartiallyLit;
 }
 }   // namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call
 

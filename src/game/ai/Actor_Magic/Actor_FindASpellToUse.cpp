@@ -217,13 +217,13 @@ void FindASpellToUse(Actor* actor, PACKAGE_OBJECT_TYPE aeSpellType, bool abDualC
     }
 
     if (actor->pRace) {
-        const unsigned int raceCount = actor->pRace->spells.QSpellCount();
-        for (unsigned int i = 0; i < raceCount; ++i) {
-            SpellItem* spell = actor->pRace->spells.GetSpellItem(i);
-            if (spell && spell->GetSpellType() != MagicSystem::ABILITY &&
-                spell->GetSpellType() != MagicSystem::DISEASE && SpellAddable(spell, aeSpellType) &&
-                methods->CheckCast(actor, spell, abDualCast, &ereason)) {
-                collectedA.Add(spell);
+        const unsigned int icount2 = actor->pRace->spells.QSpellCount();
+        for (unsigned int i = 0; i < icount2; ++i) {
+            SpellItem* pspell = actor->pRace->spells.GetSpellItem(i);
+            if (pspell && pspell->GetSpellType() != MagicSystem::ABILITY &&
+                pspell->GetSpellType() != MagicSystem::DISEASE && SpellAddable(pspell, aeSpellType) &&
+                methods->CheckCast(actor, pspell, abDualCast, &ereason)) {
+                collectedA.Add(pspell);
             }
             if (static_cast<unsigned int>(ereason) < bestReason)
                 bestReason = ereason;
@@ -231,12 +231,12 @@ void FindASpellToUse(Actor* actor, PACKAGE_OBJECT_TYPE aeSpellType, bool abDualC
     }
 
     // src: PC_PDB_2019 0x140e1a3d0 BSSimpleList<SpellItem*>::IsEmpty
-    for (BSSimpleList<SpellItem*>* node = AIProcess_GetLeveledSpells(actor->pCurrentProcess, actor, false);
-         node && (node->m_pkNext || node->m_item); node = node->m_pkNext) {
-        SpellItem* spell = node->m_item;
-        if (spell && SpellAddable(spell, aeSpellType) &&
-            methods->CheckCast(actor, spell, abDualCast, &ereason)) {
-            collectedA.Add(spell);
+    for (BSSimpleList<SpellItem*>* pleveledSpells = AIProcess_GetLeveledSpells(actor->pCurrentProcess, actor, false);
+         pleveledSpells && (pleveledSpells->m_pkNext || pleveledSpells->m_item); pleveledSpells = pleveledSpells->m_pkNext) {
+        SpellItem* pleveledSpell = pleveledSpells->m_item;
+        if (pleveledSpell && SpellAddable(pleveledSpell, aeSpellType) &&
+            methods->CheckCast(actor, pleveledSpell, abDualCast, &ereason)) {
+            collectedA.Add(pleveledSpell);
         }
         if (static_cast<unsigned int>(ereason) < bestReason)
             bestReason = ereason;

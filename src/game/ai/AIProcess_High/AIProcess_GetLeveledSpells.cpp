@@ -101,37 +101,37 @@ SpellList*AIProcess::GetLeveledSpells(Actor* apActor, bool abIncludeDiseases)
              TESLevSpell* pleveledSpell = Actor_GetActorBase(apActor)->GetLeveledSpell(index);
              index = static_cast<unsigned int>(index + 1)) {
             SpellList* node = pleveledSpell->GetLeveledSpells(apActor);
-            SpellList* spells = node;
-            if (spells) {
+            SpellList* pspellList = node;
+            if (pspellList) {
                 do {
                     if (!node->m_pkNext && !node->m_item)
                         break;
 
-                    SpellItem* spell = node->m_item;
-                    if (spell && spell->GetSpellType() != Ability &&
-                        (spell->GetSpellType() != Disease || abIncludeDiseases)) {
+                    SpellItem* pspell = node->m_item;
+                    if (pspell && pspell->GetSpellType() != Ability &&
+                        (pspell->GetSpellType() != Disease || abIncludeDiseases)) {
                         if (!pHigh->pLeveledSpellList) {
                             pHigh->pLeveledSpellList = new SpellList(nullptr);
                         }
 
-                        pHigh->pLeveledSpellList->AddHead(spell, nullptr, nullptr);
+                        pHigh->pLeveledSpellList->AddHead(pspell, nullptr, nullptr);
                     }
                     node = node->m_pkNext;
                 } while (node);
 
-                while (spells->m_pkNext) {
-                    SpellList* following = spells->m_pkNext->m_pkNext;
-                    spells->m_pkNext->m_pkNext = 0;
-                    SpellList* discard = spells->m_pkNext;
+                while (pspellList->m_pkNext) {
+                    SpellList* following = pspellList->m_pkNext->m_pkNext;
+                    pspellList->m_pkNext->m_pkNext = 0;
+                    SpellList* discard = pspellList->m_pkNext;
                     if (discard) {
                         BSSimpleList_SpellItem_dtor(discard);
                         MemoryManager::Instance().Deallocate(discard, false);
                     }
-                    spells->m_pkNext = following;
+                    pspellList->m_pkNext = following;
                 }
-                spells->m_item = 0;
-                BSSimpleList_SpellItem_dtor(spells);
-                MemoryManager::Instance().Deallocate(spells, false);
+                pspellList->m_item = 0;
+                BSSimpleList_SpellItem_dtor(pspellList);
+                MemoryManager::Instance().Deallocate(pspellList, false);
             }
         }
     }

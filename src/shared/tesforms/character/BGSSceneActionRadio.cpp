@@ -462,17 +462,17 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
     if (listening) apParentScene->uiFlags |= 128;
     else apParentScene->uiFlags &= ~128u;
     TESTopic* ptopic = pTopic;
-    TESTopicInfo* info = 0;
+    TESTopicInfo* pinfo = 0;
     if (TestFlag(10)) {
-        info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, pSubtypeKeyword ? 0 : 2, ref, pPlayer_2, 0, 0, pSubtypeKeyword);
-        ptopic = info ? info->pParentTopic : 0;
+        pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, pSubtypeKeyword ? 0 : 2, ref, pPlayer_2, 0, 0, pSubtypeKeyword);
+        ptopic = pinfo ? pinfo->pParentTopic : 0;
         bSoundDone = true;
     }
     pCurrentTopic = ptopic;
     if (!listening) {
         if (ptopic && ref) {
             DialogueItem item;
-            if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer_2, info, 0, 0)) {
+            if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer_2, pinfo, 0, 0)) {
                 DialogueItem_RunResult(&item, TIRS_BEGIN, false);
                 DialogueItem_RunStartSceneOnEndResult(&item);
                 DialogueItem_RunResult(&item, TIRS_END, false);
@@ -483,7 +483,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
         return;
     }
     const BGSSoundOutput* poutput = pOutputModel ? pOutputModel : BGSAudio_QPipboyHolotapeOutputModel();
-    BGSSoundCategory* category = BGSAudio_QHolotapeSoundCategory();
+    BGSSoundCategory* pcategory = BGSAudio_QHolotapeSoundCategory();
     if (ref) {
         if (!ref->IsDead(true) && !ref->TestFormFlag(11) && !ref->TestFormFlag(5)) {
             TESObjectREFR_StopCurrentDialogue(ref, false);
@@ -491,7 +491,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
                 bSoundDone = true;
                 if (ref == TESObjectREFR_pPlayerRefr) {
                     BSSoundHandle handle;
-                    if (TESObjectREFR_VoiceSoundFunction(pPlayer_2, handle, ptopic, pPlayer_2, poutput, category))
+                    if (TESObjectREFR_VoiceSoundFunction(pPlayer_2, handle, ptopic, pPlayer_2, poutput, pcategory))
                         iFlags |= 0x4000;
                     else EndAction(apParentScene);
                 } else if (RadioManager_GetIsAnyoneListening(*ref)) {
@@ -503,7 +503,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
             if (pSound) {
                 bSoundDone = false;
                 if (ref == TESObjectREFR_pPlayerRefr)
-                    PlayerCharacter_StartHolotapeSoundfile(pPlayer_2, *pSound, poutput, category);
+                    PlayerCharacter_StartHolotapeSoundfile(pPlayer_2, *pSound, poutput, pcategory);
                 else
                     uiSoundID = RadioManager_RadioSound(apParentScene->iFormID, *ref, *pSound, 0.0f);
                 ExtraDataList_SetExtraSayToTopicSoundID(ref->spExtraList, uiSoundID);
@@ -512,7 +512,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
         } else {
             if (ptopic) {
                 DialogueItem item;
-                if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer_2, info, 0, 0)) {
+                if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer_2, pinfo, 0, 0)) {
                     DialogueItem_RunResult(&item, TIRS_BEGIN, false);
                     DialogueItem_RunStartSceneOnEndResult(&item);
                     DialogueItem_RunResult(&item, TIRS_END, false);

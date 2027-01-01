@@ -795,8 +795,8 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 if (changes.Buffer.QBuffer() && etype == 6) {
                     BGSSaveLoadInitialData::LoadInitialDataStruct(changes.Buffer, etype, &refData);
                     ReferencesMap.RemoveMovedReference(iformID);
-                    TESForm* pcellForm = TESForm_GetFormByNumericID(refData.iCellID);
-                    if (pcellForm && pcellForm->cFormType == WRLD_ID)
+                    TESForm* pform = TESForm_GetFormByNumericID(refData.iCellID);
+                    if (pform && pform->cFormType == WRLD_ID)
                         ReferencesMap.RemoveReference(refData.iCellID, iformID, refData.Location);
                     else
                         if (iformID & 1) ReferencesMap.RemoveReference(refData.iCellID, iformID); else ReferencesMap.RemoveReference(refData.iCellID, iformID);

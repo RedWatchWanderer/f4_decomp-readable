@@ -183,14 +183,14 @@ bool Cmd_FadeSFX_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
 {
     float fseconds = 1.0f;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fseconds)) {
-        SFXCategoryOwner* sfx = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->m_sfx;
-        if (sfx) {
+        SFXCategoryOwner* pmasterSoundCategory = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->m_sfx;
+        if (pmasterSoundCategory) {
             if (fseconds > 60.0f)
                 fseconds = 60.0f;
             else if (fseconds < 0.0f)
                 fseconds = 0.0f;
             SoundCategoryFader pcatHandle;
-            pcatHandle.BSSoundCategoryHandle_ctor(&sfx->m_category);
+            pcatHandle.BSSoundCategoryHandle_ctor(&pmasterSoundCategory->m_category);
             pcatHandle.BSSoundCategoryHandle_Pause(0, (int64_t)(fseconds * 1000.0f));
         }
     }
@@ -659,23 +659,23 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* apParameters, const 
         apRefObject = pPlayer_2;
     const float capped = famount < 10.0f ? famount : 10.0f;
     famount = capped > 0.0f ? capped : 0.0f;
-    Actor* actor = dynamic_cast<Actor*>(apRefObject);
-    if (actor && actor->m_currentProcess) {
-        actor->m_currentProcess->SetScriptRefractionPower(famount);
+    Actor* pactor = dynamic_cast<Actor*>(apRefObject);
+    if (pactor && pactor->m_currentProcess) {
+        pactor->m_currentProcess->SetScriptRefractionPower(famount);
         ActorValueInfo* value = BSTSingletonImplicit_ActorValue_QInstance()->pINVISIBILITY;
-        float chameleon = actor->m_actorValueOwner.GetActorValue(value);
+        float chameleon = pactor->m_actorValueOwner.GetActorValue(value);
         const float floored = chameleon < 0.0f ? 0.0f : chameleon;
         chameleon = floored > 1.0f ? 1.0f : floored;
-        if (chameleon > 0.0f && actor == pPlayer_2) {
-            actor->SetAlpha(1.0f);
+        if (chameleon > 0.0f && pactor == pPlayer_2) {
+            pactor->SetAlpha(1.0f);
             const float high = MagicSystem_GetInvisibilityMaxRefraction();
             const float low = MagicSystem_GetInvisibilityMinRefraction();
-            actor->SetRefraction(true, (1.0f - chameleon * 0.01f) * (high - low) + low);
+            pactor->SetRefraction(true, (1.0f - chameleon * 0.01f) * (high - low) + low);
         } else if (famount > 0.0f) {
-            actor->SetRefraction(true, famount);
+            pactor->SetRefraction(true, famount);
         } else {
-            actor->SetRefraction(false, 0.0f);
-            actor->UpdateAlpha();
+            pactor->SetRefraction(false, 0.0f);
+            pactor->UpdateAlpha();
         }
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -849,8 +849,8 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
     if (Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript,
                       apScriptLocals, &fimpulseMag, &fx, &fy, &fz))
     {
-        NiAVObject* pObject3D = apRefObject->Get3D();
-        if (pObject3D != nullptr && (fx != NiPoint3_ZERO || fy != NiPoint3_ZERO_y || fz != NiPoint3_ZERO_z))
+        NiAVObject* p3d = apRefObject->Get3D();
+        if (p3d != nullptr && (fx != NiPoint3_ZERO || fy != NiPoint3_ZERO_y || fz != NiPoint3_ZERO_z))
         {
         NiPoint3 kDirection(fx, fy, fz);
         float fLength = sqrtf(kDirection.x * kDirection.x + kDirection.y * kDirection.y + kDirection.z * kDirection.z);
@@ -869,8 +869,8 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
         }
 
         TESObjectCELL* pParentCell = apRefObject->pParentCell;
-        hknpBSWorld* pWorldNP = pParentCell != nullptr ? TESObjectCELL_GetbhkWorld(pParentCell)->spWorldNP : nullptr;
-        hknpBSWorld* pLockWorld = pWorldNP;
+        hknpBSWorld* pphysicsWorld = pParentCell != nullptr ? TESObjectCELL_GetbhkWorld(pParentCell)->spWorldNP : nullptr;
+        hknpBSWorld* pLockWorld = pphysicsWorld;
         hknpBSWorldLock::LockType eType = hknpBSWorldLock::kWrite;
         if (bhkAutoWorldMark_UseEmptyMarks == 0)
         {
@@ -882,7 +882,7 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
             pLockWorld = nullptr;
             eType = hknpBSWorldLock::kNone;
         }
-        BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(pObject3D, ApplyImpulseVisitor(kDirection.x, kDirection.y, kDirection.z, fimpulseMag, pWorldNP));
+        BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(p3d, ApplyImpulseVisitor(kDirection.x, kDirection.y, kDirection.z, fimpulseMag, pphysicsWorld));
         if (pLockWorld != nullptr)
         {
             if (eType == hknpBSWorldLock::kRead)
@@ -1000,13 +1000,13 @@ bool Cmd_IsInWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 {
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-    bool evaluated = Script_IsInWaterConditionFunction(kdata, NULL, NULL, afReturnValue);
+    bool condFuncReturn = Script_IsInWaterConditionFunction(kdata, NULL, NULL, afReturnValue);
     const char* answer = "false";
     if (afReturnValue != 0.0f) {
         answer = "true";
     }
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsInWater: %s", answer);
-    return evaluated;
+    return condFuncReturn;
 }
 }   // namespace ns_Script_IsInWaterFunction
 
@@ -1034,13 +1034,13 @@ bool Cmd_IsUnderWater_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 {
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-    bool evaluated = Script_IsUnderWaterConditionFunction(kdata, NULL, NULL, afReturnValue);
+    bool condFuncReturn = Script_IsUnderWaterConditionFunction(kdata, NULL, NULL, afReturnValue);
     const char* answer = "false";
     if (afReturnValue != 0.0f) {
         answer = "true";
     }
     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsUnderWater: %s", answer);
-    return evaluated;
+    return condFuncReturn;
 }
 }   // namespace ns_Script_IsUnderWaterFunction
 

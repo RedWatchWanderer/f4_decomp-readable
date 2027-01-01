@@ -233,11 +233,11 @@ void NiAnimationKey::CopySequence(KeyContent eContent, KeyType eType, const NiAn
 
         if (uiNewNumKeys)
         {
-            ArrayFunction createArray = GetArrayFunction(eContent, eType);
-            pkNewKeys = createArray(uiNewNumKeys);
+            ArrayFunction pfnArrayFunc = GetArrayFunction(eContent, eType);
+            pkNewKeys = pfnArrayFunc(uiNewNumKeys);
 
             // copy them, their times from the range's start
-            CopyFunction copyKey = GetCopyFunction(eContent, eType);
+            CopyFunction pfnCopy = GetCopyFunction(eContent, eType);
 
             for (key = 0, uiNewNumKeys = 0; key < uiOrigNumKeys; key++)
             {
@@ -252,9 +252,9 @@ void NiAnimationKey::CopySequence(KeyContent eContent, KeyType eType, const NiAn
                     break;
                 }
 
-                NiAnimationKey* newKey = pkNewKeys->GetKeyAt(uiNewNumKeys, keySize);
-                copyKey(newKey, origKey);
-                newKey->SetTime(origKey->GetTime() - fStartTime);
+                NiAnimationKey* pkDest = pkNewKeys->GetKeyAt(uiNewNumKeys, keySize);
+                pfnCopy(pkDest, origKey);
+                pkDest->SetTime(origKey->GetTime() - fStartTime);
                 uiNewNumKeys++;
             }
         }

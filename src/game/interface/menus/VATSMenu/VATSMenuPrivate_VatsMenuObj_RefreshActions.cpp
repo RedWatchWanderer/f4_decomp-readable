@@ -1559,7 +1559,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
     NiPointer<TESObjectREFR> spcurrentTarget;
     Scaleform::GFx::Value queuedParts;
     spMovie->CreateArray(&queuedParts);
-    float ftotalPredictionDamage = 0.0f;
+    float ftargetDamage = 0.0f;
 
     if (GetCurrentTarget(spcurrentTarget))
     {
@@ -1661,7 +1661,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
                         hitData.uiFlags |= HitData_Flag::HD_IGNORE_CRITICAL | HitData_Flag::HD_PREDICT_DAMAGE;
                         hitData.InitializeHitData(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>(&predictionCommand));
                     }
-                    ftotalPredictionDamage += VATS::PredictCommandDamage(spPredictionCommand);
+                    ftargetDamage += VATS::PredictCommandDamage(spPredictionCommand);
                 }
                 bprocessedCurrentTarget = true;
             }
@@ -1696,7 +1696,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
                 hitData.uiFlags |= HitData_Flag::HD_IGNORE_CRITICAL | HitData_Flag::HD_PREDICT_DAMAGE;
                 hitData.InitializeHitData(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>(&predictionCommand));
             }
-            ftotalPredictionDamage += VATS::PredictCommandDamage(spPredictionCommand);
+            ftargetDamage += VATS::PredictCommandDamage(spPredictionCommand);
         }
 
             VATSCommandTargetEvent targetEvent(spcurrentTarget->GetHandle());
@@ -1705,7 +1705,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
                     new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
             BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent->Notify(targetEvent);
 
-        float fforcedHealthPercent = spcurrentTarget->GetForcedHealthPercent(ftotalPredictionDamage);
+        float fforcedHealthPercent = spcurrentTarget->GetForcedHealthPercent(ftargetDamage);
             VATSForcedEnemyHealthPercentEvent percentEvent(fforcedHealthPercent);
             if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent)
                 BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent)

@@ -1049,14 +1049,14 @@ struct BSStringT_141b98000 {
 BSStringT_141b98000& BSStringT_141b98000::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
-        size_t newLen = static_cast<size_t>(Length()) + addLen;
+        size_t uitotalLen = static_cast<size_t>(Length()) + addLen;
         size_t maxLen = sMaxLen;
-        if (newLen >= maxLen) {
-            BSStringT_char_256_FixedLengthMemoryManagementPol_Set(this, pData, newLen);
+        if (uitotalLen >= maxLen) {
+            BSStringT_char_256_FixedLengthMemoryManagementPol_Set(this, pData, uitotalLen);
             maxLen = sMaxLen;
             size_t cap = maxLen - 1;
-            newLen = (newLen < cap) ? newLen : cap;
-            addLen = newLen - Length();
+            uitotalLen = (uitotalLen < cap) ? uitotalLen : cap;
+            addLen = uitotalLen - Length();
         }
         if (pData) {
             uint32_t curLen = Length();
@@ -1068,8 +1068,8 @@ BSStringT_141b98000& BSStringT_141b98000::Append(const char* apStr) {
             } else {
                 memcpy_s(dst, dstSize, apStr, addLen);
             }
-            pData[newLen] = 0;
-            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pData[uitotalLen] = 0;
+            sLen = static_cast<uint16_t>(uitotalLen <= 0xffff ? uitotalLen : 0xffff);
         } else {
             BSStringT_char_256_FixedLengthMemoryManagementPol_Set(this, apStr, 0);
         }

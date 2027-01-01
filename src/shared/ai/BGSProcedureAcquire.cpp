@@ -1020,7 +1020,7 @@ __forceinline BGSProcedureActivateExecState* L2B90Make(BSTFactoryManager* regist
 // registered type and lets it load itself.
 void BGSProcedureAcquireExecState_LoadGame(BGSProcedureAcquireExecState* data, L2B90Loader* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
-    bool hasProcedure = false;
+    bool bactivateExecState = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->uiAcquireCount, 4, 4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->hAcquireRef);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->uiAcquireType, 4, 4);
@@ -1030,8 +1030,8 @@ void BGSProcedureAcquireExecState_LoadGame(BGSProcedureAcquireExecState* data, L
         data->pAcquireObject = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(formID));
     }
     data->pActivateExecState = NULL;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasProcedure, 1, 1);
-    if (hasProcedure) {
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bactivateExecState, 1, 1);
+    if (bactivateExecState) {
         data->pActivateExecState = L2B90Make(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), BGSTypedItem_TypeName_BGSProcedureActivateExecState);
         data->pActivateExecState->Load(apLoadGameBuffer, apCustomData);
     }

@@ -519,13 +519,13 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, layout:
 {
     BSSpinLock_Lock(const_cast<long*>(&EyeTrackingLock_2), 0);
     uint32_t count = uiCurrentNumberTracking;
-    uint32_t idx = 0;
+    uint32_t i = 0;
     if (count != 0) {
         uint32_t* table = &HandleMap;
         do {
             if (*table == auiHandle) {
                 uint8_t* base = &EyesTracking;
-                void** slot = reinterpret_cast<void**>(base + static_cast<uint64_t>(idx) * 8);
+                void** slot = reinterpret_cast<void**>(base + static_cast<uint64_t>(i) * 8);
                 void* newPtr = aspGeometry->m_pObject;
                 void* oldPtr = *slot;
                 if (oldPtr != newPtr) {
@@ -539,9 +539,9 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, layout:
                 }
                 break;
             }
-            ++idx;
+            ++i;
             ++table;
-        } while (idx < count);
+        } while (i < count);
     }
     long cur = EyeTrackingLock_uiLockCount;
     if (cur - 1 == 0) {

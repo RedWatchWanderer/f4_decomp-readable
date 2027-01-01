@@ -227,9 +227,9 @@ bool BGSObjectVisibilityManager::Load(TESFile* apFile)
         TESForm_LoadForm(this, apFile);
         TESForm_SetInitialized(this, false);
         unsigned uicurrentObjectID = 0;
-        CHUNK_ID chunk;
-        while ((chunk = apFile->GetTESChunk()) != 0) {
-            switch (chunk) {
+        CHUNK_ID chunkid;
+        while ((chunkid = apFile->GetTESChunk()) != 0) {
+            switch (chunkid) {
             case 'XDNI':
                 apFile->GetChunkData(&uicurrentObjectID, sizeof(uicurrentObjectID));
                 TESForm_AddCompileIndex(uicurrentObjectID, apFile);
@@ -846,29 +846,29 @@ bool VisibilityTable::BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilit
                                     const uint32_t& arKey, const void*) {
     bool removed = false;
     if (apTable) {
-        VisibilityEntry* entry = apTable + ((capacity - 1) & auiHashValue);
-        if (entry->next) {
+        VisibilityEntry* pentry = apTable + ((capacity - 1) & auiHashValue);
+        if (pentry->next) {
             const uint32_t key = arKey;
-            VisibilityEntry* previous = 0;
+            VisibilityEntry* pprev = 0;
             do {
-                if (entry->handle == key) {
-                    VisibilityEntry* next = entry->next;
+                if (pentry->handle == key) {
+                    VisibilityEntry* pfree = pentry->next;
                     removed = true;
-                    if (next == chainEnd) {
-                        if (previous)
-                            previous->next = chainEnd;
-                        entry->next = 0;
+                    if (pfree == chainEnd) {
+                        if (pprev)
+                            pprev->next = chainEnd;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pfree));
+                        pfree->next = 0;
                     }
                     ++freeCount;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != chainEnd);
+            } while (!removed && pentry != chainEnd);
         }
     }
     return removed;
@@ -1213,12 +1213,12 @@ template <>
 bool TESFile::GetChunkDataStructStream<BGSObjectVisibilityManager::ObjectVisibilityData>(BGSObjectVisibilityManager::ObjectVisibilityData& aStruct)
 {
     BSStreamer::ScrapStream buffer(m_actualChunkSize, m_currentform.sFormVersion);
-    bool bResult = GetChunkData(buffer.GetBuffer(), buffer.GetSize());
-    if (bResult) {
+    bool bres = GetChunkData(buffer.GetBuffer(), buffer.GetSize());
+    if (bres) {
         buffer >> aStruct.Min >> aStruct.Max;
     }
     buffer.Release();
-    return bResult;
+    return bres;
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSObjectVisibilityManager
 
@@ -1299,20 +1299,20 @@ void MemoryManager_Deallocate(uint64_t*,void*,int);
 
 void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, ReleaseEntryFn aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->buckets;
-    if (entry != 0)
+    BSTScatterTableEntry* pentry = table->buckets;
+    if (pentry != 0)
     {
         uint32_t uisize = table->count;
         while (uisize != 0)
         {
             --uisize;
-            if (entry->pNext != 0)
+            if (pentry->pNext != 0)
             {
-                uint32_t key = entry->Key;
-                aFunctor(&key, entry->Value);
-                entry->pNext = 0;
+                uint32_t key = pentry->Key;
+                aFunctor(&key, pentry->Value);
+                pentry->pNext = 0;
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -2032,22 +2032,22 @@ struct BSTScatterTableKernel {
 // Finds the entry with the given key, walking the bucket chain.  src: reasoned name
 BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2(BSTScatterTableKernel* self, char* apTable, uint32_t aHashValue, uint32_t* aKey)
 {
-    BSTScatterTableEntry* result = 0;
+    BSTScatterTableEntry* presult = 0;
     if (apTable) {
         uint32_t mask = self->uiSize - 1;
-        BSTScatterTableEntry* entry = (BSTScatterTableEntry*)(apTable + (uint64_t)(mask & aHashValue) * 0x28);
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry* pentry = (BSTScatterTableEntry*)(apTable + (uint64_t)(mask & aHashValue) * 0x28);
+        if (pentry && pentry->pNext) {
             uint32_t wanted = *aKey;
             do {
-                if (entry->Key == wanted) {
-                    result = entry;
+                if (pentry->Key == wanted) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != self->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry != 0 && pentry != self->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2
 
@@ -2566,24 +2566,24 @@ void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
@@ -2651,21 +2651,21 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatMathUtilities() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(MemoryManager::GetSingleton(),
-                      static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+                      static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
                       0,
                       false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

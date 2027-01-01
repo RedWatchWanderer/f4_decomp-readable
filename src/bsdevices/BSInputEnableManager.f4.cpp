@@ -355,16 +355,16 @@ bool BSInputEnableManager::SaveGame(BSStorage& arkSaveBuffer) const
         bSuccess = (arkSaveBuffer.Write<uint32_t>(uimaxLayerID) == BSStorageDefs::kError_None) &&
                    (arkSaveBuffer.Write<uint32_t>(uinumUsedLayers) == BSStorageDefs::kError_None);
 
-        for (uint32_t i = 0; bSuccess && i < kLayers.size; ++i)
+        for (uint32_t uicurLayerID = 0; bSuccess && uicurLayerID < kLayers.size; ++uicurLayerID)
         {
-            if (kLayerWrappers[i].pObject->uiRefCount > 1)
+            if (kLayerWrappers[uicurLayerID].pObject->uiRefCount > 1)
             {
-                bool bLayerOk = (arkSaveBuffer.Write<uint32_t>(i) == BSStorageDefs::kError_None) &&
-                                kLayers[i].Save(arkSaveBuffer);
-                if (i < kDebugNames.size)
+                bool bLayerOk = (arkSaveBuffer.Write<uint32_t>(uicurLayerID) == BSStorageDefs::kError_None) &&
+                                kLayers[uicurLayerID].Save(arkSaveBuffer);
+                if (uicurLayerID < kDebugNames.size)
                 {
                     bSuccess = bLayerOk &&
-                               (arkSaveBuffer.WriteString(kDebugNames[i].QString(), true) == BSStorageDefs::kError_None);
+                               (arkSaveBuffer.WriteString(kDebugNames[uicurLayerID].QString(), true) == BSStorageDefs::kError_None);
                 }
                 else
                 {
@@ -537,16 +537,16 @@ public:
 void BSInputEnableManager::Revert()
 {
     MemoryContextScope scope(0x56);
-    BSAutoLock<BSSpinLock> lock(kLayerLock);
+    BSAutoLock<BSSpinLock> klock(kLayerLock);
     if (kLayers.QSize() > 100) {
         kLayers.SetSize(100);
         kLayerWrappers.SetSize(100);
         if (kDebugNames.QSize() > 0)
             kDebugNames.SetSize(100);
     }
-    for (uint32_t i = 0; i < kLayers.QSize(); ++i) {
-        kLayers[i].Reset();
-        if (i < kDebugNames.QSize()) {
+    for (uint32_t uicurLayer = 0; uicurLayer < kLayers.QSize(); ++uicurLayer) {
+        kLayers[uicurLayer].Reset();
+        if (uicurLayer < kDebugNames.QSize()) {
             // Q14: the function-local static "empty" written out by hand, because the shared symbol map has no names
             // for it or its guard yet
             if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
@@ -554,7 +554,7 @@ void BSInputEnableManager::Revert()
                 new (&BSFixedString_QEmptyString_empty) BSFixedString("");
                 atexit(atexit_BSFixedString_QEmptyString_empty);
             }
-            kDebugNames[i] = BSFixedString_QEmptyString_empty;
+            kDebugNames[uicurLayer] = BSFixedString_QEmptyString_empty;
         }
     }
     UpdateCachedFlags();
@@ -1227,17 +1227,17 @@ template <>
 bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
 {
     size = 0;
-    const bool bReserved = BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(&this->size),
+    const bool bres = BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(&this->size),
                                          BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this),
                                          aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize,
                                          sizeof(BSFixedString));
-    if (bReserved && aiInitialSize) {
+    if (bres && aiInitialSize) {
         BSFixedString* pItems = static_cast<BSFixedString*>(data);
         for (unsigned int i = 0; i < aiInitialSize; ++i) {
             new (&pItems[i]) BSFixedString();
         }
         size = aiInitialSize;
     }
-    return bReserved;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup

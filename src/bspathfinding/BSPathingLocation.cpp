@@ -1190,13 +1190,13 @@ bool BSPathingLocation::ResolveNavMeshInfoOnly() {
       ScrapMeshArray allMeshes(pNavMeshes->size);
       BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(pNavMeshes, allMeshes);
       for (unsigned i = 0; i < allMeshes.size; ++i) {
-        Mesh mesh = allMeshes[i];
+        Mesh pmesh = allMeshes[i];
         BSNavmeshBounds bounds;
-        if (mesh->GetBounds(bounds)) {
+        if (pmesh->GetBounds(bounds)) {
           if (bounds.IsPointInBounds(Location)) {
             if (allMeshes.data)
               allMeshes.size = 0;
-            allMeshes.Append(mesh);
+            allMeshes.Append(pmesh);
           } else {
             allMeshes.RemoveAt(i);
             --i;
@@ -1317,19 +1317,19 @@ void FormatPathingLocation(const PathingLocation& location, char* apBuffer, int 
             FormatTextBuffer(apBuffer, aiMaxSize, "%s, %.2f %.2f %.2f", meshID,
                              location.x, location.y, location.z);
     } else if (location.meshes) {
-        char list[260];
-        FormatTextBuffer(list, sizeof(list), "[");
+        char navmeshBuffer[260];
+        FormatTextBuffer(navmeshBuffer, sizeof(navmeshBuffer), "[");
         unsigned uiSize = location.meshes->size < 20 ? location.meshes->size : 20;
         for (unsigned i = 0; i < uiSize; ++i) {
-            char meshID[260];
-            FormatTextBuffer(meshID, sizeof(meshID), "%08x", (*location.meshes)[i]->id);
-            strcat_s(list, sizeof(list), meshID);
+            char navmeshId[260];
+            FormatTextBuffer(navmeshId, sizeof(navmeshId), "%08x", (*location.meshes)[i]->id);
+            strcat_s(navmeshBuffer, sizeof(navmeshBuffer), navmeshId);
             if (i < location.meshes->size - 1)
-                strcat_s(list, sizeof(list), ", ");
+                strcat_s(navmeshBuffer, sizeof(navmeshBuffer), ", ");
         }
-        strcat_s(list, sizeof(list), "]");
+        strcat_s(navmeshBuffer, sizeof(navmeshBuffer), "]");
         FormatTextBuffer(apBuffer, aiMaxSize, "%.2f %.2f %.2f %s",
-                         location.x, location.y, location.z, list);
+                         location.x, location.y, location.z, navmeshBuffer);
     } else if (location.cell) {
         char cellName[260];
         cellName[0] = '\0';
@@ -1977,9 +1977,9 @@ bool Unknown_Array::CopyTo(Unknown_ScrapArray& other) const
         }
     }
     uint32_t i = 0;
-    uint32_t count = other.base.size;
+    uint32_t originalSize = other.base.size;
     for (auto& item : *this) {
-        if (i < count) {
+        if (i < originalSize) {
             other.Data()[i++] = item;
         } else {
             other.Push(item);
@@ -2085,13 +2085,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSPathingLocation(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -2130,20 +2130,20 @@ struct HashSetHeader {
 // src: reasoned name (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
 HashSetEntry* FindHashEntry(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
 {
-    HashSetEntry* result = 0;
+    HashSetEntry* presult = 0;
     if (entries) {
-        HashSetEntry* entry = &entries[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
+        HashSetEntry* pentry = &entries[hash & (table->uiSize - 1)];
+        if (pentry && pentry->pNext) {
             do {
-                if (entry->Key == *key) {
-                    result = entry;
+                if (pentry->Key == *key) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != table->pTerminator);
         }
     }
-    return result;
+    return presult;
 }
 
 // @f4 0x14248bdd0  bscore/BSTScatterTable.h:1133
@@ -2392,11 +2392,11 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStreamRead* object, void** arpVal)
 {
-    uint32_t value = 0;
-    uint8_t bret = object->unknown060(&value);
-    if (value != 0)
+    uint32_t infoID = 0;
+    uint8_t bret = object->unknown060(&infoID);
+    if (infoID != 0)
     {
-        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(value);
+        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(infoID);
     }
     else
     {
@@ -2436,24 +2436,24 @@ struct BSNavmeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSNavmeshInfoPtrArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSNavmeshInfo*));
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSNavmeshInfo*));
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSNavmeshInfo*));
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSNavmeshInfo*));
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetSize
 

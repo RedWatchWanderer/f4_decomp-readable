@@ -92,16 +92,16 @@ public:
 // Splits a weight between two named nodes: the first gets weight, the second the rest of 1, neither below zero.
 bool NiControllerManager::NiControllerManager_SetSumWeight(const BSFixedString& kSourceSequenceName, const BSFixedString& kDestSequenceName, float fWeight)
 {
-    NiControllerSequence* firstNode;
-    NiControllerSequence* secondNode;
-    if (m_kStringMap.Find(kSourceSequenceName, firstNode) && m_kStringMap.Find(kDestSequenceName, secondNode)) {
-        firstNode->m_fSeqWeight = fWeight;
-        if (firstNode->m_fSeqWeight < 0.0f) {
-            firstNode->m_fSeqWeight = 0.0f;
+    NiControllerSequence* pkSource;
+    NiControllerSequence* pkDest;
+    if (m_kStringMap.Find(kSourceSequenceName, pkSource) && m_kStringMap.Find(kDestSequenceName, pkDest)) {
+        pkSource->m_fSeqWeight = fWeight;
+        if (pkSource->m_fSeqWeight < 0.0f) {
+            pkSource->m_fSeqWeight = 0.0f;
         }
-        secondNode->m_fSeqWeight = 1.0f - fWeight;
-        if (secondNode->m_fSeqWeight < 0.0f) {
-            secondNode->m_fSeqWeight = 0.0f;
+        pkDest->m_fSeqWeight = 1.0f - fWeight;
+        if (pkDest->m_fSeqWeight < 0.0f) {
+            pkDest->m_fSeqWeight = 0.0f;
         }
         return true;
     }

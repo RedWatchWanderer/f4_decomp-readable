@@ -166,16 +166,16 @@ float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3 apPoint, int &inumberlights,
         }
     }
 
-    unsigned index = 0;
+    unsigned uilightIndex = 0;
     for (BSLight *light : lShadowLightList) {
         if (light)
             light->IncRefCount();
-        if (light && (!apShadowLightMask || apShadowLightMask->test(index))) {
+        if (light && (!apShadowLightMask || apShadowLightMask->test(uilightIndex))) {
             fluminance += light->GetLuminanceAtPoint(apPoint, apIgnore);
             if (fluminance > 0)
                 ++inumberlights;
         }
-        ++index;
+        ++uilightIndex;
         if (light)
             light->DecRefCount();
     }
@@ -456,11 +456,11 @@ void ShadowSceneNode::UpdateRoomAndPortalVisibility(BSMultiBoundRoom* apRoom, BS
     BSScrapArray<BSPortal*> lportalStack;
     BSScrapArray<BSMultiBoundRoom*> lroomQueue;
     NiCamera* pCamera = apCullProc->m_pkCamera;
-    BSPortalGraphEntry* pEntry = apCullProc->pPortalGraphEntry;
+    BSPortalGraphEntry* pportalgraphentry = apCullProc->pPortalGraphEntry;
     if (abFirstRoom)
-        pEntry->bVisibleUnboundSpace = false;
-    BSCompoundFrustum* pExterior = &pEntry->QBCompoundFrustum;
-    BSCompoundFrustum_SetCamera(pExterior, pCamera);
+        pportalgraphentry->bVisibleUnboundSpace = false;
+    BSCompoundFrustum* punboundFrustum = &pportalgraphentry->QBCompoundFrustum;
+    BSCompoundFrustum_SetCamera(punboundFrustum, pCamera);
     bool& bfirstocc = abFirstRoom;
     if (!apRoom) {
         if (!abSimple) {
@@ -469,12 +469,12 @@ void ShadowSceneNode::UpdateRoomAndPortalVisibility(BSMultiBoundRoom* apRoom, BS
                 bfirstocc = true;
                 NiTListItem<BSOcclusionShape*>* pos = pGraph->lOccluderList.GetHeadPos();
                 while (pos) {
-                    BSOcclusionShape* pShape = pGraph->lOccluderList.GetNext(pos);
-                    if (pShape)
-                        BSCompoundFrustum_AddOcclusionShapeIfBaseVisible(pExterior, pShape, apPlanes, bfirstocc);
+                    BSOcclusionShape* poccluder = pGraph->lOccluderList.GetNext(pos);
+                    if (poccluder)
+                        BSCompoundFrustum_AddOcclusionShapeIfBaseVisible(punboundFrustum, poccluder, apPlanes, bfirstocc);
                 }
                 if (!bfirstocc)
-                    BSCompoundFrustum_EndGroup(pExterior);
+                    BSCompoundFrustum_EndGroup(punboundFrustum);
             }
         }
         lroomQueue.PushDefault();
@@ -483,139 +483,139 @@ void ShadowSceneNode::UpdateRoomAndPortalVisibility(BSMultiBoundRoom* apRoom, BS
         BSCompoundFrustum_SetCamera(pFrustum, pCamera);
         bfirstocc = true;
         if (!abSimple && !apRoom->lOccluderList.IsEmpty()) {
-            NiTListItem<BSOcclusionShape*>* pos = apRoom->lOccluderList.GetHeadPos();
-            while (pos) {
-                BSOcclusionShape* pShape = apRoom->lOccluderList.GetNext(pos);
+            NiTListItem<BSOcclusionShape*>* kocciter = apRoom->lOccluderList.GetHeadPos();
+            while (kocciter) {
+                BSOcclusionShape* pShape = apRoom->lOccluderList.GetNext(kocciter);
                 if (pShape)
                     BSCompoundFrustum_AddOcclusionShapeIfBaseVisible(pFrustum, pShape, apPlanes, bfirstocc);
             }
             if (!bfirstocc)
                 BSCompoundFrustum_EndGroup(pFrustum);
         }
-        BSPortalGraphEntry_AddVisibilityToMap(pEntry, apRoom, pFrustum);
+        BSPortalGraphEntry_AddVisibilityToMap(pportalgraphentry, apRoom, pFrustum);
         lroomQueue.Push(apRoom);
     }
     while (lroomQueue.size) {
-        BSMultiBoundRoom* pRoom = lroomQueue[0];
+        BSMultiBoundRoom* proom = lroomQueue[0];
         lroomQueue.RemoveFirst();
-        NiTPointerList<BSPortal*>* pPortals;
+        NiTPointerList<BSPortal*>* pportalList;
         BSCompoundFrustum* pRoomFrustum;
-        if (pRoom) {
-            BSPortalGraphEntry_AddRoomToAccumList(pEntry, pRoom);
-            pPortals = &pRoom->PortalList;
-            pRoomFrustum = BSPortalGraphEntry_GetVisibilityFromMap(pEntry, pRoom);
+        if (proom) {
+            BSPortalGraphEntry_AddRoomToAccumList(pportalgraphentry, proom);
+            pportalList = &proom->PortalList;
+            pRoomFrustum = BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, proom);
         } else {
-            pEntry->bVisibleUnboundSpace = true;
-            pRoomFrustum = pExterior;
-            pPortals = &pBSPortalGraph->QPortalList;
+            pportalgraphentry->bVisibleUnboundSpace = true;
+            pRoomFrustum = punboundFrustum;
+            pportalList = &pBSPortalGraph->QPortalList;
         }
         BSCompoundFrustum_PrethreadOpList(pRoomFrustum);
-        NiTListItem<BSPortal*>* portalPos = pPortals->GetHeadPos();
+        NiTListItem<BSPortal*>* portalPos = pportalList->GetHeadPos();
         while (portalPos) {
-            BSPortal* pPortal = pPortals->GetNext(portalPos);
-            if (!pPortal)
+            BSPortal* pportal = pportalList->GetNext(portalPos);
+            if (!pportal)
                 continue;
-            if (BSPortalGraphEntry_GetVisibilityFromMap(pEntry, pPortal->spSharedGeometry))
+            if (BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, pportal->spSharedGeometry))
                 continue;
-            if (!pRoomFrustum->bPrethreaded && !apCullProc->TestBaseVisibility(pPortal))
+            if (!pRoomFrustum->bPrethreaded && !apCullProc->TestBaseVisibility(pportal))
                 continue;
-            if (!abSimple && !BSCompoundFrustum_ProcessPlane(pRoomFrustum, (BSOcclusionPlane*)pPortal))
+            if (!abSimple && !BSCompoundFrustum_ProcessPlane(pRoomFrustum, (BSOcclusionPlane*)pportal))
                 continue;
-            BSMultiBoundRoom* pOther = pPortal->pMultiBoundRoom[0];
-            if (pOther == pRoom) {
-                pOther = pPortal->pMultiBoundRoom[1];
-                if (pOther == pRoom)
+            BSMultiBoundRoom* pnextroom = pportal->pMultiBoundRoom[0];
+            if (pnextroom == proom) {
+                pnextroom = pportal->pMultiBoundRoom[1];
+                if (pnextroom == proom)
                     continue;
             }
-            if (pOther != apRoom) {
-                lroomQueue.Add(pOther);
+            if (pnextroom != apRoom) {
+                lroomQueue.Add(pnextroom);
                 if (abSimple) {
-                    if (pOther && !BSPortalGraphEntry_GetVisibilityFromMap(pEntry, pOther))
-                        BSPortalGraphEntry_AddVisibilityToMap(pEntry, pOther, BSCompoundFrustum_Allocate());
-                } else if (pOther) {
-                    BSCompoundFrustum* pFrustum = BSPortalGraphEntry_GetVisibilityFromMap(pEntry, pOther);
-                    if (pFrustum && pFrustum->iFreeOp) {
-                        BSCompoundFrustum_MakeIntoUnion(pFrustum);
-                        if (pRoomFrustum->iFreeOp || !pOther->lOccluderList.IsEmpty()) {
-                            BSCompoundFrustum_StartGroupIntersection(pFrustum);
+                    if (pnextroom && !BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, pnextroom))
+                        BSPortalGraphEntry_AddVisibilityToMap(pportalgraphentry, pnextroom, BSCompoundFrustum_Allocate());
+                } else if (pnextroom) {
+                    BSCompoundFrustum* pfrustum = BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, pnextroom);
+                    if (pfrustum && pfrustum->iFreeOp) {
+                        BSCompoundFrustum_MakeIntoUnion(pfrustum);
+                        if (pRoomFrustum->iFreeOp || !pnextroom->lOccluderList.IsEmpty()) {
+                            BSCompoundFrustum_StartGroupIntersection(pfrustum);
                             if (pRoomFrustum->iFreeOp)
-                                BSCompoundFrustum_AddCompoundFrustum(pFrustum, pRoomFrustum);
+                                BSCompoundFrustum_AddCompoundFrustum(pfrustum, pRoomFrustum);
                         }
-                        BSCompoundFrustum_AddPortal(pFrustum, pPortal, false);
-                        NiTListItem<BSOcclusionShape*>* pos = pOther->lOccluderList.GetHeadPos();
-                        while (pos)
-                            BSCompoundFrustum_AddOcclusionShapeIfVisible(pFrustum, pOther->lOccluderList.GetNext(pos), pRoomFrustum);
-                        BSCompoundFrustum_EndGroup(pFrustum);
-                        if (pRoomFrustum->iFreeOp || !pOther->lOccluderList.IsEmpty())
-                            BSCompoundFrustum_EndGroup(pFrustum);
+                        BSCompoundFrustum_AddPortal(pfrustum, pportal, false);
+                        NiTListItem<BSOcclusionShape*>* kocciter = pnextroom->lOccluderList.GetHeadPos();
+                        while (kocciter)
+                            BSCompoundFrustum_AddOcclusionShapeIfVisible(pfrustum, pnextroom->lOccluderList.GetNext(kocciter), pRoomFrustum);
+                        BSCompoundFrustum_EndGroup(pfrustum);
+                        if (pRoomFrustum->iFreeOp || !pnextroom->lOccluderList.IsEmpty())
+                            BSCompoundFrustum_EndGroup(pfrustum);
                     } else {
-                        if (!pFrustum)
-                            pFrustum = BSCompoundFrustum_Allocate();
-                        BSCompoundFrustum_SetCamera(pFrustum, pCamera);
+                        if (!pfrustum)
+                            pfrustum = BSCompoundFrustum_Allocate();
+                        BSCompoundFrustum_SetCamera(pfrustum, pCamera);
                         BSCompoundFrustum* pSavedFrustum = pRoomFrustum;
                         if (pRoomFrustum->iFreeOp > 25)
                             pRoomFrustum = 0;
-                        if ((pRoomFrustum && pRoomFrustum->iFreeOp) || !pOther->lOccluderList.IsEmpty()) {
-                            BSCompoundFrustum_StartGroupIntersection(pFrustum);
+                        if ((pRoomFrustum && pRoomFrustum->iFreeOp) || !pnextroom->lOccluderList.IsEmpty()) {
+                            BSCompoundFrustum_StartGroupIntersection(pfrustum);
                             if (pRoomFrustum && pRoomFrustum->iFreeOp) {
                                 BSCompoundFrustum_Reset(&kTempFrustum);
-                                BSCompoundFrustum_BuildForPortal(&kTempFrustum, pRoomFrustum, pPortal);
-                                BSCompoundFrustum_AddCompoundFrustum(pFrustum, &kTempFrustum);
+                                BSCompoundFrustum_BuildForPortal(&kTempFrustum, pRoomFrustum, pportal);
+                                BSCompoundFrustum_AddCompoundFrustum(pfrustum, &kTempFrustum);
                             }
                         }
-                        BSCompoundFrustum_AddPortal(pFrustum, pPortal, false);
-                        NiTListItem<BSOcclusionShape*>* pos = pOther->lOccluderList.GetHeadPos();
-                        while (pos)
-                            BSCompoundFrustum_AddOcclusionShapeIfVisible(pFrustum, pOther->lOccluderList.GetNext(pos), pRoomFrustum);
-                        if ((pRoomFrustum && pRoomFrustum->iFreeOp) || !pOther->lOccluderList.IsEmpty()) {
-                            if (pFrustum->iFreeOp == 1)
-                                BSCompoundFrustum_SetCamera(pFrustum, pCamera);
+                        BSCompoundFrustum_AddPortal(pfrustum, pportal, false);
+                        NiTListItem<BSOcclusionShape*>* kocciter = pnextroom->lOccluderList.GetHeadPos();
+                        while (kocciter)
+                            BSCompoundFrustum_AddOcclusionShapeIfVisible(pfrustum, pnextroom->lOccluderList.GetNext(kocciter), pRoomFrustum);
+                        if ((pRoomFrustum && pRoomFrustum->iFreeOp) || !pnextroom->lOccluderList.IsEmpty()) {
+                            if (pfrustum->iFreeOp == 1)
+                                BSCompoundFrustum_SetCamera(pfrustum, pCamera);
                             else
-                                BSCompoundFrustum_EndGroup(pFrustum);
+                                BSCompoundFrustum_EndGroup(pfrustum);
                         }
-                        if (!pRoomFrustum || pRoomFrustum->bPrethreaded || (!pRoomFrustum->iFreeOp && pPortal->AllOutside()))
-                            pFrustum->bPrethreaded = true;
+                        if (!pRoomFrustum || pRoomFrustum->bPrethreaded || (!pRoomFrustum->iFreeOp && pportal->AllOutside()))
+                            pfrustum->bPrethreaded = true;
                         pRoomFrustum = pSavedFrustum;
-                        if (!BSPortalGraphEntry_GetVisibilityFromMap(pEntry, pOther))
-                            BSPortalGraphEntry_AddVisibilityToMap(pEntry, pOther, pFrustum);
+                        if (!BSPortalGraphEntry_GetVisibilityFromMap(pportalgraphentry, pnextroom))
+                            BSPortalGraphEntry_AddVisibilityToMap(pportalgraphentry, pnextroom, pfrustum);
                     }
                 } else {
                     BSPortalGraph* pGraph = pBSPortalGraph;
-                    if (!pExterior->iFreeOp) {
+                    if (!punboundFrustum->iFreeOp) {
                         if (pRoomFrustum->iFreeOp || !pGraph->lOccluderList.IsEmpty()) {
-                            BSCompoundFrustum_StartGroupIntersection(pExterior);
+                            BSCompoundFrustum_StartGroupIntersection(punboundFrustum);
                             if (pRoomFrustum->iFreeOp) {
                                 BSCompoundFrustum_Reset(&kTempFrustum);
-                                BSCompoundFrustum_BuildForPortal(&kTempFrustum, pRoomFrustum, pPortal);
-                                BSCompoundFrustum_AddCompoundFrustum(pExterior, &kTempFrustum);
+                                BSCompoundFrustum_BuildForPortal(&kTempFrustum, pRoomFrustum, pportal);
+                                BSCompoundFrustum_AddCompoundFrustum(punboundFrustum, &kTempFrustum);
                             }
                         }
-                        BSCompoundFrustum_AddPortal(pExterior, pPortal, false);
-                        NiTListItem<BSOcclusionShape*>* pos = pGraph->lOccluderList.GetHeadPos();
-                        while (pos)
-                            BSCompoundFrustum_AddOcclusionShapeIfVisible(pExterior, pGraph->lOccluderList.GetNext(pos), pRoomFrustum);
+                        BSCompoundFrustum_AddPortal(punboundFrustum, pportal, false);
+                        NiTListItem<BSOcclusionShape*>* kocciter = pGraph->lOccluderList.GetHeadPos();
+                        while (kocciter)
+                            BSCompoundFrustum_AddOcclusionShapeIfVisible(punboundFrustum, pGraph->lOccluderList.GetNext(kocciter), pRoomFrustum);
                         if (pRoomFrustum->iFreeOp || !pGraph->lOccluderList.IsEmpty())
-                            BSCompoundFrustum_EndGroup(pExterior);
-                        if (!pRoomFrustum->iFreeOp && pPortal->AllOutside())
-                            pExterior->bPrethreaded = true;
+                            BSCompoundFrustum_EndGroup(punboundFrustum);
+                        if (!pRoomFrustum->iFreeOp && pportal->AllOutside())
+                            punboundFrustum->bPrethreaded = true;
                     } else {
-                        BSCompoundFrustum_MakeIntoUnion(pExterior);
+                        BSCompoundFrustum_MakeIntoUnion(punboundFrustum);
                         if (pRoomFrustum->iFreeOp || !pGraph->lOccluderList.IsEmpty()) {
-                            BSCompoundFrustum_StartGroupIntersection(pExterior);
+                            BSCompoundFrustum_StartGroupIntersection(punboundFrustum);
                             if (pRoomFrustum->iFreeOp)
-                                BSCompoundFrustum_AddCompoundFrustum(pExterior, pRoomFrustum);
+                                BSCompoundFrustum_AddCompoundFrustum(punboundFrustum, pRoomFrustum);
                         }
-                        BSCompoundFrustum_AddPortal(pExterior, pPortal, false);
-                        NiTListItem<BSOcclusionShape*>* pos = pGraph->lOccluderList.GetHeadPos();
-                        while (pos)
-                            BSCompoundFrustum_AddOcclusionShapeIfVisible(pExterior, pGraph->lOccluderList.GetNext(pos), pRoomFrustum);
-                        BSCompoundFrustum_EndGroup(pExterior);
+                        BSCompoundFrustum_AddPortal(punboundFrustum, pportal, false);
+                        NiTListItem<BSOcclusionShape*>* kocciter = pGraph->lOccluderList.GetHeadPos();
+                        while (kocciter)
+                            BSCompoundFrustum_AddOcclusionShapeIfVisible(punboundFrustum, pGraph->lOccluderList.GetNext(kocciter), pRoomFrustum);
+                        BSCompoundFrustum_EndGroup(punboundFrustum);
                         if (pRoomFrustum->iFreeOp || !pGraph->lOccluderList.IsEmpty())
-                            BSCompoundFrustum_EndGroup(pExterior);
+                            BSCompoundFrustum_EndGroup(punboundFrustum);
                     }
                 }
             }
-            BSPortalGraphEntry_AddVisibilityToMap(pEntry, pPortal->spSharedGeometry, BSCompoundFrustum_Allocate());
+            BSPortalGraphEntry_AddVisibilityToMap(pportalgraphentry, pportal->spSharedGeometry, BSCompoundFrustum_Allocate());
         }
     }
 }

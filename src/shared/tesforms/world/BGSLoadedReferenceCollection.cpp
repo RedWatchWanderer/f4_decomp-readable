@@ -655,21 +655,21 @@ void BGSLoadedReferenceCollection::AddReference(TESObjectREFR* apRef)
 {
     MarkerScope marker;
 
-    uint32_t cFormType = apRef->data.pObjectReference->cFormType;
+    uint32_t eformType = apRef->data.pObjectReference->cFormType;
 
-    if (TESContainer_ContainerCanHoldType(cFormType))
+    if (TESContainer_ContainerCanHoldType(eformType))
         LoadedReferenceMap_AddReference(&ItemsMap, apRef);
 
-    LoadedReferenceMap* prefMap = BGSLoadedReferenceCollection_GetFormTypeMap(this, cFormType);
+    LoadedReferenceMap* prefMap = BGSLoadedReferenceCollection_GetFormTypeMap(this, eformType);
     if (prefMap != nullptr)
         LoadedReferenceMap_AddReference(prefMap, apRef);
 
-    if (cFormType == 0x20) // kDOOR
+    if (eformType == 0x20) // kDOOR
     {
         if (TESObjectREFR_GetTeleport(apRef) != nullptr)
             LoadedReferenceMap_AddReference(&TeleportDoorMap, apRef);
     }
-    else if (cFormType == 0x26) // kMSTT
+    else if (eformType == 0x26) // kMSTT
     {
         LoadedReferenceMap_AddReference(&MovableStaticsMap, apRef);
     }
@@ -1134,19 +1134,19 @@ void BSTArray_Add_FindObjectIterator(void* target, uint32_t* count, void* comput
 
 int BGSLoadedReferenceCollection_lambda_abbeec9d_operator_call(Context* context, BGSInventoryItem_Stack* arStack)
 {
-    void* found = ExtraDataList_GetInstanceData(arStack->spExtra);
+    void* pinstanceData = ExtraDataList_GetInstanceData(arStack->spExtra);
 
-    if (found != 0 || *context->bnullInstanceData == 0)
+    if (pinstanceData != 0 || *context->bnullInstanceData == 0)
     {
         void* ptr = *context->arItem;
         FindObjectIterator* sub = context->__this;
         uint32_t count = sub->hCurrentRef;
         Workspace workspace;
-        void* computed = BGSObjectInstance_ctor_TESForm(&workspace, ptr, found);
+        void* computed = BGSObjectInstance_ctor_TESForm(&workspace, ptr, pinstanceData);
         BSTArray_Add_FindObjectIterator(&context->__this->ObjectArray, &count, computed, sub->fCurrentDistanceSquared);
     }
 
-    if (*context->bnullInstanceData == 0 && found != 0)
+    if (*context->bnullInstanceData == 0 && pinstanceData != 0)
         *context->bnullInstanceData = 0;
     else
         *context->bnullInstanceData = 1;
@@ -1414,28 +1414,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2493,9 +2493,9 @@ uint32_t BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Add(ScrapPointerArray
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + index) void*(amValue);
-    return index;
+    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + iindex) void*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Add
 
@@ -2701,10 +2701,10 @@ struct BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator
 
 void BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator::DestroyItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SmartEntry20* item = pBuffer + aiStartIndex;
+    SmartEntry20* ploc = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        item->~SmartEntry20();
-        ++item;
+        ploc->~SmartEntry20();
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_FindObjectIterator
@@ -2911,24 +2911,24 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_TESOb
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, slot->key, 0);

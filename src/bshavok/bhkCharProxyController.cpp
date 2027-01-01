@@ -498,14 +498,14 @@ void bhkNPCollisionObject_RemoveFromWorld(void* self);
 void bhkCharProxyController_RemoveFromWorld(bhkCharProxyController* self)
 {
     void** vtable = *(void***)self;
-    void* target = ((SlotFn)vtable[0x40])(self);
+    void* pbhkworld = ((SlotFn)vtable[0x40])(self);
 
     int mode = 1;
     void* wrapper;
 
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
-        if (target != NULL) {
-            wrapper = ((ControllerTarget*)target)->wrapper;
+        if (pbhkworld != NULL) {
+            wrapper = ((ControllerTarget*)pbhkworld)->wrapper;
             if (wrapper != NULL)
                 hknpBSWorld_markForWrite(wrapper);
         } else {
@@ -1553,12 +1553,12 @@ void bhkCharProxyController::Init(bhkCharProxyControllerCinfo& arInfo) {
         if (iter.valid()) {
             bool crcReady = bgeneratedCRC;
             do {
-                const hknpShapeInstance& instance = iter.element();
+                const hknpShapeInstance& child = iter.element();
                 if (!crcReady) {
                     BSCRC32::GenerateCRC(noSupportCRC, "NoSupport", BSCRC32::ForceCase, 0);
                     bgeneratedCRC = crcReady = true;
                 }
-                if (instance.m_shape && instance.m_shape->m_userData == noSupportCRC)
+                if (child.m_shape && child.m_shape->m_userData == noSupportCRC)
                     NoSupportShapeKey = (unsigned(iter.id().value() + 1)
                                          << static_cast<unsigned char>(32 - compound->m_numShapeKeyBits)) - 1;
                 iter.next();
@@ -2684,12 +2684,12 @@ struct BSTArray
 
 void BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd(BSTArray* array, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Element* element = &array->pBuffer[aiStartIndex];
+    Element* ploc = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        if (element != 0)
-            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(element, aP0);
-        ++element;
+        if (ploc != 0)
+            bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(ploc, aP0);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd
@@ -2744,9 +2744,9 @@ struct SearchArray
 
 int Find_bhkCharProxyController_160(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
-    uint32_t count = object->count;
+    uint32_t isize = object->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; startIndex < isize; ++startIndex)
     {
         uint64_t index = startIndex;
         if (result != -1)
@@ -3330,11 +3330,11 @@ struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BS
 uint32_t BSTEventSinkBhkNonSupportContactEventPtrArray::Add(BSTEventSinkBhkNonSupportContactEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBhkNonSupportContactEvent**>(data)[index]) BSTEventSinkBhkNonSupportContactEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkBhkNonSupportContactEvent**>(data)[iindex]) BSTEventSinkBhkNonSupportContactEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_bhkNonSupportContactEvent
 
@@ -3370,13 +3370,13 @@ uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(Smal
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add
 
@@ -3405,9 +3405,9 @@ uint32_t BSTArray_hknpBody_BSScrapArrayAllocator_Add(ScrapPointerArray* array, v
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + index) void*(amValue);
-    return index;
+    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
+    new (array->elements + iindex) void*(amValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Add
 
@@ -3449,11 +3449,11 @@ void BSTArray_ConstructItems_AddDynamicBodyContactCmd(AlignedHeapArrayParts* arr
 uint32_t BSTArray_Add_AddDynamicBodyContactCmd(AlignedHeapArrayParts* array, const AddDynamicBodyContactCmd& aValue)
 {
     BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor allocator(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.iAllocSize, 0x50);
-    if (index != 0xffffffff) {
-        BSTArray_ConstructItems_AddDynamicBodyContactCmd(array, index, 1, aValue);
+    uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.iAllocSize, 0x50);
+    if (iindex != 0xffffffff) {
+        BSTArray_ConstructItems_AddDynamicBodyContactCmd(array, iindex, 1, aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_AddDynamicBodyContactCmd
 
@@ -3593,11 +3593,11 @@ uint32_t BSTArray<T, Allocator>::Add(const T& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor functor(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(functor, currentCapacity, sizeof(T));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<T*>(data)[index]) T(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(functor, currentCapacity, sizeof(T));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<T*>(data)[iindex]) T(aValue);
     }
-    return index;
+    return iindex;
 }
 
 template uint32_t BSTArray<bhkCharProxyManager::TriggerVolumeEventCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::Add(
@@ -3814,8 +3814,8 @@ extern "C" __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void bhkCharacterProxy::CheckSupport(const hkVector4f& arDirection, hknpCharacterSurfaceInfo& arGround)
 {
     char* self = (char*)this;
-    void* sub = *(void**)(self + 0x10);
-    if (sub == nullptr) return;
+    void* pp = *(void**)(self + 0x10);
+    if (pp == nullptr) return;
     layout::hknpBSWorld* owner = bhkCharacterProxy_GethknpBSWorld(self);
     void* userData;
     if (owner != nullptr) userData = owner->m_userData;
@@ -3835,9 +3835,9 @@ void bhkCharacterProxy::CheckSupport(const hkVector4f& arDirection, hknpCharacte
 LABEL:
 
     char castCollector[0x420];
-    bhkCharacterPointCollector_ctor(castCollector, *(unsigned int*)((char*)sub + 0x30), userData, self + 0x20);
+    bhkCharacterPointCollector_ctor(castCollector, *(unsigned int*)((char*)pp + 0x30), userData, self + 0x20);
     *(void**)(self + 0x420) = userData;
-    hknpCharacterProxy_checkSupportWithCollector(sub, &arDirection, &arGround, castCollector);
+    hknpCharacterProxy_checkSupportWithCollector(pp, &arDirection, &arGround, castCollector);
     *(void**)(self + 0x420) = nullptr;
     bhkCharacterPointCollector_dtor(castCollector);
     if (world != nullptr) {

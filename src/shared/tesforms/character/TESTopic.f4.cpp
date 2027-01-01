@@ -306,11 +306,11 @@ TESTopic::~TESTopic()
     }
     for (unsigned int i = 0; i < uiNumTopicInfos; ++i)
     {
-        TESTopicInfo* pInfo = pTopicInfosA[i];
-        if (pInfo)
+        TESTopicInfo* info = pTopicInfosA[i];
+        if (info)
         {
-            pInfo->SetInfoIndex(0xFFFF);
-            delete pInfo;
+            info->SetInfoIndex(0xFFFF);
+            delete info;
         }
     }
     TESTopicInfo** ppInfos = pTopicInfosA;
@@ -510,13 +510,13 @@ bool TESTopic::InitDialogueItem(
         }
 
         if (BSFixedString_QLength(&outvoicefilename) != 0) {
-            char voicePath[260];
+            char ptemp[260];
             if (bUseSeparatePlayerAddressTitle_uValue_str) {
                 BGSVoiceType* voiceType = TESObjectREFR_GetVoiceType(apSpeaker);
                 const char* ext = TESResponse_sFileTypeGame_uValue_str;
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
                 BSsprintf_char_uint64(
-                    voicePath,
+                    ptemp,
                     260,
                     "Data\\Sound\\Voice\\Fallout4.esm\\%s\\%s.%s",
                     voiceType->GetFormEditorID(),
@@ -529,7 +529,7 @@ bool TESTopic::InitDialogueItem(
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
                 const char* sexTag = Actor_GetSex(player) == SEX_MALE ? "M" : "F";
                 BSsprintf_char_uint64(
-                    voicePath,
+                    ptemp,
                     260,
                     "Data\\Sound\\Voice\\Fallout4.esm\\%s\\%s_%s.%s",
                     voiceType->GetFormEditorID(),
@@ -537,14 +537,14 @@ bool TESTopic::InitDialogueItem(
                     sexTag,
                     ext);
             }
-            BSFixedString_operator_shl(&outvoicefilename, voicePath);
+            BSFixedString_operator_shl(&outvoicefilename, ptemp);
         }
 
         if (bAddPrefix) {
-            char displayPath[260];
+            char ptemp[260];
             const char* title = Actor_GetSex(pPlayer_2) == SEX_MALE ? sDefaultPlayerAddressDisplayMr_uValue_str : sDefaultPlayerAddressDisplayMiss_uValue_str;
-            BSsprintf_char_uint64(displayPath, 260, "%s %s", title, BSFixedStringCS_QString(&outdisplayname));
-            BSFixedStringCS_operator_shl(&outdisplayname, displayPath);
+            BSsprintf_char_uint64(ptemp, 260, "%s %s", title, BSFixedStringCS_QString(&outdisplayname));
+            BSFixedStringCS_operator_shl(&outdisplayname, ptemp);
         }
 
         void* mem = AllocateDialogueMemory(sizeof(DialogueResponse));
@@ -561,18 +561,18 @@ bool TESTopic::InitDialogueItem(
                 BSFixedString_operator_shl(&outvoicefilename, sDefaultPlayerAddressFileMiss_uValue_str);
             }
             if (BSFixedString_QLength(&outvoicefilename) != 0) {
-                char titlePath[260];
+                char ptemp[260];
                 BGSVoiceType* voiceType = TESObjectREFR_GetVoiceType(apSpeaker);
                 const char* ext = TESResponse_sFileTypeGame_uValue_str;
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
                 BSsprintf_char_uint64(
-                    titlePath,
+                    ptemp,
                     260,
                     "Data\\Sound\\Voice\\Fallout4.esm\\%s\\%s.%s",
                     voiceType->GetFormEditorID(),
                     voiceFile,
                     ext);
-                BSFixedString_operator_shl(&outvoicefilename, titlePath);
+                BSFixedString_operator_shl(&outvoicefilename, ptemp);
             }
 
             void* mem2 = operator_new(sizeof(DialogueResponse));
@@ -736,9 +736,9 @@ bool TESTopic::GetAllMatchingInfos(BSTArray<TESTopicInfo*, BSTArrayHeapAllocator
     abDispositionFailure = false;
     bool bResult = false;
     if (!static_cast<bool>((iFormFlags >> 5) & 1) && pInfoTree) {
-        const TESQuest* pQuest = pOwnerQuest;
-        ConditionCheckParams conditionParams(apSpeaker, apTarget, pQuest);
-        if (apSpeaker == TESObjectREFR_pPlayerRefr || pQuest->QConditions()->IsTrue(conditionParams))
+        const TESQuest* pquest = pOwnerQuest;
+        ConditionCheckParams conditionParams(apSpeaker, apTarget, pquest);
+        if (apSpeaker == TESObjectREFR_pPlayerRefr || pquest->QConditions()->IsTrue(conditionParams))
             bResult = GetAllMatchingInfosHelper(apAddToArray, abDispositionFailure, apSpeaker, apTarget, abIsConversation, apPreviousTopic, 0);
     }
     return bResult;
@@ -1098,15 +1098,15 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
                                  pTopicSubtypeData_0_eType[apPreviousTopic->m_Data.iSubtype].iType == 0)) {
                                 if (pInfo->GetInfoFlag(5))
                                     bDone = true;
-                                BSSimpleList<DialogueItem *> *pIter = apConversationList;
-                                while (pIter && !(!pIter->m_pkNext && !pIter->m_item) && bValid) {
-                                    DialogueItem *pItem = pIter->m_item;
+                                BSSimpleList<DialogueItem *> *pList = apConversationList;
+                                while (pList && !(!pList->m_pkNext && !pList->m_item) && bValid) {
+                                    DialogueItem *pItem = pList->m_item;
                                     if (pItem->pInfo == pInfo)
                                         bValid = false;
                                     else if (pItem->pQuest == apQuest && pItem->pTopic == this)
                                         bValid = false;
                                     else
-                                        pIter = pIter->m_pkNext;
+                                        pList = pList->m_pkNext;
                                 }
                             }
                             if (bValid) {

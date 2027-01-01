@@ -79,8 +79,8 @@ void WorkshopMenu::AddLoadTask(WorkshopLoadTaskArray& arLoadTaskA, TESForm* apFo
                                unsigned int auiPos, unsigned int auiAvailableCount, unsigned int auiUnadjustedColumn,
                                unsigned int auiUniqueIndex)
 {
-    TESBoundObject* bound = dynamic_cast<TESBoundObject*>(apForm);
-    if (!bound)
+    TESBoundObject* pobj = dynamic_cast<TESBoundObject*>(apForm);
+    if (!pobj)
         return;
 
     void* refrMemory = MemoryManager::Instance().Allocate(0x110, 0x10, true);
@@ -97,7 +97,7 @@ void WorkshopMenu::AddLoadTask(WorkshopLoadTaskArray& arLoadTaskA, TESForm* apFo
     if (taskMemory) {
         float scale = auiAvailableCount > 0 ? 0.0f : fWorkshopFadeOut3DAlpha_uValue_str;
         task = static_cast<nsInventory3DManager::NewInventoryMenuItemLoadTask*>(taskMemory);
-        nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(task, apForm, bound, ptempRef, auiUniqueIndex, scale, 1);
+        nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(task, apForm, pobj, ptempRef, auiUniqueIndex, scale, 1);
         task->pQueuedFileVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile;
         task->pPostFlushNotifyVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
     } else {

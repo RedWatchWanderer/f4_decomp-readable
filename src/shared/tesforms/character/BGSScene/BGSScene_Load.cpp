@@ -218,7 +218,7 @@ enum SceneChunk {
 // src: PC_PDB_2019 0x14058b160
 bool BGSScene::Load(TESFile *apFile) {
   unsigned uiid = 0;
-  bool bResult = true;
+  bool bsuccess = true;
   TESForm_LoadForm(this, apFile);
   TESForm_SetInitialized(this, false);
   BGSKeywordForm *pKeywordData = 0;
@@ -226,10 +226,10 @@ bool BGSScene::Load(TESFile *apFile) {
   if (pEntry)
     pKeywordData = pEntry->Value;
   do {
-    int chunk = TESFile_GetTESChunk(apFile);
-    if (!chunk)
+    int chunkid = TESFile_GetTESChunk(apFile);
+    if (!chunkid)
       break;
-    if (chunk == kKSIZ) {
+    if (chunkid == kKSIZ) {
       if (!pKeywordData) {
         void *mem = HeapAllocate(sizeof(BGSKeywordForm));
         pKeywordData = mem ? new (mem) BGSKeywordForm : 0;
@@ -243,7 +243,7 @@ bool BGSScene::Load(TESFile *apFile) {
       while (!BSTScatterTableKernel_SetAt_BGSScene_BGSKeywordForm_NoOpPreviousValueFunctor(&table, table.entries, hashValue, key, pKeywordData, handler))
         BSTScatterTableBase_Rehash_BGSScene_BGSKeywordForm(&table);
     }
-    switch (chunk) {
+    switch (chunkid) {
     case kEDID: {
       MemoryContext nameContext(98);
       MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
@@ -279,7 +279,7 @@ bool BGSScene::Load(TESFile *apFile) {
       unsigned short itype = 0;
       TESFile_GetChunkData_uint(apFile, &itype, 2);
       BGSSceneAction *pAction = BGSSceneAction_CreateAction(itype);
-      if (bResult && pAction->Load(apFile))
+      if (bsuccess && pAction->Load(apFile))
         BGSScene_AddAction(this, pAction);
       else
         delete pAction;
@@ -305,7 +305,7 @@ bool BGSScene::Load(TESFile *apFile) {
       MemoryContext phaseContext(107);
       void *mem = HeapAllocate(sizeof(BGSScenePhase));
       BGSScenePhase *pphase = mem ? new (mem) BGSScenePhase : 0;
-      if (bResult && BGSScenePhase_Load(pphase, apFile)) {
+      if (bsuccess && BGSScenePhase_Load(pphase, apFile)) {
         Append(PhasesA, pphase);
       } else if (pphase) {
         pphase->~BGSScenePhase();
@@ -353,7 +353,7 @@ bool BGSScene::Load(TESFile *apFile) {
       break;
     }
     case kNEXT:
-      bResult = true;
+      bsuccess = true;
       break;
     case kACTV: {
       float fvalue = 0.0f;
@@ -366,7 +366,7 @@ bool BGSScene::Load(TESFile *apFile) {
       BGSKeywordForm_Load(pKeywordData, apFile);
       break;
     }
-    bResult = TESFile_NextChunk(apFile);
-  } while (bResult);
-  return bResult;
+    bsuccess = TESFile_NextChunk(apFile);
+  } while (bsuccess);
+  return bsuccess;
 }

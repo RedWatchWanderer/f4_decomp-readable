@@ -160,8 +160,8 @@ static inline void Assign(NiPoint3 &arOut, SimdPoint a)
 bool GetSpecialCoordinate(const TESObjectREFR &arRefr, const BSFixedString &arString, NiPoint3 &arCoordinate, float *apZRotation)
 {
     ParentPtr ppoint;
-    bool bResult = GetSpecialSnapPoint(arRefr, arString, ppoint);
-    if (bResult && ppoint) {
+    bool found = GetSpecialSnapPoint(arRefr, arString, ppoint);
+    if (found && ppoint) {
         NiTransform krefrTransform;
         TESObjectREFR_GetTransform(&arRefr, krefrTransform);
         Assign(arCoordinate, krefrTransform * ppoint->kTranslation);
@@ -172,5 +172,5 @@ bool GetSpecialCoordinate(const TESObjectREFR &arRefr, const BSFixedString &arSt
             NiMatrix3_ToEulerAnglesZXY(&rot, *apZRotation, rx, ry);
         }
     }
-    return bResult;
+    return found;
 }

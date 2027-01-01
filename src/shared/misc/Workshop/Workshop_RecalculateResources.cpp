@@ -171,7 +171,7 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
 
     ActorValueInfo* pInfo0 = CastInfo(Workshop_WorkshopMissingFoodAVObject_pForm, 0x62);
     ActorValueInfo* pInfo1 = CastInfo(Workshop_WorkshopMissingWaterAVObject_pForm, 0x62);
-    ActorValueInfo* pInfo2 = CastInfo(Workshop_WorkshopMissingSafetyAVObject_pForm, 0x62);
+    ActorValueInfo* pmissingSafetyAV = CastInfo(Workshop_WorkshopMissingSafetyAVObject_pForm, 0x62);
     ActorValueInfo* ppopulationAV = CastInfo(WorkshopPopulation_DO_pForm, 0x62);
     ActorValueInfo* ppopulationNoBedAV = CastInfo(WorkshopPopulationNoBed_DO_pForm, 0x62);
     ActorValueInfo* pfoodKeyword = CastInfo(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->pKeyword, 4);
@@ -232,12 +232,12 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
     }
 
     ActorValueInfo* pAV2 = BSTSingletonImplicit_ActorValue_QInstance()->pRESOURCE_SAFETY;
-    float third = arWorkshop.GetActorValue(*pAV2);
-    acc = acc - third;
-    if (pInfo2) {
+    float safetyProduction = arWorkshop.GetActorValue(*pAV2);
+    acc = acc - safetyProduction;
+    if (pmissingSafetyAV) {
         float clamped = zero;
         if (acc >= zero) clamped = acc;
-        arWorkshop.SetActorValue(*pInfo2, clamped);
+        arWorkshop.SetActorValue(*pmissingSafetyAV, clamped);
     }
 }
 

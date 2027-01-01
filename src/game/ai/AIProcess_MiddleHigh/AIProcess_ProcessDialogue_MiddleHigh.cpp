@@ -98,12 +98,12 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
     }
     else
     {
-        DialoguePackage* pPackage = static_cast<DialoguePackage*>(AIProcess_GetPackageThatIsRunning_2(this));
-        if (pPackage != nullptr)
+        DialoguePackage* pdpack = static_cast<DialoguePackage*>(AIProcess_GetPackageThatIsRunning_2(this));
+        if (pdpack != nullptr)
         {
             BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hTargetOfConversation;
             BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* pTargetOfConversation =
-                DialoguePackage_GetTargetOfConversation(pPackage, &hTargetOfConversation);
+                DialoguePackage_GetTargetOfConversation(pdpack, &hTargetOfConversation);
 
             BSPointerHandleSmartPointer<Actor> sptargettalker;
             sptargettalker.m_pObject = nullptr;
@@ -111,7 +111,7 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
 
             BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hStartedConversation;
             BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* pStartedConversation =
-                DialoguePackage_GetActorStartedConversation(pPackage, &hStartedConversation);
+                DialoguePackage_GetActorStartedConversation(pdpack, &hStartedConversation);
 
             BSPointerHandleSmartPointer<Actor> spstartedconversation;
             spstartedconversation.m_pObject = nullptr;
@@ -121,8 +121,8 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
             Actor* pTalker = sptargettalker.m_pObject;
             if (pStarted != nullptr && pTalker != nullptr)
             {
-                float fRadius = TESPackage_GetPackageRadiusActorToRefTarget(pPackage, pStarted, false);
-                BGSScene* pScene = (*reinterpret_cast<const ActorVtbl* const*>(apActor))->GetCurrentScene(apActor);
+                float fRadius = TESPackage_GetPackageRadiusActorToRefTarget(pdpack, pStarted, false);
+                BGSScene* pscene = (*reinterpret_cast<const ActorVtbl* const*>(apActor))->GetCurrentScene(apActor);
                 AIProcess* pStartedProcess = pStarted->pCurrentProcess;
                 if (pStartedProcess != nullptr)
                 {
@@ -138,24 +138,24 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
 
                         if (pcurrent != nullptr && pcurrent->PackData.cPackType != PTYPE_IN_GAME_DIALOGUE)
                         {
-                            if (pScene != nullptr)
+                            if (pscene != nullptr)
                             {
-                                unsigned int uiFlags = pScene->uiFlags;
+                                unsigned int uiFlags = pscene->uiFlags;
                                 if (TestFlag<5>(uiFlags) && TestFlag<2>(uiFlags))
-                                    pScene->uiFlags = uiFlags | 0x100000;
+                                    pscene->uiFlags = uiFlags | 0x100000;
                             }
                             (*reinterpret_cast<const ActorVtbl* const*>(apActor))->EndDialogue(apActor);
                         }
-                        else if (pScene != nullptr && TestFlag<2>(pScene->uiFlags))
+                        else if (pscene != nullptr && TestFlag<2>(pscene->uiFlags))
                         {
                             float fSandboxRange = fSandBoxExtraDialogueRange_uValue_str;
                             if (!(TESObjectREFR_GetDistanceSqFromReference(pStarted, pTalker, false, false, true) > fRadius * fRadius + fSandboxRange))
                             {
-                                pScene->uiFlags &= ~4;
+                                pscene->uiFlags &= ~4;
                             }
                             else if (Actor_DidPathingFail(pStarted))
                             {
-                                pScene->uiFlags |= 0x100000;
+                                pscene->uiFlags |= 0x100000;
                                 (*reinterpret_cast<const ActorVtbl* const*>(apActor))->EndDialogue(apActor);
                             }
                         }

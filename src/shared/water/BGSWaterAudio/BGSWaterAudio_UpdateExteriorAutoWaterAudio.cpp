@@ -132,20 +132,20 @@ extern float fWaterAudioFadeInSeconds_uValue_str;
 void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
 {
     MemoryContext context(0x2f);
-    TESWorldSpace* world = tes_2->GetWorldSpace();
-    if (!bExtWaterAudEnabled || tes_2->pInteriorCell || !world) {
+    TESWorldSpace* pworld = tes_2->GetWorldSpace();
+    if (!bExtWaterAudEnabled || tes_2->pInteriorCell || !pworld) {
         EndSoundsIfPlaying();
         return;
     }
 
     const NiPoint3& listener = BSAudioManager_GetListenerPosition(&BSAudioManager_QInstance());
-    TESObjectCELL* pcurrentCell = world->GetCellFromWorldCoord(listener);
+    TESObjectCELL* pcurrentCell = pworld->GetCellFromWorldCoord(listener);
     TESWaterForm* water = pcurrentCell ? pcurrentCell->GetWaterType() : nullptr;
-    BGSSoundDescriptorForm* sound = water ? water->GetWaterSound() : nullptr;
-    if (!sound)
+    BGSSoundDescriptorForm* pautoWaterSound = water ? water->GetWaterSound() : nullptr;
+    if (!pautoWaterSound)
         return;
 
-    float radius = sound->GetMaxAudibleDistance();
+    float radius = pautoWaterSound->GetMaxAudibleDistance();
     float diameter = radius * 2.0f;
     float step = diameter / (uiWaterAudioAxisSamplePoints_uValue_str - 1);
     bool directional = water->GetSoundDirectional();
@@ -159,7 +159,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
         samplePoint.z = FLT_MAX;
         waterLocation = NiPoint3::ZERO;
         if (!pcurrentCell->IsPointInCellExterior(samplePoint))
-            pcurrentCell = world->GetCellFromWorldCoord(samplePoint);
+            pcurrentCell = pworld->GetCellFromWorldCoord(samplePoint);
 
         if (pcurrentCell && pcurrentCell->TestFlag(1)) {
             TESObjectLAND* pland = pcurrentCell->GetLand();
@@ -169,9 +169,9 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
                 samplePoint.z <= pcurrentCell->GetExteriorWaterHeight())
                 WaterPointsA.Add(samplePoint);
 
-            if (pLastAutowaterSound != sound) {
+            if (pLastAutowaterSound != pautoWaterSound) {
                 EndSoundsIfPlaying();
-                pLastAutowaterSound = sound;
+                pLastAutowaterSound = pautoWaterSound;
             }
         }
 
@@ -192,7 +192,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
             BSSoundHandle& ambient = hAWSound2D;
             if (!static_cast<uint8_t>(BSSoundHandle_IsValid(&direct)) && directional) {
                 float distance = BSAudioManager_QInstance().GetListenerDistance(waterLocation);
-                BSAudioManager_QInstance().GetSoundHandle(direct, sound->descriptor, distance, 1, nullptr);
+                BSAudioManager_QInstance().GetSoundHandle(direct, pautoWaterSound->descriptor, distance, 1, nullptr);
             } else {
                 waterLocation += LastPosition;
                 waterLocation *= 0.5f;
@@ -200,7 +200,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
 
             if (!static_cast<uint8_t>(BSSoundHandle_IsValid(&ambient))) {
                 float distance = BSAudioManager_QInstance().GetListenerDistance(waterLocation);
-                BSAudioManager_QInstance().GetSoundHandle(ambient, sound->descriptor, distance, 6, nullptr);
+                BSAudioManager_QInstance().GetSoundHandle(ambient, pautoWaterSound->descriptor, distance, 6, nullptr);
                 if (directional)
                     ambient.SetStaticAttenuation(uiWaterAudioAmbientAttenuation_uValue_str);
             }

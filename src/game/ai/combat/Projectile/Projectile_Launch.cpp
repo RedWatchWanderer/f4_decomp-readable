@@ -351,8 +351,8 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
         bool player = arData.pShooter && arData.pShooter == TESObjectREFR_pPlayerRefr;
         if (arData.pShooter && player)
             spProjectile->SetFlag(0x200000, arData.bAutoAim);
-        Actor *shooterActor = arData.pShooter ? AsActor(arData.pShooter) : 0;
-        AIProcess *pshooterProcess = shooterActor ? shooterActor->pCurrentProcess : 0;
+        Actor *pshooterActor = arData.pShooter ? AsActor(arData.pShooter) : 0;
+        AIProcess *pshooterProcess = pshooterActor ? pshooterActor->pCurrentProcess : 0;
         if (arData.bTracer) {
             spProjectile->uiFlags |= 0x10;
         } else if (pshooterProcess) {
@@ -371,14 +371,14 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
         if (arData.pHomingTarget)
             spProjectile->hDesiredTarget = GetHandle(arData.pHomingTarget);
         if (binitialize) {
-            Actor *actor = 0;
+            Actor *pactor = 0;
             if (arData.pShooter) {
-                actor = AsActor(arData.pShooter);
+                pactor = AsActor(arData.pShooter);
                 ActorCause *cause =
                     ReferenceMethods(arData.pShooter).getActorCause(arData.pShooter);
-                if (!cause && actor) {
+                if (!cause && pactor) {
                     void *storage = operator_new(0x18);
-                    cause = storage ? ActorCause_ctor_Actor(storage, actor) : 0;
+                    cause = storage ? ActorCause_ctor_Actor(storage, pactor) : 0;
                 }
                 if (cause)
                     ReferenceMethods(spProjectile).setActorCause(spProjectile, cause);
@@ -394,7 +394,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
                     TESObjectWEAP_IsVariablePowerWeapon(weapon.pObject, weapon.spInstanceData)) {
                     EquippedWeapon equippedWeap;
                     float power = AIProcess_GetEquippedWeapon(pshooterProcess, arData.EquipIndex, equippedWeap)
-                                      ? CombatFormulas_CalcWeaponPower(equippedWeap, *actor, true)
+                                      ? CombatFormulas_CalcWeaponPower(equippedWeap, *pactor, true)
                                       : 1.0f;
                     float minPower = weapon.spInstanceData ? weapon.spInstanceData->minPowerPerShot
                                                          : weapon.pObject->minPowerPerShot;
@@ -415,19 +415,19 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             spProjectile->fScale = arData.fScale;
             if (arData.pSpell) {
                 spProjectile->fPower *= arData.fPower;
-                if (actor)
-                    spProjectile->SetFlag(0x10000000, Actor_GetIsDualCasting(actor));
+                if (pactor)
+                    spProjectile->SetFlag(0x10000000, Actor_GetIsDualCasting(pactor));
             }
             if (spProjectile->pAVEffect && arData.iArea > 0)
                 spProjectile->pExplosion = spProjectile->pAVEffect->pExplosion;
             else
                 spProjectile->pExplosion = arData.pProjectileBase->Data_pExplosionType;
-            if (actor) {
+            if (pactor) {
                 const TESObjectWEAP *weapon = arData.FromWeapon.pObject;
                 if (weapon && (weapon->type == 7 || weapon->type == 9) &&
-                    weapon->TestFlag(arData.FromWeapon.spInstanceData, 3) && actor->pCurrentProcess)
+                    weapon->TestFlag(arData.FromWeapon.spInstanceData, 3) && pactor->pCurrentProcess)
                     spProjectile->fPower *= static_cast<float>(
-                        AIProcess_GetCurrentAmmoCount(actor->pCurrentProcess, arData.EquipIndex));
+                        AIProcess_GetCurrentAmmoCount(pactor->pCurrentProcess, arData.EquipIndex));
             }
             if (!arData.bDeferInitialization)
                 Projectile_Initialize(spProjectile);

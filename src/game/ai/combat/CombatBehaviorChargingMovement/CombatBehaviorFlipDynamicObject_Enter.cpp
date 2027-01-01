@@ -1261,7 +1261,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
 
     GetContext()->bKeepTryingToFlipThrow = true;
 
-    const NiPoint3& rTargetLocation = ptarget->data_Location;
+    const NiPoint3& targetLoc = ptarget->data_Location;
     NiAVObject* const pav = pRefToFlip->Get3D();
     bhkNPCollisionObject* const pcol =
         pav != 0 ? bhkUtilFunctions::FindFirstCollisionObject(pav) : 0;
@@ -1347,7 +1347,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
         NiPoint3A yDir(yAxis.x, yAxis.y, 0.0f);
         const NiPoint3A zOffset(0.0f, 0.0f, zAxis.z);
 
-        const float fActorWidth = Actor_GetWidth(pattacker);
+        const float fattackerWidth = Actor_GetWidth(pattacker);
         const float fGoalRangeSq = fCombatChargingFlipThrowRadiusPadding_uValue_str * fCombatChargingFlipThrowRadiusPadding_uValue_str;
 
         NiPoint3A xOffset;
@@ -1356,9 +1356,9 @@ void CombatBehaviorFlipDynamicObject::Enter()
         yOffset = yDir;
         xOffset = xOffset.UnitVector();
         yOffset = yOffset.UnitVector();
-        xOffset *= fActorWidth;
+        xOffset *= fattackerWidth;
         xDir += xOffset;
-        yOffset *= fActorWidth;
+        yOffset *= fattackerWidth;
         yDir += yOffset;
         const NiPoint3A centerBottom = worldCenter - zOffset;
         NiPoint3A worldspaceEdgeCenters[4];
@@ -1367,7 +1367,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
         worldspaceEdgeCenters[2] = centerBottom + yDir;
         worldspaceEdgeCenters[3] = centerBottom - yDir;
 
-        const NiPoint3A targetLocation(rTargetLocation);
+        const NiPoint3A targetLocation(targetLoc);
         NiPoint3A FromTargetToCenter = centerBottom - targetLocation;
         // The navmesh is searched this far above the point.
         const float fMaxZ = 64.0f;
@@ -1409,7 +1409,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
                                       fGoalRadius,
                                       kFlags);
                     NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, pPath);
-                    spPath->GetRequest()->kGoal.SetPointToFace(rTargetLocation,
+                    spPath->GetRequest()->kGoal.SetPointToFace(targetLoc,
                                                                     DEG_1_CombatBehaviorChargingMovement * fCombatAngleTolerance_uValue_str);
                     spPath->Start();
                     spAimController = new CombatDisableAimController(

@@ -109,7 +109,7 @@ void getCollisionShapeGeometry(const hknpShape &s, const hkTransformf &trans, fl
   Timer<timer::CPU> t("NVFlex::getCollisionShapeGeometry");
 
   unsigned bodyIndex = objectInfo.s0 + objectInfo.ns;
-  unsigned geometryIndex = objectInfo.g0 + objectInfo.ng;
+  unsigned gi = objectInfo.g0 + objectInfo.ng;
 
   if (!bodyIsInCache) {
     Add(aabbMins);
@@ -119,7 +119,7 @@ void getCollisionShapeGeometry(const hknpShape &s, const hkTransformf &trans, fl
     Add(rotations);
     Add(prevPositions);
     Add(prevRotations);
-    At(offsets, bodyIndex) = geometryIndex;
+    At(offsets, bodyIndex) = gi;
   }
 
   hkAabb aabb;

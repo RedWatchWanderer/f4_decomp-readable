@@ -131,12 +131,12 @@ void GameScript_LogAliasError(BGSRefCollectionAlias* alias, const char* message,
 ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_t auiStackID, BGSRefCollectionAlias* alias, int32_t arg1)
 {
     ObjectRef* result = 0;
-    void* collection = alias->pOwningQuest;
-    if (collection != 0) {
-        uint32_t uicount = TESQuest_GetRefCollectionCount(collection, alias);
+    void* pquest = alias->pOwningQuest;
+    if (pquest != 0) {
+        uint32_t uicount = TESQuest_GetRefCollectionCount(pquest, alias);
         if ((uint32_t)arg1 < uicount) {
             ObjectRef* object = 0;
-            TESQuest_GetAtRefCollection(collection, alias, arg1, &object);
+            TESQuest_GetAtRefCollection(pquest, alias, arg1, &object);
             ObjectRef* found = object;
             if (found != 0) {
                 NiRefObject* base = &found->refBase;
@@ -888,9 +888,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument);
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument);
+    void* self = BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
@@ -929,9 +929,9 @@ typedef void (*NativeFunction)(void* vm, uint32_t stackID, void* argument, void*
 bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apVM, uint32_t auiStackID, PapyrusVariable* arRetValue)
 {
     bool succeeded = true;
-    void* argument = BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(arSelf, apVM);
-    if (argument)
-        apStub(apVM, auiStackID, argument, p1);
+    void* self = BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self, p1);
     else
         succeeded = false;
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {

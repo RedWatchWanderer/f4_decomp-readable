@@ -678,8 +678,8 @@ extern "C" void EquippedWeaponData_SetupFireSounds(
     TESObjectWEAP_CollectSoundKeywords(arWeapon->pObject, &keywordA, arWeapon->spInstanceData);
 
     if ((unsigned __int64)arFiringActor == TESObjectREFR_pPlayerRefr) {
-        BGSKeyword* pKeyword = BGSAudio_QPlayerSoundKeyword();
-        if (pKeyword != nullptr) {
+        BGSKeyword* pplayerKeyword = BGSAudio_QPlayerSoundKeyword();
+        if (pplayerKeyword != nullptr) {
             BSScrapAllocatorFunctor functor(&keywordA.allocator);
             uint32_t capacity = keywordA.allocator.uiAllocSize;
             uint32_t index = keywordA.base.AddUninitialized(
@@ -689,7 +689,7 @@ extern "C" void EquippedWeaponData_SetupFireSounds(
                 BGSKeyword** pSlot =
                     (BGSKeyword**)keywordA.allocator.pBuffer + index;
                 if (pSlot != nullptr) {
-                    *pSlot = pKeyword;
+                    *pSlot = pplayerKeyword;
                 }
             }
         }
@@ -957,19 +957,19 @@ void EquippedWeaponData::PlayFireSounds(const Actor& arFiringActor, const BGSObj
         psoundNode = arFiringActor.Get3D();
     }
 
-    float listenerDistance;
+    float fdist;
     if (!arFiringActor.IsPlayerRef() && psoundNode) {
-        listenerDistance = BSAudioManager_QInstance()->GetListenerDistance(psoundNode->GetWorldTranslate());
+        fdist = BSAudioManager_QInstance()->GetListenerDistance(psoundNode->GetWorldTranslate());
     } else {
-        listenerDistance = 0.0f;
+        fdist = 0.0f;
     }
 
     if (BGSSoundDescriptorForm_GetIsLoop(pattackDesc)) {
         if (!BSSoundHandle_IsValid(&hAttackSound)) {
-            RefreshAttackHandle(*pattackDesc, listenerDistance, psoundNode, arWeapon);
+            RefreshAttackHandle(*pattackDesc, fdist, psoundNode, arWeapon);
         }
         if (!baltSound && !BSSoundHandle_IsValid(&hReverbSound)) {
-            RefreshReverbHandle(listenerDistance, psoundNode, arWeapon);
+            RefreshReverbHandle(fdist, psoundNode, arWeapon);
         }
         if (!hAttackSound.IsPlaying()) {
             PlayAttackHandle();
@@ -980,9 +980,9 @@ void EquippedWeaponData::PlayFireSounds(const Actor& arFiringActor, const BGSObj
             PlayReverbHandle();
         }
     } else {
-        RefreshAttackHandle(*pattackDesc, listenerDistance, psoundNode, arWeapon);
+        RefreshAttackHandle(*pattackDesc, fdist, psoundNode, arWeapon);
         if (!baltSound) {
-            RefreshReverbHandle(listenerDistance, psoundNode, arWeapon);
+            RefreshReverbHandle(fdist, psoundNode, arWeapon);
         }
         PlayAttackHandle();
         if (baltSound) {
@@ -1559,13 +1559,13 @@ bool AIProcess::SetTargetForPackage(Actor* apActor)
 	if (pMiddleHigh)
 	{
 		ClearTarget();
-		TESPackage* currentPackage = AIProcess_GetPackageThatIsRunning_2(this);
-		if (currentPackage && (currentPackage->pPackTarg || currentPackage->PackData_cPackType == 12 || currentPackage->PackData_cPackType == 13))
+		TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
+		if (pPack && (pPack->pPackTarg || pPack->PackData_cPackType == 12 || pPack->PackData_cPackType == 13))
 		{
 			BSPointerHandle<TESObjectREFR> handle;
 			NiPointer<TESObjectREFR> sptarget;
 			BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(handle, sptarget);
-			GetTargetForPackage(apActor, currentPackage, sptarget);
+			GetTargetForPackage(apActor, pPack, sptarget);
 			TESObjectREFR* ref = sptarget.get();
 			SetTarget(apActor, BSPointerHandleManagerInterface<TESObjectREFR>::GetHandle(ref));
 			bool result;
@@ -2150,14 +2150,14 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
     if (pMiddleHigh != 0 && pMiddleHigh->pListItemstoEquipUnequip != 0)
     {
         MiddleHighProcessData* value = pMiddleHigh;
-        Object3* cur = (Object3*)value->pListItemstoEquipUnequip;
-        while (cur != 0)
+        Object3* pitem = (Object3*)value->pListItemstoEquipUnequip;
+        while (pitem != 0)
         {
-            value->pListItemstoEquipUnequip = cur->m0;
-            if (cur->m38 != 0)
+            value->pListItemstoEquipUnequip = pitem->m0;
+            if (pitem->m38 != 0)
             {
-                BGSObjectInstance_ctor_TESForm(&tmp, cur->m8, 0);
-                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, &tmp, cur->m10, cur->m14, cur->m18, 0, cur->m29, cur->m2a, cur->m2b, cur->m2c);
+                BGSObjectInstance_ctor_TESForm(&tmp, pitem->m8, 0);
+                ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, &tmp, pitem->m10, pitem->m14, pitem->m18, 0, pitem->m29, pitem->m2a, pitem->m2b, pitem->m2c);
                 if (tmp.spInstanceData != 0)
                 {
                     TBO_InstanceData* value5 = tmp.spInstanceData;
@@ -2167,10 +2167,10 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                         value5->vf0(1);
                     }
                 }
-                if (cur->m30 != 0)
+                if (pitem->m30 != 0)
                 {
-                    IOTask* value7 = cur->m30;
-                    if (_InterlockedDecrement((long*)&cur->m30->iRefCount) == 0)
+                    IOTask* value7 = pitem->m30;
+                    if (_InterlockedDecrement((long*)&pitem->m30->iRefCount) == 0)
                     {
                         value7->vf0(1);
                     }
@@ -2179,9 +2179,9 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, cur, 0);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pitem, 0);
             }
-            cur = (Object3*)value->pListItemstoEquipUnequip;
+            pitem = (Object3*)value->pListItemstoEquipUnequip;
         }
     }
 }
@@ -2253,14 +2253,14 @@ void AIProcess::AIProcess_AddQueuedItem(Actor* apActor, bool abEquip, TESForm* a
         SavedContext saved = { etMemContextS };
         etMemContextS = 0x6e;
         QueuedItem** link = reinterpret_cast<QueuedItem**>(reinterpret_cast<uint8_t*>(pMiddleHigh) + 0x220);
-        bool found = false;
-        QueuedItem* node = *link;
-        while (node && !found) {
-            found = node->bEquip == abEquip && node->pObject == apObject && arParams.uiStackID == node->EquipParams.uiStackID && arParams.pEquipSlot == node->EquipParams.pEquipSlot;
-            link = &node->pNext;
-            node = *link;
+        bool bfound = false;
+        QueuedItem* pitem = *link;
+        while (pitem && !bfound) {
+            bfound = pitem->bEquip == abEquip && pitem->pObject == apObject && arParams.uiStackID == pitem->EquipParams.uiStackID && arParams.pEquipSlot == pitem->EquipParams.pEquipSlot;
+            link = &pitem->pNext;
+            pitem = *link;
         }
-        if (!found) {
+        if (!bfound) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(QueuedItem), 0, false);
@@ -2331,24 +2331,24 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
     if (pMiddleHigh != 0)
     {
         Object3* list = (Object3*)&pMiddleHigh->pListItemstoEquipUnequip;
-        Object4* cur = (Object4*)list->m0;
+        Object4* pitem = (Object4*)list->m0;
         bool found = false;
-        while (cur != 0)
+        while (pitem != 0)
         {
             if (found)
             {
                 break;
             }
-            if (cur->m8 == apObject && auiStackIndex == cur->m10)
+            if (pitem->m8 == apObject && auiStackIndex == pitem->m10)
             {
-                IOTask* task = cur->m30;
+                IOTask* task = pitem->m30;
                 found = true;
                 if (task != 0)
                 {
                     IOManager_TryCancelTask(pIOManager_2, task, 0);
                 }
-                list->m0 = cur->m0;
-                IOTask* task2 = cur->m30;
+                list->m0 = pitem->m0;
+                IOTask* task2 = pitem->m30;
                 if (task2 != 0)
                 {
                     long count0 = _InterlockedDecrement(&task2->iRefCount);
@@ -2361,14 +2361,14 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, cur, 0);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pitem, 0);
             }
             else
             {
                 found = false;
-                list = (Object3*)cur;
+                list = (Object3*)pitem;
             }
-            cur = (Object4*)list->m0;
+            pitem = (Object4*)list->m0;
         }
     }
 }
@@ -4577,7 +4577,7 @@ void AIProcess::ForceWeaponDrawnSheathed(BSTSmartPointer_BipedAnim* aspBiped, Ac
     void* weaponBoneName;
     NiAVObject* weaponNode;
     BipedAnim* rootNode;
-    NiAVObject* result2;
+    NiAVObject* pobj;
     bool value;
 
     if (pMiddleHigh != 0)
@@ -4607,8 +4607,8 @@ void AIProcess::ForceWeaponDrawnSheathed(BSTSmartPointer_BipedAnim* aspBiped, Ac
         }
         if (weaponNode != 0 && rootNode != 0)
         {
-            result2 = BSUtilities_GetObjectByName(rootNode, FixedStrings_strNifRound, 1, true);
-            if (result2 != 0)
+            pobj = BSUtilities_GetObjectByName(rootNode, FixedStrings_strNifRound, 1, true);
+            if (pobj != 0)
             {
                 if (AIProcess_GetCurrentAmmo(this, weaponEquipIndex) == 0 || AIProcess_GetCurrentAmmoCount(this, weaponEquipIndex) == 0)
                 {
@@ -4618,12 +4618,12 @@ void AIProcess::ForceWeaponDrawnSheathed(BSTSmartPointer_BipedAnim* aspBiped, Ac
                 {
                     value = false;
                 }
-                result2->SetAppCulled(value);
+                pobj->SetAppCulled(value);
             }
-            result2 = BSUtilities_GetObjectByName(rootNode, FixedStrings_strLightOn, 1, true);
-            if (result2 != 0)
+            pobj = BSUtilities_GetObjectByName(rootNode, FixedStrings_strLightOn, 1, true);
+            if (pobj != 0)
             {
-                result2->SetAppCulled(1);
+                pobj->SetAppCulled(1);
             }
         }
     }
@@ -8731,20 +8731,20 @@ void AIProcess::AIProcess_ClearCurrentDataforProcess(Actor* apActor)
         data->unk49C = 0;
         BSSimpleList_ObjectstoAcquire_ptr* list = &ObjectList.head;
         while (list->m_pkNext || list->m_item) {
-            ObjectstoAcquire* entry = list->m_item;
-            if (entry) {
-                ExtraDataList* shared = entry->spExtra;
+            ObjectstoAcquire* pobj = list->m_item;
+            if (pobj) {
+                ExtraDataList* shared = pobj->spExtra;
                 if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
                     shared->ExtraDataList_dtor();
                     HeapFree(shared);
                 }
-                HeapFree(entry);
+                HeapFree(pobj);
                 BSSimpleList_ObjectstoAcquire_ptr* first = list->m_pkNext;
                 if (first || list->m_item) {
                     BSSimpleList_ObjectstoAcquire_ptr* node = &ObjectList.head;
                     BSSimpleList_ObjectstoAcquire_ptr* prev = &ObjectList.head;
                     while (node) {
-                        if (node->m_item == entry) {
+                        if (node->m_item == pobj) {
                             if (node == list) {
                                 if (first) {
                                     list->m_pkNext = first->m_pkNext;
@@ -8823,20 +8823,20 @@ void AIProcess::AIProcess_ClearCurrentDataforProcess(Actor* apActor)
         }
         BSSimpleList_ObjectstoAcquire_ptr* list = &ObjectList.head;
         while (list->m_pkNext || list->m_item) {
-            ObjectstoAcquire* entry = list->m_item;
-            if (entry) {
-                ExtraDataList* shared = entry->spExtra;
+            ObjectstoAcquire* pobj = list->m_item;
+            if (pobj) {
+                ExtraDataList* shared = pobj->spExtra;
                 if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
                     shared->ExtraDataList_dtor();
                     HeapFree(shared);
                 }
-                HeapFree(entry);
+                HeapFree(pobj);
                 BSSimpleList_ObjectstoAcquire_ptr* first = list->m_pkNext;
                 if (first || list->m_item) {
                     BSSimpleList_ObjectstoAcquire_ptr* node = &ObjectList.head;
                     BSSimpleList_ObjectstoAcquire_ptr* prev = &ObjectList.head;
                     while (node) {
-                        if (node->m_item == entry) {
+                        if (node->m_item == pobj) {
                             if (node == list) {
                                 if (first) {
                                     list->m_pkNext = first->m_pkNext;
@@ -9727,7 +9727,7 @@ public:
 
 bool AIProcess::ShouldCheckFlare(ActiveEffectList* apList, MagicSystem::FlareType aeFlareType)
 {
-    bool bResult = false;
+    bool bresult = false;
     if (pMiddleHigh)
     {
         unsigned int uiFlags = pMiddleHigh->uiFlareFlags;
@@ -9740,9 +9740,9 @@ bool AIProcess::ShouldCheckFlare(ActiveEffectList* apList, MagicSystem::FlareTyp
             pMiddleHigh->bRefreshFlareFlags = false;
         }
         pMiddleHigh->uiFlareFlags = uiFlags;
-        bResult = (aeFlareType & uiFlags) > 0;
+        bresult = (aeFlareType & uiFlags) > 0;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_AIProcess_ShouldCheckFlare
 
@@ -10411,11 +10411,11 @@ void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
     float first = param->obj58.vtbl->func8(&param->obj58, rbx);
     float second = param->obj58.vtbl->func10(&param->obj58, rdi);
 
-    bool above = second > first;
+    bool bhealthDamaged = second > first;
 
     FlagObject* flagObj = self->pCachedValues;
     if (flagObj != 0) {
-        if (above) {
+        if (bhealthDamaged) {
             flagObj->iFlags |= 0x200000;
         } else {
             flagObj->iFlags &= ~0x200000u;
@@ -13109,8 +13109,8 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             pController->SetBumperEnabled(btemp);
 
             if (pactor) {
-                int knock = pactor->state.DoGetSitSleepState();
-                if (knock == 3 || knock == 7) {
+                int uisitState = pactor->state.DoGetSitSleepState();
+                if (uisitState == 3 || uisitState == 7) {
                     pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pactor)->DoesFloat() ? 6 : 0));
                     pController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
                     pController->hkSupportNorm.m_quad = xmm_000000003f8000000000000000000000;
@@ -13372,15 +13372,15 @@ void AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh(Actor& arActor
     arActor.uiFlags &= ~1u;
     Actor_EndInterruptPackage(&arActor, false);
 
-    AIProcess* pCurrentProcess = arActor.pCurrentProcess;
-    if (pCurrentProcess != nullptr)
+    AIProcess* pproc = arActor.pCurrentProcess;
+    if (pproc != nullptr)
     {
         TESPackage_InitializeChosenPackage(&arPackage, &arActor);
         AIProcess_StartNewPackage(this, &arActor, &arPackage);
         AIProcess_SetCurrentPackage(this, &arPackage, &arActor);
         if (arPackage.PackData.cPackType == 18)
         {
-            BGSPackageData* pData = pCurrentProcess->CurrentPackage_pData;
+            BGSPackageData* pData = pproc->CurrentPackage_pData;
             if (pData != nullptr)
             {
                 BSPointerHandle htarget;
@@ -13528,14 +13528,14 @@ void AIProcess::SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREF
     if (pMiddleHigh) {
         Actor *pFurnitureActor = apFurniture ? AsActor(apFurniture) : 0;
         bool bisMount = pFurnitureActor ? pFurnitureActor->GetFlag(1) : false;
-        NiAVObject *p3D = TESObjectREFR_Get3D(&arActor);
+        NiAVObject *pav = TESObjectREFR_Get3D(&arActor);
         if (bisMount || ShouldDisableCharController(apFurniture, aiFurnitureID)) {
             bhkWorld *pw = arActor.pParentCell ? TESObjectCELL_GetbhkWorld(arActor.pParentCell) : 0;
-            unsigned int uiGroup = arActor.GetCollisionFilter().GetSystemGroup();
+            unsigned int igroup = arActor.GetCollisionFilter().GetSystemGroup();
             if (bisMount)
-                uiGroup = AsActor(apFurniture)->GetCollisionFilter().GetSystemGroup();
-            if (p3D)
-                BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier->SetRagdollInFurnitureForScene(*p3D, true);
+                igroup = AsActor(apFurniture)->GetCollisionFilter().GetSystemGroup();
+            if (pav)
+                BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier->SetRagdollInFurnitureForScene(*pav, true);
             RagdollSystemUtils::SetPhysicsWorldFunctor setWorldFunc;
             setWorldFunc.pWorld = 0;
             setWorldFunc.bSuccess = false;
@@ -13544,7 +13544,7 @@ void AIProcess::SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREF
                 if (arActor.animHolder.GetAnimationGraphManager(spManager))
                     spManager->ForEachAnimationGraph(setWorldFunc);
             }
-            TaskQueueInterface_pInstance->QueueHavokMotionChange(p3D, hknpMotionPropertiesId::KEYFRAMED, false);
+            TaskQueueInterface_pInstance->QueueHavokMotionChange(pav, hknpMotionPropertiesId::KEYFRAMED, false);
             bhkNPCollisionObject *pColObj = pMiddleHigh ? pMiddleHigh->spCharController : 0;
             if (pColObj) {
                 CFilter filter = pColObj->GetCollisionFilterInfo();
@@ -13552,8 +13552,8 @@ void AIProcess::SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREF
                     filter.uiFilter |= 0x8000;
                 TaskQueueInterface_pInstance->QueueHavokCollisionFilterChange(pColObj, filter.uiFilter);
             }
-            TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, L_BIPED_NO_CC, uiGroup);
-            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pw, 0, P_WEAPON);
+            TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(pav, L_BIPED_NO_CC, igroup);
+            TaskQueueInterface_pInstance->QueueHavokAdd(pav, pw, 0, P_WEAPON);
         }
     }
 }
@@ -13990,7 +13990,7 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
 {
     const NiPoint3& actorPosition = apActor->data.location;
     NiPoint3 pointB(actorPosition.x, actorPosition.y, actorPosition.z);
-    TESObjectCELL* cell = apActor->pParentCell;
+    TESObjectCELL* pCell = apActor->pParentCell;
     TESPackage* pPack = GetPackageThatIsRunning();
     if (!pPack)
         return;
@@ -14020,7 +14020,7 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
             reinterpret_cast<__int64>(&results));
     } else {
         TESDataHandler* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-        handler->EnumReferencesCloseToPoint(cell, pointB, facquireDist,
+        handler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist,
             pPack->GetLocationCoord(apActor), facquireDist, EvaluateReferenceforSitSleep,
             reinterpret_cast<__int64>(&results));
     }
@@ -14056,19 +14056,19 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
         }
     }
 
-    FurnitureList* head = &pMiddleHigh->RefListChairBed;
-    if (head) {
+    FurnitureList* pFirst = &pMiddleHigh->RefListChairBed;
+    if (pFirst) {
         bool swapped = true;
-        for (; head && swapped; head = head->m_pkNext) {
+        for (; pFirst && swapped; pFirst = pFirst->m_pkNext) {
             swapped = false;
-            for (FurnitureList* node = head; node; node = node->m_pkNext) {
-                TESObjectREFR* first = head->m_item;
-                TESObjectREFR* pSecondData = node->m_item;
-                if (!first->GetOwner() && pSecondData->GetOwner()) {
+            for (FurnitureList* pSecond = pFirst; pSecond; pSecond = pSecond->m_pkNext) {
+                TESObjectREFR* pFirstData = pFirst->m_item;
+                TESObjectREFR* pSecondData = pSecond->m_item;
+                if (!pFirstData->GetOwner() && pSecondData->GetOwner()) {
                     if (pSecondData)
-                        head->m_item = pSecondData;
-                    if (first)
-                        node->m_item = first;
+                        pFirst->m_item = pSecondData;
+                    if (pFirstData)
+                        pSecond->m_item = pFirstData;
                     swapped = true;
                 }
             }
@@ -14520,14 +14520,14 @@ class AIProcess {
 extern bool Actor_IsPathingComplete(const Actor *);
 // src: PC_PDB_2019 0x140e7e530
 void AIProcess::ProcessFollow_MiddleHigh(Actor *apActor, bool abflag, int emovemode) throw() {
-    TESPackage *package = GetPackageThatIsRunning();
+    TESPackage *pPack = GetPackageThatIsRunning();
     NiPointer<TESObjectREFR> sptarget;
     ReferenceHandles::GetSmartPointer(hTarget, sptarget);
-    if (package && ((package->PackData.iPackFlags >> 16) & 1)) {
+    if (pPack && ((pPack->PackData.iPackFlags >> 16) & 1)) {
         if (!pPlayer_2->IsPlayerFollower(apActor)) {
             int limit = iNumberActorsAllowedToFollowPlayer_uValue_str;
             if (pPlayer_2->GetNumberOfFollowers() < limit)
-                package->SetWaiting(false);
+                pPack->SetWaiting(false);
             else
                 return;
         } else
@@ -14540,11 +14540,11 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor *apActor, bool abflag, int emovem
             pMiddleHigh->lastSeenPosition = sptarget.m_pObject->data.Location;
     }
     if (sptarget.m_pObject) {
-        if (package && package->PackData.cPackType == 1 && package->pPackLoc &&
-            package->pPackLoc->GetLocType() < 2 && package->IsActorAtLocation(apActor, false, -1.0f, false)) {
+        if (pPack && pPack->PackData.cPackType == 1 && pPack->pPackLoc &&
+            pPack->pPackLoc->GetLocType() < 2 && pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
             if (abflag) {
                 AddToProcedureIndexRunning(apActor, 1);
-                if (package->GetIsCreated()) {
+                if (pPack->GetIsCreated()) {
                     if (pMiddleHigh && pMiddleHigh->RunOncePackage.pPackage) {
                         TESPackage *previous = pMiddleHigh->RunOncePackage.pPackage;
                         pMiddleHigh->RunOncePackage.Clear(*apActor);
@@ -14559,15 +14559,15 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor *apActor, bool abflag, int emovem
                     Actor_IsPathingComplete(apActor);
             }
         } else {
-            float distance = apActor->GetDistanceSqFromReference(sptarget.m_pObject, false, false, true);
+            float fcurrentdistanceSq = apActor->GetDistanceSqFromReference(sptarget.m_pObject, false, false, true);
             float radius = 0.0f;
-            if (package)
-                radius = package->GetPackageRadiusActorToRefTarget(apActor, false);
+            if (pPack)
+                radius = pPack->GetPackageRadiusActorToRefTarget(apActor, false);
             const NiPoint3 &from = pMiddleHigh->lastSeenPosition;
             const NiPoint3 &to = sptarget.m_pObject->data.Location;
             NiPoint3A delta(from.x - to.x, from.y - to.y, from.z - to.z);
             if (delta.SqrLength() > fAIMoveDistanceToRecalcFollowPath_uValue_str * fAIMoveDistanceToRecalcFollowPath_uValue_str ||
-                (distance > radius * radius && Actor_IsPathingComplete(apActor))) {
+                (fcurrentdistanceSq > radius * radius && Actor_IsPathingComplete(apActor))) {
                 ActorState_DoSetMoveMode(&apActor->actorState, static_cast<unsigned short>(emovemode));
                 TESObjectCELL *cell = sptarget.m_pObject->pParentCell;
                 TESWorldSpace *world = sptarget.m_pObject->GetWorldspace();
@@ -14791,7 +14791,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor *apActor,
             Actor_IsPathingComplete(apActor);
         }
       } else {
-        float distance = apActor->GetDistanceSqFromReference(
+        float fcurrentdistanceSq = apActor->GetDistanceSqFromReference(
             sptarget.m_pObject, false, false, true);
         float radius =
             package->GetPackageRadiusActorToRefTarget(apActor, false);
@@ -14799,7 +14799,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor *apActor,
         const NiPoint3 &to = sptarget.m_pObject->data.Location;
         NiPoint3A delta(from.x - to.x, from.y - to.y, from.z - to.z);
         if (delta.SqrLength() > fAIMoveDistanceToRecalcFollowPath_uValue_str * fAIMoveDistanceToRecalcFollowPath_uValue_str ||
-            (distance > radius * radius && Actor_IsPathingComplete(apActor))) {
+            (fcurrentdistanceSq > radius * radius && Actor_IsPathingComplete(apActor))) {
           TESObjectCELL *cell = sptarget.m_pObject->pParentCell;
           TESWorldSpace *world = sptarget.m_pObject->GetWorldspace();
           if (!SetupPathFinding(apActor, sptarget.m_pObject->data.Location, cell,
@@ -14961,13 +14961,13 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor *apActor, bool abFlag) {
     if (previous)
       SetupNewPackage();
   }
-  float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+  float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
   TESPackage *prev = apActor->GetCurrentPackage();
   ActorPackage *pactorPack = GetCurrentActorPackage();
   bool wasSleeping = prev && (prev->PackData.cPackType == 4 ||
                                  (pactorPack && pactorPack->HasFlag(21)));
   bool bnewPackage = CheckforNewPackage_Priv(apActor, abFlag);
-  pMiddleLow->iHourPackageEvaluated = static_cast<int>(hour);
+  pMiddleLow->iHourPackageEvaluated = static_cast<int>(fhour);
   if (bnewPackage) {
     pMiddleHigh->iAnimActionSuccess = 2;
     SetContinuingPackage(false);
@@ -14976,10 +14976,10 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor *apActor, bool abFlag) {
     AIProcess_SetTargetActivated(this, false);
     BSSimpleList<ObjectstoAcquire *> *head = &ObjectList;
     while (head->m_pkNext || head->m_item) {
-      ObjectstoAcquire *item = head->m_item;
-      if (item) {
-        ObjectstoAcquire_scalar_deleting_dtor(item, 1);
-        RemoveItem(&ObjectList, item);
+      ObjectstoAcquire *pobj = head->m_item;
+      if (pobj) {
+        ObjectstoAcquire_scalar_deleting_dtor(pobj, 1);
+        RemoveItem(&ObjectList, pobj);
       }
     }
     if (wasSleeping) {
@@ -15123,10 +15123,10 @@ void AIProcess::ProcessFleeNonCombat_MiddleHigh(Actor* apActor) throw()
         (!sptarget.m_pObject && !ppackage->IsActorAtLocation(apActor, false, -1.0f, false))) {
         if (sptarget.m_pObject) {
             apActor->InitiateFlee(apActor, true, true, true, 0, 0, -1.0f, -1.0f);
-            FleePackage* flee = dynamic_cast<FleePackage*>(AIProcess_GetPackageThatIsRunning_2(this));
+            FleePackage* pPack = dynamic_cast<FleePackage*>(AIProcess_GetPackageThatIsRunning_2(this));
             Actor* targetActor = sptarget.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(sptarget.m_pObject) : 0;
-            if (flee && targetActor)
-                flee->AddAvoidedRef(ReferenceHandles::GetHandle(targetActor));
+            if (pPack && targetActor)
+                pPack->AddAvoidedRef(ReferenceHandles::GetHandle(targetActor));
         } else {
             TESObjectCELL* cell = TESPackage_GetLocationCell(ppackage, apActor);
             NiPoint3 point = ppackage->GetLocationCoord(apActor);
@@ -15419,8 +15419,8 @@ void AIProcess::ProcessEat_MiddleHigh(Actor& arActor)
 
     BSPointerHandleSmartPointer spcurrentFurniture = { nullptr };
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
-    const SIT_SLEEP_STATE sitSleepState = arActor.DoGetSitSleepState();
-    if (sitSleepState == kNotSitting && !spcurrentFurniture.m_pObject &&
+    const SIT_SLEEP_STATE esitSleepState = arActor.DoGetSitSleepState();
+    if (esitSleepState == kNotSitting && !spcurrentFurniture.m_pObject &&
         IsFurnitureListEmpty(pMiddleHigh->RefListChairBed))
     {
         FindBedChairs(&arActor, true, nullptr);
@@ -15429,7 +15429,7 @@ void AIProcess::ProcessEat_MiddleHigh(Actor& arActor)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
     BSPointerHandleSmartPointer currentFurniture;
     bool readyToEat;
-    if (sitSleepState == kSitting)
+    if (esitSleepState == kSitting)
     {
         currentFurniture = spcurrentFurniture;
         readyToEat = true;
@@ -16208,12 +16208,12 @@ MiddleHighProcessData::~MiddleHighProcessData() throw() {
   PendingHeadTrackQueue::RemovePending(this);
   if (spCharController.ptr) {
     spCharController.ptr->ReleaseCachedCollisionObjects();
-    EventSinkOwner *owner = spCharController.ptr->owner;
-    if (owner) {
+    EventSinkOwner *pact = spCharController.ptr->owner;
+    if (pact) {
       BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(spCharController.ptr->moveFinishSource,
-                    owner->moveFinished);
+                    pact->moveFinished);
       BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink(spCharController.ptr->stateChangeSource,
-                    owner->stateChanged);
+                    pact->stateChanged);
     }
   }
   spCharController.clear();
@@ -16457,25 +16457,25 @@ extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
 void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
 {
-    Object2* value = (Object2*)apArg1.pHeadDeferredHideLimb;
-    if (value != 0)
+    Object2* pcurr = (Object2*)apArg1.pHeadDeferredHideLimb;
+    if (pcurr != 0)
     {
         do
         {
-            Object2* cur = value;
-            value = cur->pNext;
-            if (cur->spReplacementLimb != 0)
+            Object2* ptemp = pcurr;
+            pcurr = ptemp->pNext;
+            if (ptemp->spReplacementLimb != 0)
             {
-                NiRefObject* ptr = cur->spReplacementLimb;
+                NiRefObject* ptr = ptemp->spReplacementLimb;
                 long count0 = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
                 if (count0 == 0)
                 {
                     ptr->DeleteThis();
                 }
             }
-            if (cur->spDismemberedLimbRoot != 0)
+            if (ptemp->spDismemberedLimbRoot != 0)
             {
-                NiNode* ptr2 = cur->spDismemberedLimbRoot;
+                NiNode* ptr2 = ptemp->spDismemberedLimbRoot;
                 if (_InterlockedDecrement((long*)&ptr2->m_uiRefCount) == 0)
                 {
                     ptr2->DeleteThis();
@@ -16485,9 +16485,9 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, cur, 0);
-        } while (value != 0);
-        apArg1.pHeadDeferredHideLimb = value;
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptemp, 0);
+        } while (pcurr != 0);
+        apArg1.pHeadDeferredHideLimb = pcurr;
         return;
     }
     apArg1.pHeadDeferredHideLimb = 0;
@@ -16764,25 +16764,25 @@ void QueuedItem_QueueFiles(QueuedItem* node, void* value) throw();
 
 void MiddleHighUtil_InitLoadGame_QueuedItems(QueuedItem** arpHead, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    QueuedItem* node = *arpHead;
-    while (node)
+    QueuedItem* pitem = *arpHead;
+    while (pitem)
     {
-        if (node->pObject == 0)
+        if (pitem->pObject == 0)
         {
-            *arpHead = node->pNext;
-            QueuedFile* payload = node->spQueuedFiles;
+            *arpHead = pitem->pNext;
+            QueuedFile* payload = pitem->spQueuedFiles;
             if (payload && AtomicDecrement(&payload->iRefCount) == 0)
                 payload->Destroy(1);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(node, false);
+            MemoryManager_Instance_cbuffer.Deallocate(pitem, false);
         }
         else
         {
-            QueuedItem_QueueFiles(node, BGSLoadFormData_GetActor(apLoadGameBuffer->target));
-            arpHead = &node->pNext;
+            QueuedItem_QueueFiles(pitem, BGSLoadFormData_GetActor(apLoadGameBuffer->target));
+            arpHead = &pitem->pNext;
         }
-        node = *arpHead;
+        pitem = *arpHead;
     }
 }
 }   // namespace ns_MiddleHighUtil_InitLoadGame_QueuedItems
@@ -16819,8 +16819,8 @@ void MiddleHighUtil_AddItemToTargetKeywords(const BGSObjectInstance& arItem, BSS
     if (pkeydata) {
         void* v2 = BGSKeywordForm_GetInstanceKeywordData(pkeydata, arItem.spInstanceData);
         if (v2) {
-            void* v3 = (char*)v2 + 8;
-            if (v3) {
+            void* pkeywordBase = (char*)v2 + 8;
+            if (pkeywordBase) {
                 BSTArrayAllocatorFunctor functor;
                 functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 functor.m_o8 = arKeywordBaseA;
@@ -16828,7 +16828,7 @@ void MiddleHighUtil_AddItemToTargetKeywords(const BGSObjectInstance& arItem, BSS
                 if (idx != (uint32_t)-1) {
                     void** slot = &arKeywordBaseA->pBuffer[idx];
                     if (slot) {
-                        *slot = v3;
+                        *slot = pkeywordBase;
                     }
                 }
             }
@@ -17048,11 +17048,11 @@ bool QueuedItem::QueueFiles(Actor *apActor) throw() {
   ModelLoader::BoundObjectInfo info(pObject, apActor, false);
   BSModelDB::DBTraits::ArgsType args(info.eLODFadeMult);
   const BGSInventoryItem *pinvitem = TESObjectREFR_GetInventoryItem(apActor, pObject);
-  BGSObjectInstanceExtra *extra = 0;
+  BGSObjectInstanceExtra *pmodextra = 0;
   BSTSmartPointer<TBO_InstanceData, BSTSmartPointerGamebryoRefCount> instance;
   if (pinvitem) {
     ExtraDataList *list = BGSInventoryItem_GetExtraDataAt(pinvitem, EquipParams.uiStackID);
-    extra = list ? ExtraDataList_GetExtraData(list, 0x35) : 0;
+    pmodextra = list ? ExtraDataList_GetExtraData(list, 0x35) : 0;
     if (list)
       instance = ExtraDataList_GetInstanceData(list);
   }
@@ -17085,8 +17085,8 @@ bool QueuedItem::QueueFiles(Actor *apActor) throw() {
         queued->AddRequest(TESObjectARMA_GetBipedTESModel(addon, Actor_GetSex(apActor)), armorargs);
     }
   }
-  if (extra)
-    BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(extra, *queued, args, apActor == TESObjectREFR_pPlayerRefr);
+  if (pmodextra)
+    BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(pmodextra, *queued, args, apActor == TESObjectREFR_pPlayerRefr);
   return true;
 }
 }   // namespace ns_QueuedItem_QueueFiles
@@ -17815,8 +17815,8 @@ unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, 
 {
 	unsigned __int64 r0 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
 	unsigned __int64 v0 = r0;
-	unsigned int checkEffectFlares = MagicSystem_CheckEffectFlares(v0);
-	apThis->uiflags->u0 = apThis->uiflags->u0 | (unsigned int)checkEffectFlares;
+	unsigned int etype = MagicSystem_CheckEffectFlares(v0);
+	apThis->uiflags->u0 = apThis->uiflags->u0 | (unsigned int)etype;
 	return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_d9fb5679_operator_call
@@ -18699,9 +18699,9 @@ template<> template<>
 void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::ConstructItems<const SubgraphIdentifier&, const BSFixedString&, bool>(
     unsigned aiStartIndex, unsigned aiCount, const SubgraphIdentifier& aP0, const BSFixedString& aP1, bool aP2)
 {
-    SubGraphIdleRootData* next = static_cast<SubGraphIdleRootData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) SubGraphIdleRootData(aP0, aP1, aP2);
+    SubGraphIdleRootData* ploc = static_cast<SubGraphIdleRootData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) SubGraphIdleRootData(aP0, aP1, aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_SubGraphIdleRootData
 
@@ -18833,18 +18833,18 @@ bool BSTObjectArena_BSClothExtraData_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectA
 {
     bool bResult = false;
     if (arDestArray.GetSize() >= Size) {
-        uint32_t i = 0;
+        uint32_t index = 0;
         for (const_iterator it = begin(), last = end(); it != last; ++it) {
-            arDestArray[i++] = *it;
+            arDestArray[index++] = *it;
         }
         arDestArray.BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetSize(Size);
         bResult = true;
     } else if (arDestArray.SetAllocSize(Size)) {
-        uint32_t i = 0;
-        uint32_t uiOldSize = arDestArray.GetSize();
+        uint32_t index = 0;
+        uint32_t originalSize = arDestArray.GetSize();
         for (const_iterator it = begin(), last = end(); it != last; ++it) {
-            if (i < uiOldSize) {
-                arDestArray[i++] = *it;
+            if (index < originalSize) {
+                arDestArray[index++] = *it;
             } else {
                 arDestArray.Add(*it);
             }
@@ -18861,8 +18861,8 @@ struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
+    uint32_t isize = arr->count;
+    for (uint32_t i = start; i < isize && result == -1; ++i) {
         if (((void**)arr->data)[i] == *(void**)key)
             result = i;
     }
@@ -18932,16 +18932,16 @@ struct SegmentedPointerArray {
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
 int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
 {
-    int index = 0;
+    int iretIndex = 0;
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
         if (*current == *value)
-            return index;
+            return iretIndex;
         ++current;
-        ++index;
+        ++iretIndex;
         if (current >= block->items + 32) {
             block = block->next;
             if (block)
@@ -20816,13 +20816,13 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 // Applies each record in the list to the holder's target until one step returns something other than 1.
 uint32_t TESContainer_ForEachContainerObject_lambda_07aa5aec(TESContainer* list, Holder* arFunc)
 {
-    uint32_t result = 1;
-    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
-        result = ApplyRecord(list->pContainerObjectsA[index], arFunc);
-        if (result != 1)
-            index = list->uiNumContainerObjects;
+    uint32_t eresult = 1;
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        eresult = ApplyRecord(list->pContainerObjectsA[i], arFunc);
+        if (eresult != 1)
+            i = list->uiNumContainerObjects;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_07aa5aec
 
@@ -20912,14 +20912,14 @@ public:
 template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
-        eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::Continue)
+        eresult = arFunc(pContainerObjectsA[i]);
+        if (eresult != BSContainer::Continue)
             i = uiNumContainerObjects;
     }
-    return eResult;
+    return eresult;
 }
 
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_b0ccfa3fc6b75fb6191ae534292a3eac>(const lambda_b0ccfa3fc6b75fb6191ae534292a3eac& arFunc);

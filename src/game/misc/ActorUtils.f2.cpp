@@ -480,19 +480,19 @@ public:
 // src: PDB 1.10.155 (<lambda_3150f22aff2b49731c07ebebfc7ea952>::operator())
 BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(TESForm* apForm) const
 {
-    const ActorValueInfo* pInfo = apForm ? static_cast<BGSDamageType*>(apForm)->QResistance() : 0;
-    if (!pInfo) return BSContainer::Continue;
+    const ActorValueInfo* pinfo = apForm ? static_cast<BGSDamageType*>(apForm)->QResistance() : 0;
+    if (!pinfo) return BSContainer::Continue;
 
-    float fsave = (pactorRace ? pactorRace->GetPropertyValue(*pInfo) : 0)
-        + (pactorClass ? pactorClass->GetPropertyValue(*pInfo) : 0)
-        + (pactorBase ? pactorBase->GetPropertyValue(*pInfo) : 0);
+    float fsave = (pactorRace ? pactorRace->GetPropertyValue(*pinfo) : 0)
+        + (pactorClass ? pactorClass->GetPropertyValue(*pinfo) : 0)
+        + (pactorBase ? pactorBase->GetPropertyValue(*pinfo) : 0);
 
     if (fsave != 0)
     {
-        new (saveValuesA.Allocate()) BSTTuple<const ActorValueInfo&, float>(*pInfo, fsave);
+        new (saveValuesA.Allocate()) BSTTuple<const ActorValueInfo&, float>(*pinfo, fsave);
     }
 
-    arActor.SetActorValue(*pInfo, 0);
+    arActor.SetActorValue(*pinfo, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_ActorUtils_lambda_3150f22a_operator_call

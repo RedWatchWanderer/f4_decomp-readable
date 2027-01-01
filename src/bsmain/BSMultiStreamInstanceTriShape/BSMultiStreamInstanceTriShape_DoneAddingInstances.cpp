@@ -356,19 +356,19 @@ void BSMultiStreamInstanceTriShape::DoneAddingInstances(BSTArray<unsigned int, B
     if (arHandles.size + uiCurrentGroupInstanceCount / uiMaxInstancesPerGroup > arHandles.QAllocSize())
         arHandles.SetAllocSize(arHandles.size + uiCurrentGroupInstanceCount / uiMaxInstancesPerGroup);
 
-    for (unsigned int uiInstance = 0; uiInstance < uiCurrentGroupInstanceCount; uiInstance += uiMaxInstancesPerGroup)
+    for (unsigned int i = 0; i < uiCurrentGroupInstanceCount; i += uiMaxInstancesPerGroup)
     {
-        unsigned int uiInstanceCount = uiCurrentGroupInstanceCount - uiInstance < uiMaxInstancesPerGroup
-                                   ? uiCurrentGroupInstanceCount - uiInstance
+        unsigned int uiInstanceCount = uiCurrentGroupInstanceCount - i < uiMaxInstancesPerGroup
+                                   ? uiCurrentGroupInstanceCount - i
                                    : uiMaxInstancesPerGroup;
         if (!BSMultiStreamInstanceTriShape_bQueuedGroupAttach)
         {
-            unsigned int uiGroup = AddGroup(uiInstanceCount, pfInstanceDataBuffer + uiInstance * uiCurrentGroupFloatsPerInstance, uiCurrentGroupFloatsPerInstance, 30.0f);
+            unsigned int uiGroup = AddGroup(uiInstanceCount, pfInstanceDataBuffer + i * uiCurrentGroupFloatsPerInstance, uiCurrentGroupFloatsPerInstance, 30.0f);
             arHandles.Add(uiGroup);
         }
         else
         {
-            AddGroupQueued(uiInstanceCount, pfInstanceDataBuffer + uiInstance * uiCurrentGroupFloatsPerInstance, uiCurrentGroupFloatsPerInstance, arHandles, 30.0f);
+            AddGroupQueued(uiInstanceCount, pfInstanceDataBuffer + i * uiCurrentGroupFloatsPerInstance, uiCurrentGroupFloatsPerInstance, arHandles, 30.0f);
         }
     }
 

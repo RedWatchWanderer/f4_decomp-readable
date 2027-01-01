@@ -307,7 +307,7 @@ bool ParseChunk(RiffChunkHeader& arChunkHdr, uint8_t* apBuffer, uint32_t auiBufS
             uint32_t uiPrevious = 0;
             bool bAscending = true;
             const Unknown_CuePoint* pPoint = pCues->Points;
-            for (uint32_t i = 0; bAscending && i < pCues->dwCuePoints; ++i, ++pPoint) {
+            for (uint32_t ui = 0; bAscending && ui < pCues->dwCuePoints; ++ui, ++pPoint) {
                 uint32_t uiOffset = pPoint->dwSampleOffset;
                 bAscending = uiOffset > uiPrevious;
                 if (bAscending) {
@@ -334,9 +334,9 @@ bool ParseChunk(RiffChunkHeader& arChunkHdr, uint8_t* apBuffer, uint32_t auiBufS
         if (bResult) {
             uint32_t uiCopySize = kUnknown_FormatSize;
             memcpy_s(&arResults.rFormatData, kUnknown_FormatSize, apBuffer, uiSize < uiCopySize ? uiSize : uiCopySize);
-            int iRemaining = static_cast<int>(kUnknown_FormatSize - arChunkHdr.uiSize);
-            if (iRemaining > 0) {
-                memset(reinterpret_cast<uint8_t*>(&arResults.rFormatData) + arChunkHdr.uiSize, 0, iRemaining);
+            int ileftoverBytes = static_cast<int>(kUnknown_FormatSize - arChunkHdr.uiSize);
+            if (ileftoverBytes > 0) {
+                memset(reinterpret_cast<uint8_t*>(&arResults.rFormatData) + arChunkHdr.uiSize, 0, ileftoverBytes);
             }
             arResults.uiFlags |= RiffFile::RiffMetaData::FLAG_HAS_FORMAT;
         }

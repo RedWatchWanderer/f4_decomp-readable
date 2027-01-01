@@ -454,8 +454,8 @@ uint16_t BSNavmesh_FindTriangleForLocation(BSNavmesh* sub, void* key);
 bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, NavMesh** aReturnNavMeshPtr, uint16_t* arReturnTriangle)
 {
     NavMeshArray_ArrayAccessLock.BSReadWriteLock_LockForRead();
-    bool found = false;
-    for (uint32_t i = 0; i < NavMeshes_iSize && !found; ++i)
+    bool bret = false;
+    for (uint32_t i = 0; i < NavMeshes_iSize && !bret; ++i)
     {
         uint16_t idx = BSNavmesh_FindTriangleForLocation(&At(i)->sub, aPoint);
         *arReturnTriangle = idx;
@@ -471,11 +471,11 @@ bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, NavMesh** aRetur
                 if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                     delete old;
             }
-            found = true;
+            bret = true;
         }
     }
     NavMeshArray_ArrayAccessLock.BSReadWriteLock_UnlockRead();
-    return found;
+    return bret;
 }
 }   // namespace ns_NavMeshArray_FindNavmeshAndTriangleForPoint
 

@@ -201,8 +201,8 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
         if (pStream && pStream->DoGetInfo(sourceInfo) == 0)
         {
             bool bCached = false;
-            const unsigned int uiCount = arCtx.rCacheDrive.uiUnknown28;
-            for (unsigned int i = 0; i < uiCount; ++i)
+            const unsigned int uipartCount = arCtx.rCacheDrive.uiUnknown28;
+            for (unsigned int i = 0; i < uipartCount; ++i)
             {
                 LooseFileLocation* pPartition = i < arCtx.rCacheDrive.uiUnknown28 ? arCtx.rCacheDrive.pUnknown20 + i : nullptr;
                 if (!bCached)
@@ -246,10 +246,10 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
         {
             VMessage(">>>>>>>- VALIDATE: InvalidSource: '%s'\r\n", pOp->pPtr->sUnknown18.QString());
             const unsigned int uiCount = arCtx.rCacheDrive.uiUnknown28;
-            for (unsigned int i = 0; i < uiCount; ++i)
+            for (unsigned int uipart = 0; uipart < uiCount; ++uipart)
             {
                 const char* pPath = pOp->pPtr->sUnknown18.QString();
-                LooseFileLocation* pPartition = i < arCtx.rCacheDrive.uiUnknown28 ? arCtx.rCacheDrive.pUnknown20 + i : nullptr;
+                LooseFileLocation* pPartition = uipart < arCtx.rCacheDrive.uiUnknown28 ? arCtx.rCacheDrive.pUnknown20 + uipart : nullptr;
                 pPartition->DoDelete(pPath);
             }
             const unsigned int uiIndex = static_cast<unsigned int>(pOp - static_cast<CacheOpPointer*>(rOps.data));

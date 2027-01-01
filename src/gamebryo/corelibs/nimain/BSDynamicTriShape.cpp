@@ -698,10 +698,10 @@ void BSDynamicTriShape_UpdateDynamicPositionsEyeData(BSGeometry* self, const flo
         DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pdata + 4), stride, apPositions + 2, 12, self->VertexCount);
     }
     if (apEyeData && hasEye) {
-        uint8_t* eyeDst = pdata + ((uint32_t)(self->uiVertexDesc >> 34) & 0x3c);
+        uint8_t* pbuffer = pdata + ((uint32_t)(self->uiVertexDesc >> 34) & 0x3c);
         for (uint32_t i = 0; i < self->VertexCount; ++i) {
-            memcpy_s(eyeDst, 4, apEyeData, 4);
-            eyeDst += stride;
+            memcpy_s(pbuffer, 4, apEyeData, 4);
+            pbuffer += stride;
             apEyeData += 1;
         }
     }

@@ -90,9 +90,9 @@ bool QueueAnimationsForProject(const char* pBehaviorProjectPath,
         return false;
 
     arProjectName = BSFixedString(projectName);
-    const BSTArray<BSFixedString>& files = AnimationFileLookupSingleton_GetBehaviorProjectFilenames(arProjectName);
-    for (uint32_t i = 0; i < files.size; ++i) {
-        const char* filename = files[i].QString();
+    const BSTArray<BSFixedString>& rprojectFileA = AnimationFileLookupSingleton_GetBehaviorProjectFilenames(arProjectName);
+    for (uint32_t uifile = 0; uifile < rprojectFileA.size; ++uifile) {
+        const char* filename = rprojectFileA[uifile].QString();
         if (FilePathUtilities::Join(projectPath, filename, fileInProjectToLoad)) {
             if (!FilePathUtilities::NormPath(fileInProjectToLoad, normFileInProjectToLoad, true))
                 normFileInProjectToLoad.Set(fileInProjectToLoad, 0);
@@ -203,10 +203,10 @@ void TESModelAndAnimationHandles::DoOnCollectionFinished() {
     BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles> handleQueue(this, static_cast<IO_TASK_PRIORITY>(iKey >> 56));
     LocalFixedString behaviorGraphProjectPath, projectName;
     bool banimationsQueued = false;
-    for (unsigned i = 0; i < count; ++i) {
-        TESModelDB::Resource* resource = Entries()[i].model;
-        if (resource && resource->IsLoaded() && Entries()[i].model->Data &&
-            RetrieveBehaviorGraphDataFrom3D(*Entries()[i].model->Data, 0, behaviorGraphProjectPath)) {
+    for (unsigned ui = 0; ui < count; ++ui) {
+        TESModelDB::Resource* resource = Entries()[ui].model;
+        if (resource && resource->IsLoaded() && Entries()[ui].model->Data &&
+            RetrieveBehaviorGraphDataFrom3D(*Entries()[ui].model->Data, 0, behaviorGraphProjectPath)) {
             banimationsQueued = QueueAnimationsForProject(BSFixedString_QString(&behaviorGraphProjectPath), handleQueue, projectName) || banimationsQueued;
         }
     }

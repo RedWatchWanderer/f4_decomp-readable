@@ -1776,14 +1776,14 @@ bool IsValidCollision(hknpShapeCastQueryResult* arShapeCastResult,
                    NiAVObject** apClosestActorAV,
                    NiPoint3* aClosestActorCollisionPt)
 {
-    int32_t type = arShapeCastResult->m_hitBodyInfo_m_shapeCollisionFilterInfo & 0x7f;
+    int32_t elayer = arShapeCastResult->m_hitBodyInfo_m_shapeCollisionFilterInfo & 0x7f;
     bool valid = true;
 
-    if (type != 0x11 && (!apAv || (apAv->flag108 & 1)))
+    if (elayer != 0x11 && (!apAv || (apAv->flag108 & 1)))
         valid = false;
     else
     {
-        switch (type)
+        switch (elayer)
         {
         case 5: case 8: case 0x13: case 0x14: case 0x19: case 0x1e:
         case 0x20: case 0x21: case 0x23:
@@ -1809,7 +1809,7 @@ bool IsValidCollision(hknpShapeCastQueryResult* arShapeCastResult,
                                 if (found->iBits == ahCameraTarget->iBits)
                                     valid = false;
                             }
-                            if (type != 0x20)
+                            if (elayer != 0x20)
                             {
                                 if (*apClosestActor == 0)
                                 {
@@ -1969,14 +1969,14 @@ uint32_t* Actor_GetInteractionHandle(TESObjectREFR* reference, uint32_t* handle)
 // src: PC_PDB_2019 0x1408266d0
 void GetCameraTargets(ObjectHandle* hrCameraTarget, layout::BSPointerHandle_TESObjectREFR* hrCameraTargetFurniture)
 {
-    bool controlled = BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1;
-    bool hasKind = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc);
+    bool bvatsPlayback = BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1;
+    bool bdialogueCam = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc);
     NiPointer_Actor spcameraTarget;
     spcameraTarget.m_pObject = 0;
     PlayerCamera_GetCameraTarget(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &spcameraTarget);
     *hrCameraTarget = ObjectHandle(spcameraTarget.m_pObject);
 
-    if (controlled) {
+    if (bvatsPlayback) {
         VATSCommand* spcurrentVATSAction = 0;
         if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcurrentVATSAction))
             hrCameraTarget->value = spcurrentVATSAction->hTarget;
@@ -1985,7 +1985,7 @@ void GetCameraTargets(ObjectHandle* hrCameraTarget, layout::BSPointerHandle_TESO
         if (!hrCameraTarget->value)
             *hrCameraTarget = ObjectHandle(pPlayer_2);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spcurrentVATSAction);
-    } else if (hasKind) {
+    } else if (bdialogueCam) {
         // Take a count on the current object, then build the handle from it.
         RefCounted* current = BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState;
         RefCounted* object = BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState;
@@ -5951,15 +5951,15 @@ private:
 
 // src: PC_PDB_2019 0x14082c280
 void CameraCollisionRigImpl::ProcessSamples() {
-  bool allValid = true;
+  bool ballSamplesReady = true;
   bool pending = false;
   bhkCollisionQueryResult sampleResult;
   for (unsigned i = 0; i < 4; ++i) {
     for (unsigned j = 0; j < 5; ++j) {
       bhkCollisionQueryResultHandle &handle = SampleQueries[i][j];
       if (handle.ullData != ~0ULL) {
-        int state = bhkCollisionQuery_GetResults(handle, sampleResult, 0);
-        if (state == 1) {
+        int estate = bhkCollisionQuery_GetResults(handle, sampleResult, 0);
+        if (estate == 1) {
           if (sampleResult.HasHit()) {
             hknpClosestHitCollector closestHit;
             sampleResult.FillCollector(closestHit);
@@ -5968,16 +5968,16 @@ void CameraCollisionRigImpl::ProcessSamples() {
             SampleHitFractions[i][j] = 1.0f;
           }
           handle.ullData = ~0ULL;
-        } else if (state == 2) {
+        } else if (estate == 2) {
           pending = true;
         } else {
           handle.ullData = ~0ULL;
         }
       }
-      allValid = allValid && !(SampleHitFractions[i][j] < 0.0f);
+      ballSamplesReady = ballSamplesReady && !(SampleHitFractions[i][j] < 0.0f);
     }
   }
-  eSampleState = pending ? CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_PENDING : (allValid ? 2 : 0);
+  eSampleState = pending ? CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_PENDING : (ballSamplesReady ? 2 : 0);
 }
 }   // namespace ns_CameraCollisionRigImpl_ProcessSamples
 #pragma pop_macro("g_vectorfConstants")

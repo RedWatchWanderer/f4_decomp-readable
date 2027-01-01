@@ -577,8 +577,8 @@ void TESObjectCELL::AttachCombinedObjectArt()
             {
                 // Q14: the id read through a reference to the iterator's position keeps that position in its stack slot
                 unsigned int* const& rpCurrent = it.pCurrent;
-                unsigned int uiID = *rpCurrent;
-                KeyedScatterTable<unsigned int, NiPointer<NiNode> >::Entry* pEntry = pLoadedData->hCombinedGeometry.pEntry->pData->KeyToRootNodeMap.Find(uiID);
+                unsigned int uikey = *rpCurrent;
+                KeyedScatterTable<unsigned int, NiPointer<NiNode> >::Entry* pEntry = pLoadedData->hCombinedGeometry.pEntry->pData->KeyToRootNodeMap.Find(uikey);
                 if (!pEntry || !pEntry->value)
                     continue;
                 NiPointer<NiNode> spGeom(pEntry->value);
@@ -587,13 +587,13 @@ void TESObjectCELL::AttachCombinedObjectArt()
                 NiPointer<NiNode> spattach;
                 if (sCellFlags & 1)
                 {
-                    if (uiID == 0)
+                    if (uikey == 0)
                     {
                         spattach = CombinedObjectNode();
                     }
                     else
                     {
-                        unsigned int uiparentformID = uiID & 0x7fffffff;
+                        unsigned int uiparentformID = uikey & 0x7fffffff;
                         unsigned int uiFileIndex = uiparentformID >> 24;
                         TESFile* pFile = TESForm_GetFile(this, -1);
                         if (uiparentformID && pFile && uiFileIndex <= pFile->iMasterCount)
@@ -618,13 +618,13 @@ void TESObjectCELL::AttachCombinedObjectArt()
                                 }
                             }
                             if (!spattach)
-                                uiID = 0xffffffff;
+                                uikey = 0xffffffff;
                         }
-                        if (!spattach && !(uiID & 0x40000000))
+                        if (!spattach && !(uikey & 0x40000000))
                             spattach = CombinedObjectNode();
                     }
                 }
-                else if (uiID & 0x40000000)
+                else if (uikey & 0x40000000)
                 {
                     spattach = TESObjectCELL_GetChildNode(9);
                 }
@@ -634,7 +634,7 @@ void TESObjectCELL::AttachCombinedObjectArt()
                 }
 
                 unsigned int uigeomcount = 0;
-                AttachTraverseFunctor traverseFunc = { this, uiID, &uigeomcount, &spattach };
+                AttachTraverseFunctor traverseFunc = { this, uikey, &uigeomcount, &spattach };
                 BSVisit_TraverseScenegraphGeometries_lambda_27a7d64a(spGeom, traverseFunc);
 
                 if (pWorld)

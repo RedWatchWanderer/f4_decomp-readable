@@ -145,9 +145,9 @@ bool UIUtils::HasRequiredInventoryForCraftingMenu(TESObjectREFR* apFurniture)
             break;
         case WORKBENCH_TYPE_POWER_ARMOR:
         {
-            TESFurniture* pFurniture =
+            TESFurniture* pfurn =
                 apFurniture->IsFurniture() ? static_cast<TESFurniture*>(apFurniture->GetObjectReference()) : 0;
-            if (pFurniture && pFurniture->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
+            if (pfurn && pfurn->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             {
                 bcanCraft = true;
             }

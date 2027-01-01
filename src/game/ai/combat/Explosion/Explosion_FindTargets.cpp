@@ -594,8 +594,8 @@ void Explosion::FindTargets()
         }
     }
 
-    CollisionShapeObj* pcol = GetCollisionShape();
-    const NiPoint3A* ploc = pcol ? &pcol->location : &this->data_Location;
+    CollisionShapeObj* pexp3d = GetCollisionShape();
+    const NiPoint3A* ploc = pexp3d ? &pexp3d->location : &this->data_Location;
     locationNi.x = ploc->x;
     locationNi.y = ploc->y;
     locationNi.z = ploc->z;
@@ -651,13 +651,13 @@ void Explosion::FindTargets()
             Actor* pactor = pref->formType == 0x41 ? static_cast<Actor*>(pref) : 0;
             if (!pactor || (!pactor->GetGhost() && (!pownerActor || pownerActor->CheckValidTarget(pactor))))
             {
-                bool bbodyFlag = (pcolObj && !pcolObj->IsTrigger()) ? !pcolObj->IsBodyStaticOrKeyframed() : false;
+                bool bdynamic = (pcolObj && !pcolObj->IsTrigger()) ? !pcolObj->IsBodyStaticOrKeyframed() : false;
                 Explosion::ExplosionTarget* ptargetEntry = 0;
                 bool bvalid = true;
                 if (pref != pPlayer_2 && pref != pownerActor)
                 {
                     NiPoint3A hitLocation(_mm_mul_ps(_mm_load_ps(reinterpret_cast<const float*>(&hit)), vHk2BSScaleSC_Explosion));
-                    ptargetEntry = AddTarget(pref, false, bbodyFlag, (hitLocation - this->data_Location).SqrLength());
+                    ptargetEntry = AddTarget(pref, false, bdynamic, (hitLocation - this->data_Location).SqrLength());
                 }
                 else if (pref == TESObjectREFR_pPlayerRefr)
                     ptargetEntry = pplayerEntry;

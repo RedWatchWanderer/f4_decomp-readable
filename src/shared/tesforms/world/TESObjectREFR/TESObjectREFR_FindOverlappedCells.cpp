@@ -564,20 +564,20 @@ void TESObjectREFR::FindOverlappedCells(BSTArray<TESObjectCELL*, BSTArrayHeapAll
     if (pObject && pObject->cFormType == NPC__ID)
         fScale *= static_cast<TESNPC*>(pObject)->GetHeight(*this, GetVisualsRace());
 
-    float fExtent = pObject->GetBoundSize() * fScale;
-    int iMinCellX = WorldToCellCoord(data.Location.x - fExtent);
-    int iMinCellY = WorldToCellCoord(data.Location.y - fExtent);
-    int iMaxCellX = WorldToCellCoord(data.Location.x + fExtent);
-    int iMaxCellY = WorldToCellCoord(data.Location.y + fExtent);
+    float frad = pObject->GetBoundSize() * fScale;
+    int icellminx = WorldToCellCoord(data.Location.x - frad);
+    int icellminy = WorldToCellCoord(data.Location.y - frad);
+    int icellmaxx = WorldToCellCoord(data.Location.x + frad);
+    int icellmaxy = WorldToCellCoord(data.Location.y + frad);
 
 
-    arOutArray.SetAllocSize((iMaxCellX - iMinCellX) * (iMaxCellY - iMinCellY));
+    arOutArray.SetAllocSize((icellmaxx - icellminx) * (icellmaxy - icellminy));
 
-    for (int iCellX = iMinCellX; iCellX <= iMaxCellX; ++iCellX)
+    for (int iCellX = icellminx; iCellX <= icellmaxx; ++iCellX)
     {
-        for (int iCellY = iMinCellY; iCellY <= iMaxCellY; ++iCellY)
+        for (int iy = icellminy; iy <= icellmaxy; ++iy)
         {
-            TESObjectCELL* pOverlappedCell = pWorldSpace->GetCellFromKey((static_cast<short>(iCellX) << 16) | static_cast<unsigned short>(iCellY));
+            TESObjectCELL* pOverlappedCell = pWorldSpace->GetCellFromKey((static_cast<short>(iCellX) << 16) | static_cast<unsigned short>(iy));
             if (pOverlappedCell)
                 arOutArray.Add(pOverlappedCell);
         }

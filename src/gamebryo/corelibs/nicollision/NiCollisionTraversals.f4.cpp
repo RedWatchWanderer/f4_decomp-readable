@@ -13,7 +13,7 @@
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Node;struct Ctor_NiCollisionData_ctor_NiAVObject{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;Ctor_NiCollisionData_ctor_NiAVObject(Node*);void NiCollisionData_CreateWorldNormals();};
 struct Node{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* IsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void* IsGeometry();void* f8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;void* fe0;void* fe8;void* ff0;void* ff8;Ctor_NiCollisionData_ctor_NiAVObject* m_spCollisionObject;void* m_uFlags;unsigned __int64uiUserData;void* f118;void* f120;Node** children;unsigned short capacity,count;};
-void NiCollisionTraversals_CreateWorldNormals(Node* pkObj){if(!pkObj)return;if(!pkObj->m_spCollisionObject){if(pkObj->IsGeometry()){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiCollisionData_ctor_NiAVObject),0,false);Ctor_NiCollisionData_ctor_NiAVObject* value=memory?new(memory)Ctor_NiCollisionData_ctor_NiAVObject(pkObj):0;value->NiCollisionData_CreateWorldNormals();}}else pkObj->m_spCollisionObject->NiCollisionData_CreateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_CreateWorldNormals(pkObj->children[i]);}}
+void NiCollisionTraversals_CreateWorldNormals(Node* pkObj){if(!pkObj)return;if(!pkObj->m_spCollisionObject){if(pkObj->IsGeometry()){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiCollisionData_ctor_NiAVObject),0,false);Ctor_NiCollisionData_ctor_NiAVObject* value=memory?new(memory)Ctor_NiCollisionData_ctor_NiAVObject(pkObj):0;value->NiCollisionData_CreateWorldNormals();}}else pkObj->m_spCollisionObject->NiCollisionData_CreateWorldNormals();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_CreateWorldNormals(pkObj->children[uiI]);}}
 
 // @f4 0x141bddb20  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1378
 class NiNode;
@@ -212,7 +212,7 @@ inline bool GetApplicableTest(NiNode* pkNode, NiCollisionTraversals::BSTSmartPoi
 bool NiCollisionTraversals::FindIntersectionsNode(const NiPoint3& kOrigin, const NiPoint3& kDir,
     NiPick& kPick, NiNode* pkNode)
 {
-    bool bIntersects = false;
+    bool bresult = false;
     bool bDone = false;
     if (kPick.m_eIntersectType == NiPick::BOUND_INTERSECT && kPick.m_ePickType == NiPick::FIND_FIRST)
     {
@@ -220,10 +220,10 @@ bool NiCollisionTraversals::FindIntersectionsNode(const NiPoint3& kOrigin, const
         return true;
     }
 
-    unsigned int uiChild = 0;
+    unsigned int i = 0;
     if (pkNode != nullptr && NiIsKindOf(pkNode->GetRTTI(), &NiSwitchNode_ms_RTTI))
     {
-        bIntersects = NiCollisionTraversals_FindIntersectionsSwitchNode(kOrigin, kDir, kPick, pkNode);
+        bresult = NiCollisionTraversals_FindIntersectionsSwitchNode(kOrigin, kDir, kPick, pkNode);
     }
     else
     {
@@ -231,32 +231,32 @@ bool NiCollisionTraversals::FindIntersectionsNode(const NiPoint3& kOrigin, const
         if (GetApplicableTest(pkNode, spTest))
         {
             bDone = true;
-            bIntersects = spTest->FindIntersections(kOrigin, kDir, kPick, pkNode);
+            bresult = spTest->FindIntersections(kOrigin, kDir, kPick, pkNode);
         }
     }
-    if (bDone || bIntersects)
-        return bIntersects;
+    if (bDone || bresult)
+        return bresult;
     {
         bool bStop = false;
         do
         {
-            if (uiChild >= pkNode->m_kChildren.m_usSize)
+            if (i >= pkNode->m_kChildren.m_usSize)
                 break;
             if (kPick.m_ePickType == NiPick::FIND_FIRST && kPick.m_eSortType == NiPick::NO_SORT
                 && kPick.m_pickResults.m_uiValidResults != 0)
             {
-                bIntersects = true;
-                bStop = bIntersects;
+                bresult = true;
+                bStop = bresult;
             }
             else
             {
-                NiAVObject* pChild = pkNode->m_kChildren.m_pBase[uiChild].m_pObject;
-                if (pChild != nullptr)
-                    bIntersects = NiCollisionTraversals_FindIntersections(kOrigin, kDir, kPick, pChild) || bIntersects;
+                NiAVObject* pkChild = pkNode->m_kChildren.m_pBase[i].m_pObject;
+                if (pkChild != nullptr)
+                    bresult = NiCollisionTraversals_FindIntersections(kOrigin, kDir, kPick, pkChild) || bresult;
             }
-            ++uiChild;
+            ++i;
         }
         while (!bStop);
     }
-    return bIntersects;
+    return bresult;
 }

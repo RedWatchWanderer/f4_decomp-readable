@@ -313,19 +313,19 @@ TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* obj);
 bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* apActor, const NiPoint3* arLocation) {
     (void)self;
     bool bresult;
-    NiLight* niLight = light->spLight;
-    if (!niLight) {
+    NiLight* plight = light->spLight;
+    if (!plight) {
         bresult = true;
     } else {
         bresult = true;
         float radius = FLT_MAX;
         NiPoint3 lightLocation;
         if (light->GetIsDirectionalLight()) {
-            NiPoint3 dir = niLight->worldDirection;
+            NiPoint3 dir = plight->worldDirection;
             lightLocation = *arLocation - dir * 4096.0f;
         } else {
-            lightLocation = niLight->m_kWorld_m_Translate;
-            radius = niLight->m_kSpec_r;
+            lightLocation = plight->m_kWorld_m_Translate;
+            radius = plight->m_kSpec_r;
         }
 
         if ((*arLocation - lightLocation).SqrLength() > radius * radius) {
@@ -341,9 +341,9 @@ bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* apActor, c
         pickRes.pnpCollector = &collector;
         pickRes.eCollectorType = 1;
 
-        NiAVObject* hitObj = TES_Pick(tes_2, &pickRes);
-        TESObjectREFR* phitref = hitObj ? TESObjectREFR_FindReferenceFor3D(hitObj) : nullptr;
-        if (phitref != apActor && hitObj != nullptr) {
+        NiAVObject* phit = TES_Pick(tes_2, &pickRes);
+        TESObjectREFR* phitref = phit ? TESObjectREFR_FindReferenceFor3D(phit) : nullptr;
+        if (phitref != apActor && phit != nullptr) {
             bresult = false;
         }
     }
@@ -516,9 +516,9 @@ bool DetectionManager::CanRunDetection(Actor& arActor, Actor& arTarget) const
         return false;
     bool bFlag = (arActor.nVisFlags & 7) == 7 || (arTarget.nVisFlags & 7) == 7;
     bool bPlayer = &arActor == TESObjectREFR_pPlayerRefr || &arTarget == TESObjectREFR_pPlayerRefr;
-    float fRange = (IsStillOrSleeping(arActor) && IsStillOrSleeping(arTarget)) ? 1.0f : fSneakFlyingDistanceMult_uValue_str;
-    float fActorRange = fRange * pMaxDetectionDistanceArray[bFlag][bPlayer]->uValue.f;
-    float fPlayerRange = fRange * pMaxDetectionDistanceArray[bFlag][1]->uValue.f;
+    float fdistanceMult = (IsStillOrSleeping(arActor) && IsStillOrSleeping(arTarget)) ? 1.0f : fSneakFlyingDistanceMult_uValue_str;
+    float fActorRange = fdistanceMult * pMaxDetectionDistanceArray[bFlag][bPlayer]->uValue.f;
+    float fPlayerRange = fdistanceMult * pMaxDetectionDistanceArray[bFlag][1]->uValue.f;
     BGSWorldLocation ownerWorldLoc = arActor.GetWorldLocation();
     if (ownerWorldLoc.GetDistanceSquared(pPlayer_2->GetWorldLocation()) > fPlayerRange * fPlayerRange)
         return false;
@@ -729,8 +729,8 @@ struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 int Find_DetectionManager(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
-    uint32_t count = arr->count;
-    for (uint32_t i = start; i < count && result == -1; ++i) {
+    uint32_t isize = arr->count;
+    for (uint32_t i = start; i < isize && result == -1; ++i) {
         if (((void**)arr->data)[i] == *(void**)key)
             result = i;
     }
@@ -1088,11 +1088,11 @@ uint32_t ActorKnowledgeNiPtrArray::Add(const NiPointer<ActorKnowledge>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<ActorKnowledge>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<ActorKnowledge>*>(data)[index]) NiPointer<ActorKnowledge>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<ActorKnowledge>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<ActorKnowledge>*>(data)[iindex]) NiPointer<ActorKnowledge>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Add
 
@@ -1114,11 +1114,11 @@ uint32_t DetectionStateNiPtrArray::Add(const NiPointer<DetectionState>& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<DetectionState>));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<NiPointer<DetectionState>*>(data)[index]) NiPointer<DetectionState>(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<DetectionState>));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<NiPointer<DetectionState>*>(data)[iindex]) NiPointer<DetectionState>(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Add
 
@@ -1892,11 +1892,11 @@ void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::RemoveFast(unsi
 {
     typedef NiPointer<ActorKnowledge> Item;
     const unsigned remaining = size - aiIndex - aiHowMany;
-    const unsigned moved = remaining < aiHowMany ? remaining : aiHowMany;
+    const unsigned iitemsToMove = remaining < aiHowMany ? remaining : aiHowMany;
     Item* item = static_cast<Item*>(data) + aiIndex;
     for (unsigned int i = 0; i < aiHowMany; ++i)
         item[i].~Item();
-    MoveItems(data, aiIndex, size - moved, moved, sizeof(Item));
+    MoveItems(data, aiIndex, size - iitemsToMove, iitemsToMove, sizeof(Item));
     size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveFast

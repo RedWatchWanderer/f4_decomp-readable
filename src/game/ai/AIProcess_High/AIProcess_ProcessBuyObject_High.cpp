@@ -275,7 +275,7 @@ public:
 // src: PC_PDB_2019 0x140e59b50
 void AIProcess::ProcessBuyObject_High(Actor* apActor)
 {
-    TESPackage* pPackage = GetPackageThatIsRunning();
+    TESPackage* pPack = GetPackageThatIsRunning();
     NiPointer<TESObjectREFR> sptarget;
     ResolveRef(hTarget, sptarget);
     if (!sptarget) {
@@ -292,7 +292,7 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
             pInst = pAcquireObject->spExtra->GetInstanceData();
         else
             pInst = 0;
-        int iCost = TESValueForm::GetFormValue(GetAcquireItem(), pInst) * pAcquireObject->iamount;
+        int ivalue = TESValueForm::GetFormValue(GetAcquireItem(), pInst) * pAcquireObject->iamount;
 
         NiPointer<TESObjectREFR> spref;
         ResolveRef(pAcquireObject->hRef, spref);
@@ -309,7 +309,7 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
             if (fDistSq < fThresh || !(fDistSq > fThresh))
                 bAtLocation = true;
         } else {
-            bAtLocation = pPackage->unresolved_vfunc_76(apActor, false);
+            bAtLocation = pPack->unresolved_vfunc_76(apActor, false);
         }
 
         if (bAtLocation || Actor_DidPathingFail(apActor)) {
@@ -364,7 +364,7 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
                     }
                 }
                 if (spact && spact != apActor)
-                    TESObjectREFR_PayGoldToContainer(apActor, spact, iCost);
+                    TESObjectREFR_PayGoldToContainer(apActor, spact, ivalue);
             }
             if (pAcquireObject)
                 ObjectstoAcquire_scalar_deleting_dtor(pAcquireObject, 1);

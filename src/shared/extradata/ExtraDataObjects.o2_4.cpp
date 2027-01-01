@@ -248,24 +248,24 @@ class ExtraObjectBreakable {
 // src: PC_PDB_2019 0x1400c74d0
 bool ExtraObjectBreakable::AttachBodiesBasedOnHealth(NiAVObject &ar3d) const
     throw() {
-  NiAVObject *root = ar3d.GetObjectByName(DestructionNodeNameSC);
+  NiAVObject *pdestructionNode = ar3d.GetObjectByName(DestructionNodeNameSC);
   bool valid;
   CollisionArray colObjA(BodyHealthA.size);
-  BSVisit_TraverseScenegraphNPCollision_lambda_c0aa17bd(root, CollectCollision(colObjA));
+  BSVisit_TraverseScenegraphNPCollision_lambda_c0aa17bd(pdestructionNode, CollectCollision(colObjA));
   valid = colObjA.size == BodyHealthA.size;
   CollisionArray rootBodyA(20);
-  BSVisit_TraverseScenegraphNPCollision_lambda_164968e4(root, CollectCollision(rootBodyA));
+  BSVisit_TraverseScenegraphNPCollision_lambda_164968e4(pdestructionNode, CollectCollision(rootBodyA));
   for (bhkNPCollisionObject *prootBody : rootBodyA) {
     hkLocalArray<hknpBodyId> attachedBodyA(BodyHealthA.size);
     BSVisit_TraverseScenegraphNPCollision_lambda_4aba0cd2(prootBody->target, CollectAttached(prootBody, attachedBodyA));
-    hknpBSWorld *world = bhkNPCollisionObject_AccessWorld(prootBody);
-    WorldLock lock(world);
-    if (attachedBodyA.getSize() && world) {
+    hknpBSWorld *pphysicsWorld = bhkNPCollisionObject_AccessWorld(prootBody);
+    WorldLock lock(pphysicsWorld);
+    if (attachedBodyA.getSize() && pphysicsWorld) {
       hknpBodyId firstBodyId = prootBody->GetBodyId();
       attachedBodyA.pushBack(firstBodyId);
-      hknpBSWorld_detachBodies(world, attachedBodyA.begin(), attachedBodyA.getSize(), 2);
+      hknpBSWorld_detachBodies(pphysicsWorld, attachedBodyA.begin(), attachedBodyA.getSize(), 2);
       attachedBodyA.popBack();
-      bhkUtilFunctions_AttachBodies(*world, firstBodyId, attachedBodyA);
+      bhkUtilFunctions_AttachBodies(*pphysicsWorld, firstBodyId, attachedBodyA);
     }
   }
   if (valid) {
@@ -277,6 +277,6 @@ bool ExtraObjectBreakable::AttachBodiesBasedOnHealth(NiAVObject &ar3d) const
       ++index;
     }
   }
-  VisitScene(root, UpdateWorldVisitor());
+  VisitScene(pdestructionNode, UpdateWorldVisitor());
   return valid;
 }

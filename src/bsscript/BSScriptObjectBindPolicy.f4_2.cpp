@@ -82,16 +82,16 @@ protected:
 };
 // src: PC_PDB_2019 0x1426e3d10
 unsigned ObjectBindPolicy::GetBoundInfoSize(unsigned __int64 auiCObjHandle)const {
- unsigned size=0;
+ unsigned uisize=0;
  if(auiCObjHandle!=pVM->GetObjectHandlePolicy()->GetEmptyHandle()){
   BSScrapArray<BSTSmartPointer<BoundScript> > kboundScripts;
   GetBoundInfoDiff(auiCObjHandle,kboundScripts);
   unsigned scriptSize=0;
   for(auto& script:kboundScripts)scriptSize+=GetBoundInfoSaveSize(script.get());
-  unsigned extraSize=GetExtraInfoSize(auiCObjHandle);
-  if(scriptSize||extraSize)size=scriptSize+extraSize+6;
+  unsigned uiextraSize=GetExtraInfoSize(auiCObjHandle);
+  if(scriptSize||uiextraSize)uisize=scriptSize+uiextraSize+6;
  }
- return size;
+ return uisize;
 }
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoSize
@@ -264,12 +264,12 @@ namespace BSScript
 			{
 				BSScrapArray<BoundScript::SimpleValue> extractedArray;
 				aValue.AsArray(extractedArray);
-				unsigned int elementType = aValue.eType;
-				if (elementType >= TypeInfo::kObjectArray && elementType <= TypeInfo::kStructArray)
-					elementType -= 10;
+				unsigned int eelementType = aValue.eType;
+				if (eelementType >= TypeInfo::kObjectArray && eelementType <= TypeInfo::kStructArray)
+					eelementType -= 10;
 				bool result = arStorage.WriteValue<unsigned int>(extractedArray.size) == BSStorageDefs::kSuccess;
 				for (unsigned int uicurElement = 0; result && uicurElement < extractedArray.size; ++uicurElement)
-					result = WriteSingleValue(static_cast<TypeInfo::RawType>(elementType), arStorage, aHandleReaderWriter, extractedArray[uicurElement]);
+					result = WriteSingleValue(static_cast<TypeInfo::RawType>(eelementType), arStorage, aHandleReaderWriter, extractedArray[uicurElement]);
 				return result;
 			}
 		default:

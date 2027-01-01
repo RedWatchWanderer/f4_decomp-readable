@@ -110,9 +110,9 @@ private:
 NiObject* NiPSysBombModifier::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kPSysModifier);
-    NiPSysBombModifier* clone = new NiPSysBombModifier;
-    CopyMembers(clone, kCloning);
-    return clone;
+    NiPSysBombModifier* pkObject = new NiPSysBombModifier;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiPSysBombModifier_CreateClone
 

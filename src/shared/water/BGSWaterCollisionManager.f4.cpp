@@ -280,8 +280,8 @@ public:
 // src: PC_PDB_2019 0x1407d7ee0
 void BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData() const
 {
-    for (uint32_t i = 0; i < ObjectA.size; ++i) {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ObjectA[i]->hRef);
+    for (uint32_t I = 0; I < ObjectA.size; ++I) {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ObjectA[I]->hRef);
         if (spref) {
             if (spref->pLoadedData) {
                 spref->pLoadedData->fRelevantWaterHeight = -FLT_MAX;
@@ -527,7 +527,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
         const hknpBody& rBody = apPhysicsWorld->getBody(aBodyId);
         bool isCamera = false;
         bool bTrackBody = false;
-        TESObjectREFR* pRef = 0;
+        TESObjectREFR* ptarget = 0;
         switch (static_cast<COL_LAYER>(rBody.m_collisionFilterInfo & 0x7F))
         {
         case COL_LAYER_CLUTTER:
@@ -549,23 +549,23 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
         case COL_LAYER_CAMERASPHERE:
             if (AffectsCamera())
             {
-                TESWaterForm* pWater = pWaterType;
-                pRef = pPlayer_2;
+                TESWaterForm* pwater = pWaterType;
+                ptarget = pPlayer_2;
                 isCamera = true;
-                BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetCurrentWaterType(pWater);
-                if (pWater->pImageSpace)
-                    ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager_pInstance, pWater->pImageSpace + 0x20);
+                BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetCurrentWaterType(pwater);
+                if (pwater->pImageSpace)
+                    ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager_pInstance, pwater->pImageSpace + 0x20);
                 bTrackBody = true;
             }
             break;
         }
         if (bTrackBody)
         {
-            if (!pRef)
-                pRef = TESHavokUtilities::FindBodyIdRef(*apPhysicsWorld, aBodyId);
-            if (pRef)
+            if (!ptarget)
+                ptarget = TESHavokUtilities::FindBodyIdRef(*apPhysicsWorld, aBodyId);
+            if (ptarget)
             {
-                ObjectRefHandle htarget = pRef->GetHandle();
+                ObjectRefHandle htarget = ptarget->GetHandle();
                 const unsigned int uiIndex = Find(ObjectA, htarget, 0, &BGSWaterCollisionManager_FindByHandle);
                 if (uiIndex != 0xFFFFFFFF)
                 {
@@ -1125,14 +1125,14 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
 
     hkVector4f hkangVel;
     hkVector4f hkpos;
-    hkVector4f linVel;
+    hkVector4f hklinVel;
     hkSimdFloat32 mass;
     if (!bchar)
     {
         if (pMaterials->getEntry(body.m_materialId).m_triggerType != 0)
             return;
         hkpos = body.getTransform().getTranslation();
-        linVel = pphysicsWorld->getBodyLinearVelocity(aBodyId);
+        hklinVel = pphysicsWorld->getBodyLinearVelocity(aBodyId);
         pphysicsWorld->getBodyAngularVelocity(aBodyId, hkangVel);
         const hknpMotion& motion = pphysicsWorld->getMotion(body.m_motionId);
         hkSimdFloat32 motionMass;
@@ -1141,14 +1141,14 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
     }
     else
     {
-        linVel = hkVector4f::getZero();
+        hklinVel = hkVector4f::getZero();
         hkpos.m_quad = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&apRef->data.Location.x), vBS2HkScaleSC_BGSWaterCollisionManager), DirectX::g_XMMask3.v);
-        hkangVel = linVel;
+        hkangVel = hklinVel;
         mass = hkSimdFloat32(1.0f);
     }
 
     hkVector4f hklinPoint;
-    hklinPoint.setXYZ_W(linVel, mass);
+    hklinPoint.setXYZ_W(hklinVel, mass);
     const hkVector4f angVel = hkangVel;
     BSCurrent::Point myPoint(hkpos.m_quad, hklinPoint.m_quad, angVel.m_quad);
     if (arCurrents.Do(myPoint))
@@ -1163,12 +1163,12 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
         {
             hknpBSWorld* pImpulseWorld = apRef->pParentCell->GetHavokWorld()->spWorldNP;
             bhkWorldLock lock(pImpulseWorld, bhkWorldLock::kWrite);
-            hkSimdFloat32 dt;
-            dt.setFromFloat(afDeltaTime);
+            hkSimdFloat32 fdeltaSimd;
+            fdeltaSimd.setFromFloat(afDeltaTime);
             hkVector4f impulse;
-            impulse.setMul(dt, linVel2);
+            impulse.setMul(fdeltaSimd, linVel2);
             pImpulseWorld->applyBodyLinearImpulse(aBodyId, impulse);
-            impulse.setMul(dt, hkangPoint);
+            impulse.setMul(fdeltaSimd, hkangPoint);
             pImpulseWorld->applyBodyAngularImpulse(aBodyId, impulse);
         }
     }

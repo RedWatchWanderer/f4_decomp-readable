@@ -432,7 +432,7 @@ void CombatBehaviorDodgeThreat::Enter() {
   CombatBehaviorContextAvoidThreat *context = CombatBehaviorController_pCurrentThread->GetContext();
   bool bSuccess;
   if (context->spThreat) {
-    float fThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatScore;
+    float fcurrentThreatScore = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fThreatScore;
     CombatController *state = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     CombatHandlePtr_Actor spattacker(ActorSource(state->spCachedAttacker, ActorHandleCopy(state->hAttacker)));
     Actor *attacker = spattacker.pObject;
@@ -446,11 +446,11 @@ void CombatBehaviorDodgeThreat::Enter() {
       bSuccess = true;
     } else {
       const NiPoint3 &location = attacker->data.Location;
-      float fCheckTime = spcurrentPath != 0 ? fCombatDodgeMovingReactionTime_uValue_str : fCombatDodgeReactionTime_uValue_str;
+      float freactionTime = spcurrentPath != 0 ? fCombatDodgeMovingReactionTime_uValue_str : fCombatDodgeReactionTime_uValue_str;
       CombatThreat *threat = context->spThreat;
-      if ((threat->flags & 1) != 0 || threat->fStartTime - AITimer_fTimer > fCheckTime ||
+      if ((threat->flags & 1) != 0 || threat->fStartTime - AITimer_fTimer > freactionTime ||
           threat->fEndTime - AITimer_fTimer < 0.0f ||
-          !CheckThreatCollision(threat, attacker, location, 0.0f, fCheckTime)) {
+          !CheckThreatCollision(threat, attacker, location, 0.0f, freactionTime)) {
         NiPoint3 threatHeading;
         context->spThreat->GetThreatHeading(threatHeading);
         NiPoint3 leftVector = Cross(threatHeading, NiPoint3::UNIT_Z);
@@ -460,26 +460,26 @@ void CombatBehaviorDodgeThreat::Enter() {
         float fHeadingDot = delta.Dot(threatHeading);
         float fProj = fDistSq / fHeadingDot;
         float fSideSq = fProj * fProj - fDistSq;
-        float fSideOffset = sqrtf(fSideSq > 0.0f ? fSideSq : 0.0f);
+        float fthreatPerpDistance = sqrtf(fSideSq > 0.0f ? fSideSq : 0.0f);
         float fSideSign = Cross(delta, NiPoint3::UNIT_Z).Dot(threatHeading);
         if (fSideSign < 0.0f)
-          fSideOffset = -fSideOffset;
+          fthreatPerpDistance = -fthreatPerpDistance;
 
         float fActorWidth = Actor_GetWidth(attacker);
         float fHalfWidth = fActorWidth * 0.5f;
         int bChooseRight;
-        if (fabsf(fSideOffset) <= fHalfWidth)
+        if (fabsf(fthreatPerpDistance) <= fHalfWidth)
           bChooseRight = ChooseBestDir(CombatBehaviorController_pCurrentThread->pController->pCombatController, leftVector, -leftVector, 0.5f);
         else
-          bChooseRight = fSideOffset < 0.0f;
+          bChooseRight = fthreatPerpDistance < 0.0f;
         int iSide = bChooseRight ? 1 : 0;
 
-        unsigned int uiAnimFlags =
+        unsigned int uidodgeType =
             static_cast<unsigned int>(context->spThreat->GetClassType() == GetCombatThreatLOFType()) << 8;
         float fThreatRadius = context->spThreat->fRadius;
         float fminDistanceArray[3] = {
-            MaxFloat(fThreatRadius - fSideOffset + fActorWidth, fHalfWidth),
-            MaxFloat(fThreatRadius + fSideOffset + fActorWidth, fHalfWidth),
+            MaxFloat(fThreatRadius - fthreatPerpDistance + fActorWidth, fHalfWidth),
+            MaxFloat(fThreatRadius + fthreatPerpDistance + fActorWidth, fHalfWidth),
             FLT_MAX};
 
         NiPoint3 dodgeLocationArray[3] = {
@@ -488,18 +488,18 @@ void CombatBehaviorDodgeThreat::Enter() {
             NiPoint3::ZERO};
 
         CombatAnimation dodgeAnimationArray[3] = {
-            CombatAnimation(attacker, CombatAnimation::ANIM_DODGE, uiAnimFlags | 0),
-            CombatAnimation(attacker, CombatAnimation::ANIM_DODGE, uiAnimFlags | 1),
-            CombatAnimation(attacker, CombatAnimation::ANIM_DODGE, uiAnimFlags | 2)};
+            CombatAnimation(attacker, CombatAnimation::ANIM_DODGE, uidodgeType | 0),
+            CombatAnimation(attacker, CombatAnimation::ANIM_DODGE, uidodgeType | 1),
+            CombatAnimation(attacker, CombatAnimation::ANIM_DODGE, uidodgeType | 2)};
 
         bool bCrippled = Actor_GetMobilityCrippled(attacker) != 0;
         int iBest = 3;
         float fBestScore = real_7f7fffff;
-        bool bBackFirst = BSRandom::UnsignedInt() < 0x7fffffffu;
+        bool bdodgeBackFirst = BSRandom::UnsignedInt() < 0x7fffffffu;
         int edodgeDirectionArray[3] = {
-            bBackFirst ? 2 : iSide,
-            bBackFirst ? iSide : eDodgeAlternateSideArray[iSide],
-            bBackFirst ? eDodgeAlternateSideArray[iSide] : 2};
+            bdodgeBackFirst ? 2 : iSide,
+            bdodgeBackFirst ? iSide : eDodgeAlternateSideArray[iSide],
+            bdodgeBackFirst ? eDodgeAlternateSideArray[iSide] : 2};
 
         for (unsigned int i = 0; i < 3; ++i) {
           int iIndex = edodgeDirectionArray[i];
@@ -516,23 +516,23 @@ void CombatBehaviorDodgeThreat::Enter() {
             if (CheckDodgeStraightPath(controller, dodgeLocationArray[iIndex], fMinDistance, -1.0f) &&
                 !CheckThreatCollision(context->spThreat, attacker, dodgeLocationArray[iIndex], 0.0f, fCombatDodgeAnticipateThreatTime_uValue_str)) {
               NiPoint3 vec = dodgeLocationArray[iIndex] - location;
-              float fTime;
+              float ftime;
               if (fMinDistance < 0.0f)
-                fTime = fdodgeAnimationTime;
+                ftime = fdodgeAnimationTime;
               else {
                 float fMoveDist = vec.Length();
                 float fDodgeSpeed = CalcDodgeSpeed(attacker, CombatPath::SPEED_5, eDodgePathDirectionArray[iIndex]);
-                fTime = fMoveDist / fDodgeSpeed;
+                ftime = fMoveDist / fDodgeSpeed;
               }
               CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> movingActorCapsule;
               CombatMathUtilities::CreateMovingCapsule(attacker, vec, movingActorCapsule);
-              float fScore = CalcShapeThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, attacker, movingActorCapsule, 0.0f, fTime,
+              float fScore = CalcShapeThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, attacker, movingActorCapsule, 0.0f, ftime,
                                              (context->spThreat->flags & 1) != 0 ? context->spThreat
                                                                                  : NiPointer<CombatThreat>(0));
-              if (fScore < fBestScore && fScore <= fCombatDodgeAcceptableThreatScoreMult_uValue_str * fThreatScore) {
-                if (fTime < fCombatDodgeAnticipateThreatTime_uValue_str)
+              if (fScore < fBestScore && fScore <= fCombatDodgeAcceptableThreatScoreMult_uValue_str * fcurrentThreatScore) {
+                if (ftime < fCombatDodgeAnticipateThreatTime_uValue_str)
                   fScore += CalcPointThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, attacker, dodgeLocationArray[iIndex], 0.0f, fCombatDodgeAnticipateThreatTime_uValue_str, 0);
-                if (fScore < fBestScore && fScore <= fCombatDodgeAcceptableThreatScoreMult_uValue_str * fThreatScore) {
+                if (fScore < fBestScore && fScore <= fCombatDodgeAcceptableThreatScoreMult_uValue_str * fcurrentThreatScore) {
                   fBestScore = fScore;
                   iBest = iIndex;
                   if (fScore <= 0.0f)

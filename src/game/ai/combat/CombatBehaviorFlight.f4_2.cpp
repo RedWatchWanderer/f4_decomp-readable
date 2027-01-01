@@ -383,11 +383,11 @@ unsigned int BSTArray<Actor*, BSTSmallArrayHeapAllocator<1024> >::Add<CombatHand
 {
     unsigned int uiCapacity = QAllocSize();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(Actor*));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<CombatHandlePtr<Actor> >(uiIndex, 1, aP0);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(Actor*));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<CombatHandlePtr<Actor> >(iindex, 1, aP0);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Add_CombatHandlePtr_Actor
 
@@ -447,10 +447,10 @@ unsigned int BSTArray<Actor*, BSTSmallArrayHeapAllocator<1024> >::Add<NiPointer<
 {
     unsigned int uiCapacity = QAllocSize();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > functor(this);
-    unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(Actor*));
-    if (uiIndex != (unsigned int)-1) {
-        ConstructItems<NiPointer<PlayerCharacter> >(uiIndex, 1, aP0);
+    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(Actor*));
+    if (iindex != (unsigned int)-1) {
+        ConstructItems<NiPointer<PlayerCharacter> >(iindex, 1, aP0);
     }
-    return uiIndex;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_1024_PlayerCharacter

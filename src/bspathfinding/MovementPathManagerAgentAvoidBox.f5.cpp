@@ -459,8 +459,8 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
     {
     case STATE_IDLE:
     {
-        const IMovementQueryPathFollowing* pPath = static_cast<const IMovementQueryPathFollowing*>(pRegisterInterface->unknown018(IMovementQueryPathFollowing_TypeString));
-        if (pPath)
+        const IMovementQueryPathFollowing* ppathFollowing = static_cast<const IMovementQueryPathFollowing*>(pRegisterInterface->unknown018(IMovementQueryPathFollowing_TypeString));
+        if (ppathFollowing)
         {
             BSPathingLocation currentLocation;
             pMovementState->GetPathingLocation(currentLocation);
@@ -483,26 +483,26 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
 
                 NiPoint3A stoppingPoint;
                 float fpathDistToStop = 0.0f;
-                if (pPath->GetStoppingPoint(stoppingPoint, fpathDistToStop))
+                if (ppathFollowing->GetStoppingPoint(stoppingPoint, fpathDistToStop))
                 {
                     fdistanceToStop += pMovementState->GetMovementLength() * 0.5f;
                     NiPoint3A pointOnPath;
                     pointOnPath = stoppingPoint;
                     NiPoint3A tangentOnPath;
                     tangentOnPath = NiPoint3::ZERO;
-                    if (fpathDistToStop < fdistanceToStop || !pPath->GetPointAtDistance(fdistanceToStop, pointOnPath, tangentOnPath, -1.0f))
+                    if (fpathDistToStop < fdistanceToStop || !ppathFollowing->GetPointAtDistance(fdistanceToStop, pointOnPath, tangentOnPath, -1.0f))
                         fdistanceToStop = fpathDistToStop;
 
                     AvoidBoxQuery.Location = BSPathingLocation(pointOnPath, currentLocation);
 
                     SkipJumpNode skipJumps(fdistanceToStop, AvoidBoxQuery.Location, tangentOnPath);
-                    pPath->IterateOverNextNodes(skipJumps);
+                    ppathFollowing->IterateOverNextNodes(skipJumps);
 
                     NiPoint3 center = AvoidBoxQuery.Location.Location;
                     BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spdoor;
                     IsClosedDoorOnPath isClosedDoorOnPath(fdistanceToStop, spdoor);
-                    pPath->IterateOverNextNodes(isClosedDoorOnPath);
-                    if (isClosedDoorOnPath.IsDoorOnPath && ProcessDoorOnPath(spdoor, pPath))
+                    ppathFollowing->IterateOverNextNodes(isClosedDoorOnPath);
+                    if (isClosedDoorOnPath.IsDoorOnPath && ProcessDoorOnPath(spdoor, ppathFollowing))
                     {
                         eState = STATE_WAITING_FOR_DOOR;
                         eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
@@ -546,11 +546,11 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                         {
                             if (pRegisterInterface)
                             {
-                                IMovementMessageInterface* pMessages = static_cast<IMovementMessageInterface*>(pRegisterInterface->unknown018(IMovementMessageInterface_TypeString));
-                                if (pMessages)
+                                IMovementMessageInterface* pmessageInterface = static_cast<IMovementMessageInterface*>(pRegisterInterface->unknown018(IMovementMessageInterface_TypeString));
+                                if (pmessageInterface)
                                 {
                                     BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount> spMessage(new MovementMessageActivateDoor(res.spDoor));
-                                    pMessages->PostMessageA(spMessage);
+                                    pmessageInterface->PostMessageA(spMessage);
                                     eState = STATE_WAITING_FOR_DOOR;
                                     eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
                                     spLastDoor = res.spDoor;

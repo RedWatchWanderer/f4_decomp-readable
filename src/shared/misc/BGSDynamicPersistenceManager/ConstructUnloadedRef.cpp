@@ -240,15 +240,15 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
     arspOutRef = 0;
     pLastLoadedCell = 0;
     pLastLoadedWorld = 0;
-    TESFile* pFoundFile = 0;
+    TESFile* preffile = 0;
     TESForm* pParentSpace = TESForm::GetFormByNumericID(arData.iParentSpaceID);
     if (pParentSpace)
     {
         const TESFileArray* pArray = pParentSpace->SourceFiles.pArray;
-        int iFile = (pArray ? pArray->uiSize : 0) - 1;
-        for (; iFile >= 0 && !pFoundFile; --iFile)
+        int i = (pArray ? pArray->uiSize : 0) - 1;
+        for (; i >= 0 && !preffile; --i)
         {
-            TESFile* pFile = pParentSpace->GetFile(iFile)->GetThreadSafeFile(0x4000);
+            TESFile* pFile = pParentSpace->GetFile(i)->GetThreadSafeFile(0x4000);
             int iFormType = pParentSpace->cFormType;
             switch (iFormType)
             {
@@ -256,15 +256,15 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
             {
                 TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pParentSpace);
                 unsigned int uitempoffset = pCell->GetTempDataOffset(pFile);
-                bool bFound;
+                bool bload;
                 if (uitempoffset)
-                    bFound = pFile->SetOffset(uitempoffset);
+                    bload = pFile->SetOffset(uitempoffset);
                 else
-                    bFound = pFile->FindForm(pCell);
-                if (bFound && TESObjectCELL::FindReferenceInFile(pFile, arData.iRefID))
+                    bload = pFile->FindForm(pCell);
+                if (bload && TESObjectCELL::FindReferenceInFile(pFile, arData.iRefID))
                 {
                     pLastLoadedCell = pCell;
-                    pFoundFile = pFile;
+                    preffile = pFile;
                 }
                 break;
             }
@@ -276,7 +276,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
                     && TESObjectCELL::FindReferenceInFile(pFile, arData.iRefID))
                 {
                     pLastLoadedWorld = pWorld;
-                    pFoundFile = pFile;
+                    preffile = pFile;
                 }
                 break;
             }
@@ -285,10 +285,10 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
     }
     BGSSaveLoadGame_iThreadSpecificFlags |= 1;
     TESDataHandler_bSaveLoad = true;
-    if (pFoundFile && BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(pFoundFile, false, 0, true))
+    if (preffile && BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(preffile, false, 0, true))
     {
-        TESForm* pForm = TESForm::GetFormByNumericID(arData.iRefID);
-        arspOutRef = pForm ? pForm->IsReference() : 0;
+        TESForm* pref = TESForm::GetFormByNumericID(arData.iRefID);
+        arspOutRef = pref ? pref->IsReference() : 0;
     }
     if (arspOutRef.m_pObject)
     {
@@ -302,12 +302,12 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
             {
                 ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
                 pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
-                AIProcess* pProcess = pActor->pCurrentProcess;
+                AIProcess* pprocess = pActor->pCurrentProcess;
                 pActor->pCurrentProcess = 0;
-                if (pProcess)
+                if (pprocess)
                 {
-                    pProcess->~AIProcess();
-                    MemoryManager::Instance().Deallocate(pProcess, false);
+                    pprocess->~AIProcess();
+                    MemoryManager::Instance().Deallocate(pprocess, false);
                 }
             }
         }

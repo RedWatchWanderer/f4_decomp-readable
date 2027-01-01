@@ -119,12 +119,12 @@ void BGSTerrainVisibilityDataDB::DBTraits::Create(
     unsigned int uisize;
     arspStream->Read(&uisize, 4, ui64read);
     unsigned int uiBits = uisize * 8;
-    BSBitField<BSBitFieldHeapAllocator> *pBits = new BSBitField<BSBitFieldHeapAllocator>(uiBits);
-    if (arspStream->Read(pBits->GetData(), uisize, ui64read) != ::BSResource::EC_NONE || ui64read != uisize) {
-      pBits->Delete();
-      pBits = 0;
+    BSBitField<BSBitFieldHeapAllocator> *pbitfield = new BSBitField<BSBitFieldHeapAllocator>(uiBits);
+    if (arspStream->Read(pbitfield->GetData(), uisize, ui64read) != ::BSResource::EC_NONE || ui64read != uisize) {
+      pbitfield->Delete();
+      pbitfield = 0;
     }
-    arpResult = new BGSTerrainVisibilityData(pBits);
+    arpResult = new BGSTerrainVisibilityData(pbitfield);
     arspStream->Close();
   }
 }
@@ -718,21 +718,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x1407cf270
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = CArgsA[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -752,20 +752,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -916,15 +916,15 @@ bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool
 {
     CArgs cargs;
     Entry_t* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = pentry != 0;
-    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+    bool bresult = pentry != 0;
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
         while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
             if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
                 break;
             }
         }
     }
-    return popped;
+    return bresult;
 }
 
 template bool BSResource::EntryDBBase<
@@ -1030,21 +1030,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x1407cf510
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                arArgsResult->NameText = CArgsA[(uint32_t)(preq - aRequests)].NameText;
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -1064,20 +1064,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource

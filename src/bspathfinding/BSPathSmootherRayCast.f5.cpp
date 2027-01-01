@@ -124,36 +124,36 @@ bool PathSmootherActorWidthCast::TripleCheckSegmentAgainstNavMesh(
         fwd *= reach;
         NiPoint3 perp = NiPoint3::UNIT_Z.UnitCross(dir);
 
-        unsigned count = 1;
+        unsigned inumSideTests = 1;
         ok = true;
-        float offset = 0.0f;
+        float fsideOffset = 0.0f;
         if (abAllowExtraRaycasts) {
             float n = ceilf(step / fPseudoSweptSegmentMinObstacleWidth_uValue_str);
             step /= n;
-            count = (unsigned)n;
+            inumSideTests = (unsigned)n;
         }
 
         BSFastNavmeshEdgeLocation leftLoc, dummyLeftEnd, rightLoc, dummyRightEnd;
-        for (unsigned i = 0; i < count && ok; ++i) {
-            offset += step;
-            NiPoint3 leftStart = perp * offset;
-            NiPoint3 rightStart = -perp;
-            rightStart *= offset;
+        for (unsigned i = 0; i < inumSideTests && ok; ++i) {
+            fsideOffset += step;
+            NiPoint3 startLeftOffsetVec = perp * fsideOffset;
+            NiPoint3 startRightOffsetVec = -perp;
+            startRightOffsetVec *= fsideOffset;
             if (abStartNode) {
-                leftStart += fwd * 0.5f;
-                rightStart += fwd * 0.5f;
+                startLeftOffsetVec += fwd * 0.5f;
+                startRightOffsetVec += fwd * 0.5f;
             }
-            NiPoint3 leftEnd = perp * offset;
+            NiPoint3 leftEnd = perp * fsideOffset;
             NiPoint3 rightEnd = -perp;
-            rightEnd *= offset;
+            rightEnd *= fsideOffset;
             if (abGoalNode) {
                 NiPoint3 e = fwd * 0.5f;
                 leftEnd -= e;
                 rightEnd -= e;
             }
-            ok = (abIgnoreLeft || (CastOffset(startLoc, leftStart + startLoc.Location, leftLoc) &&
+            ok = (abIgnoreLeft || (CastOffset(startLoc, startLeftOffsetVec + startLoc.Location, leftLoc) &&
                                    CastOffset(leftLoc, leftEnd + arEndLocation, dummyLeftEnd))) &&
-                 (abIgnoreRight || (CastOffset(startLoc, rightStart + startLoc.Location, rightLoc) &&
+                 (abIgnoreRight || (CastOffset(startLoc, startRightOffsetVec + startLoc.Location, rightLoc) &&
                                     CastOffset(rightLoc, rightEnd + arEndLocation, dummyRightEnd)));
         }
     }

@@ -1048,10 +1048,10 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 bool MainMenu_CheckSaveDevice()
 {
     uint8_t* v0;
-    int32_t canSaveOnCurrentDevice;
+    int32_t eresult;
     uint8_t* allocate;
-    canSaveOnCurrentDevice = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-    if (((uint32_t)canSaveOnCurrentDevice == 1)) {
+    eresult = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
+    if (((uint32_t)eresult == 1)) {
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
@@ -1066,7 +1066,7 @@ bool MainMenu_CheckSaveDevice()
         MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameDeviceError, v0, WARN_SAVELOAD, false);
         return false;
     } else {
-        if (((uint32_t)canSaveOnCurrentDevice == 2)) {
+        if (((uint32_t)eresult == 2)) {
             MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameOutOfDiskSpace, 0, WARN_SAVELOAD, false);
         }
         BGSSaveLoadManager_ConvertSaveGames((uint8_t*)pSaveLoadManager);

@@ -239,24 +239,24 @@ struct TimerEventHandler
 void TimerEventHandler::Update(uint32_t* out)
 {
     ContextSave_GameScript_TimerEventHandler_Update save(0x12);
-    int a = GameVM_GetCurrentVMTime(rGameVM);
+    int uicurTime = GameVM_GetCurrentVMTime(rGameVM);
     int b = GameVM_GetCurrentVMMenuModeTime(rGameVM);
-    int c = GameVM_GetCurrentVMGameTime(rGameVM);
+    int uicurGameTime = GameVM_GetCurrentVMGameTime(rGameVM);
     {
         TimerEventHandler* r = this;
-        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listA, a);
+        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listA, uicurTime);
         BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listB, b);
-        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listC, c);
+        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listC, uicurGameTime);
     }
     {
         TimerEventHandler* pingTimers = this;
         int first = 0;
-        BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&pingTimers, &listD, a, &first, &sOnTimerEventC);
+        BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&pingTimers, &listD, uicurTime, &first, &sOnTimerEventC);
         int second = 0;
         int count = 0;
         if (!PlayerCharacter_IsSleepingorResting(pPlayer_2))
         {
-            BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&pingTimers, &listE, c, &count, &sOnTimerGameTimeEventC);
+            BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&pingTimers, &listE, uicurGameTime, &count, &sOnTimerGameTimeEventC);
             second = count;
         }
         *out = first + second;
@@ -1072,12 +1072,12 @@ uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a
     int64_t v1;
     int64_t *v2;
     uint32_t v3;
-    uint32_t v4;
+    uint32_t retVal;
     float home_10;
     uint32_t home_18;
 
     v1 = *a2;
-    v4 = 1;
+    retVal = 1;
     if ((v1 != 0) && (*(int64_t *)(v1 + 0x10) == *a1)) {
         if ((char)a1[2] != '\0') {
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMGameTime();
@@ -1093,9 +1093,9 @@ uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a
 
             std::_Xbad_function_call();
         }
-        v4 = (*(uint32_t (**)(int64_t *, uint32_t *, float *))(*v2 + 0x10))(v2,&home_18,&home_10);
+        retVal = (*(uint32_t (**)(int64_t *, uint32_t *, float *))(*v2 + 0x10))(v2,&home_18,&home_10);
     }
-    return v4;
+    return retVal;
 }
 }   // namespace ns_GameScript_ScriptTimerRelayFunctor_operator_call
 
@@ -2094,14 +2094,14 @@ void BGSGameScriptTimerEventHandler_lambda_7b9ecf76_operator_call(Context* conte
 
     GameScript_Internal_ScriptTimer* node = context->apScript->pPtr;
     int64_t delta = node->uiTargetTime - GameVM_GetCurrentVMTime(BSTSingletonSDMBase_pinstanceS_GameVM);
-    float elapsed = (float)delta * 0.001f;
+    float ftimeInSeconds = (float)delta * 0.001f;
 
     BSScript_Object_CastToString(context->apScript->pPtr->pObject, sobjectName, 0x400, 0);
 
     smessageBuffer.pString = 0;
     smessageBuffer.unk404 = 0;
 
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&smessageBuffer, "\t%s ID: %u - %.2f seconds left", sobjectName, context->apScript->pPtr->uiTimerID, (double)elapsed);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&smessageBuffer, "\t%s ID: %u - %.2f seconds left", sobjectName, context->apScript->pPtr->uiTimerID, (double)ftimeInSeconds);
 
     BSFixedString_operator_shl(arsMessage, smessageBuffer.pString != 0 ? smessageBuffer.pString : "");
 }
@@ -2158,11 +2158,11 @@ struct TimerDescriber {
 
 void TimerDescriber::BGSGameScriptTimerEventHandler_lambda_2f99d02b_operator_call(BSFixedString& arsMessage) {
     ScriptTimer* current = *apScript;
-    float hoursLeft = static_cast<float>(current->uiTargetTime - BSTSingletonSDMBase_pinstanceS_GameVM->GameVM_GetCurrentVMGameTime()) * 0.001f * 24.0f;
+    float ftimeInHours = static_cast<float>(current->uiTargetTime - BSTSingletonSDMBase_pinstanceS_GameVM->GameVM_GetCurrentVMGameTime()) * 0.001f * 24.0f;
     char sobjectName[1024];
     BSScript_Object_CastToString((*apScript)->pObject, sobjectName, sizeof(sobjectName), 0);
     BSStaticStringT_1024 smessageBuffer;
-    smessageBuffer.BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF("\t%s ID: %u - %.2f hours left", sobjectName, (*apScript)->uiTimerID, static_cast<double>(hoursLeft));
+    smessageBuffer.BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF("\t%s ID: %u - %.2f hours left", sobjectName, (*apScript)->uiTimerID, static_cast<double>(ftimeInHours));
     arsMessage = smessageBuffer.c_str();
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_2f99d02b_operator_call
@@ -2817,22 +2817,22 @@ template <class T, class Compare, class Allocator>
 template <class Functor>
 uint32_t BSTBinaryHeap<T, Compare, Allocator>::ConditionalRemoveImpl(const Functor& arFunctor)
 {
-    uint32_t uiRemoved = 0;
-    for (uint32_t uiIndex = 0; HeapArray.IsValidIndex(uiIndex); ++uiIndex) {
-        if (arFunctor(HeapArray[uiIndex])) {
+    uint32_t uiretVal = 0;
+    for (uint32_t uiindex = 0; HeapArray.IsValidIndex(uiindex); ++uiindex) {
+        if (arFunctor(HeapArray[uiindex])) {
             uint32_t uiLast = HeapArray.QSize() - 1;
-            if (uiIndex == uiLast) {
+            if (uiindex == uiLast) {
                 HeapArray.PopBack();
-                ++uiRemoved;
+                ++uiretVal;
                 continue;
             }
-            HeapArray[uiIndex].Swap(HeapArray[uiLast]);
+            HeapArray[uiindex].Swap(HeapArray[uiLast]);
             HeapArray.PopBack();
-            BSTBinaryHeap_MoveDown_BSTSmartPointer(this, uiIndex);
-            ++uiRemoved;
+            BSTBinaryHeap_MoveDown_BSTSmartPointer(this, uiindex);
+            ++uiretVal;
         }
     }
-    return uiRemoved;
+    return uiretVal;
 }
 
 template uint32_t BSTBinaryHeap<
@@ -4697,19 +4697,19 @@ bool BSTBinaryHeap_RemoveAtImpl_BSTSmartPointer(BSTBinaryHeap* heap, const FindT
 {
     bool removed = false;
 
-    for (uint32_t index = 0; index < heap->HeapArray_iSize; ++index) {
-        ScriptTimer* const timer = heap->HeapArray_pBuffer[index];
+    for (uint32_t uiindex = 0; uiindex < heap->HeapArray_iSize; ++uiindex) {
+        ScriptTimer* const timer = heap->HeapArray_pBuffer[uiindex];
         const bool matches = timer->pObject == arFunctor.TargetObj && timer->uiTimerID == arFunctor.uiTimerID;
         arFunctor.bFound = arFunctor.bFound || matches;
         if (!matches)
             continue;
 
         const uint32_t last = heap->HeapArray_iSize - 1;
-        if (index == last) {
+        if (uiindex == last) {
             ReleaseTimer(heap->HeapArray_pBuffer[last]);
             --heap->HeapArray_iSize;
         } else {
-            ScriptTimer** const slot = &heap->HeapArray_pBuffer[index];
+            ScriptTimer** const slot = &heap->HeapArray_pBuffer[uiindex];
             ScriptTimer** const lastSlot = &heap->HeapArray_pBuffer[last];
             ScriptTimer* const displaced = *slot;
             ScriptTimer* const moved = *lastSlot;
@@ -4717,9 +4717,9 @@ bool BSTBinaryHeap_RemoveAtImpl_BSTSmartPointer(BSTBinaryHeap* heap, const FindT
             *lastSlot = displaced;
             ReleaseTimer(heap->HeapArray_pBuffer[heap->HeapArray_iSize - 1]);
             --heap->HeapArray_iSize;
-            BSTBinaryHeap_MoveDown_BSTSmartPointer(heap, index);
+            BSTBinaryHeap_MoveDown_BSTSmartPointer(heap, uiindex);
         }
-        index = heap->HeapArray_iSize;
+        uiindex = heap->HeapArray_iSize;
         removed = true;
     }
     return removed;
@@ -6449,11 +6449,11 @@ uint32_t GameScript_Internal_ScriptTimerPtrArray::Add(const GameScript_Internal_
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(GameScript_Internal_ScriptTimerPtr));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<GameScript_Internal_ScriptTimerPtr*>(data)[index]) GameScript_Internal_ScriptTimerPtr(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(GameScript_Internal_ScriptTimerPtr));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<GameScript_Internal_ScriptTimerPtr*>(data)[iindex]) GameScript_Internal_ScriptTimerPtr(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ScriptTimer
 
@@ -6673,10 +6673,10 @@ struct BSTArray_GameScript_TimerEventHandler_WaitingTimer {
 // Releases a range of stored objects.  src: reasoned name
 void SlotArray_Release(BSTArray_GameScript_TimerEventHandler_WaitingTimer* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    GameScript_TimerEventHandler_WaitingTimer* slot = &self->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++slot)
+    GameScript_TimerEventHandler_WaitingTimer* ploc = &self->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
-        IVirtualMachine* object = slot->pVM;
+        IVirtualMachine* object = ploc->pVM;
         if (object)
         {
             if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -7215,19 +7215,19 @@ uint32_t BSTBinaryHeap_MoveDown_WaitingTimer(BSTBinaryHeap* heap, uint32_t aiInd
 
     do
     {
-        uint32_t child = aiIndex * 2 + 1;
-        if (child < count - 1)
+        uint32_t ichildIndex = aiIndex * 2 + 1;
+        if (ichildIndex < count - 1)
         {
-            uint32_t right = child + 1;
-            if (heap->HeapArray_pBuffer[child].uiTargetTime > heap->HeapArray_pBuffer[right].uiTargetTime)
-                child = right;
+            uint32_t right = ichildIndex + 1;
+            if (heap->HeapArray_pBuffer[ichildIndex].uiTargetTime > heap->HeapArray_pBuffer[right].uiTargetTime)
+                ichildIndex = right;
         }
 
-        if (heap->HeapArray_pBuffer[child].uiTargetTime > tempBuffer.uiTargetTime)
+        if (heap->HeapArray_pBuffer[ichildIndex].uiTargetTime > tempBuffer.uiTargetTime)
             break;
 
-        memcpy_s(&heap->HeapArray_pBuffer[aiIndex], 0x10, &heap->HeapArray_pBuffer[child], 0x10);
-        aiIndex = child;
+        memcpy_s(&heap->HeapArray_pBuffer[aiIndex], 0x10, &heap->HeapArray_pBuffer[ichildIndex], 0x10);
+        aiIndex = ichildIndex;
         count = heap->HeapArray_iSize;
     } while (aiIndex < count / 2);
 
@@ -7314,19 +7314,19 @@ uint32_t BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer>, GameS
     uint32_t uiFirstIndex = aiIndex;
     if (aiIndex < (uiHeapSize >> 1))
     {
-        uint32_t uiChild;
+        uint32_t ichildIndex;
         do
         {
-            uiChild = 2 * aiIndex + 1;
-            if (uiChild < uiHeapSize - 1)
+            ichildIndex = 2 * aiIndex + 1;
+            if (ichildIndex < uiHeapSize - 1)
             {
-                BSTSmartPointer<GameScript::Internal::ScriptTimer>* const pRight = &HeapArray[uiChild + 1];
-                GameScript::Internal::ScriptTimer* const pLeft = HeapArray[uiChild].m_pObject;
+                BSTSmartPointer<GameScript::Internal::ScriptTimer>* const pRight = &HeapArray[ichildIndex + 1];
+                GameScript::Internal::ScriptTimer* const pLeft = HeapArray[ichildIndex].m_pObject;
                 if (pLeft == nullptr || pRight->m_pObject == nullptr || pLeft->m_uiFireTime > pRight->m_pObject->m_uiFireTime)
-                    uiChild = uiChild + 1;
+                    ichildIndex = ichildIndex + 1;
             }
 
-            GameScript::Internal::ScriptTimer* const pChild = HeapArray[uiChild].m_pObject;
+            GameScript::Internal::ScriptTimer* const pChild = HeapArray[ichildIndex].m_pObject;
             if (pChild == nullptr)
                 break;
             if (tempBuffer.m_pObject == nullptr)
@@ -7334,10 +7334,10 @@ uint32_t BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer>, GameS
             if (pChild->m_uiFireTime > tempBuffer.m_pObject->m_uiFireTime)
                 break;
 
-            memcpy_s(&HeapArray[aiIndex], sizeof(tempBuffer), &HeapArray[uiChild], sizeof(tempBuffer));
+            memcpy_s(&HeapArray[aiIndex], sizeof(tempBuffer), &HeapArray[ichildIndex], sizeof(tempBuffer));
             uiHeapSize = HeapArray.size;
-            aiIndex = uiChild;
-        } while (uiChild < (uiHeapSize >> 1));
+            aiIndex = ichildIndex;
+        } while (ichildIndex < (uiHeapSize >> 1));
 
         if (aiIndex != uiFirstIndex)
             memcpy_s(&HeapArray[aiIndex], sizeof(tempBuffer), &tempBuffer, sizeof(tempBuffer));

@@ -213,11 +213,11 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
     BGSObjectInstanceT<TESObjectWEAP> weapon(arItem.pObject, arItem.spInstanceData.pPtr);
     float fweaponMinRange = weapon.GetMinRange();
     float fMaxRange = weapon.GetMaxRange();
-    float fAccuracy = weapon.GetUnkE0();
+    float fweaponRangeDamageMult = weapon.GetUnkE0();
     float fRange = fMaxRange;
-    if (!(fAccuracy >= 1.0f))
+    if (!(fweaponRangeDamageMult >= 1.0f))
     {
-        float fT = (fCombatInventoryOptimalWeaponRangeDamagePercent_uValue_str - fAccuracy) / (1.0f - fAccuracy);
+        float fT = (fCombatInventoryOptimalWeaponRangeDamagePercent_uValue_str - fweaponRangeDamageMult) / (1.0f - fweaponRangeDamageMult);
         fT = fT > 0.0f ? fT : 0.0f;
         fRange = (fMaxRange - fweaponMinRange) * (1.0f - fT) + fweaponMinRange;
     }
@@ -778,11 +778,11 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* apCombatContro
 {
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
     CombatHandlePtr<Actor> sptarget(CombatHandlePtrProxy<Actor>(apCombatController->spCachedTarget, apCombatController->hTarget));
-    float fScore = CombatFormulas::CalcCombatWeaponDPS(spattacker.pObject, sptarget.pObject, arWeapon, apAmmo,
+    float fscore = CombatFormulas::CalcCombatWeaponDPS(spattacker.pObject, sptarget.pObject, arWeapon, apAmmo,
         apCombatController->pCurrentCombatStyle);
     if (afMaxRange > fCombatRangedDistance.uValue.f)
-        fScore *= fCombatInventoryRangedScoreMult.uValue.f;
-    return fScore;
+        fscore *= fCombatInventoryRangedScoreMult.uValue.f;
+    return fscore;
 }
 }   // namespace ns_CombatInventoryItemRanged_CalculateScore_float
 

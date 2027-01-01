@@ -672,29 +672,29 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTabl
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry->next) {
+        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (pentry->next) {
             ScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (pentry->key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->pTerminator) {
+                    **arFunctor = pentry->value;
+                    ScatterTableEntry* pfree = pentry->next;
+                    if (pfree == table->pTerminator) {
                         if (previous)
                             previous->next = table->pTerminator;
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->next = 0;
                     }
                     ++table->uiFree;
                 } else {
-                    previous = entry;
-                    entry = entry->next;
+                    previous = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->pTerminator);
+            } while (!removed && pentry != table->pTerminator);
         }
     }
     return removed;
@@ -834,16 +834,16 @@ bool BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->pNext = pentry;
+                        pcoll->pNext = pentry;
                         Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
@@ -1100,11 +1100,11 @@ struct BhkCharProxyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BhkCharProxyControllerPtrArray::Add(BhkCharProxyController* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BhkCharProxyController*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BhkCharProxyController**>(data)[index]) BhkCharProxyController*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BhkCharProxyController*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BhkCharProxyController**>(data)[iindex]) BhkCharProxyController*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Add
 
@@ -1174,10 +1174,10 @@ struct Arr {
 
 extern "C" void BSTArray_ConstructDefaultItems_bhkCharProxyManager(bst_cdi::Arr* self, uint32_t aiStartIndex, uint32_t aiCount) {
     using namespace bst_cdi;
-    Elem* p = static_cast<Elem*>(self->alloc.data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++p) {
-        if (p) {
-            ::new (p) Elem();
+    Elem* ploc = static_cast<Elem*>(self->alloc.data) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc) {
+            ::new (ploc) Elem();
         }
     }
 }
@@ -1195,21 +1195,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator
 
@@ -1381,19 +1381,19 @@ void BSTScatterTableBase_Rehash_bhkCharProxyController(BSTScatterTableBase* tabl
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;
@@ -1675,18 +1675,18 @@ struct BSTArray {
 
 // Resizes the array, constructing or destroying items as needed.
 bool BSTArray::BSTArray_SetSize_bhkCharProxyManager(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Clear();
     } else if (aiNewSize == iSize) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > iAllocSize) {
         if (iAllocSize == 0) {
-            ok = BSTAlignedHeapArrayAllocatorBase_Allocate(this, 0x10, aiNewSize, sizeof(Item60));
+            bres = BSTAlignedHeapArrayAllocatorBase_Allocate(this, 0x10, aiNewSize, sizeof(Item60));
         } else {
-            ok = BSTAlignedHeapArrayAllocatorBase_Reallocate(this, 0x10, aiNewSize, iSize, 0, 0, sizeof(Item60));
+            bres = BSTAlignedHeapArrayAllocatorBase_Reallocate(this, 0x10, aiNewSize, iSize, 0, 0, sizeof(Item60));
         }
-        if (!ok) {
+        if (!bres) {
             goto done;
         }
         BSTArray_ConstructDefaultItems_bhkCharProxyManager(this, iSize, aiNewSize - iSize);
@@ -1697,7 +1697,7 @@ bool BSTArray::BSTArray_SetSize_bhkCharProxyManager(uint32_t aiNewSize) {
     }
     iSize = aiNewSize;
 done:
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_bhkCharProxyManager
 
@@ -1764,10 +1764,10 @@ void CharProxyBeforeWholePhysicsUpdateTask::process()
 {
     ProfileLog* log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
     if (log->current < log->end) {
-        ProfileEvent* event = log->current;
-        event->vftable = "TtbhkCharProxyManager-CharProxyBeforeWholePhysicsUpdateTask";
-        event->ticks = (unsigned int)__rdtsc();
-        log->current = event + 1;
+        ProfileEvent* h = log->current;
+        h->vftable = "TtbhkCharProxyManager-CharProxyBeforeWholePhysicsUpdateTask";
+        h->ticks = (unsigned int)__rdtsc();
+        log->current = h + 1;
     }
 
     bhkAutoWorldMark_UseEmptyMarks[0] = 1;

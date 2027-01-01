@@ -272,14 +272,14 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
         float maxXY = (dx > dy) ? dx : dy;
         float gz = goal.z;
         float sz = start.z;
-        float zMin = (sz < gz) ? sz : gz;
+        float fzmin = (sz < gz) ? sz : gz;
         float zMax = (sz > gz) ? sz : gz;
         // Q14: 3D center with Z midpoint (dead-stored after BoundsMin.z/BoundsMax.z overrides) matches the XMM register/schedule order in the direct bounds block
-        NiPoint3 c((start.x + goal.x) * 0.5f, (start.y + goal.y) * 0.5f, (zMin + zMax) * 0.5f);
+        NiPoint3 c((start.x + goal.x) * 0.5f, (start.y + goal.y) * 0.5f, (fzmin + zMax) * 0.5f);
         NiPoint3 h(maxXY * 0.5f, maxXY * 0.5f, 0.0f);
         BoundsMin = c - h;
         BoundsMax = c + h;
-        BoundsMin.z = zMin;
+        BoundsMin.z = fzmin;
         BoundsMax.z = zMax;
         if (!InitRayCasts()) {
             aRetPath.eResult = Failure;
@@ -451,23 +451,23 @@ bool BSPathingSearchRayCast::RayCastRecurse(const BSPathingLocation& arStart, co
     pathArray.Add(NiPoint3(lastX,lastY,lastZ));
 
     NiPoint3 snappedGoal = NiPoint3::ZERO;
-    bool success = true;
-    for (int i=0; i<=isteps && success; ++i) {
-        NiPoint3 currentPos = i < isteps ? NiPoint3(lastX,lastY,lastZ) + fActorRadius * direction : NiPoint3(arGoal);
+    bool brayCastPassed = true;
+    for (int s=0; s<=isteps && brayCastPassed; ++s) {
+        NiPoint3 currentPos = s < isteps ? NiPoint3(lastX,lastY,lastZ) + fActorRadius * direction : NiPoint3(arGoal);
         currentPos.z = lastZ;
-        success = RayCast(currentStart,currentPos,snappedGoal,fMaxStep);
-        if (!success && fMaxJump > 0.0f && RayCast(currentStart,currentPos,snappedGoal,fMaxJump)) {
+        brayCastPassed = RayCast(currentStart,currentPos,snappedGoal,fMaxStep);
+        if (!brayCastPassed && fMaxJump > 0.0f && RayCast(currentStart,currentPos,snappedGoal,fMaxJump)) {
             float minStep = fJumpMoveDistanceC / fActorRadius;
-            float t = float(i) - fJumpStartDistanceC / fActorRadius;
+            float t = float(s) - fJumpStartDistanceC / fActorRadius;
             if (t <= minStep) t = minStep;
             int j = int(t);
-            NiPoint3 jumpPoint = j < i ? pathArray[j] + (pathArray[j+1] - pathArray[j]) * (t-float(j)) : NiPoint3(pathArray[j]);
+            NiPoint3 jumpPoint = j < s ? pathArray[j] + (pathArray[j+1] - pathArray[j]) * (t-float(j)) : NiPoint3(pathArray[j]);
             void* memory = MemoryManager::Instance().Allocate(sizeof(MovementMessageJump),0,false);
             ActionPtr action(memory ? new (memory) MovementMessageJump(fMaxJump) : 0);
             BSPathingLocation jumpLocation, landingLocation;
             BSTArray_Add_576_MovementMessage(&arPathNodeArray,BSPathingLocation_ctor_NiPoint3(&jumpLocation,jumpPoint,arStart),&action);
             BSTArray_Add_BSPathingNode_576(&arPathNodeArray,BSPathingLocation_ctor_NiPoint3(&landingLocation,snappedGoal,arStart));
-            success = true;
+            brayCastPassed = true;
         }
         currentStart = snappedGoal;
         lastX=snappedGoal.x; lastY=snappedGoal.y; lastZ=snappedGoal.z;
@@ -475,7 +475,7 @@ bool BSPathingSearchRayCast::RayCastRecurse(const BSPathingLocation& arStart, co
     }
     BSPathingLocation end;
     BSTArray_Add_BSPathingNode_576(&arPathNodeArray,BSPathingLocation_ctor_NiPoint3(&end,snappedGoal,arStart));
-    return success && fabsf(snappedGoal.z - arGoal.z) < 64.0f;
+    return brayCastPassed && fabsf(snappedGoal.z - arGoal.z) < 64.0f;
 }
 }   // namespace ns_BSPathingSearchRayCast_RayCastRecurse
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

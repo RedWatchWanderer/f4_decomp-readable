@@ -340,13 +340,13 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short auiIndex)
         return;
     unsigned short n = usA + usAdjacentMeshCount;
     if (auiIndex < n) {
-        unsigned short newCount = n - 1;
+        unsigned short usnewSize = n - 1;
         unsigned int* pnewArray = 0;
-        if (newCount) {
-            pnewArray = new unsigned int[newCount];
+        if (usnewSize) {
+            pnewArray = new unsigned int[usnewSize];
             memcpy_s(pnewArray, (unsigned short)(auiIndex * 4), pAdjacentMeshesA, (unsigned short)(auiIndex * 4));
-            if (auiIndex < newCount)
-                memcpy_s(pnewArray + auiIndex, (unsigned short)((newCount - auiIndex) * 4), pAdjacentMeshesA + auiIndex + 1, (unsigned short)((newCount - auiIndex) * 4));
+            if (auiIndex < usnewSize)
+                memcpy_s(pnewArray + auiIndex, (unsigned short)((usnewSize - auiIndex) * 4), pAdjacentMeshesA + auiIndex + 1, (unsigned short)((usnewSize - auiIndex) * 4));
         }
         if (auiIndex < usPreferredStartIndex)
             --usPreferredStartIndex;
@@ -355,7 +355,7 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short auiIndex)
             MemAccess::Update();
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(old, false);
         pAdjacentMeshesA = pnewArray;
-        usAdjacentMeshCount = newCount;
+        usAdjacentMeshCount = usnewSize;
     }
 }
 }   // namespace ns_BSNavmeshInfo_RemoveAdjacentMeshByIndex
@@ -462,9 +462,9 @@ public:
 // src: PC_PDB_2019 0x14250f0d0
 BSNavmeshArrayLock::BSNavmeshArrayLock(const BSScrapArray<const BSNavmeshInfo*>& arNavmeshes)
 {
-    unsigned int count = arNavmeshes.iSize;
-    Navmeshes.SetSize(count);
-    for (unsigned int i = 0; i < count; ++i)
+    unsigned int uicount = arNavmeshes.iSize;
+    Navmeshes.SetSize(uicount);
+    for (unsigned int i = 0; i < uicount; ++i)
     {
         const BSNavmeshInfo* info = arNavmeshes.pBuffer[i];
         if (info)
@@ -764,21 +764,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo_2(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* res = 0;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo_2
 
@@ -916,8 +916,8 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
     functor.allocator = &this_->allocator;
     functor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
-    bool result = BSTArrayBase_InitialReserve(&this_->base, &functor, aiInitialSize, sizeof(AttenIndexPair));
-    if (result && initial != 0)
+    bool bres = BSTArrayBase_InitialReserve(&this_->base, &functor, aiInitialSize, sizeof(AttenIndexPair));
+    if (bres && initial != 0)
     {
         uint64_t* pBuffer = (uint64_t*)this_->allocator.data;
         for (uint64_t i = initial; i != 0; --i)
@@ -928,7 +928,7 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
         }
         this_->base.size = initial;
     }
-    return result;
+    return bres;
 }
 
 // @f4 0x14250f7f0  bspathfinding/bstpathingfactory.h:42
@@ -1138,7 +1138,7 @@ public:
 
 // src: PC_PDB_2019 0x14250f990
 bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (GetData()) {
             uint32_t count = size;
@@ -1150,14 +1150,14 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > GetCapacity()) {
         if (GetCapacity() == 0) {
-            ok = Allocate(aiNewSize, sizeof(Elem));
+            bres = Allocate(aiNewSize, sizeof(Elem));
         } else {
-            ok = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
+            bres = Reallocate(aiNewSize, size, 0, 0, sizeof(Elem));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_BSTSmartPointer_256(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -1165,10 +1165,10 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
     } else {
         BSTArray_ConstructDefaultItems_BSTSmartPointer_256(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSNavmesh
 
@@ -1241,9 +1241,9 @@ struct ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator 
 
 bool BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator(Saver_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* saver, ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* list)
 {
-    uint32_t count = list->iSize;
-    saver->WriteUInt(count);
-    for (uint32_t i = 0; i < count; ++i) {
+    uint32_t isize = list->iSize;
+    saver->WriteUInt(isize);
+    for (uint32_t i = 0; i < isize; ++i) {
         Item_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator** items = list->pBuffer;
         if (items[i]) {
             uint32_t id = items[i]->GetTypeID();

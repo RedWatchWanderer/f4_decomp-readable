@@ -261,8 +261,8 @@ void SettingUpdated(const Setting& arSetting) {
         atexit(atexit_SettingHandlerMap_anonymous_namespace_QSettingEventHandlers_mHandlers);
     }
     SettingHandlerTable& kHandlers = mHandlers_at_8;
-    SettingHandler pHandler;
-    if (kHandlers.Find(&arSetting, pHandler)) pHandler(arSetting);
+    SettingHandler fn;
+    if (kHandlers.Find(&arSetting, fn)) fn(arSetting);
 }
 }
 }   // namespace ns_SettingHandlerMap_SettingUpdated
@@ -374,30 +374,30 @@ struct TypedValue {
 // length with its terminator for strings, and 0 for anything else.
 uint32_t TypedValue::Setting_DataSize() const
 {
-    uint32_t size = 0;
+    uint32_t uisize = 0;
     if (pKey) {
         switch (*pKey) {
         case 'b':
         case 'c':
         case 'h':
-            size = 1;
+            uisize = 1;
             break;
         case 'a':
         case 'f':
         case 'i':
         case 'r':
         case 'u':
-            size = 4;
+            uisize = 4;
             break;
         case 'S':
         case 's':
             if (uValue) {
-                size = static_cast<uint32_t>(strlen(uValue)) + 1;
+                uisize = static_cast<uint32_t>(strlen(uValue)) + 1;
             }
             break;
         }
     }
-    return size;
+    return uisize;
 }
 
 // @f4 0x141c92250  bsmain/Setting.cpp:36
@@ -472,29 +472,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -559,34 +559,34 @@ struct RmTable {
 bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, RemoveAtFunctor& matchFn) {
     bool removed = false;
     if (entries) {
-        RmEntry* cur = &entries[hash & (uiSize - 1)];
-        if (cur->pNext) {
+        RmEntry* pentry = &entries[hash & (uiSize - 1)];
+        if (pentry->pNext) {
             uint64_t k = key;
             RmEntry* prev = 0;
             do {
-                if (cur->Key == k) {
-                    removed = (matchFn.pFn == cur->Value);
+                if (pentry->Key == k) {
+                    removed = (matchFn.pFn == pentry->Value);
                     if (removed) {
-                        RmEntry* next = cur->pNext;
-                        if (next == pTerminator) {
+                        RmEntry* pfree = pentry->pNext;
+                        if (pfree == pTerminator) {
                             if (prev) {
                                 prev->pNext = pTerminator;
                             }
-                            cur->pNext = 0;
+                            pentry->pNext = 0;
                         } else {
-                            cur->pNext = 0;
-                            memcpy_s(cur, sizeof(RmEntry), next, sizeof(RmEntry));
-                            next->pNext = 0;
+                            pentry->pNext = 0;
+                            memcpy_s(pentry, sizeof(RmEntry), pfree, sizeof(RmEntry));
+                            pfree->pNext = 0;
                         }
                         ++uiFree;
                     } else {
-                        cur = pTerminator;
+                        pentry = pTerminator;
                     }
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != pTerminator);
+            } while (!removed && pentry != pTerminator);
         }
     }
     return removed;
@@ -664,16 +664,16 @@ void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
 void BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
+    PoolEntry* pentry = owner->entries;
+    if (pentry != 0) {
         uint32_t uisize = owner->count;
         while (uisize != 0) {
             uisize--;
-            if (entry->handle != 0) {
-                release(entry, entry->payload);
-                entry->handle = 0;
+            if (pentry->handle != 0) {
+                release(pentry, pentry->payload);
+                pentry->handle = 0;
             }
-            entry++;
+            pentry++;
         }
         if (freeEntries) {
             PoolEntry* block = owner->entries;
@@ -720,13 +720,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunct
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -740,22 +740,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunct
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableHeapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -930,21 +930,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_Setting_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_Setting_2
 
@@ -1128,19 +1128,19 @@ void BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(BSTScatterT
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_Setting_ptr_void_Setting* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_Setting_ptr_void_Setting* entries = static_cast<BSTScatterTableEntry_Setting_ptr_void_Setting*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_Setting_ptr_void_Setting), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_Setting_ptr_void_Setting), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry_Setting_ptr_void_Setting* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

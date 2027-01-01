@@ -281,8 +281,8 @@ bool GameScript::InventoryEventHandler::ValidInventoryFilter(TESForm const* apFi
     bool bvalid = (apFilter == nullptr);
     if (!bvalid)
     {
-        uint32_t type = apFilter->cFormType;
-        bvalid = (type == 0x5e || type == 4 || type == 8 || TESContainer_ContainerCanHoldType(type) != false);
+        uint32_t etype = apFilter->cFormType;
+        bvalid = (etype == 0x5e || etype == 4 || etype == 8 || TESContainer_ContainerCanHoldType(etype) != false);
     }
     return bvalid;
 }
@@ -1264,26 +1264,26 @@ static __forceinline bool ReadCount(const BSStorage& storage, uint32_t& count) {
 bool InventoryFilter::Load(const BSStorage& aStorage, uint16_t ausLoadVersion) {
     uint32_t count2 = 0;
     uint32_t count1 = 0;
-    bool ok = ReadCount(aStorage, count1);
-    if (ok && ausLoadVersion < 2) {
-        ok = ReadCount(aStorage, count2);
+    bool bretVal = ReadCount(aStorage, count1);
+    if (bretVal && ausLoadVersion < 2) {
+        bretVal = ReadCount(aStorage, count2);
     }
     uint32_t uiformID = 0;
-    for (uint32_t i = 0; ok && i < count1; ++i) {
-        ok = GameScript::ReadFormIDFromSave(aStorage, uiformID);
-        if (ok) {
+    for (uint32_t i = 0; bretVal && i < count1; ++i) {
+        bretVal = GameScript::ReadFormIDFromSave(aStorage, uiformID);
+        if (bretVal) {
             set.Insert(uiformID);
         }
     }
-    if (ok && ausLoadVersion < 2) {
-        for (uint32_t i = 0; ok && i < count2; ++i) {
-            ok = GameScript::ReadFormIDFromSave(aStorage, uiformID);
-            if (ok) {
+    if (bretVal && ausLoadVersion < 2) {
+        for (uint32_t i = 0; bretVal && i < count2; ++i) {
+            bretVal = GameScript::ReadFormIDFromSave(aStorage, uiformID);
+            if (bretVal) {
                 set.Insert(uiformID);
             }
         }
     }
-    return ok;
+    return bretVal;
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_Load
 
@@ -2622,30 +2622,30 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 {
     bool bresult = false;
     if (apTable) {
-        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     bresult = true;
-                    BSTScatterTableEntry* next = entry->pNext;
-                    if (next == table->sentinel) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
                         if (previous)
                             previous->pNext = table->sentinel;
-                        entry->pNext = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&entry->Key);
+                        pentry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&pentry->Key);
                     } else {
-                        entry->pNext = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&entry->Key);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&pentry->Key);
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    previous = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!bresult && entry != table->sentinel);
+            } while (!bresult && pentry != table->sentinel);
         }
     }
     return bresult;
@@ -3254,18 +3254,18 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_InventoryFilter(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->pTable;
-    if (slot) {
+    Slot* pentry = container->pTable;
+    if (pentry) {
         uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (slot->field_10) {
-                    aFunctor(slot, &slot->field_08);
-                    slot->field_10 = 0;
-                    BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(slot);
+                if (pentry->field_10) {
+                    aFunctor(pentry, &pentry->field_08);
+                    pentry->field_10 = 0;
+                    BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(pentry);
                 }
-                ++slot;
+                ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
@@ -3547,13 +3547,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTSmartPointer_BSScript_Object* aKey, const BSTSmartPointer_GameScript_Internal_InventoryFilter* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* cur = entry;
+            BSTScatterTableEntry* cur = phead;
             do {
                 if (cur->Key.pPtr == aKey->pPtr) {
                     cur->Value = *aValue;
@@ -3566,18 +3566,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InventoryFilter(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pPtr, 0);
-                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_InventoryFilter(freeEntry, entry->pNext, aKey, aValue);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pPtr, 0);
+                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        BSTScatterTableKernel_ConstructEntry_InventoryFilter(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-                        home->pNext = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_InventoryFilter(entry, sentinel, aKey, aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                        pcoll->pNext = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_InventoryFilter(phead, sentinel, aKey, aValue);
                     }
                     result = true;
                 }
@@ -4414,15 +4414,15 @@ struct BSTSmartPointer_GameScript_Internal_InventoryFilter {
 // Assigns other, releasing the old data.
 BSTSmartPointer_GameScript_Internal_InventoryFilter& BSTSmartPointer_GameScript_Internal_InventoryFilter::BSTSmartPointer_operator_assign_InventoryFilter(const BSTSmartPointer_GameScript_Internal_InventoryFilter& aRhs) {
     GameScript_Internal_InventoryFilter* incoming = aRhs.pPtr;
-    GameScript_Internal_InventoryFilter* old = pPtr;
-    if (incoming != old) {
+    GameScript_Internal_InventoryFilter* ptmp = pPtr;
+    if (incoming != ptmp) {
         if (incoming) {
             _InterlockedIncrement(&incoming->uiRefCount);
         }
         pPtr = incoming;
-        if (old && !_InterlockedDecrement(&old->uiRefCount)) {
-            old->payload.BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy();
-            GetMemoryManager()->Deallocate(old, false);
+        if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount)) {
+            ptmp->payload.BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy();
+            GetMemoryManager()->Deallocate(ptmp, false);
         }
     }
     return *this;
@@ -5160,26 +5160,26 @@ struct BSTScatterTableKernel
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
-    HashNode* found = NULL;
+    HashNode* presult = NULL;
     if (apTable != NULL)
     {
         uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* node = &apTable[bucket];
-        if (node != NULL && node->next != NULL)
+        HashNode* pentry = &apTable[bucket];
+        if (pentry != NULL && pentry->next != NULL)
         {
             void* target = aKey->pointer;
             do
             {
-                if (node->key == target)
+                if (pentry->key == target)
                 {
-                    found = node;
+                    presult = pentry;
                     break;
                 }
-                node = node->next;
-            } while (node != NULL && node != table->pTerminator);
+                pentry = pentry->next;
+            } while (pentry != NULL && pentry != table->pTerminator);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2
 
@@ -5587,19 +5587,19 @@ void BSTScatterTableBase_Rehash_InventoryFilter(BSTScatterTableBase* table)
 {
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = newCapacity;
-	table->uiFree = newCapacity;
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = uinewsize;
+	table->uiFree = uinewsize;
 	table->pTable = entries;
-	table->uiLastFree = newCapacity;
+	table->uiLastFree = uinewsize;
 	if (entries)
 	{
 		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
+		for (uint32_t n = uinewsize; n != 0; --n)
 		{
 			slot->pNext = NULL;
 			++slot;

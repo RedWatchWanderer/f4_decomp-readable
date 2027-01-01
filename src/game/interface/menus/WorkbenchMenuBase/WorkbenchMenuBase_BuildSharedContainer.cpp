@@ -187,9 +187,9 @@ void WorkbenchMenuBase::BuildSharedContainer() {
     spSharedContainerRef = 0;
     spSharedContainerRef = CreateReference();
     TESForm_SetTemporary(spSharedContainerRef.m_pObject);
-    TESObjectREFR *workshop = spWorkbenchRef.m_pObject ? Workshop::GetWorkshop(*spWorkbenchRef.m_pObject) : 0;
-    if (workshop)
-        SetObjectReference(spSharedContainerRef.m_pObject, workshop->data.pObjectReference);
+    TESObjectREFR *pworkshop = spWorkbenchRef.m_pObject ? Workshop::GetWorkshop(*spWorkbenchRef.m_pObject) : 0;
+    if (pworkshop)
+        SetObjectReference(spSharedContainerRef.m_pObject, pworkshop->data.pObjectReference);
     else {
         TESObjectREFR *base = spWorkbenchRef.m_pObject && TESObjectREFR_HasContainer(spWorkbenchRef.m_pObject)
                                   ? spWorkbenchRef.m_pObject
@@ -197,25 +197,25 @@ void WorkbenchMenuBase::BuildSharedContainer() {
         SetObjectReference(spSharedContainerRef.m_pObject, base->data.pObjectReference);
     }
     TESObjectREFR_RemoveAllItems(spSharedContainerRef.m_pObject, 0, ITEM_REMOVE_REASON(0));
-    TESObjectREFR *linked = 0;
+    TESObjectREFR *plinkedContainer = 0;
     // Q14: Check the keyword inside the workbench guard before selecting the fallback.
     if (spWorkbenchRef.m_pObject)
-        linked = LinkedWorkbenchContainer_DO_pForm ? TESObjectREFR_GetLinkedRef(spWorkbenchRef.m_pObject, LinkedWorkbenchContainer_DO_pForm) : 0;
-    spWorkbenchContainerRef = linked ? linked : spWorkbenchRef.m_pObject;
+        plinkedContainer = LinkedWorkbenchContainer_DO_pForm ? TESObjectREFR_GetLinkedRef(spWorkbenchRef.m_pObject, LinkedWorkbenchContainer_DO_pForm) : 0;
+    spWorkbenchContainerRef = plinkedContainer ? plinkedContainer : spWorkbenchRef.m_pObject;
     SharedContainersA.Clear();
-    if (!workshop && linked)
-        workshop = Workshop::GetWorkshop(*linked);
-    if (workshop) {
+    if (!pworkshop && plinkedContainer)
+        pworkshop = Workshop::GetWorkshop(*plinkedContainer);
+    if (pworkshop) {
         if (spWorkbenchRef.m_pObject)
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(&SharedContainersA, spWorkbenchRef);
         RefPtr spcont;
-        Workshop::GetWorkshopContainer(*workshop, spcont);
+        Workshop::GetWorkshopContainer(*pworkshop, spcont);
         if (spcont.m_pObject)
             SharedContainersA.Push(spcont);
-        if (linked)
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(&SharedContainersA, linked);
+        if (plinkedContainer)
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(&SharedContainersA, plinkedContainer);
         BGSLocation *pcurrloc =
-            workshop && TESObjectREFR_GetCurrentLocation(workshop) ? BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(workshop), Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
+            pworkshop && TESObjectREFR_GetCurrentLocation(pworkshop) ? BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(pworkshop), Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
         ScrapArray otherContainersA;
         Workshop_AddOtherContainers(otherContainersA, pcurrloc, false);
         BSTArray_AppendTo_TESObjectREFR(&otherContainersA, SharedContainersA);
@@ -230,9 +230,9 @@ void WorkbenchMenuBase::BuildSharedContainer() {
             TESObjectREFR_CopyInventoryList(spWorkbenchRef.m_pObject, spSharedContainerRef.m_pObject, false, true);
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(&SharedContainersA, spWorkbenchRef);
         }
-        if (linked) {
-            TESObjectREFR_CopyInventoryList(linked, spSharedContainerRef.m_pObject, false, true);
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(&SharedContainersA, linked);
+        if (plinkedContainer) {
+            TESObjectREFR_CopyInventoryList(plinkedContainer, spSharedContainerRef.m_pObject, false, true);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(&SharedContainersA, plinkedContainer);
         }
         TESObjectREFR_CopyInventoryList(pPlayer_2, spSharedContainerRef.m_pObject, false, true);
         BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(&SharedContainersA, NiPointer<PlayerCharacter>(pPlayer_2));

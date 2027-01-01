@@ -1044,18 +1044,18 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
 // Collects the result and runs the handler under the thread flag.  src: reasoned name
 bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimateA, bool abMapBonesC)
 {
-    bool bHandled = false;
+    bool breturnVal = false;
     FlagSave kSave;
     kSave.m_uiSaved = etMemContextS;
     etMemContextS = 0x73;
     void* spheldManager = NULL;
     if (GetResult(&spheldManager))
-        bHandled = BSAnimationGraphManager_SetTargets(spheldManager, arNodeToAnimateA, abMapBonesC);
+        breturnVal = BSAnimationGraphManager_SetTargets(spheldManager, arNodeToAnimateA, abMapBonesC);
 
     ReleaseResult((BSAnimationGraphManager*)spheldManager);
 
     etMemContextS = kSave.m_uiSaved;
-    return bHandled;
+    return breturnVal;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray
 
@@ -1143,15 +1143,15 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGrap
 {
     BSAnimationGraphManager* spoldManager = 0;
     GetAnimationGraphManagerImpl(spoldManager);
-    const bool result = SetAnimationGraphManagerImpl(aspAnimGraphMgr);
-    if (result && aspAnimGraphMgr != spoldManager)
+    const bool bretVal = SetAnimationGraphManagerImpl(aspAnimGraphMgr);
+    if (bretVal && aspAnimGraphMgr != spoldManager)
         PostChangeAnimationManager(aspAnimGraphMgr, spoldManager);
     if (BSAnimationGraphManager* p = spoldManager)
     {
         if (_InterlockedDecrement(&p->refCount) == 0)
             delete p;
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphManager
 
@@ -2015,10 +2015,10 @@ void BSAnimationGraphManager::BSAnimationGraphManager_ForEachAnimationGraph_NiPo
     etMemContextS = 0x73;
     SpinLockScope locker = { &slUpdateLock };
     BSSpinLock_Lock(locker.lock, NULL);
-    for (uint32_t i = 0; i < spGraphA_iSize; ++i) {
+    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize; ++uigraph) {
         Element** elements =
             (elementCapacity & 0x80000000) ? elementStorage.localElements : elementStorage.heapElements;
-        Element* element = elements[i];
+        Element* element = elements[uigraph];
         if (element) {
             arFunctor->bSuccessful = BShkbAnimationGraph_SetVariableImpl_NiPoint3(element, arFunctor, &arFunctor->Variable) || arFunctor->bSuccessful;
         }
@@ -2312,13 +2312,13 @@ public:
 void BSAnimationGraphManager::ForEachAnimationGraph(ResetVariableFunctor& arFunctor) throw()
 {
     MemoryContextScope context(0x73);
-    BSAutoLock<BSSpinLock> locker(slUpdateLock);
+    BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; i < spGraphA_iSize && result == BSContainer::kContinue; ++i)
+    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::kContinue; ++uigraph)
     {
         BSTSmartPointer<BShkbAnimationGraph>* graphs = (spGraphCapacity & 0x80000000)
             ? reinterpret_cast<BSTSmartPointer<BShkbAnimationGraph>*>(&spGraphData) : spGraphData;
-        result = arFunctor(graphs[i]);
+        result = arFunctor(graphs[uigraph]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ResetVariableFunctor
@@ -2415,7 +2415,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_181c3e48(BSAnimationGr
     LockHolder holder(self);
     BSSpinLock_Lock(holder.lock, nullptr);
 
-    for (unsigned int i = 0; i < self->spGraphA.iSize; ++i)
+    for (unsigned int uigraph = 0; uigraph < self->spGraphA.iSize; ++uigraph)
     {
         BSTSmartPointer<BShkbAnimationGraph>* graphs =
             (BSTSmartPointer<BShkbAnimationGraph>*)self->spGraphA.buffer.internal;
@@ -2423,8 +2423,8 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_181c3e48(BSAnimationGr
             graphs = (BSTSmartPointer<BShkbAnimationGraph>*)self->spGraphA.buffer.pExternal;
 
         IAnimationGraphManagerHolder* graphHolder = arFunctorC->__this;
-        graphHolder->InitializeAnimationGraphVariables(graphs[i]);
-        graphHolder->SetupAnimEventSinks(graphs[i]);
+        graphHolder->InitializeAnimationGraphVariables(graphs[uigraph]);
+        graphHolder->SetupAnimEventSinks(graphs[uigraph]);
     }
 
     if (holder.lock != nullptr)
@@ -2697,34 +2697,34 @@ struct Item {
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_f09aa8c3(Group* self, uint32_t* aFunctor)
 {
     uint32_t* link = &self->index;
-    uint32_t idx = *link;
-    while (idx != 0xffffffffu) {
+    uint32_t curr = *link;
+    while (curr != 0xffffffffu) {
         std::atomic_thread_fence(std::memory_order_acquire);
         Element* d1 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-        void* item = d1[idx].item;
+        void* item = d1[curr].item;
         bool keep = false;
         if (item) {
             uint32_t state = ((Item*)item)->state & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                void* item2 = d2[idx].item;
+                void* item2 = d2[curr].item;
                 if (item2) {
                     BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *aFunctor);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-                link = &d3[idx].next;
+                link = &d3[curr].next;
                 keep = true;
             }
         }
         if (!keep) {
             std::atomic_thread_fence(std::memory_order_acquire);
             Element* d4 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
-            *link = d4[idx].next;
+            *link = d4[curr].next;
             --self->count;
         }
-        idx = *link;
+        curr = *link;
     }
     return self->count;
 }
@@ -3765,10 +3765,10 @@ uint32_t BSTArray_NiAVObject_BSScrapArrayAllocator_Add_IAnimationGraphManagerHol
 {
     const uint32_t capacity = array->storage.uiAllocSize;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(amValue));
-    PointerEntry* slot = array->storage.pBuffer + index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(amValue));
+    PointerEntry* slot = array->storage.pBuffer + iindex;
     new (slot) PointerEntry(amValue);
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_IAnimationGraphManagerHolder
 
@@ -3919,9 +3919,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     ppTail = &pHead;
     if (abFreeMemory) {
         while (pAvail != NULL) {
-            Page* next = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = next;
+            pAvail = pnext;
         }
     }
 }
@@ -4132,10 +4132,10 @@ void* BSTObjectArena_Reserve_BShkbAnimationGraph(BSTObjectArena* pool)
             pool->pCurrHeadPos = block;
         }
     }
-    char* item = pool->pCurrAddPos;
+    char* presult = pool->pCurrAddPos;
     ++pool->Size;
-    pool->pCurrAddPos = item + 8;
-    return item;
+    pool->pCurrAddPos = presult + 8;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BShkbAnimationGraph
 

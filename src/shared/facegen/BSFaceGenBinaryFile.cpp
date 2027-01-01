@@ -109,7 +109,7 @@ struct Ref {
 
 extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls* self, Cls* other)
 {
-    bool result = false;
+    bool bresult = false;
     void* local = nullptr;
     void* ptr;
     if (other->unk18 >= 0x10) {
@@ -118,7 +118,7 @@ extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls*
         ptr = other;
     }
     if (BSResource_GetOrCreateStream(ptr, &local, 0, 0) == BSResource::EC_NONE) {
-        result = BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(self, other, &local);
+        bresult = BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(self, other, &local);
     }
     Ref* rc = static_cast<Ref*>(local);
     if (rc != nullptr) {
@@ -134,7 +134,7 @@ extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls*
             delete reinterpret_cast<BSResource::Stream*>(rc);
         }
     }
-    return result;
+    return bresult;
 }
 
 // @f4 0x14066a250  shared/facegen/BSFaceGenBinaryFile.cpp:173
@@ -784,21 +784,21 @@ struct NiBinaryStream : ObjectInterface
 
 bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, uint32_t count)
 {
-    uint32_t expected = size * count;
+    uint32_t itoRead = size * count;
     uint64_t added;
     uint64_t compared;
     if (size == 1 || size == 2 || size == 4)
     {
-        added = object.unknown028(source, expected);
+        added = object.unknown028(source, itoRead);
         compared = added;
     }
     else
     {
-        added = object.unknown028(source, expected);
+        added = object.unknown028(source, itoRead);
         compared = (uint32_t)added;
     }
     object.m_uiAbsoluteCurrentPos += added;
-    return expected == (uint32_t)compared;
+    return itoRead == (uint32_t)compared;
 }
 
 // @f4 0x14066ad50  VC/vector:1459

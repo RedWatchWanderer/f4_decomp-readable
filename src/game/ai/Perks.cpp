@@ -635,9 +635,9 @@ public:
 void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     {
-        const uint32_t count = pPerkRankA ? pPerkRankA->size : 0;
-        apSaveGameBuffer->SaveVariableSizedValue(count);
-        for (uint32_t i = 0; i < count; ++i) {
+        const uint32_t saveGameArrayCount = pPerkRankA ? pPerkRankA->size : 0;
+        apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+        for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
             PerkRankData* const& rank = (*pPerkRankA)[i];
             apSaveGameBuffer->SaveFormID(rank->pPerk, 0);
             apSaveGameBuffer->Write(rank->cCurrentRank);
@@ -650,9 +650,9 @@ void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
             apSaveGameBuffer->SaveFormID((*pPermanentPerksA)[i], 0);
     }
     {
-        const uint32_t count = pTemporaryPerksA ? pTemporaryPerksA->size : 0;
-        apSaveGameBuffer->SaveVariableSizedValue(count);
-        for (uint32_t i = 0; i < count; ++i) {
+        const uint32_t saveGameArrayCount = pTemporaryPerksA ? pTemporaryPerksA->size : 0;
+        apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+        for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
             const ReferenceCountedPerk& perk = (*pTemporaryPerksA)[i];
             apSaveGameBuffer->SaveFormID(perk.pPerk, 0);
             apSaveGameBuffer->Write(perk.uiCount);
@@ -1812,15 +1812,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_PerkRankData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_Add
 
@@ -1835,15 +1835,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_Perks(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_Perks
 
@@ -2120,24 +2120,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize
 
@@ -2155,24 +2155,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize
 
@@ -2231,21 +2231,21 @@ typedef BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator> ReferenceCountedPe
 template <>
 bool ReferenceCountedPerkArray::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (aiNewSize == 0) {
 		if (data) {
 			DestructItems(0, size);
 			size = 0;
 		}
 	} else if (aiNewSize == size) {
-		bResult = true;
+		bres = true;
 	} else if (aiNewSize > capacity) {
 		if (capacity == 0) {
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReferenceCountedPerk));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReferenceCountedPerk));
 		} else {
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReferenceCountedPerk));
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReferenceCountedPerk));
 		}
-		if (bResult) {
+		if (bres) {
 			ConstructDefaultItems(size, aiNewSize - size);
 		}
 	} else if (aiNewSize < size) {
@@ -2253,10 +2253,10 @@ bool ReferenceCountedPerkArray::SetSize(uint32_t aiNewSize)
 	} else {
 		ConstructDefaultItems(size, aiNewSize - size);
 	}
-	if (bResult) {
+	if (bres) {
 		size = aiNewSize;
 	}
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_SetSize
 

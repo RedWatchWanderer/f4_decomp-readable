@@ -242,7 +242,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
   IMovementState_GetMaxRotationSpeed(pState, maxSpeeds, currentMaxRotationSpeed);
   PlayerControlsMovementData previousFrameData;
   float angleThreshold = DEG_TO_RAD_MovementHandlerAgentPlayerControls * fDefaultAngleThresholdSC_uValue_str;
-  float speedThreshold = maxSpeeds.Speeds[9] * fDefaultWalkSpeedPercentageThresholdSC_uValue_str;
+  float fspeedThreshold = maxSpeeds.Speeds[9] * fDefaultWalkSpeedPercentageThresholdSC_uValue_str;
   Virtuals(pState)->GetRotation(pState, previousFrameData.MovementRotation);
   previousFrameData.fMovementSpeed = Virtuals(pState)->GetSpeed(pState);
   Virtuals(pState)->GetRotationSpeed(pState, previousFrameData.RotationSpeed);
@@ -255,11 +255,11 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
 
   IMovementPlayerControlsFilter *pfilter =
       GetInterface<IMovementPlayerControlsFilter>(pRegisterInterface, IMovementPlayerControlsFilter_TypeString);
-  IMovementPlayerControls *pControls = GetInterface<IMovementPlayerControls>(pRegisterInterface, IMovementPlayerControls_TypeString);
-  if (pControls) {
+  IMovementPlayerControls *pplayerControls = GetInterface<IMovementPlayerControls>(pRegisterInterface, IMovementPlayerControls_TypeString);
+  if (pplayerControls) {
     PlayerControlsMovementData normalizedInput;
     unsigned int id = Virtuals(pState)->GetId(pState);
-    pControls->GetInput(id, normalizedInput);
+    pplayerControls->GetInput(id, normalizedInput);
     if (normalizedInput.fMovementSpeed > 0.0f && previousFrameData.fMovementSpeed == 0.0f && !bplayingIdle &&
         pfilter && pfilter->DelayStart()) {
       if (StartMovementDelayTime > 0.0f) {
@@ -279,10 +279,10 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
     MovementUtils::ComputeDirectionFromEulerAngles(normalizedInput.MovementRotation, speedVec);
     float speed = MovementUtils::DenormalizeSpeed(normalizedInput.fMovementSpeed, maxSpeeds, false);
     if (pfilter && pfilter->AllowLargeDelta() && !pfilter->IsRunning()) {
-      float walkSpeed = MovementUtils::DenormalizeSpeed(real_3fc00000, maxSpeeds, false);
+      float fdenormalizedMinRunSpeed = MovementUtils::DenormalizeSpeed(real_3fc00000, maxSpeeds, false);
       if (normalizedInput.fMovementSpeed == 0.0f && DelayRunToWalkTime > 0.0f)
         DelayRunToWalkTime *= 0.5f;
-      if (normalizedInput.fMovementSpeed < real_3fc00000 && previousFrameData.fMovementSpeed > walkSpeed) {
+      if (normalizedInput.fMovementSpeed < real_3fc00000 && previousFrameData.fMovementSpeed > fdenormalizedMinRunSpeed) {
         if (DelayRunToWalkTime > 0.0f) {
           speed = previousFrameData.fMovementSpeed;
           DelayRunToWalkTime -= arUpdateData.rUpdateData->fTimeDelta;
@@ -321,7 +321,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
   bool bplayedIdle = false;
   if (pfilter && pfilter->AllowLargeDelta() && eInputType == kAll && !LargeDeltaAnimFailed) {
     bool movementChange = fabsf(finputTargetAngle) > angleThreshold ||
-                          (inputData.fMovementSpeed > speedThreshold && previousFrameData.fMovementSpeed < speedThreshold);
+                          (inputData.fMovementSpeed > fspeedThreshold && previousFrameData.fMovementSpeed < fspeedThreshold);
     bplayedIdle = PlayLargeDelta(bplayingIdle, previousFrameData, inputData, finputTargetAngle, movementChange);
     NewIdleSelectionDelay -= arUpdateData.rUpdateData->fTimeDelta;
     DisableLargeDeltaTimer -= arUpdateData.rUpdateData->fTimeDelta;

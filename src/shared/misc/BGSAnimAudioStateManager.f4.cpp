@@ -950,10 +950,10 @@ namespace
         }
         if (!psound)
         {
-            TESBoundObject* pObject = arRef.spExtraList->GetLevCreaTemplate(0);
-            if (!pObject)
-                pObject = arRef.pObjectReference;
-            psound = pObject ? pObject->GetSoundForTag(arTag) : 0;
+            TESBoundObject* pownerBase = arRef.spExtraList->GetLevCreaTemplate(0);
+            if (!pownerBase)
+                pownerBase = arRef.pObjectReference;
+            psound = pownerBase ? pownerBase->GetSoundForTag(arTag) : 0;
             if (!psound)
                 psound = BGSAudio::GetSoundDescriptor(arTag.QString());
         }
@@ -1020,14 +1020,14 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
 {
     uint32_t length = static_cast<uint32_t>(strlen(apString)) + 1;
     MemoryManager::AutoScrapBuffer buff(length, 8);
-    char* text = static_cast<char*>(buff.pPtr);
-    strcpy_s(text, length, apString);
+    char* pctempSplitStringAS = static_cast<char*>(buff.pPtr);
+    strcpy_s(pctempSplitStringAS, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
         arSplitStrings.BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(BSFixedString(""));
     }
     char* ptokContext = nullptr;
-    for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
+    for (char* token = strtok_s(pctempSplitStringAS, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
         arSplitStrings.Push(BSFixedString(token));
         if (abAllowEmptyFields) {
             while (*ptokContext && strchr(apSplitOn, *ptokContext)) {

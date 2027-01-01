@@ -761,9 +761,9 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
         fatigue = 0.0f;
     SetGraphVariable(QfHUD_FatigueDial(), 1.0f - fatigue);
 
-    const ActorValueInfo& battery = *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
-    float current = pPlayer_2->GetActorValue(battery);
-    float available = [](PlayerCharacter* owner, const ActorValueInfo& info) { return owner->GetActorValue(info) - owner->GetModifier(AVM_DAMAGE, info); }(pPlayer_2, battery);
+    const ActorValueInfo& ppowerArmorInfoBattery = *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
+    float current = pPlayer_2->GetActorValue(ppowerArmorInfoBattery);
+    float available = [](PlayerCharacter* owner, const ActorValueInfo& info) { return owner->GetActorValue(info) - owner->GetModifier(AVM_DAMAGE, info); }(pPlayer_2, ppowerArmorInfoBattery);
     float capacity = PowerArmor_fNewBatteryCapacity_uValue_str;
     SetGraphVariable(QfHUD_RadioDial(), current / capacity);
     float level = available / capacity;

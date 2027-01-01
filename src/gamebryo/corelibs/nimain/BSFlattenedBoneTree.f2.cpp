@@ -133,26 +133,26 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
   NiNode *pCur = GetBoneNode(aiBone);
   if (!pCur) {
     NiNode *pNode = 0;
-    FlattenedBone &rBone = pBoneA[aiBone];
-    NiNode *pParent = GetOrCreateBoneNode(rBone.iParent, arDefer);
+    FlattenedBone &rbone = pBoneA[aiBone];
+    NiNode *pparentNode = GetOrCreateBoneNode(rbone.iParent, arDefer);
     void *storage =
         MemoryManager::GetSingleton()->Allocate(sizeof(NiNode), 16, true);
     if (storage)
       pNode = NiNode_ctor(storage, 0);
     if (arDefer) {
-      rBone.bDeferredAttach = true;
+      rbone.bDeferredAttach = true;
       m_uFlags |= 1ULL << 50;
       arDefer = false;
     } else {
-      pParent->AttachChild(pNode, true);
+      pparentNode->AttachChild(pNode, true);
     }
-    rBone.spGBNode = pNode;
+    rbone.spGBNode = pNode;
     ++iExpandedBoneCount;
-    NiObjectNET_SetName(pNode, static_cast<BSFixedString &&>(rBone.Name));
-    pNode->m_kLocal.m_Rotate = rBone.Local.m_Rotate;
-    pNode->m_kLocal.m_Translate = rBone.Local.m_Translate;
-    pNode->m_kLocal.m_fScale = fabsf(rBone.Local.m_fScale);
-    pNode->m_kWorld = rBone.World;
+    NiObjectNET_SetName(pNode, static_cast<BSFixedString &&>(rbone.Name));
+    pNode->m_kLocal.m_Rotate = rbone.Local.m_Rotate;
+    pNode->m_kLocal.m_Translate = rbone.Local.m_Translate;
+    pNode->m_kLocal.m_fScale = fabsf(rbone.Local.m_fScale);
+    pNode->m_kWorld = rbone.World;
     if (m_pkParent) {
       NiExtraData *pData = NiObjectNET_GetExtraData(m_pkParent, BSBoneMap_TagS);
       if (pData)

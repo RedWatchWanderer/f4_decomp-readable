@@ -84,11 +84,11 @@ public:
 // src: PC_PDB_2019 0x141c4d610
 NiAnimationKey* NiEulerRotKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiEulerRotKey* pkEulerKeys = new NiEulerRotKey[uiNumKeys];
+    NiEulerRotKey* pkEulerRotKeys = new NiEulerRotKey[uiNumKeys];
     for (unsigned int ui = 0; ui < uiNumKeys; ui++) {
-        pkEulerKeys[ui].LoadBinary(stream);
+        pkEulerRotKeys[ui].LoadBinary(stream);
     }
-    return pkEulerKeys;
+    return pkEulerRotKeys;
 }
 }   // namespace ns_NiEulerRotKey_CreateFromStream
 

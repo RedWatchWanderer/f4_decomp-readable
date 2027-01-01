@@ -440,15 +440,15 @@ public:
 void BSShadowFrustumLight::SetLight(NiLight* apLight)
 {
     BSLight::SetLight(apLight);
-    NiCamera* pCamera = pShadowMapData->spCamera;
-    NiFrustum kfrustum = pCamera->m_kViewFrustum;
+    NiCamera* pcam = pShadowMapData->spCamera;
+    NiFrustum kfrustum = pcam->m_kViewFrustum;
     kfrustum.m_fFar = apLight->m_fRadius;
     kfrustum.m_fNear = fNearClip;
-    pCamera->SetViewFrustum(kfrustum);
-    pCamera->m_Translate = spLight->m_Translate;
-    pCamera->m_Rotate = spLight->m_Rotate;
+    pcam->SetViewFrustum(kfrustum);
+    pcam->m_Translate = spLight->m_Translate;
+    pcam->m_Rotate = spLight->m_Rotate;
     NiUpdateData kupdata;
-    pCamera->Update(kupdata);
+    pcam->Update(kupdata);
 }
 }   // namespace ns_BSShadowFrustumLight_SetLight
 

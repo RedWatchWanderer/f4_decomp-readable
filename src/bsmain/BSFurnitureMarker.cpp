@@ -183,13 +183,13 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
     NiExtraData_LoadBinary(self, &stream);
 
     NiBinaryStream* reader = stream.m_pkIstr;
-    uint32_t count;
-    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&count, 4);
+    uint32_t uimarks;
+    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&uimarks, 4);
 
-    if (count == 0)
+    if (uimarks == 0)
         return;
 
-    BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(&self->MarkersA_pBuffer, count);
+    BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(&self->MarkersA_pBuffer, uimarks);
 
     BSFurnitureMarker loadedMarker;
     loadedMarker.AllowedAnimations = -1;
@@ -199,8 +199,8 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
     loadedMarker.pActorMustHaveKeyword = 0;
     loadedMarker.Heading = 0.0f;
 
-    uint32_t index = 0;
-    while (index < count) {
+    uint32_t ui = 0;
+    while (ui < uimarks) {
         NiPoint3_LoadBinary(&loadedMarker, &stream);
 
         reader = stream.m_pkIstr;
@@ -210,7 +210,7 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
         reader = stream.m_pkIstr;
         reader->m_uiAbsoluteCurrentPos += reader->DoRead(&skipped, 4);
 
-        BSFurnitureMarker* dest = &self->MarkersA_pBuffer[index];
+        BSFurnitureMarker* dest = &self->MarkersA_pBuffer[ui];
         dest->Position_x = loadedMarker.Position_x;
         dest->Position_y = loadedMarker.Position_y;
         dest->Position_z = loadedMarker.Position_z;
@@ -218,7 +218,7 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
         dest->pActorMustHaveKeyword = loadedMarker.pActorMustHaveKeyword;
         dest->AllowedAnimations = loadedMarker.AllowedAnimations;
 
-        ++index;
+        ++ui;
     }
 }
 }   // namespace ns_BSFurnitureMarkerNode_LoadBinary

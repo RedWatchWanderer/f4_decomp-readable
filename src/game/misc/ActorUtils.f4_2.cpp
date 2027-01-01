@@ -86,23 +86,23 @@ namespace ActorUtils { Actor* GetSynchronizedAnimationPartner(Actor& arActor); }
 Actor* ActorUtils::GetSynchronizedAnimationPartner(Actor& arActor)
 {
     typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Handle;
-    Actor* result = 0;
+    Actor* ppartner = 0;
     Handle hactor = arActor.GetHandle();
     BSScrapArray<Handle> sceneCharacterArray;
     if (BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->FindSceneCharacters(hactor, sceneCharacterArray))
     {
-        for (uint32_t i = 0; i < sceneCharacterArray.base.size && !result; ++i)
+        for (uint32_t i = 0; i < sceneCharacterArray.base.size && !ppartner; ++i)
         {
             if (sceneCharacterArray[i].m_Handle.m_uiHandleValue != hactor.m_Handle.m_uiHandleValue)
             {
                 NiPointer<TESObjectREFR> spref;
                 spref.m_pObject = 0;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(sceneCharacterArray[i], spref);
-                result = 0;
+                ppartner = 0;
                 if (spref.m_pObject)
                 {
                     if (spref.m_pObject->cFormType == 0x41)
-                        result = (Actor*)spref.m_pObject;
+                        ppartner = (Actor*)spref.m_pObject;
                     HandleRefObject* ref = &spref.m_pObject->handleRef;
                     if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
                         ref->DeleteThis();
@@ -110,6 +110,6 @@ Actor* ActorUtils::GetSynchronizedAnimationPartner(Actor& arActor)
             }
         }
     }
-    return result;
+    return ppartner;
 }
 }   // namespace ns_ActorUtils_GetSynchronizedAnimationPartner

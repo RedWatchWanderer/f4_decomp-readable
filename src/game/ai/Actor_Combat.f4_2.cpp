@@ -444,7 +444,7 @@ extern PlayerCharacter* pPlayer_2;
 
 // src: PC_PDB_2019 0x140dfe2c0
 bool Actor::CalculateCachedOwnerIsInCombatantFaction() const {
-    bool combatant = false;
+    bool bresult = false;
     const Actor* owner = this;
     if (IsPlayerTeammate()) {
         owner = pPlayer_2;
@@ -458,15 +458,15 @@ bool Actor::CalculateCachedOwnerIsInCombatantFaction() const {
         const BSTSmallArray<TESFaction*, 128>::const_iterator end = factionsA.end();
         if (faction != end) {
             do {
-                combatant = (*faction)->IsCombatant();
-                if (combatant)
+                bresult = (*faction)->IsCombatant();
+                if (bresult)
                     break;
             } while (++faction != end);
         }
         CachedValues* cache = GetCachedValues();
         if (cache)
-            cache->SetOwnerIsInCombatantFaction(combatant);
+            cache->SetOwnerIsInCombatantFaction(bresult);
     }
-    return combatant;
+    return bresult;
 }
 }   // namespace ns_Actor_CalculateCachedOwnerIsInCombatantFaction

@@ -113,7 +113,7 @@ bool ActorEquipManager::UnequipObject(Actor* apActor, const BGSObjectInstance& a
             apSlot = GetDesiredUnequipSlot(apActor, arObject);
         bool bQueue = abQueueEquip && apActor->ShouldQueueEquipObject(arObject.pObject);
         ObjectEquipParams params = {auiStackID, auiNumber, apSlot, 0, bQueue, abForceEquip, abPlaySounds, abApplyNow, false, false};
-        const BGSEquipSlot* pOldSlot = pSlotCurrentlyBeingReplaced;
+        const BGSEquipSlot* pprevSlotBeingReplaced = pSlotCurrentlyBeingReplaced;
         if (apSlotBeingReplaced)
             pSlotCurrentlyBeingReplaced = apSlotBeingReplaced;
         Unequip(apActor, BGSObjectInstanceT<TESBoundObject>(arObject), params);
@@ -123,7 +123,7 @@ bool ActorEquipManager::UnequipObject(Actor* apActor, const BGSObjectInstance& a
         event.pActorAffected = apActor;
         event.uiStackID = 0;
         Notify(event);
-        pSlotCurrentlyBeingReplaced = pOldSlot;
+        pSlotCurrentlyBeingReplaced = pprevSlotBeingReplaced;
         bResult = params.bExtraWasDeleted;
     }
     return bResult;
@@ -288,10 +288,10 @@ public:
 // src: PC_PDB_2019 0x140e1c390
 bool ActorEquipManager::UnequipSlot(Actor* apActor, const BGSEquipSlot* apSlot, bool abQueueEquip, bool abForceEquip) {
     if (!apActor || !apSlot) return true;
-    AIProcess* process = apActor->pCurrentProcess;
-    if (process) {
+    AIProcess* pproc = apActor->pCurrentProcess;
+    if (pproc) {
         BSScrapArray<EquippedItem> unequippedItems;
-        process->GetItemsInSlot(apSlot, unequippedItems);
+        pproc->GetItemsInSlot(apSlot, unequippedItems);
         bool canUnequip = abForceEquip || unequippedItems.ForEach([&](const EquippedItem& item) {
             return apActor->CanUnequipObject(item.Item, item.pEquipSlot) ? BSContainer::Continue : BSContainer::Stop;
         }) == BSContainer::Continue;
@@ -513,15 +513,15 @@ public:
 bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface::Handle& arhItem, unsigned auiStackID, const BGSEquipSlot* apSlot, bool abAllowUnequip, bool abForceEquip)
 {
     bool success = false;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
-    if (item) {
-        const BGSInventoryItem::Stack* stack = item->GetStackAt(auiStackID);
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
+    if (pitem) {
+        const BGSInventoryItem::Stack* stack = pitem->GetStackAt(auiStackID);
         if (stack) {
             _InterlockedIncrement(&stack->refs);
             if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->ForceMergeStacks(arhItem.uiID)) {
                 unsigned newStackID = 0;
                 FindStack find = {stack,newStackID};
-                item->ForEachStack(find);
+                pitem->ForEachStack(find);
                 auiStackID = newStackID;
             }
             stack->release();
@@ -551,12 +551,12 @@ bool ActorEquipManager::ToggleEquipItem(Actor* apActor, const InventoryInterface
                 for (unsigned i=0; i<3 && firstSlot>3; ++i)
                     firstSlot = (equippedItemData.Slots[0] & (1u << (i))) ? i : ~0u;
                 const BGSEquipSlot* punequipSlot = pitemEquipSlot ? pitemEquipSlot->GetBaseSlot(firstSlot) : 0;
-                bool changeSlot = apSlot && apSlot != punequipSlot && uiitemEquipSlotCount>1;
-                if (equippedItemData.uiStackCount>equippedCount && changeSlot)
+                bool battemptToSwitchSlot = apSlot && apSlot != punequipSlot && uiitemEquipSlotCount>1;
+                if (equippedItemData.uiStackCount>equippedCount && battemptToSwitchSlot)
                     EquipObject(apActor,equippedItemData.Obj,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
                 else if (abAllowUnequip) {
                     UnequipObject(apActor,equippedItemData.Obj,iamount,punequipSlot,~0u,shouldQueueEquip,abForceEquip,true,false,0);
-                    if (changeSlot)
+                    if (battemptToSwitchSlot)
                         EquipObject(apActor,equippedItemData.Obj,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
                 } else success = false;
             } else EquipObject(apActor,equippedItemData.Obj,auiStackID,iamount,apSlot,shouldQueueEquip,abForceEquip,true,false,abForceEquip);
@@ -713,11 +713,11 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(Con
 uint32_t AIProcess_ForEachEquippedItem_lambda_3891cba9(Owner* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
-    Container* container = AIProcess_GetEquippedItemArray(owner);
+    Container* parray = AIProcess_GetEquippedItemArray(owner);
     uint32_t result;
-    if (container)
+    if (parray)
     {
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(container, arFunctor);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9(parray, arFunctor);
     }
     else
     {
@@ -774,12 +774,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_49ed00ed(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_49ed00ed(pcontainer, &pair);
         }
     }
 }
@@ -1243,9 +1243,9 @@ template <>
 void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper, SpellItem* apEquipItem, MagicEquipParams& arParams)
 {
     BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
-    const BGSEquipSlot* pSlot = pequipType ? pequipType->UnknownVirtual38(0) : 0;
+    const BGSEquipSlot* pequipSlot = pequipType ? pequipType->UnknownVirtual38(0) : 0;
     bool bRestoreOneHandItems = false;
-    BGSEquipIndex equipIndex = apEquipper->GetEquipIndex(pSlot);
+    BGSEquipIndex equipIndex = apEquipper->GetEquipIndex(pequipSlot);
 
     if (!arParams.bQueueEquip && apEquipper->IsAttacking(equipIndex))
     {
@@ -1254,22 +1254,22 @@ void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper,
             apEquipper->InterruptAttack();
     }
 
-    if (pSlot)
+    if (pequipSlot)
     {
         if (arParams.pEquipSlot)
-            pSlot = arParams.pEquipSlot;
+            pequipSlot = arParams.pEquipSlot;
         else
-            arParams.pEquipSlot = pSlot;
+            arParams.pEquipSlot = pequipSlot;
 
         if (!arParams.bQueueEquip)
         {
             if (apEquipper->pCurrentProcess)
-                apEquipper->pCurrentProcess->ClearEquippedItem(apEquipper, apEquipItem, pSlot);
-            bool bUsesHandSlots = (pSlot->uiFlags & 4) != 0;
+                apEquipper->pCurrentProcess->ClearEquippedItem(apEquipper, apEquipItem, pequipSlot);
+            bool bUsesHandSlots = (pequipSlot->uiFlags & 4) != 0;
             if (bUsesHandSlots && !pSlotCurrentlyBeingReplaced)
             {
                 apEquipper->HandleItemEquip(true);
-                bRestoreOneHandItems = apEquipper == TESObjectREFR_pPlayerRefr && pSlot->ParentSlotA.size > 1;
+                bRestoreOneHandItems = apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->ParentSlotA.size > 1;
             }
         }
     }
@@ -1505,9 +1505,9 @@ template <>
 void ActorEquipManager::Unequip<BGSObjectInstanceT<TESBoundObject>, ObjectEquipParams>(
     Actor* apEquipper, BGSObjectInstanceT<TESBoundObject> apEquipItem, ObjectEquipParams& arParams)
 {
-    const BGSEquipSlot* pEquipSlot;
-    BGSEquipType* pEquipType = BGSEquipType::GetFormAsEquipType(apEquipItem.pObject);
-    if (pEquipType)
+    const BGSEquipSlot* pequipSlot;
+    BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(apEquipItem.pObject);
+    if (pequipType)
     {
         const TBO_InstanceData* pInstanceData;
         {   // Q14: the instance copy in its own scope: the game reads its instance data from the copy and releases the
@@ -1515,15 +1515,15 @@ void ActorEquipManager::Unequip<BGSObjectInstanceT<TESBoundObject>, ObjectEquipP
             BGSObjectInstance instance(apEquipItem);
             pInstanceData = instance.spInstanceData.pPtr;
         }
-        pEquipSlot = pEquipType->GetEquipSlot(pInstanceData);
+        pequipSlot = pequipType->GetEquipSlot(pInstanceData);
     }
     else
     {
-        pEquipSlot = 0;
+        pequipSlot = 0;
     }
 
     bool bRestoreOneHandItems = false;
-    BGSEquipIndex equipIndex = apEquipper->GetEquipIndex(pEquipSlot);
+    BGSEquipIndex equipIndex = apEquipper->GetEquipIndex(pequipSlot);
     if (!arParams.bQueueEquip && apEquipper->IsAttacking(equipIndex))
     {
         int iFormType = apEquipItem.pObject->cFormType;
@@ -1531,22 +1531,22 @@ void ActorEquipManager::Unequip<BGSObjectInstanceT<TESBoundObject>, ObjectEquipP
             apEquipper->InterruptAttack();
     }
 
-    if (pEquipSlot)
+    if (pequipSlot)
     {
         if (arParams.pEquipSlot)
-            pEquipSlot = arParams.pEquipSlot;
+            pequipSlot = arParams.pEquipSlot;
         else
-            arParams.pEquipSlot = pEquipSlot;
+            arParams.pEquipSlot = pequipSlot;
 
         if (!arParams.bQueueEquip)
         {
             if (apEquipper->pCurrentProcess)
-                apEquipper->pCurrentProcess->ClearEquippedItem(apEquipper, apEquipItem.pObject, pEquipSlot);
-            bool bItemSlot = (pEquipSlot->uiFlags >> 2) & 1;
+                apEquipper->pCurrentProcess->ClearEquippedItem(apEquipper, apEquipItem.pObject, pequipSlot);
+            bool bItemSlot = (pequipSlot->uiFlags >> 2) & 1;
             if (bItemSlot && !pSlotCurrentlyBeingReplaced)
             {
                 apEquipper->HandleItemEquip(true);
-                bRestoreOneHandItems = apEquipper == TESObjectREFR_pPlayerRefr && pEquipSlot->ParentSlotA.size > 1;
+                bRestoreOneHandItems = apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->ParentSlotA.size > 1;
             }
         }
     }

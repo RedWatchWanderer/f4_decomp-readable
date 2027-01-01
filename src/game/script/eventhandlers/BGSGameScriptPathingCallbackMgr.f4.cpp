@@ -630,7 +630,7 @@ bool PathingCallbackMgr::LoadGame(const BSStorage& akStorage)
     unsigned int uicount = 0;
     bool bResult = ReadValue(akStorage, uicount);
     unsigned int uiid = 0;
-    for (unsigned int i = 0; i < uicount && bResult; ++i) {
+    for (unsigned int uicurCallback = 0; uicurCallback < uicount && bResult; ++uicurCallback) {
         bResult = ReadValue(akStorage, uiid);
         if (bResult) {
             Internal::LatentPathingCallback kcallback;
@@ -691,7 +691,7 @@ struct PathingCallbackMgr {
 // src: PC_PDB_2019 0x141340430
 void PathingCallbackMgr::DropAllRunningData() {
     TLSAutoTag tag(0x12);
-    BSAutoLock<BSSpinLock> guard(kLatentCallsLock);
+    BSAutoLock<BSSpinLock> klock(kLatentCallsLock);
     Entry* e = LatentCalls_pTable;
     if (e) {
         uint32_t n = LatentCalls_uiSize;
@@ -1067,27 +1067,27 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry* prev = 0;
+        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry* pprev = 0;
             do {
-                if (cur->Key == *arKey) {
-                    BSTScatterTableEntry* next = cur->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) prev->pNext = sentinel;
-                        cur->~BSTScatterTableEntry();
+                    if (pfree == sentinel) {
+                        if (pprev) pprev->pNext = sentinel;
+                        pentry->~BSTScatterTableEntry();
                     } else {
-                        cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;

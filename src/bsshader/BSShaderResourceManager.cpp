@@ -443,15 +443,15 @@ void BSShaderResourceManager::LoadTexture(NiTexture* apTexture)
     BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, apTexture->spStream, true, 0);
     BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, apTexture->DesiredDegradeLevel);
     bool pinned = apTexture->IsPinned();
-    Texture* resource = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &stream, apTexture->options & 1, (apTexture->options >> 1) & 1, pinned);
-    apTexture->pRendererTexture = resource;
-    if (resource)
+    Texture* ptex = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &stream, apTexture->options & 1, (apTexture->options >> 1) & 1, pinned);
+    apTexture->pRendererTexture = ptex;
+    if (ptex)
     {
-        if (apTexture->IsPinned() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, resource))
+        if (apTexture->IsPinned() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, ptex))
             apTexture->uiFlags |= 0x40;
         else
             apTexture->uiFlags &= ~0x40;
-        apTexture->DesiredDegradeLevel = resource->uiDegradeLevel;
+        apTexture->DesiredDegradeLevel = ptex->uiDegradeLevel;
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
     }
 }
@@ -1079,15 +1079,15 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
 
     MemoryManager* memoryManager = MemoryManager::GetSingleton();
     void* storage = memoryManager->Allocate(sizeof(BSMeshLODTriShape), 16, true);
-    BSMeshLODTriShape* mesh = storage ? new (storage) BSMeshLODTriShape(apTriShape) : nullptr;
+    BSMeshLODTriShape* pmeshlodtrishape = storage ? new (storage) BSMeshLODTriShape(apTriShape) : nullptr;
 
     for (unsigned int level = 0; level < auiNumLevels; ++level)
-        mesh->uiNumPrimitivesA[level] = apLevels[level];
+        pmeshlodtrishape->uiNumPrimitivesA[level] = apLevels[level];
 
     float radius = apTriShape->modelBound.radius;
-    mesh->modelBound.m_kCenter = apTriShape->modelBound.m_kCenter;
-    mesh->modelBound.radius = radius;
-    return mesh;
+    pmeshlodtrishape->modelBound.m_kCenter = apTriShape->modelBound.m_kCenter;
+    pmeshlodtrishape->modelBound.radius = radius;
+    return pmeshlodtrishape;
 }
 }   // namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_BSTriShape
 

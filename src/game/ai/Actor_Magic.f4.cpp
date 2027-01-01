@@ -449,19 +449,19 @@ public:
 void Actor::RemoveCastPower(SpellItem* apPower)
 {
     MemoryContextScope kContext(92);
-    CastPowerItem* pPrevious = 0;
-    for (CastPowerItem* pItem = pCastPowerItems; pItem; pItem = pItem->pNext)
+    CastPowerItem* pprev = 0;
+    for (CastPowerItem* pcurr = pCastPowerItems; pcurr; pcurr = pcurr->pNext)
     {
-        if (pItem->pPower == apPower)
+        if (pcurr->pPower == apPower)
         {
-            if (pPrevious)
-                pPrevious->pNext = pItem->pNext;
+            if (pprev)
+                pprev->pNext = pcurr->pNext;
             else
-                pCastPowerItems = pItem->pNext;
-            MemoryManager::Instance().Deallocate(pItem, false);
+                pCastPowerItems = pcurr->pNext;
+            MemoryManager::Instance().Deallocate(pcurr, false);
             return;
         }
-        pPrevious = pItem;
+        pprev = pcurr;
     }
 }
 }   // namespace ns_Actor_RemoveCastPower
@@ -921,8 +921,8 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
     ExtraAliasInstanceArray_ForEachAlias(paliasextra, &visitor);
   }
   if (abEvery)
-    if (TESForm *form = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[18]) {
-      SpellItem *spell = dynamic_cast<SpellItem *>(form);
+    if (TESForm *peveryActorAbility = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[18]) {
+      SpellItem *spell = dynamic_cast<SpellItem *>(peveryActorAbility);
       if (spell && IsPermanentSpell(spell))
         Dispel(spell, BSPointerHandle_Actor(), 0);
     }
@@ -1169,20 +1169,20 @@ inline bool IsPermanentSpell(SpellItem *spell) {
 void Actor::PreloadPermanentMagic() {
   for (unsigned i = 0;; ++i) {
     SpellData *data = Actor_GetActorBase(this)->pSpellData;
-    SpellItem *spell = data ? data->GetSpell(i) : 0;
-    if (!spell)
+    SpellItem *pspell = data ? data->GetSpell(i) : 0;
+    if (!pspell)
       break;
-    if (IsPermanentSpell(spell))
-      MagicItem_Preload(spell);
+    if (IsPermanentSpell(pspell))
+      MagicItem_Preload(pspell);
   }
   if (TESRace *race = pRace) {
     for (unsigned i = 0;; ++i) {
       SpellData *data = race->pSpellData;
-      SpellItem *spell = data ? data->GetSpell(i) : 0;
-      if (!spell)
+      SpellItem *pspell = data ? data->GetSpell(i) : 0;
+      if (!pspell)
         break;
-      if (IsPermanentSpell(spell))
-        MagicItem_Preload(spell);
+      if (IsPermanentSpell(pspell))
+        MagicItem_Preload(pspell);
     }
   }
   if (BGSInventoryList *inventory = pInventoryList) {
@@ -1218,10 +1218,10 @@ void Actor::PreloadPermanentMagic() {
         MagicItem_Preload(enchantment);
     }
   }
-  if (TESForm *form = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[18]) {
-    SpellItem *spell = dynamic_cast<SpellItem *>(form);
-    if (spell && IsPermanentSpell(spell))
-      MagicItem_Preload(spell);
+  if (TESForm *peveryActorAbility = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[18]) {
+    SpellItem *pspell = dynamic_cast<SpellItem *>(peveryActorAbility);
+    if (pspell && IsPermanentSpell(pspell))
+      MagicItem_Preload(pspell);
   }
 }
 }   // namespace ns_Actor_PreloadPermanentMagic
@@ -2933,12 +2933,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_FindEquippedExtraFunctor(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_8b17b3ff(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_8b17b3ff(pcontainer, &pair);
         }
     }
 }

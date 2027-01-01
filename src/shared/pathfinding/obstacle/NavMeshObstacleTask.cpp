@@ -511,17 +511,17 @@ unsigned ArrayPartitionRecursive(BSTArray<ObstacleTaskNavMeshOperation, BSTArray
     unsigned left = aiLowIndex;
     const ObstacleTaskNavMeshOperation& pivot = arArray[aiLowIndex];
     unsigned char temporary[sizeof(ObstacleTaskNavMeshOperation)];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && arFunctor(arArray[last], pivot) > 0)
-            --last;
-        while (left < last && arFunctor(arArray[left], pivot) <= 0)
+    unsigned iright = aiHighIndex;
+    while (left < iright) {
+        while (left < iright && arFunctor(arArray[iright], pivot) > 0)
+            --iright;
+        while (left < iright && arFunctor(arArray[left], pivot) <= 0)
             ++left;
-        if (left < last)
-            BSTArrayInternal_SwapElements(&arArray[left], &arArray[last], temporary, sizeof(temporary));
+        if (left < iright)
+            BSTArrayInternal_SwapElements(&arArray[left], &arArray[iright], temporary, sizeof(temporary));
     }
-    BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[last], temporary, sizeof(temporary));
-    return last;
+    BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[iright], temporary, sizeof(temporary));
+    return iright;
 }
 }   // namespace ns_ArrayPartitionRecursive_ObstacleTaskNavMeshOperation
 
@@ -824,17 +824,17 @@ struct BSTSmartPointer_BSNavmesh {
 BSTSmartPointer_BSNavmesh* BSTSmartPointer_BSNavmesh::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const BSTSmartPointer_BSNavmesh& aRhs)
 {
     BSNavmesh* newObject = aRhs.pPtr;
-    BSNavmesh* oldObject = pPtr;
-    if (newObject != oldObject)
+    BSNavmesh* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -943,8 +943,8 @@ public:
 uint32_t EntryArray::Add(const ObstacleTaskNavMeshOperation* amValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, 0x18);
-    ObstacleTaskNavMeshOperation* ploc = (ObstacleTaskNavMeshOperation*)((uint8_t*)data + (uint64_t)index * 0x18);
+    uint32_t iindex = AddUninitialized(functor, capacity, 0x18);
+    ObstacleTaskNavMeshOperation* ploc = (ObstacleTaskNavMeshOperation*)((uint8_t*)data + (uint64_t)iindex * 0x18);
     if (ploc) {
         ploc->spObstacle = amValue->spObstacle;
         RefCounted* p = amValue->spObstacle;
@@ -960,7 +960,7 @@ uint32_t EntryArray::Add(const ObstacleTaskNavMeshOperation* amValue)
             _InterlockedIncrement((long*)&q->refCount);
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Add
 
@@ -1072,18 +1072,18 @@ struct BSTArray_ObstacleTaskNavMeshOperation
 
 void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(BSTArray_ObstacleTaskNavMeshOperation* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ObstacleTaskNavMeshOperation* entry = &array->pBuffer[aiStartIndex];
+    ObstacleTaskNavMeshOperation* ploc = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        Object* first = entry->spNavMesh;
+        Object* first = ploc->spNavMesh;
         if (first != 0 && _InterlockedDecrement(&first->refCount) == 0)
             first->unk00(1);
 
-        Object* second = entry->spObstacle;
+        Object* second = ploc->spObstacle;
         if (second != 0 && _InterlockedDecrement(&second->refCount) == 0)
             second->unk08();
 
-        ++entry;
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_DestructItems_ObstacleTaskNavMeshOperation

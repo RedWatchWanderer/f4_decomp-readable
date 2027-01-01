@@ -287,7 +287,7 @@ public:
 EQUIP_TYPE InventoryUserUIInterfaceEntry::GetEquipState(const BSPointerHandle<TESObjectREFR>& ahInventoryRef,
     bool aCheckTempUnequippedItems) const
 {
-    EQUIP_TYPE eState = EQUIP_TYPE_NONE;
+    EQUIP_TYPE equipResult = EQUIP_TYPE_NONE;
     // Look the inventory owner up; the reference is dropped on the way out.
     // Q14: the lookup goes through an inline helper into a second holder; one owning holder handed straight to
     // the lookup is re-read from the stack at the end and keeps one saved register less (333 bytes).
@@ -304,15 +304,15 @@ EQUIP_TYPE InventoryUserUIInterfaceEntry::GetEquipState(const BSPointerHandle<TE
                     BGSInventoryInterface::EquippedItemData equippedItemData;
                     BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetEquippedItemData(hInvHandle.uiID, usStackIndexA[0], equippedItemData);
                     if (equippedItemData.bShouldEquip)
-                        eState = EQUIP_TYPE_EQUIPPED;
+                        equipResult = EQUIP_TYPE_EQUIPPED;
                 }
                 // Otherwise the stack itself tells.
-                if (eState == EQUIP_TYPE_NONE)
-                    eState = PipboyInventoryUtils::GetEquipState(pitem, pstack);
+                if (equipResult == EQUIP_TYPE_NONE)
+                    equipResult = PipboyInventoryUtils::GetEquipState(pitem, pstack);
             }
         }
     }
-    return eState;
+    return equipResult;
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_GetEquipState
 
@@ -732,7 +732,7 @@ namespace InventoryUserUIUtils
     // src: PC_PDB_2019 0x140aef450
     bool GetIsBetterThanEquipped(const InventoryUserUIInterfaceEntry& arEntry)
     {
-        float fdifference = 0.0f;
+        float compareDiff = 0.0f;
         const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.uiID);
         // Q14: the object is stored through a reference, which keeps its null case apart from the test below.
         TESBoundObject* pobject;
@@ -749,14 +749,14 @@ namespace InventoryUserUIUtils
             {
                 const BGSInventoryItem* pcompareItem = 0;
                 unsigned int uicompareStack = 0;
-                const bool bthrown = static_cast<TESObjectWEAP*>(pobject)->IsThrown();
+                const bool isThrownWeapon = static_cast<TESObjectWEAP*>(pobject)->IsThrown();
                 for (BSScrapArray<ComparisonItem>::const_iterator it = comparisonItems.begin(), itEnd = comparisonItems.end(); it != itEnd; ++it)
                 {
                     const ComparisonItem equipped(*it);
                     const TESObjectWEAP* pequippedWeapon = static_cast<TESObjectWEAP*>(equipped.first->pObject);
                     if (pequippedWeapon)
                     {
-                        if ((bthrown && pequippedWeapon->IsThrown()) || (!bthrown && !pequippedWeapon->IsThrown()))
+                        if ((isThrownWeapon && pequippedWeapon->IsThrown()) || (!isThrownWeapon && !pequippedWeapon->IsThrown()))
                         {
                             pcompareItem = equipped.first;
                             uicompareStack = equipped.second;
@@ -793,7 +793,7 @@ namespace InventoryUserUIUtils
                         if (compareDamage.first == uitype)
                             fdamage -= compareDamage.second * fcompareRate;
                     }
-                    fdifference += fdamage;
+                    compareDiff += fdamage;
                 }
                 break;
             }
@@ -829,13 +829,13 @@ namespace InventoryUserUIUtils
                         if (itCompare->first == uitype)
                             fresist -= itCompare->second;
                     }
-                    fdifference += fresist;
+                    compareDiff += fresist;
                 }
                 break;
             }
             }
         }
-        return fdifference > 0.0f;
+        return compareDiff > 0.0f;
     }
 }
 }   // namespace ns_InventoryUserUIUtils_GetIsBetterThanEquipped
@@ -1101,11 +1101,11 @@ void InventoryUserUIUtils::GetTotalDamageTypesInfo(Scaleform::GFx::Value& aInfoA
 
         aInfoArray.ClearElements();
 
-        Scaleform::Ptr<Scaleform::GFx::Movie> pMovie = aInfoArray.GetMovie();
+        Scaleform::Ptr<Scaleform::GFx::Movie> spmoviePtr = aInfoArray.GetMovie();
         Scaleform::GFx::Value tempVal;
         for (BSTTuple<unsigned int, float> damage : DamageValuesPerType)
         {
-            Scaleform_GFx_Movie_CreateObject(pMovie, &tempVal, 0, 0, 0);
+            Scaleform_GFx_Movie_CreateObject(spmoviePtr, &tempVal, 0, 0, 0);
             tempVal.SetMember("type", static_cast<unsigned long>(damage.First));
             tempVal.SetMember("value", damage.Second);
             aInfoArray.PushBack(tempVal);
@@ -1386,11 +1386,11 @@ void InventoryUserUIUtils::GetTotalResistTypesInfo(Scaleform::GFx::Value& aTotal
 
         aTotalInfoArray.ClearElements();
 
-        Scaleform::Ptr<Scaleform::GFx::Movie> pMovie = aTotalInfoArray.GetMovie();
+        Scaleform::Ptr<Scaleform::GFx::Movie> spmoviePtr = aTotalInfoArray.GetMovie();
         Scaleform::GFx::Value tempVal;
         for (const BSTTuple<unsigned int, float>& resist : TotalResistanceValues)
         {
-            Scaleform_GFx_Movie_CreateObject(pMovie, &tempVal, 0, 0, 0);
+            Scaleform_GFx_Movie_CreateObject(spmoviePtr, &tempVal, 0, 0, 0);
             tempVal.SetMember("type", static_cast<unsigned long>(resist.First));
             tempVal.SetMember("value", resist.Second);
             aTotalInfoArray.PushBack(tempVal);
@@ -1400,10 +1400,10 @@ void InventoryUserUIUtils::GetTotalResistTypesInfo(Scaleform::GFx::Value& aTotal
         Scaleform::GFx::Value tempArray;
         for (unsigned int uiSlot = 0; uiSlot < 9; ++uiSlot)
         {
-            pMovie->CreateArray(&tempArray);
+            spmoviePtr->CreateArray(&tempArray);
             for (const BSTTuple<unsigned int, float>& resist : SlotResistanceValues[uiSlot])
             {
-                Scaleform_GFx_Movie_CreateObject(pMovie, &tempVal, 0, 0, 0);
+                Scaleform_GFx_Movie_CreateObject(spmoviePtr, &tempVal, 0, 0, 0);
                 tempVal.SetMember("type", static_cast<unsigned long>(resist.First));
                 tempVal.SetMember("value", resist.Second);
                 tempArray.PushBack(tempVal);
@@ -1491,15 +1491,15 @@ float nsInventoryUserUIInterface::GetInventoryDisplayDamageHelper(const BGSInven
   TESBoundObject *pObject = arItem.pObject;
   BGSObjectInstance objInst(pObject, arItem.GetInstanceData(aStackID));
   BGSObjectInstanceT<TESObjectWEAP> weapInst(arItem.pObject->cFormType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(objInst) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
-  const TESAmmo *pAmmo = arItem.pObject->cFormType == 0x2c ? reinterpret_cast<TESAmmo *>(objInst.pObject) : 0;
+  const TESAmmo *pammo = arItem.pObject->cFormType == 0x2c ? reinterpret_cast<TESAmmo *>(objInst.pObject) : 0;
   float itemHealth = arItem.GetStackAt(aStackID) ? arItem.GetStackAt(aStackID)->spExtra->GetHealthPerc() : 1.0f;
-  if (weapInst.pObject && !pAmmo) {
+  if (weapInst.pObject && !pammo) {
     if (weapInst.spInstanceData)
-      pAmmo = static_cast<TESObjectWEAP::InstanceData *>(weapInst.spInstanceData)->pAmmo;
+      pammo = static_cast<TESObjectWEAP::InstanceData *>(weapInst.spInstanceData)->pAmmo;
     else
-      pAmmo = static_cast<TESObjectWEAP *>(weapInst.pObject)->weaponData.pAmmo;
+      pammo = static_cast<TESObjectWEAP *>(weapInst.pObject)->weaponData.pAmmo;
   }
-  return CombatFormulas::GetWeaponDisplayDamage(weapInst, pAmmo, itemHealth);
+  return CombatFormulas::GetWeaponDisplayDamage(weapInst, pammo, itemHealth);
 }
 }   // namespace ns_nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper
 
@@ -2252,9 +2252,9 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
     BSTArrayIterator<T> it = begin();
     while (it != end() && eResult == BSContainer::Continue)
     {
-        bool bRemove = false;
-        eResult = aFunctor(*it, bRemove);
-        if (bRemove)
+        bool bshouldDelete = false;
+        eResult = aFunctor(*it, bshouldDelete);
+        if (bshouldDelete)
         {
             if (abRemoveFast)
                 it = RemoveFastAt(it);
@@ -2571,12 +2571,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_446b67ed(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_7438e4e3(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_7438e4e3(pcontainer, &pair);
         }
     }
 }
@@ -2629,12 +2629,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_5ea149dd(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_5ea149dd(pcontainer, &pair);
         }
     }
 }
@@ -2687,12 +2687,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aca54ab5(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_8a561355(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_8a561355(pcontainer, &pair);
         }
     }
 }

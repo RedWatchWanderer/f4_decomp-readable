@@ -962,10 +962,10 @@ protected:
 void PauseMenu::GetHelpTitle(uint32_t auiIndex, Scaleform::GFx::Value* apReturnVal)
 {
     int index = (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) ? 1 : 0) + 0xe4;
-    BGSListForm* list = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().lists[index];
-    if (!list)
+    BGSListForm* phelpTopics = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().lists[index];
+    if (!phelpTopics)
         return;
-    TESForm* form = list->GetItemAtFormListIndex(auiIndex);
+    TESForm* form = phelpTopics->GetItemAtFormListIndex(auiIndex);
     if (!form)
         return;
     const char* text = form->title.GetTitle();
@@ -1009,10 +1009,10 @@ void PauseMenu::GetHelpText(unsigned int auiIndex, void* apReturnVal)
 {
     int idx = BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) ? 0xe5 : 0xe4;
     uint8_t* mgr = (uint8_t*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    ListForm* list = *(ListForm**)(mgr + (int64_t)idx * 8 + 0x20);
-    if (list)
+    ListForm* phelpTopics = *(ListForm**)(mgr + (int64_t)idx * 8 + 0x20);
+    if (phelpTopics)
     {
-        Form* phelpTopic = BGSListForm_GetItemAtFormListIndex(list, auiIndex);
+        Form* phelpTopic = BGSListForm_GetItemAtFormListIndex(phelpTopics, auiIndex);
         if (phelpTopic)
         {
             void* messtext[1];

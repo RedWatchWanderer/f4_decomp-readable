@@ -489,8 +489,8 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
             owner = TESObjectREFR_GetHandle(pPlayer_2, &scratch);
         }
 
-        int result = InventoryUserUIInterfaceEntry_GetEquipState(item, owner, 1);
-        if (result != 0 && result != 5)
+        int equipType = InventoryUserUIInterfaceEntry_GetEquipState(item, owner, 1);
+        if (equipType != 0 && equipType != 5)
         {
             return true;
         }
@@ -554,8 +554,8 @@ bool ContainerMenu::ContainerMenu_IsPlantedExplosiveWeapon(BGSInventoryItem* arI
         TESObjectWEAP* pweapon = obj->cFormType == WEAP_ID ? obj : 0;
         if (pweapon && (uint8_t)(pweapon->WeaponData_eType - 10) <= 1)
         {
-            BGSProjectile* r = TESObjectWEAP_GetProjectile(pweapon, pweapon->WeaponData_pAmmo, 0);
-            if (r && r->Data_pExplosionType)
+            BGSProjectile* pprojectile = TESObjectWEAP_GetProjectile(pweapon, pweapon->WeaponData_pAmmo, 0);
+            if (pprojectile && pprojectile->Data_pExplosionType)
                 bresult = true;
         }
     }
@@ -777,11 +777,11 @@ BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_7c9e9ead_oper
     bool bFound = false;
     for (uint32_t uientryIndex = 0; !bFound && uientryIndex < tempInv->size; ++uientryIndex)
     {
-        InventoryUserUIInterfaceEntry& kExisting = (*tempInv)[uientryIndex];
-        if (arOldEntry.uiObjectID == kExisting.uiObjectID)
+        InventoryUserUIInterfaceEntry& rnewentry = (*tempInv)[uientryIndex];
+        if (arOldEntry.uiObjectID == rnewentry.uiObjectID)
         {
             for (uint16_t usStackID : arOldEntry.StackIDs)
-                kExisting.AddStackID(usStackID);
+                rnewentry.AddStackID(usStackID);
             bFound = true;
         }
     }
@@ -885,11 +885,11 @@ BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_418c70d6_oper
     bool bFound = false;
     for (uint32_t uientryIndex = 0; !bFound && uientryIndex < tempInv->size; ++uientryIndex)
     {
-        InventoryUserUIInterfaceEntry& kExisting = (*tempInv)[uientryIndex];
-        if (arOldEntry.uiObjectID == kExisting.uiObjectID)
+        InventoryUserUIInterfaceEntry& rnewentry = (*tempInv)[uientryIndex];
+        if (arOldEntry.uiObjectID == rnewentry.uiObjectID)
         {
             for (uint16_t usStackID : arOldEntry.StackIDs)
-                kExisting.AddStackID(usStackID);
+                rnewentry.AddStackID(usStackID);
             bFound = true;
         }
     }
@@ -1946,12 +1946,12 @@ void BSSimpleList_RemoveAll(void* list, void* callback, void* arg);
 void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target* arFunc)
 {
     struct RefHolder { Reference* p; } reference = { 0 };
-    Node* node = (Node*)ExtraDataList_GetDroppedItemList(extraDataList);
+    Node* plist = (Node*)ExtraDataList_GetDroppedItemList(extraDataList);
     InventoryItem item;
 
-    while (node)
+    while (plist)
     {
-        uint32_t handleValue = node->handle;
+        uint32_t handleValue = plist->handle;
         if (!handleValue)
             break;
 
@@ -1974,7 +1974,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
                 }
             }
 
-            node = node->next;
+            plist = plist->next;
             HandleRef* handleRef = &reference.p->handleRef;
             long remaining = _InterlockedDecrement(&handleRef->refCount);
             if ((remaining & 0x3ff) == 0)
@@ -1982,11 +1982,11 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
         }
         else
         {
-            Node* next = node->next;
+            Node* next = plist->next;
             if (next)
             {
-                (&node->next)[0] = (&next->next)[0];
-                (&node->handle)[0] = (&next->handle)[0];
+                (&plist->next)[0] = (&next->next)[0];
+                (&plist->handle)[0] = (&next->handle)[0];
                 (&next->next)[0] = 0;
                 BSSimpleList_RemoveAll(next, 0, 0);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -1995,7 +1995,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
             }
             else
             {
-                (&node->handle)[0] = 0;
+                (&plist->handle)[0] = 0;
             }
         }
     }
@@ -2190,13 +2190,13 @@ void BGSListForm_ForEachInList_lambda_d94bfea7(BGSListForm *pListForm, TransferI
   for (auto it = pListForm->ArrayOfForms.begin(),
            itEnd = pListForm->ArrayOfForms.end();
        it != itEnd; ++it) {
-    TESForm *pForm = *it;
-    if (pForm->cFormType != KYWD_ID) {
-      *arFunc->canContain = (*arFunc->pobj == pForm);
+    TESForm *pform = *it;
+    if (pform->cFormType != KYWD_ID) {
+      *arFunc->canContain = (*arFunc->pobj == pform);
     } else {
       if (BGSKeywordForm_GetFormAsKeywordForm(*arFunc->pobj) != nullptr) {
         BGSKeywordForm *pKeywordForm = BGSKeywordForm_GetFormAsKeywordForm(*arFunc->pobj);
-        *arFunc->canContain = pKeywordForm->HasKeyword((const BGSKeyword *)pForm, *arFunc->pinst);
+        *arFunc->canContain = pKeywordForm->HasKeyword((const BGSKeyword *)pform, *arFunc->pinst);
       }
     }
     if (*arFunc->canContain) {
@@ -3038,17 +3038,17 @@ struct SmallArray
 // BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert: inserts one element at the given index and reports success.
 bool BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert(SmallArray* self, uint32_t aiIndex, const Element& aValue)
 {
-    bool result = BSTArrayBase_InsertUninitialized(&self->base,
+    bool bres = BSTArrayBase_InsertUninitialized(&self->base,
                                 BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> >(&self->allocator),
                                 self->allocator.GetData(), self->allocator.GetCapacity(), aiIndex,
                                 static_cast<uint32_t>(sizeof(Element)));
-    if (result)
+    if (bres)
     {
         Element* slot = static_cast<Element*>(self->allocator.GetData()) + aiIndex;
         if (slot)
             *slot = aValue;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert
 

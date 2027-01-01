@@ -359,8 +359,8 @@ void PipboyStatsMenu::UpdateActiveEffects() {
         Scaleform_GFx_Value sfActiveEffectObj;
         for (uint32_t i=0; i<PipboyArray_GetSize(groups); ++i) {
             PipObject* record = groups->Elements_pBuffer[i];
-            uint32_t type = record->Get(PipboyStatsData_ActiveEffectTypeKeySC)->data.integer;
-            if (type == 59) continue;
+            uint32_t effectType = record->Get(PipboyStatsData_ActiveEffectTypeKeySC)->data.integer;
+            if (effectType == 59) continue;
             PipboyArray* children = reinterpret_cast<PipboyArray*>(record->Get(PipboyStatsData_ActiveEffectsArrayKeySC));
             Scaleform_GFx_Value sfEffectEntriesArray, sfEffectEntryObj;
             for (uint32_t j=0; j<PipboyArray_GetSize(children); ++j) {
@@ -405,7 +405,7 @@ void PipboyStatsMenu::UpdateActiveEffects() {
                     name.Clear();
                     FreeText(data);
                 }
-                SetProperty(sfActiveEffectObj,"type",type);
+                SetProperty(sfActiveEffectObj,"type",effectType);
                 sfActiveEffectObj.Set("effects",sfEffectEntriesArray);
                 Scaleform_GFx_Value_ObjectInterface_PushBack(sfEffectsArrayObj.pObjectInterface,sfEffectsArrayObj.mValue.object,&sfActiveEffectObj);
             }

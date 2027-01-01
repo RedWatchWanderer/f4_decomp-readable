@@ -417,7 +417,7 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
         BGSCameraShot* pcameraShot = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
         NiAVObject* pcamLocationObj = pcameraShot ? pcameraShot->GetLocationNode() : 0;
         NiPoint3A casterOrigin = translation;
-        unsigned int uiCollisionGroup = pPlayer_2->GetCollisionFilter().QSystemGroup();
+        unsigned int uicollisionGroup = pPlayer_2->GetCollisionFilter().QSystemGroup();
 
         if (pcamLocationObj) {
             casterOrigin = pcamLocationObj->m_kWorld.m_Translate;
@@ -438,14 +438,14 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
                         casterOrigin.z = fMinHeight;
                 }
                 if (ptargetActor)
-                    uiCollisionGroup = ptargetActor->GetCollisionFilter().QSystemGroup();
+                    uicollisionGroup = ptargetActor->GetCollisionFilter().QSystemGroup();
             }
         }
 
         if (pcamLocationObj != pPrevCamLocationObj)
             CollisionRig.Reset();
         pPrevCamLocationObj = pcamLocationObj;
-        CollisionRig.SetCollisionGroup(uiCollisionGroup);
+        CollisionRig.SetCollisionGroup(uicollisionGroup);
         NiPoint2 rotatePosAdjustment = CollisionRig.CalculateAdjustment();
         CollisionRig.SamplePoints(casterOrigin, translation);
 
@@ -478,11 +478,11 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
             NiPoint3A prevCamTargetVec = pcamLocationObj->m_kWorld.m_Translate - translation;
             NiPoint3A adjustedCamTargetVec = pcamLocationObj->m_kWorld.m_Translate - adjustedPos;
             const float fHeadingOffset = MovementUtils::ComputeHeadingOffsetBetweenVectors(prevCamTargetVec, adjustedCamTargetVec);
-            const float fPitchOffset = MovementUtils::ComputePitchOffsetBetweenVectors(prevCamTargetVec, adjustedCamTargetVec);
+            const float fpitchAdjust = MovementUtils::ComputePitchOffsetBetweenVectors(prevCamTargetVec, adjustedCamTargetVec);
             NiMatrix3 rot;
             newRotation.ToRotation(rot);
             NiMatrix3 collisionAdjustedRot;
-            collisionAdjustedRot.FromEulerAnglesZXY(fHeadingOffset, -fPitchOffset, 0.0f);
+            collisionAdjustedRot.FromEulerAnglesZXY(fHeadingOffset, -fpitchAdjust, 0.0f);
             spcameraRoot->m_kLocal.m_Rotate = rot * collisionAdjustedRot;
         }
 

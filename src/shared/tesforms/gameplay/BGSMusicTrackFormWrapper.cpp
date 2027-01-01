@@ -1083,31 +1083,31 @@ struct BSTScatterTableKernel
 // table's end sentinel.  Returns the matching node, or null.
 BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* apTable, uint32_t aHashValue, uint32_t* aKey)
 {
-    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* found = nullptr;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* presult = nullptr;
     if (!apTable)
         goto done;
 
-    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* node = &apTable[(this->uiSize - 1) & aHashValue];
-    if (!node)
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pentry = &apTable[(this->uiSize - 1) & aHashValue];
+    if (!pentry)
         goto done;
-    if (!node->pNext)
+    if (!pentry->pNext)
         goto done;
 
     uint32_t wanted = *aKey;
     do
     {
-        if (node->Key == wanted)
+        if (pentry->Key == wanted)
         {
-            found = node;
+            presult = pentry;
             break;
         }
-        node = node->pNext;
-        if (!node)
+        pentry = pentry->pNext;
+        if (!pentry)
             goto done;
-    } while (node != this->pTerminator);
+    } while (pentry != this->pTerminator);
 
 done:
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2
 

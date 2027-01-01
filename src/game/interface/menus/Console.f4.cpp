@@ -1756,25 +1756,25 @@ uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
         char pline[0x400];
         while (consoleFile.GetLine(pline, 0x400, '\n'))
         {
-            char* pEquals = strchr(pline, '=');
-            if (pEquals)
+            char* pequal = strchr(pline, '=');
+            if (pequal)
             {
                 char* pName = BSStringUtilities::Rstrip(pline);
-                char* pCommand = BSStringUtilities::Rstrip(pEquals + 1);
-                *pEquals = '\0';
+                char* pCommand = BSStringUtilities::Rstrip(pequal + 1);
+                *pequal = '\0';
                 if (bMacros)
                 {
-                    uint32_t uiIndex = FindMacro(pName);
-                    if (uiIndex == 0xFFFFFFFF)
-                        uiIndex = ConsoleMacroArray.Add();
-                    ConsoleMacroArray[uiIndex] = ConsoleMacro(pName, pCommand, abDefault);
+                    uint32_t uimacroIndex = FindMacro(pName);
+                    if (uimacroIndex == 0xFFFFFFFF)
+                        uimacroIndex = ConsoleMacroArray.Add();
+                    ConsoleMacroArray[uimacroIndex] = ConsoleMacro(pName, pCommand, abDefault);
                 }
                 else
                 {
-                    uint32_t uiIndex = FindHotkey(pName);
-                    if (uiIndex == 0xFFFFFFFF)
-                        uiIndex = BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add(&ConsoleHotkeyArray_2);
-                    ConsoleHotkeyArray_2[uiIndex] = ConsoleHotkey(pName, pCommand, abDefault);
+                    uint32_t uihotkeyIndex = FindHotkey(pName);
+                    if (uihotkeyIndex == 0xFFFFFFFF)
+                        uihotkeyIndex = BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add(&ConsoleHotkeyArray_2);
+                    ConsoleHotkeyArray_2[uihotkeyIndex] = ConsoleHotkey(pName, pCommand, abDefault);
                 }
                 ++uicount;
             }
@@ -2060,11 +2060,11 @@ namespace
     {
         *apOutput = '\0';
 
-        bool bNotPrefix = true;
-        for (unsigned int uiPrefix = 0; uiPrefix < 3 && bNotPrefix; ++uiPrefix)
-            bNotPrefix = _strnicmp(apInput, pIgnoreCommandArray[uiPrefix], strlen(pIgnoreCommandArray[uiPrefix])) != 0;
+        bool bprocessCommand = true;
+        for (unsigned int uiPrefix = 0; uiPrefix < 3 && bprocessCommand; ++uiPrefix)
+            bprocessCommand = _strnicmp(apInput, pIgnoreCommandArray[uiPrefix], strlen(pIgnoreCommandArray[uiPrefix])) != 0;
 
-        if (bNotPrefix)
+        if (bprocessCommand)
         {
             if (_strnicmp(apInput, "reload console", 14) == 0)
             {
@@ -2435,8 +2435,8 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 {
     uint32_t size = static_cast<uint32_t>(strlen(apString)) + 1;
     MemoryManager::AutoScrapBuffer buff(size, 8);
-    char* buffer = static_cast<char*>(buff.pPtr);
-    strcpy_s(buffer, size, apString);
+    char* plastString = static_cast<char*>(buff.pPtr);
+    strcpy_s(plastString, size, apString);
 
     BSStringT_char_1* elem = static_cast<BSStringT_char_1*>(arSplitStrings.data);
     if (elem != 0)
@@ -2466,21 +2466,21 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 
     uint64_t subLen = strlen(apSubString);
 
-    char* match = BSstristr_TESDataHandler(buffer, apSubString);
+    char* match = BSstristr_TESDataHandler(plastString, apSubString);
     if (match != 0)
     {
         uint32_t offset = static_cast<uint32_t>(subLen);
         do
         {
             *match = 0;
-            if (abAllowEmptyFields || *buffer != 0)
+            if (abAllowEmptyFields || *plastString != 0)
             {
                 int zero = 0;
                 BSStringT_char_1 value;
                 value.pString = reinterpret_cast<char*>(static_cast<intptr_t>(zero));
                 value.sLen = static_cast<uint16_t>(zero);
                 value.sMaxLen = static_cast<uint16_t>(zero);
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(&value, buffer, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(&value, plastString, 0);
 
                 ArrayFunctor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -2514,18 +2514,18 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                 }
             }
 
-            buffer = match + offset;
-            match = BSstristr_TESDataHandler(buffer, apSubString);
+            plastString = match + offset;
+            match = BSstristr_TESDataHandler(plastString, apSubString);
         } while (match != 0);
     }
 
-    if (abAllowEmptyFields || *buffer != 0)
+    if (abAllowEmptyFields || *plastString != 0)
     {
         BSStringT_char_1 value;
         value.pString = 0;
         value.sLen = 0;
         value.sMaxLen = 0;
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&value, buffer, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&value, plastString, 0);
 
         ArrayFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -2807,9 +2807,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template<>
 // src: PC_PDB_2019 0x141262220
 void BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
-    ConsoleCommand* next = static_cast<ConsoleCommand*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ConsoleCommand;
+    ConsoleCommand* ploc = static_cast<ConsoleCommand*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ConsoleCommand;
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ConstructDefaultItems
 

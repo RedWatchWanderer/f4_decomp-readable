@@ -378,8 +378,8 @@ void TESRace_InitItemImpl(TESRace* race) {
     }
     if (race->pBloodImpactMaterial) {
         materialID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->pBloodImpactMaterial));
-        TESForm* form=ResolveFormID(race,materialID);
-        if (form && form->cFormType==0x66) race->pBloodImpactMaterial=form;
+        TESForm* pform=ResolveFormID(race,materialID);
+        if (pform && pform->cFormType==0x66) race->pBloodImpactMaterial=pform;
         else race->pBloodImpactMaterial=0;
     }
     uint32_t uiTmpID;

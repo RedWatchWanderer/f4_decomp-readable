@@ -1947,8 +1947,8 @@ void Hazard::HandleInitializeHazard3D()
 {
     uiFlags |= ::Hazard::INITIALIZED;
     Hazard* cell = pParentCell;
-    NiAVObject* p3D = (NiAVObject *)((::Hazard *)this)->Get3D();
-    if (cell == 0 || p3D == 0)
+    NiAVObject* pav = (NiAVObject *)((::Hazard *)this)->Get3D();
+    if (cell == 0 || pav == 0)
     {
         return;
     }
@@ -1978,15 +1978,15 @@ void Hazard::HandleInitializeHazard3D()
             location.y = Reduce(hit, hkVector4fComparison_maskToComparison_8_Hazard) * fHk2BSScaleSC_Hazard;
             location.z = Reduce(hit, hkVector4fComparison_maskToComparison_16_Hazard) * fHk2BSScaleSC_Hazard;
             TESObjectREFR_SetLocationOnReference(this, &location);
-            p3D->m_kLocal_m_Translate_x = location.x;
-            p3D->m_kLocal_m_Translate_y = location.y;
-            (&p3D->m_kLocal_m_Translate_z)[0] = location.z;
+            pav->m_kLocal_m_Translate_x = location.x;
+            pav->m_kLocal_m_Translate_y = location.y;
+            (&pav->m_kLocal_m_Translate_z)[0] = location.z;
             UpdateData update;
             update.fTime = 0.0f;
             update.pCamera = 0;
             update.m10 = 0;
             update.FadeNodeDepth = 0;
-            NiAVObject_Update(p3D, &update);
+            NiAVObject_Update(pav, &update);
         }
         if (pd.spCastWorld != 0)
         {
@@ -2846,12 +2846,12 @@ unsigned Find<HazardHandle, HazardEqual, BSTArrayHeapAllocator, Hazard*>(
     const BSTArray<HazardHandle,BSTArrayHeapAllocator>& arArray, Hazard* const& arValue,
     unsigned aiStartIndex, const HazardEqual& arFunctor)
 {
-    unsigned found = -1;
+    unsigned iretIndex = -1;
     unsigned isize = arArray.size;
-    for (unsigned i = aiStartIndex; i < isize && found == -1; ++i)
+    for (unsigned i = aiStartIndex; i < isize && iretIndex == -1; ++i)
         if (arFunctor(static_cast<const HazardHandle*>(arArray.data)[i], arValue))
-            found = i;
-    return found;
+            iretIndex = i;
+    return iretIndex;
 }
 }   // namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard
 
@@ -3215,7 +3215,7 @@ extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPoi
 int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointerHandle_Hazard* ahHazard)
 {
     BSPointerHandleSmartPointer sphazard;
-    int result = 1;
+    int eresult = 1;
 
     sphazard.m_pObject = nullptr;
     BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHazard, &sphazard);
@@ -3237,7 +3237,7 @@ int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointe
             if (!(distSquared >= threshold))
             {
                 visitor->bResult = true;
-                result = 0;
+                eresult = 0;
             }
         }
 
@@ -3248,7 +3248,7 @@ int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointe
             ((void(__fastcall*)(void*))vtable[1])(refObj);
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_RadiusCheckVisitor_operator_call
 
@@ -3341,25 +3341,25 @@ void BSPointerHandle_Hazard::Release() {
     if (iBits != 0) {
         BSReadWriteLock_LockForWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
         uint32_t h = iBits;
-        uint32_t idx = h & 0x1fffff;
-        PoolEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
-        if (entry->valid && ((entry->gen ^ (h >> 21)) & 0x1f) == 0) {
-            entry->obj->flags = 0;
-            NiRefObject* obj = entry->obj;
+        uint32_t iindex = h & 0x1fffff;
+        PoolEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
+        if (arrayEntry->valid && ((arrayEntry->gen ^ (h >> 21)) & 0x1f) == 0) {
+            arrayEntry->obj->flags = 0;
+            NiRefObject* obj = arrayEntry->obj;
             if (obj) {
-                entry->obj = NULL;
+                arrayEntry->obj = NULL;
                 if ((_InterlockedDecrement(&obj->refCountRaw) & 0x3ff) == 0) {
                     obj->Destroy();
                 }
             }
-            entry->valid = 0;
+            arrayEntry->valid = 0;
             if (BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail == 0xffffffffu) {
-                BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead = idx;
+                BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead = iindex;
             } else {
-                BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail].next = idx;
+                BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail].next = iindex;
             }
-            entry->next = idx;
-            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = idx;
+            arrayEntry->next = iindex;
+            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = iindex;
         }
         iBits = 0;
         BSReadWriteLock_UnlockWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);

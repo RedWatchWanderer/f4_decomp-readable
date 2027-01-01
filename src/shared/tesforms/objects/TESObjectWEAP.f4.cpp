@@ -407,9 +407,9 @@ void TESObjectWEAP::EjectShellCasing(
         return;
     }
 
-    Actor* pActor = (arSource.cFormType == ACHR_ID) ? static_cast<Actor*>(&arSource) : nullptr;
-    TESAmmo* pAmmo = pActor ? pActor->GetCurrentAmmo(aEquipIndex) : pWeap->QAmmo(arWeapon.QInstanceData());
-    if (!pAmmo || pAmmo->QShellCasing().GetModelLength() == 0 || Main_iSceneIsComplex != 0)
+    Actor* pactor = (arSource.cFormType == ACHR_ID) ? static_cast<Actor*>(&arSource) : nullptr;
+    TESAmmo* pcurrentAmmo = pactor ? pactor->GetCurrentAmmo(aEquipIndex) : pWeap->QAmmo(arWeapon.QInstanceData());
+    if (!pcurrentAmmo || pcurrentAmmo->QShellCasing().GetModelLength() == 0 || Main_iSceneIsComplex != 0)
     {
         return;
     }
@@ -422,10 +422,10 @@ void TESObjectWEAP::EjectShellCasing(
     }
 
     NiNode* pWeaponBone = nullptr;
-    AIProcess* pactorAIProcess = pActor ? pActor->GetCurrentProcess() : nullptr;
+    AIProcess* pactorAIProcess = pactor ? pactor->GetCurrentProcess() : nullptr;
     if (pactorAIProcess)
     {
-        pWeaponBone = pactorAIProcess->GetWeaponBone(*pActor, pActor->GetBiped(), aEquipIndex);
+        pWeaponBone = pactorAIProcess->GetWeaponBone(*pactor, pactor->GetBiped(), aEquipIndex);
     }
 
     bool bfoundCasingConnect = false;
@@ -442,7 +442,7 @@ void TESObjectWEAP::EjectShellCasing(
         return;
     }
 
-    bool bIsPlayer = pActor && pActor->QIsPlayer();
+    bool bIsPlayer = pactor && pactor->QIsPlayer();
     if (bIsPlayer)
     {
         shellTranslate += NiTransform_PlayerAdjust;
@@ -476,7 +476,7 @@ void TESObjectWEAP::EjectShellCasing(
     NiPointer<BSTempEffectDebris> spDebris(new BSTempEffectDebris(
         arSource.GetParentCell(),
         fGunShellLifetime.Float(),
-        pAmmo->QShellCasing().GetModel(),
+        pcurrentAmmo->QShellCasing().GetModel(),
         &arSource,
         shellTranslate,
         shellRotate,
@@ -1522,17 +1522,17 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
     Actor* pactor = apSource->cFormType == ACHR_ID ? static_cast<Actor*>(apSource) : 0;
     bool bisPlayer = apSource->QIsPlayer();
     AIProcess* pactorAIProcess = pactor ? pactor->pCurrentProcess : 0;
-    TESAmmo* pammo = apAmmo ? apAmmo : (pactor ? pactor->GetCurrentAmmo(aEquipIndex) : arWeapon->QAmmo(arWeapon.QInstanceData()));
-    BGSProjectile* pprojectile = arWeapon.QObject() ? arWeapon->GetProjectile(pammo, arWeapon.QInstanceData()) : 0;
+    TESAmmo* pcurrentAmmo = apAmmo ? apAmmo : (pactor ? pactor->GetCurrentAmmo(aEquipIndex) : arWeapon->QAmmo(arWeapon.QInstanceData()));
+    BGSProjectile* pprojectile = arWeapon.QObject() ? arWeapon->GetProjectile(pcurrentAmmo, arWeapon.QInstanceData()) : 0;
 
-    if (pammo || !arWeapon->QAmmo(arWeapon.QInstanceData()))
+    if (pcurrentAmmo || !arWeapon->QAmmo(arWeapon.QInstanceData()))
     {
         ProjectileLaunchData launchData;
         launchData.pProjectileBase = pprojectile;
         launchData.pShooter = apSource;
         launchData.pShooterCombatController = pactor ? pactor->QCombatController() : 0;
         launchData.FromWeapon = arWeapon;
-        launchData.pFromAmmo = pammo;
+        launchData.pFromAmmo = pcurrentAmmo;
         launchData.EquipIndex = aEquipIndex;
         launchData.pParentCell = launchData.pShooter ? launchData.pShooter->GetParentCell() : 0;
         launchData.pPoison = apPoison;
@@ -1621,7 +1621,7 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
         if (paimModel)
             paimModel->ApplyShotRecoil();
 
-        if (bisPlayer && pammo && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->QMenuMode() && arWeapon->GetFiringRumbleDuration() > 0.0f)
+        if (bisPlayer && pcurrentAmmo && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->QMenuMode() && arWeapon->GetFiringRumbleDuration() > 0.0f)
         {
             if (arWeapon->GetRumblePattern() == RUMBLE_CONSTANT)
             {
@@ -1968,11 +1968,11 @@ bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
     AllocationContextScope scope;
     scope.Enter(0x73);
 
-    float first;
+    float fattackSeconds;
     float ffireSeconds;
     float freloadSeconds;
     float fboltChargeSeconds;
-    bool result = WeaponUtils_GetAnimationTimes(entry, &first, &ffireSeconds, &freloadSeconds, &fboltChargeSeconds);
+    bool bresult = WeaponUtils_GetAnimationTimes(entry, &fattackSeconds, &ffireSeconds, &freloadSeconds, &fboltChargeSeconds);
 
     if (!entry->pRangedData)
     {
@@ -1980,8 +1980,8 @@ bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
                                           : new (Allocate(sizeof(RangedData))) RangedData();
     }
 
-    if (first > 0.0f)
-        entry->fAttackSeconds = first;
+    if (fattackSeconds > 0.0f)
+        entry->fAttackSeconds = fattackSeconds;
     if (ffireSeconds >= 0.0f)
         entry->pRangedData->unk08 = ffireSeconds;
     if (freloadSeconds > 0.0f)
@@ -1990,7 +1990,7 @@ bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
         entry->pRangedData->unk1c = fboltChargeSeconds;
 
     scope.Leave();
-    return result;
+    return bresult;
 }
 }   // namespace ns_WeaponUtils_FillInstanceAnimationTimes
 
@@ -2535,7 +2535,7 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<WeaponPropertyVi
   for (unsigned i = 0; i < priorityA.size;) {
     char cpri = static_cast<const char *>(priorityA.data)[i++];
     efilter = abInOpOrder ? Property::Set : Property::All;
-    for (unsigned pass = 0; pass < 3;) {
+    for (unsigned uipass = 0; uipass < 3;) {
       if (apObject && cpri == 0) {
         for (const Template::Item *pitem = BGSObjectInstanceExtra_GetItem(this, *apObject); pitem; pitem = BGSMod_Template_Item_GetParentItem(pitem)) {
           pitem->properties.ForEachPropertyMod(propvisitor);
@@ -2545,12 +2545,12 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<WeaponPropertyVi
       ForEachAttachmentIndexAndRank(visit, false);
       if (!abInOpOrder)
         break;
-      ++pass;
-      if (pass == 1 && !bfoundmul)
-        ++pass;
-      if (pass == 1)
+      ++uipass;
+      if (uipass == 1 && !bfoundmul)
+        ++uipass;
+      if (uipass == 1)
         efilter = Property::Multiply;
-      else if (pass == 2) {
+      else if (uipass == 2) {
         if (!bfoundadd)
           break;
         efilter = Property::Add;

@@ -1297,21 +1297,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x140674750
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_CoordData(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_CoordData(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -1331,20 +1331,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_CoordData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_CoordData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_CoordData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -1439,26 +1439,26 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x140674900
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_TRI(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_TRI(this, &pdead);
-            if (pReq) {
-                pResult = BSResource_Streamer_AcquireEntry_TRI(this, pReq, arArgsResult);
-                if (pReq == pLowest) {
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_TRI(this, &pdead);
+            if (preq) {
+                pentry = BSResource_Streamer_AcquireEntry_TRI(this, preq, arArgsResult);
+                if (preq == pLowest) {
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
-                    if (pReq->GetRight()) {
-                        next = pReq->pRight;
+                    if (preq->GetRight()) {
+                        next = preq->pRight;
                         while (next->HasLeft()) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = pReq->GetParent();
+                        StreamRequest* parent = preq->GetParent();
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
@@ -1470,20 +1470,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_TRI(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_TRI(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_TRI(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_TRI(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_TRI(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -1640,15 +1640,15 @@ bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool
 {
     CArgs cargs;
     Entry_t* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = pentry != 0;
-    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+    bool bresult = pentry != 0;
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
         while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
             if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
                 break;
             }
         }
     }
-    return popped;
+    return bresult;
 }
 
 template bool BSResource::EntryDBBase<
@@ -1818,15 +1818,15 @@ bool BSResource::EntryDBBase<Traits>::PopIfSameOrBetter(uint32_t aPriority, bool
 {
     CArgs cargs;
     Entry_t* pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = pentry != 0;
-    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+    bool bresult = pentry != 0;
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
         while ((pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs)) != 0) {
             if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
                 break;
             }
         }
     }
-    return popped;
+    return bresult;
 }
 
 template bool BSResource::EntryDBBase<
@@ -1932,21 +1932,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x140674dd0
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_CoordData(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_CoordData(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -1966,20 +1966,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_CoordData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_CoordData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_CoordData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_CoordData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -2081,19 +2081,19 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_TRI(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pentry = BSResource_Streamer_AcquireEntry_TRI(this, pReq, arArgsResult);
-                if (pReq == pLowest) {
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_TRI(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = BSResource_Streamer_AcquireEntry_TRI(this, preq, arArgsResult);
+                if (preq == pLowest) {
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
-                    if (pReq->GetRight()) {
-                        next = pReq->pRight;
+                    if (preq->GetRight()) {
+                        next = preq->pRight;
                         while (next->HasLeft()) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = pReq->GetParent();
+                        StreamRequest* parent = preq->GetParent();
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
@@ -2105,14 +2105,14 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_TRI(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_TRI(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
     } while (!pentry && BSResource_Streamer_ConsumeToSchedule_TRI(this, &pdead));

@@ -497,16 +497,16 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
 {
     MemoryContextScope memContext(MC_VM_SYSTEM);
 
-    unsigned __int64 uiNewHandle = rHandlePolicy.EmptyHandle();
+    unsigned __int64 hinvObjHandle = rHandlePolicy.EmptyHandle();
     unsigned __int64 hobjHandle = rHandlePolicy.EmptyHandle();
 
     bool bhasValidInvHandle = arEvt.usUniqueID != 0;
     if (bhasValidInvHandle)
     {
         if (arEvt.uiNewContainerFormID != 0)
-            uiNewHandle = HandlePolicy::GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiNewContainerFormID);
+            hinvObjHandle = HandlePolicy::GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiNewContainerFormID);
         else if (arEvt.uiOldContainerFormID != 0)
-            uiNewHandle = HandlePolicy::GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiOldContainerFormID);
+            hinvObjHandle = HandlePolicy::GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiOldContainerFormID);
         else
             bhasValidInvHandle = false;
     }
@@ -534,7 +534,7 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
         // Q14: named locals keep kArgs destroyed before kFilter.
         BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
         BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(kContainerArgs);
-        pVM->SendEvent(uiNewHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+        pVM->SendEvent(hinvObjHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
     }
 
     if (hobjHandle != rHandlePolicy.EmptyHandle())

@@ -452,20 +452,20 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
 
         unsigned int lodChanged = 0;
         unsigned char lod = 3;
-        float fade = 1.0f;
+        float fadeNodeAlpha = 1.0f;
         if (!apAccumulator->b1stPerson) {
             if (!(flags & decals))
-                fade = pFadeNode->fCurrentFade;
+                fadeNodeAlpha = pFadeNode->fCurrentFade;
             else
-                fade = pFadeNode->fCurrentDecalFade;
+                fadeNodeAlpha = pFadeNode->fCurrentDecalFade;
             if (apGeom->GetFlag(12) && !(flags & decals)) {
                 lodChanged = pFadeNode->GetFlag(31);
                 lod = pFadeNode->ucCurrentMeshLODLevel;
                 if (pass->ucLODMode != lod)
                     lodChanged = 1;
             }
-            float current = pFadeNode->fCurrentShaderLODLevel;
-            float previous = pFadeNode->fPreviousShaderLODLevel;
+            float flodLevel = pFadeNode->fCurrentShaderLODLevel;
+            float fpreviousLODLevel = pFadeNode->fPreviousShaderLODLevel;
             if ((flags & decals) && !(flags & FlagMask(BSSP_NO_FADE))) {
                 if (pFadeNode == BSFadeNode_spNullFadeNode) {
                     float distance = (apGeom->m_kWorldBound.m_kCenter - apAccumulator->m_pkCamera->m_kWorld.m_Translate).Length()
@@ -477,25 +477,25 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
                         distance = 0.0f;
                     float fdecalFade = 1.0f;
                     if (!ProcessFadingLODFeature(distance, BSLightingShaderProperty_fDecalLODFadeStart, BSLightingShaderProperty_fDecalLODFadeEnd, fdecalFade))
-                        fade = 0.0f;
+                        fadeNodeAlpha = 0.0f;
                     else
-                        fade *= fdecalFade;
+                        fadeNodeAlpha *= fdecalFade;
                 } else {
                     float fdecalFade;
-                    if (!ProcessFadingLODFeature(current, previous, BSLightingShaderProperty_fDecalLODFadeStart, BSLightingShaderProperty_fDecalLODFadeEnd, fdecalFade, iLastRenderPassState))
-                        fade = 0.0f;
+                    if (!ProcessFadingLODFeature(flodLevel, fpreviousLODLevel, BSLightingShaderProperty_fDecalLODFadeStart, BSLightingShaderProperty_fDecalLODFadeEnd, fdecalFade, iLastRenderPassState))
+                        fadeNodeAlpha = 0.0f;
                     else
-                        fade *= fdecalFade;
+                        fadeNodeAlpha *= fdecalFade;
                 }
-                if (fade == 0.0f) {
+                if (fadeNodeAlpha == 0.0f) {
                     passes->Clear();
                     return passes;
                 }
             }
             if ((flags & refraction) && !(flags & FlagMask(BSSP_NO_FADE))) {
-                if (fade > 0.0f)
-                    fade = 1.0f;
-                if (!ProcessFadingLODFeature(current, previous, fDefaultRefractionLODFadeStart_uValue_str, fDefaultRefractionLODFadeEnd_uValue_str, fEnvmapLODFade, iLastRenderPassState))
+                if (fadeNodeAlpha > 0.0f)
+                    fadeNodeAlpha = 1.0f;
+                if (!ProcessFadingLODFeature(flodLevel, fpreviousLODLevel, fDefaultRefractionLODFadeStart_uValue_str, fDefaultRefractionLODFadeEnd_uValue_str, fEnvmapLODFade, iLastRenderPassState))
                     return 0;
             }
         }
@@ -503,9 +503,9 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
         float fmatalpha = pMaterial->fMaterialAlpha;
         if (!apGeom->GetAlphaProperty() && fmatalpha >= 1.0f)
             fmatalpha = 1.0f;
-        float fnewAlpha = fmatalpha * fade * fLODFade;
-        bool transparent = fnewAlpha < 1.0f;
-        iLastRenderPassState = (fnewAlpha != fAlpha || (transparent ^ (fAlpha < 1.0f))) ? 0x7fffffff : iLastRenderPassState;
+        float fnewAlpha = fmatalpha * fadeNodeAlpha * fLODFade;
+        bool bdoAlpha = fnewAlpha < 1.0f;
+        iLastRenderPassState = (fnewAlpha != fAlpha || (bdoAlpha ^ (fAlpha < 1.0f))) ? 0x7fffffff : iLastRenderPassState;
         fAlpha = fnewAlpha;
         if (pass->pShader == BSDFPrePassShader_pInstance && !lodChanged && iLastRenderPassState != 0x7fffffff)
             return passes;
@@ -513,21 +513,21 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
         iLastRenderPassState = MakePassState(0, auiRenderMode);
         bool useTreeTechnique = GetRTTI() == &BSGrassShaderProperty_ms_RTTI &&
                                 (!(flags & FlagMask(BSSP_TREE_ANIM)) || !(flags & FlagMask(BSSP_PIPBOY_SCREEN)));
-        bool balpha = transparent || (alpha && alpha->GetAlphaBlending());
+        bool balpha = bdoAlpha || (alpha && alpha->GetAlphaBlending());
         bool oneBlend = false;
         if (balpha && alpha)
             oneBlend = !alpha->GetSrcBlendMode() || !alpha->GetDestBlendMode();
 
         if (flags & refraction) {
-            unsigned int technique = 2;
-            if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) technique = 0x1a;
-            if (flags & FlagMask(BSSP_VERTEX_COLORS)) technique |= 1;
-            if (flags & FlagMask(BSSP_SKINNED)) technique |= 4;
-            technique |= 0x200;
-            if (flags & FlagMask(BSSP_REFRACTION_FALLOFF)) technique |= 0x400;
-            if (flags & FlagMask(BSSP_NON_PROJECTIVE_SHADOWS)) technique |= 0x800;
-            if (apGeom->IsBSMergeInstancedTriShape()) technique |= 0xa00000;
-            pass = passes->Replace(pass, BSUtilityShader_pInstance, this, apGeom, technique);
+            unsigned int uirefractiontechnique = 2;
+            if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) uirefractiontechnique = 0x1a;
+            if (flags & FlagMask(BSSP_VERTEX_COLORS)) uirefractiontechnique |= 1;
+            if (flags & FlagMask(BSSP_SKINNED)) uirefractiontechnique |= 4;
+            uirefractiontechnique |= 0x200;
+            if (flags & FlagMask(BSSP_REFRACTION_FALLOFF)) uirefractiontechnique |= 0x400;
+            if (flags & FlagMask(BSSP_NON_PROJECTIVE_SHADOWS)) uirefractiontechnique |= 0x800;
+            if (apGeom->IsBSMergeInstancedTriShape()) uirefractiontechnique |= 0xa00000;
+            pass = passes->Replace(pass, BSUtilityShader_pInstance, this, apGeom, uirefractiontechnique);
             pass->SetLights(0, 0);
             pass->eAccumulationHint = 5;
             if (pass->pCommandBuffer) {
@@ -538,14 +538,14 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
             next = pass->pNext;
         } else {
             if (apAccumulator->b1stPerson && !(flags & decals)) {
-                unsigned int depth = 2;
-                if (flags & FlagMask(BSSP_VERTEX_COLORS)) depth = 3;
-                if (flags & FlagMask(BSSP_SKINNED)) depth |= 4;
-                if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) depth |= 0x18;
-                depth |= 0x1000;
-                if (apGeom->IsBSMergeInstancedTriShape()) depth |= 0xa00000;
+                unsigned int uirefractiontechnique = 2;
+                if (flags & FlagMask(BSSP_VERTEX_COLORS)) uirefractiontechnique = 3;
+                if (flags & FlagMask(BSSP_SKINNED)) uirefractiontechnique |= 4;
+                if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) uirefractiontechnique |= 0x18;
+                uirefractiontechnique |= 0x1000;
+                if (apGeom->IsBSMergeInstancedTriShape()) uirefractiontechnique |= 0xa00000;
                 pass->bFirstPerson = true;
-                pass = passes->Replace(pass, BSUtilityShader_pInstance, this, apGeom, depth);
+                pass = passes->Replace(pass, BSUtilityShader_pInstance, this, apGeom, uirefractiontechnique);
                 pass->SetLights(0, 0);
                 next = pass->pNext;
                 pass->eAccumulationHint = 6;
@@ -553,42 +553,42 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
             } else if (apAccumulator->b1stPerson)
                 pass->bFirstPerson = true;
 
-            unsigned int technique = 0x2002;
-            if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) technique = 0x1a;
-            if (flags & FlagMask(BSSP_SKINNED)) technique |= 4;
-            if (flags & FlagMask(BSSP_VERTEX_COLORS)) technique |= 1;
-            if (flags & FlagMask(BSSP_LANDSCAPE)) technique |= 0x20;
-            if (flags & FlagMask(BSSP_NO_LOD_LAND_BLEND)) technique |= 0x2000000;
-            if (flags & FlagMask(BSSP_LOD_LANDSCAPE)) technique |= 0x200;
+            unsigned int uitechniqueID = 0x2002;
+            if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) uitechniqueID = 0x1a;
+            if (flags & FlagMask(BSSP_SKINNED)) uitechniqueID |= 4;
+            if (flags & FlagMask(BSSP_VERTEX_COLORS)) uitechniqueID |= 1;
+            if (flags & FlagMask(BSSP_LANDSCAPE)) uitechniqueID |= 0x20;
+            if (flags & FlagMask(BSSP_NO_LOD_LAND_BLEND)) uitechniqueID |= 0x2000000;
+            if (flags & FlagMask(BSSP_LOD_LANDSCAPE)) uitechniqueID |= 0x200;
             if (((flags & FlagMask(BSSP_LOD_OBJECTS)) || (flags & FlagMask(BSSP_LOD_LANDSCAPE))) && BSShaderManager_St_spClipVolumeGeom_m_pObject)
-                technique |= 0x20000000;
+                uitechniqueID |= 0x20000000;
 
             if (!(S19_BSLightingShaderProperty & 1)) {
                 S19_BSLightingShaderProperty |= 1;
                 new (&strBoneTintingED_BSLightingShaderProperty) BSFixedString("BTED");
                 atexit(atexit_BSLightingShaderProperty_GetRenderPasses_strBoneTintingED);
             }
-            if ((flags & FlagMask(BSSP_SKINNED)) && apGeom->GetExtraData(strBoneTintingED_BSLightingShaderProperty)) technique |= 0x40000000;
-            if (flags & FlagMask(BSSP_TREE_ANIM)) technique |= 0x400;
-            if (apGeom->GetAlphaProperty() && apGeom->GetAlphaProperty()->GetAlphaTesting()) technique |= 0x100;
-            if (flags & FlagMask(BSSP_GLOW_MAP)) technique |= 0x4000;
-            if (flags & FlagMask(BSSP_MENU_SCREEN)) technique |= 0x10000;
-            if (flags & FlagMask(BSSP_PIPBOY_SCREEN)) technique |= 0x800000;
-            if (flags & FlagMask(BSSP_PARALLAX_OCCLUSION)) technique |= 0x1000;
-            if ((flags & FlagMask(BSSP_FACE)) && (apGeom->GetVertexDesc() & 0x4010000000000000ui64)) technique |= 0x80000040;
-            if (flags & FlagMask(BSSP_HAIR)) technique |= 0x20000;
-            if (flags & FlagMask(BSSP_SKIN_TINT)) technique |= 0x40000;
-            if (flags & FlagMask(BSSP_ENVMAP_LIGHT_FADE)) technique |= 0x10800;
-            if ((flags & FlagMask(BSSP_EXTERNAL_EMITTANCE)) && (flags & (1ui64 << 47))) technique |= 0x280040;
-            if (flags & FlagMask(BSSP_ADDITIONAL_ALPHA_MASK)) technique |= 0x400040;
-            if (useTreeTechnique) technique |= 0x80;
+            if ((flags & FlagMask(BSSP_SKINNED)) && apGeom->GetExtraData(strBoneTintingED_BSLightingShaderProperty)) uitechniqueID |= 0x40000000;
+            if (flags & FlagMask(BSSP_TREE_ANIM)) uitechniqueID |= 0x400;
+            if (apGeom->GetAlphaProperty() && apGeom->GetAlphaProperty()->GetAlphaTesting()) uitechniqueID |= 0x100;
+            if (flags & FlagMask(BSSP_GLOW_MAP)) uitechniqueID |= 0x4000;
+            if (flags & FlagMask(BSSP_MENU_SCREEN)) uitechniqueID |= 0x10000;
+            if (flags & FlagMask(BSSP_PIPBOY_SCREEN)) uitechniqueID |= 0x800000;
+            if (flags & FlagMask(BSSP_PARALLAX_OCCLUSION)) uitechniqueID |= 0x1000;
+            if ((flags & FlagMask(BSSP_FACE)) && (apGeom->GetVertexDesc() & 0x4010000000000000ui64)) uitechniqueID |= 0x80000040;
+            if (flags & FlagMask(BSSP_HAIR)) uitechniqueID |= 0x20000;
+            if (flags & FlagMask(BSSP_SKIN_TINT)) uitechniqueID |= 0x40000;
+            if (flags & FlagMask(BSSP_ENVMAP_LIGHT_FADE)) uitechniqueID |= 0x10800;
+            if ((flags & FlagMask(BSSP_EXTERNAL_EMITTANCE)) && (flags & (1ui64 << 47))) uitechniqueID |= 0x280040;
+            if (flags & FlagMask(BSSP_ADDITIONAL_ALPHA_MASK)) uitechniqueID |= 0x400040;
+            if (useTreeTechnique) uitechniqueID |= 0x80;
             if ((flags & FlagMask(BSSP_GREYSCALE_TO_PALETTE_COLOR)) && !(flags & FlagMask(BSSP_FACE)) && !(flags & FlagMask(BSSP_SKIN_TINT)))
-                technique |= 0x4000000;
-            if (pEffectData && pEffectData->spBlockOutTexture) technique |= 0x1000000;
+                uitechniqueID |= 0x4000000;
+            if (pEffectData && pEffectData->spBlockOutTexture) uitechniqueID |= 0x1000000;
             if (apGeom->ucType == 15)
-                technique |= 0x10000140;
+                uitechniqueID |= 0x10000140;
             else if (apGeom->IsBSMergeInstancedTriShape())
-                technique |= 0x18000000;
+                uitechniqueID |= 0x18000000;
 
             pass->pShader = BSDFPrePassShader_pInstance;
             pass->pShaderProperty = this;
@@ -597,7 +597,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
             if ((flags & decals) && (!oneBlend || (flags & FlagMask(BSSP_WEAPON_BLOOD)))) {
                 if (balpha || fAlpha < 1.0f) {
                     pass->eAccumulationHint = 3;
-                    technique |= 0x8000;
+                    uitechniqueID |= 0x8000;
                 } else {
                     pass->eAccumulationHint = 2;
                 }
@@ -607,8 +607,8 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
                 pass->eAccumulationHint = 0;
             }
             if (fAlpha < 1.0f && pass->eAccumulationHint != 3)
-                technique |= 0x1000000;
-            pass->uiPassEnum = technique;
+                uitechniqueID |= 0x1000000;
+            pass->uiPassEnum = uitechniqueID;
             if (!apAccumulator->b1stPerson) {
                 if (pass->pCommandBuffer) {
                     BSGraphics_gRenderer.CleanupCommandBuffer(pass->pCommandBuffer);
@@ -616,9 +616,9 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
                 }
                 pass->pCommandBuffer = static_cast<char*>(BSDFPrePassShader_pInstance->CreateCommandBuffer(pass));
             }
-            bool merged = (technique & 0x10000000) && (technique & 0x8000000);
-            unsigned int excluded = 0x23480684 | (merged ? 0 : 0x10000000);
-            if (pass->eAccumulationHint != 3 && !(technique & excluded) && apAccumulator->bZPrePass) {
+            bool merged = (uitechniqueID & 0x10000000) && (uitechniqueID & 0x8000000);
+            unsigned int unsupportedids = 0x23480684 | (merged ? 0 : 0x10000000);
+            if (pass->eAccumulationHint != 3 && !(uitechniqueID & unsupportedids) && apAccumulator->bZPrePass) {
                 unsigned int triangles;
                 BSMergeInstancedTriShape* pMergeInstancedShape = apGeom->IsBSMergeInstancedTriShape();
                 if (pMergeInstancedShape)
@@ -651,30 +651,30 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
 
         BSEffectShaderData* effect = pEffectData;
         if (effect && !(flags & FlagMask(BSSP_EYE_ENVIRONMENT_MAPPING))) {
-            unsigned int technique = 0x204;
-            if (flags & FlagMask(BSSP_VERTEX_COLORS)) technique = 0x205;
-            if (flags & FlagMask(BSSP_SKINNED)) technique |= 2;
-            if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) technique |= 0x800000;
-            if (effect->bGrayscaleToColor) technique |= 0x2000;
-            if (effect->bGrayscaleToAlpha) technique |= 0x4000;
-            if (effect->bIgnoreTextureAlpha) technique |= 0x8000;
-            if (effect->bBaseTextureProjectedUVs) technique |= 0x800;
-            if (!effect->bIgnoreBaseGeomTexAlpha && alpha && alpha->GetAlphaTesting()) technique |= 0x20000;
-            if (effect->bLighting) technique |= 0x400;
-            if (!effect->eDestBlend) technique |= 0x20;
-            pass = passes->Replace(next, BSEffectShader_pInstance, this, apGeom, technique);
-            pass->eAccumulationHint = fade < 1.0f || effect->bAlpha ? 1 : 0;
+            unsigned int uimembraneTechnique = 0x204;
+            if (flags & FlagMask(BSSP_VERTEX_COLORS)) uimembraneTechnique = 0x205;
+            if (flags & FlagMask(BSSP_SKINNED)) uimembraneTechnique |= 2;
+            if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) uimembraneTechnique |= 0x800000;
+            if (effect->bGrayscaleToColor) uimembraneTechnique |= 0x2000;
+            if (effect->bGrayscaleToAlpha) uimembraneTechnique |= 0x4000;
+            if (effect->bIgnoreTextureAlpha) uimembraneTechnique |= 0x8000;
+            if (effect->bBaseTextureProjectedUVs) uimembraneTechnique |= 0x800;
+            if (!effect->bIgnoreBaseGeomTexAlpha && alpha && alpha->GetAlphaTesting()) uimembraneTechnique |= 0x20000;
+            if (effect->bLighting) uimembraneTechnique |= 0x400;
+            if (!effect->eDestBlend) uimembraneTechnique |= 0x20;
+            pass = passes->Replace(next, BSEffectShader_pInstance, this, apGeom, uimembraneTechnique);
+            pass->eAccumulationHint = fadeNodeAlpha < 1.0f || effect->bAlpha ? 1 : 0;
             pass->ucLODMode = lod;
             pass->SetLights(0, 0);
             next = pass->pNext;
         }
         if (apGeom->GetFlag(12) && pFadeNode->cMeshLODFadingLevel != 2 && !(flags & decals)) {
             unsigned char meshLOD = pFadeNode->ucCurrentMeshLODLevel | 0x80;
-            BSRenderPass* current = passes->pPassList;
-            if (current) {
-                pass = passes->Replace(next, current->pShader, this, current->pGeometry, current->uiPassEnum);
-                pass->SetLights(current->ucNumLights, current->ppSceneLights);
-                pass->ucExtraParam = current->ucExtraParam;
+            BSRenderPass* pp = passes->pPassList;
+            if (pp) {
+                pass = passes->Replace(next, pp->pShader, this, pp->pGeometry, pp->uiPassEnum);
+                pass->SetLights(pp->ucNumLights, pp->ppSceneLights);
+                pass->ucExtraParam = pp->ucExtraParam;
                 pass->uiPassEnum |= 0x1000000;
                 pass->ucLODMode = meshLOD;
             }
@@ -1059,8 +1059,8 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
     }
 
     float fNewAlpha = fFade * pMaterial->fMaterialAlpha;
-    bool bNewTransparent = fNewAlpha < 1.0f;
-    iLastRenderPassState = (bNewTransparent ^ (fAlpha < 1.0f)) ? 0x7fffffff : iLastRenderPassState;
+    bool bdoAlpha = fNewAlpha < 1.0f;
+    iLastRenderPassState = (bdoAlpha ^ (fAlpha < 1.0f)) ? 0x7fffffff : iLastRenderPassState;
     fAlpha = fNewAlpha;
 
     unsigned int uiShadowAccumFlags = GetLightData() ? GetLightData()->uiShadowAccumFlags : 0;
@@ -1069,8 +1069,8 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
     unsigned int uiLightListChanged = GetLightData() ? GetLightData()->uiLightListChanged >= uiLastAccumTime : 0;
     if ((iLastRenderPassState ^ iPassState) | uiLightListChanged | uiShadowAccumFlags | uiLODChanged) {
         RenderPassArray* pForwardPasses = &kForwardPassList;
-        bool bDraw = !(TestFlag(ulLocalFlags, BSSP_LOCALMAP_HIDE_SECRET) && !BSShaderManager_St_bLiteBrite);
-        if (fNewAlpha == 0.0f || !bDraw) {
+        bool bdrawHideSecret = !(TestFlag(ulLocalFlags, BSSP_LOCALMAP_HIDE_SECRET) && !BSShaderManager_St_bLiteBrite);
+        if (fNewAlpha == 0.0f || !bdrawHideSecret) {
             pForwardPasses->Clear();
             return;
         }
@@ -1083,19 +1083,19 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
             return;
         }
 
-        bool bAlpha = bNewTransparent || (pAlpha && pAlpha->GetAlphaBlending());
+        bool bAlpha = bdoAlpha || (pAlpha && pAlpha->GetAlphaBlending());
         bool bShadowDir = !BSShaderManager_St_bInterior && auiRenderMode == 0x18;
         bool bDepthPass = false;
 
         BSRenderPass* pPass = pForwardPasses->Replace(pForwardPasses->pPassList, BSLightingShader_pInstance, this, apGeom, 0);
-        BSRenderPass* pNext = pPass->pNext;
+        BSRenderPass* pnextPass = pPass->pNext;
         pPass->ucLODMode = ucLODMode;
 
         BSLight* pplights[16];
-        unsigned int uiNumLights = 0;
+        unsigned int uinumLights = 0;
         if (GetLightData())
-            uiNumLights = GetLightData()->CreateActiveLightList(pplights, 16, apAccumulator->pActiveShadowSceneNode, bShadowDir);
-        pPass->SetLights(static_cast<unsigned char>(uiNumLights), pplights);
+            uinumLights = GetLightData()->CreateActiveLightList(pplights, 16, apAccumulator->pActiveShadowSceneNode, bShadowDir);
+        pPass->SetLights(static_cast<unsigned char>(uinumLights), pplights);
 
         if (bAlpha) {
             pPass->eAccumulationHint = 1;
@@ -1164,16 +1164,16 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
         pPass->uiPassEnum = (uiuniqueFeature << 8) | uiworkingPassEnum;
 
         if (apGeom->GetFlag(12) && pFadeNode->cMeshLODFadingLevel != 2) {
-            unsigned char ucFadeLODMode = pFadeNode->ucCurrentMeshLODLevel | 0x80;
+            unsigned char ucfadeNodeLODFadingLevel = pFadeNode->ucCurrentMeshLODLevel | 0x80;
             for (BSRenderPass* pCurrent = pForwardPasses->pPassList; pCurrent; pCurrent = pCurrent->pNext) {
                 if (pCurrent->eAccumulationHint == 10 || pCurrent->pShader != BSLightingShader_pInstance)
                     break;
-                pPass = pForwardPasses->Replace(pNext, BSLightingShader_pInstance, this, pCurrent->pGeometry, pCurrent->uiPassEnum);
-                pNext = pPass->pNext;
+                pPass = pForwardPasses->Replace(pnextPass, BSLightingShader_pInstance, this, pCurrent->pGeometry, pCurrent->uiPassEnum);
+                pnextPass = pPass->pNext;
                 pPass->SetLights(pCurrent->ucNumLights, pCurrent->ppSceneLights);
                 pPass->ucExtraParam = pCurrent->ucExtraParam;
                 pPass->eAccumulationHint = 10;
-                pPass->ucLODMode = ucFadeLODMode;
+                pPass->ucLODMode = ucfadeNodeLODFadingLevel;
             }
         }
 
@@ -1181,7 +1181,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
             unsigned int uiDepthTechnique = DetermineUtilityShaderDecl() | 0x2000;
             if (pAlpha && pAlpha->GetAlphaTesting())
                 uiDepthTechnique |= 0x80;
-            pPass = pForwardPasses->Replace(pNext, BSUtilityShader_pInstance, this, apGeom, uiDepthTechnique);
+            pPass = pForwardPasses->Replace(pnextPass, BSUtilityShader_pInstance, this, apGeom, uiDepthTechnique);
             pPass->SetLights(0, 0);
             pPass->eAccumulationHint = 5;
             if (pPass->pCommandBuffer) {
@@ -1190,7 +1190,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
             }
             pPass->pCommandBuffer = static_cast<char*>(BSUtilityShader_pInstance->CreateCommandBuffer(pPass));
             pPass->eAccumulationHint = 16;
-            pNext = pPass->pNext;
+            pnextPass = pPass->pNext;
         }
 
         BSEffectShaderData* pEffect = pEffectData;
@@ -1220,17 +1220,17 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
                     uimembraneTechnique |= 0x400;
                 if (pEffect->eDestBlend == 0)
                     uimembraneTechnique |= 0x20;
-                pPass = pForwardPasses->Replace(pNext, BSEffectShader_pInstance, this, apGeom, uimembraneTechnique);
-                pNext = pPass->pNext;
+                pPass = pForwardPasses->Replace(pnextPass, BSEffectShader_pInstance, this, apGeom, uimembraneTechnique);
+                pnextPass = pPass->pNext;
                 pPass->eAccumulationHint = fFade < 1.0f ? 1 : 3;
                 pPass->SetLights(0, 0);
                 if (pEffect->spBlockOutTexture) {
-                    for (BSRenderPass* pCurrent = pForwardPasses->pPassList; pCurrent; pCurrent = pCurrent->pNext) {
-                        switch (pCurrent->eAccumulationHint) {
+                    for (BSRenderPass* ppassIter = pForwardPasses->pPassList; ppassIter; ppassIter = ppassIter->pNext) {
+                        switch (ppassIter->eAccumulationHint) {
                         case 0:
                         case 3:
                         case 17:
-                            pCurrent->eAccumulationHint = 18;
+                            ppassIter->eAccumulationHint = 18;
                             break;
                         }
                     }
@@ -1241,7 +1241,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
                         uiutilTechnique |= 4;
                     if (!(ulLocalFlags & FlagMask(BSSP_MODEL_SPACE_NORMALS)))
                         uiutilTechnique |= 0x18;
-                    pPass = pForwardPasses->Replace(pNext, BSUtilityShader_pInstance, this, apGeom, uiutilTechnique);
+                    pPass = pForwardPasses->Replace(pnextPass, BSUtilityShader_pInstance, this, apGeom, uiutilTechnique);
                     pPass->eAccumulationHint = 16;
                     pPass->SetLights(0, 0);
                     if (pPass->pCommandBuffer) {

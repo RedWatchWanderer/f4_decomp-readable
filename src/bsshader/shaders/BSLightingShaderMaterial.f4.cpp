@@ -178,14 +178,14 @@ void BSLightingShaderMaterialBase::LoadTextureSet(const char *apcFilename,
   if (spDiffuseTexture == BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject || !spDiffuseTexture) {
     if (apTextureSet)
       spTextureSet = apTextureSet;
-    BSTextureSet *pTextureSet = spTextureSet;
-    if (pTextureSet) {
+    BSTextureSet *ptexset = spTextureSet;
+    if (ptexset) {
       if (bAllowTexturePrefetch) {
         TextureHandle hprefetchTextures[10];
-        PrefetchTextures(hprefetchTextures, pTextureSet);
-        LoadPrefetchedTextures(pTextureSet, hprefetchTextures);
+        PrefetchTextures(hprefetchTextures, ptexset);
+        LoadPrefetchedTextures(ptexset, hprefetchTextures);
       } else {
-        OnLoadTextureSet(pTextureSet);
+        OnLoadTextureSet(ptexset);
       }
     }
   }

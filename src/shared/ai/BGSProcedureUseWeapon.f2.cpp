@@ -76,7 +76,7 @@ void AIProcess_SetProcedureHeadTrackTarget(AIProcess* pProcess, TESObjectREFR* p
 
 unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
 {
-    unsigned int result = 1;
+    unsigned int retVal = 1;
     TESObjectREFR* pTarget = arRef->cFormType == 0x41 ? arRef : nullptr;  // kFormType_ACHR
 
     if (pTarget != nullptr
@@ -122,11 +122,11 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
                 *this->breadyToFire = false;
                 this->rexecState->eUseWeaponStatus = 7;
                 AIProcess_SetProcedureHeadTrackTarget(*this->pproc, this->ractor, pTarget);
-                result = 0;
+                retVal = 0;
             }
         }
     }
 
-    return result;
+    return retVal;
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call

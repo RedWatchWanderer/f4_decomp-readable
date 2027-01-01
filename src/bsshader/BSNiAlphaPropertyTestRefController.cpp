@@ -42,15 +42,15 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
-    if (obj) {
-        NiFloatInterpController_ctor(obj);
-        obj->vtbl = BSNiAlphaPropertyTestRefController_vftable;
+    Obj* pkObject = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    if (pkObject) {
+        NiFloatInterpController_ctor(pkObject);
+        pkObject->vtbl = BSNiAlphaPropertyTestRefController_vftable;
     } else {
-        obj = 0;
+        pkObject = 0;
     }
-    NiFloatInterpController_CopyMembers(self, obj, kCloning);
-    return obj;
+    NiFloatInterpController_CopyMembers(self, pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_CreateClone
 

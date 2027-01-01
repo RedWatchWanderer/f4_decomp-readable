@@ -27,13 +27,13 @@ float Target::BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) con
     {
         if (mode == 8 || mode == 0xC)
         {
-            NiPoint3 offset;
-            offset.x = TargetPoint.x - point.x;
-            offset.y = TargetPoint.y - point.y;
-            offset.z = TargetPoint.z - point.z;
-            if (offset.x != 0.0f || offset.y != 0.0f)
+            NiPoint3 vec;
+            vec.x = TargetPoint.x - point.x;
+            vec.y = TargetPoint.y - point.y;
+            vec.z = TargetPoint.z - point.z;
+            if (vec.x != 0.0f || vec.y != 0.0f)
             {
-                result = offset.GetZAngleFromVector();
+                result = vec.GetZAngleFromVector();
                 if (result > 3.14159265f)
                 {
                     result = fmodf(result - -3.14159265f, 6.28318531f) - 3.14159265f;

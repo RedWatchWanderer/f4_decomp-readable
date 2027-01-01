@@ -614,10 +614,10 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
             eError = Umbra_Query_queryPortalVisibility(pQuery, uiFlags, visibility, &umbraCameraTransform, BSPrecomputedVisibility_fUncertaintyDistance,
                                    BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, 0, 1, 0);
         } else {
-            bool bLocked = BSGraphics_Renderer_TryUnlockForDebugGeometry(BSGraphics_gRenderer);
+            bool wasLocked = BSGraphics_Renderer_TryUnlockForDebugGeometry(BSGraphics_gRenderer);
             QueryDoneEvent.Wait();
             pQueryJobList->Reset();
-            if (bLocked)
+            if (wasLocked)
                 BSGraphics_Renderer_LockForDebugGeometry(BSGraphics_gRenderer);
             for (int i = 1; i < NUM_BACKGROUND_QUERIES; ++i)
                 pBackgroundQueriesA[0].CombineResult(pBackgroundQueriesA[i]);
@@ -693,10 +693,10 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
                         pShadowQueryJobList->Reset();
                         for (int i = 0; i < NUM_BACKGROUND_SHADOW_QUERIES; ++i) {
                             int iCount = pBackgroundShadowQueriesA[i].StaticCasters.getSize();
-                            int* pObject = pBackgroundShadowQueriesA[i].StaticCasters.getPtr();
-                            int* pEnd = pObject + iCount;
-                            while (pObject != pEnd) {
-                                int iObject = *pObject++;
+                            int* pcurrentStaticCastersI = pBackgroundShadowQueriesA[i].StaticCasters.getPtr();
+                            int* pEnd = pcurrentStaticCastersI + iCount;
+                            while (pcurrentStaticCastersI != pEnd) {
+                                int iObject = *pcurrentStaticCastersI++;
                                 if (DuplicateMask.TestAndSet(iObject))
                                     continue;
                                 if (CurrentQueryMode == QUERY_SINGLE_CELL)
@@ -741,10 +741,10 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
                         pShadowQueryJobList->Reset();
                         for (int i = 0; i < NUM_BACKGROUND_SHADOW_QUERIES; ++i) {
                             int iCount = pBackgroundShadowQueriesA[i].StaticCasters.getSize();
-                            int* pObject = pBackgroundShadowQueriesA[i].StaticCasters.getPtr();
-                            int* pEnd = pObject + iCount;
-                            while (pObject != pEnd) {
-                                int iObject = *pObject++;
+                            int* pcurrentStaticCastersI = pBackgroundShadowQueriesA[i].StaticCasters.getPtr();
+                            int* pEnd = pcurrentStaticCastersI + iCount;
+                            while (pcurrentStaticCastersI != pEnd) {
+                                int iObject = *pcurrentStaticCastersI++;
                                 if (DuplicateMask.TestAndSet(iObject))
                                     continue;
                                 if (CurrentQueryMode == QUERY_SINGLE_CELL)
@@ -1014,7 +1014,7 @@ namespace BSPrecomputedVisibility
     // src: PC_PDB_2019 0x1427af130
     void MultiCellVisibilityData::AddCellVisibilityData(unsigned int aCellID, const BSTSmartPointer<CellVisibilityData>& arspCellVisData)
     {
-        BSAutoLock<BSCriticalSection> kAutoLock(kUpdateAllLock);
+        BSAutoLock<BSCriticalSection> updateLock(kUpdateAllLock);
         BSTArray<CellEntry>::iterator it = ActiveCellVisibilityDataA.begin();
         BSTArray<CellEntry>::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
         for (BSTArray<CellEntry>::iterator itEnd = ActiveCellVisibilityDataA.end(); rit != itEnd; ++rit)
@@ -1026,9 +1026,9 @@ namespace BSPrecomputedVisibility
         const uint32_t uiIndex = rCells.AddUninitializedItem();
         if (uiIndex != uint32_t(-1))
             new (&static_cast<CellEntry*>(rCells.data)[uiIndex]) CellEntry;
-        CellEntry& rEntry = static_cast<CellEntry*>(rCells.data)[uiIndex];
-        rEntry.uiCellID = aCellID;
-        rEntry.spData = arspCellVisData;
+        CellEntry& rnewRecord = static_cast<CellEntry*>(rCells.data)[uiIndex];
+        rnewRecord.uiCellID = aCellID;
+        rnewRecord.spData = arspCellVisData;
         bNeedsBuild = true;
     }
 }
@@ -1162,7 +1162,7 @@ void MultiCellVisibilityData::RegisterDynamicObject(NiAVObject* ap3D) {
     MemoryContextGuard memoryContext(0x27);
     if (ap3D) {
         PendingDynamicObjectUpdate update(ap3D, false);
-        BSAutoLock<BSNonReentrantSpinLock> lock(kUpdateDynamicLock);
+        BSAutoLock<BSNonReentrantSpinLock> locker(kUpdateDynamicLock);
         PendingDynamicObjectUpdatesA.Add(update);
     }
 }
@@ -1296,7 +1296,7 @@ void MultiCellVisibilityData::UnregisterDynamicObject(NiAVObject* ap3D) {
     MemoryContextGuard memoryContext(0x27);
     if (ap3D) {
         PendingDynamicObjectUpdate update(ap3D, true);
-        BSAutoLock<BSNonReentrantSpinLock> lock(kUpdateDynamicLock);
+        BSAutoLock<BSNonReentrantSpinLock> locker(kUpdateDynamicLock);
         PendingDynamicObjectUpdatesA.Add(update);
     }
 }

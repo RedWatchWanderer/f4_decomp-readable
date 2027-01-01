@@ -147,9 +147,9 @@ void BGSPerkRankArray::InitComponent(TESForm* apOwner) {
             eResult = visitor.pVtable[0](&visitor, &pPerksA[i]);
         }
 
-        const int32_t iPerkCount = uiPerkCount;
+        const int32_t isize = uiPerkCount;
         BSScrapArray<uint32_t> indicesToRemoveA;
-        for (int32_t i = 0; i < iPerkCount; ++i) {
+        for (int32_t i = 0; i < isize; ++i) {
             if (!pPerksA[i].pPerk) {
                 indicesToRemoveA.Add(i);
             }
@@ -161,16 +161,16 @@ void BGSPerkRankArray::InitComponent(TESForm* apOwner) {
                 pPerksA = nullptr;
             } else {
                 const uint32_t uiNewCount = uiPerkCount - indicesToRemoveA.GetSize();
-                PerkRankData* pNewPerksA = new PerkRankData[uiNewCount];
+                PerkRankData* pnewData = new PerkRankData[uiNewCount];
                 uint32_t uiNewIndex = 0;
                 for (uint32_t i = 0; i < uiPerkCount; ++i) {
                     if (indicesToRemoveA.GetItemIndex(i) == (uint32_t)-1) {
                         const PerkRankData* pSource = &pPerksA[i];
-                        memcpy(&pNewPerksA[uiNewIndex++], pSource, sizeof(PerkRankData));
+                        memcpy(&pnewData[uiNewIndex++], pSource, sizeof(PerkRankData));
                     }
                 }
                 delete[] pPerksA;
-                pPerksA = pNewPerksA;
+                pPerksA = pnewData;
             }
             uiPerkCount -= indicesToRemoveA.GetSize();
         }

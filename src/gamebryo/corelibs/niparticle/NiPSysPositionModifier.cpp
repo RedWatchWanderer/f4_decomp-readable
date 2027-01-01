@@ -181,22 +181,22 @@ struct MotionSource
 bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vector3* positions)
 {
     source->dispatch->refresh(source);
-    MotionSample* samples = source->samples;
-    for (uint16_t index = 0; index < source->count; ++index)
+    MotionSample* pkParticles = source->samples;
+    for (uint16_t us = 0; us < source->count; ++us)
     {
-        MotionSample& sample = samples[index];
-        float elapsed = time - sample.lastUpdate;
-        Vector3 velocity = sample.velocity;
+        MotionSample& pkCurrentParticle = pkParticles[us];
+        float elapsed = time - pkCurrentParticle.lastUpdate;
+        Vector3 velocity = pkCurrentParticle.velocity;
         if (!(elapsed >= 0.0f))
             elapsed = 0.0f;
-        Vector3& position = positions[index];
+        Vector3& position = positions[us];
         velocity.x *= elapsed;
         velocity.y *= elapsed;
         velocity.z *= elapsed;
         position.x = velocity.x + position.x;
         position.y = velocity.y + position.y;
         position.z = velocity.z + position.z;
-        sample.lastUpdate = time;
+        pkCurrentParticle.lastUpdate = time;
     }
     return true;
 }

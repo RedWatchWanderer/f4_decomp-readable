@@ -357,13 +357,13 @@ void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* destination, uint32_t 
 
 void Manager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_Explosion(&TransientRefA_pBuffer, count);
-    for (uint32_t i = 0; i < count; i++)
+    uint32_t saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    BSTArray_SetSize_Explosion(&TransientRefA_pBuffer, saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; i++)
     {
-        Record* record = &TransientRefA_pBuffer[i];
-        BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, record);
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->second, 4, 4);
+        Record* item = &TransientRefA_pBuffer[i];
+        BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, item);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &item->second, 4, 4);
     }
 }
 }   // namespace ns_Explosion_Manager_LoadGame
@@ -1804,8 +1804,8 @@ bool Explosion::AddSound(const BGSSoundDescriptorForm& arSound)
 
     BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &newHandle, sound, fdistance, 0x10, nullptr);
 
-    bool isValid = BSSoundHandle_IsValid(&newHandle);
-    if (isValid) {
+    bool baddedSound = BSSoundHandle_IsValid(&newHandle);
+    if (baddedSound) {
         if (p3d != nullptr)
             BSSoundHandle_SetObjectToFollow(&newHandle, p3d);
         BSSoundHandle_Play(&newHandle);
@@ -1824,7 +1824,7 @@ bool Explosion::AddSound(const BGSSoundDescriptorForm& arSound)
                 *slot = newHandle;
         }
     }
-    return isValid;
+    return baddedSound;
 }
 }   // namespace ns_Explosion_AddSound
 
@@ -4339,8 +4339,8 @@ struct ExplodedLimb { void* f0; void* pLimbCondition; };
 int Find_Explosion(BSTArray_Explosion_ExplodedLimb* arArray, ExplodedLimb* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         Entry* e = (Entry*)((char*)arArray->pBuffer + (size_t)i * 24);
         if (e->f8 == arValue->pLimbCondition)
             result = i;
@@ -4386,12 +4386,12 @@ unsigned Find<ExplosionHandle, ExplosionEqual, BSTArrayHeapAllocator, Explosion*
     const BSTArray<ExplosionHandle,BSTArrayHeapAllocator>& arArray, Explosion* const& arValue,
     unsigned aiStartIndex, const ExplosionEqual& arFunctor)
 {
-    unsigned found = -1;
+    unsigned iretIndex = -1;
     unsigned isize = arArray.size;
-    for (unsigned i = aiStartIndex; i < isize && found == -1; ++i)
+    for (unsigned i = aiStartIndex; i < isize && iretIndex == -1; ++i)
         if (arFunctor(static_cast<const ExplosionHandle*>(arArray.data)[i], arValue))
-            found = i;
-    return found;
+            iretIndex = i;
+    return iretIndex;
 }
 }   // namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion
 
@@ -4521,16 +4521,16 @@ unsigned int FindFirstGreaterEqualSorted<Explosion::ExplodedLimb, CompareExplode
     if (count == 0) {
         match = lower;
     } else {
-        int upper = count - 1;
-        while (lower <= upper && match == -1) {
-            unsigned int middle = lower + ((upper - lower) >> 1);
-            int comparison = arFunctor(arValue, arArray[middle]);
+        int iback = count - 1;
+        while (lower <= iback && match == -1) {
+            unsigned int imid = lower + ((iback - lower) >> 1);
+            int comparison = arFunctor(arValue, arArray[imid]);
             if (comparison > 0) {
-                lower = middle + 1;
+                lower = imid + 1;
             } else if (comparison < 0) {
-                upper = middle - 1;
+                iback = imid - 1;
             } else {
-                match = middle;
+                match = imid;
                 arbFoundExact = true;
             }
         }
@@ -4735,20 +4735,20 @@ void BSTBTreePolicy_MoveToNode_hknpBodyId(BSTBTreePolicy_Node* dst, uint32_t dst
 bool BTree::InsertEntry(BSTBTreePolicy_Node* apNode, uint32_t& aruiHeightModified, EntryAccum& arAccum,
                                   const hknpBodyId& arKey, const hknpBodyId& arValue,
                                   BSTBTreePolicy_PreviousValueInvokedDetect& arPreviousValue, bool abRequireUnique) {
-    uint32_t count = apNode->uiUsedEntries;
-    uint32_t lo = 0;
-    uint32_t hi = count;
-    if (count != 0) {
+    uint32_t uiused = apNode->uiUsedEntries;
+    uint32_t uileft = 0;
+    uint32_t hi = uiused;
+    if (uiused != 0) {
         uint32_t k = arKey.m_value;
         do {
-            uint32_t mid = (lo + hi) >> 1;
+            uint32_t mid = (uileft + hi) >> 1;
             if (k <= apNode->Entries[mid].m_value) {
                 hi = mid;
             } else {
-                lo = mid + 1;
+                uileft = mid + 1;
             }
-        } while (lo < hi);
-        if (hi < count && apNode->Entries[hi].m_value == k) {
+        } while (uileft < hi);
+        if (hi < uiused && apNode->Entries[hi].m_value == k) {
             if (!abRequireUnique) {
                 arPreviousValue.uiUniqueKey = 0;
                 return true;
@@ -4760,9 +4760,9 @@ bool BTree::InsertEntry(BSTBTreePolicy_Node* apNode, uint32_t& aruiHeightModifie
 
     EntryAccum accum;
     accum.pNode = 0;
-    BSTBTreePolicy_Node* child = apNode->pNodes[hi];
-    if (child) {
-        bool ret = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+    BSTBTreePolicy_Node* pnextNode = apNode->pNodes[hi];
+    if (pnextNode) {
+        bool ret = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
         if (aruiHeightModified == 0) {
             return ret;
         }
@@ -4771,11 +4771,11 @@ bool BTree::InsertEntry(BSTBTreePolicy_Node* apNode, uint32_t& aruiHeightModifie
         aruiHeightModified = 1;
     }
 
-    if (count < 8) {
-        BSTBTreePolicy_ShiftRight_hknpBodyId(apNode, hi, count);
+    if (uiused < 8) {
+        BSTBTreePolicy_ShiftRight_hknpBodyId(apNode, hi, uiused);
         new (&apNode->Entries[hi]) hknpBodyId(accum.Entry);
         apNode->pNodes[hi + 1] = accum.pNode;
-        apNode->uiUsedEntries = count + 1;
+        apNode->uiUsedEntries = uiused + 1;
         aruiHeightModified = 0;
         return true;
     }
@@ -4924,20 +4924,20 @@ bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(
 {
     EntryAccum accum;
     unsigned int uiheightModified = 0;
-    Node* oldRoot = arpNode;
+    Node* pnode = arpNode;
     PreviousValueInvokedDetect<Functor> pvhid(arPreviousValue);
-    bool result = InsertEntry(oldRoot, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
+    bool bresult = InsertEntry(pnode, uiheightModified, accum, arKey, arValue, pvhid, abRequireUnique);
     if (uiheightModified)
     {
         Node* newRoot = NewNode();
         newRoot->count = 1;
-        newRoot->children[0] = oldRoot;
+        newRoot->children[0] = pnode;
         new (&newRoot->entries[0]) Entry(accum.entry);
         newRoot->children[1] = accum.right;
         arpNode = newRoot;
     }
     size += pvhid.added;
-    return result;
+    return bresult;
 }
 
 typedef BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0> BodyIdTreePolicy;
@@ -5078,28 +5078,28 @@ bool ScrapBodyBTree::Search<ScrapBodyBTree::NoOpFunctor>(ScrapBodyBTree::Node co
                                                          hknpBodyId const& arKey,
                                                          ScrapBodyBTree::NoOpFunctor& arFunctor)
 {
-    ScrapBodyBTree::Node* node = const_cast<ScrapBodyBTree::Node*>(apNode);
+    ScrapBodyBTree::Node* pnode = const_cast<ScrapBodyBTree::Node*>(apNode);
     do
     {
-        unsigned int count = node->uiUsedEntries;
+        unsigned int count = pnode->uiUsedEntries;
         unsigned int low = 0;
-        unsigned int index = node->uiUsedEntries;
+        unsigned int uiright = pnode->uiUsedEntries;
         if (count != 0)
         {
             unsigned int target = arKey.uiValue;
-            while (low < index)
+            while (low < uiright)
             {
-                unsigned int mid = (low + index) / 2;
-                if (target <= node->Entries[mid].uiKey)
-                    index = mid;
+                unsigned int uiindex = (low + uiright) / 2;
+                if (target <= pnode->Entries[uiindex].uiKey)
+                    uiright = uiindex;
                 else
-                    low = mid + 1;
+                    low = uiindex + 1;
             }
-            if (index < count && node->Entries[index].uiKey == target)
+            if (uiright < count && pnode->Entries[uiright].uiKey == target)
                 return true;
         }
-        node = node->pNodes[index];
-    } while (node);
+        pnode = pnode->pNodes[uiright];
+    } while (pnode);
     return false;
 }
 }   // namespace ns_BSTBTreePolicy_Search_hknpBodyId
@@ -5160,26 +5160,26 @@ int Explosion_lambda_306420c5_operator_call(Context* context, NiAVObject* node);
 int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
-            result = Explosion_lambda_306420c5_operator_call(visitor, child);
+            econtrol = Explosion_lambda_306420c5_operator_call(visitor, child);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     NiAVObject* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_306420c5
 
@@ -6790,25 +6790,25 @@ void BSPointerHandle_Explosion::Release() {
     if (iBits != 0) {
         BSReadWriteLock_LockForWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_address);
         uint32_t h = iBits;
-        uint32_t idx = h & 0x1fffff;
-        PoolEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[idx];
-        if (entry->valid && ((entry->gen ^ (h >> 21)) & 0x1f) == 0) {
-            entry->obj->flags = 0;
-            NiRefObject* obj = entry->obj;
+        uint32_t iindex = h & 0x1fffff;
+        PoolEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[iindex];
+        if (arrayEntry->valid && ((arrayEntry->gen ^ (h >> 21)) & 0x1f) == 0) {
+            arrayEntry->obj->flags = 0;
+            NiRefObject* obj = arrayEntry->obj;
             if (obj) {
-                entry->obj = NULL;
+                arrayEntry->obj = NULL;
                 if ((_InterlockedDecrement(&obj->refCountRaw) & 0x3ff) == 0) {
                     obj->Destroy();
                 }
             }
-            entry->valid = 0;
+            arrayEntry->valid = 0;
             if (BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail_address == 0xffffffffu) {
-                BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead_address = idx;
+                BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead_address = iindex;
             } else {
-                BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail_address].next = idx;
+                BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail_address].next = iindex;
             }
-            entry->next = idx;
-            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail_address = idx;
+            arrayEntry->next = iindex;
+            BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail_address = iindex;
         }
         iBits = 0;
         BSReadWriteLock_UnlockWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_address);

@@ -1233,8 +1233,8 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
         {
             if (spcurrentRequest && pActor->IsPathing())
             {
-                unsigned int uiClassType = spcurrentRequest->GetClassType();
-                if (uiClassType != PathingRequestClosePoint::GetClassType() && uiClassType != PathingRequestStopMoving::GetClassType())
+                unsigned int uireqType = spcurrentRequest->GetClassType();
+                if (uireqType != PathingRequestClosePoint::GetClassType() && uireqType != PathingRequestStopMoving::GetClassType())
                     spPathRequest.reset();
             }
             else
@@ -1246,7 +1246,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
 
     if (pProcess)
     {
-        float fRadius = pLocation->GetRadius();
+        float fradius = pLocation->GetRadius();
         if (!pActor->pCurrentProcess->GetSandboxLocation())
             pActor->pCurrentProcess->SetSandboxLocation(pLocation);
         bool bAtLocation = UpdateIsActorAtLocation(*pActor);
@@ -1279,12 +1279,12 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
             {
                 bSameSpace = true;
             }
-            float fMaxDistance = fSandBoxRadiusHysteresis_uValue_str + fRadius;
-            if (bSameSpace && fRadius >= 0.0f)
+            float fMaxDistance = fSandBoxRadiusHysteresis_uValue_str + fradius;
+            if (bSameSpace && fradius >= 0.0f)
             {
-                NiPoint3 kOffset = rLocation.Location;
-                kOffset -= *pLocation->GetPosition();
-                bMoveToLocation = SqrLength(kOffset) > fMaxDistance * fMaxDistance;
+                NiPoint3 delta = rLocation.Location;
+                delta -= *pLocation->GetPosition();
+                bMoveToLocation = SqrLength(delta) > fMaxDistance * fMaxDistance;
             }
         }
 
@@ -1293,10 +1293,10 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
             if (!pActor->IsWaitingOnPath() && BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
             {
                 ScopedMemoryContext kMemoryContext(0x4a);
-                float fSpeed = MaxFloat(pLocation->GetMinSpeed(), BSPathingRequest_fDefaultActorRadiusC);
+                float fradius2 = MaxFloat(pLocation->GetMinSpeed(), BSPathingRequest_fDefaultActorRadiusC);
                 spPathRequest = new PathingRequest;
                 const IAIWorldLocation* pTargetLocation = pLocation;
-                pActor->BuildRequest(spPathRequest, *pTargetLocation->GetPosition(), pTargetLocation->GetCell(), pTargetLocation->GetWorldSpace(), fSpeed, 0, false);
+                pActor->BuildRequest(spPathRequest, *pTargetLocation->GetPosition(), pTargetLocation->GetCell(), pTargetLocation->GetWorldSpace(), fradius2, 0, false);
                 spPathRequest->kStart.SetSandboxClientData();
                 pActor->SetPathfindingGoal(spPathRequest);
                 eState = BGSSandbox::STATE_START;
@@ -1375,7 +1375,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                     if (MoveToNextLocation(*pActor))
                     {
                         ScopedMemoryContext kMemoryContext(0x4a);
-                        float fSpeed = MaxFloat(pLocation->GetMinSpeed(), BSPathingRequest_fDefaultActorRadiusC);
+                        float fradius2 = MaxFloat(pLocation->GetMinSpeed(), BSPathingRequest_fDefaultActorRadiusC);
                         // Q14: both arms are equal on purpose. The original keeps bAtLocation alive here, but the condition it tested is not known.
                         if (bAtLocation)
                             BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
@@ -1383,7 +1383,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                             BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
                         spPathRequest = new PathingRequest;
                         const IAIWorldLocation* pTargetLocation = pLocation;
-                        pActor->BuildRequest(spPathRequest, *pTargetLocation->GetPosition(), pTargetLocation->GetCell(), pTargetLocation->GetWorldSpace(), fSpeed, 0, false);
+                        pActor->BuildRequest(spPathRequest, *pTargetLocation->GetPosition(), pTargetLocation->GetCell(), pTargetLocation->GetWorldSpace(), fradius2, 0, false);
                         spPathRequest->kStart.SetSandboxClientData();
                         pActor->SetPathfindingGoal(spPathRequest);
                         pProcess->StopCurrentIdle(*pActor, false, true);
@@ -1409,9 +1409,9 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                             pActor->GetCurrentPathingRequest(spactorRequest);
                             if (spactorRequest.pPtr != spPathRequest.pPtr || !pActor->DidPathingFail())
                             {
-                                BGSProcedureSitSleepExecState* pSitSleep = static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState);
-                                BGSProcessContext sitContext(arContext.rParams, *pSitSleep, false);
-                                pSitSleep->Process(sitContext);
+                                BGSProcedureSitSleepExecState* psitExec = static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState);
+                                BGSProcessContext sitContext(arContext.rParams, *psitExec, false);
+                                psitExec->Process(sitContext);
                                 pActor->GetCurrentPathingRequest(spPathRequest);
                             }
                             break;
@@ -1422,9 +1422,9 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                             pActor->GetCurrentPathingRequest(spactorRequest);
                             if (spactorRequest.pPtr != spPathRequest.pPtr || !pActor->DidPathingFail())
                             {
-                                BGSProcedureSitSleepExecState* pSitSleep = static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState);
-                                BGSProcessContext sleepContext(arContext.rParams, *pSitSleep, false);
-                                pSitSleep->Process(sleepContext);
+                                BGSProcedureSitSleepExecState* psleepExec = static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState);
+                                BGSProcessContext sleepContext(arContext.rParams, *psleepExec, false);
+                                psleepExec->Process(sleepContext);
                                 pActor->GetCurrentPathingRequest(spPathRequest);
                             }
                             break;
@@ -1432,31 +1432,31 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                         case BGSSandbox::PROCEDURE_EAT:
                             if ((pActor->GetSitSleepState() == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture()) || !pActor->IsPathing())
                             {
-                                BGSProcedureEatExecState* pEat = static_cast<BGSProcedureEatExecState*>(pProcedureExecState);
-                                BGSProcessContext eatContext(arContext.rParams, *pEat, false);
-                                pEat->Process(eatContext);
+                                BGSProcedureEatExecState* peatExec = static_cast<BGSProcedureEatExecState*>(pProcedureExecState);
+                                BGSProcessContext eatContext(arContext.rParams, *peatExec, false);
+                                peatExec->Process(eatContext);
                                 pActor->GetCurrentPathingRequest(spPathRequest);
                                 bContinue = !eatContext.bNodeDone;
                             }
                             break;
                         case BGSSandbox::PROCEDURE_WANDER:
                         {
-                            BGSProcedureWanderExecState* pWander = static_cast<BGSProcedureWanderExecState*>(pProcedureExecState);
+                            BGSProcedureWanderExecState* pwanderExec = static_cast<BGSProcedureWanderExecState*>(pProcedureExecState);
                             bContinue = false;
                             if (bAtLocation)
                             {
-                                BGSProcessContext wanderContext(arContext.rParams, *pWander, false);
-                                pWander->Process(wanderContext, false);
-                                BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spactorRequest;
-                                pActor->GetCurrentPathingRequest(spactorRequest);
-                                if (spactorRequest && spactorRequest->GetClassType() != PathingRequestClosePoint::GetClassType() && spactorRequest.pPtr != spPathRequest.pPtr)
-                                    spPathRequest = spactorRequest;
+                                BGSProcessContext wanderContext(arContext.rParams, *pwanderExec, false);
+                                pwanderExec->Process(wanderContext, false);
+                                BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurrentRequest;
+                                pActor->GetCurrentPathingRequest(spcurrentRequest);
+                                if (spcurrentRequest && spcurrentRequest->GetClassType() != PathingRequestClosePoint::GetClassType() && spcurrentRequest.pPtr != spPathRequest.pPtr)
+                                    spPathRequest = spcurrentRequest;
                                 bContinue = !wanderContext.bNodeDone;
                             }
                             else if (pActor->DidPathingFail())
                             {
                                 spPathRequest = BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>();
-                                pWander->SetTimeRemaining(0.0f);
+                                pwanderExec->SetTimeRemaining(0.0f);
                                 eState = BGSSandbox::STATE_CHOOSE;
                                 pActor->InitiateMovementBlockedPackage();
                             }
@@ -1464,9 +1464,9 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                         }
                         case BGSSandbox::PROCEDURE_IDLE_MARKER:
                         {
-                            BGSProcedureUseIdleMarkerExecState* pUseIdleMarker = static_cast<BGSProcedureUseIdleMarkerExecState*>(pProcedureExecState);
-                            BGSProcessContext useIdleMarkerContext(arContext.rParams, *pUseIdleMarker, false);
-                            pUseIdleMarker->Process(useIdleMarkerContext);
+                            BGSProcedureUseIdleMarkerExecState* puseIdleMarkerExec = static_cast<BGSProcedureUseIdleMarkerExecState*>(pProcedureExecState);
+                            BGSProcessContext useIdleMarkerContext(arContext.rParams, *puseIdleMarkerExec, false);
+                            puseIdleMarkerExec->Process(useIdleMarkerContext);
                             pActor->GetCurrentPathingRequest(spPathRequest);
                             if (eState == ::BGSSandbox::STATE_MOVING && pActor->IsPathingComplete())
                             {
@@ -1496,8 +1496,8 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                 bool bPickNow = false;
                 if ((unsigned int)iNumPendingPathRequests <= 2)
                 {
-                    unsigned int uiNewRequests = 5 - iNumPendingPathRequests;
-                    for (unsigned int uiRequest = 0; uiRequest < uiNewRequests; ++uiRequest)
+                    unsigned int uiRequestsToGenerate = 5 - iNumPendingPathRequests;
+                    for (unsigned int uiRequest = 0; uiRequest < uiRequestsToGenerate; ++uiRequest)
                         GenerateAndSubmitPathRequestToRandomFurniture(pActor);
                     if (iNumPendingPathRequests == 0)
                         bPickNow = true;
@@ -1534,9 +1534,9 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                                     else
                                     {
                                         spPathRequest = pathMessage.spRequest;
-                                        IMovementSetGoal* pSetGoal = pActor->QMovementControllerNPC()->QueryInterface(IMovementSetGoal::TypeString);
-                                        if (pSetGoal)
-                                            pSetGoal->SetPathingSolution(pathMessage.spSolution, pathMessage.spRequest);
+                                        IMovementSetGoal* psetGoal = pActor->QMovementControllerNPC()->QueryInterface(IMovementSetGoal::TypeString);
+                                        if (psetGoal)
+                                            psetGoal->SetPathingSolution(pathMessage.spSolution, pathMessage.spRequest);
                                         static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState)->SetPathRequest(spPathRequest);
                                     }
                                 }
@@ -1574,9 +1574,9 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                     if (spref)
                     {
                         BSAutoWriteLock kLock(&spref->pExtraList->kLock);
-                        TESRace* pRace = pActor->GetVisualsRace();
-                        if (pRace)
-                            InteractionUtils::GetAllAvailableEntryPoints(*pActor, *pRace, pActor->GetAnimationSex(), false, true, *spref, markersA);
+                        TESRace* prace = pActor->GetVisualsRace();
+                        if (prace)
+                            InteractionUtils::GetAllAvailableEntryPoints(*pActor, *prace, pActor->GetAnimationSex(), false, true, *spref, markersA);
                     }
                     if (markersA.QSize() == 0)
                     {
@@ -1739,22 +1739,22 @@ bool PathIsSmooth(Actor* apActor, BSTSmartPointer<BSPathingRequest, BSTSmartPoin
         if (vpathEndDir.x != 0 || vpathEndDir.y != 0) {
             if (fabsf(GetAngleDelta(fTargetEntryAngle, vpathEndDir.GetZAngleFromVector())) >= 0.18f)
                 smooth = false;
-            bool hasStart = false;
+            bool bhasAnyWalkingExits = false;
             RefHandle furniture;
             if (smooth && apActor->pCurrentProcess && AIProcess_GetOccupiedFurniture(apActor->pCurrentProcess, &furniture)->iBits) {
                 float angle = FLT_MAX;
-                spRequest->Start.CheckStart(spPath.pPtr, angle, hasStart);
+                spRequest->Start.CheckStart(spPath.pPtr, angle, bhasAnyWalkingExits);
                 for (unsigned i = 0; i < spRequest->OptionalStartArray.size && angle == FLT_MAX; ++i) {
                     if ((spRequest->OptionalStartArray[i].Location.uiClientData & 3) == 1) {
                         const NiPoint3& first = spPath->CurrentPathingNodes.front()->Location.Location;
                         if (fabsf(spRequest->OptionalStartArray[i].Location.Location.x - first.x) < 1.0f &&
                             fabsf(spRequest->OptionalStartArray[i].Location.Location.y - first.y) < 1.0f)
                             angle = spRequest->OptionalStartArray[i].Tangent;
-                        hasStart = true;
+                        bhasAnyWalkingExits = true;
                     }
                 }
                 if (angle == FLT_MAX) {
-                    if (hasStart)
+                    if (bhasAnyWalkingExits)
                         smooth = false;
                 } else {
                     const BSPathingNode& first = spPath->CurrentPathingNodes[0];
@@ -1769,7 +1769,7 @@ bool PathIsSmooth(Actor* apActor, BSTSmartPointer<BSPathingRequest, BSTSmartPoin
             }
             if (smooth) {
                 float minLength = fFurnitureWalkingEntryMinAcceptableDistance_uValue_str;
-                if (!hasStart)
+                if (!bhasAnyWalkingExits)
                     minLength += fApproximateDistanceToWalkSpeedFromStanding_uValue_str;
                 if (spPath->ComputeDetailedPathLength() < minLength)
                     smooth = false;

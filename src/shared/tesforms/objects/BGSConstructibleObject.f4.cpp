@@ -152,7 +152,7 @@ static __forceinline void Scan(BGSInventoryList &list, ComponentFinder &invfunc,
 bool ListHasItem(BGSInventoryList &arList, TESForm *apForm, uint32_t auiCount,
                  BSScrapArray_BSTTuple_TESBoundObject_unsigned_int *apOutItemA, uint32_t *apiOutNeedsMore,
                  void *apRequiredItemsA) {
-  bool result = false;
+  bool bhasit = false;
   if (apForm->cFormType == 8) {
     ComponentFinder invfunc;
     invfunc.pSearchComp = apForm;
@@ -165,14 +165,14 @@ bool ListHasItem(BGSInventoryList &arList, TESForm *apForm, uint32_t auiCount,
     Scan(arList, invfunc, needed);
     invfunc.EvaluatingScrapItems = false;
     Scan(arList, invfunc, needed);
-    result = needed == 0;
-    if (!result && apiOutNeedsMore)
+    bhasit = needed == 0;
+    if (!bhasit && apiOutNeedsMore)
       *apiOutNeedsMore = needed;
   } else if (apForm->IsBoundObject()) {
     TESBoundObject *obj = reinterpret_cast<TESBoundObject *>(apForm);
-    uint32_t have = BGSInventoryList_GetCount(&arList, obj) - BGSInventoryList_GetQuestItemCount(&arList, obj);
-    if (have >= auiCount) {
-      result = true;
+    uint32_t uihas = BGSInventoryList_GetCount(&arList, obj) - BGSInventoryList_GetQuestItemCount(&arList, obj);
+    if (uihas >= auiCount) {
+      bhasit = true;
       if (apOutItemA) {
         uint32_t idx = 0xFFFFFFFFu;
         uint32_t n = apOutItemA->iSize;
@@ -192,10 +192,10 @@ bool ListHasItem(BGSInventoryList &arList, TESForm *apForm, uint32_t auiCount,
         }
       }
     } else if (apiOutNeedsMore) {
-      *apiOutNeedsMore = auiCount - have;
+      *apiOutNeedsMore = auiCount - uihas;
     }
   }
-  return result;
+  return bhasit;
 }
 }   // namespace ns_ListHasItem
 
@@ -350,11 +350,11 @@ void BGSTypedKeywordValueArray<9>::LoadData(TESFile* apFile, TESForm* apOwner) {
     if (uiSize) {
         pArray = new BGSTypedKeywordValue_9[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
-        apFile->GetChunkData(pIDs, uiSize * 4);
+        uint32_t* pbuff = static_cast<uint32_t*>(buff.pPtr);
+        apFile->GetChunkData(pbuff, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
             BGSTypedKeywordValue_9* pDst = &pArray[i];
-            BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
+            BGSKeyword* pKw = ResolveKeyword(pbuff[i], apOwner);
             if (pKw) {
                 pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter));
             }

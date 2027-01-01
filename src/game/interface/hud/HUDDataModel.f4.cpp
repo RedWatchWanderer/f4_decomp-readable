@@ -2464,7 +2464,7 @@ public:
 template <>
 void BSTValueEventSource<ConditionBoyEvent>::BroadcastEvent()
 {
-    BSAutoLock<BSSpinLock> guard(DataLock);
+    BSAutoLock<BSSpinLock> locker(DataLock);
     if (hasValue) {
         GetEventSource()->Notify(ConditionBoyEvent(OptionalValue_AlignedBuffer));
     } else {
@@ -2939,11 +2939,11 @@ template <>
 BSEventNotifyControl BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* source)
 {
     BSAutoLock locker(DataLock);
-    BSTEventSink<BSTValueEvent<HUDEnemyHealthDisplayEvent> >* requester = arEvent.rValueEventSink;
+    BSTEventSink<BSTValueEvent<HUDEnemyHealthDisplayEvent> >* rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(OptionalValue.GetValue()), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(OptionalValue.GetValue()), 0);
     } else {
-        requester->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(), 0);
+        rsink->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(), 0);
     }
     return kContinue;
 }
@@ -3113,11 +3113,11 @@ template <>
 BSEventNotifyControl BSTValueEventSource<SaveLoadMessageStringEvent>::ProcessEvent(const BSTValueRequestEvent<SaveLoadMessageStringEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >* source)
 {
     BSAutoLock locker(DataLock);
-    BSTEventSink<BSTValueEvent<SaveLoadMessageStringEvent> >* requester = arEvent.rValueEventSink;
+    BSTEventSink<BSTValueEvent<SaveLoadMessageStringEvent> >* rsink = arEvent.rValueEventSink;
     if (OptionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(OptionalValue.GetValue()), 0);
+        rsink->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(OptionalValue.GetValue()), 0);
     } else {
-        requester->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(), 0);
+        rsink->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(), 0);
     }
     return kContinue;
 }

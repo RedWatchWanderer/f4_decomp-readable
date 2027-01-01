@@ -347,16 +347,16 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
 
     if (Weapon.GetObject())
     {
-        ActorValueInfo* info;
+        ActorValueInfo* pinfo;
         TESObjectWEAP* weaponForm = Weapon.GetObject();
         if (Weapon.GetInstanceData())
-            info = Weapon.GetInstanceData()->resistance;
+            pinfo = Weapon.GetInstanceData()->resistance;
         else
-            info = weaponForm->instanceData.resistance;
+            pinfo = weaponForm->instanceData.resistance;
 
-        if (info)
+        if (pinfo)
         {
-            float value = sptarget.get()->GetActorValue(*info);
+            float value = sptarget.get()->GetActorValue(*pinfo);
             float percent = value < fMaxValue ? value : fMaxValue;
             percent *= fPercentScale;
             if (percent > 0.0f && percent <= fOne)
@@ -450,8 +450,8 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
         }
     }
 
-    bool meleeHit = !Weapon.GetObject() || Weapon.GetObject()->IsMelee();
-    if (fHealthDamage > 0.0f && meleeHit)
+    bool bmelee = !Weapon.GetObject() || Weapon.GetObject()->IsMelee();
+    if (fHealthDamage > 0.0f && bmelee)
     {
         const ActorValueOwner& owner = *sptarget.get();
         ActorValueInfo* reflectInfo = ActorValue::QInstance().pREFLECT_DAMAGE;
@@ -477,7 +477,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
     }
 
     if ((sptarget.get()->IsInvulnerable() && !IsFlagSet(kFlagIgnoreDamage)) ||
-        (meleeHit && spaggressor.get() && spaggressor.get()->pCurrentProcess && AIProcess_GetDoNoDamage(spaggressor.get()->pCurrentProcess)))
+        (bmelee && spaggressor.get() && spaggressor.get()->pCurrentProcess && AIProcess_GetDoNoDamage(spaggressor.get()->pCurrentProcess)))
     {
         fHealthDamage = 0.0f;
         fTotalDamage = 0.0f;

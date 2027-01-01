@@ -155,10 +155,10 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
     return;
   }
   float fmaxA = fFadeAmount;
-  bool updated = false;
+  bool bspecialAlphaGroup = false;
   if (!arCuller.m_bCameraRelatedUpdates) {
     if (m_uFlags.Has(37) && fmaxA > 0 && fmaxA != 1)
-      updated = true;
+      bspecialAlphaGroup = true;
   } else if (eMultType == LOD_MULT_DISTANTLOD && BSFadeNode_fFadeDistanceOverride == -1.0f) {
     const NiCamera &cam = *arCuller.m_pkCamera;
     float fadjusteddist;
@@ -187,7 +187,7 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
     return;
   } else {
     const NiCamera &cam = *arCuller.m_pkCamera;
-    updated = UpdateFadeAmount(
+    bspecialAlphaGroup = UpdateFadeAmount(
         fmaxA, FadeUpdateData(cam.GetWorldLocation(), cam.GetLODAdjust()));
     iFrameCounter = BSFadeNode_iFadeCounter;
   }
@@ -210,7 +210,7 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
       }
     }
   }
-  if (updated) {
+  if (bspecialAlphaGroup) {
     Accumulator *acc = arCuller.spAccumulator;
     const NiRTTI *type = acc ? acc->methods->GetRTTI(acc) : 0;
     for (; type; type = type->base) {
@@ -321,13 +321,13 @@ void BSFadeNode::OnVisible(const NiCamera &aCamera, bool abLockLightAdd) {
     }
     iFrameCounter = BSFadeNode_iFadeCounter;
   }
-  ShadowSceneNode *context = BSShaderManager_St[BSShaderManager_St_cSceneGraph];
-  if (!flag(51) && (flag(33) || context->bAlwaysUpdateLights ||
+  ShadowSceneNode *pssn = BSShaderManager_St[BSShaderManager_St_cSceneGraph];
+  if (!flag(51) && (flag(33) || pssn->bAlwaysUpdateLights ||
                     (fCurrentFade < 1.0f && fCurrentFade > 0.0f))) {
     if (worldBoundRadius < 150.0f)
-      ShadowSceneNode_UpdateQueuedObjectLightingStart(context, 0, 0, true, abLockLightAdd);
+      ShadowSceneNode_UpdateQueuedObjectLightingStart(pssn, 0, 0, true, abLockLightAdd);
     else
-      ShadowSceneNode_UpdateQueuedObjectLightingStart(context, 0, 0, false, abLockLightAdd);
+      ShadowSceneNode_UpdateQueuedObjectLightingStart(pssn, 0, 0, false, abLockLightAdd);
   }
 }
 }   // namespace ns_BSFadeNode_OnVisible_NiCamera
@@ -478,14 +478,14 @@ void BSFadeNode::DetermineMeshLODLevel(float afDist)
     previousMeshLODLevel = currentMeshLODLevel;
     flags.clear(0x80000000ULL);
 
-    unsigned char desired = currentMeshLODLevel;
+    unsigned char ucnewMeshLODLevel = currentMeshLODLevel;
     if (!BSFadeNode_bMeshLODEnabled) {
-        desired = 3;
+        ucnewMeshLODLevel = 3;
     } else if ((meshLODFadingLevel == 2 && (fCurrentFade == 1.0f || !ismeshlodfading)) || !BSFadeNode_bFadeEnabled) {
         float flevel1dist = 0.0f;
         float flevel2dist = 0.0f;
         BSFadeNode_GetMeshLODFadeDistances(this, flevel1dist, flevel2dist);
-        desired = afDist > flevel1dist ? 1 : afDist > flevel2dist ? 2 : 3;
+        ucnewMeshLODLevel = afDist > flevel1dist ? 1 : afDist > flevel2dist ? 2 : 3;
     }
 
     if (ismeshlodfading) {
@@ -510,18 +510,18 @@ void BSFadeNode::DetermineMeshLODLevel(float afDist)
                 flags.set(0x80000000ULL);
                 meshLODFadingLevel = 2;
             }
-        } else if (previousMeshLODLevel < desired) {
+        } else if (previousMeshLODLevel < ucnewMeshLODLevel) {
             flags.set(0x80000000ULL);
             meshLODFadingLevel = 4;
             this->meshLODFadeAmount = 0.0f;
-        } else if (previousMeshLODLevel > desired) {
+        } else if (previousMeshLODLevel > ucnewMeshLODLevel) {
             flags.set(0x80000000ULL);
             meshLODFadingLevel = 0;
             this->meshLODFadeAmount = 1.0f;
-            currentMeshLODLevel = desired;
+            currentMeshLODLevel = ucnewMeshLODLevel;
         }
     } else {
-        currentMeshLODLevel = desired;
+        currentMeshLODLevel = ucnewMeshLODLevel;
         meshLODFadingLevel = 2;
     }
 }
@@ -576,8 +576,8 @@ void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* arUp
                 btestFrustum = reinterpret_cast<int (*)(BSFadeNode*)>(BSFadeNode_pApplicationDefinedFrustrumTest)(actor) == 0;
             if (btestFrustum)
             {
-                void* child = actor->m_kChildren_m_usSize <= 0 ? 0 : actor->m_kChildren_m_pBase[0];
-                NiControllerManager_GetNiControllerManager(child);
+                void* pchild = actor->m_kChildren_m_usSize <= 0 ? 0 : actor->m_kChildren_m_pBase[0];
+                NiControllerManager_GetNiControllerManager(pchild);
             }
         }
     }
@@ -801,9 +801,9 @@ bool BSFadeNode::CheckFadeRadius(NiCamera *apCamera) {
     unsigned char type = eMultType;
     float fLODAdjust = apCamera->m_fLODAdjust;
     NiPoint3 kDiff = m_kWorld_m_Translate - apCamera->m_kWorld_m_Translate;
-    float fMult = 1.0f;
+    float fmult = 1.0f;
     if (type >= 1 && type <= 10)
-      fMult = BSFadeNode_pfFadeOutMultiplierA[type];
+      fmult = BSFadeNode_pfFadeOutMultiplierA[type];
     if (type == 6) {
       fCurrentFade = 0.0f;
       fCurrentDecalFade = 0.0f;
@@ -814,9 +814,9 @@ bool BSFadeNode::CheckFadeRadius(NiCamera *apCamera) {
     type = eMultType;
     if (type == 1 || (type >= 4 && type <= 6))
       goto frame;
-    if (fMult > 0.0f) {
+    if (fmult > 0.0f) {
       float fDist = kDiff.Length();
-      float fScale = fLODAdjust / fMult;
+      float fScale = fLODAdjust / fmult;
       if (fDist < 0.0f)
         fDist = 0.0f;
       fDist *= fScale;
@@ -825,8 +825,8 @@ bool BSFadeNode::CheckFadeRadius(NiCamera *apCamera) {
       if (fDist > ftestFarDist)
         goto fail;
       if (fDist > ftestNearDist) {
-        float fFade = 1.0f - (fDist - ftestNearDist) / (ftestFarDist - ftestNearDist);
-        if (fFade < BSFadeNode_fFadeOutAlphaThreshold)
+        float fFadePercent = 1.0f - (fDist - ftestNearDist) / (ftestFarDist - ftestNearDist);
+        if (fFadePercent < BSFadeNode_fFadeOutAlphaThreshold)
           goto fail;
       }
     }
@@ -938,13 +938,13 @@ protected:
 // src: PC_PDB_2019 0x1427d2710
 float BSFadeNode::ComputeFadeAmount(const FadeUpdateData& arData, float& afDist)
 {
-    const float fMult = BSFadeNode_pfFadeOutMultiplierA[eMultType];
-    float fScale;
-    if (fMult > 0.0f)
-        fScale = arData.fFadeAdjust / fMult;
+    const float fmult = BSFadeNode_pfFadeOutMultiplierA[eMultType];
+    float ffadeadjust;
+    if (fmult > 0.0f)
+        ffadeadjust = arData.fFadeAdjust / fmult;
     else
     {
-        fScale = 0.2f;
+        ffadeadjust = 0.2f;
         if (eMultType != 6)
         {
             fPreviousMaxA = 1.0f;
@@ -960,11 +960,11 @@ float BSFadeNode::ComputeFadeAmount(const FadeUpdateData& arData, float& afDist)
     float fadjustedDist = sqrtf(fDY * fDY + fDX * fDX + fDZ * fDZ);
     afDist = fadjustedDist;
 
-    fadjustedDist *= fScale;
+    fadjustedDist *= ffadeadjust;
     float fFade = 1.0f;
-    const float fNear = BSFadeNode_fDistanceMultiplier * fNearDistSqr;
-    if (fadjustedDist > fNear && BSFadeNode_bFadeEnabled)
-        fFade = 1.0f - (fadjustedDist - fNear) / (BSFadeNode_fDistanceMultiplier * fFarDistSqr - fNear);
+    const float ftestnear = BSFadeNode_fDistanceMultiplier * fNearDistSqr;
+    if (fadjustedDist > ftestnear && BSFadeNode_bFadeEnabled)
+        fFade = 1.0f - (fadjustedDist - ftestnear) / (BSFadeNode_fDistanceMultiplier * fFarDistSqr - ftestnear);
 
     fPreviousShaderLODLevel = fCurrentShaderLODLevel;
     fCurrentShaderLODLevel = fadjustedDist * (1.0f / 7200.0f);

@@ -342,10 +342,10 @@ void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* file)
     if (file && file->GetTESChunk() == NVNM_ID) {
         BSTSmartPointer<NavMesh> navmesh(new (MemoryManager::Instance().Allocate(sizeof(NavMesh), 0, false)) NavMesh);
         uint32_t uisize = file->m_actualChunkSize;
-        MemoryManager::AutoScrapBuffer buffer(uisize, 8);
-        void* data = buffer.GetPtr();
-        file->GetChunkData(data, uisize);
-        PathingStreamMasterFileRead readHelper(data, file);
+        MemoryManager::AutoScrapBuffer autoBuffer(uisize, 8);
+        void* pbuffer = autoBuffer.GetPtr();
+        file->GetChunkData(pbuffer, uisize);
+        PathingStreamMasterFileRead readHelper(pbuffer, file);
         navmesh->Read(readHelper);
         embeddedNavmesh = navmesh;
     }

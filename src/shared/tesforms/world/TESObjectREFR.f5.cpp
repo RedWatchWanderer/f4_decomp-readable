@@ -457,29 +457,29 @@ void TESObjectREFR::InitItemImpl() {
     if (pDoor && pDoor->cFormType == DOOR_ID && (static_cast<TESObjectDOOR *>(pDoor)->flags & 2) && GetLock())
         RemoveLock();
     BGSMod::Template::Items::CreateInstanceDataForReference(this, 0, true);
-    Actor *pActor = cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
-    if (pActor) {
-        if (!pActor->HasEditorLocation())
-            pActor->InitEditorLocation();
-        if (pActor != TESObjectREFR_pPlayerRefr && GetStartsDead()) {
-            pActor->SetLifeState(2);
+    Actor *pactor = cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
+    if (pactor) {
+        if (!pactor->HasEditorLocation())
+            pactor->InitEditorLocation();
+        if (pactor != TESObjectREFR_pPlayerRefr && GetStartsDead()) {
+            pactor->SetLifeState(2);
             ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            pLists->RemoveReference(pActor->GetActorHandle(), static_cast<PROCESS_TYPE>(PROCESS_TYPE_LOW));
+            pLists->RemoveReference(pactor->GetActorHandle(), static_cast<PROCESS_TYPE>(PROCESS_TYPE_LOW));
         }
-        pActor->CalculateGuard();
-        Actor_CalculateMount(pActor);
-        Actor_SetNotShowOnStealthMeter(pActor, pActor->GetNPC() && pActor->GetNPC()->GetFlag6());
-        TESActorBase *pActorBase = pActor->GetActorBase();
-        if (pActorBase->GetUsesLeveledTemplate(0xffffffff) && !HasLeveledCreatureCalced() &&
+        pactor->CalculateGuard();
+        Actor_CalculateMount(pactor);
+        Actor_SetNotShowOnStealthMeter(pactor, pactor->GetNPC() && pactor->GetNPC()->GetFlag6());
+        TESActorBase *pactorbase = pactor->GetActorBase();
+        if (pactorbase->GetUsesLeveledTemplate(0xffffffff) && !HasLeveledCreatureCalced() &&
             !pSaveLoadGame->IsFormUnloaded(iFormID))
-            pActorBase->CalcTemplateForRef(this, true);
+            pactorbase->CalcTemplateForRef(this, true);
         Actor *pPlayer = pPlayer_2;
-        if (pActor == pPlayer) {
-            float fSpeed = GamePlayFormulas::GetActorRunSpeed(pPlayer, 0.0f, false, false);
-            if (fSpeed > 0.0f)
-                bhkCharacterController_fGravFrictionDampSpeed = fSpeed;
+        if (pactor == pPlayer) {
+            float fplayerRunSpeed = GamePlayFormulas::GetActorRunSpeed(pPlayer, 0.0f, false, false);
+            if (fplayerRunSpeed > 0.0f)
+                bhkCharacterController_fGravFrictionDampSpeed = fplayerRunSpeed;
         }
-        BSTSingletonSDMBase_pinstanceS_VATS->InitVATSActor(pActor);
+        BSTSingletonSDMBase_pinstanceS_VATS->InitVATSActor(pactor);
     }
     TESFile *preffile = GetFile(-1);
     if (preffile && !TESFile_GetMaster(preffile)) {
@@ -515,20 +515,20 @@ void TESObjectREFR::InitItemImpl() {
     data.Angle.z = fAngle;
     TESForm_SetInitialized(this, true);
     if (data.pObjectReference == pMapMarker) {
-        MapMarkerData *pMarker = GetMapMarkerData();
-        if (pMarker && (pMarker->cFlags & 8)) {
+        MapMarkerData *pmapdata = GetMapMarkerData();
+        if (pmapdata && (pmapdata->cFlags & 8)) {
             BGSLocation *pLocation = GetCurrentLocation();
             if (pLocation)
-                pMarker->SetLocationName(pLocation->GetFullName());
+                pmapdata->SetLocationName(pLocation->GetFullName());
         }
     }
     if (this == pPlayer_2)
         iFormFlags &= 0xffdfffff;
     if (BGSLargeRefData::IsLargeRef(this) && GetFile(-1) && !TESFile_GetMaster(GetFile(-1))) {
-        TESWorldSpace *pWorld = GetWorldspace();
-        if (pWorld) {
-            pWorld->largeRefData.RemoveOverlapDataForRef(iFormID);
-            pWorld->largeRefData.AddOverlapDataForRef(this);
+        TESWorldSpace *pworld = GetWorldspace();
+        if (pworld) {
+            pworld->largeRefData.RemoveOverlapDataForRef(iFormID);
+            pworld->largeRefData.AddOverlapDataForRef(this);
         }
     }
     REFR_LOCK *pLock = GetLock();
@@ -866,13 +866,13 @@ void TESObjectREFR::InitLeveledItems()
     unsigned short icalclevel = usLevel;
 
     lambda_f5aeb87ce47e6d80026f2fe45e791488 calclistandaddifneeded = { icalclevel, this };
-    TESNPC* pNPC = GetActorNPC();
-    if (pNPC)
+    TESNPC* pnpc = GetActorNPC();
+    if (pnpc)
     {
-        AddOutfitFunctor add = { this, pNPC->pDefOutfit, icalclevel };
+        AddOutfitFunctor add = { this, pnpc->pDefOutfit, icalclevel };
         if (add.pOutfit)
             add.pOutfit->OutfitItems.ForEach(add);
-        add.pOutfit = pNPC->pSleepOutfit;
+        add.pOutfit = pnpc->pSleepOutfit;
         if (add.pOutfit)
             add.pOutfit->OutfitItems.ForEach(add);
 
@@ -886,19 +886,19 @@ void TESObjectREFR::InitLeveledItems()
 
     uint32_t uiCount = 0;
     TESContainer* pContainer = data.pObjectReference ? static_cast<TESContainer*>(TESForm_GetFormComponent_2(reinterpret_cast<TESForm*>(data.pObjectReference), 'TNCC')) : 0;
-    ContainerObject** ppObjects;
+    ContainerObject** pcontainerObjectsA;
     if (pContainer)
     {
         uiCount = pContainer->uiNumContainerObjects;
-        ppObjects = pContainer->pContainerObjectsA;
+        pcontainerObjectsA = pContainer->pContainerObjectsA;
     }
     else
-        ppObjects = 0;
+        pcontainerObjectsA = 0;
 
     for (uint32_t i = 0; i < uiCount; ++i)
     {
-        ContainerObject* pEntry = ppObjects[i];
-        TESForm* pObj = reinterpret_cast<TESForm*>(pEntry->pObj);
+        ContainerObject* pcont = pcontainerObjectsA[i];
+        TESForm* pObj = reinterpret_cast<TESForm*>(pcont->pObj);
         if (!pObj)
             continue;
         ENUM_FORM_ID eType = static_cast<ENUM_FORM_ID>(pObj->cFormType);
@@ -928,11 +928,11 @@ void TESObjectREFR::InitLeveledItems()
             if (!findIt.pFoundObj)
             {
                 BSScrapArray<CALCED_OBJECT> calcobjA(16);
-                static_cast<TESLevItem*>(pObj)->LeveledList.CalculateCurrentFormList(icalclevel, (unsigned short)abs(pEntry->i_count), calcobjA, DEFAULT, true, 0, 0);
-                if (pEntry->pItemExtra && pEntry->pItemExtra->fHealthPerc != 1.0f)
+                static_cast<TESLevItem*>(pObj)->LeveledList.CalculateCurrentFormList(icalclevel, (unsigned short)abs(pcont->i_count), calcobjA, DEFAULT, true, 0, 0);
+                if (pcont->pItemExtra && pcont->pItemExtra->fHealthPerc != 1.0f)
                 {
                     for (uint32_t j = 0; j < calcobjA.size; ++j)
-                        calcobjA[i].ItemExtra.AdjustHealthPercent(pEntry->pItemExtra->fHealthPerc);
+                        calcobjA[i].ItemExtra.AdjustHealthPercent(pcont->pItemExtra->fHealthPerc);
                 }
                 AddObjectsAsLeveledItem(calcobjA, pObj->GetFormID(), 0);
             }

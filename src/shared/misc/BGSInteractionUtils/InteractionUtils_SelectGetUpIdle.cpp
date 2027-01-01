@@ -301,12 +301,12 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
     const IdleTransform startPointXForm = furnXForm * markerXForm;
     // Q14: Bind the cast endpoints by reference.
     const NiPoint3 &castStart = startPointXForm.m_Translate;
-    const TESIdleForm *eventIdle = 0;
-    bool found = false;
-    float bestEventDistSq = FLT_MAX;
-    float bestUnmarkedDistSq = FLT_MAX;
+    const TESIdleForm *pbestMovingExitIdle = 0;
+    bool bperfectExitFound = false;
+    float fbestMovingExitDist = FLT_MAX;
+    float fbestDist = FLT_MAX;
 
-    for (uint32_t index = 0; index < exitData.size && !found; ++index)
+    for (uint32_t index = 0; index < exitData.size && !bperfectExitFound; ++index)
     {
         float funused = 0.0f;
         const bool hasEvent = AnimationSystemUtils::GetEventTimeFromClipData(exitData[index].ClipData,
@@ -352,14 +352,14 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
             // Q14: Cache the cell and pathing service before the world query.
             TESObjectCELL *parentCell = arInteractingRef.pParentCell;
             Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
-            float distSq = FLT_MAX;
+            float fnavToExitDistSq = FLT_MAX;
             if (pathing->GetPathingCell(endpoint, parentCell, TESObjectREFR_GetWorldSpace(&arInteractingRef), spcell.cell) &&
                 BSTSingletonSDMBase_pinstanceS_Pathing->FindClosestPointOnNavmesh(spcell.cell, endpoint, vnavMeshPoint))
             {
                 const float dx = endpoint.x - vnavMeshPoint.x;
                 const float dy = endpoint.y - vnavMeshPoint.y;
                 // Q14: Accumulate the squared Y distance first.
-                distSq = dy * dy + dx * dx;
+                fnavToExitDistSq = dy * dy + dx * dx;
             }
             // Q14: Bind the keyword base before using our virtual views.
             const IKeywordFormBase &keywordForm = arInteractionRef;
@@ -371,35 +371,35 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
             {
                 if (!hasEvent)
                 {
-                    if (distSq < real_41c80000)
+                    if (fnavToExitDistSq < real_41c80000)
                     {
                         preturnIdle = &exitData[index].rIdleToPlay;
-                        found = true;
+                        bperfectExitFound = true;
                     }
-                    else if (distSq < bestUnmarkedDistSq || preturnIdle == 0)
+                    else if (fnavToExitDistSq < fbestDist || preturnIdle == 0)
                     {
-                        bestUnmarkedDistSq = distSq;
+                        fbestDist = fnavToExitDistSq;
                         preturnIdle = &exitData[index].rIdleToPlay;
                     }
                 }
                 else
                 {
-                    if (distSq < bestEventDistSq || eventIdle == 0)
+                    if (fnavToExitDistSq < fbestMovingExitDist || pbestMovingExitIdle == 0)
                     {
-                        bestEventDistSq = distSq;
-                        eventIdle = &exitData[index].rIdleToPlay;
+                        fbestMovingExitDist = fnavToExitDistSq;
+                        pbestMovingExitIdle = &exitData[index].rIdleToPlay;
                     }
                 }
             }
         }
     }
     // Q14: Keep separate returns for a close exit and a shorter unmarked distance.
-    if (found)
+    if (bperfectExitFound)
         return preturnIdle;
-    if (bestUnmarkedDistSq < bestEventDistSq)
+    if (fbestDist < fbestMovingExitDist)
         return preturnIdle;
-    if (bestUnmarkedDistSq != FLT_MAX || bestEventDistSq != FLT_MAX)
-        return eventIdle;
-    return preturnIdle ? preturnIdle : eventIdle;
+    if (fbestDist != FLT_MAX || fbestMovingExitDist != FLT_MAX)
+        return pbestMovingExitIdle;
+    return preturnIdle ? preturnIdle : pbestMovingExitIdle;
 }
 }

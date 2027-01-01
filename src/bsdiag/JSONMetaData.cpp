@@ -836,7 +836,7 @@ uint64_t BGSJSONUtil_CreateEnumeratedType(uint64_t arParent,uint64_t *appValues,
 {
   uint64_t jsoncpp;
   uint64_t jsoncpp2;
-  uint32_t index;
+  uint32_t i;
   uint8_t value4 [40];
   uint8_t value5 [40];
 
@@ -845,15 +845,15 @@ uint64_t BGSJSONUtil_CreateEnumeratedType(uint64_t arParent,uint64_t *appValues,
   Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
   Json_Value_ctor_ValueType((uint64_t)(value4),(uint64_t)(6));
   Json_Value_resize((uint64_t)(value4),(uint64_t)(auiCount));
-  index = 0;
+  i = 0;
   if (auiCount != 0) {
     do {
       jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value5),(uint64_t)(*appValues));
-      jsoncpp2 = Json_Value_operator_index_uint_jsoncpp((uint64_t)(value4),(uint64_t)(index));
+      jsoncpp2 = Json_Value_operator_index_uint_jsoncpp((uint64_t)(value4),(uint64_t)(i));
       Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
-      index = index + 1;
+      i = i + 1;
       appValues = appValues + 1;
-    } while (index < auiCount);
+    } while (i < auiCount);
   }
   jsoncpp = Json_Value_ctor_jsoncpp((uint64_t)(value5),(uint64_t)(value4));
   jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arParent),(uint64_t)(BGSJSONUtil_ENUMERATION_JSON_NAME));
@@ -1145,9 +1145,9 @@ bool GetPropertyEnabledHelper(const char *apPropertyName, Json::Value &arMetadat
     if (pProperty->isMember(DEPENDENCY_JSON_NAME)) {
       const char *pEnabledBy = (*pProperty)[DEPENDENCY_JSON_NAME].asCString();
       if (pEnabledBy) {
-        const bool bInvert = rproperty->isMember(DEPENDENCY_INVERSE_JSON_NAME);
+        const bool binverse = rproperty->isMember(DEPENDENCY_INVERSE_JSON_NAME);
         bResult =
-            bInvert != GetPropertyEnabledHelper(pEnabledBy, arMetadata, arProperties, arVisitedMetadata);
+            binverse != GetPropertyEnabledHelper(pEnabledBy, arMetadata, arProperties, arVisitedMetadata);
         if (bResult) {
           Json::Value &rValue = arProperties[pEnabledBy];
           switch (BGSJSONUtil::GetTypeFromHelpData(arMetadata[pEnabledBy])) {
@@ -1155,13 +1155,13 @@ bool GetPropertyEnabledHelper(const char *apPropertyName, Json::Value &arMetadat
             rValue.asBool();
             // Fall through to the unsigned test.
           default:
-            bResult = bInvert == (rValue.asUInt() == 0);
+            bResult = binverse == (rValue.asUInt() == 0);
             break;
           case BGSJSONUtil::kString:
           case ::BGSJSONUtil::DATATYPE_FILENAME: {
             const char *pValue = rValue.asCString();
             const int empty = !pValue || !*pValue;
-            bResult = static_cast<unsigned char>(bInvert) == static_cast<unsigned char>(empty);
+            bResult = static_cast<unsigned char>(binverse) == static_cast<unsigned char>(empty);
             break;
           }
           }
@@ -1543,16 +1543,16 @@ bool JsonValueScrapTree::InsertEntry(
     Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
     const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
     bool abRequireUnique) {
-  const unsigned size = apNode->size;
-  unsigned lo = 0, hi = size;
-  while (lo < hi) {
-    const unsigned mid = (lo + hi) >> 1;
+  const unsigned uiused = apNode->size;
+  unsigned uileft = 0, hi = uiused;
+  while (uileft < hi) {
+    const unsigned mid = (uileft + hi) >> 1;
     if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
-      lo = mid + 1;
+      uileft = mid + 1;
   }
-  if (hi < size && apNode->keys[hi].key == arKey) {
+  if (hi < uiused && apNode->keys[hi].key == arKey) {
     if (!abRequireUnique) {
       arPreviousValue.countAdded = 0;
       return true;
@@ -1562,20 +1562,20 @@ bool JsonValueScrapTree::InsertEntry(
   }
   EntryAccum accum;
   accum.right = 0;
-  Node *child = apNode->children[hi];
-  if (child) {
-    bool ok = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+  Node *pnextNode = apNode->children[hi];
+  if (pnextNode) {
+    bool ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
     if (!aruiHeightModified)
       return ok;
   } else {
     accum.entry.key = arKey;
     aruiHeightModified = 1;
   }
-  if (size < Capacity) {
-    apNode->BSTBTreePolicy_ShiftRight_Json(hi, size);
+  if (uiused < Capacity) {
+    apNode->BSTBTreePolicy_ShiftRight_Json(hi, uiused);
     new (apNode->keys + hi) Entry(accum.entry);
     apNode->children[hi + 1] = accum.right;
-    apNode->size = size + 1;
+    apNode->size = uiused + 1;
     aruiHeightModified = 0;
     return true;
   }
@@ -1655,15 +1655,15 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
 bool BSTBTreePolicy_InsertEntry_Json_Value_BSTScrapSet(BSTBTreePolicy* self, Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node* cur = *arpNode;
+    Node* pnode = *arpNode;
     BSTBTreePolicy_EntryAccum accum;
     accum.pNode = 0;
-    int status = 0;
+    int uiheightModified = 0;
     BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     pvhid.rHandler = arPreviousValue;
     pvhid.uiUniqueKey = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_Json_Value_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
-    if (status != 0) {
+    bool bresult = BSTBTreePolicy_InsertEntry_Json_Value_PreviousValueInvokedDetect(self, pnode, &uiheightModified, &accum, arKey, arValue, &pvhid, abRequireUnique);
+    if (uiheightModified != 0) {
         Node* n = self->pAvailNodes;
         if (n != 0) {
             self->pAvailNodes = n->f30;
@@ -1672,13 +1672,13 @@ bool BSTBTreePolicy_InsertEntry_Json_Value_BSTScrapSet(BSTBTreePolicy* self, Nod
             self->uiAllocatedSize += 6;
         }
         n->uiUsedEntries = 1;
-        n->f30 = cur;
+        n->f30 = pnode;
         n->f00 = accum.Entry;
         n->f38 = accum.pNode;
         *arpNode = n;
     }
     self->uiActiveEntry += pvhid.uiUniqueKey;
-    return ok;
+    return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_Json_Value_BSTScrapSet
 
@@ -1741,32 +1741,32 @@ struct BTreeSearchNode
 // searching each level; true if a key compares equal, false at a null child.
 bool BSTBTreePolicy_Search_Json(BTreeSearchNode const * apNode, TESObjectREFR * const & arKey, NoOpSearchFunctor & arFunctor)
 {
-    BTreeSearchNode const * pNode = apNode;
+    BTreeSearchNode const * pnode = apNode;
     bool bResult = false;
     for (;;)
     {
-        unsigned int uiCount = pNode->uiUsedEntries;
+        unsigned int uiCount = pnode->uiUsedEntries;
         unsigned int uiLow = 0;
-        unsigned int uiHigh = uiCount;
+        unsigned int uiright = uiCount;
         if (uiCount)
         {
             TESObjectREFR * pKey = arKey;
-            while (uiLow < uiHigh)
+            while (uiLow < uiright)
             {
-                unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (pKey <= pNode->Entries[uiMid])
-                    uiHigh = uiMid;
+                unsigned int uiindex = (uiLow + uiright) >> 1;
+                if (pKey <= pnode->Entries[uiindex])
+                    uiright = uiindex;
                 else
-                    uiLow = uiMid + 1;
+                    uiLow = uiindex + 1;
             }
-            if (uiHigh < uiCount && pNode->Entries[uiHigh] == pKey)
+            if (uiright < uiCount && pnode->Entries[uiright] == pKey)
             {
                 bResult = true;
                 break;
             }
         }
-        pNode = pNode->pNodes[uiHigh];
-        if (!pNode)
+        pnode = pnode->pNodes[uiright];
+        if (!pnode)
             break;
     }
     return bResult;

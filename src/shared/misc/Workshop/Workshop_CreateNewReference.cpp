@@ -292,12 +292,12 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
     } else {
         menuNode = GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
     }
-    BGSConstructibleObject* recipe = menuNode ? menuNode->pRecipe : nullptr;
-    TESForm* selectedForm = (menuNode && menuNode->pForm) ? menuNode->pForm : nullptr;
-    if (selectedForm == pSplineEndpointMarker) {
-        selectedForm = Workshop_WorkshopSplineObject_pForm;
+    BGSConstructibleObject* pobj = menuNode ? menuNode->pRecipe : nullptr;
+    TESForm* pdeletedItemForm = (menuNode && menuNode->pForm) ? menuNode->pForm : nullptr;
+    if (pdeletedItemForm == pSplineEndpointMarker) {
+        pdeletedItemForm = Workshop_WorkshopSplineObject_pForm;
     }
-    if (!recipe) {
+    if (!pobj) {
         return;
     }
 
@@ -308,28 +308,28 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
 
     bool hasStoredItem;
     if (workshopData) {
-        hasStoredItem = FindDeletedCreatedObject(*workshopData, recipe->pCreatedItem->GetFormID()) != UINT32_MAX ||
-                        (selectedForm && workshopData->FindDeletedItem(selectedForm->GetFormID()) != UINT32_MAX);
+        hasStoredItem = FindDeletedCreatedObject(*workshopData, pobj->pCreatedItem->GetFormID()) != UINT32_MAX ||
+                        (pdeletedItemForm && workshopData->FindDeletedItem(pdeletedItemForm->GetFormID()) != UINT32_MAX);
     } else {
         hasStoredItem = false;
     }
 
     ObjectRefHandleSmartPointer spworkshopsharedcont(QSharedWorkshopContainer());
     if (!hasStoredItem && !freePlacement &&
-        (!spworkshopsharedcont || !recipe->RefHasRequiredItems(*spworkshopsharedcont, nullptr, false))) {
+        (!spworkshopsharedcont || !pobj->RefHasRequiredItems(*spworkshopsharedcont, nullptr, false))) {
         return;
     }
 
     TESForm* base = menuNode->pForm;
     if (!base) {
-        base = recipe->pCreatedItem;
+        base = pobj->pCreatedItem;
         if (base->cFormType == FLST_ID) {
             Workshop_uiCurrentFormListIndex = 0;
             base = static_cast<BGSListForm*>(base)->GetItemAtIndex(0);
         }
     }
-    const bool placingWire = base == pSplineEndpointMarker;
-    if (placingWire) {
+    const bool bwireObject = base == pSplineEndpointMarker;
+    if (bwireObject) {
         base = Workshop_WorkshopSplineObject_pForm;
     }
     if (!base) {
@@ -344,17 +344,17 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
 
     ObjectRefHandleSmartPointer spref(Workshop_hPlacementItem);
     SetFurnitureUsed(*spref, true);
-    if (Actor* actor = AsActor(spref)) {
+    if (Actor* pactor = AsActor(spref)) {
         if (!IsMannequin(spref)) {
-            Actor_SetProcessMe_(actor, false, false);
+            Actor_SetProcessMe_(pactor, false, false);
         }
-        Actor_SetGhost_(actor, true);
-        Actor_SetUnconscious_(actor, true);
+        Actor_SetGhost_(pactor, true);
+        Actor_SetUnconscious_(pactor, true);
     } else if (TESObjectREFR_GetInventoryCount_(spref, true, false) > 0) {
         TESObjectREFR_RemoveAllItems_(spref, nullptr, IRR_NONE);
     }
 
-    if (placingWire) {
+    if (bwireObject) {
         const int kSplineChanged = static_cast<int>(0x80000000u);
         spref->AddChange(kSplineChanged);
         float fthickness = 1.5f;

@@ -164,9 +164,9 @@ int ::BSJobs::JobListLocal::RunJobsInternal(unsigned int auiThreadNum, ::BSJobs:
         return 0x20;
 
     int iresult = 0;
-    bool bDone = false;
+    bool bexit = false;
     arState.NextJobIndex = (unsigned int)CurrentJob.Get();
-    while (!bDone && arState.LastJobIndex <= arState.NextJobIndex)
+    while (!bexit && arState.LastJobIndex <= arState.NextJobIndex)
     {
         bool bRunJob = true;
         void* pData = JobA[arState.LastJobIndex].pData;
@@ -191,7 +191,7 @@ int ::BSJobs::JobListLocal::RunJobsInternal(unsigned int auiThreadNum, ::BSJobs:
                         if (uiStalled != 0)
                         {
                             iresult |= 0x10;
-                            bDone = true;
+                            bexit = true;
                         }
                         break;
                     }
@@ -199,7 +199,7 @@ int ::BSJobs::JobListLocal::RunJobsInternal(unsigned int auiThreadNum, ::BSJobs:
                 else if (stalled.CAS(uiStalled, uiStalled + 1) == uiStalled)
                 {
                     iresult |= 4;
-                    bDone = true;
+                    bexit = true;
                     bRunJob = false;
                     break;
                 }
@@ -208,7 +208,7 @@ int ::BSJobs::JobListLocal::RunJobsInternal(unsigned int auiThreadNum, ::BSJobs:
         else if (pData == (void*)&BSJobs_JobListLocal_JOB_LIST_DONE)
         {
             iresult |= 2;
-            bDone = true;
+            bexit = true;
             bRunJob = false;
         }
 
@@ -218,7 +218,7 @@ int ::BSJobs::JobListLocal::RunJobsInternal(unsigned int auiThreadNum, ::BSJobs:
                 CurrentJob.CAS(arState.NextJobIndex, arState.NextJobIndex + 1) == arState.NextJobIndex)
             {
                 JobA[arState.LastJobIndex].Function(JobA[arState.LastJobIndex].pData);
-                bDone |= abSingleJob;
+                bexit |= abSingleJob;
                 iresult |= 1;
                 if (SignalJobCountA[arState.SignalIndex].Decrement() == 0 && arState.SignalIndex == SignalJobCountA.QSize() - 1)
                 {
@@ -226,7 +226,7 @@ int ::BSJobs::JobListLocal::RunJobsInternal(unsigned int auiThreadNum, ::BSJobs:
                         pEventFlag->Signal();
                     lDoneGuards[CurrentDoneGuard].Decrement();
                     iresult |= 2;
-                    bDone = true;
+                    bexit = true;
                 }
             }
             ++arState.LastJobIndex;

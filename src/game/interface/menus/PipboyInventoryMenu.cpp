@@ -444,10 +444,10 @@ void PipboyInventoryMenu::SetQuickkey(int aSelectedIndex, int aQuickkeyIndex)
                 static_cast<uint32_t*>(stackArray.data)[stackIndex] = stack->value;
         }
 
-        const PipboyPrimitiveValue<int>* quickkey = item->GetPrimitiveMember<int>(PipboyInventoryData_FavoriteKeySC);
+        const PipboyPrimitiveValue<int>* pquickkey = item->GetPrimitiveMember<int>(PipboyInventoryData_FavoriteKeySC);
         int newQuickkey = aQuickkeyIndex;
-        if (quickkey)
-            newQuickkey = quickkey->value == aQuickkeyIndex ? -2 : aQuickkeyIndex;
+        if (pquickkey)
+            newQuickkey = pquickkey->value == aQuickkeyIndex ? -2 : aQuickkeyIndex;
 
         InventoryInterface::Handle handle;
         InventoryInterface_Handle_ctor_uint(&handle, handleID);
@@ -980,12 +980,12 @@ int PipboyInventoryMenu::DoSelectItem(int aiSelectedIndex)
     AutoMemContext memoryContext(MEM_CONTEXT_PIPBOY);
     const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->sortedItems.At(aiSelectedIndex);
 
-    unsigned int itemId = item->GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyInventoryData_HandleIDKeySC)->value;
+    unsigned int handleID = item->GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyInventoryData_HandleIDKeySC)->value;
     const PipboyArray* stacks = item->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
     const PipboyPrimitiveValue<unsigned int>* stack =
         static_cast<PipboyPrimitiveValue<unsigned int>* const*>(stacks->elements.data)[0];
 
-    return UseSelectedStack(itemId, stack->value);
+    return UseSelectedStack(handleID, stack->value);
 }
 }   // namespace ns_PipboyInventoryMenu_DoSelectItem
 
@@ -1069,8 +1069,8 @@ class PipboyInventoryMenu {
 bool PipboyInventoryMenu::ShouldLoadItem3D(const PipboyObject* item)
 {
     if (item) {
-        const unsigned handle = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->GetValue();
-        const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handle);
+        const unsigned handleID = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->GetValue();
+        const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
         return apItem && apItem->pObject->FormType() != 0x1d;
     }
     return false;
@@ -1214,17 +1214,17 @@ class PipboyInventoryMenu {
 void PipboyInventoryMenu::LoadCurrentItem3D(const PipboyObject* apItemDataEntry) {
     const unsigned int handleID = apItemDataEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
     const PipboyArray* stacks = apItemDataEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
-    const unsigned int stackIndex = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
+    const unsigned int uistackID = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
     const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
     const PipboyPrimitiveValue<unsigned int>* count = apItemDataEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_CountKeySC);
-    if (apItem && apItem->GetExtraDataAt(stackIndex)) {
+    if (apItem && apItem->GetExtraDataAt(uistackID)) {
         BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D.StoreModelXRotation();
         PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         manager->Inventory3D.EnableRendering(InterfaceStrings::QInventoryMenu());
         const unsigned int itemCount = count->Value;
         TESForm* form = apItem->pObject;
         manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-        const ExtraDataList* extra = apItem->GetExtraDataAt(stackIndex);
+        const ExtraDataList* extra = apItem->GetExtraDataAt(uistackID);
         manager->Inventory3D.LoadInventoryItem(form, extra, itemCount);
     } else {
         Inventory3DManager& preview = BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D;
@@ -1544,15 +1544,15 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Pipbo
     }
     ArgumentValue* request=arguments->Find(PipboyInventoryData_FavoriteKeySC.data,hash);
     if(request) {
-        int requestID=request->data.integer;
+        int quickkeyIdx=request->data.integer;
         {
             value.pObjectInterface=0;
-            value.mValue.boolean=requestID!=-2;
+            value.mValue.boolean=quickkeyIdx!=-2;
             value.type=2;
             SetMember(newItemObj,PipboyInventoryMenu_ScaleformFavoriteKeySC,value);
             ReleaseManaged(value);
         }
-        if(requestID>=0) {
+        if(quickkeyIdx>=0) {
             Value result;
             result.pObjectInterface = 0;
             result.type = 0;
@@ -1648,7 +1648,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Pipbo
                 } while (!found);
             }
 
-            Scaleform_GFx_Value_ObjectInterface_SetElement(scaleformFavItemsArray->pObjectInterface, scaleformFavItemsArray->mValue, requestID, &result);
+            Scaleform_GFx_Value_ObjectInterface_SetElement(scaleformFavItemsArray->pObjectInterface, scaleformFavItemsArray->mValue, quickkeyIdx, &result);
             ReleaseManaged(result);
         }
     }
@@ -2045,22 +2045,22 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
     uint32_t count = ReadValue28(object);
     BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(array, count);
 
-    uint32_t index = 0;
+    uint32_t i = 0;
     uint32_t limit = ReadValue28(object);
     if (limit != 0)
     {
         do
         {
             ObjectWithValue28** table = *(ObjectWithValue28** *)&((fields::PipboyArray *)object)->Elements_pBuffer;
-            ObjectWithValue28* item = table[index];
+            ObjectWithValue28* item = table[i];
             if (item != 0)
             {
                 uint32_t* dest = (uint32_t*)array->data;
-                dest[index] = item->value;
+                dest[i] = item->value;
             }
-            ++index;
+            ++i;
             limit = ReadValue28(object);
-        } while (index < limit);
+        } while (i < limit);
     }
 }
 

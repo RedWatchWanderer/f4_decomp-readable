@@ -369,7 +369,7 @@ public:
 
 float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor, const NiPoint3& arTargetLocation) const
 {
-    float fScore = 0.0f;    // the running score, accumulated through the nested tests (the PDB lists no such local)
+    float fscore = 0.0f;    // the running score, accumulated through the nested tests (the PDB lists no such local)
     float fsquaredDistance = CombatUtilities::CalculateDistanceSquared(apSuppressor, ActorLocation);    // the suppressor distance squared, a call result used twice (the PDB lists no such local)
     if (fsquaredDistance < fCombatCoverSuppressiveFireSuppressorDistance_uValue_str * fCombatCoverSuppressiveFireSuppressorDistance_uValue_str)
     {
@@ -384,13 +384,13 @@ float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor
                 float ftimeUntilReload = apSuppressor->nGunState == 4 ? 0.0f : CombatAIFormulas::CalcTimeUntilReload(apSuppressor);    // the reload time, a call result used twice (the PDB lists no such local)
                 if (ftimeUntilReload > fCombatSuppressiveFireReloadCheckCoverTime_uValue_str || !apSuppressor->IsAttackingFromCover())
                 {
-                    fScore = fCombatSuppressiveFireScoreDistance_uValue_str * fCombatSuppressiveFireScoreDistance_uValue_str / fsquaredDistance;
-                    if (fScore >= fCombatSuppressiveFireScoreDistanceMax_uValue_str)
-                        fScore = fCombatSuppressiveFireScoreDistanceMax_uValue_str;
+                    fscore = fCombatSuppressiveFireScoreDistance_uValue_str * fCombatSuppressiveFireScoreDistance_uValue_str / fsquaredDistance;
+                    if (fscore >= fCombatSuppressiveFireScoreDistanceMax_uValue_str)
+                        fscore = fCombatSuppressiveFireScoreDistanceMax_uValue_str;
                     float fAngleScore = fCombatSuppressiveFireScoreAngle_uValue_str * DEG_1_CombatTacticalUtilities / fabsf(fAngleDelta);    // the clamped angle factor, adjusted below (the PDB lists no such local)
                     if (fAngleScore >= fCombatSuppressiveFireScoreAngleMax_uValue_str)
                         fAngleScore = fCombatSuppressiveFireScoreAngleMax_uValue_str;
-                    fScore *= fAngleScore;
+                    fscore *= fAngleScore;
                     float fReloadFactor;    // the reload factor, assigned in the branches below (the PDB lists no such local)
                     if (ftimeUntilReload < fCombatSuppressiveFireReloadCheckTime_uValue_str)
                     {
@@ -401,13 +401,13 @@ float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor
                     }
                     else
                         fReloadFactor = 1.0f;
-                    fScore *= fReloadFactor;
-                    fScore *= (apSuppressor == pActor ? fCombatSuppressiveFireScoreSelf_uValue_str : 1.0f);
+                    fscore *= fReloadFactor;
+                    fscore *= (apSuppressor == pActor ? fCombatSuppressiveFireScoreSelf_uValue_str : 1.0f);
                 }
             }
         }
     }
-    return fScore;
+    return fscore;
 }
 }   // namespace ns_CombatSuppressiveFireRequest_CalculateSuppressorScore
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

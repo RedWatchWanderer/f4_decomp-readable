@@ -144,25 +144,25 @@ void Actor::InitiateKeepAnEyeOnPackage(Actor* apActorToPursue, const IPackageDat
 {
     MemoryContextScope Context(0x6d);
 
-    AIProcess* pProcess = pCurrentProcess;
-    TESPackage* pCurrent = pProcess ? pProcess->CurrentPackage.pPackage : 0;
+    AIProcess* pproc = pCurrentProcess;
+    TESPackage* poriginalPackage = pproc ? pproc->CurrentPackage.pPackage : 0;
 
     TESPackage* pPackage = TESPackage::CreatePackage(PTYPE_KEEP_AN_EYE_ON);
     pPackage->SetPackType(PTYPE_KEEP_AN_EYE_ON);
     pPackage->iPackFlags |= 6;
-    if (pCurrent) {
-        pPackage->pCombatStyle = pCurrent->pCombatStyle;
-        if ((uint8_t)(pCurrent->iPackFlags >> 23) & 1)
+    if (poriginalPackage) {
+        pPackage->pCombatStyle = poriginalPackage->pCombatStyle;
+        if ((uint8_t)(poriginalPackage->iPackFlags >> 23) & 1)
             pPackage->iPackFlags |= 0x800000;
         else
             pPackage->iPackFlags &= ~0x800000u;
-        TESPackage_SetOwnerQuest(pPackage, pCurrent->pOwnerQuest);
+        TESPackage_SetOwnerQuest(pPackage, poriginalPackage->pOwnerQuest);
     }
     pPackage->ePROCEDURE_TYPE = PACKAGE_PROCEDURE_KEEP_AN_EYE_ON;
     pPackage->GetCustomPackageData()->BuildKeepAnEyeOnProcedureTree();
     pPackage->GetCustomPackageData()->InitKeepAnEyeOnPackageData(apActorToPursue, apWhileWithinLoc, apUntilWithinLoc);
     PutCreatedPackage(pPackage, true, true, false);
-    if (pProcess)
-        pProcess->SetActionHeadTrackTarget(this, apActorToPursue);
+    if (pproc)
+        pproc->SetActionHeadTrackTarget(this, apActorToPursue);
 
 }

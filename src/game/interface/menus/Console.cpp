@@ -1001,26 +1001,26 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
 {
     char pword[1024];
     unsigned int uimacroCount = 0;
-    const char* pPrevious = NULL;
+    const char* plastInput = NULL;
     const char* plastWord = apInput;
     const char* plastLine = apInput;
     while (GetNextWord(apInput, pword, pConsoleWordDelimiters, NULL, true)) {
         unsigned int uiMacro =
-            FindMacro_bool(pword, !pPrevious || pPrevious[-1] == ';' || _strnicmp(plastLine, "ForEachRef[", 11) == 0);
+            FindMacro_bool(pword, !plastInput || plastInput[-1] == ';' || _strnicmp(plastLine, "ForEachRef[", 11) == 0);
         if (uiMacro < 0xffffffff) {
             const ConsoleMacro& kMacro = static_cast<const ConsoleMacro*>(ConsoleMacroArray.QBuffer())[uiMacro];
             char macroText[1024];
             memset(macroText, 0, sizeof(macroText));
-            if (kMacro.iLineCount > 1 && pPrevious && pPrevious[-1] == '.') {
+            if (kMacro.iLineCount > 1 && plastInput && plastInput[-1] == '.') {
                 // Every line of the macro is applied to the object named before the dot.
                 char pobject[1024];
                 memset(pobject, 0, sizeof(pobject));
-                strncpy_s(pobject, pPrevious - plastWord + 1, plastWord, pPrevious - plastWord);
-                const char* pLine = kMacro.Text.QString();
-                while (GetNextWord(pLine, pword, ";", NULL, true)) {
+                strncpy_s(pobject, plastInput - plastWord + 1, plastWord, plastInput - plastWord);
+                const char* pmacroText = kMacro.Text.QString();
+                while (GetNextWord(pmacroText, pword, ";", NULL, true)) {
                     strcat_s(macroText, sizeof(macroText), pword);
-                    strcat_s(macroText, sizeof(macroText), IsEmpty(pLine) ? "" : ";");
-                    strcat_s(macroText, sizeof(macroText), IsEmpty(pLine) ? "" : pobject);
+                    strcat_s(macroText, sizeof(macroText), IsEmpty(pmacroText) ? "" : ";");
+                    strcat_s(macroText, sizeof(macroText), IsEmpty(pmacroText) ? "" : pobject);
                 }
             } else {
                 strcpy_s(macroText, sizeof(macroText), kMacro.Text.QString());
@@ -1035,14 +1035,14 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
                     GetNextWord(apInput, parguments[i], " ;", pnextLine, true);
 
                 // Each %N in the text is replaced by argument N, or by its =(default).
-                const char* pText = macroText;
-                while (GetNextWord(pText, pword, "%", NULL, false)) {
-                    int iArgument = IsEmpty(pText) ? 0 : *pText++ - '0';
+                const char* pmacroText = macroText;
+                while (GetNextWord(pmacroText, pword, "%", NULL, false)) {
+                    int iindex = IsEmpty(pmacroText) ? 0 : *pmacroText++ - '0';
                     strcat_s(apOutput, auiOutputSize, pword);
-                    if (pText[0] != '=' || pText[1] != '(' || !GetNextWord(pText += 2, pword, ")", NULL, true))
+                    if (pmacroText[0] != '=' || pmacroText[1] != '(' || !GetNextWord(pmacroText += 2, pword, ")", NULL, true))
                         pword[0] = '\0';
                     strcat_s(apOutput, auiOutputSize,
-                             (iArgument >= 1 && iArgument <= 9 && !IsEmpty(parguments[iArgument - 1])) ? parguments[iArgument - 1] : pword);
+                             (iindex >= 1 && iindex <= 9 && !IsEmpty(parguments[iindex - 1])) ? parguments[iindex - 1] : pword);
                 }
             } else {
                 strcat_s(apOutput, auiOutputSize, macroText);
@@ -1055,10 +1055,10 @@ unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int aui
         // Copy the delimiter that ended the word, unless the input ended without one.
         strncat_s(apOutput, auiOutputSize,
                   (IsEmpty(apInput) && !strchr(pConsoleWordDelimiters, apInput[-1])) ? apInput : apInput - 1, 1);
-        plastWord = pPrevious ? pPrevious : plastWord;
-        if (pPrevious && apInput[-1] == ';')
+        plastWord = plastInput ? plastInput : plastWord;
+        if (plastInput && apInput[-1] == ';')
             plastLine = apInput;
-        pPrevious = apInput;
+        plastInput = apInput;
     }
     return uimacroCount;
 }
@@ -1875,24 +1875,24 @@ public:
 unsigned int Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char(const BSTArray<ConsoleHotkey>& arArray, const char* const& arValue, uint32_t aiStartIndex)
 {
     uint32_t isize = arArray.size;
-    int index = -1;
+    int iretIndex = -1;
     uint32_t i = aiStartIndex;
 
     if (i >= isize)
         goto done;
     const ConsoleHotkey* pBuffer;
 scan:
-    if (index != -1)
+    if (iretIndex != -1)
         goto done;
     pBuffer = static_cast<const ConsoleHotkey*>(arArray.data);
     const char* pValue = arValue;
     if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
-        index = (int)i;
+        iretIndex = (int)i;
     ++i;
     if (i < isize)
         goto scan;
 done:
-    return index;
+    return iretIndex;
 }
 }   // namespace ns_Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char
 
@@ -1947,10 +1947,10 @@ struct Outer
 uint32_t Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int(Object* arArray, const Key* arValue, uint32_t aiStartIndex, const Outer* arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
-    uint32_t size = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     uint32_t index = aiStartIndex;
 
-    while (index < size && found == 0xFFFFFFFF)
+    while (index < isize && found == 0xFFFFFFFF)
     {
         const Item* item = &arArray->pBuffer[index];
         if (item->unk24 == arValue->value &&
@@ -2038,21 +2038,21 @@ unsigned int Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char(BSTArr
                            FindFunctor const& arFunctor)
 {
     unsigned int isize = arArray.size;
-    unsigned int result = -1;
+    unsigned int iretIndex = -1;
     unsigned int i = aiStartIndex;
     if (i < isize)
     {
         do
         {
-            if (result != -1)
+            if (iretIndex != -1)
                 break;
             ConsoleMacro const& m = ((ConsoleMacro const*)arArray.data)[i];
             if (arFunctor(m, arValue))
-                result = i;
+                iretIndex = i;
             ++i;
         } while (i < isize);
     }
-    return result;
+    return iretIndex;
 }
 }   // namespace ns_Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char
 
@@ -2293,10 +2293,10 @@ int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* entry, void* t
 
 int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridCellArray* grid, void** arFunctor, TESObjectCELL* apStartCell)
 {
-    int ok = 1;
-    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
+    int eresult = 1;
+    for (unsigned int x = 0; x < grid->iDimension && eresult == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && eresult == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
             if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -2307,11 +2307,11 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridC
                         continue;
                     apStartCell = 0;
                 }
-                ok = TESObjectCELL_ForEachReference_lambda_059ee313(pcell, *arFunctor);
+                eresult = TESObjectCELL_ForEachReference_lambda_059ee313(pcell, *arFunctor);
             }
         }
     }
-    return ok;
+    return eresult;
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313
 
@@ -2337,19 +2337,19 @@ extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
-    int iResult;
+    int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
-        iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
+        result = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
-        if (iResult == 1) {
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
+        if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
-                iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pskyCell, arFunc);
+                result = TESObjectCELL_ForEachReference_lambda_059ee313(pskyCell, arFunc);
         }
     }
-    return iResult;
+    return result;
 }
 }   // namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313
 
@@ -3676,12 +3676,12 @@ struct BSTArray_ConsoleCommand
 
 void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems(BSTArray_ConsoleCommand* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* entry = &owner->pBuffer[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        Script_dtor(&entry->unk80);
-        Script_dtor(&entry->unk00);
-        ++entry;
+        Script_dtor(&ploc->unk80);
+        Script_dtor(&ploc->unk00);
+        ++ploc;
     }
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_DestructItems
@@ -3863,11 +3863,11 @@ struct BSTArrayInt {
 bool BSTArray_Insert_Console(BSTArrayInt* array, uint32_t aiIndex, const int* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->heap);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
-    if (inserted) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->heap.data, array->heap.capacity, aiIndex, sizeof(int));
+    if (bres) {
         new (&array->Items()[aiIndex]) int(*aValue);
     }
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_Console
 

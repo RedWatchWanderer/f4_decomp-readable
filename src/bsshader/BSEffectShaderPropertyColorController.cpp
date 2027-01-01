@@ -59,10 +59,10 @@ public: // members
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::CreateClone(void* kCloning)
 {
     ScopedMemoryContext context(0x3b);
-    BSEffectShaderPropertyColorController* clone = new BSEffectShaderPropertyColorController;
-    NiPoint3InterpController_CopyMembers(this, clone, kCloning);
-    clone->controlledVariable = controlledVariable;
-    return clone;
+    BSEffectShaderPropertyColorController* pkObject = new BSEffectShaderPropertyColorController;
+    NiPoint3InterpController_CopyMembers(this, pkObject, kCloning);
+    pkObject->controlledVariable = controlledVariable;
+    return pkObject;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_CreateClone
 

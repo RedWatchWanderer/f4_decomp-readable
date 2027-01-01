@@ -53,10 +53,10 @@ struct NodePool
 // Copies the node's record to out, unlinks the node and returns the node that followed it.
 PoolNode* NodePool::BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* node, PoolRecord* out)
 {
-    PoolNode* following = node->next;
+    PoolNode* presult = node->next;
     out->Assign(records[(uint32_t)(node - Queue)]);
     node->next = 0;
-    return following;
+    return presult;
 }
 
 // @f4 0x140109070  bscore/BSTArray.inl:584
@@ -72,11 +72,11 @@ struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArr
 uint32_t BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add(BSTEventSinkCellAttachDetachEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCellAttachDetachEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCellAttachDetachEvent**>(data)[index]) BSTEventSinkCellAttachDetachEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCellAttachDetachEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkCellAttachDetachEvent**>(data)[iindex]) BSTEventSinkCellAttachDetachEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_Add
 
@@ -93,11 +93,11 @@ struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_Add_LoadingStatusChanged(BSTEventSinkLoadingStatusChanged_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLoadingStatusChanged_Event**>(data)[index]) BSTEventSinkLoadingStatusChanged_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkLoadingStatusChanged_Event**>(data)[iindex]) BSTEventSinkLoadingStatusChanged_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_LoadingStatusChanged
 
@@ -111,14 +111,14 @@ struct ScrapArray {
 uint32_t BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *element;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140109190  bscore/BSTArray.inl:584
@@ -131,15 +131,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = item;
         }
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x1401091f0  bscore/BSTArray.inl:584

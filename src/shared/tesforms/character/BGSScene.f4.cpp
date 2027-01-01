@@ -1623,9 +1623,9 @@ protected:
 
 // src: PC_PDB_2019 0x14058de30
 void BGSScene::ForceSceneStart() {
-    const BSTArray<unsigned>& actors = pTemplateScene ? pTemplateScene->GetActors() : ActorsA;
-    for (unsigned i = 0; i < actors.size; ++i) {
-        NiPointer<TESObjectREFR> spref(pParentQuest->GetAliasedRef(actors[i]));
+    const BSTArray<unsigned>& ractorsA = pTemplateScene ? pTemplateScene->GetActors() : ActorsA;
+    for (unsigned i = 0; i < ractorsA.size; ++i) {
+        NiPointer<TESObjectREFR> spref(pParentQuest->GetAliasedRef(ractorsA[i]));
         if (spref.ptr) {
             BGSScene* pscene = spref.ptr->GetCurrentScene();
             if (pscene) {
@@ -2439,11 +2439,11 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     for (unsigned int i = 0; i < uisize; ++i) {
         unsigned int uiloadtype = 0;
         apLoadGameBuffer->LoadDataEndian(&uiloadtype, 4, 4);
-        SCENE_ACTION_TYPE eType = (SCENE_ACTION_TYPE)uiloadtype;
+        SCENE_ACTION_TYPE eloadtype = (SCENE_ACTION_TYPE)uiloadtype;
         if (!bbaddata && i < ActionsA.size)
-            bbaddata = eType != ActionsA[i]->UnknownVirtual40();
+            bbaddata = eloadtype != ActionsA[i]->UnknownVirtual40();
         if (bbaddata) {
-            BGSSceneAction* pAction = BGSSceneAction::CreateAction(eType);
+            BGSSceneAction* pAction = BGSSceneAction::CreateAction(eloadtype);
             pAction->LoadGame(this, apLoadGameBuffer);
             delete pAction;
         } else {
@@ -3110,17 +3110,17 @@ BSContainer::ForEachResult BGSScene::SetCurrentActionCompleteFunctor::operator()
                 if (!apAction->QIsLooping())
                 {
                     Actor* pActor = spRef->cFormType == 65 ? static_cast<Actor*>(spRef.m_pObject) : 0;
-                    TESTopic* pSpeakingTopic = 0;
+                    TESTopic* ptopic = 0;
                     TESTopic* pActionTopic = 0;
                     if (!pActor)
                     {
                         ExtraSayToTopicInfo* psayextra = reinterpret_cast<ExtraSayToTopicInfo*>(GetSayToTopicInfoExtraData(spRef->spExtraList.pPtr));
                         if (psayextra)
-                            pSpeakingTopic = psayextra->pTopic;
+                            ptopic = psayextra->pTopic;
                     }
                     else if (pActor->pCurrentProcess)
                     {
-                        pSpeakingTopic = pActor->pCurrentProcess->GetSpeakingTopic();
+                        ptopic = pActor->pCurrentProcess->GetSpeakingTopic();
                     }
 
                     if (apAction->GetActionType() == BGSSceneAction::SCENE_ACTION_DIALOGUE)
@@ -3132,7 +3132,7 @@ BSContainer::ForEachResult BGSScene::SetCurrentActionCompleteFunctor::operator()
                     else
                         apAction->EndAction(pParentScene);
 
-                    if (pSpeakingTopic && (pSpeakingTopic == pActionTopic
+                    if (ptopic && (ptopic == pActionTopic
                         || (apAction->GetActionType() == BGSSceneAction::SCENE_ACTION_DIALOGUE && pActor
                             && pActor->pCurrentProcess && pActor->pCurrentProcess->GetSkippingRestofGreeting())))
                         apAction->EndAction(pParentScene);
@@ -3311,14 +3311,14 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
         const unsigned& aliasID = auiAliasID;
         AliasReference spref(pScene->GetParentQuest()->GetAliasedRef(aliasID));
         if (spref.m_pObject) {
-            Actor* actor = spref.m_pObject->formType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
-            if (!actor || actor->AddingToOrRemovingFromScene.TryLock()) {
+            Actor* pact = spref.m_pObject->formType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+            if (!pact || pact->AddingToOrRemovingFromScene.TryLock()) {
                 if (bAdd) {
                     BGSScene* pplayerScene = pPlayer_2->Dispatch()->GetCurrentScene(pPlayer_2);
                     if (pplayerScene && pplayerScene->dialogueScene() &&
                         (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) && !pScene->ignoresAction(spref.m_pObject))
                         BGSScene_EvaluateOutsideActorAction(pScene, spref.m_pObject, ACTOR_ACTION_PLAYER_DIALOGUE, false);
-                    if (actor && Actor_GetCurrentProcessType(actor) == 0 && actor->Dispatch()->IsInCombat(actor) && !pScene->ignoresAction(spref.m_pObject))
+                    if (pact && Actor_GetCurrentProcessType(pact) == 0 && pact->Dispatch()->IsInCombat(pact) && !pScene->ignoresAction(spref.m_pObject))
                         BGSScene_EvaluateOutsideActorAction(pScene, spref.m_pObject, ACTOR_ACTION_COMBAT, false);
                     if (pScene->flag(0) && !pScene->flag(2)) {
                         if (ExtraDataList_HasExtra(spref.m_pObject->spExtraList, 100))
@@ -3329,23 +3329,23 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
                         if (!pcurrent || pcurrent->flag(2) || !pcurrent->flag(0) || pcurrent->flag(4) ||
                             (ignore && !pScene->ignoresAction(spref.m_pObject))) {
                             spref.m_pObject->Dispatch()->SetCurrentScene(spref.m_pObject, pScene);
-                            if (actor && actor->pCurrentProcess)
-                                AIProcess_SetReturnFaceTimer(actor->pCurrentProcess, 0.0f);
+                            if (pact && pact->pCurrentProcess)
+                                AIProcess_SetReturnFaceTimer(pact->pCurrentProcess, 0.0f);
                         }
-                        if (actor && pScene->dialogueScene())
-                            Actor_StopMoving(actor, 1.0f);
+                        if (pact && pScene->dialogueScene())
+                            Actor_StopMoving(pact, 1.0f);
                     }
                 } else if (spref.m_pObject->Dispatch()->GetCurrentScene(spref.m_pObject) == pScene) {
-                    if (pScene->dialogueScene() && actor && actor->pCurrentProcess) {
-                        AIProcess_SetReturnFaceTimer(actor->pCurrentProcess, 20.0f);
-                        AIProcess_SetPickNewIdle(actor->pCurrentProcess, true);
-                        AIProcess_SetupSpecialIdle(actor->pCurrentProcess, *actor, 90, 0, true, 0);
-                        AIProcess_SetSoundOutPutModel(actor->pCurrentProcess, 0);
+                    if (pScene->dialogueScene() && pact && pact->pCurrentProcess) {
+                        AIProcess_SetReturnFaceTimer(pact->pCurrentProcess, 20.0f);
+                        AIProcess_SetPickNewIdle(pact->pCurrentProcess, true);
+                        AIProcess_SetupSpecialIdle(pact->pCurrentProcess, *pact, 90, 0, true, 0);
+                        AIProcess_SetSoundOutPutModel(pact->pCurrentProcess, 0);
                     }
-                    if (!actor) spref.m_pObject->Dispatch()->StopCurrentDialogue(spref.m_pObject, false);
+                    if (!pact) spref.m_pObject->Dispatch()->StopCurrentDialogue(spref.m_pObject, false);
                     spref.m_pObject->Dispatch()->SetCurrentScene(spref.m_pObject, 0);
                 }
-                if (actor) actor->AddingToOrRemovingFromScene.Unlock();
+                if (pact) pact->AddingToOrRemovingFromScene.Unlock();
             }
         }
     }
@@ -4612,27 +4612,27 @@ public:
 // src: PC_PDB_2019 0x140591900
 bool GetSceneActorsInCombat(BGSScene* apScene)
 {
-    bool bInCombat = false;
+    bool bcombat = false;
     // Only an active scene (flag 1) of a quest has actors to ask.
     if (apScene && (apScene->m_uFlags & 1)) {
-        TESQuest* pQuest = apScene->pParentQuest;
-        if (pQuest) {
+        TESQuest* pquest = apScene->pParentQuest;
+        if (pquest) {
             const BSTArray<unsigned int>& actors = apScene->GetSceneActorList();
             // Walk the scene's actor aliases until one of them is in combat.
-            for (uint32_t i = 0; i < actors.size && !bInCombat; ++i) {
+            for (uint32_t i = 0; i < actors.size && !bcombat; ++i) {
                 // Q14: the alias ID is read as *(&actors[0] + i); written as actors[i], the array data and the
                 // index are loaded into each other's scratch registers.
-                BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pQuest->GetAliasedRef(*(&actors[0] + i))));
+                BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pquest->GetAliasedRef(*(&actors[0] + i))));
                 if (spref) {
                     // Only an actor can be in combat.
                     Actor* pActor = spref->formType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
                     if (pActor)
-                        bInCombat = pActor->IsInCombat();
+                        bcombat = pActor->IsInCombat();
                 }
             }
         }
     }
-    return bInCombat;
+    return bcombat;
 }
 }   // namespace ns_GetSceneActorsInCombat
 
@@ -4849,14 +4849,14 @@ bool GetSceneActorsInObserveCombat(BGSScene* apScene)
     bool bObserving = false;
     // Only an active scene (flag 1) of a quest has actors to ask.
     if (apScene && (apScene->m_uFlags & 1)) {
-        TESQuest* pQuest = apScene->pParentQuest;
-        if (pQuest) {
+        TESQuest* pquest = apScene->pParentQuest;
+        if (pquest) {
             const BSTArray<unsigned int>& actors = apScene->GetSceneActorList();
             // Walk the scene's actor aliases until one of them runs an observe-combat package.
             for (uint32_t i = 0; i < actors.size && !bObserving; ++i) {
                 // Q14: the alias ID is read as *(&actors[0] + i); written as actors[i], the array data and the
                 // index are loaded into each other's scratch registers.
-                BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pQuest->GetAliasedRef(*(&actors[0] + i))));
+                BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(pquest->GetAliasedRef(*(&actors[0] + i))));
                 if (spref) {
                     // Only an actor runs packages.
                     Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;

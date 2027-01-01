@@ -414,15 +414,15 @@ void BSCubeMapCamera::ClickCubeMap(etFaceEnableFlags aeFaceEnableFlags, bool abS
     bool bBatched = CullingJob_QBatchEnabled();
 
     unsigned int uiMask = 1;
-    for (unsigned int uiFace = 0; uiFace < FACE_COUNT; ++uiFace, uiMask += uiMask) {
+    for (unsigned int i = 0; i < FACE_COUNT; ++i, uiMask += uiMask) {
         if (!(aeFaceEnableFlags & uiMask))
             continue;
 
-        BSGraphics_gRenderTargetManager.SetCurrentCubeMapRenderTarget(0, BSGraphics::SRTM_CLEAR, uiFace);
+        BSGraphics_gRenderTargetManager.SetCurrentCubeMapRenderTarget(0, BSGraphics::SRTM_CLEAR, i);
         BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(7, BSGraphics::SRTM_CLEAR, 0, false);
         BSGraphics::SetRasterStateCullMode(3);
         BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
-        SetupTransformation(static_cast<etFace>(uiFace));
+        SetupTransformation(static_cast<etFace>(i));
         if (!spCubeMapSceneA.size)
             continue;
 
@@ -448,10 +448,10 @@ void BSCubeMapCamera::ClickCubeMap(etFaceEnableFlags aeFaceEnableFlags, bool abS
             cgIter->StartAdding(this);
             NiNode* pNode = (*pIter)->IsNode();
             if (pNode) {
-                for (unsigned int i = 0; i < pNode->m_kChildren.m_usSize; ++i) {
-                    NiAVObject* pChild = pNode->m_kChildren.m_pBase[i];
-                    if (pChild && !(pChild->m_uFlags & 1))
-                        cgIter->Add(pChild, pChild->m_kWorldBound, 0);
+                for (unsigned int ichild = 0; ichild < pNode->m_kChildren.m_usSize; ++ichild) {
+                    NiAVObject* paddobj = pNode->m_kChildren.m_pBase[ichild];
+                    if (paddobj && !(paddobj->m_uFlags & 1))
+                        cgIter->Add(paddobj, paddobj->m_kWorldBound, 0);
                 }
             } else {
                 cgIter->Add(*pIter, (*pIter)->m_kWorldBound, 0);

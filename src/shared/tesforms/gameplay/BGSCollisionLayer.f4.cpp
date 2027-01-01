@@ -164,8 +164,8 @@ void BGSCollisionLayer::InitItemImpl()
     if (!IsInitialized()) {
         Unknown_ScrapArray tempA(CollidesWithA);
         CollidesWithA.Free();
-        for (uint32_t i = 0; i < tempA.size; ++i) {
-            unsigned int uicompileIdx = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(tempA[i]));
+        for (uint32_t ui = 0; ui < tempA.size; ++ui) {
+            unsigned int uicompileIdx = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(tempA[ui]));
             AddCompileIndex(uicompileIdx, GetFile(-1));
             TESForm* form = GetFormByNumericID(uicompileIdx);
             if (form && form->cFormType == kFormTypeCollisionLayer) {

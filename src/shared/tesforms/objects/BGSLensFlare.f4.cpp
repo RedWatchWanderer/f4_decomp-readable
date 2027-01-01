@@ -369,8 +369,8 @@ bool BGSLensFlare::Load(TESFile* apFile)
 {
     LoadForm(apFile);
     SetInitialized(false);
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        switch (eChunk) {
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case CHUNK_OBND:
             LoadObjectBound(apFile);
             break;
@@ -421,7 +421,7 @@ bool BGSLensFlare::Load(TESFile* apFile)
                 sprites.Deallocate();
                 sprites.size = 0;
             }
-            for (uint32_t i = 0; i < uiSpriteCount; ++i) {
+            for (uint32_t ui = 0; ui < uiSpriteCount; ++ui) {
                 BGSLensFlareSprite* pSprite = new BGSLensFlareSprite;
                 pSprite->Load(apFile);
                 sprites.Add(pSprite);

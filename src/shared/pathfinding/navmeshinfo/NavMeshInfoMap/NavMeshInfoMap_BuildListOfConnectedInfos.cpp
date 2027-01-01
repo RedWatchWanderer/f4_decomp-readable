@@ -200,17 +200,17 @@ void NavMeshInfoMap::BuildListOfConnectedInfos(
     unsigned __int64 key;
     for (InfoTable::Iterator it = CKNavMeshInfoMap.Begin();
          it.current != CKNavMeshInfoMap.End(); it.Next()) {
-      InfoArray *infos = 0;
-      it.Read(key, infos);
-      if ((key & 0xffffffff00000000ULL) == worldKey && infos) {
-        unsigned count = GetSize(*infos);
+      InfoArray *pinfoArray = 0;
+      it.Read(key, pinfoArray);
+      if ((key & 0xffffffff00000000ULL) == worldKey && pinfoArray) {
+        unsigned count = GetSize(*pinfoArray);
         for (unsigned i = 0; i < count; ++i) {
-          BSNavmeshInfo *const &info = Element(*infos, i);
-          unsigned short adjacent = info->GetAdjacentMeshCount();
-          for (unsigned short j = 0; j < adjacent; ++j) {
-            if (info->GetAdjacentMesh(j) == apNavMeshInfo->GetID()) {
+          BSNavmeshInfo *const &info = Element(*pinfoArray, i);
+          unsigned short iadjCount = info->GetAdjacentMeshCount();
+          for (unsigned short p = 0; p < iadjCount; ++p) {
+            if (info->GetAdjacentMesh(p) == apNavMeshInfo->GetID()) {
               Append(*apReturnArray,
-                     static_cast<BSNavmeshInfo **>(infos->QBuffer())[i]);
+                     static_cast<BSNavmeshInfo **>(pinfoArray->QBuffer())[i]);
               break;
             }
           }

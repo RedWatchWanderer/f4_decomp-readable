@@ -123,8 +123,8 @@ public:
 void HUDQuickContainerDataModel::ProcessInputEventQueue(const InputEvent* apQueueHead)
 {
     BlockPipboyOpening.SetValue(false);
-    for (const InputEvent* event = apQueueHead; event; event = event->pNext) {
-        HandleInputEvent(event);
+    for (const InputEvent* pcurrEvent = apQueueHead; pcurrEvent; pcurrEvent = pcurrEvent->pNext) {
+        HandleInputEvent(pcurrEvent);
     }
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue
@@ -502,9 +502,9 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const TESContainer
         NiPointer<TESObjectREFR> spinventory;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spinventory);
         if (spinventory) {
-            unsigned inventoryID = spinventory->iFormID;
+            unsigned inventoryFormID = spinventory->iFormID;
             unsigned playerFormID = pPlayer_2->iFormID;
-            if (arEvent.uiOldContainerFormID == inventoryID || arEvent.uiNewContainerFormID == inventoryID ||
+            if (arEvent.uiOldContainerFormID == inventoryFormID || arEvent.uiNewContainerFormID == inventoryFormID ||
                 arEvent.uiOldContainerFormID == playerFormID || arEvent.uiNewContainerFormID == playerFormID)
                 InvInterface.QueueListUpdate();
         }
@@ -2113,12 +2113,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_8fb24c64(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_8fb24c64(pcontainer, &pair);
         }
     }
 }
@@ -2176,12 +2176,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_HealthiestBatteryCollector(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_c6d52081(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_c6d52081(pcontainer, &pair);
         }
     }
 }
@@ -3579,9 +3579,9 @@ template<>
 void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
-    InventoryUserUIInterfaceEntry* next = static_cast<InventoryUserUIInterfaceEntry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~InventoryUserUIInterfaceEntry();
+    InventoryUserUIInterfaceEntry* ploc = static_cast<InventoryUserUIInterfaceEntry*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~InventoryUserUIInterfaceEntry();
 }
 }   // namespace ns_BSTArray_DestructItems_InventoryUserUIInterfaceEntry_HUDQuickContainerDataModel
 
@@ -3650,17 +3650,17 @@ struct QuickContainerSource {
 // src: PC_PDB_2019 0x140aa3dc0
 uint32_t QuickContainerSource::ProcessEvent(Sink** arEvent) {
     BSAutoLock<BSSpinLock> guard(m_c8);
-    Sink* sink = *arEvent;
+    Sink* rsink = *arEvent;
     if (m_c0) {
         OptionalStateData ev;
         ev.bSet = false;
         new (ev.ptr()) QuickContainerStateData(m_08);
         ev.bSet = true;
-        sink->ProcessEvent(&ev, nullptr);
+        rsink->ProcessEvent(&ev, nullptr);
     } else {
         OptionalStateData ev;
         ev.bSet = false;
-        sink->ProcessEvent(&ev, nullptr);
+        rsink->ProcessEvent(&ev, nullptr);
     }
     return Continue;
 }
@@ -3989,10 +3989,10 @@ void HUDQuickContainerDataModel::OnActivate() {
             pPlayer_2->ActivatePickRef();
             break;
         }
-        const TESFurniture* furniture = container && container->IsFurniture()
+        const TESFurniture* pfurn = container && container->IsFurniture()
             ? static_cast<const TESFurniture*>(container->GetObjectReference())
             : NULL;
-        if (furniture && furniture->IsWorkbench(NULL) && furniture->WBData == TESFurniture::kPowerArmor)
+        if (pfurn && pfurn->IsWorkbench(NULL) && pfurn->WBData == TESFurniture::kPowerArmor)
             pPlayer_2->DisableInputForPlayer("PowerArmorQuickContainerMenu", 0x924);
         pPlayer_2->ActivatePickRef();
         break;

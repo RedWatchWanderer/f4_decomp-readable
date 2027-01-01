@@ -299,8 +299,8 @@ public:
         if (uiCount != 0) {
             BSTSmartPointer<Array> pnewArray;
             if (arVM.CreateArray(QTypeInfo(arVM), uiCount, pnewArray) && pnewArray.get()) {
-                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
-                    pnewArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
+                for (uint32_t uicurElement = 0; uicurElement < arsNewArray.size; ++uicurElement) {
+                    pnewArray->ElementsA[uicurElement] = TypeTraits<T>::CreateVarFromValue(arsNewArray[uicurElement], arVM);
                 }
                 kArrayVar.FromArray(pnewArray);
             }

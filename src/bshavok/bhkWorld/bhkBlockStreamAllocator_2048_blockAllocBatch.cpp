@@ -131,12 +131,12 @@ void bhkBlockStreamAllocator<2048>::blockAllocBatch(
       break;
   }
   int itotal = prior + size;
-  int peak = iMaxAllocatedBytes;
-  while (itotal > peak) {
+  int iwitness = iMaxAllocatedBytes;
+  while (itotal > iwitness) {
     int observed =
-        _InterlockedCompareExchange(&iMaxAllocatedBytes, itotal, peak);
-    if (observed == peak)
+        _InterlockedCompareExchange(&iMaxAllocatedBytes, itotal, iwitness);
+    if (observed == iwitness)
       break;
-    peak = observed;
+    iwitness = observed;
   }
 }

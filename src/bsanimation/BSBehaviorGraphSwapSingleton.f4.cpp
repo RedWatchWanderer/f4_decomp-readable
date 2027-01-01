@@ -848,38 +848,38 @@ __forceinline hkbBehaviorGraph* GetRootBehavior(hkbContext const& arContext)
 void BSBehaviorGraphSwapSingleton::OnActivateImpl(hkbContext const& arContext,
                                                   BSBehaviorGraphSwapGenerator& arSwapGenerator)
 {
-    hkbBehaviorGraph* pRoot = GetRootBehavior(arContext);
-    BShkbAnimationGraph* pGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
-    if (!pRoot || !pGraph)
+    hkbBehaviorGraph* prootBehavior = GetRootBehavior(arContext);
+    BShkbAnimationGraph* panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
+    if (!prootBehavior || !panimationGraph)
         return;
 
-    BShkbAnimationGraphSwapData* pSwapData = pGraph->pSwapData;
-    if (!pSwapData)
+    BShkbAnimationGraphSwapData* pswapData = panimationGraph->pSwapData;
+    if (!pswapData)
         return;
 
-    BSAutoLock<BSSpinLock> kLock(*pSwapData->m_pLock);
+    BSAutoLock<BSSpinLock> kLock(*pswapData->m_pLock);
 
-    pSwapData->m_pStateMachine = static_cast<hkbStateMachine*>(
+    pswapData->m_pStateMachine = static_cast<hkbStateMachine*>(
         GetRootBehavior(arContext)->getOrCreateNodeClone(arContext, arSwapGenerator.m_pDefaultGenerator, false));
-    pSwapData->m_pBehavior = arContext.m_behavior;
+    pswapData->m_pBehavior = arContext.m_behavior;
 
-    if (pSwapData->m_pStateMachine)
+    if (pswapData->m_pStateMachine)
     {
-        for (unsigned int i = 0; i < pSwapData->m_uiCount; ++i)
+        for (unsigned int ui = 0; ui < pswapData->m_uiCount; ++ui)
         {
-            if (!pSwapData->m_pEntries[i].m_pInstance)
+            if (!pswapData->m_pEntries[ui].m_pInstance)
                 continue;
-            if (!pSwapData->m_pEntries[i].m_pInstance->m_pReplacement)
+            if (!pswapData->m_pEntries[ui].m_pInstance->m_pReplacement)
                 continue;
 
-            if (pSwapData->m_pEntries[i].m_bSwapTarget && TryRemoveBehaviorGraphSwap(*pGraph, *pSwapData, i))
+            if (pswapData->m_pEntries[ui].m_bSwapTarget && TryRemoveBehaviorGraphSwap(*panimationGraph, *pswapData, ui))
             {
-                pGraph->bQueuedRelinkGlobalTransitions = true;
+                panimationGraph->bQueuedRelinkGlobalTransitions = true;
                 continue;
             }
 
-            hkbGenerator* pGen = pSwapData->m_pEntries[i].m_pInstance->m_pReplacement;
-            pSwapData->m_pStateMachine->addState(i + 1, pGen, (const char*)(pGen->m_name & ~(unsigned __int64)1));
+            hkbGenerator* pGen = pswapData->m_pEntries[ui].m_pInstance->m_pReplacement;
+            pswapData->m_pStateMachine->addState(ui + 1, pGen, (const char*)(pGen->m_name & ~(unsigned __int64)1));
         }
     }
 }
@@ -987,11 +987,11 @@ class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public 
 // src: PC_PDB_2019 0x1416f4700
 void BSBehaviorGraphSwapSingleton::OnCloneImpl(const hkbBehaviorGraph& arRootBehavior, const hkbBehaviorGraph& arSubBehaviorTemplate, hkbBehaviorGraph& arSubBehaviorClone)
 {
-    BShkbAnimationGraph* pGraph = BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(arRootBehavior);
-    if (pGraph) {
-        BShkbAnimationGraphSwapData* pSwapData = pGraph->pSwapData;
+    BShkbAnimationGraph* panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(arRootBehavior);
+    if (panimationGraph) {
+        BShkbAnimationGraphSwapData* pSwapData = panimationGraph->pSwapData;
         if (pSwapData) {
-            BSAutoLock<BSSpinLock> lock(*pSwapData->rInstanceDataLock);
+            BSAutoLock<BSSpinLock> subBehaviorLock(*pSwapData->rInstanceDataLock);
             const hkbBehaviorGraph* pSubBehaviorRoot = reinterpret_cast<const hkbBehaviorGraph*>(arSubBehaviorTemplate.m_userData);
             unsigned uiIndex = Find(pSwapData->SubBehaviorA, pSubBehaviorRoot, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
             if (uiIndex != ~0u) {
@@ -1100,17 +1100,17 @@ public:
 void BSBehaviorGraphSwapSingleton::OnSubBehaviorActivateImpl(const hkbContext &arContext,
                                                              hkbBehaviorGraph &arSubBehavior) {
   BShkbAnimationGraph *panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
-  hkbBehaviorGraph *pRoot = arContext.getRootBehavior();
+  hkbBehaviorGraph *prootBehavior = arContext.getRootBehavior();
   const hkbBehaviorGraph *psubBehaviorRootTemplate =
-      static_cast<const hkbBehaviorGraph *>(pRoot ? pRoot->getNodeTemplate(&arSubBehavior) : 0);
-  BShkbAnimationGraphSwapData *pSwapData = panimationGraph ? panimationGraph->pSwapData : 0;
-  if (psubBehaviorRootTemplate && psubBehaviorRootTemplate == reinterpret_cast<const hkbBehaviorGraph *>(arSubBehavior.m_userData) && pSwapData) {
-    BSAutoLock<BSSpinLock> lock(*pSwapData->rInstanceDataLock);
-    unsigned uiIndex = Find(pSwapData->SubBehaviorA, psubBehaviorRootTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
+      static_cast<const hkbBehaviorGraph *>(prootBehavior ? prootBehavior->getNodeTemplate(&arSubBehavior) : 0);
+  BShkbAnimationGraphSwapData *pswapData = panimationGraph ? panimationGraph->pSwapData : 0;
+  if (psubBehaviorRootTemplate && psubBehaviorRootTemplate == reinterpret_cast<const hkbBehaviorGraph *>(arSubBehavior.m_userData) && pswapData) {
+    BSAutoLock<BSSpinLock> subBehaviorLock(*pswapData->rInstanceDataLock);
+    unsigned uiIndex = Find(pswapData->SubBehaviorA, psubBehaviorRootTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
     SubgraphIdentifier identifier;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
     if (uiIndex != ~0u) {
-      const BehaviorGraphSwapData *entries = static_cast<const BehaviorGraphSwapData *>(pSwapData->SubBehaviorA.data);
+      const BehaviorGraphSwapData *entries = static_cast<const BehaviorGraphSwapData *>(pswapData->SubBehaviorA.data);
       if (BSBehaviorGraphSwapUtils::ConvertFromSubGraphHandleToID(entries[uiIndex].handle, identifier) && panimationGraph) {
         BSSubGraphActivationUpdate event;
         event.IdentifierC = identifier;
@@ -1225,16 +1225,16 @@ class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public 
 void BSBehaviorGraphSwapSingleton::OnSubBehaviorDeactivateImpl(const hkbContext& arContext, hkbBehaviorGraph& arSubBehavior)
 {
     BShkbAnimationGraph* panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
-    hkbBehaviorGraph* pRootBehavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph;
-    const hkbBehaviorGraph* psubBehaviorRootTemplate = pRootBehavior ? static_cast<const hkbBehaviorGraph*>(pRootBehavior->getNodeTemplate(&arSubBehavior)) : 0;
-    BShkbAnimationGraphSwapData* pSwapData = panimationGraph ? panimationGraph->pSwapData : 0;
-    if (psubBehaviorRootTemplate && psubBehaviorRootTemplate == reinterpret_cast<const hkbBehaviorGraph*>(arSubBehavior.m_userData) && pSwapData) {
-        BSAutoLock<BSSpinLock> lock(*pSwapData->rInstanceDataLock);
-        unsigned uiIndex = Find(pSwapData->SubBehaviorA, psubBehaviorRootTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
+    hkbBehaviorGraph* prootBehavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph;
+    const hkbBehaviorGraph* psubBehaviorRootTemplate = prootBehavior ? static_cast<const hkbBehaviorGraph*>(prootBehavior->getNodeTemplate(&arSubBehavior)) : 0;
+    BShkbAnimationGraphSwapData* pswapData = panimationGraph ? panimationGraph->pSwapData : 0;
+    if (psubBehaviorRootTemplate && psubBehaviorRootTemplate == reinterpret_cast<const hkbBehaviorGraph*>(arSubBehavior.m_userData) && pswapData) {
+        BSAutoLock<BSSpinLock> subBehaviorLock(*pswapData->rInstanceDataLock);
+        unsigned uiIndex = Find(pswapData->SubBehaviorA, psubBehaviorRootTemplate, 0, CompareBehaviorGraphSwapDataToSubBehaviorRoot);
         SubgraphIdentifier identifier;
         SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
         if (uiIndex != ~0u) {
-            BehaviorGraphSwapData* pEntries = static_cast<BehaviorGraphSwapData*>(pSwapData->SubBehaviorA.data);
+            BehaviorGraphSwapData* pEntries = static_cast<BehaviorGraphSwapData*>(pswapData->SubBehaviorA.data);
             if (BSBehaviorGraphSwapUtils::ConvertFromSubGraphHandleToID(pEntries[uiIndex].handle, identifier) && panimationGraph) {
                 BSSubGraphActivationUpdate event = { identifier, false };
                 panimationGraph->SubGraphActivationUpdateEvent.Notify(event);
@@ -1745,9 +1745,9 @@ int SubGraphEventSymbolMap::getExternal(int aiInternalID) const
         iID = pProjectData->m_eventIdMap->getExternal(*rpID);
     const char* pName;
     hkbBehaviorGraphData* pdata = pBehaviorGraph->m_data;
-    hkbBehaviorGraphStringData* pStrings;
-    if (pdata && (pStrings = pdata->m_stringData) != 0 && iID < pStrings->m_eventNames_m_size)
-        pName = pStrings->GetEventName(iID);
+    hkbBehaviorGraphStringData* pstringData;
+    if (pdata && (pstringData = pdata->m_stringData) != 0 && iID < pstringData->m_eventNames_m_size)
+        pName = pstringData->GetEventName(iID);
     else
         pName = "";
     KeyString eventName(pName);
@@ -1854,9 +1854,9 @@ int SubGraphVariableSymbolMap::getExternal(int aiInternalID) const {
     const char* variableName;
     StringArrayHolder* pdata = strings->names;
     if (pdata) {
-        NameArray* array = pdata->array;
-        if (array && index < array->count)
-            variableName = (const char*)((uintptr_t)array->data[index] & ~(uintptr_t)1);
+        NameArray* pstringData = pdata->array;
+        if (pstringData && index < pstringData->count)
+            variableName = (const char*)((uintptr_t)pstringData->data[index] & ~(uintptr_t)1);
         else
             variableName = "";
     } else {
@@ -2047,12 +2047,12 @@ namespace
         VariableHashEntry* pEntry = m_pTable->Find(variableName);
         if (pEntry)
         {
-            int iSlot = pEntry->m_iValue;
-            if (iSlot >= 0)
+            int isubgraphExternalID = pEntry->m_iValue;
+            if (isubgraphExternalID >= 0)
             {
                 hkbSymbolIdMap* pInnerMap = m_pProvider->m_pInnerMap;
                 if (pInnerMap)
-                    return pInnerMap->getInternal(iSlot);
+                    return pInnerMap->getInternal(isubgraphExternalID);
             }
         }
         return -1;
@@ -2271,25 +2271,25 @@ void RelinkGlobalTransitions(const BShkbAnimationGraph& arAnimationGraphC,
     MemoryContextScope kScope(0x73);
     hkbBehaviorGraph* pcharacterRoot = arAnimationGraphC.CharacterInstance.m_behaviorGraph;
     if (pcharacterRoot) {
-        hkRefPtr<GlobalTransitionData> spData;
-        spData.setAndDontIncrementRefCount(new GlobalTransitionData());
+        hkRefPtr<GlobalTransitionData> spnewGlobalTransitionData;
+        spnewGlobalTransitionData.setAndDontIncrementRefCount(new GlobalTransitionData());
 
         BShkbHkxDB::ProjectDBData* pDBData = arAnimationGraphC.pProjectDBData;
-        void* pCache = pDBData ? pDBData->spGlobalTransitionData : 0;
-        if (pCache)
-            CopyCachedGlobalTransitionDataIntoCurrent(pCache, spData, 0, 0, true);
+        void* pspglobalTransitionData = pDBData ? pDBData->spGlobalTransitionData : 0;
+        if (pspglobalTransitionData)
+            CopyCachedGlobalTransitionDataIntoCurrent(pspglobalTransitionData, spnewGlobalTransitionData, 0, 0, true);
 
-        InitializeGlobalTransitionDataForSwapStates(spData, arStateA, aspStateMachineClone);
+        InitializeGlobalTransitionDataForSwapStates(spnewGlobalTransitionData, arStateA, aspStateMachineClone);
 
         pDBData = arAnimationGraphC.pProjectDBData;
         void* pTemplateSet = pDBData ? pDBData->kTemplateSet : 0;
         if (pTemplateSet)
-            AddStateMachineTemplateToMap(pTemplateSet, &spData->m_stateMachineTemplateToIndexMap);
+            AddStateMachineTemplateToMap(pTemplateSet, &spnewGlobalTransitionData->m_stateMachineTemplateToIndexMap);
 
-        for (uint32_t i = 0; i < arStateA.GetSize(); ++i) {
-            StateMachineTemplates* pTemplates = arStateA[i].pTemplates;
+        for (uint32_t ui = 0; ui < arStateA.GetSize(); ++ui) {
+            StateMachineTemplates* pTemplates = arStateA[ui].pTemplates;
             if (pTemplates && pTemplates->pTemplates)
-                AddStateMachineTemplateToMap(pTemplates->kTemplateSet, &spData->m_stateMachineTemplateToIndexMap);
+                AddStateMachineTemplateToMap(pTemplates->kTemplateSet, &spnewGlobalTransitionData->m_stateMachineTemplateToIndexMap);
         }
 
         if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS) {
@@ -2300,7 +2300,7 @@ void RelinkGlobalTransitions(const BShkbAnimationGraph& arAnimationGraphC,
                 BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy->Add(reinterpret_cast<const hkRefPtr<GlobalTransitionData>&>(pOld));
         }
 
-        pcharacterRoot->setGlobalTransitionData(spData);
+        pcharacterRoot->setGlobalTransitionData(spnewGlobalTransitionData);
     }
 }
 }   // namespace ns_RelinkGlobalTransitions
@@ -2573,24 +2573,24 @@ struct BehaviorGraphSwapData
 void SetupNewSharedData(const BShkbAnimationGraph& arAnimationGraph, BehaviorGraphSwapData& arSwapData)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x73), false, nullptr, 0);
-    for (uint32_t uiIndex = 0; arSwapData.pSharedData && arSwapData.pSharedData->pRootSubGraph &&
-                               uiIndex < arSwapData.pSharedData->LoadedSubBehaviorA.size;
-         ++uiIndex)
+    for (uint32_t ui = 0; arSwapData.pSharedData && arSwapData.pSharedData->pRootSubGraph &&
+                               ui < arSwapData.pSharedData->LoadedSubBehaviorA.size;
+         ++ui)
     {
         SymbolMapTuple tupleData;
-        if (arSwapData.pSharedData->LoadedSubBehaviorA[uiIndex].pSubGraph)
+        if (arSwapData.pSharedData->LoadedSubBehaviorA[ui].pSubGraph)
         {
-            const hkbBehaviorGraph* pSubGraph = arSwapData.pSharedData->LoadedSubBehaviorA[uiIndex].pSubGraph;
+            const hkbBehaviorGraph* pSubGraph = arSwapData.pSharedData->LoadedSubBehaviorA[ui].pSubGraph;
             tupleData.First = pSubGraph;
             tupleData.Second.spEventMap = hkRefNew<SubGraphEventSymbolMap>(new SubGraphEventSymbolMap(
                 arAnimationGraph, arSwapData.pSharedData->pRootSubGraph, arSwapData.pSharedData->mNameToEventID,
-                arSwapData.pSharedData->LoadedSubBehaviorA[uiIndex].pSubGraph));
+                arSwapData.pSharedData->LoadedSubBehaviorA[ui].pSubGraph));
             tupleData.Second.spVariableMap = hkRefNew<SubGraphVariableSymbolMap>(new SubGraphVariableSymbolMap(
                 arAnimationGraph, arSwapData.pSharedData->pRootSubGraph, arSwapData.pSharedData->mNameToVariableID,
-                arSwapData.pSharedData->LoadedSubBehaviorA[uiIndex].pSubGraph));
+                arSwapData.pSharedData->LoadedSubBehaviorA[ui].pSubGraph));
             tupleData.Second.spCharacterPropertyMap = hkRefNew<SubGraphCharacterPropertySymbolMap>(new SubGraphCharacterPropertySymbolMap(
                 arAnimationGraph, arSwapData.pSharedData->pRootSubGraph, arSwapData.pSharedData->mNameToCharacterPropertyID,
-                arSwapData.pSharedData->LoadedSubBehaviorA[uiIndex].pSubGraph));
+                arSwapData.pSharedData->LoadedSubBehaviorA[ui].pSubGraph));
             arSwapData.SymbolMapsA.Add(tupleData);
         }
     }
@@ -3032,10 +3032,10 @@ template <class F>
 void BSAnimationGraphManager::ForEachAnimationGraph(const F& arFunctorC) const
 {
     ScopedMemoryContext kContext(0x73);
-    BSAutoLock<BSSpinLock> kLock(slUpdateLock);
-    for (unsigned int i = 0; i < spGraphA.size(); ++i)
+    BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
+    for (unsigned int uigraph = 0; uigraph < spGraphA.size(); ++uigraph)
     {
-        const BSTSmartPointer<BShkbAnimationGraph>& rspGraph = spGraphA[i];
+        const BSTSmartPointer<BShkbAnimationGraph>& rspGraph = spGraphA[uigraph];
         if (rspGraph)
             arFunctorC(rspGraph);
     }
@@ -3456,7 +3456,7 @@ struct QueueWithOverflow {
 // src: PC_PDB_2019 0x1416fba60
 void QueueWithOverflow::Push(const TransitionPtr &aItem) {
     if (!BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr(&ItemQueue, aItem)) {
-        BSAutoLock<BSSpinLock> guard(OverflowLock);
+        BSAutoLock<BSSpinLock> autoLock(OverflowLock);
         TransitionPtr *slot = static_cast<TransitionPtr *>(BSTObjectArena_Reserve_hkRefPtr(&OverflowA));
         if (slot) {
             new (slot) TransitionPtr(aItem);

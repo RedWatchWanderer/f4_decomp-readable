@@ -263,34 +263,34 @@ public:
 template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFunc) {
   if (!strchr(aInOutText.c_str(), '<'))
     return;
-  unsigned size = aInOutText.length() + 1;
-  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
-  strcpy_s(copy, size, aInOutText.c_str());
+  unsigned uibuffsize = aInOutText.length() + 1;
+  char *pbuffer = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
+  strcpy_s(pbuffer, uibuffsize, aInOutText.c_str());
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
-  char *cursor = copy;
-  char *open = strchr(copy, '<');
+  char *cursor = pbuffer;
+  char *open = strchr(pbuffer, '<');
   while (open) {
-    char *close = strchr(open, '>');
-    if (close) {
-      *close = 0;
-      char *dot = strchr(open, '.');
-      if (dot && dot > close)
-        dot = 0;
-      char *eq = strchr(open, '=');
-      if (eq && eq > close)
-        eq = 0;
-      if (dot) {
-        *dot = 0;
-        ++dot;
+    char *ptagend = strchr(open, '>');
+    if (ptagend) {
+      *ptagend = 0;
+      char *psubtag = strchr(open, '.');
+      if (psubtag && psubtag > ptagend)
+        psubtag = 0;
+      char *plabel = strchr(open, '=');
+      if (plabel && plabel > ptagend)
+        plabel = 0;
+      if (psubtag) {
+        *psubtag = 0;
+        ++psubtag;
       }
-      if (eq)
-        *eq = 0;
+      if (plabel)
+        *plabel = 0;
       bool bforcecap = false;
-      if (dot) {
-        char *flag = strstr(dot, "Cap");
-        if (flag) {
+      if (psubtag) {
+        char *pcap = strstr(psubtag, "Cap");
+        if (pcap) {
           bforcecap = true;
-          *flag = 0;
+          *pcap = 0;
         }
       }
       const unsigned char *text = (const unsigned char *)arReplaceFunc(open + 1);
@@ -302,7 +302,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
       aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((const char *)text);
       if (bforcecap && *text && !isupper(*text))
         aInOutText.SetAt(pos, (char)toupper(*text));
-      cursor = close + 1;
+      cursor = ptagend + 1;
     } else {
       *open = 0;
       aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
@@ -312,7 +312,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     open = strchr(cursor, '<');
   }
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
-  GetMemoryManager().GetThreadScrapHeap()->Deallocate(copy);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pbuffer);
 }
 
 template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, DescriptionReplaceTagsFunc &);

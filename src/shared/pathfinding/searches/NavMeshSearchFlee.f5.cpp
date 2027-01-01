@@ -264,12 +264,12 @@ public:
 // src: PC_PDB_2019 0x1407895d0
 bool NavMeshSearchFlee::GetNodeConnections(const Node *apNode,
                                            Connections &aRetNodes) {
-  NiPoint3 from = apNode->NodeData.Location;
+  NiPoint3 aNodeCenter = apNode->NodeData.Location;
   NiPoint3 avoidDir = NiPoint3_ZERO;
-  BSPathingAvoidNodeArray *pAvoid =
+  BSPathingAvoidNodeArray *pavoidNodes =
       spCurrentRequest->Restrictions.spAvoidNodeArray;
-  if (pAvoid) {
-    avoidDir = AvoidNodeCenter - from;
+  if (pavoidNodes) {
+    avoidDir = AvoidNodeCenter - aNodeCenter;
     avoidDir.Unitize();
   }
   // The search resets a nonfinite cost through its const input node.
@@ -304,12 +304,12 @@ bool NavMeshSearchFlee::GetNodeConnections(const Node *apNode,
       continue;
     NiPoint3 nodeCenter;
     potherMesh->GetCenter(usotherTri, nodeCenter);
-    NiPoint3 delta = nodeCenter - from;
-    float cost = sqrtf(delta.x * delta.x + delta.y * delta.y) + apNode->fCost;
-    if (pAvoid) {
+    NiPoint3 delta = nodeCenter - aNodeCenter;
+    float fcost = sqrtf(delta.x * delta.x + delta.y * delta.y) + apNode->fCost;
+    if (pavoidNodes) {
       const BSPathingAvoidNodeArray *avoid =
           spCurrentRequest->Restrictions.spAvoidNodeArray;
-      cost += avoid->GetCostForPoint(nodeCenter);
+      fcost += avoid->GetCostForPoint(nodeCenter);
       delta.Unitize();
       delta.x *= avoidDir.x;
       delta.y *= avoidDir.y;
@@ -317,15 +317,15 @@ bool NavMeshSearchFlee::GetNodeConnections(const Node *apNode,
       float ftowardThreat = delta.y + delta.x + delta.z;
       if (ftowardThreat < 0.0f)
         ftowardThreat = 0.0f;
-      cost += ftowardThreat * 1000000.0f;
+      fcost += ftowardThreat * 1000000.0f;
     }
     if (bFavorGoingTowardsGoal) {
       float dx = nodeCenter.x - GoalLocation.x;
       float dy = nodeCenter.y - GoalLocation.y;
-      cost += sqrtf(dx * dx + dy * dy) * 10.0f;
+      fcost += sqrtf(dx * dx + dy * dy) * 10.0f;
     }
     Node *pnode;
-    switch (GetOrCreateAStarNode(key, cost, pnode)) {
+    switch (GetOrCreateAStarNode(key, fcost, pnode)) {
     case Created:
       SetNodeData(pnode, potherMesh, usotherTri);
     case ASTAR_MUST_SET_LINKDATA:

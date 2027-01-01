@@ -295,29 +295,29 @@ void BGSSceneActionPackage::StartAction(BGSScene *apParentScene) {
   NiPointer<TESObjectREFR> spref(apParentScene->pParentQuest->GetAliasedRef(iActorID));
   TESObjectREFR *ref = spref.m_pObject;
   if (ref) {
-    Actor *actor = ref->AsActor();
-    if (ref->IsDead(true) || ref->TestFormFlag(11) || ref->TestFormFlag(5) || !actor ||
-        (actor->stateFlags & 0x1e0000) == 0x80000 ||
-        IsParalyzed(actor))
+    Actor *pactor = ref->AsActor();
+    if (ref->IsDead(true) || ref->TestFormFlag(11) || ref->TestFormFlag(5) || !pactor ||
+        (pactor->stateFlags & 0x1e0000) == 0x80000 ||
+        IsParalyzed(pactor))
       EndAction(apParentScene);
     else {
-      TESPackage *oldPackage = Actor_GetCurrentPackage(actor);
-      CalculateCurrentScenePackage(apParentScene, actor);
-      TESPackage *newPackage = Actor_GetCurrentPackage(actor);
+      TESPackage *pprior = Actor_GetCurrentPackage(pactor);
+      CalculateCurrentScenePackage(apParentScene, pactor);
+      TESPackage *pcurrent = Actor_GetCurrentPackage(pactor);
       if (TestFlag(7))
-        actor->uiMoreFlags |= 0x10;
+        pactor->uiMoreFlags |= 0x10;
       else
-        actor->uiMoreFlags &= ~0x10;
-      if (actor->IsDead(true) || actor->TestFormFlag(11) || actor->TestFormFlag(5) || !actor->pCurrentProcess)
+        pactor->uiMoreFlags &= ~0x10;
+      if (pactor->IsDead(true) || pactor->TestFormFlag(11) || pactor->TestFormFlag(5) || !pactor->pCurrentProcess)
         EndAction(apParentScene);
-      else if (actor == TESObjectREFR_pPlayerRefr) {
-        if (newPackage && oldPackage != newPackage)
-          AIProcess_ClearScriptHeadTrackTarget(actor->pCurrentProcess, actor);
+      else if (pactor == TESObjectREFR_pPlayerRefr) {
+        if (pcurrent && pprior != pcurrent)
+          AIProcess_ClearScriptHeadTrackTarget(pactor->pCurrentProcess, pactor);
       } else {
         if (apParentScene->AllowsTemplateCamera())
-          Actor_EndInterruptPackage(actor, false);
-        if (!actor->bEvaluateLocked)
-          Actor_EvaluatePackage(actor, false, false);
+          Actor_EndInterruptPackage(pactor, false);
+        if (!pactor->bEvaluateLocked)
+          Actor_EvaluatePackage(pactor, false, false);
       }
     }
   } else

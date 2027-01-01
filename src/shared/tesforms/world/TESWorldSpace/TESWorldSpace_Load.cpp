@@ -139,9 +139,9 @@ bool TESWorldSpace::Load(TESFile *apFile)
         CreateOffsetData(apFile)->iFileOffset = apFile->m_fileoffset;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
-    int iChunk = TESFile_GetTESChunk(apFile);
-    while (iChunk) {
-        switch (iChunk) {
+    int chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 0x334d414e: {
             unsigned int uitempint = 0;
             TESFile_GetChunkData_uint(apFile, &uitempint, 4);
@@ -324,11 +324,11 @@ bool TESWorldSpace::Load(TESFile *apFile)
             unsigned int uiSize = apFile->m_actualChunkSize;
             if (uiSize) {
                 unsigned int uiCount = uiSize / 4;
-                OFFSET_DATA *pData = CreateOffsetData(apFile);
-                if (pData->pCellFileOffsets)
-                    delete[] pData->pCellFileOffsets;
-                pData->pCellFileOffsets = new unsigned int[uiCount];
-                TESFile_GetChunkData_uint(apFile, pData->pCellFileOffsets, uiCount * 4);
+                OFFSET_DATA *poffsetData = CreateOffsetData(apFile);
+                if (poffsetData->pCellFileOffsets)
+                    delete[] poffsetData->pCellFileOffsets;
+                poffsetData->pCellFileOffsets = new unsigned int[uiCount];
+                TESFile_GetChunkData_uint(apFile, poffsetData->pCellFileOffsets, uiCount * 4);
             }
             break;
         }
@@ -336,11 +336,11 @@ bool TESWorldSpace::Load(TESFile *apFile)
             unsigned int uiSize = apFile->m_actualChunkSize;
             if (uiSize) {
                 unsigned int uiCount = uiSize / 4;
-                OFFSET_DATA *pData = CreateOffsetData(apFile);
-                if (pData->pCellFileSizes)
-                    delete[] pData->pCellFileSizes;
-                pData->pCellFileSizes = new unsigned int[uiCount];
-                TESFile_GetChunkData_uint(apFile, pData->pCellFileSizes, uiCount * 4);
+                OFFSET_DATA *poffsetData = CreateOffsetData(apFile);
+                if (poffsetData->pCellFileSizes)
+                    delete[] poffsetData->pCellFileSizes;
+                poffsetData->pCellFileSizes = new unsigned int[uiCount];
+                TESFile_GetChunkData_uint(apFile, poffsetData->pCellFileSizes, uiCount * 4);
             }
             break;
         }
@@ -365,7 +365,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        iChunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     if (CellMap.table.uiSize - CellMap.table.uiFree == 0 && !(cFlags & 1)) {
         CellMap.~WorldCellMap();

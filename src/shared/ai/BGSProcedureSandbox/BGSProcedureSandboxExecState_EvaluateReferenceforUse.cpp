@@ -473,7 +473,7 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
     Actor* pactor = pdata->pActor;
     TESQuest* pquest = pdata->pQuest;
     BGSProcedureSandboxExecState* pstate = pdata->pState;
-    const IAIWorldLocation* pfilter = pdata->pFilter;
+    const IAIWorldLocation* ploc = pdata->pFilter;
     const PackageTarget* pallowedTargets = pdata->pAllowedTargets;
     ENUM_FORM_ID eformType = GetFormType(GetBaseObject(apRef));
     if (!pstate || !pactor->data.pObjectReference)
@@ -494,8 +494,8 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
             return false;
     }
     bool ballowed = true;
-    if (pfilter) {
-        ballowed = pfilter->IsRefAtLocation(apRef);
+    if (ploc) {
+        ballowed = ploc->IsRefAtLocation(apRef);
         if (!ballowed)
             return false;
     }

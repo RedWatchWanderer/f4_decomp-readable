@@ -1380,9 +1380,9 @@ void ActiveEffect::SaveActiveEffect(BGSSaveFormBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->SaveData(&ceffectIndex, sizeof(ceffectIndex), 0);
     apSaveGameBuffer->SaveVariableSizedValue(pEffect->pEffectSetting->QEffectArchetype());
     unsigned int isizePosition = apSaveGameBuffer->StartVariableSizedValue();
-    unsigned int dataStart = apSaveGameBuffer->GetBufferPosition();
+    unsigned int iposition1 = apSaveGameBuffer->GetBufferPosition();
     SaveGame(apSaveGameBuffer);
-    apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetBufferPosition() - dataStart, isizePosition);
+    apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetBufferPosition() - iposition1, isizePosition);
 }
 }   // namespace ns_ActiveEffect_SaveActiveEffect
 
@@ -1435,24 +1435,24 @@ extern void SaveGameWarning_char(const char* format,...);
 ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer) {
     unsigned formID = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, formID);
-    MagicItem* spell = dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(formID));
+    MagicItem* pspell = dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(formID));
     unsigned char ceffectIndex = 0;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ceffectIndex, 1, 1);
     unsigned effectArchetypeID = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    EffectItem* effect = spell ? spell->GetEffectItemByIndex(ceffectIndex) : 0;
+    EffectItem* effect = pspell ? pspell->GetEffectItemByIndex(ceffectIndex) : 0;
     int archetype = effect ? effect->pEffectSetting->data_eArchetype : -1;
-    unsigned size = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    unsigned start = apLoadGameBuffer->currentOffset;
-    ActiveEffect* result = 0;
+    unsigned uisaveGameSubBufferSize = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    unsigned uisaveGameBufferPosition = apLoadGameBuffer->currentOffset;
+    ActiveEffect* pactiveEffect = 0;
     if (static_cast<unsigned>(archetype) == effectArchetypeID) {
-        result = ActiveEffectFactory_Activate(0, MagicSystem::CASTING_SOURCE_COUNT, spell, effect, 0, false);
-        result->methods->LoadGame(result, apLoadGameBuffer);
+        pactiveEffect = ActiveEffectFactory_Activate(0, MagicSystem::CASTING_SOURCE_COUNT, pspell, effect, 0, false);
+        pactiveEffect->methods->LoadGame(pactiveEffect, apLoadGameBuffer);
     }
-    if (apLoadGameBuffer->currentOffset < start + size)
-        apLoadGameBuffer->currentOffset = start + size;
-    if (!result)
+    if (apLoadGameBuffer->currentOffset < uisaveGameBufferPosition + uisaveGameSubBufferSize)
+        apLoadGameBuffer->currentOffset = uisaveGameBufferPosition + uisaveGameSubBufferSize;
+    if (!pactiveEffect)
         SaveGameWarning_char("Could not load active effect with effect index %u, and archetype ID %u", ceffectIndex, effectArchetypeID);
-    return result;
+    return pactiveEffect;
 }
 }   // namespace ns_ActiveEffect_LoadActiveEffect
 
@@ -1910,17 +1910,17 @@ protected:
 
 // src: PC_PDB_2019 0x140c50830
 void ActiveEffect::StartSound() {
-    BGSSoundDescriptorForm *sound = EffectSetting_GetSound(GetBaseObject(), MagicSystem::ESSID_HIT);
-    if (sound && pTarget && pSpell->table->GetSpellType(pSpell) != 4) {
+    BGSSoundDescriptorForm *psoundForm = EffectSetting_GetSound(GetBaseObject(), MagicSystem::ESSID_HIT);
+    if (psoundForm && pTarget && pSpell->table->GetSpellType(pSpell) != 4) {
         BSSoundHandle soundHandle;
         Actor *ptargetActor = MagicTarget_GetTargetAsActor(pTarget);
         bool persistent = (GetBaseObject()->data_iFlags & 0x1000) != 0;
         if (ptargetActor) {
-            soundHandle = ptargetActor->PlayASound(*sound, true);
+            soundHandle = ptargetActor->PlayASound(*psoundForm, true);
         } else if (TESObjectREFR *ptargetObject = pTarget->table->GetTargetStatsObject(pTarget)) {
             const NiPoint3 &position = ptargetObject->data.Location;
             float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), position);
-            BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHandle, sound->descriptor, fdistance, 0x10, 0);
+            BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHandle, psoundForm->descriptor, fdistance, 0x10, 0);
             BSSoundHandle_SetPosition(&soundHandle, position);
             BSSoundHandle_Play(&soundHandle);
         }
@@ -2645,13 +2645,13 @@ void ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>(BSString& aInOutText, Acti
     if (!strchr(aInOutText.QString(), '<'))
         return;
 
-    unsigned int uiBufferSize = static_cast<unsigned int>(aInOutText.QByteLengthWithNull());
-    char* pBuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiBufferSize, 8));
-    strcpy_s(pBuffer, uiBufferSize, aInOutText.QString());
+    unsigned int uibuffsize = static_cast<unsigned int>(aInOutText.QByteLengthWithNull());
+    char* pbuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibuffsize, 8));
+    strcpy_s(pbuffer, uibuffsize, aInOutText.QString());
     aInOutText.Set("", 0);
 
-    char* pText = pBuffer;
-    char* pTagStart = strchr(pBuffer, '<');
+    char* ptext = pbuffer;
+    char* pTagStart = strchr(pbuffer, '<');
     while (pTagStart)
     {
         bool bReplaced = false;
@@ -2659,62 +2659,62 @@ void ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>(BSString& aInOutText, Acti
         if (pTagEnd)
         {
             *pTagEnd = 0;
-            char* pMember = strchr(pTagStart, '.');
-            if (pMember && pMember > pTagEnd)
-                pMember = NULL;
-            char* pLabel = strchr(pTagStart, '=');
-            if (pLabel && pLabel > pTagEnd)
-                pLabel = NULL;
-            if (pMember)
-                *pMember++ = 0;
-            if (pLabel)
-                *pLabel++ = 0;
+            char* psubtag = strchr(pTagStart, '.');
+            if (psubtag && psubtag > pTagEnd)
+                psubtag = NULL;
+            char* plabel = strchr(pTagStart, '=');
+            if (plabel && plabel > pTagEnd)
+                plabel = NULL;
+            if (psubtag)
+                *psubtag++ = 0;
+            if (plabel)
+                *plabel++ = 0;
 
-            bool bCapitalize = false;
-            if (pMember)
+            bool bforcecap = false;
+            if (psubtag)
             {
-                char* pCap = strstr(pMember, "Cap");
-                if (pCap)
+                char* pcap = strstr(psubtag, "Cap");
+                if (pcap)
                 {
-                    bCapitalize = true;
-                    *pCap = 0;
+                    bforcecap = true;
+                    *pcap = 0;
                 }
             }
 
-            const char* pswaptext = arReplaceFunc(pTagStart + 1, pMember, pLabel);
+            const char* pswaptext = arReplaceFunc(pTagStart + 1, psubtag, plabel);
             if (pswaptext)
             {
                 *pTagStart = 0;
-                aInOutText += pText;
+                aInOutText += ptext;
                 unsigned int uiStart = 0;
-                if (bCapitalize)
+                if (bforcecap)
                     uiStart = static_cast<unsigned int>(aInOutText.QLength());
                 aInOutText += pswaptext;
-                if (bCapitalize && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
+                if (bforcecap && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
                     aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
-                pText = pTagEnd + 1;
+                ptext = pTagEnd + 1;
                 bReplaced = true;
             }
             else
             {
                 *pTagEnd = '>';
-                if (pMember)
-                    pMember[-1] = '.';
-                if (pLabel)
-                    pLabel[-1] = '=';
+                if (psubtag)
+                    psubtag[-1] = '.';
+                if (plabel)
+                    plabel[-1] = '=';
             }
         }
         if (!bReplaced)
         {
             *pTagStart = 0;
-            aInOutText += pText;
+            aInOutText += ptext;
             aInOutText += "<";
-            pText = pTagStart + 1;
+            ptext = pTagStart + 1;
         }
-        pTagStart = strchr(pText, '<');
+        pTagStart = strchr(ptext, '<');
     }
-    aInOutText += pText;
-    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
+    aInOutText += ptext;
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
 }
 }   // namespace ns_ReplaceTagsWithText_ActiveEffectReplaceTagsFunc
 
@@ -3328,13 +3328,13 @@ unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Obje
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 2);
-	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 2);
+	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (ploc)
 	{
 	ploc->u0 = (unsigned short)amValue->u0;
 	}
-	return r0;
+	return iindex;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect
 

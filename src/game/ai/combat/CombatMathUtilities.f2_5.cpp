@@ -440,21 +440,21 @@ bool UpdateClosestPoint(BSTSmallArray<NiPoint3, 4> &arSimplex, NiPoint3 &arClose
     // Q14: squared distance of the best face found so far, its index, and static const FLT_MAX (matches the reload after MoveItems)
     unsigned int uiBestFace = 0;
     static const float fMax = 3.402823466e+38f;
-    float fBestDistance = fMax;
+    float fclosestDistanceSquared = fMax;
     for (unsigned int i = 0; i < 4; ++i) {
       if (NiPoint3::ZERO.Dot(planeArray[i].Normal) >= planeArray[i].fPosition) {
         CalculateClosestPoint(Triangle(arSimplex[uivertexArray[i][0]], arSimplex[uivertexArray[i][1]], arSimplex[uivertexArray[i][2]]), NiPoint3::ZERO, closestPoint);
         float fDistance = closestPoint.Dot(closestPoint); // Q14: squared distance of this face's closest point
-        if (fDistance < fBestDistance) {
+        if (fDistance < fclosestDistanceSquared) {
           arClosestPoint = closestPoint;
           uiBestFace = i;
-          fBestDistance = fDistance;
+          fclosestDistanceSquared = fDistance;
         }
       }
     }
 
     arSimplex.RemoveAt(uivertexArray[uiBestFace][3]);
-    if (fBestDistance >= fMax)
+    if (fclosestDistanceSquared >= fMax)
       return true;
     return false;
   } else if (arSimplex.size == 3) {

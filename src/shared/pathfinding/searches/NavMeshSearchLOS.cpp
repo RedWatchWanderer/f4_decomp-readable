@@ -323,13 +323,13 @@ void Unknown_Search::AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNa
         arReturnLinkArray.Clear();
         arReturnArray.Reserve(32);
         arReturnLinkArray.Reserve(32);
-        const AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* node = apFinalNode;
-        while (node->pParentAStarNode) {
-            arReturnArray.Push(node->NodeData);
-            arReturnLinkArray.Push(node->ParentLink);
-            node = node->pParentAStarNode;
+        const AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle* pcurrent = apFinalNode;
+        while (pcurrent->pParentAStarNode) {
+            arReturnArray.Push(pcurrent->NodeData);
+            arReturnLinkArray.Push(pcurrent->ParentLink);
+            pcurrent = pcurrent->pParentAStarNode;
         }
-        BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(&arReturnArray, node->NodeData);
+        BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(&arReturnArray, pcurrent->NodeData);
         Reverse_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(arReturnArray);
         Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(arReturnLinkArray);
     }
@@ -552,17 +552,17 @@ struct BSTSmartPointer_PathingRequestLOS {
 BSTSmartPointer_PathingRequestLOS* BSTSmartPointer_PathingRequestLOS::BSTSmartPointer_operator_assign_PathingRequestLOS(const BSTSmartPointer_PathingRequestLOS& aRhs)
 {
     PathingRequestLOS* newObject = aRhs.pPtr;
-    PathingRequestLOS* oldObject = pPtr;
-    if (newObject != oldObject)
+    PathingRequestLOS* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -647,9 +647,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
+	unsigned int v1 = (unsigned int)iindex;
+	if ((unsigned int)iindex != 0xffffffff)
 	{
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
@@ -866,9 +866,9 @@ public:
 
 char BSPathingLOSMap::GetAt(unsigned int aNavMeshID, unsigned short ausTriangle) const
 {
-    unsigned int uiOffset;
-    if (NavMeshToOffsetMap.GetValue(aNavMeshID, uiOffset) && uiOffset + ausTriangle < iTotalTriangleCount)
-        return pTriangleScores[uiOffset + ausTriangle];
+    unsigned int ioffset;
+    if (NavMeshToOffsetMap.GetValue(aNavMeshID, ioffset) && ioffset + ausTriangle < iTotalTriangleCount)
+        return pTriangleScores[ioffset + ausTriangle];
     return 0x7F;
 }
 }   // namespace ns_BSPathingLOSMap_GetAt

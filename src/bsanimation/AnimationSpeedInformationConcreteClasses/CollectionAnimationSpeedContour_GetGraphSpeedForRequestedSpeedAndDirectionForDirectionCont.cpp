@@ -174,7 +174,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 {
     using namespace AnimationSpeedInformationTypes;
     float fBestError = FLT_MAX;
-    unsigned int uiBestIndex = 0xFFFFFFFF;
+    unsigned int uimatchingBin = 0xFFFFFFFF;
     unsigned int uiWrapIndex = 0xFFFFFFFF;
     float fDelta = FLT_MAX;
     bool bExactMatch = false;
@@ -192,17 +192,17 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
             if (pContour->DirectionMaxA.size == 1 && pContour->DirectionMinA.size == 1 && fabsf(fWrapped) <= fDirectionAngleDifferenceToUseBinForSC)
             {
                 bExactMatch = true;
-                uiBestIndex = i;
+                uimatchingBin = i;
             }
             else
             {
                 float fDirection = afDirectionC;
                 if (fFirst > 0.0f)
                     WrapIntoRange(fDirection, 0.0f, TWOPI_AnimationSpeedInformationConcreteClasses);
-                float fOffset = fDirection - fFirst;
+                float ffirstDirectionDiff = fDirection - fFirst;
                 float fSpan = LastMinDirection(ContourA[i].pPtr) - fFirst;
                 WrapIntoRange(fSpan, 0.0f, TWOPI_AnimationSpeedInformationConcreteClasses);
-                if (fOffset > 0.0f && fOffset < fSpan)
+                if (ffirstDirectionDiff > 0.0f && ffirstDirectionDiff < fSpan)
                 {
                     float fmatchScore = fSpan * 0.5f + fFirst - afDirectionC;
                     WrapIntoRange(fmatchScore, -NI_PI, NI_PI);
@@ -210,12 +210,12 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
                     if (fError < fBestError)
                     {
                         fBestError = fError;
-                        uiBestIndex = i;
+                        uimatchingBin = i;
                     }
                 }
             }
 
-            if (uiBestIndex == 0xFFFFFFFF)
+            if (uimatchingBin == 0xFFFFFFFF)
             {
                 if (fDelta < 0.0f && (fPreviousDelta > 0.0f || fPreviousDelta == -FLT_MAX))
                     uiWrapIndex = i;
@@ -228,9 +228,9 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
         uiWrapIndex = 0;
 
     GraphSpeedInputResponse eResponse = GraphSpeedInputResponseNone;
-    if (uiBestIndex != 0xFFFFFFFF)
+    if (uimatchingBin != 0xFFFFFFFF)
     {
-        eResponse = ContourA[uiBestIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
+        eResponse = ContourA[uimatchingBin]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
     }
     else if (uiWrapIndex != 0xFFFFFFFF)
     {
@@ -256,22 +256,22 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
                     else
                     {
                         float fLowerDirection = LastMaxDirection(ContourA[uiLowerIndex].pPtr);
-                        float fUpperDirection = pUpper->DirectionMinA[0].First;
-                        bool bUseLower = AreDirectionsCloseEnoughToUseAsBin(afDirectionC, fLowerDirection);
-                        bool buseUpperBinC = AreDirectionsCloseEnoughToUseAsBin(afDirectionC, fUpperDirection);
+                        float fupperDirectionC = pUpper->DirectionMinA[0].First;
+                        bool buseLowerBinC = AreDirectionsCloseEnoughToUseAsBin(afDirectionC, fLowerDirection);
+                        bool buseUpperBinC = AreDirectionsCloseEnoughToUseAsBin(afDirectionC, fupperDirectionC);
                         GraphSpeedInput lowerInput;
                         GraphSpeedInput upperInput;
-                        GraphSpeedInputResponse eLower = bUseLower ? ContourA[uiLowerIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fLowerDirection, arLastStateAdjustementMadeAC, lowerInput, arStateAdjustementToMakeA) : GraphSpeedInputResponseNone;
-                        GraphSpeedInputResponse eupperResult = buseUpperBinC ? ContourA[uiWrapIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fUpperDirection, arLastStateAdjustementMadeAC, upperInput, arStateAdjustementToMakeA) : GraphSpeedInputResponseNone;
-                        if (eLower != GraphSpeedInputResponseNone && eupperResult != GraphSpeedInputResponseNone)
+                        GraphSpeedInputResponse elowerResult = buseLowerBinC ? ContourA[uiLowerIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fLowerDirection, arLastStateAdjustementMadeAC, lowerInput, arStateAdjustementToMakeA) : GraphSpeedInputResponseNone;
+                        GraphSpeedInputResponse eupperResult = buseUpperBinC ? ContourA[uiWrapIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fupperDirectionC, arLastStateAdjustementMadeAC, upperInput, arStateAdjustementToMakeA) : GraphSpeedInputResponseNone;
+                        if (elowerResult != GraphSpeedInputResponseNone && eupperResult != GraphSpeedInputResponseNone)
                         {
-                            float fSpan = fUpperDirection - fLowerDirection;
-                            WrapIntoRange(fSpan, 0.0f, TWOPI_AnimationSpeedInformationConcreteClasses);
-                            float fRatio = fSpan > FLT_EPSILON ? (afDirectionC - fLowerDirection) / fSpan : 0.0f;
-                            arGraphSpeedInput = GraphSpeedInput((1.0f - fRatio) * lowerInput.fGraphSpeedInput + upperInput.fGraphSpeedInput * fRatio);
+                            float fdirectionDist = fupperDirectionC - fLowerDirection;
+                            WrapIntoRange(fdirectionDist, 0.0f, TWOPI_AnimationSpeedInformationConcreteClasses);
+                            float fpercentOfUpperC = fdirectionDist > FLT_EPSILON ? (afDirectionC - fLowerDirection) / fdirectionDist : 0.0f;
+                            arGraphSpeedInput = GraphSpeedInput((1.0f - fpercentOfUpperC) * lowerInput.fGraphSpeedInput + upperInput.fGraphSpeedInput * fpercentOfUpperC);
                             eResponse = GraphSpeedInputResponseInterpolated;
                         }
-                        else if (bUseLower && eLower != GraphSpeedInputResponseNone)
+                        else if (buseLowerBinC && elowerResult != GraphSpeedInputResponseNone)
                         {
                             arGraphSpeedInput.fGraphSpeedInput = lowerInput.fGraphSpeedInput;
                             eResponse = GraphSpeedInputResponseInterpolated;

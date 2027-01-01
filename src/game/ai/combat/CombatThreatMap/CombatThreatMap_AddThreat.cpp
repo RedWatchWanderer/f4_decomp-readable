@@ -301,7 +301,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
 {
     unsigned int uiClassType = CombatThreatProjectile::GetClassType();
     float fConeAngle = 0.0f;
-    TESObjectREFR* pSource = apProjectile;
+    TESObjectREFR* pthreatRef = apProjectile;
     float fRange = 0.0f;
     float fspeed;
     if (apProjectile->uiFlags & 1)
@@ -316,54 +316,54 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
         // Q14: the shooter read through spshooter's conversion at each use and the actor test as one select (a local copy of the pointer
         // or an if/else lets VS2012 thread the null paths), and fRange read after the auto-aim limit, as the game orders them.
         Actor* pShooter = spshooter ? (spshooter->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spshooter)) : 0) : 0;
-        pSource = pShooter ? static_cast<TESObjectREFR*>(spshooter) : 0;
-        float fMaxRange = (pSource && pSource == TESObjectREFR_pPlayerRefr) ? pPlayer_2->GetAutoAimDistance() : real_7f7fffff;
+        pthreatRef = pShooter ? static_cast<TESObjectREFR*>(spshooter) : 0;
+        float fMaxRange = (pthreatRef && pthreatRef == TESObjectREFR_pPlayerRefr) ? pPlayer_2->GetAutoAimDistance() : real_7f7fffff;
         fRange = apProjectile->fRange;
         if (fRange >= fMaxRange)
             fRange = fMaxRange;
         uiClassType = CombatThreatLOF::GetClassType();
     }
 
-    if (!pSource)
+    if (!pthreatRef)
         return;
 
-    float fRadius = apProjectile->GetProjectileBase()->fCollisionRadius;
-    float fDamage = apProjectile->GetTotalDamage();
-    float fDuration = real_7f7fffff;
+    float fradius = apProjectile->GetProjectileBase()->fCollisionRadius;
+    float fdamage = apProjectile->GetTotalDamage();
+    float fendTime = real_7f7fffff;
     float fDangerTime = 0.0f;
     BGSProjectile* pBase = apProjectile->GetProjectileBase();
     BGSExplosion* pexplosion = pBase->Data.pExplosionType;
     bool bExplodes = (pBase->Data.iFlags >> 1) & 1;
     if (bExplodes && pexplosion)
     {
-        fDamage += pexplosion->fDamage;
+        fdamage += pexplosion->fDamage;
         if (pBase->HasAltTrigger() && pBase->Data.fExplosionProximity > 0.0f)
         {
-            fDuration = fCombatThreatMineEndTime_uValue_str;
-            fRadius = pBase->Data.fExplosionProximity * ((apProjectile->pParentCell->sCellFlags & 1) ? 1.0f : fMineExteriorRadiusMult_uValue_str);
+            fendTime = fCombatThreatMineEndTime_uValue_str;
+            fradius = pBase->Data.fExplosionProximity * ((apProjectile->pParentCell->sCellFlags & 1) ? 1.0f : fMineExteriorRadiusMult_uValue_str);
             uiClassType = CombatThreatExplosion_GetClassType();
         }
         else if (pBase->HasAltTrigger() && 0.0f < pBase->Data.fExplosionTimer)
         {
-            fDuration = apProjectile->fExplosionTimer;
+            fendTime = apProjectile->fExplosionTimer;
             fDangerTime = fCombatThreatGrenadeStartTime_uValue_str;
-            float fLeft = fDuration - fDangerTime;
+            float fLeft = fendTime - fDangerTime;
             if (!(fLeft > 0.0f))
                 fLeft = 0.0f;
             if (!(fDangerTime < fLeft))
                 fDangerTime = fLeft;
-            fRadius = CalculateExplosionThreatRadius(pexplosion);
+            fradius = CalculateExplosionThreatRadius(pexplosion);
             uiClassType = CombatThreatExplosion_GetClassType();
         }
     }
 
-    if (fRadius >= 0.0f)
+    if (fradius >= 0.0f)
     {
         if (apProjectile->pSpell)
         {
             HealthDamageFunctor functor;
             apProjectile->pSpell->Traverse(functor);
-            fDamage += functor.kResult.fValue;
+            fdamage += functor.kResult.fValue;
         }
         if (apProjectile->IsFlameProjectile())
         {
@@ -376,18 +376,18 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
             pBase = apProjectile->GetProjectileBase();
             fConeAngle = DEG_1_CombatThreatMap * pBase->fConeSpread;
         }
-        if (fDuration == FLT_MAX)
-            fDuration = fCombatThreatProjectileMaxDistance_uValue_str / fspeed;
+        if (fendTime == FLT_MAX)
+            fendTime = fCombatThreatProjectileMaxDistance_uValue_str / fspeed;
 
         float fPadRadius = fCombatThreatBufferRadius_uValue_str;
         float fGravity = apProjectile->GetGravity();
         CombatThreatData threatData;
         threatData.uiThreatType = uiClassType;
-        threatData.pThreat = pSource;
-        threatData.fDamage = fDamage;
-        threatData.fRadius = fPadRadius + fRadius;
+        threatData.pThreat = pthreatRef;
+        threatData.fDamage = fdamage;
+        threatData.fRadius = fPadRadius + fradius;
         threatData.fStartTime = fDangerTime;
-        threatData.fEndTime = fDuration;
+        threatData.fEndTime = fendTime;
         threatData.fLength = fRange;
         threatData.fHeight = 0.0f;
         threatData.fAngle = fConeAngle;

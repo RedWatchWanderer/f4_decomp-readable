@@ -115,14 +115,14 @@ MissileProjectile::MissileProjectile(const ProjectileLaunchData &arLaunchData)
           : IR_NONE;
   if (!arLaunchData.pHomingTarget && arLaunchData.pShooter &&
       Projectile_GetProjectileBase(this)->GetFlag(13)) {
-    Actor *actor = arLaunchData.pShooter->cFormType == ACHR_ID
+    Actor *pshooter = arLaunchData.pShooter->cFormType == ACHR_ID
                        ? static_cast<Actor *>(arLaunchData.pShooter)
                        : 0;
     ObjectRefHandle target;
     if (arLaunchData.pShooter == TESObjectREFR_pPlayerRefr)
       target = pPlayer_2->hTarget;
-    else if (actor && Actor_IsInActiveCombat(actor))
-      target = actor->hCurrentCombatTarget;
+    else if (pshooter && Actor_IsInActiveCombat(pshooter))
+      target = pshooter->hCurrentCombatTarget;
     else
       return;
     hDesiredTarget = target;

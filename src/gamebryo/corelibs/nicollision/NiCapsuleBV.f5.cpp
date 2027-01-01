@@ -146,11 +146,11 @@ bool NiCapsuleBV::CapsuleTriFindIntersect(float fTime, const NiBoundingVolume& k
     if (fF0 <= 0.0f)
     {
         fIntrTime = 0.0f;
-        NiPoint3 kTerm1 = kData.m_kTri.m_kEdge1;
-        kTerm1 *= kData.m_fT1;
+        NiPoint3 scratch = kData.m_kTri.m_kEdge1;
+        scratch *= kData.m_fT1;
         kIntrPt = kData.m_kTri.m_kEdge0;
         kIntrPt *= kData.m_fT0;
-        kIntrPt += kTerm1;
+        kIntrPt += scratch;
         kIntrPt += kData.m_kTri.m_kOrigin;
 
         if (bCalcNormals)

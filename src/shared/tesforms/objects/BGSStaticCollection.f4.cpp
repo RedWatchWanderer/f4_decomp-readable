@@ -231,11 +231,11 @@ void BGSStaticCollection::InitItemImpl()
     BSsprintf_char_uint64(cid, 0x104, "SCOL\\%s\\CM%08X.NIF", pFileName, uiFormID & uiMask);
     modelSwap.SetModel(cid);
     if (pDataMap) {
-        DataMap* pOld = pDataMap;
+        DataMap* pinitmap = pDataMap;
         pDataMap = new DataMap;
         CopyDataFunctor func = { this };
-        pOld->table.ForEach(func);
-        delete pOld;
+        pinitmap->table.ForEach(func);
+        delete pinitmap;
     }
     SetInitialized(true);
 }
@@ -456,10 +456,10 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
     if (pDataMap == nullptr)
         return;
 
-    unsigned int uiLoadLevel = ModelLoader_uiTextureLoadLevel;
+    unsigned int uiloadlevel = ModelLoader_uiTextureLoadLevel;
     BSModelDB::DBTraits::ArgsType args;
     args.eLODFadeMult = (ENUM_LOD_MULT)TES_GetLODMult(this);
-    args.uiLoadLevel = uiLoadLevel;
+    args.uiLoadLevel = uiloadlevel;
     args.bPrepareAfterLoad = 1;
     args.bFaceGenModel = 0;
     args.bUseErrorMarker = 0;
@@ -531,7 +531,7 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
     }
     else
     {
-        TESModel_QueueChildData(&modelSwap, apParent, uiLoadLevel);
+        TESModel_QueueChildData(&modelSwap, apParent, uiloadlevel);
         BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queuedHandles(apParent, aePriority);
         TESModelDB::TESQueuedHandles* pHandles = queuedHandles.operator->().pPtr;
         bool bLoaded = false;
@@ -1202,7 +1202,7 @@ struct CollisionLayerClosure
 
 BSFadeNode* BGSStaticCollection::Build3D(bool abLOD, bool abMergeShapes) const
 {
-    bool bOldRename = bRenamePropertiesOnMaterialSwap.uValue.b;
+    bool boldrenamedvalue = bRenamePropertiesOnMaterialSwap.uValue.b;
     bRenamePropertiesOnMaterialSwap.uValue.b = true;
     SettingHandlerMap::SettingUpdated(bRenamePropertiesOnMaterialSwap);
 
@@ -1259,7 +1259,7 @@ BSFadeNode* BGSStaticCollection::Build3D(bool abLOD, bool abMergeShapes) const
         }
     }
 
-    bRenamePropertiesOnMaterialSwap.uValue.b = bOldRename;
+    bRenamePropertiesOnMaterialSwap.uValue.b = boldrenamedvalue;
     SettingHandlerMap::SettingUpdated(bRenamePropertiesOnMaterialSwap);
     return proot;
 }
@@ -1347,9 +1347,9 @@ bool BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd(
     if (arHandle.pEntry) {
         if (BSResource::EntryDBBaseUtil::DemandUserCreateAction(arHandle.pEntry) ==
             ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
-            NiPointer<NiNode> spObject;
-            arCreate(spObject);
-            arHandle.pEntry->Data = spObject;
+            NiPointer<NiNode> data;
+            arCreate(data);
+            arHandle.pEntry->Data = data;
             BSResource::EntryDBBaseUtil::PostDemandEntryAction(arHandle.pEntry);
             bResult = true;
         }

@@ -83,9 +83,9 @@ public:
 };
 // src: PC_PDB_2019 0x1402cb540
 void BGSAutoWeaponSoundDef::Load(TESFile *apFile) {
-  CHUNK_ID chunk;
-  while ((chunk = apFile->GetTESChunk()) != 0) {
-    switch (chunk) {
+  CHUNK_ID chunkid;
+  while ((chunkid = apFile->GetTESChunk()) != 0) {
+    switch (chunkid) {
     case 'CMTI': {
       unsigned uicount = 0;
       apFile->GetChunkData(&uicount, sizeof(uicount));
@@ -107,9 +107,9 @@ void BGSAutoWeaponSoundDef::Load(TESFile *apFile) {
     case 'SMTI': {
       apFile->NextChunk();
       RateOfFireData newData;
-      unsigned itemChunk;
-      while ((itemChunk = apFile->GetTESChunk()) != 'EMTI') {
-        switch (itemChunk) {
+      unsigned eloopChunk;
+      while ((eloopChunk = apFile->GetTESChunk()) != 'EMTI') {
+        switch (eloopChunk) {
         case 'VTNI':
           apFile->GetChunkData(&newData.uiFireRate, 4);
           break;

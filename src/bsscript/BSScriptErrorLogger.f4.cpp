@@ -230,7 +230,7 @@ private:
 // src: PC_PDB_2019 0x14270a780
 void BSScript::ErrorLogger::Reset()
 {
-    BSAutoLock<BSSpinLock> lock(DataLock);
+    BSAutoLock<BSSpinLock> kautoLock(DataLock);
     BSTHashMap<unsigned,PerThreadErrorCounts,BSTDefaultScatterTable>& table = ThreadErrors;
     auto* entry = table.pTable;
     if (entry) {
@@ -685,9 +685,9 @@ void FormatError(Stack *apStack, const char *asText,
   size_t used = strlen(sseverity.QString()) + uiErrorFormatStringLenC + uiTruncatedStackMsgLenC;
   if (auiStringSize >= used) {
     char struncatedText[0x400];
-    size_t room = auiStringSize - used;
-    if (strlen(asText) >= room) {
-      size_t n = room < 0x3ff ? room : 0x3ff;
+    size_t uimaxMessageSize = auiStringSize - used;
+    if (strlen(asText) >= uimaxMessageSize) {
+      size_t n = uimaxMessageSize < 0x3ff ? uimaxMessageSize : 0x3ff;
       strncpy_s(struncatedText, n + 1, asText, n);
       struncatedText[n] = 0;
       FormatTextBuffer(apOut, auiStringSize, "%s: %s\nstack:", sseverity.QString(),
@@ -701,19 +701,19 @@ void FormatError(Stack *apStack, const char *asText,
       kstackTrace.append(sEmptyStackTraceC_BSScriptErrorLogger);
     else
       BSScript_Stack_ConvertToStackTrace(apStack, &kstackTrace);
-    size_t length = strlen(apOut);
+    size_t uicurStrLen = strlen(apOut);
     size_t limit = auiStringSize - uiTruncatedStackMsgLenC;
-    bool full = length >= limit;
+    bool full = uicurStrLen >= limit;
     StackTrace::iterator it = kstackTrace.begin();
     StackTrace::iterator end = kstackTrace.end();
     for (; it != end; ++it) {
-      length += 2;
-      full = length >= limit;
+      uicurStrLen += 2;
+      full = uicurStrLen >= limit;
       if (full)
         break;
       strcat_s(apOut, auiStringSize, "\n\t");
-      length += strlen((*it).QString());
-      full = length >= limit;
+      uicurStrLen += strlen((*it).QString());
+      full = uicurStrLen >= limit;
       if (!full)
         strcat_s(apOut, auiStringSize, (*it).QString());
     }
@@ -795,11 +795,11 @@ void FormatError(const char *asSelfName, const char *asObjName,
         size_t available = auiStringSize - prefixLength;
         if (strlen(asText) >= available) {
           char struncatedText[1024];
-          size_t count = available < sizeof(struncatedText) - 1
+          size_t uisize = available < sizeof(struncatedText) - 1
                              ? available
                              : sizeof(struncatedText) - 1;
-          strncpy_s(struncatedText, count + 1, asText, count);
-          struncatedText[count] = 0;
+          strncpy_s(struncatedText, uisize + 1, asText, uisize);
+          struncatedText[uisize] = 0;
           const char *severityText = sseverity.QString();
           BSsprintf_char_uint64(apOut, auiStringSize, sformatStringC_BSScriptErrorLogger, severityText,
                         struncatedText, asSelfName, asObjName, asFuncName);
@@ -884,11 +884,11 @@ void FormatError(const char *asText, ErrorLogger::Severity aeSeverity,
   size_t used = strlen(sseverity.QString()) + uiformatStringLenC_BSScriptErrorLogger_2;
   if (auiStringSize >= used) {
     char struncatedText[0x400];
-    size_t room = auiStringSize - used;
-    if (strlen(asText) >= room) {
-      size_t n = room < 0x3ff ? room : 0x3ff;
-      strncpy_s(struncatedText, n + 1, asText, n);
-      struncatedText[n] = 0;
+    size_t uimaxMessageSize = auiStringSize - used;
+    if (strlen(asText) >= uimaxMessageSize) {
+      size_t uisize = uimaxMessageSize < 0x3ff ? uimaxMessageSize : 0x3ff;
+      strncpy_s(struncatedText, uisize + 1, asText, uisize);
+      struncatedText[uisize] = 0;
       const char *pseverity = sseverity.QString();
       FormatTextBuffer(apOut, auiStringSize, sformatStringC_BSScriptErrorLogger_2, pseverity,
                        struncatedText);

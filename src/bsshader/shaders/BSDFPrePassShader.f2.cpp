@@ -511,9 +511,9 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
                                      BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
         }
         NiTexture* pnoise = pland->QLandscapeNoiseTexture();
-        NiTexture* pdetail = pland->QLandscapeDetailNormalTexture();
+        NiTexture* pdnorm = pland->QLandscapeDetailNormalTexture();
         BSGraphics_gRenderer.SetTexture(13, QBSGraphicsTexture(pnoise), BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
-        BSGraphics_gRenderer.SetTexture(15, QBSGraphicsTexture(pdetail), BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+        BSGraphics_gRenderer.SetTexture(15, QBSGraphicsTexture(pdnorm), BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
         BSGraphics_gRenderer.SetTextureFilterMode(15, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
     }
 
@@ -521,9 +521,9 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
         const BSLightingShaderMaterialLODLandscape* pdistant =
             static_cast<const BSLightingShaderMaterialLODLandscape*>(apMaterial);
         NiTexture* pnoise = pdistant->QLandscapeNoiseTexture();
-        NiTexture* pdetail = pdistant->QLandscapeDetailNormalTexture();
+        NiTexture* pdnorm = pdistant->QLandscapeDetailNormalTexture();
         BSGraphics_gRenderer.SetTexture(13, QBSGraphicsTexture(pnoise), BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
-        BSGraphics_gRenderer.SetTexture(15, QBSGraphicsTexture(pdetail), BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+        BSGraphics_gRenderer.SetTexture(15, QBSGraphicsTexture(pdnorm), BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
         BSGraphics_gRenderer.SetTextureFilterMode(15, BSGraphics::TEXTURE_FILTER_MODE_ANISO);
     }
 

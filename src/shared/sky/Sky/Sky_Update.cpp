@@ -510,18 +510,18 @@ void Sky::Update(float afSecondsPassed)
 
         if (bBlend)
         {
-            const ImageSpaceBaseData* pPreviousBaseData = pprevIS ? &pprevIS->Data : &tes->GetCurrentCell()->GetImageSpaceBaseData();
+            const ImageSpaceBaseData* pprevisbd = pprevIS ? &pprevIS->Data : &tes->GetCurrentCell()->GetImageSpaceBaseData();
             const ImageSpaceBaseData* pCurrentBaseData = pcurIS ? &pcurIS->Data : &tes->GetCurrentCell()->GetImageSpaceBaseData();
             ImageSpaceLUTData previsld;
             ImageSpaceLUTData curisld;
             const ImageSpaceLUTData* pPreviousLUTData = pprevIS ? pprevIS->GetImageSpaceLUTData(&previsld) : tes->GetCurrentCell()->GetImageSpaceLUTData(&previsld);
-            const ImageSpaceLUTData* pCurrentLUTData = pcurIS ? pcurIS->GetImageSpaceLUTData(&curisld) : tes->GetCurrentCell()->GetImageSpaceLUTData(&curisld);
+            const ImageSpaceLUTData* pcurisld = pcurIS ? pcurIS->GetImageSpaceLUTData(&curisld) : tes->GetCurrentCell()->GetImageSpaceLUTData(&curisld);
             if (fLightingTransition > 0.0f)
             {
-                ImageSpaceBaseData::Blend(TESWeather_kImageSpaceBaseData, *pPreviousBaseData, *pCurrentBaseData, fLightingTransition);
+                ImageSpaceBaseData::Blend(TESWeather_kImageSpaceBaseData, *pprevisbd, *pCurrentBaseData, fLightingTransition);
                 ImageSpaceManager_pInstance->SetBaseData(&TESWeather_kImageSpaceBaseData);
                 TESWeather_kImageSpaceLUTData.pFilenameA[0] = pPreviousLUTData->pFilenameA[0];
-                TESWeather_kImageSpaceLUTData.pFilenameA[1] = pCurrentLUTData->pFilenameA[0];
+                TESWeather_kImageSpaceLUTData.pFilenameA[1] = pcurisld->pFilenameA[0];
                 TESWeather_kImageSpaceLUTData.fWeightA[0] = fLightingTransition;
                 TESWeather_kImageSpaceLUTData.fWeightA[1] = 1.0f - fLightingTransition;
                 TESWeather_kImageSpaceLUTData.fWeightA[2] = 0.0f;
@@ -532,7 +532,7 @@ void Sky::Update(float afSecondsPassed)
             else
             {
                 ImageSpaceManager_pInstance->SetBaseData(pCurrentBaseData);
-                ImageSpaceManager_pInstance->SetLUTData(pCurrentLUTData);
+                ImageSpaceManager_pInstance->SetLUTData(pcurisld);
             }
         }
 
@@ -568,10 +568,10 @@ void Sky::Update(float afSecondsPassed)
             const bool bLoading = pSaveLoadGame->GetGlobalFlag(1);
             if (bNewDay | bLoading)
             {
-                bool bPhaseChanged = Moon::UpdatePhase(this);
-                if (pMasser && bPhaseChanged && !pMasser->eUpdateMoonTexture)
+                bool bnewPhase = Moon::UpdatePhase(this);
+                if (pMasser && bnewPhase && !pMasser->eUpdateMoonTexture)
                     pMasser->eUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
-                if (pSecunda && bPhaseChanged && !pSecunda->eUpdateMoonTexture)
+                if (pSecunda && bnewPhase && !pSecunda->eUpdateMoonTexture)
                     pSecunda->eUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
                 uiLastMoonPhaseUpdate = BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
             }

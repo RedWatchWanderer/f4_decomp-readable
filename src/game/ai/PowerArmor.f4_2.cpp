@@ -245,7 +245,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 namespace PowerArmor {
 // src: PC_PDB_2019 0x1409cf570
 void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dUpdate, BGSInventoryItem* apTempItemToAdd, bool abHideCore) {
-    bool preview = apTempItemToAdd != 0;
+    bool bcheckforPreviewObject = apTempItemToAdd != 0;
     if (apTempItemToAdd) TESObjectREFR_AddTemporaryInventoryItem(&arFurniture, *apTempItemToAdd);
     NiNode* pfurn3d = arFurniture.Get3D() ? arFurniture.Get3D()->IsNode() : 0;
     if (pfurn3d) {
@@ -267,7 +267,7 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
         arFurniture.spExtraList->Add(pfurnitureInstanceExtra);
         BGSInventoryItem* ppreviewItem = 0;
         BGSInventoryItem::Stack* ppreviewStack = 0;
-        if (preview) {
+        if (bcheckforPreviewObject) {
             Preview find = {ppreviewItem, ppreviewStack};
             ForEachItem(arFurniture, find);
         }

@@ -1545,9 +1545,9 @@ void ProcessLists::ForHighProcessArray<lambda_92bab009aa1b143c341c5697f980fff6>(
     // Q14: the visitor's answer is kept in a continue flag and tested in the loop condition; this visitor always
     // answers true, so no test is left, but the flag and this way of updating it are what give the game's code.
     bool bContinue = true;
-    for (uint32_t uiIndex = 0; uiIndex < HighActorHandleArray.size && bContinue; ++uiIndex)
+    for (uint32_t j = 0; j < HighActorHandleArray.size && bContinue; ++j)
     {
-        ActorHandle hActor = static_cast<const ActorHandle*>(HighActorHandleArray.data)[uiIndex];
+        ActorHandle hActor = static_cast<const ActorHandle*>(HighActorHandleArray.data)[j];
         NiPointer<Actor> spActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spActor);
         bContinue = !spActor || aVisitor(spActor);
@@ -3230,9 +3230,9 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         }
         else if (apAlias->QType() == BGSLocAlias_Type)
         {
-            BGSLocation* pLocation = rkParent->GetAliasedLoc(apAlias->uiAliasID);
-            if (pLocation)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, pLocation->GetFullName(), pLocation->GetFormID());
+            BGSLocation* ploc = rkParent->GetAliasedLoc(apAlias->uiAliasID);
+            if (ploc)
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFullName(), ploc->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> NONE", (const char*)apAlias->AliasName);
         }

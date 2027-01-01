@@ -112,7 +112,7 @@ bool BGSOpenCloseForm_IsOpenCloseForm(VariantOwner* owner);
 
 BGSOpenCloseForm* BGSOpenCloseForm_GetAsOpenCloseForm(VariantOwner* apForm)
 {
-    BGSOpenCloseForm* result = 0;
+    BGSOpenCloseForm* pretval = 0;
 
     if (apForm != 0 && BGSOpenCloseForm_IsOpenCloseForm(apForm)) {
         switch (apForm->kind) {
@@ -120,20 +120,20 @@ BGSOpenCloseForm* BGSOpenCloseForm_GetAsOpenCloseForm(VariantOwner* apForm)
         case 0x20:
         case 0x2a:
         case 0x37:
-            result = &apForm->first;
+            pretval = &apForm->first;
             break;
         case 0x1f:
-            result = &apForm->second;
+            pretval = &apForm->second;
             break;
         case 0x22:
-            result = &apForm->third;
+            pretval = &apForm->third;
             break;
         default:
             break;
         }
     }
 
-    return result;
+    return pretval;
 }
 }   // namespace ns_BGSOpenCloseForm_GetAsOpenCloseForm
 
@@ -145,7 +145,7 @@ BGSOpenCloseForm* BGSOpenCloseForm_GetAsOpenCloseForm(VariantOwner* apForm)
 
 bool BGSOpenCloseForm::IsOpenCloseForm(TESForm* obj)
 {
-    bool result = false;
+    bool bretval = false;
     if (obj)
     {
         switch (obj->cFormType)
@@ -156,7 +156,7 @@ bool BGSOpenCloseForm::IsOpenCloseForm(TESForm* obj)
         case LIGH_ID:
         case FURN_ID:
         case TERM_ID:
-            result = true;
+            bretval = true;
             break;
         case TACT_ID:
         case FLOR_ID:
@@ -164,7 +164,7 @@ bool BGSOpenCloseForm::IsOpenCloseForm(TESForm* obj)
         }
     }
 done:
-    return result;
+    return bretval;
 }
 
 
@@ -649,9 +649,9 @@ bool BGSOpenCloseForm::HandleAnimEndHavok(TESObjectREFR* apAnimRef, NiController
   if (apAnimRef && apEndSeq) {
     bwasOpenCloseAnim = apEndSeq->m_kName == FixedStrings_strOpenString || apEndSeq->m_kName == FixedStrings_strCloseString;
     if (!bAnimateDoorPhysics.uValue.b && bwasOpenCloseAnim) {
-      NiAVObject* p3D = apAnimRef->Get3D();
-      if (p3D && apAnimRef->HasLoadedHavok()) {
-        TaskQueueInterface_pInstance->QueueHavokAdd(p3D, 0, 0, NUMFILTERPARTS);
+      NiAVObject* pav = apAnimRef->Get3D();
+      if (pav && apAnimRef->HasLoadedHavok()) {
+        TaskQueueInterface_pInstance->QueueHavokAdd(pav, 0, 0, NUMFILTERPARTS);
       }
     }
   }
@@ -771,32 +771,32 @@ public:
 // src: PC_PDB_2019 0x1401434c0
 bool BGSOpenCloseForm::HasOnlyOpenCloseAnims(TESObjectREFR* apRef)
 {
-    bool valid = false;
+    bool bonlyopenclose = false;
     if (apRef && IsOpenCloseForm(apRef->GetBaseObject())) {
         NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(apRef->Get3D());
         if (pmanager) {
             const auto& sequences = pmanager->GetSequences();
             const unsigned int uicount = sequences.GetSize();
             if (uicount < 4) {
-                valid = true;
-                for (unsigned int i = 0; i < uicount && valid; ++i) {
+                bonlyopenclose = true;
+                for (unsigned int i = 0; i < uicount && bonlyopenclose; ++i) {
                     const BSFixedString idleName = OpenCloseStringSC;
                     const BSFixedString openName = FixedStrings_strOpenString;
                     const BSFixedString closeName = FixedStrings_strCloseString;
                     NiControllerSequence* pseq = sequences.GetAt(i).get();
                     if (pseq) {
                         const BSFixedString& name = pseq->GetName();
-                        valid = name == openName || name == closeName || name == idleName;
+                        bonlyopenclose = name == openName || name == closeName || name == idleName;
                     } else {
-                        valid = false;
+                        bonlyopenclose = false;
                     }
                 }
-                if (valid)
-                    valid = !TESObjectREFR::HasTimeControllers(apRef->Get3D(), true);
+                if (bonlyopenclose)
+                    bonlyopenclose = !TESObjectREFR::HasTimeControllers(apRef->Get3D(), true);
             }
         }
     }
-    return valid;
+    return bonlyopenclose;
 }
 }   // namespace ns_BGSOpenCloseForm_HasOnlyOpenCloseAnims
 
@@ -936,15 +936,15 @@ extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* self)
 
                 Cls_vtbl* vtbl = *reinterpret_cast<Cls_vtbl**>(self);
                 void* r = vtbl->unk460(self);
-                void* rsi = NiControllerManager_GetNiControllerManager(r);
-                if (rsi != nullptr) {
-                    Result* rdi = static_cast<Result*>(NiControllerManager_GetSequenceByName(rsi, &FixedStrings_strOpenString));
-                    Result* rax = static_cast<Result*>(NiControllerManager_GetSequenceByName(rsi, &FixedStrings_strCloseString));
-                    if (rdi != nullptr && rax != nullptr) {
-                        if (rdi->unk68 == 1U) {
+                void* pmanager = NiControllerManager_GetNiControllerManager(r);
+                if (pmanager != nullptr) {
+                    Result* popenseq = static_cast<Result*>(NiControllerManager_GetSequenceByName(pmanager, &FixedStrings_strOpenString));
+                    Result* pcloseseq = static_cast<Result*>(NiControllerManager_GetSequenceByName(pmanager, &FixedStrings_strCloseString));
+                    if (popenseq != nullptr && pcloseseq != nullptr) {
+                        if (popenseq->unk68 == 1U) {
                             return ebp - 2;
                         }
-                        if (rax->unk68 == 1U) {
+                        if (pcloseseq->unk68 == 1U) {
                             ebx = ebp;
                         }
                     }
@@ -1305,7 +1305,7 @@ public:
 };
 
 bool BGSOpenCloseForm::IsAnimating(const TESObjectREFR& aRef) {
-    bool bAnimating = false;
+    bool retVal = false;
     TESForm* pForm = aRef.data.pObjectReference;
     bool bSupported = false;
     if (pForm) {
@@ -1330,11 +1330,11 @@ bool BGSOpenCloseForm::IsAnimating(const TESObjectREFR& aRef) {
             NiControllerSequence* pOpen = pMgr->GetSequenceByName(FixedStrings_strOpenString);
             NiControllerSequence* pClose = pMgr->GetSequenceByName(FixedStrings_strCloseString);
             if (pOpen && pClose) {
-                bAnimating = (pOpen->m_eState == ::NiControllerSequence::ANIMATING || pClose->m_eState == ::NiControllerSequence::ANIMATING);
+                retVal = (pOpen->m_eState == ::NiControllerSequence::ANIMATING || pClose->m_eState == ::NiControllerSequence::ANIMATING);
             }
         }
     }
-    return bAnimating;
+    return retVal;
 }
 }   // namespace ns_BGSOpenCloseForm_IsAnimating
 
@@ -1707,29 +1707,29 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1882,16 +1882,16 @@ bool BSTScatterTableKernel_SetAt_TESObjectREFR_bool_NoOpPreviousValueFunctor(BST
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESObjectREFR_ptr_bool* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry_TESObjectREFR_ptr_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -2310,21 +2310,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpenCloseForm_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpenCloseForm_2
 
@@ -2934,24 +2934,24 @@ void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator(
     Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
-    uint32_t capacity = oldCapacity ? oldCapacity * 2 : 8;
+    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * capacity, 0, false));
-    counts.capacity = capacity;
-    counts.freeCount = capacity;
+    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    counts.capacity = uinewsize;
+    counts.freeCount = uinewsize;
     entries = allocated;
-    counts.freeOffset = capacity;
+    counts.freeOffset = uinewsize;
     if (allocated) {
         Slot* slot = allocated;
-        for (uint32_t remaining = capacity; remaining--; ++slot) {
+        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
             slot->next = 0;
         }
     }
     if (poldTable) {
         Slot* slot = poldTable;
-        for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
+        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
@@ -3126,20 +3126,20 @@ void Node::Attach(Node* apTarget)
     }
     _InterlockedIncrement(&refCount);
     target = apTarget;
-    Node* n = apTarget->first;
-    if (n) {
-        Node* last = 0;
-        for (; n; n = n->next) {
-            if (n == this) {
+    Node* pcontrol = apTarget->first;
+    if (pcontrol) {
+        Node* plast = 0;
+        for (; pcontrol; pcontrol = pcontrol->next) {
+            if (pcontrol == this) {
                 goto done;
             }
-            last = n;
+            plast = pcontrol;
         }
-        if (last) {
-            Node* old = last->next;
+        if (plast) {
+            Node* old = plast->next;
             if (old != this) {
                 _InterlockedIncrement(&refCount);
-                last->next = this;
+                plast->next = this;
                 if (old) {
                     if (_InterlockedDecrement(&old->refCount) == 0) {
                         old->Destroy();

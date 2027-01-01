@@ -824,13 +824,13 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
                                                                   bool abRequestQuickTurnC,
                                                                   MovementLargeDelta::IdleSelectionData& arCalculatedIdleEnum)
 {
-    IMovementQueryPathFollowing* pPathFollowing = nullptr;
-    IMovementQueryState* pQueryState = nullptr;
-    IMovementSelectIdle* pSelectIdle = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementSelectIdle>() : nullptr;
+    IMovementQueryPathFollowing* pqueryPathFollowing = nullptr;
+    IMovementQueryState* pqueryState = nullptr;
+    IMovementSelectIdle* pselectIdle = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementSelectIdle>() : nullptr;
 
     bool bplayingIdle = false;
 
-    if (pSelectIdle != nullptr && !pSelectIdle->IsWaitingForIdle())
+    if (pselectIdle != nullptr && !pselectIdle->IsWaitingForIdle())
     {
         IdleSelectionMovementData idleSelectionData;
         QMovementState().GetCurrentMaxSpeeds(idleSelectionData.Speeds);
@@ -870,18 +870,18 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
             && (arCalculatedIdleEnum.FromState.eFromSpeed <= MovementLargeDelta::STANDING
                 || arCalculatedIdleEnum.ToState.eToSpeed != MovementLargeDelta::STANDING))
         {
-            pPathFollowing = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementQueryPathFollowing>() : nullptr;
-            pQueryState = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementQueryState>() : nullptr;
-            if (pQueryState != nullptr)
+            pqueryPathFollowing = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementQueryPathFollowing>() : nullptr;
+            pqueryState = pRegisterInterface != nullptr ? pRegisterInterface->GetInterface<IMovementQueryState>() : nullptr;
+            if (pqueryState != nullptr)
             {
-                if (pPathFollowing != nullptr)
+                if (pqueryPathFollowing != nullptr)
                 {
                     // Q14: the result is compared with false into a named bool; a plain copy reorders the argument setup
-                    const bool bIgnoreFaceTarget = pQueryState->CanIgnoreFaceTarget() != false;
-                    bplayingIdle = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(QMovementState(), *pSelectIdle, *pPathFollowing, idleSelectionData, *pQueryState, arUpdateDataC.fMaxDeceleration, arUpdateDataC.fPredictedGoalPathingDistance, arUpdateDataC.fPredictedGoalSpeedAtGoal, bIgnoreFaceTarget);
+                    const bool bIgnoreFaceTarget = pqueryState->CanIgnoreFaceTarget() != false;
+                    bplayingIdle = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(QMovementState(), *pselectIdle, *pqueryPathFollowing, idleSelectionData, *pqueryState, arUpdateDataC.fMaxDeceleration, arUpdateDataC.fPredictedGoalPathingDistance, arUpdateDataC.fPredictedGoalSpeedAtGoal, bIgnoreFaceTarget);
                 }
                 else
-                    bplayingIdle = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(QMovementState(), *pSelectIdle, idleSelectionData);
+                    bplayingIdle = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(QMovementState(), *pselectIdle, idleSelectionData);
             }
         }
     }

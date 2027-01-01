@@ -114,10 +114,10 @@ protected:
 bool Projectile::CheckExplosionProximity()
 {
     BGSProjectile* base = static_cast<BGSProjectile*>(data.pObjectReference);
-    float radius = base->Data.fExplosionProximity;
+    float fproximity = base->Data.fExplosionProximity;
     if (pParentCell && !(pParentCell->sCellFlags & 1))
-        radius *= fMineExteriorRadiusMult_uValue_str;
-    float fsqrProximity = radius * radius;
+        fproximity *= fMineExteriorRadiusMult_uValue_str;
+    float fsqrProximity = fproximity * fproximity;
     bool bretVal = false;
     TESFaction* pownerFaction = 0;
     Actor* target = 0;
@@ -125,8 +125,8 @@ bool Projectile::CheckExplosionProximity()
         NiPointer<TESObjectREFR> spshooter;
         RefHandle shooterHandle = hShooter;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(shooterHandle, spshooter);
-        Actor* shooter = spshooter ? AsActor(spshooter) : 0;
-        if (!shooter)
+        Actor* ptestFightActor = spshooter ? AsActor(spshooter) : 0;
+        if (!ptestFightActor)
             pownerFaction = TESObjectREFR_GetOwnerAsFaction(this);
 
         for (unsigned int i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size; ++i) {
@@ -142,7 +142,7 @@ bool Projectile::CheckExplosionProximity()
             if (table->IsChild(target) || Actor_GetGhost(target) || TestActorFlag(*target, 26))
                 continue;
             if (SquaredDistance(target->data.Location, data.Location) < fsqrProximity &&
-                Projectile_GetMineReactsToTarget(this, target, shooter, pownerFaction)) {
+                Projectile_GetMineReactsToTarget(this, target, ptestFightActor, pownerFaction)) {
                 bretVal = true;
                 break;
             }
@@ -150,7 +150,7 @@ bool Projectile::CheckExplosionProximity()
 
         if (!TestFlag(14) && !bretVal &&
             SquaredDistance(pPlayer_2->data.Location, data.Location) < fsqrProximity &&
-            Projectile_GetMineReactsToTarget(this, pPlayer_2, shooter, pownerFaction)) {
+            Projectile_GetMineReactsToTarget(this, pPlayer_2, ptestFightActor, pownerFaction)) {
             float ftriggerChance = 100.0f;
             BGSObjectInstance projectileBaseInstance(data.pObjectReference, 0);
             BGSEntryPoint_HandleEntryPoint(3, pPlayer_2, &projectileBaseInstance, &ftriggerChance);

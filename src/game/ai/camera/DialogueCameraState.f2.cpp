@@ -273,10 +273,10 @@ void DialogueCameraState::HandleEvent(const ThumbstickEvent* apEvent)
     } else if (apEvent->iIDCode == 12) {
         bPlayerInputThisFrame = true;
         fBlendOutRotationCurrentTime = fDialogueCameraPlayerRotBlendOutTime_uValue_str;
-        const float fMaxRotation = DEG_TO_RAD_DialogueCameraState * fDialogueCameraPlayerRotDeltaExit_uValue_str;
-        if (fabsf(FreeRotation_y) > fMaxRotation || fabsf(FreeRotation_x) > fMaxRotation) {
-            ClampValue(FreeRotation_x, -fMaxRotation, fMaxRotation);
-            ClampValue(FreeRotation_y, -fMaxRotation, fMaxRotation);
+        const float fthreshhold = DEG_TO_RAD_DialogueCameraState * fDialogueCameraPlayerRotDeltaExit_uValue_str;
+        if (fabsf(FreeRotation_y) > fthreshhold || fabsf(FreeRotation_x) > fthreshhold) {
+            ClampValue(FreeRotation_x, -fthreshhold, fthreshhold);
+            ClampValue(FreeRotation_y, -fthreshhold, fthreshhold);
             fPlayerControlsTimer += appTimer_fRealTimeDelta;
             if (fPlayerControlsTimer > fDialogueCameraPlayerControlsRightStickTimer_uValue_str) {
                 pPlayer_2->StopDialogueCamera(!bPlayerInputThisFrame, false);

@@ -319,11 +319,11 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
 
     BSMergeInstancedTriShape* mergeInstancedGeom = apGeom->IsBSMergeInstancedTriShape();
     bool bLODChanged = false;
-    unsigned char ucLODMode = 3;
+    unsigned char uclodmode = 3;
     if (apGeom->GetFlag(12)) {
-        ucLODMode = BSShaderManager_ucCurrentMeshLODLevel;
-        if (ucLODMode == 0xff) {
-            ucLODMode = pFadeNode->ucCurrentMeshLODLevel;
+        uclodmode = BSShaderManager_ucCurrentMeshLODLevel;
+        if (uclodmode == 0xff) {
+            uclodmode = pFadeNode->ucCurrentMeshLODLevel;
             bLODChanged = pFadeNode->GetFlag(31);
         } else {
             bLODChanged = true;
@@ -376,7 +376,7 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
             uiTechnique |= 0x10000000;
 
         BSRenderPass* pPass = kRenderPassList.Add(BSEffectShader_pInstance, this, apGeom, uiTechnique, 0, 0, 0, 0, 0);
-        pPass->ucLODMode = ucLODMode;
+        pPass->ucLODMode = uclodmode;
         if (GetFlag(BSSP_DECAL) || GetFlag(BSSP_DYNAMIC_DECAL)) {
             if (palphaProp && palphaProp->GetAlphaBlending())
                 pPass->eAccumulationHint = 3;
@@ -397,7 +397,7 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
         }
 
         if (apGeom->GetFlag(12) && pFadeNode->cMeshLODFadingLevel != 2) {
-            BSRenderPass* pFirstFade = 0;
+            BSRenderPass* pnewStart = 0;
             BSRenderPass* pPrevFade = 0;
             BSRenderPass* pLast = 0;
             for (BSRenderPass* pCurrent = kRenderPassList.pPassList; pCurrent; pCurrent = pCurrent->pNext) {
@@ -406,21 +406,21 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
                 pFade->ucLODMode = pFadeNode->ucCurrentMeshLODLevel | 0x80;
                 pFade->eAccumulationHint = 9;
                 pFade->SetLights(pCurrent->ucNumLights, pCurrent->ppSceneLights);
-                if (!pFirstFade)
-                    pFirstFade = pFade;
+                if (!pnewStart)
+                    pnewStart = pFade;
                 pLast = pCurrent;
                 if (pPrevFade)
                     pPrevFade->SetNext(pFade);
                 pPrevFade = pFade;
             }
             if (pLast)
-                pLast->SetNext(pFirstFade);
+                pLast->SetNext(pnewStart);
         }
 
         if (GetFlag(BSSP_TINT)) {
             pPass = new BSRenderPass(BSUtilityShader_pInstance, this, pPass->pGeometry, 0x400000, 0, 0);
             pPass->eAccumulationHint = 1;
-            pPass->ucLODMode = ucLODMode;
+            pPass->ucLODMode = uclodmode;
         }
 
         if (uiTechnique & 0x3000000) {

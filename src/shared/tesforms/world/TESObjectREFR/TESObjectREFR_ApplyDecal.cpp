@@ -271,7 +271,7 @@ void TESObjectREFR::ApplyDecal()
         const DecalData* parameters = ptexset->pDecalData;
         if (parameters)
         {
-            const BGSPrimitive* primitive = spExtraList.pPtr->GetPrimitive();
+            const BGSPrimitive* pprim = spExtraList.pPtr->GetPrimitive();
             NiPoint3 origin = data.Location;
             NiPoint3 result_origin = origin;
             NiMatrix3 rot;
@@ -323,16 +323,16 @@ void TESObjectREFR::ApplyDecal()
             float depth = 0.0f;
             bool hit = false;
 
-            if (primitive)
+            if (pprim)
             {
-                width = primitive->Radii.x * 2.0f;
-                height = primitive->Radii.z * 2.0f;
-                depth = primitive->Radii.y * 2.0f;
+                width = pprim->Radii.x * 2.0f;
+                height = pprim->Radii.z * 2.0f;
+                depth = pprim->Radii.y * 2.0f;
             }
             else if (pParentCell)
             {
-                bhkWorld* world = pParentCell->GetHavokWorld();
-                if (world)
+                bhkWorld* pw = pParentCell->GetHavokWorld();
+                if (pw)
                 {
                     if (!(S51_TESObjectREFR & 1))
                     {
@@ -345,7 +345,7 @@ void TESObjectREFR::ApplyDecal()
                     pd.CustomCollideLayers = customDecalLayerCollision_TESObjectREFR;
                     pd.IncrementPickTime = false;
                     pd.AllowFailedPicks = false;
-                    world->PickObject(pd);
+                    pw->PickObject(pd);
 
                     NiPoint3 hitPos;
                     NiPoint3 hitNorm;
@@ -371,13 +371,13 @@ void TESObjectREFR::ApplyDecal()
                 }
             }
 
-            if (primitive || hit)
+            if (pprim || hit)
             {
-                BGSDecalGroup* group = GetDecalGroup();
-                if (!group)
+                BGSDecalGroup* pdecalGroup = GetDecalGroup();
+                if (!pdecalGroup)
                 {
-                    group = new BGSDecalGroup(true, false);
-                    spExtraList.pPtr->SetDecalGroup(group);
+                    pdecalGroup = new BGSDecalGroup(true, false);
+                    spExtraList.pPtr->SetDecalGroup(pdecalGroup);
                 }
 
                 DECAL_CREATION_DATA decalData;
@@ -406,7 +406,7 @@ void TESObjectREFR::ApplyDecal()
                     static_cast<float>(parameters->red),
                     static_cast<float>(parameters->green),
                     static_cast<float>(parameters->blue)) * (1.0f / 255.0f);
-                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(decalData, true, group);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(decalData, true, pdecalGroup);
             }
         }
     }

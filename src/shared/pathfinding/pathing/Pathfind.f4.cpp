@@ -1960,11 +1960,11 @@ bool FindNavmeshesForLocation<MeshArena>(BSPathingLocation &aLocation, float afR
             found = cells.size != 0;
             if (found) {
                 for (unsigned i = 0; i < cells.size; ++i) {
-                    TESObjectCELL *current = cells[i];
-                    if (current && TESObjectCELL_GetNavMeshArray(current)) {
-                        for (unsigned j = 0; j < TESObjectCELL_GetNavMeshArray(current)->NavMeshes.size; ++j) {
-                            if (!(*TESObjectCELL_GetNavMeshArray(current))[j]->deleted())
-                                arRetNavMeshes.Add((*TESObjectCELL_GetNavMeshArray(current))[j]);
+                    TESObjectCELL *padjCell = cells[i];
+                    if (padjCell && TESObjectCELL_GetNavMeshArray(padjCell)) {
+                        for (unsigned j = 0; j < TESObjectCELL_GetNavMeshArray(padjCell)->NavMeshes.size; ++j) {
+                            if (!(*TESObjectCELL_GetNavMeshArray(padjCell))[j]->deleted())
+                                arRetNavMeshes.Add((*TESObjectCELL_GetNavMeshArray(padjCell))[j]);
                         }
                     }
                 }
@@ -1982,13 +1982,13 @@ bool FindNavmeshesForLocation<MeshArena>(BSPathingLocation &aLocation, float afR
                 unsigned count = BSNavmesh_QNavmeshInfo(mesh)->Count();
                 for (unsigned short i = 0; i < count; ++i) {
                     BSNavmeshInfoMap *map = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-                    BSNavmeshInfo *info = map->GetNavMeshInfo(BSNavmesh_QNavmeshInfo(mesh)->GetAdjacentMesh(i));
-                    if (!info) continue;
+                    BSNavmeshInfo *pportal = map->GetNavMeshInfo(BSNavmesh_QNavmeshInfo(mesh)->GetAdjacentMesh(i));
+                    if (!pportal) continue;
                     MeshPtr spotherMesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(info, spotherMesh) && arRetNavMeshes.Find(spotherMesh) == ~0u) {
-                        TESObjectCELL *other = GetCell(BSNavmesh_QParentCell(spotherMesh.pPtr));
-                        if (other && ((cell->IsInterior() && other == cell) ||
-                            (!cell->IsInterior() && TESObjectCELL_GetWorldSpace(cell) == (other->IsInterior() ? 0 : other->pWorldSpace)))) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pportal, spotherMesh) && arRetNavMeshes.Find(spotherMesh) == ~0u) {
+                        TESObjectCELL *potherNavMeshCell = GetCell(BSNavmesh_QParentCell(spotherMesh.pPtr));
+                        if (potherNavMeshCell && ((cell->IsInterior() && potherNavMeshCell == cell) ||
+                            (!cell->IsInterior() && TESObjectCELL_GetWorldSpace(cell) == (potherNavMeshCell->IsInterior() ? 0 : potherNavMeshCell->pWorldSpace)))) {
                             NiPoint3 boundsMin, boundsMax;
                             if (BSNavmesh_GetBounds(spotherMesh.pPtr, boundsMin, boundsMax) &&
                                 BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, boundsMin, boundsMax, searchAABBMin, searchAABBMax))
@@ -2118,21 +2118,21 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-            const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
-            if (pAdj) {
+            const BSNavmeshInfo* padj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
+            if (padj) {
                 BSNavmeshBounds bounds;
-                if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
+                if (BSNavmeshInfo_GetBounds(padj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.BoundingBoxMin, &bounds.BoundingBoxMax, &arAABBMin, &arAABBMax)) {
-                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     BSTSmartPointer_BSNavmesh spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.pPtr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(padj, &spmesh.pPtr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.pPtr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }
@@ -2255,21 +2255,21 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-            const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
-            if (pAdj) {
+            const BSNavmeshInfo* padj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
+            if (padj) {
                 BSNavmeshBounds bounds;
-                if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
+                if (BSNavmeshInfo_GetBounds(padj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.BoundingBoxMin, &bounds.BoundingBoxMax, &arAABBMin, &arAABBMax)) {
-                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     BSTSmartPointer_BSNavmesh spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.pPtr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(padj, &spmesh.pPtr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.pPtr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }
@@ -2392,21 +2392,21 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     if (bret && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-            const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
-            if (pAdj) {
+            const BSNavmeshInfo* padj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
+            if (padj) {
                 BSNavmeshBounds bounds;
-                if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
+                if (BSNavmeshInfo_GetBounds(padj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.BoundingBoxMin, &bounds.BoundingBoxMax, &arAABBMin, &arAABBMax)) {
-                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     BSTSmartPointer_BSNavmesh spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.pPtr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(padj, &spmesh.pPtr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.pPtr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }
@@ -2529,21 +2529,21 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     if (bret && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-            const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
-            if (pAdj) {
+            const BSNavmeshInfo* padj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
+            if (padj) {
                 BSNavmeshBounds bounds;
-                if (BSNavmeshInfo_GetBounds(pAdj, &bounds)) {
+                if (BSNavmeshInfo_GetBounds(padj, &bounds)) {
                     if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &bounds.BoundingBoxMin, &bounds.BoundingBoxMax, &arAABBMin, &arAABBMax)) {
-                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                        bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                     }
                 } else {
                     BSTSmartPointer_BSNavmesh spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.pPtr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(padj, &spmesh.pPtr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.pPtr, &boundsMin, &boundsMax)) {
                             if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &boundsMin, &boundsMax, &arAABBMin, &arAABBMax)) {
-                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(pAdj, arAABBMin, arAABBMax, arFunctor);
+                                bret = bret && ForEachConnectedNavmeshWithinRadiusRecursive(padj, arAABBMin, arAABBMax, arFunctor);
                             }
                         }
                     }

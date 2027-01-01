@@ -182,10 +182,10 @@ void BSNavmeshGrid::Read(BSPathingStreamRead& arStream) {
         return;
     }
 
-    unsigned int uiGridCells = iGridSize * iGridSize;
-    GridData = new BSTArray<unsigned short, BSTArrayHeapAllocator>[uiGridCells];
+    unsigned int itotal = iGridSize * iGridSize;
+    GridData = new BSTArray<unsigned short, BSTArrayHeapAllocator>[itotal];
 
-    for (unsigned int i = 0; i < uiGridCells; ++i) {
+    for (unsigned int i = 0; i < itotal; ++i) {
         BSTArray<unsigned short, BSTArrayHeapAllocator>& rCell = GridData[i];
         unsigned int uiCount;
         arStream.DoReadUInt32(uiCount);
@@ -257,9 +257,9 @@ void BSNavmeshGrid::BSNavmeshGrid_CopyTo(BSNavmeshGrid* apGrid) const
 {
     apGrid->BSNavmeshGrid_Clear();
     apGrid->settings = settings;
-    uint32_t count = apGrid->settings.iGridSize * apGrid->settings.iGridSize;
-    apGrid->GridData = new CellList[count];
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t itotal = apGrid->settings.iGridSize * apGrid->settings.iGridSize;
+    apGrid->GridData = new CellList[itotal];
+    for (uint32_t i = 0; i < itotal; ++i)
         GridData[i].BSTArray_CopyTo_ushort(&apGrid->GridData[i]);
 }
 }   // namespace ns_BSNavmeshGrid_CopyTo

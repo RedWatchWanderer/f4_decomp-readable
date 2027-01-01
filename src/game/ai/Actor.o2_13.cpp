@@ -230,12 +230,12 @@ void Actor::UpdateSceneGraph(bool abSkipQueue) throw()
         m_uFlags |= FLAG_UPDATE_SCENE_GRAPH;
         return;
     }
-    NiAVObject* p3D = Get3D();
-    if (p3D)
+    NiAVObject* p3d = Get3D();
+    if (p3d)
     {
         NiUpdateData updateData(fCellAppTime, 0x301);
         updateData.pCamera = Main_WorldRootCamera();
-        p3D->Update(updateData);
+        p3d->Update(updateData);
         UpdateMuzzleFlashFunctor functor = { this };
         AIProcess_ForEachMuzzleFlash_lambda_866ea7a0(pCurrentProcess, &functor);
     }

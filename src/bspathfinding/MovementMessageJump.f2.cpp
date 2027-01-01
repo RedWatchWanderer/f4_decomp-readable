@@ -75,7 +75,7 @@ static inline float Floor(float value)
 bool MovementMessageJump_Execute(Message* self, const PathFollowerStateUpdateData& arUpdateData, PathFollowerActionExecuteData& arOutPrepareData)
 {
     __m128 one = _mm_set_ss(1.0f);
-    bool useFallback = true;
+    bool useDefaultJumpBehavior = true;
 
     if (self->unk0c != 0) {
         float nextParameter = Floor(_mm_cvtss_f32(_mm_add_ss(_mm_load_ss(&arUpdateData.fCurrentParameter), one)));
@@ -90,13 +90,13 @@ bool MovementMessageJump_Execute(Message* self, const PathFollowerStateUpdateDat
                 if (distance > radius) {
                     const bool found = BSPathingSolution_FindPointOnPath(arUpdateData.spPath, arUpdateData.fCurrentParameter, radius, true,
                                                      arOutPrepareData.fNextParameter, goalLoc, _mm_cvtss_f32(one));
-                    useFallback = !found;
+                    useDefaultJumpBehavior = !found;
                 }
             }
         }
     }
 
-    if (useFallback) {
+    if (useDefaultJumpBehavior) {
         float fallback = Floor(_mm_cvtss_f32(_mm_add_ss(_mm_load_ss(&arUpdateData.fCurrentParameter), one)));
         (&arOutPrepareData.fNextParameter)[0] = fallback;
     }

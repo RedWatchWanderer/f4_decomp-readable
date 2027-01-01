@@ -427,16 +427,16 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const NiPoint3& aCheck, const 
 
     if (fzdiff < 0.0f && (testEndPoint.z - TestStartPoint.z) > 0.0f)
     {
-        NiPoint3 diff = aTarget;
-        diff -= validPoint;
-        float fDiffLen = diff.Length();
-        float fDesiredDist = (fDiffLen - rCurrentRequest.Goal.fGoalRadius) - rCurrentRequest.ActorAttributes.fRadius;
-        diff *= (fDesiredDist / fDiffLen);
-        NiPoint3 adjustedTarget = validPoint + diff;
-        NiPoint2 xyTranslate(diff.x, diff.y);
+        NiPoint3 validToTargetVec = aTarget;
+        validToTargetVec -= validPoint;
+        float fDiffLen = validToTargetVec.Length();
+        float fcheckRadius = (fDiffLen - rCurrentRequest.Goal.fGoalRadius) - rCurrentRequest.ActorAttributes.fRadius;
+        validToTargetVec *= (fcheckRadius / fDiffLen);
+        NiPoint3 checkTarget = validPoint + validToTargetVec;
+        NiPoint2 xyTranslate(validToTargetVec.x, validToTargetVec.y);
         float fXYLen = UnitizePoint2(xyTranslate);
-        float fRSqr = fDesiredDist * fDesiredDist;
-        float fZDiffAdj = adjustedTarget.z - (validPoint.z + fzdiff);
+        float fRSqr = fcheckRadius * fcheckRadius;
+        float fZDiffAdj = checkTarget.z - (validPoint.z + fzdiff);
         float fZDiffSqr = fZDiffAdj * fZDiffAdj;
         if (fZDiffSqr > fRSqr)
         {

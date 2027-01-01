@@ -376,11 +376,11 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(const NiCamera* apCamera
     {
         Umbra::Vector3 umbraAABBMin = { 0.0f, 0.0f, 0.0f };
         Umbra::Vector3 umbraAABBMax = { 0.0f, 0.0f, 0.0f };
-        BSMultiBoundNode* multiBoundNode = ap3D->IsMultiBoundNode();
-        if (multiBoundNode && multiBoundNode->spMultiBound && multiBoundNode->spMultiBound->spShape
-            && multiBoundNode->spMultiBound->spShape->QType() == BSMultiBoundShape::BS_SHAPE_AABB)
+        BSMultiBoundNode* pmbn = ap3D->IsMultiBoundNode();
+        if (pmbn && pmbn->spMultiBound && pmbn->spMultiBound->spShape
+            && pmbn->spMultiBound->spShape->QType() == BSMultiBoundShape::BS_SHAPE_AABB)
         {
-            const BSMultiBoundAABB* pshape = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(multiBoundNode->spMultiBound->spShape));
+            const BSMultiBoundAABB* pshape = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(pmbn->spMultiBound->spShape));
             const NiPoint3A minPoint = pshape->Center - pshape->HalfExtents;
             umbraAABBMin.v[0] = minPoint.x;
             umbraAABBMin.v[1] = minPoint.y;
@@ -427,18 +427,18 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(const NiCamera* apCamera
             }
             else
             {
-                NiNode* node = ap3D->IsNode();
-                if (node && node->GetChildCount())
+                NiNode* pnode = ap3D->IsNode();
+                if (pnode && pnode->GetChildCount())
                 {
-                    const int childCount = node->GetArrayCount();
+                    const int childCount = pnode->GetArrayCount();
                     for (int i = 0; i < childCount; ++i)
                     {
-                        NiAVObject* child = node->m_kChildren.GetAt(i);
-                        if (child)
+                        NiAVObject* pchild = pnode->m_kChildren.GetAt(i);
+                        if (pchild)
                         {
-                            const bool childVisible = GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(apCamera, child, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
+                            const bool elementInChildSubtreeIsVisible = GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(apCamera, pchild, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
                                                                     apOUTDynamicObjectBoundsA);
-                            isVisible = isVisible || childVisible;
+                            isVisible = isVisible || elementInChildSubtreeIsVisible;
                         }
                     }
                 }
@@ -634,10 +634,10 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
     if (!(ap3D->m_uFlags & 1) && ap3D->radius > 0.0f) {
         Umbra::Vector3 umbraAABBMin;
         Umbra::Vector3 umbraAABBMax;
-        BSMultiBoundNode* multi = ap3D->IsMultiBoundNode();
-        if (multi && multi->multiBound && multi->multiBound->shape &&
-            multi->multiBound->shape->QType() == 1) {
-            BSMultiBoundShape* s = multi->multiBound->shape;
+        BSMultiBoundNode* pmbn = ap3D->IsMultiBoundNode();
+        if (pmbn && pmbn->multiBound && pmbn->multiBound->shape &&
+            pmbn->multiBound->shape->QType() == 1) {
+            BSMultiBoundShape* s = pmbn->multiBound->shape;
             __m128 lo = _mm_sub_ps(_mm_load_ps((const float*)&s->center), _mm_load_ps((const float*)&s->extents));
             umbraAABBMin.x = _mm_cvtss_f32(lo);
             umbraAABBMin.y = _mm_cvtss_f32(_mm_shuffle_ps(lo, lo, 0x55));
@@ -657,36 +657,36 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
         }
 
         if (Umbra_OcclusionBuffer_testAABBVisibility(apUmbraObject, &umbraAABBMin, &umbraAABBMax, false, 0)) {
-            BSFadeNode* fade = 0;
+            BSFadeNode* pfadeNode = 0;
             if (ap3D->HasFadeBit())
-                fade = ap3D->IsFadeNode();
-            if (fade) {
+                pfadeNode = ap3D->IsFadeNode();
+            if (pfadeNode) {
                 if (abUpdateFadeNodes)
-                    BSFadeNode_OnVisible_NiCamera(fade, *apCamera, false);
+                    BSFadeNode_OnVisible_NiCamera(pfadeNode, *apCamera, false);
                 else
-                    BSFadeNode_OnVisibleFadeInOnly(fade);
-                if (fade->fCurrentFade > 0.0f && fade->fFadeAmount > 0.0f) {
-                    if (fade->HasGeomBit())
-                        BSFadeNode_UpdateGeomArray(fade, 0xffffffff);
+                    BSFadeNode_OnVisibleFadeInOnly(pfadeNode);
+                if (pfadeNode->fCurrentFade > 0.0f && pfadeNode->fFadeAmount > 0.0f) {
+                    if (pfadeNode->HasGeomBit())
+                        BSFadeNode_UpdateGeomArray(pfadeNode, 0xffffffff);
                     GatherClosure c = { &umbraAABBMin, &umbraAABBMax, &apUmbraObject, &apOUTVisibleObjects,
                                         &apOUTDynamicObjectBoundsA, &isVisible };
-                    GeomIter it = fade->Begin();
-                    GeomIter end = fade->End();
+                    GeomIter it = pfadeNode->Begin();
+                    GeomIter end = pfadeNode->End();
                     for (; it != end; ++it) {
                         if (!BSPrecomputedVisibility_lambda_19e804ba_operator_call(&c, &*it))
                             break;
                     }
                 }
             } else {
-                NiNode* node = ap3D->IsNode();
-                if (node && node->childCount) {
-                    int childCount = node->childSize;
+                NiNode* pnode = ap3D->IsNode();
+                if (pnode && pnode->childCount) {
+                    int childCount = pnode->childSize;
                     for (int i = 0; i < childCount; ++i) {
-                        NiAVObject* child = node->children[i];
-                        if (child) {
-                            bool r = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(apCamera, child, apUmbraObject, abUpdateFadeNodes,
+                        NiAVObject* pchild = pnode->children[i];
+                        if (pchild) {
+                            bool elementInChildSubtreeIsVisible = GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(apCamera, pchild, apUmbraObject, abUpdateFadeNodes,
                                                    apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
-                            isVisible = isVisible || r;
+                            isVisible = isVisible || elementInChildSubtreeIsVisible;
                         }
                     }
                 } else {
@@ -949,11 +949,11 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(const NiCamera* apCamera
     {
         Umbra::Vector3 umbraAABBMin = { 0.0f, 0.0f, 0.0f };
         Umbra::Vector3 umbraAABBMax = { 0.0f, 0.0f, 0.0f };
-        BSMultiBoundNode* multiBoundNode = ap3D->IsMultiBoundNode();
-        if (multiBoundNode && multiBoundNode->spMultiBound && multiBoundNode->spMultiBound->spShape
-            && multiBoundNode->spMultiBound->spShape->QType() == BSMultiBoundShape::BS_SHAPE_AABB)
+        BSMultiBoundNode* pmbn = ap3D->IsMultiBoundNode();
+        if (pmbn && pmbn->spMultiBound && pmbn->spMultiBound->spShape
+            && pmbn->spMultiBound->spShape->QType() == BSMultiBoundShape::BS_SHAPE_AABB)
         {
-            const BSMultiBoundAABB* pshape = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(multiBoundNode->spMultiBound->spShape));
+            const BSMultiBoundAABB* pshape = static_cast<const BSMultiBoundAABB*>(static_cast<BSMultiBoundShape*>(pmbn->spMultiBound->spShape));
             const NiPoint3A minPoint = pshape->Center - pshape->HalfExtents;
             umbraAABBMin.v[0] = minPoint.x;
             umbraAABBMin.v[1] = minPoint.y;
@@ -1000,18 +1000,18 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(const NiCamera* apCamera
             }
             else
             {
-                NiNode* node = ap3D->IsNode();
-                if (node && node->GetChildCount())
+                NiNode* pnode = ap3D->IsNode();
+                if (pnode && pnode->GetChildCount())
                 {
-                    const int childCount = node->GetArrayCount();
+                    const int childCount = pnode->GetArrayCount();
                     for (int i = 0; i < childCount; ++i)
                     {
-                        NiAVObject* child = node->m_kChildren.GetAt(i);
-                        if (child)
+                        NiAVObject* pchild = pnode->m_kChildren.GetAt(i);
+                        if (pchild)
                         {
-                            const bool childVisible = GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(apCamera, child, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
+                            const bool elementInChildSubtreeIsVisible = GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(apCamera, pchild, apUmbraObject, abUpdateFadeNodes, apOUTVisibleObjects,
                                                                     apOUTDynamicObjectBoundsA);
-                            isVisible = isVisible || childVisible;
+                            isVisible = isVisible || elementInChildSubtreeIsVisible;
                         }
                     }
                 }
@@ -1244,15 +1244,15 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera
                     }
                 }
             } else {
-                NiNode* node = ap3D->IsNode();
-                if (node && node->childCount) {
-                    int childCount = node->childSize;
+                NiNode* pnode = ap3D->IsNode();
+                if (pnode && pnode->childCount) {
+                    int childCount = pnode->childSize;
                     for (int i = 0; i < childCount; ++i) {
-                        NiAVObject* child = node->children[i];
-                        if (child) {
-                            bool r = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(apCamera, child, apUmbraObject, abUpdateFadeNodes,
+                        NiAVObject* pchild = pnode->children[i];
+                        if (pchild) {
+                            bool elementInChildSubtreeIsVisible = GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(apCamera, pchild, apUmbraObject, abUpdateFadeNodes,
                                                    apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
-                            isVisible = isVisible || r;
+                            isVisible = isVisible || elementInChildSubtreeIsVisible;
                         }
                     }
                 } else {

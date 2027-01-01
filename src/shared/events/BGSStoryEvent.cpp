@@ -347,15 +347,15 @@ public:
 // src: PC_PDB_2019 0x1407ec760
 void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
-    const BGSRegisteredStoryEvent* event = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventData(uiIndex);
+    const BGSRegisteredStoryEvent* pevent = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventData(uiIndex);
     apSaveGameBuffer->Write(uiID);
-    uint32_t uiuniqueID = event->uiUniqueID;
+    uint32_t uiuniqueID = pevent->uiUniqueID;
     apSaveGameBuffer->Write(uiuniqueID);
-    uint32_t uimemberCount = event->pMemberArray->size;
+    uint32_t uimemberCount = pevent->pMemberArray->size;
     apSaveGameBuffer->Write(uimemberCount);
     const uint32_t& count = uimemberCount;
     for (uint32_t i = 0; i < count; ++i) {
-        BGSRegisteredStoryEvent::MEMBER_TYPE etype = (*event->pMemberArray)[i].eType;
+        BGSRegisteredStoryEvent::MEMBER_TYPE etype = (*pevent->pMemberArray)[i].eType;
         apSaveGameBuffer->SaveDataEndian(&etype, 4, 4, 0);
         switch (etype) {
         case 0: {
@@ -515,7 +515,7 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 	apLoadGameBuffer->LoadDataEndian(&uiuniqueID, 4, 4);
 	uint32_t index = BGSStoryEventManager::QInstance().GetEventIndex(uiuniqueID);
 	uiIndex = index;
-	const BGSRegisteredStoryEvent* registered = BGSStoryEventManager::QInstance().GetEventData(index);
+	const BGSRegisteredStoryEvent* pevent = BGSStoryEventManager::QInstance().GetEventData(index);
 	uint32_t uimemberCount = 0;
 	apLoadGameBuffer->LoadDataEndian(&uimemberCount, 4, 4);
 	for (uint32_t i = 0; i < uimemberCount; ++i)
@@ -562,7 +562,7 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 			}
 			break;
 		}
-		if (i >= registered->members->size || etype != (*registered->members)[i].type)
+		if (i >= pevent->members->size || etype != (*pevent->members)[i].type)
 		{
 			memberData[i] = 0;
 		}

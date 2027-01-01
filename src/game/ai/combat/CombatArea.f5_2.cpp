@@ -163,19 +163,19 @@ public:
 void CombatAreaStandard::Update() {
     ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, pCombatController->hAttacker));
     ActorRef sptarget(ActorSource(pCombatController->spCachedTarget, pCombatController->hTarget));
-    const bool bWasTracking = bTracking;
+    const bool bwasActive = bTracking;
     bTracking = Actor_GetProcessLevel(spattacker.pObject) == PROCESS_TYPE_HIGH && !pCombatController->IsFleeing();
 
     if (bTracking) {
         bool bRecalculate = false;
-        const float fLastAttackTime = GetGroup()->GetTargetLastAttackTime(sptarget.pObject);
-        if (fLastAttackTime < fCombatAreaStandardAttackedUpdateTime_uValue_str || bWasTracking != bTracking || fBaseRadius <= 0.0f) {
+        const float flastAttackTime = GetGroup()->GetTargetLastAttackTime(sptarget.pObject);
+        if (flastAttackTime < fCombatAreaStandardAttackedUpdateTime_uValue_str || bwasActive != bTracking || fBaseRadius <= 0.0f) {
             bRecalculate = true;
         } else {
-            float delta = Actor_CalculateViewDelta(sptarget.pObject, spattacker.pObject->data.Location);
-            if (delta < DEG_30_CombatArea) {
-                float range = MapRangeClamped(delta, 0.0f, DEG_30_CombatArea, fCombatAreaStandardCheckViewConeDistanceMax_uValue_str, fCombatAreaStandardCheckViewConeDistanceMin_uValue_str);
-                if (CombatUtilities::CheckRange(sptarget.pObject, spattacker.pObject) < range)
+            float fviewDelta = Actor_CalculateViewDelta(sptarget.pObject, spattacker.pObject->data.Location);
+            if (fviewDelta < DEG_30_CombatArea) {
+                float fdistance = MapRangeClamped(fviewDelta, 0.0f, DEG_30_CombatArea, fCombatAreaStandardCheckViewConeDistanceMax_uValue_str, fCombatAreaStandardCheckViewConeDistanceMin_uValue_str);
+                if (CombatUtilities::CheckRange(sptarget.pObject, spattacker.pObject) < fdistance)
                     bRecalculate = true;
             }
         }
@@ -190,13 +190,13 @@ void CombatAreaStandard::Update() {
                 fBaseRadius = (center - sptarget.pObject->data.Location).Length();
             }
         }
-        float fRadius = (fLastAttackTime < fCombatAreaStandardAttackedTime_uValue_str ? fCombatAreaStandardAttackedBufferDistance_uValue_str : fCombatAreaStandardBufferDistance_uValue_str) + fBaseRadius;
-        if (!(fRadius > fCombatAreaStandardMinimumRadius_uValue_str))
-            fRadius = fCombatAreaStandardMinimumRadius_uValue_str;
+        float fradius = (flastAttackTime < fCombatAreaStandardAttackedTime_uValue_str ? fCombatAreaStandardAttackedBufferDistance_uValue_str : fCombatAreaStandardBufferDistance_uValue_str) + fBaseRadius;
+        if (!(fradius > fCombatAreaStandardMinimumRadius_uValue_str))
+            fradius = fCombatAreaStandardMinimumRadius_uValue_str;
         const unsigned flyState = spattacker.pObject->nFlyState;
-        fRadius *= (flyState == 0 || flyState == 5) ? 1.0f : fCombatAreaStandardFlyingRadiusMult_uValue_str;
-        if (center != Shape.center || fRadius != Shape.radius) {
-            DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, center, fRadius};
+        fradius *= (flyState == 0 || flyState == 5) ? 1.0f : fCombatAreaStandardFlyingRadiusMult_uValue_str;
+        if (center != Shape.center || fradius != Shape.radius) {
+            DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, center, fradius};
             SetShape(GenericShape(sphere));
         }
     }

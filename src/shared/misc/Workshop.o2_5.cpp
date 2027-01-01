@@ -1122,11 +1122,11 @@ bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& 
     if (!TESContainer::ContainerCanHoldForm(arRef.data.pObjectReference) || !isNotActor) {
         const TESForm* base = arRef.GetWorkshopBase();
         if (base) {
-            const BGSConstructibleObject* recipe = GetRecipe(arRef.GetWorkshopBase()->iFormID);
-            if (recipe && !recipe->IsDeleted() && recipe->pCreatedItem &&
-                (!apWorkshop || apWorkshop->HasKeyword(recipe->pBenchKeyword, 0)) &&
-                (GetStoredItemCount(*base) || recipe->Conditions.IsTrue(pPlayer_2, pPlayer_2))) {
-                const TESForm* createdItem = recipe->pCreatedItem;
+            const BGSConstructibleObject* precipe = GetRecipe(arRef.GetWorkshopBase()->iFormID);
+            if (precipe && !precipe->IsDeleted() && precipe->pCreatedItem &&
+                (!apWorkshop || apWorkshop->HasKeyword(precipe->pBenchKeyword, 0)) &&
+                (GetStoredItemCount(*base) || precipe->Conditions.IsTrue(pPlayer_2, pPlayer_2))) {
+                const TESForm* createdItem = precipe->pCreatedItem;
                 bvalid = base == createdItem;
                 if (!bvalid && createdItem && createdItem->cFormType == kFormList) {
                     bvalid = static_cast<const BGSListForm*>(createdItem)->GetItemIndex(base) >= 0;
@@ -1538,11 +1538,11 @@ Actor* GetAshpileActor(TESObjectREFR*);
 // src: PC_PDB_2019 0x1401fb180
 bool IsDeadActor(const TESObjectREFR* apItem)
 {
-    bool dead = apItem && apItem->As<Actor>() && apItem->IsDead(true) && !IsTurret(apItem) &&
+    bool result = apItem && apItem->As<Actor>() && apItem->IsDead(true) && !IsTurret(apItem) &&
         !apItem->spExtraList->HasAlias() && !apItem->HasAliasedObject();
-    if (!dead && apItem)
-        dead = GetAshpileActor(const_cast<TESObjectREFR*>(apItem)) != 0;
-    return dead;
+    if (!result && apItem)
+        result = GetAshpileActor(const_cast<TESObjectREFR*>(apItem)) != 0;
+    return result;
 }
 }
 }   // namespace ns_Workshop_IsDeadActor
@@ -1631,23 +1631,23 @@ void Workshop::UpdateAttachRefChildrenTransform(TESObjectREFR* apRefr)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&node->m_item, &spchild);
         TESObjectREFR* child = spchild.m_pObject;
         if (child != nullptr) {
-            NiAVObject* av = child->Get3D();
-            if (av != nullptr) {
+            NiAVObject* p3d = child->Get3D();
+            if (p3d != nullptr) {
                 NiUpdateData updateData;
                 updateData.fTime = 0.0f;
                 updateData.pCamera = 0;
                 updateData.camB = 0;
                 updateData.FadeNodeDepth = 0;
-                void* controller = NiObjectNET_GetController(av, BSAttachRefController_ms_RTTI);
+                void* controller = NiObjectNET_GetController(p3d, BSAttachRefController_ms_RTTI);
                 if (controller != nullptr) {
                     ((NiTimeController *)controller)->Update(*(::NiUpdateData *)&updateData);
                 }
-                NiAVObject_Update(av, &updateData);
+                NiAVObject_Update(p3d, &updateData);
 
                 NiPoint3 newangle;
-                NiMatrix3_ToEulerAnglesXYZ(&av->rotation, &newangle.x, &newangle.y, &newangle.z);
+                NiMatrix3_ToEulerAnglesXYZ(&p3d->rotation, &newangle.x, &newangle.y, &newangle.z);
                 TESObjectREFR_SetAngleOnReference(child, &newangle);
-                TESObjectREFR_SetLocationOnReference(child, &av->position);
+                TESObjectREFR_SetLocationOnReference(child, &p3d->position);
                 Workshop::UpdateAttachRefChildrenTransform(child);
             }
         }

@@ -51,11 +51,11 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
     if (uiNumBirthRateKeys > 0) {
         KeyType eBirthRateKeyType;
         kStream.Read(eBirthRateKeyType);
-        unsigned char size = NiAnimationKey_ms_keysizes[eBirthRateKeyType];
+        unsigned char ucSize = NiAnimationKey_ms_keysizes[eBirthRateKeyType];
         auto pfnCreateFunc = NiAnimationKey_ms_loaders[eBirthRateKeyType];
-        NiFloatKey* keys = pfnCreateFunc(kStream, uiNumBirthRateKeys);
-        NiAnimationKey_ms_fillderived[eBirthRateKeyType](keys, uiNumBirthRateKeys, size);
-        NiPSysEmitterCtlrData_ReplaceBirthRateKeys(this, keys, uiNumBirthRateKeys, eBirthRateKeyType);
+        NiFloatKey* pkBirthRateKeys = pfnCreateFunc(kStream, uiNumBirthRateKeys);
+        NiAnimationKey_ms_fillderived[eBirthRateKeyType](pkBirthRateKeys, uiNumBirthRateKeys, ucSize);
+        NiPSysEmitterCtlrData_ReplaceBirthRateKeys(this, pkBirthRateKeys, uiNumBirthRateKeys, eBirthRateKeyType);
     }
     unsigned uiNumEmitterActiveKeys;
     kStream.Read(uiNumEmitterActiveKeys);
@@ -63,11 +63,11 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
         KeyType eEmitterActiveKeyType = NiAnimationKey::Step;
         if (kStream.m_uiNifFileVersion >= 0x0a010068)
             kStream.Read(eEmitterActiveKeyType);
-        unsigned char size = NiAnimationKey_ms_keysizes_30[eEmitterActiveKeyType];
+        unsigned char ucSize = NiAnimationKey_ms_keysizes_30[eEmitterActiveKeyType];
         auto pfnCreateFunc = NiAnimationKey_ms_loaders_30[eEmitterActiveKeyType];
-        NiBoolKey* keys = pfnCreateFunc(kStream, uiNumEmitterActiveKeys);
-        NiAnimationKey_ms_fillderived_30[eEmitterActiveKeyType](keys, uiNumEmitterActiveKeys, size);
-        NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys(this, keys, uiNumEmitterActiveKeys, eEmitterActiveKeyType);
+        NiBoolKey* pkEmitterActiveKeys = pfnCreateFunc(kStream, uiNumEmitterActiveKeys);
+        NiAnimationKey_ms_fillderived_30[eEmitterActiveKeyType](pkEmitterActiveKeys, uiNumEmitterActiveKeys, ucSize);
+        NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys(this, pkEmitterActiveKeys, uiNumEmitterActiveKeys, eEmitterActiveKeyType);
     }
 }
 }   // namespace ns_NiPSysEmitterCtlrData_LoadBinary

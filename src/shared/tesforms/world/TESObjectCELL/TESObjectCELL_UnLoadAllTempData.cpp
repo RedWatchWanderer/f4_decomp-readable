@@ -392,9 +392,9 @@ void TESObjectCELL::UnLoadAllTempData() {
     }
     kSpinLock.Unlock();
   }
-  if (TESObjectLAND *land = TESObjectCELL_GetLand(this)) {
-    TESFile *file = TESForm_GetFile(land, -1);
-    if ((!file || TESFile_GetMaster(file)) && !(sCellFlags & 1) && pCellLand) {
+  if (TESObjectLAND *pland = TESObjectCELL_GetLand(this)) {
+    TESFile *pfile = TESForm_GetFile(pland, -1);
+    if ((!pfile || TESFile_GetMaster(pfile)) && !(sCellFlags & 1) && pCellLand) {
       MemoryContext landContext(0x69);
       delete pCellLand;
       pCellLand = 0;

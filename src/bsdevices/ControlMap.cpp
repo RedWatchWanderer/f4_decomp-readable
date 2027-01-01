@@ -169,22 +169,22 @@ bool ControlMap::ControlMap_RemapButton(Source* aEventID, uint32_t pass, int aiB
 {
     Scratch nameMatch;
     BSFixedString_ctor(&nameMatch);
-    uint32_t next = 0xFF;
+    uint32_t iIDMatch = 0xFF;
     bool bsuccess;
     if (pass > 1)
     {
-        bsuccess = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &next);
+        bsuccess = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &iIDMatch);
     }
     else
     {
         uint32_t other = pass == 0;
-        bsuccess = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &next);
+        bsuccess = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &iIDMatch);
         if (bsuccess)
         {
-            ControlMap_DoRemapButton(aEventID, other, 0xFF, &nameMatch, &next);
-            if (BSFixedString_QLength(&nameMatch) && next != 0xFF)
+            ControlMap_DoRemapButton(aEventID, other, 0xFF, &nameMatch, &iIDMatch);
+            if (BSFixedString_QLength(&nameMatch) && iIDMatch != 0xFF)
             {
-                ControlMap_DoRemapButton(&nameMatch, other, next, &nameMatch, &next);
+                ControlMap_DoRemapButton(&nameMatch, other, iIDMatch, &nameMatch, &iIDMatch);
             }
         }
     }
@@ -277,19 +277,19 @@ void __fastcall ControlMap_LoadRemappingsFromFile(ControlMap* controlMap)
         pbufferA[0] = 0;
         memset_2(&pbufferA[1], 0, 0x1FF);
 
-        unsigned int device = 0;
+        unsigned int uidevice = 0;
         do
         {
             remapFile.m_uiAbsoluteCurrentPos += remapFile.vtable->DoRead(&remapFile, pbufferA, 3);
             unsigned __int16 length = (unsigned __int16)((pbufferA[1] << 8) | pbufferA[2]);
             remapFile.m_uiAbsoluteCurrentPos += remapFile.vtable->DoRead(&remapFile, &pbufferA[3], length - 3);
 
-            ControlMap_SetMappings(controlMap, device, pbufferA, 0x200);
+            ControlMap_SetMappings(controlMap, uidevice, pbufferA, 0x200);
             ControlMap_RefreshLinkedMappings(controlMap);
 
             InputContext* context = controlMap->pControlMapA[0];
             compare = ControlMap_MappingsValueCompFunc;
-            UserEventMappingArray* mappings = &context->DeviceMappings[device];
+            UserEventMappingArray* mappings = &context->DeviceMappings[uidevice];
             unsigned int size = mappings->size;
             if (size > 1)
             {
@@ -303,8 +303,8 @@ void __fastcall ControlMap_LoadRemappingsFromFile(ControlMap* controlMap)
                         ArrayQuickSortRecursive_ControlMap(mappings, &compare, pivot + 1, last);
                 }
             }
-            ++device;
-        } while (device < 3);
+            ++uidevice;
+        } while (uidevice < 3);
 
         BSFile_Close(&remapFile);
     }
@@ -546,15 +546,15 @@ private:
 bool ControlMap::IsEventDefined(const BSFixedString& arSearchString) {
     BSAutoReadLock lock(nsControlMap_ContextArrayLock);
     UserEventMapping unused;
-    bool found = false;
-    for (unsigned int uideviceCt = 0; !found && uideviceCt < 3; ++uideviceCt) {
+    bool bfoundEntry = false;
+    for (unsigned int uideviceCt = 0; !bfoundEntry && uideviceCt < 3; ++uideviceCt) {
         typedef BSTArray<UserEvents::INPUT_CONTEXT_ID>::reverse_iterator ReverseIterator;
         for (ReverseIterator context(ContextPriorityStack.last());
-             !found && context != ReverseIterator(ContextPriorityStack.beforeBegin()); ++context) {
-            found = FindMapping(pControlMapA[*context], uideviceCt, arSearchString, unused);
+             !bfoundEntry && context != ReverseIterator(ContextPriorityStack.beforeBegin()); ++context) {
+            bfoundEntry = FindMapping(pControlMapA[*context], uideviceCt, arSearchString, unused);
         }
     }
-    return found;
+    return bfoundEntry;
 }
 }   // namespace ns_ControlMap_IsEventDefined
 
@@ -655,9 +655,9 @@ bool ControlMap::GetButtonNameFromUserEvent(const BSFixedString &arUserEvent,
         arUserEvent, aeDevice, (UserEvents::INPUT_CONTEXT_ID)aInputContextIdx,
         foundMapping);
   if (!bFound) {
-    for (unsigned int i = 0; !bFound && i < 33; ++i)
+    for (unsigned int uicontext = 0; !bFound && uicontext < 33; ++uicontext)
       bFound = GetMappingFromEventName(arUserEvent, aeDevice,
-                                       (UserEvents::INPUT_CONTEXT_ID)i,
+                                       (UserEvents::INPUT_CONTEXT_ID)uicontext,
                                        foundMapping);
   }
   if (bFound)
@@ -951,9 +951,9 @@ struct ControlMap {
 // Finds the item with the given name in one list of one group and copies it out; false when it is not there.
 bool ControlMap::ControlMap_GetMappingFromEventName(const BSFixedString& arEventName, int32_t aeContext, int32_t aeDevice, ControlMap_UserEventMapping* arOutMapping) throw()
 {
-    InputContext* lists = groups[aeContext];
-    if (lists) {
-        InputContext& items = lists[aeDevice];
+    InputContext* pcontext = groups[aeContext];
+    if (pcontext) {
+        InputContext& items = pcontext[aeDevice];
         ControlMap_UserEventMapping* item = items.begin();
         ControlMap_UserEventMapping* last = items.end();
         for (; item != last; ++item) {
@@ -1021,27 +1021,27 @@ protected:
 // src: PC_PDB_2019 0x141b29c30
 unsigned short ControlMap::GetMappings(INPUT_DEVICE aeDevice, unsigned char* apDataArray, unsigned int auiNumBytes) {
     apDataArray[0] = 5;
-    unsigned short length = 3;
+    unsigned short uicurrByteIndex = 3;
 
     MappingArray<UserEventMapping>& mappings = pControlMapA[0]->deviceMappings[aeDevice];
     UserEventMapping* it = mappings.begin();
     UserEventMapping* end = mappings.end();
     for (; it != end; ++it) {
-        if (length >= auiNumBytes) {
+        if (uicurrByteIndex >= auiNumBytes) {
             break;
         }
         if (it->remappable) {
-            apDataArray[length++] = it->indexInContext;
-            apDataArray[length++] = static_cast<unsigned char>((it->inputKey >> 24) & 0xFF);
-            apDataArray[length++] = static_cast<unsigned char>((it->inputKey >> 16) & 0xFF);
-            apDataArray[length++] = static_cast<unsigned char>((it->inputKey >> 8) & 0xFF);
-            apDataArray[length++] = static_cast<unsigned char>(it->inputKey & 0xFF);
+            apDataArray[uicurrByteIndex++] = it->indexInContext;
+            apDataArray[uicurrByteIndex++] = static_cast<unsigned char>((it->inputKey >> 24) & 0xFF);
+            apDataArray[uicurrByteIndex++] = static_cast<unsigned char>((it->inputKey >> 16) & 0xFF);
+            apDataArray[uicurrByteIndex++] = static_cast<unsigned char>((it->inputKey >> 8) & 0xFF);
+            apDataArray[uicurrByteIndex++] = static_cast<unsigned char>(it->inputKey & 0xFF);
         }
     }
 
-    apDataArray[2] = static_cast<unsigned char>(length & 0xFF);
-    apDataArray[1] = static_cast<unsigned char>((length >> 8) & 0xF0);
-    return length;
+    apDataArray[2] = static_cast<unsigned char>(uicurrByteIndex & 0xFF);
+    apDataArray[1] = static_cast<unsigned char>((uicurrByteIndex >> 8) & 0xF0);
+    return uicurrByteIndex;
 }
 }   // namespace ns_ControlMap_GetMappings
 
@@ -1108,19 +1108,19 @@ void ControlMap::SetMappings(INPUT_DEVICE aeDevice, unsigned char const* apDataA
         return;
 
     BSTArray<UserEventMapping, BSTArrayHeapAllocator>& mappings = pControlMapA[0]->DeviceMappings[aeDevice];
-    unsigned short usPos = 3;
+    unsigned short uicurrByteIndex = 3;
     unsigned short usSize = (unsigned short)((apDataArray[1] << 8) | apDataArray[2]);
-    while (usPos < usSize && usPos < uiNumBytes) {
-        unsigned char ucIndex = apDataArray[usPos++];
-        unsigned char ucByte0 = apDataArray[usPos++];
-        unsigned char ucByte1 = apDataArray[usPos++];
-        unsigned char ucByte2 = apDataArray[usPos++];
-        unsigned char ucByte3 = apDataArray[usPos++];
-        int iKey = (((ucByte0 << 8 | ucByte1) << 8 | ucByte2) << 8) | ucByte3;
+    while (uicurrByteIndex < usSize && uicurrByteIndex < uiNumBytes) {
+        unsigned char bymappingIndex = apDataArray[uicurrByteIndex++];
+        unsigned char input1 = apDataArray[uicurrByteIndex++];
+        unsigned char input2 = apDataArray[uicurrByteIndex++];
+        unsigned char input3 = apDataArray[uicurrByteIndex++];
+        unsigned char input4 = apDataArray[uicurrByteIndex++];
+        int iinputKey = (((input1 << 8 | input2) << 8 | input3) << 8) | input4;
 
-        unsigned int uiFound = Find(mappings, ucIndex, 0, &MappingsIndexEqualsFunc);
+        unsigned int uiFound = Find(mappings, bymappingIndex, 0, &MappingsIndexEqualsFunc);
         if (uiFound != (unsigned int)-1 && mappings[uiFound].bRemappable)
-            mappings[uiFound].iInputKey = iKey;
+            mappings[uiFound].iInputKey = iinputKey;
     }
 }
 }   // namespace ns_ControlMap_SetMappings
@@ -1227,17 +1227,17 @@ unsigned ArrayPartitionRecursive(BSTArray<Mapping, BSTArrayHeapAllocator>& arArr
     unsigned left = aiLowIndex;
     const Mapping& pivot = arArray[aiLowIndex];
     unsigned char temporary[sizeof(Mapping)];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && arFunctor(arArray[last], pivot) > 0)
-            --last;
-        while (left < last && arFunctor(arArray[left], pivot) <= 0)
+    unsigned iright = aiHighIndex;
+    while (left < iright) {
+        while (left < iright && arFunctor(arArray[iright], pivot) > 0)
+            --iright;
+        while (left < iright && arFunctor(arArray[left], pivot) <= 0)
             ++left;
-        if (left < last)
-            BSTArrayInternal_SwapElements(&arArray[left], &arArray[last], temporary, sizeof(temporary));
+        if (left < iright)
+            BSTArrayInternal_SwapElements(&arArray[left], &arArray[iright], temporary, sizeof(temporary));
     }
-    BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[last], temporary, sizeof(temporary));
-    return last;
+    BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[iright], temporary, sizeof(temporary));
+    return iright;
 }
 }   // namespace ns_ArrayPartitionRecursive_ControlMap
 
@@ -1303,9 +1303,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x141b2a8b0
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::ConstructItems<const ControlMap::LinkedMapping&>(
@@ -1368,14 +1368,14 @@ struct RecordArray : BSTArrayHeapAllocator, BSTArrayBase
 // Index of the first record from start on that matches, or 0xffffffff.
 uint32_t RecordArray::Find_ControlMap(const bool& arValue, uint32_t aiStartIndex, const RecordMatch& arFunctor) const
 {
-    uint32_t index = 0xffffffff;
+    uint32_t iretIndex = 0xffffffff;
     uint32_t isize = size;
-    for (uint32_t i = aiStartIndex; i < isize && index == 0xffffffff; ++i)
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xffffffff; ++i)
     {
         if (arFunctor(&items()[i], arValue))
-            index = i;
+            iretIndex = i;
     }
-    return index;
+    return iretIndex;
 }
 }   // namespace ns_Find_ControlMap_UserEventMapping_uchar
 
@@ -2445,8 +2445,8 @@ bool BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Insert(BSTArray_
     InputContextFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = pArray;
-    bool result = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, aiIndex, 4u);
-    if (result)
+    bool bres = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, aiIndex, 4u);
+    if (bres)
     {
         INPUT_CONTEXT_ID* pDest = &(pArray->pBuffer)[aiIndex];
         if (pDest != nullptr)
@@ -2454,7 +2454,7 @@ bool BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Insert(BSTArray_
             *pDest = *aValue;
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Insert
 

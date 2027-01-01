@@ -376,11 +376,11 @@ void FlameProjectile::UpdateImpl(float afDelta)
     NiPointer<TESObjectREFR> spshooter;
     // Q14: the handle goes in as a temporary copy
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ObjectRefHandle(shooter), spshooter);
-    NiAVObject* node = spshooter ? Get3D() : 0;
+    NiAVObject* p3d = spshooter ? Get3D() : 0;
 
     // Q14: the start point's y and z are read as separate globals
     NiPoint3 fireNodePos(NiPoint3::ZERO.x, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-    if (GetFireNodePos(fireNodePos) && node) {
+    if (GetFireNodePos(fireNodePos) && p3d) {
         NiMatrix3 rotate = NiMatrix3_IDENTITY;
         GetRotation(rotate, 0);
         Actor* actor = 0;
@@ -405,21 +405,21 @@ void FlameProjectile::UpdateImpl(float afDelta)
             rotate = rotate * followOffset;
             SetProjectileOrientation(rotate);
         }
-        node->rotate = rotate;
-        node->translate = fireNodePos;
+        p3d->rotate = rotate;
+        p3d->translate = fireNodePos;
         TESObjectREFR_SetLocationOnReference(this, fireNodePos);
     }
     if (fExpirationTimer == 0.0f) {
         RunTargetPick();
         CheckExplosion(afDelta);
     }
-    if (node) {
+    if (p3d) {
         if (fExpirationTimer == 0.0f) {
-            TESObjectREFR_AddMasterParticleAddonNodes(node->IsNode(), false);
-            node->SetAppCulled(false);
+            TESObjectREFR_AddMasterParticleAddonNodes(p3d->IsNode(), false);
+            p3d->SetAppCulled(false);
         } else if (fExpirationTimer > 0.3f) {
-            node->SetAppCulled(true);
-            TESObjectREFR_RemoveMasterParticleAddonNodes(node->IsNode());
+            p3d->SetAppCulled(true);
+            TESObjectREFR_RemoveMasterParticleAddonNodes(p3d->IsNode());
         }
     }
     afDelta += fExpirationTimer;

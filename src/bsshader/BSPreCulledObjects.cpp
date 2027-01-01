@@ -1857,28 +1857,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* previous = 0;
+        BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -1934,29 +1934,29 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* apTable, uint32_t auiHashValue, const uint32_t* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
+        BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
             BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* prev = 0;
             do {
-                if (cur->Key == *arKey) {
-                    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* next = cur->pNext;
+                if (pentry->Key == *arKey) {
+                    BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
+                    if (pfree == sentinel) {
                         if (prev) {
                             prev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
+                        pentry->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
                     } else {
-                        cur->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), next, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject), pfree, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiAVObject));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    prev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -1986,28 +1986,28 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_NiAVObject_pt
 {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->pNext) {
-            BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* previous = 0;
+        BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* pentry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* pprev = 0;
             do {
-                if (entry->Key == *arKey) {
+                if (pentry->Key == *arKey) {
                     removed = true;
-                    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* next = entry->pNext;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        entry->pNext = 0;
+                    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* pfree = pentry->pNext;
+                    if (pfree == table->sentinel) {
+                        if (pprev)
+                            pprev->pNext = table->sentinel;
+                        pentry->pNext = 0;
                     } else {
-                        entry->pNext = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->pNext = 0;
+                        pentry->pNext = 0;
+                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
+                        pfree->pNext = 0;
                     }
                     ++table->free;
                 } else {
-                    previous = entry;
-                    entry = entry->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -2492,16 +2492,16 @@ public:
         bool bResult = false;
         if (apTable)
         {
-            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
-            if (!pEntry->pNext)
+            Entry* phead = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!phead->pNext)
             {
-                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                 --uiFree;
                 bResult = true;
             }
             else
             {
-                Entry* pCurrent = pEntry;
+                Entry* pCurrent = phead;
                 do
                 {
                     if (pCurrent->key == aKey)
@@ -2518,19 +2518,19 @@ public:
                     Entry* pFree = GetNewEntry(apTable);
                     if (pFree)
                     {
-                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
-                        if (pEntry == pHome)
+                        Entry* pcoll = &apTable[(*this)(phead->key) & (uiCapacity - 1)];
+                        if (phead == pcoll)
                         {
-                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
-                            pEntry->pNext = pFree;
+                            ConstructEntry(pFree, phead->pNext, aKey, aValue);
+                            phead->pNext = pFree;
                         }
                         else
                         {
-                            while (pHome->pNext != pEntry)
-                                pHome = pHome->pNext;
-                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
-                            pHome->pNext = pFree;
-                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                            while (pcoll->pNext != phead)
+                                pcoll = pcoll->pNext;
+                            memcpy_s(pFree, sizeof(Entry), phead, sizeof(Entry));
+                            pcoll->pNext = pFree;
+                            ConstructEntry(phead, const_cast<Entry*>(pSentinel), aKey, aValue);
                         }
                         bResult = true;
                     }
@@ -3184,9 +3184,9 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
     if (abFreeMemory) {
         while (pAvail != nullptr) {
-            Page* nextFree = pAvail->pNext;
+            Page* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = nextFree;
+            pAvail = pnext;
         }
     }
 }
@@ -3932,19 +3932,19 @@ void BSTScatterTableBase_Rehash_BSTTuple_bool(Table_BSTScatterTableBase_Rehash_B
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* entries = (BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void* entries = (BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;
@@ -4011,19 +4011,19 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSTTuple(Table_BSTScatterTableBase_Re
 {
     unsigned int uioldsize = table->capacity;
     BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* poldTable = table->entries;
-    unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
+    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* entries = (BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void), 0, false);
-    table->capacity = newCapacity;
-    table->freeCount = newCapacity;
+    BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void* entries = (BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void), 0, false);
+    table->capacity = uinewsize;
+    table->freeCount = uinewsize;
     table->entries = entries;
-    table->freeIndex = newCapacity;
+    table->freeIndex = uinewsize;
 
     if (entries)
     {
-        for (unsigned int n = newCapacity; n; --n)
+        for (unsigned int n = uinewsize; n; --n)
         {
             entries->pNext = 0;
             ++entries;

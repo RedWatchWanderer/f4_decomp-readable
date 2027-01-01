@@ -41,14 +41,14 @@ public:
 // src: PC_PDB_2019 0x1424a4760
 bool BSActorPathingMessageQueue::TryPop(BSActorPathingMessage& arMessage)
 {
- bool result=MessagesALock.TryLock();
- if(result) {
-  result=MessagesA.size!=0;
-  if(result) {
+ bool bret=MessagesALock.TryLock();
+ if(bret) {
+  bret=MessagesA.size!=0;
+  if(bret) {
    arMessage=MessagesA[0];
    MessagesA.Remove(0,1);
   }
   MessagesALock.Unlock();
  }
- return result;
+ return bret;
 }

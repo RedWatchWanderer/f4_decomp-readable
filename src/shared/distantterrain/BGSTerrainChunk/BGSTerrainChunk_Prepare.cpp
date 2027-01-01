@@ -321,8 +321,8 @@ void BGSTerrainChunk::Prepare()
             unsigned int uiCount = spWaterNode->m_children.m_usSize;
             for (unsigned int uiIndex = 0; uiIndex < uiCount; ++uiIndex)
             {
-                BSGeometry* pGeometry = spWaterNode->m_children.m_pBase[uiIndex]->IsGeometry();
-                if (pGeometry)
+                BSGeometry* pwaterGeom = spWaterNode->m_children.m_pBase[uiIndex]->IsGeometry();
+                if (pwaterGeom)
                 {
                     BSWaterShaderProperty* pWaterProperty = new BSWaterShaderProperty;
                     pWaterProperty->uiWaterFlags |= 2;
@@ -334,8 +334,8 @@ void BGSTerrainChunk::Prepare()
                         pWaterProperty->uiWaterFlags |= 0x2000;
                     else
                         pWaterProperty->uiWaterFlags &= ~0x2000;
-                    pWaterProperty->SetupGeometry(pGeometry);
-                    pGeometry->spShaderProperty = pWaterProperty;
+                    pWaterProperty->SetupGeometry(pwaterGeom);
+                    pwaterGeom->spShaderProperty = pWaterProperty;
                     BSWaterShaderMaterial mat;
                     pWaterProperty->SetMaterial(&mat, false);
                 }

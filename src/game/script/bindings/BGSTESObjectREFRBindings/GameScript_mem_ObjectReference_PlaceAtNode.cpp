@@ -88,7 +88,7 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
                                                TESForm *arg2, unsigned arg3, bool arg4,
                                                bool arg5, bool arg6,
                                                bool arg7) throw() {
-  TESObjectREFR *result = 0;
+  TESObjectREFR *pretVal = 0;
   if (!arg2) {
     apVM->PostError("Cannot place a None object", auiStackID);
   } else {
@@ -104,7 +104,7 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
         NiMatrix3_ToEulerAnglesXYZ(&trans.m_Rotate, placerot.x, placerot.y, placerot.z);
         if (arg3) {
           TESObjectCELL *cell = apSelf->pParentCell;
-          result = GameScript_PlaceAtMeHelper(placepos, placerot, cell, TESObjectREFR_GetWorldSpace(apSelf), *arg2, arg3,
+          pretVal = GameScript_PlaceAtMeHelper(placepos, placerot, cell, TESObjectREFR_GetWorldSpace(apSelf), *arg2, arg3,
                                  TESObjectREFR_GetCalcLevel(apSelf), arg4, arg5, arg6,
                                  arg7 ? apSelf : 0);
         }
@@ -118,6 +118,6 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
     } else
       GameScript_LogFormError_TESForm(apSelf, "does not have any 3d and so cannot be placed at", apVM, auiStackID, 2);
   }
-  return result;
+  return pretVal;
 }
 }

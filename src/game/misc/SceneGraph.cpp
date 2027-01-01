@@ -117,34 +117,34 @@ public:
 // src: PC_PDB_2019 0x140d55e60
 float SceneGraph::GetFarDistance()
 {
-    float fFar; // Q14: one return (if/else chain) keeps the original register choice
+    float ffar; // Q14: one return (if/else chain) keeps the original register choice
     if (bCustomFarDistanceActive)
-        fFar = fCustomFarDistance;
+        ffar = fCustomFarDistance;
     else if (bMenuMode)
-        fFar = 20480.0f;
+        ffar = 20480.0f;
     else
     {
         bool bNoScale;
         if (tes_2 && tes_2->GetWorldSpace() && !tes_2->GetWorldSpace()->GetTerrainManager(false)->pRootNode)
         {
-            fFar = BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
+            ffar = BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
             bNoScale = false;
         }
         else
         {
-            fFar = 353840.0f;
+            ffar = 353840.0f;
             bNoScale = true;
         }
         if (tes_2 && tes_2->pInteriorCell && tes_2->pSky->eMode == 1)
         {
-            const float fClip = tes_2->pInteriorCell->GetDataClipDist();
-            if (fClip > 0.0f && !(fClip >= fFar)) // Q14: negated test keeps the original compare order
-                fFar = fClip;
+            const float finteriorDist = tes_2->pInteriorCell->GetDataClipDist();
+            if (finteriorDist > 0.0f && !(finteriorDist >= ffar)) // Q14: negated test keeps the original compare order
+                ffar = finteriorDist;
         }
         if (!bNoScale)
-            fFar = (fFar - BSSceneGraph_fNoLODFarDistanceMin_uValue_str) * BSSceneGraph_fNoLODFarDistancePct_uValue_str + BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
+            ffar = (ffar - BSSceneGraph_fNoLODFarDistanceMin_uValue_str) * BSSceneGraph_fNoLODFarDistancePct_uValue_str + BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
     }
-    return fFar;
+    return ffar;
 }
 }   // namespace ns_SceneGraph_GetFarDistance
 

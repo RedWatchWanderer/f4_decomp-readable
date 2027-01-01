@@ -399,14 +399,14 @@ void ActivateChoiceListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX 
       TESObjectREFR *pPlayer = pPlayer_2;
       sppickRef->ActivateRef(pPlayer, 0, ExtraDataList_GetCount(sppickRef->extraList), false, false, false);
     } else if (uiIndex < ActivateChoiceListA.size()) {
-      BGSEntryPointFunctionDataActivateChoice *pChoice = ActivateChoiceListA[uiIndex];
-      unsigned short usEntryID = BGSEntryPointFunctionData_GetID(pChoice);
-      BGSPerk *pPerk = BGSEntryPointFunctionData_GetParentPerk(pChoice);
-      if (usEntryID != 0xffff && pPerk)
-        TESObjectREFR_Events::SendPerkEntryRun(pPerk->iFormID, usEntryID, NiPointer<TESObjectREFR>(sppickRef),
+      BGSEntryPointFunctionDataActivateChoice *pselectedChoice = ActivateChoiceListA[uiIndex];
+      unsigned short usid = BGSEntryPointFunctionData_GetID(pselectedChoice);
+      BGSPerk *pPerk = BGSEntryPointFunctionData_GetParentPerk(pselectedChoice);
+      if (usid != 0xffff && pPerk)
+        TESObjectREFR_Events::SendPerkEntryRun(pPerk->iFormID, usid, NiPointer<TESObjectREFR>(sppickRef),
                                                NiPointer<TESObjectREFR>(pPlayer_2));
-      if (pChoice->pSpell)
-        pPlayer_2->QuickRelease(pChoice->pSpell, sppickRef, 0);
+      if (pselectedChoice->pSpell)
+        pPlayer_2->QuickRelease(pselectedChoice->pSpell, sppickRef, 0);
     }
   }
 }

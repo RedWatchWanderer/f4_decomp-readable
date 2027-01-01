@@ -213,15 +213,15 @@ void CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearch *apSearch) {
         }
 
     } else {
-        unsigned side = spSearchData->uiDirection & 1;
+        unsigned uileft = spSearchData->uiDirection & 1;
         if (!pSearch->spRequest->Updating()) {
             spSearchData->Setup(pSearch->pBuilder->StartLocation.Location, pSearch->spRequest->Goal_Location_Location);
             float halfTurn = DEG_90_CombatBehaviorFlankingMovement;
-            side =
+            uileft =
                 halfTurn > fabsf(GetAngleDelta(halfTurn + spSearchData->fStartAngle, pSearch->spRequest->Tangent));
         }
         for (unsigned i = 0; i < iCombatFlankingDirectionOffsetCount_uValue_str + 1; ++i) {
-            spSearchData->uiDirection = side + i * 2;
+            spSearchData->uiDirection = uileft + i * 2;
             pSearch->AddStartNode(startNode, 0.0f);
         }
         if (pSearch->spRequest->Updating()) {
@@ -231,7 +231,7 @@ void CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearch *apSearch) {
                 angle = 0;
             else {
 
-                if (side) {
+                if (uileft) {
                     float start = spSearchData->fStartAngle;
                     angle = start - vec.GetZAngleFromVector();
                 } else {

@@ -766,7 +766,7 @@ private:
 bool BGSProcedureSandboxExecState::GenerateAndSubmitPathRequestToRandomFurniture(Actor* apActor)
 {
     unsigned int uiTargetCount = PotentialTargets.QSize();
-    unsigned int uiTotalScore = 0;
+    unsigned int uitotalScore = 0;
     bool bResult = false;
     BSScrapArray<unsigned int> uitempFurnitureScoresA;
     uitempFurnitureScoresA.InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&uitempFurnitureScoresA), uiTargetCount, sizeof(unsigned int));
@@ -784,16 +784,16 @@ bool BGSProcedureSandboxExecState::GenerateAndSubmitPathRequestToRandomFurniture
                     ? rkTarget.iCachedScore
                     : (unsigned int)ceilf((float)rkTarget.iCachedScore * fStandingEnterOnlyWeightMultiplier_uValue_str);
                 uitempFurnitureScoresA.Add(uiScore);
-                uiTotalScore += uiScore;
+                uitotalScore += uiScore;
             }
             else
             {
                 uitempFurnitureScoresA.PushBack(0);
             }
         }
-        if (uiTotalScore)
+        if (uitotalScore)
         {
-            int iRemaining = BSRandom::UnsignedInt(uiTotalScore);
+            int iRemaining = BSRandom::UnsignedInt(uitotalScore);
             for (unsigned int uiTargetIndex = 0; uiTargetIndex < uitempFurnitureScoresA.QSize(); ++uiTargetIndex)
             {
                 iRemaining -= uitempFurnitureScoresA[uiTargetIndex];
@@ -839,7 +839,7 @@ bool BGSProcedureSandboxExecState::GenerateAndSubmitPathRequestToRandomFurniture
                         }
                     }
 
-                    unsigned int uiQueueSize = EntryIndexPriorityqueue.QSize();
+                    unsigned int uientryTotal = EntryIndexPriorityqueue.QSize();
                     bool bPopped = true;
                     // Q14: declare uiSkip before rkFurniture so the target offset stays split into rcx
                     unsigned int uiSkip = 0;
@@ -862,7 +862,7 @@ bool BGSProcedureSandboxExecState::GenerateAndSubmitPathRequestToRandomFurniture
                                     RefSmartPointer spFurnitureRef(PotentialTargets[uiTargetIndex].hTarget);
                                     if (!spFurnitureRef)
                                     {
-                                        rkFurniture.AdvanceAttempt(uiQueueSize);
+                                        rkFurniture.AdvanceAttempt(uientryTotal);
                                     }
                                     else
                                     {
@@ -896,7 +896,7 @@ bool BGSProcedureSandboxExecState::GenerateAndSubmitPathRequestToRandomFurniture
                                             rkFurniture.CurrentPathToEntry.fLeftFootAnimTime = rkPointAfter.fLeftFootAnimTime;
                                             rkFurniture.CurrentPathToEntry.fRightFootAnimTime = rkPointAfter.fRightFootAnimTime;
                                             rkFurniture.uiCurrentPathToMarkerID = rkMarkerAfter.iMarkerId;
-                                            rkFurniture.AdvanceAttempt(uiQueueSize);
+                                            rkFurniture.AdvanceAttempt(uientryTotal);
                                             rkFurniture.spPathToRequest = sppathRequest;
                                             rkFurniture.uiCurrentProcedureTargetIndex = uiTargetIndex;
                                             ++iNumPendingPathRequests;

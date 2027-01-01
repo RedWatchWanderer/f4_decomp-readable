@@ -248,27 +248,27 @@ public:
 // src: reasoned name (loads the chunks shared by the conversation scene actions; called from their Load)
 bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
 {
-    bool handled = false;
+    bool bres = false;
     const ChunkID chunk = apFile->TESFile_GetTESChunk();
-    for (uint32_t i = 0; !handled && i < 4; ++i) {
+    for (uint32_t i = 0; !bres && i < 4; ++i) {
         if (chunk == pResponseTopicChunksA[i]) {
             uint32_t formID = 0;
             apFile->TESFile_GetChunkData_uint(&formID, 4);
             pResponseTopicsA[i] = (TESTopic*)(uintptr_t)formID;
-            handled = true;
+            bres = true;
         } else if (chunk == pResponseSubtypeChunksA[i]) {
-            uint32_t formID = 0;
-            apFile->TESFile_GetChunkData_uint(&formID, 4);
-            pResponseSubtypeKeywordsA[i] = (BGSKeyword*)(uintptr_t)(formID == 2 ? 0 : formID);
-            handled = true;
+            uint32_t iid = 0;
+            apFile->TESFile_GetChunkData_uint(&iid, 4);
+            pResponseSubtypeKeywordsA[i] = (BGSKeyword*)(uintptr_t)(iid == 2 ? 0 : iid);
+            bres = true;
         }
     }
-    if (!handled) {
+    if (!bres) {
         if (apFile->TESFile_GetTESChunk() == CHUNK_ONAM) {
         uint32_t formID = 0;
         if (apFile->TESFile_GetChunkData_uint(&formID, 4))
             m_onam = (TESTopic*)(uintptr_t)formID;
-            handled = true;
+            bres = true;
         } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_currentform_sFormVersion >= 0x42 || GetType() == 5)) {
         const uint32_t count = apFile->m_actualChunkSize >> 2;
         if (count) {
@@ -279,10 +279,10 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
                 iHeadTrackTargetA.data_()[i] = pids[i];
             GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Deallocate(pids);
         }
-            handled = true;
+            bres = true;
         }
     }
-    return handled;
+    return bres;
 }
 }   // namespace ns_BGSSceneActionConversationBase_LoadChunk
 
@@ -630,9 +630,9 @@ bool BGSSceneActionConversationBase::ShouldFaceTarget(BGSScene* apParentScene)
     if (apParentScene) {
         TESObjectREFR* ref = LookupReference(apParentScene->pParentQuest->TESQuest_GetAliasedRef(m_actorID));
         if (ref) {
-            Actor* actor = ref->m_formType == 0x41 ? (Actor*)ref : 0;
-            if (actor && actor->m_currentProcess && actor->m_currentProcess->AIProcess_GetOccupiedFurniture().iBits != BSUntypedPointerHandle_21_5_hNull) {
-                TESObjectREFR* furniture = LookupReference(actor->m_currentProcess->AIProcess_GetOccupiedFurniture());
+            Actor* pact = ref->m_formType == 0x41 ? (Actor*)ref : 0;
+            if (pact && pact->m_currentProcess && pact->m_currentProcess->AIProcess_GetOccupiedFurniture().iBits != BSUntypedPointerHandle_21_5_hNull) {
+                TESObjectREFR* furniture = LookupReference(pact->m_currentProcess->AIProcess_GetOccupiedFurniture());
                 if (!((TESFurniture*)furniture->m_baseForm)->QMustExitToTalk())
                     result = false;
                 furniture->m_handleRefObject.DecRefHandle();
@@ -843,29 +843,29 @@ bool ScatterTable64_Remove_1402c1900(ScatterTable64* table, ScatterTableEntry64*
 {
     bool removed = false;
     if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
+        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+        if (pentry->next) {
+            ScatterTableEntry64* pprev = 0;
             do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
+                if (pentry->key == *key) {
+                    ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
+                    if (pfree == table->sentinel) {
+                        if (pprev) {
+                            pprev->next = table->sentinel;
                         }
-                        entry->next = 0;
+                        pentry->next = 0;
                     } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
+                        pentry->next = 0;
+                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
+                        pfree->next = 0;
                     }
                     ++table->freeCount;
                 } else {
-                    prev = entry;
-                    entry = entry->next;
+                    pprev = pentry;
+                    pentry = pentry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && pentry != table->sentinel);
         }
     }
     return removed;
@@ -964,13 +964,13 @@ bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(Hash
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            Fill(bucket, table->chainEnd, key, value);
+        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!phead->next) {
+            Fill(phead, table->chainEnd, key, value);
             --table->freeCount;
             inserted = true;
         } else {
-            HashEntry* entry = bucket;
+            HashEntry* entry = phead;
             bool found = false;
             do {
                 if (entry->key == *key) {
@@ -984,18 +984,18 @@ bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(Hash
             if (!found) {
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(table, entries);
                 if (freeEntry) {
-                    uint32_t homeIndex = uint32_t(bucket->key >> 3) & (table->capacity - 1);
-                    HashEntry* home = &entries[homeIndex];
-                    if (bucket == home) {
-                        Fill(freeEntry, bucket->next, key, value);
-                        bucket->next = freeEntry;
+                    uint32_t homeIndex = uint32_t(phead->key >> 3) & (table->capacity - 1);
+                    HashEntry* pcoll = &entries[homeIndex];
+                    if (phead == pcoll) {
+                        Fill(freeEntry, phead->next, key, value);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != bucket) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                        home->next = freeEntry;
-                        Fill(bucket, table->chainEnd, key, value);
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+                        pcoll->next = freeEntry;
+                        Fill(phead, table->chainEnd, key, value);
                     }
                     inserted = true;
                 }

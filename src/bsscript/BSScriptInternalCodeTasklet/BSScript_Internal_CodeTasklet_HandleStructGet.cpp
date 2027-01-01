@@ -235,9 +235,9 @@ void BSScript::Internal::CodeTasklet::HandleStructGet(BSBitReader& arArgStream)
     Variable* pmemberVar;
     ScrapFrame svarName;
 
-    bool bRead = (ByteCode::Argument::ReadBitStream(svarName.args.destVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
-    bRead = (ByteCode::Argument::ReadBitStream(svarName.args.structVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
-    if ((ByteCode::Argument::ReadBitStream(svarName.args.memberArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead) {
+    bool bargsValid = (ByteCode::Argument::ReadBitStream(svarName.args.destVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
+    bargsValid = (ByteCode::Argument::ReadBitStream(svarName.args.structVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid;
+    if ((ByteCode::Argument::ReadBitStream(svarName.args.memberArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bargsValid) {
         svarName.pstructVar = 0;
         bool bisSelf;
         bool bisState;

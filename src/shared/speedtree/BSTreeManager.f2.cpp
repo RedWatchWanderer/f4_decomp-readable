@@ -202,10 +202,10 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
   tangent.x = -wind.y;
   tangent.y = wind.x;
   tangent.z = 0;
-  float phase = static_cast<float>(start);
-  for (unsigned i = start; i < end; ++i, ++phase) {
+  float fj = static_cast<float>(start);
+  for (unsigned i = start; i < end; ++i, ++fj) {
     const BoneData &bone = apBones[i];
-    const NiMatrix3 &parent = apParentRots[bone.uiParentWorldBoneRotationIndex];
+    const NiMatrix3 &rparentWorld = apParentRots[bone.uiParentWorldBoneRotationIndex];
     if (!(S19_BSTreeManager & 1)) {
       S19_BSTreeManager |= 1;
       unitZ.x = 0;
@@ -213,13 +213,13 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
       unitZ.z = 1;
     }
     NiPoint3 trunkAxis;
-    trunkAxis = parent * unitZ;
-    NiPoint3 offset = bone.kWorldBoneDir;
-    offset.z = 0;
-    offset.Unitize();
+    trunkAxis = rparentWorld * unitZ;
+    NiPoint3 branchAxis = bone.kWorldBoneDir;
+    branchAxis.z = 0;
+    branchAxis.Unitize();
     NiPoint3 branchWindTangent;
-    branchWindTangent = RotateTangent(parent, tangent);
-    const float dota = offset.Dot(wind);
+    branchWindTangent = RotateTangent(rparentWorld, tangent);
+    const float dota = branchAxis.Dot(wind);
     const float back = arData.fBackAmplitude;
     const float front = arData.fFrontAmplitude;
     float amplitude;
@@ -230,15 +230,15 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
       float value = front > t ? front : t;
       amplitude = back < value ? back : value;
     }
-    const float speed = dota > 0 ? arData.fFrontFrequency : arData.fBackFrequency;
+    const float frequency0 = dota > 0 ? arData.fFrontFrequency : arData.fBackFrequency;
     const float fSideAmplitude = arData.fSideAmplitude;
     const float time =
-        (apTreeNode->fRunningTime + s_fCosTableA[static_cast<int>((512.0f / NI_TWO_PI_BSTreeManager) * phase) & 511]) *
+        (apTreeNode->fRunningTime + s_fCosTableA[static_cast<int>((512.0f / NI_TWO_PI_BSTreeManager) * fj) & 511]) *
         afWindStrength;
-    const float side = GetWindNoise(time * arData.fSideFrequency, WIND_TYPE_TURBULENT);
-    const float bend = GetWindNoise(time * speed, WIND_TYPE_TURBULENT);
-    NiQuaternion quatFrontAndBack(bend * amplitude, branchWindTangent);
-    NiQuaternion quatSide(side * fSideAmplitude, trunkAxis);
+    const float wind1 = GetWindNoise(time * arData.fSideFrequency, WIND_TYPE_TURBULENT);
+    const float wind0 = GetWindNoise(time * frequency0, WIND_TYPE_TURBULENT);
+    NiQuaternion quatFrontAndBack(wind0 * amplitude, branchWindTangent);
+    NiQuaternion quatSide(wind1 * fSideAmplitude, trunkAxis);
     NiQuaternion finalQuat;
     finalQuat.Slerp(fabsf(dota), quatSide, quatFrontAndBack);
     NiMatrix3 rMatrix;
@@ -289,16 +289,16 @@ unsigned ArrayPartitionRecursive(BSTArray<BSTreeNode*, BSTArrayHeapAllocator>& a
 {
     unsigned left = aiLowIndex;
     BSTreeNode* const& pivot = arArray[aiLowIndex];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && arFunctor(arArray[last], pivot) > 0)
-            --last;
-        while (left < last && arFunctor(arArray[left], pivot) <= 0)
+    unsigned iright = aiHighIndex;
+    while (left < iright) {
+        while (left < iright && arFunctor(arArray[iright], pivot) > 0)
+            --iright;
+        while (left < iright && arFunctor(arArray[left], pivot) <= 0)
             ++left;
-        if (left < last)
-            std::swap(arArray[left], arArray[last]);
+        if (left < iright)
+            std::swap(arArray[left], arArray[iright]);
     }
-    std::swap(arArray[aiLowIndex], arArray[last]);
-    return last;
+    std::swap(arArray[aiLowIndex], arArray[iright]);
+    return iright;
 }
 }   // namespace ns_ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator

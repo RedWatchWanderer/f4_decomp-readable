@@ -918,15 +918,15 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, Projectile*
     pAmmo = apProjectile->pAmmoSource;
     hSourceRef = apProjectile->GetHandle();
     fHealthDamage = apProjectile->fDamage;
-    float fProjectileCount;
+    float fnumProjectiles;
     if (Weapon.QObject())
-        fProjectileCount = (float)Weapon.QObject()->GetNumProjectiles(Weapon.QInstanceData());
+        fnumProjectiles = (float)Weapon.QObject()->GetNumProjectiles(Weapon.QInstanceData());
     else
-        fProjectileCount = 1.0f;
+        fnumProjectiles = 1.0f;
     float fPower = 0.0f;
     if (apProjectile->fPower >= 0.0f)
         fPower = apProjectile->fPower;
-    float fdamageMult = apProjectile->GetDistanceDamageMult(apTarget) * fPower * fProjectileCount;
+    float fdamageMult = apProjectile->GetDistanceDamageMult(apTarget) * fPower * fnumProjectiles;
     fHealthDamage *= fdamageMult;
     float fcritDamageHealth = DetermineCriticalDamage();
     float fcritDamagePhysical = fcritDamageHealth;
@@ -943,9 +943,9 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, Projectile*
     fPhysicalDamage += fcritDamagePhysical;
     SetTargetedLimb(apProjectile);
     ReduceDamage(!IsFlagSet(HD_BLOCK_CANDIDATE));
-    if (fProjectileCount > 1.0f)
+    if (fnumProjectiles > 1.0f)
     {
-        float fperProjectileMult = 1.0f / fProjectileCount;
+        float fperProjectileMult = 1.0f / fnumProjectiles;
         fHealthDamage *= fperProjectileMult;
         fPhysicalDamage *= fperProjectileMult;
         fTotalDamage *= fperProjectileMult;
@@ -1241,10 +1241,10 @@ public:
     void ApplyTypedDamageToDestructibleRef(TESObjectREFR* target, float multiplier);
 };
 void HitData::ApplyTypedDamageToDestructibleRef(TESObjectREFR* apTarget, float afDamageMultiplier) {
-    BGSDestructibleObjectForm* destruction = apTarget ? BGSDestructibleObjectForm::GetDestructionForm(apTarget->data_pObjectReference) : 0;
-    InstanceData* data = Weapon_spInstanceData ? Weapon_spInstanceData : Weapon_pObject ? Weapon_pObject->methods->GetInstanceData(Weapon_pObject) : 0;
-    if (destruction && data && data->damages) {
-        Damages* values = data->damages;
+    BGSDestructibleObjectForm* pdestruct = apTarget ? BGSDestructibleObjectForm::GetDestructionForm(apTarget->data_pObjectReference) : 0;
+    InstanceData* pweapData = Weapon_spInstanceData ? Weapon_spInstanceData : Weapon_pObject ? Weapon_pObject->methods->GetInstanceData(Weapon_pObject) : 0;
+    if (pdestruct && pweapData && pweapData->damages) {
+        Damages* values = pweapData->damages;
         DamageValue* it = 0;
         if (values->size) it = static_cast<DamageValue*>(values->data);
         DamageValue* end = values->size ? static_cast<DamageValue*>(values->data) + values->size : 0;
@@ -1547,7 +1547,7 @@ extern "C" float BSRandom_Float0To1();
 
 float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
 {
-    bool bCritical = false;
+    bool bcritical = false;
 
     ActorRef spaggressor;
     spaggressor.m_pObject = nullptr;
@@ -1577,7 +1577,7 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
             BGSEntryPoint_HandleEntryPoint(154, spaggressor.m_pObject, &Weapon_pObject, &fchance);
 
         float chance = fchance * 0.01f;
-        bCritical = chance >= BSRandom_Float0To1();
+        bcritical = chance >= BSRandom_Float0To1();
 
         RefrRef spsource;
         spsource.m_pObject = nullptr;
@@ -1585,19 +1585,19 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
         if (spsource.m_pObject != nullptr)
         {
             if (spsource.m_pObject->vtable->isProjectile(spsource.m_pObject) != nullptr &&
-                (bCritical || (((unsigned char)(spsource.m_pObject->formFlags >> 24) & 1) != 0)))
-                bCritical = true;
+                (bcritical || (((unsigned char)(spsource.m_pObject->formFlags >> 24) & 1) != 0)))
+                bcritical = true;
             BSHandleRefObject* ref = &spsource.m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
                 ref->vtable->deleteThis(ref);
         }
     }
 
-    if (!bCritical && spVATSCommand != nullptr)
-        bCritical = ((unsigned char)(spVATSCommand->criticalAttack >> 1) & 1) != 0;
+    if (!bcritical && spVATSCommand != nullptr)
+        bcritical = ((unsigned char)(spVATSCommand->criticalAttack >> 1) & 1) != 0;
 
     float result = 0.0f;
-    if (bCritical)
+    if (bcritical)
     {
         uiFlags |= HitData_Flag::HD_CRITICAL;
         if (Weapon_pObject != nullptr)

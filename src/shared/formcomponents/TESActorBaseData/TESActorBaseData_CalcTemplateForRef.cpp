@@ -830,7 +830,7 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
     TESForm_ReserveUnloadedFormID(pnewbase->GetFormID());
     apRef->SetLeveledCreature(poriginalBase, ptemplateA);
     apRef->SetObjectReference(pnewbase);
-    Actor* pactor = AsActor(apRef);
+    Actor* pact = AsActor(apRef);
     apRef->spExtraList.pPtr->RemoveExtra(EXTRA_OBJECTINSTANCE);
     apRef->spExtraList.pPtr->RemoveExtra(EXTRA_INSTANCE_DATA);
     BGSMod::Template::Items::CreateInstanceDataForReference(apRef, &traitfilter, traitfilter.IsEmpty());
@@ -838,17 +838,17 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
     {
         apRef->RemoveNonAliasInventoryItems();
         apRef->InitScripts();
-        if (pactor)
+        if (pact)
         {
-            pactor->CalculateGuard();
-            pactor->CalculateMount();
-            pactor->SetNotShowOnStealthMeter(pactor->GetNPC() && pactor->GetNPC()->kActorBaseData.GetNotShownOnStealthMeter());
+            pact->CalculateGuard();
+            pact->CalculateMount();
+            pact->SetNotShowOnStealthMeter(pact->GetNPC() && pact->GetNPC()->kActorBaseData.GetNotShownOnStealthMeter());
         }
         apRef->InitInventoryIfRequired(false);
     }
-    if (pactor)
+    if (pact)
     {
-        pactor->SwitchRace(pactor->GetNPC()->pFormRace, false, true);
-        pactor->ClearCachedActorValues(true);
+        pact->SwitchRace(pact->GetNPC()->pFormRace, false, true);
+        pact->ClearCachedActorValues(true);
     }
 }

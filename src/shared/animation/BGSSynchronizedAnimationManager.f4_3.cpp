@@ -305,11 +305,11 @@ bool GetMatchingSyncEvent(const SubgraphIdentifier &arGraphIdentifier,
   if (table && table->get(arGraphIdentifier, sync) &&
       sync->events.get(arEventName, event)) {
     BGSSynchronizedAnimationManager_SceneEventData_operator_assign(&eventData, event);
-    bool matched = false;
+    bool bsyncEvent = false;
     GraphArray behaviorRootA;
     apTargetRef->methods->graphs(apTargetRef, 0, behaviorRootA);
-    for (unsigned i = 0; i < behaviorRootA.size && !matched; ++i)
-      matched = GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(behaviorRootA.data[i].Identifier, eventData, arFoundEvent);
+    for (unsigned ui = 0; ui < behaviorRootA.size && !bsyncEvent; ++ui)
+      bsyncEvent = GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(behaviorRootA.data[ui].Identifier, eventData, arFoundEvent);
     result = true;
   }
   return result;
@@ -570,15 +570,15 @@ bool GetMatchingSyncEvent(const SubgraphIdentifier& subgraph, const TESObjectREF
 bool GetMatchingSyncEvent(const TESObjectREFR* apRef, const BSFixedString& arEventName, const TESObjectREFR* apTargetRef, BSFixedString& arFoundEvent)
 {
     AllocatorContext context(0x73);
-    bool found = false;
+    bool bsyncEvent = false;
     if (apRef && apTargetRef) {
         BSScrapArray<BGSBehaviorRootData> behaviorRootA(5);
         apRef->GetBehaviorRootData(false, behaviorRootA);
-        for (uint32_t i = 0; i < behaviorRootA.base.size && !found; ++i) {
-            found = GetMatchingSyncEvent(behaviorRootA.GetData()[i].identifier, apTargetRef, arEventName, arFoundEvent);
+        for (uint32_t ui = 0; ui < behaviorRootA.base.size && !bsyncEvent; ++ui) {
+            bsyncEvent = GetMatchingSyncEvent(behaviorRootA.GetData()[ui].identifier, apTargetRef, arEventName, arFoundEvent);
         }
     }
-    return found;
+    return bsyncEvent;
 }
 }   // namespace ns_GetMatchingSyncEvent_TESObjectREFR
 

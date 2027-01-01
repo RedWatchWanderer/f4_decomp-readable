@@ -426,15 +426,15 @@ namespace {
 bool latentMem_Sound_PlayAndWait(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSSoundDescriptorForm* apSelf, TESObjectREFR* source) throw()
 {
     if (source) {
-        NiAVObject* object3D = source->Get3D();
-        if (object3D) {
+        NiAVObject* pobj3D = source->Get3D();
+        if (pobj3D) {
             if (GameScript_mem_Sound_Play_data && TESAudio::SoundDistanceTest(*apSelf, *source, 0)) {
-                BSSoundHandle handle;
+                BSSoundHandle hsoundHandle;
                 float fdistance = BSAudioManager_QInstance()->GetListenerDistance(source->location);
-                BSAudioManager_QInstance()->GetSoundHandle(handle, *apSelf, fdistance, 0x11, 0);
-                handle.SetObjectToFollow(object3D);
-                if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->WaitForSoundFinished(handle, auiStackID, apVM)) {
-                    handle.Play();
+                BSAudioManager_QInstance()->GetSoundHandle(hsoundHandle, *apSelf, fdistance, 0x11, 0);
+                hsoundHandle.SetObjectToFollow(pobj3D);
+                if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->WaitForSoundFinished(hsoundHandle, auiStackID, apVM)) {
+                    hsoundHandle.Play();
                     return true;
                 }
                 apVM->PostErrorToLogger("Failed to set up sound callback", auiStackID, BSScript::ErrorLogger::kError);

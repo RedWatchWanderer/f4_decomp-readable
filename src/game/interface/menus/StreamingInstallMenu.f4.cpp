@@ -454,19 +454,19 @@ void BSStringUtilities_SplitString_StreamingInstallMenu(const char* apString, co
     }
 
     uint32_t subStringLength = (uint32_t)strlen(apSubString);
-    char* segment = buffer;
-    char* match = BSstristr_TESDataHandler(segment, apSubString);
+    char* plastString = buffer;
+    char* match = BSstristr_TESDataHandler(plastString, apSubString);
 
     while (match != 0)
     {
         *match = 0;
-        if (abAllowEmptyFields || *segment != 0)
+        if (abAllowEmptyFields || *plastString != 0)
         {
             BSString temp;
             temp.pData = 0;
             temp.length = 0;
             temp.capacity = 0;
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(&temp, segment, 0);
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(&temp, plastString, 0);
 
             {
                 AllocatorFunctor functor;
@@ -495,17 +495,17 @@ void BSStringUtilities_SplitString_StreamingInstallMenu(const char* apString, co
                 }
             }
         }
-        segment = match + subStringLength;
-        match = BSstristr_TESDataHandler(segment, apSubString);
+        plastString = match + subStringLength;
+        match = BSstristr_TESDataHandler(plastString, apSubString);
     }
 
-    if (abAllowEmptyFields || *segment != 0)
+    if (abAllowEmptyFields || *plastString != 0)
     {
         BSString temp;
         temp.pData = 0;
         temp.length = 0;
         temp.capacity = 0;
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&temp, segment, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&temp, plastString, 0);
 
         AllocatorFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

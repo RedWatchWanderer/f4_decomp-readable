@@ -213,12 +213,12 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
     VATSCommand *spvatsCommand = 0;
 
     if (VATS_GetConditionFunctionAction(BSTSingletonSDMBase_pinstanceS_VATS, &spvatsCommand)) {
-        NiAVObject *aim = spvatsCommand->GetAimAtObject();
-        if (aim) {
+        NiAVObject *ptargetNode = spvatsCommand->GetAimAtObject();
+        if (ptargetNode) {
             __declspec(align(16)) NiPoint3A fromPos, toPos;
-            NiAVObject *fire = Actor_GetFireNode(self, BGSEquipIndex_DEFAULT);
-            if (fire) {
-                fromPos = fire->GetWorldTranslate();
+            NiAVObject *pfireObj = Actor_GetFireNode(self, BGSEquipIndex_DEFAULT);
+            if (pfireObj) {
+                fromPos = pfireObj->GetWorldTranslate();
                 if (self == TESObjectREFR_pPlayerRefr && !Methods(pPlayer_2).Is3rdPersonVisible(pPlayer_2))
                     _mm_store_ps(&fromPos.x, _mm_add_ps(_mm_load_ps(&NiTransform_PlayerAdjust.x), _mm_load_ps(&fromPos.x)));
             } else {
@@ -226,7 +226,7 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
                 fromPos = *Methods(self).GetLookingAtLocation(self, &lookingAt);
             }
 
-            toPos = aim->GetWorldTranslate();
+            toPos = ptargetNode->GetWorldTranslate();
             bhkNPCollisionObject *pcollisionObj = bhkNPCollisionObject_GetbhkNPCollisionObject(spvatsCommand->GetAimAtObject());
             if (pcollisionObj) {
                 hkAabb hkbound;

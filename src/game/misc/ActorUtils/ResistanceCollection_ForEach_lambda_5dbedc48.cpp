@@ -104,13 +104,13 @@ void ResistanceCollection::ForEach(const ApplyResistances& functor)
     for (const_iterator it = begin(); it != end(); ++it)
     {
         const BGSDamageType* pdamageType = 0;
-        int iValue = 0;
+        int uivalue = 0;
         if (it.operator->())
         {
             pdamageType = it->pKey;
-            iValue = it->iValue;
+            uivalue = it->iValue;
         }
-        functor(pdamageType, iValue);
+        functor(pdamageType, uivalue);
     }
 }
 }

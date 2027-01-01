@@ -434,12 +434,12 @@ LooksMenu::LooksMenu(const UIMessage&)
     }
 
     menuObj.SetMember("visible", Scaleform::GFx::Value(false));
-    const int eSex = Actor_GetSex(LooksMenuUtils_pChargenUtils[0]->GetActor());
-    if (eSex == 0) {
+    const int selectedSex = Actor_GetSex(LooksMenuUtils_pChargenUtils[0]->GetActor());
+    if (selectedSex == 0) {
         if (sFaceRegionMaskMale_uValue_str)
             BSTextureDB_Request_char(sFaceRegionMaskMale_uValue_str, &hFacePickMask[0], true, false, 0xff, 0, false, false, true);
     }
-    if (eSex != 0 || LooksMenuUtils_pChargenUtils[1]) {
+    if (selectedSex != 0 || LooksMenuUtils_pChargenUtils[1]) {
         if (sFaceRegionMaskFemale_uValue_str)
             BSTextureDB_Request_char(sFaceRegionMaskFemale_uValue_str, &hFacePickMask[1], true, false, 0xff, 0, false, false, true);
     }
@@ -491,17 +491,17 @@ LooksMenu::LooksMenu(const UIMessage&)
             TESObjectREFR_SetLocationOnReference(spMirrorTarget, Main_spWorldRoot->pNode->kWorldTranslate);
         }
     }
-    const TESRace* pIDs = Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())->pFormRace;
-    const unsigned int uiFirst = pIDs->Data_eHairObject;
-    const unsigned int uiSecond = pIDs->Data_eHeadObject;
+    const TESRace* prace = Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())->pFormRace;
+    const unsigned int hairBip = prace->Data_eHairObject;
+    const unsigned int headBip = prace->Data_eHeadObject;
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x10, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x11, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x12, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x13, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x14, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x16, true);
-    Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), uiFirst, true);
-    Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), uiSecond, true);
+    Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), hairBip, true);
+    Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), headBip, true);
     BSTSingletonSDMBase_pinstanceS_MenuCursor->fValue = fGamepadCursorSpeedLooksMenu_G_uValue_str;
     DirtyA[0] = false;
     DirtyA[1] = false;
@@ -1027,9 +1027,9 @@ LooksMenu::~LooksMenu() {
             TESNPC_ApplyChangesToTemplatedNPCs(PlayerSpouseFemale_pForm);
     }
     if (LooksMenu_uiSelectedCharacter == 1 && LooksMenuUtils_pSwapTarget) {
-        Actor *pactor = LooksMenuUtils_pSwapTarget->cFormType == 0x41 ? LooksMenuUtils_pSwapTarget : 0;
-        if (pactor && LooksMenuUtils_pChargenUtils[0] && LooksMenuUtils_pChargenUtils[1]) {
-            BGSChargenUtils_CopyToActor(LooksMenuUtils_pChargenUtils[0], *pactor);
+        Actor *pswapActor = LooksMenuUtils_pSwapTarget->cFormType == 0x41 ? LooksMenuUtils_pSwapTarget : 0;
+        if (pswapActor && LooksMenuUtils_pChargenUtils[0] && LooksMenuUtils_pChargenUtils[1]) {
+            BGSChargenUtils_CopyToActor(LooksMenuUtils_pChargenUtils[0], *pswapActor);
             BGSChargenUtils_ChangeSex(LooksMenuUtils_pChargenUtils[0], SEX_FEMALE);
             BGSChargenUtils_CopyToActor(LooksMenuUtils_pChargenUtils[1], *LooksMenuUtils_pChargenUtils[0]->pActor);
         }
@@ -1620,38 +1620,38 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
         ptarget = LooksMenuUtils_pTarget1;
 
     bool bfacePickReady = true;
-    for (unsigned i = 0; i < 2; ++i) {
-        if (hFacePickMask[i] && LooksMenuUtils_FaceRegionPickMask[i].size == 0) {
+    for (unsigned uisex = 0; uisex < 2; ++uisex) {
+        if (hFacePickMask[uisex] && LooksMenuUtils_FaceRegionPickMask[uisex].size == 0) {
             bfacePickReady = false;
             if (LooksMenuUtils_eType == 2) {
-                BSTextureDB_WaitFor(hFacePickMask[i], false);
-                hFacePickMask[i].QCtrl();
+                BSTextureDB_WaitFor(hFacePickMask[uisex], false);
+                hFacePickMask[uisex].QCtrl();
             }
-            if (hFacePickMask[i].IsLoaded()) {
-                NiTexture *spfacePickMask = hFacePickMask[i].QTexture();
+            if (hFacePickMask[uisex].IsLoaded()) {
+                NiTexture *spfacePickMask = hFacePickMask[uisex].QTexture();
                 if (spfacePickMask)
                     spfacePickMask->IncRefCount();
                 BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
-                BSGraphics_gRenderer.GetTextureDimensions(spfacePickMask->pRendererTexture, LooksMenuUtils_uiMaskWidth[i],
-                                                   LooksMenuUtils_uiMaskHeight[i]);
+                BSGraphics_gRenderer.GetTextureDimensions(spfacePickMask->pRendererTexture, LooksMenuUtils_uiMaskWidth[uisex],
+                                                   LooksMenuUtils_uiMaskHeight[uisex]);
                 NiTexture *spbuffer = Retain(NiTexture::CreateEmpty(BSFixedString("BufferedScreenshot"), false, false));
                 BSGraphics::Texture *ptemprendertex = BSGraphics_gRenderer.CreateTextureFromBuffer(
-                    LooksMenuUtils_uiMaskWidth[i], LooksMenuUtils_uiMaskHeight[i], 0, false, false, BSGraphics::kUsage_Staging,
+                    LooksMenuUtils_uiMaskWidth[uisex], LooksMenuUtils_uiMaskHeight[uisex], 0, false, false, BSGraphics::kUsage_Staging,
                     BSGraphics::kFormat_R8, false);
-                BSGraphics_gRenderer.CopyTexture(spfacePickMask->pRendererTexture, ptemprendertex, 0, 0, LooksMenuUtils_uiMaskWidth[i],
-                                          LooksMenuUtils_uiMaskHeight[i]);
+                BSGraphics_gRenderer.CopyTexture(spfacePickMask->pRendererTexture, ptemprendertex, 0, 0, LooksMenuUtils_uiMaskWidth[uisex],
+                                          LooksMenuUtils_uiMaskHeight[uisex]);
                 spbuffer->pRendererTexture = ptemprendertex;
                 BSGraphics::TextureAccess textureAccess;
                 BSGraphics_gRenderer.MapTexture(ptemprendertex, BSGraphics::kMap_Read, textureAccess);
-                void *pdata = textureAccess.pData;
-                if (pdata) {
-                    LooksMenuUtils_FaceRegionPickMask[i].SetSize(LooksMenuUtils_uiMaskWidth[i] * LooksMenuUtils_uiMaskHeight[i]);
-                    memcpy_s(LooksMenuUtils_FaceRegionPickMask[i].data, LooksMenuUtils_uiMaskWidth[i] * LooksMenuUtils_uiMaskHeight[i], pdata,
-                             LooksMenuUtils_uiMaskWidth[i] * LooksMenuUtils_uiMaskHeight[i]);
+                void *pmaskdata = textureAccess.pData;
+                if (pmaskdata) {
+                    LooksMenuUtils_FaceRegionPickMask[uisex].SetSize(LooksMenuUtils_uiMaskWidth[uisex] * LooksMenuUtils_uiMaskHeight[uisex]);
+                    memcpy_s(LooksMenuUtils_FaceRegionPickMask[uisex].data, LooksMenuUtils_uiMaskWidth[uisex] * LooksMenuUtils_uiMaskHeight[uisex], pmaskdata,
+                             LooksMenuUtils_uiMaskWidth[uisex] * LooksMenuUtils_uiMaskHeight[uisex]);
                 }
                 BSGraphics_gRenderer.UnmapTexture(spbuffer->pRendererTexture);
                 BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
-                BSResource_RHandleType_operator_assign_TESDataHandler(&hFacePickMask[i], 0);
+                BSResource_RHandleType_operator_assign_TESDataHandler(&hFacePickMask[uisex], 0);
                 bfacePickReady = true;
                 spbuffer->DecRefCount();
                 spfacePickMask->DecRefCount();
@@ -1662,8 +1662,8 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
         MenuObj.SetMember("visible", true);
 
     if (LooksMenu_uiPickedRegionMask != 0xffffffff) {
-        unsigned uisex = ptarget->GetSex();
-        if (LooksMenuUtils_FaceRegionPickMask[uisex].size > 0)
+        unsigned maskSex = ptarget->GetSex();
+        if (LooksMenuUtils_FaceRegionPickMask[maskSex].size > 0)
             uiCurrentRegionID = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacialRegionFromTextureValue(LooksMenu_uiPickedRegionMask);
         else
             uiCurrentRegionID = LooksMenu_uiPickedRegionMask;
@@ -1700,8 +1700,8 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
         LooksMenuUtils_eLastType = LooksMenuUtils_eType;
     }
 
-    const bool bloading = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor->pCurrentProcess->QFaceGenLoadPending();
-    if (!bloading) {
+    const bool bpendingface = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor->pCurrentProcess->QFaceGenLoadPending();
+    if (!bpendingface) {
         bool bchanged = false;
         if (QueuedPresetIntensityChange[0].uiRegion != 0xffffffff &&
             !LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetActor()->GetCurrentProcess()->QFaceGenLoadPending()) {
@@ -1740,9 +1740,9 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
         if (QueueHeadtracking) {
             BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper->Notify(LooksMenuEvent(0xc));
             if (spLookTarget && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]) {
-                bool dontInterrupt = false;
-                pPlayer_2->GetGraphVariableBool(DoNotInterruptSC, dontInterrupt);
-                if (!dontInterrupt) {
+                bool bdontInterrupt = false;
+                pPlayer_2->GetGraphVariableBool(DoNotInterruptSC, bdontInterrupt);
+                if (!bdontInterrupt) {
                     Actor *pactor = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor;
                     if (pactor->pCurrentProcess)
                         pactor->pCurrentProcess->SetProcedureHeadTrackTarget(pactor, spLookTarget);
@@ -1763,13 +1763,13 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
             QueuedSkinColorChange[0] = QueuedSkinColorChange[1];
         }
     }
-    MenuObj.SetMember("loading", bloading);
+    MenuObj.SetMember("loading", bpendingface);
 
     GameMenuBase::AdvanceMovie(afTimeDelta, auiTime);
 
-    bool bdontInterrupt = false;
-    pPlayer_2->GetGraphVariableBool(DoNotInterruptSC, bdontInterrupt);
-    MenuObj.SetMember("enableControls", !bdontInterrupt);
+    bool dontInterrupt = false;
+    pPlayer_2->GetGraphVariableBool(DoNotInterruptSC, dontInterrupt);
+    MenuObj.SetMember("enableControls", !dontInterrupt);
 
     if (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]) {
         if (InputRepeatHandler.SculptMode || auiTime - LastFaceUpdateTime > uMaxLooksMenuFaceUpdateRate_uValue_str) {
@@ -2015,7 +2015,7 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
         BGSChargenUtils::ConvertWeightToTriangleCoord(currLoc, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetWeight());
         currLoc.x += appTimer_fDelta * apEvent->fXValue * movementScale;
         currLoc.y -= appTimer_fDelta * apEvent->fYValue * movementScale;
-        float fOffset = BGSChargenUtils::GetBodyMorphOffsetFromTriangleCoord(currLoc);
+        float weight = BGSChargenUtils::GetBodyMorphOffsetFromTriangleCoord(currLoc);
         // Form type 0x41 is an actor reference.
         // Q14: the actor test written in each branch (an actor cast per chargen target); selecting the target first
         // and testing once gives a cmov where the game branches.
@@ -2024,7 +2024,7 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
             pActor = LooksMenuUtils_pTarget1->cFormType == 0x41 ? LooksMenuUtils_pTarget1 : 0;
         else
             pActor = LooksMenuUtils_pTarget2->cFormType == 0x41 ? LooksMenuUtils_pTarget2 : 0;
-        pActor->SetGraphVariable(FixedStrings_strBodyMorphOffset, fOffset);
+        pActor->SetGraphVariable(FixedStrings_strBodyMorphOffset, weight);
         ComputeWeightPoint(currLoc);
     }
     else if (shouldMoveCursor.mValue.BValue)
@@ -2039,10 +2039,10 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
                                        (MenuObj.Type & Value::VTC_TypeMask) == Value::VT_DisplayObject);
         if (sculpting.mValue.BValue)
         {
-            float fX = apEvent->fXValue;
+            float xValue = apEvent->fXValue;
             float fY = apEvent->fYValue;
             Value args[2];
-            args[0].mValue.NValue = fX >= 0.0f ? fX * fX : -(fX * fX);
+            args[0].mValue.NValue = xValue >= 0.0f ? xValue * xValue : -(xValue * xValue);
             args[0].Type = Value::VT_Number;
             args[1].mValue.NValue = fY >= 0.0f ? -(fY * fY) : fY * fY;
             args[1].Type = Value::VT_Number;
@@ -2669,13 +2669,13 @@ __declspec(noalias) void LooksMenu_lambda_67582782_operator_call(const AddListEn
 void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
     const int32_t funcID = static_cast<int32_t>(reinterpret_cast<intptr_t>(aParams.pUserData));
     AIProcess* pProcess = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess;
-    const bool faceGenLoadPending = pProcess->QFaceGenLoadPending();
+    const bool bpendingface = pProcess->QFaceGenLoadPending();
 
     switch (funcID) {
     case 0: {
         bool bdoNotInterrupt = false;
         pPlayer_2->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdoNotInterrupt);
-        if (!faceGenLoadPending && !bdoNotInterrupt) {
+        if (!bpendingface && !bdoNotInterrupt) {
             void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ExitConfirmCallback));
             LooksMenuUtils::ExitConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ExitConfirmCallback() : nullptr;
             BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm character", pCallback, static_cast<WARNING_TYPES>(WARN_INGAME_MESSAGE), "$OK", "$CANCEL", nullptr, nullptr, false);
@@ -2692,7 +2692,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             LooksMenuUtils_HeadTrackYaw = 0.0f;
             LooksMenuUtils_HeadTrackPitch = 0.0f;
             UpdateLookTarget();
-            if (!faceGenLoadPending && !bdoNotInterrupt) {
+            if (!bpendingface && !bdoNotInterrupt) {
                 uint32_t prevChar = LooksMenu_uiSelectedCharacter;
                 if (LooksMenuUtils_pChargenUtils[prevChar] != nullptr && LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess != nullptr) {
                     LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess->ClearProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor(), false);
@@ -2738,33 +2738,33 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         break;
     }
     case 2: {
-        if (!faceGenLoadPending) {
+        if (!bpendingface) {
             BGSChargenUtils* pChargen = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter];
-            uint32_t presetCount = pChargen->pCharacterPresetsA ? pChargen->pCharacterPresetsA->size : 0;
-            uint32_t newPreset = pChargen->uiLastCharacterPreset;
-            uint32_t oldPreset = newPreset;
+            uint32_t uipresetCount = pChargen->pCharacterPresetsA ? pChargen->pCharacterPresetsA->size : 0;
+            uint32_t uicurrentPreset = pChargen->uiLastCharacterPreset;
+            uint32_t oldPreset = uicurrentPreset;
             if (aParams.pArgs[0].GetBool()) {
-                if (newPreset != 0) {
-                    --newPreset;
+                if (uicurrentPreset != 0) {
+                    --uicurrentPreset;
                 } else {
-                    newPreset = presetCount - 1;
+                    uicurrentPreset = uipresetCount - 1;
                 }
             } else {
-                if (newPreset < presetCount - 1) {
-                    ++newPreset;
+                if (uicurrentPreset < uipresetCount - 1) {
+                    ++uicurrentPreset;
                 } else {
-                    newPreset = 0;
+                    uicurrentPreset = 0;
                 }
             }
-            if (oldPreset != newPreset) {
+            if (oldPreset != uicurrentPreset) {
                 Scaleform::GFx::Value dirty;
                 MenuObj.GetMember("dirty", &dirty);
                 if (dirty.GetBool()) {
                     void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ChangePresetConfirmCallback));
-                    LooksMenuUtils::ChangePresetConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ChangePresetConfirmCallback(*this, newPreset) : nullptr;
+                    LooksMenuUtils::ChangePresetConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ChangePresetConfirmCallback(*this, uicurrentPreset) : nullptr;
                     BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm change preset", pCallback, static_cast<WARNING_TYPES>(WARN_INGAME_MESSAGE), "$OK", "$CANCEL", nullptr, nullptr, false);
                 } else {
-                    CommitCharacterPresetChange(newPreset);
+                    CommitCharacterPresetChange(uicurrentPreset);
                 }
             }
         }
@@ -2820,42 +2820,42 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         break;
     }
     case 17: {
-        uint32_t curIdx = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHairColorIndex();
-        uint32_t newIdx = aParams.pArgs[0].GetUInt();
-        if (curIdx != 0xFFFFFFFFu) {
-            if (newIdx != curIdx) {
+        uint32_t currentColor = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHairColorIndex();
+        uint32_t nextColor = aParams.pArgs[0].GetUInt();
+        if (currentColor != 0xFFFFFFFFu) {
+            if (nextColor != currentColor) {
                 uint32_t slot = (QueuedSave.Type != BGSChargenUtils::kNone) ? 1u : 0u;
-                if (!faceGenLoadPending && slot == 0) {
-                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetHairColor(newIdx);
+                if (!bpendingface && slot == 0) {
+                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetHairColor(nextColor);
                 } else {
-                    QueuedHairColorChange[slot] = newIdx;
+                    QueuedHairColorChange[slot] = nextColor;
                 }
             }
-            aParams.pRetVal->SetBoolean(newIdx != curIdx);
+            aParams.pRetVal->SetBoolean(nextColor != currentColor);
         }
         break;
     }
     case 18: {
-        bool isEyes = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartTypeFromFacialRegion(uiCurrentRegionID) == BGSHeadPart::kEyes);
-        if (LooksMenuUtils_eType != 3 && !isEyes) {
-            uint32_t curIdx = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetSkinToneColorIndex();
-            uint32_t newIdx = aParams.pArgs[0].GetUInt();
-            if (newIdx != curIdx) {
+        bool battemptingToChangeColorOnEyeRegion = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartTypeFromFacialRegion(uiCurrentRegionID) == BGSHeadPart::kEyes);
+        if (LooksMenuUtils_eType != 3 && !battemptingToChangeColorOnEyeRegion) {
+            uint32_t currentColor = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetSkinToneColorIndex();
+            uint32_t nextColor = aParams.pArgs[0].GetUInt();
+            if (nextColor != currentColor) {
                 uint32_t slot = (QueuedSave.Type != BGSChargenUtils::kNone) ? 1u : 0u;
-                if (!faceGenLoadPending && slot == 0) {
-                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetSkinToneColorIndex(newIdx);
+                if (!bpendingface && slot == 0) {
+                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetSkinToneColorIndex(nextColor);
                 } else {
-                    QueuedSkinColorChange[slot] = newIdx;
+                    QueuedSkinColorChange[slot] = nextColor;
                 }
             }
-            aParams.pRetVal->SetBoolean(newIdx != curIdx);
+            aParams.pRetVal->SetBoolean(nextColor != currentColor);
         } else {
-            uint32_t newIdx = aParams.pArgs[0].GetUInt();
+            uint32_t nextEyeColor = aParams.pArgs[0].GetUInt();
             uint32_t slot = (QueuedSave.Type != BGSChargenUtils::kNone) ? 1u : 0u;
-            if (!faceGenLoadPending && slot == 0) {
-                aParams.pRetVal->SetBoolean(ChangeHeadPart(BGSHeadPart::kEyes, newIdx));
+            if (!bpendingface && slot == 0) {
+                aParams.pRetVal->SetBoolean(ChangeHeadPart(BGSHeadPart::kEyes, nextEyeColor));
             } else {
-                QueuedEyeColorChange[slot] = newIdx;
+                QueuedEyeColorChange[slot] = nextEyeColor;
             }
         }
         break;
@@ -2952,8 +2952,8 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             aParams.pRetVal->SetUInt(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->HairColorsA.size);
             break;
         case 5: {
-            bool isEyes = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartTypeFromFacialRegion(uiCurrentRegionID) == BGSHeadPart::kEyes);
-            if (LooksMenuUtils_eType != 3 && !isEyes) {
+            bool battemptingToChangeColorOnEyeRegion = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartTypeFromFacialRegion(uiCurrentRegionID) == BGSHeadPart::kEyes);
+            if (LooksMenuUtils_eType != 3 && !battemptingToChangeColorOnEyeRegion) {
                 aParams.pRetVal->SetUInt(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetSkinToneColorCount());
             } else {
                 aParams.pRetVal->SetUInt(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->HeadPartsA[BGSHeadPart::kEyes].size);
@@ -2995,8 +2995,8 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             aParams.pRetVal->SetUInt(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(BGSHeadPart::kEyes));
             break;
         case 5: {
-            bool isEyes = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartTypeFromFacialRegion(uiCurrentRegionID) == BGSHeadPart::kEyes);
-            if (LooksMenuUtils_eType != 3 && !isEyes) {
+            bool battemptingToChangeColorOnEyeRegion = (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartTypeFromFacialRegion(uiCurrentRegionID) == BGSHeadPart::kEyes);
+            if (LooksMenuUtils_eType != 3 && !battemptingToChangeColorOnEyeRegion) {
                 aParams.pRetVal->SetUInt(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetSkinToneColorIndex());
             } else {
                 aParams.pRetVal->SetUInt(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(BGSHeadPart::kEyes));
@@ -3082,24 +3082,24 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
     case 27: {
         uint32_t groupIdx = aParams.pArgs[0].GetUInt();
         uint32_t entryIdx = aParams.pArgs[1].GetUInt();
-        bool includeTemp = false;
+        bool bincludeTemp = false;
         if (aParams.ArgCount == 3) {
-            includeTemp = aParams.pArgs[2].GetBool();
+            bincludeTemp = aParams.pArgs[2].GetBool();
         }
         aParams.pRetVal->SetNumber(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraIntensity(
             groupIdx,
             entryIdx,
-            includeTemp));
+            bincludeTemp));
         break;
     }
     case 28: {
         float intensity = static_cast<float>(aParams.pArgs[2].GetNumber());
-        bool temporary = (aParams.ArgCount == 4) ? aParams.pArgs[3].GetBool() : false;
+        bool btemp = (aParams.ArgCount == 4) ? aParams.pArgs[3].GetBool() : false;
         LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetFaceExtraIntensity(
             aParams.pArgs[0].GetUInt(),
             aParams.pArgs[1].GetUInt(),
             intensity,
-            temporary);
+            btemp);
         break;
     }
     case 29: {
@@ -3498,20 +3498,20 @@ void LooksMenu::InitializeBoneRegions()
 
             Value tmpArray;
             movie->CreateArray(&tmpArray);
-            for (unsigned regionIndex = 0; regionIndex < chargen->GetFacialBoneRegionCount(); ++regionIndex) {
+            for (unsigned uiindex = 0; uiindex < chargen->GetFacialBoneRegionCount(); ++uiindex) {
                 Value newObj;
                 Value axisArray;
                 movie->CreateObject(&newObj);
                 movie->CreateArray(&axisArray);
-                const unsigned regionID = chargen->GetFacialBoneRegionID(regionIndex);
+                const unsigned regionID = chargen->GetFacialBoneRegionID(uiindex);
                 newObj.SetMember("name", Value(chargen->GetFacialBoneRegionName(regionID)));
                 newObj.SetMember("banterFlavor", Value(static_cast<unsigned>(chargen->GetBanterEventFromFacialRegion(regionID))));
                 const Group* pgroup = chargen->GetMorphGroupFromBoneRegion(regionID);
-                for (unsigned axisIndex = kTranslateX; axisIndex <= kScaleX; ++axisIndex) {
-                    if (axisIndex == kRotateY || axisIndex == kRotateZ)
+                for (unsigned uiaxisIndex = kTranslateX; uiaxisIndex <= kScaleX; ++uiaxisIndex) {
+                    if (uiaxisIndex == kRotateY || uiaxisIndex == kRotateZ)
                         continue;
 
-                    const Axis axis = static_cast<Axis>(axisIndex);
+                    const Axis axis = static_cast<Axis>(uiaxisIndex);
                     Axis scalingAxis = axis;
                     bool isScalingAxis = chargen->GetValidBoneRegionScalingAxis(regionID, scalingAxis);
                     if (axis == kRotateX) {
@@ -3540,7 +3540,7 @@ void LooksMenu::InitializeBoneRegions()
                     Value axisObj;
                     movie->CreateObject(&axisObj);
                     if (isScalingAxis || bvalidSliderAxis) {
-                        axisObj.SetMember("buttonMapping", Value(LooksMenuUtils_uiASButtonMappingA[axisIndex]));
+                        axisObj.SetMember("buttonMapping", Value(LooksMenuUtils_uiASButtonMappingA[uiaxisIndex]));
                         axisObj.SetMember("axisIndex", Value(static_cast<unsigned>(scalingAxis)));
                         if (bvalidSliderAxis) {
                             axisObj.SetMember("isSlider", Value(true));

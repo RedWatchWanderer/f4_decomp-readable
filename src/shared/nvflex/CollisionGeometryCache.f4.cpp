@@ -290,20 +290,20 @@ void CollisionGeometryCache::Add(const BSTArray<hknpBodyId, BSTArrayHeapAllocato
 
     unsigned int numGeometries = shapeGeometries.QSize();
     unsigned int numShapes = shapeFlags.QSize();
-    unsigned int numObjects = objectInfoArray.QSize();
+    unsigned int infoSize = objectInfoArray.QSize();
 
     {
         Timer<timer::CPU> t2("Add::Trim");
         // Q14: The explicit positive test preserves the initial count loads.
-        while (numObjects > 0)
+        while (infoSize > 0)
         {
-            unsigned int i = numObjects - 1;
-            const CollisionObjectInfo& tail = objectInfoArray[i];
-            if (tail.keepInCache)
+            unsigned int i = infoSize - 1;
+            const CollisionObjectInfo& info = objectInfoArray[i];
+            if (info.keepInCache)
             {
-                numGeometries = tail.g0 + tail.ng;
-                numShapes = tail.s0 + tail.ns;
-                objectInfoArray.SetSize(numObjects);
+                numGeometries = info.g0 + info.ng;
+                numShapes = info.s0 + info.ns;
+                objectInfoArray.SetSize(infoSize);
                 shapeGeometries.SetSize(numGeometries);
                 shapeFlags.SetSize(numShapes);
                 shapeOffsets.SetSize(numShapes);
@@ -316,9 +316,9 @@ void CollisionGeometryCache::Add(const BSTArray<hknpBodyId, BSTArrayHeapAllocato
                 break;
             }
             ++numTrimmed;
-            numObjects = i;
+            infoSize = i;
         }
-        if (!numObjects)
+        if (!infoSize)
         {
             numGeometries = 0;
             numShapes = 0;
@@ -336,25 +336,25 @@ void CollisionGeometryCache::Add(const BSTArray<hknpBodyId, BSTArrayHeapAllocato
     }
 
     unsigned int numRemoved = 0;
-    unsigned int geometryShift = 0;
-    unsigned int shapeShift = 0;
+    unsigned int removed_g = 0;
+    unsigned int removed_s = 0;
     {
         Timer<timer::CPU> t2("Add::Compact");
         unsigned int compactIndex = 0;
-        while (compactIndex < numObjects - numRemoved)
+        while (compactIndex < infoSize - numRemoved)
         {
-            CollisionObjectInfo& first = objectInfoArray[compactIndex + numRemoved];
-            if (!first.keepInCache)
+            CollisionObjectInfo& dstInfo = objectInfoArray[compactIndex + numRemoved];
+            if (!dstInfo.keepInCache)
             {
                 // Trimming left a retained object at the end, so a gap always
                 // precedes a nonempty run. Move that run as a single block.
                 unsigned int gapIndex = compactIndex + numRemoved;
-                unsigned int geometryBegin = first.g0 - geometryShift;
-                unsigned int shapeBegin = first.s0 - shapeShift;
+                unsigned int geometryBegin = dstInfo.g0 - removed_g;
+                unsigned int shapeBegin = dstInfo.s0 - removed_s;
                 unsigned int nextGeometry = 0;
                 unsigned int nextShape = 0;
                 unsigned int firstKeptIndex = gapIndex + 1;
-                for (; firstKeptIndex < numObjects; ++firstKeptIndex) {
+                for (; firstKeptIndex < infoSize; ++firstKeptIndex) {
                     const CollisionObjectInfo& next = objectInfoArray[firstKeptIndex];
                     if (next.keepInCache == true) {
                         nextGeometry = next.g0;
@@ -363,20 +363,20 @@ void CollisionGeometryCache::Add(const BSTArray<hknpBodyId, BSTArrayHeapAllocato
                     }
                 }
                 // Q14: Keep these cumulative adjustments in this order for MSVC 2012.
-                geometryShift = nextGeometry - geometryBegin;
+                removed_g = nextGeometry - geometryBegin;
                 numRemoved = firstKeptIndex - compactIndex;
-                shapeShift = nextShape - shapeBegin;
+                removed_s = nextShape - shapeBegin;
                 unsigned int lastIndex = firstKeptIndex;
-                for (; lastIndex < numObjects && objectInfoArray[lastIndex].keepInCache; ++lastIndex)
+                for (; lastIndex < infoSize && objectInfoArray[lastIndex].keepInCache; ++lastIndex)
                 {
                     objectInfoArray[lastIndex].keepInCache = false;
                     objectInfoArray[lastIndex].idx -= numRemoved;
                     unsigned int entryShapeCount = objectInfoArray[lastIndex].ns;
                     unsigned int entryShapeBegin = objectInfoArray[lastIndex].s0;
                     for (unsigned int shapeIndex = 0; shapeIndex < entryShapeCount; ++shapeIndex)
-                        shapeOffsets[entryShapeBegin + shapeIndex] -= geometryShift;
-                    objectInfoArray[lastIndex].g0 -= geometryShift;
-                    objectInfoArray[lastIndex].s0 -= shapeShift;
+                        shapeOffsets[entryShapeBegin + shapeIndex] -= removed_g;
+                    objectInfoArray[lastIndex].g0 -= removed_g;
+                    objectInfoArray[lastIndex].s0 -= removed_s;
                 }
                 unsigned int numMoved = lastIndex - firstKeptIndex;
                 unsigned int geometryCount = objectInfoArray[lastIndex - 1].g0
@@ -412,7 +412,7 @@ void CollisionGeometryCache::Add(const BSTArray<hknpBodyId, BSTArrayHeapAllocato
             }
             else
             {
-                first.keepInCache = false;
+                dstInfo.keepInCache = false;
                 ++compactIndex;
             }
         }
@@ -421,10 +421,10 @@ void CollisionGeometryCache::Add(const BSTArray<hknpBodyId, BSTArrayHeapAllocato
     if (numRemoved != 0)
     {
         // Q14: Subtract the object count last so its result supplies the zero test.
-        numShapes -= shapeShift;
-        numGeometries -= geometryShift;
-        numObjects -= numRemoved;
-        objectInfoArray.Resize(numObjects);
+        numShapes -= removed_s;
+        numGeometries -= removed_g;
+        infoSize -= numRemoved;
+        objectInfoArray.Resize(infoSize);
         shapeGeometries.Resize(numGeometries);
         shapeFlags.Resize(numShapes);
         shapeOffsets.Resize(numShapes);
@@ -1017,16 +1017,16 @@ void CollisionGeometryCache::GetCollisionGeometries(float flexRadius,
     static_assert(offsetof(CollisionGeometryCache, shapeFlags) == 0xf0, "flags");
     static_assert(offsetof(CollisionGeometryCache, updateCounter) == 0x1b0, "update counter");
     Timer<timer::CPU> t("NVFlex::CollisionGeometryCache::GetCollisionGeometries");
-    const hknpBSWorld* world = getHavokWorld();
-    if (!world)
+    const hknpBSWorld* havokWorld = getHavokWorld();
+    if (!havokWorld)
         return;
 
     for (ptrdiff_t i = 0, count = bodiesToAdd.size; i < count; ++i) {
         hknpBodyId current = static_cast<const hknpBodyId*>(bodiesToAdd.QBuffer())[i];
         // Q14: Keep the by-reference insertion key separate from the body lookup value.
         const hknpBodyId aBodyId = current;
-        ScopedWorldAccess access(world);
-        const hknpBody& body = world->getBody(current);
+        ScopedWorldAccess access(havokWorld);
+        const hknpBody& body = havokWorld->getBody(current);
 
         unsigned int infoIdx;
         const bool found = objectMap.table.GetAt(current, infoIdx);

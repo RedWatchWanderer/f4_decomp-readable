@@ -260,32 +260,32 @@ NiObject* BSPSysSimpleColorModifier::CreateObject()
     Saved previous = { etMemContextS };
     etMemContextS = 0x3b;
 
-    BSPSysSimpleColorModifier* obj = (BSPSysSimpleColorModifier*)MemoryManager::GetInstance()->Allocate(0x80, 0, false);
-    if (obj) {
-        NiPSysModifier_ctor((NiPSysModifier*)obj);
-        obj->vtable = BSPSysSimpleColorModifier_vftable;
-        obj->kColor1[0] = 0.0f;
-        obj->kColor1[1] = 0.0f;
-        obj->kColor1[2] = 0.0f;
-        obj->kColor1[3] = 0.0f;
-        obj->kColor2[0] = 0.0f;
-        obj->kColor2[1] = 0.0f;
-        obj->kColor2[2] = 0.0f;
-        obj->kColor2[3] = 0.0f;
-        obj->kColor3[0] = 0.0f;
-        obj->kColor3[1] = 0.0f;
-        obj->kColor3[2] = 0.0f;
-        obj->kColor3[3] = 0.0f;
-        obj->fFadeInPct = 0.0f;
-        obj->fFadeOutPct = 0.0f;
-        obj->fColor1EndPct = 0.0f;
-        obj->fColor2StartPct = 0.0f;
-        obj->fColor2EndPct = 0.0f;
-        obj->fColor3StartPct = 0.0f;
-        obj->bSetupSystem = false;
+    BSPSysSimpleColorModifier* pkObject = (BSPSysSimpleColorModifier*)MemoryManager::GetInstance()->Allocate(0x80, 0, false);
+    if (pkObject) {
+        NiPSysModifier_ctor((NiPSysModifier*)pkObject);
+        pkObject->vtable = BSPSysSimpleColorModifier_vftable;
+        pkObject->kColor1[0] = 0.0f;
+        pkObject->kColor1[1] = 0.0f;
+        pkObject->kColor1[2] = 0.0f;
+        pkObject->kColor1[3] = 0.0f;
+        pkObject->kColor2[0] = 0.0f;
+        pkObject->kColor2[1] = 0.0f;
+        pkObject->kColor2[2] = 0.0f;
+        pkObject->kColor2[3] = 0.0f;
+        pkObject->kColor3[0] = 0.0f;
+        pkObject->kColor3[1] = 0.0f;
+        pkObject->kColor3[2] = 0.0f;
+        pkObject->kColor3[3] = 0.0f;
+        pkObject->fFadeInPct = 0.0f;
+        pkObject->fFadeOutPct = 0.0f;
+        pkObject->fColor1EndPct = 0.0f;
+        pkObject->fColor2StartPct = 0.0f;
+        pkObject->fColor2EndPct = 0.0f;
+        pkObject->fColor3StartPct = 0.0f;
+        pkObject->bSetupSystem = false;
     }
     etMemContextS = previous.value;
-    return (NiObject*)obj;
+    return (NiObject*)pkObject;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CreateObject
 
@@ -634,19 +634,19 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
         return;
     CreateUniqueMaterialFunctor createMatFunctor;
     unsigned short poolCount = data->GetNumPools();
-    for (unsigned int i = 0; i < poolCount; ++i)
+    for (unsigned int uigenIndex = 0; uigenIndex < poolCount; ++uigenIndex)
     {
-        unsigned int count = data->GetPoolSize(i);
-        MeshArray* pool = NiMeshPSysData_GetPool(data, i);
+        unsigned int count = data->GetPoolSize(uigenIndex);
+        MeshArray* ppool = NiMeshPSysData_GetPool(data, uigenIndex);
         for (unsigned int j = 0; j < count; ++j)
         {
-            Visit((*pool)[j], createMatFunctor);
+            Visit((*ppool)[j], createMatFunctor);
         }
     }
-    unsigned int modifierCount = GetTarget()->GetModifierCount();
-    for (unsigned int i = 0; i < modifierCount; ++i)
+    unsigned int uimodCount = GetTarget()->GetModifierCount();
+    for (unsigned int uimodIndex = 0; uimodIndex < uimodCount; ++uimodIndex)
     {
-        NiObject* object = GetTarget()->GetModifierAt(i);
+        NiObject* object = GetTarget()->GetModifierAt(uimodIndex);
         if (NiPSysMeshUpdateModifier* modifier =
                 NiObject::DynamicCast<NiPSysMeshUpdateModifier>(&NiPSysMeshUpdateModifier_ms_RTTI, object))
         {

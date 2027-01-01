@@ -175,12 +175,12 @@ void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
     if (abUpdateCharController) {
         const AutoMemContext context(kCharacterPositionContext);
         if (pCurrentProcess) {
-            if (bhkCharacterController* controller = pCurrentProcess->GetCharController()) {
-                const bhkWorldLock lock(bhkNPCollisionObject_GetWorld(controller));
-                controller->SetPosition(arPos);
-                controller->SetLinearVelocity(g_vectorfConstants_2_m128_f32_0);
-                controller->SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
-                controller->ResetFallState();
+            if (bhkCharacterController* pcon = pCurrentProcess->GetCharController()) {
+                const bhkWorldLock lock(bhkNPCollisionObject_GetWorld(pcon));
+                pcon->SetPosition(arPos);
+                pcon->SetLinearVelocity(g_vectorfConstants_2_m128_f32_0);
+                pcon->SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
+                pcon->ResetFallState();
             }
         }
     }
@@ -1060,18 +1060,18 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
         return false;
 
     PROCESS_TYPE current = static_cast<PROCESS_TYPE>(pCurrentProcess->ucProcessLevel);
-    PROCESS_TYPE desired = GetEditorDead() ? PROCESS_TYPE_LOW : GetDesiredProcessLevel();
-    if (current == desired) {
+    PROCESS_TYPE enewLevel = GetEditorDead() ? PROCESS_TYPE_LOW : GetDesiredProcessLevel();
+    if (current == enewLevel) {
         if (abNeedToAdd) {
             if (GetInWrongProcessLevel()) {
                 for (unsigned int i = 0; i < PROCESS_TYPE_COUNT; ++i) {
-                    if (i != static_cast<unsigned int>(desired))
+                    if (i != static_cast<unsigned int>(enewLevel))
                         BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(GetHandle(), static_cast<PROCESS_TYPE>(i));
                 }
                 SetInWrongProcessLevel(false);
             }
             if (this != TESObjectREFR_pPlayerRefr)
-                BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReferenceUnique(GetHandle(), desired);
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReferenceUnique(GetHandle(), enewLevel);
         }
         return true;
     }
@@ -1104,7 +1104,7 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
         }
     }
 
-    if (desired != PROCESS_TYPE_HIGH) {
+    if (enewLevel != PROCESS_TYPE_HIGH) {
         SetCommandState(false, false);
         TESPackage* ppack = pCurrentProcess->GetPackageThatIsRunning();
         if (ppack && ppack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_ESCORT_ACTOR &&
@@ -1115,7 +1115,7 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
     }
 
     bool checkCell = false;
-    switch (desired) {
+    switch (enewLevel) {
     case PROCESS_TYPE_HIGH:
         MovetoHigh();
         break;
@@ -1437,17 +1437,17 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE aeProcessLevel)
             pCurrentProcess = new AIProcess();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(GetHandle(), PROCESS_TYPE_LOW);
         }
-        PROCESS_TYPE oldLevel = GetCurrentProcessLevel();
-        if (oldLevel != aeProcessLevel) {
-            if (oldLevel == PROCESS_TYPE_HIGH) {
+        PROCESS_TYPE ecurrentLevel = GetCurrentProcessLevel();
+        if (ecurrentLevel != aeProcessLevel) {
+            if (ecurrentLevel == PROCESS_TYPE_HIGH) {
                 if (pCurrentProcess->GetCurrentRetrieveTarget()) {
-                    TESObjectREFR* target = pCurrentProcess->GetCurrentRetrieveTarget()->IsReference();
-                    if (target) {
-                        target->extraList->SetExtraFlag(EXTRA_FLAG_2, false);
+                    TESObjectREFR* pretrieveRef = pCurrentProcess->GetCurrentRetrieveTarget()->IsReference();
+                    if (pretrieveRef) {
+                        pretrieveRef->extraList->SetExtraFlag(EXTRA_FLAG_2, false);
                     }
                 }
             }
-            if ((oldLevel == PROCESS_TYPE_HIGH || oldLevel == PROCESS_TYPE_MIDDLE_HIGH) &&
+            if ((ecurrentLevel == PROCESS_TYPE_HIGH || ecurrentLevel == PROCESS_TYPE_MIDDLE_HIGH) &&
                 (aeProcessLevel == PROCESS_TYPE_MIDDLE_LOW || aeProcessLevel == PROCESS_TYPE_LOW)) {
                 if (!GetEditorDead() && Get3D()) {
                     Set3D(0, true);

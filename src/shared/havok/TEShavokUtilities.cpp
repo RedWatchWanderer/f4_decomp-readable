@@ -2630,15 +2630,15 @@ public:
 // bhkNPCollisionObject::GetProperty<unsigned int>(key, arPropOut)
 bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_unsigned_int(unsigned short key, unsigned int& arPropOut) const
 {
-    uint32_t* prop = 0;
+    uint32_t* pprop = 0;
     hknpBodyId bodyId = bhkNPCollisionObject_GetBodyId();
     if (bodyId.isValid())
     {
-        prop = spSystem.m_pObject->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
-        if (prop)
-            arPropOut = *prop;
+        pprop = spSystem.m_pObject->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
+        if (pprop)
+            arPropOut = *pprop;
     }
-    return prop != 0;
+    return pprop != 0;
 }
 }   // namespace ns_bhkNPCollisionObject_GetProperty_unsigned_int
 
@@ -2996,7 +2996,7 @@ float bhkNPCollisionObject_GetMass(NiObject* sub);
 
 int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject, float** visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         NiObject* sub = ((Node*)apAVObject)->sub;
         if (sub) {
@@ -3010,22 +3010,22 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject
                         *target = *target + value;
                     }
                 }
-                result = 0;
+                econtrol = 0;
             }
         }
 
-        Node* node = apAVObject->IsNode();
-        if (node) {
-            uint32_t icount = node->count;
+        Node* pnode = apAVObject->IsNode();
+        if (pnode) {
+            uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
-                NiAVObject* child = node->children[i];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(child, visitor);
+                NiAVObject* child = pnode->children[i];
+                econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8
 
@@ -3057,26 +3057,26 @@ int TEShavokUtilities_lambda_4e443c26_operator_call(Context* context, Node* node
 int BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = TEShavokUtilities_lambda_4e443c26_operator_call(visitor, pcolObj);
+            econtrol = TEShavokUtilities_lambda_4e443c26_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26
 
@@ -3108,26 +3108,26 @@ int TEShavokUtilities_lambda_622235e1_operator_call(Context* context, Node* node
 int BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = TEShavokUtilities_lambda_622235e1_operator_call(visitor, pcolObj);
+            econtrol = TEShavokUtilities_lambda_622235e1_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_622235e1
 
@@ -3192,22 +3192,22 @@ struct Functor {
 // Recursively traverses scenegraph collision objects and applies the visitor.
 // src: PC_PDB_2019 0x14063f530
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
-    uint32_t res = 0;
+    uint32_t econtrol = 0;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
         if (pcolObj && pcolObj->IsbhkNPCollisionObject()) {
-            res = visitor(pcolObj);
+            econtrol = visitor(pcolObj);
         }
-        NiNode* node = apAVObject->IsNode();
-        if (node) {
-            uint32_t icount = node->childrenCount;
-            for (uint32_t i = 0; i < icount && res != 1; ++i) {
-                NiAVObject* child = node->children[i];
-                res = Traverse(child, visitor);
+        NiNode* pnode = apAVObject->IsNode();
+        if (pnode) {
+            uint32_t icount = pnode->childrenCount;
+            for (uint32_t i = 0; i < icount && econtrol != 1; ++i) {
+                NiAVObject* child = pnode->children[i];
+                econtrol = Traverse(child, visitor);
             }
         }
     }
-    return res;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b
 

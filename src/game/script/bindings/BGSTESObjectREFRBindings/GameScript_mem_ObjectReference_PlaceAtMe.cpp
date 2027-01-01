@@ -145,7 +145,7 @@ TESObjectREFR *mem_ObjectReference_PlaceAtMe(
     BSScript::IVirtualMachine *apVM, unsigned auiStackID,
     RefrOrInventoryObj *apSelf, TESForm *object, unsigned arg2,
     bool arg3, bool arg4, bool arg5) {
-  TESObjectREFR *result = 0;
+  TESObjectREFR *pretVal = 0;
   if (!object) {
     apVM->PostError("Cannot place a None object", auiStackID);
   } else if (arg2) {
@@ -166,10 +166,10 @@ TESObjectREFR *mem_ObjectReference_PlaceAtMe(
 
     TESObjectREFR *place = spplaceatref.m_pObject;
     TESObjectCELL *cell = place->pParentCell;
-    result = GameScript_PlaceAtMeHelper(place->data.Location, place->data.Angle, cell,
+    pretVal = GameScript_PlaceAtMeHelper(place->data.Location, place->data.Angle, cell,
                            TESObjectREFR_GetWorldSpace(place), *object, arg2, uscalcLevel,
                            arg3, arg4, arg5, 0);
   }
-  return result;
+  return pretVal;
 }
 } // namespace GameScript

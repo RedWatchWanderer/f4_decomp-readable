@@ -352,25 +352,25 @@ public:
 
 // src: PC_PDB_2019 0x1404df220
 const char *TESGlobal::GetTextForParsedSubTag(const BSFixedString &aSubTag) const {
-  const char *pText;
+  const char *prettext;
   if (aSubTag == ValueSubTag) {
     BSsprintf(pThreadString, sizeof(pThreadString), "%.2f", fValue);
-    pText = pThreadString;
+    prettext = pThreadString;
   } else if (aSubTag == ValueIntSubTag) {
     BSsprintf(pThreadString, sizeof(pThreadString), "%i", (int)fValue);
-    pText = pThreadString;
+    prettext = pThreadString;
   } else {
-    pText = TESForm::GetTextForParsedSubTag(aSubTag);
+    prettext = TESForm::GetTextForParsedSubTag(aSubTag);
   }
-  if (!pText || !*pText) {
+  if (!prettext || !*prettext) {
     BSStringT<char, -1, DynamicMemoryManagementPol> temp;
     Calendar::GetTimeDateStringForValue(aSubTag, fValue, temp);
     if (temp.GetLength()) {
       strcpy_s(pThreadString, sizeof(pThreadString), temp.c_str());
-      pText = pThreadString;
+      prettext = pThreadString;
     }
   }
-  return pText;
+  return prettext;
 }
 }   // namespace ns_TESGlobal_GetTextForParsedSubTag
 

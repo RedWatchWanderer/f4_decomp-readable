@@ -110,15 +110,15 @@ void ExtraDataList::SetReferenceHandles(ObjectRefHandle ahOrigRef, ObjectRefHand
 {
     if (CheckOKtoStoreHandle(ahOrigRef) && CheckOKtoStoreHandle(ahContRef)) {
         ScopedMemoryContext context(94);
-        ExtraReferenceHandles* pExtra =
+        ExtraReferenceHandles* pextra =
             static_cast<ExtraReferenceHandles*>(ExtraDataList_GetExtraData(this, kExtraData_ReferenceHandle));
-        if (!pExtra && (!ahOrigRef.IsNull() || !ahContRef.IsNull())) {
-            pExtra = new ExtraReferenceHandles();
-            AddExtra(pExtra);
+        if (!pextra && (!ahOrigRef.IsNull() || !ahContRef.IsNull())) {
+            pextra = new ExtraReferenceHandles();
+            AddExtra(pextra);
         }
-        if (pExtra) {
-            pExtra->hOriginalRef = ahOrigRef;
-            pExtra->hContainerRef = ahContRef;
+        if (pextra) {
+            pextra->hOriginalRef = ahOrigRef;
+            pextra->hContainerRef = ahContRef;
         }
     }
 }
@@ -258,14 +258,14 @@ void ExtraDataList::SetPackageExtra(TESPackage* apPack, int aiIndex, BSPointerHa
     if (apPack) {
         if ((!apPack->GetIsCreated() || apPack->PackData.cPackType == 1) && !apPack->IsNeverToRun() &&
             (uint8_t)(apPack->PackData.cPackType - 0x17) > 1) {
-            ExtraPackage* pExtra = static_cast<ExtraPackage*>(ExtraDataList_GetExtraData(this, kExtraData_Package));
-            if (pExtra) {
-                pExtra->pPack = apPack;
-                pExtra->iindex = aiIndex;
-                pExtra->hTarget = ahRef;
-                pExtra->bActionComplete = abcomplete;
-                pExtra->bActivated = abactivated;
-                pExtra->bDoneOnce = abDoneOnce;
+            ExtraPackage* pextra = static_cast<ExtraPackage*>(ExtraDataList_GetExtraData(this, kExtraData_Package));
+            if (pextra) {
+                pextra->pPack = apPack;
+                pextra->iindex = aiIndex;
+                pextra->hTarget = ahRef;
+                pextra->bActionComplete = abcomplete;
+                pextra->bActivated = abactivated;
+                pextra->bDoneOnce = abDoneOnce;
             } else {
                 AddExtra(new ExtraPackage(apPack, aiIndex, &PackageTag(ahRef), abcomplete, abactivated, abDoneOnce));
             }

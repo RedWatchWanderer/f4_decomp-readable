@@ -412,8 +412,8 @@ struct ResolvedProcedure {
 bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arContext)
 {
     ProcedureContext* context = *arContext;
-    uint32_t count = self->Parameters_ParametersA_iSize;
-    void* manager = context->PackageData;
+    uint32_t inumParams = self->Parameters_ParametersA_iSize;
+    void* arPackageDataList = context->PackageData;
     void* second = context->pQuest;
     void* first = context->rProcessingActor;
 
@@ -422,7 +422,7 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
     BGSPackageDataValidationContext_ctor(&validateContext, first, second);
 
     uint32_t i = 0;
-    for (; i < count; ++i) {
+    for (; i < inumParams; ++i) {
         if (!self->vtable->isValid(self, i))
             continue;
 
@@ -431,13 +431,13 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
         if (self->Parameters_bPointerMode)
             ppackData = *(ResolvedProcedure**)p;
         else
-            ppackData = (ResolvedProcedure*)BGSPackageDataList_GetByUID(manager, p->id);
+            ppackData = (ResolvedProcedure*)BGSPackageDataList_GetByUID(arPackageDataList, p->id);
 
         if (ppackData && ppackData->vtable->accept(ppackData, &validateContext)) {
             ok = true;
         } else {
             ok = false;
-            i = count;
+            i = inumParams;
         }
     }
     return ok;
@@ -1908,24 +1908,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_SetSize_BGSProcedureBase(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BGSProcedureBase
 

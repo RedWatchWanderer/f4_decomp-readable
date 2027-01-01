@@ -3215,10 +3215,10 @@ void CombatBehaviorOrbitDistant::Enter()
     spattacker.pObject = pAttacker;
 
     CombatController* const pController = CombatBehaviorAccessors::GetCombatController();
-    CombatArea* const pArea = pController->pActiveCombatArea;
-    if (pArea)
+    CombatArea* const parea = pController->pActiveCombatArea;
+    if (parea)
     {
-        spPath = CombatPathUtilities::CreateOrbitPath(pAttacker, pArea->GetWorldLocation(),
+        spPath = CombatPathUtilities::CreateOrbitPath(pAttacker, parea->GetWorldLocation(),
                                                       fCombatOrbitDistance_uValue_str, 5);
         spPath->Start();
     }
@@ -3239,9 +3239,9 @@ void CombatBehaviorOrbitDistant::Enter()
         }
         sptarget.pObject = pTarget;
 
-        const float fScatterRange = fCombatOrbitDistance_uValue_str;
-        const NiPoint3A kOffset(BSRandom::Float(-fScatterRange, fScatterRange),
-                                BSRandom::Float(-fScatterRange, fScatterRange), 0.0f);
+        const float forbitRadius = fCombatOrbitDistance_uValue_str;
+        const NiPoint3A kOffset(BSRandom::Float(-forbitRadius, forbitRadius),
+                                BSRandom::Float(-forbitRadius, forbitRadius), 0.0f);
         const NiPoint3A kLocation =
             ((reinterpret_cast<uintptr_t>(pTarget) & 1) != 0
                  ? ((reinterpret_cast<uintptr_t>(pAttacker) & 1) != 0
@@ -3255,7 +3255,7 @@ void CombatBehaviorOrbitDistant::Enter()
                                                                     : pTarget->data.Location)) +
             kOffset;
         spPath = CombatPathUtilities::CreateOrbitPath(
-            pAttacker, BGSWorldLocation(pTarget->GetSpace(), kLocation), fScatterRange, 5);
+            pAttacker, BGSWorldLocation(pTarget->GetSpace(), kLocation), forbitRadius, 5);
         spPath->Start();
     }
 }
@@ -3707,9 +3707,9 @@ void ProcessLists::ForHighProcessArray<FindLandingAvoidActorsFunctor>(FindLandin
     // the looked-up actor is held as a counted and plain pointer pair, which is where the game's second store
     // after the lookup comes from.
     bool bContinue = true;
-    for (uint32_t uiIndex = 0; uiIndex < HighActorHandleArray.size && bContinue; ++uiIndex)
+    for (uint32_t j = 0; j < HighActorHandleArray.size && bContinue; ++j)
     {
-        ActorHandle hActor = static_cast<const ActorHandle*>(HighActorHandleArray.data)[uiIndex];
+        ActorHandle hActor = static_cast<const ActorHandle*>(HighActorHandleArray.data)[j];
         CombatHandlePtr<Actor> actor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, actor.spObject);
         actor.pObject = actor.spObject;

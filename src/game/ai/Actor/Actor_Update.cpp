@@ -1164,10 +1164,10 @@ void Actor::Update(float afDelta)
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcollidedWater;
         __declspec(align(16)) NiPoint3A arPoint;   // NiPoint3A is 16-byte aligned in the engine (the shared header omits it)
-        float fdepth = Actor_IsPointDeepUnderWater(this, Actor_GetUnderWaterLocationOnReference(this, &arPoint), pparent, &hcollidedWater);
-        bool bfeetInWater = fdepth >= fFeetUnderwaterThreshold_uValue_str;
-        bool bshouldersInWater = fdepth >= fShouldersUnderwaterThreshold_uValue_str;
-        bool bneckInWater = fdepth >= fNecksUnderwaterThreshold_uValue_str;
+        float fwaterDepth = Actor_IsPointDeepUnderWater(this, Actor_GetUnderWaterLocationOnReference(this, &arPoint), pparent, &hcollidedWater);
+        bool bfeetInWater = fwaterDepth >= fFeetUnderwaterThreshold_uValue_str;
+        bool bshouldersInWater = fwaterDepth >= fShouldersUnderwaterThreshold_uValue_str;
+        bool bneckInWater = fwaterDepth >= fNecksUnderwaterThreshold_uValue_str;
         float fbreathTime = GamePlayFormulas_SwimBreathTime(this);
         bool benteredWater = !TestBit(FlagWord(this), ACTOR_IN_WATER_BIT) && bfeetInWater;
         bool bleftWater = TestBit(FlagWord(this), ACTOR_IN_WATER_BIT) && !bfeetInWater;
@@ -1266,14 +1266,14 @@ void Actor::Update(float afDelta)
                 this->fUnderWaterTimer = 0.0f;
             }
 
-            bool bcanBreathe;
-            if (fdepth <= 0.0f)
-                bcanBreathe = Actor_BreathesAboveWater(this);
+            bool bcanbreathe;
+            if (fwaterDepth <= 0.0f)
+                bcanbreathe = Actor_BreathesAboveWater(this);
             else
-                bcanBreathe = !bneckInWater
+                bcanbreathe = !bneckInWater
                     || ((bool (__fastcall*)(MagicTarget*))GetVtable(static_cast<MagicTarget*>(this))[0x20 / 8])(this)
                     || Actor_BreathesUnderwater(this);
-            if (bcanBreathe)
+            if (bcanbreathe)
             {
                 AIProcess_SetBreathTimer(this->pCurrentProcess, fbreathTime);
             }
@@ -1325,8 +1325,8 @@ void Actor::Update(float afDelta)
                     else if (fbreath > fbreathTime)
                         fbreath = fbreathTime;
                     // Head for the surface while the breath left still covers the way up.
-                    float fwalkSpeed = Actor_GetWalkSpeed(this);
-                    if (fbreath < (TESObjectREFR_GetRelevantWaterHeight(this) - this->data.Location.z) / fwalkSpeed * 1.5f + 1.0f
+                    float fswimSpeed = Actor_GetWalkSpeed(this);
+                    if (fbreath < (TESObjectREFR_GetRelevantWaterHeight(this) - this->data.Location.z) / fswimSpeed * 1.5f + 1.0f
                         && !Actor_SwimsOnly(this) && !Actor_IsSurfacing(this))
                         Actor_InitiateSurfacePackage(this);
                 }
@@ -1388,12 +1388,12 @@ void Actor::Update(float afDelta)
                         && !bshouldersInWater)
                     {
                         // Wading: push the controller up or down towards the height it floats at.
-                        float fcenter = pcontroller->fCenterOffset;
+                        float fhalfHeight = pcontroller->fCenterOffset;
                         __declspec(align(16)) NiPoint3A hkpos;
                         pcontroller->GetPositionImpl(hkpos, false);
-                        float foffset = fcenter * 0.1f * pcontroller->fScale + (hkpos.z - fcenter)
+                        float fposDelta = fhalfHeight * 0.1f * pcontroller->fScale + (hkpos.z - fhalfHeight)
                             - (pcontroller->fWaterHeight - 5.0f) * fBS2HkScaleSC_Actor;
-                        if (foffset < 0.1f)
+                        if (fposDelta < 0.1f)
                         {
                             __declspec(align(16)) NiPoint3A arUp;
                             arUp.x = 0.0f;
@@ -1401,7 +1401,7 @@ void Actor::Update(float afDelta)
                             arUp.z = 5.0f;
                             bhkCharacterController_SetVelocityModifier(pcontroller, &arUp, 1.0f);
                         }
-                        else if (foffset > 0.1f)
+                        else if (fposDelta > 0.1f)
                         {
                             __declspec(align(16)) NiPoint3A arDown;
                             arDown.x = 0.0f;
@@ -1504,13 +1504,13 @@ void Actor::Update(float afDelta)
             felapsed = felapsed + 23.0f - fhour;
         else
             felapsed = fhour - felapsed;
-        bool bdiedRecently = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * 0.0025f > felapsed;
+        bool bactive = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * 0.0025f > felapsed;
         NiAVObject* pn1 = ((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this);
         if (pn1 && pn1->IsNode())
             Actor_ClearPath(this);
         if (this->pCurrentProcess && !BSSoundHandle_IsValid(AIProcess_GetSoundHandle(this->pCurrentProcess, ACTOR_SOUND_HANDLE_VOICE)))
             AIProcess_CloseEyes(this->pCurrentProcess, this);
-        if (!bdiedRecently || !this->pCurrentProcess || !AIProcess_DidFaceChangeLastUpdate(this->pCurrentProcess, this))
+        if (!bactive || !this->pCurrentProcess || !AIProcess_DidFaceChangeLastUpdate(this->pCurrentProcess, this))
             TESForm_SetHavokDeath(this, true);
     }
     else if (((bool (__fastcall*)(Actor*, bool))GetVtable(this)[0x600 / 8])(this, false))

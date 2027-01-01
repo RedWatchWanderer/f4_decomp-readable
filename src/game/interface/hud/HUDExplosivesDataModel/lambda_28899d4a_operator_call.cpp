@@ -154,11 +154,11 @@ BSContainer::ForEachResult lambda_28899d4a1dd87cda080105e5209b22bb::operator()(T
                 float requiredRadius = sqrtf(distanceSquared) - explosiveIndicatorRadiusBuffer;
                 if (requiredRadius < 0.0f) requiredRadius = 0.0f;
 
-                float terminalTime = pdof->CalculateDangerousExplosionTerminalTime(
+                float time = pdof->CalculateDangerousExplosionTerminalTime(
                     (int)healthPerc, requiredRadius, explosiveIndicatorMinDamage, 0,
                     &objectIsBeingDestroyed);
 
-                if (objectIsBeingDestroyed && terminalTime >= 0.0f && terminalTime < fExplosiveIndicatorMinTime.uValue.f)
+                if (objectIsBeingDestroyed && time >= 0.0f && time < fExplosiveIndicatorMinTime.uValue.f)
                 {
                     data.ActiveExplosivesA.Add(DESTRUCTIBLEOBJECT, distanceSquared,
                         distanceSquared != 0.0f ? -atan2f(delta.y, delta.x) - playerTheta : 0.0f);

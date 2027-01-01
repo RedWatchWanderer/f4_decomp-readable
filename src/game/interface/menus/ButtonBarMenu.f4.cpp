@@ -737,11 +737,11 @@ public:
 // src: PC_PDB_2019 0x140b06080
 void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
-    BSGFxShaderFXTarget* holder = spMessageHolder_mc.get();
+    BSGFxShaderFXTarget* rmessageHolder = spMessageHolder_mc.get();
     BSTValueEventSink<SaveLoadMessageStringEvent>::Snapshot copySaveLoadMessage = SaveLoadMessage.TakeValue();
     if (copySaveLoadMessage.EventReceived) {
         if (copySaveLoadMessage.OptionalValue.HasValue()) {
-            holder->Invoke("SetIsDirty", 0);
+            rmessageHolder->Invoke("SetIsDirty", 0);
             const char* message = copySaveLoadMessage.OptionalValue.Value().message.QString();
             spMessage_tf->SetText(message);
             const char* sound = copySaveLoadMessage.OptionalValue.Value().sound.QString();
@@ -749,15 +749,15 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
                 UIUtils::PlayMenuSound(copySaveLoadMessage.OptionalValue.Value().sound.QString());
             }
         } else {
-            BSGFxDisplayObjectScopedUpdate(*holder).SetVisible(false);
-            holder->Invoke("SetIsDirty", 0);
+            BSGFxDisplayObjectScopedUpdate(*rmessageHolder).SetVisible(false);
+            rmessageHolder->Invoke("SetIsDirty", 0);
             spMessage_tf->SetText(0);
         }
     }
     if (copySaveLoadMessage.OptionalValue.HasValue()) {
         bool visible = !GetUI()->IsMenuVisible(InterfaceStrings::QWorkshopMenu())
             && !GetMessageQueue()->HasMessage(InterfaceStrings::QWorkshopMenu(), kMessage_Show);
-        BSGFxDisplayObjectScopedUpdate(*holder).SetVisible(visible);
+        BSGFxDisplayObjectScopedUpdate(*rmessageHolder).SetVisible(visible);
     }
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
     if (QueueCollectGarbage) {

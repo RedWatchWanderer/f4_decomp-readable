@@ -76,7 +76,7 @@ int MiscStatManager__SetVal(const BSFixedString* astrID, int aiVal)
     if (bMiscStatsInitialized)
     {
         unsigned int count = MiscStatsA_iSize;
-        unsigned int index = 0;
+        unsigned int i = 0;
 
         if (count != 0)
         {
@@ -84,17 +84,17 @@ int MiscStatManager__SetVal(const BSFixedString* astrID, int aiVal)
 
             do
             {
-                unsigned __int64 offset = 32ULL * index;
+                unsigned __int64 offset = 32ULL * i;
                 if (*reinterpret_cast<void**>(&pBuffer[offset]) == astrID->pData)
                 {
                     *reinterpret_cast<int*>(&pBuffer[offset + 0x10]) = aiVal;
                     pBuffer = reinterpret_cast<char*>(MiscStatsA);
                     count = MiscStatsA_iSize;
                     foundValue = *reinterpret_cast<int*>(&pBuffer[offset + 0x10]);
-                    index = count;
+                    i = count;
                 }
-                ++index;
-            } while (index < count);
+                ++i;
+            } while (i < count);
         }
     }
 
@@ -405,17 +405,17 @@ struct BSFixedString
 // src: reasoned name
 bool MiscStatManager_GetValue(BSFixedString* astrID, int* arVal)
 {
-    bool found = false;
+    bool bfound = false;
     for (unsigned int i = 0; i < MiscStatsA_iSize; ++i)
     {
-        if (found)
+        if (bfound)
             break;
 
-        found = (MiscStatsA[i].m_p0 == astrID->pData);
-        if (found)
+        bfound = (MiscStatsA[i].m_p0 == astrID->pData);
+        if (bfound)
             *arVal = MiscStatsA[i].m_i10;
     }
-    return found;
+    return bfound;
 }
 }   // namespace ns_MiscStatManager_GetValue
 
@@ -558,9 +558,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x1401e1a70
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<MiscStat, BSTArrayHeapAllocator>::ConstructItems<const MiscStat&>(

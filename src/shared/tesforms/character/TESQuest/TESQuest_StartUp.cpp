@@ -578,9 +578,9 @@ void TESQuest::StartUp()
         {
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> aliasLock(AliasAccessLock);
 
-            for (unsigned int uiAliasIdx = 0; uiAliasIdx < pAliasesA.size; ++uiAliasIdx)
+            for (unsigned int uialiasIndex = 0; uialiasIndex < pAliasesA.size; ++uialiasIndex)
             {
-                for (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href : hAliasedHandlesA[uiAliasIdx])
+                for (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href : hAliasedHandlesA[uialiasIndex])
                 {
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(href);
 
@@ -610,7 +610,7 @@ void TESQuest::StartUp()
                                 }
                                 else
                                 {
-                                    pAliasesA[uiAliasIdx]->QName().QString();
+                                    pAliasesA[uialiasIndex]->QName().QString();
                                 }
                             }
                         }
@@ -633,14 +633,14 @@ void TESQuest::StartUp()
                             {
                                 if (spref->GetLinkedRef(0))
                                 {
-                                    BGSBaseAlias* pAlias = pAliasesA[uiAliasIdx];
+                                    BGSBaseAlias* pAlias = pAliasesA[uialiasIndex];
                                     if (pAlias && (pAlias->QType().pData == BGSRefAlias_Type.pData || pAlias->QType().pData == BGSRefAlias_CollType.pData) && pAlias->QFillType() == 4)
                                     {
-                                        TESObjectREFR* pLinkedRef = spref->spExtraList.pPtr->GetLinkedRef(0, true);
+                                        TESObjectREFR* pcreatein = spref->spExtraList.pPtr->GetLinkedRef(0, true);
                                         spref->SetLinkedRef(0, 0);
-                                        if (pLinkedRef->HasContainer())
+                                        if (pcreatein->HasContainer())
                                         {
-                                            pLinkedRef->AddReferenceItem(spref, 1);
+                                            pcreatein->AddReferenceItem(spref, 1);
                                             spref->MarkAsPickedUp();
                                         }
                                     }

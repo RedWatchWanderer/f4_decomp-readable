@@ -166,48 +166,48 @@ void NiBox::CreateFromData(unsigned short usQuantity, const NiPoint3* pkVertex)
 
         // Seed the ranges with the first offset before projecting the remaining points.
         NiPoint3 minimumProjection = pkVertex[0] - m_kCenter;
-        NiPoint3 maximumProjection = minimumProjection;
+        NiPoint3 kMax = minimumProjection;
         for (unsigned short i = 1; i < usQuantity; ++i) {
             const NiPoint3 offset = pkVertex[i] - m_kCenter;
             const float projectionX = offset.Dot(m_akAxis[0]);
             if (projectionX < minimumProjection.x)
                 minimumProjection.x = projectionX;
-            else if (projectionX > maximumProjection.x)
-                maximumProjection.x = projectionX;
+            else if (projectionX > kMax.x)
+                kMax.x = projectionX;
             const float projectionY = offset.Dot(m_akAxis[1]);
             if (projectionY < minimumProjection.y)
                 minimumProjection.y = projectionY;
-            else if (projectionY > maximumProjection.y)
-                maximumProjection.y = projectionY;
+            else if (projectionY > kMax.y)
+                kMax.y = projectionY;
             const float projectionZ = offset.Dot(m_akAxis[2]);
             if (projectionZ < minimumProjection.z)
                 minimumProjection.z = projectionZ;
-            else if (projectionZ > maximumProjection.z)
-                maximumProjection.z = projectionZ;
+            else if (projectionZ > kMax.z)
+                kMax.z = projectionZ;
         }
 
-        m_kCenter += (0.5f * (maximumProjection.x + minimumProjection.x)) * m_akAxis[0];
-        m_kCenter += (0.5f * (maximumProjection.y + minimumProjection.y)) * m_akAxis[1];
-        m_kCenter += (0.5f * (maximumProjection.z + minimumProjection.z)) * m_akAxis[2];
-        m_afExtent[0] = (maximumProjection.x - minimumProjection.x) * 0.5f;
-        m_afExtent[1] = (maximumProjection.y - minimumProjection.y) * 0.5f;
-        m_afExtent[2] = (maximumProjection.z - minimumProjection.z) * 0.5f;
+        m_kCenter += (0.5f * (kMax.x + minimumProjection.x)) * m_akAxis[0];
+        m_kCenter += (0.5f * (kMax.y + minimumProjection.y)) * m_akAxis[1];
+        m_kCenter += (0.5f * (kMax.z + minimumProjection.z)) * m_akAxis[2];
+        m_afExtent[0] = (kMax.x - minimumProjection.x) * 0.5f;
+        m_afExtent[1] = (kMax.y - minimumProjection.y) * 0.5f;
+        m_afExtent[2] = (kMax.z - minimumProjection.z) * 0.5f;
     } else {
         m_akAxis[0] = NiPoint3(1.0f, 0.0f, 0.0f);
         m_akAxis[1] = NiPoint3(0.0f, 1.0f, 0.0f);
         m_akAxis[2] = NiPoint3(0.0f, 0.0f, 1.0f);
-        float extentX = (maximum.x - minimum.x) * 0.5f;
-        float extentY = (maximum.y - minimum.y) * 0.5f;
-        float extentZ = (maximum.z - minimum.z) * 0.5f;
-        if (!(extentX > 0.0f))
-            extentX = 0.1f;
-        if (!(extentY > 0.0f))
-            extentY = 0.1f;
-        if (!(extentZ > 0.0f))
-            extentZ = 0.1f;
-        m_afExtent[0] = extentX;
-        m_afExtent[1] = extentY;
-        m_afExtent[2] = extentZ;
+        float fXLength = (maximum.x - minimum.x) * 0.5f;
+        float fYLength = (maximum.y - minimum.y) * 0.5f;
+        float fZLength = (maximum.z - minimum.z) * 0.5f;
+        if (!(fXLength > 0.0f))
+            fXLength = 0.1f;
+        if (!(fYLength > 0.0f))
+            fYLength = 0.1f;
+        if (!(fZLength > 0.0f))
+            fZLength = 0.1f;
+        m_afExtent[0] = fXLength;
+        m_afExtent[1] = fYLength;
+        m_afExtent[2] = fZLength;
     }
 }
 }   // namespace ns_NiBox_CreateFromData

@@ -288,18 +288,18 @@ bool Script::CurrentFurnitureHasKeywordConditionFunction(ConditionCheckParams& a
     if (arData.pActionRef && apParam1) {
         // Only an actor can occupy furniture.
         TESObjectREFR* pRef = arData.pActionRef;
-        Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
-        if (pActor && pActor->pCurrentProcess) {
+        Actor* pactor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
+        if (pactor && pactor->pCurrentProcess) {
             // Ask the process for the handle of the furniture the actor occupies; which of its two getters answers
             // depends on the actor state flags at bits 18 and 19. Each getter fills a buffer of its own.
             // Q14: two buffers where one would do; with one shared buffer the stack slots differ from the game's.
             unsigned int uiOtherHandle;
             unsigned int uiHandle;
             unsigned int* puiHandle;
-            if (!(pActor->uiActorStateFlags0C & 0xc0000))
-                puiHandle = AIProcess_GetCurrentFurnitureHandle(pActor->pCurrentProcess, &uiHandle);
+            if (!(pactor->uiActorStateFlags0C & 0xc0000))
+                puiHandle = AIProcess_GetCurrentFurnitureHandle(pactor->pCurrentProcess, &uiHandle);
             else
-                puiHandle = AIProcess_GetOccupiedFurniture(pActor->pCurrentProcess, &uiOtherHandle);
+                puiHandle = AIProcess_GetOccupiedFurniture(pactor->pCurrentProcess, &uiOtherHandle);
             // Q14: the lookup fills a plain pointer that a second holder takes over; one holder handed straight to the
             // lookup is read back from the stack after every call, and the code differs from the game's.
             BSScopedHandleRef<TESObjectREFR> spref(
@@ -429,13 +429,13 @@ bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& arData, vo
 {
     afReturnValue = 0.0f;
     if (arData.pActionRef) {
-        Actor* actor = arData.pActionRef->AsActor();
-        if (actor && actor->GetCurrentProcess()) {
-            TESObjectWEAP* weapon =
-                actor->GetCurrentWeapon(actor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(nullptr, nullptr)))
+        Actor* pactor = arData.pActionRef->AsActor();
+        if (pactor && pactor->GetCurrentProcess()) {
+            TESObjectWEAP* pweap =
+                pactor->GetCurrentWeapon(pactor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(nullptr, nullptr)))
                     .GetObject();
-            if (weapon)
-                afReturnValue = static_cast<float>(weapon->GetWeaponType());
+            if (pweap)
+                afReturnValue = static_cast<float>(pweap->GetWeaponType());
             else
                 afReturnValue = 0.0f;
         }
@@ -800,13 +800,13 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
             NiAVObject* ptarget3d = sptarget->Get3D();
             float fHeight;
             // The line-of-sight point is used only for an actor with a targeted limb.
-            Actor* pActor = 0;
+            Actor* pactor = 0;
             if (eLimb != BGSBodyPartDefs::LIMB_NONE && sptarget->AsActor())
-                pActor = sptarget->AsActor();
-            if (pActor) {
+                pactor = sptarget->AsActor();
+            if (pactor) {
                 // A limb is targeted: take the height of the line-of-sight point the player has on the actor.
-                ACTOR_LOS_LOCATION eLocation = pPlayer_2->RequestLOSLocation(pActor, DETECTION_PRIORITY_3);
-                fHeight = pActor->CalculateLOSLocation(eLocation).z;
+                ACTOR_LOS_LOCATION elosLoc = pPlayer_2->RequestLOSLocation(pactor, DETECTION_PRIORITY_3);
+                fHeight = pactor->CalculateLOSLocation(elosLoc).z;
             } else if (ptarget3d) {
                 // Otherwise the centre of the bound of its 3D, or its position when it has no 3D.
                 fHeight = ptarget3d->m_kWorldBound.m_kCenter.z;
@@ -1035,10 +1035,10 @@ bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arData,
     ObjectRefHandle hFurniture = pcurrentProcess ? pcurrentProcess->GetCurrentFurniture() : ObjectRefHandle();
     FurnitureRef kFurniture(hFurniture.get());
     TESObjectREFR* pFurnitureRef = kFurniture.spRef.m_pObject;
-    TESFurniture* pFurniture = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
-    if (pFurniture)
+    TESFurniture* pfurnObject = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
+    if (pfurnObject)
     {
-        const BSFurnitureMarker* pmarker = pFurniture->GetMarker(currentMarker);
+        const BSFurnitureMarker* pmarker = pfurnObject->GetMarker(currentMarker);
         if (pmarker)
         {
             afReturnValue = (pmarker->AllowedAnimations & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
@@ -1177,10 +1177,10 @@ bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arData, 
     ObjectRefHandle hFurniture = pcurrentProcess ? pcurrentProcess->GetCurrentFurniture() : ObjectRefHandle();
     FurnitureRef kFurniture(hFurniture.get());
     TESObjectREFR* pFurnitureRef = kFurniture.spRef.m_pObject;
-    TESFurniture* pFurniture = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
-    if (pFurniture)
+    TESFurniture* pfurnObject = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
+    if (pfurnObject)
     {
-        const BSFurnitureMarker* pmarker = pFurniture->GetMarker(currentMarker);
+        const BSFurnitureMarker* pmarker = pfurnObject->GetMarker(currentMarker);
         if (pmarker)
         {
             afReturnValue = (pmarker->AllowedAnimations & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
@@ -1580,12 +1580,12 @@ bool Script::GetCombatTargetHasKeywordConditionFunction(ConditionCheckParams &ar
                                                         void *apParam2, float &afReturnValue) {
   afReturnValue = 0.0f;
   if (arData.pActionRef) {
-    Actor *pActor = arData.pActionRef->AsActor();
-    if (pActor && apParam1) {
-      CombatGroup *pGroup = pActor->GetCombatGroup();
-      if (pGroup) {
-        for (unsigned int i = 0; i < pGroup->TargetArray.iSize; ++i) {
-          ActorHandle hTarget = pGroup->TargetArray.pBuffer[i].hActor;
+    Actor *pactor = arData.pActionRef->AsActor();
+    if (pactor && apParam1) {
+      CombatGroup *pgroup = pactor->GetCombatGroup();
+      if (pgroup) {
+        for (unsigned int i = 0; i < pgroup->TargetArray.iSize; ++i) {
+          ActorHandle hTarget = pgroup->TargetArray.pBuffer[i].hActor;
           NiPointer<Actor> sptarget;
           ActorManager::GetSmartPointer(hTarget, sptarget);
           if (sptarget && sptarget->HasKeyword(static_cast<const BGSKeyword *>(apParam1), 0)) {
@@ -2094,12 +2094,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_GetItemCountFunctor(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_e89c6a3b(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_e89c6a3b(pcontainer, &pair);
         }
     }
 }

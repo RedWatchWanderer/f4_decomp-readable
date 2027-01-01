@@ -773,13 +773,13 @@ bool Projectile::WobbleControl::Update() {
         fElapsedTime += appTimer_fDelta;
         ProjectileMethods *methods = target->methods;
         float fwobbleX = 0;
-        ProjectileNode *node = methods->Get3D(target);
-        if (node) {
+        ProjectileNode *p3d = methods->Get3D(target);
+        if (p3d) {
             if (CalcWobble(target->fPower, fwobbleX)) {
                 rotated = true;
                 PackedBasis rot;
                 rot.set(RotationMatrix::aroundX(-fwobbleX));
-                StoreRotation(node->m_kLocal.m_Rotate, rot * OriginalRotation);
+                StoreRotation(p3d->m_kLocal.m_Rotate, rot * OriginalRotation);
             } else {
                 rotated = false;
             }
@@ -2239,16 +2239,16 @@ public:
 // src: PC_PDB_2019 0x140fcd4a0
 void Projectile::Update3D(CELLJobs::AnimatedRefJobData& arData)
 {
-    NiAVObject* p3D = Get3D();
-    if (p3D) {
+    NiAVObject* p3d = Get3D();
+    if (p3d) {
         if (arData.bAllowTransformUpdates) {
             NiUpdateData updatedata(fCellAppTime, 0x203);
-            p3D->UpdateSelected(updatedata);
+            p3d->UpdateSelected(updatedata);
             arData.uiFlags = updatedata.Flags & 0x30000;
         } else {
             NiUpdateData updatedata(fCellAppTime, 0x201);
             updatedata.pCamera = Main_WorldRootCamera();
-            p3D->Update(updatedata);
+            p3d->Update(updatedata);
         }
     }
 }
@@ -2933,12 +2933,12 @@ public:
 // src: PC_PDB_2019 0x140fce8f0
 Projectile::ImpactData* Projectile::GetImpactData(TESObjectREFR* apRef)
 {
-    const ObjectRefHandle hRef = apRef ? ObjectRefHandle(apRef->GetHandle()) : BSUntypedPointerHandle_21_5_hNull;
+    const ObjectRefHandle htarget = apRef ? ObjectRefHandle(apRef->GetHandle()) : BSUntypedPointerHandle_21_5_hNull;
     const BSTArray<ImpactData>& rImpacts = ImpactsA;
     uint32_t uiIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < rImpacts.GetSize() && uiIndex == (uint32_t)-1; ++i)
     {
-        if (rImpacts[i].hCollidee == hRef)
+        if (rImpacts[i].hCollidee == htarget)
             uiIndex = i;
     }
     return uiIndex != (uint32_t)-1 ? &ImpactsA[uiIndex] : 0;
@@ -3650,9 +3650,9 @@ bool Projectile_TurnOff(Projectile* self, Actor* apActionActor, bool abSilent)
 	if ((deathBit & 1) && !(stateBit & 1)) {
 		BSSoundHandle_Stop(self->unk1b8);
 		if (!abSilent) {
-			void* target = self->data_pObjectReference->target;
-			if (target)
-				BGSAudio_PlayOneShot_BGSSoundDescriptorForm(target, 0, self->unkd0, 0);
+			void* pdeactivateSound = self->data_pObjectReference->target;
+			if (pdeactivateSound)
+				BGSAudio_PlayOneShot_BGSSoundDescriptorForm(pdeactivateSound, 0, self->unkd0, 0);
 		}
 		self->uiFlags |= 0x200;
 		TESObjectREFR_SetOwner(self, 0);
@@ -4206,11 +4206,11 @@ extern "C" void Projectile_CalcVelocityVector(Projectile* self)
     x9 = x9 * self->fSpeedMult;
     float c = cosf_2(_mm_cvtss_f32(x8));
     float f6b = self->data_Angle_z;
-    float x7 = c * x9;
+    float fhorizontalVelocity = c * x9;
     float s = sinf_2(f6b);
-    self->Velocity_x = s * x7;
+    self->Velocity_x = s * fhorizontalVelocity;
     float c2 = cosf_2(f6b);
-    self->Velocity_y = c2 * x7;
+    self->Velocity_y = c2 * fhorizontalVelocity;
     float s2 = sinf_2(_mm_cvtss_f32(x8));
     self->Velocity_z = s2 * x9;
 }
@@ -4397,36 +4397,36 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(TESObjectREFR* apTargetRef, con
     hknpBodyId aBodyId, unsigned int aShapeKey, NiNode* apClosestBone, BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb)
 {
     BGSMaterialType* pMaterial = 0;
-    bhkWorld* pWorld = 0;
+    bhkWorld* pphysicsWorld = 0;
     if (apTargetRef)
     {
-        Actor* pActor = apTargetRef->cFormType == kFormTypeActor ? static_cast<Actor*>(apTargetRef) : 0;
-        if (pActor)
+        Actor* ptargetActor = apTargetRef->cFormType == kFormTypeActor ? static_cast<Actor*>(apTargetRef) : 0;
+        if (ptargetActor)
         {
             if (aeDamagedLimb == BGSBodyPartDefs::LIMB_NONE)
             {
                 NiPoint3 loc(arHitLocation.x, arHitLocation.y, arHitLocation.z);
                 NiNode* pclosestBone = apClosestBone;
                 if (!pclosestBone)
-                    pclosestBone = pActor->GetClosestBone(loc, MovementDirection);
+                    pclosestBone = ptargetActor->GetClosestBone(loc, MovementDirection);
                 if (pclosestBone)
-                    pMaterial = pActor->GetBloodImpactMaterial(pActor->GetDamageLocation(pclosestBone));
+                    pMaterial = ptargetActor->GetBloodImpactMaterial(ptargetActor->GetDamageLocation(pclosestBone));
             }
             else
             {
-                pMaterial = pActor->GetBloodImpactMaterial(aeDamagedLimb);
+                pMaterial = ptargetActor->GetBloodImpactMaterial(aeDamagedLimb);
             }
             if (pMaterial)
                 return pMaterial;
         }
         if (apTargetRef->pParentCell)
-            pWorld = apTargetRef->pParentCell->GetHavokWorld();
+            pphysicsWorld = apTargetRef->pParentCell->GetHavokWorld();
     }
-    if (!pWorld && pParentCell)
-        pWorld = pParentCell->GetHavokWorld();
-    if (pWorld)
+    if (!pphysicsWorld && pParentCell)
+        pphysicsWorld = pParentCell->GetHavokWorld();
+    if (pphysicsWorld)
     {
-        hknpWorld* pHavokWorld = pWorld->spWorldNP;
+        hknpWorld* pHavokWorld = pphysicsWorld->spWorldNP;
         if (pHavokWorld)
         {
             const hknpBody* pBody;
@@ -4940,11 +4940,11 @@ void Projectile::CombatHit(Event* apCollidee)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, spshooter.m_pObject);
     BSPointerHandleSmartPointer reference = spshooter;
     if (reference.m_pObject) {
-        Actor* actor = reference.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(reference.m_pObject) : 0;
-        if (actor && actor->dispatch->acceptsEvent(actor, apCollidee) &&
+        Actor* pshooterActor = reference.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(reference.m_pObject) : 0;
+        if (pshooterActor && pshooterActor->dispatch->acceptsEvent(pshooterActor, apCollidee) &&
             (!(static_cast<uint8_t>(flags >> 19) & 1) ||
-             actor->dispatch->canPerformAction(actor))) {
-            Actor_CombatHit(actor, apCollidee, EquipIndex, this);
+             pshooterActor->dispatch->canPerformAction(pshooterActor))) {
+            Actor_CombatHit(pshooterActor, apCollidee, EquipIndex, this);
         }
     }
     reference.Release();
@@ -5221,13 +5221,13 @@ void Projectile::Do3DLoaded()
             if ((static_cast<uint8_t>(this->flags260 >> 0x16) & 1) == 0
              || !reinterpret_cast<BoolFn>(this->vtable[0x6a8 / 8])(this))
             {
-                float value = zero;
+                float fdistance = zero;
                 if (p3D)
                 {
                     void* context = BSAudioManager_QInstance();
-                    value = BSAudioManager_GetListenerDistance(context, &p3D->m_kWorld_m_Translate);
+                    fdistance = BSAudioManager_GetListenerDistance(context, &p3D->m_kWorld_m_Translate);
                 }
-                SetupActiveSound(&this->unk1b0, psound, value);
+                SetupActiveSound(&this->unk1b0, psound, fdistance);
                 BSSoundHandle_SetObjectToFollow(&this->unk1b0, p3D);
                 BSSoundHandle_Play(&this->unk1b0);
             }
@@ -5605,9 +5605,9 @@ inline unsigned char GetWeaponProjectileCount(const TESObjectWEAP::InstanceData*
 // src: PC_PDB_2019 0x140fd33f0
 void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
 {
-    Actor* actor = 0;
+    Actor* pactor = 0;
     if (arData.pShooter && arData.pShooter->cFormType == ACHR_ID) {
-        actor = static_cast<Actor*>(arData.pShooter);
+        pactor = static_cast<Actor*>(arData.pShooter);
     }
     SetLocationOnReference(arData.Origin);
     SetAngleOnReferenceZ(arData.fZAngle);
@@ -5624,10 +5624,10 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
         WeaponSource = arData.FromWeapon;
         pAmmoSource = arData.pFromAmmo;
         EquipIndex = arData.EquipIndex;
-        float condition = actor ? actor->GetCurrentWeaponHealthPct(arData.EquipIndex) : 1.0f;
+        float condition = pactor ? pactor->GetCurrentWeaponHealthPct(arData.EquipIndex) : 1.0f;
         TESObjectWEAP::InstanceData* instance = WeaponSource.pInstanceData ? WeaponSource.pInstanceData
             : WeaponSource.pObject ? WeaponSource.pObject->GetBaseInstanceData() : 0;
-        float damage = CombatFormulas::CalcWeaponDamage(actor, instance, arData.pFromAmmo, condition, 1.0f);
+        float damage = CombatFormulas::CalcWeaponDamage(pactor, instance, arData.pFromAmmo, condition, 1.0f);
         // Q14: Take the ranged-data view before storing the damage.
         WeaponDataView weapon(WeaponSource);
         fDamage = damage;
@@ -5637,7 +5637,7 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
         }
     }
     kFollowOffset.MakeIdentity();
-    if (actor && actor->IsInCombat() && actor != TESObjectREFR_pPlayerRefr) {
+    if (pactor && pactor->IsInCombat() && pactor != TESObjectREFR_pPlayerRefr) {
         uiFlags |= kNonPlayerCombatShooter;
     }
     if (arData.bUseOrigin) {
@@ -8859,18 +8859,18 @@ int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNo
     bool isCurrentNodeDynamic = false;
     *self->pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(apNode);
     if (*self->pcol) {
-        bool bHasGeometry;
+        bool hasGeometry;
         if (apNode == *self->pavobj) {
-            bHasGeometry = *self->avObjectHasGeometry;
+            hasGeometry = *self->avObjectHasGeometry;
         } else {
             bool bFound = false;
             GeometryProbe kProbe;
             kProbe.res = &bFound;
             BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(apNode, kProbe);
-            bHasGeometry = bFound;
+            hasGeometry = bFound;
         }
 
-        if (bHasGeometry) {
+        if (hasGeometry) {
             if ((*self->pcol)->IsBodyStatic() && !*self->battachRef)
                 isCurrentNodeDynamic = false;
             else
@@ -9232,11 +9232,11 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x40);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_WobbleControl(fields, index, 1, value);
+    uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x40);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructItems_WobbleControl(fields, iindex, 1, value);
     }
-    return index;
+    return iindex;
 }
 
 // @f4 0x140fdafd0  bscore/BSTArray.inl:629
@@ -9257,17 +9257,17 @@ uint32_t __fastcall BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleMana
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
-    uint32_t idx = BSTArrayBase_AddUninitialized(reinterpret_cast<uint8_t*>(pThis) + 0x10, &functor, pThis->iAllocSize, 8);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<uint8_t*>(pThis) + 0x10, &functor, pThis->iAllocSize, 8);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (idx != static_cast<uint32_t>(-1)) {
+    if (iindex != static_cast<uint32_t>(-1)) {
         uint32_t tmp = aP0->iBits;
-        uint64_t* elem = reinterpret_cast<uint64_t*>(pThis->pBuffer) + idx;
+        uint64_t* elem = reinterpret_cast<uint64_t*>(pThis->pBuffer) + iindex;
         if (elem) {
             *elem = 0;
             BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(&tmp, elem);
         }
     }
-    return idx;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle
 
@@ -9379,8 +9379,8 @@ struct BSTArray_BSTEventSink_InventoryKill_Event__ptr { void* pBuffer; uint8_t u
 int Find_InventoryKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InventoryKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -9451,8 +9451,8 @@ struct BSTArray { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 int Find_BSPointerHandleSmartPointer_Projectile(BSTArray* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->iSize;
-    for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
+    uint32_t isize = arArray->iSize;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
         if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
@@ -10088,13 +10088,13 @@ void Actor::TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e(void* arFunctor, 
     }
     if (!abSkipIfOriginalContainer)
     {
-        Queue* queue = TESObjectREFR_HasContainer();
-        if (queue)
+        Queue* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer)
         {
             Request request;
             request.ritem = BGSInventoryItem_GetScratchItem();
             request.arFunctor = arFunctor;
-            queue->TESContainer_ForEachContainerObject_lambda_b4aa06fd(&request);
+            pcontainer->TESContainer_ForEachContainerObject_lambda_b4aa06fd(&request);
         }
     }
 }
@@ -10324,33 +10324,33 @@ struct Visitor {
 
 int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(NiAVObject* apAVObject, Visitor* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject)
     {
         if (apAVObject->IsGeometry() != 0)
         {
             *visitor->res = 1;
-            result = 1;
+            econtrol = 1;
         }
         else
         {
-            Node* node = apAVObject->IsNode();
-            if (node != 0)
+            Node* pnode = apAVObject->IsNode();
+            if (pnode != 0)
             {
-                uint32_t icount = node->count;
+                uint32_t icount = pnode->count;
                 uint32_t i = 0;
                 while (i < icount)
                 {
-                    if (result == 1)
+                    if (econtrol == 1)
                         break;
-                    NiAVObject* child = node->children[i];
-                    result = BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(child, visitor);
+                    NiAVObject* child = pnode->children[i];
+                    econtrol = BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(child, visitor);
                     ++i;
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe
 
@@ -10382,26 +10382,26 @@ int Projectile_lambda_198dabe5_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = Projectile_lambda_198dabe5_operator_call(visitor, pcolObj);
+            econtrol = Projectile_lambda_198dabe5_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5
 
@@ -10433,26 +10433,26 @@ int Projectile_lambda_3951ba7e_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = Projectile_lambda_3951ba7e_operator_call(visitor, pcolObj);
+            econtrol = Projectile_lambda_3951ba7e_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
-            if (owner) {
-                unsigned int icount = owner->itemCount;
-                for (; i < icount && result != 1; ++i) {
-                    Node* item = owner->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(item, visitor);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            if (pnode) {
+                unsigned int icount = pnode->itemCount;
+                for (; i < icount && econtrol != 1; ++i) {
+                    Node* item = pnode->items[i];
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e
 
@@ -10519,22 +10519,22 @@ struct Functor {
 // Recursively traverses scenegraph collision objects and applies the visitor.
 // src: PC_PDB_2019 0x140fdc830
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
-    uint32_t res = 0;
+    uint32_t econtrol = 0;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
         if (pcolObj && pcolObj->IsbhkNPCollisionObject()) {
-            res = visitor(pcolObj);
+            econtrol = visitor(pcolObj);
         }
         NiNode* pnode = apAVObject->IsNode();
         if (pnode) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
-            for (uint32_t i = 0; i < icount && res != 1; ++i) {
+            for (uint32_t i = 0; i < icount && econtrol != 1; ++i) {
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                res = Traverse(child, visitor);
+                econtrol = Traverse(child, visitor);
             }
         }
     }
-    return res;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_515f4878
 
@@ -11294,9 +11294,9 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, EffectItem* apIt
     if (apItem != nullptr) {
         uint8_t* p = apItem->pEffectSetting;
         if (*reinterpret_cast<int*>(p + 0xd0) == 0x2d) {
-            void* rbx = *reinterpret_cast<void**>(p + 0x78);
+            void* pdamageType = *reinterpret_cast<void**>(p + 0x78);
             float f = EffectItem_GetMagnitude(apItem);
-            TESObjectREFR_DamageObject_BGSDamageType(self->pTarget, rbx, f, 0);
+            TESObjectREFR_DamageObject_BGSDamageType(self->pTarget, pdamageType, f, 0);
         }
     }
     return BSContainer::Continue;
@@ -11466,11 +11466,11 @@ struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArray
 uint32_t BSTEventSinkInventoryKill_EventPtrArray::Add(BSTEventSinkInventoryKill_Event* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInventoryKill_Event*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkInventoryKill_Event**>(data)[index]) BSTEventSinkInventoryKill_Event*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInventoryKill_Event*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkInventoryKill_Event**>(data)[iindex]) BSTEventSinkInventoryKill_Event*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_Add
 
@@ -11487,11 +11487,11 @@ struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, B
 uint32_t BSTEventSinkProjectileBeginUpdateEventPtrArray::Add(BSTEventSinkProjectileBeginUpdateEvent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(data)[index]) BSTEventSinkProjectileBeginUpdateEvent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(data)[iindex]) BSTEventSinkProjectileBeginUpdateEvent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ProjectileBeginUpdateEvent
 
@@ -11541,12 +11541,12 @@ uint32_t AppendDefaultHeapEntryOfSize60(uint8_t* fields) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x8);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t index = entries->AddUninitialized(
+    uint32_t iindex = entries->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x60);
-    if (index != UINT32_MAX) {
-        BSTArray_ConstructDefaultItems_Projectile(fields, index, 1);
+    if (iindex != UINT32_MAX) {
+        BSTArray_ConstructDefaultItems_Projectile(fields, iindex, 1);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Add
 
@@ -12913,11 +12913,11 @@ struct ReferencePointerArray
 void ReferencePointerArray::BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint(uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t tail = base.size - aiIndex - aiHowMany;
-    uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
+    uint32_t iitemsToMove = tail < aiHowMany ? tail : aiHowMany;
     ReferencePointer* elements = data() + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i)
         elements[i].~ReferencePointer();
-    base.MoveItems(allocator.data, aiIndex, base.size - moveCount, moveCount, sizeof(ReferencePointer));
+    base.MoveItems(allocator.data, aiIndex, base.size - iitemsToMove, iitemsToMove, sizeof(ReferencePointer));
     base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint

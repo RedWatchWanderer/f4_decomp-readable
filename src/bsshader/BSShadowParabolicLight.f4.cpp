@@ -165,17 +165,17 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
   Map(0).spCamera = new NiCamera;
   Map(0).spAccumulator = new BSShaderAccumulator(BRCM_NORMAL);
   Map(0).spAccumulator->eRenderMode = 0x11;
-  unsigned size = BSShadowLight_uiPrimaryResolution;
+  unsigned uitexresolution = BSShadowLight_uiPrimaryResolution;
   Map(0).kShadowMapRect.m_left = 0;
-  Map(0).kShadowMapRect.m_right = size;
+  Map(0).kShadowMapRect.m_right = uitexresolution;
   Map(0).kShadowMapRect.m_bottom = 0;
-  Map(0).kShadowMapRect.m_top = size;
+  Map(0).kShadowMapRect.m_top = uitexresolution;
   if (abOmni) {
     Map(0).bResolveRenderTarget = false;
     Map(1).kShadowMapRect.m_left = 0;
-    Map(1).kShadowMapRect.m_right = size;
+    Map(1).kShadowMapRect.m_right = uitexresolution;
     Map(1).kShadowMapRect.m_bottom = 0;
-    Map(1).kShadowMapRect.m_top = size;
+    Map(1).kShadowMapRect.m_top = uitexresolution;
     Map(0).iShadowMap = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
     Map(0).iShadowMapIndex = 0;
     Map(1).iShadowMap = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
@@ -190,7 +190,7 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
     Map(0).iShadowMapIndex = 0;
   }
   for (unsigned i = 0; i < uiShadowMapCount; ++i) {
-    float scale = 1.0f / (float)size;
+    float scale = 1.0f / (float)uitexresolution;
     const NiRect &r = Map(i).kShadowMapRect;
     NiCamera::Rect port(0.0f, 0.0f, 0.0f, 0.0f);
     port.right = r.m_right * scale;
@@ -207,12 +207,12 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
   kfrustum.m_fNear = 0.0f;
   kfrustum.m_fFar = 1.0f;
   Map(0).spCamera->SetViewFrustum(kfrustum);
-  BSPortalGraphEntry *pPortal = new BSPortalGraphEntry;
+  BSPortalGraphEntry *ppgentry = new BSPortalGraphEntry;
   BSParabolicCullingProcess *pProcess = new BSParabolicCullingProcess(0);
   Map(0).pCullingProcess = pProcess;
   Map(0).pCullingProcess->bIgnorePreprocess = true;
   Map(0).pCullingProcess->m_pkCamera = Map(0).spCamera.ptr;
-  Map(0).pCullingProcess->pPortalGraphEntry = pPortal;
+  Map(0).pCullingProcess->pPortalGraphEntry = ppgentry;
   Map(0).pCullingProcess->bIgnorePreprocess = true;
   pCullingProcess = Map(0).pCullingProcess;
   if (abOmni) {
@@ -338,14 +338,14 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
         lShadowMapData[1].spAccumulator->ClearDebugStats();
     }
 
-    bool bHasObjects = kSceneAccumA.size != 0;
-    NiPointer<BSShaderAccumulator> spAccumulator = lShadowMapData[0].spAccumulator;
-    NiPointer<NiCamera> spCamera = lShadowMapData[0].spCamera;
-    NiPointer<BSShaderAccumulator> spBackAccumulator = (uiShadowMapCount == 2) ? lShadowMapData[1].spAccumulator : NiPointer<BSShaderAccumulator>(nullptr);
+    bool buselist = kSceneAccumA.size != 0;
+    NiPointer<BSShaderAccumulator> spaccum = lShadowMapData[0].spAccumulator;
+    NiPointer<NiCamera> spcamera = lShadowMapData[0].spCamera;
+    NiPointer<BSShaderAccumulator> spbackAccum = (uiShadowMapCount == 2) ? lShadowMapData[1].spAccumulator : NiPointer<BSShaderAccumulator>(nullptr);
 
-    pCullingProcess->SetAccumulator(spAccumulator);
-    if (spBackAccumulator) {
-        pCullingProcess->SetBackAccumulator(spBackAccumulator);
+    pCullingProcess->SetAccumulator(spaccum);
+    if (spbackAccum) {
+        pCullingProcess->SetBackAccumulator(spbackAccum);
     }
 
     if ((S19_BSShadowParabolicLight & 1) == 0) {
@@ -354,10 +354,10 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
         atexit(atexit_BSShadowParabolicLight_Accumulate_kpbculler);
     }
 
-    if (spAccumulator) {
-        kpbculler.SetCamera(spCamera, spLight->m_kSpec_r, false);
-        kpbculler.SetBackAccumulator(spBackAccumulator);
-        kpbculler.SetAccumulator(spAccumulator);
+    if (spaccum) {
+        kpbculler.SetCamera(spcamera, spLight->m_kSpec_r, false);
+        kpbculler.SetBackAccumulator(spbackAccum);
+        kpbculler.SetAccumulator(spaccum);
         kpbculler.bIgnorePreprocess = true;
         kpbculler.kCullMode = (bPortalStrict != false) ? 4 : 3;
         kpbculler.pCompoundFrustum = nullptr;
@@ -367,13 +367,13 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
         kpbculler.bCustomCullPlanes = false;
     }
 
-    if (bHasObjects) {
-        BSShaderUtil::AccumulateSceneArray(spCamera, kSceneAccumA, kpbculler, false);
+    if (buselist) {
+        BSShaderUtil::AccumulateSceneArray(spcamera, kSceneAccumA, kpbculler, false);
     } else if (BSShaderManager_St->pInner->pScene) {
-        BSShaderUtil::AccumulateScene(spCamera, BSShaderManager_St->pInner->pScene, kpbculler, false);
+        BSShaderUtil::AccumulateScene(spcamera, BSShaderManager_St->pInner->pScene, kpbculler, false);
     }
 
-    if (spAccumulator) {
+    if (spaccum) {
         kpbculler.pPortalGraphEntry = nullptr;
     }
 }

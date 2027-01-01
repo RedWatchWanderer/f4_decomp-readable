@@ -203,10 +203,10 @@ bool SetupDeferredClosePointPath(const NiPointer<Actor> &aspVATSAttacker,
     targetPos.z = fnavmeshZ;
     PathingLocation goalLocation =
         BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetPos, aspVATSTarget.get());
-    Actor *targetActor = AsActor(aspVATSTarget.get());
-    if (targetActor) {
+    Actor *ptargetActor = AsActor(aspVATSTarget.get());
+    if (ptargetActor) {
       FindTriangleForLocationTraversableFilter filter(
-          Actor_GetTraversalFlags(targetActor), 180.0f, 64.0f);
+          Actor_GetTraversalFlags(ptargetActor), 180.0f, 64.0f);
       BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&goalLocation, filter);
     }
     VATSUtils_fDesiredWarpRadius = FLT_MAX;

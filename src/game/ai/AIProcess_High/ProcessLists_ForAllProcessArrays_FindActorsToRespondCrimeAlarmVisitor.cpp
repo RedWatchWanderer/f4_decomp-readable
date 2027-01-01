@@ -402,8 +402,8 @@ void ProcessLists::ForAllProcessArrays<FindActorsToRespondCrimeAlarmVisitor>(Fin
     bool bContinue = true;
     for (unsigned int i = 0; i < 4 && bContinue; ++i)
     {
-        BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator>* pArray = AllProcessArrays[i];
-        for (unsigned int j = 0; j < pArray->size; ++j)
-            bContinue = aVisitor(static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(pArray->data)[j]);
+        BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator>* phandlearray = AllProcessArrays[i];
+        for (unsigned int j = 0; j < phandlearray->size; ++j)
+            bContinue = aVisitor(static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(phandlearray->data)[j]);
     }
 }

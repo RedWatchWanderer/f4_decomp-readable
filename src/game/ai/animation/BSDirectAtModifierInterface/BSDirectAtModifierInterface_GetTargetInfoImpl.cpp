@@ -257,15 +257,15 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
     BShkbAnimationGraph* panimGraph = prootBehavior->userData;
     if (!panimGraph)
         return;
-    TESObjectREFR* ptarget = panimGraph->holder;
-    if (!ptarget)
+    TESObjectREFR* pref = panimGraph->holder;
+    if (!pref)
         return;
-    Actor* actor = ptarget->cFormType == 0x41 ? static_cast<Actor*>(ptarget) : 0;
-    if (actor) {
+    Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
+    if (pactor) {
         if (aContext != BSDirectAtModifier::CONTEXT_HEADTRACK) {
             if (aContext >= BSDirectAtModifier::CONTEXT_LOOK_A && aContext <= BSDirectAtModifier::CONTEXT_LOOK_C) {
                 NiPoint3 target(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-                if (actor == TESObjectREFR_pPlayerRefr) {
+                if (pactor == TESObjectREFR_pPlayerRefr) {
                     Actor* player = pPlayer_2;
                     NiPoint3 dir(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
                     float heading = ((float (*)(Actor*))player->vtable[0x638 / 8])(player);
@@ -296,7 +296,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                     target.y = total.y;
                     target.z = total.z;
                 } else {
-                    arHasTarget = actor->GetLookAtTarget(target);
+                    arHasTarget = pactor->GetLookAtTarget(target);
                 }
                 if (arHasTarget) {
                     arLocation(0) = target.x;
@@ -307,13 +307,13 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
             }
         } else {
             arHasTarget = false;
-            if (actor->currentProcess) {
-                NiPointer<TESObjectREFR> sptarget = actor->currentProcess->GetCurrentHeadTrackTarget().get();
+            if (pactor->currentProcess) {
+                NiPointer<TESObjectREFR> sptarget = pactor->currentProcess->GetCurrentHeadTrackTarget().get();
                 TESObjectREFR* held = sptarget.m_pObject;
                 if (held != 0) {
                     Actor* pactorTarget;
                     pactorTarget = held->cFormType == 0x41 ? static_cast<Actor*>(held) : 0;
-                    if (pactorTarget && pactorTarget != actor) {
+                    if (pactorTarget && pactorTarget != pactor) {
                         NiAVObject* root = ((NiAVObject* (*)(Actor*, int))pactorTarget->vtable[0x458 / 8])(pactorTarget, 0);
                         bool recurse = true;
                         NiAVObject* pweaponBone = BSUtilities::GetObjectByName(root, FixedStrings_strWeapon, recurse, recurse);
@@ -334,7 +334,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
     if (!arHasTarget) {
         ObjectRefHandle htarget;
         htarget.handle = BSUntypedPointerHandle_21_5_hNull;
-        ptarget->spExtraList->GetDirectAtTarget(htarget);
+        pref->spExtraList->GetDirectAtTarget(htarget);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htarget, sptarget);
         if (sptarget.m_pObject) {
@@ -345,9 +345,9 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
     }
     __declspec(align(16)) NiTransform characterNiTransform;
     characterNiTransform.m_fScale = 1.0f;
-    if (actor)
-        actor->GetActorTransform(characterNiTransform);
+    if (pactor)
+        pactor->GetActorTransform(characterNiTransform);
     else
-        ((void (*)(TESObjectREFR*, NiTransform*))ptarget->vtable[0x490 / 8])(ptarget, &characterNiTransform);
+        ((void (*)(TESObjectREFR*, NiTransform*))pref->vtable[0x490 / 8])(pref, &characterNiTransform);
     NI2HKNS(arWorldTransform, characterNiTransform);
 }

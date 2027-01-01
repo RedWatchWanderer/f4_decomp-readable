@@ -34,9 +34,9 @@ void NiColorKey_LoadBinary(WeightSlot* slot, Owner* owner);
 
 // Allocates count slots and binds each to the owner.
 WeightSlot* NiLinColorKey_CreateFromStream(Owner* kStream, uint32_t uiNumKeys) {
-    WeightSlot* slots = new WeightSlot[uiNumKeys];
+    WeightSlot* pkLinColorKeys = new WeightSlot[uiNumKeys];
     for (uint32_t i = 0; i < uiNumKeys; ++i) {
-        NiColorKey_LoadBinary(&slots[i], kStream);
+        NiColorKey_LoadBinary(&pkLinColorKeys[i], kStream);
     }
-    return slots;
+    return pkLinColorKeys;
 }

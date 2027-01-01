@@ -177,10 +177,10 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoun
     scope.Enter(0x5e);
     if (apNewData && (apNewData->hSound_iSoundID != -1 || 1.0f != apNewData->fVolume || apNewData->eState != 0))
     {
-        ExtraCreatureAwakeSound* extra = ExtraDataList_GetExtraData(list, EXTRA_CREATURE_AWAKE_SOUND);
-        if (extra)
+        ExtraCreatureAwakeSound* pextra = ExtraDataList_GetExtraData(list, EXTRA_CREATURE_AWAKE_SOUND);
+        if (pextra)
         {
-            extra->sound = *apNewData;
+            pextra->sound = *apNewData;
         }
         else
         {

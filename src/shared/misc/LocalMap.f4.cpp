@@ -1137,14 +1137,14 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     BSCullingProcess Culler(0);
     SetupCuller(Culler, pCamera);
     GetMapCamera().Update();
-    bool bOldLightUpdate = pscene->GetDisableLightUpdate();
+    bool blightUpdateDisabled = pscene->GetDisableLightUpdate();
     pscene->SetDisableLightUpdate(true);
     bool bfadeEnabled = BSGraphics::GetPassEnabled();
     BSGraphics::SetPassEnabled(false);
     BSGraphics::SetSecondaryPassEnabled(false);
     BSGraphics::SetPassIndex(0);
     BSGraphics::Renderer::GetSingleton().SetClearColor(BackgroundColor, BackgroundColor_g, BackgroundColor_b, 1.0f);
-    bool bOldMapMode = BSGraphics::GetMapMode();
+    bool bprevWaterEnabled = BSGraphics::GetMapMode();
     BSGraphics::SetMapMode(UsesMapMode());
     NiPoint3 savedParams;
     savedParams.x = BSGraphics::GetParamX();
@@ -1242,26 +1242,26 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     BSGraphics::RenderTargetManager::GetSingleton().ReleaseRenderTarget(iAlbedoTarget);
     SetTexture(0);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(0, 1, BSGraphics::Mode3);
-    NiTexture* pResult = 0;
+    NiTexture* plmtex = 0;
     if (aSaveToTexture) {
-        pResult = NiTexture::CreateEmpty(BSFixedString("LocalMap"), false, false);
-        pResult->SetRendererTexture(BSGraphics::RenderTargetManager::GetSingleton().SaveRenderTargetToTexture(
+        plmtex = NiTexture::CreateEmpty(BSFixedString("LocalMap"), false, false);
+        plmtex->SetRendererTexture(BSGraphics::RenderTargetManager::GetSingleton().SaveRenderTargetToTexture(
             0x13, false, false, BSGraphics::DefaultUsage));
     }
     BSScaleformManager::GetSingleton()->GetRenderer()->SetCurrentRenderTarget();
     SetCameraData(ppreviousCamera);
-    pscene->SetDisableLightUpdate(bOldLightUpdate);
+    pscene->SetDisableLightUpdate(blightUpdateDisabled);
     BSGraphics::SetPassIndex(0);
     SetMapParams(savedParams.x, savedParams.y, savedParams.z);
     BSGraphics::SetMapEnabled(bOldMapEnabled);
     BSGraphics::SetParamW(fSavedW);
     BSGraphics::SetPassEnabled(bfadeEnabled);
     BSGraphics::SetSecondaryPassEnabled(bfadeEnabled);
-    BSGraphics::SetMapMode(bOldMapMode);
+    BSGraphics::SetMapMode(bprevWaterEnabled);
     GetAccumulator()->ClearActivePasses(false);
     BSShaderAccumulator_ClearGroupPasses(GetAccumulator(), 5, false);
     BSDistantObjectInstanceRenderer_QInstance().SetEnabled(true);
-    return pResult;
+    return plmtex;
 }
 }   // namespace ns_LocalMapRenderer_Render
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

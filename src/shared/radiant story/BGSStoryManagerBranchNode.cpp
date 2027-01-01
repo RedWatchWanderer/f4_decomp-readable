@@ -199,18 +199,18 @@ struct Cls {
 
 extern "C" uint32_t BGSStoryManagerBranchNode_GetQuestsStarted(Cls* self)
 {
-    uint32_t total = 0;
+    uint32_t uicount = 0;
     uint32_t i = 0;
     if (self->Children_iSize > 0) {
         do {
             void* obj = self->Children_pBuffer[i];
             void** vtbl = *reinterpret_cast<void***>(obj);
             typedef uint32_t (__fastcall *Fn)(void*);
-            total += reinterpret_cast<Fn>(vtbl[0x270 / 8])(obj);
+            uicount += reinterpret_cast<Fn>(vtbl[0x270 / 8])(obj);
             ++i;
         } while (i < self->Children_iSize);
     }
-    return total;
+    return uicount;
 }
 
 // @f4 0x1407f1480  bscore/bstarrayalg.h:197
@@ -335,15 +335,15 @@ struct PointerArray {
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
 uint32_t BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
+        void** slot = &elements[iindex];
         if (slot) {
             *slot = aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Add
 
@@ -426,14 +426,14 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocat
 bool BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (grown) {
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
+    if (bres) {
         void** element = static_cast<void**>(array->allocator.data) + aiIndex;
         if (element != nullptr) {
             *element = *aValue;
         }
     }
-    return grown;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert
 

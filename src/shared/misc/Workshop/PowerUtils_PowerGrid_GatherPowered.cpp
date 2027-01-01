@@ -486,18 +486,18 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
         BSTScatterTableBase_ForEachImpl_BSTSet(&AdjacencyMap.table, &visit);
     }
 
-    float capacity;
+    float ftotalCapacity;
     if (apOverrideRef) {
         const TESObjectREFR& overrideRef = *apOverrideRef;
         const ActorValueInfo& generated = *ActorValue::QInstance().pPOWER_GENERATED;
-        capacity = overrideRef.GetBaseActorValue(generated) > 0.0f && !aOverrideState
+        ftotalCapacity = overrideRef.GetBaseActorValue(generated) > 0.0f && !aOverrideState
             ? GetConditionalCapacity(*apOverrideRef) : fCapacity;
     } else {
-        capacity = fCapacity;
+        ftotalCapacity = fCapacity;
     }
-    float load = 0.0f;
+    float fcomputedLoad = 0.0f;
     bool repeatPass = false;
-    if (capacity > 0.0f) {
+    if (ftotalCapacity > 0.0f) {
         do {
             RefQueue visitedUnprocessedGateInputsA;
             for (unsigned i = 0; i < nodeQueue.size; ++i) {
@@ -516,7 +516,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                         unsigned active = 0;
                         unsigned processedCount = 0;
                         unsigned interrupted = 0;
-                        unsigned unpoweredGates = 0;
+                        unsigned unpoweredLogicGateInputCount = 0;
                         unsigned gates = 0;
                         GateInput* input = static_cast<GateInput*>(pinputsA->data);
                         GateInput* end = input + inputCount;
@@ -524,12 +524,12 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                             // Negative states still need their source evaluated.
                             if (input->state >= 0.0f) {
                                 ++processedCount;
-                                float value = logicOutput(input->ref);
-                                if (gateOperation(input->ref) != NoOperation && value >= 0.0f) {
+                                float fromInput = logicOutput(input->ref);
+                                if (gateOperation(input->ref) != NoOperation && fromInput >= 0.0f) {
                                     ++gates;
-                                    active += value > 0.0f;
+                                    active += fromInput > 0.0f;
                                     if (!arPoweredItemSet.tree.QContainsKeyImpl(input->ref))
-                                        ++unpoweredGates;
+                                        ++unpoweredLogicGateInputCount;
                                 } else if (input->state > 0.0f || (arPoweredItemSet.tree.QContainsKeyImpl(input->ref)
                                            && !interruptsPowerFn(input->ref))) {
                                     ++active;
@@ -538,11 +538,11 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                                 bool on = false;
                                 if (gateOperation(input->ref) != NoOperation) {
                                     ++gates;
-                                    float value = logicOutput(input->ref);
-                                    if (value >= 0.0f) {
-                                        on = value > 0.0f;
+                                    float fromInput = logicOutput(input->ref);
+                                    if (fromInput >= 0.0f) {
+                                        on = fromInput > 0.0f;
                                         if (!arPoweredItemSet.tree.QContainsKeyImpl(input->ref))
-                                            ++unpoweredGates;
+                                            ++unpoweredLogicGateInputCount;
                                         ++processedCount;
                                     }
                                 } else {
@@ -589,14 +589,14 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
 
                         if (inputCount == processedCount) {
                         if (!arPoweredItemSet.tree.Contains(prefr)
-                            && (active || (gates && (!unpoweredGates || unpoweredGates != gates))))
+                            && (active || (gates && (!unpoweredLogicGateInputCount || unpoweredLogicGateInputCount != gates))))
                             arPoweredItemSet.Insert(prefr);
-                        if (gates && unpoweredGates && active >= unpoweredGates)
-                            active -= unpoweredGates;
+                        if (gates && unpoweredLogicGateInputCount && active >= unpoweredLogicGateInputCount)
+                            active -= unpoweredLogicGateInputCount;
 
                         unsigned logicResult = PowerUtils_CheckLogicGate(operation, inputCount, active);
                         // Unpowered gates cannot supply a true output on their own.
-                        if (unpoweredGates == inputCount || (!active && unpoweredGates == gates))
+                        if (unpoweredLogicGateInputCount == inputCount || (!active && unpoweredLogicGateInputCount == gates))
                             logicResult = 0;
                         const ActorValueInfo& nodeResultInfo = *ActorValue::QInstance().pLOGIC_OUTPUT;
                         prefr->SetActorValue(nodeResultInfo, static_cast<float>(logicResult));
@@ -630,7 +630,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                         const BSFixedString* pOut = &OutTrueRef::PowerUtils_PowerGrid_GatherPowered_outputIsTrue;
                         if (!logicResult) pOut = &OutFalseRef::PowerUtils_PowerGrid_GatherPowered_outputIsFalse;
                         static_cast<GraphEvents*>(prefr)->NotifyAnimationGraphImpl(*pOut);
-                        if (interrupted < inputCount && (!unpoweredGates || unpoweredGates != inputCount)) {
+                        if (interrupted < inputCount && (!unpoweredLogicGateInputCount || unpoweredLogicGateInputCount != inputCount)) {
                             VisitPowerLink visit = { prefr, logicResult, nodeQueue, processedNodeSet };
                             TESObjectREFR* __restrict pR = prefr;
                             ExtraDataList_ForEachPowerLink_lambda_37f697e8(pR->spExtraList.pPtr, &visit);
@@ -648,9 +648,9 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                     if (reinterpret_cast<const KeywordQueries*>(reinterpret_cast<const char*>(&ref) + 0x50)->HasKeyword(CanBePowered_pForm, 0)
                         || (CanBePoweredAV_pForm && ref.GetActorValue(*CanBePoweredAV_pForm) != 0.0f)) {
                         const ActorValueInfo& powerRequired = *ActorValue::QInstance().pPOWER_REQUIRED;
-                        load += prefr->GetBaseActorValue(powerRequired);
+                        fcomputedLoad += prefr->GetBaseActorValue(powerRequired);
                     }
-                    if (load <= capacity && !Workshop_lambda_58352a7c_operator_call(&isUnconnectedRadiator, prefr))
+                    if (fcomputedLoad <= ftotalCapacity && !Workshop_lambda_58352a7c_operator_call(&isUnconnectedRadiator, prefr))
                         arPoweredItemSet.Insert(prefr);
                     if (!interruptsPowerFn(prefr)) {
                         unsigned id = prefr->GetFormID();

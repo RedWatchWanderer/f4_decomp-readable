@@ -1200,10 +1200,10 @@ void SPECIALMenu::TryAccept()
             BSTSmartPointer<TESCameraState> spState(BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState);
             if (spState.pPtr && spState.pPtr->stateID == kDialogue)
             {
-                unsigned int speaker = 0;
+                unsigned int iactorID = 0;
                 if (*sSalesmanActorID_uValue_str)
-                    speaker = strtoul(sSalesmanActorID_uValue_str, 0, 16);
-                static_cast<DialogueCameraState*>(spState.pPtr)->ForceBackToLastSpeaker(speaker);
+                    iactorID = strtoul(sSalesmanActorID_uValue_str, 0, 16);
+                static_cast<DialogueCameraState*>(spState.pPtr)->ForceBackToLastSpeaker(iactorID);
             }
         }
     }

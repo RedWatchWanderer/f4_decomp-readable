@@ -137,7 +137,7 @@ private:
 // src: PC_PDB_2019 0x141025c00
 void CombatGroup::Update()
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
 
     UpdateCounts();
 
@@ -335,23 +335,23 @@ BSPathingAvoidNodeArray* CombatGroup::CreateMovementAvoidNodeArray(Actor* apActo
     float fRadiusMult = fMovementTargetAvoidRadiusMult.uValue.f;
     float fRadiusSquared = (fY * fY + fX * fX + fZ * fZ + afExtraRadius * afExtraRadius) * (fRadiusMult * fRadiusMult);
 
-    BSPathingAvoidNodeArray* pArray = apExistingAvoidNodeArray;
+    BSPathingAvoidNodeArray* pavoidNodeArray = apExistingAvoidNodeArray;
     unsigned int uiCount = TargetArray.size;
     for (unsigned int i = 0; i < uiCount; ++i) {
         CombatHandlePtr<Actor> sptarget(TargetArray[i].hTarget);
         if (sptarget && sptarget != apIgnoreActor &&
             CombatUtilities::CalculateDistanceSquared(sptarget, center) < fRadiusSquared) {
-            if (!pArray)
-                pArray = new BSPathingAvoidNodeArray;
+            if (!pavoidNodeArray)
+                pavoidNodeArray = new BSPathingAvoidNodeArray;
             BSPathingAvoidNode node;
             node.Point1 = static_cast<Actor*>(sptarget)->data.Location;
             node.fRadius = fMovementTargetAvoidRadius.uValue.f;
             node.fCost = fMovementTargetAvoidCost.uValue.f;
             node.eType = 0;
-            pArray->Add(node);
+            pavoidNodeArray->Add(node);
         }
     }
-    return pArray;
+    return pavoidNodeArray;
 }
 }   // namespace ns_CombatGroup_CreateMovementAvoidNodeArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -472,14 +472,14 @@ private:
 Actor* CombatGroup::FindMemberNearLocation(const BGSWorldLocation& arWorldLoc, float afRadius,
                                           Actor* apIgnoreMember) const
 {
-    const float radiusSquared = afRadius * afRadius;
+    const float fradiusSquared = afRadius * afRadius;
     const uint32_t uimemberCount = MemberArray.size;
-    for (uint32_t index = 0; index < uimemberCount; ++index) {
-        CombatHandlePtr<Actor> spmember(MemberArray[index].handle);
+    for (uint32_t i = 0; i < uimemberCount; ++i) {
+        CombatHandlePtr<Actor> spmember(MemberArray[i].handle);
         Actor* member = spmember.get();
         if (member && member != apIgnoreMember && member->IsInActiveCombat()) {
             const BGSWorldLocation memberWorldLoc = member->GetWorldLocation();
-            if (arWorldLoc.GetDistanceSquared(memberWorldLoc) < radiusSquared)
+            if (arWorldLoc.GetDistanceSquared(memberWorldLoc) < fradiusSquared)
                 return member;
         }
     }
@@ -704,29 +704,29 @@ bool CombatGroup::CheckMemberTargetIntersection() const
 
     NiPoint3 direction = targetCenter - memberCenter;
     float fScale = sqrtf((center - memberCenter).Dot(direction));
-    NiPoint3 splitPoint = memberCenter + direction * fScale;
-    NiPoint3 normal = memberCenter - splitPoint;
+    NiPoint3 projectedPoint = memberCenter + direction * fScale;
+    NiPoint3 perpVector = memberCenter - projectedPoint;
 
     unsigned int uiMemberFrontCount = 0;
     for (unsigned int i = 0; i < uiMemberCount; ++i)
     {
-        if ((memberLocations[i] - splitPoint).Dot(normal) < 0.0f)
+        if ((memberLocations[i] - projectedPoint).Dot(perpVector) < 0.0f)
             ++uiMemberFrontCount;
     }
 
     unsigned int uiTargetFrontCount = 0;
     for (unsigned int i = 0; i < uiTargetCount; ++i)
     {
-        if ((targetLocations[i] - splitPoint).Dot(normal) < 0.0f)
+        if ((targetLocations[i] - projectedPoint).Dot(perpVector) < 0.0f)
             ++uiTargetFrontCount;
     }
 
-    float fMemberFrontFraction = uiMemberFrontCount * fMemberScale;
-    float fTargetFrontFraction = uiTargetFrontCount * fTargetScale;
+    float fmemberPercent = uiMemberFrontCount * fMemberScale;
+    float ftargetPercent = uiTargetFrontCount * fTargetScale;
 
-    if (fMemberFrontFraction > 0.33f && fTargetFrontFraction > 0.33f)
+    if (fmemberPercent > 0.33f && ftargetPercent > 0.33f)
         return true;
-    if (fMemberFrontFraction < 0.67f && fTargetFrontFraction < 0.67f)
+    if (fmemberPercent < 0.67f && ftargetPercent < 0.67f)
         return true;
     return false;
 }
@@ -1622,15 +1622,15 @@ void CombatGroup::ComputeSearchArea()
                 continue;
 
             const int iPriority = searchLocation.CalculatePriority();
-            float fWeight;
+            float fscore;
             if (iPriority >= iMaxPriority) {
-                fWeight = searchLocation.GetScore();
-                if (fWeight < 0.0f)
+                fscore = searchLocation.GetScore();
+                if (fscore < 0.0f)
                     continue;
             } else {
-                fWeight = 0.0f;
+                fscore = 0.0f;
             }
-            searchLocationArray.Add(fWeight, searchLocation.WorldLoc);
+            searchLocationArray.Add(fscore, searchLocation.WorldLoc);
         }
 
         if (SearchCenter.pSpace)
@@ -1648,15 +1648,15 @@ void CombatGroup::ComputeSearchArea()
             if (pMember) {
                 CombatHandlePtr<Actor> sptarget(pMember->hCurrentCombatTarget);
                 Actor* pTarget = sptarget;
-                float fDistanceSquared;
+                float fdistanceSquared;
                 if (pTarget) {
-                    fDistanceSquared = CombatUtilities::CalculateDistanceSquared(pMember, pTarget);
-                    fDistanceSquared = fDistanceSquared < fMaxDistanceSquared ? fDistanceSquared : fMaxDistanceSquared;
+                    fdistanceSquared = CombatUtilities::CalculateDistanceSquared(pMember, pTarget);
+                    fdistanceSquared = fdistanceSquared < fMaxDistanceSquared ? fdistanceSquared : fMaxDistanceSquared;
                 } else {
-                    fDistanceSquared = fMaxDistanceSquared;
+                    fdistanceSquared = fMaxDistanceSquared;
                 }
 
-                float fWeight = (fMaxDistanceSquared - fDistanceSquared) / fMaxDistanceSquared;
+                float fWeight = (fMaxDistanceSquared - fdistanceSquared) / fMaxDistanceSquared;
                 fWeight = fWeight > 0.01f ? fWeight : 0.01f;
                 searchLocationArray.Add(fWeight, pMember->GetWorldLocation());
             }
@@ -1692,13 +1692,13 @@ void CombatGroup::ComputeSearchArea()
         }
 
         weightedOffset *= 1.0f / fTotalWeight;
-        NiPoint3 weightedCenterPoint = weightedOffset + SearchCenter.Point;
-        SearchCenter.Point = weightedCenterPoint;
+        NiPoint3 center = weightedOffset + SearchCenter.Point;
+        SearchCenter.Point = center;
 
         BSPathingLocation centerPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(SearchCenter);
         if (centerPathingLocation.ResolveToClosestNavmeshAndTriangle()) {
-            weightedCenterPoint.z = centerPathingLocation.Location.z;
-            SearchCenter.Point = weightedCenterPoint;
+            center.z = centerPathingLocation.Location.z;
+            SearchCenter.Point = center;
         }
 
         float fMaxDistanceSquared = 0.0f;
@@ -1712,19 +1712,19 @@ void CombatGroup::ComputeSearchArea()
         }
         fSearchRadius = sqrtf(fMaxDistanceSquared) + fCombatSearchRadiusBufferDistance.uValue.f;
 
-        float fRadiusMin;
-        float fRadiusMax;
+        float fminRadius;
+        float fmaxRadius;
         if (SearchCenter.pSpace && SearchCenter.pSpace->cFormType == CELL_ID) {
-             fRadiusMin = fCombatSearchInteriorRadiusMin.uValue.f;
-            fRadiusMax = fCombatSearchInteriorRadiusMax.uValue.f;
+             fminRadius = fCombatSearchInteriorRadiusMin.uValue.f;
+            fmaxRadius = fCombatSearchInteriorRadiusMax.uValue.f;
         } else {
-             fRadiusMin = fCombatSearchExteriorRadiusMin.uValue.f;
-            fRadiusMax = fCombatSearchExteriorRadiusMax.uValue.f;
+             fminRadius = fCombatSearchExteriorRadiusMin.uValue.f;
+            fmaxRadius = fCombatSearchExteriorRadiusMax.uValue.f;
         }
-        if (fSearchRadius > fRadiusMax)
-            fSearchRadius = fRadiusMax;
-        else if (fSearchRadius < fRadiusMin)
-            fSearchRadius = fRadiusMin;
+        if (fSearchRadius > fmaxRadius)
+            fSearchRadius = fmaxRadius;
+        else if (fSearchRadius < fminRadius)
+            fSearchRadius = fminRadius;
 
         if (weightedOffset.x * weightedOffset.x + weightedOffset.y * weightedOffset.y + weightedOffset.z * weightedOffset.z > fSearchRadius * fSearchRadius) {
             weightedOffset.Unitize();
@@ -1872,15 +1872,15 @@ static inline AITimeStamp MakeTimeStamp(float afTime)
 void CombatGroup::InvestigatedSearchLocation(const BGSWorldLocation& arLocation)
 {
     NiPoint3 coordMult(1.0f, 1.0f, 0.25f);
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
 
     for (uint32_t i = 0; i < SearchLocations.size; ++i)
     {
-        CombatSearchLocation& loc = static_cast<CombatSearchLocation*>(SearchLocations.data)[i];
-        if (loc.WorldLoc.GetModifiedDistanceSquared(arLocation, coordMult) <
+        CombatSearchLocation& searchLoc = static_cast<CombatSearchLocation*>(SearchLocations.data)[i];
+        if (searchLoc.WorldLoc.GetModifiedDistanceSquared(arLocation, coordMult) <
             fCombatSearchLocationInvestigateDistance.Float() * fCombatSearchLocationInvestigateDistance.Float())
         {
-            loc.fTimeStamp = MakeTimeStamp(g_fMaxTimeStamp);
+            searchLoc.fTimeStamp = MakeTimeStamp(g_fMaxTimeStamp);
         }
     }
 
@@ -2121,16 +2121,16 @@ void CombatGroup::UpdateMembers()
         CombatHandlePtr<Actor> spmember(static_cast<CombatMember*>(MemberArray.data)[i].hActor);
         if (spmember && Actor_GetProcessLevel(spmember) != PROCESS_TYPE_HIGH)
         {
-            for (unsigned int uiTarget = 0; uiTarget < TargetArray.size; ++uiTarget)
+            for (unsigned int j = 0; j < TargetArray.size; ++j)
             {
-                CombatHandlePtr<Actor> sptarget(static_cast<CombatTarget*>(TargetArray.data)[uiTarget].hActor);
+                CombatHandlePtr<Actor> sptarget(static_cast<CombatTarget*>(TargetArray.data)[j].hActor);
                 if (sptarget)
                 {
                     DetectionState detectionState;
-                    // Q14: split CalculateDistanceSquared across uiTarget != 0 so pre-RA weighting seats
-                    // spmember in rsi and uiTarget in edi before post-RA tail-merging collapses the branch.
+                    // Q14: split CalculateDistanceSquared across j != 0 so pre-RA weighting seats
+                    // spmember in rsi and j in edi before post-RA tail-merging collapses the branch.
                     float fLowDetectionDistance = fCombatDetectionLowDetectionDistance.Float();
-                    float fDistSq = (uiTarget != 0)
+                    float fDistSq = (j != 0)
                         ? CombatUtilities::CalculateDistanceSquared(spmember, sptarget)
                         : CombatUtilities::CalculateDistanceSquared(spmember, sptarget);
                     if (fDistSq < fLowDetectionDistance * fLowDetectionDistance)
@@ -2466,10 +2466,10 @@ unsigned int FindClusters(const TDataArray& arDataArray, const TDistanceFunctor&
                     else if (uiClusterIndex1 != uiClusterIndex2)
                     {
                         const unsigned int uiHighestCluster = uiClusterIndex1 > uiClusterIndex2 ? uiClusterIndex1 : uiClusterIndex2;
-                        const unsigned int uiLowestCluster = uiClusterIndex1 < uiClusterIndex2 ? uiClusterIndex1 : uiClusterIndex2;
-                        arClusterIndexArray[uiIndex] = uiLowestCluster;
+                        const unsigned int uiminCluster = uiClusterIndex1 < uiClusterIndex2 ? uiClusterIndex1 : uiClusterIndex2;
+                        arClusterIndexArray[uiIndex] = uiminCluster;
                         for (unsigned int uiIndex3 = 0; uiIndex3 < uiIndex; ++uiIndex3)
-                            arClusterIndexArray[uiIndex3] = arClusterIndexArray[uiIndex3] == uiHighestCluster ? uiLowestCluster : arClusterIndexArray[uiIndex3];
+                            arClusterIndexArray[uiIndex3] = arClusterIndexArray[uiIndex3] == uiHighestCluster ? uiminCluster : arClusterIndexArray[uiIndex3];
                     }
                 }
                 else if (uiClusterIndex2 != 0xffffffff)

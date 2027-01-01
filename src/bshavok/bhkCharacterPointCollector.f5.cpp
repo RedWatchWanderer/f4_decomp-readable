@@ -415,9 +415,9 @@ void bhkCharacterPointCollector::addHit(const hknpCollisionResult &arEvent, bool
   if (pWorld) {
     if (pWorld->spWorldNP->isBodyValid(hitBodyId)) {
       hknpBSWorld *pnpWorld = pWorld->spWorldNP;
-      const hknpBody &body = pnpWorld->getBody(hitBodyId);
+      const hknpBody &hitBody = pnpWorld->getBody(hitBodyId);
       const hknpMaterialLibrary *library = pnpWorld->getMaterialLibrary();
-      if (!library->m_entries[body.m_materialId.value()].m_isExclusive) {
+      if (!library->m_entries[hitBody.m_materialId.value()].m_isExclusive) {
         hknpCollisionResult hit;
         hit.m_hitResult = arEvent.m_hitResult;
         hit.m_hitBodyInfo.m_bodyId = arEvent.m_hitBodyInfo.m_bodyId;
@@ -437,10 +437,10 @@ void bhkCharacterPointCollector::addHit(const hknpCollisionResult &arEvent, bool
         hit.m_queryBodyInfo.m_shapeUserData = 0;
 
         hknpShapeCollectorWithInplaceTriangle leafShapeCollector;
-        leafShapeCollector.reset(body.m_transform, 10);
+        leafShapeCollector.reset(hitBody.m_transform, 10);
 
         hkUint32 key = hit.m_hitBodyInfo.m_shapeKey;
-        body.m_shape->getLeafShapes(&key, 1, &leafShapeCollector);
+        hitBody.m_shape->getLeafShapes(&key, 1, &leafShapeCollector);
 
         const bool isTriangle = ((leafShapeCollector.m_flags >> 4) & 1) != 0;
         bool add = true;

@@ -631,16 +631,16 @@ bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(BSTScatterTableKernel* ta
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == home) {
+                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != phead) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->pNext = freeEntry;
+                        pcoll->pNext = freeEntry;
                         Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
@@ -1670,11 +1670,11 @@ struct BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator
 
 void BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator::BSTArray_ConstructDefaultItems_BSISoundDescriptor(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Resolution* entry = &pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++entry)
+    Resolution* ploc = &pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
-        if (entry != 0)
-            entry->Init();
+        if (ploc != 0)
+            ploc->Init();
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSISoundDescriptor
@@ -2021,16 +2021,16 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(layout::BSTScatterTableBase_u
         } while (n != 0);
     }
     if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
+        uint32_t uioldsize = oldCap;
         do {
-            --n;
+            --uioldsize;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(self, base->pTable, hash, oldEntries);
             }
             oldEntries += 0x18;
-        } while (n != 0);
+        } while (uioldsize != 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSoundDescriptor
@@ -2187,7 +2187,7 @@ extern "C" void BSTArray_DestructItems_BSISoundDescriptor(bst_ss::Arr* self, uin
 
 extern "C" bool BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(bst_ss::Arr* self, uint32_t aiNewSize) {
     using namespace bst_ss;
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         Elem* p = static_cast<Elem*>(self->alloc.pBuffer);
         if (p) {
@@ -2198,16 +2198,16 @@ extern "C" bool BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Set
             self->base.size = 0;
         }
     } else if (aiNewSize == self->base.size) {
-        ok = true;
+        bres = true;
     } else {
         uint32_t oldSize = self->base.size;
         if (aiNewSize > self->alloc.uiAllocSize) {
             if (self->alloc.uiAllocSize == 0) {
-                ok = BSScrapArrayAllocator_Allocate(&self->alloc, aiNewSize, 0x58);
+                bres = BSScrapArrayAllocator_Allocate(&self->alloc, aiNewSize, 0x58);
             } else {
-                ok = BSScrapArrayAllocator_Reallocate(&self->alloc, aiNewSize, oldSize, 0, 0, 0x58);
+                bres = BSScrapArrayAllocator_Reallocate(&self->alloc, aiNewSize, oldSize, 0, 0, 0x58);
             }
-            if (ok) {
+            if (bres) {
                 BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, self->base.size, aiNewSize - self->base.size);
             }
         } else if (aiNewSize < oldSize) {
@@ -2216,10 +2216,10 @@ extern "C" bool BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Set
             BSTArray_ConstructDefaultItems_BSISoundDescriptor(self, oldSize, aiNewSize - oldSize);
         }
     }
-    if (ok) {
+    if (bres) {
         self->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize
 

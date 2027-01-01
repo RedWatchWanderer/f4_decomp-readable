@@ -137,17 +137,17 @@ void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &arLocationArray, f
   const NiPoint3 direction(sinf(afDirection), cosf(afDirection), 0.0f);
   const NiPoint3 right = direction.cross(NiPoint3_UNIT_Z).unit();
   for (const NiPoint3 &point : arLocationArray) {
-    const NiPoint3 offset = point - center;
-    NiPoint3 local;
-    local.x = offset.dot(right);
-    local.y = offset.dot(direction);
-    local.z = offset.z;
-    minimum = NiPoint3(minimum.x < local.x ? minimum.x : local.x,
-                       minimum.y < local.y ? minimum.y : local.y,
-                       minimum.z < local.z ? minimum.z : local.z);
-    maximum = NiPoint3(maximum.x > local.x ? maximum.x : local.x,
-                       maximum.y > local.y ? maximum.y : local.y,
-                       maximum.z > local.z ? maximum.z : local.z);
+    const NiPoint3 offsetVec = point - center;
+    NiPoint3 offset;
+    offset.x = offsetVec.dot(right);
+    offset.y = offsetVec.dot(direction);
+    offset.z = offsetVec.z;
+    minimum = NiPoint3(minimum.x < offset.x ? minimum.x : offset.x,
+                       minimum.y < offset.y ? minimum.y : offset.y,
+                       minimum.z < offset.z ? minimum.z : offset.z);
+    maximum = NiPoint3(maximum.x > offset.x ? maximum.x : offset.x,
+                       maximum.y > offset.y ? maximum.y : offset.y,
+                       maximum.z > offset.z ? maximum.z : offset.z);
   }
   const NiPoint3 hi = maximum + arOffset;
   NiPoint3 lo = minimum;

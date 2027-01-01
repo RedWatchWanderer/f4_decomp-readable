@@ -148,12 +148,12 @@ static const unsigned int kPackageChunk = 0x4D414E50;
 bool BGSSceneActionPackage::Load(TESFile* apFile)
 {
     bool loaded = BGSSceneAction::Load(apFile);
-    unsigned int chunk = kPackageChunk;
-    while (chunk != kActionBoundaryChunk && loaded)
+    unsigned int chunkid = kPackageChunk;
+    while (chunkid != kActionBoundaryChunk && loaded)
     {
         apFile->NextChunk();
-        chunk = static_cast<unsigned int>(apFile->GetTESChunk());
-        switch (chunk)
+        chunkid = static_cast<unsigned int>(apFile->GetTESChunk());
+        switch (chunkid)
         {
         case kActionBoundaryChunk:
             break;
@@ -392,26 +392,26 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
             void* value12 = spref;
             if ((spref->m1a == 0x41 ? spref : 0) != 0)
             {
-                Actor* sub = (Actor*)(spref->m1a == 0x41 ? spref : 0);
+                Actor* pactor = (Actor*)(spref->m1a == 0x41 ? spref : 0);
                 void* value9 = spref;
-                void* value10 = sub->pCurrentProcess;
-                if (sub->pCurrentProcess != 0 && sub->pCurrentProcess->CurrentPackage_pPackage == value3)
+                void* value10 = pactor->pCurrentProcess;
+                if (pactor->pCurrentProcess != 0 && pactor->pCurrentProcess->CurrentPackage_pPackage == value3)
                 {
                     void* value5 = spref;
-                    void* value6 = sub->pCurrentProcess;
-                    unsigned char result3 = BGSScene_IsScenePackageActionActive(apParentScene, value3, sub);
+                    void* pprocess = pactor->pCurrentProcess;
+                    unsigned char result3 = BGSScene_IsScenePackageActionActive(apParentScene, value3, pactor);
                     if (result3 == 0)
                     {
-                        sub->uiFlags &= -2;
+                        pactor->uiFlags &= -2;
                         if ((((uint8_t)(apThis->iFlags >> 7) & 1)) == 0)
                         {
-                            AIProcess_CheckforNewPackage(value6, sub, 1);
+                            AIProcess_CheckforNewPackage(pprocess, pactor, 1);
                         }
                     }
                     value9 = value5;
-                    value10 = value6;
+                    value10 = pprocess;
                 }
-                value11 = sub;
+                value11 = pactor;
                 value12 = value9;
             }
             value13 = value11;

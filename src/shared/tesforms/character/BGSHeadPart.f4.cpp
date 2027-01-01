@@ -392,9 +392,9 @@ bool BGSHeadPart::Load(TESFile *apFile) {
   unsigned uimodelIndex = 0;
   for (unsigned i = 0; i < 3; ++i)
     MorphsA[i].ClearDataComponent();
-  CHUNK_ID chunk;
-  while ((chunk = apFile->GetTESChunk()) != 0) {
-    switch (static_cast<int>(chunk)) {
+  CHUNK_ID chunkid;
+  while ((chunkid = apFile->GetTESChunk()) != 0) {
+    switch (static_cast<int>(chunkid)) {
     case CHUNK_NAM0:
       apFile->GetChunkData(&uimodelIndex, 4);
       break;

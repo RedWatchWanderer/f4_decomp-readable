@@ -132,9 +132,9 @@ public:
 template <class T, class Allocator>
 uint32_t BSTArray<T, Allocator>::AddN(const T& aValue, uint32_t aiHowMany)
 {
-    uint32_t index = size;
+    uint32_t ipreviousSize = size;
     BSTArrayAllocatorFunctor<Allocator> functor(this);
-    if (!BSTArrayBase_SetAllocSize(this, functor, this->capacity, index + aiHowMany, 1))
+    if (!BSTArrayBase_SetAllocSize(this, functor, this->capacity, ipreviousSize + aiHowMany, 1))
         return 0xffffffff;
     T* item = (T*)this->data + size;
     for (uint32_t i = 0; i < aiHowMany; ++i, ++item)
@@ -143,7 +143,7 @@ uint32_t BSTArray<T, Allocator>::AddN(const T& aValue, uint32_t aiHowMany)
             *item = aValue;
     }
     size += aiHowMany;
-    return index;
+    return ipreviousSize;
 }
 
 template uint32_t BSTArray<bool, BSScrapArrayAllocator>::AddN(const bool&, uint32_t);

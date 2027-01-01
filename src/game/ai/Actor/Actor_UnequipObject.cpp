@@ -557,19 +557,19 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
     InventoryInterface::Handle hitem(GetHandle(), apObject);
     const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hitem.uiID);
     BGSEquipIndex equipIndex = GetEquipIndex(arParams.pEquipSlot);
-    unsigned int uiStackID = arParams.uiStackID;
+    unsigned int uistackID = arParams.uiStackID;
     unsigned int uiNumber = arParams.uiNumber;
     if (pitem)
     {
         const BGSInventoryItem::Stack* pstack = 0;
-        if (uiStackID != 0xffffffff)
-            pstack = pitem->GetStackAt(uiStackID);
+        if (uistackID != 0xffffffff)
+            pstack = pitem->GetStackAt(uistackID);
         if (!pstack)
         {
             BGSInventoryItem::GetEquippedStackFunctor func(apObject, arParams.pEquipSlot);
             pitem->ForEachStack(func);
             pstack = func.pFoundStack;
-            uiStackID = func.usFoundStackID;
+            uistackID = func.usFoundStackID;
         }
         if (pstack)
         {
@@ -599,7 +599,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                     }
                     ResetArmorRating();
                     Dispel(apObject, false);
-                    RemoveActorWornItem(hitem, uiNumber, uiStackID, equipIndex, arParams.bForceEquip);
+                    RemoveActorWornItem(hitem, uiNumber, uistackID, equipIndex, arParams.bForceEquip);
                     if (this == TESObjectREFR_pPlayerRefr)
                     {
                         pPlayer_2->RefreshMagicForUI();
@@ -696,7 +696,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                     if (bunequip)
                     {
                         Dispel(apObject, true);
-                        RemoveActorWornItem(hitem, uiNumber, uiStackID, equipIndex, arParams.bForceEquip);
+                        RemoveActorWornItem(hitem, uiNumber, uistackID, equipIndex, arParams.bForceEquip);
                         if (this == TESObjectREFR_pPlayerRefr)
                         {
                             pPlayer_2->RefreshMagicForUI();
@@ -709,7 +709,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                 case SCRL_ID:
                 case LIGH_ID:
                 case AMMO_ID:
-                    RemoveActorWornItem(hitem, uiNumber, uiStackID, equipIndex, false);
+                    RemoveActorWornItem(hitem, uiNumber, uistackID, equipIndex, false);
                     if (this == TESObjectREFR_pPlayerRefr && arParams.bPlayEquipSounds)
                         PlayPickUpSound(apObject, false, false);
                     break;

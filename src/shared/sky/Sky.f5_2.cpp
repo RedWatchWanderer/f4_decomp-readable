@@ -265,25 +265,25 @@ void Sky::UpdateHDRValues()
     {
         if (eMode == SM_NONE)
         {
-            TESImageSpace* pDefaultImageSpace =
+            TESImageSpace* pis =
                 dynamic_cast<TESImageSpace*>(TESForm::GetFormByNumericID(0x167));
-            if (pDefaultImageSpace)
-                TESWeather_kImageSpaceBaseData = pDefaultImageSpace->Data;
+            if (pis)
+                TESWeather_kImageSpaceBaseData = pis->Data;
         }
         else
         {
         bool bSunriseOrSunset = false;
         float fBeginSunriseColors = GetBeginSunriseColors();
-        float fSunriseEnd = GetSunriseEnd();
-        float fSunsetBegin = GetSunsetBegin();
+        float fsunriseend = GetSunriseEnd();
+        float fsunsetbegin = GetSunsetBegin();
         float fEndSunsetColors = GetEndSunsetColors();
 
-        if (fBeginSunriseColors < fCurrentGameHour && fCurrentGameHour < fSunriseEnd)
+        if (fBeginSunriseColors < fCurrentGameHour && fCurrentGameHour < fsunriseend)
             bSunriseOrSunset = true;
-        else if (fSunriseEnd <= fCurrentGameHour && fCurrentGameHour <= fSunsetBegin)
+        else if (fsunriseend <= fCurrentGameHour && fCurrentGameHour <= fsunsetbegin)
         {
         }
-        else if (fSunsetBegin < fCurrentGameHour && fCurrentGameHour < fEndSunsetColors)
+        else if (fsunsetbegin < fCurrentGameHour && fCurrentGameHour < fEndSunsetColors)
             bSunriseOrSunset = true;
 
         TESWeather::ColorTime imagespaceTime1 = TESWeather::DAY;
@@ -297,7 +297,7 @@ void Sky::UpdateHDRValues()
         memset((void*)&TESWeather_kImageSpaceBaseData, 0, sizeof(ImageSpaceBaseData));
 
 
-        unsigned int uiLUTIndex = 0;
+        unsigned int uicount = 0;
         TESImageSpace* pImageSpace = pCurrentWeather ? pCurrentWeather->GetImageSpace(imagespaceTime1) : 0;
         if (!pImageSpace)
             pImageSpace = dynamic_cast<TESImageSpace*>(TESForm::GetFormByNumericID(0x167));
@@ -306,7 +306,7 @@ void Sky::UpdateHDRValues()
             ImageSpaceBaseData::WeightedAdd(TESWeather_kImageSpaceBaseData, pImageSpace->Data, fimagespaceWeight1 * fCurrentWeatherPct);
             TESWeather_kImageSpaceLUTData.fWeightA[0] = fimagespaceWeight1 * fCurrentWeatherPct;
             TESWeather_kImageSpaceLUTData.pFilenameA[0] = pImageSpace->GetImagespaceLUTTexture();
-            uiLUTIndex = 1;
+            uicount = 1;
         }
 
 
@@ -318,9 +318,9 @@ void Sky::UpdateHDRValues()
             if (pImageSpace)
             {
                 ImageSpaceBaseData::WeightedAdd(TESWeather_kImageSpaceBaseData, pImageSpace->Data, fimagespaceWeight2 * fCurrentWeatherPct);
-                TESWeather_kImageSpaceLUTData.fWeightA[uiLUTIndex] = fimagespaceWeight2 * fCurrentWeatherPct;
-                TESWeather_kImageSpaceLUTData.pFilenameA[uiLUTIndex] = pImageSpace->GetImagespaceLUTTexture();
-                ++uiLUTIndex;
+                TESWeather_kImageSpaceLUTData.fWeightA[uicount] = fimagespaceWeight2 * fCurrentWeatherPct;
+                TESWeather_kImageSpaceLUTData.pFilenameA[uicount] = pImageSpace->GetImagespaceLUTTexture();
+                ++uicount;
             }
         }
 
@@ -333,9 +333,9 @@ void Sky::UpdateHDRValues()
             {
                 ImageSpaceBaseData::WeightedAdd(TESWeather_kImageSpaceBaseData, pImageSpace->Data,
                                                 (1.0f - fCurrentWeatherPct) * fimagespaceWeight1);
-                TESWeather_kImageSpaceLUTData.fWeightA[uiLUTIndex] = (1.0f - fCurrentWeatherPct) * fimagespaceWeight1;
-                TESWeather_kImageSpaceLUTData.pFilenameA[uiLUTIndex] = pImageSpace->GetImagespaceLUTTexture();
-                ++uiLUTIndex;
+                TESWeather_kImageSpaceLUTData.fWeightA[uicount] = (1.0f - fCurrentWeatherPct) * fimagespaceWeight1;
+                TESWeather_kImageSpaceLUTData.pFilenameA[uicount] = pImageSpace->GetImagespaceLUTTexture();
+                ++uicount;
             }
 
             if (bSunriseOrSunset)
@@ -347,18 +347,18 @@ void Sky::UpdateHDRValues()
                 {
                     ImageSpaceBaseData::WeightedAdd(TESWeather_kImageSpaceBaseData, pImageSpace->Data,
                                                     (1.0f - fCurrentWeatherPct) * fimagespaceWeight2);
-                    TESWeather_kImageSpaceLUTData.fWeightA[uiLUTIndex] = (1.0f - fCurrentWeatherPct) * fimagespaceWeight2;
-                    TESWeather_kImageSpaceLUTData.pFilenameA[uiLUTIndex] = pImageSpace->GetImagespaceLUTTexture();
-                    ++uiLUTIndex;
+                    TESWeather_kImageSpaceLUTData.fWeightA[uicount] = (1.0f - fCurrentWeatherPct) * fimagespaceWeight2;
+                    TESWeather_kImageSpaceLUTData.pFilenameA[uicount] = pImageSpace->GetImagespaceLUTTexture();
+                    ++uicount;
                 }
             }
         }
 
-        while (uiLUTIndex < 4)
+        while (uicount < 4)
         {
-            TESWeather_kImageSpaceLUTData.fWeightA[uiLUTIndex] = 0.0f;
-            TESWeather_kImageSpaceLUTData.pFilenameA[uiLUTIndex] = BSFixedString::QEmptyString();
-            ++uiLUTIndex;
+            TESWeather_kImageSpaceLUTData.fWeightA[uicount] = 0.0f;
+            TESWeather_kImageSpaceLUTData.pFilenameA[uicount] = BSFixedString::QEmptyString();
+            ++uicount;
         }
 
         if (pCurrentWeather)

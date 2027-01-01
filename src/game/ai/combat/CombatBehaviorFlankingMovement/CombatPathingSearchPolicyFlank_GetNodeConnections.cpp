@@ -664,11 +664,11 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
     const AlignedPoint3A goalLocation(pSearch->spRequest->Goal.Location.Location);
     const unsigned int directionIndex = direction >> 1;
     const int directionSign = (directionIndex & 1) ? -1 : 1;
-    const int directionOffset = (static_cast<int>(directionIndex + 1) / 2) * directionSign;
+    const int idirectionOffset = (static_cast<int>(directionIndex + 1) / 2) * directionSign;
     const bool atStart = apNode->pParentAStarNode == 0;
     const bool startOnGoal = atStart && !pSearch->spRequest->Updating();
     const bool fromGoal = !atStart && apNode->ParentLink.pNavMesh == 0 && apNode->ParentLink.usTriangle == 0xFFFF;
-    const float directionScale = static_cast<float>(directionOffset);
+    const float directionScale = static_cast<float>(idirectionOffset);
     const float goalAngle =
         (fCombatFlankingDirectionGoalAngleOffset.Float() * directionScale + spSearchData->fGoalAngle) * DEG_1_CombatBehaviorFlankingMovement;
     AlignedPoint3A currentVector;
@@ -676,18 +676,18 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
     AlignedPoint3A originalVector(nodeData.Location - spSearchData->GoalLocation);
     const float currentDistanceSq = SqrLengthA(currentVector);
 
-    float angle;
+    float fangle;
     if (originalVector.x == 0.0f && originalVector.y == 0.0f)
-        angle = spSearchData->fStartAngle;
+        fangle = spSearchData->fStartAngle;
     else
-        angle = originalVector.GetZAngleFromVector();
+        fangle = originalVector.GetZAngleFromVector();
     float relativeAngle;
     if (startOnGoal)
         relativeAngle = 0.0f;
     else if (clockwise)
-        relativeAngle = angle - spSearchData->fStartAngle;
+        relativeAngle = fangle - spSearchData->fStartAngle;
     else
-        relativeAngle = spSearchData->fStartAngle - angle;
+        relativeAngle = spSearchData->fStartAngle - fangle;
     const float currentAngle = spSearchData->fCurrentAngle;
     float angleTravelled = fmodf(relativeAngle, DEG_360_CombatBehaviorFlankingMovement);
     if (angleTravelled < 0.0f)
@@ -708,16 +708,16 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
 
     // Q14: Keep the lookup output addressable and select the stored flag only on a hit.
     NodeMapValue value;
-    bool reached = NodeMap.Table.GetAt(MakeLocationKey(nodeData.Location, direction), value) ? value.Second : false;
+    bool bgoalAngleReached = NodeMap.Table.GetAt(MakeLocationKey(nodeData.Location, direction), value) ? value.Second : false;
     if (angleTravelled > goalAngle || fromGoal)
-        reached = true;
+        bgoalAngleReached = true;
 
     // Q14: Select the maximum or the clamped distance before testing reached.
     const float goalCheckDistance = fromGoal ? fCombatFlankingGoalCheckDistanceMax.Float() :
         ClampDistance(fCombatFlankingGoalCheckDistanceMult.Float() * spSearchData->fFlankDistance,
                       fCombatFlankingGoalCheckDistanceMin.Float(), fCombatFlankingGoalCheckDistanceMax.Float());
 
-    if (reached && currentDistanceSq < goalCheckDistance * goalCheckDistance)
+    if (bgoalAngleReached && currentDistanceSq < goalCheckDistance * goalCheckDistance)
     {
         const bool close = fromGoal || currentDistanceSq < spSearchData->fRange * spSearchData->fRange;
         if (close ||
@@ -772,11 +772,11 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
 
                 for (unsigned int i = 0; i < LocationIndexDistanceArray.GetSize(); ++i)
                 {
-                    const unsigned int goalIndex = LocationIndexDistanceArray[i].Second;
+                    const unsigned int uigoalIndex = LocationIndexDistanceArray[i].Second;
                     // Q14: Bind the position field by reference and share the zero case for both vectors.
-                    const NiPoint3& goalPosition = spTargetLocationSearch->GoalLocationArray[goalIndex].Location;
-                    AlignedPoint3A vec1 = goalLocation - AlignedPoint3A(goalPosition);
-                    const AlignedPoint3A vec2(goalPosition - nodeData.Location);
+                    const NiPoint3& searchGoalLocation = spTargetLocationSearch->GoalLocationArray[uigoalIndex].Location;
+                    AlignedPoint3A vec1 = goalLocation - AlignedPoint3A(searchGoalLocation);
+                    const AlignedPoint3A vec2(searchGoalLocation - nodeData.Location);
                     float angleDelta;
                     if ((vec1.x == 0.0f && vec1.y == 0.0f) || (vec2.x == 0.0f && vec2.y == 0.0f))
                         angleDelta = 0.0f;
@@ -784,12 +784,12 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
                         angleDelta = fabsf(GetAngleDelta(vec1.GetZAngleFromVector(), vec2.GetZAngleFromVector()));
                     if (close || angleDelta < DEG_45_CombatBehaviorFlankingMovement)
                     {
-                        BSPathingLocation newPathingLocation(goalPosition, currentPathingLocation);
+                        BSPathingLocation newPathingLocation(searchGoalLocation, currentPathingLocation);
                         FindTriangleForLocationTraversableFilter filter(pSearch->spRequest->ActorAttributes.ucTraversalFlags, 0.0f,
                                                                         64.0f);
                         if (newPathingLocation.ResolveNavMeshInfo(filter) && newPathingLocation.HasNavMeshData() &&
                             pSearch->GetBuilder()->CheckStraightPath(currentPathingLocation, newPathingLocation, false) &&
-                            spTargetLocationSearch->ReserveGoalLocation(goalIndex))
+                            spTargetLocationSearch->ReserveGoalLocation(uigoalIndex))
                         {
                             AlignedPoint3A goalVec(currentPathingLocation.Location - goalLocation);
                             if (goalVec.x != 0.0f || goalVec.y != 0.0f)
@@ -797,8 +797,8 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
                                 // Q14: Cache the buffer and compute the direction before indexing it.
                                 const CombatTargetLocationData* goalLocations = &spTargetLocationSearch->GoalLocationArray[0];
                                 const float goalDirection = goalVec.GetUnclampedZAngleFromVector();
-                                if (fabsf(GetAngleDelta(goalLocations[goalIndex].Angle.fAngle, goalDirection)) <
-                                    goalLocations[goalIndex].Angle.fWidth * 0.5f)
+                                if (fabsf(GetAngleDelta(goalLocations[uigoalIndex].Angle.fAngle, goalDirection)) <
+                                    goalLocations[uigoalIndex].Angle.fWidth * 0.5f)
                                 {
                                     float distance = UnitizeA(goalVec);
                                     if (distance >= spSearchData->fRange)
@@ -840,7 +840,7 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
     if (arConnectionArray.GetSize() == 0 && (currentVector.x != 0.0f || currentVector.y != 0.0f) && !fromGoal)
     {
         float stepMult;
-        if (reached)
+        if (bgoalAngleReached)
             stepMult = CombatAIFormulas::Interpolate(angleTravelled, goalAngle, DEG_360_CombatBehaviorFlankingMovement,
                                                      fCombatFlankingStepDistanceGoalMultMax.Float(),
                                                      fCombatFlankingStepDistanceGoalMultMin.Float());
@@ -848,19 +848,19 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
             stepMult = fCombatFlankingStepDistanceMult.Float();
         const CombatFlankingSearchData* searchData = spSearchData;
         const float fFlankDistance = searchData->fFlankDistance;
-        float stepDistance = fFlankDistance * stepMult;
-        if (stepDistance > fCombatFlankingStepDistanceMax.Float())
-            stepDistance = fCombatFlankingStepDistanceMax.Float();
-        else if (stepDistance < fCombatFlankingStepDistanceMin.Float())
-            stepDistance = fCombatFlankingStepDistanceMin.Float();
-        if (reached && currentDistanceSq < stepDistance * stepDistance)
-            stepDistance = sqrtf(currentDistanceSq);
+        float fstepDistance = fFlankDistance * stepMult;
+        if (fstepDistance > fCombatFlankingStepDistanceMax.Float())
+            fstepDistance = fCombatFlankingStepDistanceMax.Float();
+        else if (fstepDistance < fCombatFlankingStepDistanceMin.Float())
+            fstepDistance = fCombatFlankingStepDistanceMin.Float();
+        if (bgoalAngleReached && currentDistanceSq < fstepDistance * fstepDistance)
+            fstepDistance = sqrtf(currentDistanceSq);
 
         // Q14: Cache the range and share the zero for negation and final normalization.
         const float fRange = searchData->fRange;
         const __m128 zero = _mm_setzero_ps();
         AlignedPoint3A dir(_mm_sub_ps(zero, currentVector));
-        if (!reached)
+        if (!bgoalAngleReached)
         {
             // Q14: Keep the perpendicular separate from the rotated points.
             AlignedPoint3A perpendicular;
@@ -954,19 +954,19 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
             }
         }
 
-        unsigned int connectionCount;
+        unsigned int uiangleCount;
         if (atStart)
-            connectionCount = 1;
+            uiangleCount = 1;
         else
-            connectionCount = reached ? iCombatFlankingAngleOffsetGoalCount.uValue.u
+            uiangleCount = bgoalAngleReached ? iCombatFlankingAngleOffsetGoalCount.uValue.u
                                       : iCombatFlankingAngleOffsetCount.uValue.u;
-        for (unsigned int index = 0; index < connectionCount; ++index)
+        for (unsigned int i = 0; i < uiangleCount; ++i)
         {
             AlignedPoint3A rotatedDir = dir;
-            if (index != 0)
+            if (i != 0)
             {
-                const float sign = (index & 1) ? -1.0f : 1.0f;
-                float offset = static_cast<float>((index + 1) >> 1) * fCombatFlankingAngleOffset.Float() * sign;
+                const float sign = (i & 1) ? -1.0f : 1.0f;
+                float offset = static_cast<float>((i + 1) >> 1) * fCombatFlankingAngleOffset.Float() * sign;
                 const float maximumOffset = fCombatFlankingAngleOffsetMax.Float();
                 const float minimumOffset = -maximumOffset;
                 if (offset > maximumOffset)
@@ -977,7 +977,7 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
             }
 
             // Q14: Use an aligned load and add each displacement lane to its coordinate.
-            const __m128 displacement = _mm_mul_ps(_mm_load_ps(&rotatedDir.x), _mm_set1_ps(stepDistance));
+            const __m128 displacement = _mm_mul_ps(_mm_load_ps(&rotatedDir.x), _mm_set1_ps(fstepDistance));
             AlignedPoint3A newLocation;
             newLocation.x = _mm_cvtss_f32(displacement) + nodeData.Location.x;
             newLocation.y = _mm_cvtss_f32(_mm_shuffle_ps(displacement, displacement, 0x55)) + nodeData.Location.y;
@@ -995,7 +995,7 @@ bool CombatPathingSearchPolicyFlank::GetNodeConnections(
                     arConnectionArray.Add(pSearch->CreateSearchNode(newPathingLocation), BSFastNavmeshEdgeHandle());
                     // Q14: Compute the insert hash here and pass a temporary tuple and callback.
                     NodeMap.Table.SetAt(uinewKey, GridHash(gridKey).result,
-                                        NodeMapValue(static_cast<unsigned char>(index), reached),
+                                        NodeMapValue(static_cast<unsigned char>(i), bgoalAngleReached),
                                         NoOpPreviousValueFunctor());
                 }
             }

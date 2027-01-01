@@ -263,11 +263,11 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 	unsigned __int64 visibilityFromMap = BSPortalGraphEntry_GetVisibilityFromMap(u1502, apThis);
 	v2 = visibilityFromMap;
 	}
-	unsigned int u1582 = kCuller->u158;
-	if (v2 || !((u1582 - 1) & 0xfffffffd))
+	unsigned int kpushcull = kCuller->u158;
+	if (v2 || !((kpushcull - 1) & 0xfffffffd))
 	{
-	unsigned int u1482 = apThis->CullingMode;
-	if (((u1482 - 1) & 0xfffffffd))
+	unsigned int knewcull = apThis->CullingMode;
+	if (((knewcull - 1) & 0xfffffffd))
 	{
 	if (v2)
 	{
@@ -275,26 +275,26 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 	}
 	kCuller->u188 = v2;
 	}
-	if (u1582 != 3)
+	if (kpushcull != 3)
 	{
-	kCuller->u158 = u1482;
+	kCuller->u158 = knewcull;
 	}
 	if (0 < apThis->m_kChildren_m_usSize)
 	{
-	unsigned int index;
-	index = 0;
+	unsigned int i;
+	i = 0;
 	do
 	{
-	unsigned __int64 v6 = apThis->m_kChildren_m_pBase->a0[(unsigned __int64)index];
+	unsigned __int64 v6 = apThis->m_kChildren_m_pBase->a0[(unsigned __int64)i];
 	if (v6)
 	{
 	NiAVObject_Cull(v6, kCuller);
 	}
-	index = index + 1;
-	} while ((index) < apThis->m_kChildren_m_usSize);
+	i = i + 1;
+	} while ((i) < apThis->m_kChildren_m_usSize);
 	}
-	kCuller->u158 = u1582;
-	if (((u1582 - 1) & 0xfffffffd))
+	kCuller->u158 = kpushcull;
+	if (((kpushcull - 1) & 0xfffffffd))
 	{
 	kCuller->u188 = u1882;
 	}
@@ -555,21 +555,21 @@ public:
 // bound, keeping the last non-zero answer and stopping once it is 1.
 uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->spMultiBound->spShape->CheckBound(aTargetBound);
-    if (result != 1 && room->kJoinedMultiBoundList_m_kAllocator != 0) {
+    uint32_t kresult = room->spMultiBound->spShape->CheckBound(aTargetBound);
+    if (kresult != 1 && room->kJoinedMultiBoundList_m_kAllocator != 0) {
         NiTListItem_NiPointer_BSMultiBound* kiter = room->kJoinedMultiBoundList_m_pkHead;
         do {
             if (!kiter) {
                 break;
             }
             BSMultiBound* portal = GetNextBound(kiter);
-            uint32_t portalResult = portal->spShape->CheckBound(aTargetBound);
-            if (portalResult != 0) {
-                result = portalResult;
+            uint32_t ktempresult = portal->spShape->CheckBound(aTargetBound);
+            if (ktempresult != 0) {
+                kresult = ktempresult;
             }
-        } while (result != 1);
+        } while (kresult != 1);
     }
-    return result;
+    return kresult;
 }
 }   // namespace ns_BSMultiBoundRoom_CheckBound_NiBound
 
@@ -712,21 +712,21 @@ public:
 // bound, keeping the last non-zero answer and stopping once it is 1.
 uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 {
-    uint32_t result = room->spMultiBound->spShape->CheckBound(aTargetBound);
-    if (result != 1 && room->kJoinedMultiBoundList_m_kAllocator != 0) {
+    uint32_t kresult = room->spMultiBound->spShape->CheckBound(aTargetBound);
+    if (kresult != 1 && room->kJoinedMultiBoundList_m_kAllocator != 0) {
         NiTListItem_NiPointer_BSMultiBound* kiter = room->kJoinedMultiBoundList_m_pkHead;
         do {
             if (!kiter) {
                 break;
             }
             BSMultiBound* portal = GetNextBound(kiter);
-            uint32_t portalResult = portal->spShape->CheckBound(aTargetBound);
-            if (portalResult != 0) {
-                result = portalResult;
+            uint32_t ktempresult = portal->spShape->CheckBound(aTargetBound);
+            if (ktempresult != 0) {
+                kresult = ktempresult;
             }
-        } while (result != 1);
+        } while (kresult != 1);
     }
-    return result;
+    return kresult;
 }
 }   // namespace ns_BSMultiBoundRoom_CheckBound_BSMultiBound
 

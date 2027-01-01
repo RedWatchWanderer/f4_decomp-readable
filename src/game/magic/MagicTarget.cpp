@@ -243,9 +243,9 @@ ActiveEffect* ActiveEffect_LoadActiveEffect(Src* src);
 void ActiveEffectList::Load(Src* apLoadGameBuffer)
 {
     ActiveEffectList_Revert(this);
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_ActiveEffect(this, count);
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    BSTArray_SetSize_ActiveEffect(this, saveGameArrayCount);
+    for (uint32_t i = 0; i < saveGameArrayCount; ++i)
     {
         ActiveEffect** slot = &DataA_pBuffer[i];
         ActiveEffect* newObj = ActiveEffect_LoadActiveEffect(apLoadGameBuffer);
@@ -352,12 +352,12 @@ extern "C" void ActiveEffectList_Revert(ActiveEffectList* self, BGSLoadFormBuffe
     }
     do {
         uint32_t idx = self->DataA_iSize - 1;
-        void* item = self->DataA_pBuffer[idx];
-        if (item != nullptr && apLoadGameBuffer != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(item);
-            reinterpret_cast<ActiveEffect*>(item)->Revert(apLoadGameBuffer);
+        void* peffect = self->DataA_pBuffer[idx];
+        if (peffect != nullptr && apLoadGameBuffer != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(peffect);
+            reinterpret_cast<ActiveEffect*>(peffect)->Revert(apLoadGameBuffer);
         }
-        TaskQueueInterface_QueueDeleteActiveEffect(TaskQueueInterface_pInstance, item);
+        TaskQueueInterface_QueueDeleteActiveEffect(TaskQueueInterface_pInstance, peffect);
 
         uint32_t idx2 = self->DataA_iSize - 1;
         void** slot = &self->DataA_pBuffer[idx2];
@@ -590,9 +590,9 @@ public:
 MagicTarget::~MagicTarget() throw()
 {
     while (pPostUpdateDispelList) {
-        ModificationNode* node = pPostUpdateDispelList;
+        ModificationNode* pcurr = pPostUpdateDispelList;
         pPostUpdateDispelList = pPostUpdateDispelList->next;
-        delete node;
+        delete pcurr;
     }
 }
 }   // namespace ns_MagicTarget_dtor
@@ -4581,12 +4581,12 @@ void MagicTarget::DispelQueuedSpells()
 {
     while (pPostUpdateDispelList)
     {
-        SpellDispelData* pData = pPostUpdateDispelList;
+        SpellDispelData* pcurr = pPostUpdateDispelList;
         pPostUpdateDispelList = pPostUpdateDispelList->pNext;
-        if (pData)
+        if (pcurr)
         {
-            Dispel(pData->pSpell, pData->hCaster, pData->spActiveEffect.pPtr);
-            delete pData;
+            Dispel(pcurr->pSpell, pcurr->hCaster, pcurr->spActiveEffect.pPtr);
+            delete pcurr;
         }
     }
 }
@@ -4653,11 +4653,11 @@ void ActiveEffectFactory::ReportAddTargetFailure(const CheckTargetArgs& arArgs)
         if (arArgs.eFailReason != CheckTargetArgs::kTargetTooPowerful || !arArgs.pTarget)
             return;
 
-        TESObjectREFR* target = arArgs.pTarget->GetTargetStatsObject();
-        if (target && arArgs.pSpell && arArgs.pSpell->GetFullNameLength()) {
+        TESObjectREFR* ptargetREFR = arArgs.pTarget->GetTargetStatsObject();
+        if (ptargetREFR && arArgs.pSpell && arArgs.pSpell->GetFullNameLength()) {
             const char* format = sMagicEffectResisted_uValue_str;
             const char* spell = arArgs.pSpell->GetFullName();
-            const char* name = target->GetBaseFullName();
+            const char* name = ptargetREFR->GetBaseFullName();
             FormatTextBuffer(msg, sizeof(msg), format, name, spell);
         }
         if (msg[0])
@@ -6023,8 +6023,8 @@ public:
 
 bool GetEffectsDispel(MagicItem const& arSpell)
 {
-    bool bDispel = !arSpell.IsPermanent();
-    if (bDispel)
+    bool bdispel = !arSpell.IsPermanent();
+    if (bdispel)
     {
         switch (arSpell.GetSpellType())
         {
@@ -6035,16 +6035,16 @@ bool GetEffectsDispel(MagicItem const& arSpell)
         case 8:
         case 11:
         case 13:
-            bDispel = true;
+            bdispel = true;
             break;
         case 6:
-            bDispel = arSpell.GetCastingType() != 0;
+            bdispel = arSpell.GetCastingType() != 0;
             break;
         default:
             break;
         }
     }
-    return bDispel;
+    return bdispel;
 }
 }   // namespace ns_GetEffectsDispel
 
@@ -6813,19 +6813,19 @@ uint32_t FindFirstGreaterEqualSorted(
     int32_t iLow = 0;
     if (Cond_2(uiSize))
         { ret_p2 = static_cast<uint32_t>(iLow); goto exit_p2; }
-    int32_t iHigh = static_cast<int32_t>(uiSize) - 1;
-    if (Cond_1(iLow, iHigh))
+    int32_t iback = static_cast<int32_t>(uiSize) - 1;
+    if (Cond_1(iLow, iback))
     {
         do
         {
                 if (iFound != -1)
                     { ret_p2 = static_cast<uint32_t>(iFound); goto exit_p2; }
-        int32_t iMid = iLow + ((iHigh - iLow) >> 1);
-        int iCmp = arFunctor(arValue, arArray[static_cast<uint32_t>(iMid)]);
-        if (iCmp > 0)
-            iLow = iMid + 1;
-        else if (iCmp < 0)
-            iHigh = iMid - 1;
+        int32_t imid = iLow + ((iback - iLow) >> 1);
+        int icompareResult = arFunctor(arValue, arArray[static_cast<uint32_t>(imid)]);
+        if (icompareResult > 0)
+            iLow = imid + 1;
+        else if (icompareResult < 0)
+            iback = imid - 1;
         else
         {
             struct Guard_1 { bool& arbFoundExact; ~Guard_1() { Help_1(arbFoundExact);
@@ -6834,9 +6834,9 @@ uint32_t FindFirstGreaterEqualSorted(
     guard_1 = { arbFoundExact
 }
                     ;
-                    iFound = iMid;
+                    iFound = imid;
                 }
-            } while (Cond_1(iLow, iHigh));
+            } while (Cond_1(iLow, iback));
     }
     if (iFound != -1)
         { ret_p2 = static_cast<uint32_t>(iFound); goto exit_p2; }
@@ -10519,14 +10519,14 @@ public:
 // Applies a zero value, visible, to every entry of the provider's list while marking the list as updating.
 void MagicTarget::ForEachActiveEffect()
 {
-    EntryList* list = List();
-    if (!list)
+    EntryList* plist = List();
+    if (!plist)
         return;
 
-    ++list->updating;
+    ++plist->updating;
 
-    ActiveEffect** it = list->begin();
-    ActiveEffect** last = list->end();
+    ActiveEffect** it = plist->begin();
+    ActiveEffect** last = plist->end();
     for (; it != last; ++it)
     {
         ActiveEffect* entry = *it;
@@ -10534,7 +10534,7 @@ void MagicTarget::ForEachActiveEffect()
             entry->Apply(0.0f, true);
     }
 
-    --list->updating;
+    --plist->updating;
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_7d23c849
 
@@ -11612,17 +11612,17 @@ struct BSTSmartPointer_ActiveEffect {
 BSTSmartPointer_ActiveEffect* BSTSmartPointer_ActiveEffect::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const BSTSmartPointer_ActiveEffect& aRhs)
 {
     ActiveEffect* newObject = aRhs.pPtr;
-    ActiveEffect* oldObject = pPtr;
-    if (newObject != oldObject)
+    ActiveEffect* ptmp = pPtr;
+    if (newObject != ptmp)
     {
         if (newObject != NULL)
         {
             _InterlockedIncrement(&newObject->uiRefCount);
         }
         pPtr = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
         {
-            delete oldObject;
+            delete ptmp;
         }
     }
     return this;
@@ -11640,13 +11640,13 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other)
 {
-    RefObject* old = pPtr;
-    if (other != old) {
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
         if (other)
             _InterlockedIncrement(&other->refCount);
         pPtr = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
     }
     return this;
 }
@@ -12366,12 +12366,12 @@ uint32_t BSTArray_ActiveEffect_BSScrapArrayAllocator_Add(ScrapPointerArray* arra
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
-    const uint32_t index = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
+    if (iindex != uint32_t(-1))
     {
-        new (array->elements + index) void*(aValue);
+        new (array->elements + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Add
 
@@ -12389,9 +12389,9 @@ struct CountedArray {
 
 uint32_t BSTArray_Add_ActiveEffect(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        Counted** slot = &static_cast<Counted**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
             if (*aValue) {
@@ -12399,7 +12399,7 @@ uint32_t BSTArray_Add_ActiveEffect(CountedArray* array, Counted** aValue) {
             }
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_ActiveEffect
 
@@ -12638,10 +12638,10 @@ struct ActiveEffectArray
 
 bool ActiveEffectArray::BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const BSTSmartPointer_ActiveEffect& aValue)
 {
-    bool inserted = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(BSTSmartPointer_ActiveEffect));
-    if (inserted)
+    bool bres = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(BSTSmartPointer_ActiveEffect));
+    if (bres)
         new (&((BSTSmartPointer_ActiveEffect*)alloc.data)[aiIndex]) BSTSmartPointer_ActiveEffect(aValue);
-    return inserted;
+    return bres;
 }
 }   // namespace ns_BSTArray_Insert_ActiveEffect
 
@@ -13024,7 +13024,7 @@ public:
 template <>
 bool BSTArray<ActiveEffectPtr, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-	bool bResult = true;
+	bool bres = true;
 	if (!aiNewSize)
 	{
 		// Empty it: every item drops its reference, the block itself stays.
@@ -13044,16 +13044,16 @@ bool BSTArray<ActiveEffectPtr, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSiz
 	}
 	else if (aiNewSize == size)
 	{
-		bResult = true;
+		bres = true;
 	}
 	else if (aiNewSize > capacity)
 	{
 		// Grow the block, then fill the items past the old count.
 		if (!capacity)
-			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ActiveEffectPtr));
+			bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ActiveEffectPtr));
 		else
-			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ActiveEffectPtr));
-		if (!bResult)
+			bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ActiveEffectPtr));
+		if (!bres)
 			goto done;
 		ConstructItems(size, aiNewSize - size);
 	}
@@ -13069,7 +13069,7 @@ bool BSTArray<ActiveEffectPtr, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSiz
 	}
 	size = aiNewSize;
 done:
-	return bResult;
+	return bres;
 }
 }   // namespace ns_BSTArray_SetSize_ActiveEffect
 

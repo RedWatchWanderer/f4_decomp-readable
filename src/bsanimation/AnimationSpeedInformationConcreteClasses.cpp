@@ -850,9 +850,9 @@ public:
 bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 {
     if (arDestArray.base.size >= base.size) {
-        uint32_t i = 0;
+        uint32_t index = 0;
         for (auto& item : *this) {
-            arDestArray.Data()[i++] = item;
+            arDestArray.Data()[index++] = item;
         }
         BSTArray_SetSize_AnimationSpeedInformationTypes(&arDestArray, base.size);
         return true;
@@ -865,11 +865,11 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
             return false;
         }
     }
-    uint32_t i = 0;
-    uint32_t count = arDestArray.base.size;
+    uint32_t index = 0;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : *this) {
-        if (i < count) {
-            arDestArray.Data()[i++] = item;
+        if (index < originalSize) {
+            arDestArray.Data()[index++] = item;
         } else {
             arDestArray.Push(item);
         }
@@ -891,13 +891,13 @@ typedef bool (*BSTArrayItemCompare)(void* const& item, const void* key);
 uint32_t BSTPointerArray_FindWith(BSTPointerArray* arArray, const void* arValue, uint32_t aiStartIndex, BSTArrayItemCompare arFunctor)
 {
     uint32_t isize = arArray->size;
-    uint32_t found = 0xFFFFFFFF;
-    for (uint32_t i = aiStartIndex; i < isize && found == 0xFFFFFFFF; ++i) {
+    uint32_t iretIndex = 0xFFFFFFFF;
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
         if (arFunctor(((void**)arArray->data)[i], arValue)) {
-            found = i;
+            iretIndex = i;
         }
     }
-    return found;
+    return iretIndex;
 }
 }   // namespace ns_Find_float_RequestedSpeed
 
@@ -1010,16 +1010,16 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     } else {
         int iHigh = static_cast<int>(arArray.size) - 1;
         while (iLow <= iHigh && iFound == -1) {
-            const unsigned int iMid = ((iHigh - iLow) >> 1) + iLow;
-            if (!arFunctor(arArray[iMid], arValue)) {
-                if (arFunctor(arValue, arArray[iMid])) {
-                    iHigh = iMid - 1;
+            const unsigned int imid = ((iHigh - iLow) >> 1) + iLow;
+            if (!arFunctor(arArray[imid], arValue)) {
+                if (arFunctor(arValue, arArray[imid])) {
+                    iHigh = imid - 1;
                 } else {
-                    iFound = iMid;
+                    iFound = imid;
                     arbFoundExact = true;
                 }
             } else {
-                iLow = iMid + 1;
+                iLow = imid + 1;
             }
         }
         if (iFound == -1) {
@@ -1082,17 +1082,17 @@ unsigned int FindFirstGreaterEqualSorted(
     {
         if (iFound != -1)
             return iFound;
-        int iMid = iLow + ((iHigh - iLow) >> 1);
+        int imid = iLow + ((iHigh - iLow) >> 1);
         int iCompare = arFunctor(
-            static_cast<const BSSpeedSampleStateData::DirectionSampleData*>(arArray.data)[static_cast<unsigned int>(iMid)],
+            static_cast<const BSSpeedSampleStateData::DirectionSampleData*>(arArray.data)[static_cast<unsigned int>(imid)],
             arValue);
         if (iCompare > 0)
-            iLow = iMid + 1;
+            iLow = imid + 1;
         else if (iCompare < 0)
-            iHigh = iMid - 1;
+            iHigh = imid - 1;
         else
         {
-            iFound = iMid;
+            iFound = imid;
             arbFoundExact = true;
         }
     }
@@ -1183,14 +1183,14 @@ unsigned int FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationTypes
     int iLow = 0;
     int iHigh = (int)arArray.size - 1;
     while (iLow <= iHigh && uiFound == 0xffffffff) {
-        int iMid = iLow + ((iHigh - iLow) >> 1);
-        int iCmp = arFunctor(arValue, arArray[(uint32_t)iMid]);
+        int imid = iLow + ((iHigh - iLow) >> 1);
+        int iCmp = arFunctor(arValue, arArray[(uint32_t)imid]);
         if (iCmp > 0) {
-            iLow = iMid + 1;
+            iLow = imid + 1;
         } else if (iCmp < 0) {
-            iHigh = iMid - 1;
+            iHigh = imid - 1;
         } else {
-            uiFound = (unsigned int)iMid;
+            uiFound = (unsigned int)imid;
             arbFoundExact = true;
         }
     }
@@ -3102,9 +3102,9 @@ void BSTScatterTableBase_Rehash_AnimationSpeedContour_32(BSTScatterTableBase* ta
     }
     if (oldEntries) {
         HashEntry* entry = oldEntries;
-        uint32_t i = oldCapacity;
-        while (i) {
-            --i;
+        uint32_t uioldsize = oldCapacity;
+        while (uioldsize) {
+            --uioldsize;
             if (entry->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
@@ -3210,24 +3210,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize
 

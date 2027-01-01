@@ -732,9 +732,9 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
                 NiPointer<NiNode> pcamroot;
                 PlayerCamera::GetSingleton()->GetCameraRoot(pcamroot);
                 if (pcamroot) {
-                    NiAVObject* pcamera = pcamroot->GetAt(0);
-                    if (NiIsExactKindOf(&NiCamera_ms_RTTI, pcamera))
-                        update.pCamera = static_cast<NiCamera*>(pcamera);
+                    NiAVObject* pavcam = pcamroot->GetAt(0);
+                    if (NiIsExactKindOf(&NiCamera_ms_RTTI, pavcam))
+                        update.pCamera = static_cast<NiCamera*>(pavcam);
                 }
                 pPlayer_2->Get3D(true)->Update(update);
             }

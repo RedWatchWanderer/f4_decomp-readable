@@ -215,10 +215,10 @@ inline float rotationSqrt(float value)
 // src: PC_PDB_2019 0x141ba94c0
 void NiQuaternion::FromRotation(const NiMatrix3& rot)
 {
-    float trace = rot(0, 0) + rot(1, 1) + rot(2, 2);
-    if (trace > 0.0f)
+    float fTrace = rot(0, 0) + rot(1, 1) + rot(2, 2);
+    if (fTrace > 0.0f)
     {
-        float root = rotationSqrt(trace + 1.0f);
+        float root = rotationSqrt(fTrace + 1.0f);
         m_fW = 0.5f * root;
         root = 0.5f / root;
         m_fX = (rot(1, 2) - rot(2, 1)) * root;

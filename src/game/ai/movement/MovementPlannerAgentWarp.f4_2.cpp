@@ -281,10 +281,10 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(BSTSmartPointer<BSPathingReq
             aspOutRequest->SetStart(backwardStartLoc);
             aspOutRequest->SetGoal(backwardEndLoc);
             IMovementAvoidanceManager::AvoidanceData avoidActorsA[32];
-            unsigned count=BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->GetNClosestActorsWithinRangeOfPoint(backwardEndLoc.Location,512.0f,avoidActorsA,32);
-            if (count) {
+            unsigned uinumActors=BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->GetNClosestActorsWithinRangeOfPoint(backwardEndLoc.Location,512.0f,avoidActorsA,32);
+            if (uinumActors) {
                 BSTSmartPointer<AvoidArray> nodes(new AvoidArray);
-                for (unsigned i=0; i<count; ++i) {
+                for (unsigned i=0; i<uinumActors; ++i) {
                     const NiPoint3& position = avoidActorsA[i].Location;
                     float radius = avoidActorsA[i].ActorRadius;
                     BSTArray_Add_AVOID_NODE_TYPE(nodes.ptr,position,radius,radius,BSPathingAvoidNode::AVOID_NODE_SPHERE_ACTOR);

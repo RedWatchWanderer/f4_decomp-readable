@@ -165,13 +165,13 @@ bool GetCPUInfo(cpuInfo_t &cpuInfo) {
     case 2: {
       CACHE_DESCRIPTOR *Cache = &ptr->Cache;
       if (Cache->Level >= 1 && Cache->Level <= 3) {
-        int idx = Cache->Level - 1;
-        if (cpuInfo.cacheLevel[idx].count > 0) {
-          cpuInfo.cacheLevel[idx].count++;
+        int level = Cache->Level - 1;
+        if (cpuInfo.cacheLevel[level].count > 0) {
+          cpuInfo.cacheLevel[level].count++;
         } else {
-          cpuInfo.cacheLevel[idx].associativity = Cache->Associativity;
-          cpuInfo.cacheLevel[idx].lineSize = Cache->LineSize;
-          cpuInfo.cacheLevel[idx].size = Cache->Size;
+          cpuInfo.cacheLevel[level].associativity = Cache->Associativity;
+          cpuInfo.cacheLevel[level].lineSize = Cache->LineSize;
+          cpuInfo.cacheLevel[level].size = Cache->Size;
         }
       }
     } break;
@@ -571,9 +571,9 @@ void BSTArray<T, Allocator>::ConditionalRemove(const RemoveJobListFunctor& aFunc
     ConditionalRemoveResult result = kKeepAndContinue;
     while (it != end() && result == kKeepAndContinue)
     {
-        bool bRemove = aFunctor(*it);
-        result = bRemove ? kRemoveAndStop : kKeepAndContinue;
-        if (bRemove)
+        bool bshouldDelete = aFunctor(*it);
+        result = bshouldDelete ? kRemoveAndStop : kKeepAndContinue;
+        if (bshouldDelete)
         {
             if (abRemoveFast)
                 it = EraseFast(it);

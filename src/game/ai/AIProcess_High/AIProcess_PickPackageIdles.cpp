@@ -122,34 +122,34 @@ bool AIProcess_SetupSpecialIdle(AIProcess* apProcess, Actor& arActor, int aeObje
 
 void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
 {
-    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(this_);
-    if (pPackage && pPackage->cPackType == PTYPE_IN_GAME_DIALOGUE)
-        pPackage = apActor->spExtraList.pPtr->GetPackageExtra();
+    TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this_);
+    if (pPack && pPack->cPackType == PTYPE_IN_GAME_DIALOGUE)
+        pPack = apActor->spExtraList.pPtr->GetPackageExtra();
 
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(this_->hTarget, sptarget);
     TESObjectREFR* pTarget = sptarget;
 
-    if (pPackage)
+    if (pPack)
     {
-        BGSIdleCollection* pIdlecollection = pPackage->pIdleCollection;
+        BGSIdleCollection* pIdlecollection = pPack->pIdleCollection;
         if (pIdlecollection && ((unsigned char)(*reinterpret_cast<const unsigned int*>(apActor->m_uFlags) >> 31) & 1) == 0)
         {
 
-            TESIdleForm* pOldIdle = this_->pMiddleHigh->pCurrentIdle;
+            TESIdleForm* pPrevIdle = this_->pMiddleHigh->pCurrentIdle;
             this_->pMiddleHigh->pCurrentIdle = nullptr;
-            BGSIdleCollection::PICK_TYPE ePickType = pIdlecollection->GetPickType();
+            BGSIdleCollection::PICK_TYPE etype = pIdlecollection->GetPickType();
 
             BSScrapArray<TESIdleForm*> idlearray;
             {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(&idlearray);
-            if (pOldIdle) idlearray.Init(kFunctor, 10); else idlearray.Init(kFunctor, 10);
+            if (pPrevIdle) idlearray.Init(kFunctor, 10); else idlearray.Init(kFunctor, 10);
             }
             unsigned int icount = pIdlecollection->GetIdlesForActor(apActor, pTarget, &idlearray);
             if (!icount)
                 return;
 
-            switch (ePickType)
+            switch (etype)
             {
             case BGSIdleCollection::kPickSequential:
             {
@@ -159,7 +159,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                     ++this_->pMiddleHigh->iPackageIdleNumber;
 
                 this_->pMiddleHigh->pCurrentIdle = idlearray[this_->pMiddleHigh->iPackageIdleNumber];
-                if (pPackage->OnBegin_pIdle == this_->pMiddleHigh->pCurrentIdle)
+                if (pPack->OnBegin_pIdle == this_->pMiddleHigh->pCurrentIdle)
                     this_->pMiddleHigh->pCurrentIdle = nullptr;
 
                 if (this_->pMiddleHigh->iPackageIdleNumber + 1 >= (int)icount && (pIdlecollection->cIdleFlags & 4) != 0)
@@ -170,8 +170,8 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
             }
             case BGSIdleCollection::kPickRandom:
             {
-                this_->pMiddleHigh->pCurrentIdle = pOldIdle;
-                if (pOldIdle == nullptr)
+                this_->pMiddleHigh->pCurrentIdle = pPrevIdle;
+                if (pPrevIdle == nullptr)
                 {
                     unsigned int uiIndex = BSRandom::UnsignedInt(icount);
                     this_->pMiddleHigh->pCurrentIdle = idlearray[uiIndex];
@@ -179,7 +179,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                 }
                 else
                 {
-                    while (pOldIdle == this_->pMiddleHigh->pCurrentIdle)
+                    while (pPrevIdle == this_->pMiddleHigh->pCurrentIdle)
                     {
                         if (icount <= 1)
                             break;
@@ -189,7 +189,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                     }
                 }
 
-                if (pPackage->OnBegin_pIdle == this_->pMiddleHigh->pCurrentIdle)
+                if (pPack->OnBegin_pIdle == this_->pMiddleHigh->pCurrentIdle)
                     this_->pMiddleHigh->pCurrentIdle = nullptr;
 
                 if (this_->pMiddleHigh->pCurrentIdle != nullptr)

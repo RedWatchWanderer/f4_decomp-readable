@@ -864,8 +864,8 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     pFullFrustumCullProc->SetCustomCullPlanes(kplanes);
     pFullFrustumCullProc->bCustomCullPlanes = true;
 
-    for (unsigned int i = 0; i < uiShadowMapCount; i++)
-        lShadowMapData[i].iShadowMap = BSGraphics_gRenderTargetManager.QShadowMapArrayDepthStencil();
+    for (unsigned int isplit = 0; isplit < uiShadowMapCount; isplit++)
+        lShadowMapData[isplit].iShadowMap = BSGraphics_gRenderTargetManager.QShadowMapArrayDepthStencil();
     const unsigned int uiMapSize = BSGraphics_gRenderTargetManager.QDepthStencilHeight(lShadowMapData[0].iShadowMap);
     NVGodrays::IsEnabled();
 
@@ -873,17 +873,17 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     NiFrustum ksimpleinvFrustum(0.0f, 1.0f, 1.0f, 0.0f, 10.0f, fMaxDistance, true);
     NiPoint3A kfrustCornerOffsets[4];
     SetFrustumCorners(kfrustCornerOffsets, R, U, V, BSShadowLight_fSunShadowBlend);
-    for (unsigned int i = 0; i < uiShadowMapCount; i++)
+    for (unsigned int isplit = 0; isplit < uiShadowMapCount; isplit++)
     {
-        float fSplit = 1.0f;
-        if (i == 0)
-            fSplit = fFirstSplit;
-        else if (i == 1)
-            fSplit = fSecondSplit;
-        if (i == uiShadowMapCount - 1)
-            fSplit = kfrustum.m_fFar;
+        float fsplitdistance = 1.0f;
+        if (isplit == 0)
+            fsplitdistance = fFirstSplit;
+        else if (isplit == 1)
+            fsplitdistance = fSecondSplit;
+        if (isplit == uiShadowMapCount - 1)
+            fsplitdistance = kfrustum.m_fFar;
         const XMVECTOR kOrigin = xmm_3f800000000000000000000000000000;
-        fsplits[i] = fSplit;
+        fsplits[isplit] = fsplitdistance;
 
         XMMATRIX kortholighttransf;
         XMStoreFloat4x4A(reinterpret_cast<XMFLOAT4X4A*>(&kortholighttransf), XMMATRIX(kortholight.GetRow(0), kortholight.GetRow(1), kortholight.GetRow(2), g_XMIdentityR3));
@@ -907,7 +907,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         // Q14: Keep the lower left overlap vector for both the near and far corners.
         const XMVECTOR kLowerLeft = kfrustCornerOffsets[3];
         // Q14: Write the near corners in both arms so the frame pass sees each use before the stores merge.
-        if (i == 0)
+        if (isplit == 0)
         {
             kfrustCorners[0] = kfrustCorners[4];
             kfrustCorners[1] = kfrustCorners[5];
@@ -921,16 +921,16 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
             kfrustCorners[2] = kfrustCorners[6] - kfrustCornerOffsets[2] * 2.0f;
             kfrustCorners[3] = kfrustCorners[7] - NiPoint3A(kLowerLeft * 2.0f);
         }
-        kAxisVector = XMVectorReplicate(fSplit);
+        kAxisVector = XMVectorReplicate(fsplitdistance);
         // Q14: Use the vector operators for split distances and far corners to preserve the near plane address order.
-        const XMVECTOR kR = kAxisVector * R;
-        const XMVECTOR kU = kAxisVector * U;
-        const XMVECTOR kV = kAxisVector * V;
-        const XMVECTOR kL = XMVectorSubtract(XMVectorZero(), kR);
-        kfrustCorners[4] = kR + kU + kV + kfrustCornerOffsets[0];
-        kfrustCorners[5] = kL + kU + kV + kfrustCornerOffsets[1];
-        kfrustCorners[6] = kR - kU + kV + kfrustCornerOffsets[2];
-        kfrustCorners[7] = kL - kU + kV + kLowerLeft;
+        const XMVECTOR vRsd = kAxisVector * R;
+        const XMVECTOR vUsd = kAxisVector * U;
+        const XMVECTOR vVsd = kAxisVector * V;
+        const XMVECTOR kL = XMVectorSubtract(XMVectorZero(), vRsd);
+        kfrustCorners[4] = vRsd + vUsd + vVsd + kfrustCornerOffsets[0];
+        kfrustCorners[5] = kL + vUsd + vVsd + kfrustCornerOffsets[1];
+        kfrustCorners[6] = vRsd - vUsd + vVsd + kfrustCornerOffsets[2];
+        kfrustCorners[7] = kL - vUsd + vVsd + kLowerLeft;
 
         NiPoint3 kMin(FLT_MAX, FLT_MAX, FLT_MAX);
         NiPoint3 kMax(-FLT_MAX, -FLT_MAX, -FLT_MAX);
@@ -952,12 +952,12 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
             if (ktransformedCorners[j].z > kMax.z)
                 kMax.z = ktransformedCorners[j].z;
         }
-        splitbounds[i][0] = kMin;
-        splitbounds[i][1] = kMax;
+        splitbounds[isplit][0] = kMin;
+        splitbounds[isplit][1] = kMax;
     }
 
     // One camera and one shadow map region per cascade.
-    float fStart = kfrustum.m_fNear;
+    float fprevsplit = kfrustum.m_fNear;
     for (unsigned int i = 0; i < uiShadowMapCount; i++)
     {
         // Q14: Initialize the viewport in the loop so the zero store follows the entry guard.
@@ -975,7 +975,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         pCamera->UpdateWorldData(&kupdate);
 
         // Q14: Read the camera translation directly when computing the two clip planes.
-        lShadowMapData[i].kClipPlanes.m_akCullingPlanes[0] = NiPlane(V, NiPoint3A::Offset(apViewCamera->m_kWorld.m_Translate, V * fStart));
+        lShadowMapData[i].kClipPlanes.m_akCullingPlanes[0] = NiPlane(V, NiPoint3A::Offset(apViewCamera->m_kWorld.m_Translate, V * fprevsplit));
         lShadowMapData[i].kClipPlanes.m_akCullingPlanes[1] = NiPlane(-V, NiPoint3A::Offset(apViewCamera->m_kWorld.m_Translate, V * fEnd));
 
         lShadowMapData[i].kShadowMapRect.m_left = 0;
@@ -983,12 +983,12 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         lShadowMapData[i].kShadowMapRect.m_bottom = 0;
         lShadowMapData[i].kShadowMapRect.m_top = uiMapSize;
 
-        const float fMapFar = splitbounds[i][1].z + 150.0f;
+        const float fmaxz = splitbounds[i][1].z + 150.0f;
         // Q14: Reuse the top edge after setting the frustum. Read back the bottom edge first.
         // Q14: kbounds is our stack local. The PDB does not list it.
         float fTop = (splitbounds[i][1].y * 2.0f - 1.0f) * 10000.0f;
         NiFrustum knfrustum((splitbounds[i][0].x * 2.0f - 1.0f) * 10000.0f, (splitbounds[i][1].x * 2.0f - 1.0f) * 10000.0f,
-            fTop, (splitbounds[i][0].y * 2.0f - 1.0f) * 10000.0f, fMapNear, fMapFar, true);
+            fTop, (splitbounds[i][0].y * 2.0f - 1.0f) * 10000.0f, fMapNear, fmaxz, true);
         pCamera->SetViewFrustum(knfrustum);
         pCamera->SetTranslate(kshc);
         pCamera->SetRotate(kprojrot);
@@ -1070,7 +1070,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         // Q14: Fetch the rectangle after writing the width and reuse it for the height.
         NiRect<unsigned int>& kRect = lShadowMapData[i].kShadowMapRect;
         kRect.m_top = static_cast<unsigned short>(static_cast<unsigned int>(usSnappedHeight * fTexelsPerUnit)) + kRect.m_bottom;
-        NiFrustum knfustum(fLeft, fRight, fTop, fBottom, fMapNear, fMapFar, true);
+        NiFrustum knfustum(fLeft, fRight, fTop, fBottom, fMapNear, fmaxz, true);
         lShadowMapData[i].spCamera->SetViewFrustum(knfustum);
 
         kclampport.m_right = Min(lShadowMapData[i].kShadowMapRect.m_right / static_cast<float>(uiMapSize), 1.0f);
@@ -1095,7 +1095,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
             BSShaderAccumulator_SetDepthPassIndex(NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator), i);
         }
         NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator)->SetShadowSceneNode(GetShadowSceneNode(0));
-        fStart = fEnd - BSShadowLight_fSunShadowBlend * 2.0f;
+        fprevsplit = fEnd - BSShadowLight_fSunShadowBlend * 2.0f;
     }
 
     bClipSpacePlanesReady = false;

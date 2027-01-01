@@ -185,18 +185,18 @@ bool NiExtraData_RegisterStreamables(BSBoneLODExtraData* data, NiStream& stream)
 // Registers the base extra data, then each bone name, stopping at the first that fails.
 bool RegisterStreamables(BSBoneLODExtraData* data, NiStream& arStream)
 {
-    bool result = NiExtraData_RegisterStreamables(data, arStream);
-    if (result) {
+    bool retVal = NiExtraData_RegisterStreamables(data, arStream);
+    if (retVal) {
         BSBoneLODTuple* it = data->BoneLODA_iSize == 0 ? 0 : data->BoneLODA_pBuffer;
         BSBoneLODTuple* end = data->BoneLODA_iSize == 0 ? 0 : data->BoneLODA_pBuffer + data->BoneLODA_iSize;
         for (; it != end; ++it) {
-            result = arStream.RegisterFixedString(it->BoneName);
-            if (!result) {
+            retVal = arStream.RegisterFixedString(it->BoneName);
+            if (!retVal) {
                 break;
             }
         }
     }
-    return result;
+    return retVal;
 }
 }   // namespace ns_BSBoneLODExtraData_RegisterStreamables
 
@@ -227,11 +227,11 @@ extern "C" void NiStream_SaveFixedString(NiStream *stream, BSFixedString *string
 extern "C" void __fastcall BSBoneLODExtraData_SaveBinary(BSBoneLODExtraData *self, NiStream& arStream)
 {
     NiExtraData_SaveBinary(self, &arStream);
-    unsigned int boneLODCount = self->BoneLODA.size;
+    unsigned int uiboneLODCount = self->BoneLODA.size;
     NiBinaryStream *ostr = arStream.m_pkOstr;
-    ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &boneLODCount, 4u);
+    ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &uiboneLODCount, 4u);
 
-    for (unsigned int ui = 0; ui < boneLODCount; ++ui)
+    for (unsigned int ui = 0; ui < uiboneLODCount; ++ui)
     {
         ostr = arStream.m_pkOstr;
         BSFixedString *entry = (BSFixedString *)((char *)self->BoneLODA.data + (uint64_t)ui * 16);
@@ -363,9 +363,9 @@ template<class T, class Allocator>
 template<class P>
 // src: PC_PDB_2019 0x141cf9240
 void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T(aP0);
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T(aP0);
 }
 
 template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::ConstructItems<const BSBoneLODTuple&>(
@@ -831,9 +831,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 template<class T, class Allocator>
 // src: PC_PDB_2019 0x141cf97d0
 void BSTArray<T, Allocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
-    T* next = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) T;
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T;
 }
 
 template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned, unsigned);
@@ -844,7 +844,7 @@ namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_DestructItems {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct KeyedString_141cf9830 { void* key; BSFixedString BoneName; };
 struct BSTArray_BSBoneLODTuple { KeyedString_141cf9830* pBuffer; void DestroyRange(uint32_t index, uint32_t count); };
-void BSTArray_BSBoneLODTuple::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { KeyedString_141cf9830* p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~KeyedString_141cf9830(); }
+void BSTArray_BSBoneLODTuple::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { KeyedString_141cf9830* ploc = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) ploc[i].~KeyedString_141cf9830(); }
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141cf9870  bsmain/BSBoneLODExtraData.h:85
@@ -905,8 +905,8 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
     void* value2 = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned char result = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, value2, value, aiIndex, 0x10);
-    if (result != 0)
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, value2, value, aiIndex, 0x10);
+    if (bres != 0)
     {
         if (((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) << 4)) != 0)
         {
@@ -915,7 +915,7 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
             BSFixedString_ctor_2(&sub->m8, &aValue->BoneName, sub);
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert
 

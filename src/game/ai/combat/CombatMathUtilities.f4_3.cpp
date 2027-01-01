@@ -188,9 +188,9 @@ bool CheckIntersection<SweptShape<AABB>, Point>(const SweptShape<AABB>& arShape1
     // src: reasoned names for the simplex search states
     enum Result : unsigned char { Separated, Intersecting, Searching = 0xff };
     Result result = Searching;
-    unsigned iteration = 0;
+    unsigned uiiterations = 0;
     do {
-        if (iteration >= 20)
+        if (uiiterations >= 20)
             break;
 
         simplex.Push(SubtractPoint(SweptBoxSupport(arShape1, dir), arShape2));
@@ -199,7 +199,7 @@ bool CheckIntersection<SweptShape<AABB>, Point>(const SweptShape<AABB>& arShape1
         else if (UpdateSimplex(simplex, dir))
             result = Intersecting;
 
-        ++iteration;
+        ++uiiterations;
     } while (result == Searching);
     return result == Intersecting;
 }

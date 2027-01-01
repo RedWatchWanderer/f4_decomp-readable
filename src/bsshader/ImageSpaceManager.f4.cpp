@@ -351,11 +351,11 @@ ImageSpaceManager::CreatePartialScreenGeometry(float afWidthRatio,
   NiPoint2 texcoord[] = {NiPoint2(0, 0), NiPoint2(0, 1), NiPoint2(1, 1),
                          NiPoint2(1, 0)};
   unsigned short pindices[] = {0, 1, 2, 0, 2, 3};
-  BSTriShape *shape = BSGraphics_Utility_CreateTriShape(2, pindices, 4, pos, texcoord, 0, 0, 0, 0,
+  BSTriShape *pshape = BSGraphics_Utility_CreateTriShape(2, pindices, 4, pos, texcoord, 0, 0, 0, 0,
                                     0, 0, 0, 0, 0, 0, false);
-  NiObjectNET_SetName_2(shape,
+  NiObjectNET_SetName_2(pshape,
                 BSFixedString("Interface Effect Partial Screen Trishape"));
-  return shape;
+  return pshape;
 }
 }   // namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_float
 

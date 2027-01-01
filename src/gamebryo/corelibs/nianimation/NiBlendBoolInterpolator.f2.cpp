@@ -80,16 +80,16 @@ inline bool NiBlendBoolInterpolator::UpdateSingleValue(float time, NiObjectNET* 
 
 // src: PC_PDB_2019 0x141c315a0
 bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue) {
-    bool updated = false;
+    bool bReturnValue = false;
     if (m_ucInterpCount == 1) {
-        updated = UpdateSingleValue(fTime, pkInterpTarget, bValue);
+        bReturnValue = UpdateSingleValue(fTime, pkInterpTarget, bValue);
     } else if (m_ucInterpCount != 0) {
         ComputeNormalizedWeights();
-        updated = BlendValues(fTime, pkInterpTarget, bValue);
+        bReturnValue = BlendValues(fTime, pkInterpTarget, bValue);
     }
 
     m_fLastTime = fTime;
-    return updated;
+    return bReturnValue;
 }
 }   // namespace ns_NiBlendBoolInterpolator_Update_bool
 

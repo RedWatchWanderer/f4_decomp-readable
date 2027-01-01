@@ -176,8 +176,8 @@ void BGSLocation::InitItemImpl() {
   if (hWorldLocMarker != BSUntypedPointerHandle_21_5_hNull) {
     unsigned itempint = hWorldLocMarker;
     AddCompileIndex(itempint, file);
-    TESForm *form = GetFormByNumericID(itempint);
-    TESObjectREFR *ref = form ? form->AsReference() : 0;
+    TESForm *pform = GetFormByNumericID(itempint);
+    TESObjectREFR *ref = pform ? pform->AsReference() : 0;
     if (ref) {
       RefPointer hold(ref);
       unsigned handle;
@@ -188,8 +188,8 @@ void BGSLocation::InitItemImpl() {
   if (hHorseLocMarker != BSUntypedPointerHandle_21_5_hNull) {
     unsigned itempint = hHorseLocMarker;
     AddCompileIndex(itempint, file);
-    TESForm *form = GetFormByNumericID(itempint);
-    TESObjectREFR *ref = form ? form->AsReference() : 0;
+    TESForm *pform = GetFormByNumericID(itempint);
+    TESObjectREFR *ref = pform ? pform->AsReference() : 0;
     if (ref) {
       RefPointer hold(ref);
       unsigned handle;
@@ -219,9 +219,9 @@ void BGSLocation::InitItemImpl() {
     if (!SpecialRefsA[i].type || SpecialRefsA[i].type->HasFlag(5))
       bremove = true;
     else {
-      TESForm *form = GetFormByNumericID(SpecialRefsA[i].refID);
-      if (form) {
-        TESObjectREFR *pref = form->AsReference();
+      TESForm *pform = GetFormByNumericID(SpecialRefsA[i].refID);
+      if (pform) {
+        TESObjectREFR *pref = pform->AsReference();
         if (!pref || pref->HasFlag(5))
           bremove = true;
         else if (!pref->HasFlag(3) && pref->spExtraList->HasLocationRefType(0)) {
@@ -326,8 +326,8 @@ bool BGSLocation::LoadPersistentRefChunk(RefArray &aOutArray) {
     }
     TESFile *pfile = TESForm_GetFile(this, 0);
     if (pfile && (pfile = TESFile_GetThreadSafeFile(pfile, 65536)) && TESFile_FindForm(pfile, this)) {
-        for (CHUNK_ID chunk = TESFile_GetTESChunk(pfile); chunk; chunk = TESFile_GetTESChunk(pfile)) {
-            if (chunk == 'RPCL') {
+        for (CHUNK_ID chunkid = TESFile_GetTESChunk(pfile); chunkid; chunkid = TESFile_GetTESChunk(pfile)) {
+            if (chunkid == 'RPCL') {
                 unsigned count = pfile->m_actualChunkSize / sizeof(UnloadedRefData);
                 if (count) {
                     UnloadedRefData *records = static_cast<UnloadedRefData *>(ScrapHeap_Allocate(
@@ -1744,25 +1744,25 @@ void BGSLocation::AddLocationLink(const BGSLocation& arLoc1, const BGSLocation& 
 {
     unsigned int uiID1 = arLoc1.iFormID;
     unsigned int uiID2 = arLoc2.iFormID;
-    LocationLink link;
+    LocationLink locpair;
     if (uiID1 > uiID2) {
-        link.first = uiID1;
-        link.second = uiID2;
+        locpair.first = uiID1;
+        locpair.second = uiID2;
     } else {
-        link.first = uiID2;
-        link.second = uiID1;
+        locpair.first = uiID2;
+        locpair.second = uiID1;
     }
 
     LocationLinkArray* pcurrdata = 0;
-    bool bAdd = true;
+    bool badd = true;
     if (BGSLocation_LocLinkMap.GetAt(arKey.GetFormID(), pcurrdata) && pcurrdata) {
-        bAdd = pcurrdata->Find(link) == 0xffffffff;
+        badd = pcurrdata->Find(locpair) == 0xffffffff;
     } else {
         pcurrdata = new LocationLinkArray;
         BGSLocation_LocLinkMap.SetAt(arKey.GetFormID(), pcurrdata);
     }
-    if (bAdd)
-        pcurrdata->Add(link);
+    if (badd)
+        pcurrdata->Add(locpair);
     LocationLinked_QEventSource()->Notify(LocationLinked::Event(&arLoc1, &arLoc2, &arKey, true));
 }
 }   // namespace ns_BGSLocation_AddLocationLink
@@ -2723,13 +2723,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* entries, uint32_t auiHashValue, const uint32_t* aKey, const EnableParentData* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* cur = entry;
+            BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -2742,18 +2742,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSLocation_EnablePar
                 BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* freeEntry = BSTScatterTableKernel_GetNewEntry_EnableParentData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData), entry, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData), phead, sizeof(BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

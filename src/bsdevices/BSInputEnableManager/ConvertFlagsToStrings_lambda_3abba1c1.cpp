@@ -47,8 +47,8 @@ void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t auiFlags, bool abFlagsAreFor
     for (uint8_t uccurBit = 0; uccurBit < 32; ++uccurBit)
     {
         uint32_t uicurFlag = 1u << uccurBit;
-        uint8_t cond = abFlagsAreForceEnable ? (auiFlags & uicurFlag) != 0 : (auiFlags & uicurFlag) == 0;
-        if (cond)
+        uint8_t bconvertFlag = abFlagsAreForceEnable ? (auiFlags & uicurFlag) != 0 : (auiFlags & uicurFlag) == 0;
+        if (bconvertFlag)
         {
             BSFixedString_ctor(name);
 

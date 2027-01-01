@@ -549,17 +549,17 @@ public:
 bool CreateInstance(const GenerationParams &arParams, Instance &arInstance) {
   if (!arParams.usSubdivisions || arParams.usSubdivisions > 12)
     return false;
-  Instance::BranchArray &branches = arInstance.Branches;
-  if (branches.data) {
-    branches.Deallocate();
-    branches.size = 0;
+  Instance::BranchArray &rbranches = arInstance.Branches;
+  if (rbranches.data) {
+    rbranches.Deallocate();
+    rbranches.size = 0;
   }
-  BSProceduralGeometry_Lightning_CreateBranches(&branches, -1, arParams.usNumBranches,
+  BSProceduralGeometry_Lightning_CreateBranches(&rbranches, -1, arParams.usNumBranches,
                 arParams.usNumBranchesVar, arParams.usSubdivisions, 0);
-  unsigned short usnumVerts = 0, numTriangles = 0;
-  for (const Instance::BranchInfo &branch : branches) {
+  unsigned short usnumVerts = 0, usnumTris = 0;
+  for (const Instance::BranchInfo &branch : rbranches) {
     usnumVerts += branch.vertices();
-    numTriangles += branch.triangles();
+    usnumTris += branch.triangles();
   }
   TPtrAllocation<NiPoint3> vertAlloc = NiGeometryData_AllocateVertices_bool(usnumVerts, 4, false);
   TPtrAllocation<NiPoint2> textAlloc = NiGeometryData_AllocateTextures_bool(usnumVerts, 4, false);
@@ -580,8 +580,8 @@ bool CreateInstance(const GenerationParams &arParams, Instance &arInstance) {
     return false;
   }
   unsigned short *indices =
-      (unsigned short *)new TriangleIndex[3 * numTriangles];
-  arInstance.Resources.usNumTris = numTriangles;
+      (unsigned short *)new TriangleIndex[3 * usnumTris];
+  arInstance.Resources.usNumTris = usnumTris;
   arInstance.Resources.usNumVerts = usnumVerts;
   arInstance.Resources.Verts = vertAlloc;
   arInstance.Resources.TexCoords = textAlloc;
@@ -592,24 +592,24 @@ bool CreateInstance(const GenerationParams &arParams, Instance &arInstance) {
   const TPtrAllocation<NiPoint3> verts = arInstance.Resources.Verts;
   NiPoint3 *vertex = verts.data;
   unsigned short first = 0;
-  for (Instance::BranchInfo &branch : branches) {
+  for (Instance::BranchInfo &branch : rbranches) {
     branch.uiVertOffset = (unsigned short)(vertex - verts.data);
     unsigned short segments = 1 << branch.usSubdivisions;
     unsigned short triangles = branch.triangles(), vertices = branch.vertices();
-    for (unsigned short i = 0; i < segments; ++i) {
-      unsigned short v = first + 4 * i;
-      indices[12 * i + 0] = v;
-      indices[12 * i + 1] = v + 1;
-      indices[12 * i + 2] = v + 4;
-      indices[12 * i + 3] = v + 1;
-      indices[12 * i + 4] = v + 5;
-      indices[12 * i + 5] = v + 4;
-      indices[12 * i + 6] = v + 2;
-      indices[12 * i + 7] = v + 3;
-      indices[12 * i + 8] = v + 6;
-      indices[12 * i + 9] = v + 3;
-      indices[12 * i + 10] = v + 7;
-      indices[12 * i + 11] = v + 6;
+    for (unsigned short ussegIndex = 0; ussegIndex < segments; ++ussegIndex) {
+      unsigned short v = first + 4 * ussegIndex;
+      indices[12 * ussegIndex + 0] = v;
+      indices[12 * ussegIndex + 1] = v + 1;
+      indices[12 * ussegIndex + 2] = v + 4;
+      indices[12 * ussegIndex + 3] = v + 1;
+      indices[12 * ussegIndex + 4] = v + 5;
+      indices[12 * ussegIndex + 5] = v + 4;
+      indices[12 * ussegIndex + 6] = v + 2;
+      indices[12 * ussegIndex + 7] = v + 3;
+      indices[12 * ussegIndex + 8] = v + 6;
+      indices[12 * ussegIndex + 9] = v + 3;
+      indices[12 * ussegIndex + 10] = v + 7;
+      indices[12 * ussegIndex + 11] = v + 6;
     }
     vertex += vertices;
     indices += 3 * triangles;
@@ -730,7 +730,7 @@ void AddSegment(BSScrapArray<NiPoint3>& arVerts, BSScrapArray<NiPoint3>& arNorms
     NiPoint3 center = (arStartPos + arEndPos) * 0.5f;
     unsigned short usStartVert = arVerts.size;
     float fStep = TWOPI_BSProceduralGeometry / ausNumSlices;
-    float fHalfHeight = afHeight * 0.5f;
+    float fhalfHeightC = afHeight * 0.5f;
     unsigned short usPrevRing;
     if (arVerts.size == 0) {
         usPrevRing = 0;
@@ -738,7 +738,7 @@ void AddSegment(BSScrapArray<NiPoint3>& arVerts, BSScrapArray<NiPoint3>& arNorms
             float fAngle = i * fStep;
             float fX = sinf(fAngle) * afRadius;
             float fY = cosf(fAngle) * afRadius;
-            arVerts.Add(NiPoint3(fX, fY, fHalfHeight));
+            arVerts.Add(NiPoint3(fX, fY, fhalfHeightC));
         }
         arVerts.AddLast(arVerts[0]);
     } else {
@@ -750,11 +750,11 @@ void AddSegment(BSScrapArray<NiPoint3>& arVerts, BSScrapArray<NiPoint3>& arNorms
         float fAngle = i * fStep;
         float fX = sinf(fAngle) * afRadius;
         float fY = cosf(fAngle) * afRadius;
-        arVerts.Add(NiPoint3(fX, fY, -fHalfHeight));
+        arVerts.Add(NiPoint3(fX, fY, -fhalfHeightC));
         if (i == 0) {
             endVert.x = fX;
             endVert.y = fY;
-            endVert.z = -fHalfHeight;
+            endVert.z = -fhalfHeightC;
         }
     }
     arVerts.AddLast(endVert);
@@ -984,10 +984,10 @@ bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHea
         if (uiCapacity >= size || arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&arDestArray), uiCapacity, size, sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo)))
         {
             uint32_t uiIndex = 0;
-            const uint32_t uiDestSize = arDestArray.size;
+            const uint32_t originalSize = arDestArray.size;
             for (auto& rItem : *this)
             {
-                if (uiIndex < uiDestSize)
+                if (uiIndex < originalSize)
                     arDestArray[uiIndex++] = rItem;
                 else
                     arDestArray.Add(rItem);
@@ -1018,11 +1018,11 @@ uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const Bran
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BranchInfo*>(data)[index]) BranchInfo(aValue);
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BranchInfo*>(data)[iindex]) BranchInfo(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry
 

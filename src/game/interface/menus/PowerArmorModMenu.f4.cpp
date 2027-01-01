@@ -331,10 +331,10 @@ void PowerArmorModMenu::HighlightWeaponPart()
     }
     NiObject* model = pPreview->Get3D();
     if (model) {
-        NiNode* root = model->IsNode();
-        if (root) {
+        NiNode* pnode = model->IsNode();
+        if (pnode) {
             CollectModsFunctor functor = { &possibleObjectModsA };
-            root->ForEachChild(functor);
+            pnode->ForEachChild(functor);
         }
     }
     bHighlightDirty = true;
@@ -959,11 +959,11 @@ public:
 void PowerArmorModMenu::AddTemporaryItemsToPlayer()
 {
     TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer_2);
-    TESObjectREFR* pRef = spWorkbenchRef;
-    if (pRef)
+    TESObjectREFR* parmorRef = spWorkbenchRef;
+    if (parmorRef)
     {
         AddTemporaryArmorFunctor kAddArmor = {};
-        BGSInventoryList* pList = pRef->pInventoryList;
+        BGSInventoryList* pList = parmorRef->pInventoryList;
         if (pList)
         {
             BSAutoReadLock kLock(pList->rwLock);
@@ -975,7 +975,7 @@ void PowerArmorModMenu::AddTemporaryItemsToPlayer()
         }
         else
         {
-            TESContainer* pContainer = TESObjectREFR_HasContainer(pRef);
+            TESContainer* pContainer = TESObjectREFR_HasContainer(parmorRef);
             if (pContainer)
             {
                 ContainerObjectVisitor kVisitor = { BGSInventoryItem::GetScratchItem(), kAddArmor };
@@ -1139,12 +1139,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_ba7a0f48(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_ba7a0f48(pcontainer, &pair);
         }
     }
 }
@@ -1198,12 +1198,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e5813745(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_73d632c2(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_73d632c2(pcontainer, &pair);
         }
     }
 }

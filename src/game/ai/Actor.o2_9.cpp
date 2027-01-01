@@ -149,19 +149,19 @@ void Actor::WaitforPlayerAtJailMarker(TESObjectREFR *apPrisonMarker, bool abSetW
     DoorTeleportData *pteleport = apPrisonMarker->GetTeleport();
     BSPointerHandleSmartPointer<RefManager> spinsideprison(pteleport->hLinkedDoor);
     if (spinsideprison) {
-      DoorTeleportData *pinside = spinsideprison->GetTeleport();
-      if (pinside) {
-        TESObjectCELL *ptelcell = pinside->GetTeleportCell();
-        TESWorldSpace *ptelworld = pinside->GetTeleportWorldSpace();
-        const NiPoint3 &rRotation = pinside->GetTeleportRotation();
-        const NiPoint3 &rPosition = pinside->GetTeleportPosition();
+      DoorTeleportData *ptel = spinsideprison->GetTeleport();
+      if (ptel) {
+        TESObjectCELL *ptelcell = ptel->GetTeleportCell();
+        TESWorldSpace *ptelworld = ptel->GetTeleportWorldSpace();
+        const NiPoint3 &rRotation = ptel->GetTeleportRotation();
+        const NiPoint3 &rPosition = ptel->GetTeleportPosition();
         WarpTo(rPosition, rRotation.z, 0.0f, ptelcell, ptelworld, true, false, false);
-        TESPackage *ppackage = pCurrentProcess->CurrentPackage.pPackage;
-        if (ppackage) {
+        TESPackage *pPackage = pCurrentProcess->CurrentPackage.pPackage;
+        if (pPackage) {
           if (abSetWaiting)
-            ppackage->SetWaiting(true);
+            pPackage->SetWaiting(true);
           else
-            ppackage->SetWaiting(false);
+            pPackage->SetWaiting(false);
         }
       }
     }

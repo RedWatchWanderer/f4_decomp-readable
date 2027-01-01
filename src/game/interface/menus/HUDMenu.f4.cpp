@@ -2234,40 +2234,40 @@ void PowerArmorGeometry::UpdateAmmoCount()
 
         if (ammoEvent.QHasValue())
         {
-            unsigned int uiClip = (ammoEvent.QValue().ClipAmmo > 999)
+            unsigned int clipAmmo = (ammoEvent.QValue().ClipAmmo > 999)
                                       ? 999
                                       : ammoEvent.QValue().ClipAmmo;
 
             // Q14: scaled clip ones digit float, kept for the bytes (the PDB lists no such local)
-            const float fClipOnes = static_cast<float>(uiClip % 10) * 0.1f;
+            const float fClipOnes = static_cast<float>(clipAmmo % 10) * 0.1f;
             BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterOnes(), fClipOnes);
-            uiClip = (uiClip / 10) * 10;
+            clipAmmo = (clipAmmo / 10) * 10;
 
             // Q14: scaled clip tens digit float, kept for the bytes (the PDB lists no such local)
-            const float fClipTens = static_cast<float>(uiClip % 100) * 0.01f;
+            const float fClipTens = static_cast<float>(clipAmmo % 100) * 0.01f;
             BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterTens(), fClipTens);
-            uiClip = (uiClip / 100) * 100;
+            clipAmmo = (clipAmmo / 100) * 100;
 
             // Q14: scaled clip hundreds digit float, kept for the bytes (the PDB lists no such local)
-            const float fClipHunds = static_cast<float>(uiClip % 1000) * 0.001f;
+            const float fClipHunds = static_cast<float>(clipAmmo % 1000) * 0.001f;
             BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterHunds(), fClipHunds);
 
-            unsigned int uiReserve = (ammoEvent.QValue().ReserveAmmo > 999)
+            unsigned int reserveAmmo = (ammoEvent.QValue().ReserveAmmo > 999)
                                          ? 999
                                          : ammoEvent.QValue().ReserveAmmo;
 
             // Q14: scaled reserve ammo ones digit float, kept for the bytes (the PDB lists no such local)
-            const float fAmmoOnes = static_cast<float>(uiReserve % 10) * 0.1f;
+            const float fAmmoOnes = static_cast<float>(reserveAmmo % 10) * 0.1f;
             BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterOnes(), fAmmoOnes);
-            uiReserve = (uiReserve / 10) * 10;
+            reserveAmmo = (reserveAmmo / 10) * 10;
 
             // Q14: scaled reserve ammo tens digit float, kept for the bytes (the PDB lists no such local)
-            const float fAmmoTens = static_cast<float>(uiReserve % 100) * 0.01f;
+            const float fAmmoTens = static_cast<float>(reserveAmmo % 100) * 0.01f;
             BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterTens(), fAmmoTens);
-            uiReserve = (uiReserve / 100) * 100;
+            reserveAmmo = (reserveAmmo / 100) * 100;
 
             // Q14: scaled reserve ammo hundreds digit float, kept for the bytes (the PDB lists no such local)
-            const float fAmmoHunds = static_cast<float>(uiReserve % 1000) * 0.001f;
+            const float fAmmoHunds = static_cast<float>(reserveAmmo % 1000) * 0.001f;
             BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterHunds(), fAmmoHunds);
         }
         else
@@ -2806,8 +2806,8 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
 {
     if (*(void**)(event + 0x18) == HUDCRC32_HDT_SHOW_LOCATION) {
         uint8_t* text = event + 0x28;
-        BSFixedString name(BSFixedStringCS_QString(text));
-        bool matched = *(void* *)&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == name.data;
+        BSFixedString locationText(BSFixedStringCS_QString(text));
+        bool matched = *(void* *)&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == locationText.data;
         if (!matched) {
             BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* set = (BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8*)(self + 0x110);
             BSTObjectArena_Page* chunk = set->pHead;
@@ -2821,7 +2821,7 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
                     if (notFound != 1) {
                         break;
                     }
-                    matched = cur->name == name.data;
+                    matched = cur->name == locationText.data;
                     notFound = matched ? 0 : 1;
                     ++cur;
                     if (cur >= end) {
@@ -2835,7 +2835,7 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
             }
             if (!matched) {
                 AddRecord added;
-                BSFixedString* result = ThrottleMessageData_ctor_uint(&added, &name, uLocationTextThrottleTimeMS_uValue_str);
+                BSFixedString* result = ThrottleMessageData_ctor_uint(&added, &locationText, uLocationTextThrottleTimeMS_uValue_str);
                 BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add(set, result);
                 ((BSFixedString*)&added)->~BSFixedString();
                 FlashLocationText_ShowLocationText(self, BSFixedStringCS_QString(text));

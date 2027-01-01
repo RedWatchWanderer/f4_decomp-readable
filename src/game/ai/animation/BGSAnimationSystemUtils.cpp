@@ -290,15 +290,15 @@ void LoadActiveDynamicIdlesForActor(Actor &arActor,
   unsigned uinumIdleToLoad = 0;
   apLoadGameBuffer->LoadDataEndian(&uinumIdleToLoad, 4, 4);
   FilenameArena filenameToLoadA;
-  unsigned i = 0;
-  if (i >= uinumIdleToLoad)
+  unsigned ui = 0;
+  if (ui >= uinumIdleToLoad)
     return;
   do {
     BSFixedString filename;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, filename);
     if (filenameToLoadA.FindIndex(filename) == ~0u)
       filenameToLoadA.push_back(filename);
-  } while (++i < uinumIdleToLoad);
+  } while (++ui < uinumIdleToLoad);
   if (uinumIdleToLoad)
     arActor.spExtraList->SetSavedDynamicIdles(projectName, filenameToLoadA);
 }
@@ -754,14 +754,14 @@ bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Actor* arActorC, v
     ctx.result = false;
     arTargetA = &ctx;
     BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(arAnimationGraphManager, &arTargetA);
-    bool ok = ctx.result;
-    if (ok) {
+    bool breturnVal = ctx.result;
+    if (breturnVal) {
         if (apIdleManagerRootsA)
             BSTObjectArena_CopyTo_BSTTuple(&queue, apIdleManagerRootsA);
         else if (arActorC->pCurrentProcess)
             BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(&queue, arActorC->pCurrentProcess);
     }
-    return ok;
+    return breturnVal;
 }
 }   // namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace
 
@@ -843,13 +843,13 @@ struct TESObjectREFR {
 
 extern "C" bool BGSAnimationSystemUtils_IsIdleLoading(TESObjectREFR* arActorC, void* arDynamicAnimationFilenameC)
 {
-    bool result = false;
+    bool bretVal = false;
     void* spmanager = nullptr;
     if (BSFixedString_QLength(arDynamicAnimationFilenameC)) {
         void* vtbl = arActorC->vtable48;
         typedef bool (*Func)(void*, void**);
         if (reinterpret_cast<Func>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x20))(reinterpret_cast<uint8_t*>(arActorC) + 0x48, &spmanager)) {
-            result = AnimationFileManagerSingleton_IsLoading(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton, arDynamicAnimationFilenameC, &spmanager);
+            bretVal = AnimationFileManagerSingleton_IsLoading(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton, arDynamicAnimationFilenameC, &spmanager);
         }
     }
     RefCounted* rc = static_cast<RefCounted*>(spmanager);
@@ -858,7 +858,7 @@ extern "C" bool BGSAnimationSystemUtils_IsIdleLoading(TESObjectREFR* arActorC, v
             delete reinterpret_cast<BSAnimationGraphManager*>(rc);
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_BGSAnimationSystemUtils_IsIdleLoading
 
@@ -880,13 +880,13 @@ struct TESObjectREFR {
 
 extern "C" bool BGSAnimationSystemUtils_CancelLoadingIdle(TESObjectREFR* arActorC, void* arDynamicAnimationFilenameC)
 {
-    bool result = false;
+    bool bretVal = false;
     void* spmanager = nullptr;
     if (BSFixedString_QLength(arDynamicAnimationFilenameC)) {
         void* vtbl = arActorC->vtable48;
         typedef bool (*Func)(void*, void**);
         if (reinterpret_cast<Func>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x20))(reinterpret_cast<uint8_t*>(arActorC) + 0x48, &spmanager)) {
-            result = AnimationFileManagerSingleton_CancelIdle(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton, arDynamicAnimationFilenameC, &spmanager);
+            bretVal = AnimationFileManagerSingleton_CancelIdle(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton, arDynamicAnimationFilenameC, &spmanager);
         }
     }
     RefCounted* rc = static_cast<RefCounted*>(spmanager);
@@ -895,7 +895,7 @@ extern "C" bool BGSAnimationSystemUtils_CancelLoadingIdle(TESObjectREFR* arActor
             delete reinterpret_cast<BSAnimationGraphManager*>(rc);
         }
     }
-    return result;
+    return bretVal;
 }
 }   // namespace ns_BGSAnimationSystemUtils_CancelLoadingIdle
 
@@ -1729,14 +1729,14 @@ bool GetAnimationEventForAction(void* apRef, int32_t* indexPtr, void* arEvent)
     actionData.uiSequenceIndex = 0;
     actionData.uiFlags = 0;
 
-    bool result = ActionInterpreter_InterpretAction(&actionData);
+    bool breturnVal = ActionInterpreter_InterpretAction(&actionData);
     BSFixedString_operator_assign(arEvent, &actionData.unk28);
 
     actionData.vtable = BGSActionData_vftable;
     BSFixedString_dtor(&actionData.TargetAnimEvent);
     BSFixedString_dtor(&actionData.unk28);
     ActionInput_dtor(&actionData);
-    return result;
+    return breturnVal;
 }
 }   // namespace ns_GetAnimationEventForAction
 
@@ -2788,9 +2788,9 @@ struct SearchValue
 
 int Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool(SearchObject* object, SearchValue* target, uint32_t startIndex)
 {
-    uint32_t count = object->count;
+    uint32_t isize = object->count;
     int result = -1;
-    for (; startIndex < count; ++startIndex)
+    for (; startIndex < isize; ++startIndex)
     {
         if (result != -1)
             break;
@@ -2860,16 +2860,16 @@ uint32_t target(BSTObjectArena* it, Ctx* aFunctor) {
     BSTObjectArena_Page* pcurr = it->pHead;
     uint32_t uinumObj = it->Size;
     Elem18* pobj = it->pCurrHeadPos;
-    Elem18* end = (Elem18*)((char*)pcurr + 0x300);
+    Elem18* pend = (Elem18*)((char*)pcurr + 0x300);
     while (uinumObj) {
         --uinumObj;
         AIProcess_AddSubGraphIdleManagerRoot(aFunctor->arMiddleHighProcess, pobj, pobj->flag08, &pobj->val10);
         ++pobj;
-        if (pobj >= end) {
+        if (pobj >= pend) {
             pcurr = pcurr->pNext;
             if (pcurr) {
                 pobj = pcurr->cBuffer;
-                end = (Elem18*)((char*)pcurr + 0x300);
+                pend = (Elem18*)((char*)pcurr + 0x300);
             }
         }
     }
@@ -2925,12 +2925,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(BSAnimationGra
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = SubgraphDataLoadingFunctor_operator_call(*arFunctorC, *slot);
@@ -2988,12 +2988,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray(BSAnimationGrap
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = SubgraphDataLoadingFunctor_BSTSmallArray_SubgraphHandle_2_operator_call(*arFunctorC, *slot);
@@ -3051,12 +3051,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(BSA
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = SubBehaviorLoadingFunctor_operator_call(*arFunctorC, *slot);
@@ -3177,12 +3177,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92(BSAnimationGr
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92 save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92 guard(&owner->slUpdateLock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
+    for (uint32_t uigraph = 0; uigraph < owner->spGraphA_iSize; ++uigraph)
     {
         if (result != 1)
             break;
         void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
-        void** slot = &data[i];
+        void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             result = BGSAnimationSystemUtils_lambda_c2acaa92_operator_call(*arFunctorC, *slot);
@@ -3317,21 +3317,21 @@ struct BSTScatterTableBase
 // Destroys every used slot (after handing it to the visitor) and optionally releases the slot storage.
 void BSTScatterTableBase_KillTable_BSResponse(BSTScatterTableBase* table, HashEntryVisitor aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->pTable;
-    if (entry) {
+    BSTScatterTableEntry* pentry = table->pTable;
+    if (pentry) {
         uint32_t uisize = table->uiSize;
         while (uisize) {
             --uisize;
-            if (entry->pNext) {
-                aFunctor(entry, &entry->Value);
-                RefCountedObject* object = entry->Value.pPtr;
-                entry->pNext = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                RefCountedObject* object = pentry->Value.pPtr;
+                pentry->pNext = 0;
                 if (object && _InterlockedDecrement(&object->refCount) == 0) {
                     delete object;
                 }
-                entry->Key.~BSFixedString();
+                pentry->Key.~BSFixedString();
             }
-            ++entry;
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -5069,7 +5069,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
     while (pHead != NULL) { PopFront(abFreeMemory); }
     pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
     if (abFreeMemory) {
-        while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
+        while (pAvail != NULL) { Page* pnext = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = pnext; }
     }
 }
 }   // namespace ns_BSTObjectArena_Clear_BSTTuple_BSFixedString_SubgraphIdentifier
@@ -5103,7 +5103,7 @@ void BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32::Clear(bool 
     while (pHead != NULL) { PopFront(abFreeMemory); }
     pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
     if (abFreeMemory) {
-        while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
+        while (pAvail != NULL) { Page* pnext = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = pnext; }
     }
 }
 }   // namespace ns_BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32_Clear
@@ -5170,9 +5170,9 @@ void BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectAr
     list->ppTail = &list->pHead;
     if (abFreeMemory) {
         while (list->pAvail != 0) {
-            BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page* next = list->pAvail->pNext;
+            BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = next;
+            list->pAvail = pnext;
         }
     }
 }
@@ -6818,10 +6818,10 @@ void* BSTObjectArena_Reserve_BSFixedString_bool_SubgraphIdentifier_BSTObjectAren
             pool->pCurrHeadPos = reinterpret_cast<char*>(blk);
         }
     }
-    void* res = pool->pCurrAddPos;
+    void* presult = pool->pCurrAddPos;
     ++(pool->Size);
-    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(res) + 24);
-    return res;
+    pool->pCurrAddPos = reinterpret_cast<char*>(static_cast<uint8_t*>(presult) + 24);
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc
 
@@ -6862,10 +6862,10 @@ void* BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier(BSTO
             q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->pCurrAddPos;
+    void* presult = q->pCurrAddPos;
     q->Size++;
     q->pCurrAddPos += 0x18;
-    return slot;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier
 
@@ -6924,7 +6924,7 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems(BSTArray_
 
 bool BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->Data()) {
             uint32_t count = array->iSize;
@@ -6942,15 +6942,15 @@ bool BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(BSTArray_BSFixe
     } else {
         uint32_t size = array->iSize;
         if (aiNewSize == size) {
-            ok = true;
+            bres = true;
         } else {
             uint32_t capacity = array->capacity & 0x7fffffff;
             if (aiNewSize > capacity) {
                 if (capacity == 0)
-                    ok = BSTSmallArrayHeapAllocatorCore_Allocate(array, aiNewSize, 8, 8);
+                    bres = BSTSmallArrayHeapAllocatorCore_Allocate(array, aiNewSize, 8, 8);
                 else
-                    ok = BSTSmallArrayHeapAllocatorCore_Reallocate(array, aiNewSize, size, 0, 0, 8, 8);
-                if (ok)
+                    bres = BSTSmallArrayHeapAllocatorCore_Reallocate(array, aiNewSize, size, 0, 0, 8, 8);
+                if (bres)
                     BSTArray_ConstructDefaultItems_BSFixedString_8(array, array->iSize, aiNewSize - array->iSize);
             } else if (aiNewSize < size) {
                 BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems(array, aiNewSize, size - aiNewSize);
@@ -6959,9 +6959,9 @@ bool BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(BSTArray_BSFixe
             }
         }
     }
-    if (ok)
+    if (bres)
         array->iSize = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize
 

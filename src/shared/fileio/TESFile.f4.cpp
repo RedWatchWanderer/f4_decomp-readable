@@ -567,12 +567,12 @@ bool TESFile::CloseTES(bool abForceClose) {
         strcpy_s(szFilename, m_Path);
         strcat_s(szFilename, m_Filename);
         strcpy_s(szTempname, m_Path);
-        char* extension = strchr(m_Filename, '.');
-        if (extension) {
-            *extension = 0;
+        char* pExt = strchr(m_Filename, '.');
+        if (pExt) {
+            *pExt = 0;
             strcat_s(szTempname, m_Filename);
             strcat_s(szTempname, ".tes");
-            *extension = '.';
+            *pExt = '.';
         } else {
             strcat_s(szTempname, m_Filename);
             strcat_s(szTempname, ".tes");
@@ -1206,33 +1206,33 @@ void TESFile::RemoveMaster(unsigned int aiIndex) {
     if (!aiIndex)
         return;
 
-    BSSimpleList<char*>* pMaster = &listMasters;
-    BSSimpleList<_ULARGE_INTEGER*>* pData = &listMastersData;
-    BSSimpleList<char*>* pPrevMaster = 0;
-    BSSimpleList<_ULARGE_INTEGER*>* pPrevData = 0;
+    BSSimpleList<char*>* pnamelist = &listMasters;
+    BSSimpleList<_ULARGE_INTEGER*>* pdatalist = &listMastersData;
+    BSSimpleList<char*>* plastnamelist = 0;
+    BSSimpleList<_ULARGE_INTEGER*>* plastdatalist = 0;
     --aiIndex;
 
-    while (pMaster && !ListIsEmpty(pMaster)) {
+    while (pnamelist && !ListIsEmpty(pnamelist)) {
         if (!aiIndex) {
-            _ULARGE_INTEGER* pDataItem = pData->m_item;
-            char* pMasterItem = pMaster->m_item;
-            if (pPrevMaster) {
-                ListRemove(pPrevMaster, pMasterItem);
-                ListRemove(pPrevData, pDataItem);
+            _ULARGE_INTEGER* plargeint = pdatalist->m_item;
+            char* pname = pnamelist->m_item;
+            if (plastnamelist) {
+                ListRemove(plastnamelist, pname);
+                ListRemove(plastdatalist, plargeint);
             } else {
-                ListRemoveHead(pMaster);
-                ListRemoveHead(pData);
+                ListRemoveHead(pnamelist);
+                ListRemoveHead(pdatalist);
             }
-            MemoryManager::Instance().Deallocate(pMasterItem, false);
-            MemoryManager::Instance().Deallocate(pDataItem, false);
+            MemoryManager::Instance().Deallocate(pname, false);
+            MemoryManager::Instance().Deallocate(plargeint, false);
             --iMasterCount;
             return;
         }
         --aiIndex;
-        pPrevData = pData;
-        pData = pData->m_pkNext;
-        pPrevMaster = pMaster;
-        pMaster = pMaster->m_pkNext;
+        plastdatalist = pdatalist;
+        pdatalist = pdatalist->m_pkNext;
+        plastnamelist = pnamelist;
+        pnamelist = pnamelist->m_pkNext;
     }
 }
 }   // namespace ns_TESFile_RemoveMaster
@@ -1286,9 +1286,9 @@ bool TESFile::GetChunkString(BSFixedString& arOutString)
 	uint32_t size = m_actualChunkSize;
 	if (size) {
 		MemoryManager::AutoScrapBuffer temp(size, 8);
-		void* data = temp.data;
-		GetChunkData(data, m_actualChunkSize);
-		arOutString = static_cast<const char*>(data);
+		void* pstring = temp.data;
+		GetChunkData(pstring, m_actualChunkSize);
+		arOutString = static_cast<const char*>(pstring);
 	}
 	return true;
 }
@@ -1427,11 +1427,11 @@ void TESFile::DecompressCurrentForm()
     if (m_currentform.length && m_currentform.form != formEnumString_2_iFormString &&
         (m_currentform.flags & 0x40000) && TESForm_GetFormTypeFromFormString(m_currentform.form)) {
         MemoryManager::AutoScrapBuffer buffer(m_currentform.length + 1, 8);
-        char *data = buffer.pPtr;
-        if (data && m_pFile->Read(data, m_currentform.length) == m_currentform.length) {
-            unsigned ioriginalsize = *reinterpret_cast<unsigned *>(data);
-            char *compressed = data + 4;
-            data[m_currentform.length] = 0;
+        char *pbuffer = buffer.pPtr;
+        if (pbuffer && m_pFile->Read(pbuffer, m_currentform.length) == m_currentform.length) {
+            unsigned ioriginalsize = *reinterpret_cast<unsigned *>(pbuffer);
+            char *compressed = pbuffer + 4;
+            pbuffer[m_currentform.length] = 0;
             if (pReservedDecompressionBuffer) {
                 if (ioriginalsize > iReservedDecompressionBufferSize) {
                     pReservedDecompressionBuffer = ourRealloc(pReservedDecompressionBuffer, ioriginalsize);
@@ -2653,18 +2653,18 @@ void TESFile::RemoveFromOwnedIDMap() {
             TESFile_pOwnedTempIDMap = NULL;
         } else {
             NiTPrimitiveArray<unsigned int> ownedIDs(100, 100);
-            uint32_t uiCount = 0;
-            NiTMapIterator pPos = TESFile_pOwnedTempIDMap->GetFirstPos();
-            while (pPos) {
-                unsigned int uiKey;
-                TESFile* pFile;
-                TESFile_pOwnedTempIDMap->GetNext(pPos, uiKey, pFile);
-                if (pFile == this) {
-                    ownedIDs.SetAtGrow(uiCount++, uiKey);
+            uint32_t iindex = 0;
+            NiTMapIterator iter = TESFile_pOwnedTempIDMap->GetFirstPos();
+            while (iter) {
+                unsigned int iid;
+                TESFile* pfile;
+                TESFile_pOwnedTempIDMap->GetNext(iter, iid, pfile);
+                if (pfile == this) {
+                    ownedIDs.SetAtGrow(iindex++, iid);
                 }
             }
 
-            for (uint32_t i = 0; i < uiCount; ++i) {
+            for (uint32_t i = 0; i < iindex; ++i) {
                 TESFile_pOwnedTempIDMap->RemoveAt(ownedIDs.GetAt(i));
             }
         }

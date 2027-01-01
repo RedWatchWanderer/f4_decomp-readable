@@ -393,7 +393,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
         || BSSoundHandle_IsValid(&GetGreetSound()) || Get570() || (pPlayer->ucFlagsDFD & 0x10)) {
         return;
     }
-    const int iDetectionLevel = apActor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_VERY_HIGH);
+    const int idetection = apActor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_VERY_HIGH);
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     if (!bnoGreeting && !GetGreetTopic()) {
@@ -405,10 +405,10 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
     } else {
         fGreetDistance = fAIMinGreetingDistance.Float();
     }
-    const bool bInGreetRange = pPlayer->GetDistanceSqFromReference(apActor, false, false, true) <= fGreetDistance * fGreetDistance;
+    const bool bingreetingrange = pPlayer->GetDistanceSqFromReference(apActor, false, false, true) <= fGreetDistance * fGreetDistance;
     const float fChatterDistance = fAIIdleChatterDistance.Float();
-    const bool bInChatterRange = pPlayer->GetDistanceSqFromReference(apActor, false, false, true) <= fChatterDistance * fChatterDistance;
-    if (!bnoGreeting && bInGreetRange && !pPlayer->IsInvisible() && iDetectionLevel > 0
+    const bool binidlechatterrange = pPlayer->GetDistanceSqFromReference(apActor, false, false, true) <= fChatterDistance * fChatterDistance;
+    if (!bnoGreeting && bingreetingrange && !pPlayer->IsInvisible() && idetection > 0
         && apActor->Request360LOS(pPlayer, DETECTION_PRIORITY_VERY_HIGH) && apActor->kState.DoGetSitSleepState() != 7
         && !pPlayer->TestActorFlag(12) && (sptarget != pPlayer || apActor->IsRunningRunOnce()) && CanSetActionHeadTrackTarget()) {
         if (!apActor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIOR_GREETING) && sptarget != pPlayer && !(GetGreetTimer() > 0.0f)
@@ -419,7 +419,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
             }
         }
     } else {
-        if (!bnoIdleChatter && !bwaitingtoidlechatter && !(pPlayer->ucFlagsE02 & 1) && bInChatterRange && !Main_iSceneIsComplex
+        if (!bnoIdleChatter && !bwaitingtoidlechatter && !(pPlayer->ucFlagsE02 & 1) && binidlechatterrange && !Main_iSceneIsComplex
             && !apActor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIOR_IDLE_CHATTER) && pHigh->fIdleChatterTimer <= 0.0f
             && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !apActor->IsAlarmed() && (!pPackage || pPackage->PackData_cPackType == 0x12)) {
             ProcessLists::GetSingleton()->InsertIdleChatterActorList(apActor->GetActorHandle());
@@ -1609,34 +1609,34 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
 
         if (apActor == spstartedconversation.getPtr())
         {
-            float fDialogueDistance;
+            float fradius;
             if (pCurrent->GetPackageTarget())
             {
-                fDialogueDistance = static_cast<float>(pCurrent->GetPackageTarget()->GetTargValue());
-                if (!(fDialogueDistance > 0.0f))
-                    fDialogueDistance = fAIDialogueDistance.uValue.f;
+                fradius = static_cast<float>(pCurrent->GetPackageTarget()->GetTargValue());
+                if (!(fradius > 0.0f))
+                    fradius = fAIDialogueDistance.uValue.f;
             }
             else
-                fDialogueDistance = fAIDialogueDistance.uValue.f;
+                fradius = fAIDialogueDistance.uValue.f;
             // Q14: the talker's height read before the actor's, kept for the bytes (the PDB lists no such local; inline, or with the operands swapped, the target DIFFERS)
             float fTalkerZ = sptargettalker->GetLocationOnActor().z;
             if (fabsf(apActor->GetLocationOnActor().z - fTalkerZ) > 20.0f)
-                fDialogueDistance += 20.0f;
+                fradius += 20.0f;
 
-            bool bTooFar;
+            bool bpath;
             if (apActor->IsPathing() && !apActor->DidPathingFail())
             {
                 NiPoint3 delta = NiPoint3_INFINITY_POINT3;
                 apActor->GetCurrentPathfindingGoal(delta);
                 delta -= sptargettalker->data.Location;
-                bTooFar = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z > 10000.0f;
+                bpath = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z > 10000.0f;
             }
             else
             {
-                bTooFar = apActor->GetDistanceSqFromReference(sptargettalker, false, false, true) > fDialogueDistance * fDialogueDistance;
+                bpath = apActor->GetDistanceSqFromReference(sptargettalker, false, false, true) > fradius * fradius;
             }
 
-            if (bTooFar)
+            if (bpath)
             {
                 if (apActor->GetSitSleepState() != SIT_SLEEP_NORMAL)
                 {
@@ -1646,13 +1646,13 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
                 {
                     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest(new PathingRequest);
                     BSPathingLocation targetLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(sptargettalker);
-                    apActor->BuildRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(spRequest), targetLoc, fDialogueDistance, 0, false);
+                    apActor->BuildRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(spRequest), targetLoc, fradius, 0, false);
                     spRequest->Goal.SetRadiusType(BSPathingGoal::GOAL_RADIUS_HARD);
                     spRequest->SetActorAvoidanceParametersIgnoreOneActor(sptargettalker->iFormID);
                     apActor->SetPathfindingGoal(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(spRequest));
                 }
             }
-            else if (apActor->GetDistanceSqFromReference(sptargettalker, false, false, true) < fDialogueDistance * fDialogueDistance)
+            else if (apActor->GetDistanceSqFromReference(sptargettalker, false, false, true) < fradius * fradius)
             {
                 if (sptargettalker.getPtr())
                 {
@@ -1890,16 +1890,16 @@ inline ActorHandle GetDialogueHandle(Actor *player) {
 }
 // src: PC_PDB_2019 0x140e5e190
 void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
-  TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
+  TESPackage *pPack = AIProcess_GetPackageThatIsRunning_2(this);
   if (Actor_IsInSittingSleepingState(apActor, true))
     apActor->GetUp();
   NiPointer<TESObjectREFR> sptarget;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(hTarget,
                                                                   sptarget);
-  Actor *target = 0;
+  Actor *pactor = 0;
   if (sptarget.m_pObject) {
-    target = sptarget.m_pObject->cFormType == 0x41
+    pactor = sptarget.m_pObject->cFormType == 0x41
                  ? static_cast<Actor *>(sptarget.m_pObject)
                  : 0;
   } else {
@@ -1908,24 +1908,24 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
                                     HandleManager>::GetSmartPointer(hTarget,
                                                                     sptarget);
   }
-  if (!target)
-    target = pPlayer_2;
+  if (!pactor)
+    pactor = pPlayer_2;
   if (pHigh->fTakeBackTimer == -1.0f)
     pHigh->fTakeBackTimer = fTakeBackTimerSetting_uValue_str;
   else
     pHigh->fTakeBackTimer -= appTimer_fDelta;
   if (pHigh->fTakeBackTimer <= 0) {
-    for (CrimeList *list = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
-         list && list->m_item; list = list->m_pkNext) {
-      Crime *crime = list->m_item;
-      if (crime->ecrime <= PackageNS::CRIME_TYPE_PICKPOCKET) {
-        crime->AddtoActorKnowList(apActor->GetActorHandle());
-        crime->bProcessed = true;
-        Actor_StartCombat(apActor, target, 0);
+    for (CrimeList *plist = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
+         plist && plist->m_item; plist = plist->m_pkNext) {
+      Crime *pcrime = plist->m_item;
+      if (pcrime->ecrime <= PackageNS::CRIME_TYPE_PICKPOCKET) {
+        pcrime->AddtoActorKnowList(apActor->GetActorHandle());
+        pcrime->bProcessed = true;
+        Actor_StartCombat(apActor, pactor, 0);
         break;
       }
     }
-  } else if (package && !package->InLocation(apActor)) {
+  } else if (pPack && !pPack->InLocation(apActor)) {
     if (pHigh->fDistanceSqFromPlayer > 250000.0f)
       AIProcess_ProcessTravel(this, apActor, false, false, 0x81, false);
     else
@@ -1945,22 +1945,22 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
                     pPlayer_2);
       CrimeList *list = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
       while (list && list->m_item) {
-        Crime *crime = list->m_item;
-        if (crime->ecrime <= PackageNS::CRIME_TYPE_PICKPOCKET) {
-          TESObjectREFR *container =
+        Crime *pcrime = list->m_item;
+        if (pcrime->ecrime <= PackageNS::CRIME_TYPE_PICKPOCKET) {
+          TESObjectREFR *pcont =
               apActor->pVendorFaction
                   ? apActor->pVendorFaction->pMerchantContainer
                   : apActor;
-          if (!container)
-            container = apActor;
-          TESObjectREFR_RemoveStolenItems(target, container);
+          if (!pcont)
+            pcont = apActor;
+          TESObjectREFR_RemoveStolenItems(pactor, pcont);
           if (pHigh)
             pHigh->fGreetingTimer = fAIForceGreetingTimer_uValue_str;
           if (list->m_pkNext || list->m_item) {
             CrimeList *current = list;
             CrimeList *previous = current;
             while (current) {
-              if (current->m_item == crime) {
+              if (current->m_item == pcrime) {
                 if (current == list) {
                   if (list->m_pkNext) {
                     CrimeList *next = list->m_pkNext;
@@ -1986,8 +1986,8 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
               current = current->m_pkNext;
             }
           }
-          ProcessLists_RemoveCrimeGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, crime);
-          delete crime;
+          ProcessLists_RemoveCrimeGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pcrime);
+          delete pcrime;
           list = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
         } else
           list = list->m_pkNext;
@@ -1997,7 +1997,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
   } else {
     TESPackage *ppack = ExtraDataList_GetPackageExtra(apActor->spExtraList);
     if (ppack && ppack->PackData_cPackType == 4) {
-      SetTarget(apActor, target->GetHandle());
+      SetTarget(apActor, pactor->GetHandle());
       AIProcess_ProcessFollow(this, apActor, false, -1, false);
     } else
       AIProcess_AddToProcedureIndexRunning(this, apActor, 1);

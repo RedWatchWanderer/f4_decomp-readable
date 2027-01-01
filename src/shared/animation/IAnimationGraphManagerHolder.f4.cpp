@@ -461,10 +461,10 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAndReinitiali
         BSAnimationGraphManager_ForEachAnimationGraph_lambda_181c3e48(target->pPtr, &self);
         IAnimationGraphManagerHolder_InitializeGraphManager(this, target);
     }
-    bool result = Check(target);
-    if (result && target->pPtr != spoldManager.pPtr)
+    bool bretVal = Check(target);
+    if (bretVal && target->pPtr != spoldManager.pPtr)
         Apply(target, &spoldManager);
-    return result;
+    return bretVal;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_SetAndReinitializeGraphManager
 
@@ -526,13 +526,13 @@ protected:
 bool IAnimationGraphManagerHolder::NotifyAnimationGraphImpl(const BSFixedString& arEventName)
 {
     ManagerPtr spanimGraphMgr;
-    bool processed = GetAnimationGraphManager(spanimGraphMgr);
+    bool breturnVal = GetAnimationGraphManager(spanimGraphMgr);
     if (spanimGraphMgr) {
-        processed = spanimGraphMgr->ProcessGraphEvent(arEventName) != 0;
-        if (processed)
+        breturnVal = spanimGraphMgr->ProcessGraphEvent(arEventName) != 0;
+        if (breturnVal)
             EventSuccessfullyProcessed();
     }
-    return processed;
+    return breturnVal;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_NotifyAnimationGraphImpl
 
@@ -1054,10 +1054,10 @@ namespace BShkbHkxDB {
 
 void IAnimationGraphManagerLoadingTask_DoRequestHandles(BShkbHkxDB::QueuedHandles* self) {
     bool done = false;
-    for (uint32_t i = 0; i < 2 && !done; ++i) {
-        if (self->slots[i].GetLength() != 0) {
+    for (uint32_t ui = 0; ui < 2 && !done; ++ui) {
+        if (self->slots[ui].GetLength() != 0) {
             BSFixedString fixedStringProject;
-            const char* name = self->slots[i].name;
+            const char* name = self->slots[ui].name;
             AnimationSystemUtils::QueueAnimationsForProject(name ? name : "", *self, fixedStringProject);
         } else {
             done = true;

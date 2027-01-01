@@ -520,9 +520,9 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
     bool bResult = true;
     Actor* pActorLocal = rActor;
     TESQuest* pQuestLocal = pQuest;
-    PackageTarget* pTarget = pSuspiciousOf;
-    if (pTarget) {
-        switch (pTarget->GetTargType()) {
+    PackageTarget* apSuspiciousOf = pSuspiciousOf;
+    if (apSuspiciousOf) {
+        switch (apSuspiciousOf->GetTargType()) {
         case PTT_REFERENCE:
         case PTT_LINKEDREF:
         case PTT_REF_ALIAS:
@@ -534,14 +534,14 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
                 targContext.pQuest = pQuestLocal;
                 NiPointer<TESObjectREFR> sprefSuspicious;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
-                    pTarget->GetRef(targContext), sprefSuspicious);
+                    apSuspiciousOf->GetRef(targContext), sprefSuspicious);
                 TESObjectREFR* pSuspicious = sprefSuspicious;
                 bResult = (apSuspect == pSuspicious) || (pSuspicious == 0);
             }
             break;
 
         case PACK_TARG_TYPE_OBJECT:
-            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargObject(pTarget), *apSuspect);
+            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargObject(apSuspiciousOf), *apSuspect);
             break;
 
         case PTT_TYPE:
@@ -552,7 +552,7 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
             break;
 
         case PTT_KEYWORD:
-            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargKeyword(pTarget), *apSuspect);
+            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargKeyword(apSuspiciousOf), *apSuspect);
             break;
 
         default:

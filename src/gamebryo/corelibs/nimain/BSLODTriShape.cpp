@@ -597,14 +597,14 @@ public:
 
 // src: PC_PDB_2019 0x141bd8cc0
 unsigned int BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const {
-    unsigned int count = 0;
+    unsigned int uiactivePrimCount = 0;
     if ((auiLODMode & 0x80u) > 0u) {
-        count = uiNumPrimitivesA[auiLODMode & ~0x80u];
+        uiactivePrimCount = uiNumPrimitivesA[auiLODMode & ~0x80u];
     } else {
         for (unsigned int i = 0; i < auiLODMode; ++i)
-            count += uiNumPrimitivesA[i];
+            uiactivePrimCount += uiNumPrimitivesA[i];
     }
-    return count;
+    return uiactivePrimCount;
 }
 }   // namespace ns_BSLODTriShape_GetNumPrimitivesAtLodMode
 

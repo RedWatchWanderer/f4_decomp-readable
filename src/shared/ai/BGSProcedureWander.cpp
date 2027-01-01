@@ -409,15 +409,15 @@ extern "C" void* BGSProcedureBase_AllocateLocation(Procedure* self, BGSProcessCo
 
 void Procedure::BGSProcedureWander_InitExecState(BGSProcessContext& arContext)
 {
-    ExecState* state = arContext.rExecState;
-    if (!state->m_location || !state->m_location->IsValid())
+    ExecState* rexecState = arContext.rExecState;
+    if (!rexecState->m_location || !rexecState->m_location->IsValid())
     {
-        BGSProcedureBase_AllocateLocation(this, &arContext, 0, &state->m_location);
-        state->m_flag = GetBoolData((DataBool*)GetPackageData(m_data, 1, arContext.rParams->PackageData));
+        BGSProcedureBase_AllocateLocation(this, &arContext, 0, &rexecState->m_location);
+        rexecState->m_flag = GetBoolData((DataBool*)GetPackageData(m_data, 1, arContext.rParams->PackageData));
     }
     float fallback = fAIWanderDefaultMinDist_uValue_str;
     DataFloat* dist = (DataFloat*)GetPackageData(m_data, 3, arContext.rParams->PackageData);
-    state->m_wanderDistance = dist ? dist->m_value : fallback;
+    rexecState->m_wanderDistance = dist ? dist->m_value : fallback;
 }
 }   // namespace ns_BGSProcedureWander_InitExecState
 
@@ -1594,12 +1594,12 @@ struct RefCounted
 RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
-	RefCounted* pOld = *apThis;
+	RefCounted* ptmp = *apThis;
 	if (pNew)
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		delete pOld;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+		delete ptmp;
 	return apThis;
 }
 

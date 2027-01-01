@@ -339,16 +339,16 @@ public:
 
 // src: PC_PDB_2019 0x1410017d0
 void CombatBlackboard::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
-  unsigned count = apLoadGameBuffer->LoadVariableSizedValue();
-  for (unsigned i = 0; i < count; ++i) {
+  unsigned uisaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+  for (unsigned i = 0; i < uisaveGameCount; ++i) {
     BSFixedStringCS memberName;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, memberName);
     CombatBlackboardManager &manager = BSTSingletonImplicit_CombatBlackboardManager_QInstance();
     const CombatBlackboardMemberBase *member = 0;
     manager.MemberMap.table.Find(memberName.pData, member);
-    bool skip = !member;
+    bool bremove = !member;
     unsigned size = apLoadGameBuffer->LoadVariableSizedValue();
-    unsigned start = apLoadGameBuffer->iBufferPosition;
+    unsigned uisaveGameBufferPosition = apLoadGameBuffer->iBufferPosition;
     unsigned uioffset;
     if (member) {
       CombatBehaviorStack &stack = Stack;
@@ -358,9 +358,9 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
       member->CreateObject(data);
       member->LoadObject(apLoadGameBuffer, data);
     }
-    if (apLoadGameBuffer->iBufferPosition < start + size)
-      apLoadGameBuffer->iBufferPosition = start + size;
-    if (!skip)
+    if (apLoadGameBuffer->iBufferPosition < uisaveGameBufferPosition + size)
+      apLoadGameBuffer->iBufferPosition = uisaveGameBufferPosition + size;
+    if (!bremove)
       Map.table.Insert(member, uioffset);
   }
   apLoadGameBuffer->LoadDataEndian(&uiFlags, sizeof(uiFlags), sizeof(uiFlags));

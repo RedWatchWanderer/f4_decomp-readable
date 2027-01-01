@@ -261,9 +261,9 @@ bool BGSInstanceNamingRules::Load(TESFile* apFile)
 {
     LoadForm(apFile);
     SetInitialized(false);
-    uint32_t uiRuleSetCount = 0;
-    for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
-        switch (eChunk) {
+    uint32_t inextRuleSet = 0;
+    for (CHUNK_ID chunkid = apFile->GetTESChunk(); chunkid; chunkid = apFile->GetTESChunk()) {
+        switch (chunkid) {
         case CHUNK_EDID: {
             Unknown_ContextScope scope(0x62);
             MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
@@ -302,8 +302,8 @@ bool BGSInstanceNamingRules::Load(TESFile* apFile)
         case CHUNK_VNAM: {
             uint32_t isize = 0;
             apFile->GetChunkData(&isize, sizeof(isize));
-            if (uiRuleSetCount < 10) {
-                Unknown_RuleSet& ruleSet = pRuleSetA[uiRuleSetCount++];
+            if (inextRuleSet < 10) {
+                Unknown_RuleSet& ruleSet = pRuleSetA[inextRuleSet++];
                 Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 functor.allocator = &ruleSet.allocator;
@@ -313,26 +313,26 @@ bool BGSInstanceNamingRules::Load(TESFile* apFile)
             break;
         }
         case CHUNK_WNAM:
-            if (uiRuleSetCount) {
-                pRuleSetA[uiRuleSetCount - 1].BSTArray_Add_BGSInstanceNamingRules(*apFile);
+            if (inextRuleSet) {
+                pRuleSetA[inextRuleSet - 1].BSTArray_Add_BGSInstanceNamingRules(*apFile);
             }
             break;
         case CHUNK_KSIZ:
-            if (uiRuleSetCount) {
-                pRuleSetA[uiRuleSetCount - 1].Last().KeywordList.Load(apFile);
+            if (inextRuleSet) {
+                pRuleSetA[inextRuleSet - 1].Last().KeywordList.Load(apFile);
             }
             break;
         case CHUNK_XNAM:
-            if (uiRuleSetCount) {
-                Unknown_RuleSet& ruleSet = pRuleSetA[uiRuleSetCount - 1];
+            if (inextRuleSet) {
+                Unknown_RuleSet& ruleSet = pRuleSetA[inextRuleSet - 1];
                 if (apFile->m_actualChunkSize == 6) {
                     apFile->GetChunkData(&ruleSet.Last().fCompareVal, 6);
                 }
             }
             break;
         case CHUNK_YNAM:
-            if (uiRuleSetCount) {
-                apFile->GetChunkData(&pRuleSetA[uiRuleSetCount - 1].Last().usIndex, sizeof(uint16_t));
+            if (inextRuleSet) {
+                apFile->GetChunkData(&pRuleSetA[inextRuleSet - 1].Last().usIndex, sizeof(uint16_t));
             }
             break;
         }
@@ -641,22 +641,22 @@ struct lambda_2b4a9a74ecc86f03cf78737459299398
 void BSTArray_ConditionalRemove_BGSInstanceNamingRules(BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>* apArray,
                    const lambda_2b4a9a74ecc86f03cf78737459299398& aFunctor, bool abRemoveFast)
 {
-    BSTArrayIterator<BGSInstanceNamingRules::RuleData> iter = apArray->begin();
+    BSTArrayIterator<BGSInstanceNamingRules::RuleData> curr = apArray->begin();
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (iter != apArray->end() && eResult == BSContainer::Continue)
+    while (curr != apArray->end() && eResult == BSContainer::Continue)
     {
         bool bRemove = false;
-        eResult = aFunctor(*iter, bRemove);
+        eResult = aFunctor(*curr, bRemove);
         if (bRemove)
         {
             if (abRemoveFast)
-                iter = apArray->RemoveFast(iter);
+                curr = apArray->RemoveFast(curr);
             else
-                iter = apArray->RemoveAt(iter);
+                curr = apArray->RemoveAt(curr);
         }
         else
         {
-            ++iter;
+            ++curr;
         }
     }
 }
@@ -719,9 +719,9 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
     unsigned aiStartIndex, unsigned aiCount, TESFile& aP0)
 {
     typedef BGSInstanceNamingRules::RuleData RuleData;
-    RuleData* next = static_cast<RuleData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) RuleData(aP0);
+    RuleData* ploc = static_cast<RuleData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) RuleData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_TESFile
 
@@ -790,9 +790,9 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
     unsigned aiStartIndex, unsigned aiCount, const BGSInstanceNamingRules::RuleData& aP0)
 {
     typedef BGSInstanceNamingRules::RuleData RuleData;
-    RuleData* next = static_cast<RuleData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) RuleData(aP0);
+    RuleData* ploc = static_cast<RuleData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) RuleData(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInstanceNamingRules_RuleData
 
@@ -1132,7 +1132,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->data);
         if (items) {
@@ -1143,14 +1143,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->capacity) {
         if (this->capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -1158,10 +1158,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 template bool BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::SetSize(uint32_t);

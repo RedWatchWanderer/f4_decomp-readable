@@ -973,60 +973,60 @@ template<> void TexturePolicy::MoveToNode(LeafNode* __restrict apDest, unsigned 
 
 template<> bool TexturePolicy::BalancedInsert(LeafNode* __restrict apLeft, LeafNode* __restrict apRight, LeafNode* __restrict apNode, const TextureEntry& arEntry, unsigned auiPos, InteriorNode* __restrict apParent, unsigned auiParentPos, unsigned& aruiDirtyFlags)
 {
-    const unsigned uiLeftCount = apLeft ? QActiveCount(apLeft) : eMaxEntries;
-    const unsigned uiRightCount = apRight ? QActiveCount(apRight) : eMaxEntries;
+    const unsigned uileftActive = apLeft ? QActiveCount(apLeft) : eMaxEntries;
+    const unsigned uirightActive = apRight ? QActiveCount(apRight) : eMaxEntries;
     bool bResult = false;
 
-    if (uiRightCount < eMaxEntries)
+    if (uirightActive < eMaxEntries)
     {
-        const unsigned uiNewCount = (uiRightCount + eMaxEntries) / 2;
-        const unsigned uiMove = eMaxEntries - uiNewCount;
-        MoveRight(apRight, 0, uiMove, uiRightCount);
-        if (auiPos <= uiNewCount)
+        const unsigned uikeep = (uirightActive + eMaxEntries) / 2;
+        const unsigned uiMove = eMaxEntries - uikeep;
+        MoveRight(apRight, 0, uiMove, uirightActive);
+        if (auiPos <= uikeep)
         {
-            MoveToNode(apRight, 0, apNode, uiNewCount, uiMove);
-            ShiftRight(apNode, auiPos, uiNewCount);
+            MoveToNode(apRight, 0, apNode, uikeep, uiMove);
+            ShiftRight(apNode, auiPos, uikeep);
             new (&apNode->EntryA[auiPos]) TextureEntry(arEntry);
         }
         else
         {
-            const unsigned uiRightPos = auiPos - uiNewCount;
-            MoveToNode(apRight, 0, apNode, uiNewCount + 1, uiRightPos - 1);
+            const unsigned uiRightPos = auiPos - uikeep;
+            MoveToNode(apRight, 0, apNode, uikeep + 1, uiRightPos - 1);
             new (&apRight->EntryA[uiRightPos - 1]) TextureEntry(arEntry);
             MoveToNode(apRight, uiRightPos, apNode, auiPos, eMaxEntries - auiPos);
         }
-        SetActiveCount(apNode, uiNewCount + 1);
-        SetActiveCount(apRight, uiMove + uiRightCount);
-        apParent->KeyA[auiParentPos] = apNode->EntryA[uiNewCount].QKey();
+        SetActiveCount(apNode, uikeep + 1);
+        SetActiveCount(apRight, uiMove + uirightActive);
+        apParent->KeyA[auiParentPos] = apNode->EntryA[uikeep].QKey();
         aruiDirtyFlags = 2;
         bResult = true;
     }
-    else if (uiLeftCount < uiRightCount)
+    else if (uileftActive < uirightActive)
     {
-        const unsigned uiNewCount = (uiLeftCount + eMaxEntries) / 2;
-        const unsigned uiMove = eMaxEntries - uiNewCount;
-        if (uiMove <= auiPos)
+        const unsigned uikeep = (uileftActive + eMaxEntries) / 2;
+        const unsigned uitomove = eMaxEntries - uikeep;
+        if (uitomove <= auiPos)
         {
-            MoveToNode(apLeft, uiLeftCount, apNode, 0, uiMove);
-            const unsigned uiLeftKeep = auiPos - uiMove;
-            MoveLeft(apNode, 0, uiMove, uiLeftKeep);
-            new (apNode->EntryA + auiPos - uiMove) TextureEntry(arEntry);
+            MoveToNode(apLeft, uileftActive, apNode, 0, uitomove);
+            const unsigned uiLeftKeep = auiPos - uitomove;
+            MoveLeft(apNode, 0, uitomove, uiLeftKeep);
+            new (apNode->EntryA + auiPos - uitomove) TextureEntry(arEntry);
             MoveLeft(apNode, uiLeftKeep + 1, auiPos, eMaxEntries - auiPos);
         }
         else
         {
-            MoveToNode(apLeft, uiLeftCount, apNode, 0, auiPos);
-            unsigned uiInsertPos = uiLeftCount + auiPos;
-            unsigned uiRem = uiMove - auiPos;
-            new (&apLeft->EntryA[uiInsertPos]) TextureEntry(arEntry);
-            ++uiInsertPos;
+            MoveToNode(apLeft, uileftActive, apNode, 0, auiPos);
+            unsigned uidest = uileftActive + auiPos;
+            unsigned uiRem = uitomove - auiPos;
+            new (&apLeft->EntryA[uidest]) TextureEntry(arEntry);
+            ++uidest;
             --uiRem;
-            MoveToNode(apLeft, uiInsertPos, apNode, auiPos, uiRem);
-            MoveLeft(apNode, 0, uiRem + auiPos, uiNewCount + 1);
+            MoveToNode(apLeft, uidest, apNode, auiPos, uiRem);
+            MoveLeft(apNode, 0, uiRem + auiPos, uikeep + 1);
         }
-        SetActiveCount(apNode, uiNewCount + 1);
-        SetActiveCount(apLeft, uiLeftCount + uiMove);
-        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uiLeftCount + uiMove - 1].QKey();
+        SetActiveCount(apNode, uikeep + 1);
+        SetActiveCount(apLeft, uileftActive + uitomove);
+        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uileftActive + uitomove - 1].QKey();
         aruiDirtyFlags = 1;
         bResult = true;
     }
@@ -2399,20 +2399,20 @@ namespace BSTextureStreamer
 bool BSTextureStreamer::Manager::RequestPrefetch(const NativeDesc<BSGraphics::TextureHeader>& arDesc, unsigned int auiMinLOD, unsigned int auiPriority)
 {
     unsigned __int64 uiOffset = 0;
-    unsigned int uiSize = 0;
-    unsigned int uiChunk = 0;
+    unsigned int uisize = 0;
+    unsigned int uicurrChunk = 0;
     const unsigned int uiChunkCount = arDesc.ucChunkCount;
-    while (arDesc.ChunkA[uiChunk].usMipLast < auiMinLOD && uiChunk < uiChunkCount)
-        ++uiChunk;
-    if (uiChunk < uiChunkCount)
+    while (arDesc.ChunkA[uicurrChunk].usMipLast < auiMinLOD && uicurrChunk < uiChunkCount)
+        ++uicurrChunk;
+    if (uicurrChunk < uiChunkCount)
     {
-        uiOffset = arDesc.ChunkA[uiChunk].uiDataFileOffset;
-        uiSize = arDesc.ChunkA[uiChunk].uiSize;
-        for (++uiChunk; uiChunk < uiChunkCount; ++uiChunk)
-            uiSize += arDesc.ChunkA[uiChunk].uiSize;
+        uiOffset = arDesc.ChunkA[uicurrChunk].uiDataFileOffset;
+        uisize = arDesc.ChunkA[uicurrChunk].uiSize;
+        for (++uicurrChunk; uicurrChunk < uiChunkCount; ++uicurrChunk)
+            uisize += arDesc.ChunkA[uicurrChunk].uiSize;
     }
 
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(StreamArrayLock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(StreamArrayLock);
     // Q14: one bool tested twice (copy, then call): the game materializes the index test once (setb) and branches on it;
     // a single if block folds the bool and leaves 5 rows, and an inline out-parameter lookup helper 1 (the sum's lea order)
     bool bValid = arDesc.ucDataFileIndex < Tr.DataFileA.QSize();
@@ -2420,7 +2420,7 @@ bool BSTextureStreamer::Manager::RequestPrefetch(const NativeDesc<BSGraphics::Te
     if (bValid)
         spStream = Tr.DataFileA[arDesc.ucDataFileIndex];
     if (bValid)
-        spStream->PrefetchAt(uiSize, uiOffset, auiPriority);
+        spStream->PrefetchAt(uisize, uiOffset, auiPriority);
     return true;
 }
 }   // namespace ns_BSTextureStreamer_Manager_RequestPrefetch_NativeDesc
@@ -3062,7 +3062,7 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
     BSSystemFileStreamer::SetThreadEventFlag(&HasWork);
     BSGraphics::gRenderer.SetContext(0);
     UpdateContext ctx;
-    bool bAnyComplete = false;
+    bool banyLoadsComplete = false;
     unsigned int uiTimeout = 0xffffffff;
     while (bRun)
     {
@@ -3070,10 +3070,10 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
         unsigned int uiMaxPriority = 0;
         bool bLooped = false;
         bool bReleased = false;
-        if (bAnyComplete)
+        if (banyLoadsComplete)
         {
             AnyTextureComplete.Reset();
-            bAnyComplete = false;
+            banyLoadsComplete = false;
         }
         uiTimeout = 0xffffffff;
         ScheduleList(&ctx.RescheduleQueue.pHead);
@@ -3140,7 +3140,7 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
                     }
                     if (preq->uiPriority > uiMaxPriority)
                         uiMaxPriority = preq->uiPriority;
-                    bAnyComplete = true;
+                    banyLoadsComplete = true;
                     break;
                 }
                 ctx.Heap.Deallocate(preq->pInputBuffer);
@@ -3159,9 +3159,9 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
                     {
                         unsigned short usFirst = preq->usFirstDesiredChunk;
                         unsigned short usLast = preq->usLastDesiredChunk;
-                        for (unsigned int i = usFirst; i <= usLast; ++i)
+                        for (unsigned int curr = usFirst; curr <= usLast; ++curr)
                         {
-                            StreamChunk& chunk = preq->QChunkA()[i];
+                            StreamChunk& chunk = preq->QChunkA()[curr];
                             spStream->PrefetchAt(chunk.uiSize, chunk.uiOffset, 0);
                         }
                     }
@@ -3171,7 +3171,7 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
             }
             preq = pnext;
         }
-        if (bAnyComplete)
+        if (banyLoadsComplete)
         {
             for (unsigned int i = 0; i <= uiMaxPriority; ++i)
                 BSTSingletonSDMBase_pinstanceS_BSTextureDB->FlushPostFlushNotify(i);
@@ -3180,7 +3180,7 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
         else if (!pLowestRequest && !ctx.WaitQueue.pHead)
         {
             AnyTextureComplete.Set();
-            bAnyComplete = true;
+            banyLoadsComplete = true;
         }
         else if (ctx.WaitQueue.pHead)
         {

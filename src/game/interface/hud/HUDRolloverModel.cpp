@@ -296,8 +296,8 @@ private:
 void HUDRolloverModel::ProcessInputEventQueue(const InputEvent* apQueueHead)
 {
     QuickContainerModel.ProcessInputEventQueue(apQueueHead);
-    for (const InputEvent* event = apQueueHead; event; event = event->pNext) {
-        BSInputEventUser::ProcessEvent(event);
+    for (const InputEvent* pcurrEvent = apQueueHead; pcurrEvent; pcurrEvent = pcurrEvent->pNext) {
+        BSInputEventUser::ProcessEvent(pcurrEvent);
     }
 }
 }   // namespace ns_HUDRolloverModel_ProcessInputEventQueue
@@ -324,8 +324,8 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
         BSFixedString_ctor_char(UserEvents_QSpecialActivate_SpecialActivateStr, "SpecialActivate");
         atexit_atonexit(atexit_UserEvents_QSpecialActivate_SpecialActivateStr);
     }
-    unsigned char result3 = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSpecialActivate_SpecialActivateStr, MultiActivateManager::BTN_A);
-    if (result3 == 0)
+    unsigned char handled = HUDRolloverModel_TryToHandleButtonEvent((uint8_t*)apArg1 - 0x10, apEvent, UserEvents_QSpecialActivate_SpecialActivateStr, MultiActivateManager::BTN_A);
+    if (handled == 0)
     {
         if ((UserEvents_QSecondaryActivate_local_static_guard & 1) == 0)
         {
@@ -3723,10 +3723,10 @@ bool HUDRolloverModel_lambda_8b438fae_operator_call(Lambda* self)
             lazy->hasValue = true;
         }
     }
-        Process* proc = lazy->value->pCurrentProcess;
-        if (proc)
+        Process* pprocess = lazy->value->pCurrentProcess;
+        if (pprocess)
         {
-            DialogueItem* pdialogueItem = (DialogueItem*)AIProcess_GetGreetingInfo(proc);
+            DialogueItem* pdialogueItem = (DialogueItem*)AIProcess_GetGreetingInfo(pprocess);
             if (pdialogueItem && pdialogueItem->pInfo)
             {
                 TESTopicInfo* pdialogueInfo = pdialogueItem->pInfo;

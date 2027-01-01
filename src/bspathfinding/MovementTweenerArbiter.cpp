@@ -829,10 +829,10 @@ bool MovementTweenerArbiter::RemoveAgent(const BSTSmartPointer<MovementAgent, BS
     if (aspAgent)
     {
         IMovementTweenerAgent* pAgent = (IMovementTweenerAgent*)aspAgent->QInterface(QInterfaceType());
-        bool bResult = pAgent != 0;
-        if (bResult)
+        bool bret = pAgent != 0;
+        if (bret)
             pAgentsA.RemoveFast(pAgentsA.GetIndex(pAgent));
-        return bResult;
+        return bret;
     }
     return false;
 }
@@ -1257,7 +1257,7 @@ private:
 void MovementTweenerArbiter::Update(const MovementHandlerOutputDataSmallDelta& arUpdateData, MovementTweenerOutputData& arRetData)
 {
     NiPoint3 linearAccum = NiPoint3::ZERO;
-    NiPoint3 angularAccum = NiPoint3::ZERO;
+    NiPoint3 sumRotationDeltaEuler = NiPoint3::ZERO;
 
     if (pAgentsA.GetSize() != 0)
     {
@@ -1269,29 +1269,29 @@ void MovementTweenerArbiter::Update(const MovementHandlerOutputDataSmallDelta& a
 
         for (uint32_t i = 0; i < pAgentsA.GetSize(); ++i)
         {
-            IMovementTweenerAgent* pAgent = pAgentsA[i];
-            if (pAgent)
+            IMovementTweenerAgent* pagent = pAgentsA[i];
+            if (pagent)
             {
                 MovementTweenerAgentOutputData agentOutputData;
-                pAgent->ProcessUpdate(arUpdateData, agentOutputData);
-                pDataTracker->TrackAgentData(pAgent, agentOutputData);
+                pagent->ProcessUpdate(arUpdateData, agentOutputData);
+                pDataTracker->TrackAgentData(pagent, agentOutputData);
                 linearAccum += agentOutputData.Velocity;
-                angularAccum += agentOutputData.RotationSpeed;
+                sumRotationDeltaEuler += agentOutputData.RotationSpeed;
             }
         }
 
         NiMatrix3 ccRot;
         ccRot.MakeZRotation(currentEuler.z);   // Q14: kept, the game stores this first rotation
-        ccRot.MakeZRotation(currentEuler.z + angularAccum.z);
+        ccRot.MakeZRotation(currentEuler.z + sumRotationDeltaEuler.z);
         NiPoint3 speed = ccRot.Transpose() * linearAccum;
         State.LastFrameSpeedVector = speed * (1.0f / arUpdateData.fTimeDelta);
-        State.fLastFrameRotationSpeed = angularAccum.z / arUpdateData.fTimeDelta;
+        State.fLastFrameRotationSpeed = sumRotationDeltaEuler.z / arUpdateData.fTimeDelta;
         float fInvTimeDelta = 1.0f / arUpdateData.fTimeDelta;
         arRetData.Velocity = speed * fInvTimeDelta;
-        arRetData.RotationSpeed = angularAccum * fInvTimeDelta;
+        arRetData.RotationSpeed = sumRotationDeltaEuler * fInvTimeDelta;
 
         State.AccumTranslation += linearAccum;
-        State.AccumRotation += angularAccum;
+        State.AccumRotation += sumRotationDeltaEuler;
     }
     else
     {
@@ -1958,11 +1958,11 @@ struct IMovementTweenerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t IMovementTweenerAgentPtrArray::Add(IMovementTweenerAgent* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(IMovementTweenerAgent*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<IMovementTweenerAgent**>(data)[index]) IMovementTweenerAgent*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(IMovementTweenerAgent*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<IMovementTweenerAgent**>(data)[iindex]) IMovementTweenerAgent*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Add
 

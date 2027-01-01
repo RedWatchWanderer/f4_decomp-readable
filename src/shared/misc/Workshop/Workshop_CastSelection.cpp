@@ -1309,13 +1309,13 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
             if (arItemData.ForwardCast)
             {
                 hkVector4f hitNormWS[4];
-                const bhkNPCollisionObject& collision = **static_cast<bhkNPCollisionObject**>(arItemData.BodyA.data);
+                const bhkNPCollisionObject& pfirstCollisionObject = **static_cast<bhkNPCollisionObject**>(arItemData.BodyA.data);
                 const bhkWorld& world = *pWorld;
                 NiPoint3 look = arContext.LookDir;
 
                 hkAabb shapeAABB;
                 {
-                    const hknpShape* shape = collision.GetShape();
+                    const hknpShape* shape = pfirstCollisionObject.GetShape();
                     shape->calcAabb(hkTransformf::getIdentity(), shapeAABB);
                     const float maxXY = Workshop_fWorkshopForwardCastMaxXYBound_uValue_str;
                     float* upper = shapeAABB.m_max.getQuad().m128_f32;
@@ -1333,7 +1333,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                 hkVector4f scaledCast;
                 scaledCast.getQuad() = _mm_mul_ps(_mm_set1_ps(4.0f), arCastVector.getQuad());
                 look.Unitize();
-                float faceY = look.y <= 0.0f ? shapeAABB.m_min.getQuad().m128_f32[1] : shapeAABB.m_max.getQuad().m128_f32[1];
+                float fyval = look.y <= 0.0f ? shapeAABB.m_min.getQuad().m128_f32[1] : shapeAABB.m_max.getQuad().m128_f32[1];
 
                 hkVector4f castStartLoc[4];
                 float castStartDistances[4];
@@ -1348,7 +1348,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                     {
                         hkVector4f& corner = *position;
                         corner = upperCorner;
-                        ((float*)&corner.getQuad())[1] = faceY;
+                        ((float*)&corner.getQuad())[1] = fyval;
                         if (i == 1)
                         {
                             ((float*)&corner.getQuad())[2] = lowerZ;
@@ -1378,16 +1378,16 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
 
                 hkTransformf dropBodyTransf;
                 NiTransform curTransf;
-                collision.GetTransform(dropBodyTransf);
+                pfirstCollisionObject.GetTransform(dropBodyTransf);
                 curTransf.m_fScale = 1.0f;
                 curTransf.m_Translate.x = arCurTransl.x; curTransf.m_Translate.y = arCurTransl.y; curTransf.m_Translate.z = arCurTransl.z;
                 curTransf.m_Rotate.FromEulerAnglesZXY(arCurEulerRot.z, arCurEulerRot.x, arCurEulerRot.y);
                 curTransf.m_fScale = 1.0f;
-                TESObjectREFR* pBodyRef = TESObjectREFR_FindReferenceFor3D(collision.m_pkSceneObject);
+                TESObjectREFR* pBodyRef = TESObjectREFR_FindReferenceFor3D(pfirstCollisionObject.m_pkSceneObject);
                 if (pBodyRef)
                 {
                     NiAVObject* object = reinterpret_cast<const TESObjectREFRBounds*>(pBodyRef)->Get3D();
-                    ComputeBodyTransf_NiAVObject(object, curTransf, collision, dropBodyTransf);
+                    ComputeBodyTransf_NiAVObject(object, curTransf, pfirstCollisionObject, dropBodyTransf);
                 }
 
                 hkVector4f itemCastNegHK, castDelta;
@@ -1422,7 +1422,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                 hkVector4f hitLocWS[4];
 
                 float fhitWeight[4];
-                float nearest = 3.402823466e+38F;
+                float closestHitDistance = 3.402823466e+38F;
                 for (unsigned int i = 0; i < 4; ++i)
                 {
                     hkVector4f origin;
@@ -1476,8 +1476,8 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                         hitLocWS[i] = collector.hit.m_position;
                         const float distance = query.m_ray.m_direction.length<3, HK_ACC_MID, HK_SQRT_SET_ZERO>().getReal() * collector.hit.m_fraction;
                         hitNormWS[i] = collector.hit.m_normal;
-                        if (!(distance >= nearest))
-                            nearest = distance;
+                        if (!(distance >= closestHitDistance))
+                            closestHitDistance = distance;
                         fhitWeight[i] = 1.0f;
                         ++accepted;
                     }
@@ -1537,9 +1537,9 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
 
                     hkVector4f up;
                     up.getQuad() = xmm_000000003f8000000000000000000000;
-                    hkVector4f cross;
-                    cross.setCross(normal, up);
-                    if (cross.dot<3>(facing).getReal() > 0.0f)
+                    hkVector4f rightVec;
+                    rightVec.setCross(normal, up);
+                    if (rightVec.dot<3>(facing).getReal() > 0.0f)
                         angle = -angle;
 
                     arCurEulerRot.z += angle;
@@ -1564,7 +1564,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                 }
                 else if (accepted != 0)
                 {
-                    look *= nearest * fHk2BSScaleSC_Workshop;
+                    look *= closestHitDistance * fHk2BSScaleSC_Workshop;
                     look += start;
                     arCurTransl.x = look.x; arCurTransl.y = look.y; arCurTransl.z = look.z;
                     result = true;
@@ -1628,14 +1628,14 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                         transform.m_Rotate.FromEulerAnglesZXY(arCurEulerRot.z, arCurEulerRot.x, arCurEulerRot.y);
                         transform.m_fScale = 1.0f;
                         const PlacementReference pref(arItemData.hPlacementItem);
-                        NiAVObject* object;
+                        NiAVObject* p3d;
                         if (pref.value)
                         {
-                            object = reinterpret_cast<const TESObjectREFRBounds*>(pref.value)->Get3D();
+                            p3d = reinterpret_cast<const TESObjectREFRBounds*>(pref.value)->Get3D();
                         }
                         else
-                            object = 0;
-                        ComputeBodyTransf_NiAVObject(object, transform, *pBody, bodyTransform);
+                            p3d = 0;
+                        ComputeBodyTransf_NiAVObject(p3d, transform, *pBody, bodyTransform);
 
                         collector.Workshop::hknpWorkshopCastCollector::reset();
                         const hknpShape* shape = pBody->GetShape();

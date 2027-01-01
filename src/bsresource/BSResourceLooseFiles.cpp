@@ -762,13 +762,13 @@ int BSResource_LooseFileAsyncChild_DoOpen(LooseFileAsyncChild* self)
             break;
     }
 
-    int status = stream->DoOpen();
+    int eresult = stream->DoOpen();
     unsigned int id = self->spSource->PathID;
     self->PathID = id;
 
     unsigned int temp = id;
     BSSystemFileStreamer_ID_dtor(&temp);
-    return status;
+    return eresult;
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoOpen
 
@@ -1114,7 +1114,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
     unsigned char pathSeparator;
     __int64 v1038;
     __int64 v1039;
-    unsigned int nextEntry;
+    unsigned int errorcode;
     __int64 v1053;
     unsigned int v1054;
     unsigned int v1055;
@@ -1161,11 +1161,11 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
     }
     v1038 = (__int64)&bcompleted;
     v1039 = (__int64)&bcompleted + 16;
-    nextEntry = (unsigned int)BSSystemDir_NextEntry(v1039, v1038);
+    errorcode = (unsigned int)BSSystemDir_NextEntry(v1039, v1038);
     if (*(unsigned char*)((char*)&bcompleted) == 0) {
         v1053 = arLocation;
         LocalL:;
-        if (nextEntry == 0) {
+        if (errorcode == 0) {
             v1054 = *(unsigned int*)((char*)&bcompleted + 288);
             v1055 = v1054;
             v1056 = (unsigned int)(v1055 >> 4);
@@ -1209,7 +1209,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
             LType:;
             v1150 = (__int64)&bcompleted;
             v1151 = (__int64)&bcompleted + 16;
-            nextEntry = (unsigned int)BSSystemDir_NextEntry(v1151, v1150);
+            errorcode = (unsigned int)BSSystemDir_NextEntry(v1151, v1150);
             if (*(unsigned char*)((char*)&bcompleted) == 0) goto LocalL;
         }
     }
@@ -2591,14 +2591,14 @@ extern LONG (*imp_CompareFileTime)(const FILETIME*, const FILETIME*);
 uint32_t LooseFileStream::DoOpen()
 {
     uint32_t flagBits = uiFlags;
-    uint32_t error = BSResource_LooseFileStreamBase_OpenFile(&target, (flagBits & 1) != 0, 0);
+    uint32_t eresult = BSResource_LooseFileStreamBase_OpenFile(&target, (flagBits & 1) != 0, 0);
     uiFilePos = 0;
 
-    if (error == 0) {
+    if (eresult == 0) {
         Info info;
-        error = BSSystemFile_DoGetInfo(&File, &info);
-        File.uiFlags = (File.uiFlags & 0x80000000) | error;
-        if (error == 0) {
+        eresult = BSSystemFile_DoGetInfo(&File, &info);
+        File.uiFlags = (File.uiFlags & 0x80000000) | eresult;
+        if (eresult == 0) {
             uiTotalSize = info.version;
             uint32_t idVersion = PathID.version;
 
@@ -2617,7 +2617,7 @@ uint32_t LooseFileStream::DoOpen()
         }
     }
 
-    switch (error) {
+    switch (eresult) {
     case 0: return 0;
     case 1: return 3;
     case 2: return 1;
@@ -3720,18 +3720,18 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::LockAtRead(void*& apBuffer, uint64_t&
     uiFlags |= 1;
     ErrorCode result = kOK;
     if (uiEndPosInStream == uiStartPosInStream || auiPosition < uiStartPosInStream || auiPosition >= uiEndPosInStream) {
-        uint64_t aligned = auiPosition - auiPosition % uiBufferSize;
-        if (aligned < uiStartPosInStream || aligned >= uiEndPosInStream) {
+        uint64_t uinewpos = auiPosition - auiPosition % uiBufferSize;
+        if (uinewpos < uiStartPosInStream || uinewpos >= uiEndPosInStream) {
             uint64_t uimoved = 0;
-            result = BSResource_LooseFileSBTraits_ReadAt(streamID, rStream, pBuffer, uiBufferSize, aligned, uimoved);
+            result = BSResource_LooseFileSBTraits_ReadAt(streamID, rStream, pBuffer, uiBufferSize, uinewpos, uimoved);
             if (result == kOK) {
                 if (uimoved) {
-                    uiStartPosInStream = aligned;
-                    uiPosInStream = aligned + uimoved;
+                    uiStartPosInStream = uinewpos;
+                    uiPosInStream = uinewpos + uimoved;
                     uiEndPosInStream = uiPosInStream;
                 }
             } else {
-                int64_t delta = aligned - uiPosInStream;
+                int64_t delta = uinewpos - uiPosInStream;
                 if (delta) {
                     result = BSResource_LooseFileSBTraits_MovePosition(rStream, delta, uiPosInStream);
                     if (result != kOK)
@@ -3826,14 +3826,14 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
     }
     if (result == Success) {
       if (requested != stream->uiEndPosInStream) {
-        FilePosition within = requested % stream->uiBufferSize;
-        FilePosition aligned = requested - within;
-        __int64 distance = aligned - stream->uiPosInStream;
+        FilePosition uibufferOffset = requested % stream->uiBufferSize;
+        FilePosition uinewpos = requested - uibufferOffset;
+        __int64 distance = uinewpos - stream->uiPosInStream;
         if (distance) {
           BSSystemFile *file = stream->rStream;
           result = recordStatus(
               file, BSSystemFile_DoSeek(file, distance, ::BSSystemFile::SM_CUR, stream->uiPosInStream));
-          if (result == Success && within) {
+          if (result == Success && uibufferOffset) {
             FilePosition bytes = 0;
             result = BSResource_LooseFileSBTraits_ReadAt(stream, stream->rStream, stream->pBuffer,
                                    stream->uiBufferSize, stream->uiPosInStream, bytes);
@@ -3846,12 +3846,12 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
                 file = stream->rStream;
                 result = recordStatus(
                     file, BSSystemFile_DoSeek(file, -static_cast<__int64>(bytes), ::BSSystemFile::SM_CUR,
-                                        aligned));
+                                        uinewpos));
               }
             }
           }
-          stream->uiStartPosInStream = aligned;
-          stream->uiEndPosInStream = aligned + stream->uiBufferSize;
+          stream->uiStartPosInStream = uinewpos;
+          stream->uiEndPosInStream = uinewpos + stream->uiBufferSize;
           stream->uiPosInStream = requested;
         }
       } else {
@@ -4079,7 +4079,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
     if (!uiBufferSize) {
         auiRead = 0;
     } else {
-        uint64_t bytesRead = 0;
+        uint64_t uitotalread = 0;
         uint64_t uiread = 0;
         uint64_t uiavail;
         void* source;
@@ -4099,7 +4099,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
                 if (uiavail) {
                     memcpy_s(apBuffer, static_cast<unsigned int>(auiBytes), psrc, uiread);
                     apBuffer = static_cast<char*>(apBuffer) + uiread;
-                    bytesRead += uiread;
+                    uitotalread += uiread;
                     auiBytes -= uiread;
                     uiavail = 0;
                 } else if (auiBytes >= uiBufferSize) {
@@ -4109,7 +4109,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
                         eresult = LooseFileSBTraits::Read(rStream, apBuffer, directBytes, uiread);
                     uiPosInStream += uiread;
                     apBuffer = static_cast<char*>(apBuffer) + uiread;
-                    bytesRead += uiread;
+                    uitotalread += uiread;
                     auiBytes -= uiread;
                 } else {
                     eresult = Fill(psrc, uiavail);
@@ -4119,7 +4119,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
         }
 
         uiFlags &= ~1u;
-        auiRead = bytesRead;
+        auiRead = uitotalread;
     }
 
     return eresult;

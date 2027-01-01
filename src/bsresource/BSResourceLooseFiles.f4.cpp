@@ -778,23 +778,23 @@ namespace BSResource
         void LooseFileStream::CreateBuffer(LooseFileStream& arStream)
         {
             ScopedMemoryContext kContext(MEMORY_CONTEXT_FILES);
-            unsigned int uiBufferSize;
+            unsigned int uibuffersize;
             void* pMemory = 0;
             if (arStream.uiFlags & 4)
             {
-                uiBufferSize = arStream.uiTotalSize;
-                pMemory = ReadBuffer::Allocate(uiBufferSize + 0x40);
+                uibuffersize = arStream.uiTotalSize;
+                pMemory = ReadBuffer::Allocate(uibuffersize + 0x40);
             }
             if (!pMemory)
             {
                 ScopedMemoryContext kHeapContext(MEMORY_CONTEXT_FILES);
-                uiBufferSize = arStream.pLocation->DoQBufferHint();
-                const unsigned __int64 uiAllocSize = uiBufferSize + sizeof(Buffer);   // Q14: 64-bit size local, as the game keeps it
+                uibuffersize = arStream.pLocation->DoQBufferHint();
+                const unsigned __int64 uiAllocSize = uibuffersize + sizeof(Buffer);   // Q14: 64-bit size local, as the game keeps it
                 pMemory = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
             }
             arStream.pBuffer = static_cast<Buffer*>(pMemory);
             if (pMemory)
-                new (pMemory) Buffer(arStream, uiBufferSize, arStream.uiFlags);
+                new (pMemory) Buffer(arStream, uibuffersize, arStream.uiFlags);
             arStream.pBuffer->PathID = arStream.PathID;
         }
     }

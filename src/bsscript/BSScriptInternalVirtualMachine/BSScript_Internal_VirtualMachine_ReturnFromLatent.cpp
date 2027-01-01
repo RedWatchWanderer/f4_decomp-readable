@@ -762,11 +762,11 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
             {
                 kWaitingLatentReturns.RemoveAt(auiStackID);
                 StackFrame* pourFrame = kstack->QTopFrame();
-                StackFrame* pPrevious = pourFrame->pPreviousFrame;
-                if (pPrevious)
+                StackFrame* pparentFrame = pourFrame->pPreviousFrame;
+                if (pparentFrame)
                 {
                     BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spTopSelf = pourFrame->kSelf.AsObjectReference();
-                    BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spPreviousSelf = pPrevious->kSelf.AsObjectReference();
+                    BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spPreviousSelf = pparentFrame->kSelf.AsObjectReference();
                     if (spTopSelf && spPreviousSelf && spTopSelf == spPreviousSelf)
                         pourFrame->kSelf = Variable::QNoneValue();
                 }

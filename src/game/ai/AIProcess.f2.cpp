@@ -32,11 +32,11 @@ struct Timer
 
 float Timer::GetElapsed() const
 {
-    Global* global = TESForm_GetFormByNumericID(0x3a);
+    Global* ptimescale = TESForm_GetFormByNumericID(0x3a);
     float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     if (fhour < fHourLastProcessed)
         fhour += 24.0f;
-    return (3600.0f / global->value) * (fhour - fHourLastProcessed);
+    return (3600.0f / ptimescale->value) * (fhour - fHourLastProcessed);
 }
 
 // @f4 0x140e33a70  game/ai/AIProcess.cpp:3214
@@ -138,44 +138,44 @@ struct InventoryQuery {
 unsigned BuildMultiTargetObjectListFunctor_operator_call(InventoryQuery &query, BGSInventoryItem &arItem) {
   TESForm *object = arItem.pObject;
   if (object) {
-    int kind = arItem.pObject->type();
+    int eformType = arItem.pObject->type();
     TESObjectARMO *parmo =
-        kind == TESForm::ArmorForm ? static_cast<TESObjectARMO *>(object) : 0;
-    TESObjectWEAP *weapon =
-        kind == TESForm::WeaponForm ? static_cast<TESObjectWEAP *>(object) : 0;
+        eformType == TESForm::ArmorForm ? static_cast<TESObjectARMO *>(object) : 0;
+    TESObjectWEAP *pweap =
+        eformType == TESForm::WeaponForm ? static_cast<TESObjectWEAP *>(object) : 0;
     TESAmmo *ammo =
-        kind == TESForm::AmmoForm ? static_cast<TESAmmo *>(object) : 0;
-    bool matches = false;
+        eformType == TESForm::AmmoForm ? static_cast<TESAmmo *>(object) : 0;
+    bool bpasses = false;
     switch (query.category) {
     case AnyWeapon:
-      matches = weapon != 0;
+      bpasses = pweap != 0;
       break;
     case RangedWeapons:
-      if (weapon) {
-        switch (weapon->weaponType) {
+      if (pweap) {
+        switch (pweap->weaponType) {
         case TESObjectWEAP::Bow:
         case TESObjectWEAP::Staff:
         case TESObjectWEAP::Gun:
-          matches = true;
+          bpasses = true;
           break;
         }
       }
       break;
     case MeleeWeapons:
-      if (weapon && static_cast<unsigned>(weapon->weaponType + 1) <= 7u)
-        matches = true;
+      if (pweap && static_cast<unsigned>(pweap->weaponType + 1) <= 7u)
+        bpasses = true;
       break;
     case Wearable:
-      matches = ammo || parmo || weapon;
+      bpasses = ammo || parmo || pweap;
       break;
     case Armor:
-      matches = parmo && static_cast<float>(parmo->rating) > 0.f;
+      bpasses = parmo && static_cast<float>(parmo->rating) > 0.f;
       break;
     case Clothing:
-      matches = parmo && static_cast<float>(parmo->rating) == 0.f;
+      bpasses = parmo && static_cast<float>(parmo->rating) == 0.f;
       break;
     }
-    if (matches) {
+    if (bpasses) {
       FoundItem *pacquire = new FoundItem();
       pacquire->pObject = arItem.pObject;
       pacquire->iamount = arItem.SumStackCounts();

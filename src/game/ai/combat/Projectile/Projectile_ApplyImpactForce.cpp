@@ -154,14 +154,14 @@ void Projectile::ApplyImpactForce(const NiPoint3 &arContactPoint, const NiPoint3
                                   hknpBodyId aBodyId) {
     if (!pParentCell)
         return;
-    bhkWorld *world = TESObjectCELL_GetbhkWorld(pParentCell);
-    if (!world || !aBodyId.isValid())
+    bhkWorld *pw = TESObjectCELL_GetbhkWorld(pParentCell);
+    if (!pw || !aBodyId.isValid())
         return;
-    const hknpBody &body = world->spWorldNP->getBody(aBodyId);
+    const hknpBody &body = pw->spWorldNP->getBody(aBodyId);
     if (!body.isAddedToWorld() || !body.isDynamic())
         return;
     const float baseForce = static_cast<BGSProjectile *>(data.pObjectReference)->Data.fForce;
-    const hknpMotion &motion = world->spWorldNP->getMotion(body.m_motionId);
+    const hknpMotion &motion = pw->spWorldNP->getMotion(body.m_motionId);
     // Q14: Construct the filter where the scaled force is evaluated.
     const float force =
         TESHavokUtilities_ScaleGameplayImpulseForce(baseForce, CFilter(body.m_collisionFilterInfo), motion.getMass().getReal(), true);
@@ -172,8 +172,8 @@ void Projectile::ApplyImpactForce(const NiPoint3 &arContactPoint, const NiPoint3
         if (impulse.length<3>().getReal() > 0.0f)
             impulse.normalize<3>();
         impulse.mul(hkSimdFloat32(force));
-        WorldLock lock(world);
-        hknpBSWorld_applyBodyImpulseAt(world->spWorldNP, aBodyId, impulse, location);
+        WorldLock lock(pw);
+        hknpBSWorld_applyBodyImpulseAt(pw->spWorldNP, aBodyId, impulse, location);
         lock.Unlock();
     }
 }

@@ -34,11 +34,11 @@ void CombatBehaviorTreeNode::AddChildren(const BSTArray<CombatBehaviorTreeNode*,
     pChildArray = new CombatBehaviorTreeNode*[uiChildCount];
 
     for (uint32_t i = 0; i < uiChildCount; ++i) {
-        CombatBehaviorTreeNode* pChild = arChildArray[i];
-        while (pChild->pParent) {
-            pChild = pChild->pParent;
+        CombatBehaviorTreeNode* pnode = arChildArray[i];
+        while (pnode->pParent) {
+            pnode = pnode->pParent;
         }
-        pChildArray[i] = pChild;
+        pChildArray[i] = pnode;
         pChildArray[i]->pParent = this;
     }
 }

@@ -182,19 +182,19 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile)
     if (!apFile || apFile->GetTESChunk() != CHUNK_RDOB)
         return false;
     const uint32_t size = apFile->m_actualChunkSize;
-    const uint32_t count = size / (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
+    const uint32_t iobjCount = size / (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
     const uint32_t remainder = size % (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
-    if (!count)
+    if (!iobjCount)
         return true;
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->m_source && BSTSingletonSDMBase_pinstanceS_TESDataHandler->m_source->GetLastLoadedRegion())
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->m_source->GetLastLoadedRegion()->GetFormEditorID();
     if (remainder)
         return false;
-    TESRegionObject::REGION_OBJECT_FILE_DATA_OLD* data = new TESRegionObject::REGION_OBJECT_FILE_DATA_OLD[count];
+    TESRegionObject::REGION_OBJECT_FILE_DATA_OLD* data = new TESRegionObject::REGION_OBJECT_FILE_DATA_OLD[iobjCount];
     apFile->GetChunkData(data, size);
-    TESRegionObject** objects = new TESRegionObject*[count];
-    memset(objects, 0, count * 4);
-    for (uint32_t i = 0; i < count; ++i) {
+    TESRegionObject** objects = new TESRegionObject*[iobjCount];
+    memset(objects, 0, iobjCount * 4);
+    for (uint32_t i = 0; i < iobjCount; ++i) {
         TESRegionObject* parent;
         if (data[i].sParentIndex >= 0) {
             parent = objects[data[i].sParentIndex];

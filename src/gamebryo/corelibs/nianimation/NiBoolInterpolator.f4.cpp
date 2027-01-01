@@ -69,8 +69,8 @@ public:
 NiObject* NiBoolInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     MemoryContextScope kContext(0x74);
-    NiBoolInterpolator* pkClone = new NiBoolInterpolator;
-    CopyMembers(pkClone, kCloning);
-    return pkClone;
+    NiBoolInterpolator* pkObject = new NiBoolInterpolator;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 }   // namespace ns_NiBoolInterpolator_CreateClone

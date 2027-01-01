@@ -333,9 +333,9 @@ bool BGSNote::Load(TESFile* apFile)
     if (TESFile_GetTESForm(apFile) != NOTE_ID)
         return false;
     TESForm_LoadForm(this, apFile);
-    int32_t chunk = TESFile_GetTESChunk(apFile);
-    while (chunk) {
-        switch (chunk) {
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
+    while (chunkid) {
+        switch (chunkid) {
         case 0x444e424f:
             LoadBounds(apFile);
             break;
@@ -435,7 +435,7 @@ bool BGSNote::Load(TESFile* apFile)
         }
         if (!TESFile_NextChunk(apFile))
             break;
-        chunk = TESFile_GetTESChunk(apFile);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }

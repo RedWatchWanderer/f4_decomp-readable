@@ -159,11 +159,11 @@ struct Other
 
 bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Other* other, float limit, float value, int32_t index, bool* flag)
 {
-    float adjusted = value - object->unknown018[index].unknown000 + other->fStepHeight;
+    float fheightC = value - object->unknown018[index].unknown000 + other->fStepHeight;
     bool result = false;
-    if (adjusted > 0.0f)
+    if (fheightC > 0.0f)
     {
-        if (adjusted > limit)
+        if (fheightC > limit)
             result = true;
         else
             *flag = true;

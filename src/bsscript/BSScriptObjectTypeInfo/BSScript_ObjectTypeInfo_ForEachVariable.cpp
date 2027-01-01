@@ -116,18 +116,18 @@ ForEachResult ObjectTypeInfo::ForEachVariable(
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentsFirst && pParentTypeInfo)
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
-        BSBitReader flags = { static_cast<const uint64_t*>(QVariableUserFlags()), 0 };
-        const VariableInfo* var = QVariables();
-        const VariableInfo* pend = var + uiVariableCount;
-        for (; var != pend && result == kContinue; ++var) {
+        BSBitReader flagReader = { static_cast<const uint64_t*>(QVariableUserFlags()), 0 };
+        const VariableInfo* pvar = QVariables();
+        const VariableInfo* pend = pvar + uiVariableCount;
+        for (; pvar != pend && result == kContinue; ++pvar) {
             unsigned userFlags = 0;
             if (uiVariableUserFlagCount > 0) {
                 if (uiVariableUserFlagCount < 32)
-                    userFlags = unsigned(flags.Read(uiVariableUserFlagCount));
+                    userFlags = unsigned(flagReader.Read(uiVariableUserFlagCount));
                 else
-                    userFlags = flags.Read32();
+                    userFlags = flagReader.Read32();
             }
-            result = arFunctor(var->name, var->type, userFlags, var->isConst);
+            result = arFunctor(pvar->name, pvar->type, userFlags, pvar->isConst);
         }
         if (aeTraverseParents == kParentsLast && pParentTypeInfo && result == kContinue)
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);

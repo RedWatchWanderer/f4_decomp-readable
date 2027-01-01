@@ -1215,13 +1215,13 @@ void CombatBehaviorFindObject::Enter() {
     QuickSort<ObjectData, BSTArrayHeapAllocator>(ObjectArray);
     BSScrapArray<ObjectDistance> objectArray(ObjectArray.size);
     BSScrapArray<float> costArray(ObjectArray.size);
-    float previous = static_cast<ObjectData*>(ObjectArray.data)[0].fScore;
+    float flastScore = static_cast<ObjectData*>(ObjectArray.data)[0].fScore;
     float cost = 0.0f;
     for (unsigned i = 0; i < ObjectArray.size; ++i) {
       ObjectData &entry = static_cast<ObjectData*>(ObjectArray.data)[i];
-      cost += (1.0f - entry.fScore / previous) *
+      cost += (1.0f - entry.fScore / flastScore) *
               fCombatAcquireObjectScoreCostMult.uValue.f;
-      previous = entry.fScore;
+      flastScore = entry.fScore;
       float radius = entry.Object.fRadius;
       float reach = fCombatAcquireItemReachMult.Float() * forwardLength;
       objectArray.Add(entry.Object.hRef, (radius + attackerRadius) + reach);
@@ -2723,8 +2723,8 @@ void CombatBehaviorAcquireItem::Enter()
         CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
         float fItem = Item.fRadius;
         float fMult = fCombatAcquireItemReachMult.uValue.f;
-        float fRadius = spattacker.pObject->GetRadius() + fItem + Actor_GetForwardLength(spattacker.pObject) * fMult;
-        spPath = CombatPathUtilities::CreatePath(spattacker.pObject, spref, fRadius, 0x100005);
+        float fradius = spattacker.pObject->GetRadius() + fItem + Actor_GetForwardLength(spattacker.pObject) * fMult;
+        spPath = CombatPathUtilities::CreatePath(spattacker.pObject, spref, fradius, 0x100005);
         CombatPathingRequest* pRequest = spPath->GetRequest();
         pRequest->Goal.Location.uiClientData &= ~1;
         pRequest->Goal.Location.uiClientData |= 2;
@@ -4174,10 +4174,10 @@ template<> template<>
 void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructItems<CombatAcquireObject, CombatAcquireObject, float>(
     unsigned aiStartIndex, unsigned aiCount, CombatAcquireObject aP0, CombatAcquireObject aP1, float aP2)
 {
-    ObjectData* next = static_cast<ObjectData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next) {
-        if (next)
-            next->CombatBehaviorFindObject_ObjectData_ctor(aP0, aP1, aP2);
+    ObjectData* ploc = static_cast<ObjectData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc) {
+        if (ploc)
+            ploc->CombatBehaviorFindObject_ObjectData_ctor(aP0, aP1, aP2);
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatBehaviorFindObject
@@ -4390,12 +4390,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_3305ca87(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_3305ca87(pcontainer, &pair);
         }
     }
 }
@@ -4448,12 +4448,12 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_ForEach_ActorUtils(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
+        Manager* pcontainer = TESObjectREFR_HasContainer();
+        if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
             pair.arFunctor = arFunctor;
-            TESContainer_ForEachContainerObject_lambda_0fdc3fe5(manager, &pair);
+            TESContainer_ForEachContainerObject_lambda_0fdc3fe5(pcontainer, &pair);
         }
     }
 }
@@ -4510,9 +4510,9 @@ template<>
 // src: PC_PDB_2019 0x1410d74c0
 void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    ObjectData* next = static_cast<ObjectData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ObjectData;
+    ObjectData* ploc = static_cast<ObjectData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ObjectData;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData
 
@@ -4566,9 +4566,9 @@ template<>
 // src: PC_PDB_2019 0x1410d75b0
 void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    ObjectData* next = static_cast<ObjectData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ObjectData;
+    ObjectData* ploc = static_cast<ObjectData*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) ObjectData;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatBehaviorFindObject
 

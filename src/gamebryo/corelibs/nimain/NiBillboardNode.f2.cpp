@@ -166,10 +166,10 @@ bool NiBillboardNode::RotateToCenter(const NiCamera &pkCamera,
   kCamD = pkCamera.getAxis(0) * -1.0f;
   kCamU = pkCamera.getAxis(1);
   kCamR = pkCamera.getAxis(2);
-  float cosine = kAt.dot(kCamD);
-  if (cosine < 0.999999f) {
+  float fDot = kAt.dot(kCamD);
+  if (fDot < 0.999999f) {
     float angle =
-        cosine > -1.0f ? (cosine < 1.0f ? acosf(cosine) : 0.0f) : 3.14159265f;
+        fDot > -1.0f ? (fDot < 1.0f ? acosf(fDot) : 0.0f) : 3.14159265f;
     NiPoint3 kAxis = kAt.UnitCross(kCamD);
     NiMatrix3 kRot;
     kRot.MakeRotation(angle, kAxis.x, kAxis.y, kAxis.z);

@@ -64,9 +64,9 @@ public:
 // Default-constructs aiCount items from aiStartIndex on.
 void Unknown_Array::BSTArray_ConstructDefaultItems_bhkUtilFunctions(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Unknown_Data* item = static_cast<Unknown_Data*>(pBuffer) + aiStartIndex;
+    Unknown_Data* ploc = static_cast<Unknown_Data*>(pBuffer) + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        new (item) Unknown_Data;
-        ++item;
+        new (ploc) Unknown_Data;
+        ++ploc;
     }
 }

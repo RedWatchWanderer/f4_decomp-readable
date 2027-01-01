@@ -92,12 +92,12 @@ static_assert(sizeof(NiQuaternionInterpolator) == 56, "layout");
 NiObject* NiQuaternionInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kAnimationController);
-    NiQuaternionInterpolator* clone = new NiQuaternionInterpolator;
-    NiKeyBasedInterpolator_CopyMembers(this, clone, kCloning);
-    clone->m_kQuaternionValue = m_kQuaternionValue;
-    clone->m_spQuaternionData = m_spQuaternionData;
-    clone->m_uiLastIdx = m_uiLastIdx;
-    return clone;
+    NiQuaternionInterpolator* pkObject = new NiQuaternionInterpolator;
+    NiKeyBasedInterpolator_CopyMembers(this, pkObject, kCloning);
+    pkObject->m_kQuaternionValue = m_kQuaternionValue;
+    pkObject->m_spQuaternionData = m_spQuaternionData;
+    pkObject->m_uiLastIdx = m_uiLastIdx;
+    return pkObject;
 }
 }   // namespace ns_NiQuaternionInterpolator_CreateClone
 

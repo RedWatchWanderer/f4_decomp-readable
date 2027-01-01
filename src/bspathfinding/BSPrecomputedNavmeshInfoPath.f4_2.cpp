@@ -193,17 +193,17 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(
       if (!goal)
         continue;
       if (i == j) {
-        Path *path = new Path();
-        path->Add(start);
-        AllPaths[i * InfoToIndexMap.Count() + j] = path;
+        Path *ppath = new Path();
+        ppath->Add(start);
+        AllPaths[i * InfoToIndexMap.Count() + j] = ppath;
       } else {
         BSNavmeshInfoSearch search;
         BSScrapNavmeshInfoPath tempPath;
         if (BSNavmeshInfoSearch_Pathfind(&search, 0, startLocation, start,
                           goal->ApproxLocation, goal, tempPath, BSPathing_DOOR_LOCK_DISPOSITION::DOOR_LOCK_DISPOSITION_NORMAL, false)) {
-          Path *path = new Path();
-          BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(&tempPath.Infos, path);
-          AllPaths[i * InfoToIndexMap.Count() + j] = path;
+          Path *ppath = new Path();
+          BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(&tempPath.Infos, ppath);
+          AllPaths[i * InfoToIndexMap.Count() + j] = ppath;
         }
       }
     }

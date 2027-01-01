@@ -253,11 +253,11 @@ NiNode* Parent::FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* a
         BSFixedStringLocal newName;
         GetNewName(Name, apSuffix, newName);
 
-        NiAVObject* pObject = BSUtilities::GetObjectByName(apRoot, newName, true, true);
-        if (!pObject && apAltSearchRoot)
-            pObject = BSUtilities::GetObjectByName(apAltSearchRoot, newName, true, true);
-        if (pObject)
-            pNode = pObject->IsNode();
+        NiAVObject* pav = BSUtilities::GetObjectByName(apRoot, newName, true, true);
+        if (!pav && apAltSearchRoot)
+            pav = BSUtilities::GetObjectByName(apAltSearchRoot, newName, true, true);
+        if (pav)
+            pNode = pav->IsNode();
 
         if (!pNode)
         {
@@ -680,9 +680,9 @@ NiNode *SkinAttach::KillOldBones(NiNode *apSource, bool &arbKeptAnyBones) {
     }
   }
   if (!apSource->m_kChildren_m_usESize && !apSource->GetExtraData(BSConnectPoint_Parents_TagS)) {
-    NiNode *pParent = apSource->m_pkParent;
-    pParent->DetachChild(apSource);
-    apSource = pParent;
+    NiNode *pparent = apSource->m_pkParent;
+    pparent->DetachChild(apSource);
+    apSource = pparent;
     arbKeptAnyBones = false;
   }
   if (physicsBoneA.size)

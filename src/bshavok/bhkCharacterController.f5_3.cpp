@@ -323,7 +323,7 @@ void bhkCharacterControllerCinfo::Init()
         AlignedPoint3A ext;
         AlignedPoint3A top;
         AlignedPoint3A center;
-        bhkNPCollisionObject* pBumper = findCharacterCollisionIn3DFunc.spBumper;
+        bhkNPCollisionObject* pbumperObj = findCharacterCollisionIn3DFunc.spBumper;
 
         ext.x = fScale * 25.0f;
         ext.y = ext.x;
@@ -369,21 +369,21 @@ void bhkCharacterControllerCinfo::Init()
         SetFlag(1, ext.x > ext.z || ext.y > ext.z);
 
         float fRadiusParam = 0.0f;
-        float fHeightParam = 0.0f;
+        float fhght = 0.0f;
         if (GetFlag(1))
         {
             top = center;
             top.z = 0.0f;
             int iLong = 1;
-            int iShort = 0;
+            int iradIdx = 0;
             if (ext.x > ext.y)
             {
                 iLong = 0;
-                iShort = 1;
+                iradIdx = 1;
             }
             float fLong = ext[iLong];
-            float fShort = ext[iShort];
-            fHeightParam = fLong * 2.0f;
+            float fShort = ext[iradIdx];
+            fhght = fLong * 2.0f;
             fRadiusParam = fShort < ext.z ? fShort : ext.z;
             float fMax = fShort > ext.z ? fShort : ext.z;
             top[iLong] += fLong - fRadiusParam;
@@ -406,20 +406,20 @@ void bhkCharacterControllerCinfo::Init()
                 AlignedPoint3A top2 = top;
                 top.z = fMax + 1.0f;
                 top2.z -= 1.0f;
-                hknpShape* pCapsule2 = BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(top, top2, fMax * fBS2HkScaleSC_bhkCharacterController);
+                hknpShape* pcs1 = BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(top, top2, fMax * fBS2HkScaleSC_bhkCharacterController);
 
                 bottom.z = fMax;
                 bottom.y += 8.0f;
                 AlignedPoint3A bottom2 = bottom;
                 bottom.z = fMax + 1.0f;
                 bottom2.z -= 1.0f;
-                hknpShape* pCapsule3 = BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(bottom, bottom2, fMax * fBS2HkScaleSC_bhkCharacterController);
+                hknpShape* pcs2 = BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(bottom, bottom2, fMax * fBS2HkScaleSC_bhkCharacterController);
 
                 hkLocalArray<hknpShapeInstance> instanceA(3);
                 instanceA.setSize(3);
                 instanceA[0].setShape(pcs0);
-                instanceA[1].setShape(pCapsule2);
-                instanceA[2].setShape(pCapsule3);
+                instanceA[1].setShape(pcs1);
+                instanceA[2].setShape(pcs2);
 
                 hknpCompoundShapeCinfo csInfo;
                 eShapeType = 0;
@@ -432,17 +432,17 @@ void bhkCharacterControllerCinfo::Init()
                 spShapes[eShapeType].setAndDontIncrementRefCount(pCompound);
 
                 pcs0->removeReference();
-                pCapsule2->removeReference();
-                pCapsule3->removeReference();
+                pcs1->removeReference();
+                pcs2->removeReference();
 
                 hkRefPtr<hknpShape>& spCompound = spShapes[eShapeType];
-                spCompound.setAndDontIncrementRefCount(AddBumperShape(pBumper, spCompound.val(), RotCenter, fScale));
+                spCompound.setAndDontIncrementRefCount(AddBumperShape(pbumperObj, spCompound.val(), RotCenter, fScale));
                 uiFlags |= 0x80000;
             }
         }
         else
         {
-            fHeightParam = ext.z * 2.0f;
+            fhght = ext.z * 2.0f;
             fRadiusParam = (ext.x + ext.y) * 0.5f;
             // Q14: load the vertical coordinate as a scalar from the aligned point before adding the offset.
             top.z = _mm_cvtss_f32(_mm_load_ss(&top.z)) + (ext.z - fRadiusParam);
@@ -470,14 +470,14 @@ void bhkCharacterControllerCinfo::Init()
                 spShapes[0].setAndDontIncrementRefCount(
                     BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(top, bottom, fBS2HkScaleSC_bhkCharacterController * fRadiusParam));
                 int iIdx = eShapeType;
-                spShapes[iIdx].setAndDontIncrementRefCount(AddBumperShape(pBumper, spShapes[iIdx].val(), RotCenter, fScale));
+                spShapes[iIdx].setAndDontIncrementRefCount(AddBumperShape(pbumperObj, spShapes[iIdx].val(), RotCenter, fScale));
             }
             else
             {
                 spShapes[0].setAndDontIncrementRefCount(
                     BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager->GetCapsuleShape(top, bottom, fBS2HkScaleSC_bhkCharacterController * fRadiusParam));
                 spShapes[0].setAndDontIncrementRefCount(
-                    AddBumperShape(pBumper, spShapes[0].val(), RotCenter, fScale));
+                    AddBumperShape(pbumperObj, spShapes[0].val(), RotCenter, fScale));
 
                 if (bUseDefaultShape)
                 {
@@ -487,26 +487,26 @@ void bhkCharacterControllerCinfo::Init()
                             Instance()->GetPencilShape(top, bottom, fRadiusParam, GetStepHeight() * GetHeightImpl(), GetShrinkConvex()));
                     }
                     spShapes[1].setAndDontIncrementRefCount(
-                        AddBumperShape(pBumper, bhkCharacterControllerCinfo_spDefaultConvexShape.val(), RotCenter, fScale));
+                        AddBumperShape(pbumperObj, bhkCharacterControllerCinfo_spDefaultConvexShape.val(), RotCenter, fScale));
                 }
                 else
                 {
                     spShapes[1].setAndDontIncrementRefCount(
                         Instance()->GetPencilShape(top, bottom, fRadiusParam, GetStepHeight() * GetHeightImpl(), GetShrinkConvex()));
                     spShapes[1].setAndDontIncrementRefCount(
-                        AddBumperShape(pBumper, spShapes[1].val(), RotCenter, fScale));
+                        AddBumperShape(pbumperObj, spShapes[1].val(), RotCenter, fScale));
                 }
             }
         }
 
-        if (pBumper)
+        if (pbumperObj)
         {
             uiFlags |= 0x40000000;
             bHasBumper = true;
         }
         fRadius = fBS2HkScaleSC_bhkCharacterController * fRadiusParam;
         fDestRadius = fRadius;
-        fHeight = fBS2HkScaleSC_bhkCharacterController * fHeightParam;
+        fHeight = fBS2HkScaleSC_bhkCharacterController * fhght;
         fActorHeight = ext.z * 2.0f * fBS2HkScaleSC_bhkCharacterController;
     }
 

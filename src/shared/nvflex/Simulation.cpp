@@ -2094,10 +2094,10 @@ unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPa
 {
     unsigned int currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int index = AddUninitialized(functor, currentCapacity, sizeof(BSPathingAvoidNode));
-    if (index != 0xFFFFFFFF)
-        new (static_cast<BSPathingAvoidNode*>(data) + index) BSPathingAvoidNode(aValue);
-    return index;
+    unsigned int iindex = AddUninitialized(functor, currentCapacity, sizeof(BSPathingAvoidNode));
+    if (iindex != 0xFFFFFFFF)
+        new (static_cast<BSPathingAvoidNode*>(data) + iindex) BSPathingAvoidNode(aValue);
+    return iindex;
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Add
 
@@ -2164,11 +2164,11 @@ uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t 
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_Simulation(self, callResult571, 1, aValue);
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    if (!(iindex == 0xffffffffu)) {
+        BSTArray_ConstructItems_Simulation(self, iindex, 1, aValue);
     }
-    return callResult571;
+    return iindex;
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add
 
@@ -2942,24 +2942,24 @@ struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool IntArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(int) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(int) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetSize
 
@@ -3009,7 +3009,7 @@ private:
 template <class T, class Allocator>
 bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         T* items = static_cast<T*>(this->pBuffer);
         if (items) {
@@ -3021,14 +3021,14 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
         }
     } else if (aiNewSize == size) {
         // Already the requested size; the game sets the flag here as well.
-        result = true;
+        bres = true;
     } else if (aiNewSize > this->uiAllocSize) {
         if (this->uiAllocSize == 0) {
-            result = this->Allocate(aiNewSize, sizeof(T));
+            bres = this->Allocate(aiNewSize, sizeof(T));
         } else {
-            result = this->Reallocate(aiNewSize, size, 0, 0, sizeof(T));
+            bres = this->Reallocate(aiNewSize, size, 0, 0, sizeof(T));
         }
-        if (result) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -3036,10 +3036,10 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 
 // src: PC_PDB_2019 0x1402706f0
@@ -3097,7 +3097,7 @@ static inline void ConstructItems(LocalQuaternion* apItems, unsigned int auiCoun
 
 bool BSTArray_NVFlex_Quaternion::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize)
 {
-    bool bResult = true;
+    bool bres = true;
     if (aiNewSize == 0)
     {
         if (pData)
@@ -3110,7 +3110,7 @@ bool BSTArray_NVFlex_Quaternion::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocato
         unsigned int uiOldSize = iSize;
         if (aiNewSize == uiOldSize)
         {
-            bResult = true;
+            bres = true;
         }
         else
         {
@@ -3119,13 +3119,13 @@ bool BSTArray_NVFlex_Quaternion::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocato
             {
                 if (uiOldCapacity == 0)
                 {
-                    bResult = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
+                    bres = BSTArrayHeapAllocator_Allocate(aiNewSize, sizeof(LocalQuaternion));
                 }
                 else
                 {
-                    bResult = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
+                    bres = BSTArrayHeapAllocator_Reallocate(aiNewSize, uiOldSize, 0, 0, sizeof(LocalQuaternion));
                 }
-                if (bResult)
+                if (bres)
                 {
                     ConstructItems((LocalQuaternion*)pData + iSize, aiNewSize - iSize);
                 }
@@ -3136,11 +3136,11 @@ bool BSTArray_NVFlex_Quaternion::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocato
             }
         }
     }
-    if (bResult)
+    if (bres)
     {
         iSize = aiNewSize;
     }
-    return bResult;
+    return bres;
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize
 
@@ -3161,24 +3161,24 @@ struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool NiPoint3Array::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize
 
@@ -3199,24 +3199,24 @@ struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool NiPoint3Array::BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = NVFlex_PinnedArrayAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
+            bres = NVFlex_PinnedArrayAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
         } else {
-            result = NVFlex_PinnedArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
+            bres = NVFlex_PinnedArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize
 
@@ -3237,24 +3237,24 @@ struct NiPoint4Array : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool NiPoint4Array::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(NiPoint4) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(NiPoint4) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(NiPoint4) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(NiPoint4) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_SetSize
 

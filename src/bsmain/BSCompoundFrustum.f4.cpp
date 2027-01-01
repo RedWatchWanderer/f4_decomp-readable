@@ -93,12 +93,12 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
         int32_t halfCount = iFreeOp / 2;
         ScratchBuffer buffer(static_cast<size_t>(3 * halfCount) * sizeof(int32_t), 8);
 
-        int32_t* groupStack = static_cast<int32_t*>(buffer.pPtr);
-        int32_t* groupEnds = groupStack + halfCount;
+        int32_t* pgroupStack = static_cast<int32_t*>(buffer.pPtr);
+        int32_t* groupEnds = pgroupStack + halfCount;
         int32_t* groupIds = groupEnds + halfCount;
 
         int32_t nextGroup = 1;
-        groupStack[0] = 0;
+        pgroupStack[0] = 0;
         int32_t depth = 0;
 
         for (int32_t i = 0; i < iFreeOp + 1; ++i)
@@ -116,10 +116,10 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
             case 4:
             case 5:
                 ++depth;
-                groupStack[depth] = nextGroup++;
+                pgroupStack[depth] = nextGroup++;
                 break;
             case 6:
-                groupEnds[groupStack[depth]] = i;
+                groupEnds[pgroupStack[depth]] = i;
                 --depth;
                 break;
             case 7:
@@ -129,8 +129,8 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
             }
         }
 
-        memset(groupStack, 0, halfCount * sizeof(int32_t));
-        groupStack[0] = 0;
+        memset(pgroupStack, 0, halfCount * sizeof(int32_t));
+        pgroupStack[0] = 0;
         groupIds[0] = 0;
 
         bool hasLeaf = false;
@@ -148,7 +148,7 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
                 break;
             case 6:
                 --opDepth;
-                switch (groupStack[opDepth])
+                switch (pgroupStack[opDepth])
                 {
                 case 0:
                     kFunctionOperators[i].trueTarget = i + 1;
@@ -171,7 +171,7 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
                     iFirstOp = i;
                     hasLeaf = true;
                 }
-                switch (groupStack[opDepth])
+                switch (pgroupStack[opDepth])
                 {
                 case 0:
                     kFunctionOperators[i].trueTarget = iFreeOp;
@@ -190,7 +190,7 @@ void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
                 break;
             case 4:
             case 5:
-                groupStack[opDepth + 1] = op;
+                pgroupStack[opDepth + 1] = op;
                 groupIds[opDepth + 1] = nextGroupId++;
                 ++opDepth;
                 kFunctionOperators[i].trueTarget = i + 1;

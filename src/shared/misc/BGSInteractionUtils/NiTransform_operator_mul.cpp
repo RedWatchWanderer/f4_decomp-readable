@@ -21,22 +21,22 @@ NiTransform NiTransform::operator*(const NiTransform& arxform) const
 
     const XMVECTOR lhs0 = _mm_load_ps(m_Rotate.m_pEntry[0].m_pt);
     const XMVECTOR lhs1 = _mm_load_ps(m_Rotate.m_pEntry[1].m_pt);
-    const XMVECTOR lhs2 = _mm_load_ps(m_Rotate.m_pEntry[2].m_pt);
+    const XMVECTOR m0r2 = _mm_load_ps(m_Rotate.m_pEntry[2].m_pt);
     const XMVECTOR rhs0 = _mm_load_ps(arxform.m_Rotate.m_pEntry[0].m_pt);
     const XMVECTOR rhs1 = _mm_load_ps(arxform.m_Rotate.m_pEntry[1].m_pt);
     // Q14: the translate+scale read (lane 3 holds m_fScale) is declared here, after the first two rows of arxform:
     // its place in the statement order decides the xmm3/xmm4/xmm5 assignment of the translate chain.
     const XMVECTOR lhs3 = _mm_load_ps(&m_Translate.x);
 
-    _mm_store_ps(rotation.m_pEntry[0].m_pt, RotateAxis(rhs0, lhs0, lhs1, lhs2));
+    _mm_store_ps(rotation.m_pEntry[0].m_pt, RotateAxis(rhs0, lhs0, lhs1, m0r2));
     // Q14: the third row of arxform is read between the first and the second product.
     const XMVECTOR rhs2 = _mm_load_ps(arxform.m_Rotate.m_pEntry[2].m_pt);
-    _mm_store_ps(rotation.m_pEntry[1].m_pt, RotateAxis(rhs1, lhs0, lhs1, lhs2));
-    _mm_store_ps(rotation.m_pEntry[2].m_pt, RotateAxis(rhs2, lhs0, lhs1, lhs2));
+    _mm_store_ps(rotation.m_pEntry[1].m_pt, RotateAxis(rhs1, lhs0, lhs1, m0r2));
+    _mm_store_ps(rotation.m_pEntry[2].m_pt, RotateAxis(rhs2, lhs0, lhs1, m0r2));
 
     // Translation: rotate arxform's translate (its scale rides along in lane 3), scale by our scale, add our translate.
     const XMVECTOR rhs3 = _mm_load_ps(&arxform.m_Translate.x);
-    const XMVECTOR xyz = RotateAxis(rhs3, lhs0, lhs1, lhs2);
+    const XMVECTOR xyz = RotateAxis(rhs3, lhs0, lhs1, m0r2);
     const XMVECTOR rotatedXYZ = _mm_and_ps(xyz, g_XMMask3.v);
     const XMVECTOR localScale = _mm_and_ps(rhs3, g_XMMaskW.v);
     const XMVECTOR translated = _mm_or_ps(rotatedXYZ, localScale);

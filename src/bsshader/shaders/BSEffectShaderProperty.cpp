@@ -190,13 +190,13 @@ void BSEffectShaderProperty_LoadBinary(BSEffectShaderProperty* property, NiStrea
 
     NiStream_LoadCStringAsFixedString(&kStream, &pmat->unk88);
 
-    uint32_t colorBits;
-    kStream.Read(&colorBits, 4);
-    pmat->unkB4 = static_cast<uint8_t>(colorBits);
-    uint8_t green = static_cast<uint8_t>(colorBits >> 8);
+    uint32_t uiLightingInfluenceTextureClamp;
+    kStream.Read(&uiLightingInfluenceTextureClamp, 4);
+    pmat->unkB4 = static_cast<uint8_t>(uiLightingInfluenceTextureClamp);
+    uint8_t green = static_cast<uint8_t>(uiLightingInfluenceTextureClamp >> 8);
     if (green != 0)
         pmat->unkB5 = green;
-    pmat->unkB6 = static_cast<uint8_t>(colorBits >> 16);
+    pmat->unkB6 = static_cast<uint8_t>(uiLightingInfluenceTextureClamp >> 16);
 
     kStream.Read(&pmat->unk38, 0x10);
     NiColorA_LoadBinary(&pmat->color, &kStream);
@@ -693,10 +693,10 @@ public:
 BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* apGeom)
 {
     BSShaderProperty* property = (BSShaderProperty*)this;
-    bool highFlag = (property->flags & 0x2000000000ULL) > 0;
+    bool bvertexcolors = (property->flags & 0x2000000000ULL) > 0;
     bool linked = BSFixedString_QLength(&property->data->textureName) != 0
         || (property->data->link != 0 && property->data->link != BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject);
-    bool lowFlag = (property->flags & 2) > 0;
+    bool bskinned = (property->flags & 2) > 0;
 
     bool differentType;
     if (apGeom != 0 && apGeom->IsParticlesGeom() != 0 && apGeom->GetRTTI() != &BSStripParticleSystem_ms_RTTI)
@@ -714,11 +714,11 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* apGeo
         return 0;
 
     uint32_t flags = 0x1000000;
-    if (highFlag)
+    if (bvertexcolors)
         flags = 0x1000001;
     if (linked)
         flags |= 2;
-    if (lowFlag)
+    if (bskinned)
         flags |= 4;
 
     void* allocated = BSRenderPass_operator_new(0x58);

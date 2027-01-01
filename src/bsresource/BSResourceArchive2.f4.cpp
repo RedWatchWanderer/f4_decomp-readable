@@ -222,17 +222,17 @@ void IterateArchivePathStrings(const StreamPtr &arspStream,
     ArchiveDirectory bsa;
     bsa.BSResource_Archive2_BSALoader_ctor(arspStream, true);
     if (!bsa.eLastError) {
-      const char *folder = bsa.pDirStrings, *file = bsa.pFileStrings;
+      const char *pdirString = bsa.pDirStrings, *pfileString = bsa.pFileStrings;
       for (unsigned i = 0; i < bsa.uiDirectories; ++i) {
         for (unsigned j = 0; j < bsa.pDirA[i].iFiles; ++j) {
           char fullPath[259];
-          strcpy_s(fullPath, sizeof(fullPath), folder);
+          strcpy_s(fullPath, sizeof(fullPath), pdirString);
           strcat_s(fullPath, sizeof(fullPath), "//");
-          strcat_s(fullPath, sizeof(fullPath), file);
+          strcat_s(fullPath, sizeof(fullPath), pfileString);
           arFunctor(fullPath);
-          file += strlen(file) + 1;
+          pfileString += strlen(pfileString) + 1;
         }
-        folder += strlen(folder) + 1;
+        pdirString += strlen(pdirString) + 1;
       }
     }
   }
@@ -1145,22 +1145,22 @@ bool Retrieve(BSResource::SDirectory2::Cursor& arCursor, BSTSmartPointer<BSResou
 {
     AutoMemContext memContext(MC_FILE_SYSTEM, false, __FILE__, __LINE__);
 
-    bool bResult = false; // the function's result flag, carried through the branches to the return (the PDB lists no such local)
+    bool bresult = false; // the function's result flag, carried through the branches to the return (the PDB lists no such local)
 
     if (arCursor.E.QIsLoose())
     {
-        bResult = arCursor.E.QLoose()->pLocation->CreateStream(arCursor.E.QLoose()->NameText.QString(), arspStream, false, 0) == BSResource::EC_NONE;
+        bresult = arCursor.E.QLoose()->pLocation->CreateStream(arCursor.E.QLoose()->NameText.QString(), arspStream, false, 0) == BSResource::EC_NONE;
     }
     else if (arCursor.E.DataFileIndex < arCursor.pIndex->DataFileCount)
     {
-        BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spDataFile; // the data-file stream handle fetched from the index, owned for the rest of the function (the PDB lists no such local)
-        arCursor.pIndex->GetDataFileAt(spDataFile, arCursor.E.DataFileIndex);
+        BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spstream; // the data-file stream handle fetched from the index, owned for the rest of the function (the PDB lists no such local)
+        arCursor.pIndex->GetDataFileAt(spstream, arCursor.E.DataFileIndex);
 
-        arspStream = new BSResource::Archive2::ReaderStream(spDataFile, arCursor.E.QChunk()->DataFileOffset, arCursor.E.QChunk()->CompressedSize, arCursor.E.QChunk()->UncompressedSize, arCursor.E.StringName, false, (arCursor.E.ChunkOffsetOrType >> 15) & 1, arCursor.E.DataFileIndex);
-        bResult = true;
+        arspStream = new BSResource::Archive2::ReaderStream(spstream, arCursor.E.QChunk()->DataFileOffset, arCursor.E.QChunk()->CompressedSize, arCursor.E.QChunk()->UncompressedSize, arCursor.E.StringName, false, (arCursor.E.ChunkOffsetOrType >> 15) & 1, arCursor.E.DataFileIndex);
+        bresult = true;
     }
 
-    return bResult;
+    return bresult;
 }
 }}
 }   // namespace ns_BSResource_SDirectory2_Retrieve_Cursor_Stream
@@ -3528,14 +3528,14 @@ bool PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::Balanced
     const BSResource::Archive2::Index::Entry& arEntry, unsigned int auiPos,
     PageBasics<BSResource::ID, 4096>::InteriorNode* __restrict apParent,
     unsigned int auiParentPos, unsigned int& aruiDirtyFlags) {
-    unsigned int uiLeftCount = apLeft ? QActiveCount(apLeft) : eMaxEntries;
-    unsigned int uiRightCount = apRight ? QActiveCount(apRight) : eMaxEntries;
+    unsigned int uileftActive = apLeft ? QActiveCount(apLeft) : eMaxEntries;
+    unsigned int uirightActive = apRight ? QActiveCount(apRight) : eMaxEntries;
     bool bResult = false;
 
-    if (uiRightCount < eMaxEntries) {
-        const unsigned int uiNewCount = (uiRightCount + eMaxEntries) / 2;
+    if (uirightActive < eMaxEntries) {
+        const unsigned int uiNewCount = (uirightActive + eMaxEntries) / 2;
         const unsigned int uiMove = eMaxEntries - uiNewCount;
-        MoveRight(apRight, 0, uiMove, uiRightCount);
+        MoveRight(apRight, 0, uiMove, uirightActive);
         if (auiPos <= uiNewCount) {
             MoveToNode(apRight, 0, apNode, uiNewCount, uiMove);
             ShiftRight(apNode, auiPos, uiNewCount);
@@ -3547,32 +3547,32 @@ bool PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::Balanced
             MoveToNode(apRight, uiRightPos, apNode, auiPos, eMaxEntries - auiPos);
         }
         SetActiveCount(apNode, uiNewCount + 1);
-        SetActiveCount(apRight, uiRightCount + uiMove);
+        SetActiveCount(apRight, uirightActive + uiMove);
         apParent->KeyA[auiParentPos] = apNode->EntryA[uiNewCount].NameID;
         aruiDirtyFlags = 2;
         bResult = true;
-    } else if (uiLeftCount < uiRightCount) {
-        const unsigned int uiNewCount = (uiLeftCount + eMaxEntries) / 2;
-        const unsigned int uiMove = eMaxEntries - uiNewCount;
+    } else if (uileftActive < uirightActive) {
+        const unsigned int uikeep = (uileftActive + eMaxEntries) / 2;
+        const unsigned int uiMove = eMaxEntries - uikeep;
         if (uiMove <= auiPos) {
-            MoveToNode(apLeft, uiLeftCount, apNode, 0, uiMove);
+            MoveToNode(apLeft, uileftActive, apNode, 0, uiMove);
             const unsigned int uiLeftKeep = auiPos - uiMove;
             MoveLeft(apNode, 0, uiMove, uiLeftKeep);
             new (apNode->EntryA + auiPos - uiMove) BSResource::Archive2::Index::Entry(arEntry);
             MoveLeft(apNode, uiLeftKeep + 1, auiPos, eMaxEntries - auiPos);
         } else {
-            MoveToNode(apLeft, uiLeftCount, apNode, 0, auiPos);
-            unsigned int uiInsertPos = uiLeftCount + auiPos;
+            MoveToNode(apLeft, uileftActive, apNode, 0, auiPos);
+            unsigned int uiInsertPos = uileftActive + auiPos;
             unsigned int uiRem = uiMove - auiPos;
             new (&apLeft->EntryA[uiInsertPos]) BSResource::Archive2::Index::Entry(arEntry);
             ++uiInsertPos;
             --uiRem;
             MoveToNode(apLeft, uiInsertPos, apNode, auiPos, uiRem);
-            MoveLeft(apNode, 0, uiRem + auiPos, uiNewCount + 1);
+            MoveLeft(apNode, 0, uiRem + auiPos, uikeep + 1);
         }
-        SetActiveCount(apNode, uiNewCount + 1);
-        SetActiveCount(apLeft, uiLeftCount + uiMove);
-        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uiLeftCount + uiMove - 1].NameID;
+        SetActiveCount(apNode, uikeep + 1);
+        SetActiveCount(apLeft, uileftActive + uiMove);
+        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uileftActive + uiMove - 1].NameID;
         aruiDirtyFlags = 1;
         bResult = true;
     } else {

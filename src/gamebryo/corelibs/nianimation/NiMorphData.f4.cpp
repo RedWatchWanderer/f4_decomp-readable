@@ -104,6 +104,6 @@ void NiMorphData::LoadBinary(NiStream& stream)
     relativeTargets = bRelativeTargets == 1;
 
     targets = new MorphTarget[targetCount];
-    for (unsigned int i = 0; i < targetCount; ++i)
-        NiMorphData_MorphTarget_LoadBinary(&targets[i], &stream, vertexCount);
+    for (unsigned int uiI = 0; uiI < targetCount; ++uiI)
+        NiMorphData_MorphTarget_LoadBinary(&targets[uiI], &stream, vertexCount);
 }

@@ -542,28 +542,28 @@ static_assert(sizeof(BSFadeNode) == 448, "BSFadeNode");
 BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
 {
     NiNode *originalNode = apNode;
-    NiPointer<NiNode> shell;
+    NiPointer<NiNode> sptmpnode;
     NiObjectNET_SetName(this, apNode->m_kName);
     m_uFlags.SetBit(10, apNode->m_uFlags.GetBit(10));
     m_uFlags.SetBit(12, apNode->m_uFlags.GetBit(12));
     if (apNode->IsKindOf(&NiBillboardNode_ms_RTTI) || apNode->GetRTTI() == &BSMasterParticleSystem_ms_RTTI || apNode->IsKindOf(&BSMultiBoundNode_ms_RTTI))
     {
-        NiNode *child = apNode;
-        shell = new NiNode(0);
-        apNode = shell.get();
-        apNode->AttachChild(child, true);
-        NiObjectNET_SetName(child, *BSFadeNode_pFadeNodeAnimName);
+        NiNode *pchild = apNode;
+        sptmpnode = new NiNode(0);
+        apNode = sptmpnode.get();
+        apNode->AttachChild(pchild, true);
+        NiObjectNET_SetName(pchild, *BSFadeNode_pFadeNodeAnimName);
     }
     else
     {
         NiTimeController *lastManager = nullptr;
-        for (NiTimeController *controller = apNode->m_spControllers.get(); controller;)
+        for (NiTimeController *pcon = apNode->m_spControllers.get(); pcon;)
         {
-            NiTimeController *next = controller->m_spNext.get();
-            NiControllerManager *pcontman = controller->IsNiControllerManager();
+            NiTimeController *next = pcon->m_spNext.get();
+            NiControllerManager *pcontman = pcon->IsNiControllerManager();
             if (pcontman)
             {
-                lastManager = controller;
+                lastManager = pcon;
                 NiAVObjectPalette *palette = pcontman->GetObjectPalette();
                 if (palette)
                 {
@@ -574,22 +574,22 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
                 }
             }
             else
-                controller->SetTarget(this);
-            controller = next;
+                pcon->SetTarget(this);
+            pcon = next;
         }
         if (lastManager)
             lastManager->NiTimeController::SetTarget(this);
         SetCollisionObject(apNode->m_spCollisionObject.get());
         apNode->SetCollisionObject(nullptr);
     }
-    for (unsigned int i = 0; i < apNode->m_kChildren.m_usSize; ++i)
+    for (unsigned int n = 0; n < apNode->m_kChildren.m_usSize; ++n)
     {
-        NiAVObject *child = apNode->m_kChildren.m_pBase[i].get();
-        if (child)
+        NiAVObject *pobj = apNode->m_kChildren.m_pBase[n].get();
+        if (pobj)
         {
-            NiNode::AttachChild(child, true);
-            if (child->IsGeometry() || child->IsNiGeometry())
-                child->m_uFlags.SetBit(10, m_uFlags.GetBit(10));
+            NiNode::AttachChild(pobj, true);
+            if (pobj->IsGeometry() || pobj->IsNiGeometry())
+                pobj->m_uFlags.SetBit(10, m_uFlags.GetBit(10));
         }
     }
     BSNiNodeUtils::ReparentSkinInstances(this, this);
@@ -859,13 +859,13 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
   MemoryContext context(24);
   if (BSGeometry *pgeom = apAVObject->methods->asGeometry(apAVObject)) {
     pgeom->m_uFlags &= ~(1ull << 29);
-    BSShaderProperty *prop = pgeom->spProperties[1];
-    if (prop && prop->fadeNode != pTopFadeNode) {
-      prop->fadeNode = pTopFadeNode;
-      BSShaderProperty_ClearRenderPasses(prop);
+    BSShaderProperty *pprop = pgeom->spProperties[1];
+    if (pprop && pprop->fadeNode != pTopFadeNode) {
+      pprop->fadeNode = pTopFadeNode;
+      BSShaderProperty_ClearRenderPasses(pprop);
     }
-    if (BSMultiIndexTriShape *multi = pgeom->methods->asMultiIndex(pgeom))
-      BSMultiIndexTriShape_SetFadeNode(multi, pTopFadeNode);
+    if (BSMultiIndexTriShape *pmitrishape = pgeom->methods->asMultiIndex(pgeom))
+      BSMultiIndexTriShape_SetFadeNode(pmitrishape, pTopFadeNode);
     FlattenedGeometryData kgd(pgeom);
     kgd.set(2, (pgeom->m_uFlags >> 11) & 1);
     kgd.set(1, ((aStates >> 1) | pgeom->m_uFlags) & 1);
@@ -877,27 +877,27 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
     kgd.set(16, bNoSortGrouped);
     pGeomArray->append(kgd);
     ++uiSize;
-  } else if (NiNode *node = apAVObject->methods->asNode(apAVObject)) {
-    unsigned states = aStates;
-    if (static_cast<unsigned char>(node->m_uFlags) & 1)
-      states |= 2;
-    if (node != pTopFadeNode) {
-      node->m_uFlags &= ~(1ull << 29);
-      if (BSFadeNode *pfn = node->methods->asFade(node))
+  } else if (NiNode *pnode = apAVObject->methods->asNode(apAVObject)) {
+    unsigned newStates = aStates;
+    if (static_cast<unsigned char>(pnode->m_uFlags) & 1)
+      newStates |= 2;
+    if (pnode != pTopFadeNode) {
+      pnode->m_uFlags &= ~(1ull << 29);
+      if (BSFadeNode *pfn = pnode->methods->asFade(pnode))
         pfn->m_uFlags &= ~(1ull << 14);
     }
     if (NiSwitchNode *pswitch = apAVObject->methods->asSwitch(apAVObject))
-      Recurse(NiSwitchNode_GetActiveChild(pswitch), states);
+      Recurse(NiSwitchNode_GetActiveChild(pswitch), newStates);
     else {
       if (apAVObject->methods->getRTTI(apAVObject) == &BSOrderedNode_ms_RTTI) {
-        states |= 1;
+        newStates |= 1;
         bOpenGroupedAlpha = true;
         bFirstGroupedAlpha = true;
         bNoSortGrouped = true;
       }
-      for (unsigned i = 0; i < node->end; ++i)
-        if (NiAVObject *child = node->children[i])
-          Recurse(child, states);
+      for (unsigned I = 0; I < pnode->end; ++I)
+        if (NiAVObject *pchild = pnode->children[I])
+          Recurse(pchild, newStates);
     }
   }
 }

@@ -698,8 +698,8 @@ bool BGSAnimationSystemUtils::NotifySinksAnimEvent(const BSTSmartPointer<BSAnima
     if (aspGraph) {
         BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*> psourceA(2);
         if (AnimationSystemUtils::GetEventSourcePointers(aspGraph, psourceA)) {
-            for (uint32_t i = 0; i < psourceA.size; ++i) {
-                psourceA[i]->Notify(BSAnimationGraphEvent(apRef, BSFixedString(apEvent), BSFixedString(apPayload)));
+            for (uint32_t uigraph = 0; uigraph < psourceA.size; ++uigraph) {
+                psourceA[uigraph]->Notify(BSAnimationGraphEvent(apRef, BSFixedString(apEvent), BSFixedString(apPayload)));
             }
             bResult = true;
         }

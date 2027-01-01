@@ -89,8 +89,8 @@ namespace BSScript
         // src: PC_PDB_2019 0x14270e450
         bool ReadableStringTable::StringTableScrapPage::ReadStringIntoBuffer(const BSStorage& aInput, unsigned int aLength, StringEntry& arNewString)
         {
-            const bool bRead = aInput.Read(aLength, pCurr) == BSStorageDefs::kSuccess;
-            if (bRead)
+            const bool retVal = aInput.Read(aLength, pCurr) == BSStorageDefs::kSuccess;
+            if (retVal)
             {
                 pCurr[aLength] = 0;
                 arNewString.pOriginalData = pCurr;
@@ -102,7 +102,7 @@ namespace BSScript
                 arNewString.pOriginalData = 0;
                 arNewString.ConvertedString = QEmptyString();
             }
-            return bRead;
+            return retVal;
         }
     }
 }
@@ -359,30 +359,30 @@ public:
 
 bool ReadableTypeTable::GetTypeIndexArray(const BSFixedString& asType, BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>& arIndexArray) const
 {
-    bool bSuccess = false;
+    bool bretVal = false;
     BSTSmartPointer<SaveTypeInfo, BSTSmartPointerIntrusiveRefCount> pInfo;
     if (pSaveTypeInfo)
     {
-        bSuccess = pSaveTypeInfo->GetAt(asType, pInfo) && pInfo;
-        bool bDone = false;
+        bretVal = pSaveTypeInfo->GetAt(asType, pInfo) && pInfo;
+        bool bdone = false;
         unsigned int uiTotalCount = 0;
 
-        while (bSuccess && !bDone)
+        while (bretVal && !bdone)
         {
-            bDone = (pInfo->sParentType.pData == BSShaderDataEmptyPath().pData);
+            bdone = (pInfo->sParentType.pData == BSShaderDataEmptyPath().pData);
             uiTotalCount += pInfo->kVariables.QSize();
-            if (!bDone)
+            if (!bdone)
             {
-                bSuccess = pSaveTypeInfo->GetAt(pInfo->sParentType, pInfo) && pInfo;
+                bretVal = pSaveTypeInfo->GetAt(pInfo->sParentType, pInfo) && pInfo;
             }
         }
 
-        if (bSuccess)
+        if (bretVal)
         {
             if (uiTotalCount > 0)
             {
                 arIndexArray.Clear(false);
-                if (BuildTypeIndexArrayRecursive(asType, arIndexArray)) bSuccess = true; else bSuccess = false;
+                if (BuildTypeIndexArrayRecursive(asType, arIndexArray)) bretVal = true; else bretVal = false;
             }
             else
             {
@@ -391,7 +391,7 @@ bool ReadableTypeTable::GetTypeIndexArray(const BSFixedString& asType, BSTObject
         }
     }
 
-    return bSuccess;
+    return bretVal;
 }
 
 } // namespace Internal
@@ -708,8 +708,8 @@ inline const VDescEntry_& NativeFunctionStub::VDescTable_::GetEntry(unsigned int
 // src: PC_PDB_2019 0x142710470
 bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arsVariableName) const
 {
-    const bool bValid = auiIndex < kDescTable.usTotalEntries;
-    if (bValid)
+    const bool bretVal = auiIndex < kDescTable.usTotalEntries;
+    if (bretVal)
     {
         arsVariableName = kDescTable.GetEntry(auiIndex).First;
     }
@@ -723,7 +723,7 @@ bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
         }
         arsVariableName = BSFixedString_QEmptyString_empty;
     }
-    return bValid;
+    return bretVal;
 }
 
 } }
@@ -1354,8 +1354,8 @@ struct BSTScatterTableBase
 
 void BSTScatterTableBase::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor aFunctor, bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = pTable;
-    if (entry)
+    BSTScatterTableEntry* pentry = pTable;
+    if (pentry)
     {
         uint32_t remaining = uiSize;
         if (remaining)
@@ -1363,20 +1363,20 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFu
             do
             {
                 --remaining;
-                if (entry->pNext)
+                if (pentry->pNext)
                 {
-                    aFunctor(entry->Key, entry->Value);
-                    SaveTypeInfo* value = entry->Value;
-                    entry->pNext = 0;
+                    aFunctor(pentry->Key, pentry->Value);
+                    SaveTypeInfo* value = pentry->Value;
+                    pentry->pNext = 0;
                     if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
                     {
                         value->~SaveTypeInfo();
                         SaveTypeInfoBlock* block = (SaveTypeInfoBlock*)((char*)value - 8);
                         block->heap->Deallocate(block);
                     }
-                    entry->Key.~BSFixedString();
+                    pentry->Key.~BSFixedString();
                 }
-                ++entry;
+                ++pentry;
             } while (remaining != 0);
         }
         if (abFreeMemory)
@@ -1609,9 +1609,9 @@ bool BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35(const BS
     bSuccess = aStringTable.ReadString(aInput, svarName) &&
                aStringTable.ReadString(aInput, svarTypeName);
     if (bSuccess && abParseVars) {
-      unsigned int uiIndex;
+      unsigned int uiloadedTypeVarIndex;
       bool bFailed = true;
-      if (aVarLookup.GetAt(svarName, uiIndex)) {
+      if (aVarLookup.GetAt(svarName, uiloadedTypeVarIndex)) {
         BSScript::TypeInfo kvarType;
         if (BSScript::StringAsType(svarTypeName, arVM, kvarType)) {
           // Q14: the result is bound to a reference.
@@ -1621,7 +1621,7 @@ bool BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35(const BS
             CachedLambdaErrorMessage error(&BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_vftable, &captures);
             arVM.PostCachedErrorToLogger(error, 1);
           } else {
-            varIndiciesA.push_back(uiIndex);
+            varIndiciesA.push_back(uiloadedTypeVarIndex);
             bFailed = false;
           }
         } else {
@@ -1934,13 +1934,13 @@ bool BSScript_Internal_ReadAndParseVars_lambda_4b21981f_lambda_3175fb01(
     bResult = aStringTable.ReadString(aInput, svarName) &&
               aStringTable.ReadString(aInput, svarTypeName);
     if (bResult && abParseVars) {
-      uint32_t uiIndex;
-      bool bValid = false;
-      if (aVarLookup.GetAt(svarName, uiIndex)) {
+      uint32_t uiloadedTypeVarIndex;
+      bool bvarIsValid = false;
+      if (aVarLookup.GetAt(svarName, uiloadedTypeVarIndex)) {
         TypeInfo kvarType;
         if (StringAsType(svarTypeName, arVM, kvarType)) {
-          bValid = aValidateTypeFunctor(svarName, kvarType);
-          if (!bValid) {
+          bvarIsValid = aValidateTypeFunctor(svarName, kvarType);
+          if (!bvarIsValid) {
             VariableTypeText text = {svarName, abIsStruct, asObjTypeName,
                                      svarTypeName};
             CachedErrorMessageImpl<VariableTypeText, &BSScript_Internal_CachedErrorMessageImpl_lambda_9dc072ec_vftable> message(
@@ -1960,8 +1960,8 @@ bool BSScript_Internal_ReadAndParseVars_lambda_4b21981f_lambda_3175fb01(
             text);
         arVM.PostCachedErrorToLogger(message, 1);
       }
-      if (bValid)
-        varIndiciesA.push_back(uiIndex);
+      if (bvarIsValid)
+        varIndiciesA.push_back(uiloadedTypeVarIndex);
       else
         varIndiciesA.push_back(0xffffffff);
     }

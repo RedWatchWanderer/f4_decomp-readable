@@ -81,18 +81,18 @@ Device* BSKeyboardDevice_ctor(Device* device)
     NiMemStream_ctor_uint64(&stream, KeyboardMapString, 0x56c);
     BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(device, &stream);
 
-    char* end = klid + 8;
+    char* lastchar = klid + 8;
     if (GetKeyboardLayoutNameA(klid)) {
-        uint16_t layout = (uint16_t)strtol(klid, &end, 16);
-        const char* name;
+        uint16_t layout = (uint16_t)strtol(klid, &lastchar, 16);
+        const char* plocaleDiffString;
         switch (layout) {
-        case 0x407: name = KeyboardMapLocaleDiffs_DE; break;
-        case 0x40c: name = KeyboardMapLocaleDiffs_FR; break;
-        case 0x410: name = KeyboardMapLocaleDiffs_IT; break;
-        case 0x80a: name = KeyboardMapLocaleDiffs_ES; break;
+        case 0x407: plocaleDiffString = KeyboardMapLocaleDiffs_DE; break;
+        case 0x40c: plocaleDiffString = KeyboardMapLocaleDiffs_FR; break;
+        case 0x410: plocaleDiffString = KeyboardMapLocaleDiffs_IT; break;
+        case 0x80a: plocaleDiffString = KeyboardMapLocaleDiffs_ES; break;
         default: goto cleanup;
         }
-        NiMemStream_ctor_uint64(&diffStream, name, strlen(name));
+        NiMemStream_ctor_uint64(&diffStream, plocaleDiffString, strlen(plocaleDiffString));
         BSKeyboardDevice_LoadLocaleDiffsFromStream(device, &diffStream);
         NiMemStream_dtor(&diffStream);
     }

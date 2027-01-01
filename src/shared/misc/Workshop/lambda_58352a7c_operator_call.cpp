@@ -278,7 +278,7 @@ static inline bool HasKeyword(const TESObjectREFR& r, const BGSKeyword* k) { ret
 // src: PC_PDB_2019 0x140202360
 bool lambda_58352a7c0672e3ce445d6e4d5e18229a::operator()(const TESObjectREFR& arItem) const
 {
-    bool bResult = false;
+    bool result = false;
     if (BaseValue(arItem, *ActorValue::QInstance().pPOWER_RADIATION) > 0.0f)
     {
         if (Value(arItem, *ActorValue::QInstance().pWORKSHOP_POWER_CONNECTION) != 0.0f || HasKeyword(arItem, PowerUtils_PowerConnectionKeyword_pForm))
@@ -286,11 +286,11 @@ bool lambda_58352a7c0672e3ce445d6e4d5e18229a::operator()(const TESObjectREFR& ar
             if (!(BaseValue(arItem, *ActorValue::QInstance().pPOWER_GENERATED) > 0.0f))
             {
                 const unsigned int formID = arItem.GetFormID();
-                ConnectionSet* adjacentSet = NULL;
-                if (GetAt(__this->AdjacencyMap, formID, adjacentSet) && adjacentSet)
-                    bResult = HasNoConnector(*adjacentSet);
+                ConnectionSet* padjacencySet = NULL;
+                if (GetAt(__this->AdjacencyMap, formID, padjacencySet) && padjacencySet)
+                    result = HasNoConnector(*padjacencySet);
             }
         }
     }
-    return bResult;
+    return result;
 }

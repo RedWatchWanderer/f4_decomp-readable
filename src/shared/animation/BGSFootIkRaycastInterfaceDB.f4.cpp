@@ -435,12 +435,12 @@ hkBool CachedRaycastData::castRay(const hkVector4f& arFromWS, const hkVector4f& 
     ExtractCastInfo(hRefr);
 
     hkSimdFloat32 scale = hkSimdFloat32::fromFloat(fBS2HkScaleSC_BGSFootIkRaycastInterfaceDB);
-    hkVector4f from;
-    from.setMul(arFromWS, scale);
+    hkVector4f hkFrom;
+    hkFrom.setMul(arFromWS, scale);
     hkVector4f to;
     to.setMul(arToWS, scale);
 
-    bhkPickData pickData(CFilter(uiGroup << 16), from, to);
+    bhkPickData pickData(CFilter(uiGroup << 16), hkFrom, to);
     pickData.CustomCollideLayers = 0x8002200e;
     if (pWorld)
     {
@@ -829,12 +829,12 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
     if (spref)
     {
         Actor* pActor = spref->cFormType == FORM_TYPE_ACHR ? static_cast<Actor*>(spref.m_pObject) : 0;
-        bhkCharacterController* pController;
-        if (pActor && (pController = pActor->GetCharController()) != 0)
+        bhkCharacterController* pcon;
+        if (pActor && (pcon = pActor->GetCharController()) != 0)
         {
             bUseWorldRaycast = pActor->pRace && pActor->pRace->GetIgnoreSelfCollision();
-            uiGroup = pController->bhkNPCollisionObject_GetCollisionFilterInfo().GetSystemGroup();
-            pWorld = pController->GetWorldImpl();
+            uiGroup = pcon->bhkNPCollisionObject_GetCollisionFilterInfo().GetSystemGroup();
+            pWorld = pcon->GetWorldImpl();
         }
         else
         {
@@ -884,13 +884,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
+        ScatterEntry* phead = &entries[hash & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) ScatterEntry(*key, *value, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            ScatterEntry* cur = phead;
             do {
                 if (cur->Key == *key) {
                     cur->Value = *value;
@@ -903,18 +903,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) ScatterEntry(*key, *value, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->pNext = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        pcoll->pNext = freeEntry;
+                        new (phead) ScatterEntry(*key, *value, sentinel);
                     }
                     result = true;
                 }

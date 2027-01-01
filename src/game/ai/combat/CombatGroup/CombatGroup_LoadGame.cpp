@@ -286,13 +286,13 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     unsigned uiLocationCount = apLoadGameBuffer->LoadVariableSizedValue();
     SearchLocations.SetSize(uiLocationCount);
     for (unsigned i = 0; i < uiLocationCount; ++i) {
-      CombatSearchLocation &loc = SearchLocations[i];
-      LoadHandle<Actor>(apLoadGameBuffer, loc.hActor);
-      BGSWorldLocation_LoadGame(&loc.Location, apLoadGameBuffer);
-      AITimeStamp_LoadGame(&loc.ts, apLoadGameBuffer);
-      apLoadGameBuffer->LoadDataEndian(&loc.eType, 4, 4);
-      apLoadGameBuffer->LoadDataEndian(&loc.fRadius, 4, 4);
-      CombatFlagsT_int_LoadGame(&loc.flags, apLoadGameBuffer);
+      CombatSearchLocation &searchLoc = SearchLocations[i];
+      LoadHandle<Actor>(apLoadGameBuffer, searchLoc.hActor);
+      BGSWorldLocation_LoadGame(&searchLoc.Location, apLoadGameBuffer);
+      AITimeStamp_LoadGame(&searchLoc.ts, apLoadGameBuffer);
+      apLoadGameBuffer->LoadDataEndian(&searchLoc.eType, 4, 4);
+      apLoadGameBuffer->LoadDataEndian(&searchLoc.fRadius, 4, 4);
+      CombatFlagsT_int_LoadGame(&searchLoc.flags, apLoadGameBuffer);
     }
 
     unsigned uiDoorCount = apLoadGameBuffer->LoadVariableSizedValue();

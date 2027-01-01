@@ -425,11 +425,11 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
     y -= iy;
     ix &= 255;
     iy &= 255;
-    float a = fade(x), v = fade(y);
+    float a = fade(x), b = fade(y);
     int nx = nextCell(ix, frequencyX, tileX);
     int ny = nextCell(iy, frequencyY, tileY);
-    int xy00 = p[ix] + iy, xy10 = p[nx] + iy;
-    int xy01 = p[ix] + ny, xy11 = p[nx] + ny;
+    int AA = p[ix] + iy, BA = p[nx] + iy;
+    int AB = p[ix] + ny, xy11 = p[nx] + ny;
     const float farX = x - 1.0f, farY = y - 1.0f;
     float upperRight;
     switch (p[xy11] & 7) {
@@ -443,7 +443,7 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
     default: upperRight = -farY; break;
     }
     float upperLeft;
-    switch (p[xy01] & 7) {
+    switch (p[AB] & 7) {
     case 0: upperLeft = x + farY; break;
     case 1: upperLeft = x - farY; break;
     case 2: upperLeft = farY - x; break;
@@ -454,7 +454,7 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
     default: upperLeft = -farY; break;
     }
     float lowerRight;
-    switch (p[xy10] & 7) {
+    switch (p[BA] & 7) {
     case 0: lowerRight = farX + y; break;
     case 1: lowerRight = farX - y; break;
     case 2: lowerRight = y - farX; break;
@@ -465,7 +465,7 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
     default: lowerRight = -y; break;
     }
     float lowerLeft;
-    switch (p[xy00] & 7) {
+    switch (p[AA] & 7) {
     case 0: lowerLeft = x + y; break;
     case 1: lowerLeft = x - y; break;
     case 2: lowerLeft = y - x; break;
@@ -475,7 +475,7 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
     case 6: lowerLeft = y; break;
     default: lowerLeft = -y; break;
     }
-    return interpolate(v, interpolate(a, lowerLeft, lowerRight), interpolate(a, upperLeft, upperRight));
+    return interpolate(b, interpolate(a, lowerLeft, lowerRight), interpolate(a, upperLeft, upperRight));
 }
 }   // namespace ns_ImageSpaceEffectNoise_ImprovedNoise2
 

@@ -308,8 +308,8 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
         int16_t best = arDetectionData.DetectionLevel.sSoundLevel;
         if (arDetectionData.DetectionLevel.sVisualLevel > best) best = arDetectionData.DetectionLevel.sVisualLevel;
         if (best < 0) {
-            int reaction = GetFactionFightReaction(&arTarget);
-            if (reaction != 2 && reaction != 3) {
+            int ereaction = GetFactionFightReaction(&arTarget);
+            if (ereaction != 2 && ereaction != 3) {
                 bool go = true;
                 if (!pCombatController && !arTarget.pCombatController) {
                     if (&arTarget != TESObjectREFR_pPlayerRefr) go = false;
@@ -357,10 +357,10 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
                         diff.x = rEventLocation.x - location.x;
                         diff.y = rEventLocation.y - location.y;
                         diff.z = rEventLocation.z - location.z;
-                        float d2 = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
+                        float fsquaredDistance = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
                         eventDetectionData.fSoundDetectionDistance = range;
                         eventDetectionData.fVisualDetectionDistance = range;
-                        if (d2 < range * range) {
+                        if (fsquaredDistance < range * range) {
                             NiPointer<TESObjectREFR> speventRef;
                             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ev->hRef, speventRef);
                             if (speventRef.m_pObject)
@@ -377,7 +377,7 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
                                 eventDetectionData.bLOS = false;
                             }
                             int lvl = eventDetectionData.bExterior ? iDetectEventLightLevelExterior_uValue_str : iDetectEventLightLevelInterior_uValue_str;
-                            eventDetectionData.fTargetDistance = sqrtf(d2);
+                            eventDetectionData.fTargetDistance = sqrtf(fsquaredDistance);
                             eventDetectionData.fModifiedLightLevel = (float)lvl;
                             eventDetectionData.iTargetActionSound = ev->iActionValue;
                             AiFormulas::CalculateDetectionEventFormula(eventDetectionData);

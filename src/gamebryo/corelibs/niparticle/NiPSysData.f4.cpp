@@ -159,14 +159,14 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
     if (colors)
         pkDest->colors = static_cast<NiColorA*>(NiMalloc(vertexCount * sizeof(NiColorA)));
 
-    NiQuaternion* newRotations = 0;
+    NiQuaternion* pkRotations = 0;
     if (rotations)
     {
-        newRotations = new NiQuaternion[vertexCount];
+        pkRotations = new NiQuaternion[vertexCount];
         unsigned int bytes = vertexCount * sizeof(NiQuaternion);
-        memcpy_s(newRotations, bytes, rotations, bytes);
+        memcpy_s(pkRotations, bytes, rotations, bytes);
     }
-    pkDest->ReplaceRotations(newRotations);
+    pkDest->ReplaceRotations(pkRotations);
 
     float* newRadii = static_cast<float*>(NiMalloc(vertexCount * sizeof(float)));
     unsigned int floatBytes = vertexCount * sizeof(float);
@@ -186,10 +186,10 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
     }
     if (rotationAxes)
     {
-        NiPoint3* axes = new NiPoint3[vertexCount];
+        NiPoint3* pfAxes = new NiPoint3[vertexCount];
         unsigned int bytes = vertexCount * sizeof(NiPoint3);
-        memcpy_s(axes, bytes, rotationAxes, bytes);
-        pkDest->ReplaceRotationAxes(axes);
+        memcpy_s(pfAxes, bytes, rotationAxes, bytes);
+        pkDest->ReplaceRotationAxes(pfAxes);
     }
     if (textureIndices)
     {
@@ -200,10 +200,10 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
     }
     if (subTextureOffsets)
     {
-        NiColorA* offsets = static_cast<NiColorA*>(NiMalloc(subTextureCount * sizeof(NiColorA)));
+        NiColorA* pkSubTextureOffsets = static_cast<NiColorA*>(NiMalloc(subTextureCount * sizeof(NiColorA)));
         unsigned int bytes = subTextureCount * sizeof(NiColorA);
-        memcpy_s(offsets, bytes, subTextureOffsets, bytes);
-        pkDest->ReplaceSubTextureOffsets(offsets, subTextureCount);
+        memcpy_s(pkSubTextureOffsets, bytes, subTextureOffsets, bytes);
+        pkDest->ReplaceSubTextureOffsets(pkSubTextureOffsets, subTextureCount);
     }
     pkDest->textureAspectRatio = textureAspectRatio;
     pkDest->flags.Set(0, flags.Get(0));
@@ -213,25 +213,25 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
     pkDest->aspectParameters[1] = aspectParameters[1];
     pkDest->aspectParameters[2] = aspectParameters[2];
 
-    NiParticleInfo* info = 0;
+    NiParticleInfo* pkParticleInfo = 0;
     if (m_pkParticleInfo)
     {
-        info = new NiParticleInfo[vertexCount];
+        pkParticleInfo = new NiParticleInfo[vertexCount];
         unsigned int bytes = vertexCount * sizeof(NiParticleInfo);
-        memcpy_s(info, bytes, m_pkParticleInfo, bytes);
+        memcpy_s(pkParticleInfo, bytes, m_pkParticleInfo, bytes);
     }
     delete[] pkDest->m_pkParticleInfo;
-    pkDest->m_pkParticleInfo = info;
+    pkDest->m_pkParticleInfo = pkParticleInfo;
 
-    float* speeds = 0;
+    float* pfRotationSpeeds = 0;
     if (m_pfRotationSpeeds)
     {
-        speeds = static_cast<float*>(NiMalloc(vertexCount * sizeof(float)));
+        pfRotationSpeeds = static_cast<float*>(NiMalloc(vertexCount * sizeof(float)));
         unsigned int bytes = vertexCount * sizeof(float);
-        memcpy_s(speeds, bytes, m_pfRotationSpeeds, bytes);
+        memcpy_s(pfRotationSpeeds, bytes, m_pfRotationSpeeds, bytes);
     }
     NiFree(pkDest->m_pfRotationSpeeds);
-    pkDest->m_pfRotationSpeeds = speeds;
+    pkDest->m_pfRotationSpeeds = pfRotationSpeeds;
     pkDest->m_usNumAddedParticles = m_usNumAddedParticles;
     pkDest->m_usAddedParticlesBase = m_usAddedParticlesBase;
     pkDest->bound.Set(bound.m_kCenter, bound.radius);

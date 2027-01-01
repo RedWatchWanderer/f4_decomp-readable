@@ -89,10 +89,10 @@ public:
 // src: PC_PDB_2019 0x141c52eb0
 NiAnimationKey* NiTCBPosKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
 {
-    NiTCBPosKey* pkKeys = new NiTCBPosKey[uiNumKeys];
+    NiTCBPosKey* pkTCBPosKeys = new NiTCBPosKey[uiNumKeys];
     for (unsigned int ui = 0; ui < uiNumKeys; ui++)
-        pkKeys[ui].LoadBinary(stream);
-    return pkKeys;
+        pkTCBPosKeys[ui].LoadBinary(stream);
+    return pkTCBPosKeys;
 }
 }   // namespace ns_NiTCBPosKey_CreateFromStream
 

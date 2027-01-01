@@ -568,11 +568,11 @@ public:
 // src: RTTI TESActorBaseData and public BaseFormComponent slot 4.
 void TESActorBaseData::InitComponent(TESForm *owner) {
   MemoryContext context(98);
-  TESFile *file = owner ? TESForm_GetFile(owner, -1) : 0;
+  TESFile *pownerFile = owner ? TESForm_GetFile(owner, -1) : 0;
   for (FactionIterator it = FactionsA.begin(); it != FactionsA.end();) {
     if (it->faction) {
       unsigned factionID = storedID(it->faction);
-      TESForm_AddCompileIndex(factionID, file);
+      TESForm_AddCompileIndex(factionID, pownerFile);
       it->faction = dynamic_cast<TESFaction *>(TESForm_GetFormByNumericID(factionID));
       if (it->faction) {
         ++it;
@@ -583,8 +583,8 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
   }
 
   unsigned tempID;
-  linkFile(pVoiceType, file, tempID);
-  linkFile(pDeathItem, file, tempID);
+  linkFile(pVoiceType, pownerFile, tempID);
+  linkFile(pDeathItem, pownerFile, tempID);
   if (linkTemplate(pBaseTemplateForm, owner, tempID) && pBaseTemplateForm &&
       !pBaseTemplateForm->isActorTemplate())
     pBaseTemplateForm = 0;
@@ -942,21 +942,21 @@ bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
             return true;
 
         AttachedObject** slots = set->ppTemplateFormA;
-        bool found = false;
+        bool blev = false;
         if (slots)
         {
             uint32_t i = 0;
             uint32_t bit = 1;
             for (; i < 13; ++i)
             {
-                if (found)
+                if (blev)
                     break;
-                found = (mask & bit) > 0 && *slots && (*slots)->cFormType == 0x2e;
+                blev = (mask & bit) > 0 && *slots && (*slots)->cFormType == 0x2e;
                 bit = _rotl(bit, 1);
                 ++slots;
             }
         }
-        return found;
+        return blev;
     }
     return false;
 }
@@ -1422,12 +1422,12 @@ unsigned short TESActorBaseData::GetLevel() const
     unsigned short level = this->actorData_sLevel;
 
     if (pcLevelMult) {
-        float mult = (float)level * 0.001f;
+        float fmult = (float)level * 0.001f;
 
         TESNPC* npc = pPlayer_2->actorBase;
-        TESActorBaseData* base = npc;
-        if (base != 0) {
-            level = (unsigned short)((float)base->actorData_sLevel * mult);
+        TESActorBaseData* pPlayerNPC = npc;
+        if (pPlayerNPC != 0) {
+            level = (unsigned short)((float)pPlayerNPC->actorData_sLevel * fmult);
         }
 
         if (this->actorData_usCalcLevelMin != 0 && level < this->actorData_usCalcLevelMin) {
@@ -1585,8 +1585,8 @@ extern PlayerCharacter* pPlayer_2;
 int TESActorBaseData::GetFactionReaction(TESActorBase* apActorBase, int& airank) throw()
 {
     int iBestReaction = 0;
-    int iBestRank = 0;
-    int iWorstRank = 0;
+    int ihighrank = 0;
+    int ilowrank = 0;
     int iWorstReaction = 10000;
 
     for (FACTION_RANK& mine : FactionsA) {
@@ -1598,10 +1598,10 @@ int TESActorBaseData::GetFactionReaction(TESActorBase* apActorBase, int& airank)
                 }
                 int iReaction = mine.pFaction->GetReaction(theirs.pFaction);
                 if (theirs.pFaction == mine.pFaction && iBestReaction < iReaction) {
-                    iBestRank = theirs.cRank;
+                    ihighrank = theirs.cRank;
                     iBestReaction = iReaction;
                 } else if (iReaction != 0 && iWorstReaction > iReaction) {
-                    iWorstRank = theirs.cRank;
+                    ilowrank = theirs.cRank;
                     iWorstReaction = iReaction;
                 }
             }
@@ -1609,11 +1609,11 @@ int TESActorBaseData::GetFactionReaction(TESActorBase* apActorBase, int& airank)
     }
 
     if (iBestReaction != 0) {
-        airank = iBestRank;
+        airank = ihighrank;
         return iBestReaction;
     }
     if (iWorstReaction != 10000) {
-        airank = iWorstRank;
+        airank = ilowrank;
         return iWorstReaction;
     }
     return 0;
@@ -1715,9 +1715,9 @@ void TESActorBaseData_AddFormChange(TESActorBaseData_AddFormChange_Inner* part)
 {
     if (part)
     {
-        TESActorBaseData_AddFormChange_Outer* outer = reinterpret_cast<TESActorBaseData_AddFormChange_Outer*>(reinterpret_cast<char*>(part) - 0x68);
-        if (outer)
-            outer->Run();
+        TESActorBaseData_AddFormChange_Outer* pactbase = reinterpret_cast<TESActorBaseData_AddFormChange_Outer*>(reinterpret_cast<char*>(part) - 0x68);
+        if (pactbase)
+            pactbase->Run();
     }
 }
 
@@ -1749,9 +1749,9 @@ void TESActorBaseData_RemoveFormChange(TESActorBaseData_RemoveFormChange_Inner* 
 {
     if (part)
     {
-        TESActorBaseData_RemoveFormChange_Outer* outer = reinterpret_cast<TESActorBaseData_RemoveFormChange_Outer*>(reinterpret_cast<char*>(part) - 0x68);
-        if (outer)
-            outer->Run();
+        TESActorBaseData_RemoveFormChange_Outer* pactbase = reinterpret_cast<TESActorBaseData_RemoveFormChange_Outer*>(reinterpret_cast<char*>(part) - 0x68);
+        if (pactbase)
+            pactbase->Run();
     }
 }
 
@@ -1989,26 +1989,26 @@ inline signed char GetFactionRank(const TESActorBaseData& arData, const TESFacti
 // src: PC_PDB_2019 0x14014a0d0
 void TESActorBaseData::SetPCFactionFlags(PC_FACTION_FLAG aeflag)
 {
-    void (*pSetFlag)(TESFaction*) = 0;
+    void (*pfunc)(TESFaction*) = 0;
     switch (aeflag)
     {
     case PC_FACTIONFLAG_MURDER:
-        pSetFlag = &SetFactionPCMurder;
+        pfunc = &SetFactionPCMurder;
         break;
     case PC_FACTIONFLAG_ATTACK:
-        pSetFlag = &SetFactionPCAttack;
+        pfunc = &SetFactionPCAttack;
         break;
     case PC_FACTIONFLAG_PLAYER_IS_ENEMY:
-        pSetFlag = &SetFactionPCAnEnemy;
+        pfunc = &SetFactionPCAnEnemy;
         break;
     }
-    if (pSetFlag)
+    if (pfunc)
     {
         for (BSTArray<FACTION_RANK>::const_iterator it = FactionsA.begin(), itEnd = FactionsA.end(); it != itEnd; ++it)
         {
             TESFaction* pFaction = it->pFaction;
             if (pFaction && GetFactionRank(pPlayer_2->GetActorBase()->kActorBaseData, pFaction) != -1)
-                pSetFlag(it->pFaction);
+                pfunc(it->pFaction);
         }
     }
 }
@@ -2505,9 +2505,9 @@ bool BSTArray_CopyTo_FACTION_RANK(const Unknown_Array* source, Unknown_Array* ar
         arDestArray->BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetSize(source->size);
     } else if (arDestArray->capacity >= source->size || arDestArray->Reserve(source->size)) {
         uint32_t i = 0;
-        uint32_t count = arDestArray->size;
+        uint32_t originalSize = arDestArray->size;
         for (auto& item : *source) {
-            if (i < count) {
+            if (i < originalSize) {
                 arDestArray->Data()[i] = item;
                 ++i;
             } else {
@@ -2524,9 +2524,9 @@ bool BSTArray_CopyTo_FACTION_RANK(const Unknown_Array* source, Unknown_Array* ar
 // @f4 0x14014ab00  bscore/bstarrayalg.h:197
 uint32_t Find_TESFaction(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x408);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 0x408);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < size && idx == static_cast<uint32_t>(-1); ++i) {
+    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
         const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
             ? reinterpret_cast<const uint64_t*>(arr + 8)
             : *reinterpret_cast<const uint64_t* const*>(arr + 8);
@@ -2766,13 +2766,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCh
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -2786,22 +2786,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCh
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLevCharacter(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -3573,13 +3573,13 @@ uint32_t BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Add(SmallPointerArr
 {
     const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
     SmallPointerAllocator allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (index != uint32_t(-1))
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
+    if (iindex != uint32_t(-1))
     {
         void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + index) void*(aValue);
+        new (entries + iindex) void*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Add
 
@@ -3945,21 +3945,21 @@ struct BSTScatterTableKernel {
 };
 
 TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* res = 0;
+    TableEntry* presult = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->next) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->next) {
             uint64_t k = aKey;
             do {
-                if (entry->key == k) {
-                    res = entry;
+                if (pentry->key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->next;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2
 
@@ -4418,33 +4418,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_TESLevCharacter()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* data = (BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* data = (BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESLevCharacter

@@ -314,10 +314,10 @@ void BSMasterParticleSystem_UpdateSelectedDownwardPass(BSMasterParticleSystem* d
     }
     float newValue = UpdateData->fTime + data->fMasterPSysTime;
     data->fMasterPSysTime = newValue;
-    float old = UpdateData->fTime;
+    float foldTime = UpdateData->fTime;
     UpdateData->fTime = newValue;
     NiNode_UpdateSelectedDownwardPass(data, UpdateData, uFlags);
-    UpdateData->fTime = old;
+    UpdateData->fTime = foldTime;
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateSelectedDownwardPass
 
@@ -361,10 +361,10 @@ void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, u
     if (usActiveEmitterObjCount != 0 || ChildHasActiveParticles()) {
         float fTime = UpdateData.fTime + fMasterPSysTime;
         fMasterPSysTime = fTime;
-        float fOldTime = UpdateData.fTime;
+        float foldTime = UpdateData.fTime;
         UpdateData.fTime = fTime;
         NiNode::UpdateRigidDownwardPass(UpdateData, uFlags);
-        UpdateData.fTime = fOldTime;
+        UpdateData.fTime = foldTime;
     }
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateRigidDownwardPass
@@ -534,9 +534,9 @@ void BSMasterParticleSystem::ClearAllParticles()
     uint32_t count = ChildParticles_iSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        FlagHolder* holder = ChildParticles_pBuffer[i];
-        if (holder)
-            holder->flag19c = 1;
+        FlagHolder* pparticleSystem = ChildParticles_pBuffer[i];
+        if (pparticleSystem)
+            pparticleSystem->flag19c = 1;
     }
 }
 }   // namespace ns_BSMasterParticleSystem_ClearAllParticles
@@ -827,32 +827,32 @@ struct DebugInfo
 // Fills result with up to ten entries that carry a node of the wanted type.
 void BSMasterParticleSystem_GetDebugInfo(const BSMasterParticleSystem* owner, DebugInfo* apInfo)
 {
-    uint32_t total = 0;
-    uint32_t count = owner->ChildParticles_iSize;
-    if (count > 10)
-        count = 10;
-    for (uint32_t i = 0; i < count; ++i)
+    uint32_t uimodifierCount = 0;
+    uint32_t uicount = owner->ChildParticles_iSize;
+    if (uicount > 10)
+        uicount = 10;
+    for (uint32_t i = 0; i < uicount; ++i)
     {
-        Entry* entry = owner->ChildParticles_pBuffer[i];
-        if (!entry)
+        Entry* pparticleSystem = owner->ChildParticles_pBuffer[i];
+        if (!pparticleSystem)
             continue;
-        Node* found = 0;
-        for (Node* node = entry->m_spControllers; node; node = node->next)
+        Node* pemitctlr = 0;
+        for (Node* node = pparticleSystem->m_spControllers; node; node = node->next)
         {
             if (node->GetType() == &BSPSysMultiTargetEmitterCtlr_ms_RTTI)
-                found = node;
+                pemitctlr = node;
         }
-        if (!found)
+        if (!pemitctlr)
             continue;
-        apInfo->pChildName[i] = BSFixedString_QString(&entry->m_kName);
-        apInfo->uiChildMaxEmitterCount[i] = found->value;
-        apInfo->uiChildMaxParticleCount[i] = entry->m_spModelData->first;
-        apInfo->uiChildParticleCount[i] = entry->m_spModelData->second;
-        total += entry->weight;
+        apInfo->pChildName[i] = BSFixedString_QString(&pparticleSystem->m_kName);
+        apInfo->uiChildMaxEmitterCount[i] = pemitctlr->value;
+        apInfo->uiChildMaxParticleCount[i] = pparticleSystem->m_spModelData->first;
+        apInfo->uiChildParticleCount[i] = pparticleSystem->m_spModelData->second;
+        uimodifierCount += pparticleSystem->weight;
     }
-    apInfo->uiChildCount = count;
+    apInfo->uiChildCount = uicount;
     apInfo->uiEmitterCount = owner->lEmitterObjList_iSize;
-    apInfo->uiModifierCount = total;
+    apInfo->uiModifierCount = uimodifierCount;
 }
 }   // namespace ns_BSMasterParticleSystem_GetDebugInfo
 
@@ -1443,9 +1443,9 @@ uint32_t BSTArray_NiParticles_BSTArrayHeapAllocator_Add(KeywordPointerArray* arr
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
+    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
+    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
+    return iindex;
 }
 
 // @f4 0x141cfb2c0  bscore/BSTArray.inl:731
@@ -1705,24 +1705,24 @@ struct PointerArray {
 // Sets the element count, growing the block when needed.
 bool BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (array->allocator.data) {
             array->base.size = 0;
         }
     } else if (aiNewSize == array->base.size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > array->allocator.capacity) {
         if (array->allocator.capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
+            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
+            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
         }
     }
-    if (ok) {
+    if (bres) {
         array->base.size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize
 

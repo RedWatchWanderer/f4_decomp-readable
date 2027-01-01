@@ -153,7 +153,7 @@ void ItemChangeComparator::CompareItem(const BGSInventoryItem &arItem,
   }
   case 29: { // Armor
     BGSObjectInstance armorInst(object, 0);
-    unsigned slots = object->GetFilledSlots();
+    unsigned uislots = object->GetFilledSlots();
     bool equipped = !abInContainer && arItem.IsEquipped(auiStackID);
     float armorRating;
     if (equipped && abReturnDelta)
@@ -167,15 +167,15 @@ void ItemChangeComparator::CompareItem(const BGSInventoryItem &arItem,
     ariValueDelta = arItem.GetInventoryValue(auiStackID, false);
     if (abReturnDelta) {
       BSTArray<TESForm *, BSScrapArrayAllocator> formsA;
-      for (unsigned i = 0; !equipped && i < 32; ++i) {
-        if ((slots & (1u << i)) == 0)
+      for (unsigned uiarmorSlot = 0; !equipped && uiarmorSlot < 32; ++uiarmorSlot) {
+        if ((uislots & (1u << uiarmorSlot)) == 0)
           continue;
         const BSTTuple<float, TESForm *> *ratings =
             static_cast<const BSTTuple<float, TESForm *> *>(ArmorRatingsA.data);
-        if (formsA.Find(ratings[i].second) == ~0u) {
-          arfStatDelta -= ratings[i].first;
-          formsA.Add(ratings[i].second);
-          ariValueDelta -= ArmorValuesA[i];
+        if (formsA.Find(ratings[uiarmorSlot].second) == ~0u) {
+          arfStatDelta -= ratings[uiarmorSlot].first;
+          formsA.Add(ratings[uiarmorSlot].second);
+          ariValueDelta -= ArmorValuesA[uiarmorSlot];
         }
       }
     }

@@ -104,10 +104,10 @@ enum { kFactionFormType = 0x0E };
 
 // src: PC_PDB_2019 0x14030a990
 bool DoorLock::CanActorIgnoreDoorLock(const ActorLockData& arActorLockData, bool abmovement) const {
-    bool canIgnoreLock = false;
+    bool bretval = false;
     // Q14: a meaning-preserving conditional store: it keeps the flag a value the compiler reads back
     // (esi) at the two returns instead of folding them to a constant false.
-    canIgnoreLock = abmovement ? false : canIgnoreLock;
+    bretval = abmovement ? false : bretval;
 
     if ((LockData.cFlags & REFR_LOCK::kLocked) == 0) {
         return true;
@@ -124,7 +124,7 @@ bool DoorLock::CanActorIgnoreDoorLock(const ActorLockData& arActorLockData, bool
             }
         }
         if (pTeleportDoorCell && pTeleportDoorCell->GetOwner() && !pTeleportDoorCell->IsActorBaseCellOwner(arActorLockData.pActorBase)) {
-            return canIgnoreLock;
+            return bretval;
         }
 
         return true;
@@ -149,11 +149,11 @@ checkOwnership:
     }
     if (arActorLockData.bIsGuard && arActorLockData.bIsAlarmed) {
         if (LockData.cBaseLevel < iLockLevelMaxImpossible.uValue.i) {
-            canIgnoreLock = true;
+            bretval = true;
         }
-        return canIgnoreLock;
+        return bretval;
     }
-    return canIgnoreLock;
+    return bretval;
 }
 }   // namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData
 
@@ -208,15 +208,15 @@ bool DoorLock::IsAnOwner(const ActorLockData& arActorLockData, bool abUseFaction
         bretval = true;
         if (pOwnershipForm != reinterpret_cast<TESForm*>(arActorLockData.pActorBase))
         {
-            TESFaction* pFaction = 0;
+            TESFaction* pfac = 0;
             if (pOwnershipForm->cFormType == FACT_ID)
-                pFaction = reinterpret_cast<TESFaction*>(pOwnershipForm);
-            if (!pFaction || !abUseFaction)
+                pfac = reinterpret_cast<TESFaction*>(pOwnershipForm);
+            if (!pfac || !abUseFaction)
             {
                 if (!pOwnershipGlobal || 0.0f == pOwnershipGlobal->fValue)
                     bretval = false;
             }
-            if (pFaction && arActorLockData.pActorBase && arActorLockData.pActorBase->kActorBaseData.GetFactionRank(pFaction, false) < iOwnershipRank)
+            if (pfac && arActorLockData.pActorBase && arActorLockData.pActorBase->kActorBaseData.GetFactionRank(pfac, false) < iOwnershipRank)
                 bretval = false;
         }
     }

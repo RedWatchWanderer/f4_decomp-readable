@@ -42,21 +42,21 @@ public:
 
 bool WaterNodeAndTangentModifyFunctor::operator()(BSPathingNode& arNodeToModify) const
 {
-    BSPathingLocation nodeLoc(arNodeToModify.Location);
-    NiPoint3 nodeLocation;
-    nodeLocation.x = nodeLoc.x;
-    nodeLocation.y = nodeLoc.y;
-    nodeLocation.z = nodeLoc.z;
+    BSPathingLocation nodeLocation(arNodeToModify.Location);
+    NiPoint3 nodeLoc;
+    nodeLoc.x = nodeLocation.x;
+    nodeLoc.y = nodeLocation.y;
+    nodeLoc.z = nodeLocation.z;
 
-    float fplaneZ = nodeLoc.z;
-    if (BSNavmeshMath::SnapPointToPlane(nodeLocation, *planeNormal, *planePoint, fplaneZ) &&
-        fplaneZ > nodeLocation.z)
+    float fplaneZ = nodeLocation.z;
+    if (BSNavmeshMath::SnapPointToPlane(nodeLoc, *planeNormal, *planePoint, fplaneZ) &&
+        fplaneZ > nodeLoc.z)
     {
-        nodeLoc.x = nodeLocation.x;
-        nodeLoc.y = nodeLocation.y;
-        nodeLocation.z = fplaneZ;
+        nodeLocation.x = nodeLoc.x;
+        nodeLocation.y = nodeLoc.y;
         nodeLoc.z = fplaneZ;
-        arNodeToModify.Location = nodeLoc;
+        nodeLocation.z = fplaneZ;
+        arNodeToModify.Location = nodeLocation;
 
         NiPoint3 nodeTangent;
         nodeTangent.x = arNodeToModify.Tangent.x;

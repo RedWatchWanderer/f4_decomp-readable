@@ -281,11 +281,11 @@ struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 uint32_t BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add(BGSDefaultObject* const& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BGSDefaultObject*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BGSDefaultObject**>(data)[index]) BGSDefaultObject*(aValue);
+    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSDefaultObject*));
+    if (iindex != (uint32_t)-1) {
+        new (&static_cast<BGSDefaultObject**>(data)[iindex]) BGSDefaultObject*(aValue);
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add
 

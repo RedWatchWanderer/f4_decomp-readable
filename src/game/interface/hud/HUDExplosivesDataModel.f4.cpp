@@ -1113,17 +1113,17 @@ BSEventNotifyControl BSTValueEventSource<ExplosiveIndicatorResultEvent>::Process
     BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>* apSource)
 {
     BSAutoLock<BSSpinLock> lock(DataLock);
-    BSTValueEventSink<Unknown>& sink = arEvent.rValueEventSink;
+    BSTValueEventSink<Unknown>& rsink = arEvent.rValueEventSink;
 
     if (OptionalValue.hasValue)
     {
         BSTValueEvent<Unknown> value(OptionalValue.GetValue());
-        sink.ProcessEvent(value, 0);
+        rsink.ProcessEvent(value, 0);
     }
     else
     {
         BSTValueEvent<Unknown> value;
-        sink.ProcessEvent(value, 0);
+        rsink.ProcessEvent(value, 0);
     }
 
     return kContinue;

@@ -92,15 +92,15 @@ unsigned ArrayPartitionRecursive(BSTArray<SpeedEntry, BSScrapArrayAllocator>& ar
 {
     unsigned left = aiLowIndex;
     const SpeedEntry& pivot = arArray[aiLowIndex];
-    unsigned last = aiHighIndex;
-    while (left < last) {
-        while (left < last && arFunctor(arArray[last], pivot))
-            --last;
-        while (left < last && !arFunctor(arArray[left], pivot))
+    unsigned iright = aiHighIndex;
+    while (left < iright) {
+        while (left < iright && arFunctor(arArray[iright], pivot))
+            --iright;
+        while (left < iright && !arFunctor(arArray[left], pivot))
             ++left;
-        if (left < last) {
+        if (left < iright) {
             SpeedEntry& lower = arArray[left];
-            SpeedEntry& upper = arArray[last];
+            SpeedEntry& upper = arArray[iright];
             uint64_t temp;
             memcpy(&temp, &lower, sizeof(lower));
             memcpy(&lower, &upper, sizeof(lower));
@@ -108,10 +108,10 @@ unsigned ArrayPartitionRecursive(BSTArray<SpeedEntry, BSScrapArrayAllocator>& ar
         }
     }
     SpeedEntry& first = arArray[aiLowIndex];
-    SpeedEntry& end = arArray[last];
+    SpeedEntry& end = arArray[iright];
     uint64_t temp;
     memcpy(&temp, &first, sizeof(first));
     memcpy(&first, &end, sizeof(first));
     memcpy(&end, &temp, sizeof(end));
-    return last;
+    return iright;
 }

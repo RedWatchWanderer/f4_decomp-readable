@@ -196,13 +196,13 @@ public:
 
 // src: PC_PDB_2019 0x1406fdd00
 void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
-  Actor *actor = arContext.rParams.actor;
-  AIProcess *pproc = actor->pCurrentProcess;
+  Actor *ractor = arContext.rParams.actor;
+  AIProcess *pproc = ractor->pCurrentProcess;
   if (!pproc)
     return;
   BGSProcedureSayExecState &rexecState = arContext.rExecState;
   if (rexecState.started) {
-    if (!ExtraDataList_GetExtraSayToTopic(actor->spExtraList) && !ExtraDataList_GetExtraSayToTopicDialogueItem(actor->spExtraList))
+    if (!ExtraDataList_GetExtraSayToTopic(ractor->spExtraList) && !ExtraDataList_GetExtraSayToTopicDialogueItem(ractor->spExtraList))
       BGSProcessContext_SetNodeSucceeded(&arContext);
   } else {
     BGSPackageDataTopic *data =
@@ -214,59 +214,59 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
     TESObjectREFR *resolved = 0;
     IAITarget *targetData = static_cast<TargetData *>(
         BGSProcedureBase_ParameterArray_GetParam_2(const_cast<char *>(Parameters), 1, packageData));
-    TargetContext targContext(actor, arContext.rParams.package);
-    Actor *targetActor;
+    TargetContext targContext(ractor, arContext.rParams.package);
+    Actor *ptargActor;
     if (targetData) {
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(targetData->GetTarget(targContext), &resolved);
       sptarget.m_pObject = resolved;
     }
     if (sptarget.m_pObject)
-      targetActor = sptarget.m_pObject->cFormType == 0x41
+      ptargActor = sptarget.m_pObject->cFormType == 0x41
                         ? static_cast<Actor *>(sptarget.m_pObject)
                         : 0;
     else
-      targetActor = 0;
+      ptargActor = 0;
     bool bdispositionFailure;
     TESTopicInfo *ptopicInfo =
-        BGSPackageDataTopic_GetTopicInfo(data, actor, sptarget.m_pObject, bdispositionFailure);
+        BGSPackageDataTopic_GetTopicInfo(data, ractor, sptarget.m_pObject, bdispositionFailure);
     if (!ptopicInfo)
       return;
-    TESTopic *topic = ptopicInfo->pParentTopic;
-    bool wait = BoolParam(arContext, 2, true);
+    TESTopic *ptopic = ptopicInfo->pParentTopic;
+    bool bfinishSpeaking = BoolParam(arContext, 2, true);
     bool bheadTrackTarget = BoolParam(arContext, 3, true);
-    bool forceSub = BoolParam(arContext, 4, false);
+    bool bforceSubtitle = BoolParam(arContext, 4, false);
     rexecState.started = true;
-    actor->ops->StopCurrentDialogue(actor, false);
-    if (!actor->ops->IsDead(actor, true)) {
-      AIProcess_ClearLipAnim(pproc, actor);
+    ractor->ops->StopCurrentDialogue(ractor, false);
+    if (!ractor->ops->IsDead(ractor, true)) {
+      AIProcess_ClearLipAnim(pproc, ractor);
       AIProcess_ClearGreetingInfoData(pproc);
-      if (Actor_GetCurrentProcessType(actor) == PROCESS_TYPE_HIGH) {
-        if (targetActor && bheadTrackTarget) {
-          AIProcess *targetProcess = targetActor->pCurrentProcess;
-          AIProcess_ClearScriptHeadTrackTarget(targetProcess, targetActor);
-          AIProcess_SetActionHeadTrackTarget(targetProcess, targetActor, actor);
-          targetActor->SetDialogueItemTarget(actor->GetHandle());
+      if (Actor_GetCurrentProcessType(ractor) == PROCESS_TYPE_HIGH) {
+        if (ptargActor && bheadTrackTarget) {
+          AIProcess *ptargProc = ptargActor->pCurrentProcess;
+          AIProcess_ClearScriptHeadTrackTarget(ptargProc, ptargActor);
+          AIProcess_SetActionHeadTrackTarget(ptargProc, ptargActor, ractor);
+          ptargActor->SetDialogueItemTarget(ractor->GetHandle());
         }
-        AIProcess_ClearScriptHeadTrackTarget(pproc, actor);
+        AIProcess_ClearScriptHeadTrackTarget(pproc, ractor);
         if (sptarget.m_pObject)
-          AIProcess_SetActionHeadTrackTarget(pproc, actor, sptarget.m_pObject);
+          AIProcess_SetActionHeadTrackTarget(pproc, ractor, sptarget.m_pObject);
       }
-      if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH &&
-          !(Actor_GetEssential(actor, true) &&
-            (actor->movementFlags & 0x1e0000) == 0xe0000)) {
-        if (targetActor)
-          actor->SetDialogueItemTarget(targetActor->GetActorHandle());
-        AIProcess_ProcessGreet_TESTopic(pproc, actor, topic, ptopicInfo, forceSub, false, true, true);
+      if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && Actor_GetProcessLevel(ractor) == PROCESS_TYPE_HIGH &&
+          !(Actor_GetEssential(ractor, true) &&
+            (ractor->movementFlags & 0x1e0000) == 0xe0000)) {
+        if (ptargActor)
+          ractor->SetDialogueItemTarget(ptargActor->GetActorHandle());
+        AIProcess_ProcessGreet_TESTopic(pproc, ractor, ptopic, ptopicInfo, bforceSubtitle, false, true, true);
       } else {
         DialogueItem voice;
-        if (TESTopic_InitDialogueItem(topic, voice, actor, sptarget.m_pObject, ptopicInfo, 0, 0)) {
+        if (TESTopic_InitDialogueItem(ptopic, voice, ractor, sptarget.m_pObject, ptopicInfo, 0, 0)) {
           DialogueItem_FirstResponse(&voice);
           DialogueItem_RunResult(&voice, TIRS_BEGIN, false);
           DialogueItem_RunResult(&voice, TIRS_END, false);
         }
       }
     }
-    if (!wait)
+    if (!bfinishSpeaking)
       BGSProcessContext_SetNodeSucceeded(&arContext);
   }
 }

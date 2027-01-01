@@ -310,9 +310,9 @@ bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
 {
     AutoMemContext memContext(MC_VM);
     BSAutoLock<BSSpinLock> lock(kAttachedScriptsLock);
-    const bool unlimited = !(aTimeBudget > 0.0f);
+    const bool doFullClean = !(aTimeBudget > 0.0f);
     AttachedScriptIterator currentObject =
-        NextAttachedObjToClean != rkHandlePolicy.EmptyHandle() && !unlimited
+        NextAttachedObjToClean != rkHandlePolicy.EmptyHandle() && !doFullClean
             ? kAttachedScripts.Find(NextAttachedObjToClean)
             : kAttachedScripts.Begin();
     if (currentObject.pCurr == kAttachedScripts.End())
@@ -336,16 +336,16 @@ bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
             for (unsigned index = 0; index < scriptList.uiSize;) {
                 AttachedScript* scripts = scriptList.Data();
                 Object* object = scripts[index].GetObject();
-                bool discard = object == 0;
-                if (!discard && !object->GetInUse(single)) {
-                    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> type(scripts[index].GetObject()->pType);
+                bool removeScript = object == 0;
+                if (!removeScript && !object->GetInUse(single)) {
+                    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> sptype(scripts[index].GetObject()->pType);
                     unsigned scrap = 0;
-                    if (GetTypeIDForScriptObject(type->name, scrap)) {
+                    if (GetTypeIDForScriptObject(sptype->name, scrap)) {
                         unbound = true;
-                        discard = true;
+                        removeScript = true;
                     }
                 }
-                if (discard) {
+                if (removeScript) {
                     removedScript = true;
                     scriptList.RemoveFast(index);
                 } else {
@@ -370,7 +370,7 @@ bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
             done = true;
         else if (kAttachedScripts.Empty())
             done = true;
-        else if (!unlimited && BSPrecisionTimer::GetTimer() - start > budget)
+        else if (!doFullClean && BSPrecisionTimer::GetTimer() - start > budget)
             done = true;
     }
 

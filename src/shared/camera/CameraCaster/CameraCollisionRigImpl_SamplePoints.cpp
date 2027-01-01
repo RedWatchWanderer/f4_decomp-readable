@@ -198,13 +198,13 @@ void CameraCollisionRigImpl::SamplePoints(const NiPoint3& arFrom, const NiPoint3
 
     NiMatrix3 sampleRot;
     hkVector4f sampleCastDirHk;
-    for (unsigned int row = 0; row < SAMPLE_ROWS; ++row)
+    for (unsigned int uirow = 0; uirow < SAMPLE_ROWS; ++uirow)
     {
-        for (unsigned int col = 0; col < SAMPLE_COLS; ++col)
+        for (unsigned int uicol = 0; uicol < SAMPLE_COLS; ++uicol)
         {
-            SampleHitFractions[row][col] = -1.0f;
+            SampleHitFractions[uirow][uicol] = -1.0f;
             NiPoint3 sampleDir = NiPoint3_UNIT_Y; // Q14: read the unit Y sample axis before building the rotation matrix
-            sampleRot.FromEulerAnglesZXY((float)col * CameraCollisionRigImpl_fColSpreadRad + CameraCollisionRigImpl_fStartColOffsetRad, (float)row * CameraCollisionRigImpl_fRowSpreadRad + CameraCollisionRigImpl_fStartRowOffsetRad, 0.0f);
+            sampleRot.FromEulerAnglesZXY((float)uicol * CameraCollisionRigImpl_fColSpreadRad + CameraCollisionRigImpl_fStartColOffsetRad, (float)uirow * CameraCollisionRigImpl_fRowSpreadRad + CameraCollisionRigImpl_fStartRowOffsetRad, 0.0f);
             sampleRot = castDirRot * sampleRot;
             // Q14: inline NiMatrix3 * NiPoint3 product; the game evaluates y before x
             NiPoint3 kWorldDir;
@@ -222,7 +222,7 @@ void CameraCollisionRigImpl::SamplePoints(const NiPoint3& arFrom, const NiPoint3
             hkRotationf queryRot;
             queryRot.setIdentity();
             bhkCollisionQueryRequest queryRequest(shapeCastQuery, queryRot, 1);
-            SampleQueries[row][col] = bhkCollisionQuery::RequestQuery(queryRequest);
+            SampleQueries[uirow][uicol] = bhkCollisionQuery::RequestQuery(queryRequest);
         }
     }
 }

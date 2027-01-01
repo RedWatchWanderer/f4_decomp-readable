@@ -92,28 +92,28 @@ void BSMaterialDB::DBTraits::Create(StreamPtr& arspStream, const char*, const Ar
     BSIStream instream(arspStream, true);
     if (!instream.traits.bValid || !instream.traits.spStream.pPtr)
         return;
-    const unsigned size = instream.traits.spStream.pPtr->uiTotalSize;
-    if (!size)
+    const unsigned streamSize = instream.traits.spStream.pPtr->uiTotalSize;
+    if (!streamSize)
         return;
     char firstCharacter = 0;
     instream.traits.Read(&firstCharacter, 1);
     arpResult = new BSShaderData;
     if (firstCharacter == '{') {
-        MemoryManager::AutoScrapBuffer buffer(size + 1, 8);
-        char* text = static_cast<char*>(buffer.pPtr);
-        text[0] = firstCharacter;
-        instream.traits.Read(text + 1, size - 1);
-        text[size] = 0;
-        for (unsigned i = 0; i < size; ++i) {
-            if (text[i] == '\\' && text[i + 1] != '\\')
-                text[i] = '/';
+        MemoryManager::AutoScrapBuffer buffer(streamSize + 1, 8);
+        char* pbuffer = static_cast<char*>(buffer.pPtr);
+        pbuffer[0] = firstCharacter;
+        instream.traits.Read(pbuffer + 1, streamSize - 1);
+        pbuffer[streamSize] = 0;
+        for (unsigned i = 0; i < streamSize; ++i) {
+            if (pbuffer[i] == '\\' && pbuffer[i + 1] != '\\')
+                pbuffer[i] = '/';
         }
-        arpResult->LoadFromJSONStream(text, arArgs.IsEffectMaterial ? BSShaderManager::Effect : BSShaderManager::Lighting);
+        arpResult->LoadFromJSONStream(pbuffer, arArgs.IsEffectMaterial ? BSShaderManager::Effect : BSShaderManager::Lighting);
     } else {
-        BSStreamer::ScrapStreamer streamer(size);
-        char* data = streamer.BufferA;
-        data[0] = firstCharacter;
-        instream.traits.Read(data + 1, size - 1);
+        BSStreamer::ScrapStreamer streamer(streamSize);
+        char* pbuffer = streamer.BufferA;
+        pbuffer[0] = firstCharacter;
+        instream.traits.Read(pbuffer + 1, streamSize - 1);
         arpResult->LoadBinary(streamer, arArgs.IsEffectMaterial ? BSShaderManager::Effect : BSShaderManager::Lighting);
     }
 }
@@ -496,12 +496,12 @@ template <>
 void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
     MaterialHandleEntry* items = static_cast<MaterialHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
-    MaterialHandleEntry* item = items + aiStartIndex;
+    MaterialHandleEntry* ploc = items + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
         do {
-            item->~MaterialHandleEntry();
-            ++item;
+            ploc->~MaterialHandleEntry();
+            ++ploc;
         } while (--remaining);
     }
 }
@@ -698,21 +698,21 @@ struct Streamer {
 // Pops the highest-priority stream request from the streamer queue.
 // src: PC_PDB_2019 0x141ca0ab0
 Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
-            if (pReq) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
+            if (preq) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -732,20 +732,20 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BSShaderData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource
@@ -822,8 +822,8 @@ bool EntryDBBase<MaterialTraits>::PopIfSameOrBetter(unsigned int aPriority, bool
 {
     MaterialTraits::CArgs cargs;
     MaterialEntry* pentry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
-    bool popped = pentry != nullptr;
-    if (popped && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+    bool bresult = pentry != nullptr;
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
         pentry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
         while (pentry) {
             if (LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
@@ -831,7 +831,7 @@ bool EntryDBBase<MaterialTraits>::PopIfSameOrBetter(unsigned int aPriority, bool
             pentry = streamer.PopRequestIfSameOrBetter(aPriority, cargs);
         }
     }
-    return popped;
+    return bresult;
 }
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB
@@ -934,21 +934,21 @@ struct Streamer {
 // Pops the highest-priority stream request if its priority is at least as urgent as auiPriority.
 // src: PC_PDB_2019 0x141ca0d40
 Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResult) {
-    Entry* pResult = 0;
+    Entry* pentry = 0;
     StreamRequest* pdead = 0;
 
     BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead);
     do {
         {
             AutoLightLock guard(SchedProtect);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
-            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
-                pResult = pReq->pEntry;
-                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
-                pReq->pEntry = 0;
-                if (pReq == pLowest) {
-                    StreamRequest* right = pReq->pRight;
-                    StreamRequest* cur = pReq;
+            StreamRequest* preq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
+            if (preq && (uint32_t)(preq->KeyHigh >> 32) <= aPriority) {
+                pentry = preq->pEntry;
+                *arArgsResult = CArgsA[(uint32_t)(preq - aRequests)];
+                preq->pEntry = 0;
+                if (preq == pLowest) {
+                    StreamRequest* right = preq->pRight;
+                    StreamRequest* cur = preq;
                     StreamRequest* next = 0;
                     if (right) {
                         next = right;
@@ -968,20 +968,20 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
-                StreamRequest** ppSlot = pReq->ppTableSlot;
+                BSTIntrusiveRBTree_Remove_BSShaderData(preq);
+                StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppTableSlot = 0;
+                preq->ppTableSlot = 0;
                 --TableActive;
-                pdead = pReq;
-                pReq->pRight = oldHead;
+                pdead = preq;
+                preq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead));
+    } while (!pentry && BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead));
 
     BSResource_Streamer_ReleaseRequestList_BSShaderData(this, pdead);
-    return pResult;
+    return pentry;
 }
 
 } // namespace BSResource

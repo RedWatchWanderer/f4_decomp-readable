@@ -558,7 +558,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
       break;
     }
     case INITIAL_DATA_CREATED_REFERENCE: {
-      TESBoundObject *pObject = dynamic_cast<TESBoundObject *>(
+      TESBoundObject *pbound = dynamic_cast<TESBoundObject *>(
           TESForm::GetFormByNumericID(refData.iBoundID));
       if (refData.cCreatedReferenceFlags & 4) {
         pRef->SetLocationOnReference(refData.Location);
@@ -571,7 +571,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
         NEW_REFR_DATA newRefData;
         newRefData.kLocation = refData.Location;
         newRefData.kDirection = refData.Angle;
-        newRefData.pObject = pObject;
+        newRefData.pObject = pbound;
         newRefData.pInterior = pcell;
         newRefData.pWorld = pworld;
         newRefData.pReference = pRef;
@@ -597,7 +597,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
       if (!pcell && !pworld) {
         SaveGameWarning("Created reference %08X with bound object %08X of type %s is loading into a non-existent cell/worldspace and will be deleted", apForm->iFormID,
                         refData.iBoundID,
-                        pObject ? formEnumString[pObject->cFormType].pName
+                        pbound ? formEnumString[pbound->cFormType].pName
                                 : "UNKNOWN");
         apForm->iFormFlags &= ~0x200000;
         pSaveLoadGame->DeleteForm(apForm);

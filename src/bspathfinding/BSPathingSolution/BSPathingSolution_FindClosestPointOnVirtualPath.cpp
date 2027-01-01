@@ -135,7 +135,7 @@ bool BSPathingSolution::FindClosestPointOnVirtualPath(
     float &arfRetParameter) {
   if (VirtualPathingNodes.empty() || !BSPathingLocation_GetCell(&arLocation).pPtr)
     return false;
-  float bestDistance = FLT_MAX, bestParameter = FLT_MAX;
+  float fclosestDistanceSqrSoFar = FLT_MAX, fclosestDistancePathParameter = FLT_MAX;
   ScopedLocation closestPointLocation;
   unsigned next = 0;
   while (next < GetVirtualNodeCount()) {
@@ -167,13 +167,13 @@ bool BSPathingSolution::FindClosestPointOnVirtualPath(
                                                fsegmentPercent, retPoint);
         float distance = DistanceSquared(retPoint, arLocation.Location);
         ScopedCell spcell;
-        if (distance < bestDistance) {
+        if (distance < fclosestDistanceSqrSoFar) {
           BSPathing *pathing = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
           if (pathing->FindCell(retPoint,
                                 BSPathingLocation_GetCell(&GetVirtualLocation(i)),
                                 spcell)) {
-            bestDistance = distance;
-            bestParameter = i + fsegmentPercent;
+            fclosestDistanceSqrSoFar = distance;
+            fclosestDistancePathParameter = i + fsegmentPercent;
             BSPathingLocation projected;
             BSPathingLocation_operator_assign(&closestPointLocation, *BSPathingLocation_ctor_BSTSmartPointer(&projected, retPoint, spcell));
             BSPathingLocation_dtor(&projected);
@@ -183,19 +183,19 @@ bool BSPathingSolution::FindClosestPointOnVirtualPath(
     } else {
       const NiPoint3 &nodePos = GetVirtualPoint(first);
       float distance = DistanceSquared(nodePos, arLocation.Location);
-      if (distance < bestDistance) {
-        bestDistance = distance;
+      if (distance < fclosestDistanceSqrSoFar) {
+        fclosestDistanceSqrSoFar = distance;
         BSPathingLocation_operator_assign(&closestPointLocation, GetVirtualLocation(first));
-        bestParameter = float(first);
+        fclosestDistancePathParameter = float(first);
       }
     }
     next = last + 1;
   }
   bool found;
-  if (bestDistance != FLT_MAX) {
+  if (fclosestDistanceSqrSoFar != FLT_MAX) {
     found = true;
     BSPathingLocation_operator_assign(&arRetClosestPoint, closestPointLocation);
-    arfRetParameter = bestParameter;
+    arfRetParameter = fclosestDistancePathParameter;
   } else {
     found = false;
   }

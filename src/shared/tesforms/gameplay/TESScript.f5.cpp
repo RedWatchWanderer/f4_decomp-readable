@@ -102,57 +102,57 @@ void Script::InitItem(TESForm* apOwner)
             pParentQuest = 0;
     }
 
-    int num = 0;
-    RefObjectList* iter = &listRefObjects;
+    int icount = 0;
+    RefObjectList* pList = &listRefObjects;
     RefObjectList* pPrev = 0;
     TESFile* pFile = TESForm_GetFile(apOwner, -1);
-    while (iter && (iter->m_pkNext || iter->m_item)) {
-        SCRIPT_REFERENCED_OBJECT* pRef = iter->m_item;
-        unsigned int tempID = (unsigned int)(uintptr_t)pRef->pForm;
+    while (pList && (pList->m_pkNext || pList->m_item)) {
+        SCRIPT_REFERENCED_OBJECT* pRefObject = pList->m_item;
+        unsigned int tempID = (unsigned int)(uintptr_t)pRefObject->pForm;
         bool bOk = false;
         if (tempID) {
             TESForm_AddCompileIndex(tempID, pFile);
-            pRef->pForm = TESForm_GetFormByNumericID(tempID);
-            if (pRef->pForm)
+            pRefObject->pForm = TESForm_GetFormByNumericID(tempID);
+            if (pRefObject->pForm)
                 bOk = true;
-        } else if (pRef->uiVariableID) {
+        } else if (pRefObject->uiVariableID) {
             bOk = true;
         }
         if (bOk) {
-            pPrev = iter;
-            iter = iter->m_pkNext;
+            pPrev = pList;
+            pList = pList->m_pkNext;
         } else {
             if (pPrev) {
-                BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(pPrev, iter->m_item, 0, 0);
-                iter = pPrev->m_pkNext;
+                BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(pPrev, pList->m_item, 0, 0);
+                pList = pPrev->m_pkNext;
             } else {
-                RefObjectList* pNext = iter->m_pkNext;
+                RefObjectList* pNext = pList->m_pkNext;
                 if (pNext) {
-                    iter->m_pkNext = pNext->m_pkNext;
-                    iter->m_item = pNext->m_item;
+                    pList->m_pkNext = pNext->m_pkNext;
+                    pList->m_item = pNext->m_item;
                     pNext->m_pkNext = 0;
                     BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(pNext, 0, 0);
                     MemoryManager::Instance().Deallocate(pNext, false);
                 } else {
-                    iter->m_item = 0;
+                    pList->m_item = 0;
                 }
             }
             m_header.dataSize = 0;
         }
-        ++num;
+        ++icount;
     }
 
-    if (num != m_header.refObjectCount && m_header.dataSize != 0)
+    if (icount != m_header.refObjectCount && m_header.dataSize != 0)
         m_header.dataSize = 0;
 
     if (m_header.bIsQuestScript) {
         float fDelay = fQuestScriptDelayTime_uValue_str;
         if (fDelay > 0.0f) {
             if (iquestScriptCount == 0) {
-                float fTime = fDelay;
+                float ftmpTime = fDelay;
                 for (int j = 0; j < 8; ++j) {
-                    fTime = fTime / 2.0f;
-                    fdelayTimes[j] = fTime;
+                    ftmpTime = ftmpTime / 2.0f;
+                    fdelayTimes[j] = ftmpTime;
                 }
             }
             int iMask = iquestScriptCount & 0xff;

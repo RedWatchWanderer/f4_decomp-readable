@@ -251,8 +251,8 @@ bool BGSTalkingActivator_Load(BGSTalkingActivator* form, TESFile* apFile)
 {
     TESForm_LoadForm(form, apFile);
     TESForm_SetInitialized(form, 0);
-    for (uint32_t chunk = TESFile_GetTESChunk(apFile); chunk != 0; chunk = TESFile_GetTESChunk(apFile)) {
-        switch (chunk) {
+    for (uint32_t chunkid = TESFile_GetTESChunk(apFile); chunkid != 0; chunkid = TESFile_GetTESChunk(apFile)) {
+        switch (chunkid) {
         case 0x4D414E56: {   // 'VNAM'
             uint32_t itempint = 0;
             TESFile_GetChunkData_uint(apFile, &itempint, 4);

@@ -1278,9 +1278,9 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable
     ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
-    ScriptObject* target = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(arSelf, apVM);
-    if (target)
-        apStub(apVM, auiStackID, target);
+    ScriptObject* self = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(arSelf, apVM);
+    if (self)
+        apStub(apVM, auiStackID, self);
     else
         invoked = false;
 

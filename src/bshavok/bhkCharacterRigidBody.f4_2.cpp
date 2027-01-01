@@ -137,10 +137,10 @@ void bhkCharacterRigidBody::SetLinearVelocity(const hkVector4f& arVel, float afT
     hknpBSCharacterRigidBody* pp = spCharRigidObject;
     if (pp) {
         const bhkWorldLock lock(pp->getWorld());
-        bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* deferred = pp->GetDeferredCommands();
-        if (deferred) {
+        bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* pdeferredCommands = pp->GetDeferredCommands();
+        if (pdeferredCommands) {
             const bhkCharRigidBodyManager::SetCharRBLinVelCmd command = { pp, arVel, afTimeStep };
-            deferred->setLinearVelocity.Add(command);
+            pdeferredCommands->setLinearVelocity.Add(command);
         } else {
             pp->setLinearVelocity(arVel, hkSimdFloat32(afTimeStep), false);
         }

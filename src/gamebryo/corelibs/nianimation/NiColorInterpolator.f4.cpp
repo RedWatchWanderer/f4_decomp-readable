@@ -94,12 +94,12 @@ static_assert(sizeof(NiColorInterpolator) == 56, "layout");
 NiObject* NiColorInterpolator::CreateClone(NiCloningProcess& kCloning)
 {
     AutoMemContext context(kAnimationController);
-    NiColorInterpolator* clone = new NiColorInterpolator;
-    NiKeyBasedInterpolator_CopyMembers(this, clone, kCloning);
-    clone->m_kColorValue = m_kColorValue;
-    clone->m_spColorData = m_spColorData;
-    clone->m_uiLastIdx = m_uiLastIdx;
-    return clone;
+    NiColorInterpolator* pkObject = new NiColorInterpolator;
+    NiKeyBasedInterpolator_CopyMembers(this, pkObject, kCloning);
+    pkObject->m_kColorValue = m_kColorValue;
+    pkObject->m_spColorData = m_spColorData;
+    pkObject->m_uiLastIdx = m_uiLastIdx;
+    return pkObject;
 }
 }   // namespace ns_NiColorInterpolator_CreateClone
 

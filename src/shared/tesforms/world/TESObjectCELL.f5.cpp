@@ -340,13 +340,13 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
                 if (pWindMin) {
                     Sky* pSky = Sky::GetInstance();
                     if (pSky) {
-                        float fWindSpeed = (pSky->fWindSpeed + pSky->fWindSpeed2) * 0.5f;
-                        if (fWindSpeed == 0.0f) {
+                        float fWindAveragePerturbation = (pSky->fWindSpeed + pSky->fWindSpeed2) * 0.5f;
+                        if (fWindAveragePerturbation == 0.0f) {
                             if (pManager->GetActive()) {
                                 pManager->SetActive(false);
                             }
                         } else {
-                            float fPhase = 0.0f;
+                            float fRandomPhase = 0.0f;
                             if (rJobData.hRef.iBits != 0) {
                                 TESObjectREFR* pRef = 0;
                                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(rJobData.hRef, pRef);
@@ -354,7 +354,7 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
                                 sphRef.Attach(pRef);
                                 if (sphRef) {
                                     if (sphRef->GetRandomAnim()) {
-                                        fPhase = BSRandom::Float(0.0f, 100.0f);
+                                        fRandomPhase = BSRandom::Float(0.0f, 100.0f);
                                     }
                                 }
                             }
@@ -362,15 +362,15 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
                                 pManager->SetActive(true);
                             }
                             if (pWindMin->m_eState == ::NiControllerSequence::INACTIVE) {
-                                pWindMin->SetPhase(fPhase, false);
-                                pWindMin->Activate(0, false, 1.0f - fWindSpeed, 0.0f, 0, false);
+                                pWindMin->SetPhase(fRandomPhase, false);
+                                pWindMin->Activate(0, false, 1.0f - fWindAveragePerturbation, 0.0f, 0, false);
                             }
                             if (pWindMax->m_eState == ::NiControllerSequence::INACTIVE) {
-                                pWindMax->SetPhase(fPhase, false);
-                                pWindMax->Activate(0, false, fWindSpeed, 0.0f, 0, false);
+                                pWindMax->SetPhase(fRandomPhase, false);
+                                pWindMax->Activate(0, false, fWindAveragePerturbation, 0.0f, 0, false);
                             }
-                            pWindMin->SetSequenceWeight(1.0f - fWindSpeed);
-                            pWindMax->SetSequenceWeight(fWindSpeed);
+                            pWindMin->SetSequenceWeight(1.0f - fWindAveragePerturbation);
+                            pWindMax->SetSequenceWeight(fWindAveragePerturbation);
                         }
                     }
                 }
@@ -508,7 +508,7 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
     S22_TESObjectCELL |= 2;
     new (&extcoord) NiPoint3;
   }
-  bool stopped = false;
+  bool bstopenum = false;
   if (icallsdeep == 0) {
     pextworld = 0;
     fextdoordist = FLT_MAX;
@@ -523,45 +523,45 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
         fextdoordist, pextworld, extcoord, apfnEnumFunc,
         aiEnumData,      false,         TeleportDoorsA,         checkedcells};
     TESObjectCELL_ForEachReference_BuildTeleportDoorsA(apStartInt, func);
-    stopped = func.stopped;
+    bstopenum = func.stopped;
     pextworld = func.bestWorld;
-    for (unsigned i = 0; i < TeleportDoorsA.size && !stopped; ++i) {
+    for (unsigned i = 0; i < TeleportDoorsA.size && !bstopenum; ++i) {
       TESObjectREFR *door = static_cast<TESObjectREFR **>(TeleportDoorsA.data)[i];
       if (!door)
         continue;
       door->IncRefCount();
       float remaining = FLT_MAX;
       if (afRadius1 != FLT_MAX) {
-        float distance = afRadius1 - TESObjectREFR_GetDistanceFromPoint(door, aPoint1);
-        if (distance < remaining)
-          remaining = distance;
+        float fdoordist = afRadius1 - TESObjectREFR_GetDistanceFromPoint(door, aPoint1);
+        if (fdoordist < remaining)
+          remaining = fdoordist;
       }
       if (afRadius2 != FLT_MAX && afRadius2 != afRadius1) {
-        float distance = afRadius2 - TESObjectREFR_GetDistanceFromPoint(door, aPoint2);
-        if (distance < remaining)
-          remaining = distance;
+        float fdoordist = afRadius2 - TESObjectREFR_GetDistanceFromPoint(door, aPoint2);
+        if (fdoordist < remaining)
+          remaining = fdoordist;
       }
       DoorTeleportData *teleport = TESObjectREFR_GetTeleport(door);
       const NiPoint3 &arrival = teleport->GetTeleportPosition();
       if (!EnumReferencesCloseToPointFromInterior(
               teleport->GetTeleportCell(), arrival, remaining, aPoint2,
               FLT_MAX, apfnEnumFunc, aiEnumData))
-        stopped = true;
+        bstopenum = true;
       door->DecRefCount();
     }
     --icallsdeep;
   }
   if (!icallsdeep) {
     checkedcells.clear();
-    if (!stopped && pextworld) {
+    if (!bstopenum && pextworld) {
       pextworld->EnumReferencesCloseToPoint(
           extcoord, fextdoordist, aPoint2, FLT_MAX, apfnEnumFunc, aiEnumData);
-      stopped = true;
+      bstopenum = true;
     }
   }
   if (apStartInt)
     apStartInt->kSpinLock.Unlock();
-  return !stopped;
+  return !bstopenum;
 }
 }   // namespace ns_TESObjectCELL_EnumReferencesCloseToPointFromInterior
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

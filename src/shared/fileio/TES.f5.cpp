@@ -120,12 +120,12 @@ extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    float distance = FLT_MAX;
+    float fdistSqr = FLT_MAX;
     if (apRef)
-        distance = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
+        fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
                            : (apRef->data.Location - rCenter).SqrLength();
     if (bOriginOnly) {
-        if (distance <= fRadiusSqr) {
+        if (fdistSqr <= fRadiusSqr) {
             NiPointer<TESObjectREFR> spref = { apRef };
             if (apRef) apRef->IncRefCount();
             result = rFunc(spref);
@@ -134,7 +134,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
     } else if (apRef) {
         float radius = fRadius + TESObjectREFR_GetModelBoundSize(apRef);
         radius *= radius;
-        if (distance <= radius) {
+        if (fdistSqr <= radius) {
             NiPointer<TESObjectREFR> spref = { apRef };
             if (apRef) apRef->IncRefCount();
             result = rFunc(spref);

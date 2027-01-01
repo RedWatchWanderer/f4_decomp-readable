@@ -188,28 +188,28 @@ void BSBNetLogger::SubmitResponseForLogging(
     uiCode = pRequest->uNameCrc32;
     iTimestamp = pRequest->iCreateTime;
   }
-  for (unsigned __int64 i = 0; i < 5; ++i) {
-    const ResponseStatus &rResponse =
-        arAuthenticationStatus.m_systems[(int)i];
-    int eState = rResponse.m_systemStatus;
+  for (unsigned __int64 ndx = 0; ndx < 5; ++ndx) {
+    const ResponseStatus &system =
+        arAuthenticationStatus.m_systems[(int)ndx];
+    int eState = system.m_systemStatus;
     if (eState != 1) {
       if (eState != 0)
         continue;
-      int iHttpStatus = rResponse.m_httpStatus;
+      int iHttpStatus = system.m_httpStatus;
       if (iHttpStatus < BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment))
         continue;
     }
     {
-      BNetResult eResult = BSPlatform_GetBNetResult(rResponse.m_error);
+      BNetResult eResult = BSPlatform_GetBNetResult(system.m_error);
       if (BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment) < 0 ||
           (eResult != 0x6b && eResult != 0xf && eResult != 0x78)) {
         BSErrorLogInfo logErrorInfo = {2,
-                                       i,
+                                       ndx,
                                        uiCode,
                                        iTimestamp,
-                                       rResponse.m_httpStatus,
-                                       rResponse.m_httpCode,
-                                       rResponse.m_error,
+                                       system.m_httpStatus,
+                                       system.m_httpCode,
+                                       system.m_error,
                                        eResult,
                                        aOperationId};
         BSPlatform_LogErrorToBNet(logErrorInfo, szLocalMessage);
@@ -300,10 +300,10 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId,
   unsigned int uiCode = 0;
   __int64 iTimestamp = 0;
   char szLocalMessage[768] = "";
-  AsyncRequest *pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_BSPlatform, aOperationId);
-  if (pRequest) {
-    uiCode = pRequest->uNameCrc32;
-    iTimestamp = pRequest->iCreateTime;
+  AsyncRequest *asyncReq = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_BSPlatform, aOperationId);
+  if (asyncReq) {
+    uiCode = asyncReq->uNameCrc32;
+    iTimestamp = asyncReq->iCreateTime;
   }
   BSErrorLogInfo logErrorInfo = {3,
                                  0,
@@ -380,10 +380,10 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, BNetR
 	char szLocalMessage[0x300];
 	szLocalMessage[0] = 0;
 	memset(szLocalMessage + 1, 0, 0x2ff);
-	BSAsyncRequestBase* request = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetRequest(aOperationId);
-	if (request) {
-		requestType = request->uNameCrc32;
-		url = request->iCreateTime;
+	BSAsyncRequestBase* asyncReq = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetRequest(aOperationId);
+	if (asyncReq) {
+		requestType = asyncReq->uNameCrc32;
+		url = asyncReq->iCreateTime;
 	}
 	BSErrorLogInfo logErrorInfo;
 	logErrorInfo.eBdkErrorCode = 0x1000000000000ull;

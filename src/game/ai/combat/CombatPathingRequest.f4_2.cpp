@@ -177,27 +177,27 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     unsigned count = apLoadGameBuffer->LoadVariableSizedValue();
     PathDataArray.SetSize(count);
     for (unsigned i = 0; i < count; ++i) {
-        PathData **slot = &PathDataArray.Items()[i];
-        *slot = new PathData;
+        PathData **ppathData = &PathDataArray.Items()[i];
+        *ppathData = new PathData;
 
         unsigned n = apLoadGameBuffer->LoadVariableSizedValue();
-        (*slot)->TriangleArray.SetSize(n);
+        (*ppathData)->TriangleArray.SetSize(n);
         for (unsigned j = 0; j < n; ++j) {
-            TrianglePair *pair = &(*slot)->TriangleArray.Items()[j];
+            TrianglePair *pair = &(*ppathData)->TriangleArray.Items()[j];
             ReadPoint(stream, pair->First);
             ReadPoint(stream, pair->Second);
         }
 
         n = apLoadGameBuffer->LoadVariableSizedValue();
-        (*slot)->TrianglePathArray.SetSize(n);
+        (*ppathData)->TrianglePathArray.SetSize(n);
         for (unsigned j = 0; j < n; ++j) {
-            ReadPoint(stream, (*slot)->TrianglePathArray.Items()[j]);
+            ReadPoint(stream, (*ppathData)->TrianglePathArray.Items()[j]);
         }
 
         n = apLoadGameBuffer->LoadVariableSizedValue();
-        (*slot)->GoalArray.SetSize(n);
+        (*ppathData)->GoalArray.SetSize(n);
         for (unsigned j = 0; j < n; ++j) {
-            Goal *goal = &(*slot)->GoalArray.Items()[j];
+            Goal *goal = &(*ppathData)->GoalArray.Items()[j];
             ReadPoint(stream, goal->First.First);
             ReadPoint(stream, goal->First.Second);
             stream.ReadByte(goal->Second.First);
@@ -205,15 +205,15 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
         }
 
         n = apLoadGameBuffer->LoadVariableSizedValue();
-        (*slot)->InvalidEdgeArray.SetSize(n);
+        (*ppathData)->InvalidEdgeArray.SetSize(n);
         for (unsigned j = 0; j < n; ++j) {
-            BSNavmeshEdgeHandle *edge = &(*slot)->InvalidEdgeArray.Items()[j];
+            BSNavmeshEdgeHandle *edge = &(*ppathData)->InvalidEdgeArray.Items()[j];
             ReadInfo(stream, edge->pNavMeshInfo);
             stream.ReadTriangle(edge->usTriangle);
             stream.ReadInt(edge->iEdgeIndex);
         }
 
-        stream.ReadSolution((*slot)->spPath);
+        stream.ReadSolution((*ppathData)->spPath);
     }
 
     CombatFlagsT_int_LoadGame(&Flags, apLoadGameBuffer);

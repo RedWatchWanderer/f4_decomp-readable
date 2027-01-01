@@ -224,7 +224,7 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     float fheight = static_cast<float>(iheight);
     pdst.GetDimensions(iwidth, iheight);
 
-    BSTriShape* pgeometry = ImageSpaceManager_pInstance->pScreenTriShape;
+    BSTriShape* fullScreenTri = ImageSpaceManager_pInstance->pScreenTriShape;
     ImageSpaceEffect* peffect = pEffectList.GetAt(4);
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.GetAt(4));
     pparam->SetBlurClearMode();
@@ -233,7 +233,7 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
     if (!peffect->bIsComputeShader) {
         pparam->SetPixelConstant(1, 1.0f / fwidth, 1.0f / fheight, 0.0f, 0.0f);
         pparam->SetPixelConstant(0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
-        peffect->Render(pgeometry, pparam);
+        peffect->Render(fullScreenTri, pparam);
     } else {
         pparam->SetPixelConstant(2, 1.0f / fwidth, 1.0f / fheight, 0.0f, 0.0f);
         pparam->SetPixelConstant(1, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
@@ -334,7 +334,7 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
         BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
         pparam->SetPixelConstant(2, fw, fh, 1.0f / fw, 1.0f / fh);
         if (!peffect->bIsComputeShader) {
-            peffect->Render(pgeometry, pparam);
+            peffect->Render(fullScreenTri, pparam);
         } else {
             pparam->uiDispatchX = (iBlurWidth - 1) / 2 + 1;
             pparam->uiDispatchY = (iBlurHeight - 1) / 2 + 1;
@@ -367,7 +367,7 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
         peffect->pEffectList.GetAt(i)->bUseDynamicResolution = false;
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
     bloom.GetDimensions(iwidth, iheight);
-    peffect->Render(pgeometry, pparam);
+    peffect->Render(fullScreenTri, pparam);
     for (unsigned int i = 0; i < peffect->pEffectList.GetSize(); i++)
         peffect->pEffectList.GetAt(i)->bUseDynamicResolution = true;
 

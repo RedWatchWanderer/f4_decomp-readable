@@ -147,12 +147,12 @@ void Actor_PickUpObject(Actor* self, TESObjectREFR* apObjREFR, int aiCount, bool
         AIProcess_FindSpecialIdletoPlay(self->pCurrentProcess, *self, DO_ACTION_ACTIVATE, Object(apObjREFR), apObjREFR);
     }
     apObjREFR->RemoveChange(0);
-    TESBoundObject* base = Object(apObjREFR);
-    int type = base ? base->cFormType : 0;
+    TESBoundObject* pref = Object(apObjREFR);
+    int type = pref ? pref->cFormType : 0;
     TargetingActors targetingObjectA;
     ProcessLists_GetActorTargetinganObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, apObjREFR->GetFormID(), self, targetingObjectA);
     if (abPlayPickUpSounds)
-        Calls(self)->PlayPickUpSound(self, base, true, false);
+        Calls(self)->PlayPickUpSound(self, pref, true, false);
 
     RefHandle sprefhandle;
     CreateHandle(sprefhandle, apObjREFR);

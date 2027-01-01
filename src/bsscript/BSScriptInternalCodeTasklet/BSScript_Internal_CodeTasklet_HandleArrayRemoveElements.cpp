@@ -317,17 +317,17 @@ void BSScript::Internal::CodeTasklet::HandleArrayRemoveElements(BSBitReader& arA
     __declspec(align(4)) ByteCode::Argument indexArg;
     __declspec(align(4)) ByteCode::Argument countArg;
 
-    bool bOK;
+    bool bargsValid;
     if (ByteCode::Argument::ReadBitStream(arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount))
-        bOK = true;
+        bargsValid = true;
     else
-        bOK = false;
-    bOK = ByteCode::Argument::ReadBitStream(indexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
-    bOK = ByteCode::Argument::ReadBitStream(countArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bOK;
+        bargsValid = false;
+    bargsValid = ByteCode::Argument::ReadBitStream(indexArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
+    bargsValid = ByteCode::Argument::ReadBitStream(countArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && bargsValid;
 
     Variable indexVar;
     Variable countVar;
-    if (bOK && ConvertArgument(indexArg, indexVar) && ConvertArgument(countArg, countVar))
+    if (bargsValid && ConvertArgument(indexArg, indexVar) && ConvertArgument(countArg, countVar))
     {
         if (TypeInfo(TypeInfo::INT) != indexVar.GetType())
         {
@@ -348,9 +348,9 @@ void BSScript::Internal::CodeTasklet::HandleArrayRemoveElements(BSBitReader& arA
             {
                 if (parrayVar && parrayVar->GetType().IsArray())
                 {
-                    int iIndex = indexVar.GetInt();
+                    int iremoveIndex = indexVar.GetInt();
                     int iCount = countVar.GetInt();
-                    if (iIndex < 0)
+                    if (iremoveIndex < 0)
                     {
                         ThisLambda klambda = { this };
                         PostLambdaError(rkErrorLogger, BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_vftable, klambda);
@@ -368,7 +368,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayRemoveElements(BSBitReader& arA
                             BSSpinLock& rLock = sparray->kElementsLock;
                             rLock.Lock();
                             unsigned int uiarrayElementCount = sparray->Elements.size;
-                            unsigned int uiremoveIndex = iIndex;
+                            unsigned int uiremoveIndex = iremoveIndex;
                             unsigned int uiremoveCount = iCount;
                             if (uiremoveIndex >= uiarrayElementCount)
                             {

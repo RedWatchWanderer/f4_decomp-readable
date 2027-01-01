@@ -861,9 +861,9 @@ void CombatThreatProjectile::CombatThreatProjectile_Initialize(const CombatThrea
 {
     CombatThreat_Initialize(this, arThreatData);
     PathingSubject* subject = arThreatData.pThreat;
-    PathingAgent* agent = subject->dispatch->getAgent(subject);
-    hOwner = agent->navigationId;
-    if (agent->dispatch->usesSpecialTraversal(agent))
+    PathingAgent* pprojectile = subject->dispatch->getAgent(subject);
+    hOwner = pprojectile->navigationId;
+    if (pprojectile->dispatch->usesSpecialTraversal(pprojectile))
     {
         Flags |= 1;
     }
@@ -2563,8 +2563,8 @@ bool CombatThreatMap_CheckLocationForThreats(CombatThreatMap &map, const ActorHa
                    float afStartTime) {
   bool hit = false;
   if (map.size()) {
-    float endTime = fCombatThreatCheckLocationTime_uValue_str + afStartTime;
-    ThreatWindow window = {afStartTime, endTime};
+    float fendTime = fCombatThreatCheckLocationTime_uValue_str + afStartTime;
+    ThreatWindow window = {afStartTime, fendTime};
     CombatMathUtilities_Sphere locationShape(arLocation, afRadius);
 
     ThreatReadGuard guard(map.Lock);
@@ -2874,8 +2874,8 @@ public:
 // src: PC_PDB_2019 0x1410a9450
 void CombatThreatMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    const uint32_t uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (uint32_t i = 0; i < uicount; ++i) {
+    const uint32_t saveGameMapCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < saveGameMapCount; ++i) {
         uint32_t ithreatID;
         NiPointer<CombatThreat> spthreat;
         apLoadGameBuffer->LoadFormID(ithreatID);
@@ -3895,30 +3895,30 @@ struct ScatterTable {
 bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* apTable, uint32_t auiHashValue, const uint32_t* arKey, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* arFunctor) {
     bool removed = false;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* prev = 0;
+        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* pentry = &apTable[auiHashValue & (capacity - 1)];
+        if (pentry->pNext) {
+            BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* pprev = 0;
             do {
-                if (cur->Key == *arKey) {
-                    *arFunctor->pValueStore = cur->Value;
-                    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* next = cur->pNext;
+                if (pentry->Key == *arKey) {
+                    *arFunctor->pValueStore = pentry->Value;
+                    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* pfree = pentry->pNext;
                     removed = true;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
+                    if (pfree == sentinel) {
+                        if (pprev) {
+                            pprev->pNext = sentinel;
                         }
-                        cur->~BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat();
+                        pentry->~BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat();
                     } else {
-                        cur->~BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat), next, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat));
-                        next->pNext = 0;
+                        pentry->~BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat();
+                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat), pfree, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat));
+                        pfree->pNext = 0;
                     }
                     ++freeCount;
                 } else {
-                    prev = cur;
-                    cur = cur->pNext;
+                    pprev = pentry;
+                    pentry = pentry->pNext;
                 }
-            } while (!removed && cur != sentinel);
+            } while (!removed && pentry != sentinel);
         }
     }
     return removed;
@@ -5220,13 +5220,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_CombatThreat* aValue) {
     bool result = false;
     if (entries) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->pNext) {
-            new (entry) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            new (phead) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* cur = entry;
+            BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* cur = phead;
             do {
                 if (cur->Key == *aKey) {
                     cur->Value = *aValue;
@@ -5240,18 +5240,18 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThrea
                 BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreat(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, entry->pNext);
-                        entry->pNext = freeEntry;
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        new (freeEntry) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, phead->pNext);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->pNext != entry) {
-                            home = home->pNext;
+                        while (pcoll->pNext != phead) {
+                            pcoll = pcoll->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat), entry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat));
-                        home->pNext = freeEntry;
-                        new (entry) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat), phead, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat));
+                        pcoll->pNext = freeEntry;
+                        new (phead) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -7848,21 +7848,21 @@ struct BSTScatterTableKernel {
 };
 
 BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap_2(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* res = 0;
+    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* presult = 0;
     if (apTable) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* entry = &apTable[aHashValue & (uiSize - 1)];
-        if (entry && entry->pNext) {
+        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* pentry = &apTable[aHashValue & (uiSize - 1)];
+        if (pentry && pentry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->Key == k) {
-                    res = entry;
+                if (pentry->Key == k) {
+                    presult = pentry;
                     break;
                 }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
+                pentry = pentry->pNext;
+            } while (pentry && pentry != pTerminator);
         }
     }
-    return res;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap_2
 
@@ -8093,10 +8093,10 @@ bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::Insert(
     arFunctor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     arFunctor.allocator = this;
 
-    bool result = BSTArrayBase_InsertUninitialized(static_cast<BSTArrayBase*>(this),
+    bool bres = BSTArrayBase_InsertUninitialized(static_cast<BSTArrayBase*>(this),
                                 reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),
                                 pBuffer, uiAllocSize, uiIndex, 8);
-    if (result)
+    if (bres)
     {
         NiPointer<CombatThreat>* pDestination = reinterpret_cast<NiPointer<CombatThreat>*>(this->data) + uiIndex;
         if (pDestination != nullptr)
@@ -8108,7 +8108,7 @@ bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::Insert(
             pDestination->m_pObject = pObject;
         }
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert
 
@@ -8365,22 +8365,22 @@ struct BSTScatterTable {
 void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreat() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* poldTable = entries;
-    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
         MemoryManager_Allocate(
             MemoryManager::GetSingleton(),
-            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
-    capacity = newCapacity;
-    freeCount = newCapacity;
+    capacity = uinewsize;
+    freeCount = uinewsize;
     entries = newEntries;
-    lastFree = newCapacity;
+    lastFree = uinewsize;
 
     if (newEntries) {
         ScatterEntry* cur = newEntries;
-        for (uint32_t count = newCapacity; count != 0; --count) {
+        for (uint32_t count = uinewsize; count != 0; --count) {
             cur->next = nullptr;
             ++cur;
         }

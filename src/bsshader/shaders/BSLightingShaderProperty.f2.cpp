@@ -133,9 +133,9 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *apGeometry) {
   if ((ulFlags & (1ull << 38)) > 0 && (ulFlags & 128) > 0)
     BSShaderProperty_SetFlag(this, 38, false);
   if ((ulFlags & 128) > 0) {
-    LightingMaterial *active = this->pMaterial;
-    if (!BSGraphics_Renderer_IsTextureCubeMap(&BSGraphics_gRenderer, active->environment.m_pObject))
-      active->environment = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+    LightingMaterial *penvmat = this->pMaterial;
+    if (!BSGraphics_Renderer_IsTextureCubeMap(&BSGraphics_gRenderer, penvmat->environment.m_pObject))
+      penvmat->environment = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
   }
   BSShaderProperty_SetFlag(this, 40, false);
 }
@@ -282,37 +282,37 @@ struct LandscapeSettings {
 void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned aiIndex, LandscapeTextureSet* apTexSet, const LandscapeSettings& shaderData) {
     if (aiIndex > 3)
         return;
-    BSLightingShaderMaterialLandscape& material = *property.material;
-    TextureRef *diffuse, *normal, *mask;
-    float *specularScale, *specularPower, *specularVariance, *environmentScale, *fresnelPower, *metalness;
+    BSLightingShaderMaterialLandscape& pmat = *property.material;
+    TextureRef *pdiffusetex, *pnormaltex, *psmoothspectex;
+    float *pfWetnessControl_SpecScale, *specularPower, *specularVariance, *environmentScale, *fresnelPower, *metalness;
     if (aiIndex == 0) {
-        diffuse = &material.baseTextures[0];
-        normal = &material.baseTextures[1];
-        mask = &material.baseTextures[3];
-        specularScale = &material.wetness[0];
-        specularPower = &material.wetness[1];
-        specularVariance = &material.wetness[2];
-        environmentScale = &material.wetness[3];
-        fresnelPower = &material.wetness[4];
-        metalness = &material.wetness[5];
+        pdiffusetex = &pmat.baseTextures[0];
+        pnormaltex = &pmat.baseTextures[1];
+        psmoothspectex = &pmat.baseTextures[3];
+        pfWetnessControl_SpecScale = &pmat.wetness[0];
+        specularPower = &pmat.wetness[1];
+        specularVariance = &pmat.wetness[2];
+        environmentScale = &pmat.wetness[3];
+        fresnelPower = &pmat.wetness[4];
+        metalness = &pmat.wetness[5];
     } else {
         size_t index = aiIndex - 1;
-        diffuse = &material.layerTextures[index];
-        normal = &material.layerTextures[material.normalStart + index];
-        mask = &material.layerTextures[material.maskStart + index];
-        specularScale = &material.layerWetness[0][index];
-        specularPower = &material.layerWetness[1][index];
-        specularVariance = &material.layerWetness[2][index];
-        environmentScale = &material.layerWetness[3][index];
-        fresnelPower = &material.layerWetness[4][index];
-        metalness = &material.layerWetness[5][index];
+        pdiffusetex = &pmat.layerTextures[index];
+        pnormaltex = &pmat.layerTextures[pmat.normalStart + index];
+        psmoothspectex = &pmat.layerTextures[pmat.maskStart + index];
+        pfWetnessControl_SpecScale = &pmat.layerWetness[0][index];
+        specularPower = &pmat.layerWetness[1][index];
+        specularVariance = &pmat.layerWetness[2][index];
+        environmentScale = &pmat.layerWetness[3][index];
+        fresnelPower = &pmat.layerWetness[4][index];
+        metalness = &pmat.layerWetness[5][index];
     }
     if (apTexSet) {
-        apTexSet->methods->load(apTexSet, 0, *diffuse, true);
-        apTexSet->methods->load(apTexSet, 1, *normal, false);
-        apTexSet->methods->load(apTexSet, 7, *mask, false);
+        apTexSet->methods->load(apTexSet, 0, *pdiffusetex, true);
+        apTexSet->methods->load(apTexSet, 1, *pnormaltex, false);
+        apTexSet->methods->load(apTexSet, 7, *psmoothspectex, false);
         if (shaderData.wetness[0] != -1.0f)
-            *specularScale = shaderData.wetness[0];
+            *pfWetnessControl_SpecScale = shaderData.wetness[0];
         if (shaderData.wetness[1] != -1.0f)
             *specularPower = shaderData.wetness[1];
         if (shaderData.wetness[2] != -1.0f)
@@ -324,23 +324,23 @@ void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned aiIndex, L
         if (shaderData.wetness[5] != -1.0f)
             *metalness = shaderData.wetness[5];
     } else {
-        diffuse->clear();
-        normal->clear();
+        pdiffusetex->clear();
+        pnormaltex->clear();
     }
-    if (diffuse->texture && !normal->texture) {
+    if (pdiffusetex->texture && !pnormaltex->texture) {
         NiTexture* fallback = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject.texture;
         if (fallback) {
             _InterlockedIncrement(&fallback->refCount);
-            normal->texture = fallback;
+            pnormaltex->texture = fallback;
         }
     }
-    if (diffuse->texture) {
-        if (aiIndex > material.layerCount)
-            material.layerCount = aiIndex;
+    if (pdiffusetex->texture) {
+        if (aiIndex > pmat.layerCount)
+            pmat.layerCount = aiIndex;
     } else {
-        material.layerCount = 0;
-        while (material.layerTextures[material.layerCount].texture && material.layerCount < 3)
-            ++material.layerCount;
+        pmat.layerCount = 0;
+        while (pmat.layerTextures[pmat.layerCount].texture && pmat.layerCount < 3)
+            ++pmat.layerCount;
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetLandscapeTextureSet
@@ -371,8 +371,8 @@ unsigned Find<NiColor, ArrayEqualFunctor<NiColor, NiColor>, BSTArrayHeapAllocato
     unsigned aiStartIndex, const ArrayEqualFunctor<NiColor, NiColor>& arFunctor)
 {
     unsigned found = ~0u;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+    unsigned isize = arArray.size;
+    for (unsigned i = aiStartIndex; i < isize && found == ~0u; ++i) {
         if (arFunctor(arArray[i], arValue))
             found = i;
     }

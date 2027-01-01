@@ -291,8 +291,8 @@ bool BGSTerrainUpdateManager::RequestObjectExistence(BGSTerrainNode* apNode) {
 
     if (BGSTerrainManager_bLoadScreen) {
         apNode->UnloadDataRecurse(BGSTerrainNode::CT_OBJECTS);
-        for (BGSTerrainNode* pNode = apNode->pParent; pNode && pNode->GetLOD() <= apNode->pManager->iMaxLevel; pNode = pNode->pParent)
-            pNode->UnloadData(BGSTerrainNode::CT_OBJECTS);
+        for (BGSTerrainNode* pparent = apNode->pParent; pparent && pparent->GetLOD() <= apNode->pManager->iMaxLevel; pparent = pparent->pParent)
+            pparent->UnloadData(BGSTerrainNode::CT_OBJECTS);
     }
 
     BGSTerrainNode* pLoaded = apNode->pParent;

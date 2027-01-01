@@ -314,9 +314,9 @@ void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, TESObjectR
     apSaveGameBuffer->SaveFormID(pObject, 0);
     unsigned int uistackID = 0xFFFFFFFF;
     if (pObject && spInstanceData.get()) {
-        const TESBoundObject* pBoundObject = pObject->IsBoundObject() ? static_cast<const TESBoundObject*>(pObject) : nullptr;
-        if (apRef && pBoundObject) {
-            const BGSInventoryItem* pItem = apRef->GetInventoryItem(pBoundObject);
+        const TESBoundObject* pboundObject = pObject->IsBoundObject() ? static_cast<const TESBoundObject*>(pObject) : nullptr;
+        if (apRef && pboundObject) {
+            const BGSInventoryItem* pItem = apRef->GetInventoryItem(pboundObject);
             uistackID = pItem ? pItem->GetInstanceDataStack(spInstanceData.get()) : 0xFFFFFFFF;
             if (uistackID == 0xFFFFFFFF) {
                 SaveGameWarning(
@@ -331,7 +331,7 @@ void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, TESObjectR
                 pObject->GetFormEditorID(), pObject->GetFormID(),
                 apRef ? apRef->GetFormEditorID() : "Not Found",
                 apRef ? apRef->GetFormID() : 0,
-                pBoundObject);
+                pboundObject);
         }
     }
     apSaveGameBuffer->SaveData(uistackID);

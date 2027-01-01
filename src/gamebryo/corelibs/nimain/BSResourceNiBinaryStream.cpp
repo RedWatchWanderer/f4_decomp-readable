@@ -704,9 +704,9 @@ template <>
 ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::Fill(void*& apBuffer, unsigned __int64& auiAvailBytes)
 {
     unsigned __int64 uimoved = 0;
-    ErrorCode eResult = rStream.ReadAt(pBuffer, uiBufferSize, uiPosInStream, uimoved);
-    if (eResult != kNone)
-        eResult = rStream.Read(pBuffer, uiBufferSize, uimoved);
+    ErrorCode eresult = rStream.ReadAt(pBuffer, uiBufferSize, uiPosInStream, uimoved);
+    if (eresult != kNone)
+        eresult = rStream.Read(pBuffer, uiBufferSize, uimoved);
     auiAvailBytes = static_cast<unsigned int>(uimoved);
     apBuffer = pBuffer;
     if (uimoved) {
@@ -714,7 +714,7 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::Fill(void*& a
         uiPosInStream += uimoved;
         uiEndPosInStream = uiPosInStream;
     }
-    return eResult;
+    return eresult;
 }
 
 } // namespace BSResource
@@ -843,24 +843,24 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::
     ErrorCode eResult = EC_NONE;
     if (uiEndPosInStream == uiStartPosInStream || !InBuffer(auiPosition))
     {
-        uint64_t uiAligned = auiPosition - auiPosition % uiBufferSize;
-        if (!InBuffer(uiAligned))
+        uint64_t uinewpos = auiPosition - auiPosition % uiBufferSize;
+        if (!InBuffer(uinewpos))
         {
             uint64_t uimoved = 0;
-            if (!(rStream.iFlags & 1) && (eResult = rStream.DoReadAt(pBuffer, uiBufferSize, uiAligned, uimoved)) == EC_NONE)
+            if (!(rStream.iFlags & 1) && (eResult = rStream.DoReadAt(pBuffer, uiBufferSize, uinewpos, uimoved)) == EC_NONE)
             {
                 if (uimoved)
                 {
-                    uiStartPosInStream = uiAligned;
-                    uiEndPosInStream = uiPosInStream = uiAligned + uimoved;
+                    uiStartPosInStream = uinewpos;
+                    uiEndPosInStream = uiPosInStream = uinewpos + uimoved;
                 }
             }
             else
             {
-                int64_t iOffset = uiAligned - uiPosInStream;
-                if (iOffset)
+                int64_t itoseek = uinewpos - uiPosInStream;
+                if (itoseek)
                 {
-                    ErrorCode eSeek = rStream.DoSeek(iOffset, SEEK_CURRENT, uiPosInStream);
+                    ErrorCode eSeek = rStream.DoSeek(itoseek, SEEK_CURRENT, uiPosInStream);
                     if (eSeek != EC_NONE)
                         return eSeek;
                 }
@@ -946,27 +946,27 @@ public:
 template<> ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::LockAtWrite(
     void*& apBuffer, FilePosition& auiAvailBytes, FilePosition auiPosition)
 {
-    ErrorCode result = kNone;
+    ErrorCode eresult = kNone;
     uiFlags |= 1;
     if (auiPosition < uiStartPosInStream || uiEndPosInStream <= auiPosition) {
         if (uiStartPosInStream < uiPosInStream && uiPosInStream <= uiEndPosInStream) {
             FilePosition uiwrite = 0;
-            result = rStream.Write(pBuffer, uiPosInStream - uiStartPosInStream, uiwrite);
+            eresult = rStream.Write(pBuffer, uiPosInStream - uiStartPosInStream, uiwrite);
         }
-        if (result == kNone) {
+        if (eresult == kNone) {
             if (auiPosition != uiEndPosInStream) {
-                FilePosition within = auiPosition % uiBufferSize;
-                FilePosition uinewpos = auiPosition - within;
+                FilePosition uibufferOffset = auiPosition % uiBufferSize;
+                FilePosition uinewpos = auiPosition - uibufferOffset;
                 __int64 distance = uinewpos - uiPosInStream;
                 if (distance) {
-                    result = rStream.DoSeek(distance, kCurrent, uiPosInStream);
-                    if (result == kNone && within) {
+                    eresult = rStream.DoSeek(distance, kCurrent, uiPosInStream);
+                    if (eresult == kNone && uibufferOffset) {
                         FilePosition uimoved = 0;
-                        result = rStream.ReadAt(pBuffer, uiBufferSize, uiPosInStream, uimoved);
-                        if (result != kNone) {
-                            result = rStream.Read(pBuffer, uiBufferSize, uimoved);
-                            if (result == kNone && uimoved)
-                                result = rStream.DoSeek(-static_cast<__int64>(uimoved), kCurrent, uinewpos);
+                        eresult = rStream.ReadAt(pBuffer, uiBufferSize, uiPosInStream, uimoved);
+                        if (eresult != kNone) {
+                            eresult = rStream.Read(pBuffer, uiBufferSize, uimoved);
+                            if (eresult == kNone && uimoved)
+                                eresult = rStream.DoSeek(-static_cast<__int64>(uimoved), kCurrent, uinewpos);
                         }
                     }
                     uiStartPosInStream = uinewpos;
@@ -979,7 +979,7 @@ template<> ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::Lo
             }
         }
     }
-    if (result == kNone) {
+    if (eresult == kNone) {
         if (uiStartPosInStream < uiEndPosInStream && uiStartPosInStream <= auiPosition &&
             auiPosition < uiEndPosInStream) {
             apBuffer = static_cast<char*>(pBuffer) + (auiPosition - uiStartPosInStream);
@@ -988,7 +988,7 @@ template<> ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::Lo
             auiAvailBytes = 0;
         }
     }
-    return result;
+    return eresult;
 }
 }
 }   // namespace ns_BSResource_StreamBuffer_LockAtWrite
@@ -1207,8 +1207,8 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
     uint64_t uitotalwrite = 0;
     uint64_t uiwrite = 0;
     void* pdest;
-    const char* src = static_cast<const char*>(apBuffer);
-    uint64_t remaining = auiBytes;
+    const char* psrc = static_cast<const char*>(apBuffer);
+    uint64_t uiremain = auiBytes;
     uint64_t available;
     ErrorCode eresult;
     // Q14: the lock output ends before the separate flush output exists.
@@ -1222,15 +1222,15 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
     if (eresult == kNone) {
         void* dest = pdest;
         do {
-            if (!remaining)
+            if (!uiremain)
                 break;
             if (available) {
-                uiwrite = available < remaining ? available : remaining;
-                memcpy_s(dest, static_cast<uint32_t>(available), src, uiwrite);
+                uiwrite = available < uiremain ? available : uiremain;
+                memcpy_s(dest, static_cast<uint32_t>(available), psrc, uiwrite);
                 position += uiwrite;
-                src += uiwrite;
+                psrc += uiwrite;
                 uitotalwrite += uiwrite;
-                remaining -= uiwrite;
+                uiremain -= uiwrite;
                 available -= static_cast<uint32_t>(uiwrite);
             } else {
                 uint64_t flushed = 0;
@@ -1238,16 +1238,16 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
                 uiStartPosInStream = position;
                 available = uiBufferSize;
                 uiEndPosInStream = uiStartPosInStream + available;
-                if (eresult == kNone && remaining >= available) {
-                    uint64_t aligned = remaining - remaining % available;
-                    if (aligned) {
-                        eresult = (rStream.flags & 1) ? rStream.DoWrite(src, aligned, uiwrite) : kUnsupported;
+                if (eresult == kNone && uiremain >= available) {
+                    uint64_t uitowrite = uiremain - uiremain % available;
+                    if (uitowrite) {
+                        eresult = (rStream.flags & 1) ? rStream.DoWrite(psrc, uitowrite, uiwrite) : kUnsupported;
                         if (eresult == kNone) {
                             position += uiwrite;
-                            src += uiwrite;
+                            psrc += uiwrite;
                             uitotalwrite += uiwrite;
-                            remaining -= uiwrite;
-                            if (uiwrite == aligned) {
+                            uiremain -= uiwrite;
+                            if (uiwrite == uitowrite) {
                                 uiStartPosInStream = position;
                                 uiEndPosInStream = uiStartPosInStream + uiBufferSize;
                                 available = uiBufferSize;

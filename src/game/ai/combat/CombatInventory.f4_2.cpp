@@ -214,13 +214,13 @@ struct AddStacksFunctor
 // src: PC_PDB_2019 0x141045770
 BSContainer::ForEachResult AddStacksFunctor::CombatInventory_lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const
 {
-    TBO_InstanceData* pInstanceData = arStack.spExtra->GetInstanceData();
-    if (pInstanceData || !*bnullInstanceData)
+    TBO_InstanceData* pinstanceData = arStack.spExtra->GetInstanceData();
+    if (pinstanceData || !*bnullInstanceData)
     {
-        BGSObjectInstance objInstance(pItem->pObject, pInstanceData);
+        BGSObjectInstance objInstance(pItem->pObject, pinstanceData);
         (*pAddItem)(objInstance, *pItem);
     }
-    *bnullInstanceData = *bnullInstanceData || !pInstanceData;
+    *bnullInstanceData = *bnullInstanceData || !pinstanceData;
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_26edd084_operator_call
@@ -435,10 +435,10 @@ struct lambda_be1f6e86120b40297901aae7a89ec023
 // src: PC_PDB_2019 0x141045e10
 BSContainer::ForEachResult lambda_be1f6e86120b40297901aae7a89ec023::operator()(BGSInventoryItem::Stack& arStack) const
 {
-    TBO_InstanceData* pInstanceData = arStack.spExtra->GetInstanceData();
-    if (pInstanceData || !*bnullInstanceData)
+    TBO_InstanceData* pinstanceData = arStack.spExtra->GetInstanceData();
+    if (pinstanceData || !*bnullInstanceData)
     {
-        BGSObjectInstance objInstance(pItem->pObject, pInstanceData);
+        BGSObjectInstance objInstance(pItem->pObject, pinstanceData);
         if (!currentItemSet->kKernel.Remove(objInstance))
         {
             BGSInventoryItem* pInvItem = pItem;
@@ -451,7 +451,7 @@ BSContainer::ForEachResult lambda_be1f6e86120b40297901aae7a89ec023::operator()(B
             (*__this)->StoreItemData(objInstance, *pItem);
         }
     }
-    *bnullInstanceData = *bnullInstanceData || !pInstanceData;
+    *bnullInstanceData = *bnullInstanceData || !pinstanceData;
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_be1f6e86_operator_call
@@ -674,8 +674,8 @@ struct AddStacksFunctor
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_26edd084(const BGSInventoryItem* apItem, const AddStacksFunctor& arFunctor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (BGSInventoryItem::Stack* pStack = apItem->spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->spNextStack)
-        eResult = arFunctor(*pStack);
+    for (BGSInventoryItem::Stack* pstack = apItem->spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack)
+        eResult = arFunctor(*pstack);
     return eResult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_26edd084
@@ -921,8 +921,8 @@ struct UpdateStacksFunctor
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_be1f6e86(const BGSInventoryItem* apItem, const UpdateStacksFunctor& arFunctor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (BGSInventoryItem::Stack* pStack = apItem->spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->spNextStack)
-        eResult = arFunctor(*pStack);
+    for (BGSInventoryItem::Stack* pstack = apItem->spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack)
+        eResult = arFunctor(*pstack);
     return eResult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_be1f6e86

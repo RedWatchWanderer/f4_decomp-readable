@@ -652,8 +652,8 @@ void NiOldAnimationConverter::ConvertRollController(NiRollController* pkControll
             NiInterpolator* pkInterp = pkTransformController->GetInterpolator();
             if (NiObject::IsKindOf(&NiLookAtInterpolator_ms_RTTI, pkInterp)) {
                 NiLookAtInterpolator* pkLookAtInterp = (NiLookAtInterpolator*)pkInterp;
-                NiFloatData* pkFloatData = pkController->GetFloatData();
-                NiFloatInterpolator* pkRollInterp = new NiFloatInterpolator(pkFloatData);
+                NiFloatData* pkData = pkController->GetFloatData();
+                NiFloatInterpolator* pkRollInterp = new NiFloatInterpolator(pkData);
                 pkLookAtInterp->SetRollInterpolator(pkRollInterp);
                 SynchronizeTimeControllers(pkController, pkTransformController);
                 float fStart;

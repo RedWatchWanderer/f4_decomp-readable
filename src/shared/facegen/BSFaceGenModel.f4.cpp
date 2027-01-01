@@ -804,14 +804,14 @@ bool BSFaceGenModel::LoadModelMesh(const char* apNIFFilename, const char* apTRIF
                 }
                 if (spMeshData->spModelRoot)
                 {
-                    unsigned int uiCount = spMeshData->spModelRoot->m_kChildren.m_usSize;
-                    for (unsigned int i = 0; i < uiCount; ++i)
+                    unsigned int iobjCount = spMeshData->spModelRoot->m_kChildren.m_usSize;
+                    for (unsigned int iobj = 0; iobj < iobjCount; ++iobj)
                     {
                         if (spMeshData->spModel)
                             break;
-                        NiAVObject* pChild = spMeshData->spModelRoot->m_kChildren.m_pBase[i];
-                        if (pChild)
-                            spMeshData->spModel = pChild->IsTriShape();
+                        NiAVObject* pobjTemp = spMeshData->spModelRoot->m_kChildren.m_pBase[iobj];
+                        if (pobjTemp)
+                            spMeshData->spModel = pobjTemp->IsTriShape();
                     }
 
                     if (spMeshData->spModel)

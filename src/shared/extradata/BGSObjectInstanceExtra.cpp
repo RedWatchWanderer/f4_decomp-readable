@@ -193,11 +193,11 @@ extern "C" ObjectRecord* TESForm_GetFormComponent(void* source, uint32_t type);
 void* BGSObjectInstanceExtra::GetItem(void* arObject) const
 {
     if (usItemIndex != 0xffff) {
-        const ObjectRecord* record = TESForm_GetFormComponent(arObject, 0x544a424f);
-        if (record) {
+        const ObjectRecord* ptemplate = TESForm_GetFormComponent(arObject, 0x544a424f);
+        if (ptemplate) {
             const uint32_t index = usItemIndex;
-            if (index < record->objectCount.size)
-                return static_cast<void* const*>(record->objects.data)[index];
+            if (index < ptemplate->objectCount.size)
+                return static_cast<void* const*>(ptemplate->objects.data)[index];
         }
     }
     return 0;
@@ -703,8 +703,8 @@ bool BGSObjectInstanceExtra::GenerateName(const TESBoundObject& arObject, TBO_In
     const BGSMod::Template::Item* pItem = LookupTemplateItem(arObject);
     if (!pItem || !pItem->IsCustomName()) {
         const BGSInstanceNamingRulesForm* pcomponent = GetFormComp<BGSInstanceNamingRulesForm>(arObject, 'RNIC');
-        const BGSInstanceNamingRules* pRules = pcomponent ? pcomponent->GetRules() : 0;
-        if (!pRules || !pRules->GenerateName(arObject, apInstanceData, arOut)) {
+        const BGSInstanceNamingRules* pinr = pcomponent ? pcomponent->GetRules() : 0;
+        if (!pinr || !pinr->GenerateName(arObject, apInstanceData, arOut)) {
             bRet = false;
         }
     } else {
@@ -932,8 +932,8 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, 
     }
     result = pactor->getPart(nullptr);
     if (!result) return;
-    void* bodyData = Actor_GetBodyPartData(pactor);
-    if (!bodyData) return;
+    void* pbodyPartData = Actor_GetBodyPartData(pactor);
+    if (!pbodyPartData) return;
     arr.alloc.data = nullptr;
     arr.alloc.scrap = nullptr;
     arr.alloc.capacity = 0;
@@ -942,7 +942,7 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, 
     collect.abForce = &abForce;
     collect.modData = &arr.alloc;
     collect.pactorRoot = &result;
-    BGSBodyPartData_ForEachPart_lambda_efe74f4e(bodyData, &collect);
+    BGSBodyPartData_ForEachPart_lambda_efe74f4e(pbodyPartData, &collect);
     if (arr.alloc.scrap) {
         BSScrapArrayAllocator_Deallocate(&arr.alloc);
         arr.base.size = 0;
@@ -1105,13 +1105,13 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     TESForm* pForm = 0;
     if (usItemIndex != 0xffff)
     {
-        TESForm* pLoadedForm = BGSLoadFormData_GetForm(reinterpret_cast<char*>(apLoadGameBuffer) + 0x28);
-        if (pLoadedForm)
+        TESForm* ploadform = BGSLoadFormData_GetForm(reinterpret_cast<char*>(apLoadGameBuffer) + 0x28);
+        if (ploadform)
         {
-            if (pLoadedForm->GetObjectReference())
-                pForm = reinterpret_cast<TESForm*>(pLoadedForm->GetObjectReference()->data.pObjectReference);
-            else if (pLoadedForm->IsBoundObject())
-                pForm = pLoadedForm;
+            if (ploadform->GetObjectReference())
+                pForm = reinterpret_cast<TESForm*>(ploadform->GetObjectReference()->data.pObjectReference);
+            else if (ploadform->IsBoundObject())
+                pForm = ploadform;
 
             if (pForm)
             {
@@ -2591,13 +2591,13 @@ void DoUpdate_BSScrapArray(VisitState* state, EquippedItem* item, BGSBodyPart* a
 
 bool BGSObjectInstanceExtra_lambda_efe74f4e_operator_call(EquipmentVisitor* visitor, BGSBodyPart* rbodyPart)
 {
-    ReferenceData* data = rbodyPart->Data_pActorValue;
-    if (data)
+    ReferenceData* pactorValue = rbodyPart->Data_pActorValue;
+    if (pactorValue)
     {
-        float weight = (*visitor->pactor)->weights.GetWeight(data);
-        if (!(weight >= 100.0f) || *visitor->abForce)
+        float condition = (*visitor->pactor)->weights.GetWeight(pactorValue);
+        if (!(condition >= 100.0f) || *visitor->abForce)
         {
-            DoUpdate_BSScrapArray(visitor->modData, *visitor->pactorRoot, rbodyPart, weight);
+            DoUpdate_BSScrapArray(visitor->modData, *visitor->pactorRoot, rbodyPart, condition);
             if (visitor->modData->pBuffer)
                 visitor->modData->iSize = 0;
         }
@@ -2799,14 +2799,14 @@ __int64 BGSObjectInstanceExtraVisitConnectPoint(VisitorState* state, NiAVObject*
         BSGeometry* pchildGeom = target->IsGeometry();
         if (pchildGeom != nullptr)
         {
-            GeometrySegmentData* segmentData = pchildGeom->GetSegmentData();
-            ExtraData* extra = NiObjectNET_GetExtraData(target, BSConnectPoint_ChildOrigin_TagS);
-            if (extra != nullptr && segmentData != nullptr)
+            GeometrySegmentData* psegData = pchildGeom->GetSegmentData();
+            ExtraData* pconnectPointOriginExtra = NiObjectNET_GetExtraData(target, BSConnectPoint_ChildOrigin_TagS);
+            if (pconnectPointOriginExtra != nullptr && psegData != nullptr)
             {
-                if (BSGeometrySegmentData_GetNumPrimitives(segmentData, state->pbodyPart->indexData->primitiveIndex, 0xFF) != 0)
+                if (BSGeometrySegmentData_GetNumPrimitives(psegData, state->pbodyPart->indexData->primitiveIndex, 0xFF) != 0)
                 {
                     ModAttachment* mod = nullptr;
-                    Form* form = TESForm_GetFormByNumericID(extra->formID);
+                    Form* form = TESForm_GetFormByNumericID(pconnectPointOriginExtra->formID);
                     if (form != nullptr)
                         mod = (form->formType == 0x90) ? (ModAttachment*)form : nullptr;
 
@@ -3605,10 +3605,10 @@ struct ScrapArray
 uint32_t ScrapArray::BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_Template_Item(Item* aP0)
 {
     ScrapAllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this };
-    uint32_t index = BSTArrayBase_AddUninitialized(&size, &allocator, capacity, sizeof(InterfacePointer));
-    if (index != UINT32_MAX)
-        new (entries + index) InterfacePointer(aP0);
-    return index;
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&size, &allocator, capacity, sizeof(InterfacePointer));
+    if (iindex != UINT32_MAX)
+        new (entries + iindex) InterfacePointer(aP0);
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_Template_Item
 
@@ -3795,9 +3795,9 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
         }
     }
     uint32_t i = 0;
-    uint32_t count = arDestArray.base.size;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : *this) {
-        if (i < count) {
+        if (i < originalSize) {
             arDestArray.Data()[i++] = item;
         } else {
             arDestArray.Push(item);
@@ -3818,12 +3818,12 @@ struct BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator {
 
 int Find_BGSKeyword_BGSObjectInstanceExtra(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex)
 {
-    uint32_t n = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
     uint64_t idx = aiStartIndex;
-    if (aiStartIndex >= n)
+    if (aiStartIndex >= isize)
         return result;
-    for (; aiStartIndex < n; ++aiStartIndex, ++idx) {
+    for (; aiStartIndex < isize; ++aiStartIndex, ++idx) {
         if (result != -1)
             break;
         if (arArray->pBuffer[idx] == *arValue)
@@ -3873,12 +3873,12 @@ struct BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator {
 
 int Find_BGSMod_BGSObjectInstanceExtra(BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex)
 {
-    uint32_t n = arArray->iSize;
+    uint32_t isize = arArray->iSize;
     int result = -1;
     uint64_t idx = aiStartIndex;
-    if (aiStartIndex >= n)
+    if (aiStartIndex >= isize)
         return result;
-    for (; aiStartIndex < n; ++aiStartIndex, ++idx) {
+    for (; aiStartIndex < isize; ++aiStartIndex, ++idx) {
         if (result != -1)
             break;
         if (arArray->pBuffer[idx] == *arValue)
@@ -4125,10 +4125,10 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_26eedc1a(const NiNode& arN
 {
     const NiNode* const& rpNode = &arNode;
     const CollectLimbModsFunctor* const& rpFunctor = &aFunctor;
-    NiAVObject* pChild;
-    for (unsigned int uicurChild = 0; rpNode->GetChildAt(uicurChild, pChild); ++uicurChild)
+    NiAVObject* pchild;
+    for (unsigned int uicurChild = 0; rpNode->GetChildAt(uicurChild, pchild); ++uicurChild)
     {
-        if (pChild && (*rpFunctor)(pChild) == BSContainer::kStop)
+        if (pchild && (*rpFunctor)(pchild) == BSContainer::kStop)
             return BSContainer::kStop;
     }
     return BSContainer::kContinue;
@@ -4361,10 +4361,10 @@ void BSFadeNode::BSFadeNode_ForEachGeometry_lambda_6afe6ea4(const FormSelection&
     SceneEntry* current = kGeomArray.Begin();
     SceneEntry* end = kGeomArray.End();
     for (; current != end; ++current) {
-        SceneObject* object = current->object;
-        if (!object)
+        SceneObject* pgeom = current->object;
+        if (!pgeom)
             continue;
-        const SceneFormLink* link = NiObjectNET_GetExtraData(object, &BSConnectPoint_ChildOrigin_TagS);
+        const SceneFormLink* link = NiObjectNET_GetExtraData(pgeom, &BSConnectPoint_ChildOrigin_TagS);
         if (!link || !link->formId)
             continue;
         Mod* form = 0;
@@ -4372,7 +4372,7 @@ void BSFadeNode::BSFadeNode_ForEachGeometry_lambda_6afe6ea4(const FormSelection&
         if (resolved && resolved->cFormType == 0x90)
             form = resolved;
         if (form == *aFunc.apMod)
-            object->dispatch->SetHidden(object, true);
+            pgeom->dispatch->SetHidden(pgeom, true);
     }
 }
 }   // namespace ns_BSFadeNode_ForEachGeometry_lambda_6afe6ea4
@@ -5330,8 +5330,8 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_94790ec9(const BGSObjectI
         uimodcount = 0;
     }
 
-    for (uint32_t uiIndex = 0; uiIndex < uimodcount; uiIndex++) {
-        ModIndexData* pItem = &pItems[uiIndex];
+    for (uint32_t i = 0; i < uimodcount; i++) {
+        ModIndexData* pItem = &pItems[i];
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         TESForm* pForm = TESForm::GetFormByNumericID(pItem->iModFormID);
         if (pForm && pForm->cFormType == OMOD_ID) {
@@ -6398,13 +6398,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(
     const uint64_t*    aValue) {
     bool result = false;
     if (entries) {
-        ScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            entry->Set(*aKey, *aValue, sentinel);
+        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->next) {
+            phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterTableEntry* cur = entry;
+            ScatterTableEntry* cur = phead;
             do {
                 if (cur->key == *aKey) {
                     cur->value = *aValue;
@@ -6418,22 +6418,22 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        freeEntry->Set(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    if (phead == pcoll) {
+                        freeEntry->Set(*aKey, *aValue, phead->next);
+                        phead->next = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (pcoll->next != phead) {
+                            pcoll = pcoll->next;
                         }
                         memcpy_s(
                             freeEntry,
                             sizeof(ScatterTableEntry),
-                            entry,
+                            phead,
                             sizeof(ScatterTableEntry));
-                        home->next = freeEntry;
-                        entry->Set(*aKey, *aValue, sentinel);
+                        pcoll->next = freeEntry;
+                        phead->Set(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -8192,14 +8192,14 @@ struct ScrapArray {
 uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSObjectInstanceExtra(ScrapArray* array, void** aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[index];
+    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (iindex != 0xFFFFFFFF) {
+        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
         if (slot) {
             *slot = *aValue;
         }
     }
-    return index;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSObjectInstanceExtra
 
@@ -8549,24 +8549,24 @@ struct HashTable
 
 HashEntry* HashTable::BSTScatterTableKernel_GetAt_BGSObjectInstanceExtra_2(HashEntry* apTable, uint32_t aHashValue, const uint64_t& aKey)
 {
-    HashEntry* found = 0;
+    HashEntry* presult = 0;
     if (apTable)
     {
-        HashEntry* entry = apTable + (aHashValue & (capacity - 1));
-        if (entry && entry->next)
+        HashEntry* pentry = apTable + (aHashValue & (capacity - 1));
+        if (pentry && pentry->next)
         {
             do
             {
-                if (entry->key == aKey)
+                if (pentry->key == aKey)
                 {
-                    found = entry;
+                    presult = pentry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != chainEnd);
+                pentry = pentry->next;
+            } while (pentry && pentry != chainEnd);
         }
     }
-    return found;
+    return presult;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSObjectInstanceExtra_2
 
@@ -9605,33 +9605,33 @@ extern void ScrapHeap_Deallocate(void*, void*);
 void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray()
 {
     uint32_t count = uiSize;
-    BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* old = pTable;
-    uint32_t cap = count ? count * 2 : 8;
-    BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* data = (BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr), 16);
-    uiSize = cap;
-    uiFree = cap;
+    BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* poldTable = pTable;
+    uint32_t uinewsize = count ? count * 2 : 8;
+    BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* data = (BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr), 16);
+    uiSize = uinewsize;
+    uiFree = uinewsize;
     pTable = data;
-    uiLastFree = cap;
+    uiLastFree = uinewsize;
     if (data) {
         BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* q = data;
-        for (uint32_t i = cap; i != 0; --i) {
+        for (uint32_t i = uinewsize; i != 0; --i) {
             q->pNext = 0;
             ++q;
         }
     }
-    if (old) {
-        BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* p = old;
-        uint32_t i = count;
-        while (i != 0) {
-            --i;
-            if (p->pNext) {
+    if (poldTable) {
+        BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* pentry = poldTable;
+        uint32_t uioldsize = count;
+        while (uioldsize != 0) {
+            --uioldsize;
+            if (pentry->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
-                BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2(this, pTable, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
+                BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2(this, pTable, h, pentry);
             }
-            ++p;
+            ++pentry;
         }
-        ScrapHeap_Deallocate(pThreadScrapHeap, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray
@@ -9894,24 +9894,24 @@ struct BGSMod_Attachment_ModPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase 
 // the block could not grow.
 bool BGSMod_Attachment_ModPtrArrayScrap::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BGSMod_Attachment_Mod*));
+            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BGSMod_Attachment_Mod*));
         } else {
-            result = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BGSMod_Attachment_Mod*));
+            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BGSMod_Attachment_Mod*));
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_SetSize
 
@@ -9961,17 +9961,17 @@ class BSTDataBuffer {
 template <>
 char* BSTDataBuffer<1, BSDataBufferHeapAllocator>::_AllocateBlock(unsigned char aucID, unsigned int auiSize)
 {
-    unsigned int offset;
+    unsigned int uioffset;
     // The existing-ID lookup does not prevent allocation in the release build.
-    FindBlock(aucID, offset);
-    Block* block = FindBlock(unused, offset);
+    FindBlock(aucID, uioffset);
+    Block* pb = FindBlock(unused, uioffset);
     // Q14: Keep the prospective address as the result until the capacity check.
     char* result = 0;
-    if (block) {
-        result = pBuffer + offset;
+    if (pb) {
+        result = pBuffer + uioffset;
         if (result + auiSize <= reinterpret_cast<char*>(Blocks())) {
-            block->size = auiSize;
-            block->id = aucID;
+            pb->size = auiSize;
+            pb->id = aucID;
         } else {
             result = 0;
         }

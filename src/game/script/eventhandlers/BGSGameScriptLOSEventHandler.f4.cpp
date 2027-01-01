@@ -571,16 +571,16 @@ bool GameScript::LOSEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface&
     AutoMemContext kContext(kScriptContext);
     BSAutoLock<BSSpinLock> kLocker(LOSLock);
     uint32_t uiNumEvents = 0;
-    bool bResult = aStorage.LoadData(uiNumEvents) == BSStorageDefs::kSuccess;
-    for (uint32_t i = 0; i < uiNumEvents && bResult; ++i) {
+    bool retVal = aStorage.LoadData(uiNumEvents) == BSStorageDefs::kSuccess;
+    for (uint32_t curEvent = 0; curEvent < uiNumEvents && retVal; ++curEvent) {
         BSTSmartPointer<Internal::LOSEventData> spdata;
-        bResult = Internal::LOSEventData::LoadAndCreate(aStorage, aSaveLoadInterface, aHandleReaderWriter, aLoadedVersion, *pVM, spdata);
+        retVal = Internal::LOSEventData::LoadAndCreate(aStorage, aSaveLoadInterface, aHandleReaderWriter, aLoadedVersion, *pVM, spdata);
         if (spdata)
             LOSEventA.Add(spdata);
         else
             arDataValid = false;
     }
-    return bResult;
+    return retVal;
 }
 }   // namespace ns_GameScript_LOSEventHandler_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -927,7 +927,7 @@ namespace GameScript
     // src: PC_PDB_2019 0x141330b30
     void LOSEventHandler::ForceReleaseObject(uint64_t aObject)
     {
-        BSAutoLock<BSSpinLock> kLock(LOSLock);
+        BSAutoLock<BSSpinLock> autoLock(LOSLock);
         ReleaseObjectFunctor kFunctor = { aObject };
         LOSEventA.ConditionalRemove(kFunctor, false);
     }
@@ -1804,34 +1804,34 @@ bool GameScript::Internal::LOSEventData::Load(
     BSScript::IVirtualMachine& arVM)
 {
     uint64_t uiobjectID = 0;
-    bool ok = ReadUInt64(a_storage, uiobjectID);
+    bool bretVal = ReadUInt64(a_storage, uiobjectID);
 
     if (a_version < 13) {
         uint32_t viewerFormID = 0;
         uint32_t targetFormID = 0;
-        if (ok &&
+        if (bretVal &&
             GameScript::ReadFormIDFromSave(a_storage, viewerFormID) &&
             GameScript::ReadFormIDFromSave(a_storage, targetFormID)) {
             ViewerHandle = GameScript::HandlePolicy::GetHandleForFormID(viewerFormID);
             TargetHandle = GameScript::HandlePolicy::GetHandleForFormID(targetFormID);
         } else {
-            ok = false;
+            bretVal = false;
         }
     } else {
-        if (!ok ||
+        if (!bretVal ||
             !aHandleReaderWriter.ReadHandle(a_storage, ViewerHandle) ||
             !aHandleReaderWriter.ReadHandle(a_storage, TargetHandle)) {
-            ok = false;
+            bretVal = false;
         }
     }
 
     {
         struct { uint8_t value; } rawType;
-        if (ok && a_storage.Read(1, &rawType) == 0 && rawType.value < 2) {
+        if (bretVal && a_storage.Read(1, &rawType) == 0 && rawType.value < 2) {
             eEventType = rawType.value;
-            ok = true;
+            bretVal = true;
         } else {
-            ok = false;
+            bretVal = false;
         }
     }
 
@@ -1850,7 +1850,7 @@ bool GameScript::Internal::LOSEventData::Load(
         arVM.PostCachedErrorToLogger(errMsg.base.base, 2);
     }
 
-    return ok;
+    return bretVal;
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_Load
 
@@ -1944,14 +1944,14 @@ void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& arsMessage, const
     } else {
         strcpy_s(sobjectName, 1024, "<nullptr>");
     }
-    BSFixedString viewerText;
+    BSFixedString viewerString;
     BSFixedString targetString;
-    policy.ConvertHandleToString(ViewerHandle, viewerText);
+    policy.ConvertHandleToString(ViewerHandle, viewerString);
     policy.ConvertHandleToString(TargetHandle, targetString);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> smessageBuffer;
     const int32_t state = eEventType;
     const char* targetName = targetString.QString();
-    smessageBuffer.SPrintF("\t%s Viewer: %s Target: %s Detection LOS %s", sobjectName, viewerText.QString(), targetName, state == 0 ? "gained" : "lost");
+    smessageBuffer.SPrintF("\t%s Viewer: %s Target: %s Detection LOS %s", sobjectName, viewerString.QString(), targetName, state == 0 ? "gained" : "lost");
     arsMessage = smessageBuffer.c_str();
 }
 
@@ -2626,11 +2626,11 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator curr = begin();
-    BSContainer::ForEachResult eContinue = BSContainer::kContinue;
-    while (curr != end() && eContinue == BSContainer::kContinue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (curr != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = aFunctor(*curr);
-        eContinue = bRemove ? BSContainer::kStop : BSContainer::kContinue;
+        eResult = bRemove ? BSContainer::kStop : BSContainer::kContinue;
         if (bRemove)
         {
             if (abRemoveFast)

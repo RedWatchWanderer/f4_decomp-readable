@@ -302,46 +302,46 @@ public:
 void TESForm::LoadData(TESFile* apFile, void* apData, unsigned short asSize)
 {
     unsigned short sChunkSize = static_cast<unsigned short>(apFile->m_actualChunkSize);
-    unsigned int uiOffset = asSize;
+    unsigned int sOffset = asSize;
     MemoryManager::AutoScrapBuffer buff(sChunkSize, 8);
-    char* pTemp = static_cast<char*>(buff.pPtr);
+    char* pData = static_cast<char*>(buff.pPtr);
     unsigned int uiChunkLen = sChunkSize;
-    apFile->GetChunkData(pTemp, sChunkSize);
+    apFile->GetChunkData(pData, sChunkSize);
 
     if (apData) {
         if (sChunkSize < asSize)
             asSize = sChunkSize;
-        memcpy(apData, pTemp, asSize);
+        memcpy(apData, pData, asSize);
     }
 
-    TESValueForm* pVal = dynamic_cast<TESValueForm*>(this);
+    TESValueForm* pValue = dynamic_cast<TESValueForm*>(this);
     TESHealthForm* pHealth = dynamic_cast<TESHealthForm*>(this);
     TESWeightForm* pWeight = dynamic_cast<TESWeightForm*>(this);
     TESAttackDamageForm* pAttack = dynamic_cast<TESAttackDamageForm*>(this);
 
-    if (pVal && uiOffset < uiChunkLen) {
+    if (pValue && sOffset < uiChunkLen) {
         int iVal;
-        memcpy(&iVal, pTemp + uiOffset, sizeof(int));
-        uiOffset += sizeof(int);
-        pVal->SetFormValue(iVal);
+        memcpy(&iVal, pData + sOffset, sizeof(int));
+        sOffset += sizeof(int);
+        pValue->SetFormValue(iVal);
     }
-    if (uiOffset < uiChunkLen && pHealth) {
+    if (sOffset < uiChunkLen && pHealth) {
         unsigned int uiHealth;
-        memcpy(&uiHealth, pTemp + uiOffset, sizeof(unsigned int));
-        uiOffset += sizeof(unsigned int);
+        memcpy(&uiHealth, pData + sOffset, sizeof(unsigned int));
+        sOffset += sizeof(unsigned int);
         pHealth->uiHealth = uiHealth;
     }
-    if (pWeight && uiOffset < uiChunkLen) {
+    if (pWeight && sOffset < uiChunkLen) {
         float fWeight;
         // Q14: the size goes through a variable; with a literal size the four bytes travel through another register
         unsigned int uiSize = sizeof(float);
-        memcpy(&fWeight, pTemp + uiOffset, uiSize);
-        uiOffset += uiSize;
+        memcpy(&fWeight, pData + sOffset, uiSize);
+        sOffset += uiSize;
         pWeight->fWeight = fWeight;
     }
-    if (pAttack && uiOffset < uiChunkLen) {
+    if (pAttack && sOffset < uiChunkLen) {
         unsigned short sDmg;
-        memcpy(&sDmg, pTemp + uiOffset, sizeof(unsigned short));
+        memcpy(&sDmg, pData + sOffset, sizeof(unsigned short));
         pAttack->usAttackDamage = sDmg;
     }
 }
@@ -450,16 +450,16 @@ void TESForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
     BSMemoryContext context(kContextFormCopy);
 
-    TESForm* pForm = dynamic_cast<TESForm*>(apCopyFC);
-    if (pForm)
+    TESForm* pCopy = dynamic_cast<TESForm*>(apCopyFC);
+    if (pCopy)
     {
-        bool bSrcAltered = (pForm->iFormFlags >> 1) & 1;
+        bool bSrcAltered = (pCopy->iFormFlags >> 1) & 1;
         bool bDstAltered = (iFormFlags >> 1) & 1;
         if (bDstAltered != bSrcAltered)
             SetAltered(bSrcAltered);
 
-        cFormType = pForm->cFormType;
-        iFormFlags = (pForm->iFormFlags & ~kFormFlagDestination) | (iFormFlags & kFormFlagDestination);
+        cFormType = pCopy->cFormType;
+        iFormFlags = (pCopy->iFormFlags & ~kFormFlagDestination) | (iFormFlags & kFormFlagDestination);
     }
 }
 
